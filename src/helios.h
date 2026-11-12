@@ -23,6 +23,7 @@ MA 02111, USA.
 
 // Public definitions, for both sim and GUI threads:
 
+#define HELIOS_PRINTER_BUFFER_SIZE 43
 #define HELIOS_PRINTER_CHARACTER_WIDTH_PIXELS 7
 #define HELIOS_PRINTER_WIDTH_CHARS 24
 #define HELIOS_PRINTER_WIDTH_PIXELS (HELIOS_PRINTER_WIDTH_CHARS * HELIOS_PRINTER_CHARACTER_WIDTH_PIXELS)
@@ -42,3 +43,12 @@ chip_t *helios_install (sim_t           *sim,
 			chip_type_t     type,
 			int32_t         index,
 			int32_t         flags);
+
+#ifdef NP_NATIVE
+/* Raw PRINT/PRINTC bytes, before the internal paper renderer. The callback
+ * is synchronous and must not step the simulator. Detach before freeing
+ * its context or destroying/replacing the chip. A second binding is refused. */
+typedef void (*helios_send_fn) (void *ref, uint8_t byte);
+bool helios_transport_owned (chip_t *chip, helios_send_fn send, void *ref);
+bool helios_transport (chip_t *chip, helios_send_fn send, void *ref);
+#endif
