@@ -1,0 +1,9 @@
+{
+  "source": "https://archived.hpcalc.org/laporte/hp65.zip",
+  "archive_sha256": "e5870d85150390c5d95e21ff7f0a8db5c81ca24c7de05741d6e27e687c5dd541",
+  "listing_sha256": "4d1bd20a94176b03f16942b8912f20e2cb07c688d05caabbae6e2be6d47c3dc8",
+  "words": 3072,
+  "object_sha256": "2393ad94ad43a4208f7869da138663841b9dfc59ad30f37eb526e2a9b382ee91",
+  "address_mapping": "(group << 11) | (rom << 8) | pc",
+  "status": "firmware reference; hardware implementation pending"
+}
