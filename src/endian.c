@@ -3,7 +3,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#include "endian.h"
+#include "np_endian.h"
 
 static const int one = 1;
 
