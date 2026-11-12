@@ -175,17 +175,17 @@ void realloc_strcpy (char **dest, char *src)
 }
 
 
-#if __GLIBC__ < 2 || (__GLIBC__ == 2 && __GLIBC_MINOR__ < 38)
-// strlcpy will copy as much of src into dest as it can, up to one less than
+// np_strlcpy will copy as much of src into dest as it can, up to one less than
 // the maximum length of dest specified by the argument l.  Unlike strncpy(),
-// strlcpy() will always leave dest NULL-terminated on return.
-char *strlcpy (char *dest, const char *src, size_t l)
+// np_strlcpy() will always leave dest NULL-terminated on return.
+char *np_strlcpy (char *dest, const char *src, size_t l)
 {
+  if (!l) return dest;
   strncpy (dest, src, l);
   dest [l - 1] = '\0';
   return dest;
 }
-#endif
+
 
 
 // strlncpy will copy up to n characters from src to dest, but not more than
@@ -200,7 +200,7 @@ char *strlncpy (char *dest, const char *src, size_t l, size_t n)
       dest [n] = '\0';
     }
   else
-     strlcpy (dest, src, l);
+     np_strlcpy (dest, src, l);
   return dest;
 }
 
@@ -211,7 +211,7 @@ char *max_strncat (char *dest, const char *src, size_t n)
   size_t len1 = strlen (dest);
 
   if (len1 < (n - 1))
-    strlcpy (dest + len1, src, (n - 1) - len1);
+    np_strlcpy (dest + len1, src, (n - 1) - len1);
   return dest;
 }
 
@@ -513,7 +513,7 @@ char *find_file_in_path_list (char *name, char *opt_suffix, char *path_list)
   char buf [PATH_MAX];
 
   // First look in the current directory, even if it's not in the path.
-  strlcpy (buf, name, sizeof (buf));
+  np_strlcpy (buf, name, sizeof (buf));
   if (file_exists (buf))
     goto found;
   if (opt_suffix)
