@@ -1,0 +1,14 @@
+# Primary Clinical PDF31-32: metric Dubois/Boyd and imperial Boyd examples.
+fix 2
+clearflag 0
+key d
+expect 1.00
+input 10183
+key c
+expect 10183.04
+input 176
+key A
+expect 176.00
+input 63.5
+key B
+expect 63.50

@@ -1,0 +1,5 @@
+# Held LDH Isoenzymes candidate — not a library entry
+
+Primary listing PDF116–117,114 instructions; example PDF28–29. Candidate sides were physically keyed/written by the stock HP97 ROM. The .examples file checks input setup only, not numerical results. Both fresh model output runs reproduce percentages28.19,35.61,25.22,4.45,6.53, the final Error and the11-row reprint. The original full workflow fails after CLX: primary PDF29 shows0.00, actual67/97 restore6.53. Original failing logs CL03-67.log/CL03-97.log are retained. The research rerun explicitly expects the observed6.53 only to investigate the subsequent reprint; that expectation is NOT an independent oracle. No zero-display pass or complete workflow acceptance is claimed. Neither side is in the manifest or accepted counts.
+
+CL03.outputs now refers to that research-only CL03.clear; the earlier failing logs used `key CLX` followed by `expect 0.00`. The isolated output driver asserts final Error/Error. separately from numerical paper. No card/core changes were made to disguise the discrepancy.

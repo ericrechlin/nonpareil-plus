@@ -1,0 +1,8 @@
+setup CL04.setup
+observe C 1.78 1.78***
+final 1.78 1.78
+observe D 1.76 1.76***
+setup CL04.imperial
+observe D 1.52 1.52***
+observe e 10070.04,-64.00,-112.00,1.52 10070.04***,-64.00***,-112.00***,1.52***
+final 1.52 1.52

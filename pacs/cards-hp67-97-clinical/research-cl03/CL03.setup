@@ -1,0 +1,27 @@
+# Primary Clinical PDF28-29; input setup. Numerical percentages and range
+# rejection are asserted by the independent paper/timed-display driver.
+fix 2
+clearflag 0
+key d
+expect 1.00
+clearflag 2
+key A
+expect 0.00
+input 10183
+key c
+expect 10183.03
+input 95
+key B
+expect 1.00
+input 120
+key B
+expect 2.00
+input 85
+key B
+expect 3.00
+input 15
+key B
+expect 4.00
+input 22
+key B
+expect 5.00

@@ -1,0 +1,13 @@
+key a
+expect 0.00
+input 10070
+key c
+expect 10070.04
+input 64
+key CHS
+key A
+expect 162.56
+input 112
+key CHS
+key B
+expect 50.80
