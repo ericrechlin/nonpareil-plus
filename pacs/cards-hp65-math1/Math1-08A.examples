@@ -1,0 +1,60 @@
+# Published manual printed pages [22, 23, 24, 25]; scan-checked keys.
+card pacs/cards-hp65-math1/Math1-08A.prog
+card pacs/cards-hp65-math1/Math1-08A.prog
+keys 73 42 84 74 84 73 42 84 73 84
+expect 12.00
+card pacs/cards-hp65-math1/Math1-07A.prog
+keys 11
+expect -2.00
+keys 84
+card pacs/cards-hp65-math1/Math1-06B.prog
+keys 11
+expect 0.25
+keys 12
+expect 3.00
+keys 84
+expect 2.00
+keys 74 33 62
+card pacs/cards-hp65-math1/Math1-08A.prog
+keys 73 42 84 74 84 73 42 84 73 84
+keys 12
+card pacs/cards-hp65-math1/Math1-06B.prog
+keys 11
+expect -1.00
+keys 13
+expect 0.00
+keys 84
+expect 1.00
+keys 15 11
+expect -1.00
+keys 13
+expect 1.00
+keys 84
+expect 1.00
+card pacs/cards-hp65-math1/Math1-08A.prog
+keys 73 42 84 74 83 73 63 42 84 73 83 63 42 84 63 83 63 84
+expect -99.75
+card pacs/cards-hp65-math1/Math1-07A.prog
+keys 11
+expect 4.75
+keys 84
+card pacs/cards-hp65-math1/Math1-06B.prog
+keys 11
+expect -5.00
+keys 62 83 52 63 33 62
+card pacs/cards-hp65-math1/Math1-08A.prog
+keys 73 42 84 74 83 73 63 42 84 73 83 63 42 84 63 83 63 84
+keys 12
+card pacs/cards-hp65-math1/Math1-06B.prog
+keys 11
+expect -1.00
+keys 13
+expect -1.00
+keys 84
+expect 1.00
+keys 15 11
+expect 1.25
+keys 12
+expect 3.12
+keys 84
+expect 0.88

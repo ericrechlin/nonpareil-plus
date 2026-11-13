@@ -1,0 +1,14 @@
+# Published manual printed pages [36, 37]; scan-checked keys.
+card pacs/cards-hp65-math1/Math1-13A.prog
+keys 63 41 62 41 74 11
+expect 7.07
+keys 84
+expect 53.13
+keys 84
+expect 45.00
+keys 84 12
+expect 3.00
+keys 84
+expect 4.00
+keys 84
+expect 5.00
