@@ -1,0 +1,388 @@
+{
+  "source_head_before_fixture": "de545a5a109b4e50415f09a90ca235ce380daccb",
+  "strict_exit_codes": {
+    "native": 1,
+    "sanitizers": 1
+  },
+  "results": {
+    "module_sha256": "07cf95434342855ed6d6c91b4b26d5fa700632e32a787f6c42cb1d624cdf3e0b",
+    "results": [
+      {
+        "model": "41c",
+        "case": "reciprocal",
+        "returncode": 0,
+        "application_pass": true,
+        "missing_control_pass": false,
+        "sanitizer_diagnostics_absent": true,
+        "numeric_observations": [
+          "X=00000000000000 Y=91000000000000 expected=00000000000000/91000000000000",
+          "X=00000000000000 Y=01000000000000 expected=00000000000000/01000000000000",
+          "X=01000000000000 Y=00000000000000 expected=01000000000000/00000000000000",
+          "X=01000000000000 Y=00000000000000 expected=01000000000000/00000000000000"
+        ],
+        "boot_warnings": [
+          "warning: stray read RAM 100 PF 00 reg 0",
+          "warning: stray read RAM 100 PF 00 reg 0"
+        ]
+      },
+      {
+        "model": "41c",
+        "case": "cubic",
+        "returncode": 1,
+        "application_pass": false,
+        "missing_control_pass": false,
+        "sanitizer_diagnostics_absent": true,
+        "numeric_observations": [
+          "X=91099999999001 Y=92000000005000 expected=91100000000001/92000000000000"
+        ],
+        "boot_warnings": [
+          "warning: stray read RAM 100 PF 00 reg 0",
+          "warning: stray read RAM 100 PF 00 reg 0"
+        ],
+        "error_characterization": {
+          "real": {
+            "actual": "-10.99999999",
+            "mathematical": "-11",
+            "absolute_error": "1E-8",
+            "relative_error": "9.090909090909090909090909090909090909091E-10",
+            "rounded_4_decimal_places": "-11.0000",
+            "rounded_9_decimal_places": "-10.999999990"
+          },
+          "imaginary": {
+            "actual": "-2.000000005",
+            "mathematical": "-2",
+            "absolute_error": "5E-9",
+            "relative_error": "2.5E-9",
+            "rounded_4_decimal_places": "-2.0000",
+            "rounded_9_decimal_places": "-2.000000005"
+          },
+          "complex_absolute_error": "1.118033988749894848204586834365638117720E-8",
+          "complex_relative_error": "1E-9",
+          "rounding": "ROUND_HALF_UP descriptive quantization, not observed LCD text or a relaxed acceptance gate",
+          "accuracy_contract": "No quantitative error bound established for this binary/Z^X. Manual pp28-29 describes exp(x*Ln(z)) and loss of precision; p26 working precision is not an accuracy bound."
+        }
+      },
+      {
+        "model": "41c",
+        "case": "automatic",
+        "returncode": 1,
+        "application_pass": false,
+        "missing_control_pass": false,
+        "sanitizer_diagnostics_absent": true,
+        "numeric_observations": [
+          "X=00000000000000 Y=01000000000000 expected=00000000000000/91000000000000"
+        ],
+        "boot_warnings": [
+          "warning: stray read RAM 100 PF 00 reg 0",
+          "warning: stray read RAM 100 PF 00 reg 0"
+        ]
+      },
+      {
+        "model": "41c",
+        "case": "missing",
+        "returncode": 1,
+        "application_pass": false,
+        "missing_control_pass": true,
+        "sanitizer_diagnostics_absent": true,
+        "numeric_observations": [
+          "X=00000000000000 Y=01000000000000 expected=00000000000000/91000000000000"
+        ],
+        "boot_warnings": []
+      },
+      {
+        "model": "41cv",
+        "case": "reciprocal",
+        "returncode": 0,
+        "application_pass": true,
+        "missing_control_pass": false,
+        "sanitizer_diagnostics_absent": true,
+        "numeric_observations": [
+          "X=00000000000000 Y=91000000000000 expected=00000000000000/91000000000000",
+          "X=00000000000000 Y=01000000000000 expected=00000000000000/01000000000000",
+          "X=01000000000000 Y=00000000000000 expected=01000000000000/00000000000000",
+          "X=01000000000000 Y=00000000000000 expected=01000000000000/00000000000000"
+        ],
+        "boot_warnings": [
+          "warning: stray read RAM 200 PF 00 reg 0",
+          "warning: stray read RAM 200 PF 00 reg 0"
+        ]
+      },
+      {
+        "model": "41cv",
+        "case": "cubic",
+        "returncode": 1,
+        "application_pass": false,
+        "missing_control_pass": false,
+        "sanitizer_diagnostics_absent": true,
+        "numeric_observations": [
+          "X=91099999999001 Y=92000000005000 expected=91100000000001/92000000000000"
+        ],
+        "boot_warnings": [
+          "warning: stray read RAM 200 PF 00 reg 0",
+          "warning: stray read RAM 200 PF 00 reg 0"
+        ],
+        "error_characterization": {
+          "real": {
+            "actual": "-10.99999999",
+            "mathematical": "-11",
+            "absolute_error": "1E-8",
+            "relative_error": "9.090909090909090909090909090909090909091E-10",
+            "rounded_4_decimal_places": "-11.0000",
+            "rounded_9_decimal_places": "-10.999999990"
+          },
+          "imaginary": {
+            "actual": "-2.000000005",
+            "mathematical": "-2",
+            "absolute_error": "5E-9",
+            "relative_error": "2.5E-9",
+            "rounded_4_decimal_places": "-2.0000",
+            "rounded_9_decimal_places": "-2.000000005"
+          },
+          "complex_absolute_error": "1.118033988749894848204586834365638117720E-8",
+          "complex_relative_error": "1E-9",
+          "rounding": "ROUND_HALF_UP descriptive quantization, not observed LCD text or a relaxed acceptance gate",
+          "accuracy_contract": "No quantitative error bound established for this binary/Z^X. Manual pp28-29 describes exp(x*Ln(z)) and loss of precision; p26 working precision is not an accuracy bound."
+        }
+      },
+      {
+        "model": "41cv",
+        "case": "automatic",
+        "returncode": 1,
+        "application_pass": false,
+        "missing_control_pass": false,
+        "sanitizer_diagnostics_absent": true,
+        "numeric_observations": [
+          "X=00000000000000 Y=01000000000000 expected=00000000000000/91000000000000"
+        ],
+        "boot_warnings": [
+          "warning: stray read RAM 200 PF 00 reg 0",
+          "warning: stray read RAM 200 PF 00 reg 0"
+        ]
+      },
+      {
+        "model": "41cv",
+        "case": "missing",
+        "returncode": 1,
+        "application_pass": false,
+        "missing_control_pass": true,
+        "sanitizer_diagnostics_absent": true,
+        "numeric_observations": [
+          "X=00000000000000 Y=01000000000000 expected=00000000000000/91000000000000"
+        ],
+        "boot_warnings": []
+      },
+      {
+        "model": "41cx",
+        "case": "reciprocal",
+        "returncode": 0,
+        "application_pass": true,
+        "missing_control_pass": false,
+        "sanitizer_diagnostics_absent": true,
+        "numeric_observations": [
+          "X=00000000000000 Y=91000000000000 expected=00000000000000/91000000000000",
+          "X=00000000000000 Y=01000000000000 expected=00000000000000/01000000000000",
+          "X=01000000000000 Y=00000000000000 expected=01000000000000/00000000000000",
+          "X=01000000000000 Y=00000000000000 expected=01000000000000/00000000000000"
+        ],
+        "boot_warnings": [
+          "warning: stray read RAM 200 PF 00 reg 0",
+          "warning: stray read RAM 200 PF 00 reg 0"
+        ]
+      },
+      {
+        "model": "41cx",
+        "case": "cubic",
+        "returncode": 1,
+        "application_pass": false,
+        "missing_control_pass": false,
+        "sanitizer_diagnostics_absent": true,
+        "numeric_observations": [
+          "X=91099999999001 Y=92000000005000 expected=91100000000001/92000000000000"
+        ],
+        "boot_warnings": [
+          "warning: stray read RAM 200 PF 00 reg 0",
+          "warning: stray read RAM 200 PF 00 reg 0"
+        ],
+        "error_characterization": {
+          "real": {
+            "actual": "-10.99999999",
+            "mathematical": "-11",
+            "absolute_error": "1E-8",
+            "relative_error": "9.090909090909090909090909090909090909091E-10",
+            "rounded_4_decimal_places": "-11.0000",
+            "rounded_9_decimal_places": "-10.999999990"
+          },
+          "imaginary": {
+            "actual": "-2.000000005",
+            "mathematical": "-2",
+            "absolute_error": "5E-9",
+            "relative_error": "2.5E-9",
+            "rounded_4_decimal_places": "-2.0000",
+            "rounded_9_decimal_places": "-2.000000005"
+          },
+          "complex_absolute_error": "1.118033988749894848204586834365638117720E-8",
+          "complex_relative_error": "1E-9",
+          "rounding": "ROUND_HALF_UP descriptive quantization, not observed LCD text or a relaxed acceptance gate",
+          "accuracy_contract": "No quantitative error bound established for this binary/Z^X. Manual pp28-29 describes exp(x*Ln(z)) and loss of precision; p26 working precision is not an accuracy bound."
+        }
+      },
+      {
+        "model": "41cx",
+        "case": "automatic",
+        "returncode": 1,
+        "application_pass": false,
+        "missing_control_pass": false,
+        "sanitizer_diagnostics_absent": true,
+        "numeric_observations": [
+          "X=00000000000000 Y=01000000000000 expected=00000000000000/91000000000000"
+        ],
+        "boot_warnings": [
+          "warning: stray read RAM 200 PF 00 reg 0",
+          "warning: stray read RAM 200 PF 00 reg 0"
+        ]
+      },
+      {
+        "model": "41cx",
+        "case": "missing",
+        "returncode": 1,
+        "application_pass": false,
+        "missing_control_pass": true,
+        "sanitizer_diagnostics_absent": true,
+        "numeric_observations": [
+          "X=00000000000000 Y=01000000000000 expected=00000000000000/91000000000000"
+        ],
+        "boot_warnings": []
+      }
+    ]
+  },
+  "sanitizer_results_identical": true,
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "application_scope": "Three initialized reciprocal/LastZ/multiply model runs, four numeric checkpoints each including snapshot; three missing controls. Automatic startup and exact cubic checks fail. No live reference or core bug claim.",
+  "source_hashes": {
+    "tests/v41_41z_application.c": "f5f88cc083411c506706cb784a19e1d1b33d029545e4f3677fc6f35a71ec13c2",
+    "tools/test_v41_41z_native.py": "78f204bc6f7c95fcd43bb71ccc74028e89762881f25e83edbff75392041325dc",
+    "native/app.c": "297dee16908b6456e126f0d71f59fc13968c34acb4bc2d99cdede3941e130fdf",
+    "src/proc_nut.c": "4a439e81aebeed473afd09882279fe39a1ceb30de67031d3e357267a2adb11c5",
+    "native/module_info.c": "5cff06792c37ef0140d434bd14001cfc440832345a05b9a80d145fa06280d3e9"
+  },
+  "manual": {
+    "url": "https://www.systemyde.com/pdf/41z_44_Manual.pdf",
+    "sha256": "4506ee95fc00cfd538674aab0b51c65d9517ab31d9c09c17ab43be7256edc9d9",
+    "title_revision": "41Z Revision 4L",
+    "compilation": "A.4.5 June 2013",
+    "binary_revision_limit": "MOD metadata 4L copyright2004-10; differing FAT list prevents full manual/binary identity claim"
+  },
+  "evidence_file_sha256": {
+    "np-41z-native-reported": {
+      "41c-automatic/after-init.xml": "7b145c43e8ece2951fc22bf60df0fe97eb559bf3cd5e76cab0ad3b99e49fafd7",
+      "41c-automatic/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41c-automatic/stderr.log": "e0b07b4ea56471fe244f10a9627682b1e007089374e3f16be1bfcb8dd201c1a6",
+      "41c-automatic/stdout.log": "f1a10bee88545c078591d19b596edc1729376e012a75e776ab71b68b48eead37",
+      "41c-cubic/after-init.xml": "37010c8c487bf058f1ea59c3d6e7260b3a7b12553b7fe6863abae3da1496f71e",
+      "41c-cubic/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41c-cubic/stderr.log": "027961908a1ef0597d04b218009444bbaedfeec12675126db781670963dedbf0",
+      "41c-cubic/stdout.log": "2ca307f983a3cdac3c95128df886a1b561fa54ff8cdf3686ef82795f7ec91735",
+      "41c-missing/after-init.xml": "339000ee4ab1a7f3e7675fb9297a2733b46e42b71d5df021d216eb67107fabcf",
+      "41c-missing/module-report.txt": "fa4b964ea5da1459333d4f1302cdd009fa1c71b3d4adb47f9c85fb2199bdae68",
+      "41c-missing/stderr.log": "4f9cccb7cb7eedffcaf5fbe2460859fba208816dd6550056941d66c6a3812a0b",
+      "41c-missing/stdout.log": "48ed96f8fa373e216c217b9d76e878c663c44fbf3b5fe6d0f2afdc010a93fb67",
+      "41c-reciprocal/after-init.xml": "37010c8c487bf058f1ea59c3d6e7260b3a7b12553b7fe6863abae3da1496f71e",
+      "41c-reciprocal/before-multiply.xml": "7a2e458468ef18a8c7ac151063e9dd0c49401bf3905c458893ab39849d61ca30",
+      "41c-reciprocal/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41c-reciprocal/stderr.log": "37afa7ba4abcc435cc82fc03ad649bd9d8653a3660c5b0e891dadd3a10c1a1d3",
+      "41c-reciprocal/stdout.log": "ff50793cfbbc0124d376c0314b44dc76795f1a398ac9dcff8966b352c1e34335",
+      "41cv-automatic/after-init.xml": "e167c91003ab0b916cc9cd5064d58dba53406a19ae8b2e1c80d398254922b7db",
+      "41cv-automatic/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41cv-automatic/stderr.log": "e0b07b4ea56471fe244f10a9627682b1e007089374e3f16be1bfcb8dd201c1a6",
+      "41cv-automatic/stdout.log": "0b6d569e4c648e39af7fa6daed539d5b2e90154ad7ef00ad05d8951b1338b8a8",
+      "41cv-cubic/after-init.xml": "6fb2f940bc2351d5fb1681f6281eadf382e2dd2484ef9050bd51c00fba318276",
+      "41cv-cubic/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41cv-cubic/stderr.log": "027961908a1ef0597d04b218009444bbaedfeec12675126db781670963dedbf0",
+      "41cv-cubic/stdout.log": "3e47b86a634a962bc79033e05bd3d27a78bc5b1d3e88c0e0ce2e7645507c7dff",
+      "41cv-missing/after-init.xml": "b06b47853d6185e0703097f1a0fc1a65cc46329f9d266803a1f0b5db514a705c",
+      "41cv-missing/module-report.txt": "fa4b964ea5da1459333d4f1302cdd009fa1c71b3d4adb47f9c85fb2199bdae68",
+      "41cv-missing/stderr.log": "4f9cccb7cb7eedffcaf5fbe2460859fba208816dd6550056941d66c6a3812a0b",
+      "41cv-missing/stdout.log": "48ed96f8fa373e216c217b9d76e878c663c44fbf3b5fe6d0f2afdc010a93fb67",
+      "41cv-reciprocal/after-init.xml": "6fb2f940bc2351d5fb1681f6281eadf382e2dd2484ef9050bd51c00fba318276",
+      "41cv-reciprocal/before-multiply.xml": "6429b4a04c6ec6bbd33b6382254d6488153491c950115340150d73dcc0b60f3d",
+      "41cv-reciprocal/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41cv-reciprocal/stderr.log": "37afa7ba4abcc435cc82fc03ad649bd9d8653a3660c5b0e891dadd3a10c1a1d3",
+      "41cv-reciprocal/stdout.log": "e8e6e8ca3f0a83fb4108cc899ef9c001adbbbef98612b4531ff01ad168934db2",
+      "41cx-automatic/after-init.xml": "d80544a374500fa81de388ed79eaeb85a10dbf00dc7f5be9857ff8a760dfd4b3",
+      "41cx-automatic/module-report.txt": "832ba7523d908656e3c92e8f0d2646702cfa5198e885ced9e5bd66b46fb5c50a",
+      "41cx-automatic/stderr.log": "e0b07b4ea56471fe244f10a9627682b1e007089374e3f16be1bfcb8dd201c1a6",
+      "41cx-automatic/stdout.log": "0b6d569e4c648e39af7fa6daed539d5b2e90154ad7ef00ad05d8951b1338b8a8",
+      "41cx-cubic/after-init.xml": "37c96b3c5a6b96487801438cfb00dddb2d43517435a41ba7922187df876ec7cf",
+      "41cx-cubic/module-report.txt": "832ba7523d908656e3c92e8f0d2646702cfa5198e885ced9e5bd66b46fb5c50a",
+      "41cx-cubic/stderr.log": "027961908a1ef0597d04b218009444bbaedfeec12675126db781670963dedbf0",
+      "41cx-cubic/stdout.log": "3e47b86a634a962bc79033e05bd3d27a78bc5b1d3e88c0e0ce2e7645507c7dff",
+      "41cx-missing/after-init.xml": "1109a2edeaf2e9024ffe1599bacda94560248469bb54cadf066015130c0f406b",
+      "41cx-missing/module-report.txt": "938cb9d107fe30cb96f6ea94d8fb20d3f502dfd4234430f6181ce80294f2936d",
+      "41cx-missing/stderr.log": "4f9cccb7cb7eedffcaf5fbe2460859fba208816dd6550056941d66c6a3812a0b",
+      "41cx-missing/stdout.log": "48ed96f8fa373e216c217b9d76e878c663c44fbf3b5fe6d0f2afdc010a93fb67",
+      "41cx-reciprocal/after-init.xml": "37c96b3c5a6b96487801438cfb00dddb2d43517435a41ba7922187df876ec7cf",
+      "41cx-reciprocal/before-multiply.xml": "2feae811153fe3f780c0d8cda81fb45234732349c17115dcdf580cb6fc5630cb",
+      "41cx-reciprocal/module-report.txt": "832ba7523d908656e3c92e8f0d2646702cfa5198e885ced9e5bd66b46fb5c50a",
+      "41cx-reciprocal/stderr.log": "37afa7ba4abcc435cc82fc03ad649bd9d8653a3660c5b0e891dadd3a10c1a1d3",
+      "41cx-reciprocal/stdout.log": "e8e6e8ca3f0a83fb4108cc899ef9c001adbbbef98612b4531ff01ad168934db2",
+      "results.json": "898d18c23700063b3fe7602a7ef247604d8b08170d4230222e193fee57a2b099"
+    },
+    "np-41z-native-asan-reported": {
+      "41c-automatic/after-init.xml": "7b145c43e8ece2951fc22bf60df0fe97eb559bf3cd5e76cab0ad3b99e49fafd7",
+      "41c-automatic/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41c-automatic/stderr.log": "e0b07b4ea56471fe244f10a9627682b1e007089374e3f16be1bfcb8dd201c1a6",
+      "41c-automatic/stdout.log": "f1a10bee88545c078591d19b596edc1729376e012a75e776ab71b68b48eead37",
+      "41c-cubic/after-init.xml": "37010c8c487bf058f1ea59c3d6e7260b3a7b12553b7fe6863abae3da1496f71e",
+      "41c-cubic/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41c-cubic/stderr.log": "027961908a1ef0597d04b218009444bbaedfeec12675126db781670963dedbf0",
+      "41c-cubic/stdout.log": "2ca307f983a3cdac3c95128df886a1b561fa54ff8cdf3686ef82795f7ec91735",
+      "41c-missing/after-init.xml": "339000ee4ab1a7f3e7675fb9297a2733b46e42b71d5df021d216eb67107fabcf",
+      "41c-missing/module-report.txt": "fa4b964ea5da1459333d4f1302cdd009fa1c71b3d4adb47f9c85fb2199bdae68",
+      "41c-missing/stderr.log": "4f9cccb7cb7eedffcaf5fbe2460859fba208816dd6550056941d66c6a3812a0b",
+      "41c-missing/stdout.log": "48ed96f8fa373e216c217b9d76e878c663c44fbf3b5fe6d0f2afdc010a93fb67",
+      "41c-reciprocal/after-init.xml": "37010c8c487bf058f1ea59c3d6e7260b3a7b12553b7fe6863abae3da1496f71e",
+      "41c-reciprocal/before-multiply.xml": "7a2e458468ef18a8c7ac151063e9dd0c49401bf3905c458893ab39849d61ca30",
+      "41c-reciprocal/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41c-reciprocal/stderr.log": "37afa7ba4abcc435cc82fc03ad649bd9d8653a3660c5b0e891dadd3a10c1a1d3",
+      "41c-reciprocal/stdout.log": "ff50793cfbbc0124d376c0314b44dc76795f1a398ac9dcff8966b352c1e34335",
+      "41cv-automatic/after-init.xml": "e167c91003ab0b916cc9cd5064d58dba53406a19ae8b2e1c80d398254922b7db",
+      "41cv-automatic/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41cv-automatic/stderr.log": "e0b07b4ea56471fe244f10a9627682b1e007089374e3f16be1bfcb8dd201c1a6",
+      "41cv-automatic/stdout.log": "0b6d569e4c648e39af7fa6daed539d5b2e90154ad7ef00ad05d8951b1338b8a8",
+      "41cv-cubic/after-init.xml": "6fb2f940bc2351d5fb1681f6281eadf382e2dd2484ef9050bd51c00fba318276",
+      "41cv-cubic/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41cv-cubic/stderr.log": "027961908a1ef0597d04b218009444bbaedfeec12675126db781670963dedbf0",
+      "41cv-cubic/stdout.log": "3e47b86a634a962bc79033e05bd3d27a78bc5b1d3e88c0e0ce2e7645507c7dff",
+      "41cv-missing/after-init.xml": "b06b47853d6185e0703097f1a0fc1a65cc46329f9d266803a1f0b5db514a705c",
+      "41cv-missing/module-report.txt": "fa4b964ea5da1459333d4f1302cdd009fa1c71b3d4adb47f9c85fb2199bdae68",
+      "41cv-missing/stderr.log": "4f9cccb7cb7eedffcaf5fbe2460859fba208816dd6550056941d66c6a3812a0b",
+      "41cv-missing/stdout.log": "48ed96f8fa373e216c217b9d76e878c663c44fbf3b5fe6d0f2afdc010a93fb67",
+      "41cv-reciprocal/after-init.xml": "6fb2f940bc2351d5fb1681f6281eadf382e2dd2484ef9050bd51c00fba318276",
+      "41cv-reciprocal/before-multiply.xml": "6429b4a04c6ec6bbd33b6382254d6488153491c950115340150d73dcc0b60f3d",
+      "41cv-reciprocal/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41cv-reciprocal/stderr.log": "37afa7ba4abcc435cc82fc03ad649bd9d8653a3660c5b0e891dadd3a10c1a1d3",
+      "41cv-reciprocal/stdout.log": "e8e6e8ca3f0a83fb4108cc899ef9c001adbbbef98612b4531ff01ad168934db2",
+      "41cx-automatic/after-init.xml": "d80544a374500fa81de388ed79eaeb85a10dbf00dc7f5be9857ff8a760dfd4b3",
+      "41cx-automatic/module-report.txt": "832ba7523d908656e3c92e8f0d2646702cfa5198e885ced9e5bd66b46fb5c50a",
+      "41cx-automatic/stderr.log": "e0b07b4ea56471fe244f10a9627682b1e007089374e3f16be1bfcb8dd201c1a6",
+      "41cx-automatic/stdout.log": "0b6d569e4c648e39af7fa6daed539d5b2e90154ad7ef00ad05d8951b1338b8a8",
+      "41cx-cubic/after-init.xml": "37c96b3c5a6b96487801438cfb00dddb2d43517435a41ba7922187df876ec7cf",
+      "41cx-cubic/module-report.txt": "832ba7523d908656e3c92e8f0d2646702cfa5198e885ced9e5bd66b46fb5c50a",
+      "41cx-cubic/stderr.log": "027961908a1ef0597d04b218009444bbaedfeec12675126db781670963dedbf0",
+      "41cx-cubic/stdout.log": "3e47b86a634a962bc79033e05bd3d27a78bc5b1d3e88c0e0ce2e7645507c7dff",
+      "41cx-missing/after-init.xml": "1109a2edeaf2e9024ffe1599bacda94560248469bb54cadf066015130c0f406b",
+      "41cx-missing/module-report.txt": "938cb9d107fe30cb96f6ea94d8fb20d3f502dfd4234430f6181ce80294f2936d",
+      "41cx-missing/stderr.log": "4f9cccb7cb7eedffcaf5fbe2460859fba208816dd6550056941d66c6a3812a0b",
+      "41cx-missing/stdout.log": "48ed96f8fa373e216c217b9d76e878c663c44fbf3b5fe6d0f2afdc010a93fb67",
+      "41cx-reciprocal/after-init.xml": "37c96b3c5a6b96487801438cfb00dddb2d43517435a41ba7922187df876ec7cf",
+      "41cx-reciprocal/before-multiply.xml": "2feae811153fe3f780c0d8cda81fb45234732349c17115dcdf580cb6fc5630cb",
+      "41cx-reciprocal/module-report.txt": "832ba7523d908656e3c92e8f0d2646702cfa5198e885ced9e5bd66b46fb5c50a",
+      "41cx-reciprocal/stderr.log": "37afa7ba4abcc435cc82fc03ad649bd9d8653a3660c5b0e891dadd3a10c1a1d3",
+      "41cx-reciprocal/stdout.log": "e8e6e8ca3f0a83fb4108cc899ef9c001adbbbef98612b4531ff01ad168934db2",
+      "results.json": "898d18c23700063b3fe7602a7ef247604d8b08170d4230222e193fee57a2b099"
+    }
+  }
+}
