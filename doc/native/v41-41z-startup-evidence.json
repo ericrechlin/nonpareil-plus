@@ -1,0 +1,1104 @@
+{
+  "source_head_before_startup_changes": "191e369dbaa5ae3654f35ee485b2febcfd937344",
+  "strict_exit_codes": {
+    "native": 1,
+    "sanitizers": 1
+  },
+  "case_outcomes_identical_with_sanitizers": true,
+  "cases": [
+    {
+      "model": "41c",
+      "case": "fresh-no-cycle",
+      "hold_sim_cycles": 600,
+      "release_sim_cycles": 200000,
+      "returncode": 1,
+      "application_pass": false,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE application-start awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]"
+      ],
+      "raw_ram_warnings": [
+        "warning: stray read RAM 100 PF 00 reg 0",
+        "warning: stray read RAM 100 PF 00 reg 0"
+      ],
+      "numeric_observations": [
+        "X=00000000000000 Y=01000000000000 expected=00000000000000/91000000000000"
+      ],
+      "stderr": "XEQ ZINV: NO Z-BUFFER \nFAIL 61: y == imag; display=NO Z-BUFFER \n",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [
+        "boot pc=9ffa word=34b carry=0"
+      ],
+      "critical_key_events": []
+    },
+    {
+      "model": "41c",
+      "case": "manual-recovery",
+      "hold_sim_cycles": 600,
+      "release_sim_cycles": 200000,
+      "returncode": 0,
+      "application_pass": true,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE application-start awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=1 text=[ 0+J0       ]"
+      ],
+      "raw_ram_warnings": [
+        "warning: stray read RAM 100 PF 00 reg 0",
+        "warning: stray read RAM 100 PF 00 reg 0"
+      ],
+      "numeric_observations": [
+        "X=00000000000000 Y=91000000000000 expected=00000000000000/91000000000000",
+        "X=00000000000000 Y=01000000000000 expected=00000000000000/01000000000000",
+        "X=01000000000000 Y=00000000000000 expected=01000000000000/00000000000000",
+        "X=01000000000000 Y=00000000000000 expected=01000000000000/00000000000000"
+      ],
+      "stderr": "XEQ -HP 41Z:  0+J0       \nXEQ ZINV:  0-J1       \nXEQ LASTZ:  0+J1       \nwarning: interval_init() called more than once\nwarning: interval_init() called more than once\nXEQ Z*:  1+J0       \nXEQ Z*:  1+J0       \n",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [
+        "boot pc=9ffa word=34b carry=0"
+      ],
+      "critical_key_events": []
+    },
+    {
+      "model": "41c",
+      "case": "stock-off-on",
+      "hold_sim_cycles": 600,
+      "release_sim_cycles": 200000,
+      "returncode": 0,
+      "application_pass": true,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=0 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=0 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=1 lcd=1 carry=0 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=0 cold_poll=0 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=0 init=0 text=[            ]",
+        "STAGE on awake=1 lcd=0 carry=1 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=0 cold_poll=0 init=0 text=[            ]",
+        "STAGE on awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=0 init=0 text=[ 0.0000      ]",
+        "STAGE application-start awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=0 init=0 text=[ 0.0000      ]"
+      ],
+      "raw_ram_warnings": [],
+      "numeric_observations": [
+        "X=03000000000000 Y=00000000000000 expected=03000000000000/00000000000000"
+      ],
+      "stderr": "",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [],
+      "critical_key_events": [
+        "KEY on pc=0184 clr_count=118 min_clr=0 held_on=0 key_down=0 kb_state=0 carry=0",
+        "KEY on pc=0185 clr_count=118 min_clr=0 held_on=0 key_down=0 kb_state=0 carry=0"
+      ]
+    },
+    {
+      "model": "41c",
+      "case": "off-on-short",
+      "hold_sim_cycles": 1,
+      "release_sim_cycles": 200000,
+      "returncode": 1,
+      "application_pass": false,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=1 lcd=1 carry=0 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=1 lcd=0 carry=1 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=2 cold_poll=1 init=1 text=[            ]",
+        "STAGE application-start awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=2 cold_poll=1 init=1 text=[            ]"
+      ],
+      "raw_ram_warnings": [
+        "warning: stray read RAM 100 PF 00 reg 0",
+        "warning: stray read RAM 100 PF 00 reg 0"
+      ],
+      "numeric_observations": [],
+      "stderr": "FAIL 174: read_reg(a,\"Coconut LCD\",\"enable\") == 1; display=            \n",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [
+        "boot pc=9ffa word=34b carry=0",
+        "off pc=9ff7 word=313 carry=0",
+        "on pc=8ff9 word=373 carry=0",
+        "on pc=9ff7 word=313 carry=0"
+      ],
+      "critical_key_events": [
+        "KEY on pc=0184 clr_count=2 min_clr=1 held_on=0 key_down=1 kb_state=1 carry=0",
+        "KEY on pc=0185 clr_count=2 min_clr=1 held_on=0 key_down=1 kb_state=1 carry=1"
+      ]
+    },
+    {
+      "model": "41c",
+      "case": "off-on-normal",
+      "hold_sim_cycles": 600,
+      "release_sim_cycles": 200000,
+      "returncode": 1,
+      "application_pass": false,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=1 lcd=1 carry=0 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=1 lcd=0 carry=1 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=2 cold_poll=1 init=1 text=[            ]",
+        "STAGE application-start awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=2 cold_poll=1 init=1 text=[            ]"
+      ],
+      "raw_ram_warnings": [
+        "warning: stray read RAM 100 PF 00 reg 0",
+        "warning: stray read RAM 100 PF 00 reg 0"
+      ],
+      "numeric_observations": [],
+      "stderr": "FAIL 174: read_reg(a,\"Coconut LCD\",\"enable\") == 1; display=            \n",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [
+        "boot pc=9ffa word=34b carry=0",
+        "off pc=9ff7 word=313 carry=0",
+        "on pc=8ff9 word=373 carry=0",
+        "on pc=9ff7 word=313 carry=0"
+      ],
+      "critical_key_events": [
+        "KEY on pc=0184 clr_count=2 min_clr=1 held_on=0 key_down=1 kb_state=1 carry=0",
+        "KEY on pc=0185 clr_count=2 min_clr=1 held_on=0 key_down=1 kb_state=1 carry=1"
+      ]
+    },
+    {
+      "model": "41c",
+      "case": "off-on-long",
+      "hold_sim_cycles": 5000,
+      "release_sim_cycles": 200000,
+      "returncode": 1,
+      "application_pass": false,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=1 lcd=1 carry=0 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=1 lcd=0 carry=1 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=2 cold_poll=1 init=1 text=[            ]",
+        "STAGE application-start awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=2 cold_poll=1 init=1 text=[            ]"
+      ],
+      "raw_ram_warnings": [
+        "warning: stray read RAM 100 PF 00 reg 0",
+        "warning: stray read RAM 100 PF 00 reg 0"
+      ],
+      "numeric_observations": [],
+      "stderr": "FAIL 174: read_reg(a,\"Coconut LCD\",\"enable\") == 1; display=            \n",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [
+        "boot pc=9ffa word=34b carry=0",
+        "off pc=9ff7 word=313 carry=0",
+        "on pc=8ff9 word=373 carry=0",
+        "on pc=9ff7 word=313 carry=0"
+      ],
+      "critical_key_events": [
+        "KEY on pc=0184 clr_count=2 min_clr=1 held_on=1 key_down=1 kb_state=1 carry=0",
+        "KEY on pc=0185 clr_count=2 min_clr=1 held_on=1 key_down=1 kb_state=1 carry=1"
+      ]
+    },
+    {
+      "model": "41c",
+      "case": "retry-if-off",
+      "hold_sim_cycles": 600,
+      "release_sim_cycles": 200000,
+      "returncode": 1,
+      "application_pass": false,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=1 lcd=1 carry=0 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=1 lcd=0 carry=1 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=2 cold_poll=1 init=1 text=[            ]",
+        "STAGE on-again awake=1 lcd=0 carry=1 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=1 off_poll=2 cold_poll=1 init=1 text=[            ]",
+        "STAGE on-again awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=2 off_poll=3 cold_poll=1 init=2 text=[            ]",
+        "STAGE application-start awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=2 off_poll=3 cold_poll=1 init=2 text=[            ]"
+      ],
+      "raw_ram_warnings": [
+        "warning: stray read RAM 100 PF 00 reg 0",
+        "warning: stray read RAM 100 PF 00 reg 0"
+      ],
+      "numeric_observations": [],
+      "stderr": "FAIL 174: read_reg(a,\"Coconut LCD\",\"enable\") == 1; display=            \n",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [
+        "boot pc=9ffa word=34b carry=0",
+        "off pc=9ff7 word=313 carry=0",
+        "on pc=8ff9 word=373 carry=0",
+        "on pc=9ff7 word=313 carry=0",
+        "on-again pc=8ff9 word=373 carry=0",
+        "on-again pc=9ff7 word=313 carry=0"
+      ],
+      "critical_key_events": [
+        "KEY on pc=0184 clr_count=2 min_clr=1 held_on=0 key_down=1 kb_state=1 carry=0",
+        "KEY on pc=0185 clr_count=2 min_clr=1 held_on=0 key_down=1 kb_state=1 carry=1",
+        "KEY on-again pc=0184 clr_count=2 min_clr=1 held_on=0 key_down=1 kb_state=1 carry=0",
+        "KEY on-again pc=0185 clr_count=2 min_clr=1 held_on=0 key_down=1 kb_state=1 carry=1"
+      ]
+    },
+    {
+      "model": "41c",
+      "case": "preinitialized-off-on",
+      "hold_sim_cycles": 600,
+      "release_sim_cycles": 200000,
+      "returncode": 1,
+      "application_pass": false,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=1 lcd=1 carry=0 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=0 cold_poll=1 init=1 text=[ 0+J0       ]",
+        "STAGE off awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=1 cold_poll=1 init=1 text=[            ]",
+        "STAGE on awake=1 lcd=0 carry=1 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=1 cold_poll=1 init=1 text=[            ]",
+        "STAGE on awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=2 cold_poll=1 init=2 text=[            ]",
+        "STAGE application-start awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=2 cold_poll=1 init=2 text=[            ]"
+      ],
+      "raw_ram_warnings": [
+        "warning: stray read RAM 100 PF 00 reg 0",
+        "warning: stray read RAM 100 PF 00 reg 0"
+      ],
+      "numeric_observations": [],
+      "stderr": "XEQ -HP 41Z:  0+J0       \nFAIL 174: read_reg(a,\"Coconut LCD\",\"enable\") == 1; display=            \n",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [
+        "boot pc=9ffa word=34b carry=0",
+        "off pc=9ff7 word=313 carry=0",
+        "on pc=8ff9 word=373 carry=0",
+        "on pc=9ff7 word=313 carry=0"
+      ],
+      "critical_key_events": [
+        "KEY on pc=0184 clr_count=2 min_clr=1 held_on=0 key_down=1 kb_state=1 carry=0",
+        "KEY on pc=0185 clr_count=2 min_clr=1 held_on=0 key_down=1 kb_state=1 carry=1"
+      ]
+    },
+    {
+      "model": "41cv",
+      "case": "fresh-no-cycle",
+      "hold_sim_cycles": 600,
+      "release_sim_cycles": 200000,
+      "returncode": 1,
+      "application_pass": false,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE application-start awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]"
+      ],
+      "raw_ram_warnings": [
+        "warning: stray read RAM 200 PF 00 reg 0",
+        "warning: stray read RAM 200 PF 00 reg 0"
+      ],
+      "numeric_observations": [
+        "X=00000000000000 Y=01000000000000 expected=00000000000000/91000000000000"
+      ],
+      "stderr": "XEQ ZINV: NO Z-BUFFER \nFAIL 61: y == imag; display=NO Z-BUFFER \n",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [
+        "boot pc=9ffa word=34b carry=0"
+      ],
+      "critical_key_events": []
+    },
+    {
+      "model": "41cv",
+      "case": "manual-recovery",
+      "hold_sim_cycles": 600,
+      "release_sim_cycles": 200000,
+      "returncode": 0,
+      "application_pass": true,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE application-start awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=1 text=[ 0+J0       ]"
+      ],
+      "raw_ram_warnings": [
+        "warning: stray read RAM 200 PF 00 reg 0",
+        "warning: stray read RAM 200 PF 00 reg 0"
+      ],
+      "numeric_observations": [
+        "X=00000000000000 Y=91000000000000 expected=00000000000000/91000000000000",
+        "X=00000000000000 Y=01000000000000 expected=00000000000000/01000000000000",
+        "X=01000000000000 Y=00000000000000 expected=01000000000000/00000000000000",
+        "X=01000000000000 Y=00000000000000 expected=01000000000000/00000000000000"
+      ],
+      "stderr": "XEQ -HP 41Z:  0+J0       \nXEQ ZINV:  0-J1       \nXEQ LASTZ:  0+J1       \nwarning: interval_init() called more than once\nwarning: interval_init() called more than once\nXEQ Z*:  1+J0       \nXEQ Z*:  1+J0       \n",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [
+        "boot pc=9ffa word=34b carry=0"
+      ],
+      "critical_key_events": []
+    },
+    {
+      "model": "41cv",
+      "case": "stock-off-on",
+      "hold_sim_cycles": 600,
+      "release_sim_cycles": 200000,
+      "returncode": 0,
+      "application_pass": true,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=0 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=0 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=1 lcd=1 carry=0 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=0 cold_poll=0 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=0 init=0 text=[            ]",
+        "STAGE on awake=1 lcd=0 carry=1 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=0 cold_poll=0 init=0 text=[            ]",
+        "STAGE on awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=0 init=0 text=[ 0.0000      ]",
+        "STAGE application-start awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=0 init=0 text=[ 0.0000      ]"
+      ],
+      "raw_ram_warnings": [],
+      "numeric_observations": [
+        "X=03000000000000 Y=00000000000000 expected=03000000000000/00000000000000"
+      ],
+      "stderr": "",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [],
+      "critical_key_events": [
+        "KEY on pc=0184 clr_count=118 min_clr=0 held_on=0 key_down=0 kb_state=0 carry=0",
+        "KEY on pc=0185 clr_count=118 min_clr=0 held_on=0 key_down=0 kb_state=0 carry=0"
+      ]
+    },
+    {
+      "model": "41cv",
+      "case": "off-on-short",
+      "hold_sim_cycles": 1,
+      "release_sim_cycles": 200000,
+      "returncode": 1,
+      "application_pass": false,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=1 lcd=1 carry=0 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=1 lcd=0 carry=1 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=2 cold_poll=1 init=1 text=[            ]",
+        "STAGE application-start awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=2 cold_poll=1 init=1 text=[            ]"
+      ],
+      "raw_ram_warnings": [
+        "warning: stray read RAM 200 PF 00 reg 0",
+        "warning: stray read RAM 200 PF 00 reg 0"
+      ],
+      "numeric_observations": [],
+      "stderr": "FAIL 174: read_reg(a,\"Coconut LCD\",\"enable\") == 1; display=            \n",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [
+        "boot pc=9ffa word=34b carry=0",
+        "off pc=9ff7 word=313 carry=0",
+        "on pc=8ff9 word=373 carry=0",
+        "on pc=9ff7 word=313 carry=0"
+      ],
+      "critical_key_events": [
+        "KEY on pc=0184 clr_count=2 min_clr=1 held_on=0 key_down=1 kb_state=1 carry=0",
+        "KEY on pc=0185 clr_count=2 min_clr=1 held_on=0 key_down=1 kb_state=1 carry=1"
+      ]
+    },
+    {
+      "model": "41cv",
+      "case": "off-on-normal",
+      "hold_sim_cycles": 600,
+      "release_sim_cycles": 200000,
+      "returncode": 1,
+      "application_pass": false,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=1 lcd=1 carry=0 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=1 lcd=0 carry=1 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=2 cold_poll=1 init=1 text=[            ]",
+        "STAGE application-start awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=2 cold_poll=1 init=1 text=[            ]"
+      ],
+      "raw_ram_warnings": [
+        "warning: stray read RAM 200 PF 00 reg 0",
+        "warning: stray read RAM 200 PF 00 reg 0"
+      ],
+      "numeric_observations": [],
+      "stderr": "FAIL 174: read_reg(a,\"Coconut LCD\",\"enable\") == 1; display=            \n",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [
+        "boot pc=9ffa word=34b carry=0",
+        "off pc=9ff7 word=313 carry=0",
+        "on pc=8ff9 word=373 carry=0",
+        "on pc=9ff7 word=313 carry=0"
+      ],
+      "critical_key_events": [
+        "KEY on pc=0184 clr_count=2 min_clr=1 held_on=0 key_down=1 kb_state=1 carry=0",
+        "KEY on pc=0185 clr_count=2 min_clr=1 held_on=0 key_down=1 kb_state=1 carry=1"
+      ]
+    },
+    {
+      "model": "41cv",
+      "case": "off-on-long",
+      "hold_sim_cycles": 5000,
+      "release_sim_cycles": 200000,
+      "returncode": 1,
+      "application_pass": false,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=1 lcd=1 carry=0 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=1 lcd=0 carry=1 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=2 cold_poll=1 init=1 text=[            ]",
+        "STAGE application-start awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=2 cold_poll=1 init=1 text=[            ]"
+      ],
+      "raw_ram_warnings": [
+        "warning: stray read RAM 200 PF 00 reg 0",
+        "warning: stray read RAM 200 PF 00 reg 0"
+      ],
+      "numeric_observations": [],
+      "stderr": "FAIL 174: read_reg(a,\"Coconut LCD\",\"enable\") == 1; display=            \n",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [
+        "boot pc=9ffa word=34b carry=0",
+        "off pc=9ff7 word=313 carry=0",
+        "on pc=8ff9 word=373 carry=0",
+        "on pc=9ff7 word=313 carry=0"
+      ],
+      "critical_key_events": [
+        "KEY on pc=0184 clr_count=2 min_clr=1 held_on=0 key_down=1 kb_state=1 carry=0",
+        "KEY on pc=0185 clr_count=2 min_clr=1 held_on=0 key_down=1 kb_state=1 carry=1"
+      ]
+    },
+    {
+      "model": "41cv",
+      "case": "retry-if-off",
+      "hold_sim_cycles": 600,
+      "release_sim_cycles": 200000,
+      "returncode": 1,
+      "application_pass": false,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=1 lcd=1 carry=0 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=1 lcd=0 carry=1 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=2 cold_poll=1 init=1 text=[            ]",
+        "STAGE on-again awake=1 lcd=0 carry=1 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=1 off_poll=2 cold_poll=1 init=1 text=[            ]",
+        "STAGE on-again awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=2 off_poll=3 cold_poll=1 init=2 text=[            ]",
+        "STAGE application-start awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=2 off_poll=3 cold_poll=1 init=2 text=[            ]"
+      ],
+      "raw_ram_warnings": [
+        "warning: stray read RAM 200 PF 00 reg 0",
+        "warning: stray read RAM 200 PF 00 reg 0"
+      ],
+      "numeric_observations": [],
+      "stderr": "FAIL 174: read_reg(a,\"Coconut LCD\",\"enable\") == 1; display=            \n",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [
+        "boot pc=9ffa word=34b carry=0",
+        "off pc=9ff7 word=313 carry=0",
+        "on pc=8ff9 word=373 carry=0",
+        "on pc=9ff7 word=313 carry=0",
+        "on-again pc=8ff9 word=373 carry=0",
+        "on-again pc=9ff7 word=313 carry=0"
+      ],
+      "critical_key_events": [
+        "KEY on pc=0184 clr_count=2 min_clr=1 held_on=0 key_down=1 kb_state=1 carry=0",
+        "KEY on pc=0185 clr_count=2 min_clr=1 held_on=0 key_down=1 kb_state=1 carry=1",
+        "KEY on-again pc=0184 clr_count=2 min_clr=1 held_on=0 key_down=1 kb_state=1 carry=0",
+        "KEY on-again pc=0185 clr_count=2 min_clr=1 held_on=0 key_down=1 kb_state=1 carry=1"
+      ]
+    },
+    {
+      "model": "41cv",
+      "case": "preinitialized-off-on",
+      "hold_sim_cycles": 600,
+      "release_sim_cycles": 200000,
+      "returncode": 1,
+      "application_pass": false,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=1 lcd=1 carry=0 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=0 cold_poll=1 init=1 text=[ 0+J0       ]",
+        "STAGE off awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=1 cold_poll=1 init=1 text=[            ]",
+        "STAGE on awake=1 lcd=0 carry=1 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=1 cold_poll=1 init=1 text=[            ]",
+        "STAGE on awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=2 cold_poll=1 init=2 text=[            ]",
+        "STAGE application-start awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=2 cold_poll=1 init=2 text=[            ]"
+      ],
+      "raw_ram_warnings": [
+        "warning: stray read RAM 200 PF 00 reg 0",
+        "warning: stray read RAM 200 PF 00 reg 0"
+      ],
+      "numeric_observations": [],
+      "stderr": "XEQ -HP 41Z:  0+J0       \nFAIL 174: read_reg(a,\"Coconut LCD\",\"enable\") == 1; display=            \n",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [
+        "boot pc=9ffa word=34b carry=0",
+        "off pc=9ff7 word=313 carry=0",
+        "on pc=8ff9 word=373 carry=0",
+        "on pc=9ff7 word=313 carry=0"
+      ],
+      "critical_key_events": [
+        "KEY on pc=0184 clr_count=2 min_clr=1 held_on=0 key_down=1 kb_state=1 carry=0",
+        "KEY on pc=0185 clr_count=2 min_clr=1 held_on=0 key_down=1 kb_state=1 carry=1"
+      ]
+    },
+    {
+      "model": "41cx",
+      "case": "fresh-no-cycle",
+      "hold_sim_cycles": 600,
+      "release_sim_cycles": 200000,
+      "returncode": 1,
+      "application_pass": false,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE application-start awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]"
+      ],
+      "raw_ram_warnings": [
+        "warning: stray read RAM 200 PF 00 reg 0",
+        "warning: stray read RAM 200 PF 00 reg 0"
+      ],
+      "numeric_observations": [
+        "X=00000000000000 Y=01000000000000 expected=00000000000000/91000000000000"
+      ],
+      "stderr": "XEQ ZINV: NO Z-BUFFER \nFAIL 61: y == imag; display=NO Z-BUFFER \n",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [
+        "boot pc=9ffa word=34b carry=0"
+      ],
+      "critical_key_events": []
+    },
+    {
+      "model": "41cx",
+      "case": "manual-recovery",
+      "hold_sim_cycles": 600,
+      "release_sim_cycles": 200000,
+      "returncode": 0,
+      "application_pass": true,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE application-start awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=1 text=[ 0+J0       ]"
+      ],
+      "raw_ram_warnings": [
+        "warning: stray read RAM 200 PF 00 reg 0",
+        "warning: stray read RAM 200 PF 00 reg 0"
+      ],
+      "numeric_observations": [
+        "X=00000000000000 Y=91000000000000 expected=00000000000000/91000000000000",
+        "X=00000000000000 Y=01000000000000 expected=00000000000000/01000000000000",
+        "X=01000000000000 Y=00000000000000 expected=01000000000000/00000000000000",
+        "X=01000000000000 Y=00000000000000 expected=01000000000000/00000000000000"
+      ],
+      "stderr": "XEQ -HP 41Z:  0+J0       \nXEQ ZINV:  0-J1       \nXEQ LASTZ:  0+J1       \nwarning: interval_init() called more than once\nwarning: interval_init() called more than once\nXEQ Z*:  1+J0       \nXEQ Z*:  1+J0       \n",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [
+        "boot pc=9ffa word=34b carry=0"
+      ],
+      "critical_key_events": []
+    },
+    {
+      "model": "41cx",
+      "case": "stock-off-on",
+      "hold_sim_cycles": 600,
+      "release_sim_cycles": 200000,
+      "returncode": 0,
+      "application_pass": true,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=0 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=0 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=1 lcd=1 carry=0 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=0 cold_poll=0 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=0 init=0 text=[            ]",
+        "STAGE on awake=1 lcd=0 carry=1 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=0 cold_poll=0 init=0 text=[            ]",
+        "STAGE on awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=0 init=0 text=[ 0.0000      ]",
+        "STAGE application-start awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=0 init=0 text=[ 0.0000      ]"
+      ],
+      "raw_ram_warnings": [],
+      "numeric_observations": [
+        "X=03000000000000 Y=00000000000000 expected=03000000000000/00000000000000"
+      ],
+      "stderr": "",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [],
+      "critical_key_events": [
+        "KEY on pc=0184 clr_count=160 min_clr=0 held_on=0 key_down=0 kb_state=0 carry=0",
+        "KEY on pc=0185 clr_count=160 min_clr=0 held_on=0 key_down=0 kb_state=0 carry=0"
+      ]
+    },
+    {
+      "model": "41cx",
+      "case": "off-on-short",
+      "hold_sim_cycles": 1,
+      "release_sim_cycles": 200000,
+      "returncode": 0,
+      "application_pass": true,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=1 lcd=1 carry=0 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=1 lcd=0 carry=1 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=1 cold_poll=1 init=1 text=[ 0+J0       ]",
+        "STAGE application-start awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=1 cold_poll=1 init=1 text=[ 0+J0       ]"
+      ],
+      "raw_ram_warnings": [
+        "warning: stray read RAM 200 PF 00 reg 0",
+        "warning: stray read RAM 200 PF 00 reg 0"
+      ],
+      "numeric_observations": [
+        "X=00000000000000 Y=91000000000000 expected=00000000000000/91000000000000",
+        "X=00000000000000 Y=01000000000000 expected=00000000000000/01000000000000",
+        "X=01000000000000 Y=00000000000000 expected=01000000000000/00000000000000",
+        "X=01000000000000 Y=00000000000000 expected=01000000000000/00000000000000"
+      ],
+      "stderr": "XEQ ZINV:  0-J1       \nXEQ LASTZ:  0+J1       \nwarning: interval_init() called more than once\nwarning: interval_init() called more than once\nXEQ Z*:  1+J0       \nXEQ Z*:  1+J0       \n",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [
+        "boot pc=9ffa word=34b carry=0",
+        "off pc=9ff7 word=313 carry=0",
+        "on pc=8ff9 word=373 carry=0"
+      ],
+      "critical_key_events": [
+        "KEY on pc=0184 clr_count=13 min_clr=0 held_on=0 key_down=0 kb_state=0 carry=0",
+        "KEY on pc=0185 clr_count=13 min_clr=0 held_on=0 key_down=0 kb_state=0 carry=0"
+      ]
+    },
+    {
+      "model": "41cx",
+      "case": "off-on-normal",
+      "hold_sim_cycles": 600,
+      "release_sim_cycles": 200000,
+      "returncode": 0,
+      "application_pass": true,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=1 lcd=1 carry=0 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=1 lcd=0 carry=1 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=1 cold_poll=1 init=1 text=[ 0+J0       ]",
+        "STAGE application-start awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=1 cold_poll=1 init=1 text=[ 0+J0       ]"
+      ],
+      "raw_ram_warnings": [
+        "warning: stray read RAM 200 PF 00 reg 0",
+        "warning: stray read RAM 200 PF 00 reg 0"
+      ],
+      "numeric_observations": [
+        "X=00000000000000 Y=91000000000000 expected=00000000000000/91000000000000",
+        "X=00000000000000 Y=01000000000000 expected=00000000000000/01000000000000",
+        "X=01000000000000 Y=00000000000000 expected=01000000000000/00000000000000",
+        "X=01000000000000 Y=00000000000000 expected=01000000000000/00000000000000"
+      ],
+      "stderr": "XEQ ZINV:  0-J1       \nXEQ LASTZ:  0+J1       \nwarning: interval_init() called more than once\nwarning: interval_init() called more than once\nXEQ Z*:  1+J0       \nXEQ Z*:  1+J0       \n",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [
+        "boot pc=9ffa word=34b carry=0",
+        "off pc=9ff7 word=313 carry=0",
+        "on pc=8ff9 word=373 carry=0"
+      ],
+      "critical_key_events": [
+        "KEY on pc=0184 clr_count=160 min_clr=0 held_on=0 key_down=0 kb_state=0 carry=0",
+        "KEY on pc=0185 clr_count=160 min_clr=0 held_on=0 key_down=0 kb_state=0 carry=0"
+      ]
+    },
+    {
+      "model": "41cx",
+      "case": "off-on-long",
+      "hold_sim_cycles": 5000,
+      "release_sim_cycles": 200000,
+      "returncode": 0,
+      "application_pass": true,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=1 lcd=1 carry=0 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=1 lcd=0 carry=1 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=1 cold_poll=1 init=1 text=[ 0+J0       ]",
+        "STAGE application-start awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=1 cold_poll=1 init=1 text=[ 0+J0       ]"
+      ],
+      "raw_ram_warnings": [
+        "warning: stray read RAM 200 PF 00 reg 0",
+        "warning: stray read RAM 200 PF 00 reg 0"
+      ],
+      "numeric_observations": [
+        "X=00000000000000 Y=91000000000000 expected=00000000000000/91000000000000",
+        "X=00000000000000 Y=01000000000000 expected=00000000000000/01000000000000",
+        "X=01000000000000 Y=00000000000000 expected=01000000000000/00000000000000",
+        "X=01000000000000 Y=00000000000000 expected=01000000000000/00000000000000"
+      ],
+      "stderr": "XEQ ZINV:  0-J1       \nXEQ LASTZ:  0+J1       \nwarning: interval_init() called more than once\nwarning: interval_init() called more than once\nXEQ Z*:  1+J0       \nXEQ Z*:  1+J0       \n",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [
+        "boot pc=9ffa word=34b carry=0",
+        "off pc=9ff7 word=313 carry=0",
+        "on pc=8ff9 word=373 carry=0"
+      ],
+      "critical_key_events": [
+        "KEY on pc=0184 clr_count=1627 min_clr=0 held_on=0 key_down=0 kb_state=0 carry=0",
+        "KEY on pc=0185 clr_count=1627 min_clr=0 held_on=0 key_down=0 kb_state=0 carry=0"
+      ]
+    },
+    {
+      "model": "41cx",
+      "case": "retry-if-off",
+      "hold_sim_cycles": 600,
+      "release_sim_cycles": 200000,
+      "returncode": 0,
+      "application_pass": true,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=1 lcd=1 carry=0 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=1 lcd=0 carry=1 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=1 cold_poll=1 init=0 text=[            ]",
+        "STAGE on awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=1 cold_poll=1 init=1 text=[ 0+J0       ]",
+        "STAGE application-start awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=1 cold_poll=1 init=1 text=[ 0+J0       ]"
+      ],
+      "raw_ram_warnings": [
+        "warning: stray read RAM 200 PF 00 reg 0",
+        "warning: stray read RAM 200 PF 00 reg 0"
+      ],
+      "numeric_observations": [
+        "X=00000000000000 Y=91000000000000 expected=00000000000000/91000000000000",
+        "X=00000000000000 Y=01000000000000 expected=00000000000000/01000000000000",
+        "X=01000000000000 Y=00000000000000 expected=01000000000000/00000000000000",
+        "X=01000000000000 Y=00000000000000 expected=01000000000000/00000000000000"
+      ],
+      "stderr": "XEQ ZINV:  0-J1       \nXEQ LASTZ:  0+J1       \nwarning: interval_init() called more than once\nwarning: interval_init() called more than once\nXEQ Z*:  1+J0       \nXEQ Z*:  1+J0       \n",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [
+        "boot pc=9ffa word=34b carry=0",
+        "off pc=9ff7 word=313 carry=0",
+        "on pc=8ff9 word=373 carry=0"
+      ],
+      "critical_key_events": [
+        "KEY on pc=0184 clr_count=160 min_clr=0 held_on=0 key_down=0 kb_state=0 carry=0",
+        "KEY on pc=0185 clr_count=160 min_clr=0 held_on=0 key_down=0 kb_state=0 carry=0"
+      ]
+    },
+    {
+      "model": "41cx",
+      "case": "preinitialized-off-on",
+      "hold_sim_cycles": 600,
+      "release_sim_cycles": 200000,
+      "returncode": 0,
+      "application_pass": true,
+      "stages": [
+        "STAGE boot-settled awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[MEMORY LOST ]",
+        "STAGE cleared awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=0 cold_poll=1 init=0 text=[ 0.0000      ]",
+        "STAGE off awake=1 lcd=1 carry=0 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=0 cold_poll=1 init=1 text=[ 0+J0       ]",
+        "STAGE off awake=0 lcd=0 carry=1 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=0 off_poll=1 cold_poll=1 init=1 text=[            ]",
+        "STAGE on awake=1 lcd=0 carry=1 key_down=1 held_on=1 kb_state=1 key_buf=24 deep_poll=0 off_poll=1 cold_poll=1 init=1 text=[            ]",
+        "STAGE on awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=1 cold_poll=1 init=2 text=[ 0+J0       ]",
+        "STAGE application-start awake=0 lcd=1 carry=0 key_down=0 held_on=0 kb_state=0 key_buf=0 deep_poll=1 off_poll=1 cold_poll=1 init=2 text=[ 0+J0       ]"
+      ],
+      "raw_ram_warnings": [
+        "warning: stray read RAM 200 PF 00 reg 0",
+        "warning: stray read RAM 200 PF 00 reg 0"
+      ],
+      "numeric_observations": [
+        "X=00000000000000 Y=91000000000000 expected=00000000000000/91000000000000",
+        "X=00000000000000 Y=01000000000000 expected=00000000000000/01000000000000",
+        "X=01000000000000 Y=00000000000000 expected=01000000000000/00000000000000",
+        "X=01000000000000 Y=00000000000000 expected=01000000000000/00000000000000"
+      ],
+      "stderr": "XEQ -HP 41Z:  0+J0       \nXEQ ZINV:  0-J1       \nXEQ LASTZ:  0+J1       \nwarning: interval_init() called more than once\nwarning: interval_init() called more than once\nXEQ Z*:  1+J0       \nXEQ Z*:  1+J0       \n",
+      "sanitizer_diagnostics_absent": true,
+      "poll_events": [
+        "boot pc=9ffa word=34b carry=0",
+        "off pc=9ff7 word=313 carry=0",
+        "on pc=8ff9 word=373 carry=0"
+      ],
+      "critical_key_events": [
+        "KEY on pc=0184 clr_count=160 min_clr=0 held_on=0 key_down=0 kb_state=0 carry=0",
+        "KEY on pc=0185 clr_count=160 min_clr=0 held_on=0 key_down=0 kb_state=0 carry=0"
+      ]
+    }
+  ],
+  "os_identity": [
+    {
+      "model": "41c",
+      "revision": "GFF",
+      "page_ids": [
+        "G",
+        "F",
+        "F"
+      ],
+      "ncd_sha256": "7d9aa03aebdb1b26a00069217918c7ab1da9022b0be25557295f9849530a5a27",
+      "matching_reference_mod": "NUT-CV-GFF.MOD",
+      "reference_mod_sha256": "962c2fe1dd048846825dcd74adcc3a17d0a5a8d6581e92d175dca0dbeda6d154",
+      "compared_words": 12288,
+      "all_words_identical": true,
+      "base_0000_2fff_sha256_be16": "4f70b98da08faa225ca39695a963dc13b8f6bec1398daa2b4fb575db5dc7da02"
+    },
+    {
+      "model": "41cv",
+      "revision": "GFF",
+      "page_ids": [
+        "G",
+        "F",
+        "F"
+      ],
+      "ncd_sha256": "fdd2eb72a37962c3753861c38b70cfdcb45b396446291231558c60ba69b5508b",
+      "matching_reference_mod": "NUT-CV-GFF.MOD",
+      "reference_mod_sha256": "962c2fe1dd048846825dcd74adcc3a17d0a5a8d6581e92d175dca0dbeda6d154",
+      "compared_words": 12288,
+      "all_words_identical": true,
+      "base_0000_2fff_sha256_be16": "4f70b98da08faa225ca39695a963dc13b8f6bec1398daa2b4fb575db5dc7da02"
+    },
+    {
+      "model": "41cx",
+      "revision": "NFL (module page IDs)",
+      "page_ids": [
+        "N",
+        "F",
+        "L",
+        "EF2D",
+        "TM2C",
+        "TMXC"
+      ],
+      "ncd_sha256": "d1c8ebc99b270fd66b2d8bb383352461f41a2fae0ffd764dccfab387f8de616f",
+      "matching_reference_mod": "NUT-CX.MOD",
+      "reference_mod_sha256": "ccaf3f77f1e1237ea26f7dcab4ca23c497afcc149d8132964626cbab3b194d6b",
+      "compared_words": 24576,
+      "all_words_identical": true,
+      "base_0000_2fff_sha256_be16": "a013cb0d3eb083c2647252c781cd3e5f3c0334c52ddd0f6f9ab281f1d80ae311"
+    }
+  ],
+  "module_sha256": "07cf95434342855ed6d6c91b4b26d5fa700632e32a787f6c42cb1d624cdf3e0b",
+  "manual_sha256": "4506ee95fc00cfd538674aab0b51c65d9517ab31d9c09c17ab43be7256edc9d9",
+  "source_hashes": {
+    "tests/v41_41z_application.c": "f147b81ffb0371f3f581a32f48a1e69f5f7b885d06f9429f7c8f788716e7f0cd",
+    "tools/test_v41_41z_startup.py": "d104fe95999d04e276b30641feb7adb3a09767cab5ad5347a871e9b09d1d07c7",
+    "src/proc_nut.c": "4a439e81aebeed473afd09882279fe39a1ceb30de67031d3e357267a2adb11c5",
+    "native/app.c": "297dee16908b6456e126f0d71f59fc13968c34acb4bc2d99cdede3941e130fdf"
+  },
+  "v41_source_only_hashes": {
+    "HP41Keyboard.cpp": "54cc68d4a324d3de85f6b60d9f5c8bf661834dd37143889c2432982d3c8f3007",
+    "HP41Kernel.cpp": "40fc1a36972be281f4c43a32240c847ca40ab5ed0b41458b4ab06eccaab28590"
+  },
+  "evidence_sha256": {
+    "native": {
+      "41c-fresh-no-cycle/after-init.xml": "7b145c43e8ece2951fc22bf60df0fe97eb559bf3cd5e76cab0ad3b99e49fafd7",
+      "41c-fresh-no-cycle/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41c-fresh-no-cycle/poll-trace.txt": "5d582a5fa97bf4832babba9afe4e1a2c2d38879a0aee897a137551592e897ae3",
+      "41c-fresh-no-cycle/stderr.log": "e0b07b4ea56471fe244f10a9627682b1e007089374e3f16be1bfcb8dd201c1a6",
+      "41c-fresh-no-cycle/stdout.log": "e4f96cf7a5d1d9008ae90bfc2a3340d3e8efd9d6bb017e274d4342935b5d0c15",
+      "41c-manual-recovery/after-init.xml": "37010c8c487bf058f1ea59c3d6e7260b3a7b12553b7fe6863abae3da1496f71e",
+      "41c-manual-recovery/before-multiply.xml": "7a2e458468ef18a8c7ac151063e9dd0c49401bf3905c458893ab39849d61ca30",
+      "41c-manual-recovery/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41c-manual-recovery/poll-trace.txt": "5d582a5fa97bf4832babba9afe4e1a2c2d38879a0aee897a137551592e897ae3",
+      "41c-manual-recovery/stderr.log": "37afa7ba4abcc435cc82fc03ad649bd9d8653a3660c5b0e891dadd3a10c1a1d3",
+      "41c-manual-recovery/stdout.log": "eb92859f7ae941ee78ce29a9730b6fbb32b52571ff235c260cae0940dcb7302d",
+      "41c-off-on-long/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41c-off-on-long/poll-trace.txt": "a58bdd5b0a05c6f11850722e4e1827190ea7f3e1467ecb116491c8ec8222dafa",
+      "41c-off-on-long/stderr.log": "d8dfa889095ed0c0586e2cb1cdf5d0aab7081ab61466efd567cffd42523e10a1",
+      "41c-off-on-long/stdout.log": "8f0bddf1a75291c75cc28442a5c4ae6cd87c5cbe5276960d75457c0fcebd5060",
+      "41c-off-on-normal/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41c-off-on-normal/poll-trace.txt": "3e03128f743e05669cb99b723ae8c44a33cde3a035da2a6ec7cb90ac3df239c1",
+      "41c-off-on-normal/stderr.log": "d8dfa889095ed0c0586e2cb1cdf5d0aab7081ab61466efd567cffd42523e10a1",
+      "41c-off-on-normal/stdout.log": "8f0bddf1a75291c75cc28442a5c4ae6cd87c5cbe5276960d75457c0fcebd5060",
+      "41c-off-on-short/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41c-off-on-short/poll-trace.txt": "5176d19ec10dd797d549dda0b6b4ba9d42bbd94dbb62cce03b0803bd0cf15633",
+      "41c-off-on-short/stderr.log": "d8dfa889095ed0c0586e2cb1cdf5d0aab7081ab61466efd567cffd42523e10a1",
+      "41c-off-on-short/stdout.log": "8f0bddf1a75291c75cc28442a5c4ae6cd87c5cbe5276960d75457c0fcebd5060",
+      "41c-preinitialized-off-on/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41c-preinitialized-off-on/poll-trace.txt": "04b94c3862f35317db3aae9c46f07358ad61a76260a70ad4a5d17d03801be7b1",
+      "41c-preinitialized-off-on/stderr.log": "2ca57b3e4ba1a4840928520e987d114bfd872204d58c1fcbb0c32f3e73884bfb",
+      "41c-preinitialized-off-on/stdout.log": "902a5b31bb11f8d408090e1b994f597bfa463383d6e5cb544c97043620c40b21",
+      "41c-retry-if-off/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41c-retry-if-off/poll-trace.txt": "859495d7fa64eef6fcbf812f8b0d80833687942b883630008f1ea211448d5aed",
+      "41c-retry-if-off/stderr.log": "d8dfa889095ed0c0586e2cb1cdf5d0aab7081ab61466efd567cffd42523e10a1",
+      "41c-retry-if-off/stdout.log": "8e74cb092b0d295caff88f191cdb4e0327d5389c34b9429095c3ef784dcb8400",
+      "41c-stock-off-on/module-report.txt": "fa4b964ea5da1459333d4f1302cdd009fa1c71b3d4adb47f9c85fb2199bdae68",
+      "41c-stock-off-on/poll-trace.txt": "dc2d92ec1180aca227c6d1f300005806ecc31ab3a62677dbac78ceae10aa84cd",
+      "41c-stock-off-on/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "41c-stock-off-on/stdout.log": "92adaebc663e13f25aefecdcdbf8697f95d07cfcf7b6e5a1518642c0633201ca",
+      "41cv-fresh-no-cycle/after-init.xml": "e167c91003ab0b916cc9cd5064d58dba53406a19ae8b2e1c80d398254922b7db",
+      "41cv-fresh-no-cycle/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41cv-fresh-no-cycle/poll-trace.txt": "5d582a5fa97bf4832babba9afe4e1a2c2d38879a0aee897a137551592e897ae3",
+      "41cv-fresh-no-cycle/stderr.log": "e0b07b4ea56471fe244f10a9627682b1e007089374e3f16be1bfcb8dd201c1a6",
+      "41cv-fresh-no-cycle/stdout.log": "0c6af2d2cf6c94e86da38e77c2c0b91ef45a9042d11830fa16c3f11298f5c79c",
+      "41cv-manual-recovery/after-init.xml": "6fb2f940bc2351d5fb1681f6281eadf382e2dd2484ef9050bd51c00fba318276",
+      "41cv-manual-recovery/before-multiply.xml": "6429b4a04c6ec6bbd33b6382254d6488153491c950115340150d73dcc0b60f3d",
+      "41cv-manual-recovery/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41cv-manual-recovery/poll-trace.txt": "5d582a5fa97bf4832babba9afe4e1a2c2d38879a0aee897a137551592e897ae3",
+      "41cv-manual-recovery/stderr.log": "37afa7ba4abcc435cc82fc03ad649bd9d8653a3660c5b0e891dadd3a10c1a1d3",
+      "41cv-manual-recovery/stdout.log": "12af3e4c9d2be690287b18efad7ef526ae85b7040317b116f601134ff1339098",
+      "41cv-off-on-long/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41cv-off-on-long/poll-trace.txt": "04b94c3862f35317db3aae9c46f07358ad61a76260a70ad4a5d17d03801be7b1",
+      "41cv-off-on-long/stderr.log": "d8dfa889095ed0c0586e2cb1cdf5d0aab7081ab61466efd567cffd42523e10a1",
+      "41cv-off-on-long/stdout.log": "fecda838e0d1c7532e7463354476c4d3bde38de15ccd0758e4c1e25a7af2fd47",
+      "41cv-off-on-normal/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41cv-off-on-normal/poll-trace.txt": "2a22dd663b4000cd2564f7622c09f99964af9c5e8d69abcd051db2753b289983",
+      "41cv-off-on-normal/stderr.log": "d8dfa889095ed0c0586e2cb1cdf5d0aab7081ab61466efd567cffd42523e10a1",
+      "41cv-off-on-normal/stdout.log": "fecda838e0d1c7532e7463354476c4d3bde38de15ccd0758e4c1e25a7af2fd47",
+      "41cv-off-on-short/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41cv-off-on-short/poll-trace.txt": "5176d19ec10dd797d549dda0b6b4ba9d42bbd94dbb62cce03b0803bd0cf15633",
+      "41cv-off-on-short/stderr.log": "d8dfa889095ed0c0586e2cb1cdf5d0aab7081ab61466efd567cffd42523e10a1",
+      "41cv-off-on-short/stdout.log": "fecda838e0d1c7532e7463354476c4d3bde38de15ccd0758e4c1e25a7af2fd47",
+      "41cv-preinitialized-off-on/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41cv-preinitialized-off-on/poll-trace.txt": "04b94c3862f35317db3aae9c46f07358ad61a76260a70ad4a5d17d03801be7b1",
+      "41cv-preinitialized-off-on/stderr.log": "2ca57b3e4ba1a4840928520e987d114bfd872204d58c1fcbb0c32f3e73884bfb",
+      "41cv-preinitialized-off-on/stdout.log": "870f7f279981b23662e5dfd853095055613b92ab95792c863ff040c8fcaedba6",
+      "41cv-retry-if-off/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41cv-retry-if-off/poll-trace.txt": "859495d7fa64eef6fcbf812f8b0d80833687942b883630008f1ea211448d5aed",
+      "41cv-retry-if-off/stderr.log": "d8dfa889095ed0c0586e2cb1cdf5d0aab7081ab61466efd567cffd42523e10a1",
+      "41cv-retry-if-off/stdout.log": "044f6f369f9a4cc8471dc358b53afb7485ccca1b9eaf2bbf2d6e1417b3028907",
+      "41cv-stock-off-on/module-report.txt": "fa4b964ea5da1459333d4f1302cdd009fa1c71b3d4adb47f9c85fb2199bdae68",
+      "41cv-stock-off-on/poll-trace.txt": "dc2d92ec1180aca227c6d1f300005806ecc31ab3a62677dbac78ceae10aa84cd",
+      "41cv-stock-off-on/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "41cv-stock-off-on/stdout.log": "92adaebc663e13f25aefecdcdbf8697f95d07cfcf7b6e5a1518642c0633201ca",
+      "41cx-fresh-no-cycle/after-init.xml": "d80544a374500fa81de388ed79eaeb85a10dbf00dc7f5be9857ff8a760dfd4b3",
+      "41cx-fresh-no-cycle/module-report.txt": "832ba7523d908656e3c92e8f0d2646702cfa5198e885ced9e5bd66b46fb5c50a",
+      "41cx-fresh-no-cycle/poll-trace.txt": "5d582a5fa97bf4832babba9afe4e1a2c2d38879a0aee897a137551592e897ae3",
+      "41cx-fresh-no-cycle/stderr.log": "e0b07b4ea56471fe244f10a9627682b1e007089374e3f16be1bfcb8dd201c1a6",
+      "41cx-fresh-no-cycle/stdout.log": "0c6af2d2cf6c94e86da38e77c2c0b91ef45a9042d11830fa16c3f11298f5c79c",
+      "41cx-manual-recovery/after-init.xml": "37c96b3c5a6b96487801438cfb00dddb2d43517435a41ba7922187df876ec7cf",
+      "41cx-manual-recovery/before-multiply.xml": "2feae811153fe3f780c0d8cda81fb45234732349c17115dcdf580cb6fc5630cb",
+      "41cx-manual-recovery/module-report.txt": "832ba7523d908656e3c92e8f0d2646702cfa5198e885ced9e5bd66b46fb5c50a",
+      "41cx-manual-recovery/poll-trace.txt": "5d582a5fa97bf4832babba9afe4e1a2c2d38879a0aee897a137551592e897ae3",
+      "41cx-manual-recovery/stderr.log": "37afa7ba4abcc435cc82fc03ad649bd9d8653a3660c5b0e891dadd3a10c1a1d3",
+      "41cx-manual-recovery/stdout.log": "12af3e4c9d2be690287b18efad7ef526ae85b7040317b116f601134ff1339098",
+      "41cx-off-on-long/after-init.xml": "89ba2a0ebcff3b1f0a810b21a77320f9760c7bed682495a6d11e0f2cce514f5b",
+      "41cx-off-on-long/before-multiply.xml": "553acdbcd055a15e81e3263f6b6e07a0208a3dbada6f389bbd12071ea123e3a2",
+      "41cx-off-on-long/module-report.txt": "832ba7523d908656e3c92e8f0d2646702cfa5198e885ced9e5bd66b46fb5c50a",
+      "41cx-off-on-long/poll-trace.txt": "7e74666d5c8d9afaf86d25c80113c723de46167befeaf45cceccb3a9fbed332a",
+      "41cx-off-on-long/stderr.log": "021a1332957a3ed22fa98c70d4602af74820eba3971d7d59971abe0af2b6251e",
+      "41cx-off-on-long/stdout.log": "b4070fc72a4afddfa69dc4e0bcf82892ee416aff3adf3cffa8c5c3183592d2e6",
+      "41cx-off-on-normal/after-init.xml": "b127c441f4699401aebff204393665d3829c9f7cc2a79f4dce79c46bea7d8481",
+      "41cx-off-on-normal/before-multiply.xml": "b4cf678dc5bc9191032624f10b1bd7e2b307cb002cf6d699903739800929349c",
+      "41cx-off-on-normal/module-report.txt": "832ba7523d908656e3c92e8f0d2646702cfa5198e885ced9e5bd66b46fb5c50a",
+      "41cx-off-on-normal/poll-trace.txt": "8b05f491732e40f92b89d833b0f2d6d6b53aaa8f37a8a9dc8a1ec8bc0c5c67c6",
+      "41cx-off-on-normal/stderr.log": "021a1332957a3ed22fa98c70d4602af74820eba3971d7d59971abe0af2b6251e",
+      "41cx-off-on-normal/stdout.log": "b4070fc72a4afddfa69dc4e0bcf82892ee416aff3adf3cffa8c5c3183592d2e6",
+      "41cx-off-on-short/after-init.xml": "4dcc46413188f53883eaf1089761ada96f2345998ad235dd64978d9d8e5c3254",
+      "41cx-off-on-short/before-multiply.xml": "8abb6809313db72c52100b581dacdb03a433af8be81a927bccceb4af9165740f",
+      "41cx-off-on-short/module-report.txt": "832ba7523d908656e3c92e8f0d2646702cfa5198e885ced9e5bd66b46fb5c50a",
+      "41cx-off-on-short/poll-trace.txt": "215e6e630900ae68439d4c971d311fcfa13bb57fb16e1a58f34be47bc88f9a8f",
+      "41cx-off-on-short/stderr.log": "021a1332957a3ed22fa98c70d4602af74820eba3971d7d59971abe0af2b6251e",
+      "41cx-off-on-short/stdout.log": "b4070fc72a4afddfa69dc4e0bcf82892ee416aff3adf3cffa8c5c3183592d2e6",
+      "41cx-preinitialized-off-on/after-init.xml": "5299ea8eb2639d59f1515ea50f603fd620ece8f3cbc7126dbb7f3d68c42c7ca5",
+      "41cx-preinitialized-off-on/before-multiply.xml": "6ea6f27b012b8dd0cef722e14c4ab66f34e9539af4620a067aed4f2470694dee",
+      "41cx-preinitialized-off-on/module-report.txt": "832ba7523d908656e3c92e8f0d2646702cfa5198e885ced9e5bd66b46fb5c50a",
+      "41cx-preinitialized-off-on/poll-trace.txt": "2d33981ffcbdaea3103c0ef0875068d8c399900c8850318351b99d6b21122d71",
+      "41cx-preinitialized-off-on/stderr.log": "37afa7ba4abcc435cc82fc03ad649bd9d8653a3660c5b0e891dadd3a10c1a1d3",
+      "41cx-preinitialized-off-on/stdout.log": "0a5d5432663441991e8e0f935f42cb8064a2ce3d47b1e1565ca3639c868a7c19",
+      "41cx-retry-if-off/after-init.xml": "b127c441f4699401aebff204393665d3829c9f7cc2a79f4dce79c46bea7d8481",
+      "41cx-retry-if-off/before-multiply.xml": "b4cf678dc5bc9191032624f10b1bd7e2b307cb002cf6d699903739800929349c",
+      "41cx-retry-if-off/module-report.txt": "832ba7523d908656e3c92e8f0d2646702cfa5198e885ced9e5bd66b46fb5c50a",
+      "41cx-retry-if-off/poll-trace.txt": "2d33981ffcbdaea3103c0ef0875068d8c399900c8850318351b99d6b21122d71",
+      "41cx-retry-if-off/stderr.log": "021a1332957a3ed22fa98c70d4602af74820eba3971d7d59971abe0af2b6251e",
+      "41cx-retry-if-off/stdout.log": "b4070fc72a4afddfa69dc4e0bcf82892ee416aff3adf3cffa8c5c3183592d2e6",
+      "41cx-stock-off-on/module-report.txt": "938cb9d107fe30cb96f6ea94d8fb20d3f502dfd4234430f6181ce80294f2936d",
+      "41cx-stock-off-on/poll-trace.txt": "91a55dfd356a0283bff7c9c77b273a7c5563396cbeb061ac90064d634e050628",
+      "41cx-stock-off-on/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "41cx-stock-off-on/stdout.log": "92adaebc663e13f25aefecdcdbf8697f95d07cfcf7b6e5a1518642c0633201ca",
+      "results.json": "c7702c4bbab9a373ef5fb1f13ab1ac1956bc5223db78025347561d3b52d234e4"
+    },
+    "sanitizers": {
+      "41c-fresh-no-cycle/after-init.xml": "7b145c43e8ece2951fc22bf60df0fe97eb559bf3cd5e76cab0ad3b99e49fafd7",
+      "41c-fresh-no-cycle/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41c-fresh-no-cycle/poll-trace.txt": "5d582a5fa97bf4832babba9afe4e1a2c2d38879a0aee897a137551592e897ae3",
+      "41c-fresh-no-cycle/stderr.log": "e0b07b4ea56471fe244f10a9627682b1e007089374e3f16be1bfcb8dd201c1a6",
+      "41c-fresh-no-cycle/stdout.log": "e4f96cf7a5d1d9008ae90bfc2a3340d3e8efd9d6bb017e274d4342935b5d0c15",
+      "41c-manual-recovery/after-init.xml": "37010c8c487bf058f1ea59c3d6e7260b3a7b12553b7fe6863abae3da1496f71e",
+      "41c-manual-recovery/before-multiply.xml": "7a2e458468ef18a8c7ac151063e9dd0c49401bf3905c458893ab39849d61ca30",
+      "41c-manual-recovery/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41c-manual-recovery/poll-trace.txt": "5d582a5fa97bf4832babba9afe4e1a2c2d38879a0aee897a137551592e897ae3",
+      "41c-manual-recovery/stderr.log": "37afa7ba4abcc435cc82fc03ad649bd9d8653a3660c5b0e891dadd3a10c1a1d3",
+      "41c-manual-recovery/stdout.log": "eb92859f7ae941ee78ce29a9730b6fbb32b52571ff235c260cae0940dcb7302d",
+      "41c-off-on-long/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41c-off-on-long/poll-trace.txt": "a58bdd5b0a05c6f11850722e4e1827190ea7f3e1467ecb116491c8ec8222dafa",
+      "41c-off-on-long/stderr.log": "d8dfa889095ed0c0586e2cb1cdf5d0aab7081ab61466efd567cffd42523e10a1",
+      "41c-off-on-long/stdout.log": "8f0bddf1a75291c75cc28442a5c4ae6cd87c5cbe5276960d75457c0fcebd5060",
+      "41c-off-on-normal/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41c-off-on-normal/poll-trace.txt": "3e03128f743e05669cb99b723ae8c44a33cde3a035da2a6ec7cb90ac3df239c1",
+      "41c-off-on-normal/stderr.log": "d8dfa889095ed0c0586e2cb1cdf5d0aab7081ab61466efd567cffd42523e10a1",
+      "41c-off-on-normal/stdout.log": "8f0bddf1a75291c75cc28442a5c4ae6cd87c5cbe5276960d75457c0fcebd5060",
+      "41c-off-on-short/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41c-off-on-short/poll-trace.txt": "5176d19ec10dd797d549dda0b6b4ba9d42bbd94dbb62cce03b0803bd0cf15633",
+      "41c-off-on-short/stderr.log": "d8dfa889095ed0c0586e2cb1cdf5d0aab7081ab61466efd567cffd42523e10a1",
+      "41c-off-on-short/stdout.log": "8f0bddf1a75291c75cc28442a5c4ae6cd87c5cbe5276960d75457c0fcebd5060",
+      "41c-preinitialized-off-on/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41c-preinitialized-off-on/poll-trace.txt": "04b94c3862f35317db3aae9c46f07358ad61a76260a70ad4a5d17d03801be7b1",
+      "41c-preinitialized-off-on/stderr.log": "2ca57b3e4ba1a4840928520e987d114bfd872204d58c1fcbb0c32f3e73884bfb",
+      "41c-preinitialized-off-on/stdout.log": "902a5b31bb11f8d408090e1b994f597bfa463383d6e5cb544c97043620c40b21",
+      "41c-retry-if-off/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41c-retry-if-off/poll-trace.txt": "859495d7fa64eef6fcbf812f8b0d80833687942b883630008f1ea211448d5aed",
+      "41c-retry-if-off/stderr.log": "d8dfa889095ed0c0586e2cb1cdf5d0aab7081ab61466efd567cffd42523e10a1",
+      "41c-retry-if-off/stdout.log": "8e74cb092b0d295caff88f191cdb4e0327d5389c34b9429095c3ef784dcb8400",
+      "41c-stock-off-on/module-report.txt": "fa4b964ea5da1459333d4f1302cdd009fa1c71b3d4adb47f9c85fb2199bdae68",
+      "41c-stock-off-on/poll-trace.txt": "dc2d92ec1180aca227c6d1f300005806ecc31ab3a62677dbac78ceae10aa84cd",
+      "41c-stock-off-on/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "41c-stock-off-on/stdout.log": "92adaebc663e13f25aefecdcdbf8697f95d07cfcf7b6e5a1518642c0633201ca",
+      "41cv-fresh-no-cycle/after-init.xml": "e167c91003ab0b916cc9cd5064d58dba53406a19ae8b2e1c80d398254922b7db",
+      "41cv-fresh-no-cycle/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41cv-fresh-no-cycle/poll-trace.txt": "5d582a5fa97bf4832babba9afe4e1a2c2d38879a0aee897a137551592e897ae3",
+      "41cv-fresh-no-cycle/stderr.log": "e0b07b4ea56471fe244f10a9627682b1e007089374e3f16be1bfcb8dd201c1a6",
+      "41cv-fresh-no-cycle/stdout.log": "0c6af2d2cf6c94e86da38e77c2c0b91ef45a9042d11830fa16c3f11298f5c79c",
+      "41cv-manual-recovery/after-init.xml": "6fb2f940bc2351d5fb1681f6281eadf382e2dd2484ef9050bd51c00fba318276",
+      "41cv-manual-recovery/before-multiply.xml": "6429b4a04c6ec6bbd33b6382254d6488153491c950115340150d73dcc0b60f3d",
+      "41cv-manual-recovery/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41cv-manual-recovery/poll-trace.txt": "5d582a5fa97bf4832babba9afe4e1a2c2d38879a0aee897a137551592e897ae3",
+      "41cv-manual-recovery/stderr.log": "37afa7ba4abcc435cc82fc03ad649bd9d8653a3660c5b0e891dadd3a10c1a1d3",
+      "41cv-manual-recovery/stdout.log": "12af3e4c9d2be690287b18efad7ef526ae85b7040317b116f601134ff1339098",
+      "41cv-off-on-long/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41cv-off-on-long/poll-trace.txt": "04b94c3862f35317db3aae9c46f07358ad61a76260a70ad4a5d17d03801be7b1",
+      "41cv-off-on-long/stderr.log": "d8dfa889095ed0c0586e2cb1cdf5d0aab7081ab61466efd567cffd42523e10a1",
+      "41cv-off-on-long/stdout.log": "fecda838e0d1c7532e7463354476c4d3bde38de15ccd0758e4c1e25a7af2fd47",
+      "41cv-off-on-normal/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41cv-off-on-normal/poll-trace.txt": "2a22dd663b4000cd2564f7622c09f99964af9c5e8d69abcd051db2753b289983",
+      "41cv-off-on-normal/stderr.log": "d8dfa889095ed0c0586e2cb1cdf5d0aab7081ab61466efd567cffd42523e10a1",
+      "41cv-off-on-normal/stdout.log": "fecda838e0d1c7532e7463354476c4d3bde38de15ccd0758e4c1e25a7af2fd47",
+      "41cv-off-on-short/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41cv-off-on-short/poll-trace.txt": "5176d19ec10dd797d549dda0b6b4ba9d42bbd94dbb62cce03b0803bd0cf15633",
+      "41cv-off-on-short/stderr.log": "d8dfa889095ed0c0586e2cb1cdf5d0aab7081ab61466efd567cffd42523e10a1",
+      "41cv-off-on-short/stdout.log": "fecda838e0d1c7532e7463354476c4d3bde38de15ccd0758e4c1e25a7af2fd47",
+      "41cv-preinitialized-off-on/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41cv-preinitialized-off-on/poll-trace.txt": "04b94c3862f35317db3aae9c46f07358ad61a76260a70ad4a5d17d03801be7b1",
+      "41cv-preinitialized-off-on/stderr.log": "2ca57b3e4ba1a4840928520e987d114bfd872204d58c1fcbb0c32f3e73884bfb",
+      "41cv-preinitialized-off-on/stdout.log": "870f7f279981b23662e5dfd853095055613b92ab95792c863ff040c8fcaedba6",
+      "41cv-retry-if-off/module-report.txt": "b1522e89b857b45c5e79f5b9b5ee0d58b4f598bb8dd65e8302300cc168220e06",
+      "41cv-retry-if-off/poll-trace.txt": "859495d7fa64eef6fcbf812f8b0d80833687942b883630008f1ea211448d5aed",
+      "41cv-retry-if-off/stderr.log": "d8dfa889095ed0c0586e2cb1cdf5d0aab7081ab61466efd567cffd42523e10a1",
+      "41cv-retry-if-off/stdout.log": "044f6f369f9a4cc8471dc358b53afb7485ccca1b9eaf2bbf2d6e1417b3028907",
+      "41cv-stock-off-on/module-report.txt": "fa4b964ea5da1459333d4f1302cdd009fa1c71b3d4adb47f9c85fb2199bdae68",
+      "41cv-stock-off-on/poll-trace.txt": "dc2d92ec1180aca227c6d1f300005806ecc31ab3a62677dbac78ceae10aa84cd",
+      "41cv-stock-off-on/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "41cv-stock-off-on/stdout.log": "92adaebc663e13f25aefecdcdbf8697f95d07cfcf7b6e5a1518642c0633201ca",
+      "41cx-fresh-no-cycle/after-init.xml": "d80544a374500fa81de388ed79eaeb85a10dbf00dc7f5be9857ff8a760dfd4b3",
+      "41cx-fresh-no-cycle/module-report.txt": "832ba7523d908656e3c92e8f0d2646702cfa5198e885ced9e5bd66b46fb5c50a",
+      "41cx-fresh-no-cycle/poll-trace.txt": "5d582a5fa97bf4832babba9afe4e1a2c2d38879a0aee897a137551592e897ae3",
+      "41cx-fresh-no-cycle/stderr.log": "e0b07b4ea56471fe244f10a9627682b1e007089374e3f16be1bfcb8dd201c1a6",
+      "41cx-fresh-no-cycle/stdout.log": "0c6af2d2cf6c94e86da38e77c2c0b91ef45a9042d11830fa16c3f11298f5c79c",
+      "41cx-manual-recovery/after-init.xml": "37c96b3c5a6b96487801438cfb00dddb2d43517435a41ba7922187df876ec7cf",
+      "41cx-manual-recovery/before-multiply.xml": "2feae811153fe3f780c0d8cda81fb45234732349c17115dcdf580cb6fc5630cb",
+      "41cx-manual-recovery/module-report.txt": "832ba7523d908656e3c92e8f0d2646702cfa5198e885ced9e5bd66b46fb5c50a",
+      "41cx-manual-recovery/poll-trace.txt": "5d582a5fa97bf4832babba9afe4e1a2c2d38879a0aee897a137551592e897ae3",
+      "41cx-manual-recovery/stderr.log": "37afa7ba4abcc435cc82fc03ad649bd9d8653a3660c5b0e891dadd3a10c1a1d3",
+      "41cx-manual-recovery/stdout.log": "12af3e4c9d2be690287b18efad7ef526ae85b7040317b116f601134ff1339098",
+      "41cx-off-on-long/after-init.xml": "89ba2a0ebcff3b1f0a810b21a77320f9760c7bed682495a6d11e0f2cce514f5b",
+      "41cx-off-on-long/before-multiply.xml": "553acdbcd055a15e81e3263f6b6e07a0208a3dbada6f389bbd12071ea123e3a2",
+      "41cx-off-on-long/module-report.txt": "832ba7523d908656e3c92e8f0d2646702cfa5198e885ced9e5bd66b46fb5c50a",
+      "41cx-off-on-long/poll-trace.txt": "7e74666d5c8d9afaf86d25c80113c723de46167befeaf45cceccb3a9fbed332a",
+      "41cx-off-on-long/stderr.log": "021a1332957a3ed22fa98c70d4602af74820eba3971d7d59971abe0af2b6251e",
+      "41cx-off-on-long/stdout.log": "b4070fc72a4afddfa69dc4e0bcf82892ee416aff3adf3cffa8c5c3183592d2e6",
+      "41cx-off-on-normal/after-init.xml": "b127c441f4699401aebff204393665d3829c9f7cc2a79f4dce79c46bea7d8481",
+      "41cx-off-on-normal/before-multiply.xml": "b4cf678dc5bc9191032624f10b1bd7e2b307cb002cf6d699903739800929349c",
+      "41cx-off-on-normal/module-report.txt": "832ba7523d908656e3c92e8f0d2646702cfa5198e885ced9e5bd66b46fb5c50a",
+      "41cx-off-on-normal/poll-trace.txt": "8b05f491732e40f92b89d833b0f2d6d6b53aaa8f37a8a9dc8a1ec8bc0c5c67c6",
+      "41cx-off-on-normal/stderr.log": "021a1332957a3ed22fa98c70d4602af74820eba3971d7d59971abe0af2b6251e",
+      "41cx-off-on-normal/stdout.log": "b4070fc72a4afddfa69dc4e0bcf82892ee416aff3adf3cffa8c5c3183592d2e6",
+      "41cx-off-on-short/after-init.xml": "4dcc46413188f53883eaf1089761ada96f2345998ad235dd64978d9d8e5c3254",
+      "41cx-off-on-short/before-multiply.xml": "8abb6809313db72c52100b581dacdb03a433af8be81a927bccceb4af9165740f",
+      "41cx-off-on-short/module-report.txt": "832ba7523d908656e3c92e8f0d2646702cfa5198e885ced9e5bd66b46fb5c50a",
+      "41cx-off-on-short/poll-trace.txt": "215e6e630900ae68439d4c971d311fcfa13bb57fb16e1a58f34be47bc88f9a8f",
+      "41cx-off-on-short/stderr.log": "021a1332957a3ed22fa98c70d4602af74820eba3971d7d59971abe0af2b6251e",
+      "41cx-off-on-short/stdout.log": "b4070fc72a4afddfa69dc4e0bcf82892ee416aff3adf3cffa8c5c3183592d2e6",
+      "41cx-preinitialized-off-on/after-init.xml": "5299ea8eb2639d59f1515ea50f603fd620ece8f3cbc7126dbb7f3d68c42c7ca5",
+      "41cx-preinitialized-off-on/before-multiply.xml": "6ea6f27b012b8dd0cef722e14c4ab66f34e9539af4620a067aed4f2470694dee",
+      "41cx-preinitialized-off-on/module-report.txt": "832ba7523d908656e3c92e8f0d2646702cfa5198e885ced9e5bd66b46fb5c50a",
+      "41cx-preinitialized-off-on/poll-trace.txt": "2d33981ffcbdaea3103c0ef0875068d8c399900c8850318351b99d6b21122d71",
+      "41cx-preinitialized-off-on/stderr.log": "37afa7ba4abcc435cc82fc03ad649bd9d8653a3660c5b0e891dadd3a10c1a1d3",
+      "41cx-preinitialized-off-on/stdout.log": "0a5d5432663441991e8e0f935f42cb8064a2ce3d47b1e1565ca3639c868a7c19",
+      "41cx-retry-if-off/after-init.xml": "b127c441f4699401aebff204393665d3829c9f7cc2a79f4dce79c46bea7d8481",
+      "41cx-retry-if-off/before-multiply.xml": "b4cf678dc5bc9191032624f10b1bd7e2b307cb002cf6d699903739800929349c",
+      "41cx-retry-if-off/module-report.txt": "832ba7523d908656e3c92e8f0d2646702cfa5198e885ced9e5bd66b46fb5c50a",
+      "41cx-retry-if-off/poll-trace.txt": "2d33981ffcbdaea3103c0ef0875068d8c399900c8850318351b99d6b21122d71",
+      "41cx-retry-if-off/stderr.log": "021a1332957a3ed22fa98c70d4602af74820eba3971d7d59971abe0af2b6251e",
+      "41cx-retry-if-off/stdout.log": "b4070fc72a4afddfa69dc4e0bcf82892ee416aff3adf3cffa8c5c3183592d2e6",
+      "41cx-stock-off-on/module-report.txt": "938cb9d107fe30cb96f6ea94d8fb20d3f502dfd4234430f6181ce80294f2936d",
+      "41cx-stock-off-on/poll-trace.txt": "91a55dfd356a0283bff7c9c77b273a7c5563396cbeb061ac90064d634e050628",
+      "41cx-stock-off-on/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "41cx-stock-off-on/stdout.log": "92adaebc663e13f25aefecdcdbf8697f95d07cfcf7b6e5a1518642c0633201ca",
+      "results.json": "1d07b67731b61829957bcfa7760a4e8ac126794d5c8ec3d1c60937a81de3ded6"
+    }
+  },
+  "off_stage_deep_sleep_verified_all_powercycle_cases": true,
+  "original_12_case_outcomes_words_and_errors_unchanged": true,
+  "original_12_case_rerun_results_sha256": "898d18c23700063b3fe7602a7ef247604d8b08170d4230222e193fee57a2b099"
+}
