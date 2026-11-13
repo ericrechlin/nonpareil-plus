@@ -1,0 +1,19 @@
+<library version="1">
+  <pac id="math67" name="Manual MA02 oracle" />
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA02A</id>
+    <title>Manual MA02 oracle</title>
+    <file>MA02A.xml</file>
+    <steps>112</steps>
+    <provenance>ROM-written from primary manual PDF108&#8211;109</provenance>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA02A-2</id>
+    <title>Manual MA02 oracle</title>
+    <file>MA02A-2.xml</file>
+    <steps>112</steps>
+    <provenance>ROM-written from primary manual PDF108&#8211;109</provenance>
+  </card>
+</library>

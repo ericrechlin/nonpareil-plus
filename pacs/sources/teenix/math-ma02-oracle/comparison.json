@@ -1,0 +1,51 @@
+{
+  "manual_pdf_pages": [
+    108,
+    109
+  ],
+  "manual_steps": 199,
+  "ROM_display_slots_compared": 224,
+  "instruction_differences": [],
+  "word_comparisons": [
+    {
+      "file": "MA02A.xml",
+      "source_sha256": "d64f1012382d5994216d87590037461125db9fef29c96180a4a10cf4cd98d535",
+      "manual_sha256": "0a39a3f5fb43da0775c1d60a3eca670dfadcdbbf051e902643ddeb1a8427444b",
+      "different_words": [
+        {
+          "word": 0,
+          "source": "3000222",
+          "manual": "3050022"
+        },
+        {
+          "word": 33,
+          "source": "3f3c831",
+          "manual": "3f8c631"
+        }
+      ]
+    },
+    {
+      "file": "MA02A-2.xml",
+      "source_sha256": "520f4a964d53fa2b39c54c304fd6a833f1b6e3ad2054d7f00111e18a701c3b70",
+      "manual_sha256": "db05cd1f656772535bfe888b0764050bb5e57c652cac870886f82fbdc4c129ac",
+      "different_words": [
+        {
+          "word": 0,
+          "source": "4000222",
+          "manual": "4050022"
+        },
+        {
+          "word": 33,
+          "source": "7050ab5",
+          "manual": "70a08b5"
+        }
+      ]
+    }
+  ],
+  "prefix": [
+    0,
+    "7050ab5",
+    "7050ab5"
+  ],
+  "source_member_sha256": "434c2547355f78b34d0438a58f72ad3e8f39eec6f06173bb52a3b97a7e5e553d"
+}

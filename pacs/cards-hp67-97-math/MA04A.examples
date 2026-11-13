@@ -1,0 +1,17 @@
+# HP MathI04-05 PDF26 examples1–2, final scale efficiency; plotting/user functions not exercised.
+input 20
+key A
+input 40
+key B
+input 5
+key C
+wait 4000000
+expect 100.00
+input 21
+key A
+input 41
+key B
+input 5
+key C
+wait 4000000
+expect 80.00

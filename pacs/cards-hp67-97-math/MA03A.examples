@@ -1,0 +1,16 @@
+# HP MathI03-03 PDF20 example1, three published octal addresses.
+input 177700
+key A
+input 8
+key B
+key D
+wait 2000000
+expect 65472.00
+input 177735
+key E
+wait 2000000
+expect 65501.00
+input 177777
+key E
+wait 2000000
+expect 65535.00

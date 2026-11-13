@@ -1,0 +1,14 @@
+# HP MathI17-02 PDF95, all3 gamma arguments.
+key A
+input 5.25
+key B
+wait 3000000
+expect 35.21
+input 8
+key B
+wait 3000000
+expect 5040.00
+input 3.34
+key B
+wait 3000000
+expect 2.80
