@@ -1,0 +1,18 @@
+# Published manual printed pages [26, 27]; scan-checked keys.
+card pacs/cards-hp65-aviation/AV1-06A.prog
+keys 24 84 72 72 63 11 64 82 12 74 82 13 14
+expect 1.15
+keys 14
+expect 64.47
+keys 15
+expect 0.67
+keys 15
+expect 1.05
+keys 62 63 13 14
+expect 1.41
+keys 14
+expect 71.35
+keys 15
+expect 0.39
+keys 15
+expect 0.38
