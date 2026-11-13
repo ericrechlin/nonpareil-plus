@@ -1,0 +1,34 @@
+# Published manual printed pages [52, 53]; scan-checked keys.
+card pacs/cards-hp65-math1/Math1-23B.prog
+keys 24 84
+expect 0.00
+keys 74 82 41 63 82 83 63 41 62 52 83 74 84
+expect 0.00
+keys 11
+expect 22.71
+keys 84
+expect 50.50
+keys 84
+expect 47.30
+keys 84
+expect 30.00
+keys 84
+expect 87.88
+keys 84
+expect 72.13
+keys 24 84
+expect 0.00
+keys 72 83 72 73 41 73 72 83 64 74 41 72 63 53 83 82 63 84
+expect 0.00
+keys 13 11
+expect 0.52
+keys 84
+expect 21.63
+keys 84
+expect 158.05
+keys 84
+expect 1.12
+keys 84
+expect 51.90
+keys 84
+expect 52.94

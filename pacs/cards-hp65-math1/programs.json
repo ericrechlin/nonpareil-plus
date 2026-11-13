@@ -1,0 +1,369 @@
+{
+  "pac": "HP-65 Math Pac 1",
+  "program_count": 40,
+  "verified_program_count": 40,
+  "verified_side_count": 40,
+  "remaining_programs": [],
+  "programs": [
+    {
+      "number": 1,
+      "id": "Math1-01A",
+      "title": "Factors of an Integer",
+      "card_files": [
+        "Math1-01A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-02A",
+      "number": 2,
+      "title": "Greatest Common Divisor, Least Common Multiple",
+      "card_files": [
+        "Math1-02A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-03A",
+      "number": 3,
+      "title": "Arithmetic and Harmonic Progressions",
+      "card_files": [
+        "Math1-03A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-04A",
+      "number": 4,
+      "title": "Geometric Progression",
+      "card_files": [
+        "Math1-04A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-05A",
+      "number": 5,
+      "title": "Functions of x and y",
+      "card_files": [
+        "Math1-05A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-06B",
+      "number": 6,
+      "title": "Quadratic Equation",
+      "card_files": [
+        "Math1-06B.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-07A",
+      "number": 7,
+      "title": "Cubic Equation",
+      "card_files": [
+        "Math1-07A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-08A",
+      "number": 8,
+      "title": "Fourth Degree Polynomial Equation",
+      "card_files": [
+        "Math1-08A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-09A",
+      "number": 9,
+      "title": "Fifth Degree Polynomial Equation",
+      "card_files": [
+        "Math1-09A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-10A",
+      "number": 10,
+      "title": "Simultaneous Equations in Two Unknowns",
+      "card_files": [
+        "Math1-10A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-11A",
+      "number": 11,
+      "title": "Simultaneous Equations in Three Unknowns",
+      "card_files": [
+        "Math1-11A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-12A",
+      "number": 12,
+      "title": "Synthetic Division",
+      "card_files": [
+        "Math1-12A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-13A",
+      "number": 13,
+      "title": "Rectangular, Spherical Conversions",
+      "card_files": [
+        "Math1-13A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-14A",
+      "number": 14,
+      "title": "Translation and/or Rotation of Coordinate Axes",
+      "card_files": [
+        "Math1-14A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-15A",
+      "number": 15,
+      "title": "Angle Conversions",
+      "card_files": [
+        "Math1-15A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-16A",
+      "number": 16,
+      "title": "Secondary Values of Inverse Trigonometric Functions",
+      "card_files": [
+        "Math1-16A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-17A",
+      "number": 17,
+      "title": "Trigonometric Functions",
+      "card_files": [
+        "Math1-17A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-18A",
+      "number": 18,
+      "title": "Hyperbolic Functions",
+      "card_files": [
+        "Math1-18A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-19A",
+      "number": 19,
+      "title": "Inverse Hyperbolic Functions",
+      "card_files": [
+        "Math1-19A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-20A",
+      "number": 20,
+      "title": "Solution of a Triangle (a,b,c or a,b,C)",
+      "card_files": [
+        "Math1-20A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-21A",
+      "number": 21,
+      "title": "Solution of a Triangle (a,A,C or a,B,C)",
+      "card_files": [
+        "Math1-21A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-22A",
+      "number": 22,
+      "title": "Solution of a Triangle (B,b,c)",
+      "card_files": [
+        "Math1-22A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-23B",
+      "number": 23,
+      "title": "Spherical Triangles",
+      "card_files": [
+        "Math1-23B.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-24A",
+      "number": 24,
+      "title": "Area of a Triangle",
+      "card_files": [
+        "Math1-24A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-25A",
+      "number": 25,
+      "title": "Area of a Polygon",
+      "card_files": [
+        "Math1-25A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-26A",
+      "number": 26,
+      "title": "Circle Determined by Three Points",
+      "card_files": [
+        "Math1-26A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-27A",
+      "number": 27,
+      "title": "Equally Spaced Points on a Circle",
+      "card_files": [
+        "Math1-27A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-28A",
+      "number": 28,
+      "title": "Polygons Inscribed in and Circumscribed About a Circle",
+      "card_files": [
+        "Math1-28A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-29A",
+      "number": 29,
+      "title": "Unit Conversions: Temperature, Length, Mass",
+      "card_files": [
+        "Math1-29A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-30A",
+      "number": 30,
+      "title": "Unit Conversions: Distance, Volume, Area",
+      "card_files": [
+        "Math1-30A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-31A",
+      "number": 31,
+      "title": "Polynomial Evaluation (Real)",
+      "card_files": [
+        "Math1-31A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-32A",
+      "number": 32,
+      "title": "Linear and Lagrangian Interpolations",
+      "card_files": [
+        "Math1-32A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-33A",
+      "number": 33,
+      "title": "Finite Difference Interpolation",
+      "card_files": [
+        "Math1-33A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-34A",
+      "number": 34,
+      "title": "Numerical Integration (Discrete Case)",
+      "card_files": [
+        "Math1-34A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-35A",
+      "number": 35,
+      "title": "Simpson\u2019s Rule for Numerical Integration",
+      "card_files": [
+        "Math1-35A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-36A",
+      "number": 36,
+      "title": "First Order Differential Equation",
+      "card_files": [
+        "Math1-36A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-37A",
+      "number": 37,
+      "title": "Roots of f(x)=0 in an Interval",
+      "card_files": [
+        "Math1-37A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-38A",
+      "number": 38,
+      "title": "Determinant and Characteristic Equation of a 3 x 3 Matrix",
+      "card_files": [
+        "Math1-38A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-39A",
+      "number": 39,
+      "title": "2 x 2 Matrix Operations",
+      "card_files": [
+        "Math1-39A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-40A",
+      "number": 40,
+      "title": "3 x 3 Matrix Inversion",
+      "card_files": [
+        "Math1-40A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    }
+  ]
+}

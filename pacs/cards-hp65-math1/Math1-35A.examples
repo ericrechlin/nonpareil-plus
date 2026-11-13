@@ -1,0 +1,11 @@
+# Published manual printed pages [74, 75]; scan-checked keys.
+card pacs/cards-hp65-math1/Math1-35A.prog
+keys 22 11
+mode program
+keys 41 71 24
+save
+reload
+keys 82 41 73 41 64 24 84
+expect 2.67
+keys 72 42 41 53 41 72 82 24 84
+expect 171.00

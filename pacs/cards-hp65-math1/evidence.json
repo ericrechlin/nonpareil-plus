@@ -1,0 +1,970 @@
+{
+  "manual_url": "https://literature.hpcalc.org/community/hp65-pac-math1-en.pdf",
+  "manual_sha256": "0b2520dfc9a7c30d70171867e5478ee18882ac4318ec18bc0673cf077b94dba6",
+  "programs": [
+    {
+      "id": "Math1-01A",
+      "number": 1,
+      "title": "Factors of an Integer",
+      "card_files": [
+        "Math1-01A.prog"
+      ],
+      "scenario": "Math1-01A.examples",
+      "manual_printed_pages": [
+        8
+      ],
+      "hpp_sources": {
+        "Math1-01A.prog": "MathPac1/Math1-01A.hpp"
+      },
+      "sha256": {
+        "Math1-01A.prog": "47c0615b3fe6c864d87037a1020cb9cd40800acac937e3f7d6eb5d3e614d72f8",
+        "Math1-01A.examples": "e8c375695e984fbafe72a1fe2a177388804a2a2e211848edcaa4d61838e45dcd"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-02A",
+      "number": 2,
+      "title": "Greatest Common Divisor, Least Common Multiple",
+      "card_files": [
+        "Math1-02A.prog"
+      ],
+      "scenario": "Math1-02A.examples",
+      "manual_printed_pages": [
+        10,
+        11
+      ],
+      "hpp_sources": {
+        "Math1-02A.prog": "MathPac1/Math1-02A.hpp"
+      },
+      "sha256": {
+        "Math1-02A.prog": "5a8ce17cb3408319ccbff5d3b4e791675ba4c84d694809ca7aa3f2fbd63a8afa",
+        "Math1-02A.examples": "cb0fbd49a99f3318ca6e8d8cf746c3500eb972e55bbcb742df3bc646e9be986f"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-03A",
+      "number": 3,
+      "title": "Arithmetic and Harmonic Progressions",
+      "card_files": [
+        "Math1-03A.prog"
+      ],
+      "scenario": "Math1-03A.examples",
+      "manual_printed_pages": [
+        12,
+        13
+      ],
+      "hpp_sources": {
+        "Math1-03A.prog": "MathPac1/Math1-03A.hpp"
+      },
+      "sha256": {
+        "Math1-03A.prog": "09cd1d5e949e56339f128a73b8b88690bd8be1dc70349a6af0a3cad749558181",
+        "Math1-03A.examples": "5db4c16416d549419d81a06df576b896d8c32e4c2a409bfb805bea9440af6115"
+      },
+      "status": "verified-selected-published-examples",
+      "listing_check": "All 100 steps visually compared with printed p.90 (PDF p.92), including 15 trailing NOPs. Alternate Math1-3A.hpp differs and fails the second display in the same published scenario."
+    },
+    {
+      "id": "Math1-04A",
+      "number": 4,
+      "title": "Geometric Progression",
+      "card_files": [
+        "Math1-04A.prog"
+      ],
+      "scenario": "Math1-04A.examples",
+      "manual_printed_pages": [
+        14,
+        15
+      ],
+      "hpp_sources": {
+        "Math1-04A.prog": "MathPac1/Math1-04A.hpp"
+      },
+      "sha256": {
+        "Math1-04A.prog": "472f45951d1d81c4874b89518d3573016823d38ff1071bdba5aea85b26dbfb65",
+        "Math1-04A.examples": "0151c5e82c95604075eaeef2922b4928531a654644e62e7d26d7a4749663d8bc"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-05A",
+      "number": 5,
+      "title": "Functions of x and y",
+      "card_files": [
+        "Math1-05A.prog"
+      ],
+      "scenario": "Math1-05A.examples",
+      "manual_printed_pages": [
+        16,
+        17
+      ],
+      "hpp_sources": {
+        "Math1-05A.prog": "MathPac1/Math1-05A.hpp"
+      },
+      "sha256": {
+        "Math1-05A.prog": "17413e53ce29c3e147203a034e4cc3761505c90883589756368e5911a270a387",
+        "Math1-05A.examples": "76f5b85fa1aeea2941f5fa82f5998f2a2fc9f5cbaf46bade9dad92d3ca6f4e79"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-06B",
+      "number": 6,
+      "title": "Quadratic Equation",
+      "card_files": [
+        "Math1-06B.prog"
+      ],
+      "scenario": "Math1-06B.examples",
+      "manual_printed_pages": [
+        18,
+        19
+      ],
+      "hpp_sources": {
+        "Math1-06B.prog": "MathPac1/Math1-06B.hpp"
+      },
+      "sha256": {
+        "Math1-06B.prog": "c87bbf5001264a6070a78d2613d93c9b307c27faba72326adbefbc6f3a338a24",
+        "Math1-06B.examples": "b008013e67d69f72d9eaba86f1c5105c511ddcbde78e1ae3cc55df2f79b6d052"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-07A",
+      "number": 7,
+      "title": "Cubic Equation",
+      "card_files": [
+        "Math1-07A.prog"
+      ],
+      "scenario": "Math1-07A.examples",
+      "manual_printed_pages": [
+        20,
+        21
+      ],
+      "hpp_sources": {
+        "Math1-07A.prog": "MathPac1/Math1-07A.hpp"
+      },
+      "sha256": {
+        "Math1-07A.prog": "41da248d926cd757af105aa2804d5b3745d1d6bd8ba388976dec159de6a646d6",
+        "Math1-07A.examples": "22836c2f3179c5ccf444e206b4e47d0f348e5815d22640a09c1dac21f1871be9"
+      },
+      "status": "verified-selected-published-examples",
+      "dependencies": [
+        "Math1-06B.prog"
+      ],
+      "coverage": "All three published cubic examples; actual card switch to quadratic program without resetting registers."
+    },
+    {
+      "id": "Math1-08A",
+      "number": 8,
+      "title": "Fourth Degree Polynomial Equation",
+      "card_files": [
+        "Math1-08A.prog"
+      ],
+      "scenario": "Math1-08A.examples",
+      "manual_printed_pages": [
+        22,
+        23,
+        24,
+        25
+      ],
+      "hpp_sources": {},
+      "sha256": {
+        "Math1-08A.prog": "a6ec9c46ff8db169e79fdfda975d34535b111c3d6b6a52b23e9eaf017a3fcf97",
+        "Math1-08A.examples": "abf7cfcf9779d4666e1e0f70a8bb6c385238277698f74a807473b7da7b7d17c0"
+      },
+      "status": "verified-selected-published-examples",
+      "source_corrections": {
+        "member": "MathPac1/Math1-08A.hpp",
+        "steps": {
+          "50": "31"
+        },
+        "basis": "Printed Math1 manual p95 (PDF97), step50 is f (31), square root prefix. Source inverse prefix32 is defective."
+      },
+      "dependencies": [
+        "Math1-06B.prog",
+        "Math1-07A.prog"
+      ],
+      "coverage": "Both printed quartic examples, including chained cubic/quadratic card workflows."
+    },
+    {
+      "id": "Math1-09A",
+      "number": 9,
+      "title": "Fifth Degree Polynomial Equation",
+      "card_files": [
+        "Math1-09A.prog"
+      ],
+      "scenario": "Math1-09A.examples",
+      "manual_printed_pages": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "hpp_sources": {
+        "Math1-09A.prog": "MathPac1/Math1-09A.hpp"
+      },
+      "sha256": {
+        "Math1-09A.prog": "eb15664f3a2e0e4567419a978e3135c8f84664883faa92fb19bd19d75a3670a4",
+        "Math1-09A.examples": "39fb22c57d8aa397fab35c7ea4fc21ccabda2971b0de6a66a6a3b0dfd979df14"
+      },
+      "status": "verified-selected-published-examples",
+      "dependencies": [
+        "Math1-06B.prog",
+        "Math1-07A.prog",
+        "Math1-08A.prog"
+      ],
+      "coverage": "First printed quintic example and complete quartic/cubic/quadratic reduction; second example untested."
+    },
+    {
+      "id": "Math1-10A",
+      "number": 10,
+      "title": "Simultaneous Equations in Two Unknowns",
+      "card_files": [
+        "Math1-10A.prog"
+      ],
+      "scenario": "Math1-10A.examples",
+      "manual_printed_pages": [
+        30,
+        31
+      ],
+      "hpp_sources": {
+        "Math1-10A.prog": "MathPac1/Math1-10A.hpp"
+      },
+      "sha256": {
+        "Math1-10A.prog": "b583ac434ea22176fb97bbee762191f8938eec459d304947208454b3b7671493",
+        "Math1-10A.examples": "d431870ee8efb07a3f8058796771d30c11dc15856eef2970c04cba504b446d6d"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-11A",
+      "number": 11,
+      "title": "Simultaneous Equations in Three Unknowns",
+      "card_files": [
+        "Math1-11A.prog"
+      ],
+      "scenario": "Math1-11A.examples",
+      "manual_printed_pages": [
+        32,
+        33
+      ],
+      "hpp_sources": {
+        "Math1-11A.prog": "MathPac1/Math1-11A.hpp"
+      },
+      "sha256": {
+        "Math1-11A.prog": "635ee0bf6ab77ddb633964ab0a31264953d26516fe9175815d0bd660668ba733",
+        "Math1-11A.examples": "a28d935c55dd332c8b7e2f9ce054cff6868cb19b0c41196ed9e5b638f7bb7e1d"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-12A",
+      "number": 12,
+      "title": "Synthetic Division",
+      "card_files": [
+        "Math1-12A.prog"
+      ],
+      "scenario": "Math1-12A.examples",
+      "manual_printed_pages": [
+        34,
+        35
+      ],
+      "hpp_sources": {
+        "Math1-12A.prog": "MathPac1/Math1-12A.hpp"
+      },
+      "sha256": {
+        "Math1-12A.prog": "fab320b1c3379f645931991d09259464c7a75d974df09a0523afc3bc94be9191",
+        "Math1-12A.examples": "05d3052d33e777d76500aed8277910d81663404169f4f5a9436546b4b51bfab1"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-13A",
+      "number": 13,
+      "title": "Rectangular, Spherical Conversions",
+      "card_files": [
+        "Math1-13A.prog"
+      ],
+      "scenario": "Math1-13A.examples",
+      "manual_printed_pages": [
+        36,
+        37
+      ],
+      "hpp_sources": {},
+      "sha256": {
+        "Math1-13A.prog": "7fca58c5efe18981fe74ff05c1019b6d9ce608b868fc0a62a4ddc9c176fe9c12",
+        "Math1-13A.examples": "bb488175a97694918eb55af1ac34cdf5eae347724ef853c21d5376e89f6a38fa"
+      },
+      "status": "verified-selected-published-examples",
+      "source_corrections": {
+        "member": "MathPac1/Math1-13A.hpp",
+        "steps": {
+          "31": "34 04",
+          "32": "84",
+          "33": "35 08",
+          "34": "84",
+          "36": "84",
+          "37": "35 08",
+          "38": "35 08",
+          "39": "24",
+          "40": "23",
+          "41": "12",
+          "42": "33 01",
+          "43": "35 08",
+          "44": "33 02",
+          "45": "35 08",
+          "46": "33 03",
+          "47": "31",
+          "48": "05",
+          "49": "34 01",
+          "50": "71",
+          "51": "34 02",
+          "54": "34 03",
+          "55": "31",
+          "56": "04",
+          "57": "34 01",
+          "58": "71",
+          "59": "71",
+          "60": "35 00",
+          "61": "34 02",
+          "62": "31",
+          "63": "05",
+          "64": "71",
+          "65": "84",
+          "66": "35 08",
+          "67": "84",
+          "69": "84",
+          "70": "35 08",
+          "71": "35 08",
+          "72": "24"
+        },
+        "basis": "Printed Math1 manual p100 restores RCL 4 at step31 and third R/S with following roll-down at steps36-37, absent from archive. Later instructions shifted three steps; final three NOPs discarded."
+      }
+    },
+    {
+      "id": "Math1-14A",
+      "number": 14,
+      "title": "Translation and/or Rotation of Coordinate Axes",
+      "card_files": [
+        "Math1-14A.prog"
+      ],
+      "scenario": "Math1-14A.examples",
+      "manual_printed_pages": [
+        38,
+        39
+      ],
+      "hpp_sources": {},
+      "sha256": {
+        "Math1-14A.prog": "f35cb4b6cab22a4ce8ff640f669ed18fd0f7d738c86fd4493164db3f2b2f0e67",
+        "Math1-14A.examples": "95507c7f1f1944d0b0fc043e705d59178bb0013454c17aca4b78c079ffb87277"
+      },
+      "status": "verified-selected-published-examples",
+      "source_corrections": {
+        "member": "MathPac1/Math1-14A.hpp",
+        "steps": {
+          "35": "61"
+        },
+        "basis": "Printed Math1 manual p101 step35 is addition (61); archive has division (81)."
+      }
+    },
+    {
+      "id": "Math1-15A",
+      "number": 15,
+      "title": "Angle Conversions",
+      "card_files": [
+        "Math1-15A.prog"
+      ],
+      "scenario": "Math1-15A.examples",
+      "manual_printed_pages": [
+        40
+      ],
+      "hpp_sources": {
+        "Math1-15A.prog": "MathPac1/Math1-15A.hpp"
+      },
+      "sha256": {
+        "Math1-15A.prog": "ecb32931603c3b22daedb56d01db241d6d83e41853a17a3c2984bdf46460af40",
+        "Math1-15A.examples": "9c721bcacd2fda7afd0474c508c4347c9d700ab06bfcba2045f99e44066a0c50"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-16A",
+      "number": 16,
+      "title": "Secondary Values of Inverse Trigonometric Functions",
+      "card_files": [
+        "Math1-16A.prog"
+      ],
+      "scenario": "Math1-16A.examples",
+      "manual_printed_pages": [
+        41
+      ],
+      "hpp_sources": {
+        "Math1-16A.prog": "MathPac1/Math1-16A.hpp"
+      },
+      "sha256": {
+        "Math1-16A.prog": "d04a0dcac68ef170631d161cd37114a86eebb30fa2d05f2c9727bcdcbf05dc6f",
+        "Math1-16A.examples": "05bae257aa8293f9ea51f9b6c43b95b34a83e9c67aa9b0366e4081ea66636b8c"
+      },
+      "status": "verified-selected-published-examples",
+      "coverage": "Published degree-mode examples only; radian and grad examples remain untested."
+    },
+    {
+      "id": "Math1-17A",
+      "number": 17,
+      "title": "Trigonometric Functions",
+      "card_files": [
+        "Math1-17A.prog"
+      ],
+      "scenario": "Math1-17A.examples",
+      "manual_printed_pages": [
+        42
+      ],
+      "hpp_sources": {
+        "Math1-17A.prog": "MathPac1/Math1-17A.hpp"
+      },
+      "sha256": {
+        "Math1-17A.prog": "72879e37a93af940d8c981cfb217f7338b8e6591887cc546a104d1c37418209f",
+        "Math1-17A.examples": "859ebce3f97c777ba1e57e22d578ddc4fb6586911c571b7e7b0db9d739d571cc"
+      },
+      "status": "verified-selected-published-examples",
+      "coverage": "Published degree-mode examples only; radian and grad examples remain untested."
+    },
+    {
+      "id": "Math1-18A",
+      "number": 18,
+      "title": "Hyperbolic Functions",
+      "card_files": [
+        "Math1-18A.prog"
+      ],
+      "scenario": "Math1-18A.examples",
+      "manual_printed_pages": [
+        43
+      ],
+      "hpp_sources": {
+        "Math1-18A.prog": "MathPac1/Math1-18A.hpp"
+      },
+      "sha256": {
+        "Math1-18A.prog": "427f20d2623ef2dded11300cf697f810f022c30c91b929712afe876992db9ccf",
+        "Math1-18A.examples": "5f07809f3fe87bcd6aa823e00da9c5635d1fd477763c3aae41ffb1a17cfd80aa"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-19A",
+      "number": 19,
+      "title": "Inverse Hyperbolic Functions",
+      "card_files": [
+        "Math1-19A.prog"
+      ],
+      "scenario": "Math1-19A.examples",
+      "manual_printed_pages": [
+        44,
+        45
+      ],
+      "hpp_sources": {
+        "Math1-19A.prog": "MathPac1/Math1-19A.hpp"
+      },
+      "sha256": {
+        "Math1-19A.prog": "5a14ffc713a3965169be60a7d6b7a157c15c909f2af9e669f35c499d54aaa58a",
+        "Math1-19A.examples": "f78b9f1f1dc07623d8669c9a895b9ffe23aee432da440afc782cd1e7edb0fc8d"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-20A",
+      "number": 20,
+      "title": "Solution of a Triangle (a,b,c or a,b,C)",
+      "card_files": [
+        "Math1-20A.prog"
+      ],
+      "scenario": "Math1-20A.examples",
+      "manual_printed_pages": [
+        46,
+        47
+      ],
+      "hpp_sources": {
+        "Math1-20A.prog": "MathPac1/Math1-20A.hpp"
+      },
+      "sha256": {
+        "Math1-20A.prog": "67f56f1f0e3c78c2ef5fb35932c9d563f14865a079a7f89d195ea2beebca0a66",
+        "Math1-20A.examples": "245949efb3ab6c0cfe9a51772c822ba9c8481f81c994a0207c0b23a61d4b834d"
+      },
+      "status": "verified-selected-published-examples",
+      "coverage": "Both published examples; angles entered in decimal degrees. Final 59.01 is the principal value explicitly documented by the manual, rather than the secondary triangle angle 120.99."
+    },
+    {
+      "id": "Math1-21A",
+      "number": 21,
+      "title": "Solution of a Triangle (a,A,C or a,B,C)",
+      "card_files": [
+        "Math1-21A.prog"
+      ],
+      "scenario": "Math1-21A.examples",
+      "manual_printed_pages": [
+        48,
+        49
+      ],
+      "hpp_sources": {
+        "Math1-21A.prog": "MathPac1/Math1-21A.hpp"
+      },
+      "sha256": {
+        "Math1-21A.prog": "b3cd72f9e122402bd5eb4b4dc2c84513ecd60eb638980f3dcfca35a22786b525",
+        "Math1-21A.examples": "61dedb8d92ee655d94940c92070ecb9c9484856f801655528dbfd1c37797529c"
+      },
+      "status": "verified-selected-published-examples",
+      "coverage": "Both published examples; degree-minute inputs converted to decimal degrees."
+    },
+    {
+      "id": "Math1-22A",
+      "number": 22,
+      "title": "Solution of a Triangle (B,b,c)",
+      "card_files": [
+        "Math1-22A.prog"
+      ],
+      "scenario": "Math1-22A.examples",
+      "manual_printed_pages": [
+        50,
+        51
+      ],
+      "hpp_sources": {
+        "Math1-22A.prog": "MathPac1/Math1-22A.hpp"
+      },
+      "sha256": {
+        "Math1-22A.prog": "4a99bbe1b8bede3db6ef1cfcf3f06e044a9bb4b10f06a4fb3536208c34c91f96",
+        "Math1-22A.examples": "53d4b89d322eb60415fba22479eb598374853dbc57851a2401cd174553923556"
+      },
+      "status": "verified-selected-published-examples",
+      "coverage": "Both solution sets of the published ambiguous triangle in degree mode."
+    },
+    {
+      "id": "Math1-23B",
+      "number": 23,
+      "title": "Spherical Triangles",
+      "card_files": [
+        "Math1-23B.prog"
+      ],
+      "scenario": "Math1-23B.examples",
+      "manual_printed_pages": [
+        52,
+        53
+      ],
+      "hpp_sources": {
+        "Math1-23B.prog": "MathPac1/Math1-23B.hpp"
+      },
+      "sha256": {
+        "Math1-23B.prog": "037df7996a4c8247040da922910fff7b3537dee1ab9bd194e48bf584dff354ff",
+        "Math1-23B.examples": "f309eb60056ab64f958a63fddedf7d2d882c88835bd61fae2052d83e9551e9f2"
+      },
+      "status": "verified-selected-published-examples",
+      "coverage": "Published degree-mode cases 1 and 3; radian case2 and grad case4 remain untested."
+    },
+    {
+      "id": "Math1-24A",
+      "number": 24,
+      "title": "Area of a Triangle",
+      "card_files": [
+        "Math1-24A.prog"
+      ],
+      "scenario": "Math1-24A.examples",
+      "manual_printed_pages": [
+        54,
+        55
+      ],
+      "hpp_sources": {
+        "Math1-24A.prog": "MathPac1/Math1-24A.hpp"
+      },
+      "sha256": {
+        "Math1-24A.prog": "c4ef202311ed96c9c78499d50e5efcdf938ad5470b65a7e416be60aed9d118d5",
+        "Math1-24A.examples": "991aeaad3ea1ef4f75f0c5129d879bcc43dfcffd0385e8f783e8e64a9713a9c0"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-25A",
+      "number": 25,
+      "title": "Area of a Polygon",
+      "card_files": [
+        "Math1-25A.prog"
+      ],
+      "scenario": "Math1-25A.examples",
+      "manual_printed_pages": [
+        56,
+        57
+      ],
+      "hpp_sources": {
+        "Math1-25A.prog": "MathPac1/Math1-25A.hpp"
+      },
+      "sha256": {
+        "Math1-25A.prog": "63fc03f7ac93712e6c85ff83f67d9bdb9979aa8dff4c5e3f9128d8238cd4f539",
+        "Math1-25A.examples": "2bd3b4a5f0d6d3a158d0155ee452fdb6e89c83b3814d0dd689db761e7edb3af6"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-26A",
+      "number": 26,
+      "title": "Circle Determined by Three Points",
+      "card_files": [
+        "Math1-26A.prog"
+      ],
+      "scenario": "Math1-26A.examples",
+      "manual_printed_pages": [
+        58,
+        59
+      ],
+      "hpp_sources": {
+        "Math1-26A.prog": "MathPac1/Math1-26A.hpp"
+      },
+      "sha256": {
+        "Math1-26A.prog": "102156afd541df6e0f08d9a2ff4779dd1a56077157c2472308b3784a47db5a49",
+        "Math1-26A.examples": "96e6b15bbb39395f2590d76b9c2e5959e90233e360693b8618bff3968e84bffe"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-27A",
+      "number": 27,
+      "title": "Equally Spaced Points on a Circle",
+      "card_files": [
+        "Math1-27A.prog"
+      ],
+      "scenario": "Math1-27A.examples",
+      "manual_printed_pages": [
+        60,
+        61
+      ],
+      "hpp_sources": {
+        "Math1-27A.prog": "MathPac1/Math1-27A.hpp"
+      },
+      "sha256": {
+        "Math1-27A.prog": "274365e65d44d402d518f5701d35c5e57782b8b30015daab3fd53db74d3f5256",
+        "Math1-27A.examples": "9557edc6a68b299c1c444a63d57e8c569817d5cc41159b3328e96b7abed33104"
+      },
+      "status": "verified-selected-published-examples",
+      "coverage": "Published degree-mode example2 only; radian example1 untested."
+    },
+    {
+      "id": "Math1-28A",
+      "number": 28,
+      "title": "Polygons Inscribed in and Circumscribed About a Circle",
+      "card_files": [
+        "Math1-28A.prog"
+      ],
+      "scenario": "Math1-28A.examples",
+      "manual_printed_pages": [
+        62,
+        63
+      ],
+      "hpp_sources": {
+        "Math1-28A.prog": "MathPac1/Math1-28A.hpp"
+      },
+      "sha256": {
+        "Math1-28A.prog": "cb26e67b8171d0d6fd81fd482c88a438a38adf39c6129538cd48d0a22f990e14",
+        "Math1-28A.examples": "a82c82c4e5bd4f1847a5f17b22008116df89e653707b8932224d874be581415d"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-29A",
+      "number": 29,
+      "title": "Unit Conversions: Temperature, Length, Mass",
+      "card_files": [
+        "Math1-29A.prog"
+      ],
+      "scenario": "Math1-29A.examples",
+      "manual_printed_pages": [
+        64
+      ],
+      "hpp_sources": {
+        "Math1-29A.prog": "MathPac1/Math1-29A.hpp"
+      },
+      "sha256": {
+        "Math1-29A.prog": "38312c0df6ba57f52936c96a84b1042a927928ec8cfc2a4f4a3f9ce37ad893ac",
+        "Math1-29A.examples": "addaeb3211bd5727be7016dc5314a01a7c898383679e1eeb5a1a43924560e23b"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-30A",
+      "number": 30,
+      "title": "Unit Conversions: Distance, Volume, Area",
+      "card_files": [
+        "Math1-30A.prog"
+      ],
+      "scenario": "Math1-30A.examples",
+      "manual_printed_pages": [
+        65
+      ],
+      "hpp_sources": {
+        "Math1-30A.prog": "MathPac1/Math1-30A.hpp"
+      },
+      "sha256": {
+        "Math1-30A.prog": "ca030de89f72a7578bbc66d9572dede10d3296e8528a44134209992d929df84a",
+        "Math1-30A.examples": "3659eb86f81b7a65cf59bf866ef45db4b83f98427a326fcaf0e1d15590f16006"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-31A",
+      "number": 31,
+      "title": "Polynomial Evaluation (Real)",
+      "card_files": [
+        "Math1-31A.prog"
+      ],
+      "scenario": "Math1-31A.examples",
+      "manual_printed_pages": [
+        66,
+        67
+      ],
+      "hpp_sources": {
+        "Math1-31A.prog": "MathPac1/Math1-31A.hpp"
+      },
+      "sha256": {
+        "Math1-31A.prog": "98e27a750caa801574941b2c7dc999d8bd1f299eec1b997ff167dd04b3866af2",
+        "Math1-31A.examples": "c3a37c77232fd2c433d6c7c1203746b4591f3aba689b595725247e650f33f946"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-32A",
+      "number": 32,
+      "title": "Linear and Lagrangian Interpolations",
+      "card_files": [
+        "Math1-32A.prog"
+      ],
+      "scenario": "Math1-32A.examples",
+      "manual_printed_pages": [
+        68,
+        69
+      ],
+      "hpp_sources": {
+        "Math1-32A.prog": "MathPac1/Math1-32A.hpp"
+      },
+      "sha256": {
+        "Math1-32A.prog": "a90ced1b8b4e94d1ade78bed440212c75313ee58db9740c711df788c669f6421",
+        "Math1-32A.examples": "af6bebdb8306009a0bfab11990acdb786ac31494e1edaae2ab92e16426efa97c"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-33A",
+      "number": 33,
+      "title": "Finite Difference Interpolation",
+      "card_files": [
+        "Math1-33A.prog"
+      ],
+      "scenario": "Math1-33A.examples",
+      "manual_printed_pages": [
+        70,
+        71
+      ],
+      "hpp_sources": {},
+      "sha256": {
+        "Math1-33A.prog": "19ef9738f4efb727baa25752a577f2a5c9c3de4198f38a8f11f2b7169bffd8ba",
+        "Math1-33A.examples": "d6fc0547d330836b9d7b0a37ded9bc69fbb95a9b1e6b9a7074bca2a98c32c4fc"
+      },
+      "status": "verified-selected-published-examples",
+      "source_corrections": {
+        "member": "MathPac1/Math1-33A.hpp",
+        "steps": {
+          "30": "02",
+          "31": "71",
+          "32": "61",
+          "33": "34 01",
+          "34": "51",
+          "35": "33 07",
+          "36": "24",
+          "37": "23",
+          "38": "13",
+          "39": "41",
+          "40": "34",
+          "41": "09",
+          "42": "51",
+          "43": "34 08",
+          "44": "81",
+          "45": "33 01",
+          "46": "34 05",
+          "47": "71",
+          "48": "34 03",
+          "49": "61",
+          "51": "34 01",
+          "52": "01",
+          "53": "61",
+          "54": "71",
+          "55": "33 02",
+          "56": "02",
+          "57": "81",
+          "58": "34 06",
+          "59": "71",
+          "60": "61",
+          "61": "34 02",
+          "62": "34 01",
+          "63": "01",
+          "64": "51",
+          "65": "71",
+          "66": "06",
+          "67": "81",
+          "68": "34 07",
+          "69": "71",
+          "70": "61",
+          "71": "24"
+        },
+        "basis": "Printed Math1 p120 restores digit 2 (02) at steps30 and56; archive omits both. Shift later instructions and discard two trailing NOPs."
+      }
+    },
+    {
+      "id": "Math1-34A",
+      "number": 34,
+      "title": "Numerical Integration (Discrete Case)",
+      "card_files": [
+        "Math1-34A.prog"
+      ],
+      "scenario": "Math1-34A.examples",
+      "manual_printed_pages": [
+        72,
+        73
+      ],
+      "hpp_sources": {
+        "Math1-34A.prog": "MathPac1/Math1-34A.hpp"
+      },
+      "sha256": {
+        "Math1-34A.prog": "52082983b0a7a472333331ad1cf6f8e46ccaa721325dcbd01af6df6c7cb78336",
+        "Math1-34A.examples": "a7befa4cc3ec601fd30fa1143e6ffdfe6c185f28c7c3726b6a6cbb19b7c07f85"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-35A",
+      "number": 35,
+      "title": "Simpson\u2019s Rule for Numerical Integration",
+      "card_files": [
+        "Math1-35A.prog"
+      ],
+      "scenario": "Math1-35A.examples",
+      "manual_printed_pages": [
+        74,
+        75
+      ],
+      "hpp_sources": {
+        "Math1-35A.prog": "MathPac1/Math1-35A.hpp"
+      },
+      "sha256": {
+        "Math1-35A.prog": "794180fb2c1388915e9f34a38fb34233c6eef0b07a36611ac9132b3ec6294d44",
+        "Math1-35A.examples": "5b07b6282d0d1092f71f11125129d8a886cc42a1a4bcb9299646fa72b39fa65d"
+      },
+      "status": "verified-selected-published-examples",
+      "coverage": "Published x-squared examples1 and2; function keyed through ROM, card saved and reloaded into fresh calculator before execution. Radian example3 untested."
+    },
+    {
+      "id": "Math1-36A",
+      "number": 36,
+      "title": "First Order Differential Equation",
+      "card_files": [
+        "Math1-36A.prog"
+      ],
+      "scenario": "Math1-36A.examples",
+      "manual_printed_pages": [
+        76,
+        77
+      ],
+      "hpp_sources": {
+        "Math1-36A.prog": "MathPac1/Math1-36A.hpp"
+      },
+      "sha256": {
+        "Math1-36A.prog": "8fb14ae58ba8e49f4c6775f8c3903f3025e1213c8aa2fb2046c94c25b0b95b4d",
+        "Math1-36A.examples": "4cacb8d01b1eb476e4faf7d28a571f7ae122c3b0bd464fd187dd9b1e08d31526"
+      },
+      "status": "verified-selected-published-examples",
+      "coverage": "Published eight-point Runge-Kutta example; function keyed through ROM, card saved and reloaded into fresh calculator before execution."
+    },
+    {
+      "id": "Math1-37A",
+      "number": 37,
+      "title": "Roots of f(x)=0 in an Interval",
+      "card_files": [
+        "Math1-37A.prog"
+      ],
+      "scenario": "Math1-37A.examples",
+      "manual_printed_pages": [
+        78,
+        79
+      ],
+      "hpp_sources": {
+        "Math1-37A.prog": "MathPac1/Math1-37A.hpp"
+      },
+      "sha256": {
+        "Math1-37A.prog": "8e55cf58e12e7fb33070ad34e72e977eee381a8c64ec2f09b4227936ae3f3d13",
+        "Math1-37A.examples": "faa7b0a99577e0088adf549481de0317b440e1fc4a533f0b2d72429cb952e729"
+      },
+      "status": "verified-selected-published-examples",
+      "coverage": "Published cubic example1, all three roots and end-of-search sentinel11; function keyed through ROM, card saved and reloaded into fresh calculator. Example2 untested."
+    },
+    {
+      "id": "Math1-38A",
+      "number": 38,
+      "title": "Determinant and Characteristic Equation of a 3 x 3 Matrix",
+      "card_files": [
+        "Math1-38A.prog"
+      ],
+      "scenario": "Math1-38A.examples",
+      "manual_printed_pages": [
+        80,
+        81
+      ],
+      "hpp_sources": {
+        "Math1-38A.prog": "MathPac1/Math1-38A.hpp"
+      },
+      "sha256": {
+        "Math1-38A.prog": "fc70c046d723bc281691f174f671f6533838bd61c27198c6408713a06fd8bd3b",
+        "Math1-38A.examples": "a1fa18fa1df1817c78a4ece96f41ad5ae9c4c75be7046c497c3ef6fe3b9aa101"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-39A",
+      "number": 39,
+      "title": "2 x 2 Matrix Operations",
+      "card_files": [
+        "Math1-39A.prog"
+      ],
+      "scenario": "Math1-39A.examples",
+      "manual_printed_pages": [
+        82,
+        83
+      ],
+      "hpp_sources": {
+        "Math1-39A.prog": "MathPac1/Math1-39A.hpp"
+      },
+      "sha256": {
+        "Math1-39A.prog": "d59adeeb736e744cedf2826f1f5300916805047c749b9b80ab91b25675f638bf",
+        "Math1-39A.examples": "638b1de3cec816250c159386afb30d3f389f945add7d5403f7e427524f86e827"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math1-40A",
+      "number": 40,
+      "title": "3 x 3 Matrix Inversion",
+      "card_files": [
+        "Math1-40A.prog"
+      ],
+      "scenario": "Math1-40A.examples",
+      "manual_printed_pages": [
+        84,
+        85
+      ],
+      "hpp_sources": {
+        "Math1-40A.prog": "MathPac1/Math1-40A.hpp"
+      },
+      "sha256": {
+        "Math1-40A.prog": "36c492868ee1c4fedf4087c750ce99c4b6632e323fde985505260425d0b8f9b8",
+        "Math1-40A.examples": "c77791c03e634b13100eeb6927778d5d9880672d1da6fb140d3f6de0e8166ea4"
+      },
+      "status": "verified-selected-published-examples",
+      "coverage": "Published determinant and all nine inverse entries; chained Math38 then Math40.",
+      "dependencies": [
+        "Math1-38A.prog"
+      ]
+    }
+  ]
+}

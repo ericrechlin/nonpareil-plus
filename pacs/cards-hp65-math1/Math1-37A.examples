@@ -1,0 +1,15 @@
+# Published manual printed pages [78, 79]; scan-checked keys.
+card pacs/cards-hp65-math1/Math1-37A.prog
+keys 22 11
+mode program
+keys 41 41 41 53 51 71 63 61 71 72 62 61 24
+save
+reload
+keys 83 82 82 82 82 82 72 33 63 72 33 64 72 82 42 41 72 82 24 84
+expect -1.00
+keys 84
+expect 2.00
+keys 84
+expect 7.00
+keys 84
+expect 11.00
