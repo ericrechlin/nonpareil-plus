@@ -1,0 +1,11 @@
+fix 2
+clearflag 0
+key d
+expect 1.00
+key a
+expect 0.00
+input 10183
+key c
+expect 10183.01
+input 46
+expect 46.

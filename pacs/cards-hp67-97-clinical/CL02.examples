@@ -1,0 +1,36 @@
+# Clinical primary PDF24-25. Final A/G only; printed percent/gram loops not asserted.
+fix 2
+# Primary listing status has print flag0 on; normalize via physical toggle.
+clearflag 0
+key d
+expect 1.00
+key A
+expect 0.00
+input 10183
+key c
+expect 10183.02
+input 67
+key B
+expect 1.00
+input 4
+key B
+expect 2.00
+input 10
+key B
+expect 3.00
+input 14
+key B
+expect 4.00
+input 13
+key B
+expect 5.00
+key C
+wait 3000000
+input 7
+key D
+wait 3000000
+key E
+expect 1.63
+key e
+wait 3000000
+expect 1.63

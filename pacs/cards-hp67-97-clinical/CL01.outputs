@@ -1,0 +1,9 @@
+setup CL01.setup
+observe B 46.00,0.34 46.00***,0.34***
+setup CL01.standard
+observe C -0.41 -0.41***
+setup CL01.unknown
+observe D 46.00 46.00***
+setup CL01.concentration
+observe E 2.00,1.65 2.00***,1.65***
+observe e 10183.01,0.34,46.00,-0.41,46.00,2.00,1.65 10183.01***,0.34***,46.00***,-0.41***,46.00***,2.00***,1.65***

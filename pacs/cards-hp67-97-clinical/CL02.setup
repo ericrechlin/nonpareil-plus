@@ -1,0 +1,25 @@
+# Clinical primary PDF24-25. Final A/G only; printed percent/gram loops not asserted.
+fix 2
+clearflag 0
+key d
+expect 1.00
+key A
+expect 0.00
+input 10183
+key c
+expect 10183.02
+input 67
+key B
+expect 1.00
+input 4
+key B
+expect 2.00
+input 10
+key B
+expect 3.00
+input 14
+key B
+expect 4.00
+input 13
+key B
+expect 5.00

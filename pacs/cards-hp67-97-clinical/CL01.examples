@@ -1,0 +1,26 @@
+# Primary Clinical PDF20, printed01-03. Reprint final output only.
+fix 2
+# Primary listing status has print flag0 on; normalize via physical toggle.
+clearflag 0
+key d
+expect 1.00
+key a
+expect 0.00
+input 10183
+key c
+expect 10183.01
+input 46
+key B
+expect 0.34
+input 0.41
+key CHS
+key C
+expect -0.41
+input 46
+key D
+expect 46.00
+input 2
+key E
+expect 1.65
+key e
+expect 1.65
