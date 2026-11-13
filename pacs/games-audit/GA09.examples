@@ -1,0 +1,13 @@
+# Manual RevA PDF57 printed09-02, complete example.
+input 55
+key A
+wait 50000000
+expect 75.
+input 97
+key A
+wait 50000000
+expect 127.
+input 148
+key A
+wait 50000000
+expect 158.

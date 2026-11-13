@@ -1,0 +1,19 @@
+# Manual RevA PDF17 printed02-04, complete example2.
+input 1
+key A
+expect 0.00
+key D
+wait 1000000
+expect 5.308
+key D
+wait 1000000
+expect 1.203
+key D
+wait 1000000
+expect 1.102
+key D
+wait 1000000
+expect 3.104
+key D
+wait 1000000
+expect 2.608

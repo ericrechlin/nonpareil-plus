@@ -1,0 +1,15 @@
+# Primary RevA PDF48 example1; full six guesses.
+input 1.23456987e-12
+observe A 4.5 - -
+input 3214
+observe E 11.3214 11.3214 11.3214***
+input 3015
+observe E 2.3015 2.3015 2.3015***
+input 5234
+observe E 21.5234 21.5234 21.5234***
+input 5203
+observe E 30.5203 30.5203 30.5203***
+input 5223
+observe E 30.5223 30.5223 30.5223***
+input 5253
+observe E 6. 40.5253,6. 40.5253***,6.***

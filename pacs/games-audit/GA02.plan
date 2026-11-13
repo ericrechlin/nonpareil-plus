@@ -1,0 +1,14 @@
+# RevA PDF16 printed02-03; seed9, full five bets and reset.
+input 9
+observe A 0.00 - -
+input 10
+observe B 10.00 5.106,6.309,3.609,1.405,6.410,6.612,2.608,2.406 -
+input 10
+observe B 20.00 3.205,3.205 -
+input 10
+observe B 10.00 6.612 -
+input 10
+observe B 20.00 5.611 -
+input 10
+observe B 10.00 1.405,3.306,4.509,6.612,3.104,5.207 -
+observe C 0.00 - -
