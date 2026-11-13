@@ -1,0 +1,32 @@
+# HP MathI10-02 PDF55 example1. Replace two slots after LBL E with the published1/x and RTN via keys.
+patch 177:2
+instruction 35,62/52
+instruction 35,22/24
+run 0
+fix 2
+input 2
+key E
+expect 0.50
+key A
+input 1
+key ENTER
+input 10
+key B
+wait 10000000
+expect 2.30
+# HP Math I PDF56 example2, infinite interval quadrature.
+patch 177:9
+instruction 42/-22
+instruction 32,52/33
+instruction 35,82/16,-63
+instruction 42/-22
+instruction 83/-62
+instruction 53/-33
+instruction 35,63/31
+instruction 71/-35
+instruction 35,22/24
+run 0
+input 0
+key C
+wait 10000000
+expect 0.92

@@ -1,0 +1,25 @@
+# HP MathI09-04 PDF53 discrete example1; explicit function example pending.
+input 0.25
+key A
+input 2
+key B
+input 2.8
+key B
+input 3.8
+key B
+input 5.2
+key B
+input 7
+key B
+input 9.2
+key B
+input 12.1
+key B
+input 15.6
+key B
+input 20
+key B
+key C
+expect 16.68
+key D
+expect 16.58
