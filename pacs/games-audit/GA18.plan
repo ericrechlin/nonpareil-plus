@@ -1,0 +1,9 @@
+# RevA PDF128-130 selected routines: birthdate, biodate, max/critical/min.
+# Continuous C + timed R/S sequence deliberately NOT exercised or qualified.
+input 6.071948
+observe A 6.07 - -
+input 5.311976
+observe B - 0.82,0.00,-0.95 0.82***,0.00***,-0.95***
+observe d - 20.75,7.00,18.25 20.75***,7.00***,18.25***
+observe E - 3.50,15.00,26.50,14.00,28.00,10.00,26.50 3.50***,15.00***,26.50***,14.00***,28.00***,10.00***,26.50***
+observe D - 9.25,32.25,21.00,1.75 9.25***,32.25***,21.00***,1.75***
