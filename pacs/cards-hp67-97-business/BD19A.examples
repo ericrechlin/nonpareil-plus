@@ -1,0 +1,19 @@
+# Business Decisions manual printed 19-03, examples 1 and 2.
+input 12000
+key A
+input 13
+key B
+input 6.75
+key C
+input 0
+key E
+key D
+expect 1920.00
+input 2000
+key D
+key a
+expect 25.00
+input 5000
+key D
+key a
+expect 1.62
