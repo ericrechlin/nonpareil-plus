@@ -1,0 +1,18 @@
+# Published Math2 printed pages [29]; scan-checked.
+card pacs/cards-hp65-math2/Math2-12A.prog
+keys 53 41 63 11
+expect 0.56
+keys 84
+expect 2.94
+keys 72 82 83 74 41 74 83 72 62 12
+expect 3.07
+keys 84
+expect 1.27
+keys 53 41 63 13
+expect 0.06
+keys 84
+expect -0.09
+keys 72 82 83 74 41 74 83 72 62 14
+expect 0.03
+keys 84
+expect -0.09
