@@ -1,0 +1,21 @@
+# HP Standard04-03..04 PDF32-33, both examples.
+input 4.121961
+key A
+input 7.211969
+key B
+key C
+expect 3022.
+key D
+expect 431.5
+input 4.121961
+key E
+expect 3.
+input 7.211969
+key E
+expect 1.
+input 6.111976
+key A
+input 200
+key C
+key B
+expect 12.281976
