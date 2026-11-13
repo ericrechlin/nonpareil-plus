@@ -1,0 +1,21 @@
+# Published Math2 printed pages [41]; scan-checked.
+card pacs/cards-hp65-math2/Math2-18A.prog
+keys 22 13
+mode program
+keys 34 72 35 52 35 63 24
+save
+mode run
+reload
+keys 21 83 54 72 41 72 82 41 83 63 11
+wait 2000000
+expect 0.999023438
+card pacs/cards-hp65-math2/Math2-18A.prog
+keys 22 13
+mode program
+keys 24
+save
+mode run
+reload
+keys 21 83 73 72 41 72 82 41 72 12
+wait 2000000
+expect 3628800.00
