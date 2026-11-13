@@ -1,0 +1,272 @@
+{
+  "pac": "HP-65 Aviation Pac 1",
+  "program_count": 29,
+  "verified_program_count": 29,
+  "verified_side_count": 31,
+  "remaining_programs": [],
+  "programs": [
+    {
+      "number": 1,
+      "id": "AV1-01A",
+      "title": "Aircraft Flight Plan with Wind",
+      "card_files": [
+        "AV1-01A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-02A",
+      "number": 2,
+      "title": "Flight Management",
+      "card_files": [
+        "AV1-02A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-03A",
+      "number": 3,
+      "title": "Predicting Freezing Levels",
+      "card_files": [
+        "AV1-03A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-04A",
+      "number": 4,
+      "title": "General Aircraft Weight and Balance",
+      "card_files": [
+        "AV1-04A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-05A",
+      "number": 5,
+      "title": "Customized Weight and Balance",
+      "card_files": [
+        "AV1-05A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-06A",
+      "number": 6,
+      "title": "Turn Performance",
+      "card_files": [
+        "AV1-06A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-07A",
+      "number": 7,
+      "title": "Rate of Climb and Descent",
+      "card_files": [
+        "AV1-07A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-08A",
+      "number": 8,
+      "title": "Head Winds and Cross Winds",
+      "card_files": [
+        "AV1-08A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-09A",
+      "number": 9,
+      "title": "Flight Planning and Flight Verification",
+      "card_files": [
+        "AV1-09A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-10A",
+      "number": 10,
+      "title": "Determining In-Flight Winds",
+      "card_files": [
+        "AV1-10A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-11A1",
+      "number": 11,
+      "title": "Standard Atmosphere",
+      "card_files": [
+        "AV1-11A1.prog",
+        "AV1-11A2.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-12A",
+      "number": 12,
+      "title": "Mach Number and True Airspeed",
+      "card_files": [
+        "AV1-12A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-13A",
+      "number": 13,
+      "title": "True Air Temperature and Density Altitude",
+      "card_files": [
+        "AV1-13A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-14A",
+      "number": 14,
+      "title": "Lowest Usable Flight Level",
+      "card_files": [
+        "AV1-14A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-15A",
+      "number": 15,
+      "title": "Great Circle Plotting",
+      "card_files": [
+        "AV1-15A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-16A",
+      "number": 16,
+      "title": "Rhumbline Navigation",
+      "card_files": [
+        "AV1-16A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-17A",
+      "number": 17,
+      "title": "Great Circle Navigation",
+      "card_files": [
+        "AV1-17A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-18A",
+      "number": 18,
+      "title": "Position Given Heading, Speed, and Time",
+      "card_files": [
+        "AV1-18A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-19A",
+      "number": 19,
+      "title": "Line of Sight Distance",
+      "card_files": [
+        "AV1-19A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-20A",
+      "number": 20,
+      "title": "Position by Two VORs",
+      "card_files": [
+        "AV1-20A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-21A",
+      "number": 21,
+      "title": "Navigation by Two VORs",
+      "card_files": [
+        "AV1-21A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-22A",
+      "number": 22,
+      "title": "Position by One VOR",
+      "card_files": [
+        "AV1-22A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-23A",
+      "number": 23,
+      "title": "DME Speed Correction",
+      "card_files": [
+        "AV1-23A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-24A",
+      "number": 24,
+      "title": "Average Wind Vector",
+      "card_files": [
+        "AV1-24A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-25A",
+      "number": 25,
+      "title": "Course Correction",
+      "card_files": [
+        "AV1-25A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-26A1",
+      "number": 26,
+      "title": "Time of Sunrise/Sunset",
+      "card_files": [
+        "AV1-26A1.prog",
+        "AV1-26A2.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-27A",
+      "number": 27,
+      "title": "Azimuth of Sunrise and Sunset",
+      "card_files": [
+        "AV1-27A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-28A",
+      "number": 28,
+      "title": "Pilot Unit Conversions",
+      "card_files": [
+        "AV1-28A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-29A",
+      "number": 29,
+      "title": "Customized Unit Conversions",
+      "card_files": [
+        "AV1-29A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    }
+  ]
+}

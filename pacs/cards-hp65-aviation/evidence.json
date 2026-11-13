@@ -1,0 +1,648 @@
+{
+  "manual_url": "https://literature.hpcalc.org/community/hp65-pac-aviation-en.pdf",
+  "manual_sha256": "86a7f522f838d454c5eb503f2e62f039bc79af3bc402699bc0090c65c56faf1d",
+  "programs": [
+    {
+      "id": "AV1-01A",
+      "number": 1,
+      "title": "Aircraft Flight Plan with Wind",
+      "card_files": [
+        "AV1-01A.prog"
+      ],
+      "scenario": "AV1-01A.examples",
+      "manual_printed_pages": [
+        12,
+        13
+      ],
+      "hpp_sources": {
+        "AV1-01A.prog": "AVPac1/AV1-01A.hpp"
+      },
+      "sha256": {
+        "AV1-01A.prog": "80c2668a7722f024aaebb0e128df2f01eb88d6601f614c3b87d1452f0ae6022e",
+        "AV1-01A.examples": "9b1f0664f1fc9e8e9f348866ce956b51463464a8e30cab2537aa68dbf2b7e758"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-02A",
+      "number": 2,
+      "title": "Flight Management",
+      "card_files": [
+        "AV1-02A.prog"
+      ],
+      "scenario": "AV1-02A.examples",
+      "manual_printed_pages": [
+        14,
+        15
+      ],
+      "hpp_sources": {
+        "AV1-02A.prog": "AVPac1/AV1-02A.hpp"
+      },
+      "sha256": {
+        "AV1-02A.prog": "c7d33a7908652e3cb7e4bada5b7287887f9dbe099017f92e96bd26ca663ff5e9",
+        "AV1-02A.examples": "9050f259feed0e39b8ea4db0752639495d9fd356025082248169f16d27840afc"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-03A",
+      "number": 3,
+      "title": "Predicting Freezing Levels",
+      "card_files": [
+        "AV1-03A.prog"
+      ],
+      "scenario": "AV1-03A.examples",
+      "manual_printed_pages": [
+        16,
+        17
+      ],
+      "hpp_sources": {
+        "AV1-03A.prog": "AVPac1/AV1-03A.hpp"
+      },
+      "sha256": {
+        "AV1-03A.prog": "2fffabf21fa4357f2e5d1ad8c010d688faf51ffd9f4fd85629a67938f4685146",
+        "AV1-03A.examples": "171763811bb72087bc68dbffce4c65345f6126c6365bf8dd32bf74eab5a7bfed"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-04A",
+      "number": 4,
+      "title": "General Aircraft Weight and Balance",
+      "card_files": [
+        "AV1-04A.prog"
+      ],
+      "scenario": "AV1-04A.examples",
+      "manual_printed_pages": [
+        18,
+        19
+      ],
+      "hpp_sources": {
+        "AV1-04A.prog": "AVPac1/AV1-04A.hpp"
+      },
+      "sha256": {
+        "AV1-04A.prog": "f9ef5d85aefda70e1c4395dd696227853c7d9e4b3c45c9727060fc86a185d339",
+        "AV1-04A.examples": "91ef6b641775f3c69fdb16a82464c9dd2520c4cb44806cc893f7b6271d914658"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-05A",
+      "number": 5,
+      "title": "Customized Weight and Balance",
+      "card_files": [
+        "AV1-05A.prog"
+      ],
+      "scenario": "AV1-05A.examples",
+      "manual_printed_pages": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "hpp_sources": {
+        "AV1-05A.prog": "AVPac1/AV1-05A.hpp"
+      },
+      "sha256": {
+        "AV1-05A.prog": "dbfc93bcd0d904468953c8b14c4d491bc6c2e9d4ea75c2bf47e9257ee655c512",
+        "AV1-05A.examples": "abd8b93edaf6de1f14cffd45efa048fc94cb84dc577d943531de16319ab346c6"
+      },
+      "status": "verified-selected-published-examples",
+      "coverage": "ROM-keyed sample constants card, W/PRGM blank-card capture and save, fresh calculator reload, actual switch to AV1-05A, loading and shifted-baggage examples. Generated constants card is transient, not an extra official library side."
+    },
+    {
+      "id": "AV1-06A",
+      "number": 6,
+      "title": "Turn Performance",
+      "card_files": [
+        "AV1-06A.prog"
+      ],
+      "scenario": "AV1-06A.examples",
+      "manual_printed_pages": [
+        26,
+        27
+      ],
+      "hpp_sources": {
+        "AV1-06A.prog": "AVPac1/AV1-06A.hpp"
+      },
+      "sha256": {
+        "AV1-06A.prog": "269a4632e50294c793de9861d0ffa4046fbd9e62eb9dff494a1761fcf9b48e1f",
+        "AV1-06A.examples": "0659eaad23148c9a2a80d8c5c87623ee45971c54ffe96b68e0dbd8ee4eca9a5c"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-07A",
+      "number": 7,
+      "title": "Rate of Climb and Descent",
+      "card_files": [
+        "AV1-07A.prog"
+      ],
+      "scenario": "AV1-07A.examples",
+      "manual_printed_pages": [
+        28,
+        29
+      ],
+      "hpp_sources": {
+        "AV1-07A.prog": "AVPac1/AV1-07A.hpp"
+      },
+      "sha256": {
+        "AV1-07A.prog": "cc2476540a23900b4d132c5ae5734f854279e08d9a2d9a15fc8004648f9fc929",
+        "AV1-07A.examples": "385fa5aa2960c358b710793fd338b5df161611fddb3c70514f5bc8aeb4ee7aff"
+      },
+      "status": "verified-selected-published-examples",
+      "manual_discrepancy": "Printed p29 summary says 443.79 and 2.47, but keystroke table says 443.78, 12.47 and 2.53. ROM matches the keystroke table, used as oracle."
+    },
+    {
+      "id": "AV1-08A",
+      "number": 8,
+      "title": "Head Winds and Cross Winds",
+      "card_files": [
+        "AV1-08A.prog"
+      ],
+      "scenario": "AV1-08A.examples",
+      "manual_printed_pages": [
+        30,
+        31
+      ],
+      "hpp_sources": {
+        "AV1-08A.prog": "AVPac1/AV1-08A.hpp"
+      },
+      "sha256": {
+        "AV1-08A.prog": "5479fe976d8772726f30ccc4876b7f03bdc4061507318dc7f0dd0857aff1ab46",
+        "AV1-08A.examples": "299591e2cf1b9eb63b32362a0fb2316dba2fccaa6b7a173ce96333355f5dd086"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-09A",
+      "number": 9,
+      "title": "Flight Planning and Flight Verification",
+      "card_files": [
+        "AV1-09A.prog"
+      ],
+      "scenario": "AV1-09A.examples",
+      "manual_printed_pages": [
+        32,
+        34,
+        35
+      ],
+      "hpp_sources": {
+        "AV1-09A.prog": "AVPac1/AV1-09A.hpp"
+      },
+      "sha256": {
+        "AV1-09A.prog": "b0ad35fc2aae9046cb09a0a41a0e849a41056437f252df4b0f4f77f7f0964e85",
+        "AV1-09A.examples": "9b12512ad1676a4ae1ba7e7d99932fb6481e5de05b560c143cd27e1170630f65"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-10A",
+      "number": 10,
+      "title": "Determining In-Flight Winds",
+      "card_files": [
+        "AV1-10A.prog"
+      ],
+      "scenario": "AV1-10A.examples",
+      "manual_printed_pages": [
+        36,
+        37
+      ],
+      "hpp_sources": {
+        "AV1-10A.prog": "AVPac1/AV1-10A.hpp"
+      },
+      "sha256": {
+        "AV1-10A.prog": "c8fd44525ed0a307c8bdda096c5a14a7619904585846bda70b6f749c64d22e10",
+        "AV1-10A.examples": "0679751f16c44ef355c72e68b412125e25d61527c10fdc1cf138ca0b75d46811"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-11A1",
+      "number": 11,
+      "title": "Standard Atmosphere",
+      "card_files": [
+        "AV1-11A1.prog",
+        "AV1-11A2.prog"
+      ],
+      "scenario": "AV1-11A1.examples",
+      "manual_printed_pages": [
+        38,
+        39,
+        40
+      ],
+      "hpp_sources": {
+        "AV1-11A1.prog": "AVPac1/AV1-11A1.hpp",
+        "AV1-11A2.prog": "AVPac1/AV1-11A2.hpp"
+      },
+      "sha256": {
+        "AV1-11A1.prog": "07ba27abc39f59145d067b377c480eb527efd08850fe0812e209be0d39d4c347",
+        "AV1-11A1.examples": "932271a815a1a7ed3105d72f124fb23f4c95a3f96a28dfa4d1b00ccb240def0b",
+        "AV1-11A2.prog": "8db76503a4d4492f033c732eafc801c40a8a382f2be193024ec52d0d81594d55"
+      },
+      "status": "verified-selected-published-examples",
+      "manual_discrepancy": "Printed p40 prose omits minus sign on temperature; keystroke table correctly gives -38.49. Test follows keystroke table."
+    },
+    {
+      "id": "AV1-12A",
+      "number": 12,
+      "title": "Mach Number and True Airspeed",
+      "card_files": [
+        "AV1-12A.prog"
+      ],
+      "scenario": "AV1-12A.examples",
+      "manual_printed_pages": [
+        42,
+        43
+      ],
+      "hpp_sources": {
+        "AV1-12A.prog": "AVPac1/AV1-12A.hpp"
+      },
+      "sha256": {
+        "AV1-12A.prog": "af7efab8dcf4ea1eea223687f8504c83a3255c1869d8c6c714bb84bb5b2b8142",
+        "AV1-12A.examples": "5415214f296300f97f56f62fabafe135355f0d7e1986da279c66d078e0d9785a"
+      },
+      "status": "verified-selected-published-examples",
+      "dependencies": [
+        "AV1-11A2.prog"
+      ]
+    },
+    {
+      "id": "AV1-13A",
+      "number": 13,
+      "title": "True Air Temperature and Density Altitude",
+      "card_files": [
+        "AV1-13A.prog"
+      ],
+      "scenario": "AV1-13A.examples",
+      "manual_printed_pages": [
+        44,
+        45
+      ],
+      "hpp_sources": {
+        "AV1-13A.prog": "AVPac1/AV1-13A.hpp"
+      },
+      "sha256": {
+        "AV1-13A.prog": "bb3ad8b524a1e410ba9b808401283cdcc848379726018c00788e2c644486b5e2",
+        "AV1-13A.examples": "cee5a9a15fcc49c8a21a7795ac4c4d5fd8fc29b5c66935155000c2e1a4c40844"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-14A",
+      "number": 14,
+      "title": "Lowest Usable Flight Level",
+      "card_files": [
+        "AV1-14A.prog"
+      ],
+      "scenario": "AV1-14A.examples",
+      "manual_printed_pages": [
+        46,
+        47
+      ],
+      "hpp_sources": {
+        "AV1-14A.prog": "AVPac1/AV1-14A.hpp"
+      },
+      "sha256": {
+        "AV1-14A.prog": "a4c3cc94b74a98536f152d8e8056b1464270e420266f05a3fb271264c9f71bbb",
+        "AV1-14A.examples": "c95bd7d76bcd12e078ba139a3210b86047f95b33b7c26e5879f450c904aeaee2"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-15A",
+      "number": 15,
+      "title": "Great Circle Plotting",
+      "card_files": [
+        "AV1-15A.prog"
+      ],
+      "scenario": "AV1-15A.examples",
+      "manual_printed_pages": [
+        48,
+        49
+      ],
+      "hpp_sources": {
+        "AV1-15A.prog": "AVPac1/AV1-15A.hpp"
+      },
+      "sha256": {
+        "AV1-15A.prog": "b1e2cd918e92f1c9b36289b1e1d0629e0e50bb22b232aa581e282fb5b8105590",
+        "AV1-15A.examples": "be6c0cf19302ad89bc604bcb8e8b21164001d4b9efff9926f4cc2c1020a8950e"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-16A",
+      "number": 16,
+      "title": "Rhumbline Navigation",
+      "card_files": [
+        "AV1-16A.prog"
+      ],
+      "scenario": "AV1-16A.examples",
+      "manual_printed_pages": [
+        50,
+        51,
+        52
+      ],
+      "hpp_sources": {
+        "AV1-16A.prog": "AVPac1/AV1-16A.hpp"
+      },
+      "sha256": {
+        "AV1-16A.prog": "d3f6abaec04f74f0a04f94ef176d23b33073ef5b35c5f99177aa00930453278b",
+        "AV1-16A.examples": "40f7340bfdb8def5b1af75b9765603e1873316609b9a51d6360dfd8e1243537d"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-17A",
+      "number": 17,
+      "title": "Great Circle Navigation",
+      "card_files": [
+        "AV1-17A.prog"
+      ],
+      "scenario": "AV1-17A.examples",
+      "manual_printed_pages": [
+        54,
+        55
+      ],
+      "hpp_sources": {
+        "AV1-17A.prog": "AVPac1/AV1-17A.hpp"
+      },
+      "sha256": {
+        "AV1-17A.prog": "feac1d8bc490226b0ed67262f49b4a9fa4ee1bb95d9f9af0a461df270b8187f7",
+        "AV1-17A.examples": "45b747a160d3f0132264259dc0763c3dbe6e208f460df97ba5ea5a0dd135baf4"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-18A",
+      "number": 18,
+      "title": "Position Given Heading, Speed, and Time",
+      "card_files": [
+        "AV1-18A.prog"
+      ],
+      "scenario": "AV1-18A.examples",
+      "manual_printed_pages": [
+        56,
+        57
+      ],
+      "hpp_sources": {
+        "AV1-18A.prog": "AVPac1/AV1-18A.hpp"
+      },
+      "sha256": {
+        "AV1-18A.prog": "1e6ec304222d45e3a337d88f47926d2a48cfa6a79612d6391add7efa2a5b7257",
+        "AV1-18A.examples": "a2f2ebcf182e37c5df9785dbdcbbafac241d7978a52a3c2302199d551be47deb"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-19A",
+      "number": 19,
+      "title": "Line of Sight Distance",
+      "card_files": [
+        "AV1-19A.prog"
+      ],
+      "scenario": "AV1-19A.examples",
+      "manual_printed_pages": [
+        58,
+        59
+      ],
+      "hpp_sources": {
+        "AV1-19A.prog": "AVPac1/AV1-19A.hpp"
+      },
+      "sha256": {
+        "AV1-19A.prog": "9ab74d1d01107128bd9203df3371260e0252331cb27e53b33075e79091bf90a0",
+        "AV1-19A.examples": "499b43a50ba714dfde125313819f66fa75e9f65d3bcd7b0a99f879badfea361c"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-20A",
+      "number": 20,
+      "title": "Position by Two VORs",
+      "card_files": [
+        "AV1-20A.prog"
+      ],
+      "scenario": "AV1-20A.examples",
+      "manual_printed_pages": [
+        60,
+        61
+      ],
+      "hpp_sources": {
+        "AV1-20A.prog": "AVPac1/AV1-20A.hpp"
+      },
+      "sha256": {
+        "AV1-20A.prog": "2979c33cb1f840f4e5d3fec2ed68004ed0f8eec1791889d72b8e7e9a5e2eb69d",
+        "AV1-20A.examples": "5e2ea11c5e8999cba507f4dd98ba18d70dc5c5b209cf378ec7f1d54e12d090fd"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-21A",
+      "number": 21,
+      "title": "Navigation by Two VORs",
+      "card_files": [
+        "AV1-21A.prog"
+      ],
+      "scenario": "AV1-21A.examples",
+      "manual_printed_pages": [
+        62,
+        63
+      ],
+      "hpp_sources": {
+        "AV1-21A.prog": "AVPac1/AV1-21A.hpp"
+      },
+      "sha256": {
+        "AV1-21A.prog": "c660b8e36c062422b02fad36ab96cf35a835b72643b0df5893a0d6b7d209dc9f",
+        "AV1-21A.examples": "3cf5772963d73c349b7e3f50e0544f4c89aa63143259d22dade6ca034e65766b"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-22A",
+      "number": 22,
+      "title": "Position by One VOR",
+      "card_files": [
+        "AV1-22A.prog"
+      ],
+      "scenario": "AV1-22A.examples",
+      "manual_printed_pages": [
+        64,
+        65,
+        66
+      ],
+      "hpp_sources": {
+        "AV1-22A.prog": "AVPac1/AV1-22A.hpp"
+      },
+      "sha256": {
+        "AV1-22A.prog": "2762b1a14e1f589c741a738c8c60bbee7bcdacdfd978118bb85b1bd8bb5d8928",
+        "AV1-22A.examples": "f81442874a2495e89a7f3a03f5f05c7f34e15f83c7342535a1c08838a8c5972b"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-23A",
+      "number": 23,
+      "title": "DME Speed Correction",
+      "card_files": [
+        "AV1-23A.prog"
+      ],
+      "scenario": "AV1-23A.examples",
+      "manual_printed_pages": [
+        68,
+        69
+      ],
+      "hpp_sources": {
+        "AV1-23A.prog": "AVPac1/AV1-23A.hpp"
+      },
+      "sha256": {
+        "AV1-23A.prog": "5ce71b25087a54e9b6db3f861e4f16fcc46965b6cb0089e0f421fea55a9b0a6e",
+        "AV1-23A.examples": "cbcc1356637b134d585e4e797db8f9d09db6da5d5205a0474e64c118342753da"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-24A",
+      "number": 24,
+      "title": "Average Wind Vector",
+      "card_files": [
+        "AV1-24A.prog"
+      ],
+      "scenario": "AV1-24A.examples",
+      "manual_printed_pages": [
+        70,
+        71
+      ],
+      "hpp_sources": {
+        "AV1-24A.prog": "AVPac1/AV1-24A.hpp"
+      },
+      "sha256": {
+        "AV1-24A.prog": "7260af6249c80c6ca26e3a732b8535a32b960839faa1db48127bb36ac2ad7d28",
+        "AV1-24A.examples": "6e497a1eb724bbb79d6024c33d35846780e89f5b3f061496f422f97cbc1abf03"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-25A",
+      "number": 25,
+      "title": "Course Correction",
+      "card_files": [
+        "AV1-25A.prog"
+      ],
+      "scenario": "AV1-25A.examples",
+      "manual_printed_pages": [
+        72,
+        73,
+        74
+      ],
+      "hpp_sources": {},
+      "sha256": {
+        "AV1-25A.prog": "6b5fd4e27a0b65a0c47620e9c36b2329055c983871016c9ccfc3f48fb5274013",
+        "AV1-25A.examples": "8bcba20930c7552c5f4b639333b99322a61d925f021d2ea815a0344706d6d0d2"
+      },
+      "status": "verified-selected-published-examples",
+      "source_corrections": {
+        "member": "AVPac1/AV1-25A.hpp",
+        "steps": {
+          "57": "32",
+          "94": "34 06"
+        },
+        "basis": "Printed Aviation manual p113 numeric CODE column; source original preserved."
+      },
+      "manual_discrepancy": "At step57 printed CODE=32 (inverse prefix), KEYS says f; archive has31. At94 printed CODE=34 06 (distance R6), KEYS says RCL8; archive has34 08. Accepted steps follow CODE and printed numerical example. At76 printed CODE=35 08 contradicts STO8 and register usage; archive correct33 08 retained."
+    },
+    {
+      "id": "AV1-26A1",
+      "number": 26,
+      "title": "Time of Sunrise/Sunset",
+      "card_files": [
+        "AV1-26A1.prog",
+        "AV1-26A2.prog"
+      ],
+      "scenario": "AV1-26A1.examples",
+      "manual_printed_pages": [
+        75,
+        76,
+        77
+      ],
+      "hpp_sources": {
+        "AV1-26A1.prog": "AVPac1/AV1-26A1.hpp",
+        "AV1-26A2.prog": "AVPac1/AV1-26A2.hpp"
+      },
+      "sha256": {
+        "AV1-26A1.prog": "e4bc4b804c6d3b24555b6ca21a84fc30cac0f524a965e84b226572b6d38f58bf",
+        "AV1-26A1.examples": "d2f23d235c4303c239533cd6d5d50247fc8ae364c9f04ebdcf8520a9aeaa257c",
+        "AV1-26A2.prog": "b544551edad1253967df551e1392a4fed9759c69d31719e30bb6cb94c55f8da0"
+      },
+      "status": "verified-selected-published-examples",
+      "coverage": "Sunrise: both published p77 examples. Sunset: independent double-precision calculation of p75-76 equations on the same dates, rounded to minutes and reduced modulo 24h: 0.51 and 3.30 GMT next day. No printed sunset numerical example is provided."
+    },
+    {
+      "id": "AV1-27A",
+      "number": 27,
+      "title": "Azimuth of Sunrise and Sunset",
+      "card_files": [
+        "AV1-27A.prog"
+      ],
+      "scenario": "AV1-27A.examples",
+      "manual_printed_pages": [
+        78,
+        79
+      ],
+      "hpp_sources": {
+        "AV1-27A.prog": "AVPac1/AV1-27A.hpp"
+      },
+      "sha256": {
+        "AV1-27A.prog": "586dcb6d7783628162b72b7468716302c3272a68902107afe72db054a04d1a42",
+        "AV1-27A.examples": "2f2d27ede8ff7a5fe35ffa2b940a9cfdabd8487b361697b0fcdf6afbb846a30a"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-28A",
+      "number": 28,
+      "title": "Pilot Unit Conversions",
+      "card_files": [
+        "AV1-28A.prog"
+      ],
+      "scenario": "AV1-28A.examples",
+      "manual_printed_pages": [
+        80,
+        81
+      ],
+      "hpp_sources": {
+        "AV1-28A.prog": "AVPac1/AV1-28A.hpp"
+      },
+      "sha256": {
+        "AV1-28A.prog": "bc2baf53421de8cdb6e55c9cd52b7c8a674a0653b587f48194ce3601a54f08b6",
+        "AV1-28A.examples": "5e0c17770da21c52d2e31b20d9fe346de75f03f8a0b88208e5817279a85ff829"
+      },
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "AV1-29A",
+      "number": 29,
+      "title": "Customized Unit Conversions",
+      "card_files": [
+        "AV1-29A.prog"
+      ],
+      "scenario": "AV1-29A.examples",
+      "manual_printed_pages": [
+        82,
+        83,
+        84,
+        85
+      ],
+      "hpp_sources": {
+        "AV1-29A.prog": "AVPac1/AV1-29A.hpp"
+      },
+      "sha256": {
+        "AV1-29A.prog": "dc34f65501faf4a5b9a030b62447509fbaf7767fc16fb992e74b8eea97deb295",
+        "AV1-29A.examples": "80a6d91a4ed4fd7f2c63dd81180a8833e44add1542b6cbc379d8caa1266cb505"
+      },
+      "status": "verified-selected-published-examples",
+      "coverage": "Exact uncustomized template loaded; all four manual constants inserted through GTO and W/PRGM keys; blank-card capture/save and fresh calculator reload; all four published forward/reverse examples. Customized result is transient; library retains original template."
+    }
+  ]
+}

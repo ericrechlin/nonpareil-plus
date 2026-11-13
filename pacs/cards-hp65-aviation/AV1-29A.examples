@@ -1,0 +1,29 @@
+# Published manual printed pages [82, 83, 84, 85]; scan-checked keys.
+card pacs/cards-hp65-aviation/AV1-29A.prog
+keys 22 11
+mode program
+keys 72 73
+mode run
+keys 22 12
+mode program
+keys 72 62 62
+mode run
+keys 22 13
+mode program
+keys 83 63
+mode run
+keys 22 14
+mode program
+keys 83 74 74 74
+mode run
+mode program
+save
+reload
+keys 24 84 72 82 11
+expect 120.00
+keys 74 62 74 12
+expect 49392.00
+keys 72 63 82 15 13
+expect 300.00
+keys 74 82 82 14
+expect 99.90
