@@ -1,0 +1,42 @@
+# Aviation manual printed p.13, all four flight legs.
+card pacs/cards-hp65-aviation/AV1-01A.prog
+keys 24 84 53 11 72 82 63 11 73 74 82 83 74 82 12 72 63 12 73 62 54 13
+expect 240.
+keys 13
+expect 79.
+keys 54 72 14
+expect 1.0918
+keys 14
+expect 1.0918
+keys 15
+expect 9.2
+keys 73 53 73 13
+expect 267.
+keys 13
+expect 90.
+keys 73 73 14
+expect 0.1444
+keys 14
+expect 1.2402
+keys 15
+expect 2.0
+keys 74 82 82 83 73 82 12 73 62 63 13
+expect 252.
+keys 13
+expect 89.
+keys 64 82 83 63 14
+expect 0.4050
+keys 14
+expect 2.0453
+keys 15
+expect 5.4
+keys 73 72 53 13
+expect 228.
+keys 13
+expect 96.
+keys 63 82 14
+expect 0.3123
+keys 14
+expect 2.3616
+keys 15
+expect 4.2

@@ -1,0 +1,22 @@
+# Manual Math1 printed p.8; all three examples and end-of-factorization zeros.
+card pacs/cards-hp65-math1/Math1-01A.prog
+keys 72 73 62 11
+expect 2.00
+keys 84
+expect 2.00
+keys 84
+expect 31.00
+keys 84
+expect 0.00
+keys 63 73 74 11
+expect 523.00
+keys 84
+expect 0.00
+keys 62 53 82 52 11
+expect 11.00
+keys 84
+expect 19.00
+keys 84
+expect 23.00
+keys 84
+expect 0.00
