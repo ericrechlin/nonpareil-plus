@@ -1,0 +1,1022 @@
+[
+  {
+    "id": "BD01A",
+    "differences": []
+  },
+  {
+    "id": "BD02A",
+    "differences": []
+  },
+  {
+    "id": "BD03A",
+    "differences": []
+  },
+  {
+    "id": "BD04A",
+    "differences": []
+  },
+  {
+    "id": "BD05A",
+    "differences": [
+      {
+        "step": 139,
+        "archive": "139 24",
+        "reference": "139 51"
+      },
+      {
+        "step": 140,
+        "archive": "140 36 05",
+        "reference": "140 51"
+      }
+    ]
+  },
+  {
+    "id": "BD06A",
+    "differences": []
+  },
+  {
+    "id": "BD07A",
+    "differences": []
+  },
+  {
+    "id": "BD08A",
+    "differences": []
+  },
+  {
+    "id": "BD09A",
+    "differences": [
+      {
+        "step": 154,
+        "archive": "154 -31",
+        "reference": "154 16-31"
+      }
+    ]
+  },
+  {
+    "id": "BD10A",
+    "differences": []
+  },
+  {
+    "id": "BD11A",
+    "differences": []
+  },
+  {
+    "id": "BD12A",
+    "differences": [
+      {
+        "step": 2,
+        "archive": "002 03",
+        "reference": "002 06"
+      },
+      {
+        "step": 3,
+        "archive": "003 06",
+        "reference": "003 00"
+      },
+      {
+        "step": 4,
+        "archive": "004 00",
+        "reference": "004 35 08"
+      },
+      {
+        "step": 5,
+        "archive": "005 35 08",
+        "reference": "005 05"
+      },
+      {
+        "step": 6,
+        "archive": "006 05",
+        "reference": "006 -55"
+      },
+      {
+        "step": 7,
+        "archive": "007 -55",
+        "reference": "007 35 09"
+      },
+      {
+        "step": 8,
+        "archive": "008 35 09",
+        "reference": "008 00"
+      },
+      {
+        "step": 9,
+        "archive": "009 00",
+        "reference": "009 51"
+      },
+      {
+        "step": 10,
+        "archive": "010 51",
+        "reference": "010 21 11"
+      },
+      {
+        "step": 11,
+        "archive": "011 21 11",
+        "reference": "011 35 11"
+      },
+      {
+        "step": 12,
+        "archive": "012 35 11",
+        "reference": "012 16 23 03"
+      },
+      {
+        "step": 13,
+        "archive": "013 16 23 03",
+        "reference": "013 24"
+      },
+      {
+        "step": 14,
+        "archive": "014 24",
+        "reference": "014 16 23 02"
+      },
+      {
+        "step": 15,
+        "archive": "015 16 23 02",
+        "reference": "015 22 00"
+      },
+      {
+        "step": 16,
+        "archive": "016 22 00",
+        "reference": "016 36 14"
+      },
+      {
+        "step": 17,
+        "archive": "017 36 14",
+        "reference": "017 36 08"
+      },
+      {
+        "step": 18,
+        "archive": "018 36 08",
+        "reference": "018 21 01"
+      },
+      {
+        "step": 19,
+        "archive": "019 21 01",
+        "reference": "019 -35"
+      },
+      {
+        "step": 20,
+        "archive": "020 -35",
+        "reference": "020 36 13"
+      },
+      {
+        "step": 21,
+        "archive": "021 36 13",
+        "reference": "021 -24"
+      },
+      {
+        "step": 22,
+        "archive": "022 -24",
+        "reference": "022 36 12"
+      },
+      {
+        "step": 23,
+        "archive": "023 36 12",
+        "reference": "023 -24"
+      },
+      {
+        "step": 24,
+        "archive": "024 -24",
+        "reference": "024 35 11"
+      },
+      {
+        "step": 25,
+        "archive": "025 35 11",
+        "reference": "025 24"
+      },
+      {
+        "step": 26,
+        "archive": "026 24",
+        "reference": "026 21 00"
+      },
+      {
+        "step": 27,
+        "archive": "027 21 00",
+        "reference": "027 36 15"
+      },
+      {
+        "step": 28,
+        "archive": "028 36 15",
+        "reference": "028 36 09"
+      },
+      {
+        "step": 29,
+        "archive": "029 36 09",
+        "reference": "029 22 01"
+      },
+      {
+        "step": 30,
+        "archive": "030 22 01",
+        "reference": "030 21 12"
+      },
+      {
+        "step": 31,
+        "archive": "031 21 12",
+        "reference": "031 -23"
+      },
+      {
+        "step": 32,
+        "archive": "032 -23",
+        "reference": "032 02"
+      },
+      {
+        "step": 33,
+        "archive": "033 02",
+        "reference": "033 -24"
+      },
+      {
+        "step": 34,
+        "archive": "034 -24",
+        "reference": "034 35 12"
+      },
+      {
+        "step": 35,
+        "archive": "035 35 12",
+        "reference": "035 16-63"
+      },
+      {
+        "step": 36,
+        "archive": "036 16-63",
+        "reference": "036 -35"
+      },
+      {
+        "step": 37,
+        "archive": "037 -35",
+        "reference": "037 16 23 03"
+      },
+      {
+        "step": 38,
+        "archive": "038 16 23 03",
+        "reference": "038 24"
+      },
+      {
+        "step": 39,
+        "archive": "039 24",
+        "reference": "039 16 23 02"
+      },
+      {
+        "step": 40,
+        "archive": "040 16 23 02",
+        "reference": "040 22 02"
+      },
+      {
+        "step": 41,
+        "archive": "041 22 02",
+        "reference": "041 36 08"
+      },
+      {
+        "step": 42,
+        "archive": "042 36 08",
+        "reference": "042 36 14"
+      },
+      {
+        "step": 43,
+        "archive": "043 36 14",
+        "reference": "043 21 03"
+      },
+      {
+        "step": 44,
+        "archive": "044 21 03",
+        "reference": "044 -35"
+      },
+      {
+        "step": 45,
+        "archive": "045 -35",
+        "reference": "045 36 11"
+      },
+      {
+        "step": 46,
+        "archive": "046 36 11",
+        "reference": "046 -24"
+      },
+      {
+        "step": 47,
+        "archive": "047 -24",
+        "reference": "047 36 13"
+      },
+      {
+        "step": 48,
+        "archive": "048 36 13",
+        "reference": "048 -24"
+      },
+      {
+        "step": 49,
+        "archive": "049 -24",
+        "reference": "049 -23"
+      },
+      {
+        "step": 50,
+        "archive": "050 -23",
+        "reference": "050 02"
+      },
+      {
+        "step": 51,
+        "archive": "051 02",
+        "reference": "051 -35"
+      },
+      {
+        "step": 52,
+        "archive": "052 -35",
+        "reference": "052 35 12"
+      },
+      {
+        "step": 53,
+        "archive": "053 35 12",
+        "reference": "053 24"
+      },
+      {
+        "step": 54,
+        "archive": "054 24",
+        "reference": "054 21 02"
+      },
+      {
+        "step": 55,
+        "archive": "055 21 02",
+        "reference": "055 36 09"
+      },
+      {
+        "step": 56,
+        "archive": "056 36 09",
+        "reference": "056 36 15"
+      },
+      {
+        "step": 57,
+        "archive": "057 36 15",
+        "reference": "057 22 03"
+      },
+      {
+        "step": 58,
+        "archive": "058 22 03",
+        "reference": "058 21 13"
+      },
+      {
+        "step": 59,
+        "archive": "059 21 13",
+        "reference": "059 35 13"
+      },
+      {
+        "step": 60,
+        "archive": "060 35 13",
+        "reference": "060 16 23 03"
+      },
+      {
+        "step": 61,
+        "archive": "061 16 23 03",
+        "reference": "061 24"
+      },
+      {
+        "step": 62,
+        "archive": "062 24",
+        "reference": "062 16 23 02"
+      },
+      {
+        "step": 63,
+        "archive": "063 16 23 02",
+        "reference": "063 22 04"
+      },
+      {
+        "step": 64,
+        "archive": "064 22 04",
+        "reference": "064 36 14"
+      },
+      {
+        "step": 65,
+        "archive": "065 36 14",
+        "reference": "065 36 08"
+      },
+      {
+        "step": 66,
+        "archive": "066 36 08",
+        "reference": "066 21 05"
+      },
+      {
+        "step": 67,
+        "archive": "067 21 05",
+        "reference": "067 -35"
+      },
+      {
+        "step": 68,
+        "archive": "068 -35",
+        "reference": "068 36 11"
+      },
+      {
+        "step": 69,
+        "archive": "069 36 11",
+        "reference": "069 -24"
+      },
+      {
+        "step": 70,
+        "archive": "070 -24",
+        "reference": "070 36 12"
+      },
+      {
+        "step": 71,
+        "archive": "071 36 12",
+        "reference": "071 -24"
+      },
+      {
+        "step": 72,
+        "archive": "072 -24",
+        "reference": "072 35 13"
+      },
+      {
+        "step": 73,
+        "archive": "073 35 13",
+        "reference": "073 24"
+      },
+      {
+        "step": 74,
+        "archive": "074 24",
+        "reference": "074 21 04"
+      },
+      {
+        "step": 75,
+        "archive": "075 21 04",
+        "reference": "075 36 15"
+      },
+      {
+        "step": 76,
+        "archive": "076 36 15",
+        "reference": "076 36 09"
+      },
+      {
+        "step": 77,
+        "archive": "077 36 09",
+        "reference": "077 22 05"
+      },
+      {
+        "step": 78,
+        "archive": "078 22 05",
+        "reference": "078 21 14"
+      },
+      {
+        "step": 79,
+        "archive": "079 21 14",
+        "reference": "079 35 14"
+      },
+      {
+        "step": 80,
+        "archive": "080 35 14",
+        "reference": "080 16 23 03"
+      },
+      {
+        "step": 81,
+        "archive": "081 16 23 03",
+        "reference": "081 24"
+      },
+      {
+        "step": 82,
+        "archive": "082 24",
+        "reference": "082 36 13"
+      },
+      {
+        "step": 83,
+        "archive": "083 36 13",
+        "reference": "083 36 11"
+      },
+      {
+        "step": 84,
+        "archive": "084 36 11",
+        "reference": "084 36 08"
+      },
+      {
+        "step": 85,
+        "archive": "085 36 08",
+        "reference": "085 23 06"
+      },
+      {
+        "step": 86,
+        "archive": "086 23 06",
+        "reference": "086 35 14"
+      },
+      {
+        "step": 87,
+        "archive": "087 35 14",
+        "reference": "087 24"
+      },
+      {
+        "step": 88,
+        "archive": "088 24",
+        "reference": "088 21 15"
+      },
+      {
+        "step": 89,
+        "archive": "089 21 15",
+        "reference": "089 35 15"
+      },
+      {
+        "step": 90,
+        "archive": "090 35 15",
+        "reference": "090 16 21 02"
+      },
+      {
+        "step": 91,
+        "archive": "091 16 21 02",
+        "reference": "091 16 23 03"
+      },
+      {
+        "step": 92,
+        "archive": "092 16 23 03",
+        "reference": "092 24"
+      },
+      {
+        "step": 93,
+        "archive": "093 24",
+        "reference": "093 36 13"
+      },
+      {
+        "step": 94,
+        "archive": "094 36 13",
+        "reference": "094 36 11"
+      },
+      {
+        "step": 95,
+        "archive": "095 36 11",
+        "reference": "095 36 09"
+      },
+      {
+        "step": 96,
+        "archive": "096 36 09",
+        "reference": "096 23 06"
+      },
+      {
+        "step": 97,
+        "archive": "097 23 06",
+        "reference": "097 35 15"
+      },
+      {
+        "step": 98,
+        "archive": "098 35 15",
+        "reference": "098 24"
+      },
+      {
+        "step": 99,
+        "archive": "099 24",
+        "reference": "099 21 06"
+      },
+      {
+        "step": 100,
+        "archive": "100 21 06",
+        "reference": "100 -24"
+      },
+      {
+        "step": 101,
+        "archive": "101 -24",
+        "reference": "101 36 13"
+      },
+      {
+        "step": 102,
+        "archive": "102 36 13",
+        "reference": "102 -35"
+      },
+      {
+        "step": 103,
+        "archive": "103 -35",
+        "reference": "103 36 12"
+      },
+      {
+        "step": 104,
+        "archive": "104 36 12",
+        "reference": "104 -35"
+      },
+      {
+        "step": 105,
+        "archive": "105 -35",
+        "reference": "105 24"
+      },
+      {
+        "step": 106,
+        "archive": "106 24",
+        "reference": "106 21 16 11"
+      },
+      {
+        "step": 107,
+        "archive": "107 21 16 11",
+        "reference": "107 35 11"
+      },
+      {
+        "step": 108,
+        "archive": "108 35 11",
+        "reference": "108 24"
+      },
+      {
+        "step": 109,
+        "archive": "109 24",
+        "reference": "109 21 16 12"
+      },
+      {
+        "step": 110,
+        "archive": "110 21 16 12",
+        "reference": "110 35 12"
+      },
+      {
+        "step": 111,
+        "archive": "111 35 12",
+        "reference": "111 16 23 03"
+      },
+      {
+        "step": 112,
+        "archive": "112 16 23 03",
+        "reference": "112 24"
+      },
+      {
+        "step": 113,
+        "archive": "113 24",
+        "reference": "113 36 13"
+      },
+      {
+        "step": 114,
+        "archive": "114 36 13",
+        "reference": "114 -23"
+      },
+      {
+        "step": 115,
+        "archive": "115 -23",
+        "reference": "115 02"
+      },
+      {
+        "step": 116,
+        "archive": "116 02",
+        "reference": "116 -24"
+      },
+      {
+        "step": 117,
+        "archive": "117 -24",
+        "reference": "117 01"
+      },
+      {
+        "step": 118,
+        "archive": "118 01",
+        "reference": "118 -55"
+      },
+      {
+        "step": 119,
+        "archive": "119 -55",
+        "reference": "119 36 11"
+      },
+      {
+        "step": 120,
+        "archive": "120 36 11",
+        "reference": "120 52"
+      },
+      {
+        "step": 121,
+        "archive": "121 52",
+        "reference": "121 31"
+      },
+      {
+        "step": 122,
+        "archive": "122 31",
+        "reference": "122 01"
+      },
+      {
+        "step": 123,
+        "archive": "123 01",
+        "reference": "123 -45"
+      },
+      {
+        "step": 124,
+        "archive": "124 -45",
+        "reference": "124 36 11"
+      },
+      {
+        "step": 125,
+        "archive": "125 36 11",
+        "reference": "125 -35"
+      },
+      {
+        "step": 126,
+        "archive": "126 -35",
+        "reference": "126 -23"
+      },
+      {
+        "step": 127,
+        "archive": "127 -23",
+        "reference": "127 02"
+      },
+      {
+        "step": 128,
+        "archive": "128 02",
+        "reference": "128 -35"
+      },
+      {
+        "step": 129,
+        "archive": "129 -35",
+        "reference": "129 35 12"
+      },
+      {
+        "step": 130,
+        "archive": "130 35 12",
+        "reference": "130 24"
+      },
+      {
+        "step": 131,
+        "archive": "131 24",
+        "reference": "131 21 16 13"
+      },
+      {
+        "step": 132,
+        "archive": "132 21 16 13",
+        "reference": "132 35 13"
+      },
+      {
+        "step": 133,
+        "archive": "133 35 13",
+        "reference": "133 16 23 03"
+      },
+      {
+        "step": 134,
+        "archive": "134 16 23 03",
+        "reference": "134 24"
+      },
+      {
+        "step": 135,
+        "archive": "135 24",
+        "reference": "135 36 12"
+      },
+      {
+        "step": 136,
+        "archive": "136 36 12",
+        "reference": "136 36 11"
+      },
+      {
+        "step": 137,
+        "archive": "137 36 11",
+        "reference": "137 -23"
+      },
+      {
+        "step": 138,
+        "archive": "138 -23",
+        "reference": "138 02"
+      },
+      {
+        "step": 139,
+        "archive": "139 02",
+        "reference": "139 -35"
+      },
+      {
+        "step": 140,
+        "archive": "140 -35",
+        "reference": "140 -24"
+      },
+      {
+        "step": 141,
+        "archive": "141 -24",
+        "reference": "141 01"
+      },
+      {
+        "step": 142,
+        "archive": "142 01",
+        "reference": "142 -55"
+      },
+      {
+        "step": 143,
+        "archive": "143 -55",
+        "reference": "143 36 11"
+      },
+      {
+        "step": 144,
+        "archive": "144 36 11",
+        "reference": "144 31"
+      },
+      {
+        "step": 145,
+        "archive": "145 31",
+        "reference": "145 01"
+      },
+      {
+        "step": 146,
+        "archive": "146 01",
+        "reference": "146 -45"
+      },
+      {
+        "step": 147,
+        "archive": "147 -45",
+        "reference": "147 -23"
+      },
+      {
+        "step": 148,
+        "archive": "148 -23",
+        "reference": "148 02"
+      },
+      {
+        "step": 149,
+        "archive": "149 02",
+        "reference": "149 -35"
+      },
+      {
+        "step": 150,
+        "archive": "150 -35",
+        "reference": "150 35 13"
+      },
+      {
+        "step": 151,
+        "archive": "151 35 13",
+        "reference": "151 24"
+      },
+      {
+        "step": 152,
+        "archive": "152 24",
+        "reference": "152 21 16 14"
+      },
+      {
+        "step": 153,
+        "archive": "153 21 16 14",
+        "reference": "153 35 14"
+      },
+      {
+        "step": 154,
+        "archive": "154 35 14",
+        "reference": "154 16 23 03"
+      },
+      {
+        "step": 155,
+        "archive": "155 16 23 03",
+        "reference": "155 24"
+      },
+      {
+        "step": 156,
+        "archive": "156 24",
+        "reference": "156 36 15"
+      },
+      {
+        "step": 157,
+        "archive": "157 36 15",
+        "reference": "157 -23"
+      },
+      {
+        "step": 158,
+        "archive": "158 -23",
+        "reference": "158 02"
+      },
+      {
+        "step": 159,
+        "archive": "159 02",
+        "reference": "159 -24"
+      },
+      {
+        "step": 160,
+        "archive": "160 -24",
+        "reference": "160 01"
+      },
+      {
+        "step": 161,
+        "archive": "161 01",
+        "reference": "161 -55"
+      },
+      {
+        "step": 162,
+        "archive": "162 -55",
+        "reference": "162 32"
+      },
+      {
+        "step": 163,
+        "archive": "163 32",
+        "reference": "163 -23"
+      },
+      {
+        "step": 164,
+        "archive": "164 -23",
+        "reference": "164 02"
+      },
+      {
+        "step": 165,
+        "archive": "165 02",
+        "reference": "165 -35"
+      },
+      {
+        "step": 166,
+        "archive": "166 -35",
+        "reference": "166 35 14"
+      },
+      {
+        "step": 167,
+        "archive": "167 35 14",
+        "reference": "167 24"
+      },
+      {
+        "step": 168,
+        "archive": "168 24",
+        "reference": "168 21 16 15"
+      },
+      {
+        "step": 169,
+        "archive": "169 21 16 15",
+        "reference": "169 35 15"
+      },
+      {
+        "step": 170,
+        "archive": "170 35 15",
+        "reference": "170 16 23 03"
+      },
+      {
+        "step": 171,
+        "archive": "171 16 23 03",
+        "reference": "171 24"
+      },
+      {
+        "step": 172,
+        "archive": "172 24",
+        "reference": "172 36 14"
+      },
+      {
+        "step": 173,
+        "archive": "173 36 14",
+        "reference": "173 21 07"
+      },
+      {
+        "step": 174,
+        "archive": "174 21 07",
+        "reference": "174 -23"
+      },
+      {
+        "step": 175,
+        "archive": "175 -23",
+        "reference": "175 02"
+      },
+      {
+        "step": 176,
+        "archive": "176 02",
+        "reference": "176 -24"
+      },
+      {
+        "step": 177,
+        "archive": "177 -24",
+        "reference": "177 33"
+      },
+      {
+        "step": 178,
+        "archive": "178 33",
+        "reference": "178 01"
+      },
+      {
+        "step": 179,
+        "archive": "179 01",
+        "reference": "179 -45"
+      },
+      {
+        "step": 180,
+        "archive": "180 -45",
+        "reference": "180 -23"
+      },
+      {
+        "step": 181,
+        "archive": "181 -23",
+        "reference": "181 02"
+      },
+      {
+        "step": 182,
+        "archive": "182 02",
+        "reference": "182 -35"
+      },
+      {
+        "step": 183,
+        "archive": "183 -35",
+        "reference": "183 35 15"
+      },
+      {
+        "step": 184,
+        "archive": "184 35 15",
+        "reference": "184 24"
+      },
+      {
+        "step": 185,
+        "archive": "185 24",
+        "reference": "185 21 08"
+      },
+      {
+        "step": 186,
+        "archive": "186 21 08",
+        "reference": "186 36 09"
+      },
+      {
+        "step": 187,
+        "archive": "187 36 09",
+        "reference": "187 -35"
+      },
+      {
+        "step": 188,
+        "archive": "188 -35",
+        "reference": "188 36 08"
+      },
+      {
+        "step": 189,
+        "archive": "189 36 08",
+        "reference": "189 -24"
+      },
+      {
+        "step": 190,
+        "archive": "190 -24",
+        "reference": "190 22 07"
+      },
+      {
+        "step": 191,
+        "archive": "191 22 07",
+        "reference": "191 51"
+      }
+    ]
+  },
+  {
+    "id": "BD19A",
+    "differences": []
+  }
+]

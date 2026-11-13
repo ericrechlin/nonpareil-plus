@@ -1,0 +1,158 @@
+[
+  {
+    "id": "BD01A",
+    "model": "67",
+    "passed": true,
+    "log": "HP-67 expected 13.98, observed 13.98: PASS\nHP-67 expected 12.00, observed 12.00: PASS\nHP-67 expected 24.00, observed 24.00: PASS\nHP-67 expected 1.15, observed 1.15: PASS\nHP-67 expected 13.79, observed 13.79: PASS\n"
+  },
+  {
+    "id": "BD01A",
+    "model": "97",
+    "passed": true,
+    "log": "HP-97 expected 13.98, observed 13.98: PASS\nHP-97 expected 12.00, observed 12.00: PASS\nHP-97 expected 24.00, observed 24.00: PASS\nHP-97 expected 1.15, observed 1.15: PASS\nHP-97 expected 13.79, observed 13.79: PASS\n"
+  },
+  {
+    "id": "BD02A",
+    "model": "67",
+    "passed": true,
+    "log": "HP-67 expected 5.0000, observed 5.0000: PASS\nHP-67 expected 15.2681, observed 15.2681: PASS\nHP-67 expected 10.0649, observed 10.0649: PASS\n"
+  },
+  {
+    "id": "BD02A",
+    "model": "97",
+    "passed": true,
+    "log": "HP-97 expected 5.0000, observed 5.0000: PASS\nHP-97 expected 15.2681, observed 15.2681: PASS\nHP-97 expected 10.0649, observed 10.0649: PASS\n"
+  },
+  {
+    "id": "BD03A",
+    "model": "67",
+    "passed": true,
+    "log": "HP-67 expected -57692.31, observed -57692.31: PASS\nHP-67 expected -49190.92, observed -49190.92: PASS\nHP-67 expected -31172.57, observed -31172.57: PASS\nHP-67 expected -26971.76, observed -26971.76: PASS\nHP-67 expected -20108.39, observed -20108.39: PASS\nHP-67 expected 8.00, observed 8.00: PASS\nHP-67 expected -18696.99, observed -18696.99: PASS\nHP-67 expected 879.93, observed 879.93: PASS\nHP-67 expected 4250.71, observed 4250.71: PASS\nHP-67 expected 4391.32, observed 4391.32: PASS\n"
+  },
+  {
+    "id": "BD03A",
+    "model": "97",
+    "passed": true,
+    "log": "HP-97 expected -57692.31, observed -57692.31: PASS\nHP-97 expected -49190.92, observed -49190.92: PASS\nHP-97 expected -31172.57, observed -31172.57: PASS\nHP-97 expected -26971.76, observed -26971.76: PASS\nHP-97 expected -20108.39, observed -20108.39: PASS\nHP-97 expected 8.00, observed 8.00: PASS\nHP-97 expected -18696.99, observed -18696.99: PASS\nHP-97 expected 879.93, observed 879.93: PASS\nHP-97 expected 4250.71, observed 4250.71: PASS\nHP-97 expected 4391.32, observed 4391.32: PASS\n"
+  },
+  {
+    "id": "BD04A",
+    "model": "67",
+    "passed": true,
+    "log": "HP-67 expected 360.00, observed 360.00: PASS\nHP-67 expected 0.77, observed 0.77: PASS\nHP-67 expected 44757.63, observed 44757.63: PASS\nHP-67 expected 0.55, observed 0.55: PASS\nHP-67 expected 6.62, observed 6.62: PASS\nHP-67 expected 15730.27, observed 15730.27: PASS\nHP-67 expected 1.39, observed 1.39: PASS\nHP-67 expected 16.67, observed 16.67: PASS\nHP-67 expected 175.33, observed 175.33: PASS\nHP-67 expected 8734.26, observed 8734.26: PASS\nHP-67 expected 472.02, observed 472.02: PASS\nHP-67 expected 8.97, observed 8.97: PASS\nHP-67 expected 16.10, observed 16.10: PASS\nHP-67 expected 3780.69, observed 3780.69: PASS\nHP-67 expected 11.51, observed 11.51: PASS\n"
+  },
+  {
+    "id": "BD04A",
+    "model": "97",
+    "passed": true,
+    "log": "HP-97 expected 360.00, observed 360.00: PASS\nHP-97 expected 0.77, observed 0.77: PASS\nHP-97 expected 44757.63, observed 44757.63: PASS\nHP-97 expected 0.55, observed 0.55: PASS\nHP-97 expected 6.62, observed 6.62: PASS\nHP-97 expected 15730.27, observed 15730.27: PASS\nHP-97 expected 1.39, observed 1.39: PASS\nHP-97 expected 16.67, observed 16.67: PASS\nHP-97 expected 175.33, observed 175.33: PASS\nHP-97 expected 8734.26, observed 8734.26: PASS\nHP-97 expected 472.02, observed 472.02: PASS\nHP-97 expected 8.97, observed 8.97: PASS\nHP-97 expected 16.10, observed 16.10: PASS\nHP-97 expected 3780.69, observed 3780.69: PASS\nHP-97 expected 11.51, observed 11.51: PASS\n"
+  },
+  {
+    "id": "BD05A",
+    "model": "67",
+    "passed": true,
+    "log": "HP-67 expected 449.60, observed 449.60: PASS\nHP-67 expected 19946.08, observed 19946.08: PASS\nHP-67 expected 1785.89, observed 1785.89: PASS\nHP-67 expected 19717.88, observed 19717.88: PASS\nHP-67 expected 1.00, observed 1.00: PASS\nHP-67 expected 175.00, observed 175.00: PASS\nHP-67 expected 25.00, observed 25.00: PASS\nHP-67 expected 29975.00, observed 29975.00: PASS\nHP-67 expected 175.00, observed 175.00: PASS\nHP-67 expected 2.00, observed 2.00: PASS\nHP-67 expected 174.85, observed 174.85: PASS\nHP-67 expected 25.15, observed 25.15: PASS\nHP-67 expected 29949.85, observed 29949.85: PASS\nHP-67 expected 349.85, observed 349.85: PASS\nHP-67 expected 36.00, observed 36.00: PASS\nHP-67 expected 169.36, observed 169.36: PASS\nHP-67 expected 30.64, observed 30.64: PASS\nHP-67 expected 29001.75, observed 29001.75: PASS\nHP-67 expected 6201.75, observed 6201.75: PASS\n"
+  },
+  {
+    "id": "BD05A",
+    "model": "97",
+    "passed": true,
+    "log": "HP-97 expected 449.60, observed 449.60: PASS\nHP-97 expected 19946.08, observed 19946.08: PASS\nHP-97 expected 1785.89, observed 1785.89: PASS\nHP-97 expected 19717.88, observed 19717.88: PASS\nHP-97 expected 1.00, observed 1.00: PASS\nHP-97 expected 175.00, observed 175.00: PASS\nHP-97 expected 25.00, observed 25.00: PASS\nHP-97 expected 29975.00, observed 29975.00: PASS\nHP-97 expected 175.00, observed 175.00: PASS\nHP-97 expected 2.00, observed 2.00: PASS\nHP-97 expected 174.85, observed 174.85: PASS\nHP-97 expected 25.15, observed 25.15: PASS\nHP-97 expected 29949.85, observed 29949.85: PASS\nHP-97 expected 349.85, observed 349.85: PASS\nHP-97 expected 36.00, observed 36.00: PASS\nHP-97 expected 169.36, observed 169.36: PASS\nHP-97 expected 30.64, observed 30.64: PASS\nHP-97 expected 29001.75, observed 29001.75: PASS\nHP-97 expected 6201.75, observed 6201.75: PASS\n"
+  },
+  {
+    "id": "BD06A",
+    "model": "67",
+    "passed": true,
+    "log": "HP-67 expected 144.00, observed 144.00: PASS\nHP-67 expected 3499.12, observed 3499.12: PASS\nHP-67 expected 14.50, observed 14.50: PASS\nHP-67 expected 11.84, observed 11.84: PASS\n"
+  },
+  {
+    "id": "BD06A",
+    "model": "97",
+    "passed": true,
+    "log": "HP-97 expected 144.00, observed 144.00: PASS\nHP-97 expected 3499.12, observed 3499.12: PASS\nHP-97 expected 14.50, observed 14.50: PASS\nHP-97 expected 11.84, observed 11.84: PASS\n"
+  },
+  {
+    "id": "BD07A",
+    "model": "67",
+    "passed": true,
+    "log": "HP-67 expected 8000.00, observed 8000.00: PASS\nHP-67 expected 13000.00, observed 13000.00: PASS\nHP-67 expected 95000.00, observed 95000.00: PASS\nHP-67 expected 8000.00, observed 8000.00: PASS\nHP-67 expected 2.00, observed 2.00: PASS\nHP-67 expected 7600.00, observed 7600.00: PASS\nHP-67 expected 12600.00, observed 12600.00: PASS\nHP-67 expected 90000.00, observed 90000.00: PASS\nHP-67 expected 15600.00, observed 15600.00: PASS\nHP-67 expected 32400.00, observed 32400.00: PASS\n"
+  },
+  {
+    "id": "BD07A",
+    "model": "97",
+    "passed": true,
+    "log": "HP-97 expected 8000.00, observed 8000.00: PASS\nHP-97 expected 13000.00, observed 13000.00: PASS\nHP-97 expected 95000.00, observed 95000.00: PASS\nHP-97 expected 8000.00, observed 8000.00: PASS\nHP-97 expected 2.00, observed 2.00: PASS\nHP-97 expected 7600.00, observed 7600.00: PASS\nHP-97 expected 12600.00, observed 12600.00: PASS\nHP-97 expected 90000.00, observed 90000.00: PASS\nHP-97 expected 15600.00, observed 15600.00: PASS\nHP-97 expected 32400.00, observed 32400.00: PASS\n"
+  },
+  {
+    "id": "BD08A",
+    "model": "67",
+    "passed": true,
+    "log": "HP-67 expected 115.01, observed 115.01: PASS\nHP-67 expected 640.36, observed 640.36: PASS\nHP-67 expected 10.89, observed 10.89: PASS\nHP-67 expected 5.81, observed 5.81: PASS\nHP-67 expected 190.84, observed 190.84: PASS\n"
+  },
+  {
+    "id": "BD08A",
+    "model": "97",
+    "passed": true,
+    "log": "HP-97 expected 115.01, observed 115.01: PASS\nHP-97 expected 640.36, observed 640.36: PASS\nHP-97 expected 10.89, observed 10.89: PASS\nHP-97 expected 5.81, observed 5.81: PASS\nHP-97 expected 190.84, observed 190.84: PASS\n"
+  },
+  {
+    "id": "BD09A",
+    "model": "67",
+    "passed": true,
+    "log": "HP-67 expected 32.00, observed 32.00: PASS\nHP-67 expected 1.61, observed 1.61: PASS\nHP-67 expected 6.44, observed 6.44: PASS\nHP-67 expected 144.87, observed 144.87: PASS\nHP-67 expected 12.07, observed 12.07: PASS\nHP-67 expected 3040.86, observed 3040.86: PASS\nHP-67 expected 2394.88, observed 2394.88: PASS\nHP-67 expected 26.19, observed 26.19: PASS\nHP-67 expected 11.47, observed 11.47: PASS\n"
+  },
+  {
+    "id": "BD09A",
+    "model": "97",
+    "passed": true,
+    "log": "HP-97 expected 32.00, observed 32.00: PASS\nHP-97 expected 1.61, observed 1.61: PASS\nHP-97 expected 6.44, observed 6.44: PASS\nHP-97 expected 144.87, observed 144.87: PASS\nHP-97 expected 12.07, observed 12.07: PASS\nHP-97 expected 3040.86, observed 3040.86: PASS\nHP-97 expected 2394.88, observed 2394.88: PASS\nHP-97 expected 26.19, observed 26.19: PASS\nHP-97 expected 11.47, observed 11.47: PASS\n"
+  },
+  {
+    "id": "BD10A",
+    "model": "67",
+    "passed": true,
+    "log": "HP-67 expected 17.33, observed 17.33: PASS\nHP-67 expected 453.84, observed 453.84: PASS\n"
+  },
+  {
+    "id": "BD10A",
+    "model": "97",
+    "passed": true,
+    "log": "HP-97 expected 17.33, observed 17.33: PASS\nHP-97 expected 453.84, observed 453.84: PASS\n"
+  },
+  {
+    "id": "BD11A",
+    "model": "67",
+    "passed": true,
+    "log": "HP-67 expected 0.33, observed 0.33: PASS\nHP-67 expected 3203.59, observed 3203.59: PASS\nHP-67 expected 3372.20, observed 3372.20: PASS\nHP-67 expected 3.00, observed 3.00: PASS\nHP-67 expected 157.78, observed 157.78: PASS\n"
+  },
+  {
+    "id": "BD11A",
+    "model": "97",
+    "passed": true,
+    "log": "HP-97 expected 0.33, observed 0.33: PASS\nHP-97 expected 3203.59, observed 3203.59: PASS\nHP-97 expected 3372.20, observed 3372.20: PASS\nHP-97 expected 3.00, observed 3.00: PASS\nHP-97 expected 157.78, observed 157.78: PASS\n"
+  },
+  {
+    "id": "BD12A",
+    "model": "67",
+    "passed": false,
+    "log": "HP-67 expected 0.00, observed 0.00: PASS\nHP-67 expected 600.00, observed 64.29: FAIL\n"
+  },
+  {
+    "id": "BD12A",
+    "model": "97",
+    "passed": false,
+    "log": "HP-97 expected 0.00, observed 0.00: PASS\nHP-97 expected 600.00, observed 64.29: FAIL\n"
+  },
+  {
+    "id": "BD19A",
+    "model": "67",
+    "passed": true,
+    "log": "HP-67 expected 1920.00, observed 1920.00: PASS\nHP-67 expected 25.00, observed 25.00: PASS\nHP-67 expected 1.62, observed 1.62: PASS\n"
+  },
+  {
+    "id": "BD19A",
+    "model": "97",
+    "passed": true,
+    "log": "HP-97 expected 1920.00, observed 1920.00: PASS\nHP-97 expected 25.00, observed 25.00: PASS\nHP-97 expected 1.62, observed 1.62: PASS\n"
+  }
+]
