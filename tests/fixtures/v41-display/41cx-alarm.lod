@@ -1,0 +1,4 @@
+:DIS_A_REG 1C12D0000000		;LCD A Register (12 bits - bit 8 for starburst 1-12)
+:DIS_B_REG 000102222222		;LCD B Register (48 bits - bits 7-4 for starburst 1-12)
+:DIS_C_REG 000000000000		;LCD C Register (48 bits - bits 3-0 for starburst 1-12)
+:dis_mode 1			;LCD On/Off

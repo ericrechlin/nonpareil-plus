@@ -1,0 +1,23 @@
+[
+  {
+    "model": "41c",
+    "original_sha256": "2d962df062e64cfad2b610472fd8722ac6db56608ce35dec8605e0cb0fdc83f4",
+    "original_name": "41c-time/capture/alarm-final.lod",
+    "retained": "LCD fields only; no RAM/module/ROM data",
+    "last_historical_clipboard_text": "ALARM"
+  },
+  {
+    "model": "41cv",
+    "original_sha256": "f5df27e80dc51e3345e7b257b0f6aa3fb873cd91d52e0d7864ab0f2fb5d2e1fd",
+    "original_name": "41cv-time/capture/alarm-final.lod",
+    "retained": "LCD fields only; no RAM/module/ROM data",
+    "last_historical_clipboard_text": "ALARM"
+  },
+  {
+    "model": "41cx",
+    "original_sha256": "2decffa5d3e1ee48c2cac72a78e539c3ed940b162ddaafd7565057c10e215abe",
+    "original_name": "41cx-time/capture/alarm-final.lod",
+    "retained": "LCD fields only; no RAM/module/ROM data",
+    "last_historical_clipboard_text": "ALARM"
+  }
+]
