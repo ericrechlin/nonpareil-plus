@@ -1,0 +1,12 @@
+# RevA PDF12-13 deterministic seeded game only, shuffle timing unqualified.
+observe c 0.00 - -
+input .9103987
+store E
+input 100
+observe A 100.17 9.,0.,12.,7. 9.***,0.***,12.***,7.***
+observe B 100.21 4. 4.***
+observe C 100.00 9.,7.,12.,100.21 9.***,7.***,12.*** 100.21,_,100.21
+input 100
+observe A 100.08 6.,0.,1.,7. 6.***,0.***,1.***,7.***
+observe D 100.18 - -
+observe C 0.00 6.,12.,4.,-100.18 6.***,12.***,4.*** -100.18,_,-100.18

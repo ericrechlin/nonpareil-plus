@@ -1,0 +1,182 @@
+[
+  {
+    "pdf_page": 12,
+    "render_sha256": "d51ab25828d67252d9999404eea44db474f55b2ab728b5ee4ae79ef1b09c5b0a",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-12.png"
+  },
+  {
+    "pdf_page": 13,
+    "render_sha256": "68511285ceb49a37394bac7698ff7ace6522a0ba91c4a810471fcfabbe287b87",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-13.png"
+  },
+  {
+    "pdf_page": 16,
+    "render_sha256": "e3551812383f0799672e448b35f2cbe2b1ff34baa9fd795748ff935eeb9a82ce",
+    "scale_to": 1600,
+    "local_file": "/tmp/np-games-sources/page-16.png"
+  },
+  {
+    "pdf_page": 17,
+    "render_sha256": "e4f478d6b5ad67c820888262df1bbe9c2b1182fd566aebd85b905dbd481c1a25",
+    "scale_to": 1600,
+    "local_file": "/tmp/np-games-sources/page-17.png"
+  },
+  {
+    "pdf_page": 19,
+    "render_sha256": "707e70942afd748874b981603ac0e49ee401fbbe18b00a005fda0872ca762d50",
+    "scale_to": 1600,
+    "local_file": "/tmp/np-games-sources/page-19.png"
+  },
+  {
+    "pdf_page": 48,
+    "render_sha256": "5e664b3e053cc5e1ba989b72fdbd641360e8b16544e2aed385fc2858c367845c",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-48.png"
+  },
+  {
+    "pdf_page": 49,
+    "render_sha256": "caae5287451177e7b28b97baed2cf754ba079aec312f7f40301e8d2c114980f1",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-49.png"
+  },
+  {
+    "pdf_page": 52,
+    "render_sha256": "e57acee7153dd4b6cc046a4b67c8ddab604d785cf233e9fba992a7661bb7ec54",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-52.png"
+  },
+  {
+    "pdf_page": 53,
+    "render_sha256": "26c0228703531d200de87f369f449e4952927036328d355c40ca671b6749aa19",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-53.png"
+  },
+  {
+    "pdf_page": 54,
+    "render_sha256": "64088198be19e3b185abd8b74ac67e321ca41b7b3fb6f93467110322f133ca83",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-54.png"
+  },
+  {
+    "pdf_page": 57,
+    "render_sha256": "520fb83fe81d35ef9853e1626dafafc37e2b5c52b36ca893e011ab8b751ab8e2",
+    "scale_to": 1600,
+    "local_file": "/tmp/np-games-sources/page-57.png"
+  },
+  {
+    "pdf_page": 67,
+    "render_sha256": "e94d8af2fc0d91cbdeccc286155d1fd67da8d6c67e081eae5680b8d8e5aa1cce",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-67.png"
+  },
+  {
+    "pdf_page": 68,
+    "render_sha256": "5f748566ffd8a81a2b8d7fdbd15a3fa3d0b96ac71a5bf4660b73ba8987f833f8",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-68.png"
+  },
+  {
+    "pdf_page": 69,
+    "render_sha256": "09f7c3da3d1bb7b37b4fc3fbb4ddcee80ea9875c1cd9410149c926736ef8ac04",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-69.png"
+  },
+  {
+    "pdf_page": 70,
+    "render_sha256": "871c5e59cefbbcd62386779880eb3af572c5a0c46417930c9b4322277bad085d",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-70.png"
+  },
+  {
+    "pdf_page": 93,
+    "render_sha256": "a197a0b74ce2b90b08769c44a8cbf8e8d157a581a826a465c2b1f4068649de62",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-93.png"
+  },
+  {
+    "pdf_page": 94,
+    "render_sha256": "300720caaeb62a58cf0e852ff2026815663b63a816df35f98e194b3b0eaa8adb",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-94.png"
+  },
+  {
+    "pdf_page": 115,
+    "render_sha256": "535fa56cca5ecebc074ac9f486da2a7d9d81741f655a2533ccc1d2bacafd0f5c",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-115.png"
+  },
+  {
+    "pdf_page": 116,
+    "render_sha256": "0538a9a3614b72c1eaac1cacf98e6ce32476480450e6dab9cc254b6d3c2704a4",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-116.png"
+  },
+  {
+    "pdf_page": 117,
+    "render_sha256": "56bc2ca404c49d191f5995872b88ee364f95e18fa947008066796e9baed8c5e2",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-117.png"
+  },
+  {
+    "pdf_page": 118,
+    "render_sha256": "c3c6ac2a0b289195d8a628d9ad592b3f4a79fac9a5ea1b7b2338ae875628b9e6",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-118.png"
+  },
+  {
+    "pdf_page": 121,
+    "render_sha256": "1cd53e7a0e89450bbf00fd507aa97e87113be00e36230152885562d678e19847",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-121.png"
+  },
+  {
+    "pdf_page": 122,
+    "render_sha256": "fda5f09f2c5142fa466ef31ddf5da49d298ad45281e76082d980d85c0176cdec",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-122.png"
+  },
+  {
+    "pdf_page": 123,
+    "render_sha256": "bad547ae880ef41c83d83fcd054bc77c0457945b05410f3fac02b44a9f113fbd",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-123.png"
+  },
+  {
+    "pdf_page": 124,
+    "render_sha256": "95ab9d0dd226c765eb62e17e0f89d14e3b14edad716113acc3fd82c2dc51c9c9",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-124.png"
+  },
+  {
+    "pdf_page": 127,
+    "render_sha256": "5a19069ea3e45bd42daad750eb795668d74fa0f45b83841dfa5f8c6fe399dbc2",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-127.png"
+  },
+  {
+    "pdf_page": 128,
+    "render_sha256": "7a81542108d9176b23583f2a854403d7e0216146c6e3668c443846f4463fe938",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-128.png"
+  },
+  {
+    "pdf_page": 129,
+    "render_sha256": "26d1257a22195db9070ef71a34fc66f9388ea4cb6459b9d2d515b442e9be126a",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-129.png"
+  },
+  {
+    "pdf_page": 130,
+    "render_sha256": "b251115b25d22d6deca82daaa4a00252a36123edc15ef87c272070178cf95ec1",
+    "scale_to": 1800,
+    "local_file": "/tmp/np-games-sources/page-130.png"
+  },
+  {
+    "pdf_page": 190,
+    "render_sha256": "a775bdabf86498693af56aac90f221e5b90ce034195698bbab95206a4c5d915b",
+    "scale_to": 1600,
+    "local_file": "/tmp/np-games-sources/page-190.png"
+  }
+]
