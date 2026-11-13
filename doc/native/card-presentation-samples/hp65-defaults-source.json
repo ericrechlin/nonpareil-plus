@@ -1,0 +1,14 @@
+{
+  "url": "https://literature.hpcalc.org/community/hp65-oh-en.pdf",
+  "sha256": "812d5edd68b9ffafa4b3a6e976b4b4034d916e0c3f05c7683feed5224be43a49",
+  "pdf_page": 54,
+  "render": "pdftoppm -f54 -l54 -scale-to1800 -singlefile -png",
+  "figure": "4-2",
+  "functions": [
+    "1/x",
+    "sqrt(x)",
+    "y^x",
+    "R down",
+    "x exchange y"
+  ]
+}
