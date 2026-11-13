@@ -1,0 +1,35 @@
+# Select manual mode explicitly: source status may retain AUTO.
+key E
+expect 0.00
+# HP MathI01-02..03 PDF9-10, factorization examples and primes in101..125 (AUTO paused values excluded).
+input 924
+key A
+expect 2.00
+key RS
+expect 2.00
+key RS
+expect 3.00
+key RS
+expect 7.00
+key RS
+expect 11.00
+key RS
+expect 0.00
+input 3623
+key A
+wait 5000000
+expect 3623.00
+key RS
+expect 0.00
+input 101
+key B
+input 125
+key C
+key E
+expect 1.00
+key D
+wait 10000000
+expect 0.00
+# Restore manual mode for ROM writing/reload.
+key E
+expect 0.00

@@ -1,0 +1,171 @@
+{
+  "archive_name": "HP-67 Math Pac I.zip",
+  "archive_sha256": "9d747f06e9ef13875879ddeebede54b3267c7fe73adef7459292910686c3437c",
+  "source_sides": 39,
+  "library_sides_added": 0,
+  "published_scenarios_passed_both_models": [
+    "MA01A",
+    "MA03A"
+  ],
+  "not_executed": [
+    "MA02A: converter rejects second side prefix"
+  ],
+  "members": [
+    {
+      "name": "HP-67 Math Pac I/67-Math L01a.hpp",
+      "sha256": "68bfff8a87804bdbf8761972456d937dc78d2f0f82d440df0d2d884aa2412973"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L01b.hpp",
+      "sha256": "79b073130ee56abc236e081424196b08a2935a7548076432335e31ec5d5939f2"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L02a.hpp",
+      "sha256": "0ca06c2bdfcab9dcd16f62e07a28b635ce7427a3be01d67b0aa68bd78f2550b9"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L02b.hpp",
+      "sha256": "434c2547355f78b34d0438a58f72ad3e8f39eec6f06173bb52a3b97a7e5e553d"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L03a.hpp",
+      "sha256": "7e840bdcca83d38b839731baac4efe637797c2ce45991ef3f7b8f57bd2071042"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L03b.hpp",
+      "sha256": "1194c194a2cae6623d58a293b699ae7bfbf5ef13055fa02f0905a5a34f8633eb"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L04a.hpp",
+      "sha256": "ec05fb29a4ccacd0cbfe31a3508a4e7e6d258f5765beb5d3de3d21dad58daddf"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L04b.hpp",
+      "sha256": "39648c76de7cc2dea37e92ddc1aaa6a3686a8a1f4ce2d9b890a021b8e1bd8210"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L05a.hpp",
+      "sha256": "213c85f8dc286e38b537df3231a019aa640fdf177fe2c3d380151cc281002b30"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L05b.hpp",
+      "sha256": "bd06bddea48454da85c19e5df2110072a679329fcb435469ee7304eb52c8f60b"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L06a.hpp",
+      "sha256": "b5c4808e13fbdb1bcae4c31a0a646bd4d356b6823abdb91ec67894659b75b0d7"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L06b.hpp",
+      "sha256": "23f90e3625fbcb6eface361dff8b416d5295cb69f7a829f64fdd6bea18b6aa4f"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L07a.hpp",
+      "sha256": "6576590d685fff2e76298a38f71ce830f616fb34e0e399fe0c80da04d0a558bc"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L07b.hpp",
+      "sha256": "be70c69f735dc5f4b800641a2507c2eb20f36c13f70035e5cb6369810f1b96c7"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L07c.hpp",
+      "sha256": "52feace560bf0d97f6c68d11e295f9f80d0b7ffbed6edf0f52105a226da4a0bd"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L07d.hpp",
+      "sha256": "417ad846191d2c8d98e98990e9b7ecb90939692e790707acbe146ee3765f7af3"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L08a.hpp",
+      "sha256": "8a60ac309ef3a6b1bb6f3f5ae4dd4e702ae18cd0d729bee90be0e89f0a787506"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L08b.hpp",
+      "sha256": "72483af72bbaf4b3963590bc394aad3542bd30bb6a201445325cfa84160d4f78"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L09a.hpp",
+      "sha256": "87307f3ed571e3cc386b22564aee9c583988cc11b05cc24f1156bc00e9744b4e"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L10a.hpp",
+      "sha256": "ab95db2a176604fbff980c9c4b4dffd2f75590a295f5a4d935c0241540073e14"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L10b.hpp",
+      "sha256": "2177294bc4f4abd147bcfb202ca8575d4ad085d99c52cb1e415411b781be4ca5"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L11a.hpp",
+      "sha256": "0442006a4399e7f9a20e46a963ae7ff5cbe4337116a3510cce19fecd8caaef57"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L11b.hpp",
+      "sha256": "ff3b50f3d312d89f4cee4494aff8a746c82d5a4b3b653656077be3e36ac58ce2"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L12a.hpp",
+      "sha256": "37802bfc42d3e7a69dfd9c6f28d58c820a9fa3c5757e13942d6573d8db1cebbf"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L12b.hpp",
+      "sha256": "b228a3131ce433425990727f826ceea70175b46d746b6121a4b4d08ada76badc"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L13a.hpp",
+      "sha256": "7f645b5afd709984ca84e61de0b9a8f1585f35734b08ee0d430c342b1ba524dc"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L13b.hpp",
+      "sha256": "ea3c1432ed2053bb56d46dcc3e82b419d07670e3b70a0a0d2b9908b598eb3124"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L14a.hpp",
+      "sha256": "725adbc7b33afef60af0003a1b9efcc5e7993df3911ea393e432b872f9f5422b"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L14b.hpp",
+      "sha256": "d3b46880221f084cadb628eafc3687d01f67c1f44e827901f285f666e5d63d3a"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L15a.hpp",
+      "sha256": "47bab41724e34595966ecc212a2a5df4976ebeb7ed2f5c8d25b0b78c45ce61e1"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L15b.hpp",
+      "sha256": "64f4dc33d94a8aab6dc529243ad64aed9515619b8f3e6921e8f708ca7db73749"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L16a.hpp",
+      "sha256": "ad4a8effc30ca6bbde1653ee2e58da2ebf623dc6639403dd68459b4ee014a0a7"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L16b.hpp",
+      "sha256": "8a8054d1410389de2267063ce59c6b7889c672c93a9390978ad3591fa74d6661"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L17a.hpp",
+      "sha256": "286e6dd31103e8f6ea981f7ae1e1a0de43b6c3862c4e10a2b6833c0ecaec771c"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L17b.hpp",
+      "sha256": "0570e8e7b904f1f36682d5af0371d4a0a9ee8028f7b348136e997f2f86af9986"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L18a.hpp",
+      "sha256": "112c07df650c37896118f92637d67c8526638284fb3e7bbec4e7b5734c2b09ad"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L18b.hpp",
+      "sha256": "8b2bb308a98d210d3b91e2d6db29775cb571abce367ed6f924109fb6da29b7c2"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L19a.hpp",
+      "sha256": "96883e93a63a2e9735f4b7ce3915617feb85cca9f36382d4c0bd00c032cd397a"
+    },
+    {
+      "name": "HP-67 Math Pac I/67-Math L19b.hpp",
+      "sha256": "5dbd7fd03989b0c61c582a1cc11a74e24368daa7d9065b0935d55127b68c73c8"
+    }
+  ]
+}
