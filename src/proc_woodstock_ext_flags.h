@@ -49,6 +49,9 @@ typedef enum
   EXT_FLAG_ACT_KD_COND_S0,  //   KD, but only while S0 is true
   EXT_FLAG_ACT_KE_COND_S0,  //   KE, but only while S0 is true
 
+  // Simulator power supply input, not an ACT signal pin.
+  EXT_FLAG_ACT_POWER_OFF,
+
   EXT_FLAG_SIZE             // not an actual flag
 } ext_flag_num_t;
 

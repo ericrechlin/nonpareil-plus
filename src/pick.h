@@ -50,3 +50,6 @@ chip_t *pick_install (sim_t           *sim,
 
 // for key trace support
 bool pick_key_buffer_empty (sim_t *sim);
+
+// Validate the complete restored FIFO/controller state before executing ROM.
+bool pick_state_valid(sim_t *sim, chip_t *chip);
