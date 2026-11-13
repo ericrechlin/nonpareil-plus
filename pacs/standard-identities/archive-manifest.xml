@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="standard-archive-audit" name="Standard archive audit — not official identity" />
+  <card kind="hp67-xml">
+    <pac>standard-archive-audit</pac>
+    <id>DIAG-1</id>
+    <title>Archive diagnostic side 1 (differs from manual)</title>
+    <file>archive-diagnostic-1.xml</file>
+    <steps>112</steps>
+    <provenance>Exact Teenix source words; missing two HP97 manual RCL I instructions</provenance>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-archive-audit</pac>
+    <id>DIAG-2</id>
+    <title>Archive diagnostic side 2 (differs from manual)</title>
+    <file>archive-diagnostic-2.xml</file>
+    <steps>112</steps>
+    <provenance>Exact Teenix source words; missing two HP97 manual RCL I instructions</provenance>
+  </card>
+</library>

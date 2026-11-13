@@ -1,0 +1,147 @@
+slot	operation	manual_status	archive_candidate
+001	LBL a	visually_reviewed	
+002	CF 2	visually_reviewed	
+003	CLRG	visually_reviewed	
+004	P<->S	visually_reviewed	
+005	CLRG	visually_reviewed	
+006	INT	visually_reviewed	
+007	1	visually_reviewed	
+008	X>Y?	visually_reviewed	
+009	GTO 2	visually_reviewed	
+010	CLX	visually_reviewed	
+011	2	visually_reviewed	
+012	4	visually_reviewed	
+013	X<>Y	visually_reviewed	
+014	X<=Y?	visually_reviewed	
+015	GTO 0	visually_reviewed	
+016	GTO 7	visually_reviewed	
+017	LBL 0	visually_reviewed	
+018	1	visually_reviewed	
+019	%	visually_reviewed	
+020	+	visually_reviewed	
+021	STO I	visually_reviewed	
+022	0	visually_reviewed	
+023	ENTER	visually_reviewed	
+024	ENTER	visually_reviewed	
+025	ENTER	visually_reviewed	
+026	RTN	visually_reviewed	
+027	LBL A	visually_reviewed	
+028	F2?	visually_reviewed	
+029	GSB 1	visually_reviewed	
+030	ST+ i	visually_reviewed	
+031	ST+ 0	visually_reviewed	
+032	X<>Y	visually_reviewed	
+033	RDN	visually_reviewed	
+034	+	visually_reviewed	
+035	LASTX	visually_reviewed	
+036	F0?	visually_reviewed	
+037	PRTX	visually_reviewed	
+038	DSZI	visually_reviewed	
+039	RTN	visually_reviewed	
+040	F0?	visually_reviewed	
+041	SPC	visually_reviewed	
+042	SF 2	visually_reviewed	
+043	RCL I	visually_reviewed	
+044	EEX	visually_reviewed	
+045	4	visually_reviewed	
+046	%	visually_reviewed	
+047	+	visually_reviewed	
+048	STO I	visually_reviewed	
+049	CLX	visually_reviewed	
+050	ENTER	visually_reviewed	
+051	RUP	visually_reviewed	
+052	F0?	visually_reviewed	
+053	PRTX	visually_reviewed	
+054	F0?	visually_reviewed	
+055	SPC	visually_reviewed	
+056	RTN	visually_reviewed	
+057	LBL 1	visually_reviewed	
+058	0	visually_reviewed	
+059	ENTER	visually_reviewed	
+060	ENTER	visually_reviewed	
+061	RUP	visually_reviewed	
+062	RTN	visually_reviewed	
+063	LBL B	visually_reviewed	
+064	F2?	visually_reviewed	
+065	GTO 1	visually_reviewed	
+066	ISZI	visually_reviewed	
+067	-	visually_reviewed	
+068	LASTX	visually_reviewed	
+069	ST- 0	visually_reviewed	
+070	ST- i	visually_reviewed	
+071	F0?	visually_reviewed	
+072	SPC	visually_reviewed	
+073	RTN	visually_reviewed	
+074	LBL 1	visually_reviewed	
+075	RUP	visually_reviewed	
+076	RCL I	visually_reviewed	
+077	FRC	visually_reviewed	
+078	1	visually_reviewed	
+079	+	visually_reviewed	
+080	STO I	visually_reviewed	
+081	RDN	visually_reviewed	
+082	-	visually_reviewed	
+083	LASTX	visually_reviewed	
+084	ST- 0	visually_reviewed	
+085	ST- i	visually_reviewed	
+086	F0?	visually_reviewed	
+087	SPC	visually_reviewed	
+088	RTN	visually_reviewed	
+089	LBL b	visually_reviewed	
+090	F0?	visually_reviewed	
+091	GTO 0	visually_reviewed	
+092	SF 0	visually_reviewed	
+093	CLX	visually_reviewed	
+094	SPC	visually_reviewed	
+095	1	visually_reviewed	
+096	RTN	visually_reviewed	
+097	LBL 0	visually_reviewed	
+098	CF 0	visually_reviewed	
+099	CLX	visually_reviewed	
+100	0	visually_reviewed	
+101	RTN	visually_reviewed	
+102	LBL C	visually_reviewed	
+103	CF 1	visually_reviewed	
+104	LBL 6	visually_reviewed	
+105	SPC	visually_reviewed	
+106	RCL I	visually_reviewed	
+107	FRC	visually_reviewed	
+108	EEX	visually_reviewed	
+109	4	visually_reviewed	
+110	%	visually_reviewed	
+111	X<>I	visually_reviewed	
+112	DSP 2	visually_reviewed	
+113	LBL 4	visually_reviewed	
+114	RCL i	visually_reviewed	
+115	F1?	visually_reviewed	
+116	GSB E	visually_reviewed	
+117	PRTX	visually_reviewed	
+118	RDN	visually_reviewed	
+119	DSZI	visually_reviewed	
+120	GTO 4	visually_reviewed	
+121	SPC	visually_reviewed	
+122	RCL 0	visually_reviewed	
+123	F1?	visually_reviewed	
+124	GSB E	visually_reviewed	
+125	PRTX	visually_reviewed	
+126	RDN	visually_reviewed	
+127	STO I	visually_reviewed	
+128	RUP	visually_reviewed	
+129	CF 1	visually_reviewed	
+130	RTN	visually_reviewed	
+131	LBL D	visually_reviewed	
+132	SF 1	visually_reviewed	
+133	GTO 6	visually_reviewed	
+134	LBL E	visually_reviewed	
+135	RCL 0	visually_reviewed	
+136	/	visually_reviewed	
+137	EEX	visually_reviewed	
+138	2	visually_reviewed	
+139	*	visually_reviewed	
+140	RTN	visually_reviewed	
+141	LBL 2	visually_reviewed	
+142	RDN	visually_reviewed	
+143	LBL 7	visually_reviewed	
+144	PSE	visually_reviewed	
+145	GTO 7	visually_reviewed	
+146	R/S	visually_reviewed	

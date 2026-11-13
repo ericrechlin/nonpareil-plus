@@ -1,0 +1,6 @@
+# HP97 Standard RevC PDF92 final oracle; intermediate/paper checked separately.
+key RTN
+key A
+wait 50000000
+wait 50000000
+expect 10000000.00

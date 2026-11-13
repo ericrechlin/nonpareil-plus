@@ -1,0 +1,217 @@
+slot	operation	manual_status	archive_candidate
+001	LBL A	visually_reviewed	
+002	0	visually_reviewed	
+003	STO A	visually_reviewed	
+004	GSB 0	visually_reviewed	
+005	RCL E	visually_reviewed	
+006	LASTX	visually_reviewed	
+007	-	visually_reviewed	
+008	RCL D	visually_reviewed	
+009	LASTX	visually_reviewed	
+010	-	visually_reviewed	
+011	/	visually_reviewed	
+012	LN	visually_reviewed	
+013	RCL 7	visually_reviewed	
+014	LN	visually_reviewed	
+015	/	visually_reviewed	
+016	STO A	visually_reviewed	
+017	RTN	visually_reviewed	
+018	LBL C	visually_reviewed	
+019	1	visually_reviewed	
+020	STO C	visually_reviewed	
+021	GSB 0	visually_reviewed	
+022	1/x	visually_reviewed	
+023	RCL D	visually_reviewed	
+024	RUP	visually_reviewed	
+025	-	visually_reviewed	
+026	*	visually_reviewed	
+027	STO C	visually_reviewed	
+028	RTN	visually_reviewed	
+029	LBL D	visually_reviewed	
+030	1	visually_reviewed	
+031	STO D	visually_reviewed	
+032	GSB 0	visually_reviewed	
+033	+	visually_reviewed	
+034	STO D	visually_reviewed	
+035	RTN	visually_reviewed	
+036	LBL E	visually_reviewed	
+037	GSB 0	visually_reviewed	
+038	RCL D	visually_reviewed	
+039	X<>Y	visually_reviewed	
+040	-	visually_reviewed	
+041	RCL 8	visually_reviewed	
+042	/	visually_reviewed	
+043	STO E	visually_reviewed	
+044	RTN	visually_reviewed	
+045	LBL 0	visually_reviewed	
+046	CF 1	visually_reviewed	
+047	RCL D	visually_reviewed	
+048	X=0?	visually_reviewed	
+049	SF 1	visually_reviewed	
+050	1	visually_reviewed	
+051	STO 5	visually_reviewed	
+052	RCL B	visually_reviewed	
+053	%	visually_reviewed	
+054	STO 9	visually_reviewed	
+055	+	visually_reviewed	
+056	F0?	visually_reviewed	
+057	STO 5	visually_reviewed	
+058	STO 7	visually_reviewed	
+059	RCL A	visually_reviewed	
+060	CHS	visually_reviewed	
+061	Y^X	visually_reviewed	
+062	STO 8	visually_reviewed	
+063	RCL E	visually_reviewed	
+064	*	visually_reviewed	
+065	1	visually_reviewed	
+066	RCL 8	visually_reviewed	
+067	-	visually_reviewed	
+068	STO 4	visually_reviewed	
+069	RCL C	visually_reviewed	
+070	RCL 9	visually_reviewed	
+071	/	visually_reviewed	
+072	F1?	visually_reviewed	
+073	CHS	visually_reviewed	
+074	STO 3	visually_reviewed	
+075	RCL 5	visually_reviewed	
+076	*	visually_reviewed	
+077	*	visually_reviewed	
+078	RTN	visually_reviewed	
+079	LBL a	visually_reviewed	
+080	CLX	visually_reviewed	
+081	STO C	visually_reviewed	
+082	STO D	visually_reviewed	
+083	STO E	visually_reviewed	
+084	CF 0	visually_reviewed	
+085	RTN	visually_reviewed	
+086	LBL b	visually_reviewed	
+087	F0?	visually_reviewed	
+088	GTO 1	visually_reviewed	
+089	1	visually_reviewed	
+090	SF 0	visually_reviewed	
+091	RTN	visually_reviewed	
+092	LBL 1	visually_reviewed	
+093	0	visually_reviewed	
+094	CF 0	visually_reviewed	
+095	RTN	visually_reviewed	
+096	LBL B	visually_reviewed	
+097	0	visually_reviewed	
+098	STO B	visually_reviewed	
+099	2	visually_reviewed	
+100	1	visually_reviewed	
+101	STO I	visually_reviewed	
+102	RCL E	visually_reviewed	
+103	RCL A	visually_reviewed	
+104	RCL C	visually_reviewed	
+105	X=0?	visually_reviewed	
+106	GTO 8	visually_reviewed	
+107	*	visually_reviewed	
+108	+	visually_reviewed	
+109	RCL D	visually_reviewed	
+110	X=0?	visually_reviewed	
+111	GTO 3	visually_reviewed	
+112	-	visually_reviewed	
+113	RCL A	visually_reviewed	
+114	/	visually_reviewed	
+115	RCL D	visually_reviewed	
+116	GTO 4	visually_reviewed	
+117	LBL 3	visually_reviewed	
+118	RCL E	visually_reviewed	
+119	LASTX	visually_reviewed	
+120	-	visually_reviewed	
+121	ENTER	visually_reviewed	
+122	+	visually_reviewed	
+123	RCL A	visually_reviewed	
+124	1	visually_reviewed	
+125	-	visually_reviewed	
+126	X^2	visually_reviewed	
+127	RCL C	visually_reviewed	
+128	*	visually_reviewed	
+129	RCL E	visually_reviewed	
+130	+	visually_reviewed	
+131	LBL 4	visually_reviewed	
+132	/	visually_reviewed	
+133	.	visually_reviewed	
+134	9	visually_reviewed	
+135	CHS	visually_reviewed	
+136	X<=Y?	visually_reviewed	
+137	X<>Y	visually_reviewed	
+138	GSB 5	visually_reviewed	
+139	X=0?	visually_reviewed	
+140	RTN	visually_reviewed	
+141	LBL 6	visually_reviewed	
+142	GSB 0	visually_reviewed	
+143	+	visually_reviewed	
+144	F1?	visually_reviewed	
+145	CHS	visually_reviewed	
+146	RCL D	visually_reviewed	
+147	-	visually_reviewed	
+148	RCL 8	visually_reviewed	
+149	RCL A	visually_reviewed	
+150	RCL 7	visually_reviewed	
+151	/	visually_reviewed	
+152	*	visually_reviewed	
+153	F1?	visually_reviewed	
+154	CLX	visually_reviewed	
+155	STO 6	visually_reviewed	
+156	F1?	visually_reviewed	
+157	RDN	visually_reviewed	
+158	F1?	visually_reviewed	
+159	LASTX	visually_reviewed	
+160	RCL 4	visually_reviewed	
+161	RCL 9	visually_reviewed	
+162	/	visually_reviewed	
+163	-	visually_reviewed	
+164	RCL 5	visually_reviewed	
+165	*	visually_reviewed	
+166	F0?	visually_reviewed	
+167	RCL 4	visually_reviewed	
+168	F0?	visually_reviewed	
+169	+	visually_reviewed	
+170	RCL C	visually_reviewed	
+171	*	visually_reviewed	
+172	RCL 9	visually_reviewed	
+173	/	visually_reviewed	
+174	RCL 6	visually_reviewed	
+175	RCL E	visually_reviewed	
+176	*	visually_reviewed	
+177	-	visually_reviewed	
+178	/	visually_reviewed	
+179	CHS	visually_reviewed	
+180	GSB 5	visually_reviewed	
+181	RCL B	visually_reviewed	
+182	/	visually_reviewed	
+183	RND	visually_reviewed	
+184	X!=0?	visually_reviewed	
+185	GTO 6	visually_reviewed	
+186	RCL B	visually_reviewed	
+187	RTN	visually_reviewed	
+188	LBL 8	visually_reviewed	
+189	RCL E	visually_reviewed	
+190	RCL D	visually_reviewed	
+191	/	visually_reviewed	
+192	RCL A	visually_reviewed	
+193	1/x	visually_reviewed	
+194	Y^X	visually_reviewed	
+195	1	visually_reviewed	
+196	-	visually_reviewed	
+197	LBL 5	visually_reviewed	
+198	EEX	visually_reviewed	
+199	2	visually_reviewed	
+200	*	visually_reviewed	
+201	ST+ i	visually_reviewed	
+202	RTN	visually_reviewed	
+203	LBL c	visually_reviewed	
+204	SPC	visually_reviewed	
+205	RCL A	visually_reviewed	
+206	PRTX	visually_reviewed	
+207	RCL B	visually_reviewed	
+208	PRTX	visually_reviewed	
+209	RCL C	visually_reviewed	
+210	PRTX	visually_reviewed	
+211	RCL D	visually_reviewed	
+212	PRTX	visually_reviewed	
+213	RCL E	visually_reviewed	
+214	PRTX	visually_reviewed	
+215	RTN	visually_reviewed	
+216	R/S	visually_reviewed	

@@ -1,0 +1,332 @@
+{
+  "67-107.png": {
+    "sha256": "c040e4b7e1641e60b8ea66f939c4d496cebb131749474943716229543527915d",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "67-110.png": {
+    "sha256": "0d5cc6f40feb73888713ada31ea60e90d2b9354884d402a7aff20cd0f127b7ab",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "67-107-hi.png": {
+    "sha256": "d2956f0524a7c4810a5c27ccc77733c72349a9dc495582da229b57679d3e77dd",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "67-115.png": {
+    "sha256": "a5d375d5163909bcb9e54de975663f5761fa932c24edd339dbc8b68199c9cdbf",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "67-102.png": {
+    "sha256": "efb1172bc162ff1b8e1b8d7786371d2ba3995cff352fc9674a69907c326d2724",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "97-119.png": {
+    "sha256": "d53e8c0963ea347f14ae7cb51e5443cab5e5feba6e7b393db4da4a5bf392a404",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "67-99.png": {
+    "sha256": "a7ef6f989cbab97b686649c781fe5b8e116e66d364774040f618910ef09efdb9",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "97-173-hi.png": {
+    "sha256": "36f2dab0a41f9a4888c900965cdd6f6cc61bc7d95241ec975c28504a3ff4b911",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "97-102.png": {
+    "sha256": "515875947a2a5ef249ca496e5722acbe0bff8369bba64ef6438d161f3d1ee365",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "97-98.png": {
+    "sha256": "3671e58c586e10ea7cf3916743b03824b95abd7259cc5b9d3950c71d1cfa0eec",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "67-01-opening.png": {
+    "sha256": "9083c940c5c7eaef5bd1899b900defdaab3b056eccfd496de3ecc7fe4ab7e495",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "97-118.png": {
+    "sha256": "e23a0727ab1c27e0281d2275b32ddda7c3725edbec696fe9daff4aad1540a50a",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "67-119.png": {
+    "sha256": "e0d225b885c68bd2cc344c00bd1cfd8ea712d37e2a4251aa31c3f0b165043520",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "97-115.png": {
+    "sha256": "122147b547ccb76bebc3a7851c27a9e7fce1c261b61bc1c1400774c376cc1237",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "97-106.png": {
+    "sha256": "5d1097c33b2d810d5a5a8cfa2ad9593d00965087296d34194994f2de38faf4e8",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "67-106.png": {
+    "sha256": "bd4e71a067eb0be2b184eb7f23208514d58440396f4d3e53f5ad2fd613eafd91",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "97-99.png": {
+    "sha256": "636b764bad0a5f9f09434316344c3216119152441528ed43e0a9290132057abf",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "67-122.png": {
+    "sha256": "e83b07576d27f8de4cc01dd715bd3f75cbddadfef6b8be935d6592f977d1a504",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "97-103.png": {
+    "sha256": "3aeb33168b761369a27628eb39973aae1388241d806e35500dbdf4e51e223e9f",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "97-122.png": {
+    "sha256": "a7116b658938e371013f6d753103caf61ade615229274472b73268617e0bc80e",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "67-114.png": {
+    "sha256": "b3b97c97614dca60b994adac03500b6b5ef3f621df91a2eb8a304dac4c92c671",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "97-111.png": {
+    "sha256": "16b5d6184711a2835a4e709a5bf72f60db4e9581e5d81c9ecd66fb52dc83f80e",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "67-123.png": {
+    "sha256": "33eb4f43aa715b624de49e27c5ee6f2696a022f4a8cab88d2adbac766bff0902",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "97-114.png": {
+    "sha256": "2917f9e165aeaf2aec14403975ee1e94b80c024a16eabc780f8445bdabd98b62",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "97-123.png": {
+    "sha256": "e539da185999b05fbaa4c928c7961789cda60de7e658238cf32781dafbac73db",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "97-107-hi.png": {
+    "sha256": "c3e2c83a3d9a88d5373053c761661193f597c889fe1232bd06a00bbcdf24376a",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "67-103.png": {
+    "sha256": "dd524608b5a8f61423109785742efd6dadf088f66333195289af01c1356e4aa9",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "67-173-hi.png": {
+    "sha256": "ced47ce0416c6c1173c7bb45214581d20ced46dfdb1faca08388941d516d7475",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "97-01-opening.png": {
+    "sha256": "ffbcea76b099510bc822e352f88aa193c931c4a92f018892519babd11d309085",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "97-107.png": {
+    "sha256": "81e1ba624eb3e8e78b473420b184091d23f08fb709330d4868f698c3798634c8",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "67-98.png": {
+    "sha256": "19fe847f14c0e512d1bdc60deaecec432f1f13ac7f92ec686ac5964dd6d14a63",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "97-110.png": {
+    "sha256": "a639a3559208b628bd16eaadc7d529a47f170763b8cb25c8b6ec374b2433a79d",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "67-111.png": {
+    "sha256": "04431019ebe88defe0948ea9630789a65405d32bcfb14c2188247534a281e5ef",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "67-118.png": {
+    "sha256": "b80c03fa52c7eda917fe0e24f56eddab008a773cbd27302c71c673f91cdeea3c",
+    "long_dimension": 2400,
+    "source_directory": "/tmp/np-standard-audit-01-07"
+  },
+  "97-127.png": {
+    "sha256": "fce37ad8716b3142907aa6eda4016455ee2582a277eaf1790c113dffe605a000",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "97-145.png": {
+    "sha256": "8d29ebbff821cac357711c7a8ad9d5e0b06488772a22ab9aef2123b8e866d448",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "67-131.png": {
+    "sha256": "d54db124ceeccb4820f7854763395e948028417e0f6ca4c9568768a2b8014e46",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "67-147.png": {
+    "sha256": "4efef480e9a7ebb95ba864b281093b4693b017454194ade16f1fe4a5d4490b3b",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "97-139.png": {
+    "sha256": "93387b8f9749e145e44139bd90ec37b4708328a94b43342785d53ad7ce674334",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "67-139.png": {
+    "sha256": "424f7da3161f99dd4e1a99c44eb71d1e560965452c4819929e9652ecb20000e7",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "97-135.png": {
+    "sha256": "f926781769891b25f01b6b01097426b234e9a0498dba8eadb58cd276f1a5d405",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "67-127.png": {
+    "sha256": "163d8b5da11d7fdc7e03d7239281b371094e3e6ac2bedade3ac5db9b43103c76",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "67-146.png": {
+    "sha256": "ed7b31f5bb9e5b4408074c10adccf39a89e4ce959e2b850e7b8af8c0ac69664b",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "67-140.png": {
+    "sha256": "6e0c0cb1afd24640a300f7d26a8ad4a60e198851e76cb7e21e7fe4ecb60b48ee",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "97-144.png": {
+    "sha256": "553aae9efef9de5cc65aac92d3f21a0315bd5ff16705d2e89fdaa664d7c3d668",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "97-146.png": {
+    "sha256": "ebb9e4f8fb67a9bed361d1405c007c2a3e3ec14da069317226409218ee4edaaf",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "97-131.png": {
+    "sha256": "257274224cecf908b12602dfada58d1734d9f6f7bca2535564bee94114caf1ba",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "67-138.png": {
+    "sha256": "498f3fb4e230af7226afec8a79866a47e4e8b1f7603ac438f6582f623f67c075",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "97-126.png": {
+    "sha256": "c3d3233ab5add20ab81363fc6de5add77062597057add0fa3abebac7739978f1",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "67-141.png": {
+    "sha256": "6ed9f541b19ede07fcdd2b91310842e7508a8179516059857a36d017ec9a2170",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "97-147.png": {
+    "sha256": "1600673174f8d3e23578382ac7f85012f1ef29ca74e3775a6be20f7bb0ceb9fc",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "67-130.png": {
+    "sha256": "65bfa0b592e86e99eb70c371f63d35b4f066e60c845229f96d88d589fd587675",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "97-140.png": {
+    "sha256": "f406242ed309cb130d1b2a59f24d524f46c6202ad4bdebba4fdcfcf2ea62c12b",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "67-135.png": {
+    "sha256": "87752f12f977c6c35a60e86113e0f3d78465d90a7c9d5f31d51fb9522e6e9532",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "97-138.png": {
+    "sha256": "dde2799901421313f87dd378799b7ff85b849fa620bb5f53d531452cbe4e50ab",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "97-134.png": {
+    "sha256": "164bcd6b473224d604ba60ff1ca829400c86357b10fca9f50ba714a9d5af894c",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "67-144.png": {
+    "sha256": "9e02a3495b540c40fb678bcbab9acdd12b733bc9261427f94ee14623e494fc79",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "67-134.png": {
+    "sha256": "bb1c0e3f5fb958b15192de1b8d45333448d38ac4b1cb099436bd0c237f1c4aa3",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "97-130.png": {
+    "sha256": "1b3ecb99e3dd966f575967376cb08b84fffec9f1071f961f2067f731077ab13c",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "97-141.png": {
+    "sha256": "4b8ada52cedec2e8593da1c7a22f7831e8cb86e2c85daec8fa91c79618d3b73e",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "67-145.png": {
+    "sha256": "6bed1fab8d8c62acc19c3394748acd16217e6fc5a3f6a680ed9af6e4af35d8cf",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "67-126.png": {
+    "sha256": "41848ed8dfd483b6c4882487351bd3f8a747cbe1e16463a71f8de6204d9187b7",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-audit-08-14"
+  },
+  "67-148.png": {
+    "sha256": "b4e50dd1a9375c0810241c3edf250212d1955ff4ce1434f179f87a341719bfe4",
+    "long_dimension": 1400,
+    "source_directory": "/tmp/np-standard-manuals"
+  },
+  "67-149.png": {
+    "sha256": "bfb0c79607181f9e553a94c06ad9fbae539fd58425b09007e763cea9518650b9",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-manuals"
+  },
+  "97-148.png": {
+    "sha256": "eb4864b999eb868cab723596e2e06be4dfe5b1a96b96522577e4b66ad546d4b7",
+    "long_dimension": 1400,
+    "source_directory": "/tmp/np-standard-manuals"
+  },
+  "97-149.png": {
+    "sha256": "dacfc8bfc66377cb45d7de15f7d3ca987dbc6f4bcd37a0d2b71bed7904dce7e8",
+    "long_dimension": 1800,
+    "source_directory": "/tmp/np-standard-manuals"
+  }
+}

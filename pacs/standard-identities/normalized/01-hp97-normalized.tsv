@@ -1,0 +1,116 @@
+slot	operation	manual_status	archive_candidate
+001	LBL a	visually_reviewed	
+002	CLRG	visually_reviewed	
+003	P<->S	visually_reviewed	
+004	CLRG	visually_reviewed	
+005	1	visually_reviewed	
+006	X>Y?	visually_reviewed	
+007	GTO 1	visually_reviewed	
+008	CLX	visually_reviewed	
+009	2	visually_reviewed	
+010	2	visually_reviewed	
+011	X<>Y	visually_reviewed	
+012	X>Y?	visually_reviewed	
+013	GTO 1	visually_reviewed	
+014	STO D	visually_reviewed	
+015	1	visually_reviewed	
+016	%	visually_reviewed	
+017	+	visually_reviewed	
+018	STO I	visually_reviewed	
+019	INT	visually_reviewed	
+020	RTN	visually_reviewed	
+021	LBL 1	visually_reviewed	
+022	RDN	visually_reviewed	
+023	LBL 4	visually_reviewed	
+024	PSE	visually_reviewed	
+025	GTO 4	visually_reviewed	
+026	LBL A	visually_reviewed	
+027	F0?	visually_reviewed	
+028	SPC	visually_reviewed	
+029	RCL E	visually_reviewed	
+030	1	visually_reviewed	
+031	+	visually_reviewed	
+032	F0?	visually_reviewed	
+033	PRTX	visually_reviewed	
+034	X<>Y	visually_reviewed	
+035	F0?	visually_reviewed	
+036	PRTX	visually_reviewed	
+037	RCL i	visually_reviewed	
+038	ST- 0	visually_reviewed	
+039	X<>Y	visually_reviewed	
+040	STO i	visually_reviewed	
+041	ST+ 0	visually_reviewed	
+042	RDN	visually_reviewed	
+043	X<>Y	visually_reviewed	
+044	STO E	visually_reviewed	
+045	RCL D	visually_reviewed	
+046	X<=Y?	visually_reviewed	
+047	GSB 0	visually_reviewed	
+048	DSZI	visually_reviewed	
+049	GTO 5	visually_reviewed	
+050	RCL I	visually_reviewed	
+051	1	visually_reviewed	
+052	0	visually_reviewed	
+053	1	visually_reviewed	
+054	*	visually_reviewed	
+055	STO I	visually_reviewed	
+056	LBL 5	visually_reviewed	
+057	RDN	visually_reviewed	
+058	RTN	visually_reviewed	
+059	LBL 0	visually_reviewed	
+060	X<>Y	visually_reviewed	
+061	F0?	visually_reviewed	
+062	GTO 0	visually_reviewed	
+063	PSE	visually_reviewed	
+064	LBL 0	visually_reviewed	
+065	RCL 0	visually_reviewed	
+066	RCL D	visually_reviewed	
+067	/	visually_reviewed	
+068	ENTER	visually_reviewed	
+069	F0?	visually_reviewed	
+070	PRTX	visually_reviewed	
+071	RTN	visually_reviewed	
+072	LBL B	visually_reviewed	
+073	WDTA	visually_reviewed	
+074	RTN	visually_reviewed	
+075	LBL b	visually_reviewed	
+076	F0?	visually_reviewed	
+077	GTO 0	visually_reviewed	
+078	1	visually_reviewed	
+079	SF 0	visually_reviewed	
+080	RTN	visually_reviewed	
+081	LBL 0	visually_reviewed	
+082	0	visually_reviewed	
+083	CF 0	visually_reviewed	
+084	RTN	visually_reviewed	
+085	LBL C	visually_reviewed	
+086	SPC	visually_reviewed	
+087	0	visually_reviewed	
+088	LBL 3	visually_reviewed	
+089	RCL D	visually_reviewed	
+090	X=Y?	visually_reviewed	
+091	RTN	visually_reviewed	
+092	1	visually_reviewed	
+093	%	visually_reviewed	
+094	+	visually_reviewed	
+095	RCL I	visually_reviewed	
+096	X=Y?	visually_reviewed	
+097	FRC	visually_reviewed	
+098	STO I	visually_reviewed	
+099	ISZI	visually_reviewed	
+100	RCL i	visually_reviewed	
+101	PRTX	visually_reviewed	
+102	RUP	visually_reviewed	
+103	1	visually_reviewed	
+104	+	visually_reviewed	
+105	GTO 3	visually_reviewed	
+106	LBL D	visually_reviewed	
+107	RCL 0	visually_reviewed	
+108	RCL E	visually_reviewed	
+109	RCL D	visually_reviewed	
+110	X<=Y?	visually_reviewed	
+111	X<>Y	visually_reviewed	
+112	RDN	visually_reviewed	
+113	/	visually_reviewed	
+114	RTN	visually_reviewed	
+115	R/S	visually_reviewed	

@@ -1,0 +1,135 @@
+slot	operation	manual_status	archive_candidate
+001	LBL A	visually_reviewed	
+002	CLRG	visually_reviewed	
+003	P<->S	visually_reviewed	
+004	CLRG	visually_reviewed	
+005	2	visually_reviewed	
+006	4	visually_reviewed	
+007	STO I	visually_reviewed	
+008	CLX	visually_reviewed	
+009	RTN	visually_reviewed	
+010	LBL a	visually_reviewed	
+011	+	visually_reviewed	
+012	1	visually_reviewed	
+013	GTO 0	visually_reviewed	
+014	LBL b	visually_reviewed	
+015	-	visually_reviewed	
+016	2	visually_reviewed	
+017	GTO 0	visually_reviewed	
+018	LBL c	visually_reviewed	
+019	*	visually_reviewed	
+020	3	visually_reviewed	
+021	GTO 0	visually_reviewed	
+022	LBL d	visually_reviewed	
+023	/	visually_reviewed	
+024	4	visually_reviewed	
+025	LBL 0	visually_reviewed	
+026	DSZI	visually_reviewed	
+027	GTO 1	visually_reviewed	
+028	GTO 9	visually_reviewed	
+029	LBL 1	visually_reviewed	
+030	STO i	visually_reviewed	
+031	RDN	visually_reviewed	
+032	RTN	visually_reviewed	
+033	LBL e	visually_reviewed	
+034	%	visually_reviewed	
+035	STO E	visually_reviewed	
+036	CLX	visually_reviewed	
+037	5	visually_reviewed	
+038	GTO 8	visually_reviewed	
+039	LBL B	visually_reviewed	
+040	STO E	visually_reviewed	
+041	CLX	visually_reviewed	
+042	6	visually_reviewed	
+043	GTO 8	visually_reviewed	
+044	LBL C	visually_reviewed	
+045	STO E	visually_reviewed	
+046	CLX	visually_reviewed	
+047	7	visually_reviewed	
+048	DSZI	visually_reviewed	
+049	GTO 1	visually_reviewed	
+050	LBL 9	visually_reviewed	
+051	CLX	visually_reviewed	
+052	2	visually_reviewed	
+053	4	visually_reviewed	
+054	PSE	visually_reviewed	
+055	GTO 9	visually_reviewed	
+056	LBL 1	visually_reviewed	
+057	STO i	visually_reviewed	
+058	CLX	visually_reviewed	
+059	RCL E	visually_reviewed	
+060	LBL 8	visually_reviewed	
+061	DSZI	visually_reviewed	
+062	GTO 1	visually_reviewed	
+063	GTO 9	visually_reviewed	
+064	LBL 1	visually_reviewed	
+065	STO i	visually_reviewed	
+066	CLX	visually_reviewed	
+067	RCL E	visually_reviewed	
+068	RTN	visually_reviewed	
+069	LBL D	visually_reviewed	
+070	CLX	visually_reviewed	
+071	2	visually_reviewed	
+072	4	visually_reviewed	
+073	STO I	visually_reviewed	
+074	CLX	visually_reviewed	
+075	STO 0	visually_reviewed	
+076	RTN	visually_reviewed	
+077	LBL E	visually_reviewed	
+078	STO E	visually_reviewed	
+079	RDN	visually_reviewed	
+080	DSZI	visually_reviewed	
+081	RCL i	visually_reviewed	
+082	X<>I	visually_reviewed	
+083	GTO i	visually_reviewed	
+084	LBL 0	visually_reviewed	
+085	CLX	visually_reviewed	
+086	2	visually_reviewed	
+087	4	visually_reviewed	
+088	STO I	visually_reviewed	
+089	CLX	visually_reviewed	
+090	RCL E	visually_reviewed	
+091	RTN	visually_reviewed	
+092	LBL 1	visually_reviewed	
+093	X<>I	visually_reviewed	
+094	CLX	visually_reviewed	
+095	RCL E	visually_reviewed	
+096	+	visually_reviewed	
+097	GTO E	visually_reviewed	
+098	LBL 2	visually_reviewed	
+099	X<>I	visually_reviewed	
+100	CLX	visually_reviewed	
+101	RCL E	visually_reviewed	
+102	-	visually_reviewed	
+103	GTO E	visually_reviewed	
+104	LBL 3	visually_reviewed	
+105	X<>I	visually_reviewed	
+106	CLX	visually_reviewed	
+107	RCL E	visually_reviewed	
+108	*	visually_reviewed	
+109	GTO E	visually_reviewed	
+110	LBL 4	visually_reviewed	
+111	X<>I	visually_reviewed	
+112	CLX	visually_reviewed	
+113	RCL E	visually_reviewed	
+114	/	visually_reviewed	
+115	GTO E	visually_reviewed	
+116	LBL 5	visually_reviewed	
+117	X<>I	visually_reviewed	
+118	CLX	visually_reviewed	
+119	RCL E	visually_reviewed	
+120	%	visually_reviewed	
+121	GTO E	visually_reviewed	
+122	LBL 6	visually_reviewed	
+123	X<>I	visually_reviewed	
+124	CLX	visually_reviewed	
+125	RCL E	visually_reviewed	
+126	RTN	visually_reviewed	
+127	LBL 7	visually_reviewed	
+128	X<>I	visually_reviewed	
+129	CLX	visually_reviewed	
+130	RCL E	visually_reviewed	
+131	DSZI	visually_reviewed	
+132	RCL i	visually_reviewed	
+133	GTO E	visually_reviewed	
+134	R/S	visually_reviewed	

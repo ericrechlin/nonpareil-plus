@@ -1,0 +1,6 @@
+# Preserve byte-exact raw captures, including samples of a blank display.
+evidence/** whitespace=-blank-at-eol
+# PBM files are rendered evidence artifacts, not source-code diffs.
+*.pbm -diff
+# A final tab preserves the empty archive-corroboration field in TSV records.
+normalized/*.tsv whitespace=-blank-at-eol

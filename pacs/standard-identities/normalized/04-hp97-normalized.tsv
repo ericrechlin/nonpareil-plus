@@ -1,0 +1,192 @@
+slot	operation	manual_status	archive_candidate
+001	LBL A	visually_reviewed	
+002	RCL 4	visually_reviewed	
+003	RCL C	visually_reviewed	
+004	-	visually_reviewed	
+005	3	visually_reviewed	
+006	GTO 0	visually_reviewed	
+007	LBL B	visually_reviewed	
+008	RCL 3	visually_reviewed	
+009	RCL C	visually_reviewed	
+010	+	visually_reviewed	
+011	4	visually_reviewed	
+012	LBL 0	visually_reviewed	
+013	STO I	visually_reviewed	
+014	RDN	visually_reviewed	
+015	3	visually_reviewed	
+016	6	visually_reviewed	
+017	5	visually_reviewed	
+018	.	visually_reviewed	
+019	2	visually_reviewed	
+020	5	visually_reviewed	
+021	STO 5	visually_reviewed	
+022	3	visually_reviewed	
+023	0	visually_reviewed	
+024	.	visually_reviewed	
+025	6	visually_reviewed	
+026	0	visually_reviewed	
+027	0	visually_reviewed	
+028	1	visually_reviewed	
+029	STO 6	visually_reviewed	
+030	RDN	visually_reviewed	
+031	RDN	visually_reviewed	
+032	F3?	visually_reviewed	
+033	GTO 1	visually_reviewed	
+034	STO i	visually_reviewed	
+035	1	visually_reviewed	
+036	2	visually_reviewed	
+037	2	visually_reviewed	
+038	.	visually_reviewed	
+039	1	visually_reviewed	
+040	-	visually_reviewed	
+041	RCL 5	visually_reviewed	
+042	/	visually_reviewed	
+043	INT	visually_reviewed	
+044	STO 9	visually_reviewed	
+045	RCL 5	visually_reviewed	
+046	*	visually_reviewed	
+047	INT	visually_reviewed	
+048	RCL i	visually_reviewed	
+049	-	visually_reviewed	
+050	CHS	visually_reviewed	
+051	STO A	visually_reviewed	
+052	RCL 6	visually_reviewed	
+053	/	visually_reviewed	
+054	INT	visually_reviewed	
+055	STO 7	visually_reviewed	
+056	RCL A	visually_reviewed	
+057	X<>Y	visually_reviewed	
+058	RCL 6	visually_reviewed	
+059	*	visually_reviewed	
+060	INT	visually_reviewed	
+061	-	visually_reviewed	
+062	STO UNKNOWN	ambiguous_operand_6_or_8	STO 8
+063	RCL 7	visually_reviewed	
+064	1	visually_reviewed	
+065	RCL 8	visually_reviewed	
+066	%	visually_reviewed	
+067	-	visually_reviewed	
+068	-	visually_reviewed	
+069	RCL 7	visually_reviewed	
+070	1	visually_reviewed	
+071	4	visually_reviewed	
+072	/	visually_reviewed	
+073	GSB 2	visually_reviewed	
+074	RCL 9	visually_reviewed	
+075	EEX	visually_reviewed	
+076	6	visually_reviewed	
+077	/	visually_reviewed	
+078	+	visually_reviewed	
+079	DSP 6	visually_reviewed	
+080	RTN	visually_reviewed	
+081	LBL 1	visually_reviewed	
+082	RDN	visually_reviewed	
+083	ENTER	visually_reviewed	
+084	INT	visually_reviewed	
+085	STO 7	visually_reviewed	
+086	-	visually_reviewed	
+087	EEX	visually_reviewed	
+088	2	visually_reviewed	
+089	*	visually_reviewed	
+090	ENTER	visually_reviewed	
+091	INT	visually_reviewed	
+092	STO 8	visually_reviewed	
+093	-	visually_reviewed	
+094	EEX	visually_reviewed	
+095	4	visually_reviewed	
+096	*	visually_reviewed	
+097	STO 9	visually_reviewed	
+098	RCL 7	visually_reviewed	
+099	1	visually_reviewed	
+100	+	visually_reviewed	
+101	ENTER	visually_reviewed	
+102	1/x	visually_reviewed	
+103	.	visually_reviewed	
+104	7	visually_reviewed	
+105	+	visually_reviewed	
+106	CHS	visually_reviewed	
+107	GSB 2	visually_reviewed	
+108	RCL 6	visually_reviewed	
+109	*	visually_reviewed	
+110	INT	visually_reviewed	
+111	RCL 9	visually_reviewed	
+112	RCL 5	visually_reviewed	
+113	*	visually_reviewed	
+114	INT	visually_reviewed	
+115	+	visually_reviewed	
+116	RCL 8	visually_reviewed	
+117	+	visually_reviewed	
+118	STO i	visually_reviewed	
+119	1	visually_reviewed	
+120	7	visually_reviewed	
+121	2	visually_reviewed	
+122	0	visually_reviewed	
+123	9	visually_reviewed	
+124	8	visually_reviewed	
+125	2	visually_reviewed	
+126	+	visually_reviewed	
+127	DSP 0	visually_reviewed	
+128	RTN	visually_reviewed	
+129	LBL 2	visually_reviewed	
+130	INT	visually_reviewed	
+131	ST+ 9	visually_reviewed	
+132	1	visually_reviewed	
+133	2	visually_reviewed	
+134	*	visually_reviewed	
+135	-	visually_reviewed	
+136	RTN	visually_reviewed	
+137	LBL C	visually_reviewed	
+138	DSP 0	visually_reviewed	
+139	STO C	visually_reviewed	
+140	F3?	visually_reviewed	
+141	RTN	visually_reviewed	
+142	RCL 4	visually_reviewed	
+143	RCL 3	visually_reviewed	
+144	-	visually_reviewed	
+145	STO C	visually_reviewed	
+146	RTN	visually_reviewed	
+147	LBL D	visually_reviewed	
+148	F3?	visually_reviewed	
+149	GTO 4	visually_reviewed	
+150	GSB C	visually_reviewed	
+151	DSP 1	visually_reviewed	
+152	LBL 3	visually_reviewed	
+153	7	visually_reviewed	
+154	/	visually_reviewed	
+155	INT	visually_reviewed	
+156	LASTX	visually_reviewed	
+157	FRC	visually_reviewed	
+158	.	visually_reviewed	
+159	7	visually_reviewed	
+160	*	visually_reviewed	
+161	+	visually_reviewed	
+162	RTN	visually_reviewed	
+163	LBL 4	visually_reviewed	
+164	DSP 0	visually_reviewed	
+165	ENTER	visually_reviewed	
+166	INT	visually_reviewed	
+167	7	visually_reviewed	
+168	*	visually_reviewed	
+169	X<>Y	visually_reviewed	
+170	FRC	visually_reviewed	
+171	1	visually_reviewed	
+172	0	visually_reviewed	
+173	*	visually_reviewed	
+174	+	visually_reviewed	
+175	STO C	visually_reviewed	
+176	RTN	visually_reviewed	
+177	LBL E	visually_reviewed	
+178	SF 3	visually_reviewed	
+179	RCL 5	visually_reviewed	
+180	5	visually_reviewed	
+181	GSB 0	visually_reviewed	
+182	RCL i	visually_reviewed	
+183	5	visually_reviewed	
+184	+	visually_reviewed	
+185	GSB 3	visually_reviewed	
+186	LASTX	visually_reviewed	
+187	1	visually_reviewed	
+188	0	visually_reviewed	
+189	*	visually_reviewed	
+190	RTN	visually_reviewed	
+191	R/S	visually_reviewed	

@@ -1,0 +1,14 @@
+[
+  {
+    "member": "SD1-15A_1 Diagnostic Program.hpp",
+    "member_sha256": "7e9a8852d18125a42390e5ca14dfe0d64e0453d997fefefc1192ff2fd8526bb5",
+    "file": "archive-diagnostic-1.xml",
+    "sha256": "fca242f4b8daaa02594f19642bd476ea1d2554f7f971bbae18324708eb7b0db3"
+  },
+  {
+    "member": "SD1-15A_2 Diagnostic Program.hpp",
+    "member_sha256": "742513606b521297383ede18832479dd987d04160265ab68674658651994e41f",
+    "file": "archive-diagnostic-2.xml",
+    "sha256": "5343048670410d4b57a14a2ac6c452007fd15fbed9451450bc8b7002729de7f8"
+  }
+]
