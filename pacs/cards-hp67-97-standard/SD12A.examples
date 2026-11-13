@@ -1,0 +1,11 @@
+# HP Standard12-03 PDF84 examples1 and4; rounding exercise excluded.
+input 3
+key ENTER
+input 8
+key DIV
+key A
+expect 9.53
+input 6
+key E
+key c
+expect 0.72

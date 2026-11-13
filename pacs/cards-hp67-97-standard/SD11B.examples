@@ -1,0 +1,17 @@
+wait 1000000
+# HP Standard11-09 PDF80 example4, original algorithm plus manually keyed example function.
+key RTN
+input 1
+key A
+expect 1.00
+input 3
+store 1
+input 10.8074
+store 2
+input 5
+key E
+wait 10000000
+expect 3.21
+key B
+wait 10000000
+expect 3.31

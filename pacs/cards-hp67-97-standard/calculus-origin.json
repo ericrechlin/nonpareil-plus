@@ -1,0 +1,8 @@
+{
+  "member": "SD1-11B_1 Calculus and Roots of f(x).hpp",
+  "member_sha256": "48c3ec1a2bebe851a9e2b21d379c644a8f33794d2c76da87ed18c7652dd2f1a0",
+  "algorithm": "ROM SST source slots1\u2013112",
+  "function": "Manual11-08..09 PDF79\u201380, steps113\u2013121",
+  "source_card_direct_combination": "Not accepted: standalone source plus example-function second half failed on HP67; required merge workflow unresolved",
+  "included_cards": "Both sides ROM-written from121-slot listing, executed on both models"
+}
