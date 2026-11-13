@@ -1,0 +1,6 @@
+# Published Math2 printed p8 examples; scan-checked.
+card pacs/cards-hp65-math2/Math2-02A.prog
+keys 72 72 82 41 73 41 53 11
+expect 6.00
+keys 74 62 64 41 72 82 41 63 11
+expect 2341.00
