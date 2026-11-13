@@ -1,0 +1,14 @@
+# HP Standard08-04..06 PDF57-59, all3 examples, final outputs only (pause intermediates not asserted).
+key a
+key a
+expect 2.00
+input 212
+key ENTER
+input 225
+key D
+expect 1.00
+input 320
+key ENTER
+input 20
+key E
+expect 2.00

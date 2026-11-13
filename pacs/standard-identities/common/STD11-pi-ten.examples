@@ -1,0 +1,5 @@
+input 2
+key DIV
+key D
+wait 50000000
+expect 1.685750355

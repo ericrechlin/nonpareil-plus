@@ -1,0 +1,9 @@
+key a
+input 360
+store A
+input 30000
+store D
+input 0.75
+store B
+key C
+expect 241.39

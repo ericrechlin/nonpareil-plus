@@ -1,0 +1,12 @@
+setup STD06.examples
+setup STD06-retail.examples
+setup STD06-exp-start.examples
+physical EXP
+setup STD06-exp-1.examples
+physical EXP
+setup STD06-exp-2.examples
+physical EXP
+setup STD06-exp-3.examples
+physical EXP
+setup STD06-exp-4.examples
+no-paper

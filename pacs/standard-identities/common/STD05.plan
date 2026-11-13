@@ -1,0 +1,5 @@
+setup STD05.examples
+setup STD05-refine.examples
+no-paper
+setup STD05-mortgage.examples
+observe c 360.00,0.75,241.39,30000.00,0.00 360.00***,0.75***,241.39***,30000.00***,0.00***

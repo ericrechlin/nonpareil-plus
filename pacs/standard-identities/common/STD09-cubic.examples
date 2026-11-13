@@ -1,0 +1,12 @@
+key a
+expect 0.00
+input 8
+key CHS
+key B
+input 8
+key C
+input 4
+key CHS
+key D
+input 1
+key E

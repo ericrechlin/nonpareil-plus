@@ -1,0 +1,7 @@
+input 3
+key ENTER
+input 8
+key DIV
+key A
+expect 9.53
+fix 0

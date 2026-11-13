@@ -1,0 +1,13 @@
+# HP Standard09-03..04 PDF62-63. Final quadratic root, three polynomial values, final complex real part.
+key a
+expect 0.00
+input 2
+key B
+input 20
+key C
+input 9.81
+key ENTER
+input 2
+key DIV
+key CHS
+key D

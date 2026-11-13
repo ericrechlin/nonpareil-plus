@@ -1,0 +1,10 @@
+setup STD11.examples
+setup STD11-pi-start.examples
+physical PI
+setup STD11-pi-three.examples
+physical PI
+setup STD11-pi-ten.examples
+setup STD11-root.examples
+observe E 0.25,0.24,0.24 -
+setup STD11-graph.examples
+no-paper

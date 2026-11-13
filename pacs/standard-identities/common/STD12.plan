@@ -1,0 +1,9 @@
+setup STD12.examples
+setup STD12-round-start.examples
+physical RND
+setup STD12-round-end.examples
+no-paper
+setup STD12-cross-start.examples
+swap STD12-2
+setup STD12-cross-end.examples
+no-paper

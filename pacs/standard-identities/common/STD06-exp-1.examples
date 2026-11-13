@@ -1,0 +1,11 @@
+input 2.3
+key ENTER
+input 0.75
+key C
+key c
+key c
+expect 3.24
+key D
+expect 0.00
+input 2.0
+key E

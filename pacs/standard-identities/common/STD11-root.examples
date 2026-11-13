@@ -1,0 +1,9 @@
+fix 2
+input 2
+key A
+expect 2.00
+key e
+expect 1.00
+input 0.0049819
+store 2
+input 0.21
