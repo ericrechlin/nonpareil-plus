@@ -1,0 +1,18 @@
+# Published Math2 printed pages [17]; scan-checked.
+card pacs/cards-hp65-math2/Math2-06A.prog
+keys 62 83 63 41 74 41 63 11
+expect 926.44
+keys 13
+expect -4533.47
+keys 74 41 63 41 74 12
+expect 1.77
+keys 84
+expect 0.32
+keys 84
+expect -1.16
+keys 84
+expect 1.37
+keys 84
+expect -0.61
+keys 84
+expect -1.69
