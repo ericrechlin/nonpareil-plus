@@ -1,0 +1,10 @@
+# Published Math2 p7 four arithmetic examples; fresh ROM reload of ROM-written card.
+card pacs/cards-hp65-math2/Math2-01A.prog
+keys 73 72 74 41 74 52 63 82 52 11
+expect 37722.00
+keys 72 73 41 74 52 12
+expect -25.00
+keys 72 73 74 62 63 41 62 63 64 52 13
+expect 61341563.00
+keys 72 64 41 62 14
+expect 3.40
