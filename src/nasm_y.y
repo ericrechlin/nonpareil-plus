@@ -26,6 +26,7 @@ see <https://www.gnu.org/licenses/>.
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 #include "symtab.h"
 #include "arch.h"
@@ -42,6 +43,10 @@ void nasm_error (char *s);
   }
 
 %token <integer> INTEGER
+/* Discarded lookahead/error tokens own their lexer allocations.
+   Successful reductions release or transfer strings in their actions. */
+%destructor { free ($$); } <string>
+
 %token <string> IDENT
 
 %token LSH_OP RSH_OP
@@ -133,7 +138,7 @@ line		:	'.' pseudo_op
 		|	error
 		;
 
-label		: IDENT ':'	{ do_label ($1); }
+label		: IDENT ':'	{ do_label ($1); free ($1); }
 		;
 
 factor		: '(' expr ')'  { $$ = $2; }
@@ -154,6 +159,7 @@ factor		: '(' expr ')'  { $$ = $2; }
 				error ("undefined symbol '%s'\n", $1);
 			      $$ = 0;
 			    }
+                            free ($1);
 			}
 		;
 
@@ -215,7 +221,7 @@ pseudo_op_special_label	: ps_equ ;
 
 ps_equ		: IDENT '.' EQU expr { $4 = range ($4, 0, 0xffff);
                                        printf("equating '%s', value %d\n", $1, $4);
-				       define_symbol ($1, $4); };
+				       define_symbol ($1, $4); free ($1); };
 
 ps_org		: ORG expr { $2 = range ($2, 0, 0xffff);
 			     pc = $2;

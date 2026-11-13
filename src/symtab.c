@@ -60,17 +60,32 @@ symtab_t *alloc_symbol_table (void)
   return (table);
 }
 
+static void free_references (ref_t *r)
+{
+  if (! r)
+    return;
+  free_references (r->left);
+  free_references (r->right);
+  free (r);
+}
+
 static void free_entry (sym_t *p)
 {
+  if (! p)
+    return;
   if (p->left)
     free_entry (p->left);
   if (p->right)
     free_entry (p->right);
+  free_references (p->ref_root);
+  free (p->name);
   free (p);
 }
 
 void free_symbol_table (symtab_t *t)
 {
+  if (! t)
+    return;
   free_entry (t->root);
   free (t);
 }
@@ -112,7 +127,10 @@ bool create_symbol (symtab_t *table, char *name, int value, int lineno)
   newsym->value = value;
   newsym->lineno = lineno;
 
-  return (insert_symbol (& table->root, newsym));
+  if (insert_symbol (& table->root, newsym))
+    return true;
+  free_entry (newsym);
+  return false;
 }
 
 
@@ -140,7 +158,8 @@ static void add_reference (sym_t *p, int lineno)
 
   ref = calloc (1, sizeof (ref_t));
   ref->lineno = lineno;
-  insert_reference (& p->ref_root, ref);
+  if (! insert_reference (& p->ref_root, ref))
+    free (ref);
 }
 
 

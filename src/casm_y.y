@@ -25,6 +25,7 @@ MA 02111, USA.
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 #include "symtab.h"
 #include "arch.h"
@@ -39,6 +40,10 @@ void casm_error (char *s);
   }
 
 %token <integer> INTEGER
+/* Discarded lookahead/error tokens own their lexer allocations.
+   Successful reductions release or transfer strings in their actions. */
+%destructor { free ($$); } <string>
+
 %token <string> IDENT
 %token <integer> FIELDSPEC
 
@@ -109,7 +114,7 @@ line		:	label instruction
 		|	error
 		;
 
-label:		IDENT ':'	{ do_label ($1); }
+label:		IDENT ':'	{ do_label ($1); free ($1); }
 		;
 
 expr		: INTEGER { $$ = $1; }
@@ -128,6 +133,7 @@ expr		: INTEGER { $$ = $1; }
 				  $$ = 0;
 				}
 			    }
+                            free ($1);
 			}
 		;
 

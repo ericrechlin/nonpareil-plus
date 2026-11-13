@@ -26,6 +26,7 @@ see <https://www.gnu.org/licenses/>.
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 #include "symtab.h"
 #include "arch.h"
@@ -45,6 +46,10 @@ void asm_error (char *s);
 %token COPYRIGHT
 %token INCLUDE
 %token LICENSE
+
+/* Discarded lookahead/error tokens own their lexer allocations.
+   Successful reductions release or transfer strings in their actions. */
+%destructor { free ($$); } <string>
 
 %token <string> IDENT
 %token <string> STRING
@@ -69,17 +74,19 @@ ps_arch		: ARCH IDENT
 		      error ("unrecognized architecture '%s'\n", $2);
 		    else
 		      arch = a;
+                    free ($2);
 		  }
 		;
 
 ps_include	: INCLUDE STRING {
                                    if (get_cond_state ())
                                      pseudo_include ($2);
+                                   free ($2);
                                  };
 
-ps_copyright    : COPYRIGHT STRING { copyright_string = newstr($2); };
+ps_copyright    : COPYRIGHT STRING { free ((void *) copyright_string); copyright_string = $2; };
 
-ps_license      : LICENSE STRING { license_string = newstr($2); };
+ps_license      : LICENSE STRING { free ((void *) license_string); license_string = $2; };
 
 %%
 
