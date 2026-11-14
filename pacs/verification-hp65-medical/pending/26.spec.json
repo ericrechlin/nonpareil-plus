@@ -1,0 +1,18 @@
+[
+ {
+  "number": 26,
+  "example_pages": [
+   75
+  ],
+  "examples": 1,
+  "labels": {
+   "Med1-26A": {
+    "A": "Δt",
+    "B": "PN",
+    "C": "→MAX dP/dt",
+    "D": "→MAX dP/dt/P",
+    "E": "→VMAX"
+   }
+  }
+ }
+]

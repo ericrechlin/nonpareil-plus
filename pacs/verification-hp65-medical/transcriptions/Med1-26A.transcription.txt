@@ -1,0 +1,103 @@
+# Med1-26A (Contractility), printed p120 (PDF p122). Printed columns CODE | KEYS. Printed KEYS "↑" is written ENTER. The g NOP rows inside the code are part of the program.
+23 | LBL
+11 | A
+33 06 | STO 6
+44 | CLX
+33 01 | STO 1
+33 03 | STO 3
+33 04 | STO 4
+33 05 | STO 5
+34 06 | RCL 6
+21 | DSP
+83 | .
+03 | 3
+24 | RTN
+23 | LBL
+12 | B
+21 | DSP
+83 | .
+01 | 1
+34 01 | RCL 1
+35 07 | g x<>y
+33 01 | STO 1
+35 07 | g x<>y
+00 | 0
+35 23 | g x=y
+35 01 | g NOP
+24 | RTN
+35 08 | g R↓
+51 | -
+41 | ENTER
+41 | ENTER
+34 06 | RCL 6
+81 | ÷
+34 03 | RCL 3
+35 07 | g x<>y
+35 24 | g x>y
+--
+33 03 | STO 3
+35 01 | g NOP
+34 01 | RCL 1
+35 09 | g R↑
+02 | 2
+81 | ÷
+51 | -
+33 08 | STO 8
+81 | ÷
+33 02 | STO 2
+34 04 | RCL 4
+35 07 | g x<>y
+35 22 | g x<=y
+24 | RTN
+35 01 | g NOP
+33 04 | STO 4
+35 00 | g LST X
+33 05 | STO 5
+35 08 | g R↓
+24 | RTN
+23 | LBL
+13 | C
+34 03 | RCL 3
+21 | DSP
+83 | .
+00 | 0
+24 | RTN
+23 | LBL
+14 | D
+34 04 | RCL 4
+21 | DSP
+83 | .
+01 | 1
+24 | RTN
+23 | LBL
+--
+15 | E
+21 | DSP
+83 | .
+02 | 2
+34 08 | RCL 8
+34 04 | RCL 4
+71 | x
+34 05 | RCL 5
+34 02 | RCL 2
+71 | x
+51 | -
+34 08 | RCL 8
+34 05 | RCL 5
+51 | -
+00 | 0
+35 23 | g x=y
+24 | RTN
+35 01 | g NOP
+35 08 | g R↓
+81 | ÷
+03 | 3
+00 | 0
+81 | ÷
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

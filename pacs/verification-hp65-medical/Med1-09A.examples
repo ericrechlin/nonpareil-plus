@@ -1,0 +1,21 @@
+# Published Med1 printed page [38]; keyed per the p38 step table.
+# Example 1: 4.3 l BTPS at 743 mmHg to STPD (GAS 2 only): PBAR A, volume C (BTPS), E then D (STPD).
+card pacs/cards-hp65-medical/Med1-09A2.prog
+keys 52 62 74 11
+expect 743.00
+keys 62 83 74 13
+expect 4.30
+keys 15 14
+expect 3.47
+# Example 2: 4.81 l ATPS at 83 F and 765 mmHg to BTPS: GAS 1 temperature (negative for F) A, B gives PH2O; GAS 2 PBAR A, volume B (ATPS), E then C (BTPS).
+card pacs/cards-hp65-medical/Med1-09A1.prog
+keys 53 74 42 11
+keys 12
+expect 28.94
+card pacs/cards-hp65-medical/Med1-09A2.prog
+keys 52 64 63 11
+expect 765.00
+keys 62 83 53 72 12
+expect 4.81
+keys 15 13
+expect 5.07

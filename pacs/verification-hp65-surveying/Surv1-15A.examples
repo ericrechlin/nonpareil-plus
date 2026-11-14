@@ -1,0 +1,23 @@
+# Published Surv1 printed page [46]: the p46 triangle (sides 2543.150, 2489.621, 3322.312; angles
+# 82.3647, 48.0000, 49.2313; area 3,139,466) keyed through the p47 table. The diagram does not say
+# which case is given. Asserted here: side-angle-side 2489.621, 49.2313 (included), 3322.312 (lines
+# 2-4, 7-12, 13), the reading under which every printed value is reproduced. The other readings are
+# pinned in logs/Surv1-15A-case-probe.log: SSS gives area 3139466.50 (3139467 at DSP . 0); the SAS
+# readings with 48.0000 or 82.3647 give computed sides 2489.622 / 3322.311 at three decimals.
+# No keystroke column is printed. DSP changes are display only: . 3 sides, . 4 D.MS angles, . 0 area.
+card pacs/cards-hp65-surveying/Surv1-15A.prog
+keys 21 83 74 73 62 53 54 83 64 73 72 11 62 54 83 73 74 72 74 12 74 74 73 73 83 74 72 73 11 14
+expect 2489.621
+keys 21 83 62 84
+expect 48.0000
+keys 21 83 74 84
+expect 2543.150
+keys 21 83 62 84
+expect 49.2313
+keys 21 83 74 84
+expect 3322.312
+keys 21 83 62 84
+expect 82.3647
+# Area 3,139,466
+keys 21 83 82 15
+expect 3139466.

@@ -1,0 +1,11 @@
+# Published Surv1 printed page [35]: diagram and data keyed through the p35 instruction table
+# (N1 150, E1 25; N2 50, E2 250; pt 1 brg 3.5156 quad 1 dist 1854.218; pt 2 brg 2.5608 quad 4
+# dist 1952.562). No keystroke column is printed. DSP . 3 matches the printed values (display only).
+card pacs/cards-hp65-surveying/Surv1-09A.prog
+keys 21 83 74 72 63 82 11 73 63 11 63 82 12 73 63 82 12 74 83 63 72 63 64 13 72 13 72 53 63 62 83 73 72 53 13 73 83 63 64 82 53 14 62 14 72 54 63 73 83 63 64 73 14 15
+expect 2000.000
+keys 84
+expect 150.004
+# Optional line 14: distance between the two target point solutions
+keys 84
+expect 0.001

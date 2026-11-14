@@ -1,0 +1,32 @@
+# Published Surv1 printed pages [31-33]: p32 lists the register values "stored by the Field Angle
+# Traverse example" (R5 400.000, R6 150.000, R7 399.783, R8 149.905); they are keyed with the p31
+# procedure ("entering the data in the display and pressing STO followed by the register number"),
+# then this card runs per the p33 table (A; pre-adjust pass B C D for every point; adjust pass
+# B C E R/S). No keystroke column is printed. The closing lat/dep shown by A is not printed and not
+# asserted. DSP . 3 matches the printed three-decimal values (display only).
+# Chaining the full-precision 01A/03A registers instead gives 356.577 for point 3 N (printed 356.576);
+# see logs/Surv1-08A-chain-probe.log. The printed table matches the printed (rounded) register values.
+card pacs/cards-hp65-surveying/Surv1-08A.prog
+keys 21 83 74 62 82 82 33 63 72 63 82 33 64 74 54 54 83 52 53 74 33 52 72 62 54 83 54 82 63 33 53 11
+# Pre-adjust pass, points 2, 3, 4, ending
+keys 73 73 62 83 63 72 63 12 63 64 72 83 64 72 63 13 14 74 63 64 83 63 73 54 12 62 64 53 83 64 13 14 73 74 73 83 74 74 52 12 74 82 52 83 72 63 13 14 72 62 54 83 54 82 63 12 74 54 54 83 52 53 74 13 14
+# Point 2: (224.515, 561.615) -> (224.532, 561.684)
+keys 73 73 62 83 63 72 63 12 63 64 72 83 64 72 63 13 15
+expect 224.532
+keys 84
+expect 561.684
+# Point 3: (356.529, 468.600) -> (356.576, 468.709)
+keys 74 63 64 83 63 73 54 12 62 64 53 83 64 13 15
+expect 356.576
+keys 84
+expect 468.709
+# Point 4: (232.337, 307.150) -> (232.413, 307.327)
+keys 73 74 73 83 74 74 52 12 74 82 52 83 72 63 13 15
+expect 232.413
+keys 84
+expect 307.327
+# Ending & beginning: (149.905, 399.783) -> (150.000, 400.000)
+keys 72 62 54 83 54 82 63 12 74 54 54 83 52 53 74 13 15
+expect 150.000
+keys 84
+expect 400.000

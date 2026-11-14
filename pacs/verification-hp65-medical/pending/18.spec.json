@@ -1,0 +1,18 @@
+[
+ {
+  "number": 18,
+  "example_pages": [
+   59
+  ],
+  "examples": 1,
+  "labels": {
+   "Med1-18A": {
+    "A": "PIO2",
+    "B": "PaO2",
+    "C": "PaCO2",
+    "D": "RQ→A-a",
+    "E": "→PAO2"
+   }
+  }
+ }
+]

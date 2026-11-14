@@ -1,0 +1,82 @@
+# Published Surv1 printed pages [10, 13, 17]: closure for the two traverse examples, chained exactly as
+# p10/p13/p17 describe (traverse card run first, then this card with the correct closing N, E).
+# No keystroke column is printed; keys follow the p17 table. DSP changes are display only:
+# . 0 for whole sq ft and precision, . 3 for feet/acres, . 4 for the D.MS error bearing (p6).
+# Example 1 (p10, p17): Field Angle Traverse example, closing point N 150.000, E 400.000.
+card pacs/cards-hp65-surveying/Surv1-01A.prog
+keys 21 83 74
+keys 72 63 82 11
+keys 62 82 82 11
+keys 74 72 72 83 74 54 63 63 11
+keys 72 72 74 83 74 62 63 63 12
+keys 72 52 52 83 54 64 64 14 14
+keys 15
+keys 84
+keys 72 82 82 83 73 62 63 63 42 13
+keys 72 64 72 83 53 53 82 14 53 64 83 82 72 74 54 14
+keys 15
+keys 84
+keys 53 52 83 74 63 63 54 12
+keys 73 82 74 83 64 54 82 14 14
+keys 15
+keys 84
+keys 72 82 82 83 62 63 63 54 42 13
+keys 72 73 62 14 14
+keys 15
+expect 149.905
+keys 84
+expect 399.783
+card pacs/cards-hp65-surveying/Surv1-03A.prog
+keys 72 63 82 11
+expect 150.000
+keys 62 82 82 11
+expect 400.000
+keys 21 83 82 12
+expect 26591.
+keys 84 21 83 74
+expect 0.610
+keys 13
+expect 0.237
+keys 21 83 62 84
+expect 66.1943
+keys 84
+expect 3.0000
+keys 21 83 74 14
+expect 667.147
+keys 21 83 82 15
+expect 2814.
+# Example 2 (p13): Bearing Traverse example after f REG, RTN (p6, running one program after another); closing point N 352.100, E 988.220.
+card pacs/cards-hp65-surveying/Surv1-02A.prog
+keys 31 43 24
+keys 21 83 74
+keys 73 82 82 11
+keys 53 82 82 11
+keys 62 82 83 73 12 72 13 72 73 82 14 14
+keys 15
+keys 84
+keys 74 82 83 72 12 73 13 53 53 14 14
+keys 15
+keys 84
+keys 64 73 83 74 12 72 13 72 82 73 14 53 53 14
+keys 15
+keys 84
+keys 72 63 12 62 13 54 74 14 14
+keys 15
+expect 352.294
+keys 84
+expect 988.239
+card pacs/cards-hp65-surveying/Surv1-03A.prog
+keys 74 63 73 83 72 82 82 11
+expect 352.100
+keys 54 53 53 83 73 73 82 11
+expect 988.220
+keys 13
+expect 0.195
+keys 21 83 62 84
+expect 5.4131
+keys 84
+expect 1.0000
+keys 21 83 74 14
+expect 402.938
+keys 21 83 82 15
+expect 2068.

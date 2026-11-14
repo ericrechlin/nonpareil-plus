@@ -1,0 +1,10 @@
+# Published Med1 printed page [59]; keyed per the p59 step table on fresh memory (no stored values):
+# PIO2 150 A, PaO2 100 B, PaCO2 45 C, RQ .95 D -> A-a difference, E -> PAO2.
+card pacs/cards-hp65-medical/Med1-18A.prog
+keys 72 63 82 11
+keys 72 82 82 12
+keys 62 63 13
+keys 83 54 63 14
+expect 3.10
+keys 15
+expect 103.10

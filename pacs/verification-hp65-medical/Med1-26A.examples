@@ -1,0 +1,15 @@
+# Published Med1 printed page [75]; keyed per the p75 step table: dt .005 A; PN 10, 20, 40, 60, 80 each followed
+# by B; C -> max dP/dt, D -> max dP/dt/P, E -> VMAX. The program sets its own display formats (C DSP .0, D DSP .1, E DSP .2).
+card pacs/cards-hp65-medical/Med1-26A.prog
+keys 83 82 82 63 11
+keys 72 82 12
+keys 73 82 12
+keys 62 82 12
+keys 64 82 12
+keys 53 82 12
+keys 13
+expect 4000.
+keys 14
+expect 133.3
+keys 15
+expect 5.14

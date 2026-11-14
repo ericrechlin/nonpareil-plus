@@ -1,0 +1,15 @@
+# Published Med1 printed page [71]; keyed per the p71 step table on fresh memory: DFP .55 A; dP 10, 12, 8, 6, 2
+# each followed by B; C -> mean dP; R-R .94 D; CO 5.73 E; R/S -> mitral area (printed "Push E then R/S").
+card pacs/cards-hp65-medical/Med1-24A.prog
+keys 83 63 63 11
+keys 72 82 12
+keys 72 73 12
+keys 53 12
+keys 64 12
+keys 73 12
+keys 13
+expect 7.60
+keys 83 54 62 14
+keys 63 83 52 74 15
+keys 84
+expect -1.90

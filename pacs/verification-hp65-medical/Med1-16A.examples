@@ -1,0 +1,7 @@
+# Published Med1 printed page [55]; keyed per the p55 step table on fresh memory (no stored values):
+# Sat 90 B, PO2(37) 75 C, BT 40 D -> PO2(BT).
+card pacs/cards-hp65-medical/Med1-16A.prog
+keys 54 82 12
+keys 52 63 13
+keys 62 82 14
+expect 92.31

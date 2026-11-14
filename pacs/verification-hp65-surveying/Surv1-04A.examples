@@ -1,0 +1,45 @@
+# Published Surv1 printed pages [19-20]: p19 polygon keyed through the p20 instruction table (no keystroke
+# column is printed). DSP changes are display only: . 3 for the printed three-decimal distances,
+# . 4 for D.MS bearings (p6), . 0 for whole square feet. Quadrant codes per p6: NE 1, SE 2, SW 3, NW 4.
+# The lat/dep displays (lines 4-5) are not printed in the example and are not asserted.
+card pacs/cards-hp65-surveying/Surv1-04A.prog
+keys 21 83 74
+keys 72 82 82 11
+expect 100.000
+keys 73 82 82 11
+expect 200.000
+# 1-2: to (150, 300): 111.803, N 63.2606 E
+keys 72 63 82 12 74 82 82 12 13
+expect 111.803
+keys 21 83 62 14
+expect 63.2606
+keys 84
+expect 1.0000
+# 2-3: to (350, 325): 201.556, N 7.0730 E
+keys 21 83 74 74 63 82 12 74 73 63 12 13
+expect 201.556
+keys 21 83 62 14
+expect 7.0730
+keys 84
+expect 1.0000
+# 3-4: to (225, 170): 199.123, S 51.0656 W
+keys 21 83 74 73 73 63 12 72 52 82 12 13
+expect 199.123
+keys 21 83 62 14
+expect 51.0656
+keys 84
+expect 3.0000
+# 4-1: to (100, 200): 128.550, S 13.2944 E
+keys 21 83 74 72 82 82 12 73 82 82 12 13
+expect 128.550
+keys 21 83 62 14
+expect 13.2944
+keys 84
+expect 2.0000
+# Area 20,938 sq ft, 0.481 acres, total distance inversed 641.033
+keys 21 83 82 15
+expect 20938.
+keys 84 21 83 74
+expect 0.481
+keys 84
+expect 641.033

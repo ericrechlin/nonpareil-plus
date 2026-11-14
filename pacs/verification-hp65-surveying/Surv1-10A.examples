@@ -1,0 +1,46 @@
+# Published Surv1 printed page [37]: the p37 curve keyed through the p37 instruction table. The
+# example does not say which second parameter is given, so both printed alternatives are run:
+# delta 45.3023 with R 223.181 (line 3), then a new case (line 2) with delta and T 93.602 (line 4).
+# No keystroke column is printed. DSP changes are display only: . 0 for the printed whole-unit
+# areas, . 3 for lengths, . 4 for D.MS angles.
+card pacs/cards-hp65-surveying/Surv1-10A.prog
+# Example with radius: sector/segment/fillet 19,780; 2,015; 1,110; R, delta, half delta, C, T, L
+keys 62 63 83 74 82 73 74 11 73 73 74 83 72 53 72 12
+keys 21 83 82 14
+expect 19780.
+keys 84
+expect 2015.
+keys 84
+expect 1110.
+keys 21 83 74 15
+expect 223.181
+keys 21 83 62 84
+expect 45.3023
+keys 84
+expect 22.4511
+keys 21 83 74 84
+expect 172.636
+keys 84
+expect 93.602
+keys 84
+expect 177.258
+# Example with tangent
+keys 62 63 83 74 82 73 74 11 54 74 83 64 82 73 13
+keys 21 83 82 14
+expect 19780.
+keys 84
+expect 2015.
+keys 84
+expect 1110.
+keys 21 83 74 15
+expect 223.181
+keys 21 83 62 84
+expect 45.3023
+keys 84
+expect 22.4511
+keys 21 83 74 84
+expect 172.636
+keys 84
+expect 93.602
+keys 84
+expect 177.258

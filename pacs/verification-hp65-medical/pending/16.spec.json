@@ -1,0 +1,17 @@
+[
+ {
+  "number": 16,
+  "example_pages": [
+   55
+  ],
+  "examples": 1,
+  "labels": {
+   "Med1-16A": {
+    "A": "→RCL SAT",
+    "B": "SAT",
+    "C": "PO2 (37°)",
+    "D": "BT→PO2 (BT)"
+   }
+  }
+ }
+]

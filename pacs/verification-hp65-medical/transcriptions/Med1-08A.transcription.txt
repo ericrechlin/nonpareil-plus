@@ -1,0 +1,103 @@
+# Med1-08A (Lung Diffusion), printed p100 (PDF p102). Printed columns CODE | KEYS. Printed KEYS "↑" is written ENTER.
+23 | LBL
+11 | A
+33 01 | STO 1
+24 | RTN
+23 | LBL
+12 | B
+33 02 | STO 2
+24 | RTN
+23 | LBL
+13 | C
+33 03 | STO 3
+24 | RTN
+23 | LBL
+14 | D
+33 08 | STO 8
+24 | RTN
+23 | LBL
+15 | E
+41 | ENTER
+83 | .
+00 | 0
+08 | 8
+04 | 4
+71 | x
+34 08 | RCL 8
+81 | ÷
+34 02 | RCL 2
+41 | ENTER
+34 01 | RCL 1
+81 | ÷
+23 | LBL
+01 | 1
+83 | .
+03 | 3
+34 03 | RCL 3
+--
+81 | ÷
+71 | x
+31 | f
+07 | LN
+71 | x
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+--
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

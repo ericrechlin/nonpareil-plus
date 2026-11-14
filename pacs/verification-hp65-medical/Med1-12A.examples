@@ -1,0 +1,12 @@
+# Published Med1 printed page [45] (same case as the p3-4 introduction): PCO2 45 A, pH 7.35 B, Hgb 16 C, D TCO2, E BE, RCL 8 [HCO3-].
+card pacs/cards-hp65-medical/Med1-12A.prog
+keys 62 63 11
+keys 52 83 74 63 12
+keys 72 64 13
+expect 16.00
+keys 14
+expect 25.39
+keys 15
+expect -1.36
+keys 34 53
+expect 24.01

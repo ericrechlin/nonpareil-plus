@@ -1,0 +1,11 @@
+# Published Med1 printed page [65]; keyed per the p64-65 instructions (English units input negative with CHS)
+# on fresh memory: Ht 60 CHS A -> 152.40 cm, Wt 100 CHS B -> 45.45 kg, C -> BSA, CO 5 E -> CI (D skipped: CO not stored).
+card pacs/cards-hp65-medical/Med1-21A.prog
+keys 64 82 42 11
+expect 152.40
+keys 72 82 82 42 12
+expect 45.45
+keys 13
+expect 1.40
+keys 63 15
+expect 3.57

@@ -1,0 +1,103 @@
+# Med1-01A2 (Weight Conversions (2)), printed p85 (PDF p87). Printed columns CODE | KEYS.
+23 | LBL
+11 | A
+83 | .
+00 | 0
+06 | 6
+04 | 4
+07 | 7
+09 | 9
+08 | 8
+09 | 9
+01 | 1
+22 | GTO
+01 | 1
+23 | LBL
+12 | B
+01 | 1
+83 | .
+07 | 7
+07 | 7
+01 | 1
+08 | 8
+04 | 4
+05 | 5
+01 | 1
+09 | 9
+05 | 5
+22 | GTO
+01 | 1
+23 | LBL
+13 | C
+83 | .
+00 | 0
+00 | 0
+01 | 1
+22 | GTO
+--
+01 | 1
+23 | LBL
+14 | D
+43 | EEX
+42 | CHS
+06 | 6
+23 | LBL
+01 | 1
+31 | f
+61 | TF1
+22 | GTO
+02 | 2
+35 07 | g x<>y
+71 | x
+33 08 | STO 8
+03 | 3
+33 01 | STO 1
+35 00 | g LST X
+24 | RTN
+23 | LBL
+02 | 2
+34 08 | RCL 8
+35 07 | g x<>y
+81 | ÷
+32 | f-1
+51 | SF1
+03 | 3
+34 01 | RCL 1
+35 21 | g x≠y
+00 | 0
+81 | ÷
+35 08 | g R↓
+35 08 | g R↓
+24 | RTN
+23 | LBL
+--
+15 | E
+31 | f
+51 | SF1
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

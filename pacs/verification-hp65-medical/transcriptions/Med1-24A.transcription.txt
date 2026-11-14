@@ -1,0 +1,103 @@
+# Med1-24A (Valve Area), printed p118 (PDF p120). Printed columns CODE | KEYS. Printed KEYS "↑" is written ENTER. STO 9 / RCL 9, STO + 1 and g DSZ are printed one key per row.
+23 | LBL
+11 | A
+33 | STO
+09 | 9
+32 | f-1
+51 | SF1
+24 | RTN
+23 | LBL
+12 | B
+32 | f-1
+61 | TF1
+22 | GTO
+01 | 1
+33 | STO
+61 | +
+01 | 1
+35 | g
+83 | DSZ
+34 08 | RCL 8
+42 | CHS
+24 | RTN
+23 | LBL
+01 | 1
+33 01 | STO 1
+31 | f
+51 | SF1
+01 | 1
+42 | CHS
+33 08 | STO 8
+01 | 1
+24 | RTN
+23 | LBL
+13 | C
+34 01 | RCL 1
+34 08 | RCL 8
+--
+42 | CHS
+81 | ÷
+32 | f-1
+51 | SF1
+33 01 | STO 1
+24 | RTN
+23 | LBL
+14 | D
+34 | RCL
+09 | 9
+35 07 | g x<>y
+81 | ÷
+06 | 6
+00 | 0
+71 | x
+33 08 | STO 8
+34 07 | RCL 7
+43 | EEX
+02 | 2
+81 | ÷
+24 | RTN
+23 | LBL
+15 | E
+41 | ENTER
+41 | ENTER
+43 | EEX
+02 | 2
+71 | x
+31 | f
+83 | INT
+34 07 | RCL 7
+32 | f-1
+83 | INT
+61 | +
+33 07 | STO 7
+--
+35 08 | g R↓
+34 08 | RCL 8
+81 | ÷
+83 | .
+00 | 0
+04 | 4
+04 | 4
+05 | 5
+81 | ÷
+34 01 | RCL 1
+31 | f
+09 | √x
+81 | ÷
+32 | f-1
+51 | SF1
+33 08 | STO 8
+24 | RTN
+23 | LBL
+02 | 2
+83 | .
+07 | 7
+81 | ÷
+42 | CHS
+84 | R/S
+34 08 | RCL 8
+84 | R/S
+22 | GTO
+02 | 2
+35 01 | g NOP
+35 01 | g NOP

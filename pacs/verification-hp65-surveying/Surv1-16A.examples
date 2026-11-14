@@ -1,0 +1,36 @@
+# Published Surv1 printed pages [48-49]: known sides 2471.360 (longest first, p49 note) and 1785.871,
+# angle opposite the second side 39.2131, keyed through the p49 table; solution A (C) then the
+# alternate solution B (D, "go to line 5 or 6"). No keystroke column is printed. DSP changes are
+# display only: . 3 sides, . 4 D.MS angles (p6), . 0 whole-unit area.
+card pacs/cards-hp65-surveying/Surv1-16A.prog
+keys 73 62 52 72 83 74 64 11 72 52 53 63 83 53 52 72 11 74 54 83 73 72 74 72 12
+# Solution A (p48): 118.3848, 1054.677, 21.5941, area 826,481
+keys 21 83 74 13
+expect 2471.360
+keys 21 83 62 84
+expect 118.3848
+keys 21 83 74 84
+expect 1785.871
+keys 21 83 62 84
+expect 39.2131
+keys 21 83 74 84
+expect 1054.677
+keys 21 83 62 84
+expect 21.5941
+keys 21 83 82 15
+expect 826481.
+# Solution B (p49): 61.2112, 2766.994, 79.1717, area 2,168,310
+keys 21 83 74 14
+expect 2471.360
+keys 21 83 62 84
+expect 61.2112
+keys 21 83 74 84
+expect 1785.871
+keys 21 83 62 84
+expect 39.2131
+keys 21 83 74 84
+expect 2766.994
+keys 21 83 62 84
+expect 79.1717
+keys 21 83 82 15
+expect 2168310.

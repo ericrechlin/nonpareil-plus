@@ -1,0 +1,14 @@
+# Published Med1 printed page [11]; examples keyed per the p11-12 step table (units key, then E and the new units key).
+# Example 1: 7 drams (avoirdupois) to milligrams, card WT2 only.
+card pacs/cards-hp65-medical/Med1-01A2.prog
+keys 52 12
+expect 7.00
+keys 15 13
+expect 12402.92
+# Example 2: 4.39 pounds troy (card WT3) to kilograms (card WT1).
+card pacs/cards-hp65-medical/Med1-01A3.prog
+keys 62 83 74 54 11
+expect 4.39
+card pacs/cards-hp65-medical/Med1-01A1.prog
+keys 15 13
+expect 1.64

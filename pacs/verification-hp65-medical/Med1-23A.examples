@@ -1,0 +1,16 @@
+# Published Med1 printed page [69]; keyed per the p69 step table on fresh memory (optional recall steps 2 and 6
+# skipped: nothing stored): CaO2 18 A, CvO2 15 B, VO2 250 C -> CO, BSA 2 D -> CI, HR 60 E -> SV, R/S -> SI,
+# R/S again -> SV (p69 text: "Pressing R/S again returns to a display of SV").
+card pacs/cards-hp65-medical/Med1-23A.prog
+keys 72 53 11
+keys 72 63 12
+keys 73 63 82 13
+expect 8.33
+keys 73 14
+expect 4.17
+keys 64 82 15
+expect 138.84
+keys 84
+expect -69.42
+keys 84
+expect 138.84

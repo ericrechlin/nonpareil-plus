@@ -1,0 +1,453 @@
+{
+  "pac_id": "stat2",
+  "pac_name": "HP-65 Stat Pac 2",
+  "short_name": "HP65 Stat2",
+  "side_prefix": "Stat2",
+  "manual_url": "https://literature.hpcalc.org/community/hp65-pac-stat2-en.pdf",
+  "manual_sha256": "9e4a39a3c12c13550fc7f63a680937680a2b2b5f7f66738a94ffb3f3ad066915",
+  "manual_bytes": 50548691,
+  "pdf_page_offset": 2,
+  "column_lengths": [
+    35,
+    35,
+    30
+  ],
+  "listing_layout": "keys-first",
+  "program_count": 31,
+  "listing_side_count": 40,
+  "source_search": "No archived HP-65 Stat Pac 2 program bytes known to this check (Teenix HP65.zip: AV, Math1, EE1, Standard, Demo; hp65-cards.zip: Standard/EE1). Primary manual listings are the only source.",
+  "programs": [
+    {
+      "number": 1,
+      "title": "Partial and Multiple Correlation Coefficients",
+      "manual_instruction_page": 8,
+      "side_ids": [
+        "Stat2-01A"
+      ],
+      "manual_listing_pages": [
+        124
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples",
+      "superseded_exclusion": {
+        "status": "excluded-rom-does-not-reproduce-published-example",
+        "reason": "Listing p124 (CODE/KEYS cross-checked, OCR agrees) keyed into the ROM: D displays the multiple coefficients (0.96, 0.13, 0.96; 9 digits 0.960302983 = R1.23) instead of the printed partials -0.96, 0.05, 0.09; E gives 0.13, 0.96, 0.96 vs printed 0.96, 0.96, 0.13. The program has two LBL E; D's internal E call reaches the second (multiple-correlation) LBL E under the ROM's forward label search. Not repaired from expected answers.",
+        "sha256": {
+          "pacs/verification-hp65-stat2/logs/Stat2-01A-exclusion-probe.log": "ad731a134d7ee2b15491246c520cc5e2f74a05f031c6bedd5aa40b930e14df26",
+          "pacs/verification-hp65-stat2/Stat2-01A.examples": "f11bdc5d464579cbf8de5750136bfb5d5d23df0c5388ff37ae9bef83e84f250e",
+          "pacs/verification-hp65-stat2/transcriptions/Stat2-01A.transcription.txt": "3cba4a95cf5083d1d0b3633fa942dd08daf97d575b0d72ad542ade608efe0f02"
+        },
+        "superseded_because": "Root cause was the emulator's in-program label search (subroutine calls searched forward from the pointer instead of from the top of memory, HP-65 Owner's Handbook rev. 7/74 p.76). Fixed in core; the unchanged printed listing now reproduces every printed value.",
+        "fix": "70c6643 (fix/hp65-label-search 56af2ba)"
+      }
+    },
+    {
+      "number": 2,
+      "title": "Moving Averages (Order 2 to 8)",
+      "manual_instruction_page": 10,
+      "side_ids": [
+        "Stat2-02A"
+      ],
+      "manual_listing_pages": [
+        125
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 3,
+      "title": "Histogram (12 Intervals)",
+      "manual_instruction_page": 12,
+      "side_ids": [
+        "Stat2-03A"
+      ],
+      "manual_listing_pages": [
+        126
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 4,
+      "title": "F Distribution with Odd Degrees of Freedom",
+      "manual_instruction_page": 16,
+      "side_ids": [
+        "Stat2-04A1",
+        "Stat2-04A2"
+      ],
+      "manual_listing_pages": [
+        127,
+        128
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 5,
+      "title": "Erlang Distribution (Gamma Distribution)",
+      "manual_instruction_page": 20,
+      "side_ids": [
+        "Stat2-05A"
+      ],
+      "manual_listing_pages": [
+        129
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 6,
+      "title": "Geometric Curve Fit",
+      "manual_instruction_page": 22,
+      "side_ids": [
+        "Stat2-06A"
+      ],
+      "manual_listing_pages": [
+        130
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 7,
+      "title": "Gompertz Curve Fit",
+      "manual_instruction_page": 26,
+      "side_ids": [
+        "Stat2-07A"
+      ],
+      "manual_listing_pages": [
+        131
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 8,
+      "title": "Weibull Distribution Parameter Calculation",
+      "manual_instruction_page": 30,
+      "side_ids": [
+        "Stat2-08A"
+      ],
+      "manual_listing_pages": [
+        132
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 9,
+      "title": "Weighted Regression (Special Case)",
+      "manual_instruction_page": 32,
+      "side_ids": [
+        "Stat2-09A"
+      ],
+      "manual_listing_pages": [
+        133
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 10,
+      "title": "Polynomial Approximation",
+      "manual_instruction_page": 36,
+      "side_ids": [
+        "Stat2-10A1",
+        "Stat2-10A2",
+        "Stat2-10A3",
+        "Stat2-10A4"
+      ],
+      "manual_listing_pages": [
+        134,
+        135,
+        136,
+        137
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 11,
+      "title": "Two Way Analysis of Variance (No Replications)",
+      "manual_instruction_page": 42,
+      "side_ids": [
+        "Stat2-11A"
+      ],
+      "manual_listing_pages": [
+        138
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 12,
+      "title": "Two Way Analysis of Variance (With Replications)",
+      "manual_instruction_page": 46,
+      "side_ids": [
+        "Stat2-12A1",
+        "Stat2-12A2",
+        "Stat2-12A3"
+      ],
+      "manual_listing_pages": [
+        139,
+        140,
+        141
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 13,
+      "title": "Latin Square",
+      "manual_instruction_page": 52,
+      "side_ids": [
+        "Stat2-13A1",
+        "Stat2-13A2"
+      ],
+      "manual_listing_pages": [
+        142,
+        143
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 14,
+      "title": "Analysis of Covariance (One Way)",
+      "manual_instruction_page": 58,
+      "side_ids": [
+        "Stat2-14A1",
+        "Stat2-14A2",
+        "Stat2-14A3"
+      ],
+      "manual_listing_pages": [
+        144,
+        145,
+        146
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 15,
+      "title": "One Sample Test Statistics for the Mean",
+      "manual_instruction_page": 66,
+      "side_ids": [
+        "Stat2-15A"
+      ],
+      "manual_listing_pages": [
+        147
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 16,
+      "title": "Test Statistics for the Correlation Coefficient",
+      "manual_instruction_page": 68,
+      "side_ids": [
+        "Stat2-16A"
+      ],
+      "manual_listing_pages": [
+        148
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 17,
+      "title": "Differences Among Proportions",
+      "manual_instruction_page": 70,
+      "side_ids": [
+        "Stat2-17A"
+      ],
+      "manual_listing_pages": [
+        149
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 18,
+      "title": "Behrens-Fisher Statistic",
+      "manual_instruction_page": 72,
+      "side_ids": [
+        "Stat2-18A"
+      ],
+      "manual_listing_pages": [
+        150
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 19,
+      "title": "Kruskal-Wallis Statistic",
+      "manual_instruction_page": 76,
+      "side_ids": [
+        "Stat2-19A"
+      ],
+      "manual_listing_pages": [
+        151
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 20,
+      "title": "Mean-Square Successive Difference",
+      "manual_instruction_page": 78,
+      "side_ids": [
+        "Stat2-20A"
+      ],
+      "manual_listing_pages": [
+        152
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 21,
+      "title": "3 x K Contingency Table",
+      "manual_instruction_page": 80,
+      "side_ids": [
+        "Stat2-21A"
+      ],
+      "manual_listing_pages": [
+        153
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 22,
+      "title": "The Run Test for Randomness",
+      "manual_instruction_page": 84,
+      "side_ids": [
+        "Stat2-22A"
+      ],
+      "manual_listing_pages": [
+        154
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 23,
+      "title": "Intraclass Correlation Coefficient",
+      "manual_instruction_page": 88,
+      "side_ids": [
+        "Stat2-23A"
+      ],
+      "manual_listing_pages": [
+        155
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 24,
+      "title": "Fisher's Exact Test for a 2 x 2 Contingency Table",
+      "manual_instruction_page": 92,
+      "side_ids": [
+        "Stat2-24A"
+      ],
+      "manual_listing_pages": [
+        156
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 25,
+      "title": "Probability of No Repetitions in a Sample (Birthday Problem)",
+      "manual_instruction_page": 96,
+      "side_ids": [
+        "Stat2-25A"
+      ],
+      "manual_listing_pages": [
+        157
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 26,
+      "title": "X-bar and R Control Charts",
+      "manual_instruction_page": 98,
+      "side_ids": [
+        "Stat2-26A"
+      ],
+      "manual_listing_pages": [
+        158
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 27,
+      "title": "p and c Control Charts",
+      "manual_instruction_page": 102,
+      "side_ids": [
+        "Stat2-27A"
+      ],
+      "manual_listing_pages": [
+        159
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 28,
+      "title": "Operating Characteristic Curve (Type A)",
+      "manual_instruction_page": 108,
+      "side_ids": [
+        "Stat2-28A"
+      ],
+      "manual_listing_pages": [
+        160
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 29,
+      "title": "Operating Characteristic Curve (Type B)",
+      "manual_instruction_page": 112,
+      "side_ids": [
+        "Stat2-29A"
+      ],
+      "manual_listing_pages": [
+        161
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 30,
+      "title": "Single- and Multi-Server Queues (Infinite Customers)",
+      "manual_instruction_page": 116,
+      "side_ids": [
+        "Stat2-30A"
+      ],
+      "manual_listing_pages": [
+        162
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 31,
+      "title": "Single- and Multi-Server Queues (Finite Customers)",
+      "manual_instruction_page": 120,
+      "side_ids": [
+        "Stat2-31A"
+      ],
+      "manual_listing_pages": [
+        163
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    }
+  ]
+}

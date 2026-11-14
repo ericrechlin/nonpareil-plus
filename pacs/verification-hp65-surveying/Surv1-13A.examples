@@ -1,0 +1,30 @@
+# Published Surv1 printed page [43]: G1 -1.065%, G2 1.600%, L 340 ft, E0 614 ft, beginning station
+# 17+00.00 (entered 1700 per p42) keyed through the p43 instruction table. No keystroke column is
+# printed. DSP changes are display only: . 3 for the printed elevations, . 2 for stations xxxx.xx.
+card pacs/cards-hp65-surveying/Surv1-13A.prog
+keys 21 83 74 72 83 82 64 63 42 11 72 83 64 11 72 52 82 82 12 64 72 62 12 74 62 82 12
+# 18+00.00: 613.327
+keys 72 53 82 82 13 15
+expect 613.327
+keys 21 83 73 84
+expect 1800.00
+# 19+00.00: 613.438
+keys 21 83 74 72 54 82 82 13 15
+expect 613.438
+keys 21 83 73 84
+expect 1900.00
+# 20+00.00: 614.332
+keys 21 83 74 73 82 82 82 13 15
+expect 614.332
+keys 21 83 73 84
+expect 2000.00
+# 20+40.00: 614.910
+keys 21 83 74 73 82 62 82 13 15
+expect 614.910
+keys 21 83 73 84
+expect 2040.00
+# Lowest elevation 613.276 at station 18+35.87
+keys 21 83 74 14 15
+expect 613.276
+keys 21 83 73 84
+expect 1835.87

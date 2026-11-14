@@ -1,0 +1,13 @@
+# Published Med1 printed page [14]; examples keyed per the p14-15 step table (units key, then E and the new units key).
+# Example 1: 3 meters to feet, card LEN 1 only.
+card pacs/cards-hp65-medical/Med1-02A1.prog
+keys 74 11
+expect 3.00
+keys 15 13
+expect 9.84
+# Example 2: 1.23 yards (card LEN 1) to centimeters (card LEN 2).
+keys 72 83 73 74 12
+expect 1.23
+card pacs/cards-hp65-medical/Med1-02A2.prog
+keys 15 14
+expect 112.47

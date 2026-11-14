@@ -1,0 +1,16 @@
+# Published Med1 printed page [67]; keyed per the p67 step table: dt 1 A; DC 5, 20, 45, 60, 50, 38, 28, 20
+# each followed by B (the last, below 45% of peak, displays the area); CAL .2 C; DOSE 3 D -> CO.
+card pacs/cards-hp65-medical/Med1-22A.prog
+keys 72 11
+keys 63 12
+keys 73 82 12
+keys 62 63 12
+keys 64 82 12
+keys 63 82 12
+keys 74 53 12
+keys 73 53 12
+keys 73 82 12
+expect 318.32
+keys 83 73 13
+keys 74 14
+expect 2.82

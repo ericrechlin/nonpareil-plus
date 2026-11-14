@@ -1,0 +1,18 @@
+[
+ {
+  "number": 27,
+  "example_pages": [
+   77
+  ],
+  "examples": 1,
+  "labels": {
+   "Med1-27A": {
+    "A": "PSYS",
+    "B": "→mean P",
+    "C": "R-R",
+    "D": "CO→SW",
+    "E": "BSA→SWI"
+   }
+  }
+ }
+]

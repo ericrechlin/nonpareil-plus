@@ -1,0 +1,11 @@
+# Published Med1 printed page [57]; keyed per the p57 step table and text ("After RQ appears, press C
+# to store VCO2 and VO2"): VCO2 266 A, VO2 280 B -> RQ, C, PaCO2 45 D -> VA, VE 7 E -> VD/VT.
+card pacs/cards-hp65-medical/Med1-17A.prog
+keys 73 64 64 11
+keys 73 53 82 12
+expect 0.95
+keys 13
+keys 62 63 14
+expect 5.10
+keys 52 15
+expect 0.27

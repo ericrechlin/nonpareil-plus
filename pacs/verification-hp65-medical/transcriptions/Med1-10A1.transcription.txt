@@ -1,0 +1,105 @@
+# Med1-10A1 (Ventilator Setup (Radford)), printed p103 (PDF p105). Printed columns CODE | KEYS. Printed KEYS "↑" is written ENTER.
+# Column 2 row 35 (step 70): CODE 83 is printed but its KEYS cell is empty (no "•" glyph; 600 dpi crop
+# review/Med1-10A1-col2-row35.png). Written as the explicit KEYS-MISSING token; root-accepted via a keys_missing record.
+23 | LBL
+11 | A
+00 | 0
+35 07 | g x<>y
+35 24 | g x>y
+33 06 | STO 6
+24 | RTN
+02 | 2
+83 | .
+02 | 2
+42 | CHS
+81 | ÷
+33 06 | STO 6
+24 | RTN
+23 | LBL
+12 | B
+33 03 | STO 3
+24 | RTN
+23 | LBL
+13 | C
+33 08 | STO 8
+24 | RTN
+23 | LBL
+14 | D
+00 | 0
+34 03 | RCL 3
+35 23 | g x=y
+22 | GTO
+01 | 1
+23 | LBL
+02 | 2
+08 | 8
+34 06 | RCL 6
+35 22 | g x≤y
+22 | GTO
+--
+03 | 3
+02 | 2
+04 | 4
+09 | 9
+41 | ENTER
+06 | 6
+01 | 1
+22 | GTO
+04 | 4
+23 | LBL
+03 | 3
+01 | 1
+09 | 9
+03 | 3
+41 | ENTER
+01 | 1
+02 | 2
+04 | 4
+23 | LBL
+04 | 4
+34 06 | RCL 6
+31 | f
+08 | LOG
+71 | x
+61 | +
+43 | EEX
+02 | 2
+81 | ÷
+32 | f-1
+08 | LOG
+34 08 | RCL 8
+81 | ÷
+34 06 | RCL 6
+02 | 2
+83 | KEYS-MISSING
+--
+02 | 2
+71 | x
+61 | +
+33 01 | STO 1
+24 | RTN
+23 | LBL
+01 | 1
+02 | 2
+03 | 3
+34 06 | RCL 6
+35 22 | g x≤y
+22 | GTO
+02 | 2
+02 | 2
+07 | 7
+02 | 2
+41 | ENTER
+04 | 4
+04 | 4
+83 | .
+02 | 2
+22 | GTO
+04 | 4
+23 | LBL
+15 | E
+34 01 | RCL 1
+61 | +
+33 01 | STO 1
+24 | RTN
+35 01 | g NOP

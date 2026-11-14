@@ -1,0 +1,28 @@
+# Published Med1 printed page [32]; keyed per the p33 step table (female 5 ft, 28 years). R/S displays each predicted value.
+card pacs/cards-hp65-medical/Med1-07A1.prog
+keys 64 82 42 11
+expect 152.40
+keys 73 53 12
+expect 28.00
+keys 74 83 82 13
+expect 89.98
+keys 84
+expect 3.33
+card pacs/cards-hp65-medical/Med1-07A2.prog
+keys 72 83 73 12
+expect 88.00
+keys 84
+expect 1.36
+card pacs/cards-hp65-medical/Med1-07A3.prog
+keys 74 83 82 11
+expect 0.75
+keys 82 83 62 12
+expect 2.25
+keys 72 83 82 13
+expect 1.00
+keys 14
+expect 2.50
+keys 15
+expect 72.07
+keys 84
+expect 3.47

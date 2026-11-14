@@ -1,0 +1,14 @@
+# Published Med1 printed page [73]; keyed per the p73 step table: R-SYST (right atrium) 85 A, R-PUL (pulmonary
+# artery) 88 B, L-PUL (left atrium) 95 C, L-SYST (left ventricle) 93 D; E -> L-R, E -> R-L, and E again -> L-R
+# (p73: "Pressing E will display L-R and R-L alternately").
+card pacs/cards-hp65-medical/Med1-25A.prog
+keys 53 63 11
+keys 53 53 12
+keys 54 63 13
+keys 54 74 14
+keys 15
+expect 30.00
+keys 15
+expect -20.00
+keys 15
+expect 30.00

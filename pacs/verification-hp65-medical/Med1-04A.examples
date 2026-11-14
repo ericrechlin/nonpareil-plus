@@ -1,0 +1,17 @@
+# Published Med1 printed page [20]; keyed per the p20-21 instructions (quantity, A/B/C type key, D ENG>MET or E MET>ENG).
+card pacs/cards-hp65-medical/Med1-04A.prog
+# 70 inches to centimeters.
+keys 52 82 11
+expect 70.00
+keys 14
+expect 177.80
+# 103 degrees Fahrenheit to Celsius.
+keys 72 82 74 13
+expect 103.00
+keys 14
+expect 39.44
+# 4 kilograms to pounds.
+keys 62 12
+expect 4.00
+keys 15
+expect 8.80

@@ -1,0 +1,14 @@
+# Published Med1 printed page [17]; examples keyed per the p17-18 step table (units key, then E and the new units key).
+# Example 1: 4 U.S. fluid ounces to U.S. fluid drams, card VOL 2 only (printed answer "32").
+card pacs/cards-hp65-medical/Med1-03A2.prog
+keys 62 13
+expect 4.00
+keys 15 12
+expect 32.00
+# Example 2: 6.31 liters (card VOL 1) to British pints (card VOL 3).
+card pacs/cards-hp65-medical/Med1-03A1.prog
+keys 64 83 74 72 13
+expect 6.31
+card pacs/cards-hp65-medical/Med1-03A3.prog
+keys 15 12
+expect 11.10

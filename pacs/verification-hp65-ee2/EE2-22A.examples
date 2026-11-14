@@ -1,0 +1,18 @@
+# Published EE2 printed page [77]; scan-checked keystrokes. Card EE2-20A1 (shipped input card) then 22A, on the label-search-fixed core.
+# Card 1's printed intermediate '(65.4)' is a misprint: the ROM shows -65.04, the angle of Delta from independent complex
+# arithmetic on the p77 S-matrix (Delta = 0.4017 at -65.04 deg), so card 1's display is not used as an oracle here.
+card pacs/cards-hp65-ee2/EE2-20A1.prog
+keys 63 63 42 41 83 74 53 63 41 72 72 11 54 82 41 83 82 62 63 41 72 73 11 52 53 41 73 83 52 41 73 72 11 73 64 83 63 42 41 83 53 54 41 73 73 11 12
+card pacs/cards-hp65-ee2/EE2-22A.prog
+keys 11
+expect -8.37
+keys 84 21 83 72
+expect 122.4
+keys 12 21 83 73
+expect -9.27
+keys 13
+expect 1.18
+keys 84
+expect 29.88
+keys 14
+expect 0.19

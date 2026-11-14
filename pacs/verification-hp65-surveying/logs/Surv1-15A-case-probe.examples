@@ -1,0 +1,62 @@
+# Expect lines are the printed p46 values in display order; the probe reports the ROM display at each (DSP . 9).
+card pacs/cards-hp65-surveying/Surv1-15A.prog
+# Case 1: SSS 2543.150, 2489.621, 3322.312 (C)
+keys 21 83 54 73 63 62 74 83 72 63 11 73 62 53 54 83 64 73 72 11 74 74 73 73 83 74 72 73 11 13
+expect 2543.150
+keys 84
+expect 49.2313
+keys 84
+expect 3322.312
+keys 84
+expect 82.3647
+keys 84
+expect 2489.621
+keys 84
+expect 48.0000
+keys 15
+expect 3139466
+# Case: SAS 2543.15, 48, 3322.312 (D)
+keys 73 63 62 74 83 72 63 11 62 53 12 74 74 73 73 83 74 72 73 11 14
+expect 2543.150
+keys 84
+expect 49.2313
+keys 84
+expect 2489.621
+keys 84
+expect 48.0000
+keys 84
+expect 3322.312
+keys 84
+expect 82.3647
+keys 15
+expect 3139466
+# Case: SAS 2543.15, 82.3647, 2489.621 (D)
+keys 73 63 62 74 83 72 63 11 53 73 83 74 64 62 52 12 73 62 53 54 83 64 73 72 11 14
+expect 2543.150
+keys 84
+expect 49.2313
+keys 84
+expect 3322.312
+keys 84
+expect 82.3647
+keys 84
+expect 2489.621
+keys 84
+expect 48.0000
+keys 15
+expect 3139466
+# Case: SAS 2489.621, 49.2313, 3322.312 (D)
+keys 73 62 53 54 83 64 73 72 11 62 54 83 73 74 72 74 12 74 74 73 73 83 74 72 73 11 14
+expect 2489.621
+keys 84
+expect 48.0000
+keys 84
+expect 2543.150
+keys 84
+expect 49.2313
+keys 84
+expect 3322.312
+keys 84
+expect 82.3647
+keys 15
+expect 3139466

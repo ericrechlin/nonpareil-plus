@@ -1,0 +1,18 @@
+[
+ {
+  "number": 25,
+  "example_pages": [
+   73
+  ],
+  "examples": 1,
+  "labels": {
+   "Med1-25A": {
+    "A": "R-SYST",
+    "B": "R-PUL",
+    "C": "L-PUL",
+    "D": "L-SYST",
+    "E": "→SHUNTS"
+   }
+  }
+ }
+]

@@ -1,0 +1,9 @@
+# Published Med1 printed page [53]; keyed per the p53 step table on fresh memory (no stored values):
+# PCO2(37) 45 B, pH(37) 7.35 C, BT 40 D -> PCO2(BT), E -> pH(BT).
+card pacs/cards-hp65-medical/Med1-15A.prog
+keys 62 63 12
+keys 52 83 74 63 13
+keys 62 82 14
+expect 51.31
+keys 15
+expect 7.31

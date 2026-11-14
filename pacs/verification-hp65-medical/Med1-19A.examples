@@ -1,0 +1,10 @@
+# Published Med1 printed page [61]; keyed per the p61 step table on fresh memory (no stored values):
+# CAO2 20 A, CaO2 18 B, CvO2 15 C, VO2 250 D -> CO, E -> shunt %.
+card pacs/cards-hp65-medical/Med1-19A.prog
+keys 73 82 11
+keys 72 53 12
+keys 72 63 13
+keys 73 63 82 14
+expect 8.33
+keys 15
+expect 40.00

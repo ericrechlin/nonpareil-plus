@@ -1,0 +1,103 @@
+# Surv1-10A, printed p111 (PDF p113). Hand reading of the primary scan: CODE | KEYS.
+23 | LBL
+11 | A
+33 02 | STO 2
+32 | f-1
+03 | →D.MS
+02 | 2
+81 | ÷
+33 06 | STO 6
+84 | R/S
+23 | LBL
+12 | B
+35 07 | g x⇄y
+31 | f
+06 | TAN
+71 | x
+34 06 | RCL 6
+35 07 | g x⇄y
+23 | LBL
+13 | C
+33 04 | STO 4
+35 07 | g x⇄y
+31 | f
+05 | COS
+71 | x
+33 03 | STO 3
+33 | STO
+61 | +
+03 | 3
+34 06 | RCL 6
+31 | f
+04 | SIN
+81 | ÷
+33 01 | STO 1
+35 | g
+02 | π
+--
+71 | x
+34 06 | RCL 6
+71 | x
+09 | 9
+00 | 0
+81 | ÷
+33 05 | STO 5
+24 | RTN
+23 | LBL
+14 | D
+34 05 | RCL 5
+34 01 | RCL 1
+71 | x
+02 | 2
+81 | ÷
+33 07 | STO 7
+84 | R/S
+34 06 | RCL 6
+31 | f
+05 | COS
+34 01 | RCL 1
+71 | x
+34 03 | RCL 3
+71 | x
+02 | 2
+81 | ÷
+51 | −
+84 | R/S
+34 04 | RCL 4
+34 01 | RCL 1
+71 | x
+34 07 | RCL 7
+51 | −
+24 | RTN
+23 | LBL
+--
+15 | E
+34 01 | RCL 1
+84 | R/S
+34 02 | RCL 2
+84 | R/S
+34 06 | RCL 6
+31 | f
+03 | →D.MS
+84 | R/S
+34 03 | RCL 3
+84 | R/S
+34 04 | RCL 4
+84 | R/S
+34 05 | RCL 5
+84 | R/S
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

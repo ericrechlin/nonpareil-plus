@@ -1,0 +1,103 @@
+# Med1-07A3 (Female FEF (25%-75%)), printed p99 (PDF p101). Printed columns CODE | KEYS. Printed KEYS "↑" is written ENTER.
+23 | LBL
+11 | A
+41 | ENTER
+33 01 | STO 1
+83 | .
+02 | 2
+05 | 5
+71 | x
+24 | RTN
+23 | LBL
+12 | B
+41 | ENTER
+83 | .
+07 | 7
+05 | 5
+34 01 | RCL 1
+71 | x
+24 | RTN
+23 | LBL
+13 | C
+41 | ENTER
+35 09 | g R↑
+51 | -
+33 02 | STO 2
+35 08 | g R↓
+24 | RTN
+23 | LBL
+14 | D
+34 01 | RCL 1
+83 | .
+05 | 5
+71 | x
+34 02 | RCL 2
+81 | ÷
+24 | RTN
+--
+23 | LBL
+15 | E
+41 | ENTER
+83 | .
+00 | 0
+02 | 2
+34 05 | RCL 5
+71 | x
+83 | .
+00 | 0
+03 | 3
+34 04 | RCL 4
+71 | x
+51 | -
+05 | 5
+43 | EEX
+42 | CHS
+05 | 5
+34 04 | RCL 4
+71 | x
+34 04 | RCL 4
+71 | x
+51 | -
+01 | 1
+83 | .
+03 | 3
+61 | +
+33 01 | STO 1
+81 | ÷
+43 | EEX
+02 | 2
+71 | x
+84 | R/S
+34 01 | RCL 1
+24 | RTN
+--
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

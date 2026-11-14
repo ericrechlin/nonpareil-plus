@@ -1,0 +1,438 @@
+{
+  "pac_id": "medical",
+  "pac_name": "HP-65 Medical Pac 1",
+  "short_name": "HP65 Med1",
+  "side_prefix": "Med1",
+  "manual_url": "https://literature.hpcalc.org/community/hp65-pac-medical-en.pdf",
+  "manual_sha256": "01d4c57905f8e42cb132e9166a6e9857d1dfa37ab068be8c81e194bdf75454b9",
+  "manual_bytes": 18040562,
+  "pdf_page_offset": 2,
+  "column_lengths": [
+    35,
+    35,
+    30
+  ],
+  "listing_layout": "code-first",
+  "program_count": 27,
+  "listing_side_count": 38,
+  "listing_note": "Listings printed pp84-121 (PDF = printed + 2), one page per card side headed 'Med 1-NNA[k]'; CODE | KEYS order; every page 35/35/30 rows. Scan is black-and-white: the shared OCR reader (tools/hp65_listing_check.py --page) finds only orange listing boxes and returns nothing here.",
+  "source_search": "No archived HP-65 Medical Pac 1 program bytes known to this check (Teenix HP65.zip: AV, Math1, EE1, Standard, Demo; hp65-cards.zip: Standard/EE1). Primary manual listings are the only source.",
+  "programs": [
+    {
+      "number": 1,
+      "title": "Weight Conversions",
+      "manual_instruction_page": 10,
+      "side_ids": [
+        "Med1-01A1",
+        "Med1-01A2",
+        "Med1-01A3"
+      ],
+      "manual_listing_pages": [
+        84,
+        85,
+        86
+      ],
+      "side_titles": [
+        "Weight Conversions (1)",
+        "Weight Conversions (2)",
+        "Weight Conversions (3)"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 2,
+      "title": "Length Conversions",
+      "manual_instruction_page": 13,
+      "side_ids": [
+        "Med1-02A1",
+        "Med1-02A2"
+      ],
+      "manual_listing_pages": [
+        87,
+        88
+      ],
+      "side_titles": [
+        "Length Conversions (1)",
+        "Length Conversions (2)"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 3,
+      "title": "Volume Conversions",
+      "manual_instruction_page": 16,
+      "side_ids": [
+        "Med1-03A1",
+        "Med1-03A2",
+        "Med1-03A3"
+      ],
+      "manual_listing_pages": [
+        89,
+        90,
+        91
+      ],
+      "side_titles": [
+        "Volume Conversions (1)",
+        "Volume Conversions (2)",
+        "Volume Conversions (3)"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 4,
+      "title": "English-Metric Conversions",
+      "manual_instruction_page": 20,
+      "side_ids": [
+        "Med1-04A"
+      ],
+      "manual_listing_pages": [
+        92
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 5,
+      "title": "Master Patient Identification",
+      "manual_instruction_page": 22,
+      "side_ids": [
+        "Med1-05A"
+      ],
+      "manual_listing_pages": [
+        93
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 6,
+      "title": "Male Vital Capacity",
+      "manual_instruction_page": 26,
+      "side_ids": [
+        "Med1-06A1",
+        "Med1-06A2",
+        "Med1-06A3"
+      ],
+      "manual_listing_pages": [
+        94,
+        95,
+        96
+      ],
+      "side_titles": [
+        "Male VC, FEV1, MEFR",
+        "Male MVV, RV, TLC, FRC",
+        "Male FEF (25%-75%)"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 7,
+      "title": "Female Vital Capacity",
+      "manual_instruction_page": 30,
+      "side_ids": [
+        "Med1-07A1",
+        "Med1-07A2",
+        "Med1-07A3"
+      ],
+      "manual_listing_pages": [
+        97,
+        98,
+        99
+      ],
+      "side_titles": [
+        "Female VC, FEV1, MEFR",
+        "Female MVV, RV, TLC, FRC",
+        "Female FEF (25%-75%)"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 8,
+      "title": "Lung Diffusion",
+      "manual_instruction_page": 34,
+      "side_ids": [
+        "Med1-08A"
+      ],
+      "manual_listing_pages": [
+        100
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 9,
+      "title": "Respiratory Gas Conversions",
+      "manual_instruction_page": 36,
+      "side_ids": [
+        "Med1-09A1",
+        "Med1-09A2"
+      ],
+      "manual_listing_pages": [
+        101,
+        102
+      ],
+      "side_titles": [
+        "Water Vapor Pressure",
+        "Respiratory Gas Conversions"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 10,
+      "title": "Ventilator Setup",
+      "manual_instruction_page": 39,
+      "side_ids": [
+        "Med1-10A1",
+        "Med1-10A2"
+      ],
+      "manual_listing_pages": [
+        103,
+        104
+      ],
+      "side_titles": [
+        "Ventilator Setup (Radford)",
+        "Ventilator Setup Corrections"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples",
+      "keys_missing": [
+        {
+          "side": "Med1-10A1",
+          "printed_page": 103,
+          "step": 70,
+          "code": "83",
+          "crop": "pacs/verification-hp65-medical/review/Med1-10A1-col2-row35.png",
+          "crop_sha256": "53497358d9fbe028fb5234350da5145d350ab8c603c0988d9c33b1ca75ef57b4"
+        }
+      ],
+      "keys_missing_decision": "Root decision (a): CODE is the printed instruction and KEYS its redundant cross-check; the p103 step-70 KEYS cell is demonstrably empty (crop), so CODE 83 alone is accepted. Previously excluded pending this decision; the earlier probe log is kept: logs/Med1-10A1-keys-blank-probe.log."
+    },
+    {
+      "number": 11,
+      "title": "PaCO2 Normalization (Suwa)",
+      "manual_instruction_page": 42,
+      "side_ids": [
+        "Med1-11A"
+      ],
+      "manual_listing_pages": [
+        105
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 12,
+      "title": "Blood Acid-Base Status",
+      "manual_instruction_page": 44,
+      "side_ids": [
+        "Med1-12A"
+      ],
+      "manual_listing_pages": [
+        106
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 13,
+      "title": "Virtual PO2",
+      "manual_instruction_page": 46,
+      "side_ids": [
+        "Med1-13A"
+      ],
+      "manual_listing_pages": [
+        107
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 14,
+      "title": "Oxygen Saturation and Content",
+      "manual_instruction_page": 48,
+      "side_ids": [
+        "Med1-14A"
+      ],
+      "manual_listing_pages": [
+        108
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 15,
+      "title": "Anaerobic PCO2 and pH Change",
+      "manual_instruction_page": 52,
+      "side_ids": [
+        "Med1-15A"
+      ],
+      "manual_listing_pages": [
+        109
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 16,
+      "title": "Anaerobic PO2 Change",
+      "manual_instruction_page": 54,
+      "side_ids": [
+        "Med1-16A"
+      ],
+      "manual_listing_pages": [
+        110
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 17,
+      "title": "Dead Space Fraction",
+      "manual_instruction_page": 56,
+      "side_ids": [
+        "Med1-17A"
+      ],
+      "manual_listing_pages": [
+        111
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 18,
+      "title": "A-a O2 Difference",
+      "manual_instruction_page": 58,
+      "side_ids": [
+        "Med1-18A"
+      ],
+      "manual_listing_pages": [
+        112
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 19,
+      "title": "Physiologic Shunt and Fick",
+      "manual_instruction_page": 60,
+      "side_ids": [
+        "Med1-19A"
+      ],
+      "manual_listing_pages": [
+        113
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 20,
+      "title": "Dubois Body Surface Area",
+      "manual_instruction_page": 62,
+      "side_ids": [
+        "Med1-20A"
+      ],
+      "manual_listing_pages": [
+        114
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 21,
+      "title": "Boyd Body Surface Area",
+      "manual_instruction_page": 64,
+      "side_ids": [
+        "Med1-21A"
+      ],
+      "manual_listing_pages": [
+        115
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 22,
+      "title": "Dye Curve Cardiac Output",
+      "manual_instruction_page": 66,
+      "side_ids": [
+        "Med1-22A"
+      ],
+      "manual_listing_pages": [
+        116
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 23,
+      "title": "Fick Cardiac Output",
+      "manual_instruction_page": 68,
+      "side_ids": [
+        "Med1-23A"
+      ],
+      "manual_listing_pages": [
+        117
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 24,
+      "title": "Valve Area",
+      "manual_instruction_page": 70,
+      "side_ids": [
+        "Med1-24A"
+      ],
+      "manual_listing_pages": [
+        118
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 25,
+      "title": "Anatomic Shunts",
+      "manual_instruction_page": 72,
+      "side_ids": [
+        "Med1-25A"
+      ],
+      "manual_listing_pages": [
+        119
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 26,
+      "title": "Contractility",
+      "manual_instruction_page": 74,
+      "side_ids": [
+        "Med1-26A"
+      ],
+      "manual_listing_pages": [
+        120
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 27,
+      "title": "Stroke Work",
+      "manual_instruction_page": 76,
+      "side_ids": [
+        "Med1-27A"
+      ],
+      "manual_listing_pages": [
+        121
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# Published Surv1 printed page [44]: R 900.00 ft, PC 12+57.000 (entered 1257 per p44), stations keyed
+# through the p45 instruction table. No keystroke column is printed. DSP changes are display only:
+# . 4 for the D.MS deflections (p6), . 2 for the printed two-decimal chords.
+card pacs/cards-hp65-surveying/Surv1-14A.prog
+keys 54 82 82 11 72 73 63 52 12
+# Station 1275: deflection 0.3422, long chord 18.00
+keys 72 73 52 63 13 21 83 62 14
+expect 0.3422
+keys 21 83 73 15
+expect 18.00
+# Station 1288.5: deflection 1.0010, long chord 31.50
+keys 72 73 53 53 83 63 13 21 83 62 14
+expect 1.0010
+keys 21 83 73 15
+expect 31.50
+# Station 1300: deflection 1.2207, long chord 43.00
+keys 72 74 82 82 13 21 83 62 14
+expect 1.2207
+keys 21 83 73 15
+expect 43.00
+# Station 1325: deflection 2.0952, long chord 67.98
+keys 72 74 73 63 13 21 83 62 14
+expect 2.0952
+keys 21 83 73 15
+expect 67.98
+# Station 1350: deflection 2.5737, long chord 92.96
+keys 72 74 63 82 13 21 83 62 14
+expect 2.5737
+keys 21 83 73 15
+expect 92.96

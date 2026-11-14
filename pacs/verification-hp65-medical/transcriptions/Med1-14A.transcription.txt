@@ -1,0 +1,103 @@
+# Med1-14A (Oxygen Saturation and Content), printed p108 (PDF p110). Printed columns CODE | KEYS. Printed KEYS "↑" is written ENTER.
+23 | LBL
+11 | A
+33 01 | STO 1
+41 | ENTER
+71 | x
+33 08 | STO 8
+41 | ENTER
+71 | x
+34 08 | RCL 8
+34 01 | RCL 1
+71 | x
+01 | 1
+05 | 5
+71 | x
+51 | -
+41 | ENTER
+41 | ENTER
+34 08 | RCL 8
+02 | 2
+04 | 4
+00 | 0
+00 | 0
+71 | x
+61 | +
+35 07 | g x<>y
+34 08 | RCL 8
+02 | 2
+00 | 0
+04 | 4
+05 | 5
+71 | x
+61 | +
+34 01 | RCL 1
+02 | 2
+43 | EEX
+--
+03 | 3
+71 | x
+61 | +
+35 07 | g x<>y
+34 01 | RCL 1
+03 | 3
+01 | 1
+01 | 1
+00 | 0
+00 | 0
+71 | x
+51 | -
+02 | 2
+04 | 4
+43 | EEX
+05 | 5
+61 | +
+81 | ÷
+43 | EEX
+02 | 2
+71 | x
+33 08 | STO 8
+24 | RTN
+23 | LBL
+12 | B
+33 08 | STO 8
+34 | RCL
+09 | 9
+24 | RTN
+23 | LBL
+13 | C
+33 | STO
+09 | 9
+34 08 | RCL 8
+01 | 1
+--
+03 | 3
+04 | 4
+71 | x
+71 | x
+34 01 | RCL 1
+03 | 3
+01 | 1
+71 | x
+61 | +
+43 | EEX
+04 | 4
+42 | CHS
+71 | x
+24 | RTN
+23 | LBL
+14 | D
+33 04 | STO 4
+24 | RTN
+23 | LBL
+15 | E
+33 03 | STO 3
+34 04 | RCL 4
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

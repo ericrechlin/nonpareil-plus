@@ -1,0 +1,12 @@
+# Published Med1 printed page [77]; keyed per the p76-77 step table on fresh memory: Psys 100, 110 each followed
+# by A; B -> mean P; R-R 1 C; CO 5 D -> SW; BSA 2 E -> SWI (step 6 R/S skipped: BSA not stored).
+card pacs/cards-hp65-medical/Med1-27A.prog
+keys 72 82 82 11
+keys 72 72 82 11
+keys 12
+expect 105.00
+keys 72 13
+keys 63 14
+expect 119.00
+keys 73 15
+expect 59.50

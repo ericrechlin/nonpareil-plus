@@ -1,0 +1,27 @@
+# Published Med1 printed page [28]; keyed per the p29 step table (male 6 ft, 28 years). R/S displays each predicted value.
+card pacs/cards-hp65-medical/Med1-06A1.prog
+keys 52 73 42 11
+expect 182.88
+keys 73 53 12
+expect 28.00
+keys 63 83 73 13
+expect 91.77
+keys 84
+expect 5.67
+card pacs/cards-hp65-medical/Med1-06A2.prog
+keys 73 83 82 12
+expect 92.75
+keys 84
+expect 2.16
+card pacs/cards-hp65-medical/Med1-06A3.prog
+keys 63 83 73 11
+expect 1.30
+keys 82 83 62 12
+expect 3.90
+keys 72 83 82 13
+keys 14
+expect 4.33
+keys 15
+expect 95.50
+keys 84
+expect 4.54

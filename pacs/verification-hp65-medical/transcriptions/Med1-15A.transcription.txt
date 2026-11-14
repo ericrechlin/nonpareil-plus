@@ -1,0 +1,103 @@
+# Med1-15A (Anaerobic PCO2 and pH Change), printed p109 (PDF p111). Printed columns CODE | KEYS.
+23 | LBL
+11 | A
+34 05 | RCL 5
+43 | EEX
+02 | 2
+81 | ÷
+24 | RTN
+23 | LBL
+12 | B
+43 | EEX
+02 | 2
+71 | x
+31 | f
+83 | INT
+34 05 | RCL 5
+32 | f-1
+83 | INT
+61 | +
+33 05 | STO 5
+34 06 | RCL 6
+43 | EEX
+03 | 3
+81 | ÷
+24 | RTN
+23 | LBL
+13 | C
+43 | EEX
+03 | 3
+71 | x
+31 | f
+83 | INT
+34 06 | RCL 6
+32 | f-1
+83 | INT
+61 | +
+--
+33 06 | STO 6
+35 00 | g LST X
+43 | EEX
+03 | 3
+71 | x
+24 | RTN
+23 | LBL
+14 | D
+03 | 3
+07 | 7
+51 | -
+33 01 | STO 1
+83 | .
+00 | 0
+01 | 1
+09 | 9
+71 | x
+32 | f-1
+08 | LOG
+34 05 | RCL 5
+71 | x
+31 | f
+83 | INT
+34 05 | RCL 5
+32 | f-1
+83 | INT
+61 | +
+33 05 | STO 5
+43 | EEX
+02 | 2
+81 | ÷
+24 | RTN
+23 | LBL
+15 | E
+34 01 | RCL 1
+--
+03 | 3
+07 | 7
+61 | +
+43 | EEX
+03 | 3
+81 | ÷
+34 06 | RCL 6
+34 01 | RCL 1
+01 | 1
+04 | 4
+83 | .
+06 | 6
+71 | x
+51 | -
+31 | f
+83 | INT
+61 | +
+33 06 | STO 6
+43 | EEX
+03 | 3
+81 | ÷
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

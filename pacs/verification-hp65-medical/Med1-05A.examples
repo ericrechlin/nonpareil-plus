@@ -1,0 +1,21 @@
+# Published Med1 printed page [23]; keyed exactly as the example: load the Master ID card, W/PRGM,
+# 6 9 . 2 CHS ENTER 1 4 2 CHS ENTER 4 5 ENTER 1 (15 keystrokes), record an unrecorded card in W/PRGM
+# (save), then load the recorded Patient ID card in RUN (reload) and press A, B, B, C, C, D, E.
+card pacs/cards-hp65-medical/Med1-05A.prog
+mode program
+keys 64 54 83 73 42 41 72 62 73 42 41 62 63 41 72
+save
+reload
+keys 11
+keys 12
+expect 175.77
+keys 12
+expect -69.20
+keys 13
+expect 64.55
+keys 13
+expect -142.00
+keys 14
+expect 45.00
+keys 15
+expect 1.00

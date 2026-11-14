@@ -1,0 +1,7 @@
+# Published Med1 printed page [50]; keyed per the p50 step table: PO2 75 A (est. SAT), B accepts it, Hgb 16 C (O2 content).
+card pacs/cards-hp65-medical/Med1-14A.prog
+keys 52 63 11
+expect 95.08
+keys 12
+keys 72 64 13
+expect 20.62

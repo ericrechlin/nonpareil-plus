@@ -1,0 +1,50 @@
+# Published Surv1 printed pages [29-30]: registers "stored by the Field Angle Traverse example" (p29),
+# produced as p28 intends: the p10 traverse on card 01A, then card 03A lines 2-3 (correct closing
+# N 150.000, E 400.000 into R6/R5), then this card per the p30 table. No keystroke column is printed.
+# DSP . 3 matches the printed three-decimal coordinates (display only).
+card pacs/cards-hp65-surveying/Surv1-01A.prog
+keys 21 83 74
+keys 72 63 82 11
+keys 62 82 82 11
+keys 74 72 72 83 74 54 63 63 11
+keys 72 72 74 83 74 62 63 63 12
+keys 72 52 52 83 54 64 64 14 14
+keys 15
+keys 84
+keys 72 82 82 83 73 62 63 63 42 13
+keys 72 64 72 83 53 53 82 14 53 64 83 82 72 74 54 14
+keys 15
+keys 84
+keys 53 52 83 74 63 63 54 12
+keys 73 82 74 83 64 54 82 14 14
+keys 15
+keys 84
+keys 72 82 82 83 62 63 63 54 42 13
+keys 72 73 62 14 14
+keys 15
+expect 149.905
+keys 84
+expect 399.783
+card pacs/cards-hp65-surveying/Surv1-03A.prog
+keys 72 63 82 11 62 82 82 11
+card pacs/cards-hp65-surveying/Surv1-07A.prog
+# Point 2: (224.515, 561.615) -> (224.540, 561.673)
+keys 73 73 62 83 63 72 63 11 63 64 72 83 64 72 63 12 13
+expect 224.540
+keys 14
+expect 561.673
+# Point 3: (356.529, 468.600) -> (356.577, 468.710)
+keys 74 63 64 83 63 73 54 11 62 64 53 83 64 12 13
+expect 356.577
+keys 14
+expect 468.710
+# Point 4: (232.337, 307.150) -> (232.414, 307.327)
+keys 73 74 73 83 74 74 52 11 74 82 52 83 72 63 12 13
+expect 232.414
+keys 14
+expect 307.327
+# Ending & beginning: (149.905, 399.783) -> (150.000, 400.000)
+keys 72 62 54 83 54 82 63 11 74 54 54 83 52 53 74 12 13
+expect 150.000
+keys 14
+expect 400.000

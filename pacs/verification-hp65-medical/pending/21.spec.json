@@ -1,0 +1,18 @@
+[
+ {
+  "number": 21,
+  "example_pages": [
+   65
+  ],
+  "examples": 1,
+  "labels": {
+   "Med1-21A": {
+    "A": "HT",
+    "B": "WT",
+    "C": "→BSA",
+    "D": "→RCL CO",
+    "E": "CO→CI"
+   }
+  }
+ }
+]

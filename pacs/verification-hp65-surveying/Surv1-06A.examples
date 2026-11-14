@@ -1,0 +1,20 @@
+# Published Surv1 printed page [27]: old/new coordinate table keyed through the p27 instruction table
+# (pivot 150.000/400.000 -> 100.000/350.000, rotation -3.0000, scale 1.00). No keystroke column is
+# printed. DSP . 3 matches the printed three-decimal coordinates (display only).
+card pacs/cards-hp65-surveying/Surv1-06A.prog
+keys 21 83 74 72 63 82 11 62 82 82 11 72 82 82 11 74 63 82 11 74 42 12 72 13
+# (224.540, 561.673) -> (165.977, 515.353)
+keys 73 73 62 83 63 62 14 63 64 72 83 64 52 74 14 15
+expect 165.977
+keys 84
+expect 515.353
+# (356.577, 468.710) -> (302.698, 429.427)
+keys 74 63 64 83 63 52 52 14 62 64 53 83 52 72 14 15
+expect 302.698
+keys 84
+expect 429.427
+# (232.414, 307.327) -> (187.151, 261.767)
+keys 73 74 73 83 62 72 62 14 74 82 52 83 74 73 52 14 15
+expect 187.151
+keys 84
+expect 261.767

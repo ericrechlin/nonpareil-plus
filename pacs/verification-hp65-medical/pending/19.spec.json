@@ -1,0 +1,18 @@
+[
+ {
+  "number": 19,
+  "example_pages": [
+   61
+  ],
+  "examples": 1,
+  "labels": {
+   "Med1-19A": {
+    "A": "CAO2",
+    "B": "CaO2",
+    "C": "CvO2",
+    "D": "VO2→CO",
+    "E": "→SHUNT"
+   }
+  }
+ }
+]

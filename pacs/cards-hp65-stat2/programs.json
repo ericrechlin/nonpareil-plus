@@ -1,0 +1,298 @@
+{
+  "program_count": 31,
+  "official_side_count": 40,
+  "verified_program_count": 31,
+  "verified_side_count": 40,
+  "remaining_programs": [],
+  "programs": [
+    {
+      "id": "Stat2-01A",
+      "number": 1,
+      "title": "Partial and Multiple Correlation Coefficients",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-01A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-02A",
+      "number": 2,
+      "title": "Moving Averages (Order 2 to 8)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-02A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-03A",
+      "number": 3,
+      "title": "Histogram (12 Intervals)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-03A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-04A",
+      "number": 4,
+      "title": "F Distribution with Odd Degrees of Freedom",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-04A1.prog",
+        "Stat2-04A2.prog"
+      ]
+    },
+    {
+      "id": "Stat2-05A",
+      "number": 5,
+      "title": "Erlang Distribution (Gamma Distribution)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-05A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-06A",
+      "number": 6,
+      "title": "Geometric Curve Fit",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-06A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-07A",
+      "number": 7,
+      "title": "Gompertz Curve Fit",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-07A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-08A",
+      "number": 8,
+      "title": "Weibull Distribution Parameter Calculation",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-08A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-09A",
+      "number": 9,
+      "title": "Weighted Regression (Special Case)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-09A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-10A",
+      "number": 10,
+      "title": "Polynomial Approximation",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-10A1.prog",
+        "Stat2-10A2.prog",
+        "Stat2-10A3.prog",
+        "Stat2-10A4.prog"
+      ]
+    },
+    {
+      "id": "Stat2-11A",
+      "number": 11,
+      "title": "Two Way Analysis of Variance (No Replications)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-11A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-12A",
+      "number": 12,
+      "title": "Two Way Analysis of Variance (With Replications)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-12A1.prog",
+        "Stat2-12A2.prog",
+        "Stat2-12A3.prog"
+      ]
+    },
+    {
+      "id": "Stat2-13A",
+      "number": 13,
+      "title": "Latin Square",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-13A1.prog",
+        "Stat2-13A2.prog"
+      ]
+    },
+    {
+      "id": "Stat2-14A",
+      "number": 14,
+      "title": "Analysis of Covariance (One Way)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-14A1.prog",
+        "Stat2-14A2.prog",
+        "Stat2-14A3.prog"
+      ]
+    },
+    {
+      "id": "Stat2-15A",
+      "number": 15,
+      "title": "One Sample Test Statistics for the Mean",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-15A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-16A",
+      "number": 16,
+      "title": "Test Statistics for the Correlation Coefficient",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-16A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-17A",
+      "number": 17,
+      "title": "Differences Among Proportions",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-17A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-18A",
+      "number": 18,
+      "title": "Behrens-Fisher Statistic",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-18A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-19A",
+      "number": 19,
+      "title": "Kruskal-Wallis Statistic",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-19A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-20A",
+      "number": 20,
+      "title": "Mean-Square Successive Difference",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-20A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-21A",
+      "number": 21,
+      "title": "3 x K Contingency Table",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-21A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-22A",
+      "number": 22,
+      "title": "The Run Test for Randomness",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-22A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-23A",
+      "number": 23,
+      "title": "Intraclass Correlation Coefficient",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-23A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-24A",
+      "number": 24,
+      "title": "Fisher's Exact Test for a 2 x 2 Contingency Table",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-24A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-25A",
+      "number": 25,
+      "title": "Probability of No Repetitions in a Sample (Birthday Problem)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-25A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-26A",
+      "number": 26,
+      "title": "X-bar and R Control Charts",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-26A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-27A",
+      "number": 27,
+      "title": "p and c Control Charts",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-27A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-28A",
+      "number": 28,
+      "title": "Operating Characteristic Curve (Type A)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-28A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-29A",
+      "number": 29,
+      "title": "Operating Characteristic Curve (Type B)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-29A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-30A",
+      "number": 30,
+      "title": "Single- and Multi-Server Queues (Infinite Customers)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-30A.prog"
+      ]
+    },
+    {
+      "id": "Stat2-31A",
+      "number": 31,
+      "title": "Single- and Multi-Server Queues (Finite Customers)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat2-31A.prog"
+      ]
+    }
+  ],
+  "excluded_programs": []
+}

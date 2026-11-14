@@ -1,0 +1,14 @@
+# Published Med1 printed page [41]; keyed per the p41 step table: 170 lb comatose male, 15 BR/min,
+# 25 ml dead space; RAD 2: 101 F, tracheotomy (sea level, no altitude/activity/acidosis correction).
+card pacs/cards-hp65-medical/Med1-10A1.prog
+keys 72 52 82 42 11
+keys 72 12
+keys 72 63 13
+keys 14
+expect 462.15
+keys 73 63 15
+expect 487.15
+card pacs/cards-hp65-medical/Med1-10A2.prog
+keys 72 82 72 42 11
+keys 14
+expect 450.86

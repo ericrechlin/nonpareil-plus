@@ -1,0 +1,18 @@
+[
+ {
+  "number": 24,
+  "example_pages": [
+   71
+  ],
+  "examples": 1,
+  "labels": {
+   "Med1-24A": {
+    "A": "SEP DFP",
+    "B": "ΔP",
+    "C": "→mean ΔP",
+    "D": "R-R",
+    "E": "CO→A"
+   }
+  }
+ }
+]

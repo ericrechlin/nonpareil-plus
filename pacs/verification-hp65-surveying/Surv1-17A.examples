@@ -1,0 +1,21 @@
+# Published Surv1 printed page [50]: angle 44.0000, included side 2700.00, angle 35.0000 keyed as the
+# angle-side-angle case of the p51 table (lines 2-4, 6-12, 13). No keystroke column is printed. DSP
+# changes are display only: . 3 for the printed three-decimal sides, . 2 for the printed 2700.00,
+# . 4 for D.MS angles (p6), . 0 for the whole-unit area.
+card pacs/cards-hp65-surveying/Surv1-17A.prog
+keys 62 62 12 73 52 82 82 11 74 63 12
+keys 21 83 74 13
+expect 1910.682
+keys 21 83 62 84
+expect 44.0000
+keys 21 83 74 84
+expect 1577.642
+keys 21 83 62 84
+expect 35.0000
+keys 21 83 73 84
+expect 2700.00
+keys 21 83 62 84
+expect 101.0000
+# Area 1,479,495
+keys 21 83 82 15
+expect 1479495.

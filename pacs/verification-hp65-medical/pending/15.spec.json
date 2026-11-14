@@ -1,0 +1,18 @@
+[
+ {
+  "number": 15,
+  "example_pages": [
+   53
+  ],
+  "examples": 1,
+  "labels": {
+   "Med1-15A": {
+    "A": "→RCL PCO2",
+    "B": "PCO2 (37°)",
+    "C": "pH (37°)",
+    "D": "BT→PCO2 (BT)",
+    "E": "→pH (BT)"
+   }
+  }
+ }
+]

@@ -1,0 +1,37 @@
+# Published Surv1 printed pages [13-14]: p13 traverse diagram keyed through the p14 instruction table
+# (no keystroke column is printed). DSP . 3 matches the printed three-decimal values (display only).
+# Quadrant codes per p6: NE 1, SE 2, SW 3, NW 4.
+card pacs/cards-hp65-surveying/Surv1-02A.prog
+keys 21 83 74
+keys 73 82 82 11
+expect 200.000
+keys 53 82 82 11
+expect 800.000
+# 1-2: N 40.2000 E, HD 120.000 -> pt 2 (291.475, 877.668)
+keys 62 82 83 73 12 72 13 72 73 82 14 14
+expect 120.000
+keys 15
+expect 291.475
+keys 84
+expect 877.668
+# 2-3: S 30.1000 E, HD 88.000 -> pt 3 (215.393, 921.890)
+keys 74 82 83 72 12 73 13 53 53 14 14
+expect 88.000
+keys 15
+expect 215.393
+keys 84
+expect 921.890
+# 3-4: N 62.3000 E, SD 102.000 at ZA 88.0000 -> HD 101.938, pt 4 (262.463, 1012.309)
+keys 64 73 83 74 12 72 13 72 82 73 14 53 53 14
+expect 101.938
+keys 15
+expect 262.463
+keys 84
+expect 1012.309
+# 4-5: N 15.0000 W, HD 93.000 -> calculated pt 5 (352.294, 988.239)
+keys 72 63 12 62 13 54 74 14 14
+expect 93.000
+keys 15
+expect 352.294
+keys 84
+expect 988.239

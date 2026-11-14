@@ -1,0 +1,7 @@
+# Published Med1 printed page [47]; keyed per the p47 step table (nothing stored): PO2 75 B, PCO2 45 C, pH 7.35 D, BT 40 E.
+card pacs/cards-hp65-medical/Med1-13A.prog
+keys 52 63 12
+keys 62 63 13
+keys 52 83 74 63 14
+keys 62 82 15
+expect 59.71

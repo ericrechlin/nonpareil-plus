@@ -1,0 +1,23 @@
+# Published Surv1 printed pages [23-24]: p23 diagram keyed stand-alone through the p24 instruction table
+# (lines 2-5: ref brg N 65.1450 E into the occupied point, quad 1, occ N 224.515, occ E 561.615).
+# No keystroke column is printed. DSP . 3 matches the printed three-decimal values (display only).
+card pacs/cards-hp65-surveying/Surv1-05A.prog
+keys 21 83 74
+keys 64 63 83 72 62 63 82 11 72 11
+keys 73 73 62 83 63 72 63 11 63 64 72 83 64 72 63 11
+# Side shot 1: angle left 97.0000, HD 88.000 -> (149.686, 607.925)
+keys 54 52 42 12
+keys 53 53 14 14
+expect 88.000
+keys 15
+expect 149.686
+keys 84
+expect 607.925
+# Side shot 2: angle right 118.0000, SD 121.500 at ZA 80.5915 -> HD 120.000, (344.322, 568.412)
+keys 72 72 53 12
+keys 72 73 72 83 63 14 53 82 83 63 54 72 63 14
+expect 120.000
+keys 15
+expect 344.322
+keys 84
+expect 568.412

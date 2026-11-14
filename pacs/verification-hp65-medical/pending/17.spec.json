@@ -1,0 +1,18 @@
+[
+ {
+  "number": 17,
+  "example_pages": [
+   57
+  ],
+  "examples": 1,
+  "labels": {
+   "Med1-17A": {
+    "A": "VCO2",
+    "B": "VO2",
+    "C": "RQ",
+    "D": "PaCO2→VA",
+    "E": "VE→VD/VT"
+   }
+  }
+ }
+]

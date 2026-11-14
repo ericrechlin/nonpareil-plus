@@ -1,0 +1,103 @@
+# Med1-17A (Dead Space Fraction), printed p111 (PDF p113). Printed columns CODE | KEYS. Printed KEYS "↑" is written ENTER. No NOP rows printed.
+23 | LBL
+11 | A
+31 | f
+51 | SF1
+33 01 | STO 1
+34 02 | RCL 2
+24 | RTN
+23 | LBL
+12 | B
+31 | f
+71 | SF2
+33 08 | STO 8
+32 | f-1
+61 | TF1
+44 | CLX
+24 | RTN
+34 01 | RCL 1
+35 07 | g x<>y
+81 | ÷
+24 | RTN
+23 | LBL
+13 | C
+32 | f-1
+61 | TF1
+22 | GTO
+01 | 1
+31 | f
+81 | TF2
+22 | GTO
+02 | 2
+34 01 | RCL 1
+35 07 | g x<>y
+81 | ÷
+33 08 | STO 8
+23 | LBL
+--
+02 | 2
+34 01 | RCL 1
+43 | EEX
+04 | 4
+81 | ÷
+32 | f-1
+83 | INT
+34 08 | RCL 8
+31 | f
+83 | INT
+61 | +
+33 02 | STO 2
+32 | f-1
+51 | SF1
+32 | f-1
+71 | SF2
+34 05 | RCL 5
+43 | EEX
+02 | 2
+81 | ÷
+24 | RTN
+23 | LBL
+14 | D
+34 01 | RCL 1
+83 | .
+08 | 8
+06 | 6
+03 | 3
+71 | x
+35 07 | g x<>y
+81 | ÷
+35 00 | g LST X
+43 | EEX
+02 | 2
+71 | x
+--
+31 | f
+83 | INT
+34 05 | RCL 5
+32 | f-1
+83 | INT
+61 | +
+33 05 | STO 5
+35 08 | g R↓
+33 01 | STO 1
+24 | RTN
+23 | LBL
+15 | E
+41 | ENTER
+41 | ENTER
+34 01 | RCL 1
+51 | -
+35 07 | g x<>y
+81 | ÷
+24 | RTN
+23 | LBL
+01 | 1
+32 | f-1
+81 | TF2
+44 | CLX
+81 | ÷
+34 08 | RCL 8
+71 | x
+33 01 | STO 1
+22 | GTO
+02 | 2

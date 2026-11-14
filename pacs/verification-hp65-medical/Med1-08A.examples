@@ -1,0 +1,12 @@
+# Published Med1 printed page [35]; keyed per the p35 step table: FICAR 10 A, FACAR 8 B, FACO .159 C, tBH 10 D, VA 4930 E.
+card pacs/cards-hp65-medical/Med1-08A.prog
+keys 72 82 11
+expect 10.00
+keys 53 12
+expect 8.00
+keys 83 72 63 54 13
+expect 0.16
+keys 72 82 14
+expect 10.00
+keys 62 54 74 82 15
+expect 17.05

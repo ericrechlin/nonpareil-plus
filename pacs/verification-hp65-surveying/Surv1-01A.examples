@@ -1,0 +1,48 @@
+# Published Surv1 printed pages [10-11]: p10 traverse diagram keyed through the p11 instruction table
+# (no keystroke column is printed). DSP . 3 matches the printed three-decimal values (display only);
+# DSP . 0 / DSP . 3 show the printed whole square feet and three-decimal acres (display only).
+card pacs/cards-hp65-surveying/Surv1-01A.prog
+keys 21 83 74
+# Begin N 150, Begin E 400, ref az 311.3955 (A A A)
+keys 72 63 82 11
+expect 150.000
+keys 62 82 82 11
+expect 400.000
+keys 74 72 72 83 74 54 63 63 11
+# Pt 1: AR 113.3455, HD 177.966 -> pt 2 (224.515, 561.615)
+keys 72 72 74 83 74 62 63 63 12
+keys 72 52 52 83 54 64 64 14 14
+expect 177.966
+keys 15
+expect 224.515
+keys 84
+expect 561.615
+# Pt 2: DL 100.2455, SD 161.880 at ZA 86.0139 -> HD 161.491, pt 3 (356.529, 468.600)
+keys 72 82 82 83 73 62 63 63 42 13
+keys 72 64 72 83 53 53 82 14 53 64 83 82 72 74 54 14
+expect 161.491
+keys 15
+expect 356.529
+keys 84
+expect 468.600
+# Pt 3: AR 87.3559, HD 203.690 -> pt 4 (232.337, 307.150)
+keys 53 52 83 74 63 63 54 12
+keys 73 82 74 83 64 54 82 14 14
+expect 203.690
+keys 15
+expect 232.337
+keys 84
+expect 307.150
+# Pt 4: DL 100.4559, HD 124.000 -> calculated ending coordinates (149.905, 399.783)
+keys 72 82 82 83 62 63 63 54 42 13
+keys 72 73 62 14 14
+expect 124.000
+keys 15
+expect 149.905
+keys 84
+expect 399.783
+# Optional lines 14-15: unadjusted area 26,591 sq ft, .610 acres
+keys 21 83 82 84
+expect 26591.
+keys 84 21 83 74
+expect 0.610

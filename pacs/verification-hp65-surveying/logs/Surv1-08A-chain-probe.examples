@@ -1,0 +1,45 @@
+# Expect lines here are the printed p32 values; the probe reports the ROM display at each, not enforced.
+card pacs/cards-hp65-surveying/Surv1-01A.prog
+keys 21 83 54
+keys 72 63 82 11
+keys 62 82 82 11
+keys 74 72 72 83 74 54 63 63 11
+keys 72 72 74 83 74 62 63 63 12
+keys 72 52 52 83 54 64 64 14 14
+keys 15
+keys 84
+keys 72 82 82 83 73 62 63 63 42 13
+keys 72 64 72 83 53 53 82 14 53 64 83 82 72 74 54 14
+keys 15
+keys 84
+keys 53 52 83 74 63 63 54 12
+keys 73 82 74 83 64 54 82 14 14
+keys 15
+keys 84
+keys 72 82 82 83 62 63 63 54 42 13
+keys 72 73 62 14 14
+keys 15
+expect 149.905
+keys 84
+expect 399.783
+card pacs/cards-hp65-surveying/Surv1-03A.prog
+keys 72 63 82 11 62 82 82 11
+card pacs/cards-hp65-surveying/Surv1-08A.prog
+keys 11
+keys 73 73 62 83 63 72 63 12 63 64 72 83 64 72 63 13 14 74 63 64 83 63 73 54 12 62 64 53 83 64 13 14 73 74 73 83 74 74 52 12 74 82 52 83 72 63 13 14 72 62 54 83 54 82 63 12 74 54 54 83 52 53 74 13 14
+keys 73 73 62 83 63 72 63 12 63 64 72 83 64 72 63 13 15
+expect 224.532
+keys 84
+expect 561.684
+keys 74 63 64 83 63 73 54 12 62 64 53 83 64 13 15
+expect 356.576
+keys 84
+expect 468.709
+keys 73 74 73 83 74 74 52 12 74 82 52 83 72 63 13 15
+expect 232.413
+keys 84
+expect 307.327
+keys 72 62 54 83 54 82 63 12 74 54 54 83 52 53 74 13 15
+expect 150.000
+keys 84
+expect 400.000

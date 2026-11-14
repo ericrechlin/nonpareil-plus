@@ -1,0 +1,1169 @@
+{
+  "programs": [
+    {
+      "id": "Med1-01A",
+      "number": 1,
+      "title": "Weight Conversions",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        84,
+        85,
+        86
+      ],
+      "manual_example_pages": [
+        11
+      ],
+      "sides": [
+        {
+          "id": "Med1-01A1",
+          "manual_printed_page": 84,
+          "card_file": "pacs/cards-hp65-medical/Med1-01A1.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-01A1.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-01A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 70,
+          "trailing_nops_omitted": 30
+        },
+        {
+          "id": "Med1-01A2",
+          "manual_printed_page": 85,
+          "card_file": "pacs/cards-hp65-medical/Med1-01A2.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-01A2.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-01A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 74,
+          "trailing_nops_omitted": 26
+        },
+        {
+          "id": "Med1-01A3",
+          "manual_printed_page": 86,
+          "card_file": "pacs/cards-hp65-medical/Med1-01A3.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-01A3.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-01A3.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 86,
+          "trailing_nops_omitted": 14
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-01A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-01A2.prog",
+        "pacs/cards-hp65-medical/Med1-01A3.prog",
+        "pacs/cards-hp65-medical/Med1-01A1.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-01A.examples": "bd707e12ede72b40c29c934ce007914ccb59a0ebd8dfa18d1374303d25e6fe2e",
+        "pacs/cards-hp65-medical/Med1-01A1.prog": "d659ab3798b256dc007a2a81f31c4df0db9c2d4b94257b9ebb3ce706a551897d",
+        "pacs/verification-hp65-medical/Med1-01A1.listing.json": "a8810f0beb93f8748b0dae08de3d099def592d37c66104350d5815fa95969f27",
+        "pacs/verification-hp65-medical/transcriptions/Med1-01A1.transcription.txt": "08d643e9dd75f6260a9e94d1e3c759154a0ba81ceec9b60cf421f26b700e3982",
+        "pacs/cards-hp65-medical/Med1-01A2.prog": "fc67c07577f636093a3278d329fd22541250685f59bdacdb5a3c1f2be1d2f2f3",
+        "pacs/verification-hp65-medical/Med1-01A2.listing.json": "ee872e65812a40c08326ced2dbe882d4c573e1acce5ff14b141e9db20b104eb1",
+        "pacs/verification-hp65-medical/transcriptions/Med1-01A2.transcription.txt": "78f19b096143496e28915b65497101476a4f34c971ed788a51233322ecbcec86",
+        "pacs/cards-hp65-medical/Med1-01A3.prog": "4f2c32884d59b5a7c79f6feda3565c0c6042713e7bfb824ee716640bba0d9747",
+        "pacs/verification-hp65-medical/Med1-01A3.listing.json": "0673f4f7f29393b166e2f4648a8d80d39e3eb8826552253987d4cabe172a26f8",
+        "pacs/verification-hp65-medical/transcriptions/Med1-01A3.transcription.txt": "18602dc3543b4f4109bda0836f978a75809795e01a1c24cb0187760ec27f56b3"
+      }
+    },
+    {
+      "id": "Med1-02A",
+      "number": 2,
+      "title": "Length Conversions",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        87,
+        88
+      ],
+      "manual_example_pages": [
+        14
+      ],
+      "sides": [
+        {
+          "id": "Med1-02A1",
+          "manual_printed_page": 87,
+          "card_file": "pacs/cards-hp65-medical/Med1-02A1.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-02A1.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-02A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 62,
+          "trailing_nops_omitted": 38
+        },
+        {
+          "id": "Med1-02A2",
+          "manual_printed_page": 88,
+          "card_file": "pacs/cards-hp65-medical/Med1-02A2.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-02A2.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-02A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 59,
+          "trailing_nops_omitted": 41
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-02A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-02A1.prog",
+        "pacs/cards-hp65-medical/Med1-02A2.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-02A.examples": "3f7cda1c901461f87d0a3b14d62a9103bb40dabad9b83f01b5e467aba7cf7163",
+        "pacs/cards-hp65-medical/Med1-02A1.prog": "87c01fd86a37d38a355e46ef7ada065331d92d1f267cc6d5d74ec4fef90a1897",
+        "pacs/verification-hp65-medical/Med1-02A1.listing.json": "13e12dddb9f7471fa375b6a4d04527ff5c183626f9e15928162db2735748a303",
+        "pacs/verification-hp65-medical/transcriptions/Med1-02A1.transcription.txt": "7fa18f308ded647e2fc1186c28e0cb5f2d7d24af9a5bfc3565e11af0c69813c8",
+        "pacs/cards-hp65-medical/Med1-02A2.prog": "29aa50f658dc4f3f191eff091bea605a75b67e1af0e48f33bedf747056538a8a",
+        "pacs/verification-hp65-medical/Med1-02A2.listing.json": "b491eca31a382e11f8418d624ee2c1c6a22260040ce90ca07ec8c033bd04def3",
+        "pacs/verification-hp65-medical/transcriptions/Med1-02A2.transcription.txt": "1488cf554ae58c5be1a94e181b8693474794dd18e766fafb95673802db7de4b5"
+      }
+    },
+    {
+      "id": "Med1-03A",
+      "number": 3,
+      "title": "Volume Conversions",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        89,
+        90,
+        91
+      ],
+      "manual_example_pages": [
+        17
+      ],
+      "sides": [
+        {
+          "id": "Med1-03A1",
+          "manual_printed_page": 89,
+          "card_file": "pacs/cards-hp65-medical/Med1-03A1.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-03A1.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-03A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 81,
+          "trailing_nops_omitted": 19
+        },
+        {
+          "id": "Med1-03A2",
+          "manual_printed_page": 90,
+          "card_file": "pacs/cards-hp65-medical/Med1-03A2.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-03A2.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-03A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 84,
+          "trailing_nops_omitted": 16
+        },
+        {
+          "id": "Med1-03A3",
+          "manual_printed_page": 91,
+          "card_file": "pacs/cards-hp65-medical/Med1-03A3.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-03A3.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-03A3.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 81,
+          "trailing_nops_omitted": 19
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-03A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-03A2.prog",
+        "pacs/cards-hp65-medical/Med1-03A1.prog",
+        "pacs/cards-hp65-medical/Med1-03A3.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-03A.examples": "bf557327e3090c6cb5fa4c24b2f69197a5f966fd556be20707091c5b5ea9dada",
+        "pacs/cards-hp65-medical/Med1-03A1.prog": "c98ec63c8612db6c4334d09b4215cdd6d53175fce43f8c170de12239e5a7a8b0",
+        "pacs/verification-hp65-medical/Med1-03A1.listing.json": "f9ab2964877530d82cbaa9a5ff780d2ce86f73015e9294cfd9b30356da1acbb9",
+        "pacs/verification-hp65-medical/transcriptions/Med1-03A1.transcription.txt": "d972b827f37bbf3df212814efb14330f281417f9a552c4438f3c83ad14b1d5b0",
+        "pacs/cards-hp65-medical/Med1-03A2.prog": "c11291f37eef00899e34b0380d1ae56f8b54f65fa296ea0677717076defe34e4",
+        "pacs/verification-hp65-medical/Med1-03A2.listing.json": "53ef9fb0b4393e87851a9d1c9443f0a679e3754510a9c1d8498ebedd01f24548",
+        "pacs/verification-hp65-medical/transcriptions/Med1-03A2.transcription.txt": "62a9be0732eb14aeca0976996d3d5eae7b1974365b16ee2fb0e84af61d4627f7",
+        "pacs/cards-hp65-medical/Med1-03A3.prog": "a135e309a195e2bddd3af157620b0c6643a68a6f8eb38e37b4886f70adaa41be",
+        "pacs/verification-hp65-medical/Med1-03A3.listing.json": "3c2b3cf480428c54e72b7a681d71bc975db34d01ad664cb41fc72be25bbffcd4",
+        "pacs/verification-hp65-medical/transcriptions/Med1-03A3.transcription.txt": "5090efb62691d5dfe248637b5554ea05ba7b504ae955c0214eb0ac6d3a1113d9"
+      }
+    },
+    {
+      "id": "Med1-04A",
+      "number": 4,
+      "title": "English-Metric Conversions",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        92
+      ],
+      "manual_example_pages": [
+        20
+      ],
+      "sides": [
+        {
+          "id": "Med1-04A",
+          "manual_printed_page": 92,
+          "card_file": "pacs/cards-hp65-medical/Med1-04A.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-04A.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-04A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 54,
+          "trailing_nops_omitted": 46
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-04A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-04A.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-04A.examples": "4deed61b7676e227f524de4a042b5e89bd89d3ab2353f541be76b8f6e3c6261d",
+        "pacs/cards-hp65-medical/Med1-04A.prog": "f69be5f8e6d034389f86d638da1e638699436e43930b4c41d01c3bbeffe2ae5f",
+        "pacs/verification-hp65-medical/Med1-04A.listing.json": "8e3cbc6da4858fa4604baae39bb5d7445cc25e1f321c1aae36cc9a43f599d562",
+        "pacs/verification-hp65-medical/transcriptions/Med1-04A.transcription.txt": "bba72e11b0e3e0b4d529f533b68beac34d798884588dd49c3828090336f592b7"
+      }
+    },
+    {
+      "id": "Med1-05A",
+      "number": 5,
+      "title": "Master Patient Identification",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        93
+      ],
+      "manual_example_pages": [
+        23
+      ],
+      "sides": [
+        {
+          "id": "Med1-05A",
+          "manual_printed_page": 93,
+          "card_file": "pacs/cards-hp65-medical/Med1-05A.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-05A.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-05A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 84,
+          "trailing_nops_omitted": 16
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-05A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-05A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-05A.examples": "ab635360abba9f7f91c8a8c82a63e332b34ab64edbac066accc9eff96984d97d",
+        "pacs/cards-hp65-medical/Med1-05A.prog": "562e297e74778a7a720795f7d864ea0cc6c38f5b13d630cca657d87a5d16afb7",
+        "pacs/verification-hp65-medical/Med1-05A.listing.json": "bb9d920a026920208db9d06ed1a1ced4284e659d8216c9c1d038da10478bbf28",
+        "pacs/verification-hp65-medical/transcriptions/Med1-05A.transcription.txt": "4eae8225837d408fbc8242fdd8d711ec3d805c3255dc3bef70fab0ab63bbdecd"
+      }
+    },
+    {
+      "id": "Med1-06A",
+      "number": 6,
+      "title": "Male Vital Capacity",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        94,
+        95,
+        96
+      ],
+      "manual_example_pages": [
+        28
+      ],
+      "sides": [
+        {
+          "id": "Med1-06A1",
+          "manual_printed_page": 94,
+          "card_file": "pacs/cards-hp65-medical/Med1-06A1.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-06A1.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-06A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 97,
+          "trailing_nops_omitted": 3
+        },
+        {
+          "id": "Med1-06A2",
+          "manual_printed_page": 95,
+          "card_file": "pacs/cards-hp65-medical/Med1-06A2.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-06A2.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-06A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 84,
+          "trailing_nops_omitted": 16
+        },
+        {
+          "id": "Med1-06A3",
+          "manual_printed_page": 96,
+          "card_file": "pacs/cards-hp65-medical/Med1-06A3.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-06A3.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-06A3.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 59,
+          "trailing_nops_omitted": 41
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-06A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-06A1.prog",
+        "pacs/cards-hp65-medical/Med1-06A2.prog",
+        "pacs/cards-hp65-medical/Med1-06A3.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 11,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-06A.examples": "41ed0ddb80aba9df1c71fbb3550fff0be67461f2e6b472d4a5f701351f9dd0d8",
+        "pacs/cards-hp65-medical/Med1-06A1.prog": "d9184a70b0fb5f0173480b3cb58e60d5e93280069c9d4314ca0dac3074f83aa1",
+        "pacs/verification-hp65-medical/Med1-06A1.listing.json": "e515c6c4e0dee90311cb3055156c3a1a4af49b823ef830cde5a60b13ab61491b",
+        "pacs/verification-hp65-medical/transcriptions/Med1-06A1.transcription.txt": "45230a5b610a68453f17ae353543022e817f47439e2abf33fc3f2f63c077aeeb",
+        "pacs/cards-hp65-medical/Med1-06A2.prog": "0178b7db9fe15d330f963d35befdc8e3a7378810363035f765b7eda93cbd1bb8",
+        "pacs/verification-hp65-medical/Med1-06A2.listing.json": "db4ee53302357de4036173856aa420e8c85ff415c4772147b10f7ded05a6a39c",
+        "pacs/verification-hp65-medical/transcriptions/Med1-06A2.transcription.txt": "42fcefb940286115a0a991fc217cd9d26fbf303fd2a99655fa383b1ea32888d6",
+        "pacs/cards-hp65-medical/Med1-06A3.prog": "3045c7918684626222b72338618d90595c32c3981b084d7fbb208f7f5504917b",
+        "pacs/verification-hp65-medical/Med1-06A3.listing.json": "49be048f1e07050d4a644066c8867e597d66eedfc302170ed02ea011b50f9d84",
+        "pacs/verification-hp65-medical/transcriptions/Med1-06A3.transcription.txt": "0db87dc1909da6801242742b325050a21f1cfe93fa15322808b4e13bf02b8f7d"
+      }
+    },
+    {
+      "id": "Med1-07A",
+      "number": 7,
+      "title": "Female Vital Capacity",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        97,
+        98,
+        99
+      ],
+      "manual_example_pages": [
+        32
+      ],
+      "sides": [
+        {
+          "id": "Med1-07A1",
+          "manual_printed_page": 97,
+          "card_file": "pacs/cards-hp65-medical/Med1-07A1.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-07A1.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-07A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        },
+        {
+          "id": "Med1-07A2",
+          "manual_printed_page": 98,
+          "card_file": "pacs/cards-hp65-medical/Med1-07A2.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-07A2.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-07A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 95,
+          "trailing_nops_omitted": 5
+        },
+        {
+          "id": "Med1-07A3",
+          "manual_printed_page": 99,
+          "card_file": "pacs/cards-hp65-medical/Med1-07A3.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-07A3.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-07A3.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 70,
+          "trailing_nops_omitted": 30
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-07A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-07A1.prog",
+        "pacs/cards-hp65-medical/Med1-07A2.prog",
+        "pacs/cards-hp65-medical/Med1-07A3.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 12,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-07A.examples": "6813b8b81fb8fbcaf865beec51278e4a5e84d1d11d3788aa51f96d68872f4c1c",
+        "pacs/cards-hp65-medical/Med1-07A1.prog": "eedddbd23a1979b3ee1f6d5540daa7a3b307e534f8279f21ac3b5ab4e7d5aee7",
+        "pacs/verification-hp65-medical/Med1-07A1.listing.json": "1a1329592b0777cb31c4df117f43d4b1a1796ef2d4cfcd1c0bcc54c819dc7c9b",
+        "pacs/verification-hp65-medical/transcriptions/Med1-07A1.transcription.txt": "0a4ae744c3d4c115bfddf43aeef6e8a10ffd766ffca31f4498ef3b4691804c57",
+        "pacs/cards-hp65-medical/Med1-07A2.prog": "7db634219c91e678aae7c2f07f5b2ff6f82ea78ccc04441c601f62e51de7badb",
+        "pacs/verification-hp65-medical/Med1-07A2.listing.json": "698ec0747c34b900e4894028f24906d95f064d0263e61b70dbe570a1387a78a7",
+        "pacs/verification-hp65-medical/transcriptions/Med1-07A2.transcription.txt": "fe1a35525a8be25990dd21c7950fb7090f1a2696d1251639e870b18a6e371381",
+        "pacs/cards-hp65-medical/Med1-07A3.prog": "3d0d7090011ef847fbae63861d482f841f9c1c07b8a15a58d664753dac8ac783",
+        "pacs/verification-hp65-medical/Med1-07A3.listing.json": "7107e90f0a6a1f36e08a037f21c109a5d48e44711e93303fab9150b71eaa9980",
+        "pacs/verification-hp65-medical/transcriptions/Med1-07A3.transcription.txt": "7835d21d88d52edc2ee34ff83c057763916c404f15bd76a3f03142cdabc32590"
+      }
+    },
+    {
+      "id": "Med1-08A",
+      "number": 8,
+      "title": "Lung Diffusion",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        100
+      ],
+      "manual_example_pages": [
+        35
+      ],
+      "sides": [
+        {
+          "id": "Med1-08A",
+          "manual_printed_page": 100,
+          "card_file": "pacs/cards-hp65-medical/Med1-08A.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-08A.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-08A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 41,
+          "trailing_nops_omitted": 59
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-08A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-08A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 5,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-08A.examples": "b3c860ffc3f0f98ad073fc070a085cc2036c21e551de9f2f9a5fa618a16d9374",
+        "pacs/cards-hp65-medical/Med1-08A.prog": "ca39639a95d5b8910050b88d4d6293b63c2c107975f8f46f103185d6ca3d6ad2",
+        "pacs/verification-hp65-medical/Med1-08A.listing.json": "dd910245889f8281851e2d16a8a7db97885398a8c3983e67b2cc6a9b20b6307b",
+        "pacs/verification-hp65-medical/transcriptions/Med1-08A.transcription.txt": "160f865c6ba9aef9867f0a4f27bc5b198942406f6682c3f52d06ca097f87f8d6"
+      }
+    },
+    {
+      "id": "Med1-09A",
+      "number": 9,
+      "title": "Respiratory Gas Conversions",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        101,
+        102
+      ],
+      "manual_example_pages": [
+        38
+      ],
+      "sides": [
+        {
+          "id": "Med1-09A1",
+          "manual_printed_page": 101,
+          "card_file": "pacs/cards-hp65-medical/Med1-09A1.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-09A1.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-09A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 79,
+          "trailing_nops_omitted": 21
+        },
+        {
+          "id": "Med1-09A2",
+          "manual_printed_page": 102,
+          "card_file": "pacs/cards-hp65-medical/Med1-09A2.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-09A2.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-09A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 89,
+          "trailing_nops_omitted": 11
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-09A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-09A2.prog",
+        "pacs/cards-hp65-medical/Med1-09A1.prog",
+        "pacs/cards-hp65-medical/Med1-09A2.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 7,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-09A.examples": "1c4a2e537124af5fa5e7368306ce090844f0eff1fe1f6f32f1264712b25fc462",
+        "pacs/cards-hp65-medical/Med1-09A1.prog": "2427ae15a0a33b07511400b4f1fd32c7e1b2b0e876a6543a905867a0eec75a06",
+        "pacs/verification-hp65-medical/Med1-09A1.listing.json": "3d766f4153d2fc35db910929b235c7a0a918ebf3048209bced0578c918b5b5f1",
+        "pacs/verification-hp65-medical/transcriptions/Med1-09A1.transcription.txt": "5c940c0b074e85244654617b53db1824e2c072a22e90a722be3cec3ffc59ebb1",
+        "pacs/cards-hp65-medical/Med1-09A2.prog": "e4769de09032f5da4b63a1032ba4fdccf357b78f810abebb1ad8c78feff93124",
+        "pacs/verification-hp65-medical/Med1-09A2.listing.json": "ef0ca625549945499a129bb827826354533246e07cef6e8dc03cf1c6f8a321ca",
+        "pacs/verification-hp65-medical/transcriptions/Med1-09A2.transcription.txt": "0ba9c5ed0c3f8d3e7c8989e4a1b042ac9cd8409a3ef75c15b80ee4913c4565b4"
+      }
+    },
+    {
+      "id": "Med1-10A",
+      "number": 10,
+      "title": "Ventilator Setup",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        103,
+        104
+      ],
+      "manual_example_pages": [
+        41
+      ],
+      "sides": [
+        {
+          "id": "Med1-10A1",
+          "manual_printed_page": 103,
+          "card_file": "pacs/cards-hp65-medical/Med1-10A1.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-10A1.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-10A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        },
+        {
+          "id": "Med1-10A2",
+          "manual_printed_page": 104,
+          "card_file": "pacs/cards-hp65-medical/Med1-10A2.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-10A2.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-10A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 96,
+          "trailing_nops_omitted": 4
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-10A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-10A1.prog",
+        "pacs/cards-hp65-medical/Med1-10A2.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-10A.examples": "683ffb65663ce37c62f827aea92265b81c4056820ebdb90fb6a33f0ce943fd9e",
+        "pacs/cards-hp65-medical/Med1-10A1.prog": "3b69cf2634f65f08cbd48660dbc5056e7185d141cb20dcbe210345d7d8e60eca",
+        "pacs/verification-hp65-medical/Med1-10A1.listing.json": "539799d7cd8d3fb14df7c23ffe6a9368b8b64811547ec5e6b2d2b4ca810ff26f",
+        "pacs/verification-hp65-medical/transcriptions/Med1-10A1.transcription.txt": "231eaaae73db60a25a4c1f3c75010519bc4fd1f9e28af68ca070b4d040f207cc",
+        "pacs/cards-hp65-medical/Med1-10A2.prog": "f62851dd0dcb1f2408d5cf66fc623ad0b471bfbfd244d45ca6ecbb3e576e2044",
+        "pacs/verification-hp65-medical/Med1-10A2.listing.json": "d29219d11aaa23c4a909ecd3e39c8ee7e066b620709eb77c802c32301ffcbe50",
+        "pacs/verification-hp65-medical/transcriptions/Med1-10A2.transcription.txt": "813711f94dc96319390129db7a619c9e17b221c6a5929d091e8e130e97e2919d"
+      }
+    },
+    {
+      "id": "Med1-11A",
+      "number": 11,
+      "title": "PaCO2 Normalization (Suwa)",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        105
+      ],
+      "manual_example_pages": [
+        43
+      ],
+      "sides": [
+        {
+          "id": "Med1-11A",
+          "manual_printed_page": 105,
+          "card_file": "pacs/cards-hp65-medical/Med1-11A.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-11A.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-11A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 55,
+          "trailing_nops_omitted": 45
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-11A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-11A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-11A.examples": "a67ab345f84849fbb98775c593684530ff1fbf37f3f0e3902381be282188a95c",
+        "pacs/cards-hp65-medical/Med1-11A.prog": "809550f4ea296bf0477ec2790ca6ce0a32ef1be862b2f693c43919190079514c",
+        "pacs/verification-hp65-medical/Med1-11A.listing.json": "34531bba839f2ac3c89292d49f46854db6b73ce4ca7e54b57fdb13ddf174017b",
+        "pacs/verification-hp65-medical/transcriptions/Med1-11A.transcription.txt": "7fb9955613f5fca80e7679740f8c8045edd04166d9ce12986085f14baf3e0403"
+      }
+    },
+    {
+      "id": "Med1-12A",
+      "number": 12,
+      "title": "Blood Acid-Base Status",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        106
+      ],
+      "manual_example_pages": [
+        45
+      ],
+      "sides": [
+        {
+          "id": "Med1-12A",
+          "manual_printed_page": 106,
+          "card_file": "pacs/cards-hp65-medical/Med1-12A.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-12A.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-12A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-12A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-12A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-12A.examples": "c9a57ee3e08c0c2b3a3814394b8a5c8d97dcda63402c305cfa4170c0da52c6a4",
+        "pacs/cards-hp65-medical/Med1-12A.prog": "2abb2e5cac1563aba092f0664def131ff17aac665fc2d04a98b556d760ed8ef0",
+        "pacs/verification-hp65-medical/Med1-12A.listing.json": "0fc3985d6d652e27faead16feddba7de52e965b7c03d27022a934e50a4206c0f",
+        "pacs/verification-hp65-medical/transcriptions/Med1-12A.transcription.txt": "5d05f1820e66e3285b50ffe8a60b6f3f950b70644a8f322d4c1bfb390fb967e9"
+      }
+    },
+    {
+      "id": "Med1-13A",
+      "number": 13,
+      "title": "Virtual PO2",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        107
+      ],
+      "manual_example_pages": [
+        47
+      ],
+      "sides": [
+        {
+          "id": "Med1-13A",
+          "manual_printed_page": 107,
+          "card_file": "pacs/cards-hp65-medical/Med1-13A.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-13A.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-13A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 93,
+          "trailing_nops_omitted": 7
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-13A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-13A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 1,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-13A.examples": "59f6a32fb3d4974ea7bde8369547fafa75b4854b18941caebb7e919c9bbac062",
+        "pacs/cards-hp65-medical/Med1-13A.prog": "c550a6a372676b22a0747f448ab1a3409882344af6360a335ae0dc8fda82ed47",
+        "pacs/verification-hp65-medical/Med1-13A.listing.json": "eda78989c2b6869dbfa1bb76f19a2c5d0bf8e2e76e859c3ff4af4d5df24b72bf",
+        "pacs/verification-hp65-medical/transcriptions/Med1-13A.transcription.txt": "2d38c256c05080a77aa82c8fa122c5c7a92ca72add6019dc002de61c5d6fd672"
+      }
+    },
+    {
+      "id": "Med1-14A",
+      "number": 14,
+      "title": "Oxygen Saturation and Content",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        108
+      ],
+      "manual_example_pages": [
+        50
+      ],
+      "sides": [
+        {
+          "id": "Med1-14A",
+          "manual_printed_page": 108,
+          "card_file": "pacs/cards-hp65-medical/Med1-14A.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-14A.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-14A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 93,
+          "trailing_nops_omitted": 7
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-14A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-14A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-14A.examples": "518fb2ac340037f0ed2122aa43e267bc000848169f58e3233a5cd7e379c3700c",
+        "pacs/cards-hp65-medical/Med1-14A.prog": "488b4752d54da908cc828821a98c7a0de4238eeb2c7dadf966af06d25a09d9fb",
+        "pacs/verification-hp65-medical/Med1-14A.listing.json": "a76fda5d48493af7a098cbf3481b42604f33d939b41b86c2da05e3c35a715d88",
+        "pacs/verification-hp65-medical/transcriptions/Med1-14A.transcription.txt": "e2a4ddd51158d8906336b6f27df9474788ef257006d95fc51a7cb78b15e833ef"
+      }
+    },
+    {
+      "id": "Med1-15A",
+      "number": 15,
+      "title": "Anaerobic PCO2 and pH Change",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        109
+      ],
+      "manual_example_pages": [
+        53
+      ],
+      "sides": [
+        {
+          "id": "Med1-15A",
+          "manual_printed_page": 109,
+          "card_file": "pacs/cards-hp65-medical/Med1-15A.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-15A.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-15A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 92,
+          "trailing_nops_omitted": 8
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-15A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-15A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-15A.examples": "35e6bab59b1658421a7be2f1189e296632959c017bed88f6dbe7a0f51c96f35f",
+        "pacs/cards-hp65-medical/Med1-15A.prog": "b42b4536bc9ebe442cfdf33da38b2bc8613cea4f4485550dabe0d62a423edc96",
+        "pacs/verification-hp65-medical/Med1-15A.listing.json": "fff6ed2cb971ee978477f99a715a03fbd6a16a81da4fd9d9eaf2e7ea55c37821",
+        "pacs/verification-hp65-medical/transcriptions/Med1-15A.transcription.txt": "32859897f2d7b915af23eae1a208cf645484cca39d55a4c883f5b6923aa32263"
+      }
+    },
+    {
+      "id": "Med1-16A",
+      "number": 16,
+      "title": "Anaerobic PO2 Change",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        110
+      ],
+      "manual_example_pages": [
+        55
+      ],
+      "sides": [
+        {
+          "id": "Med1-16A",
+          "manual_printed_page": 110,
+          "card_file": "pacs/cards-hp65-medical/Med1-16A.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-16A.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-16A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-16A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-16A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 1,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-16A.examples": "f69117f658db57792c1e9198c1e7f54507c27bb1ca0ada23ff9b3b2204706b2c",
+        "pacs/cards-hp65-medical/Med1-16A.prog": "1d560a4cb840da5442de141d49de4dc48341276aeeb764b7a9d5673167e2278c",
+        "pacs/verification-hp65-medical/Med1-16A.listing.json": "12cd273669f578e0b3f6f928e12925fded07c210b7e6ad56c588e5f061b823b6",
+        "pacs/verification-hp65-medical/transcriptions/Med1-16A.transcription.txt": "123121d031074d8d93346e2b3e0c5eca2bd4d463fae8050cc7063716d45fe6db"
+      }
+    },
+    {
+      "id": "Med1-17A",
+      "number": 17,
+      "title": "Dead Space Fraction",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        111
+      ],
+      "manual_example_pages": [
+        57
+      ],
+      "sides": [
+        {
+          "id": "Med1-17A",
+          "manual_printed_page": 111,
+          "card_file": "pacs/cards-hp65-medical/Med1-17A.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-17A.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-17A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-17A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-17A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-17A.examples": "1c7c41b27e4b46e3dd43838b19195ff556517f5d73d59f1eebb6d1e86e794ac8",
+        "pacs/cards-hp65-medical/Med1-17A.prog": "f0291c945474d1686a2dd7c3971d4b120c335d3aba420e50948c5f0d3105727d",
+        "pacs/verification-hp65-medical/Med1-17A.listing.json": "e6c4b7e9e9756d59b28f1fc13503020fb9ba4de9e62ee54bc52352401bd6d80f",
+        "pacs/verification-hp65-medical/transcriptions/Med1-17A.transcription.txt": "6d1cefb12a9a6d41c60e11478fd1f544471951caa67121ed8d8a9c368bb9fc33"
+      }
+    },
+    {
+      "id": "Med1-18A",
+      "number": 18,
+      "title": "A-a O2 Difference",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        112
+      ],
+      "manual_example_pages": [
+        59
+      ],
+      "sides": [
+        {
+          "id": "Med1-18A",
+          "manual_printed_page": 112,
+          "card_file": "pacs/cards-hp65-medical/Med1-18A.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-18A.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-18A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 96,
+          "trailing_nops_omitted": 4
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-18A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-18A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-18A.examples": "126c894daaffb03b280c270ca6beebf7c6cf08f6c86a4095aac2f2a0d079ed07",
+        "pacs/cards-hp65-medical/Med1-18A.prog": "09e8fccfa02aac87ab5875cf9356f0c3779d326540ada86cec8d422608335919",
+        "pacs/verification-hp65-medical/Med1-18A.listing.json": "15471f91de82ed875960c71410ebfe5bee2735f04b3aec0004aeb768890252a2",
+        "pacs/verification-hp65-medical/transcriptions/Med1-18A.transcription.txt": "69dc6095a4a92ac8470e087f6f608c3bce45d46040fef68f5f573d4d97519250"
+      }
+    },
+    {
+      "id": "Med1-19A",
+      "number": 19,
+      "title": "Physiologic Shunt and Fick",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        113
+      ],
+      "manual_example_pages": [
+        61
+      ],
+      "sides": [
+        {
+          "id": "Med1-19A",
+          "manual_printed_page": 113,
+          "card_file": "pacs/cards-hp65-medical/Med1-19A.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-19A.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-19A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 57,
+          "trailing_nops_omitted": 43
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-19A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-19A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-19A.examples": "0b0bcf1353c006f94730b1bb81983577638e60f5aa10da0f99b4fbaf085c9fed",
+        "pacs/cards-hp65-medical/Med1-19A.prog": "ccd72e71b08d986eb5e93c33bd39ea7f629aa81ce11a61aaa548d1aa8c48d924",
+        "pacs/verification-hp65-medical/Med1-19A.listing.json": "13bc6673679cb4d0aff54d4a18cae9cb605733049f210cb8ee1f1b3d7058c3dc",
+        "pacs/verification-hp65-medical/transcriptions/Med1-19A.transcription.txt": "ec53684e596df56d2fe99ee7ce13fe805bcccb692a11d9b5622a01e60103710c"
+      }
+    },
+    {
+      "id": "Med1-20A",
+      "number": 20,
+      "title": "Dubois Body Surface Area",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        114
+      ],
+      "manual_example_pages": [
+        63
+      ],
+      "sides": [
+        {
+          "id": "Med1-20A",
+          "manual_printed_page": 114,
+          "card_file": "pacs/cards-hp65-medical/Med1-20A.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-20A.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-20A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 88,
+          "trailing_nops_omitted": 12
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-20A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-20A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-20A.examples": "fcde23bd6a3ff8bb52ea3ca8091a315896f9de4374494e1d6b1923f4157d3bb1",
+        "pacs/cards-hp65-medical/Med1-20A.prog": "df20c9458bcff994861e532863c160441c927cea837ea5b158af9d24c8c4a1c8",
+        "pacs/verification-hp65-medical/Med1-20A.listing.json": "29efc462b928fd4bcfd3bc2cc56469a0667adc7327ba736978f2e18d6607b9bc",
+        "pacs/verification-hp65-medical/transcriptions/Med1-20A.transcription.txt": "785ee9d98631234c6268f8a46fb1330ba1d75ec56d81ba7a29f65629222a9e48"
+      }
+    },
+    {
+      "id": "Med1-21A",
+      "number": 21,
+      "title": "Boyd Body Surface Area",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        115
+      ],
+      "manual_example_pages": [
+        65
+      ],
+      "sides": [
+        {
+          "id": "Med1-21A",
+          "manual_printed_page": 115,
+          "card_file": "pacs/cards-hp65-medical/Med1-21A.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-21A.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-21A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-21A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-21A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-21A.examples": "4d8d003205bb6cdd12b37603b220ad2a4525d7391b37eac7a9c8bedfe4a5b5f1",
+        "pacs/cards-hp65-medical/Med1-21A.prog": "00a75cf4985ca65ee375f4b89fbfabb6a4ab1a1b65f1830060fdf4b98da5378a",
+        "pacs/verification-hp65-medical/Med1-21A.listing.json": "32d11a4a23d5d7a1620d06cefb27069151e2ea29342a082840e13b3ff6b7d7c6",
+        "pacs/verification-hp65-medical/transcriptions/Med1-21A.transcription.txt": "407fb89843a88327169be9e6ae575f4d6d23fc50fe3e5b47e7a7b2cc808a2b6d"
+      }
+    },
+    {
+      "id": "Med1-22A",
+      "number": 22,
+      "title": "Dye Curve Cardiac Output",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        116
+      ],
+      "manual_example_pages": [
+        67
+      ],
+      "sides": [
+        {
+          "id": "Med1-22A",
+          "manual_printed_page": 116,
+          "card_file": "pacs/cards-hp65-medical/Med1-22A.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-22A.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-22A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-22A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-22A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-22A.examples": "eb68b3285bdb3d83b811229df1f86ac31e05d997c96e7e1eaf97a152fc4094d9",
+        "pacs/cards-hp65-medical/Med1-22A.prog": "0cae4a124ab31287dfcd081b0b97f9b9fbfb6026cea31650380f795e09ce171b",
+        "pacs/verification-hp65-medical/Med1-22A.listing.json": "58bd7a6e1ea20338dcf3639f72b1c7ee131cad34ec74edeea85b307ae9382f63",
+        "pacs/verification-hp65-medical/transcriptions/Med1-22A.transcription.txt": "57ff0c9e12ab08b771fcdd098262f144c89a6d4dfbe850a8aa99bfe86c30b4c4"
+      }
+    },
+    {
+      "id": "Med1-23A",
+      "number": 23,
+      "title": "Fick Cardiac Output",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        117
+      ],
+      "manual_example_pages": [
+        69
+      ],
+      "sides": [
+        {
+          "id": "Med1-23A",
+          "manual_printed_page": 117,
+          "card_file": "pacs/cards-hp65-medical/Med1-23A.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-23A.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-23A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 93,
+          "trailing_nops_omitted": 7
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-23A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-23A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 5,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-23A.examples": "0db1c78e9b9a21e6a391a2a92a83bc77bdc5de4a193297c1c186c8a0009b15a7",
+        "pacs/cards-hp65-medical/Med1-23A.prog": "b1e3c9b83edec9ddd25d2f59eb505db4ce71fe9c4872cf8a03ad05bf48beb8f5",
+        "pacs/verification-hp65-medical/Med1-23A.listing.json": "20cab6f1c4afab51b64c8c2f79081612d653afee5ca5946cc7c3cc1fdcc5dbff",
+        "pacs/verification-hp65-medical/transcriptions/Med1-23A.transcription.txt": "59f387c3ef5aa6f5cb22c2e4c330c53fefdfaa819e2005162175c2c59c38d686"
+      }
+    },
+    {
+      "id": "Med1-24A",
+      "number": 24,
+      "title": "Valve Area",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        118
+      ],
+      "manual_example_pages": [
+        71
+      ],
+      "sides": [
+        {
+          "id": "Med1-24A",
+          "manual_printed_page": 118,
+          "card_file": "pacs/cards-hp65-medical/Med1-24A.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-24A.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-24A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 98,
+          "trailing_nops_omitted": 2
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-24A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-24A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-24A.examples": "35022a268fd03853ce8f411967d796b1b4d51a98cca8ded513569b9e0e07751b",
+        "pacs/cards-hp65-medical/Med1-24A.prog": "ef70489b78c617623a84aac48d9c8512890a07c90356de2c753b561e70518143",
+        "pacs/verification-hp65-medical/Med1-24A.listing.json": "8568ca39aef0e4f48f17e38bdef29ec78c983e77c68b1af4c57001bbb9680069",
+        "pacs/verification-hp65-medical/transcriptions/Med1-24A.transcription.txt": "fdad2e66b352244241fc124238a7dfbac6aa047523e824cc02e3e0cbaaeb3aec"
+      }
+    },
+    {
+      "id": "Med1-25A",
+      "number": 25,
+      "title": "Anatomic Shunts",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        119
+      ],
+      "manual_example_pages": [
+        73
+      ],
+      "sides": [
+        {
+          "id": "Med1-25A",
+          "manual_printed_page": 119,
+          "card_file": "pacs/cards-hp65-medical/Med1-25A.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-25A.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-25A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 66,
+          "trailing_nops_omitted": 34
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-25A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-25A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-25A.examples": "ec9527220dfb47217a8392d8821b11c0d6baa4390495b084a0a3d7570fd9e643",
+        "pacs/cards-hp65-medical/Med1-25A.prog": "c4a89a72b802cc407014e9a63670cb7f242b461963bd9f18ea229043b2ab4e0a",
+        "pacs/verification-hp65-medical/Med1-25A.listing.json": "6119beb9143b5334f2526e420cca8906deb57ba90b6c6ef936d7801b3cdd6af6",
+        "pacs/verification-hp65-medical/transcriptions/Med1-25A.transcription.txt": "a0da4929ad109a43398d4eb01704410fd187c3017283f78645842dde56ae217c"
+      }
+    },
+    {
+      "id": "Med1-26A",
+      "number": 26,
+      "title": "Contractility",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        120
+      ],
+      "manual_example_pages": [
+        75
+      ],
+      "sides": [
+        {
+          "id": "Med1-26A",
+          "manual_printed_page": 120,
+          "card_file": "pacs/cards-hp65-medical/Med1-26A.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-26A.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-26A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 94,
+          "trailing_nops_omitted": 6
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-26A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-26A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-26A.examples": "98c406fbe46f15d8cfda2ce3b0ecb5967fc3ddb74f4507cc8e0054736696fa15",
+        "pacs/cards-hp65-medical/Med1-26A.prog": "661bea129b40823007913b60d0932aea724be3c87faa92b6217d251d2ac402b7",
+        "pacs/verification-hp65-medical/Med1-26A.listing.json": "f32ef4b2510c5818d1aec245fe5fee98a2ded262316dc195330a644883838888",
+        "pacs/verification-hp65-medical/transcriptions/Med1-26A.transcription.txt": "30b117c5af5ba74044170e6a4a129b50cbd908190cf1e6c9cc95d63b1bfb2ce6"
+      }
+    },
+    {
+      "id": "Med1-27A",
+      "number": 27,
+      "title": "Stroke Work",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        121
+      ],
+      "manual_example_pages": [
+        77
+      ],
+      "sides": [
+        {
+          "id": "Med1-27A",
+          "manual_printed_page": 121,
+          "card_file": "pacs/cards-hp65-medical/Med1-27A.prog",
+          "listing": "pacs/verification-hp65-medical/Med1-27A.listing.json",
+          "transcription": "pacs/verification-hp65-medical/transcriptions/Med1-27A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 97,
+          "trailing_nops_omitted": 3
+        }
+      ],
+      "scenario": "pacs/verification-hp65-medical/Med1-27A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-medical/Med1-27A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-medical/Med1-27A.examples": "03f8ca6559a63f369661589846a55b78d766f66235b1a4dfa817bd9febefb2be",
+        "pacs/cards-hp65-medical/Med1-27A.prog": "87037be6bf84b7995c121f2c8b86b8747c995473195a8d8dd63b6dc6595d9b99",
+        "pacs/verification-hp65-medical/Med1-27A.listing.json": "a4af8d8f27d4a697ed2e1637d1357593487ce5993eb49d91f086b4b1e68bb842",
+        "pacs/verification-hp65-medical/transcriptions/Med1-27A.transcription.txt": "b2cd9d223db87d6c6bd500ceb1cb678271e010ff092479c3d63472c81725d8b7"
+      }
+    }
+  ]
+}

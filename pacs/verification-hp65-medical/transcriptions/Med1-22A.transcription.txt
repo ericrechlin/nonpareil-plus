@@ -1,0 +1,103 @@
+# Med1-22A (Dye Curve Cardiac Output), printed p116 (PDF p118). Printed columns CODE | KEYS. g DSZ printed as two rows ("35 g" / "83 DSZ"); STO + 1 as three rows ("33 STO" / "61 +" / "01 1"). No NOP rows printed.
+23 | LBL
+11 | A
+31 | f
+43 | REG
+33 07 | STO 7
+24 | RTN
+23 | LBL
+12 | B
+35 | g
+83 | DSZ
+33 | STO
+61 | +
+01 | 1
+34 02 | RCL 2
+35 24 | g x>y
+22 | GTO
+01 | 1
+35 07 | g x<>y
+33 02 | STO 2
+35 07 | g x<>y
+32 | f-1
+51 | SF1
+23 | LBL
+01 | 1
+31 | f
+61 | TF1
+22 | GTO
+02 | 2
+83 | .
+06 | 6
+05 | 5
+71 | x
+35 24 | g x>y
+22 | GTO
+03 | 3
+--
+34 08 | RCL 8
+42 | CHS
+24 | RTN
+23 | LBL
+03 | 3
+35 07 | g x<>y
+33 03 | STO 3
+34 08 | RCL 8
+33 04 | STO 4
+31 | f
+51 | SF1
+24 | RTN
+23 | LBL
+02 | 2
+83 | .
+04 | 4
+05 | 5
+71 | x
+35 22 | g x<=y
+34 08 | RCL 8
+24 | RTN
+35 08 | g R↓
+33 02 | STO 2
+34 04 | RCL 4
+34 08 | RCL 8
+51 | -
+34 03 | RCL 3
+34 02 | RCL 2
+81 | ÷
+31 | f
+07 | LN
+81 | ÷
+83 | .
+05 | 5
+51 | -
+--
+71 | x
+34 01 | RCL 1
+61 | +
+34 07 | RCL 7
+71 | x
+32 | f-1
+51 | SF1
+33 02 | STO 2
+24 | RTN
+23 | LBL
+13 | C
+34 02 | RCL 2
+71 | x
+33 02 | STO 2
+24 | RTN
+23 | LBL
+14 | D
+34 02 | RCL 2
+81 | ÷
+06 | 6
+43 | EEX
+03 | 3
+71 | x
+31 | f
+83 | INT
+33 07 | STO 7
+43 | EEX
+02 | 2
+81 | ÷
+24 | RTN

@@ -1,0 +1,17 @@
+[
+ {
+  "number": 22,
+  "example_pages": [
+   67
+  ],
+  "examples": 1,
+  "labels": {
+   "Med1-22A": {
+    "A": "Δt",
+    "B": "DC→A",
+    "C": "CAL",
+    "D": "DOSE→CO"
+   }
+  }
+ }
+]
