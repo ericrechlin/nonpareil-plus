@@ -17,7 +17,7 @@
 # Boston, MA 02111, USA.
 
 global
-	title "Extended Memory 15C Advanced Scientific Calculator"
+	title "15C Extended Memory"
 	author "Eric Smith <eric@brouhaha.com>"
 	model "15c-192"
 	image "voyager-background.png"
