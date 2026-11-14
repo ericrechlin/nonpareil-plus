@@ -1,0 +1,35 @@
+# HP Business Decisions 10-02, PDF page 47, both examples.
+input 60
+key ENTER
+input 3
+key A
+input 25000
+key D
+input 600
+key b
+wait 5000000
+input 12
+key MUL
+expect 17.33
+input 48
+key ENTER
+input 4
+key A
+input 22000
+key D
+input 6600
+key E
+input 12
+key ENTER
+input 12
+key DIV
+key c
+wait 5000000
+expect 453.84
+# Restore the manual SET STATUS (DEG, FIX 2, flags 0-3 clear) before the ROM writes the card.
+fix 2
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
