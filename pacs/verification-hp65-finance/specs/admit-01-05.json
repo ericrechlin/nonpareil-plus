@@ -1,0 +1,80 @@
+[
+  {
+    "number": 1,
+    "example_pages": [
+      7
+    ],
+    "examples": 3,
+    "labels": {
+      "Fin1-01A": {
+        "A": "n",
+        "B": "i",
+        "D": "PV",
+        "E": "FV"
+      }
+    }
+  },
+  {
+    "number": 2,
+    "example_pages": [
+      8,
+      9
+    ],
+    "examples": 4,
+    "labels": {
+      "Fin1-02A": {
+        "A": "n",
+        "B": "i",
+        "C": "PMT",
+        "D": "PV"
+      }
+    }
+  },
+  {
+    "number": 3,
+    "example_pages": [
+      11
+    ],
+    "examples": 3,
+    "labels": {
+      "Fin1-03A": {
+        "A": "n",
+        "B": "i",
+        "C": "PMT",
+        "D": "PV"
+      }
+    }
+  },
+  {
+    "number": 4,
+    "example_pages": [
+      13
+    ],
+    "examples": 3,
+    "labels": {
+      "Fin1-04A": {
+        "A": "n",
+        "B": "i",
+        "C": "PMT",
+        "D": "PV",
+        "E": "BAL"
+      }
+    }
+  },
+  {
+    "number": 5,
+    "example_pages": [
+      15
+    ],
+    "examples": 3,
+    "labels": {
+      "Fin1-05A": {
+        "A": "n",
+        "B": "i",
+        "C": "PMT",
+        "D": "PV",
+        "E": "BAL"
+      }
+    }
+  }
+]
