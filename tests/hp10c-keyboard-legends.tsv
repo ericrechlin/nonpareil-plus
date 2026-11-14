@@ -1,0 +1,46 @@
+# HP-10C key legends, transcribed independently from the keyboard figure of the
+# HP-10C Owner's Handbook (00010-90025 Rev. B, July 1982, "The HP-10C Keyboard and
+# Continuous Memory", PDF p. 131). Single shift: legends above the keys are in the gold column.
+# code<TAB>main<TAB>gold f (above)<TAB>blue g (lower face); - = none.
+11	√x	x²	-
+12	eˣ	LN	-
+13	10ˣ	LOG	-
+14	yˣ	→H.MS	-
+15	1/x	→H	-
+16	CHS	π	-
+17	7	FIX	-
+18	8	SCI	-
+19	9	ENG	-
+10	÷	x≤y	-
+21	%	→R	-
+22	GTO	→P	-
+23	SIN	SIN⁻¹	-
+24	COS	COS⁻¹	-
+25	TAN	TAN⁻¹	-
+26	EEX	n!	-
+27	4	DEG	-
+28	5	RAD	-
+29	6	GRD	-
+20	×	x=0	-
+31	R/S	PSE	-
+32	SST	BST	-
+33	R↓	PRGM	-
+34	x≷y	REG	-
+35	CLx	PREFIX	-
+36	ENTER	LASTx	-
+37	1	x̂,r	-
+38	2	ŷ,r	-
+39	3	L.R.	-
+30	−	→RAD	-
+41	ON	-	-
+42	f	-	-
+43	P/R	MEM	-
+44	STO	INT	-
+45	RCL	FRAC	-
+47	0	x̄	-
+48	·	s	-
+49	Σ+	Σ−	-
+40	+	→DEG	-
+# Bracket headings: bracket<TAB>label<TAB>first key<TAB>last key (from the
+# same figure; drawn over the gold legends of those keys).
+bracket	CLEAR	33	35
