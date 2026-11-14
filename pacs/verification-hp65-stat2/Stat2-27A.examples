@@ -1,0 +1,43 @@
+# Published Stat2 printed pages [105, 106]; scan-checked keystrokes.
+card pacs/cards-hp65-stat2/Stat2-27A.prog
+# Example 1: p chart, varying sample size
+keys 24 84 83 82 82 54 73 41 74 74 63 82 12
+expect 1.00
+keys 83 82 74 74 52 41 74 74 63 62 12 83 82 72 53 63 41 72 63 82 54 12
+keys 83 82 82 54 72 41 73 72 54 82 12
+expect 4.00
+keys 13 21 83 62
+expect 0.0184
+keys 74 74 63 82 14
+expect 0.0115
+keys 14
+expect 0.0254
+keys 74 74 63 62 14
+expect 0.0115
+keys 14
+expect 0.0254
+keys 72 63 82 54 14
+expect 0.0080
+keys 14
+expect 0.0288
+keys 73 72 54 82 14
+expect 0.0098
+keys 14
+expect 0.0270
+# Example 2: c chart
+keys 24 84 21 83 73
+expect 0.00
+keys 52 11 64 11 64 11 52 11 62 11 52 11 53 11
+keys 72 73 11 54 11 54 11
+expect 10.00
+keys 13
+expect 7.50
+keys 15
+expect 0.00
+keys 15
+expect 15.72
+# Example 3: c0' = 7
+keys 24 84 52 33 62 15
+expect 0.00
+keys 15
+expect 14.94

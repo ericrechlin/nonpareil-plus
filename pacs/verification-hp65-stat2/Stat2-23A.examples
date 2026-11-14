@@ -1,0 +1,21 @@
+# Published Stat2 printed page [90]; scan-checked keystrokes. Elided groups 3-7 keyed from the printed table; their T_i are not printed and not asserted.
+card pacs/cards-hp65-stat2/Stat2-23A.prog
+keys 31 43 52 72 11 52 72 11 12
+expect 142.00
+keys 64 54 11 52 73 11 12
+expect 141.00
+keys 63 54 11 64 63 11 12
+keys 64 63 11 64 62 11 12
+keys 64 64 11 64 82 11 12
+keys 52 74 11 52 73 11 12
+keys 64 53 11 64 52 11 12
+keys 52 82 11 64 53 11 12
+expect 138.00
+keys 13
+expect 0.70
+keys 14
+expect 5.61
+keys 15
+expect 7.00
+keys 15
+expect 8.00

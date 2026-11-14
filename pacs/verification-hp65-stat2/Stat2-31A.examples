@@ -1,0 +1,16 @@
+# Published Stat2 printed page [122]; scan-checked keystrokes.
+card pacs/cards-hp65-stat2/Stat2-31A.prog
+keys 72 73 41 72 11
+expect 12.00
+keys 62 41 64 82 12
+expect 0.07
+keys 13
+expect 1.64
+keys 13
+expect 98.66
+keys 14
+expect 0.95
+keys 14
+expect 57.24
+keys 15
+expect 0.92
