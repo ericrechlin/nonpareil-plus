@@ -1,0 +1,28 @@
+# Published Surv1 printed pages [91-92]: p91 example cross sections keyed through the p92 instruction table
+# (no keystroke column is printed). Each section starts and ends at the centre point (0, 0) and is traversed
+# clockwise (p91 note), points as elevation A, distance B. Station 1 has zero area (line 2 then line 6).
+# DSP . 1 matches the printed one-decimal values (display only). The accumulated cubic feet (line 9) are not
+# printed and not asserted.
+card pacs/cards-hp65-surveying/Surv1-33A.prog
+keys 21 83 72
+# Station 1: zero area
+keys 82 11 13
+expect 0.0
+# Station 2: (0,0) (0,-10) (-2,-12) (7,-18) (6,-3) (7,20) (-2,12) (0,10) (0,0) as elev/dist; area 216
+keys 82 11 82 12 82 11 72 82 42 12 73 42 11 72 73 42 12 52 11 72 53 42 12 64 11 74 42 12 52 11 73 82 12 73 42 11 72 73 12 82 11 72 82 12 82 11 82 12
+keys 13
+expect 216.0
+# Interval 25: volume 2700 cu ft, accumulated 100 cu yd
+keys 73 63 14 15
+expect 2700.0
+keys 84 84
+expect 100.0
+# Station 3: (0,0) (0,-8) (-1,-10) (4,-17) (7,-21) (8,6) (10,30) (-1,15) (-1,14) (0,12) (0,0); area 321.5
+keys 82 11 82 12 82 11 53 42 12 72 42 11 72 82 42 12 62 11 72 52 42 12 52 11 73 72 42 12 53 11 64 12 72 82 11 74 82 12 72 42 11 72 63 12 72 42 11 72 62 12 82 11 72 73 12 82 11 82 12
+keys 13
+expect 321.5
+# Interval 50: volume 13437.5 cu ft, accumulated 597.7 cu yd
+keys 63 82 14 15
+expect 13437.5
+keys 84 84
+expect 597.7

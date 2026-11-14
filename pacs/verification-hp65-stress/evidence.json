@@ -1,0 +1,1169 @@
+{
+  "programs": [
+    {
+      "id": "SA1-01A",
+      "number": 1,
+      "title": "Two Dimensional Vector Operations",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        128
+      ],
+      "manual_example_pages": [
+        9,
+        10
+      ],
+      "sides": [
+        {
+          "id": "SA1-01A",
+          "manual_printed_page": 128,
+          "card_file": "pacs/cards-hp65-stress/SA1-01A.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-01A.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-01A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 67,
+          "trailing_nops_omitted": 33
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-01A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-01A.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 10,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-01A.examples": "03c68ce4262bbae90fb1930ce108b6c14638b3b10f0e3ec61a56712a0c99f68b",
+        "pacs/cards-hp65-stress/SA1-01A.prog": "b6b8f505b49d50593c85d4b9bff6e4b14976d4550aac74f77898d77a663f1724",
+        "pacs/verification-hp65-stress/SA1-01A.listing.json": "cf4a8450be851fd7f570f8bf44ed13d6173e628ffbf66f6977182ecc18b492b5",
+        "pacs/verification-hp65-stress/transcriptions/SA1-01A.transcription.txt": "3bd611080fb5ecec34ee74efd8d71b13f7736e9916543dc276a57332edb52c38"
+      }
+    },
+    {
+      "id": "SA1-02A",
+      "number": 2,
+      "title": "Static Equilibrium of a Point",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        129
+      ],
+      "manual_example_pages": [
+        14,
+        15
+      ],
+      "sides": [
+        {
+          "id": "SA1-02A",
+          "manual_printed_page": 129,
+          "card_file": "pacs/cards-hp65-stress/SA1-02A.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-02A.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-02A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 84,
+          "trailing_nops_omitted": 16
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-02A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-02A.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-02A.examples": "3e7c6d3dc77488b8298dc2e8847466310be0913e5be304b024591b8f3cd89db4",
+        "pacs/cards-hp65-stress/SA1-02A.prog": "f93030812b176b0066ed119a6c3b53173ce2a56f8d3d8f3c32f9eda2c0bc975c",
+        "pacs/verification-hp65-stress/SA1-02A.listing.json": "4bf005988967a6acad25ebb957bf7c312831a5ef1810d88e2a69334e7e4cc324",
+        "pacs/verification-hp65-stress/transcriptions/SA1-02A.transcription.txt": "1b35712790c3d7b90d975282d6a59c1d1f8b2cb986a1b18a35e7c4751631ea30"
+      }
+    },
+    {
+      "id": "SA1-03A",
+      "number": 3,
+      "title": "Static Equilibrium of a Rigid Body",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        130
+      ],
+      "manual_example_pages": [
+        18,
+        19
+      ],
+      "sides": [
+        {
+          "id": "SA1-03A",
+          "manual_printed_page": 130,
+          "card_file": "pacs/cards-hp65-stress/SA1-03A.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-03A.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-03A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 86,
+          "trailing_nops_omitted": 14
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-03A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-03A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 9,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-03A.examples": "401da2028eec4573ca878987f54e13995d43c5fd88e4f544f08fd8c455519927",
+        "pacs/cards-hp65-stress/SA1-03A.prog": "0b556a590ba6170e86383d396c19c5e8f660c8d870f14214bf9313eaeb5a40e1",
+        "pacs/verification-hp65-stress/SA1-03A.listing.json": "02c1aa4e05bcef16b74e38e57ccd26b12055bd38fad3585140c93a5d999cec49",
+        "pacs/verification-hp65-stress/transcriptions/SA1-03A.transcription.txt": "657d62786130889f8c7a092dfd32f7d8d62f28d19c5e602e4fe32ad1017af87a"
+      }
+    },
+    {
+      "id": "SA1-04A",
+      "number": 4,
+      "title": "Properties of Rectangular Sections",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        131
+      ],
+      "manual_example_pages": [
+        21
+      ],
+      "sides": [
+        {
+          "id": "SA1-04A",
+          "manual_printed_page": 131,
+          "card_file": "pacs/cards-hp65-stress/SA1-04A.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-04A.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-04A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 77,
+          "trailing_nops_omitted": 23
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-04A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-04A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-04A.examples": "4d72d4b916c1bf54a77bfac86615c8d733549ae7c9c6a79c9b013a4613a44262",
+        "pacs/cards-hp65-stress/SA1-04A.prog": "64a6e2e8c4e1bb0425458f188dcc16f4dea7fdbaf8a4409c7ec1d6efbd6319ec",
+        "pacs/verification-hp65-stress/SA1-04A.listing.json": "0337760c4b626ae34cf21c47d39b1643d130a3469775d4672ed966d1b9d9c588",
+        "pacs/verification-hp65-stress/transcriptions/SA1-04A.transcription.txt": "5440331b9cfab78ab905c40d135a73d2d1f2e250eb4b42ec1de6f6188b303ff9"
+      }
+    },
+    {
+      "id": "SA1-05A",
+      "number": 5,
+      "title": "Properties of Circular Sections",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        132
+      ],
+      "manual_example_pages": [
+        23
+      ],
+      "sides": [
+        {
+          "id": "SA1-05A",
+          "manual_printed_page": 132,
+          "card_file": "pacs/cards-hp65-stress/SA1-05A.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-05A.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-05A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-05A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-05A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 8,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-05A.examples": "c46111dcc3b7328b47c722e5b4b6c251359fd3f05435337cf919c846a35e1d93",
+        "pacs/cards-hp65-stress/SA1-05A.prog": "56c3c8532323b5d08bb4514120c713c2bd1aa82b2fc1043e16e1320d8718a766",
+        "pacs/verification-hp65-stress/SA1-05A.listing.json": "e0ed0e51621c65aa5eb7dd0cd36629812f107c90ae449db1d7c083d16bcbf1ff",
+        "pacs/verification-hp65-stress/transcriptions/SA1-05A.transcription.txt": "67d4040c3a2f5fb3655ba51d2736c9e0309b68b56b568fe8aa14b48f83414d91"
+      }
+    },
+    {
+      "id": "SA1-06A",
+      "number": 6,
+      "title": "Properties of Annular Sections",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        133
+      ],
+      "manual_example_pages": [
+        25
+      ],
+      "sides": [
+        {
+          "id": "SA1-06A",
+          "manual_printed_page": 133,
+          "card_file": "pacs/cards-hp65-stress/SA1-06A.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-06A.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-06A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 93,
+          "trailing_nops_omitted": 7
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-06A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-06A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 7,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-06A.examples": "31625b67313ac48f22855bb94845c9961b0b1010f451ce110d0976ef2f5b59dc",
+        "pacs/cards-hp65-stress/SA1-06A.prog": "6afd13061a170c0f26603d75da188aed5b5ca8a1e7588137007aeb40fd3fabf6",
+        "pacs/verification-hp65-stress/SA1-06A.listing.json": "024218ea88dddbd0002f9f079014d499f6b38b8dcdf56356f79acd2c0bfe13b4",
+        "pacs/verification-hp65-stress/transcriptions/SA1-06A.transcription.txt": "91fbb8fadf56a09a1c19cf50750569a0b96db42fd9464f7c88f3c20789910a6c"
+      }
+    },
+    {
+      "id": "SA1-07A",
+      "number": 7,
+      "title": "Composite Section Properties",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        134,
+        135
+      ],
+      "manual_example_pages": [
+        31,
+        32,
+        33,
+        35
+      ],
+      "sides": [
+        {
+          "id": "SA1-07A1",
+          "manual_printed_page": 134,
+          "card_file": "pacs/cards-hp65-stress/SA1-07A1.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-07A1.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-07A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        },
+        {
+          "id": "SA1-07A2",
+          "manual_printed_page": 135,
+          "card_file": "pacs/cards-hp65-stress/SA1-07A2.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-07A2.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-07A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 98,
+          "trailing_nops_omitted": 2
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-07A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-07A1.prog",
+        "pacs/cards-hp65-stress/SA1-07A2.prog",
+        "pacs/cards-hp65-stress/SA1-07A1.prog",
+        "pacs/cards-hp65-stress/SA1-07A2.prog",
+        "pacs/cards-hp65-stress/SA1-07A1.prog",
+        "pacs/cards-hp65-stress/SA1-07A2.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 38,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-07A.examples": "fb0266deddd14722d7cc2e299dd3c822240e9602ac05e446cc991fb3bf309814",
+        "pacs/cards-hp65-stress/SA1-07A1.prog": "28edfc7365380183c8bee56944614e6ce0b3697749d74d1fae0e58dfb34df607",
+        "pacs/verification-hp65-stress/SA1-07A1.listing.json": "c3df38da0040897cc6422f623d2e245ee8636a9fcb2107872dcab8a2ead39418",
+        "pacs/verification-hp65-stress/transcriptions/SA1-07A1.transcription.txt": "1b0d9b8df0f101752d543139a69936669d393b367b553c9ddd03d46c01c301b8",
+        "pacs/cards-hp65-stress/SA1-07A2.prog": "7a785706d96ea3db3392da6450a3224b3c3d6d1056c8a8291677effb8a38ab14",
+        "pacs/verification-hp65-stress/SA1-07A2.listing.json": "cf8ffa168fad3c46790438ad8bb1a64019e746b3365667ba39d6908db08070cd",
+        "pacs/verification-hp65-stress/transcriptions/SA1-07A2.transcription.txt": "adfde16608bb6b24792ffa203f54b39bd0dbbaed62a6b2f79081147493532293"
+      }
+    },
+    {
+      "id": "SA1-08A",
+      "number": 8,
+      "title": "Bending Stress in Beams or Torsional Shear Stress in Circular Shafts",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        136
+      ],
+      "manual_example_pages": [
+        37,
+        38
+      ],
+      "sides": [
+        {
+          "id": "SA1-08A",
+          "manual_printed_page": 136,
+          "card_file": "pacs/cards-hp65-stress/SA1-08A.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-08A.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-08A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 54,
+          "trailing_nops_omitted": 46
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-08A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-08A.prog",
+        "pacs/cards-hp65-stress/SA1-05A.prog",
+        "pacs/cards-hp65-stress/SA1-08A.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 8,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-08A.examples": "75208758d6942f1c1518a40ccf65367c1754e828d7ac1a3476c5b46b9e43837b",
+        "pacs/cards-hp65-stress/SA1-08A.prog": "78545f7a03f908df1d098884a94cd49c410a7c1e2f517aa20536fa62c5a82dd9",
+        "pacs/verification-hp65-stress/SA1-08A.listing.json": "0ce154b754f17af8b0db2169e44ed6b0496f0d6eef3205601db59531fa8a6408",
+        "pacs/verification-hp65-stress/transcriptions/SA1-08A.transcription.txt": "a430383fc5c465c3f067cbb080a6c403bc6f727f9e28f3f33aeeb9ed306e19e9"
+      }
+    },
+    {
+      "id": "SA1-09A",
+      "number": 9,
+      "title": "Linear or Angular Deformation of a Shaft",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        137
+      ],
+      "manual_example_pages": [
+        42
+      ],
+      "sides": [
+        {
+          "id": "SA1-09A",
+          "manual_printed_page": 137,
+          "card_file": "pacs/cards-hp65-stress/SA1-09A.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-09A.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-09A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 78,
+          "trailing_nops_omitted": 22
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-09A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-05A.prog",
+        "pacs/cards-hp65-stress/SA1-09A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-09A.examples": "1866ecb234d41bd812c9ef9edb4ac2d4c969339e6d0f5d12c757c1ed17d9f794",
+        "pacs/cards-hp65-stress/SA1-09A.prog": "5b9ab15fbea2d21614ee2d508fb661352b2e2cf7f15190bc7bbb758101e4f458",
+        "pacs/verification-hp65-stress/SA1-09A.listing.json": "77667e7dca64f3296a9524b73640375d9b8b6a5328f8fe2fa62c37864a2714e7",
+        "pacs/verification-hp65-stress/transcriptions/SA1-09A.transcription.txt": "9579ad3e02f41d5a4c45b981b24485c0c57f3b9caa659b024926b9947862c5ac"
+      }
+    },
+    {
+      "id": "SA1-10A",
+      "number": 10,
+      "title": "Thin-Walled Pressure Vessels",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        138
+      ],
+      "manual_example_pages": [
+        46
+      ],
+      "sides": [
+        {
+          "id": "SA1-10A",
+          "manual_printed_page": 138,
+          "card_file": "pacs/cards-hp65-stress/SA1-10A.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-10A.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-10A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 68,
+          "trailing_nops_omitted": 32
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-10A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-10A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-10A.examples": "608257c7787bb7b2f0be2f4c460016d7be2ac66ac958de849456fbda1bfb23d3",
+        "pacs/cards-hp65-stress/SA1-10A.prog": "a6fa9faac5aae70eae68a8722ded822260c2776e4945f384a579cfdcd2e0cf25",
+        "pacs/verification-hp65-stress/SA1-10A.listing.json": "8ba6ea284a3ab15cc4f7000780e01cd79672611652d8c89296c517cbf7dd9282",
+        "pacs/verification-hp65-stress/transcriptions/SA1-10A.transcription.txt": "fc8564d4c7fdc714512621fe81e2fac525d51fd3857f289df0a4459bd122c01a"
+      }
+    },
+    {
+      "id": "SA1-11A",
+      "number": 11,
+      "title": "Stress in Thick-Walled Cylinders",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        139
+      ],
+      "manual_example_pages": [
+        49
+      ],
+      "sides": [
+        {
+          "id": "SA1-11A",
+          "manual_printed_page": 139,
+          "card_file": "pacs/cards-hp65-stress/SA1-11A.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-11A.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-11A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 68,
+          "trailing_nops_omitted": 32
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-11A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-11A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 8,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-11A.examples": "01873959188ac4245cabf933ad680e3dfb2dd320a679a3036212c0cfe2b73ab4",
+        "pacs/cards-hp65-stress/SA1-11A.prog": "27b395829c1d7e9cc0ed8885970d975e064452eeb826a241bb30521484dd2dfd",
+        "pacs/verification-hp65-stress/SA1-11A.listing.json": "ac80f575415a3a8ce6bddca920ed16a7d95705db697c801d3d389f70b4e7a596",
+        "pacs/verification-hp65-stress/transcriptions/SA1-11A.transcription.txt": "8406e992ae8b53b424bae1868b18d86869de8bae712abd6202ee8bef999d55dd"
+      }
+    },
+    {
+      "id": "SA1-12A",
+      "number": 12,
+      "title": "Interference Fits",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        140,
+        141
+      ],
+      "manual_example_pages": [
+        54,
+        55
+      ],
+      "sides": [
+        {
+          "id": "SA1-12A1",
+          "manual_printed_page": 140,
+          "card_file": "pacs/cards-hp65-stress/SA1-12A1.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-12A1.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-12A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 76,
+          "trailing_nops_omitted": 24
+        },
+        {
+          "id": "SA1-12A2",
+          "manual_printed_page": 141,
+          "card_file": "pacs/cards-hp65-stress/SA1-12A2.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-12A2.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-12A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 92,
+          "trailing_nops_omitted": 8
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-12A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-12A1.prog",
+        "pacs/cards-hp65-stress/SA1-12A2.prog",
+        "pacs/cards-hp65-stress/SA1-12A1.prog",
+        "pacs/cards-hp65-stress/SA1-12A2.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 14,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-12A.examples": "5f9e5c7e51d3c0a9ccf889ecb320befd07ad2a531307c23556a455338b1b2d16",
+        "pacs/cards-hp65-stress/SA1-12A1.prog": "08104c797da45755f10b90dcc5613c235ce250f4b6aa4b82c2d161b5f79b06a1",
+        "pacs/verification-hp65-stress/SA1-12A1.listing.json": "496ba3b40addc86e3da1bee6094b7c1ab2caf967a8c8ef3c8fc71302b999cf63",
+        "pacs/verification-hp65-stress/transcriptions/SA1-12A1.transcription.txt": "c31022ab4708a1a32a45253a3f36bdd160e8dd0202ce9d64bf77209deeaea191",
+        "pacs/cards-hp65-stress/SA1-12A2.prog": "483a0970ecb269f142360bb5d310bd86b39ecb27014f68b260e4921e0d3c3934",
+        "pacs/verification-hp65-stress/SA1-12A2.listing.json": "e7201be63093005bfdf0951c88f46290c664384341ffefa01f1a4bd79a1f474d",
+        "pacs/verification-hp65-stress/transcriptions/SA1-12A2.transcription.txt": "3854e0b49a0dcab4955040e9a6ee227012d1513ead7090c8a87ebeab6cc85f54"
+      }
+    },
+    {
+      "id": "SA1-13A",
+      "number": 13,
+      "title": "Mohr Circle for Stress",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        142
+      ],
+      "manual_example_pages": [
+        58
+      ],
+      "sides": [
+        {
+          "id": "SA1-13A",
+          "manual_printed_page": 142,
+          "card_file": "pacs/cards-hp65-stress/SA1-13A.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-13A.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-13A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 75,
+          "trailing_nops_omitted": 25
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-13A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-13A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 5,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-13A.examples": "72ce5caadc2c6f1bea09eae79f1eb2bd3b510b21e4d5a323ec96c3ae88a94d8f",
+        "pacs/cards-hp65-stress/SA1-13A.prog": "760905c8191ef7e7d3eabd39541f00e7e802412531d7e3d03be54884d132e57c",
+        "pacs/verification-hp65-stress/SA1-13A.listing.json": "5a18af4f0b61569d0373a49596238bf304a4955066c9858853daab1d85a14723",
+        "pacs/verification-hp65-stress/transcriptions/SA1-13A.transcription.txt": "efb238a7919a6e73db39d6e66895ae9015a5771d0e8de8d3a01c51fd23eaa86b"
+      }
+    },
+    {
+      "id": "SA1-14A",
+      "number": 14,
+      "title": "Soderberg's Equation for Fatigue",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        143
+      ],
+      "manual_example_pages": [
+        62
+      ],
+      "sides": [
+        {
+          "id": "SA1-14A",
+          "manual_printed_page": 143,
+          "card_file": "pacs/cards-hp65-stress/SA1-14A.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-14A.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-14A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 95,
+          "trailing_nops_omitted": 5
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-14A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-14A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 1,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-14A.examples": "e058f09d4bfba3409d2cdaccc150b925d73d7b9933d61dfd88eabb7e55115050",
+        "pacs/cards-hp65-stress/SA1-14A.prog": "8a219802fb3615d56b723055dc0621b0b4cbc04bd693e2040aaefec1aee7420e",
+        "pacs/verification-hp65-stress/SA1-14A.listing.json": "a01848bbe9693da8f0ae4bc16dcb066a5588c9ff1855b8ff912350b2beaa6d90",
+        "pacs/verification-hp65-stress/transcriptions/SA1-14A.transcription.txt": "7ea7ecc62df02397d5cf0a4b8d7d4c7fe59a02007704c50e73e563f9a565ae20"
+      }
+    },
+    {
+      "id": "SA1-15A",
+      "number": 15,
+      "title": "Circular Plates with Simply Supported Edges",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        144
+      ],
+      "manual_example_pages": [
+        66
+      ],
+      "sides": [
+        {
+          "id": "SA1-15A",
+          "manual_printed_page": 144,
+          "card_file": "pacs/cards-hp65-stress/SA1-15A.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-15A.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-15A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-15A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-15A.prog",
+        "pacs/cards-hp65-stress/SA1-15A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-15A.examples": "9458f6d8af6fc6987c232a7e58d5082c3f5d37b28bcfa438f57fd7f35030e3e9",
+        "pacs/cards-hp65-stress/SA1-15A.prog": "c7a0e93032b7f61fa69ef7ff54854c10c3ebca96c10e14928a74a4699351d45e",
+        "pacs/verification-hp65-stress/SA1-15A.listing.json": "47a84f676cf0cdb05ab2bd574790fa93299db18f1ebf31b5225b99ea46ea9c6f",
+        "pacs/verification-hp65-stress/transcriptions/SA1-15A.transcription.txt": "2b76aa92533ceeddf9f47fab62a71244ff095619f2f6834d2ac5a661a7547636"
+      }
+    },
+    {
+      "id": "SA1-16A",
+      "number": 16,
+      "title": "Circular Plates with Fixed Edges",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        145
+      ],
+      "manual_example_pages": [
+        70
+      ],
+      "sides": [
+        {
+          "id": "SA1-16A",
+          "manual_printed_page": 145,
+          "card_file": "pacs/cards-hp65-stress/SA1-16A.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-16A.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-16A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 93,
+          "trailing_nops_omitted": 7
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-16A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-16A.prog",
+        "pacs/cards-hp65-stress/SA1-16A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 5,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-16A.examples": "797a8fd0d6ae907f828b1511e9d56e7136f97c3bbd0f9f5d52abac096853723e",
+        "pacs/cards-hp65-stress/SA1-16A.prog": "d482c578453c78e606715960eac0e2f9bafa75ff949e938b3f34444c6f54d7f1",
+        "pacs/verification-hp65-stress/SA1-16A.listing.json": "b0eb354a29f9ef36d765a78095de2936a56ae8795217bad2135606a0bdbfa316",
+        "pacs/verification-hp65-stress/transcriptions/SA1-16A.transcription.txt": "5ee9663308dc2e0432896fee77771cde98f600dac95cdd658ad4b351b8321e1d"
+      }
+    },
+    {
+      "id": "SA1-17A",
+      "number": 17,
+      "title": "Rectangular Plates",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        146,
+        147,
+        148
+      ],
+      "manual_example_pages": [
+        76
+      ],
+      "sides": [
+        {
+          "id": "SA1-17A1",
+          "manual_printed_page": 146,
+          "card_file": "pacs/cards-hp65-stress/SA1-17A1.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-17A1.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-17A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 81,
+          "trailing_nops_omitted": 19
+        },
+        {
+          "id": "SA1-17A2",
+          "manual_printed_page": 147,
+          "card_file": "pacs/cards-hp65-stress/SA1-17A2.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-17A2.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-17A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 98,
+          "trailing_nops_omitted": 2
+        },
+        {
+          "id": "SA1-17A3",
+          "manual_printed_page": 148,
+          "card_file": "pacs/cards-hp65-stress/SA1-17A3.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-17A3.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-17A3.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 72,
+          "trailing_nops_omitted": 28
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-17A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-17A1.prog",
+        "pacs/cards-hp65-stress/SA1-17A2.prog",
+        "pacs/cards-hp65-stress/SA1-17A1.prog",
+        "pacs/cards-hp65-stress/SA1-17A3.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 5,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-17A.examples": "0acb3759e841d009a083536d6fb34a46dfff92177f98a173a66e329e6966de25",
+        "pacs/cards-hp65-stress/SA1-17A1.prog": "b9608234643588d6663355ec875e20c133eeec84edab57a821d19b6240d829ab",
+        "pacs/verification-hp65-stress/SA1-17A1.listing.json": "7a03e4f39f0a8fad2d9ced58eed79aa11ec53223fd5faab55cd932748ad1563a",
+        "pacs/verification-hp65-stress/transcriptions/SA1-17A1.transcription.txt": "8cdb07e71253e4b5efcb1f6bb26d1cc5345f321c50db5cf16f00b168e2215afd",
+        "pacs/cards-hp65-stress/SA1-17A2.prog": "a8ab47bc1dc27f2f3bb3f4f7dee2d28a021620181615128bb20c3c2ddb04de19",
+        "pacs/verification-hp65-stress/SA1-17A2.listing.json": "9b04e2c9d23b46e8bd0d51414e7d036cd935144690b23629199d290a0a4727b8",
+        "pacs/verification-hp65-stress/transcriptions/SA1-17A2.transcription.txt": "b7195e4ebda2496bc139602a93f618291758b39b25144863be7c794ae22b0ba6",
+        "pacs/cards-hp65-stress/SA1-17A3.prog": "c8aabc1896548787116f3fa9075ad3b5cb7db9eee610e8d32297839f2f14d697",
+        "pacs/verification-hp65-stress/SA1-17A3.listing.json": "12004044f97972c3ecd687801bec10c72d2c82ced92fba1b66b2fb1b16067d1b",
+        "pacs/verification-hp65-stress/transcriptions/SA1-17A3.transcription.txt": "3bf197f3e88c8ec97bedb56c82fba30d099de6c7bc5c9c16650f7e9bc585e1a4"
+      }
+    },
+    {
+      "id": "SA1-18A",
+      "number": 18,
+      "title": "Cantilever Beams",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        149,
+        150,
+        151
+      ],
+      "manual_example_pages": [
+        84,
+        85
+      ],
+      "sides": [
+        {
+          "id": "SA1-18A1",
+          "manual_printed_page": 149,
+          "card_file": "pacs/cards-hp65-stress/SA1-18A1.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-18A1.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-18A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 59,
+          "trailing_nops_omitted": 41
+        },
+        {
+          "id": "SA1-18A2",
+          "manual_printed_page": 150,
+          "card_file": "pacs/cards-hp65-stress/SA1-18A2.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-18A2.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-18A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        },
+        {
+          "id": "SA1-18A3",
+          "manual_printed_page": 151,
+          "card_file": "pacs/cards-hp65-stress/SA1-18A3.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-18A3.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-18A3.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-18A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-18A3.prog",
+        "pacs/cards-hp65-stress/SA1-18A1.prog",
+        "pacs/cards-hp65-stress/SA1-18A1.prog",
+        "pacs/cards-hp65-stress/SA1-18A2.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 23,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-18A.examples": "43fe34242425b640ed47fb7ddbca7ceb7367b894c1162b06325863efe9d32551",
+        "pacs/cards-hp65-stress/SA1-18A1.prog": "2cdf1cc329e048820b9a3a43bb47574cdacb85eb86cac5adafa661311f1fec85",
+        "pacs/verification-hp65-stress/SA1-18A1.listing.json": "40451f3955111d412033ceb819089021bd95eb4b5c0bbe1b5c5b745639a9da63",
+        "pacs/verification-hp65-stress/transcriptions/SA1-18A1.transcription.txt": "f720706bfd0f8d5d9084c414994c14eec78c34bec15d397c41184a3549262677",
+        "pacs/cards-hp65-stress/SA1-18A2.prog": "657d7ffc3613f9721f2716da39c4b2e74591fea908f861a68c06b0a7fab95926",
+        "pacs/verification-hp65-stress/SA1-18A2.listing.json": "b719a9e63e7df12214260646fec980834bcf36f7bc56ee134c06e13247bd6dbc",
+        "pacs/verification-hp65-stress/transcriptions/SA1-18A2.transcription.txt": "a8367d0157cf16cab932fe57483eb7a419d6daf5375d64279f8260012d717c12",
+        "pacs/cards-hp65-stress/SA1-18A3.prog": "df7aa6fa156b4f20e94eb41efa09f8ec5029c016437eab16da4a11b4d8cba8b1",
+        "pacs/verification-hp65-stress/SA1-18A3.listing.json": "ca0e6c08609462f8b2edd9b645c32327a7d8a731726f1bf7754ad5850926d7b3",
+        "pacs/verification-hp65-stress/transcriptions/SA1-18A3.transcription.txt": "b2182171e3fc8d045b708d6f801655a4baa38523806465811550c786d58f44b6"
+      }
+    },
+    {
+      "id": "SA1-19A",
+      "number": 19,
+      "title": "Simply Supported Beams",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        152,
+        153,
+        154
+      ],
+      "manual_example_pages": [
+        91,
+        92
+      ],
+      "sides": [
+        {
+          "id": "SA1-19A1",
+          "manual_printed_page": 152,
+          "card_file": "pacs/cards-hp65-stress/SA1-19A1.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-19A1.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-19A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 96,
+          "trailing_nops_omitted": 4
+        },
+        {
+          "id": "SA1-19A2",
+          "manual_printed_page": 153,
+          "card_file": "pacs/cards-hp65-stress/SA1-19A2.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-19A2.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-19A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        },
+        {
+          "id": "SA1-19A3",
+          "manual_printed_page": 154,
+          "card_file": "pacs/cards-hp65-stress/SA1-19A3.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-19A3.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-19A3.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 89,
+          "trailing_nops_omitted": 11
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-19A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-19A3.prog",
+        "pacs/cards-hp65-stress/SA1-19A1.prog",
+        "pacs/cards-hp65-stress/SA1-19A2.prog",
+        "pacs/cards-hp65-stress/SA1-19A1.prog",
+        "pacs/cards-hp65-stress/SA1-19A2.prog",
+        "pacs/cards-hp65-stress/SA1-19A3.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 24,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-19A.examples": "e8a82b6e62356537cbb79983c0e8ad8c61766df7a018fa0dda3d3805eb90c5ff",
+        "pacs/cards-hp65-stress/SA1-19A1.prog": "5d5706e5413badb902d8b6d3448e16040bc68145669ecc7e1c3c0eb93e4473d3",
+        "pacs/verification-hp65-stress/SA1-19A1.listing.json": "c502a6ddd856ecbca33b718e24db2ab9f4be7913e359836e76b2d1f02628143e",
+        "pacs/verification-hp65-stress/transcriptions/SA1-19A1.transcription.txt": "80ef6886712734340a95f5e98f14a5a863f10a987be0a6a956799c2715eca1f8",
+        "pacs/cards-hp65-stress/SA1-19A2.prog": "a7cf32cc0fe97c33a5188b1a2ed3e51cdeaa9a118ae4bb49796086f456063fa3",
+        "pacs/verification-hp65-stress/SA1-19A2.listing.json": "0aadcfcc8a256257d1099fdc5c089a7ba56e9b7f267da14d4e693b317664b1f0",
+        "pacs/verification-hp65-stress/transcriptions/SA1-19A2.transcription.txt": "6339f836bd9110e8445562243626fead00dd0765773379dd707c90c6f7e16840",
+        "pacs/cards-hp65-stress/SA1-19A3.prog": "e33d46b8b0e065590703c2d6da90e868a18dfdb5fefcec447f85652f3ada0a92",
+        "pacs/verification-hp65-stress/SA1-19A3.listing.json": "4fd93382478371712a56492cf50f9fb8390466fe4aa52e0ffbc7f7d355e856b4",
+        "pacs/verification-hp65-stress/transcriptions/SA1-19A3.transcription.txt": "d7ee3a81d66ca6109556f5a526a5c42d9ec146b03b5e5167b7a8822166ba02f8"
+      }
+    },
+    {
+      "id": "SA1-20A",
+      "number": 20,
+      "title": "Beams Fixed at Both Ends",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        155,
+        156,
+        157
+      ],
+      "manual_example_pages": [
+        99,
+        100
+      ],
+      "sides": [
+        {
+          "id": "SA1-20A1",
+          "manual_printed_page": 155,
+          "card_file": "pacs/cards-hp65-stress/SA1-20A1.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-20A1.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-20A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 93,
+          "trailing_nops_omitted": 7
+        },
+        {
+          "id": "SA1-20A2",
+          "manual_printed_page": 156,
+          "card_file": "pacs/cards-hp65-stress/SA1-20A2.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-20A2.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-20A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 95,
+          "trailing_nops_omitted": 5
+        },
+        {
+          "id": "SA1-20A3",
+          "manual_printed_page": 157,
+          "card_file": "pacs/cards-hp65-stress/SA1-20A3.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-20A3.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-20A3.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 91,
+          "trailing_nops_omitted": 9
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-20A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-20A3.prog",
+        "pacs/cards-hp65-stress/SA1-20A1.prog",
+        "pacs/cards-hp65-stress/SA1-20A2.prog",
+        "pacs/cards-hp65-stress/SA1-20A1.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 10,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-20A.examples": "23746f16fe9bd9f54be0426bed1984772617f1db679cc833e61de3cb79d1e10b",
+        "pacs/cards-hp65-stress/SA1-20A1.prog": "909b7b8ea1f26f4f8e623fd27ae3f43b03687150f2347997939233047d61f9fe",
+        "pacs/verification-hp65-stress/SA1-20A1.listing.json": "f29e267ad408727b5bbbd36c5e95f293c8e46e37cbfea690ca8450f98d1a277a",
+        "pacs/verification-hp65-stress/transcriptions/SA1-20A1.transcription.txt": "c62c7e49dc51374387c6823bce493a8e54189a7e4530323d6f2330b9d32394f1",
+        "pacs/cards-hp65-stress/SA1-20A2.prog": "997b9498fa036f7dbff185feed5d7cd9f1bc3f9d87eef4db54e6de536351b167",
+        "pacs/verification-hp65-stress/SA1-20A2.listing.json": "7bb0fe432511d5bcc367073a1cbea3262ed6dc6c6768c9da506aa3ec54cc7a7c",
+        "pacs/verification-hp65-stress/transcriptions/SA1-20A2.transcription.txt": "16eb33c6f0a9066e153042307a8aaa6f8ddf0c172b43d2e73610760e21a88977",
+        "pacs/cards-hp65-stress/SA1-20A3.prog": "5a64ec6ca44a69df9bccc87ba23ae934c364b5610edea56215e3448db4c29f63",
+        "pacs/verification-hp65-stress/SA1-20A3.listing.json": "c8c38ec14c1c7d70472653343a9abf6fadfab986f98089984854c92e066775af",
+        "pacs/verification-hp65-stress/transcriptions/SA1-20A3.transcription.txt": "6729431c59b84d5957f7efb7c7b3104a7a7510c61f1932b69ddc3d0d16146b3c"
+      }
+    },
+    {
+      "id": "SA1-21A",
+      "number": 21,
+      "title": "Beams Fixed at One End and Simply Supported at the Other",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        158,
+        159,
+        160,
+        161,
+        162
+      ],
+      "manual_example_pages": [
+        109,
+        110
+      ],
+      "sides": [
+        {
+          "id": "SA1-21A1",
+          "manual_printed_page": 158,
+          "card_file": "pacs/cards-hp65-stress/SA1-21A1.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-21A1.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-21A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        },
+        {
+          "id": "SA1-21A2",
+          "manual_printed_page": 159,
+          "card_file": "pacs/cards-hp65-stress/SA1-21A2.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-21A2.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-21A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 96,
+          "trailing_nops_omitted": 4
+        },
+        {
+          "id": "SA1-21A3",
+          "manual_printed_page": 160,
+          "card_file": "pacs/cards-hp65-stress/SA1-21A3.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-21A3.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-21A3.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 96,
+          "trailing_nops_omitted": 4
+        },
+        {
+          "id": "SA1-21A4",
+          "manual_printed_page": 161,
+          "card_file": "pacs/cards-hp65-stress/SA1-21A4.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-21A4.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-21A4.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        },
+        {
+          "id": "SA1-21A5",
+          "manual_printed_page": 162,
+          "card_file": "pacs/cards-hp65-stress/SA1-21A5.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-21A5.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-21A5.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-21A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-21A1.prog",
+        "pacs/cards-hp65-stress/SA1-21A2.prog",
+        "pacs/cards-hp65-stress/SA1-21A1.prog",
+        "pacs/cards-hp65-stress/SA1-21A3.prog",
+        "pacs/cards-hp65-stress/SA1-21A4.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 25,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-21A.examples": "609b7e025fd5900afeb43de15a1ee54471f4c932441b06db969347deed0e95f7",
+        "pacs/cards-hp65-stress/SA1-21A1.prog": "8f6852a7d4a4fcd0b3d6f81b034eb5147e6d0ce0e8875fd40b2f246c28dd6dfb",
+        "pacs/verification-hp65-stress/SA1-21A1.listing.json": "d83cbeab0884fbd0b86c465c67352146023a9b73089d31ecc473063dac1d1457",
+        "pacs/verification-hp65-stress/transcriptions/SA1-21A1.transcription.txt": "8f250614dc9db185214d27faa7b8f52f2b4262e4ab0a44aa2887f0d94ce2c623",
+        "pacs/cards-hp65-stress/SA1-21A2.prog": "bd7bd6ff796565071f517023368419ab09d91f47c5732a5a04ebf7a7fab9fdd7",
+        "pacs/verification-hp65-stress/SA1-21A2.listing.json": "8c7478db2e47d160cf48c996c1e2b435672f1eafbff0e781a41af97f913f8cea",
+        "pacs/verification-hp65-stress/transcriptions/SA1-21A2.transcription.txt": "3fb3ef2cb9ac3c464334076245cc6ae61bc6324bcfcd9f6e463a4a0c5e883121",
+        "pacs/cards-hp65-stress/SA1-21A3.prog": "86a341ea37b7108447af9780b906f80698c43748fb7a8b114d52539c8ff3cd53",
+        "pacs/verification-hp65-stress/SA1-21A3.listing.json": "9d90b6b9dcaf02662a89142fddbdfe3b5f5eedb7cfc35650b89cdd66d78a5d8b",
+        "pacs/verification-hp65-stress/transcriptions/SA1-21A3.transcription.txt": "7016c1cab604dcaba8b06ddbe41c8cb422d8ba3a43ec729919e964af6d5ea086",
+        "pacs/cards-hp65-stress/SA1-21A4.prog": "43eeec02a26e992184db461ad7dc5900a7229cd96fda40d0b44464f21a9b662c",
+        "pacs/verification-hp65-stress/SA1-21A4.listing.json": "eae53e3ab468d0527b9218294d0d966472f535d6a82b85752056e09f535c46fc",
+        "pacs/verification-hp65-stress/transcriptions/SA1-21A4.transcription.txt": "5c1e90a0a6b7096d63d4a14dd364712ea371f29c6de7b121362c0a16aa9c44b2",
+        "pacs/cards-hp65-stress/SA1-21A5.prog": "8235c0157f711d57648d7519e38c26cd9a6514d586b95aa90b490114d5d28404",
+        "pacs/verification-hp65-stress/SA1-21A5.listing.json": "d47743915383bcb83653d3aeda7b360af9ba5a44fee93c08f1c23c0a22087dd8",
+        "pacs/verification-hp65-stress/transcriptions/SA1-21A5.transcription.txt": "393da518e7e27dd0bc9865d4640e7b80d22874e4247b3758578ae1200d1b8af1"
+      }
+    },
+    {
+      "id": "SA1-22A",
+      "number": 22,
+      "title": "Compressive Buckling",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        163
+      ],
+      "manual_example_pages": [
+        113
+      ],
+      "sides": [
+        {
+          "id": "SA1-22A",
+          "manual_printed_page": 163,
+          "card_file": "pacs/cards-hp65-stress/SA1-22A.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-22A.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-22A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 96,
+          "trailing_nops_omitted": 4
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-22A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-22A.prog",
+        "pacs/cards-hp65-stress/SA1-22A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-22A.examples": "9d3497eee532799fb0be2579af468ab08e7383d8b5b1e4b536db388dcaf25a60",
+        "pacs/cards-hp65-stress/SA1-22A.prog": "f49d60c96ee74c2456716fa3deb5a1582d5b80ef1a1010e8f3ddf7a10525daed",
+        "pacs/verification-hp65-stress/SA1-22A.listing.json": "3e50c4fb84e85c50a3d22d8f2a6cb1411a1c1af224f5f5270c0a86fcb7a68188",
+        "pacs/verification-hp65-stress/transcriptions/SA1-22A.transcription.txt": "a9fdc64f37414ac76cb3d23e728962ecca2abb80c200854ef81f5e3e0ddfbabb"
+      }
+    },
+    {
+      "id": "SA1-23A",
+      "number": 23,
+      "title": "Eccentrically Loaded Columns",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        164
+      ],
+      "manual_example_pages": [
+        115
+      ],
+      "sides": [
+        {
+          "id": "SA1-23A",
+          "manual_printed_page": 164,
+          "card_file": "pacs/cards-hp65-stress/SA1-23A.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-23A.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-23A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 85,
+          "trailing_nops_omitted": 15
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-23A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-23A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-23A.examples": "528c15442a6e642aca4af0627798e215703fa4f20d37c2686504038ec2524d82",
+        "pacs/cards-hp65-stress/SA1-23A.prog": "138fd0679994eeab39ac69f7a429067f57e1f4beb06130837ede829b5ae9ffb7",
+        "pacs/verification-hp65-stress/SA1-23A.listing.json": "9a01afc5f68ef499d1029b85c01290126ee2b582d17150b13e494b8702144cae",
+        "pacs/verification-hp65-stress/transcriptions/SA1-23A.transcription.txt": "aa75014f6262abdc44829e15b9fa1542ca5acb2b1eeb0135ab539ae329ad40a6"
+      }
+    },
+    {
+      "id": "SA1-24A",
+      "number": 24,
+      "title": "Rectangular, Reinforced Concrete Sections",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        165
+      ],
+      "manual_example_pages": [
+        118
+      ],
+      "sides": [
+        {
+          "id": "SA1-24A",
+          "manual_printed_page": 165,
+          "card_file": "pacs/cards-hp65-stress/SA1-24A.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-24A.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-24A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 80,
+          "trailing_nops_omitted": 20
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-24A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-24A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 5,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-24A.examples": "ed64b335084175e85ea5fb8ba184612738d3ac39b0d8581c855192a3e743f025",
+        "pacs/cards-hp65-stress/SA1-24A.prog": "5181549ee83cc0f22203e808fc8042746f5b62760c1e6a97810d0f0f5c069847",
+        "pacs/verification-hp65-stress/SA1-24A.listing.json": "4db6be21e7c1a8126b60bd32013696f13ecc84cec0cb9cf7d55262c612502065",
+        "pacs/verification-hp65-stress/transcriptions/SA1-24A.transcription.txt": "fbd8c76a3d8ae5cdd517e6b0d01369d8ba55334ebb0b9cb7769dc874325234aa"
+      }
+    },
+    {
+      "id": "SA1-25A",
+      "number": 25,
+      "title": "Bolt Torque",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        166
+      ],
+      "manual_example_pages": [
+        122
+      ],
+      "sides": [
+        {
+          "id": "SA1-25A",
+          "manual_printed_page": 166,
+          "card_file": "pacs/cards-hp65-stress/SA1-25A.prog",
+          "listing": "pacs/verification-hp65-stress/SA1-25A.listing.json",
+          "transcription": "pacs/verification-hp65-stress/transcriptions/SA1-25A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stress/SA1-25A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stress/SA1-25A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 7,
+      "sha256": {
+        "pacs/verification-hp65-stress/SA1-25A.examples": "3f0e955cfc986f70817ab97a4b837e427a19179258d916d6d02b9aecacd4d956",
+        "pacs/cards-hp65-stress/SA1-25A.prog": "6dac49a789cc56de775030639f089ecdca0e9a6aef96d511741236efc816a275",
+        "pacs/verification-hp65-stress/SA1-25A.listing.json": "21f7cad1fd1400b8b67904d6cf85a1a3388a370c15970b21b651c38c88a7ead7",
+        "pacs/verification-hp65-stress/transcriptions/SA1-25A.transcription.txt": "bee7320ee27c28bf9c242c83a2326c3116cc3ff09c733e0ddbdaf1613dd55453"
+      }
+    }
+  ]
+}

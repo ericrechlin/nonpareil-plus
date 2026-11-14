@@ -1,0 +1,104 @@
+# Surv1-27A, printed p128 (PDF p130). Hand reading of the primary scan: CODE | KEYS.
+# Printed KEYS spacing normalised: "SF 1"/"TF 1" written SF1/TF1.
+23 | LBL
+11 | A
+33 01 | STO 1
+01 | 1
+00 | 0
+00 | 0
+33 08 | STO 8
+84 | R/S
+23 | LBL
+11 | A
+33 08 | STO 8
+84 | R/S
+23 | LBL
+12 | B
+31 | f
+51 | SF1
+84 | R/S
+23 | LBL
+13 | C
+32 | f-1
+51 | SF1
+84 | R/S
+23 | LBL
+14 | D
+33 07 | STO 7
+84 | R/S
+23 | LBL
+14 | D
+33 | STO
+61 | +
+07 | 7
+51 | −
+35 00 | g LST X
+84 | R/S
+23 | LBL
+--
+14 | D
+33 | STO
+61 | +
+07 | 7
+51 | −
+61 | +
+35 00 | g LST X
+02 | 2
+71 | x
+35 07 | g x⇄y
+51 | −
+35 00 | g LST X
+34 07 | RCL 7
+03 | 3
+81 | ÷
+31 | f
+61 | TF1
+22 | GTO
+01 | 1
+33 | STO
+61 | +
+05 | 5
+35 08 | g R↓
+33 | STO
+61 | +
+06 | 6
+35 08 | g R↓
+84 | R/S
+23 | LBL
+01 | 1
+33 | STO
+61 | +
+02 | 2
+35 08 | g R↓
+33 | STO
+--
+61 | +
+03 | 3
+35 08 | g R↓
+84 | R/S
+23 | LBL
+15 | E
+34 02 | RCL 2
+34 05 | RCL 5
+51 | −
+84 | R/S
+34 01 | RCL 1
+61 | +
+84 | R/S
+34 03 | RCL 3
+34 08 | RCL 8
+71 | x
+84 | R/S
+34 06 | RCL 6
+34 08 | RCL 8
+71 | x
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

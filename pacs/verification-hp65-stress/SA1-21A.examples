@@ -1,0 +1,60 @@
+# Published SA1 printed pages [109, 110]; scan-checked keystrokes. Cards per example as printed.
+# Example 1 (p108-109), cards 21A1 then 21A2 (x > a)
+card pacs/cards-hp65-stress/SA1-21A1.prog
+keys 72 83 52 53 41 72 82 43 64 41 52 73 11
+keys 82 12 62 53 41 64 82 82 82 42 13 14
+expect 0.00
+keys 14
+expect 0.00
+keys 14
+expect 64000.00
+keys 14
+expect -2888.89
+keys 73 62 12 14
+expect 0.66
+keys 14
+expect 0.04
+keys 14
+expect -5333.33
+keys 14
+expect -2888.89
+keys 62 53 12 14
+expect 1.15
+keys 14
+expect -0.01
+keys 14
+expect -74666.67
+keys 14
+expect -2888.89
+card pacs/cards-hp65-stress/SA1-21A2.prog
+keys 52 73 12 14
+expect 0.00
+keys 14
+expect -0.06
+keys 14
+expect 0.00
+keys 14
+expect 3111.11
+# Example 2 (p109-110), cards 21A1, 21A3, 21A4. "25 in" after C is a (printed without decimals; FIX 2 shows 25.00).
+card pacs/cards-hp65-stress/SA1-21A1.prog
+keys 72 41 72 41 64 62 11 82 12 73 63 41
+keys 64 82 82 13
+expect 25.00
+keys 14 14 14 33 53
+expect -7355.35
+keys 14 33 54
+expect 480.55
+card pacs/cards-hp65-stress/SA1-21A3.prog
+keys 72 82 13 14 14 14 33 61 53
+expect -5120.00
+keys 14 33 61 54
+expect 400.00
+card pacs/cards-hp65-stress/SA1-21A4.prog
+keys 73 63 41 64 82 82 82 42 13 14 14 14
+expect -342.04
+keys 34 53 61
+expect -12817.39
+keys 14
+expect -88.41
+keys 34 54 61
+expect 792.15

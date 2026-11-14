@@ -1,0 +1,10 @@
+# Published Surv1 printed pages [85]: p85 example keyed through the p85 instruction table (no keystroke
+# column is printed). Angles and times keyed as D.MS / H.MS as p85 directs; DSP . 4 shows the printed
+# D.MS azimuth (display only).
+card pacs/cards-hp65-surveying/Surv1-30A.prog
+keys 21 83 62
+# Time 15 38 37, zone 5, declination 21 05 36, hr diff 0 26 24, latitude 43 00 34, vertical angle 33 34 49
+keys 72 63 83 74 53 74 52 11 63 11 73 72 83 82 63 74 64 12 83 73 64 73 62 12 62 74 83 82 82 74 62 13 74 74 83 74 62 62 54 14
+# North azimuth of sun 281 52 37
+keys 15
+expect 281.5237

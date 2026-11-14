@@ -1,0 +1,104 @@
+# Surv1-24A, printed p125 (PDF p127). Hand reading of the primary scan: CODE | KEYS.
+# Column 3's last row (35 01 | g NOP) is printed touching the box's bottom rule; legible at 400 dpi.
+23 | LBL
+11 | A
+33 01 | STO 1
+02 | 2
+00 | 0
+09 | 9
+00 | 0
+06 | 6
+00 | 0
+00 | 0
+00 | 0
+33 05 | STO 5
+24 | RTN
+23 | LBL
+12 | B
+33 02 | STO 2
+24 | RTN
+23 | LBL
+13 | C
+33 03 | STO 3
+24 | RTN
+23 | LBL
+14 | D
+33 | STO
+61 | +
+02 | 2
+33 07 | STO 7
+84 | R/S
+23 | LBL
+14 | D
+33 | STO
+61 | +
+03 | 3
+84 | R/S
+23 | LBL
+--
+14 | D
+33 04 | STO 4
+24 | RTN
+23 | LBL
+15 | E
+34 01 | RCL 1
+32 | f-1
+09 | √x
+34 03 | RCL 3
+34 02 | RCL 2
+51 | −
+32 | f-1
+09 | √x
+51 | −
+34 05 | RCL 5
+34 02 | RCL 2
+61 | +
+81 | ÷
+34 05 | RCL 5
+34 03 | RCL 3
+61 | +
+81 | ÷
+31 | f
+09 | √x
+33 06 | STO 6
+34 05 | RCL 5
+34 07 | RCL 7
+61 | +
+71 | x
+84 | R/S
+34 06 | RCL 6
+34 05 | RCL 5
+71 | x
+84 | R/S
+34 06 | RCL 6
+--
+34 04 | RCL 4
+34 05 | RCL 5
+61 | +
+71 | x
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

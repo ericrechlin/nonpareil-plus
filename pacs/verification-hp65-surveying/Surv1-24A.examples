@@ -1,0 +1,13 @@
+# Published Surv1 printed pages [67]: p67 example keyed through the p67 instruction table (no keystroke
+# column is printed). DSP . 3 matches the printed three-decimal values (display only).
+card pacs/cards-hp65-surveying/Surv1-24A.prog
+keys 21 83 74
+# S dist 10000, HI DM 5.12, HT Rft 5.75, E1 1000.00, E2 3590.63, Es 2000
+keys 72 82 82 82 82 11 63 83 72 73 12 63 83 52 63 13 72 82 82 82 14 74 63 54 82 83 64 74 14 73 82 82 82 14
+# H dist (E1) 9657.834, (sea level) 9657.372, (Es) 9658.296
+keys 15
+expect 9657.834
+keys 84
+expect 9657.372
+keys 84
+expect 9658.296

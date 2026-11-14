@@ -1,0 +1,18 @@
+# Published SA1 printed page [113]; scan-checked keystrokes. 0.00 after the B and C inputs is the p113 table's
+# printed output. DSP 3 is scientific notation; displays compact (3.242-03 = 3.242 x 10^-3, 2.24905 = 2.249 x 10^5).
+# Example 1 (p113)
+card pacs/cards-hp65-stress/SA1-22A.prog
+keys 82 11 72 63 82 82 82 12
+expect 0.00
+keys 74 82 43 64 13
+expect 0.00
+keys 53 15
+expect 0.00
+keys 14 21 74
+expect 3.242-03
+# Example 2 (p113), fresh card load; still in DSP 3 from example 1, as printed
+card pacs/cards-hp65-stress/SA1-22A.prog
+keys 72 11 74 82 43 64 13 52 82 82 14 62 82 41 72 73 71 15
+expect 0.00000
+keys 12
+expect 2.24905

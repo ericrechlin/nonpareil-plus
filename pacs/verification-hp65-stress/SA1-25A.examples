@@ -1,0 +1,17 @@
+# Published SA1 printed page [122]; scan-checked keystrokes. 0.00 after A, B and C (input) are the p121 table's
+# printed outputs. "12 ÷" (in-lb to ft-lb) is printed keyboard arithmetic.
+card pacs/cards-hp65-stress/SA1-25A.prog
+keys 74 83 62 82 41 74 82 41 83 72 63 11
+expect 0.00
+keys 83 74 74 62 62 41 83 53 52 63 82 41 83 74 12
+expect 0.00
+keys 72 72 82 82 82 13
+expect 0.00
+keys 14
+expect 1876.03
+keys 72 73 81
+expect 156.34
+keys 83 73 54 53 74 15
+expect 114335.98
+keys 72 64 53 82 14 13
+expect 9850.61

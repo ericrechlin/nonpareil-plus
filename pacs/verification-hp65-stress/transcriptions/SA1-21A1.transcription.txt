@@ -1,0 +1,104 @@
+# SA1-21A1, printed p158 (PDF p160). Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+# No LBL A: A runs from the top of memory, as printed.
+33 02 | STO 2
+35 08 | g R↓
+71 | x
+33 01 | STO 1
+24 | RTN
+23 | LBL
+13 | C
+33 03 | STO 3
+35 08 | g R↓
+33 05 | STO 5
+24 | RTN
+23 | LBL
+12 | B
+33 04 | STO 4
+24 | RTN
+23 | LBL
+14 | D
+34 02 | RCL 2
+34 05 | RCL 5
+61 | +
+02 | 2
+71 | x
+34 05 | RCL 5
+41 | ENTER
+71 | x
+34 02 | RCL 2
+81 | ÷
+51 | −
+33 06 | STO 6
+34 04 | RCL 4
+71 | x
+34 02 | RCL 2
+02 | 2
+71 | x
+34 05 | RCL 5
+--
+51 | −
+34 05 | RCL 5
+71 | x
+33 07 | STO 7
+03 | 3
+71 | x
+51 | −
+34 04 | RCL 4
+41 | ENTER
+71 | x
+71 | x
+34 01 | RCL 1
+81 | ÷
+15 | E
+24 | RTN
+23 | LBL
+14 | D
+34 06 | RCL 6
+34 04 | RCL 4
+71 | x
+03 | 3
+71 | x
+34 07 | RCL 7
+06 | 6
+71 | x
+51 | −
+34 04 | RCL 4
+71 | x
+34 01 | RCL 1
+81 | ÷
+15 | E
+24 | RTN
+23 | LBL
+14 | D
+34 06 | RCL 6
+--
+34 04 | RCL 4
+71 | x
+34 07 | RCL 7
+51 | −
+06 | 6
+71 | x
+15 | E
+24 | RTN
+23 | LBL
+14 | D
+34 06 | RCL 6
+06 | 6
+71 | x
+23 | LBL
+15 | E
+34 03 | RCL 3
+71 | x
+34 02 | RCL 2
+34 05 | RCL 5
+51 | −
+71 | x
+01 | 1
+02 | 2
+81 | ÷
+34 02 | RCL 2
+41 | ENTER
+71 | x
+81 | ÷
+24 | RTN
+35 01 | g NOP

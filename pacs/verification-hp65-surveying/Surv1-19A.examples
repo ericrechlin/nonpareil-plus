@@ -1,0 +1,18 @@
+# Published Surv1 printed pages [55]: p55 example diagram keyed through the p55 instruction table
+# (no keystroke column is printed). DSP . 3 matches the printed three-decimal coordinates (display only).
+# Bearings are keyed as D.MS with quadrant codes per p6: NE 1, SE 2, SW 3, NW 4. Each solution is
+# a full case from line 2 ("For new case start at line 2").
+card pacs/cards-hp65-surveying/Surv1-19A.prog
+keys 21 83 74
+# Far solution: point 1 (300, 200), point 2 (350, 600), line 1 N 50 00 00 E (as NE), line 2 350.000
+keys 74 82 82 11 73 82 82 11 74 63 82 12 64 82 82 12 63 82 13 72 13 74 63 82 14
+keys 15
+expect 693.210
+keys 84
+expect 668.609
+# Near solution: same, bearing entered as SW
+keys 74 82 82 11 73 82 82 11 74 63 82 12 64 82 82 12 63 82 13 74 13 74 63 82 14
+keys 15
+expect 342.031
+keys 84
+expect 250.091

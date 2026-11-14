@@ -1,0 +1,103 @@
+# EE2-26A2, printed p139 (PDF p141). # Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+34 08 | RCL 8
+42 | CHS
+33 08 | STO 8
+34 04 | RCL 4
+35 | g
+04 | 1/x
+33 04 | STO 4
+84 | R/S
+23 | LBL
+12 | B
+34 04 | RCL 4
+34 08 | RCL 8
+34 06 | RCL 6
+34 02 | RCL 2
+15 | E
+35 07 | g x<>y
+31 | f
+01 | R>P
+84 | R/S
+35 07 | g x<>y
+84 | R/S
+34 03 | RCL 3
+34 07 | RCL 7
+34 06 | RCL 6
+34 02 | RCL 2
+15 | E
+35 07 | g x<>y
+31 | f
+01 | R>P
+35 07 | g x<>y
+34 08 | RCL 8
+34 04 | RCL 4
+15 | E
+34 05 | RCL 5
+34 01 | RCL 1
+--
+14 | D
+35 07 | g x<>y
+42 | CHS
+32 | f-1
+01 | R>P
+31 | f
+01 | R>P
+84 | R/S
+35 07 | g x<>y
+84 | R/S
+23 | LBL
+13 | C
+34 04 | RCL 4
+84 | R/S
+34 08 | RCL 8
+84 | R/S
+34 03 | RCL 3
+34 07 | RCL 7
+34 08 | RCL 8
+34 04 | RCL 4
+15 | E
+42 | CHS
+35 07 | g x<>y
+42 | CHS
+31 | f
+01 | R>P
+84 | R/S
+35 07 | g x<>y
+84 | R/S
+23 | LBL
+14 | D
+32 | f-1
+01 | R>P
+35 08 | g R↓
+51 | -
+--
+35 08 | g R↓
+51 | -
+42 | CHS
+35 09 | g R↑
+35 07 | g x<>y
+31 | f
+01 | R>P
+35 07 | g x<>y
+24 | RTN
+23 | LBL
+15 | E
+35 08 | g R↓
+61 | +
+35 08 | g R↓
+71 | x
+35 09 | g R↑
+35 07 | g x<>y
+32 | f-1
+01 | R>P
+35 07 | g x<>y
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

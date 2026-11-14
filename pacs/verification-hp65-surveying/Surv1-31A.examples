@@ -1,0 +1,12 @@
+# Published Surv1 printed pages [87]: p87 example diagram keyed through the p87 instruction table (no
+# keystroke column is printed). DSP . 3 matches the printed three-decimal coordinates (display only).
+# Bearing keyed as D.MS with quadrant code per p6 (NW 4).
+card pacs/cards-hp65-surveying/Surv1-31A.prog
+keys 21 83 74
+# Area 27000, point 1 (1200, 600), point 2 (1100, 800), line 2-3 N 9 30 00 W
+keys 73 52 82 82 82 11 72 73 82 82 12 64 82 82 12 72 72 82 82 13 53 82 82 13 54 83 74 14 62 14
+# Point 3: N 1394.654, E 750.692
+keys 15
+expect 1394.654
+keys 84
+expect 750.692

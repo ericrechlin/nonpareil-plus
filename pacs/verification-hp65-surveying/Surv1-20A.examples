@@ -1,0 +1,11 @@
+# Published Surv1 printed pages [57]: p57 example diagram keyed through the p57 instruction table
+# (no keystroke column is printed). DSP . 3 matches the printed three-decimal coordinates (display only).
+card pacs/cards-hp65-surveying/Surv1-20A.prog
+keys 21 83 74
+# Point 1 (95.601, 26.073), point 2 (17.382, 147.747), line 1 179.169, line 2 132.377
+keys 54 63 83 64 82 72 11 73 64 83 82 52 74 11 72 52 83 74 53 73 12 72 62 52 83 52 62 52 12 72 52 54 83 72 64 54 13 72 74 73 83 74 52 52 14
+# Intersection N 139.056, E 199.892
+keys 15
+expect 139.056
+keys 84
+expect 199.892

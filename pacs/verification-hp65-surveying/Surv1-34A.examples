@@ -1,0 +1,31 @@
+# Published Surv1 printed pages [95]: p95 example grid keyed through the p95 instruction table (no keystroke
+# column is printed), starting with line 1's RTN R/S. Sections in diagram order: left triangle, three upper
+# rectangles, lower triangle, two lower rectangles. Default display (FIX 2) matches the printed values.
+card pacs/cards-hp65-surveying/Surv1-34A.prog
+keys 24 84
+# Triangle base 12, height 35, elevations 3.1 2.3 3.4 -> 616.00
+keys 72 73 11 74 63 11 74 83 72 13 73 83 74 13 74 83 62 13 14
+expect 616.00
+# Rectangle 25 x 35, elevations 2.3 2.9 3.4 3.1 -> 2559.38
+keys 73 63 12 74 63 12 73 83 74 13 73 83 54 13 74 83 62 13 74 83 72 13 14
+expect 2559.38
+# Rectangle 25 x 35, elevations 2.9 2.7 3.1 3.3 -> 2625.00
+keys 73 63 12 74 63 12 73 83 54 13 73 83 52 13 74 83 72 13 74 83 74 13 14
+expect 2625.00
+# Rectangle 25 x 35, elevations 2.7 2.4 3.3 2.0 -> 2275.00
+keys 73 63 12 74 63 12 73 83 52 13 73 83 62 13 74 83 74 13 73 83 82 13 14
+expect 2275.00
+# Triangle base 25, height 12, elevations 3.4 3.1 3.8 -> 515.00
+keys 73 63 11 72 73 11 74 83 62 13 74 83 72 13 74 83 53 13 14
+expect 515.00
+# Rectangle 25 x 12, elevations 3.1 3.3 3.8 3.6 -> 1035.00
+keys 73 63 12 72 73 12 74 83 72 13 74 83 74 13 74 83 53 13 74 83 64 13 14
+expect 1035.00
+# Rectangle 25 x 12, elevations 3.3 2.0 3.6 2.2 -> 832.50
+keys 73 63 12 72 73 12 74 83 74 13 73 83 82 13 74 83 64 13 73 83 73 13 14
+expect 832.50
+# Total volume 10457.88 cu ft, 387.33 cu yd
+keys 15
+expect 10457.88
+keys 84
+expect 387.33

@@ -1,0 +1,249 @@
+{
+  "program_count": 25,
+  "official_side_count": 39,
+  "verified_program_count": 25,
+  "verified_side_count": 39,
+  "remaining_programs": [],
+  "excluded_programs": [],
+  "programs": [
+    {
+      "id": "SA1-01A",
+      "number": 1,
+      "title": "Two Dimensional Vector Operations",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-01A.prog"
+      ]
+    },
+    {
+      "id": "SA1-02A",
+      "number": 2,
+      "title": "Static Equilibrium of a Point",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-02A.prog"
+      ]
+    },
+    {
+      "id": "SA1-03A",
+      "number": 3,
+      "title": "Static Equilibrium of a Rigid Body",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-03A.prog"
+      ]
+    },
+    {
+      "id": "SA1-04A",
+      "number": 4,
+      "title": "Properties of Rectangular Sections",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-04A.prog"
+      ]
+    },
+    {
+      "id": "SA1-05A",
+      "number": 5,
+      "title": "Properties of Circular Sections",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-05A.prog"
+      ]
+    },
+    {
+      "id": "SA1-06A",
+      "number": 6,
+      "title": "Properties of Annular Sections",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-06A.prog"
+      ]
+    },
+    {
+      "id": "SA1-07A",
+      "number": 7,
+      "title": "Composite Section Properties",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-07A1.prog",
+        "SA1-07A2.prog"
+      ]
+    },
+    {
+      "id": "SA1-08A",
+      "number": 8,
+      "title": "Bending Stress in Beams or Torsional Shear Stress in Circular Shafts",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-08A.prog"
+      ]
+    },
+    {
+      "id": "SA1-09A",
+      "number": 9,
+      "title": "Linear or Angular Deformation of a Shaft",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-09A.prog"
+      ]
+    },
+    {
+      "id": "SA1-10A",
+      "number": 10,
+      "title": "Thin-Walled Pressure Vessels",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-10A.prog"
+      ]
+    },
+    {
+      "id": "SA1-11A",
+      "number": 11,
+      "title": "Stress in Thick-Walled Cylinders",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-11A.prog"
+      ]
+    },
+    {
+      "id": "SA1-12A",
+      "number": 12,
+      "title": "Interference Fits",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-12A1.prog",
+        "SA1-12A2.prog"
+      ]
+    },
+    {
+      "id": "SA1-13A",
+      "number": 13,
+      "title": "Mohr Circle for Stress",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-13A.prog"
+      ]
+    },
+    {
+      "id": "SA1-14A",
+      "number": 14,
+      "title": "Soderberg's Equation for Fatigue",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-14A.prog"
+      ]
+    },
+    {
+      "id": "SA1-15A",
+      "number": 15,
+      "title": "Circular Plates with Simply Supported Edges",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-15A.prog"
+      ]
+    },
+    {
+      "id": "SA1-16A",
+      "number": 16,
+      "title": "Circular Plates with Fixed Edges",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-16A.prog"
+      ]
+    },
+    {
+      "id": "SA1-17A",
+      "number": 17,
+      "title": "Rectangular Plates",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-17A1.prog",
+        "SA1-17A2.prog",
+        "SA1-17A3.prog"
+      ]
+    },
+    {
+      "id": "SA1-18A",
+      "number": 18,
+      "title": "Cantilever Beams",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-18A1.prog",
+        "SA1-18A2.prog",
+        "SA1-18A3.prog"
+      ]
+    },
+    {
+      "id": "SA1-19A",
+      "number": 19,
+      "title": "Simply Supported Beams",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-19A1.prog",
+        "SA1-19A2.prog",
+        "SA1-19A3.prog"
+      ]
+    },
+    {
+      "id": "SA1-20A",
+      "number": 20,
+      "title": "Beams Fixed at Both Ends",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-20A1.prog",
+        "SA1-20A2.prog",
+        "SA1-20A3.prog"
+      ]
+    },
+    {
+      "id": "SA1-21A",
+      "number": 21,
+      "title": "Beams Fixed at One End and Simply Supported at the Other",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-21A1.prog",
+        "SA1-21A2.prog",
+        "SA1-21A3.prog",
+        "SA1-21A4.prog",
+        "SA1-21A5.prog"
+      ]
+    },
+    {
+      "id": "SA1-22A",
+      "number": 22,
+      "title": "Compressive Buckling",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-22A.prog"
+      ]
+    },
+    {
+      "id": "SA1-23A",
+      "number": 23,
+      "title": "Eccentrically Loaded Columns",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-23A.prog"
+      ]
+    },
+    {
+      "id": "SA1-24A",
+      "number": 24,
+      "title": "Rectangular, Reinforced Concrete Sections",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-24A.prog"
+      ]
+    },
+    {
+      "id": "SA1-25A",
+      "number": 25,
+      "title": "Bolt Torque",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "SA1-25A.prog"
+      ]
+    }
+  ]
+}

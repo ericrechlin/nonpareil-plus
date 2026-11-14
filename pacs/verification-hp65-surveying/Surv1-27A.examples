@@ -1,0 +1,23 @@
+# Published Surv1 printed pages [74-75]: p74 example table keyed through the p75 instruction table (no
+# keystroke column is printed). K is left at the default 100 (optional line 3 skipped). DSP . 3 matches the
+# printed three-decimal elevations, DSP . 1 the printed one-decimal distances (display only). The check
+# displays (line 8) and the per-station elevation differences are not printed and not asserted.
+card pacs/cards-hp65-surveying/Surv1-27A.prog
+keys 21 83 74
+keys 63 73 53 82 11
+# Station 1: BS 8.266 8.105 7.940, FS 3.491 3.320 3.152 -> 5284.783
+keys 12 53 83 73 64 64 14 53 83 72 82 63 14 52 83 54 62 82 14 13 74 83 62 54 72 14 74 83 74 73 82 14 74 83 72 63 73 14 15 84
+expect 5284.783
+# Station 2: BS 8.119 7.329 6.535, FS 5.221 4.435 3.654 -> 5287.674
+keys 12 53 83 72 72 54 14 52 83 74 73 54 14 64 83 63 74 63 14 13 63 83 73 73 72 14 62 83 62 74 63 14 74 83 64 63 62 14 15 84
+expect 5287.674
+# Station 3: BS 6.593 6.021 5.444, FS 3.172 2.631 2.085 -> difference 11.064, final 5291.064
+keys 12 64 83 63 54 74 14 64 83 82 73 72 14 63 83 62 62 62 14 13 74 83 72 52 73 14 73 83 64 74 72 14 73 83 82 53 63 14 15
+expect 11.064
+keys 84
+expect 5291.064
+# Backsight distance 305.9, foresight distance 299.3
+keys 21 83 72 84
+expect 305.9
+keys 84
+expect 299.3

@@ -1,0 +1,64 @@
+# Published SA1 printed pages [91, 92]; scan-checked keystrokes. Cards per example as printed.
+# Example 1 (p90-91), card 19A3. The keystroke line prints "92"; the p90 figure gives I = 0.92 in^4, keyed here
+# (literal 92 gives every deflection and slope 100x too small; logs/SA1-19A-example1-I-probe.log).
+card pacs/cards-hp65-stress/SA1-19A3.prog
+keys 83 54 73 41 74 82 43 64 41 52 73 11 82 12
+keys 62 82 41 72 82 82 82 82 13 14 21 83 63
+expect 0.00000
+keys 14
+expect -0.00177
+keys 14
+expect 0.00000
+keys 14
+expect 138.88889
+keys 73 62 12 14
+expect -0.03092
+keys 14
+expect -0.00032
+keys 14
+expect 3333.33333
+keys 14
+expect 138.88889
+keys 62 53 12 14
+expect -0.00386
+keys 14
+expect 0.00113
+keys 14
+expect -3333.33333
+keys 14
+expect 138.88889
+keys 64 82 12 14
+expect 0.00242
+keys 14
+expect 0.00004
+keys 14
+expect -1666.66667
+keys 14
+expect 138.88889
+# Example 2 (p91-92), cards 19A1 then 19A2; printed in FIX 5 after example 1's DSP . 5.
+card pacs/cards-hp65-stress/SA1-19A1.prog
+keys 72 83 74 82 41 74 82 43 64 41 63 82 11 74 53 12 62 62 41
+keys 72 82 82 82 13 14 14 33 53
+expect 0.00096
+card pacs/cards-hp65-stress/SA1-19A2.prog
+keys 82 41 73 63 13 14 14
+expect 0.00237
+keys 34 53 61
+expect 0.00333
+# Example 3 (p92), cards 19A1, 19A2, 19A3. p92 prints FIX 2; DSP . 2 (display format only) returns to it.
+card pacs/cards-hp65-stress/SA1-19A1.prog
+keys 21 83 73
+keys 72 41 72 41 52 82 11 74 63 12 73 82 41
+keys 62 82 82 13 14 14 14 33 53
+expect 4000.00
+keys 63 82 41 72 82 82 82 13 14 14 14 33 61 53
+expect 10000.00
+card pacs/cards-hp65-stress/SA1-19A2.prog
+keys 82 41 74 52 13 14 14 14 33 61 53
+expect 22662.50
+card pacs/cards-hp65-stress/SA1-19A3.prog
+keys 52 82 41 72 82 82 82 82 42 13 14 14 14
+expect -5000.00
+# printed "31662.5"; FIX 2 shows the same value as 31662.50
+keys 34 53 61
+expect 31662.50

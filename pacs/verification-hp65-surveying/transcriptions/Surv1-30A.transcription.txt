@@ -1,0 +1,103 @@
+# Surv1-30A, printed p131 (PDF p133). Hand reading of the primary scan: CODE | KEYS. KEYS "↑" is written ENTER.
+23 | LBL
+11 | A
+33 04 | STO 4
+24 | RTN
+23 | LBL
+11 | A
+31 | f
+02 | D.MS+
+32 | f-1
+03 | →D.MS
+24 | RTN
+23 | LBL
+12 | B
+32 | f-1
+03 | →D.MS
+35 07 | g x⇄y
+24 | RTN
+23 | LBL
+12 | B
+32 | f-1
+03 | →D.MS
+71 | x
+61 | +
+33 01 | STO 1
+24 | RTN
+23 | LBL
+13 | C
+32 | f-1
+03 | →D.MS
+33 02 | STO 2
+24 | RTN
+23 | LBL
+14 | D
+32 | f-1
+03 | →D.MS
+--
+33 03 | STO 3
+34 01 | RCL 1
+31 | f
+04 | SIN
+34 02 | RCL 2
+31 | f
+04 | SIN
+34 03 | RCL 3
+31 | f
+04 | SIN
+71 | x
+51 | −
+34 02 | RCL 2
+31 | f
+05 | COS
+34 03 | RCL 3
+31 | f
+05 | COS
+71 | x
+81 | ÷
+24 | RTN
+23 | LBL
+15 | E
+32 | f-1
+05 | COS
+34 04 | RCL 4
+01 | 1
+02 | 2
+35 22 | g x≤y
+22 | GTO
+01 | 1
+35 08 | g R↓
+35 08 | g R↓
+31 | f
+03 | →D.MS
+--
+24 | RTN
+23 | LBL
+01 | 1
+35 08 | g R↓
+35 08 | g R↓
+42 | CHS
+41 | ENTER
+03 | 3
+06 | 6
+00 | 0
+61 | +
+31 | f
+03 | →D.MS
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

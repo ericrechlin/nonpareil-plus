@@ -1,0 +1,57 @@
+# Published SA1 printed pages [84, 85]; scan-checked keystrokes. Cards per example as printed.
+# Example 1 (p83-84), card 18A3
+card pacs/cards-hp65-stress/SA1-18A3.prog
+keys 73 41 74 82 43 64 41 73 82 11 63 12
+keys 72 63 82 13 14 21 83 63
+expect -0.00162
+keys 14
+expect -0.00057
+keys 14
+expect -4218.75000
+keys 14
+expect 843.75000
+keys 72 82 12 14
+expect -0.00510
+keys 14
+expect -0.00078
+keys 14
+expect -1250.00000
+keys 14
+expect 375.00000
+keys 72 63 12 14
+expect -0.00917
+keys 14
+expect -0.00083
+keys 14
+expect -156.25000
+keys 14
+expect 93.75000
+keys 73 82 12 14
+expect -0.01333
+keys 14
+expect -0.00083
+keys 14
+expect 0.00000
+keys 14
+expect 0.00000
+# Example 2 (p84-85), card 18A1
+card pacs/cards-hp65-stress/SA1-18A1.prog
+keys 62 83 52 41 74 82 43 64 41 53 11 53 12
+keys 72 82 82 13 14 33 53 21 83 63
+expect -0.00012
+keys 14 72 73 41 53 51 71 33 61 53
+expect -0.00009
+keys 72 63 33 73 72 73 12 73 82 82 13 14
+expect -0.00112
+keys 34 53 61
+expect -0.00134
+# Example 3 (p85), cards 18A1 then 18A2
+card pacs/cards-hp65-stress/SA1-18A1.prog
+keys 74 83 52 41 74 82 43 64 41 64 82 11 73 63 12
+keys 74 82 82 42 13 14 33 53 21 83 63
+expect 0.04364
+card pacs/cards-hp65-stress/SA1-18A2.prog
+keys 53 82 33 73 53 41 82 13 14
+expect -0.05823
+keys 34 53 61
+expect -0.01459

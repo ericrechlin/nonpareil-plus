@@ -1,0 +1,30 @@
+# Published SA1 printed pages [99, 100]; scan-checked keystrokes. Cards per example as printed.
+# Example 1 (p99), card 20A3
+card pacs/cards-hp65-stress/SA1-20A3.prog
+keys 62 83 52 62 41 74 82 43 64 41 72 62 82 11 73 64 12
+keys 72 72 82 41 72 62 52 82 82 82 42 13 14
+expect 0.08
+keys 14
+expect 0.01
+keys 14
+expect 15171.43
+keys 14
+expect -1060.71
+# Example 2 (p100), cards 20A1, 20A2, 20A2 (still in memory), 20A1
+card pacs/cards-hp65-stress/SA1-20A1.prog
+keys 54 83 52 63 41 72 82 43 64 41 52 63 11
+keys 82 12 63 82 41 72 82 82 82 13
+keys 14 14 14 33 53
+expect -5555.56
+card pacs/cards-hp65-stress/SA1-20A2.prog
+keys 72 82 82 13 14 14 14
+expect -46875.00
+keys 34 53 61
+expect -52430.56
+keys 62 82 12 14 33 53
+expect -0.08
+card pacs/cards-hp65-stress/SA1-20A1.prog
+keys 63 82 41 72 82 82 82 13 14
+expect -0.02
+keys 34 53 61
+expect -0.10

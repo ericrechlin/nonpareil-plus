@@ -1,0 +1,23 @@
+# Published Surv1 printed pages [62-63]: p62 example (both columns) keyed through the p63 instruction
+# table with the stored p60 tape constants (no keystroke column is printed). DSP . 3 matches the printed
+# three-decimal distances (display only). Zenith angles keyed as D.MS. The p63 note "For new case, press
+# f REG and start at line 2" is followed before the delta-elevation column; pull and temperature are
+# re-entered after f REG.
+card pacs/cards-hp65-surveying/Surv1-22A.prog
+keys 21 83 74
+# Zenith angle known: pull 25, temp 88, S dist 100 at 88 00 00 -> 99.941
+keys 73 63 11 53 53 12 72 82 82 13 53 53 14
+expect 99.941
+# S dist 75.35 at 90 00 00 -> 75.355; sum 175.296
+keys 52 63 83 74 63 13 54 82 14
+expect 75.355
+keys 84
+expect 175.296
+# Delta elevation known (new case): S dist 100, delta elev 3.49 -> 99.941
+keys 31 43 73 63 11 53 53 12 72 82 82 13 74 83 62 54 15
+expect 99.941
+# S dist 75.35, delta elev 0 -> 75.355; sum 175.296
+keys 52 63 83 74 63 13 82 15
+expect 75.355
+keys 84
+expect 175.296

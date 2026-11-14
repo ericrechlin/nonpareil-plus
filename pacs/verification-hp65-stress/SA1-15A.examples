@@ -1,0 +1,14 @@
+# Published SA1 printed page [66]; scan-checked keystrokes.
+# Example 1 (p66)
+card pacs/cards-hp65-stress/SA1-15A.prog
+keys 74 82 43 64 41 83 52 63 41 83 74 41 72 63 11 72 63 82 82 12
+expect 0.01
+keys 13
+expect 8119.49
+# Example 2 (p66), fresh card load
+card pacs/cards-hp65-stress/SA1-15A.prog
+keys 74 82 43 64 41 83 73 63 41 83 74 41 63 11 63 82 14 21 83 62
+expect 0.0464
+# p66 prints the stress in FIX 2 (24750.00) after DSP . 4; DSP . 2 (display format only) returns to it.
+keys 21 83 73 15
+expect 24750.00

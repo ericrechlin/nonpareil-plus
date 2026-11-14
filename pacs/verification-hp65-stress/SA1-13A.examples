@@ -1,0 +1,12 @@
+# Published SA1 printed page [58]; scan-checked keystrokes.
+card pacs/cards-hp65-stress/SA1-13A.prog
+keys 73 63 82 82 82 11 63 82 82 82 42 12 62 82 82 82 13 14
+expect 25524.17
+keys 14
+expect -5524.17
+keys 14
+expect 7.47
+keys 15
+expect 15524.17
+keys 15
+expect -37.53

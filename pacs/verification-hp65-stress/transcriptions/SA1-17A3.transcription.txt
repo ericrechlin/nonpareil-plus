@@ -1,0 +1,104 @@
+# SA1-17A3, printed p148 (PDF p150). Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+# RCL and 9 print as separate rows (34, 09) and are separate ROM steps.
+33 06 | STO 6
+34 02 | RCL 2
+71 | x
+34 03 | RCL 3
+81 | ÷
+34 04 | RCL 4
+81 | ÷
+34 | RCL
+09 | 9
+71 | x
+24 | RTN
+23 | LBL
+12 | B
+34 06 | RCL 6
+34 05 | RCL 5
+71 | x
+34 03 | RCL 3
+81 | ÷
+24 | RTN
+23 | LBL
+13 | C
+33 07 | STO 7
+83 | .
+00 | 0
+02 | 2
+08 | 8
+04 | 4
+71 | x
+34 02 | RCL 2
+41 | ENTER
+71 | x
+71 | x
+34 04 | RCL 4
+81 | ÷
+34 03 | RCL 3
+--
+81 | ÷
+01 | 1
+83 | .
+00 | 0
+05 | 5
+06 | 6
+34 01 | RCL 1
+05 | 5
+35 | g
+05 | y^x
+81 | ÷
+01 | 1
+61 | +
+81 | ÷
+24 | RTN
+23 | LBL
+14 | D
+34 07 | RCL 7
+34 02 | RCL 2
+71 | x
+02 | 2
+81 | ÷
+34 03 | RCL 3
+81 | ÷
+83 | .
+06 | 6
+02 | 2
+03 | 3
+34 01 | RCL 1
+06 | 6
+35 | g
+05 | y^x
+81 | ÷
+01 | 1
+61 | +
+--
+81 | ÷
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

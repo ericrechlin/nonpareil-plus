@@ -1,0 +1,31 @@
+# Published Surv1 printed pages [68-69]: p68 example diagram keyed through the p69 instruction table (no
+# keystroke column is printed). Angles keyed as D.MS; DSP . 4 shows D.MS values as printed (display only).
+# Bearings are asserted with their quadrant codes per p6 (NE 1, SE 2, SW 3, NW 4). Azimuths of the
+# intermediate courses are not printed and not asserted.
+card pacs/cards-hp65-surveying/Surv1-25A.prog
+keys 21 83 62
+# Ref az 193 30 00; defl rt 44 45 00 -> N 58 15 00 E
+keys 72 54 74 83 74 11 62 62 83 62 63 13 14
+expect 58.1500
+keys 84
+expect 1.0000
+# Defl rt 100 58 00 -> S 20 47 00 E
+keys 72 82 82 83 63 53 13 14
+expect 20.4700
+keys 84
+expect 2.0000
+# Ang lt 75 50 00 -> S 83 23 00 W
+keys 52 63 83 63 42 12 14
+expect 83.2300
+keys 84
+expect 3.0000
+# Ang lt 69 53 08 -> last course azimuth 13 29 52
+keys 64 54 83 63 74 82 53 42 12 14
+keys 84
+keys 84
+expect 13.2952
+# Angular error 00 00 08, angular correction -00 00 02
+keys 15
+expect 0.0008
+keys 84
+expect -0.0002

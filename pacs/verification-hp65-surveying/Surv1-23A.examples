@@ -1,0 +1,13 @@
+# Published Surv1 printed pages [65]: p65 example keyed through the p65 instruction table (no keystroke
+# column is printed). DSP . 3 matches the printed three-decimal values (display only). Zenith angle as D.MS.
+card pacs/cards-hp65-surveying/Surv1-23A.prog
+keys 21 83 74
+# S dist 10000, E 5000, zenith 75 00 00, HI DM 5.12, HT Rft 5.75, HT Theo 5.96, HT Tgt 5.34
+keys 72 82 82 82 82 11 63 82 82 82 11 52 63 12 63 83 72 73 13 63 83 52 63 13 63 83 54 64 14 63 83 74 62 14
+# H dist (E) 9657.810, H dist (SL) 9655.501, delta elev 2590.681
+keys 15
+expect 9657.810
+keys 84
+expect 9655.501
+keys 84
+expect 2590.681

@@ -1,0 +1,41 @@
+# Published Surv1 printed pages [71-72]: p71 example table keyed through the p72 instruction table (no
+# keystroke column is printed). Zenith angles keyed as D.MS. Line 6 (D) is keyed only where the rod reading
+# differs from HI (5.2), as the table directs. Default display (FIX 2) matches the printed values.
+card pacs/cards-hp65-surveying/Surv1-26A.prog
+# Occupied station elevation 491.0, HI 5.2
+keys 62 54 72 11 63 83 73 11
+# Point 1: 93 18, 3.28, 7.4
+keys 54 74 83 72 53 12 74 83 73 53 13 52 83 62 14 15
+expect 326.91
+keys 84
+expect 469.95
+# Point 2: 93 18, 3.32, 8.1
+keys 54 74 83 72 53 12 74 83 74 73 13 53 83 72 14 15
+expect 330.90
+keys 84
+expect 469.02
+# Point 3: 90 00, 4.06, 8.8
+keys 54 82 12 62 83 82 64 13 53 83 53 14 15
+expect 406.00
+keys 84
+expect 487.40
+# Point 4: 91 06, 4.51, reading 5.2 = HI
+keys 54 72 83 82 64 12 62 83 63 72 13 15
+expect 450.83
+keys 84
+expect 482.34
+# Point 5: 86 15, 1.29, reading 5.2 = HI
+keys 53 64 83 72 63 12 72 83 73 54 13 15
+expect 128.45
+keys 84
+expect 499.42
+# Point 6: 73 40, 1.20, 8.2
+keys 52 74 83 62 12 72 83 73 13 53 83 73 14 15
+expect 110.51
+keys 84
+expect 520.39
+# Point 7: 75 50, 1.31, reading 5.2 = HI
+keys 52 63 83 63 12 72 83 74 72 13 15
+expect 123.15
+keys 84
+expect 522.09

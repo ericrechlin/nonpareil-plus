@@ -1,0 +1,103 @@
+# Surv1-20A, printed p121 (PDF p123). Hand reading of the primary scan: CODE | KEYS.
+23 | LBL
+11 | A
+33 01 | STO 1
+84 | R/S
+23 | LBL
+11 | A
+33 02 | STO 2
+84 | R/S
+23 | LBL
+12 | B
+33 03 | STO 3
+84 | R/S
+23 | LBL
+12 | B
+33 04 | STO 4
+84 | R/S
+23 | LBL
+13 | C
+33 05 | STO 5
+84 | R/S
+23 | LBL
+14 | D
+33 06 | STO 6
+84 | R/S
+23 | LBL
+15 | E
+34 04 | RCL 4
+34 02 | RCL 2
+51 | −
+34 03 | RCL 3
+34 01 | RCL 1
+51 | −
+31 | f
+01 | R→P
+33 07 | STO 7
+--
+32 | f-1
+09 | √x
+34 05 | RCL 5
+32 | f-1
+09 | √x
+61 | +
+34 06 | RCL 6
+32 | f-1
+09 | √x
+51 | −
+02 | 2
+81 | ÷
+34 07 | RCL 7
+34 05 | RCL 5
+71 | x
+81 | ÷
+32 | f-1
+05 | COS
+51 | −
+34 05 | RCL 5
+32 | f-1
+01 | R→P
+34 01 | RCL 1
+61 | +
+84 | R/S
+35 07 | g x⇄y
+34 02 | RCL 2
+61 | +
+84 | R/S
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+--
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

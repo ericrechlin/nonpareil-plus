@@ -1,0 +1,105 @@
+# Surv1-25A, printed p126 (PDF p128). Hand reading of the primary scan: CODE | KEYS.
+# Printed KEYS spacing normalised: "TF 1"/"SF 1" written TF1/SF1, "D.MS +" written D.MS+, "DS Z" written DSZ.
+# Column 3's last row (24 | RTN) is printed touching the box's bottom rule; legible at 400 dpi.
+23 | LBL
+11 | A
+32 | f-1
+03 | →D.MS
+01 | 1
+08 | 8
+00 | 0
+51 | −
+31 | f
+61 | TF1
+22 | GTO
+01 | 1
+31 | f
+43 | REG
+33 02 | STO 2
+23 | LBL
+01 | 1
+33 01 | STO 1
+31 | f
+51 | SF1
+24 | RTN
+23 | LBL
+12 | B
+01 | 1
+08 | 8
+00 | 0
+31 | f
+02 | D.MS+
+23 | LBL
+13 | C
+32 | f-1
+03 | →D.MS
+34 02 | RCL 2
+61 | +
+35 | g
+--
+83 | DSZ
+01 | 1
+32 | f-1
+01 | R→P
+31 | f
+01 | R→P
+44 | CLX
+35 24 | g x>y
+03 | 3
+06 | 6
+00 | 0
+61 | +
+33 02 | STO 2
+09 | 9
+00 | 0
+81 | ÷
+01 | 1
+61 | +
+31 | f
+83 | INT
+33 03 | STO 3
+02 | 2
+81 | ÷
+31 | f
+83 | INT
+01 | 1
+08 | 8
+00 | 0
+71 | x
+34 02 | RCL 2
+51 | −
+35 | g
+06 | ABS
+33 04 | STO 4
+44 | CLX
+--
+24 | RTN
+23 | LBL
+14 | D
+34 04 | RCL 4
+31 | f
+03 | →D.MS
+84 | R/S
+34 03 | RCL 3
+84 | R/S
+34 02 | RCL 2
+31 | f
+03 | →D.MS
+84 | R/S
+23 | LBL
+15 | E
+34 01 | RCL 1
+34 02 | RCL 2
+51 | −
+31 | f
+03 | →D.MS
+84 | R/S
+32 | f-1
+03 | →D.MS
+34 08 | RCL 8
+81 | ÷
+31 | f
+03 | →D.MS
+32 | f-1
+51 | SF1
+24 | RTN

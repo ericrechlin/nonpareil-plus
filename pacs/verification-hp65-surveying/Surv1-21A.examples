@@ -1,0 +1,16 @@
+# Published Surv1 printed pages [59]: p59 example diagram keyed through the p59 instruction table
+# (no keystroke column is printed). DSP . 3 matches the printed three-decimal values (display only).
+# Bearing keyed as D.MS with quadrant code per p6 (NE 1).
+card pacs/cards-hp65-surveying/Surv1-21A.prog
+keys 21 83 74
+# Base (150, 320), line N 53 07 48 E, offset point (350, 1420)
+keys 72 63 82 11 74 73 82 11 63 74 83 82 52 62 53 12 72 12 74 63 82 13 72 62 73 82 13
+# Intersection N 750.001, E 1119.998; offset distance 500.002, intersection distance 999.999
+keys 14
+expect 750.001
+keys 84
+expect 1119.998
+keys 15
+expect 500.002
+keys 84
+expect 999.999

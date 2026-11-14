@@ -1,0 +1,465 @@
+{
+  "pac_id": "stress",
+  "pac_name": "HP-65 Stress Analysis Pac 1",
+  "short_name": "HP65 Stress",
+  "side_prefix": "SA1",
+  "manual_url": "https://literature.hpcalc.org/community/hp65-pac-stress-en.pdf",
+  "manual_sha256": "1300f309d001a7c06192d2bcf8d5c31380610fcc24598bcef75ce7462c967e4d",
+  "manual_bytes": 52019080,
+  "pdf_page_offset": 2,
+  "column_lengths": [
+    35,
+    35,
+    30
+  ],
+  "listing_layout": "keys-first",
+  "program_count": 25,
+  "listing_side_count": 39,
+  "manual_structure": "Stress Analysis Pac 1 (March 1975), 172 PDF pages. PDF page = printed page + 2. Contents p1; instructions/examples printed pp8-123; register allocations pp124-125; program listings pp127-166 (first listing SA1-01A on p128), one side per page, printed KEYS | CODE, columns 35/35/30. Card names are the manual's own (SA1-NNA or SA1-NNAk).",
+  "source_search": "No archived HP-65 Stress Analysis Pac 1 program bytes known to this check (Teenix HP65.zip: AV, Math1, EE1, Standard, Demo; hp65-cards.zip: Standard/EE1). Primary manual listings are the only source.",
+  "listing_notes": "Tesseract row counts (navigation only) are 35/35/30 on every listing page except p134 (07A1 col 1: 32, three dropped '41' rows; hand count 35), p155 (20A1 col 3: 31) and p159 (21A2 col 2: 36); recheck those two columns by hand. The p152 page header OCRs as 'SA1-19Af1' (printed SA1-19A1).",
+  "programs": [
+    {
+      "number": 1,
+      "title": "Two Dimensional Vector Operations",
+      "manual_instruction_page": 8,
+      "side_ids": [
+        "SA1-01A"
+      ],
+      "manual_listing_pages": [
+        128
+      ],
+      "listing_titles": [
+        "TWO DIMENSIONAL VECTOR OPERATIONS"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 2,
+      "title": "Static Equilibrium of a Point",
+      "manual_instruction_page": 12,
+      "side_ids": [
+        "SA1-02A"
+      ],
+      "manual_listing_pages": [
+        129
+      ],
+      "listing_titles": [
+        "STATIC EQUILIBRIUM OF A POINT"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 3,
+      "title": "Static Equilibrium of a Rigid Body",
+      "manual_instruction_page": 16,
+      "side_ids": [
+        "SA1-03A"
+      ],
+      "manual_listing_pages": [
+        130
+      ],
+      "listing_titles": [
+        "STATIC EQUILIBRIUM OF A RIGID BODY"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 4,
+      "title": "Properties of Rectangular Sections",
+      "manual_instruction_page": 20,
+      "side_ids": [
+        "SA1-04A"
+      ],
+      "manual_listing_pages": [
+        131
+      ],
+      "listing_titles": [
+        "PROPERTIES OF RECTANGULAR SECTIONS"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 5,
+      "title": "Properties of Circular Sections",
+      "manual_instruction_page": 22,
+      "side_ids": [
+        "SA1-05A"
+      ],
+      "manual_listing_pages": [
+        132
+      ],
+      "listing_titles": [
+        "PROPERTIES OF CIRCULAR SECTIONS"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 6,
+      "title": "Properties of Annular Sections",
+      "manual_instruction_page": 24,
+      "side_ids": [
+        "SA1-06A"
+      ],
+      "manual_listing_pages": [
+        133
+      ],
+      "listing_titles": [
+        "PROPERTIES OF ANNULAR SECTIONS"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 7,
+      "title": "Composite Section Properties",
+      "manual_instruction_page": 26,
+      "side_ids": [
+        "SA1-07A1",
+        "SA1-07A2"
+      ],
+      "manual_listing_pages": [
+        134,
+        135
+      ],
+      "listing_titles": [
+        "COMPOSITE SECTION PROPERTIES I",
+        "COMPOSITE SECTION PROPERTIES II"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 8,
+      "title": "Bending Stress in Beams or Torsional Shear Stress in Circular Shafts",
+      "manual_instruction_page": 36,
+      "side_ids": [
+        "SA1-08A"
+      ],
+      "manual_listing_pages": [
+        136
+      ],
+      "listing_titles": [
+        "BENDING STRESS IN BEAMS OR TORSIONAL SHEAR STRESS IN CIRCULAR SHAFTS"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 9,
+      "title": "Linear or Angular Deformation of a Shaft",
+      "manual_instruction_page": 40,
+      "side_ids": [
+        "SA1-09A"
+      ],
+      "manual_listing_pages": [
+        137
+      ],
+      "listing_titles": [
+        "LINEAR OR ANGULAR DEFORMATION OF A SHAFT"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 10,
+      "title": "Thin-Walled Pressure Vessels",
+      "manual_instruction_page": 44,
+      "side_ids": [
+        "SA1-10A"
+      ],
+      "manual_listing_pages": [
+        138
+      ],
+      "listing_titles": [
+        "THIN-WALLED PRESSURE VESSELS"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 11,
+      "title": "Stress in Thick-Walled Cylinders",
+      "manual_instruction_page": 48,
+      "side_ids": [
+        "SA1-11A"
+      ],
+      "manual_listing_pages": [
+        139
+      ],
+      "listing_titles": [
+        "STRESS IN THICK-WALLED CYLINDERS"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 12,
+      "title": "Interference Fits",
+      "manual_instruction_page": 50,
+      "side_ids": [
+        "SA1-12A1",
+        "SA1-12A2"
+      ],
+      "manual_listing_pages": [
+        140,
+        141
+      ],
+      "listing_titles": [
+        "INTERFERENCE FITS — PRESSURE",
+        "INTERFERENCE FITS — STRESS"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 13,
+      "title": "Mohr Circle for Stress",
+      "manual_instruction_page": 56,
+      "side_ids": [
+        "SA1-13A"
+      ],
+      "manual_listing_pages": [
+        142
+      ],
+      "listing_titles": [
+        "MOHR CIRCLE FOR STRESS"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 14,
+      "title": "Soderberg's Equation for Fatigue",
+      "manual_instruction_page": 60,
+      "side_ids": [
+        "SA1-14A"
+      ],
+      "manual_listing_pages": [
+        143
+      ],
+      "listing_titles": [
+        "SODERBERG'S EQUATION FOR FATIGUE"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 15,
+      "title": "Circular Plates with Simply Supported Edges",
+      "manual_instruction_page": 64,
+      "side_ids": [
+        "SA1-15A"
+      ],
+      "manual_listing_pages": [
+        144
+      ],
+      "listing_titles": [
+        "CIRCULAR PLATES WITH SIMPLY SUPPORTED EDGES"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 16,
+      "title": "Circular Plates with Fixed Edges",
+      "manual_instruction_page": 68,
+      "side_ids": [
+        "SA1-16A"
+      ],
+      "manual_listing_pages": [
+        145
+      ],
+      "listing_titles": [
+        "CIRCULAR PLATES WITH FIXED EDGES"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 17,
+      "title": "Rectangular Plates",
+      "manual_instruction_page": 72,
+      "side_ids": [
+        "SA1-17A1",
+        "SA1-17A2",
+        "SA1-17A3"
+      ],
+      "manual_listing_pages": [
+        146,
+        147,
+        148
+      ],
+      "listing_titles": [
+        "RECTANGULAR PLATES — INPUT",
+        "RECTANGULAR PLATE — SIMPLY SUPPORTED EDGES",
+        "RECTANGULAR PLATES — FIXED EDGES"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 18,
+      "title": "Cantilever Beams",
+      "manual_instruction_page": 78,
+      "side_ids": [
+        "SA1-18A1",
+        "SA1-18A2",
+        "SA1-18A3"
+      ],
+      "manual_listing_pages": [
+        149,
+        150,
+        151
+      ],
+      "listing_titles": [
+        "CANTILEVER 1",
+        "CANTILEVER 2",
+        "CANTILEVER 3"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 19,
+      "title": "Simply Supported Beams",
+      "manual_instruction_page": 86,
+      "side_ids": [
+        "SA1-19A1",
+        "SA1-19A2",
+        "SA1-19A3"
+      ],
+      "manual_listing_pages": [
+        152,
+        153,
+        154
+      ],
+      "listing_titles": [
+        "SIMPLE 1",
+        "SIMPLE 2",
+        "SIMPLE 3"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 20,
+      "title": "Beams Fixed at Both Ends",
+      "manual_instruction_page": 94,
+      "side_ids": [
+        "SA1-20A1",
+        "SA1-20A2",
+        "SA1-20A3"
+      ],
+      "manual_listing_pages": [
+        155,
+        156,
+        157
+      ],
+      "listing_titles": [
+        "FIXED—FIXED 1",
+        "FIXED—FIXED 2",
+        "FIXED—FIXED 3"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 21,
+      "title": "Beams Fixed at One End and Simply Supported at the Other",
+      "manual_instruction_page": 102,
+      "side_ids": [
+        "SA1-21A1",
+        "SA1-21A2",
+        "SA1-21A3",
+        "SA1-21A4",
+        "SA1-21A5"
+      ],
+      "manual_listing_pages": [
+        158,
+        159,
+        160,
+        161,
+        162
+      ],
+      "listing_titles": [
+        "FIXED—SIMPLE 1, x < a",
+        "FIXED—SIMPLE 2, x > a",
+        "FIXED—SIMPLE 3",
+        "FIXED—SIMPLE 4, x < a",
+        "FIXED—SIMPLE 5, x > a"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 22,
+      "title": "Compressive Buckling",
+      "manual_instruction_page": 112,
+      "side_ids": [
+        "SA1-22A"
+      ],
+      "manual_listing_pages": [
+        163
+      ],
+      "listing_titles": [
+        "COMPRESSIVE BUCKLING"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 23,
+      "title": "Eccentrically Loaded Columns",
+      "manual_instruction_page": 114,
+      "side_ids": [
+        "SA1-23A"
+      ],
+      "manual_listing_pages": [
+        164
+      ],
+      "listing_titles": [
+        "ECCENTRICALLY LOADED COLUMNS"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 24,
+      "title": "Rectangular, Reinforced Concrete Sections",
+      "manual_instruction_page": 116,
+      "side_ids": [
+        "SA1-24A"
+      ],
+      "manual_listing_pages": [
+        165
+      ],
+      "listing_titles": [
+        "RECTANGULAR, REINFORCED CONCRETE SECTION"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 25,
+      "title": "Bolt Torque",
+      "manual_instruction_page": 120,
+      "side_ids": [
+        "SA1-25A"
+      ],
+      "manual_listing_pages": [
+        166
+      ],
+      "listing_titles": [
+        "BOLT TORQUE"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    }
+  ]
+}

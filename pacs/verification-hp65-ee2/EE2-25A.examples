@@ -1,0 +1,26 @@
+# Published EE2 printed page [89]; scan-checked keystrokes (S->H). Kept as evidence for the exclusion of program 25.
+card pacs/cards-hp65-ee2/EE2-25A1.prog
+keys 62 62 42 41 83 64 73 41 72 72 11 52 63 41 83 82 72 72 63 41 72 73 11 72 74 82 41 54 41 73 72 11 64 42 41 83 54 63 63 41 73 73 11 15
+card pacs/cards-hp65-ee2/EE2-25A3.prog
+keys 11
+card pacs/cards-hp65-ee2/EE2-25A4.prog
+keys 11
+card pacs/cards-hp65-ee2/EE2-25A5.prog
+keys 63 82 11
+expect 50.00
+keys 72 72 15
+expect 119.08
+keys 84
+expect -53.88
+keys 72 73 15
+expect 0.02
+keys 84
+expect 39.26
+keys 73 72 15
+expect 14.19
+keys 84
+expect -85.74
+keys 73 73 15 21 83 74
+expect 0.002
+keys 84
+expect 21.173

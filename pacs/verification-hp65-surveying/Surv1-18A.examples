@@ -1,0 +1,12 @@
+# Published Surv1 printed pages [52-53]: p52 example diagram keyed through the p53 instruction table
+# (no keystroke column is printed). DSP . 3 matches the printed three-decimal coordinates (display only).
+# Bearings are keyed as D.MS with quadrant codes per p6: NE 1, SE 2, SW 3, NW 4.
+card pacs/cards-hp65-surveying/Surv1-18A.prog
+keys 21 83 74
+# Point 1 (350, 250), point 2 (400, 600), line 1 N 45 45 50 E, line 2 N 25 30 30 W
+keys 74 63 82 11 73 63 82 11 62 82 82 12 64 82 82 12 62 63 83 62 63 63 82 13 72 13 73 63 83 74 82 74 82 14 62 14
+# Intersection N 598.546, E 505.263
+keys 15
+expect 598.546
+keys 84
+expect 505.263

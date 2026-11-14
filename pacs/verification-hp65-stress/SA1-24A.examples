@@ -1,0 +1,13 @@
+# Published SA1 printed page [118]; scan-checked keystrokes. The last two lines are printed keyboard arithmetic
+# on the program's results (A_s = p*A_c, kd), keyed as printed.
+card pacs/cards-hp65-stress/SA1-24A.prog
+keys 72 72 83 72 72 41 72 82 82 82 82 41 52 63 82 11 12 21 83 62
+expect 0.0170
+keys 12
+expect 0.4545
+keys 73 82 82 82 82 82 13 53 15
+expect 13.1478
+keys 53 71 83 82 72 52 82 71
+expect 1.7881
+keys 72 74 83 72 62 52 53 41 82 83 62 63 62 63 71
+expect 5.9757

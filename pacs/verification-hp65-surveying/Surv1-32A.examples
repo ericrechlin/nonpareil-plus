@@ -1,0 +1,19 @@
+# Published Surv1 printed pages [89]: p89 example diagram keyed through the p89 instruction table (no
+# keystroke column is printed). Angles keyed as D.MS. DSP . 3 matches the printed three-decimal lengths,
+# DSP . 4 the printed D.MS angles (display only). Side 2 is printed 214.128 (last digit touches the drawn
+# side line; read as 8 at 1200 dpi).
+card pacs/cards-hp65-surveying/Surv1-32A.prog
+keys 21 83 74
+# Area 36000, base 1 220.000, angle 1 80 00 00, angle 2 75 00 00
+keys 74 64 82 82 82 11 73 73 82 12 53 82 13 52 63 14
+# Base 2 128.110, side 1 210.022, side 2 214.128, angle 4 100 00 00, angle 3 105 00 00
+keys 15
+expect 128.110
+keys 84
+expect 210.022
+keys 84
+expect 214.128
+keys 21 83 62 84
+expect 100.0000
+keys 84
+expect 105.0000
