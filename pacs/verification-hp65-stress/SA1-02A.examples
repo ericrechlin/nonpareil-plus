@@ -1,0 +1,17 @@
+# Published SA1 printed pages [14, 15]; scan-checked keystrokes.
+card pacs/cards-hp65-stress/SA1-02A.prog
+# Example 1 (p14)
+keys 63 82 82 41 54 82 42 11 53 42 41 52 42 41 82 41 72 82 42 13 14
+expect -664.38
+keys 15
+expect 437.50
+# Example 2 (p14)
+keys 72 82 82 82 41 72 62 82 11 72 72 82 42 41 72 74 82 42 12 14
+expect 2923.80
+keys 15
+expect -2747.48
+# Example 3 (p15)
+keys 63 82 82 82 41 73 52 82 11 72 73 41 53 42 41 63 41 73 82 13 14
+expect 5150.79
+keys 15
+expect 2945.08

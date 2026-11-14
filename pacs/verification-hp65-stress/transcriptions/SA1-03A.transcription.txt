@@ -1,0 +1,104 @@
+# SA1-03A, printed p130 (PDF p132). Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+# Printed with no LBL A: the listing starts at step 1 with 0, STO 1 (A runs from the top of memory).
+00 | 0
+33 01 | STO 1
+33 02 | STO 2
+33 03 | STO 3
+32 | f-1
+51 | SF1
+24 | RTN
+23 | LBL
+12 | B
+32 | f-1
+01 | R→P
+33 | STO
+61 | +
+02 | 2
+35 08 | g R↓
+33 | STO
+61 | +
+03 | 3
+35 08 | g R↓
+31 | f
+61 | TF1
+32 | f-1
+01 | R→P
+35 08 | g R↓
+71 | x
+33 04 | STO 4
+35 08 | g R↓
+71 | x
+34 04 | RCL 4
+51 | −
+33 | STO
+61 | +
+01 | 1
+44 | CLX
+32 | f-1
+--
+51 | SF1
+24 | RTN
+23 | LBL
+13 | C
+33 | STO
+61 | +
+01 | 1
+44 | CLX
+24 | RTN
+23 | LBL
+14 | D
+31 | f
+61 | TF1
+32 | f-1
+01 | R→P
+33 04 | STO 4
+35 07 | g x⇄y
+33 05 | STO 5
+34 03 | RCL 3
+42 | CHS
+33 | STO
+71 | x
+04 | 4
+34 02 | RCL 2
+42 | CHS
+33 | STO
+71 | x
+05 | 5
+31 | f
+01 | R→P
+32 | f-1
+51 | SF1
+24 | RTN
+23 | LBL
+14 | D
+--
+35 07 | g x⇄y
+24 | RTN
+23 | LBL
+14 | D
+34 04 | RCL 4
+34 05 | RCL 5
+51 | −
+34 01 | RCL 1
+61 | +
+42 | CHS
+24 | RTN
+23 | LBL
+15 | E
+31 | f
+51 | SF1
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

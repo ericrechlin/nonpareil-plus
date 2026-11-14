@@ -1,0 +1,12 @@
+# Published NAV1 printed page [29]; scan-checked keystrokes, keyed in order on one card load.
+card pacs/cards-hp65-navigation/NAV1-09A.prog
+# Example 1
+keys 74 63 83 73 62 72 73 11 72 73 63 83 82 73 74 64 12 62 72 83 82 54 72 73 11 72 62 52 83 73 73 74 64 42 12 13
+expect 4135.60
+keys 14
+expect 274.79
+# Example 2
+keys 73 83 72 74 62 73 42 11 72 52 54 83 82 52 63 62 42 12 63 83 73 52 73 62 11 72 52 54 83 73 62 74 64 12 13
+expect 469.31
+keys 14
+expect 10.73

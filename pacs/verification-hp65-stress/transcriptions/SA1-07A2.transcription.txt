@@ -1,0 +1,104 @@
+# SA1-07A2, printed p135 (PDF p137). Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+# Printed with no LBL at the top (two later LBL A). ENTER is printed as an up-arrow; RCL 9 prints as two rows.
+34 03 | RCL 3
+02 | 2
+71 | x
+34 02 | RCL 2
+34 01 | RCL 1
+51 | −
+00 | 0
+35 23 | g x=y
+33 04 | STO 4
+24 | RTN
+35 08 | g R↓
+81 | ÷
+32 | f-1
+06 | TAN
+02 | 2
+81 | ÷
+33 04 | STO 4
+24 | RTN
+23 | LBL
+11 | A
+34 08 | RCL 8
+34 04 | RCL 4
+41 | ENTER
+71 | x
+34 06 | RCL 6
+81 | ÷
+51 | −
+33 02 | STO 2
+24 | RTN
+23 | LBL
+11 | A
+34 | RCL
+09 | 9
+34 04 | RCL 4
+34 05 | RCL 5
+--
+71 | x
+34 06 | RCL 6
+81 | ÷
+51 | −
+33 03 | STO 3
+34 07 | RCL 7
+34 05 | RCL 5
+41 | ENTER
+71 | x
+34 06 | RCL 6
+81 | ÷
+51 | −
+33 01 | STO 1
+24 | RTN
+23 | LBL
+13 | C
+34 04 | RCL 4
+01 | 1
+32 | f-1
+01 | R→P
+41 | ENTER
+71 | x
+33 06 | STO 6
+34 02 | RCL 2
+71 | x
+35 07 | g x⇄y
+41 | ENTER
+71 | x
+33 07 | STO 7
+34 01 | RCL 1
+71 | x
+61 | +
+34 04 | RCL 4
+02 | 2
+71 | x
+--
+31 | f
+04 | SIN
+34 03 | RCL 3
+71 | x
+33 08 | STO 8
+61 | +
+33 05 | STO 5
+24 | RTN
+23 | LBL
+13 | C
+34 06 | RCL 6
+34 01 | RCL 1
+71 | x
+34 07 | RCL 7
+34 02 | RCL 2
+71 | x
+61 | +
+34 08 | RCL 8
+51 | −
+33 06 | STO 6
+24 | RTN
+23 | LBL
+14 | D
+34 05 | RCL 5
+34 06 | RCL 6
+61 | +
+33 07 | STO 7
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP

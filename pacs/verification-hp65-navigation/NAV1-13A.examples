@@ -1,0 +1,19 @@
+# Published NAV1 printed pages [41, 42]; scan-checked keystrokes. Cards entered as printed (SAC1, SAC2, SAC3).
+# Example 1
+card pacs/cards-hp65-navigation/NAV1-13A1.prog
+keys 72 83 63 11 73 74 12 72 82 74 64 83 74 13
+expect 1028.1
+# Example 2
+card pacs/cards-hp65-navigation/NAV1-13A1.prog
+keys 72 83 63 11 73 74 12 72 82 74 64 83 74 13
+expect 1028.1
+card pacs/cards-hp65-navigation/NAV1-13A2.prog
+keys 53 63 41 62 82 11 73 53 12 13
+expect 1033.6
+# Example 3
+card pacs/cards-hp65-navigation/NAV1-13A1.prog
+keys 72 11 62 63 12 74 73 62 52 83 54 13
+expect 3240.9
+card pacs/cards-hp65-navigation/NAV1-13A3.prog
+keys 72 63 83 53 12
+expect 3225.1

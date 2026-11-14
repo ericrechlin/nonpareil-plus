@@ -1,0 +1,89 @@
+# Published SA1 printed pages [31, 32, 33, 35]; scan-checked keystrokes. Cards 07A1 then 07A2 per example.
+# Example 1 (p31)
+card pacs/cards-hp65-stress/SA1-07A1.prog
+keys 31 43 73 83 63 41 72 83 63 11 63 41 74 12
+expect 15.00
+keys 14
+expect 15.00
+keys 14
+expect 2.50
+keys 14
+expect 1.50
+keys 15
+expect 45.00
+keys 15
+expect 125.00
+card pacs/cards-hp65-stress/SA1-07A2.prog
+keys 11
+expect 11.25
+keys 11
+expect 31.25
+keys 12
+expect 0.00
+keys 13
+expect 11.25
+keys 13
+expect 31.25
+# Example 2 (pp32-33)
+card pacs/cards-hp65-stress/SA1-07A1.prog
+keys 31 43 72 41 64 11 73 41 72 82 12 52 41 83 63 11 72 62 41 72 12 72 74 83 63 41 53 83 63 11 72 41 72 63 12 14
+expect 49.00
+keys 14
+expect 6.54
+keys 14
+expect 5.19
+keys 15
+expect 2256.33
+keys 15
+expect 3676.33
+keys 34 54
+expect 1890.25
+keys 15
+expect 5932.67
+card pacs/cards-hp65-stress/SA1-07A2.prog
+keys 11
+expect 934.49
+keys 11
+expect 1580.00
+keys 34 74
+expect 225.61
+keys 12
+expect -17.48
+keys 13
+expect 863.46
+keys 13
+expect 1651.04
+keys 14
+expect 2514.49
+# Example 3 (p35)
+card pacs/cards-hp65-stress/SA1-07A1.prog
+keys 31 43 82 41 62 83 63 11 72 41 53 12 74 41 82 11 52 41 72 12 82 41 72 82 83 73 63 11 54 83 64 73 13 53 83 73 63 41 82 11 54 83 64 73 13 14
+expect 34.24
+keys 14
+expect 2.93
+keys 14
+expect 3.93
+keys 15
+expect 1215.95
+keys 15
+expect 747.01
+keys 34 54
+expect 0.00
+keys 15
+expect 1962.96
+card pacs/cards-hp65-stress/SA1-07A2.prog
+keys 11
+expect 686.79
+keys 11
+expect 452.82
+keys 34 74
+expect -394.56
+keys 12
+expect -36.74
+keys 13
+expect 981.34
+# p35 prints 158.57 here; the ROM shows 158.27, which the manual's own p35 values imply (J 1139.61 = 981.34 + I_xphi;
+# principal moments of 686.79/452.82/-394.56). Keyed, not asserted: see logs/SA1-07A-example3-p35-misprint-probe.log.
+keys 13
+keys 14
+expect 1139.61

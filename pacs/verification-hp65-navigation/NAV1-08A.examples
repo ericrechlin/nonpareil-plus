@@ -1,0 +1,26 @@
+# Published NAV1 printed page [26]; scan-checked keystrokes, keyed in order on one card load. f-1 D.MS+ is f-1 then the 2 key.
+card pacs/cards-hp65-navigation/NAV1-08A.prog
+# Example 1
+keys 74 82 41 72 62 82 11 73 41 63 73 41 72 73 12 13
+expect 30.1447
+keys 84
+expect 139.3808
+# Example 2
+keys 74 74 83 62 54 82 64 41 72 73 82 83 63 73 11 72 74 83 74 82 41 72 73 83 82 82 32 73 72 73 82 41 72 63 12 13
+expect 33.3751
+keys 84
+expect 120.2834
+keys 72 63 83 72 82 41 72 74 83 74 82 32 73 73 62 82 41 72 63 12 13
+expect 33.2521
+keys 84
+expect 120.5432
+keys 72 53 83 73 74 41 72 63 83 72 82 32 73 54 82 41 72 52 12 13
+expect 0.0000
+keys 84
+expect 33.2521
+keys 84
+expect 119.4901
+keys 72 54 83 63 63 41 72 53 83 73 74 32 73 74 63 63 41 73 82 12 13
+expect 33.5554
+keys 84
+expect 119.5214

@@ -1,0 +1,13 @@
+# Published NAV1 printed page [36]; scan-checked keystrokes. GC NAV (card NAV1-10A, admitted) first, then GC COMP, as printed.
+card pacs/cards-hp65-navigation/NAV1-10A.prog
+keys 72 73 62 63 83 73 11 72 73 62 73 82 83 72 42 12 74 74 62 53 83 53 11 72 73 82 82 52 83 72 12 13
+expect 6185.88
+keys 14
+expect 50.32
+card pacs/cards-hp65-navigation/NAV1-11A.prog
+keys 14
+expect 16034.0
+keys 13
+expect 4121.1
+keys 72 53 82 82 82 13
+expect 3941.6

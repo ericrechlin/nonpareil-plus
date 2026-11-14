@@ -1,0 +1,23 @@
+# Published SA1 printed pages [37, 38]; scan-checked keystrokes. Example 2 computes J on card 05A first, as printed.
+card pacs/cards-hp65-stress/SA1-08A.prog
+# Example 1 (p37)
+keys 72 82 82 82 82 11
+expect 0.00
+keys 62 83 53 14
+expect 0.00
+keys 73 13
+expect 0.00
+keys 12
+expect 24000.00
+# Example 2 (p38)
+card pacs/cards-hp65-stress/SA1-05A.prog
+keys 73 12 14
+expect 1.57
+card pacs/cards-hp65-stress/SA1-08A.prog
+keys 14 72 13 72 73 82 82 82 11 12
+expect 18849.56
+keys 72 73 81
+expect 1570.80
+# Example 3 (p38)
+keys 74 82 82 82 82 12 74 83 53 14 72 13 11
+expect 7894.74

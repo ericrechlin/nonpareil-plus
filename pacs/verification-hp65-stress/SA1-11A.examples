@@ -1,0 +1,18 @@
+# Published SA1 printed page [49]; scan-checked keystrokes. Printed "-10,000" and "16,266.67" appear in FIX 2 without separators.
+card pacs/cards-hp65-stress/SA1-11A.prog
+keys 72 41 72 82 82 82 82 11 73 41 72 63 82 12 72 83 82 82 13
+expect -10000.00
+keys 14
+expect 16266.67
+keys 72 83 73 63 13
+expect -5272.00
+keys 14
+expect 11538.67
+keys 72 83 52 63 13
+expect -1155.10
+keys 14
+expect 7421.77
+keys 73 83 82 82 13
+expect -150.00
+keys 14
+expect 6416.67

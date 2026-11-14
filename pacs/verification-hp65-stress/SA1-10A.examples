@@ -1,0 +1,8 @@
+# Published SA1 printed page [46]; scan-checked keystrokes.
+card pacs/cards-hp65-stress/SA1-10A.prog
+# Example 1 (p46); g 4 is g 1/x
+keys 54 83 74 11 54 14 74 73 35 62 15 13
+expect 669.60
+# Example 2 (p46)
+keys 62 11 72 82 82 82 14 72 63 82 82 82 12 15
+expect 0.13

@@ -1,0 +1,24 @@
+# Published SA1 printed pages [18, 19]; scan-checked keystrokes.
+card pacs/cards-hp65-stress/SA1-03A.prog
+# Example 1 (p18), point A
+keys 11 62 41 82 41 72 63 82 41 72 72 82 12 62 41 72 82 41 64 82 41 72 82 82 12 82 41 82 14
+expect 148.66
+keys 14
+expect -72.27
+keys 14
+expect -1047.08
+# Example 1 (p18), point B
+keys 82 41 72 82 14
+expect 148.66
+keys 14
+expect -72.27
+keys 14
+expect 368.95
+# Example 2 (p19)
+# The print omits the ENTER between "20" (end of line 1) and "20" (line 2); the figure gives 20 in at 20 deg (theta_r, r), keyed per the p17 table. See logs/SA1-03A-example2-keystroke-probe.log.
+keys 11 72 64 82 42 41 72 63 41 52 82 41 63 82 15 12 73 82 41 73 82 41 62 82 41 72 63 82 15 12 62 82 82 42 13 82 41 82 14
+expect 194.91
+keys 14
+expect -132.63
+keys 14
+expect -51.53

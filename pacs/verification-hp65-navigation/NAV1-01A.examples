@@ -1,0 +1,19 @@
+# Published NAV1 printed page [4]; scan-checked keystrokes. Output 0.00 after the input key per the p5 table.
+card pacs/cards-hp65-navigation/NAV1-01A.prog
+# Example 1
+keys 72 64 11
+expect 0.00
+keys 13
+expect 8.75
+# Example 2
+keys 73 52 13
+expect 0.00
+keys 12
+expect 162.00
+# Example 3
+keys 73 83 64 14
+expect 0.00
+keys 12
+expect 15797.90
+keys 74 81
+expect 5265.97

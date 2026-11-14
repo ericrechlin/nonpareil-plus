@@ -1,0 +1,104 @@
+# SA1-09A, printed p137 (PDF p139). Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+# Printed with no LBL A: A runs from the top of memory.
+33 04 | STO 4
+00 | 0
+35 21 | g x≠y
+24 | RTN
+24 | RTN
+34 02 | RCL 2
+34 03 | RCL 3
+71 | x
+34 01 | RCL 1
+81 | ÷
+34 05 | RCL 5
+81 | ÷
+33 04 | STO 4
+24 | RTN
+23 | LBL
+12 | B
+33 02 | STO 2
+00 | 0
+35 21 | g x≠y
+24 | RTN
+24 | RTN
+34 04 | RCL 4
+34 01 | RCL 1
+71 | x
+34 05 | RCL 5
+71 | x
+34 03 | RCL 3
+81 | ÷
+33 02 | STO 2
+24 | RTN
+23 | LBL
+13 | C
+33 03 | STO 3
+00 | 0
+35 21 | g x≠y
+--
+24 | RTN
+24 | RTN
+34 04 | RCL 4
+34 01 | RCL 1
+71 | x
+34 05 | RCL 5
+71 | x
+34 02 | RCL 2
+81 | ÷
+33 03 | STO 3
+24 | RTN
+23 | LBL
+14 | D
+33 01 | STO 1
+00 | 0
+35 21 | g x≠y
+24 | RTN
+24 | RTN
+34 02 | RCL 2
+34 03 | RCL 3
+71 | x
+34 04 | RCL 4
+34 05 | RCL 5
+71 | x
+81 | ÷
+33 01 | STO 1
+24 | RTN
+23 | LBL
+15 | E
+33 05 | STO 5
+00 | 0
+35 21 | g x≠y
+24 | RTN
+24 | RTN
+34 02 | RCL 2
+--
+34 03 | RCL 3
+71 | x
+34 04 | RCL 4
+34 01 | RCL 1
+71 | x
+81 | ÷
+33 05 | STO 5
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

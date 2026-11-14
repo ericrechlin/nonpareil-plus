@@ -1,0 +1,15 @@
+# Published SA1 printed page [42]; scan-checked keystrokes. Example 1 computes J on card 05A first, as printed.
+# Example 1 (p42)
+card pacs/cards-hp65-stress/SA1-05A.prog
+keys 74 41 53 81 12 14 21 83 62
+expect 0.0019
+card pacs/cards-hp65-stress/SA1-09A.prog
+keys 14 62 52 41 72 73 71 12 72 63 13 72 72 63 82 82 82 82 82 15 11
+expect 0.3789
+# g 2 is g PI
+keys 72 53 82 71 35 73 81
+expect 21.7105
+# Example 2 (p42) prints FIX 2 (0.01); DSP . 2 (display format only) returns to it after example 1's DSP . 4.
+keys 21 83 73
+keys 54 82 82 82 12 72 83 52 74 14 62 82 13 74 82 43 64 15 11
+expect 0.01

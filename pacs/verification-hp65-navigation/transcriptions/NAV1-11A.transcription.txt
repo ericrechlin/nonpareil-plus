@@ -1,0 +1,103 @@
+# NAV1-11A, printed p116 (PDF p118). Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+15 | E
+34 01 | RCL 1
+33 02 | STO 2
+35 07 | g x<>y
+33 01 | STO 1
+24 | RTN
+23 | LBL
+12 | B
+15 | E
+34 03 | RCL 3
+33 04 | STO 4
+35 07 | g x<>y
+33 03 | STO 3
+24 | RTN
+23 | LBL
+15 | E
+31 | f
+03 | →D.MS
+43 | EEX
+02 | 2
+81 | ÷
+32 | f-1
+03 | →D.MS
+24 | RTN
+23 | LBL
+13 | C
+15 | E
+33 08 | STO 8
+34 04 | RCL 4
+51 | -
+31 | f
+04 | SIN
+34 01 | RCL 1
+31 | f
+06 | TAN
+--
+71 | x
+34 08 | RCL 8
+34 03 | RCL 3
+51 | -
+31 | f
+04 | SIN
+34 02 | RCL 2
+31 | f
+06 | TAN
+71 | x
+51 | -
+34 03 | RCL 3
+34 04 | RCL 4
+51 | -
+31 | f
+04 | SIN
+81 | ÷
+32 | f-1
+06 | TAN
+23 | LBL
+01 | 1
+31 | f
+03 | →D.MS
+43 | EEX
+02 | 2
+71 | x
+32 | f-1
+03 | →D.MS
+21 | DSP
+83 | .
+01 | 1
+24 | RTN
+23 | LBL
+14 | D
+34 07 | RCL 7
+--
+01 | 1
+32 | f-1
+01 | R→P
+35 07 | g x<>y
+34 02 | RCL 2
+31 | f
+05 | COS
+71 | x
+32 | f-1
+05 | COS
+31 | f
+04 | SIN
+81 | ÷
+32 | f-1
+04 | SIN
+34 04 | RCL 4
+51 | -
+42 | CHS
+01 | 1
+32 | f-1
+01 | R→P
+31 | f
+01 | R→P
+35 07 | g x<>y
+22 | GTO
+01 | 1
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

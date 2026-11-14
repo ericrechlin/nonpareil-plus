@@ -1,0 +1,104 @@
+# SA1-12A1, printed p140 (PDF p142). Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+# Printed with no LBL A: A runs from the top of memory. ENTER is printed as an up-arrow.
+33 03 | STO 3
+35 08 | g R↓
+33 02 | STO 2
+35 08 | g R↓
+33 01 | STO 1
+24 | RTN
+23 | LBL
+12 | B
+33 07 | STO 7
+35 08 | g R↓
+33 06 | STO 6
+35 08 | g R↓
+33 05 | STO 5
+35 08 | g R↓
+33 04 | STO 4
+24 | RTN
+23 | LBL
+13 | C
+33 08 | STO 8
+15 | E
+34 08 | RCL 8
+35 07 | g x⇄y
+81 | ÷
+33 08 | STO 8
+24 | RTN
+23 | LBL
+14 | D
+33 08 | STO 8
+15 | E
+34 08 | RCL 8
+71 | x
+24 | RTN
+23 | LBL
+15 | E
+34 01 | RCL 1
+--
+41 | ENTER
+71 | x
+34 02 | RCL 2
+41 | ENTER
+71 | x
+61 | +
+35 00 | g LST X
+34 01 | RCL 1
+41 | ENTER
+71 | x
+51 | −
+81 | ÷
+34 07 | RCL 7
+81 | ÷
+34 02 | RCL 2
+41 | ENTER
+71 | x
+34 03 | RCL 3
+41 | ENTER
+71 | x
+61 | +
+35 00 | g LST X
+34 02 | RCL 2
+32 | f-1
+09 | √x
+51 | −
+81 | ÷
+34 05 | RCL 5
+81 | ÷
+61 | +
+34 06 | RCL 6
+34 07 | RCL 7
+81 | ÷
+51 | −
+34 04 | RCL 4
+--
+34 05 | RCL 5
+81 | ÷
+61 | +
+34 02 | RCL 2
+71 | x
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

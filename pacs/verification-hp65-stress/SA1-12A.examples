@@ -1,0 +1,37 @@
+# Published SA1 printed pages [54, 55]; scan-checked keystrokes. Cards 12A1 then 12A2 per example (p53 steps 1-11).
+# Example 1 (p54)
+card pacs/cards-hp65-stress/SA1-12A1.prog
+keys 83 52 63 41 83 54 74 52 63 41 72 83 72 73 63 11 83 74 41 74 82 43 64 41 83 74 41 74 82 43 64 12 63 82 82 82 14 21 83 63
+expect 0.00158
+card pacs/cards-hp65-stress/SA1-12A2.prog
+keys 11 21 83 73
+expect 22727.27
+keys 11
+expect 27727.27
+keys 12
+expect -22777.78
+keys 12
+expect -27777.78
+# Example 2 (p55)
+card pacs/cards-hp65-stress/SA1-12A1.prog
+keys 74 41 63 41 64 83 63 11 83 74 41 74 82 43 64 41 83 73 53 41 72 63 43 64 12 83 82 82 63 13
+expect 3802.98
+# p55 heads the stress keystrokes "using card SA 1-12A1" a second time; the p53 table (steps 10-11) and
+# example 1 (p54) compute the stresses on SA1-12A2, keyed here. See logs/SA1-12A-example2-card-probe.log.
+card pacs/cards-hp65-stress/SA1-12A2.prog
+keys 11
+expect 11023.13
+keys 11
+expect 14826.11
+keys 12
+expect -8081.33
+keys 12
+expect -11884.31
+keys 13
+expect 11023.13
+keys 13
+expect 15967.00
+keys 14
+expect -7016.50
+keys 14
+expect -11884.31

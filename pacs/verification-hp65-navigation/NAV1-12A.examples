@@ -1,0 +1,6 @@
+# Published NAV1 printed page [39]; scan-checked keystrokes. The manual's card name is NAV1-12B (no 12A).
+card pacs/cards-hp65-navigation/NAV1-12B.prog
+keys 74 64 63 52 83 52 11 52 63 62 73 83 73 12 62 63 74 54 83 72 11 72 73 54 83 53 12 62 52 82 82 13 14
+expect 3016.1
+keys 84
+expect 1856.9

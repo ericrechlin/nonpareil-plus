@@ -1,0 +1,15 @@
+# Published NAV1 printed pages [20, 22]; scan-checked keystrokes, keyed in order on one card load. Printed -1.9 is keyed 1.9 CHS.
+card pacs/cards-hp65-navigation/NAV1-07A.prog
+# Example 1
+keys 72 83 52 11 73 73 12 73 72 83 62 13
+expect 2735.25
+keys 84
+expect 0.45
+# Example 2
+keys 72 83 54 42 11 62 72 41 63 64 83 73 14
+expect 2595.50
+keys 84
+expect 0.43
+# Example 3
+keys 82 11 73 82 72 63 41 72 72 63 83 73 15
+expect 44.08
