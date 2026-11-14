@@ -1,0 +1,12 @@
+# Published Stat2 printed page [74]; scan-checked keystrokes ('...' = the printed data). Theta asserted in the default DEG mode only.
+card pacs/cards-hp65-stat2/Stat2-18A.prog
+keys 24 84 52 54 11 53 62 11 72 82 53 11 72 72 62 11 72 73 82 11 72 82 74 11 72 73 73 11 72 73 82 11
+expect 8.00
+keys 12
+expect 34.60
+keys 24 84 54 72 11 72 82 74 11 54 82 11 72 72 74 11 72 82 53 11 53 52 11 72 82 82 11 53 82 11 54 54 11 63 62 11
+expect 10.00
+keys 82 13 14
+expect 1.73
+keys 15
+expect 47.88

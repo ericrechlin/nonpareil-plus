@@ -1,0 +1,70 @@
+# Published Stat2 printed pages [50, 51]; scan-checked keystrokes. Fixed-model path, then the printed mixed-model alternative (B).
+card pacs/cards-hp65-stat2/Stat2-12A1.prog
+keys 31 43 62 11 52 11 63 11 12
+expect 16.00
+keys 73 11 74 11 73 11 12
+expect 7.00
+keys 63 11 64 11 62 11 12
+expect 15.00
+keys 13
+expect 38.00
+keys 54 11 53 11 53 11 12
+expect 25.00
+keys 53 11 52 11 63 11 12
+expect 20.00
+keys 72 82 11 53 11 52 11 12
+expect 25.00
+keys 13
+expect 70.00
+keys 72 64 14 73 63 14 15
+expect 41.00
+keys 52 14 73 82 14 15
+expect 27.00
+keys 72 63 14 73 63 14 15
+expect 40.00
+card pacs/cards-hp65-stat2/Stat2-12A2.prog
+keys 73 84 74 84 74 84 11
+expect 96.00
+keys 12
+expect 56.89
+keys 13
+expect 20.33
+keys 14
+expect 1.44
+keys 15
+expect 17.33
+card pacs/cards-hp65-stat2/Stat2-12A3.prog
+keys 11
+expect 56.89
+keys 84
+expect 39.38
+keys 84
+expect 1.00
+keys 84
+expect 12.00
+keys 12
+expect 78.77
+keys 84
+expect 1.00
+keys 84
+expect 2.00
+keys 13
+expect 10.17
+keys 84
+expect 7.04
+keys 84
+expect 2.00
+keys 84
+expect 12.00
+keys 14
+expect 0.72
+keys 84
+expect 0.50
+keys 84
+expect 2.00
+keys 84
+expect 12.00
+keys 15
+expect 1.44
+keys 84
+expect 12.00

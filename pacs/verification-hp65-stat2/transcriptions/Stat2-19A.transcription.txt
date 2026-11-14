@@ -1,0 +1,103 @@
+# Stat2-19A, printed p151 (PDF p153). # Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+23 | LBL
+11 | A
+00 | 0
+33 01 | STO 1
+33 02 | STO 2
+33 03 | STO 3
+33 04 | STO 4
+33 05 | STO 5
+24 | RTN
+23 | LBL
+12 | B
+33 | STO
+61 | +
+02 | 2
+34 01 | RCL 1
+01 | 1
+61 | +
+33 01 | STO 1
+24 | RTN
+23 | LBL
+13 | C
+34 01 | RCL 1
+33 | STO
+61 | +
+05 | 5
+34 02 | RCL 2
+32 | f-1
+09 | √x
+35 07 | g x<>y
+81 | ÷
+33 | STO
+61 | +
+03 | 3
+34 04 | RCL 4
+01 | 1
+--
+61 | +
+33 04 | STO 4
+00 | 0
+33 01 | STO 1
+33 02 | STO 2
+34 04 | RCL 4
+24 | RTN
+23 | LBL
+14 | D
+34 03 | RCL 3
+04 | 4
+71 | x
+34 05 | RCL 5
+81 | ÷
+34 05 | RCL 5
+01 | 1
+61 | +
+81 | ÷
+35 00 | g LST X
+51 | -
+03 | 3
+71 | x
+24 | RTN
+23 | LBL
+15 | E
+34 04 | RCL 4
+01 | 1
+51 | -
+24 | RTN
+23 | LBL
+01 | 1
+33 | STO
+51 | -
+02 | 2
+34 01 | RCL 1
+--
+01 | 1
+51 | -
+33 01 | STO 1
+84 | R/S
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

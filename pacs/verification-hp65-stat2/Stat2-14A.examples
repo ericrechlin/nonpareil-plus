@@ -1,0 +1,68 @@
+# Published Stat2 printed pages [63, 64]; scan-checked keystrokes. Card 2's elided pairs ('...') are the printed table rows i=2,3.
+card pacs/cards-hp65-stat2/Stat2-14A1.prog
+keys 31 43 74 11 73 11 72 11 73 11 12
+expect 8.00
+keys 62 11 74 11 74 11 63 11 12
+expect 15.00
+keys 72 11 73 11 74 11 72 11 12
+expect 7.00
+keys 13
+expect 17.00
+keys 13
+expect 9.50
+keys 13
+expect 7.50
+keys 14
+expect 2.00
+keys 14
+expect 9.00
+keys 14
+expect 5.70
+keys 31 43 72 82 11 53 11 53 11 72 72 11 12
+expect 37.00
+keys 72 73 11 72 73 11 72 82 11 72 74 11 12
+expect 47.00
+keys 64 11 63 11 53 11 52 11 12
+expect 26.00
+keys 13
+expect 71.67
+keys 13
+expect 55.17
+keys 13
+expect 16.50
+keys 14
+expect 2.00
+keys 14
+expect 9.00
+keys 14
+expect 15.05
+card pacs/cards-hp65-stat2/Stat2-14A2.prog
+keys 31 43 74 41 72 82 11 73 41 53 11 72 41 53 11 73 41 72 72 11 12
+expect 1.00
+keys 62 41 72 73 11 74 41 72 73 11 74 41 72 82 11 63 41 72 74 11 12
+expect 2.00
+keys 72 41 64 11 73 41 63 11 74 41 53 11 72 41 52 11 12
+expect 3.00
+keys 13
+expect 27.00
+keys 13
+expect 20.75
+keys 13
+expect 6.25
+card pacs/cards-hp65-stat2/Stat2-14A3.prog
+keys 72 52 41 52 72 83 64 52 11
+expect 28.79
+keys 52 83 63 41 72 64 83 63 11
+expect 11.29
+keys 11
+expect 17.50
+keys 12
+expect 8.75
+keys 12
+expect 1.41
+keys 13
+expect 6.20
+keys 14
+expect 2.00
+keys 14
+expect 8.00
