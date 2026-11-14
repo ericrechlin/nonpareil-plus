@@ -1,0 +1,7 @@
+# Published Fin1 printed page [19]; scan-checked keystrokes (iterative B).
+card pacs/cards-hp65-finance/Fin1-07A.prog
+keys 72 53 82 13 72 63 41 72 73 71 11 62 63 82 82 82 15 12
+wait 60000000
+expect 0.35
+keys 72 73 71
+expect 4.19

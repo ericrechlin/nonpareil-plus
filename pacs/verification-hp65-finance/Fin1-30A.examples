@@ -1,0 +1,41 @@
+# Published Fin1 printed pages [86, 87]; printed keystrokes. Chains calendar cards Fin1-29A (30/360) and
+# Fin1-28A (actual) exactly as printed; their C stores the remaining coupon periods in R1 and DT1 is retained.
+# Problem 1: program 29, 1.011972 A 3.061978 B C -> 2225.00; program 30, 3 B 10 C E -> 68.29
+card pacs/cards-hp65-finance/Fin1-29A.prog
+keys 72 83 82 72 72 54 52 73 11 74 83 82 64 72 54 52 53 12 13
+wait 20000000
+expect 2225.00
+card pacs/cards-hp65-finance/Fin1-30A.prog
+keys 74 12 72 82 13 15
+expect 68.29
+# Problem 2: program 28, 3.061978 B C -> 2256.00 (settlement date retained); program 30 -> 68.31
+card pacs/cards-hp65-finance/Fin1-28A.prog
+keys 74 83 82 64 72 54 52 53 12 13
+wait 20000000
+expect 2256.00
+card pacs/cards-hp65-finance/Fin1-30A.prog
+keys 74 12 72 82 13 15
+expect 68.31
+# Problem 3: price-to-call; program 28, 3.061975 B C -> 1160.00; program 30, 3 B 10 C 102 D E -> 82.81
+card pacs/cards-hp65-finance/Fin1-28A.prog
+keys 74 83 82 64 72 54 52 63 12 13
+wait 20000000
+expect 1160.00
+card pacs/cards-hp65-finance/Fin1-30A.prog
+keys 74 12 72 82 13 72 82 73 14 15
+expect 82.81
+# Problem 4: annual coupon; program 29, 3.011974 A 2.011984 B C -> 3570.00; 360 ÷ -> 9.92
+card pacs/cards-hp65-finance/Fin1-29A.prog
+keys 74 83 82 72 72 54 52 62 11 73 83 82 72 72 54 53 62 12 13
+wait 20000000
+expect 3570.00
+keys 74 64 82 81
+expect 9.92
+# Entering the Bond Price program does not affect the display: 9.92; A -> 9.92
+card pacs/cards-hp65-finance/Fin1-30A.prog
+expect 9.92
+keys 11
+expect 9.92
+# 5 ENTER 2 x B 5.5 ENTER 2 x C E -> 96.24
+keys 63 41 73 71 12 63 83 63 41 73 71 13 15
+expect 96.24

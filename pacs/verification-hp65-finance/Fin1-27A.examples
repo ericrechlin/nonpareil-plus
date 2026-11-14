@@ -1,0 +1,28 @@
+# Published Fin1 printed pages [78, 79]; scan-checked keystrokes ($375,000, salvage $30,000, 40 years, factor 1.5).
+# The printed example chains program 27, then program 26 (Fin1-26A), then program 24 (Fin1-24A).
+card pacs/cards-hp65-finance/Fin1-27A.prog
+keys 74 52 63 82 82 82 11 74 82 82 82 82 12 62 82 13 72 83 63 14 15
+wait 60000000
+expect 18.00
+keys 15
+expect 22.00
+keys 15
+expect 188471.01
+# Now enter program 26.
+card pacs/cards-hp65-finance/Fin1-26A.prog
+keys 72 53 14 15
+expect 7343.03
+keys 15
+expect 158471.01
+keys 15
+expect 188471.01
+keys 15
+expect 186528.99
+# Now enter program 24.
+card pacs/cards-hp65-finance/Fin1-24A.prog
+keys 72 53 53 62 52 72 83 82 72 11 73 73 13 72 14 15
+expect 7203.23
+keys 15
+expect 151267.78
+keys 15
+expect 181267.78

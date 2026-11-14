@@ -1,0 +1,11 @@
+# Published Fin1 printed page [101]; printed keystrokes. Successive D presses reach the three printed LBL D in turn.
+card pacs/cards-hp65-finance/Fin1-35A.prog
+# A 1 B 52.5 C 2 B 55.25 C 4 B 61 C D -> 49.96 (b)
+keys 11 72 12 63 73 83 63 13 73 12 63 63 83 73 63 13 62 12 64 72 13 14
+expect 49.96
+keys 14
+expect 0.05
+keys 14
+expect 1.00
+keys 63 15
+expect 64.14

@@ -1,0 +1,103 @@
+# Fin1-21A1, printed p152 (PDF p154). # Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+31 | f
+43 | REG
+32 | f-1
+51 | SF1
+02 | 2
+71 | x
+33 02 | STO 2
+33 01 | STO 1
+02 | 2
+81 | ÷
+24 | RTN
+23 | LBL
+12 | B
+15 | E
+33 | STO
+61 | +
+03 | 3
+35 08 | g R↓
+24 | RTN
+23 | LBL
+12 | B
+15 | E
+33 | STO
+61 | +
+04 | 4
+35 08 | g R↓
+24 | RTN
+23 | LBL
+12 | B
+15 | E
+33 | STO
+61 | +
+05 | 5
+35 08 | g R↓
+24 | RTN
+--
+23 | LBL
+12 | B
+15 | E
+33 | STO
+61 | +
+06 | 6
+35 08 | g R↓
+24 | RTN
+23 | LBL
+12 | B
+15 | E
+33 | STO
+61 | +
+07 | 7
+35 08 | g R↓
+24 | RTN
+23 | LBL
+12 | B
+15 | E
+33 | STO
+61 | +
+08 | 8
+34 01 | RCL 1
+43 | EEX
+05 | 5
+81 | ÷
+33 01 | STO 1
+31 | f
+51 | SF1
+35 09 | g R↑
+24 | RTN
+23 | LBL
+15 | E
+41 | ENTER
+33 | STO
+--
+61 | +
+09 | 9
+34 01 | RCL 1
+81 | ÷
+31 | f
+61 | TF1
+31 | f
+83 | INT
+24 | RTN
+23 | LBL
+13 | C
+41 | ENTER
+33 | STO
+81 | ÷
+09 | 9
+34 02 | RCL 2
+81 | ÷
+33 01 | STO 1
+34 | RCL
+09 | 9
+83 | .
+01 | 1
+71 | x
+83 | .
+09 | 9
+61 | +
+33 02 | STO 2
+35 09 | g R↑
+24 | RTN
+35 01 | g NOP

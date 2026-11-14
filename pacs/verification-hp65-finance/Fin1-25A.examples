@@ -1,0 +1,22 @@
+# Published Fin1 printed pages [69, 70]; scan-checked keystrokes ($375,000, salvage $30,000, 40-year life; years 1 and 15).
+card pacs/cards-hp65-finance/Fin1-25A.prog
+keys 74 52 63 82 82 82 11 74 82 82 82 82 12 62 82 13 72 14 15
+expect 16829.27
+keys 15
+expect 328170.73
+keys 15
+expect 358170.73
+keys 15
+expect 16829.27
+keys 15
+expect 2.00
+keys 72 63 14 15
+expect 10939.02
+keys 15
+expect 136737.80
+keys 15
+expect 166737.80
+keys 15
+expect 208262.20
+keys 15
+expect 16.00

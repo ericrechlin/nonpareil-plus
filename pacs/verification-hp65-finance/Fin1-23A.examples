@@ -1,0 +1,18 @@
+# Published Fin1 printed pages [61, 62]; scan-checked keystrokes ($260,000 investment at 9%, 10 cash flows).
+card pacs/cards-hp65-finance/Fin1-23A.prog
+keys 73 64 82 82 82 82 11 54 12 72 82 82 82 42 14
+expect -260917.43
+keys 73 13 82 14
+expect -260917.43
+keys 15
+expect 3.00
+keys 73 74 82 82 82 14
+expect -244623.65
+keys 73 53 82 82 82 14
+expect -226425.57
+keys 62 13 74 82 82 82 82 14
+expect -163257.70
+keys 15
+expect 9.00
+keys 73 63 82 82 82 82 14
+expect -57655.00

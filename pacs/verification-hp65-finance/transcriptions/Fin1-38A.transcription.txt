@@ -1,0 +1,104 @@
+# Fin1-38A, printed p170 (PDF p172). # Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+# Four LBL E are printed (at steps 22, 42, 46, 51). Column 1 rows 29-35 KEYS print lighter but are legible.
+23 | LBL
+11 | A
+44 | CLX
+33 01 | STO 1
+33 02 | STO 2
+33 03 | STO 3
+33 04 | STO 4
+33 05 | STO 5
+24 | RTN
+23 | LBL
+12 | B
+33 01 | STO 1
+24 | RTN
+23 | LBL
+13 | C
+33 02 | STO 2
+24 | RTN
+23 | LBL
+14 | D
+33 03 | STO 3
+24 | RTN
+23 | LBL
+15 | E
+34 02 | RCL 2
+34 03 | RCL 3
+71 | x
+41 | ENTER
+41 | ENTER
+34 01 | RCL 1
+43 | EEX
+02 | 2
+81 | ÷
+71 | x
+51 | -
+33 | STO
+--
+61 | +
+04 | 4
+33 | STO
+61 | +
+05 | 5
+24 | RTN
+23 | LBL
+15 | E
+34 04 | RCL 4
+24 | RTN
+23 | LBL
+15 | E
+44 | CLX
+33 04 | STO 4
+24 | RTN
+23 | LBL
+15 | E
+34 05 | RCL 5
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+--
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

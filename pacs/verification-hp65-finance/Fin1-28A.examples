@@ -1,0 +1,8 @@
+# Published Fin1 printed page [81]; scan-checked keystrokes (Feb 1 1965 to Nov 7 1989, then to Mar 15 1991).
+card pacs/cards-hp65-finance/Fin1-28A.prog
+keys 73 83 82 72 72 54 64 63 11 72 72 83 82 52 72 54 53 54 12 13
+wait 20000000
+expect 9045.00
+keys 74 83 72 63 72 54 54 72 12 13
+wait 20000000
+expect 9538.00

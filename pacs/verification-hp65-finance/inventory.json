@@ -1,0 +1,520 @@
+{
+  "pac_id": "finance",
+  "pac_name": "HP-65 Finance Pac 1",
+  "short_name": "HP65 Fin1",
+  "side_prefix": "Fin1",
+  "manual_url": "https://literature.hpcalc.org/community/hp65-pac-finance-en.pdf",
+  "manual_sha256": "e3d6c6ddb1eebc401d009b31bee3a414ff9cec38912631a6c4d8e203ce92304c",
+  "manual_bytes": 61330924,
+  "pdf_page_offset": 2,
+  "column_lengths": [
+    35,
+    35,
+    30
+  ],
+  "listing_layout": "keys-first",
+  "program_count": 38,
+  "listing_side_count": 40,
+  "source_search": "No archived HP-65 Finance Pac 1 program bytes known to this check (Teenix HP65.zip: AV, Math1, EE1, Standard, Demo; hp65-cards.zip: Standard/EE1). Primary manual listings are the only source.",
+  "programs": [
+    {
+      "number": 1,
+      "title": "Compound Amount",
+      "manual_instruction_page": 6,
+      "side_ids": [
+        "Fin1-01A"
+      ],
+      "manual_listing_pages": [
+        131
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 2,
+      "title": "Direct Reduction Loan; Solve for n, PMT or PV",
+      "manual_instruction_page": 8,
+      "side_ids": [
+        "Fin1-02A"
+      ],
+      "manual_listing_pages": [
+        132
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 3,
+      "title": "Direct Reduction Loan; Solve for i",
+      "manual_instruction_page": 10,
+      "side_ids": [
+        "Fin1-03A"
+      ],
+      "manual_listing_pages": [
+        133
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 4,
+      "title": "Direct Reduction Loan with Balloon Payment; Solve for n, PMT, PV or BAL",
+      "manual_instruction_page": 12,
+      "side_ids": [
+        "Fin1-04A"
+      ],
+      "manual_listing_pages": [
+        134
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 5,
+      "title": "Direct Reduction Loan with Balloon Payment; Solve for i",
+      "manual_instruction_page": 14,
+      "side_ids": [
+        "Fin1-05A"
+      ],
+      "manual_listing_pages": [
+        135
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 6,
+      "title": "Sinking Fund; Solve for n, PMT or FV",
+      "manual_instruction_page": 16,
+      "side_ids": [
+        "Fin1-06A"
+      ],
+      "manual_listing_pages": [
+        136
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 7,
+      "title": "Sinking Fund; Solve for i",
+      "manual_instruction_page": 18,
+      "side_ids": [
+        "Fin1-07A"
+      ],
+      "manual_listing_pages": [
+        137
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 8,
+      "title": "Periodic Savings, Annuity Due; Solve for n, PMT or FV",
+      "manual_instruction_page": 20,
+      "side_ids": [
+        "Fin1-08A"
+      ],
+      "manual_listing_pages": [
+        138
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 9,
+      "title": "Periodic Savings, Annuity Due; Solve for i",
+      "manual_instruction_page": 22,
+      "side_ids": [
+        "Fin1-09A"
+      ],
+      "manual_listing_pages": [
+        139
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 10,
+      "title": "Present Value, Annuity Due; Solve for n, PMT or PV",
+      "manual_instruction_page": 24,
+      "side_ids": [
+        "Fin1-10A"
+      ],
+      "manual_listing_pages": [
+        140
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 11,
+      "title": "Present Value, Annuity Due; Solve for i",
+      "manual_instruction_page": 26,
+      "side_ids": [
+        "Fin1-11A"
+      ],
+      "manual_listing_pages": [
+        141
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 12,
+      "title": "Present Value, Annuity Due with Balloon; Solve for n, PMT, PV or BAL",
+      "manual_instruction_page": 28,
+      "side_ids": [
+        "Fin1-12A"
+      ],
+      "manual_listing_pages": [
+        142
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 13,
+      "title": "Present Value, Annuity Due with Balloon; Solve for i",
+      "manual_instruction_page": 30,
+      "side_ids": [
+        "Fin1-13A"
+      ],
+      "manual_listing_pages": [
+        143
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 14,
+      "title": "Savings - Compounding Periods Different from Payment Periods",
+      "manual_instruction_page": 32,
+      "side_ids": [
+        "Fin1-14A"
+      ],
+      "manual_listing_pages": [
+        144
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 15,
+      "title": "Nominal to Effective / Effective to Nominal Rate Conversion",
+      "manual_instruction_page": 36,
+      "side_ids": [
+        "Fin1-15A"
+      ],
+      "manual_listing_pages": [
+        145
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 16,
+      "title": "Direct Reduction Loan; Accumulated Interest / Remaining Balance",
+      "manual_instruction_page": 40,
+      "side_ids": [
+        "Fin1-16A"
+      ],
+      "manual_listing_pages": [
+        146
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 17,
+      "title": "Direct Reduction Loan; Amortization Schedule",
+      "manual_instruction_page": 42,
+      "side_ids": [
+        "Fin1-17A"
+      ],
+      "manual_listing_pages": [
+        147
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 18,
+      "title": "Add-On Rate Installment Loan",
+      "manual_instruction_page": 46,
+      "side_ids": [
+        "Fin1-18A1",
+        "Fin1-18A2"
+      ],
+      "manual_listing_pages": [
+        148,
+        149
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 19,
+      "title": "Constant Payment to Principal Loan Amortization Schedule",
+      "manual_instruction_page": 48,
+      "side_ids": [
+        "Fin1-19A"
+      ],
+      "manual_listing_pages": [
+        150
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 20,
+      "title": "Interest Rebate - Rule of 78's",
+      "manual_instruction_page": 52,
+      "side_ids": [
+        "Fin1-20A"
+      ],
+      "manual_listing_pages": [
+        151
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 21,
+      "title": "Internal Rate of Return; up to 12 Cash Flows",
+      "manual_instruction_page": 54,
+      "side_ids": [
+        "Fin1-21A1",
+        "Fin1-21A2"
+      ],
+      "manual_listing_pages": [
+        152,
+        153
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 22,
+      "title": "Internal Rate of Return; up to 7 Cash Flows",
+      "manual_instruction_page": 58,
+      "side_ids": [
+        "Fin1-22A"
+      ],
+      "manual_listing_pages": [
+        154
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 23,
+      "title": "Discounted Cash Flow Analysis - Net Present Value",
+      "manual_instruction_page": 60,
+      "side_ids": [
+        "Fin1-23A"
+      ],
+      "manual_listing_pages": [
+        155
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 24,
+      "title": "Straight Line Depreciation Schedule",
+      "manual_instruction_page": 64,
+      "side_ids": [
+        "Fin1-24A"
+      ],
+      "manual_listing_pages": [
+        156
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 25,
+      "title": "Sum-of-the-Years' Digits Depreciation Schedule",
+      "manual_instruction_page": 68,
+      "side_ids": [
+        "Fin1-25A"
+      ],
+      "manual_listing_pages": [
+        157
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 26,
+      "title": "Variable Rate Declining Balance Depreciation Schedule",
+      "manual_instruction_page": 72,
+      "side_ids": [
+        "Fin1-26A"
+      ],
+      "manual_listing_pages": [
+        158
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 27,
+      "title": "Crossover Point - Declining Balance to Straight Line",
+      "manual_instruction_page": 76,
+      "side_ids": [
+        "Fin1-27A"
+      ],
+      "manual_listing_pages": [
+        159
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 28,
+      "title": "Days Between Dates (Actual)",
+      "manual_instruction_page": 80,
+      "side_ids": [
+        "Fin1-28A"
+      ],
+      "manual_listing_pages": [
+        160
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 29,
+      "title": "Days Between Dates (30/360 Basis)",
+      "manual_instruction_page": 82,
+      "side_ids": [
+        "Fin1-29A"
+      ],
+      "manual_listing_pages": [
+        161
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 30,
+      "title": "Bond Price",
+      "manual_instruction_page": 84,
+      "side_ids": [
+        "Fin1-30A"
+      ],
+      "manual_listing_pages": [
+        162
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 31,
+      "title": "Bond Yield (One or More Remaining Coupon Periods)",
+      "manual_instruction_page": 88,
+      "side_ids": [
+        "Fin1-31A"
+      ],
+      "manual_listing_pages": [
+        163
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 32,
+      "title": "Bond Yield (Less than One Remaining Coupon Period)",
+      "manual_instruction_page": 92,
+      "side_ids": [
+        "Fin1-32B"
+      ],
+      "manual_listing_pages": [
+        164
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples",
+      "listing_page_note": "The listing and card are designated FIN1-32B (not A) in the manual."
+    },
+    {
+      "number": 33,
+      "title": "Accrued Simple Interest",
+      "manual_instruction_page": 94,
+      "side_ids": [
+        "Fin1-33A"
+      ],
+      "manual_listing_pages": [
+        165
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 34,
+      "title": "Linear Regression (Trend Line)",
+      "manual_instruction_page": 96,
+      "side_ids": [
+        "Fin1-34A"
+      ],
+      "manual_listing_pages": [
+        166
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 35,
+      "title": "Exponential Curve Fit (Growth Curve)",
+      "manual_instruction_page": 100,
+      "side_ids": [
+        "Fin1-35A"
+      ],
+      "manual_listing_pages": [
+        167
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 36,
+      "title": "Total, Average, and Percent of Total",
+      "manual_instruction_page": 102,
+      "side_ids": [
+        "Fin1-36A"
+      ],
+      "manual_listing_pages": [
+        168
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 37,
+      "title": "Moving Averages",
+      "manual_instruction_page": 104,
+      "side_ids": [
+        "Fin1-37A"
+      ],
+      "manual_listing_pages": [
+        169
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 38,
+      "title": "Invoicing",
+      "manual_instruction_page": 106,
+      "side_ids": [
+        "Fin1-38A"
+      ],
+      "manual_listing_pages": [
+        170
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    }
+  ]
+}

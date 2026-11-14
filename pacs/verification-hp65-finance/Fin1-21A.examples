@@ -1,0 +1,7 @@
+# Published Fin1 printed page [56]; scan-checked keystrokes (income property IRR, 10 cash flows; iterative A on card 2).
+card pacs/cards-hp65-finance/Fin1-21A1.prog
+keys 74 72 72 62 82 64 11 62 64 62 73 74 12 62 82 52 72 82 12 74 64 64 74 53 12 74 62 82 54 52 12 74 73 62 53 63 12 73 74 72 54 54 12 73 72 64 72 73 12 73 82 82 74 52 12 72 53 62 64 82 12 74 72 72 62 82 64 12 73 63 82 82 82 82 13
+card pacs/cards-hp65-finance/Fin1-21A2.prog
+keys 11
+wait 60000000
+expect 13.98

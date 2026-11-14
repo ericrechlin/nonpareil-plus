@@ -1,0 +1,68 @@
+[
+  {
+    "number": 14,
+    "example_pages": [
+      33,
+      34
+    ],
+    "examples": 4,
+    "labels": {
+      "Fin1-14A": {
+        "A": "#PAY,P/C",
+        "B": "i",
+        "C": "PMT",
+        "E": "FV"
+      }
+    }
+  },
+  {
+    "number": 15,
+    "example_pages": [
+      37,
+      38
+    ],
+    "examples": 2,
+    "labels": {
+      "Fin1-15A": {
+        "A": "C/YR",
+        "B": "NOM",
+        "C": "EFF",
+        "D": "NOM(cont)",
+        "E": "EFF(cont)"
+      }
+    }
+  },
+  {
+    "number": 16,
+    "example_pages": [
+      41
+    ],
+    "examples": 1,
+    "labels": {
+      "Fin1-16A": {
+        "A": "J,K",
+        "B": "i",
+        "C": "PMT",
+        "D": "PV",
+        "E": "INT,BAL"
+      }
+    }
+  },
+  {
+    "number": 17,
+    "example_pages": [
+      43,
+      44
+    ],
+    "examples": 1,
+    "labels": {
+      "Fin1-17A": {
+        "A": "K",
+        "B": "i",
+        "C": "PMT",
+        "D": "PV",
+        "E": "SKED"
+      }
+    }
+  }
+]

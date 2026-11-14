@@ -1,0 +1,7 @@
+# Published Fin1 printed page [17]; scan-checked keystrokes.
+card pacs/cards-hp65-finance/Fin1-06A.prog
+keys 63 82 82 82 82 15 74 41 62 71 11
+keys 52 41 62 81 12 13
+expect 3780.69
+keys 72 73 82 82 82 13 63 11 64 12 15
+expect 67645.12

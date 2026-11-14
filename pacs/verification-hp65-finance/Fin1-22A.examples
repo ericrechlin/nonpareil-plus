@@ -1,0 +1,7 @@
+# Published Fin1 printed page [59]; scan-checked keystrokes (shopping center, 6 semi-annual cash flows; iterative C).
+card pacs/cards-hp65-finance/Fin1-22A.prog
+keys 82 11 54 82 82 82 11 72 72 82 82 82 11 72 72 82 82 82 11 72 74 82 82 82 11 73 72 73 82 82 82 11 73 82 82 82 82 82 12 13
+wait 60000000
+expect 4.53
+keys 73 71
+expect 9.06

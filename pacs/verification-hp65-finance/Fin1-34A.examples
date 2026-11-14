@@ -1,0 +1,19 @@
+# Published Fin1 printed page [98]; printed keystrokes. Successive D presses reach the three printed LBL D in turn.
+card pacs/cards-hp65-finance/Fin1-34A.prog
+# A 70.8 B 10100 C 60 B 8219 C 85 B 15000 C D -> -8676.69 (b)
+keys 11 52 82 83 53 12 72 82 72 82 82 13 64 82 12 53 73 72 54 13 53 63 12 72 63 82 82 82 13 14
+expect -8676.69
+keys 14
+expect 275.02
+keys 14
+expect 0.97
+keys 64 63 15
+expect 9199.54
+keys 63 82 15
+expect 5074.25
+# Second problem: 75.2 B 11120 C 67 B 9500 C D (display not printed)
+keys 52 63 83 73 12 72 72 72 73 82 13 64 52 12 54 63 82 82 13 14
+keys 64 63 15
+expect 9011.21
+keys 63 82 15
+expect 4973.51

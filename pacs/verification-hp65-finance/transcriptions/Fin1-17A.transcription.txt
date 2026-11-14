@@ -1,0 +1,103 @@
+# Fin1-17A, printed p147 (PDF p149). # Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+23 | LBL
+11 | A
+33 01 | STO 1
+24 | RTN
+23 | LBL
+12 | B
+43 | EEX
+02 | 2
+81 | ÷
+33 02 | STO 2
+35 00 | g LST X
+71 | x
+24 | RTN
+23 | LBL
+13 | C
+33 03 | STO 3
+24 | RTN
+23 | LBL
+14 | D
+33 04 | STO 4
+24 | RTN
+23 | LBL
+15 | E
+01 | 1
+34 02 | RCL 2
+61 | +
+33 08 | STO 8
+34 01 | RCL 1
+42 | CHS
+35 | g
+05 | y^x
+33 06 | STO 6
+01 | 1
+51 | -
+34 02 | RCL 2
+--
+81 | ÷
+34 03 | RCL 3
+71 | x
+34 04 | RCL 4
+61 | +
+34 06 | RCL 6
+81 | ÷
+33 05 | STO 5
+34 08 | RCL 8
+34 01 | RCL 1
+01 | 1
+51 | -
+42 | CHS
+35 | g
+05 | y^x
+33 06 | STO 6
+01 | 1
+51 | -
+34 02 | RCL 2
+81 | ÷
+34 03 | RCL 3
+71 | x
+34 04 | RCL 4
+61 | +
+34 06 | RCL 6
+81 | ÷
+42 | CHS
+34 05 | RCL 5
+61 | +
+42 | CHS
+33 07 | STO 7
+34 03 | RCL 3
+35 07 | g x<>y
+51 | -
+24 | RTN
+--
+23 | LBL
+15 | E
+34 07 | RCL 7
+24 | RTN
+23 | LBL
+15 | E
+34 05 | RCL 5
+24 | RTN
+23 | LBL
+15 | E
+34 01 | RCL 1
+34 03 | RCL 3
+71 | x
+34 04 | RCL 4
+34 05 | RCL 5
+51 | -
+51 | -
+24 | RTN
+23 | LBL
+15 | E
+34 01 | RCL 1
+01 | 1
+61 | +
+33 01 | STO 1
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

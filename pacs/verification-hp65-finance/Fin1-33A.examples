@@ -1,0 +1,11 @@
+# Published Fin1 printed page [95]; printed keystrokes.
+card pacs/cards-hp65-finance/Fin1-33A.prog
+# 30000 C 8 B 90 A D -> 600.00 (interest, 360-day basis)
+keys 74 82 82 82 82 13 53 12 54 82 11 14
+expect 600.00
+keys 61
+expect 30600.00
+keys 15
+expect 591.78
+keys 61
+expect 30591.78

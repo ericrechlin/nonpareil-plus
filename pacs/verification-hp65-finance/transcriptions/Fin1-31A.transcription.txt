@@ -1,0 +1,104 @@
+# Fin1-31A, printed p163 (PDF p165). # Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+# No LBL A is printed: A starts at the top of memory.
+42 | CHS
+33 01 | STO 1
+42 | CHS
+24 | RTN
+23 | LBL
+12 | B
+43 | EEX
+02 | 2
+33 03 | STO 3
+35 08 | g R↓
+33 04 | STO 4
+24 | RTN
+23 | LBL
+13 | C
+33 05 | STO 5
+24 | RTN
+23 | LBL
+14 | D
+33 03 | STO 3
+24 | RTN
+23 | LBL
+15 | E
+11 | A
+34 01 | RCL 1
+31 | f
+83 | INT
+81 | ÷
+34 04 | RCL 4
+02 | 2
+81 | ÷
+34 05 | RCL 5
+81 | ÷
+33 07 | STO 7
+23 | LBL
+01 | 1
+--
+01 | 1
+34 03 | RCL 3
+34 05 | RCL 5
+81 | ÷
+01 | 1
+34 07 | RCL 7
+61 | +
+34 01 | RCL 1
+35 | g
+05 | y^x
+33 06 | STO 6
+71 | x
+51 | -
+34 07 | RCL 7
+71 | x
+01 | 1
+34 06 | RCL 6
+51 | -
+81 | ÷
+34 04 | RCL 4
+02 | 2
+81 | ÷
+34 05 | RCL 5
+81 | ÷
+51 | -
+33 | STO
+51 | -
+07 | 7
+35 | g
+06 | ABS
+43 | EEX
+42 | CHS
+06 | 6
+35 22 | g x<=y
+22 | GTO
+--
+01 | 1
+34 07 | RCL 7
+02 | 2
+00 | 0
+00 | 0
+71 | x
+33 02 | STO 2
+24 | RTN
+34 05 | RCL 5
+01 | 1
+34 01 | RCL 1
+32 | f-1
+83 | INT
+61 | +
+35 00 | g LST X
+71 | x
+04 | 4
+81 | ÷
+34 04 | RCL 4
+71 | x
+34 07 | RCL 7
+71 | x
+51 | -
+33 05 | STO 5
+22 | GTO
+01 | 1
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

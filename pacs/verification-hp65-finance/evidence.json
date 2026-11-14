@@ -1,0 +1,1464 @@
+{
+  "programs": [
+    {
+      "id": "Fin1-01A",
+      "number": 1,
+      "title": "Compound Amount",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        131
+      ],
+      "manual_example_pages": [
+        7
+      ],
+      "sides": [
+        {
+          "id": "Fin1-01A",
+          "manual_printed_page": 131,
+          "card_file": "pacs/cards-hp65-finance/Fin1-01A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-01A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-01A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 84,
+          "trailing_nops_omitted": 16
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-01A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-01A.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 10,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-01A.examples": "71a7d18d7a4ca468098683d452db2aca19934a0eda3b63618389ae4e3408a04f",
+        "pacs/cards-hp65-finance/Fin1-01A.prog": "59f10d47aa97fe4efef42987236ce4fd7282489537e4146abb153c4cdd178639",
+        "pacs/verification-hp65-finance/Fin1-01A.listing.json": "40fdb55e6f0fed269f4ec4fb31d7ffe8a3ce1e0e6111e460bff61590bb78f6bc",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-01A.transcription.txt": "ba17a20fcde77ae93d190f1039bb0e70cbc1083b6f035732ebc346136fe525de"
+      }
+    },
+    {
+      "id": "Fin1-02A",
+      "number": 2,
+      "title": "Direct Reduction Loan; Solve for n, PMT or PV",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        132
+      ],
+      "manual_example_pages": [
+        8,
+        9
+      ],
+      "sides": [
+        {
+          "id": "Fin1-02A",
+          "manual_printed_page": 132,
+          "card_file": "pacs/cards-hp65-finance/Fin1-02A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-02A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-02A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 82,
+          "trailing_nops_omitted": 18
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-02A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-02A.prog"
+      ],
+      "published_example_count": 4,
+      "display_assertion_count": 12,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-02A.examples": "b6974ef5490cdbb7e7988e93f1b38b397557202558bd6d1c871d222c4c06338a",
+        "pacs/cards-hp65-finance/Fin1-02A.prog": "9581ea996b01e90b8c770d1b57a51aa0b0ff5f8a34f622ceaf55f75017bfbeb4",
+        "pacs/verification-hp65-finance/Fin1-02A.listing.json": "ad45c5f2ac3a98594f8c37614c6ce5cad0b0e6cbd35eed29d7f010393c5f95ba",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-02A.transcription.txt": "e4ccc5e80edfc20d34e2ec16886596cedb54d711aa4a61ab53f84d5ddec3dc3b"
+      }
+    },
+    {
+      "id": "Fin1-03A",
+      "number": 3,
+      "title": "Direct Reduction Loan; Solve for i",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        133
+      ],
+      "manual_example_pages": [
+        11
+      ],
+      "sides": [
+        {
+          "id": "Fin1-03A",
+          "manual_printed_page": 133,
+          "card_file": "pacs/cards-hp65-finance/Fin1-03A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-03A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-03A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 80,
+          "trailing_nops_omitted": 20
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-03A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-03A.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-03A.examples": "75c7e9127a9391fd7916df1f5e8ab9244c4dd8d3834909e9e80dbafafaad2b78",
+        "pacs/cards-hp65-finance/Fin1-03A.prog": "f85dc89cf6a5539f30d0d026cc129e0fc968ca454184d959f043735c89c3963f",
+        "pacs/verification-hp65-finance/Fin1-03A.listing.json": "42282356dc176df25d12d85160acdc7c356acbd1d95ea7b6e55d617cc4c52375",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-03A.transcription.txt": "cdd5ccf21bd64bc6ba67efe6215e728535762c7831408225527a2575feae3107"
+      }
+    },
+    {
+      "id": "Fin1-04A",
+      "number": 4,
+      "title": "Direct Reduction Loan with Balloon Payment; Solve for n, PMT, PV or BAL",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        134
+      ],
+      "manual_example_pages": [
+        13
+      ],
+      "sides": [
+        {
+          "id": "Fin1-04A",
+          "manual_printed_page": 134,
+          "card_file": "pacs/cards-hp65-finance/Fin1-04A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-04A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-04A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-04A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-04A.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-04A.examples": "02554f1ca9a0dec5b28bf12c6caaa445b2d6ca50df9f79a983dce19a0b99d064",
+        "pacs/cards-hp65-finance/Fin1-04A.prog": "c841dcb5eea733e941ddecf7dfc305724c8376cc1b3989a60f79d006db20bb5f",
+        "pacs/verification-hp65-finance/Fin1-04A.listing.json": "0e68fa345db74b49f3ad5d7d6365d7e292a6ce6f62cadb26f8a8d7f036c4b88d",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-04A.transcription.txt": "16574a4640d4fe7a19d943a5c8d2528fb7fc10ba39e30127c38c3706956dd41d"
+      }
+    },
+    {
+      "id": "Fin1-05A",
+      "number": 5,
+      "title": "Direct Reduction Loan with Balloon Payment; Solve for i",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        135
+      ],
+      "manual_example_pages": [
+        15
+      ],
+      "sides": [
+        {
+          "id": "Fin1-05A",
+          "manual_printed_page": 135,
+          "card_file": "pacs/cards-hp65-finance/Fin1-05A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-05A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-05A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 92,
+          "trailing_nops_omitted": 8
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-05A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-05A.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 5,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-05A.examples": "1f75e767ca546f2339e1b48f0ef1bbba15943459b186bb97512747fe39628ccb",
+        "pacs/cards-hp65-finance/Fin1-05A.prog": "70bcc2ab1c6f30e7fb08f05c81c01ea004d798cb1290850ca0f78457b4a8bf06",
+        "pacs/verification-hp65-finance/Fin1-05A.listing.json": "f5f35c54eb7d010166787a6a5a67b7317df728543fb7a97c07631068fa0f0240",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-05A.transcription.txt": "524c4b1caf097026924cd5d0599ac83584af1af64df1034f7fdfa1edbc3eef42"
+      }
+    },
+    {
+      "id": "Fin1-06A",
+      "number": 6,
+      "title": "Sinking Fund; Solve for n, PMT or FV",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        136
+      ],
+      "manual_example_pages": [
+        17
+      ],
+      "sides": [
+        {
+          "id": "Fin1-06A",
+          "manual_printed_page": 136,
+          "card_file": "pacs/cards-hp65-finance/Fin1-06A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-06A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-06A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 79,
+          "trailing_nops_omitted": 21
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-06A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-06A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-06A.examples": "a88e23509fc5a522307d9c8bb93a1a461231659cd2a1205fc1bb036670512f15",
+        "pacs/cards-hp65-finance/Fin1-06A.prog": "3709c1eae2a2b32994a821fa9616776bf99aad7dfa8edc5fd072e1811983828f",
+        "pacs/verification-hp65-finance/Fin1-06A.listing.json": "c0aaedddd0bdd6a528f3e3c18f5818dda27de6975b2051271c23665bf8793ede",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-06A.transcription.txt": "3f3701e31ffeca54e7d7010c748a5c24d74381a76d9ba56345f70f8062107987"
+      }
+    },
+    {
+      "id": "Fin1-07A",
+      "number": 7,
+      "title": "Sinking Fund; Solve for i",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        137
+      ],
+      "manual_example_pages": [
+        19
+      ],
+      "sides": [
+        {
+          "id": "Fin1-07A",
+          "manual_printed_page": 137,
+          "card_file": "pacs/cards-hp65-finance/Fin1-07A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-07A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-07A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 93,
+          "trailing_nops_omitted": 7
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-07A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-07A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-07A.examples": "9959ce3cadae4e6b190739921adde87c198056ba9690cd880599b7058bf20c82",
+        "pacs/cards-hp65-finance/Fin1-07A.prog": "69b4ee85d848e87a4cbf54b5e0da381c7cf5d0b5f2b1507626be05ab1856bcfb",
+        "pacs/verification-hp65-finance/Fin1-07A.listing.json": "710fa9663197f074197d56d2b96623f4d0caff2eda958416724c07ce2a7bc520",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-07A.transcription.txt": "2498c966da702bf20e482848dc7a10ce5ccbf657470bffd78f1fa5b19db4e616"
+      }
+    },
+    {
+      "id": "Fin1-08A",
+      "number": 8,
+      "title": "Periodic Savings, Annuity Due; Solve for n, PMT or FV",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        138
+      ],
+      "manual_example_pages": [
+        21
+      ],
+      "sides": [
+        {
+          "id": "Fin1-08A",
+          "manual_printed_page": 138,
+          "card_file": "pacs/cards-hp65-finance/Fin1-08A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-08A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-08A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 90,
+          "trailing_nops_omitted": 10
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-08A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-08A.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-08A.examples": "14b57d27b017093ad52937f0da4b0518d16f2bedd8c02ea136b3099949b165f3",
+        "pacs/cards-hp65-finance/Fin1-08A.prog": "1ccbc9e1348b722f146568e0fc66635a10d56e917521732a8d6bae8b652c1293",
+        "pacs/verification-hp65-finance/Fin1-08A.listing.json": "45bcc4f01c711889df9307bb25d426e1fefd2845ba2a691d8d846ce74c352932",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-08A.transcription.txt": "ab6912b9116681e6dd088dfb0589861e1a39698525538ecb393206087f1ac889"
+      }
+    },
+    {
+      "id": "Fin1-09A",
+      "number": 9,
+      "title": "Periodic Savings, Annuity Due; Solve for i",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        139
+      ],
+      "manual_example_pages": [
+        23
+      ],
+      "sides": [
+        {
+          "id": "Fin1-09A",
+          "manual_printed_page": 139,
+          "card_file": "pacs/cards-hp65-finance/Fin1-09A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-09A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-09A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 94,
+          "trailing_nops_omitted": 6
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-09A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-09A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-09A.examples": "811274bb95b8db2c3d31d8ba248f8a0d0abd5ddccfcaafc317e3b41181807c1b",
+        "pacs/cards-hp65-finance/Fin1-09A.prog": "3d9a992097a8ca9770e1ab975b6f8c4a49414f9d1d5a044e274b73d88b68d34b",
+        "pacs/verification-hp65-finance/Fin1-09A.listing.json": "da1b5c44564f9d375c9d60948581ed81b3b1a9328094f110b145ca5665fa0979",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-09A.transcription.txt": "c5959ebf17c881e8279df9897224eccef717213a6b5cac09e73fa6eadfb7ce38"
+      }
+    },
+    {
+      "id": "Fin1-10A",
+      "number": 10,
+      "title": "Present Value, Annuity Due; Solve for n, PMT or PV",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        140
+      ],
+      "manual_example_pages": [
+        25
+      ],
+      "sides": [
+        {
+          "id": "Fin1-10A",
+          "manual_printed_page": 140,
+          "card_file": "pacs/cards-hp65-finance/Fin1-10A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-10A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-10A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 92,
+          "trailing_nops_omitted": 8
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-10A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-10A.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-10A.examples": "c6410a2af791dae7b70af1061eee673d756885b9e12dcf31f4e570d190f6009f",
+        "pacs/cards-hp65-finance/Fin1-10A.prog": "2177886277f206fd941a238ac9550696f7e0e7de060939bb14788af4ee5c4d25",
+        "pacs/verification-hp65-finance/Fin1-10A.listing.json": "14501247486b1961d75658ddf15311f92b484ce19936d4ace07cb2440381bd01",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-10A.transcription.txt": "a586b6eba3a8df05f758408988a71263ec33dff80960bd32101bdebaf58d0d19"
+      }
+    },
+    {
+      "id": "Fin1-11A",
+      "number": 11,
+      "title": "Present Value, Annuity Due; Solve for i",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        141
+      ],
+      "manual_example_pages": [
+        27
+      ],
+      "sides": [
+        {
+          "id": "Fin1-11A",
+          "manual_printed_page": 141,
+          "card_file": "pacs/cards-hp65-finance/Fin1-11A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-11A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-11A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 85,
+          "trailing_nops_omitted": 15
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-11A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-11A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-11A.examples": "298637f2cc6e34f051907378fd13413bff0b187c84e2055568000127909d7990",
+        "pacs/cards-hp65-finance/Fin1-11A.prog": "fdfaca19d10683085a92c281740713b4e469657527508cb44a7df545e7d05124",
+        "pacs/verification-hp65-finance/Fin1-11A.listing.json": "945aa5e97efb5b344fe9568b2480fbb11fbaac82a15105f9be4d76e52a6fdd2c",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-11A.transcription.txt": "0b1455111f907109af0f28997ca874b398b0d1371c42596ffbd96d288a2b6661"
+      }
+    },
+    {
+      "id": "Fin1-12A",
+      "number": 12,
+      "title": "Present Value, Annuity Due with Balloon; Solve for n, PMT, PV or BAL",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        142
+      ],
+      "manual_example_pages": [
+        29
+      ],
+      "sides": [
+        {
+          "id": "Fin1-12A",
+          "manual_printed_page": 142,
+          "card_file": "pacs/cards-hp65-finance/Fin1-12A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-12A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-12A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-12A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-12A.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-12A.examples": "9299198694533e42fc046a42f275f741e09c37fd3f0eed695f2c3811c1a3cbc3",
+        "pacs/cards-hp65-finance/Fin1-12A.prog": "33b47ebe10d46af8bb8a895548286bee9beb5f66edbc37ace1ff2ea13eb2a4e7",
+        "pacs/verification-hp65-finance/Fin1-12A.listing.json": "1e6781f0947016b433c82b5c162c2431cde6f86530eaa772f0e5a485d688a382",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-12A.transcription.txt": "06ea6f0e0581ae51f391413dff86514370857c8635265f1fff10318ca067f76c"
+      }
+    },
+    {
+      "id": "Fin1-13A",
+      "number": 13,
+      "title": "Present Value, Annuity Due with Balloon; Solve for i",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        143
+      ],
+      "manual_example_pages": [
+        31
+      ],
+      "sides": [
+        {
+          "id": "Fin1-13A",
+          "manual_printed_page": 143,
+          "card_file": "pacs/cards-hp65-finance/Fin1-13A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-13A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-13A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 97,
+          "trailing_nops_omitted": 3
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-13A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-13A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-13A.examples": "6c9a6e7df2370e8aacee4c304405d8b4e0ba77329d0dce963aa7ec0037e80a0a",
+        "pacs/cards-hp65-finance/Fin1-13A.prog": "2712ee27ce817f478e53fc1492e441a38246c11a612d1fd6a3aa21c7b60ec0a7",
+        "pacs/verification-hp65-finance/Fin1-13A.listing.json": "6719e8aa59574506672f6863af8631e2b84a680c129ac8f067dbe6a102bce56e",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-13A.transcription.txt": "b2401ead725a0c666bf76ebbdbb76afe94b4badad45bc232277c9d7a2c1aff77"
+      }
+    },
+    {
+      "id": "Fin1-14A",
+      "number": 14,
+      "title": "Savings - Compounding Periods Different from Payment Periods",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        144
+      ],
+      "manual_example_pages": [
+        33,
+        34
+      ],
+      "sides": [
+        {
+          "id": "Fin1-14A",
+          "manual_printed_page": 144,
+          "card_file": "pacs/cards-hp65-finance/Fin1-14A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-14A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-14A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-14A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-14A.prog"
+      ],
+      "published_example_count": 4,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-14A.examples": "e33730634f582927254c5650a244da8c156bd0ed94c9546d66374d7a942dd7ae",
+        "pacs/cards-hp65-finance/Fin1-14A.prog": "1971d64d22b2d76f5521d9a4c92c50b5afd80c8447b5e0a3adb5ad4861ee568c",
+        "pacs/verification-hp65-finance/Fin1-14A.listing.json": "37bd1dee3be0b3b679495aa5502bbce9fecb647a93ac31ca3a804faeddcf062a",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-14A.transcription.txt": "0159d33302f226dbfe5940b2717ee4e8bca7b8d56107e86b7b9d0a5680868d95"
+      }
+    },
+    {
+      "id": "Fin1-15A",
+      "number": 15,
+      "title": "Nominal to Effective / Effective to Nominal Rate Conversion",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        145
+      ],
+      "manual_example_pages": [
+        37,
+        38
+      ],
+      "sides": [
+        {
+          "id": "Fin1-15A",
+          "manual_printed_page": 145,
+          "card_file": "pacs/cards-hp65-finance/Fin1-15A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-15A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-15A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 95,
+          "trailing_nops_omitted": 5
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-15A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-15A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-15A.examples": "6937dbfb70c3cd0c3f696693f74cfbe76c8b17525bcb16179faae3039f237ddf",
+        "pacs/cards-hp65-finance/Fin1-15A.prog": "99c251308791a5d249a34d6344183be31cf2afc8afb5901a8cbcc3bf5c687108",
+        "pacs/verification-hp65-finance/Fin1-15A.listing.json": "de615d2ec7fb8ca8d3d2ba1721f70e276c11f50d6afc6fc94cf467817f986c4c",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-15A.transcription.txt": "4fa8008d80c05c4e2b2b187138f0626852d30574a820aee4da2c3275f0379ded"
+      }
+    },
+    {
+      "id": "Fin1-16A",
+      "number": 16,
+      "title": "Direct Reduction Loan; Accumulated Interest / Remaining Balance",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        146
+      ],
+      "manual_example_pages": [
+        41
+      ],
+      "sides": [
+        {
+          "id": "Fin1-16A",
+          "manual_printed_page": 146,
+          "card_file": "pacs/cards-hp65-finance/Fin1-16A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-16A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-16A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 89,
+          "trailing_nops_omitted": 11
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-16A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-16A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-16A.examples": "99fa336ef6499c0cb27e97f1c85c24a4a5daadf17a98aaaa18a1c08b2bb496a3",
+        "pacs/cards-hp65-finance/Fin1-16A.prog": "972c383514b97b8d92728361051f82ea3ffb143391e7f75202d0a4404a4efb0d",
+        "pacs/verification-hp65-finance/Fin1-16A.listing.json": "15f8fc864ea687182134ea499105f007ac651ff7699bf65e60702c8cdfeaa363",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-16A.transcription.txt": "1499384651a3b37f4374acd24a9b02299d0bad3ca91533c758efa5fd67c992be"
+      }
+    },
+    {
+      "id": "Fin1-17A",
+      "number": 17,
+      "title": "Direct Reduction Loan; Amortization Schedule",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        147
+      ],
+      "manual_example_pages": [
+        43,
+        44
+      ],
+      "sides": [
+        {
+          "id": "Fin1-17A",
+          "manual_printed_page": 147,
+          "card_file": "pacs/cards-hp65-finance/Fin1-17A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-17A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-17A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 95,
+          "trailing_nops_omitted": 5
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-17A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-17A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 14,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-17A.examples": "b94ac0c458d6df8c7ddd1b1eed4df58e9e73628f526b7359b1d32a6b00240ad6",
+        "pacs/cards-hp65-finance/Fin1-17A.prog": "3eff5b7ce50a003866ac3d9820fdb43383517c3de71cc2a97f997ebd212645a8",
+        "pacs/verification-hp65-finance/Fin1-17A.listing.json": "4684c7e94de3ecfa703e75aaf885dba7fb74188fa1b11df03687fa9cdbce1aa8",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-17A.transcription.txt": "a0d9ba3047b554b690ab38fa905381675a8a0c585db59d92072da16cd2cfdddf"
+      }
+    },
+    {
+      "id": "Fin1-18A",
+      "number": 18,
+      "title": "Add-On Rate Installment Loan",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        148,
+        149
+      ],
+      "manual_example_pages": [
+        47
+      ],
+      "sides": [
+        {
+          "id": "Fin1-18A1",
+          "manual_printed_page": 148,
+          "card_file": "pacs/cards-hp65-finance/Fin1-18A1.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-18A1.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-18A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 51,
+          "trailing_nops_omitted": 49
+        },
+        {
+          "id": "Fin1-18A2",
+          "manual_printed_page": 149,
+          "card_file": "pacs/cards-hp65-finance/Fin1-18A2.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-18A2.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-18A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 96,
+          "trailing_nops_omitted": 4
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-18A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-18A1.prog",
+        "pacs/cards-hp65-finance/Fin1-18A2.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-18A.examples": "6d3a9390433b36c0b3a4c3a5309900f03aba699e5aa1b467e1c6b70294fc9600",
+        "pacs/cards-hp65-finance/Fin1-18A1.prog": "cdc1a7034175b008124cc386e9ca769f2e72f358484041caeea1555fdd3b3c4c",
+        "pacs/verification-hp65-finance/Fin1-18A1.listing.json": "1fbcc7983e5a3323ab73854c6e9118b7a408a48fbc0088c6b4db7fe303778676",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-18A1.transcription.txt": "e4df4bf5e5dd124e3e345e7cb1dbb0fc10930633a9f79d12d57ccbe170fc7c3d",
+        "pacs/cards-hp65-finance/Fin1-18A2.prog": "1f179489b20ef54149f8dc02260eb9e1c79e93769d80ca68b7f620dbfe6f2703",
+        "pacs/verification-hp65-finance/Fin1-18A2.listing.json": "36b726fb8886e77dbf205c0d1796d14b4a961b84fffd60ec56516d983b3d8d55",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-18A2.transcription.txt": "c4a4582de0830593c7ac8d07535ab96c640ef3f5928280318ac459ae97d39787"
+      }
+    },
+    {
+      "id": "Fin1-19A",
+      "number": 19,
+      "title": "Constant Payment to Principal Loan Amortization Schedule",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        150
+      ],
+      "manual_example_pages": [
+        49,
+        50
+      ],
+      "sides": [
+        {
+          "id": "Fin1-19A",
+          "manual_printed_page": 150,
+          "card_file": "pacs/cards-hp65-finance/Fin1-19A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-19A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-19A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 79,
+          "trailing_nops_omitted": 21
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-19A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-19A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 9,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-19A.examples": "0c48abf507d238a3ae2043709a4b5d4ce0f8431ca96f33207fa8e3a21170ebb1",
+        "pacs/cards-hp65-finance/Fin1-19A.prog": "e09635863bfd40f4ef0f056763de76b30d260f6a1c5b3aa5dfe3112af258f23e",
+        "pacs/verification-hp65-finance/Fin1-19A.listing.json": "e20787b8a00548dbbd8556b6111a9a94e1c1d57a2aed5aa70e25756ec98c1c8f",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-19A.transcription.txt": "2d92aa85e8e3584f91313d85680bbadda7efa585bcbeba47db6b6cc3cc1b0d6f"
+      }
+    },
+    {
+      "id": "Fin1-20A",
+      "number": 20,
+      "title": "Interest Rebate - Rule of 78's",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        151
+      ],
+      "manual_example_pages": [
+        52
+      ],
+      "sides": [
+        {
+          "id": "Fin1-20A",
+          "manual_printed_page": 151,
+          "card_file": "pacs/cards-hp65-finance/Fin1-20A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-20A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-20A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 47,
+          "trailing_nops_omitted": 53
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-20A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-20A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-20A.examples": "684a74d389c86ebc95593a7386f54ad95957aed8466c800d829b2b2f322d5ce9",
+        "pacs/cards-hp65-finance/Fin1-20A.prog": "8d68c1f4bda9d59405d5fecc5d9966b5c4818d8cbd9a9473d5bd932498af2813",
+        "pacs/verification-hp65-finance/Fin1-20A.listing.json": "cdce575ea8aa5360b03582e7195544e64a34d166f9fd888118e37f0be7382035",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-20A.transcription.txt": "857a6ccaf5b1b5c5618aa9cce9312082876ead49bffbf8d9b252c20849bac126"
+      }
+    },
+    {
+      "id": "Fin1-21A",
+      "number": 21,
+      "title": "Internal Rate of Return; up to 12 Cash Flows",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        152,
+        153
+      ],
+      "manual_example_pages": [
+        56
+      ],
+      "sides": [
+        {
+          "id": "Fin1-21A1",
+          "manual_printed_page": 152,
+          "card_file": "pacs/cards-hp65-finance/Fin1-21A1.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-21A1.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-21A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        },
+        {
+          "id": "Fin1-21A2",
+          "manual_printed_page": 153,
+          "card_file": "pacs/cards-hp65-finance/Fin1-21A2.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-21A2.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-21A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 97,
+          "trailing_nops_omitted": 3
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-21A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-21A1.prog",
+        "pacs/cards-hp65-finance/Fin1-21A2.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 1,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-21A.examples": "ce4c120427e918dccaef5c902915dc795ba5075ef649324181c19f3fec3ad0c8",
+        "pacs/cards-hp65-finance/Fin1-21A1.prog": "ddbe37411aa5001341fb624e0488c8a46d53c25304f9bf0237cc8281ee2aef9d",
+        "pacs/verification-hp65-finance/Fin1-21A1.listing.json": "a5ca956b8bf3675d14047a2b4699ab5bec5a2e44e353cb0edacdda7327e174d8",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-21A1.transcription.txt": "3fb5eea428026c891baedd75015ba7f7074231e4afff6217631d06678aaed0c1",
+        "pacs/cards-hp65-finance/Fin1-21A2.prog": "a814f3262d53c19a21827a1f8f7dc64611fdfc048f67c41c89e5d13ad105b740",
+        "pacs/verification-hp65-finance/Fin1-21A2.listing.json": "1eab689dfacc0fab888daed79d7514cb3b36945832f25ac45004e484b413e90a",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-21A2.transcription.txt": "0a7e690346878eb7e917e9f0697d4f7878254cd9ee9c74258c387670aa74e6b7"
+      }
+    },
+    {
+      "id": "Fin1-22A",
+      "number": 22,
+      "title": "Internal Rate of Return; up to 7 Cash Flows",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        154
+      ],
+      "manual_example_pages": [
+        59
+      ],
+      "sides": [
+        {
+          "id": "Fin1-22A",
+          "manual_printed_page": 154,
+          "card_file": "pacs/cards-hp65-finance/Fin1-22A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-22A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-22A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-22A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-22A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-22A.examples": "9e5a573f9749e1b64ad5bab6655d43c6bdf8b980c2ae5aebb9c0193211ba982f",
+        "pacs/cards-hp65-finance/Fin1-22A.prog": "63c0fce3789b7ee8d3c7954bff93a5a9c772ef004929736342a0b45195e282ce",
+        "pacs/verification-hp65-finance/Fin1-22A.listing.json": "b669d9bbdefc9299519917a4075355a70703c805010bfe58832518b7551d9bd8",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-22A.transcription.txt": "3511dc6c5c0cddca3727b08578b076f4eee8094752e8b8dd75d88d51da6d463d"
+      }
+    },
+    {
+      "id": "Fin1-23A",
+      "number": 23,
+      "title": "Discounted Cash Flow Analysis - Net Present Value",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        155
+      ],
+      "manual_example_pages": [
+        61,
+        62
+      ],
+      "sides": [
+        {
+          "id": "Fin1-23A",
+          "manual_printed_page": 155,
+          "card_file": "pacs/cards-hp65-finance/Fin1-23A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-23A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-23A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 63,
+          "trailing_nops_omitted": 37
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-23A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-23A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 8,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-23A.examples": "a9ef40fa2978010791a9c00b34026c30a8d758b0bafc68e3fd03b1f5fde28287",
+        "pacs/cards-hp65-finance/Fin1-23A.prog": "85c99c1609e671dcae926e78240fd8da1ac13e785182ecb0540e13d154bb4e4c",
+        "pacs/verification-hp65-finance/Fin1-23A.listing.json": "c15f146c3df99c379a431e626fd229620730bb6c8a8b10adcb38dbfbe61e98ce",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-23A.transcription.txt": "16d89d1c9d642e9ee067dcbd51e28a1000c86b24c8b867040297ac3404107d44"
+      }
+    },
+    {
+      "id": "Fin1-24A",
+      "number": 24,
+      "title": "Straight Line Depreciation Schedule",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        156
+      ],
+      "manual_example_pages": [
+        65,
+        66
+      ],
+      "sides": [
+        {
+          "id": "Fin1-24A",
+          "manual_printed_page": 156,
+          "card_file": "pacs/cards-hp65-finance/Fin1-24A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-24A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-24A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 81,
+          "trailing_nops_omitted": 19
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-24A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-24A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 13,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-24A.examples": "40f8b66e64e07adde66bd802ac32c832da1acbd8e3104229fc8ffc07e70933d9",
+        "pacs/cards-hp65-finance/Fin1-24A.prog": "fad96998e0a5e2dd6a2903181d61fe25911844d5154398c6d1c295d33b1c0b24",
+        "pacs/verification-hp65-finance/Fin1-24A.listing.json": "48fa97e4925e8c1e61484785bb2f8342df58c57c0afa2f4db5b8c822e370a87b",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-24A.transcription.txt": "b874e7224bdab34e52c51f0e71cbf494be8b4d0c3f5f02a4b5da38c366e11878"
+      }
+    },
+    {
+      "id": "Fin1-25A",
+      "number": 25,
+      "title": "Sum-of-the-Years' Digits Depreciation Schedule",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        157
+      ],
+      "manual_example_pages": [
+        69,
+        70
+      ],
+      "sides": [
+        {
+          "id": "Fin1-25A",
+          "manual_printed_page": 157,
+          "card_file": "pacs/cards-hp65-finance/Fin1-25A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-25A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-25A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-25A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-25A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 10,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-25A.examples": "742b00c4e542d60e5d65c1e1c64a9a40f88cdb7cac9e73cd7b078b49c30b7082",
+        "pacs/cards-hp65-finance/Fin1-25A.prog": "71fa35439b4e7decd741fa8f7bc0c5d9aac2712de54b1995660db2404a3dc8df",
+        "pacs/verification-hp65-finance/Fin1-25A.listing.json": "e76a19b779b9e43ffbfae1df9d86fb00233a100dcc1b1f1df2c63151c398391d",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-25A.transcription.txt": "36c12253ebc9355b22674b0a069e5a01e79a8142475495da4880096766ab13c6"
+      }
+    },
+    {
+      "id": "Fin1-26A",
+      "number": 26,
+      "title": "Variable Rate Declining Balance Depreciation Schedule",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        158
+      ],
+      "manual_example_pages": [
+        74
+      ],
+      "sides": [
+        {
+          "id": "Fin1-26A",
+          "manual_printed_page": 158,
+          "card_file": "pacs/cards-hp65-finance/Fin1-26A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-26A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-26A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-26A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-26A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 11,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-26A.examples": "4e7cc00b827b9e1d114a4e38ab671bd6d5572b56ec2abe92662c20edca764ad7",
+        "pacs/cards-hp65-finance/Fin1-26A.prog": "eb40998a3ada790a59d8a6469116e14f221d018d40dc825818ea572d1bad4f14",
+        "pacs/verification-hp65-finance/Fin1-26A.listing.json": "2d01ba202558ad2b180fa8c89c4818c90ce20be46de8f85a75504f3f1a8e7aa9",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-26A.transcription.txt": "0ffe57d06dd92fd206deb2553994f4250617778ddf72ec96918bb00372436247"
+      }
+    },
+    {
+      "id": "Fin1-27A",
+      "number": 27,
+      "title": "Crossover Point - Declining Balance to Straight Line",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        159
+      ],
+      "manual_example_pages": [
+        78,
+        79
+      ],
+      "sides": [
+        {
+          "id": "Fin1-27A",
+          "manual_printed_page": 159,
+          "card_file": "pacs/cards-hp65-finance/Fin1-27A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-27A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-27A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 98,
+          "trailing_nops_omitted": 2
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-27A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-27A.prog",
+        "pacs/cards-hp65-finance/Fin1-26A.prog",
+        "pacs/cards-hp65-finance/Fin1-24A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 10,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-27A.examples": "effbbbbc62e32c4d34520be1c93d301cee267c8c6c083e12038c32afb4b9aeef",
+        "pacs/cards-hp65-finance/Fin1-27A.prog": "ffd4dab4d61c2c31500fdc305d3b66108339d8762e01edb3069715c11322836a",
+        "pacs/verification-hp65-finance/Fin1-27A.listing.json": "b102ed1587925cc21f56c09ad3b73c58557b1e56ef356e42ad56a90b5518b46e",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-27A.transcription.txt": "d2bf17e2bea739c6eccf9bbd93eb571d03ca5248995d1f790b69781fce612b8c"
+      }
+    },
+    {
+      "id": "Fin1-28A",
+      "number": 28,
+      "title": "Days Between Dates (Actual)",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        160
+      ],
+      "manual_example_pages": [
+        81
+      ],
+      "sides": [
+        {
+          "id": "Fin1-28A",
+          "manual_printed_page": 160,
+          "card_file": "pacs/cards-hp65-finance/Fin1-28A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-28A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-28A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-28A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-28A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-28A.examples": "26aa19c89c88af960a81578bd9451bf174c9f1bea964c4b8b697f17ce6a6c778",
+        "pacs/cards-hp65-finance/Fin1-28A.prog": "c041c906b80751c5b2d245e8d5f66e96b9ccf6e413a7ef2edf9d42e2d9d7b0a4",
+        "pacs/verification-hp65-finance/Fin1-28A.listing.json": "eb9d43d4f52dd026ac28949a8f2e14e025a655cdb34d2f9212b146d4d4d7c21b",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-28A.transcription.txt": "a4ede549d5a6dbb643077756bdf023f533b98d20729c8a8764741a1bc3c74f9c"
+      }
+    },
+    {
+      "id": "Fin1-29A",
+      "number": 29,
+      "title": "Days Between Dates (30/360 Basis)",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        161
+      ],
+      "manual_example_pages": [
+        83
+      ],
+      "sides": [
+        {
+          "id": "Fin1-29A",
+          "manual_printed_page": 161,
+          "card_file": "pacs/cards-hp65-finance/Fin1-29A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-29A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-29A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 88,
+          "trailing_nops_omitted": 12
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-29A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-29A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-29A.examples": "6820018239625594b8fc6ba39526f60a6e0726b33f4641848c9377a2d5d28c5e",
+        "pacs/cards-hp65-finance/Fin1-29A.prog": "bb676ebd655a71800995f0a3cdeef5708335f5f774502a3f35cb7fc1a8642261",
+        "pacs/verification-hp65-finance/Fin1-29A.listing.json": "37c3f66d4c7f8b425f7095f492247f5bcd067b08a719856d8fbd717fd1ab00fd",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-29A.transcription.txt": "48164f0f956825b81d13dbd0686b42aa4b8dd872e2f7ea58c30458450be9b013"
+      }
+    },
+    {
+      "id": "Fin1-30A",
+      "number": 30,
+      "title": "Bond Price",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        162
+      ],
+      "manual_example_pages": [
+        86,
+        87
+      ],
+      "sides": [
+        {
+          "id": "Fin1-30A",
+          "manual_printed_page": 162,
+          "card_file": "pacs/cards-hp65-finance/Fin1-30A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-30A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-30A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 97,
+          "trailing_nops_omitted": 3
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-30A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-29A.prog",
+        "pacs/cards-hp65-finance/Fin1-30A.prog",
+        "pacs/cards-hp65-finance/Fin1-28A.prog",
+        "pacs/cards-hp65-finance/Fin1-30A.prog",
+        "pacs/cards-hp65-finance/Fin1-28A.prog",
+        "pacs/cards-hp65-finance/Fin1-30A.prog",
+        "pacs/cards-hp65-finance/Fin1-29A.prog",
+        "pacs/cards-hp65-finance/Fin1-30A.prog"
+      ],
+      "published_example_count": 4,
+      "display_assertion_count": 11,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-30A.examples": "c0f3e660786c7c25c7d87fe11bd5188b2ed0cd60bced346c794b409c22a639bf",
+        "pacs/cards-hp65-finance/Fin1-30A.prog": "f927f71aa0bce2682602e1c850785ec02cb6b675cd595fec62eef8e17706a0db",
+        "pacs/verification-hp65-finance/Fin1-30A.listing.json": "c3f3e50be90e2383cc8b464e7035d8d56f4823b0eca40eea8c6adab57a9f17e5",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-30A.transcription.txt": "630a21df2d60be4efd58075c747f923be02aa17180a65ba0fdcc667c9a3738c7"
+      }
+    },
+    {
+      "id": "Fin1-31A",
+      "number": 31,
+      "title": "Bond Yield (One or More Remaining Coupon Periods)",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        163
+      ],
+      "manual_example_pages": [
+        90,
+        91
+      ],
+      "sides": [
+        {
+          "id": "Fin1-31A",
+          "manual_printed_page": 163,
+          "card_file": "pacs/cards-hp65-finance/Fin1-31A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-31A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-31A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 96,
+          "trailing_nops_omitted": 4
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-31A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-29A.prog",
+        "pacs/cards-hp65-finance/Fin1-31A.prog",
+        "pacs/cards-hp65-finance/Fin1-29A.prog",
+        "pacs/cards-hp65-finance/Fin1-31A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 9,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-31A.examples": "a3b5027708df1a2962c2a94712bea2ee50113301ececde9142cef483971e1a25",
+        "pacs/cards-hp65-finance/Fin1-31A.prog": "8d4489fd91fbfdb63a3d6ed2aa62a6cfc56c560328f131d7634f823775e60bd9",
+        "pacs/verification-hp65-finance/Fin1-31A.listing.json": "192f00d5f2ee692a3bb2b51c5e90972e5fdc2b6548a2ecdc5e0de5c8c4ffb540",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-31A.transcription.txt": "75893cbb655ee0186e50b14324a19d6d2a994cea1bbfa67954ede35c6234d0bd"
+      }
+    },
+    {
+      "id": "Fin1-32A",
+      "number": 32,
+      "title": "Bond Yield (Less than One Remaining Coupon Period)",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        164
+      ],
+      "manual_example_pages": [
+        93
+      ],
+      "sides": [
+        {
+          "id": "Fin1-32B",
+          "manual_printed_page": 164,
+          "card_file": "pacs/cards-hp65-finance/Fin1-32B.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-32B.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-32B.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 55,
+          "trailing_nops_omitted": 45
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-32A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-32B.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-32A.examples": "a3ee00b2d8ff595a6ca301e57d3683aa0cdb13e0057f72a6f0539c781ad49088",
+        "pacs/cards-hp65-finance/Fin1-32B.prog": "919fbb6afbf2e218f47e24b5d9d40b5caebdbe87d74904fb6096307b379da229",
+        "pacs/verification-hp65-finance/Fin1-32B.listing.json": "77298afa686a4f183f3f9834e75d962b7f86d295fb604519884711f899edb912",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-32B.transcription.txt": "c9decdfe5bccc93bc462d59f2be7deacd3d33c299ef3b2e3078f8b1a8559790d"
+      }
+    },
+    {
+      "id": "Fin1-33A",
+      "number": 33,
+      "title": "Accrued Simple Interest",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        165
+      ],
+      "manual_example_pages": [
+        95
+      ],
+      "sides": [
+        {
+          "id": "Fin1-33A",
+          "manual_printed_page": 165,
+          "card_file": "pacs/cards-hp65-finance/Fin1-33A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-33A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-33A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 44,
+          "trailing_nops_omitted": 56
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-33A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-33A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-33A.examples": "88655af2ace6c5ef84a75406ee5bdd936346b24a069a17138babc83c2ffad880",
+        "pacs/cards-hp65-finance/Fin1-33A.prog": "28c47049e0729ebf8f0cf126ec84f59f5f6c1b41a404d91eb266c20f4ca38a3d",
+        "pacs/verification-hp65-finance/Fin1-33A.listing.json": "e80612f04c2eecb155799f7561a38050e6527ef98ec7c105ca8a716a0442b566",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-33A.transcription.txt": "e877433ba8b5785928494c91b5685f11fdf89d5cc5c34509a8d53ce2f2a2f99e"
+      }
+    },
+    {
+      "id": "Fin1-34A",
+      "number": 34,
+      "title": "Linear Regression (Trend Line)",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        166
+      ],
+      "manual_example_pages": [
+        98
+      ],
+      "sides": [
+        {
+          "id": "Fin1-34A",
+          "manual_printed_page": 166,
+          "card_file": "pacs/cards-hp65-finance/Fin1-34A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-34A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-34A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 94,
+          "trailing_nops_omitted": 6
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-34A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-34A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 7,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-34A.examples": "05d7fc4d1cfef63fa8e9793f6e1e8523fb4e739b1ff3be02e805a0a6e1cc3626",
+        "pacs/cards-hp65-finance/Fin1-34A.prog": "62442be91899675e2820a23f72bbf0cbf3be1b7d690dc9d5d709680f937dace0",
+        "pacs/verification-hp65-finance/Fin1-34A.listing.json": "503add2e5129cd5eaddb600ebf901b4ff5a856ccc6a194b0d31a3f149caf89cb",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-34A.transcription.txt": "a7f3ff0f20a11554159ef2a61811af3ac3394b9d0201fa5455f9679ea2bd0283"
+      }
+    },
+    {
+      "id": "Fin1-35A",
+      "number": 35,
+      "title": "Exponential Curve Fit (Growth Curve)",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        167
+      ],
+      "manual_example_pages": [
+        101
+      ],
+      "sides": [
+        {
+          "id": "Fin1-35A",
+          "manual_printed_page": 167,
+          "card_file": "pacs/cards-hp65-finance/Fin1-35A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-35A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-35A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-35A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-35A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-35A.examples": "7640c2cb0ce4cb762f8f0fcc4dd5da29dfff21185c3585798b00a025593c196a",
+        "pacs/cards-hp65-finance/Fin1-35A.prog": "e2b60f0bda217459804327d440654131e74ffcb65c58fed9c3314bab925e21e2",
+        "pacs/verification-hp65-finance/Fin1-35A.listing.json": "175560b83956aa27819c7cab8a8659313f6c489357588e0844bc33bb998f8792",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-35A.transcription.txt": "2f23af1364a83e271020a8212ea675862e6c7c04802e0ae8bed5da177906f272"
+      }
+    },
+    {
+      "id": "Fin1-36A",
+      "number": 36,
+      "title": "Total, Average, and Percent of Total",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        168
+      ],
+      "manual_example_pages": [
+        103
+      ],
+      "sides": [
+        {
+          "id": "Fin1-36A",
+          "manual_printed_page": 168,
+          "card_file": "pacs/cards-hp65-finance/Fin1-36A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-36A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-36A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 98,
+          "trailing_nops_omitted": 2
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-36A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-36A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 14,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-36A.examples": "49ccead644a1b5acc2d590e11aae5e88639392157d3892d398c4a65908c7a23a",
+        "pacs/cards-hp65-finance/Fin1-36A.prog": "9900428901af0faf80d9a93b185c51065f72c590f0774f638c4cbcebd15ff0d6",
+        "pacs/verification-hp65-finance/Fin1-36A.listing.json": "9a83052e361ef8ee64ccd6db44c662ee65913da89349f7c04141d2450f990d76",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-36A.transcription.txt": "cc11e6418722865f82ac4e4fccd50e621e0f1fd6488dd7c6a98fc45088cd86ba"
+      }
+    },
+    {
+      "id": "Fin1-37A",
+      "number": 37,
+      "title": "Moving Averages",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        169
+      ],
+      "manual_example_pages": [
+        105
+      ],
+      "sides": [
+        {
+          "id": "Fin1-37A",
+          "manual_printed_page": 169,
+          "card_file": "pacs/cards-hp65-finance/Fin1-37A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-37A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-37A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 94,
+          "trailing_nops_omitted": 6
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-37A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-37A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 7,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-37A.examples": "9c86042945cf2ad662ff1ec66205b29b935d63babe4df81ffb54f0b28222b168",
+        "pacs/cards-hp65-finance/Fin1-37A.prog": "1c0f99a1b74a3aaaffb81b4c6f1c9e71a8901eca88e49a9f5cbf38a52bef0294",
+        "pacs/verification-hp65-finance/Fin1-37A.listing.json": "9bdca32efecaa16a76647fe9245908d079ccead4b722612cdd6486ee280e5d98",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-37A.transcription.txt": "298bc6f59fa9c1dac0b7ea7bbabc591e2ed2292d6f4b39322f5af4391a7fbc03"
+      }
+    },
+    {
+      "id": "Fin1-38A",
+      "number": 38,
+      "title": "Invoicing",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        170
+      ],
+      "manual_example_pages": [
+        107,
+        108
+      ],
+      "sides": [
+        {
+          "id": "Fin1-38A",
+          "manual_printed_page": 170,
+          "card_file": "pacs/cards-hp65-finance/Fin1-38A.prog",
+          "listing": "pacs/verification-hp65-finance/Fin1-38A.listing.json",
+          "transcription": "pacs/verification-hp65-finance/transcriptions/Fin1-38A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 54,
+          "trailing_nops_omitted": 46
+        }
+      ],
+      "scenario": "pacs/verification-hp65-finance/Fin1-38A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-finance/Fin1-38A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 16,
+      "sha256": {
+        "pacs/verification-hp65-finance/Fin1-38A.examples": "4c4098c140ce61f22cd1fbda8d8616479a8625608d944ab8bd3027a8f3edb854",
+        "pacs/cards-hp65-finance/Fin1-38A.prog": "fccedf014ef359f54606169d16eb4408db3b64f6675c0a59f1a18466057b6d54",
+        "pacs/verification-hp65-finance/Fin1-38A.listing.json": "ec936fa4bab9dd9cfc11e6a018ab62ec4a33f3aba944d30755d9c03a2a89afce",
+        "pacs/verification-hp65-finance/transcriptions/Fin1-38A.transcription.txt": "48621a444ea329cefe84cc1e7836127a23b43d65484d4b86aef14af918073fac"
+      }
+    }
+  ]
+}

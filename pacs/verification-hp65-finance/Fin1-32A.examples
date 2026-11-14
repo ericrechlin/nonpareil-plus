@@ -1,0 +1,11 @@
+# Published Fin1 printed page [93]; printed keystrokes. Card FIN1-32B (the manual's own name).
+card pacs/cards-hp65-finance/Fin1-32B.prog
+# 5.75 B 88 ENTER 183 ÷ A -> 0.48 (fraction of a coupon period remaining)
+keys 63 83 52 63 12 53 53 41 72 53 74 81 11
+expect 0.48
+# 18 ENTER 32 ÷ 100 + C E -> 3.34
+keys 72 53 41 74 73 81 72 82 82 61 13 15
+expect 3.34
+# Second problem: 88 ENTER 182 ÷ A E -> 3.35
+keys 53 53 41 72 53 73 81 11 15
+expect 3.35

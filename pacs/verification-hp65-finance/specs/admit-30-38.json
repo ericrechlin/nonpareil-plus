@@ -1,0 +1,147 @@
+[
+  {
+    "number": 30,
+    "example_pages": [
+      86,
+      87
+    ],
+    "examples": 4,
+    "labels": {
+      "Fin1-30A": {
+        "A": "PER",
+        "B": "CR",
+        "C": "YLD",
+        "D": "RV",
+        "E": "PRICE"
+      }
+    }
+  },
+  {
+    "number": 31,
+    "example_pages": [
+      90,
+      91
+    ],
+    "examples": 2,
+    "labels": {
+      "Fin1-31A": {
+        "A": "PER",
+        "B": "CR",
+        "C": "PRICE",
+        "D": "RV",
+        "E": "YLD"
+      }
+    }
+  },
+  {
+    "number": 32,
+    "example_pages": [
+      93
+    ],
+    "examples": 2,
+    "labels": {
+      "Fin1-32B": {
+        "A": "PER",
+        "B": "CR",
+        "C": "PRICE",
+        "D": "RV",
+        "E": "YLD"
+      }
+    }
+  },
+  {
+    "number": 33,
+    "example_pages": [
+      95
+    ],
+    "examples": 1,
+    "labels": {
+      "Fin1-33A": {
+        "A": "DAYS",
+        "B": "RATE",
+        "C": "BEG AMT",
+        "D": "INT 360",
+        "E": "INT 365"
+      }
+    }
+  },
+  {
+    "number": 34,
+    "example_pages": [
+      98
+    ],
+    "examples": 2,
+    "labels": {
+      "Fin1-34A": {
+        "A": "START",
+        "B": "x",
+        "C": "y",
+        "D": "b,m,r²",
+        "E": "x→y"
+      }
+    }
+  },
+  {
+    "number": 35,
+    "example_pages": [
+      101
+    ],
+    "examples": 1,
+    "labels": {
+      "Fin1-35A": {
+        "A": "START",
+        "B": "x",
+        "C": "y",
+        "D": "b,m,r²",
+        "E": "x→y"
+      }
+    }
+  },
+  {
+    "number": 36,
+    "example_pages": [
+      103
+    ],
+    "examples": 1,
+    "labels": {
+      "Fin1-36A": {
+        "A": "START",
+        "B": "x",
+        "C": "TOT",
+        "D": "AVG",
+        "E": "%"
+      }
+    }
+  },
+  {
+    "number": 37,
+    "example_pages": [
+      105
+    ],
+    "examples": 1,
+    "labels": {
+      "Fin1-37A": {
+        "A": "#",
+        "B": "x",
+        "C": "AVG"
+      }
+    }
+  },
+  {
+    "number": 38,
+    "example_pages": [
+      107,
+      108
+    ],
+    "examples": 1,
+    "labels": {
+      "Fin1-38A": {
+        "A": "START",
+        "B": "DISC",
+        "C": "#",
+        "D": "PRICE",
+        "E": "N,S,CS,G"
+      }
+    }
+  }
+]

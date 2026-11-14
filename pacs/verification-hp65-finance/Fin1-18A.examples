@@ -1,0 +1,10 @@
+# Published Fin1 printed page [47]; scan-checked keystrokes. Card 1 then card 2 (iterative APR).
+card pacs/cards-hp65-finance/Fin1-18A1.prog
+keys 74 64 11 64 13 74 63 82 82 14 72 53 12 15
+expect 115.01
+keys 15
+expect 640.36
+card pacs/cards-hp65-finance/Fin1-18A2.prog
+keys 11
+wait 60000000
+expect 10.89

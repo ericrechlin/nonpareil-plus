@@ -1,0 +1,31 @@
+# Published Fin1 printed pages [102, 103]; printed keystrokes. A's 0.00 is the p102 table output (step 2).
+card pacs/cards-hp65-finance/Fin1-36A.prog
+keys 11
+expect 0.00
+keys 74 82 72 64 53 12
+expect 1.00
+keys 52 63 63 63 82 12
+expect 2.00
+keys 63 73 64 82 82 12
+expect 3.00
+keys 73 52 53 82 82 12
+expect 4.00
+keys 62 72 52 63 82 12
+expect 5.00
+keys 13
+expect 227868.00
+keys 14
+expect 45573.60
+keys 15
+expect 13.24
+keys 15
+expect 33.16
+keys 15
+expect 23.08
+keys 15
+expect 12.20
+keys 15
+expect 18.32
+# g x<>y (g = 35, x<>y on the 7 key = 52) -> 41750.00
+keys 35 52
+expect 41750.00

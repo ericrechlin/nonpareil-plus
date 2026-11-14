@@ -1,0 +1,35 @@
+# Published Fin1 printed pages [107, 108]; printed keystrokes. A's 0.00 is the p107 table output (step 2).
+# Successive E presses reach the four printed LBL E in turn (N, S, clear S, G) as p106 describes.
+card pacs/cards-hp65-finance/Fin1-38A.prog
+keys 11
+expect 0.00
+keys 73 12 73 63 13 73 83 52 63 14 15
+expect 67.38
+keys 64 82 13 72 83 63 82 14 15
+expect 88.20
+keys 52 72 13 15
+expect 104.37
+keys 15
+expect 259.95
+keys 15
+expect 0.00
+keys 72 73 13 72 82 83 63 82 14 15
+expect 123.48
+keys 72 52 13 74 52 83 73 82 14 15
+expect 619.75
+keys 15
+expect 743.23
+keys 15
+expect 0.00
+keys 74 12 72 63 63 13 83 73 53 14 15
+expect 42.10
+keys 74 53 13 83 54 73 14 15
+expect 33.91
+keys 73 72 52 13 83 63 64 14 15
+expect 117.87
+keys 15
+expect 193.88
+keys 15
+expect 0.00
+keys 15
+expect 1197.06

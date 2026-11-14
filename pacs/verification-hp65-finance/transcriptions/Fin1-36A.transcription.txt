@@ -1,0 +1,104 @@
+# Fin1-36A, printed p168 (PDF p170). # Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+# No LBL A is printed: A starts at the top of memory.
+31 | f
+43 | REG
+09 | 9
+33 08 | STO 8
+44 | CLX
+24 | RTN
+23 | LBL
+14 | D
+13 | C
+09 | 9
+34 08 | RCL 8
+51 | -
+81 | ÷
+24 | RTN
+23 | LBL
+12 | B
+34 01 | RCL 1
+35 07 | g x<>y
+33 01 | STO 1
+35 07 | g x<>y
+34 02 | RCL 2
+35 07 | g x<>y
+33 02 | STO 2
+35 07 | g x<>y
+34 03 | RCL 3
+35 07 | g x<>y
+33 03 | STO 3
+35 07 | g x<>y
+34 04 | RCL 4
+35 07 | g x<>y
+33 04 | STO 4
+35 07 | g x<>y
+34 05 | RCL 5
+35 07 | g x<>y
+33 05 | STO 5
+--
+35 07 | g x<>y
+34 06 | RCL 6
+35 07 | g x<>y
+33 06 | STO 6
+35 07 | g x<>y
+34 07 | RCL 7
+33 | STO
+09 | 9
+35 07 | g x<>y
+33 07 | STO 7
+01 | 1
+00 | 0
+34 08 | RCL 8
+51 | -
+35 | g
+83 | DSZ
+24 | RTN
+35 01 | g NOP
+00 | 0
+33 08 | STO 8
+24 | RTN
+23 | LBL
+13 | C
+34 01 | RCL 1
+34 02 | RCL 2
+61 | +
+34 03 | RCL 3
+61 | +
+34 04 | RCL 4
+61 | +
+34 05 | RCL 5
+61 | +
+34 06 | RCL 6
+61 | +
+34 07 | RCL 7
+--
+61 | +
+34 | RCL
+09 | 9
+61 | +
+24 | RTN
+23 | LBL
+15 | E
+34 | RCL
+09 | 9
+12 | B
+01 | 1
+33 | STO
+61 | +
+08 | 8
+35 | g
+83 | DSZ
+22 | GTO
+15 | E
+01 | 1
+33 08 | STO 8
+34 01 | RCL 1
+34 01 | RCL 1
+13 | C
+81 | ÷
+43 | EEX
+02 | 2
+71 | x
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP

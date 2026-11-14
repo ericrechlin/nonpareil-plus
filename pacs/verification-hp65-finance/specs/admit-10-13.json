@@ -1,0 +1,4 @@
+[{"number":10,"example_pages":[25],"examples":3,"labels":{"Fin1-10A":{"A":"n","B":"i","C":"PMT","D":"PV"}}},
+ {"number":11,"example_pages":[27],"examples":1,"labels":{"Fin1-11A":{"A":"n","B":"i","C":"PMT","D":"PV"}}},
+ {"number":12,"example_pages":[29],"examples":3,"labels":{"Fin1-12A":{"A":"n","B":"i","C":"PMT","D":"PV","E":"BAL"}}},
+ {"number":13,"example_pages":[31],"examples":2,"labels":{"Fin1-13A":{"A":"n","B":"i","C":"PMT","D":"PV","E":"BAL"}}}]

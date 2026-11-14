@@ -1,0 +1,4 @@
+[{"number":6,"example_pages":[17],"examples":2,"labels":{"Fin1-06A":{"A":"n","B":"i","C":"PMT","E":"FV"}}},
+ {"number":7,"example_pages":[19],"examples":1,"labels":{"Fin1-07A":{"A":"n","B":"i","C":"PMT","E":"FV"}}},
+ {"number":8,"example_pages":[21],"examples":3,"labels":{"Fin1-08A":{"A":"n","B":"i","C":"PMT","E":"FV"}}},
+ {"number":9,"example_pages":[23],"examples":1,"labels":{"Fin1-09A":{"A":"n","B":"i","C":"PMT","E":"FV"}}}]

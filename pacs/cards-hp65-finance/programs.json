@@ -1,0 +1,354 @@
+{
+  "program_count": 38,
+  "official_side_count": 40,
+  "verified_program_count": 38,
+  "verified_side_count": 40,
+  "remaining_programs": [],
+  "programs": [
+    {
+      "id": "Fin1-01A",
+      "number": 1,
+      "title": "Compound Amount",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-01A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-02A",
+      "number": 2,
+      "title": "Direct Reduction Loan; Solve for n, PMT or PV",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-02A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-03A",
+      "number": 3,
+      "title": "Direct Reduction Loan; Solve for i",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-03A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-04A",
+      "number": 4,
+      "title": "Direct Reduction Loan with Balloon Payment; Solve for n, PMT, PV or BAL",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-04A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-05A",
+      "number": 5,
+      "title": "Direct Reduction Loan with Balloon Payment; Solve for i",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-05A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-06A",
+      "number": 6,
+      "title": "Sinking Fund; Solve for n, PMT or FV",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-06A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-07A",
+      "number": 7,
+      "title": "Sinking Fund; Solve for i",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-07A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-08A",
+      "number": 8,
+      "title": "Periodic Savings, Annuity Due; Solve for n, PMT or FV",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-08A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-09A",
+      "number": 9,
+      "title": "Periodic Savings, Annuity Due; Solve for i",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-09A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-10A",
+      "number": 10,
+      "title": "Present Value, Annuity Due; Solve for n, PMT or PV",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-10A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-11A",
+      "number": 11,
+      "title": "Present Value, Annuity Due; Solve for i",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-11A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-12A",
+      "number": 12,
+      "title": "Present Value, Annuity Due with Balloon; Solve for n, PMT, PV or BAL",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-12A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-13A",
+      "number": 13,
+      "title": "Present Value, Annuity Due with Balloon; Solve for i",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-13A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-14A",
+      "number": 14,
+      "title": "Savings - Compounding Periods Different from Payment Periods",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-14A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-15A",
+      "number": 15,
+      "title": "Nominal to Effective / Effective to Nominal Rate Conversion",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-15A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-16A",
+      "number": 16,
+      "title": "Direct Reduction Loan; Accumulated Interest / Remaining Balance",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-16A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-17A",
+      "number": 17,
+      "title": "Direct Reduction Loan; Amortization Schedule",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-17A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-18A",
+      "number": 18,
+      "title": "Add-On Rate Installment Loan",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-18A1.prog",
+        "Fin1-18A2.prog"
+      ]
+    },
+    {
+      "id": "Fin1-19A",
+      "number": 19,
+      "title": "Constant Payment to Principal Loan Amortization Schedule",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-19A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-20A",
+      "number": 20,
+      "title": "Interest Rebate - Rule of 78's",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-20A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-21A",
+      "number": 21,
+      "title": "Internal Rate of Return; up to 12 Cash Flows",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-21A1.prog",
+        "Fin1-21A2.prog"
+      ]
+    },
+    {
+      "id": "Fin1-22A",
+      "number": 22,
+      "title": "Internal Rate of Return; up to 7 Cash Flows",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-22A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-23A",
+      "number": 23,
+      "title": "Discounted Cash Flow Analysis - Net Present Value",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-23A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-24A",
+      "number": 24,
+      "title": "Straight Line Depreciation Schedule",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-24A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-25A",
+      "number": 25,
+      "title": "Sum-of-the-Years' Digits Depreciation Schedule",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-25A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-26A",
+      "number": 26,
+      "title": "Variable Rate Declining Balance Depreciation Schedule",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-26A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-27A",
+      "number": 27,
+      "title": "Crossover Point - Declining Balance to Straight Line",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-27A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-28A",
+      "number": 28,
+      "title": "Days Between Dates (Actual)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-28A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-29A",
+      "number": 29,
+      "title": "Days Between Dates (30/360 Basis)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-29A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-30A",
+      "number": 30,
+      "title": "Bond Price",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-30A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-31A",
+      "number": 31,
+      "title": "Bond Yield (One or More Remaining Coupon Periods)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-31A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-32A",
+      "number": 32,
+      "title": "Bond Yield (Less than One Remaining Coupon Period)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-32B.prog"
+      ]
+    },
+    {
+      "id": "Fin1-33A",
+      "number": 33,
+      "title": "Accrued Simple Interest",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-33A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-34A",
+      "number": 34,
+      "title": "Linear Regression (Trend Line)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-34A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-35A",
+      "number": 35,
+      "title": "Exponential Curve Fit (Growth Curve)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-35A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-36A",
+      "number": 36,
+      "title": "Total, Average, and Percent of Total",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-36A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-37A",
+      "number": 37,
+      "title": "Moving Averages",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-37A.prog"
+      ]
+    },
+    {
+      "id": "Fin1-38A",
+      "number": 38,
+      "title": "Invoicing",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Fin1-38A.prog"
+      ]
+    }
+  ],
+  "excluded_programs": []
+}

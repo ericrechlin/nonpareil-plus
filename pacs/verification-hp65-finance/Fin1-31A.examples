@@ -1,0 +1,32 @@
+# Published Fin1 printed pages [90, 91]; printed keystrokes. Chains calendar card Fin1-29A (30/360) exactly as
+# printed; its C stores the remaining coupon periods in R1. E iterates (wait before each yield).
+# Problem 1: program 29, 11.151973 A 2.061980 B C -> 2241.00; program 31, 5 B 101 D 99 C E -> 5.33 (yield-to-call)
+card pacs/cards-hp65-finance/Fin1-29A.prog
+keys 72 72 83 72 63 72 54 52 74 11 73 83 82 64 72 54 53 82 12 13
+wait 20000000
+expect 2241.00
+card pacs/cards-hp65-finance/Fin1-31A.prog
+keys 63 12 72 82 72 14 54 54 13 15
+wait 60000000
+expect 5.33
+# program 29, 2.061993 B C -> 6921.00; program 31, 5 B 99 C E -> 5.08 (yield-to-maturity)
+card pacs/cards-hp65-finance/Fin1-29A.prog
+keys 73 83 82 64 72 54 54 74 12 13
+wait 20000000
+expect 6921.00
+card pacs/cards-hp65-finance/Fin1-31A.prog
+keys 63 12 54 54 13 15
+wait 60000000
+expect 5.08
+# Problem 2 (after tax): 5 ENTER ENTER .4 x - B -> 3.00
+keys 63 41 41 83 62 71 51 12
+expect 3.00
+keys 72 82 82 41 41 54 54 51
+expect 1.00
+keys 83 73 63 71
+expect 0.25
+keys 51 14
+expect 99.75
+keys 15
+wait 60000000
+expect 3.06
