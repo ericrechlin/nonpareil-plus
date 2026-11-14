@@ -1,0 +1,24 @@
+# Published MD1 printed page [9, 10]; keystrokes as printed (Example 1 p9, Example 2 p10).
+# Example 1: automobile, x=264 ft, v0=35 mph in ft/s, t=4 s; a, then x after 5 s, distance in the next second.
+card pacs/cards-hp65-machine/MD1-01A.prog
+# 264 A 35 ENTER 5280 x 3600 ÷ B 4
+keys 73 64 62 11 74 63 41 63 73 53 82 71 74 64 82 82 81 12 62
+# C D R/S
+keys 13 14 84
+expect 7.33
+# 5 C A R/S
+keys 63 13 11 84
+expect 348.33
+# 264 -
+keys 73 64 62 51
+expect 84.33
+# Example 2: flywheel, 100 rev in 2.5 s (t in min), a=200 RPM^2: initial velocity, velocity after 500 rev, after 1 min.
+# 100 A 2.5 ENTER 60 ÷ C 200 D B R/S
+keys 72 82 82 11 73 83 63 41 64 82 81 13 73 82 82 14 12 84
+expect 2395.83
+# 500 A E
+keys 63 82 82 11 15
+expect 2437.22
+# 1 C A R/S E
+keys 72 13 11 84 15
+expect 2595.83

@@ -1,0 +1,418 @@
+# Published MD1 printed pages [32, 33, 34, 35, 36, 37]; keystrokes as printed, including the
+# printed W/PRGM entry of f(t) after LBL E (step 2 of the p32 table).
+# Example 1 (p33): f(t) = t^3 + 7t^2 - 14t + 40, m=5, c=2, k=12, x0=20; t = .05 ... .25 (solution table).
+card pacs/cards-hp65-machine/MD1-06A.prog
+# GTO E
+keys 22 15
+mode program
+expect 15
+# ENTER ENTER ENTER 7 + x 14 - x 40 + RTN
+keys 41 41 41 52 61 71 72 62 51 71 62 82 61 24
+mode run
+# 12 STO 1
+keys 72 73 33 72
+expect 12.00
+# 5 STO 2
+keys 63 33 73
+expect 5.00
+# 2 STO 3
+keys 73 33 74
+expect 2.00
+# 20 STO 5
+keys 73 82 33 63
+expect 20.00
+# 0 STO 6
+keys 82 33 64
+expect 0.00
+# .05 STO 7
+keys 83 82 63 33 52
+expect 0.05
+# 0 STO 8
+keys 82 33 53
+expect 0.00
+# A
+keys 11
+expect 0.05
+# R/S
+keys 84
+expect 19.95
+# R/S
+keys 84
+expect -1.98
+# R/S
+keys 84
+expect -39.22
+# A
+keys 11
+expect 0.10
+# R/S
+keys 84
+expect 19.80
+# R/S
+keys 84
+expect -3.92
+# R/S
+keys 84
+expect -38.22
+# A
+keys 11
+expect 0.15
+# R/S
+keys 84
+expect 19.56
+# R/S
+keys 84
+expect -5.81
+# R/S
+keys 84
+expect -37.00
+# A
+keys 11
+expect 0.20
+# R/S
+keys 84
+expect 19.22
+# R/S
+keys 84
+expect -7.62
+# R/S
+keys 84
+expect -35.58
+# A
+keys 11
+expect 0.25
+# R/S
+keys 84
+expect 18.80
+# R/S
+keys 84
+expect -9.36
+# R/S
+keys 84
+expect -33.97
+# Example 2 (p34-37): f(t) read from the graph (p37 table), R/S RTN under LBL E; k=10, m=5, c=2, h=.5.
+# Printed keystrokes run to t = 1.5; later steps repeat the printed pattern with the p37 f(t) table
+# and are checked against the p35 solution table.
+card pacs/cards-hp65-machine/MD1-06A.prog
+# GTO E
+keys 22 15
+mode program
+expect 15
+# R/S RTN
+keys 84 24
+mode run
+# 10 STO 1
+keys 72 82 33 72
+expect 10.00
+# 5 STO 2
+keys 63 33 73
+expect 5.00
+# 2 STO 3
+keys 73 33 74
+expect 2.00
+# 0 STO 5
+keys 82 33 63
+expect 0.00
+# 0 STO 6
+keys 82 33 64
+expect 0.00
+# .5 STO 7
+keys 83 63 33 52
+expect 0.50
+# 0 STO 8
+keys 82 33 53
+expect 0.00
+# DSP . 3 A
+keys 21 83 74 11
+expect 0.000
+# 0 R/S
+keys 82 84
+expect 0.250
+# 15 R/S
+keys 72 63 84
+expect 0.500
+# R/S
+keys 84
+expect 0.000
+# R/S
+keys 84
+expect 1.500
+# R/S
+keys 84
+expect 0.500
+# 30 R/S
+keys 74 82 84
+expect 5.400
+# A
+keys 11
+expect 0.500
+# 30 R/S
+keys 74 82 84
+expect 0.750
+# 43 R/S
+keys 62 74 84
+expect 1.000
+# R/S
+keys 84
+expect 1.425
+# R/S
+keys 84
+expect 4.855
+# R/S
+keys 84
+expect 1.000
+# 55 R/S
+keys 63 63 84
+expect 6.208
+# A
+keys 11
+expect 1.000
+# 55 R/S
+keys 63 63 84
+expect 1.250
+# 63 R/S
+keys 64 74 84
+expect 1.500
+# R/S
+keys 84
+expect 4.629
+# R/S
+keys 84
+expect 7.235
+# R/S
+keys 84
+expect 1.500
+# 71 R/S
+keys 52 72 84
+expect 2.049
+# A
+keys 11
+expect 1.500
+# 71 R/S
+keys 52 72 84
+expect 1.750
+# 74 R/S
+keys 52 62 84
+expect 2.000
+# R/S
+keys 84
+expect 8.502
+# R/S
+keys 84
+expect 6.648
+# R/S
+keys 84
+expect 2.000
+# 76 R/S
+keys 52 64 84
+expect -4.463
+# A
+keys 11
+expect 2.000
+# 76 R/S
+keys 52 64 84
+expect 2.250
+# 75 R/S
+keys 52 63 84
+expect 2.500
+# R/S
+keys 84
+expect 11.268
+# R/S
+keys 84
+expect 2.878
+# R/S
+keys 84
+expect 2.500
+# 72 R/S
+keys 52 73 84
+expect -9.288
+# A
+keys 11
+expect 2.500
+# 72 R/S
+keys 52 73 84
+expect 2.750
+# 67 R/S
+keys 64 52 84
+expect 3.000
+# R/S
+keys 84
+expect 11.546
+# R/S
+keys 84
+expect -2.521
+# R/S
+keys 84
+expect 3.000
+# 61 R/S
+keys 64 72 84
+expect -9.884
+# A
+keys 11
+expect 3.000
+# 61 R/S
+keys 64 72 84
+expect 3.250
+# 53 R/S
+keys 63 74 84
+expect 3.500
+# R/S
+keys 84
+expect 9.050
+# R/S
+keys 84
+expect -7.139
+# R/S
+keys 84
+expect 3.500
+# 47 R/S
+keys 62 52 84
+expect -5.845
+# A
+keys 11
+expect 3.500
+# 47 R/S
+keys 62 52 84
+expect 3.750
+# 40 R/S
+keys 62 82 84
+expect 4.000
+# R/S
+keys 84
+expect 4.750
+# R/S
+keys 84
+expect -8.684
+# R/S
+keys 84
+expect 4.000
+# 34 R/S
+keys 74 62 84
+expect 0.773
+# A
+keys 11
+expect 4.000
+# 34 R/S
+keys 74 62 84
+expect 4.250
+# 27 R/S
+keys 73 52 84
+expect 4.500
+# R/S
+keys 84
+expect 0.505
+# R/S
+keys 84
+expect -6.865
+# R/S
+keys 84
+expect 4.500
+# 23 R/S
+keys 73 74 84
+expect 6.336
+# A
+keys 11
+expect 4.500
+# 23 R/S
+keys 73 74 84
+expect 4.750
+# 17 R/S
+keys 72 52 84
+expect 5.000
+# R/S
+keys 84
+expect -2.136
+# R/S
+keys 84
+expect -2.897
+# R/S
+keys 84
+expect 5.000
+# 14 R/S
+keys 72 62 84
+expect 8.230
+# A
+keys 11
+expect 5.000
+# 14 R/S
+keys 72 62 84
+expect 5.250
+# 10 R/S
+keys 72 82 84
+expect 5.500
+# R/S
+keys 84
+expect -2.556
+# R/S
+keys 84
+expect 1.131
+# R/S
+keys 84
+expect 5.500
+# 8 R/S
+keys 53 84
+expect 6.259
+# A
+keys 11
+expect 5.500
+# 8 R/S
+keys 53 84
+expect 5.750
+# 6 R/S
+keys 64 84
+expect 6.000
+# R/S
+keys 84
+expect -1.208
+# R/S
+keys 84
+expect 3.464
+# R/S
+keys 84
+expect 6.000
+# 4 R/S
+keys 62 84
+expect 1.830
+# A
+keys 11
+expect 6.000
+# 4 R/S
+keys 62 84
+expect 6.250
+# 3 R/S
+keys 74 84
+expect 6.500
+# R/S
+keys 84
+expect 0.753
+# R/S
+keys 84
+expect 3.322
+# R/S
+keys 84
+expect 6.500
+# 2 R/S
+keys 73 84
+expect -2.435
+# A
+keys 11
+expect 6.500
+# 2 R/S
+keys 73 84
+expect 6.750
+# 1.5 R/S
+keys 72 83 63 84
+expect 7.000
+# R/S
+keys 84
+expect 2.110
+# R/S
+keys 84
+expect 1.346
+# R/S
+keys 84
+expect 7.000
+# 1 R/S
+keys 72 84
+expect -4.558

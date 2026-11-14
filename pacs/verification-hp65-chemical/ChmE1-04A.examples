@@ -1,0 +1,37 @@
+# Published ChmE1 printed page [19]; keystrokes as printed.
+# Example 1 (card 04A1): k 1.38, M 0.93 -> T/To; x 288 K; -273 C; then P/Po; x 28 in Hg.
+card pacs/cards-hp65-chemical/ChmE1-04A1.prog
+# 1.38 A .93 B C
+keys 72 83 74 53 11 83 54 74 12 13
+expect 0.86
+# 288 x
+keys 73 53 53 71
+expect 247.35
+# 273 -
+keys 73 52 74 51
+expect -25.65
+# 0 D
+keys 82 14
+expect 0.58
+# 28 x
+keys 73 53 71
+expect 16.11
+# Example 2: card 04A2, k 1.74, supersonic A/A* 1.60; then card 04A1 ratios and Mach number.
+card pacs/cards-hp65-chemical/ChmE1-04A2.prog
+# 1.74 A 1.60 C
+keys 72 83 52 62 11 72 83 64 82 13
+wait 3000000
+expect 0.00
+card pacs/cards-hp65-chemical/ChmE1-04A1.prog
+# 0 C
+keys 82 13
+expect 0.38
+# 0 D
+keys 82 14
+expect 0.10
+# 0 E
+keys 82 15
+expect 0.27
+# 0 B
+keys 82 12
+expect 2.11

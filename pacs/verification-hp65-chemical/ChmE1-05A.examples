@@ -1,0 +1,25 @@
+# Published ChmE1 printed pages [22, 23]; keystrokes as printed.
+# Example 1 (p22): k 1.47, My 0.73 -> Mx; D, D: Ty/Tx, rho y/rho x; E, E: Py/Px, Poy/Pox.
+card pacs/cards-hp65-chemical/ChmE1-05A.prog
+# 1.47 A .73 C B
+keys 72 83 62 52 11 83 52 74 13 12
+expect 1.43
+# D
+keys 14
+expect 1.32
+# D
+keys 14
+expect 1.71
+# E
+keys 15
+expect 2.25
+# E
+keys 15
+expect 0.95
+# Example 2 (p23): k 1.43, Mx 2.3 -> My; then E (Py/Px) x 7 psia.
+# 1.43 A 2.3 B C
+keys 72 83 62 74 11 73 83 74 12 13
+expect 0.54
+# E 7 x
+keys 15 52 71
+expect 42.34

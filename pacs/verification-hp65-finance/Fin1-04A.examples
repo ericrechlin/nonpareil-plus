@@ -1,0 +1,15 @@
+# Published Fin1 printed page [13]; scan-checked keystrokes. Intermediate 'all 9s' states (p12 note) are not asserted.
+card pacs/cards-hp65-finance/Fin1-04A.prog
+keys 74 64 82 82 14 72 82 41 72 73 81 12 74 64 11 72 82 82 13 15
+expect 675.27
+keys 64 41 73 81 12 72 82 82 82 82 82 82 14 64 53 82 82 82 13
+keys 63 82 82 82 82 82 15 11
+expect 11.26
+keys 73 81
+expect 5.63
+keys 53 41 72 73 81 12 63 73 82 82 82 14 62 82 73 13
+expect 0.00
+keys 72 72 41 72 73 71 11 15
+expect 40347.88
+keys 72 82 41 72 73 81 12 14
+expect 45600.94

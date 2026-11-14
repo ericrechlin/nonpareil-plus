@@ -1,0 +1,103 @@
+# EE2-27A1, printed p140 (PDF p142). # Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+23 | LBL
+11 | A
+32 | f-1
+01 | R>P
+31 | f
+01 | R>P
+43 | EEX
+04 | 4
+71 | x
+35 07 | g x<>y
+35 00 | g LST X
+81 | ÷
+61 | +
+83 | .
+00 | 0
+03 | 3
+06 | 6
+61 | +
+24 | RTN
+33 07 | STO 7
+15 | E
+34 01 | RCL 1
+15 | E
+14 | D
+33 05 | STO 5
+34 07 | RCL 7
+15 | E
+34 03 | RCL 3
+15 | E
+14 | D
+33 07 | STO 7
+84 | R/S
+11 | A
+33 08 | STO 8
+15 | E
+--
+34 01 | RCL 1
+15 | E
+14 | D
+33 06 | STO 6
+34 08 | RCL 8
+15 | E
+34 03 | RCL 3
+15 | E
+14 | D
+33 08 | STO 8
+84 | R/S
+11 | A
+33 03 | STO 3
+15 | E
+34 02 | RCL 2
+15 | E
+14 | D
+33 01 | STO 1
+34 03 | RCL 3
+15 | E
+34 04 | RCL 4
+15 | E
+14 | D
+33 03 | STO 3
+84 | R/S
+11 | A
+33 | STO
+09 | 9
+15 | E
+34 02 | RCL 2
+15 | E
+14 | D
+33 02 | STO 2
+34 | RCL
+09 | 9
+--
+15 | E
+34 04 | RCL 4
+15 | E
+14 | D
+33 04 | STO 4
+84 | R/S
+23 | LBL
+14 | D
+35 07 | g x<>y
+35 08 | g R↓
+61 | +
+35 08 | g R↓
+71 | x
+43 | EEX
+04 | 4
+81 | ÷
+31 | f
+83 | INT
+35 09 | g R↑
+61 | +
+24 | RTN
+23 | LBL
+15 | E
+31 | f
+83 | INT
+35 00 | g LST X
+32 | f-1
+83 | INT
+24 | RTN
+35 01 | g NOP

@@ -1,0 +1,15 @@
+# Published ChmE1 printed page [15]; keystrokes as printed.
+# Example: n 1.43, V1/V2 8.5 (input V2/V1 = 1/8.5), T1 300 K, P1 1 atm.
+card pacs/cards-hp65-chemical/ChmE1-03A.prog
+# 1.43 A 8.5 g 1/X C D
+keys 72 83 62 74 11 53 83 63 35 62 13 14
+expect 2.51
+# 300 x
+keys 74 82 82 71
+expect 752.96
+# 0 B
+keys 82 12
+expect 21.33
+# 1 x
+keys 72 71
+expect 21.33

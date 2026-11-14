@@ -1,0 +1,61 @@
+# Published ChmE1 printed pages [36, 37]; keystrokes as printed (cards 06A1, 07A1, 07A2 chained as printed).
+# Example 1 (p36): 06A1 Re for x 1/12 ft, v 10 ft/s, rho 1, nu 1e-5.
+card pacs/cards-hp65-chemical/ChmE1-06A1.prog
+# 1 ENTER 12 ÷ A 10 B 1 C EEX CHS 5 D E
+keys 72 41 72 73 81 11 72 82 12 72 13 43 42 63 14 15
+expect 83333.33
+card pacs/cards-hp65-chemical/ChmE1-07A1.prog
+# 1 ENTER EEX CHS 2 ÷ B C DSP . 3
+keys 72 41 43 42 73 81 12 13 21 83 74
+expect 0.010
+card pacs/cards-hp65-chemical/ChmE1-07A2.prog
+# 20 ENTER 10 x 1 ENTER 12 ÷ ÷ C
+keys 73 82 41 72 82 71 72 41 72 73 81 81 13
+expect 0.000
+# 1.6 ENTER 10 x A
+keys 72 83 64 41 72 82 71 11
+expect 0.000
+# B
+keys 12
+expect 163.809
+# 62.4 ENTER 32.2 ÷ ÷
+keys 64 73 83 62 41 74 73 83 73 81 81
+expect 84.530
+# 144 ÷
+keys 72 62 62 81
+expect 0.587
+# Example 2 (p37): guess v 10 ft/s, x 3/12 ft. Its first display (250000.00) is printed in the default
+# FIX 2 format; DSP . 2 (display format only) undoes example 1's DSP . 3 on this shared instance.
+# DSP . 2
+keys 21 83 73
+card pacs/cards-hp65-chemical/ChmE1-06A1.prog
+# 3 ENTER 12 ÷ A 10 B 1 C EEX CHS 5 D E
+keys 74 41 72 73 81 11 72 82 12 72 13 43 42 63 14 15
+expect 250000.00
+card pacs/cards-hp65-chemical/ChmE1-07A1.prog
+# 3 ENTER 4 EEX CHS 5 ÷ B C DSP . 3
+keys 74 41 62 43 42 63 81 12 13 21 83 74
+expect 0.004
+card pacs/cards-hp65-chemical/ChmE1-07A2.prog
+# 2.25 A 78 ENTER 32.2 x B 250 ENTER 3 ENTER 12 ÷ ÷ C E
+keys 73 83 73 63 11 52 53 41 74 73 83 73 71 12 73 63 82 41 74 41 72 73 81 81 13 15
+expect 17.012
+card pacs/cards-hp65-chemical/ChmE1-07A1.prog
+# C
+keys 13
+expect 0.003
+card pacs/cards-hp65-chemical/ChmE1-07A2.prog
+# 0 E
+keys 82 15
+expect 17.729
+card pacs/cards-hp65-chemical/ChmE1-07A1.prog
+# C
+keys 13
+expect 0.003
+card pacs/cards-hp65-chemical/ChmE1-07A2.prog
+# 0 E
+keys 82 15
+expect 17.784
+# 1.5 ENTER 12 ÷ ENTER x g PI x x
+keys 72 83 63 41 72 73 81 41 71 35 73 71 71
+expect 0.873

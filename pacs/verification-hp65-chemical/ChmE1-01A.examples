@@ -1,0 +1,34 @@
+# Published ChmE1 printed page [9]; keystrokes as printed; inputs display 0.00 per the step table.
+# Example 1: 0.63 g-mol air, 25000 cm3, 1200 K; P in bars (R 83.14), then atm (R 82.05).
+card pacs/cards-hp65-chemical/ChmE1-01A.prog
+# 25000 B
+keys 73 63 82 82 82 12
+expect 0.00
+# 0.63 C
+keys 82 83 64 74 13
+expect 0.00
+# 83.14 D
+keys 53 74 83 72 62 14
+expect 0.00
+# 1200 E
+keys 72 73 82 82 15
+expect 0.00
+# A
+keys 11
+expect 2.51
+# 82.05 D
+keys 53 73 83 82 63 14
+expect 0.00
+# A
+keys 11
+expect 2.48
+# Example 2: specific volume at 513 R, M 29, R 0.7302, P 1 atm; density; density at 1.32 atm and 555 R.
+# 513 E 29 g 1/X C 0.7302 D 1 A B
+keys 63 72 74 15 73 54 35 62 13 82 83 52 74 82 73 14 72 11 12
+expect 12.92
+# g 1/X DSP . 3
+keys 35 62 21 83 74
+expect 0.077
+# 1.32 A 555 E B g 1/X
+keys 72 83 74 73 11 63 63 63 15 12 35 62
+expect 0.094

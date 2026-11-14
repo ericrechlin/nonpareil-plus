@@ -1,0 +1,19 @@
+# Published EE2 printed page [93]; scan-checked keystrokes (S->T, card 26A1 only). The s22 angle is keyed as -6 from the
+# p93 S-matrix; the keystroke line's '630 CHS' fails two printed values (logs/EE2-26A-input-probe.log).
+card pacs/cards-hp65-ee2/EE2-26A1.prog
+keys 83 64 73 33 72 83 82 72 72 63 33 73 54 33 74 83 54 63 63 33 62 62 62 42 33 63 52 63 33 64 72 74 82 33 52 64 42 33 53 11 12
+expect 0.07
+keys 84
+expect 9.18
+keys 84
+expect 0.07
+keys 84
+expect -174.00
+keys 13
+expect 0.11
+keys 84
+expect 44.00
+keys 84
+expect 0.11
+keys 84
+expect -130.00

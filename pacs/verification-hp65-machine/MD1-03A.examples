@@ -1,0 +1,15 @@
+# Published MD1 printed page [15]; keystrokes as printed.
+# Example 1 (English units): K.E. 775 ft-lb, weight 5 lb 4 oz: velocity, then K.E. in hp.
+card pacs/cards-hp65-machine/MD1-03A.prog
+# B 775 C 5 ENTER 4 ENTER 16 ÷ +
+keys 12 52 52 63 13 63 41 62 41 72 64 81 61
+# D E R/S
+keys 14 15 84
+expect 97.46
+# DSP 2 C R/S R/S
+keys 21 73 13 84 84
+expect 3.91-04
+# Example 2 (metric): 4.8 kg at 3.5 m/s: kinetic energy.
+# DSP . 2 A 4.8 D 3.5 E C R/S
+keys 21 83 73 11 62 83 53 14 74 83 63 15 13 84
+expect 29.40

@@ -1,0 +1,22 @@
+# Published ChmE1 printed page [30]; keystrokes as printed. Cards 06A3 and 06A5 have no published example.
+# Example 1 (card 06A1): water at 60 F, x 0.5 ft, V 37 ft/s, rho 62.3, mu 0.76e-3 -> Re; DSP 3.
+card pacs/cards-hp65-chemical/ChmE1-06A1.prog
+# 6 ENTER 12 ÷ A 37 B 62.3 C .76 EEX CHS 3 D
+keys 64 41 72 73 81 11 74 52 12 64 73 83 74 13 83 52 64 43 42 74 14
+# E DSP 3
+keys 15 21 74
+expect 1.51706
+# Kinematic viscosity 1.22e-5 in place of mu, rho 1.00.
+# 6 ENTER 12 ÷ A 37 B 1 C 1.22 EEX CHS 5 D E
+keys 64 41 72 73 81 11 74 52 12 72 13 72 83 73 73 43 42 63 14 15
+expect 1.51606
+# Card 06A4: mu .760e-3, cp 1.00, k .340/3600 -> Pr.
+card pacs/cards-hp65-chemical/ChmE1-06A4.prog
+# .760 EEX CHS 3 A 1.00 B .340 ENTER 3600 ÷ C D
+keys 83 52 64 82 43 42 74 11 72 83 82 82 12 83 74 62 82 41 74 64 82 82 81 13 14
+expect 8.04700
+# Example 2 (card 06A2): Nu 6.47 with x (R8) and k (R6) unchanged -> h.
+card pacs/cards-hp65-chemical/ChmE1-06A2.prog
+# 6.47 D A
+keys 64 83 62 52 14 11
+expect 1.222-03

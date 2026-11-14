@@ -1,0 +1,36 @@
+# Published ChmE1 printed pages [40, 41]; keystrokes as printed.
+# Example 1 (p40, card 08A1, English units): water tower 100 ft, rho 62.4.
+card pacs/cards-hp65-chemical/ChmE1-08A1.prog
+# 62.4 A 100 C D
+keys 64 73 83 62 11 72 82 82 13 14
+expect 43.33
+# 10 CHS B D
+keys 72 82 42 12 14
+expect 42.66
+# 62.4 A 100 C B
+keys 64 73 83 62 11 72 82 82 13 12
+expect 80.21
+# 62.4 A 20 B 2 D 100 C E
+keys 64 73 83 62 11 73 82 12 73 14 72 82 82 13 15
+expect 0.14
+# 10000 x
+keys 72 82 82 82 82 71
+expect 1424.29
+# Example 2 (p41, card 08A2, SI units): rho 735, v1 3, z 3.7, v2 -15 -> pressure difference.
+card pacs/cards-hp65-chemical/ChmE1-08A2.prog
+# 735 A 3 B 3.7 C 15 CHS B D
+keys 52 74 63 11 74 12 74 83 52 13 72 63 42 12 14
+expect -52710.82
+# Example 3 (p41, card 08A2): rho 1000, 25 m head -> energy; x .85; mass flow 20 x 1000 (printed 20000 = FIX 2 20000.00); power.
+# 1000 A 25 C E
+keys 72 82 82 82 11 73 63 13 15
+expect 245.17
+# .85 x
+keys 83 53 63 71
+expect 208.39
+# 20 ENTER 1000 x
+keys 73 82 41 72 82 82 82 71
+expect 20000.00
+# x
+keys 71
+expect 4167826.25

@@ -1,0 +1,25 @@
+# Published ChmE1 printed pages [43, 44]; keystrokes as printed.
+# Example 1 (p43): Sc 3.7, f .011 -> kc/v; x 15 ft/s.
+card pacs/cards-hp65-chemical/ChmE1-09A.prog
+# 3.7 A .011 C B DSP . 4
+keys 74 83 52 11 83 82 72 72 13 12 21 83 62
+expect 0.0023
+# 15 x
+keys 72 63 71
+expect 0.0338
+# Example 2 (p44): cards 07A2 (f), 09A (St), 06A3 (h) chained as printed. Air: Pr .703, rho .0710, cp .24.
+card pacs/cards-hp65-chemical/ChmE1-07A2.prog
+# 0 A .04 ENTER 32.2 x .071 ÷ B 120 ENTER 2 ÷ C 3 E D DSP . 4
+keys 82 11 83 82 62 41 74 73 83 73 71 83 82 52 72 81 12 72 73 82 41 73 81 13 74 15 14 21 83 62
+expect 0.0168
+card pacs/cards-hp65-chemical/ChmE1-09A.prog
+# .703 A B
+keys 83 52 82 74 11 12
+expect 0.0114
+card pacs/cards-hp65-chemical/ChmE1-06A3.prog
+# 0.24 D 3 C 0.0710 B A
+keys 82 83 73 62 14 74 13 82 83 82 52 72 82 12 11
+expect 0.0006
+# 3600 x
+keys 74 64 82 82 71
+expect 2.1068

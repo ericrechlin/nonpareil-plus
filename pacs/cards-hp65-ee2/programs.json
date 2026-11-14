@@ -1,0 +1,218 @@
+{
+  "program_count": 27,
+  "official_side_count": 40,
+  "verified_program_count": 22,
+  "verified_side_count": 25,
+  "remaining_programs": [],
+  "programs": [
+    {
+      "id": "EE2-01A",
+      "number": 1,
+      "title": "Mismatch Error Limits",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "EE2-01A.prog"
+      ]
+    },
+    {
+      "id": "EE2-02A",
+      "number": 2,
+      "title": "Multiple Mismatch Error Limits",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "EE2-02A.prog"
+      ]
+    },
+    {
+      "id": "EE2-03A",
+      "number": 3,
+      "title": "Smith Chart: Radially Scaled Parameters",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "EE2-03A.prog"
+      ]
+    },
+    {
+      "id": "EE2-04A",
+      "number": 4,
+      "title": "Smith Chart: Impedance to Reflection Coefficient",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "EE2-04A.prog"
+      ]
+    },
+    {
+      "id": "EE2-06A",
+      "number": 6,
+      "title": "Transmission Line Calculations",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "EE2-06A1.prog",
+        "EE2-06A2.prog",
+        "EE2-06A3.prog"
+      ]
+    },
+    {
+      "id": "EE2-07A",
+      "number": 7,
+      "title": "Cutoff Frequency in Coax",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "EE2-07A.prog"
+      ]
+    },
+    {
+      "id": "EE2-08A",
+      "number": 8,
+      "title": "Rectangular Waveguide Calculations",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "EE2-08A.prog"
+      ]
+    },
+    {
+      "id": "EE2-09A",
+      "number": 9,
+      "title": "Frequency Conversions",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "EE2-09A.prog"
+      ]
+    },
+    {
+      "id": "EE2-11A",
+      "number": 11,
+      "title": "Spurious Responses",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "EE2-11A.prog"
+      ]
+    },
+    {
+      "id": "EE2-12A",
+      "number": 12,
+      "title": "FM Sideband Levels",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "EE2-12A.prog"
+      ]
+    },
+    {
+      "id": "EE2-13A",
+      "number": 13,
+      "title": "Modulation Index for Specified Carrier Suppression",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "EE2-13A.prog"
+      ]
+    },
+    {
+      "id": "EE2-14A",
+      "number": 14,
+      "title": "Constant-Excess Noise Measurement",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "EE2-14A.prog"
+      ]
+    },
+    {
+      "id": "EE2-16A",
+      "number": 16,
+      "title": "Impedance Matching",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "EE2-16A.prog"
+      ]
+    },
+    {
+      "id": "EE2-17A",
+      "number": 17,
+      "title": "Unilateral Design: Figure of Merit, Maximum Unilateral Gain",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "EE2-17A.prog"
+      ]
+    },
+    {
+      "id": "EE2-18A",
+      "number": 18,
+      "title": "Unilateral Design: Gain Circles",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "EE2-18A.prog"
+      ]
+    },
+    {
+      "id": "EE2-19A",
+      "number": 19,
+      "title": "Unilateral Design: Noise Figure Circles",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "EE2-19A.prog"
+      ]
+    },
+    {
+      "id": "EE2-21A",
+      "number": 21,
+      "title": "Bilateral Design: Gain Circles",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "EE2-21A.prog",
+        "EE2-20A1.prog"
+      ]
+    },
+    {
+      "id": "EE2-22A",
+      "number": 22,
+      "title": "Bilateral Design: Stability Circles",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "EE2-22A.prog"
+      ]
+    },
+    {
+      "id": "EE2-23A",
+      "number": 23,
+      "title": "Load and Source Mapping",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "EE2-23A.prog"
+      ]
+    },
+    {
+      "id": "EE2-24A",
+      "number": 24,
+      "title": "Linear and Lagrangian Interpolation",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "EE2-24A.prog"
+      ]
+    },
+    {
+      "id": "EE2-26A",
+      "number": 26,
+      "title": "Parameter Conversion: S to T",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "EE2-26A1.prog"
+      ]
+    },
+    {
+      "id": "EE2-27A",
+      "number": 27,
+      "title": "Complex Matrix Operations",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "EE2-27A1.prog",
+        "EE2-27A2.prog"
+      ]
+    }
+  ],
+  "excluded_programs": [
+    5,
+    10,
+    15,
+    20,
+    25
+  ]
+}

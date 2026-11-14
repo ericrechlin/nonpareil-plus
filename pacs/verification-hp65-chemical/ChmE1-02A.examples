@@ -1,0 +1,16 @@
+# Published ChmE1 printed page [13]; keystrokes as printed.
+# Example 1 (card 02A1): Pc 48.2 atm, Tc 305.5 K, R 82.05, T 400 K, v 800 cm3/g mol -> P.
+card pacs/cards-hp65-chemical/ChmE1-02A1.prog
+# 48.2 ENTER 305.5 ENTER 82.05 A 400 B 800 C D
+keys 62 53 83 73 41 74 82 63 83 63 41 53 73 83 82 63 11 62 82 82 12 53 82 82 13 14
+expect 36.27
+# Example 2 (card 02A3): CO2, Tc 304.2 K, Pc 72.9 atm, R 82.05, P 50 atm, T 500 K -> v.
+card pacs/cards-hp65-chemical/ChmE1-02A3.prog
+# 72.9 ENTER 304.2 ENTER 82.05 A 50 ENTER 500 B C
+keys 52 73 83 54 41 74 82 62 83 73 41 53 73 83 82 63 11 63 82 41 63 82 82 12 13
+expect 782.64
+# Then card 02A2, all other variables unchanged: v 600 -> T.
+card pacs/cards-hp65-chemical/ChmE1-02A2.prog
+# 600 B D
+keys 64 82 82 12 14
+expect 405.77

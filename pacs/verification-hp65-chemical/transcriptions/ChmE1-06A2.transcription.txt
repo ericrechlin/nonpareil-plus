@@ -1,0 +1,103 @@
+# ChmE1-06A2, printed p105 (PDF p107). Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+23 | LBL
+11 | A
+33 05 | STO 5
+00 | 0
+35 21 | g x≠y
+00 | 0
+24 | RTN
+34 02 | RCL 2
+34 06 | RCL 6
+71 | x
+34 08 | RCL 8
+81 | ÷
+33 05 | STO 5
+24 | RTN
+23 | LBL
+12 | B
+33 08 | STO 8
+00 | 0
+35 21 | g x≠y
+00 | 0
+24 | RTN
+34 02 | RCL 2
+34 05 | RCL 5
+81 | ÷
+34 06 | RCL 6
+71 | x
+33 08 | STO 8
+24 | RTN
+23 | LBL
+13 | C
+33 06 | STO 6
+00 | 0
+35 21 | g x≠y
+00 | 0
+24 | RTN
+--
+34 05 | RCL 5
+34 08 | RCL 8
+71 | x
+34 02 | RCL 2
+81 | ÷
+33 06 | STO 6
+24 | RTN
+23 | LBL
+14 | D
+33 02 | STO 2
+00 | 0
+35 21 | g x≠y
+00 | 0
+24 | RTN
+34 05 | RCL 5
+34 08 | RCL 8
+71 | x
+34 06 | RCL 6
+81 | ÷
+33 02 | STO 2
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+--
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

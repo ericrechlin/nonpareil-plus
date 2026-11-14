@@ -1,0 +1,330 @@
+# Published MD1 printed pages [20, 21, 22, 23, 24]; keystrokes as printed, with the elided
+# t = .2 ... .9 rows keyed the same way and checked against the printed solution tables.
+# (a) c = 50 dyne-s/cm: underdamped.
+card pacs/cards-hp65-machine/MD1-04A1.prog
+# 4 ENTER 0 A
+keys 62 41 82 11
+expect 4.00
+# 20 ENTER 50 ENTER 20 ENTER 980 x 10 ÷ B
+keys 73 82 41 63 82 41 73 82 41 54 53 82 71 72 82 81 12
+expect 1.00
+# Calculate c_crit.
+# C DSP . 7
+keys 13 21 83 52
+expect 395.9797974
+card pacs/cards-hp65-machine/MD1-04A2.prog
+# DSP . 3 0 A
+keys 21 83 74 82 11
+expect 4.000
+# R/S
+keys 84
+expect 0.000
+# R/S
+keys 84
+expect -392.000
+# .1 A
+keys 83 72 11
+expect 2.334
+# R/S
+keys 84
+expect -29.296
+# R/S
+keys 84
+expect -155.494
+# .2 A
+keys 83 73 11
+expect -0.827
+# R/S
+keys 84
+expect -28.715
+# R/S
+keys 84
+expect 152.880
+# .3 A
+keys 83 74 11
+expect -2.629
+# R/S
+keys 84
+expect -5.330
+# R/S
+keys 84
+expect 270.947
+# .4 A
+keys 83 62 11
+expect -1.932
+# R/S
+keys 84
+expect 17.139
+# R/S
+keys 84
+expect 146.511
+# .5 A
+keys 83 63 11
+expect 0.153
+# R/S
+keys 84
+expect 20.950
+# R/S
+keys 84
+expect -67.408
+# .6 A
+keys 83 64 11
+expect 1.655
+# R/S
+keys 84
+expect 7.187
+# R/S
+keys 84
+expect -180.174
+# .7 A
+keys 83 52 11
+expect 1.503
+# R/S
+keys 84
+expect -9.272
+# R/S
+keys 84
+expect -124.104
+# .8 A
+keys 83 53 11
+expect 0.184
+# R/S
+keys 84
+expect -14.685
+# R/S
+keys 84
+expect 18.677
+# .9 A
+keys 83 54 11
+expect -0.990
+# R/S
+keys 84
+expect -7.173
+# R/S
+keys 84
+expect 114.959
+# 1.0 A
+keys 72 83 82 11
+expect -1.114
+# R/S
+keys 84
+expect 4.406
+# R/S
+keys 84
+expect 98.133
+# (b) c = c_crit: critically damped.
+card pacs/cards-hp65-machine/MD1-04A1.prog
+# 4 ENTER 0 A
+keys 62 41 82 11
+expect 4.000
+# 20 ENTER 395.9797974 ENTER 20 ENTER 980 x 10 ÷ B
+keys 73 82 41 74 54 63 83 54 52 54 52 54 52 62 41 73 82 41 54 53 82 71 72 82 81 12
+expect 2.000
+card pacs/cards-hp65-machine/MD1-04A2.prog
+# 0 B
+keys 82 12
+expect 4.000
+# R/S
+keys 84
+expect 0.000
+# R/S
+keys 84
+expect -392.000
+# .1 B
+keys 83 72 12
+expect 2.958
+# R/S
+keys 84
+expect -14.567
+# R/S
+keys 84
+expect -1.464
+# .2 B
+keys 83 73 12
+expect 1.646
+# R/S
+keys 84
+expect -10.826
+# R/S
+keys 84
+expect 53.041
+# .3 B
+keys 83 74 12
+expect 0.815
+# R/S
+keys 84
+expect -6.034
+# R/S
+keys 84
+expect 39.621
+# .4 B
+keys 83 62 12
+expect 0.378
+# R/S
+keys 84
+expect -2.990
+# R/S
+keys 84
+expect 22.122
+# .5 B
+keys 83 63 12
+expect 0.169
+# R/S
+keys 84
+expect -1.389
+# R/S
+keys 84
+expect 10.970
+# .6 B
+keys 83 64 12
+expect 0.073
+# R/S
+keys 84
+expect -0.619
+# R/S
+keys 84
+expect 5.098
+# .7 B
+keys 83 52 12
+expect 0.031
+# R/S
+keys 84
+expect -0.268
+# R/S
+keys 84
+expect 2.274
+# .8 B
+keys 83 53 12
+expect 0.013
+# R/S
+keys 84
+expect -0.114
+# R/S
+keys 84
+expect 0.986
+# .9 B
+keys 83 54 12
+expect 0.005
+# R/S
+keys 84
+expect -0.048
+# R/S
+keys 84
+expect 0.419
+# 1.0 B
+keys 72 83 82 12
+expect 0.002
+# R/S
+keys 84
+expect -0.020
+# R/S
+keys 84
+expect 0.175
+# (c) c = 400: overdamped.
+card pacs/cards-hp65-machine/MD1-04A1.prog
+# 4 ENTER 0 A
+keys 62 41 82 11
+expect 4.000
+# 20 ENTER 400 ENTER 20 ENTER 980 x 10 ÷ B
+keys 73 82 41 62 82 82 41 73 82 41 54 53 82 71 72 82 81 12
+expect 3.000
+card pacs/cards-hp65-machine/MD1-04A2.prog
+# 0 C
+keys 82 13
+expect 4.000
+# R/S
+keys 84
+expect 0.000
+# R/S
+keys 84
+expect -392.000
+# .1 C
+keys 83 72 13
+expect 2.963
+# R/S
+keys 84
+expect -14.469
+# R/S
+keys 84
+expect -0.963
+# .2 C
+keys 83 73 13
+expect 1.660
+# R/S
+keys 84
+expect -10.752
+# R/S
+keys 84
+expect 52.336
+# .3 C
+keys 83 74 13
+expect 0.833
+# R/S
+keys 84
+expect -6.032
+# R/S
+keys 84
+expect 39.022
+# .4 C
+keys 83 62 13
+expect 0.394
+# R/S
+keys 84
+expect -3.028
+# R/S
+keys 84
+expect 21.916
+# .5 C
+keys 83 63 13
+expect 0.180
+# R/S
+keys 84
+expect -1.433
+# R/S
+keys 84
+expect 11.005
+# .6 C
+keys 83 64 13
+expect 0.081
+# R/S
+keys 84
+expect -0.656
+# R/S
+keys 84
+expect 5.212
+# .7 C
+keys 83 52 13
+expect 0.035
+# R/S
+keys 84
+expect -0.293
+# R/S
+keys 84
+expect 2.384
+# .8 C
+keys 83 53 13
+expect 0.015
+# R/S
+keys 84
+expect -0.129
+# R/S
+keys 84
+expect 1.066
+# .9 C
+keys 83 54 13
+expect 0.007
+# R/S
+keys 84
+expect -0.056
+# R/S
+keys 84
+expect 0.470
+# 1.0 C
+keys 72 83 82 13
+expect 0.003
+# R/S
+keys 84
+expect -0.024
+# R/S
+keys 84
+expect 0.205

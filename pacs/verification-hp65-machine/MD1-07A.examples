@@ -1,0 +1,60 @@
+# Published MD1 printed pages [41, 42]; keystrokes as printed (p42). N = 12, J = 0, cosine coefficients.
+# Each C runs the six-coefficient update; the scenario waits for the program to stop before the next key.
+card pacs/cards-hp65-machine/MD1-07A.prog
+# 12 A 0 B DSP 3
+keys 72 73 11 82 12 21 74
+# 20.4 C
+keys 73 82 83 62 13
+wait 30000000
+# 24 C
+keys 73 62 13
+wait 30000000
+# 10 C
+keys 72 82 13
+wait 30000000
+# 4 CHS C
+keys 62 42 13
+wait 30000000
+# .4 CHS C
+keys 83 62 42 13
+wait 30000000
+# 3 CHS C
+keys 74 42 13
+wait 30000000
+# .4 CHS C
+keys 83 62 42 13
+wait 30000000
+# 4 CHS C
+keys 62 42 13
+wait 30000000
+# 10 C
+keys 72 82 13
+wait 30000000
+# 24 C
+keys 73 62 13
+wait 30000000
+# 20.4 C
+keys 73 82 83 62 13
+wait 30000000
+# 23 C
+keys 73 74 13
+wait 30000000
+expect 1.30001
+# RCL 1
+keys 34 72
+expect 2.00001
+# RCL 2
+keys 34 73
+expect 1.50001
+# RCL 3
+keys 34 74
+expect 3.300-08
+# RCL 4
+keys 34 62
+expect -5.00000
+# RCL 5
+keys 34 63
+expect 2.200-08
+# RCL 6
+keys 34 64
+expect 2.99600

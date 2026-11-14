@@ -1,0 +1,883 @@
+{
+  "programs": [
+    {
+      "id": "EE2-01A",
+      "number": 1,
+      "title": "Mismatch Error Limits",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        102
+      ],
+      "manual_example_pages": [
+        7
+      ],
+      "sides": [
+        {
+          "id": "EE2-01A",
+          "manual_printed_page": 102,
+          "card_file": "pacs/cards-hp65-ee2/EE2-01A.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-01A.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-01A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 58,
+          "trailing_nops_omitted": 42
+        }
+      ],
+      "scenario": "pacs/verification-hp65-ee2/EE2-01A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-ee2/EE2-01A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 9,
+      "sha256": {
+        "pacs/verification-hp65-ee2/EE2-01A.examples": "889b46080dea66a73a91ef3e5c0dea08b789f447beae501e68da7185e64d2774",
+        "pacs/cards-hp65-ee2/EE2-01A.prog": "1ec236bf0e2dc5173984b0041dc31b3235f5d78d7980c6e9f8108df90cc66e18",
+        "pacs/verification-hp65-ee2/EE2-01A.listing.json": "7b36245c511e1bf3c3a7d9a0c6fb9cdc05154d934e716096aa3a355478348c4b",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-01A.transcription.txt": "03d4055a5fcecfe401272ab9497d836e69ef529b864dc523459585366c209dc7"
+      }
+    },
+    {
+      "id": "EE2-02A",
+      "number": 2,
+      "title": "Multiple Mismatch Error Limits",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        103
+      ],
+      "manual_example_pages": [
+        9
+      ],
+      "sides": [
+        {
+          "id": "EE2-02A",
+          "manual_printed_page": 103,
+          "card_file": "pacs/cards-hp65-ee2/EE2-02A.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-02A.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-02A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 91,
+          "trailing_nops_omitted": 9
+        }
+      ],
+      "scenario": "pacs/verification-hp65-ee2/EE2-02A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-ee2/EE2-02A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-ee2/EE2-02A.examples": "0f3c4096388f756f62cfab3d78de1cf52fca90a83edba7ab9f6e1033ff3e0850",
+        "pacs/cards-hp65-ee2/EE2-02A.prog": "f31af4343e74512c9c6d8c755ec12e15f206a7fe13d17a74c662e50de288bc10",
+        "pacs/verification-hp65-ee2/EE2-02A.listing.json": "f861e7a8bd07c513e9a57a0b9b9d96560a629b3c82146df537a9c25657965a43",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-02A.transcription.txt": "05e742e69face9e44aa4e5e54e3fa7c45263ba92d56db16fb406c2adf14f0486"
+      }
+    },
+    {
+      "id": "EE2-03A",
+      "number": 3,
+      "title": "Smith Chart: Radially Scaled Parameters",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        105
+      ],
+      "manual_example_pages": [
+        12
+      ],
+      "sides": [
+        {
+          "id": "EE2-03A",
+          "manual_printed_page": 105,
+          "card_file": "pacs/cards-hp65-ee2/EE2-03A.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-03A.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-03A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 94,
+          "trailing_nops_omitted": 6
+        }
+      ],
+      "scenario": "pacs/verification-hp65-ee2/EE2-03A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-ee2/EE2-03A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-ee2/EE2-03A.examples": "cefa375a0b24c1c144f2a4ba12befa4934b551e87b77d798c7dd7da198f5415c",
+        "pacs/cards-hp65-ee2/EE2-03A.prog": "e5137262387160b831a1774d1b91bbf7d05cbf3ee6588750cdb6b40fdda8b394",
+        "pacs/verification-hp65-ee2/EE2-03A.listing.json": "8ab1f181b2fac6afbca5d1323152364f54d0485729685ac2d2101c81e2669d99",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-03A.transcription.txt": "6ec7ad4c534907bb4759b8e499b2fae7b8248cbb30927dc488cff94b2daf124e"
+      }
+    },
+    {
+      "id": "EE2-04A",
+      "number": 4,
+      "title": "Smith Chart: Impedance to Reflection Coefficient",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        104
+      ],
+      "manual_example_pages": [
+        16
+      ],
+      "sides": [
+        {
+          "id": "EE2-04A",
+          "manual_printed_page": 104,
+          "card_file": "pacs/cards-hp65-ee2/EE2-04A.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-04A.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-04A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-ee2/EE2-04A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-ee2/EE2-04A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-ee2/EE2-04A.examples": "6c7cf07309be167b1f19aceb5c02a9bf154be17464e03fd277ff47b047613a70",
+        "pacs/cards-hp65-ee2/EE2-04A.prog": "12bf3ddf0fc48e4eb326dcb077dbaa1be293b4129fa4092fff1952619b033574",
+        "pacs/verification-hp65-ee2/EE2-04A.listing.json": "9dbbd649ce87deaf012819cb2a00cf74777f8fc43810d6399c6f7d38cef6e6d5",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-04A.transcription.txt": "3a99623753eb46be02e4ac416d77a4041795d43f2ca8e8ac313e29d69cacf69a"
+      }
+    },
+    {
+      "id": "EE2-06A",
+      "number": 6,
+      "title": "Transmission Line Calculations",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        109,
+        110,
+        111
+      ],
+      "manual_example_pages": [
+        28
+      ],
+      "sides": [
+        {
+          "id": "EE2-06A1",
+          "manual_printed_page": 109,
+          "card_file": "pacs/cards-hp65-ee2/EE2-06A1.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-06A1.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-06A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 85,
+          "trailing_nops_omitted": 15
+        },
+        {
+          "id": "EE2-06A2",
+          "manual_printed_page": 110,
+          "card_file": "pacs/cards-hp65-ee2/EE2-06A2.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-06A2.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-06A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 92,
+          "trailing_nops_omitted": 8
+        },
+        {
+          "id": "EE2-06A3",
+          "manual_printed_page": 111,
+          "card_file": "pacs/cards-hp65-ee2/EE2-06A3.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-06A3.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-06A3.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 87,
+          "trailing_nops_omitted": 13
+        }
+      ],
+      "scenario": "pacs/verification-hp65-ee2/EE2-06A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-ee2/EE2-06A1.prog",
+        "pacs/cards-hp65-ee2/EE2-06A3.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-ee2/EE2-06A.examples": "9e2ee3200a0ed97b2cc2553a1cc7b3ded043178ad0c6813c1a85d4b8847fc554",
+        "pacs/cards-hp65-ee2/EE2-06A1.prog": "ef14883f00c1e701282b731ff001f3a5337f89a8d560b4cf53f4521e3b7f7797",
+        "pacs/verification-hp65-ee2/EE2-06A1.listing.json": "e0d823bd5179165a93230f0e1063e6d32d33a3d929604d1b39b65bb4f9519d22",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-06A1.transcription.txt": "d3fb1462b4af793985830d6b17d5225b895b8ebbe4d496ed9dd16aac86b4f373",
+        "pacs/cards-hp65-ee2/EE2-06A2.prog": "77fbc6248b3c5e679f51dbb7bb67faa67257d7e22201a35dc3d3f43452d14223",
+        "pacs/verification-hp65-ee2/EE2-06A2.listing.json": "f1ff588136bca8a0c6d85f72ddd8ac9ccfb999849b42d38fe306712da79423b7",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-06A2.transcription.txt": "1cba8a8e870bd247ba77a5e7626bcd0577381899144bedc82d81d102518ef3b4",
+        "pacs/cards-hp65-ee2/EE2-06A3.prog": "4095647ac9536d701eadf79adad757348f62d210526f881f32900b1c30e71447",
+        "pacs/verification-hp65-ee2/EE2-06A3.listing.json": "32a4d85dca695cf83d327ffe4adb0e5ba63fb9306245c9cda5699a5ad90d92e4",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-06A3.transcription.txt": "83fbd241c5f406133d3e7605f9bffdd361510b8335246b7b6549507dbdef4706"
+      }
+    },
+    {
+      "id": "EE2-07A",
+      "number": 7,
+      "title": "Cutoff Frequency in Coax",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        112
+      ],
+      "manual_example_pages": [
+        31
+      ],
+      "sides": [
+        {
+          "id": "EE2-07A",
+          "manual_printed_page": 112,
+          "card_file": "pacs/cards-hp65-ee2/EE2-07A.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-07A.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-07A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 86,
+          "trailing_nops_omitted": 14
+        }
+      ],
+      "scenario": "pacs/verification-hp65-ee2/EE2-07A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-ee2/EE2-07A.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-ee2/EE2-07A.examples": "5eca092c7914a9b8a7148bca8af62f61b400203f88751842a17300da923a2fa3",
+        "pacs/cards-hp65-ee2/EE2-07A.prog": "98f56aa9e6180058cb8db707b4d23b4e76d468961de46c6630bc9e9733d65a3e",
+        "pacs/verification-hp65-ee2/EE2-07A.listing.json": "fe21990145c278892ab9edebfe83dd053157deca5c1370849640b6828e1c4cd0",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-07A.transcription.txt": "e0effb55ef7230e87c102971934fea493513aaa556df5a22a702292dd9509728"
+      }
+    },
+    {
+      "id": "EE2-08A",
+      "number": 8,
+      "title": "Rectangular Waveguide Calculations",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        113
+      ],
+      "manual_example_pages": [
+        34
+      ],
+      "sides": [
+        {
+          "id": "EE2-08A",
+          "manual_printed_page": 113,
+          "card_file": "pacs/cards-hp65-ee2/EE2-08A.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-08A.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-08A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-ee2/EE2-08A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-ee2/EE2-08A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-ee2/EE2-08A.examples": "a4e4a9e0c0e4e77fd8700fd23cfa96d7c0e796546aae9f9f2f7ab8aad61eefe5",
+        "pacs/cards-hp65-ee2/EE2-08A.prog": "b70c300d681ba5abe0dc88684d9faf60567cfe3ff12ff6b825aee15b42981672",
+        "pacs/verification-hp65-ee2/EE2-08A.listing.json": "e2f37f6b6d3428a5cbd402edda3ad73c461431bb099910d1b698ce73990b36bc",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-08A.transcription.txt": "31969c63232a62096ef4dffeb44f0ca163db813d55c3305f0ef311ea1ff23988"
+      }
+    },
+    {
+      "id": "EE2-09A",
+      "number": 9,
+      "title": "Frequency Conversions",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        114
+      ],
+      "manual_example_pages": [
+        37
+      ],
+      "sides": [
+        {
+          "id": "EE2-09A",
+          "manual_printed_page": 114,
+          "card_file": "pacs/cards-hp65-ee2/EE2-09A.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-09A.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-09A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 97,
+          "trailing_nops_omitted": 3
+        }
+      ],
+      "scenario": "pacs/verification-hp65-ee2/EE2-09A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-ee2/EE2-09A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-ee2/EE2-09A.examples": "6dcdf1811ec9bc745dcb729ed487f80031b96bc434fc2b424fe8f5017aded9c5",
+        "pacs/cards-hp65-ee2/EE2-09A.prog": "d1c7b7c84941c6620d79676aedc8377b68c6a6c891cf84861aed7167c6ea9892",
+        "pacs/verification-hp65-ee2/EE2-09A.listing.json": "7f0996240cb3251ece01b625c492d4f17844f3d777f08ed28d768b61a8d1fe52",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-09A.transcription.txt": "bf6d9a5c5fea8536f455b1fabeee79c3e17cc4288f475c260ac0f0e0aa2f4ace"
+      }
+    },
+    {
+      "id": "EE2-11A",
+      "number": 11,
+      "title": "Spurious Responses",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        116
+      ],
+      "manual_example_pages": [
+        44
+      ],
+      "sides": [
+        {
+          "id": "EE2-11A",
+          "manual_printed_page": 116,
+          "card_file": "pacs/cards-hp65-ee2/EE2-11A.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-11A.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-11A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-ee2/EE2-11A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-ee2/EE2-11A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 12,
+      "sha256": {
+        "pacs/verification-hp65-ee2/EE2-11A.examples": "16270b1799d0175a8d07eaea340c5c9dcff0d57dca0ebf1c3a6dd6f759b811ce",
+        "pacs/cards-hp65-ee2/EE2-11A.prog": "ee773307d8def91e8e14dd537084f1a5ff90792350a15fc5c3b0a908261609dc",
+        "pacs/verification-hp65-ee2/EE2-11A.listing.json": "029f39089c305d475f1995fd44d686eb4b93fc569025de169033734724dc5ada",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-11A.transcription.txt": "78559dc55f566117bf81ef0ed6043ecc43576ce0cfa38deab4d04af61cd822d1"
+      }
+    },
+    {
+      "id": "EE2-12A",
+      "number": 12,
+      "title": "FM Sideband Levels",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        117
+      ],
+      "manual_example_pages": [
+        47
+      ],
+      "sides": [
+        {
+          "id": "EE2-12A",
+          "manual_printed_page": 117,
+          "card_file": "pacs/cards-hp65-ee2/EE2-12A.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-12A.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-12A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 81,
+          "trailing_nops_omitted": 19
+        }
+      ],
+      "scenario": "pacs/verification-hp65-ee2/EE2-12A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-ee2/EE2-12A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 1,
+      "sha256": {
+        "pacs/verification-hp65-ee2/EE2-12A.examples": "209d98b739ac3a4c441101d4d223c14d7039a99272eef43c2e41988bfa342f29",
+        "pacs/cards-hp65-ee2/EE2-12A.prog": "586c6ceb5734ca05d590acbfa09ab96c1e4f69bfedf01a35d04bcaedf84bc1fe",
+        "pacs/verification-hp65-ee2/EE2-12A.listing.json": "e37382258a605579031c2c0fbf1f2d173836284aa77c05b283f7e645753e91cb",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-12A.transcription.txt": "833d9133b97561c2b7fe6ece1f29785c338d31d4c480f641269ae02aa2ff6bfb"
+      }
+    },
+    {
+      "id": "EE2-13A",
+      "number": 13,
+      "title": "Modulation Index for Specified Carrier Suppression",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        118
+      ],
+      "manual_example_pages": [
+        48
+      ],
+      "sides": [
+        {
+          "id": "EE2-13A",
+          "manual_printed_page": 118,
+          "card_file": "pacs/cards-hp65-ee2/EE2-13A.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-13A.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-13A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 98,
+          "trailing_nops_omitted": 2
+        }
+      ],
+      "scenario": "pacs/verification-hp65-ee2/EE2-13A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-ee2/EE2-13A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-ee2/EE2-13A.examples": "4cf75587d07d33611b9b78f6fb2c67372b4f96a37a9b185161d1b1f7504421f7",
+        "pacs/cards-hp65-ee2/EE2-13A.prog": "4af25ab580f2e0b9dc6ed839c0b37689a77e52fcbbcb7254a5ae52f1f12b9699",
+        "pacs/verification-hp65-ee2/EE2-13A.listing.json": "36ad8526d83b6901f217e27d4d03dd402a706bda41cd5489affcb33393689f3a",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-13A.transcription.txt": "36c4a01038939bd1347d6aedd8e97b3ba974b8c71a633f7b030c7e616dbfd378"
+      }
+    },
+    {
+      "id": "EE2-14A",
+      "number": 14,
+      "title": "Constant-Excess Noise Measurement",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        119
+      ],
+      "manual_example_pages": [
+        51
+      ],
+      "sides": [
+        {
+          "id": "EE2-14A",
+          "manual_printed_page": 119,
+          "card_file": "pacs/cards-hp65-ee2/EE2-14A.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-14A.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-14A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 62,
+          "trailing_nops_omitted": 38
+        }
+      ],
+      "scenario": "pacs/verification-hp65-ee2/EE2-14A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-ee2/EE2-14A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-ee2/EE2-14A.examples": "f4f6561bffda874546dddaeef1bdca24ed27e36522bed566ed91f3fe26392e55",
+        "pacs/cards-hp65-ee2/EE2-14A.prog": "dee8919dffecf12a66e525ba8d5c3bb86b42af8eb3fab0a7f61afde54bffa318",
+        "pacs/verification-hp65-ee2/EE2-14A.listing.json": "526e0354c94647e95c08346a1760ea451fcdb344b8b91a335ae0bad55c88271f",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-14A.transcription.txt": "e7b6cf304947ae1fc7930cbd70aac514d457a72705e1d48445265a31c1409df9"
+      }
+    },
+    {
+      "id": "EE2-16A",
+      "number": 16,
+      "title": "Impedance Matching",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        121
+      ],
+      "manual_example_pages": [
+        56
+      ],
+      "sides": [
+        {
+          "id": "EE2-16A",
+          "manual_printed_page": 121,
+          "card_file": "pacs/cards-hp65-ee2/EE2-16A.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-16A.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-16A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 93,
+          "trailing_nops_omitted": 7
+        }
+      ],
+      "scenario": "pacs/verification-hp65-ee2/EE2-16A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-ee2/EE2-16A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-ee2/EE2-16A.examples": "5859f3a2f1934a4460c94ccc0219c512e95b23d67377362459cdb41624517219",
+        "pacs/cards-hp65-ee2/EE2-16A.prog": "3cbc5ca286d988404282e95c8a6db5e0304fd8728c7dbffa45d28bafa9cfacc0",
+        "pacs/verification-hp65-ee2/EE2-16A.listing.json": "640b956cd7f5e4783f0b332872209bee938e34550cd183cd35b29673d872a6c5",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-16A.transcription.txt": "238c214c5b05eb09a6637d017f19f5348eac3fc71ecfaf9f7c7c89ac3b2461c7"
+      }
+    },
+    {
+      "id": "EE2-17A",
+      "number": 17,
+      "title": "Unilateral Design: Figure of Merit, Maximum Unilateral Gain",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        122
+      ],
+      "manual_example_pages": [
+        59
+      ],
+      "sides": [
+        {
+          "id": "EE2-17A",
+          "manual_printed_page": 122,
+          "card_file": "pacs/cards-hp65-ee2/EE2-17A.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-17A.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-17A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 95,
+          "trailing_nops_omitted": 5
+        }
+      ],
+      "scenario": "pacs/verification-hp65-ee2/EE2-17A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-ee2/EE2-17A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-ee2/EE2-17A.examples": "fb458c589a0c5b1e591543b512eb7dc3335782052f4ffb1c247fdcf3804c0a51",
+        "pacs/cards-hp65-ee2/EE2-17A.prog": "d4b9a809d9857386db0d28270a7e06f74f1f43390aa08f9414bb2bf02ddfa975",
+        "pacs/verification-hp65-ee2/EE2-17A.listing.json": "8f5cfb3aeb52d2493146cae5c154ac3e1f99e4b44d7e2f1b67162ded6ae14963",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-17A.transcription.txt": "0da729f71772037ddfdd785691a8ac90de096a282380b49d3f6c8aea263bafb0"
+      }
+    },
+    {
+      "id": "EE2-18A",
+      "number": 18,
+      "title": "Unilateral Design: Gain Circles",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        123
+      ],
+      "manual_example_pages": [
+        62
+      ],
+      "sides": [
+        {
+          "id": "EE2-18A",
+          "manual_printed_page": 123,
+          "card_file": "pacs/cards-hp65-ee2/EE2-18A.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-18A.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-18A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 87,
+          "trailing_nops_omitted": 13
+        }
+      ],
+      "scenario": "pacs/verification-hp65-ee2/EE2-18A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-ee2/EE2-18A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 16,
+      "sha256": {
+        "pacs/verification-hp65-ee2/EE2-18A.examples": "6509df4a2abddccde3f40df5bb51238ba62d107c98246e3d22c1b749069d250c",
+        "pacs/cards-hp65-ee2/EE2-18A.prog": "2c010f12016a98fb82d3c25d701c4567662fa2c56bfcfba9d91995074bff8332",
+        "pacs/verification-hp65-ee2/EE2-18A.listing.json": "b684e832f7a7b3df494c5dc78bac660f542f5bcd3add8f5e523bc138e4f36c39",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-18A.transcription.txt": "fb0af51b1e343df111c69ae80e747185b5e52fce68606128808f192a39a99c21"
+      }
+    },
+    {
+      "id": "EE2-19A",
+      "number": 19,
+      "title": "Unilateral Design: Noise Figure Circles",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        124
+      ],
+      "manual_example_pages": [
+        67
+      ],
+      "sides": [
+        {
+          "id": "EE2-19A",
+          "manual_printed_page": 124,
+          "card_file": "pacs/cards-hp65-ee2/EE2-19A.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-19A.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-19A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 89,
+          "trailing_nops_omitted": 11
+        }
+      ],
+      "scenario": "pacs/verification-hp65-ee2/EE2-19A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-ee2/EE2-19A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-ee2/EE2-19A.examples": "14c478e963db242ad8827f974caca52f6ce425dd556b47db7cee2e71eae52a8b",
+        "pacs/cards-hp65-ee2/EE2-19A.prog": "ccb3dd434092559723809cc6eeb64f2e2bc345c1a571a33b7392fc620d6f3c03",
+        "pacs/verification-hp65-ee2/EE2-19A.listing.json": "f46aaebae8d53feb542d7db8931e031f7aeccfc4fdadde03885883d499161ba5",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-19A.transcription.txt": "fe04370cc853f528ffbb8bb8dce526ad14170cb3a990175cc916d749ffbcba1f"
+      }
+    },
+    {
+      "id": "EE2-21A",
+      "number": 21,
+      "title": "Bilateral Design: Gain Circles",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        128
+      ],
+      "manual_example_pages": [
+        73
+      ],
+      "sides": [
+        {
+          "id": "EE2-21A",
+          "manual_printed_page": 128,
+          "card_file": "pacs/cards-hp65-ee2/EE2-21A.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-21A.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-21A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 98,
+          "trailing_nops_omitted": 2
+        }
+      ],
+      "input_cards": [
+        {
+          "id": "EE2-20A1",
+          "manual_printed_page": 125,
+          "card_file": "pacs/cards-hp65-ee2/EE2-20A1.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-20A1.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-20A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-ee2/EE2-21A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-ee2/EE2-20A1.prog",
+        "pacs/cards-hp65-ee2/EE2-21A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-ee2/EE2-21A.examples": "e9842b742875ef03ac6c706e5a774e70ee5c91f24851592ab5db025a21bd009b",
+        "pacs/cards-hp65-ee2/EE2-21A.prog": "84b93920665dd0a9c39c2682e8608ab5791a78eb9d94c2abe3d2b2ff158f2cf5",
+        "pacs/verification-hp65-ee2/EE2-21A.listing.json": "221f951a9a442e8ddb9de4525fb82d39239b4611da8f82348e362e2e5d8a7d65",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-21A.transcription.txt": "72f937a3d3190c8124bcc023f495556a7a37f8fcf8874431c916b1a98d8b62e8",
+        "pacs/cards-hp65-ee2/EE2-20A1.prog": "dc9ca985e120be0f5ace54856de94d6024aa2a4766ff9202a356e46c2a0844e8",
+        "pacs/verification-hp65-ee2/EE2-20A1.listing.json": "3cb8d6b03945fd6f3edf89e3e9c0bdb7809b9448410bd054358176e057a4b98d",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-20A1.transcription.txt": "cae73bf0294edb196bf0e57891d443624da3ca0cb937d801a3716e48e3ec7118",
+        "pacs/verification-hp65-ee2/logs/EE2-21A-conflict-runs.log": "c9ae4b395974d2c1932db695a803011bab8f78ef69ee15cae9287dc99310ea7a"
+      },
+      "conflict_evidence": "pacs/verification-hp65-ee2/logs/EE2-21A-conflict-runs.log"
+    },
+    {
+      "id": "EE2-22A",
+      "number": 22,
+      "title": "Bilateral Design: Stability Circles",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        129
+      ],
+      "manual_example_pages": [
+        77
+      ],
+      "sides": [
+        {
+          "id": "EE2-22A",
+          "manual_printed_page": 129,
+          "card_file": "pacs/cards-hp65-ee2/EE2-22A.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-22A.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-22A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 82,
+          "trailing_nops_omitted": 18
+        }
+      ],
+      "scenario": "pacs/verification-hp65-ee2/EE2-22A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-ee2/EE2-20A1.prog",
+        "pacs/cards-hp65-ee2/EE2-22A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-ee2/EE2-22A.examples": "64921d0bb6613fa7439bb1862e6d257c9214da11ad60490d482ecd8d9388e603",
+        "pacs/cards-hp65-ee2/EE2-22A.prog": "4de598ea2ea1321b44a8a08fcda5517464e56943d348517c7ea83e6152432a08",
+        "pacs/verification-hp65-ee2/EE2-22A.listing.json": "fa1e1c2a0c65b7dba57bde13e89966842693c631d836703e99fca4c43cedcfb3",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-22A.transcription.txt": "17b555466b06e495605727c4134b7ca951de473da467fada987aa6d4f5baf71a"
+      }
+    },
+    {
+      "id": "EE2-23A",
+      "number": 23,
+      "title": "Load and Source Mapping",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        130
+      ],
+      "manual_example_pages": [
+        81
+      ],
+      "sides": [
+        {
+          "id": "EE2-23A",
+          "manual_printed_page": 130,
+          "card_file": "pacs/cards-hp65-ee2/EE2-23A.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-23A.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-23A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 95,
+          "trailing_nops_omitted": 5
+        }
+      ],
+      "scenario": "pacs/verification-hp65-ee2/EE2-23A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-ee2/EE2-20A1.prog",
+        "pacs/cards-hp65-ee2/EE2-23A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-ee2/EE2-23A.examples": "a93794e2cf5a36c90071f4b20b4fa76e77c91828f9f621a944b747252f20a777",
+        "pacs/cards-hp65-ee2/EE2-23A.prog": "6e865f90907c8569aae650f07a8e3087b802fb12fd01e882d9e8667d0aa73849",
+        "pacs/verification-hp65-ee2/EE2-23A.listing.json": "98a4d93cf87989f3db4ed5b71a1a16a79d52fb29e92652dcdd20c68dc4f5d151",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-23A.transcription.txt": "1a0f6f11e380931dcb064f251956e2ac0d71b415236c44cbb93ed58942a3942e"
+      }
+    },
+    {
+      "id": "EE2-24A",
+      "number": 24,
+      "title": "Linear and Lagrangian Interpolation",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        131
+      ],
+      "manual_example_pages": [
+        83
+      ],
+      "sides": [
+        {
+          "id": "EE2-24A",
+          "manual_printed_page": 131,
+          "card_file": "pacs/cards-hp65-ee2/EE2-24A.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-24A.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-24A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-ee2/EE2-24A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-ee2/EE2-24A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-ee2/EE2-24A.examples": "d73ab3e427e6e552c4003fb64415c921fc9689a2af057ce372c54fb57949f298",
+        "pacs/cards-hp65-ee2/EE2-24A.prog": "9d56a127d4bd87d192870c46994b4f1dbc32581c80906c28f74356339ac6e993",
+        "pacs/verification-hp65-ee2/EE2-24A.listing.json": "77dc808ca5a6aa4230aacac44441c2abd89ddb296f5807fc00e1a4088bea4e98",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-24A.transcription.txt": "01a61d0346badaa136bba35108f9ab448f988117faa1cc2ba4c650d747435bb3"
+      }
+    },
+    {
+      "id": "EE2-26A",
+      "number": 26,
+      "title": "Parameter Conversion: S to T",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        138,
+        139
+      ],
+      "manual_example_pages": [
+        93
+      ],
+      "sides": [
+        {
+          "id": "EE2-26A1",
+          "manual_printed_page": 138,
+          "card_file": "pacs/cards-hp65-ee2/EE2-26A1.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-26A1.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-26A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 91,
+          "trailing_nops_omitted": 9
+        }
+      ],
+      "scenario": "pacs/verification-hp65-ee2/EE2-26A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-ee2/EE2-26A1.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 8,
+      "sha256": {
+        "pacs/verification-hp65-ee2/EE2-26A.examples": "a8895d145b5837eb5032c9749a2af85f5df638416b2faedff0084b650e90f8ae",
+        "pacs/cards-hp65-ee2/EE2-26A1.prog": "4dcd919c04dc149a8d2a9f17ac8ea2189cd8e7463df80b0498413138d14328e4",
+        "pacs/verification-hp65-ee2/EE2-26A1.listing.json": "3a6f2361d74447e480518cdfd982da3009db991455886a9b9545afb9940ab215",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-26A1.transcription.txt": "ce295b1fa04d73fe312898fb01ed3566e48ad2e15ae2cf433ecc92805c37ba9a"
+      }
+    },
+    {
+      "id": "EE2-27A",
+      "number": 27,
+      "title": "Complex Matrix Operations",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        140,
+        141
+      ],
+      "manual_example_pages": [
+        96
+      ],
+      "sides": [
+        {
+          "id": "EE2-27A1",
+          "manual_printed_page": 140,
+          "card_file": "pacs/cards-hp65-ee2/EE2-27A1.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-27A1.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-27A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        },
+        {
+          "id": "EE2-27A2",
+          "manual_printed_page": 141,
+          "card_file": "pacs/cards-hp65-ee2/EE2-27A2.prog",
+          "listing": "pacs/verification-hp65-ee2/EE2-27A2.listing.json",
+          "transcription": "pacs/verification-hp65-ee2/transcriptions/EE2-27A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 86,
+          "trailing_nops_omitted": 14
+        }
+      ],
+      "scenario": "pacs/verification-hp65-ee2/EE2-27A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-ee2/EE2-27A1.prog",
+        "pacs/cards-hp65-ee2/EE2-27A2.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 8,
+      "sha256": {
+        "pacs/verification-hp65-ee2/EE2-27A.examples": "7f8ae16dc5c130f2fa403813ffc43c37eb6c7f7f9a796137fd55f81198b546e5",
+        "pacs/cards-hp65-ee2/EE2-27A1.prog": "5fe99358cb56b8f705a5656ddaac2000fbfc273970a2ff1535ee4d6d0af737a9",
+        "pacs/verification-hp65-ee2/EE2-27A1.listing.json": "f3aeac809037d331fea4d0ea919a1d2c598cb9672dec6a785f9887402c477a40",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-27A1.transcription.txt": "c9bf5f98078fbda9b1ebf688650702ad2614c1caf33a1ff5f9a7acafe0c7ef21",
+        "pacs/cards-hp65-ee2/EE2-27A2.prog": "cc26a7a397428d0260c2c027c8a9d575c8b887ab52073a5c892d76ed12ef6354",
+        "pacs/verification-hp65-ee2/EE2-27A2.listing.json": "11b4de708905759a47d427a11041fc91026e0cd7d38dc69c7347c3a32dad31aa",
+        "pacs/verification-hp65-ee2/transcriptions/EE2-27A2.transcription.txt": "e2c07dab54a6f76ce66f9719661fe7182c8688961fc46efd7fe1cc18df4548e6"
+      }
+    }
+  ]
+}

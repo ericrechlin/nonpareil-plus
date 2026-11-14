@@ -1,0 +1,155 @@
+# Published MD1 printed pages [66, 67, 68]; keystrokes as printed for theta = 0, 15 and 225;
+# the elided theta = 45 ... 180 rows follow the same printed sequence, checked against the solution tables.
+# Example 1: in-line (E = 0), R = 2, L = 7 in, 4800 RPM.
+card pacs/cards-hp65-machine/MD1-11A.prog
+# 4800 ENTER 0 ENTER 7 ENTER 2 A
+keys 62 53 82 82 41 82 41 52 41 73 11
+expect 502.65
+# 0 B
+keys 82 12
+expect 9.00
+# C
+keys 13
+expect 0.00
+# D
+keys 14
+expect -649701.96
+# 15 B
+keys 72 63 12
+expect 8.91
+# C
+keys 13
+expect -332.20
+# D
+keys 14
+expect -614226.44
+# 45 B
+keys 62 63 12
+expect 8.27
+# C
+keys 13
+expect -857.50
+# D
+keys 14
+expect -360454.40
+# 90 B
+keys 54 82 12
+expect 6.71
+# C
+keys 13
+expect -1005.31
+# D
+keys 14
+expect 150658.43
+# 135 B
+keys 72 74 63 12
+expect 5.44
+# C
+keys 13
+expect -564.22
+# D
+keys 14
+expect 354181.29
+# 180 B
+keys 72 53 82 12
+expect 5.00
+# C
+keys 13
+expect 0.00
+# D
+keys 14
+expect 360945.53
+# 225 B
+keys 73 73 63 12
+expect 5.44
+# C
+keys 13
+expect 564.22
+# D
+keys 14
+expect 354181.29
+# B R/S
+keys 12 84
+expect 9.00
+# R/S
+keys 84
+expect 5.00
+# -
+keys 51
+expect 4.00
+# Example 2: offset E = 1.5 in stored directly (p68).
+# 1.5 STO 3
+keys 72 83 63 33 74
+expect 1.50
+# 0 B
+keys 82 12
+expect 8.84
+# C
+keys 13
+expect -220.55
+# D
+keys 14
+expect -660249.41
+# 15 B
+keys 72 63 12
+expect 8.63
+# C
+keys 13
+expect -552.49
+# D
+keys 14
+expect -602160.36
+# 45 B
+keys 62 63 12
+expect 7.78
+# C
+keys 13
+expect -1036.35
+# D
+keys 14
+expect -289750.94
+# 90 B
+keys 54 82 12
+expect 6.06
+# C
+keys 13
+expect -1005.31
+# D
+keys 14
+expect 291748.80
+# 135 B
+keys 72 74 63 12
+expect 4.95
+# C
+keys 13
+expect -385.37
+# D
+keys 14
+expect 424884.76
+# 180 B
+keys 72 53 82 12
+expect 4.84
+# C
+keys 13
+expect 220.55
+# D
+keys 14
+expect 350398.08
+# 225 B
+keys 73 73 63 12
+expect 5.59
+# C
+keys 13
+expect 719.57
+# D
+keys 14
+expect 280733.14
+# B R/S
+keys 12 84
+expect 8.87
+# R/S
+keys 84
+expect 4.77
+# -
+keys 51
+expect 4.10

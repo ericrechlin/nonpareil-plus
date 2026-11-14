@@ -1,0 +1,62 @@
+# Published MD1 printed pages [52, 53, 54]; keystrokes as printed.
+# Example 1 (p52-53): f(x) = sqrt(x) keyed under LBL B in W/PRGM (f then the sqrt key); x1,x2,x3 = 3,5,9;
+# theta 70-110, phi 100-140; cards 09A1, 09A2, 09A3 in order; fixed link a = 3.75.
+card pacs/cards-hp65-machine/MD1-09A1.prog
+# GTO B
+keys 22 12
+mode program
+expect 12
+# f 9 RTN
+keys 31 54 24
+mode run
+# 3 STO 1
+keys 74 33 72
+expect 3.00
+# 5 STO 2
+keys 63 33 73
+expect 5.00
+# 9 STO 3
+keys 54 33 74
+expect 9.00
+# 70 STO 4
+keys 52 82 33 62
+expect 70.00
+# 110 STO 6
+keys 72 72 82 33 64
+expect 110.00
+# 100 STO 7
+keys 72 82 82 33 52
+expect 100.00
+# 140 STO 8 A
+keys 72 62 82 33 53 11
+wait 30000000
+expect 0.77
+card pacs/cards-hp65-machine/MD1-09A2.prog
+# A
+keys 11
+wait 30000000
+expect -0.30
+card pacs/cards-hp65-machine/MD1-09A3.prog
+# 3.75 D
+keys 74 83 52 63 14
+expect -10.88
+# R/S
+keys 84
+expect 3.04
+# R/S
+keys 84
+expect -12.56
+# Example 2 (p54): link ratios from a = 1.0, b = 1.371, c = 2.12, d = 1.502 (card 09A3 alone).
+card pacs/cards-hp65-machine/MD1-09A3.prog
+# DSP . 4 1 ENTER 1.371 ENTER 2.12 ENTER 1.502 A
+keys 21 83 62 72 41 72 83 74 52 72 41 73 83 72 73 41 72 83 63 82 73 11
+expect 1.5020
+# B
+keys 12
+expect 0.6658
+# R/S
+keys 84
+expect 0.7294
+# R/S
+keys 84
+expect 0.1557

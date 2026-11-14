@@ -1,0 +1,103 @@
+# Fin1-01A, printed p131 (PDF p133). # Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+23 | LBL
+11 | A
+33 01 | STO 1
+00 | 0
+35 21 | g x≠y
+00 | 0
+24 | RTN
+34 05 | RCL 5
+34 04 | RCL 4
+81 | ÷
+31 | f
+07 | LN
+34 02 | RCL 2
+01 | 1
+61 | +
+31 | f
+07 | LN
+81 | ÷
+33 01 | STO 1
+24 | RTN
+23 | LBL
+12 | B
+43 | EEX
+02 | 2
+81 | ÷
+33 02 | STO 2
+00 | 0
+35 21 | g x≠y
+00 | 0
+24 | RTN
+34 05 | RCL 5
+34 04 | RCL 4
+81 | ÷
+34 01 | RCL 1
+35 | g
+--
+04 | 1/x
+35 | g
+05 | y^x
+01 | 1
+51 | -
+33 02 | STO 2
+43 | EEX
+02 | 2
+71 | x
+24 | RTN
+23 | LBL
+14 | D
+33 04 | STO 4
+00 | 0
+35 21 | g x≠y
+00 | 0
+24 | RTN
+34 05 | RCL 5
+34 02 | RCL 2
+01 | 1
+61 | +
+34 01 | RCL 1
+35 | g
+05 | y^x
+81 | ÷
+33 04 | STO 4
+24 | RTN
+23 | LBL
+15 | E
+33 05 | STO 5
+00 | 0
+35 21 | g x≠y
+00 | 0
+24 | RTN
+34 04 | RCL 4
+--
+34 02 | RCL 2
+01 | 1
+61 | +
+34 01 | RCL 1
+35 | g
+05 | y^x
+71 | x
+33 05 | STO 5
+24 | RTN
+23 | LBL
+13 | C
+00 | 0
+81 | ÷
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

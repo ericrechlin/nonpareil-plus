@@ -1,0 +1,15 @@
+# Published MD1 printed page [13]; keystrokes as printed.
+# Engine 1000 -> 5000 RPM in 1.6 s (t = 1.6/60 min): alpha, revolutions, extra time to 6000 RPM.
+card pacs/cards-hp65-machine/MD1-02A.prog
+# 5000 C 1000 B - 1.6 ENTER 60 ÷ ÷ D
+keys 63 82 82 82 13 72 82 82 82 12 51 72 83 64 41 64 82 81 81 14
+expect 150000.00
+# A R/S
+keys 11 84
+expect 80.00
+# 6000 C A R/S E 60 x
+keys 64 82 82 82 13 11 84 15 64 82 71
+expect 2.00
+# 1.6 -
+keys 72 83 64 51
+expect 0.40

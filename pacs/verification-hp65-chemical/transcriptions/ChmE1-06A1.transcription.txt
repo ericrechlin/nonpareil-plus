@@ -1,0 +1,103 @@
+# ChmE1-06A1, printed p104 (PDF p106). Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+23 | LBL
+11 | A
+33 08 | STO 8
+00 | 0
+35 21 | g x≠y
+00 | 0
+24 | RTN
+34 01 | RCL 1
+34 05 | RCL 5
+71 | x
+34 07 | RCL 7
+81 | ÷
+34 04 | RCL 4
+81 | ÷
+33 08 | STO 8
+24 | RTN
+23 | LBL
+12 | B
+33 07 | STO 7
+00 | 0
+35 21 | g x≠y
+00 | 0
+24 | RTN
+34 01 | RCL 1
+34 08 | RCL 8
+81 | ÷
+34 04 | RCL 4
+81 | ÷
+34 05 | RCL 5
+71 | x
+33 07 | STO 7
+24 | RTN
+23 | LBL
+13 | C
+33 04 | STO 4
+--
+00 | 0
+35 21 | g x≠y
+00 | 0
+24 | RTN
+34 01 | RCL 1
+34 08 | RCL 8
+81 | ÷
+34 07 | RCL 7
+81 | ÷
+34 05 | RCL 5
+71 | x
+33 04 | STO 4
+24 | RTN
+23 | LBL
+14 | D
+33 05 | STO 5
+00 | 0
+35 21 | g x≠y
+00 | 0
+24 | RTN
+34 08 | RCL 8
+34 07 | RCL 7
+71 | x
+34 04 | RCL 4
+71 | x
+34 01 | RCL 1
+81 | ÷
+33 05 | STO 5
+24 | RTN
+23 | LBL
+15 | E
+33 01 | STO 1
+00 | 0
+35 21 | g x≠y
+00 | 0
+--
+24 | RTN
+34 08 | RCL 8
+34 07 | RCL 7
+71 | x
+34 04 | RCL 4
+71 | x
+34 05 | RCL 5
+81 | ÷
+33 01 | STO 1
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

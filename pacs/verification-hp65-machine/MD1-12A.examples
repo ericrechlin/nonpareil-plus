@@ -1,0 +1,155 @@
+# Published MD1 printed pages [72, 73, 74, 75]; keystrokes as printed for theta = 0, 15 and 225;
+# the elided theta = 45 ... 180 rows follow the same printed sequence, checked against the solution tables.
+# Example 1: in-line (E = 0), R = 2, L = 7 in, 4800 RPM.
+card pacs/cards-hp65-machine/MD1-12A.prog
+# 4800 ENTER 0 ENTER 7 ENTER 2 A
+keys 62 53 82 82 41 82 41 52 41 73 11
+expect 502.65
+# 0 B
+keys 82 12
+expect 0.00
+# C
+keys 13
+expect 143.62
+# D
+keys 14
+expect 0.00
+# 15 B
+keys 72 63 12
+expect 4.24
+# C
+keys 13
+expect 139.10
+# D
+keys 14
+expect -17300.41
+# 45 B
+keys 62 63 12
+expect 11.66
+# C
+keys 13
+expect 103.69
+# D
+keys 14
+expect -49902.29
+# 90 B
+keys 54 82 12
+expect 16.60
+# C
+keys 13
+expect 0.00
+# D
+keys 14
+expect -75329.22
+# 135 B
+keys 72 74 63 12
+expect 11.66
+# C
+keys 13
+expect -103.69
+# D
+keys 14
+expect -49902.29
+# 180 B
+keys 72 53 82 12
+expect 0.00
+# C
+keys 13
+expect -143.62
+# D
+keys 14
+expect 0.00
+# 225 B
+keys 73 73 63 12
+expect -11.66
+# C
+keys 13
+expect -103.69
+# D
+keys 14
+expect 49902.29
+# B R/S
+keys 12 84
+expect 16.60
+# R/S
+keys 84
+expect -16.60
+# R/S
+keys 84
+expect 33.20
+# Example 2: offset E = 1.5 in stored directly (p74).
+# 1.5 STO 3
+keys 72 83 63 33 74
+expect 1.50
+# 0 B
+keys 82 12
+expect 12.37
+# C
+keys 13
+expect 147.03
+# D
+keys 14
+expect 4742.62
+# 15 B
+keys 72 63 12
+expect 16.75
+# C
+keys 13
+expect 144.87
+# D
+keys 14
+expect -13194.60
+# 45 B
+keys 62 63 12
+expect 24.60
+# C
+keys 13
+expect 111.69
+# D
+keys 14
+expect -50429.96
+# 90 B
+keys 54 82 12
+expect 30.00
+# C
+keys 13
+expect 0.00
+# D
+keys 14
+expect -83356.80
+# 135 B
+keys 72 74 63 12
+expect 24.60
+# C
+keys 13
+expect -111.69
+# D
+keys 14
+expect -50429.96
+# 180 B
+keys 72 53 82 12
+expect 12.37
+# C
+keys 13
+expect -147.03
+# D
+keys 14
+expect 4742.62
+# 225 B
+keys 73 73 63 12
+expect 0.70
+# C
+keys 13
+expect -101.56
+# D
+keys 14
+expect 51175.65
+# B R/S
+keys 12 84
+expect 30.00
+# R/S
+keys 84
+expect -4.10
+# R/S
+keys 84
+expect 34.10

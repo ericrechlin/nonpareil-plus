@@ -182,7 +182,17 @@ scancode "question"     map 0 74 end # ?
 scancode "BackSpace"    map 0 44 end # backspace
 scancode "Return"       map 0 41 end # ENTER
 
+# Tab is gold shift on Android and Web. Win32 intercepts Tab as V41's
+# hold-to-TURBO key, so this mapping is not reached there.
 scancode "Tab"          map 0 31 end # shift (gold)
+
+# V41 R9O keyboard parity (Help "KEYS"):
+scancode "apostrophe"   map 0 71 end # '  maps to MULTIPLY
+scancode "quotedbl"     map 0 71 end # "  maps to MULTIPLY
+scancode "Escape"       map 0 44 end # ESC maps to BACKARROW
+scancode "comma"        map 0 83 end # ,< and .> map to .,
+scancode "less"         map 0 83 end
+scancode "greater"      map 0 83 end
 
 scancode "F2"           map 0 01 end # ON
 scancode "F3"           map 0 02 end # USER

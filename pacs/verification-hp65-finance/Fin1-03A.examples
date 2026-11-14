@@ -1,0 +1,17 @@
+# Published Fin1 printed page [11]; scan-checked keystrokes (iterative B; extra settle time).
+card pacs/cards-hp65-finance/Fin1-03A.prog
+keys 63 64 82 82 82 14 74 82 82 11 62 74 73 83 73 73 13 12
+wait 60000000
+expect 0.67
+keys 72 73 71
+expect 8.00
+keys 73 72 72 63 83 73 72 13 72 73 41 62 71 11 63 64 82 82 82 14 12
+wait 60000000
+expect 2.75
+keys 62 71
+expect 11.00
+keys 74 63 82 82 82 14 73 74 72 13 73 82 41 72 73 71 11 12
+wait 60000000
+expect 0.42
+keys 72 73 71
+expect 5.00

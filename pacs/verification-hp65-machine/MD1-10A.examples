@@ -1,0 +1,270 @@
+# Published MD1 printed pages [60, 61, 62]; keystrokes as printed for theta = 0 and -30;
+# theta = -60 ... -330 follow the same printed sequence and are checked against the p61 solution table.
+# Links 6, .5, 7, 3 ft; theta-dot = -60 RPM, theta-double-dot = 0.
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 6 ENTER .5 ENTER 7 ENTER 3 A
+keys 64 41 83 63 41 52 41 74 11
+expect 6.00
+# 0 B
+keys 82 12
+expect 86.69
+# 60 CHS C
+keys 64 82 42 13
+expect -4.62
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 A
+keys 82 11
+expect 3392.91
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 0 D
+keys 82 14
+expect 154.67
+# 60 CHS E
+keys 64 82 42 15
+expect -4.62
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 B
+keys 82 12
+expect -92.82
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 30 CHS B
+keys 74 82 42 12
+expect 85.63
+# 60 CHS C
+keys 64 82 42 13
+expect 0.46
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 A
+keys 82 11
+expect 3816.90
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 30 CHS D
+keys 74 82 42 14
+expect 152.42
+# 60 CHS E
+keys 64 82 42 15
+expect -4.20
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 B
+keys 82 12
+expect 713.38
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 60 CHS B
+keys 64 82 42 12
+expect 87.18
+# 60 CHS C
+keys 64 82 42 13
+expect 5.70
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 A
+keys 82 11
+expect 3615.33
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 60 CHS D
+keys 64 82 42 14
+expect 150.67
+# 60 CHS E
+keys 64 82 42 15
+expect -2.60
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 B
+keys 82 12
+expect 1594.02
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 90 CHS B
+keys 54 82 42 12
+expect 91.19
+# 60 CHS C
+keys 64 82 42 13
+expect 10.12
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 A
+keys 82 11
+expect 2592.67
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 90 CHS D
+keys 54 82 42 14
+expect 150.01
+# 60 CHS E
+keys 64 82 42 15
+expect 0.10
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 B
+keys 82 12
+expect 2210.83
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 120 CHS B
+keys 72 73 82 42 12
+expect 96.94
+# 60 CHS C
+keys 64 82 42 13
+expect 12.38
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 A
+keys 82 11
+expect 449.28
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 120 CHS D
+keys 72 73 82 42 14
+expect 150.84
+# 60 CHS E
+keys 64 82 42 15
+expect 3.19
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 B
+keys 82 12
+expect 2062.19
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 150 CHS B
+keys 72 63 82 42 12
+expect 102.95
+# 60 CHS C
+keys 64 82 42 13
+expect 10.93
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 A
+keys 82 11
+expect -2597.20
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 150 CHS D
+keys 72 63 82 42 14
+expect 153.04
+# 60 CHS E
+keys 64 82 42 15
+expect 5.34
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 B
+keys 82 12
+expect 887.00
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 180 CHS B
+keys 72 53 82 42 12
+expect 107.18
+# 60 CHS C
+keys 64 82 42 13
+expect 5.45
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 A
+keys 82 11
+expect -4998.56
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 180 CHS D
+keys 72 53 82 42 14
+expect 155.83
+# 60 CHS E
+keys 64 82 42 15
+expect 5.45
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 B
+keys 82 12
+expect -693.75
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 210 CHS B
+keys 73 72 82 42 12
+expect 108.09
+# 60 CHS C
+keys 64 82 42 13
+expect -1.86
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 A
+keys 82 11
+expect -5112.85
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 210 CHS D
+keys 73 72 82 42 14
+expect 158.18
+# 60 CHS E
+keys 64 82 42 15
+expect 3.73
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 B
+keys 82 12
+expect -1628.64
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 240 CHS B
+keys 73 62 82 42 12
+expect 105.56
+# 60 CHS C
+keys 64 82 42 13
+expect -7.86
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 A
+keys 82 11
+expect -3351.37
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 240 CHS D
+keys 73 62 82 42 14
+expect 159.45
+# 60 CHS E
+keys 64 82 42 15
+expect 1.32
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 B
+keys 82 12
+expect -1738.45
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 270 CHS B
+keys 73 52 82 42 12
+expect 100.72
+# 60 CHS C
+keys 64 82 42 13
+expect -10.95
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 A
+keys 82 11
+expect -1099.60
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 270 CHS D
+keys 73 52 82 42 14
+expect 159.53
+# 60 CHS E
+keys 64 82 42 15
+expect -0.93
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 B
+keys 82 12
+expect -1481.44
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 300 CHS B
+keys 74 82 82 42 12
+expect 95.11
+# 60 CHS C
+keys 64 82 42 13
+expect -11.05
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 A
+keys 82 11
+expect 887.85
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 300 CHS D
+keys 74 82 82 42 14
+expect 158.59
+# 60 CHS E
+keys 64 82 42 15
+expect -2.75
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 B
+keys 82 12
+expect -1133.46
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 330 CHS B
+keys 74 74 82 42 12
+expect 90.08
+# 60 CHS C
+keys 64 82 42 13
+expect -8.70
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 A
+keys 82 11
+expect 2404.65
+card pacs/cards-hp65-machine/MD1-10A1.prog
+# 330 CHS D
+keys 74 74 82 42 14
+expect 156.87
+# 60 CHS E
+keys 64 82 42 15
+expect -4.04
+card pacs/cards-hp65-machine/MD1-10A2.prog
+# 0 B
+keys 82 12
+expect -698.86

@@ -1,0 +1,24 @@
+# Published MD1 printed pages [28, 29]; keystrokes as printed (p29).
+# 400 lb weight, spring stretched 2 in, c = 0.5 lb-s/ft, driven at resonance by F0 = 5 lb.
+card pacs/cards-hp65-machine/MD1-05A.prog
+# 400 ENTER 32.2 ÷ .5 ENTER 400 ENTER 2 ÷ 12 x A
+keys 62 82 82 41 74 73 83 73 81 83 63 41 62 82 82 41 73 81 72 73 71 11
+expect 13.90
+# 5 B C
+keys 63 12 13
+expect 0.72
+# 12 x
+keys 72 73 71
+expect 8.63
+# R/S
+keys 84
+expect 1.57
+# 6.0 D
+keys 64 83 82 14
+expect 0.71
+# R/S
+keys 84
+expect -1.46
+# R/S
+keys 84
+expect -137.50

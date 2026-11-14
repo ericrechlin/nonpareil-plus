@@ -1,0 +1,30 @@
+# Published MD1 printed page [47]; keystrokes as printed. (g π is keyed g then the π key, code 02.)
+# 2 in steel shaft, 40 in long, E = 30x10^6 psi; 60 lb at 15 in, 45 lb at 25 in.
+card pacs/cards-hp65-machine/MD1-08A.prog
+# 30 EEX 6 ENTER 2 ENTER x ENTER x g 2 x 64 ÷ 40 A DSP 2
+keys 74 82 43 64 41 73 41 71 41 71 35 73 71 64 62 81 62 82 11 21 73
+expect 5.6509
+# 60 ENTER 15 B
+keys 64 82 41 72 63 12
+expect 2.98-03
+# 45 ENTER 25 C
+keys 62 63 41 73 63 13
+expect 5.04-03
+# D
+keys 14
+expect 1.53-03
+# 45 ENTER 25 B
+keys 62 63 41 73 63 12
+expect 2.24-03
+# 60 ENTER 15 C
+keys 64 82 41 72 63 13
+expect 4.98-03
+# D
+keys 14
+expect 1.12-03
+# 386.088 E DSP . 2
+keys 74 53 64 83 82 53 53 15 21 83 73
+expect 44.15
+# 60 x
+keys 64 82 71
+expect 2648.85

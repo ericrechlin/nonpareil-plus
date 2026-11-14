@@ -1,0 +1,104 @@
+# ChmE1-06A3, printed p106 (PDF p108). Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+# Column 2 row 2 (step 37): CODE 35 21, KEYS printed "g ≠ y" (no x glyph; 600 dpi crop review/ChmE1-06A3-col2-rows1-4.png). Kept verbatim.
+23 | LBL
+11 | A
+33 05 | STO 5
+00 | 0
+35 21 | g x≠y
+00 | 0
+24 | RTN
+34 02 | RCL 2
+34 04 | RCL 4
+71 | x
+34 07 | RCL 7
+71 | x
+34 06 | RCL 6
+71 | x
+33 05 | STO 5
+24 | RTN
+23 | LBL
+12 | B
+33 04 | STO 4
+00 | 0
+35 21 | g x≠y
+00 | 0
+24 | RTN
+34 05 | RCL 5
+34 02 | RCL 2
+81 | ÷
+34 07 | RCL 7
+81 | ÷
+34 06 | RCL 6
+81 | ÷
+33 04 | STO 4
+24 | RTN
+23 | LBL
+13 | C
+33 07 | STO 7
+--
+00 | 0
+35 21 | g ≠ y
+00 | 0
+24 | RTN
+34 05 | RCL 5
+34 02 | RCL 2
+81 | ÷
+34 04 | RCL 4
+81 | ÷
+34 06 | RCL 6
+81 | ÷
+33 07 | STO 7
+24 | RTN
+23 | LBL
+14 | D
+33 06 | STO 6
+00 | 0
+35 21 | g x≠y
+00 | 0
+24 | RTN
+34 05 | RCL 5
+34 02 | RCL 2
+81 | ÷
+34 04 | RCL 4
+81 | ÷
+34 07 | RCL 7
+81 | ÷
+33 06 | STO 6
+24 | RTN
+23 | LBL
+15 | E
+33 02 | STO 2
+00 | 0
+35 21 | g x≠y
+00 | 0
+--
+24 | RTN
+34 05 | RCL 5
+34 04 | RCL 4
+34 07 | RCL 7
+34 06 | RCL 6
+71 | x
+71 | x
+81 | ÷
+33 02 | STO 2
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
