@@ -1,0 +1,30 @@
+# Published MD1 printed pages [144, 145]; keystrokes as printed.
+# Example 1 (p144): plate clutch, F 65 lb, 500 RPM, f .275, Ro 3, Ri 1, n 4 surfaces.
+card pacs/cards-hp65-machine/MD1-28A.prog
+# 65 A 500 A .275 B 3 ENTER 1 C 4 D
+keys 64 63 11 63 82 82 11 83 73 52 63 12 74 41 72 13 62 14
+expect 143.00
+# g X<>Y
+keys 35 52
+expect 1.13
+# R/S
+keys 84
+expect 154.92
+# g X<>Y
+keys 35 52
+expect 1.23
+# Example 2 (p145): cone clutch, F 175 lb, 1500 RPM, f .25, Ro 6.5, Ri 5, alpha 10 deg.
+# 175 A 1500 A .25 B 6.5 ENTER
+keys 72 52 63 11 72 63 82 82 11 83 73 63 12 64 83 63 41
+# 5 C 10 E
+keys 63 13 72 82 15
+expect 1448.69
+# g X<>Y
+keys 35 52
+expect 34.48
+# R/S
+keys 84
+expect 1456.91
+# g X<>Y
+keys 35 52
+expect 34.67

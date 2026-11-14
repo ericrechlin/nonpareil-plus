@@ -1,0 +1,37 @@
+# Published MD1 printed pages [140, 141]; keystrokes as printed.
+# Example 1 (p140): cantilever (Code 3), h 1/8, b 2, L 18, E 3x10^7, deflection 5.25 in: load.
+card pacs/cards-hp65-machine/MD1-27A.prog
+# 1 ENTER 8 ÷ STO 1
+keys 72 41 53 81 33 72
+expect 0.13
+# 2 STO 2
+keys 73 33 73
+expect 2.00
+# 18 STO 3
+keys 72 53 33 74
+expect 18.00
+# 3 EEX 7 STO 7
+keys 74 43 52 33 52
+expect 30000000.00
+# 3 A 5.25 B C
+keys 74 11 63 83 73 63 12 13
+expect 26.37
+# Example 2 (p141): triangular multi-leaf (Code 1), h .25, nb 1.5x5, L 14, E 3x10^7, f 2: load, stress.
+# .25 STO 1
+keys 83 73 63 33 72
+expect 0.25
+# 1.5 ENTER 5 x STO 2
+keys 72 83 63 41 63 71 33 73
+expect 7.50
+# 14 STO 3
+keys 72 62 33 74
+expect 14.00
+# 3 EEX 7 STO 7
+keys 74 43 52 33 52
+expect 30000000.00
+# 1 A 2 B C
+keys 72 11 73 12 13
+expect 427.07
+# D
+keys 14
+expect 76530.61

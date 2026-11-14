@@ -1,0 +1,1386 @@
+{
+  "programs": [
+    {
+      "id": "MD1-01A",
+      "number": 1,
+      "title": "Constant Acceleration—Time",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        182
+      ],
+      "manual_example_pages": [
+        9,
+        10
+      ],
+      "sides": [
+        {
+          "id": "MD1-01A",
+          "manual_printed_page": 182,
+          "card_file": "pacs/cards-hp65-machine/MD1-01A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-01A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-01A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 71,
+          "trailing_nops_omitted": 29
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-01A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-01A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-01A.examples": "a51a9313100c2d62e98e04a33ec9a8b88acf63e84f3ff32b0a43c7e9b79709e6",
+        "pacs/cards-hp65-machine/MD1-01A.prog": "ea59527d3e01731666e064f9e17558265515ae3ded6a18a917c2d62ec0b23d2e",
+        "pacs/verification-hp65-machine/MD1-01A.listing.json": "fd04af08e5b0cfb2d4a8c55a649a8825525ebc442251f8279320c921151222f5",
+        "pacs/verification-hp65-machine/transcriptions/MD1-01A.transcription.txt": "c4f043ba2c187c0249267ecfb0d0bd0b266f9c7a3b931cb4bec1e3886e6ef4d6"
+      }
+    },
+    {
+      "id": "MD1-02A",
+      "number": 2,
+      "title": "Constant Acceleration—Velocity",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        183
+      ],
+      "manual_example_pages": [
+        13
+      ],
+      "sides": [
+        {
+          "id": "MD1-02A",
+          "manual_printed_page": 183,
+          "card_file": "pacs/cards-hp65-machine/MD1-02A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-02A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-02A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 85,
+          "trailing_nops_omitted": 15
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-02A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-02A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-02A.examples": "b1af1f96b09bf41d2f20efd79751f40f0df538b8ef7c787aee4a0dc384b716e3",
+        "pacs/cards-hp65-machine/MD1-02A.prog": "168477b3f9a31858176891a188cd594418c976ba38a491f86b23d70c450ff168",
+        "pacs/verification-hp65-machine/MD1-02A.listing.json": "dcd398d989c82bf346eb29e6ae7c469619b63a3ef433064b6d0e5b22ab2e6379",
+        "pacs/verification-hp65-machine/transcriptions/MD1-02A.transcription.txt": "464b63c606d53901d68e2cd0c6ba0fabd6b882099cb089c502b1de3a02300ccf"
+      }
+    },
+    {
+      "id": "MD1-05A",
+      "number": 5,
+      "title": "Vibration Forced by F₀ cos ωt",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        187
+      ],
+      "manual_example_pages": [
+        28,
+        29
+      ],
+      "sides": [
+        {
+          "id": "MD1-05A",
+          "manual_printed_page": 187,
+          "card_file": "pacs/cards-hp65-machine/MD1-05A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-05A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-05A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-05A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-05A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 7,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-05A.examples": "0047dc08a28a636ef27ffcdfc420ab411b268ee0d1e00af2cd309e7ba79b5a57",
+        "pacs/cards-hp65-machine/MD1-05A.prog": "706fada5531440c21684860260e9e43b369c1808e8e3d880d1dfb9a3a1bf9531",
+        "pacs/verification-hp65-machine/MD1-05A.listing.json": "a228680955a301e27f2cacb00ad6da2652ec3453a686c7fcf1defd158e54e564",
+        "pacs/verification-hp65-machine/transcriptions/MD1-05A.transcription.txt": "0ab5fc0b0ec1b970b2856bd1d4c36403ecda7f8305da3c2ae08c3f88b4bc568f"
+      }
+    },
+    {
+      "id": "MD1-06A",
+      "number": 6,
+      "title": "Forced Oscillator with Arbitrary Function",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        188
+      ],
+      "manual_example_pages": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "sides": [
+        {
+          "id": "MD1-06A",
+          "manual_printed_page": 188,
+          "card_file": "pacs/cards-hp65-machine/MD1-06A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-06A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-06A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 76,
+          "trailing_nops_omitted": 24
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-06A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-06A.prog",
+        "pacs/cards-hp65-machine/MD1-06A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 134,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-06A.examples": "dbe70a571ede9c99b9981ed21780c56c5bbe5c9951c1e9146f5c3ab93e4ef551",
+        "pacs/cards-hp65-machine/MD1-06A.prog": "c8e67850c3fd6e5993daa6af64211c5ef25bfafe48bd61c5ff377a2c658d334c",
+        "pacs/verification-hp65-machine/MD1-06A.listing.json": "a03ac8a631192014fa30f2b22c3a1c499ad16f4db2b297a5ee9928d82004299c",
+        "pacs/verification-hp65-machine/transcriptions/MD1-06A.transcription.txt": "8944abc7cda04cad2449e374cb9a4dafdfa4135cc7876245b281de4ed14873ba"
+      }
+    },
+    {
+      "id": "MD1-07A",
+      "number": 7,
+      "title": "Fourier Series",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        189
+      ],
+      "manual_example_pages": [
+        41,
+        42
+      ],
+      "sides": [
+        {
+          "id": "MD1-07A",
+          "manual_printed_page": 189,
+          "card_file": "pacs/cards-hp65-machine/MD1-07A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-07A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-07A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 98,
+          "trailing_nops_omitted": 2
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-07A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-07A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 7,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-07A.examples": "0af8dbd07bc917ca3742df6ca11ef36b44e8eed51a5d600cac8b5b9662cd8852",
+        "pacs/cards-hp65-machine/MD1-07A.prog": "368964ed70f24c6af2edd17a959a46049ef3ac59725ace1dd19b3e745e40f3df",
+        "pacs/verification-hp65-machine/MD1-07A.listing.json": "2fd4ced818cff7cd22315c7d71ca1d8825dfaa09f27e408823f0e3049db93b17",
+        "pacs/verification-hp65-machine/transcriptions/MD1-07A.transcription.txt": "ff3a7909888272e68b4cd5791b029c281ff047d12fd4d70d7ba59b84142435d4"
+      }
+    },
+    {
+      "id": "MD1-08A",
+      "number": 8,
+      "title": "Critical Shaft Speed",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        190
+      ],
+      "manual_example_pages": [
+        47
+      ],
+      "sides": [
+        {
+          "id": "MD1-08A",
+          "manual_printed_page": 190,
+          "card_file": "pacs/cards-hp65-machine/MD1-08A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-08A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-08A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 91,
+          "trailing_nops_omitted": 9
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-08A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-08A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 9,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-08A.examples": "a70c32f9bcb007f9f1086aafc07d555c182768798e08a67ffc6cbc54c7495c10",
+        "pacs/cards-hp65-machine/MD1-08A.prog": "9d71da5c9c7394f00968eab3f3e4c5f5e410b837fdb30ca9f4cdbad6cb1e3a70",
+        "pacs/verification-hp65-machine/MD1-08A.listing.json": "dee2af8abccc7025e0be3f0de8f222ad525e4e38c082270c48f356d2d5e0e9f3",
+        "pacs/verification-hp65-machine/transcriptions/MD1-08A.transcription.txt": "75e7ee021ae081c768886b962c371c2dd02a618e2e7eae67f18b24a5a1b5b97d"
+      }
+    },
+    {
+      "id": "MD1-09A",
+      "number": 9,
+      "title": "Four Bar Function Generator",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        191,
+        192,
+        193
+      ],
+      "manual_example_pages": [
+        52,
+        53,
+        54
+      ],
+      "sides": [
+        {
+          "id": "MD1-09A1",
+          "manual_printed_page": 191,
+          "card_file": "pacs/cards-hp65-machine/MD1-09A1.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-09A1.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-09A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 78,
+          "trailing_nops_omitted": 22
+        },
+        {
+          "id": "MD1-09A2",
+          "manual_printed_page": 192,
+          "card_file": "pacs/cards-hp65-machine/MD1-09A2.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-09A2.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-09A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        },
+        {
+          "id": "MD1-09A3",
+          "manual_printed_page": 193,
+          "card_file": "pacs/cards-hp65-machine/MD1-09A3.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-09A3.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-09A3.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 84,
+          "trailing_nops_omitted": 16
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-09A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-09A1.prog",
+        "pacs/cards-hp65-machine/MD1-09A2.prog",
+        "pacs/cards-hp65-machine/MD1-09A3.prog",
+        "pacs/cards-hp65-machine/MD1-09A3.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 16,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-09A.examples": "662ae2e7d40c1dffc8a7c75a0fe6a63633d4f40743d2171f5bf4795f5ed3062a",
+        "pacs/cards-hp65-machine/MD1-09A1.prog": "6ee9efb78efad003c147f3997d370c906c980e5a7588b1acbf9b18aaeb3735b5",
+        "pacs/verification-hp65-machine/MD1-09A1.listing.json": "10d49d71b41d32349e829a715e6950d54eaf711d4f005f261df43c8be445428e",
+        "pacs/verification-hp65-machine/transcriptions/MD1-09A1.transcription.txt": "3e59dc458d6cfe4d59c18dd4cb89ae320c1eead37a07c82efb6d7fbeb9b8988e",
+        "pacs/cards-hp65-machine/MD1-09A2.prog": "dd1d3d74f42aaac44c3cf1377fabd6c0ba041fd6001546db574e10a66edb079d",
+        "pacs/verification-hp65-machine/MD1-09A2.listing.json": "5829cb52e56fa588e88e9bf2263821308cc46ad3ff681dc0dc195fb8ab6d1776",
+        "pacs/verification-hp65-machine/transcriptions/MD1-09A2.transcription.txt": "b73d59243105b1d629f5d453f627b6f0aedd1c25bbc31a9528729e33f7ece626",
+        "pacs/cards-hp65-machine/MD1-09A3.prog": "d70db5f51396187fc2b752d85f14d46f6855cbba49485eb4b4ed23d94d9d523a",
+        "pacs/verification-hp65-machine/MD1-09A3.listing.json": "8a5f4891474586b0e501116da90a96b90e9d66c7fff756ed97d9373b23a60af9",
+        "pacs/verification-hp65-machine/transcriptions/MD1-09A3.transcription.txt": "f3b2d725bd0b5b9218bf7cc408af20277632a19b1de0794ec7195a3fb34a7003"
+      }
+    },
+    {
+      "id": "MD1-10A",
+      "number": 10,
+      "title": "Progression of Four Bar System",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        194,
+        195
+      ],
+      "manual_example_pages": [
+        60,
+        61,
+        62
+      ],
+      "sides": [
+        {
+          "id": "MD1-10A1",
+          "manual_printed_page": 194,
+          "card_file": "pacs/cards-hp65-machine/MD1-10A1.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-10A1.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-10A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        },
+        {
+          "id": "MD1-10A2",
+          "manual_printed_page": 195,
+          "card_file": "pacs/cards-hp65-machine/MD1-10A2.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-10A2.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-10A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 78,
+          "trailing_nops_omitted": 22
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-10A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog",
+        "pacs/cards-hp65-machine/MD1-10A1.prog",
+        "pacs/cards-hp65-machine/MD1-10A2.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 73,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-10A.examples": "249845612011051e50bd6ee3fa7aaf50da2431d25f3480b82c6da7ebf9b6d13a",
+        "pacs/cards-hp65-machine/MD1-10A1.prog": "5fa6ca639bc87cc055d2adb0bf50a43cee7a69553d30a0b5ba3835d16100ee31",
+        "pacs/verification-hp65-machine/MD1-10A1.listing.json": "d87c6d8f636a53a4a1c841d13f41e19a6e34f40c478d66bcbac8530ea43cfc87",
+        "pacs/verification-hp65-machine/transcriptions/MD1-10A1.transcription.txt": "a0720dfdbb1cffacbe5b4fbdedae1c4f307c5a7b655849619c20a2cee8435911",
+        "pacs/cards-hp65-machine/MD1-10A2.prog": "2a85ce16a24c061830142809808451e82dbefcd5f332125058de8b3a426e7f49",
+        "pacs/verification-hp65-machine/MD1-10A2.listing.json": "42b31747c14dd6b8ed354cf335900f8befd042395c439b6f2353a2365ad9d98b",
+        "pacs/verification-hp65-machine/transcriptions/MD1-10A2.transcription.txt": "9d571a1895a3ea2b6cade8671c65bd99d078565452723ed25bb7223b91ba598a"
+      }
+    },
+    {
+      "id": "MD1-11A",
+      "number": 11,
+      "title": "Linear Progression of Slider Crank",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        196
+      ],
+      "manual_example_pages": [
+        66,
+        67,
+        68
+      ],
+      "sides": [
+        {
+          "id": "MD1-11A",
+          "manual_printed_page": 196,
+          "card_file": "pacs/cards-hp65-machine/MD1-11A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-11A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-11A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-11A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-11A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 50,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-11A.examples": "f0fc56d278d30b0a4e593c854af37a1a629891ea65d023f954e07841c41ce599",
+        "pacs/cards-hp65-machine/MD1-11A.prog": "1975f51439f14eee61e8ec3c5e7e31bad1619e97f973274c99c6a823720f2d32",
+        "pacs/verification-hp65-machine/MD1-11A.listing.json": "ca218094a53ef9479e7c876ec3142ba825f37e169496d41577da74b265670de3",
+        "pacs/verification-hp65-machine/transcriptions/MD1-11A.transcription.txt": "e8852323040e225882481fa84eb150588d5444f0b46f274729e27ac2959e84e4"
+      }
+    },
+    {
+      "id": "MD1-12A",
+      "number": 12,
+      "title": "Angular Progression of Slider Crank",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        197
+      ],
+      "manual_example_pages": [
+        72,
+        73,
+        74,
+        75
+      ],
+      "sides": [
+        {
+          "id": "MD1-12A",
+          "manual_printed_page": 197,
+          "card_file": "pacs/cards-hp65-machine/MD1-12A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-12A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-12A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 91,
+          "trailing_nops_omitted": 9
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-12A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-12A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 50,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-12A.examples": "e7c97970640564dfe148b04b4babc5b8423d6fc2fad5017d927eb5af01c7e8f0",
+        "pacs/cards-hp65-machine/MD1-12A.prog": "c9e4a335671436b216fcba6f65e83c87a5e306736754255610738f46b444e6f7",
+        "pacs/verification-hp65-machine/MD1-12A.listing.json": "58160a1257ee7f553c04177d36f38842c980202e9aaf987b67cfe53b40e74639",
+        "pacs/verification-hp65-machine/transcriptions/MD1-12A.transcription.txt": "0585cfe935b952094364109b89adac471f520926a98ae39a8132b798615a9b9c"
+      }
+    },
+    {
+      "id": "MD1-13A",
+      "number": 13,
+      "title": "Cam Data Storage",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        198
+      ],
+      "manual_example_pages": [
+        81,
+        82,
+        83
+      ],
+      "sides": [
+        {
+          "id": "MD1-13A",
+          "manual_printed_page": 198,
+          "card_file": "pacs/cards-hp65-machine/MD1-13A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-13A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-13A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 40,
+          "trailing_nops_omitted": 60
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-13A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-13A.prog",
+        "pacs/cards-hp65-machine/MD1-14A.prog",
+        "pacs/cards-hp65-machine/MD1-13A.prog",
+        "pacs/cards-hp65-machine/MD1-14A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 137,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-13A.examples": "b24808dca7b7a5bda0a6d5b736426346cc310d6682ef677ba22b7f98514f31e7",
+        "pacs/cards-hp65-machine/MD1-13A.prog": "430ae70646af454a7f0ce9dcdc21845c8ec018a8ee3dc72ed662b58df8371787",
+        "pacs/verification-hp65-machine/MD1-13A.listing.json": "81c9c544e1ef9d3bfdd1773c6f2c07c6a326aa531b4b35ce7dfb82ee138788e3",
+        "pacs/verification-hp65-machine/transcriptions/MD1-13A.transcription.txt": "d3d41557de25531c525d15fc39ed6997d374a2beca22b905bc0c178ecbc3678e"
+      }
+    },
+    {
+      "id": "MD1-14A",
+      "number": 14,
+      "title": "Harmonic Cam Design—Radial Roller Follower",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        199
+      ],
+      "manual_example_pages": [
+        81,
+        82,
+        83
+      ],
+      "sides": [
+        {
+          "id": "MD1-14A",
+          "manual_printed_page": 199,
+          "card_file": "pacs/cards-hp65-machine/MD1-14A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-14A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-14A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-14A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-13A.prog",
+        "pacs/cards-hp65-machine/MD1-14A.prog",
+        "pacs/cards-hp65-machine/MD1-13A.prog",
+        "pacs/cards-hp65-machine/MD1-14A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 137,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-14A.examples": "f23001e323ac5bb5a0959c1493b52ca349ecb4847d3ee80cc0e824480b50de37",
+        "pacs/cards-hp65-machine/MD1-14A.prog": "95640b0e4d46cf76307609c527130e09f0a560e4b92dc6d9c4abf44e9e2736da",
+        "pacs/verification-hp65-machine/MD1-14A.listing.json": "016385a812fdc10f99baad3c4e1e46a4eaa4ead0d238ca9c6b59659a3fddc72d",
+        "pacs/verification-hp65-machine/transcriptions/MD1-14A.transcription.txt": "2ae104c82ae395806f0da2075f9320d75939af5d62c0fdd79de429198d9c7e7e"
+      }
+    },
+    {
+      "id": "MD1-15A",
+      "number": 15,
+      "title": "Harmonic Cam Design—Flat Faced Follower",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        200
+      ],
+      "manual_example_pages": [
+        87,
+        88,
+        89
+      ],
+      "sides": [
+        {
+          "id": "MD1-15A",
+          "manual_printed_page": 200,
+          "card_file": "pacs/cards-hp65-machine/MD1-15A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-15A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-15A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 96,
+          "trailing_nops_omitted": 4
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-15A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-13A.prog",
+        "pacs/cards-hp65-machine/MD1-15A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 85,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-15A.examples": "57ce8f754ad7c47359e1d7ed60c98379a7c43259a8ef607edf531630325a2281",
+        "pacs/cards-hp65-machine/MD1-15A.prog": "2d5e8d5b30eeecfbc459c4d1195c16b08995895ee161f5e18732225c829fcf5e",
+        "pacs/verification-hp65-machine/MD1-15A.listing.json": "bb5c6c6c93a3faf1ea3f975e69f5e780bc695a4b744559d369bd67a0abe16ebd",
+        "pacs/verification-hp65-machine/transcriptions/MD1-15A.transcription.txt": "d214cf1678eb0b6fd68878d169e8d7ce5b589a75106f63bd62c2c33f9eda9dfa"
+      }
+    },
+    {
+      "id": "MD1-16A",
+      "number": 16,
+      "title": "Roller Follower Cam Function Generator",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        201
+      ],
+      "manual_example_pages": [
+        93,
+        94,
+        95
+      ],
+      "sides": [
+        {
+          "id": "MD1-16A",
+          "manual_printed_page": 201,
+          "card_file": "pacs/cards-hp65-machine/MD1-16A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-16A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-16A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 61,
+          "trailing_nops_omitted": 39
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-16A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-13A.prog",
+        "pacs/cards-hp65-machine/MD1-16A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 39,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-16A.examples": "20c517fcc8f5aad6baa43d2e7f15b8174b4a41d7c639fc5e724aa06699fd9dc7",
+        "pacs/cards-hp65-machine/MD1-16A.prog": "73ed9037b6410e750b7f44b75d26d73813eb93f4cab94c5b6ae7a793a3311ea4",
+        "pacs/verification-hp65-machine/MD1-16A.listing.json": "3eaba2eded6b53515592b6d7099a50c76eee0704f50567df702f7fbcca6737f4",
+        "pacs/verification-hp65-machine/transcriptions/MD1-16A.transcription.txt": "030f412f5294dd85f044c0be915dc00155270f1cf9710d0da8f4ee7a632c36b9"
+      }
+    },
+    {
+      "id": "MD1-17A",
+      "number": 17,
+      "title": "Flat Faced Follower Cam Function Generator",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        202
+      ],
+      "manual_example_pages": [
+        99,
+        100,
+        101
+      ],
+      "sides": [
+        {
+          "id": "MD1-17A",
+          "manual_printed_page": 202,
+          "card_file": "pacs/cards-hp65-machine/MD1-17A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-17A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-17A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 67,
+          "trailing_nops_omitted": 33
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-17A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-13A.prog",
+        "pacs/cards-hp65-machine/MD1-17A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 39,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-17A.examples": "57507ad44f5e21d96b5ee3515e35bbeb9b04e717ffaea49014a7e49324d34123",
+        "pacs/cards-hp65-machine/MD1-17A.prog": "0a5502bd3415acf5d449bd99a0071e0c404d0ab65dfda2b332adb430cd6d9f82",
+        "pacs/verification-hp65-machine/MD1-17A.listing.json": "6dd2c65e13e8625d4a6018033b72d90733c505c9280b7812317e1abece54db1a",
+        "pacs/verification-hp65-machine/transcriptions/MD1-17A.transcription.txt": "d162fa30b7fe6564167fb586c12743f4ebad59aa4b71017ecbb54ebd8622b527"
+      }
+    },
+    {
+      "id": "MD1-18A",
+      "number": 18,
+      "title": "Linear Cam Function Generator",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        203
+      ],
+      "manual_example_pages": [
+        104,
+        105,
+        106
+      ],
+      "sides": [
+        {
+          "id": "MD1-18A",
+          "manual_printed_page": 203,
+          "card_file": "pacs/cards-hp65-machine/MD1-18A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-18A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-18A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 68,
+          "trailing_nops_omitted": 32
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-18A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-13A.prog",
+        "pacs/cards-hp65-machine/MD1-18A.prog",
+        "pacs/cards-hp65-machine/MD1-13A.prog",
+        "pacs/cards-hp65-machine/MD1-18A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 76,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-18A.examples": "acf8c1fdad3f783ea69f491dfd95a4284080acab2546884f457f3389caa77c39",
+        "pacs/cards-hp65-machine/MD1-18A.prog": "e08c7be9425bac41d3ada38aba7f41abd86bec670e1c3cb8a2feca7d100fd7e8",
+        "pacs/verification-hp65-machine/MD1-18A.listing.json": "3c767cc1f178fbe44afd3308669ec0ee1c1755f4852578d6f45b9650f52de8f9",
+        "pacs/verification-hp65-machine/transcriptions/MD1-18A.transcription.txt": "9fad0bb06c8802d2ba8e73ee2d4c4500a141de4b6997880382f0d22790ca9ca2"
+      }
+    },
+    {
+      "id": "MD1-19A",
+      "number": 19,
+      "title": "Spur Gear Reduction Drive",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        204
+      ],
+      "manual_example_pages": [
+        111
+      ],
+      "sides": [
+        {
+          "id": "MD1-19A",
+          "manual_printed_page": 204,
+          "card_file": "pacs/cards-hp65-machine/MD1-19A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-19A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-19A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 90,
+          "trailing_nops_omitted": 10
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-19A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-19A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-19A.examples": "bb668cb246d73bec18971c5df67e63866ccd03a179c0ffbb1d721758c3167524",
+        "pacs/cards-hp65-machine/MD1-19A.prog": "ac17be3e1f148ad6c91ed8eb8d0ba6950d35badfa3526288dda2dbda25731d75",
+        "pacs/verification-hp65-machine/MD1-19A.listing.json": "9a6006f1c734b9d65858e9c0978fc7595af506344d2087bdcb5a4721d18637bc",
+        "pacs/verification-hp65-machine/transcriptions/MD1-19A.transcription.txt": "a88f96d093215c72720d6fde3adbd8c977741e806999489145309febc32631e5"
+      }
+    },
+    {
+      "id": "MD1-20A",
+      "number": 20,
+      "title": "Standard External Involute Spur Gears",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        205,
+        206
+      ],
+      "manual_example_pages": [
+        115
+      ],
+      "sides": [
+        {
+          "id": "MD1-20A1",
+          "manual_printed_page": 205,
+          "card_file": "pacs/cards-hp65-machine/MD1-20A1.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-20A1.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-20A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        },
+        {
+          "id": "MD1-20A2",
+          "manual_printed_page": 206,
+          "card_file": "pacs/cards-hp65-machine/MD1-20A2.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-20A2.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-20A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 72,
+          "trailing_nops_omitted": 28
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-20A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-20A1.prog",
+        "pacs/cards-hp65-machine/MD1-20A2.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 8,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-20A.examples": "50c12fb7771123f45475dfaa9f3ad5d9151440a15b752e9272bb34bf2791a57a",
+        "pacs/cards-hp65-machine/MD1-20A1.prog": "3234c395469842f3762dfcb8e0540c053b9b2cbbf21330f8915650a7a034b06f",
+        "pacs/verification-hp65-machine/MD1-20A1.listing.json": "a35b26e41d89c5b8886534bb23c65ef272164dac55a3e1c2396851f94af1c873",
+        "pacs/verification-hp65-machine/transcriptions/MD1-20A1.transcription.txt": "948d233707a970d2b14ffed2b57c72c7817a115f603fbeec1bdfb373716212d2",
+        "pacs/cards-hp65-machine/MD1-20A2.prog": "074b8792fc42c640aac6b183e71b005cdd646d136a59a3b29c0da3e1fca5bbfc",
+        "pacs/verification-hp65-machine/MD1-20A2.listing.json": "50637af48333e42bbabb58e689d1d43534a5646e2aa231c7ee1f40ab6919e04e",
+        "pacs/verification-hp65-machine/transcriptions/MD1-20A2.transcription.txt": "6a0b12f7b3c5fd8ef87154bd479a48c8b91997e4672171c0aaee91d298bba510"
+      }
+    },
+    {
+      "id": "MD1-21A",
+      "number": 21,
+      "title": "Spur/Helical Gear Forces",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        207
+      ],
+      "manual_example_pages": [
+        118
+      ],
+      "sides": [
+        {
+          "id": "MD1-21A",
+          "manual_printed_page": 207,
+          "card_file": "pacs/cards-hp65-machine/MD1-21A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-21A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-21A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 57,
+          "trailing_nops_omitted": 43
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-21A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-21A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-21A.examples": "599205c257d643d9c527953c6559036617075ab284750e7693de4e69d6ed235c",
+        "pacs/cards-hp65-machine/MD1-21A.prog": "0434fb7b282fad2d0d9e0b84c11264d598acf7224ed31d61bf6cbb2df2bd450d",
+        "pacs/verification-hp65-machine/MD1-21A.listing.json": "a49d0586a044abec08591ba1f1c400adbbf1450a0d59cc72429c78752da9c076",
+        "pacs/verification-hp65-machine/transcriptions/MD1-21A.transcription.txt": "87fe009c0ecda717f748c8ae8e817ef37bfff33b887c30f38623ec1d52c3f9e1"
+      }
+    },
+    {
+      "id": "MD1-22A",
+      "number": 22,
+      "title": "Bevel Gear Forces",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        208
+      ],
+      "manual_example_pages": [
+        123
+      ],
+      "sides": [
+        {
+          "id": "MD1-22A",
+          "manual_printed_page": 208,
+          "card_file": "pacs/cards-hp65-machine/MD1-22A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-22A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-22A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 72,
+          "trailing_nops_omitted": 28
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-22A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-22A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-22A.examples": "e1e86e542aeb4255800571129ed612bbb0afa9f51b5281df215e2e100bc32d24",
+        "pacs/cards-hp65-machine/MD1-22A.prog": "e5d2f745b301efea5a9ce43fefb6cfcd675d615555534c9e82a70c5863c93e81",
+        "pacs/verification-hp65-machine/MD1-22A.listing.json": "11c80af2eab3a5a945929ed0b06297f2740e4fcb2ab04b75c19752d5d59cf2b1",
+        "pacs/verification-hp65-machine/transcriptions/MD1-22A.transcription.txt": "5f8f14a5215d5b10741631a6700b4c1e3b224f0fa3c3d9c08532f4a7ddd0b9d0"
+      }
+    },
+    {
+      "id": "MD1-23A",
+      "number": 23,
+      "title": "Worm Gear Forces",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        209
+      ],
+      "manual_example_pages": [
+        126
+      ],
+      "sides": [
+        {
+          "id": "MD1-23A",
+          "manual_printed_page": 209,
+          "card_file": "pacs/cards-hp65-machine/MD1-23A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-23A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-23A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 72,
+          "trailing_nops_omitted": 28
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-23A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-23A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-23A.examples": "f85095f342ef3360205fefe5fe8675fdf31796442c556bba105a3d3589f708bf",
+        "pacs/cards-hp65-machine/MD1-23A.prog": "5cb1c9ba375e41a6e46cfabea5c7258b56bbd263c4ec8a3ab14ecfb9d3078461",
+        "pacs/verification-hp65-machine/MD1-23A.listing.json": "a43a9bbeb97d3074f79d0a5ca8bd5b75a4264ac054042f0a35330f1b37f279cd",
+        "pacs/verification-hp65-machine/transcriptions/MD1-23A.transcription.txt": "151da155ba696097b7c09577cf94c8c511d54d6b9e43d7fe9c5d443c121daf03"
+      }
+    },
+    {
+      "id": "MD1-24A",
+      "number": 24,
+      "title": "Spring Constant",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        210
+      ],
+      "manual_example_pages": [
+        129
+      ],
+      "sides": [
+        {
+          "id": "MD1-24A",
+          "manual_printed_page": 210,
+          "card_file": "pacs/cards-hp65-machine/MD1-24A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-24A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-24A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 63,
+          "trailing_nops_omitted": 37
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-24A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-24A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-24A.examples": "4a137535652ca7c0e3a078df0257abb05a52a5b0eae0fbb5dc4afb5412d2a211",
+        "pacs/cards-hp65-machine/MD1-24A.prog": "b5eb8415a273fea12083b312ef0109a78472d308b3a159b058b9e06875c54bfc",
+        "pacs/verification-hp65-machine/MD1-24A.listing.json": "254857785e7712b8b84070fd2b54fee6f78cfe651162a29323c6b77d03574852",
+        "pacs/verification-hp65-machine/transcriptions/MD1-24A.transcription.txt": "775a04fff6f9946758f0846dcb17fbcdbf2488993a7cb002ec67bc879f624482"
+      }
+    },
+    {
+      "id": "MD1-25A",
+      "number": 25,
+      "title": "Helical Spring Design",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        211
+      ],
+      "manual_example_pages": [
+        132,
+        133
+      ],
+      "sides": [
+        {
+          "id": "MD1-25A",
+          "manual_printed_page": 211,
+          "card_file": "pacs/cards-hp65-machine/MD1-25A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-25A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-25A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 83,
+          "trailing_nops_omitted": 17
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-25A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-25A.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-25A.examples": "fab4e1e772a37b18251a957cc6b4b9de8fd28a18e2a73b2037d27d41f504a645",
+        "pacs/cards-hp65-machine/MD1-25A.prog": "8e51ddaa28f63907128ef04a87bd755254e0ddeacebb1f576ede85597715b982",
+        "pacs/verification-hp65-machine/MD1-25A.listing.json": "33aeaf7d8cb8c962dcda95b5e2d8dd0372179538acb4081d0f1ab756e61a67c2",
+        "pacs/verification-hp65-machine/transcriptions/MD1-25A.transcription.txt": "d4261e12423791f05ce883298e06795e57a84b37484157b0adaeeb7505f900fa"
+      }
+    },
+    {
+      "id": "MD1-26A",
+      "number": 26,
+      "title": "Torsion Spring Design",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        212
+      ],
+      "manual_example_pages": [
+        136,
+        137
+      ],
+      "sides": [
+        {
+          "id": "MD1-26A",
+          "manual_printed_page": 212,
+          "card_file": "pacs/cards-hp65-machine/MD1-26A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-26A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-26A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 94,
+          "trailing_nops_omitted": 6
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-26A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-26A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-26A.examples": "e59ddc771bf3eba2c26473fbd89412015b08870b767d0e354dc80ef974a31648",
+        "pacs/cards-hp65-machine/MD1-26A.prog": "0ca6178fbc2c5adbef8faeb3aa16cf8deea4c4e8f52bb60e361142b22f20b35b",
+        "pacs/verification-hp65-machine/MD1-26A.listing.json": "be6f1a7eb0cc88d0f1fa96638894c7cf82b0b5d9dce868f6fb914cd85229a2f9",
+        "pacs/verification-hp65-machine/transcriptions/MD1-26A.transcription.txt": "4a52fdac00804acdd614fa25784b821e688b7546475bbbac3071984e414571b8"
+      }
+    },
+    {
+      "id": "MD1-27A",
+      "number": 27,
+      "title": "Flat Spring Design",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        213
+      ],
+      "manual_example_pages": [
+        140,
+        141
+      ],
+      "sides": [
+        {
+          "id": "MD1-27A",
+          "manual_printed_page": 213,
+          "card_file": "pacs/cards-hp65-machine/MD1-27A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-27A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-27A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 98,
+          "trailing_nops_omitted": 2
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-27A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-27A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 11,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-27A.examples": "6edcac82f22aab2ad11ac9f9c94e73eb720b14e725d028ea8c0383a5a96f4442",
+        "pacs/cards-hp65-machine/MD1-27A.prog": "58050bda215cfa31d2538d7b4832c382d812fa575ecd6ffd26049048f5d70ee5",
+        "pacs/verification-hp65-machine/MD1-27A.listing.json": "22db5f3a80c5751c87c9efbf86af76afa229f60255c71585dfc0ec6ad099ce92",
+        "pacs/verification-hp65-machine/transcriptions/MD1-27A.transcription.txt": "2f5191f8f5078e3b0fb054c1c969f504b4ae590e4ef6d6305af6757785cd9864"
+      }
+    },
+    {
+      "id": "MD1-28A",
+      "number": 28,
+      "title": "Cone and Plate Clutches",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        214
+      ],
+      "manual_example_pages": [
+        144,
+        145
+      ],
+      "sides": [
+        {
+          "id": "MD1-28A",
+          "manual_printed_page": 214,
+          "card_file": "pacs/cards-hp65-machine/MD1-28A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-28A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-28A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 73,
+          "trailing_nops_omitted": 27
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-28A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-28A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 8,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-28A.examples": "0349cb37c03b157709b17c61d833e85ad88a7f430661a1a09b0d80a2b7e9386c",
+        "pacs/cards-hp65-machine/MD1-28A.prog": "26e4d7bb18c6120b801c31633fd034c1b21323c261056ba7caa20e0d10e5970a",
+        "pacs/verification-hp65-machine/MD1-28A.listing.json": "5952a7c14ed2213d025a1772246cda36b0d1169688e21f8bf49c3660632e2904",
+        "pacs/verification-hp65-machine/transcriptions/MD1-28A.transcription.txt": "d715f784f967f34d619991e792f47e89e5b21942f6f20020e4531418238ce8a3"
+      }
+    },
+    {
+      "id": "MD1-29A",
+      "number": 29,
+      "title": "Power Screws",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        215
+      ],
+      "manual_example_pages": [
+        149,
+        150,
+        151
+      ],
+      "sides": [
+        {
+          "id": "MD1-29A",
+          "manual_printed_page": 215,
+          "card_file": "pacs/cards-hp65-machine/MD1-29A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-29A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-29A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-29A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-29A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 9,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-29A.examples": "069a248c38bad497c0209b49e92d6286721bac2b6a1fb7328f191149df352919",
+        "pacs/cards-hp65-machine/MD1-29A.prog": "d0a9319e9e0183d1f463cc0825290b2c14ee756000d8d9962dfca434adec87df",
+        "pacs/verification-hp65-machine/MD1-29A.listing.json": "de2dae608fa6aafed02c8ae8ae6b5eff6c31f0adc655364c48cc73e3f08ea8a1",
+        "pacs/verification-hp65-machine/transcriptions/MD1-29A.transcription.txt": "6136c6d07b63f7bc73b9fc5c2c8fe226d2255afcd13026ea46e5f75331810f18"
+      }
+    },
+    {
+      "id": "MD1-30A",
+      "number": 30,
+      "title": "RPM/Torque/Power",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        216
+      ],
+      "manual_example_pages": [
+        153
+      ],
+      "sides": [
+        {
+          "id": "MD1-30A",
+          "manual_printed_page": 216,
+          "card_file": "pacs/cards-hp65-machine/MD1-30A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-30A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-30A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 76,
+          "trailing_nops_omitted": 24
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-30A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-30A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-30A.examples": "5679e38e06e02145f95c2dae473ebf84d1737bd259b259f9baafd47b054fc398",
+        "pacs/cards-hp65-machine/MD1-30A.prog": "344938c4b0e2d32248816c0c96340d0ae5d428816ba6a71014016d40e3bfdf58",
+        "pacs/verification-hp65-machine/MD1-30A.listing.json": "e603e72882f42cb5ea41874d3935a4c90730c75c84657f222dcc42cc18f6f21a",
+        "pacs/verification-hp65-machine/transcriptions/MD1-30A.transcription.txt": "2fc0ffb688679799ef922298f2747a7575560378aecd08472f25841718257000"
+      }
+    },
+    {
+      "id": "MD1-31A",
+      "number": 31,
+      "title": "Line—Line Intersection/Grid Points",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        217
+      ],
+      "manual_example_pages": [
+        157,
+        158
+      ],
+      "sides": [
+        {
+          "id": "MD1-31A",
+          "manual_printed_page": 217,
+          "card_file": "pacs/cards-hp65-machine/MD1-31A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-31A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-31A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 98,
+          "trailing_nops_omitted": 2
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-31A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-31A.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 17,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-31A.examples": "7432c75f4538952e29e50c4fd48e2dedf2baa0ecbf2b0bd0eae70086718ae1cb",
+        "pacs/cards-hp65-machine/MD1-31A.prog": "a11e2ed317f1ed5e5b5890c78c9e22b9a9167670c272c2a5b984ef9d950e7160",
+        "pacs/verification-hp65-machine/MD1-31A.listing.json": "d5b5a7b5130dacba7dc8cb7f583c250c5bab53b5deaafaae9d5732a2f300799b",
+        "pacs/verification-hp65-machine/transcriptions/MD1-31A.transcription.txt": "8b5c6397e72c64fbe25772fa37c65c3d0d31074952798dc96418f17955ff0ec1"
+      }
+    },
+    {
+      "id": "MD1-32A",
+      "number": 32,
+      "title": "Circle—Line Intersection",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        218
+      ],
+      "manual_example_pages": [
+        162,
+        163
+      ],
+      "sides": [
+        {
+          "id": "MD1-32A",
+          "manual_printed_page": 218,
+          "card_file": "pacs/cards-hp65-machine/MD1-32A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-32A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-32A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-32A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-32A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 14,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-32A.examples": "13307b3e60eebf2f469f6ab28ef2223d1b63e40fb0a036ca467eb07c95692fd2",
+        "pacs/cards-hp65-machine/MD1-32A.prog": "f05f03d5b47f9f9ed3493ac21bc6236104188d1e19442b482b62db969683853e",
+        "pacs/verification-hp65-machine/MD1-32A.listing.json": "ccb71e963cdba305100621a4f70dc8d75379c956105bae6427adbdae40571d7d",
+        "pacs/verification-hp65-machine/transcriptions/MD1-32A.transcription.txt": "03daedf3f16a375ba2c243f0710b03d43ed28504a8c924c9645c9cbfc7eede53"
+      }
+    },
+    {
+      "id": "MD1-33A",
+      "number": 33,
+      "title": "Circle—Circle Intersection",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        219
+      ],
+      "manual_example_pages": [
+        166,
+        167
+      ],
+      "sides": [
+        {
+          "id": "MD1-33A",
+          "manual_printed_page": 219,
+          "card_file": "pacs/cards-hp65-machine/MD1-33A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-33A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-33A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 73,
+          "trailing_nops_omitted": 27
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-33A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-33A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 8,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-33A.examples": "1a61d74256ce65f1a8a39f813bcb6d09aaa98e3eb75a2ff13ef32a76878f0dd9",
+        "pacs/cards-hp65-machine/MD1-33A.prog": "e94a00620f8f9c0b32624243d6d5ecef5f48cdb0ce614a926ee228a71a17e135",
+        "pacs/verification-hp65-machine/MD1-33A.listing.json": "fa3a831158b6bd76833a1ebdc9b81239d21876bbdb0b060fdf34fbb1ed58dbd9",
+        "pacs/verification-hp65-machine/transcriptions/MD1-33A.transcription.txt": "c022609f90768606e1941c9fc0f54b27ecabda7ff0d8b5e5f8f7b8899021c18e"
+      }
+    },
+    {
+      "id": "MD1-34A",
+      "number": 34,
+      "title": "Points on a Circle",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        220
+      ],
+      "manual_example_pages": [
+        169,
+        170,
+        171
+      ],
+      "sides": [
+        {
+          "id": "MD1-34A",
+          "manual_printed_page": 220,
+          "card_file": "pacs/cards-hp65-machine/MD1-34A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-34A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-34A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 57,
+          "trailing_nops_omitted": 43
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-34A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-34A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 43,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-34A.examples": "67ac2bb0285694f20bce6d595fa926c1b72cca1def898e5e803db53d8c6c68dc",
+        "pacs/cards-hp65-machine/MD1-34A.prog": "db3e7a47f5d6768e5816998f61f68ec00214b5a6eece65a8314abd57a861f732",
+        "pacs/verification-hp65-machine/MD1-34A.listing.json": "f4872f50a54dbb783b1ead73a3a84f2aeaa6f17f86d8087a01ff05b53bd8141a",
+        "pacs/verification-hp65-machine/transcriptions/MD1-34A.transcription.txt": "dfa6fe7be6ed02fcb577da86404cdb00fa211dd922ab9bbaf995ba0538f9502c"
+      }
+    },
+    {
+      "id": "MD1-35A",
+      "number": 35,
+      "title": "Belt Length",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        221
+      ],
+      "manual_example_pages": [
+        176,
+        177
+      ],
+      "sides": [
+        {
+          "id": "MD1-35A",
+          "manual_printed_page": 221,
+          "card_file": "pacs/cards-hp65-machine/MD1-35A.prog",
+          "listing": "pacs/verification-hp65-machine/MD1-35A.listing.json",
+          "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-35A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-machine/MD1-35A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-machine/MD1-35A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 11,
+      "sha256": {
+        "pacs/verification-hp65-machine/MD1-35A.examples": "f70721c6c3c90c0263ee602e4a09511475b7ba6fd670498fc7741cd24d905003",
+        "pacs/cards-hp65-machine/MD1-35A.prog": "adc21c94eca5e76be4b76094a2035042589ba7d1df5d3d20a22fbd3030f6ee19",
+        "pacs/verification-hp65-machine/MD1-35A.listing.json": "9d3ca959588b9fce99a569725669492800a342f67f06d1b0fa34078f8c4ae29b",
+        "pacs/verification-hp65-machine/transcriptions/MD1-35A.transcription.txt": "66a6796938bc518991e799553826b3cd5d0c5f5a8fb4957dfc00cb6fa2586511"
+      }
+    }
+  ]
+}

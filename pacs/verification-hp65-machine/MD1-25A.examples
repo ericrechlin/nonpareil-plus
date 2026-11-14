@@ -1,0 +1,25 @@
+# Published MD1 printed pages [132, 133]; keystrokes as printed.
+# Example 1 (p132): D 2.0 in, d 3/8 in, deflection 0.25 in over 10 coils: load, stored energy.
+card pacs/cards-hp65-machine/MD1-25A.prog
+# 3 ENTER 8 ÷ 2 A .25 ENTER 10 ÷ C D
+keys 74 41 53 81 73 11 83 73 63 41 72 82 81 13 14
+expect 88.83
+# E R/S 10 x
+keys 15 84 72 82 71
+expect 11.10
+# Example 2 (p133): 100 lb compresses 2.0 in; ID 3.25 in, d 0.5 in: active coils.
+# .5 ENTER 3.25 ENTER .5 +
+keys 83 63 41 74 83 73 63 41 83 63 61
+# A 100 E 2 g X<>Y ÷
+keys 11 72 82 82 15 73 35 52 81
+expect 34.07
+# Example 3 (p133): extension spring, d 0.125, D 0.75, 5000 psi initial stress, 20 coils, 1 in extension.
+# .125 ENTER .75 A 5000 B ÷ D STO 8
+keys 83 72 73 63 41 83 52 63 11 63 82 82 82 12 81 14 33 53
+expect 4.08
+# .05 C D RCL 8 +
+keys 83 82 63 13 14 34 53 61
+expect 45.68
+# E R/S 20 x
+keys 15 84 73 82 71
+expect 25.08

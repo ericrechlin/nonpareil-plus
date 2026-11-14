@@ -1,0 +1,17 @@
+# Published MD1 printed page [118]; keystrokes as printed.
+# Helical gear, r 12 cm, T 4.5x10^5 dyne-cm, helix 30 deg, normal pressure angle 17.5 deg.
+card pacs/cards-hp65-machine/MD1-21A.prog
+# 30 ENTER 4.5 EEX 5 ENTER
+keys 74 82 41 62 83 63 43 63 41
+# 12 A 17.5 C
+keys 72 73 11 72 52 83 63 13
+expect 20.01
+# D
+keys 14
+expect 37500.00
+# R/S
+keys 84
+expect 13652.84
+# E
+keys 15
+expect 21650.64

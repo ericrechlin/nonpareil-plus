@@ -1,0 +1,21 @@
+# Published MD1 printed page [111]; keystrokes as printed.
+# 1800 RPM -> 650 RPM, C.D. 9 in, P 8: Np, Dp, Ng, Dg, actual reduction.
+card pacs/cards-hp65-machine/MD1-19A.prog
+# 1800 ENTER 650 ÷ A
+keys 72 53 82 82 41 64 63 82 81 11
+expect 2.77
+# 9 B 8 C D R/S
+keys 54 12 53 13 14 84
+expect 38.00
+# E
+keys 15
+expect 4.75
+# R/S
+keys 84
+expect 106.00
+# R/S
+keys 84
+expect 13.25
+# RCL 1
+keys 34 72
+expect 2.79

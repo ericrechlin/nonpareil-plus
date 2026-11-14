@@ -1,0 +1,16 @@
+# Published MD1 printed page [153]; keystrokes as printed.
+# Example 1: 11 hp at 6500 RPM (English): torque in ft-lb, then SI equivalent.
+card pacs/cards-hp65-machine/MD1-30A.prog
+# B 6500 C 11 E D R/S
+keys 12 64 63 82 82 13 72 72 15 14 84
+expect 8.89
+# R/S
+keys 84
+expect 12.05
+# Example 2: 1600 RPM, 20 nt-m at 90% efficiency (SI): input power in watts, then hp.
+# A 20 ENTER .9 ÷ D 1600 C E R/S
+keys 11 73 82 41 83 54 81 14 72 64 82 82 13 15 84
+expect 3723.37
+# R/S
+keys 84
+expect 4.99

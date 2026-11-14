@@ -1,0 +1,103 @@
+# MD1-19A, printed p204 (PDF p206). Printed columns are KEYS | CODE; transcribed as CODE | KEYS. Printed ↑ (ENTER) is written ENTER.
+33 01 | STO 1
+84 | R/S
+34 02 | RCL 2
+34 03 | RCL 3
+71 | x
+34 04 | RCL 4
+81 | ÷
+01 | 1
+51 | −
+33 01 | STO 1
+84 | R/S
+23 | LBL
+12 | B
+02 | 2
+71 | x
+33 02 | STO 2
+84 | R/S
+34 01 | RCL 1
+01 | 1
+61 | +
+34 04 | RCL 4
+71 | x
+34 03 | RCL 3
+81 | ÷
+33 02 | STO 2
+02 | 2
+81 | ÷
+84 | R/S
+23 | LBL
+13 | C
+33 03 | STO 3
+84 | R/S
+34 04 | RCL 4
+34 01 | RCL 1
+01 | 1
+--
+61 | +
+71 | x
+34 02 | RCL 2
+81 | ÷
+33 03 | STO 3
+84 | R/S
+23 | LBL
+14 | D
+33 04 | STO 4
+84 | R/S
+34 02 | RCL 2
+34 03 | RCL 3
+71 | x
+34 01 | RCL 1
+01 | 1
+61 | +
+81 | ÷
+83 | .
+05 | 5
+61 | +
+31 | f
+83 | INT
+33 04 | STO 4
+42 | CHS
+34 02 | RCL 2
+34 03 | RCL 3
+71 | x
+61 | +
+83 | .
+05 | 5
+61 | +
+31 | f
+83 | INT
+34 04 | RCL 4
+81 | ÷
+--
+33 01 | STO 1
+34 04 | RCL 4
+84 | R/S
+23 | LBL
+15 | E
+34 04 | RCL 4
+34 03 | RCL 3
+81 | ÷
+33 05 | STO 5
+84 | R/S
+34 04 | RCL 4
+34 01 | RCL 1
+71 | x
+33 06 | STO 6
+84 | R/S
+34 05 | RCL 5
+34 01 | RCL 1
+71 | x
+33 07 | STO 7
+84 | R/S
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

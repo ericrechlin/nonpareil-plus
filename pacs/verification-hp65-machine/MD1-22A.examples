@@ -1,0 +1,22 @@
+# Published MD1 printed page [123]; keystrokes as printed.
+# Example 1: left-hand spiral pinion, CW rotation (E): T 745 in-lb, r 1.73 in, phi_n 20, alpha 35, beta 18.
+card pacs/cards-hp65-machine/MD1-22A.prog
+# 745 ENTER 1.73 A
+keys 52 62 63 41 72 83 52 74 11
+expect 430.64
+# 20 B 35 ENTER 18 C E
+keys 73 82 12 74 63 41 72 53 13 15
+expect 345.90
+# R/S
+keys 84
+expect 88.80
+# Example 2: straight bevel gear, same dimensions (alpha 0, D).
+# 745 ENTER 1.73 A
+keys 52 62 63 41 72 83 52 74 11
+expect 430.64
+# 20 B 0 ENTER 18 C D
+keys 73 82 12 82 41 72 53 13 14
+expect 48.43
+# R/S
+keys 84
+expect 149.07

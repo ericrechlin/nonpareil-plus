@@ -1,0 +1,103 @@
+# MD1-22A, printed p208 (PDF p210). Printed columns are KEYS | CODE; transcribed as CODE | KEYS. Printed ↑ (ENTER) is written ENTER.
+81 | ÷
+33 01 | STO 1
+84 | R/S
+23 | LBL
+12 | B
+33 02 | STO 2
+84 | R/S
+23 | LBL
+13 | C
+33 04 | STO 4
+35 07 | g x⇄y
+33 03 | STO 3
+35 07 | g x⇄y
+01 | 1
+32 | f⁻¹
+01 | R→P
+34 02 | RCL 2
+31 | f
+06 | TAN
+34 03 | RCL 3
+31 | f
+05 | COS
+81 | ÷
+71 | x
+33 07 | STO 7
+35 07 | g x⇄y
+35 00 | g LST X
+71 | x
+33 05 | STO 5
+34 04 | RCL 4
+01 | 1
+32 | f⁻¹
+01 | R→P
+34 03 | RCL 3
+31 | f
+--
+06 | TAN
+71 | x
+33 06 | STO 6
+35 07 | g x⇄y
+35 00 | g LST X
+71 | x
+33 08 | STO 8
+34 04 | RCL 4
+84 | R/S
+23 | LBL
+14 | D
+34 05 | RCL 5
+34 06 | RCL 6
+51 | −
+34 01 | RCL 1
+71 | x
+84 | R/S
+34 07 | RCL 7
+34 08 | RCL 8
+61 | +
+34 01 | RCL 1
+71 | x
+84 | R/S
+23 | LBL
+15 | E
+34 05 | RCL 5
+34 06 | RCL 6
+61 | +
+34 01 | RCL 1
+71 | x
+84 | R/S
+34 07 | RCL 7
+34 08 | RCL 8
+51 | −
+34 01 | RCL 1
+--
+71 | x
+84 | R/S
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

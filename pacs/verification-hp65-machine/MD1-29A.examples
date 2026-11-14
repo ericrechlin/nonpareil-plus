@@ -1,0 +1,38 @@
+# Published MD1 printed pages [149, 150, 151]; keystrokes as printed.
+# Example 1 (p149-150): C-clamp, rc .225, fc .12, rt .25, ft .15, theta 14.5, alpha 7.256083 deg; 2500 psi on 1 in dia.
+card pacs/cards-hp65-machine/MD1-29A.prog
+# .225 ENTER .12 A .25 ENTER .15 B
+keys 83 73 73 63 41 83 72 73 11 83 73 63 41 83 72 63 12
+# 14.5 ENTER 7.256083 C g RDN
+keys 72 62 83 63 41 52 83 73 63 64 82 53 74 13 35 53
+expect 14.97
+# p150 prints .018464 (no leading zero); the HP-65 display shows 0.018464.
+# g RDN DSP . 6
+keys 35 53 21 83 64
+expect 0.018464
+# 1.0 ENTER 2 ÷ ENTER x g PI x
+keys 72 83 82 41 73 81 41 71 35 73 71
+# 2500 x DSP . 2
+keys 73 63 82 82 71 21 83 73
+expect 1963.50
+# E
+keys 15
+expect 194.32
+# Example 2 (p150-151): screwdriver, rt .75, rc .65, ft = fc = .15, theta 0; alpha max, trial helix angles, force for 60 in-lb.
+# .65 ENTER .15 A .75 ENTER .15 B
+keys 83 64 63 41 83 72 63 11 83 52 63 41 83 72 63 12
+# 0 ENTER 0 C g RDN
+keys 82 41 82 13 35 53
+expect 15.94
+# 0 ENTER 45 CHS C 1 E
+keys 82 41 62 63 42 13 72 15
+expect -0.46
+# 0 ENTER 60 CHS C 1 E
+keys 82 41 64 82 42 13 72 15
+expect -0.84
+# 0 ENTER 65 CHS C 1 E
+keys 82 41 64 63 42 13 72 15
+expect -1.03
+# 60 D
+keys 64 82 14
+expect -58.01

@@ -1,0 +1,103 @@
+# MD1-29A, printed p215 (PDF p217). Printed columns are KEYS | CODE; transcribed as CODE | KEYS. Printed ↑ (ENTER) is written ENTER.
+71 | x
+33 03 | STO 3
+84 | R/S
+23 | LBL
+12 | B
+33 02 | STO 2
+35 08 | g R↓
+33 01 | STO 1
+84 | R/S
+23 | LBL
+13 | C
+33 05 | STO 5
+31 | f
+05 | COS
+35 07 | g x⇄y
+31 | f
+06 | TAN
+71 | x
+32 | f⁻¹
+06 | TAN
+31 | f
+05 | COS
+33 04 | STO 4
+43 | EEX
+02 | 2
+34 05 | RCL 5
+35 | g
+06 | ABS
+31 | f
+06 | TAN
+33 06 | STO 6
+71 | x
+15 | E
+34 01 | RCL 1
+71 | x
+--
+33 07 | STO 7
+34 01 | RCL 1
+34 06 | RCL 6
+71 | x
+34 03 | RCL 3
+51 | −
+34 04 | RCL 4
+71 | x
+34 06 | RCL 6
+34 03 | RCL 3
+71 | x
+34 01 | RCL 1
+61 | +
+81 | ÷
+34 01 | RCL 1
+34 08 | RCL 8
+71 | x
+34 03 | RCL 3
+61 | +
+34 03 | RCL 3
+34 08 | RCL 8
+71 | x
+34 01 | RCL 1
+35 07 | g x⇄y
+51 | −
+81 | ÷
+32 | f⁻¹
+06 | TAN
+34 07 | RCL 7
+34 05 | RCL 5
+31 | f
+06 | TAN
+33 06 | STO 6
+35 08 | g R↓
+84 | R/S
+--
+23 | LBL
+15 | E
+14 | D
+35 00 | g LST X
+41 | ENTER
+71 | x
+71 | x
+24 | RTN
+23 | LBL
+14 | D
+34 06 | RCL 6
+34 02 | RCL 2
+34 04 | RCL 4
+81 | ÷
+33 08 | STO 8
+61 | +
+35 00 | g LST X
+34 06 | RCL 6
+71 | x
+01 | 1
+35 07 | g x⇄y
+51 | −
+81 | ÷
+34 01 | RCL 1
+71 | x
+34 03 | RCL 3
+61 | +
+81 | ÷
+24 | RTN
+35 01 | g NOP

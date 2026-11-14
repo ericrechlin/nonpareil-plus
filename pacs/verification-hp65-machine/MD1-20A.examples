@@ -1,0 +1,30 @@
+# Published MD1 printed page [115]; keystrokes as printed (cards 20A1 then 20A2).
+# 27-tooth gear, P 8, 20 deg pressure angle, pin 0.24 in, tooth thinning 0.002 in.
+card pacs/cards-hp65-machine/MD1-20A1.prog
+# DSP . 4
+keys 21 83 62
+# 8 ENTER 27 A
+keys 53 41 73 52 11
+expect 3.3750
+# R/S
+keys 84
+expect 0.1963
+# 20 ENTER .24 B C
+keys 73 82 41 83 73 62 12 13
+expect 0.0324
+# D
+keys 14
+expect 25.6215
+card pacs/cards-hp65-machine/MD1-20A2.prog
+# A
+keys 11
+expect 3.7514
+# .002 B
+keys 83 82 82 73 12
+expect 3.7470
+# C
+keys 13
+expect 1.7587
+# D
+keys 14
+expect 1.8787

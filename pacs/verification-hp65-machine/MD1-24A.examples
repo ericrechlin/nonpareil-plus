@@ -1,0 +1,15 @@
+# Published MD1 printed page [129]; keystrokes as printed.
+# Example 1: spring 4.0 in free, 270 lbf at 2.8 in; k, then force at solid height 2.5 in.
+card pacs/cards-hp65-machine/MD1-24A.prog
+# 4 A 0 B 2.8 C 270 D E R/S
+keys 62 11 82 12 73 83 53 13 73 52 82 14 15 84
+expect 225.00
+# 2.5 C D R/S
+keys 73 83 63 13 14 84
+expect 337.50
+# Example 2: linear interpolation (10.00%, 215.93), (10.25%, 222.60); x at 219.9749.
+# 10 A 215.93 B 10.25 C 222.60 D E R/S
+keys 72 82 11 73 72 63 83 54 74 12 72 82 83 73 63 13 73 73 73 83 64 82 14 15 84
+# 219.9749 B A R/S DSP . 4
+keys 73 72 54 83 54 52 62 54 12 11 84 21 83 62
+expect 10.1516

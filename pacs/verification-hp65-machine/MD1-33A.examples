@@ -1,0 +1,32 @@
+# Published MD1 printed pages [166, 167]; keystrokes as printed.
+# Example 1 (p166): circles (0,0) R 50 and (10,10) R 50 - 10 sqrt 2 (keyed as (5 - sqrt 2) x 10).
+card pacs/cards-hp65-machine/MD1-33A.prog
+# 0 ENTER 0 ENTER 50 A 10 ENTER 10 ENTER
+keys 82 41 82 41 63 82 11 72 82 41 72 82 41
+# 5 ENTER 2 f SQRT - 10 x B C
+keys 63 41 73 31 54 51 72 82 71 12 13
+expect 35.36
+# R/S
+keys 84
+expect 35.36
+# D
+keys 14
+expect 35.36
+# R/S
+keys 84
+expect 35.36
+# Example 2 (p167): circles (0,0) R 50 and (90,30) R 70.
+# 0 ENTER 0 ENTER 50 A 90 ENTER
+keys 82 41 82 41 63 82 11 54 82 41
+# 30 ENTER 70 B C
+keys 74 82 41 52 82 12 13
+expect 21.64
+# R/S
+keys 84
+expect 45.07
+# D
+keys 14
+expect 44.36
+# R/S
+keys 84
+expect -23.07

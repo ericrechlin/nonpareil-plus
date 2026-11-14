@@ -1,0 +1,56 @@
+# Published MD1 printed pages [162, 163]; keystrokes as printed (the p162 E key prints with a smudge; it is E).
+# Example 1 (p162): circle centre (2,2), R 2; lines from (2,0) at 30, 60, 100 deg; line (0,0)-(2,4).
+card pacs/cards-hp65-machine/MD1-32A.prog
+# 2 ENTER 0 ENTER 30 B 2 ENTER
+keys 73 41 82 41 74 82 12 73 41
+# 2 ENTER 2 C D
+keys 73 41 73 13 14
+expect 3.73
+# R/S
+keys 84
+expect 1.00
+# 2 ENTER 0 ENTER 60 B 2 ENTER
+keys 73 41 82 41 64 82 12 73 41
+# 2 ENTER 2 C D
+keys 73 41 73 13 14
+expect 3.73
+# R/S
+keys 84
+expect 3.00
+# 2 ENTER 0 ENTER 100 B 2 ENTER
+keys 73 41 82 41 72 82 82 12 73 41
+# 2 ENTER 2 C D
+keys 73 41 73 13 14
+expect 1.32
+# R/S
+keys 84
+expect 3.88
+# 0 ENTER 0 ENTER 2 ENTER 4 A
+keys 82 41 82 41 73 41 62 11
+# 2 ENTER 2 ENTER 2 C D
+keys 73 41 73 41 73 13 14
+expect 2.00
+# R/S
+keys 84
+expect 4.00
+# E
+keys 15
+expect 0.40
+# R/S
+keys 84
+expect 0.80
+# Example 2 (p163): circle centre (0,0), R 50; line through (20,30) and (0,-10).
+# 20 ENTER 30 ENTER 0 ENTER 10 CHS A
+keys 73 82 41 74 82 41 82 41 72 82 42 11
+# 0 ENTER 0 ENTER 50 C D
+keys 82 41 82 41 63 82 13 14
+expect 26.27
+# R/S
+keys 84
+expect 42.54
+# E
+keys 15
+expect -18.27
+# R/S
+keys 84
+expect -46.54

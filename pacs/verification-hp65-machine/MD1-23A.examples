@@ -1,0 +1,17 @@
+# Published MD1 printed page [126]; keystrokes as printed.
+# Worm: T 512 in-lb, pitch diameter 2.92 in (r = 2.92/2), lead 2.20 in, phi_n 20 deg, f 0.10.
+card pacs/cards-hp65-machine/MD1-23A.prog
+# 512 ENTER 2.92 ENTER 2 ÷ A
+keys 63 72 73 41 73 83 54 73 41 73 81 11
+# .1 ENTER 20 B 2.2 C
+keys 83 72 41 73 82 12 73 83 73 13
+expect 13.49
+# D
+keys 14
+expect 350.68
+# R/S
+keys 84
+expect 986.99
+# E
+keys 15
+expect 379.10

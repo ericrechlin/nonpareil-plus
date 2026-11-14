@@ -1,0 +1,37 @@
+# Published MD1 printed pages [176, 177]; keystrokes as printed.
+# Example 1 (p176): pulleys (0,0,4), (-8,15,1.5), (9,16,1): belt length.
+card pacs/cards-hp65-machine/MD1-35A.prog
+# g RAD 4 A
+keys 35 42 62 11
+expect 4.00
+# 8 CHS ENTER 15 ENTER 1.5 B
+keys 53 42 41 72 63 41 72 83 63 12
+expect 1.50
+# 9 ENTER 16 ENTER 1 B
+keys 54 41 72 64 41 72 12
+expect 1.00
+# 0 ENTER 0 ENTER 4 B
+keys 82 41 82 41 62 12
+expect 4.00
+# C
+keys 13
+expect 66.53
+# Example 2 (p177): polyline (0,0), (1.5,7), (3.2,-6), (0,0.5), (0,0) with zero radii.
+# g RAD 0 A
+keys 35 42 82 11
+expect 0.00
+# 1.5 ENTER 7 ENTER 0 B
+keys 72 83 63 41 52 41 82 12
+expect 0.00
+# 3.2 ENTER 6 CHS ENTER 0 B
+keys 74 83 73 41 64 42 41 82 12
+expect 0.00
+# 0 ENTER .5 ENTER 0 B
+keys 82 41 83 63 41 82 12
+expect 0.00
+# 0 ENTER 0 ENTER 0 B
+keys 82 41 82 41 82 12
+expect 0.00
+# C
+keys 13
+expect 28.01
