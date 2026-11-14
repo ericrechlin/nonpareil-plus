@@ -1,0 +1,479 @@
+{
+  "pac_id": "surveying",
+  "pac_name": "HP-65 Surveying Pac 1",
+  "short_name": "HP65 Surv1",
+  "side_prefix": "Surv1",
+  "manual_url": "https://literature.hpcalc.org/community/hp65-pac-surveying-de.pdf",
+  "manual_sha256": "f6dc2f9ebd44e0e426ec1482e5c5dadc4021b4e0e692bceeaecddb38ce53300a",
+  "manual_bytes": 17695528,
+  "manual_edition": "HP-65 Surveying Pac 1, (c) Hewlett-Packard 1974, Printed in U.S.A. (PDF p2); back cover part number 00065-90210 (PDF p140); no revision letter or edition date printed elsewhere.",
+  "manual_language": "English. The remote file name ends -de (German distribution scan) but every page, including the instructions and listings, is in English.",
+  "pdf_page_offset": 2,
+  "column_lengths": [
+    35,
+    35,
+    30
+  ],
+  "listing_layout": "code-first",
+  "listing_pages_note": "Program listings are printed pp102-135 (PDF pp104-137), one side per program, in program order (printed page = 101 + program number); index on printed p101. Every listing is three black-ruled CODE|KEYS boxes (CODE before KEYS, no orange rules) with a register table underneath; column lengths 35/35/30, confirmed by hand reading of each transcribed side (no row-count deviations seen on any listing page).",
+  "program_count": 34,
+  "listing_side_count": 34,
+  "card_naming": "Manual headings read \"Surveying 1-NNA\" and card artwork \"SURV 1-NNA\"; side ids are Surv1-NNA.",
+  "source_search": "No archived HP-65 Surveying Pac 1 program bytes known to this check (Teenix HP65.zip: AV, Math1, EE1, Standard, Demo; hp65-cards.zip: Standard/EE1). Primary manual listings are the only source.",
+  "programs": [
+    {
+      "number": 1,
+      "title": "Field Angle Traverse",
+      "manual_instruction_page": 8,
+      "side_ids": [
+        "Surv1-01A"
+      ],
+      "manual_listing_pages": [
+        102
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 2,
+      "title": "Bearing Traverse",
+      "manual_instruction_page": 12,
+      "side_ids": [
+        "Surv1-02A"
+      ],
+      "manual_listing_pages": [
+        103
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 3,
+      "title": "Closure for Field Angle and Bearing Traverses",
+      "manual_instruction_page": 16,
+      "side_ids": [
+        "Surv1-03A"
+      ],
+      "manual_listing_pages": [
+        104
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 4,
+      "title": "Inverse from Coordinates",
+      "manual_instruction_page": 18,
+      "side_ids": [
+        "Surv1-04A"
+      ],
+      "manual_listing_pages": [
+        105
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 5,
+      "title": "Sideshots",
+      "manual_instruction_page": 22,
+      "side_ids": [
+        "Surv1-05A"
+      ],
+      "manual_listing_pages": [
+        106
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 6,
+      "title": "Coordinate Transformation",
+      "manual_instruction_page": 26,
+      "side_ids": [
+        "Surv1-06A"
+      ],
+      "manual_listing_pages": [
+        107
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 7,
+      "title": "Compass Rule Adjustment",
+      "manual_instruction_page": 28,
+      "side_ids": [
+        "Surv1-07A"
+      ],
+      "manual_listing_pages": [
+        108
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 8,
+      "title": "Transit Rule Adjustment",
+      "manual_instruction_page": 31,
+      "side_ids": [
+        "Surv1-08A"
+      ],
+      "manual_listing_pages": [
+        109
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 9,
+      "title": "Two Instrument Radial Survey",
+      "manual_instruction_page": 34,
+      "side_ids": [
+        "Surv1-09A"
+      ],
+      "manual_listing_pages": [
+        110
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 10,
+      "title": "Curve Solution—Given Δ & R or Δ & T",
+      "manual_instruction_page": 36,
+      "side_ids": [
+        "Surv1-10A"
+      ],
+      "manual_listing_pages": [
+        111
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 11,
+      "title": "Curve Solution—Given R & T or R & L",
+      "manual_instruction_page": 38,
+      "side_ids": [
+        "Surv1-11A"
+      ],
+      "manual_listing_pages": [
+        112
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 12,
+      "title": "Curve Solution—Given Δ & C or R & C",
+      "manual_instruction_page": 40,
+      "side_ids": [
+        "Surv1-12A"
+      ],
+      "manual_listing_pages": [
+        113
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 13,
+      "title": "Elevations Along a Vertical Curve",
+      "manual_instruction_page": 42,
+      "side_ids": [
+        "Surv1-13A"
+      ],
+      "manual_listing_pages": [
+        114
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 14,
+      "title": "Horizontal Curve Layout",
+      "manual_instruction_page": 44,
+      "side_ids": [
+        "Surv1-14A"
+      ],
+      "manual_listing_pages": [
+        115
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 15,
+      "title": "Triangle Solution—Given SSS or SAS",
+      "manual_instruction_page": 46,
+      "side_ids": [
+        "Surv1-15A"
+      ],
+      "manual_listing_pages": [
+        116
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 16,
+      "title": "Triangle Solution—Given SSA",
+      "manual_instruction_page": 48,
+      "side_ids": [
+        "Surv1-16A"
+      ],
+      "manual_listing_pages": [
+        117
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 17,
+      "title": "Triangle Solution—Given ASA or AAS",
+      "manual_instruction_page": 50,
+      "side_ids": [
+        "Surv1-17A"
+      ],
+      "manual_listing_pages": [
+        118
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 18,
+      "title": "Bearing-Bearing Intersect",
+      "manual_instruction_page": 52,
+      "side_ids": [
+        "Surv1-18A"
+      ],
+      "manual_listing_pages": [
+        119
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples",
+      "unprinted_trailing": [
+        {
+          "side": "Surv1-18A",
+          "printed_page": 119,
+          "column": 3,
+          "last_printed_row": 29,
+          "crop": "pacs/verification-hp65-surveying/logs/Surv1-18A-col3-29-rows.png",
+          "crop_sha256": "5071ab92664119723467a2bc8e10e0e9f233d527d9960adc1bf4c7d118643140"
+        }
+      ],
+      "unprinted_trailing_decision": "Root decision (a): p119 column 3 prints 29 rows and the box rule directly follows row 29, so the listing prints 99 steps; step 100 takes the code a cleared HP-65 memory holds, read from the ROM (tests/hp65_cleared_memory.c) on every run."
+    },
+    {
+      "number": 19,
+      "title": "Bearing-Distance Intersect",
+      "manual_instruction_page": 54,
+      "side_ids": [
+        "Surv1-19A"
+      ],
+      "manual_listing_pages": [
+        120
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 20,
+      "title": "Distance-Distance Intersect",
+      "manual_instruction_page": 56,
+      "side_ids": [
+        "Surv1-20A"
+      ],
+      "manual_listing_pages": [
+        121
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 21,
+      "title": "Distance From a Point to a Line",
+      "manual_instruction_page": 58,
+      "side_ids": [
+        "Surv1-21A"
+      ],
+      "manual_listing_pages": [
+        122
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 22,
+      "title": "Taping Corrections",
+      "manual_instruction_page": 60,
+      "side_ids": [
+        "Surv1-22A"
+      ],
+      "manual_listing_pages": [
+        123
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 23,
+      "title": "EDM Slope Reduction—Given Zenith Angle",
+      "manual_instruction_page": 64,
+      "side_ids": [
+        "Surv1-23A"
+      ],
+      "manual_listing_pages": [
+        124
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 24,
+      "title": "EDM Slope Reduction—Given Δ Elevation",
+      "manual_instruction_page": 66,
+      "side_ids": [
+        "Surv1-24A"
+      ],
+      "manual_listing_pages": [
+        125
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 25,
+      "title": "Field Angle Check",
+      "manual_instruction_page": 68,
+      "side_ids": [
+        "Surv1-25A"
+      ],
+      "manual_listing_pages": [
+        126
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 26,
+      "title": "Stadia Reductions",
+      "manual_instruction_page": 70,
+      "side_ids": [
+        "Surv1-26A"
+      ],
+      "manual_listing_pages": [
+        127
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 27,
+      "title": "Three Wire Leveling",
+      "manual_instruction_page": 74,
+      "side_ids": [
+        "Surv1-27A"
+      ],
+      "manual_listing_pages": [
+        128
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 28,
+      "title": "Slope Staking—Given Centerline Terrain Elevation",
+      "manual_instruction_page": 76,
+      "side_ids": [
+        "Surv1-28A"
+      ],
+      "manual_listing_pages": [
+        129
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 29,
+      "title": "Slope Staking—Given Centerline Cut/Fill",
+      "manual_instruction_page": 80,
+      "side_ids": [
+        "Surv1-29A"
+      ],
+      "manual_listing_pages": [
+        130
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 30,
+      "title": "Azimuth of the Sun",
+      "manual_instruction_page": 84,
+      "side_ids": [
+        "Surv1-30A"
+      ],
+      "manual_listing_pages": [
+        131
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 31,
+      "title": "Predetermined Area—Line Through a Point",
+      "manual_instruction_page": 86,
+      "side_ids": [
+        "Surv1-31A"
+      ],
+      "manual_listing_pages": [
+        132
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 32,
+      "title": "Predetermined Area—Two Sides Parallel",
+      "manual_instruction_page": 88,
+      "side_ids": [
+        "Surv1-32A"
+      ],
+      "manual_listing_pages": [
+        133
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 33,
+      "title": "Volume By Average End Area",
+      "manual_instruction_page": 90,
+      "side_ids": [
+        "Surv1-33A"
+      ],
+      "manual_listing_pages": [
+        134
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 34,
+      "title": "Volume of Borrow Pit",
+      "manual_instruction_page": 94,
+      "side_ids": [
+        "Surv1-34A"
+      ],
+      "manual_listing_pages": [
+        135
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    }
+  ],
+  "ocr_second_reader": "tools/hp65_listing_check.py --page finds listing boxes by orange rules and returns no boxes on this black-ruled scan. The OCR second reader for this pac is a scratch adaptation that finds the black rules and runs the same tesseract CODE-column read (navigation only, never a source); its per-side output is in logs/programs-*.log."
+}

@@ -1,0 +1,1287 @@
+{
+  "programs": [
+    {
+      "id": "Surv1-01A",
+      "number": 1,
+      "title": "Field Angle Traverse",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        102
+      ],
+      "manual_example_pages": [
+        10,
+        11
+      ],
+      "sides": [
+        {
+          "id": "Surv1-01A",
+          "manual_printed_page": 102,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-01A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-01A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-01A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 87,
+          "trailing_nops_omitted": 13
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-01A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-01A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 16,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-01A.examples": "d3e465b962d285190e02423dadecd47dc9806c4b42e84eb87c02848fa5d914b9",
+        "pacs/cards-hp65-surveying/Surv1-01A.prog": "958cb4b30a84f8766d7a4efc9e09ddd4a3de4a07d7c7d913a09d78ffe7751a24",
+        "pacs/verification-hp65-surveying/Surv1-01A.listing.json": "2ec16531f2e3cec8e8125453a4cc94af18b64f20fd2fb188721258da4ff6ab91",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-01A.transcription.txt": "f06063a67f8608ec4cc9d411580e69a413a8ffadc2fd47ae1845e934f0eb8819"
+      }
+    },
+    {
+      "id": "Surv1-02A",
+      "number": 2,
+      "title": "Bearing Traverse",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        103
+      ],
+      "manual_example_pages": [
+        13,
+        14
+      ],
+      "sides": [
+        {
+          "id": "Surv1-02A",
+          "manual_printed_page": 103,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-02A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-02A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-02A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-02A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-02A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 14,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-02A.examples": "66bb912e3869c4378f95242d4ce641c58c2d5c92f20ea9f8239287d53ce0163a",
+        "pacs/cards-hp65-surveying/Surv1-02A.prog": "1a1f0965976eb71aa3a116054132ef0271838aa4baedd4192d61b6786db2626f",
+        "pacs/verification-hp65-surveying/Surv1-02A.listing.json": "f13d66a04b96037bae8acd51e06a052396285af91fdd10c83a7530741aae4a71",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-02A.transcription.txt": "85cb37da0eff691e30211d28ad366ea012683d3e6d4b54580c6823f7dd650f5a"
+      }
+    },
+    {
+      "id": "Surv1-03A",
+      "number": 3,
+      "title": "Closure for Field Angle and Bearing Traverses",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        104
+      ],
+      "manual_example_pages": [
+        10,
+        13,
+        17
+      ],
+      "sides": [
+        {
+          "id": "Surv1-03A",
+          "manual_printed_page": 104,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-03A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-03A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-03A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 79,
+          "trailing_nops_omitted": 21
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-03A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-01A.prog",
+        "pacs/cards-hp65-surveying/Surv1-03A.prog",
+        "pacs/cards-hp65-surveying/Surv1-02A.prog",
+        "pacs/cards-hp65-surveying/Surv1-03A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 20,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-03A.examples": "5a24d232d124de7b7b102386856ee2422cc172d736eb1fcaea1fbd2b4b0e4f77",
+        "pacs/cards-hp65-surveying/Surv1-03A.prog": "4fd7e8a9121be273238a29cd8a43a6e1b0008fa0b41c57d54037be1d5e7a5a28",
+        "pacs/verification-hp65-surveying/Surv1-03A.listing.json": "23593a18110d007a6487978fb6f256128e60776163ccac3b4a9cfa0ab02055ef",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-03A.transcription.txt": "6541d5208c1d5afd0b4e8fdafb9fa02e8ce525952e4743a2b4020baf864dd099"
+      }
+    },
+    {
+      "id": "Surv1-04A",
+      "number": 4,
+      "title": "Inverse from Coordinates",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        105
+      ],
+      "manual_example_pages": [
+        19,
+        20
+      ],
+      "sides": [
+        {
+          "id": "Surv1-04A",
+          "manual_printed_page": 105,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-04A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-04A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-04A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-04A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-04A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 17,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-04A.examples": "4ca9c3826a4b7c900ffa42d42f88fe6f3ee00b13d96e2c92fe8ddbac853d248c",
+        "pacs/cards-hp65-surveying/Surv1-04A.prog": "80e47d5c31a956791e0de65dd2d8c728c5b0987dc39900ca0f37557fc6b628b0",
+        "pacs/verification-hp65-surveying/Surv1-04A.listing.json": "e130a47b9566e8bbad74579647c1085ad5951dfb5f25bdb407471b2b71dd3f5b",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-04A.transcription.txt": "9aac9d639f8a828816cb7190564d85a0dfbf04ea1e696246a4d8a0e8843cc680"
+      }
+    },
+    {
+      "id": "Surv1-05A",
+      "number": 5,
+      "title": "Sideshots",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        106
+      ],
+      "manual_example_pages": [
+        23,
+        24
+      ],
+      "sides": [
+        {
+          "id": "Surv1-05A",
+          "manual_printed_page": 106,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-05A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-05A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-05A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 89,
+          "trailing_nops_omitted": 11
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-05A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-05A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-05A.examples": "a4d191df5a313dfe7ad10678d4bc33d0aeeac685928450d47131270181b852e0",
+        "pacs/cards-hp65-surveying/Surv1-05A.prog": "f20f357959069e24880d5a7152a6f8795703f8c4d029dc9e4365596f107c0011",
+        "pacs/verification-hp65-surveying/Surv1-05A.listing.json": "e1fc765939de4628eefb43b02e6299378ebc045a7f623505b2edfdccb98869ca",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-05A.transcription.txt": "7988f3240721e50c7dd7cc67461ffff07e9f90a9f0bb1311230a206a0526fa26"
+      }
+    },
+    {
+      "id": "Surv1-06A",
+      "number": 6,
+      "title": "Coordinate Transformation",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        107
+      ],
+      "manual_example_pages": [
+        27
+      ],
+      "sides": [
+        {
+          "id": "Surv1-06A",
+          "manual_printed_page": 107,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-06A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-06A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-06A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 71,
+          "trailing_nops_omitted": 29
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-06A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-06A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-06A.examples": "57889cd1b88664f05f35f6d4725c3caf4b991a85bce84fb5db7dfd66c16b5eb4",
+        "pacs/cards-hp65-surveying/Surv1-06A.prog": "17aad94846081e3ca1b1291bfdb6c4cdd26d8bffdac2d389143ee36ae53f618c",
+        "pacs/verification-hp65-surveying/Surv1-06A.listing.json": "dfaafb4323936136415a67871e5e5662cb6515edc792ad566aa6862929a40243",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-06A.transcription.txt": "6bf2f71d552d10e3b6a512dfe2b8e6843951a5669e6cc90c16cd037eb65828ac"
+      }
+    },
+    {
+      "id": "Surv1-07A",
+      "number": 7,
+      "title": "Compass Rule Adjustment",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        108
+      ],
+      "manual_example_pages": [
+        29,
+        30
+      ],
+      "sides": [
+        {
+          "id": "Surv1-07A",
+          "manual_printed_page": 108,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-07A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-07A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-07A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 72,
+          "trailing_nops_omitted": 28
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-07A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-01A.prog",
+        "pacs/cards-hp65-surveying/Surv1-03A.prog",
+        "pacs/cards-hp65-surveying/Surv1-07A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 10,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-07A.examples": "505121cb8525cfec6ed5e14e07b15fe3f1a8f5d77adef3ad0da9f518e883f8de",
+        "pacs/cards-hp65-surveying/Surv1-07A.prog": "d903da98ad9f4d010b3035c2a0768b92c3a4ddd03bd7332837bd397579ca5396",
+        "pacs/verification-hp65-surveying/Surv1-07A.listing.json": "5179d7bcd31407d3c0d52e69c5d496e218149a825dbff64548a000f7c468b6a3",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-07A.transcription.txt": "9c1ff58912ef4e3cb59ae85d77f3173dd7227d946d0259b59da57a7d2c3e3b8b"
+      }
+    },
+    {
+      "id": "Surv1-08A",
+      "number": 8,
+      "title": "Transit Rule Adjustment",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        109
+      ],
+      "manual_example_pages": [
+        32,
+        33
+      ],
+      "sides": [
+        {
+          "id": "Surv1-08A",
+          "manual_printed_page": 109,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-08A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-08A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-08A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 95,
+          "trailing_nops_omitted": 5
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-08A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-08A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 8,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-08A.examples": "112596d8169f4afa110e228ce0b89d99973b9b564d0af532b6b2d8c61edcfbad",
+        "pacs/cards-hp65-surveying/Surv1-08A.prog": "dbffbb4215068a37319ce32d9a6e66af88835d24ac84d3ba478aea6486ed1ff4",
+        "pacs/verification-hp65-surveying/Surv1-08A.listing.json": "8f0344cf073de945b348ab3dc89e3f82d0d75bb5ae4da0d38d87fbd0af7b8776",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-08A.transcription.txt": "77b4741c294ff7aa97f16d37e36329eeaaece5c06ba96eccec731e84dad2489f"
+      }
+    },
+    {
+      "id": "Surv1-09A",
+      "number": 9,
+      "title": "Two Instrument Radial Survey",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        110
+      ],
+      "manual_example_pages": [
+        35
+      ],
+      "sides": [
+        {
+          "id": "Surv1-09A",
+          "manual_printed_page": 110,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-09A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-09A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-09A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 98,
+          "trailing_nops_omitted": 2
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-09A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-09A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-09A.examples": "26609aacd908c794f3b65774b06a3266a705b1adb9a266efb39339750f7454ba",
+        "pacs/cards-hp65-surveying/Surv1-09A.prog": "457c1d6a0f9acc1611034dfbb93f0e6f5c447c2d1b7ce9ac757a3164d925c815",
+        "pacs/verification-hp65-surveying/Surv1-09A.listing.json": "887ac1028f7e6eda3e87837e2fb1e53b205a2b6a61b853e3c6f2992f0c06fbfd",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-09A.transcription.txt": "1ab69c8da40ebac87cac11b8fc070c56d9df401ea8206de2912c2914fb21ea61"
+      }
+    },
+    {
+      "id": "Surv1-10A",
+      "number": 10,
+      "title": "Curve Solution—Given Δ & R or Δ & T",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        111
+      ],
+      "manual_example_pages": [
+        37
+      ],
+      "sides": [
+        {
+          "id": "Surv1-10A",
+          "manual_printed_page": 111,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-10A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-10A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-10A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 85,
+          "trailing_nops_omitted": 15
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-10A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-10A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 18,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-10A.examples": "a6312f64a52189657aeae9fcb7633d3328c5a53bea255cc51720ba9aec73ad29",
+        "pacs/cards-hp65-surveying/Surv1-10A.prog": "c3a3db0e783f5ef881845de752eddae33c87f694f3bbeaa9ba872350b2bbe636",
+        "pacs/verification-hp65-surveying/Surv1-10A.listing.json": "6d10c106bc487450dba657b3c6a13466b1df612fa5cc4a019e43d93f2ee7610f",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-10A.transcription.txt": "0a60cf47b1a5516e824ff6b46b89379a74d30e34bbb6b37e1c3a0fb2ca96fba8"
+      }
+    },
+    {
+      "id": "Surv1-11A",
+      "number": 11,
+      "title": "Curve Solution—Given R & T or R & L",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        112
+      ],
+      "manual_example_pages": [
+        39
+      ],
+      "sides": [
+        {
+          "id": "Surv1-11A",
+          "manual_printed_page": 112,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-11A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-11A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-11A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 91,
+          "trailing_nops_omitted": 9
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-11A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-11A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 18,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-11A.examples": "03ebc212976d0d4ee23cc24e3d7d4b9d68f1ed62c9538d35d4cd237cd88309a3",
+        "pacs/cards-hp65-surveying/Surv1-11A.prog": "1978967c03c3b39f6906f72ca64e7f206f975b00ed0444a48ac49ec22bac25bc",
+        "pacs/verification-hp65-surveying/Surv1-11A.listing.json": "b9a369c295d4c3b0729db216fee8fbff3496d481e1022e7209d443060ac5b50e",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-11A.transcription.txt": "804b08ba7c402cae13065d0a153b5eecaba6645cde395f7ae72c6b964b424b5f"
+      }
+    },
+    {
+      "id": "Surv1-12A",
+      "number": 12,
+      "title": "Curve Solution—Given Δ & C or R & C",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        113
+      ],
+      "manual_example_pages": [
+        41
+      ],
+      "sides": [
+        {
+          "id": "Surv1-12A",
+          "manual_printed_page": 113,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-12A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-12A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-12A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 92,
+          "trailing_nops_omitted": 8
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-12A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-12A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 18,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-12A.examples": "b34ee2856933be7997b70caf320d9bcd7dcc459d9329d602960b1dee1ea84a79",
+        "pacs/cards-hp65-surveying/Surv1-12A.prog": "a711480a3c43a9020a87f16eb95ba578de2d83117d91607eedb1f63ba78ea18f",
+        "pacs/verification-hp65-surveying/Surv1-12A.listing.json": "e50c800da92ab458ecc3d2928853d59d49d079020ad2782e0878c1ce9309ab62",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-12A.transcription.txt": "c9aa852d5c1af7ed1cf63ac308a191c2d63389d02da4cc4e0153039a5231cdc7"
+      }
+    },
+    {
+      "id": "Surv1-13A",
+      "number": 13,
+      "title": "Elevations Along a Vertical Curve",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        114
+      ],
+      "manual_example_pages": [
+        43
+      ],
+      "sides": [
+        {
+          "id": "Surv1-13A",
+          "manual_printed_page": 114,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-13A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-13A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-13A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 74,
+          "trailing_nops_omitted": 26
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-13A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-13A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 10,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-13A.examples": "969a9b4a94d58c82728061104c249e8520bdc2b94f29b3541d2ad7a28b68a7bd",
+        "pacs/cards-hp65-surveying/Surv1-13A.prog": "9a4f79c076b9342d983d0c776de6b9d53eecb15d765a1c1e8bb4c595caee39da",
+        "pacs/verification-hp65-surveying/Surv1-13A.listing.json": "fc091033fa38bf0bef674cec465961a91833c580d6d0bfe2ffcba6d76669579f",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-13A.transcription.txt": "e9d416ceefedd7b01947a23916a4cfbb707b9b2b14cc5b0b32696dbbe7bbde75"
+      }
+    },
+    {
+      "id": "Surv1-14A",
+      "number": 14,
+      "title": "Horizontal Curve Layout",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        115
+      ],
+      "manual_example_pages": [
+        44,
+        45
+      ],
+      "sides": [
+        {
+          "id": "Surv1-14A",
+          "manual_printed_page": 115,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-14A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-14A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-14A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 43,
+          "trailing_nops_omitted": 57
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-14A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-14A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 10,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-14A.examples": "7bb854e27b85c9cc5c6ffdbda5e28b0dda5335f853861a86290164de446304a9",
+        "pacs/cards-hp65-surveying/Surv1-14A.prog": "6fcd35f2574e628d35075a99f614a6349d4e00a958e91595477a3e15364356eb",
+        "pacs/verification-hp65-surveying/Surv1-14A.listing.json": "3d934924b88f3c436d72f8c306c73773e60f39142bad19c62531fcff56202f00",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-14A.transcription.txt": "918048a384fdd7822907d22bc73525174208f9e45f3806c8c21812335629c193"
+      }
+    },
+    {
+      "id": "Surv1-15A",
+      "number": 15,
+      "title": "Triangle Solution—Given SSS or SAS",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        116
+      ],
+      "manual_example_pages": [
+        46,
+        47
+      ],
+      "sides": [
+        {
+          "id": "Surv1-15A",
+          "manual_printed_page": 116,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-15A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-15A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-15A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 94,
+          "trailing_nops_omitted": 6
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-15A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-15A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 7,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-15A.examples": "a4c9f8848ad1eebe347ab45a85d78567cb17545c27666aae4ddd51110e8bd9da",
+        "pacs/cards-hp65-surveying/Surv1-15A.prog": "a02ce4d1cd7bcfe5c07b5e85a851ce3a0114cd12e56c246266058a3c3deccd89",
+        "pacs/verification-hp65-surveying/Surv1-15A.listing.json": "48ec818adb017693d61f97a82e57812791d10943ea150bffb71e058952b4e3cd",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-15A.transcription.txt": "cf52845264f146edc4021ecdf0345c56494318251822ecf5e2bdce1f2df7db5d"
+      }
+    },
+    {
+      "id": "Surv1-16A",
+      "number": 16,
+      "title": "Triangle Solution—Given SSA",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        117
+      ],
+      "manual_example_pages": [
+        48,
+        49
+      ],
+      "sides": [
+        {
+          "id": "Surv1-16A",
+          "manual_printed_page": 117,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-16A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-16A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-16A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 98,
+          "trailing_nops_omitted": 2
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-16A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-16A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 14,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-16A.examples": "e8c4d5112042431fc5403eba58787f8bbed5278cfa87584c66137a84e6de7fe2",
+        "pacs/cards-hp65-surveying/Surv1-16A.prog": "2c581e6a608822ee914edf24da8e13060cd61b08c1a15500b6694175986f3b59",
+        "pacs/verification-hp65-surveying/Surv1-16A.listing.json": "41a0a0d738ae9b5f342c7dee2be410c46296e901caf6d24436bc6074652fd07b",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-16A.transcription.txt": "8f4a43a0e7210eb7296b5f0042e7289da0891065b4cd77632f80742ab2d28a27"
+      }
+    },
+    {
+      "id": "Surv1-17A",
+      "number": 17,
+      "title": "Triangle Solution—Given ASA or AAS",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        118
+      ],
+      "manual_example_pages": [
+        50,
+        51
+      ],
+      "sides": [
+        {
+          "id": "Surv1-17A",
+          "manual_printed_page": 118,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-17A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-17A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-17A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 83,
+          "trailing_nops_omitted": 17
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-17A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-17A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 7,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-17A.examples": "99fb2dc3e00bcf1cf15991257da42854cfe5910f3f89bc2228f5ab3ab75953c2",
+        "pacs/cards-hp65-surveying/Surv1-17A.prog": "b804609b398c730443dac31d3cb26f9364cd26ec6e57a2409d0b611c2199e162",
+        "pacs/verification-hp65-surveying/Surv1-17A.listing.json": "26370c2718748570594ac0c7073a1c6fefcf1f81819de87d582beb98ad454d70",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-17A.transcription.txt": "9735f530b8521c1897d1504fef1b81258cf7964bc5b51914a81eb2f72d5ed2ea"
+      }
+    },
+    {
+      "id": "Surv1-18A",
+      "number": 18,
+      "title": "Bearing-Bearing Intersect",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        119
+      ],
+      "manual_example_pages": [
+        52,
+        53
+      ],
+      "sides": [
+        {
+          "id": "Surv1-18A",
+          "manual_printed_page": 119,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-18A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-18A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-18A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 94,
+          "trailing_nops_omitted": 6
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-18A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-18A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-18A.examples": "0d7424951997ca3faca9a721c9025e0cffe6c7f4345d93131e14e4c1ecac9c7d",
+        "pacs/cards-hp65-surveying/Surv1-18A.prog": "9c841af375152362482f7dee304bcfe890114a991437452db49b7b4b1d37fa58",
+        "pacs/verification-hp65-surveying/Surv1-18A.listing.json": "b0512161a572eacaa627ad60be22b345477834196eeefdc719b5920c6895fcb8",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-18A.transcription.txt": "784fc5eab3edc3a4b33f928f7a5d70267e855e3aece8ba662f0c295621c08bd9"
+      }
+    },
+    {
+      "id": "Surv1-19A",
+      "number": 19,
+      "title": "Bearing-Distance Intersect",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        120
+      ],
+      "manual_example_pages": [
+        55
+      ],
+      "sides": [
+        {
+          "id": "Surv1-19A",
+          "manual_printed_page": 120,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-19A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-19A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-19A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 95,
+          "trailing_nops_omitted": 5
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-19A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-19A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-19A.examples": "b1e1efda5eb68b5d8edda4d82d612980f403b1d15b23f5ce0df38a78655b9614",
+        "pacs/cards-hp65-surveying/Surv1-19A.prog": "897c21ff8e5559cb1695ad637dd414c444570cd57d65ceabc1e2fab9fa21c45a",
+        "pacs/verification-hp65-surveying/Surv1-19A.listing.json": "5bd1040bd3bbe8bf30c8f27efe60a6b76a6309ea21a53afbb3964dc1137db983",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-19A.transcription.txt": "a0e9f67722f5ceb54db13b6dcde8822e53a69137ed8bcb74887296463f0269cb"
+      }
+    },
+    {
+      "id": "Surv1-20A",
+      "number": 20,
+      "title": "Distance-Distance Intersect",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        121
+      ],
+      "manual_example_pages": [
+        57
+      ],
+      "sides": [
+        {
+          "id": "Surv1-20A",
+          "manual_printed_page": 121,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-20A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-20A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-20A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 64,
+          "trailing_nops_omitted": 36
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-20A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-20A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-20A.examples": "d68002012c6627a666bec31769790be15c3679b610751cb2d09e7327608a31f2",
+        "pacs/cards-hp65-surveying/Surv1-20A.prog": "102d287c52c0906d8b349deb59b7cc51a5661132d34962da961082e6984124ad",
+        "pacs/verification-hp65-surveying/Surv1-20A.listing.json": "b4f6dfc290b09263018c915fcb8555e687192ef1e0219f933f848320044bdccf",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-20A.transcription.txt": "874b47a1324e855b1b529c0c4b360a4885d9b6c5d761e8bd68a117a1127e4726"
+      }
+    },
+    {
+      "id": "Surv1-21A",
+      "number": 21,
+      "title": "Distance From a Point to a Line",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        122
+      ],
+      "manual_example_pages": [
+        59
+      ],
+      "sides": [
+        {
+          "id": "Surv1-21A",
+          "manual_printed_page": 122,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-21A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-21A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-21A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 92,
+          "trailing_nops_omitted": 8
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-21A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-21A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-21A.examples": "facf4ea8cea32b792cf1ffe05ad7495e80c71c430f74ee807134706472a25f7b",
+        "pacs/cards-hp65-surveying/Surv1-21A.prog": "6252bc9378e01b14c8a4a42e0b87f83a58313fdf487decdbf54c26ce0d911fd9",
+        "pacs/verification-hp65-surveying/Surv1-21A.listing.json": "b90a1d09611d5261dff38e3a4eddc169ce5459dec577602062a6e711024e24d7",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-21A.transcription.txt": "5b325bd2962de7f67541a55a3a1af91e478f9e681ff97e709c393260966926f7"
+      }
+    },
+    {
+      "id": "Surv1-22A",
+      "number": 22,
+      "title": "Taping Corrections",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        123
+      ],
+      "manual_example_pages": [
+        62,
+        63
+      ],
+      "sides": [
+        {
+          "id": "Surv1-22A",
+          "manual_printed_page": 123,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-22A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-22A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-22A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 91,
+          "trailing_nops_omitted": 9
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-22A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-22A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-22A.examples": "42dd343fa29cc3e12124a9f75307e6b154fc949a0bdf55a90e45e94986d9c22c",
+        "pacs/cards-hp65-surveying/Surv1-22A.prog": "65534984920e45863eefe170c2eafbdb735e4e41b2e2a3e84c2067b631fcde03",
+        "pacs/verification-hp65-surveying/Surv1-22A.listing.json": "23c61961f62d1e0af492928aacec3c56c3e5a7faf0ba00190b2982553ba650dd",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-22A.transcription.txt": "ea5b0bdb2507cb2cbef99144c649b74ccd638eecab237ad6d8d30254244db763"
+      }
+    },
+    {
+      "id": "Surv1-23A",
+      "number": 23,
+      "title": "EDM Slope Reduction—Given Zenith Angle",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        124
+      ],
+      "manual_example_pages": [
+        65
+      ],
+      "sides": [
+        {
+          "id": "Surv1-23A",
+          "manual_printed_page": 124,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-23A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-23A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-23A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-23A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-23A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-23A.examples": "f973f72d34c8eeb738e4b41d9862fdd1d067f94fdb52b138abd41e1ebdec8977",
+        "pacs/cards-hp65-surveying/Surv1-23A.prog": "8cfd1329e809a535703f448f8b672b7a16ffe97cef6ba6a79cdaab294df8534c",
+        "pacs/verification-hp65-surveying/Surv1-23A.listing.json": "cac6bd50116602c342f58e5da245bdde1bf434f77173539ac0f2a63d786739a1",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-23A.transcription.txt": "7967e420a2f1c3306502c8f1215054b7bbe33ea1c57bab224c4cfd3d84c153a2"
+      }
+    },
+    {
+      "id": "Surv1-24A",
+      "number": 24,
+      "title": "EDM Slope Reduction—Given Δ Elevation",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        125
+      ],
+      "manual_example_pages": [
+        67
+      ],
+      "sides": [
+        {
+          "id": "Surv1-24A",
+          "manual_printed_page": 125,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-24A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-24A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-24A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 75,
+          "trailing_nops_omitted": 25
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-24A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-24A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-24A.examples": "2af8555520cb60665eac1bc6f0e6c3d851e56cfe750fe2c1f7f1506f9caf680d",
+        "pacs/cards-hp65-surveying/Surv1-24A.prog": "58655f4b0d02911b6e3a090350e659d0f06db0c986f4f10bca5b93c7957e3181",
+        "pacs/verification-hp65-surveying/Surv1-24A.listing.json": "228764de5cb4eb9321d1f4047f109c32a6dc272d6d9068d99e18ffa6561a312c",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-24A.transcription.txt": "2414d49a1eb4ce4d0efb603955db27f050f91c1d427a05dbb843ee872d7623cc"
+      }
+    },
+    {
+      "id": "Surv1-25A",
+      "number": 25,
+      "title": "Field Angle Check",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        126
+      ],
+      "manual_example_pages": [
+        68,
+        69
+      ],
+      "sides": [
+        {
+          "id": "Surv1-25A",
+          "manual_printed_page": 126,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-25A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-25A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-25A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-25A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-25A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 9,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-25A.examples": "f2f6d978382e7b38cf14337b4850b16d1a6189c60beda2e73383ff9ea4c64081",
+        "pacs/cards-hp65-surveying/Surv1-25A.prog": "134e1357c05fd4ef73d4ef6b1159fad6c25c218d7cb9df14516a6cf7c8daaccd",
+        "pacs/verification-hp65-surveying/Surv1-25A.listing.json": "520e1077cc560398c4299bd6fa6c9a631010cb4a1302b34d483308c8bdeb089c",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-25A.transcription.txt": "61b408cdba8d52d91a28fa71fb645a90ed3a0a5316e52a7864f774f970edc026"
+      }
+    },
+    {
+      "id": "Surv1-26A",
+      "number": 26,
+      "title": "Stadia Reductions",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        127
+      ],
+      "manual_example_pages": [
+        71,
+        72
+      ],
+      "sides": [
+        {
+          "id": "Surv1-26A",
+          "manual_printed_page": 127,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-26A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-26A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-26A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 62,
+          "trailing_nops_omitted": 38
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-26A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-26A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 14,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-26A.examples": "795c10a83961696a427213503ca9934f6417b21258cab5107b389284e7b43ec1",
+        "pacs/cards-hp65-surveying/Surv1-26A.prog": "a3dc4fa7c71eff0888148cbef0149e768e3bf855061c052d4c841989d96a6d27",
+        "pacs/verification-hp65-surveying/Surv1-26A.listing.json": "9664dd958ae317d5ce455550cc9269519a16d0b2ef01c0837dfbc25b46e6db5a",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-26A.transcription.txt": "78f8d9d7abfe079f6c3587c6a16b35d6f9cc5c6986dccc421196f8ff6a4c0849"
+      }
+    },
+    {
+      "id": "Surv1-27A",
+      "number": 27,
+      "title": "Three Wire Leveling",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        128
+      ],
+      "manual_example_pages": [
+        74,
+        75
+      ],
+      "sides": [
+        {
+          "id": "Surv1-27A",
+          "manual_printed_page": 128,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-27A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-27A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-27A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 91,
+          "trailing_nops_omitted": 9
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-27A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-27A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-27A.examples": "c268234046f127fe113a12fae0756d3eb28ec56c539f8c1409d0274f639978e2",
+        "pacs/cards-hp65-surveying/Surv1-27A.prog": "ee0bccbef60166eb411a1f869f35ee62a2e23477d1ad7e443402d684e8ebc0d3",
+        "pacs/verification-hp65-surveying/Surv1-27A.listing.json": "b822c5b91239a919a57da9c2c137d66db40d39c8dbd62fde95283c82dbc144fb",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-27A.transcription.txt": "900d4089aad7884f9051c01e826b7d799a8a1a019dffce9b2f798a4ae097c219"
+      }
+    },
+    {
+      "id": "Surv1-28A",
+      "number": 28,
+      "title": "Slope Staking—Given Centerline Terrain Elevation",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        129
+      ],
+      "manual_example_pages": [
+        77,
+        78
+      ],
+      "sides": [
+        {
+          "id": "Surv1-28A",
+          "manual_printed_page": 129,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-28A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-28A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-28A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 80,
+          "trailing_nops_omitted": 20
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-28A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-28A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-28A.examples": "326b122f761f355ea92c79fd7415fbac73a40b46359634731740637c35215427",
+        "pacs/cards-hp65-surveying/Surv1-28A.prog": "9a011405df296d0386ef2cda1568a201df56d98891576ced56d4370dc35e5705",
+        "pacs/verification-hp65-surveying/Surv1-28A.listing.json": "c9b9105dfa418989dd3b93829d082a8f056fa989ddcaa7c90b56ba6674a8952e",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-28A.transcription.txt": "ce5e0ed2ba52644050b573400b03eec51a47d675d896edd113d95e5dbbff1cca"
+      }
+    },
+    {
+      "id": "Surv1-29A",
+      "number": 29,
+      "title": "Slope Staking—Given Centerline Cut/Fill",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        130
+      ],
+      "manual_example_pages": [
+        81,
+        82
+      ],
+      "sides": [
+        {
+          "id": "Surv1-29A",
+          "manual_printed_page": 130,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-29A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-29A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-29A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 80,
+          "trailing_nops_omitted": 20
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-29A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-29A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-29A.examples": "980bb0e437a908578409c9f21061cf11a0057d35fcf96bf9ecc2e1cf22d1251e",
+        "pacs/cards-hp65-surveying/Surv1-29A.prog": "6178e2883637db7271e25aa14244eb3edb03d1bc7c15293b11a01845ebdb0a6b",
+        "pacs/verification-hp65-surveying/Surv1-29A.listing.json": "461554c60d506018e2bc55e779ad51b0511224be7700fadf0d26730d61b7f6ef",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-29A.transcription.txt": "69374943f6bff51a8bf8d120e011598aa443d1d94557a32840fc23c96d0fd9ae"
+      }
+    },
+    {
+      "id": "Surv1-30A",
+      "number": 30,
+      "title": "Azimuth of the Sun",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        131
+      ],
+      "manual_example_pages": [
+        85
+      ],
+      "sides": [
+        {
+          "id": "Surv1-30A",
+          "manual_printed_page": 131,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-30A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-30A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-30A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 84,
+          "trailing_nops_omitted": 16
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-30A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-30A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 1,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-30A.examples": "8df1af5f0509f86107bab808d80e13c2c674844e48adefd3f05de51485e6bf65",
+        "pacs/cards-hp65-surveying/Surv1-30A.prog": "c85aa6a2b03886605626ff35ba7bc2bec84ec925f3830358103aaacbd252819e",
+        "pacs/verification-hp65-surveying/Surv1-30A.listing.json": "f084f258c5e5647ecc064bfe92f5b44861d33924227e9783189a92e8d8b680b0",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-30A.transcription.txt": "ac1c953bc305e23e097092382dea00ddee2fec44e5a7ba64ec92cbb22eaa9d04"
+      }
+    },
+    {
+      "id": "Surv1-31A",
+      "number": 31,
+      "title": "Predetermined Area—Line Through a Point",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        132
+      ],
+      "manual_example_pages": [
+        87
+      ],
+      "sides": [
+        {
+          "id": "Surv1-31A",
+          "manual_printed_page": 132,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-31A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-31A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-31A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-31A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-31A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-31A.examples": "4ff84850d40d9525b86942669be81217378b77302ecd7eb3150cda94a467a761",
+        "pacs/cards-hp65-surveying/Surv1-31A.prog": "ebc3d79c3baf975f438a6404e38375d1b206ffbb080c973e0b97bd1cc3b44a80",
+        "pacs/verification-hp65-surveying/Surv1-31A.listing.json": "c2b561b413c7f7a548e4d67146a0fd53ad57bcf8c4e79e6d32be8c1650ced902",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-31A.transcription.txt": "1e13fc0b8ec273144fbeba8bd721708aa34c9d9bf8f15c407e18996fa394e726"
+      }
+    },
+    {
+      "id": "Surv1-32A",
+      "number": 32,
+      "title": "Predetermined Area—Two Sides Parallel",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        133
+      ],
+      "manual_example_pages": [
+        89
+      ],
+      "sides": [
+        {
+          "id": "Surv1-32A",
+          "manual_printed_page": 133,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-32A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-32A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-32A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-32A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-32A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 5,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-32A.examples": "a573c77eb0685aadc1f9525fc7e5f07992087441d45696b8f8c49a6f2de53f63",
+        "pacs/cards-hp65-surveying/Surv1-32A.prog": "042de73da43f01f76d5b32f1a194c7e558092d62720742157e60b838d9c28f5c",
+        "pacs/verification-hp65-surveying/Surv1-32A.listing.json": "2c3d0ef56b26bf2b57c99446a02e9fdc4fae021667ac0d37010484d83d104c82",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-32A.transcription.txt": "db9e9f7d700c4a81e476165ad45d3ca8921a5116f8cc3184d96be5d7781474cc"
+      }
+    },
+    {
+      "id": "Surv1-33A",
+      "number": 33,
+      "title": "Volume By Average End Area",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        134
+      ],
+      "manual_example_pages": [
+        91,
+        92
+      ],
+      "sides": [
+        {
+          "id": "Surv1-33A",
+          "manual_printed_page": 134,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-33A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-33A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-33A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 87,
+          "trailing_nops_omitted": 13
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-33A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-33A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 7,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-33A.examples": "16339ee786684d49156a6738102038208573736ef7b28f381e9ada09ad9310b3",
+        "pacs/cards-hp65-surveying/Surv1-33A.prog": "d33657bda89dc945bf8dac6ae6b661dfa0e214c6ba979f7f00018a30b01d3fdd",
+        "pacs/verification-hp65-surveying/Surv1-33A.listing.json": "4571aaba2409a2468ac6b6310aaaa5bffba957b7b43499be9c109cef03d7ca3e",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-33A.transcription.txt": "09275c5c88251d9dc3cb4e06a68612e3ddbd4bbc99fc063040fb67ee2e866616"
+      }
+    },
+    {
+      "id": "Surv1-34A",
+      "number": 34,
+      "title": "Volume of Borrow Pit",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        135
+      ],
+      "manual_example_pages": [
+        95
+      ],
+      "sides": [
+        {
+          "id": "Surv1-34A",
+          "manual_printed_page": 135,
+          "card_file": "pacs/cards-hp65-surveying/Surv1-34A.prog",
+          "listing": "pacs/verification-hp65-surveying/Surv1-34A.listing.json",
+          "transcription": "pacs/verification-hp65-surveying/transcriptions/Surv1-34A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 48,
+          "trailing_nops_omitted": 52
+        }
+      ],
+      "scenario": "pacs/verification-hp65-surveying/Surv1-34A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-surveying/Surv1-34A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 9,
+      "sha256": {
+        "pacs/verification-hp65-surveying/Surv1-34A.examples": "b700711270d7a83381e0aca1aedf0b92a935d1c32c1ab79e1811ff0ed1b70502",
+        "pacs/cards-hp65-surveying/Surv1-34A.prog": "41360359329e11e1fd536a75f043801937ce2f6929c3a88011675f78cc047080",
+        "pacs/verification-hp65-surveying/Surv1-34A.listing.json": "3a9ba95d28695341d96a168d9684b1c193eec3164359c42553b34f489851e178",
+        "pacs/verification-hp65-surveying/transcriptions/Surv1-34A.transcription.txt": "dd619f9a667f01c545199cf9cb1fdbde43a8f1ecdaf12c35d6a7d15a9f95b0b8"
+      }
+    }
+  ]
+}

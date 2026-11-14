@@ -1,0 +1,316 @@
+{
+  "program_count": 34,
+  "official_side_count": 34,
+  "verified_program_count": 34,
+  "verified_side_count": 34,
+  "remaining_programs": [],
+  "programs": [
+    {
+      "id": "Surv1-01A",
+      "number": 1,
+      "title": "Field Angle Traverse",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-01A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-02A",
+      "number": 2,
+      "title": "Bearing Traverse",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-02A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-03A",
+      "number": 3,
+      "title": "Closure for Field Angle and Bearing Traverses",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-03A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-04A",
+      "number": 4,
+      "title": "Inverse from Coordinates",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-04A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-05A",
+      "number": 5,
+      "title": "Sideshots",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-05A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-06A",
+      "number": 6,
+      "title": "Coordinate Transformation",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-06A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-07A",
+      "number": 7,
+      "title": "Compass Rule Adjustment",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-07A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-08A",
+      "number": 8,
+      "title": "Transit Rule Adjustment",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-08A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-09A",
+      "number": 9,
+      "title": "Two Instrument Radial Survey",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-09A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-10A",
+      "number": 10,
+      "title": "Curve Solution—Given Δ & R or Δ & T",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-10A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-11A",
+      "number": 11,
+      "title": "Curve Solution—Given R & T or R & L",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-11A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-12A",
+      "number": 12,
+      "title": "Curve Solution—Given Δ & C or R & C",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-12A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-13A",
+      "number": 13,
+      "title": "Elevations Along a Vertical Curve",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-13A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-14A",
+      "number": 14,
+      "title": "Horizontal Curve Layout",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-14A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-15A",
+      "number": 15,
+      "title": "Triangle Solution—Given SSS or SAS",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-15A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-16A",
+      "number": 16,
+      "title": "Triangle Solution—Given SSA",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-16A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-17A",
+      "number": 17,
+      "title": "Triangle Solution—Given ASA or AAS",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-17A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-18A",
+      "number": 18,
+      "title": "Bearing-Bearing Intersect",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-18A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-19A",
+      "number": 19,
+      "title": "Bearing-Distance Intersect",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-19A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-20A",
+      "number": 20,
+      "title": "Distance-Distance Intersect",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-20A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-21A",
+      "number": 21,
+      "title": "Distance From a Point to a Line",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-21A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-22A",
+      "number": 22,
+      "title": "Taping Corrections",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-22A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-23A",
+      "number": 23,
+      "title": "EDM Slope Reduction—Given Zenith Angle",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-23A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-24A",
+      "number": 24,
+      "title": "EDM Slope Reduction—Given Δ Elevation",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-24A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-25A",
+      "number": 25,
+      "title": "Field Angle Check",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-25A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-26A",
+      "number": 26,
+      "title": "Stadia Reductions",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-26A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-27A",
+      "number": 27,
+      "title": "Three Wire Leveling",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-27A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-28A",
+      "number": 28,
+      "title": "Slope Staking—Given Centerline Terrain Elevation",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-28A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-29A",
+      "number": 29,
+      "title": "Slope Staking—Given Centerline Cut/Fill",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-29A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-30A",
+      "number": 30,
+      "title": "Azimuth of the Sun",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-30A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-31A",
+      "number": 31,
+      "title": "Predetermined Area—Line Through a Point",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-31A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-32A",
+      "number": 32,
+      "title": "Predetermined Area—Two Sides Parallel",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-32A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-33A",
+      "number": 33,
+      "title": "Volume By Average End Area",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-33A.prog"
+      ]
+    },
+    {
+      "id": "Surv1-34A",
+      "number": 34,
+      "title": "Volume of Borrow Pit",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Surv1-34A.prog"
+      ]
+    }
+  ],
+  "excluded_programs": []
+}

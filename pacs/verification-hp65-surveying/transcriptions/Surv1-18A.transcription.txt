@@ -1,0 +1,104 @@
+# Surv1-18A, printed p119 (PDF p121). Hand reading of the primary scan: CODE | KEYS. KEYS "↑" is written ENTER; "g x = y" is written g x=y.
+# Column 3 prints 29 rows (the box rule follows the 29th row; no blank printed row): the listing prints 99 steps.
+# Kept verbatim (35/35/29); see logs/Surv1-18A-99-row-probe.log. Step 100 is unprinted (memory tail is NOP).
+23 | LBL
+11 | A
+33 01 | STO 1
+84 | R/S
+23 | LBL
+11 | A
+33 02 | STO 2
+84 | R/S
+23 | LBL
+12 | B
+33 03 | STO 3
+84 | R/S
+23 | LBL
+12 | B
+33 04 | STO 4
+84 | R/S
+23 | LBL
+13 | C
+32 | f-1
+03 | →D.MS
+31 | f
+06 | TAN
+33 05 | STO 5
+35 00 | g LST X
+84 | R/S
+23 | LBL
+13 | C
+41 | ENTER
+01 | 1
+35 23 | g x=y
+22 | GTO
+01 | 1
+44 | CLX
+03 | 3
+35 23 | g x=y
+--
+22 | GTO
+01 | 1
+34 05 | RCL 5
+42 | CHS
+33 05 | STO 5
+23 | LBL
+01 | 1
+84 | R/S
+23 | LBL
+14 | D
+32 | f-1
+03 | →D.MS
+31 | f
+06 | TAN
+33 06 | STO 6
+35 00 | g LST X
+84 | R/S
+23 | LBL
+14 | D
+41 | ENTER
+01 | 1
+35 23 | g x=y
+22 | GTO
+02 | 2
+44 | CLX
+03 | 3
+35 23 | g x=y
+22 | GTO
+02 | 2
+34 06 | RCL 6
+42 | CHS
+33 06 | STO 6
+23 | LBL
+02 | 2
+84 | R/S
+--
+23 | LBL
+15 | E
+34 04 | RCL 4
+34 03 | RCL 3
+34 06 | RCL 6
+71 | x
+51 | −
+34 02 | RCL 2
+34 01 | RCL 1
+34 05 | RCL 5
+71 | x
+51 | −
+33 07 | STO 7
+51 | −
+34 05 | RCL 5
+34 06 | RCL 6
+51 | −
+81 | ÷
+84 | R/S
+34 05 | RCL 5
+71 | x
+34 07 | RCL 7
+61 | +
+84 | R/S
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
