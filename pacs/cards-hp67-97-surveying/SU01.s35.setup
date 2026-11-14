@@ -1,0 +1,3 @@
+input 36.2248
+key CHS
+expect -36.2248

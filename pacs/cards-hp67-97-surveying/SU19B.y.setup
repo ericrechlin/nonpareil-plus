@@ -1,0 +1,4 @@
+# PDF 125: y 6224356.322 (C next). I holds x after B.
+recall I
+expect 857636.1683
+input 6224356.322

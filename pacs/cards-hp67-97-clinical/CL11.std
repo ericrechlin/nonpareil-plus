@@ -1,0 +1,3 @@
+# Clinical Pac CL1-11A, example (PDF 62): standard counts 2518 keyed.
+input 2518
+expect 2518.

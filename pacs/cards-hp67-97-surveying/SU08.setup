@@ -1,0 +1,7 @@
+# Surveying PDF64: N1 ENTER E1 before A.
+fix 4
+key DEG
+input 232
+key ENTER
+input 307
+expect 307.

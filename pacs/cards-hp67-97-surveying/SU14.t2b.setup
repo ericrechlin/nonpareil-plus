@@ -1,0 +1,5 @@
+# PDF page 94: 470 ENTER 317.9449 (then B).
+input 470
+key ENTER
+expect 470.0000
+input 317.9449

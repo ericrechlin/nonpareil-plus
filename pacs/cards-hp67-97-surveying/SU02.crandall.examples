@@ -1,0 +1,46 @@
+# Surveying Pac PDF page 30 (manual 02-03): Crandall's rule example, data-entry pass.
+# The corrected printed L/D values of the second pass are checked in SU02.outputs.
+key b
+expect 1.0000
+# The manual says to repeat f c if 0.0000 is not shown; clearflag 1 makes one press
+# deterministic (F1 clear -> c shows 0 and sets F1 = print/pause off).
+clearflag 1
+key c
+expect 0.0000
+input 1.0366
+key ENTER
+input .049
+key D
+expect 1.0366
+input 7.1482
+key ENTER
+input 103.2529
+key B
+expect 2.0000
+input 96.4175
+key ENTER
+input 33.1589
+key CHS
+key B
+expect 3.0000
+input 52.3777
+key CHS
+key ENTER
+input 108.4545
+key CHS
+key B
+expect 4.0000
+input 50.1513
+key CHS
+key ENTER
+input 38.4095
+key B
+expect 5.0000
+key E
+expect 1.0000
+key c
+expect 1.0000
+# Restore the listing's SET STATUS (flags 0-2 off) before the harness writes the card.
+clearflag 0
+clearflag 1
+clearflag 2

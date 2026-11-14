@@ -1,0 +1,90 @@
+# Surveying Pac, program 17A: Geographic to Lambert (card SU1-17A1).
+# Example, PDF page 107 (manual 17-02): Alaska zone 10, phi 54°27'30"N, lambda 164°02'30"W.
+# Explicit state: flags 0-3 clear, FIX 4, DEG (manual SET STATUS L17-02 / L17-04).
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+fix 4
+key DEG
+# Data card SU1-17A3 (Lambert Data, Alaska zone 10): register contents from the PREG
+# printouts on L17-05 (PDF p.164), see SU17.data.txt. Secondary bank C1-C10 keyed via P⇄S;
+# primary L1-L11 keyed (L5 as the 10-digit Table 1 value .9998480641, PDF p.109, which the
+# FIX 9 printout shows rounded as 0.999848064), written to a data card through the ROM
+# (WDTA + data write), cleared and read back (PDF 106 step 1: load data card sides 1 and 2).
+press 31,42/16,-51
+input 0.02352
+store 0
+input 4.483344
+store 1
+input 1052.893882
+store 2
+input 101.2794065
+store 3
+input 0.006768658
+store 4
+input 20925832.16
+store 5
+input 0.009873676
+store 6
+input 0.050912
+store 7
+input 6.19276
+store 8
+input 1047.54671
+store 9
+press 31,42/16,-51
+input 3000000
+store 0
+input 633600
+store 1
+input 15893950.36
+store 2
+input 16564628.77
+store 3
+input 0.9998480641
+store 4
+input 0.796922394
+store 5
+input 3161
+store 6
+input 47.87068
+store 7
+input 3.79919
+store 8
+input 5.9155
+store 9
+input 44
+store A
+key WRITE
+data write
+expect Crd
+key CLX
+press 31,43/16,-53
+recall 0
+expect 0.0000
+data read
+expect Crd
+key CLX
+recall 0
+expect 3000000.000
+recall A
+expect 44.0000
+# 54.273 A -> prints 54.2730 *** phi (D.MS); 164.023 B -> prints 164.0230 *** lambda (D.MS).
+# Both printed only (PRTX 003/008); the display then holds the HMS-> decimal value, which the
+# manual does not publish (see SU17A.outputs).
+input 54.273
+key A
+wait 30000000
+input 164.023
+key B
+wait 30000000
+# C -> 5533424.385 *** x (printed only, PRTX 106), 1473805.130 *** y (PRTX 111, left in
+# display at R/S 112).
+key C
+wait 30000000
+expect 1473805.130
+# D -> 1.0003 *** k (printed only, PRTX 136), 9.3148 *** theta (D.MS, PRTX 139, display).
+key D
+wait 30000000
+expect 9.3148

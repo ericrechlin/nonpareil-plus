@@ -1,0 +1,3 @@
+# PDF 125: D next. B holds y after C.
+recall B
+expect 6224356.322

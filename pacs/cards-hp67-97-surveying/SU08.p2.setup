@@ -1,0 +1,5 @@
+# Surveying PDF65: N2 ENTER E2 before B.
+input 356
+key ENTER
+input 468
+expect 468.

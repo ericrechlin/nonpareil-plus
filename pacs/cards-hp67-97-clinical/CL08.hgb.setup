@@ -1,0 +1,5 @@
+# Clinical Pac PDF 49: Hgb = 16 (ENTER only to give the setup an expect; E uses X, and its
+# deepest stack use keeps [HCO3-] in T, so the duplicated X is never read).
+input 16
+key ENTER
+expect 16.00

@@ -1,0 +1,20 @@
+# Surveying Pac PDF page 35: bearing-bearing example inputs before f A.
+fix 4
+input 350
+key ENTER
+input 250
+key A
+expect 350.0000
+input 400
+key ENTER
+input 600
+key B
+expect 400.0000
+input 45.455
+key D
+expect 45.7639
+input 25.303
+key ENTER
+input 4
+key C
+expect 334.4917

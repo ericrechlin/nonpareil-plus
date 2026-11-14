@@ -1,0 +1,58 @@
+# Surveying Pac, Earthwork (SU1-15B).
+# Example 2, borrow pit in cubic feet, PDF page 98 (manual 15-03).
+# f a -> 0.00 (inputs not printed), f b -> 0.00 (cubic feet): flags cleared first so the
+# published displays come up on the first press (manual footnote: press again if different).
+fix 2
+key DEG
+clearflag 1
+key a
+expect 0.00
+clearflag 0
+key b
+expect 0.00
+key C
+expect 0.00
+# Section 1: triangle B 12 ENTER H 35 f D; corners 3.1 E 2.3 E 3.4 E; f E -> VOL 616.00,
+# TOT VOL 616.00 (printed; X is left 0.00, so TOT VOL is checked from R5).
+input 12
+key ENTER
+input 35
+key d
+input 3.1
+key E
+input 2.3
+key E
+input 3.4
+key E
+key e
+recall 5
+expect 616.00
+# Section 2: rectangle W 35 ENTER L 25 D; corners 3.4, 2.3, 2.9, 3.1; f E -> VOL 2559.38,
+# TOT VOL 3175.38.
+input 35
+key ENTER
+input 25
+key D
+input 3.4
+key E
+input 2.3
+key E
+input 2.9
+key E
+input 3.1
+key E
+key e
+recall 5
+expect 3175.38
+# Section 3: same rectangle; corners 2.9, 3.1, 2.7, 3.3; f E -> VOL 2625.00, TOT VOL 5800.38.
+input 2.9
+key E
+input 3.1
+key E
+input 2.7
+key E
+input 3.3
+key E
+key e
+recall 5
+expect 5800.38

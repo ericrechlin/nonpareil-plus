@@ -1,0 +1,4 @@
+# PDF page 93: 75 (then f b).
+input 75
+key ENTER
+expect 75.0000

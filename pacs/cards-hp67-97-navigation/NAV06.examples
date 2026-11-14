@@ -1,0 +1,40 @@
+# Navigation Pac PDF page 44 (manual 06-03), Example 1: Venus near the Azores on
+# June 19 (Nautical Almanac excerpt, PDF page 45), 38N 32W, HE 10 ft, 1625 GMT.
+# The manual says "repeat f C until 0.00 appears"; clearflag 1 makes a single
+# f C deterministic (F1? clear -> SF1, 0 = sun/stars). The 0 display itself is
+# not checked (listing status is FIX 1, manual shows 0.00).
+key DEG
+clearflag 1
+input 38
+key ENTER
+input 32
+key a
+input 10
+key b
+key c
+input 16.25
+key A
+input 11.0636
+key ENTER
+input 26.0642
+key B
+input 18.4012
+key ENTER
+input 18.3924
+key C
+key E
+wait 2000000
+# Manual publishes 66.5327 (sextant altitude); the HP-97 ROM shows 66.5326 here
+# (FAIL, last digit). Not expected; see NAV06.notes.md. Azimuth is checked:
+key RS
+wait 1000000
+expect 142.5104
+# PDF page 44, Example 2: Venus at 1650 (f E new GMT, then E).
+input 16.50
+key e
+key E
+wait 2000000
+expect 69.2243
+key RS
+wait 1000000
+expect 156.9574

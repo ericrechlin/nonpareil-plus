@@ -1,0 +1,16 @@
+# Surveying Pac, Vertical Curves and Grades: printed outputs, PDF pages 58-59.
+# B (PRST) is keyed in the setup; its stack print is checked in SU07.prst.outputs.
+setup SU07.setup
+observe C 1224.08,114.97 1224.08***,114.97***
+final 1224.08 1224.08
+setup SU07.e.setup
+observe E 1300.00,111.64 1300.00***,111.64***
+final 111.64 111.64
+setup SU07.d.setup
+observe d 1400.00,108.90,1500.00,108.04,1600.00,109.05,1624.08,109.57 1400.00***,108.90***,1500.00***,108.04***,1600.00***,109.05***,1624.08***,109.57***
+final 109.57 109.57
+observe c 1496.08,108.03 1496.08***,108.03***
+final 108.03 108.03
+setup SU07.el.setup
+observe D 109.00,1597.59,1394.57 109.00***,1597.59***,1394.57***
+final 1394.57 1394.57

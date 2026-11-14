@@ -1,0 +1,8 @@
+# Surveying PDF77 point 2: 8.1 C (displays 8.1000), 93.18 D, then INT 3.32 before E.
+input 8.1
+key C
+expect 8.1000
+input 93.18
+key D
+input 3.32
+expect 3.32

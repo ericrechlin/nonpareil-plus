@@ -1,0 +1,12 @@
+key XY
+expect 3.8802
+# Curved Sides example, PDF pages 25-26 (manual 01-18/01-19).
+# Flag 0 set: f a gives 0.0000. Flag 1 clear (sideshot mode): f b gives 1.0000.
+key a
+expect 0.0000
+key b
+expect 1.0000
+input 0
+key ENTER
+input 0
+expect 0.

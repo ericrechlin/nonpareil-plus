@@ -1,0 +1,4 @@
+input 0
+key ENTER
+input 0
+expect 0.

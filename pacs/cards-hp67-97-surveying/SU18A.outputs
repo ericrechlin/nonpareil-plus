@@ -1,0 +1,10 @@
+# Geographic to Transverse Mercator, published printed outputs PDF 117 (phi, lambda, delta-alpha,
+# k). Both models. C (x, y) is not observed: this ROM prints x 349231.2941 (as published) but
+# y 2357247.278 against the published 2357247.284 (see SU18A.notes.md).
+setup SU18A.setup
+observe A 48.0751 48.0751***
+setup SU18A.lam.setup
+observe B 116.2203 116.2203***
+setup SU18A.d.setup
+observe D -0.2735,1.0000 -0.2735***,1.0000***
+final 1.0000 1.0000

@@ -1,0 +1,4 @@
+# Stationing interval 100 with f D (auto-pause), PDF pages 47-48.
+input 100
+key d
+expect 100.0000

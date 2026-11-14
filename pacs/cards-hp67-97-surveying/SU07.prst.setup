@@ -1,0 +1,12 @@
+# PDF 58: 1424.08 CHS ENTER 104.77 ENTER 5.1 CHS ENTER 2.4 (then B).
+fix 2
+input 1424.08
+key CHS
+key ENTER
+expect -1424.08
+input 104.77
+key ENTER
+input 5.1
+key CHS
+key ENTER
+input 2.4

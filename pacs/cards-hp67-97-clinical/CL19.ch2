@@ -1,0 +1,6 @@
+# Chained from t Statistics CL1-18A Example 2 (PDF 104): 14 A -> 14.00, t = 2.76 keyed.
+input 14
+key A
+expect 14.00
+input 2.76
+expect 2.76

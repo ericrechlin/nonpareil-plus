@@ -1,0 +1,5 @@
+# Clinical Pac PDF 40, Example 1: U 43.4 (C), then P 0.91 keyed for the observed D.
+input 43.4
+key C
+expect 43.40
+input .91

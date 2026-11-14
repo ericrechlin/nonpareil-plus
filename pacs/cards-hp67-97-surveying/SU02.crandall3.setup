@@ -1,0 +1,7 @@
+# PDF page 30: previous B printed/left Point 3; key leg 3.
+expect 3.0000
+input 52.3777
+key CHS
+key ENTER
+input 108.4545
+key CHS

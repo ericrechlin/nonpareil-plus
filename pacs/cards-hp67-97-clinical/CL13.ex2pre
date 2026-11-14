@@ -1,0 +1,5 @@
+# Clinical Pac CL1-13A, Example 2 (PDF 73): standard precount 14500 ENTER, dose precount 12500 keyed.
+input 14500
+key ENTER
+input 12500
+expect 12500.

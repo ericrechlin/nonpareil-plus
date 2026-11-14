@@ -1,0 +1,4 @@
+input 64.1319
+key ENTER
+input 3
+expect 3.

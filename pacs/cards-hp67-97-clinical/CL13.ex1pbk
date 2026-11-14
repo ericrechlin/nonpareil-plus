@@ -1,0 +1,3 @@
+# Clinical Pac CL1-13A, Example 1 (PDF 72): patient background 100 keyed.
+input 100
+expect 100.

@@ -1,0 +1,25 @@
+# Surveying Pac PDF pages 72-73: inputs of the slope reduction example (print/pause off), before f E.
+# f A toggles print/pause; the manual says to press f A again if 1.0000 shows. The listing's
+# SET STATUS has flag 1 ON (print/pause on), so flag 1 is set explicitly; f A then shows 0.0000.
+key DEG
+setflag 1
+key a
+expect 0.0000
+input 10000
+key A
+expect 10000.0000
+input 5000
+key B
+expect 5000.0000
+input 5.12
+key C
+expect 5.1200
+input 5.75
+key D
+expect 5.7500
+input 5.96
+key c
+expect 5.9600
+input 5.34
+key d
+expect 5.3400

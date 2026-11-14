@@ -1,0 +1,5 @@
+# CL03 LDH Isoenzymes printed outputs (PDF pages 28-29, manual 03-03/03-04).
+# C: five printed percentages, then "Error" (LDH4 4.45% below 6%).
+setup CL03.setup
+observe C 28.19,35.61,25.22,4.45,6.53 28.19***,35.61***,25.22***,4.45***,6.53***
+final Error Error.

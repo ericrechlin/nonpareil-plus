@@ -1,0 +1,15 @@
+# Authoring smoke check only. NAV11 takes no keyed LOP data: it reads the registers
+# that the line-of-position programs leave behind (second LOP primary, first LOP
+# secondary after P<>S). Its published outputs are asserted only by real card chains:
+# NAV07.chain-nav11-ex4.examples (and further chains as source cards are verified).
+# The standalone attempt is kept in NAV11.unchained.txt (fails: no LOP data).
+input 1
+key ENTER
+expect 1.0000
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 4
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

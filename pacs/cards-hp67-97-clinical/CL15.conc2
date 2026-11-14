@@ -1,0 +1,3 @@
+# Clinical Pac CL1-15A Radioimmunoassay, example (PDF 83-84: standard 2 concentration).
+input 50
+expect 50.

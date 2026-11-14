@@ -1,0 +1,37 @@
+# Clinical Pac CL1-12A Schilling Test, example (PDF 65-66); user instructions PDF 65.
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+# f d turns printing on (manual SET STATUS has flag 0 ON); instruction step 5 output 1.00 (PDF 65).
+key d
+expect 1.00
+# f a initialize (instruction step 2, output 0.00, PDF 65).
+key a
+expect 0.00
+# Example keystrokes and outputs (PDF 66).
+input 10183
+key c
+expect 10183.12
+input 127
+key A
+expect 127.00
+input 20
+key B
+expect 20.00
+input 1757
+key C
+expect 1757.00
+input 2.54
+key D
+expect 2.54
+input 1923
+key E
+expect 13.99
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 2
+key DEG
+setflag 0
+clearflag 1
+clearflag 2
+clearflag 3

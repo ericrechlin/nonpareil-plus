@@ -1,0 +1,23 @@
+# NAV03 printed-output plan, Example 1 inputs (PDF page 23, manual 03-02).
+# Manual status: flag 0 ON (print), flag 1 OFF, DEG, FIX 4; set explicitly.
+setflag 0
+clearflag 1
+key DEG
+fix 4
+input 33.40
+key ENTER
+input 120.10
+key A
+input 0
+key ENTER
+input 0
+key b
+input 258
+key B
+input 15
+key C
+expect 15.0000
+input 9
+key D
+input 18.30
+expect 18.30

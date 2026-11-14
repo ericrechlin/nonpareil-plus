@@ -1,0 +1,8 @@
+# Surveying Pac SU1-04A, example 1 (PDF pages 39-40): R = 100, L = 150.
+key DEG
+fix 4
+input 100
+key A
+expect 100.0000
+input 150
+key C

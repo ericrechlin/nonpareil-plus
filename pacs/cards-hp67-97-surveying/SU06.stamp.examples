@@ -1,0 +1,23 @@
+# Surveying Pac, Spiral Curve Layout (SU1-06A), PDF page 51 example.
+# Only the two steps that do not need the spiral constants (secondary registers
+# S1-S9, loaded by the Horizontal Curve Layout card's f E R/S) are checked here.
+# The constant-dependent printed outputs are in SU06.outputs (see SU06.notes.md).
+fix 4
+# PDF 51: 35290.48 ENTER 40 f A -> 35290.4800 (PI)
+input 35290.48
+key ENTER
+input 40
+key a
+expect 35290.4800
+# PDF 51: 6 CHS B -> 954.9297 (R)
+input 6
+key CHS
+key B
+expect 954.9297
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 4
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

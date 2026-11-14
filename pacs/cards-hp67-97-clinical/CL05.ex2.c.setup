@@ -1,0 +1,3 @@
+# Example 2 (PDF page 37): display after B (Vcorr), then Uurea 798 for C.
+expect 2.17
+input 798

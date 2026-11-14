@@ -1,0 +1,3 @@
+# Clinical Pac CL1-09A, example 1 (PDF 53): Hgb 16 keyed.
+input 16
+expect 16.

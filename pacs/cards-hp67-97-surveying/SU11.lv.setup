@@ -1,0 +1,7 @@
+# Surveying PDF79: A (start), then EL1 5280 before f B.
+fix 4
+key DEG
+key A
+expect 0.0000
+input 5280
+expect 5280.

@@ -1,0 +1,4 @@
+# Clinical Pac PDF 49: BT = 40 (ENTER only to give the setup an expect; A uses X).
+input 40
+key ENTER
+expect 40.00

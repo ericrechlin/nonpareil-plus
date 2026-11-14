@@ -1,0 +1,14 @@
+# Bearing/Azimuth Traverse example, PDF pages 10-11 (manual 01-03/01-04).
+fix 4
+key DEG
+# Manual: press f a / f b until 1.0000 (repeat if not shown). clearflag makes one press deterministic.
+clearflag 0
+clearflag 1
+key a
+expect 1.0000
+key b
+expect 1.0000
+input 100
+key ENTER
+input 500
+expect 500.

@@ -1,0 +1,33 @@
+# Navigation Pac PDF page 74 (manual 12-03), Example 1: HE 9 ft -> horizon 3.43 n.mi.
+key DEG
+input 9
+key A
+key a
+expect 3.43
+# PDF page 75 (manual 12-04), Example 2: HE 16, H 358 -> visibility 26.22 n.mi.
+input 16
+key A
+input 358
+key B
+key b
+expect 26.22
+# PDF page 75, Example 3: HE 20, H 300, hs 0.2654 (26'.9) beyond horizon -> 6.28 n.mi.
+input 20
+key A
+input 300
+key B
+input .2654
+key C
+expect 6.28
+key a
+expect 5.12
+key b
+expect 24.93
+# PDF page 75, Example 3 (cont.): 41 ft tower, base-to-top angle 54'.3 -> 2595.50 ft, 0.43 n.mi.
+input 41
+key ENTER
+input .5418
+key e
+expect 2595.50
+key RS
+expect 0.43

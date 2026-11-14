@@ -1,0 +1,12 @@
+# Same example with a reference bearing, PDF pages 14-15 (manual 01-07/01-08).
+# Flag 0 is clear: first f a gives 1.0000, repeated to reach the published 0.0000; flag 1 set: f b repeated to reach 1.0000.
+key a
+key a
+expect 0.0000
+key b
+key b
+expect 1.0000
+input 100
+key ENTER
+input 150
+expect 150.

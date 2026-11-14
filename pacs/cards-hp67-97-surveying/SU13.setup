@@ -1,0 +1,5 @@
+# Surveying PDF86: LAT 3749.5 before f A.
+fix 4
+key DEG
+input 3749.5
+expect 3749.5

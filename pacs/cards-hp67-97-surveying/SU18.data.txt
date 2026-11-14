@@ -1,0 +1,38 @@
+# Surveying Pac, section 18 data card SU1-18A3 "MERCATOR DATA" (Idaho West zone 1103).
+# Source: listing page L18-05 (PDF p.170), HP-97 PREG printouts (primary, then P⇄S PREG for
+#   the secondary bank), printed FIX 9 (10 digits shown). Read from a 400 ppi crop; every digit
+#   legible. Values below 1 show only 9 decimals, so hidden trailing digits cannot be excluded
+#   for R4, R5, S2 and S7.
+# Cross-check of R0-R5 against Table 2 (PDF p.120, IDAHO West 1103): T1 500,000.00,
+#   T2 416,700.00, T3 2491., T4 18.35156, T5 .99993 33333, T6 .38062 27 -- agree; the table
+#   gives T5 to 10 digits (.9999333333), the printout rounds it to 0.999933333.
+# Register map (L18-01/L18-03): R0 T1, R1 T2, R2 T3, R3 T4, R4 T5, R5 T6; S0-S9 = C1-C10
+#   (constants common to all regions, PDF 118: "The supplied data card must be used to make
+#   new data cards since constants common to all regions must also be on the cards").
+# register  printed value
+0   500000.0000
+1   416700.0000
+2   2491.000000
+3   18.35156000
+4   0.999933333
+5   0.380622700
+6   0.000000000
+7   0.000000000
+8   0.000000000
+9   0.000000000
+A   0.000000000
+B   0.000000000
+C   0.000000000
+D   0.000000000
+E   0.000000000
+I   0.000000000
+S0  3917.400000
+S1  30.92241724
+S2  0.006768658
+S3  4.483344000
+S4  25.52381000
+S5  101.2794065
+S6  1052.893882
+S7  0.006814785
+S8  881.7491620
+S9  3.280833330

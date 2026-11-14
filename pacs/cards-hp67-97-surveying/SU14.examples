@@ -1,0 +1,62 @@
+# Surveying Pac, Predetermined Area (SU1-14C).
+# Example "Line Through a Point" (hinged triangle), PDF pages 90-91 (manual 14-01/14-02):
+# N1 1200, E1 600 (A); N2 1100, E2 800 (B); bearing N9°30'W = 9.3, quadrant 4 (C);
+# desired area 27000 (E) -> N3 1394.6541, E3 750.6918 (E3 is the last printed value and stays in X).
+key DEG
+fix 4
+input 1200
+key ENTER
+input 600
+key A
+expect 600.0000
+input 1100
+key ENTER
+input 800
+key B
+expect 800.0000
+input 9.3
+key ENTER
+input 4
+key C
+input 27000
+key E
+expect 750.6918
+# "Two Sides Parallel" Example 1, PDF page 93 (manual 14-04): ANG1 80 (f a), ANG2 75 (f b),
+# HD 220 (f c), area 36000 (f e) -> D3 128.1098 (last printed value, left in X).
+input 80
+key a
+expect 80.0000
+input 75
+key b
+expect 75.0000
+input 220
+key c
+expect 220.0000
+input 36000
+key e
+expect 128.1098
+# "Two Sides Parallel" Example 2, PDF pages 94-95 (manual 14-04/14-05):
+# N1 500, E1 100 (A); line 1-3 bearing N17°50'15"E = 17.5015 quadrant 1 (C);
+# N2 470, E2 317.9449 (B); line 2-4 bearing N7°09'45"W = 7.0945 quadrant 4 (C);
+# area 36000 (f e) -> ... D3 128.1097 (last printed value, left in X).
+input 500
+key ENTER
+input 100
+key A
+expect 100.0000
+input 17.5015
+key ENTER
+input 1
+key C
+input 470
+key ENTER
+input 317.9449
+key B
+expect 317.9449
+input 7.0945
+key ENTER
+input 4
+key C
+input 36000
+key e
+expect 128.1097

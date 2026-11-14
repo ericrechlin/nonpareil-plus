@@ -1,0 +1,9 @@
+# Surveying Pac PDF page 73 (manual 10-02): f E and E print the stack (PRST) dELEV, E TGT, HD SL, HD I.
+# HP-97 PRST paper rows carry the stack register letters T Z Y X instead of the *** marker.
+setup SU10.setup
+setup SU10.za.setup
+observe e 786.2840,5786.2840,9966.4190,9968.8026 786.2840T,5786.2840Z,9966.4190Y,9968.8026X
+final 9968.8026 9968.8026
+setup SU10.etgt.setup
+observe E 786.2840,5786.2840,9966.4166,9968.8002 786.2840T,5786.2840Z,9966.4166Y,9968.8002X
+final 9968.8002 9968.8002

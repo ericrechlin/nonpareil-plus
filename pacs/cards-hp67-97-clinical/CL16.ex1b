@@ -1,0 +1,9 @@
+# Clinical Pac CL1-16A, Example 1 (PDF 91): 13.4, 17.9 B; 15.2 keyed.
+input 13.4
+key B
+expect 7.00
+input 17.9
+key B
+expect 8.00
+input 15.2
+expect 15.2

@@ -1,0 +1,5 @@
+# PDF page 29: previous A left Point 3; key point 4.
+expect 3.0000
+input 151.188
+key ENTER
+input 461.6395

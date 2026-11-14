@@ -1,0 +1,6 @@
+# Surveying Pac PDF page 49: R and Δ keyed via A and B instead of the SU05 register hand-off.
+input 458.366
+key A
+expect 458.3660
+input 35.3
+key B

@@ -1,0 +1,3 @@
+# Clinical Pac CL1-09A, example 1 (PDF 53): PO2 75 keyed.
+input 75
+expect 75.

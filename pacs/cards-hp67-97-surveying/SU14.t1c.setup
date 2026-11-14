@@ -1,0 +1,4 @@
+# PDF page 93: 220 (then f c).
+input 220
+key ENTER
+expect 220.0000

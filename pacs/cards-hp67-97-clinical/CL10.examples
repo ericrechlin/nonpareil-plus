@@ -1,0 +1,27 @@
+# Clinical Pac CL1-10A Red Cell Indices, example (PDF 58); user instructions PDF 57.
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+# f d turns printing on (manual SET STATUS has flag 0 ON); step 5 output 1.00 (PDF 57).
+key d
+expect 1.00
+# f a initialize (step 2, output 0.00, PDF 57).
+key a
+expect 0.00
+input 10183
+key c
+expect 10183.10
+input 2.25
+key A
+expect 2.25
+input 21
+key B
+expect 21.00
+input 7.2
+key C
+expect 93.33
+key D
+expect 32.00
+key E
+expect 34.29

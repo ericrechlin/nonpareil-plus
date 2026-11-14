@@ -1,0 +1,7 @@
+# Clinical Pac PDF 39-40: initialize, then key the Example 1 patient number for f C.
+fix 2
+setflag 0
+clearflag 2
+key a
+expect 0.00
+input 10095

@@ -1,0 +1,4 @@
+# PDF 117: lambda 116.2202592 (B next). R6 holds phi (decimal degrees, after A).
+recall 0
+expect 500000.0000
+input 116.2202592

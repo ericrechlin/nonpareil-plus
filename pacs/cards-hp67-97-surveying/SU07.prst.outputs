@@ -1,0 +1,5 @@
+# PDF 58: B prints the stack (PRST): PI, ELI, G1, Gn. The manual typesets these
+# rows with ***; the HP-97 ROM's PRST labels them T/Z/Y/X (observer convention).
+setup SU07.prst.setup
+observe B -1424.08,104.77,-5.10,2.40 -1424.08T,104.77Z,-5.10Y,2.40X
+final 104.77 104.77

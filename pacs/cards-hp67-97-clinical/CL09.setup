@@ -1,0 +1,14 @@
+# Clinical Pac CL1-09A, example 1 (PDF 53): print on (f d, PDF 52 step 5), initialize (f a), Ptnt 10183, BT 40 keyed.
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+key d
+expect 1.00
+key a
+expect 0.00
+input 10183
+key c
+expect 10183.09
+input 40
+expect 40.

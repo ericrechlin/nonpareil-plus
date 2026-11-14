@@ -1,0 +1,4 @@
+input 177.4338
+key ENTER
+input 278.1698
+expect 278.1698

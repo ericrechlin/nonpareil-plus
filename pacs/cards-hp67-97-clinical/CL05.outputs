@@ -1,0 +1,13 @@
+# CL05 Urea Clearance, Example 1 printed outputs (PDF page 37, manual 05-04).
+setup CL05.setup
+observe c 10183.05 10183.05***
+setup CL05.a.setup
+observe A 1.70,1.70 1.70***,1.70***
+final 1.70 1.70
+setup CL05.c.setup
+observe C 903.00 903.00***
+setup CL05.d.setup
+observe D 26.00,45.28 26.00***,45.28***
+final 45.28 45.28
+observe E 83.77 83.77***
+final 83.77 83.77

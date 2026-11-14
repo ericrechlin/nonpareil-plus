@@ -1,0 +1,5 @@
+# Surveying PDF86: T 66 ENTER P 28.58 before f C.
+input 66
+key ENTER
+input 28.58
+expect 28.58

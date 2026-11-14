@@ -1,0 +1,5 @@
+# Clinical Pac CL1-18A, Example 1 (PDF 102): pair 15.3 ENTER 15.3 keyed.
+input 15.3
+key ENTER
+input 15.3
+expect 15.3

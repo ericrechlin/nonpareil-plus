@@ -1,0 +1,33 @@
+# Predetermined Area published printed outputs, PDF pages 91 (triangle ex.), 93 (trap. ex. 1),
+# 94-95 (trap. ex. 2). Both models. PRST rows carry the ROM's T/Z/Y/X label on the HP-97
+# (the manual typesets some of them with ***); on the HP-67 PRST shows T, Z, Y, X as pauses.
+setup SU14.setup
+observe A 1.0000,1200.0000,600.0000 1.0000***,1200.0000***,600.0000***
+final 600.0000 600.0000
+setup SU14.b.setup
+observe B 2.0000,1100.0000,800.0000 2.0000***,1100.0000***,800.0000***
+setup SU14.c.setup
+observe C 350.3000 350.3000***
+setup SU14.e.setup
+observe E 27000.0000,78.4911,246.1671,-53.5606,298.7513,3.0000,1394.6541,750.6918 27000.0000***,78.4911T,246.1671Z,-53.5606Y,298.7513X,3.0000***,1394.6541***,750.6918***
+final 750.6918 750.6918
+setup SU14.t1a.setup
+observe a 80.0000 80.0000***
+setup SU14.t1b.setup
+observe b 75.0000 75.0000***
+setup SU14.t1c.setup
+observe c 220.0000 220.0000***
+setup SU14.t1e.setup
+observe e 36000.0000,80.0000,210.0220,75.0000,214.1275,128.1098 36000.0000***,80.0000T,210.0220Z,75.0000Y,214.1275X,128.1098***
+final 128.1098 128.1098
+setup SU14.t2a.setup
+observe A 1.0000,500.0000,100.0000 1.0000***,500.0000***,100.0000***
+setup SU14.t2c1.setup
+observe C 17.5015 17.5015***
+setup SU14.t2b.setup
+observe B 2.0000,470.0000,317.9449 2.0000***,470.0000***,317.9449***
+setup SU14.t2c2.setup
+observe C 352.5015 352.5015***
+setup SU14.t2e.setup
+observe e 36000.0000,79.5960,210.0221,75.0000,214.1276,3.0000,699.9261,164.3336,0.0000,0.0000,4.0000,682.4566,291.2466,128.1097 36000.0000***,79.5960T,210.0221Z,75.0000Y,214.1276X,3.0000T,699.9261Z,164.3336Y,0.0000X,0.0000T,4.0000Z,682.4566Y,291.2466X,128.1097***
+final 128.1097 128.1097

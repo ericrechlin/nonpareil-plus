@@ -1,0 +1,7 @@
+# Coordinate Transformation published printed outputs, PDF page 103 (print/pause on).
+setup SU16.setup
+observe A 356.577,468.710,302.699,429.427 356.577***,468.710***,302.699***,429.427***
+final 429.427 429.427
+setup SU16.p4.setup
+observe a 187.151,261.767,232.414,307.327 187.151***,261.767***,232.414***,307.327***
+final 307.327 307.327

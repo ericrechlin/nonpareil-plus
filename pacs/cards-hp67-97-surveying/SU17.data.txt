@@ -1,0 +1,40 @@
+# Surveying Pac, section 17 data card SU1-17A3 "LAMBERT DATA" (Alaska zone 10, code 5010).
+# Source: listing page L17-05 (PDF p.164), HP-97 PREG printouts (primary, then P⇄S PREG for
+#   the secondary bank), printed FIX 9 (10 digits shown). Read from a 400 ppi crop zoomed 2x;
+#   every digit legible. Values below 1 show only 9 decimals, so hidden trailing digits cannot
+#   be excluded for R4, R5, S0, S4, S6 and S7. A-E and I are not swapped by P⇄S, so the
+#   secondary printout repeats them (A = 44, B-E, I = 0).
+# Cross-check of R0-RA against Table 1 (PDF p.109, ALASKA 10 / 5010): L1 3,000,000.00,
+#   L2 633,600.00, L3 15,893,950.36, L4 16,564,628.77, L5 .99984 80641, L6 .79692 23940,
+#   L7 3161., L8 47.87068, L9 3.79919, L10 5.91550, L11 44. -- all agree; the table gives
+#   L5 to 10 digits (.9998480641), the printout rounds it to 0.999848064.
+# Register map (L17-01/L17-03): R0-R9 = L1-L10, RA = L11; S0-S9 = C1-C10 (constants common
+#   to all regions, PDF 108: "The supplied data card must be used to make new data cards
+#   since constants common to all regions must also be on the cards").
+# register  printed value
+0   3000000.000
+1   633600.0000
+2   15893950.36
+3   16564628.77
+4   0.999848064
+5   0.796922394
+6   3161.000000
+7   47.87068000
+8   3.799190000
+9   5.915500000
+A   44.00000000
+B   0.000000000
+C   0.000000000
+D   0.000000000
+E   0.000000000
+I   0.000000000
+S0  0.023520000
+S1  4.483344000
+S2  1052.893882
+S3  101.2794065
+S4  0.006768658
+S5  20925832.16
+S6  0.009873676
+S7  0.050912000
+S8  6.192760000
+S9  1047.546710

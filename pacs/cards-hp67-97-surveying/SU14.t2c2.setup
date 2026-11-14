@@ -1,0 +1,5 @@
+# PDF page 94: 7.0945 ENTER 4 (then C).
+input 7.0945
+key ENTER
+expect 7.0945
+input 4

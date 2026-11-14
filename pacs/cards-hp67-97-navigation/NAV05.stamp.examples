@@ -1,0 +1,302 @@
+# Navigation Pac I, program 5 (Star Sight Planner, NAV-05A1).
+# Example 1, PDF pages 38-40 (manual 05-05..05-07): Azores 38N 32W, dusk of June 19, 1975.
+#
+# The program needs the Star Data Card NAV-05A2 (a DATA card). Its register contents are
+# published on L05-01 (PDF p.106, typeset register map, fully legible; also Appendix 3, PDF p.88);
+# see NAV05.stardata.txt. This scenario keys all 21 star registers (S0-S9 via P<>S), writes the
+# primary bank to a real data card side through the ROM (WDTA + data write), clears the primary
+# bank, reads it back from the card, and runs the full published list from that state.
+# Explicit state: flags 0-3 clear, FIX 1 (manual SET STATUS L05-02), DEG.
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+fix 1
+key DEG
+# Secondary registers S0-S9 (stars 24..51): P<>S, store 0-9, P<>S.
+press 31,42/16,-51
+input 89094.55238
+store 0
+input 43536.15781
+store 1
+input 41856.59664
+store 2
+input 85192.19148
+store 3
+input 56337.23035
+store 4
+input 39743.84219
+store 5
+input 9228.353662
+store 6
+input 64772.70977
+store 7
+input 43175.28825
+store 8
+input 64907.45486
+store 9
+press 31,42/16,-51
+# Primary registers 1-9, A, B (stars 0..23 and 52..56); register 0 = 0.
+input 0
+store 0
+input 0.3393721
+store 1
+input 18941.60088
+store 2
+input 81717.37302
+store 3
+input 72264.47856
+store 4
+input 22270.41177
+store 5
+input 54476.24512
+store 6
+input 46256.79618
+store 7
+input 59588.47426
+store 8
+input 34622.74119
+store 9
+input 82118.25485
+store A
+input 44888.67166
+store B
+# Write the Star Data Card through the ROM (f W/DATA, insert blank card). Side 1 receives the
+# PRIMARY bank; the ROM then prompts "Crd" for side 2 (secondary bank). The harness has only one
+# data-card side file, so side 2 cannot be written: the prompt is cancelled with CLX and the
+# secondary bank S0-S9 stays as keyed above.
+key WRITE
+data write
+expect Crd
+key CLX
+# Clear the primary bank (CLRG) and check it is empty.
+press 31,43/16,-53
+recall A
+expect 0.0
+recall 4
+expect 0.0
+# Read side 1 back (instruction step 1). The ROM again asks "Crd" for side 2; cancel with CLX.
+data read
+expect Crd
+key CLX
+recall A
+expect 82118.3
+recall 4
+expect 72264.5
+recall 1
+expect 0.3
+# Secondary bank still holds the keyed values.
+press 31,42/16,-51
+recall 9
+expect 64907.5
+recall 0
+expect 89094.6
+press 31,42/16,-51
+# Step 3 (PDF p.37): f a toggles printing; with flag 0 clear the first press shows 0 = no print,
+# so the program halts (F0? R/S, steps 213-214) after each list value.
+key a
+expect 0.
+# Step 4: L ENTER lambda A (38 N, 32 W keyed as "38 ENTER 32 A" in the published example).
+input 38
+key ENTER
+input 32
+key A
+# Step 5 (dusk): 1975 ENTER 6 ENTER 19 E. GMT at dusk 22.03 is printed only (PRTX step 112,
+# the program continues); see NAV05.outputs. Then the list: star # (DSP0), Hc (DSP2), Zn (DSP1).
+input 1975
+key ENTER
+input 6
+key ENTER
+input 19
+key E
+wait 20000000
+expect 53.
+key RS
+wait 10000000
+expect 19.24
+key RS
+wait 10000000
+expect 47.5
+key RS
+wait 10000000
+expect 51.
+key RS
+wait 10000000
+expect 7.21
+key RS
+wait 10000000
+expect 84.3
+key RS
+wait 10000000
+expect 49.
+key RS
+wait 10000000
+expect 36.53
+key RS
+wait 10000000
+expect 65.7
+key RS
+wait 10000000
+expect 46.
+key RS
+wait 10000000
+expect 36.24
+key RS
+wait 10000000
+expect 102.8
+key RS
+wait 10000000
+expect 42.
+key RS
+wait 10000000
+expect 16.54
+key RS
+wait 10000000
+expect 145.0
+key RS
+wait 10000000
+expect 41.
+key RS
+wait 10000000
+expect 67.18
+key RS
+wait 10000000
+expect 112.0
+key RS
+wait 10000000
+expect 40.
+key RS
+wait 10000000
+expect 53.24
+key RS
+wait 10000000
+expect 6.3
+key RS
+wait 10000000
+expect 37.
+key RS
+wait 10000000
+expect 70.22
+key RS
+wait 10000000
+expect 163.9
+key RS
+wait 10000000
+expect 34.
+key RS
+wait 10000000
+expect 78.52
+key RS
+wait 10000000
+expect 352.1
+key RS
+wait 10000000
+expect 33.
+key RS
+wait 10000000
+expect 40.23
+key RS
+wait 10000000
+expect 190.8
+key RS
+wait 10000000
+expect 32.
+key RS
+wait 10000000
+# ERRATUM (root-accepted; README.md): manual prints Alioth Hc 66.57 (PDF p.39). The value
+# computed independently from the manual's own star table (dec N56, SHA 167) is 68.57,
+# which the ROM shows on both models. The computed value is asserted.
+expect 68.57
+key RS
+wait 10000000
+expect 334.0
+key RS
+wait 10000000
+expect 29.
+key RS
+wait 10000000
+expect 30.04
+key RS
+wait 10000000
+# ERRATUM (root-accepted; README.md): manual prints Gienah Zn 206.2 (PDF p.39). The value
+# computed independently from the star table (dec S17, SHA 176) is 208.2, as on both ROMs.
+expect 208.2
+key RS
+wait 10000000
+expect 28.
+key RS
+wait 10000000
+expect 53.22
+key RS
+wait 10000000
+expect 240.0
+key RS
+wait 10000000
+expect 27.
+key RS
+wait 10000000
+expect 54.21
+key RS
+wait 10000000
+expect 326.4
+key RS
+wait 10000000
+expect 26.
+key RS
+wait 10000000
+expect 32.57
+key RS
+wait 10000000
+expect 258.9
+key RS
+wait 10000000
+expect 25.
+key RS
+wait 10000000
+expect 11.45
+key RS
+wait 10000000
+expect 248.6
+key RS
+wait 10000000
+expect 21.
+key RS
+wait 10000000
+expect 14.23
+key RS
+wait 10000000
+expect 294.5
+key RS
+wait 10000000
+expect 12.
+key RS
+wait 10000000
+expect 5.05
+key RS
+wait 10000000
+expect 327.9
+key RS
+wait 10000000
+expect 3.
+key RS
+wait 10000000
+expect 5.25
+key RS
+wait 10000000
+expect 10.7
+key RS
+wait 10000000
+expect 0.
+key RS
+wait 10000000
+expect 38.00
+key RS
+wait 10000000
+expect 360.0
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 1
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

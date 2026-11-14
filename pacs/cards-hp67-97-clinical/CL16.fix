@@ -1,0 +1,3 @@
+# Clinical Pac CL1-16A, Example 1 (PDF 91): 3.4 keyed again for the f B correction.
+input 3.4
+expect 3.4

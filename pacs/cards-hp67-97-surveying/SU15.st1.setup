@@ -1,0 +1,12 @@
+# Earthwork Example 1 (PDF 97): f a -> 0.00, f b -> 1.00 (cu. yd.), C -> 0.00, then 0 (B next).
+fix 2
+key DEG
+clearflag 1
+key a
+expect 0.00
+setflag 0
+key b
+expect 1.00
+key C
+expect 0.00
+input 0

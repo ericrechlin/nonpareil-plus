@@ -1,0 +1,8 @@
+# Example 2 (PDF page 37). CHAINED: the BSA comes from Body Surface Area (CL1-04A);
+# its published display 2.15 is keyed via instruction step 6 (BSA STO A, PDF page 36).
+expect 10142.05
+input 2.15
+store A
+key b
+expect 2.15
+input 2.7

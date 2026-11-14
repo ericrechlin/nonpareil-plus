@@ -1,0 +1,9 @@
+# Surveying PDF82: A (start), then T 88 ENTER P 20 before B.
+fix 4
+key DEG
+key A
+expect 0.0150
+input 88
+key ENTER
+input 20
+expect 20.

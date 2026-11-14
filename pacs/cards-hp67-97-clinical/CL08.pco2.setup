@@ -1,0 +1,4 @@
+# Clinical Pac PDF 49: PCO2 = 51 (ENTER only to give the setup an expect; B uses X).
+input 51
+key ENTER
+expect 51.00

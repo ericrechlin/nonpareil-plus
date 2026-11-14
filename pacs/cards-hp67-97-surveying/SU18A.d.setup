@@ -1,0 +1,9 @@
+# PDF 117: C computes x, y (y differs from the published value in the last digit on this ROM,
+# see SU18A.notes.md): y checked at 2 decimals, x at full precision from R8; D next.
+key C
+wait 30000000
+fix 2
+expect 2357247.28
+fix 4
+recall 8
+expect 349231.2941

@@ -1,0 +1,37 @@
+# Surveying Pac PDF pages 78-79 (manual 11-03/11-04): Three Wire Leveling example.
+# EL1 5280.0; station 1 BS 8.266/8.105/7.940, FS 3.491/3.320/3.152;
+# station 2 BS 8.119/7.329/6.535, FS 5.221/4.435/3.654.
+key DEG
+key A
+expect 0.0000
+input 5280
+key b
+expect 5280.0000
+input 8.266
+key ENTER
+input 8.105
+key ENTER
+input 7.94
+key c
+input 3.491
+key ENTER
+input 3.32
+key ENTER
+input 3.152
+key d
+expect 5284.7827
+input 8.119
+key ENTER
+input 7.329
+key ENTER
+input 6.535
+key c
+input 5.221
+key ENTER
+input 4.435
+key ENTER
+input 3.654
+key d
+expect 5287.6737
+key e
+expect 381.6000

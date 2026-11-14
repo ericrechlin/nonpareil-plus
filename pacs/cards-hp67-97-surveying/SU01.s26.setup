@@ -1,0 +1,9 @@
+# Inverse example, PDF page 16 (manual 01-09).
+# Flag 1 set: f b gives 0.0000 first, repeated to reach the published 1.0000.
+key b
+key b
+expect 1.0000
+input 100
+key ENTER
+input 150
+expect 150.

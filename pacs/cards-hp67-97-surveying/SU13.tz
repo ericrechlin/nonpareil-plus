@@ -1,0 +1,6 @@
+# Surveying PDF86: TZ 5 ENTER COR .0249 CHS before f B.
+input 5
+key ENTER
+input .0249
+key CHS
+expect -.0249

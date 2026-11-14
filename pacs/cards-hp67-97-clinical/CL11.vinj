@@ -1,0 +1,3 @@
+# Clinical Pac CL1-11A, example (PDF 62): volume injected 5 keyed.
+input 5
+expect 5.

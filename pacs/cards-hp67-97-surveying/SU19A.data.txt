@@ -1,0 +1,44 @@
+# Surveying Pac, section 19 data card SU1-19A2 "DATA CARD - GEO TO ALASKA 2-9".
+# Source: listing page L19-03 "Data Card—Geo to Alaska 2-9" (PDF p.174), HP-97 PREG printout of
+#   the primary bank and P⇄S PREG of the secondary bank, printed FIX 9. Read from 800 dpi crops
+#   with per-glyph comparison against digits of known value on the same page (the I row
+#   857636.1683 = published x; the A row 71.00000000 = published phi; the C row 500000.0000).
+#   Glyph key of the HP-97 printer font: 0 = full box with a diagonal stroke, 8 = full box with a
+#   middle bar, 6 = no upper-right stroke.
+# Resolved by zoom (see SU19A.notes.md):
+#   R1 23.60470000 - the 2nd decimal has the upper-right stroke and the diagonal of a 0 (it
+#      matches the four 0s later in the same row); a first 110 dpi reading was 23.66470000.
+#   S9 101.2692785 - the 2nd-last digit has the upper-right stroke and middle bar of an 8 (cf.
+#      the 8 of 857636.1683), unlike the 6 of "2692"; a first reading was 101.2692765.
+#      Supported by data flow: with ...765 the program gives y 6224356.199 (published .322).
+# Values below 1 show at most 9 decimals; hidden 10th significant digits cannot be excluded.
+# Register map (L19-01): R0-R9 C0-C9, S0-S9 C10-C19; A phi, B lambda, C c, D cos² phi, E used,
+#   I x. A-E and I below are left over from the example run (A 71 = phi, C 500000 = zone 6
+#   false easting, I = x) and are overwritten by the program; they are not constants.
+# register  printed value
+0   0.490700000
+1   23.60470000
+2   0.000000046
+3   -0.006814785
+4   -0.000391741
+5   1017862.150
+6   0.003683000
+7   0.020440000
+8   7.834810000
+9   881.5728210
+A   71.00000000
+B   8855.241726
+C   500000.0000
+D   0.105994623
+E   1.166400000
+I   857636.1683
+S0  -0.000185770
+S1  -0.006133306
+S2  -0.000195870
+S3  0.006814785
+S4  24673.67480
+S5  -0.023559000
+S6  4.483386000
+S7  -1053.893943
+S8  193900.0544
+S9  101.2692785

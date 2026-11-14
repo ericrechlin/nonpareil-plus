@@ -1,0 +1,22 @@
+# NAV03 printed-output plan, Example 3 inputs (PDF page 26, manual 03-05).
+# Flag 0 stays set from NAV03.setup; f E is not used here, so flag 1 is cleared again.
+clearflag 1
+fix 4
+input 35
+key ENTER
+input 140.1
+key CHS
+key A
+input 0
+key ENTER
+input 0
+key b
+input 56
+key B
+input 17.8
+key C
+expect 17.8000
+input 3
+key D
+input 7
+expect 7.

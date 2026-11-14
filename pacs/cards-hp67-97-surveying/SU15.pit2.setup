@@ -1,0 +1,16 @@
+# Earthwork Example 2 (PDF 98), section 2: 35 ENTER 25 D, corners 3.4 2.3 2.9 3.1 (f E next).
+# R5 (TOT VOL) after section 1 is the published 616.00.
+recall 5
+expect 616.00
+input 35
+key ENTER
+input 25
+key D
+input 3.4
+key E
+input 2.3
+key E
+input 2.9
+key E
+input 3.1
+key E

@@ -1,0 +1,56 @@
+# Clinical Pac CL1-13A Thyroid Uptake, Example 1 basic procedure (PDF 72) then Example 2 (PDF 73).
+# User instructions PDF 70-72. Example 1's prior-radioactivity correction (75 ENTER 25 f a) needs the decay
+# factor D in register A from Radioactive Decay Corrections (CL1-14A); see CL14.chain-cl13.examples (real card chain).
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+# f d turns printing on (manual SET STATUS has flag 0 ON); instruction step 9 output 1.00 (PDF 70).
+key d
+expect 1.00
+# Example 1 (PDF 72).
+input 10183
+key c
+expect 10183.13
+input 1500
+key A
+expect 1500.00
+input 200
+key B
+expect 1300.00
+input 350
+key C
+expect 350.00
+input 100
+key D
+expect 250.00
+key E
+expect 19.23
+# Example 2 (PDF 73): different standard and dose activities.
+input 11500
+key A
+expect 11500.00
+input 1000
+key B
+expect 10500.00
+input 2650
+key C
+expect 2650.00
+input 500
+key D
+expect 2150.00
+key E
+expect 20.48
+input 14500
+key ENTER
+input 12500
+key b
+expect 23.75
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 2
+key DEG
+setflag 0
+clearflag 1
+clearflag 2
+clearflag 3

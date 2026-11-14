@@ -1,0 +1,9 @@
+# Surveying Pac, Intersections: printed outputs of the bearing-bearing example (PDF page 35).
+# f A: PRST N1,E1,D1,AZ1 (AZ in D.MS); PRST N2,E2,D2,AZ2; PRTX N3; PRTX E3 (E3 left in X).
+# HP-67: passes in the stock np-pac-outputs (STK pause displays + PRTX pauses).
+# HP-97: PRST rows end in the ROM's T/Z/Y/X stack-label glyph (decoded by np-pac-outputs).
+# The first pass wrote these labels as '?' (observer could not decode them yet);
+# each '?' was replaced by the label the ROM printed, in T,Z,Y,X order; numbers unchanged.
+setup SU03.setup
+observe a 350.0000,250.0000,356.2783,45.4550,400.0000,600.0000,219.9897,334.2930,598.5457,505.2631 350.0000T,250.0000Z,356.2783Y,45.4550X,400.0000T,600.0000Z,219.9897Y,334.2930X,598.5457***,505.2631***
+final 505.2631 505.2631

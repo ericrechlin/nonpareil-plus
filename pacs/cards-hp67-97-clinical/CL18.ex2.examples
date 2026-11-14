@@ -1,0 +1,73 @@
+# Clinical Pac CL1-18A t Statistics, Example 2 (t statistic for two means); user instructions
+# PDF 100-101, example statement and keystrokes/outputs PDF 103-104.
+# Manual SET STATUS (PDF 147): flags 0-3 OFF, DEG, FIX 2. Set the flags this scenario depends on.
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+key A
+expect 0.00
+# "If example 1 has not just been run": f A, print on (PDF 103).
+key a
+expect 1.00
+# Men (x values), key D; the display shows i (PDF 103).
+input 13.8
+key D
+expect 1.00
+input 16.9
+key D
+expect 2.00
+input 16.5
+key D
+expect 3.00
+input 17.7
+key D
+expect 4.00
+input 16
+key D
+expect 5.00
+input 17.4
+key D
+expect 6.00
+input 13.4
+key D
+expect 7.00
+input 17.9
+key D
+expect 8.00
+input 15.2
+key D
+expect 9.00
+# 0 f E: d = 0, output 0.00 (PDF 103).
+input 0
+key e
+expect 0.00
+# Women (y values), key D (PDF 104).
+input 11.9
+key D
+expect 1.00
+input 14.4
+key D
+expect 2.00
+input 13.7
+key D
+expect 3.00
+input 16.8
+key D
+expect 4.00
+input 11.7
+key D
+expect 5.00
+input 14.9
+key D
+expect 6.00
+input 12.3
+key D
+expect 7.00
+# E: t = 2.76; R/S: df = 14.00 (PDF 104).
+key E
+expect 2.76
+key RS
+expect 14.00
+# PDF 104 continues with t Distribution (CL1-19A): 14 A 2.76 D -> I(2.76) = 0.98. Chained to another
+# card; checked in CL19 by keying the published t and df.

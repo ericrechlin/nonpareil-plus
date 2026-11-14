@@ -1,0 +1,44 @@
+# Navigation Pac I, program 8, STAR DATA 6 (NAV-08A7), listing PDF pages 124-125.
+# Each star key leaves D (encoded dec) in X and E (encoded SHA) in register E.
+# Expected values: Appendix 1 'contents of the six star cards' (PDF page 85: STO D, STO E).
+# Values where the listing disagrees with Appendix 1 are not expected here (see NAV08.notes.md).
+fix 4
+# Sabik: key a
+key a
+expect -15.6881
+recall E
+expect 102.8508
+# Schedar: key b
+key b
+expect 56.3678
+recall E
+expect 350.3163
+# Shaula: key c
+key c
+expect -37.0831
+# E not checked: listing @9,7,.,CHS,1,2,4,6, Appendix 1 97.1246
+# Sirius: key d
+key d
+expect 2863.3278
+recall E
+expect 1339.0542
+# Spica: key e
+key e
+expect -11.0000
+recall E
+expect 159.1108
+# Suhail: key A
+key A
+expect -43.3069
+recall E
+expect 223.2863
+# Vega: key B
+key B
+expect 38.7539
+recall E
+expect 81.0279
+# Zubenelgenubi: key C
+key C
+expect -15.9142
+recall E
+expect 137.7100

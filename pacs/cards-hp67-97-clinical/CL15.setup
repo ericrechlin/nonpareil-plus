@@ -1,0 +1,22 @@
+# Clinical Pac CL1-15A Radioimmunoassay, example (PDF 83): A, f D print on, f E plot on;
+# NSB replicates 425, 339, 342 keyed with B (echoes checked in CL15.examples); 369 keyed.
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+key A
+key d
+expect 1.00
+key e
+expect 1.00
+input 425
+key B
+expect 1.00
+input 339
+key B
+expect 2.00
+input 342
+key B
+expect 3.00
+input 369
+expect 369.

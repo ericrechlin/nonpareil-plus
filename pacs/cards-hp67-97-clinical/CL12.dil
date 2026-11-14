@@ -1,0 +1,3 @@
+# Clinical Pac CL1-12A, example (PDF 66): standard dilution 20 keyed.
+input 20
+expect 20.

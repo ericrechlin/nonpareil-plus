@@ -1,0 +1,5 @@
+# Clinical Pac PDF 40, Example 1: 506 ml ENTER 240 min, then A is observed.
+input 506
+key ENTER
+expect 506.00
+input 240

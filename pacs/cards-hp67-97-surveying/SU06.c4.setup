@@ -1,0 +1,6 @@
+# PDF page 52: previous C left STA 35700.0000; 100 CHS f C -> -100.0000 (-INT).
+expect 35700.0000
+input 100
+key CHS
+key c
+expect -100.0000

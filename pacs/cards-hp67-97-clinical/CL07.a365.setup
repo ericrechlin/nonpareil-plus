@@ -1,0 +1,4 @@
+# Clinical Pac PDF 44: A365 = .43 (ENTER only to give the setup an expect; A stores X).
+input .43
+key ENTER
+expect 0.43

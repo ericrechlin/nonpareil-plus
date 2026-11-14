@@ -1,0 +1,36 @@
+# Navigation Pac PDF page 47 (manual 07-02), Example: June 19, 1975, DR 38N 32W,
+# HE 10 ft, Sun sight at 16h23m51s GMT, uncorrected (lower limb) altitude 58 06'.
+key DEG
+input 38
+key ENTER
+input 32
+key a
+input 10
+key b
+input 1975
+key ENTER
+input 6
+key ENTER
+input 19
+key A
+# PDF page 46 (manual 07-01), step 4 output column: 360.0 after the date is keyed.
+expect 360.0
+input 16.2351
+key B
+wait 2000000
+# Zn 252.9 is printed only (PRTX); Hc 57.5007 is left in the display.
+expect 57.5007
+input 58.06
+key D
+wait 1000000
+expect -28.0
+recall 7
+# Zn: printed only by B (252.9); R7 holds it and D left DSP1, so the recall shows it.
+expect 252.9
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 1
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

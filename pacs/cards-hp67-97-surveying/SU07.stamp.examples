@@ -1,0 +1,49 @@
+# Surveying Pac, Vertical Curves and Grades (SU1-07A), example PDF pages 58-59.
+# Each expect is a value the manual publishes as printed/paused output that the
+# program also leaves in the display when it stops.
+fix 2
+# PDF 58: 1424.08 CHS ENTER 104.77 ENTER 5.1 CHS ENTER 2.4 B
+#   -> -1424.08 PI, 104.77 ELI, -5.10 G1, 2.40 Gn (display left: 104.77)
+input 1424.08
+key CHS
+key ENTER
+input 104.77
+key ENTER
+input 5.1
+key CHS
+key ENTER
+input 2.4
+key B
+wait 5000000
+expect 104.77
+# PDF 59: 400 C -> 1224.08 PC, 114.97 EL1 (display left: 1224.08)
+input 400
+key C
+wait 5000000
+expect 1224.08
+# PDF 59: 1300 E -> 1300.00 STA, 111.64 EL
+input 1300
+key E
+wait 5000000
+expect 111.64
+# PDF 59: 100 f D (auto-pause) -> ... 1624.08 STA, 109.57 EL
+input 100
+key d
+wait 40000000
+expect 109.57
+# PDF 59: f C -> 1496.08 STA0, 108.03 EL0
+key c
+wait 5000000
+expect 108.03
+# PDF 59: 109 D -> 109.00 EL, 1597.59 STA, 1394.57 STA
+input 109
+key D
+wait 5000000
+expect 1394.57
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 2
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

@@ -1,0 +1,4 @@
+# Clinical Pac PDF 44: A450 = .39 (ENTER only to give the setup an expect; C stores X).
+input .39
+key ENTER
+expect 0.39

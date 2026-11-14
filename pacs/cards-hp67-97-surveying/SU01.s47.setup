@@ -1,0 +1,14 @@
+# f e ends with PRST (rows labelled T/Z/Y/X, not decodable by the paper observer): run it as a scenario step.
+# Segment area -21232.0314 (printed) is checked via register 5 (Curve Area), then cleared from X.
+input 44
+key ENTER
+input 761.2
+key CHS
+key e
+wait 20000000
+expect -761.2000
+recall 5
+expect -21232.0314
+key CLX
+input 116.3142
+expect 116.3142

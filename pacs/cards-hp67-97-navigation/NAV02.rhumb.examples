@@ -1,0 +1,38 @@
+clearflag 0
+# NAV02 single rhumb line course, PDF page 20 (manual 02-09), Atico -> San Antonio.
+# Flag 0 is cleared explicitly (card status has F0 ON), so each output stops at step 117 R/S
+# and R/S continues. Exact published keystrokes: RCL E, ->HMS (press 32,74/16,35), C, D.
+# Earlier stand-ins: recall E / store 6 (passed) and keying -1.59 through C, which is NOT
+# equivalent (R6 = -1.983333333 vs RE = -1.983333340) and failed with -33.3460 for -33.3500.
+key DEG
+input 16.14
+key CHS
+key ENTER
+input 73.37
+key a
+input 33.35
+key CHS
+key ENTER
+input 71.38
+key A
+key B
+expect 1046.5098
+key RS
+expect 174.4801
+key RS
+recall E
+press 32,74/16,35
+key C
+key D
+expect -16.1400
+key RS
+expect 73.3700
+key RS
+expect 174.
+key RS
+expect 1047.
+key RS
+expect -33.3500
+key RS
+expect 71.3800
+key RS

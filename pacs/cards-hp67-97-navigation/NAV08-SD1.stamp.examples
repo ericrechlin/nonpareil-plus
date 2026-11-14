@@ -1,0 +1,62 @@
+# Navigation Pac I, program 8, STAR DATA 1 (NAV-08A2), listing PDF pages 114-115.
+# Each star key leaves D (encoded dec) in X and E (encoded SHA) in register E.
+# Expected values: Appendix 1 'contents of the six star cards' (PDF page 85: STO D, STO E).
+# Values where the listing disagrees with Appendix 1 are not expected here (see NAV08.notes.md).
+fix 4
+# Acamar: key a
+key a
+expect -40.4281
+recall E
+expect 315.7288
+# Achernar: key b
+key b
+# D not checked: listing -57.3939, Appendix 1 -57.3959
+recall E
+expect 335.8596
+# Acrux: key c
+key c
+expect -62.9275
+recall E
+expect 173.7850
+# Adhara: key d
+key d
+expect -28.9289
+recall E
+expect 255.6483
+# Aldebaran: key e
+key e
+expect 16.4483
+recall E
+expect 291.4650
+# Alioth: key A
+key A
+expect 56.1278
+recall E
+expect 166.8325
+# Alkaid: key B
+key B
+expect 49.4675
+recall E
+expect 153.4200
+# AlNair: key C
+key C
+expect -47.1119
+recall E
+expect 28.4283
+# Alnilam: key D
+key D
+expect -1.2203
+recall E
+expect 276.3400
+# Alphard: key E
+key E
+expect -8.5233
+recall E
+expect 218.4842
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 2
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

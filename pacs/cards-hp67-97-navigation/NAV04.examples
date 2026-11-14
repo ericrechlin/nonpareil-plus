@@ -1,0 +1,38 @@
+# Navigation Pac I, program 4: Velocity Triangle and Course to Steer (NAV-04A).
+# Example, PDF pages 30-31 (manual 04-03/04-04): vessel at 45°N 124°40'W making
+# 6 kn through the water, destination 44°40'N 124°10'W, variation 20.5 E,
+# deviation 0, current 2 kn setting 090.
+# Manual SET STATUS (L04-02): flags 0-3 OFF, DEG, FIX 2. The program tests
+# flag 2 (step 070, set by 161/164) and flag 3 (steps 008/039/058), so both are
+# cleared explicitly; FIX 2 is set explicitly.
+clearflag 2
+clearflag 3
+fix 2
+key DEG
+input 20.5
+key ENTER
+input 0
+key a
+input 45
+key ENTER
+input 124.40
+key d
+input 44.40
+key ENTER
+input 124.10
+key D
+key e
+expect 29.20
+key RS
+expect 133.23
+input 90
+key ENTER
+input 2
+key B
+input 6
+key E
+expect 125.93
+key RS
+expect 4.00
+key RS
+expect 7.30

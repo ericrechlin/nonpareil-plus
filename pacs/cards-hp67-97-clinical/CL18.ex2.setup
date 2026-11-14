@@ -1,0 +1,12 @@
+# Clinical Pac CL1-18A, Example 2 (PDF 103): initialize (A, 0.00), print on (f A, 1.00), first male
+# value 13.8 keyed. Manual SET STATUS: flags 0-3 OFF, FIX 2.
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+key A
+expect 0.00
+key a
+expect 1.00
+input 13.8
+expect 13.8

@@ -1,0 +1,57 @@
+# Surveying Pac, Coordinate Transformation (SU1-16A).
+# Example, PDF pages 102-103 (manual 16-01/16-02). The listing's SET STATUS is FIX 4, but every
+# published display/printout of this example has 3 decimals, so the scenario sets FIX 3 (the
+# display mode the manual's example was run in) to compare with the published values.
+# E toggles print/pause (flag 1 set = off); clearflag 1 so the first E gives the published 0.000
+# (manual footnote: "If you don't get the output shown, repeat this step").
+key DEG
+fix 3
+clearflag 1
+key e
+expect 0.000
+key E
+expect 0.000
+# Points known in both systems: system 1 then system 2 for each (A); display = point number.
+input 150
+key ENTER
+input 400
+key A
+expect 1.000
+input 100
+key ENTER
+input 350
+key A
+expect 1.000
+input 224.54
+key ENTER
+input 561.673
+key A
+expect 2.000
+input 165.977
+key ENTER
+input 515.353
+key A
+expect 2.000
+# Compute the transformation, then E -> 1.000 (print/pause on).
+key B
+key E
+expect 1.000
+# Point 3 system 1 -> system 2: N2 302.699, E2 429.427 (E2 left in X).
+input 356.577
+key ENTER
+input 468.71
+key A
+expect 429.427
+# Point 4 system 2 -> system 1 (f A): N1 232.414, E1 307.327 (E1 left in X).
+input 187.151
+key ENTER
+input 261.767
+key a
+expect 307.327
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 4
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

@@ -1,0 +1,30 @@
+# Navigation Pac PDF page 11 (manual 01-02).
+# Example 2: Cupertino -> Corvallis, same zone, 597 mi at 50, depart .1440 -> arrive 1.0236.
+key DEG
+input 8
+key a
+input 8
+key A
+input 597
+key B
+input 50
+key C
+input .1440
+key D
+key E
+expect 1.0236
+# Example 1 (Los Angeles -> Honolulu): ZDd 8, ZDa 10, 17 kn, arrive 25.12 -> depart 20.0901.
+# Its distance 2124.6341 is NAV02's published output; here it is keyed through B
+# (documented step 3 input) instead of being left in the registers by NAV02.
+input 8
+key a
+input 10
+key A
+input 17
+key C
+input 25.12
+key E
+input 2124.6341
+key B
+key D
+expect 20.0901

@@ -1,0 +1,4 @@
+# Surveying PDF86-87 sight 3: ZA 62.5920 CHS before E.
+input 62.5920
+key CHS
+expect -62.5920

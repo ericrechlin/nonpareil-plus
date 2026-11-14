@@ -1,0 +1,5 @@
+# Surveying PDF84 position 1 foresight: FD 86.0137 ENTER FR 39 before f C.
+input 86.0137
+key ENTER
+input 39
+expect 39.

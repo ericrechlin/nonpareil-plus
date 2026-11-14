@@ -1,0 +1,7 @@
+# Surveying Pac SU1-04A, example 2 (PDF page 40): D = 57.1745 (CHS A), Δ = 85.5637 (B).
+input 57.1745
+key CHS
+key A
+expect 99.9999
+input 85.5637
+key B

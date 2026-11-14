@@ -1,0 +1,26 @@
+# Navigation Pac PDF page 55 (manual 09-02), Example 1: stationary fix, San Luis Obispo Bay.
+# White Rock 35.0948 N 120.4231 W bearing 346; Howell Rock 35.0932 N 120.4338 W bearing 318.9.
+key DEG
+input 35.0948
+key ENTER
+input 120.4231
+key A
+input 346
+key RS
+input 35.0932
+key ENTER
+input 120.4338
+key B
+input 318.9
+key RS
+key D
+expect 35.0758
+key RS
+expect 120.4157
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 4
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

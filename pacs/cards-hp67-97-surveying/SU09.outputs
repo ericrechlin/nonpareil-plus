@@ -1,0 +1,4 @@
+# Surveying Pac PDF page 69 (manual 09-02): D prints HD, AZ (D.MS), NP, EP, ELP.
+setup SU09.setup
+observe D 167.8827,182.5931,-67.6539,141.2373,3472.9148 167.8827***,182.5931***,-67.6539***,141.2373***,3472.9148***
+final 3472.9148 3472.9148

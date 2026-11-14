@@ -1,0 +1,5 @@
+# PDF page 29: previous A left Point 2 (manual "2.000"); key point 3.
+expect 2.0000
+input 203.5657
+key ENTER
+input 570.0939

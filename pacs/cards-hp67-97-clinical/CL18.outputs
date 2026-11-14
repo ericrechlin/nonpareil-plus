@@ -1,0 +1,22 @@
+# CL18 t Statistics, Example 1 (paired t) printed outputs (PDF 101-102, manual 18-04/18-05).
+setup CL18.setup
+observe B 17.60,17.40,1.00 17.60***,17.40***
+setup CL18.p2
+observe B 13.00,12.90,2.00 13.00***,12.90***
+setup CL18.p3
+observe B 15.30,15.20,3.00 15.30***,15.20***
+setup CL18.p4
+observe b 15.30,15.20,2.00 15.30***,15.20***
+setup CL18.p5
+observe B 15.30,15.30,3.00 15.30***,15.30***
+setup CL18.p6
+observe B 15.00,15.20,4.00 15.00***,15.20***
+setup CL18.p7
+observe B 15.00,15.00,5.00 15.00***,15.00***
+setup CL18.p8
+observe B 14.60,14.50,6.00 14.60***,14.50***
+final 6.00 6.00
+observe C 0.60 0.60***
+final 0.60 0.60
+observe RS 5.00,0.03,0.14 5.00***,0.03***,0.14***
+final 0.14 0.14

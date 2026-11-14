@@ -1,0 +1,5 @@
+# PDF page 91: 1100 ENTER 800 (then B).
+input 1100
+key ENTER
+expect 1100.0000
+input 800

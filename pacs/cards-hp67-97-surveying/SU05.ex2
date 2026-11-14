@@ -1,0 +1,8 @@
+# Surveying Pac SU1-05A, example 2 (PDF page 48): PC = 785.4 (A), R = 458.366 (f B), then Δ keyed.
+input 785.4
+key A
+expect 785.4000
+input 458.366
+key b
+input 35.3
+expect 35.3

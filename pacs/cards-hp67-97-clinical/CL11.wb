@@ -1,0 +1,3 @@
+# Clinical Pac CL1-11A, example (PDF 62): whole blood counts 837 keyed.
+input 837
+expect 837.

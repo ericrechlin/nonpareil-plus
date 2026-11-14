@@ -1,0 +1,15 @@
+# Navigation Pac PDF page 75 (manual 12-04), Example 4: anchored 2015 FEET from a lighthouse,
+# sextant altitude 1 15'.2 -> H 44.08 ft.
+# The manual keys "2015 ENTER 1.1512 E", but step 5 of the instructions (PDF page 74) and the
+# program (steps 092-100: HMS-> TAN x 6076 x) take D in nautical miles. Keyed literally, the
+# ROM shows 267858.88 (= 44.08 x 6076); see NAV13.notes.md. This scenario keys the documented
+# unit instead: 2015 ft converted to n.mi. on the keyboard (2015 / 6076), not a published value.
+key DEG
+input 2015
+key ENTER
+input 6076
+key DIV
+key ENTER
+input 1.1512
+key E
+expect 44.08

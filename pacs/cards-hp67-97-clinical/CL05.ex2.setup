@@ -1,0 +1,11 @@
+# CL05 Urea Clearance, Example 2 (PDF page 37). Manual status (L05-02): flag 0 ON,
+# flags 1-3 OFF, DEG, FIX 2; set explicitly. f A is instruction step 2 (PDF page 35).
+setflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+key DEG
+fix 2
+key a
+expect 0.00
+input 10142

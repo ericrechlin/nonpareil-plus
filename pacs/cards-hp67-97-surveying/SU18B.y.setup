@@ -1,0 +1,4 @@
+# PDF 118: y 2357247.284 (B next). R8 holds x after A.
+recall 8
+expect 349231.2941
+input 2357247.284

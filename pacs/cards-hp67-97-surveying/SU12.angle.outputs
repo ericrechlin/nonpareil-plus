@@ -1,0 +1,15 @@
+# Surveying Pac PDF page 84 (manual 12-03): Field Angle Check example, all printed values.
+setup SU12.fa.setup
+observe b 0.0007,10.0000 0.0007***,10.0000***
+setup SU12.fa.f1
+observe c 86.0137,39.0000,86.0130 86.0137***,39.0000***,86.0130***
+setup SU12.fa.b2
+observe b 11.0021,26.0000 11.0021***,26.0000***
+setup SU12.fa.f2
+observe c 97.0155,57.0000,86.0133 97.0155***,57.0000***,86.0133***
+setup SU12.fa.b3
+observe b 22.0103,4.0000 22.0103***,4.0000***
+setup SU12.fa.f3
+observe c 108.0233,29.0000,86.0127 108.0233***,29.0000***,86.0127***
+observe d 86.0130 86.0130***
+final 86.0130 86.0130

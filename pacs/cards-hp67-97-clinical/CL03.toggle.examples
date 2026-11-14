@@ -1,0 +1,9 @@
+# CL03 LDH Isoenzymes, instruction steps 4-5 (PDF page 27, manual 03-02):
+# f D turns the print function off (0.00) and back on (1.00).
+setflag 0
+key DEG
+fix 2
+key d
+expect 0.00
+key d
+expect 1.00

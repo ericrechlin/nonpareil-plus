@@ -1,0 +1,9 @@
+# NAV05 printed outputs, Example 1 (PDF pages 38-40). GMT at dusk 22.03 is printed by PRTX at
+# step 112 and the program continues; in no-print mode it halts at the first star (53., Deneb).
+setup NAV05.setup
+observe E 22.03,53. 22.03***,53.***
+final 53. 53.
+observe RS 19.24 19.24***
+final 19.24 19.24
+observe RS 47.5 47.5***
+final 47.5 47.5

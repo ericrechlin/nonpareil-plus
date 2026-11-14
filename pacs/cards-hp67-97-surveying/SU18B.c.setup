@@ -1,0 +1,3 @@
+# PDF 118: C next. R9 holds y after B.
+recall 9
+expect 2357247.284

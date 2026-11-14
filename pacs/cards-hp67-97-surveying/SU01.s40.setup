@@ -1,0 +1,5 @@
+# Slope Distance Reduction example, PDF page 21 (manual 01-14). HD 104.6681 is the stop display (LBL D prints only angle and SD).
+input 104.74
+key ENTER
+input 87.5237
+expect 87.5237

@@ -1,0 +1,32 @@
+# CL03 LDH Isoenzymes example (PDF page 28, manual 03-03): A, patient 10183 f C, five LDH counts.
+# Manual status (L03-02): flag 0 ON (print), flags 1-3 OFF, DEG, FIX 2; set explicitly.
+setflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+key DEG
+fix 2
+key A
+expect 0.00
+input 10183
+key c
+expect 10183.03
+input 95
+key B
+expect 1.00
+input 120
+key B
+expect 2.00
+input 85
+key B
+expect 3.00
+input 15
+key B
+expect 4.00
+input 22
+key B
+expect 5.00
+# C (PDF page 29) prints 28.19, 35.61, 25.22, 4.45, 6.53 and ends in "Error":
+# printed only here; checked by CL03.outputs (np-pac-outputs).
+# The following CLX step (PDF page 29, published 0.00) is in CL03.clx.examples
+# (negative evidence: the ROM shows 6.53 after one CLX).

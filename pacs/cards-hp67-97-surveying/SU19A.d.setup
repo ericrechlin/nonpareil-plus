@@ -1,0 +1,3 @@
+# PDF 124: D next (x, y). R B holds lambda = 155 after C.
+recall B
+expect 155.0000

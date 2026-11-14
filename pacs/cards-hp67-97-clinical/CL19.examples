@@ -1,0 +1,44 @@
+# Clinical Pac CL1-19A t Distribution; user instructions and Examples 1-2 PDF 108 (manual 19-03).
+# Manual SET STATUS (PDF 149): flags 0-3 OFF, DEG, FIX 2. Set the flags this scenario depends on.
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+# Steps 2-3 (PDF 108): E turns printing on (1.00), E again turns it off (0.00). The examples run with
+# printing off (inputs are shown without ***).
+key E
+expect 1.00
+key E
+expect 0.00
+# Example 1 (PDF 108): 9 A -> 9.00; 1.6 B -> f(x) 0.11; 1.6 C -> P(x) 0.93.
+input 9
+key A
+expect 9.00
+input 1.6
+key B
+expect 0.11
+input 1.6
+key C
+expect 0.93
+# Example 2 (PDF 108): 11 A -> 11.00; 1.83 D -> I(x) 0.91.
+input 11
+key A
+expect 11.00
+input 1.83
+key D
+expect 0.91
+# Chained from t Statistics (CL1-18A) Example 1 (PDF 102): 5 A .60 D -> I(0.60) = 0.43.
+# The published t and df are keyed here.
+input 5
+key A
+expect 5.00
+input .60
+key D
+expect 0.43
+# Chained from t Statistics (CL1-18A) Example 2 (PDF 104): 14 A 2.76 D -> I(2.76) = 0.98.
+input 14
+key A
+expect 14.00
+input 2.76
+key D
+expect 0.98

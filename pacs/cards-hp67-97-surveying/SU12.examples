@@ -1,0 +1,27 @@
+# Surveying Pac PDF pages 82-83 (manual 12-01/12-02): Taping Reduction example.
+# Stored constants, T = 88 F, P = 20 lb; 1) HD 100; 2) SD 100, dEL -3.75;
+# then standard tension P0 = 35 (STO 0) and 3) SD 77.458, ZA 88 05 43.
+key DEG
+key A
+expect 0.0150
+input 88
+key ENTER
+input 20
+key B
+input 100
+key C
+expect 99.9895
+input 100
+key ENTER
+input 3.75
+key CHS
+key D
+expect 199.9086
+input 35
+store 0
+expect 35.0000
+input 77.458
+key ENTER
+input 88.0543
+key E
+expect 277.3229

@@ -1,0 +1,25 @@
+setup CL09.setup
+observe A 40.00 40.00***
+setup CL09.pco2
+observe B 45.00 45.00***
+setup CL09.ph
+observe C 7.35 7.35***
+final 7.35 7.35
+setup CL09.po2
+observe D 75.00,90.92 75.00***,90.92***
+final 90.92 90.92
+setup CL09.hgb
+observe E 16.00,19.68 16.00***,19.68***
+final 19.68 19.68
+observe e 10183.09,40.00,45.00,7.35,75.00,90.92,16.00,19.68 10183.09***,40.00***,45.00***,7.35***,75.00***,90.92***,16.00***,19.68***
+setup CL09.ptnt2
+observe c 10184.09 10184.09***
+setup CL09.pao2
+observe D -103.00,97.72 -103.00***,97.72***
+final 97.72 97.72
+setup CL09.hgb2
+observe E 14.50,19.31 14.50***,19.31***
+final 19.31 19.31
+setup CL09.known
+observe E 92.00,16.00,20.04 92.00***,16.00***,20.04***
+final 20.04 20.04

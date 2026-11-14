@@ -1,0 +1,62 @@
+# Navigation Pac I, program 8, STAR DATA 4 (NAV-08A5), listing PDF pages 120-121.
+# Each star key leaves D (encoded dec) in X and E (encoded SHA) in register E.
+# Expected values: Appendix 1 'contents of the six star cards' (PDF page 85: STO D, STO E).
+# Values where the listing disagrees with Appendix 1 are not expected here (see NAV08.notes.md).
+fix 4
+# Gacrux: key a
+key a
+expect -56.9400
+recall E
+expect 172.6413
+# Gienah: key b
+key b
+expect -17.3700
+recall E
+expect 176.4479
+# Hadar: key c
+key c
+expect -60.2244
+recall E
+expect 149.5950
+# Hamal: key d
+key d
+expect 23.3167
+recall E
+expect 328.6450
+# KausAustralis: key e
+key e
+expect -34.4011
+recall E
+expect 84.4717
+# Kochab: key A
+key A
+expect 74.2822
+recall E
+expect 137.3058
+# Markab: key B
+key B
+expect 15.0381
+recall E
+expect 14.1967
+# Menkar: key C
+key C
+expect 3.9692
+recall E
+expect 314.8358
+# Menkent: key D
+key D
+expect 683.7817
+recall E
+expect 1228.7875
+# Miaplacidus: key E
+key E
+expect -69.5894
+recall E
+expect 221.7829
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 2
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

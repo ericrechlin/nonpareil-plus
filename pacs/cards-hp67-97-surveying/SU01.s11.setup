@@ -1,0 +1,4 @@
+# Manual: R-down R-down brings the closing coordinates back (display 500.0000).
+press 35,53/-31
+press 35,53/-31
+expect 500.0000

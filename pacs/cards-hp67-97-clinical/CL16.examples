@@ -1,0 +1,84 @@
+# Clinical Pac CL1-16A Basic Statistics; user instructions PDF 89-90.
+# Manual SET STATUS: flags 0-3 OFF, DEG, FIX 2.
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+# Example 1 (PDF 90-91): A -> 0.00; f A print on -> 1.00.
+key A
+expect 0.00
+key a
+expect 1.00
+input 13.8
+key B
+expect 1.00
+input 16.9
+key B
+expect 2.00
+input 16.5
+key B
+expect 3.00
+input 17.7
+key B
+expect 4.00
+input 16
+key B
+expect 5.00
+input 17.4
+key B
+expect 6.00
+# 3.4 entered in error (k = 7), corrected with f B (PDF 91).
+input 3.4
+key B
+expect 7.00
+input 3.4
+key b
+expect 6.00
+input 13.4
+key B
+expect 7.00
+input 17.9
+key B
+expect 8.00
+input 15.2
+key B
+expect 9.00
+# D: mean 16.09 and s 1.65 printed; s left in X (PDF 91).
+key D
+expect 1.65
+# E: standard error 0.55 and C.V. 10.23 printed; C.V. left in X (PDF 91).
+key E
+expect 10.23
+# Example 2 (PDF 91): A -> 0.00; f A print off -> 0.00 (print was on from Example 1).
+key A
+expect 0.00
+key a
+expect 0.00
+input 5
+key ENTER
+input 18
+key C
+expect 1.00
+input 9
+key ENTER
+input 19
+key C
+expect 2.00
+input 13
+key ENTER
+input 20
+key C
+expect 3.00
+input 7
+key ENTER
+input 21
+key C
+expect 4.00
+input 1
+key ENTER
+input 22
+key C
+expect 5.00
+# D: mean 19.71 and s 1.05 printed; s left in X (PDF 91).
+key D
+expect 1.05

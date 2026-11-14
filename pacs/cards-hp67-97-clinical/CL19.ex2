@@ -1,0 +1,6 @@
+# Clinical Pac CL1-19A, Example 2 (PDF 108): 11 A -> 11.00, x = 1.83 keyed.
+input 11
+key A
+expect 11.00
+input 1.83
+expect 1.83

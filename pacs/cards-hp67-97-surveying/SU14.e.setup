@@ -1,0 +1,4 @@
+# PDF page 91: 27000 (then E). ENTER only to get a checkable display; E uses X only.
+input 27000
+key ENTER
+expect 27000.0000

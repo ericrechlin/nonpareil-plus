@@ -1,0 +1,7 @@
+# CL03 LDH Isoenzymes reprint (f E), PDF page 29. The manual presses C, CLX, f E;
+# here f E follows the same inputs directly (C changes no register, and its F2?
+# test clears flag 2), because the published single CLX does not reproduce on the
+# ROM (see CL03.clx.examples and CL03.notes.md).
+setup CL03.setup
+observe e 10183.03,95.00,120.00,85.00,15.00,22.00,28.19,35.61,25.22,4.45,6.53 10183.03***,95.00***,120.00***,85.00***,15.00***,22.00***,28.19***,35.61***,25.22***,4.45***,6.53***
+final Error Error.

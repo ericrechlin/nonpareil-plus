@@ -1,0 +1,3 @@
+# Clinical Pac CL1-17A, example (PDF 96): observed count 8 keyed.
+input 25560
+expect 25560.

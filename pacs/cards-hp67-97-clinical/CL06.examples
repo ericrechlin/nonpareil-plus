@@ -1,0 +1,46 @@
+# Clinical Pac PDF 39-40 (manual 06-02, 06-03): Creatinine Clearance examples.
+# Flags set explicitly: F0 (print) on, F2 (BSA correction) off, as in the SET STATUS.
+fix 2
+setflag 0
+clearflag 2
+# Step 2 (PDF 39): f A initializes, output 0.00.
+key a
+expect 0.00
+# Example 1 (PDF 40): patient 10095, 506 ml over 240 min, U 43.4, P 0.91, no BSA correction.
+input 10095
+key c
+expect 10095.06
+input 506
+key ENTER
+input 240
+key A
+expect 2.11
+input 43.4
+key C
+expect 43.40
+input .91
+key D
+expect 100.55
+# Example 2 (PDF 40): patient 10124, BSA 1.56 m2, flow 1.81 ml/min, U 46.5, P 1.03, corrected.
+input 10124
+key c
+expect 10124.06
+input 1.56
+store A
+expect 1.56
+key b
+expect 1.56
+input 1.81
+key B
+expect 2.01
+input 46.5
+key C
+expect 46.50
+input 1.03
+key D
+expect 90.62
+# Steps 4-5 (PDF 39): f D turns printing off (0.00) and back on (1.00).
+key d
+expect 0.00
+key d
+expect 1.00

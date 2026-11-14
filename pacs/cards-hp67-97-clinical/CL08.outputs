@@ -1,0 +1,20 @@
+setup CL08.setup
+observe c 10183.08 10183.08***
+setup CL08.bt.setup
+observe A 40.00 40.00***
+final -3.00 -3.00
+setup CL08.pco2.setup
+observe B 51.00 51.00***
+final 44.73 44.73
+setup CL08.ph.setup
+observe C 7.31 7.31***
+final 7.35 7.35
+observe D 25.44 25.44***
+final 25.44 25.44
+setup CL08.hgb.setup
+observe E 16.00,-1.21 16.00***,-1.21***
+final -1.21 -1.21
+observe RS 24.07 24.07***
+final 24.07 24.07
+observe e 10183.08,40.00,51.00,7.31,25.44,16.00,-1.21,24.07 10183.08***,40.00***,51.00***,7.31***,25.44***,16.00***,-1.21***,24.07***
+final 24.07 24.07

@@ -1,0 +1,4 @@
+# PDF 124: lambda 155 (C next). R A holds phi = 71 after B.
+recall A
+expect 71.0000
+input 155

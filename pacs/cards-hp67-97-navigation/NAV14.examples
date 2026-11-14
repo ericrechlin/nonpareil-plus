@@ -1,0 +1,48 @@
+# Navigation Pac PDF pages 82-83 (manual 14-03/14-04), Example, first column (0800).
+# Sa 15.10, S 5.20, Wa 33.30, heel 30.00 -> prints MW 11.71, displays Wt 47.4.
+key DEG
+input 15.10
+key ENTER
+input 5.20
+key ENTER
+input 33.30
+key ENTER
+input 30.00
+key A
+wait 2000000
+expect 47.4
+# Cc 77, Var 11 W (CHS), Dev 0, port tack -> Wm 18.6.
+input 77
+key ENTER
+input 11
+key CHS
+key ENTER
+input 0
+key B
+wait 2000000
+expect 18.6
+# Set 160, drift 2 -> prints SMG 5.44, CMG 87.5, then 331.2 flashes (PSE loop, steps 121-125)
+# until a new deviation is keyed; keying 0 continues -> prints 342.2, 3.24, displays 325.7.
+input 160
+key ENTER
+input 2
+key D
+# Timing-sensitive: the digit must land inside the PSE at step 122 (a keystroke while the
+# program is running between PSEs halts it or is missed). 3800000 ticks lands in the PSE on the
+# HP-97 and HP-67 in this emulator; nearby values (e.g. 3825000, 4650000) miss on some runs.
+wait 3800000
+input 0
+wait 5000000
+expect 325.7
+# Cm 30, D 5 -> prints 4.96, 1.3156, 5.30, displays 0.5826.
+input 30
+key ENTER
+input 5
+key E
+wait 5000000
+expect 0.5826
+# Elapsed .30 -> prints 4.22, displays 357.0.
+input .30
+key e
+wait 3000000
+expect 357.0

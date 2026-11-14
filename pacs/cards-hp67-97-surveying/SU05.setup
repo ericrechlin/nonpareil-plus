@@ -1,0 +1,12 @@
+# Surveying Pac SU1-05A, example 1 (PDF page 47): PI = 932.12 (f A), D = 12°30' (CHS f B), then Δ keyed.
+# (f B leaves FT/DEF = 16.0000 in X; not published, so not expected.)
+key DEG
+fix 4
+input 932.12
+key a
+expect 932.1200
+input 12.3
+key CHS
+key b
+input 35.3
+expect 35.3

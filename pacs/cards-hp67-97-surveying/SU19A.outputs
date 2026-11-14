@@ -1,0 +1,11 @@
+# Geographic to Alaska 2-9, published printed outputs PDF 124 (phi, lambda, x, y, delta-alpha, k).
+# Both models.
+setup SU19A.setup
+observe B 71.0000 71.0000***
+setup SU19A.lam.setup
+observe C 155.0000 155.0000***
+setup SU19A.d.setup
+observe D 857636.1683,6224356.322 857636.1683***,6224356.322***
+setup SU19A.e.setup
+observe E 2.5013,1.0000 2.5013***,1.0000***
+final 1.0000 1.0000

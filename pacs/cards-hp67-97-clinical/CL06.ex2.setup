@@ -1,0 +1,10 @@
+# Clinical Pac PDF 40, Example 2: patient 10124, BSA 1.56 STO A, f B, then 1.81 for the observed B.
+input 10124
+key c
+expect 10124.06
+input 1.56
+store A
+expect 1.56
+key b
+expect 1.56
+input 1.81

@@ -1,0 +1,3 @@
+# Clinical Pac CL1-09A, example 1 (PDF 53): PCO2 45 keyed.
+input 45
+expect 45.

@@ -1,0 +1,48 @@
+# Surveying Pac PDF pages 68-69 (manual 09-01/09-02): two instrument radial survey example.
+# E toggles print/pause; the manual says to repeat E until 0.0000 (print/pause off) shows.
+# The initial state of flag 1 here was set (first E showed 1.0000), so flag 1 is cleared
+# explicitly to make E deterministic on both models; E then sets flag 1 = print off.
+key DEG
+clearflag 1
+key E
+expect 0.0000
+input 100
+key ENTER
+input 150
+key a
+expect 100.0000
+input 3476.5
+key b
+expect 3476.5000
+input 4.45
+key c
+expect 4.4500
+input 107.4522
+key d
+expect 107.7561
+input 65.2718
+key A
+expect 65.4550
+input 10.71
+key ENTER
+input 89.1354
+key B
+expect 89.2317
+input 75.1409
+key A
+expect 75.2358
+input 157.36
+key ENTER
+input 90.4838
+key B
+expect 90.8106
+input 5.66
+key C
+expect 5.6600
+# D prints HD 167.8827, AZ 182.5931 (D.MS), NP -67.6539, EP 141.2373; ELP 3472.9148 printed and displayed.
+key D
+expect 3472.9148
+# Restore print/pause on (E shows 1.0000, PDF page 69 step 2) so flag 1 is clear when the ROM writes
+# the card, matching the listing SET STATUS (flag 1 OFF, PDF page 145).
+key E
+expect 1.0000

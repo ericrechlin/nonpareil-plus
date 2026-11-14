@@ -1,0 +1,20 @@
+# CL16 Basic Statistics printed outputs, Examples 1 and 2 (PDF 90-91).
+setup CL16.setup
+observe B 13.80 13.80***
+final 1.00 1.00
+setup CL16.ex1a
+observe B 3.40 3.40***
+final 7.00 7.00
+setup CL16.fix
+observe b 3.40 3.40***
+final 6.00 6.00
+setup CL16.ex1b
+observe B 15.20 15.20***
+final 9.00 9.00
+observe D 16.09,1.65 16.09***,1.65***
+final 1.65 1.65
+observe E 0.55,10.23 0.55***,10.23***
+final 10.23 10.23
+setup CL16.ex2
+observe D 19.71,1.05 19.71***,1.05***
+final 1.05 1.05

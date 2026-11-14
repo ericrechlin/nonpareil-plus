@@ -1,0 +1,17 @@
+# Clinical Pac CL1-14A Radioactive Decay Corrections, example (PDF 77): 200 uCi of 51Cr after one week.
+# Not a printing program (remark 3, PDF 75); all outputs are displays. Flag 3 = data entry (L14-02).
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+key a
+expect 667.20
+input 200
+key A
+expect 200.00
+input 7
+key B
+expect 7.00
+key C
+expect 167.97

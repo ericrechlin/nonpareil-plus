@@ -1,0 +1,3 @@
+# PDF 59: previous f C left EL0 108.03; key elevation 109 (then D).
+expect 108.03
+input 109

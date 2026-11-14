@@ -1,0 +1,55 @@
+# Navigation Pac I, program 8, STAR DATA 2 (NAV-08A3), listing PDF pages 116-117.
+# Each star key leaves D (encoded dec) in X and E (encoded SHA) in register E.
+# Expected values: Appendix 1 'contents of the six star cards' (PDF page 85: STO D, STO E).
+# Values where the listing disagrees with Appendix 1 are not expected here (see NAV08.notes.md).
+fix 4
+# Alphecca: key a
+key a
+expect 26.8181
+recall E
+expect 126.6567
+# Alpheratz: key b
+key b
+expect 28.9194
+recall E
+expect 358.3050
+# Altair: key c
+key c
+expect -711.2147
+recall E
+expect -1017.3175
+# Ankaa: key d
+key d
+expect -42.4744
+recall E
+expect 353.8113
+# Antares: key e
+key e
+expect -26.3647
+recall E
+expect 113.1242
+# Arcturus: key A
+key A
+expect 3619.3431
+recall E
+expect 2666.4383
+# Atria: key B
+key B
+expect -68.9733
+recall E
+expect 108.6588
+# Avior: key C
+key C
+expect -59.4094
+recall E
+expect 234.5300
+# Bellatrix: key D
+key D
+expect 6.3231
+recall E
+expect 279.1333
+# Betelgeuse: key E
+key E
+expect 7.4028
+recall E
+expect 271.6267

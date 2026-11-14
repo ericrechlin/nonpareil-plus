@@ -1,0 +1,5 @@
+# Surveying PDF84 position 3 backsight: BD 22.0103 ENTER BR 4 before f B.
+input 22.0103
+key ENTER
+input 4
+expect 4.

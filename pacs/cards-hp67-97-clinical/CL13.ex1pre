@@ -1,0 +1,5 @@
+# Clinical Pac CL1-13A, Example 1 (PDF 72): patient predose 75 ENTER, background predose 25 keyed.
+input 75
+key ENTER
+input 25
+expect 25.

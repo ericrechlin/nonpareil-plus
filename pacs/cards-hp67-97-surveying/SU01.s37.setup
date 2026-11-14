@@ -1,0 +1,6 @@
+key a
+expect 1.0000
+input 25.1408
+key ENTER
+input 2
+expect 2.

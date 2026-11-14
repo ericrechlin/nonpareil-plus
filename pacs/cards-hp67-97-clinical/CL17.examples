@@ -1,0 +1,57 @@
+# Clinical Pac CL1-17A Chi-square Evaluation and Distribution; user instructions PDF 94-95,
+# example statement PDF 95, keystrokes/outputs PDF 96.
+# Manual SET STATUS (PDF 145): flags 0-3 OFF, DEG, FIX 2. Set the flags this scenario depends on.
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+# Step 2 (PDF 94): A initializes, output 20.00.
+key A
+expect 20.00
+# Step 3 (PDF 94) / example (PDF 96): f A turns printing on, output 1.00.
+key a
+expect 1.00
+# Example (PDF 96): ten observed counts with equal expected frequencies, key B; the display shows i.
+input 25601
+key B
+expect 1.00
+input 25546
+key B
+expect 2.00
+input 25592
+key B
+expect 3.00
+input 25820
+key B
+expect 4.00
+input 25569
+key B
+expect 5.00
+input 25553
+key B
+expect 6.00
+input 25841
+key B
+expect 7.00
+input 25560
+key B
+expect 8.00
+input 25633
+key B
+expect 9.00
+input 25464
+key B
+expect 10.00
+# D: chi-square 5.10; R/S: average expected frequency E 25617.90 (PDF 96).
+key D
+expect 5.10
+key RS
+expect 25617.90
+# 9 E: Gamma(nu/2) = 11.63 (PDF 96).
+input 9
+key E
+expect 11.63
+# 5.10 f E: P(chi-square) = 0.17 (PDF 96).
+input 5.10
+key e
+expect 0.17

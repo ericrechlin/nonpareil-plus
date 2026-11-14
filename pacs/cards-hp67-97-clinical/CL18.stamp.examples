@@ -1,0 +1,66 @@
+# Clinical Pac CL1-18A t Statistics, Example 1 (paired t); user instructions PDF 100-101,
+# example statement PDF 101, keystrokes/outputs PDF 101-102.
+# Manual SET STATUS (PDF 147): flags 0-3 OFF, DEG, FIX 2. Set the flags this scenario depends on.
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+key A
+expect 0.00
+# f A: print on (PDF 101).
+key a
+expect 1.00
+input 17.6
+key ENTER
+input 17.4
+key B
+expect 1.00
+input 13
+key ENTER
+input 12.9
+key B
+expect 2.00
+input 15.3
+key ENTER
+input 15.2
+key B
+expect 3.00
+input 15.3
+key ENTER
+input 15.2
+key b
+expect 2.00
+input 15.3
+key ENTER
+input 15.3
+key B
+expect 3.00
+input 15
+key ENTER
+input 15.2
+key B
+expect 4.00
+input 15
+key ENTER
+input 15
+key B
+expect 5.00
+input 14.6
+key ENTER
+input 14.5
+key B
+expect 6.00
+# C: t = 0.60; R/S: df 5.00, D-bar 0.03, sD 0.14 (all printed; sD is left in the display) (PDF 102).
+key C
+expect 0.60
+key RS
+expect 0.14
+# PDF 102 continues with t Distribution (CL1-19A): 5 A .60 D -> I(0.60) = 0.43. Chained to another
+# card; checked in CL19.examples by keying the published t and df.
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 2
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

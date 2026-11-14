@@ -1,0 +1,3 @@
+# PDF page 52: previous E left PT 35758.2759; key station 35700 (then C).
+expect 35758.2759
+input 35700

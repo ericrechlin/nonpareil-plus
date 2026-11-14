@@ -1,0 +1,9 @@
+# Surveying PDF84: f A (start, 0.0000), then BD .0007 ENTER BR 10 before f B.
+fix 4
+key DEG
+key a
+expect 0.0000
+input .0007
+key ENTER
+input 10
+expect 10.

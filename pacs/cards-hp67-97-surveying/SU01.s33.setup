@@ -1,0 +1,6 @@
+key a
+expect 0.0000
+key b
+expect 0.0000
+input 77.4028
+expect 77.4028

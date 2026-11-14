@@ -1,0 +1,49 @@
+# Surveying Pac PDF pages 28-29 (manual 02-01/02-02): Compass rule example.
+# Print/pause is turned off with f c.
+# The manual prints the Point outputs as "2.000", "3.000", "4.000"; in FIX 4 the display is
+# 2.0000 etc. (same value; the manual drops a trailing zero).
+key a
+expect 0.0000
+# The manual says to repeat f c if 0.0000 is not shown; clearflag 1 makes one press
+# deterministic (F1 clear -> c shows 0 and sets F1 = print/pause off).
+clearflag 1
+key c
+expect 0.0000
+input 100
+key ENTER
+input 500
+key C
+expect 1.0000
+input 1.0366
+key ENTER
+input .049
+key D
+expect 1.0366
+input 389.07
+store 6
+key E
+expect 1.0000
+input 107.1482
+key ENTER
+input 603.2529
+key A
+expect 2.0000
+input 203.5657
+key ENTER
+input 570.0939
+key A
+expect 3.0000
+input 151.188
+key ENTER
+input 461.6395
+key A
+expect 4.0000
+# Last point: the manual publishes only the printed N/E (checked in SU02.outputs).
+input 101.0366
+key ENTER
+input 500.049
+key A
+# Restore the listing's SET STATUS (flags 0-2 off) before the harness writes the card.
+clearflag 0
+clearflag 1
+clearflag 2

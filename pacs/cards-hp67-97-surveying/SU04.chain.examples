@@ -1,0 +1,19 @@
+# Surveying Pac PDF page 49 (manual 05-08): Curve Solutions run after Horizontal Curve Layout
+# example 2. Chained workflow: in the manual, R (reg A) and Δ/2 (reg B) are left by SU05 (SU1-05A);
+# here they are keyed through SU04's documented inputs instead (458.366 A, 35°30' B).
+key DEG
+fix 4
+input 458.366
+key A
+expect 458.3660
+input 35.3
+key B
+key c
+# Prints R 458.3660, D 12.3000, Δ 35.3000, L 283.9999.
+expect 283.9999
+key d
+# Prints T 146.7241, C 279.4789, M 21.8201, E 22.9108.
+expect 22.9108
+key e
+# Prints 0.0000, sector 65087.9385, segment 4085.2701, fillet 2165.4065.
+expect 2165.4065

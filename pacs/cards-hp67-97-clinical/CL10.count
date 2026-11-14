@@ -1,0 +1,3 @@
+# Clinical Pac CL1-10A, example (PDF 58): red cell count 2.25 keyed.
+input 2.25
+expect 2.25

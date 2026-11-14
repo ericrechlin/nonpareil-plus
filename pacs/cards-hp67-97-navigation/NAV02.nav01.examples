@@ -1,0 +1,18 @@
+clearflag 0
+# NAV02 driven with the keystrokes of NAV01 Example 1, PDF page 11 (manual 01-02):
+# Los Angeles 33.40 N 120.10 W -> Honolulu 21.16 N 157.50 W; published distance 2124.6341
+# and initial course 259.3521. Flag 0 cleared, so the outputs stop at step 117 R/S.
+key DEG
+input 33.40
+key ENTER
+input 120.10
+key a
+input 21.16
+key ENTER
+input 157.50
+key A
+key B
+expect 2124.6341
+key RS
+expect 259.3521
+key RS

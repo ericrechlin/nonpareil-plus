@@ -1,0 +1,4 @@
+# Two sides parallel, Example 1, PDF page 93: 80 (then f a).
+input 80
+key ENTER
+expect 80.0000

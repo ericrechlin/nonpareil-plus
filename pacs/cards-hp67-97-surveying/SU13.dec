@@ -1,0 +1,6 @@
+# Surveying PDF86: DEC 1423.6 ENTER DIF .76 CHS before A.
+input 1423.6
+key ENTER
+input .76
+key CHS
+expect -.76

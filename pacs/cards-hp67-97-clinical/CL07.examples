@@ -1,0 +1,31 @@
+# Clinical Pac PDF 43-44 (manual 07-02, 07-03): Amniotic Fluid Assay example.
+# Flags set explicitly: F0 (print) on, as in the SET STATUS.
+fix 2
+setflag 0
+# Step 2 (PDF 43): f A initializes, output 0.00.
+key a
+expect 0.00
+# Steps 4-5 (PDF 43): f D turns printing off (0.00) and back on (1.00).
+# (Checked before the example: E leaves the display in FIX 0, where these would show 0. and 1.)
+key d
+expect 0.00
+key d
+expect 1.00
+# Example (PDF 44): patient 10070, A365 .43, A550 .25, A450 .39, week 35.
+input 10070
+key c
+expect 10070.07
+input .43
+key A
+expect 0.43
+input .25
+key B
+expect 0.25
+input .39
+key C
+expect 0.05
+input 35
+key D
+expect 1.22
+key E
+expect 2.

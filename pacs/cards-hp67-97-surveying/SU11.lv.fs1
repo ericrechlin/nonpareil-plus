@@ -1,0 +1,7 @@
+# Surveying PDF79 station 1 foresight: 3.491 ENTER 3.32 ENTER 3.152 before f D.
+input 3.491
+key ENTER
+input 3.32
+key ENTER
+input 3.152
+expect 3.152

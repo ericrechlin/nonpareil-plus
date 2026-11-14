@@ -1,0 +1,22 @@
+# Earthwork Example 2 (PDF 98): f a -> 0.00 (no input print), f b -> 0.00 (cu. ft.), C -> 0.00;
+# section 1: 12 ENTER 35 f D, corners 3.1 E 2.3 E 3.4 E (f E next).
+fix 2
+key DEG
+clearflag 1
+key a
+expect 0.00
+clearflag 0
+key b
+expect 0.00
+key C
+expect 0.00
+input 12
+key ENTER
+input 35
+key d
+input 3.1
+key E
+input 2.3
+key E
+input 3.4
+key E

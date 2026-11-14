@@ -1,0 +1,50 @@
+# Star Data Card NAV-05A2 (Navigation Pac I, Star Sight Planner) -- register contents.
+# NAV-05A2 is a DATA card (both sides = 26 storage registers), not a program card.
+# Primary source: typeset register map on listing page L05-01 (PDF p.106), printed FIX 9,
+#   every digit fully legible. Star numbers per register are from the same map ("*n").
+# Cross-check: Appendix 3 "Star Finder Data" (PDF p.88), HP-97 dot-matrix print (FIX 7 style).
+#   It agrees digit-for-digit except where the dot-matrix 6/8 glyphs are ambiguous:
+#   R2 last digit and B 4th digit read "6"-like there (18941.6008?, 4488?.67166); the typeset map
+#   reads 18941.60088 and 44888.67166 unambiguously. The typeset values are used below.
+#   The program's own decoder confirms 44888 -> star 54 (Enif, dec N10).
+# NOT used: Appendix 1 (PDF p.85) lists the six star cards (declination STO D, SHA STO E,
+#   1969 position) for the Star Sight Reduction program; it is a different card set.
+# register  value            stars as labelled on the map (integer-part star, fraction-part star; the loop processes the fraction first)
+0   0.000000000     L (latitude; written by A, not star data)
+1   0.339372100     *0 *1
+2   18941.60088     *3 *4
+3   81717.37302     *5 *6
+4   72264.47856     *7 *8
+5   22270.41177     *9 *10
+6   54476.24512     *11 *12
+7   46256.79618     *16 *17
+8   59588.47426     *18 *20
+9   34622.74119     *21 *22
+S0  89094.55238     *24 *25
+S1  43536.15781     *26 *27
+S2  41856.59664     *28 *29
+S3  85192.19148     *30 *32
+S4  56337.23035     *33 *34
+S5  39743.84219     *37 *38
+S6  9228.353662     *40 *41
+S7  64772.70977     *42 *45
+S8  43175.28825     *46 *49
+S9  64907.45486     *50 *51
+A   82118.25485     *52 *53
+B   44888.67166     *54 *56
+C   0.000000000     (lambda, then GHA Aries - lambda; working)
+D   0.000000000     (working)
+E   0.000000000     (GHA Aries - lambda list; working)
+I   0.000000000     (index; working)
+# Map labels as printed: "S7 *42 *45" and "S9 *50 *51"; the NAV-05A2 card picture (PDF p.32)
+# lists stars 0,1,3-12,16-18,20,21,23-30,32-34,37,38,40-42,45,46,49-54,56 (42 stars = 21 registers).
+# Note: the map labels R9 "*21 *22", but the card picture and star table (PDF p.32, p.35) have
+#   star 23 (Suhail), no 22. Decoding 34622.74119 with the program's own steps 137-162 gives
+#   fraction .74119 -> star 23, dec S43 (Suhail) and integer .34622 -> star 21, dec N28 (Pollux),
+#   so "*22" is a label misprint; the register VALUE is as printed.
+# Consistency check (scratch script, decoder = program steps 125-162: dec = 90 - INT(180v),
+#   star # = INT(18*f1) + 2*I - 2, SHA = 30*f2 + 347 - 6*star# mod 360): all 42 stars decode to
+#   the number, declination (exact degree) and SHA (within 1 degree) of the star table on PDF p.35.
+# To use in a scenario: P<>S (`press 31,42/16,-51`), store S0-S9 into 0-9, P<>S, store 1-9/A/B.
+#   A real card: WDTA + `data write` writes side 1 = primary bank; the ROM then asks "Crd" for
+#   side 2 (secondary bank), which the single-side harness cannot supply (see NAV05.notes.md).

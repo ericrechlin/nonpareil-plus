@@ -1,0 +1,45 @@
+# Navigation Pac PDF page 82 (manual 14-03), worked table column 0955 (handwritten table values;
+# keystrokes are published only for column 0800, page 83: "outputs are used as inputs for the
+# next column's problem"). Keystrokes follow the column-0800 pattern.
+# Inputs: Sa 14.78, S 5.1, Wa 33.5, i 25; Cc 57, Var 11W, Dev 0, port (B); set 250, drift 0.3; Cm 325, D .36; time .0122.
+# Published (table): Wt 47.9, Wm 358.1, CMG next 307.3, time to L.L. :01:22, bearing of mark 307.4. Only displayed values are checked.
+# The wait after D is timing-sensitive (the digit must land inside the PSE at step 122); the
+# value was chosen by sweep and passes on HP-97, reloaded HP-97 and HP-67 in this emulator.
+key DEG
+input 14.78
+key ENTER
+input 5.1
+key ENTER
+input 33.5
+key ENTER
+input 25
+key A
+wait 2000000
+expect 47.9
+input 57
+key ENTER
+input 11
+key CHS
+key ENTER
+input 0
+key B
+wait 2000000
+expect 358.1
+input 250
+key ENTER
+input 0.3
+key D
+wait 4600000
+input 0
+wait 5000000
+expect 307.3
+input 325
+key ENTER
+input .36
+key E
+wait 5000000
+expect 0.0122
+input .0122
+key e
+wait 3000000
+expect 307.4

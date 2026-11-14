@@ -1,0 +1,129 @@
+# Clinical Pac CL1-15A Radioimmunoassay, example (PDF 82 data; keystrokes/outputs PDF 83-86).
+# User instructions PDF 80-82. Manual SET STATUS: flags 0-3 OFF, DEG, FIX 2.
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+key A
+# A, f D (print on) -> 1.00; f E (plot on) -> 1.00 (PDF 83).
+key d
+expect 1.00
+key e
+expect 1.00
+# NSB counts (PDF 83)
+input 425
+key B
+expect 1.00
+input 339
+key B
+expect 2.00
+input 342
+key B
+expect 3.00
+input 369
+key B
+expect 4.00
+# R/S: average NSB 368.75 (PDF 83).
+key RS
+expect 368.75
+# B0 counts (PDF 83)
+input 10670
+key C
+expect 1.00
+input 10570
+key C
+expect 2.00
+input 10925
+key C
+expect 3.00
+# R/S: average B0 10721.67 (PDF 83).
+key RS
+expect 10721.67
+# Standard 1 (PDF 83): counts D, concentration E -> 1.00 (Std. 1).
+input 9176
+key D
+expect 1.00
+input 9850
+key D
+expect 2.00
+input 25
+key E
+expect 1.00
+# Standard 2 (PDF 83-84): counts D, concentration E -> 2.00 (Std. 2).
+input 8453
+key D
+expect 1.00
+input 7967
+key D
+expect 2.00
+input 50
+key E
+expect 2.00
+# Standard 3 (PDF 84): counts D, concentration E -> 3.00 (Std. 3).
+input 6323
+key D
+expect 1.00
+input 6057
+key D
+expect 2.00
+input 100
+key E
+expect 3.00
+# Standard 4 (PDF 84): counts D, concentration E -> 4.00 (Std. 4).
+input 3866
+key D
+expect 1.00
+input 4088
+key D
+expect 2.00
+input 200
+key E
+expect 4.00
+# Standard 5 (PDF 84-85): counts D, concentration E -> 5.00 (Std. 5).
+input 2027
+key D
+expect 1.00
+input 2221
+key D
+expect 2.00
+input 400
+key E
+expect 5.00
+# Standard 6 (PDF 85): counts D, concentration E -> 6.00 (Std. 6).
+input 1251
+key D
+expect 1.00
+input 1462
+key D
+expect 2.00
+input 800
+key E
+expect 6.00
+# f A: r -1.00, m -2.89, b 6.03 printed; b left in X (PDF 85).
+key a
+expect 6.03
+# Unknown 1 (PDF 85): 10230, 10170 f B; f C -> concentration 11.83.
+input 10230
+key b
+expect 1.00
+input 10170
+key b
+expect 2.00
+key c
+expect 11.83
+# Unknown 2 (PDF 85-86): 3270, 3400 f B; f C -> concentration 254.57.
+input 3270
+key b
+expect 1.00
+input 3400
+key b
+expect 2.00
+key c
+expect 254.57
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 2
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

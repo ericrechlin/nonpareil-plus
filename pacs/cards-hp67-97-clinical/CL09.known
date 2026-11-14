@@ -1,0 +1,6 @@
+# Clinical Pac CL1-09A, example 3 (PDF 54): known saturation 92 ENTER, Hgb 16 keyed.
+input 92
+key ENTER
+expect 92.00
+input 16
+expect 16.

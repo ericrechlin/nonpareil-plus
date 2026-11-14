@@ -1,0 +1,26 @@
+# Surveying Pac PDF page 35 (manual 03-02): bearing-bearing intersection example.
+# N1 350, E1 250 (A); N2 400, E2 600 (B); AZ1 45°45'50" (D); BRG2 N25°30'30"W, quadrant 4 (C).
+input 350
+key ENTER
+input 250
+key A
+expect 350.0000
+input 400
+key ENTER
+input 600
+key B
+expect 400.0000
+input 45.455
+key D
+expect 45.7639
+input 25.303
+key ENTER
+input 4
+key C
+expect 334.4917
+# f A prints N1,E1,D1,AZ1 / N2,E2,D2,AZ2 (PRST) and N3, E3 (PRTX); E3 is left in X.
+# The printed rows are checked in SU03.outputs.
+key a
+expect 505.2631
+# Restore the listing's SET STATUS (flag 2 off) before the harness writes the card.
+clearflag 2

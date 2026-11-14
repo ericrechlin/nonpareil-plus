@@ -1,0 +1,5 @@
+# Surveying PDF65: A ENTER B (D.MS) before D.
+input 62.4505
+key ENTER
+input 46.51
+expect 46.51

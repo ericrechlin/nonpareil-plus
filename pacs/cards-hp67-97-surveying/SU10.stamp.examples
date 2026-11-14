@@ -1,0 +1,45 @@
+# Surveying Pac PDF pages 72-73 (manual 10-01/10-02): EDM slope reduction example.
+# f A toggles print/pause; the manual says to press f A again if 1.0000 shows. The listing's
+# SET STATUS has flag 1 ON (print/pause on), so flag 1 is set explicitly; f A then shows 0.0000.
+key DEG
+setflag 1
+key a
+expect 0.0000
+input 10000
+key A
+expect 10000.0000
+input 5000
+key B
+expect 5000.0000
+input 5.12
+key C
+expect 5.1200
+input 5.75
+key D
+expect 5.7500
+input 5.96
+key c
+expect 5.9600
+input 5.34
+key d
+expect 5.3400
+# f E prints (PRST) dELEV 786.2840, E TGT 5786.2840, HD SL 9966.4190, HD I 9968.8026 (X, displayed).
+input 85.3020
+key e
+expect 9968.8026
+# Same station, elevation at target station input instead (PDF page 73):
+# outputs dELEV 786.2840, E TGT 5786.2840, HD SL 9966.4166, HD I 9968.8002 (displayed).
+input 5786.284
+key E
+expect 9968.8002
+# Restore print/pause on (f A shows 1.0000, PDF page 74 step 2) so flag 1 is set when the ROM writes
+# the card, matching the listing SET STATUS (flag 1 ON, PDF page 147).
+key a
+expect 1.0000
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 4
+key DEG
+clearflag 0
+setflag 1
+clearflag 2
+clearflag 3

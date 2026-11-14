@@ -1,0 +1,39 @@
+# Navigation Pac PDF page 60 (manual 10-03), Example 1 (Bowditch p.282, Hanford Channel).
+# Keystrokes exactly as published (station A longitude keyed 164.3442 as printed).
+# Station A (South Baker Range Light) 40.3130 / 164.3442 -> A
+# Station C (Point Carlson Light) 40.2200 / 164.2818 -> C, approximate bearing 190 -> R/S
+key DEG
+input 40.3130
+key ENTER
+input 164.3442
+key A
+input 40.2200
+key ENTER
+input 164.2818
+key C
+input 190
+key RS
+# Horizontal sextant angle A-C 85.45 -> B: approximate L 40.2954, R/S approximate lambda 164.2628
+input 85.45
+key B
+expect 40.2954
+key RS
+expect 164.2628
+# Station E (Parker Point Light) 40.2342 / 164.2112 -> E
+input 40.2342
+key ENTER
+input 164.2112
+key E
+# Horizontal sextant angle C-E 35.10 -> D: approximate L 40.1732, R/S approximate lambda 164.2920
+input 35.10
+key D
+expect 40.1732
+key RS
+expect 164.2920
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 4
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

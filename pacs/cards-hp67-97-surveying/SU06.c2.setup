@@ -1,0 +1,5 @@
+# PDF page 52: previous C left STA 34800.0000; 100 f C -> 100.0000 (INT, auto-pause).
+expect 34800.0000
+input 100
+key c
+expect 100.0000

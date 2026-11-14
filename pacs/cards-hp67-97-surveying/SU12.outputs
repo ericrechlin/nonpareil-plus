@@ -1,0 +1,11 @@
+# Surveying Pac PDF pages 82-83 (manual 12-01/12-02): Taping Reduction example, all printed values.
+# C/D/E print with PRST: the manual typesets ***; the HP-97 ROM labels rows T/Z/Y/X (observer convention).
+setup SU12.setup
+observe B 88.0000,20.0000 88.0000***,20.0000***
+setup SU12.hd
+observe C 0.0000,100.0000,99.9895,99.9895 0.0000T,100.0000Z,99.9895Y,99.9895X
+setup SU12.sd
+observe D -3.7500,100.0000,99.9191,199.9086 -3.7500T,100.0000Z,99.9191Y,199.9086X
+setup SU12.za
+observe E 88.0543,77.4580,77.4143,277.3229 88.0543T,77.4580Z,77.4143Y,277.3229X
+final 277.3229 277.3229

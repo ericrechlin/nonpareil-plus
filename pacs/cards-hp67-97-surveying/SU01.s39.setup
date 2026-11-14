@@ -1,0 +1,4 @@
+input 100
+key ENTER
+input 120
+expect 120.

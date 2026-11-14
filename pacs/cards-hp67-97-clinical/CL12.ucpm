@@ -1,0 +1,3 @@
+# Clinical Pac CL1-12A, example (PDF 66): urine counts 1923 keyed.
+input 1923
+expect 1923.

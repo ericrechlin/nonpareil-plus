@@ -1,0 +1,39 @@
+# Clinical Pac PDF 47-49 (manual 08-02 to 08-04): Blood Acid-Base Status examples.
+# Flags set explicitly: F0 (print) on, F1 (BT entered) off, as in the SET STATUS.
+fix 2
+setflag 0
+clearflag 1
+# Step 2 (PDF 48): f A initializes, output 0.00.
+key a
+expect 0.00
+# Example (PDF 49): patient 10183, BT 40 C, PCO2 51, pH 7.31, Hgb 16.
+input 10183
+key c
+expect 10183.08
+input 40
+key A
+expect -3.00
+input 51
+key B
+expect 44.73
+input 7.31
+key C
+expect 7.35
+key D
+expect 25.44
+input 16
+key E
+expect -1.21
+key RS
+expect 24.07
+# Remark 1 (PDF 47): correct a 37 C PCO2 of 45 to BT 40 C: x = 74 - 40 = 34 into A, 45 into B -> 51.31.
+input 34
+key A
+input 45
+key B
+expect 51.31
+# Steps 4-5 (PDF 48): f D turns printing off (0.00) and back on (1.00).
+key d
+expect 0.00
+key d
+expect 1.00

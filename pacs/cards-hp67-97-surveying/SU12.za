@@ -1,0 +1,8 @@
+# Surveying PDF82-83: 35 STO 0 (displays 35.0000), then SD 77.458 ENTER ZA 88.0543 before E.
+input 35
+store 0
+expect 35.0000
+input 77.458
+key ENTER
+input 88.0543
+expect 88.0543

@@ -1,0 +1,4 @@
+# Clinical Pac CL1-09A, example 2 (PDF 54): alveolar PO2 103 keyed negative.
+input 103
+key CHS
+expect -103.

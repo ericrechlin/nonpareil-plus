@@ -1,0 +1,6 @@
+# Surveying PDF82 measurement 2: SD 100 ENTER dEL 3.75 CHS before D.
+input 100
+key ENTER
+input 3.75
+key CHS
+expect -3.75

@@ -1,0 +1,11 @@
+# CL05 Urea Clearance, instruction steps 2, 4, 5 (PDF page 35): f A -> 0.00,
+# f D (print off) -> 0.00, f D (print on) -> 1.00.
+setflag 0
+key DEG
+fix 2
+key a
+expect 0.00
+key d
+expect 0.00
+key d
+expect 1.00

@@ -1,0 +1,53 @@
+# Clinical Pac CL1-09A Oxygen Saturation and Content, examples 1-3 (PDF 53-54),
+# run in sequence: example 3 (known saturation, E) uses VPO2 = 103 left in R_C by example 2.
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+# f d turns printing on (manual SET STATUS has flag 0 ON); step 5 output 1.00 (PDF 52).
+key d
+expect 1.00
+# f a initialize (step 2, output 0.00, PDF 52).
+key a
+expect 0.00
+# Example 1 (PDF 53): Ptnt 10183, BT 40, PCO2 45, pH 7.35, PO2 75, Hgb 16.
+input 10183
+key c
+expect 10183.09
+input 40
+key A
+input 45
+key B
+input 7.35
+key C
+expect 7.35
+input 75
+key D
+expect 90.92
+input 16
+key E
+expect 19.68
+# Example 2 (PDF 53-54): Ptnt 10184, alveolar PO2 103 keyed negative, Hgb 14.5.
+input 10184
+key c
+expect 10184.09
+input 103
+key CHS
+key D
+expect 97.72
+input 14.5
+key E
+expect 19.31
+# Example 3 (PDF 54): known saturation 92 %, Hgb 16.
+input 92
+key ENTER
+input 16
+key E
+expect 20.04
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 2
+key DEG
+setflag 0
+clearflag 1
+clearflag 2
+clearflag 3

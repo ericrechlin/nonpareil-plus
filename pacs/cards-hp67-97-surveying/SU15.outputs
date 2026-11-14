@@ -1,0 +1,17 @@
+# Earthwork published printed outputs, both models. PRST rows carry the ROM's T/Z/Y/X label on the
+# HP-97 (the manual typesets them with ***). HP-67 lists name equal consecutive pause displays once
+# (the observer records display changes).
+# Example 1 (average end area, cubic yards), PDF page 97: B prints STA, then INT, AREA, VOL, TOT VOL.
+setup SU15.st1.setup
+observe B 1.00,0.00 1.00***,0.00T,0.00Z,0.00Y,0.00X
+setup SU15.st2.setup
+observe B 2.00,25.00,216.00,100.00 2.00***,25.00T,216.00Z,100.00Y,100.00X
+setup SU15.st3.setup
+observe B 3.00,50.00,321.50,497.69,597.69 3.00***,50.00T,321.50Z,497.69Y,597.69X
+# Example 2 (borrow pit, cubic feet), PDF page 98: f E prints SECTION, VOL, TOT VOL (PRTX).
+setup SU15.pit1.setup
+observe e 1.00,616.00 1.00***,616.00***,616.00***
+setup SU15.pit2.setup
+observe e 2.00,2559.38,3175.38 2.00***,2559.38***,3175.38***
+setup SU15.pit3.setup
+observe e 3.00,2625.00,5800.38 3.00***,2625.00***,5800.38***

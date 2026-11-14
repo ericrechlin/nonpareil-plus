@@ -1,0 +1,5 @@
+# PDF page 29: previous A left Point 4; key point 5 (closing point).
+expect 4.0000
+input 101.0366
+key ENTER
+input 500.049

@@ -1,0 +1,7 @@
+# Surveying PDF79 station 1 backsight: 8.266 ENTER 8.105 ENTER 7.94 before f C.
+input 8.266
+key ENTER
+input 8.105
+key ENTER
+input 7.94
+expect 7.94

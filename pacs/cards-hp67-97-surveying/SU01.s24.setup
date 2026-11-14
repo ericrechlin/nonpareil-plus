@@ -1,0 +1,5 @@
+key a
+expect 0.0000
+input 160.2817
+key CHS
+expect -160.2817

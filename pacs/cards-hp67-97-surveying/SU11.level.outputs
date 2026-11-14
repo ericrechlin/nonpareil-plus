@@ -1,0 +1,14 @@
+# Surveying Pac PDF pages 78-79 (manual 11-03/11-04): Three Wire Leveling example, all printed values.
+# PRST rows: the manual typesets ***; the HP-97 ROM labels PRST rows T/Z/Y/X (observer convention).
+setup SU11.lv.setup
+observe b 5280.0000 5280.0000***
+setup SU11.lv.bs1
+observe c 8.2660,8.1050,7.9400,0.0040 8.2660T,8.1050Z,7.9400Y,0.0040X
+setup SU11.lv.fs1
+observe d 3.4910,3.3200,3.1520,0.0030,5284.7827 3.4910T,3.3200Z,3.1520Y,0.0030X,5284.7827***
+setup SU11.lv.bs2
+observe c 8.1190,7.3290,6.5350,0.0040 8.1190T,7.3290Z,6.5350Y,0.0040X
+setup SU11.lv.fs2
+observe d 5.2210,4.4350,3.6540,0.0050,5287.6737 5.2210T,4.4350Z,3.6540Y,0.0050X,5287.6737***
+observe e 0.0000,191.0000,190.6000,381.6000 0.0000T,191.0000Z,190.6000Y,381.6000X
+final 381.6000 381.6000

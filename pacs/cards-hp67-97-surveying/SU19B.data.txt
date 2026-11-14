@@ -1,0 +1,40 @@
+# Surveying Pac, section 19 data card SU1-19A4 "DATA CARD - ALASKA 2-9 TO GEO".
+# Source: listing page L19-07 "Data Card—Alaska 2-9 to Geo" (PDF p.178), HP-97 PREG of the
+#   primary bank and P⇄S PREG of the secondary bank, printed FIX 9. Read from 800 dpi crops.
+#   The 0/6/8 glyphs were checked cell by cell against the 6 and 8 of R3 -0.006814785 (e'², the
+#   same value as on the SU19A card) and the 0s on the page. Glyph key: 0 = box with a diagonal,
+#   8 = box with a middle bar, 6 = no upper-right stroke.
+#   Checked cells: R4 7th decimal 8; R5 "9824" 8 and "3072" 0; S2 "0506" 0 then 6; S3 leading 6
+#   and "1930" 0; S4 "1047" 0, "5466" 6 6, last 0; S5 2nd decimal 8; S9 "7364" 6, last 0.
+#   S0 0.009874663 = 1/101.2692785 rounded (SU19A S9), S1 = SU19A S8, R6-R9 = SU19A R6-R9.
+# Values below 1 show at most 9 decimals; hidden 10th significant digits cannot be excluded.
+# Register map (L19-05): R0-R9 C0-C9, S0-S9 C10-C19; A w'', phi; B used; C c; D cos²(phi');
+#   E CM; I x. A-E and I print as 0 on this card. Note: program A does not store Z in C before
+#   testing RCLC against 9 and 7 (as printed), so the card's C = 0 gives the 500000 false easting.
+# register  printed value
+0   -0.013600000
+1   1.054000000
+2   0.000000043
+3   -0.006814785
+4   -0.000378112
+5   -9824.513072
+6   0.003683000
+7   0.020440000
+8   7.834810000
+9   881.5728210
+A   0.000000000
+B   0.000000000
+C   0.000000000
+D   0.000000000
+E   0.000000000
+I   0.000000000
+S0  0.009874663
+S1  193900.0544
+S2  0.050699000
+S3  6.193011000
+S4  1047.546690
+S5  0.081359000
+S6  1.959111300
+S7  -0.000189056
+S8  0.006814785
+S9  -233.9736450

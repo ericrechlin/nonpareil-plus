@@ -1,0 +1,6 @@
+# Chained from t Statistics CL1-18A Example 1 (PDF 102): 5 A -> 5.00, t = .60 keyed.
+input 5
+key A
+expect 5.00
+input .60
+expect .60

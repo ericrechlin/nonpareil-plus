@@ -1,0 +1,14 @@
+# Surveying Pac, Geographic to Lambert (SU17A, card SU1-17A1): printed outputs, PDF page 107.
+# Data card SU1-17A3 values keyed and written/read through the ROM in SU17A.setup.
+setup SU17A.setup
+# 54.273 A -> 54.2730 *** phi
+observe A 54.2730 54.2730***
+setup SU17A.s2.setup
+# 164.023 B -> 164.0230 *** lambda
+observe B 164.0230 164.0230***
+# C -> 5533424.385 *** x, 1473805.130 *** y
+observe C 5533424.385,1473805.130 5533424.385***,1473805.130***
+final 1473805.130 1473805.130
+# D -> 1.0003 *** k, 9.3148 *** theta
+observe D 1.0003,9.3148 1.0003***,9.3148***
+final 9.3148 9.3148

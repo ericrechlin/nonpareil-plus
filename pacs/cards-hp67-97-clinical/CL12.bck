@@ -1,0 +1,3 @@
+# Clinical Pac CL1-12A, example (PDF 66): background counts 127 keyed.
+input 127
+expect 127.

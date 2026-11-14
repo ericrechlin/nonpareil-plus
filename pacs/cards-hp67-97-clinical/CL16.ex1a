@@ -1,0 +1,18 @@
+# Clinical Pac CL1-16A, Example 1 (PDF 90-91): 16.9, 16.5, 17.7, 16, 17.4 B; 3.4 keyed (the error entry).
+input 16.9
+key B
+expect 2.00
+input 16.5
+key B
+expect 3.00
+input 17.7
+key B
+expect 4.00
+input 16
+key B
+expect 5.00
+input 17.4
+key B
+expect 6.00
+input 3.4
+expect 3.4

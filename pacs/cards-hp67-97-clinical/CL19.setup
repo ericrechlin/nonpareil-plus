@@ -1,0 +1,15 @@
+# Clinical Pac CL1-19A, Example 1 (PDF 108): print toggle on/off (E 1.00, E 0.00; the example runs
+# with printing off), 9 A -> 9.00, x = 1.6 keyed. Manual SET STATUS: flags 0-3 OFF, FIX 2.
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+key E
+expect 1.00
+key E
+expect 0.00
+input 9
+key A
+expect 9.00
+input 1.6
+expect 1.6

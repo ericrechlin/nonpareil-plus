@@ -1,0 +1,3 @@
+# Clinical Pac CL1-18A, Example 2 (PDF 104): female value 7 keyed.
+input 12.3
+expect 12.3

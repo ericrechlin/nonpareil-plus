@@ -1,0 +1,4 @@
+input 18.5843
+key ENTER
+input 4
+expect 4.

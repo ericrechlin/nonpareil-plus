@@ -1,0 +1,8 @@
+# Flag 0 clear: f a gives 1.0000. Flag 1 set: f b gives 0.0000 first, repeated to reach 1.0000.
+key a
+expect 1.0000
+key b
+key b
+expect 1.0000
+input 106.3714
+expect 106.3714

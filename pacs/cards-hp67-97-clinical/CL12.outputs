@@ -1,0 +1,15 @@
+setup CL12.setup
+observe c 10183.12 10183.12***
+setup CL12.bck
+observe A 127.00 127.00***
+setup CL12.dil
+observe B 20.00 20.00***
+setup CL12.std
+observe C 1757.00 1757.00***
+setup CL12.uvol
+observe D 2.54 2.54***
+setup CL12.ucpm
+observe E 1923.00,13.99 1923.00***,13.99***
+final 13.99 13.99
+observe e 10183.12,127.00,20.00,1757.00,2.54,1923.00,13.99 10183.12***,127.00***,20.00***,1757.00***,2.54***,1923.00***,13.99***
+final 13.99 13.99

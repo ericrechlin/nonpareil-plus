@@ -1,0 +1,4 @@
+# Clinical Pac PDF 44: week 35 (ENTER only to give the setup an expect; D stores X).
+input 35
+key ENTER
+expect 35.00

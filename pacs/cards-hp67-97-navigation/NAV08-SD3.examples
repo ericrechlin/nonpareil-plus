@@ -1,0 +1,61 @@
+# Navigation Pac I, program 8, STAR DATA 3 (NAV-08A4), listing PDF pages 118-119.
+# Each star key leaves D (encoded dec) in X and E (encoded SHA) in register E.
+# Expected values: Appendix 1 'contents of the six star cards' (PDF page 85: STO D, STO E).
+# Values where the listing disagrees with Appendix 1 are not expected here (see NAV08.notes.md).
+fix 4
+# Published display for the Deneb selection, PDF page 52 (manual 08-03): 45.17 ("ignore display"),
+# shown in the power-on FIX 2 format.
+fix 2
+key c
+expect 45.17
+fix 4
+# Canopus: key a
+key a
+expect -52.6783
+recall E
+expect 264.1854
+# Capella: key b
+key b
+expect 45.9683
+recall E
+expect 281.4008
+# Deneb: key c
+key c
+expect 45.1689
+recall E
+expect 49.9067
+# Denebola: key d
+key d
+expect 14.7453
+recall E
+expect 1263.1300
+# Diphda: key e
+key e
+expect -18.1564
+recall E
+expect 349.4917
+# Dubhe: key A
+key A
+expect 61.9186
+recall E
+expect 194.5429
+# Elnath: key B
+key B
+expect 28.5828
+recall E
+expect 278.9175
+# Eltanin: key C
+key C
+expect 51.4919
+recall E
+expect 91.0287
+# Enif: key D
+key D
+expect 9.7322
+recall E
+expect 34.3346
+# Fomalhaut: key E
+key E
+expect -29.7869
+recall E
+expect 16.0150

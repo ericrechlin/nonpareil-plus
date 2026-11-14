@@ -1,0 +1,3 @@
+# Clinical Pac CL1-13A, Example 1 (PDF 72): standard background 200 keyed.
+input 200
+expect 200.

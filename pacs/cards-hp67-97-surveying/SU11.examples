@@ -1,0 +1,34 @@
+# Surveying Pac PDF pages 76-77 (manual 11-01/11-02): Stadia Reduction example.
+# EL 491.0, HI 5.2; (ROD, ANG, INT) = (5.2, 75 50 00, 1.31), (8.1, 93 18 00, 3.32), (8.8, 90 00 00, 4.06).
+key DEG
+key A
+expect 0.0000
+input 491
+key ENTER
+input 5.2
+key B
+expect 5.2000
+# Point 1: ROD equals HI, so C is skipped.
+input 75.5
+key D
+input 1.31
+key E
+expect 522.0863
+# Point 2
+input 8.1
+key C
+expect 8.1000
+input 93.18
+key D
+input 3.32
+key E
+expect 469.0204
+# Point 3
+input 8.8
+key C
+expect 8.8000
+input 90
+key D
+input 4.06
+key E
+expect 487.4000

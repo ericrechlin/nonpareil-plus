@@ -1,0 +1,5 @@
+# Example 1 (PDF page 37): display after 10183 f C, then 204 ENTER 120 for A.
+expect 10183.05
+input 204
+key ENTER
+input 120

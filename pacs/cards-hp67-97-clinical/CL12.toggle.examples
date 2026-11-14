@@ -1,0 +1,7 @@
+# Clinical Pac CL1-12A, print toggle (PDF 65, instruction steps 4-5): f d with print on gives 0.00, again gives 1.00.
+fix 2
+setflag 0
+key d
+expect 0.00
+key d
+expect 1.00

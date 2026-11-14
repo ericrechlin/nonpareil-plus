@@ -1,0 +1,33 @@
+# CL17 Chi-square Evaluation and Distribution printed outputs (PDF 96, manual 17-05).
+setup CL17.setup
+observe B 25601.00,1.00 25601.00***
+final 1.00 1.00
+setup CL17.o02
+observe B 25546.00,2.00 25546.00***
+setup CL17.o03
+observe B 25592.00,3.00 25592.00***
+setup CL17.o04
+observe B 25820.00,4.00 25820.00***
+setup CL17.o05
+observe B 25569.00,5.00 25569.00***
+setup CL17.o06
+observe B 25553.00,6.00 25553.00***
+setup CL17.o07
+observe B 25841.00,7.00 25841.00***
+setup CL17.o08
+observe B 25560.00,8.00 25560.00***
+setup CL17.o09
+observe B 25633.00,9.00 25633.00***
+setup CL17.o10
+observe B 25464.00,10.00 25464.00***
+final 10.00 10.00
+observe D 5.10 5.10***
+final 5.10 5.10
+observe RS 25617.90 25617.90***
+final 25617.90 25617.90
+setup CL17.nu
+observe E 9.00,11.63 9.00***,11.63***
+final 11.63 11.63
+setup CL17.x
+observe e 5.10,0.17 5.10***,0.17***
+final 0.17 0.17

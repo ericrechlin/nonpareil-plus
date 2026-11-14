@@ -1,0 +1,54 @@
+# Navigation Pac I, program 8, STAR DATA 5 (NAV-08A6), listing PDF pages 122-123.
+# Each star key leaves D (encoded dec) in X and E (encoded SHA) in register E.
+# Expected values: Appendix 1 'contents of the six star cards' (PDF page 85: STO D, STO E).
+# Values where the listing disagrees with Appendix 1 are not expected here (see NAV08.notes.md).
+fix 4
+# Mirfak: key a
+key a
+expect 49.7522
+recall E
+expect 309.4750
+# Nunki: key b
+key b
+# D not checked: listing -26.3369, Appendix 1 -26.3969
+recall E
+expect 76.6642
+# Peacock: key c
+key c
+expect -56.8361
+recall E
+expect 54.1988
+# Polaris: key d
+key d
+expect 89.1214
+recall E
+expect 329.3708
+# Pollux: key e
+key e
+expect 28.1025
+recall E
+expect 1324.1446
+# Procyon: key A
+key A
+expect 1805.3056
+recall E
+expect 1325.5800
+# Rasalhague: key B
+key B
+expect 12.5811
+recall E
+expect 96.6267
+# Regulus: key C
+key C
+expect 12.1194
+# E not checked: listing 208.3192, Appendix 1 208.3142
+# Rigel: key D
+key D
+expect -8.2361
+recall E
+expect 281.7383
+# RigilKentaurus: key E
+key E
+expect -1500.7086
+recall E
+expect 13460.6300

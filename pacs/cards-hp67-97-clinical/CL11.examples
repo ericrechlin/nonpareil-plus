@@ -1,0 +1,29 @@
+# Clinical Pac CL1-11A Total Blood Volume, example (PDF 61-62); user instructions PDF 61.
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+# f d turns printing on (manual SET STATUS has flag 0 ON); step 5 output 1.00 (PDF 61).
+key d
+expect 1.00
+# f a initialize (step 2, output 0.00, PDF 61).
+key a
+expect 0.00
+input 10183
+key c
+expect 10183.11
+input 152
+key A
+expect 152.00
+input 5
+key B
+expect 5.00
+input 250
+key C
+expect 250.00
+input 2518
+key D
+expect 2518.00
+input 837
+key E
+expect 4317.52

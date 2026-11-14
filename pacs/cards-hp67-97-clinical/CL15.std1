@@ -1,0 +1,6 @@
+# Clinical Pac CL1-15A Radioimmunoassay, example (PDF 83: standard 1 replicates).
+input 9176
+key D
+expect 1.00
+input 9850
+expect 9850.

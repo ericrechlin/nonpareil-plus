@@ -1,0 +1,42 @@
+# Surveying Pac, Horizontal Curve Layout (SU1-05A). Example 1, PDF page 47 (manual 05-06):
+# PC deflections, D = 12°30', Δ = 35°30', PI = 932.12, start 800, interval 100.
+key DEG
+fix 4
+input 932.12
+key a
+expect 932.1200
+input 12.3
+key CHS
+key b
+input 35.3
+key c
+# Prints R, D, Δ, L, 0, PT, PI, PC; PC stays in X.
+expect 785.3958
+input 800
+key B
+# Prints SC, LC, ANG, STA (14.6036, 14.6036, 0.5446, 800.0000); halts (flag 0 set by station input).
+expect 800.0000
+input 100
+key d
+expect 100.0000
+key B
+# Auto-pause: stations 900, 1000, 1069.3958 (PT), halts at the PT.
+expect 1069.3958
+# Example 2, PDF page 48 (manual 05-07): tangent offsets, R = 458.366, Δ = 35°30', PC = 785.4.
+input 785.4
+key A
+expect 785.4000
+input 458.366
+key b
+input 35.3
+key c
+expect 785.4000
+input 800
+key D
+# Prints 0, TO, TD, STA (0.0000, 0.2325, 14.5975, 800.0000).
+expect 800.0000
+input 100
+key d
+expect 100.0000
+key D
+expect 1069.3999

@@ -1,0 +1,3 @@
+# Clinical Pac CL1-13A, Example 1 (PDF 72): patient counts 350 keyed.
+input 350
+expect 350.

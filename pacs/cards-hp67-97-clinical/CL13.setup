@@ -1,0 +1,21 @@
+# Clinical Pac CL1-13A, Example 1 (PDF 72). Register A (decay factor) gets D = (1/2)^(24/193.2) evaluated on
+# the calculator in place of the CL1-14A card chain (see CL13.prior-computed-d.research (real chain: CL14.chain-cl13.examples)); print on (f d, PDF 70 step 9);
+# patient 10183 keyed.
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+input .5
+key ENTER
+input 24
+key ENTER
+input 193.2
+key DIV
+press 35,63/31
+expect 0.92
+store A
+key d
+expect 1.00
+input 10183
+expect 10183.

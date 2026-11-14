@@ -1,0 +1,5 @@
+# Sideshots example, PDF pages 19-20 (manual 01-12/01-13).
+input 110
+key ENTER
+input 180
+expect 180.

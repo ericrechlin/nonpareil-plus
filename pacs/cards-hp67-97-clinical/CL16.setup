@@ -1,0 +1,11 @@
+# Clinical Pac CL1-16A Basic Statistics, Example 1 (PDF 90): A -> 0.00, f A print on -> 1.00, 13.8 keyed.
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+key A
+expect 0.00
+key a
+expect 1.00
+input 13.8
+expect 13.8

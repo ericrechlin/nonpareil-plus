@@ -1,0 +1,5 @@
+# Between A and B (PDF 107): register A still holds L11 = 44 from the data card (L17-05);
+# recall it as the required check, then key lambda 164.023 for B.
+recall A
+expect 44.0000
+input 164.023

@@ -1,0 +1,11 @@
+# Clinical Pac CL1-10A, example (PDF 58): print on (f d, PDF 57 step 5), initialize (f a), patient 10183 keyed.
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+key d
+expect 1.00
+key a
+expect 0.00
+input 10183
+expect 10183.

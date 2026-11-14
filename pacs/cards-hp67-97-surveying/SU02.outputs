@@ -1,0 +1,19 @@
+# Surveying Pac, Traverse Adjustment: printed outputs (PDF pages 29-30).
+# Compass rule (print/pause off; corrected N,E are printed by 113/115 PRTX regardless).
+setup SU02.compass1.setup
+observe A 106.8724,603.2399 106.8724***,603.2399***
+setup SU02.compass2.setup
+observe A 203.0183,570.0680 203.0183***,570.0680***
+setup SU02.compass3.setup
+observe A 150.3197,461.5985 150.3197***,461.5985***
+setup SU02.compass4.setup
+observe A 100.0000,500.0000 100.0000***,500.0000***
+# Crandall's rule, corrected pass with print/pause on: Point, L, D, corrected L, corrected D.
+setup SU02.crandall1.setup
+observe B 2.0000,7.1482,103.2529,7.1418,103.1610 2.0000***,7.1482***,103.2529***,7.1418***,103.1610***
+setup SU02.crandall2.setup
+observe B 3.0000,96.4175,-33.1589,95.8163,-32.9521 3.0000***,96.4175***,-33.1589***,95.8163***,-32.9521***
+setup SU02.crandall3.setup
+observe B 4.0000,-52.3777,-108.4545,-52.5513,-108.8140 4.0000***,-52.3777***,-108.4545***,-52.5513***,-108.8140***
+setup SU02.crandall4.setup
+observe B 5.0000,-50.1513,38.4095,-50.4067,38.6051 5.0000***,-50.1513***,38.4095***,-50.4067***,38.6051***

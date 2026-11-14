@@ -1,0 +1,16 @@
+# Clinical Pac CL1-14A, decay factor for Thyroid Uptake (CL1-13A) Example 1 (PDF 72): 131I, 1 A, 24 hours.
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+key e
+expect 193.20
+input 1
+key A
+expect 1.00
+input 0.24
+key B
+expect 0.24
+key C
+expect 0.92

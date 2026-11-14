@@ -1,0 +1,5 @@
+# Two sides parallel, Example 2, PDF page 94: 500 ENTER 100 (then A).
+input 500
+key ENTER
+expect 500.0000
+input 100

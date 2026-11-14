@@ -1,0 +1,38 @@
+# Navigation Pac PDF page 77 (manual 13-02), Example 1.
+# Course 000, speed 24 kn, miss distance 1.5; contacts 22.52/026/14.4 and 23/025/11.9.
+key DEG
+input 0
+key ENTER
+input 24
+key b
+input 1.5
+key c
+input 22.52
+key ENTER
+input 26
+key ENTER
+input 14.4
+key a
+input 23
+key ENTER
+input 25
+key ENTER
+input 11.9
+key A
+# blinks "1." (CPA within 1.5 mi), then stops showing distance of CPA 1.2
+expect 1.2
+key RS
+expect 301.
+key D
+expect 23.3744
+# The manual's keystrokes go straight from D to E/fE, but LBL E/e read his course and
+# speed from registers D and E (steps 167, 171), which only LBL B (steps 104, 112) stores.
+# Without B they use stale registers (fresh calculator: 33 instead of 2, 36 instead of 320).
+# B (step 7, "optional" in the manual, no published output) is therefore pressed first.
+key B
+input 23.08
+key E
+expect 2.
+input 23.08
+key e
+expect 346.

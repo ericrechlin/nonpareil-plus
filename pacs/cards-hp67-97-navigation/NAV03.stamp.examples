@@ -1,0 +1,102 @@
+# Navigation Pac I, program 3: Dead Reckoning (NAV-03A).
+# Manual SET STATUS (L03-02): flag 0 ON (print), flags 1-3 OFF, DEG, FIX 4.
+# This scenario runs without printing: flag 0 (print) and flag 1 (list) are
+# cleared explicitly. The printed paper rows are checked separately in NAV03.outputs.
+# The program ends every leg with CLX (step 131), so the display after E is 0.0.
+# Checks: course and speed come back from R2/R3 (stored back at steps 121/124).
+# Time, latitude and longitude are left in decimal form in R5/R0/R1; they are
+# recalled under FIX 4 and converted with →HMS (keyboard) to give the published
+# D.MS/H.MS values.
+clearflag 0
+clearflag 1
+key DEG
+#
+# Example 1, PDF page 23 (manual 03-02): depart 0900 from 33°40'N 120°10'W,
+# course 258 true, 15 kn; position at 1830.
+# Published: 18.3000, 33.1022, 122.5660, 258.0, 15.0.
+input 33.40
+key ENTER
+input 120.10
+key A
+input 0
+key ENTER
+input 0
+key b
+input 258
+key B
+input 15
+key C
+input 9
+key D
+input 18.30
+key E
+recall 2
+expect 258.0
+recall 3
+expect 15.0
+fix 4
+recall 5
+press 32,74/16,35
+expect 18.3000
+recall 0
+press 32,74/16,35
+expect 33.1022
+recall 1
+press 32,74/16,35
+expect 122.5660
+#
+# Example 2, PDF page 24 (manual 03-03): continue Example 1, list at .20
+# intervals (f E), then R/S to stop the list. Published list: 18.5000/33.0920/
+# 123.0250, 19.1000/33.0818/123.0841, 19.3000/33.0715/123.1431, each with 258.0
+# and 15.0. Where R/S stops the loop depends on timing, so only course and
+# speed (constant) are checked here, with FIX 1 set explicitly.
+input .20
+key e
+key RS
+fix 1
+recall 2
+expect 258.0
+recall 3
+expect 15.0
+#
+# Example 3, PDF page 26 (manual 03-05): Tokyo 35°N 140°10'E (CHS for east),
+# 17.8 kn, course 056, depart 0300, DR at 0700.
+# Published: 7.0000, 35.3949, -141.2221, 56.0, 17.8.
+input 35
+key ENTER
+input 140.1
+key CHS
+key A
+input 0
+key ENTER
+input 0
+key b
+input 56
+key B
+input 17.8
+key C
+input 3
+key D
+input 7
+key E
+recall 2
+expect 56.0
+recall 3
+expect 17.8
+fix 4
+recall 5
+press 32,74/16,35
+expect 7.0000
+recall 0
+press 32,74/16,35
+expect 35.3949
+recall 1
+press 32,74/16,35
+expect -141.2221
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 4
+key DEG
+setflag 0
+clearflag 1
+clearflag 2
+clearflag 3

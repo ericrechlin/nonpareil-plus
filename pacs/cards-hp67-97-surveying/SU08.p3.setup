@@ -1,0 +1,5 @@
+# Surveying PDF65: N3 ENTER E3 before C.
+input 224
+key ENTER
+input 561
+expect 561.

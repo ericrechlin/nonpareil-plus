@@ -1,0 +1,24 @@
+# Surveying Pac PDF pages 28-29: Compass rule example, setup through the first point's N,E.
+fix 4
+key a
+expect 0.0000
+clearflag 1
+key c
+expect 0.0000
+input 100
+key ENTER
+input 500
+key C
+expect 1.0000
+input 1.0366
+key ENTER
+input .049
+key D
+expect 1.0366
+input 389.07
+store 6
+key E
+expect 1.0000
+input 107.1482
+key ENTER
+input 603.2529

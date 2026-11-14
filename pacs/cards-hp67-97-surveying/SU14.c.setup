@@ -1,0 +1,5 @@
+# PDF page 91: 9.3 ENTER 4 (then C).
+input 9.3
+key ENTER
+expect 9.3000
+input 4

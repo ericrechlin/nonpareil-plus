@@ -1,0 +1,9 @@
+# Transverse Mercator to Geographic, published printed outputs PDF 117-118 (x, y, phi, lambda).
+# Both models.
+setup SU18B.setup
+observe A 349231.2941 349231.2941***
+setup SU18B.y.setup
+observe B 2357247.284 2357247.284***
+setup SU18B.c.setup
+observe C 48.0751,116.2203 48.0751***,116.2203***
+final 116.2203 116.2203

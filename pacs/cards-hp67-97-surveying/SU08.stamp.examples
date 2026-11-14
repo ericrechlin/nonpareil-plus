@@ -1,0 +1,38 @@
+# Surveying Pac PDF pages 64-65 (manual 08-01/08-02): resection from three known points.
+# N1=232 E1=307, N2=356 E2=468, N3=224 E3=561, A=62.4505, B=46.51 (D.MS).
+key DEG
+input 232
+key ENTER
+input 307
+key A
+expect 307.0000
+input 356
+key ENTER
+input 468
+key B
+expect 468.0000
+input 224
+key ENTER
+input 561
+key C
+expect 561.0000
+input 62.4505
+key ENTER
+input 46.51
+key D
+# E: D=75.1900 printed, E=87.3106 printed and left in the display.
+key E
+expect 87.3106
+# f e: NP=138.5604 printed, EP=427.8368 printed and left in the display.
+key e
+expect 427.8368
+# f d: L1..L5 printed; L5=158.2162 left in the display.
+key d
+expect 158.2162
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 4
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

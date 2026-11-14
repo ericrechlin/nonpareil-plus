@@ -1,0 +1,9 @@
+# Surveying PDF76-77: A (start), then EL ENTER HI before B.
+fix 4
+key DEG
+key A
+expect 0.0000
+input 491
+key ENTER
+input 5.2
+expect 5.2

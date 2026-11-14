@@ -1,0 +1,40 @@
+# CL18 t Statistics, Example 2 (t for two means) printed outputs (PDF 103-104, manual 18-06/18-07).
+setup CL18.ex2.setup
+observe D 13.80,1.00 13.80***
+setup CL18.m2
+observe D 16.90,2.00 16.90***
+setup CL18.m3
+observe D 16.50,3.00 16.50***
+setup CL18.m4
+observe D 17.70,4.00 17.70***
+setup CL18.m5
+observe D 16.00,5.00 16.00***
+setup CL18.m6
+observe D 17.40,6.00 17.40***
+setup CL18.m7
+observe D 13.40,7.00 13.40***
+setup CL18.m8
+observe D 17.90,8.00 17.90***
+setup CL18.m9
+observe D 15.20,9.00 15.20***
+setup CL18.d
+observe e 0.00 0.00***
+setup CL18.w1
+observe D 11.90,1.00 11.90***
+setup CL18.w2
+observe D 14.40,2.00 14.40***
+setup CL18.w3
+observe D 13.70,3.00 13.70***
+setup CL18.w4
+observe D 16.80,4.00 16.80***
+setup CL18.w5
+observe D 11.70,5.00 11.70***
+setup CL18.w6
+observe D 14.90,6.00 14.90***
+setup CL18.w7
+observe D 12.30,7.00 12.30***
+final 7.00 7.00
+observe E 2.76 2.76***
+final 2.76 2.76
+observe RS 14.00 14.00***
+final 14.00 14.00

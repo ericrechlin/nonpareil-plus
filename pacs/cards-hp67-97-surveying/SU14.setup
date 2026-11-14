@@ -1,0 +1,8 @@
+# Predetermined Area, line-through-a-point example, PDF pages 90-91: 1200 ENTER 600 (then A).
+key DEG
+fix 4
+clearflag 0
+input 1200
+key ENTER
+expect 1200.0000
+input 600

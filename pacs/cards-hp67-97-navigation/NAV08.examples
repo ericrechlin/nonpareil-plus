@@ -1,0 +1,49 @@
+# Navigation Pac I, program 8: Star Line of Position (NAV-08A1).
+# Example, PDF page 52 (manual 08-03): Deneb from 35 53'05"N, 141 46'36"E, HE 65 ft,
+# February 10, 1977, 0820 GMT, sextant 20 25'.
+#
+# The manual first loads STAR DATA 3 (NAV-08A4) and presses f c (Deneb), which leaves the
+# star's encoded SHA in E and declination in D (display 45.17, "ignore display"), then loads
+# this program card. Here the STAR DATA card is replaced by storing the published Deneb
+# register contents from Appendix 1 (PDF page 85: STO D 45.1689, STO E 49.9067), which agree
+# digit for digit with the NAV08-SD3 listing (steps 038-054). A real two-card chain is
+# described in NAV08.notes.md.
+# Explicit state: flags 0-3 clear, FIX 1 (manual SET STATUS L08-02), DEG.
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+fix 1
+key DEG
+input 45.1689
+store D
+input 49.9067
+store E
+input 35.5305
+key ENTER
+input 141.4636
+key CHS
+key a
+input 65
+key b
+input 1977
+key ENTER
+input 2
+key ENTER
+input 10
+key A
+# Instruction table, PDF page 51 (manual 08-02, step 5): output 360 (RCLC at step 118), shown as 360.0 in FIX 1.
+expect 360.0
+input 8.20
+key B
+# Zn 311.8 is printed only (PRTX at step 169); Hc is left in the display (DSP4).
+expect 20.1843
+# Zn is also kept in R7 (register map L08-01): recall it to check the printed 311.8
+# (printed under DSP1; the display is in DSP4 here, so FIX 1 is set first).
+fix 1
+recall 7
+expect 311.8
+input 20.25
+key C
+# a = 4.1 miles, away.
+expect 4.1

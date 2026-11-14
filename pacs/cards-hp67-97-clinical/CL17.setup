@@ -1,0 +1,12 @@
+# Clinical Pac CL1-17A, example (PDF 96): initialize (A, 20.00, PDF 94 step 2), print on (f A, 1.00),
+# first observed count keyed. Manual SET STATUS: flags 0-3 OFF, FIX 2.
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+key A
+expect 20.00
+key a
+expect 1.00
+input 25601
+expect 25601.

@@ -1,0 +1,5 @@
+# PDF page 103: 187.151 ENTER 261.767 (then f A). 187.151 is the published N2 echo.
+input 187.151
+key ENTER
+expect 187.151
+input 261.767

@@ -1,0 +1,4 @@
+# PDF page 94: 36000 (then f e). ENTER only to get a checkable display; e uses X only.
+input 36000
+key ENTER
+expect 36000.0000

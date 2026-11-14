@@ -1,0 +1,5 @@
+# Closure for Traverses example, PDF page 23 (manual 01-16), continuing the traverse above.
+input 100
+key ENTER
+input 500
+expect 500.

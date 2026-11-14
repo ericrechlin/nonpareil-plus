@@ -1,0 +1,4 @@
+# Clinical Pac PDF 49: pH = 7.31 (ENTER only to give the setup an expect; C uses X).
+input 7.31
+key ENTER
+expect 7.31

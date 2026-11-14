@@ -1,0 +1,5 @@
+input 529.6
+key ENTER
+input 2.1103
+key CHS
+expect -2.1103

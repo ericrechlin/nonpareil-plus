@@ -1,0 +1,6 @@
+# Clinical Pac PDF 43-44: initialize (step 2), then key patient 10070 for the observed f C.
+fix 2
+setflag 0
+key a
+expect 0.00
+input 10070
