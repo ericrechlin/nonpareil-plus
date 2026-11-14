@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art version="1" card-file="Stat1-03A.prog" source-url="https://literature.hpcalc.org/community/hp65-pac-stat1-en.pdf" source-sha256="bb080e55bd4d3119c0640603f91cd70226bee4cf54bfc96a299880f563e905e1" page="14" render-scale="2700" crop="366,349,880,144" invert="true" image-sha256="519f7789a13c7347d0525b969a4a3ae34ea12ca962dbb027453227c247ccaa36" page-sha256="d8496a9105a99e3c8c40b40016fd7c39ce75708116d34132f707ab93df2dd40e" renderer="pdftoppm version 24.02.0" deskew-millidegrees="213" />

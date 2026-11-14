@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art-anchors version="1" card-file="SA1-22A.prog" image-sha256="5e3e0af8198a712701601194546da7df0ea601eb729f34c17ddb1025a5f1c55d" card-sha256="f49d60c96ee74c2456716fa3deb5a1582d5b80ef1a1010e8f3ddf7a10525daed" printed-id="SA1-22A">
+  <region key="A" row="normal" x="94" y="72" w="79" h="53" anchor-x2="267">
+    <ink x="96" y="74" w="75" h="23" />
+    <ink x="96" y="101" w="74" h="22" />
+  </region>
+  <region key="B" row="normal" x="277" y="66" w="21" h="44" anchor-x2="575">
+    <ink x="279" y="68" w="16" h="16" />
+    <ink x="280" y="87" w="16" h="21" />
+  </region>
+  <region key="C" row="normal" x="428" y="66" w="21" h="45" anchor-x2="877">
+    <ink x="431" y="68" w="16" h="16" />
+    <ink x="430" y="87" w="16" h="22" />
+  </region>
+  <region key="D" row="normal" x="581" y="65" w="21" h="46" anchor-x2="1183">
+    <ink x="583" y="67" w="17" h="16" />
+    <ink x="589" y="87" w="5" h="22" />
+  </region>
+  <region key="E" row="normal" x="734" y="65" w="21" h="47" anchor-x2="1489">
+    <ink x="736" y="67" w="17" h="16" />
+    <ink x="740" y="87" w="10" h="23" />
+  </region>
+</card-art-anchors>

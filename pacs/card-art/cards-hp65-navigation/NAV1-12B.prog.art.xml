@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art version="1" card-file="NAV1-12B.prog" source-url="https://literature.hpcalc.org/community/hp65-pac-navigation-en.pdf" source-sha256="443d9403c60f21da10bd507268a61a82835567cba500d8b0723887d616b9ee9c" page="40" render-scale="2700" crop="387,342,877,141" invert="true" image-sha256="5e48a9d496ad14310ea1f385bd4b445c52660888071efec60214895cd495759c" page-sha256="9d9cdbc94b3ab209956268a6983a31bbd81f68f7c2b355affed1ddc385516d29" renderer="pdftoppm version 24.02.0" deskew-millidegrees="0" />

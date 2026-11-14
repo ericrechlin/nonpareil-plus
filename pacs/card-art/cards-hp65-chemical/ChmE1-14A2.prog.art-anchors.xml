@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art-anchors version="1" card-file="ChmE1-14A2.prog" image-sha256="dc1d05659f2b0bf5509aa91c5b7ddd1c762b2fb188705af29308c4f5bc6f11df" card-sha256="55de25b633aa24c2ec27fc77eebf9fe4f2360844838b5b6e5cc7ce991e4e96a6" printed-id="CHM E1-14A2">
+  <region key="A" row="normal" x="77" y="78" w="103" h="29" anchor-x2="257">
+    <ink x="79" y="80" w="99" h="25" />
+  </region>
+  <region key="B" row="normal" x="219" y="79" w="101" h="29" anchor-x2="539">
+    <ink x="221" y="81" w="97" h="25" />
+  </region>
+  <region key="C" row="normal" x="350" y="80" w="123" h="37" anchor-x2="823">
+    <ink x="352" y="82" w="119" h="33" />
+  </region>
+  <region key="D" row="normal" x="518" y="81" w="71" h="34" anchor-x2="1107">
+    <ink x="520" y="83" w="67" h="30" />
+  </region>
+  <region key="E" row="normal" blank="true" />
+</card-art-anchors>

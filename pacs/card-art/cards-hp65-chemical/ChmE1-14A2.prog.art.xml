@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art version="1" card-file="ChmE1-14A2.prog" source-url="https://literature.hpcalc.org/community/hp65-pac-chemical-en.pdf" source-sha256="acfcde1ff57b7a8ef86dd45ae6345b3dbc1434661b0f2bcc5ff20883e0533d67" page="70" render-scale="2600" crop="380,503,849,138" invert="true" image-sha256="dc1d05659f2b0bf5509aa91c5b7ddd1c762b2fb188705af29308c4f5bc6f11df" page-sha256="b883376416569eaf0e73e036fd7253e0145988e4b3830078f203304daaaafe8a" renderer="pdftoppm version 24.02.0" deskew-millidegrees="-84" />

@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art version="1" card-file="MD1-11A.prog" source-url="https://literature.hpcalc.org/community/hp65-pac-machine-en.pdf" source-sha256="250983d13cfa8a27e843740d81eacc945f6ffebc5887b7e880a9c40d9f45d67f" page="66" render-scale="2700" crop="432,360,876,144" invert="true" image-sha256="f33308d1b9737165247f55ed65d81a1b606a388cc2e3fcac349d78d006f2f281" page-sha256="cec6c71bf8f8edfae7dc20382e7a6c7d395034ef632e7264df94f41c94e90e9c" renderer="pdftoppm version 24.02.0" deskew-millidegrees="109" />

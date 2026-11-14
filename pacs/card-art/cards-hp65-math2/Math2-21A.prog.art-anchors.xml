@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art-anchors version="1" card-file="Math2-21A.prog" image-sha256="9a69caf3b91d0ed916840d4dbb293f4a24d8d1f58359284dd507bc89bdf663c5" card-sha256="7091e0c64cafb38f9dbbaf0bd6336e012e0a8e0f692b0a6e36abe1bbb94418e9" printed-id="MATH 2-21A">
+  <region key="A" row="normal" x="91" y="88" w="71" h="31" anchor-x2="253">
+    <ink x="93" y="90" w="67" h="27" />
+  </region>
+  <region key="B" row="normal" blank="true" />
+  <region key="C" row="normal" blank="true" />
+  <region key="D" row="normal" blank="true" />
+  <region key="E" row="normal" blank="true" />
+</card-art-anchors>

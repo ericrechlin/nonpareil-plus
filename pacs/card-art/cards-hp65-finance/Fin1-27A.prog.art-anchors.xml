@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art-anchors version="1" card-file="Fin1-27A.prog" image-sha256="bbbbb800db10a23a2000ccd40100eeddc34759cce5ecac012fdc7a773603ff6f" card-sha256="ffd4dab4d61c2c31500fdc305d3b66108339d8762e01edb3069715c11322836a" printed-id="FIN 1-27A">
+  <region key="A" row="normal" x="95" y="83" w="68" h="30" anchor-x2="258">
+    <ink x="97" y="85" w="64" h="26" />
+  </region>
+  <region key="B" row="normal" x="248" y="84" w="67" h="30" anchor-x2="563">
+    <ink x="250" y="86" w="63" h="26" />
+  </region>
+  <region key="C" row="normal" x="395" y="85" w="71" h="28" anchor-x2="861">
+    <ink x="397" y="87" w="67" h="24" />
+  </region>
+  <region key="D" row="normal" x="532" y="85" w="91" h="29" anchor-x2="1155">
+    <ink x="534" y="87" w="87" h="25" />
+  </region>
+  <region key="E" row="normal" x="654" y="71" w="143" h="55" anchor-x2="1451">
+    <ink x="656" y="73" w="139" h="51" />
+  </region>
+</card-art-anchors>

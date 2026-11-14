@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art version="1" card-file="AV1-01A.prog" source-url="https://literature.hpcalc.org/community/hp65-pac-aviation-en.pdf" source-sha256="86a7f522f838d454c5eb503f2e62f039bc79af3bc402699bc0090c65c56faf1d" page="12" render-scale="2700" crop="323,266,878,143" invert="true" image-sha256="260f679f2deb9b0027f39f31845bd51521a40d57fd55a0fcaac03431ea265624" page-sha256="c57c5ef4a51418372a413f3932e651e01ecc2c39bee81b32685f4cefb3e1b6d8" renderer="pdftoppm version 24.02.0" deskew-millidegrees="0" />

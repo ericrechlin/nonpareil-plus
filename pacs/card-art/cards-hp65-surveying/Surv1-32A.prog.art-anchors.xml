@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art-anchors version="1" card-file="Surv1-32A.prog" image-sha256="6ca5790b251260901eba142f7326d24a2cee2fa147bd7ba6eba38a15aebcd382" card-sha256="042de73da43f01f76d5b32f1a194c7e558092d62720742157e60b838d9c28f5c" printed-id="SURV 1-32A">
+  <region key="A" row="normal" x="61" y="74" w="140" h="51" anchor-x2="262">
+    <ink x="63" y="76" w="136" h="23" />
+    <ink x="93" y="101" w="74" h="22" />
+  </region>
+  <region key="B" row="normal" x="222" y="74" w="109" h="52" anchor-x2="553">
+    <ink x="224" y="76" w="105" h="48" />
+  </region>
+  <region key="C" row="normal" x="351" y="74" w="139" h="52" anchor-x2="841">
+    <ink x="353" y="76" w="135" h="23" />
+    <ink x="379" y="101" w="83" h="23" />
+  </region>
+  <region key="D" row="normal" x="512" y="74" w="139" h="51" anchor-x2="1163">
+    <ink x="514" y="76" w="135" h="47" />
+  </region>
+  <region key="E" row="normal" x="682" y="85" w="77" h="27" anchor-x2="1441">
+    <ink x="684" y="87" w="73" h="23" />
+  </region>
+</card-art-anchors>

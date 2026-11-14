@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art-anchors version="1" card-file="NAV1-20A.prog" image-sha256="2b52fe976c365698fca0dfb1b1db3b0153cc5f6818579b77a66b49ae37f4f3bf" card-sha256="b649520cd8259bf2f8de984e5fcdb40f117d80c10e47a49d0b5f3d58ac45814a" printed-id="NAV 1-20A">
+  <region key="A" row="normal" x="81" y="74" w="103" h="28" anchor-x2="265">
+    <ink x="83" y="76" w="99" h="24" />
+  </region>
+  <region key="B" row="normal" x="226" y="74" w="108" h="29" anchor-x2="560">
+    <ink x="228" y="76" w="104" h="25" />
+  </region>
+  <region key="C" row="normal" x="382" y="76" w="93" h="28" anchor-x2="857">
+    <ink x="384" y="78" w="89" h="24" />
+  </region>
+  <region key="D" row="normal" x="530" y="76" w="95" h="28" anchor-x2="1155">
+    <ink x="532" y="78" w="91" h="24" />
+  </region>
+  <region key="E" row="normal" blank="true" />
+</card-art-anchors>

@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art version="1" card-file="Med1-08A.prog" source-url="https://literature.hpcalc.org/community/hp65-pac-medical-en.pdf" source-sha256="01d4c57905f8e42cb132e9166a6e9857d1dfa37ab068be8c81e194bdf75454b9" page="36" render-scale="2600" crop="329,355,854,140" invert="true" image-sha256="16666aa091c5cece3ac19ea1e2a6faabdb39842d31aa82dc72a8eea12aec993d" page-sha256="2fcf3391ea6ae3e31fe9fd8bed6ea56f752e147971101af17f39ee5b0eb7ac32" renderer="pdftoppm version 24.02.0" deskew-millidegrees="-236" />

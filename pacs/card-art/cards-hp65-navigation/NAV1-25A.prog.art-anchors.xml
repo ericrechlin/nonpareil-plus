@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art-anchors version="1" card-file="NAV1-25A.prog" image-sha256="a20b8a295ad12dcafda26c44df3119d4189adde9fed48826a56c0ca7c726a82e" card-sha256="55b0a8b03cefab4d6bf2aa98f80505bece32db4dba0f683fcb4372aa8a5fd416" printed-id="NAV 1-25A">
+  <region key="A" row="normal" x="78" y="64" w="102" h="67" anchor-x2="258">
+    <ink x="121" y="66" w="13" h="17" />
+    <ink x="80" y="87" w="98" h="19" />
+    <ink x="91" y="111" w="78" h="18" />
+  </region>
+  <region key="B" row="normal" x="214" y="63" w="126" h="68" anchor-x2="554">
+    <ink x="254" y="65" w="37" h="18" />
+    <ink x="217" y="85" w="121" h="21" />
+    <ink x="216" y="110" w="121" h="19" />
+  </region>
+  <region key="C" row="normal" x="364" y="62" w="127" h="68" anchor-x2="855">
+    <ink x="405" y="64" w="39" h="18" />
+    <ink x="367" y="85" w="122" h="21" />
+    <ink x="366" y="110" w="123" h="18" />
+  </region>
+  <region key="D" row="normal" x="542" y="75" w="70" h="49" anchor-x2="1154">
+    <ink x="558" y="77" w="30" h="18" />
+    <ink x="544" y="101" w="66" h="21" />
+  </region>
+  <region key="E" row="normal" x="677" y="56" w="102" h="70" anchor-x2="1456">
+    <ink x="679" y="58" w="98" h="19" />
+    <ink x="707" y="81" w="40" h="19" />
+    <ink x="691" y="105" w="78" h="19" />
+  </region>
+</card-art-anchors>

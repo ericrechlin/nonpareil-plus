@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art version="1" card-file="SA1-16A.prog" source-url="https://literature.hpcalc.org/community/hp65-pac-stress-en.pdf" source-sha256="1300f309d001a7c06192d2bcf8d5c31380610fcc24598bcef75ce7462c967e4d" page="70" render-scale="2700" crop="416,267,880,144" invert="true" image-sha256="7b75581b912f96b773c80dbe110fe8e03135d2a62401f5149cfe77a6d47899da" page-sha256="a63f95441eba8afce394c5cb854226273124c3e9b889b1c82b641e917c833483" renderer="pdftoppm version 24.02.0" deskew-millidegrees="215" />

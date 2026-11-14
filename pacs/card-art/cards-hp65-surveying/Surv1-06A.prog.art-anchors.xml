@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art-anchors version="1" card-file="Surv1-06A.prog" image-sha256="6ecd069614f1b193c9f7107d4b1fdc254ffdcd7253946f4c89d12dcbf3a0b46d" card-sha256="17aad94846081e3ca1b1291bfdb6c4cdd26d8bffdac2d389143ee36ae53f618c" printed-id="SURV 1-06A">
+  <region key="A" row="normal" x="67" y="75" w="126" h="49" anchor-x2="260">
+    <ink x="70" y="77" w="118" h="22" />
+    <ink x="69" y="102" w="122" h="20" />
+  </region>
+  <region key="B" row="normal" x="209" y="74" w="136" h="51" anchor-x2="554">
+    <ink x="211" y="76" w="132" h="23" />
+    <ink x="232" y="101" w="93" h="22" />
+  </region>
+  <region key="C" row="normal" x="373" y="74" w="110" h="51" anchor-x2="856">
+    <ink x="375" y="76" w="106" h="47" />
+  </region>
+  <region key="D" row="normal" x="536" y="74" w="74" h="49" anchor-x2="1146">
+    <ink x="538" y="76" w="70" h="22" />
+    <ink x="549" y="101" w="49" h="20" />
+  </region>
+  <region key="E" row="normal" x="642" y="73" w="158" h="51" anchor-x2="1442">
+    <ink x="644" y="75" w="154" h="23" />
+    <ink x="651" y="100" w="140" h="22" />
+  </region>
+</card-art-anchors>

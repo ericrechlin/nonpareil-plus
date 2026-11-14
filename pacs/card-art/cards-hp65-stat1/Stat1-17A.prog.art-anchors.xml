@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art-anchors version="1" card-file="Stat1-17A.prog" image-sha256="edcac79cb8401b680b2cf7329cb4b79442945191adaad9a77107adf416056a07" card-sha256="e7ec5bf3545c91f4854eccb93138796118a63d59a52157df234addd75a52ce6d" printed-id="STAT 1-17A">
+  <region key="A" row="normal" x="109" y="88" w="41" h="28" anchor-x2="259">
+    <ink x="111" y="90" w="37" h="24" />
+  </region>
+  <region key="B" row="normal" x="174" y="38" w="132" h="78" anchor-x2="480">
+    <ink x="176" y="40" w="104" h="19" />
+    <ink x="255" y="88" w="49" h="26" />
+  </region>
+  <region key="C" row="normal" x="396" y="85" w="67" h="31" anchor-x2="859">
+    <ink x="398" y="87" w="63" h="27" />
+  </region>
+  <region key="D" row="normal" x="566" y="89" w="25" h="23" anchor-x2="1157">
+    <ink x="568" y="91" w="21" h="19" />
+  </region>
+  <region key="E" row="normal" blank="true" />
+</card-art-anchors>
