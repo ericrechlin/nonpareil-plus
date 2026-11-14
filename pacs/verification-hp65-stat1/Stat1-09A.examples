@@ -1,0 +1,18 @@
+# Published Stat1 printed pages [24, 25]; scan-checked. f REG; per treatment x_ij A ..., B (Sum_i); C (F), R/S df1, R/S df2.
+card pacs/cards-hp65-stat1/Stat1-09A.prog
+keys 31 43
+keys 72 82 11 53 11 63 11 72 73 11 72 62 11 72 72 11
+keys 12
+expect 60.00
+keys 64 11 54 11 53 11 72 74 11
+keys 12
+expect 36.00
+keys 72 62 11 72 74 11 72 82 11 72 52 11 72 64 11
+keys 12
+expect 70.00
+keys 13
+expect 3.79
+keys 84
+expect 2.00
+keys 84
+expect 12.00

@@ -1,0 +1,7 @@
+# Published Stat1 printed pages [28, 29]; scan-checked. A once, then Q B.
+card pacs/cards-hp65-stat1/Stat1-11A.prog
+keys 11
+keys 83 72 73 12
+expect 1.18
+keys 83 82 63 12
+expect 1.65

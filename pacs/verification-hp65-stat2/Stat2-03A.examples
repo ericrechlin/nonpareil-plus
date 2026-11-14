@@ -1,0 +1,28 @@
+# Published Stat2 printed pages [13, 14]; scan-checked. Example 1 only: example 2's printed counts depend on run time (p15 note), so it is not asserted.
+card pacs/cards-hp65-stat2/Stat2-03A.prog
+keys 21 83 54 31 43 82 33 63 73 62 33 64 24 84
+keys 72 53 83 72 84
+keys 72 62 83 74 84
+keys 53 83 62 84
+keys 83 52 84
+keys 73 82 83 73 84
+keys 73 64 84
+keys 72 62 84
+keys 72 52 83 73 84
+keys 73 62 84
+keys 53 83 53 84
+keys 63 83 52 84
+keys 72 74 83 73 84
+keys 73 73 83 72 84
+keys 72 63 83 52 84
+keys 72 53 83 54 84
+keys 73 74 84
+expect 0.000000001
+keys 34 72
+expect 0.001000001
+keys 34 73
+expect 0.000002000
+keys 34 74
+expect 0.001003001
+keys 34 62
+expect 0.002001002

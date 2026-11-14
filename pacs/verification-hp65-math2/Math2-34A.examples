@@ -1,0 +1,8 @@
+# Published Math2 printed pages [61]; scan-checked.
+card pacs/cards-hp65-math2/Math2-34A.prog
+# Ci(1.38) = 0.46: x A
+keys 72 83 74 53 11
+expect 0.46
+# Ci(5) = -0.19
+keys 63 11
+expect -0.19

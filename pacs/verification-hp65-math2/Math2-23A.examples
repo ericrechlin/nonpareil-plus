@@ -1,0 +1,8 @@
+# Published Math2 printed page [49]; scan-checked. n A.
+card pacs/cards-hp65-math2/Math2-23A.prog
+# phi(30) = 8.00
+keys 74 82 11
+expect 8.00
+# phi(251) = 250.00
+keys 73 63 72 11
+expect 250.00

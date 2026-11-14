@@ -1,0 +1,103 @@
+# Math2-20A, printed p91 (PDF p93). Hand reading of the primary scan: CODE | KEYS.
+32 | f-1
+51 | SF1
+41 | ENTER
+01 | 1
+51 | -
+33 07 | STO 7
+00 | 0
+33 08 | STO 8
+23 | LBL
+01 | 1
+12 | B
+34 01 | RCL 1
+34 02 | RCL 2
+33 01 | STO 1
+35 07 | g x<>y
+33 02 | STO 2
+34 04 | RCL 4
+34 05 | RCL 5
+33 04 | STO 4
+35 07 | g x<>y
+33 05 | STO 5
+12 | B
+34 01 | RCL 1
+34 03 | RCL 3
+33 01 | STO 1
+35 07 | g x<>y
+33 03 | STO 3
+34 04 | RCL 4
+34 06 | RCL 6
+33 04 | STO 4
+35 07 | g x<>y
+33 06 | STO 6
+12 | B
+34 08 | RCL 8
+02 | 2
+--
+31 | f
+61 | TF1
+81 | ÷
+84 | R/S
+34 01 | RCL 1
+42 | CHS
+33 01 | STO 1
+34 02 | RCL 2
+42 | CHS
+33 02 | STO 2
+34 03 | RCL 3
+42 | CHS
+33 03 | STO 3
+31 | f
+51 | SF1
+22 | GTO
+01 | 1
+23 | LBL
+12 | B
+02 | 2
+34 01 | RCL 1
+01 | 1
+61 | +
+81 | ÷
+33 | STO
+09 | 9
+34 07 | RCL 7
+61 | +
+23 | LBL
+11 | A
+34 | RCL
+09 | 9
+32 | f-1
+09 | √x
+71 | x
+--
+34 04 | RCL 4
+71 | x
+33 | STO
+61 | +
+08 | 8
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

@@ -1,0 +1,6 @@
+# Published Stat1 printed pages [32, 33]; scan-checked. x ENTER nu A.
+card pacs/cards-hp65-stat1/Stat1-13A.prog
+keys 73 83 73 82 72 41 72 72 11
+expect 0.95
+keys 73 83 52 63 41 74 82 11
+expect 0.99

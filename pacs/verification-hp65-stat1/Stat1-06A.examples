@@ -1,0 +1,23 @@
+# Published Stat1 printed pages [18, 19]; scan-checked. Sums accumulated with card Stat1-05A (p19 lines 1-4), then card 06A.
+card pacs/cards-hp65-stat1/Stat1-05A.prog
+keys 31 43
+keys 73 64 41 54 73 11 74 82 41 53 63 11 62 62 41 52 53 11 63 82 41 53 72 11 64 73 41 63 62 11 64 53 41 63 72 11 52 62 41 62 82 11
+card pacs/cards-hp65-stat1/Stat1-06A.prog
+keys 11
+expect 50.57
+keys 84
+expect 68.71
+keys 12
+expect 18.50
+keys 84
+expect 20.00
+keys 84
+expect 17.13
+keys 84
+expect 18.51
+keys 13
+expect -354.14
+keys 84
+expect -303.55
+keys 14
+expect -0.96

@@ -1,0 +1,13 @@
+# Published Stat1 printed pages [14, 15]; scan-checked. RTN R/S; t=1 R/S; a_k A for {2, 3.4, 3.41, 7, 11, 23}.
+card pacs/cards-hp65-stat1/Stat1-04A.prog
+keys 24 84
+keys 72 84
+keys 73 11 74 83 62 11 74 83 62 72 11 52 11 72 72 11 73 74 11
+keys 12
+expect 8.30
+keys 13
+expect 5.87
+keys 14
+expect 4.40
+keys 15
+expect 8.30

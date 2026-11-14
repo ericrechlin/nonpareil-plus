@@ -1,0 +1,24 @@
+# Published Stat1 printed pages [80, 81]; scan-checked. Card 11A: A; n1 ENTER n / B (z); STO 1. Card 10A1 A; card 10A2 RCL 1 A (a). Card 37A: A; y_i B (x=1) or C (x=0); D r_b.
+card pacs/cards-hp65-stat1/Stat1-11A.prog
+keys 11
+keys 62 41 54 81 12
+expect 0.14
+keys 33 72
+card pacs/cards-hp65-stat1/Stat1-10A1.prog
+keys 11
+card pacs/cards-hp65-stat1/Stat1-10A2.prog
+keys 34 72 11
+expect 0.40
+card pacs/cards-hp65-stat1/Stat1-37A.prog
+keys 11
+keys 74 83 72 13
+keys 73 83 53 12
+keys 63 83 64 12
+keys 83 74 13
+keys 73 83 63 12
+keys 73 83 62 13
+keys 62 83 53 13
+keys 73 83 54 13
+keys 52 83 52 12
+keys 14
+expect 0.60

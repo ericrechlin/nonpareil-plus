@@ -1,0 +1,103 @@
+# Stat2-04A1, printed p127 (PDF p129). # Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+33 01 | STO 1
+84 | R/S
+23 | LBL
+12 | B
+33 02 | STO 2
+84 | R/S
+23 | LBL
+13 | C
+35 | g
+42 | RAD
+34 01 | RCL 1
+71 | x
+34 02 | RCL 2
+81 | ÷
+31 | f
+09 | √x
+32 | f-1
+06 | TAN
+33 03 | STO 3
+02 | 2
+71 | x
+35 | g
+02 | π
+81 | ÷
+33 04 | STO 4
+34 02 | RCL 2
+01 | 1
+33 06 | STO 6
+35 23 | g x=y
+34 04 | RCL 4
+84 | R/S
+14 | D
+34 03 | RCL 3
+31 | f
+05 | COS
+--
+71 | x
+02 | 2
+71 | x
+35 | g
+02 | π
+81 | ÷
+34 04 | RCL 4
+61 | +
+84 | R/S
+23 | LBL
+14 | D
+34 03 | RCL 3
+31 | f
+05 | COS
+32 | f-1
+09 | √x
+33 07 | STO 7
+34 03 | RCL 3
+31 | f
+04 | SIN
+33 08 | STO 8
+34 02 | RCL 2
+03 | 3
+35 23 | g x=y
+34 08 | RCL 8
+24 | RTN
+51 | -
+02 | 2
+81 | ÷
+33 08 | STO 8
+01 | 1
+33 05 | STO 5
+23 | LBL
+01 | 1
+34 07 | RCL 7
+--
+71 | x
+34 06 | RCL 6
+01 | 1
+61 | +
+71 | x
+35 00 | g LST X
+01 | 1
+61 | +
+33 06 | STO 6
+81 | ÷
+33 | STO
+61 | +
+05 | 5
+35 | g
+83 | DSZ
+22 | GTO
+01 | 1
+34 05 | RCL 5
+34 03 | RCL 3
+31 | f
+04 | SIN
+71 | x
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

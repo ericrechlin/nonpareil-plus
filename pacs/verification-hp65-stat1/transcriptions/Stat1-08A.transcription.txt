@@ -1,0 +1,103 @@
+# Stat1-08A, printed p92 (PDF p94). Hand reading of the primary scan: CODE | KEYS.
+23 | LBL
+11 | A
+00 | 0
+33 01 | STO 1
+24 | RTN
+23 | LBL
+12 | B
+35 | g
+02 | π
+34 01 | RCL 1
+61 | +
+08 | 8
+35 | g
+05 | y^x
+32 | f-1
+83 | INT
+33 01 | STO 1
+24 | RTN
+23 | LBL
+13 | C
+33 04 | STO 4
+35 07 | g x<>y
+33 03 | STO 3
+24 | RTN
+23 | LBL
+14 | D
+33 01 | STO 1
+35 07 | g x<>y
+33 02 | STO 2
+24 | RTN
+23 | LBL
+15 | E
+35 | g
+42 | RAD
+34 02 | RCL 2
+--
+31 | f
+07 | LN
+02 | 2
+71 | x
+42 | CHS
+31 | f
+09 | √x
+33 05 | STO 5
+34 01 | RCL 1
+35 | g
+02 | π
+71 | x
+02 | 2
+71 | x
+33 06 | STO 6
+31 | f
+05 | COS
+71 | x
+34 04 | RCL 4
+71 | x
+34 03 | RCL 3
+61 | +
+84 | R/S
+23 | LBL
+15 | E
+34 06 | RCL 6
+31 | f
+04 | SIN
+34 05 | RCL 5
+71 | x
+34 04 | RCL 4
+71 | x
+34 03 | RCL 3
+61 | +
+33 05 | STO 5
+--
+34 01 | RCL 1
+33 06 | STO 6
+34 02 | RCL 2
+33 01 | STO 1
+12 | B
+33 02 | STO 2
+34 06 | RCL 6
+33 01 | STO 1
+12 | B
+34 05 | RCL 5
+84 | R/S
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

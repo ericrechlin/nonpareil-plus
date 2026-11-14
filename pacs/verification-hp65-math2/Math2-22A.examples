@@ -1,0 +1,8 @@
+# Published Math2 printed page [48]; scan-checked. 0 ENTER x A for ber, 1 ENTER x A for bei.
+card pacs/cards-hp65-math2/Math2-22A.prog
+# ber(4.4) = -3.93
+keys 82 41 62 83 62 11
+expect -3.93
+# bei(0.6) = 0.09
+keys 72 41 83 64 11
+expect 0.09

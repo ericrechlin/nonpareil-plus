@@ -1,0 +1,507 @@
+{
+  "pac_id": "stat1",
+  "pac_name": "HP-65 Stat Pac 1",
+  "short_name": "HP65 Stat1",
+  "side_prefix": "Stat1",
+  "manual_url": "https://literature.hpcalc.org/community/hp65-pac-stat1-en.pdf",
+  "manual_sha256": "bb080e55bd4d3119c0640603f91cd70226bee4cf54bfc96a299880f563e905e1",
+  "manual_bytes": 39661854,
+  "pdf_page_offset": 2,
+  "column_lengths": [
+    35,
+    35,
+    30
+  ],
+  "program_count": 37,
+  "listing_side_count": 40,
+  "source_search": "No archived HP-65 Stat Pac 1 program bytes known to this check (Teenix HP65.zip: AV, Math1, EE1, Standard, Demo; hp65-cards.zip: Standard/EE1). Primary manual listings are the only source.",
+  "programs": [
+    {
+      "number": 1,
+      "title": "Mean, Standard Deviation, Standard Error",
+      "manual_instruction_page": 8,
+      "side_ids": [
+        "Stat1-01A"
+      ],
+      "manual_listing_pages": [
+        84
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 2,
+      "title": "Mean, Standard Deviation, Standard Error (Grouped Data)",
+      "manual_instruction_page": 10,
+      "side_ids": [
+        "Stat1-02A"
+      ],
+      "manual_listing_pages": [
+        85
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 3,
+      "title": "Permutation and Combination",
+      "manual_instruction_page": 12,
+      "side_ids": [
+        "Stat1-03A"
+      ],
+      "manual_listing_pages": [
+        86
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 4,
+      "title": "Arithmetic, Geometric, Harmonic and Generalized Means",
+      "manual_instruction_page": 14,
+      "side_ids": [
+        "Stat1-04A"
+      ],
+      "manual_listing_pages": [
+        87
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 5,
+      "title": "Sums for Two Variables",
+      "manual_instruction_page": 16,
+      "side_ids": [
+        "Stat1-05A"
+      ],
+      "manual_listing_pages": [
+        88
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 6,
+      "title": "Basic Statistics (Two Variables)",
+      "manual_instruction_page": 18,
+      "side_ids": [
+        "Stat1-06A"
+      ],
+      "manual_listing_pages": [
+        89
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 7,
+      "title": "Moments, Skewness and Kurtosis (For Grouped or Ungrouped Data)",
+      "manual_instruction_page": 20,
+      "side_ids": [
+        "Stat1-07A1",
+        "Stat1-07A2"
+      ],
+      "manual_listing_pages": [
+        90,
+        91
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 8,
+      "title": "Random Number Generator",
+      "manual_instruction_page": 22,
+      "side_ids": [
+        "Stat1-08A"
+      ],
+      "manual_listing_pages": [
+        92
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 9,
+      "title": "Analysis of Variance (One Way)",
+      "manual_instruction_page": 24,
+      "side_ids": [
+        "Stat1-09A"
+      ],
+      "manual_listing_pages": [
+        93
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 10,
+      "title": "Normal Distribution",
+      "manual_instruction_page": 26,
+      "side_ids": [
+        "Stat1-10A1",
+        "Stat1-10A2"
+      ],
+      "manual_listing_pages": [
+        94,
+        95
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 11,
+      "title": "Inverse Normal Integral",
+      "manual_instruction_page": 28,
+      "side_ids": [
+        "Stat1-11A"
+      ],
+      "manual_listing_pages": [
+        96
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 12,
+      "title": "Chi-Square Distribution",
+      "manual_instruction_page": 30,
+      "side_ids": [
+        "Stat1-12A"
+      ],
+      "manual_listing_pages": [
+        97
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 13,
+      "title": "t Distribution",
+      "manual_instruction_page": 32,
+      "side_ids": [
+        "Stat1-13A"
+      ],
+      "manual_listing_pages": [
+        98
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 14,
+      "title": "F Distribution",
+      "manual_instruction_page": 34,
+      "side_ids": [
+        "Stat1-14A"
+      ],
+      "manual_listing_pages": [
+        99
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 15,
+      "title": "Bivariate Normal Distribution",
+      "manual_instruction_page": 36,
+      "side_ids": [
+        "Stat1-15A"
+      ],
+      "manual_listing_pages": [
+        100
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 16,
+      "title": "Logarithmic Normal Distribution",
+      "manual_instruction_page": 38,
+      "side_ids": [
+        "Stat1-16A"
+      ],
+      "manual_listing_pages": [
+        101
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 17,
+      "title": "Weibull Distribution",
+      "manual_instruction_page": 40,
+      "side_ids": [
+        "Stat1-17A"
+      ],
+      "manual_listing_pages": [
+        102
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 18,
+      "title": "Binomial Distribution",
+      "manual_instruction_page": 42,
+      "side_ids": [
+        "Stat1-18A"
+      ],
+      "manual_listing_pages": [
+        103
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 19,
+      "title": "Negative Binomial Distribution",
+      "manual_instruction_page": 44,
+      "side_ids": [
+        "Stat1-19A"
+      ],
+      "manual_listing_pages": [
+        104
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 20,
+      "title": "Hypergeometric Distribution",
+      "manual_instruction_page": 46,
+      "side_ids": [
+        "Stat1-20A"
+      ],
+      "manual_listing_pages": [
+        105
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 21,
+      "title": "Poisson Distribution",
+      "manual_instruction_page": 48,
+      "side_ids": [
+        "Stat1-21A"
+      ],
+      "manual_listing_pages": [
+        106
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 22,
+      "title": "Linear Regression",
+      "manual_instruction_page": 49,
+      "side_ids": [
+        "Stat1-22A"
+      ],
+      "manual_listing_pages": [
+        107
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 23,
+      "title": "Exponential Curve Fit",
+      "manual_instruction_page": 52,
+      "side_ids": [
+        "Stat1-23A"
+      ],
+      "manual_listing_pages": [
+        108
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 24,
+      "title": "Power Curve Fit",
+      "manual_instruction_page": 54,
+      "side_ids": [
+        "Stat1-24A"
+      ],
+      "manual_listing_pages": [
+        109
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 25,
+      "title": "Logarithmic Curve Fit",
+      "manual_instruction_page": 56,
+      "side_ids": [
+        "Stat1-25A"
+      ],
+      "manual_listing_pages": [
+        110
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 26,
+      "title": "Least Squares Regression of y = cx^a + dx^b",
+      "manual_instruction_page": 58,
+      "side_ids": [
+        "Stat1-26A"
+      ],
+      "manual_listing_pages": [
+        111
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 27,
+      "title": "Multiple Linear Regression",
+      "manual_instruction_page": 60,
+      "side_ids": [
+        "Stat1-27A1",
+        "Stat1-27A2"
+      ],
+      "manual_listing_pages": [
+        112,
+        113
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 28,
+      "title": "Parabolic Curve Fit",
+      "manual_instruction_page": 62,
+      "side_ids": [
+        "Stat1-28A"
+      ],
+      "manual_listing_pages": [
+        114
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 29,
+      "title": "Paired t Statistic",
+      "manual_instruction_page": 64,
+      "side_ids": [
+        "Stat1-29A"
+      ],
+      "manual_listing_pages": [
+        115
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 30,
+      "title": "t Statistic for Two Means",
+      "manual_instruction_page": 66,
+      "side_ids": [
+        "Stat1-30A"
+      ],
+      "manual_listing_pages": [
+        116
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 31,
+      "title": "Chi-Square Evaluation",
+      "manual_instruction_page": 68,
+      "side_ids": [
+        "Stat1-31A"
+      ],
+      "manual_listing_pages": [
+        117
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 32,
+      "title": "2 x k Contingency Table",
+      "manual_instruction_page": 70,
+      "side_ids": [
+        "Stat1-32A"
+      ],
+      "manual_listing_pages": [
+        118
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 33,
+      "title": "Bartlett's Chi-Square Statistic",
+      "manual_instruction_page": 72,
+      "side_ids": [
+        "Stat1-33A"
+      ],
+      "manual_listing_pages": [
+        119
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 34,
+      "title": "Spearman's Rank Correlation Coefficient",
+      "manual_instruction_page": 74,
+      "side_ids": [
+        "Stat1-34A"
+      ],
+      "manual_listing_pages": [
+        120
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 35,
+      "title": "Mann-Whitney Statistic",
+      "manual_instruction_page": 76,
+      "side_ids": [
+        "Stat1-35A"
+      ],
+      "manual_listing_pages": [
+        121
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 36,
+      "title": "Kendall's Coefficient of Concordance",
+      "manual_instruction_page": 78,
+      "side_ids": [
+        "Stat1-36A"
+      ],
+      "manual_listing_pages": [
+        122
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 37,
+      "title": "Biserial Correlation Coefficient",
+      "manual_instruction_page": 80,
+      "side_ids": [
+        "Stat1-37A"
+      ],
+      "manual_listing_pages": [
+        123
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    }
+  ]
+}

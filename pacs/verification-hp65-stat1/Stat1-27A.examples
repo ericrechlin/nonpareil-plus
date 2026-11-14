@@ -1,0 +1,34 @@
+# Published Stat1 printed pages [60, 61]; scan-checked. Card 1: f REG; x ENTER y ENTER z A; RCL 1..9. Card 2: A, B, C; x ENTER y D.
+card pacs/cards-hp65-stat1/Stat1-27A1.prog
+keys 31 43
+keys 72 83 63 41 83 52 41 73 83 72 11
+keys 83 62 63 41 73 83 74 41 62 83 82 11
+keys 72 83 53 41 72 83 64 41 62 83 72 11
+keys 73 83 53 41 62 83 63 41 54 83 62 11
+keys 34 72
+expect 17.57
+keys 34 73
+expect 38.65
+keys 34 74
+expect 59.53
+keys 34 62
+expect 28.59
+keys 34 63
+expect 4.00
+keys 34 64
+expect 13.53
+keys 34 52
+expect 6.55
+keys 34 53
+expect 9.10
+keys 34 54
+expect 19.60
+card pacs/cards-hp65-stat1/Stat1-27A2.prog
+keys 11
+expect -0.10
+keys 12
+expect 0.79
+keys 13
+expect 1.63
+keys 73 41 74 14
+expect 6.37

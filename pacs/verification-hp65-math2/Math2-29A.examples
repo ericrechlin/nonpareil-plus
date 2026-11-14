@@ -1,0 +1,5 @@
+# Published Math2 printed pages [56]; scan-checked.
+card pacs/cards-hp65-math2/Math2-29A.prog
+# T3(0.4) = -0.94: n ENTER x A
+keys 74 41 83 62 11
+expect -0.94

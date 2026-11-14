@@ -1,0 +1,16 @@
+# Published Stat1 printed pages [16, 17]; scan-checked. f REG; x ENTER y A for seven pairs; C then R/S.
+card pacs/cards-hp65-stat1/Stat1-05A.prog
+keys 31 43
+keys 73 64 41 54 73 11 74 82 41 53 63 11 62 62 41 52 53 11 63 82 41 53 72 11 64 73 41 63 62 11 64 53 41 63 72 11 52 62 41 62 82 11
+keys 13
+expect 7.00
+keys 84
+expect 354.00
+keys 84
+expect 19956.00
+keys 84
+expect 481.00
+keys 84
+expect 35451.00
+keys 84
+expect 22200.00

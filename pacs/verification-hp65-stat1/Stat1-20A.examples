@@ -1,0 +1,17 @@
+# Published Stat1 printed pages [46, 47]; scan-checked. a ENTER b A; n B f(0); x C f(x); D P(x); E m; R/S sigma^2.
+card pacs/cards-hp65-stat1/Stat1-20A.prog
+keys 53 41 72 73 11
+keys 64 12
+expect 0.02
+keys 74 13
+expect 0.32
+keys 14
+expect 0.86
+keys 63 13
+expect 0.02
+keys 14
+expect 1.00
+keys 15
+expect 2.40
+keys 84
+expect 1.06

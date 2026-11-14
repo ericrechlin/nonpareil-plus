@@ -1,0 +1,8 @@
+# Published Math2 printed pages [60]; scan-checked.
+card pacs/cards-hp65-math2/Math2-33A.prog
+# Si(0.69) = 0.67: x A
+keys 83 64 54 11
+expect 0.67
+# Si(9.8) = 1.67
+keys 54 83 53 11
+expect 1.67

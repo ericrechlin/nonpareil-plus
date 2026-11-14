@@ -1,0 +1,5 @@
+# Published Math2 printed pages [55]; scan-checked.
+card pacs/cards-hp65-math2/Math2-28A.prog
+# F(1, 1; 2; 0.3) = 1.19: a ENTER b ENTER c ENTER x A
+keys 72 41 72 41 73 41 83 74 11
+expect 1.19

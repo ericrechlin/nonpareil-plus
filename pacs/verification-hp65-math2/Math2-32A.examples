@@ -1,0 +1,5 @@
+# Published Math2 printed pages [59]; scan-checked.
+card pacs/cards-hp65-math2/Math2-32A.prog
+# L6(3) = -0.01: n ENTER x A
+keys 64 41 74 11
+expect -0.01

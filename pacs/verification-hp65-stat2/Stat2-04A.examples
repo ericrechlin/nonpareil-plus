@@ -1,0 +1,20 @@
+# Published Stat2 printed page [18]; scan-checked keystrokes, alternating cards 1 and 2.
+card pacs/cards-hp65-stat2/Stat2-04A1.prog
+keys 74 11 63 12 83 54 82 52 13
+expect 0.84
+card pacs/cards-hp65-stat2/Stat2-04A2.prog
+keys 11
+expect 0.50
+card pacs/cards-hp65-stat2/Stat2-04A1.prog
+keys 63 13
+expect 0.99
+card pacs/cards-hp65-stat2/Stat2-04A2.prog
+keys 11
+expect 0.06
+# Example 2
+card pacs/cards-hp65-stat2/Stat2-04A1.prog
+keys 72 11 72 63 12 74 83 82 52 13
+expect 0.90
+card pacs/cards-hp65-stat2/Stat2-04A2.prog
+keys 11
+expect 0.10

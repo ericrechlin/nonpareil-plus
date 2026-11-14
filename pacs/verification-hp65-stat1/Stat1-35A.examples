@@ -1,0 +1,16 @@
+# Published Stat1 printed pages [76, 77]; scan-checked. n2 A; R_i B for sample 1; C U; D z.
+card pacs/cards-hp65-stat1/Stat1-35A.prog
+keys 72 82 11
+keys 52 12
+keys 72 12
+keys 62 12
+keys 72 73 12
+keys 72 62 12
+keys 63 12
+keys 72 82 12
+keys 74 12
+keys 72 74 12
+keys 13
+expect 66.00
+keys 14
+expect 1.71

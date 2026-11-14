@@ -1,0 +1,103 @@
+# Stat1-26A, printed p111 (PDF p113). Hand reading of the primary scan: CODE | KEYS.
+33 02 | STO 2
+35 07 | g x<>y
+33 01 | STO 1
+24 | RTN
+23 | LBL
+12 | B
+35 07 | g x<>y
+33 03 | STO 3
+34 01 | RCL 1
+35 | g
+05 | y^x
+41 | ENTER
+41 | ENTER
+35 09 | g R↑
+71 | x
+33 | STO
+61 | +
+06 | 6
+44 | CLX
+35 00 | g LST X
+34 03 | RCL 3
+34 02 | RCL 2
+35 | g
+05 | y^x
+33 | STO
+09 | 9
+71 | x
+33 | STO
+61 | +
+04 | 4
+44 | CLX
+34 | RCL
+09 | 9
+71 | x
+33 | STO
+--
+61 | +
+05 | 5
+35 08 | g R↓
+32 | f-1
+09 | √x
+33 | STO
+61 | +
+08 | 8
+34 | RCL
+09 | 9
+32 | f-1
+09 | √x
+33 | STO
+61 | +
+07 | 7
+24 | RTN
+23 | LBL
+13 | C
+34 08 | RCL 8
+34 04 | RCL 4
+71 | x
+34 06 | RCL 6
+34 05 | RCL 5
+71 | x
+51 | -
+34 07 | RCL 7
+34 08 | RCL 8
+71 | x
+34 05 | RCL 5
+32 | f-1
+09 | √x
+51 | -
+81 | ÷
+33 03 | STO 3
+34 05 | RCL 5
+--
+71 | x
+34 06 | RCL 6
+35 07 | g x<>y
+51 | -
+34 08 | RCL 8
+81 | ÷
+33 | STO
+09 | 9
+24 | RTN
+34 03 | RCL 3
+84 | R/S
+23 | LBL
+14 | D
+41 | ENTER
+41 | ENTER
+34 01 | RCL 1
+35 | g
+05 | y^x
+34 | RCL
+09 | 9
+71 | x
+35 07 | g x<>y
+34 02 | RCL 2
+35 | g
+05 | y^x
+34 03 | RCL 3
+71 | x
+61 | +
+24 | RTN
+35 01 | g NOP

@@ -1,0 +1,10 @@
+# Published Stat1 printed pages [58, 59]; scan-checked. f REG; a ENTER b A; x ENTER y B; C c; R/S d; x D yhat.
+card pacs/cards-hp65-stat1/Stat1-26A.prog
+keys 31 43 83 63 41 74 11
+keys 72 41 54 12 62 41 62 62 42 12 54 41 64 54 54 42 12 72 64 41 62 82 63 64 42 12
+keys 13
+expect 10.00
+keys 84
+expect -1.00
+keys 64 14
+expect -191.51

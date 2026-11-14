@@ -1,0 +1,20 @@
+# Published Math2 printed pages [44, 45]; scan-checked. Card 19A1 constants (A), then card 20A, GTO A, f(x) keyed per p45.
+# Example 1: integral 0..inf of e^-x x^0.8 dx = 0.92 (f(x): CHS f-1 LN g LSTX CHS .8 g y^x x)
+card pacs/cards-hp65-math2/Math2-19A1.prog
+keys 11
+card pacs/cards-hp65-math2/Math2-20A.prog
+keys 22 11
+mode program
+keys 42 32 52 35 82 42 83 53 35 63 71
+mode run
+keys 82 13
+expect 0.92
+# Example 2 (p45: new f(x), go to line 3): integral 0..inf dx/((x^2+1)(x^2+4)^2) = 0.05
+# f(x): f-1 sqrt 1 + ENTER ENTER 3 + f-1 sqrt x g 1/x
+card pacs/cards-hp65-math2/Math2-20A.prog
+keys 22 11
+mode program
+keys 32 54 72 61 41 41 74 61 32 54 71 35 62
+mode run
+keys 82 13
+expect 0.05

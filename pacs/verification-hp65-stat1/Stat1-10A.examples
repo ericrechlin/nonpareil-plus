@@ -1,0 +1,12 @@
+# Published Stat1 printed pages [26, 27]; scan-checked. Card 1 A stores constants; card 2 x A f(x), B Q(x).
+card pacs/cards-hp65-stat1/Stat1-10A1.prog
+keys 11
+card pacs/cards-hp65-stat1/Stat1-10A2.prog
+keys 72 83 72 53 11
+expect 0.20
+keys 12
+expect 0.12
+keys 73 83 73 53 11
+expect 0.03
+keys 12
+expect 0.01

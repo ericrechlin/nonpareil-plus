@@ -1,0 +1,502 @@
+{
+  "manual_url": "https://literature.hpcalc.org/community/hp65-pac-math2-en.pdf",
+  "manual_sha256": "aecf5a20ce9768eff0e1b646e82e2b93ba286207e6baec5e00b1e85b4a8f3cfa",
+  "manual_bytes": 39809962,
+  "program_count": 37,
+  "listing_side_count": 40,
+  "source_search": {
+    "teenix_HP65_zip": "No Math2 members; AV, Math1, EE1, Standard and Demo only.",
+    "hp65_cards_zip": "Standard and EE1 only.",
+    "public_teenix_index": "No separate Math2 card download located.",
+    "scope": "No stronger concrete existing-byte lead for another remaining pac located; priority unchanged."
+  },
+  "programs": [
+    {
+      "number": 1,
+      "title": "Octal Arithmetic",
+      "manual_instruction_page": 7,
+      "side_ids": [
+        "Math2-01A"
+      ],
+      "manual_listing_pages": [
+        70
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 2,
+      "title": "Integer Base Conversion",
+      "manual_instruction_page": 8,
+      "side_ids": [
+        "Math2-02A"
+      ],
+      "manual_listing_pages": [
+        71
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 3,
+      "title": "Base Conversion",
+      "manual_instruction_page": 9,
+      "side_ids": [
+        "Math2-03A"
+      ],
+      "manual_listing_pages": [
+        72
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 4,
+      "title": "Complex Arithmetic",
+      "manual_instruction_page": 12,
+      "side_ids": [
+        "Math2-04A"
+      ],
+      "manual_listing_pages": [
+        73
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 5,
+      "title": "Complex Functions: modulus, square, square root, reciprocal",
+      "manual_instruction_page": 14,
+      "side_ids": [
+        "Math2-05A"
+      ],
+      "manual_listing_pages": [
+        74
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 6,
+      "title": "Complex Functions: integer powers and roots",
+      "manual_instruction_page": 16,
+      "side_ids": [
+        "Math2-06A"
+      ],
+      "manual_listing_pages": [
+        75
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 7,
+      "title": "Complex Functions: exponential and logarithms",
+      "manual_instruction_page": 18,
+      "side_ids": [
+        "Math2-07A"
+      ],
+      "manual_listing_pages": [
+        76
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 8,
+      "title": "Complex Functions: complex powers, roots and logarithms",
+      "manual_instruction_page": 20,
+      "side_ids": [
+        "Math2-08A"
+      ],
+      "manual_listing_pages": [
+        77
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 9,
+      "title": "Complex Trigonometric and Hyperbolic Functions: sine",
+      "manual_instruction_page": 22,
+      "side_ids": [
+        "Math2-09A"
+      ],
+      "manual_listing_pages": [
+        78
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 10,
+      "title": "Complex Trigonometric and Hyperbolic Functions: cosine",
+      "manual_instruction_page": 24,
+      "side_ids": [
+        "Math2-10A"
+      ],
+      "manual_listing_pages": [
+        79
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 11,
+      "title": "Complex Trigonometric and Hyperbolic Functions: tangent",
+      "manual_instruction_page": 26,
+      "side_ids": [
+        "Math2-11A"
+      ],
+      "manual_listing_pages": [
+        80
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 12,
+      "title": "Complex Inverse Trigonometric and Hyperbolic Functions: sine",
+      "manual_instruction_page": 28,
+      "side_ids": [
+        "Math2-12A"
+      ],
+      "manual_listing_pages": [
+        81
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 13,
+      "title": "Complex Inverse Trigonometric and Hyperbolic Functions: cosine",
+      "manual_instruction_page": 30,
+      "side_ids": [
+        "Math2-13A"
+      ],
+      "manual_listing_pages": [
+        82
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 14,
+      "title": "Complex Inverse Trigonometric and Hyperbolic Functions: tangent",
+      "manual_instruction_page": 32,
+      "side_ids": [
+        "Math2-14A"
+      ],
+      "manual_listing_pages": [
+        83
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 15,
+      "title": "Polynomial Evaluation (Complex)",
+      "manual_instruction_page": 34,
+      "side_ids": [
+        "Math2-15A"
+      ],
+      "manual_listing_pages": [
+        84
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 16,
+      "title": "Intersections of a Line and a Conic Section",
+      "manual_instruction_page": 36,
+      "side_ids": [
+        "Math2-16A1",
+        "Math2-16A2"
+      ],
+      "manual_listing_pages": [
+        85,
+        86
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 17,
+      "title": "Vector Products and Angle Between Vectors",
+      "manual_instruction_page": 38,
+      "side_ids": [
+        "Math2-17A"
+      ],
+      "manual_listing_pages": [
+        87
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 18,
+      "title": "Partial Sum and Partial Product",
+      "manual_instruction_page": 40,
+      "side_ids": [
+        "Math2-18A"
+      ],
+      "manual_listing_pages": [
+        88
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 19,
+      "title": "Gaussian Quadrature on a Finite Interval",
+      "manual_instruction_page": 42,
+      "side_ids": [
+        "Math2-19A1",
+        "Math2-19A2"
+      ],
+      "manual_listing_pages": [
+        89,
+        90
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 20,
+      "title": "Gaussian Quadrature on an Infinite Interval",
+      "manual_instruction_page": 44,
+      "side_ids": [
+        "Math2-20A"
+      ],
+      "manual_listing_pages": [
+        91
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 21,
+      "title": "Bessel Function Jn(x)",
+      "manual_instruction_page": 46,
+      "side_ids": [
+        "Math2-21A"
+      ],
+      "manual_listing_pages": [
+        92
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 22,
+      "title": "Kelvin Functions",
+      "manual_instruction_page": 48,
+      "side_ids": [
+        "Math2-22A"
+      ],
+      "manual_listing_pages": [
+        93
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 23,
+      "title": "Euler Phi Function",
+      "manual_instruction_page": 49,
+      "side_ids": [
+        "Math2-23A"
+      ],
+      "manual_listing_pages": [
+        94
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 24,
+      "title": "Gamma Function",
+      "manual_instruction_page": 50,
+      "side_ids": [
+        "Math2-24A1",
+        "Math2-24A2"
+      ],
+      "manual_listing_pages": [
+        95,
+        96
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 25,
+      "title": "Incomplete Gamma Function",
+      "manual_instruction_page": 51,
+      "side_ids": [
+        "Math2-25A"
+      ],
+      "manual_listing_pages": [
+        97
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 26,
+      "title": "Error Function and Complementary Error Function",
+      "manual_instruction_page": 52,
+      "side_ids": [
+        "Math2-26A"
+      ],
+      "manual_listing_pages": [
+        98
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 27,
+      "title": "Confluent Hypergeometric Function",
+      "manual_instruction_page": 53,
+      "side_ids": [
+        "Math2-27A"
+      ],
+      "manual_listing_pages": [
+        99
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 28,
+      "title": "Gaussian Hypergeometric Function",
+      "manual_instruction_page": 54,
+      "side_ids": [
+        "Math2-28A"
+      ],
+      "manual_listing_pages": [
+        100
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 29,
+      "title": "Chebyshev Polynomial",
+      "manual_instruction_page": 56,
+      "side_ids": [
+        "Math2-29A"
+      ],
+      "manual_listing_pages": [
+        101
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 30,
+      "title": "Legendre Polynomial",
+      "manual_instruction_page": 57,
+      "side_ids": [
+        "Math2-30A"
+      ],
+      "manual_listing_pages": [
+        102
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 31,
+      "title": "Hermite Polynomial",
+      "manual_instruction_page": 58,
+      "side_ids": [
+        "Math2-31A"
+      ],
+      "manual_listing_pages": [
+        103
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 32,
+      "title": "Laguerre Polynomial",
+      "manual_instruction_page": 59,
+      "side_ids": [
+        "Math2-32A"
+      ],
+      "manual_listing_pages": [
+        104
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 33,
+      "title": "Sine Integral",
+      "manual_instruction_page": 60,
+      "side_ids": [
+        "Math2-33A"
+      ],
+      "manual_listing_pages": [
+        105
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 34,
+      "title": "Cosine Integral",
+      "manual_instruction_page": 61,
+      "side_ids": [
+        "Math2-34A"
+      ],
+      "manual_listing_pages": [
+        106
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 35,
+      "title": "Exponential Integral",
+      "manual_instruction_page": 62,
+      "side_ids": [
+        "Math2-35A"
+      ],
+      "manual_listing_pages": [
+        107
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 36,
+      "title": "Fresnel Integrals",
+      "manual_instruction_page": 64,
+      "side_ids": [
+        "Math2-36A"
+      ],
+      "manual_listing_pages": [
+        108
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 37,
+      "title": "Complete Elliptic Integrals",
+      "manual_instruction_page": 66,
+      "side_ids": [
+        "Math2-37A"
+      ],
+      "manual_listing_pages": [
+        109
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    }
+  ]
+}

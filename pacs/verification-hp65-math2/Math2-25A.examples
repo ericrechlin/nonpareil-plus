@@ -1,0 +1,8 @@
+# Published Math2 printed pages [51]; scan-checked.
+card pacs/cards-hp65-math2/Math2-25A.prog
+# gamma(1,2) = 0.86: a ENTER x A
+keys 72 41 73 11
+expect 0.86
+# gamma(1,0.1) = 0.10
+keys 72 41 83 72 11
+expect 0.10

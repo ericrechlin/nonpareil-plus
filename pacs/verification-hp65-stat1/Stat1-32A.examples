@@ -1,0 +1,12 @@
+# Published Stat1 printed pages [70, 71]; scan-checked. A; a ENTER b B; C chi^2; D df; E C.
+card pacs/cards-hp65-stat1/Stat1-32A.prog
+keys 11
+keys 73 41 74 12
+keys 63 41 53 12
+keys 62 41 52 12
+keys 13
+expect 0.02
+keys 14
+expect 2.00
+keys 15
+expect 0.03

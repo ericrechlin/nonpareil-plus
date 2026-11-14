@@ -1,0 +1,103 @@
+# Math2-32A, printed p104 (PDF p106). Hand reading of the primary scan: CODE | KEYS.
+23 | LBL
+11 | A
+41 | ENTER
+01 | 1
+33 04 | STO 4
+61 | +
+33 02 | STO 2
+02 | 2
+33 03 | STO 3
+35 07 | g x<>y
+51 | -
+33 05 | STO 5
+44 | CLX
+35 07 | g x<>y
+35 22 | g x<=y
+01 | 1
+24 | RTN
+33 01 | STO 1
+01 | 1
+35 07 | g x<>y
+35 22 | g x<=y
+34 05 | RCL 5
+24 | RTN
+23 | LBL
+01 | 1
+34 05 | RCL 5
+34 04 | RCL 4
+51 | -
+34 05 | RCL 5
+61 | +
+34 02 | RCL 2
+34 05 | RCL 5
+71 | x
+34 04 | RCL 4
+51 | -
+--
+34 03 | RCL 3
+81 | ÷
+34 05 | RCL 5
+33 04 | STO 4
+35 08 | g R↓
+51 | -
+33 05 | STO 5
+34 01 | RCL 1
+34 03 | RCL 3
+01 | 1
+61 | +
+33 03 | STO 3
+35 22 | g x<=y
+22 | GTO
+01 | 1
+34 05 | RCL 5
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+--
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

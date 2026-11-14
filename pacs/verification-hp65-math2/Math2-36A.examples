@@ -1,0 +1,8 @@
+# Published Math2 printed pages [65]; scan-checked.
+card pacs/cards-hp65-math2/Math2-36A.prog
+# C(0.42) = 0.42: x A
+keys 83 62 73 11
+expect 0.42
+# S(-3) = -0.50: x B
+keys 74 42 12
+expect -0.50

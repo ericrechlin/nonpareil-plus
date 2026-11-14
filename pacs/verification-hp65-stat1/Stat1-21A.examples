@@ -1,0 +1,8 @@
+# Published Stat1 printed page [48]; scan-checked. lambda A f(0); x B f(x); C P(x).
+card pacs/cards-hp65-stat1/Stat1-21A.prog
+keys 74 83 73 11
+expect 0.04
+keys 52 12
+expect 0.03
+keys 13
+expect 0.98

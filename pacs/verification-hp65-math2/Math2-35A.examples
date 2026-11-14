@@ -1,0 +1,8 @@
+# Published Math2 printed pages [62, 63]; scan-checked.
+card pacs/cards-hp65-math2/Math2-35A.prog
+# Ei(1.59) = 3.57: x A
+keys 72 83 63 54 11
+expect 3.57
+# Ei(0.61) = 0.80
+keys 83 64 72 11
+expect 0.80

@@ -1,0 +1,14 @@
+# Published Stat1 printed pages [10, 11]; scan-checked. x ENTER f A for (2,5) (3.4,3) (7,4) (11,2) (23,3) (3.41,1).
+card pacs/cards-hp65-stat1/Stat1-02A.prog
+keys 24 84
+keys 73 41 63 11 74 83 62 41 74 11 52 41 62 11 72 72 41 73 11 73 74 41 74 11 74 83 62 72 41 72 11
+keys 12
+expect 7.92
+keys 13
+expect 7.52
+keys 84
+expect 7.31
+keys 14
+expect 1.77
+keys 84
+expect 1.72

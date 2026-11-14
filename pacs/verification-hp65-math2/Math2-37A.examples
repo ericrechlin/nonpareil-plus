@@ -1,0 +1,5 @@
+# Published Math2 printed pages [67]; scan-checked.
+card pacs/cards-hp65-math2/Math2-37A.prog
+# CEI(0.5; 1, 1) = K(0.5) = 1.69: k ENTER A ENTER B A
+keys 83 63 41 72 41 72 11
+expect 1.69

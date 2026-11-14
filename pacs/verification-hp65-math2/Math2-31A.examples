@@ -1,0 +1,5 @@
+# Published Math2 printed pages [58]; scan-checked.
+card pacs/cards-hp65-math2/Math2-31A.prog
+# H5(3) = 3816.00: n ENTER x A
+keys 63 41 74 11
+expect 3816.00

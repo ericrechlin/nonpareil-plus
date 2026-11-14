@@ -1,0 +1,1428 @@
+{
+  "programs": [
+    {
+      "id": "Stat1-01A",
+      "number": 1,
+      "title": "Mean, Standard Deviation, Standard Error",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        84
+      ],
+      "manual_example_pages": [
+        9
+      ],
+      "sides": [
+        {
+          "id": "Stat1-01A",
+          "manual_printed_page": 84,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-01A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-01A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-01A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 81,
+          "trailing_nops_omitted": 19
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-01A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-01A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 5,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-01A.examples": "b26e785a9c3ae144dc3747407566c72d5059645be978f25e4e0d24f65a7db885",
+        "pacs/cards-hp65-stat1/Stat1-01A.prog": "4c73625d4e1b5d38ec850d54867fd53bca7dcd303ec1684721ededef52e253a4",
+        "pacs/verification-hp65-stat1/Stat1-01A.listing.json": "f8ecd94d2ff3e8cdc9488d4b2388919cbc2b31704aaca964dc17b5db275c0c2c",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-01A.transcription.txt": "dae750bff7fb0b8275e5e45d0525c0c33c94184c1f6ecebd98bdfacf99b8f38c"
+      }
+    },
+    {
+      "id": "Stat1-02A",
+      "number": 2,
+      "title": "Mean, Standard Deviation, Standard Error (Grouped Data)",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        85
+      ],
+      "manual_example_pages": [
+        11
+      ],
+      "sides": [
+        {
+          "id": "Stat1-02A",
+          "manual_printed_page": 85,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-02A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-02A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-02A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 81,
+          "trailing_nops_omitted": 19
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-02A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-02A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 5,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-02A.examples": "c9a44d7283d8f6c793c1113bbf346b751461e77d37e21778d93a362e43849cac",
+        "pacs/cards-hp65-stat1/Stat1-02A.prog": "d0e8aeb5bb39d33f1d5a87cb210887fc6fa46188c8c83bd39a5dea0a4d6d7584",
+        "pacs/verification-hp65-stat1/Stat1-02A.listing.json": "babd58dd517468db9589e07e72214c29115d26d6368d928f1e6d9a3fac4399ec",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-02A.transcription.txt": "eebf571564ad2ee2ae0d061537bbb6983bb539562b55b43af15b5342e5842fbf"
+      }
+    },
+    {
+      "id": "Stat1-03A",
+      "number": 3,
+      "title": "Permutation and Combination",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        86
+      ],
+      "manual_example_pages": [
+        13
+      ],
+      "sides": [
+        {
+          "id": "Stat1-03A",
+          "manual_printed_page": 86,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-03A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-03A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-03A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 84,
+          "trailing_nops_omitted": 16
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-03A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-03A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-03A.examples": "d11351849102424441d56c3cecb70a58232b1addc896d0d3028979158fa85a37",
+        "pacs/cards-hp65-stat1/Stat1-03A.prog": "27987b58d15847db3cf9e01a7e576bfd1a1b64b8333749cf73e368f870944aeb",
+        "pacs/verification-hp65-stat1/Stat1-03A.listing.json": "7fb198e70d563114730c6447bef9565cfc084e15e0a1718d70b70bde71bad583",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-03A.transcription.txt": "eeb42465d6564bf6aae8ed87fe3f05e8cd0668ec55b40ba5a7a14e05348808b8"
+      }
+    },
+    {
+      "id": "Stat1-04A",
+      "number": 4,
+      "title": "Arithmetic, Geometric, Harmonic and Generalized Means",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        87
+      ],
+      "manual_example_pages": [
+        15
+      ],
+      "sides": [
+        {
+          "id": "Stat1-04A",
+          "manual_printed_page": 87,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-04A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-04A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-04A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 70,
+          "trailing_nops_omitted": 30
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-04A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-04A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-04A.examples": "804f93e87631abdfbe9c1d70112355cf9efb9826a68b790e8ff17495079d8822",
+        "pacs/cards-hp65-stat1/Stat1-04A.prog": "540c0852c42166eac9909c223a4f387484ba90728b7beae30941d9588b130566",
+        "pacs/verification-hp65-stat1/Stat1-04A.listing.json": "a3e55f56af3afac8ac7cbef995e5f6559b54574b2a604415efa824594b0d9c81",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-04A.transcription.txt": "945a775a877a5415a06516d9c8802226315788abed5a3babf13fd890b8af17ac"
+      }
+    },
+    {
+      "id": "Stat1-05A",
+      "number": 5,
+      "title": "Sums for Two Variables",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        88
+      ],
+      "manual_example_pages": [
+        17
+      ],
+      "sides": [
+        {
+          "id": "Stat1-05A",
+          "manual_printed_page": 88,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-05A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-05A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-05A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 76,
+          "trailing_nops_omitted": 24
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-05A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-05A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-05A.examples": "e88e4e42b0aa61ce83342c9f7c172104b8e194c4e9b338623b0253642fd688f0",
+        "pacs/cards-hp65-stat1/Stat1-05A.prog": "df53002675f2bbb41c802c04978c78252d3b2f73187bf4f2cceda085b1ba90c9",
+        "pacs/verification-hp65-stat1/Stat1-05A.listing.json": "f1c74ee3f156c96e1ca32c5b2d6976c628483b7aad2f75b5fa04fb8a96d0771b",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-05A.transcription.txt": "28fb851247b7c05ccff9a0298028306743fdf13dcd309bce7289b11b6d770e3a"
+      }
+    },
+    {
+      "id": "Stat1-06A",
+      "number": 6,
+      "title": "Basic Statistics (Two Variables)",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        89
+      ],
+      "manual_example_pages": [
+        19
+      ],
+      "sides": [
+        {
+          "id": "Stat1-06A",
+          "manual_printed_page": 89,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-06A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-06A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-06A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 82,
+          "trailing_nops_omitted": 18
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-06A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-05A.prog",
+        "pacs/cards-hp65-stat1/Stat1-06A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 9,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-06A.examples": "31539e669baeb30649d5052bad97c17450b0f3db45735f84da288e1ed20a21b0",
+        "pacs/cards-hp65-stat1/Stat1-06A.prog": "4fe8a077ddd001da4b84e80b576948aa0580ab6b02e39bf7251793a3a6155d7e",
+        "pacs/verification-hp65-stat1/Stat1-06A.listing.json": "2a001bdcbe95822fc464f5408e57d9eab7f11665f47216d944c98aeb5a6e6631",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-06A.transcription.txt": "623ea298348f0d637e66959a40ad620ab1350ed5baac924302324acfba3138e3"
+      }
+    },
+    {
+      "id": "Stat1-07A",
+      "number": 7,
+      "title": "Moments, Skewness and Kurtosis (For Grouped or Ungrouped Data)",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        90,
+        91
+      ],
+      "manual_example_pages": [
+        21
+      ],
+      "sides": [
+        {
+          "id": "Stat1-07A1",
+          "manual_printed_page": 90,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-07A1.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-07A1.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-07A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        },
+        {
+          "id": "Stat1-07A2",
+          "manual_printed_page": 91,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-07A2.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-07A2.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-07A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 82,
+          "trailing_nops_omitted": 18
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-07A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-07A1.prog",
+        "pacs/cards-hp65-stat1/Stat1-07A2.prog",
+        "pacs/cards-hp65-stat1/Stat1-07A1.prog",
+        "pacs/cards-hp65-stat1/Stat1-07A2.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 12,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-07A.examples": "71a644b4f10a08d83b7885bb55421758be7fd3a5b75bf5df2ac9ec949aadab98",
+        "pacs/cards-hp65-stat1/Stat1-07A1.prog": "7ac3a4c64e06b8e1abd69366e063b0b917b7cd807838b9e4f21ad02701cec3fc",
+        "pacs/verification-hp65-stat1/Stat1-07A1.listing.json": "294cc0403f7a03ad92e3b14de0e2e9b8e0e3dcad08c2852c3ba7ef1760b3fb8f",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-07A1.transcription.txt": "a2318fb2b0c2716a2f59b0660f7161eb42168940e8ea8ac8efe96e70a6f2fa9d",
+        "pacs/cards-hp65-stat1/Stat1-07A2.prog": "7535777398fd0074dd33db46c64ca3075f8e424e60a4667279f52fc808593058",
+        "pacs/verification-hp65-stat1/Stat1-07A2.listing.json": "b8fdba48cdfac468b34a369e6618e63f5863f6b5399bdf6c1cb8b2715fc18945",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-07A2.transcription.txt": "0b26837c15f6056a1a1fc7f4dc1afd765c957b7ad94c486406abb73be8c3558c"
+      }
+    },
+    {
+      "id": "Stat1-08A",
+      "number": 8,
+      "title": "Random Number Generator",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        92
+      ],
+      "manual_example_pages": [
+        23
+      ],
+      "sides": [
+        {
+          "id": "Stat1-08A",
+          "manual_printed_page": 92,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-08A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-08A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-08A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 81,
+          "trailing_nops_omitted": 19
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-08A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-08A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 30,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-08A.examples": "c2e4d88694a08c2ef976e3dcc7ab4d1972d41d203b9a82e1494b896997f9a58f",
+        "pacs/cards-hp65-stat1/Stat1-08A.prog": "97437b96ac7dee4a14c45d12e59119fca7e7f163be720f5f6eb10d5a1e5421d6",
+        "pacs/verification-hp65-stat1/Stat1-08A.listing.json": "ddc529a4fcc8ab89b3828ef89572213594bbf04fbef063e12057c4b3c9c68e46",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-08A.transcription.txt": "74de45c1549987326ff75c638dc8011c107e668f15625b32cad95e05de354088"
+      }
+    },
+    {
+      "id": "Stat1-09A",
+      "number": 9,
+      "title": "Analysis of Variance (One Way)",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        93
+      ],
+      "manual_example_pages": [
+        25
+      ],
+      "sides": [
+        {
+          "id": "Stat1-09A",
+          "manual_printed_page": 93,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-09A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-09A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-09A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 98,
+          "trailing_nops_omitted": 2
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-09A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-09A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-09A.examples": "65f24321b587d6b32c161b582d1206b664955b4a5cca3f0ea493e418c9df432b",
+        "pacs/cards-hp65-stat1/Stat1-09A.prog": "e1f7b0190045df7b7ea15603414c049ecbdcc145c9a064dd3c4ef3cbd7d96f81",
+        "pacs/verification-hp65-stat1/Stat1-09A.listing.json": "a4c93e3d92b342b5a241f6bca92292b58b570e944d102716b41af8e001c5c491",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-09A.transcription.txt": "d41e11e8c329b57819801053ada0d6b0e1bf26027ba27ec88950c41e9bf6ebcf"
+      }
+    },
+    {
+      "id": "Stat1-10A",
+      "number": 10,
+      "title": "Normal Distribution",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        94,
+        95
+      ],
+      "manual_example_pages": [
+        27
+      ],
+      "sides": [
+        {
+          "id": "Stat1-10A1",
+          "manual_printed_page": 94,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-10A1.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-10A1.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-10A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 71,
+          "trailing_nops_omitted": 29
+        },
+        {
+          "id": "Stat1-10A2",
+          "manual_printed_page": 95,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-10A2.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-10A2.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-10A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 65,
+          "trailing_nops_omitted": 35
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-10A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-10A1.prog",
+        "pacs/cards-hp65-stat1/Stat1-10A2.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-10A.examples": "85c82df66273bc8831a8d1619c696f0125fb369837bbe0c4a6c1a09b6aa81acd",
+        "pacs/cards-hp65-stat1/Stat1-10A1.prog": "dcaca4dd1091e6e6ba816cc4d5df017f1580ae7ee5c3713a9dbc354351181618",
+        "pacs/verification-hp65-stat1/Stat1-10A1.listing.json": "48271a469b595bc2b2ee31a580b3954ef442153f562a5a7f9d1ed34edf38fc15",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-10A1.transcription.txt": "30852c1220c0700dcc6cce253f635af996bf1fffe31c1bd8be20cd1fb78a36e2",
+        "pacs/cards-hp65-stat1/Stat1-10A2.prog": "5dc5f142e69bb191ec2658f8ded75210845d024dd26441bde230694b123dbfc7",
+        "pacs/verification-hp65-stat1/Stat1-10A2.listing.json": "7aeb9f99b6ee40295156f367133094522e629d945cc460bb09e088df34703884",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-10A2.transcription.txt": "e934cbd6d1c329a6231fdb5da95d8ebf78edfe2a4341065df1dc20cf9820306b"
+      }
+    },
+    {
+      "id": "Stat1-11A",
+      "number": 11,
+      "title": "Inverse Normal Integral",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        96
+      ],
+      "manual_example_pages": [
+        29
+      ],
+      "sides": [
+        {
+          "id": "Stat1-11A",
+          "manual_printed_page": 96,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-11A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-11A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-11A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-11A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-11A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-11A.examples": "7f29211b2712e2ae0ef021d1a2f1450dda9ec5ac978140b14fea4dc40918c2ee",
+        "pacs/cards-hp65-stat1/Stat1-11A.prog": "82defff9b808f9295073aa5086e944eddacc3c54128fe57f51d4a234cee638c0",
+        "pacs/verification-hp65-stat1/Stat1-11A.listing.json": "4f282364f68462757874af76499fc72cedae34fe09ccdf9c6a868a03f599f121",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-11A.transcription.txt": "09672f347b973d29f2e88dc07e53289b36d8fc49fbe080f15b84d7cf6f4146eb"
+      }
+    },
+    {
+      "id": "Stat1-12A",
+      "number": 12,
+      "title": "Chi-Square Distribution",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        97
+      ],
+      "manual_example_pages": [
+        31
+      ],
+      "sides": [
+        {
+          "id": "Stat1-12A",
+          "manual_printed_page": 97,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-12A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-12A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-12A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-12A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-12A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 8,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-12A.examples": "52ea2d74da0616a1daa689cf23f890abf08be7e1a8b173657b2df55417f8018a",
+        "pacs/cards-hp65-stat1/Stat1-12A.prog": "aa8311034de5e7ac813772f08909983985602f5d427417089607fdd9ba7a392a",
+        "pacs/verification-hp65-stat1/Stat1-12A.listing.json": "ffb92fdf23b00ed8f6a409dbe82731eec12a8bca1d578209982102676472fee0",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-12A.transcription.txt": "3f784848e2d9cb133edd6496e1981afecaf5270042c464d6a84cb6bb7a7789ac"
+      }
+    },
+    {
+      "id": "Stat1-13A",
+      "number": 13,
+      "title": "t Distribution",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        98
+      ],
+      "manual_example_pages": [
+        33
+      ],
+      "sides": [
+        {
+          "id": "Stat1-13A",
+          "manual_printed_page": 98,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-13A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-13A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-13A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-13A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-13A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-13A.examples": "d8fd7db33b26831b653527817ba2e5bbda0b3d094e8e483d15e80d6cebe91859",
+        "pacs/cards-hp65-stat1/Stat1-13A.prog": "7cdb629581f5b75844a8d8540b3193622f9fa15936a2b56d44a9e886870da19a",
+        "pacs/verification-hp65-stat1/Stat1-13A.listing.json": "b188cd3bfeb01e58ebf52191359ccd1129d20bac84688bcd5af442291b38f1b8",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-13A.transcription.txt": "1ee82c9fbbbfc614d380e29372f16b1da9de7b5280e4d9b13965e218f9c9b3ca"
+      }
+    },
+    {
+      "id": "Stat1-14A",
+      "number": 14,
+      "title": "F Distribution",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        99
+      ],
+      "manual_example_pages": [
+        35
+      ],
+      "sides": [
+        {
+          "id": "Stat1-14A",
+          "manual_printed_page": 99,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-14A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-14A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-14A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-14A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-14A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-14A.examples": "ec1b1694ebf0d83943efb0d49f8898bbeeac5c2971aa28f56d76235e340711f8",
+        "pacs/cards-hp65-stat1/Stat1-14A.prog": "8cf006df93b31892854aa8ed840e9d252edbd87d274305c31574655cd91d399c",
+        "pacs/verification-hp65-stat1/Stat1-14A.listing.json": "af4729e8fe38221b2c078cf8c8add8aded39cd97ceb4f93ea157a3cc0042b42c",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-14A.transcription.txt": "32bf08fece8fc1342e736ae448f59d52bf258dfd6a63021b51a94eb30ba9da2d"
+      }
+    },
+    {
+      "id": "Stat1-15A",
+      "number": 15,
+      "title": "Bivariate Normal Distribution",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        100
+      ],
+      "manual_example_pages": [
+        37
+      ],
+      "sides": [
+        {
+          "id": "Stat1-15A",
+          "manual_printed_page": 100,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-15A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-15A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-15A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 69,
+          "trailing_nops_omitted": 31
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-15A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-15A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-15A.examples": "f55620088f8411b2def90213130676e81cdd873b1fa02819ccca307419a85f59",
+        "pacs/cards-hp65-stat1/Stat1-15A.prog": "80024ecac311e53eccdd152fdfcb328a0f4a6e18c85159b8f5958ecb1eca5973",
+        "pacs/verification-hp65-stat1/Stat1-15A.listing.json": "1c984ff498c0d8aff1c85e6cc9dfee9bf898a27c7f1516347fe143b8c974dc58",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-15A.transcription.txt": "66f47ef8ac73f008e6162212862a52abd6c6d96009668426b0cc8c0703f3d11c"
+      }
+    },
+    {
+      "id": "Stat1-16A",
+      "number": 16,
+      "title": "Logarithmic Normal Distribution",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        101
+      ],
+      "manual_example_pages": [
+        39
+      ],
+      "sides": [
+        {
+          "id": "Stat1-16A",
+          "manual_printed_page": 101,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-16A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-16A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-16A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 65,
+          "trailing_nops_omitted": 35
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-16A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-16A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 7,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-16A.examples": "6dfb5f857c02f262f889d04a9f76307d31f7f3a1f46dd4f50ca9bf80f48b7372",
+        "pacs/cards-hp65-stat1/Stat1-16A.prog": "3c5c76af42e7c31c8258c09719abdfb0f90a8c31f6bda3ad5da62a5b1e3d1670",
+        "pacs/verification-hp65-stat1/Stat1-16A.listing.json": "91acef80b105a27cc6531ce76f8e33d699c131e368f78a5934a2fc3e996ebe90",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-16A.transcription.txt": "696e0076ff6c0db225c34552db2f6439eee593670189b66c99855ec4e7a8cf31"
+      }
+    },
+    {
+      "id": "Stat1-17A",
+      "number": 17,
+      "title": "Weibull Distribution",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        102
+      ],
+      "manual_example_pages": [
+        41
+      ],
+      "sides": [
+        {
+          "id": "Stat1-17A",
+          "manual_printed_page": 102,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-17A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-17A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-17A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 49,
+          "trailing_nops_omitted": 51
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-17A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-17A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-17A.examples": "201ec7dc65b4a2145fe44ae868d295d0c4ed2e1efdc04ae93c0c6382a5768c5b",
+        "pacs/cards-hp65-stat1/Stat1-17A.prog": "e7ec5bf3545c91f4854eccb93138796118a63d59a52157df234addd75a52ce6d",
+        "pacs/verification-hp65-stat1/Stat1-17A.listing.json": "365c9029d5ff8aa31a8013ea51c0422a5ac2832021fcbc786a74bfa2ca2e696d",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-17A.transcription.txt": "08484e7bde098844f6ec68984086dba4728a6da91be8efd111a32387f0b3c15c"
+      }
+    },
+    {
+      "id": "Stat1-18A",
+      "number": 18,
+      "title": "Binomial Distribution",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        103
+      ],
+      "manual_example_pages": [
+        43
+      ],
+      "sides": [
+        {
+          "id": "Stat1-18A",
+          "manual_printed_page": 103,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-18A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-18A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-18A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 95,
+          "trailing_nops_omitted": 5
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-18A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-18A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-18A.examples": "b47d94ef39478433aa5ecf470c7ffd107ae1e9d8dc05c8aeba12b014c75d4a70",
+        "pacs/cards-hp65-stat1/Stat1-18A.prog": "dcc09d8d2b62dfc66f93abb92881b1ecd58c688c71b5d8ef911158d4ad9ccfed",
+        "pacs/verification-hp65-stat1/Stat1-18A.listing.json": "aa74502895459becde315ad35ec9d79623e514c423f909f5a692d8b5e6359ae1",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-18A.transcription.txt": "6f66ab005b1af7574acff29f78b79b96a80445117837d7ba91c8766dc30bcd76"
+      }
+    },
+    {
+      "id": "Stat1-19A",
+      "number": 19,
+      "title": "Negative Binomial Distribution",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        104
+      ],
+      "manual_example_pages": [
+        45
+      ],
+      "sides": [
+        {
+          "id": "Stat1-19A",
+          "manual_printed_page": 104,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-19A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-19A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-19A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 87,
+          "trailing_nops_omitted": 13
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-19A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-19A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-19A.examples": "4503af29ac27b1faba3be1667dc69a8d287b4d95a970756898419c95e690c6a6",
+        "pacs/cards-hp65-stat1/Stat1-19A.prog": "28caa0c2196a51bc4aaab2758f0997a067b31ec8c429bb9546b47296ea59c524",
+        "pacs/verification-hp65-stat1/Stat1-19A.listing.json": "e7d56a2d1f4610fd098a99f21b010aea718c46754cf3721ff3566060787133b6",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-19A.transcription.txt": "a58019e5f55042bea221c0478ba702690321701717700e2bd453552108ec94b1"
+      }
+    },
+    {
+      "id": "Stat1-20A",
+      "number": 20,
+      "title": "Hypergeometric Distribution",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        105
+      ],
+      "manual_example_pages": [
+        47
+      ],
+      "sides": [
+        {
+          "id": "Stat1-20A",
+          "manual_printed_page": 105,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-20A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-20A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-20A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-20A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-20A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 7,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-20A.examples": "3a59405c8982e37b30ada13fb6b87bcfb723c2e586bba3dba768a637c8fdc37e",
+        "pacs/cards-hp65-stat1/Stat1-20A.prog": "ba78791ba39ef5431abc5c6912eee5c22067f20e9f1769e4f9e7a69add103b1b",
+        "pacs/verification-hp65-stat1/Stat1-20A.listing.json": "ab3f851da280ed18d19ebcf6951a1e104e88f44d650f28528a643bdc4e64a6b1",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-20A.transcription.txt": "0af0a82ddc2569824ed55ae53810f0d33713a4cf12f85b72ad36e6df55d291ba"
+      }
+    },
+    {
+      "id": "Stat1-21A",
+      "number": 21,
+      "title": "Poisson Distribution",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        106
+      ],
+      "manual_example_pages": [
+        48
+      ],
+      "sides": [
+        {
+          "id": "Stat1-21A",
+          "manual_printed_page": 106,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-21A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-21A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-21A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 70,
+          "trailing_nops_omitted": 30
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-21A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-21A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-21A.examples": "e94861664550ad55a07d76191febc044785978320cc168f61add097138c12461",
+        "pacs/cards-hp65-stat1/Stat1-21A.prog": "1c55c7e252bbec3815a1d4370ba93676f40868bec7d16bedf8555e49210b417a",
+        "pacs/verification-hp65-stat1/Stat1-21A.listing.json": "95130209c811727711be94c5b354edbdffc6c915552c52d0bb1c208834596fe4",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-21A.transcription.txt": "851d169e30ec3ce3b4bff23ff758b4917e68e350d1f40d304639e0a16fb72c5b"
+      }
+    },
+    {
+      "id": "Stat1-22A",
+      "number": 22,
+      "title": "Linear Regression",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        107
+      ],
+      "manual_example_pages": [
+        51
+      ],
+      "sides": [
+        {
+          "id": "Stat1-22A",
+          "manual_printed_page": 107,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-22A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-22A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-22A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 94,
+          "trailing_nops_omitted": 6
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-22A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-05A.prog",
+        "pacs/cards-hp65-stat1/Stat1-22A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 7,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-22A.examples": "876e5017243d17f00ba0be7b40acdeaa88b17f0606c1c441ef3ce631e91aef34",
+        "pacs/cards-hp65-stat1/Stat1-22A.prog": "e3a4bdfce58cec8f8b0d9b009d992081eb689ffb56a7fd9d56547de624a563c3",
+        "pacs/verification-hp65-stat1/Stat1-22A.listing.json": "3543aa67f282a162066473fdb24474f39f0c09dd6c9af04f1a7e45f76169227e",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-22A.transcription.txt": "24d245e30e16dc95191e7ec61af3212dff062f50eda40f146f7dd05611d7d99b"
+      }
+    },
+    {
+      "id": "Stat1-23A",
+      "number": 23,
+      "title": "Exponential Curve Fit",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        108
+      ],
+      "manual_example_pages": [
+        53
+      ],
+      "sides": [
+        {
+          "id": "Stat1-23A",
+          "manual_printed_page": 108,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-23A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-23A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-23A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 91,
+          "trailing_nops_omitted": 9
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-23A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-23A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-23A.examples": "ff46b3cdc914585d4e8cf112ce7703bdea0e6b5b66b60124ceda3e34e6f1acee",
+        "pacs/cards-hp65-stat1/Stat1-23A.prog": "03786785c1efccf948a8d4c8a08b0dab4d2d5a17e9d9e51018af980f10e4d01d",
+        "pacs/verification-hp65-stat1/Stat1-23A.listing.json": "7957ced4d617c5f73f5a6ace062daf6e53bca0fc6e25dbeb139fee3a05957294",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-23A.transcription.txt": "864d182aecc6de5ece35e4220be6fe45ca96f5ae6f9f0dd8460362e60f18891d"
+      }
+    },
+    {
+      "id": "Stat1-24A",
+      "number": 24,
+      "title": "Power Curve Fit",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        109
+      ],
+      "manual_example_pages": [
+        55
+      ],
+      "sides": [
+        {
+          "id": "Stat1-24A",
+          "manual_printed_page": 109,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-24A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-24A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-24A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 92,
+          "trailing_nops_omitted": 8
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-24A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-24A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 5,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-24A.examples": "a846eab1daca2a6d832e78342d2913b46def647b8397dadf06995bad1167dedd",
+        "pacs/cards-hp65-stat1/Stat1-24A.prog": "80a987059074140c94fbf07d0cf4dcbf4a469d871a1b3ca38094fa01f7865bc2",
+        "pacs/verification-hp65-stat1/Stat1-24A.listing.json": "96c3b8fa512affe817e9c509cd79e13ece9fa6ddad842128e042402e03bf9b11",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-24A.transcription.txt": "b3053121f51a85c5ad6f41e3c1bcf5ec72703fd0a29e1f68a16675ded84ccdf9"
+      }
+    },
+    {
+      "id": "Stat1-25A",
+      "number": 25,
+      "title": "Logarithmic Curve Fit",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        110
+      ],
+      "manual_example_pages": [
+        57
+      ],
+      "sides": [
+        {
+          "id": "Stat1-25A",
+          "manual_printed_page": 110,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-25A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-25A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-25A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 88,
+          "trailing_nops_omitted": 12
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-25A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-25A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 5,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-25A.examples": "bcfd0ec500f68507ffbb7ae76fc034d118618d53899450c6921e4089b03d12fb",
+        "pacs/cards-hp65-stat1/Stat1-25A.prog": "7bf4768e7bbf078e559415220c8a0171927180bf675819e06af25382c7ce32c5",
+        "pacs/verification-hp65-stat1/Stat1-25A.listing.json": "2ddfea5dbd31d9937901d1a02e140f717cc9d3f3e7a395773676300923954553",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-25A.transcription.txt": "c80cd37780d586ad35760482ba9dcacb3f42c3cdba4681e9dfa81901e50ba5a3"
+      }
+    },
+    {
+      "id": "Stat1-26A",
+      "number": 26,
+      "title": "Least Squares Regression of y = cx^a + dx^b",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        111
+      ],
+      "manual_example_pages": [
+        59
+      ],
+      "sides": [
+        {
+          "id": "Stat1-26A",
+          "manual_printed_page": 111,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-26A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-26A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-26A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-26A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-26A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-26A.examples": "732acab20d954b87745a21471e54d09a5e1b81a744ab30f5e28e19d532bcef44",
+        "pacs/cards-hp65-stat1/Stat1-26A.prog": "62e518eeaad4c4f9782ba2ceb43fa8c84412c3715a644c323a6cc6182574f34d",
+        "pacs/verification-hp65-stat1/Stat1-26A.listing.json": "6ae22e0777ea849dc98e435acdefc293d4dc0c99c94c96c47c4884a1820cc8ba",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-26A.transcription.txt": "18141ccd89c4d8c8710f1c05edd4152b5545b680a564c06cd43eccd560e74a46"
+      }
+    },
+    {
+      "id": "Stat1-27A",
+      "number": 27,
+      "title": "Multiple Linear Regression",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        112,
+        113
+      ],
+      "manual_example_pages": [
+        61
+      ],
+      "sides": [
+        {
+          "id": "Stat1-27A1",
+          "manual_printed_page": 112,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-27A1.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-27A1.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-27A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        },
+        {
+          "id": "Stat1-27A2",
+          "manual_printed_page": 113,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-27A2.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-27A2.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-27A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 98,
+          "trailing_nops_omitted": 2
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-27A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-27A1.prog",
+        "pacs/cards-hp65-stat1/Stat1-27A2.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 13,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-27A.examples": "76c297030f297c038675e53b3d390bce41fa5041397dfcab811accc4b90216c7",
+        "pacs/cards-hp65-stat1/Stat1-27A1.prog": "3bc2eefdf60f9693588c6c2b6725413aeff414938c1dfdfa85a6105a92779f4c",
+        "pacs/verification-hp65-stat1/Stat1-27A1.listing.json": "8153872ad21f3f17920cfcb999d8a8a6e34c7e4adeccf075c150080932b939e6",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-27A1.transcription.txt": "5a86830fa7978a47c895fb7c26a73d787ee1bedcfd76fe547592404994ce66b9",
+        "pacs/cards-hp65-stat1/Stat1-27A2.prog": "7b4a2255e478a5dc3ecf3b0176a4d80f31e619c3b4f36f2d491f7e6404117c1b",
+        "pacs/verification-hp65-stat1/Stat1-27A2.listing.json": "dcb9f031c30c07fe708184c33158288e6cccdf8b5c316a628ea9aa64d088c0d7",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-27A2.transcription.txt": "c2614b8faa5b29155b9f5811fe1377dfe7d7307a89be815e34cc96ebabb138fe"
+      }
+    },
+    {
+      "id": "Stat1-28A",
+      "number": 28,
+      "title": "Parabolic Curve Fit",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        114
+      ],
+      "manual_example_pages": [
+        63
+      ],
+      "sides": [
+        {
+          "id": "Stat1-28A",
+          "manual_printed_page": 114,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-28A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-28A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-28A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 96,
+          "trailing_nops_omitted": 4
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-28A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-28A.prog",
+        "pacs/cards-hp65-stat1/Stat1-27A2.prog",
+        "pacs/cards-hp65-stat1/Stat1-28A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 12,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-28A.examples": "bf4c619f45372f036e69e899290ba4265209b6a6b08c7e34bb90786657a65e00",
+        "pacs/cards-hp65-stat1/Stat1-28A.prog": "6bcbceae14e01994f5a1e0d2174f4bdca23636c9c65aded36710f3242269b425",
+        "pacs/verification-hp65-stat1/Stat1-28A.listing.json": "4f1a0f2c1ec8663bc52f81e1c6e25e686b95d9a781033cb4215f9305c0504151",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-28A.transcription.txt": "d2c5d1a09edc203b639410984b3b57a78a22a81b4b379f8438249227b648832c"
+      }
+    },
+    {
+      "id": "Stat1-29A",
+      "number": 29,
+      "title": "Paired t Statistic",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        115
+      ],
+      "manual_example_pages": [
+        65
+      ],
+      "sides": [
+        {
+          "id": "Stat1-29A",
+          "manual_printed_page": 115,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-29A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-29A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-29A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 71,
+          "trailing_nops_omitted": 29
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-29A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-29A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-29A.examples": "deaa745b0f7dd3b0142220cba0968f384428a3e1359bca09e297cb2957c49030",
+        "pacs/cards-hp65-stat1/Stat1-29A.prog": "14bf267ee1699935c9dafbe85cb77eaeebb8cfe24dff58de42e9b7a0963cd726",
+        "pacs/verification-hp65-stat1/Stat1-29A.listing.json": "c162b93cd05fd2e2dc3c4a5c5dc00db8e49a5bdf12bc043c0ded64cd87214f4e",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-29A.transcription.txt": "007e5ab0fb5dd95e80c38ce960fbdcdae2a8c7c898c4fc17d0563f72f6f01ff2"
+      }
+    },
+    {
+      "id": "Stat1-30A",
+      "number": 30,
+      "title": "t Statistic for Two Means",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        116
+      ],
+      "manual_example_pages": [
+        67
+      ],
+      "sides": [
+        {
+          "id": "Stat1-30A",
+          "manual_printed_page": 116,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-30A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-30A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-30A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-30A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-30A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-30A.examples": "d5ee9afca7839e625d5b7095f83c23a75fde421cda39de0b53b1409e2bd8ce05",
+        "pacs/cards-hp65-stat1/Stat1-30A.prog": "a192dac6ac00769aa5f8960796ba1b2c615463dd8cfc94304f39b5500229afc4",
+        "pacs/verification-hp65-stat1/Stat1-30A.listing.json": "ce60fca51496382234a3994ce3bed7a94e93a1c981e0638baeb03eb98a947e94",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-30A.transcription.txt": "82089a065e4231446b37d6d64caaec537746b1fcb5c40cd84660094869218d7c"
+      }
+    },
+    {
+      "id": "Stat1-31A",
+      "number": 31,
+      "title": "Chi-Square Evaluation",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        117
+      ],
+      "manual_example_pages": [
+        68,
+        69
+      ],
+      "sides": [
+        {
+          "id": "Stat1-31A",
+          "manual_printed_page": 117,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-31A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-31A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-31A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 91,
+          "trailing_nops_omitted": 9
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-31A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-31A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-31A.examples": "d282c6d2094d57085a50bde6267628760b9b05386caa890728aff99630434530",
+        "pacs/cards-hp65-stat1/Stat1-31A.prog": "86ec67326b0b3c1aa6e7971054ad9ddffb9fd619579a5f86a73f927d7da0dc62",
+        "pacs/verification-hp65-stat1/Stat1-31A.listing.json": "eae7bf1fd8782ea4798b5dd5a8e3474375b09b3949222b38c4e7e34370aff646",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-31A.transcription.txt": "7a5af5146493a8178779b2b6fb7534b698b0d1f6c6e8d401f9ec4ec8ea98294f"
+      }
+    },
+    {
+      "id": "Stat1-32A",
+      "number": 32,
+      "title": "2 x k Contingency Table",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        118
+      ],
+      "manual_example_pages": [
+        71
+      ],
+      "sides": [
+        {
+          "id": "Stat1-32A",
+          "manual_printed_page": 118,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-32A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-32A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-32A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 83,
+          "trailing_nops_omitted": 17
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-32A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-32A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-32A.examples": "a128f623f3edbe9538655a8ff0a4c5f8be4b5c8f86d304cb1eaa29e914b50877",
+        "pacs/cards-hp65-stat1/Stat1-32A.prog": "201f7240b3b0f1179b7c7c6736b3fb8b73afa80b3d1e70095b67b02e7f754232",
+        "pacs/verification-hp65-stat1/Stat1-32A.listing.json": "21a2a33265ac04ee2c28f19d926af04f9fe7b7fb0130ec2597d30102f5231042",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-32A.transcription.txt": "66b263238fc5c6926cd6462a19dfd77adb3c2b4b2218acd2c35023870804a882"
+      }
+    },
+    {
+      "id": "Stat1-33A",
+      "number": 33,
+      "title": "Bartlett's Chi-Square Statistic",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        119
+      ],
+      "manual_example_pages": [
+        73
+      ],
+      "sides": [
+        {
+          "id": "Stat1-33A",
+          "manual_printed_page": 119,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-33A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-33A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-33A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 98,
+          "trailing_nops_omitted": 2
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-33A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-33A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-33A.examples": "077898a0999a6ac3e7127bd8641ade33c6824a01c9d565087209b13b9a3ad7f1",
+        "pacs/cards-hp65-stat1/Stat1-33A.prog": "53a001b7bed8a17591773ffc4afdd235adcf0e2a58bfffcd099f8fa0e372c80d",
+        "pacs/verification-hp65-stat1/Stat1-33A.listing.json": "cce438f7e5271b169116c75b330ad88887c2c8b3bfaea1aa1e09db1b14fcad9d",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-33A.transcription.txt": "f82c921bf7071fcce7a5296a872d0362f223ed6c859d58f3b4b4cc2a7e6d751b"
+      }
+    },
+    {
+      "id": "Stat1-34A",
+      "number": 34,
+      "title": "Spearman's Rank Correlation Coefficient",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        120
+      ],
+      "manual_example_pages": [
+        75
+      ],
+      "sides": [
+        {
+          "id": "Stat1-34A",
+          "manual_printed_page": 120,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-34A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-34A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-34A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 57,
+          "trailing_nops_omitted": 43
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-34A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-34A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-34A.examples": "cd654a39e0f3c64ade220a2af10a626f4fbd2ef1295363de34cb0b18245ffb2a",
+        "pacs/cards-hp65-stat1/Stat1-34A.prog": "7e9af39ba2312e94db6466b340dfeef1cf786ea0152098c0ce3dd18f3609a6ac",
+        "pacs/verification-hp65-stat1/Stat1-34A.listing.json": "2562b9315a8a12f6e06217516db5465ec9506114e988be7f696738a23ddd5efc",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-34A.transcription.txt": "c44a802dfe1b440bfa34c8f514bff14af1b8d7707d41f295b2a35c086fb6a59e"
+      }
+    },
+    {
+      "id": "Stat1-35A",
+      "number": 35,
+      "title": "Mann-Whitney Statistic",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        121
+      ],
+      "manual_example_pages": [
+        77
+      ],
+      "sides": [
+        {
+          "id": "Stat1-35A",
+          "manual_printed_page": 121,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-35A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-35A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-35A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 64,
+          "trailing_nops_omitted": 36
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-35A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-35A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-35A.examples": "70e72dd1ee476a5c32e72a08893201acd97341cf9e4308d2f2854e8155633242",
+        "pacs/cards-hp65-stat1/Stat1-35A.prog": "a87c35b481bfa55d3af1490924deedfaac7213f76031e5f63ad7e109dae163db",
+        "pacs/verification-hp65-stat1/Stat1-35A.listing.json": "56ca2ba1df5490440814a807b3044dac8e7e0994d51a43c02985c9857aebc6f0",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-35A.transcription.txt": "106a46b45d7dda2268a9a7f699ebeb13e22ddf385529433866bac3be179c7e22"
+      }
+    },
+    {
+      "id": "Stat1-36A",
+      "number": 36,
+      "title": "Kendall's Coefficient of Concordance",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        122
+      ],
+      "manual_example_pages": [
+        79
+      ],
+      "sides": [
+        {
+          "id": "Stat1-36A",
+          "manual_printed_page": 122,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-36A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-36A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-36A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 87,
+          "trailing_nops_omitted": 13
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-36A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-36A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-36A.examples": "4dc94ef42d8aa22cf1b047d065e7e20c5e4183bae2d836617e30be3e46d3566c",
+        "pacs/cards-hp65-stat1/Stat1-36A.prog": "eb83e441ad9fb785e5f030303d7a43be8ad6fba1a9e5a899bff3c45a603c86a9",
+        "pacs/verification-hp65-stat1/Stat1-36A.listing.json": "9de0cb9168c40560fcf6f0aea49da8b163b2b385740dc912a8740d9db910ef28",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-36A.transcription.txt": "95e540f24b438d5ef39b841671f4272611c58473638589e1ea8b404c77f93fae"
+      }
+    },
+    {
+      "id": "Stat1-37A",
+      "number": 37,
+      "title": "Biserial Correlation Coefficient",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        123
+      ],
+      "manual_example_pages": [
+        81
+      ],
+      "sides": [
+        {
+          "id": "Stat1-37A",
+          "manual_printed_page": 123,
+          "card_file": "pacs/cards-hp65-stat1/Stat1-37A.prog",
+          "listing": "pacs/verification-hp65-stat1/Stat1-37A.listing.json",
+          "transcription": "pacs/verification-hp65-stat1/transcriptions/Stat1-37A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 66,
+          "trailing_nops_omitted": 34
+        }
+      ],
+      "scenario": "pacs/verification-hp65-stat1/Stat1-37A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-stat1/Stat1-11A.prog",
+        "pacs/cards-hp65-stat1/Stat1-10A1.prog",
+        "pacs/cards-hp65-stat1/Stat1-10A2.prog",
+        "pacs/cards-hp65-stat1/Stat1-37A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-stat1/Stat1-37A.examples": "7b56380f76b85c04248325a7a96bd2ac5a975ab4c6a41f6ff2ab58fdef48eb41",
+        "pacs/cards-hp65-stat1/Stat1-37A.prog": "403b8683cc866610221253ac6babcfed3e71b77f266c3a36656234c07c2e822d",
+        "pacs/verification-hp65-stat1/Stat1-37A.listing.json": "b208196f80d6953e0db882d85334bbdcd3daa58a149dd60c4016edfd27747166",
+        "pacs/verification-hp65-stat1/transcriptions/Stat1-37A.transcription.txt": "fed5d90840738d53a8fd5535a53064579f2057bc1e058dca9c2186cd3f542ef8"
+      }
+    }
+  ]
+}

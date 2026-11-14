@@ -1,0 +1,14 @@
+# Published Stat1 printed pages [8, 9]; scan-checked. Data {2, 3.4, 7, 11, 23, 3.41}.
+card pacs/cards-hp65-stat1/Stat1-01A.prog
+keys 24 84
+keys 73 11 74 83 62 11 52 11 72 72 11 73 74 11 74 83 62 72 11
+keys 12
+expect 8.30
+keys 13
+expect 7.91
+keys 84
+expect 7.22
+keys 14
+expect 3.23
+keys 84
+expect 2.95

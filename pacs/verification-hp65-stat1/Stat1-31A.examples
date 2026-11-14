@@ -1,0 +1,25 @@
+# Published Stat1 printed pages [68, 69]; scan-checked.
+card pacs/cards-hp65-stat1/Stat1-31A.prog
+# Example 1: RTN R/S; O ENTER E A; E chi^2.
+keys 24 84
+keys 53 41 54 83 64 11
+keys 63 82 41 62 64 83 52 63 11
+keys 62 52 41 63 72 83 53 63 11
+keys 63 64 41 63 62 83 62 11
+keys 63 41 53 83 73 63 11
+keys 72 62 41 54 83 72 63 11
+keys 15
+expect 4.84
+# Example 2 (new case, go to 2): RTN R/S; O C; f SF1; E chi^2; R/S E.
+keys 24 84
+keys 73 63 13
+keys 72 52 13
+keys 72 63 13
+keys 73 74 13
+keys 73 62 13
+keys 72 64 13
+keys 31 51
+keys 15
+expect 5.00
+keys 84
+expect 20.00

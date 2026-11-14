@@ -1,0 +1,8 @@
+# Published Math2 printed pages [53]; scan-checked.
+card pacs/cards-hp65-math2/Math2-27A.prog
+# M(0.6, 0.8, 0.1) = 1.08: a ENTER b ENTER x A
+keys 83 64 41 83 53 41 83 72 11
+expect 1.08
+# M(-1, 1, 8) = -7.00
+keys 72 42 41 72 41 53 11
+expect -7.00

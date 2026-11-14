@@ -1,0 +1,28 @@
+# Published Stat2 printed page [34]; scan-checked keystrokes.
+card pacs/cards-hp65-stat2/Stat2-09A.prog
+keys 11 72 73 12 72 72 12 72 74 83 73 12 73 63 13
+expect 36.20
+keys 72 74 83 64 12 73 53 13
+expect 13.60
+keys 72 73 83 63 12 72 64 12 74 72 13
+expect 28.50
+keys 72 64 83 62 12 72 53 12 72 74 83 53 12 72 63 12 74 63 13
+expect 63.20
+keys 72 63 83 53 12 72 62 12 74 52 13
+expect 29.80
+keys 72 52 12 72 53 83 73 12 72 63 12 62 63 13
+expect 50.20
+keys 72 53 12 72 62 83 52 12 62 53 13
+expect 32.70
+keys 73 74 12 73 82 12 63 73 13
+expect 43.00
+keys 73 72 12 63 74 13
+expect 21.00
+keys 14
+expect 5.71
+keys 14
+expect 0.27
+keys 62 82 15
+expect 16.35
+keys 63 82 15
+expect 19.01

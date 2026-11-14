@@ -1,0 +1,103 @@
+# Stat2-09A, printed p133 (PDF p135). # Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+31 | f
+43 | REG
+00 | 0
+84 | R/S
+23 | LBL
+12 | B
+33 | STO
+61 | +
+05 | 5
+33 | STO
+61 | +
+07 | 7
+41 | ENTER
+71 | x
+33 | STO
+61 | +
+09 | 9
+01 | 1
+33 | STO
+61 | +
+01 | 1
+34 08 | RCL 8
+61 | +
+33 08 | STO 8
+84 | R/S
+23 | LBL
+13 | C
+34 08 | RCL 8
+35 07 | g x<>y
+71 | x
+33 | STO
+61 | +
+03 | 3
+34 08 | RCL 8
+35 00 | g LST X
+--
+81 | ÷
+33 | STO
+61 | +
+02 | 2
+34 07 | RCL 7
+35 00 | g LST X
+81 | ÷
+33 | STO
+61 | +
+04 | 4
+34 | RCL
+09 | 9
+35 00 | g LST X
+81 | ÷
+33 | STO
+61 | +
+06 | 6
+34 07 | RCL 7
+00 | 0
+33 07 | STO 7
+33 08 | STO 8
+33 | STO
+09 | 9
+35 07 | g x<>y
+84 | R/S
+23 | LBL
+14 | D
+34 05 | RCL 5
+34 02 | RCL 2
+71 | x
+34 01 | RCL 1
+34 04 | RCL 4
+71 | x
+51 | -
+34 02 | RCL 2
+--
+34 03 | RCL 3
+71 | x
+34 01 | RCL 1
+41 | ENTER
+71 | x
+51 | -
+81 | ÷
+33 08 | STO 8
+34 01 | RCL 1
+71 | x
+42 | CHS
+34 04 | RCL 4
+61 | +
+34 02 | RCL 2
+81 | ÷
+33 07 | STO 7
+84 | R/S
+23 | LBL
+14 | D
+34 08 | RCL 8
+84 | R/S
+23 | LBL
+15 | E
+34 08 | RCL 8
+71 | x
+34 07 | RCL 7
+61 | +
+84 | R/S
+35 01 | g NOP
+35 01 | g NOP

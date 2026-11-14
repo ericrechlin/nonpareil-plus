@@ -1,0 +1,19 @@
+# Published Stat2 printed pages [10, 11]; scan-checked. W/PRGM after load, STO 5 keyed into the program (step 3), RUN.
+card pacs/cards-hp65-stat2/Stat2-02A.prog
+mode program
+keys 33 63
+mode run
+keys 11
+expect 0.
+keys 72 72 83 72 84 72 73 83 74 84 72 74 84 72 62 83 54 84 72 63 83 63 84
+expect 5.
+keys 12
+expect 13.36
+keys 72 64 83 73 84
+expect 14.38
+keys 72 52 83 63 84
+expect 15.42
+keys 72 53 83 72 84
+expect 16.44
+keys 72 54 83 53 84
+expect 17.42

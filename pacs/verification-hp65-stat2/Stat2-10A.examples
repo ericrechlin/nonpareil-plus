@@ -1,0 +1,35 @@
+# Published Stat2 printed pages [39, 40]; scan-checked keystrokes. Four cards in sequence.
+card pacs/cards-hp65-stat2/Stat2-10A1.prog
+keys 53 84
+expect 8.00
+keys 73 83 52 73 84
+keys 74 83 62 54 84
+keys 62 83 62 53 84
+keys 63 83 52 63 84
+keys 52 83 74 54 84
+keys 54 83 62 54 84
+keys 72 73 83 72 53 84
+keys 72 63 83 64 62 84
+keys 73 82 83 82 54 84
+expect 9.00
+keys 22 74 84
+expect 0.00
+card pacs/cards-hp65-stat2/Stat2-10A2.prog
+keys 84
+expect 0.00
+card pacs/cards-hp65-stat2/Stat2-10A3.prog
+keys 84
+expect 1.00
+keys 74 41 72 84
+expect 1.00
+card pacs/cards-hp65-stat2/Stat2-10A4.prog
+keys 84
+expect -1.79
+keys 25
+expect 7.03
+keys 25
+expect -3.85
+keys 25
+expect 1.31
+keys 25
+expect 0.00

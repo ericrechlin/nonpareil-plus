@@ -1,0 +1,8 @@
+# Published Math2 printed pages [46, 47]; scan-checked. n ENTER x A.
+card pacs/cards-hp65-math2/Math2-21A.prog
+# J0(4.7) = -0.27
+keys 82 41 62 83 52 11
+expect -0.27
+# J5(9.2) = -0.10
+keys 63 41 54 83 73 11
+expect -0.10

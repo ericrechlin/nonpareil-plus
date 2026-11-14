@@ -1,0 +1,103 @@
+# Stat2-02A, printed p125 (PDF p127). # Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+22 | GTO
+01 | 1
+23 | LBL
+11 | A
+31 | f
+43 | REG
+21 | DSP
+83 | .
+00 | 0
+00 | 0
+84 | R/S
+33 01 | STO 1
+01 | 1
+84 | R/S
+33 02 | STO 2
+02 | 2
+84 | R/S
+33 03 | STO 3
+03 | 3
+84 | R/S
+33 04 | STO 4
+04 | 4
+84 | R/S
+33 05 | STO 5
+05 | 5
+84 | R/S
+33 06 | STO 6
+06 | 6
+84 | R/S
+33 07 | STO 7
+07 | 7
+84 | R/S
+33 08 | STO 8
+08 | 8
+84 | R/S
+--
+08 | 8
+23 | LBL
+12 | B
+33 | STO
+09 | 9
+23 | LBL
+01 | 1
+34 01 | RCL 1
+34 02 | RCL 2
+33 01 | STO 1
+61 | +
+34 03 | RCL 3
+33 02 | STO 2
+61 | +
+34 04 | RCL 4
+33 03 | STO 3
+61 | +
+34 05 | RCL 5
+33 04 | STO 4
+61 | +
+34 06 | RCL 6
+33 05 | STO 5
+61 | +
+34 07 | RCL 7
+33 06 | STO 6
+61 | +
+34 08 | RCL 8
+33 07 | STO 7
+61 | +
+34 | RCL
+09 | 9
+81 | ÷
+21 | DSP
+83 | .
+02 | 2
+--
+84 | R/S
+22 | GTO
+13 | C
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

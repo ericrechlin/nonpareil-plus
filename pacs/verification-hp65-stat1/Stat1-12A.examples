@@ -1,0 +1,20 @@
+# Published Stat1 printed pages [30, 31]; scan-checked. nu A; x B f(x); C P(x).
+card pacs/cards-hp65-stat1/Stat1-12A.prog
+# Example 1: nu = 20
+keys 73 82 11
+expect 362880.00
+keys 54 83 63 54 72 12
+expect 0.02
+keys 13
+expect 0.03
+keys 72 63 12
+expect 0.06
+keys 13
+expect 0.22
+# Example 2: nu = 3
+keys 74 11
+expect 0.89
+keys 52 83 53 73 12
+expect 0.02
+keys 13
+expect 0.95

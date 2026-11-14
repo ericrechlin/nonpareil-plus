@@ -1,0 +1,13 @@
+# Published Math2 printed page [50]; scan-checked. Card 1 A stores b1..b8; card 2 x A.
+card pacs/cards-hp65-math2/Math2-24A1.prog
+keys 11
+card pacs/cards-hp65-math2/Math2-24A2.prog
+# Gamma(5.25) = 35.21
+keys 63 83 73 63 11
+expect 35.21
+# 7! = Gamma(8) = 5040.00
+keys 53 11
+expect 5040.00
+# 2.34! = Gamma(3.34) = 2.80
+keys 74 83 74 62 11
+expect 2.80

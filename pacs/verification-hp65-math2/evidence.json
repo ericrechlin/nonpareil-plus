@@ -1,0 +1,1118 @@
+{
+  "programs": [
+    {
+      "id": "Math2-01A",
+      "number": 1,
+      "title": "Octal Arithmetic",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual transcription, ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        70
+      ],
+      "manual_example_pages": [
+        7
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-01A.prog",
+      "scenario": "pacs/verification-hp65-math2/Math2-01A.examples",
+      "listing": "pacs/verification-hp65-math2/Math2-01A.listing.json",
+      "published_example_count": 4,
+      "display_assertion_count": 4,
+      "manual_step_count": 100,
+      "exported_step_count": 81,
+      "trailing_nops_omitted": 19,
+      "sha256": {
+        "pacs/cards-hp65-math2/Math2-01A.prog": "154faeba9b55969783493fe7e6b65bdc343aeff4d305f7d46d9f9b055c8231ed",
+        "pacs/verification-hp65-math2/Math2-01A.examples": "943eac7dac16aeadfa55d4be0914ea0feaa7a3656877240ef506e1644c9081d3",
+        "pacs/verification-hp65-math2/Math2-01A.listing.json": "c6e97931dced9f44fe8c30247aa6be1c5412a0336b4c093d3a33f878ca85c30c"
+      }
+    },
+    {
+      "id": "Math2-02A",
+      "number": 2,
+      "title": "Integer Base Conversion",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual transcription, ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        71
+      ],
+      "manual_example_pages": [
+        8
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-02A.prog",
+      "scenario": "pacs/verification-hp65-math2/Math2-02A.examples",
+      "listing": "pacs/verification-hp65-math2/Math2-02A.listing.json",
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "manual_step_count": 100,
+      "exported_step_count": 85,
+      "trailing_nops_omitted": 15,
+      "sha256": {
+        "pacs/cards-hp65-math2/Math2-02A.prog": "1b46afea31b9e06bb092dd2002f5e5114febb13c465bf9abf4967fde99172d71",
+        "pacs/verification-hp65-math2/Math2-02A.examples": "39a6525eb5a48190a50ff64a71dadd411d368d446d467934c10b9eb7e3afdcd2",
+        "pacs/verification-hp65-math2/Math2-02A.listing.json": "c3eb433e15cb6ba0b23d05422bc360921ca51352fa5c741e338b48dce9754bae"
+      }
+    },
+    {
+      "id": "Math2-03A",
+      "number": 3,
+      "title": "Base Conversion",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual transcription, ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        72
+      ],
+      "manual_example_pages": [
+        10
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-03A.prog",
+      "scenario": "pacs/verification-hp65-math2/Math2-03A.examples",
+      "listing": "pacs/verification-hp65-math2/Math2-03A.listing.json",
+      "published_example_count": 4,
+      "display_assertion_count": 4,
+      "manual_step_count": 100,
+      "exported_step_count": 93,
+      "trailing_nops_omitted": 7,
+      "sha256": {
+        "pacs/cards-hp65-math2/Math2-03A.prog": "e378fb0c5795aff5bd3f1a223643238b3f09ffc8d0b74c6c1c2902767e5e917a",
+        "pacs/verification-hp65-math2/Math2-03A.examples": "5157fe9c7c414954e8bed77f6183d26036c36e353bf9f15dce85df7b0e0b3b7b",
+        "pacs/verification-hp65-math2/Math2-03A.listing.json": "0ee97d35d9b3c3e828d5a1e2c3453b18c0e2f734db56cd647b427407b0905048"
+      }
+    },
+    {
+      "id": "Math2-04A",
+      "number": 4,
+      "title": "Complex Arithmetic",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual transcription, ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        73
+      ],
+      "manual_example_pages": [
+        13
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-04A.prog",
+      "scenario": "pacs/verification-hp65-math2/Math2-04A.examples",
+      "listing": "pacs/verification-hp65-math2/Math2-04A.listing.json",
+      "published_example_count": 4,
+      "display_assertion_count": 8,
+      "manual_step_count": 100,
+      "exported_step_count": 58,
+      "trailing_nops_omitted": 42,
+      "sha256": {
+        "pacs/cards-hp65-math2/Math2-04A.prog": "ad941a34e36dc423db72b077d374b505ac73284b877edac449d6c8fb2d4630cf",
+        "pacs/verification-hp65-math2/Math2-04A.examples": "854cc043bdec7b04729cc9aa6a6f6fe347574016cf6bf940e22da58633d6cf9a",
+        "pacs/verification-hp65-math2/Math2-04A.listing.json": "04a96145812964dcdedc85bd5ac031f0c5ed6fe931b238784c810ea8e253e710"
+      }
+    },
+    {
+      "id": "Math2-05A",
+      "number": 5,
+      "title": "Complex Functions: modulus, square, square root, reciprocal",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual transcription, ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        74
+      ],
+      "manual_example_pages": [
+        15
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-05A.prog",
+      "scenario": "pacs/verification-hp65-math2/Math2-05A.examples",
+      "listing": "pacs/verification-hp65-math2/Math2-05A.listing.json",
+      "published_example_count": 4,
+      "display_assertion_count": 7,
+      "manual_step_count": 100,
+      "exported_step_count": 90,
+      "trailing_nops_omitted": 10,
+      "sha256": {
+        "pacs/cards-hp65-math2/Math2-05A.prog": "c282c8a9454b94c085086314c0150079d59f7d1bbeaebe71b77b96d6b972ef21",
+        "pacs/verification-hp65-math2/Math2-05A.examples": "a1111b98f366e7b93ae0de8911005a7fe8854741f943d55ca4080ea5348235e7",
+        "pacs/verification-hp65-math2/Math2-05A.listing.json": "c29512d8243db6172f2e1a30880aced534dc82e95fbd002f2e2bbb7bf2bc5a33"
+      }
+    },
+    {
+      "id": "Math2-06A",
+      "number": 6,
+      "title": "Complex Functions: integer powers and roots",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual transcription, ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        75
+      ],
+      "manual_example_pages": [
+        17
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-06A.prog",
+      "scenario": "pacs/verification-hp65-math2/Math2-06A.examples",
+      "listing": "pacs/verification-hp65-math2/Math2-06A.listing.json",
+      "published_example_count": 2,
+      "display_assertion_count": 8,
+      "manual_step_count": 100,
+      "exported_step_count": 53,
+      "trailing_nops_omitted": 47,
+      "sha256": {
+        "pacs/cards-hp65-math2/Math2-06A.prog": "41b41c8da609ba9e3fa1f291a1b82f7b8a9b014529535ec69bd06a46175b9372",
+        "pacs/verification-hp65-math2/Math2-06A.examples": "5a1a59fe3d29ac995a53ae2e129369a7e94dc752ab2f611fb39b0dc86dfa410f",
+        "pacs/verification-hp65-math2/Math2-06A.listing.json": "d546d6bd74ed37759b080f5c5cbef1c8f19cbe38cf699121588b810fde1e4f66"
+      }
+    },
+    {
+      "id": "Math2-07A",
+      "number": 7,
+      "title": "Complex Functions: exponential and logarithms",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual transcription, ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        76
+      ],
+      "manual_example_pages": [
+        19
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-07A.prog",
+      "scenario": "pacs/verification-hp65-math2/Math2-07A.examples",
+      "listing": "pacs/verification-hp65-math2/Math2-07A.listing.json",
+      "published_example_count": 4,
+      "display_assertion_count": 8,
+      "manual_step_count": 100,
+      "exported_step_count": 60,
+      "trailing_nops_omitted": 40,
+      "sha256": {
+        "pacs/cards-hp65-math2/Math2-07A.prog": "020c4c12f31fa2d4d91444ded8e5a0ea58c9fc6ec3e849767be7fe40411c7144",
+        "pacs/verification-hp65-math2/Math2-07A.examples": "1c63c868a0ee77e9180773dce54152145833b95e808bc238579c9827ebaef8e1",
+        "pacs/verification-hp65-math2/Math2-07A.listing.json": "d273df8232745437a818ba94435c34600bcf57277b70298b137bd543f6bfb616"
+      }
+    },
+    {
+      "id": "Math2-08A",
+      "number": 8,
+      "title": "Complex Functions: complex powers, roots and logarithms",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual transcription, ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        77
+      ],
+      "manual_example_pages": [
+        21
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-08A.prog",
+      "scenario": "pacs/verification-hp65-math2/Math2-08A.examples",
+      "listing": "pacs/verification-hp65-math2/Math2-08A.listing.json",
+      "published_example_count": 3,
+      "display_assertion_count": 6,
+      "manual_step_count": 100,
+      "exported_step_count": 85,
+      "trailing_nops_omitted": 15,
+      "sha256": {
+        "pacs/cards-hp65-math2/Math2-08A.prog": "d81d4ac161f34a2f47f028225a06fd2ec8b306a83f26a34a89281efe7e154853",
+        "pacs/verification-hp65-math2/Math2-08A.examples": "59b79b0fecbca6c900f5432c8401d18d9e45e7b5a5c6e7269adf0570b465f2be",
+        "pacs/verification-hp65-math2/Math2-08A.listing.json": "dc492d44f4263b20c7f5154d76926fa3b22ff11562fb5739e1257b98bd723a1f"
+      }
+    },
+    {
+      "id": "Math2-09A",
+      "number": 9,
+      "title": "Complex Trigonometric and Hyperbolic Functions: sine",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual transcription, ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        78
+      ],
+      "manual_example_pages": [
+        23
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-09A.prog",
+      "scenario": "pacs/verification-hp65-math2/Math2-09A.examples",
+      "listing": "pacs/verification-hp65-math2/Math2-09A.listing.json",
+      "published_example_count": 4,
+      "display_assertion_count": 8,
+      "manual_step_count": 100,
+      "exported_step_count": 83,
+      "trailing_nops_omitted": 17,
+      "sha256": {
+        "pacs/cards-hp65-math2/Math2-09A.prog": "074cae26fe6441020411a017e8bb9a017a9f08bdc61fe559cb8e86a15e9bba77",
+        "pacs/verification-hp65-math2/Math2-09A.examples": "c77820e99377974a5375abafa166946181d9bd76299d01c7db0a8bf107b233d3",
+        "pacs/verification-hp65-math2/Math2-09A.listing.json": "858a1933c98ddc4c9359ff4316550ab2efe00c71ac97b7ba95486148b18ee4b8"
+      }
+    },
+    {
+      "id": "Math2-10A",
+      "number": 10,
+      "title": "Complex Trigonometric and Hyperbolic Functions: cosine",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual transcription, ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        79
+      ],
+      "manual_example_pages": [
+        25
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-10A.prog",
+      "scenario": "pacs/verification-hp65-math2/Math2-10A.examples",
+      "listing": "pacs/verification-hp65-math2/Math2-10A.listing.json",
+      "published_example_count": 4,
+      "display_assertion_count": 7,
+      "manual_step_count": 100,
+      "exported_step_count": 80,
+      "trailing_nops_omitted": 20,
+      "sha256": {
+        "pacs/cards-hp65-math2/Math2-10A.prog": "9c6263afc0339b2e1dfa48c2f68ede365d4b179810a79af0f863acc368b809b0",
+        "pacs/verification-hp65-math2/Math2-10A.examples": "05fe3003e21d9f57062a603ce1f4d1196eb7a9dc6210ee12168629b570ac91ab",
+        "pacs/verification-hp65-math2/Math2-10A.listing.json": "089ce5f52d23c22b77456175a1d49287b8faa6027b78ee3fba423283a65553ad"
+      }
+    },
+    {
+      "id": "Math2-11A",
+      "number": 11,
+      "title": "Complex Trigonometric and Hyperbolic Functions: tangent",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual transcription, ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        80
+      ],
+      "manual_example_pages": [
+        27
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-11A.prog",
+      "scenario": "pacs/verification-hp65-math2/Math2-11A.examples",
+      "listing": "pacs/verification-hp65-math2/Math2-11A.listing.json",
+      "published_example_count": 4,
+      "display_assertion_count": 7,
+      "manual_step_count": 100,
+      "exported_step_count": 84,
+      "trailing_nops_omitted": 16,
+      "sha256": {
+        "pacs/cards-hp65-math2/Math2-11A.prog": "18d61557ad0d30968ff3c0ded024a80d1be2d0029f42c61175986a27948505fe",
+        "pacs/verification-hp65-math2/Math2-11A.examples": "5bf25bbc2af1f4dbcf12e500e891e56f38b494b81bc5808a83228f72217d791f",
+        "pacs/verification-hp65-math2/Math2-11A.listing.json": "6371f68698fc667513532e9442a73a2484357d4d0800d966b4acbafb6b02c4f4"
+      }
+    },
+    {
+      "id": "Math2-12A",
+      "number": 12,
+      "title": "Complex Inverse Trigonometric and Hyperbolic Functions: sine",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual transcription, ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        81
+      ],
+      "manual_example_pages": [
+        29
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-12A.prog",
+      "scenario": "pacs/verification-hp65-math2/Math2-12A.examples",
+      "listing": "pacs/verification-hp65-math2/Math2-12A.listing.json",
+      "published_example_count": 4,
+      "display_assertion_count": 8,
+      "manual_step_count": 100,
+      "exported_step_count": 100,
+      "trailing_nops_omitted": 0,
+      "sha256": {
+        "pacs/cards-hp65-math2/Math2-12A.prog": "5966daf18e92dfded728aa49efb21b9c3d66fed508b2be5362d092d8eb30a60a",
+        "pacs/verification-hp65-math2/Math2-12A.examples": "73513e165851ed3af01a6c8e3488f962c9eeffdb71ed491cca0e89de7fa5b1af",
+        "pacs/verification-hp65-math2/Math2-12A.listing.json": "6cd862a674ae247fb94ba3c5d93a69aca0c7952b3c82ebc7b818ad3fc58f7027"
+      }
+    },
+    {
+      "id": "Math2-13A",
+      "number": 13,
+      "title": "Complex Inverse Trigonometric and Hyperbolic Functions: cosine",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual transcription, ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        82
+      ],
+      "manual_example_pages": [
+        31
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-13A.prog",
+      "scenario": "pacs/verification-hp65-math2/Math2-13A.examples",
+      "listing": "pacs/verification-hp65-math2/Math2-13A.listing.json",
+      "published_example_count": 4,
+      "display_assertion_count": 6,
+      "manual_step_count": 100,
+      "exported_step_count": 99,
+      "trailing_nops_omitted": 1,
+      "sha256": {
+        "pacs/cards-hp65-math2/Math2-13A.prog": "e78224749ee22267d9b5e34e57f82ded15aef6b5125f51e81412432876d29a96",
+        "pacs/verification-hp65-math2/Math2-13A.examples": "4c02cd7c7f2fa3a1e10589b108ab5621fa6a2200b39195ce0f270347c59252d0",
+        "pacs/verification-hp65-math2/Math2-13A.listing.json": "6781b8e7d275a4c298e04fead568e9865d2caea1393b25cf0d920080f20eba88"
+      }
+    },
+    {
+      "id": "Math2-14A",
+      "number": 14,
+      "title": "Complex Inverse Trigonometric and Hyperbolic Functions: tangent",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual transcription, ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        83
+      ],
+      "manual_example_pages": [
+        33
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-14A.prog",
+      "scenario": "pacs/verification-hp65-math2/Math2-14A.examples",
+      "listing": "pacs/verification-hp65-math2/Math2-14A.listing.json",
+      "published_example_count": 4,
+      "display_assertion_count": 6,
+      "manual_step_count": 100,
+      "exported_step_count": 72,
+      "trailing_nops_omitted": 28,
+      "sha256": {
+        "pacs/cards-hp65-math2/Math2-14A.prog": "b3d107a541fe86f7e58075923eefe1f489e8eaf8765cebfdd87e7a797c16f2ee",
+        "pacs/verification-hp65-math2/Math2-14A.examples": "ea9b2d98d858227f6dce6361784d866c397341565581fe4d6280d9a1288d8599",
+        "pacs/verification-hp65-math2/Math2-14A.listing.json": "0bd050c2c2ffd2bcce5b0d1257b1371c9979b206d75efb9fd93b1f2f7f744cce"
+      }
+    },
+    {
+      "id": "Math2-15A",
+      "number": 15,
+      "title": "Polynomial Evaluation (Complex)",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual transcription, ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        84
+      ],
+      "manual_example_pages": [
+        35
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-15A.prog",
+      "scenario": "pacs/verification-hp65-math2/Math2-15A.examples",
+      "listing": "pacs/verification-hp65-math2/Math2-15A.listing.json",
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "manual_step_count": 100,
+      "exported_step_count": 47,
+      "trailing_nops_omitted": 53,
+      "sha256": {
+        "pacs/cards-hp65-math2/Math2-15A.prog": "1ddd194b82d785885e58e843fffa659fd20a4f6768c91e48e6e567b434d4809d",
+        "pacs/verification-hp65-math2/Math2-15A.examples": "c62e519119fd840f8ebfccd47b4f283ce82c04c40770dda3e5d0fec23927ab3a",
+        "pacs/verification-hp65-math2/Math2-15A.listing.json": "0a89e664655049b38be019cc972d929898090818ed53a07b32cf2ff98efd7e87"
+      }
+    },
+    {
+      "id": "Math2-16A",
+      "number": 16,
+      "title": "Intersections of a Line and a Conic Section",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual transcription, ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        85,
+        86
+      ],
+      "manual_example_pages": [
+        37
+      ],
+      "cards": [
+        {
+          "id": "Math2-16A1",
+          "card_file": "pacs/cards-hp65-math2/Math2-16A1.prog",
+          "listing": "pacs/verification-hp65-math2/Math2-16A1.listing.json",
+          "manual_step_count": 100,
+          "exported_step_count": 97,
+          "trailing_nops_omitted": 3
+        },
+        {
+          "id": "Math2-16A2",
+          "card_file": "pacs/cards-hp65-math2/Math2-16A2.prog",
+          "listing": "pacs/verification-hp65-math2/Math2-16A2.listing.json",
+          "manual_step_count": 100,
+          "exported_step_count": 98,
+          "trailing_nops_omitted": 2
+        }
+      ],
+      "scenario": "pacs/verification-hp65-math2/Math2-16A.examples",
+      "published_example_count": 2,
+      "display_assertion_count": 8,
+      "sha256": {
+        "pacs/verification-hp65-math2/Math2-16A.examples": "27d0c7d4cacd8ce35ca729b0e708fa37b010155d5f11a039cf11afa67e19d21e",
+        "pacs/cards-hp65-math2/Math2-16A1.prog": "10a0fbeec73ff327e31371c8885b22fa9a326aecbdada5cdfa8bf91d36793701",
+        "pacs/verification-hp65-math2/Math2-16A1.listing.json": "f95ed311cef8cf276adf1b70d88c3a3b7dcda122dfcfb36f73c4690292edf2f5",
+        "pacs/cards-hp65-math2/Math2-16A2.prog": "6a1d95d5e416621ef7a0d3d49e46ff89777ad1e4815d2434da8c9ea71aa951f8",
+        "pacs/verification-hp65-math2/Math2-16A2.listing.json": "a9a228b53939e9eb3167d95b550f22d76ae4c48675b377a153442c89fea9c0b6"
+      }
+    },
+    {
+      "id": "Math2-17A",
+      "number": 17,
+      "title": "Vector Products and Angle Between Vectors",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual transcription, ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        87
+      ],
+      "manual_example_pages": [
+        39
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-17A.prog",
+      "scenario": "pacs/verification-hp65-math2/Math2-17A.examples",
+      "listing": "pacs/verification-hp65-math2/Math2-17A.listing.json",
+      "published_example_count": 1,
+      "display_assertion_count": 9,
+      "manual_step_count": 100,
+      "exported_step_count": 96,
+      "trailing_nops_omitted": 4,
+      "sha256": {
+        "pacs/cards-hp65-math2/Math2-17A.prog": "f21b7a9b80a13bb2636ab6c36d8cf14c6a46c01579916f0cbca5190f6bd3b823",
+        "pacs/verification-hp65-math2/Math2-17A.examples": "17e98b80db07e4cf182568278e095637f3f348ec8180c97ddaa87fd04d4eae69",
+        "pacs/verification-hp65-math2/Math2-17A.listing.json": "3a9f472755bb59c4ff3f503a9988b4bca283115c78d6fc202a12f6ff7e4b8563"
+      }
+    },
+    {
+      "id": "Math2-18A",
+      "number": 18,
+      "title": "Partial Sum and Partial Product",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual transcription, ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        88
+      ],
+      "manual_example_pages": [
+        41
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-18A.prog",
+      "scenario": "pacs/verification-hp65-math2/Math2-18A.examples",
+      "listing": "pacs/verification-hp65-math2/Math2-18A.listing.json",
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "manual_step_count": 100,
+      "exported_step_count": 57,
+      "trailing_nops_omitted": 43,
+      "sha256": {
+        "pacs/cards-hp65-math2/Math2-18A.prog": "a2df01589c0747c39b111bc2a8eea9154121aa76b6c424b6145553bfdd98bd09",
+        "pacs/verification-hp65-math2/Math2-18A.examples": "c0d65acd04017071a38711ab8e7f17a81f53321aafb0ac53d8ccb0eca8ecc855",
+        "pacs/verification-hp65-math2/Math2-18A.listing.json": "f4ad7ff0c2c1a790ecf1564f38467062ccc389db64c2e8d81bdf53a24d4fab98"
+      }
+    },
+    {
+      "id": "Math2-19A",
+      "number": 19,
+      "title": "Gaussian Quadrature on a Finite Interval",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual CODE/KEYS transcription (OCR second reader), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        89,
+        90
+      ],
+      "manual_example_pages": [
+        43
+      ],
+      "cards": [
+        {
+          "id": "Math2-19A1",
+          "card_file": "pacs/cards-hp65-math2/Math2-19A1.prog",
+          "listing": "pacs/verification-hp65-math2/Math2-19A1.listing.json",
+          "transcription": "pacs/verification-hp65-math2/transcriptions/Math2-19A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 74,
+          "trailing_nops_omitted": 26
+        },
+        {
+          "id": "Math2-19A2",
+          "card_file": "pacs/cards-hp65-math2/Math2-19A2.prog",
+          "listing": "pacs/verification-hp65-math2/Math2-19A2.listing.json",
+          "transcription": "pacs/verification-hp65-math2/transcriptions/Math2-19A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 82,
+          "trailing_nops_omitted": 18
+        }
+      ],
+      "scenario": "pacs/verification-hp65-math2/Math2-19A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-math2/Math2-19A1.prog",
+        "pacs/cards-hp65-math2/Math2-19A2.prog",
+        "pacs/cards-hp65-math2/Math2-19A2.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-math2/Math2-19A.examples": "967cbe2d814fb96247957e449227c60a0a28bbfc85cb955734377dd476c41e71",
+        "pacs/cards-hp65-math2/Math2-19A1.prog": "7e3f23165b11522820795ad9e30a8564676c157bffa92672bc7c6124a139939e",
+        "pacs/verification-hp65-math2/Math2-19A1.listing.json": "2e403305b3d5a300648ef254f8e584af04304ac1e5f795586c690729d7d89246",
+        "pacs/verification-hp65-math2/transcriptions/Math2-19A1.transcription.txt": "c74c24f0d4da07430874cdb73e0a59ae8706b0e7ab3d58b3d991debe23818bbc",
+        "pacs/cards-hp65-math2/Math2-19A2.prog": "eed1d44b16dd0b4f7a4c3869643254c1eac1a89b000973e4801f978a21c8d389",
+        "pacs/verification-hp65-math2/Math2-19A2.listing.json": "47ca27ae3461099f6820235da6ba7b7a07bc0ee2edf69ca6e01ce4bbd1454c68",
+        "pacs/verification-hp65-math2/transcriptions/Math2-19A2.transcription.txt": "10453dbf98c3e1c822ad34931602e8ca3652a67bc3a06f825f72f313f3def8d6"
+      }
+    },
+    {
+      "id": "Math2-20A",
+      "number": 20,
+      "title": "Gaussian Quadrature on an Infinite Interval",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual CODE/KEYS transcription (OCR second reader), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        91
+      ],
+      "manual_example_pages": [
+        45
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-20A.prog",
+      "listing": "pacs/verification-hp65-math2/Math2-20A.listing.json",
+      "transcription": "pacs/verification-hp65-math2/transcriptions/Math2-20A.transcription.txt",
+      "scenario": "pacs/verification-hp65-math2/Math2-20A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-math2/Math2-19A1.prog",
+        "pacs/cards-hp65-math2/Math2-20A.prog",
+        "pacs/cards-hp65-math2/Math2-20A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "manual_step_count": 100,
+      "exported_step_count": 76,
+      "trailing_nops_omitted": 24,
+      "sha256": {
+        "pacs/verification-hp65-math2/Math2-20A.examples": "7761a19e1f67d1560b55b6e7ec8f60abd3c1586352ea1d79b0f44a122d2ed3c9",
+        "pacs/cards-hp65-math2/Math2-20A.prog": "431cc2f7ddcf69e4593690330839118d341c37bacdec8ef97444788a117cf5f8",
+        "pacs/verification-hp65-math2/Math2-20A.listing.json": "adeaa0c145835518fd12353f17c18a3aa96ef68120b03637ca2c7ab088337a53",
+        "pacs/verification-hp65-math2/transcriptions/Math2-20A.transcription.txt": "e60e4d43fd67e62f2258e986e8fe2acbbf9ce47bb0d5976b2abfb6db0b5965b3"
+      }
+    },
+    {
+      "id": "Math2-21A",
+      "number": 21,
+      "title": "Bessel Function Jn(x)",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual CODE/KEYS transcription (OCR second reader), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        92
+      ],
+      "manual_example_pages": [
+        47
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-21A.prog",
+      "listing": "pacs/verification-hp65-math2/Math2-21A.listing.json",
+      "transcription": "pacs/verification-hp65-math2/transcriptions/Math2-21A.transcription.txt",
+      "scenario": "pacs/verification-hp65-math2/Math2-21A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-math2/Math2-21A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "manual_step_count": 100,
+      "exported_step_count": 100,
+      "trailing_nops_omitted": 0,
+      "sha256": {
+        "pacs/verification-hp65-math2/Math2-21A.examples": "97e1474c4f02bac588fe030d4e4b74edc662721110e32bad640e0b1bad575030",
+        "pacs/cards-hp65-math2/Math2-21A.prog": "7091e0c64cafb38f9dbbaf0bd6336e012e0a8e0f692b0a6e36abe1bbb94418e9",
+        "pacs/verification-hp65-math2/Math2-21A.listing.json": "ffce8a805c54ceaadc8dc3a34c9fb800060c11618126b2d460d7ad7bd493e8eb",
+        "pacs/verification-hp65-math2/transcriptions/Math2-21A.transcription.txt": "15d7e8650eede4b76a47a627865bd1173a282e4f1a38503d128ec4b2c99bd8f7"
+      }
+    },
+    {
+      "id": "Math2-22A",
+      "number": 22,
+      "title": "Kelvin Functions",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual CODE/KEYS transcription (OCR second reader), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        93
+      ],
+      "manual_example_pages": [
+        48
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-22A.prog",
+      "listing": "pacs/verification-hp65-math2/Math2-22A.listing.json",
+      "transcription": "pacs/verification-hp65-math2/transcriptions/Math2-22A.transcription.txt",
+      "scenario": "pacs/verification-hp65-math2/Math2-22A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-math2/Math2-22A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "manual_step_count": 100,
+      "exported_step_count": 62,
+      "trailing_nops_omitted": 38,
+      "sha256": {
+        "pacs/verification-hp65-math2/Math2-22A.examples": "35436ec80b6204e9ea5b613c0b2db1dd3926a412b3151a1983d61a5344207386",
+        "pacs/cards-hp65-math2/Math2-22A.prog": "49b4655598c03a311e25ea47d067491830750df1a52daa1944d62ce012604e3e",
+        "pacs/verification-hp65-math2/Math2-22A.listing.json": "4e83cf35c7dec188c10ccfaabb42fa938082d98172ab19f9a4094fecdffc4aa8",
+        "pacs/verification-hp65-math2/transcriptions/Math2-22A.transcription.txt": "24f50a6493c62f0aa16590022a9401c4aec433b46683661df63eb92d7fffe16f"
+      }
+    },
+    {
+      "id": "Math2-23A",
+      "number": 23,
+      "title": "Euler Phi Function",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual CODE/KEYS transcription (OCR second reader), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        94
+      ],
+      "manual_example_pages": [
+        49
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-23A.prog",
+      "listing": "pacs/verification-hp65-math2/Math2-23A.listing.json",
+      "transcription": "pacs/verification-hp65-math2/transcriptions/Math2-23A.transcription.txt",
+      "scenario": "pacs/verification-hp65-math2/Math2-23A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-math2/Math2-23A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "manual_step_count": 100,
+      "exported_step_count": 57,
+      "trailing_nops_omitted": 43,
+      "sha256": {
+        "pacs/verification-hp65-math2/Math2-23A.examples": "fd9c1b87406ba1f8a39ffc023df669a3929e6a6e698b30f51f3ae88db2f51b12",
+        "pacs/cards-hp65-math2/Math2-23A.prog": "b4f6c36e512d9ddea1ce71b8746e79a1a464ceeb348812f86b2dad8bd17ab89d",
+        "pacs/verification-hp65-math2/Math2-23A.listing.json": "8fb2559ac7388723632f739a210f51b34de686cabe62a24f21050f04697c12bd",
+        "pacs/verification-hp65-math2/transcriptions/Math2-23A.transcription.txt": "ea471b10d8a346d1edb957979cbcce65330c0d31fbc897ef7ee41c7e3f3c33f9"
+      }
+    },
+    {
+      "id": "Math2-24A",
+      "number": 24,
+      "title": "Gamma Function",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual CODE/KEYS transcription (OCR second reader), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        95,
+        96
+      ],
+      "manual_example_pages": [
+        50
+      ],
+      "cards": [
+        {
+          "id": "Math2-24A1",
+          "card_file": "pacs/cards-hp65-math2/Math2-24A1.prog",
+          "listing": "pacs/verification-hp65-math2/Math2-24A1.listing.json",
+          "transcription": "pacs/verification-hp65-math2/transcriptions/Math2-24A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 95,
+          "trailing_nops_omitted": 5
+        },
+        {
+          "id": "Math2-24A2",
+          "card_file": "pacs/cards-hp65-math2/Math2-24A2.prog",
+          "listing": "pacs/verification-hp65-math2/Math2-24A2.listing.json",
+          "transcription": "pacs/verification-hp65-math2/transcriptions/Math2-24A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 69,
+          "trailing_nops_omitted": 31
+        }
+      ],
+      "scenario": "pacs/verification-hp65-math2/Math2-24A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-math2/Math2-24A1.prog",
+        "pacs/cards-hp65-math2/Math2-24A2.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-math2/Math2-24A.examples": "4ad10b1a058062422e40e6835900a5924cc2cf107a3e021e75cb2f35d5209ede",
+        "pacs/cards-hp65-math2/Math2-24A1.prog": "5419b4e7737d8d7a3f97f35910a98036a9bbfa3a7086ce0884a79a8fd1fb6623",
+        "pacs/verification-hp65-math2/Math2-24A1.listing.json": "62d34a1f24c73d2cc626cb9ca39e9f2607f73d1414431d4feee9b4db9ea68392",
+        "pacs/verification-hp65-math2/transcriptions/Math2-24A1.transcription.txt": "4d422f8f6c1acd2bd66da13ec068ca07c4eb3a30809b39c5d1704bab3f90c873",
+        "pacs/cards-hp65-math2/Math2-24A2.prog": "04bd014680bc8b871ff71a8ce985a8a011816d35064c0d51ec2380e208b8a069",
+        "pacs/verification-hp65-math2/Math2-24A2.listing.json": "d4f86bf664593202236c180bf702016b681f3ecbfd90c629c57eaee0ff3602b3",
+        "pacs/verification-hp65-math2/transcriptions/Math2-24A2.transcription.txt": "c48951e6b38b2fdc3139501c96f72e5acc20308722deab9da8ed62b6870fa50e"
+      }
+    },
+    {
+      "id": "Math2-25A",
+      "number": 25,
+      "title": "Incomplete Gamma Function",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual CODE/KEYS transcription (OCR second reader), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        97
+      ],
+      "manual_example_pages": [
+        51
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-25A.prog",
+      "listing": "pacs/verification-hp65-math2/Math2-25A.listing.json",
+      "transcription": "pacs/verification-hp65-math2/transcriptions/Math2-25A.transcription.txt",
+      "scenario": "pacs/verification-hp65-math2/Math2-25A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-math2/Math2-25A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "manual_step_count": 100,
+      "exported_step_count": 30,
+      "trailing_nops_omitted": 70,
+      "sha256": {
+        "pacs/verification-hp65-math2/Math2-25A.examples": "317b874f985fbcbf3a97199960e89ec21efa1c343f45cad6c257f59e5d23971e",
+        "pacs/cards-hp65-math2/Math2-25A.prog": "e692858fa006f7ba912a14490a7ac9569907104f190b0579b0e84bf9ce22cc74",
+        "pacs/verification-hp65-math2/Math2-25A.listing.json": "8204eb47886543c4629351e5aec7752c1eff9ae5ba935df5dac41012ba905790",
+        "pacs/verification-hp65-math2/transcriptions/Math2-25A.transcription.txt": "513b51e37b413b43d8a5da6e8d1d87effa9bbeaef7fc5090bc09ce31e9b159a0"
+      }
+    },
+    {
+      "id": "Math2-26A",
+      "number": 26,
+      "title": "Error Function and Complementary Error Function",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual CODE/KEYS transcription (OCR second reader), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        98
+      ],
+      "manual_example_pages": [
+        52
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-26A.prog",
+      "listing": "pacs/verification-hp65-math2/Math2-26A.listing.json",
+      "transcription": "pacs/verification-hp65-math2/transcriptions/Math2-26A.transcription.txt",
+      "scenario": "pacs/verification-hp65-math2/Math2-26A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-math2/Math2-26A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "manual_step_count": 100,
+      "exported_step_count": 44,
+      "trailing_nops_omitted": 56,
+      "sha256": {
+        "pacs/verification-hp65-math2/Math2-26A.examples": "8850a0976ee956a410e2e92168cbfb089c0a75d0af0a5d63ab1b940298edeb50",
+        "pacs/cards-hp65-math2/Math2-26A.prog": "d98395dd1e67ce73054146c66f68c0523b10fdf37ffc7503047b5a00a321bf83",
+        "pacs/verification-hp65-math2/Math2-26A.listing.json": "d5ed3be014b4950685a0863c5a1ed23b4aef6765872d95dfeb5f71c7fe9195e3",
+        "pacs/verification-hp65-math2/transcriptions/Math2-26A.transcription.txt": "887310caede34de4fadaea23b1922209728cfc0b0d31e820efe83f7464f54f0b"
+      }
+    },
+    {
+      "id": "Math2-27A",
+      "number": 27,
+      "title": "Confluent Hypergeometric Function",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual CODE/KEYS transcription (OCR second reader), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        99
+      ],
+      "manual_example_pages": [
+        53
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-27A.prog",
+      "listing": "pacs/verification-hp65-math2/Math2-27A.listing.json",
+      "transcription": "pacs/verification-hp65-math2/transcriptions/Math2-27A.transcription.txt",
+      "scenario": "pacs/verification-hp65-math2/Math2-27A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-math2/Math2-27A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "manual_step_count": 100,
+      "exported_step_count": 35,
+      "trailing_nops_omitted": 65,
+      "sha256": {
+        "pacs/verification-hp65-math2/Math2-27A.examples": "07d86dba2f9193f9659fa88cd7d4c5bf3a9841967777439019cfb50246545809",
+        "pacs/cards-hp65-math2/Math2-27A.prog": "1adfdea81f440c05fcb5cca1a8955f927e0dbccfb9a2c973fe4107e7b1387669",
+        "pacs/verification-hp65-math2/Math2-27A.listing.json": "584ea6960f7e15e6bedb26ac43876afab8795e6d37a34507decc4d48e71af8d5",
+        "pacs/verification-hp65-math2/transcriptions/Math2-27A.transcription.txt": "17633d37d479fd15aed820889d236d6fc6a294dfe0a1a750f5bc28be9168fc75"
+      }
+    },
+    {
+      "id": "Math2-28A",
+      "number": 28,
+      "title": "Gaussian Hypergeometric Function",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual CODE/KEYS transcription (OCR second reader), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        100
+      ],
+      "manual_example_pages": [
+        55
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-28A.prog",
+      "listing": "pacs/verification-hp65-math2/Math2-28A.listing.json",
+      "transcription": "pacs/verification-hp65-math2/transcriptions/Math2-28A.transcription.txt",
+      "scenario": "pacs/verification-hp65-math2/Math2-28A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-math2/Math2-28A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 1,
+      "manual_step_count": 100,
+      "exported_step_count": 50,
+      "trailing_nops_omitted": 50,
+      "sha256": {
+        "pacs/verification-hp65-math2/Math2-28A.examples": "c87a825d34b2aaa462ed18e514a889dffbef3140a52531c9aab3b5ccc37e691a",
+        "pacs/cards-hp65-math2/Math2-28A.prog": "a175b891d20fd93a3abf975c2e7518e719ea752f07dd4de8c7a05b038db5a9ed",
+        "pacs/verification-hp65-math2/Math2-28A.listing.json": "a44aea269ff2279a860f5740781cb8d892be4af5a281fbab81fedfcf8df276b9",
+        "pacs/verification-hp65-math2/transcriptions/Math2-28A.transcription.txt": "abc19eeb07e4f93cf737a4ce5fd007c5cad1fbc3cfe26af40c814c4f67ad7edc"
+      }
+    },
+    {
+      "id": "Math2-29A",
+      "number": 29,
+      "title": "Chebyshev Polynomial",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual CODE/KEYS transcription (OCR second reader), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        101
+      ],
+      "manual_example_pages": [
+        56
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-29A.prog",
+      "listing": "pacs/verification-hp65-math2/Math2-29A.listing.json",
+      "transcription": "pacs/verification-hp65-math2/transcriptions/Math2-29A.transcription.txt",
+      "scenario": "pacs/verification-hp65-math2/Math2-29A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-math2/Math2-29A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 1,
+      "manual_step_count": 100,
+      "exported_step_count": 39,
+      "trailing_nops_omitted": 61,
+      "sha256": {
+        "pacs/verification-hp65-math2/Math2-29A.examples": "948558bed3042266658a9cc8a94722b906fd86f7b2affe2e52f2eba9fe616faf",
+        "pacs/cards-hp65-math2/Math2-29A.prog": "6460c8ea541b05038a8714b30e5a2bea50b06cb63647c5fa7906784d0dd5d90b",
+        "pacs/verification-hp65-math2/Math2-29A.listing.json": "dedcef56d237a16816bfdaa6c2c4604254a35112f65d0b57ffcdd3a5b57ad91b",
+        "pacs/verification-hp65-math2/transcriptions/Math2-29A.transcription.txt": "05a1a09dea06bec031750206295c1c3cf4b30d8a98e051af243e58cec90c2ba2"
+      }
+    },
+    {
+      "id": "Math2-30A",
+      "number": 30,
+      "title": "Legendre Polynomial",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual CODE/KEYS transcription (OCR second reader), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        102
+      ],
+      "manual_example_pages": [
+        57
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-30A.prog",
+      "listing": "pacs/verification-hp65-math2/Math2-30A.listing.json",
+      "transcription": "pacs/verification-hp65-math2/transcriptions/Math2-30A.transcription.txt",
+      "scenario": "pacs/verification-hp65-math2/Math2-30A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-math2/Math2-30A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 1,
+      "manual_step_count": 100,
+      "exported_step_count": 46,
+      "trailing_nops_omitted": 54,
+      "sha256": {
+        "pacs/verification-hp65-math2/Math2-30A.examples": "223925c87aa7b9e4470e675863ebbf2e4b2edfa18c77df04baf370a7716fe2a2",
+        "pacs/cards-hp65-math2/Math2-30A.prog": "4da285359292f0d28a4d8ea6863050f02c5f7c5bcb38723987eabedcd688dfdd",
+        "pacs/verification-hp65-math2/Math2-30A.listing.json": "530533607d8f9445a3066ad1c9da85edc18be309cb6ea372cf4cb6e6b237f601",
+        "pacs/verification-hp65-math2/transcriptions/Math2-30A.transcription.txt": "53f737c1447e20ee2d04d0cc22a681b42c9a097c6a26f8af0a61bf3fa730d9c8"
+      }
+    },
+    {
+      "id": "Math2-31A",
+      "number": 31,
+      "title": "Hermite Polynomial",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual CODE/KEYS transcription (OCR second reader), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        103
+      ],
+      "manual_example_pages": [
+        58
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-31A.prog",
+      "listing": "pacs/verification-hp65-math2/Math2-31A.listing.json",
+      "transcription": "pacs/verification-hp65-math2/transcriptions/Math2-31A.transcription.txt",
+      "scenario": "pacs/verification-hp65-math2/Math2-31A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-math2/Math2-31A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 1,
+      "manual_step_count": 100,
+      "exported_step_count": 43,
+      "trailing_nops_omitted": 57,
+      "sha256": {
+        "pacs/verification-hp65-math2/Math2-31A.examples": "899f32ed45e9620e05068b6d23ab686f3caa8d21c37e87fde9e09e9ffdeb1a82",
+        "pacs/cards-hp65-math2/Math2-31A.prog": "2a89fd8d6400cf4f7a570c391e5fab7f68f854d2cb79efefa7bc920c3bf6e992",
+        "pacs/verification-hp65-math2/Math2-31A.listing.json": "9d16ac5cd08073fadcfafdeed8dd6fbc1f00edbf38d105b4a41732d25191f996",
+        "pacs/verification-hp65-math2/transcriptions/Math2-31A.transcription.txt": "4c08676927892ab14de576c7ca27d51cac5154783d774952a32d9173016237d4"
+      }
+    },
+    {
+      "id": "Math2-32A",
+      "number": 32,
+      "title": "Laguerre Polynomial",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual CODE/KEYS transcription (OCR second reader), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        104
+      ],
+      "manual_example_pages": [
+        59
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-32A.prog",
+      "listing": "pacs/verification-hp65-math2/Math2-32A.listing.json",
+      "transcription": "pacs/verification-hp65-math2/transcriptions/Math2-32A.transcription.txt",
+      "scenario": "pacs/verification-hp65-math2/Math2-32A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-math2/Math2-32A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 1,
+      "manual_step_count": 100,
+      "exported_step_count": 52,
+      "trailing_nops_omitted": 48,
+      "sha256": {
+        "pacs/verification-hp65-math2/Math2-32A.examples": "3d6ee46b26754a301b7ab74196131f871fe1cd54ddb9d04c0b2c9f41ed8ec6c7",
+        "pacs/cards-hp65-math2/Math2-32A.prog": "7460ef86a3896e9f699594989b7ad8cd6c664bccc8630dabb5e8223e7346fd46",
+        "pacs/verification-hp65-math2/Math2-32A.listing.json": "09cd6170c81990acca434edbe6efaeb399ca326e39fa961bd9edc8c49782f366",
+        "pacs/verification-hp65-math2/transcriptions/Math2-32A.transcription.txt": "9e6241ba8d5bfd323b2430aad9c43ba13dc1f09ba68ad73eb5e61b4e94c9d030"
+      }
+    },
+    {
+      "id": "Math2-33A",
+      "number": 33,
+      "title": "Sine Integral",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual CODE/KEYS transcription (OCR second reader), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        105
+      ],
+      "manual_example_pages": [
+        60
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-33A.prog",
+      "listing": "pacs/verification-hp65-math2/Math2-33A.listing.json",
+      "transcription": "pacs/verification-hp65-math2/transcriptions/Math2-33A.transcription.txt",
+      "scenario": "pacs/verification-hp65-math2/Math2-33A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-math2/Math2-33A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "manual_step_count": 100,
+      "exported_step_count": 32,
+      "trailing_nops_omitted": 68,
+      "sha256": {
+        "pacs/verification-hp65-math2/Math2-33A.examples": "5751bea31787ee9352009e84ee18c1b583cd1b336db900305061efa5589f66a4",
+        "pacs/cards-hp65-math2/Math2-33A.prog": "f3583e74045d124b48680b2932c99174cc465eadec1885a8f4d56f13dd21213f",
+        "pacs/verification-hp65-math2/Math2-33A.listing.json": "111237573a07fd1f8b78a7eb96b43552b69bf9c5e5c1f2705972251c2748847f",
+        "pacs/verification-hp65-math2/transcriptions/Math2-33A.transcription.txt": "1cdb480c51d8d6a89472ff51dd546687e3cee12884fb1b9b6719f9d3ec6b9a54"
+      }
+    },
+    {
+      "id": "Math2-34A",
+      "number": 34,
+      "title": "Cosine Integral",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual CODE/KEYS transcription (OCR second reader), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        106
+      ],
+      "manual_example_pages": [
+        61
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-34A.prog",
+      "listing": "pacs/verification-hp65-math2/Math2-34A.listing.json",
+      "transcription": "pacs/verification-hp65-math2/transcriptions/Math2-34A.transcription.txt",
+      "scenario": "pacs/verification-hp65-math2/Math2-34A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-math2/Math2-34A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "manual_step_count": 100,
+      "exported_step_count": 47,
+      "trailing_nops_omitted": 53,
+      "sha256": {
+        "pacs/verification-hp65-math2/Math2-34A.examples": "b9c70bc7c60ce1c98705695398aee45caae956907159b1f13b5f60805ebc5e03",
+        "pacs/cards-hp65-math2/Math2-34A.prog": "ef3762efae1b0c14b31a0a985e2d660b7276a6c9090bbce04908e6b445edf702",
+        "pacs/verification-hp65-math2/Math2-34A.listing.json": "75f3f202ae3f1234a4103ea4cd5b02120c64d606c534c034ec5adddcd1b766e6",
+        "pacs/verification-hp65-math2/transcriptions/Math2-34A.transcription.txt": "0e75f6f6c7b549c24a733ef3d57227e6cdb2e44d052d2cb66907fbe059780a48"
+      }
+    },
+    {
+      "id": "Math2-35A",
+      "number": 35,
+      "title": "Exponential Integral",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual CODE/KEYS transcription (OCR second reader), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        107
+      ],
+      "manual_example_pages": [
+        63
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-35A.prog",
+      "listing": "pacs/verification-hp65-math2/Math2-35A.listing.json",
+      "transcription": "pacs/verification-hp65-math2/transcriptions/Math2-35A.transcription.txt",
+      "scenario": "pacs/verification-hp65-math2/Math2-35A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-math2/Math2-35A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "manual_step_count": 100,
+      "exported_step_count": 40,
+      "trailing_nops_omitted": 60,
+      "sha256": {
+        "pacs/verification-hp65-math2/Math2-35A.examples": "9e83724ac9a721980a01461b8fc5a4063f8269d44161be5797ac6939ec4d4aef",
+        "pacs/cards-hp65-math2/Math2-35A.prog": "f3ee2a8760bee36967efe5b0fbe68f0336409137ec09992cf75a0a07b4054042",
+        "pacs/verification-hp65-math2/Math2-35A.listing.json": "ebbb5c54657448ece8b8935acdb8599e717a2fc15f590fa4ad5e10a7653f2202",
+        "pacs/verification-hp65-math2/transcriptions/Math2-35A.transcription.txt": "0d09d8a1311610e87238f3851a03b04b2c5940e0f54c4dc5da72aaf2825b3590"
+      }
+    },
+    {
+      "id": "Math2-36A",
+      "number": 36,
+      "title": "Fresnel Integrals",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual CODE/KEYS transcription (OCR second reader), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        108
+      ],
+      "manual_example_pages": [
+        65
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-36A.prog",
+      "listing": "pacs/verification-hp65-math2/Math2-36A.listing.json",
+      "transcription": "pacs/verification-hp65-math2/transcriptions/Math2-36A.transcription.txt",
+      "scenario": "pacs/verification-hp65-math2/Math2-36A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-math2/Math2-36A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 2,
+      "manual_step_count": 100,
+      "exported_step_count": 69,
+      "trailing_nops_omitted": 31,
+      "sha256": {
+        "pacs/verification-hp65-math2/Math2-36A.examples": "926951aea4137ac3b55cbd2d59e570e2d74c0dc20a6ec281dde1986a5b7c63fd",
+        "pacs/cards-hp65-math2/Math2-36A.prog": "a73661411056fe4107d7077e329149ae34a5b4236eeae6f2d2da9c59b2f8de70",
+        "pacs/verification-hp65-math2/Math2-36A.listing.json": "63e0a7b4d93839c3fa4bf9b200db3c91feb26812b5046ec8edecdb0326124971",
+        "pacs/verification-hp65-math2/transcriptions/Math2-36A.transcription.txt": "8726aca92f2369eb9a5ce17ea3d6bc2bccbe0aeac0144f9ea083ce8caa96f5ed"
+      }
+    },
+    {
+      "id": "Math2-37A",
+      "number": 37,
+      "title": "Complete Elliptic Integrals",
+      "status": "verified-selected-published-examples",
+      "source": "Independent primary manual CODE/KEYS transcription (OCR second reader), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        109
+      ],
+      "manual_example_pages": [
+        67
+      ],
+      "card_file": "pacs/cards-hp65-math2/Math2-37A.prog",
+      "listing": "pacs/verification-hp65-math2/Math2-37A.listing.json",
+      "transcription": "pacs/verification-hp65-math2/transcriptions/Math2-37A.transcription.txt",
+      "scenario": "pacs/verification-hp65-math2/Math2-37A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-math2/Math2-37A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 1,
+      "manual_step_count": 100,
+      "exported_step_count": 93,
+      "trailing_nops_omitted": 7,
+      "sha256": {
+        "pacs/verification-hp65-math2/Math2-37A.examples": "a74176959140945474f4478c7323a298bc3cd1bc00547530610d9d9b5d8c2d9b",
+        "pacs/cards-hp65-math2/Math2-37A.prog": "6bf595ecd22d893b9819f0be2b7c774690b67eb75c69d4e50cf8e9c65418eea1",
+        "pacs/verification-hp65-math2/Math2-37A.listing.json": "e38840324d22f07ea11b10cad3fe5a17d0a8d22128c8ebd7b855b98d0308ac83",
+        "pacs/verification-hp65-math2/transcriptions/Math2-37A.transcription.txt": "7218c9583dbe0a73774e29a3ce1c152285c49377b836f9f9624bd0b02463c5ee"
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Published Stat1 printed pages [12, 13]; scan-checked. m ENTER n A / m ENTER n B.
+card pacs/cards-hp65-stat1/Stat1-03A.prog
+# 27P5 = 9687600.00
+keys 73 52 41 63 11
+expect 9687600.00
+# 73C4 = 1088430.00
+keys 52 74 41 62 12
+expect 1088430.00
