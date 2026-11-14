@@ -1,0 +1,23 @@
+[
+ {
+  "number": 18,
+  "example_pages": [
+   57
+  ],
+  "examples": 2,
+  "labels": {
+   "NAV1-18A1": {
+    "A": "SHA",
+    "B": "GHA",
+    "C": "DEC",
+    "D": "HA→RA"
+   },
+   "NAV1-18A2": {
+    "A": "L",
+    "B": "λ",
+    "C": "LHA",
+    "D": "DEC"
+   }
+  }
+ }
+]

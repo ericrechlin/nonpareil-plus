@@ -1,0 +1,12 @@
+# Published EE2 printed page [83]; scan-checked. Example 1 keys f(x1) = .30119 from the example's data table; the keystroke line prints
+# '.30110', which yields 0.28110 on the ROM (and by hand), not the printed .28113 (logs/EE2-24A-input-probe.log).
+# Five-decimal results asserted at printed precision (DSP . 5, display only).
+card pacs/cards-hp65-ee2/EE2-24A.prog
+keys 72 83 73 41 83 74 82 72 72 54 41 72 83 74 41 83 73 52 73 63 74 11 72 83 73 52 12 21 83 63
+expect 0.28113
+keys 72 83 73 54 12
+expect 0.27540
+keys 21 83 73 72 41 74 41 72 82 13 63 42 41 72 41 73 63 14 72 83 52 15
+expect -2.94
+keys 54 15
+expect 21.29

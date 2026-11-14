@@ -1,0 +1,11 @@
+# Published EE2 printed page [81]; scan-checked keystrokes. s22 magnitude keyed as .848 (the p81 S-matrix and p71); the keystroke
+# line's '848' drops the decimal point (logs/EE2-23A-chain-probe.log). Card 20A2 (excluded) is skipped: it changes no register 23A
+# reads, and the probe shows identical 23A outputs with and without it.
+card pacs/cards-hp65-ee2/EE2-20A1.prog
+keys 63 54 42 41 83 73 52 52 41 72 72 11 54 74 41 83 82 52 53 41 72 73 11 64 62 41 72 83 54 73 41 73 72 11 74 72 42 41 83 53 62 53 41 73 73 11 12
+expect -64.83
+card pacs/cards-hp65-ee2/EE2-23A.prog
+keys 74 74 83 53 63 41 83 63 64 52 11 21 83 74
+expect 0.276
+keys 84
+expect 93.330

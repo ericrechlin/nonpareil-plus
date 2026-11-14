@@ -1,0 +1,103 @@
+# NAV1-20A, printed p137 (PDF p139). Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+15 | E
+33 07 | STO 7
+35 07 | g x⇄y
+15 | E
+33 02 | STO 2
+24 | RTN
+23 | LBL
+12 | B
+33 05 | STO 5
+35 07 | g x⇄y
+15 | E
+33 04 | STO 4
+24 | RTN
+23 | LBL
+13 | C
+15 | E
+33 06 | STO 6
+34 04 | RCL 4
+35 07 | g x⇄y
+51 | -
+22 | GTO
+01 | 1
+23 | LBL
+14 | D
+34 02 | RCL 2
+34 06 | RCL 6
+34 04 | RCL 4
+51 | -
+34 05 | RCL 5
+35 07 | g x⇄y
+32 | f-1
+01 | R→P
+35 07 | g x⇄y
+35 08 | g R↓
+61 | +
+--
+23 | LBL
+01 | 1
+31 | f
+03 | →D.MS
+43 | EEX
+02 | 2
+71 | x
+32 | f-1
+03 | →D.MS
+21 | DSP
+83 | .
+01 | 1
+24 | RTN
+34 07 | RCL 7
+34 06 | RCL 6
+34 04 | RCL 4
+51 | -
+34 05 | RCL 5
+35 07 | g x⇄y
+32 | f-1
+01 | R→P
+35 08 | g R↓
+34 02 | RCL 2
+31 | f
+05 | COS
+81 | ÷
+51 | -
+01 | 1
+32 | f-1
+01 | R→P
+31 | f
+01 | R→P
+35 07 | g x⇄y
+22 | GTO
+01 | 1
+--
+23 | LBL
+15 | E
+31 | f
+03 | →D.MS
+43 | EEX
+02 | 2
+81 | ÷
+32 | f-1
+03 | →D.MS
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

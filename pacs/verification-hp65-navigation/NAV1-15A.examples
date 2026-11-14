@@ -1,0 +1,34 @@
+# Published NAV1 printed page [49]; scan-checked keystrokes. Cards 14A1, 14A2 (Aries almanac), 15A1, 15A2, then 18A1 (SHA) as printed.
+card pacs/cards-hp65-navigation/NAV1-14A1.prog
+keys 74 11 72 72 12 72 54 52 63 13 15
+expect 75.84
+card pacs/cards-hp65-navigation/NAV1-14A2.prog
+keys 72 73 11 12
+expect 22207.5
+card pacs/cards-hp65-navigation/NAV1-15A1.prog
+keys 11
+card pacs/cards-hp65-navigation/NAV1-15A2.prog
+keys 11
+expect 0.1625
+card pacs/cards-hp65-navigation/NAV1-18A1.prog
+keys 12
+expect 406.2
+keys 13
+expect -1457.0
+# Example 2
+card pacs/cards-hp65-navigation/NAV1-14A1.prog
+keys 73 72 11 64 12 72 54 52 62 13 15
+expect 74.5
+card pacs/cards-hp65-navigation/NAV1-14A2.prog
+keys 72 54 83 74 53 62 82 11 12
+expect 20417.0
+card pacs/cards-hp65-navigation/NAV1-15A1.prog
+keys 11
+card pacs/cards-hp65-navigation/NAV1-15A2.prog
+keys 11
+expect -0.0142
+card pacs/cards-hp65-navigation/NAV1-18A1.prog
+keys 11
+expect 26957.4
+keys 13
+expect 2326.5

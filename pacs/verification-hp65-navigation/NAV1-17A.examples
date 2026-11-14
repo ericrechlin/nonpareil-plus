@@ -1,0 +1,236 @@
+# Published NAV1 printed page [55]; scan-checked keystrokes (cards 14A1, 14A2, star card 3).
+card pacs/cards-hp65-navigation/NAV1-14A1.prog
+keys 73 11 64 12 72 54 63 82 13 15
+expect 50.42
+card pacs/cards-hp65-navigation/NAV1-14A2.prog
+keys 62 83 72 82 74 63 11 12
+expect 31242.9
+card pacs/cards-hp65-navigation/NAV1-17A3.prog
+keys 11
+expect -0.3
+# p95 (Appendix 6) table: each star key on each card; dDEC display at DSP .2, then RCL 3 (SHA), RCL 4 (dSHA),
+# RCL 5 (DEC) at DSP .4, compared with the printed 1900.0 values. DSP changes display format only.
+card pacs/cards-hp65-navigation/NAV1-17A1.prog
+# Achernar
+keys 21 83 73 11
+expect 0.30
+keys 21 83 62 34 74
+expect 336.3010
+keys 34 62
+expect -0.5600
+keys 34 63
+expect -57.4424
+# Acrux
+keys 21 83 73 13
+expect -0.33
+keys 21 83 62 34 74
+expect 174.4456
+keys 34 62
+expect -0.8400
+keys 34 63
+expect -62.3249
+# Aldebaran
+keys 21 83 73 15
+expect 0.12
+keys 21 83 62 34 74
+# Not asserted: the p126 listing keys 292.2715 for Aldebaran SHA; p95 prints 292°29'15". See logs/NAV1-17A-star-table-probe.log.
+keys 34 62
+expect -0.8600
+keys 34 63
+expect 16.1835
+card pacs/cards-hp65-navigation/NAV1-17A2.prog
+# Alpheratz
+keys 21 83 73 11
+expect 0.33
+keys 21 83 62 34 74
+expect 359.1205
+keys 34 62
+expect -0.7800
+keys 34 63
+expect 28.3225
+# Altair
+keys 21 83 73 13
+expect 0.16
+keys 21 83 62 34 74
+expect 63.3123
+keys 34 62
+expect -0.7300
+keys 34 63
+expect 8.3602
+# Antares
+keys 21 83 73 15
+expect -0.13
+keys 21 83 62 34 74
+expect 114.1055
+keys 34 62
+expect -0.9200
+keys 34 63
+expect -26.1255
+card pacs/cards-hp65-navigation/NAV1-17A3.prog
+# Arcturus
+keys 21 83 73 11
+expect -0.31
+keys 21 83 62 34 74
+expect 147.1317
+keys 34 62
+expect -0.6800
+keys 34 63
+expect 19.4157
+# Betelgeuse
+keys 21 83 73 13
+expect 0.01
+keys 21 83 62 34 74
+expect 272.3333
+keys 34 62
+expect -0.8100
+keys 34 63
+expect 7.2327
+# Canopus
+keys 21 83 73 15
+expect -0.03
+keys 21 83 62 34 74
+expect 264.3353
+keys 34 62
+expect -0.3300
+keys 34 63
+expect -52.3837
+card pacs/cards-hp65-navigation/NAV1-17A4.prog
+# Capella
+keys 21 83 73 11
+expect 0.06
+keys 21 83 62 34 74
+expect 282.4040
+keys 34 62
+expect -1.1100
+keys 34 63
+expect 45.5356
+# Deneb
+keys 21 83 73 13
+expect 0.21
+keys 21 83 62 34 74
+expect 50.2934
+keys 34 62
+expect -0.5100
+keys 34 63
+expect 44.5534
+# Denebola
+keys 21 83 73 15
+expect -0.34
+keys 21 83 62 34 74
+expect 184.0022
+keys 34 62
+expect -0.7600
+keys 34 63
+expect 15.0808
+card pacs/cards-hp65-navigation/NAV1-17A5.prog
+# Dubhe
+keys 21 83 73 11
+expect -0.32
+keys 21 83 62 34 74
+expect 195.3607
+keys 34 62
+expect -0.9200
+keys 34 63
+expect 62.1713
+# Fomalhaut
+keys 21 83 73 13
+expect 0.32
+keys 21 83 62 34 74
+expect 16.5805
+keys 34 62
+expect -0.8300
+keys 34 63
+expect -30.0919
+# Peacock
+keys 21 83 73 15
+expect 0.19
+keys 21 83 62 34 74
+expect 55.3356
+keys 34 62
+expect -1.1900
+keys 34 63
+expect -57.0320
+card pacs/cards-hp65-navigation/NAV1-17A6.prog
+# Pollux
+keys 21 83 73 11
+expect -0.15
+keys 21 83 62 34 74
+expect 245.1207
+keys 34 62
+expect -0.9200
+keys 34 63
+expect 28.1624
+# Procyon
+keys 21 83 73 13
+expect -0.15
+keys 21 83 62 34 74
+expect 246.2841
+keys 34 62
+expect -0.7800
+keys 34 63
+expect 5.2848
+# Regulus
+keys 21 83 73 15
+expect -0.29
+keys 21 83 62 34 74
+expect 209.1418
+keys 34 62
+expect -0.8000
+keys 34 63
+expect 12.2714
+card pacs/cards-hp65-navigation/NAV1-17A7.prog
+# Rigel
+keys 21 83 73 11
+# Not asserted: the p132 listing stores +.07 (no CHS) for Rigel dDEC; p95 prints -0.07. See logs/NAV1-17A-star-table-probe.log.
+keys 21 83 62 34 74
+expect 282.3401
+keys 34 62
+expect -0.7200
+keys 34 63
+expect -8.1901
+# Rigil Kent.
+keys 21 83 73 13
+expect -0.25
+keys 21 83 62 34 74
+expect 141.4807
+keys 34 62
+expect -1.0200
+keys 34 63
+expect -60.2518
+# Schedar
+keys 21 83 73 15
+expect 0.33
+keys 21 83 62 34 74
+expect 351.1742
+keys 34 62
+expect -0.8500
+keys 34 63
+expect 55.5919
+card pacs/cards-hp65-navigation/NAV1-17A8.prog
+# Sirius
+keys 21 83 73 11
+expect -0.08
+keys 21 83 62 34 74
+expect 259.4851
+keys 34 62
+expect -0.6600
+keys 34 63
+expect -16.3449
+# Spica
+keys 21 83 73 13
+expect -0.31
+keys 21 83 62 34 74
+expect 160.0108
+keys 34 62
+expect -0.7900
+keys 34 63
+expect -10.3832
+# Vega
+keys 21 83 73 15
+expect 0.06
+keys 21 83 62 34 74
+expect 81.3651
+keys 34 62
+expect -0.5100
+keys 34 63
+expect 38.4108

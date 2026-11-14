@@ -1,0 +1,15 @@
+# Published NAV1 printed pages [52, 53]; scan-checked keystrokes. Cards 14A1, 14A2, 15A1, 15A2 (sun almanac path of the p53 table), then 16A.
+card pacs/cards-hp65-navigation/NAV1-14A1.prog
+keys 73 63 11 72 73 12 72 54 52 62 13 15
+expect 74.98
+card pacs/cards-hp65-navigation/NAV1-14A2.prog
+keys 52 11 12
+expect 19824.8
+card pacs/cards-hp65-navigation/NAV1-15A1.prog
+keys 11
+card pacs/cards-hp65-navigation/NAV1-15A2.prog
+keys 11
+expect 0.0008
+card pacs/cards-hp65-navigation/NAV1-16A.prog
+keys 72 54 74 82 41 72 63 63 82 82 11 63 82 42 13
+expect 6.3058

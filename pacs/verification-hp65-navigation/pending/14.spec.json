@@ -1,0 +1,21 @@
+[
+ {
+  "number": 14,
+  "example_pages": [
+   46
+  ],
+  "examples": 3,
+  "labels": {
+   "NAV1-14A1": {
+    "A": "D",
+    "B": "M",
+    "C": "Y",
+    "E": "YEARS"
+   },
+   "NAV1-14A2": {
+    "A": "TIME H.MS",
+    "B": "GHA♈"
+   }
+  }
+ }
+]

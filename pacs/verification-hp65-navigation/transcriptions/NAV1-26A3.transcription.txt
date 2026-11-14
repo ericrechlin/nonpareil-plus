@@ -1,0 +1,103 @@
+# NAV1-26A3, printed p145 (PDF p147). Printed columns are KEYS | CODE; transcribed as CODE | KEYS. Printed KEYS "↑" is written ENTER.
+15 | E
+61 | +
+22 | GTO
+01 | 1
+23 | LBL
+12 | B
+15 | E
+51 | -
+22 | GTO
+01 | 1
+23 | LBL
+13 | C
+15 | E
+35 08 | g R↓
+23 | LBL
+01 | 1
+21 | DSP
+83 | .
+03 | 3
+33 04 | STO 4
+51 | -
+31 | f
+04 | SIN
+34 07 | RCL 7
+71 | x
+34 01 | RCL 1
+32 | f-1
+83 | INT
+81 | ÷
+43 | EEX
+03 | 3
+81 | ÷
+32 | f-1
+04 | SIN
+34 04 | RCL 4
+--
+51 | -
+01 | 1
+08 | 8
+00 | 0
+51 | -
+42 | CHS
+01 | 1
+32 | f-1
+01 | R→P
+31 | f
+01 | R→P
+35 07 | g x⇄y
+00 | 0
+35 24 | g x>y
+03 | 3
+06 | 6
+00 | 0
+61 | +
+61 | +
+43 | EEX
+42 | CHS
+03 | 3
+35 07 | g x⇄y
+83 | .
+05 | 5
+61 | +
+31 | f
+83 | INT
+71 | x
+35 00 | g LST X
+41 | ENTER
+34 01 | RCL 1
+31 | f
+83 | INT
+43 | EEX
+--
+02 | 2
+81 | ÷
+51 | -
+31 | f
+04 | SIN
+32 | f-1
+04 | SIN
+00 | 0
+35 24 | g x>y
+22 | GTO
+02 | 2
+61 | +
+61 | +
+24 | RTN
+23 | LBL
+02 | 2
+61 | +
+42 | CHS
+61 | +
+42 | CHS
+24 | RTN
+23 | LBL
+15 | E
+34 05 | RCL 5
+34 03 | RCL 3
+34 02 | RCL 2
+61 | +
+34 06 | RCL 6
+24 | RTN
+35 01 | g NOP

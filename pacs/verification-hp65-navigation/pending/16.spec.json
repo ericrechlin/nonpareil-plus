@@ -1,0 +1,18 @@
+[
+ {
+  "number": 16,
+  "example_pages": [
+   52,
+   53
+  ],
+  "examples": 1,
+  "labels": {
+   "NAV1-16A": {
+    "A": "L↑λ",
+    "B": "d↑Eq.T.",
+    "C": "RISE H→LMT R/S GMT",
+    "D": "SET H→LMT R/S GMT"
+   }
+  }
+ }
+]

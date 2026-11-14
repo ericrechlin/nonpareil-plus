@@ -1,0 +1,6 @@
+# Published NAV1 printed page [68]; scan-checked keystrokes.
+card pacs/cards-hp65-navigation/NAV1-22A.prog
+keys 62 82 73 63 83 64 74 42 41 72 64 82 73 72 83 53 63 42 11 62 82 73 73 83 62 82 42 41 72 64 82 73 82 83 63 53 42 12 62 82 73 63 83 53 74 42 41 72 64 82 72 62 83 63 74 42 13 14
+expect -4024.62
+keys 84
+expect -16018.98

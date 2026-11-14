@@ -1,0 +1,103 @@
+# NAV1-23A, printed p140 (PDF p142). Printed columns are KEYS | CODE; transcribed as CODE | KEYS. Printed KEYS "¹/x" is written 1/x.
+23 | LBL
+11 | A
+33 02 | STO 2
+35 07 | g x⇄y
+33 01 | STO 1
+24 | RTN
+23 | LBL
+12 | B
+33 03 | STO 3
+24 | RTN
+23 | LBL
+13 | C
+06 | 6
+00 | 0
+81 | ÷
+71 | x
+33 03 | STO 3
+24 | RTN
+23 | LBL
+14 | D
+34 02 | RCL 2
+34 01 | RCL 1
+51 | -
+31 | f
+04 | SIN
+35 | g
+04 | 1/x
+34 01 | RCL 1
+31 | f
+04 | SIN
+71 | x
+34 03 | RCL 3
+71 | x
+33 04 | STO 4
+34 02 | RCL 2
+--
+31 | f
+04 | SIN
+71 | x
+35 | g
+06 | ABS
+33 05 | STO 5
+34 01 | RCL 1
+31 | f
+04 | SIN
+81 | ÷
+35 | g
+06 | ABS
+33 06 | STO 6
+34 05 | RCL 5
+24 | RTN
+23 | LBL
+15 | E
+14 | D
+34 06 | RCL 6
+84 | R/S
+34 04 | RCL 4
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+--
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

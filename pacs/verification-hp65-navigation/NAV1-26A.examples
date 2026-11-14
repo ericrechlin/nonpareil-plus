@@ -1,0 +1,27 @@
+# Published NAV1 printed pages [78, 79]; scan-checked keystrokes, cards 1, 2, 3 in order (registers carry over).
+# 26A1 and 26A3 have no LBL A; A runs from the top of memory as printed. "g x<>y" is keyed g 7.
+card pacs/cards-hp65-navigation/NAV1-26A1.prog
+keys 73 73 83 63 73 11 73 64 41 73 54 72 82 82 12 73 74 83 82 82 11 73 63 41 73 62 82 82 82 12 13
+expect 2380.24
+keys 35 52
+expect 300.69
+keys 14
+expect 18.97
+keys 35 52
+expect 210.69
+card pacs/cards-hp65-navigation/NAV1-26A2.prog
+keys 82 41 73 62 11 73 74 83 82 53 12
+expect 18911.25
+keys 35 52
+expect 23.46
+keys 74 82 82 82 13
+expect 12.36
+keys 35 52
+expect -51.53
+card pacs/cards-hp65-navigation/NAV1-26A3.prog
+keys 11
+expect 2.002
+keys 12
+expect -14.346
+keys 13
+expect -6.354

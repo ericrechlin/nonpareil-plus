@@ -1,0 +1,17 @@
+[
+ {
+  "number": 15,
+  "example_pages": [
+   49
+  ],
+  "examples": 2,
+  "labels": {
+   "NAV1-15A1": {
+    "A": "START"
+   },
+   "NAV1-15A2": {
+    "A": "Eq.T."
+   }
+  }
+ }
+]

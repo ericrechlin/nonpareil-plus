@@ -1,0 +1,6 @@
+# Published NAV1 printed page [75]; scan-checked keystrokes. 25A has no LBL A; A runs from the top of memory as printed.
+card pacs/cards-hp65-navigation/NAV1-25A.prog
+keys 73 82 63 41 72 82 11 73 52 82 41 72 73 12 82 41 73 82 13 84 72 83 74 82 14 15
+expect 185.03
+keys 84
+expect 21.23

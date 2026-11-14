@@ -1,0 +1,259 @@
+[
+ {
+  "number": 14,
+  "example_pages": [
+   46
+  ],
+  "examples": 3,
+  "labels": {
+   "NAV1-14A1": {
+    "A": "D",
+    "B": "M",
+    "C": "Y",
+    "E": "YEARS"
+   },
+   "NAV1-14A2": {
+    "A": "TIME H.MS",
+    "B": "GHA♈"
+   }
+  }
+ },
+ {
+  "number": 17,
+  "example_pages": [
+   55,
+   95
+  ],
+  "examples": 1,
+  "labels": {
+   "NAV1-17A1": {
+    "A": "ACHERNAR",
+    "C": "ACRUX",
+    "E": "ALDEBARAN"
+   },
+   "NAV1-17A2": {
+    "A": "ALPHERATZ",
+    "C": "ALTAIR",
+    "E": "ANTARES"
+   },
+   "NAV1-17A3": {
+    "A": "ARCTURUS",
+    "C": "BETELGEUSE",
+    "E": "CANOPUS"
+   },
+   "NAV1-17A4": {
+    "A": "CAPELLA",
+    "C": "DENEB",
+    "E": "DENEBOLA"
+   },
+   "NAV1-17A5": {
+    "A": "DUBHE",
+    "C": "FOMALHAUT",
+    "E": "PEACOCK"
+   },
+   "NAV1-17A6": {
+    "A": "POLLUX",
+    "C": "PROCYON",
+    "E": "REGULUS"
+   },
+   "NAV1-17A7": {
+    "A": "RIGEL",
+    "C": "RIGIL KENTAURUS",
+    "E": "SCHEDAR"
+   },
+   "NAV1-17A8": {
+    "A": "SIRIUS",
+    "C": "SPICA",
+    "E": "VEGA"
+   }
+  }
+ },
+ {
+  "number": 18,
+  "example_pages": [
+   57
+  ],
+  "examples": 2,
+  "labels": {
+   "NAV1-18A1": {
+    "A": "SHA",
+    "B": "GHA",
+    "C": "DEC",
+    "D": "HA→RA"
+   },
+   "NAV1-18A2": {
+    "A": "L",
+    "B": "λ",
+    "C": "LHA",
+    "D": "DEC"
+   }
+  }
+ },
+ {
+  "number": 15,
+  "example_pages": [
+   49
+  ],
+  "examples": 2,
+  "labels": {
+   "NAV1-15A1": {
+    "A": "START"
+   },
+   "NAV1-15A2": {
+    "A": "Eq.T."
+   }
+  }
+ },
+ {
+  "number": 16,
+  "example_pages": [
+   52,
+   53
+  ],
+  "examples": 1,
+  "labels": {
+   "NAV1-16A": {
+    "A": "L↑λ",
+    "B": "d↑Eq.T.",
+    "C": "RISE H→LMT R/S GMT",
+    "D": "SET H→LMT R/S GMT"
+   }
+  }
+ },
+ {
+  "number": 19,
+  "example_pages": [
+   61,
+   62,
+   63
+  ],
+  "examples": 5,
+  "labels": {
+   "NAV1-19A": {
+    "A": "t",
+    "B": "L",
+    "C": "d",
+    "D": "Hc R/S Zn"
+   }
+  }
+ },
+ {
+  "number": 20,
+  "example_pages": [
+   65
+  ],
+  "examples": 1,
+  "labels": {
+   "NAV1-20A": {
+    "A": "aL↑aλ",
+    "B": "Hc↑Zn",
+    "C": "Ho→a",
+    "D": "L R/S λ"
+   }
+  }
+ },
+ {
+  "number": 21,
+  "example_pages": [
+   67
+  ],
+  "examples": 1,
+  "labels": {
+   "NAV1-21A": {
+    "A": "aL↑aλ",
+    "B": "a₁↑Zn₁",
+    "C": "a₂↑Zn₂",
+    "D": "L R/S λ"
+   }
+  }
+ },
+ {
+  "number": 22,
+  "example_pages": [
+   68
+  ],
+  "examples": 1,
+  "labels": {
+   "NAV1-22A": {
+    "A": "L₁↑λ₁",
+    "B": "L₂↑λ₂",
+    "C": "L₃↑λ₃",
+    "D": "L R/S λ"
+   }
+  }
+ },
+ {
+  "number": 23,
+  "example_pages": [
+   71
+  ],
+  "examples": 2,
+  "labels": {
+   "NAV1-23A": {
+    "A": "RB₁↑RB₂",
+    "B": "Drun",
+    "C": "S↑t",
+    "D": "Da",
+    "E": "D₁ R/S D₂"
+   }
+  }
+ },
+ {
+  "number": 24,
+  "example_pages": [
+   72
+  ],
+  "examples": 2,
+  "labels": {
+   "NAV1-24A": {
+    "A": "B₁↑r₁",
+    "B": "B₂↑r₂",
+    "C": "r₁+r₂",
+    "D": "r₁−r₂",
+    "E": "r₂−r₁"
+   }
+  }
+ },
+ {
+  "number": 25,
+  "example_pages": [
+   75
+  ],
+  "examples": 1,
+  "labels": {
+   "NAV1-25A": {
+    "A": "g COURSE↑SPEED",
+    "B": "M1 BEARING↑DISTANCE",
+    "C": "M2 BEARING↑DISTANCE",
+    "D": "Δt H.MS",
+    "E": "COURSE R/S SPEED"
+   }
+  }
+ },
+ {
+  "number": 26,
+  "example_pages": [
+   78,
+   79
+  ],
+  "examples": 1,
+  "labels": {
+   "NAV1-26A1": {
+    "A": "t H.MS",
+    "B": "RADAR BEARING↑RANGE",
+    "C": "CPA RANGE⇄BEARING",
+    "D": "sᵣ⇄hᵣ"
+   },
+   "NAV1-26A2": {
+    "A": "g COURSE↑SPEED",
+    "B": "t₃→r₃⇄h₃",
+    "C": "dₘ→m⇄h"
+   },
+   "NAV1-26A3": {
+    "A": "PASS ASTERN",
+    "B": "PASS AHEAD",
+    "C": "INTERCEPT"
+   }
+  }
+ }
+]

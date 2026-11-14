@@ -1,0 +1,52 @@
+[
+ {
+  "number": 17,
+  "example_pages": [
+   55,
+   95
+  ],
+  "examples": 1,
+  "labels": {
+   "NAV1-17A1": {
+    "A": "ACHERNAR",
+    "C": "ACRUX",
+    "E": "ALDEBARAN"
+   },
+   "NAV1-17A2": {
+    "A": "ALPHERATZ",
+    "C": "ALTAIR",
+    "E": "ANTARES"
+   },
+   "NAV1-17A3": {
+    "A": "ARCTURUS",
+    "C": "BETELGEUSE",
+    "E": "CANOPUS"
+   },
+   "NAV1-17A4": {
+    "A": "CAPELLA",
+    "C": "DENEB",
+    "E": "DENEBOLA"
+   },
+   "NAV1-17A5": {
+    "A": "DUBHE",
+    "C": "FOMALHAUT",
+    "E": "PEACOCK"
+   },
+   "NAV1-17A6": {
+    "A": "POLLUX",
+    "C": "PROCYON",
+    "E": "REGULUS"
+   },
+   "NAV1-17A7": {
+    "A": "RIGEL",
+    "C": "RIGIL KENTAURUS",
+    "E": "SCHEDAR"
+   },
+   "NAV1-17A8": {
+    "A": "SIRIUS",
+    "C": "SPICA",
+    "E": "VEGA"
+   }
+  }
+ }
+]
