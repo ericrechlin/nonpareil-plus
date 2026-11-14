@@ -1,0 +1,46 @@
+# HP-11C key legends, transcribed independently from the keyboard figure of the
+# HP-11C Owner's Handbook and Problem Solving Guide (00011-90001 Rev. F, June 1985,
+# "The HP-11C Keyboard and Continuous Memory", PDF p. 10).
+# code<TAB>main<TAB>gold f (above)<TAB>blue g (lower face); - = none.
+11	√x	A	x²
+12	eˣ	B	LN
+13	10ˣ	C	LOG
+14	yˣ	D	%
+15	1/x	E	Δ%
+16	CHS	π	ABS
+17	7	FIX	DEG
+18	8	SCI	RAD
+19	9	ENG	GRD
+10	÷	x≤y	x<0
+21	SST	LBL	BST
+22	GTO	HYP	HYP⁻¹
+23	SIN	x≷(i)	SIN⁻¹
+24	COS	(i)	COS⁻¹
+25	TAN	I	TAN⁻¹
+26	EEX	→R	→P
+27	4	x≷I	SF
+28	5	DSE	CF
+29	6	ISG	F?
+20	×	x>y	x>0
+31	R/S	PSE	P/R
+32	GSB	Σ	RTN
+33	R↓	PRGM	R↑
+34	x≷y	REG	RND
+35	←	PREFIX	CLx
+36	ENTER	RAN#	LSTx
+37	1	Py,x	Cy,x
+38	2	→H.MS	→H
+39	3	→RAD	→DEG
+30	−	x≠y	x≠0
+41	ON	-	-
+42	f	-	-
+43	g	-	-
+44	STO	FRAC	INT
+45	RCL	USER	MEM
+47	0	x!	x̄
+48	·	ŷ,r	s
+49	Σ+	L.R.	Σ−
+40	+	x=y	x=0
+# Bracket headings: bracket<TAB>label<TAB>first key<TAB>last key (from the
+# same figure; drawn over the gold legends of those keys).
+bracket	CLEAR	32	35
