@@ -1,0 +1,19 @@
+# Published ChmE1 printed page [57]; keystrokes as printed.
+# Example 1: pipe 4 in ID, h 1000; steel to 5 in, k 25; asbestos to 9 in, k .1; outside h 5 -> U; x 115; x 100.
+card pacs/cards-hp65-chemical/ChmE1-11A.prog
+# 4 ENTER 12 ÷ 1000 A 5 ENTER 12 ÷ 25 B 9 ENTER 12 ÷ 0.1 B 9 ENTER 12 ÷ 5 A C
+keys 62 41 72 73 81 72 82 82 82 11 63 41 72 73 81 73 63 12 54 41 72 73 81 82 83 72 12 54 41 72 73 81 63 11 13
+expect 0.98
+# 115 x
+keys 72 72 63 71
+expect 112.44
+# 100 x
+keys 72 82 82 71
+expect 11244.20
+# Example 2 (wall): RTN 1 ENTER 0.4 E 1 ENTER 12 ÷ .12 E 23 D 5 D C -> U; x 70.
+# RTN 1 ENTER 0.4 E 1 ENTER 12 ÷ .12 E 23 D 5 D C
+keys 24 72 41 82 83 62 15 72 41 72 73 81 83 72 73 15 73 74 14 63 14 13
+expect 0.29
+# 70 x
+keys 52 82 71
+expect 20.36

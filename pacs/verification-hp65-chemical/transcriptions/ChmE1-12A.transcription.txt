@@ -1,0 +1,103 @@
+# ChmE1-12A, printed p121 (PDF p123). Printed columns are KEYS | CODE; transcribed as CODE | KEYS. Printed ↑ is ENTER.
+23 | LBL
+11 | A
+33 02 | STO 2
+35 07 | g x⇄y
+33 03 | STO 3
+24 | RTN
+23 | LBL
+12 | B
+33 04 | STO 4
+35 08 | g R↓
+02 | 2
+81 | ÷
+33 01 | STO 1
+24 | RTN
+23 | LBL
+13 | C
+34 04 | RCL 4
+34 01 | RCL 1
+61 | +
+31 | f
+09 | √x
+35 00 | g LST X
+71 | x
+34 03 | RCL 3
+34 02 | RCL 2
+81 | ÷
+34 01 | RCL 1
+81 | ÷
+34 04 | RCL 4
+81 | ÷
+31 | f
+09 | √x
+71 | x
+33 07 | STO 7
+32 | f⁻¹
+--
+07 | LN
+32 | f⁻¹
+06 | TAN
+41 | ENTER
+61 | +
+09 | 9
+00 | 0
+51 | −
+31 | f
+04 | SIN
+34 07 | RCL 7
+81 | ÷
+33 05 | STO 5
+24 | RTN
+23 | LBL
+14 | D
+33 06 | STO 6
+34 01 | RCL 1
+41 | ENTER
+61 | +
+71 | x
+01 | 1
+35 22 | g x≤y
+00 | 0
+81 | ÷
+34 06 | RCL 6
+24 | RTN
+23 | LBL
+15 | E
+34 04 | RCL 4
+34 01 | RCL 1
+61 | +
+41 | ENTER
+61 | +
+34 06 | RCL 6
+--
+71 | x
+34 05 | RCL 5
+71 | x
+34 01 | RCL 1
+41 | ENTER
+61 | +
+34 06 | RCL 6
+71 | x
+42 | CHS
+01 | 1
+61 | +
+61 | +
+71 | x
+34 03 | RCL 3
+71 | x
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

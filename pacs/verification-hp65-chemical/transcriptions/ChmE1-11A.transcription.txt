@@ -1,0 +1,103 @@
+# ChmE1-11A, printed p120 (PDF p122). Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+23 | LBL
+11 | A
+35 | g
+02 | π
+33 06 | STO 6
+44 | CLX
+33 08 | STO 8
+35 08 | g R↓
+35 07 | g x⇄y
+33 07 | STO 7
+35 07 | g x⇄y
+22 | GTO
+11 | A
+23 | LBL
+01 | 1
+24 | RTN
+23 | LBL
+11 | A
+71 | x
+35 | g
+04 | 1/x
+33 | STO
+61 | +
+08 | 8
+22 | GTO
+01 | 1
+23 | LBL
+12 | B
+35 | g
+04 | 1/x
+35 07 | g x⇄y
+34 07 | RCL 7
+35 07 | g x⇄y
+33 07 | STO 7
+81 | ÷
+--
+31 | f
+07 | LN
+71 | x
+02 | 2
+81 | ÷
+33 | STO
+51 | −
+08 | 8
+22 | GTO
+01 | 1
+23 | LBL
+13 | C
+34 08 | RCL 8
+35 | g
+04 | 1/x
+34 06 | RCL 6
+71 | x
+33 04 | STO 4
+24 | RTN
+23 | LBL
+14 | D
+01 | 1
+35 07 | g x⇄y
+23 | LBL
+15 | E
+01 | 1
+33 06 | STO 6
+44 | CLX
+33 08 | STO 8
+35 08 | g R↓
+22 | GTO
+15 | E
+23 | LBL
+02 | 2
+24 | RTN
+--
+23 | LBL
+15 | E
+35 07 | g x⇄y
+81 | ÷
+23 | LBL
+14 | D
+35 | g
+04 | 1/x
+33 | STO
+61 | +
+08 | 8
+22 | GTO
+02 | 2
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

@@ -1,0 +1,53 @@
+# Published ChmE1 printed pages [52, 53]; keystrokes as printed. Flashing zeros (10A4, 10A5 C) are not asserted; the printed CLX stops them (the ROM consumes the first key after a flashing error).
+# Example 1 (p52, card 10A1): Tcin 55, mc 20000, cpc 1, Thin 200, mh 37000, cph .53; Tho 110 -> E (printed .62 = FIX 2 0.62).
+card pacs/cards-hp65-chemical/ChmE1-10A1.prog
+# 55 ENTER 20000 ENTER 1 A 200 ENTER 37000 ENTER .53 B 110 D
+keys 63 63 41 73 82 82 82 82 41 72 11 73 82 82 41 74 52 82 82 82 41 83 63 74 12 72 72 82 14
+expect 0.62
+# Counter flow, card 10A3: C -> AU; 25 ÷ -> area.
+card pacs/cards-hp65-chemical/ChmE1-10A3.prog
+# C
+keys 13
+expect 31587.76
+# 25 ÷
+keys 73 63 81
+expect 1263.51
+# Parallel flow, card 10A4: RCL 5 C flashes zeros; CLX.
+card pacs/cards-hp65-chemical/ChmE1-10A4.prog
+# RCL 5 C
+keys 34 63 13
+# CLX
+keys 44
+# Parallel-counter flow, card 10A5: RCL 5 C flashes zeros; CLX.
+card pacs/cards-hp65-chemical/ChmE1-10A5.prog
+# RCL 5 C
+keys 34 63 13
+# CLX
+keys 44
+# Cross flow, card 10A6: RCL 5 C (iterative) 25 ÷ -> area.
+card pacs/cards-hp65-chemical/ChmE1-10A6.prog
+# RCL 5 C
+keys 34 63 13
+wait 100000000
+# 25 ÷
+keys 73 63 81
+expect 1575.35
+# Example 2 (p53, registers kept from example 1): card 10A3, 1000 ENTER 27 x B -> E.
+card pacs/cards-hp65-chemical/ChmE1-10A3.prog
+# 1000 ENTER 27 x B
+keys 72 82 82 82 41 73 52 71 12
+expect 0.58
+# Card 10A2: D -> q; E -> Tco; E -> Tho; 110 - .
+card pacs/cards-hp65-chemical/ChmE1-10A2.prog
+# D
+keys 14
+expect 1656452.69
+# E
+keys 15
+expect 137.82
+# E
+keys 15
+expect 115.53
+# 110 -
+keys 72 72 82 51
+expect 5.53

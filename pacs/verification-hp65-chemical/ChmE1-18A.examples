@@ -1,0 +1,20 @@
+# Published ChmE1 printed page [91]; keystrokes as printed. DSP 2 is scientific (printed 3.53 x 10^-3 = 3.53-03).
+# Example 1 (card 18A2): 1.5 atm -> psi; 4000 psf -> N/m^2; 0 C -> atm.
+card pacs/cards-hp65-chemical/ChmE1-18A2.prog
+# 1.5 C D
+keys 72 83 63 13 14
+expect 22.04
+# 4000 E A
+keys 62 82 82 82 15 11
+expect 191520.00
+# 0 C
+keys 82 13
+expect 1.89
+# Example 2 (card 18A1): 12.7 J -> ft-lb; 0 C DSP 2 -> watt-hr.
+card pacs/cards-hp65-chemical/ChmE1-18A1.prog
+# 12.7 A E
+keys 72 73 83 52 11 15
+expect 9.37
+# 0 C DSP 2
+keys 82 13 21 73
+expect 3.53-03

@@ -1,0 +1,193 @@
+{
+  "program_count": 18,
+  "official_side_count": 40,
+  "verified_program_count": 18,
+  "verified_side_count": 39,
+  "remaining_programs": [],
+  "excluded_programs": [],
+  "programs": [
+    {
+      "id": "ChmE1-01A",
+      "number": 1,
+      "title": "Ideal Gas Equation of State",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "ChmE1-01A.prog"
+      ]
+    },
+    {
+      "id": "ChmE1-02A",
+      "number": 2,
+      "title": "Redlich-Kwong Equation of State",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "ChmE1-02A1.prog",
+        "ChmE1-02A2.prog",
+        "ChmE1-02A3.prog"
+      ]
+    },
+    {
+      "id": "ChmE1-03A",
+      "number": 3,
+      "title": "Reversible Polytropic Process for an Ideal Gas",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "ChmE1-03A.prog"
+      ]
+    },
+    {
+      "id": "ChmE1-04A",
+      "number": 4,
+      "title": "Isentropic Flow for Ideal Gases",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "ChmE1-04A1.prog",
+        "ChmE1-04A2.prog"
+      ]
+    },
+    {
+      "id": "ChmE1-05A",
+      "number": 5,
+      "title": "One Dimensional Normal Shocks for Ideal Gases",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "ChmE1-05A.prog"
+      ]
+    },
+    {
+      "id": "ChmE1-06A",
+      "number": 6,
+      "title": "Fluid Transport Numbers",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "ChmE1-06A1.prog",
+        "ChmE1-06A2.prog",
+        "ChmE1-06A3.prog",
+        "ChmE1-06A4.prog"
+      ]
+    },
+    {
+      "id": "ChmE1-07A",
+      "number": 7,
+      "title": "Fanning Friction Factor and Conduit Flow",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "ChmE1-07A1.prog",
+        "ChmE1-07A2.prog"
+      ]
+    },
+    {
+      "id": "ChmE1-08A",
+      "number": 8,
+      "title": "Conservation of Energy",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "ChmE1-08A1.prog",
+        "ChmE1-08A2.prog"
+      ]
+    },
+    {
+      "id": "ChmE1-09A",
+      "number": 9,
+      "title": "von Kármán Analogy for Heat and Mass Transfer",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "ChmE1-09A.prog"
+      ]
+    },
+    {
+      "id": "ChmE1-10A",
+      "number": 10,
+      "title": "Heat Exchanger Analysis",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "ChmE1-10A1.prog",
+        "ChmE1-10A2.prog",
+        "ChmE1-10A3.prog",
+        "ChmE1-10A4.prog",
+        "ChmE1-10A5.prog",
+        "ChmE1-10A6.prog"
+      ]
+    },
+    {
+      "id": "ChmE1-11A",
+      "number": 11,
+      "title": "Heat Transfer Through Composite Cylinders and Walls",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "ChmE1-11A.prog"
+      ]
+    },
+    {
+      "id": "ChmE1-12A",
+      "number": 12,
+      "title": "Straight Fin Efficiency",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "ChmE1-12A.prog"
+      ]
+    },
+    {
+      "id": "ChmE1-13A",
+      "number": 13,
+      "title": "Natural Convection",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "ChmE1-13A1.prog",
+        "ChmE1-13A2.prog",
+        "ChmE1-13A3.prog"
+      ]
+    },
+    {
+      "id": "ChmE1-14A",
+      "number": 14,
+      "title": "Black Body Thermal Radiation",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "ChmE1-14A1.prog",
+        "ChmE1-14A2.prog",
+        "ChmE1-14A3.prog"
+      ]
+    },
+    {
+      "id": "ChmE1-15A",
+      "number": 15,
+      "title": "Temperature or Concentration Profile for a Semi-infinite Solid",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "ChmE1-15A.prog"
+      ]
+    },
+    {
+      "id": "ChmE1-16A",
+      "number": 16,
+      "title": "Hydrocarbon Combustion",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "ChmE1-16A1.prog",
+        "ChmE1-16A2.prog"
+      ]
+    },
+    {
+      "id": "ChmE1-17A",
+      "number": 17,
+      "title": "Curve Fitting",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "ChmE1-17A1.prog",
+        "ChmE1-17A2.prog",
+        "ChmE1-17A3.prog"
+      ]
+    },
+    {
+      "id": "ChmE1-18A",
+      "number": 18,
+      "title": "Unit Conversions",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "ChmE1-18A1.prog",
+        "ChmE1-18A2.prog"
+      ]
+    }
+  ]
+}

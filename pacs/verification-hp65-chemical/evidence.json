@@ -1,0 +1,1017 @@
+{
+  "programs": [
+    {
+      "id": "ChmE1-01A",
+      "number": 1,
+      "title": "Ideal Gas Equation of State",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        96
+      ],
+      "manual_example_pages": [
+        9
+      ],
+      "sides": [
+        {
+          "id": "ChmE1-01A",
+          "manual_printed_page": 96,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-01A.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-01A.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-01A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 80,
+          "trailing_nops_omitted": 20
+        }
+      ],
+      "scenario": "pacs/verification-hp65-chemical/ChmE1-01A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-chemical/ChmE1-01A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 10,
+      "sha256": {
+        "pacs/verification-hp65-chemical/ChmE1-01A.examples": "1c70d7744bfadeeb075397b97c846e12424c01a929115e2a2da60656a0784e84",
+        "pacs/cards-hp65-chemical/ChmE1-01A.prog": "c93a316919dc1fa5f7a9eaa19c7c5a5b425e09755bdf06550a0cfd46273b2acb",
+        "pacs/verification-hp65-chemical/ChmE1-01A.listing.json": "df6ec98fbe1489031954058dd6cb61582dc2ba282abded154a2ca0787613c8d0",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-01A.transcription.txt": "859fcc3071997fe644270e5973ee5bfc7dbcd7687d4c811a2fe364d22addee81"
+      }
+    },
+    {
+      "id": "ChmE1-02A",
+      "number": 2,
+      "title": "Redlich-Kwong Equation of State",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        97,
+        98,
+        99
+      ],
+      "manual_example_pages": [
+        13
+      ],
+      "sides": [
+        {
+          "id": "ChmE1-02A1",
+          "manual_printed_page": 97,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-02A1.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-02A1.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-02A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 62,
+          "trailing_nops_omitted": 38
+        },
+        {
+          "id": "ChmE1-02A2",
+          "manual_printed_page": 98,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-02A2.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-02A2.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-02A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 94,
+          "trailing_nops_omitted": 6
+        },
+        {
+          "id": "ChmE1-02A3",
+          "manual_printed_page": 99,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-02A3.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-02A3.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-02A3.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-chemical/ChmE1-02A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-chemical/ChmE1-02A1.prog",
+        "pacs/cards-hp65-chemical/ChmE1-02A3.prog",
+        "pacs/cards-hp65-chemical/ChmE1-02A2.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-chemical/ChmE1-02A.examples": "e8007897b5151c2f03565dc82b3f2cbd9e3254aab8797d900751a6d22b77b165",
+        "pacs/cards-hp65-chemical/ChmE1-02A1.prog": "34ba10bccf4b4a7011f2a8ee4a86893d688ef70a0232377fb1228e1a564576e7",
+        "pacs/verification-hp65-chemical/ChmE1-02A1.listing.json": "27f50ef5ce1e8c0131bb9354dd7d78ac71e82814dfa9b80d07bc3c88a6fd0458",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-02A1.transcription.txt": "82dc8e1a70ae03fcc3d6ae91bf08f0137b49b4ac8aca193eb0ef8c3332022ca3",
+        "pacs/cards-hp65-chemical/ChmE1-02A2.prog": "73e10647973ff5dcaa2258d2ac183eea06cf89dfc1e51a44a997e3d2e37ff274",
+        "pacs/verification-hp65-chemical/ChmE1-02A2.listing.json": "cf7ac14e4b78ddd62bd595293c268b5f17653c4717e42c303e1155d1e1c8d356",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-02A2.transcription.txt": "89dbe95e494454ca1ebed6b297f1ed100ebde287b7962b015533eed77303b814",
+        "pacs/cards-hp65-chemical/ChmE1-02A3.prog": "2467062cf5840852a028ed587b402e624e5a4686fabe6188e85fbe55dad3d12e",
+        "pacs/verification-hp65-chemical/ChmE1-02A3.listing.json": "e524579eb5288ba4e39fb15a4adef28a9b25b856d1935ef3b156268e12edbd3d",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-02A3.transcription.txt": "9b004364837fd955c1de8b33ef4a465cab8d900f667ee6973c7ba44b15886f90"
+      }
+    },
+    {
+      "id": "ChmE1-03A",
+      "number": 3,
+      "title": "Reversible Polytropic Process for an Ideal Gas",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        100
+      ],
+      "manual_example_pages": [
+        15
+      ],
+      "sides": [
+        {
+          "id": "ChmE1-03A",
+          "manual_printed_page": 100,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-03A.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-03A.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-03A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 91,
+          "trailing_nops_omitted": 9
+        }
+      ],
+      "scenario": "pacs/verification-hp65-chemical/ChmE1-03A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-chemical/ChmE1-03A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-chemical/ChmE1-03A.examples": "4aa9b8e68639172d7f2321868455d010214a82116da74b3c37fae2a9a1290658",
+        "pacs/cards-hp65-chemical/ChmE1-03A.prog": "0f2e219422613cd8a46cc26f2893c2ecf3f4f5db025bad95b7111a1dcf4aa398",
+        "pacs/verification-hp65-chemical/ChmE1-03A.listing.json": "fa01c5e9a8307fc7117882280ae92cf72a72eb20d528b1d250f86995daa1b452",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-03A.transcription.txt": "1bb14d801fac6dda74d51f748aed98bc81b3cf106bbe79f8e05ed51df4c3d9b1"
+      }
+    },
+    {
+      "id": "ChmE1-04A",
+      "number": 4,
+      "title": "Isentropic Flow for Ideal Gases",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        101,
+        102
+      ],
+      "manual_example_pages": [
+        19
+      ],
+      "sides": [
+        {
+          "id": "ChmE1-04A1",
+          "manual_printed_page": 101,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-04A1.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-04A1.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-04A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 96,
+          "trailing_nops_omitted": 4
+        },
+        {
+          "id": "ChmE1-04A2",
+          "manual_printed_page": 102,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-04A2.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-04A2.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-04A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-chemical/ChmE1-04A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-chemical/ChmE1-04A1.prog",
+        "pacs/cards-hp65-chemical/ChmE1-04A2.prog",
+        "pacs/cards-hp65-chemical/ChmE1-04A1.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 10,
+      "sha256": {
+        "pacs/verification-hp65-chemical/ChmE1-04A.examples": "d9966e0e4152f1df7062510b8f7577389d7436dffb41ce42a413baa25e0d6749",
+        "pacs/cards-hp65-chemical/ChmE1-04A1.prog": "00a74dca0d8e41c8e008f25f073a0bbc1d18680823bdeabeef5e16f1439aa3ae",
+        "pacs/verification-hp65-chemical/ChmE1-04A1.listing.json": "abb713fcc825103388ab05a92457c0877fd31f9ada9f4023e54879feae085006",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-04A1.transcription.txt": "0f6e89a2e7f73c15fd60211382ff2b8651b08eeb4438b9b4989c58f90fa81b6a",
+        "pacs/cards-hp65-chemical/ChmE1-04A2.prog": "4ec5d68b6a52f7629739624a792b06b0a8e48d957ef4cff54b0dd90306be2a20",
+        "pacs/verification-hp65-chemical/ChmE1-04A2.listing.json": "bdea104afb9b243385fb289a7466df68932b5554c50fbb419827cd67f54220f4",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-04A2.transcription.txt": "b19b091e2d7fa5bde9b0417ff6ecae550cead8a3170898d3bd3f8e23d3348b3c"
+      }
+    },
+    {
+      "id": "ChmE1-05A",
+      "number": 5,
+      "title": "One Dimensional Normal Shocks for Ideal Gases",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        103
+      ],
+      "manual_example_pages": [
+        22,
+        23
+      ],
+      "sides": [
+        {
+          "id": "ChmE1-05A",
+          "manual_printed_page": 103,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-05A.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-05A.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-05A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-chemical/ChmE1-05A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-chemical/ChmE1-05A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 7,
+      "sha256": {
+        "pacs/verification-hp65-chemical/ChmE1-05A.examples": "4c14ef3c0a777a3948378a883e424bbf1ac29f1be50baa639680c2816ca258f6",
+        "pacs/cards-hp65-chemical/ChmE1-05A.prog": "7bfa3514a409e7fcf90c32d848ba51dabc0eb2c054fa9c1c6d42fe9a8d34eb51",
+        "pacs/verification-hp65-chemical/ChmE1-05A.listing.json": "a378ce59ddb18b333759cd6a0a629f312910c97cdd128028b04712ba7323ab25",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-05A.transcription.txt": "a078bb1763cb51258c6f85dae54d5a8a9f21b060ca03683f0939ba3ee68de20a"
+      }
+    },
+    {
+      "id": "ChmE1-06A",
+      "number": 6,
+      "title": "Fluid Transport Numbers",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        104,
+        105,
+        106,
+        107,
+        108
+      ],
+      "manual_example_pages": [
+        30
+      ],
+      "sides": [
+        {
+          "id": "ChmE1-06A1",
+          "manual_printed_page": 104,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-06A1.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-06A1.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-06A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 80,
+          "trailing_nops_omitted": 20
+        },
+        {
+          "id": "ChmE1-06A2",
+          "manual_printed_page": 105,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-06A2.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-06A2.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-06A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 56,
+          "trailing_nops_omitted": 44
+        },
+        {
+          "id": "ChmE1-06A3",
+          "manual_printed_page": 106,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-06A3.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-06A3.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-06A3.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 80,
+          "trailing_nops_omitted": 20
+        },
+        {
+          "id": "ChmE1-06A4",
+          "manual_printed_page": 107,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-06A4.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-06A4.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-06A4.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 56,
+          "trailing_nops_omitted": 44
+        }
+      ],
+      "scenario": "pacs/verification-hp65-chemical/ChmE1-06A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-chemical/ChmE1-06A1.prog",
+        "pacs/cards-hp65-chemical/ChmE1-06A4.prog",
+        "pacs/cards-hp65-chemical/ChmE1-06A2.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-chemical/ChmE1-06A.examples": "56b50fb2ed7f0bb474edfacd66052cebb31609c2a122808ea2b3d82620152f14",
+        "pacs/cards-hp65-chemical/ChmE1-06A1.prog": "ae2944e5f792ef585f50584343beb57c54c5a8aec17c8aa7609392cb65b86275",
+        "pacs/verification-hp65-chemical/ChmE1-06A1.listing.json": "3ebe5cb45f0c252ec6e10cf21a9d544ef17629a3f587524a521069efdcbd65d8",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-06A1.transcription.txt": "b013049d6f0212629961cd465836a50c6e77ef63338c3e46a878f2f16bce02af",
+        "pacs/cards-hp65-chemical/ChmE1-06A2.prog": "b980517a899dbb2f328ef6960566734cf5a73a8a0274d641cd14d6477f94333c",
+        "pacs/verification-hp65-chemical/ChmE1-06A2.listing.json": "5a3f70c345eb9a4508ee348785dbe8c9f6eecd31888b1a42374c431a82151852",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-06A2.transcription.txt": "790bfa35942c88b30d8e58119846ef29ac5728809539a6d31c1863cabcf84c3a",
+        "pacs/cards-hp65-chemical/ChmE1-06A3.prog": "bf2a6c4039dc4df8de0c8ffc702c16dc636386dac9940daa15cf2a520d184319",
+        "pacs/verification-hp65-chemical/ChmE1-06A3.listing.json": "e59e90ca90322d0cc1ea12b2d5ae36f5982421511509337a8b0a73e173505730",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-06A3.transcription.txt": "5fc1ff138d01a632ec20a241d122727888434808d1fb2bf92f35bd576749fd15",
+        "pacs/cards-hp65-chemical/ChmE1-06A4.prog": "08d0ec0eb412ae758a02a76f76aa7796d0a1a4bb296f4081498cce1515c09229",
+        "pacs/verification-hp65-chemical/ChmE1-06A4.listing.json": "9693f321ccec1708f3f983e0c8324b974f263fb8533d1ca9de838e07ecf68d25",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-06A4.transcription.txt": "9778900145f676d86c80ded9491ac149fddc067dfd05d9cbfe0a9d5a5a2ad68a"
+      }
+    },
+    {
+      "id": "ChmE1-07A",
+      "number": 7,
+      "title": "Fanning Friction Factor and Conduit Flow",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        109,
+        110
+      ],
+      "manual_example_pages": [
+        36,
+        37
+      ],
+      "sides": [
+        {
+          "id": "ChmE1-07A1",
+          "manual_printed_page": 109,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-07A1.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-07A1.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-07A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        },
+        {
+          "id": "ChmE1-07A2",
+          "manual_printed_page": 110,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-07A2.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-07A2.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-07A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 97,
+          "trailing_nops_omitted": 3
+        }
+      ],
+      "scenario": "pacs/verification-hp65-chemical/ChmE1-07A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-chemical/ChmE1-06A1.prog",
+        "pacs/cards-hp65-chemical/ChmE1-07A1.prog",
+        "pacs/cards-hp65-chemical/ChmE1-07A2.prog",
+        "pacs/cards-hp65-chemical/ChmE1-06A1.prog",
+        "pacs/cards-hp65-chemical/ChmE1-07A1.prog",
+        "pacs/cards-hp65-chemical/ChmE1-07A2.prog",
+        "pacs/cards-hp65-chemical/ChmE1-07A1.prog",
+        "pacs/cards-hp65-chemical/ChmE1-07A2.prog",
+        "pacs/cards-hp65-chemical/ChmE1-07A1.prog",
+        "pacs/cards-hp65-chemical/ChmE1-07A2.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 15,
+      "sha256": {
+        "pacs/verification-hp65-chemical/ChmE1-07A.examples": "cf4bba7b264f2d69f3ed03a1c6fa814f170da53eac15f4fb5bd248c5eebf7bbc",
+        "pacs/cards-hp65-chemical/ChmE1-07A1.prog": "e8ee835bd84ce46adcfe4490070c6ab0c920ddf67658e472c013a4fea3fa10b0",
+        "pacs/verification-hp65-chemical/ChmE1-07A1.listing.json": "f96250d963b8a8dff6dcd530ebbcad9c1f765eee2ee1a3ea4536664341d32955",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-07A1.transcription.txt": "752b1cc22768ced821cdb1a31abe257a375120bc9571bde379fc93aeeb8e0654",
+        "pacs/cards-hp65-chemical/ChmE1-07A2.prog": "91ea3f2c0a4595b03895fda1af79d85d7e2d451b30e2f1a5bed2f32e05d1d79a",
+        "pacs/verification-hp65-chemical/ChmE1-07A2.listing.json": "43e55455702e92c72fc3330b4f5555ffa21bc56737afd26183dba5c300666c83",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-07A2.transcription.txt": "96ae2d952e84284940b1c10fc16aff9f4997e9a98a7dfc112ec3b55b7d23e0d4"
+      }
+    },
+    {
+      "id": "ChmE1-08A",
+      "number": 8,
+      "title": "Conservation of Energy",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        111,
+        112
+      ],
+      "manual_example_pages": [
+        40,
+        41
+      ],
+      "sides": [
+        {
+          "id": "ChmE1-08A1",
+          "manual_printed_page": 111,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-08A1.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-08A1.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-08A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 97,
+          "trailing_nops_omitted": 3
+        },
+        {
+          "id": "ChmE1-08A2",
+          "manual_printed_page": 112,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-08A2.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-08A2.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-08A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 73,
+          "trailing_nops_omitted": 27
+        }
+      ],
+      "scenario": "pacs/verification-hp65-chemical/ChmE1-08A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-chemical/ChmE1-08A1.prog",
+        "pacs/cards-hp65-chemical/ChmE1-08A2.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 10,
+      "sha256": {
+        "pacs/verification-hp65-chemical/ChmE1-08A.examples": "3dedf9b9fbb6b00d35ab4b20a5d5b5b906dea85a0eb69069aa26141b70e2ad07",
+        "pacs/cards-hp65-chemical/ChmE1-08A1.prog": "77cb2536796282a60924cd77c4227d62f46c907b1ab80ec620a48b3a3e59cb7e",
+        "pacs/verification-hp65-chemical/ChmE1-08A1.listing.json": "bfaa16740728c05c40cbb36011bddbe4ed3bcac374b341d1e0423acfbfe30ae0",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-08A1.transcription.txt": "58780355a6a42c2909e5fe22156459a5da81fd2145b3b932c477b75be67308d3",
+        "pacs/cards-hp65-chemical/ChmE1-08A2.prog": "24b12962d827927eb5c49623780306977a0feba0666e7b2372eed45ad4b89904",
+        "pacs/verification-hp65-chemical/ChmE1-08A2.listing.json": "8b09e509b3cb092c856dd05faacfc603f329036524a8d017bd6ee6c2dd2c1c83",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-08A2.transcription.txt": "40821de7f6d9a3e9ac1ea050e9b27873256a05af0a7bee3b8a67faea272cf733"
+      }
+    },
+    {
+      "id": "ChmE1-09A",
+      "number": 9,
+      "title": "von Kármán Analogy for Heat and Mass Transfer",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        113
+      ],
+      "manual_example_pages": [
+        43,
+        44
+      ],
+      "sides": [
+        {
+          "id": "ChmE1-09A",
+          "manual_printed_page": 113,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-09A.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-09A.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-09A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 97,
+          "trailing_nops_omitted": 3
+        }
+      ],
+      "scenario": "pacs/verification-hp65-chemical/ChmE1-09A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-chemical/ChmE1-09A.prog",
+        "pacs/cards-hp65-chemical/ChmE1-07A2.prog",
+        "pacs/cards-hp65-chemical/ChmE1-09A.prog",
+        "pacs/cards-hp65-chemical/ChmE1-06A3.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-chemical/ChmE1-09A.examples": "c157855557b61c75b83a46ea6d3fff21cd5d9319cbc6ea1f7dafc8d7f9a1119f",
+        "pacs/cards-hp65-chemical/ChmE1-09A.prog": "5d93e7bd8fd620ae992ccb4ba2b6cff7b72652852a0c32c9b41f95d207bad213",
+        "pacs/verification-hp65-chemical/ChmE1-09A.listing.json": "caf0d0b37f5f1539624950b8d7e2094741ddfc8898bb89d56c2f8e25e14bdf7f",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-09A.transcription.txt": "8f980183021212c08e7037d9c9f7d96e60cf63316f2880d77c30d2be77fd281f"
+      }
+    },
+    {
+      "id": "ChmE1-10A",
+      "number": 10,
+      "title": "Heat Exchanger Analysis",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "manual_example_pages": [
+        52,
+        53
+      ],
+      "sides": [
+        {
+          "id": "ChmE1-10A1",
+          "manual_printed_page": 114,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-10A1.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-10A1.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-10A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 58,
+          "trailing_nops_omitted": 42
+        },
+        {
+          "id": "ChmE1-10A2",
+          "manual_printed_page": 115,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-10A2.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-10A2.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-10A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 58,
+          "trailing_nops_omitted": 42
+        },
+        {
+          "id": "ChmE1-10A3",
+          "manual_printed_page": 116,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-10A3.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-10A3.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-10A3.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        },
+        {
+          "id": "ChmE1-10A4",
+          "manual_printed_page": 117,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-10A4.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-10A4.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-10A4.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 69,
+          "trailing_nops_omitted": 31
+        },
+        {
+          "id": "ChmE1-10A5",
+          "manual_printed_page": 118,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-10A5.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-10A5.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-10A5.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 92,
+          "trailing_nops_omitted": 8
+        },
+        {
+          "id": "ChmE1-10A6",
+          "manual_printed_page": 119,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-10A6.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-10A6.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-10A6.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-chemical/ChmE1-10A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-chemical/ChmE1-10A1.prog",
+        "pacs/cards-hp65-chemical/ChmE1-10A3.prog",
+        "pacs/cards-hp65-chemical/ChmE1-10A4.prog",
+        "pacs/cards-hp65-chemical/ChmE1-10A5.prog",
+        "pacs/cards-hp65-chemical/ChmE1-10A6.prog",
+        "pacs/cards-hp65-chemical/ChmE1-10A3.prog",
+        "pacs/cards-hp65-chemical/ChmE1-10A2.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 9,
+      "sha256": {
+        "pacs/verification-hp65-chemical/ChmE1-10A.examples": "04353070ce6b3735d4c0f60ee0e8bf8c8d8b519e007b799ae582bb25542faf52",
+        "pacs/cards-hp65-chemical/ChmE1-10A1.prog": "9ae9834bc1aff9b4f3b0cf9684975a46685ef72b9cf7ac3b0ff61535cd7c6c27",
+        "pacs/verification-hp65-chemical/ChmE1-10A1.listing.json": "dfb7379265218dfd30b846290ecb69238d31d2a396da968032f41f35191d67cb",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-10A1.transcription.txt": "9fe23db1b4ceeea75ec86618826bdabb970e698b5403de92756de6c8957ae995",
+        "pacs/cards-hp65-chemical/ChmE1-10A2.prog": "a8119d9c8c97f77e6ed88e2c27d77d978d5df6109829879600ac9e1320ac4fd7",
+        "pacs/verification-hp65-chemical/ChmE1-10A2.listing.json": "5ad62441caa6183811ee8add852faed82538b239c99e520c5b1536982123c788",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-10A2.transcription.txt": "7f1581df30aeba2224a81fea685379c16ffd5d26ca2501ff0deaacd5a3e2ff35",
+        "pacs/cards-hp65-chemical/ChmE1-10A3.prog": "ef081f5f1b165a10f8cf48554cc9aad2e45e51211751913b0f97a3b16988ec4a",
+        "pacs/verification-hp65-chemical/ChmE1-10A3.listing.json": "8c9f5a2f319e23b4780aec72f6de67ed73500cb359f390d9aade494679948657",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-10A3.transcription.txt": "52193fac3e60d469ecd0bdb1ddfa4b0df3d08b444bf6b6180f43327317e68a82",
+        "pacs/cards-hp65-chemical/ChmE1-10A4.prog": "b14474c4a63334dd5564a285d79aab8179d91660846bfec000415306ffb6283e",
+        "pacs/verification-hp65-chemical/ChmE1-10A4.listing.json": "c9090c21fd7c4f233ac341b82e7a445c79538161622d3403781c403969d989ff",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-10A4.transcription.txt": "4b7f6c5e7af4b3ff6d55f44c745b0407840d39b294930d08ba6bec392c885cfc",
+        "pacs/cards-hp65-chemical/ChmE1-10A5.prog": "626f7f7eb4a2250087c1fa4fc39db2f99bb376b5a4bddf43d6ade743a2c68345",
+        "pacs/verification-hp65-chemical/ChmE1-10A5.listing.json": "7893f04381db4ddb06430063d92ca263b3c917b965eaf653e561e2852a2a4b9e",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-10A5.transcription.txt": "58ad8bd331c93934b1f42dc89101c37c6c62c055ba8be1d9f9caa9afa573ffa9",
+        "pacs/cards-hp65-chemical/ChmE1-10A6.prog": "2192f8c1dc89154c587b2118b1c5b72c50f211916ad2e79032a6760ff0819713",
+        "pacs/verification-hp65-chemical/ChmE1-10A6.listing.json": "68d305e2c3ec794f8c0854432b8f9e29ad43c2f02716d624340682a42474bf24",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-10A6.transcription.txt": "8e5ead34a50fbc3679cc141dc97e403d46ce7348d1bea4afe461dda24dced603"
+      }
+    },
+    {
+      "id": "ChmE1-11A",
+      "number": 11,
+      "title": "Heat Transfer Through Composite Cylinders and Walls",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        120
+      ],
+      "manual_example_pages": [
+        57
+      ],
+      "sides": [
+        {
+          "id": "ChmE1-11A",
+          "manual_printed_page": 120,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-11A.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-11A.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-11A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 83,
+          "trailing_nops_omitted": 17
+        }
+      ],
+      "scenario": "pacs/verification-hp65-chemical/ChmE1-11A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-chemical/ChmE1-11A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 5,
+      "sha256": {
+        "pacs/verification-hp65-chemical/ChmE1-11A.examples": "b69783464bf8760594854f4e03023de848cc0452a6aa3d70f06f2f8154508aaf",
+        "pacs/cards-hp65-chemical/ChmE1-11A.prog": "a16b3410bb7ecd87d1b14cc1026811701a0081054792235c5f8fe35f66be8d5d",
+        "pacs/verification-hp65-chemical/ChmE1-11A.listing.json": "2ea09a4ff5eff90d2143292b70c12bf58539d47dfd2c46fa279afb442c3b8e33",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-11A.transcription.txt": "a89578ea74cccdfc14b923a5f1bd4e2f6be4d4ee9fc680413e77b8961eb508ce"
+      }
+    },
+    {
+      "id": "ChmE1-12A",
+      "number": 12,
+      "title": "Straight Fin Efficiency",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        121
+      ],
+      "manual_example_pages": [
+        60
+      ],
+      "sides": [
+        {
+          "id": "ChmE1-12A",
+          "manual_printed_page": 121,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-12A.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-12A.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-12A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 86,
+          "trailing_nops_omitted": 14
+        }
+      ],
+      "scenario": "pacs/verification-hp65-chemical/ChmE1-12A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-chemical/ChmE1-12A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 7,
+      "sha256": {
+        "pacs/verification-hp65-chemical/ChmE1-12A.examples": "c149c99e679d70944db2de548d3ec797680733c855805b359063f0ede527133f",
+        "pacs/cards-hp65-chemical/ChmE1-12A.prog": "832a67c88de569037278d9c162c927f5282498e02160c17b38beca683c26fdcb",
+        "pacs/verification-hp65-chemical/ChmE1-12A.listing.json": "8d39126ee8e3b6fea50710ee78b13df94a5e91175bd801e97ec638616f1fb290",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-12A.transcription.txt": "428e694d0785738c2ae1074258cc4c06604af22c97248ec1bfc560a759a2a78f"
+      }
+    },
+    {
+      "id": "ChmE1-13A",
+      "number": 13,
+      "title": "Natural Convection",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        122,
+        123,
+        124
+      ],
+      "manual_example_pages": [
+        65,
+        66,
+        67
+      ],
+      "sides": [
+        {
+          "id": "ChmE1-13A1",
+          "manual_printed_page": 122,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-13A1.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-13A1.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-13A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 77,
+          "trailing_nops_omitted": 23
+        },
+        {
+          "id": "ChmE1-13A2",
+          "manual_printed_page": 123,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-13A2.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-13A2.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-13A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 81,
+          "trailing_nops_omitted": 19
+        },
+        {
+          "id": "ChmE1-13A3",
+          "manual_printed_page": 124,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-13A3.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-13A3.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-13A3.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 96,
+          "trailing_nops_omitted": 4
+        }
+      ],
+      "scenario": "pacs/verification-hp65-chemical/ChmE1-13A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-chemical/ChmE1-13A1.prog",
+        "pacs/cards-hp65-chemical/ChmE1-13A2.prog",
+        "pacs/cards-hp65-chemical/ChmE1-13A1.prog",
+        "pacs/cards-hp65-chemical/ChmE1-13A3.prog",
+        "pacs/cards-hp65-chemical/ChmE1-13A1.prog",
+        "pacs/cards-hp65-chemical/ChmE1-13A3.prog",
+        "pacs/cards-hp65-chemical/ChmE1-13A1.prog",
+        "pacs/cards-hp65-chemical/ChmE1-13A3.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 18,
+      "sha256": {
+        "pacs/verification-hp65-chemical/ChmE1-13A.examples": "926b232b1d13bbf9f68fe3a89f29aa2e97452b44287850ea48533ec75a78efbc",
+        "pacs/cards-hp65-chemical/ChmE1-13A1.prog": "e97275e9729194db35ee4fa9d44ef9ac66a66d098aa3d146031a0fa64b314227",
+        "pacs/verification-hp65-chemical/ChmE1-13A1.listing.json": "34904be0597aa1ada84e3d668a1b75d40cb966544657718c4a44fabd6ef57cc7",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-13A1.transcription.txt": "c9e7220158b23a57250e298821c205b61450293d38d888bcc5c38c8bf13bbaae",
+        "pacs/cards-hp65-chemical/ChmE1-13A2.prog": "1a0fc15f1eaac4c32c15d4428cb97ccb13b7d48660a9ddb8967bcba34e5165d0",
+        "pacs/verification-hp65-chemical/ChmE1-13A2.listing.json": "d6ad4997ec66148f8d6d5547450f1b94fea2b4b970fc6923dfd5c698eb810c57",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-13A2.transcription.txt": "119b79b1fccadf92b92d4a8c74b452327e93f460c7cac3f6a98c6046dc0eec4a",
+        "pacs/cards-hp65-chemical/ChmE1-13A3.prog": "2e48eb12beacb62cd6f4952fc5f17d0ed681628564543a596725a9111cf7a6bb",
+        "pacs/verification-hp65-chemical/ChmE1-13A3.listing.json": "47bf69d2b50c2576172c1ccd149ab340bdbfc0f398a3623eda58d359ad96796f",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-13A3.transcription.txt": "b1aee6068809e76d4b1f4685029f12b5441cfa4d327d8cfd9d51ac73655b4e4b"
+      }
+    },
+    {
+      "id": "ChmE1-14A",
+      "number": 14,
+      "title": "Black Body Thermal Radiation",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        125,
+        126,
+        127
+      ],
+      "manual_example_pages": [
+        72,
+        73
+      ],
+      "sides": [
+        {
+          "id": "ChmE1-14A1",
+          "manual_printed_page": 125,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-14A1.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-14A1.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-14A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 84,
+          "trailing_nops_omitted": 16
+        },
+        {
+          "id": "ChmE1-14A2",
+          "manual_printed_page": 126,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-14A2.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-14A2.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-14A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 48,
+          "trailing_nops_omitted": 52
+        },
+        {
+          "id": "ChmE1-14A3",
+          "manual_printed_page": 127,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-14A3.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-14A3.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-14A3.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-chemical/ChmE1-14A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-chemical/ChmE1-14A1.prog",
+        "pacs/cards-hp65-chemical/ChmE1-14A3.prog",
+        "pacs/cards-hp65-chemical/ChmE1-14A1.prog",
+        "pacs/cards-hp65-chemical/ChmE1-14A2.prog",
+        "pacs/cards-hp65-chemical/ChmE1-14A3.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 8,
+      "sha256": {
+        "pacs/verification-hp65-chemical/ChmE1-14A.examples": "079f456fec9f597325667525ce6046c13a3f5af7935f3489b07499a6c8151c07",
+        "pacs/cards-hp65-chemical/ChmE1-14A1.prog": "67d04166e12ab917572696c8c93f0c3f4d94ce34627328e361135203830f19e4",
+        "pacs/verification-hp65-chemical/ChmE1-14A1.listing.json": "3359aa36a4e5bd156447fcd855ac965573518d294795019e561141130ed1e67c",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-14A1.transcription.txt": "ec792c02d5d11831d7da4424bcf6ad278b5a8eca71ff5296ae269d1f7c244c21",
+        "pacs/cards-hp65-chemical/ChmE1-14A2.prog": "55de25b633aa24c2ec27fc77eebf9fe4f2360844838b5b6e5cc7ce991e4e96a6",
+        "pacs/verification-hp65-chemical/ChmE1-14A2.listing.json": "a9384fb4defbcd8c74592bddd951fa16dd46758cdefd153e58680f7350b36e31",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-14A2.transcription.txt": "4af3ca5e94b2fec58c33688f876a6b885a64c0aca3cf61c53955d98b85a36812",
+        "pacs/cards-hp65-chemical/ChmE1-14A3.prog": "6ec0ce80776754ec931448504124edb021416f3b07c45b2e30d98d878e447d2a",
+        "pacs/verification-hp65-chemical/ChmE1-14A3.listing.json": "840649d8f78d96da3ab183030bfe8afaf0d5b68301b0915ff00dd4e30cc75da0",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-14A3.transcription.txt": "56bcfab5ee8288ea203960affea42b32ff66adb3e3b519553ff63ec1ac19d12d"
+      }
+    },
+    {
+      "id": "ChmE1-15A",
+      "number": 15,
+      "title": "Temperature or Concentration Profile for a Semi-infinite Solid",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        128
+      ],
+      "manual_example_pages": [
+        76
+      ],
+      "sides": [
+        {
+          "id": "ChmE1-15A",
+          "manual_printed_page": 128,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-15A.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-15A.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-15A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 82,
+          "trailing_nops_omitted": 18
+        }
+      ],
+      "scenario": "pacs/verification-hp65-chemical/ChmE1-15A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-chemical/ChmE1-15A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-chemical/ChmE1-15A.examples": "fda9908901217ca69731de8f3184100e8265fd3602589fd66283505c541afde3",
+        "pacs/cards-hp65-chemical/ChmE1-15A.prog": "50628adb8950f4582d64845bb2719ed94a372a454303f00bc55dca8a0618ca21",
+        "pacs/verification-hp65-chemical/ChmE1-15A.listing.json": "6c1505a761ff8d2dad2059dfde007821b99eb0b9c648e522d0cc7d9c9f3ab965",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-15A.transcription.txt": "52ccaccbbf3c635797e9761b26ce12ab49c094cd29d5ac27069f7f8213f0003e"
+      }
+    },
+    {
+      "id": "ChmE1-16A",
+      "number": 16,
+      "title": "Hydrocarbon Combustion",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        129,
+        130
+      ],
+      "manual_example_pages": [
+        81
+      ],
+      "sides": [
+        {
+          "id": "ChmE1-16A1",
+          "manual_printed_page": 129,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-16A1.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-16A1.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-16A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 75,
+          "trailing_nops_omitted": 25
+        },
+        {
+          "id": "ChmE1-16A2",
+          "manual_printed_page": 130,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-16A2.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-16A2.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-16A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 98,
+          "trailing_nops_omitted": 2
+        }
+      ],
+      "scenario": "pacs/verification-hp65-chemical/ChmE1-16A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-chemical/ChmE1-16A1.prog",
+        "pacs/cards-hp65-chemical/ChmE1-16A2.prog",
+        "pacs/cards-hp65-chemical/ChmE1-16A1.prog",
+        "pacs/cards-hp65-chemical/ChmE1-16A2.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 11,
+      "sha256": {
+        "pacs/verification-hp65-chemical/ChmE1-16A.examples": "8f1f9e93a57cbe15cded69211f33ac48fd4fd4c6978bc1337c9a3b61997fab12",
+        "pacs/cards-hp65-chemical/ChmE1-16A1.prog": "96bb829bf2cd61327d968d8cad1e671ed3a14dd025b95bff9950c5d0425c9d7a",
+        "pacs/verification-hp65-chemical/ChmE1-16A1.listing.json": "e01e0654112b81fec3829ad7cbfe9dd4a451f837dc7f3b425c8b575b5771b6fb",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-16A1.transcription.txt": "3608cb294e5d8854757799c8e2380d3037e66846f6069b8fee7cecf78cb1b047",
+        "pacs/cards-hp65-chemical/ChmE1-16A2.prog": "697cc94bb7e5680bd793628f1ad839e5f9b452e35cfd860252cc54bc560b9035",
+        "pacs/verification-hp65-chemical/ChmE1-16A2.listing.json": "c2aa0cc0883a78468c8acdeb4882308e38aae14501aa54ce130df78cc9ce2c15",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-16A2.transcription.txt": "54eb073ae3d44ce1140f97ca9f2d63a9824ee6310c8001dca73ff57fdcb71fe1"
+      }
+    },
+    {
+      "id": "ChmE1-17A",
+      "number": 17,
+      "title": "Curve Fitting",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        131,
+        132,
+        133
+      ],
+      "manual_example_pages": [
+        85,
+        86,
+        87
+      ],
+      "sides": [
+        {
+          "id": "ChmE1-17A1",
+          "manual_printed_page": 131,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-17A1.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-17A1.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-17A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 94,
+          "trailing_nops_omitted": 6
+        },
+        {
+          "id": "ChmE1-17A2",
+          "manual_printed_page": 132,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-17A2.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-17A2.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-17A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        },
+        {
+          "id": "ChmE1-17A3",
+          "manual_printed_page": 133,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-17A3.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-17A3.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-17A3.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-chemical/ChmE1-17A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-chemical/ChmE1-17A1.prog",
+        "pacs/cards-hp65-chemical/ChmE1-17A2.prog",
+        "pacs/cards-hp65-chemical/ChmE1-17A3.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 12,
+      "sha256": {
+        "pacs/verification-hp65-chemical/ChmE1-17A.examples": "1c4e5716e46be9b6b67013ed7f9ca754562104f2a87271775707716167a4b75a",
+        "pacs/cards-hp65-chemical/ChmE1-17A1.prog": "62442be91899675e2820a23f72bbf0cbf3be1b7d690dc9d5d709680f937dace0",
+        "pacs/verification-hp65-chemical/ChmE1-17A1.listing.json": "694b0509393e2541a247cd321cc9615a4d3af3612c9f8a78f6245a27ddd90c13",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-17A1.transcription.txt": "1e9b21e8d5b3638884535656dd48ac3b841191d2d1cc4c396b47bd463d0cb382",
+        "pacs/cards-hp65-chemical/ChmE1-17A2.prog": "e2b60f0bda217459804327d440654131e74ffcb65c58fed9c3314bab925e21e2",
+        "pacs/verification-hp65-chemical/ChmE1-17A2.listing.json": "ccea4179f6f92196b13b86bc859b76140115c1823e9a80dbfe4f0eb3500804c7",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-17A2.transcription.txt": "db030f12576b9a57602fa7d4897eac002184238f293867b6989bb2825cc2837a",
+        "pacs/cards-hp65-chemical/ChmE1-17A3.prog": "e4cc738bebca570ebca789be5b12fa72f3d26a933900ee7a126a1144ec9493bc",
+        "pacs/verification-hp65-chemical/ChmE1-17A3.listing.json": "69e4a3d05d41f956493b7d01ce8171911e720b538daa0897d13a1bf25ec4f7ce",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-17A3.transcription.txt": "321482946b950df5bf2495f1961e9d576829b3eaf24bc5f4210b6b5e196d3c88"
+      }
+    },
+    {
+      "id": "ChmE1-18A",
+      "number": 18,
+      "title": "Unit Conversions",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        134,
+        135
+      ],
+      "manual_example_pages": [
+        91
+      ],
+      "sides": [
+        {
+          "id": "ChmE1-18A1",
+          "manual_printed_page": 134,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-18A1.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-18A1.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-18A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 81,
+          "trailing_nops_omitted": 19
+        },
+        {
+          "id": "ChmE1-18A2",
+          "manual_printed_page": 135,
+          "card_file": "pacs/cards-hp65-chemical/ChmE1-18A2.prog",
+          "listing": "pacs/verification-hp65-chemical/ChmE1-18A2.listing.json",
+          "transcription": "pacs/verification-hp65-chemical/transcriptions/ChmE1-18A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 82,
+          "trailing_nops_omitted": 18
+        }
+      ],
+      "scenario": "pacs/verification-hp65-chemical/ChmE1-18A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-chemical/ChmE1-18A2.prog",
+        "pacs/cards-hp65-chemical/ChmE1-18A1.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 5,
+      "sha256": {
+        "pacs/verification-hp65-chemical/ChmE1-18A.examples": "c148a632a53b44192cc02086ee1368c14715e95c2fde8caac35d6f355c73a17b",
+        "pacs/cards-hp65-chemical/ChmE1-18A1.prog": "95a16ae9541abac093932bda758d4fb88749404113795b313eb362db3056995e",
+        "pacs/verification-hp65-chemical/ChmE1-18A1.listing.json": "8cda59da8913f17b7374e7de93a762279240614bd3334e23b25f6228587ceb0b",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-18A1.transcription.txt": "48743e50be52000376c590cba37fc80e9ced811b6634f5a2d95b1a8c8b50af0e",
+        "pacs/cards-hp65-chemical/ChmE1-18A2.prog": "c7f50a5dc0c737d062066045a5d33ded2e1682324a2bf65122e4fb3fdacccb99",
+        "pacs/verification-hp65-chemical/ChmE1-18A2.listing.json": "7e540ae314348e3610032011d03868dea4ef53f14d253cdb25d41ab85a67472f",
+        "pacs/verification-hp65-chemical/transcriptions/ChmE1-18A2.transcription.txt": "ffab6a316cb1b724906456e16bd1c340e642e71d0754ec9a813e81add164f5d4"
+      }
+    }
+  ]
+}

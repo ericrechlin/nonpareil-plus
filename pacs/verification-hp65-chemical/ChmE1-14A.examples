@@ -1,0 +1,47 @@
+# Published ChmE1 printed pages [72, 73]; keystrokes as printed. Scientific displays compact (5.669-12 = 5.669 x 10^-12; card 14A1 sets DSP 3).
+# Example 1 (p72): card 14A1 B (SI constants).
+card pacs/cards-hp65-chemical/ChmE1-14A1.prog
+# B
+keys 12
+expect 5.669-12
+# Card 14A3: lamp 0.4-0.7 um at 2400 K and 2500 K, percent in visible range.
+card pacs/cards-hp65-chemical/ChmE1-14A3.prog
+# .4 A 2400 B .7 D
+keys 83 62 11 73 62 82 82 12 83 52 14
+wait 50000000
+# E ÷ 100 x DSP . 2
+keys 15 81 72 82 82 71 21 83 73
+expect 2.64
+# .4 A 2500 B .7 D
+keys 83 62 11 73 63 82 82 12 83 52 14
+wait 50000000
+# E ÷ 100 x
+keys 15 81 72 82 82 71
+expect 3.34
+# Example 2 (p73): card 14A1 A (English constants).
+card pacs/cards-hp65-chemical/ChmE1-14A1.prog
+# A
+keys 11
+expect 1.713-09
+# Card 14A2: mean of visible range; B -> sun temperature.
+card pacs/cards-hp65-chemical/ChmE1-14A2.prog
+# .4 ENTER .7 + 2 ÷
+keys 83 62 41 83 52 61 73 81
+expect 5.500-01
+# B
+keys 12
+expect 9.48403
+# Card 14A3: percent in visible range; percent under 0.4 um.
+card pacs/cards-hp65-chemical/ChmE1-14A3.prog
+# B .4 A .7 D
+keys 12 83 62 11 83 52 14
+wait 50000000
+# E ÷ 100 x DSP . 2
+keys 15 81 72 82 82 71 21 83 73
+expect 33.70
+# .4 A C
+keys 83 62 11 13
+wait 50000000
+# E ÷ 100 x
+keys 15 81 72 82 82 71
+expect 8.43

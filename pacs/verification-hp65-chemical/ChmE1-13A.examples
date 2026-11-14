@@ -1,0 +1,68 @@
+# Published ChmE1 printed pages [65, 66, 67]; keystrokes as printed. Printed .0156 E -> 0.02 is the FIX 2 echo of k.
+# Example 1 (p65, card 13A1): 4 in pipe, dT 40, g beta rho^2/mu^2 1.76e6 -> Gr; k .0156.
+card pacs/cards-hp65-chemical/ChmE1-13A1.prog
+# 4 ENTER 12 ÷ B 40 C 1.76 EEX 6 D A
+keys 62 41 72 73 81 12 62 82 13 72 83 52 64 43 64 14 11
+expect 2607407.41
+# .0156 E
+keys 83 82 72 63 64 15
+expect 0.02
+# Card 13A2: Pr .703 B, D -> Nu_D; E -> h; RCL 5 x -> q.
+card pacs/cards-hp65-chemical/ChmE1-13A2.prog
+# .703 B D
+keys 83 52 82 74 12 14
+expect 19.50
+# E
+keys 15
+expect 0.91
+# RCL 5 x
+keys 34 63 71
+expect 36.51
+# Example 2 (p66-67, card 13A1): 2 ft x .9, dT 10, 17.2e6 -> Gr (printed 1.003104 x 10^9; the ROM shows the mantissa to 9 decimals, 1.003104000 09); k .34.
+card pacs/cards-hp65-chemical/ChmE1-13A1.prog
+# 2 ENTER .9 x B 10 C 17.2 EEX 6 D A
+keys 73 41 83 54 71 12 72 82 13 72 52 83 73 43 64 14 11
+expect 1.00310400009
+# .34 E
+keys 83 74 62 15
+expect 0.34
+card pacs/cards-hp65-chemical/ChmE1-13A3.prog
+# 8.07 B C
+keys 53 83 82 52 12 13
+expect 281.10
+# E
+keys 15
+expect 53.10
+# RCL 5 x
+keys 34 63 71
+expect 530.98
+# Surface 62 F: card 13A1, 7 C A -> Gr (printed 7.021728 x 10^8; ROM 7.021728000 08).
+card pacs/cards-hp65-chemical/ChmE1-13A1.prog
+# 7 C A
+keys 52 13 11
+expect 7.02172800008
+card pacs/cards-hp65-chemical/ChmE1-13A3.prog
+# C
+keys 13
+expect 249.59
+# E
+keys 15
+expect 47.15
+# RCL 5 x
+keys 34 63 71
+expect 330.02
+# Surface 61 F: card 13A1, 6 C A -> Gr (printed 6.018624 x 10^8; ROM 6.018624000 08).
+card pacs/cards-hp65-chemical/ChmE1-13A1.prog
+# 6 C A
+keys 64 13 11
+expect 6.01862400008
+card pacs/cards-hp65-chemical/ChmE1-13A3.prog
+# C
+keys 13
+expect 237.09
+# E
+keys 15
+expect 44.78
+# RCL 5 x
+keys 34 63 71
+expect 268.71

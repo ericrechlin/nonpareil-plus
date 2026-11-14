@@ -1,0 +1,40 @@
+# Published ChmE1 printed page [81]; keystrokes as printed.
+# Example 1: octane C8H18, 40% excess air. Card 16A1 inputs; card 16A2 A (AF mass), C C (CO2, H2O), D D (O2, N2).
+card pacs/cards-hp65-chemical/ChmE1-16A1.prog
+# 8 A 18 B 0 C D D 40 E
+keys 53 11 72 53 12 82 13 14 14 62 82 15
+expect 40.00
+card pacs/cards-hp65-chemical/ChmE1-16A2.prog
+# A
+keys 11
+expect 21.12
+# C
+keys 13
+expect 9.11
+# C
+keys 13
+expect 10.25
+# D
+keys 14
+expect 5.69
+# D
+keys 14
+expect 74.95
+# Example 2: 70% C4H10, 20% CH4, 10% N2, no excess air.
+card pacs/cards-hp65-chemical/ChmE1-16A1.prog
+# .7 ENTER 4 x .2 ENTER 1 x + A .7 ENTER 10 x .2 ENTER 4 x + B 0 C 0 D .1 ENTER 2 x D 0 E
+keys 83 52 41 62 71 83 73 41 72 71 61 11 83 52 41 72 82 71 83 73 41 62 71 61 12 82 13 82 14 83 72 41 73 71 14 82 15
+expect 0.00
+card pacs/cards-hp65-chemical/ChmE1-16A2.prog
+# C
+keys 13
+expect 11.71
+# C
+keys 13
+expect 15.22
+# D
+keys 14
+expect 0.00
+# D
+keys 14
+expect 73.07

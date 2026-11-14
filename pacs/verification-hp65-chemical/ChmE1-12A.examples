@@ -1,0 +1,25 @@
+# Published ChmE1 printed page [60]; keystrokes as printed (example 1 keys 300 ENTER 110 - as printed; printed .94 = FIX 2 0.94).
+# Example 1: h 50, k 133, t .1/12, L .5/12 -> eta_f; N 15, dT -> q with fins; N 0 -> q without fins.
+card pacs/cards-hp65-chemical/ChmE1-12A.prog
+# 50 ENTER 133 A 0.1 ENTER 12 ÷ 0.5 ENTER 12 ÷ B C
+keys 63 82 41 72 74 74 11 82 83 72 41 72 73 81 82 83 63 41 72 73 81 12 13
+expect 0.94
+# 15 D 300 ENTER 110 - E
+keys 72 63 14 74 82 82 41 72 72 82 51 15
+expect 20537.02
+# 0 D 300 ENTER 110 - E
+keys 82 14 74 82 82 41 72 72 82 51 15
+expect 9500.00
+# Example 2: h 5, k 132, t .1/12, L .25/12 -> eta_f in DSP .4; N guesses 10, 100, 50 with dT 10.
+# 5 ENTER 132 A 0.1 ENTER 12 ÷ 0.25 ENTER 12 ÷ B C DSP . 4
+keys 63 41 72 74 73 11 82 83 72 41 72 73 81 82 83 73 63 41 72 73 81 12 13 21 83 62
+expect 0.9977
+# 10 D 90 ENTER 80 - E DSP . 2
+keys 72 82 14 54 82 41 53 82 51 15 21 83 73
+expect 70.78
+# 100 D 10 E
+keys 72 82 82 14 72 82 15
+expect 257.77
+# 50 D 10 E
+keys 63 82 14 72 82 15
+expect 153.88

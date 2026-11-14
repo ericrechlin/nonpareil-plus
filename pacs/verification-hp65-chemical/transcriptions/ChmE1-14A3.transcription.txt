@@ -1,0 +1,103 @@
+# ChmE1-14A3, printed p127 (PDF p129). Printed columns are KEYS | CODE; transcribed as CODE | KEYS. Printed ↑ is ENTER. No LBL A: A runs from the top of memory as printed.
+33 06 | STO 6
+24 | RTN
+23 | LBL
+12 | B
+33 05 | STO 5
+24 | RTN
+23 | LBL
+13 | C
+00 | 0
+33 08 | STO 8
+33 07 | STO 7
+23 | LBL
+01 | 1
+35 08 | g R↓
+44 | CLX
+34 08 | RCL 8
+34 02 | RCL 2
+34 05 | RCL 5
+81 | ÷
+51 | −
+33 08 | STO 8
+03 | 3
+35 07 | g x⇄y
+81 | ÷
+34 06 | RCL 6
+34 06 | RCL 6
+71 | x
+81 | ÷
+01 | 1
+35 00 | g LST X
+81 | ÷
+34 06 | RCL 6
+81 | ÷
+51 | −
+06 | 6
+--
+34 06 | RCL 6
+81 | ÷
+34 08 | RCL 8
+32 | f⁻¹
+09 | √x
+81 | ÷
+51 | −
+06 | 6
+34 08 | RCL 8
+32 | f⁻¹
+09 | √x
+81 | ÷
+34 08 | RCL 8
+81 | ÷
+61 | +
+34 08 | RCL 8
+34 06 | RCL 6
+81 | ÷
+32 | f⁻¹
+07 | LN
+71 | x
+34 08 | RCL 8
+81 | ÷
+33 | STO
+61 | +
+07 | 7
+34 07 | RCL 7
+81 | ÷
+43 | EEX
+42 | CHS
+05 | 5
+35 22 | g x≤y
+22 | GTO
+01 | 1
+35 08 | g R↓
+--
+44 | CLX
+34 07 | RCL 7
+41 | ENTER
+61 | +
+35 | g
+02 | π
+71 | x
+34 01 | RCL 1
+71 | x
+24 | RTN
+23 | LBL
+14 | D
+41 | ENTER
+41 | ENTER
+13 | C
+35 07 | g x⇄y
+33 06 | STO 6
+13 | C
+51 | −
+42 | CHS
+24 | RTN
+23 | LBL
+15 | E
+34 05 | RCL 5
+04 | 4
+35 | g
+05 | y^x
+34 04 | RCL 4
+71 | x
+24 | RTN

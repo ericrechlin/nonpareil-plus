@@ -1,0 +1,28 @@
+# Published ChmE1 printed page [76]; keystrokes as printed. D runs the iterative erf series (wait lines let it finish).
+# Example 1: D 1.6e-11 (entered with 1 ENTER 1 A), Cs 1.2, Co .1, t 54000 s, x 1e-3 m -> C (%).
+card pacs/cards-hp65-chemical/ChmE1-15A.prog
+# 1.6 EEX CHS 11 ENTER 1 ENTER 1 A 1.2 ENTER .1 B 54000 C EEX CHS 3 D
+keys 72 83 64 43 42 72 72 41 72 41 72 11 72 83 73 41 83 72 12 63 62 82 82 82 13 43 42 74 14
+wait 50000000
+expect 0.59
+# Example 2: k .67, rho 150, c .2; Ts 2000, To 55; guesses t 5, 4.0, 4.2, 4.18 h at x 1.5 ft.
+# .67 ENTER 150 ENTER .2 A 2000 ENTER 55 B 5 C 1.5 D
+keys 83 64 52 41 72 63 82 41 83 73 11 73 82 82 82 41 63 63 12 63 13 72 83 63 14
+wait 50000000
+expect 57.92
+# 4.0 C RCL 8 D
+keys 62 83 82 13 34 53 14
+wait 50000000
+expect 55.75
+# 4.2 C RCL 8 D
+keys 62 83 73 13 34 53 14
+wait 50000000
+expect 56.04
+# 4.18 C RCL 8 D
+keys 62 83 72 53 13 34 53 14
+wait 50000000
+expect 56.01
+# RCL 7 f ->D.MS: printed '~4 hr. 10 min.' (FIX 2 display 4.10 = 4 h 10 min).
+# RCL 7 f >D.MS
+keys 34 52 31 74
+expect 4.10

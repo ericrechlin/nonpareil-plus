@@ -1,0 +1,46 @@
+# Published ChmE1 printed pages [85, 86, 87]; keystrokes as printed. Example 1 ends in DSP .4; examples 2-3 print FIX 2 values, so
+# the scenario adds DSP . 2 (display format only) before example 2, as in EE2-07.
+# Example 1 (p85, card 17A1): linear regression of 7 points; D a, D b (DSP .4), D r^2; 70 E.
+card pacs/cards-hp65-chemical/ChmE1-17A1.prog
+# A 18 B .42 C 38 B .44 C 46 B .52 C 60 B .5 C 90 B .56 C 100 B .66 C D
+keys 11 72 53 12 83 62 73 13 74 53 12 83 62 62 13 62 64 12 83 63 73 13 64 82 12 83 63 13 54 82 12 83 63 64 13 72 82 82 12 83 64 64 13 14
+expect 0.37
+# D DSP . 4
+keys 14 21 83 62
+expect 0.0026
+# D
+keys 14
+expect 0.8664
+# 70 E
+keys 52 82 15
+expect 0.5459
+# Example 2 (p86, card 17A2): exponential fit; D a, D b, D r^2; 7 E.
+# DSP . 2
+keys 21 83 73
+card pacs/cards-hp65-chemical/ChmE1-17A2.prog
+# A 0 B .6 C 1 B .47 C 2 B .38 C 3 B .3 C 4 B .25 C D
+keys 11 82 12 83 64 13 72 12 83 62 52 13 73 12 83 74 53 13 74 12 83 74 13 62 12 83 73 63 13 14
+expect 0.59
+# D
+keys 14
+expect -0.22
+# D
+keys 14
+expect 1.00
+# 7 E
+keys 52 15
+expect 0.13
+# Example 3 (p87, card 17A3): power fit; D a, D b, D r^2; 15 E.
+card pacs/cards-hp65-chemical/ChmE1-17A3.prog
+# A 10 B 210 C 30 B 40 C 50 B 12 C 70 B 9 C 90 B 6.8 C D
+keys 11 72 82 12 73 72 82 13 74 82 12 62 82 13 63 82 12 72 73 13 52 82 12 54 13 54 82 12 64 83 53 13 14
+expect 8599.81
+# D
+keys 14
+expect -1.62
+# D
+keys 14
+expect 0.99
+# 15 E
+keys 72 63 15
+expect 108.35
