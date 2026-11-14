@@ -1,0 +1,18 @@
+# HP Standard12-03 PDF84 examples1 and4; rounding exercise excluded.
+input 3
+key ENTER
+input 8
+key DIV
+key A
+expect 9.53
+input 6
+key E
+key c
+expect 0.72
+# Trailer: restore the manual SET STATUS (DEG FIX 2, flags 0-3 clear) before the ROM writes the card.
+fix 2
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

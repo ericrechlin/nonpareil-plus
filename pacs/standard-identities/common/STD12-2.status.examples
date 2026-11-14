@@ -1,0 +1,14 @@
+# HP Standard12-03 PDF84 example2. This is a standalone side, not a second half.
+input 212
+key A
+expect 100.00
+input 0
+key a
+expect 32.00
+# Trailer: restore the manual SET STATUS (DEG FIX 2, flags 0-3 clear) before the ROM writes the card.
+fix 2
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

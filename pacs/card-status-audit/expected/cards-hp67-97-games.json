@@ -1,0 +1,220 @@
+{
+  "GA02A": {
+    "manual": "67-games.pdf",
+    "listing_pdf_pages": [
+      144,
+      145
+    ],
+    "status_pdf_page": 145,
+    "angle": "DEG",
+    "format": "SCI",
+    "digits": 1,
+    "flags_on": [
+      2,
+      3
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "GA02A-1"
+    ]
+  },
+  "GA03A": {
+    "manual": "67-games.pdf",
+    "listing_pdf_pages": [
+      146,
+      147
+    ],
+    "status_pdf_page": 147,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 3,
+    "flags_on": [
+      3
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "GA03A-1"
+    ]
+  },
+  "GA07A": {
+    "manual": "67-games.pdf",
+    "listing_pdf_pages": [
+      156,
+      157
+    ],
+    "status_pdf_page": 157,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 1,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "GA07A-1",
+      "GA07A-2"
+    ]
+  },
+  "GA09A": {
+    "manual": "67-games.pdf",
+    "listing_pdf_pages": [
+      160,
+      161
+    ],
+    "status_pdf_page": 161,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 0,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF 56 (09-01): 'The magnetic card was recorded in DSP 0 mode, so only integers will be displayed.'",
+    "manifest_ids": [
+      "GA09A-1"
+    ]
+  },
+  "GA11A": {
+    "manual": "67-games.pdf",
+    "listing_pdf_pages": [
+      164,
+      165
+    ],
+    "status_pdf_page": 165,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 0,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "GA11A-1",
+      "GA11A-2"
+    ]
+  },
+  "GA14A": {
+    "manual": "67-games.pdf",
+    "listing_pdf_pages": [
+      170,
+      171
+    ],
+    "status_pdf_page": 171,
+    "angle": "DEG",
+    "format": "SCI",
+    "digits": 9,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "note": "FLAGS column labels flag 0 True/False.",
+    "manifest_ids": [
+      "GA14A-1",
+      "GA14A-2"
+    ]
+  },
+  "GA08A": {
+    "manual": "67-games.pdf",
+    "listing_pdf_pages": [
+      158,
+      159
+    ],
+    "status_pdf_page": 159,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "GA08A-1",
+      "GA08A-2"
+    ]
+  },
+  "GA16A": {
+    "manual": "67-games.pdf",
+    "listing_pdf_pages": [
+      174,
+      175
+    ],
+    "status_pdf_page": 175,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 0,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "note": "FLAGS column labels flag 1 Bingo (OFF at load).",
+    "manifest_ids": [
+      "GA16A-1",
+      "GA16A-2"
+    ]
+  },
+  "GA18A": {
+    "manual": "67-games.pdf",
+    "listing_pdf_pages": [
+      178,
+      179
+    ],
+    "status_pdf_page": 179,
+    "angle": "RAD",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "GA18A-1",
+      "GA18A-2"
+    ]
+  },
+  "GA01A": {
+    "manual": "67-games.pdf",
+    "listing_pdf_pages": [
+      142,
+      143
+    ],
+    "status_pdf_page": 143,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "GA01A-1",
+      "GA01A-2"
+    ]
+  },
+  "GA17A": {
+    "manual": "67-games.pdf",
+    "listing_pdf_pages": [
+      176,
+      177
+    ],
+    "status_pdf_page": 177,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "note": "Bowling Scorekeeper; GA17A-1/-2 appeared in the manifest during this audit. FLAGS column labels flag 1 2nd ball (OFF at load).",
+    "manifest_ids": [
+      "GA17A-1",
+      "GA17A-2"
+    ]
+  }
+}

@@ -1,0 +1,327 @@
+{
+  "SD01A": {
+    "manual": "67-standard.pdf",
+    "title": "Moving Average",
+    "listing_pdf_pages": [
+      98,
+      99
+    ],
+    "status_pdf_page": 99,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "card_ids": [
+      "SD01A",
+      "SD01A-2"
+    ],
+    "hp97_manual_status": {
+      "manual": "97-standard.pdf",
+      "status_pdf_page": 99,
+      "same_as_hp67": true
+    }
+  },
+  "SD02A": {
+    "manual": "67-standard.pdf",
+    "title": "Tabulator",
+    "listing_pdf_pages": [
+      102,
+      103
+    ],
+    "status_pdf_page": 103,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "card_ids": [
+      "SD02A",
+      "SD02A-2"
+    ],
+    "hp97_manual_status": {
+      "manual": "97-standard.pdf",
+      "status_pdf_page": 103,
+      "same_as_hp67": true
+    }
+  },
+  "SD03A": {
+    "manual": "67-standard.pdf",
+    "title": "Curve Fitting",
+    "listing_pdf_pages": [
+      106,
+      107
+    ],
+    "status_pdf_page": 107,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "card_ids": [
+      "SD03A",
+      "SD03A-2"
+    ],
+    "hp97_manual_status": {
+      "manual": "97-standard.pdf",
+      "status_pdf_page": 107,
+      "same_as_hp67": true
+    }
+  },
+  "SD04A": {
+    "manual": "67-standard.pdf",
+    "title": "Calendar Functions",
+    "listing_pdf_pages": [
+      110,
+      111
+    ],
+    "status_pdf_page": 111,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "card_ids": [
+      "SD04A",
+      "SD04A-2"
+    ],
+    "hp97_manual_status": {
+      "manual": "97-standard.pdf",
+      "status_pdf_page": 111,
+      "same_as_hp67": true
+    }
+  },
+  "SD05A": {
+    "manual": "67-standard.pdf",
+    "title": "Annuities and Compound Amounts",
+    "listing_pdf_pages": [
+      114,
+      115
+    ],
+    "status_pdf_page": 115,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "Optional, not a pre-run requirement: p36 'The calculator must be in FIX display mode to solve for i when payments are involved' and 'It is possible to obtain more significant figures by changing the display setting from DSP 2 to DSP 3, DSP 4, DSP 5, etc.'; p41 example: 'For more accuracy in calculation of the interest rate, change the display setting to five places'. Status box itself is FIX 2.",
+    "card_ids": [
+      "SD05A",
+      "SD05A-2"
+    ],
+    "hp97_manual_status": {
+      "manual": "97-standard.pdf",
+      "status_pdf_page": 115,
+      "same_as_hp67": true
+    }
+  },
+  "SD06A": {
+    "manual": "67-standard.pdf",
+    "title": "Follow Me",
+    "listing_pdf_pages": [
+      118,
+      119
+    ],
+    "status_pdf_page": 119,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "card_ids": [
+      "SD06A",
+      "SD06A-2"
+    ],
+    "hp97_manual_status": {
+      "manual": "97-standard.pdf",
+      "status_pdf_page": 119,
+      "same_as_hp67": true
+    }
+  },
+  "SD07A": {
+    "manual": "67-standard.pdf",
+    "title": "Triangle Solutions",
+    "listing_pdf_pages": [
+      122,
+      123
+    ],
+    "status_pdf_page": 123,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "card_ids": [
+      "SD07A",
+      "SD07A-2"
+    ],
+    "hp97_manual_status": {
+      "manual": "97-standard.pdf",
+      "status_pdf_page": 123,
+      "same_as_hp67": true
+    }
+  },
+  "SD08A": {
+    "manual": "67-standard.pdf",
+    "title": "Vector Operations",
+    "listing_pdf_pages": [
+      126,
+      127
+    ],
+    "status_pdf_page": 127,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "card_ids": [
+      "SD08A",
+      "SD08A-2"
+    ],
+    "hp97_manual_status": {
+      "manual": "97-standard.pdf",
+      "status_pdf_page": 127,
+      "same_as_hp67": true
+    }
+  },
+  "SD09A": {
+    "manual": "67-standard.pdf",
+    "title": "Polynomial Evaluation",
+    "listing_pdf_pages": [
+      130,
+      131
+    ],
+    "status_pdf_page": 131,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "card_ids": [
+      "SD09A",
+      "SD09A-2"
+    ],
+    "hp97_manual_status": {
+      "manual": "97-standard.pdf",
+      "status_pdf_page": 131,
+      "same_as_hp67": true
+    }
+  },
+  "SD10A": {
+    "manual": "67-standard.pdf",
+    "title": "Matrix Operations",
+    "listing_pdf_pages": [
+      134,
+      135
+    ],
+    "status_pdf_page": 135,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "card_ids": [
+      "SD10A",
+      "SD10A-2"
+    ],
+    "hp97_manual_status": {
+      "manual": "97-standard.pdf",
+      "status_pdf_page": 135,
+      "same_as_hp67": true
+    }
+  },
+  "SD11B": {
+    "manual": "67-standard.pdf",
+    "title": "Calculus and Roots of f(x)",
+    "listing_pdf_pages": [
+      138,
+      139
+    ],
+    "status_pdf_page": 139,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "p75 (11-04): 'The display is automatically set to fix mode during the root finder portion of the program'; root accuracy follows the calculator display setting. Example 2 (p77) uses radians, but the side-2 function itself executes RAD (listing p139 'RAD TAN'); no user instruction to set RAD before running.",
+    "card_ids": [
+      "SD11B",
+      "SD11B-2"
+    ],
+    "hp97_manual_status": {
+      "manual": "97-standard.pdf",
+      "status_pdf_page": 139,
+      "same_as_hp67": true
+    }
+  },
+  "SD12A": {
+    "manual": "67-standard.pdf",
+    "title": "English-SI Conversions",
+    "listing_pdf_pages": [
+      140,
+      141
+    ],
+    "status_pdf_page": 141,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "One SET STATUS box (p141) covers both independent sides (p140 is the side-1 listing with registers only).",
+    "card_ids": [
+      "SD12A",
+      "SD12A-2"
+    ],
+    "hp97_manual_status": {
+      "manual": "97-standard.pdf",
+      "status_pdf_page": 141,
+      "same_as_hp67": true
+    }
+  },
+  "SD13A": {
+    "manual": "67-standard.pdf",
+    "title": "Arithmetic Teacher",
+    "listing_pdf_pages": [
+      144,
+      145
+    ],
+    "status_pdf_page": 145,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "card_ids": [
+      "SD13A",
+      "SD13A-2"
+    ],
+    "hp97_manual_status": {
+      "manual": "97-standard.pdf",
+      "status_pdf_page": 145,
+      "same_as_hp67": true
+    }
+  }
+}

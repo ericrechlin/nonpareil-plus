@@ -1,0 +1,34 @@
+{
+  "DIAG": {
+    "manual": "97-standard.pdf",
+    "title": "Diagnostic Program (HP-97 Rev C listing)",
+    "listing_pdf_pages": [
+      148,
+      149
+    ],
+    "status_pdf_page": 149,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "HP-97 edition differs from HP-67 edition: HP-97 box is all flags OFF, DEG, FIX 2 (HP-67 Rev D p149 is flags 0,3 ON, RAD, FIX 1). HP-97 instructions p92 ('Simply insert the card and press A') give no separate mode/flag instruction.",
+    "card_ids": [
+      "DIAG-1",
+      "DIAG-2"
+    ],
+    "manual_choice_note": "Archive Diagnostic is the HP-97-edition program (standard-identities/README: final result matches HP97, omits published RCL I slots 155/163), so the HP-97 Rev C box is used as expected status. The HP-67 Rev D Diagnostic box differs (p149): flags 0 and 3 ON, RAD, FIX n=1.",
+    "hp67_manual_status": {
+      "manual": "67-standard.pdf",
+      "status_pdf_page": 149,
+      "angle": "RAD",
+      "format": "FIX",
+      "digits": 1,
+      "flags_on": [
+        0,
+        3
+      ]
+    }
+  }
+}

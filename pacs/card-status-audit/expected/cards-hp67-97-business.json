@@ -1,0 +1,332 @@
+{
+  "BD01A": {
+    "manual": "67-business.pdf",
+    "listing_pdf_pages": [
+      100,
+      101
+    ],
+    "status_pdf_page": 101,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "BD02A": {
+    "manual": "67-business.pdf",
+    "listing_pdf_pages": [
+      102,
+      103
+    ],
+    "status_pdf_page": 103,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF p14 (Remarks): 'The calculator must be in FIX mode, as the program is dependent upon the display setting. To obtain 4 decimals of accuracy, the program card was recorded in FIX 4 mode. More or less accuracy may be obtained by changing the display setting from DSP 4 to DSP 5, DSP 6, DSP 2, etc.'"
+  },
+  "BD03A": {
+    "manual": "67-business.pdf",
+    "listing_pdf_pages": [
+      104,
+      105
+    ],
+    "status_pdf_page": 105,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "BD04A": {
+    "manual": "67-business.pdf",
+    "listing_pdf_pages": [
+      106,
+      107
+    ],
+    "status_pdf_page": 107,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF p23 (Remarks, optional): 'Iterative interest solutions are accurate to the number of significant figures of the display setting... changing the display setting from DSP 2 to DSP 3, DSP 4, DSP 5, etc. before calculating.' Not a required pre-run setting."
+  },
+  "BD05A": {
+    "manual": "67-business.pdf",
+    "listing_pdf_pages": [
+      108,
+      109
+    ],
+    "status_pdf_page": 109,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "BD06A": {
+    "manual": "67-business.pdf",
+    "listing_pdf_pages": [
+      110,
+      111
+    ],
+    "status_pdf_page": 111,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "BD07A": {
+    "manual": "67-business.pdf",
+    "listing_pdf_pages": [
+      112,
+      113
+    ],
+    "status_pdf_page": 113,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "BD08A": {
+    "manual": "67-business.pdf",
+    "listing_pdf_pages": [
+      114,
+      115
+    ],
+    "status_pdf_page": 115,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "BD09A": {
+    "manual": "67-business.pdf",
+    "listing_pdf_pages": [
+      116,
+      117
+    ],
+    "status_pdf_page": 117,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF p43 (Remarks, optional): same iterative-interest display-setting note as BD04 ('changing the display setting from DSP 2 to DSP 3, DSP 4, DSP 5, etc. before calculating'). Not a required pre-run setting."
+  },
+  "BD10A": {
+    "manual": "67-business.pdf",
+    "listing_pdf_pages": [
+      118,
+      119
+    ],
+    "status_pdf_page": 119,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "BD11A": {
+    "manual": "67-business.pdf",
+    "listing_pdf_pages": [
+      120,
+      121
+    ],
+    "status_pdf_page": 121,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "BD12A": {
+    "manual": "67-business.pdf",
+    "listing_pdf_pages": [
+      122,
+      123
+    ],
+    "status_pdf_page": 123,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "BD13A": {
+    "manual": "67-business.pdf",
+    "listing_pdf_pages": [
+      124,
+      125
+    ],
+    "status_pdf_page": 125,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "BD14A": {
+    "manual": "67-business.pdf",
+    "listing_pdf_pages": [
+      126,
+      127
+    ],
+    "status_pdf_page": 127,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "BD15A": {
+    "manual": "67-business.pdf",
+    "listing_pdf_pages": [
+      128,
+      129
+    ],
+    "status_pdf_page": 129,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "BD16A": {
+    "manual": "67-business.pdf",
+    "listing_pdf_pages": [
+      130,
+      131
+    ],
+    "status_pdf_page": 131,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "BD17A": {
+    "manual": "67-business.pdf",
+    "listing_pdf_pages": [
+      132,
+      133
+    ],
+    "status_pdf_page": 133,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "BD18A": {
+    "manual": "67-business.pdf",
+    "listing_pdf_pages": [
+      134,
+      135
+    ],
+    "status_pdf_page": 135,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "BD19A": {
+    "manual": "67-business.pdf",
+    "listing_pdf_pages": [
+      136,
+      137
+    ],
+    "status_pdf_page": 137,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "BD20A": {
+    "manual": "67-business.pdf",
+    "listing_pdf_pages": [
+      138,
+      139
+    ],
+    "status_pdf_page": 139,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "BD21A": {
+    "manual": "67-business.pdf",
+    "listing_pdf_pages": [
+      140,
+      141
+    ],
+    "status_pdf_page": 141,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "BD22A": {
+    "manual": "67-business.pdf",
+    "listing_pdf_pages": [
+      142,
+      143
+    ],
+    "status_pdf_page": 143,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  }
+}

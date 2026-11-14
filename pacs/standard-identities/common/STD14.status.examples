@@ -1,0 +1,14 @@
+# No published numerical flight example exists (manual PDF90-91).
+# Listing-derived zero-burn case: v(n)=-50-5n, h(n)=500-50n-2.5n*n.
+# INT(h)>0 fails atn8; terminal velocity=-90. Observe published timing separately.
+key A
+wait 50000000
+key RS
+expect -90.
+# Trailer: restore the manual SET STATUS (DEG FIX 2, flags 0-3 clear) before the ROM writes the card.
+fix 2
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

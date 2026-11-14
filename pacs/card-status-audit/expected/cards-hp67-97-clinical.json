@@ -1,0 +1,56 @@
+{
+  "CL01": {
+    "manual": "67-clinical.pdf",
+    "listing_pdf_pages": [
+      112,
+      113
+    ],
+    "status_pdf_page": 113,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF p8 (intro): 'When the program is loaded, a flag is set that causes all inputs and outputs of the program to be printed.' Print toggled off/on by an f-key per user instructions (PDF p19 steps 'To suppress printing of data and results, turn print function off' / 'To turn print function back on' -> 1.00).",
+    "note": "Flag 0 labelled 'Print' in the listing FLAGS column; card status sets it ON."
+  },
+  "CL02": {
+    "manual": "67-clinical.pdf",
+    "listing_pdf_pages": [
+      114,
+      115
+    ],
+    "status_pdf_page": 115,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF p8 (intro): 'When the program is loaded, a flag is set that causes all inputs and outputs of the program to be printed.' Print toggled off/on by an f-key per user instructions (PDF p23 steps 4-5: 'turn print function off' 0.00 / 'To turn print back on later' 1.00).",
+    "note": "Flag 0 labelled 'Print' in the listing FLAGS column; card status sets it ON."
+  },
+  "CL04": {
+    "manual": "67-clinical.pdf",
+    "listing_pdf_pages": [
+      118,
+      119
+    ],
+    "status_pdf_page": 119,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF p8 (intro): 'When the program is loaded, a flag is set that causes all inputs and outputs of the program to be printed.' Print toggled off/on by an f-key per user instructions (PDF p31 steps 4-5: 'To suppress printing of data...' / 'To turn print function back on' 1.00).",
+    "note": "Flag 0 labelled 'Print' in the listing FLAGS column; card status sets it ON."
+  }
+}

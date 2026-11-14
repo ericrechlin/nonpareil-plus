@@ -1,0 +1,41 @@
+# Primary manuals PDF77-79: exact algorithm plus25 printed function instructions.
+# Published PI/2 is entered as its exact10-digit ROM rounded value1.570796327.
+input 3
+key A
+expect 3.00
+input 0.5
+store 1
+fix 9
+input 3
+key ENTER
+input 0
+key ENTER
+input 1.570796327
+key D
+wait 50000000
+expect 1.685750251
+input 10
+key ENTER
+input 0
+key ENTER
+input 1.570796327
+key D
+wait 50000000
+expect 1.685750355
+fix 2
+input 2
+key A
+expect 2.00
+input 0.0049819
+store 2
+input 0.21
+key E
+wait 50000000
+expect 0.24
+# Trailer: restore the manual SET STATUS (DEG FIX 2, flags 0-3 clear) before the ROM writes the card.
+fix 2
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

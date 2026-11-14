@@ -1,0 +1,309 @@
+{
+  "MA01A": {
+    "manual": "67-math.pdf",
+    "listing_pdf_pages": [
+      106,
+      107
+    ],
+    "status_pdf_page": 107,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "MA02A": {
+    "manual": "67-math.pdf",
+    "listing_pdf_pages": [
+      108,
+      109
+    ],
+    "status_pdf_page": 109,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "MA03A": {
+    "manual": "67-math.pdf",
+    "listing_pdf_pages": [
+      110,
+      111
+    ],
+    "status_pdf_page": 111,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "MA04A": {
+    "manual": "67-math.pdf",
+    "listing_pdf_pages": [
+      112,
+      113
+    ],
+    "status_pdf_page": 113,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "MA05A": {
+    "manual": "67-math.pdf",
+    "listing_pdf_pages": [
+      114,
+      115
+    ],
+    "status_pdf_page": 115,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "MA06A": {
+    "manual": "67-math.pdf",
+    "listing_pdf_pages": [
+      116,
+      117
+    ],
+    "status_pdf_page": 117,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "note": "Flag 0 is labelled 'Print?' in the listing FLAGS column; card status sets it ON."
+  },
+  "MA07A": {
+    "manual": "67-math.pdf",
+    "listing_pdf_pages": [
+      118,
+      119
+    ],
+    "status_pdf_page": 119,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 1,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF p41 user instructions (optional step): 'To cause output of elements {a_ij} of matrix as they are keyed in, set flag 0.' Card status leaves flag 0 OFF.",
+    "card": "4x4 Matrix Setup card (sides MA07A, MA07A-2), listing L07-01/L07-02",
+    "note": "FIX 1 (n = 1) on the Setup card box, not 2; zoomed and the digit reads '1'."
+  },
+  "MA07A-3": {
+    "manual": "67-math.pdf",
+    "listing_pdf_pages": [
+      120,
+      121
+    ],
+    "status_pdf_page": 121,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "card": "4x4 Matrix Solutions card (sides MA07A-3, MA07A-4), listing L07-03/L07-04",
+    "note": "Second card of a two-card program; has its own SET STATUS box."
+  },
+  "MA08A": {
+    "manual": "67-math.pdf",
+    "listing_pdf_pages": [
+      122,
+      123
+    ],
+    "status_pdf_page": 123,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "MA09A": {
+    "manual": "67-math.pdf",
+    "listing_pdf_pages": [
+      124,
+      125
+    ],
+    "status_pdf_page": 125,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF p53 (example text): 'Note that x is assumed to be in radians. For safety, if you work mostly in degrees, it is good programming practice to set the angular mode to radians at the beginning of the routine' (user-keyed function under LBL 1). Card status is DEG."
+  },
+  "MA10A": {
+    "manual": "67-math.pdf",
+    "listing_pdf_pages": [
+      126,
+      127
+    ],
+    "status_pdf_page": 127,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "MA11A": {
+    "manual": "67-math.pdf",
+    "listing_pdf_pages": [
+      128,
+      129
+    ],
+    "status_pdf_page": 129,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF p60 (example 2, example-specific): 'The angular mode must be set to radians.' Card status is DEG."
+  },
+  "MA12A": {
+    "manual": "67-math.pdf",
+    "listing_pdf_pages": [
+      130,
+      131
+    ],
+    "status_pdf_page": 131,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "MA13A": {
+    "manual": "67-math.pdf",
+    "listing_pdf_pages": [
+      132,
+      133
+    ],
+    "status_pdf_page": 133,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF p67 Remarks: 'Degree mode is set when the card is loaded. However, any angular mode will work.'"
+  },
+  "MA14A": {
+    "manual": "67-math.pdf",
+    "listing_pdf_pages": [
+      134,
+      135
+    ],
+    "status_pdf_page": 135,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF p75: 'You may specify any angular mode (degree, radian, grad) after loading the card. When the card is loaded degree mode is set.'"
+  },
+  "MA15A": {
+    "manual": "67-math.pdf",
+    "listing_pdf_pages": [
+      136,
+      137
+    ],
+    "status_pdf_page": 137,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF p81 Remarks: 'Degree mode is set when the card is loaded. However the program will also work for radians and grads provided the appropriate mode is set after' loading."
+  },
+  "MA16A": {
+    "manual": "67-math.pdf",
+    "listing_pdf_pages": [
+      138,
+      139
+    ],
+    "status_pdf_page": 139,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF p89 Remarks: 'The program works in any angular mode. If in DEG mode, decimal degrees must be used. Note that the program sets DEG mode when read in.'"
+  },
+  "MA17A": {
+    "manual": "67-math.pdf",
+    "listing_pdf_pages": [
+      140,
+      141
+    ],
+    "status_pdf_page": 141,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  },
+  "MA18A": {
+    "manual": "67-math.pdf",
+    "listing_pdf_pages": [
+      142,
+      143
+    ],
+    "status_pdf_page": 143,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF p98: erf/erfc series accuracy is controlled by the display setting ('If the display is set at DSP 6 ... the program will halt when two successive terms ... are equal when rounded to 6 places'); alternatively N may be keyed on a key and the program sets the display itself. Suggests DSP 9 for x<=3, DSP 6 for x>3. Optional."
+  },
+  "MA19A": {
+    "manual": "67-math.pdf",
+    "listing_pdf_pages": [
+      144,
+      145
+    ],
+    "status_pdf_page": 145,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null
+  }
+}
