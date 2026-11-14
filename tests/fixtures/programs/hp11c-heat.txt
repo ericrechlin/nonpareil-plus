@@ -1,0 +1,13 @@
+model: 11c
+title: Heat loss for a temperature difference
+source: HP-11C Owner's Handbook, "Your HP-11C: A Problem Solver", page 12
+source: https://literature.hpcalc.org/community/hp11c-oh-en.pdf (PDF page 14)
+001-  f LBL A    42,21,11
+002-  3          3
+003-  0          0
+004-  *          20
+005-  .          48
+006-  4          4
+007-  7          7
+008-  *          20
+009-  g RTN      43 32

@@ -1,0 +1,9 @@
+model: 11c
+source: HP-11C Owner's Handbook, page 13 (PDF page 15)
+keys: 15 f A  => 211.5000
+keys: 18 f A  => 253.8000
+keys: 10 f A  => 141.0000
+keys: 12 f A  => 169.2000
+keys: 14 f A  => 197.4000
+keys: 16 f A  => 225.6000
+keys: 20 f A  => 282.0000

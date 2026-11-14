@@ -1,0 +1,16 @@
+model: 33e
+title: Increase in volume of a spherical balloon
+source: HP-33E Owner's Handbook, Simple Programming, page 34
+source: https://literature.hpcalc.org/community/hp33e-oh-en.pdf (PDF page 38)
+01- ENTER       31
+02- 3           3
+03- f y^x       14 3
+04- x<>y        21
+05- 3           3
+06- f y^x       14 3
+07- -           41
+08- g pi        15 73
+09- *           61
+10- 6           6
+11- /           71
+12- GTO 00      13 00

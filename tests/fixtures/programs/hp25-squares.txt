@@ -1,0 +1,12 @@
+model: 25
+title: Squares of consecutive whole numbers (unconditional branch)
+source: HP-25 Owner's Handbook, 00025-90001 Rev. H (October 1977), Section 5, page 89
+source: https://literature.hpcalc.org/community/hp25-oh-en.pdf (PDF page 93)
+01  0           00
+02  STO 1       23 01
+03  RCL 1       24 01
+04  g x^2       15 02
+05  f PAUSE     14 74
+06  1           01
+07  STO + 1     23 51 01
+08  GTO 03      13 03

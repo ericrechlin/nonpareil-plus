@@ -1,0 +1,15 @@
+model: 25
+title: Increase in volume of a spherical balloon
+source: HP-25 Owner's Handbook, 00025-90001 Rev. H (October 1977), Section 5, page 80
+source: https://literature.hpcalc.org/community/hp25-oh-en.pdf (PDF page 84)
+01  ENTER       31
+02  3           03
+03  f y^x       14 03    # cube the new diameter
+04  x<>y        21
+05  3           03
+06  f y^x       14 03    # cube the original diameter
+07  -           41
+08  g pi        15 73
+09  *           61
+10  6           06
+11  /           71

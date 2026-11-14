@@ -1,0 +1,13 @@
+model: 15c
+title: Falling time from a height (Eiffel Tower)
+source: HP-15C Owner's Handbook, 00015-90001 (November 1985), "The HP-15C: A Problem Solver", page 15
+source: https://literature.hpcalc.org/community/hp15c-oh-en.pdf (PDF page 17)
+001-  f LBL A    42,21,11
+002-  2          2
+003-  *          20
+004-  9          9
+005-  .          48
+006-  8          8
+007-  /          10
+008-  sqrt       11
+009-  g RTN      43 32
