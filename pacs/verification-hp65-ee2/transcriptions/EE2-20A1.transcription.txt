@@ -1,0 +1,103 @@
+# EE2-20A1, printed p125 (PDF p127). # Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+23 | LBL
+11 | A
+01 | 1
+01 | 1
+35 23 | g x=y
+22 | GTO
+01 | 1
+44 | CLX
+01 | 1
+02 | 2
+35 23 | g x=y
+22 | GTO
+02 | 2
+44 | CLX
+02 | 2
+01 | 1
+35 23 | g x=y
+22 | GTO
+03 | 3
+35 09 | g R↑
+33 08 | STO 8
+35 09 | g R↑
+33 04 | STO 4
+84 | R/S
+23 | LBL
+01 | 1
+35 09 | g R↑
+33 05 | STO 5
+35 09 | g R↑
+33 01 | STO 1
+84 | R/S
+23 | LBL
+02 | 2
+35 09 | g R↑
+33 06 | STO 6
+--
+35 09 | g R↑
+33 02 | STO 2
+84 | R/S
+23 | LBL
+03 | 3
+35 09 | g R↑
+33 07 | STO 7
+35 09 | g R↑
+33 03 | STO 3
+84 | R/S
+23 | LBL
+12 | B
+34 05 | RCL 5
+34 08 | RCL 8
+61 | +
+01 | 1
+32 | f-1
+01 | R>P
+34 01 | RCL 1
+34 04 | RCL 4
+71 | x
+71 | x
+35 07 | g x<>y
+35 00 | g LST X
+71 | x
+34 02 | RCL 2
+34 03 | RCL 3
+71 | x
+33 | STO
+09 | 9
+44 | CLX
+34 06 | RCL 6
+34 07 | RCL 7
+61 | +
+34 | RCL
+--
+09 | 9
+33 07 | STO 7
+44 | CLX
+01 | 1
+32 | f-1
+01 | R>P
+33 06 | STO 6
+35 08 | g R↓
+34 07 | RCL 7
+71 | x
+35 00 | g LST X
+33 | STO
+71 | x
+06 | 6
+44 | CLX
+34 06 | RCL 6
+35 08 | g R↓
+51 | -
+35 08 | g R↓
+51 | -
+42 | CHS
+35 09 | g R↑
+35 07 | g x<>y
+31 | f
+01 | R>P
+33 06 | STO 6
+35 07 | g x<>y
+33 07 | STO 7
+84 | R/S
+35 01 | g NOP

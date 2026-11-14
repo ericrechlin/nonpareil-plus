@@ -1,0 +1,103 @@
+# EE2-21A, printed p128 (PDF p130). # Printed columns are KEYS | CODE; transcribed as CODE | KEYS. Column 2 row 3 is printed KEYS "0" with CODE "09"; kept verbatim (resolution recorded in inventory.json).
+34 06 | RCL 6
+34 07 | RCL 7
+34 05 | RCL 5
+42 | CHS
+34 01 | RCL 1
+35 08 | g R↓
+61 | +
+35 08 | g R↓
+71 | x
+35 09 | g R↑
+35 07 | g x<>y
+32 | f-1
+01 | R>P
+35 07 | g x<>y
+34 08 | RCL 8
+34 04 | RCL 4
+32 | f-1
+01 | R>P
+35 08 | g R↓
+51 | -
+35 08 | g R↓
+51 | -
+35 09 | g R↑
+35 07 | g x<>y
+31 | f
+01 | R>P
+84 | R/S
+01 | 1
+00 | 0
+81 | ÷
+32 | f-1
+08 | LOG
+34 03 | RCL 3
+32 | f-1
+09 | √x
+--
+81 | ÷
+33 | STO
+09 | 0
+35 | g
+04 | 1/x
+23 | LBL
+01 | 1
+34 06 | RCL 6
+32 | f-1
+09 | √x
+51 | -
+34 04 | RCL 4
+32 | f-1
+09 | √x
+61 | +
+81 | ÷
+23 | LBL
+02 | 2
+84 | R/S
+35 07 | g x<>y
+22 | GTO
+02 | 2
+23 | LBL
+12 | B
+34 | RCL
+09 | 9
+34 02 | RCL 2
+71 | x
+34 03 | RCL 3
+71 | x
+41 | ENTER
+41 | ENTER
+34 06 | RCL 6
+32 | f-1
+09 | √x
+--
+34 01 | RCL 1
+32 | f-1
+09 | √x
+51 | -
+34 04 | RCL 4
+32 | f-1
+09 | √x
+51 | -
+01 | 1
+61 | +
+34 02 | RCL 2
+81 | ÷
+34 03 | RCL 3
+81 | ÷
+51 | -
+71 | x
+01 | 1
+61 | +
+31 | f
+09 | √x
+34 | RCL
+09 | 9
+81 | ÷
+35 00 | g LST X
+35 | g
+04 | 1/x
+22 | GTO
+01 | 1
+35 01 | g NOP
+35 01 | g NOP

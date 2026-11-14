@@ -1,0 +1,31 @@
+# Published EE2 printed page [71]; scan-checked keystrokes. Cards 20A1, 20A2, 20A3, then the printed chain into EE2-04A
+# (verified program 04) with the printed rounded values keyed as shown.
+card pacs/cards-hp65-ee2/EE2-20A1.prog
+keys 63 54 42 41 83 73 52 52 41 72 72 11 54 74 41 83 82 52 53 41 72 73 11 64 62 41 72 83 54 73 41 73 72 11 74 72 42 41 83 53 62 53 41 73 73 11
+keys 12
+expect -64.83
+card pacs/cards-hp65-ee2/EE2-20A2.prog
+keys 11
+expect 1.03
+keys 12
+expect 12.81
+card pacs/cards-hp65-ee2/EE2-20A3.prog
+keys 11
+expect 0.73
+keys 84
+expect 135.44
+keys 12
+expect 0.95
+keys 84
+expect 33.85
+card pacs/cards-hp65-ee2/EE2-04A.prog
+keys 63 82 11 72 74 63 83 62 62 41 83 52 74 13 12
+keys 32 72
+expect 9.08
+keys 84
+expect 19.91
+keys 74 74 83 53 63 41 83 54 63 13 12
+keys 32 72
+expect 15.02
+keys 84
+expect 163.05

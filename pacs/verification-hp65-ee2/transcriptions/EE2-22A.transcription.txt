@@ -1,0 +1,103 @@
+# EE2-22A, printed p129 (PDF p131). # Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+23 | LBL
+12 | B
+32 | f-1
+01 | R>P
+35 08 | g R↓
+51 | -
+35 08 | g R↓
+51 | -
+35 09 | g R↑
+35 07 | g x<>y
+31 | f
+01 | R>P
+24 | RTN
+23 | LBL
+13 | C
+35 08 | g R↓
+61 | +
+35 08 | g R↓
+71 | x
+35 09 | g R↑
+35 07 | g x<>y
+32 | f-1
+01 | R>P
+35 07 | g x<>y
+24 | RTN
+23 | LBL
+14 | D
+34 02 | RCL 2
+34 03 | RCL 3
+71 | x
+34 04 | RCL 4
+23 | LBL
+01 | 1
+32 | f-1
+09 | √x
+--
+34 06 | RCL 6
+32 | f-1
+09 | √x
+51 | -
+81 | ÷
+23 | LBL
+02 | 2
+84 | R/S
+35 07 | g x<>y
+22 | GTO
+02 | 2
+23 | LBL
+11 | A
+34 06 | RCL 6
+34 07 | RCL 7
+34 08 | RCL 8
+42 | CHS
+34 04 | RCL 4
+13 | C
+34 05 | RCL 5
+34 01 | RCL 1
+12 | B
+34 01 | RCL 1
+22 | GTO
+01 | 1
+23 | LBL
+13 | C
+34 06 | RCL 6
+34 07 | RCL 7
+34 05 | RCL 5
+42 | CHS
+34 01 | RCL 1
+13 | C
+34 08 | RCL 8
+34 04 | RCL 4
+--
+12 | B
+34 04 | RCL 4
+22 | GTO
+01 | 1
+23 | LBL
+12 | B
+34 02 | RCL 2
+34 03 | RCL 3
+71 | x
+34 01 | RCL 1
+22 | GTO
+01 | 1
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

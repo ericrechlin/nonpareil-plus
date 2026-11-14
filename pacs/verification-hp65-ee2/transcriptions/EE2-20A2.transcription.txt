@@ -1,0 +1,103 @@
+# EE2-20A2, printed p126 (PDF p128). # Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+34 03 | RCL 3
+32 | f-1
+09 | √x
+31 | f
+08 | LOG
+01 | 1
+00 | 0
+71 | x
+51 | -
+24 | RTN
+23 | LBL
+11 | A
+34 06 | RCL 6
+32 | f-1
+09 | √x
+41 | ENTER
+41 | ENTER
+01 | 1
+51 | -
+34 01 | RCL 1
+32 | f-1
+09 | √x
+51 | -
+34 04 | RCL 4
+32 | f-1
+09 | √x
+61 | +
+42 | CHS
+41 | ENTER
+44 | CLX
+35 23 | g x=y
+01 | 1
+35 01 | g NOP
+61 | +
+35 | g
+--
+06 | ABS
+35 00 | g LST X
+81 | ÷
+35 09 | g R↑
+01 | 1
+61 | +
+34 01 | RCL 1
+32 | f-1
+09 | √x
+51 | -
+34 04 | RCL 4
+32 | f-1
+09 | √x
+51 | -
+02 | 2
+81 | ÷
+34 02 | RCL 2
+34 03 | RCL 3
+71 | x
+35 | g
+06 | ABS
+81 | ÷
+33 | STO
+09 | 9
+24 | RTN
+23 | LBL
+12 | B
+11 | A
+41 | ENTER
+71 | x
+35 00 | g LST X
+35 07 | g x<>y
+01 | 1
+51 | -
+31 | f
+--
+09 | √x
+35 07 | g x<>y
+35 08 | g R↓
+71 | x
+42 | CHS
+35 09 | g R↑
+61 | +
+34 03 | RCL 3
+71 | x
+34 02 | RCL 2
+81 | ÷
+35 | g
+06 | ABS
+31 | f
+08 | LOG
+01 | 1
+00 | 0
+71 | x
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
