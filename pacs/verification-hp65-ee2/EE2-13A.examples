@@ -1,0 +1,8 @@
+# Published EE2 printed page [48]; scan-checked keystrokes (iterative; extra wait for regula falsi).
+card pacs/cards-hp65-ee2/EE2-13A.prog
+keys 63 11
+wait 30000000
+expect 1.41
+keys 72 82 82 82 11
+wait 30000000
+expect 2.40

@@ -1,0 +1,103 @@
+# EE2-18A, printed p123 (PDF p125). # Printed columns are KEYS | CODE; transcribed as CODE | KEYS. Column 2 has one printed row with no glyph in either column (after R/S, before RCL 9); it is kept verbatim as BLANK (no step).
+23 | LBL
+11 | A
+34 03 | RCL 3
+32 | f-1
+09 | √x
+15 | E
+84 | R/S
+01 | 1
+34 01 | RCL 1
+32 | f-1
+09 | √x
+51 | -
+35 | g
+04 | 1/x
+15 | E
+84 | R/S
+61 | +
+01 | 1
+34 04 | RCL 4
+32 | f-1
+09 | √x
+51 | -
+35 | g
+04 | 1/x
+15 | E
+84 | R/S
+61 | +
+84 | R/S
+23 | LBL
+12 | B
+01 | 1
+00 | 0
+81 | ÷
+32 | f-1
+08 | LOG
+--
+33 07 | STO 7
+34 01 | RCL 1
+23 | LBL
+02 | 2
+33 | STO
+09 | 9
+71 | x
+01 | 1
+34 07 | RCL 7
+34 | RCL
+09 | 9
+32 | f-1
+09 | √x
+71 | x
+61 | +
+33 06 | STO 6
+81 | ÷
+84 | R/S
+BLANK
+34 | RCL
+09 | 9
+32 | f-1
+09 | √x
+01 | 1
+51 | -
+34 07 | RCL 7
+71 | x
+01 | 1
+61 | +
+31 | f
+09 | √x
+34 06 | RCL 6
+81 | ÷
+84 | R/S
+23 | LBL
+--
+13 | C
+01 | 1
+00 | 0
+81 | ÷
+32 | f-1
+08 | LOG
+33 07 | STO 7
+34 04 | RCL 4
+22 | GTO
+02 | 2
+23 | LBL
+15 | E
+31 | f
+08 | LOG
+01 | 1
+00 | 0
+71 | x
+24 | RTN
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

@@ -1,0 +1,7 @@
+# Published EE2 printed page [37]; scan-checked keystrokes.
+card pacs/cards-hp65-ee2/EE2-09A.prog
+keys 72 73 43 64 11 14
+expect 24.98
+# Example 2: 3.34 x 10^-10 reads 0.00 in FIX 2; DSP 2 (display only) shows it.
+keys 72 82 43 42 73 14 12 21 73
+expect 3.34-10

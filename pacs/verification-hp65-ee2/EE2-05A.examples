@@ -1,0 +1,16 @@
+# Published EE2 printed page [22]; scan-checked keystrokes. C displays v_r (0.99, not printed); the printed Z_c follows R/S, as p21 step 4 directs.
+card pacs/cards-hp65-ee2/EE2-05A1.prog
+keys 72 83 54 11 72 83 54 12 72 83 82 74 73 13
+keys 84
+expect 125.31
+# Example 2: cards 1, 2, 3. The final 1.64 x 10^-3 dB/cm reads 0.00 in FIX 2; DSP 2 (scientific, display only) shows it.
+card pacs/cards-hp65-ee2/EE2-05A1.prog
+keys 72 83 54 11 72 83 54 12 72 83 82 74 73 13
+keys 84
+expect 125.31
+card pacs/cards-hp65-ee2/EE2-05A2.prog
+keys 83 82 82 73 63 62 11
+expect 0.65
+card pacs/cards-hp65-ee2/EE2-05A3.prog
+keys 72 83 52 43 42 64 11 74 82 43 54 12 21 73
+expect 1.64-03

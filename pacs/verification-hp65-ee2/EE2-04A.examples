@@ -1,0 +1,11 @@
+# Published EE2 printed page [16]; scan-checked keystrokes.
+card pacs/cards-hp65-ee2/EE2-04A.prog
+keys 63 82 11 74 52 41 64 73 12 13
+expect 0.35
+keys 84
+expect 70.19
+keys 52 73 11 52 41 83 63 13 12
+keys 32 72
+expect 209.75
+keys 84
+expect 34.08

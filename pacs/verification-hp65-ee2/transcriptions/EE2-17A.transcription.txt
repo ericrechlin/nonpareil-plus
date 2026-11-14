@@ -1,0 +1,103 @@
+# EE2-17A, printed p122 (PDF p124). # Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+41 | ENTER
+41 | ENTER
+01 | 1
+01 | 1
+35 23 | g x=y
+22 | GTO
+01 | 1
+44 | CLX
+01 | 1
+02 | 2
+35 23 | g x=y
+22 | GTO
+02 | 2
+44 | CLX
+02 | 2
+01 | 1
+35 23 | g x=y
+22 | GTO
+03 | 3
+35 09 | g R↑
+33 04 | STO 4
+24 | RTN
+23 | LBL
+01 | 1
+35 09 | g R↑
+33 01 | STO 1
+24 | RTN
+23 | LBL
+02 | 2
+35 09 | g R↑
+33 02 | STO 2
+24 | RTN
+23 | LBL
+03 | 3
+35 09 | g R↑
+--
+33 03 | STO 3
+24 | RTN
+23 | LBL
+12 | B
+34 01 | RCL 1
+34 02 | RCL 2
+71 | x
+34 03 | RCL 3
+71 | x
+34 04 | RCL 4
+71 | x
+01 | 1
+34 01 | RCL 1
+32 | f-1
+09 | √x
+51 | -
+01 | 1
+34 04 | RCL 4
+32 | f-1
+09 | √x
+51 | -
+71 | x
+33 06 | STO 6
+81 | ÷
+33 07 | STO 7
+24 | RTN
+23 | LBL
+13 | C
+34 03 | RCL 3
+32 | f-1
+09 | √x
+34 06 | RCL 6
+81 | ÷
+23 | LBL
+15 | E
+--
+31 | f
+08 | LOG
+01 | 1
+00 | 0
+71 | x
+24 | RTN
+23 | LBL
+14 | D
+34 07 | RCL 7
+23 | LBL
+04 | 4
+01 | 1
+61 | +
+32 | f-1
+09 | √x
+35 | g
+04 | 1/x
+15 | E
+13 | C
+61 | +
+84 | R/S
+34 07 | RCL 7
+42 | CHS
+22 | GTO
+04 | 4
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

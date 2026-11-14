@@ -1,0 +1,14 @@
+# Published EE2 printed pages [55, 56]; scan-checked keystrokes. C ends in flashing zeros (not asserted); per the p55 note
+# ('flashing zeroes will occur. Simply press R/S and continue') R/S is pressed to clear them before D. The ROM consumes that key
+# to stop the flash (logs/EE2-16A-flash-probe.log shows D pressed directly is consumed the same way).
+card pacs/cards-hp65-ee2/EE2-16A.prog
+keys 72 54 41 54 11 82 41 63 82 12 13
+keys 84
+keys 14
+expect 23.43
+keys 84
+expect -38.21
+keys 14
+expect -23.43
+keys 84
+expect 0.21

@@ -1,0 +1,9 @@
+# Published EE2 printed page [28]; scan-checked keystrokes. Example 1 only: example 2 (p29) chains cards EE2-05A1/05A3 of excluded program 05.
+card pacs/cards-hp65-ee2/EE2-06A1.prog
+keys 73 43 54 11 83 53 63 41 63 63 12 74 83 63 13 72 83 73 64 64 62 14 83 82 82 82 82 62 72 53 52 15
+expect 1.26
+card pacs/cards-hp65-ee2/EE2-06A3.prog
+keys 74 82 42 41 52 63 11 21 83 62
+expect 48.0078
+keys 84
+expect 28.4799

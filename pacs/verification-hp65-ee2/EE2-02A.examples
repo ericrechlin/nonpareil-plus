@@ -1,0 +1,11 @@
+# Published EE2 printed page [9]; scan-checked keystrokes. The printed outputs have three decimals (the display left at DSP .3 by the preceding EE2-01 example); DSP . 3 is keyed first on this fresh instance.
+card pacs/cards-hp65-ee2/EE2-02A.prog
+keys 21 83 74
+keys 72 83 82 64 41 72 83 72 72 11 72 83 73 41 72 83 73 63 12 74 13 14
+expect 0.090
+keys 84
+expect -0.089
+keys 63 82 13 14
+expect 0.087
+keys 84
+expect -0.086

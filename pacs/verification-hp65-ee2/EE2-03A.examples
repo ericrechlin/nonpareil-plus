@@ -1,0 +1,9 @@
+# Published EE2 printed page [12]; scan-checked.
+card pacs/cards-hp65-ee2/EE2-03A.prog
+keys 64 11
+expect 2.00
+# Example 2 (SWR 5 -> mismatch loss). The printed keystrokes '5 A E B E D' begin with A (dB->sigma) and give 0.35 on the ROM
+# (logs/EE2-03A-example2-keystroke-probe.log). The p12 instruction table converts sigma->rho with E B and rho->M.L. with E D;
+# that documented path is keyed here. The program is unchanged.
+keys 63 15 12 15 14
+expect 2.55

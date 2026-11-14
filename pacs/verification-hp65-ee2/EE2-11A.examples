@@ -1,0 +1,26 @@
+# Published EE2 printed page [44]; scan-checked keystrokes. The final printed 'flashing zeroes' state is not asserted.
+card pacs/cards-hp65-ee2/EE2-11A.prog
+keys 83 63 41 74 83 63 11 64 41 52 12 52 41 63 13 14
+expect -1.01
+keys 15 51
+expect 2.00
+keys 84
+expect -1.02
+keys 15 51
+expect -3.00
+keys 84
+expect -2.03
+keys 15 51
+expect -1.00
+keys 84
+expect -3.04
+keys 15 51
+expect 1.00
+keys 84
+expect -4.05
+keys 15 51
+expect 3.00
+keys 84
+expect -4.06
+keys 15 51
+expect -2.00

@@ -1,0 +1,103 @@
+# EE2-06A1, printed p109 (PDF p111). # Printed columns are KEYS | CODE; transcribed as CODE | KEYS.
+43 | EEX
+01 | 1
+00 | 0
+81 | ÷
+02 | 2
+71 | x
+35 | g
+02 | π
+71 | x
+33 08 | STO 8
+84 | R/S
+23 | LBL
+12 | B
+33 01 | STO 1
+35 07 | g x<>y
+33 02 | STO 2
+84 | R/S
+23 | LBL
+13 | C
+02 | 2
+71 | x
+03 | 3
+34 02 | RCL 2
+71 | x
+33 03 | STO 3
+81 | ÷
+33 07 | STO 7
+84 | R/S
+23 | LBL
+14 | D
+34 03 | RCL 3
+71 | x
+34 01 | RCL 1
+81 | ÷
+33 05 | STO 5
+--
+84 | R/S
+23 | LBL
+15 | E
+34 01 | RCL 1
+71 | x
+33 | STO
+71 | x
+03 | 3
+34 08 | RCL 8
+34 05 | RCL 5
+31 | f
+01 | R>P
+31 | f
+09 | √x
+33 05 | STO 5
+35 07 | g x<>y
+02 | 2
+81 | ÷
+33 06 | STO 6
+34 08 | RCL 8
+34 03 | RCL 3
+31 | f
+01 | R>P
+31 | f
+09 | √x
+33 03 | STO 3
+35 07 | g x<>y
+02 | 2
+81 | ÷
+33 08 | STO 8
+34 06 | RCL 6
+61 | +
+33 04 | STO 4
+34 06 | RCL 6
+34 08 | RCL 8
+--
+51 | -
+33 02 | STO 2
+34 05 | RCL 5
+34 03 | RCL 3
+81 | ÷
+33 | STO
+71 | x
+01 | 1
+34 05 | RCL 5
+34 03 | RCL 3
+71 | x
+33 | STO
+71 | x
+07 | 7
+84 | R/S
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP
+35 01 | g NOP

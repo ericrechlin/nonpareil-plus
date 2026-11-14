@@ -1,0 +1,35 @@
+# Published EE2 printed page [62]; scan-checked keystrokes. The keystroke column prints '12' for rho01 at 1 dB;
+# the results table on the same page gives .20, which is asserted (the keystroke-column value is a misprint).
+card pacs/cards-hp65-ee2/EE2-18A.prog
+keys 83 63 72 33 72 72 83 62 33 74 83 64 33 62 11
+expect 2.92
+keys 84
+expect 1.31
+keys 84
+expect 1.94
+keys 84
+expect 6.17
+keys 82 12
+expect 0.40
+keys 84
+expect 0.40
+keys 83 63 12
+expect 0.44
+keys 84
+expect 0.32
+keys 72 12
+expect 0.48
+keys 84
+expect 0.20
+keys 82 13
+expect 0.44
+keys 84
+expect 0.44
+keys 83 63 13
+expect 0.48
+keys 84
+expect 0.38
+keys 72 13
+expect 0.52
+keys 84
+expect 0.30

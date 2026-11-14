@@ -1,0 +1,9 @@
+# Published EE2 printed page [31]; scan-checked keystrokes. Scientific displays compact to mantissa+exponent (1.9110 = 1.91 x 10^10).
+card pacs/cards-hp65-ee2/EE2-07A.prog
+keys 83 72 63 12 83 74 63 13 72 14 11 21 73
+expect 1.9110
+keys 83 72 63 12 83 74 63 13 73 83 52 14 11 21 73
+expect 1.1610
+# Example 3 prints fixed 0.49; DSP . 2 restores the fixed format left as scientific by examples 1-2 (display only).
+keys 21 83 73 72 63 43 54 11 83 72 63 12 72 14 13
+expect 0.49

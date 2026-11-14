@@ -1,0 +1,4 @@
+# Published EE2 printed page [47]; scan-checked keystrokes.
+card pacs/cards-hp65-ee2/EE2-12A.prog
+keys 72 83 52 52 62 41 82 11
+expect -8.99
