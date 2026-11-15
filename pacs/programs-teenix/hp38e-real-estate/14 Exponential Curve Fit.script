@@ -1,0 +1,26 @@
+model: 38e
+source: HP-37E & HP-38E/38C Real Estate Applications 00038-90024 Rev. C, book page 51 (PDF page 53): stock prices 52 1/2, 55 1/4, 61 at the end of years 1, 2, 4 (the table on page 49), projected to year 5; the book's keystrokes for the HP-38E program on page 50 (PDF page 52); f ALL = f CLx, g GTO 06 = g 7 06
+# (the keystroke-only procedure on page 49 does not use the program and is not transcribed)
+# "wait: 1" after a check or after a program run lets it settle so the next key is not taken as a stop key
+keys: f CLx
+keys: 52.5 ENTER 1 R/S
+wait: 1
+keys: 55.25 ENTER 2 R/S
+wait: 1
+keys: 61 ENTER 4 R/S
+wait: 1
+# correlation coefficient, A, B, effective growth rate, projected price for year 5
+keys: g 7 06 R/S
+keys:  => 1.00
+wait: 1
+keys: R/S
+keys:  => 49.96
+wait: 1
+keys: R/S
+keys:  => 0.05
+wait: 1
+keys: R/S
+keys:  => 0.05
+wait: 1
+keys: 5 R/S
+keys:  => 64.14

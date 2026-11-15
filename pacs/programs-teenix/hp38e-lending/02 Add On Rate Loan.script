@@ -1,0 +1,7 @@
+model: 38e
+source: HP-37E & HP-38E/38C Lending, Savings and Leasing Applications, 00038-90025 Rev. D, book page 15 (PDF page 17): Example 1, keystrokes as printed; Payment switch END (the power-on position); CL FIN = f CHS
+keys: f CHS 36 STO 0 6.75 STO 1 1 STO 2 3100 STO 3
+keys: R/S  => -107.42
+keys: R/S  => 116.02
+keys: R/S  => -651.10
+keys: R/S  => 12.39

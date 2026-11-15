@@ -1,4 +1,7 @@
-; 38E model-specific firmware, uses 1820-2162 CPU ROM
+; 38E model-specific firmware, uses 1820-2122 CPU ROM (as the 37E): it is
+; assembled against 1820-2122.inc (against 1820-2162.inc it has undefined
+; symbols), 38e.ncd.tmpl loads 1820-2122.obj, and the resulting image equals
+; the historical ncd/38e/38e.rom word for word, CPU ROM included.
 ; Copyright 2022 Eric Smith <spacewar@gmail.com>
 ; SPDX-License-Identifier: GPL-3.0-only
 

@@ -1,0 +1,40 @@
+model: 38e
+source: HP-38E/38C Personal Finance Applications 00038-90052 Rev. B, book pages 16-18 (PDF pages 18-20): pension fund worth $9,050 on 7/01/1977, seven transactions from 1/01/1972 to 7/01/1976 (listed on page 17); the book's keystrokes, Date Format switch at M.DY (switch 1 position 1, the power-on position); f CLEAR ALL = f CLx, g GTO 18 = g 7 18, g LN = g % (the LN key is g over %)
+# "wait: 1" after a check lets a stopped program settle so the next key is not taken as a stop key
+switch: 1 1
+keys: f CLx  => 0.00
+keys: 7.011977 PMT  => 7.01
+keys: 9050 FV  => 9,050.00
+keys: .1 i  => 0.10
+keys: 2 n  => 2.00
+keys: 4150 PV  => 4,150.00
+keys: 1.011972 R/S  => 4,150.06
+wait: 1
+keys: 2005 PV  => 2,005.00
+keys: 1.011973 R/S  => 2,005.04
+wait: 1
+keys: 950 CHS PV  => -950.00
+keys: 1.011974 R/S  => -950.03
+wait: 1
+keys: 3111 CHS PV  => -3,111.00
+keys: 1.011975 R/S  => -3,111.02
+wait: 1
+keys: 2000 PV  => 2,000.00
+keys: 10.011975 R/S  => 2,000.02
+wait: 1
+keys: 2005 PV  => 2,005.00
+keys: 1.011976 R/S  => 2,005.01
+wait: 1
+keys: 1000 PV  => 1,000.00
+keys: 7.011976 R/S  => 1,000.01
+wait: 1
+# the differences between approximations (-.04 ... -0.00000001) show only during PSE and are not checked;
+# the search runs 90-120 emulated seconds (measured on the 38c model) before it stops on the result
+keys: g 7 18 R/S
+wait: 300
+keys:  => 5.90
+# annual percentage rate from the continuous rate
+keys: RCL i  => 0.06
+keys: 1 +  => 1.06
+keys: g %  => 0.06
+keys: 100 ×  => 5.73

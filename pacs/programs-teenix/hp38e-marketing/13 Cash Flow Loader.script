@@ -1,0 +1,34 @@
+model: 38e
+source: HP-37E & HP-38E/38C Marketing and Forecasting Applications, 00038-90049 (May 1979), book pages 57-58 (PDF pages 59-60): Example, keystrokes as printed; f ALL = f CLx, f IRR = f FV, f NPV = f PV, g GTO nn = g 7 n n
+keys: f CLx  => 0.00
+keys: 50000 CHS R/S  => -50,000.00
+keys: 9000 ENTER 5 R/S  => 1.00
+keys: 7500 ENTER 4 R/S  => 2.00
+keys: 6000 ENTER 4 R/S  => 3.00
+keys: 7500 ENTER 3 R/S  => 4.00
+keys: 5000 ENTER 7 R/S  => 5.00
+# IRR runs for more than 30 emulated seconds (blank display): wait before the check
+keys: f FV
+wait: 180
+keys:  => 15.27
+keys: f PV
+wait: 30
+keys:  => 0.00001
+keys: 7000 STO 3  => 7,000.00
+keys: 5 ENTER 3  => 3.
+keys: g 7 0 9 R/S  => 5.00
+# Review (page 58): each R/S pauses on a cash flow and its count, then stops on the next group number.
+# The paused values (5000.00 [sic], 7.00; 7,500.00, 3.00; 7,000.00, 5.00; 0.00, -50,000.00) cannot be checked.
+keys: g 7 1 6 R/S  => 5.00
+keys: R/S  => 4.00
+keys: R/S  => 3.00
+# The book prints "etc." for the remaining groups; per instruction 9 on page 57, R/S is pressed until the
+# program halts with the total number of cash flows (stops on 2.00 and 1.00 are not printed: waits only)
+keys: R/S
+wait: 6
+keys: R/S
+wait: 6
+keys: R/S  => 5.00
+keys: f FV
+wait: 180
+keys:  => 15.69

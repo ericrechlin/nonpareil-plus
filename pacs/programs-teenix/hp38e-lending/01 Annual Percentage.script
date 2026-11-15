@@ -1,0 +1,5 @@
+model: 38e
+source: HP-37E & HP-38E/38C Lending, Savings and Leasing Applications, 00038-90025 Rev. D, book page 6 (PDF page 8): Example 1 (from book page 5) run with the program, keystrokes as printed on page 6; Payment switch END (the power-on position); f FIN (CLEAR FIN) = f CHS
+keys: f CHS 30 ENTER 9 ENTER 50000 R/S  => -402.31
+# 49,000.00 (actual loan amount) is shown only during a PAUSE: not checked
+keys: 2 R/S  => 9.23
