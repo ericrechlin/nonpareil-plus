@@ -1,0 +1,85 @@
+model: 19c
+title: Belt Length
+source: HP-19C/HP-29C Solutions: Mechanical Engineering, 00029-90013; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cCMecEng.zip (SHA-256 445fd979b429399e13c1194bfd1b2fe161fc9c86b9f752fbb52cce441e1cfade)
+source: member 05 Belt Length.pgf (SHA-256 2980560d60388edb603d5121cdb2e1d44bfd2c3a97cfbf1392edb1a0e904e625), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  25 23
+03                  16 23
+04                  45 01
+05                  01
+06                  45 00
+07                  64
+08                  25 14 02
+09                  45 04
+10                  24
+11                  55 03
+12                  11
+13                  45 03
+14                  31
+15                  11
+16                  55 02
+17                  11
+18                  45 02
+19                  31
+20                  25 34
+21                  25 53
+22                  11
+23                  25 41
+24                  14 00
+25                  02
+26                  25 63
+27                  51
+28                  41
+29                  25 14 00
+30                  25 45
+31                  14 09
+32                  45 05
+33                  45 06
+34                  25 14 09
+35                  55 06
+36                  11
+37                  45 06
+38                  13 08
+39                  11
+40                  55 01
+41                  55 04
+42                  31
+43                  25 53
+44                  31
+45                  16 53
+46                  45 41 08
+47                  55 01
+48                  55 04
+49                  31
+50                  11
+51                  61
+52                  25 44
+53                  45 07
+54                  41
+55                  55 01
+56                  51
+57                  45 41 08
+58                  55 04
+59                  45 01
+60                  64
+61                  25 14 08
+62                  31
+63                  01
+64                  16 34
+65                  25 34
+66                  51
+67                  25 54
+68                  55 07
+69                  31
+70                  25 13
+71                  25 14 03
+72                  55 06
+73                  55 05
+74                  13 08
+75                  55 01
+76                  51
+77                  55 08
+78                  41
+79                  25 24

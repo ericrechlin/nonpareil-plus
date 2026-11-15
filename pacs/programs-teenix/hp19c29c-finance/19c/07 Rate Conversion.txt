@@ -1,0 +1,56 @@
+model: 19c
+title: Rate Conversion
+source: HP-19C/HP-29C Solutions: Finance, 00029-90007; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cFinance.zip (SHA-256 7019d1e8aed36a10602bff745a90214245b3b574c533702223bbb2748665aac9)
+source: member 07 Rate Conversion.pgf (SHA-256 7301af7961181ce838362c5db072c8e84c7dd5d5828f612caf008cd9204b0921), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  55 03
+03                  55 00
+04                  61
+05                  01
+06                  41
+07                  55 01
+08                  25 64
+09                  16 54
+10                  01
+11                  31
+12                  55 01
+13                  51
+14                  55 00
+15                  51
+16                  64
+17                  25 14 02
+18                  55 02
+19                  55 01
+20                  55 00
+21                  51
+22                  61
+23                  01
+24                  41
+25                  55 01
+26                  16 54
+27                  01
+28                  31
+29                  55 00
+30                  51
+31                  64
+32                  25 14 03
+33                  55 05
+34                  55 00
+35                  61
+36                  01
+37                  41
+38                  16 32
+39                  55 00
+40                  51
+41                  64
+42                  25 14 04
+43                  55 04
+44                  55 00
+45                  61
+46                  25 32
+47                  01
+48                  31
+49                  55 00
+50                  51

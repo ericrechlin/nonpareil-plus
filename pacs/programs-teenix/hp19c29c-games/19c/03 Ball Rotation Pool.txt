@@ -1,0 +1,64 @@
+model: 19c
+title: Ball Rotation Pool
+source: HP-19C/HP-29C Solutions: Games, 00029-90010; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cGames.zip (SHA-256 304126a15597fe0fd818ea7c27d153d5fa6b439adc116537e37466812929fe26)
+source: member 03 Ball Rotation Pool.pgf (SHA-256 665bb104a4691f4500ed514a5eb9c9a5307cd79034e6944f63c091b5771667bb), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  00
+03                  45 01
+04                  45 02
+05                  45 08
+06                  01
+07                  45 00
+08                  22
+09                  45 04
+10                  64
+11                  25 14 00
+12                  16 13 00
+13                  55 07
+14                  25 63
+15                  41
+16                  25 53
+17                  25 52
+18                  45 07
+19                  23
+20                  03
+21                  51
+22                  25 52
+23                  23
+24                  02
+25                  51
+26                  55 06
+27                  61
+28                  16 52
+29                  06
+30                  16 31
+31                  14 09
+32                  01
+33                  45 41 12
+34                  45 41 08
+35                  01
+36                  05
+37                  55 08
+38                  16 61
+39                  14 02
+40                  64
+41                  14 00
+42                  25 14 09
+43                  55 04
+44                  22
+45                  45 04
+46                  45 41 00
+47                  00
+48                  64
+49                  14 00
+50                  25 14 02
+51                  55 02
+52                  01
+53                  25 11
+54                  55 01
+55                  41
+56                  16 13 02
+57                  64
+58                  14 00

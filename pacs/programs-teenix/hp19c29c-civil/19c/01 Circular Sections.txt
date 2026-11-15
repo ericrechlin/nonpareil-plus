@@ -1,0 +1,41 @@
+model: 19c
+title: Circular Sections
+source: HP-19C/HP-29C Solutions: Civil Engineering, 00029-90012; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cCivil.zip (SHA-256 76539046ffbb2e1ee023b1648747380dcb9a8147540fa276a65040a45415e7d4)
+source: member 01 Circular Sections.pgf (SHA-256 f9e89ebe6e2fd6770c98f3522b4ff1545eecc06f8522a0e8c142e2b0b585576d), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  25 63
+03                  61
+04                  16 53
+05                  02
+06                  51
+07                  14 09
+08                  25 14 02
+09                  02
+10                  61
+11                  14 01
+12                  25 14 03
+13                  25 63
+14                  61
+15                  14 09
+16                  25 14 04
+17                  25 53
+18                  04
+19                  61
+20                  25 14 09
+21                  45 01
+22                  45 02
+23                  45 51 01
+24                  04
+25                  45 61 01
+26                  51
+27                  16 53
+28                  55 02
+29                  25 63
+30                  45 51 01
+31                  51
+32                  55 01
+33                  02
+34                  51
+35                  55 01

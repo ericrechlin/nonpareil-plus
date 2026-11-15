@@ -1,0 +1,76 @@
+model: 29c
+title: Impedance Ladder Network
+source: HP-19C/HP-29C Solutions: Electrical Engineering, 00029-90008; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cEE.zip (SHA-256 117b1a686082a68d3183faadcf0159ed52553622f916fc052edb2f78b1cdacd0)
+source: member 02 Impedance Ladder Network.pgf (SHA-256 cea6fb3b97d252d94648a7f42dc3e997ff423fe32e41c2fbfe52b22a03fac7ee), decoded by tools/teenix_books.py and read back through the 29c program display
+
+01                  15 13 01
+02                  02
+03                  61
+04                  15 73
+05                  61
+06                  14 33
+07                  23 03
+08                  74
+09                  15 13 00
+10                  22
+11                  15 44
+12                  15 74
+13                  21
+14                  32
+15                  21
+16                  14 44
+17                  00
+18                  15 12
+19                  15 13 02
+20                  23 00
+21                  74
+22                  15 13 03
+23                  15 74
+24                  24 00
+25                  15 71
+26                  13 08
+27                  00
+28                  13 08
+29                  15 13 04
+30                  24 03
+31                  61
+32                  15 74
+33                  32
+34                  00
+35                  21
+36                  13 08
+37                  15 13 05
+38                  24 03
+39                  61
+40                  00
+41                  21
+42                  15 13 08
+43                  23 07
+44                  21
+45                  23 06
+46                  24 02
+47                  24 01
+48                  24 00
+49                  15 61
+50                  12 00
+51                  22
+52                  24 06
+53                  51
+54                  21
+55                  24 07
+56                  51
+57                  21
+58                  24 00
+59                  15 61
+60                  12 00
+61                  22
+62                  23 01
+63                  21
+64                  23 02
+65                  21
+66                  00
+67                  12 00
+68                  23 00
+69                  22
+70                  15 44

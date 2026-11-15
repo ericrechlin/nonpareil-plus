@@ -1,0 +1,67 @@
+model: 19c
+title: Inv Hyperbolic Functions
+source: HP-19C/HP-29C Solutions: Mathematics, 00029-90005; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cMath.zip (SHA-256 47fcbec3929c608cad885cf8d1291c214e609811533e0832680ec1589f2431f0)
+source: member 03 Inv Hyperbolic Functions.pgf (SHA-256 01762e6efc21742e14f806e82a322f410cea1a45d7bc40c3ef9758e8e5f239bc), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  25 32
+03                  21
+04                  25 64
+05                  31
+06                  02
+07                  61
+08                  25 13
+09                  25 14 02
+10                  25 32
+11                  21
+12                  25 64
+13                  41
+14                  02
+15                  61
+16                  25 13
+17                  25 14 03
+18                  25 32
+19                  45 01
+20                  21
+21                  25 64
+22                  31
+23                  55 01
+24                  16 63
+25                  41
+26                  61
+27                  25 13
+28                  25 14 04
+29                  25 64
+30                  25 13
+31                  25 14 05
+32                  21
+33                  25 53
+34                  01
+35                  41
+36                  16 53
+37                  41
+38                  16 32
+39                  25 13
+40                  25 14 06
+41                  21
+42                  25 53
+43                  01
+44                  31
+45                  16 53
+46                  41
+47                  16 32
+48                  25 13
+49                  25 14 07
+50                  21
+51                  01
+52                  11
+53                  41
+54                  01
+55                  16 63
+56                  31
+57                  61
+58                  16 32
+59                  02
+60                  61
+61                  25 13

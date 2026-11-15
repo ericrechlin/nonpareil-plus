@@ -1,0 +1,29 @@
+model: 29c
+title: Paired T Statistic
+source: HP-19C/HP-29C Solutions: Statistics, 00029-90006; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cStat.zip (SHA-256 f17fd0d9bc5d3bf99798c01fee00a7a90593c256694569b5c621e8ad0e21d130)
+source: member 09 Paired T Statistic.pgf (SHA-256 feda729707e9875c60b2eac5ab998a3bbdf61cc3fc431888bc8198bab1637ddc), decoded by tools/teenix_books.py and read back through the 29c program display
+
+01                  15 13 01
+02                  41
+03                  25
+04                  74
+05                  15 13 02
+06                  14 21
+07                  74
+08                  14 22
+09                  14 73
+10                  21
+11                  74
+12                  24 .0
+13                  14 63
+14                  71
+15                  71
+16                  74
+17                  24 .0
+18                  01
+19                  41
+20                  74
+21                  15 13 03
+22                  41
+23                  14 25

@@ -1,0 +1,60 @@
+model: 29c
+title: Discounted Cash
+source: HP-19C/HP-29C Applications Book; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cApps.zip (SHA-256 96e98029fe79cc86026f383726bbc929bcff0cded3d7725024a2855e93494726)
+source: member 07 Discounted Cash.pgf (SHA-256 5fcdeeea2cf56230759e79ced6879017d0852a2d3c32848795eea05e48343861), decoded by tools/teenix_books.py and read back through the 29c program display
+
+01                  15 13 01
+02                  32
+03                  23 01
+04                  00
+05                  23 09
+06                  01
+07                  23 03
+08                  24 01
+09                  32
+10                  15 12
+11                  15 13 02
+12                  33
+13                  02
+14                  71
+15                  23 02
+16                  14 73
+17                  61
+18                  15 12
+19                  15 13 03
+20                  23 03
+21                  15 12
+22                  15 13 04
+23                  23 04
+24                  01
+25                  24 02
+26                  51
+27                  24 03
+28                  23 51 09
+29                  14 64
+30                  23 05
+31                  24 01
+32                  61
+33                  24 05
+34                  01
+35                  41
+36                  24 02
+37                  71
+38                  24 04
+39                  61
+40                  51
+41                  23 01
+42                  01
+43                  24 02
+44                  51
+45                  24 09
+46                  14 64
+47                  71
+48                  01
+49                  23 03
+50                  22
+51                  15 12
+52                  15 13 05
+53                  24 09
+54                  15 12

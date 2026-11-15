@@ -1,0 +1,73 @@
+model: 29c
+title: Intersections 3
+source: HP-19C/HP-29C Applications Book; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cApps.zip (SHA-256 96e98029fe79cc86026f383726bbc929bcff0cded3d7725024a2855e93494726)
+source: member 35 Intersections 3.pgf (SHA-256 dd415c19e3a344f3be8d891501b20d32ab23c26082bfd144a498c59d6858be90), decoded by tools/teenix_books.py and read back through the 29c program display
+
+01                  15 13 01
+02                  23 03
+03                  22
+04                  23 02
+05                  22
+06                  23 01
+07                  15 12
+08                  15 13 02
+09                  23 06
+10                  22
+11                  23 05
+12                  22
+13                  23 04
+14                  15 12
+15                  15 13 03
+16                  24 05
+17                  24 02
+18                  41
+19                  24 04
+20                  24 01
+21                  41
+22                  15 44
+23                  23 08
+24                  21
+25                  23 07
+26                  24 08
+27                  15 63
+28                  24 03
+29                  15 63
+30                  51
+31                  24 06
+32                  15 63
+33                  41
+34                  24 08
+35                  02
+36                  61
+37                  24 03
+38                  61
+39                  71
+40                  15 53
+41                  23 09
+42                  24 07
+43                  51
+44                  12 09
+45                  13 08
+46                  15 13 04
+47                  24 07
+48                  24 09
+49                  41
+50                  12 09
+51                  15 13 08
+52                  24 00
+53                  14 52
+54                  24 03
+55                  61
+56                  24 02
+57                  51
+58                  15 12
+59                  15 13 09
+60                  23 00
+61                  14 53
+62                  24 03
+63                  61
+64                  24 01
+65                  51
+66                  74
+67                  15 12

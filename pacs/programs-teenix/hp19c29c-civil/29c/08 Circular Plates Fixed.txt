@@ -1,0 +1,83 @@
+model: 29c
+title: Circular Plates Fixed
+source: HP-19C/HP-29C Solutions: Civil Engineering, 00029-90012; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cCivil.zip (SHA-256 76539046ffbb2e1ee023b1648747380dcb9a8147540fa276a65040a45415e7d4)
+source: member 08 Circular Plates Fixed.pgf (SHA-256 2b9ed5391cac8f4baa73518ea166c3376d57b689f1e9ecb0f771c4302fa62d70), decoded by tools/teenix_books.py and read back through the 29c program display
+
+01                  15 13 01
+02                  23 01
+03                  22
+04                  23 02
+05                  22
+06                  23 03
+07                  03
+08                  14 64
+09                  61
+10                  01
+11                  02
+12                  71
+13                  01
+14                  24 02
+15                  15 63
+16                  41
+17                  71
+18                  23 04
+19                  74
+20                  15 13 02
+21                  23 05
+22                  24 01
+23                  04
+24                  71
+25                  15 63
+26                  61
+27                  24 04
+28                  71
+29                  15 73
+30                  71
+31                  74
+32                  24 01
+33                  24 03
+34                  71
+35                  14 42
+36                  73
+37                  04
+38                  08
+39                  05
+40                  61
+41                  73
+42                  05
+43                  02
+44                  51
+45                  01
+46                  24 02
+47                  51
+48                  61
+49                  24 05
+50                  61
+51                  24 03
+52                  15 63
+53                  71
+54                  74
+55                  15 13 03
+56                  23 06
+57                  24 01
+58                  02
+59                  71
+60                  04
+61                  14 64
+62                  61
+63                  04
+64                  71
+65                  24 04
+66                  71
+67                  74
+68                  24 01
+69                  02
+70                  71
+71                  24 03
+72                  71
+73                  15 63
+74                  03
+75                  61
+76                  24 06
+77                  61

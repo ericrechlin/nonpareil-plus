@@ -1,0 +1,51 @@
+model: 29c
+title: Newtons Method
+source: HP-19C/HP-29C Applications Book; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cApps.zip (SHA-256 96e98029fe79cc86026f383726bbc929bcff0cded3d7725024a2855e93494726)
+source: member 18 Newtons Method.pgf (SHA-256 3b38bba23944bd595a8a485549284eee73e353eeb701a95cd0e9f00543ef45e0), decoded by tools/teenix_books.py and read back through the 29c program display
+
+01                  15 13 01
+02                  23 02
+03                  21
+04                  23 01
+05                  15 13 08
+06                  34
+07                  23 00
+08                  24 01
+09                  13 00
+10                  15 13 06
+11                  22
+12                  23 04
+13                  01
+14                  23 00
+15                  24 01
+16                  24 01
+17                  33
+18                  05
+19                  71
+20                  23 03
+21                  51
+22                  15 13 00
+23                  15 13 07
+24                  15 71
+25                  13 09
+26                  24 00
+27                  15 71
+28                  13 06
+29                  22
+30                  24 04
+31                  71
+32                  01
+33                  41
+34                  15 74
+35                  24 03
+36                  61
+37                  23 41 01
+38                  15 64
+39                  24 02
+40                  21
+41                  14 51
+42                  13 08
+43                  15 13 09
+44                  24 01
+45                  15 12

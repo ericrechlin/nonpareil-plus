@@ -1,0 +1,70 @@
+model: 19c
+title: Straight Line
+source: HP-19C/HP-29C Solutions: Finance, 00029-90007; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cFinance.zip (SHA-256 7019d1e8aed36a10602bff745a90214245b3b574c533702223bbb2748665aac9)
+source: member 03 Straight Line.pgf (SHA-256 50face74c0547c89923b0c25397111a9c1561aa8c4f74eaa1aa33fae9361c1c8), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  45 00
+03                  12
+04                  45 01
+05                  12
+06                  45 02
+07                  12
+08                  45 03
+09                  64
+10                  25 14 05
+11                  01
+12                  41
+13                  16 31
+14                  14 09
+15                  25 52
+16                  45 04
+17                  55 03
+18                  55 00
+19                  61
+20                  01
+21                  16 41
+22                  55 04
+23                  01
+24                  51
+25                  55 03
+26                  61
+27                  55 01
+28                  55 02
+29                  31
+30                  45 05
+31                  51
+32                  64
+33                  55 03
+34                  55 00
+35                  16 41
+36                  14 08
+37                  31
+38                  55 03
+39                  61
+40                  55 05
+41                  51
+42                  45 06
+43                  64
+44                  25 14 07
+45                  55 06
+46                  55 02
+47                  41
+48                  64
+49                  55 05
+50                  55 06
+51                  31
+52                  25 55
+53                  64
+54                  55 00
+55                  55 03
+56                  14 05
+57                  25 14 09
+58                  00
+59                  61
+60                  25 14 08
+61                  00
+62                  45 06
+63                  64
+64                  14 07

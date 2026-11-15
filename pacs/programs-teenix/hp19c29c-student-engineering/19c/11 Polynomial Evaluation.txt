@@ -1,0 +1,65 @@
+model: 19c
+title: Polynomial Evaluation
+source: HP-19C/HP-29C Solutions: Student Engineering, 00029-90014; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cStEng.zip (SHA-256 9bdb342d610ca8595bdb2fba42f0c47a01e4fbffac5970f3f7e1ea39efc1ac43)
+source: member 11 Polynomial Evaluation.pgf (SHA-256 c3ad56d3b0ecc7119cd57e251b56860c388b13b0629b4fc9e7494b345e114440), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  25 55
+03                  45 12
+04                  64
+05                  14 01
+06                  25 14 02
+07                  21
+08                  21
+09                  21
+10                  55 12
+11                  51
+12                  25 45
+13                  25 14 00
+14                  55 12
+15                  41
+16                  51
+17                  25 45
+18                  14 00
+19                  11
+20                  61
+21                  64
+22                  25 14 03
+23                  25 34
+24                  45 01
+25                  11
+26                  45 02
+27                  00
+28                  21
+29                  21
+30                  21
+31                  25 13
+32                  25 14 04
+33                  13 09
+34                  14 08
+35                  25 14 05
+36                  13 09
+37                  64
+38                  11
+39                  64
+40                  25 14 08
+41                  25 34
+42                  55 01
+43                  51
+44                  11
+45                  55 02
+46                  41
+47                  11
+48                  16 34
+49                  25 13
+50                  25 14 09
+51                  11
+52                  12
+53                  41
+54                  12
+55                  41
+56                  11
+57                  12
+58                  11
+59                  25 13

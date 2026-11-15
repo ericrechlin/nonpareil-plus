@@ -1,0 +1,40 @@
+model: 29c
+title: Arithmetic
+source: HP-19C/HP-29C Solutions: Statistics, 00029-90006; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cStat.zip (SHA-256 f17fd0d9bc5d3bf99798c01fee00a7a90593c256694569b5c621e8ad0e21d130)
+source: member 01 Arithmetic.pgf (SHA-256 18e2a3773ac97e18486c8ea55eabbb785d7bf1567abb839715d2010eca4e9387), decoded by tools/teenix_books.py and read back through the 29c program display
+
+01                  15 13 01
+02                  14 33
+03                  01
+04                  23 02
+05                  74
+06                  15 13 02
+07                  23 61 02
+08                  15 74
+09                  14 73
+10                  25
+11                  14 73
+12                  14 73
+13                  24 09
+14                  14 64
+15                  23 51 08
+16                  22
+17                  74
+18                  15 13 03
+19                  14 21
+20                  74
+21                  22
+22                  15 74
+23                  74
+24                  24 02
+25                  24 .0
+26                  15 74
+27                  14 64
+28                  74
+29                  24 08
+30                  24 .0
+31                  71
+32                  24 09
+33                  15 74
+34                  14 64

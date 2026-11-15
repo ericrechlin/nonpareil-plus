@@ -1,0 +1,73 @@
+model: 29c
+title: Base Conversions
+source: HP-19C/HP-29C Applications Book; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cApps.zip (SHA-256 96e98029fe79cc86026f383726bbc929bcff0cded3d7725024a2855e93494726)
+source: member 02 Base Conversions.pgf (SHA-256 c709f5217a4d07f1d8693bf03619fbdf2e80d7a75edac89cb7c8aa590e76189b), decoded by tools/teenix_books.py and read back through the 29c program display
+
+01                  15 13 01
+02                  23 03
+03                  24 01
+04                  23 05
+05                  24 02
+06                  23 06
+07                  00
+08                  23 00
+09                  23 04
+10                  33
+11                  01
+12                  02
+13                  23 08
+14                  24 03
+15                  15 13 09
+16                  01
+17                  14 51
+18                  13 08
+19                  23 51 00
+20                  34
+21                  24 06
+22                  71
+23                  23 03
+24                  13 09
+25                  15 13 08
+26                  24 06
+27                  24 03
+28                  61
+29                  23 03
+30                  12 07
+31                  24 04
+32                  24 05
+33                  61
+34                  51
+35                  23 04
+36                  24 03
+37                  12 07
+38                  24 03
+39                  41
+40                  15 64
+41                  23 03
+42                  01
+43                  23 41 00
+44                  24 04
+45                  24 08
+46                  14 41
+47                  13 06
+48                  24 03
+49                  15 61
+50                  13 08
+51                  15 13 06
+52                  24 05
+53                  24 00
+54                  14 64
+55                  24 04
+56                  61
+57                  23 04
+58                  15 12
+59                  15 13 07
+60                  33
+61                  04
+62                  51
+63                  33
+64                  04
+65                  41
+66                  14 62
+67                  15 12

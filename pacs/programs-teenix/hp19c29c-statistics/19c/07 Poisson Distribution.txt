@@ -1,0 +1,37 @@
+model: 19c
+title: Poisson Distribution
+source: HP-19C/HP-29C Solutions: Statistics, 00029-90006; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cStat.zip (SHA-256 f17fd0d9bc5d3bf99798c01fee00a7a90593c256694569b5c621e8ad0e21d130)
+source: member 07 Poisson Distribution.pgf (SHA-256 a1831e729f4e8d6d3abeecf07fb6b3dce78d32570e3dc1255a944adf03342d88), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  45 01
+03                  22
+04                  25 32
+05                  45 02
+06                  64
+07                  45 05
+08                  00
+09                  45 00
+10                  55 02
+11                  45 03
+12                  45 04
+13                  25 14 00
+14                  55 01
+15                  25 55
+16                  55 00
+17                  61
+18                  55 03
+19                  51
+20                  45 03
+21                  45 41 04
+22                  55 00
+23                  55 05
+24                  16 51
+25                  14 00
+26                  55 03
+27                  64
+28                  01
+29                  55 04
+30                  16 41
+31                  11

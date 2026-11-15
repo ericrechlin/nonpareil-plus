@@ -1,0 +1,34 @@
+model: 19c
+title: Distance Object
+source: HP-19C/HP-29C Solutions: Navigation, 00029-90011; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cNav.zip (SHA-256 95c2fb621e726008cf315c1ab43fd342a8dc732ca7dd4112eb3a757546df0520)
+source: member 03 Distance Object.pgf (SHA-256 48f18dd152225928d439656bf2dd2441a9317ad6732440954d81deb8fd5dec00), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  45 02
+03                  11
+04                  45 01
+05                  64
+06                  25 14 03
+07                  25 62
+08                  51
+09                  25 14 02
+10                  55 02
+11                  55 01
+12                  31
+13                  16 42
+14                  61
+15                  55 01
+16                  16 42
+17                  51
+18                  45 04
+19                  55 02
+20                  16 42
+21                  51
+22                  25 54
+23                  55 04
+24                  16 63
+25                  55 01
+26                  16 42
+27                  61
+28                  25 54

@@ -1,0 +1,76 @@
+model: 19c
+title: Smith Chart Conversions
+source: HP-19C/HP-29C Solutions: Electrical Engineering, 00029-90008; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cEE.zip (SHA-256 117b1a686082a68d3183faadcf0159ed52553622f916fc052edb2f78b1cdacd0)
+source: member 09 Smith Chart Conversions.pgf (SHA-256 39468c10a2b4e355db298b9fb43a080cdf95350e0ca2bb1e7d689aa8ff1ea777), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  25 64
+03                  25 14 02
+04                  16 33
+05                  02
+06                  00
+07                  51
+08                  64
+09                  25 14 03
+10                  22
+11                  25 14 04
+12                  02
+13                  00
+14                  61
+15                  25 33
+16                  64
+17                  25 14 05
+18                  25 64
+19                  22
+20                  25 14 06
+21                  01
+22                  11
+23                  41
+24                  01
+25                  16 63
+26                  31
+27                  61
+28                  64
+29                  25 14 07
+30                  01
+31                  45 05
+32                  12
+33                  13 00
+34                  55 01
+35                  22
+36                  51
+37                  16 34
+38                  25 34
+39                  64
+40                  11
+41                  64
+42                  25 14 08
+43                  55 01
+44                  22
+45                  45 05
+46                  12
+47                  13 00
+48                  64
+49                  11
+50                  64
+51                  25 14 00
+52                  16 34
+53                  45 04
+54                  11
+55                  45 03
+56                  11
+57                  55 05
+58                  45 31 04
+59                  41
+60                  25 34
+61                  45 02
+62                  12
+63                  55 03
+64                  55 04
+65                  25 34
+66                  45 61 02
+67                  12
+68                  31
+69                  55 02
+70                  25 13

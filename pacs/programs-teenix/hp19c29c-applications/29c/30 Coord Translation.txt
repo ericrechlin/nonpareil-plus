@@ -1,0 +1,43 @@
+model: 29c
+title: Coord Translation
+source: HP-19C/HP-29C Applications Book; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cApps.zip (SHA-256 96e98029fe79cc86026f383726bbc929bcff0cded3d7725024a2855e93494726)
+source: member 30 Coord Translation.pgf (SHA-256 519e13ceea6f7c0a843d70752537bf41e1193fb0dcc157a3870167676b1d26dd), decoded by tools/teenix_books.py and read back through the 29c program display
+
+01                  15 13 00
+02                  23 07
+03                  22
+04                  23 09
+05                  22
+06                  23 08
+07                  15 12
+08                  15 13 01
+09                  24 09
+10                  41
+11                  21
+12                  24 08
+13                  41
+14                  15 44
+15                  21
+16                  24 07
+17                  41
+18                  21
+19                  14 44
+20                  74
+21                  21
+22                  15 12
+23                  15 13 02
+24                  21
+25                  15 44
+26                  21
+27                  24 07
+28                  51
+29                  21
+30                  14 44
+31                  24 08
+32                  51
+33                  74
+34                  21
+35                  24 09
+36                  51
+37                  15 12

@@ -1,0 +1,57 @@
+model: 29c
+title: Gamma Function
+source: HP-19C/HP-29C Solutions: Mathematics, 00029-90005; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cMath.zip (SHA-256 47fcbec3929c608cad885cf8d1291c214e609811533e0832680ec1589f2431f0)
+source: member 11 Gamma Function.pgf (SHA-256 1c84a34b313fffdd3d76919769c2fb524087f168e4d6dfcde3dd6074c827b6be), decoded by tools/teenix_books.py and read back through the 29c program display
+
+01                  15 13 01
+02                  23 00
+03                  09
+04                  51
+05                  31
+06                  15 74
+07                  15 63
+08                  31
+09                  15 63
+10                  03
+11                  73
+12                  05
+13                  71
+14                  41
+15                  03
+16                  00
+17                  71
+18                  01
+19                  41
+20                  21
+21                  01
+22                  02
+23                  61
+24                  71
+25                  51
+26                  21
+27                  31
+28                  14 42
+29                  61
+30                  41
+31                  21
+32                  15 73
+33                  71
+34                  02
+35                  71
+36                  14 63
+37                  14 42
+38                  51
+39                  32
+40                  15 42
+41                  23 01
+42                  34
+43                  09
+44                  41
+45                  15 13 00
+46                  23 71 01
+47                  01
+48                  51
+49                  14 61
+50                  13 00
+51                  24 01

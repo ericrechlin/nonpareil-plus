@@ -1,0 +1,83 @@
+model: 19c
+title: Circular Plates Fixed
+source: HP-19C/HP-29C Solutions: Civil Engineering, 00029-90012; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cCivil.zip (SHA-256 76539046ffbb2e1ee023b1648747380dcb9a8147540fa276a65040a45415e7d4)
+source: member 08 Circular Plates Fixed.pgf (SHA-256 2b9ed5391cac8f4baa73518ea166c3376d57b689f1e9ecb0f771c4302fa62d70), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  45 01
+03                  12
+04                  45 02
+05                  12
+06                  45 03
+07                  03
+08                  16 54
+09                  51
+10                  01
+11                  02
+12                  61
+13                  01
+14                  55 02
+15                  25 53
+16                  31
+17                  61
+18                  45 04
+19                  64
+20                  25 14 02
+21                  45 05
+22                  55 01
+23                  04
+24                  61
+25                  25 53
+26                  51
+27                  55 04
+28                  61
+29                  25 63
+30                  61
+31                  64
+32                  55 01
+33                  55 03
+34                  61
+35                  16 32
+36                  63
+37                  04
+38                  08
+39                  05
+40                  51
+41                  63
+42                  05
+43                  02
+44                  41
+45                  01
+46                  55 02
+47                  41
+48                  51
+49                  55 05
+50                  51
+51                  55 03
+52                  25 53
+53                  61
+54                  64
+55                  25 14 03
+56                  45 06
+57                  55 01
+58                  02
+59                  61
+60                  04
+61                  16 54
+62                  51
+63                  04
+64                  61
+65                  55 04
+66                  61
+67                  64
+68                  55 01
+69                  02
+70                  61
+71                  55 03
+72                  61
+73                  25 53
+74                  03
+75                  51
+76                  55 06
+77                  51

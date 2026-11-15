@@ -1,0 +1,71 @@
+model: 29c
+title: Roots of Fx
+source: HP-19C/HP-29C Solutions: Mathematics, 00029-90005; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cMath.zip (SHA-256 47fcbec3929c608cad885cf8d1291c214e609811533e0832680ec1589f2431f0)
+source: member 05 Roots of Fx.pgf (SHA-256 f24616b138a80040e7d5aed61efcd5586d8308ef6dd4ffd401c1fa2e704625e4), decoded by tools/teenix_books.py and read back through the 29c program display
+
+01                  15 13 01
+02                  24 01
+03                  12 00
+04                  23 03
+05                  15 71
+06                  12 09
+07                  24 01
+08                  24 06
+09                  51
+10                  23 02
+11                  23 08
+12                  12 00
+13                  24 03
+14                  61
+15                  15 41
+16                  13 08
+17                  24 02
+18                  23 01
+19                  24 06
+20                  51
+21                  23 02
+22                  24 07
+23                  21
+24                  14 51
+25                  74
+26                  13 01
+27                  15 13 06
+28                  24 04
+29                  23 02
+30                  13 08
+31                  15 13 07
+32                  24 04
+33                  74
+34                  24 08
+35                  23 01
+36                  13 01
+37                  15 13 09
+38                  24 01
+39                  74
+40                  15 12
+41                  15 13 08
+42                  24 01
+43                  24 02
+44                  51
+45                  02
+46                  71
+47                  23 04
+48                  12 00
+49                  15 64
+50                  24 05
+51                  14 51
+52                  13 07
+53                  24 01
+54                  12 00
+55                  23 03
+56                  24 04
+57                  12 00
+58                  24 03
+59                  61
+60                  15 41
+61                  13 06
+62                  24 04
+63                  23 01
+64                  13 08
+65                  15 13 00

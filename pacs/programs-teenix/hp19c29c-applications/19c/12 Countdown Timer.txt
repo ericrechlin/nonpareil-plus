@@ -1,0 +1,37 @@
+model: 19c
+title: Countdown Timer
+source: HP-19C/HP-29C Applications Book; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cApps.zip (SHA-256 96e98029fe79cc86026f383726bbc929bcff0cded3d7725024a2855e93494726)
+source: member 12 Countdown Timer.pgf (SHA-256 8a7506ede7a40f23e06654160d224278c3316a689f4e6f93535fa6a780c5c12d), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  16 13 04
+03                  45 02
+04                  25 14 09
+05                  00
+06                  64
+07                  45 01
+08                  25 62
+09                  55 02
+10                  51
+11                  45 00
+12                  55 01
+13                  64
+14                  25 14 08
+15                  25 45
+16                  14 08
+17                  14 09
+18                  25 14 02
+19                  25 62
+20                  11
+21                  25 62
+22                  11
+23                  31
+24                  55 01
+25                  25 62
+26                  61
+27                  25 64
+28                  55 02
+29                  51
+30                  64
+31                  14 01

@@ -1,0 +1,66 @@
+model: 29c
+title: Racetrack
+source: HP-19C/HP-29C Solutions: Games, 00029-90010; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cGames.zip (SHA-256 304126a15597fe0fd818ea7c27d153d5fa6b439adc116537e37466812929fe26)
+source: member 01 Racetrack.pgf (SHA-256 04ac50910d7e05fc11cf86c07057c97ab5fd49afc6e8fe9186a39b583f6bf440), decoded by tools/teenix_books.py and read back through the 29c program display
+
+01                  15 13 00
+02                  14 11 02
+03                  15 34
+04                  14 33
+05                  05
+06                  23 06
+07                  74
+08                  15 13 01
+09                  01
+10                  23 00
+11                  13 09
+12                  15 13 02
+13                  05
+14                  23 00
+15                  15 13 09
+16                  22
+17                  09
+18                  14 41
+19                  21
+20                  22
+21                  14 44
+22                  12 06
+23                  21
+24                  15 24
+25                  12 06
+26                  24 08
+27                  24 04
+28                  41
+29                  24 06
+30                  24 02
+31                  41
+32                  15 44
+33                  02
+34                  14 51
+35                  13 05
+36                  24 22
+37                  15 23
+38                  24 22
+39                  15 23
+40                  24 22
+41                  15 23
+42                  21
+43                  24 22
+44                  15 44
+45                  74
+46                  15 13 05
+47                  00
+48                  14 74
+49                  13 05
+50                  15 13 06
+51                  24 22
+52                  51
+53                  23 22
+54                  14 73
+55                  51
+56                  02
+57                  71
+58                  15 24
+59                  23 51 22
+60                  15 12

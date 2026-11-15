@@ -1,0 +1,71 @@
+model: 19c
+title: Gaussian Quadrature
+source: HP-19C/HP-29C Solutions: Mathematics, 00029-90005; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cMath.zip (SHA-256 47fcbec3929c608cad885cf8d1291c214e609811533e0832680ec1589f2431f0)
+source: member 08 Gaussian Quadrature.pgf (SHA-256 ed0a620ad19571f6f8afe3948a108d10aab7e68667e557796f7be999214c17c8), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  45 08
+03                  45 07
+04                  12
+05                  45 41 07
+06                  45 31 08
+07                  00
+08                  45 09
+09                  01
+10                  22
+11                  45 00
+12                  25 14 00
+13                  13 09
+14                  55 01
+15                  55 02
+16                  45 01
+17                  11
+18                  45 02
+19                  55 04
+20                  55 05
+21                  45 04
+22                  11
+23                  45 05
+24                  13 09
+25                  55 01
+26                  55 03
+27                  45 01
+28                  11
+29                  45 03
+30                  55 04
+31                  55 06
+32                  45 04
+33                  11
+34                  45 06
+35                  13 09
+36                  55 00
+37                  25 41
+38                  14 08
+39                  25 14 06
+40                  45 51 01
+41                  45 51 02
+42                  45 51 03
+43                  45 51 00
+44                  14 00
+45                  25 14 08
+46                  55 09
+47                  55 08
+48                  51
+49                  02
+50                  61
+51                  64
+52                  25 14 09
+53                  55 01
+54                  55 08
+55                  51
+56                  55 07
+57                  41
+58                  02
+59                  61
+60                  13 02
+61                  55 04
+62                  51
+63                  45 41 09
+64                  25 13
+65                  25 14 02

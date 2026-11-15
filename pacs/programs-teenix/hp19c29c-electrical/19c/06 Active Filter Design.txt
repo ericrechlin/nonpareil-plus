@@ -1,0 +1,64 @@
+model: 19c
+title: Active Filter Design
+source: HP-19C/HP-29C Solutions: Electrical Engineering, 00029-90008; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cEE.zip (SHA-256 117b1a686082a68d3183faadcf0159ed52553622f916fc052edb2f78b1cdacd0)
+source: member 06 Active Filter Design.pgf (SHA-256 2a7ac2478de9504c75a9189ffb1387a404eb6d5eb894241f3e4940b26261aaff), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  45 07
+03                  12
+04                  12
+05                  45 06
+06                  51
+07                  25 63
+08                  51
+09                  04
+10                  51
+11                  61
+12                  64
+13                  45 04
+14                  11
+15                  61
+16                  64
+17                  55 04
+18                  16 63
+19                  01
+20                  41
+21                  61
+22                  64
+23                  16 63
+24                  55 06
+25                  51
+26                  04
+27                  51
+28                  55 07
+29                  25 53
+30                  61
+31                  64
+32                  25 14 02
+33                  45 07
+34                  12
+35                  45 05
+36                  12
+37                  45 06
+38                  51
+39                  02
+40                  51
+41                  25 63
+42                  51
+43                  45 51 07
+44                  55 05
+45                  25 64
+46                  02
+47                  41
+48                  45 61 07
+49                  51
+50                  61
+51                  64
+52                  55 06
+53                  55 05
+54                  45 61 07
+55                  61
+56                  64
+57                  55 07
+58                  25 64

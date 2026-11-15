@@ -1,0 +1,63 @@
+model: 19c
+title: Sight Reduction Table
+source: HP-19C/HP-29C Solutions: Navigation, 00029-90011; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cNav.zip (SHA-256 95c2fb621e726008cf315c1ab43fd342a8dc732ca7dd4112eb3a757546df0520)
+source: member 13 Sight Reduction Table.pgf (SHA-256 e637842193d684db4008d92c2a71c68fa0f9e442dfce6a28b1f446352d99ecc5), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  25 62
+03                  45 02
+04                  12
+05                  25 62
+06                  45 01
+07                  12
+08                  25 62
+09                  45 00
+10                  16 42
+11                  55 01
+12                  16 42
+13                  51
+14                  55 00
+15                  16 43
+16                  55 01
+17                  16 43
+18                  51
+19                  55 02
+20                  16 43
+21                  51
+22                  41
+23                  45 03
+24                  25 42
+25                  45 04
+26                  16 62
+27                  16 13 04
+28                  64
+29                  16 13 01
+30                  55 01
+31                  16 42
+32                  55 03
+33                  55 00
+34                  16 42
+35                  51
+36                  31
+37                  55 00
+38                  16 43
+39                  61
+40                  55 04
+41                  16 43
+42                  61
+43                  25 43
+44                  55 02
+45                  16 42
+46                  25 31
+47                  14 00
+48                  12
+49                  03
+50                  06
+51                  00
+52                  11
+53                  31
+54                  25 13
+55                  25 14 00
+56                  12
+57                  25 13

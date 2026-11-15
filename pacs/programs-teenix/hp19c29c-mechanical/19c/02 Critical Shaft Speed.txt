@@ -1,0 +1,86 @@
+model: 19c
+title: Critical Shaft Speed
+source: HP-19C/HP-29C Solutions: Mechanical Engineering, 00029-90013; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cCMecEng.zip (SHA-256 445fd979b429399e13c1194bfd1b2fe161fc9c86b9f752fbb52cce441e1cfade)
+source: member 02 Critical Shaft Speed.pgf (SHA-256 ea4ace67ad7e421caa3c9fdad3276adddaad463d88d8c5a066a417577825d7fb), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  16 23
+03                  45 08
+04                  51
+05                  51
+06                  06
+07                  51
+08                  45 09
+09                  12
+10                  45 .0
+11                  64
+12                  25 14 02
+13                  45 05
+14                  11
+15                  45 04
+16                  00
+17                  45 03
+18                  12
+19                  11
+20                  25 14 03
+21                  25 55
+22                  55 05
+23                  16 41
+24                  11
+25                  45 06
+26                  25 53
+27                  11
+28                  45 07
+29                  25 53
+30                  41
+31                  55 08
+32                  55 07
+33                  51
+34                  02
+35                  51
+36                  31
+37                  51
+38                  55 06
+39                  51
+40                  55 07
+41                  55 08
+42                  31
+43                  51
+44                  55 09
+45                  61
+46                  45 41 03
+47                  55 .0
+48                  55 00
+49                  16 51
+50                  64
+51                  00
+52                  45 00
+53                  55 04
+54                  55 03
+55                  25 14 04
+56                  51
+57                  45 41 01
+58                  16 63
+59                  51
+60                  45 41 02
+61                  64
+62                  25 14 05
+63                  55 01
+64                  51
+65                  55 02
+66                  61
+67                  16 53
+68                  25 63
+69                  61
+70                  02
+71                  61
+72                  64
+73                  25 14 06
+74                  04
+75                  16 54
+76                  25 63
+77                  51
+78                  06
+79                  04
+80                  61

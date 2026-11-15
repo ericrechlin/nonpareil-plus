@@ -1,0 +1,52 @@
+model: 19c
+title: Conservation of Energy
+source: HP-19C/HP-29C Solutions: Mechanical Engineering, 00029-90013; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cCMecEng.zip (SHA-256 445fd979b429399e13c1194bfd1b2fe161fc9c86b9f752fbb52cce441e1cfade)
+source: member 10 Conservation of Energy.pgf (SHA-256 6579f7830aa9878eeaf8afc87fdeb8e5a732edf7e1f4e8dac5e826f308e24b17), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  45 04
+03                  00
+04                  45 08
+05                  64
+06                  25 14 02
+07                  21
+08                  25 54
+09                  51
+10                  02
+11                  61
+12                  14 05
+13                  25 14 03
+14                  55 06
+15                  51
+16                  14 05
+17                  25 14 04
+18                  55 07
+19                  51
+20                  55 04
+21                  61
+22                  25 14 05
+23                  45 41 08
+24                  64
+25                  25 14 06
+26                  55 08
+27                  02
+28                  51
+29                  16 53
+30                  64
+31                  25 14 07
+32                  55 08
+33                  55 06
+34                  61
+35                  64
+36                  25 14 08
+37                  55 08
+38                  55 07
+39                  61
+40                  55 04
+41                  51
+42                  64
+43                  25 14 09
+44                  55 08
+45                  55 05
+46                  61

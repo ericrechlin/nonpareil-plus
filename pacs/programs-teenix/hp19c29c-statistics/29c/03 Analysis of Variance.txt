@@ -1,0 +1,48 @@
+model: 29c
+title: Analysis of Variance
+source: HP-19C/HP-29C Solutions: Statistics, 00029-90006; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cStat.zip (SHA-256 f17fd0d9bc5d3bf99798c01fee00a7a90593c256694569b5c621e8ad0e21d130)
+source: member 03 Analysis of Variance.pgf (SHA-256 c50ebd06d476f1022d6cab907cd08fd859d966dede1b9b81cab4915310fb9a44), decoded by tools/teenix_books.py and read back through the 29c program display
+
+01                  15 13 01
+02                  01
+03                  23 51 04
+04                  24 .1
+05                  23 51 07
+06                  15 63
+07                  24 .0
+08                  23 51 05
+09                  71
+10                  23 51 03
+11                  00
+12                  23 .0
+13                  24 .1
+14                  23 41 .1
+15                  74
+16                  15 13 02
+17                  24 .2
+18                  24 07
+19                  15 63
+20                  24 05
+21                  71
+22                  41
+23                  23 01
+24                  24 03
+25                  14 73
+26                  41
+27                  23 02
+28                  41
+29                  23 03
+30                  14 73
+31                  24 04
+32                  01
+33                  41
+34                  74
+35                  71
+36                  21
+37                  24 05
+38                  24 04
+39                  41
+40                  74
+41                  71
+42                  71

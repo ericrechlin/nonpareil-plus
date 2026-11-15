@@ -1,0 +1,61 @@
+model: 29c
+title: Eccentrically Loaded Columns
+source: HP-19C/HP-29C Solutions: Civil Engineering, 00029-90012; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cCivil.zip (SHA-256 76539046ffbb2e1ee023b1648747380dcb9a8147540fa276a65040a45415e7d4)
+source: member 10 Eccentrically Loaded Columns.pgf (SHA-256 7a54be476e262f5d9df7a184e1ca2063a5d133a918aad3c71c2286eb923e76e1), decoded by tools/teenix_books.py and read back through the 29c program display
+
+01                  15 13 01
+02                  12 00
+03                  74
+04                  15 13 02
+05                  12 00
+06                  24 04
+07                  51
+08                  24 05
+09                  61
+10                  74
+11                  15 13 00
+12                  24 05
+13                  24 02
+14                  71
+15                  24 01
+16                  71
+17                  14 63
+18                  24 03
+19                  61
+20                  02
+21                  71
+22                  14 53
+23                  15 74
+24                  01
+25                  41
+26                  24 04
+27                  61
+28                  15 12
+29                  15 13 03
+30                  23 07
+31                  61
+32                  24 04
+33                  61
+34                  24 01
+35                  71
+36                  31
+37                  24 05
+38                  24 02
+39                  71
+40                  04
+41                  71
+42                  24 01
+43                  71
+44                  14 63
+45                  24 03
+46                  61
+47                  14 53
+48                  15 74
+49                  61
+50                  01
+51                  51
+52                  24 05
+53                  24 07
+54                  71
+55                  61

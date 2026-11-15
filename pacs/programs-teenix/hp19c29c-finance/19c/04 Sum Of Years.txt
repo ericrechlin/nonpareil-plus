@@ -1,0 +1,80 @@
+model: 19c
+title: Sum Of Years
+source: HP-19C/HP-29C Solutions: Finance, 00029-90007; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cFinance.zip (SHA-256 7019d1e8aed36a10602bff745a90214245b3b574c533702223bbb2748665aac9)
+source: member 04 Sum Of Years.pgf (SHA-256 aec4b8ed8e9718e0270f99d68b2765de75cec720570a5d32f3588d2e82db0b8c), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  45 00
+03                  12
+04                  45 01
+05                  11
+06                  31
+07                  45 08
+08                  12
+09                  45 03
+10                  13 09
+11                  45 07
+12                  64
+13                  25 14 05
+14                  55 00
+15                  55 03
+16                  01
+17                  41
+18                  16 31
+19                  14 08
+20                  11
+21                  31
+22                  55 07
+23                  61
+24                  55 08
+25                  51
+26                  64
+27                  55 03
+28                  55 00
+29                  31
+30                  25 31
+31                  14 07
+32                  13 09
+33                  55 07
+34                  61
+35                  55 08
+36                  51
+37                  45 05
+38                  64
+39                  25 14 06
+40                  55 08
+41                  55 05
+42                  31
+43                  45 05
+44                  55 01
+45                  11
+46                  31
+47                  64
+48                  55 05
+49                  25 55
+50                  64
+51                  14 05
+52                  25 14 09
+53                  21
+54                  25 52
+55                  21
+56                  41
+57                  11
+58                  16 52
+59                  41
+60                  16 63
+61                  01
+62                  41
+63                  51
+64                  02
+65                  61
+66                  25 13
+67                  25 14 08
+68                  00
+69                  61
+70                  25 14 07
+71                  00
+72                  45 05
+73                  64
+74                  14 06

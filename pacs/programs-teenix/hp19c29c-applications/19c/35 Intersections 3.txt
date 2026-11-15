@@ -1,0 +1,73 @@
+model: 19c
+title: Intersections 3
+source: HP-19C/HP-29C Applications Book; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cApps.zip (SHA-256 96e98029fe79cc86026f383726bbc929bcff0cded3d7725024a2855e93494726)
+source: member 35 Intersections 3.pgf (SHA-256 dd415c19e3a344f3be8d891501b20d32ab23c26082bfd144a498c59d6858be90), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  45 03
+03                  12
+04                  45 02
+05                  12
+06                  45 01
+07                  25 13
+08                  25 14 02
+09                  45 06
+10                  12
+11                  45 05
+12                  12
+13                  45 04
+14                  25 13
+15                  25 14 03
+16                  55 05
+17                  55 02
+18                  31
+19                  55 04
+20                  55 01
+21                  31
+22                  25 34
+23                  45 08
+24                  11
+25                  45 07
+26                  55 08
+27                  25 53
+28                  55 03
+29                  25 53
+30                  41
+31                  55 06
+32                  25 53
+33                  31
+34                  55 08
+35                  02
+36                  51
+37                  55 03
+38                  51
+39                  61
+40                  25 43
+41                  45 09
+42                  55 07
+43                  41
+44                  13 09
+45                  14 08
+46                  25 14 04
+47                  55 07
+48                  55 09
+49                  31
+50                  13 09
+51                  25 14 08
+52                  55 00
+53                  16 42
+54                  55 03
+55                  51
+56                  55 02
+57                  41
+58                  25 13
+59                  25 14 09
+60                  45 00
+61                  16 43
+62                  55 03
+63                  51
+64                  55 01
+65                  41
+66                  64
+67                  25 13

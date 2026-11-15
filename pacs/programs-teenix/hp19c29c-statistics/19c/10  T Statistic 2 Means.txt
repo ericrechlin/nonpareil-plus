@@ -1,0 +1,54 @@
+model: 19c
+title: T Statistic 2 Means
+source: HP-19C/HP-29C Solutions: Statistics, 00029-90006; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cStat.zip (SHA-256 f17fd0d9bc5d3bf99798c01fee00a7a90593c256694569b5c621e8ad0e21d130)
+source: member 10  T Statistic 2 Means.pgf (SHA-256 8874f18bd6e498557511a00c5189305edd7cf67601813e14996b220022232090), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  55 .0
+03                  45 04
+04                  25 64
+05                  45 01
+06                  16 11
+07                  45 02
+08                  16 12
+09                  55 .0
+10                  01
+11                  31
+12                  16 53
+13                  51
+14                  45 03
+15                  16 24
+16                  64
+17                  25 14 02
+18                  55 .0
+19                  45 41 04
+20                  25 64
+21                  45 41 01
+22                  16 11
+23                  45 31 02
+24                  16 12
+25                  55 .0
+26                  01
+27                  31
+28                  16 53
+29                  51
+30                  55 03
+31                  25 34
+32                  55 01
+33                  55 04
+34                  02
+35                  31
+36                  64
+37                  12
+38                  61
+39                  16 53
+40                  51
+41                  45 05
+42                  11
+43                  25 14 03
+44                  55 02
+45                  31
+46                  22
+47                  55 05
+48                  61

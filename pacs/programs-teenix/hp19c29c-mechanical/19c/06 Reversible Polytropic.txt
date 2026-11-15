@@ -1,0 +1,42 @@
+model: 19c
+title: Reversible Polytropic
+source: HP-19C/HP-29C Solutions: Mechanical Engineering, 00029-90013; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cCMecEng.zip (SHA-256 445fd979b429399e13c1194bfd1b2fe161fc9c86b9f752fbb52cce441e1cfade)
+source: member 06 Reversible Polytropic.pgf (SHA-256 86d6ca377cbb677b3c577863be6dc0cdf763cde4259b652ad0b7615075e3e632), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  45 02
+03                  01
+04                  31
+05                  45 03
+06                  55 02
+07                  45 61 03
+08                  64
+09                  25 14 02
+10                  01
+11                  14 00
+12                  25 14 03
+13                  55 02
+14                  22
+15                  14 00
+16                  25 14 04
+17                  55 03
+18                  25 64
+19                  14 00
+20                  25 14 05
+21                  55 02
+22                  25 14 00
+23                  16 54
+24                  45 05
+25                  55 02
+26                  25 64
+27                  16 54
+28                  45 06
+29                  21
+30                  25 64
+31                  45 07
+32                  55 05
+33                  55 03
+34                  16 54
+35                  45 08
+36                  55 05

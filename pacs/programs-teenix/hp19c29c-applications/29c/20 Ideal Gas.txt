@@ -1,0 +1,49 @@
+model: 29c
+title: Ideal Gas
+source: HP-19C/HP-29C Applications Book; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cApps.zip (SHA-256 96e98029fe79cc86026f383726bbc929bcff0cded3d7725024a2855e93494726)
+source: member 20 Ideal Gas.pgf (SHA-256 eab16c7821239216c26338a43dfeae277e29978600a16080a8667face5bfc27a), decoded by tools/teenix_books.py and read back through the 29c program display
+
+01                  15 13 06
+02                  00
+03                  15 12
+04                  15 13 01
+05                  01
+06                  13 00
+07                  15 13 02
+08                  02
+09                  13 00
+10                  15 13 03
+11                  03
+12                  13 00
+13                  15 13 04
+14                  04
+15                  13 00
+16                  15 13 05
+17                  05
+18                  15 13 00
+19                  23 00
+20                  22
+21                  23 22
+22                  15 61
+23                  13 06
+24                  01
+25                  23 22
+26                  24 01
+27                  24 02
+28                  61
+29                  24 03
+30                  24 04
+31                  61
+32                  24 05
+33                  61
+34                  13 22
+35                  15 13 01
+36                  15 13 02
+37                  21
+38                  15 13 03
+39                  15 13 04
+40                  15 13 05
+41                  71
+42                  23 22
+43                  15 12

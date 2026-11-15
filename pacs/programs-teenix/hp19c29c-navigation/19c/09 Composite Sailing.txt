@@ -1,0 +1,61 @@
+model: 19c
+title: Composite Sailing
+source: HP-19C/HP-29C Solutions: Navigation, 00029-90011; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cNav.zip (SHA-256 95c2fb621e726008cf315c1ab43fd342a8dc732ca7dd4112eb3a757546df0520)
+source: member 09 Composite Sailing.pgf (SHA-256 39d4e0c04a1d6c31e2e59fe52ca754a265846da67a8a47e027dac4e75a76ac17), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  25 62
+03                  45 03
+04                  12
+05                  25 62
+06                  45 01
+07                  12
+08                  25 62
+09                  45 04
+10                  12
+11                  25 62
+12                  45 02
+13                  64
+14                  25 14 02
+15                  16 44
+16                  45 05
+17                  55 02
+18                  16 44
+19                  11
+20                  61
+21                  25 43
+22                  55 03
+23                  55 04
+24                  31
+25                  21
+26                  25 54
+27                  01
+28                  08
+29                  00
+30                  31
+31                  51
+32                  21
+33                  25 54
+34                  61
+35                  45 06
+36                  22
+37                  51
+38                  55 04
+39                  25 14 00
+40                  41
+41                  01
+42                  16 34
+43                  25 34
+44                  11
+45                  16 62
+46                  64
+47                  55 01
+48                  16 44
+49                  55 05
+50                  61
+51                  25 43
+52                  55 06
+53                  51
+54                  55 03
+55                  14 00

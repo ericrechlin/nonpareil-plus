@@ -1,0 +1,54 @@
+model: 29c
+title: Basic Statistics
+source: HP-19C/HP-29C Solutions: Statistics, 00029-90006; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cStat.zip (SHA-256 f17fd0d9bc5d3bf99798c01fee00a7a90593c256694569b5c621e8ad0e21d130)
+source: member 02 Basic Statistics.pgf (SHA-256 7459996091d85f4860b75e613ea21e20254115a946ba4c81fda145b4518502f1), decoded by tools/teenix_books.py and read back through the 29c program display
+
+01                  15 13 01
+02                  14 34
+03                  74
+04                  24 .0
+05                  01
+06                  41
+07                  23 01
+08                  24 .0
+09                  71
+10                  14 63
+11                  23 02
+12                  14 21
+13                  74
+14                  21
+15                  74
+16                  14 22
+17                  74
+18                  21
+19                  74
+20                  61
+21                  15 13 00
+22                  24 .5
+23                  24 .1
+24                  24 .3
+25                  61
+26                  24 .0
+27                  71
+28                  41
+29                  24 01
+30                  71
+31                  74
+32                  21
+33                  71
+34                  74
+35                  15 13 02
+36                  14 22
+37                  24 02
+38                  61
+39                  74
+40                  21
+41                  24 02
+42                  61
+43                  74
+44                  61
+45                  24 .0
+46                  23 01
+47                  22
+48                  13 00

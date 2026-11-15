@@ -1,0 +1,57 @@
+model: 29c
+title: PI Network Impedance
+source: HP-19C/HP-29C Solutions: Electrical Engineering, 00029-90008; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cEE.zip (SHA-256 117b1a686082a68d3183faadcf0159ed52553622f916fc052edb2f78b1cdacd0)
+source: member 05 PI Network Impedance.pgf (SHA-256 ebbe518fc2aed188235ce80eede4aaac7ccfef1063efb9c1fb53c4db1d3561ae), decoded by tools/teenix_books.py and read back through the 29c program display
+
+01                  15 13 01
+02                  23 04
+03                  22
+04                  23 03
+05                  22
+06                  23 02
+07                  22
+08                  23 01
+09                  14 13 04
+10                  24 04
+11                  24 01
+12                  71
+13                  12 00
+14                  24 02
+15                  24 01
+16                  71
+17                  24 04
+18                  15 63
+19                  01
+20                  51
+21                  23 05
+22                  61
+23                  01
+24                  41
+25                  14 63
+26                  24 02
+27                  71
+28                  23 06
+29                  12 00
+30                  24 02
+31                  24 06
+32                  61
+33                  24 04
+34                  71
+35                  01
+36                  51
+37                  24 04
+38                  24 01
+39                  61
+40                  24 05
+41                  71
+42                  61
+43                  15 13 00
+44                  15 73
+45                  02
+46                  61
+47                  24 03
+48                  61
+49                  71
+50                  74
+51                  15 12

@@ -1,0 +1,54 @@
+model: 19c
+title: Stress Thick Wall
+source: HP-19C/HP-29C Solutions: Civil Engineering, 00029-90012; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cCivil.zip (SHA-256 76539046ffbb2e1ee023b1648747380dcb9a8147540fa276a65040a45415e7d4)
+source: member 05 Stress Thick Wall.pgf (SHA-256 727d482f7ae46f5eb57a68810ab5ba2c0a69a74290387bd719a0cc4a22d31272), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  45 05
+03                  55 04
+04                  16 53
+05                  55 03
+06                  55 02
+07                  16 53
+08                  55 01
+09                  64
+10                  11
+11                  25 53
+12                  45 02
+13                  12
+14                  45 01
+15                  11
+16                  45 03
+17                  31
+18                  12
+19                  25 53
+20                  45 04
+21                  51
+22                  11
+23                  12
+24                  51
+25                  55 01
+26                  55 02
+27                  51
+28                  55 03
+29                  55 04
+30                  51
+31                  31
+32                  55 04
+33                  55 02
+34                  31
+35                  61
+36                  11
+37                  16 63
+38                  55 05
+39                  25 53
+40                  51
+41                  61
+42                  31
+43                  45 06
+44                  16 63
+45                  02
+46                  51
+47                  41
+48                  55 06

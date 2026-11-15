@@ -1,0 +1,60 @@
+model: 29c
+title: Distance Horizon
+source: HP-19C/HP-29C Solutions: Navigation, 00029-90011; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cNav.zip (SHA-256 95c2fb621e726008cf315c1ab43fd342a8dc732ca7dd4112eb3a757546df0520)
+source: member 01 Distance Horizon.pgf (SHA-256 1b9e17a5f76f4524dc4eb11fb9b91558abbd834badbde2b04c63fdfd53d694d8), decoded by tools/teenix_books.py and read back through the 29c program display
+
+01                  15 13 01
+02                  15 72
+03                  24 01
+04                  24 02
+05                  14 63
+06                  73
+07                  09
+08                  07
+09                  61
+10                  41
+11                  06
+12                  00
+13                  71
+14                  51
+15                  14 54
+16                  02
+17                  73
+18                  04
+19                  06
+20                  33
+21                  32
+22                  04
+23                  71
+24                  23 05
+25                  24 03
+26                  24 02
+27                  41
+28                  73
+29                  07
+30                  04
+31                  07
+32                  03
+33                  06
+34                  71
+35                  14 63
+36                  15 44
+37                  24 05
+38                  41
+39                  74
+40                  15 13 02
+41                  24 03
+42                  14 63
+43                  01
+44                  73
+45                  01
+46                  04
+47                  04
+48                  61
+49                  14 73
+50                  24 02
+51                  14 63
+52                  61
+53                  74
+54                  51

@@ -1,0 +1,62 @@
+model: 19c
+title: Rectangular Sections
+source: HP-19C/HP-29C Solutions: Civil Engineering, 00029-90012; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cCivil.zip (SHA-256 76539046ffbb2e1ee023b1648747380dcb9a8147540fa276a65040a45415e7d4)
+source: member 02 Rectangular Sections.pgf (SHA-256 c716ae2df434fa9ec76ca4c4a015fc7fa2b748530bbfb4f5701156bedb35deda), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  01
+03                  02
+04                  45 04
+05                  12
+06                  45 01
+07                  12
+08                  45 02
+09                  11
+10                  45 03
+11                  25 61
+12                  14 09
+13                  12
+14                  25 61
+15                  14 08
+16                  55 02
+17                  55 03
+18                  03
+19                  16 54
+20                  51
+21                  55 04
+22                  61
+23                  14 00
+24                  25 14 09
+25                  55 01
+26                  55 04
+27                  51
+28                  55 02
+29                  61
+30                  03
+31                  25 64
+32                  16 54
+33                  45 03
+34                  14 00
+35                  25 14 08
+36                  55 01
+37                  55 04
+38                  51
+39                  55 03
+40                  03
+41                  16 54
+42                  61
+43                  45 02
+44                  25 14 00
+45                  64
+46                  55 02
+47                  55 03
+48                  25 34
+49                  25 53
+50                  55 02
+51                  55 03
+52                  51
+53                  64
+54                  51
+55                  55 04
+56                  61

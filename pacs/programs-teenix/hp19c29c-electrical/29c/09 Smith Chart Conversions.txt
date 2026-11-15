@@ -1,0 +1,76 @@
+model: 29c
+title: Smith Chart Conversions
+source: HP-19C/HP-29C Solutions: Electrical Engineering, 00029-90008; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cEE.zip (SHA-256 117b1a686082a68d3183faadcf0159ed52553622f916fc052edb2f78b1cdacd0)
+source: member 09 Smith Chart Conversions.pgf (SHA-256 39468c10a2b4e355db298b9fb43a080cdf95350e0ca2bb1e7d689aa8ff1ea777), decoded by tools/teenix_books.py and read back through the 29c program display
+
+01                  15 13 01
+02                  15 74
+03                  15 13 02
+04                  14 43
+05                  02
+06                  00
+07                  61
+08                  74
+09                  15 13 03
+10                  32
+11                  15 13 04
+12                  02
+13                  00
+14                  71
+15                  15 43
+16                  74
+17                  15 13 05
+18                  15 74
+19                  32
+20                  15 13 06
+21                  01
+22                  21
+23                  51
+24                  01
+25                  14 73
+26                  41
+27                  71
+28                  74
+29                  15 13 07
+30                  01
+31                  23 05
+32                  22
+33                  12 00
+34                  24 01
+35                  32
+36                  61
+37                  14 44
+38                  15 44
+39                  74
+40                  21
+41                  74
+42                  15 13 08
+43                  24 01
+44                  32
+45                  23 05
+46                  22
+47                  12 00
+48                  74
+49                  21
+50                  74
+51                  15 13 00
+52                  14 44
+53                  23 04
+54                  21
+55                  23 03
+56                  21
+57                  24 05
+58                  23 41 04
+59                  51
+60                  15 44
+61                  23 02
+62                  22
+63                  24 03
+64                  24 04
+65                  15 44
+66                  23 71 02
+67                  22
+68                  41
+69                  24 02
+70                  15 12

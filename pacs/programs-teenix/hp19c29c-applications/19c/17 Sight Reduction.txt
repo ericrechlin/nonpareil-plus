@@ -1,0 +1,64 @@
+model: 19c
+title: Sight Reduction
+source: HP-19C/HP-29C Applications Book; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cApps.zip (SHA-256 96e98029fe79cc86026f383726bbc929bcff0cded3d7725024a2855e93494726)
+source: member 17 Sight Reduction.pgf (SHA-256 e471f60d35a01f3956faaf8640bee7f1e2aa993c6a9f35497913d77bdd203902), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  25 62
+03                  45 00
+04                  25 13
+05                  25 62
+06                  45 01
+07                  64
+08                  25 62
+09                  45 02
+10                  55 00
+11                  16 42
+12                  55 01
+13                  16 42
+14                  51
+15                  55 00
+16                  16 43
+17                  55 01
+18                  16 43
+19                  51
+20                  55 02
+21                  16 43
+22                  51
+23                  41
+24                  45 03
+25                  25 42
+26                  45 04
+27                  16 62
+28                  16 13 04
+29                  64
+30                  16 13 01
+31                  55 01
+32                  16 42
+33                  55 03
+34                  55 00
+35                  16 42
+36                  51
+37                  31
+38                  55 00
+39                  16 43
+40                  61
+41                  55 04
+42                  16 43
+43                  61
+44                  25 43
+45                  55 02
+46                  16 42
+47                  25 31
+48                  14 00
+49                  12
+50                  03
+51                  06
+52                  00
+53                  11
+54                  31
+55                  25 13
+56                  25 14 00
+57                  12
+58                  25 13

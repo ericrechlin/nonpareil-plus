@@ -1,0 +1,72 @@
+model: 29c
+title: Sin Cos Exp Integrals
+source: HP-19C/HP-29C Solutions: Mathematics, 00029-90005; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cMath.zip (SHA-256 47fcbec3929c608cad885cf8d1291c214e609811533e0832680ec1589f2431f0)
+source: member 12 Sin Cos Exp Integrals.pgf (SHA-256 9056821090ba4aec06be84a1d5c691901d95c28c01abf388a0874da2eb8c505f), decoded by tools/teenix_books.py and read back through the 29c program display
+
+01                  15 13 01
+02                  23 03
+03                  15 63
+04                  32
+05                  23 01
+06                  01
+07                  23 02
+08                  24 03
+09                  15 13 00
+10                  24 01
+11                  24 02
+12                  01
+13                  51
+14                  71
+15                  14 73
+16                  01
+17                  51
+18                  23 02
+19                  71
+20                  24 03
+21                  61
+22                  23 03
+23                  24 02
+24                  71
+25                  51
+26                  14 61
+27                  13 00
+28                  74
+29                  15 13 02
+30                  15 63
+31                  32
+32                  23 01
+33                  01
+34                  23 03
+35                  00
+36                  23 02
+37                  14 73
+38                  14 42
+39                  24 .0
+40                  51
+41                  13 00
+42                  15 13 03
+43                  23 01
+44                  01
+45                  23 03
+46                  00
+47                  23 02
+48                  24 01
+49                  14 42
+50                  24 .0
+51                  51
+52                  15 13 09
+53                  24 01
+54                  24 02
+55                  01
+56                  51
+57                  23 02
+58                  71
+59                  24 03
+60                  61
+61                  23 03
+62                  24 02
+63                  71
+64                  51
+65                  14 61
+66                  13 09

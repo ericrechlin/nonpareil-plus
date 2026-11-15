@@ -1,0 +1,72 @@
+model: 19c
+title: Great Circle Nav
+source: HP-19C/HP-29C Applications Book; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cApps.zip (SHA-256 96e98029fe79cc86026f383726bbc929bcff0cded3d7725024a2855e93494726)
+source: member 15 Great Circle Nav.pgf (SHA-256 9eb5d23e794516ff80164b3c092524fd43b6d21ee121087cf9a922a3d07392dd), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 00
+02                  25 62
+03                  45 00
+04                  25 13
+05                  25 62
+06                  45 01
+07                  64
+08                  25 62
+09                  45 02
+10                  64
+11                  25 62
+12                  45 03
+13                  64
+14                  25 14 01
+15                  55 00
+16                  16 42
+17                  55 02
+18                  16 42
+19                  51
+20                  55 00
+21                  16 43
+22                  55 02
+23                  16 43
+24                  51
+25                  55 03
+26                  55 01
+27                  31
+28                  45 04
+29                  16 43
+30                  51
+31                  41
+32                  45 05
+33                  25 43
+34                  45 06
+35                  06
+36                  00
+37                  51
+38                  64
+39                  55 02
+40                  16 42
+41                  55 00
+42                  16 42
+43                  55 05
+44                  51
+45                  31
+46                  55 00
+47                  16 43
+48                  61
+49                  55 06
+50                  16 42
+51                  61
+52                  25 43
+53                  55 04
+54                  16 42
+55                  25 31
+56                  14 09
+57                  12
+58                  03
+59                  06
+60                  00
+61                  11
+62                  31
+63                  25 13
+64                  25 14 09
+65                  12
+66                  25 13

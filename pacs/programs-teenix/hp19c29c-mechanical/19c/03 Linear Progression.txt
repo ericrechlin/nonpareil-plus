@@ -1,0 +1,89 @@
+model: 19c
+title: Linear Progression
+source: HP-19C/HP-29C Solutions: Mechanical Engineering, 00029-90013; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cCMecEng.zip (SHA-256 445fd979b429399e13c1194bfd1b2fe161fc9c86b9f752fbb52cce441e1cfade)
+source: member 03 Linear Progression.pgf (SHA-256 48daeffebf573e408217a216c718f8928963eb7d5d28331b2fa3ff331db7ca21), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  45 01
+03                  12
+04                  45 02
+05                  12
+06                  45 03
+07                  12
+08                  25 63
+09                  51
+10                  03
+11                  00
+12                  61
+13                  45 04
+14                  64
+15                  25 14 02
+16                  45 05
+17                  16 42
+18                  55 01
+19                  51
+20                  55 03
+21                  41
+22                  55 02
+23                  61
+24                  25 42
+25                  45 06
+26                  16 43
+27                  45 07
+28                  55 02
+29                  51
+30                  55 05
+31                  16 43
+32                  55 01
+33                  51
+34                  41
+35                  64
+36                  55 03
+37                  55 02
+38                  55 01
+39                  25 14 00
+40                  41
+41                  45 08
+42                  61
+43                  25 42
+44                  16 43
+45                  55 08
+46                  51
+47                  64
+48                  55 03
+49                  55 02
+50                  55 01
+51                  22
+52                  14 00
+53                  25 14 03
+54                  55 06
+55                  55 05
+56                  41
+57                  55 01
+58                  22
+59                  16 34
+60                  45 08
+61                  24
+62                  55 04
+63                  51
+64                  55 07
+65                  61
+66                  64
+67                  25 14 04
+68                  55 08
+69                  55 05
+70                  16 43
+71                  55 07
+72                  61
+73                  55 01
+74                  51
+75                  25 53
+76                  55 02
+77                  61
+78                  31
+79                  55 04
+80                  25 53
+81                  51
+82                  55 07
+83                  61

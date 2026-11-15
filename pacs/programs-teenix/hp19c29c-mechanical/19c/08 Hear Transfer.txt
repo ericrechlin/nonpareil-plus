@@ -1,0 +1,37 @@
+model: 19c
+title: Hear Transfer
+source: HP-19C/HP-29C Solutions: Mechanical Engineering, 00029-90013; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cCMecEng.zip (SHA-256 445fd979b429399e13c1194bfd1b2fe161fc9c86b9f752fbb52cce441e1cfade)
+source: member 08 Hear Transfer.pgf (SHA-256 e39124027228d4cc4ac0da31cbaa1984b644eb1b2e1c4b84805a1b9aebb84ce9), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  45 07
+03                  51
+04                  25 63
+05                  51
+06                  25 14 03
+07                  25 64
+08                  45 41 08
+09                  55 08
+10                  16 61
+11                  64
+12                  25 64
+13                  64
+14                  25 14 02
+15                  55 07
+16                  11
+17                  45 07
+18                  61
+19                  16 32
+20                  11
+21                  02
+22                  51
+23                  25 63
+24                  51
+25                  61
+26                  45 31 08
+27                  64
+28                  25 14 04
+29                  11
+30                  61
+31                  45 41 08

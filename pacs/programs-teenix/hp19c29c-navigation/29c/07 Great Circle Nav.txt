@@ -1,0 +1,70 @@
+model: 29c
+title: Great Circle Nav
+source: HP-19C/HP-29C Solutions: Navigation, 00029-90011; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cNav.zip (SHA-256 95c2fb621e726008cf315c1ab43fd342a8dc732ca7dd4112eb3a757546df0520)
+source: member 07 Great Circle Nav.pgf (SHA-256 4b95415bbd3f80e7c63ecbf445e888266cda8b967b3943438677403ba574897f), decoded by tools/teenix_books.py and read back through the 29c program display
+
+01                  15 13 01
+02                  15 72
+03                  23 03
+04                  22
+05                  15 72
+06                  23 01
+07                  22
+08                  15 72
+09                  23 04
+10                  22
+11                  15 72
+12                  23 02
+13                  24 02
+14                  14 52
+15                  24 01
+16                  14 52
+17                  61
+18                  24 02
+19                  14 53
+20                  24 01
+21                  14 53
+22                  61
+23                  24 03
+24                  24 04
+25                  41
+26                  23 00
+27                  14 53
+28                  61
+29                  51
+30                  23 05
+31                  15 53
+32                  23 06
+33                  06
+34                  00
+35                  61
+36                  74
+37                  24 01
+38                  14 52
+39                  24 02
+40                  14 52
+41                  24 05
+42                  61
+43                  41
+44                  24 02
+45                  14 53
+46                  71
+47                  24 06
+48                  14 52
+49                  71
+50                  15 53
+51                  24 00
+52                  14 52
+53                  15 41
+54                  13 09
+55                  22
+56                  03
+57                  06
+58                  00
+59                  21
+60                  41
+61                  15 12
+62                  15 13 09
+63                  22
+64                  15 12

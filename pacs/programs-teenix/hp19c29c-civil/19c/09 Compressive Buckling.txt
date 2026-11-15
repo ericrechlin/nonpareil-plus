@@ -1,0 +1,56 @@
+model: 19c
+title: Compressive Buckling
+source: HP-19C/HP-29C Solutions: Civil Engineering, 00029-90012; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cCivil.zip (SHA-256 76539046ffbb2e1ee023b1648747380dcb9a8147540fa276a65040a45415e7d4)
+source: member 09 Compressive Buckling.pgf (SHA-256 f0a8defa7d737ce0dbc37ee18af8c6226508ebaede514b8332254788f7383554), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  05
+03                  45 00
+04                  12
+05                  25 63
+06                  25 53
+07                  45 01
+08                  12
+09                  25 61
+10                  64
+11                  02
+12                  16 51
+13                  25 64
+14                  25 53
+15                  45 51 01
+16                  64
+17                  25 14 02
+18                  25 53
+19                  45 05
+20                  12
+21                  45 02
+22                  12
+23                  45 03
+24                  12
+25                  45 04
+26                  25 61
+27                  14 09
+28                  25 45
+29                  12
+30                  25 61
+31                  14 09
+32                  12
+33                  25 45
+34                  25 51
+35                  25 45
+36                  55 04
+37                  55 05
+38                  51
+39                  55 01
+40                  61
+41                  14 00
+42                  25 14 09
+43                  55 01
+44                  55 02
+45                  55 03
+46                  51
+47                  51
+48                  25 14 00
+49                  55 12
+50                  61

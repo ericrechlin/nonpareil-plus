@@ -1,0 +1,39 @@
+model: 19c
+title: Chi Square Eval
+source: HP-19C/HP-29C Solutions: Statistics, 00029-90006; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cStat.zip (SHA-256 f17fd0d9bc5d3bf99798c01fee00a7a90593c256694569b5c621e8ad0e21d130)
+source: member 11 Chi Square Eval.pgf (SHA-256 c378f6f10d38d9ccb92b394b83af68bdd33a33e9fc8d16cd333b723af7fac4b4), decoded by tools/teenix_books.py and read back through the 19c program display
+
+01                  25 14 01
+02                  45 03
+03                  31
+04                  25 53
+05                  55 03
+06                  61
+07                  45 41 02
+08                  55 03
+09                  35
+10                  64
+11                  25 14 02
+12                  45 03
+13                  31
+14                  25 53
+15                  55 03
+16                  61
+17                  45 31 02
+18                  55 03
+19                  16 35
+20                  64
+21                  25 14 03
+22                  55 02
+23                  64
+24                  25 14 04
+25                  55 .2
+26                  55 .0
+27                  51
+28                  55 .1
+29                  61
+30                  16 63
+31                  31
+32                  64
+33                  16 11

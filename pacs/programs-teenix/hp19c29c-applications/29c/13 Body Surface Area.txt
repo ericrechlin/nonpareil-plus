@@ -1,0 +1,90 @@
+model: 29c
+title: Body Surface Area
+source: HP-19C/HP-29C Applications Book; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cApps.zip (SHA-256 96e98029fe79cc86026f383726bbc929bcff0cded3d7725024a2855e93494726)
+source: member 13 Body Surface Area.pgf (SHA-256 3e728732d7cfd2239f17da3601ffdd8b6ce542e35426627f48cbc0ed745ac2c6), decoded by tools/teenix_books.py and read back through the 29c program display
+
+01                  15 13 01
+02                  12 00
+03                  24 08
+04                  73
+05                  07
+06                  02
+07                  05
+08                  14 64
+09                  24 09
+10                  73
+11                  04
+12                  02
+13                  05
+14                  14 64
+15                  61
+16                  01
+17                  03
+18                  09
+19                  73
+20                  02
+21                  71
+22                  23 01
+23                  15 12
+24                  15 13 02
+25                  12 00
+26                  24 08
+27                  73
+28                  03
+29                  14 64
+30                  24 09
+31                  33
+32                  03
+33                  61
+34                  31
+35                  14 43
+36                  73
+37                  00
+38                  01
+39                  08
+40                  08
+41                  61
+42                  73
+43                  07
+44                  02
+45                  08
+46                  05
+47                  41
+48                  14 64
+49                  71
+50                  03
+51                  01
+52                  01
+53                  08
+54                  71
+55                  23 02
+56                  15 12
+57                  15 13 03
+58                  21
+59                  71
+60                  15 12
+61                  15 13 00
+62                  15 41
+63                  12 09
+64                  23 09
+65                  22
+66                  15 41
+67                  12 08
+68                  23 08
+69                  15 12
+70                  15 13 09
+71                  32
+72                  02
+73                  73
+74                  02
+75                  71
+76                  15 12
+77                  15 13 08
+78                  32
+79                  02
+80                  73
+81                  05
+82                  04
+83                  61
+84                  15 12
