@@ -1,0 +1,35 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Mathematics 00029-90005, page 13 (PDF page 17): examples 1 and 2, each with the user's f(x) keyed into program memory as the book does (user instructions page 14 step 5: "For a different f(x): press GTO 0; switch to program mode; key in f(x) ending with g RTN; switch to run mode").
+source: the f(x) keys are the book's tape: example 1 STO 0, 3, y^x, RCL 0, x^2, 8, x, -, 5, RCL 0, x, +, 1, 4, +, RTN; example 2 sqrt x, ENTER, ENTER, 5, y^x, x<>y, 2, x, -, RTN. The calculator places the steps itself (after LBL 0); the listing is the pure conversion of the dump.
+source: the keys follow the book's tape in order; the second example re-enters neither the constants nor the format (the registers and FIX carry over, as on the tape).
+# Example 1
+keys: GTO 0
+switch: 1 0
+keys: STO 0 3 f 3 RCL 0 g 2 8 × − 5 RCL 0 × + 1 4 + g GSB
+switch: 1 1
+keys: 1 EEX 6 CHS STO 5 1 STO 6 10 CHS STO 1 10 STO 7
+keys: GSB 1
+wait: 300
+keys:  => -1.00
+wait: 1
+keys: R/S
+wait: 300
+keys:  => 2.00
+wait: 1
+keys: R/S
+wait: 300
+keys:  => 7.00
+wait: 1
+keys: R/S
+wait: 300
+keys:  => 11.00
+wait: 1
+# Example 2: a different f(x), keyed the same way
+keys: GTO 0
+switch: 1 0
+keys: f 2 ENTER ENTER 5 f 3 x<>y 2 × − g GSB
+switch: 1 1
+keys: 1 EEX 6 CHS STO 5 1 STO 6 10 STO 7 1 STO 1
+keys: GSB 1
+wait: 300
+keys:  => 1.41

@@ -1,0 +1,25 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Electrical Engineering 00029-90008, page 17 (PDF page 21): Z1 = 500, Z2 = 50, f = 4 MHz, Q = 10 -> C1, C2, L. The program sets ENG 4 itself (step 09); checks use the display's own exponent spacing for the printed 795.77-12 etc.
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's NORM tape (page 17 (PDF 21)) starts with entries in FIX 4, a format left from earlier use (no format key is
+# on the tape): FIX 4 is keyed first (in both scripts), then NORM. Each *** result is a PRTx press after the stop.
+keys: f GSB 4
+switch: 2 2
+keys: 500 ENTER↑ 50 ENTER↑ 4 EEX 6 ENTER↑ 10 GSB 1  => 795.77   -12
+keys: PRTx
+wait: 1
+keys: R/S  => 2.4006   -09
+keys: PRTx
+wait: 1
+keys: R/S  => 2.5639   -06
+keys: PRTx
+wait: 1
+print: 500.0000 ENT↑
+print: 50.0000 ENT↑
+print: 4.+06 ENT↑
+print: 10.0000 GSB1
+print: 795.77-12 ***
+print: R/S
+print: 2.4006-09 ***
+print: R/S
+print: 2.5639-06 ***

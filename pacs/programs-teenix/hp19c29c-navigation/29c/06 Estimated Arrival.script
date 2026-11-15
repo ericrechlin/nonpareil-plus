@@ -1,0 +1,10 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Navigation 00029-90011, page 18 (PDF page 22): examples 1-2, estimated time of arrival and required speed (the program sets FIX 4 itself)
+keys: 5146 STO 1 15.5 STO 2 8 STO 4 10 CHS STO 5
+# The book's tape (page 18) shows the entry 2.0030 GSB1: keyed as 2.0030, as there.
+keys: 2.0030 GSB 1 => 16.1430
+wait: 1
+keys: R/S => 16.0430
+wait: 1
+keys: 2.003 ENTER 16.07 GSB 2 => 15.8582
+wait: 1

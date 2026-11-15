@@ -1,0 +1,13 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Finance 00029-90007, page 30 (PDF page 34): $30,000 house, $23,500 loan at 6.75 %, payments $239.17, rent $275, inflation 7 %, 30 % bracket: cash flow 6.61 %, return 26.37 %, taxable income 199.13. The HP-29C starts in FIX 4, so f FIX 2 is keyed first only to show the printed 2 decimals.
+keys: f #11 2
+keys: 30000 STO 1 23500 -  => 6500.00
+wait: 1
+keys: STO 2 239.17 STO 3 275 STO 4 GSB 1
+wait: 2
+keys: GSB 3  => 6.61
+wait: 1
+keys: 23500 ENTER 6.75 ENTER 7 GSB 4  => 26.37
+wait: 1
+keys: 30 R/S  => 199.13
+wait: 1

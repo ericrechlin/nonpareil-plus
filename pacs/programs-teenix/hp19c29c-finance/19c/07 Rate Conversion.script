@@ -1,0 +1,21 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Finance 00029-90007, page 24 (PDF page 28): monthly compounding, effective 21 % -> nominal 19.21 %; continuous compounding, nominal 5 % -> effective 5.13 %. The HP-29C starts in FIX 4, so f FIX 2 is keyed first only to show the printed 2 decimals.
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+switch: 2 2
+keys: 100 STO 0 12 STO 1 21 STO 3 GSB 1  => 19.21
+keys: PRTx
+# The book's 19C tape (page 24, PDF page 28) is NORM mode; NORM prints keys, not results, so each *** result
+# is a PRTx press. The tape's first 4 lines (100.00 STO0 .. GSB1) are keyed with f FIX 2 on one script line, so NORM is set after it and they are not checked.
+wait: 1
+keys: 5 STO 4 GSB 4  => 5.13
+keys: PRTx
+wait: 1
+print: 100.00 STO0
+print: 12.00 STO1
+print: 21.00 STO3
+print: GSB1
+print: 19.21 ***
+print: 5.00 STO4
+print: GSB4
+print: 5.13 ***

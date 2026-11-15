@@ -1,0 +1,35 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Navigation 00029-90011, page 31 (PDF page 35): examples 1-2, rhumb-line distance and course; FIX 2 set to show the printed 2-decimal values
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+# The book's NORM tape (page 31 (PDF 35)), checked in full; each *** result is a PRTx press after the stop. The keys follow
+# the tape where it shows what the user keyed (see the 29C script's comments).
+switch: 2 2
+keys: 35.2412 ENTER 125.0236 ENTER 41.0912 ENTER 147.2236 CHS GSB 1  => 4135.60
+keys: PRTx
+wait: 1
+keys: R/S  => 274.79
+keys: PRTx
+wait: 1
+keys: +
+keys: 2.1342 CHS ENTER 179.0754 CHS ENTER 5.2724 ENTER 179.2436 GSB 1  => 469.31
+keys: PRTx
+wait: 1
+keys: R/S  => 10.73
+keys: PRTx
+wait: 1
+print: 35.2412 ENT↑
+print: 125.0236 ENT↑
+print: 41.0912 ENT↑
+print: -147.2236 GSB1
+print: 4135.60 ***
+print: R/S
+print: 274.79 ***
+print: +
+print: -2.1342 ENT↑
+print: -179.0754 ENT↑
+print: 5.2724 ENT↑
+print: 179.2436 GSB1
+print: 469.31 ***
+print: R/S
+print: 10.73 ***

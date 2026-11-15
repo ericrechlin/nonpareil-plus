@@ -1,0 +1,71 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Navigation 00029-90011, pages 34-35 (PDF pages 38-39): example (Fig. 1), DR positions at 1330, 1510, 1823 and 1955; the program itself sets FIX 4 (step 02)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 4
+# The book's NORM tape (page 35 (PDF 39)), checked in full; each *** result is a PRTx press after the stop. The keys follow
+# the tape where it shows what the user keyed (see the 29C script's comments).
+switch: 2 2
+keys: 33.4906 ENTER 120.52 GSB 1
+wait: 3
+keys: 13.30 ENTER 12 GSB 3
+wait: 3
+keys: 120 ENTER 15 GSB 2  => 33.3751
+keys: PRTx
+wait: 1
+keys: R/S  => 120.2834
+keys: PRTx
+wait: 1
+keys: 15.10 ENTER 13.30 GSB 3
+wait: 3
+keys: 240 ENTER 15 GSB 2  => 33.2521
+keys: PRTx
+wait: 1
+keys: R/S  => 120.5433
+keys: PRTx
+wait: 1
+keys: 18.23 ENTER 15.10 GSB 3
+wait: 3
+keys: 90 ENTER 17 GSB 2  => 33.2521
+keys: PRTx
+wait: 1
+keys: R/S  => 119.4902
+keys: PRTx
+wait: 1
+keys: 19.55 ENTER 18.23 GSB 3
+wait: 3
+keys: 355 ENTER 20 GSB 2  => 33.5554
+keys: PRTx
+wait: 1
+keys: R/S  => 119.5214
+keys: PRTx
+wait: 1
+print: 33.4906 ENT↑
+print: 120.5200 GSB1
+print: 13.3000 ENT↑
+print: 12.0000 GSB3
+print: 120.0000 ENT↑
+print: 15.0000 GSB2
+print: 33.3751 ***
+print: R/S
+print: 120.2834 ***
+print: 15.1000 ENT↑
+print: 13.3000 GSB3
+print: 240.0000 ENT↑
+print: 15.0000 GSB2
+print: 33.2521 ***
+print: R/S
+print: 120.5433 ***
+print: 18.2300 ENT↑
+print: 15.1000 GSB3
+print: 90.0000 ENT↑
+print: 17.0000 GSB2
+print: 33.2521 ***
+print: R/S
+print: 119.4902 ***
+print: 19.5500 ENT↑
+print: 18.2300 GSB3
+print: 355.0000 ENT↑
+print: 20.0000 GSB2
+print: 33.5554 ***
+print: R/S
+print: 119.5214 ***

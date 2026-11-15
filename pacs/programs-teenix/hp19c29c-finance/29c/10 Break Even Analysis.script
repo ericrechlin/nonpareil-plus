@@ -1,0 +1,19 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Finance 00029-90007, page 33 (PDF page 37): V $0.40, S $0.50, F $1,000,000: break-even units/dollars, profit and margin of safety for 12,500,000 units and for $20,000,000, then volume for a $5,000,000 profit (5000000 STO + 1, GSB 4). The HP-29C starts in FIX 4, so f FIX 2 is keyed first only to show the printed 2 decimals.
+keys: f #11 2
+keys: .40 ENTER .50 ENTER 1000000 GSB 1  => 10000000.00
+wait: 1
+keys: R/S  => 5000000.00
+wait: 1
+keys: 12500000 GSB 2  => 250000.00
+wait: 1
+keys: R/S  => 0.20
+wait: 1
+keys: 20000000 GSB 3  => 3000000.00
+wait: 1
+keys: R/S  => 0.75
+wait: 1
+keys: 5000000 STO + 1 GSB 4  => 60000000.00
+wait: 1
+keys: R/S  => 30000000.00
+wait: 1

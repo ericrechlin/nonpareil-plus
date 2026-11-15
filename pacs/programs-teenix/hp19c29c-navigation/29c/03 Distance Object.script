@@ -1,0 +1,21 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Navigation 00029-90011, page 9 (PDF page 13): examples 1-2, distance off an object by two bearings; FIX 2 set to show the printed 2-decimal values
+keys: f SST 2
+keys: 26 CHS ENTER 51 CHS GSB 1
+wait: 2
+keys: 15 ENTER .1 GSB 3 => 4.60
+wait: 1
+keys: RDN => 2.59
+wait: 1
+keys: RDN => 2.02
+wait: 1
+keys: 15 ENTER 105 GSB 1
+wait: 2
+keys: 3 GSB 2
+wait: 4
+# The first R-down is checked too (0.78): on the slower 19C a key that came while GSB 2 was still running
+# halted it, and the next R-down showed the right 0.75 by coincidence.
+keys: RDN  => 0.78
+wait: 1
+keys: RDN => 0.75
+wait: 1

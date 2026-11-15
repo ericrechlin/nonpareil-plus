@@ -1,0 +1,64 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Mathematics 00029-90005, page 25 (PDF page 29): examples 1 and 2, each with the user's f(x) keyed into program memory as the book does (the tape's GTO 2, then f(x) in program mode, ending with RTN).
+source: the f(x) keys are the book's tape: example 1 CHS, e^x, LSTx, CHS, ., 8, y^x, x, RTN; example 2 x^2, 1, +, ENTER, ENTER, 3, +, x^2, x, 1/x, RTN. The calculator places the steps itself (after LBL 2); the listing is the pure conversion of the dump.
+source: the keys follow the book's tape in order; the second example re-enters neither the constants nor the format (the registers and FIX carry over, as on the tape).
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# Example 1
+# The book's tape (page 25 (PDF 29)), checked in full: NORM, with TRACE while f(x) is keyed in PRGM mode, where the 19C
+# prints each step it stores (66 ...); each *** result is a PRTx press after the stop.
+switch: 2 2
+keys: .238619186 STO 1 .661209386 STO 2 .932469514 STO 3 .467913935 STO 4 .360761573 STO 5 .171324492 STO 6
+keys: GTO 2
+switch: 2 1
+switch: 1 0
+keys: CHS g 7 f . CHS . 8 f 3 × g GSB
+switch: 1 1
+switch: 2 2
+keys: f GSB 8
+keys: 0 ENTER GSB 1  => 0.92410105
+keys: PRTx
+wait: 1
+# Example 2: a different f(x), keyed the same way
+keys: GTO 2
+switch: 2 1
+switch: 1 0
+keys: g 2 1 + ENTER ENTER 3 + g 2 × g R/S g GSB
+switch: 1 1
+switch: 2 2
+keys: 0 ENTER GSB 1  => 0.05453121
+keys: PRTx
+print: 0.238619186 STO1
+print: 0.661209386 STO2
+print: 0.932469514 STO3
+print: 0.467913935 STO4
+print: 0.360761573 STO5
+print: 0.171324492 STO6
+print: GTO2
+print: 66 CHS
+print: 67 eˣ
+print: 68 LSTX
+print: 69 CHS
+print: 70 .
+print: 71 8
+print: 72 Yˣ
+print: 73 ×
+print: 74 RTN
+print: FIX8
+print: 0.00000000 ENT↑
+print: GSB1
+print: 0.92410105 ***
+print: GTO2
+print: 66 X²
+print: 67 1
+print: 68 +
+print: 69 ENT↑
+print: 70 ENT↑
+print: 71 3
+print: 72 +
+print: 73 X²
+print: 74 ×
+print: 75 1/X
+print: 76 RTN
+print: 0.00000000 ENT↑
+print: GSB1
+print: 0.05453121 ***

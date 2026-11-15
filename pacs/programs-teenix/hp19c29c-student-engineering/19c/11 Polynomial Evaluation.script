@@ -1,0 +1,68 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Student Engineering 00029-90014, page 36 (PDF page 40): ex. 1 f(x) = 11 - 7x - 3x^2 + 5x^4 + x^5 at x0 = 2.5 and -5; FIX 2 set by us to show the printed 2 decimals (book gives no format keys)
+keys: f GSB 2
+switch: 2 2
+keys: f EEX 11 GSB 1
+# The book's 19C tape (page 36, PDF page 40) is NORM mode; NORM is set only after the first keys line, because that line also holds the FIX 2 we added (the tape does not show FIX2), so the tape lines that line prints are not checked. NORM prints keys, not results (answers print only when you press PRINT x), so each *** result is a PRTx press.
+wait: 5
+keys: 7 CHS R/S
+wait: 5
+keys: 3 CHS R/S
+wait: 5
+keys: 0 R/S
+wait: 5
+keys: 5 R/S
+wait: 5
+keys: 1 R/S
+wait: 5
+keys: 2.5 GSB 2  => 267.72
+keys: PRTx
+wait: 1
+keys: 6 STO 0 5 CHS GSB 2  => -29.00
+keys: PRTx
+wait: 1
+source: page 36 (PDF page 40): ex. 2 f(x) = (5-7i) - 10x + (-2+i)x^2 + 18x^3 + (3+4i)x^4 at x0 = 2 + i (each unchecked GSB 4 gets wait: 5; with wait: 1 the next keys reached the still-running program)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: 1 ENTER 2 GSB 3  => 0.00
+wait: 1
+keys: 4 ENTER 3 GSB 4
+wait: 5
+keys: 0 ENTER 18 GSB 4
+wait: 5
+keys: 1 ENTER 2 CHS GSB 4
+wait: 5
+keys: 0 ENTER 10 CHS GSB 4
+wait: 5
+keys: 7 CHS ENTER 5 GSB 5  => -106.00
+keys: PRTx
+wait: 1
+keys: R/S  => 220.00
+keys: PRTx
+wait: 1
+print: CLRG
+print: 11.00 GSB1
+print: -7.00 R/S
+print: -3.00 R/S
+print: 0.00 R/S
+print: 5.00 R/S
+print: 1.00 R/S
+print: 2.50 GSB2
+print: 267.72 ***
+print: 6.00 STO0
+print: -5.00 GSB2
+print: -29.00 ***
+print: 1.00 ENT↑
+print: 2.00 GSB3
+print: 4.00 ENT↑
+print: 3.00 GSB4
+print: 0.00 ENT↑
+print: 18.00 GSB4
+print: 1.00 ENT↑
+print: -2.00 GSB4
+print: 0.00 ENT↑
+print: -10.00 GSB4
+print: -7.00 ENT↑
+print: 5.00 GSB5
+print: -106.00 ***
+print: R/S
+print: 220.00 ***

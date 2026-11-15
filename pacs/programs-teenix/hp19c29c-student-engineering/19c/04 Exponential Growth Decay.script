@@ -1,0 +1,32 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Student Engineering 00029-90014, page 11 (PDF page 15): ex. 1 RC discharge, tau = 5 uF x 1 Mohm, 125 V after 1.5 s, initial voltage; FIX 2 set by us to show the printed 2 decimals (book gives no format keys)
+keys: f GSB 2
+switch: 2 2
+keys: 5 EEX 6 CHS ENTER 1 EEX 6 * STO 4 125 STO 1 0 STO 2 1.5 STO 3 GSB 0  => 168.73
+# The book's 19C tape (page 11, PDF page 15) is NORM mode; NORM is set only after the first keys line, because that line also holds the FIX 2 we added (the tape does not show FIX2), so the tape lines that line prints are not checked. NORM prints keys, not results (answers print only when you press PRINT x), so each *** result is a PRTx press.
+keys: PRTx
+wait: 1
+source: page 11 (PDF page 15): ex. 2 cobalt 60, half-life 5.26 y, 3.54 Ci 8.5 years ago, present activity (keys split after LN: a key sent straight after f LN in the same line was lost)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: 5.26 ENTER 2 f 7
+wait: 5
+keys: / STO 4 3.54 STO 0 0 STO 2 8.5 STO 3 GSB 1  => 1.15
+keys: PRTx
+wait: 1
+print: 5.-06 ENT↑
+print: 1.+06 ×
+print: STO4
+print: 125.00 STO1
+print: 0.00 STO2
+print: 1.50 STO3
+print: GSB0
+print: 168.73 ***
+print: 5.26 ENT↑
+print: 2.00 LN
+print: ÷
+print: STO4
+print: 3.54 STO0
+print: 0.00 STO2
+print: 8.50 STO3
+print: GSB1
+print: 1.15 ***

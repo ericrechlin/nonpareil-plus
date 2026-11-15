@@ -1,0 +1,11 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Finance 00029-90007, page 27 (PDF page 31): price $14,972, lease $325/month, opportunity rate .00757543/month, maintenance $15/month, salvage $1,000, 84 months; then 12 months' lease with $900 credits and 24 months with $2000 credits. The HP-29C starts in FIX 4, so f FIX 2 is keyed first only to show the printed 2 decimals.
+keys: f #11 2
+keys: 14972 STO 1 325 STO 4 .00757543 STO 5 15 STO 6 1000 STO 7 84 GSB 1  => 15371.15
+wait: 1
+keys: R/S  => -4771.33
+wait: 1
+keys: 900 ENTER 12 GSB 2  => 1424.73
+wait: 1
+keys: 2000 ENTER 24 GSB 2  => 2630.41
+wait: 1

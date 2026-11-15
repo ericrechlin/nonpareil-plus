@@ -1,0 +1,60 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Navigation 00029-90011, pages 42-43 (PDF pages 46-47): examples 1-3 (moon, Regulus, star identification); the program itself sets FIX 4 / FIX 1; example 3 continues by hand with ->H (g 0), +, -, ->H.MS (f 0)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's NORM tape (pages 42-43 (PDF 46-47)), checked in full; each *** result is a PRTx press after the stop. The keys follow
+# the tape where it shows what the user keyed (see the 29C script's comments).
+switch: 2 2
+keys: 33.20 ENTER 13.5106 CHS ENTER 2.3954 GSB 1  => 42.4447
+keys: PRTx
+wait: 1
+keys: R/S  => 183.5
+keys: PRTx
+wait: 1
+switch: 2 0
+keys: f GSB 4
+switch: 2 2
+keys: 33.30 ENTER 12.1242 ENTER 36.3918 GSB 1  => 50.2425
+keys: PRTx
+wait: 1
+keys: R/S  => 246.3
+keys: PRTx
+wait: 1
+switch: 2 0
+keys: f GSB 4
+switch: 2 2
+keys: 44.34 ENTER 26 ENTER 158 GSB 1  => -16.3725
+keys: PRTx
+wait: 1
+keys: R/S  => 339.4
+keys: PRTx
+wait: 1
+keys: 123.17 g 0 +  => 462.7
+keys: PRTx
+wait: 1
+keys: 203.4 - f 0  => 259.2
+keys: PRTx
+wait: 1
+print: 33.20 ENT↑
+print: -13.5106 ENT↑
+print: 2.3954 GSB1
+print: 42.4447 ***
+print: R/S
+print: 183.5 ***
+print: 33.3000 ENT↑
+print: 12.1242 ENT↑
+print: 36.3918 GSB1
+print: 50.2425 ***
+print: R/S
+print: 246.3 ***
+print: 44.3400 ENT↑
+print: 26.0000 ENT↑
+print: 158.0000 GSB1
+print: -16.3725 ***
+print: R/S
+print: 339.4 ***
+print: 123.17 →H
+print: +
+print: 462.7 ***
+print: 203.4 -
+print: →HMS
+print: 259.2 ***

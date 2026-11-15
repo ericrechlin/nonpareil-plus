@@ -1,0 +1,28 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Student Engineering 00029-90014, page 24 (PDF page 28): ex. 1 lamp filament 2400 K, power 0.4-0.7 um and its percentage of the total (SI constants); FIX 2 set by us to show the printed 2 decimals (book gives no format keys)
+keys: f #11 2
+keys: 5954.4 STO 1 14388 STO 2 2897.8 STO 3 5.6693 EEX 12 CHS STO 4 2400 STO 5 .4 STO 6 .7 STO 7 GSB 4  => 4.97
+wait: 1
+keys: GSB 2
+wait: 5
+keys: / 100 *  => 2.64
+wait: 1
+source: page 25 (PDF page 29): ex. 2 sun (English constants): temperature from mean visible wavelength, power 0.4-0.7 um, total, percentage, power 0-0.4 um, percentage
+keys: 18887982 STO 1 25898.4 STO 2 5216 STO 3 1.71312 EEX 9 CHS STO 4 .4 ENTER .7 + 2 /  => 0.55
+wait: 1
+keys: RCL 3 / g #74  => 9483.64
+wait: 1
+keys: STO 5 .4 STO 6 .7 STO 7 GSB 4
+wait: 60
+keys:  => 4670556.56
+wait: 1
+keys: GSB 2  => 13857578.83
+wait: 1
+keys: / 100 *  => 33.70
+wait: 1
+keys: .4 STO 6 GSB 1  => 1168606.94
+wait: 1
+keys: GSB 2
+wait: 5
+keys: / 100 *  => 8.43
+wait: 1

@@ -1,0 +1,13 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Student Engineering 00029-90014, page 33 (PDF page 37): sx = 25000, sy = -5000, sxy = 4000 psi: s1, s2, theta, theta s, s smax (degrees mode); FIX 2 set by us to show the printed 2 decimals (book gives no format keys)
+keys: f #11 2
+keys: 25000 ENTER 5000 CHS ENTER 4000 GSB 1  => 25524.17
+wait: 1
+keys: R/S  => -5524.17
+wait: 1
+keys: R/S  => 7.47
+wait: 1
+keys: R/S  => -37.53
+wait: 1
+keys: R/S  => 15524.17
+wait: 1

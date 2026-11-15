@@ -1,0 +1,14 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Student Engineering 00029-90014, page 14 (PDF page 18): ex. 1 car 35 mph, 264 ft in 4 s: acceleration, x at 5 s, distance in the 5th second; FIX 2 set by us to show the printed 2 decimals (book gives no format keys)
+keys: f #11 2
+keys: 264 STO 1 35 ENTER 5280 * 3600 / STO 2 4 STO 3 GSB 4  => 7.33
+wait: 1
+keys: 5 STO 3 GSB 1  => 348.33
+wait: 1
+keys: 264 -  => 84.33
+wait: 1
+source: page 15 (PDF page 19): ex. 2 airplane, take-off 125 mph at 15 ft/s^2: runway length, then time
+keys: 0 STO 2 15 STO 4 125 ENTER 5280 * 3600 / STO 5 GSB 7  => 1120.37
+wait: 1
+keys: GSB 3  => 12.22
+wait: 1

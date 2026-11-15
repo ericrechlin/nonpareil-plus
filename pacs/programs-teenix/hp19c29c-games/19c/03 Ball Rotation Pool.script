@@ -1,0 +1,122 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Games 00029-90010, page 10 (PDF page 14): skill 11, seed 1.2345987, first solution then "(after more play)"; the book prints -1.00 and 11.00 (FIX 2), so FIX 2 is set first; the program switches to FIX 0 itself
+source: the "more play" between the two printed solutions is not printed: here it is 9 unchecked shots (the game is deterministic from the seed); the printed continuation then matches exactly
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+switch: 2 2
+keys: 11 STO 6 1.2345987 STO 7 GSB 1  => -1.00
+# The book's 19C tape (page 10) is NORM mode; NORM prints keys, not results (owner's handbook: answers
+# print only when you press PRINT x), so each *** result is a PRTx press. FIX 2 and the tape's first three
+# lines (11.00 STO6, 1.2345987 STO7, GSB1) share the line above, so the checks start after it; the unprinted
+# more play runs in MAN.
+wait: 1
+keys: R/S  => 1.
+keys: PRTx
+wait: 1
+keys: R/S  => 2.
+keys: PRTx
+wait: 1
+keys: R/S  => 3.
+keys: PRTx
+wait: 1
+keys: R/S  => 4.
+keys: PRTx
+wait: 1
+keys: R/S  => 0.
+keys: PRTx
+wait: 1
+keys: R/S  => 5.
+keys: PRTx
+wait: 1
+keys: R/S  => 0.
+keys: PRTx
+wait: 1
+keys: GSB 2  => 4.01
+keys: PRTx
+wait: 1
+switch: 2 0
+# more play (not printed in the book)
+keys: R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: R/S
+wait: 3
+switch: 2 2
+# solution (after more play)
+keys: R/S  => 11.
+keys: PRTx
+wait: 1
+keys: R/S  => 12.
+keys: PRTx
+wait: 1
+keys: R/S  => 13.
+keys: PRTx
+wait: 1
+keys: GSB 2  => 10.03
+keys: PRTx
+wait: 1
+keys: R/S  => 0.
+keys: PRTx
+wait: 1
+keys: R/S  => 0.
+keys: PRTx
+wait: 1
+keys: R/S  => 0.
+keys: PRTx
+wait: 1
+keys: R/S  => 14.
+keys: PRTx
+wait: 1
+keys: R/S  => 10.05
+keys: PRTx
+wait: 1
+print: 11.00 STO6
+print: 1.2345987 STO7
+print: GSB1
+print: R/S
+print: 1. ***
+print: R/S
+print: 2. ***
+print: R/S
+print: 3. ***
+print: R/S
+print: 4. ***
+print: R/S
+print: 0. ***
+print: R/S
+print: 5. ***
+print: R/S
+print: 0. ***
+print: GSB2
+print: 4.01 ***
+print: R/S
+print: 11. ***
+print: R/S
+print: 12. ***
+print: R/S
+print: 13. ***
+print: GSB2
+print: 10.03 ***
+print: R/S
+print: 0. ***
+print: R/S
+print: 0. ***
+print: R/S
+print: 0. ***
+print: R/S
+print: 14. ***
+print: R/S
+print: 10.05 ***

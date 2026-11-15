@@ -1,0 +1,58 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Mathematics 00029-90005, page 22 (PDF page 26): examples 1 and 2, each with the user's f(x) keyed into program memory as the book does (the tape's GTO 2, then f(x) in program mode, ending with RTN).
+source: the f(x) keys are the book's tape: example 1 1/x, RTN; example 2 ENTER, LN, 3, y^x, x, 1/x, RTN. The calculator places the steps itself (after LBL 2); the listing is the pure conversion of the dump.
+source: the keys follow the book's tape in order; the second example re-enters neither the constants nor the format (the registers and FIX carry over, as on the tape).
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# Example 1
+# The book's tape (page 22 (PDF 26)), checked in full: NORM, with TRACE while f(x) is keyed in PRGM mode, where the 19C
+# prints each step it stores (66 ...); each *** result is a PRTx press after the stop.
+switch: 2 2
+keys: .238619186 STO 1 .661209386 STO 2 .932469514 STO 3 .467913935 STO 4 .360761573 STO 5 .171324492 STO 6
+keys: GTO 2
+switch: 2 1
+switch: 1 0
+keys: g R/S g GSB
+switch: 1 1
+switch: 2 2
+keys: 1 ENTER 10 GSB 1  => 2.30
+keys: PRTx
+wait: 1
+keys: f GSB 8  => 2.30140808
+keys: PRTx
+wait: 1
+# Example 2: a different f(x), keyed the same way
+keys: GTO 2
+switch: 2 1
+switch: 1 0
+keys: ENTER f 7 3 f 3 × g R/S g GSB
+switch: 1 1
+switch: 2 2
+keys: 1 g 7 ENTER g 2 GSB 1  => 0.37497974
+keys: PRTx
+print: 0.238619186 STO1
+print: 0.661209386 STO2
+print: 0.932469514 STO3
+print: 0.467913935 STO4
+print: 0.360761573 STO5
+print: 0.171324492 STO6
+print: GTO2
+print: 66 1/X
+print: 67 RTN
+print: 1.00 ENT↑
+print: 10.00 GSB1
+print: 2.30 ***
+print: FIX8
+print: 2.30140808 ***
+print: GTO2
+print: 66 ENT↑
+print: 67 LN
+print: 68 3
+print: 69 Yˣ
+print: 70 ×
+print: 71 1/X
+print: 72 RTN
+print: 1.00000000 eˣ
+print: ENT↑
+print: X²
+print: GSB1
+print: 0.37497974 ***

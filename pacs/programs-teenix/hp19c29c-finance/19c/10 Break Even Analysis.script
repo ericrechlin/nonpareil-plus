@@ -1,0 +1,50 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Finance 00029-90007, page 33 (PDF page 37): V $0.40, S $0.50, F $1,000,000: break-even units/dollars, profit and margin of safety for 12,500,000 units and for $20,000,000, then volume for a $5,000,000 profit (5000000 STO + 1, GSB 4). The HP-29C starts in FIX 4, so f FIX 2 is keyed first only to show the printed 2 decimals.
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+switch: 2 2
+keys: .40 ENTER .50 ENTER 1000000 GSB 1  => 10000000.00
+keys: PRTx
+# The book's 19C tape (page 33, PDF page 37) is NORM mode; NORM prints keys, not results, so each *** result
+# is a PRTx press. The tape's first 3 lines (0.40 ENT↑ .. 1000000.00 GSB1) are keyed with f FIX 2 on one script line, so NORM is set after it and they are not checked.
+wait: 1
+keys: R/S  => 5000000.00
+keys: PRTx
+wait: 1
+keys: 12500000 GSB 2  => 250000.00
+keys: PRTx
+wait: 1
+keys: R/S  => 0.20
+keys: PRTx
+wait: 1
+keys: 20000000 GSB 3  => 3000000.00
+keys: PRTx
+wait: 1
+keys: R/S  => 0.75
+keys: PRTx
+wait: 1
+keys: 5000000 STO + 1 GSB 4  => 60000000.00
+keys: PRTx
+wait: 1
+keys: R/S  => 30000000.00
+keys: PRTx
+wait: 1
+print: 0.40 ENT↑
+print: 0.50 ENT↑
+print: 1000000.00 GSB1
+print: 10000000.00 ***
+print: R/S
+print: 5000000.00 ***
+print: 12500000.00 GSB2
+print: 250000.00 ***
+print: R/S
+print: 0.20 ***
+print: 20000000.00 GSB3
+print: 3000000.00 ***
+print: R/S
+print: 0.75 ***
+print: 5000000.00 ST+1
+print: GSB4
+print: 60000000.00 ***
+print: R/S
+print: 30000000.00 ***

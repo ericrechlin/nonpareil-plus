@@ -1,0 +1,16 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Student Engineering 00029-90014, page 20 (PDF page 24): ex. 1 torque of 11 hp at 6500 RPM, ft-lb then nt-m; FIX 2 set by us to show the printed 2 decimals (book gives no format keys); GSB 4 output 5251.41 from the user instructions, page 21 (PDF page 25)
+keys: f #11 2
+keys: GSB 4  => 5251.41
+wait: 1
+keys: 6500 ENTER 0 ENTER 11 GSB 5  => 8.89
+wait: 1
+keys: R/S  => 12.05
+wait: 1
+source: page 20 (PDF page 24): ex. 2 generator 1600 RPM, 20 nt-m, 90% efficient, power input in watts then hp; GSB 3 output 1.36 from the user instructions, page 21 (PDF page 25)
+keys: GSB 3  => 1.36
+wait: 1
+keys: 1600 ENTER 20 ENTER .9 / 0 GSB 5  => 3723.37
+wait: 1
+keys: R/S  => 4.99
+wait: 1

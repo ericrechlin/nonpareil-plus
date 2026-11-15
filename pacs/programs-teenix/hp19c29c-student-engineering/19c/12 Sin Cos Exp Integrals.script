@@ -1,0 +1,37 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Student Engineering 00029-90014, page 40 (PDF page 44): Si(.69), Si(.98), Ci(1.38), Ci(5), Ei(1.59), Ei(.61) with Euler's constant in R.0; FIX 2 set by us to show the printed 2 decimals (book gives no format keys)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+switch: 2 2
+keys: .577215665 STO . 0 .69 GSB 1  => 0.67
+# The book's 19C tape (page 40, PDF page 44) is NORM mode; NORM is set only after the first keys line, because that line also holds the FIX 2 we added (the tape does not show FIX2), so the tape lines that line prints are not checked. NORM prints keys, not results (answers print only when you press PRINT x), so each *** result is a PRTx press.
+keys: PRTx
+wait: 1
+keys: .98 GSB 1  => 0.93
+keys: PRTx
+wait: 1
+keys: 1.38 GSB 2  => 0.46
+keys: PRTx
+wait: 1
+keys: 5 GSB 2  => -0.19
+keys: PRTx
+wait: 1
+keys: 1.59 GSB 3  => 3.57
+keys: PRTx
+wait: 1
+keys: .61 GSB 3  => 0.80
+keys: PRTx
+wait: 1
+print: 0.577215665 ST.0
+print: 0.69 GSB1
+print: 0.67 ***
+print: 0.98 GSB1
+print: 0.93 ***
+print: 1.38 GSB2
+print: 0.46 ***
+print: 5.00 GSB2
+print: -0.19 ***
+print: 1.59 GSB3
+print: 3.57 ***
+print: 0.61 GSB3
+print: 0.80 ***

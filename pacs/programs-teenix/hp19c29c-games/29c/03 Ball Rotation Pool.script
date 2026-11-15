@@ -1,0 +1,60 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Games 00029-90010, page 10 (PDF page 14): skill 11, seed 1.2345987, first solution then "(after more play)"; the book prints -1.00 and 11.00 (FIX 2), so FIX 2 is set first; the program switches to FIX 0 itself
+source: the "more play" between the two printed solutions is not printed: here it is 9 unchecked shots (the game is deterministic from the seed); the printed continuation then matches exactly
+keys: f #11 2
+keys: 11 STO 6 1.2345987 STO 7 GSB 1  => -1.00
+wait: 1
+keys: R/S  => 1.
+wait: 1
+keys: R/S  => 2.
+wait: 1
+keys: R/S  => 3.
+wait: 1
+keys: R/S  => 4.
+wait: 1
+keys: R/S  => 0.
+wait: 1
+keys: R/S  => 5.
+wait: 1
+keys: R/S  => 0.
+wait: 1
+keys: GSB 2  => 4.01
+wait: 1
+# more play (not printed in the book)
+keys: R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: R/S
+wait: 3
+# solution (after more play)
+keys: R/S  => 11.
+wait: 1
+keys: R/S  => 12.
+wait: 1
+keys: R/S  => 13.
+wait: 1
+keys: GSB 2  => 10.03
+wait: 1
+keys: R/S  => 0.
+wait: 1
+keys: R/S  => 0.
+wait: 1
+keys: R/S  => 0.
+wait: 1
+keys: R/S  => 14.
+wait: 1
+keys: R/S  => 10.05
+wait: 1

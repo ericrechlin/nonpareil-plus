@@ -1,0 +1,30 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Navigation 00029-90011, pages 34-35 (PDF pages 38-39): example (Fig. 1), DR positions at 1330, 1510, 1823 and 1955; the program itself sets FIX 4 (step 02)
+# The book's tape (page 35) starts in FIX 4 (120.5200 GSB1), a format left from earlier use: FIX 4 is keyed first.
+keys: f #11 4
+keys: 33.4906 ENTER 120.52 GSB 1
+wait: 3
+keys: 13.30 ENTER 12 GSB 3
+wait: 3
+keys: 120 ENTER 15 GSB 2 => 33.3751
+wait: 1
+keys: R/S => 120.2834
+wait: 1
+keys: 15.10 ENTER 13.30 GSB 3
+wait: 3
+keys: 240 ENTER 15 GSB 2 => 33.2521
+wait: 1
+keys: R/S => 120.5433
+wait: 1
+keys: 18.23 ENTER 15.10 GSB 3
+wait: 3
+keys: 90 ENTER 17 GSB 2 => 33.2521
+wait: 1
+keys: R/S => 119.4902
+wait: 1
+keys: 19.55 ENTER 18.23 GSB 3
+wait: 3
+keys: 355 ENTER 20 GSB 2 => 33.5554
+wait: 1
+keys: R/S => 119.5214
+wait: 1

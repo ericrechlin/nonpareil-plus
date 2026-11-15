@@ -1,0 +1,34 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Student Engineering 00029-90014, page 36 (PDF page 40): ex. 1 f(x) = 11 - 7x - 3x^2 + 5x^4 + x^5 at x0 = 2.5 and -5; FIX 2 set by us to show the printed 2 decimals (book gives no format keys)
+keys: f #11 2
+keys: f EEX 11 GSB 1
+wait: 5
+keys: 7 CHS R/S
+wait: 5
+keys: 3 CHS R/S
+wait: 5
+keys: 0 R/S
+wait: 5
+keys: 5 R/S
+wait: 5
+keys: 1 R/S
+wait: 5
+keys: 2.5 GSB 2  => 267.72
+wait: 1
+keys: 6 STO 0 5 CHS GSB 2  => -29.00
+wait: 1
+source: page 36 (PDF page 40): ex. 2 f(x) = (5-7i) - 10x + (-2+i)x^2 + 18x^3 + (3+4i)x^4 at x0 = 2 + i (each unchecked GSB 4 gets wait: 5; with wait: 1 the next keys reached the still-running program)
+keys: 1 ENTER 2 GSB 3  => 0.00
+wait: 1
+keys: 4 ENTER 3 GSB 4
+wait: 5
+keys: 0 ENTER 18 GSB 4
+wait: 5
+keys: 1 ENTER 2 CHS GSB 4
+wait: 5
+keys: 0 ENTER 10 CHS GSB 4
+wait: 5
+keys: 7 CHS ENTER 5 GSB 5  => -106.00
+wait: 1
+keys: R/S  => 220.00
+wait: 1

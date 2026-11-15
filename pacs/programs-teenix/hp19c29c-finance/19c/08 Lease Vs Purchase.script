@@ -1,0 +1,34 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Finance 00029-90007, page 27 (PDF page 31): price $14,972, lease $325/month, opportunity rate .00757543/month, maintenance $15/month, salvage $1,000, 84 months; then 12 months' lease with $900 credits and 24 months with $2000 credits. The HP-29C starts in FIX 4, so f FIX 2 is keyed first only to show the printed 2 decimals.
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+switch: 2 2
+keys: 14972 STO 1 325 STO 4 .00757543 STO 5 15 STO 6 1000 STO 7 84 GSB 1  => 15371.15
+keys: PRTx
+# The book's 19C tape (page 27, PDF page 31) is NORM mode; NORM prints keys, not results, so each *** result
+# is a PRTx press. The tape's first 6 lines (14972.00 STO1 .. 84.00 GSB1) are keyed with f FIX 2 on one script line, so NORM is set after it and they are not checked.
+wait: 1
+keys: R/S  => -4771.33
+keys: PRTx
+wait: 1
+keys: 900 ENTER 12 GSB 2  => 1424.73
+keys: PRTx
+wait: 1
+keys: 2000 ENTER 24 GSB 2  => 2630.41
+keys: PRTx
+wait: 1
+print: 14972.00 STO1
+print: 325.00 STO4
+print: 0.00757543 STO5
+print: 15.00 STO6
+print: 1000.00 STO7
+print: 84.00 GSB1
+print: 15371.15 ***
+print: R/S
+print: -4771.33 ***
+print: 900.00 ENT↑
+print: 12.00 GSB2
+print: 1424.73 ***
+print: 2000.00 ENT↑
+print: 24.00 GSB2
+print: 2630.41 ***

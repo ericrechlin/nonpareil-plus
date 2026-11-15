@@ -1,0 +1,14 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Electrical Engineering 00029-90008, page 8 (PDF page 12): Z1 = 75, Z2 = 50, loss 6 dB -> min loss, R1, R2, R3. The program sets ENG 4 itself (step 02); checks use the display's own exponent spacing for the printed 5.7195+00 etc.
+# The book's tape starts in FIX 4, a format left from earlier use: FIX 4 is keyed first, as the 19C tape shows.
+keys: f #11 4
+keys: 75 ENTER↑ 50 GSB 1
+wait: 3
+keys: 6 GSB 2  => 5.7195    00
+wait: 1
+keys: R/S  => 43.344    00
+wait: 1
+keys: R/S  => 1.5715    00
+wait: 1
+keys: R/S  => 81.973    00
+wait: 1

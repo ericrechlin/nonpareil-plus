@@ -1,0 +1,96 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Finance 00029-90007, page 9 (PDF page 13): straight-line schedule, life 40.25 years, salvage $30,000, starting book value $375,000; years 1 and 2, then year 41 via 41 STO 0. The HP-29C starts in FIX 4, so f FIX 2 is keyed first only to show the printed 2 decimals. Expected values are from the page-9 printout; the page-8 table prints DEP41 as 2142.96, the printout 2142.86 (= 345000/40.25 x 0.25).
+keys: f GSB 2
+switch: 2 2
+keys: 40.25 ENTER 30000 ENTER 375000 ENTER 1 GSB 1
+wait: 2
+# The book's 19C tape (page 9, PDF page 13) is NORM mode; NORM prints keys, not results, so each *** result
+# is a PRTx press. The tape's first 4 lines (40.25 ENT↑ .. 1.00 GSB1) are keyed with f FIX 2 on one script line, so NORM is set after it and they are not checked; the tape's final R/S is not pressed. Then the page-21 (PDF 25) crossover tape, part 3.
+keys: R/S  => 8571.43
+keys: PRTx
+wait: 1
+keys: R/S  => 336428.57
+keys: PRTx
+wait: 1
+keys: R/S  => 366428.57
+keys: PRTx
+wait: 1
+keys: R/S  => 8571.43
+keys: PRTx
+wait: 1
+keys: R/S  => 8571.43
+keys: PRTx
+wait: 1
+keys: R/S  => 327857.14
+keys: PRTx
+wait: 1
+keys: R/S  => 357857.14
+keys: PRTx
+wait: 1
+keys: R/S  => 17142.86
+keys: PRTx
+wait: 1
+keys: 41 STO 0 R/S  => 2142.86
+keys: PRTx
+wait: 1
+keys: R/S  => 0.00
+keys: PRTx
+wait: 1
+keys: R/S  => 30000.00
+keys: PRTx
+wait: 1
+keys: R/S  => 345000.00
+keys: PRTx
+wait: 1
+source: page 21 (PDF page 25), crossover example part 3: straight line from year 19, keyed as life 22, salvage 30000, book value 188471.01, YR 1
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: 22 ENTER 30000 ENTER 188471.01 ENTER 1 GSB 1
+wait: 2
+keys: R/S  => 7203.23
+keys: PRTx
+wait: 1
+keys: R/S  => 151267.78
+keys: PRTx
+wait: 1
+keys: R/S  => 181267.78
+keys: PRTx
+wait: 1
+print: 40.25 ENT↑
+print: 30000.00 ENT↑
+print: 375000.00 ENT↑
+print: 1.00 GSB1
+print: R/S
+print: 8571.43 ***
+print: R/S
+print: 336428.57 ***
+print: R/S
+print: 366428.57 ***
+print: R/S
+print: 8571.43 ***
+print: R/S
+print: 8571.43 ***
+print: R/S
+print: 327857.14 ***
+print: R/S
+print: 357857.14 ***
+print: R/S
+print: 17142.86 ***
+print: 41.00 STO0
+print: R/S
+print: 2142.86 ***
+print: R/S
+print: 0.00 ***
+print: R/S
+print: 30000.00 ***
+print: R/S
+print: 345000.00 ***
+print: 22.00 ENT↑
+print: 30000.00 ENT↑
+print: 188471.01 ENT↑
+print: 1.00 GSB1
+print: R/S
+print: 7203.23 ***
+print: R/S
+print: 151267.78 ***
+print: R/S
+print: 181267.78 ***

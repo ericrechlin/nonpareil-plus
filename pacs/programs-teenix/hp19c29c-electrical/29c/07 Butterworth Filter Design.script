@@ -1,0 +1,28 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Electrical Engineering 00029-90008, page 24 (PDF page 28): n = 6, R = 50, fc = 10 MHz -> i and C1, L2, C3, L4, C5, L6. The program sets RAD and ENG 4 itself (steps 02-03); checks use the display's own exponent spacing for the printed 1.0000+00, 164.77-12 etc.
+# The book's tape starts in FIX 4, a format left from earlier use: FIX 4 is keyed first, as the 19C tape shows.
+keys: f #11 4
+keys: 6 ENTER↑ 50 ENTER↑ 10 EEX 6 GSB 1  => 1.0000    00
+wait: 1
+keys: R/S  => 164.77   -12
+wait: 1
+keys: R/S  => 2.0000    00
+wait: 1
+keys: R/S  => 1.1254   -06
+wait: 1
+keys: R/S  => 3.0000    00
+wait: 1
+keys: R/S  => 614.93   -12
+wait: 1
+keys: R/S  => 4.0000    00
+wait: 1
+keys: R/S  => 1.5373   -06
+wait: 1
+keys: R/S  => 5.0000    00
+wait: 1
+keys: R/S  => 450.16   -12
+wait: 1
+keys: R/S  => 6.0000    00
+wait: 1
+keys: R/S  => 411.92   -09
+wait: 1

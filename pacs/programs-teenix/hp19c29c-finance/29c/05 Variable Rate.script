@@ -1,0 +1,48 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Finance 00029-90007, page 17 (PDF page 21): declining balance at rate factor 1.5, life 40 years, salvage $30,000, starting book value $375,000; years 1 and 2, year 15 (15 STO 0), then DEP and RDV of year 40 (40 STO 0). The HP-29C starts in FIX 4, so f FIX 2 is keyed first only to show the printed 2 decimals.
+keys: f #11 2
+keys: 40 ENTER 30000 ENTER 375000 ENTER 1.5 GSB 1
+wait: 2
+keys: 1 GSB 2
+wait: 2
+keys: R/S  => 14062.50
+wait: 1
+keys: R/S  => 330937.50
+wait: 1
+keys: R/S  => 360937.50
+wait: 1
+keys: R/S  => 14062.50
+wait: 1
+keys: R/S  => 13535.16
+wait: 1
+keys: R/S  => 317402.34
+wait: 1
+keys: R/S  => 347402.34
+wait: 1
+keys: R/S  => 27597.66
+wait: 1
+keys: 15 STO 0 R/S  => 8235.18
+wait: 1
+keys: R/S  => 181369.51
+wait: 1
+keys: R/S  => 211369.51
+wait: 1
+keys: R/S  => 163630.49
+wait: 1
+keys: 40 STO 0 R/S  => 3167.32
+wait: 1
+keys: R/S  => 51294.43
+wait: 1
+source: page 21 (PDF page 25), crossover example part 2: same asset, declining-balance last year 18 with this program
+keys: 40 ENTER 30000 ENTER 375000 ENTER 1.5 GSB 1
+wait: 2
+keys: 18 GSB 2
+wait: 2
+keys: R/S  => 7343.03
+wait: 1
+keys: R/S  => 158471.01
+wait: 1
+keys: R/S  => 188471.01
+wait: 1
+keys: R/S  => 186528.99
+wait: 1

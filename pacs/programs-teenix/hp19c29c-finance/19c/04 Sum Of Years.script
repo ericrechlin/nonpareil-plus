@@ -1,0 +1,74 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Finance 00029-90007, page 13 (PDF page 17): sum-of-the-years'-digits schedule, life 40.25 years, salvage $30,000, starting book value $375,000; years 1 and 2, then year 41 via 41 STO 0. The HP-29C starts in FIX 4, so f FIX 2 is keyed first only to show the printed 2 decimals.
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+switch: 2 2
+keys: 40.25 ENTER 30000 ENTER 375000 ENTER 1 GSB 1
+wait: 2
+# The book's 19C tape (page 13, PDF page 17) is NORM mode; NORM prints keys, not results, so each *** result
+# is a PRTx press. The tape's first 4 lines (40.25 ENT↑ .. 1.00 GSB1) are keyed with f FIX 2 on one script line, so NORM is set after it and they are not checked.
+keys: R/S  => 16725.38
+keys: PRTx
+wait: 1
+keys: R/S  => 328274.62
+keys: PRTx
+wait: 1
+keys: R/S  => 358274.62
+keys: PRTx
+wait: 1
+keys: R/S  => 16725.38
+keys: PRTx
+wait: 1
+keys: R/S  => 16309.85
+keys: PRTx
+wait: 1
+keys: R/S  => 311964.77
+keys: PRTx
+wait: 1
+keys: R/S  => 341964.77
+keys: PRTx
+wait: 1
+keys: R/S  => 33035.23
+keys: PRTx
+wait: 1
+keys: 41 STO 0 R/S  => 103.88
+keys: PRTx
+wait: 1
+keys: R/S  => 0.00
+keys: PRTx
+wait: 1
+keys: R/S  => 30000.00
+keys: PRTx
+wait: 1
+keys: R/S  => 345000.00
+keys: PRTx
+wait: 1
+print: 40.25 ENT↑
+print: 30000.00 ENT↑
+print: 375000.00 ENT↑
+print: 1.00 GSB1
+print: R/S
+print: 16725.38 ***
+print: R/S
+print: 328274.62 ***
+print: R/S
+print: 358274.62 ***
+print: R/S
+print: 16725.38 ***
+print: R/S
+print: 16309.85 ***
+print: R/S
+print: 311964.77 ***
+print: R/S
+print: 341964.77 ***
+print: R/S
+print: 33035.23 ***
+print: 41.00 STO0
+print: R/S
+print: 103.88 ***
+print: R/S
+print: 0.00 ***
+print: R/S
+print: 30000.00 ***
+print: R/S
+print: 345000.00 ***

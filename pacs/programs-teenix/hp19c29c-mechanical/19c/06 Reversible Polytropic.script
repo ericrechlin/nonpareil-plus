@@ -1,0 +1,35 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Mechanical Engineering 00029-90013, page 20 (PDF page 24): example, compression ratio 8.5, n 1.43, inlet 300 K and 1 atm; the book's 19C prints the stack with PRST and says the 29C reviews it manually, done here with R down; the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+# The book's NORM tape (page 20, PDF 24) is the 19C example: after GSB 3 it prints the stack with PRST (f PRTx),
+# where the 29C example reviews it with four R-down ("for 29C manually review the stack"). Each *** is a PRTx press.
+switch: 2 2
+keys: 1.43 GSB 1
+wait: 2
+keys: 8.5 g R/S GSB 3  => 21.33
+wait: 1
+# 19C instead of: keys: RDN  => 2.51
+# 19C instead of: keys: RDN  => 0.12
+# 19C instead of: keys: RDN  => 8.50
+# 19C instead of: keys: RDN  => 21.33
+keys: f PRTx
+wait: 3
+keys: RCL 8 300 *  => 752.96
+keys: PRTx
+keys: RCL 5 1 *  => 21.33
+keys: PRTx
+print: 1.43 GSB1
+print: 8.50 1/X
+print: GSB3
+print: PRST
+print: 8.50 T
+print: 0.12 Z
+print: 2.51 Y
+print: 21.33 X
+print: RCL8
+print: 300.00 ×
+print: 752.96 ***
+print: RCL5
+print: 1.00 ×
+print: 21.33 ***

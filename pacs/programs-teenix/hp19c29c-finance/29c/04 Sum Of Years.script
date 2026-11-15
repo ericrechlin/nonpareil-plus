@@ -1,0 +1,29 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Finance 00029-90007, page 13 (PDF page 17): sum-of-the-years'-digits schedule, life 40.25 years, salvage $30,000, starting book value $375,000; years 1 and 2, then year 41 via 41 STO 0. The HP-29C starts in FIX 4, so f FIX 2 is keyed first only to show the printed 2 decimals.
+keys: f #11 2
+keys: 40.25 ENTER 30000 ENTER 375000 ENTER 1 GSB 1
+wait: 2
+keys: R/S  => 16725.38
+wait: 1
+keys: R/S  => 328274.62
+wait: 1
+keys: R/S  => 358274.62
+wait: 1
+keys: R/S  => 16725.38
+wait: 1
+keys: R/S  => 16309.85
+wait: 1
+keys: R/S  => 311964.77
+wait: 1
+keys: R/S  => 341964.77
+wait: 1
+keys: R/S  => 33035.23
+wait: 1
+keys: 41 STO 0 R/S  => 103.88
+wait: 1
+keys: R/S  => 0.00
+wait: 1
+keys: R/S  => 30000.00
+wait: 1
+keys: R/S  => 345000.00
+wait: 1

@@ -1,0 +1,36 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Finance 00029-90007, page 30 (PDF page 34): $30,000 house, $23,500 loan at 6.75 %, payments $239.17, rent $275, inflation 7 %, 30 % bracket: cash flow 6.61 %, return 26.37 %, taxable income 199.13. The HP-29C starts in FIX 4, so f FIX 2 is keyed first only to show the printed 2 decimals.
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+switch: 2 2
+keys: 30000 STO 1 23500 -  => 6500.00
+keys: PRTx
+# The book's 19C tape (page 30, PDF page 34) is NORM mode; NORM prints keys, not results, so each *** result
+# is a PRTx press. The tape's first 2 lines (30000.00 STO1, 23500.00 -) are keyed with f FIX 2 on one script line, so NORM is set after it and they are not checked.
+wait: 1
+keys: STO 2 239.17 STO 3 275 STO 4 GSB 1
+wait: 2
+keys: GSB 3  => 6.61
+keys: PRTx
+wait: 1
+keys: 23500 ENTER 6.75 ENTER 7 GSB 4  => 26.37
+keys: PRTx
+wait: 1
+keys: 30 R/S  => 199.13
+keys: PRTx
+wait: 1
+print: 30000.00 STO1
+print: 23500.00 -
+print: 6500.00 ***
+print: STO2
+print: 239.17 STO3
+print: 275.00 STO4
+print: GSB1
+print: GSB3
+print: 6.61 ***
+print: 23500.00 ENT↑
+print: 6.75 ENT↑
+print: 7.00 GSB4
+print: 26.37 ***
+print: 30.00 R/S
+print: 199.13 ***

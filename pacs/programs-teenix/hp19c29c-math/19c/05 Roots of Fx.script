@@ -1,0 +1,94 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Mathematics 00029-90005, page 13 (PDF page 17): examples 1 and 2, each with the user's f(x) keyed into program memory as the book does (user instructions page 14 step 5: "For a different f(x): press GTO 0; switch to program mode; key in f(x) ending with g RTN; switch to run mode").
+source: the f(x) keys are the book's tape: example 1 STO 0, 3, y^x, RCL 0, x^2, 8, x, -, 5, RCL 0, x, +, 1, 4, +, RTN; example 2 sqrt x, ENTER, ENTER, 5, y^x, x<>y, 2, x, -, RTN. The calculator places the steps itself (after LBL 0); the listing is the pure conversion of the dump.
+source: the keys follow the book's tape in order; the second example re-enters neither the constants nor the format (the registers and FIX carry over, as on the tape).
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# Example 1
+# The book's tape (page 13 (PDF 17)), checked in full: NORM, with TRACE while f(x) is keyed in PRGM mode, where the 19C
+# prints each step it stores (66 ...); each *** result is a PRTx press after the stop.
+switch: 2 2
+keys: GTO 0
+switch: 2 1
+switch: 1 0
+keys: STO 0 3 f 3 RCL 0 g 2 8 × − 5 RCL 0 × + 1 4 + g GSB
+switch: 1 1
+switch: 2 2
+keys: 1 EEX 6 CHS STO 5 1 STO 6 10 CHS STO 1 10 STO 7
+keys: GSB 1
+wait: 300
+keys:   => -1.00
+keys: PRTx
+wait: 1
+keys: R/S
+wait: 300
+keys:   => 2.00
+keys: PRTx
+wait: 1
+keys: R/S
+wait: 300
+keys:   => 7.00
+keys: PRTx
+wait: 1
+keys: R/S
+wait: 300
+keys:   => 11.00
+keys: PRTx
+wait: 1
+# Example 2: a different f(x), keyed the same way
+keys: GTO 0
+switch: 2 1
+switch: 1 0
+keys: f 2 ENTER ENTER 5 f 3 x<>y 2 × − g GSB
+switch: 1 1
+switch: 2 2
+keys: 1 EEX 6 CHS STO 5 1 STO 6 10 STO 7 1 STO 1
+keys: GSB 1
+wait: 300
+keys:   => 1.41
+keys: PRTx
+print: GTO0
+print: 66 STO0
+print: 67 3
+print: 68 Yˣ
+print: 69 RCL0
+print: 70 X²
+print: 71 8
+print: 72 ×
+print: 73 -
+print: 74 5
+print: 75 RCL0
+print: 76 ×
+print: 77 +
+print: 78 1
+print: 79 4
+print: 80 +
+print: 81 RTN
+print: 1.-06 STO5
+print: 1.00 STO6
+print: -10.00 STO1
+print: 10.00 STO7
+print: GSB1
+print: -1.00 ***
+print: R/S
+print: 2.00 ***
+print: R/S
+print: 7.00 ***
+print: R/S
+print: 11.00 ***
+print: GTO0
+print: 66 √X
+print: 67 ENT↑
+print: 68 ENT↑
+print: 69 5
+print: 70 Yˣ
+print: 71 X⇄Y
+print: 72 2
+print: 73 ×
+print: 74 -
+print: 75 RTN
+print: 1.-06 STO5
+print: 1.00 STO6
+print: 10.00 STO7
+print: 1.00 STO1
+print: GSB1
+print: 1.41 ***

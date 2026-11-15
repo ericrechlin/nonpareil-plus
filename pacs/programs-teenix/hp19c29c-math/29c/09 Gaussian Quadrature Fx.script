@@ -1,0 +1,19 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Mathematics 00029-90005, page 25 (PDF page 29): examples 1 and 2, each with the user's f(x) keyed into program memory as the book does (the tape's GTO 2, then f(x) in program mode, ending with RTN).
+source: the f(x) keys are the book's tape: example 1 CHS, e^x, LSTx, CHS, ., 8, y^x, x, RTN; example 2 x^2, 1, +, ENTER, ENTER, 3, +, x^2, x, 1/x, RTN. The calculator places the steps itself (after LBL 2); the listing is the pure conversion of the dump.
+source: the keys follow the book's tape in order; the second example re-enters neither the constants nor the format (the registers and FIX carry over, as on the tape).
+# Example 1
+keys: .238619186 STO 1 .661209386 STO 2 .932469514 STO 3 .467913935 STO 4 .360761573 STO 5 .171324492 STO 6
+keys: GTO 2
+switch: 1 0
+keys: CHS g 7 f . CHS . 8 f 3 × g GSB
+switch: 1 1
+keys: f #11 8
+keys: 0 ENTER GSB 1  => 0.92410105
+wait: 1
+# Example 2: a different f(x), keyed the same way
+keys: GTO 2
+switch: 1 0
+keys: g 2 1 + ENTER ENTER 3 + g 2 × g R/S g GSB
+switch: 1 1
+keys: 0 ENTER GSB 1  => 0.05453121

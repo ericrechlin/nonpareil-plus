@@ -1,0 +1,18 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Student Engineering 00029-90014, page 17 (PDF page 21): ex. 1 slider 5 lb 4 oz, 775 ft-lb: velocity, K.E., K.E. in hp; FIX 2 set by us to show the printed 2 decimals (book gives no format keys; its user instructions show 2.00 and 64.35)
+keys: f #11 2
+keys: GSB 2  => 64.35
+wait: 1
+keys: 775 STO 1 5 ENTER 4 ENTER 16 / +  => 5.25
+wait: 1
+keys: STO 2 GSB 5  => 97.46
+wait: 1
+keys: GSB 3  => 775.00
+wait: 1
+keys: R/S  => 3.91     -04
+wait: 1
+source: page 17 (PDF page 21): ex. 2 metric, 4.8 kg at 3.5 m/s, kinetic energy
+keys: GSB 1  => 2.00
+wait: 1
+keys: 4.8 STO 2 3.5 STO 3 GSB 3  => 29.40
+wait: 1

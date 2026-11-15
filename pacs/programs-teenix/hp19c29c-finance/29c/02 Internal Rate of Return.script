@@ -1,0 +1,24 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Finance 00029-90007, page 5 (PDF page 9): shopping center, six semi-annual cash flows -50000, 0, 11000, 11000, 13000, 280000, investment -200000; semi-annual IRR 4.23 %, annual 8.46 %. Registers cleared with f REG per page 6 step 2; the HP-29C starts in FIX 4, so f FIX 2 is keyed first only to show the printed 2 decimals (the step-3 output "4" shows as 4.00). The IRR iteration runs for minutes (the book warns of long execution times), so the script waits 240 s before checking.
+keys: f #11 2
+keys: f #33
+keys: GSB 1  => 4.00
+wait: 1
+keys: 50000 CHS R/S
+wait: 2
+keys: 0 R/S
+wait: 2
+keys: 11000 R/S
+wait: 2
+keys: R/S
+wait: 2
+keys: 13000 R/S
+wait: 2
+keys: 280000 R/S
+wait: 2
+keys: 200000 CHS GSB 2
+wait: 240
+keys:  => 4.23
+wait: 1
+keys: 2 *  => 8.46
+wait: 1

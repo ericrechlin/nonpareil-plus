@@ -1,0 +1,44 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Navigation 00029-90011, page 9 (PDF page 13): examples 1-2, distance off an object by two bearings; FIX 2 set to show the printed 2-decimal values
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's 19C tape (page 9) is NORM mode, set after f GSB 2 = FIX 2 (which the tape does not show). NORM prints keys, not
+# results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+keys: f GSB 2
+switch: 2 2
+keys: 26 CHS ENTER 51 CHS GSB 1
+wait: 2
+keys: 15 ENTER .1 GSB 3  => 4.60
+keys: PRTx
+wait: 1
+keys: RDN  => 2.59
+keys: PRTx
+wait: 1
+keys: RDN  => 2.02
+keys: PRTx
+wait: 1
+keys: 15 ENTER 105 GSB 1
+wait: 2
+keys: 3 GSB 2
+wait: 4
+# the slower 19C is still running GSB 2 at 4 s: an R↓ then halts it (not printed, shows 0.26), but the tape has two R↓; wait 1 s more
+wait: 1
+keys: RDN  => 0.78
+wait: 1
+keys: RDN  => 0.75
+keys: PRTx
+wait: 1
+print: -26.00 ENT↑
+print: -51.00 GSB1
+print: 15.00 ENT↑
+print: 0.10 GSB3
+print: 4.60 ***
+print: R↓
+print: 2.59 ***
+print: R↓
+print: 2.02 ***
+print: 15.00 ENT↑
+print: 105.00 GSB1
+print: 3.00 GSB2
+print: R↓
+print: R↓
+print: 0.75 ***

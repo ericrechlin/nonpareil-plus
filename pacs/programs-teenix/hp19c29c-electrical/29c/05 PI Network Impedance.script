@@ -1,0 +1,10 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Electrical Engineering 00029-90008, page 17 (PDF page 21): Z1 = 500, Z2 = 50, f = 4 MHz, Q = 10 -> C1, C2, L. The program sets ENG 4 itself (step 09); checks use the display's own exponent spacing for the printed 795.77-12 etc.
+# The book's tape starts in FIX 4, a format left from earlier use: FIX 4 is keyed first, as the 19C tape shows.
+keys: f #11 4
+keys: 500 ENTER↑ 50 ENTER↑ 4 EEX 6 ENTER↑ 10 GSB 1  => 795.77   -12
+wait: 1
+keys: R/S  => 2.4006   -09
+wait: 1
+keys: R/S  => 2.5639   -06
+wait: 1

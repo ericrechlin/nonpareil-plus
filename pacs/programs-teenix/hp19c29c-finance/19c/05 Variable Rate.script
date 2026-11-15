@@ -1,0 +1,117 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Finance 00029-90007, page 17 (PDF page 21): declining balance at rate factor 1.5, life 40 years, salvage $30,000, starting book value $375,000; years 1 and 2, year 15 (15 STO 0), then DEP and RDV of year 40 (40 STO 0). The HP-29C starts in FIX 4, so f FIX 2 is keyed first only to show the printed 2 decimals.
+keys: f GSB 2
+switch: 2 2
+keys: 40 ENTER 30000 ENTER 375000 ENTER 1.5 GSB 1
+wait: 2
+# The book's 19C tape (page 17, PDF page 21) is NORM mode; NORM prints keys, not results, so each *** result
+# is a PRTx press. The tape's first 4 lines (40.00 ENT↑ .. 1.50 GSB1) are keyed with f FIX 2 on one script line, so NORM is set after it and they are not checked.
+keys: 1 GSB 2
+wait: 2
+keys: R/S  => 14062.50
+keys: PRTx
+wait: 1
+keys: R/S  => 330937.50
+keys: PRTx
+wait: 1
+keys: R/S  => 360937.50
+keys: PRTx
+wait: 1
+keys: R/S  => 14062.50
+keys: PRTx
+wait: 1
+keys: R/S  => 13535.16
+keys: PRTx
+wait: 1
+keys: R/S  => 317402.34
+keys: PRTx
+wait: 1
+keys: R/S  => 347402.34
+keys: PRTx
+wait: 1
+keys: R/S  => 27597.66
+keys: PRTx
+wait: 1
+keys: 15 STO 0 R/S  => 8235.18
+keys: PRTx
+wait: 1
+keys: R/S  => 181369.51
+keys: PRTx
+wait: 1
+keys: R/S  => 211369.51
+keys: PRTx
+wait: 1
+keys: R/S  => 163630.49
+keys: PRTx
+wait: 1
+keys: 40 STO 0 R/S  => 3167.32
+keys: PRTx
+wait: 1
+keys: R/S  => 51294.43
+keys: PRTx
+wait: 1
+source: page 21 (PDF page 25), crossover example part 2: same asset, declining-balance last year 18 with this program
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The page-21 (PDF 25) crossover tape shows only 18.00 GSB2 and on (the book keys program 5 after program 6), so the
+# re-entry of the inputs below is not printed (MAN); its last line RES18 (186528.99) is too faint to read and is not checked.
+switch: 2 0
+keys: 40 ENTER 30000 ENTER 375000 ENTER 1.5 GSB 1
+wait: 2
+switch: 2 2
+keys: 18 GSB 2
+wait: 2
+keys: R/S  => 7343.03
+keys: PRTx
+wait: 1
+keys: R/S  => 158471.01
+keys: PRTx
+wait: 1
+keys: R/S  => 188471.01
+keys: PRTx
+wait: 1
+keys: R/S  => 186528.99
+keys: PRTx
+wait: 1
+print: 40.00 ENT↑
+print: 30000.00 ENT↑
+print: 375000.00 ENT↑
+print: 1.50 GSB1
+print: 1.00 GSB2
+print: R/S
+print: 14062.50 ***
+print: R/S
+print: 330937.50 ***
+print: R/S
+print: 360937.50 ***
+print: R/S
+print: 14062.50 ***
+print: R/S
+print: 13535.16 ***
+print: R/S
+print: 317402.34 ***
+print: R/S
+print: 347402.34 ***
+print: R/S
+print: 27597.66 ***
+print: 15.00 STO0
+print: R/S
+print: 8235.18 ***
+print: R/S
+print: 181369.51 ***
+print: R/S
+print: 211369.51 ***
+print: R/S
+print: 163630.49 ***
+print: 40.00 STO0
+print: R/S
+print: 3167.32 ***
+print: R/S
+print: 51294.43 ***
+print: 18.00 GSB2
+print: R/S
+print: 7343.03 ***
+print: R/S
+print: 158471.01 ***
+print: R/S
+print: 188471.01 ***
+print: R/S

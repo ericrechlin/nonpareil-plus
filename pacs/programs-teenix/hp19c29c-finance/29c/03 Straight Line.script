@@ -1,0 +1,38 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Finance 00029-90007, page 9 (PDF page 13): straight-line schedule, life 40.25 years, salvage $30,000, starting book value $375,000; years 1 and 2, then year 41 via 41 STO 0. The HP-29C starts in FIX 4, so f FIX 2 is keyed first only to show the printed 2 decimals. Expected values are from the page-9 printout; the page-8 table prints DEP41 as 2142.96, the printout 2142.86 (= 345000/40.25 x 0.25).
+keys: f #11 2
+keys: 40.25 ENTER 30000 ENTER 375000 ENTER 1 GSB 1
+wait: 2
+keys: R/S  => 8571.43
+wait: 1
+keys: R/S  => 336428.57
+wait: 1
+keys: R/S  => 366428.57
+wait: 1
+keys: R/S  => 8571.43
+wait: 1
+keys: R/S  => 8571.43
+wait: 1
+keys: R/S  => 327857.14
+wait: 1
+keys: R/S  => 357857.14
+wait: 1
+keys: R/S  => 17142.86
+wait: 1
+keys: 41 STO 0 R/S  => 2142.86
+wait: 1
+keys: R/S  => 0.00
+wait: 1
+keys: R/S  => 30000.00
+wait: 1
+keys: R/S  => 345000.00
+wait: 1
+source: page 21 (PDF page 25), crossover example part 3: straight line from year 19, keyed as life 22, salvage 30000, book value 188471.01, YR 1
+keys: 22 ENTER 30000 ENTER 188471.01 ENTER 1 GSB 1
+wait: 2
+keys: R/S  => 7203.23
+wait: 1
+keys: R/S  => 151267.78
+wait: 1
+keys: R/S  => 181267.78
+wait: 1

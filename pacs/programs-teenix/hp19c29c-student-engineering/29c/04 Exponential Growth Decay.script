@@ -1,0 +1,10 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Student Engineering 00029-90014, page 11 (PDF page 15): ex. 1 RC discharge, tau = 5 uF x 1 Mohm, 125 V after 1.5 s, initial voltage; FIX 2 set by us to show the printed 2 decimals (book gives no format keys)
+keys: f #11 2
+keys: 5 EEX 6 CHS ENTER 1 EEX 6 * STO 4 125 STO 1 0 STO 2 1.5 STO 3 GSB 0  => 168.73
+wait: 1
+source: page 11 (PDF page 15): ex. 2 cobalt 60, half-life 5.26 y, 3.54 Ci 8.5 years ago, present activity (keys split after LN: a key sent straight after f LN in the same line was lost)
+keys: 5.26 ENTER 2 f 7
+wait: 5
+keys: / STO 4 3.54 STO 0 0 STO 2 8.5 STO 3 GSB 1  => 1.15
+wait: 1

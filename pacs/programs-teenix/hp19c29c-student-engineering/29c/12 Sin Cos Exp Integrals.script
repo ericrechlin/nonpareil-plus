@@ -1,0 +1,15 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Student Engineering 00029-90014, page 40 (PDF page 44): Si(.69), Si(.98), Ci(1.38), Ci(5), Ei(1.59), Ei(.61) with Euler's constant in R.0; FIX 2 set by us to show the printed 2 decimals (book gives no format keys)
+keys: f #11 2
+keys: .577215665 STO . 0 .69 GSB 1  => 0.67
+wait: 1
+keys: .98 GSB 1  => 0.93
+wait: 1
+keys: 1.38 GSB 2  => 0.46
+wait: 1
+keys: 5 GSB 2  => -0.19
+wait: 1
+keys: 1.59 GSB 3  => 3.57
+wait: 1
+keys: .61 GSB 3  => 0.80
+wait: 1
