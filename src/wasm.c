@@ -37,29 +37,40 @@ void pseudo_check(addr_t addr)
     return;
   }
 
-  // compute CRC of one quad
-  // final CRC including this word should be 0x078
-  // XXX this code is currently incorrect unless CRC is the
-  // last word of the quad
-  uint16_t crc = 0x3ff;
+  // The check word is the value that makes the CRC of the whole quad,
+  // this word included, come out at 0x078: what the Spice ROM self-test
+  // (and rom_selftest_done in proc_woodstock.c) checks. This used to emit
+  // the CRC of the quad with the word taken as 0, which is not that value:
+  // the 1820-2162 CPU ROM (34C, 38C) then failed its self-test with
+  // Error 9. The CRC is a 10-bit LFSR, so try every 10-bit value.
   addr_t base = addr & ~0x3ff;
   for (addr_t a = base; a < base + 0x400; a++)
   {
-    uint16_t data = asm_memory[a];
-    if ((data == 0xffff) && (a != addr))
+    if ((asm_memory[a] == 0xffff) && (a != addr))
     {
-      fatal(2, "can't compute CRC because data at @%05o is undefined (@%06o)\n", a, data);
-    }
-    data &= 0x03ff;
-    for (int i = 0; i < 10; i++)
-    {
-      int b = crc & 1;
-      crc >>= 1;
-      if (b ^ (data & 1))
-	crc ^= 0x331;
-      data >>= 1;
+      fatal(2, "can't compute CRC because data at @%05o is undefined (@%06o)\n", a, asm_memory[a]);
     }
   }
-
-  emit(crc);
+  for (uint16_t word = 0; word < 0x400; word++)
+  {
+    uint16_t crc = 0x3ff;
+    for (addr_t a = base; a < base + 0x400; a++)
+    {
+      uint16_t data = (a == addr) ? word : (asm_memory[a] & 0x03ff);
+      for (int i = 0; i < 10; i++)
+      {
+	int b = crc & 1;
+	crc >>= 1;
+	if (b ^ (data & 1))
+	  crc ^= 0x331;
+	data >>= 1;
+      }
+    }
+    if (crc == 0x078)
+    {
+      emit(word);
+      return;
+    }
+  }
+  fatal(2, "no check word at @%05o gives CRC 0x078\n", addr);
 }

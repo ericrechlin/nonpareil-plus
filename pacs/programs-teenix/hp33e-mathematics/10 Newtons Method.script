@@ -1,0 +1,18 @@
+model: 33e
+source: HP-33E Mathematics Applications, 00033-90030 (February 1978), book pages 31-32 (PDF pages 33-34): gear involute tan x - x - I = 0, I = 0.0324 in R7, x1 = 1, eps = 1E-6; x0 in radians, then in degrees, then the last f(x)
+source: the book's example (page 32) keys f(x) = tan x - x - I into steps 25-30 in PRGM mode (f TAN, f LASTx, -, RCL 7, -, GTO 45). The script does exactly that: GTO 24, PRGM, the book's keys, RUN; the 33E writes each key over the next step (the cleared GTO 00 steps)
+source: g RAD = g R-down (RDN), g pi = g .; the iteration takes over 30 s on the emulator, so the script waits 120 s before comparing x0
+source: the book prints the last f(x) as 1.3000-09; the display shows the same digits with blank digit positions before the exponent (1.3000 -09), which is what is compared
+keys: GTO 24
+switch: 1 0
+keys: f 9 f . − RCL 7 − GTO 45
+switch: 1 1
+keys: g RDN .0324
+keys: STO 7
+keys: 1 STO 1
+keys: EEX CHS 6 STO 2
+keys: GSB 01
+wait: 120
+keys:  => 0.4472
+keys: 180 * g . /  => 25.6211
+keys: RCL 4  => 1.3000 -09
