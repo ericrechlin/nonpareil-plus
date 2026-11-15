@@ -1,0 +1,30 @@
+model: 33e
+source: HP-33E Statistics Applications 00033-90031, book pages 8-9 (PDF pages 10-11): example data from the table on page 8, keystrokes on page 9 (f PRGM = f CHS, f REG = f EEX); power-on FIX 4
+keys: f CHS f EEX
+# the book prints a display only after the last value (9.0000)
+keys: 2.1 R/S
+wait: 3
+keys: 3.5 R/S
+wait: 3
+keys: 4.2 R/S
+wait: 3
+keys: 6.5 R/S
+wait: 3
+keys: 4.1 R/S
+wait: 3
+keys: 3.6 R/S
+wait: 3
+keys: 5.3 R/S
+wait: 3
+keys: 3.7 R/S
+wait: 3
+keys: 4.9 R/S  => 9.0000
+wait: 1
+# mean, m2, m3, gamma1
+keys: GSB 0 5  => 4.2111
+wait: 1
+keys: R/S  => 1.3899
+wait: 1
+keys: R/S  => 0.3864
+wait: 1
+keys: R/S  => 0.2358

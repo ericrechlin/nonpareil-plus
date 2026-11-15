@@ -1,0 +1,13 @@
+model: 33e
+source: HP-33E Student Engineering Applications 00033-90032, book page 54 (PDF page 56): examples 1 and 2 keystrokes transcribed (f FIX 2 = f SST 2); example 1 in the power-on FIX 4
+# 1. $1000 grows to $1500 in 20 quarters: quarterly rate, then x 4 annual
+keys: 20 STO 1
+keys: 1000 CHS STO 4
+keys: 1500 STO 5 GSB 1 0  => 0.0205
+wait: 1
+keys: 4 ×  => 0.0819
+# 2. $3000 in 20 quarters at 5.75%/4: present value
+keys: f SST 2
+keys: 20 STO 1
+keys: .0575 ENTER 4 ÷ STO 2
+keys: 3000 STO 5 GSB 2 0  => -2,255.02

@@ -1,0 +1,18 @@
+model: 33e
+source: HP-33E Statistics Applications 00033-90031, book page 39 (PDF page 41): example data from the table, keystrokes transcribed (f REG = f EEX, f PRGM = f CHS); power-on FIX 4
+keys: f EEX f CHS
+keys: 14 ENTER 17 R/S  => 1.0000
+wait: 1
+keys: 17.5 ENTER 20.7 R/S  => 2.0000
+wait: 1
+# the book prints ":" for the middle pairs (no displays); data from the table
+keys: 17 ENTER 21.6 R/S
+wait: 3
+keys: 17.5 ENTER 20.9 R/S
+wait: 3
+keys: 15.4 ENTER 17.2 R/S  => 5.0000
+wait: 1
+# t, df
+keys: GSB 0 4  => -7.1554
+wait: 1
+keys: GSB 1 3  => 4.0000

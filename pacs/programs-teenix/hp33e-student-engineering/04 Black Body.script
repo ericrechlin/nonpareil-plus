@@ -1,0 +1,17 @@
+model: 33e
+source: HP-33E Student Engineering Applications 00033-90032, book page 18 (PDF page 20): example keystrokes transcribed (f SCI 4 = f GSB 4)
+source: the 4.3687 03 shown after each GSB 09 is a PAUSE (book: "Pause only", "Ignore") and is not checked; SCI exponents use the display's own spacing
+keys: f GSB 4
+keys: 5.9544 EEX 3 STO 1
+keys: 1.4388 EEX 4 STO 2
+keys: 2.8978 EEX 3 STO 3
+keys: 5.6693 EEX CHS 12 STO 4
+# sun peak at .55 um: T, then Eb(lambda max)
+keys: .55 GSB 0 5  => 5.2687 03
+wait: 1
+keys: GSB 0 9  => 5.2229 03
+wait: 1
+# lambda = 0.4 um and 0.7 um
+keys: .4 STO 6 GSB 0 9  => 3.9649 03
+wait: 1
+keys: .7 STO 6 GSB 0 9  => 4.5934 03

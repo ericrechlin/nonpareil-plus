@@ -1,0 +1,36 @@
+model: 33e
+source: HP-33E Statistics Applications 00033-90031, book pages 32-33 (PDF pages 34-35): example data from the table on page 32, keystrokes on pages 32-33 (f REG = f EEX, f PRGM = f CHS); power-on FIX 4
+keys: f EEX f CHS
+keys: 10 ENTER 0.95 R/S  => 1.0000
+wait: 1
+keys: 12 ENTER 1.05 R/S  => 2.0000
+wait: 1
+# the book prints ":" for the middle pairs (no displays); data from the table
+keys: 15 ENTER 1.25 R/S
+wait: 3
+keys: 17 ENTER 1.41 R/S
+wait: 3
+keys: 20 ENTER 1.73 R/S
+wait: 3
+keys: 22 ENTER 2.00 R/S
+wait: 3
+keys: 25 ENTER 2.53 R/S
+wait: 3
+keys: 27 ENTER 2.98 R/S
+wait: 3
+keys: 30 ENTER 3.85 R/S
+wait: 3
+keys: 32 ENTER 4.59 R/S
+wait: 3
+keys: 35 ENTER 6.02 R/S  => 11.0000
+wait: 1
+# a, b, r^2, y-hat at x = 18 and x = 23
+keys: GSB 0 6  => 0.0262
+wait: 1
+keys: x<>y  => 1.4556
+wait: 1
+keys: R/S  => 0.9355
+wait: 1
+keys: 18 GSB 1 2  => 1.7609
+wait: 1
+keys: 23 GSB 1 2  => 2.5159

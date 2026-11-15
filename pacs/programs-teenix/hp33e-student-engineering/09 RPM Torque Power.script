@@ -1,0 +1,17 @@
+model: 33e
+source: HP-33E Student Engineering Applications 00033-90032, book pages 35-36 (PDF pages 37-38): examples 1 and 2 keystrokes transcribed; power-on FIX 4
+# 1. English: 11 hp at 6500 RPM: torque in ft-lb, then in nt-m
+keys: GSB 0 1
+wait: 2
+keys: R/S
+wait: 2
+keys: 11 ENTER 6500 GSB 2 8  => 8.8870
+wait: 1
+keys: R/S  => 12.0508
+wait: 1
+# 2. SI: 20 nt-m / 0.9 at 1600 RPM: power in watts, then in hp
+keys: GSB 0 1
+wait: 2
+keys: 20 ENTER .9 ÷ 1600 GSB 3 5  => 3,723.3691
+wait: 1
+keys: R/S  => 4.9931

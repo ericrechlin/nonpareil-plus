@@ -1,0 +1,10 @@
+model: 33e
+source: HP-33E Student Engineering Applications 00033-90032, book page 44 (PDF page 46): example keystrokes transcribed; power-on FIX 4
+# A = (2, 5, 2), B = (3, 3, -4): A x B = (-26, 14, -9)
+keys: 2 STO 1 5 STO 2 2 STO 3
+keys: 3 STO 4 3 STO 5 4 CHS STO 6
+keys: GSB 0 1  => -26.0000
+wait: 1
+keys: R/S  => 14.0000
+wait: 1
+keys: R/S  => -9.0000

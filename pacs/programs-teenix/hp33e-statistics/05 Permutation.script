@@ -1,0 +1,6 @@
+model: 33e
+source: HP-33E Statistics Applications 00033-90031, book page 15 (PDF page 17): examples transcribed (f FIX 0 = f SST 0, as the book keys it)
+keys: f SST 0
+keys: 43 ENTER 3 GSB 0 1  => 74,046.
+wait: 1
+keys: 73 ENTER 4 GSB 0 1  => 26,122,320.

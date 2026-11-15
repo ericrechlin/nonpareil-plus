@@ -1,0 +1,18 @@
+model: 33e
+source: HP-33E Statistics Applications 00033-90031, book page 18 (PDF page 20): example keystrokes transcribed (f PRGM = f CHS, f FIX 2 = f SST 2)
+source: the keystrokes print 0.07, 0.14, 0.34, 0.37 then "etc."; the Solution line continues 0.17, 0.46, 0.82, checked with further R/S (user instructions step 4)
+keys: f CHS f SST 2
+keys: .192743568 STO 0
+keys: R/S  => 0.07
+wait: 1
+keys: R/S  => 0.14
+wait: 1
+keys: R/S  => 0.34
+wait: 1
+keys: R/S  => 0.37
+wait: 1
+keys: R/S  => 0.17
+wait: 1
+keys: R/S  => 0.46
+wait: 1
+keys: R/S  => 0.82

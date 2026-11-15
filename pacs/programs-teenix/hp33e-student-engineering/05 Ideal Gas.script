@@ -1,0 +1,10 @@
+model: 33e
+source: HP-33E Student Engineering Applications 00033-90032, book page 22 (PDF page 24): example keystrokes transcribed (f FIX 2 = f SST 2, f PRGM = f CHS)
+keys: f SST 2 f CHS
+# P = 0 (to be calculated), V = 25000 cm3; n = .63, R = 83.14, T = 1200 K
+keys: 0 ENTER 25000 R/S
+wait: 2
+keys: .63 ENTER 83.14 ENTER 1200 R/S  => 2.51
+wait: 1
+# R = 82.05: pressure in atmospheres
+keys: 82.05 STO 4 GSB 1 6  => 2.48

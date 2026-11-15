@@ -1,0 +1,7 @@
+model: 33e
+source: HP-33E Statistics Applications 00033-90031, book page 11 (PDF page 13): example keystrokes transcribed; power-on FIX 4
+keys: .96 CHS ENTER .1 CHS ENTER .12 GSB 0 1  => -0.9597
+wait: 1
+keys: R/S  => 0.0547
+wait: 1
+keys: R/S  => 0.0861

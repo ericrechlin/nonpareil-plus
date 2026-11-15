@@ -1,0 +1,14 @@
+model: 33e
+source: HP-33E Student Engineering Applications 00033-90032, book page 46 (PDF page 48): example keystrokes transcribed (f REG = f EEX, f PRGM = f CHS, f sqrt x = f 0); power-on DEG and FIX 4
+# a = (2, 5, 2), b = (3, 3, -4)
+keys: f EEX f CHS
+keys: 2 ENTER 3 R/S
+wait: 2
+keys: 5 ENTER 3 R/S
+wait: 2
+keys: 2 ENTER 4 CHS R/S
+wait: 2
+keys: RCL 0 f 0  => 5.7446
+keys: RCL 1 f 0  => 5.8310
+keys: RCL 2  => 13.0000
+keys: GSB 1 3  => 67.1635

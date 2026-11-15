@@ -1,0 +1,8 @@
+model: 33e
+source: HP-33E Student Engineering Applications 00033-90032, book page 25 (PDF page 27): example keystrokes transcribed; power-on FIX 4
+# Vo = 15 m/s, a = 9.80665 m/s2; S = 100 m: V, then t
+keys: 15 ENTER 9.80665 GSB 0 1
+wait: 2
+keys: 100 GSB 1 0  => 46.7582
+wait: 1
+keys: 100 GSB 3 2  => 3.2384

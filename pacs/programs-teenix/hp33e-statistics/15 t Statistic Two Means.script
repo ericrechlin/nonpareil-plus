@@ -1,0 +1,16 @@
+model: 33e
+source: HP-33E Statistics Applications 00033-90031, book pages 42-43 (PDF pages 44-45): example data on page 42, keystrokes on page 43 (f REG = f EEX); power-on FIX 4
+keys: f EEX
+# x-values; the book prints a display only after the last one ("...")
+keys: 79 Σ+ 84 Σ+ 108 Σ+ 114 Σ+ 120 Σ+ 103 Σ+ 122 Σ+
+keys: 120 Σ+  => 8.0000
+keys: GSB 0 1  => 0.0000
+wait: 1
+# y-values
+keys: 91 Σ+ 103 Σ+ 90 Σ+ 113 Σ+ 108 Σ+ 87 Σ+ 100 Σ+ 80 Σ+ 99 Σ+
+keys: 54 Σ+  => 10.0000
+# D = 0: t, x-bar, y-bar
+keys: 0 R/S  => 1.7316
+wait: 1
+keys: RCL 5  => 106.2500
+keys: RCL 3  => 92.5000

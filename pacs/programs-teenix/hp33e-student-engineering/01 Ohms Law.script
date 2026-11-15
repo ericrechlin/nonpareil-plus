@@ -1,0 +1,16 @@
+model: 33e
+source: HP-33E Student Engineering Applications 00033-90032, book page 7 (PDF page 9): examples 1-3 keystrokes transcribed (f ENG 3 = f GTO 3)
+source: the book prints the ENG exponent one space after the mantissa; the checks use the display's own spacing (exponent in its fixed field), same digits
+# 1. C = 0.01 uF, L = 160 uH: f
+keys: f GTO 3
+keys: 160 EEX CHS 6 ENTER .01 EEX CHS 6 GSB 0 1  => 125.8 03
+wait: 1
+# 2. L = 2.5 H, f = 60 Hz: C and X_L
+keys: 60 ENTER 2.5 GSB 0 5  => 2.814 -06
+wait: 1
+keys: 60 ENTER 2.5 GSB 1 4  => 942.5 00
+wait: 1
+# 3. E = 345 V, R = 1.25 Mohm: I and P
+keys: 345 ENTER 1.25 EEX 6 GSB 2 4  => 276.0 -06
+wait: 1
+keys: 345 ENTER 1.25 EEX 6 GSB 2 7  => 95.22 -03

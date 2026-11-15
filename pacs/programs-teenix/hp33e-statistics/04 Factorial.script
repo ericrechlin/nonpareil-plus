@@ -1,0 +1,5 @@
+model: 33e
+source: HP-33E Statistics Applications 00033-90031, book page 13 (PDF page 15): examples 5! and 10! transcribed; power-on FIX 4
+keys: 5 GSB 0 1  => 120.0000
+wait: 1
+keys: 10 GSB 0 1  => 3,628,800.000

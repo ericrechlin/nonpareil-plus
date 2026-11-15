@@ -1,0 +1,23 @@
+model: 33e
+source: HP-33E Statistics Applications 00033-90031, book page 30 (PDF page 32): example keystrokes transcribed (f REG = f EEX, f PRGM = f CHS); power-on FIX 4
+keys: f EEX f CHS
+keys: 3 ENTER 1.5 R/S  => 1.0000
+wait: 1
+keys: 4 ENTER 9.3 R/S  => 2.0000
+wait: 1
+keys: 6 ENTER 23.4 R/S  => 3.0000
+wait: 1
+keys: 10 ENTER 45.8 R/S  => 4.0000
+wait: 1
+keys: 12 ENTER 60.1 R/S  => 5.0000
+wait: 1
+# a, b, r^2, y-hat at x = 8 and x = 14.5
+keys: GSB 0 5  => -47.0212
+wait: 1
+keys: x<>y  => 41.3945
+wait: 1
+keys: R/S  => 0.9798
+wait: 1
+keys: 8 GSB 1 0  => 39.0562
+wait: 1
+keys: 14.5 GSB 1 0  => 63.6738

@@ -1,0 +1,11 @@
+model: 33e
+source: HP-33E Student Engineering Applications 00033-90032, book pages 12-13 (PDF pages 14-15): examples 1 and 2 keystrokes transcribed; power-on FIX 4
+# 1. RC = 5 uF x 1 Mohm; Xt = 125 V at t = 1.5 s, Xss = 0: Xo
+keys: 5 EEX CHS 6 ENTER EEX 6 × STO 4
+keys: 125 STO 1 0 STO 2 1.5 STO 3
+keys: GSB 2 1  => 168.7324
+wait: 1
+# 2. cobalt 60, half life 5.26 years, 3.54 curies 8.5 years ago: Xt
+keys: 5.26 ENTER 2 f 1 ÷ STO 4
+keys: 3.54 STO 0 0 STO 2 8.5 STO 3
+keys: GSB 0 1  => 1.1549

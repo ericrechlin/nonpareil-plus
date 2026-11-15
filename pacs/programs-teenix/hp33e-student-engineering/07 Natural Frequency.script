@@ -1,0 +1,20 @@
+model: 33e
+source: HP-33E Student Engineering Applications 00033-90032, book page 29 (PDF page 31): examples 1-3 keystrokes transcribed (f PRGM = f CHS, f SCI 4 = f GSB 4)
+# 1. W = 10 lb on a spring k = 100 lb/in: f
+keys: 386.088 STO 0
+keys: 0 ENTER 100 ENTER 10 GSB 3 4
+wait: 2
+keys: R/S  => 9.8892
+wait: 1
+# 2. torsional pendulum, f = 200 Hz, I = 400 kg in sec2: k (SCI exponent in the display's own spacing)
+keys: 980.665 STO 0
+keys: 200 ENTER 0 ENTER 400 f CHS R/S
+wait: 3
+keys: f GSB 4  => 6.3165 08
+wait: 1
+# 3. pendulum with f = 1 Hz: length. The book prints 9.7797 (FIX 4) although example 2 left SCI 4 set; the script sets FIX 4 (f SST 4) first so the display shows the book's digits
+keys: f SST 4
+keys: 386.088 STO 0
+keys: 1 ENTER 1 ENTER 0 R/S
+wait: 3
+keys: GSB 3 7  => 9.7797

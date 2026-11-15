@@ -1,0 +1,19 @@
+model: 33e
+source: HP-33E Student Engineering Applications 00033-90032, book pages 41-42 (PDF pages 43-44): examples 1 and 2 keystrokes transcribed (structures in the figures); power-on DEG and FIX 4
+# 1. direction 1 (-7, -8), direction 2 (-10, 0), force 500 lb at -90 deg
+keys: 8 CHS ENTER 7 CHS GSB 0 1  => -0.7526
+wait: 1
+keys: 0 ENTER 10 CHS GSB 0 9  => 0.0000
+wait: 1
+keys: 90 CHS ENTER 500 GSB 1 7  => -664.3841
+wait: 1
+keys: R/S  => 437.5000
+wait: 1
+# 2. directions 30 and 125 deg, force 100 lb at 240 deg
+keys: 30 GSB 0 3  => 0.5000
+wait: 1
+keys: 125 GSB 1 1  => 0.8192
+wait: 1
+keys: 240 ENTER 100 GSB 1 7  => 90.9770
+wait: 1
+keys: R/S  => 50.1910

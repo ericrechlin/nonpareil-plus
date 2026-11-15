@@ -1,0 +1,18 @@
+model: 33e
+source: HP-33E Statistics Applications 00033-90031, book page 36 (PDF page 38): example data from the table, keystrokes transcribed (f PRGM = f CHS); power-on FIX 4
+keys: f CHS R/S  => 0.0000
+wait: 1
+keys: 8 ENTER 9.6 R/S  => 1.0000
+wait: 1
+keys: 50 ENTER 46.75 R/S  => 2.0000
+wait: 1
+# the book prints ":" for the middle pairs (no displays); data from the table
+keys: 47 ENTER 51.85 R/S
+wait: 3
+keys: 56 ENTER 54.4 R/S
+wait: 3
+keys: 5 ENTER 8.25 R/S
+wait: 3
+keys: 14 ENTER 9.15 R/S  => 6.0000
+wait: 1
+keys: RCL 1  => 4.8444

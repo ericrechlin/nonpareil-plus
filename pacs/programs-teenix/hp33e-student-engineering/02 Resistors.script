@@ -1,0 +1,53 @@
+model: 33e
+source: HP-33E Student Engineering Applications 00033-90032, book page 10 (PDF page 12): example keystrokes transcribed (circuit on book page 9, PDF page 11; f REG = f EEX, f PRGM = f CHS); power-on FIX 4
+keys: f EEX f CHS
+# Group 1: parallel 680, 120
+keys: R/S  => 0.0000
+wait: 1
+keys: 680 R/S
+wait: 1
+keys: 120 R/S
+wait: 1
+keys: GSB 1 2  => 102.0000
+wait: 1
+# Group 2: series R1, 330, 680
+keys: GSB 0 3  => 1.0000
+wait: 1
+keys: R↓  => 102.0000
+keys: R/S
+wait: 1
+keys: 330 R/S
+wait: 1
+keys: 680 R/S
+wait: 1
+keys: GSB 1 2  => 1,112.0000
+wait: 1
+# Group 3: parallel R2, 220
+keys: R/S  => 0.0000
+wait: 1
+keys: R↓  => 1,112.0000
+keys: R/S
+wait: 1
+keys: 220 R/S
+wait: 1
+keys: GSB 1 2  => 183.6637
+wait: 1
+keys: STO 2
+# Group 4: parallel 680, 470
+keys: R/S  => 0.0000
+wait: 1
+keys: 680 R/S
+wait: 1
+keys: 470 R/S
+wait: 1
+keys: GSB 1 2  => 277.9130
+wait: 1
+# Total R: series R4, R3
+keys: GSB 0 3  => 1.0000
+wait: 1
+keys: R↓  => 277.9130
+keys: R/S
+wait: 1
+keys: RCL 2 R/S
+wait: 1
+keys: GSB 1 2  => 461.5767

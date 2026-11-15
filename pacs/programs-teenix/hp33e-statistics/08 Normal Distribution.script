@@ -1,0 +1,15 @@
+model: 33e
+source: HP-33E Statistics Applications 00033-90031, book page 21 (PDF page 23): example keystrokes transcribed (constants r, b1-b5 from book page 19); power-on FIX 4
+keys: 0.2316419 STO 0
+keys: 0.31938153 STO 1
+keys: 0.356563782 CHS STO 2
+keys: 1.781477937 STO 3
+keys: 1.821255978 CHS STO 4
+keys: 1.330274429 STO 5
+keys: 1.18 GSB 0 1  => 0.1989
+wait: 1
+keys: R/S  => 0.1190
+wait: 1
+keys: 2.28 GSB 0 1  => 0.0297
+wait: 1
+keys: R/S  => 0.0113

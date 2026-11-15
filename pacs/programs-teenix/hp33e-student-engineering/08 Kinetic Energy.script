@@ -1,0 +1,15 @@
+model: 33e
+source: HP-33E Student Engineering Applications 00033-90032, book pages 32-33 (PDF pages 34-35): examples 1 and 2 keystrokes transcribed (f SCI 4 = f GSB 4, f FIX 4 = f SST 4)
+# 1. English units; 775 ft-lb, slider 5.25 lb: velocity, then the work in hp (SCI exponent in the display's own spacing)
+keys: GSB 0 4
+wait: 2
+keys: 775 ENTER 5.25 GSB 3 3  => 97.4627
+wait: 1
+keys: 775 ENTER GSB 1 9
+wait: 2
+keys: f GSB 4  => 3.9141 -04
+wait: 1
+# 2. SI units; 4.8 kg at 3.5 m/s: kinetic energy
+keys: f SST 4 GSB 0 1
+wait: 2
+keys: 4.8 ENTER 3.5 R/S  => 29.4000

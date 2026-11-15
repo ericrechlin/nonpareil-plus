@@ -1,0 +1,12 @@
+model: 33e
+source: HP-33E Statistics Applications 00033-90031, book page 45 (PDF page 47): example data from the text, keystrokes transcribed (f REG = f EEX, f PRGM = f CHS); power-on FIX 4
+keys: f EEX
+# the book prints a display only after the last value ("...")
+keys: 2.73 Σ+ 0.45 Σ+ 2.52 Σ+ 1.19 Σ+ 3.51 Σ+ 2.75 Σ+ 1.79 Σ+ 1.83 Σ+ 1 Σ+ 0.87 Σ+ 1.9 Σ+ 1.62 Σ+ 1.74 Σ+ 1.92 Σ+ 1.24 Σ+
+keys: 2.68 Σ+  => 16.0000
+# mu0 = 2; t; z with sigma = 1
+keys: 2 f CHS R/S  => 0.0000
+wait: 1
+keys: GSB 1 1  => -0.6919
+wait: 1
+keys: 1 GSB 1 6  => -0.5650

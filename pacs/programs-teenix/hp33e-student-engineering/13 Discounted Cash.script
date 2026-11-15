@@ -1,0 +1,15 @@
+model: 33e
+source: HP-33E Student Engineering Applications 00033-90032, book pages 49-50 (PDF pages 51-52): example (book title "Discounted Cash Flow: Net Present Value, Internal Rate of Return"; cash flows from the table on page 49) keystrokes on page 50 transcribed (f FIX 2 = f SST 2, f PRGM = f CHS)
+source: the period number k shows only during a PAUSE and is not checked
+keys: f SST 2
+keys: 15 CHS EEX 4 STO 0
+keys: 0.1 STO 1 f CHS
+keys: 3 EEX 4 R/S  => -122,727.27
+wait: 1
+keys: 26300 R/S  => -100,991.74
+wait: 1
+keys: 5 EEX 4 R/S  => -63,426.00
+wait: 1
+keys: 55600 R/S  => -25,450.45
+wait: 1
+keys: 45200 R/S  => 2,615.20
