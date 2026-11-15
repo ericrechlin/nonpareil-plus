@@ -1,0 +1,54 @@
+model: 38e
+title: After Tax Mult Mortgage
+source: HP-37E & HP-38E/38C Real Estate Applications, 00038-90024 Rev. C (September 1979), programs 11-14, and Real Estate II Applications, 00038-90051 Rev. B (June 1981), programs 21-22; Teenix names the archive HP33re12 but its dumps are HP-38E program memory; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33re12.zip (SHA-256 db727e5ce661c990a4b72852d00efe06daa27ed1aa95e18358c171043db32660)
+source: member 22 After Tax Mult Mortgage.pgf (SHA-256 cc0f50afa8943f7dff304673c9f66de1e1f6dbcb76c9c10e1d1d9f190d8b4072), decoded by tools/teenix_books.py and read back through the 38e program display
+
+01                  0
+02                  21 4
+03                  3
+04                  21 3
+05                  22 3
+06                  25 6
+07                  25 7 39
+08                  22 5
+09                  14
+10                  22 6
+11                  12
+12                  22 7
+13                  13
+14                  22 8
+15                  21 5
+16                  22 9
+17                  21 6
+18                  22 73 0
+19                  21 7
+20                  22 73 1
+21                  21 8
+22                  22 73 2
+23                  21 9
+24                  22 73 3
+25                  21 73 0
+26                  1
+27                  2
+28                  24 11
+29                  21 51 4
+30                  22 14
+31                  21 73 1
+32                  22 12
+33                  21 73 2
+34                  22 13
+35                  21 73 3
+36                  1
+37                  21 41 3
+38                  25 7 05
+39                  22 0
+40                  21 61 1
+41                  22 1
+42                  22 4
+43                  41
+44                  22 2
+45                  25 61
+46                  61
+47                  22 2
+48                  41

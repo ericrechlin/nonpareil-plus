@@ -1,0 +1,24 @@
+model: 38e
+title: US Treasury
+source: HP-38E/38C Personal Finance Applications, 00038-90052 Rev. B (January 1982); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP38pfin.zip (SHA-256 2589220e3368ce49e2613893dd91c804e46337a27a71be715428a61e2a425c1d)
+source: member 03 US Treasury.pgf (SHA-256 a64ba143e49057dca45eafa1621e3f954c4434a99e460eadd419e769da28ab56), decoded by tools/teenix_books.py and read back through the 38e program display
+
+01                  24 41
+02                  74
+03                  51
+04                  2
+05                  71
+06                  61
+07                  3
+08                  6
+09                  0
+10                  71
+11                  25 32
+12                  2
+13                  41
+14                  32
+15                  74
+16                  25 31
+17                  71
+18                  61

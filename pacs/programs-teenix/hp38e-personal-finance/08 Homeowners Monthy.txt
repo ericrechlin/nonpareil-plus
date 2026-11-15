@@ -1,0 +1,26 @@
+model: 38e
+title: Homeowners Monthy
+source: HP-38E/38C Personal Finance Applications, 00038-90052 Rev. B (January 1982); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP38pfin.zip (SHA-256 2589220e3368ce49e2613893dd91c804e46337a27a71be715428a61e2a425c1d)
+source: member 08 Homeowners Monthy.pgf (SHA-256 92d029120708346a5361de19886b8be492dd60cbd16d78f80650abbd5ed67f31), decoded by tools/teenix_books.py and read back through the 38e program display
+
+01                  22 1
+02                  22 2
+03                  23
+04                  41
+05                  13
+06                  31
+07                  25 31
+08                  51
+09                  22 3
+10                  61
+11                  1
+12                  2
+13                  25 32
+14                  3
+15                  71
+16                  31
+17                  14
+18                  14
+19                  41
+20                  32

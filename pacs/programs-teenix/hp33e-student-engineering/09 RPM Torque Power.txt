@@ -1,0 +1,47 @@
+model: 33e
+title: RPM Torque Power
+source: HP-33E Student Engineering Applications, 00033-90032 (April 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33seng.zip (SHA-256 8843017cf2b62bfc035a9235cc4a5e8a60dd19e5c1f8856bea4518f8031d6ba1)
+source: member 09 RPM Torque Power.pgf (SHA-256 c9f129cb5ed8841a1fbbe98d1ce8294b68d32456ffd45e4997f98c8929bc3ab8), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  3
+02                  0
+03                  15 73
+04                  71
+05                  23 7
+06                  7
+07                  4
+08                  5
+09                  73
+10                  7
+11                  23 5
+12                  1
+13                  73
+14                  3
+15                  5
+16                  6
+17                  23 6
+18                  74
+19                  15 3
+20                  23 6
+21                  21
+22                  15 3
+23                  23 5
+24                  71
+25                  61
+26                  23 7
+27                  74
+28                  71
+29                  24 7
+30                  61
+31                  74
+32                  24 6
+33                  71
+34                  13 27
+35                  61
+36                  24 7
+37                  71
+38                  74
+39                  24 5
+40                  71
+41                  13 27

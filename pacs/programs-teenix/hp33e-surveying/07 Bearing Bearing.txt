@@ -1,0 +1,46 @@
+model: 33e
+title: Bearing Bearing
+source: HP-33E Surveying Applications, 00033-90033 (March 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33surv.zip (SHA-256 7b948c4ca62073d1d210f6435aadf346c8fa3bec8cbf335f7c2dcab50d2e71b8)
+source: member 07 Bearing Bearing.pgf (SHA-256 b83f51bacc9968697b1c35004c28007f23bf7981f24e60181cc04c7b8e7ee7b2), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  23 2
+02                  22
+03                  23 1
+04                  74
+05                  23 4
+06                  22
+07                  23 3
+08                  74
+09                  15 6
+10                  23 6
+11                  22
+12                  15 6
+13                  23 5
+14                  24 4
+15                  24 2
+16                  41
+17                  24 3
+18                  24 1
+19                  41
+20                  15 4
+21                  21
+22                  24 6
+23                  21
+24                  41
+25                  14 7
+26                  61
+27                  24 6
+28                  24 5
+29                  41
+30                  14 7
+31                  71
+32                  24 5
+33                  21
+34                  14 4
+35                  24 1
+36                  51
+37                  74
+38                  21
+39                  24 2
+40                  51

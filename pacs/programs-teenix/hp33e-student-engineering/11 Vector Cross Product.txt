@@ -1,0 +1,29 @@
+model: 33e
+title: Vector Cross Product
+source: HP-33E Student Engineering Applications, 00033-90032 (April 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33seng.zip (SHA-256 8843017cf2b62bfc035a9235cc4a5e8a60dd19e5c1f8856bea4518f8031d6ba1)
+source: member 11 Vector Cross Product.pgf (SHA-256 f84be6cd2cd1c407b3601b8f84afe97d192404f3d28df779f57e4d0a0acb1d9e), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  24 2
+02                  24 6
+03                  61
+04                  24 3
+05                  24 5
+06                  61
+07                  41
+08                  74
+09                  24 3
+10                  24 4
+11                  61
+12                  24 1
+13                  24 6
+14                  61
+15                  41
+16                  74
+17                  24 1
+18                  24 5
+19                  61
+20                  24 2
+21                  24 4
+22                  61
+23                  41

@@ -1,0 +1,50 @@
+model: 33e
+title: Permutation
+source: HP-33E Statistics Applications, 00033-90031 (February 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33stat.zip (SHA-256 31fb452330f700c94bdd2823c4b328f84c20f2489e93b6269495b7186907968d)
+source: member 05 Permutation.pgf (SHA-256 103eddf759231045832883145e85fb8dfe7479c98134bc0178eee2a8fdac964c), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  23 1
+02                  21
+03                  23 0
+04                  24 0
+05                  24 1
+06                  15 71
+07                  13 31
+08                  14 71
+09                  13 33
+10                  14 51
+11                  13 41
+12                  1
+13                  14 71
+14                  13 43
+15                  22
+16                  41
+17                  1
+18                  51
+19                  61
+20                  14 73
+21                  24 0
+22                  1
+23                  41
+24                  14 71
+25                  13 28
+26                  22
+27                  13 17
+28                  22
+29                  22
+30                  13 00
+31                  1
+32                  13 00
+33                  1
+34                  41
+35                  15 71
+36                  13 39
+37                  23 61 0
+38                  13 33
+39                  24 0
+40                  13 00
+41                  0
+42                  71
+43                  22
+44                  22

@@ -1,0 +1,77 @@
+model: 38e
+title: Gompertz Curve
+source: HP-37E & HP-38E/38C Marketing and Forecasting Applications, 00038-90049 (May 1979); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP38mark.zip (SHA-256 8d51fe59ae3d6cc48eb4f119fbb274f7edb437f84e46de75a6cf4551be385ba2)
+source: member 04 Gompertz Curve.pgf (SHA-256 af2504a0ff96cac96952af654da56f4d0fd67a2b89c38ad1b5d12d6ee2cdd44f), decoded by tools/teenix_books.py and read back through the 38e program display
+
+01                  25 23
+02                  21 51 3
+03                  25 33
+04                  25 23
+05                  21 51 2
+06                  25 33
+07                  25 23
+08                  21 51 1
+09                  1
+10                  21 51 4
+11                  22 4
+12                  25 7 00
+13                  22 3
+14                  22 2
+15                  41
+16                  22 2
+17                  22 1
+18                  41
+19                  71
+20                  22 4
+21                  24 71
+22                  25 21
+23                  21 6
+24                  22 1
+25                  22 3
+26                  61
+27                  22 2
+28                  31
+29                  61
+30                  41
+31                  22 1
+32                  22 3
+33                  51
+34                  22 2
+35                  2
+36                  61
+37                  41
+38                  71
+39                  22 4
+40                  71
+41                  25 22
+42                  21 7
+43                  22 6
+44                  1
+45                  41
+46                  22 6
+47                  22 4
+48                  25 21
+49                  1
+50                  41
+51                  31
+52                  61
+53                  71
+54                  22 6
+55                  71
+56                  22 2
+57                  22 1
+58                  41
+59                  61
+60                  25 22
+61                  21 5
+62                  74
+63                  22 6
+64                  33
+65                  25 21
+66                  22 5
+67                  33
+68                  25 21
+69                  22 7
+70                  61
+71                  25 7 62

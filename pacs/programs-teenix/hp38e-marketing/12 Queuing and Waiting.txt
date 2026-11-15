@@ -1,0 +1,69 @@
+model: 38e
+title: Queuing and Waiting
+source: HP-37E & HP-38E/38C Marketing and Forecasting Applications, 00038-90049 (May 1979); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP38mark.zip (SHA-256 8d51fe59ae3d6cc48eb4f119fbb274f7edb437f84e46de75a6cf4551be385ba2)
+source: member 12 Queuing and Waiting.pgf (SHA-256 d41aac46827cb03d58f4ea09fa54199c3bf4ee7aea4c852b594c3eb831ae295d), decoded by tools/teenix_books.py and read back through the 38e program display
+
+01                  1
+02                  21 41 0
+03                  22 73 0
+04                  22 0
+05                  0
+06                  25 5
+07                  25 7 09
+08                  25 7 16
+09                  51
+10                  25 21
+11                  25 31
+12                  25 3
+13                  71
+14                  24 74
+15                  25 7 01
+16                  22 73 0
+17                  22 7
+18                  25 21
+19                  1
+20                  22 73 0
+21                  22 7
+22                  71
+23                  41
+24                  71
+25                  22 7
+26                  25 3
+27                  71
+28                  21 6
+29                  22 2
+30                  51
+31                  24 71
+32                  21 1
+33                  22 6
+34                  61
+35                  21 2
+36                  22 73 0
+37                  61
+38                  22 7
+39                  22 73 0
+40                  41
+41                  71
+42                  21 3
+43                  22 73 0
+44                  51
+45                  21 4
+46                  22 8
+47                  71
+48                  21 5
+49                  22 3
+50                  22 8
+51                  71
+52                  21 6
+53                  74
+54                  22 8
+55                  22 7
+56                  22 9
+57                  61
+58                  41
+59                  61
+60                  25 22
+61                  22 2
+62                  61
+63                  25 7 53

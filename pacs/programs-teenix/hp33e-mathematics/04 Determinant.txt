@@ -1,0 +1,32 @@
+model: 33e
+title: Determinant
+source: HP-33E Mathematics Applications, 00033-90030 (February 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33math.zip (SHA-256 fdbc5c7caab6de9fa5fde0bc0554215e8467d77acfb91444563a2bfd74e4bc9a)
+source: member 04 Determinant.pgf (SHA-256 d757be392968c728f47145bd2c4e9fc1711562fcd35a625c89a054c5a9db1372), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  24 4
+02                  24 1
+03                  61
+04                  24 2
+05                  24 3
+06                  61
+07                  41
+08                  23 0
+09                  74
+10                  24 4
+11                  24 0
+12                  71
+13                  74
+14                  24 2
+15                  24 0
+16                  71
+17                  32
+18                  74
+19                  24 3
+20                  24 0
+21                  71
+22                  32
+23                  74
+24                  24 1
+25                  24 0
+26                  71

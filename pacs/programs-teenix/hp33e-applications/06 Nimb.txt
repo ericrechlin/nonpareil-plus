@@ -1,0 +1,42 @@
+model: 33e
+title: Nimb
+source: HP-33E Applications, 00033-90024 (February 1978); also printed as HP-33E/33C Applications, 00033-90067 (May 1979); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33apps.zip (SHA-256 29f4d38af40e19db77f96b060cdcc98a4cc730711a960fd16fee90ba29847721)
+source: member 06 Nimb.pgf (SHA-256 4f4bdeb960dbb2fcbb52500bb1b22971c37aef1f32ac661154c447f5dc4a00df), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  14 11 0
+02                  23 0
+03                  32
+04                  74
+05                  51
+06                  15 41
+07                  13 10
+08                  24 3
+09                  13 00
+10                  14 73
+11                  1
+12                  14 51
+13                  13 32
+14                  22
+15                  24 1
+16                  14 41
+17                  13 32
+18                  21
+19                  23 41 0
+20                  24 0
+21                  74
+22                  1
+23                  41
+24                  24 1
+25                  71
+26                  15 33
+27                  24 1
+28                  61
+29                  15 71
+30                  1
+31                  23 41 0
+32                  24 0
+33                  15 61
+34                  13 03
+35                  24 2
+36                  14 11 1

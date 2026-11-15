@@ -1,0 +1,45 @@
+model: 33e
+title: Complex Functions
+source: HP-33E Mathematics Applications, 00033-90030 (February 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33math.zip (SHA-256 fdbc5c7caab6de9fa5fde0bc0554215e8467d77acfb91444563a2bfd74e4bc9a)
+source: member 03 Complex Functions.pgf (SHA-256 d15039a6ed5e4e0eadc7bbce01e7929ecaf81ab67dcddea03966f39161904aad), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  24 2
+02                  24 1
+03                  15 4
+04                  15 12
+05                  23 3
+06                  12 01
+07                  24 3
+08                  14 3
+09                  23 5
+10                  21
+11                  24 3
+12                  61
+13                  23 4
+14                  13 38
+15                  23 3
+16                  12 01
+17                  24 3
+18                  15 3
+19                  14 3
+20                  21
+21                  24 3
+22                  71
+23                  3
+24                  6
+25                  0
+26                  24 0
+27                  61
+28                  24 3
+29                  71
+30                  51
+31                  21
+32                  14 4
+33                  74
+34                  1
+35                  23 51 0
+36                  24 3
+37                  13 16
+38                  24 5
+39                  14 4

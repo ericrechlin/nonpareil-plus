@@ -1,0 +1,30 @@
+model: 33e
+title: Partial Correlation
+source: HP-33E Statistics Applications, 00033-90031 (February 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33stat.zip (SHA-256 31fb452330f700c94bdd2823c4b328f84c20f2489e93b6269495b7186907968d)
+source: member 03 Partial Correlation.pgf (SHA-256 9846a1b7cfaccc42c853e7ddc65dbbdd20251881fa1003e061a37a7a67de0069), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  23 2
+02                  15 0
+03                  1
+04                  41
+05                  21
+06                  23 1
+07                  15 0
+08                  1
+09                  41
+10                  61
+11                  14 0
+12                  21
+13                  23 0
+14                  24 1
+15                  24 2
+16                  61
+17                  41
+18                  21
+19                  71
+20                  74
+21                  24 1
+22                  24 2
+23                  24 0
+24                  13 01

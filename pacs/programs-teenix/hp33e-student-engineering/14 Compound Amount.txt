@@ -1,0 +1,53 @@
+model: 33e
+title: Compound Amount
+source: HP-33E Student Engineering Applications, 00033-90032 (April 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33seng.zip (SHA-256 8843017cf2b62bfc035a9235cc4a5e8a60dd19e5c1f8856bea4518f8031d6ba1)
+source: member 14 Compound Amount.pgf (SHA-256 3457db7f8ffa6827f156f2de01889716ef56dfc2302e1b2625e15faf9eaa6e63), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  24 5
+02                  24 4
+03                  71
+04                  15 34
+05                  14 1
+06                  12 44
+07                  14 1
+08                  71
+09                  13 00
+10                  24 5
+11                  24 4
+12                  71
+13                  15 34
+14                  24 1
+15                  15 3
+16                  14 3
+17                  1
+18                  41
+19                  13 00
+20                  12 44
+21                  24 1
+22                  32
+23                  14 3
+24                  24 5
+25                  32
+26                  61
+27                  13 00
+28                  12 44
+29                  24 1
+30                  14 3
+31                  24 4
+32                  32
+33                  61
+34                  13 00
+35                  12 44
+36                  24 1
+37                  14 3
+38                  1
+39                  41
+40                  24 4
+41                  32
+42                  61
+43                  13 00
+44                  24 2
+45                  1
+46                  51
+47                  15 12

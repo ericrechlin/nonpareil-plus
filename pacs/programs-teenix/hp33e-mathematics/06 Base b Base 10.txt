@@ -1,0 +1,33 @@
+model: 33e
+title: Base b Base 10
+source: HP-33E Mathematics Applications, 00033-90030 (February 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33math.zip (SHA-256 fdbc5c7caab6de9fa5fde0bc0554215e8467d77acfb91444563a2bfd74e4bc9a)
+source: member 06 Base b Base 10.pgf (SHA-256 3ba2209546119a6c9638d81ad656cdd1ca5c734266d9c513f47c8b8210a22612), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  23 1
+02                  24 0
+03                  31
+04                  31
+05                  31
+06                  24 1
+07                  74
+08                  23 1
+09                  34
+10                  51
+11                  61
+12                  24 1
+13                  51
+14                  13 07
+15                  24 0
+16                  15 3
+17                  23 2
+18                  23 3
+19                  61
+20                  74
+21                  24 2
+22                  24 3
+23                  61
+24                  23 3
+25                  61
+26                  51
+27                  13 20

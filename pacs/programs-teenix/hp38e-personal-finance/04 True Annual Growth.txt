@@ -1,0 +1,77 @@
+model: 38e
+title: True Annual Growth
+source: HP-38E/38C Personal Finance Applications, 00038-90052 Rev. B (January 1982); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP38pfin.zip (SHA-256 2589220e3368ce49e2613893dd91c804e46337a27a71be715428a61e2a425c1d)
+source: member 04 True Annual Growth.pgf (SHA-256 7573fbc6c8fb11acea6f739bf0c6ca29907995f60ae482687a34b01cbfd9e2ff), decoded by tools/teenix_books.py and read back through the 38e program display
+
+01                  22 14
+02                  24 41
+03                  3
+04                  6
+05                  5
+06                  0
+07                  0
+08                  71
+09                  22 13
+10                  25 5
+11                  25 7 15
+12                  51
+13                  25 14
+14                  25 7 00
+15                  33
+16                  41
+17                  25 7 13
+18                  1
+19                  0
+20                  11
+21                  0
+22                  21 0
+23                  21 1
+24                  22 25 14
+25                  25 6
+26                  25 7 24
+27                  24 61
+28                  13
+29                  25 31
+30                  25 61
+31                  2
+32                  25 21
+33                  24 21
+34                  25 32
+35                  2
+36                  61
+37                  31
+38                  31
+39                  22 12
+40                  61
+41                  25 22
+42                  22 13
+43                  61
+44                  21 51 0
+45                  61
+46                  21 51 1
+47                  22 11
+48                  3
+49                  25 5
+50                  25 7 24
+51                  22 12
+52                  22 15
+53                  22 0
+54                  41
+55                  22 1
+56                  71
+57                  51
+58                  12
+59                  25 31
+60                  25 4
+61                  2
+62                  25 21
+63                  24 21
+64                  25 32
+65                  7
+66                  32
+67                  25 5
+68                  25 7 18
+69                  1
+70                  22 12
+71                  24 22

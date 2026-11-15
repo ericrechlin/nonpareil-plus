@@ -1,0 +1,45 @@
+model: 34c
+title: Chi Square Eval
+source: HP-34C Statistics Applications, 00034-90033 Rev. D (March 1982); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP34stats.zip (SHA-256 b328585d0264640186aeca9f68d48d6fe1c93a3d927d8b2bedd24b950ac12cbd)
+source: member 09 Chi Square Eval.pgf (SHA-256 82c1670e3e09b91da6badd4643035e9615bcc4ec6e1559bfb89fedfdbaea1b73), decoded by tools/teenix_books.py and read back through the 34c program display
+
+01                  25 13 11
+02                  31
+03                  15 22
+04                  41
+05                  15 3
+06                  14 22
+07                  71
+08                  25 71 0
+09                  32
+10                  23 51 1
+11                  1
+12                  25 71 0
+13                  32
+14                  23 51 0
+15                  24 0
+16                  25 61 0
+17                  74
+18                  25 13 1
+19                  24 1
+20                  74
+21                  22 1
+22                  25 13 12
+23                  14 74
+24                  74
+25                  25 13 2
+26                  24 0
+27                  24 0
+28                  24 2
+29                  61
+30                  24 1
+31                  71
+32                  24 1
+33                  41
+34                  74
+35                  24 1
+36                  24 0
+37                  71
+38                  74
+39                  22 2

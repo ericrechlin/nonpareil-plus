@@ -1,0 +1,43 @@
+model: 33e
+title: Kinetic Energy
+source: HP-33E Student Engineering Applications, 00033-90032 (April 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33seng.zip (SHA-256 8843017cf2b62bfc035a9235cc4a5e8a60dd19e5c1f8856bea4518f8031d6ba1)
+source: member 08 Kinetic Energy.pgf (SHA-256 e9f2a6e38b08b5d87483de950f6d48a0aaf61a0269af3775b79eb182c60338b8), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  2
+02                  23 0
+03                  13 13
+04                  6
+05                  4
+06                  73
+07                  3
+08                  4
+09                  7
+10                  9
+11                  6
+12                  23 0
+13                  74
+14                  15 0
+15                  61
+16                  24 0
+17                  71
+18                  13 13
+19                  1
+20                  9
+21                  8
+22                  33
+23                  4
+24                  71
+25                  13 13
+26                  15 0
+27                  21
+28                  24 0
+29                  61
+30                  21
+31                  71
+32                  13 13
+33                  71
+34                  24 0
+35                  61
+36                  14 0
+37                  13 13

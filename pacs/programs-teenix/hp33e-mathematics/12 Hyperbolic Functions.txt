@@ -1,0 +1,29 @@
+model: 33e
+title: Hyperbolic Functions
+source: HP-33E Mathematics Applications, 00033-90030 (February 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33math.zip (SHA-256 fdbc5c7caab6de9fa5fde0bc0554215e8467d77acfb91444563a2bfd74e4bc9a)
+source: member 12 Hyperbolic Functions.pgf (SHA-256 49ecbb4ba3d0530a3cf1f219b2e49705c30f87ca907645b40770d90d0a392609), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  15 1
+02                  31
+03                  15 3
+04                  41
+05                  2
+06                  71
+07                  13 00
+08                  15 1
+09                  31
+10                  15 3
+11                  51
+12                  13 05
+13                  15 1
+14                  31
+15                  15 3
+16                  41
+17                  31
+18                  31
+19                  14 73
+20                  2
+21                  61
+22                  51
+23                  71

@@ -1,0 +1,41 @@
+model: 38e
+title: After Tax Cash Flows
+source: HP-37E & HP-38E/38C Real Estate Applications, 00038-90024 Rev. C (September 1979), programs 11-14, and Real Estate II Applications, 00038-90051 Rev. B (June 1981), programs 21-22; Teenix names the archive HP33re12 but its dumps are HP-38E program memory; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33re12.zip (SHA-256 db727e5ce661c990a4b72852d00efe06daa27ed1aa95e18358c171043db32660)
+source: member 21 After Tax Cash Flows.pgf (SHA-256 43cf59df04ca7b5aa39e416b65d445c90b8067f5d5bc5266a89553cbc8771092), decoded by tools/teenix_books.py and read back through the 38e program display
+
+01                  71
+02                  61
+03                  1
+04                  21 0
+05                  25 31
+06                  21 41 0
+07                  41
+08                  71
+09                  21 1
+10                  25 33
+11                  1
+12                  22 2
+13                  41
+14                  61
+15                  22 14
+16                  1
+17                  2
+18                  61
+19                  51
+20                  21 3
+21                  1
+22                  2
+23                  24 11
+24                  22 0
+25                  21 61 1
+26                  33
+27                  22 1
+28                  41
+29                  22 2
+30                  61
+31                  32
+32                  22 3
+33                  51
+34                  74
+35                  25 7 21

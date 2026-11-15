@@ -1,0 +1,13 @@
+model: 33e
+title: Random Number
+source: HP-33E Statistics Applications, 00033-90031 (February 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33stat.zip (SHA-256 31fb452330f700c94bdd2823c4b328f84c20f2489e93b6269495b7186907968d)
+source: member 07 Random Number.pgf (SHA-256 5a9fd885e379b105f39c5d78d0d673eb953ba3380e07aed19c66ac2b9fe8892b), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  15 73
+02                  24 0
+03                  51
+04                  3
+05                  14 3
+06                  15 33
+07                  23 0

@@ -1,0 +1,20 @@
+model: 33e
+title: Convariance
+source: HP-33E Statistics Applications, 00033-90031 (February 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33stat.zip (SHA-256 31fb452330f700c94bdd2823c4b328f84c20f2489e93b6269495b7186907968d)
+source: member 01 Convariance.pgf (SHA-256 644231fa5d20eaadf1773d08f05606e7d36ecaaecff14aed627b76ff3d96b9c3), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  25
+02                  13 00
+03                  14 23
+04                  74
+05                  15 25
+06                  61
+07                  61
+08                  74
+09                  24 2
+10                  1
+11                  41
+12                  61
+13                  24 2
+14                  71

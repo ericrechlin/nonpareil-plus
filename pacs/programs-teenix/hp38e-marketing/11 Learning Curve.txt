@@ -1,0 +1,54 @@
+model: 38e
+title: Learning Curve
+source: HP-37E & HP-38E/38C Marketing and Forecasting Applications, 00038-90049 (May 1979); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP38mark.zip (SHA-256 8d51fe59ae3d6cc48eb4f119fbb274f7edb437f84e46de75a6cf4551be385ba2)
+source: member 11 Learning Curve.pgf (SHA-256 72d805fd931a9d0c124ffae87d5f1350fba4ac18991ebc3af4696bc38cb0e8aa), decoded by tools/teenix_books.py and read back through the 38e program display
+
+01                  25 23
+02                  2
+03                  25 23
+04                  71
+05                  21 2
+06                  25 33
+07                  33
+08                  21 1
+09                  71
+10                  25 23
+11                  22 2
+12                  71
+13                  25 22
+14                  21 2
+15                  25 7 00
+16                  22 2
+17                  25 23
+18                  2
+19                  25 23
+20                  71
+21                  25 21
+22                  22 1
+23                  61
+24                  25 7 00
+25                  21 3
+26                  33
+27                  21 4
+28                  22 2
+29                  25 23
+30                  2
+31                  25 23
+32                  71
+33                  1
+34                  51
+35                  21 0
+36                  25 21
+37                  22 3
+38                  22 0
+39                  25 21
+40                  41
+41                  22 0
+42                  71
+43                  22 4
+44                  22 3
+45                  41
+46                  71
+47                  22 1
+48                  61

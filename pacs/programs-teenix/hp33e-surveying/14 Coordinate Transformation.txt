@@ -1,0 +1,50 @@
+model: 33e
+title: Coordinate Transformation
+source: HP-33E Surveying Applications, 00033-90033 (March 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33surv.zip (SHA-256 7b948c4ca62073d1d210f6435aadf346c8fa3bec8cbf335f7c2dcab50d2e71b8)
+source: member 14 Coordinate Transformation.pgf (SHA-256 589a9e2f52e2756554c042694488bd99f3a471946b3d9caafea998cb02ae5752), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  23 2
+02                  21
+03                  23 1
+04                  74
+05                  22
+06                  41
+07                  23 3
+08                  22
+09                  21
+10                  41
+11                  23 4
+12                  74
+13                  15 6
+14                  23 5
+15                  1
+16                  74
+17                  23 6
+18                  74
+19                  24 2
+20                  41
+21                  21
+22                  24 1
+23                  41
+24                  15 4
+25                  24 6
+26                  61
+27                  21
+28                  24 5
+29                  41
+30                  21
+31                  14 4
+32                  24 1
+33                  51
+34                  24 3
+35                  41
+36                  21
+37                  24 2
+38                  51
+39                  24 4
+40                  41
+41                  21
+42                  74
+43                  21
+44                  13 18

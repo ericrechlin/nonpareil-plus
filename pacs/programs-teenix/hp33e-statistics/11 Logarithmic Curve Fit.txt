@@ -1,0 +1,18 @@
+model: 33e
+title: Logarithmic Curve Fit
+source: HP-33E Statistics Applications, 00033-90031 (February 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33stat.zip (SHA-256 31fb452330f700c94bdd2823c4b328f84c20f2489e93b6269495b7186907968d)
+source: member 11 Logarithmic Curve Fit.pgf (SHA-256 15ec4ef18adf436d703840fb2143b5dc15285554659971ed39c13083d982e5b3), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  21
+02                  14 1
+03                  25
+04                  13 00
+05                  14 24
+06                  74
+07                  14 23
+08                  15 0
+09                  74
+10                  14 1
+11                  14 22
+12                  74

@@ -1,0 +1,90 @@
+model: 34c
+title: Circle Determined
+source: HP-34C Mathematics Applications, 00034-90032 Rev. C (June 1981); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP34math.zip (SHA-256 b8fb6434211a6675605168592b5b54a0da931af9309f1d66b89b42367e1c2d48)
+source: member 08 Circle Determined.pgf (SHA-256 fa94339f086bfd7aedcb4f540bbeebd0888712d019c175789a33165673be1b7f), decoded by tools/teenix_books.py and read back through the 34c program display
+
+01                  25 13 11
+02                  23 1
+03                  23 8
+04                  21
+05                  23 0
+06                  74
+07                  25 13 12
+08                  2
+09                  13 0
+10                  74
+11                  25 13 1
+12                  5
+13                  13 0
+14                  24 7
+15                  24 2
+16                  61
+17                  24 4
+18                  24 5
+19                  61
+20                  41
+21                  23 8
+22                  74
+23                  25 13 2
+24                  24 6
+25                  24 2
+26                  61
+27                  24 5
+28                  24 3
+29                  13 9
+30                  74
+31                  24 7
+32                  24 3
+33                  61
+34                  24 6
+35                  24 4
+36                  13 9
+37                  74
+38                  21
+39                  24 0
+40                  41
+41                  21
+42                  24 1
+43                  41
+44                  15 4
+45                  74
+46                  22 2
+47                  25 13 9
+48                  61
+49                  41
+50                  2
+51                  71
+52                  24 8
+53                  71
+54                  25 12
+55                  25 13 0
+56                  23 14 23
+57                  15 22
+58                  31
+59                  31
+60                  24 1
+61                  41
+62                  32
+63                  23 14 24
+64                  21
+65                  24 1
+66                  51
+67                  61
+68                  15 24
+69                  25 74
+70                  23 14 24
+71                  34
+72                  24 0
+73                  41
+74                  32
+75                  15 24
+76                  25 74
+77                  23 14 24
+78                  21
+79                  24 0
+80                  51
+81                  61
+82                  15 23
+83                  23 51 24
+84                  25 12

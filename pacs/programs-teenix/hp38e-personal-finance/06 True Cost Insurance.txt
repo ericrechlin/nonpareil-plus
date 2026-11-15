@@ -1,0 +1,40 @@
+model: 38e
+title: True Cost Insurance
+source: HP-38E/38C Personal Finance Applications, 00038-90052 Rev. B (January 1982); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP38pfin.zip (SHA-256 2589220e3368ce49e2613893dd91c804e46337a27a71be715428a61e2a425c1d)
+source: member 06 True Cost Insurance.pgf (SHA-256 0fca78d3d7ee9b5816a2fc1cc1b05022941600264c996c44f363cc36907355da), decoded by tools/teenix_books.py and read back through the 38e program display
+
+01                  31
+02                  1
+03                  33
+04                  23
+05                  51
+06                  22 1
+07                  22 2
+08                  51
+09                  21 6
+10                  61
+11                  22 3
+12                  22 4
+13                  51
+14                  21 7
+15                  41
+16                  22 5
+17                  22 3
+18                  41
+19                  25 32
+20                  3
+21                  71
+22                  71
+23                  74
+24                  25 31
+25                  61
+26                  22 7
+27                  51
+28                  22 6
+29                  71
+30                  1
+31                  41
+32                  25 32
+33                  2
+34                  61

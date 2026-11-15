@@ -1,0 +1,19 @@
+model: 38e
+title: Depreciation Straight
+source: HP-37E & HP-38E/38C Real Estate Applications, 00038-90024 Rev. C (September 1979), programs 11-14, and Real Estate II Applications, 00038-90051 Rev. B (June 1981), programs 21-22; Teenix names the archive HP33re12 but its dumps are HP-38E program memory; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33re12.zip (SHA-256 db727e5ce661c990a4b72852d00efe06daa27ed1aa95e18358c171043db32660)
+source: member 13 Depreciation Straight.pgf (SHA-256 ba2353124a3f35a30a1e6750f7751a83bed6ed2aa54cb9e7cbc7dde2a11dde22), decoded by tools/teenix_books.py and read back through the 38e program display
+
+01                  21 1
+02                  25 33
+03                  71
+04                  21 0
+05                  74
+06                  22 1
+07                  61
+08                  41
+09                  74
+10                  22 0
+11                  41
+12                  74
+13                  25 7 10

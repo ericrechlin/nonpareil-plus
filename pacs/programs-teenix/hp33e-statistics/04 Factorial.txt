@@ -1,0 +1,35 @@
+model: 33e
+title: Factorial
+source: HP-33E Statistics Applications, 00033-90031 (February 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33stat.zip (SHA-256 31fb452330f700c94bdd2823c4b328f84c20f2489e93b6269495b7186907968d)
+source: member 04 Factorial.pgf (SHA-256 f806408271bff163bae13336ff4737f06e22a4a6d7733f52e9f703e5e752e2db), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  12 13
+02                  31
+03                  1
+04                  23 0
+05                  21
+06                  23 61 0
+07                  1
+08                  41
+09                  14 61
+10                  13 06
+11                  24 0
+12                  13 00
+13                  6
+14                  9
+15                  21
+16                  14 51
+17                  13 28
+18                  2
+19                  14 51
+20                  13 28
+21                  21
+22                  31
+23                  15 33
+24                  15 61
+25                  13 28
+26                  21
+27                  15 12
+28                  0
+29                  71

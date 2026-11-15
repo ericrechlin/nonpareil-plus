@@ -1,0 +1,32 @@
+model: 33e
+title: Chi Square
+source: HP-33E Statistics Applications, 00033-90031 (February 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33stat.zip (SHA-256 31fb452330f700c94bdd2823c4b328f84c20f2489e93b6269495b7186907968d)
+source: member 13 Chi Square.pgf (SHA-256 1db57d2fbe1a2b000129e63faa7bc313829ab1383088f1edd5899f9155ff6407), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  0
+02                  23 0
+03                  23 1
+04                  74
+05                  23 2
+06                  41
+07                  15 0
+08                  24 2
+09                  71
+10                  23 51 1
+11                  24 0
+12                  1
+13                  51
+14                  23 0
+15                  13 04
+16                  23 2
+17                  41
+18                  15 0
+19                  24 2
+20                  71
+21                  23 41 1
+22                  24 0
+23                  1
+24                  41
+25                  23 0
+26                  13 04

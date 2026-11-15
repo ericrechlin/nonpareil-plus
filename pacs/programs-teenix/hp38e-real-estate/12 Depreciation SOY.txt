@@ -1,0 +1,33 @@
+model: 38e
+title: Depreciation SOY
+source: HP-37E & HP-38E/38C Real Estate Applications, 00038-90024 Rev. C (September 1979), programs 11-14, and Real Estate II Applications, 00038-90051 Rev. B (June 1981), programs 21-22; Teenix names the archive HP33re12 but its dumps are HP-38E program memory; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33re12.zip (SHA-256 db727e5ce661c990a4b72852d00efe06daa27ed1aa95e18358c171043db32660)
+source: member 12 Depreciation SOY.pgf (SHA-256 ab1b362429c6b00853f8de351019399b0f77fef44434b71ef26089c603dd9da0), decoded by tools/teenix_books.py and read back through the 38e program display
+
+01                  22 1
+02                  22 2
+03                  25 4
+04                  41
+05                  1
+06                  51
+07                  2
+08                  61
+09                  22 1
+10                  1
+11                  51
+12                  71
+13                  22 1
+14                  71
+15                  22 0
+16                  61
+17                  74
+18                  22 1
+19                  22 2
+20                  41
+21                  2
+22                  71
+23                  61
+24                  74
+25                  1
+26                  21 51 2
+27                  25 7 01

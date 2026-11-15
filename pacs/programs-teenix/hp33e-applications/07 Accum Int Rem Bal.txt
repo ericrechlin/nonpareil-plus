@@ -1,0 +1,43 @@
+model: 33e
+title: Accum Int Rem Bal
+source: HP-33E Applications, 00033-90024 (February 1978); also printed as HP-33E/33C Applications, 00033-90067 (May 1979); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33apps.zip (SHA-256 29f4d38af40e19db77f96b060cdcc98a4cc730711a960fd16fee90ba29847721)
+source: member 07 Accum Int Rem Bal.pgf (SHA-256 a98a2dbd9049274612f49ad7b240148ab277a9dda7341f2010f36db3310a84b6), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  24 1
+02                  1
+03                  51
+04                  23 0
+05                  24 5
+06                  12 24
+07                  24 0
+08                  24 4
+09                  1
+10                  41
+11                  12 24
+12                  41
+13                  24 5
+14                  24 4
+15                  41
+16                  1
+17                  51
+18                  24 2
+19                  61
+20                  51
+21                  74
+22                  21
+23                  13 00
+24                  32
+25                  14 3
+26                  23 7
+27                  1
+28                  41
+29                  24 1
+30                  71
+31                  24 2
+32                  61
+33                  24 3
+34                  41
+35                  24 7
+36                  71
+37                  15 12

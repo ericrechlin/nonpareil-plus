@@ -1,0 +1,45 @@
+model: 33e
+title: Normal Distribution
+source: HP-33E Statistics Applications, 00033-90031 (February 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33stat.zip (SHA-256 31fb452330f700c94bdd2823c4b328f84c20f2489e93b6269495b7186907968d)
+source: member 08 Normal Distribution.pgf (SHA-256 a491ba651e149df0feae4c8df9f82ac6d26ed69b6303e6224e5380752bfd0ce7), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  31
+02                  23 6
+03                  61
+04                  2
+05                  71
+06                  32
+07                  15 1
+08                  15 73
+09                  2
+10                  61
+11                  14 0
+12                  71
+13                  23 7
+14                  74
+15                  24 0
+16                  24 6
+17                  61
+18                  1
+19                  51
+20                  15 3
+21                  31
+22                  31
+23                  31
+24                  24 5
+25                  61
+26                  24 4
+27                  51
+28                  61
+29                  24 3
+30                  51
+31                  61
+32                  24 2
+33                  51
+34                  61
+35                  24 1
+36                  51
+37                  61
+38                  24 7
+39                  61

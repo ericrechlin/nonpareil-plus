@@ -1,0 +1,41 @@
+model: 38e
+title: Cash Flow Loader
+source: HP-37E & HP-38E/38C Marketing and Forecasting Applications, 00038-90049 (May 1979); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP38mark.zip (SHA-256 8d51fe59ae3d6cc48eb4f119fbb274f7edb437f84e46de75a6cf4551be385ba2)
+source: member 13 Cash Flow Loader.pgf (SHA-256 08247ba18ae9f0e31d59139dbfcae830a18a7519f53f689a6253bd23c8c2e32c), decoded by tools/teenix_books.py and read back through the 38e program display
+
+01                  25 13
+02                  74
+03                  33
+04                  25 14
+05                  33
+06                  25 15
+07                  22 11
+08                  25 7 02
+09                  22 11
+10                  33
+11                  11
+12                  25 33
+13                  33
+14                  25 15
+15                  25 7 34
+16                  22 11
+17                  31
+18                  74
+19                  25 33
+20                  22 25 15
+21                  22 25 14
+22                  25 4
+23                  25 33
+24                  25 4
+25                  25 33
+26                  22 11
+27                  25 6
+28                  25 7 30
+29                  25 7 18
+30                  25 4
+31                  25 33
+32                  22 0
+33                  25 4
+34                  25 33
+35                  11

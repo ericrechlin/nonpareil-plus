@@ -1,0 +1,67 @@
+model: 38e
+title: Stock Portfolio
+source: HP-38E/38C Personal Finance Applications, 00038-90052 Rev. B (January 1982); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP38pfin.zip (SHA-256 2589220e3368ce49e2613893dd91c804e46337a27a71be715428a61e2a425c1d)
+source: member 02 Stock Portfolio.pgf (SHA-256 7ce9d8736131337311f057902c7dd4a4cce7279e361efe18b9cb36f06f492a3a), decoded by tools/teenix_books.py and read back through the 38e program display
+
+01                  21 7
+02                  25 61
+03                  25 6
+04                  25 7 15
+05                  1
+06                  0
+07                  61
+08                  24 61
+09                  25 31
+10                  25 61
+11                  71
+12                  1
+13                  0
+14                  71
+15                  22 7
+16                  24 61
+17                  51
+18                  22 0
+19                  25 6
+20                  25 7 38
+21                  21 41 0
+22                  61
+23                  22 1
+24                  61
+25                  21 51 2
+26                  33
+27                  22 1
+28                  61
+29                  21 51 3
+30                  25 33
+31                  61
+32                  21 51 6
+33                  22 4
+34                  25 31
+35                  24 23
+36                  74
+37                  25 7 01
+38                  51
+39                  33
+40                  21 1
+41                  61
+42                  21 4
+43                  21 51 5
+44                  1
+45                  21 0
+46                  74
+47                  25 7 01
+48                  22 5
+49                  74
+50                  22 2
+51                  74
+52                  24 23
+53                  74
+54                  22 2
+55                  22 3
+56                  74
+57                  24 22
+58                  74
+59                  22 6
+60                  22 2
+61                  71

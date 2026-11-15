@@ -1,0 +1,54 @@
+model: 33e
+title: t Statistic Two Means
+source: HP-33E Statistics Applications, 00033-90031 (February 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33stat.zip (SHA-256 31fb452330f700c94bdd2823c4b328f84c20f2489e93b6269495b7186907968d)
+source: member 15 t Statistic Two Means.pgf (SHA-256 f604bb766b96c35701eefa496fcc8c9b07953b1f87ae8b3e0e2aca39ee3788a9), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  23 1
+02                  15 24
+03                  23 5
+04                  24 4
+05                  23 6
+06                  0
+07                  23 2
+08                  23 3
+09                  23 4
+10                  74
+11                  23 0
+12                  15 24
+13                  23 3
+14                  24 6
+15                  24 1
+16                  24 5
+17                  12 45
+18                  24 4
+19                  24 2
+20                  24 3
+21                  12 45
+22                  51
+23                  24 1
+24                  24 2
+25                  51
+26                  2
+27                  41
+28                  71
+29                  14 0
+30                  24 1
+31                  15 3
+32                  24 2
+33                  15 3
+34                  51
+35                  14 0
+36                  61
+37                  24 5
+38                  24 3
+39                  41
+40                  24 0
+41                  41
+42                  21
+43                  71
+44                  74
+45                  15 0
+46                  61
+47                  41
+48                  15 12

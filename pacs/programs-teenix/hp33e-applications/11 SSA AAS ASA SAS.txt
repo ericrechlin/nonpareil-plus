@@ -1,0 +1,54 @@
+model: 33e
+title: SSA AAS ASA SAS
+source: HP-33E Applications, 00033-90024 (February 1978); also printed as HP-33E/33C Applications, 00033-90067 (May 1979); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33apps.zip (SHA-256 29f4d38af40e19db77f96b060cdcc98a4cc730711a960fd16fee90ba29847721)
+source: member 11 SSA AAS ASA SAS.pgf (SHA-256 cfcd25637e4c9d5bc3f3996179bef089e2446964499f79bffa345032393e37a7), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  24 4
+02                  14 7
+03                  24 3
+04                  61
+05                  24 1
+06                  71
+07                  15 7
+08                  74
+09                  23 6
+10                  24 6
+11                  24 4
+12                  51
+13                  23 5
+14                  13 19
+15                  24 5
+16                  24 4
+17                  51
+18                  23 6
+19                  24 5
+20                  14 7
+21                  24 6
+22                  14 7
+23                  71
+24                  24 3
+25                  61
+26                  23 2
+27                  24 4
+28                  24 2
+29                  14 4
+30                  24 3
+31                  21
+32                  41
+33                  15 4
+34                  23 1
+35                  21
+36                  23 5
+37                  24 4
+38                  51
+39                  14 8
+40                  32
+41                  15 8
+42                  23 6
+43                  14 7
+44                  61
+45                  24 2
+46                  61
+47                  2
+48                  71

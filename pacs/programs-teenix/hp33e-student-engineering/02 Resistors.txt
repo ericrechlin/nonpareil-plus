@@ -1,0 +1,29 @@
+model: 33e
+title: Resistors
+source: HP-33E Student Engineering Applications, 00033-90032 (April 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33seng.zip (SHA-256 8843017cf2b62bfc035a9235cc4a5e8a60dd19e5c1f8856bea4518f8031d6ba1)
+source: member 02 Resistors.pgf (SHA-256 4cafa8794ba386e4f749a50bf3c03d706c1b2abdaaf488ad4534360e89ec1a0b), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  0
+02                  13 04
+03                  1
+04                  23 0
+05                  74
+06                  24 0
+07                  15 71
+08                  12 20
+09                  22
+10                  23 51 1
+11                  13 05
+12                  24 1
+13                  24 0
+14                  15 71
+15                  12 20
+16                  34
+17                  23 1
+18                  22
+19                  13 00
+20                  22
+21                  15 3
+22                  31
+23                  15 12

@@ -1,0 +1,55 @@
+model: 33e
+title: Inverse from Coordinates
+source: HP-33E Surveying Applications, 00033-90033 (March 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33surv.zip (SHA-256 7b948c4ca62073d1d210f6435aadf346c8fa3bec8cbf335f7c2dcab50d2e71b8)
+source: member 04 Inverse from Coordinates.pgf (SHA-256 c76ee1612ea5cf33a387e7ff466ef6ae9d192027440c106f05d5f0f7db7d1506), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  14 33
+02                  23 2
+03                  21
+04                  23 0
+05                  23 1
+06                  74
+07                  24 2
+08                  41
+09                  23 51 2
+10                  23 5
+11                  21
+12                  24 1
+13                  41
+14                  23 51 1
+15                  15 4
+16                  23 51 3
+17                  74
+18                  21
+19                  15 51
+20                  13 25
+21                  3
+22                  6
+23                  0
+24                  51
+25                  31
+26                  31
+27                  9
+28                  0
+29                  71
+30                  1
+31                  51
+32                  15 32
+33                  21
+34                  14 7
+35                  15 7
+36                  15 41
+37                  32
+38                  14 6
+39                  24 0
+40                  24 1
+41                  23 0
+42                  51
+43                  24 5
+44                  61
+45                  2
+46                  71
+47                  23 51 4
+48                  22
+49                  13 06

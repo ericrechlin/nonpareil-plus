@@ -1,0 +1,44 @@
+model: 34c
+title: Azimuth Bearing
+source: HP-34C Surveying Applications, 00034-90034 (August 1979); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP34surv.zip (SHA-256 c2fd7413e1b42d03df511b6ad33499abb814b981f598abe47d1d28bb250b26b5)
+source: member 01 Azimuth Bearing.pgf (SHA-256 79c5963ba9d3e1e6ad690904dc7f293b862159b3c3b8bfa0a2ea1c2f11e97e25), decoded by tools/teenix_books.py and read back through the 34c program display
+
+01                  25 13 11
+02                  21
+03                  15 6
+04                  21
+05                  31
+06                  31
+07                  2
+08                  71
+09                  25 32
+10                  25 73
+11                  14 5
+12                  61
+13                  21
+14                  25 0
+15                  61
+16                  14 8
+17                  14 22
+18                  61
+19                  41
+20                  14 6
+21                  25 12
+22                  25 13 12
+23                  15 6
+24                  31
+25                  14 7
+26                  15 7
+27                  15 41
+28                  32
+29                  14 6
+30                  74
+31                  15 22
+32                  9
+33                  0
+34                  71
+35                  1
+36                  51
+37                  25 32
+38                  25 12

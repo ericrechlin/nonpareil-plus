@@ -1,0 +1,55 @@
+model: 33e
+title: Newtons Method
+source: HP-33E Mathematics Applications, 00033-90030 (February 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33math.zip (SHA-256 fdbc5c7caab6de9fa5fde0bc0554215e8467d77acfb91444563a2bfd74e4bc9a)
+source: member 10 Newtons Method.pgf (SHA-256 ca2469c5e669306d53bbb85e44b5ad022d4e11cc3c6434431ee4fb9c85147bbd), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  24 1
+02                  12 25
+03                  23 4
+04                  24 1
+05                  24 1
+06                  33
+07                  5
+08                  71
+09                  23 3
+10                  51
+11                  12 25
+12                  24 4
+13                  71
+14                  1
+15                  41
+16                  15 3
+17                  24 3
+18                  61
+19                  23 41 1
+20                  15 34
+21                  24 2
+22                  14 41
+23                  13 01
+24                  13 49
+25                  13 00
+26                  13 00
+27                  13 00
+28                  13 00
+29                  13 00
+30                  13 00
+31                  13 00
+32                  13 00
+33                  13 00
+34                  13 00
+35                  13 00
+36                  13 00
+37                  13 00
+38                  13 00
+39                  13 00
+40                  13 00
+41                  13 00
+42                  13 00
+43                  13 00
+44                  13 00
+45                  15 13
+46                  15 71
+47                  13 49
+48                  15 12
+49                  24 1

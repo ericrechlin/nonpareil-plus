@@ -1,0 +1,31 @@
+model: 38e
+title: Interest Rebate 78s
+source: HP-37E & HP-38E/38C Lending, Savings and Leasing Applications, 00038-90025 Rev. D (September 1979); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP38lend.zip (SHA-256 4e90b893cba5642f2770d3848d444242ce6fa62d8611a11f7903ae838f78dfdc)
+source: member 03 Interest Rebate 78s.pgf (SHA-256 1d624de09c79c7476f08e934e1cf1a6fe0167845808099e4e0f76c5e62422da8), decoded by tools/teenix_books.py and read back through the 38e program display
+
+01                  21 0
+02                  25 33
+03                  21 2
+04                  25 33
+05                  21 1
+06                  22 2
+07                  41
+08                  21 2
+09                  1
+10                  51
+11                  22 0
+12                  61
+13                  22 1
+14                  31
+15                  61
+16                  22 1
+17                  51
+18                  71
+19                  22 2
+20                  61
+21                  74
+22                  22 2
+23                  61
+24                  33
+25                  41

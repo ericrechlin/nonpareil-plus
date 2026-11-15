@@ -1,0 +1,44 @@
+model: 33e
+title: Natural Frequency
+source: HP-33E Student Engineering Applications, 00033-90032 (April 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33seng.zip (SHA-256 8843017cf2b62bfc035a9235cc4a5e8a60dd19e5c1f8856bea4518f8031d6ba1)
+source: member 07 Natural Frequency.pgf (SHA-256 5c360af1eb72a5aa08c73e7d2474e190ae1a68515f281272f3526e6c4ef9415b), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  23 3
+02                  22
+03                  23 2
+04                  22
+05                  23 1
+06                  15 71
+07                  13 18
+08                  24 2
+09                  15 71
+10                  13 14
+11                  12 27
+12                  71
+13                  13 00
+14                  12 27
+15                  24 3
+16                  61
+17                  13 00
+18                  24 2
+19                  24 3
+20                  71
+21                  14 0
+22                  15 73
+23                  2
+24                  61
+25                  71
+26                  13 00
+27                  24 1
+28                  15 73
+29                  61
+30                  2
+31                  61
+32                  15 0
+33                  15 12
+34                  24 0
+35                  71
+36                  13 00
+37                  24 0
+38                  61

@@ -1,0 +1,33 @@
+model: 38e
+title: Exponential Curve
+source: HP-37E & HP-38E/38C Marketing and Forecasting Applications, 00038-90049 (May 1979); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP38mark.zip (SHA-256 8d51fe59ae3d6cc48eb4f119fbb274f7edb437f84e46de75a6cf4551be385ba2)
+source: member 03 Exponential Curve.pgf (SHA-256 43f585a8426a87431264dcc88dcc7580fccd1cdc4978b900e92d628997b91420), decoded by tools/teenix_books.py and read back through the 38e program display
+
+01                  33
+02                  25 23
+03                  33
+04                  24 74
+05                  25 7 00
+06                  25 2
+07                  33
+08                  74
+09                  1
+10                  25 2
+11                  25 22
+12                  0
+13                  25 2
+14                  25 22
+15                  74
+16                  33
+17                  25 33
+18                  71
+19                  25 23
+20                  74
+21                  25 22
+22                  1
+23                  41
+24                  74
+25                  25 2
+26                  25 22
+27                  25 7 24

@@ -1,0 +1,21 @@
+model: 33e
+title: Power Curve Fit
+source: HP-33E Statistics Applications, 00033-90031 (February 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33stat.zip (SHA-256 31fb452330f700c94bdd2823c4b328f84c20f2489e93b6269495b7186907968d)
+source: member 12 Power Curve Fit.pgf (SHA-256 4bb5678d0c68861301187f52a8930f68c5eb41214a7cf206e17c6dcef7a8dd8a), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  14 1
+02                  21
+03                  14 1
+04                  25
+05                  13 00
+06                  14 24
+07                  15 1
+08                  74
+09                  14 23
+10                  15 0
+11                  74
+12                  14 1
+13                  14 22
+14                  15 1
+15                  74

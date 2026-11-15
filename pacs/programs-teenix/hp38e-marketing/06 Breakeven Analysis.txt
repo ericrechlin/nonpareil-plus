@@ -1,0 +1,28 @@
+model: 38e
+title: Breakeven Analysis
+source: HP-37E & HP-38E/38C Marketing and Forecasting Applications, 00038-90049 (May 1979); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP38mark.zip (SHA-256 8d51fe59ae3d6cc48eb4f119fbb274f7edb437f84e46de75a6cf4551be385ba2)
+source: member 06 Breakeven Analysis.pgf (SHA-256 3373763d72afc3b38145519278555b33335df6c426c483714e138648cc2e3516), decoded by tools/teenix_books.py and read back through the 38e program display
+
+01                  22 3
+02                  22 2
+03                  41
+04                  25 7 00
+05                  22 4
+06                  61
+07                  22 1
+08                  41
+09                  25 7 00
+10                  22 5
+11                  22 1
+12                  51
+13                  33
+14                  71
+15                  25 7 00
+16                  22 1
+17                  22 5
+18                  51
+19                  22 4
+20                  71
+21                  22 2
+22                  51

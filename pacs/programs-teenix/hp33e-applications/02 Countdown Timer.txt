@@ -1,0 +1,36 @@
+model: 33e
+title: Countdown Timer
+source: HP-33E Applications, 00033-90024 (February 1978); also printed as HP-33E/33C Applications, 00033-90067 (May 1979); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33apps.zip (SHA-256 29f4d38af40e19db77f96b060cdcc98a4cc730711a960fd16fee90ba29847721)
+source: member 02 Countdown Timer.pgf (SHA-256 260cd6d4b1956ff7de4a6fd0eab2a485341b8b76896207678844b3ec64f68198), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  23 2
+02                  0
+03                  74
+04                  23 1
+05                  15 6
+06                  24 2
+07                  61
+08                  23 0
+09                  24 1
+10                  74
+11                  1
+12                  23 41 0
+13                  24 0
+14                  15 32
+15                  15 71
+16                  13 02
+17                  13 11
+18                  15 6
+19                  21
+20                  15 6
+21                  21
+22                  41
+23                  24 1
+24                  15 6
+25                  71
+26                  15 3
+27                  24 2
+28                  61
+29                  74
+30                  13 01

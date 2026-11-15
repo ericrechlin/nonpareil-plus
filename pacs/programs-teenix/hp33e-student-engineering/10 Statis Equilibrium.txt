@@ -1,0 +1,54 @@
+model: 33e
+title: Statis Equilibrium
+source: HP-33E Student Engineering Applications, 00033-90032 (April 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33seng.zip (SHA-256 8843017cf2b62bfc035a9235cc4a5e8a60dd19e5c1f8856bea4518f8031d6ba1)
+source: member 10 Statis Equilibrium.pgf (SHA-256 a9f56bea8c26e472d61cd8cb9d86e89b48f4eddc4f79b7bfb17e2f9aa11c0790), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  15 4
+02                  21
+03                  1
+04                  14 4
+05                  23 0
+06                  21
+07                  23 1
+08                  15 12
+09                  15 4
+10                  21
+11                  1
+12                  14 4
+13                  23 2
+14                  21
+15                  23 3
+16                  15 12
+17                  14 4
+18                  23 4
+19                  21
+20                  23 5
+21                  24 4
+22                  24 3
+23                  61
+24                  24 5
+25                  24 2
+26                  61
+27                  41
+28                  24 1
+29                  24 2
+30                  61
+31                  24 0
+32                  24 3
+33                  61
+34                  41
+35                  71
+36                  74
+37                  14 73
+38                  23 6
+39                  24 5
+40                  24 0
+41                  61
+42                  24 4
+43                  24 1
+44                  61
+45                  41
+46                  24 6
+47                  71
+48                  15 12

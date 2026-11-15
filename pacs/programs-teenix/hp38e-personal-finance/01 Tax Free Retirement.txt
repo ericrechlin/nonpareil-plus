@@ -1,0 +1,43 @@
+model: 38e
+title: Tax Free Retirement
+source: HP-38E/38C Personal Finance Applications, 00038-90052 Rev. B (January 1982); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP38pfin.zip (SHA-256 2589220e3368ce49e2613893dd91c804e46337a27a71be715428a61e2a425c1d)
+source: member 01 Tax Free Retirement.pgf (SHA-256 ad216a619dc74d1d8cd9b37728422661f86b5d69ebbc9e04b0f08e3a34d319a8), decoded by tools/teenix_books.py and read back through the 38e program display
+
+01                  22 11
+02                  22 14
+03                  61
+04                  74
+05                  51
+06                  74
+07                  22 3
+08                  73
+09                  5
+10                  23
+11                  32
+12                  1
+13                  51
+14                  22 15
+15                  61
+16                  74
+17                  1
+18                  73
+19                  0
+20                  7
+21                  31
+22                  22 11
+23                  25 21
+24                  71
+25                  74
+26                  22 12
+27                  1
+28                  22 3
+29                  23
+30                  41
+31                  61
+32                  12
+33                  15
+34                  25 31
+35                  61
+36                  74
+37                  25 7 17

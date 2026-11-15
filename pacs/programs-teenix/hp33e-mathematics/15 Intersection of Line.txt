@@ -1,0 +1,53 @@
+model: 33e
+title: Intersection of Line
+source: HP-33E Mathematics Applications, 00033-90030 (February 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33math.zip (SHA-256 fdbc5c7caab6de9fa5fde0bc0554215e8467d77acfb91444563a2bfd74e4bc9a)
+source: member 15 Intersection of Line.pgf (SHA-256 76222de5ba4e848c9bfe5cb9b037f7f502af11d465bd0ed6c2af7fa9d64fe3f5), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  12 37
+02                  23 3
+03                  24 2
+04                  24 1
+05                  24 3
+06                  61
+07                  41
+08                  23 4
+09                  74
+10                  12 37
+11                  23 5
+12                  24 2
+13                  24 1
+14                  24 5
+15                  61
+16                  41
+17                  23 6
+18                  24 4
+19                  41
+20                  24 3
+21                  24 5
+22                  41
+23                  23 7
+24                  71
+25                  74
+26                  24 4
+27                  24 5
+28                  32
+29                  61
+30                  24 3
+31                  24 6
+32                  61
+33                  51
+34                  24 7
+35                  71
+36                  74
+37                  23 1
+38                  41
+39                  23 0
+40                  22
+41                  23 2
+42                  41
+43                  24 0
+44                  15 4
+45                  22
+46                  14 9
+47                  15 12

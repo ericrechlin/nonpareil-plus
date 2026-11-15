@@ -1,0 +1,38 @@
+model: 33e
+title: Combination
+source: HP-33E Statistics Applications, 00033-90031 (February 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33stat.zip (SHA-256 31fb452330f700c94bdd2823c4b328f84c20f2489e93b6269495b7186907968d)
+source: member 06 Combination.pgf (SHA-256 c1a27c094a771600223e7aaca911364f25c399ea55c246e8dc835e4ec2d08412), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  41
+02                  14 73
+03                  14 41
+04                  21
+05                  23 0
+06                  1
+07                  23 1
+08                  51
+09                  23 2
+10                  22
+11                  15 71
+12                  13 32
+13                  1
+14                  24 1
+15                  51
+16                  23 1
+17                  21
+18                  14 51
+19                  13 24
+20                  14 71
+21                  13 24
+22                  24 2
+23                  13 00
+24                  21
+25                  24 0
+26                  51
+27                  24 1
+28                  71
+29                  23 61 2
+30                  22
+31                  13 13
+32                  1

@@ -1,0 +1,41 @@
+model: 33e
+title: Quadratic Equation
+source: HP-33E Mathematics Applications, 00033-90030 (February 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33math.zip (SHA-256 fdbc5c7caab6de9fa5fde0bc0554215e8467d77acfb91444563a2bfd74e4bc9a)
+source: member 01 Quadratic Equation.pgf (SHA-256 fc1cba22cd77590cf21a8edfd198a1165a4aff90ad155d8e26d544c2b4183642), decoded by tools/teenix_books.py and read back through the 33e program display
+
+01                  31
+02                  22
+03                  71
+04                  2
+05                  71
+06                  32
+07                  31
+08                  15 0
+09                  22
+10                  22
+11                  21
+12                  71
+13                  23 0
+14                  41
+15                  14 74
+16                  15 41
+17                  13 31
+18                  14 0
+19                  21
+20                  15 41
+21                  13 24
+22                  51
+23                  13 26
+24                  21
+25                  41
+26                  74
+27                  15 3
+28                  24 0
+29                  61
+30                  13 00
+31                  32
+32                  14 0
+33                  21
+34                  74
+35                  21
