@@ -1,0 +1,51 @@
+model: 25
+title: Interest Rate
+source: HP-25 Applications Programs, 00025-90011 (Teenix cites Rev. C, 8/75); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP25Programs.zip (SHA-256 792eba4f89fd54d02d9f3531b503fb483c4701e1742e36ffcfb8c4263ec70dc4)
+source: member Programs/Library1/HP25-AP13.pgf (SHA-256 515e59c05633ee5eb1fd2ad6a95571888500796051269c008cc5f0c43f150018), decoded by tools/teenix_books.py and read back through the 25 program display
+
+01  RCL 3           24 03
+02  ENTER           31
+03  g 1/x           15 22
+04  X<>Y            21
+05  RCL 1           24 01
+06  g Xsqr          15 02
+07  /               71
+08  -               41
+09  STO 2           23 02
+10  RCL 3           24 03
+11  RCL 2           24 02
+12  x               61
+13  1               01
+14  RCL 2           24 02
+15  1               01
+16  +               51
+17  RCL 1           24 01
+18  CHS             32
+19  f YtoX          14 03
+20  STO 5           23 05
+21  -               41
+22  -               41
+23  RCL 1           24 01
+24  RCL 2           24 02
+25  g 1/x           15 22
+26  1               01
+27  +               51
+28  /               71
+29  1               01
+30  +               51
+31  RCL 5           24 05
+32  x               61
+33  1               01
+34  -               41
+35  RCL 2           24 02
+36  /               71
+37  /               71
+38  STO+2           23 51 02
+39  g ABS           15 03
+40  EEX             33
+41  6               06
+42  CHS             32
+43  f X<Y?          14 41
+44  GTO 10          13 10
+45  RCL 2           24 02

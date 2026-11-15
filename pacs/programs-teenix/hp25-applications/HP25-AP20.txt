@@ -1,0 +1,53 @@
+model: 25
+title: Teach Arithmetic
+source: HP-25 Applications Programs, 00025-90011 (Teenix cites Rev. C, 8/75); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP25Programs.zip (SHA-256 792eba4f89fd54d02d9f3531b503fb483c4701e1742e36ffcfb8c4263ec70dc4)
+source: member Programs/Library1/HP25-AP20.pgf (SHA-256 e378d378dffec84cece1093b9006859951ae1b4cf9b1af42c1ccacad8595a5a1), decoded by tools/teenix_books.py and read back through the 25 program display
+
+01  RCL 1           24 01
+02  g PI            15 73
+03  g Xsqr          15 02
+04  x               61
+05  g FRAC          15 01
+06  STO 1           23 01
+07  RCL 0           24 00
+08  x               61
+09  f INT           14 01
+10  STO 3           23 03
+11  RCL 1           24 01
+12  g PI            15 73
+13  g Xsqr          15 02
+14  x               61
+15  g FRAC          15 01
+16  STO 1           23 01
+17  RCL 0           24 00
+18  x               61
+19  f INT           14 01
+20  STO 2           23 02
+21  RCL 3           24 03
+22  EEX             33
+23  2               02
+24  /               71
+25  +               51
+26  STO 4           23 04
+27  R/S             74
+28  RCL 2           24 02
+29  RCL 3           24 03
+30  +               51
+31  GTO 43          13 43
+32  RCL 2           24 02
+33  RCL 3           24 03
+34  -               41
+35  GTO 43          13 43
+36  RCL 2           24 02
+37  RCL 3           24 03
+38  x               61
+39  GTO 43          13 43
+40  RCL 2           24 02
+41  RCL 3           24 03
+42  /               71
+43  f X=Y?          14 71
+44  GTO 01          13 01
+45  RCL 4           24 04
+46  CHS             32
+47  GTO 27          13 27

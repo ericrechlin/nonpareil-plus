@@ -1,0 +1,51 @@
+model: 25
+title: Moon Landing Simulator
+source: HP-25 Applications Programs, 00025-90011 (Teenix cites Rev. C, 8/75); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP25Programs.zip (SHA-256 792eba4f89fd54d02d9f3531b503fb483c4701e1742e36ffcfb8c4263ec70dc4)
+source: member Programs/Library1/HP25-AP18.pgf (SHA-256 d37b9c805f0610919f385271e41b64c5f705982e45c4bbed98225576184f55e7), decoded by tools/teenix_books.py and read back through the 25 program display
+
+01  f FIX 4         14 11 04
+02  RCL 0           24 00
+03  EEX             33
+04  4               04
+05  /               71
+06  RCL 1           24 01
+07  g X<0?          15 41
+08  GTO 11          13 11
+09  +               51
+10  GTO 13          13 13
+11  X<>Y            21
+12  -               41
+13  R/S             74
+14  RCL 2           24 02
+15  f X<Y?          14 41
+16  GTO 34          13 34
+17  RLDN            22
+18  STO-2           23 41 02
+19  5               05
+20  -               41
+21  STO 3           23 03
+22  2               02
+23  /               71
+24  RCL 0           24 00
+25  +               51
+26  RCL 1           24 01
+27  +               51
+28  STO 0           23 00
+29  g X<0?          15 41
+30  GTO 44          13 44
+31  RCL 3           24 03
+32  STO+1           23 51 01
+33  GTO 02          13 02
+34  RCL 1           24 01
+35  g Xsqr          15 02
+36  RCL 0           24 00
+37  1               01
+38  0               00
+39  x               61
+40  +               51
+41  f SqrtX         14 02
+42  CHS             32
+43  STO 1           23 01
+44  RCL 1           24 01
+45  f FIX 0         14 11 00

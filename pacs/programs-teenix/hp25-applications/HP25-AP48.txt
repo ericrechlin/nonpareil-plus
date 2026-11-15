@@ -1,0 +1,24 @@
+model: 25
+title: Coordinate Translation and Rotation
+source: HP-25 Applications Programs, 00025-90011 (Teenix cites Rev. C, 8/75); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP25Programs.zip (SHA-256 792eba4f89fd54d02d9f3531b503fb483c4701e1742e36ffcfb8c4263ec70dc4)
+source: member Programs/Library2/HP25-AP48.pgf (SHA-256 b79b1be15ecf2cd9d8f8a2553ae9215b2d7ce52bc7db6fb747f9ca2807a750b0), decoded by tools/teenix_books.py and read back through the 25 program display
+
+01  STO 3           23 03
+02  RLDN            22
+03  RCL 2           24 02
+04  X<>Y            21
+05  RCL 0           24 00
+06  -               41
+07  f ->R           14 09
+08  RCL 3           24 03
+09  RCL 1           24 01
+10  -               41
+11  RCL 2           24 02
+12  X<>Y            21
+13  f ->R           14 09
+14  RLDN            22
+15  +               51
+16  R/S             74
+17  RLDN            22
+18  -               41

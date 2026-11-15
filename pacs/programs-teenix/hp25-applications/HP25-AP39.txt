@@ -1,0 +1,36 @@
+model: 25
+title: Combination
+source: HP-25 Applications Programs, 00025-90011 (Teenix cites Rev. C, 8/75); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP25Programs.zip (SHA-256 792eba4f89fd54d02d9f3531b503fb483c4701e1742e36ffcfb8c4263ec70dc4)
+source: member Programs/Library2/HP25-AP39.pgf (SHA-256 e12b4435e130619d86fba4fc94b019551e31ec6ffea2fb31b7a256f76be84613), decoded by tools/teenix_books.py and read back through the 25 program display
+
+01  -               41
+02  f LASTx         14 73
+03  f X<Y?          14 41
+04  X<>Y            21
+05  STO 0           23 00
+06  1               01
+07  STO 1           23 01
+08  +               51
+09  STO 2           23 02
+10  RLDN            22
+11  g X=0?          15 71
+12  GTO 30          13 30
+13  1               01
+14  RCL 1           24 01
+15  +               51
+16  STO 1           23 01
+17  X<>Y            21
+18  f X>Y?          14 51
+19  GTO 22          13 22
+20  RCL 2           24 02
+21  GTO 00          13 00
+22  X<>Y            21
+23  RCL 0           24 00
+24  +               51
+25  RCL 1           24 01
+26  /               71
+27  STO*2           23 61 02
+28  RLDN            22
+29  GTO 13          13 13
+30  1               01

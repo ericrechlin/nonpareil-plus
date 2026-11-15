@@ -1,0 +1,45 @@
+model: 25
+title: Triangle Solutions and Areas: B, b, c
+source: HP-25 Applications Programs, 00025-90011 (Teenix cites Rev. C, 8/75); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP25Programs.zip (SHA-256 792eba4f89fd54d02d9f3531b503fb483c4701e1742e36ffcfb8c4263ec70dc4)
+source: member Programs/Library2/HP25-AP49.pgf (SHA-256 141ba7fd649f6cc199c26d03021e076f2835ddf4bf750a079fd2cc14693ba811), decoded by tools/teenix_books.py and read back through the 25 program display
+
+01  RCL 3           24 03
+02  RCL 1           24 01
+03  f SIN           14 04
+04  x               61
+05  RCL 2           24 02
+06  /               71
+07  g SIN-1         15 04
+08  STO 5           23 05
+09  R/S             74
+10  RCL 1           24 01
+11  +               51
+12  1               01
+13  g SIN-1         15 04
+14  2               02
+15  x               61
+16  STO 4           23 04
+17  X<>Y            21
+18  -               41
+19  R/S             74
+20  f SIN           14 04
+21  RCL 2           24 02
+22  x               61
+23  RCL 1           24 01
+24  f SIN           14 04
+25  /               71
+26  R/S             74
+27  RCL 3           24 03
+28  x               61
+29  RCL 1           24 01
+30  f SIN           14 04
+31  x               61
+32  2               02
+33  /               71
+34  R/S             74
+35  RCL 4           24 04
+36  RCL 5           24 05
+37  -               41
+38  R/S             74
+39  GTO 10          13 10

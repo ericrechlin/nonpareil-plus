@@ -1,0 +1,55 @@
+model: 25
+title: Inverse from Coordinates
+source: HP-25 Applications Programs, 00025-90011 (Teenix cites Rev. C, 8/75); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP25Programs.zip (SHA-256 792eba4f89fd54d02d9f3531b503fb483c4701e1742e36ffcfb8c4263ec70dc4)
+source: member Programs/Library2/HP25-AP47.pgf (SHA-256 9c664c9e5f44c752e8888cea8e5cbdeab7be60c2cf4613d4a58bb63500f790e0), decoded by tools/teenix_books.py and read back through the 25 program display
+
+01  f CLREG         14 33
+02  STO 2           23 02
+03  X<>Y            21
+04  STO 0           23 00
+05  STO 1           23 01
+06  R/S             74
+07  RCL 2           24 02
+08  -               41
+09  STO+2           23 51 02
+10  STO 5           23 05
+11  X<>Y            21
+12  RCL 1           24 01
+13  -               41
+14  STO+1           23 51 01
+15  g ->P           15 09
+16  STO+3           23 51 03
+17  R/S             74
+18  X<>Y            21
+19  g X>=0?         15 51
+20  GTO 25          13 25
+21  3               03
+22  6               06
+23  0               00
+24  +               51
+25  ENTER           31
+26  ENTER           31
+27  9               09
+28  0               00
+29  /               71
+30  1               01
+31  +               51
+32  f INT           14 01
+33  X<>Y            21
+34  f SIN           14 04
+35  g SIN-1         15 04
+36  g X<0?          15 41
+37  CHS             32
+38  f ->H.MS        14 00
+39  RCL 0           24 00
+40  RCL 1           24 01
+41  STO 0           23 00
+42  +               51
+43  RCL 5           24 05
+44  x               61
+45  2               02
+46  /               71
+47  STO+4           23 51 04
+48  RLDN            22
+49  GTO 06          13 06

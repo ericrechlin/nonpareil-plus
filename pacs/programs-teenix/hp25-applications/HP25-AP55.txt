@@ -1,0 +1,36 @@
+model: 25
+title: Inverse Hyperbolic Functions
+source: HP-25 Applications Programs, 00025-90011 (Teenix cites Rev. C, 8/75); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP25Programs.zip (SHA-256 792eba4f89fd54d02d9f3531b503fb483c4701e1742e36ffcfb8c4263ec70dc4)
+source: member Programs/Library2/HP25-AP55.pgf (SHA-256 2d49da2c4062c4ef00ba1e77816a862f89ab0cb42bbeb8666df26d37a9302824), decoded by tools/teenix_books.py and read back through the 25 program display
+
+01  ENTER           31
+02  ENTER           31
+03  x               61
+04  1               01
+05  +               51
+06  f SqrtX         14 02
+07  +               51
+08  f LN            14 07
+09  GTO 00          13 00
+10  ENTER           31
+11  ENTER           31
+12  x               61
+13  1               01
+14  -               41
+15  f SqrtX         14 02
+16  +               51
+17  f LN            14 07
+18  GTO 00          13 00
+19  ENTER           31
+20  ENTER           31
+21  1               01
+22  +               51
+23  X<>Y            21
+24  CHS             32
+25  1               01
+26  +               51
+27  /               71
+28  f LN            14 07
+29  2               02
+30  /               71

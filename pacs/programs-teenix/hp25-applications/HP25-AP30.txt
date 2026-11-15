@@ -1,0 +1,51 @@
+model: 25
+title: Curve Fitting: Exponential
+source: HP-25 Applications Programs, 00025-90011 (Teenix cites Rev. C, 8/75); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP25Programs.zip (SHA-256 792eba4f89fd54d02d9f3531b503fb483c4701e1742e36ffcfb8c4263ec70dc4)
+source: member Programs/Library1/HP25-AP30.pgf (SHA-256 ac0bc3844db1d51396f23ca1ae7be5f0d0bbd6d134e1e01a0c571f74d6bf0ee9), decoded by tools/teenix_books.py and read back through the 25 program display
+
+01  f LN            14 07
+02  ENTER           31
+03  g Xsqr          15 02
+04  STO+2           23 51 02
+05  RLDN            22
+06  X<>Y            21
+07  Sig+            25
+08  GTO 00          13 00
+09  RCL 5           24 05
+10  RCL 7           24 07
+11  RCL 4           24 04
+12  x               61
+13  RCL 3           24 03
+14  /               71
+15  -               41
+16  RCL 6           24 06
+17  RCL 7           24 07
+18  g Xsqr          15 02
+19  RCL 3           24 03
+20  /               71
+21  -               41
+22  /               71
+23  STO 1           23 01
+24  RCL 7           24 07
+25  x               61
+26  CHS             32
+27  RCL 4           24 04
+28  +               51
+29  RCL 3           24 03
+30  /               71
+31  g EtoX          15 07
+32  STO 0           23 00
+33  R/S             74
+34  RCL 1           24 01
+35  R/S             74
+36  X<>Y            21
+37  RLDN            22
+38  x               61
+39  RCL 2           24 02
+40  RCL 4           24 04
+41  g Xsqr          15 02
+42  RCL 3           24 03
+43  /               71
+44  -               41
+45  /               71

@@ -1,0 +1,53 @@
+model: 25
+title: Great Circle Navigation
+source: HP-25 Applications Programs, 00025-90011 (Teenix cites Rev. C, 8/75); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP25Programs.zip (SHA-256 792eba4f89fd54d02d9f3531b503fb483c4701e1742e36ffcfb8c4263ec70dc4)
+source: member Programs/Library1/HP25-AP24.pgf (SHA-256 40f172d0a8d868ad6565f4ebb326717b492704ac62ba48b98ee3fd89cc10b78a), decoded by tools/teenix_books.py and read back through the 25 program display
+
+01  RCL 0           24 00
+02  f SIN           14 04
+03  RCL 1           24 01
+04  f SIN           14 04
+05  x               61
+06  RCL 0           24 00
+07  f COS           14 05
+08  RCL 1           24 01
+09  f COS           14 05
+10  x               61
+11  RCL 2           24 02
+12  f COS           14 05
+13  x               61
+14  +               51
+15  STO 3           23 03
+16  g COS-1         15 05
+17  STO 4           23 04
+18  6               06
+19  0               00
+20  x               61
+21  R/S             74
+22  RCL 1           24 01
+23  f SIN           14 04
+24  RCL 0           24 00
+25  f SIN           14 04
+26  RCL 3           24 03
+27  x               61
+28  -               41
+29  RCL 0           24 00
+30  f COS           14 05
+31  /               71
+32  RCL 4           24 04
+33  f SIN           14 04
+34  /               71
+35  g COS-1         15 05
+36  RCL 2           24 02
+37  f SIN           14 04
+38  g X<0?          15 41
+39  GTO 47          13 47
+40  RLDN            22
+41  3               03
+42  6               06
+43  0               00
+44  X<>Y            21
+45  -               41
+46  GTO 00          13 00
+47  RLDN            22

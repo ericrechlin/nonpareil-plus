@@ -1,0 +1,51 @@
+model: 25
+title: Sight Reduction Table
+source: HP-25 Applications Programs, 00025-90011 (Teenix cites Rev. C, 8/75); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP25Programs.zip (SHA-256 792eba4f89fd54d02d9f3531b503fb483c4701e1742e36ffcfb8c4263ec70dc4)
+source: member Programs/Library1/HP25-AP23.pgf (SHA-256 61fb8e9eccbc3175cb2b98ec44535db2fa9632824b19ad17230782b5f25032c7), decoded by tools/teenix_books.py and read back through the 25 program display
+
+01  RCL 0           24 00
+02  f SIN           14 04
+03  RCL 1           24 01
+04  f SIN           14 04
+05  x               61
+06  RCL 0           24 00
+07  f COS           14 05
+08  RCL 1           24 01
+09  f COS           14 05
+10  x               61
+11  RCL 2           24 02
+12  f COS           14 05
+13  x               61
+14  +               51
+15  STO 3           23 03
+16  g SIN-1         15 04
+17  STO 4           23 04
+18  f ->H.MS        14 00
+19  R/S             74
+20  RCL 1           24 01
+21  f SIN           14 04
+22  RCL 3           24 03
+23  RCL 0           24 00
+24  f SIN           14 04
+25  x               61
+26  -               41
+27  RCL 0           24 00
+28  f COS           14 05
+29  /               71
+30  RCL 4           24 04
+31  f COS           14 05
+32  /               71
+33  g COS-1         15 05
+34  RCL 2           24 02
+35  f SIN           14 04
+36  g X<0?          15 41
+37  GTO 45          13 45
+38  RLDN            22
+39  3               03
+40  6               06
+41  0               00
+42  X<>Y            21
+43  -               41
+44  GTO 00          13 00
+45  RLDN            22

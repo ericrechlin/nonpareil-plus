@@ -1,0 +1,29 @@
+model: 25
+title: Vector Operations: Cross Product
+source: HP-25 Applications Programs, 00025-90011 (Teenix cites Rev. C, 8/75); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP25Programs.zip (SHA-256 792eba4f89fd54d02d9f3531b503fb483c4701e1742e36ffcfb8c4263ec70dc4)
+source: member Programs/Library1/HP25-AP08.pgf (SHA-256 bcf5e7a97cbd3c6c7070df31a0ef47f3d9dd111edc0cbbe5582e551fb9ff5452), decoded by tools/teenix_books.py and read back through the 25 program display
+
+01  RCL 2           24 02
+02  RCL 6           24 06
+03  x               61
+04  RCL 3           24 03
+05  RCL 5           24 05
+06  x               61
+07  -               41
+08  R/S             74
+09  RCL 3           24 03
+10  RCL 4           24 04
+11  x               61
+12  RCL 1           24 01
+13  RCL 6           24 06
+14  x               61
+15  -               41
+16  R/S             74
+17  RCL 1           24 01
+18  RCL 5           24 05
+19  x               61
+20  RCL 2           24 02
+21  RCL 4           24 04
+22  x               61
+23  -               41

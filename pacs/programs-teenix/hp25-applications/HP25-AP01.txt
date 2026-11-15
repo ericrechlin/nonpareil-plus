@@ -1,0 +1,35 @@
+model: 25
+title: Plotting/Graphing
+source: HP-25 Applications Programs, 00025-90011 (Teenix cites Rev. C, 8/75); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP25Programs.zip (SHA-256 792eba4f89fd54d02d9f3531b503fb483c4701e1742e36ffcfb8c4263ec70dc4)
+source: member Programs/Library1/HP25-AP01.pgf (SHA-256 1fed0a742918091f57a9c971ed6eb27fce3ecee6c44180cb85f3191def87e4be), decoded by tools/teenix_books.py and read back through the 25 program display
+
+01  f ->R           14 09
+02  STO 2           23 02
+03  X<>Y            21
+04  STO 3           23 03
+05  0               00
+06  STO 4           23 04
+07  RCL 0           24 00
+08  STO+4           23 51 04
+09  RCL 4           24 04
+10  g Xsqr          15 02
+11  RCL 1           24 01
+12  x               61
+13  2               02
+14  /               71
+15  CHS             32
+16  RCL 4           24 04
+17  RCL 3           24 03
+18  x               61
+19  +               51
+20  RCL 4           24 04
+21  RCL 2           24 02
+22  x               61
+23  RCL 4           24 04
+24  f PAUSE         14 74
+25  RLDN            22
+26  R/S             74
+27  X<>Y            21
+28  R/S             74
+29  GTO 07          13 07

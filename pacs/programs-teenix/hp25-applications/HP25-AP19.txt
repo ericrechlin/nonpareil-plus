@@ -1,0 +1,54 @@
+model: 25
+title: Nimb
+source: HP-25 Applications Programs, 00025-90011 (Teenix cites Rev. C, 8/75); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP25Programs.zip (SHA-256 792eba4f89fd54d02d9f3531b503fb483c4701e1742e36ffcfb8c4263ec70dc4)
+source: member Programs/Library1/HP25-AP19.pgf (SHA-256 85bd7893b80a3f73e990ce5d4a1cd86854d1dcab4b57f22eb9d7b2feb2c4354b), decoded by tools/teenix_books.py and read back through the 25 program display
+
+01  ENTER           31
+02  1               01
+03  STO 2           23 02
+04  RLDN            22
+05  STO-0           23 41 00
+06  RCL 0           24 00
+07  g X=0?          15 71
+08  GTO 42          13 42
+09  STO*2           23 61 02
+10  RCL 2           24 02
+11  R/S             74
+12  X<>Y            21
+13  g X>=0?         15 51
+14  GTO 17          13 17
+15  X<>Y            21
+16  GTO 02          13 02
+17  1               01
+18  CHS             32
+19  STO 2           23 02
+20  0               00
+21  STO 1           23 01
+22  RCL 1           24 01
+23  3               03
+24  f X=Y?          14 71
+25  GTO 40          13 40
+26  1               01
+27  STO+1           23 51 01
+28  CHS             32
+29  RCL 0           24 00
+30  +               51
+31  RCL 1           24 01
+32  -               41
+33  4               04
+34  /               71
+35  g FRAC          15 01
+36  g X!=0?         15 61
+37  GTO 22          13 22
+38  RCL 1           24 01
+39  GTO 05          13 05
+40  1               01
+41  GTO 05          13 05
+42  RCL 2           24 02
+43  g X<0?          15 41
+44  GTO 47          13 47
+45  RCL 3           24 03
+46  GTO 00          13 00
+47  RCL 4           24 04
+48  f FIX 1         14 11 01

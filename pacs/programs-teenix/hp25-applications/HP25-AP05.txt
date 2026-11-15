@@ -1,0 +1,32 @@
+model: 25
+title: Determinant and Inverse of a 2 x 2 Matrix
+source: HP-25 Applications Programs, 00025-90011 (Teenix cites Rev. C, 8/75); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP25Programs.zip (SHA-256 792eba4f89fd54d02d9f3531b503fb483c4701e1742e36ffcfb8c4263ec70dc4)
+source: member Programs/Library1/HP25-AP05.pgf (SHA-256 1f3d320d555b2a98d352fa6d1ed58b1efb3abdad6c815fc5fb7ede2244a1b37d), decoded by tools/teenix_books.py and read back through the 25 program display
+
+01  RCL 4           24 04
+02  RCL 1           24 01
+03  x               61
+04  RCL 2           24 02
+05  RCL 3           24 03
+06  x               61
+07  -               41
+08  STO 0           23 00
+09  R/S             74
+10  RCL 4           24 04
+11  RCL 0           24 00
+12  /               71
+13  R/S             74
+14  RCL 2           24 02
+15  RCL 0           24 00
+16  /               71
+17  CHS             32
+18  R/S             74
+19  RCL 3           24 03
+20  RCL 0           24 00
+21  /               71
+22  CHS             32
+23  R/S             74
+24  RCL 1           24 01
+25  RCL 0           24 00
+26  /               71

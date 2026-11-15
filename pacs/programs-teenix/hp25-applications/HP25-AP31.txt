@@ -1,0 +1,50 @@
+model: 25
+title: Curve Fitting: Logarithmic
+source: HP-25 Applications Programs, 00025-90011 (Teenix cites Rev. C, 8/75); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP25Programs.zip (SHA-256 792eba4f89fd54d02d9f3531b503fb483c4701e1742e36ffcfb8c4263ec70dc4)
+source: member Programs/Library1/HP25-AP31.pgf (SHA-256 24ed9816a5e31d8046475cf265dea2b8cecd7537011d104490743f8fd10c4587), decoded by tools/teenix_books.py and read back through the 25 program display
+
+01  ENTER           31
+02  g Xsqr          15 02
+03  STO+2           23 51 02
+04  RLDN            22
+05  X<>Y            21
+06  f LN            14 07
+07  Sig+            25
+08  GTO 00          13 00
+09  RCL 5           24 05
+10  RCL 7           24 07
+11  RCL 4           24 04
+12  x               61
+13  RCL 3           24 03
+14  /               71
+15  -               41
+16  RCL 6           24 06
+17  RCL 7           24 07
+18  g Xsqr          15 02
+19  RCL 3           24 03
+20  /               71
+21  -               41
+22  /               71
+23  STO 1           23 01
+24  RCL 7           24 07
+25  x               61
+26  CHS             32
+27  RCL 4           24 04
+28  +               51
+29  RCL 3           24 03
+30  /               71
+31  STO 0           23 00
+32  R/S             74
+33  RCL 1           24 01
+34  R/S             74
+35  X<>Y            21
+36  RLDN            22
+37  x               61
+38  RCL 2           24 02
+39  RCL 4           24 04
+40  g Xsqr          15 02
+41  RCL 3           24 03
+42  /               71
+43  -               41
+44  /               71
