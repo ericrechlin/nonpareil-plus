@@ -1,0 +1,29 @@
+model: 38e
+source: HP-38E/38C Personal Finance Applications 00038-90052 Rev. B, book pages 6-7 (PDF pages 8-9): 35 years, 8.175% dividend rate, 40% tax rate, $1500 a year; the book's keystrokes, BEGIN/END switch set to BEGIN (switch 1 position 0); f CLEAR ALL = f CLx
+# "wait: 1" after a check lets a stopped program settle so the next key is not taken as a stop key
+switch: 1 0
+keys: f CLx  => 0.00
+keys: 40 STO 3  => 40.00
+keys: 35 n  => 35.00
+keys: 8.175 i  => 8.18
+keys: 1500 CHS PMT  => -1,500.00
+# (1) future value of the tax-free investment
+keys: FV  => 290,730.34
+wait: 1
+# (2) total cash paid in
+keys: R/S  => -52,500.00
+wait: 1
+# (3) total dividends
+keys: R/S  => 238,230.34
+wait: 1
+# (4) after-tax value at retirement
+keys: R/S  => 232,584.27
+wait: 1
+# (5) its purchasing power at 7% inflation
+keys: R/S  => 21,784.53
+wait: 1
+# (6) future value of an ordinary taxable investment
+keys: R/S  => 83,616.05
+wait: 1
+# (7) its purchasing power
+keys: R/S  => 7,831.73

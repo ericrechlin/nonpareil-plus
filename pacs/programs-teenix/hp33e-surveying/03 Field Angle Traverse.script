@@ -1,0 +1,35 @@
+model: 33e
+source: HP-33E Surveying Applications 00033-90033 (March 1978), book page 15 (PDF page 17): example keystrokes transcribed (GSB 01 = GSB 0 1, GSB 19 = GSB 1 9, GSB 26 = GSB 2 6); f REG (= f EEX) from step 2 of the user instructions on book page 14 (PDF page 16); data as printed in the keystrokes (they match the figure); display is the power-on FIX 4
+# initialize: point 1 = N150, E400; reference azimuth 311 39 55
+keys: f EEX 150 STO 1 400 STO 2 311.3955 GSB 0 1  => 0.0000
+wait: 1
+# angle right 113 34 55, HD 177.966 to point 2
+keys: 113.3455 R/S
+wait: 3
+keys: 177.966 R/S  => 224.5150
+wait: 1
+keys: R/S  => 561.6150
+wait: 1
+# deflection left 100 24 55, zenith angle 86 01 39, slope distance 161.880 to point 3
+keys: 100.2455 CHS GSB 1 9
+wait: 3
+keys: 86.0139 ENTER 161.880 GSB 2 6  => 356.5285
+wait: 1
+keys: R/S  => 468.5999
+wait: 1
+# angle right 87 35 59, HD 203.690 to point 4
+keys: 87.3559 R/S
+wait: 3
+keys: 203.690 R/S  => 232.3373
+wait: 1
+keys: R/S  => 307.1498
+wait: 1
+# deflection left 100 45 59, HD 124.0 to point 1
+keys: 100.4559 CHS GSB 1 9
+wait: 3
+keys: 124.0 R/S  => 149.9048
+wait: 1
+keys: R/S  => 399.7829
+wait: 1
+keys: RCL 3  => 667.1471
+keys: RCL 4  => -26,558.8326

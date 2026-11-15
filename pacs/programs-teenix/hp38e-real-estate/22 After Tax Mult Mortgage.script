@@ -1,0 +1,27 @@
+model: 38e
+source: HP-37E & HP-38E/38C Real Estate II Applications 00038-90051 Rev. B, book pages 14-15 (PDF pages 16-17): example 2 of page 11 solved with this program (one mortgage; registers 8 through .3 stay zero); the book's keystrokes, BEGIN/END switch at END (switch 1 position 1, the power-on position); f ALL = f CLx, f INTGR = f ×, 12÷ = g i
+# the book prints ATCF for years 1-4 and then ":"; only those four are checked
+# "wait: 1" after a check lets a stopped program settle so the next key is not taken as a stop key
+switch: 1 1
+keys: f CLx
+keys: 94829 ENTER
+keys: 1 ENTER
+keys: .48 STO 2 − ×  => 49,311.08
+keys: 6524.92 CHS ENTER
+keys: 12 × + f ×
+keys: STO − 2  => -28,987.00
+keys: 750000 ENTER
+keys: 1.25 ENTER
+keys: 25 ÷ × 1 ENTER
+keys: g ENTER − STO 0 ÷
+keys: STO 1  => 39,473.68
+keys: 6524.92 CHS STO 5
+keys: 9.5 g i STO 6
+keys: 700000 STO 7
+keys: R/S  => 20,679.30
+wait: 1
+keys: R/S  => 19,192.07
+wait: 1
+keys: R/S  => 17,691.56
+wait: 1
+keys: R/S  => 16,169.75

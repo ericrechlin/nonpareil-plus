@@ -1,0 +1,44 @@
+model: 34c
+source: HP-34C Surveying Applications 00034-90034 (August 1979), examples 1-2, printed keystrokes transcribed: example 1 book page 26 (PDF page 28), example 2 book pages 26-27 (PDF pages 28-29); g DEG (= g A) from step 1 of the user instructions on book page 23 (PDF page 25); display is the power-on FIX 4; each unchecked run is followed by wait: 15 (GSB 2 runs longer than 2 s, and a key pressed earlier stops it)
+keys: g A
+# Example 1: compass rule; closing N 101.0366 calculated, 100 correct, 100 beginning; E 500.049, 500, 500; sum of distances 389.07
+keys: 101.0366 ENTER 100 ENTER GSB 0
+wait: 15
+keys: 500.049 ENTER 500 ENTER GSB 1
+wait: 15
+keys: 389.07 STO 6 GSB 3
+wait: 15
+keys: 107.1482 ENTER 603.2529 A  => 106.8724
+wait: 1
+keys: R/S  => 603.2399
+wait: 1
+keys: 203.5657 ENTER 570.0939 A  => 203.0183
+wait: 1
+keys: R/S  => 570.0680
+wait: 1
+keys: 151.188 ENTER 461.6395 A  => 150.3197
+wait: 1
+keys: R/S  => 461.5985
+wait: 1
+keys: 101.0366 ENTER 500.049 A  => 100.0000
+wait: 1
+keys: R/S  => 500.0000
+wait: 1
+# Example 2: open traverse ending at point 3 (N 203.0183, E 570.0680), transit rule
+keys: 203.5657 ENTER 203.0183 ENTER 100 GSB 0
+wait: 15
+keys: 570.0939 ENTER 570.0680 ENTER 500 GSB 1
+wait: 15
+keys: 107.1482 ENTER 603.2529 GSB 2
+wait: 15
+keys: 203.5657 ENTER 570.0939 GSB 2
+wait: 15
+keys: GSB 3
+wait: 15
+keys: 107.1482 ENTER 603.2529 B  => 107.1104
+wait: 1
+keys: R/S  => 603.2333
+wait: 1
+keys: 203.5657 ENTER 570.0939 B  => 203.0183
+wait: 1
+keys: R/S  => 570.0680

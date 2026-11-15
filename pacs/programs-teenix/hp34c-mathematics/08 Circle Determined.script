@@ -1,0 +1,16 @@
+model: 34c
+source: HP-34C Mathematics Applications 00034-90032 Rev. C, book page 49 (PDF page 51): Example 1, the book's keystrokes (f FIX 2 = f A 2); B's display is not printed in the book
+keys: f A 2
+keys: 1 ENTER 1 A  => 1.00
+wait: 1
+keys: 3.5 ENTER
+keys: 7.6 CHS B
+wait: 3
+keys: 12 ENTER
+keys: .8 GSB 1  => -94.10
+wait: 1
+keys: GSB 2  => 6.45
+wait: 1
+keys: R/S  => -2.08
+wait: 1
+keys: R/S  => 6.26

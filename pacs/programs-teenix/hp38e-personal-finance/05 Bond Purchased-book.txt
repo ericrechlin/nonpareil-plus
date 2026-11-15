@@ -1,0 +1,63 @@
+model: 38e
+title: Bond Purchased (as printed by HP)
+source: HP-38E/38C Personal Finance Applications, 00038-90052 Rev. B (January 1982); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP38pfin.zip (SHA-256 2589220e3368ce49e2613893dd91c804e46337a27a71be715428a61e2a425c1d)
+source: member 05 Bond Purchased.pgf (SHA-256 c242341671cf5506097aa69bc5bf1da6763ecab22af184722c175cf10ac57bf5), decoded by tools/teenix_books.py and read back through the 38e program display
+# Bond Purchased Between Coupons as HP printed it: HP-38E/38C Personal Finance Applications,
+# 00038-90052 Rev. B (January 1982), pages 19-20. Checked step by step against those pages: it equals
+# "05 Bond Purchased.txt" (Teenix's dump) except step 39, which HP prints as RCL 0 (22 0) and the
+# dump has as the digit 0 (teenix-transcription-notes.md).
+
+01                  24 32
+02                  22 1
+03                  24 61
+04                  6
+05                  73
+06                  0
+07                  1
+08                  25 5
+09                  25 7 21
+10                  22 1
+11                  5
+12                  73
+13                  9
+14                  9
+15                  9
+16                  9
+17                  9
+18                  9
+19                  51
+20                  25 7 24
+21                  22 1
+22                  6
+23                  41
+24                  21 6
+25                  22 2
+26                  11
+27                  22 3
+28                  14
+29                  22 4
+30                  12
+31                  22 5
+32                  15
+33                  13
+34                  22 6
+35                  22 1
+36                  24 41
+37                  21 7
+38                  22 6
+39                  22 0
+40                  24 41
+41                  22 7
+42                  71
+43                  11
+44                  0
+45                  14
+46                  15
+47                  32
+48                  22 11
+49                  22 3
+50                  32
+51                  61
+52                  74
+53                  41

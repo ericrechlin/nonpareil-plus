@@ -1,0 +1,28 @@
+model: 34c
+source: HP-34C Mathematics Applications 00034-90032 Rev. C, book page 13 (PDF page 15): the book's example keystrokes (f FIX 4 = f A 4)
+keys: f A 4
+keys: 23 STO 1 8 STO 2
+keys: 4 STO 3 15 STO 4
+keys: 11 STO 5 15 STO 6
+keys: 17 STO 7
+keys: 6 CHS STO 8
+keys: 12 STO 9
+keys: A  => 4,598.0000
+wait: 1
+keys: GSB 1  => 0.0483
+wait: 1
+keys: R/S  => -0.0261
+wait: 1
+keys: R/S  => 0.0165
+wait: 1
+keys: GSB 2  => 0.0163
+wait: 1
+keys: R/S  => 0.0452
+wait: 1
+keys: R/S  => -0.0620
+wait: 1
+keys: GSB 3  => -0.0602
+wait: 1
+keys: R/S  => 0.0596
+wait: 1
+keys: R/S  => 0.0289

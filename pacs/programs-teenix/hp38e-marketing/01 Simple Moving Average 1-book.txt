@@ -1,0 +1,50 @@
+model: 38e
+title: Simple Moving Average 1 (as printed by HP)
+source: HP-37E & HP-38E/38C Marketing and Forecasting Applications, 00038-90049 (May 1979); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP38mark.zip (SHA-256 8d51fe59ae3d6cc48eb4f119fbb274f7edb437f84e46de75a6cf4551be385ba2)
+source: member 01 Simple Moving Average 1.pgf (SHA-256 153eab99b9c19cd580c2b93cd52053c1d5a0468477fec758851bdc96e6f9c5f2), decoded by tools/teenix_books.py and read back through the 38e program display
+# Simple Moving Average (12 elements) as HP printed it: HP-37E & HP-38E/38C Marketing and Forecasting
+# Applications, 00038-90049 (May 1979), page 6, with step 38 set as the note on page 7 says for a
+# 12-element average (STO m becomes STO .2). Checked step by step against those pages: it equals
+# "01 Simple Moving Average 1.txt" (Teenix's dump) except step 36, which HP prints as ÷ (71) and the
+# dump has as + (51), and step 38, STO .2 here and STO 0 in the dump (teenix-transcription-notes.md).
+
+01                  22 1
+02                  22 2
+03                  21 1
+04                  51
+05                  22 3
+06                  21 2
+07                  51
+08                  22 4
+09                  21 3
+10                  51
+11                  22 5
+12                  21 4
+13                  51
+14                  22 6
+15                  21 5
+16                  51
+17                  22 7
+18                  21 6
+19                  51
+20                  22 8
+21                  21 7
+22                  51
+23                  22 9
+24                  21 8
+25                  51
+26                  22 73 0
+27                  21 9
+28                  51
+29                  22 73 1
+30                  21 73 0
+31                  51
+32                  22 73 2
+33                  21 73 1
+34                  51
+35                  22 0
+36                  71
+37                  74
+38                  21 73 2
+39                  25 7 01

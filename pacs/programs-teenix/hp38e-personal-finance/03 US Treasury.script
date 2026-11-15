@@ -1,0 +1,24 @@
+model: 38e
+source: HP-38E/38C Personal Finance Applications 00038-90052 Rev. B, book page 13 (PDF page 15): three Treasury bills; the book's keystrokes, Date Format switch at M.DY (switch 1 position 1, the power-on position, shared with END)
+# "wait: 1" after a check lets a stopped program settle so the next key is not taken as a stop key
+switch: 1 1
+# $100,000, Feb. 5, 1979 to May 15, 1979, bid 5.75%, ask 5.5%
+keys: 2.051979 ENTER 5.151979 R/S  => 99.00
+wait: 1
+keys: 5.75 ENTER 5.5 R/S  => 98.45
+wait: 1
+keys: 100000 R/S  => 98,453.13
+wait: 1
+# $50,000, Nov. 15, 1979 to March 20, 1980, bid 5.5%, ask 5.25%
+keys: 11.151979 ENTER 3.201980 R/S  => 126.00
+wait: 1
+keys: 5.5 ENTER 5.25 R/S  => 98.12
+wait: 1
+keys: 50000 R/S  => 49,059.38
+wait: 1
+# $70,000, Dec. 10, 1979 to Jan. 15, 1980, ask 5.0% only (ENTER R/S uses the single quote)
+keys: 12.101979 ENTER 1.151980 R/S  => 36.00
+wait: 1
+keys: 5 ENTER R/S  => 99.50
+wait: 1
+keys: 70000 R/S  => 69,650.00

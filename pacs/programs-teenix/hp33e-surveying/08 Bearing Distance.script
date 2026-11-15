@@ -1,0 +1,16 @@
+model: 33e
+source: HP-33E Surveying Applications 00033-90033 (March 1978), book page 37 (PDF page 39): example keystrokes transcribed (GSB 01 = GSB 0 1, GSB 09 = GSB 0 9); display is the power-on FIX 4
+# initialize 360 in R0; point 1 = N300, E200; point 2 = N350, E600
+keys: 360 STO 0 300 ENTER 200 GSB 0 1
+wait: 2
+keys: 350 ENTER 600 R/S
+wait: 2
+# solution 1 (far): azimuth 50 00 00 from point 1, distance 350 from point 2
+keys: 50 ENTER 350 GSB 0 9  => 693.2096
+wait: 1
+keys: R/S  => 668.6089
+wait: 1
+# solution 2 (near): reverse azimuth 50 + 180
+keys: 50 ENTER 180 + 350 GSB 0 9  => 342.0311
+wait: 1
+keys: R/S  => 250.0907

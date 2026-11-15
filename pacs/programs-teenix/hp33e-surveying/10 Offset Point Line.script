@@ -1,0 +1,16 @@
+model: 33e
+source: HP-33E Surveying Applications 00033-90033 (March 1978), book page 45 (PDF page 47): example keystrokes transcribed (GSB 01 = GSB 0 1); display is the power-on FIX 4
+# base point N150, E320; offset point N350, E1420
+keys: 150 ENTER 320 GSB 0 1
+wait: 2
+keys: 350 ENTER 1420 R/S  => 79.4143
+wait: 1
+# base line azimuth 53 07 48
+keys: 53.0748 R/S  => 750.0009
+wait: 1
+keys: R/S  => 1,119.9982
+wait: 1
+keys: 350 ENTER 1420 R/S  => 323.0748
+wait: 1
+keys: RCL 6  => 999.9991
+keys: RCL 7  => 500.0018

@@ -1,0 +1,16 @@
+model: 38e
+source: HP-37E & HP-38E/38C Real Estate Applications 00038-90024 Rev. C, book page 46 (PDF page 48): sum-of-the-years'-digits depreciation of $210,000 over 25 years (the example of page 44), first two years; the book's keystrokes for the HP-38E program on page 45 (PDF page 47)
+# (the keystroke-only procedures on pages 43-44 and 46-47 do not use the program and are not transcribed)
+# the year numbers 1.00 and 2.00 show only during PAUSE and are not checked
+# "wait: 1" after a check lets a stopped program settle so the next key is not taken as a stop key
+keys: 210000 STO 0
+keys: 25 STO 1
+keys: 1 STO 2
+# depreciation, then remaining depreciable value, for years 1 and 2
+keys: R/S  => 16,153.85
+wait: 1
+keys: R/S  => 193,846.15
+wait: 1
+keys: R/S  => 15,507.69
+wait: 1
+keys: R/S  => 178,338.46

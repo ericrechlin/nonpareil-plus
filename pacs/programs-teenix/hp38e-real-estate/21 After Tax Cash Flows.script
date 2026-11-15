@@ -1,0 +1,66 @@
+model: 38e
+source: HP-37E & HP-38E/38C Real Estate II Applications 00038-90051 Rev. B, book pages 10-12 (PDF pages 12-14): example 1 ($1,050,000 loan at 9.5%, payment $9,173.81, NOI $135,000, $1,200,000 depreciable, 150% declining balance, 35 years, tax rate 50%) and example 2 ($700,000 at 9.5% for 20 years, NOI $94,829, $750,000 depreciable, 125%, 25 years, tax rate 48%); the book's keystrokes, BEGIN/END switch at END (switch 1 position 1, the power-on position); f ALL = f CLx, 12÷ = g i, 12× = g n
+# "wait: 1" after a check lets a stopped program settle so the next key is not taken as a stop key
+switch: 1 1
+# example 1 (page 11, PDF page 13): ATCF for years 1-10
+keys: f CLx
+keys: 9.5 g i  => 0.79
+keys: 1050000 PV
+keys: 9173.81 CHS PMT
+keys: .50 STO 2
+keys: 135000 ENTER
+keys: 1200000 ENTER
+keys: 1.50 ENTER
+keys: 35 R/S  => 32,772.50
+wait: 1
+keys: R/S  => 31,134.63
+wait: 1
+keys: R/S  => 29,490.82
+wait: 1
+keys: R/S  => 27,833.74
+wait: 1
+keys: R/S  => 26,155.67
+wait: 1
+keys: R/S  => 24,448.40
+wait: 1
+keys: R/S  => 22,703.10
+wait: 1
+keys: R/S  => 20,910.39
+wait: 1
+keys: R/S  => 19,060.17
+wait: 1
+keys: R/S  => 17,141.58
+wait: 1
+# example 2 (pages 11-12, PDF pages 13-14): ATCF for years 1-10
+# the book prints the computed payment as "-6524.92", without the digit separator the display shows,
+# so it is not checked (the ATCF values that follow depend on it)
+keys: f CLx
+keys: 9.5 g i  => 0.79
+keys: 700000 PV
+keys: 20 g n
+# the payment computation takes a few seconds; a key pressed meanwhile is lost
+keys: PMT
+wait: 5
+keys: .48 STO 2
+keys: 94829 ENTER
+keys: 750000 ENTER
+keys: 1.25 ENTER
+keys: 25 R/S  => 20,678.84
+wait: 1
+keys: R/S  => 19,191.61
+wait: 1
+keys: R/S  => 17,691.11
+wait: 1
+keys: R/S  => 16,169.29
+wait: 1
+keys: R/S  => 14,617.65
+wait: 1
+keys: R/S  => 13,027.20
+wait: 1
+keys: R/S  => 11,388.29
+wait: 1
+keys: R/S  => 9,690.66
+wait: 1
+keys: R/S  => 7,923.30
+wait: 1
+keys: R/S  => 6,074.32

@@ -1,0 +1,19 @@
+model: 33e
+source: HP-33E Surveying Applications 00033-90033 (March 1978), book page 41 (PDF page 43): example keystrokes transcribed (GSB 01 = GSB 0 1); display is the power-on FIX 4
+# solution 1: point 1 = N95.601, E26.073; point 2 = N17.382, E147.747; distances 179.169, 132.377
+keys: 95.601 ENTER 26.073 GSB 0 1
+wait: 2
+keys: 17.382 ENTER 147.747 R/S
+wait: 2
+keys: 179.169 ENTER 132.377 R/S  => 139.0558
+wait: 1
+keys: R/S  => 199.8925
+wait: 1
+# solution 2: start at point 2
+keys: 17.382 ENTER 147.747 GSB 0 1
+wait: 2
+keys: 95.601 ENTER 26.073 R/S
+wait: 2
+keys: 132.377 ENTER 179.169 R/S  => -80.5716
+wait: 1
+keys: R/S  => 58.7034

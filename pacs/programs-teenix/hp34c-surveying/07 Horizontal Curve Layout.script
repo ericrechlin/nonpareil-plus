@@ -1,0 +1,30 @@
+model: 34c
+source: HP-34C Surveying Applications 00034-90034 (August 1979), Horizontal Curve Layout, book page 57 (PDF page 59): example keystrokes transcribed; g DEG (= g A) from step 1 of the user instructions on book page 55 (PDF page 57); display is the power-on FIX 4; the book prints PT as 1069.3958 without the digit separator the display shows, so it is compared as 1,069.3958 (same digits); each unchecked run is followed by wait: 15
+keys: g A
+# PI station 9+32.12, degree of curve 12 30, central angle 35 30
+keys: 932.12 GSB 1
+wait: 15
+keys: 12.30 GSB 3  => 458.3662
+wait: 1
+keys: 35.30 A  => 284.0000
+wait: 1
+keys: R/S  => 1,069.3958
+wait: 1
+keys: R/S  => 785.3958
+wait: 1
+keys: R/S  => 932.1200
+wait: 1
+# PC deflections
+keys: 1 GSB 4
+wait: 15
+keys: 800 B  => 0.5446
+wait: 1
+keys: R/S  => 14.6036
+wait: 1
+keys: R/S  => 14.6036
+wait: 1
+keys: 900 B  => 7.0946
+wait: 1
+keys: R/S  => 114.3059
+wait: 1
+keys: R/S  => 99.8018

@@ -1,0 +1,31 @@
+model: 33e
+source: HP-33E Surveying Applications 00033-90033 (March 1978), book pages 19-20 (PDF pages 21-22): example keystrokes transcribed (GSB 01 = GSB 0 1; R↓ = RDN); display is the power-on FIX 4
+# point 1 = N100, E200
+keys: 100 ENTER 200 GSB 0 1
+wait: 2
+# point 2 = N150, E300
+keys: 150 ENTER 300 R/S  => 111.8034
+wait: 1
+keys: R/S  => 63.2606
+wait: 1
+keys: RDN  => 1.0000
+# point 3 = N350, E325
+keys: 350 ENTER 325 R/S  => 201.5564
+wait: 1
+keys: R/S  => 7.0730
+wait: 1
+keys: RDN  => 1.0000
+# point 4 = N225, E170
+keys: 225 ENTER 170 R/S  => 199.1231
+wait: 1
+keys: R/S  => 51.0656
+wait: 1
+keys: RDN  => 3.0000
+# back to point 1 = N100, E200
+keys: 100 ENTER 200 R/S  => 128.5496
+wait: 1
+keys: R/S  => 13.2945
+wait: 1
+keys: RDN  => 2.0000
+keys: RCL 3  => 641.0325
+keys: RCL 4  => -20,937.5000

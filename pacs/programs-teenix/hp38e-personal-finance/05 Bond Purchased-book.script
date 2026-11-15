@@ -1,0 +1,17 @@
+model: 38e
+source: HP-38E/38C Personal Finance Applications 00038-90052 Rev. B, book page 21 (PDF page 23): U.S. Treasury bond, settlement 1/03/1977, next coupon 6/14/1977, 28 coupons, coupon 4.75%, yield 5%; the book's keystrokes, BEGIN/END switch at END (switch 1 position 1, the power-on position, which is also M.DY)
+source: the listing is "05 Bond Purchased-book.txt", step 39 RCL 0 (22 0) as HP prints it; Teenix's dump has the digit 0 there, which stops the program with Error 8 (teenix-transcription-notes.md)
+# "wait: 1" after a check lets a stopped program settle so the next key is not taken as a stop key
+switch: 1 1
+keys: 1.031977 STO 0  => 1.03
+keys: 6.141977 STO 1  => 6.14
+keys: 28 STO 2  => 28.00
+keys: 4.75 ENTER 2 ÷ STO 3  => 2.38
+keys: 5 ENTER 2 ÷ STO 4  => 2.50
+keys: 100 STO 5  => 100.00
+# accrued interest, then the purchase price
+keys: R/S
+keys:  => -0.26
+wait: 1
+keys: R/S
+keys:  => -97.51

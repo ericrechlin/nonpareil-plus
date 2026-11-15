@@ -1,0 +1,99 @@
+model: 34c
+source: HP-34C Surveying Applications 00034-90034 (August 1979), examples 1-4, printed keystrokes transcribed: example 1 book page 17 (PDF page 19), example 2 page 18 (PDF 20), example 3 page 19 (PDF 21), example 4 page 20 (PDF 22). g DEG = g A, h SF = h +, h CF = h *; display is the power-on FIX 4; each unchecked run is followed by wait: 15.
+# Example 1: bearing traverse from N100, E500, then closure
+keys: g A 100 ENTER 500 GSB 0
+wait: 15
+keys: h + 0 h + 1
+keys: 86.0223 ENTER 1 GSB 1  => 86.0223
+wait: 1
+keys: 103.5 A  => 107.1482
+wait: 1
+keys: x<>y  => 603.2529
+keys: 18.5843 ENTER 4 GSB 1  => 341.0117
+wait: 1
+keys: 101.96 A  => 203.5657
+wait: 1
+keys: x<>y  => 570.0939
+keys: 64.1319 ENTER 3 GSB 1  => 244.1319
+wait: 1
+keys: 120.44 A  => 151.1880
+wait: 1
+keys: x<>y  => 461.6395
+keys: 37.2651 ENTER 2 GSB 1  => 142.3309
+wait: 1
+keys: 63.17 A  => 101.0366
+wait: 1
+keys: x<>y  => 500.0490
+keys: 100 ENTER 500 GSB 3  => 389.0700
+wait: 1
+keys: R/S  => 8,855.4922
+wait: 1
+keys: R/S  => 1.0378
+wait: 1
+keys: x<>y  => 182.4219
+# Example 2: field angle traverse from N100, E150
+keys: 100 ENTER 150 GSB 0
+wait: 15
+keys: h * 0 h + 1
+keys: 235.1217 GSB 1  => 55.1217
+wait: 1
+keys: 160.2817 CHS GSB 1  => 74.4360
+wait: 1
+keys: 41.201 A  => 110.8487
+wait: 1
+keys: x<>y  => 189.7470
+keys: 137.1243 GSB 1  => 31.5643
+wait: 1
+keys: 37.928 A  => 143.0327
+wait: 1
+keys: x<>y  => 209.8151
+keys: 54.4519 GSB 2  => 86.4202
+wait: 1
+keys: 33.442 A  => 144.9574
+wait: 1
+keys: x<>y  => 243.2017
+keys: 39.3505 CHS GSB 2  => 47.0657
+wait: 1
+keys: 47.723 A  => 177.4338
+wait: 1
+keys: x<>y  => 278.1698
+# Example 3: example 2 worked as an inverse
+keys: 100 ENTER 150 GSB 0
+wait: 15
+keys: h + 1
+keys: 110.8487 ENTER 189.7470 B  => 41.2010
+wait: 1
+keys: x<>y  => 74.4360
+keys: 143.0327 ENTER 209.8151 B  => 37.9281
+wait: 1
+keys: x<>y  => 31.5643
+keys: 144.9574 ENTER 243.2017 B  => 33.4420
+wait: 1
+keys: x<>y  => 86.4202
+keys: 177.4338 ENTER 278.1698 B  => 47.7230
+wait: 1
+keys: x<>y  => 47.0657
+# Example 4: sideshots from N110, E180
+keys: 110 ENTER 180 GSB 0
+wait: 15
+keys: h + 0 h + 1 106.3714 GSB 2
+wait: 15
+keys: h * 0 h * 1
+keys: 77.4028 GSB 1  => 4.1742
+wait: 1
+keys: 62.03 A  => 171.8558
+wait: 1
+keys: x<>y  => 184.6455
+keys: 36.2248 CHS GSB 2  => 70.1426
+wait: 1
+keys: 80.21 A  => 137.1167
+wait: 1
+keys: x<>y  => 255.4873
+keys: h + 0 25.1408 ENTER 2 GSB 1  => 154.4552
+wait: 1
+keys: 44.89 A  => 69.3942
+wait: 1
+keys: x<>y  => 199.1384
+keys: 100 ENTER 120 B  => 60.8276
+wait: 1
+keys: x<>y  => 260.3216

@@ -1,0 +1,28 @@
+model: 33e
+source: HP-33E Surveying Applications 00033-90033 (March 1978), book page 62 (PDF page 64): example keystrokes transcribed (GSB 01 = GSB 0 1); the printed keystrokes stop at "Etc." after the second point, so the third point (N232.414, E307.327 -> N187.1512, E261.7672) and the pivot point (N150, E400 -> N100, E350) are read from the table on the same page and keyed the same way; display is the power-on FIX 4
+# pivot point: old N150, E400; new N100, E350; rotation -3 00 00; scale factor 1 by default
+keys: 150 ENTER 400 GSB 0 1  => 150.0000
+wait: 1
+keys: 100 ENTER 350 R/S
+wait: 2
+keys: 3 CHS R/S  => 1.0000
+wait: 1
+keys: R/S  => 1.0000
+wait: 1
+keys: 224.540 ENTER 561.673 R/S  => 165.9765
+wait: 1
+keys: R/S  => 515.3526
+wait: 1
+keys: 356.577 ENTER 468.710 R/S  => 302.6979
+wait: 1
+keys: R/S  => 429.4272
+wait: 1
+# third point, from the table
+keys: 232.414 ENTER 307.327 R/S  => 187.1512
+wait: 1
+keys: R/S  => 261.7672
+wait: 1
+# the pivot point itself, from the table: old N150, E400 -> new N100, E350
+keys: 150 ENTER 400 R/S  => 100.0000
+wait: 1
+keys: R/S  => 350.0000

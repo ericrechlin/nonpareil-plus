@@ -1,0 +1,19 @@
+model: 34c
+source: HP-34C Statistics Applications 00034-90033 Rev. D, book page 16 (PDF page 18): Examples 1-6, the book's keystrokes; the program sets its own display format; 100! runs longer than the 30 s a check waits, so it gets wait: 120 and a separate check line
+source: the book prints the exponent of 100! as "157" with no decimal point, where the same step for 70! prints "100."; the check compares the FIX 0 display "157."
+keys: 5 A  => 120.0000000
+wait: 1
+keys: 69 A  => 1.711224 98
+wait: 1
+keys: 70 A  => 1.197857069
+wait: 1
+keys: R/S  => 100.
+wait: 1
+keys: 100 A
+wait: 120
+keys:  => 9.332622518
+keys: R/S  => 157.
+wait: 1
+keys: 27 ENTER 5 B  => 9,687,600.
+wait: 1
+keys: 73 ENTER 4 GSB 1  => 1,088,430.

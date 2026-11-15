@@ -1,0 +1,26 @@
+model: 34c
+source: HP-34C Mathematics Applications 00034-90032 Rev. C, book page 45 (PDF page 47): the book's example keystrokes (g DEG = g A, f FIX 4 = f A 4)
+keys: g A
+keys: f A 4
+keys: 7 ENTER
+keys: 4 CHS GSB 0  => 7.0000
+wait: 1
+keys: 27 R/S  => 1.0000
+wait: 1
+keys: 9 CHS ENTER 7 A  => -9.2622
+wait: 1
+keys: R/S  => 17.0649
+wait: 1
+keys: 5 CHS ENTER
+keys: 4 CHS A  => -10.6921
+wait: 1
+keys: R/S  => 5.4479
+wait: 1
+keys: 6 ENTER 8 A  => 4.5569
+wait: 1
+keys: R/S  => 11.1461
+wait: 1
+keys: 2.7 ENTER
+keys: 3.6 CHS B  => 11.0401
+wait: 1
+keys: R/S  => -5.9818

@@ -1,0 +1,48 @@
+model: 34c
+source: HP-34C Mathematics Applications 00034-90032 Rev. C, book page 32 (PDF page 34): Examples 1 and 2, the book's keystrokes (f FIX 2 = f A 2); angle mode is the power-on DEG
+# Example 1: V1 = (2, 5, 2), V2 = (3, 3, -4)
+keys: f A 2
+keys: 2 ENTER 5 ENTER
+keys: 2 A  => 2.00
+wait: 1
+keys: 3 ENTER 3 ENTER
+keys: 4 CHS B  => 3.00
+wait: 1
+keys: GSB 1  => 5.00
+wait: 1
+keys: R/S  => 8.00
+wait: 1
+keys: R/S  => -2.00
+wait: 1
+keys: GSB 2  => 13.00
+wait: 1
+keys: GSB 3  => -26.00
+wait: 1
+keys: R/S  => 14.00
+wait: 1
+keys: R/S  => -9.00
+wait: 1
+keys: GSB 4  => 67.16
+wait: 1
+# Example 2: (V1 + V2) . V3, V1 = (1.10, 3.00, 4.40), V2 = (1.24, 2.17, 3.03), V3 = (0.072, 0.231, 0.409)
+keys: f A 2
+keys: 1.10 ENTER 3 ENTER
+keys: 4.40 A  => 1.10
+wait: 1
+keys: 1.24 ENTER
+keys: 2.17 ENTER 3.03 B  => 1.24
+wait: 1
+keys: GSB 1  => 2.34
+wait: 1
+keys: R/S  => 5.17
+wait: 1
+keys: R/S  => 7.43
+wait: 1
+# A stores V1 + V2 (left on the stack) as V1; its display is not printed
+keys: A
+wait: 1
+keys: 0.072 ENTER
+keys: 0.231 ENTER
+keys: 0.409 B  => 0.07
+wait: 1
+keys: GSB 2  => 4.40

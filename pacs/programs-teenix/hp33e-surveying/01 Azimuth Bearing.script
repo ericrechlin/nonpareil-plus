@@ -1,0 +1,17 @@
+model: 33e
+source: HP-33E Surveying Applications 00033-90033 (March 1978), book page 7 (PDF page 9): examples 1-2 keyed per the printed keystrokes (GSB 25 = GSB 2 5, GSB 01 = GSB 0 1)
+# Example 1: azimuth 162 15 32 to bearing/quadrant
+keys: 162.1532 GSB 2 5  => 17.4428
+wait: 1
+keys: R/S  => 2.0000
+wait: 1
+# azimuth 39 42 26
+keys: 39.4226 GSB 2 5  => 39.4226
+wait: 1
+keys: R/S  => 1.0000
+wait: 1
+# Example 2: bearing S 34 56 37 W (quadrant 3) to azimuth
+keys: 34.5637 ENTER 3 GSB 0 1  => 214.5637
+wait: 1
+# bearing N 85 24 47 W (quadrant 4)
+keys: 85.2447 ENTER 4 GSB 0 1  => 274.3513

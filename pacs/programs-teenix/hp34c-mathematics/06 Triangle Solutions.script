@@ -1,0 +1,33 @@
+model: 34c
+source: HP-34C Mathematics Applications 00034-90032 Rev. C, book pages 39-40 (PDF pages 41-42): Examples 1 (SAS) and 2 (SSA), the book's keystrokes (g DEG = g A, f FIX 2 = f A 2, g ->H = g 6)
+# Example 1: S1 = 171.63, A1 = 98 deg 12', S2 = 297.35
+keys: g A f A 2
+keys: 171.63 ENTER  => 171.63
+keys: 98.12 g 6  => 98.20
+keys: 297.35 GSB 4  => 25,256.21
+wait: 1
+keys: RCL 4  => 27.83
+keys: RCL 5  => 363.91
+keys: RCL 6  => 53.97
+# Example 2: S1 = 25.6, S2 = 32.8, A2 = 42.3 deg; GSB 5 flashes "2" (a PAUSE loop, not checkable; the program needs 15-20 s to get there) until R/S stops it
+keys: 25.6 ENTER  => 25.60
+keys: 32.8 ENTER  => 32.80
+keys: 42.3 GSB 5
+wait: 30
+keys: R/S
+wait: 1
+keys: RCL 0  => 410.85
+keys: RCL 1  => 25.60
+keys: RCL 2  => 78.12
+keys: RCL 3  => 32.80
+keys: RCL 4  => 42.30
+keys: RCL 5  => 37.22
+keys: RCL 6  => 59.58
+keys: A  => 124.68
+wait: 1
+keys: RCL 1  => 25.60
+keys: RCL 2  => 17.28
+keys: RCL 3  => 32.80
+keys: RCL 4  => 42.30
+keys: RCL 5  => 11.30
+keys: RCL 6  => 120.42

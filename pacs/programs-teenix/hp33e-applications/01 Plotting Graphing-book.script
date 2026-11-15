@@ -1,0 +1,35 @@
+model: 33e
+source: HP-33E Applications, 00033-90024 (February 1978), book pages 9-10 (PDF pages 11-12): stone thrown at 20 m/s, 30 degrees, dt = 0.25 s, g = 9.8 m/s2
+source: x and y after t1-t3 from the keystrokes on pages 9-10; t4-t9 from the table of results on page 10. t is shown only by the PAUSE (step 24) and is not checked. f FIX = f SST, f PRGM (CLEAR PRGM; in RUN mode go to step 00) = f CHS
+source: the listing is "01 Plotting Graphing-book.txt", step 16 RCL 4 (24 4) as HP prints it; Teenix's dump has the digit 4 there, which makes every y wrong (teenix-transcription-notes.md)
+keys: f SST 2
+keys: 0.25 STO 0
+keys: 9.8 STO 1
+keys: 30 ENTER
+keys: 20 f CHS R/S  => 4.33
+keys: R/S  => 2.19
+wait: 2
+keys: R/S  => 8.66
+keys: R/S  => 3.78
+wait: 2
+keys: R/S  => 12.99
+keys: R/S  => 4.74
+wait: 2
+keys: R/S  => 17.32
+keys: R/S  => 5.10
+wait: 2
+keys: R/S  => 21.65
+keys: R/S  => 4.84
+wait: 2
+keys: R/S  => 25.98
+keys: R/S  => 3.98
+wait: 2
+keys: R/S  => 30.31
+keys: R/S  => 2.49
+wait: 2
+keys: R/S  => 34.64
+keys: R/S  => 0.40
+wait: 2
+keys: R/S  => 38.97
+keys: R/S  => -2.31
+wait: 2

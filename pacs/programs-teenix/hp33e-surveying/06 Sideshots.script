@@ -1,0 +1,20 @@
+model: 33e
+source: HP-33E Surveying Applications 00033-90033 (March 1978), book page 29 (PDF page 31): example keystrokes transcribed, taking the printed "if not running traverse program" branch (GSB 01 = GSB 0 1, GTO 38 = GTO 3 8); display is the power-on FIX 4
+# occupied point N224.515, E561.615; reference bearing N 65 14 50 E (quadrant 1)
+keys: 224.515 ENTER 561.615 GSB 0 1
+wait: 2
+keys: 65.145 ENTER 1 R/S  => 65.2472
+wait: 1
+# side shot 1: angle left 97 00 00, horizontal distance 88
+keys: 97 CHS R/S
+wait: 3
+keys: 88 R/S  => 149.6862
+wait: 1
+keys: R/S  => 607.9255
+wait: 1
+# side shot 2: angle right 118 00 00, zenith angle 80 59 15, slope distance 121.5
+keys: 118 R/S
+wait: 3
+keys: 80.5915 ENTER 121.5 GTO 3 8 R/S  => 344.3223
+wait: 1
+keys: R/S  => 568.4123

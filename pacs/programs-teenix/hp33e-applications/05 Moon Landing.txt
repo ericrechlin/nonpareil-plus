@@ -1,0 +1,53 @@
+model: 33e
+title: Moon Landing
+source: HP-33E Applications, 00033-90024 (February 1978); also printed as HP-33E/33C Applications, 00033-90067 (May 1979); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33apps.zip (SHA-256 29f4d38af40e19db77f96b060cdcc98a4cc730711a960fd16fee90ba29847721)
+source: member 05 Moon Landing.pgf (SHA-256 5ecece4cabf72a57487e701c8e4daacd3f91c8e2c18c6f6ae5e7494b3c4f2dcd), decoded by tools/teenix_books.py and read back through the 33e program display
+# The program as revised in HP-33E/33C Applications, 00033-90067 (May 1979), page 23: the 1978 edition
+# (00033-90024) has f x<=y, GTO 34, R-down at steps 15-17.
+
+01                  14 11 4
+02                  24 0
+03                  33
+04                  4
+05                  71
+06                  24 1
+07                  15 41
+08                  13 11
+09                  51
+10                  13 13
+11                  21
+12                  41
+13                  74
+14                  24 2
+15                  21
+16                  14 51
+17                  13 34
+18                  23 41 2
+19                  5
+20                  41
+21                  23 3
+22                  2
+23                  71
+24                  24 0
+25                  51
+26                  24 1
+27                  51
+28                  23 0
+29                  15 41
+30                  13 44
+31                  24 3
+32                  23 51 1
+33                  13 02
+34                  24 1
+35                  15 0
+36                  24 0
+37                  1
+38                  0
+39                  61
+40                  51
+41                  14 0
+42                  32
+43                  23 1
+44                  24 1
+45                  14 11 0

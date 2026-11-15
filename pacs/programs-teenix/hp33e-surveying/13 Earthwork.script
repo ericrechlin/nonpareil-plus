@@ -1,0 +1,60 @@
+model: 33e
+source: HP-33E Surveying Applications 00033-90033 (March 1978), book pages 57-58 (PDF pages 59-60): example keystrokes transcribed (GSB 01 = GSB 0 1, GSB 21 = GSB 2 1); the (EL, D) pairs are the printed keystrokes and match the figure on book page 57; a wait follows each R/S so the next digit does not stop the running program; display is the power-on FIX 4, so the printed 0 shows as 0.0000
+# station 1: zero end area, interval 0
+keys: 0 GSB 2 1  => 0.0000
+wait: 1
+# station 2
+keys: GSB 0 1
+wait: 2
+keys: 0 ENTER 0 R/S
+wait: 2
+keys: 0 ENTER 10 R/S
+wait: 2
+keys: 2 CHS ENTER 12 R/S
+wait: 2
+keys: 7 ENTER 20 R/S
+wait: 2
+keys: 6 ENTER 3 CHS R/S
+wait: 2
+keys: 7 ENTER 18 CHS R/S
+wait: 2
+keys: 2 CHS ENTER 12 CHS R/S
+wait: 2
+keys: 0 ENTER 10 CHS R/S
+wait: 2
+keys: 0 ENTER 0 R/S
+wait: 2
+keys: 25 GSB 2 1  => 100.0000
+wait: 1
+keys: RCL 5  => 100.0000
+keys: RCL 4  => 216.0000
+# initialize for next station
+keys: R/S
+wait: 2
+# station 3
+keys: 0 ENTER 0 R/S
+wait: 2
+keys: 0 ENTER 12 R/S
+wait: 2
+keys: 1 CHS ENTER 14 R/S
+wait: 2
+keys: 1 CHS ENTER 15 R/S
+wait: 2
+keys: 10 ENTER 30 R/S
+wait: 2
+keys: 8 ENTER 6 R/S
+wait: 2
+keys: 7 ENTER 21 CHS R/S
+wait: 2
+keys: 4 ENTER 17 CHS R/S
+wait: 2
+keys: 1 CHS ENTER 10 CHS R/S
+wait: 2
+keys: 0 ENTER 8 CHS R/S
+wait: 2
+keys: 0 ENTER 0 R/S
+wait: 2
+keys: 50 GSB 2 1  => 597.6852
+wait: 1
+keys: RCL 5  => 497.6852
+keys: RCL 4  => 321.5000

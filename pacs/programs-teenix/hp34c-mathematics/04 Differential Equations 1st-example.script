@@ -1,0 +1,18 @@
+model: 34c
+source: HP-34C Mathematics Applications 00034-90032 Rev. C, book page 26 (PDF page 28), Example 1: y' = (sin x + atan(y/x)) / (y - ln sqrt(x^2 + y^2)), x0 = y0 = 1, h = 0.5; the book's keystrokes after the function is keyed in (f FIX 2 = f A 2)
+source: REQUIRES the example function keyed in after LBL 0 (steps 57-73); "04 Differential Equations 1st-example.txt" has it, the canonical listing does not
+keys: f A 2
+keys: 1 ENTER 1 ENTER
+keys: .5 A  => 1.00
+wait: 1
+keys: B  => 1.50
+wait: 1
+keys: R/S  => 2.06
+wait: 1
+keys: R/S  => 2.00
+wait: 1
+keys: R/S  => 2.78
+wait: 1
+keys: R/S  => 2.50
+wait: 1
+keys: R/S  => 3.28

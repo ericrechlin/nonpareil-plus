@@ -1,0 +1,21 @@
+model: 33e
+source: HP-33E Surveying Applications 00033-90033 (March 1978), book page 53 (PDF page 55): example keystrokes transcribed (GSB 01 = GSB 0 1, GSB 33 = GSB 3 3, GSB 40 = GSB 4 0); display is the power-on FIX 4
+source: the listing is "12 Elevations-book.txt", HP's printed step(s) restored where Teenix's dump differs (teenix-transcription-notes.md)
+# grades -1.065% and 1.6%
+keys: 1.065 CHS ENTER 1.6 GSB 0 1  => 0.0000
+wait: 1
+# beginning station 17+00, elevation 614, curve length 340
+keys: 1700 R/S
+wait: 2
+keys: 614 ENTER 340 R/S  => 614.0000
+wait: 1
+keys: 1800 R/S  => 613.3269
+wait: 1
+keys: 1900 R/S  => 613.4376
+wait: 1
+keys: 2000 R/S  => 614.3322
+wait: 1
+keys: 2040 R/S  => 614.9095
+keys: GSB 3 3  => 613.2765
+wait: 1
+keys: GSB 4 0  => 1,835.8724

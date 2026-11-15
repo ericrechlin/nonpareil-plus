@@ -1,0 +1,51 @@
+model: 34c
+source: HP-34C Surveying Applications 00034-90034 (August 1979), Bearing-Bearing and Distance-Distance Intersections, examples 1-2, printed keystrokes transcribed: example 1 book page 34 (PDF page 36), example 2 book pages 34-35 (PDF pages 36-37); g DEG (= g A) from step 1 of the user instructions on book page 31 (PDF page 33); display is the power-on FIX 4; each unchecked run is followed by wait: 15.. The bearing-bearing results (example 1 after A) also depend on step 51, where this listing has + (51) and the book prints / (71)
+source: the listing is "04 Bearing Distance Intersections-book.txt", HP's printed step(s) restored where Teenix's dump differs (teenix-transcription-notes.md)
+keys: g A
+# Example 1: bearing-bearing; point 1 N350 E250, point 2 N400 E600; azimuth 1 45 45 50; bearing 2 N 25 30 30 W (quadrant 4)
+keys: 350 STO 0 250 STO 1 400 STO 2 600 STO 3
+keys: 45.4550 GSB 1  => 45.4550
+wait: 1
+keys: 25.3030 ENTER 4 GSB 0  => 334.2930
+wait: 1
+keys: A  => 598.5457
+wait: 1
+keys: R/S  => 505.2631
+wait: 1
+keys: R/S  => 334.2930
+wait: 1
+keys: R/S  => 219.9897
+wait: 1
+keys: R/S  => 45.4550
+wait: 1
+keys: R/S  => 356.2783
+wait: 1
+# Example 2: distance-distance; point 1 N95.601 E26.073, point 2 N17.382 E147.747; distances 179.169 and 132.377
+keys: 95.601 STO 0 26.073 STO 1 17.382 STO 2 147.747 STO 3 179.169 GSB 2
+wait: 15
+keys: 132.377 GSB 2
+wait: 15
+keys: B  => -80.5716
+wait: 1
+keys: R/S  => 58.7034
+wait: 1
+keys: R/S  => 222.1619
+wait: 1
+keys: R/S  => 132.3770
+wait: 1
+keys: R/S  => 169.3024
+wait: 1
+keys: R/S  => 179.1690
+wait: 1
+# second solution
+keys: R/S  => 139.0558
+wait: 1
+keys: R/S  => 199.8925
+wait: 1
+keys: R/S  => 23.1154
+wait: 1
+keys: R/S  => 132.3770
+wait: 1
+keys: R/S  => 75.5750
+wait: 1
+keys: R/S  => 179.1690

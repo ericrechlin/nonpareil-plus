@@ -1,0 +1,35 @@
+model: 34c
+source: HP-34C Mathematics Applications 00034-90032 Rev. C, book page 64 (PDF page 66): Examples 1-3, the book's keystrokes (f FIX n = f A n, h pi = h .)
+source: a conversion can run longer than the 30 s a check waits (the book's remark 1, page 60), so each A or B is followed by wait: 120 and the check is a separate "keys:  => value" line
+keys: f A 0
+keys: 8 ENTER 10 GSB 0  => 8.
+wait: 1
+keys: 177735 A
+wait: 120
+keys:  => 65,501.
+keys: 65535 B
+wait: 120
+keys:  => 177,777.
+keys: f A 9
+keys: .2937 B
+wait: 120
+keys:  => 0.226277543
+# Example 2: pi in binary
+keys: f A 9
+keys: 10 ENTER 2 GSB 0  => 10.00000000
+wait: 1
+keys: h . A
+wait: 120
+keys:  => 11.00100100
+# Example 3: octal 7.200067 x 8^-10 and 1.51356177 x 8^17 to hexadecimal
+keys: f A 9
+keys: 8 ENTER 16 GSB 0  => 8.000000000
+wait: 1
+keys: 7.200067 EEX CHS
+keys: 10 A
+wait: 120
+keys:  => 1.130000-14
+keys: 1.51356177 EEX
+keys: 17 A
+wait: 120
+keys:  => 1.302141 25

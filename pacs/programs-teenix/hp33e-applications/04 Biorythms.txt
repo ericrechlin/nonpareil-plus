@@ -1,0 +1,55 @@
+model: 33e
+title: Biorythms
+source: HP-33E Applications, 00033-90024 (February 1978); also printed as HP-33E/33C Applications, 00033-90067 (May 1979); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33apps.zip (SHA-256 29f4d38af40e19db77f96b060cdcc98a4cc730711a960fd16fee90ba29847721)
+source: member 04 Biorythms.pgf (SHA-256 647e9927109b2143c8539dc96980a60d69cf97f5d5676d82210cd7242f8437eb), decoded by tools/teenix_books.py and read back through the 33e program display
+# The program as revised in HP-33E/33C Applications, 00033-90067 (May 1979), page 18: the 1978 edition
+# (00033-90024) has R/S at step 23 and g RTN at step 48.
+
+01                  23 7
+02                  24 5
+03                  21
+04                  71
+05                  15 33
+06                  2
+07                  61
+08                  15 73
+09                  61
+10                  14 7
+11                  31
+12                  15 34
+13                  15 61
+14                  71
+15                  14 73
+16                  33
+17                  7
+18                  51
+19                  33
+20                  7
+21                  41
+22                  61
+23                  13 00
+24                  2
+25                  24 1
+26                  14 41
+27                  13 32
+28                  1
+29                  51
+30                  24 3
+31                  13 38
+32                  1
+33                  3
+34                  51
+35                  24 3
+36                  1
+37                  41
+38                  24 4
+39                  61
+40                  15 32
+41                  21
+42                  24 0
+43                  61
+44                  15 32
+45                  51
+46                  24 2
+47                  51

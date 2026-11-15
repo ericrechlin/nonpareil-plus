@@ -1,0 +1,88 @@
+model: 34c
+title: Linear Equations
+source: HP-34C Mathematics Applications, 00034-90032 Rev. C (June 1981); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP34math.zip (SHA-256 b8fb6434211a6675605168592b5b54a0da931af9309f1d66b89b42367e1c2d48)
+source: member 01 Linear Equations.pgf (SHA-256 df5386914ab5525de8f62458e8d6c5ec8d2c3880ffc1bac2a23863fd102862d7), decoded by tools/teenix_books.py and read back through the 34c program display
+# NOT the program as HP printed it: step 59 here is + (51, Teenix's dump); HP prints ÷ (71),
+# book page 6. Load "01 Linear Equations-book.txt" instead.
+
+01                  25 13 11
+02                  13 0
+03                  23 0
+04                  74
+05                  25 13 0
+06                  0
+07                  23 14 23
+08                  24 6
+09                  24 8
+10                  13 9
+11                  24 4
+12                  24 9
+13                  13 9
+14                  24 5
+15                  24 7
+16                  13 9
+17                  32
+18                  24 3
+19                  24 8
+20                  13 9
+21                  24 1
+22                  24 9
+23                  13 9
+24                  24 2
+25                  24 7
+26                  25 13 9
+27                  15 23
+28                  25 74
+29                  24 14 24
+30                  61
+31                  61
+32                  51
+33                  25 12
+34                  25 13 12
+35                  23 .3
+36                  15 22
+37                  23 .2
+38                  15 22
+39                  23 .1
+40                  74
+41                  25 13 1
+42                  1
+43                  13 7
+44                  74
+45                  25 13 2
+46                  4
+47                  13 7
+48                  74
+49                  25 13 3
+50                  7
+51                  13 7
+52                  74
+53                  25 13 7
+54                  23 .4
+55                  23 14 23
+56                  13 8
+57                  13 0
+58                  24 0
+59                  51
+60                  23 .0
+61                  24 .4
+62                  23 14 23
+63                  13 8
+64                  24 .0
+65                  25 12
+66                  25 13 8
+67                  24 .1
+68                  25 21
+69                  23 .1
+70                  15 24
+71                  25 74
+72                  24 .2
+73                  25 21
+74                  23 .2
+75                  15 24
+76                  25 74
+77                  24 .3
+78                  25 21
+79                  23 .3
+80                  25 12

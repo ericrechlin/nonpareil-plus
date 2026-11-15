@@ -1,0 +1,35 @@
+model: 33e
+source: HP-33E Surveying Applications 00033-90033 (March 1978), book page 11 (PDF page 13): example keystrokes transcribed (f REG = f EEX, GSB 01 = GSB 0 1, GSB 27 = GSB 2 7); course data from the printed keystrokes (they match the figure on the same page); display is the power-on FIX 4
+# initialize: 180 in R7, point 1 = N100, E500
+keys: f EEX 180 STO 7 100 STO 1 500 STO 2 GSB 0 1
+wait: 2
+# course 1-2: N 86 02 23 E, 103.50
+keys: 86.0223 ENTER 1 R/S  => 86.0223
+wait: 1
+keys: 103.5 R/S  => 107.1482
+wait: 1
+keys: R/S  => 603.2529
+wait: 1
+# course 2-3: N 18 58 43 W, zenith angle 87 13 18, slope distance 102.08
+keys: 18.5843 ENTER 4 R/S  => 341.0117
+wait: 1
+keys: 87.1318 ENTER 102.08 GSB 2 7  => 203.5657
+wait: 1
+keys: R/S  => 570.0939
+wait: 1
+# course 3-4: S 64 13 19 W, 120.44
+keys: 64.1319 ENTER 3 R/S  => 244.1319
+wait: 1
+keys: 120.44 R/S  => 151.1880
+wait: 1
+keys: R/S  => 461.6395
+wait: 1
+# course 4-1: S 37 26 51 E, 63.17
+keys: 37.2651 ENTER 2 R/S  => 142.3309
+wait: 1
+keys: 63.17 R/S  => 101.0366
+wait: 1
+keys: R/S  => 500.0490
+wait: 1
+keys: RCL 3  => 389.0700
+keys: RCL 4  => -8,855.4931

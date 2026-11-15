@@ -1,0 +1,10 @@
+model: 34c
+source: HP-34C Surveying Applications 00034-90034 (August 1979), book page 6 (PDF page 8): examples 1-2, printed keystrokes transcribed; g DEG (= g A) from step 1 of the user instructions; display is the power-on FIX 4
+keys: g A
+# Example 1: bearing S 34 56 37 W (quadrant 3) to azimuth
+keys: 34.5637 ENTER 3 A  => 214.5637
+wait: 1
+# Example 2: azimuth 162 15 32 to bearing/quadrant
+keys: 162.1532 B  => 17.4428
+wait: 1
+keys: R/S  => 2.0000

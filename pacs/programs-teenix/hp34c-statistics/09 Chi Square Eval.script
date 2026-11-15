@@ -1,0 +1,44 @@
+model: 34c
+source: HP-34C Statistics Applications 00034-90033 Rev. D, book pages 54-55 (PDF pages 56-57): Examples 1 and 2, the book's keystrokes, data from the book's tables (f CLEAR REG = f EEX, h SF 0 = h + 0, g Sigma- = g R/S); display is the power-on FIX 4; an A or B whose display the book does not print is followed by wait: 10 (a key pressed while it runs stops it)
+# Example 1: unequal expected frequencies
+keys: f EEX
+keys: 8 ENTER 9.6 A
+wait: 10
+keys: 50 ENTER 46.75 A
+wait: 10
+keys: 47 ENTER 51.85 A
+wait: 10
+keys: 56 ENTER 54.4 A
+wait: 10
+keys: 100 ENTER 100 A  => 5.0000
+wait: 1
+keys: 100 ENTER 100
+keys: h + 0 A  => 4.0000
+wait: 1
+keys: 5 ENTER 8.25 A
+wait: 10
+keys: 14 ENTER 9.15 A  => 6.0000
+wait: 1
+keys: GSB 1  => 4.8444
+wait: 1
+# Example 2: equal expected frequencies (a die tossed 120 times)
+keys: f EEX
+keys: 25 B
+wait: 10
+keys: 17 B
+wait: 10
+keys: 19 B  => 3.0000
+wait: 1
+keys: 19 g R/S  => 2.0000
+wait: 1
+keys: 15 B
+wait: 10
+keys: 23 B
+wait: 10
+keys: 24 B
+wait: 10
+keys: 16 B  => 6.0000
+wait: 1
+keys: GSB 2  => 5.0000
+wait: 1
+keys: R/S  => 20.0000

@@ -1,0 +1,94 @@
+model: 34c
+source: HP-34C Mathematics Applications 00034-90032 Rev. C, book pages 56-58 (PDF pages 58-60): Examples 1-8, the book's keystrokes (f FIX 4 = f A 4); a display after A that the book does not print is not checked (wait: 1 lets A finish)
+# 1. (3 + 4i) + (7.4 - 5.6i)
+keys: f A 4
+keys: 3 ENTER 4 A
+wait: 1
+keys: 7.4 ENTER 5.6 CHS A
+wait: 1
+keys: 1 R/S  => 10.4000
+wait: 1
+keys: R/S  => -1.6000
+wait: 1
+# 2. (3 + 4i) - (7.4 - 5.6i)
+keys: 3 ENTER 4 A
+wait: 1
+keys: 7.4 ENTER 5.6 CHS A
+wait: 1
+keys: 2 R/S  => -4.4000
+wait: 1
+keys: R/S  => 9.6000
+wait: 1
+# 3. (3.1 + 4.6i) x (5 - 12i)
+keys: 3.1 ENTER 4.6 A
+wait: 1
+keys: 5 ENTER 12 CHS A
+wait: 1
+keys: 3 R/S  => 70.7000
+wait: 1
+keys: R/S  => -14.2000
+wait: 1
+# 4. (3 + 4i) / (7 - 2i)
+keys: 3 ENTER 4 A
+wait: 1
+keys: 7 ENTER 2 CHS A
+wait: 1
+keys: 4 R/S  => 0.2453
+wait: 1
+keys: R/S  => 0.6415
+wait: 1
+# 5. 1 / (2 + 3i)
+keys: 2 ENTER 3 A
+wait: 1
+keys: 2 B  => 0.1538
+wait: 1
+keys: R/S  => -0.2308
+wait: 1
+# 6. the 3 cube roots of 8
+keys: 8 ENTER 0 A  => 8.0000
+wait: 1
+keys: 3 ENTER 4 B  => 2.0000
+wait: 1
+keys: R/S  => 0.0000
+wait: 1
+keys: R/S  => -1.0000
+wait: 1
+keys: R/S  => 1.7321
+wait: 1
+keys: R/S  => -1.0000
+wait: 1
+keys: R/S  => -1.7321
+wait: 1
+# 7. e^(z^-2), z = 1 + i
+keys: 1 ENTER 1 A  => 1.0000
+wait: 1
+keys: 2 ENTER 3 B  => 0.0000
+wait: 1
+keys: R/S  => 2.0000
+wait: 1
+keys: 2 B  => 0.0000
+wait: 1
+keys: R/S  => -0.5000
+wait: 1
+keys: 5 B  => 0.8776
+wait: 1
+keys: R/S  => -0.4794
+wait: 1
+# 8. (23 + 13i) / ((-2 + i) + (4 - 3i))
+keys: 2 CHS ENTER 1 A  => -2.0000
+wait: 1
+keys: 4 ENTER 3 CHS A
+wait: 1
+keys: 1 R/S  => 2.0000
+wait: 1
+keys: R/S  => -2.0000
+wait: 1
+keys: 2 B  => 0.2500
+wait: 1
+keys: R/S  => 0.2500
+wait: 1
+keys: 23 ENTER 13 A
+wait: 1
+keys: 3 R/S  => 2.5000
+wait: 1
+keys: R/S  => 9.0000

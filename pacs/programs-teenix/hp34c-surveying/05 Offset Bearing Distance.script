@@ -1,0 +1,47 @@
+model: 34c
+source: HP-34C Surveying Applications 00034-90034 (August 1979), Offset and Bearing-Distance Intersections, examples 1-2, printed keystrokes transcribed: example 1 book page 41 (PDF page 43), example 2 book page 42 (PDF page 44); g DEG (= g A) from step 1 of the user instructions on book page 39 (PDF page 41); display is the power-on FIX 4; each unchecked run is followed by wait: 15 (GSB 0 runs longer than 5 s).
+keys: g A
+# Example 1: offset; base N150 E320, offset point N350 E1420, base line bearing N 53 07 48 E
+keys: 150 STO 0 320 STO 1 350 STO 2 1420 STO 3 53.0748 ENTER 1 GSB 0
+wait: 15
+keys: A  => 750.0009
+wait: 1
+keys: R/S  => 1,119.9982
+wait: 1
+keys: R/S  => 323.0748
+wait: 1
+keys: R/S  => 500.0018
+wait: 1
+keys: R/S  => 53.0748
+wait: 1
+keys: R/S  => 999.9991
+wait: 1
+# Example 2: bearing-distance; point 1 N300 E200, point 2 N350 E600; bearing 1 N 50 00 00 E, distance 2 350
+keys: 300 STO 0 200 STO 1 350 STO 2 600 STO 3 50 ENTER 1 GSB 0  => 50.0000
+wait: 1
+keys: 350 GSB 2
+wait: 15
+keys: B  => 693.2096
+wait: 1
+keys: R/S  => 668.6089
+wait: 1
+keys: R/S  => 11.1817
+wait: 1
+keys: R/S  => 350.0000
+wait: 1
+keys: R/S  => 50.0000
+wait: 1
+keys: R/S  => 611.7255
+wait: 1
+# second solution
+keys: R/S  => 342.0311
+wait: 1
+keys: R/S  => 250.0907
+wait: 1
+keys: R/S  => 268.4143
+wait: 1
+keys: R/S  => 350.0000
+wait: 1
+keys: R/S  => 50.0000
+wait: 1
+keys: R/S  => 65.3888

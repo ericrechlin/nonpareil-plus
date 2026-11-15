@@ -1,0 +1,14 @@
+model: 38e
+source: HP-38E/38C Personal Finance Applications 00038-90052 Rev. B, book page 24 (PDF page 26): $50,000 cash value policy, premium $1,010, dividend $165, cash value $3,302 growing to $4,104, 6% savings rate, $3.00 per $1,000 alternative; the book's keystrokes; f CLEAR ALL = f CLx
+# "wait: 1" after a check lets a stopped program settle so the next key is not taken as a stop key
+keys: f CLx  => 0.00
+keys: 1010 STO 1  => 1,010.00
+keys: 3302 STO 2  => 3,302.00
+# the book prints the display after 4104 STO 3 as "4.104.00" (a period for the comma), so it is not checked
+keys: 4104 STO 3
+keys: 165 STO 4  => 165.00
+keys: 50000 STO 5  => 50,000.00
+# true yearly cost per $1000 (YPT), then the interest rate paid by the policy
+keys: 6 R/S  => 6.57
+wait: 1
+keys: 3 R/S  => 2.20

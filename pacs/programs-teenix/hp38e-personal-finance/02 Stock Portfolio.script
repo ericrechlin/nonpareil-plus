@@ -1,0 +1,48 @@
+model: 38e
+source: HP-38E/38C Personal Finance Applications 00038-90052 Rev. B, book pages 10-11 (PDF pages 12-13): four-stock portfolio from the table on page 10; the book's keystrokes; f CLEAR ALL = f CLx, g GTO 48 = g 7 48 (GTO is g then the 7 key)
+# "wait: 1" after a check lets a stopped program settle so the next key is not taken as a stop key
+keys: f CLx  => 0.00
+# Int'l Heartburn: 100 shares, 25 5/8, beta .8, $1.70, now 27 1/4
+keys: 100 ENTER  => 100.00
+keys: 25.58 R/S  => 1.00
+wait: 1
+keys: .8 ENTER  => 0.80
+keys: 1.70 ENTER  => 1.70
+keys: 27.14 R/S  => 6.34
+wait: 1
+# P.D.Q.: 200 shares, 30 1/4, beta 1.2, $2.10, now 33 1/2
+keys: 200 ENTER  => 200.00
+keys: 30.14 R/S  => 1.00
+wait: 1
+keys: 1.2 ENTER  => 1.20
+keys: 2.10 ENTER  => 2.10
+keys: 33.12 R/S  => 10.74
+wait: 1
+# Datacrunch: 50 shares, 89 7/8, beta 1.3, $4.55, now 96 1/8
+keys: 50 ENTER  => 50.00
+keys: 89.78 R/S  => 1.00
+wait: 1
+keys: 1.3 ENTER  => 1.30
+keys: 4.55 ENTER  => 4.55
+keys: 96.18 R/S  => 6.95
+wait: 1
+# N.W. Sundial: 500 shares, 65 1/4, beta .6, $3.50, now 64 3/8
+keys: 500 ENTER  => 500.00
+keys: 65.14 R/S  => 1.00
+wait: 1
+keys: .6 ENTER  => 0.60
+keys: 3.50 ENTER  => 3.50
+keys: 64.38 R/S  => -1.34
+wait: 1
+# portfolio: original value, present value, % change, yearly dividend, yield, beta
+keys: g 7 48 R/S  => 45,731.25
+wait: 1
+keys: R/S  => 46,418.75
+wait: 1
+keys: R/S  => 1.50
+wait: 1
+keys: R/S  => 2,567.50
+wait: 1
+keys: R/S  => 5.53
+wait: 1
+keys: R/S  => 0.77

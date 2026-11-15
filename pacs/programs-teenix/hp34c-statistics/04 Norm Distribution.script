@@ -1,0 +1,15 @@
+model: 34c
+source: HP-34C Statistics Applications 00034-90033 Rev. D, book page 29 (PDF page 31): Example 1, the book's keystrokes (f SCI 2 = f B 2); values as the book prints them
+source: B integrates (f integral) and runs longer than the 30 s a check waits, so it gets wait: 120 and a separate check line
+keys: f B 2
+keys: 1.18 A  => 1.99 -01
+wait: 1
+keys: 1.18 B
+wait: 120
+keys:  => 1.19 -01
+wait: 1
+keys: 2.28 CHS B
+wait: 120
+keys:  => 9.89 -01
+wait: 1
+keys: 2.28 CHS A  => 2.97 -02

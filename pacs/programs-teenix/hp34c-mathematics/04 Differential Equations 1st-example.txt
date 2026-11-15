@@ -1,0 +1,87 @@
+model: 34c
+title: Differential Equations 1st (with the book's Example 1 function)
+# Steps 57-73 hold the book's Example 1 function y' = (sin x + atan(y/x)) / (y - ln sqrt(x^2 + y^2)),
+# keyed in after LBL 0 as the example says (book page 26, PDF page 28: GTO 0, switch to PRGM, key the function,
+# which ends at the book's step 074 = g DEG, 15 11). In the book's numbering LBL 0 is step 057; in Teenix's
+# listing it is step 56 (see the verification report). Steps 74-76 (RCL 0, x, RTN) are the canonical steps 57-59;
+# all other steps equal "04 Differential Equations 1st.txt".
+source: HP-34C Mathematics Applications, 00034-90032 Rev. C (June 1981); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP34math.zip (SHA-256 b8fb6434211a6675605168592b5b54a0da931af9309f1d66b89b42367e1c2d48)
+source: member 04 Differential Equations 1st.pgf (SHA-256 134ceb961679776f4e7b309dd8cd57c73c7fd451e139468ac7b073513e3ba470), decoded by tools/teenix_books.py and read back through the 34c program display
+
+01                    25 13 11
+02                    2
+03                    71
+04                    23 0
+05                    15 22
+06                    23 2
+07                    15 22
+08                    23 1
+09                    74
+10                    25 13 12
+11                    24 2
+12                    24 1
+13                    13 0
+14                    23 5
+15                    24 2
+16                    51
+17                    24 1
+18                    24 0
+19                    51
+20                    13 0
+21                    23 4
+22                    24 2
+23                    51
+24                    24 1
+25                    24 0
+26                    51
+27                    13 0
+28                    23 51 4
+29                    31
+30                    51
+31                    24 2
+32                    51
+33                    24 1
+34                    24 0
+35                    31
+36                    51
+37                    23 3
+38                    51
+39                    13 0
+40                    24 5
+41                    51
+42                    24 4
+43                    31
+44                    51
+45                    51
+46                    3
+47                    71
+48                    23 51 2
+49                    24 3
+50                    23 51 1
+51                    24 1
+52                    74
+53                    24 2
+54                    74
+55                    22 12
+56                    25 13 0
+57    g RAD           15 12
+58    STO 6           23 6
+59    x<>y            21
+60    STO 7           23 7
+61    x<>y            21
+62    g ->P           15 4
+63    f LN            14 1
+64    STO 8           23 8
+65    g RDN           15 22
+66    RCL 6           24 6
+67    f SIN           14 7
+68    +               51
+69    RCL 7           24 7
+70    RCL 8           24 8
+71    -               41
+72    /               71
+73    g DEG           15 11
+74                    24 0
+75                    61
+76                    25 12

@@ -1,0 +1,29 @@
+model: 34c
+source: HP-34C Surveying Applications 00034-90034 (August 1979), Curve Solutions, book page 49 (PDF page 51): example keystrokes transcribed; g DEG (= g A) from step 1 of the user instructions on book page 47 (PDF page 49); display is the power-on FIX 4; each unchecked run is followed by wait: 15.
+keys: g A
+# radius 100, arc length 150
+keys: 100 GSB 2
+wait: 15
+keys: 150 GSB 4
+wait: 15
+keys: A  => 100.0000
+wait: 1
+keys: R/S  => 57.1745
+wait: 1
+keys: R/S  => 85.5637
+wait: 1
+keys: R/S  => 150.0000
+wait: 1
+keys: B  => 93.1596
+wait: 1
+keys: R/S  => 136.3278
+wait: 1
+keys: R/S  => 26.8311
+wait: 1
+keys: R/S  => 36.6701
+wait: 1
+keys: GSB 0  => 7,500.0000
+wait: 1
+keys: R/S  => 2,512.5251
+wait: 1
+keys: R/S  => 1,815.9646

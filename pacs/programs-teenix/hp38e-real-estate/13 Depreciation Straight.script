@@ -1,0 +1,14 @@
+model: 38e
+source: HP-37E & HP-38E/38C Real Estate Applications 00038-90024 Rev. C, book page 39 (PDF page 41): straight line depreciation of $125,000 over 25 years (the example of page 37), first three years; the book's keystrokes for the HP-38E program on page 38 (PDF page 40)
+# (the keystroke-only procedure on page 38 does not use the program and is not transcribed)
+# "wait: 1" after a check lets a stopped program settle so the next key is not taken as a stop key
+keys: 125000 ENTER ENTER
+keys: 25 ENTER
+# annual depreciation, then the remaining depreciable value for years 1, 2, 3
+keys: 1 R/S  => 5,000.00
+wait: 1
+keys: R/S  => 120,000.00
+wait: 1
+keys: R/S  => 115,000.00
+wait: 1
+keys: R/S  => 110,000.00

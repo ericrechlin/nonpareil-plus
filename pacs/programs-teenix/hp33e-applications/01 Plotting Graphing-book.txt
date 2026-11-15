@@ -1,0 +1,39 @@
+model: 33e
+title: Plotting Graphing (as printed by HP)
+source: HP-33E Applications, 00033-90024 (February 1978); also printed as HP-33E/33C Applications, 00033-90067 (May 1979); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33apps.zip (SHA-256 29f4d38af40e19db77f96b060cdcc98a4cc730711a960fd16fee90ba29847721)
+source: member 01 Plotting Graphing.pgf (SHA-256 244ac7f43149f8019441c64ae0616fd4b7b5164117a8bccf8c57d2a05177f0e1), decoded by tools/teenix_books.py and read back through the 33e program display
+# Plotting/Graphing as HP printed it: HP-33E Applications, 00033-90024 (February 1978), page 8, and the
+# 1979 edition 00033-90067, page 8, print the same listing. Checked step by step against that page: it equals
+# "01 Plotting Graphing.txt" (Teenix's dump, read back through the 33E) except step 16, which HP prints
+# as RCL 4 (24 4) and the dump has as the digit 4 (teenix-transcription-notes.md).
+
+01                  14 4
+02                  23 2
+03                  21
+04                  23 3
+05                  0
+06                  23 4
+07                  24 0
+08                  23 51 4
+09                  24 4
+10                  15 0
+11                  24 1
+12                  61
+13                  2
+14                  71
+15                  32
+16                  24 4
+17                  24 3
+18                  61
+19                  51
+20                  24 4
+21                  24 2
+22                  61
+23                  24 4
+24                  14 74
+25                  22
+26                  74
+27                  21
+28                  74
+29                  13 07

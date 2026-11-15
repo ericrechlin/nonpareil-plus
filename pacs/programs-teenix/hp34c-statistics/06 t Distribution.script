@@ -1,0 +1,20 @@
+model: 34c
+source: HP-34C Statistics Applications 00034-90033 Rev. D, book page 38 (PDF page 40): Examples 1 and 2, the book's keystrokes (f SCI 2 = f B 2); values as the book prints them
+source: B integrates (f integral) and runs well over the 30 s a check waits (more than 150 s here), so it gets wait: 600 and a separate check line
+# Example 1: x = 2.2, v = 11
+keys: f B 2
+keys: 11 ENTER 2.2 A  => 4.37 -02
+wait: 1
+keys: 11 ENTER 2.2 B
+wait: 600
+keys:  => 9.75 -01
+wait: 1
+# Example 2: x = -1.75, v = 30
+keys: f B 2
+# FAILS: the book prints 30.00 after 30 ENTER, but in SCI 2 (set just before) the display shows 3.00 01, the same
+# number in the format the book asked for; the printed value cannot match, so only the keys are pressed.
+# keys: 30 ENTER  => 30.00
+keys: 30 ENTER
+keys: 1.75 CHS B
+wait: 600
+keys:  => 4.51 -02

@@ -1,0 +1,12 @@
+model: 34c
+source: HP-34C Statistics Applications 00034-90033 Rev. D, book page 29 (PDF page 31): Example 2, the book's keystrokes (f FIX 4 = f A 4), constants c0-d3 from the keystrokes
+keys: f A 4
+keys: 2.515517 STO 0
+keys: 0.802853 STO 1
+keys: 0.010328 STO 2
+keys: 1.432788 STO 3
+keys: 0.189269 STO 4
+keys: 0.001308 STO 5
+keys: 0.12 GSB 1  => 1.1751
+wait: 1
+keys: 0.95 GSB 1  => -1.6452

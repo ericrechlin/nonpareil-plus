@@ -1,0 +1,89 @@
+model: 34c
+source: HP-34C Statistics Applications 00034-90033 Rev. D, book pages 10-11 (PDF pages 12-13): Examples 1 and 2, the book's keystrokes, data from the book's tables (f CLEAR REG = f EEX, g Sigma- = g R/S, h SF 0 = h + 0); display is the power-on FIX 4; an A or B whose display the book does not print is followed by wait: 10 (it runs several seconds; a key pressed sooner stops it)
+# Example 1: ungrouped data
+keys: f EEX
+keys: 26 ENTER 92 A  => 1.0000
+wait: 1
+keys: 100 ENTER 99 A  => 2.0000
+wait: 1
+keys: 100 ENTER 99
+keys: x<>y g R/S  => 1.0000
+wait: 1
+keys: 30 ENTER 85 A
+wait: 10
+keys: 44 ENTER 78 A
+wait: 10
+keys: 50 ENTER 81 A
+wait: 10
+keys: 62 ENTER 54 A
+wait: 10
+keys: 68 ENTER 51 A
+wait: 10
+keys: 74 ENTER 40 A  => 7.0000
+wait: 1
+keys: GSB 1  => 50.5714
+wait: 1
+keys: R/S  => 68.7143
+wait: 1
+keys: GSB 2  => 18.5010
+wait: 1
+keys: R/S  => 17.1286
+wait: 1
+keys: GSB 3  => 19.9976
+wait: 1
+keys: R/S  => 18.5142
+wait: 1
+keys: GSB 4  => 36.5838
+wait: 1
+keys: R/S  => 29.1026
+wait: 1
+keys: GSB 5  => -354.1429
+wait: 1
+keys: R/S  => -303.5510
+wait: 1
+keys: GSB 6  => -0.9572
+wait: 1
+# Example 2: grouped data
+keys: f EEX
+keys: 4.8 ENTER
+keys: 15.1 ENTER 1 B  => 1.0000
+wait: 1
+keys: 10 ENTER 10 ENTER
+keys: 4 B  => 5.0000
+wait: 1
+keys: 10 ENTER 10 ENTER
+keys: 4 h + 0 B  => 1.0000
+wait: 1
+keys: 5.2 ENTER
+keys: 11.5 ENTER 3 B
+wait: 10
+keys: 3.8 ENTER
+keys: 14.3 ENTER 1 B
+wait: 10
+keys: 4.4 ENTER
+keys: 13.6 ENTER 6 B
+wait: 10
+keys: 4.1 ENTER
+keys: 12.8 ENTER 2 B  => 13.0000
+wait: 1
+keys: GSB 1  => 4.5231
+wait: 1
+keys: R/S  => 13.1615
+wait: 1
+keys: GSB 2  => 0.4494
+wait: 1
+keys: R/S  => 0.4317
+wait: 1
+keys: GSB 3  => 1.1087
+wait: 1
+keys: R/S  => 1.0652
+wait: 1
+keys: GSB 4  => 9.9348
+wait: 1
+keys: R/S  => 8.4238
+wait: 1
+keys: GSB 5  => -0.3065
+wait: 1
+keys: R/S  => -0.2830
+wait: 1
+keys: GSB 6  => -0.6153

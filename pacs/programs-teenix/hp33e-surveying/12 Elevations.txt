@@ -1,0 +1,54 @@
+model: 33e
+title: Elevations
+source: HP-33E Surveying Applications, 00033-90033 (March 1978); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP33surv.zip (SHA-256 7b948c4ca62073d1d210f6435aadf346c8fa3bec8cbf335f7c2dcab50d2e71b8)
+source: member 12 Elevations.pgf (SHA-256 96c3667d10d49811efd35f5a7832bd338313a8e89c897f54cdf4ff331ce2367f), decoded by tools/teenix_books.py and read back through the 33e program display
+# NOT the program as HP printed it: step 36 here is - (41, Teenix's dump); HP prints ÷ (71),
+# book page 51. Load "12 Elevations-book.txt" instead.
+
+01                  21
+02                  23 1
+03                  41
+04                  5
+05                  0
+06                  61
+07                  23 3
+08                  34
+09                  74
+10                  23 6
+11                  74
+12                  23 71 3
+13                  22
+14                  23 2
+15                  74
+16                  24 6
+17                  41
+18                  33
+19                  2
+20                  71
+21                  23 4
+22                  31
+23                  15 0
+24                  24 3
+25                  61
+26                  21
+27                  24 1
+28                  61
+29                  51
+30                  24 2
+31                  51
+32                  13 15
+33                  24 1
+34                  32
+35                  2
+36                  41
+37                  24 3
+38                  71
+39                  13 21
+40                  24 4
+41                  33
+42                  2
+43                  61
+44                  24 6
+45                  51
+46                  13 15

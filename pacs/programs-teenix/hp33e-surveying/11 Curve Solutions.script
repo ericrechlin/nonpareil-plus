@@ -1,0 +1,15 @@
+model: 33e
+source: HP-33E Surveying Applications 00033-90033 (March 1978), book page 49 (PDF page 51): example keystrokes transcribed (GSB 01 = GSB 0 1, GSB 24 = GSB 2 4, GSB 28 = GSB 2 8); display is the power-on FIX 4
+# central angle 45 30 23, tangent distance 93.6022
+keys: 45.3023 GSB 0 1  => 22.7532
+wait: 1
+keys: 93.6022 GSB 2 4  => 223.1810
+wait: 1
+keys: R/S  => 172.6360
+wait: 1
+keys: R/S  => 177.2585
+wait: 1
+# sector and segment areas for radius 223.181
+keys: 223.181 GSB 2 8  => 19,780.3597
+wait: 1
+keys: R/S  => 2,014.9969
