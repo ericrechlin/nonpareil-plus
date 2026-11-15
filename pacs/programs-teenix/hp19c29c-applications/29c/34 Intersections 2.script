@@ -1,0 +1,13 @@
+model: 29c
+source: HP-19C/HP-29C Applications Book, page 163 (PDF page 165): Example 2, intersections of the circle at (0, 0) radius 50 with the line through (20, 30) and (0, -10) (FIX 2 set first to match the printed 2-decimal outputs; DEG is the power-on mode)
+keys: f #11 2
+keys: 0 STO 5 STO 6 50 STO 7  => 50.00
+keys: 20 ENTER 30 ENTER 0 STO 0 10 CHS GSB 2  => 111.36
+wait: 1
+keys: GSB 3  => 26.27
+wait: 1
+keys: R/S  => 42.54
+wait: 1
+keys: GSB 4  => -18.27
+wait: 1
+keys: R/S  => -46.54

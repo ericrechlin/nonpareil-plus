@@ -1,0 +1,7 @@
+model: 29c
+source: HP-19C/HP-29C Applications Book, page 97 (PDF page 99): Example, Cr-51 (half-life 667.20 h) activity after 7 days, then initial activity from A = 167.97 (the program sets FIX 2 itself; keyboard echoes of the inputs are not checked)
+keys: 667.20 STO 2
+wait: 1
+keys: 200 ENTER 7 ENTER 0 GSB 1  => 167.97
+wait: 1
+keys: 0 ENTER 7 ENTER 167.97 GSB 1  => 200.00

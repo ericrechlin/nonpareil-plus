@@ -1,0 +1,68 @@
+model: 29c
+source: HP-19C/HP-29C Applications Book, pages 22-23 (PDF pages 24-25): Complex Operations, examples 1-8 (FIX 2 set to match the printed 2-decimal outputs)
+keys: f #11 2
+keys: 3 ENTER 4 GSB 0
+wait: 2
+keys: 7.4 ENTER 5.6 CHS GSB 1  => 10.40
+wait: 1
+keys: R/S  => -1.60
+wait: 1
+keys: 3 ENTER 4 GSB 0
+wait: 2
+keys: 7.4 ENTER 5.6 CHS GSB 2  => -4.40
+wait: 1
+keys: R/S  => 9.60
+wait: 1
+keys: 3.1 ENTER 4.6 GSB 0
+wait: 2
+keys: 5 ENTER 12 CHS GSB 3  => 70.70
+wait: 1
+keys: R/S  => -14.20
+wait: 1
+keys: 3 ENTER 4 GSB 0
+wait: 2
+keys: 7 ENTER 2 CHS GSB 4  => 0.25
+wait: 1
+keys: R/S  => 0.64
+wait: 1
+keys: 1 ENTER 0 GSB 0
+wait: 2
+keys: 2 ENTER 3 GSB 4  => 0.15
+wait: 1
+keys: R/S  => -0.23
+wait: 1
+keys: 2 ENTER 3 GSB 0
+wait: 2
+keys: 1 CHS GSB 6  => 0.15
+wait: 1
+keys: R/S  => -0.23
+wait: 1
+keys: 7 ENTER 2 CHS GSB 0
+wait: 2
+keys: 2 GSB 6  => 45.00
+wait: 1
+keys: R/S  => -28.00
+wait: 1
+keys: 7 ENTER 6 GSB 0
+wait: 2
+keys: 2 GSB 7  => 2.85
+wait: 1
+keys: R/S  => 1.05
+wait: 1
+keys: R/S  => -2.85
+wait: 1
+keys: R/S  => -1.05
+wait: 1
+keys: 2 CHS ENTER 1 GSB 0
+wait: 2
+keys: 4 ENTER 3 CHS GSB 1  => 2.00
+wait: 1
+keys: R/S  => -2.00
+wait: 1
+keys: 1 CHS GSB 6  => 0.25
+wait: 1
+keys: R/S  => 0.25
+wait: 1
+keys: 23 ENTER 13 GSB 3  => 2.50
+wait: 1
+keys: R/S  => 9.00

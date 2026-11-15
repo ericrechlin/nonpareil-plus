@@ -1,0 +1,66 @@
+model: 29c
+source: HP-19C/HP-29C Applications Book, pages 147-151 (PDF pages 149-153): Examples 1-6, triangle solutions SSS, SAS, SSA (one and two solutions), AAS, ASA, results read from R0-R6 (FIX 2 set first to match the printed 2-decimal outputs; DEG is the power-on mode; Example 3's final R/S, 'No Operation', has no printed display and is not checked)
+keys: f #11 2
+keys: 2 STO 1 1 STO 3 2.75 STO 5 GSB 2
+wait: 15
+keys: RCL 0  => 0.77
+keys: RCL 1  => 2.00
+keys: RCL 2  => 129.84
+keys: RCL 3  => 1.00
+keys: RCL 4  => 33.95
+keys: RCL 5  => 2.75
+keys: RCL 6  => 16.21
+keys: 171.63 STO 1 98.12 g 0 STO 2 297.35 STO 3 GSB 1
+wait: 15
+keys: RCL 0  => 25256.21
+keys: RCL 1  => 171.63
+keys: RCL 2  => 98.20
+keys: RCL 3  => 297.35
+keys: RCL 4  => 27.83
+keys: RCL 5  => 363.91
+keys: RCL 6  => 53.97
+keys: 140 STO 1 25 STO 3 103 STO 4 GSB 4  => 25.00
+wait: 1
+keys: RCL 0  => 1610.64
+keys: RCL 1  => 140.00
+keys: RCL 2  => 66.98
+keys: RCL 3  => 25.00
+keys: RCL 4  => 103.00
+keys: RCL 5  => 132.24
+keys: RCL 6  => 10.02
+keys: 19.6 STO 1 61.06 STO 2 40.25 STO 4 GSB 5
+wait: 15
+keys: RCL 0  => 255.11
+keys: RCL 1  => 19.60
+keys: RCL 2  => 61.06
+keys: RCL 3  => 29.75
+keys: RCL 4  => 40.25
+keys: RCL 5  => 26.55
+keys: RCL 6  => 78.69
+keys: 25.6 STO 1 32.8 STO 3 42.3 STO 4 GSB 4
+wait: 15
+keys: RCL 0  => 410.85
+keys: RCL 1  => 25.60
+keys: RCL 2  => 78.12
+keys: RCL 3  => 32.80
+keys: RCL 4  => 42.30
+keys: RCL 5  => 37.22
+keys: RCL 6  => 59.58
+keys: R/S
+wait: 15
+keys: RCL 0  => 124.68
+keys: RCL 1  => 25.60
+keys: RCL 2  => 17.28
+keys: RCL 3  => 32.80
+keys: RCL 4  => 42.30
+keys: RCL 5  => 11.30
+keys: RCL 6  => 120.42
+keys: 64.32 g 0 STO 6 20.96 STO 1 35.06 g 0 STO 2 GSB 3
+wait: 15
+keys: RCL 0  => 115.66
+keys: RCL 1  => 20.96
+keys: RCL 2  => 35.10
+keys: RCL 3  => 19.19
+keys: RCL 4  => 80.37
+keys: RCL 5  => 12.22
+keys: RCL 6  => 64.53

@@ -1,0 +1,21 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Student Engineering 00029-90014, page 2 (PDF page 6): ex. 1 resonant frequency, C = .01 uF, L = 160 uH, in ENG 4 as printed
+keys: f #13 4 160 EEX 6 CHS ENTER .01 EEX 6 CHS GSB 1  => 125.82    03
+wait: 1
+source: page 2 (PDF page 6): ex. 2 L = 2.5 H, fr = 60 Hz: C, then XL
+keys: 60 ENTER 2.5 GSB 2  => 2.8145   -06
+wait: 1
+keys: 60 ENTER 2.5 GSB 4  => 942.48    00
+wait: 1
+source: page 2 (PDF page 6): ex. 3 E = 345 V, R = 1.25 Mohm: P, then I
+keys: 345 ENTER 1.25 EEX 6 GSB 5  => 95.220   -03
+wait: 1
+keys: 1.25 EEX 6 GSB 7  => 276.00   -06
+wait: 1
+source: page 2 (PDF page 6): ex. 4 120 || 240 ohm, then || 50 ohm, then element for a 25 ohm result
+keys: 120 ENTER 240 GSB 9  => 80.000    00
+wait: 1
+keys: 50 GSB 9  => 30.769    00
+wait: 1
+keys: CHS 25 GSB 9  => 133.33    00
+wait: 1

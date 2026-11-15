@@ -1,0 +1,53 @@
+model: 29c
+source: HP-19C/HP-29C Applications Book, pages 33-36 (PDF pages 35-38): Annuities and Compound Amounts, 1st part, examples 1-5 (FIX 2 set to match the printed 2-decimal outputs)
+# GSB 0 toggles the annuity flag R.2; the book shows 1.00 after the first GSB 0 of each
+# example (it assumes a freshly keyed-in program). From example 2 on the flag is already
+# 1, so GSB 0 is pressed once more (0.00, annuity due) and then again for 1.00, as the
+# toggling instruction (step 2) describes.
+keys: f #11 2
+keys: GSB 0  => 1.00
+wait: 1
+keys: 9 ENTER 12 * STO 1  => 108.00
+keys: 5.75 ENTER 12 / STO 2  => 0.48
+keys: 155 CHS STO 4  => -155.00
+keys: GSB 5  => 259.74
+wait: 1
+keys: 6 ENTER 12 / STO 2  => 0.50
+keys: GSB 5  => 265.62
+wait: 1
+keys: GSB 0
+wait: 2
+keys: GSB 0  => 1.00
+wait: 1
+keys: 30 ENTER 12 * STO 1  => 360.00
+keys: 9 ENTER 12 / STO 2  => 0.75
+keys: 30000 STO 4  => 30000.00
+keys: GSB 3  => -241.39
+wait: 1
+keys: GSB 0
+wait: 2
+keys: GSB 0  => 1.00
+wait: 1
+keys: 36 STO 1 10 ENTER 12 / STO 2 100 STO 3 3600 CHS STO 4 GSB 5  => 675.27
+wait: 1
+keys: GSB 0
+wait: 2
+keys: GSB 0  => 1.00
+wait: 1
+keys: 3 ENTER 4 * STO 1 7 ENTER 4 / STO 2 50000 STO 5 GSB 3  => -3780.69
+wait: 1
+keys: 0 STO 3 GSB 4  => -40602.89
+wait: 1
+keys: GSB 0
+wait: 2
+keys: GSB 0  => 1.00
+wait: 1
+keys: 360 STO 1 9.5 ENTER 12 / STO 2 50000 CHS STO 4 GSB 3  => 420.43
+wait: 1
+keys: 24 STO 1 GSB 5  => 49352.76
+wait: 1
+keys: STO . 4 12 STO 1 GSB 5  => 49691.68
+wait: 1
+keys: RCL . 4 -  => 338.92
+keys: RCL 3 12 *  => 5045.13
+keys: x<>y -  => 4706.20

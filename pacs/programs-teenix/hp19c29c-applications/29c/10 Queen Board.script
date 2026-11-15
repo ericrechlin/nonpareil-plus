@@ -1,0 +1,13 @@
+model: 29c
+source: HP-19C/HP-29C Applications Book, page 54 (PDF page 56): Queen Board, example game (the program sets FIX 0 itself; each move runs for a while, hence the waits)
+keys: 55 GSB 1
+wait: 120
+keys:  => 75.
+wait: 1
+keys: 97 GSB 1
+wait: 120
+keys:  => 127.
+wait: 1
+keys: 148 GSB 1
+wait: 120
+keys:  => 158.

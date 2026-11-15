@@ -1,0 +1,8 @@
+model: 29c
+source: HP-19C/HP-29C Applications Book, page 63 (PDF page 65): Body Surface Area, example (FIX 2 set to match the printed 2-decimal outputs)
+keys: f #11 2
+keys: 60 CHS ENTER 100 CHS GSB 1  => 1.39
+wait: 1
+keys: 152.4 ENTER 45.45 GSB 2  => 1.40
+wait: 1
+keys: RCL 1 5 GSB 3  => 3.59

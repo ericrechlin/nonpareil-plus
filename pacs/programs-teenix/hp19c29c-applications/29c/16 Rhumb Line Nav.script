@@ -1,0 +1,9 @@
+model: 29c
+source: HP-19C/HP-29C Applications Book, page 76 (PDF page 78): Rhumb Line Navigation, examples 1-2 (the program sets FIX 2 itself)
+keys: 35.2412 ENTER 125.0236 ENTER 41.0912 ENTER 147.2236 CHS GSB 1  => 4135.60
+wait: 1
+keys: R/S  => 274.79
+wait: 1
+keys: 2.1342 CHS ENTER 179.0754 CHS ENTER 5.2724 ENTER 179.2436 GSB 1  => 469.31
+wait: 1
+keys: R/S  => 10.73

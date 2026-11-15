@@ -1,0 +1,10 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Mathematics 00029-90005, page 31 (PDF page 35): examples 1-4, gamma(1), gamma(.5), gamma(5.25), 7! = gamma(8); the book's tape is in FIX 8, so f FIX 8 is keyed first to show the printed digits
+keys: f #11 8
+keys: 1 GSB 1  => 1.00000000
+wait: 1
+keys: .5 GSB 1  => 1.77245385
+wait: 1
+keys: 5.25 GSB 1  => 35.21161167
+wait: 1
+keys: 8 GSB 1  => 5040.000017

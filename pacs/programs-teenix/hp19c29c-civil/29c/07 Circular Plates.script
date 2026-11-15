@@ -1,0 +1,15 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Civil Engineering 00029-90012, page 20 (PDF page 24): example 1, E = 30e6, h = 0.75, mu = 0.3, r = 15, concentrated P = 1500 -> ymax 0.01 in, smax 8119.49 psi; example 2, E = 30e6, h = 0.25, mu = 0.3, r = 5, distributed W = 50 -> ymax 0.05 in, smax 24750.00 psi. The book gives no display format; f FIX 2 is set only to show the printed two decimals.
+keys: f SST 2
+keys: 30 EEX 6 ENTER↑ .75 ENTER↑ .3 ENTER↑ 15 GSB 1
+wait: 3
+keys: 1500 GSB 2  => 0.01
+wait: 1
+keys: R/S  => 8119.49
+wait: 1
+keys: 30 EEX 6 ENTER↑ .25 ENTER↑ .3 ENTER↑ 5 GSB 1
+wait: 3
+keys: 50 GSB 3  => 0.05
+wait: 1
+keys: R/S  => 24750.00
+wait: 1

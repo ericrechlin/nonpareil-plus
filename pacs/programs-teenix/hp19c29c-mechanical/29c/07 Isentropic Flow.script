@@ -1,0 +1,22 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Mechanical Engineering 00029-90013, page 24 (PDF page 28): example 1 (mach 0.93, k 1.38, T0 288 K, P0 28 in Hg) and example 2 (A/A* 1.60 supersonic, k 1.74); GSB 1 shows k+1 per the user instructions on page 25 (PDF page 29); the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits. The Newton iteration of GSB 2 runs on its own line with a long wait, then the check follows with no key.
+keys: f #11 2
+keys: 1.38 GSB 1  => 2.38
+wait: 1
+keys: .93 g #63 STO 1 GSB 3  => 1.00
+wait: 1
+keys: GSB 9
+wait: 10
+keys: RCL 8  => 0.86
+keys: 288 *  => 247.35
+keys: RCL 5  => 0.58
+keys: 28 *  => 16.11
+keys: 1.74 GSB 1  => 2.74
+wait: 1
+keys: 1.6 GSB 2
+wait: 300
+keys:  => 2.11
+wait: 1
+keys: RDN  => 0.27
+keys: RDN  => 0.10
+keys: RDN  => 0.38

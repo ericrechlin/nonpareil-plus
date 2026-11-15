@@ -1,0 +1,14 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Mechanical Engineering 00029-90013, page 1 (PDF page 5): examples 1 (torque from 11 hp at 6500 RPM) and 2 (power of a 90% efficient generator, 1600 RPM, 20 nt-m); the GSB 4 / GSB 3 displays 5251.41 and 1.36 are from the user instructions on page 2 (PDF page 6); the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits
+keys: f #11 2
+keys: GSB 4  => 5251.41
+wait: 1
+keys: 6500 ENTER 0 ENTER 11 GSB 5  => 8.89
+wait: 1
+keys: R/S  => 12.05
+wait: 1
+keys: GSB 3  => 1.36
+wait: 1
+keys: 1600 ENTER 20 ENTER .9 / 0 GSB 5  => 3723.37
+wait: 1
+keys: R/S  => 4.99

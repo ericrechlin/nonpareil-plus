@@ -1,0 +1,61 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Finance 00029-90007, page 2 (PDF page 6): amortization of $45,000 at 9.25% APR, $385/month, periods 13-18; on the HP-29C every value after N comes from R/S (page 2 note, page 3 user instructions). The HP-29C starts in FIX 4, so f FIX 2 is keyed first only to show the printed 2 decimals.
+keys: f #11 2 45000 STO 2 9.25 ENTER 12 / STO 3 385 STO 4 13 STO 0 18 STO 1
+keys: GSB 0  => 301.14
+wait: 1
+keys: R/S  => 44522.60
+wait: 1
+keys: R/S  => 13.00
+wait: 1
+keys: R/S  => 343.20
+wait: 1
+keys: R/S  => 41.80
+wait: 1
+keys: R/S  => 44480.80
+wait: 1
+keys: R/S  => 14.00
+wait: 1
+keys: R/S  => 342.87
+wait: 1
+keys: R/S  => 42.13
+wait: 1
+keys: R/S  => 44438.67
+wait: 1
+keys: R/S  => 15.00
+wait: 1
+keys: R/S  => 342.55
+wait: 1
+keys: R/S  => 42.45
+wait: 1
+keys: R/S  => 44396.22
+wait: 1
+keys: R/S  => 16.00
+wait: 1
+keys: R/S  => 342.22
+wait: 1
+keys: R/S  => 42.78
+wait: 1
+keys: R/S  => 44353.44
+wait: 1
+keys: R/S  => 17.00
+wait: 1
+keys: R/S  => 341.89
+wait: 1
+keys: R/S  => 43.11
+wait: 1
+keys: R/S  => 44310.33
+wait: 1
+keys: R/S  => 18.00
+wait: 1
+keys: R/S  => 341.56
+wait: 1
+keys: R/S  => 43.44
+wait: 1
+keys: R/S  => 44266.89
+wait: 1
+keys: R/S  => 2054.29
+wait: 1
+keys: R/S  => 255.71
+wait: 1
+keys: R/S  => 44266.89
+wait: 1

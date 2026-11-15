@@ -1,0 +1,16 @@
+model: 29c
+source: HP-19C/HP-29C Applications Book, page 111 (PDF page 113): Examples 1-2, normal density f(x), upper tail Q(x) and inverse normal, with the whole program keyed in (FIX 2 set first to match the printed 2-decimal outputs)
+keys: f #11 2
+keys: 0.2316419 STO 0 0.31938153 STO 1 0.356563782 CHS STO 2 1.781477937 STO 3 1.821255978 CHS STO 4 1.330274429 STO 5
+keys: 1.18 GSB 1  => 0.20
+wait: 1
+keys: 1.18 GSB 2  => 0.12
+wait: 1
+keys: 2.28 CHS GSB 2  => 0.99
+wait: 1
+keys: 2.28 CHS GSB 1  => 0.03
+wait: 1
+keys: 2.515517 STO 0 0.802853 STO 1 0.010328 STO 2 1.432788 STO 3 0.189269 STO 4 0.001308 STO 5
+keys: 0.12 GSB 3  => 1.18
+wait: 1
+keys: 0.95 GSB 3  => -1.65

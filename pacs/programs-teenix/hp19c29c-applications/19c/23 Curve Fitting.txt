@@ -1,0 +1,106 @@
+model: 19c
+title: Curve Fitting
+source: HP-19C/HP-29C Applications Book; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cApps.zip (SHA-256 96e98029fe79cc86026f383726bbc929bcff0cded3d7725024a2855e93494726)
+source: member 23 Curve Fitting.pgf (SHA-256 8a0500c6dd468350505c947eabd0d0dcc5e18fcef879300f68c4c146dd9f5520), decoded by tools/teenix_books.py and read back through the 19c program display
+# Corrected from HP's printed listing: HP's listing (book page 104, PDF 106) calls the determinant routine LBL 9 after loading four values at steps 17-21, as at 23-27 and 34-38; step 21's digit is faint on the scan. Teenix's dump has GSB 3 (the r^2 routine), with which all four published curve fits fail; with GSB 9 all 20 published values are reproduced.
+# Edits to Teenix's dump (29c keycodes): replace 21: 12 09.
+# Verified below against the corrected program memory, not the original dump.
+
+01                  25 14 01
+02                  11
+03                  13 12
+04                  35
+05                  25 13
+06                  25 14 07
+07                  16 32
+08                  25 13
+09                  25 14 08
+10                  16 32
+11                  25 14 06
+12                  11
+13                  16 32
+14                  11
+15                  25 13
+16                  25 14 02
+17                  55 .0
+18                  55 .2
+19                  55 .1
+20                  55 .1
+21                  13 09
+22                  45 03
+23                  55 .3
+24                  55 .2
+25                  55 .1
+26                  55 .5
+27                  13 09
+28                  55 03
+29                  61
+30                  45 04
+31                  13 12
+32                  45 06
+33                  64
+34                  55 .0
+35                  55 .5
+36                  55 .1
+37                  55 .3
+38                  13 09
+39                  55 03
+40                  61
+41                  45 05
+42                  25 13
+43                  25 14 06
+44                  25 14 08
+45                  25 32
+46                  25 14 05
+47                  25 14 07
+48                  25 13
+49                  25 14 09
+50                  51
+51                  45 07
+52                  12
+53                  51
+54                  55 07
+55                  31
+56                  25 13
+57                  25 14 03
+58                  55 04
+59                  55 .3
+60                  51
+61                  55 05
+62                  55 .5
+63                  51
+64                  41
+65                  55 .3
+66                  25 53
+67                  55 .0
+68                  61
+69                  45 09
+70                  31
+71                  55 .4
+72                  55 09
+73                  31
+74                  61
+75                  64
+76                  25 14 04
+77                  14 12
+78                  25 14 08
+79                  55 05
+80                  16 54
+81                  14 09
+82                  25 14 06
+83                  55 05
+84                  51
+85                  25 32
+86                  25 14 09
+87                  55 06
+88                  51
+89                  25 13
+90                  25 14 07
+91                  16 32
+92                  25 14 05
+93                  55 05
+94                  51
+95                  55 06
+96                  41
+97                  25 13

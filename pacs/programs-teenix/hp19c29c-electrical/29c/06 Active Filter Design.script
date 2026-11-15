@@ -1,0 +1,17 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Electrical Engineering 00029-90008, page 21 (PDF page 25): 1. low-pass fc = 100, C = .1 uF, G = 10, alpha = sqrt 2 -> R4, R1, R3, C2; 2. high-pass fc = .1, C = 10 uF, G = 1, alpha = sqrt 2 -> R2, C4, R5. FIX 2 (f SST 2) is the book's own format key, printed at the top of the solutions; sqrt x is f 2 (code 14 63). FIX 2 shows small results in scientific form, checked with the display's own exponent spacing.
+keys: f SST 2
+keys: 100 ENTER↑ .1 EEX 6 CHS ENTER↑ 10 ENTER↑ 2 f 2 GSB 1  => 11253.95
+wait: 1
+keys: R/S  => 1125.40
+wait: 1
+keys: R/S  => 1023.09
+wait: 1
+keys: R/S  => 2.20     -06
+wait: 1
+keys: .1 ENTER↑ 10 EEX 6 CHS ENTER↑ 1 ENTER↑ 2 f 2 GSB 2  => 75026.36
+wait: 1
+keys: R/S  => 1.00     -05
+wait: 1
+keys: R/S  => 337618.62
+wait: 1

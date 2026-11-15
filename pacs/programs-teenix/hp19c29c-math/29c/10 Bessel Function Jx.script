@@ -1,0 +1,18 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Mathematics 00029-90005, page 28 (PDF page 32): examples 1-4, J0(4.7), J5(9.2), J0(1), J5(5); the book's tape is in FIX 8, so f FIX 8 is keyed first to show the printed digits. Each GSB 1 is on its own line with a long wait, then the check follows with no key.
+keys: f #11 8
+keys: 0 ENTER 4.7 GSB 1
+wait: 120
+keys:  => -0.26933079
+wait: 1
+keys: 5 ENTER 9.2 GSB 1
+wait: 120
+keys:  => -0.10052862
+wait: 1
+keys: 0 ENTER 1 GSB 1
+wait: 120
+keys:  => 0.76519769
+wait: 1
+keys: 5 ENTER 5 GSB 1
+wait: 120
+keys:  => 0.26114055

@@ -1,0 +1,13 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Mechanical Engineering 00029-90013, pages 12-13 (PDF pages 16-17): example, 1800 to 650 RPM, center distance 9, diametral pitch keyed as 8 on the printed tape (the text says 9; the printed answers 38, 4.75, 106, 13.25 follow from 8); the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits
+keys: f #11 2
+keys: 1800 ENTER 650 /  => 2.77
+keys: 9 ENTER 8 ENTER 0 GSB 1  => 38.00
+wait: 1
+keys: GSB 2  => 4.75
+wait: 1
+keys: R/S  => 106.00
+wait: 1
+keys: R/S  => 13.25
+wait: 1
+keys: RCL 1  => 2.79

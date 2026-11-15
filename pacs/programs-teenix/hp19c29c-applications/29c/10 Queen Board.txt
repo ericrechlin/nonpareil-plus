@@ -1,0 +1,96 @@
+model: 29c
+title: Queen Board
+source: HP-19C/HP-29C Applications Book; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cApps.zip (SHA-256 96e98029fe79cc86026f383726bbc929bcff0cded3d7725024a2855e93494726)
+source: member 10 Queen Board.pgf (SHA-256 82f35c6f1a4c91632c8f9054f4dcd9117162779cb3a1dc34f61fa176d11e0f93), decoded by tools/teenix_books.py and read back through the 29c program display
+# Corrected from HP's printed listing: HP's listing (book page 53, PDF 55) has step 79 GTO9; Teenix's dump has GTO 5, and the program has no label 5. The step is never reached in play (every board square simulated), so this changes no result; the listing follows HP's. GTO 9 may itself be a misprint (steps 82-83 suggest GTO 6).
+# Edits to Teenix's dump (29c keycodes): replace 79: 13 09.
+# Verified below against the corrected program memory, not the original dump.
+
+01                  15 13 01
+02                  14 11 00
+03                  23 01
+04                  12 00
+05                  01
+06                  14 71
+07                  13 08
+08                  07
+09                  23 00
+10                  15 13 09
+11                  24 01
+12                  24 00
+13                  33
+14                  01
+15                  61
+16                  51
+17                  23 02
+18                  12 00
+19                  01
+20                  14 71
+21                  13 07
+22                  24 00
+23                  23 51 02
+24                  24 02
+25                  12 00
+26                  01
+27                  14 71
+28                  13 07
+29                  24 00
+30                  33
+31                  01
+32                  61
+33                  23 51 02
+34                  24 02
+35                  12 00
+36                  01
+37                  14 71
+38                  13 07
+39                  15 23
+40                  13 09
+41                  24 01
+42                  15 13 08
+43                  33
+44                  01
+45                  23 51 01
+46                  24 01
+47                  15 12
+48                  15 13 07
+49                  24 02
+50                  15 12
+51                  15 13 00
+52                  01
+53                  05
+54                  08
+55                  14 71
+56                  13 06
+57                  03
+58                  01
+59                  41
+60                  14 71
+61                  13 06
+62                  01
+63                  41
+64                  14 71
+65                  13 06
+66                  05
+67                  01
+68                  41
+69                  14 71
+70                  13 06
+71                  02
+72                  41
+73                  14 71
+74                  13 06
+75                  02
+76                  09
+77                  41
+78                  14 71
+79                  13 09
+80                  03
+81                  41
+82                  14 71
+83                  13 06
+84                  15 12
+85                  15 13 06
+86                  01
+87                  15 12

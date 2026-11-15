@@ -1,0 +1,20 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Mathematics 00029-90005, page 1 (PDF page 5): examples 1 and 2 (x^3-6x^2+11x-6=0 and x^3-4x^2+8x-8=0); the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits
+keys: f #11 2
+keys: f #33 1 EEX 4 CHS STO 0 6 CHS STO 1 STO 3 11 STO 2
+keys: GSB 1  => 3.00
+wait: 1
+keys: R/S  => 0.25
+wait: 1
+keys: R/S  => 2.00
+wait: 1
+keys: R/S  => 1.00
+wait: 1
+keys: f #33 1 EEX 4 CHS STO 0 4 CHS STO 1 8 STO 2 CHS STO 3
+keys: GSB 1  => 2.00
+wait: 1
+keys: R/S  => -3.00
+wait: 1
+keys: GSB 2  => 1.73
+wait: 1
+keys: x<>y  => 1.00

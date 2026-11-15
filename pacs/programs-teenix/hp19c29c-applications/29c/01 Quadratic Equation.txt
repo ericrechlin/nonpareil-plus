@@ -1,0 +1,46 @@
+model: 29c
+title: Quadratic Equation
+source: HP-19C/HP-29C Applications Book; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cApps.zip (SHA-256 96e98029fe79cc86026f383726bbc929bcff0cded3d7725024a2855e93494726)
+source: member 01 Quadratic Equation.pgf (SHA-256 75b6fa9c3717d3b7292c2af336a737a2cd918ce70fe6b2997fada28a0323c04c), decoded by tools/teenix_books.py and read back through the 29c program display
+# Corrected from HP's printed listing: HP's listing (book page 7, PDF 9) has 17 GTO0 and 30 *LBL0 (read at 600 dpi); Teenix's dump uses label 8 instead. Label 0 and label 8 are used nowhere else, so this changes no result; the listing follows HP's.
+# Edits to Teenix's dump (29c keycodes): replace 17: 13 00; replace 30: 15 13 00.
+# Verified below against the corrected program memory, not the original dump.
+
+01                  15 13 01
+02                  23 00
+03                  22
+04                  21
+05                  23 71 00
+06                  71
+07                  02
+08                  71
+09                  32
+10                  23 01
+11                  31
+12                  15 63
+13                  24 00
+14                  41
+15                  74
+16                  15 41
+17                  13 00
+18                  14 63
+19                  23 41 01
+20                  21
+21                  51
+22                  24 01
+23                  14 73
+24                  15 51
+25                  22
+26                  22
+27                  23 71 00
+28                  24 00
+29                  13 03
+30                  15 13 00
+31                  15 64
+32                  14 63
+33                  21
+34                  15 13 03
+35                  74
+36                  21
+37                  13 03

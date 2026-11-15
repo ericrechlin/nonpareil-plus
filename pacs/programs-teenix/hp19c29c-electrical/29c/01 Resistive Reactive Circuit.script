@@ -1,0 +1,19 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Electrical Engineering 00029-90008, pages 1-2 (PDF pages 5-6): 1. L = 160 uH, C = .01 uF -> fr; 2. fr = 60, L = 2.5 -> C; 3. f = 60, L = 2.5 -> XL; 6a/7a. E = 345, R = 1.25 Mohm -> P, then I; 8/9. 120 || 240 -> R3, R3 || 50, then the resistor giving 25 with 30.769 (CHS). The book says only "choose an appropriate display format"; its printed results are ENG 4, so f ENG 4 (f GTO 4) is set to show the printed digits; checks use the display's own exponent spacing.
+keys: f GTO 4
+keys: 160 EEX 6 CHS ENTER↑ .01 EEX 6 CHS GSB 1  => 125.82    03
+wait: 1
+keys: 60 ENTER↑ 2.5 GSB 2  => 2.8145   -06
+wait: 1
+keys: 60 ENTER↑ 2.5 GSB 4  => 942.48    00
+wait: 1
+keys: 345 ENTER↑ 1.25 EEX 6 GSB 5  => 95.220   -03
+wait: 1
+keys: 1.25 EEX 6 GSB 7  => 276.00   -06
+wait: 1
+keys: 120 ENTER↑ 240 GSB 9  => 80.000    00
+wait: 1
+keys: 50 GSB 9  => 30.769    00
+wait: 1
+keys: CHS 25 GSB 9  => 133.33    00
+wait: 1

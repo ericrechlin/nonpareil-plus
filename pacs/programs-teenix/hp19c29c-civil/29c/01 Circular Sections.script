@@ -1,0 +1,13 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Civil Engineering 00029-90012, page 1 (PDF page 5): example 1, I = 60 in^4 -> I, J, A, d; example 2, d = 10 cm -> I, J, A, d. The book gives no display format; f FIX 2 is set only to show the printed two decimals.
+keys: f SST 2
+keys: 60 GSB 1  => 60.00
+wait: 1
+keys: R↓  => 120.00
+keys: R↓  => 27.46
+keys: R↓  => 5.91
+keys: 10 GSB 4  => 490.87
+wait: 1
+keys: R↓  => 981.75
+keys: R↓  => 78.54
+keys: R↓  => 10.00

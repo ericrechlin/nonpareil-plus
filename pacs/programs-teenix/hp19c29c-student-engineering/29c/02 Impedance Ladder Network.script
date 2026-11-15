@@ -1,0 +1,22 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Student Engineering 00029-90014, page 5 (PDF page 9): ladder network at f = 4 MHz: 50 ohm || 2400 pF, series 2.56 uH, || 796 pF, in FIX 2
+keys: f #11 2 4 EEX 6 GSB 1
+wait: 5
+keys: 50 GSB 3  => 50.00
+wait: 1
+keys: x<>y  => 0.00
+wait: 1
+keys: 2400 EEX 12 CHS GSB 5  => 15.74
+wait: 1
+keys: x<>y  => -71.66
+wait: 1
+keys: 2.56 EEX 6 CHS GSB 2
+wait: 5
+keys: GSB 5  => 49.65
+wait: 1
+keys: x<>y  => 84.28
+wait: 1
+keys: 796 EEX 12 CHS GSB 5  => 497.69
+wait: 1
+keys: x<>y  => 0.98
+wait: 1

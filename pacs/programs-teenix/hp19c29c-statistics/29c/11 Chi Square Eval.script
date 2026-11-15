@@ -1,0 +1,43 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Statistics 00029-90006, page 32 (PDF page 36): example 1, unequal expected values, with one erroneous pair corrected; page 33 (PDF page 37): example 2, die tossed 120 times (equal expected values); FIX 2 set to show the printed 2-decimal values; the printed E of example 2 is smudged ("2?.??"), read as 20.00
+keys: f SST 2
+keys: f EEX
+keys: 8 ENTER 9.6 GSB 1
+wait: 2
+keys: 50 ENTER 46.75 GSB 1
+wait: 2
+keys: 47 ENTER 51.85 GSB 1
+wait: 2
+keys: 56 ENTER 54.4 GSB 1
+wait: 2
+keys: 5 ENTER 8.25 GSB 1
+wait: 2
+keys: 14 ENTER 9.15 GSB 1
+wait: 2
+keys: 6 ENTER 9 GSB 1
+wait: 2
+keys: 6 ENTER 9 GSB 2
+wait: 2
+keys: GSB 3 => 4.84
+wait: 1
+keys: f EEX
+keys: 25 GSB 1
+wait: 2
+keys: 17 GSB 1
+wait: 2
+keys: 15 GSB 1
+wait: 2
+keys: 23 GSB 1
+wait: 2
+keys: 24 GSB 1
+wait: 2
+keys: 16 GSB 1
+wait: 2
+keys: 9 GSB 1
+wait: 2
+keys: 9 GSB 2
+wait: 2
+keys: GSB 4 => 5.00
+wait: 1
+keys: R/S => 20.00
+wait: 1

@@ -1,0 +1,11 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Civil Engineering 00029-90012, page 26 (PDF page 30): example 1, 0 fixed ends, P = 15000, E = 30e6, I = 0 (unknown), l = 8 -> I = 3.24-03; example 2, 1 fixed end, P = 0 (unknown), E = 30e6, I = 700, l = 480 -> P = 224893.33. The book gives no display format; f FIX 2 is set only to show the printed two decimals (FIX 2 shows 0.00324 in scientific form, as printed "3.24-03"; the check uses the display's own spacing).
+keys: f SST 2
+keys: 0 GSB 1
+wait: 3
+keys: 15000 ENTER↑ 30 EEX 6 ENTER↑ 0 ENTER↑ 8 GSB 2  => 3.24     -03
+wait: 1
+keys: 1 GSB 1
+wait: 3
+keys: 0 ENTER↑ 30 EEX 6 ENTER↑ 700 ENTER↑ 480 GSB 2  => 224893.33
+wait: 1

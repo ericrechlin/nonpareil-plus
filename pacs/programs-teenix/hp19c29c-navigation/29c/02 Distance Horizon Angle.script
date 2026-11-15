@@ -1,0 +1,13 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Navigation 00029-90011, page 6 (PDF page 10): examples 1-3, distance by horizon angle / short of horizon, height of object; FIX 2 set to show the printed 2-decimal values
+keys: f SST 2
+keys: 1.7 STO 1 22 STO 2 .2124 GSB 1 => 2735.25
+wait: 1
+keys: R/S => 0.45
+wait: 1
+keys: 1.9 CHS STO 1 41 ENTER .5612 GSB 2 => 2595.50
+wait: 1
+keys: R/S => 0.43
+wait: 1
+keys: 0 STO 1 2015 ENTER 1.1512 GSB 3 => 44.08
+wait: 1

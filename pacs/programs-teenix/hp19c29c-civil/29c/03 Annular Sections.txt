@@ -1,0 +1,74 @@
+model: 29c
+title: Annular Sections
+source: HP-19C/HP-29C Solutions: Civil Engineering, 00029-90012; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cCivil.zip (SHA-256 76539046ffbb2e1ee023b1648747380dcb9a8147540fa276a65040a45415e7d4)
+source: member 03 Annular Sections.pgf (SHA-256 9483404d84fc98674b3210e3445d9fda20ba09fad341a5befce57023b2ee76aa), decoded by tools/teenix_books.py and read back through the 29c program display
+# Corrected from HP's printed listing: HP's listing (book page 9, PDF 13) has steps 19-23 pi x 6 4 / (pi(do^4-di^4)/64); Teenix's dump has 5 at step 21, and the printed I = 16.15 for do = 4.5, di = 3 needs 6.
+# Edits to Teenix's dump (29c keycodes): replace 21: 06.
+# Verified below against the corrected program memory, not the original dump.
+
+01                  15 13 01
+02                  23 03
+03                  22
+04                  23 01
+05                  21
+06                  23 02
+07                  15 71
+08                  13 09
+09                  22
+10                  15 71
+11                  13 08
+12                  24 01
+13                  04
+14                  14 64
+15                  24 02
+16                  04
+17                  14 64
+18                  41
+19                  15 73
+20                  61
+21                  06
+22                  04
+23                  71
+24                  23 03
+25                  15 13 07
+26                  24 01
+27                  15 63
+28                  24 02
+29                  15 63
+30                  41
+31                  15 73
+32                  61
+33                  04
+34                  71
+35                  24 03
+36                  24 02
+37                  24 01
+38                  74
+39                  15 13 09
+40                  24 03
+41                  32
+42                  12 00
+43                  23 02
+44                  13 07
+45                  15 13 08
+46                  24 02
+47                  23 01
+48                  24 03
+49                  12 00
+50                  23 01
+51                  13 07
+52                  15 13 00
+53                  06
+54                  04
+55                  61
+56                  15 73
+57                  71
+58                  24 01
+59                  04
+60                  14 64
+61                  51
+62                  04
+63                  15 74
+64                  14 64
+65                  15 12

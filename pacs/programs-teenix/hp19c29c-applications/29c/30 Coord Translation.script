@@ -1,0 +1,22 @@
+model: 29c
+source: HP-19C/HP-29C Applications Book, pages 140 and 142 (PDF pages 142 and 144): Examples 1-2, translation and rotation of coordinates (FIX 2 set first to match the printed 2-decimal outputs; DEG is the power-on mode)
+keys: f #11 2
+keys: 1 CHS ENTER 4 ENTER 30 GSB 0  => -1.00
+wait: 1
+keys: 1 ENTER 3 GSB 1  => 1.23
+wait: 1
+keys: R/S  => -1.87
+wait: 1
+keys: 5 ENTER 7 GSB 2  => -0.17
+wait: 1
+keys: R/S  => 12.56
+wait: 1
+keys: 54000 ENTER 118000 ENTER 17 CHS GSB 0
+wait: 3
+keys: 55750 ENTER 119300 GSB 1  => 1293.45
+wait: 1
+keys: R/S  => 1754.85
+wait: 1
+keys: 57450 ENTER 120500 GSB 1  => 2568.32
+wait: 1
+keys: R/S  => 3399.44

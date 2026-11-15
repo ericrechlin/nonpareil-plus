@@ -1,0 +1,58 @@
+model: 29c
+source: HP-19C/HP-29C Applications Book, pages 136-137 (PDF pages 138-139): Example, horizontal curve layout, degree of curve 12°30', central angle 35°30', PC station 7+85.40 (the program sets FIX 4; FIX 2 / FIX 3 are set only around the two outputs the book prints as 785.40 and 284.000, then FIX 4 is restored; the book's .5445 and .2325 are shown by the display as 0.5445 and 0.2325)
+keys: 785.40 ENTER 12.30 CHS GSB 1
+wait: 3
+keys: f #11 2  => 785.40
+keys: f #11 4
+keys: RCL 1  => 458.3662
+keys: 800 GSB 2  => 14.6000
+wait: 1
+keys: R/S  => 0.5445
+wait: 1
+keys: R/S  => 14.5994
+wait: 1
+keys: R/S  => 14.5994
+wait: 1
+keys: RCL 8  => 0.2325
+wait: 1
+keys: RCL 9  => 14.5975
+wait: 1
+keys: 900 GSB 2  => 114.6000
+wait: 1
+keys: R/S  => 7.0945
+wait: 1
+keys: R/S  => 114.3018
+wait: 1
+keys: R/S  => 99.8018
+wait: 1
+keys: RCL 8  => 14.2516
+wait: 1
+keys: RCL 9  => 113.4098
+wait: 1
+keys: 1000 GSB 2  => 214.6000
+wait: 1
+keys: R/S  => 13.2445
+wait: 1
+keys: R/S  => 212.6454
+wait: 1
+keys: R/S  => 99.8018
+wait: 1
+keys: RCL 8  => 49.3252
+wait: 1
+keys: RCL 9  => 206.8455
+wait: 1
+keys: 35.30 GSB 3  => 284.0000
+wait: 1
+keys: R/S  => 1069.4000
+wait: 1
+keys: R/S  => 146.7242
+wait: 1
+keys: 1069.40 GSB 2
+wait: 3
+keys: f #11 3  => 284.000
+keys: f #11 4
+keys: R/S  => 17.4500
+wait: 1
+keys: R/S  => 279.4790
+wait: 1
+keys: R/S  => 69.3337

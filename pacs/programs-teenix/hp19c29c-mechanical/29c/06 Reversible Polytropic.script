@@ -1,0 +1,13 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Mechanical Engineering 00029-90013, page 20 (PDF page 24): example, compression ratio 8.5, n 1.43, inlet 300 K and 1 atm; the book's 19C prints the stack with PRST and says the 29C reviews it manually, done here with R down; the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits
+keys: f #11 2
+keys: 1.43 GSB 1
+wait: 2
+keys: 8.5 g #74 GSB 3  => 21.33
+wait: 1
+keys: RDN  => 2.51
+keys: RDN  => 0.12
+keys: RDN  => 8.50
+keys: RDN  => 21.33
+keys: RCL 8 300 *  => 752.96
+keys: RCL 5 1 *  => 21.33

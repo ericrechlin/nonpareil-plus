@@ -1,0 +1,106 @@
+model: 19c
+title: Parabolic Curve Fit
+source: HP-19C/HP-29C Solutions: Statistics, 00029-90006; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cStat.zip (SHA-256 f17fd0d9bc5d3bf99798c01fee00a7a90593c256694569b5c621e8ad0e21d130)
+source: member 08 Parabolic Curve Fit.pgf (SHA-256 562d41417f24bc8ce6b1f5747113bfc29f3be61429c3c1aa560859c33d904cbb), decoded by tools/teenix_books.py and read back through the 19c program display
+# Corrected from HP's printed listing: HP's listing (book page 25, PDF 29) has step 40 ST-9 (STO- 9, 23 41 09); Teenix's dump has STO 9 (23 09), and the printed a2, a1, a0 and y(4) need STO- 9.
+# Edits to Teenix's dump (29c keycodes): replace 40: 23 41 09.
+# Verified below against the corrected program memory, not the original dump.
+
+01                  25 14 01
+02                  35
+03                  16 63
+04                  16 63
+05                  03
+06                  16 54
+07                  45 41 08
+08                  51
+09                  45 41 07
+10                  16 53
+11                  51
+12                  45 41 09
+13                  55 .0
+14                  64
+15                  25 14 02
+16                  55 08
+17                  55 .2
+18                  45 06
+19                  45 61 07
+20                  45 61 09
+21                  61
+22                  55 .1
+23                  45 61 .2
+24                  45 61 08
+25                  45 61 .5
+26                  55 .0
+27                  45 61 .1
+28                  45 61 06
+29                  45 61 .3
+30                  12
+31                  12
+32                  55 .1
+33                  45 31 .2
+34                  31
+35                  31
+36                  55 06
+37                  45 31 07
+38                  45 31 08
+39                  55 .3
+40                  45 31 09
+41                  45 31 .5
+42                  55 .2
+43                  45 61 08
+44                  45 61 .5
+45                  16 63
+46                  25 61
+47                  14 00
+48                  45 61 07
+49                  45 61 09
+50                  55 08
+51                  45 31 07
+52                  55 .5
+53                  45 31 09
+54                  25 14 00
+55                  55 07
+56                  45 61 09
+57                  55 09
+58                  55 08
+59                  51
+60                  45 31 .5
+61                  55 09
+62                  64
+63                  55 06
+64                  51
+65                  45 31 .3
+66                  55 .5
+67                  64
+68                  55 .1
+69                  51
+70                  45 31 .3
+71                  55 .3
+72                  64
+73                  25 14 03
+74                  21
+75                  25 53
+76                  55 09
+77                  51
+78                  11
+79                  55 .5
+80                  51
+81                  41
+82                  55 .3
+83                  41
+84                  64
+85                  25 14 04
+86                  16 35
+87                  16 63
+88                  16 63
+89                  03
+90                  16 54
+91                  45 31 08
+92                  51
+93                  45 31 07
+94                  16 53
+95                  51
+96                  45 31 09
+97                  55 .0

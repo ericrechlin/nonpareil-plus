@@ -1,0 +1,25 @@
+model: 29c
+source: HP-19C/HP-29C Applications Book, page 57 (PDF page 59): Biorhythms, example (FIX 0 set only for the day number, printed as "711656", then FIX 2 to match the printed 2-decimal bio values)
+keys: f #11 0
+keys: 3.271948 GSB 1  => 711656.
+wait: 1
+keys: f #11 2
+keys: 6.291976 R/S  => -1.00
+wait: 1
+keys: R/S  => -0.62
+wait: 1
+keys: R/S  => -1.00
+wait: 1
+keys: R/S
+wait: 3
+keys: R/S  => -0.98
+wait: 1
+keys: R/S  => -0.78
+wait: 1
+keys: R/S  => -0.97
+wait: 1
+keys: R/S  => -0.89
+wait: 1
+keys: R/S  => -0.90
+wait: 1
+keys: R/S  => -0.91

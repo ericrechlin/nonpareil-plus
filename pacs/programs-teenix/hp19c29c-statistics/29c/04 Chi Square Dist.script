@@ -1,0 +1,15 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Statistics 00029-90006, pages 11-12 (PDF pages 15-16): examples 1 (v=20, x=9.591 and x=15) and 2 (v=3, x=7.82); FIX 2 set to show the printed 2-decimal values
+keys: f SST 2
+keys: 20 ENTER 9.591 GSB 1 => 0.02
+wait: 1
+keys: R/S => 0.03
+wait: 1
+keys: 15 STO 2 GSB 2 => 0.06
+wait: 1
+keys: R/S => 0.22
+wait: 1
+keys: 3 ENTER 7.82 GSB 1 => 0.02
+wait: 1
+keys: R/S => 0.95
+wait: 1

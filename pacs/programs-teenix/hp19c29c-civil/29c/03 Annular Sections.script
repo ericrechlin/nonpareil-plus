@@ -1,0 +1,13 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Civil Engineering 00029-90012, page 7 (PDF page 11): di = 3, do = 0 (unknown), I = 10 -> do, di, I, J, A; then di = 3, do = 4.5, I = 0 (unknown) -> do, di, I. The book gives no display format; f FIX 2 is set only to show the printed two decimals.
+keys: f SST 2
+keys: 3 ENTER↑ 0 ENTER↑ 10 GSB 1  => 4.11
+wait: 1
+keys: R↓  => 3.00
+keys: R↓  => 10.00
+keys: 2 ×  => 20.00
+keys: R↓  => 6.18
+keys: 3 ENTER↑ 4.5 ENTER↑ 0 GSB 1  => 4.50
+wait: 1
+keys: R↓  => 3.00
+keys: R↓  => 16.15

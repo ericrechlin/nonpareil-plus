@@ -1,0 +1,15 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Mathematics 00029-90005, page 35 (PDF page 39): examples 1-6, Si(.69), Si(.98), Ci(1.38), Ci(5), Ei(1.59), Ei(.61); the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits
+keys: f #11 2
+keys: .577215665 STO . 0
+keys: .69 GSB 1  => 0.67
+wait: 1
+keys: .98 GSB 1  => 0.93
+wait: 1
+keys: 1.38 GSB 2  => 0.46
+wait: 1
+keys: 5 GSB 2  => -0.19
+wait: 1
+keys: 1.59 GSB 3  => 3.57
+wait: 1
+keys: .61 GSB 3  => 0.80

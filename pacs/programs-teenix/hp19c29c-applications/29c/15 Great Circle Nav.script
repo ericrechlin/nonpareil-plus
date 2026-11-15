@@ -1,0 +1,26 @@
+model: 29c
+source: HP-19C/HP-29C Applications Book, page 72 (PDF page 74): Great Circle Navigation, examples 1-2 (FIX 2 set to match the printed 2-decimal outputs)
+keys: f #11 2
+keys: 35.40 GSB 0
+wait: 2
+keys: 139.45 CHS R/S  => -139.75
+wait: 1
+keys: 37.49 R/S
+wait: 2
+keys: 122.25 R/S  => 122.42
+wait: 1
+keys: GSB 1  => 4460.04
+wait: 1
+keys: R/S  => 54.37
+wait: 1
+keys: 33.533 CHS GSB 0
+wait: 2
+keys: 18.231 CHS R/S  => -18.39
+wait: 1
+keys: 40.271 R/S
+wait: 2
+keys: 73.494 R/S  => 73.83
+wait: 1
+keys: GSB 1  => 6763.09
+wait: 1
+keys: R/S  => 304.48

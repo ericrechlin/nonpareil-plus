@@ -1,0 +1,46 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Statistics 00029-90006, page 29 (PDF page 33): example n1 = 8, n2 = 10, D = 0; FIX 2 set to show the printed 2-decimal values; one Σ+ per line with a wait after each (a key pressed while Σ+ was still executing was lost)
+keys: f SST 2
+keys: f EEX
+keys: 79 Σ+
+wait: 1
+keys: 84 Σ+
+wait: 1
+keys: 108 Σ+
+wait: 1
+keys: 114 Σ+
+wait: 1
+keys: 120 Σ+
+wait: 1
+keys: 103 Σ+
+wait: 1
+keys: 122 Σ+
+wait: 1
+keys: 120 Σ+
+wait: 1
+keys: GSB 1
+wait: 2
+keys: 91 Σ+
+wait: 1
+keys: 103 Σ+
+wait: 1
+keys: 90 Σ+
+wait: 1
+keys: 113 Σ+
+wait: 1
+keys: 108 Σ+
+wait: 1
+keys: 87 Σ+
+wait: 1
+keys: 100 Σ+
+wait: 1
+keys: 80 Σ+
+wait: 1
+keys: 99 Σ+
+wait: 1
+keys: 54 Σ+
+wait: 1
+keys: GSB 2 => 16.00
+wait: 1
+keys: 0 R/S => 1.73
+wait: 1

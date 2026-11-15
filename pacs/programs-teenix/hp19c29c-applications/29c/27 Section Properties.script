@@ -1,0 +1,44 @@
+model: 29c
+source: HP-19C/HP-29C Applications Book, pages 125-126 (PDF pages 127-128): Examples 1-2, section properties of a rectangle and of a three-rectangle channel beam (FIX 2 set first to match the printed 2-decimal outputs; DEG is the power-on mode)
+keys: f #11 2
+keys: f EEX 3 ENTER 5 ENTER 1.5 ENTER 2.5 GSB 0  => 56.25
+wait: 1
+keys: GSB 1  => 1.50
+wait: 1
+keys: R/S  => 2.50
+wait: 1
+keys: R/S  => 15.00
+wait: 1
+keys: RCL 7  => 125.00
+keys: RCL 8  => 45.00
+keys: RCL 9  => 56.25
+keys: GSB 2  => 31.25
+wait: 1
+keys: R/S  => 11.25
+wait: 1
+keys: R/S  => 0.00
+wait: 1
+keys: GSB 3  => 0.00
+wait: 1
+keys: f EEX 10 ENTER 2 ENTER 6 ENTER 1 GSB 0  => 120.00
+wait: 1
+keys: 1 ENTER 14 ENTER 0.5 ENTER 7 GSB 0  => 49.00
+wait: 1
+keys: 15 ENTER 1 ENTER 8.5 ENTER 13.5 GSB 0  => 1721.25
+wait: 1
+keys: GSB 1  => 5.19
+wait: 1
+keys: R/S  => 6.54
+wait: 1
+keys: R/S  => 49.00
+wait: 1
+keys: RCL 7  => 3676.33
+keys: RCL 8  => 2256.33
+keys: RCL 9  => 1890.25
+keys: GSB 2  => 1580.00
+wait: 1
+keys: R/S  => 934.49
+wait: 1
+keys: R/S  => 225.61
+wait: 1
+keys: GSB 3  => -17.48

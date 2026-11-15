@@ -1,0 +1,100 @@
+model: 19c
+title: Isentropic Flow
+source: HP-19C/HP-29C Solutions: Mechanical Engineering, 00029-90013; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cCMecEng.zip (SHA-256 445fd979b429399e13c1194bfd1b2fe161fc9c86b9f752fbb52cce441e1cfade)
+source: member 07 Isentropic Flow.pgf (SHA-256 2bccb3f5deeb0f11d87fbfd406a2b1414be942eb1336fc923bd1925c0fddcbd8), decoded by tools/teenix_books.py and read back through the 19c program display
+# Corrected from HP's printed listing: HP's listing (book page 26, PDF 30) has step 53 GTO0 (the printer's slashed zero, read at 600 dpi); Teenix's dump has GTO 8 and the program has no label 8, so example 2 stops with Error where the book prints M = 2.11.
+# Edits to Teenix's dump (29c keycodes): replace 53: 13 00.
+# Verified below against the corrected program memory, not the original dump.
+
+01                  25 14 01
+02                  45 04
+03                  45 07
+04                  01
+05                  45 41 07
+06                  31
+07                  45 03
+08                  45 61 07
+09                  02
+10                  45 61 07
+11                  41
+12                  45 02
+13                  64
+14                  25 14 02
+15                  21
+16                  25 54
+17                  61
+18                  16 63
+19                  45 06
+20                  21
+21                  25 52
+22                  16 53
+23                  41
+24                  11
+25                  03
+26                  51
+27                  16 54
+28                  45 01
+29                  25 14 00
+30                  55 06
+31                  13 03
+32                  61
+33                  01
+34                  31
+35                  63
+36                  05
+37                  55 08
+38                  61
+39                  63
+40                  05
+41                  55 01
+42                  61
+43                  31
+44                  61
+45                  45 41 01
+46                  55 01
+47                  61
+48                  25 54
+49                  23
+50                  22
+51                  04
+52                  16 31
+53                  14 00
+54                  14 09
+55                  25 14 03
+56                  55 01
+57                  55 03
+58                  51
+59                  02
+60                  41
+61                  55 02
+62                  61
+63                  45 08
+64                  55 07
+65                  16 54
+66                  55 01
+67                  16 53
+68                  61
+69                  25 13
+70                  25 14 09
+71                  02
+72                  55 01
+73                  55 03
+74                  51
+75                  02
+76                  41
+77                  61
+78                  45 08
+79                  55 08
+80                  55 04
+81                  55 03
+82                  61
+83                  16 54
+84                  45 05
+85                  55 05
+86                  55 04
+87                  25 64
+88                  16 54
+89                  45 06
+90                  55 01
+91                  16 53

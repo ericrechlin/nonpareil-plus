@@ -1,0 +1,57 @@
+model: 19c
+title: Resistive Reactive Circuit
+source: HP-19C/HP-29C Solutions: Electrical Engineering, 00029-90008; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cEE.zip (SHA-256 117b1a686082a68d3183faadcf0159ed52553622f916fc052edb2f78b1cdacd0)
+source: member 01 Resistive Reactive Circuit.pgf (SHA-256 af52a24d86bbabd8cea9387ec8ba60da0a3b72e1b84d131d965a7be2928a3373), decoded by tools/teenix_books.py and read back through the 19c program display
+# Corrected from HP's printed listing: HP's listing (book page 4, PDF 8) has step 03 sqrt(x) (14 63) for f = 1/(2 pi sqrt(LC)); Teenix's dump has x^2 (15 63), and the printed 125.82+03 needs sqrt(x); the Student Engineering book's copy of this program has 14 63.
+# Edits to Teenix's dump (29c keycodes): replace 3: 14 63.
+# Verified below against the corrected program memory, not the original dump.
+
+01                  25 14 01
+02                  51
+03                  16 53
+04                  14 00
+05                  25 14 02
+06                  11
+07                  13 00
+08                  25 53
+09                  11
+10                  61
+11                  64
+12                  25 14 03
+13                  51
+14                  14 00
+15                  25 14 04
+16                  51
+17                  13 00
+18                  25 64
+19                  64
+20                  25 14 05
+21                  25 64
+22                  25 14 06
+23                  11
+24                  25 53
+25                  51
+26                  64
+27                  25 14 07
+28                  25 64
+29                  25 14 08
+30                  51
+31                  16 53
+32                  64
+33                  25 14 00
+34                  02
+35                  51
+36                  25 63
+37                  51
+38                  25 64
+39                  25 13
+40                  25 14 09
+41                  51
+42                  21
+43                  21
+44                  16 63
+45                  61
+46                  16 63
+47                  41
+48                  61

@@ -1,0 +1,9 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Navigation 00029-90011, page 24 (PDF page 28): example, Manila to Los Angeles great-circle latitudes at 160°34'W and 180°; FIX 4 set to show the printed 4-decimal values (the emulated 29C starts in FIX 2)
+keys: f SST 4
+keys: 12.4512 ENTER 124.2006 CHS ENTER 33.4848 ENTER 120.0706 GSB 1
+wait: 3
+keys: 160.34 GSB 2 => 41.2108
+wait: 1
+keys: 180 GSB 2 => 39.4133
+wait: 1

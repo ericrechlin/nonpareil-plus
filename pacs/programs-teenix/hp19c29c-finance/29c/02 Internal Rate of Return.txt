@@ -1,0 +1,81 @@
+model: 29c
+title: Internal Rate of Return
+source: HP-19C/HP-29C Solutions: Finance, 00029-90007; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cFinance.zip (SHA-256 7019d1e8aed36a10602bff745a90214245b3b574c533702223bbb2748665aac9)
+source: member 02 Internal Rate of Return.pgf (SHA-256 5cb36e68aa2c8dbc0d20003a4a96dccb5e6c7d41e34595575edc2511036fc247), decoded by tools/teenix_books.py and read back through the 29c program display
+# Corrected from HP's printed listing: HP's listing (book page 7, PDF 11) has step 35 STO0 (the printer's slashed zero), resetting the index register; Teenix's dump has STO 8, and the second pass then divides by zero (Error where the book prints 4.23).
+# Edits to Teenix's dump (29c keycodes): replace 35: 23 00.
+# Verified below against the corrected program memory, not the original dump.
+
+01                  15 13 01
+02                  04
+03                  23 00
+04                  15 13 00
+05                  74
+06                  23 22
+07                  15 24
+08                  13 00
+09                  15 13 02
+10                  15 64
+11                  15 23
+12                  23 01
+13                  24 00
+14                  23 03
+15                  01
+16                  31
+17                  00
+18                  23 02
+19                  15 13 06
+20                  24 00
+21                  03
+22                  14 71
+23                  13 08
+24                  22
+25                  03
+26                  41
+27                  24 22
+28                  12 07
+29                  15 23
+30                  13 06
+31                  15 13 08
+32                  22
+33                  22
+34                  24 03
+35                  23 00
+36                  22
+37                  24 02
+38                  24 01
+39                  41
+40                  21
+41                  71
+42                  61
+43                  51
+44                  14 73
+45                  15 64
+46                  33
+47                  32
+48                  06
+49                  14 41
+50                  13 05
+51                  22
+52                  22
+53                  01
+54                  41
+55                  33
+56                  02
+57                  61
+58                  74
+59                  15 13 05
+60                  22
+61                  22
+62                  00
+63                  23 02
+64                  13 06
+65                  15 13 07
+66                  23 51 02
+67                  61
+68                  51
+69                  21
+70                  23 71 02
+71                  71
+72                  15 12

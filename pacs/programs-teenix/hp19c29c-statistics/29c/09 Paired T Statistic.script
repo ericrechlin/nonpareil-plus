@@ -1,0 +1,22 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Statistics 00029-90006, page 26 (PDF page 30): example, five paired observations; initialize with CLEAR SIGMA (f CLx) as on the printed tape "CLΣ"; FIX 2 set to show the printed 2-decimal values
+keys: f SST 2
+keys: f CLx
+keys: 14 ENTER 17 GSB 1
+wait: 2
+keys: 17.5 ENTER 20.7 GSB 1
+wait: 2
+keys: 17 ENTER 21.6 GSB 1
+wait: 2
+keys: 17.5 ENTER 20.9 GSB 1
+wait: 2
+keys: 15.4 ENTER 17.2 GSB 1
+wait: 2
+keys: GSB 2 => -3.20
+wait: 1
+keys: R/S => 1.00
+wait: 1
+keys: R/S => -7.16
+wait: 1
+keys: R/S => 4.00
+wait: 1

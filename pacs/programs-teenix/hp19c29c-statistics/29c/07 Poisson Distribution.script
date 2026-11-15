@@ -1,0 +1,9 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Statistics 00029-90006, page 20 (PDF page 24): example lambda = 3.2, x = 7; f(0) = .04 from User Instructions page 21 (PDF page 25); FIX 2 set to show the printed 2-decimal values
+keys: f SST 2
+keys: 3.2 GSB 1 => 0.04
+wait: 1
+keys: 7 R/S => 0.03
+wait: 1
+keys: R/S => 0.98
+wait: 1

@@ -1,0 +1,18 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Mathematics 00029-90005, page 19 (PDF page 23): examples 1-6 (octal +, -, x, /, A3C9 hex to decimal, 30690 decimal to hex); display set with the book's f FIX 0 (instruction step 1). The GSB 0 before the final CHS is on its own line with a wait so the program finishes first.
+keys: f #11 0
+keys: 8 STO 7
+keys: 213 ENTER 37507 GSB 1  => 37722.
+wait: 1
+keys: 12 ENTER 37 GSB 2  => -25.
+wait: 1
+keys: 12345 ENTER 4567 GSB 3  => 61341563.
+wait: 1
+keys: 16 ENTER 4 GSB 4  => 3.
+wait: 1
+keys: 16 STO 7
+keys: 10031209 CHS GSB 0  => 41929.
+wait: 1
+keys: 30690 GSB 0
+wait: 30
+keys: CHS  => 7071402.

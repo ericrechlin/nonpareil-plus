@@ -1,0 +1,50 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Games 00029-90010, page 26 (PDF page 30): three printed games (boat overloaded; M's outnumbered on left bank; M's outnumbered on boat); only the printed outputs are checked
+keys: GSB 5
+wait: 1
+keys: GSB 1
+wait: 1
+keys: GSB 2
+wait: 1
+keys: GSB 2
+wait: 1
+keys: GSB 2
+wait: 1
+keys: GSB 3  => 4.00
+wait: 1
+keys: GSB 5
+wait: 1
+keys: GSB 2
+wait: 1
+keys: GSB 2
+wait: 1
+keys: GSB 2
+wait: 1
+keys: GSB 3  => 0.03
+wait: 1
+keys: GSB 2
+wait: 1
+keys: GSB 2
+wait: 1
+keys: GSB 4  => 3.00
+wait: 1
+keys: GSB 5
+wait: 1
+keys: GSB 1
+wait: 1
+keys: GSB 2
+wait: 1
+keys: GSB 3  => 0.11
+wait: 1
+keys: GSB 2
+wait: 1
+keys: GSB 4  => 0.10
+wait: 1
+keys: GSB 1
+wait: 1
+keys: GSB 1
+wait: 1
+keys: GSB 2
+wait: 1
+keys: GSB 3  => 2.00
+wait: 1

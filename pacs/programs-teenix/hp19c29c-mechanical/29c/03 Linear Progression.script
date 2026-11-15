@@ -1,0 +1,28 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Mechanical Engineering 00029-90013, page 9 (PDF page 13): example slider crank, N 4800 RPM, E 0, L 7, R 2; theta 0, 15 and 225 degrees as printed (the book elides 45-180); the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits
+keys: f #11 2
+keys: 4800 ENTER 0 ENTER 7 ENTER 2 GSB 1  => 502.65
+wait: 1
+keys: 0 GSB 2  => 9.00
+wait: 1
+keys: R/S  => 9.00
+wait: 1
+keys: R/S  => 5.00
+wait: 1
+keys: -  => 4.00
+wait: 1
+keys: GSB 3  => 0.00
+wait: 1
+keys: GSB 4  => -649701.96
+wait: 1
+keys: 15 GSB 2  => 8.91
+wait: 1
+keys: GSB 3  => -332.20
+wait: 1
+keys: GSB 4  => -614226.44
+wait: 1
+keys: 225 GSB 2  => 5.44
+wait: 1
+keys: GSB 3  => 564.22
+wait: 1
+keys: GSB 4  => 354181.29

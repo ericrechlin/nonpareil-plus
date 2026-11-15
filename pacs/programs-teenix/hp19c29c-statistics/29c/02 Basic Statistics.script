@@ -1,0 +1,39 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Statistics 00029-90006, page 4 (PDF page 8): 7 data pairs, means, s, covariance, r, then population versions; FIX 2 set to show the printed 2-decimal values; each Σ+ gets its own line and a wait (keys typed during Σ+ are lost)
+keys: f SST 2
+keys: GSB 1
+wait: 2
+keys: 92 ENTER 26 Σ+
+wait: 1
+keys: 85 ENTER 30 Σ+
+wait: 1
+keys: 78 ENTER 44 Σ+
+wait: 1
+keys: 81 ENTER 50 Σ+
+wait: 1
+keys: 54 ENTER 62 Σ+
+wait: 1
+keys: 51 ENTER 68 Σ+
+wait: 1
+keys: 40 ENTER 74 Σ+
+wait: 1
+keys: R/S => 50.57
+wait: 1
+keys: R/S => 68.71
+wait: 1
+keys: R/S => 18.50
+wait: 1
+keys: R/S => 20.00
+wait: 1
+keys: R/S => -354.14
+wait: 1
+keys: R/S => -0.96
+wait: 1
+keys: GSB 2 => 17.13
+wait: 1
+keys: R/S => 18.51
+wait: 1
+keys: R/S => -303.55
+wait: 1
+keys: R/S => -0.96
+wait: 1

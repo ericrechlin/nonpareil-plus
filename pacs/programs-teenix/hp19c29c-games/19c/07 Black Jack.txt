@@ -1,0 +1,73 @@
+model: 19c
+title: Black Jack
+source: HP-19C/HP-29C Solutions: Games, 00029-90010; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cGames.zip (SHA-256 304126a15597fe0fd818ea7c27d153d5fa6b439adc116537e37466812929fe26)
+source: member 07 Black Jack.pgf (SHA-256 99a9d272a0d7e0f5e8df1578927e2c0573b8ef26e6e8e6e7c0ee0e777e95bd0f), decoded by tools/teenix_books.py and read back through the 19c program display
+# Corrected from HP's printed listing: HP's listing has step 39 RCL6 (the bet); Teenix's dump has RCL 5, so the bankroll moves by the player's total instead of the bet (65.00 printed, 68.00 shown).
+# Edits to Teenix's dump (29c keycodes): replace 39: 24 06.
+# Verified below against the corrected program memory, not the original dump.
+
+01                  25 14 01
+02                  45 06
+03                  00
+04                  45 00
+05                  45 04
+06                  45 05
+07                  16 13 00
+08                  25 14 07
+09                  13 00
+10                  45 41 05
+11                  02
+12                  01
+13                  55 05
+14                  16 64
+15                  16 61
+16                  14 09
+17                  16 41
+18                  14 08
+19                  64
+20                  14 07
+21                  25 14 02
+22                  13 00
+23                  45 41 04
+24                  02
+25                  01
+26                  55 04
+27                  16 64
+28                  16 41
+29                  14 09
+30                  55 05
+31                  11
+32                  16 41
+33                  14 08
+34                  14 02
+35                  25 14 08
+36                  01
+37                  45 00
+38                  25 14 09
+39                  55 06
+40                  25 45
+41                  22
+42                  22
+43                  45 41 02
+44                  16 13 02
+45                  55 02
+46                  64
+47                  25 14 00
+48                  01
+49                  00
+50                  55 01
+51                  25 63
+52                  41
+53                  25 53
+54                  25 52
+55                  45 01
+56                  01
+57                  03
+58                  51
+59                  01
+60                  41
+61                  16 52
+62                  16 41
+63                  11
+64                  25 13

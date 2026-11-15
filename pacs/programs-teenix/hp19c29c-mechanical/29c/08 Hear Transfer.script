@@ -1,0 +1,22 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Mechanical Engineering 00029-90013, page 28 (PDF page 32): example 1 (insulated steel pipe, U per foot, heat loss for 100 ft at 115 F) and example 2 (brick and wood wall, U and heat flux at 70 F); the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits. Each intermediate GSB is followed by a wait so it finishes before the next entry.
+keys: f #11 2
+keys: f #33 1000 ENTER 4 ENTER 12 / GSB 1
+wait: 3
+keys: 25 ENTER 5 ENTER 12 / GSB 2
+wait: 3
+keys: .1 ENTER 9 ENTER 12 / GSB 2
+wait: 3
+keys: 5 ENTER 9 ENTER 12 / GSB 1  => 0.98
+wait: 1
+keys: 115 *  => 112.44
+keys: 100 *  => 11244.20
+keys: f #33 23 GSB 3
+wait: 3
+keys: .4 ENTER 1 GSB 4
+wait: 3
+keys: .12 ENTER 1 ENTER 12 / GSB 4
+wait: 3
+keys: 5 GSB 3  => 0.29
+wait: 1
+keys: 70 *  => 20.36

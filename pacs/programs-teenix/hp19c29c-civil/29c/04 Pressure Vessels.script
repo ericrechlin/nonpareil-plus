@@ -1,0 +1,7 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Civil Engineering 00029-90012, page 10 (PDF page 14): example 1, basketball D = 9.3, s = 0 (unknown), P = 9, t = 1/32 -> 669.60 psi; example 2, D = 4, sc/2 = 15000/2, P = 1000, t = 0 (unknown) -> 0.13 in. 1/x is g R/S (code 15 74). The book gives no display format; f FIX 2 is set only to show the printed two decimals.
+keys: f SST 2
+keys: 9.3 ENTER↑ 0 ENTER↑ 9 ENTER↑ 32 g #74 GSB 1  => 669.60
+wait: 1
+keys: 4 ENTER↑ 15000 ENTER↑ 2 ÷ 1000 ENTER↑ 0 GSB 1  => 0.13
+wait: 1

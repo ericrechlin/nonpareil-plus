@@ -1,0 +1,13 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Electrical Engineering 00029-90008, page 14 (PDF page 18): resistive delta 1 = 2386.2, k = 45.75, 2 = 86.52 -> wye a = 43.35, m = 81.98, b = 1.57. The book says only "choose an appropriate display format"; its printed values are FIX 2, so f FIX 2 is set to show the printed digits.
+keys: f SST 2
+keys: 2386.2 ENTER↑ 45.75 ENTER↑ 86.52 GSB 1  => 0.00
+wait: 1
+keys: GSB 2  => 1.00
+wait: 1
+keys: GSB 4  => 43.35
+wait: 1
+keys: R/S  => 81.98
+wait: 1
+keys: R/S  => 1.57
+wait: 1

@@ -1,0 +1,11 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Civil Engineering 00029-90012, page 29 (PDF page 33): g RAD (g EEX, code 15 33); I = 107, E = 30e6, l = 50 x 12, e = 6, P = 8000 -> ymax 0.74 in, Mmax 53936.76 in-lb; c = 2, A = 7 -> smax 2151.02 psi. The book gives no display format; f FIX 2 is set only to show the printed two decimals.
+keys: f SST 2
+keys: g EEX
+keys: 107 STO 1 30 EEX 6 STO 2 50 ENTER↑ 12 × STO 3 6 STO 4 8000 STO 5
+keys: GSB 1  => 0.74
+wait: 1
+keys: GSB 2  => 53936.76
+wait: 1
+keys: 2 ENTER↑ 7 GSB 3  => 2151.02
+wait: 1

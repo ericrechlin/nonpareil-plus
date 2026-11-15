@@ -1,0 +1,7 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Statistics 00029-90006, page 17 (PDF page 21): Q(4.21) for v1=7, v2=6 and Q(2.25) for v1=4, v2=20; FIX 2 set to show the printed 2-decimal values
+keys: f SST 2
+keys: 4.21 ENTER 7 ENTER 6 GSB 1 => 0.05
+wait: 1
+keys: 2.25 ENTER 4 ENTER 20 GSB 1 => 0.10
+wait: 1

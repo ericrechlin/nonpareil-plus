@@ -1,0 +1,18 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Mechanical Engineering 00029-90013, page 5 (PDF page 9): example, 2 in steel shaft 40 in long, 60 lb at 15 in and 45 lb at 25 in, E = 30E6 psi, g = 386.088 in/s^2; the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits. Each GSB is followed by a wait so it finishes before the next entry.
+keys: f #11 2
+keys: 2 ENTER 30 EEX 6 ENTER 2 GSB 6
+wait: 3
+keys: 40 GSB 1
+wait: 3
+keys: 60 ENTER 15 GSB 2
+wait: 3
+keys: 45 ENTER 25 GSB 3
+wait: 3
+keys: 45 ENTER 25 GSB 2
+wait: 3
+keys: 60 ENTER 15 GSB 3
+wait: 3
+keys: 386.088 GSB 5  => 44.15
+wait: 1
+keys: 60 *  => 2648.85

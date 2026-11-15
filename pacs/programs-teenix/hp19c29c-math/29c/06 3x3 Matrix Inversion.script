@@ -1,0 +1,23 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Mathematics 00029-90005, page 16 (PDF page 20): example A = [[-1,0,3],[7,1,-1],[2,3,0]], determinant and the nine inverse elements; the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits
+keys: f #11 2
+keys: 1 CHS STO 1 7 STO 2 2 STO 3 0 STO 4 1 STO 5 3 STO 6 3 STO 7 1 CHS STO 8 0 STO 9
+keys: GSB 1  => 54.00
+wait: 1
+keys: R/S  => 0.06
+wait: 1
+keys: R/S  => -0.04
+wait: 1
+keys: R/S  => 0.35
+wait: 1
+keys: R/S  => 0.17
+wait: 1
+keys: R/S  => -0.11
+wait: 1
+keys: R/S  => 0.06
+wait: 1
+keys: R/S  => -0.06
+wait: 1
+keys: R/S  => 0.37
+wait: 1
+keys: R/S  => -0.02

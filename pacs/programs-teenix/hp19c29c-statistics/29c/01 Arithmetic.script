@@ -1,0 +1,25 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Statistics 00029-90006, page 1 (PDF page 5): A, G, H and M(1) of {2, 3.4, 3.41, 7, 11, 23}; FIX 2 set to show the printed 2-decimal values
+keys: f SST 2
+keys: GSB 1 => 1.00
+wait: 1
+keys: 1 STO 9 2 GSB 2 => 2.00
+wait: 1
+keys: 3.4 GSB 2 => 3.40
+wait: 1
+keys: 3.41 GSB 2 => 3.41
+wait: 1
+keys: 7 GSB 2 => 7.00
+wait: 1
+keys: 11 GSB 2 => 11.00
+wait: 1
+keys: 23 GSB 2 => 23.00
+wait: 1
+keys: GSB 3 => 8.30
+wait: 1
+keys: R/S => 4.40
+wait: 1
+keys: R/S => 5.87
+wait: 1
+keys: R/S => 8.30
+wait: 1

@@ -1,0 +1,26 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Student Engineering 00029-90014, page 8 (PDF page 12): standard values for 432 ohm, 114 kohm, 3.5 Mohm at 5%, 10% and 20%, ENG 4 as printed
+keys: f #13 4 5 GSB 1
+wait: 5
+keys: 432 GSB 2  => 430.00    00
+wait: 1
+keys: 114 EEX 3 GSB 2  => 110.00    03
+wait: 1
+keys: 3.5 EEX 6 GSB 2  => 3.6000    06
+wait: 1
+keys: 10 GSB 1
+wait: 5
+keys: 432 GSB 2  => 470.00    00
+wait: 1
+keys: 114 EEX 3 GSB 2  => 120.00    03
+wait: 1
+keys: 3.5 EEX 6 GSB 2  => 3.3000    06
+wait: 1
+keys: 20 GSB 1
+wait: 5
+keys: 432 GSB 2  => 470.00    00
+wait: 1
+keys: 114 EEX 3 GSB 2  => 100.00    03
+wait: 1
+keys: 3.5 EEX 6 GSB 2  => 3.3000    06
+wait: 1

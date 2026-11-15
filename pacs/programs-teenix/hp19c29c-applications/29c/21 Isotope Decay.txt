@@ -1,0 +1,106 @@
+model: 29c
+title: Isotope Decay
+source: HP-19C/HP-29C Applications Book; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cApps.zip (SHA-256 96e98029fe79cc86026f383726bbc929bcff0cded3d7725024a2855e93494726)
+source: member 21 Isotope Decay.pgf (SHA-256 631a0ff307a8e25c4e72851686b7852186a60928fecd10db7f413ad83b82eb48), decoded by tools/teenix_books.py and read back through the 29c program display
+# Corrected from HP's printed listing: HP's listing (book page 95, PDF 97) has 01 *LBL0, 02 STO0, 03 RCLi: R0 is the index register; Teenix's dump has STO 8, and selecting a stored half-life by isotope number then gives an error.
+# Edits to Teenix's dump (29c keycodes): replace 2: 23 00.
+# Verified below against the corrected program memory, not the original dump.
+
+01                  15 13 00
+02                  23 00
+03                  24 22
+04                  23 02
+05                  15 12
+06                  15 13 01
+07                  14 11 02
+08                  23 03
+09                  22
+10                  15 71
+11                  23 04
+12                  12 09
+13                  22
+14                  23 05
+15                  15 71
+16                  13 08
+17                  24 04
+18                  15 71
+19                  13 07
+20                  13 06
+21                  15 13 09
+22                  31
+23                  14 62
+24                  02
+25                  04
+26                  61
+27                  21
+28                  15 62
+29                  33
+30                  02
+31                  61
+32                  51
+33                  23 04
+34                  15 12
+35                  15 13 08
+36                  24 03
+37                  24 04
+38                  24 02
+39                  71
+40                  73
+41                  05
+42                  21
+43                  14 64
+44                  71
+45                  23 05
+46                  15 12
+47                  15 13 07
+48                  24 03
+49                  24 05
+50                  71
+51                  23 01
+52                  14 42
+53                  24 02
+54                  61
+55                  73
+56                  05
+57                  14 42
+58                  71
+59                  02
+60                  04
+61                  71
+62                  31
+63                  14 62
+64                  21
+65                  15 62
+66                  02
+67                  04
+68                  61
+69                  02
+70                  03
+71                  73
+72                  05
+73                  14 41
+74                  13 05
+75                  22
+76                  33
+77                  02
+78                  71
+79                  51
+80                  15 12
+81                  15 13 06
+82                  73
+83                  05
+84                  24 04
+85                  24 02
+86                  71
+87                  14 64
+88                  24 05
+89                  61
+90                  23 03
+91                  15 12
+92                  15 13 05
+93                  22
+94                  22
+95                  01
+96                  51
+97                  15 12

@@ -1,0 +1,22 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Mathematics 00029-90005, page 4 (PDF page 8): example (x^5-4x^4+7x^3-10x^2+8)/(x-2); the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits
+keys: f #11 2
+keys: 0 ENTER 0 ENTER 1 ENTER 4 CHS GSB 1
+wait: 1
+keys: 7 ENTER 10 CHS ENTER 0 ENTER 8 R/S
+wait: 1
+keys: 2 GSB 2  => 0.00
+wait: 1
+keys: R/S  => 0.00
+wait: 1
+keys: R/S  => 1.00
+wait: 1
+keys: R/S  => -2.00
+wait: 1
+keys: R/S  => 3.00
+wait: 1
+keys: R/S  => -4.00
+wait: 1
+keys: R/S  => -8.00
+wait: 1
+keys: R/S  => -8.00

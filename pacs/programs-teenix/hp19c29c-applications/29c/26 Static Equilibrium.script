@@ -1,0 +1,18 @@
+model: 29c
+source: HP-19C/HP-29C Applications Book, pages 119-120 (PDF pages 121-122): Examples 1-2, reaction forces of a pin-jointed structure and of a force between two directions (FIX 2 set first to match the printed 2-decimal outputs; DEG is the power-on mode)
+keys: f #11 2
+keys: 8 CHS ENTER 7 CHS GSB 1  => -0.75
+wait: 1
+keys: 0 ENTER 10 CHS GSB 3  => 0.00
+wait: 1
+keys: 90 CHS ENTER 500 GSB 5  => -664.38
+wait: 1
+keys: R/S  => 437.50
+wait: 1
+keys: 30 GSB 2  => 0.50
+wait: 1
+keys: 125 GSB 4  => 0.82
+wait: 1
+keys: 240 ENTER 100 GSB 5  => 90.98
+wait: 1
+keys: R/S  => 50.19

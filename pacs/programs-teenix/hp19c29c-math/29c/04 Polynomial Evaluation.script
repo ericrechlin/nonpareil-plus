@@ -1,0 +1,33 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Mathematics 00029-90005, page 10 (PDF page 14): example 1 (11-7x-3x^2+5x^4+x^5 at 2.5 and -5) and example 2 (complex polynomial at 2+i); the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits
+keys: f #11 2
+keys: f #33 11 GSB 1
+wait: 1
+keys: 7 CHS R/S
+wait: 1
+keys: 3 CHS R/S
+wait: 1
+keys: 0 R/S
+wait: 1
+keys: 5 R/S
+wait: 1
+keys: 1 R/S
+wait: 1
+keys: 2.5 GSB 2  => 267.72
+wait: 1
+keys: 6 STO 0 5 CHS GSB 2  => -29.00
+wait: 1
+keys: 1 ENTER 2 GSB 3  => 0.00
+wait: 1
+keys: 4 ENTER 3 GSB 4
+wait: 5
+keys: 0 ENTER 18 GSB 4
+wait: 5
+keys: 1 ENTER 2 CHS GSB 4
+wait: 5
+keys: 0 ENTER 10 CHS GSB 4
+wait: 5
+keys: 7 CHS ENTER 5
+keys: GSB 5  => -106.00
+wait: 1
+keys: R/S  => 220.00

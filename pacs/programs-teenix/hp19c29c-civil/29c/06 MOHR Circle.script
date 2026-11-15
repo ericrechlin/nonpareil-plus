@@ -1,0 +1,13 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Civil Engineering 00029-90012, pages 16-17 (PDF pages 20-21): sx = 25000, sy = -5000, sxy = 4000 -> s1, s2, theta, theta_s, s_smax (DEG mode, the power-on default). The book gives no display format; f FIX 2 is set only to show the printed two decimals.
+keys: f SST 2
+keys: 25000 ENTER↑ 5000 CHS ENTER↑ 4000 GSB 1  => 25524.17
+wait: 1
+keys: R/S  => -5524.17
+wait: 1
+keys: R/S  => 7.47
+wait: 1
+keys: R/S  => -37.53
+wait: 1
+keys: R/S  => 15524.17
+wait: 1

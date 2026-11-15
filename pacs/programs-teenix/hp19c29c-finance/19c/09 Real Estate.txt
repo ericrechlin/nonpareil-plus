@@ -1,0 +1,83 @@
+model: 19c
+title: Real Estate
+source: HP-19C/HP-29C Solutions: Finance, 00029-90007; the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP19c29cFinance.zip (SHA-256 7019d1e8aed36a10602bff745a90214245b3b574c533702223bbb2748665aac9)
+source: member 09 Real Estate.pgf (SHA-256 d295bd0c1b3e581757a4d4cb567f1373081b8bbe9ed5c3bbeb59fa8627d4305e), decoded by tools/teenix_books.py and read back through the 19c program display
+# Corrected from HP's printed listing: HP's listing (book page 32, PDF 36) has step 48 ST+6; Teenix's dump has RCL 6, + (one step longer), which adds the inflation term of the book's formula (page 30) but not the printed program's gross return 26.37 (it gives 58.67). The listing follows HP's printed program.
+# Edits to Teenix's dump (29c keycodes): replace 48: 23 51 06; delete 49.
+# Verified below against the corrected program memory, not the original dump.
+
+01                  25 14 01
+02                  01
+03                  02
+04                  45 51 03
+05                  23
+06                  02
+07                  45 00
+08                  45 61 05
+09                  64
+10                  25 14 02
+11                  55 05
+12                  55 02
+13                  51
+14                  55 03
+15                  41
+16                  01
+17                  02
+18                  61
+19                  45 04
+20                  64
+21                  25 14 03
+22                  55 04
+23                  01
+24                  02
+25                  51
+26                  55 03
+27                  31
+28                  55 02
+29                  61
+30                  45 05
+31                  55 00
+32                  51
+33                  64
+34                  25 14 04
+35                  55 00
+36                  61
+37                  55 01
+38                  51
+39                  45 06
+40                  12
+41                  51
+42                  55 00
+43                  61
+44                  22
+45                  55 03
+46                  41
+47                  45 07
+48                  45 41 06
+49                  55 02
+50                  61
+51                  55 05
+52                  41
+53                  55 00
+54                  51
+55                  64
+56                  55 00
+57                  61
+58                  45 08
+59                  55 01
+60                  63
+61                  07
+62                  51
+63                  02
+64                  00
+65                  61
+66                  22
+67                  55 05
+68                  55 02
+69                  51
+70                  41
+71                  55 07
+72                  41
+73                  55 08
+74                  51

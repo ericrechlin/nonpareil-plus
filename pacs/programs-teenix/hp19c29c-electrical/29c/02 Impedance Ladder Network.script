@@ -1,0 +1,19 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Electrical Engineering 00029-90008, page 5 (PDF page 9): f = 4 MHz; shunt 50 ohm, shunt 2400 pF, series 2.56 uH, shunt 796 pF -> |Zin| and angle after each element. FIX 2 (f SST 2) is the book's own format key, printed at the top of the solution. DEG mode (power-on default).
+keys: f SST 2
+keys: 4 EEX 6 GSB 1
+wait: 3
+keys: 50 GSB 3  => 50.00
+wait: 1
+keys: x≷y  => 0.00
+keys: 2400 EEX 12 CHS GSB 5  => 15.74
+wait: 1
+keys: x≷y  => -71.66
+keys: 2.56 EEX 6 CHS GSB 2
+wait: 3
+keys: GSB 5  => 49.65
+wait: 1
+keys: x≷y  => 84.28
+keys: 796 EEX 12 CHS GSB 5  => 497.69
+wait: 1
+keys: x≷y  => 0.98

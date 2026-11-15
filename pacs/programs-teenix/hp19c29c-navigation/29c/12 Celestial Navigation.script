@@ -1,0 +1,43 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Navigation 00029-90011, pages 38-39 (PDF pages 42-43): example, Feb 19 1975 Sun sight, setup at 1800, DR at 2115 and 2340, intercept and azimuth, MPP; FIX 4 set to show the printed 4-decimal values
+keys: f SST 4
+keys: 8631.5 GSB 7 => 86.5250
+wait: 1
+keys: STO 1 1118.5 CHS GSB 7 => -11.3083
+wait: 1
+keys: STO 2 16.2 GSB 7 => 0.2700
+wait: 1
+keys: STO 3 42 STO 4 135 STO 5 7.8 GSB 7 => 0.1300
+wait: 1
+keys: STO 6 240 STO 7 17 ENTER 60 / => 0.2833
+wait: 1
+keys: STO 8 18 STO 9 10131.5 GSB 7 => 101.5250
+wait: 1
+keys: 8631.5 GSB 7 => 86.5250
+wait: 1
+keys: - => 15.0000
+wait: 1
+keys: STO . 1 1117.6 CHS GSB 7 => -11.2933
+wait: 1
+keys: 1118.5 CHS GSB 7 => -11.3083
+wait: 1
+keys: - => 0.0150
+wait: 1
+keys: STO . 2 21.15 GSB 1 => 41.3223
+wait: 1
+keys: x<>y => 136.0409
+wait: 1
+keys: 23.40 GSB 1 => 41.1150
+wait: 1
+keys: x<>y => 136.5134
+wait: 1
+keys: 28.2536 GSB 2 => -4.3689
+wait: 1
+keys: x<>y => 219.4574
+wait: 1
+keys: x<>y GSB 7 => -0.0728
+wait: 1
+keys: GSB 3 => 41.1512
+wait: 1
+keys: x<>y => 136.4752
+wait: 1
