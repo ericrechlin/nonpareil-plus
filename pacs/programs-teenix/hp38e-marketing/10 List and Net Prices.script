@@ -1,0 +1,9 @@
+model: 38e
+source: HP-37E & HP-38E/38C Marketing and Forecasting Applications, 00038-90049 (May 1979), book page 45 (PDF page 47): Example (the data of the keystroke example on book page 43), keystrokes as printed; g GTO 07 = g 7 0 7
+keys: 1 STO 1  => 1.00
+keys: 48 R/S  => 0.52
+keys: 5 R/S  => 0.95
+keys: 1.45 ENTER  => 1.45
+keys: 3.28 g 7 0 7 R/S  => 10.51
+keys: R/S  => 0.89
+keys: 3.75 RCL 1 ×  => 1.66

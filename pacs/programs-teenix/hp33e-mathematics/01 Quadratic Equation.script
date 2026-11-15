@@ -1,0 +1,13 @@
+model: 33e
+source: HP-33E Mathematics Applications, 00033-90030 (February 1978), book page 6 (PDF page 8): x^2 + x - 6 = 0, 3x^2 + 2x - 1 = 0, 2x^2 - 3x + 5 = 0 (complex roots u +- iv), in the power-on FIX 4
+source: D is shown only by the PAUSE (step 15) and is not checked. f PRGM (CLEAR PRGM; in RUN mode go to step 00) = f CHS
+keys: f CHS
+keys: 6 CHS ENTER 1
+keys: ENTER 1 R/S  => -3.0000
+keys: R/S  => 2.0000
+keys: 1 CHS ENTER 2
+keys: ENTER 3 R/S  => -1.0000
+keys: R/S  => 0.3333
+keys: 5 ENTER 3 CHS
+keys: ENTER 2 R/S  => 0.7500
+keys: R/S  => 1.3919

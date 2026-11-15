@@ -1,0 +1,14 @@
+model: 38e
+source: HP-37E & HP-38E/38C Marketing and Forecasting Applications, 00038-90049 (May 1979), book page 32 (PDF page 34): Example 2 (from book page 31), keystrokes as printed; g GTO 10 = g 7 1 0, g GTO 05 = g 7 0 5. The first R/S runs steps 01-04 to the GTO 00 at step 04; the wait lets it stop before g GTO (a key pressed while the program runs stops it). Example 1 (pages 29-30) is a keystroke procedure without the program.
+keys: 35000 STO 1  => 35,000.00
+keys: 8.25 STO 2  => 8.25
+keys: 12.5 STO 3  => 12.50
+keys: 0 STO 5  => 0.00
+keys: R/S
+wait: 2
+keys: g 7 1 0 R/S  => 8,235.29
+keys: 14 STO 3  => 14.00
+keys: 10000 STO 4  => 10,000.00
+keys: R/S
+wait: 2
+keys: g 7 0 5 R/S  => 22,500.00

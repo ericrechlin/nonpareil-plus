@@ -1,0 +1,13 @@
+model: 33e
+source: HP-33E Mathematics Applications, 00033-90030 (February 1978), book page 24 (PDF page 26): A = (2, 5, 2), B = (3, 3, -4), A x B = (-26, 14, -9)
+source: f FIX = f SST
+keys: f SST 2
+keys: 2 STO 1
+keys: 5 STO 2
+keys: 2 STO 3
+keys: 3 STO 4
+keys: 3 STO 5
+keys: 4 CHS STO 6
+keys: GSB 01  => -26.00
+keys: R/S  => 14.00
+keys: R/S  => -9.00

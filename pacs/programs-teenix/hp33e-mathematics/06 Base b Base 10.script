@@ -1,0 +1,24 @@
+model: 33e
+source: HP-33E Mathematics Applications, 00033-90030 (February 1978), book page 19 (PDF page 21): 1777 base 8 = 1023, 143.2044 base 5 = 48.4384
+source: the book's lines with two digits (7 R/S 7 R/S) are split, with a wait of 3 s after each R/S whose display the book does not print, so the next digit does not stop the running program
+keys: 8 STO 0
+keys: 1 GSB 01
+wait: 3
+keys: 7 R/S
+wait: 3
+keys: 7 R/S
+wait: 3
+keys: 7 R/S  => 1,023.0000
+keys: 5 STO 0
+keys: 1 GSB 01
+wait: 3
+keys: 4 R/S
+wait: 3
+keys: 3 R/S  => 48.0000
+keys: 2 GSB 15
+wait: 3
+keys: 0 R/S
+wait: 3
+keys: 4 R/S
+wait: 3
+keys: 4 R/S  => 0.4384

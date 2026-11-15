@@ -1,0 +1,9 @@
+model: 33e
+source: HP-33E Mathematics Applications, 00033-90030 (February 1978), book page 17 (PDF page 19): 5x - 3y = 12, 2x + y = 9
+keys: 5 STO 1
+keys: 3 CHS STO 2
+keys: 12 STO 3
+keys: 2 STO 4
+keys: 1 STO 5
+keys: 9 STO 6 GSB 01  => 3.5455
+keys: R/S  => 1.9091

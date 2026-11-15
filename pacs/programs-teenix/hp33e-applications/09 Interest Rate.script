@@ -1,0 +1,9 @@
+model: 33e
+source: HP-33E Applications, 00033-90024 (February 1978), book page 39 (PDF page 41): $2500 car loan, 36 months, $86.67 a month; monthly rate in the power-on display (FIX 4), then the annual percentage rate in FIX 2
+source: f FIX = f SST
+keys: 36 STO 1
+keys: 2500 ENTER 86.67
+keys: CHS / STO 3
+keys: GSB 01  => 0.0125
+keys: f SST 2
+keys: 12 EEX 2 *  => 15.01

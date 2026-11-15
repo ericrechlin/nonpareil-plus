@@ -1,0 +1,20 @@
+model: 33e
+source: HP-33E Mathematics Applications, 00033-90030 (February 1978), book pages 12-13 (PDF pages 14-15): |12 - 5i|, (6 - i)^2, 1/(2 + 5i), sqrt(3 + 4i)
+keys: 12 STO 1
+keys: 5 CHS STO 2
+keys: GSB 01  => 13.0000
+keys: 6 STO 1
+keys: 1 CHS STO 2
+keys: 2 GSB 05  => 35.0000
+keys: x<>y  => -12.0000
+keys: 2 STO 1
+keys: 5 STO 2
+keys: 1 CHS GSB 05  => 0.0690
+keys: x<>y  => -0.1724
+keys: 3 STO 1
+keys: 4 STO 2
+keys: 0 STO 0
+keys: 2 GSB 15  => 2.0000
+keys: x<>y  => 1.0000
+keys: R/S  => -2.0000
+keys: x<>y  => -1.0000

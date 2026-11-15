@@ -1,0 +1,10 @@
+model: 33e
+source: HP-33E Mathematics Applications, 00033-90030 (February 1978), book page 47 (PDF page 49): lines through (4, 8), (-1, -2) and (-3, 9), (7, -1): intersection xp = 4, yp = 2
+keys: 4 ENTER 1
+keys: CHS ENTER 8
+keys: ENTER 2 CHS
+keys: GSB 01  => 0.0000
+keys: 3 CHS ENTER 7
+keys: ENTER 9 ENTER 1
+keys: CHS GSB 10  => 4.0000
+keys: R/S  => 2.0000

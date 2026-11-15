@@ -1,0 +1,16 @@
+model: 33e
+source: HP-33E Applications, 00033-90024 (February 1978), book pages 27-28 (PDF pages 29-30): N = 15, maximum move 3, the example game ending in 55,178. (BLISS upside down)
+source: f PRGM (CLEAR PRGM; in RUN mode go to step 00) = f CHS
+keys: 4 STO 1
+keys: 3507.1 STO 2
+keys: 55178 STO 3
+keys: f CHS
+keys: 15 R/S  => -15.
+keys: 3 R/S  => 12.
+keys: R/S  => -9.
+keys: 5 R/S  => -9.
+keys: 2 R/S  => 7.
+keys: R/S  => -5.
+keys: 3 R/S  => 2.
+keys: R/S  => -1.
+keys: 1 R/S  => 55,178.

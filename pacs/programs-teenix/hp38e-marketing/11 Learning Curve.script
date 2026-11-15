@@ -1,0 +1,8 @@
+model: 38e
+source: HP-37E & HP-38E/38C Marketing and Forecasting Applications, 00038-90049 (May 1979), book page 48 (PDF page 50): Example 2, keystrokes as printed; g GTO 16 = g 7 1 6, g GTO 25 = g 7 2 5 (Example 1 on page 46 is a keystroke procedure without the program)
+keys: 875 ENTER  => 875.00
+keys: 395 ENTER  => 395.00
+keys: 100 R/S  => 0.89
+keys: 500 g 7 1 6 R/S  => 299.14
+keys: 1000 ENTER  => 1,000.00
+keys: 500 g 7 2 5 R/S  => 280.00

@@ -1,0 +1,11 @@
+model: 33e
+source: HP-33E Mathematics Applications, 00033-90030 (February 1978), book page 15 (PDF page 17): A = [3 2; 4 -4], Det A and the inverse
+keys: 3 STO 1
+keys: 2 STO 2
+keys: 4 STO 3
+keys: 4 CHS STO 4
+keys: GSB 01  => -20.0000
+keys: R/S  => 0.2000
+keys: R/S  => 0.1000
+keys: R/S  => 0.2000
+keys: R/S  => -0.1500

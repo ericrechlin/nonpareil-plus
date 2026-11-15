@@ -1,0 +1,15 @@
+model: 33e
+source: HP-33E Mathematics Applications, 00033-90030 (February 1978), book page 38 (PDF page 40): sinh 2.5, cosh 3.2, tanh 1.9, csch 4.6, sech(-.25), coth(-2.01)
+source: g 1/x = g 3; a wait of 3 s lets GSB finish before g 1/x
+keys: 2.5 GSB 01  => 6.0502
+keys: 3.2 GSB 08  => 12.2866
+keys: 1.9 GSB 13  => 0.9562
+keys: 4.6 GSB 01
+wait: 3
+keys: g 3  => 0.0201
+keys: .25 CHS GSB 08
+wait: 3
+keys: g 3  => 0.9695
+keys: 2.01 CHS GSB 13
+wait: 3
+keys: g 3  => -1.0366

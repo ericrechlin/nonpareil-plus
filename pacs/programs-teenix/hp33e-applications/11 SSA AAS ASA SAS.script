@@ -1,0 +1,34 @@
+model: 33e
+source: HP-33E Applications, 00033-90024 (February 1978), book pages 50-52 (PDF pages 52-54): Example 2 (AAS: S3 = 19.6, A1 = 61.06, A3 = 40.25) and Example 3 (SSA: S1 = 25.6, S3 = 32.8, A1 = 42.3, both solutions), in the power-on DEG mode and FIX 4
+source: a wait of 5 s lets GSB 01 reach its first halt before the next key
+keys: 61.06 STO 4
+keys: 19.6 STO 3
+keys: 40.25 STO 6
+keys: GSB 10  => 255.1059
+keys: RCL 1  => 26.5467
+keys: RCL 2  => 29.7456
+keys: RCL 3  => 19.6000
+keys: RCL 4  => 61.0600
+keys: RCL 5  => 78.6900
+keys: RCL 6  => 40.2500
+keys: 25.6 STO 1
+keys: 32.8 STO 3
+keys: 42.3 STO 4
+keys: GSB 01
+wait: 5
+keys: R/S  => 410.8542
+keys: RCL 1  => 25.6000
+keys: RCL 2  => 37.2238
+keys: RCL 3  => 32.8000
+keys: RCL 4  => 42.3000
+keys: RCL 5  => 78.1245
+keys: RCL 6  => 59.5755
+keys: GSB 01
+wait: 5
+keys: CHS R/S  => 124.6785
+keys: RCL 1  => 25.6000
+keys: RCL 2  => 11.2960
+keys: RCL 3  => 32.8000
+keys: RCL 4  => 42.3000
+keys: RCL 5  => 17.2755
+keys: RCL 6  => 120.4245

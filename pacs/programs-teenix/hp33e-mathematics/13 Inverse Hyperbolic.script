@@ -1,0 +1,9 @@
+model: 33e
+source: HP-33E Mathematics Applications, 00033-90030 (February 1978), book page 40 (PDF page 42): asinh 2.4, acosh 90, atanh(-.65), acsch 2, asech .4, acoth 3.4
+source: g 1/x = g 3
+keys: 2.4 GSB 01  => 1.6094
+keys: 90 GSB 10  => 5.1929
+keys: .65 CHS GSB 19  => -0.7753
+keys: 2 g 3 GSB 01  => 0.4812
+keys: .4 g 3 GSB 10  => 1.5668
+keys: 3.4 g 3 GSB 19  => 0.3031

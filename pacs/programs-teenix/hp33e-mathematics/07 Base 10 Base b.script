@@ -1,0 +1,19 @@
+model: 33e
+source: HP-33E Mathematics Applications, 00033-90030 (February 1978), book page 22 (PDF page 24): 67.32 in base 16 = 403.0501140 (two display places per digit, 43.51E...), pi in base 2 = 11.00100100, in FIX 9
+source: the successive approximations are shown only by the PAUSEs (steps 33-34) and are not checked; the program runs until R/S. On the emulator R3 holds the printed digits after about 300 s for base 16 (not yet at 150 s) and within 60 s for base 2, so the script waits 400 s and 150 s before R/S, and 2 s after it (an RCL keyed 0.2 s after the stopping R/S was lost in a trial run), then RCL 3 compares N_b
+source: f FIX = f SST, g pi = g .
+keys: f SST 9
+keys: 16 STO 0
+keys: 67.32 STO 1
+keys: GSB 01
+wait: 400
+keys: R/S
+wait: 2
+keys: RCL 3  => 403.0501140
+keys: 2 STO 0 g .
+keys: STO 1
+keys: GSB 01
+wait: 150
+keys: R/S
+wait: 2
+keys: RCL 3  => 11.00100100

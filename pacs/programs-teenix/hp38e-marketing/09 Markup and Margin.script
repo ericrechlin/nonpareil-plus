@@ -1,0 +1,11 @@
+model: 38e
+source: HP-37E & HP-38E/38C Marketing and Forecasting Applications, 00038-90049 (May 1979), book page 42 (PDF page 44): Example, keystrokes as printed; g GTO 03 = g 7 0 3, g GTO 00 = g 7 0 0. "R/S R/S" is keyed with a wait between the presses (the first stops at step 09; that display is not printed)
+keys: 38 ENTER  => 38.00
+keys: 30 g 7 0 3 R/S
+wait: 2
+keys: R/S  => 26.60
+keys: 30 ENTER g 7 0 3 R/S  => 42.86
+keys: 26.6 ENTER  => 26.60
+keys: 50 g 7 0 0 R/S
+wait: 2
+keys: R/S  => 39.90

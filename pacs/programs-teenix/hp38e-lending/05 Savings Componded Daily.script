@@ -1,0 +1,9 @@
+model: 38e
+source: HP-37E & HP-38E/38C Lending, Savings and Leasing Applications, 00038-90025 Rev. D, book pages 26-27 (PDF pages 28-29): Example, keystrokes as printed; Payment switch END (the power-on position, also M.DY date format); f ALL (CLEAR ALL) = f CLx
+keys: f CLx 1.181978 ENTER 5.25 ENTER 125 R/S  => 125.00
+keys: 2.241978 ENTER 60 R/S  => 185.67
+keys: 3.161978 ENTER 70 R/S  => 256.20
+keys: 4.051978 ENTER 50 CHS R/S  => 206.94
+keys: 6.011978 ENTER 175 R/S  => 383.64
+keys: 7.061978 ENTER 100 CHS R/S  => 285.58
+keys: RCL 3  => 5.58

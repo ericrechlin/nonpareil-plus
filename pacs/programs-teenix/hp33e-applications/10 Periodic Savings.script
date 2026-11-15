@@ -1,0 +1,21 @@
+model: 33e
+source: HP-33E Applications, 00033-90024 (February 1978), book page 43 (PDF page 45): Example 1 quarters to save $15,000 at $400 a quarter, 6%; Example 2 monthly payment for $10,000 in 7 years at 6.5%; Example 3 future value of $150 a month for 3 years at 6%
+source: f FIX = f SST
+keys: f SST 2
+keys: .06 ENTER
+keys: 4 / STO 2
+keys: 400 CHS STO 3
+keys: 15000 STO 5
+keys: GSB 01  => 29.62
+keys: 7 ENTER
+keys: 12 * STO 1
+keys: .065 ENTER
+keys: 12 / STO 2
+keys: 10000 STO 5
+keys: GSB 19  => -93.82
+keys: 3 ENTER
+keys: 12 * STO 1
+keys: .06 ENTER
+keys: 12 / STO 2
+keys: 150 CHS STO 3
+keys: GSB 30  => 5,929.92

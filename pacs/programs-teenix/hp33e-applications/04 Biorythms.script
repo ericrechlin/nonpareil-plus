@@ -1,0 +1,27 @@
+model: 33e
+source: HP-33E Applications, 00033-90024 (February 1978), book page 20 (PDF page 22): bio values for June 29, 1976 and the two following days, born March 27, 1948
+source: keyed as the 1978 example (23 GSB 01 ...); the 1979 edition (00033-90067, page 20, PDF page 22) keys 23 R/S and prints the same values. f FIX = f SST, g RAD = g R-down (RDN)
+keys: f SST 2
+keys: 30.6 STO 0
+keys: 365.25 STO 4
+keys: g RDN 6 STO 1
+keys: 29 STO 2
+keys: 1976 STO 3 GSB 24  => 721,977.00
+keys: STO 6
+keys: 3 STO 1
+keys: 27 STO 2
+keys: 1948 STO 3
+keys: GSB 24  => 711,656.00
+keys: RCL 6 - CHS
+keys: STO 5  => 10,321.00
+keys: 23 GSB 01  => -1.00
+keys: 28 GSB 01  => -0.62
+keys: 33 GSB 01  => -1.00
+keys: 1 STO + 5  => 1.00
+keys: 23 GSB 01  => -0.98
+keys: 28 GSB 01  => -0.78
+keys: 33 GSB 01  => -0.97
+keys: 1 STO + 5  => 1.00
+keys: 23 GSB 01  => -0.89
+keys: 28 GSB 01  => -0.90
+keys: 33 GSB 01  => -0.91

@@ -1,0 +1,19 @@
+model: 33e
+source: HP-33E Mathematics Applications, 00033-90030 (February 1978), book page 34 (PDF page 36): integral of sin^2 x from 0 to pi, h = pi/8, Simpson's rule = 1.5708; f(x_i) values from the table on page 34, keyed in the book's order (f(x0), f(xn), then f(x1) ... f(x7))
+source: the program takes the function values as data, so no user function is keyed in; g pi = g .; a wait of 3 s after each R/S whose display the book does not print
+keys: g . 8 / STO 0
+keys: 0 GSB 01  => 0.0000
+keys: 0 R/S  => 0.0000
+keys: 0.1464 R/S
+wait: 3
+keys: 0.5 R/S
+wait: 3
+keys: 0.8536 R/S
+wait: 3
+keys: 1 R/S
+wait: 3
+keys: 0.8536 R/S
+wait: 3
+keys: 0.5 R/S
+wait: 3
+keys: 0.1464 R/S  => 1.5708

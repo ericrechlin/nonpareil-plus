@@ -1,0 +1,22 @@
+model: 33e
+source: HP-33E Applications, 00033-90024 (February 1978), book pages 24-25 (PDF pages 26-27): the example game, V.X display, ending in a crash at -25.
+source: f PRGM (CLEAR PRGM; in RUN mode go to step 00) = f CHS
+keys: 500 STO 0
+keys: 50 CHS STO 1
+keys: 120 STO 2
+keys: f CHS R/S  => -50.0500
+keys: 0 R/S  => -55.0448
+keys: 5 R/S  => -55.0393
+keys: 30 R/S  => -30.0350
+keys: 0 R/S  => -35.0318
+keys: 0 R/S  => -40.0280
+keys: 0 R/S  => -45.0238
+keys: 0 R/S  => -50.0190
+keys: RCL 2  => 85.0000
+keys: f CHS R/S  => -50.0190
+keys: 10 R/S  => -45.0143
+keys: 0 R/S  => -50.0095
+keys: RCL 2  => 75.0000
+keys: 10 R/S  => -45.0048
+keys: 25 R/S  => -25.0013
+keys: 20 R/S  => -25.

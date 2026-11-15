@@ -1,0 +1,4 @@
+model: 38e
+source: HP-37E & HP-38E/38C Lending, Savings and Leasing Applications, 00038-90025 Rev. D, book page 17 (PDF page 19): Example 1 (from book page 15) run with the program, keystrokes as printed on page 17
+keys: 30 ENTER 25 ENTER 180 R/S  => 5.81
+keys: 39.33 R/S  => 190.84

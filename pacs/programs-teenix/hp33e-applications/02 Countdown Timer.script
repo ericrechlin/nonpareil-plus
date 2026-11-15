@@ -1,0 +1,19 @@
+model: 33e
+source: HP-33E Applications, 00033-90024 (February 1978), book pages 13-14 (PDF pages 15-16): timers of 35 s and 1 min 8 s with constant 10000, calibration from 9:58:03 and 9:57:01 (constant 10,967.7421), then a calibrated timer of 2 min 5 s
+source: the book says the first timer runs about 32 s; each timer is given a generous wait before its 0.0000 is checked (the check itself waits up to 30 s more)
+keys: 10000 GSB 01  => 0.0000
+keys: 0.0035 R/S  => 0.0035
+keys: R/S
+wait: 30
+keys:  => 0.0000
+keys: 0.0108 R/S  => 0.0108
+keys: R/S
+wait: 60
+keys:  => 0.0000
+keys: 9.5803 ENTER
+keys: 9.5701 GSB 18  => 10,967.7421
+keys: R/S  => 0.0000
+keys: 0.0205 R/S  => 0.0205
+keys: R/S
+wait: 150
+keys:  => 0.0000

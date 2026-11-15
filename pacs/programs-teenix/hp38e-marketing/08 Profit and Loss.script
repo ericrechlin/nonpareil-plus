@@ -1,0 +1,34 @@
+model: 38e
+source: HP-37E & HP-38E/38C Marketing and Forecasting Applications, 00038-90049 (May 1979), book pages 37-38 (PDF pages 39-40): Example and its four follow-up questions, keystrokes as printed; f ALL = f CLx, g GTO nn = g 7 n n. Where the book keys two program keys in a row (R/S R/S, R/S ÷, R/S ×) a wait lets the program stop at its R/S or GTO 00 first; the intermediate displays are not printed and not checked.
+keys: f CLx 100 STO 0  => 100.00
+keys: 1 ENTER .48 - STO 6  => 0.52
+keys: 11.98 STO 1  => 11.98
+keys: 35 STO 2  => 35.00
+keys: 2.50 STO 3  => 2.50
+keys: 32 STO 4  => 32.00
+keys: g 7 1 2 R/S
+wait: 2
+keys: R/S  => 67.90
+keys: g 7 4 3 R/S  => 18.67
+keys: 3.25 STO 3  => 3.25
+keys: g 7 1 2 R/S
+wait: 2
+keys: R/S  => 58.26
+keys: g 7 4 3 R/S  => 13.66
+keys: 0 STO 5  => 0.00
+keys: g 7 1 2 R/S
+wait: 2
+keys: R/S  => 58.26
+keys: g 7 3 8 R/S  => 58.26
+keys: 20 STO 5  => 20.00
+keys: RCL 3 R/S
+wait: 2
+keys: ÷  => 11.00
+keys: 1 g 7 1 4 R/S
+wait: 2
+keys: ÷  => 16.93
+keys: g 7 0 0  => 16.93
+keys: g 7 1 3 R/S  => 7.79
+keys: g 7 0 1 R/S
+wait: 2
+keys: ×  => 2.30

@@ -1,0 +1,12 @@
+model: 33e
+source: HP-33E Applications, 00033-90024 (February 1978), book page 50 (PDF page 52): Example 1 (SSS: sides 1, 2, 2.75), in the power-on DEG mode and FIX 4
+keys: 1 STO 1
+keys: 2 STO 2
+keys: 2.75 STO 3
+keys: GSB 01  => 0.7679
+keys: RCL 1  => 1.0000
+keys: RCL 2  => 2.0000
+keys: RCL 3  => 2.7500
+keys: RCL 4  => 16.2136
+keys: RCL 5  => 33.9479
+keys: RCL 6  => 129.8384

@@ -1,0 +1,14 @@
+model: 38e
+source: HP-37E & HP-38E/38C Marketing and Forecasting Applications, 00038-90049 (May 1979), book page 54 (PDF page 56): Example 3 (data of Example 1, book page 50), keystrokes as printed; f ALL = f CLx (Examples 1 and 2 on pages 50-51 are keystroke procedures without the program)
+keys: f CLx  => 0.00
+keys: 3 STO 0 STO 7  => 3.00
+keys: 1.2 STO 8  => 1.20
+keys: .5 STO 9  => 0.50
+keys: ÷ STO .0  => 2.40
+keys: R/S  => 2.16
+keys: RCL 1  => 0.06
+keys: RCL 2  => 0.65
+keys: RCL 3  => 2.59
+keys: RCL 4  => 4.99
+keys: RCL 5  => 4.16
+keys: 2 R/S  => 0.36

@@ -1,0 +1,24 @@
+model: 33e
+source: HP-33E Mathematics Applications, 00033-90030 (February 1978), book pages 9-10 (PDF pages 11-12): (1.2 + 3.7i) - (2.6 - 1.9i), (3 + 4i)/(7 - 2i), and the chain [(3 + 4i) + (7.4 - 5.6i)]/(7 - 2i) x (3.1 + 4.6i)
+source: a wait of 5 s lets each GSB whose result the book does not print finish before the next key
+keys: 3.7 STO 1
+keys: 1.2 STO 0
+keys: 1.9 CHS ENTER 2.6
+keys: GSB 01  => -1.4000
+keys: x<>y  => 5.6000
+keys: 4 STO 1
+keys: 3 STO 0
+keys: 2 CHS ENTER 7
+keys: GSB 11  => 0.2453
+keys: x<>y  => 0.6415
+keys: 4 STO 1
+keys: 3 STO 0
+keys: 5.6 CHS ENTER 7.4
+keys: GSB 05
+wait: 5
+keys: 2 CHS ENTER 7
+keys: GSB 11
+wait: 5
+keys: 4.6 ENTER
+keys: 3.1 GSB 17  => 3.6121
+keys: x<>y  => 7.1577

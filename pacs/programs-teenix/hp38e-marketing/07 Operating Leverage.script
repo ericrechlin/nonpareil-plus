@@ -1,0 +1,7 @@
+model: 38e
+source: HP-37E & HP-38E/38C Marketing and Forecasting Applications, 00038-90049 (May 1979), book page 34 (PDF page 36): Example 2, keystrokes as printed (Example 1 on page 33 is a keystroke procedure without the program)
+keys: 35000 STO 1  => 35,000.00
+keys: 8.25 STO 2  => 8.25
+keys: 12.5 STO 3  => 12.50
+keys: 9000 R/S  => 11.77
+keys: 20000 R/S  => 1.70

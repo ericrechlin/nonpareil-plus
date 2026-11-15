@@ -1,0 +1,13 @@
+model: 38e
+source: HP-37E & HP-38E/38C Marketing and Forecasting Applications, 00038-90049 (May 1979), book page 60 (PDF page 62): Example, keystrokes as printed; f ALL = f CLx, g GTO 05 = g 7 0 5
+keys: f CLx  => 0.00
+keys: 5 R/S  => 1.00
+keys: 10 R/S  => 2.00
+keys: 15 R/S  => 3.00
+keys: 20 R/S  => 4.00
+keys: RCL 0  => 50.00
+keys: g 7 0 5 R/S  => 40.00
+keys: R/S  => 30.00
+keys: R/S  => 20.00
+keys: R/S  => 10.00
+keys: R/S  => 100.00

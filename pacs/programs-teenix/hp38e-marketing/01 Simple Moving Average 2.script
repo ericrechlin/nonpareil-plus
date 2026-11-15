@@ -1,0 +1,11 @@
+model: 38e
+source: HP-37E & HP-38E/38C Marketing and Forecasting Applications, 00038-90049 (May 1979), book page 8 (PDF page 10): Example 2, the 3-element version of the program, data from Example 1 (book page 4); keystrokes as printed; f ALL (CLEAR ALL) = f CLx, g GTO 00 = g 7 0 0
+keys: f CLx  => 0.00
+keys: 3 STO 0  => 3.00
+keys: 211570 STO 1  => 211,570.00
+keys: 112550 STO 2  => 112,550.00
+keys: 190060 STO 3  => 190,060.00
+keys: g 7 0 0 R/S  => 171,393.33
+keys: 131760 R/S  => 144,790.00
+keys: 300500 R/S  => 207,440.00
+keys: 271120 R/S  => 234,460.00

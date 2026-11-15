@@ -1,0 +1,14 @@
+model: 33e
+source: HP-33E Mathematics Applications, 00033-90030 (February 1978), book page 27 (PDF page 29): a = (2, 5, 2), b = (3, 3, -4): norms, dot product, angle in the power-on DEG mode
+source: f REG (CLEAR REG) = f EEX, f PRGM = f CHS, f sqrt = f 0; a wait of 3 s after each data R/S lets the program stop before the next key
+keys: f EEX f CHS
+keys: 2 ENTER 3 R/S
+wait: 3
+keys: 5 ENTER 3 R/S
+wait: 3
+keys: 2 ENTER 4 CHS R/S
+wait: 3
+keys: RCL 0 f 0  => 5.7446
+keys: RCL 1 f 0  => 5.8310
+keys: RCL 2  => 13.0000
+keys: GSB 13  => 67.1635

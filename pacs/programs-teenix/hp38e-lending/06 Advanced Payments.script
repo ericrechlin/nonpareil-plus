@@ -1,0 +1,3 @@
+model: 38e
+source: HP-37E & HP-38E/38C Lending, Savings and Leasing Applications, 00038-90025 Rev. D, book page 32 (PDF page 34): Example 1 (from book page 30) run with the program, keystrokes as printed on page 32; Payment switch END (the power-on position)
+keys: 12 ENTER 3 ENTER 10 ENTER 12 ÷ 750 R/S  => 64.45

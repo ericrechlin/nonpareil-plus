@@ -1,0 +1,123 @@
+model: 38e
+source: HP-37E & HP-38E/38C Marketing and Forecasting Applications, 00038-90049 (May 1979), book pages 26-27 (PDF pages 28-29): Example, selecting alpha (page 26) and forecasting (page 27), keystrokes as printed; f ALL = f CLx. "R/S R/S" is keyed with a wait between the two presses (the first stops at step 09 with the forecast error, which the book does not print). The cumulative errors for alpha = .1, .25 and .2 and the alpha = .25 register values are the book's table on page 26, keyed with the same procedure.
+keys: f CLx  => 0.00
+keys: 1 ENTER  => 1.00
+keys: .5 STO 0 -  => 0.50
+keys: STO 1  => 0.50
+keys: 22 STO 2  => 22.00
+keys: 23 STO 6 R/S  => 0.00
+keys: R/S  => 23.00
+keys: 23 R/S
+wait: 3
+keys: R/S  => 23.25
+keys: 25 R/S
+wait: 3
+keys: R/S  => 25.25
+keys: 23 R/S
+wait: 3
+keys: R/S  => 23.69
+keys: 27 R/S
+wait: 3
+keys: R/S  => 27.13
+keys: 25 R/S
+wait: 3
+keys: R/S  => 25.95
+keys: RCL 5  => 23.61
+keys: RCL 0  => 0.50
+keys: RCL 2  => 25.11
+keys: RCL 3  => 0.42
+keys: RCL 6  => 25.95
+# alpha = .1, .25 and .2 (table on page 26: cumulative error 25.14, 17.01, 18.03; for .25 also S 24.28, T 0.34, D 25.64)
+keys: f CLx 1 ENTER .1 STO 0 - STO 1 22 STO 2 23 STO 6 R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: 23 R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: 25 R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: 23 R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: 27 R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: 25 R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: RCL 5  => 25.14
+keys: f CLx 1 ENTER .25 STO 0 - STO 1 22 STO 2 23 STO 6 R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: 23 R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: 25 R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: 23 R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: 27 R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: 25 R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: RCL 5  => 17.01
+keys: RCL 2  => 24.28
+keys: RCL 3  => 0.34
+keys: RCL 6  => 25.64
+keys: f CLx 1 ENTER .2 STO 0 - STO 1 22 STO 2 23 STO 6 R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: 23 R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: 25 R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: 23 R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: 27 R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: 25 R/S
+wait: 3
+keys: R/S
+wait: 3
+keys: RCL 5  => 18.03
+# Forecasting (page 27)
+keys: f CLx  => 0.00
+keys: 1 ENTER  => 1.00
+keys: .25 STO 0 -  => 0.75
+keys: STO 1  => 0.75
+keys: 24.28 STO 2  => 24.28
+keys: .34 STO 3  => 0.34
+keys: 25.64 STO 6  => 25.64
+keys: 26 R/S  => 0.36
+keys: R/S  => 26.16
+keys: RCL 4  => 25.80
+keys: RCL 0  => 0.25
+keys: RCL 2  => 24.71
+keys: RCL 3  => 0.36
+keys: RCL 6  => 26.16
