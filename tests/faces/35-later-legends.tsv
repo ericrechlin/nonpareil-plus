@@ -1,0 +1,44 @@
+# Independent transcription of HP's press photograph 'HP 35.jpg' (1162x1835), made from the photograph alone (no code, face files or other transcriptions consulted).
+# Notes: all legends are printed on the key tops only. The black faceplate carries no printing above, below or between keys (checked with contrast-boosted crops); no key front-face legends are visible (straight-down view).
+# Key colours: rows 1-3 black keys with white (slightly off-white) legends, except CLR (row1 col5) which is blue; row 4 (ENTER, CHS, EEX, CLx) all blue with white legends; rows 5-8 column 1 narrow blue keys with white operator symbols; digit/point/pi keys cream with black (dark grey) legends.
+# Math letters (x, y, e, and the x in CLx, 1/x, sqrt x) are in an italic serif/script face; word legends (LOG, LN, ARC, ...) are in an upright sans-serif.
+# Display: red LED window, digits unlit/indistinct. Power switch at upper left of faceplate, slider shown at the OFF (left) position; switch labels are embossed/moulded, same colour as faceplate, not ink-printed.
+# Brand strip: dark strip below the keys; at left the hp logo (italic "hp" in a circle-cut box, left half black/white outline, right half blue), then widely letter-spaced white sans text "HEWLETT • PACKARD" with a centred dot, then "35" at right.
+#row	col	cap	cap_ink	above	front	below	key_colour	comment
+1	1	xʸ	white	-	-	-	black	italic serif x with raised italic y
+1	2	LOG	white	-	-	-	black	uppercase
+1	3	LN	white	-	-	-	black	uppercase
+1	4	eˣ	white	-	-	-	black	italic serif e with raised italic x
+1	5	CLR	white	-	-	-	blue	
+2	1	√x	white	-	-	-	black	radical sign with overbar (vinculum) extending over the italic x
+2	2	ARC	white	-	-	-	black	
+2	3	SIN	white	-	-	-	black	
+2	4	COS	white	-	-	-	black	
+2	5	TAN	white	-	-	-	black	
+3	1	1/x	white	-	-	-	black	the 1 is raised (superscript-style, smaller), slanted slash, italic x on baseline; i.e. fraction-style ¹/x
+3	2	x≷y	white	-	-	-	black	not two-headed arrows: two small solid chevron/arrowhead marks stacked between x and y, upper pointing right (>), lower pointing left (<); italic x and y
+3	3	R↓	white	-	-	-	black	solid down arrow
+3	4	STO	white	-	-	-	black	
+3	5	RCL	white	-	-	-	black	
+4	1	ENTER↑	white	-	-	-	blue	double-width key; solid up arrow after a space: 'ENTER ↑'
+4	2	CHS	white	-	-	-	blue	no space
+4	3	EEX	white	-	-	-	blue	no space
+4	4	CLx	white	-	-	-	blue	no space; C and L upright sans uppercase, x is italic script lowercase x (same x glyph as other keys)
+5	1	−	white	-	-	-	blue	narrow key; minus sign
+5	2	7	black	-	-	-	cream	
+5	3	8	black	-	-	-	cream	
+5	4	9	black	-	-	-	cream	
+6	1	+	white	-	-	-	blue	narrow key
+6	2	4	black	-	-	-	cream	
+6	3	5	black	-	-	-	cream	
+6	4	6	black	-	-	-	cream	
+7	1	×	white	-	-	-	blue	narrow key
+7	2	1	black	-	-	-	cream	
+7	3	2	black	-	-	-	cream	
+7	4	3	black	-	-	-	cream	
+8	1	÷	white	-	-	-	blue	narrow key
+8	2	0	black	-	-	-	cream	
+8	3	•	black	-	-	-	cream	single centred dot (decimal point)
+8	4	π	black	-	-	-	cream	italic/script-style pi
+switch	OFF	ON
+brand	[hp logo] HEWLETT • PACKARD 35
