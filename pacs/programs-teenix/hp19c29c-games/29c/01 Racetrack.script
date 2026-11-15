@@ -1,0 +1,35 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Games 00029-90010, page 2 (PDF page 6): two-car race solution; the final collision blinks 0.00 (0 PSE GTO 5 loop), which never stays steady, so it is stopped with a key and the 0.00 checked
+keys: GSB 0  => 5.00
+wait: 1
+keys: 45 ENTER 9 GSB 1  => 9.00
+wait: 1
+keys: R↓  => 45.00
+wait: 1
+keys: R↓  => 3.18
+wait: 1
+keys: R↓  => 3.18
+wait: 1
+keys: 45 ENTER 9 GSB 2  => 9.00
+wait: 1
+keys: R↓  => 45.00
+wait: 1
+keys: R↓  => 8.18
+wait: 1
+keys: R↓  => 3.18
+wait: 1
+keys: 60 ENTER 9 GSB 1  => 17.85
+wait: 1
+keys: R↓  => 52.50
+wait: 1
+keys: R↓  => 11.80
+wait: 1
+keys: R↓  => 13.44
+wait: 1
+# stop: holds R/S until the running program stops (np_script_run), as a person pressing it does; the wait
+# before it lets the program reach its endless blinking (or initialization) loop first, with margin.
+keys: 135 ENTER 9 GSB 2
+wait: 10.4
+stop:
+keys: => 0.00
+wait: 1

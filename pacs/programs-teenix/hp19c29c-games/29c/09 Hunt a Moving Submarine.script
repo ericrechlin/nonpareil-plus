@@ -1,0 +1,28 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Games 00029-90010, page 29 (PDF page 33): seed 17.2, six sonar readings, a miss, one more reading, then the hit (GSB 1 output 1.00 from user instructions page 31, PDF 35)
+keys: 17.2 GSB 1  => 1.00
+wait: 1
+keys: 2 ENTER 2 GSB 2  => 0.00
+wait: 1
+keys: 4.5 ENTER 4.5 GSB 2  => 0.00
+wait: 1
+keys: 1.5 ENTER 6.5 GSB 2  => 1.00
+wait: 1
+keys: 2 ENTER 7 GSB 2  => 0.00
+wait: 1
+keys: 1 ENTER 5 GSB 2  => 0.00
+wait: 1
+keys: 3 ENTER 5 GSB 2  => 1.00
+wait: 1
+keys: 2.5 ENTER 5.5 GSB 3  => 0.00
+wait: 1
+keys: 2.5 ENTER 3.5 GSB 2  => 1.00
+wait: 1
+# the hit blinks 1.00 (1 PSE GTO 8 loop), which never stays steady; it is stopped with a key so the 1.00 can be checked.
+# stop: holds R/S until the running program stops (np_script_run), as a person pressing it does; the wait
+# before it lets the program reach its endless blinking (or initialization) loop first, with margin.
+keys: 1.5 ENTER 3.5 GSB 3
+wait: 7.4
+stop:
+keys: => 1.00
+wait: 1

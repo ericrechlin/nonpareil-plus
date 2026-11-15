@@ -1,0 +1,26 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Games 00029-90010, page 34 (PDF page 38): solution (1), seed 0 (GSB 1 output 10.00000 from user instructions page 35, PDF 39); solution (2) needs step 63 changed to 2 and is not run here
+keys: 0 GSB 1  => 10.00000
+wait: 1
+keys: 90 ENTER 45 GSB 2  => -75.14467
+wait: 1
+keys: -45 ENTER 20 GSB 2  => 141.01832
+wait: 1
+keys: -47 ENTER 12 GSB 2  => 92.00286
+wait: 1
+keys: -46 ENTER 10 GSB 2  => -66.00207
+wait: 1
+keys: -47 ENTER 10 GSB 2  => 137.00527
+wait: 1
+keys: -48 ENTER 7.5 GSB 2  => 59.00192
+wait: 1
+keys: -47 ENTER 6.5 GSB 2  => 125.00167
+wait: 1
+# gun destroyed: 0.00000 blinks (0 PSE GTO 9 loop) and never stays steady; it is stopped with a key so the 0.00000 can be checked.
+# stop: holds R/S until the running program stops (np_script_run), as a person pressing it does; the wait
+# before it lets the program reach its endless blinking (or initialization) loop first, with margin.
+keys: -46 ENTER 5 GSB 2
+wait: 12
+stop:
+keys: => 0.00000
+wait: 1

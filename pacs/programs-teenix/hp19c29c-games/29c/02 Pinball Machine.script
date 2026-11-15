@@ -1,0 +1,105 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Games 00029-90010, pages 6-7 (PDF pages 10-11): 5-ball game with seed 0.32147 stored in R2 after the initialization loop is halted; per user instructions page 8 (PDF 12) a fallen ball blinks zero and any key stops it showing 0.
+# stop: holds R/S until the running program stops (np_script_run), as a person pressing it does; the wait
+# before it lets the program reach its endless blinking (or initialization) loop first, with margin.
+keys: GSB 0
+wait: 8
+stop:
+wait: 1
+keys: .32147 STO 2
+keys: GSB 1  => 200.
+wait: 1
+keys: GSB 3
+wait: 11
+stop:
+keys: => 0.
+wait: 1
+keys: RCL 0  => 4.
+wait: 1
+keys: GSB 2  => 500.
+wait: 1
+keys: GSB 2  => 1800.
+wait: 1
+keys: GSB 1
+wait: 14
+stop:
+keys: => 0.
+wait: 1
+keys: RCL 0  => 3.
+wait: 1
+keys: GSB 4  => 2100.
+wait: 1
+keys: GSB 2  => 2700.
+wait: 1
+keys: GSB 1  => 3300.
+wait: 1
+keys: GSB 1  => 8000.
+wait: 1
+keys: GSB 4  => 8800.
+wait: 1
+keys: GSB 1  => 8900.
+wait: 1
+keys: GSB 2  => 9400.
+wait: 1
+keys: GSB 3  => 11300.
+wait: 1
+keys: GSB 4  => 12000.
+wait: 1
+keys: GSB 4  => 12800.
+wait: 1
+keys: GSB 4  => 12800.
+wait: 1
+keys: GSB 4  => 15500.
+wait: 1
+keys: GSB 4  => 16600.
+wait: 1
+keys: GSB 2  => 26200.
+wait: 1
+keys: GSB 3  => 26400.
+wait: 1
+keys: GSB 1  => 27200.
+wait: 1
+keys: GSB 3  => 27300.
+wait: 1
+keys: GSB 1  => 27800.
+wait: 1
+keys: GSB 4  => 28600.
+wait: 1
+keys: GSB 3  => 29500.
+wait: 1
+keys: GSB 1
+wait: 10.3
+stop:
+keys: => 0.
+wait: 1
+keys: RCL 0  => 2.
+wait: 1
+keys: GSB 3
+wait: 10.1
+stop:
+keys: => 0.
+wait: 1
+keys: RCL 0  => 1.
+wait: 1
+keys: GSB 2  => 29500.
+wait: 1
+keys: GSB 3  => 30000.
+wait: 1
+keys: GSB 1  => 30900.
+wait: 1
+keys: GSB 4  => 31000.
+wait: 1
+keys: GSB 1  => 32200.
+wait: 1
+keys: GSB 1  => 32700.
+wait: 1
+keys: GSB 3  => 39800.
+wait: 1
+keys: GSB 2  => 39800.
+wait: 1
+keys: GSB 2  => 40200.
+wait: 1
+keys: GSB 3  => 40900.
+wait: 1
+keys: GSB 2  => -40900.
+wait: 1
