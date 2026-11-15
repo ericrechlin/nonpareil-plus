@@ -1,0 +1,13 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book pages 47-48 (PDF pages 51-52): example, $150,000 investment at 10% cost of capital, five yearly cash flows (keystrokes per the user instructions on page 47; each R/S pauses with k, then stops with NPVk)
+# "wait: 1" after a check lets a stopped program settle so the next key is not taken as a stop key
+keys: 150000 STO 0 .1 STO 1 f #32
+keys: 30000 R/S  => -122727.27
+wait: 1
+keys: 26300 R/S  => -100991.74
+wait: 1
+keys: 50000 R/S  => -63426.00
+wait: 1
+keys: 55600 R/S  => -25450.45
+wait: 1
+keys: 45200 R/S  => 2615.20

@@ -1,0 +1,9 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 151 (PDF page 155): triangle a = 19.6, A = 40.25, C = 61.06 (degrees). The book's f PRGM is keyed f #32.
+keys: 19.6 STO 1 40.25 STO 2 61.06 STO 3 f #32 R/S  => 78.69
+wait: 3
+keys: R/S  => 29.75
+wait: 3
+keys: R/S  => 26.55
+wait: 3
+keys: R/S  => 255.11

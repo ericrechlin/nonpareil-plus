@@ -1,0 +1,23 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 56 (PDF page 60): example game with N = 15 (initialization per steps 2-3 of the user instructions on the same page; f FIX 0 = keycodes 14 11 00)
+# "wait: 1" after a check lets a stopped program settle so the next key is not taken as a stop key
+keys: 55178 STO 3 3507.1 STO 4 f #32
+keys: 15 STO 0 CHS f #11 0  => -15.
+wait: 1
+# User takes 3; HP-25 takes 3
+keys: 3 R/S  => 12.
+wait: 1
+keys: R/S  => -9.
+wait: 1
+# User takes 2; HP-25 takes 2
+keys: 2 R/S  => 7.
+wait: 1
+keys: R/S  => -5.
+wait: 1
+# User takes 3; HP-25 takes 1
+keys: 3 R/S  => 2.
+wait: 1
+keys: R/S  => -1.
+wait: 1
+# User takes last 1 (upside down: BLISS)
+keys: 1 R/S  => 55178.

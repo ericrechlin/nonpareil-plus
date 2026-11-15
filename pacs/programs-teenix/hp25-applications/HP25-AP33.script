@@ -1,0 +1,21 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 102 (PDF page 106): covariance and correlation of 7 points; keys per the user instructions on book page 102 (f PRGM f REG, x ENTER y R/S, GTO 08 R/S, R/S, R/S)
+keys: f #32 f #33 26 ENTER 92 R/S  => 1.00
+wait: 1
+keys: 30 ENTER 85 R/S  => 2.00
+wait: 1
+keys: 44 ENTER 78 R/S  => 3.00
+wait: 1
+keys: 50 ENTER 81 R/S  => 4.00
+wait: 1
+keys: 62 ENTER 54 R/S  => 5.00
+wait: 1
+keys: 68 ENTER 51 R/S  => 6.00
+wait: 1
+keys: 74 ENTER 40 R/S  => 7.00
+wait: 1
+keys: GTO 0 8 R/S  => -354.14
+wait: 1
+keys: R/S  => -303.55
+wait: 1
+keys: R/S  => -0.96

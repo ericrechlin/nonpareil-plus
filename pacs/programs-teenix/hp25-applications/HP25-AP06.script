@@ -1,0 +1,25 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 23 (PDF page 27): 1777 (base 8) = 1023 and 143.2044 (base 5) = 48.4384, keyed per user instructions; book prints 1023 / 48.4384, the FIX 2 display shows 1023.00, the integer part 48.00 and the fraction part 0.44 (= 0.4384 rounded); f PRGM = f #32
+# 1. 1777 base 8
+keys: 8 STO 0 1 f #32 R/S
+wait: 5
+keys: 7 R/S
+wait: 5
+keys: 7 R/S
+wait: 5
+keys: 7 R/S  => 1023.00
+wait: 1
+# 2. 143.2044 base 5: integer part, then fraction part from GTO 15
+keys: 5 STO 0 1 f #32 R/S
+wait: 5
+keys: 4 R/S
+wait: 5
+keys: 3 R/S  => 48.00
+wait: 1
+keys: 2 GTO 1 5 R/S
+wait: 5
+keys: 0 R/S
+wait: 5
+keys: 4 R/S
+wait: 5
+keys: 4 R/S  => 0.44

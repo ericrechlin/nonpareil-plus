@@ -1,0 +1,15 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 50 (PDF page 54): examples 1-2 (keystrokes per the user instructions on the same page; N itself is not printed, so it is not checked)
+# 1. Day of week of July 4, 1776: "Thursday (4). (Remember to add 2 days.)" -- the 2 days
+#    (1700-03-01..1800-02-28 note on page 49) are added to N before the final R/S; book "4" shown in FIX 2
+# "wait: 1" after a check lets a stopped program settle so the next key is not taken as a stop key
+keys: 7 STO 1 4 STO 2 1776 STO 3 f #32 R/S
+wait: 15
+keys: 2 + R/S  => 4.00
+wait: 1
+# 2. Days between March 27, 1948 and April 7, 1975: 9872 (FIX 2 display)
+keys: 3 STO 1 27 STO 2 1948 STO 3 f #32 R/S
+wait: 15
+keys: STO 7 4 STO 1 7 STO 2 1975 STO 3 f #32 R/S
+wait: 15
+keys: RCL 7 −  => 9872.00

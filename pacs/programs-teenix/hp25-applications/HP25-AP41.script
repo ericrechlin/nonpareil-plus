@@ -1,0 +1,10 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book pages 118-120 (PDF pages 122-124): chi-square for O = 8, 50, 47, 56, 5, 14 and E = 9.6, 46.75, 51.85, 54.4, 8.25, 9.15
+keys: #14 #32 R/S  => 0.00
+keys: 8 ENTER 9.6 R/S  => 1.00
+keys: 50 ENTER 46.75 R/S  => 2.00
+keys: 47 ENTER 51.85 R/S  => 3.00
+keys: 56 ENTER 54.4 R/S  => 4.00
+keys: 5 ENTER 8.25 R/S  => 5.00
+keys: 14 ENTER 9.15 R/S  => 6.00
+keys: RCL 1  => 4.84

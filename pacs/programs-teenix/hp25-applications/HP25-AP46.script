@@ -1,0 +1,26 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 135 (PDF page 139): area of the four-sided figure, courses 1-2 S 51°06'56" W 199.123 (quad 3), 2-3 S 13°29'44" E 128.550 (quad 2), 3-4 N 63°26'06" E 111.803 (quad 1), 4-1 N 7°07'30" E 201.556 (quad 1), read from the figure; only the final area is printed. The book's f REG / f PRGM (CLEAR REG, CLEAR PRGM) are keyed f #33 / f #32. Each R/S whose result is not printed is followed by a wait so the next key does not stop the running program.
+keys: f #33 f #32
+keys: 51.0656 R/S
+wait: 3
+keys: 3 R/S
+wait: 3
+keys: 199.123 R/S
+wait: 3
+keys: 13.2944 R/S
+wait: 3
+keys: 2 R/S
+wait: 3
+keys: 128.550 R/S
+wait: 3
+keys: 63.2606 R/S
+wait: 3
+keys: 1 R/S
+wait: 3
+keys: 111.803 R/S
+wait: 3
+keys: 7.0730 R/S
+wait: 3
+keys: 1 R/S
+wait: 3
+keys: 201.556 R/S  => 20937.44

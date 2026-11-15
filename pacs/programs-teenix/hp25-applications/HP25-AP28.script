@@ -1,0 +1,6 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 86 (PDF page 90): f(7.3) = 1.9879, f(7.4) = 2.0015, find f(7.37); f PRGM = f #32; FIX 4 (f #11 4) added to show the printed 1.9974
+keys: f #11 4
+keys: 7.3 STO 0 1.9879 STO 1
+keys: 7.4 STO 2 2.0015 STO 3 f #32
+keys: 7.37 R/S  => 1.9974

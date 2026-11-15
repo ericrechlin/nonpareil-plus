@@ -1,0 +1,27 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 137 (PDF page 141): inverse around the closed figure 1 (N 100, E 200) - 2 (150, 300) - 3 (350, 325) - 4 (225, 170) - back to 1, coordinates read from the figure; printed results are only the total distance inversed 641.033 and the area 20937.5. The book gives no display-format keys: FIX 3 (f #11 3) and FIX 1 (f #11 1) are keyed before those two checks to match the printed digit counts. The area is to be read ignoring the sign (instruction step 7); the emulator shows it negative, so g ABS (g 3) is keyed before the area check. The book's f PRGM is keyed f #32. Each R/S whose result is not printed is followed by a wait.
+keys: 100 ENTER 200 f #32 R/S
+wait: 3
+keys: 150 ENTER 300 R/S
+wait: 3
+keys: R/S
+wait: 5
+keys: RDN
+keys: 350 ENTER 325 R/S
+wait: 3
+keys: R/S
+wait: 5
+keys: RDN
+keys: 225 ENTER 170 R/S
+wait: 3
+keys: R/S
+wait: 5
+keys: RDN
+keys: 100 ENTER 200 R/S
+wait: 3
+keys: R/S
+wait: 5
+keys: RDN
+keys: f #11 3 RCL 3  => 641.033
+keys: f #11 1 RCL 4
+keys: g 3  => 20937.5

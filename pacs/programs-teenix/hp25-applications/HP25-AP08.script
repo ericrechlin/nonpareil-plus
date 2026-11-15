@@ -1,0 +1,7 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 27 (PDF page 31): A = (2, 5, 2), B = (3, 3, -4), A x B = (-26, 14, -9) (book prints integers; FIX 2 display); f PRGM = f #32
+keys: 2 STO 1 5 STO 2 2 STO 3 3 STO 4 3 STO 5 4 CHS STO 6 f #32 R/S  => -26.00
+wait: 1
+keys: R/S  => 14.00
+wait: 1
+keys: R/S  => -9.00

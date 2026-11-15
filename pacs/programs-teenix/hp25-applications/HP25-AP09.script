@@ -1,0 +1,15 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 29 (PDF page 33): A = (2, 5, 2), B = (3, 3, -4) per user instructions; f REG = f #33, f PRGM = f #32, f sqrt = f 2; degrees (power-on mode)
+keys: f #33 f #32 2 ENTER 3 R/S
+wait: 5
+keys: 5 ENTER 3 R/S
+wait: 5
+keys: 2 ENTER 4 CHS R/S
+wait: 5
+keys: RCL 0 f 2  => 5.74
+wait: 1
+keys: RCL 1 f 2  => 5.83
+wait: 1
+keys: RCL 2  => 13.00
+wait: 1
+keys: GTO 1 3 R/S  => 67.16

@@ -1,0 +1,20 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 59 (PDF page 63): example with Max = 12, seed s = 0.725 (Max, seed and FIX 2 keyed per steps 2-4 of the user instructions on the same page; f FIX 2 = keycodes 14 11 02); then the printed solution keystrokes
+# "wait: 1" after a check lets a stopped program settle so the next key is not taken as a stop key
+keys: 12 STO 0 .725 STO 1 f #11 2
+keys: f #32 R/S  => 6.01
+wait: 1
+# (6 + 1 = 7)
+keys: 7 R/S  => 8.03
+wait: 1
+# (8 x 3 = 25): wrong on purpose
+keys: 25 GTO 3 6 R/S  => -8.03
+wait: 1
+# (Try again: 8 x 3 = 24)
+keys: 24 GTO 3 6 R/S  => 3.11
+wait: 1
+# (3 - 11 = -8)
+keys: 8 CHS GTO 3 2 R/S  => 9.00
+wait: 1
+# (9 + 0 = 9)
+keys: 9 R/S  => 2.05

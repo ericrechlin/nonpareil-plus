@@ -1,0 +1,21 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 91 (PDF page 95): professor's thermometers, F = a1 C + a0, then F for 37 C; data pairs from the table on book page 90; f PRGM = f #32, f REG = f #33
+keys: f #32 f #33 40.5 ENTER 104.5 R/S  => 1.00
+wait: 1
+keys: 38.6 ENTER 102 R/S  => 2.00
+wait: 1
+keys: 37.9 ENTER 100 R/S  => 3.00
+wait: 1
+keys: 36.2 ENTER 97.5 R/S  => 4.00
+wait: 1
+keys: 35.1 ENTER 95.5 R/S  => 5.00
+wait: 1
+keys: 34.6 ENTER 94 R/S  => 6.00
+wait: 1
+keys: GTO 0 8 R/S  => 33.53
+wait: 1
+keys: R/S  => 1.76
+wait: 1
+keys: R/S  => 0.99
+wait: 1
+keys: 37 RCL 1 * RCL 0 +  => 98.65

@@ -1,0 +1,40 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 54 (PDF page 58): example game, keystrokes and displays exactly as printed (the three initialization outputs are from step 2 of the user instructions on the same page)
+# "wait: 1" after a check lets a stopped program settle so the next key is not taken as a stop key
+keys: 500 STO 0  => 500.00
+wait: 1
+keys: 50 CHS STO 1  => -50.00
+wait: 1
+keys: 120 STO 2  => 120.00
+wait: 1
+keys: f #32 R/S  => -50.0500
+wait: 1
+keys: 0 R/S  => -55.0448
+wait: 1
+keys: 5 R/S  => -55.0393
+wait: 1
+keys: 30 R/S  => -30.0350
+wait: 1
+keys: 0 R/S  => -35.0318
+wait: 1
+keys: 0 R/S  => -40.0280
+wait: 1
+keys: 0 R/S  => -45.0238
+wait: 1
+keys: 0 R/S  => -50.0190
+wait: 1
+keys: RCL 2  => 85.0000
+wait: 1
+keys: f #32 R/S  => -50.0190
+wait: 1
+keys: 10 R/S  => -45.0143
+wait: 1
+keys: 0 R/S  => -50.0095
+wait: 1
+keys: RCL 2  => 75.0000
+wait: 1
+keys: 10 R/S  => -45.0048
+wait: 1
+keys: 25 R/S  => -25.0013
+wait: 1
+keys: 20 R/S  => -25.

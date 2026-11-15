@@ -1,0 +1,51 @@
+model: 25
+title: Periodic Savings: Payment, Future Value, Number of Periods
+source: HP-25 Applications Programs, 00025-90011 (Teenix cites Rev. C, 8/75); the program is Hewlett-Packard's, transcribed by Teenix
+source: https://www.teenix.org/HP25Programs.zip (SHA-256 792eba4f89fd54d02d9f3531b503fb483c4701e1742e36ffcfb8c4263ec70dc4)
+source: member Programs/Library1/HP25-AP15.pgf (SHA-256 02aef57592a6142f93df4e66cd2fd7e7a5fbb865836ad553ee92c1babff867b7), decoded by tools/teenix_books.py and read back through the 25 program display
+# title from the HP book (book page 44 (PDF 48) heading); Teenix's listing says "Periodic Savings: Payment, Present Value, Number of Periods"
+
+01  RCL 2           24 02
+02  RCL 5           24 05
+03  x               61
+04  RCL 3           24 03
+05  /               71
+06  RCL 2           24 02
+07  1               01
+08  +               51
+09  STO 0           23 00
+10  +               51
+11  f LN            14 07
+12  RCL 0           24 00
+13  f LN            14 07
+14  /               71
+15  1               01
+16  -               41
+17  GTO 00          13 00
+18  RCL 5           24 05
+19  RCL 2           24 02
+20  x               61
+21  RCL 2           24 02
+22  1               01
+23  +               51
+24  /               71
+25  f LASTx         14 73
+26  RCL 1           24 01
+27  f YtoX          14 03
+28  1               01
+29  -               41
+30  /               71
+31  GTO 00          13 00
+32  RCL 3           24 03
+33  RCL 2           24 02
+34  1               01
+35  +               51
+36  x               61
+37  f LASTx         14 73
+38  RCL 1           24 01
+39  f YtoX          14 03
+40  1               01
+41  -               41
+42  x               61
+43  RCL 2           24 02
+44  /               71

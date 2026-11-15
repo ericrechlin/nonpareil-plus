@@ -1,0 +1,8 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book pages 105-107 (PDF pages 109-111): normal density f(x) and upper tail Q(x) for x = 1.18 and x = 2.28; constants r, b1-b5 from page 105
+keys: #14 #32
+keys: .2316419 STO 0 .31938153 STO 1 -.356563782 STO 2 1.781477937 STO 3 -1.821255978 STO 4 1.330274429 STO 5
+keys: 1.18 R/S  => 0.20
+keys: R/S  => 0.12
+keys: 2.28 R/S  => 0.03
+keys: R/S  => 0.01

@@ -1,0 +1,13 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 161 (PDF page 165): examples 1-6, asinh 2.4, acosh 90, atanh(-.65), acsch 2, asech .4, acoth 3.4. The book's f PRGM is keyed f #32 and g 1/x as g #22.
+keys: 2.4 f #32 R/S  => 1.61
+wait: 2
+keys: 90 GTO 1 0 R/S  => 5.19
+wait: 2
+keys: .65 CHS GTO 1 9 R/S  => -0.78
+wait: 2
+keys: 2 g #22 f #32 R/S  => 0.48
+wait: 2
+keys: .4 g #22 GTO 1 0 R/S  => 1.57
+wait: 2
+keys: 3.4 g #22 GTO 1 9 R/S  => 0.30

@@ -1,0 +1,27 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book pages 132-133 (PDF pages 136-137): closed field angle traverse, points 2, 3, 4, closing point 1, total H Dist and area. The book prints coordinates/distances with 3 decimals but gives no display-format keys: FIX 3 (f #11 3, display only) is keyed after the first check and FIX 2 (f #11 2) before the area. Instruction step 8 says 'Display area for closed traverse (ignore sign)': RCL 4 shows the area negative (-26590.68 in the emulator), so g ABS (g 3) drops the sign before comparing with the printed 26590.68. The book's f PRGM (CLEAR PRGM; in RUN mode goes to step 00) is keyed f #32. Each R/S whose result is not printed sits on its own line followed by a wait, and a wait follows each check the program reaches before it actually stops, so the next key does not halt the running program.
+keys: 150 STO 1 400 STO 2 311.3955 f #32 R/S  => 0.00
+keys: f #11 3 113.3455 R/S
+wait: 5
+keys: 177.966 R/S  => 224.515
+wait: 3
+keys: R/S  => 561.615
+keys: 100.2455 CHS GTO 1 9 R/S
+wait: 5
+keys: 86.0139 ENTER 161.880 GTO 2 6 R/S  => 356.526
+wait: 3
+keys: R/S  => 468.601
+keys: 87.3559 R/S
+wait: 5
+keys: 203.690 R/S  => 232.335
+wait: 3
+keys: R/S  => 307.151
+keys: 100.4559 CHS GTO 1 9 R/S
+wait: 5
+keys: 124.0 R/S  => 149.903
+wait: 3
+keys: R/S  => 399.784
+wait: 3
+keys: RCL 3  => 667.144
+keys: f #11 2 RCL 4
+keys: g 3  => 26590.68

@@ -1,0 +1,30 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book pages 35-36 (PDF pages 39-40): $25,000 mortgage at 8%, $200/month, interest 1974/1975 and amortization schedule; f PRGM = f #32
+keys: .08 ENTER 12 ÷ STO 1 200 STO 2 25000 STO 3 1 STO 4 3 STO 5 f #32 R/S  => 499.33
+wait: 1
+keys: R/S  => 24899.33
+wait: 1
+keys: 4 STO 4 15 STO 5 R/S  => 1976.65
+wait: 1
+keys: R/S  => 24475.98
+wait: 1
+# amortization schedule (book page 36, PDF page 40)
+keys: 1 STO 4 12 STO 5 R/S  => 1985.00
+wait: 1
+keys: R/S  => 24585.00
+wait: 1
+keys: 24 STO 5 R/S  => 3935.56
+wait: 1
+keys: R/S  => 24135.56
+wait: 1
+keys: 36 STO 5 R/S  => 5848.81
+wait: 1
+keys: R/S  => 23648.81
+wait: 1
+keys: 48 STO 5 R/S  => 7721.67
+wait: 1
+keys: R/S  => 23121.67
+wait: 1
+keys: 60 STO 5 R/S  => 9550.77
+wait: 1
+keys: R/S  => 22550.77

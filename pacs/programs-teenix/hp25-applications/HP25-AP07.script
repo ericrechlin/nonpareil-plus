@@ -1,0 +1,14 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 25 (PDF page 29): examples 1-2 per user instructions (f FIX 9 = f #11 9, f PRGM = f #32). The book has the user press R/S once the paused approximations stop changing; here the program runs 300 s of emulated time (R3 is final after ~150 s in example 1 and < 30 s in example 2), then R/S halts it and RCL 3 shows N_b. FIX 9 on the 10-digit display shows 403.0501140 for the printed 403.050114.
+# 1. 67.32 (base 10) = 403.050114 (base 16) = 43.51E
+keys: f #11 9 16 STO 0 67.32 STO 1 f #32 R/S
+wait: 300
+keys: R/S
+wait: 1
+keys: RCL 3  => 403.0501140
+# 2. pi = 3.141592654 (base 10) = 11.00100100 (base 2)
+keys: 2 STO 0 3.141592654 STO 1 f #32 R/S
+wait: 300
+keys: R/S
+wait: 1
+keys: RCL 3  => 11.00100100

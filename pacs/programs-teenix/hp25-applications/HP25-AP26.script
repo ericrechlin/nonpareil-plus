@@ -1,0 +1,21 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 82 (PDF page 86): integral of sin^2 x from 0 to pi, h = pi/8, f(xi) from the book's table; f PRGM = f #32; FIX 4 (f #11 4) added to show the printed 1.5708
+keys: f #11 4
+keys: g . 8 / STO 0
+keys: 0 f #32 R/S
+wait: 1
+keys: 0 R/S
+wait: 1
+keys: .1464 R/S
+wait: 1
+keys: .5 R/S
+wait: 1
+keys: .8536 R/S
+wait: 1
+keys: 1 R/S
+wait: 1
+keys: .8536 R/S
+wait: 1
+keys: .5 R/S
+wait: 1
+keys: .1464 R/S  => 1.5708

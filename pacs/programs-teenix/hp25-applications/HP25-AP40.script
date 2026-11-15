@@ -1,0 +1,13 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book pages 116-117 (PDF pages 120-121): first ten random numbers from seed 0.192743568
+keys: .192743568 STO 0 #14 #32
+keys: R/S  => 0.14
+keys: R/S  => 0.76
+keys: R/S  => 0.15
+keys: R/S  => 0.35
+keys: R/S  => 0.62
+keys: R/S  => 0.54
+keys: R/S  => 0.62
+keys: R/S  => 0.91
+keys: R/S  => 0.48
+keys: R/S  => 0.24

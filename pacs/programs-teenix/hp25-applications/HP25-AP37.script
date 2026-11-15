@@ -1,0 +1,7 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book pages 110-111 (PDF pages 114-115): 5! and 10!
+keys: #14 #32
+keys: 5 R/S  => 120.00
+# 120.00 appears while the program is still running (RCL 0, then GTO 00); let it stop before keying the next n
+wait: 1
+keys: 10 R/S  => 3628800.00

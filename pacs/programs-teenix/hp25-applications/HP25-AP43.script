@@ -1,0 +1,25 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book pages 124-126 (PDF pages 128-130): t for two means, x (n1 = 8) and y (n2 = 10), D = 0; then x-bar (RCL 2) and y-bar (f x-bar = f x<>y)
+keys: #14 #33
+keys: 79 Σ+  => 1.00
+keys: 84 Σ+  => 2.00
+keys: 108 Σ+  => 3.00
+keys: 114 Σ+  => 4.00
+keys: 120 Σ+  => 5.00
+keys: 103 Σ+  => 6.00
+keys: 122 Σ+  => 7.00
+keys: 120 Σ+  => 8.00
+keys: #14 #32 R/S  => 0.00
+keys: 91 Σ+  => 1.00
+keys: 103 Σ+  => 2.00
+keys: 90 Σ+  => 3.00
+keys: 113 Σ+  => 4.00
+keys: 108 Σ+  => 5.00
+keys: 87 Σ+  => 6.00
+keys: 100 Σ+  => 7.00
+keys: 80 Σ+  => 8.00
+keys: 99 Σ+  => 9.00
+keys: 54 Σ+  => 10.00
+keys: 0 R/S  => 1.73
+keys: RCL 2  => 106.25
+keys: f x<>y  => 92.50

@@ -1,0 +1,17 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 159 (PDF page 163): examples 1-6, sinh 2.5, cosh 3.2, tanh 1.9, csch 4.6, sech(-.25), coth(-2.01). The book's f PRGM is keyed f #32 and g 1/x as g #22. The R/S before each g 1/x is on its own line with a wait so the program finishes first.
+keys: 2.5 f #32 R/S  => 6.05
+wait: 2
+keys: 3.2 GTO 0 8 R/S  => 12.29
+wait: 2
+keys: 1.9 GTO 1 3 R/S  => 0.96
+wait: 2
+keys: 4.6 f #32 R/S
+wait: 5
+keys: g #22  => 0.02
+keys: .25 CHS GTO 0 8 R/S
+wait: 5
+keys: g #22  => 0.97
+keys: 2.01 CHS GTO 1 3 R/S
+wait: 5
+keys: g #22  => -1.04

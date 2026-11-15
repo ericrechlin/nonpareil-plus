@@ -1,0 +1,11 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 21 (PDF page 25): A = [3 2; 4 -4], Det A = -20 (book prints -20; FIX 2 display -20.00), inverse [0.20 0.10; 0.20 -0.15]; f PRGM = f #32
+keys: 3 STO 1 2 STO 2 4 STO 3 4 CHS STO 4 f #32 R/S  => -20.00
+wait: 1
+keys: R/S  => 0.20
+wait: 1
+keys: R/S  => 0.10
+wait: 1
+keys: R/S  => 0.20
+wait: 1
+keys: R/S  => -0.15

@@ -1,0 +1,12 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 148 (PDF page 152): triangle a = 5.43, b = 10.46, c = 14.87 (degrees). The last two lines repeat the same triangle through instruction step 4 (area only: GTO 29 R/S) against the same printed Area. The book's f PRGM is keyed f #32.
+keys: 5.43 STO 1 10.46 STO 2 14.87 STO 3 f #32 R/S  => 136.37
+wait: 3
+keys: R/S  => 29.04
+wait: 3
+keys: R/S  => 14.59
+wait: 3
+keys: R/S  => 19.60
+wait: 3
+keys: 5.43 STO 1 10.46 STO 2 14.87 STO 3
+keys: GTO 2 9 R/S  => 19.60

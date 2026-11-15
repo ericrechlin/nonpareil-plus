@@ -1,0 +1,6 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book pages 108-109 (PDF pages 112-113): inverse normal integral for Q = 0.12 and Q = 0.05; constants c0-c2, d1-d3 from page 108
+keys: #14 #32
+keys: 2.515517 STO 0 .802853 STO 1 .010328 STO 2 1.432788 STO 3 .189269 STO 4 .001308 STO 5
+keys: .12 R/S  => 1.18
+keys: .05 R/S  => 1.65

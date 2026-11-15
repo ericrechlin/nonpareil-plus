@@ -1,0 +1,6 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 67 (PDF page 71): San Francisco to Tokyo example, Great Circle Plotting part, keystrokes as printed (g ->H = keycodes 15 00 = g 0)
+# "wait: 1" after a check lets a stopped program settle so the next key is not taken as a stop key
+keys: 37.49 g 0 STO 0 122.25 g 0 STO 1 35.40 g 0 STO 2 139.45 CHS g 0 STO 3 f #32 155 R/S  => 47.4606
+wait: 1
+keys: 175 CHS R/S  => 47.3610

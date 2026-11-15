@@ -1,0 +1,17 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 145 (PDF page 149): triangle B = 42.3, b = 25.6, c = 32.8 (degrees), both solutions. The book's f PRGM is keyed f #32.
+keys: 42.3 STO 1 25.6 STO 2 32.8 STO 3 f #32 R/S  => 59.58
+wait: 3
+keys: R/S  => 78.12
+wait: 3
+keys: R/S  => 37.22
+wait: 3
+keys: R/S  => 410.85
+wait: 3
+keys: R/S  => 120.42
+wait: 3
+keys: R/S  => 17.28
+wait: 3
+keys: R/S  => 11.30
+wait: 3
+keys: R/S  => 124.68

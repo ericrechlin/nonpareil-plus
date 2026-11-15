@@ -1,0 +1,8 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 71 (PDF page 75): moon, LHA 2°39'54"W, dec 13°51'06"S, assumed latitude 33°20'N; f PRGM = f #32 (CLEAR PRGM in RUN mode), f FIX = f #11 (FIX 4 / FIX 1 added to show the printed digits)
+keys: 33.2 g 0 STO 0
+keys: 13.5106 CHS g 0 STO 1
+keys: 2.3954 g 0 STO 2
+keys: f #11 4 f #32 R/S  => 42.4447
+wait: 1
+keys: f #11 1 R/S  => 183.5

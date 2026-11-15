@@ -1,0 +1,11 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 38 (PDF page 42): examples 1-3 (keystrokes per user instructions on the same page, monthly rate .095/12)
+# Example 1: payment on $3000 at 9.5%/yr for 36 months
+# "wait: 1" after a check lets a stopped program settle so the next key is not taken as a stop key
+keys: 36 STO 1 .095 ENTER 12 ÷ STO 2 3000 STO 4 f #32 R/S  => 96.10
+wait: 1
+# Example 2: present value, $175 per month for 24 months at 9.5%
+keys: 24 STO 1 .095 ENTER 12 ÷ STO 2 175 STO 3 GTO 15 R/S  => 3811.43
+wait: 1
+# Example 3: number of payments, $4000 loan, $200 per month at 9.5%
+keys: .095 ENTER 12 ÷ STO 2 200 STO 3 4000 STO 4 GTO 28 R/S  => 21.86

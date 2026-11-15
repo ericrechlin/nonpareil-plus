@@ -1,0 +1,12 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 157 (PDF page 161): triangle a = 20.96, B = 64°32', C = 35°06'; "first convert B and C to decimal degrees" is keyed with g ->H (g 0). The last two lines repeat the same triangle through instruction step 4 (area only: GTO 25 R/S) against the same printed Area. The book's f PRGM is keyed f #32.
+keys: 20.96 STO 1 64.32 g 0 STO 2 35.06 g 0 STO 3 f #32 R/S  => 80.37
+wait: 3
+keys: R/S  => 19.19
+wait: 3
+keys: R/S  => 12.22
+wait: 3
+keys: R/S  => 115.66
+wait: 3
+keys: 20.96 STO 1 64.32 g 0 STO 2 35.06 g 0 STO 3
+keys: GTO 2 5 R/S  => 115.66

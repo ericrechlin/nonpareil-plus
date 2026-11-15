@@ -1,0 +1,4 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book pages 114-115 (PDF pages 118-119): combinations 73C4 and 43C3
+keys: 73 ENTER 4 #14 #32 R/S  => 1088430.00
+keys: 43 ENTER 3 #14 #32 R/S  => 12341.00

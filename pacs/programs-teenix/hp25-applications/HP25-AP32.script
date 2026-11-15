@@ -1,0 +1,37 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 100 (PDF page 104): power fit y = a x^b of 11 points; keys per the user instructions on book page 99 (f REG f PRGM, x ENTER y R/S, GTO 10 R/S, R/S, R/S, x RCL 1 f y^x RCL 0 x); a printed as .03
+source: the y-hat keys are split with "wait: 1" after ln / e^x / y^x: pressed 0.2 s apart, the next key arrives while the function is still executing and is lost
+keys: f #33 f #32 10 ENTER .95 R/S  => 1.00
+wait: 1
+keys: 12 ENTER 1.05 R/S  => 2.00
+wait: 1
+keys: 15 ENTER 1.25 R/S  => 3.00
+wait: 1
+keys: 17 ENTER 1.41 R/S  => 4.00
+wait: 1
+keys: 20 ENTER 1.73 R/S  => 5.00
+wait: 1
+keys: 22 ENTER 2 R/S  => 6.00
+wait: 1
+keys: 25 ENTER 2.53 R/S  => 7.00
+wait: 1
+keys: 27 ENTER 2.98 R/S  => 8.00
+wait: 1
+keys: 30 ENTER 3.85 R/S  => 9.00
+wait: 1
+keys: 32 ENTER 4.59 R/S  => 10.00
+wait: 1
+keys: 35 ENTER 6.02 R/S  => 11.00
+wait: 1
+keys: GTO 1 0 R/S  => 0.03
+wait: 1
+keys: R/S  => 1.46
+wait: 1
+keys: R/S  => 0.94
+wait: 1
+keys: 18 RCL 1 f 3
+wait: 1
+keys: RCL 0 *  => 1.76
+keys: 23 RCL 1 f 3
+wait: 1
+keys: RCL 0 *  => 2.52

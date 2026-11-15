@@ -1,0 +1,5 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 31 (PDF page 35): 5x - 3y = 12, 2x + y = 9 (a STO 1, b STO 2, e STO 3, c STO 4, d STO 5, f STO 6); f PRGM = f #32
+keys: 5 STO 1 3 CHS STO 2 12 STO 3 2 STO 4 1 STO 5 9 STO 6 f #32 R/S  => 3.55
+wait: 1
+keys: R/S  => 1.91

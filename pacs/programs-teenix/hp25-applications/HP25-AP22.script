@@ -1,0 +1,41 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 68 (PDF page 72): San Francisco to Tokyo example, Rhumbline Navigation part, keystrokes as printed (g ->H = 15 00 = g 0, f tan = 14 06 = f 6, f ln = 14 07 = f 7); the intermediate points are typed in as printed, so this runs without AP21
+# The "wait: 1" lines only give the HP-25 time to finish tan/ln before the next key
+# (the script's fixed key gap is shorter than the tan computation; keys pressed meanwhile are lost)
+# Coordinates of starting point
+keys: 37.49 g 0 STO 2 2 ÷ 45 + f 6
+wait: 1
+keys: f 7
+wait: 1
+keys: STO 5
+keys: 122.25 g 0 STO 3
+# Course, distance to first intermediate point
+keys: 47.4606 g 0 RCL 2 STO 0 x<>y STO 2 2 ÷ 45 + f 6
+wait: 1
+keys: f 7
+wait: 1
+keys: RCL 5 STO 4 x<>y STO 5 155 g 0 RCL 3 STO 1 x<>y STO 3 f #32
+keys: R/S  => 292.67
+wait: 1
+keys: R/S  => 1549.38
+wait: 1
+# Course, distance to second intermediate point
+keys: 47.361 g 0 RCL 2 STO 0 x<>y STO 2 2 ÷ 45 + f 6
+wait: 1
+keys: f 7
+wait: 1
+keys: RCL 5 STO 4 x<>y STO 5 175 CHS g 0 RCL 3 STO 1 x<>y STO 3 f #32
+keys: R/S  => 269.53
+wait: 1
+keys: R/S  => 1211.80
+wait: 1
+# Course, distance to destination
+keys: 35.40 g 0 RCL 2 STO 0 x<>y STO 2 2 ÷ 45 + f 6
+wait: 1
+keys: f 7
+wait: 1
+keys: RCL 5 STO 4 x<>y STO 5 139.45 CHS g 0 RCL 3 STO 1 x<>y STO 3
+keys: f #32
+keys: R/S  => 245.53
+wait: 1
+keys: R/S  => 1728.66

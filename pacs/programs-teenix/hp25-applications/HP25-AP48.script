@@ -1,0 +1,10 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 142 (PDF page 146): backpacker's map, origin (54000, 118000), rotation -17 degrees; bridge (55750, 119300) and peak (57450, 120500). The book's f PRGM is keyed f #32.
+keys: 54000 STO 0 118000 STO 1 17 CHS STO 2 f #32
+keys: 55750 ENTER 119300 R/S  => 1293.45
+wait: 3
+keys: R/S  => 1754.85
+wait: 3
+keys: 57450 ENTER 120500 R/S  => 2568.32
+wait: 3
+keys: R/S  => 3399.44

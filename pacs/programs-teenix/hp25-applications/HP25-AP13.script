@@ -1,0 +1,7 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 40 (PDF page 44): example, $2500 car loan, 36 months, $86.67 per month (keystrokes per the user instructions on that page; the book prints only the annual rate 15.01%, so the monthly rate in % is multiplied by 12)
+# "wait: 1" after a check lets a stopped program settle so the next key is not taken as a stop key
+keys: 36 STO 1 2500 ENTER 86.67 ÷ STO 3 f #32 R/S
+# Newton iteration runs; let it finish before keying EEX 2 x (i in %) and 12 x (annual %)
+wait: 60
+keys: EEX 2 × 12 ×  => 15.01

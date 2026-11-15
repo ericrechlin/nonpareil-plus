@@ -1,0 +1,13 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 10 (PDF page 14): stone cast at 20 m/s, 30 deg, dt 0.25 s, g 9.8 (t values show only during PAUSE, so x and y are checked at the stops)
+keys: 0.25 STO 0 9.8 STO 1 30 ENTER 20 f #32 R/S  => 4.33
+wait: 1
+keys: R/S  => 2.19
+wait: 1
+keys: R/S  => 8.66
+wait: 1
+keys: R/S  => 3.78
+wait: 1
+keys: R/S  => 12.99
+wait: 1
+keys: R/S  => 4.74

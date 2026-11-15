@@ -1,0 +1,11 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book pages 121-123 (PDF pages 125-127): paired t for x = 14, 17.5, 17, 17.5, 15.4 and y = 17, 20.7, 21.6, 20.9, 17.2
+# f REG = #14 #33, f PRGM = #14 #32
+keys: #14 #33 #14 #32
+keys: 14 ENTER 17 R/S  => 1.00
+keys: 17.5 ENTER 20.7 R/S  => 2.00
+keys: 17 ENTER 21.6 R/S  => 3.00
+keys: 17.5 ENTER 20.9 R/S  => 4.00
+keys: 15.4 ENTER 17.2 R/S  => 5.00
+keys: GTO 04 R/S  => -7.16
+keys: R/S  => 4.00

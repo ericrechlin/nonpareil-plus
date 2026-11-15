@@ -1,0 +1,4 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book pages 112-113 (PDF pages 116-117): permutations 43P3 and 73P4
+keys: 43 STO 0 3 STO 1 #14 #32 R/S  => 74046.00
+keys: 73 STO 0 4 STO 1 #14 #32 R/S  => 26122320.00
