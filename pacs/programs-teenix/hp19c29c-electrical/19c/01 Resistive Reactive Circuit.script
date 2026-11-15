@@ -1,0 +1,52 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Electrical Engineering 00029-90008, pages 1-2 (PDF pages 5-6): 1. L = 160 uH, C = .01 uF -> fr; 2. fr = 60, L = 2.5 -> C; 3. f = 60, L = 2.5 -> XL; 6a/7a. E = 345, R = 1.25 Mohm -> P, then I; 8/9. 120 || 240 -> R3, R3 || 50, then the resistor giving 25 with 30.769 (CHS). The book says only "choose an appropriate display format"; its printed results are ENG 4, so f ENG 4 (f GTO 4) is set to show the printed digits; checks use the display's own exponent spacing.
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f SST 4
+# The book's 19C tape (page 2 (PDF page 6)) is NORM mode; NORM prints keys, not results, so each *** result is a PRTx press; the tape does not show the ENG 4 key, so NORM starts after it; entries print FIX 4 style, results ENG 4.
+switch: 2 2
+keys: 160 EEX 6 CHS ENTER↑ .01 EEX 6 CHS GSB 1  => 125.82    03
+keys: PRTx
+wait: 1
+keys: 60 ENTER↑ 2.5 GSB 2  => 2.8145   -06
+keys: PRTx
+wait: 1
+keys: 60 ENTER↑ 2.5 GSB 4  => 942.48    00
+keys: PRTx
+wait: 1
+keys: 345 ENTER↑ 1.25 EEX 6 GSB 5  => 95.220   -03
+keys: PRTx
+wait: 1
+keys: 1.25 EEX 6 GSB 7  => 276.00   -06
+keys: PRTx
+wait: 1
+keys: 120 ENTER↑ 240 GSB 9  => 80.000    00
+keys: PRTx
+wait: 1
+keys: 50 GSB 9  => 30.769    00
+keys: PRTx
+wait: 1
+keys: CHS 25 GSB 9  => 133.33    00
+keys: PRTx
+wait: 1
+print: 160.-06 ENT↑
+print: 0.01-06 GSB1
+print: 125.82+03 ***
+print: 60.0000 ENT↑
+print: 2.5000 GSB2
+print: 2.8145-06 ***
+print: 60.0000 ENT↑
+print: 2.5000 GSB4
+print: 942.48+00 ***
+print: 345.0000 ENT↑
+print: 1.25+06 GSB5
+print: 95.220-03 ***
+print: 1.25+06 GSB7
+print: 276.00-06 ***
+print: 120.0000 ENT↑
+print: 240.0000 GSB9
+print: 80.000+00 ***
+print: 50.0000 GSB9
+print: 30.769+00 ***
+print: CHS
+print: 25.0000 GSB9
+print: 133.33+00 ***

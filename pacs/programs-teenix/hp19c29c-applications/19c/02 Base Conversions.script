@@ -1,0 +1,22 @@
+model: 19c
+source: HP-19C/HP-29C Applications Book, page 13 (PDF page 15): Base Conversions, examples 1-4 (FIX 9 and SCI 9 keyed as printed in the book; the program runs for minutes on examples 2-4, hence the waits; the printed "1.0510030 -20" is matched as the display text "1.0510030-20", the exponent minus sitting in the gap)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: 10 STO 1 8 STO 2
+keys: f GSB 9 .2937 GSB 1
+wait: 60
+keys:   => 0.226277543
+wait: 1
+keys: 100 STO 1 16 STO 2
+keys: 1.23 EEX CHS 12 GSB 1
+wait: 900
+keys:   => 1.0510030-20
+wait: 1
+keys: 8 STO 1 10 STO 2
+keys: f GTO 9 7.200067 EEX CHS 10 GSB 1
+wait: 900
+keys:   => 6.7522840-09
+wait: 1
+keys: 16 STO 1 100 STO 2
+keys: 13.02141404 EEX 24 GSB 1
+wait: 900
+keys:   => 3.7107314 15

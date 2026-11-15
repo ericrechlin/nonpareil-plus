@@ -1,0 +1,38 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Mechanical Engineering 00029-90013, pages 12-13 (PDF pages 16-17): example, 1800 to 650 RPM, center distance 9, diametral pitch keyed as 8 on the printed tape (the text says 9; the printed answers 38, 4.75, 106, 13.25 follow from 8); the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's 19C tape (page 13, PDF page 17) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints keys, not
+# results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+keys: f GSB 2
+switch: 2 2
+keys: 1800 ENTER 650 /  => 2.77
+keys: PRTx
+keys: 9 ENTER 8 ENTER 0 GSB 1  => 38.00
+keys: PRTx
+wait: 1
+keys: GSB 2  => 4.75
+keys: PRTx
+wait: 1
+keys: R/S  => 106.00
+keys: PRTx
+wait: 1
+keys: R/S  => 13.25
+keys: PRTx
+wait: 1
+keys: RCL 1  => 2.79
+keys: PRTx
+print: 1800.00 ENT↑
+print: 650.00 ÷
+print: 2.77 ***
+print: 9.00 ENT↑
+print: 8.00 ENT↑
+print: 0.00 GSB1
+print: 38.00 ***
+print: GSB2
+print: 4.75 ***
+print: R/S
+print: 106.00 ***
+print: R/S
+print: 13.25 ***
+print: RCL1
+print: 2.79 ***

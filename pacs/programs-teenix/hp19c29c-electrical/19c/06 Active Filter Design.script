@@ -1,0 +1,50 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Electrical Engineering 00029-90008, page 21 (PDF page 25): 1. low-pass fc = 100, C = .1 uF, G = 10, alpha = sqrt 2 -> R4, R1, R3, C2; 2. high-pass fc = .1, C = 10 uF, G = 1, alpha = sqrt 2 -> R2, C4, R5. FIX 2 (f SST 2) is the book's own format key, printed at the top of the solutions; sqrt x is f 2 (code 14 63). FIX 2 shows small results in scientific form, checked with the display's own exponent spacing.
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's 19C tape (page 21 (PDF page 25)) is NORM mode; NORM prints keys, not results, so each *** result is a PRTx press; the tape starts with FIX2.
+switch: 2 2
+keys: f GSB 2
+keys: 100 ENTER↑ .1 EEX 6 CHS ENTER↑ 10 ENTER↑ 2 f 2 GSB 1  => 11253.95
+keys: PRTx
+wait: 1
+keys: R/S  => 1125.40
+keys: PRTx
+wait: 1
+keys: R/S  => 1023.09
+keys: PRTx
+wait: 1
+keys: R/S  => 2.20     -06
+keys: PRTx
+wait: 1
+keys: .1 ENTER↑ 10 EEX 6 CHS ENTER↑ 1 ENTER↑ 2 f 2 GSB 2  => 75026.36
+keys: PRTx
+wait: 1
+keys: R/S  => 1.00     -05
+keys: PRTx
+wait: 1
+keys: R/S  => 337618.62
+keys: PRTx
+wait: 1
+print: FIX2
+print: 100.00 ENT↑
+print: 0.1-06 ENT↑
+print: 10.00 ENT↑
+print: 2.00 √X
+print: GSB1
+print: 11253.95 ***
+print: R/S
+print: 1125.40 ***
+print: R/S
+print: 1023.09 ***
+print: R/S
+print: 2.20-06 ***
+print: 0.10 ENT↑
+print: 10.-06 ENT↑
+print: 1.00 ENT↑
+print: 2.00 √X
+print: GSB2
+print: 75026.36 ***
+print: R/S
+print: 1.00-05 ***
+print: R/S
+print: 337618.62 ***

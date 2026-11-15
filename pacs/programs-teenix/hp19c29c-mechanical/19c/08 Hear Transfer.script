@@ -1,0 +1,65 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Mechanical Engineering 00029-90013, page 28 (PDF page 32): example 1 (insulated steel pipe, U per foot, heat loss for 100 ft at 115 F) and example 2 (brick and wood wall, U and heat flux at 70 F); the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits. Each intermediate GSB is followed by a wait so it finishes before the next entry.
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's 19C tape (page 28, PDF page 32) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints keys, not
+# results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+keys: f GSB 2
+switch: 2 2
+keys: f EEX 1000 ENTER 4 ENTER 12 / GSB 1
+wait: 3
+keys: 25 ENTER 5 ENTER 12 / GSB 2
+wait: 3
+keys: .1 ENTER 9 ENTER 12 / GSB 2
+wait: 3
+keys: 5 ENTER 9 ENTER 12 / GSB 1  => 0.98
+keys: PRTx
+wait: 1
+keys: 115 *  => 112.44
+keys: PRTx
+keys: 100 *  => 11244.20
+keys: PRTx
+keys: f EEX 23 GSB 3
+wait: 3
+keys: .4 ENTER 1 GSB 4
+wait: 3
+keys: .12 ENTER 1 ENTER 12 / GSB 4
+wait: 3
+keys: 5 GSB 3  => 0.29
+keys: PRTx
+wait: 1
+keys: 70 *  => 20.36
+keys: PRTx
+print: CLRG
+print: 1000.00 ENT↑
+print: 4.00 ENT↑
+print: 12.00 ÷
+print: GSB1
+print: 25.00 ENT↑
+print: 5.00 ENT↑
+print: 12.00 ÷
+print: GSB2
+print: 0.10 ENT↑
+print: 9.00 ENT↑
+print: 12.00 ÷
+print: GSB2
+print: 5.00 ENT↑
+print: 9.00 ENT↑
+print: 12.00 ÷
+print: GSB1
+print: 0.98 ***
+print: 115.00 ×
+print: 112.44 ***
+print: 100.00 ×
+print: 11244.20 ***
+print: CLRG
+print: 23.00 GSB3
+print: 0.40 ENT↑
+print: 1.00 GSB4
+print: 0.12 ENT↑
+print: 1.00 ENT↑
+print: 12.00 ÷
+print: GSB4
+print: 5.00 GSB3
+print: 0.29 ***
+print: 70.00 ×
+print: 20.36 ***

@@ -1,0 +1,26 @@
+model: 19c
+source: HP-19C/HP-29C Applications Book, pages 59-60 (PDF pages 61-62): Countdown Timer, example (the program sets FIX 4 itself). The timer runs (book: about 32 s, and 2 min 5 s calibrated) are started with an unchecked R/S and a wait; their real-time length is not checked.
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: 10000 GSB 1  => 0.0000
+wait: 1
+keys: 0.0035 R/S  => 0.0035
+wait: 1
+keys: R/S
+wait: 30
+keys:   => 0.0000
+wait: 1
+keys: 0.0108 R/S  => 0.0108
+wait: 1
+keys: R/S
+wait: 60
+keys:   => 0.0000
+wait: 1
+keys: 9.5803 ENTER 9.5701 GSB 2  => 10967.7421
+wait: 1
+keys: R/S  => 0.0000
+wait: 1
+keys: 0.0205 R/S  => 0.0205
+wait: 1
+keys: R/S
+wait: 120
+keys:   => 0.0000

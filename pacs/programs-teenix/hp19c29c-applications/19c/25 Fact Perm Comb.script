@@ -1,0 +1,15 @@
+model: 19c
+source: HP-19C/HP-29C Applications Book, pages 114-115 (PDF pages 116-117): Examples 1-3, 5!, 10!, 43P3, 73P4, 73C4, 43C3 with the whole program keyed in (FIX 2 set first to match the printed 2-decimal outputs)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+keys: 5 GSB 1  => 120.00
+wait: 1
+keys: 10 GSB 1  => 3628800.00
+wait: 1
+keys: 43 ENTER 3 GSB 2  => 74046.00
+wait: 1
+keys: 73 ENTER 4 GSB 2  => 26122320.00
+wait: 1
+keys: 73 ENTER 4 GSB 3  => 1088430.00
+wait: 1
+keys: 43 ENTER 3 GSB 3  => 12341.00

@@ -1,0 +1,68 @@
+model: 19c
+source: HP-19C/HP-29C Applications Book, pages 130-131 (PDF pages 132-133): Examples 1-2, field angle traverse and bearing traverse with area and closure error (the program sets FIX 4 itself; DEG is the power-on mode)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: 150 ENTER 400 GSB 1  => 180.0000
+wait: 1
+keys: 311.3955 R/S  => 131.3955
+wait: 1
+keys: 113.3455 GSB 2  => 65.1450
+wait: 1
+keys: 177.966 R/S  => 224.5150
+wait: 1
+keys: R/S  => 561.6150
+wait: 1
+keys: 100.2455 CHS GSB 3  => 324.4955
+wait: 1
+keys: 161.491 R/S  => 356.5285
+wait: 1
+keys: R/S  => 468.6000
+wait: 1
+keys: 87.3559 GSB 2  => 232.2554
+wait: 1
+keys: 203.690 R/S  => 232.3372
+wait: 1
+keys: R/S  => 307.1498
+wait: 1
+keys: 100.4559 CHS GSB 3  => 131.3955
+wait: 1
+keys: 124 R/S  => 149.9048
+wait: 1
+keys: R/S  => 399.7829
+wait: 1
+keys: GSB 5  => 26558.8204
+wait: 1
+keys: R/S  => 0.2371
+wait: 1
+keys: R/S  => 246.1844
+wait: 1
+keys: 100 ENTER 500 GSB 1  => 180.0000
+wait: 1
+keys: 86.0223 ENTER 1 GSB 4  => 86.0223
+wait: 1
+keys: 103.50 R/S  => 107.1482
+wait: 1
+keys: R/S  => 603.2529
+wait: 1
+keys: 18.5843 ENTER 4 GSB 4  => 341.0117
+wait: 1
+keys: 101.96 R/S  => 203.5657
+wait: 1
+keys: R/S  => 570.0939
+wait: 1
+keys: 64.1319 ENTER 3 GSB 4  => 244.1319
+wait: 1
+keys: 120.44 R/S  => 151.1880
+wait: 1
+keys: R/S  => 461.6395
+wait: 1
+keys: 37.2651 ENTER 2 GSB 4  => 142.3309
+wait: 1
+keys: 63.17 R/S  => 101.0366
+wait: 1
+keys: R/S  => 500.0490
+wait: 1
+keys: GSB 5  => 8855.4922
+wait: 1
+keys: R/S  => 1.0378
+wait: 1
+keys: R/S  => 2.4219

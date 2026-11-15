@@ -1,0 +1,37 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Mechanical Engineering 00029-90013, page 1 (PDF page 5): examples 1 (torque from 11 hp at 6500 RPM) and 2 (power of a 90% efficient generator, 1600 RPM, 20 nt-m); the GSB 4 / GSB 3 displays 5251.41 and 1.36 are from the user instructions on page 2 (PDF page 6); the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's 19C tape (page 1, PDF page 5) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints keys, not
+# results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+keys: f GSB 2
+switch: 2 2
+keys: GSB 4  => 5251.41
+wait: 1
+keys: 6500 ENTER 0 ENTER 11 GSB 5  => 8.89
+keys: PRTx
+wait: 1
+keys: R/S  => 12.05
+keys: PRTx
+wait: 1
+keys: GSB 3  => 1.36
+wait: 1
+keys: 1600 ENTER 20 ENTER .9 / 0 GSB 5  => 3723.37
+keys: PRTx
+wait: 1
+keys: R/S  => 4.99
+keys: PRTx
+print: GSB4
+print: 6500.00 ENT↑
+print: 0.00 ENT↑
+print: 11.00 GSB5
+print: 8.89 ***
+print: R/S
+print: 12.05 ***
+print: GSB3
+print: 1600.00 ENT↑
+print: 20.00 ENT↑
+print: 0.90 ÷
+print: 0.00 GSB5
+print: 3723.37 ***
+print: R/S
+print: 4.99 ***

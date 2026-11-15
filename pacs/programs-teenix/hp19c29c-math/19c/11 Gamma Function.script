@@ -1,0 +1,26 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Mathematics 00029-90005, page 31 (PDF page 35): examples 1-4, gamma(1), gamma(.5), gamma(5.25), 7! = gamma(8); the book's tape is in FIX 8, so f FIX 8 is keyed first to show the printed digits
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 8
+# The book's 19C tape (page 31, PDF page 35) is NORM mode, set after FIX 8 (which the tape does not show). NORM prints
+# keys, not results, so each *** result is a PRTx press.
+switch: 2 2
+keys: 1 GSB 1  => 1.00000000
+keys: PRTx
+wait: 1
+keys: .5 GSB 1  => 1.77245385
+keys: PRTx
+wait: 1
+keys: 5.25 GSB 1  => 35.21161167
+keys: PRTx
+wait: 1
+keys: 8 GSB 1  => 5040.000017
+keys: PRTx
+print: 1.00000000 GSB1
+print: 1.00000000 ***
+print: 0.50000000 GSB1
+print: 1.77245385 ***
+print: 5.25000000 GSB1
+print: 35.21161167 ***
+print: 8.00000000 GSB1
+print: 5040.000017 ***

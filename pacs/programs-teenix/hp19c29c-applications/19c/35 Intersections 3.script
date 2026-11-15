@@ -1,0 +1,15 @@
+model: 19c
+source: HP-19C/HP-29C Applications Book, page 164 (PDF page 166): Example 3, intersections of the circles at (0, 0) radius 50 and (90, 30) radius 70 (FIX 2 set first to match the printed 2-decimal outputs; DEG is the power-on mode)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+keys: 0 ENTER ENTER 50 GSB 1  => 0.00
+wait: 1
+keys: 90 ENTER 30 ENTER 70 GSB 2  => 90.00
+wait: 1
+keys: GSB 3  => 21.64
+wait: 1
+keys: R/S  => 45.07
+wait: 1
+keys: GSB 4  => 44.36
+wait: 1
+keys: R/S  => -23.07

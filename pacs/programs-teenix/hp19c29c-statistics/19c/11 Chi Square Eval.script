@@ -1,0 +1,81 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Statistics 00029-90006, page 32 (PDF page 36): example 1, unequal expected values, with one erroneous pair corrected; page 33 (PDF page 37): example 2, die tossed 120 times (equal expected values); FIX 2 set to show the printed 2-decimal values; the printed E of example 2 is smudged ("2?.??"), read as 20.00
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+# The book's 19C tapes (pages 32 and 33) are NORM mode, set after FIX 2 (which the tapes do not show). NORM prints keys,
+# not results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+# The last tape line of example 2 (E, "2?.?? ***") is smudged on page 33, so it is not checked.
+switch: 2 2
+keys: f EEX
+keys: 8 ENTER 9.6 GSB 1
+wait: 2
+keys: 50 ENTER 46.75 GSB 1
+wait: 2
+keys: 47 ENTER 51.85 GSB 1
+wait: 2
+keys: 56 ENTER 54.4 GSB 1
+wait: 2
+keys: 5 ENTER 8.25 GSB 1
+wait: 2
+keys: 14 ENTER 9.15 GSB 1
+wait: 2
+keys: 6 ENTER 9 GSB 1
+wait: 2
+keys: 6 ENTER 9 GSB 2
+wait: 2
+keys: GSB 3  => 4.84
+keys: PRTx
+wait: 1
+keys: f EEX
+keys: 25 GSB 1
+wait: 2
+keys: 17 GSB 1
+wait: 2
+keys: 15 GSB 1
+wait: 2
+keys: 23 GSB 1
+wait: 2
+keys: 24 GSB 1
+wait: 2
+keys: 16 GSB 1
+wait: 2
+keys: 9 GSB 1
+wait: 2
+keys: 9 GSB 2
+wait: 2
+keys: GSB 4  => 5.00
+keys: PRTx
+wait: 1
+keys: R/S  => 20.00
+wait: 1
+print: CLRG
+print: 8.00 ENT↑
+print: 9.60 GSB1
+print: 50.00 ENT↑
+print: 46.75 GSB1
+print: 47.00 ENT↑
+print: 51.85 GSB1
+print: 56.00 ENT↑
+print: 54.40 GSB1
+print: 5.00 ENT↑
+print: 8.25 GSB1
+print: 14.00 ENT↑
+print: 9.15 GSB1
+print: 6.00 ENT↑
+print: 9.00 GSB1
+print: 6.00 ENT↑
+print: 9.00 GSB2
+print: GSB3
+print: 4.84 ***
+print: CLRG
+print: 25.00 GSB1
+print: 17.00 GSB1
+print: 15.00 GSB1
+print: 23.00 GSB1
+print: 24.00 GSB1
+print: 16.00 GSB1
+print: 9.00 GSB1
+print: 9.00 GSB2
+print: GSB4
+print: 5.00 ***
+print: R/S

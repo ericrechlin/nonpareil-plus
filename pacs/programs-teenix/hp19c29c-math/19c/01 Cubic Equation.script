@@ -1,0 +1,59 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Mathematics 00029-90005, page 1 (PDF page 5): examples 1 and 2 (x^3-6x^2+11x-6=0 and x^3-4x^2+8x-8=0); the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+# The book's 19C tape (page 1, PDF page 5) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints
+# keys, not results, so each *** result is a PRTx press. The book's X-exchange-Y glyph is written as the emulator's X⇄Y.
+switch: 2 2
+keys: f EEX 1 EEX 4 CHS STO 0 6 CHS STO 1 STO 3 11 STO 2
+keys: GSB 1  => 3.00
+keys: PRTx
+wait: 1
+keys: R/S  => 0.25
+keys: PRTx
+wait: 1
+keys: R/S  => 2.00
+keys: PRTx
+wait: 1
+keys: R/S  => 1.00
+keys: PRTx
+wait: 1
+keys: f EEX 1 EEX 4 CHS STO 0 4 CHS STO 1 8 STO 2 CHS STO 3
+keys: GSB 1  => 2.00
+keys: PRTx
+wait: 1
+keys: R/S  => -3.00
+keys: PRTx
+wait: 1
+keys: GSB 2  => 1.73
+keys: PRTx
+wait: 1
+keys: x<>y  => 1.00
+keys: PRTx
+print: CLRG
+print: 1.-04 STO0
+print: -6.00 STO1
+print: STO3
+print: 11.00 STO2
+print: GSB1
+print: 3.00 ***
+print: R/S
+print: 0.25 ***
+print: R/S
+print: 2.00 ***
+print: R/S
+print: 1.00 ***
+print: CLRG
+print: 1.-04 STO0
+print: -4.00 STO1
+print: 8.00 STO2
+print: CHS
+print: STO3
+print: GSB1
+print: 2.00 ***
+print: R/S
+print: -3.00 ***
+print: GSB2
+print: 1.73 ***
+print: X⇄Y
+print: 1.00 ***

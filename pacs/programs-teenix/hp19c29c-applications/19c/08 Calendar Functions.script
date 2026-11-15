@@ -1,0 +1,19 @@
+model: 19c
+source: HP-19C/HP-29C Applications Book, page 48 (PDF page 50): Calendar Functions, examples 1-2 (the program sets FIX 0 / FIX 6 itself)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: 365.25 STO 1 30.6001 STO 2 122.1 STO 3 12 STO 4
+keys: 4.121961 GSB 1
+wait: 5
+keys: STO . 1  => 716420.
+keys: 7.211969 GSB 1
+wait: 5
+keys: STO . 2  => 719442.
+keys: RCL . 1 -  => 3022.
+keys: RCL . 1 GSB 3  => 3.
+wait: 1
+keys: RCL . 2 GSB 3  => 1.
+wait: 1
+keys: 6.111976 GSB 1  => 721959.
+wait: 1
+keys: 200 +  => 722159.
+keys: GSB 2  => 12.281976

@@ -1,0 +1,21 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Statistics 00029-90006, page 17 (PDF page 21): Q(4.21) for v1=7, v2=6 and Q(2.25) for v1=4, v2=20; FIX 2 set to show the printed 2-decimal values
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+# The book's 19C tapes (page 17) are NORM mode, set after FIX 2 (which the tapes do not show). NORM prints keys, not
+# results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+switch: 2 2
+keys: 4.21 ENTER 7 ENTER 6 GSB 1  => 0.05
+keys: PRTx
+wait: 1
+keys: 2.25 ENTER 4 ENTER 20 GSB 1  => 0.10
+keys: PRTx
+wait: 1
+print: 4.21 ENT↑
+print: 7.00 ENT↑
+print: 6.00 GSB1
+print: 0.05 ***
+print: 2.25 ENT↑
+print: 4.00 ENT↑
+print: 20.00 GSB1
+print: 0.10 ***

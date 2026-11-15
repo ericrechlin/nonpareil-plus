@@ -1,0 +1,23 @@
+model: 29c
+source: HP-19C/HP-29C Applications Book, pages 36-38 (PDF pages 38-40): Annuities and Compound Amounts, 2nd part (solving for i), examples 6-8 (FIX 2 set to match the printed 2-decimal outputs)
+keys: f #11 2
+keys: 5 ENTER 12 * STO 1 1300.16 STO 3 63000 CHS STO 4 10000 STO 5 EEX CHS 6 STO . 5 GSB 2
+wait: 120
+keys: => 1.08
+wait: 1
+keys: 12 *  => 13.00
+keys: 20 ENTER 12 * STO 1  => 240.00
+keys: 231 STO 3  => 231.00
+keys: 35000 CHS STO 4  => -35000.00
+keys: 0 STO 5  => 0.00
+# Example 7 prints "1.  -06" after EEX CHS 6 STO . 5: that is the digit-entry display.
+# STO ends digit entry and the 29C then shows 1.00 -06 in FIX 2, so the printed value is
+# checked before STO (emulator spacing "1.       -06").
+keys: EEX CHS 6  => 1.       -06
+keys: STO . 5
+keys: GSB 1  => 0.42
+wait: 1
+keys: 12 *  => 5.00
+keys: 3 ENTER 4 * STO 1 0 STO 3 100 CHS STO 4 116.08 STO 5 EEX CHS 6 STO . 5 GSB 1  => 1.25
+wait: 1
+keys: 4 *  => 5.00

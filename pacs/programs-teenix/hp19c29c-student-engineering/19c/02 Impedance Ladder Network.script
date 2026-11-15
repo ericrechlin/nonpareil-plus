@@ -1,0 +1,52 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Student Engineering 00029-90014, page 5 (PDF page 9): ladder network at f = 4 MHz: 50 ohm || 2400 pF, series 2.56 uH, || 796 pF, in FIX 2
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's 19C tape (page 5, PDF page 9) is NORM mode from its first line, so NORM is set before the first keys. NORM prints keys, not results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+switch: 2 2
+keys: f GSB 2 4 EEX 6 GSB 1
+wait: 5
+keys: 50 GSB 3  => 50.00
+keys: PRTx
+wait: 1
+keys: x<>y  => 0.00
+keys: PRTx
+wait: 1
+keys: 2400 EEX 12 CHS GSB 5  => 15.74
+keys: PRTx
+wait: 1
+keys: x<>y  => -71.66
+keys: PRTx
+wait: 1
+keys: 2.56 EEX 6 CHS GSB 2
+wait: 5
+keys: GSB 5  => 49.65
+keys: PRTx
+wait: 1
+keys: x<>y  => 84.28
+keys: PRTx
+wait: 1
+keys: 796 EEX 12 CHS GSB 5  => 497.69
+keys: PRTx
+wait: 1
+keys: x<>y  => 0.98
+keys: PRTx
+wait: 1
+print: FIX2
+print: 4.+06 GSB1
+print: 50.00 GSB3
+print: 50.00 ***
+print: X⇄Y
+print: 0.00 ***
+print: 2400.-12 GSB5
+print: 15.74 ***
+print: X⇄Y
+print: -71.66 ***
+print: 2.56-06 GSB2
+print: GSB5
+print: 49.65 ***
+print: X⇄Y
+print: 84.28 ***
+print: 796.-12 GSB5
+print: 497.69 ***
+print: X⇄Y
+print: 0.98 ***

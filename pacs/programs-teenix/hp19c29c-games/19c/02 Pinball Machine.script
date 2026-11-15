@@ -1,0 +1,229 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Games 00029-90010, pages 6-7 (PDF pages 10-11): 5-ball game with seed 0.32147 stored in R2 after the initialization loop is halted; per user instructions page 8 (PDF 12) a fallen ball blinks zero and any key stops it showing 0.
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# stop: holds R/S until the running program stops (np_script_run), as a person pressing it does; the wait
+# before it lets the program reach its endless blinking (or initialization) loop first, with margin.
+# The book's 19C tape (pages 6-7) is NORM mode; NORM prints keys, not results (owner's handbook: answers
+# print only when you press PRINT x), so each *** result is a PRTx press. The tape prints no blinking 0.
+switch: 2 2
+keys: GSB 0
+wait: 8
+stop:
+wait: 1
+keys: .32147 STO 2
+keys: GSB 1  => 200.
+keys: PRTx
+wait: 1
+keys: GSB 3
+wait: 11
+stop:
+keys:   => 0.
+wait: 1
+keys: RCL 0  => 4.
+keys: PRTx
+wait: 1
+keys: GSB 2  => 500.
+keys: PRTx
+wait: 1
+keys: GSB 2  => 1800.
+keys: PRTx
+wait: 1
+keys: GSB 1
+wait: 14
+stop:
+keys:   => 0.
+wait: 1
+keys: RCL 0  => 3.
+keys: PRTx
+wait: 1
+keys: GSB 4  => 2100.
+keys: PRTx
+wait: 1
+keys: GSB 2  => 2700.
+keys: PRTx
+wait: 1
+keys: GSB 1  => 3300.
+keys: PRTx
+wait: 1
+keys: GSB 1  => 8000.
+keys: PRTx
+wait: 1
+keys: GSB 4  => 8800.
+keys: PRTx
+wait: 1
+keys: GSB 1  => 8900.
+keys: PRTx
+wait: 1
+keys: GSB 2  => 9400.
+keys: PRTx
+wait: 1
+keys: GSB 3  => 11300.
+keys: PRTx
+wait: 1
+keys: GSB 4  => 12000.
+keys: PRTx
+wait: 1
+keys: GSB 4  => 12800.
+keys: PRTx
+wait: 1
+keys: GSB 4  => 12800.
+keys: PRTx
+wait: 1
+keys: GSB 4  => 15500.
+keys: PRTx
+wait: 1
+keys: GSB 4  => 16600.
+keys: PRTx
+wait: 1
+keys: GSB 2  => 26200.
+keys: PRTx
+wait: 1
+keys: GSB 3  => 26400.
+keys: PRTx
+wait: 1
+keys: GSB 1  => 27200.
+keys: PRTx
+wait: 1
+keys: GSB 3  => 27300.
+keys: PRTx
+wait: 1
+keys: GSB 1  => 27800.
+keys: PRTx
+wait: 1
+keys: GSB 4  => 28600.
+keys: PRTx
+wait: 1
+keys: GSB 3  => 29500.
+keys: PRTx
+wait: 1
+keys: GSB 1
+wait: 10.3
+stop:
+keys:   => 0.
+wait: 1
+keys: RCL 0  => 2.
+keys: PRTx
+wait: 1
+keys: GSB 3
+wait: 10.1
+stop:
+keys:   => 0.
+wait: 1
+keys: RCL 0  => 1.
+keys: PRTx
+wait: 1
+keys: GSB 2  => 29500.
+keys: PRTx
+wait: 1
+keys: GSB 3  => 30000.
+keys: PRTx
+wait: 1
+keys: GSB 1  => 30900.
+keys: PRTx
+wait: 1
+keys: GSB 4  => 31000.
+keys: PRTx
+wait: 1
+keys: GSB 1  => 32200.
+keys: PRTx
+wait: 1
+keys: GSB 1  => 32700.
+keys: PRTx
+wait: 1
+keys: GSB 3  => 39800.
+keys: PRTx
+wait: 1
+keys: GSB 2  => 39800.
+keys: PRTx
+wait: 1
+keys: GSB 2  => 40200.
+keys: PRTx
+wait: 1
+keys: GSB 3  => 40900.
+keys: PRTx
+wait: 1
+keys: GSB 2  => -40900.
+keys: PRTx
+wait: 1
+print: GSB0
+print: 0.32147 STO2
+print: GSB1
+print: 200. ***
+print: GSB3
+print: RCL0
+print: 4. ***
+print: GSB2
+print: 500. ***
+print: GSB2
+print: 1800. ***
+print: GSB1
+print: RCL0
+print: 3. ***
+print: GSB4
+print: 2100. ***
+print: GSB2
+print: 2700. ***
+print: GSB1
+print: 3300. ***
+print: GSB1
+print: 8000. ***
+print: GSB4
+print: 8800. ***
+print: GSB1
+print: 8900. ***
+print: GSB2
+print: 9400. ***
+print: GSB3
+print: 11300. ***
+print: GSB4
+print: 12000. ***
+print: GSB4
+print: 12800. ***
+print: GSB4
+print: 12800. ***
+print: GSB4
+print: 15500. ***
+print: GSB4
+print: 16600. ***
+print: GSB2
+print: 26200. ***
+print: GSB3
+print: 26400. ***
+print: GSB1
+print: 27200. ***
+print: GSB3
+print: 27300. ***
+print: GSB1
+print: 27800. ***
+print: GSB4
+print: 28600. ***
+print: GSB3
+print: 29500. ***
+print: GSB1
+print: RCL0
+print: 2. ***
+print: GSB3
+print: RCL0
+print: 1. ***
+print: GSB2
+print: 29500. ***
+print: GSB3
+print: 30000. ***
+print: GSB1
+print: 30900. ***
+print: GSB4
+print: 31000. ***
+print: GSB1
+print: 32200. ***
+print: GSB1
+print: 32700. ***
+print: GSB3
+print: 39800. ***
+print: GSB2
+print: 39800. ***
+print: GSB2
+print: 40200. ***
+print: GSB3
+print: 40900. ***
+print: GSB2
+print: -40900. ***

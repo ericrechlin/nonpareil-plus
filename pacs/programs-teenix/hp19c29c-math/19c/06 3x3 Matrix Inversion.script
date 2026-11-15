@@ -1,0 +1,66 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Mathematics 00029-90005, page 16 (PDF page 20): example A = [[-1,0,3],[7,1,-1],[2,3,0]], determinant and the nine inverse elements; the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+# The book's 19C tape (page 16, PDF page 20) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints
+# keys, not results, so each *** result is a PRTx press.
+switch: 2 2
+keys: 1 CHS STO 1 7 STO 2 2 STO 3 0 STO 4 1 STO 5 3 STO 6 3 STO 7 1 CHS STO 8 0 STO 9
+keys: GSB 1  => 54.00
+keys: PRTx
+wait: 1
+keys: R/S  => 0.06
+keys: PRTx
+wait: 1
+keys: R/S  => -0.04
+keys: PRTx
+wait: 1
+keys: R/S  => 0.35
+keys: PRTx
+wait: 1
+keys: R/S  => 0.17
+keys: PRTx
+wait: 1
+keys: R/S  => -0.11
+keys: PRTx
+wait: 1
+keys: R/S  => 0.06
+keys: PRTx
+wait: 1
+keys: R/S  => -0.06
+keys: PRTx
+wait: 1
+keys: R/S  => 0.37
+keys: PRTx
+wait: 1
+keys: R/S  => -0.02
+keys: PRTx
+print: -1.00 STO1
+print: 7.00 STO2
+print: 2.00 STO3
+print: 0.00 STO4
+print: 1.00 STO5
+print: 3.00 STO6
+print: 3.00 STO7
+print: -1.00 STO8
+print: 0.00 STO9
+print: GSB1
+print: 54.00 ***
+print: R/S
+print: 0.06 ***
+print: R/S
+print: -0.04 ***
+print: R/S
+print: 0.35 ***
+print: R/S
+print: 0.17 ***
+print: R/S
+print: -0.11 ***
+print: R/S
+print: 0.06 ***
+print: R/S
+print: -0.06 ***
+print: R/S
+print: 0.37 ***
+print: R/S
+print: -0.02 ***

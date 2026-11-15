@@ -1,0 +1,90 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Games 00029-90010, page 26 (PDF page 30): three printed games (boat overloaded; M's outnumbered on left bank; M's outnumbered on boat); only the printed outputs are checked
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's 19C tape (page 26) is NORM mode; NORM prints keys, not results (owner's handbook: answers
+# print only when you press PRINT x), so each *** result is a PRTx press.
+switch: 2 2
+keys: GSB 5
+wait: 1
+keys: GSB 1
+wait: 1
+keys: GSB 2
+wait: 1
+keys: GSB 2
+wait: 1
+keys: GSB 2
+wait: 1
+keys: GSB 3  => 4.00
+keys: PRTx
+wait: 1
+keys: GSB 5
+wait: 1
+keys: GSB 2
+wait: 1
+keys: GSB 2
+wait: 1
+keys: GSB 2
+wait: 1
+keys: GSB 3  => 0.03
+keys: PRTx
+wait: 1
+keys: GSB 2
+wait: 1
+keys: GSB 2
+wait: 1
+keys: GSB 4  => 3.00
+keys: PRTx
+wait: 1
+keys: GSB 5
+wait: 1
+keys: GSB 1
+wait: 1
+keys: GSB 2
+wait: 1
+keys: GSB 3  => 0.11
+keys: PRTx
+wait: 1
+keys: GSB 2
+wait: 1
+keys: GSB 4  => 0.10
+keys: PRTx
+wait: 1
+keys: GSB 1
+wait: 1
+keys: GSB 1
+wait: 1
+keys: GSB 2
+wait: 1
+keys: GSB 3  => 2.00
+keys: PRTx
+wait: 1
+print: GSB5
+print: GSB1
+print: GSB2
+print: GSB2
+print: GSB2
+print: GSB3
+print: 4.00 ***
+print: GSB5
+print: GSB2
+print: GSB2
+print: GSB2
+print: GSB3
+print: 0.03 ***
+print: GSB2
+print: GSB2
+print: GSB4
+print: 3.00 ***
+print: GSB5
+print: GSB1
+print: GSB2
+print: GSB3
+print: 0.11 ***
+print: GSB2
+print: GSB4
+print: 0.10 ***
+print: GSB1
+print: GSB1
+print: GSB2
+print: GSB3
+print: 2.00 ***

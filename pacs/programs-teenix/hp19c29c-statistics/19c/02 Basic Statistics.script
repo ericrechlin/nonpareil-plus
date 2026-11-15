@@ -1,0 +1,88 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Statistics 00029-90006, page 4 (PDF page 8): 7 data pairs, means, s, covariance, r, then population versions; FIX 2 set to show the printed 2-decimal values; each Σ+ gets its own line and a wait (keys typed during Σ+ are lost)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's 19C tape (page 4) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints keys, not
+# results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+keys: f GSB 2
+switch: 2 2
+keys: GSB 1
+wait: 2
+keys: 92 ENTER 26 Σ+
+wait: 1
+keys: 85 ENTER 30 Σ+
+wait: 1
+keys: 78 ENTER 44 Σ+
+wait: 1
+keys: 81 ENTER 50 Σ+
+wait: 1
+keys: 54 ENTER 62 Σ+
+wait: 1
+keys: 51 ENTER 68 Σ+
+wait: 1
+keys: 40 ENTER 74 Σ+
+wait: 1
+keys: R/S  => 50.57
+keys: PRTx
+wait: 1
+keys: R/S  => 68.71
+keys: PRTx
+wait: 1
+keys: R/S  => 18.50
+keys: PRTx
+wait: 1
+keys: R/S  => 20.00
+keys: PRTx
+wait: 1
+keys: R/S  => -354.14
+keys: PRTx
+wait: 1
+keys: R/S  => -0.96
+keys: PRTx
+wait: 1
+keys: GSB 2  => 17.13
+keys: PRTx
+wait: 1
+keys: R/S  => 18.51
+keys: PRTx
+wait: 1
+keys: R/S  => -303.55
+keys: PRTx
+wait: 1
+keys: R/S  => -0.96
+keys: PRTx
+wait: 1
+print: GSB1
+print: 92.00 ENT↑
+print: 26.00 Σ+
+print: 85.00 ENT↑
+print: 30.00 Σ+
+print: 78.00 ENT↑
+print: 44.00 Σ+
+print: 81.00 ENT↑
+print: 50.00 Σ+
+print: 54.00 ENT↑
+print: 62.00 Σ+
+print: 51.00 ENT↑
+print: 68.00 Σ+
+print: 40.00 ENT↑
+print: 74.00 Σ+
+print: R/S
+print: 50.57 ***
+print: R/S
+print: 68.71 ***
+print: R/S
+print: 18.50 ***
+print: R/S
+print: 20.00 ***
+print: R/S
+print: -354.14 ***
+print: R/S
+print: -0.96 ***
+print: GSB2
+print: 17.13 ***
+print: R/S
+print: 18.51 ***
+print: R/S
+print: -303.55 ***
+print: R/S
+print: -0.96 ***

@@ -1,0 +1,49 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Statistics 00029-90006, page 26 (PDF page 30): example, five paired observations; initialize with CLEAR SIGMA (f CLx) as on the printed tape "CLΣ"; FIX 2 set to show the printed 2-decimal values
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+# The book's 19C tape (page 26) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints keys, not
+# results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+switch: 2 2
+keys: f CLx
+keys: 14 ENTER 17 GSB 1
+wait: 2
+keys: 17.5 ENTER 20.7 GSB 1
+wait: 2
+keys: 17 ENTER 21.6 GSB 1
+wait: 2
+keys: 17.5 ENTER 20.9 GSB 1
+wait: 2
+keys: 15.4 ENTER 17.2 GSB 1
+wait: 2
+keys: GSB 2  => -3.20
+keys: PRTx
+wait: 1
+keys: R/S  => 1.00
+keys: PRTx
+wait: 1
+keys: R/S  => -7.16
+keys: PRTx
+wait: 1
+keys: R/S  => 4.00
+keys: PRTx
+wait: 1
+print: CLΣ
+print: 14.00 ENT↑
+print: 17.00 GSB1
+print: 17.50 ENT↑
+print: 20.70 GSB1
+print: 17.00 ENT↑
+print: 21.60 GSB1
+print: 17.50 ENT↑
+print: 20.90 GSB1
+print: 15.40 ENT↑
+print: 17.20 GSB1
+print: GSB2
+print: -3.20 ***
+print: R/S
+print: 1.00 ***
+print: R/S
+print: -7.16 ***
+print: R/S
+print: 4.00 ***

@@ -1,0 +1,45 @@
+model: 29c
+source: HP-19C/HP-29C Solutions: Games 00029-90010, page 17 (PDF page 21): constants per user instructions page 18 (PDF 22), FIX 0, then the four printed games
+source: the book's tape (page 17) shows R7 keyed as the decimal 0.154763657 (STO7), the user instructions' 1.5476365774 EEX CHS 1 cut to the 10 digits the calculator takes; the script keys it as the tape shows
+keys: 1.5873649 STO 1 3.5891467 STO 2 4.13598 STO 3 5.1374698 STO 4 6.31578 STO 5 7.13589 STO 6
+keys: .154763657 STO 7 9.31587 STO 8 f #11 0
+# game
+keys: GSB 1  => 2.
+wait: 1
+keys: 8 R/S  => 9.
+wait: 1
+keys: 5 R/S  => 3.
+wait: 1
+keys: 6 R/S  => 1.
+wait: 1
+# game
+keys: GSB 1  => 2.
+wait: 1
+keys: 9 R/S  => 3.
+wait: 1
+keys: 1 R/S  => 5.
+wait: 1
+keys: 8 R/S  => 7.
+wait: 1
+# game
+keys: GSB 1  => 2.
+wait: 1
+keys: 1 R/S  => 5.
+wait: 1
+keys: 8 R/S  => 7.
+wait: 1
+keys: 3 R/S  => 6.
+wait: 1
+keys: 9 R/S  => 4.
+wait: 1
+# game
+keys: GSB 1  => 2.
+wait: 1
+keys: 8 R/S  => 9.
+wait: 1
+keys: 1 R/S  => 3.
+wait: 1
+keys: 6 R/S  => 5.
+wait: 1
+keys: 4 R/S  => 7.
+wait: 1

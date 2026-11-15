@@ -1,0 +1,62 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Games 00029-90010, page 13 (PDF page 17): seed 0, five $500 bets on #27 then a $0 even bet
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# GSB 5 falls through into the spin routine (the book prints no output for it); then R2 and R7 are set as printed
+# The book's 19C tape (page 13) is NORM mode; NORM prints keys, not results (owner's handbook: answers
+# print only when you press PRINT x), so each *** result is a PRTx press.
+switch: 2 2
+keys: GSB 5
+wait: 3
+keys: 0 STO 2 0 STO 7 500.27 GSB 1  => 0.28
+keys: PRTx
+wait: 1
+keys: R/S  => -500.00
+keys: PRTx
+wait: 1
+keys: 500.27 GSB 1  => 0.02
+keys: PRTx
+wait: 1
+keys: R/S  => -1000.00
+keys: PRTx
+wait: 1
+keys: 500.27 GSB 1  => 0.14
+keys: PRTx
+wait: 1
+keys: R/S  => -1500.00
+keys: PRTx
+wait: 1
+keys: 500.27 GSB 1  => 14500.00
+keys: PRTx
+wait: 1
+keys: 500.27 GSB 1  => 30500.00
+keys: PRTx
+wait: 1
+keys: GSB 2  => 0.25
+keys: PRTx
+wait: 1
+keys: R/S  => 0.00
+keys: PRTx
+wait: 1
+print: GSB5
+print: 0.00 STO2
+print: 0.00 STO7
+print: 500.27 GSB1
+print: 0.28 ***
+print: R/S
+print: -500.00 ***
+print: 500.27 GSB1
+print: 0.02 ***
+print: R/S
+print: -1000.00 ***
+print: 500.27 GSB1
+print: 0.14 ***
+print: R/S
+print: -1500.00 ***
+print: 500.27 GSB1
+print: 14500.00 ***
+print: 500.27 GSB1
+print: 30500.00 ***
+print: GSB2
+print: 0.25 ***
+print: R/S
+print: 0.00 ***

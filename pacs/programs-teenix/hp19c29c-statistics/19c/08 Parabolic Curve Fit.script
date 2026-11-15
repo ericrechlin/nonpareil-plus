@@ -1,0 +1,76 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Statistics 00029-90006, page 23 (PDF page 27): example fit with one erroneous point corrected, with the printed sums checked by RCL before GSB 2; FIX 2 set to show the printed 2-decimal values
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+# The book's 19C tape (page 23) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints keys, not
+# results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+# The RCL checks of the sums are not on the tape, so the printer is set to MAN for them.
+switch: 2 2
+keys: f EEX
+keys: 2.1 ENTER 0 GSB 1
+wait: 2
+keys: 20 ENTER 1 GSB 1
+wait: 2
+keys: 20 ENTER 1 GSB 4
+wait: 2
+keys: 2 ENTER 1 GSB 1
+wait: 2
+keys: 5 CHS ENTER 1.5 GSB 1
+wait: 2
+keys: 24.5 CHS ENTER 3 GSB 1
+wait: 2
+keys: 80 CHS ENTER 5 GSB 1
+wait: 2
+switch: 2 0
+keys: RCL 8  => 156.38
+wait: 1
+keys: RCL .5  => -479.00
+wait: 1
+keys: RCL 9  => -2229.75
+wait: 1
+keys: RCL 7  => 712.06
+wait: 1
+keys: RCL .0  => 5.00
+wait: 1
+keys: RCL .2  => 37.25
+wait: 1
+keys: RCL .1  => 10.50
+wait: 1
+keys: RCL .3  => -105.40
+wait: 1
+switch: 2 2
+keys: GSB 2  => -3.66
+keys: PRTx
+wait: 1
+keys: R/S  => 1.85
+keys: PRTx
+wait: 1
+keys: R/S  => 2.28
+keys: PRTx
+wait: 1
+keys: 4 GSB 3  => -48.83
+keys: PRTx
+wait: 1
+print: CLRG
+print: 2.10 ENT↑
+print: 0.00 GSB1
+print: 20.00 ENT↑
+print: 1.00 GSB1
+print: 20.00 ENT↑
+print: 1.00 GSB4
+print: 2.00 ENT↑
+print: 1.00 GSB1
+print: -5.00 ENT↑
+print: 1.50 GSB1
+print: -24.50 ENT↑
+print: 3.00 GSB1
+print: -80.00 ENT↑
+print: 5.00 GSB1
+print: GSB2
+print: -3.66 ***
+print: R/S
+print: 1.85 ***
+print: R/S
+print: 2.28 ***
+print: 4.00 GSB3
+print: -48.83 ***

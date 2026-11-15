@@ -1,0 +1,15 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 80 (PDF page 84): gear involute tan x - x - I = 0, I = 0.0324, x1 = 1, eps = 1E-6
+source: the book's example user instructions (page 80): with lines 1-16 and 31-49 in place, key f(x) = tan x - x - I into steps 17-21 (f TAN, f LASTx, -, RCL 7, -) and GTO 31 into step 22 in PRGM mode. The script does exactly that: GTO 16, PRGM, the book's keys, RUN; the HP-25 writes each key over the next step.
+keys: GTO 16
+switch: 1 0
+keys: f 6 f . − RCL 7 − GTO 31
+switch: 1 1
+keys: g EEX
+keys: .0324 STO 7
+keys: 1 STO 1
+keys: 1 EEX 6 CHS STO 2
+keys: f #32 R/S  => 0.45
+wait: 1
+keys: 180 * g . /  => 25.62
+keys: RCL 4  => 2.3000000-09

@@ -1,0 +1,83 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Games 00029-90010, page 2 (PDF page 6): two-car race solution; the final collision blinks 0.00 (0 PSE GTO 5 loop), which never stays steady, so it is stopped with a key and the 0.00 checked
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's 19C tape (page 2) is NORM mode; NORM prints keys, not results (owner's handbook: answers print
+# only when you press PRINT x), so each *** result is a PRTx press.
+switch: 2 2
+keys: GSB 0  => 5.00
+wait: 1
+keys: 45 ENTER 9 GSB 1  => 9.00
+keys: PRTx
+wait: 1
+keys: R↓  => 45.00
+keys: PRTx
+wait: 1
+keys: R↓  => 3.18
+keys: PRTx
+wait: 1
+keys: R↓  => 3.18
+keys: PRTx
+wait: 1
+keys: 45 ENTER 9 GSB 2  => 9.00
+keys: PRTx
+wait: 1
+keys: R↓  => 45.00
+keys: PRTx
+wait: 1
+keys: R↓  => 8.18
+keys: PRTx
+wait: 1
+keys: R↓  => 3.18
+keys: PRTx
+wait: 1
+keys: 60 ENTER 9 GSB 1  => 17.85
+keys: PRTx
+wait: 1
+keys: R↓  => 52.50
+keys: PRTx
+wait: 1
+keys: R↓  => 11.80
+keys: PRTx
+wait: 1
+keys: R↓  => 13.44
+keys: PRTx
+wait: 1
+# stop: holds R/S until the running program stops (np_script_run), as a person pressing it does; the wait
+# before it lets the program reach its endless blinking (or initialization) loop first, with margin.
+keys: 135 ENTER 9 GSB 2
+wait: 10.4
+stop:
+keys:   => 0.00
+keys: PRTx
+wait: 1
+print: GSB0
+print: 45.00 ENT↑
+print: 9.00 GSB1
+print: 9.00 ***
+print: R↓
+print: 45.00 ***
+print: R↓
+print: 3.18 ***
+print: R↓
+print: 3.18 ***
+print: 45.00 ENT↑
+print: 9.00 GSB2
+print: 9.00 ***
+print: R↓
+print: 45.00 ***
+print: R↓
+print: 8.18 ***
+print: R↓
+print: 3.18 ***
+print: 60.00 ENT↑
+print: 9.00 GSB1
+print: 17.85 ***
+print: R↓
+print: 52.50 ***
+print: R↓
+print: 11.80 ***
+print: R↓
+print: 13.44 ***
+print: 135.00 ENT↑
+print: 9.00 GSB2
+print: 0.00 ***

@@ -1,0 +1,93 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Games 00029-90010, page 23 (PDF page 27): seed 2.654, bankroll 50, four hands (bets 15, 15, 20, 10)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's 19C tape (page 23) is NORM mode; NORM prints keys, not results (owner's handbook: answers
+# print only when you press PRINT x), so each *** result is a PRTx press.
+switch: 2 2
+keys: 2.654 STO 1 50 STO 2 15 GSB 1  => 8.
+keys: PRTx
+wait: 1
+keys: R/S  => 18.
+keys: PRTx
+wait: 1
+keys: GSB 2  => 65.00
+keys: PRTx
+wait: 1
+keys: 15 GSB 1  => 1.
+keys: PRTx
+wait: 1
+keys: R/S  => 3.
+keys: PRTx
+wait: 1
+keys: R/S  => 12.
+keys: PRTx
+wait: 1
+keys: R/S  => 14.
+keys: PRTx
+wait: 1
+keys: R/S  => 50.00
+keys: PRTx
+wait: 1
+keys: 20 GSB 1  => 3.
+keys: PRTx
+wait: 1
+keys: R/S  => 5.
+keys: PRTx
+wait: 1
+keys: R/S  => 10.
+keys: PRTx
+wait: 1
+keys: R/S  => 14.
+keys: PRTx
+wait: 1
+keys: R/S  => 30.00
+keys: PRTx
+wait: 1
+keys: 10 GSB 1  => 10.
+keys: PRTx
+wait: 1
+keys: R/S  => 11.
+keys: PRTx
+wait: 1
+keys: R/S  => 15.
+keys: PRTx
+wait: 1
+keys: GSB 2  => 20.00
+keys: PRTx
+wait: 1
+print: 2.654 STO1
+print: 50.00 STO2
+print: 15.00 GSB1
+print: 8. ***
+print: R/S
+print: 18. ***
+print: GSB2
+print: 65.00 ***
+print: 15.00 GSB1
+print: 1. ***
+print: R/S
+print: 3. ***
+print: R/S
+print: 12. ***
+print: R/S
+print: 14. ***
+print: R/S
+print: 50.00 ***
+print: 20.00 GSB1
+print: 3. ***
+print: R/S
+print: 5. ***
+print: R/S
+print: 10. ***
+print: R/S
+print: 14. ***
+print: R/S
+print: 30.00 ***
+print: 10.00 GSB1
+print: 10. ***
+print: R/S
+print: 11. ***
+print: R/S
+print: 15. ***
+print: GSB2
+print: 20.00 ***

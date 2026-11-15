@@ -1,0 +1,44 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Statistics 00029-90006, page 35 (PDF page 39): example 2 x 3 table with one erroneous column corrected; FIX 2 set to show the printed 2-decimal values
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+# The book's 19C tape (page 35) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints keys, not
+# results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+switch: 2 2
+keys: f EEX
+keys: 2 ENTER 3 GSB 1
+wait: 2
+keys: 5 ENTER 8 GSB 1
+wait: 2
+keys: 4 ENTER 7 GSB 1
+wait: 2
+keys: 9 ENTER 8 GSB 1
+wait: 2
+keys: 9 ENTER 8 GSB 2
+wait: 2
+keys: R/S  => 2.00
+keys: PRTx
+wait: 1
+keys: R/S  => 0.02
+keys: PRTx
+wait: 1
+keys: R/S  => 0.03
+keys: PRTx
+wait: 1
+print: CLRG
+print: 2.00 ENT↑
+print: 3.00 GSB1
+print: 5.00 ENT↑
+print: 8.00 GSB1
+print: 4.00 ENT↑
+print: 7.00 GSB1
+print: 9.00 ENT↑
+print: 8.00 GSB1
+print: 9.00 ENT↑
+print: 8.00 GSB2
+print: R/S
+print: 2.00 ***
+print: R/S
+print: 0.02 ***
+print: R/S
+print: 0.03 ***

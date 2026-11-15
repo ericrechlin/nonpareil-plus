@@ -1,0 +1,58 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Mathematics 00029-90005, page 4 (PDF page 8): example (x^5-4x^4+7x^3-10x^2+8)/(x-2); the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+# The book's 19C tape (page 4, PDF page 8) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints
+# keys, not results, so each *** result is a PRTx press.
+switch: 2 2
+keys: 0 ENTER 0 ENTER 1 ENTER 4 CHS GSB 1
+wait: 1
+keys: 7 ENTER 10 CHS ENTER 0 ENTER 8 R/S
+wait: 1
+keys: 2 GSB 2  => 0.00
+keys: PRTx
+wait: 1
+keys: R/S  => 0.00
+keys: PRTx
+wait: 1
+keys: R/S  => 1.00
+keys: PRTx
+wait: 1
+keys: R/S  => -2.00
+keys: PRTx
+wait: 1
+keys: R/S  => 3.00
+keys: PRTx
+wait: 1
+keys: R/S  => -4.00
+keys: PRTx
+wait: 1
+keys: R/S  => -8.00
+keys: PRTx
+wait: 1
+keys: R/S  => -8.00
+keys: PRTx
+print: 0.00 ENT↑
+print: 0.00 ENT↑
+print: 1.00 ENT↑
+print: -4.00 GSB1
+print: 7.00 ENT↑
+print: -10.00 ENT↑
+print: 0.00 ENT↑
+print: 8.00 R/S
+print: 2.00 GSB2
+print: 0.00 ***
+print: R/S
+print: 0.00 ***
+print: R/S
+print: 1.00 ***
+print: R/S
+print: -2.00 ***
+print: R/S
+print: 3.00 ***
+print: R/S
+print: -4.00 ***
+print: R/S
+print: -8.00 ***
+print: R/S
+print: -8.00 ***

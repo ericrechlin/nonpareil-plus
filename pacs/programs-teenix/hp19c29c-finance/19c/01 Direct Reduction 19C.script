@@ -1,0 +1,44 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Finance 00029-90007, page 2 (PDF page 6): the HP-19C's printed tape of the amortization of $45,000 at 9.25% APR, $385/month, periods 13-18
+source: the HP-19C version of the program prints every result (PRTx) without stopping; the tape is NORM mode (keys and their entries print), so the script sets NORM and checks each printed line
+switch: 2 2
+keys: 45000 STO 2 9.25 ENTER 12 ÷ STO 3 385 STO 4 13 STO 0 18 STO 1 GSB 0
+wait: 120
+keys: => 44266.89
+print: 45000.00 STO2
+print: 9.25 ENT↑
+print: 12.00 ÷
+print: STO3
+print: 385.00 STO4
+print: 13.00 STO0
+print: 18.00 STO1
+print: GSB0
+print: 301.14 ***
+print: 44522.60 ***
+print: 13.00 ***
+print: 343.20 ***
+print: 41.80 ***
+print: 44480.80 ***
+print: 14.00 ***
+print: 342.87 ***
+print: 42.13 ***
+print: 44438.67 ***
+print: 15.00 ***
+print: 342.55 ***
+print: 42.45 ***
+print: 44396.22 ***
+print: 16.00 ***
+print: 342.22 ***
+print: 42.78 ***
+print: 44353.44 ***
+print: 17.00 ***
+print: 341.89 ***
+print: 43.11 ***
+print: 44310.33 ***
+print: 18.00 ***
+print: 341.56 ***
+print: 43.44 ***
+print: 44266.89 ***
+print: 2054.29 ***
+print: 255.71 ***
+print: 44266.89 ***

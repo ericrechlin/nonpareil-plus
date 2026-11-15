@@ -1,0 +1,30 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Navigation 00029-90011, page 12 (PDF page 16): example, set and drift of current; FIX 2 set to show the printed 2-decimal values
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's 19C tape (page 12) is NORM mode, set after f GSB 2 = FIX 2 (which the tape does not show). NORM prints keys, not
+# results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+keys: f GSB 2
+switch: 2 2
+keys: 5 STO 1 20.5 STO 2
+keys: 60 ENTER 2 GSB 1
+wait: 3
+# printing in NORM slows the 19C: GSB 1 is still running at 3 s and would swallow the next key (the 9 of 90); wait 1 s more
+wait: 1
+keys: 90 ENTER 3 GSB 3
+wait: 3
+keys: GSB 5  => 1.02
+keys: PRTx
+wait: 1
+keys: x<>y  => 98.86
+keys: PRTx
+wait: 1
+print: 5.00 STO1
+print: 20.50 STO2
+print: 60.00 ENT↑
+print: 2.00 GSB1
+print: 90.00 ENT↑
+print: 3.00 GSB3
+print: GSB5
+print: 1.02 ***
+print: X⇄Y
+print: 98.86 ***

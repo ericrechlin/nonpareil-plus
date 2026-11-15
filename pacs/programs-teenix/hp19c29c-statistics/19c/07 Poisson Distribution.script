@@ -1,0 +1,20 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Statistics 00029-90006, page 20 (PDF page 24): example lambda = 3.2, x = 7; f(0) = .04 from User Instructions page 21 (PDF page 25); FIX 2 set to show the printed 2-decimal values
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+# The book's 19C tape (page 20) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints keys, not
+# results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+switch: 2 2
+keys: 3.2 GSB 1  => 0.04
+wait: 1
+keys: 7 R/S  => 0.03
+keys: PRTx
+wait: 1
+keys: R/S  => 0.98
+keys: PRTx
+wait: 1
+print: 3.20 GSB1
+print: 7.00 R/S
+print: 0.03 ***
+print: R/S
+print: 0.98 ***

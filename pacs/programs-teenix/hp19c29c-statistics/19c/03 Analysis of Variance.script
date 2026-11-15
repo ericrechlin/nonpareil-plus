@@ -1,0 +1,84 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Statistics 00029-90006, pages 7-8 (PDF pages 11-12): one-way ANOVA, 3 treatments; FIX 2 set to show the printed 2-decimal values; f REG (CLEAR REG) keyed as f EEX; each Σ+ gets its own line and a wait
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+# The book's 19C tape (page 8) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints keys, not
+# results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+switch: 2 2
+keys: f EEX
+keys: 10 Σ+
+wait: 1
+keys: 8 Σ+
+wait: 1
+keys: 5 Σ+
+wait: 1
+keys: 12 Σ+
+wait: 1
+keys: 14 Σ+
+wait: 1
+keys: 11 Σ+
+wait: 1
+keys: GSB 1  => 60.00
+keys: PRTx
+wait: 1
+keys: 6 Σ+
+wait: 1
+keys: 9 Σ+
+wait: 1
+keys: 8 Σ+
+wait: 1
+keys: 13 Σ+
+wait: 1
+keys: GSB 1  => 36.00
+keys: PRTx
+wait: 1
+keys: 14 Σ+
+wait: 1
+keys: 13 Σ+
+wait: 1
+keys: 10 Σ+
+wait: 1
+keys: 17 Σ+
+wait: 1
+keys: 16 Σ+
+wait: 1
+keys: GSB 1  => 70.00
+keys: PRTx
+wait: 1
+keys: R/S  => 2.00
+keys: PRTx
+wait: 1
+keys: R/S  => 12.00
+keys: PRTx
+wait: 1
+keys: R/S  => 3.79
+keys: PRTx
+wait: 1
+print: CLRG
+print: 10.00 Σ+
+print: 8.00 Σ+
+print: 5.00 Σ+
+print: 12.00 Σ+
+print: 14.00 Σ+
+print: 11.00 Σ+
+print: GSB1
+print: 60.00 ***
+print: 6.00 Σ+
+print: 9.00 Σ+
+print: 8.00 Σ+
+print: 13.00 Σ+
+print: GSB1
+print: 36.00 ***
+print: 14.00 Σ+
+print: 13.00 Σ+
+print: 10.00 Σ+
+print: 17.00 Σ+
+print: 16.00 Σ+
+print: GSB1
+print: 70.00 ***
+print: R/S
+print: 2.00 ***
+print: R/S
+print: 12.00 ***
+print: R/S
+print: 3.79 ***

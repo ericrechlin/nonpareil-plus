@@ -1,0 +1,76 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Statistics 00029-90006, page 29 (PDF page 33): example n1 = 8, n2 = 10, D = 0; FIX 2 set to show the printed 2-decimal values; one Σ+ per line with a wait after each (a key pressed while Σ+ was still executing was lost)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+# The book's 19C tape (page 29) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints keys, not
+# results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+switch: 2 2
+keys: f EEX
+keys: 79 Σ+
+wait: 1
+keys: 84 Σ+
+wait: 1
+keys: 108 Σ+
+wait: 1
+keys: 114 Σ+
+wait: 1
+keys: 120 Σ+
+wait: 1
+keys: 103 Σ+
+wait: 1
+keys: 122 Σ+
+wait: 1
+keys: 120 Σ+
+wait: 1
+keys: GSB 1
+wait: 2
+keys: 91 Σ+
+wait: 1
+keys: 103 Σ+
+wait: 1
+keys: 90 Σ+
+wait: 1
+keys: 113 Σ+
+wait: 1
+keys: 108 Σ+
+wait: 1
+keys: 87 Σ+
+wait: 1
+keys: 100 Σ+
+wait: 1
+keys: 80 Σ+
+wait: 1
+keys: 99 Σ+
+wait: 1
+keys: 54 Σ+
+wait: 1
+keys: GSB 2  => 16.00
+keys: PRTx
+wait: 1
+keys: 0 R/S  => 1.73
+keys: PRTx
+wait: 1
+print: CLRG
+print: 79.00 Σ+
+print: 84.00 Σ+
+print: 108.00 Σ+
+print: 114.00 Σ+
+print: 120.00 Σ+
+print: 103.00 Σ+
+print: 122.00 Σ+
+print: 120.00 Σ+
+print: GSB1
+print: 91.00 Σ+
+print: 103.00 Σ+
+print: 90.00 Σ+
+print: 113.00 Σ+
+print: 108.00 Σ+
+print: 87.00 Σ+
+print: 100.00 Σ+
+print: 80.00 Σ+
+print: 99.00 Σ+
+print: 54.00 Σ+
+print: GSB2
+print: 16.00 ***
+print: 0.00 R/S
+print: 1.73 ***

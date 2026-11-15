@@ -1,0 +1,34 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Civil Engineering 00029-90012, pages 16-17 (PDF pages 20-21): sx = 25000, sy = -5000, sxy = 4000 -> s1, s2, theta, theta_s, s_smax (DEG mode, the power-on default). The book gives no display format; f FIX 2 is set only to show the printed two decimals.
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+# The book's 19C tape (page 17, PDF page 21) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints
+# keys, not results, so each *** result is a PRTx press.
+switch: 2 2
+keys: 25000 ENTER↑ 5000 CHS ENTER↑ 4000 GSB 1  => 25524.17
+keys: PRTx
+wait: 1
+keys: R/S  => -5524.17
+keys: PRTx
+wait: 1
+keys: R/S  => 7.47
+keys: PRTx
+wait: 1
+keys: R/S  => -37.53
+keys: PRTx
+wait: 1
+keys: R/S  => 15524.17
+keys: PRTx
+wait: 1
+print: 25000.00 ENT↑
+print: -5000.00 ENT↑
+print: 4000.00 GSB1
+print: 25524.17 ***
+print: R/S
+print: -5524.17 ***
+print: R/S
+print: 7.47 ***
+print: R/S
+print: -37.53 ***
+print: R/S
+print: 15524.17 ***

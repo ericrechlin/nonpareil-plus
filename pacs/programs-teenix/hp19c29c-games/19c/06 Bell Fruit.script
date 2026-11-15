@@ -1,0 +1,81 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Games 00029-90010, page 20 (PDF page 24): seed 32147, ten plays and four pot reviews
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+source: the book's tape (page 20) starts in FIX 3 (32147.000 GSB5), so FIX 3 is keyed first
+keys: f GSB 3
+# The book's 19C tape (page 20) is NORM mode, set after FIX 3 (which the tape does not show); NORM prints
+# keys, not results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+switch: 2 2
+keys: 32147 GSB 5
+wait: 2
+keys: GSB 1  => 0.174
+keys: PRTx
+wait: 1
+keys: GSB 2  => 0.10
+keys: PRTx
+wait: 1
+keys: GSB 1  => 0.994
+keys: PRTx
+wait: 1
+keys: GSB 2  => 0.00
+keys: PRTx
+wait: 1
+keys: GSB 1  => 0.067
+keys: PRTx
+wait: 1
+keys: GSB 1  => 0.385
+keys: PRTx
+wait: 1
+keys: GSB 1  => 0.905
+keys: PRTx
+wait: 1
+keys: GSB 2  => -0.30
+keys: PRTx
+wait: 1
+keys: GSB 1  => 0.997
+keys: PRTx
+wait: 1
+keys: GSB 1  => 0.120
+keys: PRTx
+wait: 1
+keys: GSB 1  => 0.496
+keys: PRTx
+wait: 1
+keys: GSB 1  => 0.722
+keys: PRTx
+wait: 1
+keys: GSB 1  => 0.999
+keys: PRTx
+wait: 1
+keys: GSB 2  => 0.40
+keys: PRTx
+wait: 1
+print: 32147.000 GSB5
+print: GSB1
+print: 0.174 ***
+print: GSB2
+print: 0.10 ***
+print: GSB1
+print: 0.994 ***
+print: GSB2
+print: 0.00 ***
+print: GSB1
+print: 0.067 ***
+print: GSB1
+print: 0.385 ***
+print: GSB1
+print: 0.905 ***
+print: GSB2
+print: -0.30 ***
+print: GSB1
+print: 0.997 ***
+print: GSB1
+print: 0.120 ***
+print: GSB1
+print: 0.496 ***
+print: GSB1
+print: 0.722 ***
+print: GSB1
+print: 0.999 ***
+print: GSB2
+print: 0.40 ***

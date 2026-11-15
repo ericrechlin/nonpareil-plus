@@ -1,0 +1,83 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Mechanical Engineering 00029-90013, pages 32-33 (PDF pages 36-37): example 1 (lamp filament at 2400 K, visible fraction, SI constants) and example 2 (sun temperature from 0.55 micron mean, English constants); the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits. The numerical integrations (GSB 4, GSB 1) run on their own line with a long wait, then the check follows with no key; each GSB 2 before a divide is on its own line with a wait.
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's 19C tape (page 32-33, PDF pages 36-37) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints keys, not
+# results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+keys: f GSB 2
+switch: 2 2
+keys: 5954.4 STO 1 14388 STO 2 2897.8 STO 3 5.6693 EEX 12 CHS STO 4
+keys: 2400 STO 5 .4 STO 6 .7 STO 7 GSB 4
+wait: 300
+keys:   => 4.97
+keys: PRTx
+wait: 1
+keys: GSB 2
+wait: 5
+keys: / 100 *  => 2.64
+keys: PRTx
+keys: 18887982 STO 1 25898.4 STO 2 5216 STO 3 1.71312 EEX 9 CHS STO 4
+keys: .4 ENTER .7 + 2 /  => 0.55
+keys: PRTx
+keys: RCL 3 / g R/S  => 9483.64
+keys: PRTx
+keys: STO 5 .4 STO 6 .7 STO 7 GSB 4
+wait: 300
+keys:   => 4670556.56
+keys: PRTx
+wait: 1
+keys: GSB 2  => 13857578.83
+keys: PRTx
+wait: 1
+keys: / 100 *  => 33.70
+keys: PRTx
+keys: .4 STO 6 GSB 1
+wait: 300
+keys:   => 1168606.94
+keys: PRTx
+wait: 1
+keys: GSB 2
+wait: 5
+keys: / 100 *  => 8.43
+keys: PRTx
+print: 5954.40 STO1
+print: 14388.00 STO2
+print: 2897.80 STO3
+print: 5.6693-12 STO4
+print: 2400.00 STO5
+print: 0.40 STO6
+print: 0.70 STO7
+print: GSB4
+print: 4.97 ***
+print: GSB2
+print: ÷
+print: 100.00 ×
+print: 2.64 ***
+print: 18887982.00 STO1
+print: 25898.40 STO2
+print: 5216.00 STO3
+print: 1.71312-09 STO4
+print: 0.40 ENT↑
+print: 0.70 +
+print: 2.00 ÷
+print: 0.55 ***
+print: RCL3
+print: ÷
+print: 1/X
+print: 9483.64 ***
+print: STO5
+print: 0.40 STO6
+print: 0.70 STO7
+print: GSB4
+print: 4670556.56 ***
+print: GSB2
+print: 13857578.83 ***
+print: ÷
+print: 100.00 ×
+print: 33.70 ***
+print: 0.40 STO6
+print: GSB1
+print: 1168606.94 ***
+print: GSB2
+print: ÷
+print: 100.00 ×
+print: 8.43 ***

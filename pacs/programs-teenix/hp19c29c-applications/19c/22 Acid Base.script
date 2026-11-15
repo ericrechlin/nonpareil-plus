@@ -1,0 +1,16 @@
+model: 19c
+source: HP-19C/HP-29C Applications Book, page 101 (PDF page 103): Examples 1-3, [H3O+]/[OH-] and pH of acetic acid, ammonia and carbonic acid solutions (the program sets SCI 2 / FIX 2 itself)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: 1.75 EEX CHS 5 ENTER EEX CHS 4 GSB 1  => 3.41     -05
+wait: 1
+keys: R/S  => 4.47
+wait: 1
+keys: 1.8 EEX CHS 5 ENTER 0.85 EEX CHS 3 ENTER 17 ÷ GSB 1  => 2.25     -05
+wait: 1
+keys: R/S  => 4.65
+wait: 1
+keys: GSB 4  => 9.35
+wait: 1
+keys: 3.5 EEX CHS 7 ENTER 1.35 EEX CHS 5 GSB 1  => 2.03     -06
+wait: 1
+keys: R/S  => 5.69

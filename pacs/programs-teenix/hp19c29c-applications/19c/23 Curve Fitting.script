@@ -1,0 +1,97 @@
+model: 19c
+source: HP-19C/HP-29C Applications Book, pages 105-106 (PDF pages 107-108): Examples 1-4, linear/exponential/logarithmic/power curve fits (FIX 2 set first to match the printed 2-decimal outputs; Examples 2-4 print only data and solutions, keyed here per the user instructions)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+keys: f EEX 5 STO 0  => 5.00
+keys: 40.5 ENTER 104.5 GSB 1
+wait: 3
+keys: 38.6 ENTER 102 GSB 1
+wait: 3
+keys: 37.9 ENTER 100 GSB 1
+wait: 3
+keys: 36.2 ENTER 97.5 GSB 1
+wait: 3
+keys: 35.1 ENTER 95.5 GSB 1
+wait: 3
+keys: 34.6 ENTER 94 GSB 1  => 6.00
+wait: 3
+keys: GSB 2  => 33.53
+wait: 1
+keys: R/S  => 1.76
+wait: 1
+keys: GSB 3  => 0.99
+wait: 1
+keys: 37 GSB 4  => 98.65
+wait: 1
+keys: f EEX 6 STO 0
+keys: .72 ENTER 2.16 GSB 1
+wait: 3
+keys: 1.31 ENTER 1.61 GSB 1
+wait: 3
+keys: 1.95 ENTER 1.16 GSB 1
+wait: 3
+keys: 2.58 ENTER .85 GSB 1
+wait: 3
+keys: 3.14 ENTER 0.5 GSB 1
+wait: 3
+keys: GSB 2  => 3.45
+wait: 1
+keys: R/S  => -0.58
+wait: 1
+keys: GSB 3  => 0.98
+wait: 1
+keys: 1.5 GSB 4  => 1.44
+wait: 1
+keys: f EEX 7 STO 0
+keys: 3 ENTER 1.5 GSB 1
+wait: 3
+keys: 4 ENTER 9.3 GSB 1
+wait: 3
+keys: 6 ENTER 23.4 GSB 1
+wait: 3
+keys: 10 ENTER 45.8 GSB 1
+wait: 3
+keys: 12 ENTER 60.1 GSB 1
+wait: 3
+keys: GSB 2  => -47.02
+wait: 1
+keys: R/S  => 41.39
+wait: 1
+keys: GSB 3  => 0.98
+wait: 1
+keys: 8 GSB 4  => 39.06
+wait: 1
+keys: 14.5 GSB 4  => 63.67
+wait: 1
+keys: f EEX 8 STO 0
+keys: 10 ENTER 0.95 GSB 1
+wait: 3
+keys: 12 ENTER 1.05 GSB 1
+wait: 3
+keys: 15 ENTER 1.25 GSB 1
+wait: 3
+keys: 17 ENTER 1.41 GSB 1
+wait: 3
+keys: 20 ENTER 1.73 GSB 1
+wait: 3
+keys: 22 ENTER 2.00 GSB 1
+wait: 3
+keys: 25 ENTER 2.53 GSB 1
+wait: 3
+keys: 27 ENTER 2.98 GSB 1
+wait: 3
+keys: 30 ENTER 3.85 GSB 1
+wait: 3
+keys: 32 ENTER 4.59 GSB 1
+wait: 3
+keys: 35 ENTER 6.02 GSB 1
+wait: 3
+keys: GSB 2  => 0.03
+wait: 1
+keys: R/S  => 1.46
+wait: 1
+keys: GSB 3  => 0.94
+wait: 1
+keys: 18 GSB 4  => 1.76
+wait: 1
+keys: 23 GSB 4  => 2.52

@@ -1,0 +1,58 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Mechanical Engineering 00029-90013, page 24 (PDF page 28): example 1 (mach 0.93, k 1.38, T0 288 K, P0 28 in Hg) and example 2 (A/A* 1.60 supersonic, k 1.74); GSB 1 shows k+1 per the user instructions on page 25 (PDF page 29); the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits. The Newton iteration of GSB 2 runs on its own line with a long wait, then the check follows with no key.
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's 19C tape (page 24, PDF page 28) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints keys, not
+# results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+keys: f GSB 2
+switch: 2 2
+keys: 1.38 GSB 1  => 2.38
+wait: 1
+keys: .93 g 2 STO 1 GSB 3  => 1.00
+keys: PRTx
+wait: 1
+keys: GSB 9
+wait: 10
+keys: RCL 8  => 0.86
+keys: PRTx
+keys: 288 *  => 247.35
+keys: PRTx
+keys: RCL 5  => 0.58
+keys: PRTx
+keys: 28 *  => 16.11
+keys: PRTx
+keys: 1.74 GSB 1  => 2.74
+wait: 1
+keys: 1.6 GSB 2
+wait: 300
+keys:   => 2.11
+keys: PRTx
+wait: 1
+keys: RDN  => 0.27
+keys: PRTx
+keys: RDN  => 0.10
+keys: PRTx
+keys: RDN  => 0.38
+keys: PRTx
+print: 1.38 GSB1
+print: 0.93 X²
+print: STO1
+print: GSB3
+print: 1.00 ***
+print: GSB9
+print: RCL8
+print: 0.86 ***
+print: 288.00 ×
+print: 247.35 ***
+print: RCL5
+print: 0.58 ***
+print: 28.00 ×
+print: 16.11 ***
+print: 1.74 GSB1
+print: 1.60 GSB2
+print: 2.11 ***
+print: R↓
+print: 0.27 ***
+print: R↓
+print: 0.10 ***
+print: R↓
+print: 0.38 ***

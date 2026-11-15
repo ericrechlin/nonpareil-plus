@@ -1,0 +1,13 @@
+model: 19c
+source: HP-19C/HP-29C Applications Book, pages 26-27 (PDF pages 28-29): System of Linear Equations with 3 Unknowns, example (FIX 2 set to match the printed 2-decimal outputs)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+keys: 19 STO 1 4 CHS STO 2 15 CHS STO 3 4 CHS STO 4
+keys: 22 STO 5 10 CHS STO 6 15 CHS STO 7 10 CHS STO 8 26 STO 9
+keys: GSB 1  => 2402.00
+wait: 1
+keys: 40 ENTER 0 ENTER 0 GSB 2  => 7.86
+wait: 1
+keys: R/S  => 4.23
+wait: 1
+keys: R/S  => 6.16

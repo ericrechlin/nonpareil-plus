@@ -1,0 +1,69 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Games 00029-90010, page 29 (PDF page 33): seed 17.2, six sonar readings, a miss, one more reading, then the hit (GSB 1 output 1.00 from user instructions page 31, PDF 35)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's 19C tape (page 29) is NORM mode; NORM prints keys, not results (owner's handbook: answers
+# print only when you press PRINT x), so each *** result is a PRTx press.
+switch: 2 2
+keys: 17.2 GSB 1  => 1.00
+wait: 1
+keys: 2 ENTER 2 GSB 2  => 0.00
+keys: PRTx
+wait: 1
+keys: 4.5 ENTER 4.5 GSB 2  => 0.00
+keys: PRTx
+wait: 1
+keys: 1.5 ENTER 6.5 GSB 2  => 1.00
+keys: PRTx
+wait: 1
+keys: 2 ENTER 7 GSB 2  => 0.00
+keys: PRTx
+wait: 1
+keys: 1 ENTER 5 GSB 2  => 0.00
+keys: PRTx
+wait: 1
+keys: 3 ENTER 5 GSB 2  => 1.00
+keys: PRTx
+wait: 1
+keys: 2.5 ENTER 5.5 GSB 3  => 0.00
+keys: PRTx
+wait: 1
+keys: 2.5 ENTER 3.5 GSB 2  => 1.00
+keys: PRTx
+wait: 1
+# the hit blinks 1.00 (1 PSE GTO 8 loop), which never stays steady; it is stopped with a key so the 1.00 can be checked.
+# stop: holds R/S until the running program stops (np_script_run), as a person pressing it does; the wait
+# before it lets the program reach its endless blinking (or initialization) loop first, with margin.
+keys: 1.5 ENTER 3.5 GSB 3
+wait: 7.4
+stop:
+keys:   => 1.00
+keys: PRTx
+wait: 1
+print: 17.20 GSB1
+print: 2.00 ENT↑
+print: 2.00 GSB2
+print: 0.00 ***
+print: 4.50 ENT↑
+print: 4.50 GSB2
+print: 0.00 ***
+print: 1.50 ENT↑
+print: 6.50 GSB2
+print: 1.00 ***
+print: 2.00 ENT↑
+print: 7.00 GSB2
+print: 0.00 ***
+print: 1.00 ENT↑
+print: 5.00 GSB2
+print: 0.00 ***
+print: 3.00 ENT↑
+print: 5.00 GSB2
+print: 1.00 ***
+print: 2.50 ENT↑
+print: 5.50 GSB3
+print: 0.00 ***
+print: 2.50 ENT↑
+print: 3.50 GSB2
+print: 1.00 ***
+print: 1.50 ENT↑
+print: 3.50 GSB3
+print: 1.00 ***

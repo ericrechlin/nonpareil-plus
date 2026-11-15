@@ -1,0 +1,33 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Navigation 00029-90011, page 21 (PDF page 25): examples 1-2, great circle distance and initial course; FIX 2 set to show the printed 2-decimal values
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's 19C tape (page 21) is NORM mode, set after f GSB 2 = FIX 2 (which the tape does not show). NORM prints keys, not
+# results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+keys: f GSB 2
+switch: 2 2
+keys: 35.4 ENTER 139.45 CHS ENTER 37.49 ENTER 122.25 GSB 1  => 4460.04
+keys: PRTx
+wait: 1
+keys: R/S  => 54.37
+keys: PRTx
+wait: 1
+keys: 33.5330 CHS ENTER 18.2310 CHS ENTER 40.2710 ENTER 73.4940 GSB 1  => 6763.09
+keys: PRTx
+wait: 1
+keys: R/S  => 304.48
+keys: PRTx
+wait: 1
+print: 35.40 ENT↑
+print: -139.45 ENT↑
+print: 37.49 ENT↑
+print: 122.25 GSB1
+print: 4460.04 ***
+print: R/S
+print: 54.37 ***
+print: -33.5330 ENT↑
+print: -18.2310 ENT↑
+print: 40.2710 ENT↑
+print: 73.4940 GSB1
+print: 6763.09 ***
+print: R/S
+print: 304.48 ***

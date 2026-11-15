@@ -1,0 +1,37 @@
+model: 19c
+source: HP-19C/HP-29C Applications Book, page 92 (PDF page 94): Examples 1-2, ideal gas law P V = n R T (FIX 2 set first to match the printed 2-decimal outputs; Example 2 then sets FIX 3 itself)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+keys: 25000 GSB 2
+wait: 3
+keys: 0.63 GSB 3
+wait: 3
+keys: 83.14 GSB 4
+wait: 3
+keys: 1200 GSB 5
+wait: 3
+keys: GSB 1  => 2.51
+wait: 3
+keys: 82.05 GSB 4
+wait: 3
+keys: GSB 1  => 2.48
+wait: 3
+keys: 513 GSB 5
+wait: 3
+keys: 29 g R/S GSB 3
+wait: 3
+keys: 0.7302 GSB 4
+wait: 3
+keys: 1 GSB 1
+wait: 3
+keys: GSB 2  => 12.92
+wait: 3
+keys: g R/S f GSB 3  => 0.077
+wait: 3
+keys: 1.32 GSB 1
+wait: 3
+keys: 555 GSB 5
+wait: 3
+keys: GSB 2
+wait: 3
+keys: g R/S  => 0.094

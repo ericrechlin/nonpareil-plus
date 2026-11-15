@@ -1,0 +1,35 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Navigation 00029-90011, page 15 (PDF page 19): example, course to steer; FIX 2 set to show the printed 2-decimal values
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's 19C tape (page 15) is NORM mode, set after f GSB 2 = FIX 2 (which the tape does not show). NORM prints keys, not
+# results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+keys: f GSB 2
+switch: 2 2
+keys: 0 STO 1 20.5 STO 2 90 STO 8 2 STO 9
+keys: 45 ENTER 124.4 ENTER 44.4 ENTER 124.1 GSB 1  => 29.20
+keys: PRTx
+wait: 1
+keys: 6 GSB 2  => 125.93
+keys: PRTx
+wait: 1
+keys: R/S  => 7.30
+keys: PRTx
+wait: 1
+keys: R/S  => 4.00
+keys: PRTx
+wait: 1
+print: 0.00 STO1
+print: 20.50 STO2
+print: 90.00 STO8
+print: 2.00 STO9
+print: 45.00 ENT↑
+print: 124.40 ENT↑
+print: 44.40 ENT↑
+print: 124.10 GSB1
+print: 29.20 ***
+print: 6.00 GSB2
+print: 125.93 ***
+print: R/S
+print: 7.30 ***
+print: R/S
+print: 4.00 ***

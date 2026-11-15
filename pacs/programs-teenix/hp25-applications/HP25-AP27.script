@@ -1,0 +1,21 @@
+model: 25
+source: HP-25 Applications Programs 00025-90011 Rev. E, book page 84 (PDF page 88): y' = x sqrt(y), x0 = 1, y0 = 1, h = 0.1; y (by prgm) row of the book's table
+source: the book's instructions (page 84): with lines 1-17 and 31-49 in place, key the function in as x<>y f sqrt x (steps 18-20) and GTO 31 (step 21) in PRGM mode. The script does exactly that: GTO 17, PRGM, the book's keys, RUN.
+source: f PRGM = f #32; FIX 4 (f #11 4) added to show the printed 4 decimals; each R/S first PAUSEs with x, then stops with y
+keys: GTO 17
+switch: 1 0
+keys: x<>y f 2 × GTO 31
+switch: 1 1
+keys: f #11 4
+keys: .1 STO 0
+keys: 1 STO 1
+keys: 1 STO 2 f #32
+keys: R/S  => 1.1077
+wait: 1
+keys: R/S  => 1.2319
+wait: 1
+keys: R/S  => 1.3745
+wait: 1
+keys: R/S  => 1.5372
+wait: 1
+keys: R/S  => 1.7221

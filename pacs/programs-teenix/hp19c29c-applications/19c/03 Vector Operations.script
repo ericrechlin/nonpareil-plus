@@ -1,0 +1,37 @@
+model: 19c
+source: HP-19C/HP-29C Applications Book, pages 17-18 (PDF pages 19-20): Vector Operations, example 1 (addition, dot, cross, angle) and example 2 (FIX 2 set to match the printed 2-decimal outputs)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+keys: 2 ENTER 5 ENTER 2 GSB 0  => 2.00
+wait: 1
+keys: 3 ENTER 3 ENTER 4 CHS GSB 1  => 5.00
+wait: 1
+keys: R/S  => 8.00
+wait: 1
+keys: R/S  => -2.00
+wait: 1
+keys: 2 ENTER 5 ENTER 2 GSB 0  => 2.00
+wait: 1
+keys: 3 ENTER 3 ENTER 4 CHS GSB 2  => 13.00
+wait: 1
+keys: 2 ENTER 5 ENTER 2 GSB 0  => 2.00
+wait: 1
+keys: 3 ENTER 3 ENTER 4 CHS GSB 3  => -26.00
+wait: 1
+keys: R/S  => 14.00
+wait: 1
+keys: R/S  => -9.00
+wait: 1
+keys: 2 ENTER 5 ENTER 2 GSB 0  => 2.00
+wait: 1
+keys: 3 ENTER 3 ENTER 4 CHS GSB 4  => 67.16
+wait: 1
+keys: 1.10 ENTER 3 ENTER 4.40 GSB 0  => 1.10
+wait: 1
+keys: 1.24 ENTER 2.17 ENTER 3.03 GSB 1  => 2.34
+wait: 1
+keys: R/S  => 5.17
+wait: 1
+keys: R/S  => 7.43
+wait: 1
+keys: 0.072 ENTER 0.231 ENTER 0.409 GSB 2  => 4.40

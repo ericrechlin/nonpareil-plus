@@ -1,0 +1,41 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Civil Engineering 00029-90012, page 1 (PDF page 5): example 1, I = 60 in^4 -> I, J, A, d; example 2, d = 10 cm -> I, J, A, d. The book gives no display format; f FIX 2 is set only to show the printed two decimals.
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's 19C tape (page 1, PDF page 5) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints
+# keys, not results, so each *** result is a PRTx press.
+keys: f GSB 2
+switch: 2 2
+keys: 60 GSB 1  => 60.00
+keys: PRTx
+wait: 1
+keys: R↓  => 120.00
+keys: PRTx
+keys: R↓  => 27.46
+keys: PRTx
+keys: R↓  => 5.91
+keys: PRTx
+keys: 10 GSB 4  => 490.87
+keys: PRTx
+wait: 1
+keys: R↓  => 981.75
+keys: PRTx
+keys: R↓  => 78.54
+keys: PRTx
+keys: R↓  => 10.00
+keys: PRTx
+print: 60.00 GSB1
+print: 60.00 ***
+print: R↓
+print: 120.00 ***
+print: R↓
+print: 27.46 ***
+print: R↓
+print: 5.91 ***
+print: 10.00 GSB4
+print: 490.87 ***
+print: R↓
+print: 981.75 ***
+print: R↓
+print: 78.54 ***
+print: R↓
+print: 10.00 ***

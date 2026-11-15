@@ -1,0 +1,29 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Electrical Engineering 00029-90008, page 14 (PDF page 18): resistive delta 1 = 2386.2, k = 45.75, 2 = 86.52 -> wye a = 43.35, m = 81.98, b = 1.57. The book says only "choose an appropriate display format"; its printed values are FIX 2, so f FIX 2 is set to show the printed digits.
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+# The book's 19C tape (page 14 (PDF page 18)) is NORM mode; NORM prints keys, not results, so each *** result is a PRTx press; the tape does not show FIX2; the GSB 1 / GSB 2 flag outputs are not printed on the tape.
+switch: 2 2
+keys: 2386.2 ENTER↑ 45.75 ENTER↑ 86.52 GSB 1  => 0.00
+wait: 1
+keys: GSB 2  => 1.00
+wait: 1
+keys: GSB 4  => 43.35
+keys: PRTx
+wait: 1
+keys: R/S  => 81.98
+keys: PRTx
+wait: 1
+keys: R/S  => 1.57
+keys: PRTx
+wait: 1
+print: 2386.20 ENT↑
+print: 45.75 ENT↑
+print: 86.52 GSB1
+print: GSB2
+print: GSB4
+print: 43.35 ***
+print: R/S
+print: 81.98 ***
+print: R/S
+print: 1.57 ***

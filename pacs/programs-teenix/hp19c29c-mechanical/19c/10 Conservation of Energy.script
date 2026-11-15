@@ -1,0 +1,104 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Mechanical Engineering 00029-90013, pages 36-37 (PDF pages 40-41): example 1 (100 ft water tower: base pressure, static pressure at 10 ft/s, maximum velocity, pump power), example 2 (converging passage, SI) and example 3 (reservoir 25 m, 85% efficiency, 20 m^3/s); the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits. Each GSB without a check is followed by a wait so it finishes before the next entry.
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's 19C tape (page 37, PDF page 41) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints keys, not
+# results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+keys: f GSB 2
+switch: 2 2
+keys: 25033.407 STO 5 32.17 STO 6 4632.48 STO 7
+keys: 62.4 GSB 1
+wait: 2
+keys: 100 GSB 3
+wait: 2
+keys: GSB 8  => 43.33
+keys: PRTx
+wait: 1
+keys: 10 CHS GSB 2
+wait: 2
+keys: GSB 8  => 42.66
+keys: PRTx
+wait: 1
+keys: 62.4 GSB 1
+wait: 2
+keys: 100 GSB 3
+wait: 2
+keys: GSB 6  => 80.21
+keys: PRTx
+wait: 1
+keys: 62.4 GSB 1
+wait: 2
+keys: 20 GSB 2
+wait: 2
+keys: 2 GSB 4
+wait: 2
+keys: 100 GSB 3
+wait: 2
+keys: GSB 9  => 0.14
+keys: PRTx
+wait: 1
+keys: 10000 *  => 1424.29
+keys: PRTx
+keys: 1 STO 5 STO 7 9.80665 STO 6
+keys: 735 GSB 1
+wait: 2
+keys: 3 GSB 2
+wait: 2
+keys: 3.7 GSB 3
+wait: 2
+keys: 15 CHS GSB 2
+wait: 2
+keys: GSB 8  => -52710.82
+keys: PRTx
+wait: 1
+keys: 1000 GSB 1
+wait: 2
+keys: 25 GSB 3
+wait: 2
+keys: GSB 9  => 245.17
+keys: PRTx
+wait: 1
+keys: .85 *  => 208.39
+keys: PRTx
+keys: 20 ENTER 1000 * *  => 4167826.25
+keys: PRTx
+print: 25033.407 STO5
+print: 32.17 STO6
+print: 4632.48 STO7
+print: 62.40 GSB1
+print: 100.00 GSB3
+print: GSB8
+print: 43.33 ***
+print: -10.00 GSB2
+print: GSB8
+print: 42.66 ***
+print: 62.40 GSB1
+print: 100.00 GSB3
+print: GSB6
+print: 80.21 ***
+print: 62.40 GSB1
+print: 20.00 GSB2
+print: 2.00 GSB4
+print: 100.00 GSB3
+print: GSB9
+print: 0.14 ***
+print: 10000.00 ×
+print: 1424.29 ***
+print: 1.00 STO5
+print: STO7
+print: 9.80665 STO6
+print: 735.00 GSB1
+print: 3.00 GSB2
+print: 3.70 GSB3
+print: -15.00 GSB2
+print: GSB8
+print: -52710.82 ***
+print: 1000.00 GSB1
+print: 25.00 GSB3
+print: GSB9
+print: 245.17 ***
+print: 0.85 ×
+print: 208.39 ***
+print: 20.00 ENT↑
+print: 1000.00 ×
+print: ×
+print: 4167826.25 ***

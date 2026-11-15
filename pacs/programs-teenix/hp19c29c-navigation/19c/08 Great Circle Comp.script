@@ -1,0 +1,23 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Navigation 00029-90011, page 24 (PDF page 28): example, Manila to Los Angeles great-circle latitudes at 160°34'W and 180°; FIX 4 set to show the printed 4-decimal values (the emulated 29C starts in FIX 2)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's 19C tape (page 24) is NORM mode, set after f GSB 4 = FIX 4 (which the tape does not show). NORM prints keys, not
+# results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+keys: f GSB 4
+switch: 2 2
+keys: 12.4512 ENTER 124.2006 CHS ENTER 33.4848 ENTER 120.0706 GSB 1
+wait: 3
+keys: 160.34 GSB 2  => 41.2108
+keys: PRTx
+wait: 1
+keys: 180 GSB 2  => 39.4133
+keys: PRTx
+wait: 1
+print: 12.4512 ENT↑
+print: -124.2006 ENT↑
+print: 33.4848 ENT↑
+print: 120.0706 GSB1
+print: 160.3400 GSB2
+print: 41.2108 ***
+print: 180.0000 GSB2
+print: 39.4133 ***

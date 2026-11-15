@@ -1,0 +1,74 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Mechanical Engineering 00029-90013, page 9 (PDF page 13): example slider crank, N 4800 RPM, E 0, L 7, R 2; theta 0, 15 and 225 degrees as printed (the book elides 45-180); the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's 19C tape (page 9, PDF page 13) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints keys, not
+# results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+keys: f GSB 2
+switch: 2 2
+keys: 4800 ENTER 0 ENTER 7 ENTER 2 GSB 1  => 502.65
+keys: PRTx
+wait: 1
+keys: 0 GSB 2  => 9.00
+keys: PRTx
+wait: 1
+keys: R/S  => 9.00
+keys: PRTx
+wait: 1
+keys: R/S  => 5.00
+keys: PRTx
+wait: 1
+keys: -  => 4.00
+keys: PRTx
+wait: 1
+keys: GSB 3  => 0.00
+keys: PRTx
+wait: 1
+keys: GSB 4  => -649701.96
+keys: PRTx
+wait: 1
+keys: 15 GSB 2  => 8.91
+keys: PRTx
+wait: 1
+keys: GSB 3  => -332.20
+keys: PRTx
+wait: 1
+keys: GSB 4  => -614226.44
+keys: PRTx
+wait: 1
+keys: 225 GSB 2  => 5.44
+keys: PRTx
+wait: 1
+keys: GSB 3  => 564.22
+keys: PRTx
+wait: 1
+keys: GSB 4  => 354181.29
+keys: PRTx
+print: 4800.00 ENT↑
+print: 0.00 ENT↑
+print: 7.00 ENT↑
+print: 2.00 GSB1
+print: 502.65 ***
+print: 0.00 GSB2
+print: 9.00 ***
+print: R/S
+print: 9.00 ***
+print: R/S
+print: 5.00 ***
+print: -
+print: 4.00 ***
+print: GSB3
+print: 0.00 ***
+print: GSB4
+print: -649701.96 ***
+print: 15.00 GSB2
+print: 8.91 ***
+print: GSB3
+print: -332.20 ***
+print: GSB4
+print: -614226.44 ***
+print: 225.00 GSB2
+print: 5.44 ***
+print: GSB3
+print: 564.22 ***
+print: GSB4
+print: 354181.29 ***

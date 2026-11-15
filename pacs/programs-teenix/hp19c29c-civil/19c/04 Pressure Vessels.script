@@ -1,0 +1,25 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Civil Engineering 00029-90012, page 10 (PDF page 14): example 1, basketball D = 9.3, s = 0 (unknown), P = 9, t = 1/32 -> 669.60 psi; example 2, D = 4, sc/2 = 15000/2, P = 1000, t = 0 (unknown) -> 0.13 in. 1/x is g R/S (code 15 74). The book gives no display format; f FIX 2 is set only to show the printed two decimals.
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+# The book's 19C tape (page 10, PDF page 14) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints
+# keys, not results, so each *** result is a PRTx press.
+switch: 2 2
+keys: 9.3 ENTER↑ 0 ENTER↑ 9 ENTER↑ 32 g R/S GSB 1  => 669.60
+keys: PRTx
+wait: 1
+keys: 4 ENTER↑ 15000 ENTER↑ 2 ÷ 1000 ENTER↑ 0 GSB 1  => 0.13
+keys: PRTx
+wait: 1
+print: 9.30 ENT↑
+print: 0.00 ENT↑
+print: 9.00 ENT↑
+print: 32.00 1/X
+print: GSB1
+print: 669.60 ***
+print: 4.00 ENT↑
+print: 15000.00 ENT↑
+print: 2.00 ÷
+print: 1000.00 ENT↑
+print: 0.00 GSB1
+print: 0.13 ***

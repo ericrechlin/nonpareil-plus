@@ -1,0 +1,35 @@
+model: 19c
+source: HP-19C/HP-29C Applications Book, page 88 (PDF page 90): Example 1, Simpson's rule on tabulated f(x), h = 0.25, j = 0..8 (FIX 2 set to match the printed 2-decimal outputs)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+keys: 0.25 GSB 1  => 0.25
+wait: 3
+keys: 2 R/S
+wait: 3
+keys: 2.8 R/S
+wait: 3
+keys: 3.8 R/S
+wait: 3
+keys: 5.2 R/S
+wait: 3
+keys: 7 R/S
+wait: 3
+keys: 9.2 R/S
+wait: 3
+keys: 12.1 R/S
+wait: 3
+keys: 15.6 R/S
+wait: 3
+keys: 20 R/S  => 8.00
+wait: 3
+keys: GSB 2  => 16.58
+wait: 1
+# Example 2 (page 88, PDF 90): integral 0..2pi of dx / (1 - cos x + 0.25), n = 16. The book's own keystrokes:
+# GTO 0, switch to PRGM and key in f(x) (g RAD f COS 1 x<>y - .25 + g 1/x g DEG; on the 29C RAD is g EEX, COS f 5, 1/x g R/S, DEG g CLx), switch to RUN.
+keys: GTO 0
+switch: 1 0
+keys: g EEX f 5 1 x<>y − .25 + g R/S g CLx
+switch: 1 1
+keys: 0 ENTER g . 2 × 16 GSB 3
+wait: 60
+keys:   => 8.36

@@ -1,0 +1,47 @@
+model: 19c
+source: HP-19C/HP-29C Applications Book, pages 41-43 (PDF pages 43-45): Discounted Cash Flow Analysis (NPV), examples 1-2 (FIX 2 set to match the printed 2-decimal outputs; unchecked GSBs get a wait so the next key does not land on a running program)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+keys: 70000 GSB 1
+wait: 5
+keys: 13.75 GSB 2
+wait: 5
+keys: 14000 GSB 4  => -57692.31
+wait: 1
+keys: 11000 GSB 4  => -49190.92
+wait: 1
+keys: 3 GSB 3
+wait: 5
+keys: 10000 GSB 4  => -31172.57
+wait: 1
+keys: 9100 GSB 4  => -26971.76
+wait: 1
+keys: 2 GSB 3
+wait: 5
+keys: 9000 GSB 4  => -20108.39
+wait: 1
+keys: GSB 5  => 8.00
+wait: 1
+keys: 4500 GSB 4  => -18696.99
+wait: 1
+keys: 71000 GSB 4  => 879.93
+wait: 1
+keys: 0 GSB 1
+wait: 5
+keys: 15 GSB 2
+wait: 5
+keys: 533 GSB 4
+wait: 5
+keys: 948 GSB 4
+wait: 5
+keys: 1375 GSB 4
+wait: 5
+keys: 1815 GSB 4
+wait: 5
+keys: 2270 GSB 4  => 4250.71
+wait: 1
+keys: 0 GSB 1
+wait: 5
+keys: 5 GSB 3
+wait: 5
+keys: 1310 GSB 4  => 4391.32

@@ -1,0 +1,23 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Navigation 00029-90011, page 27 (PDF page 31): example, Baltimore to Bordeaux limited to 47°N; FIX 4 set to show the printed 4-decimal values
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's 19C tape (page 27) is NORM mode, set after f GSB 4 = FIX 4 (which the tape does not show). NORM prints keys, not
+# results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+keys: f GSB 4
+switch: 2 2
+keys: 36.5742 ENTER 75.4212 ENTER 45.3906 ENTER 1.2948 GSB 1
+wait: 3
+keys: 47 GSB 2  => 30.1607
+keys: PRTx
+wait: 1
+keys: R/S  => 18.5653
+keys: PRTx
+wait: 1
+print: 36.5742 ENT↑
+print: 75.4212 ENT↑
+print: 45.3906 ENT↑
+print: 1.2948 GSB1
+print: 47.0000 GSB2
+print: 30.1607 ***
+print: R/S
+print: 18.5653 ***

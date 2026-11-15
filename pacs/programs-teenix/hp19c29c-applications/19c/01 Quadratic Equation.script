@@ -1,0 +1,21 @@
+model: 19c
+source: HP-19C/HP-29C Applications Book, pages 8-9 (PDF pages 10-11): Quadratic Equation, examples 1-3 (FIX 2 set to match the printed 2-decimal outputs)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+keys: 1 ENTER 1 ENTER 6 CHS GSB 1  => 6.25
+wait: 1
+keys: R/S  => 2.00
+wait: 1
+keys: R/S  => -3.00
+wait: 1
+keys: 2 ENTER 3 CHS ENTER 5 GSB 1  => -1.94
+wait: 1
+keys: R/S  => 0.75
+wait: 1
+keys: R/S  => 1.39
+wait: 1
+keys: 9.81 CHS ENTER 2 / 20 ENTER 2 GSB 1  => 4.56
+wait: 1
+keys: R/S  => -0.10
+wait: 1
+keys: R/S  => 4.18

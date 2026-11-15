@@ -1,0 +1,12 @@
+model: 19c
+source: HP-19C/HP-29C Applications Book, page 163 (PDF page 165): Example 1, intersection of the vertical line through (0, 0), (0, 50) with the 45° line through (10, 20) (FIX 2 set first to match the printed 2-decimal outputs; DEG is the power-on mode; the book's "9.9999999+99 (Neglect)" overflow output of GSB 1 is not checked)
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+keys: 90 STO . 0  => 90.00
+keys: 0 ENTER ENTER STO 0 50 GSB 1
+wait: 5
+keys: 10 ENTER 20 ENTER 45 GSB 4  => 10.00
+wait: 1
+keys: GSB 5  => 0.00
+wait: 1
+keys: R/S  => 10.00

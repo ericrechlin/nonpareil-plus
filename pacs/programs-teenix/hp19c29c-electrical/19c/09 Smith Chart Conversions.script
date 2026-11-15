@@ -1,0 +1,46 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Electrical Engineering 00029-90008, pages 30-31 (PDF pages 34-35): 1. 6 dB SWR -> sigma 2.00; 2. 7 dB return loss -> SWR 8.35 (GSB 3, GSB 6, GSB 2); 3. Z0 = 50, Z = 62 at 37 deg -> rho 0.35, phi 70.19; 4. Z0 = 72, Gamma = .5 at 7 deg -> Z 212.50, theta 9.23 (DEG mode, the power-on default). The book says only "choose an appropriate display format"; its printed values are FIX 2, so f FIX 2 is set to show the printed digits.
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+# The book's 19C tape (page 31 (PDF page 35)) is NORM mode; NORM prints keys, not results, so each *** result is a PRTx press; the tape does not show FIX2.
+switch: 2 2
+keys: 6 GSB 4  => 2.00
+keys: PRTx
+wait: 1
+keys: 7 GSB 3
+wait: 3
+keys: GSB 6
+wait: 3
+keys: GSB 2  => 8.35
+keys: PRTx
+wait: 1
+keys: 50 STO 1 37 ENTER↑ 62 GSB 8  => 0.35
+keys: PRTx
+wait: 1
+keys: R/S  => 70.19
+keys: PRTx
+wait: 1
+keys: 72 STO 1 7 ENTER↑ .5 GSB 7  => 212.50
+keys: PRTx
+wait: 1
+keys: R/S  => 9.23
+keys: PRTx
+wait: 1
+print: 6.00 GSB4
+print: 2.00 ***
+print: 7.00 GSB3
+print: GSB6
+print: GSB2
+print: 8.35 ***
+print: 50.00 STO1
+print: 37.00 ENT↑
+print: 62.00 GSB8
+print: 0.35 ***
+print: R/S
+print: 70.19 ***
+print: 72.00 STO1
+print: 7.00 ENT↑
+print: 0.50 GSB7
+print: 212.50 ***
+print: R/S
+print: 9.23 ***

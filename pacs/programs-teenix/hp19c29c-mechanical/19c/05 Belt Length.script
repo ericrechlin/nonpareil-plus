@@ -1,0 +1,57 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Mechanical Engineering 00029-90013, page 17 (PDF page 21): example 1 (three pulleys, L 66.53) and example 2 (polyline (0,0) (1.5,7) (3.2,-6) (0,0.5) (0,0), L 28.01); GSB 1 shows 1.00 per the user instructions on page 18 (PDF page 22); the book's tape is in FIX 2, so f FIX 2 is keyed first to show the printed digits. Each GSB 2 is followed by a wait so it finishes before the next entry.
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+# The book's 19C tape (page 17, PDF page 21) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints keys, not
+# results (owner's handbook: answers print only when you press PRINT x), so each *** result is a PRTx press.
+keys: f GSB 2
+switch: 2 2
+keys: 4 GSB 1  => 1.00
+wait: 1
+keys: 8 CHS ENTER 15 ENTER 1.5 GSB 2
+wait: 20
+keys: 9 ENTER 16 ENTER 1 GSB 2
+wait: 20
+keys: 0 ENTER 0 ENTER 4 GSB 2
+wait: 20
+keys: GSB 3  => 66.53
+keys: PRTx
+wait: 1
+keys: 0 GSB 1  => 1.00
+wait: 1
+keys: 1.5 ENTER 7 ENTER 0 GSB 2
+wait: 20
+keys: 3.2 ENTER 6 CHS ENTER 0 GSB 2
+wait: 20
+keys: 0 ENTER .5 ENTER 0 GSB 2
+wait: 20
+keys: 0 ENTER 0 ENTER 0 GSB 2
+wait: 20
+keys: GSB 3  => 28.01
+keys: PRTx
+print: 4.00 GSB1
+print: -8.00 ENT↑
+print: 15.00 ENT↑
+print: 1.50 GSB2
+print: 9.00 ENT↑
+print: 16.00 ENT↑
+print: 1.00 GSB2
+print: 0.00 ENT↑
+print: 0.00 ENT↑
+print: 4.00 GSB2
+print: GSB3
+print: 66.53 ***
+print: 0.00 GSB1
+print: 1.50 ENT↑
+print: 7.00 ENT↑
+print: 0.00 GSB2
+print: 3.20 ENT↑
+print: -6.00 ENT↑
+print: 0.00 GSB2
+print: 0.00 ENT↑
+print: 0.50 ENT↑
+print: 0.00 GSB2
+print: 0.00 ENT↑
+print: 0.00 ENT↑
+print: 0.00 GSB2
+print: GSB3
+print: 28.01 ***

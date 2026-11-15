@@ -1,0 +1,29 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Civil Engineering 00029-90012, page 26 (PDF page 30): example 1, 0 fixed ends, P = 15000, E = 30e6, I = 0 (unknown), l = 8 -> I = 3.24-03; example 2, 1 fixed end, P = 0 (unknown), E = 30e6, I = 700, l = 480 -> P = 224893.33. The book gives no display format; f FIX 2 is set only to show the printed two decimals (FIX 2 shows 0.00324 in scientific form, as printed "3.24-03"; the check uses the display's own spacing).
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+# The book's 19C tape (page 26, PDF page 30) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints
+# keys, not results, so each *** result is a PRTx press.
+switch: 2 2
+keys: 0 GSB 1
+wait: 3
+keys: 15000 ENTER↑ 30 EEX 6 ENTER↑ 0 ENTER↑ 8 GSB 2  => 3.24     -03
+keys: PRTx
+wait: 1
+keys: 1 GSB 1
+wait: 3
+keys: 0 ENTER↑ 30 EEX 6 ENTER↑ 700 ENTER↑ 480 GSB 2  => 224893.33
+keys: PRTx
+wait: 1
+print: 0.00 GSB1
+print: 15000.00 ENT↑
+print: 30.+06 ENT↑
+print: 0.00 ENT↑
+print: 8.00 GSB2
+print: 3.24-03 ***
+print: 1.00 GSB1
+print: 0.00 ENT↑
+print: 30.+06 ENT↑
+print: 700.00 ENT↑
+print: 480.00 GSB2
+print: 224893.33 ***

@@ -1,0 +1,58 @@
+model: 19c
+source: HP-19C/HP-29C Solutions: Civil Engineering 00029-90012, page 13 (PDF page 17): ri = 1, ro = 2, Pi = 10000, Po = 150; sr and st at r = 1.00, 1.25, 1.75, 2.00. The book gives no display format; f FIX 2 is set only to show the printed two decimals.
+source: the HP-29C script of the same example, translated key by key to the 19C keyboard by tools/teenix_19c_scripts.py
+keys: f GSB 2
+# The book's 19C tape (page 13, PDF page 17) is NORM mode, set after FIX 2 (which the tape does not show). NORM prints
+# keys, not results, so each *** result is a PRTx press. The book's X-exchange-Y glyph is written as the emulator's X⇄Y.
+switch: 2 2
+keys: 1 GSB 1
+wait: 1
+keys: 2 ENTER↑ 150 ENTER↑ 1 ENTER↑ 10000 R/S  => -10000.00
+keys: PRTx
+wait: 1
+keys: x≷y  => 16266.67
+keys: PRTx
+keys: 1.25 GSB 1
+wait: 1
+keys: R/S  => -5272.00
+keys: PRTx
+wait: 1
+keys: x≷y  => 11538.67
+keys: PRTx
+keys: 1.75 GSB 1
+wait: 1
+keys: R/S  => -1155.10
+keys: PRTx
+wait: 1
+keys: x≷y  => 7421.77
+keys: PRTx
+keys: 2 GSB 1
+wait: 1
+keys: R/S  => -150.00
+keys: PRTx
+wait: 1
+keys: x≷y  => 6416.67
+keys: PRTx
+print: 1.00 GSB1
+print: 2.00 ENT↑
+print: 150.00 ENT↑
+print: 1.00 ENT↑
+print: 10000.00 R/S
+print: -10000.00 ***
+print: X⇄Y
+print: 16266.67 ***
+print: 1.25 GSB1
+print: R/S
+print: -5272.00 ***
+print: X⇄Y
+print: 11538.67 ***
+print: 1.75 GSB1
+print: R/S
+print: -1155.10 ***
+print: X⇄Y
+print: 7421.77 ***
+print: 2.00 GSB1
+print: R/S
+print: -150.00 ***
+print: X⇄Y
+print: 6416.67 ***
