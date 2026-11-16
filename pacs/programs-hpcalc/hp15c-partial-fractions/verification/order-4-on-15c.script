@@ -1,0 +1,15 @@
+model: 15c
+source: Pepin Torres, Partial Fraction Expansion for HP15c CE, pages 1-2 (member pf-users-guide.pdf): Matrix A (2 x N: row 1 the numerator, A[1,1] = 0; row 2 the poles, repeated ones together), GSB A, result in Matrix B, repeated poles in ascending order
+source: this script records the original 15C (64 registers), which gives Error 10 even at order 4 (order-4-on-15c.log): the program, its data registers and matrix A need more. In 0.16 our 15C-192 gave Error 10 too; that was its power-on partition (DIM (i) 94), not its size. With 19 DIM (i), as the CE sets on entering its 15.2 mode, the guide's fifth-order example runs on the Max firmware (../01 Partial Fraction Expansion.script; CTest voyager-firmware also checks order 7, and order 4 on the CE firmware)
+source: checked instead within the 15C's order-4 limit, worked independently: (s+5)/((s-4)(s+2)(s-1)^2) = (1/6)/(s-4) - (1/18)/(s+2) - (1/9)/(s-1) - (2/3)/(s-1)^2 (recombined, equal)
+keys: 2 ENTER 4 f SIN A
+keys: f CHS 1 f RCL
+keys: 0 STO A 0 STO A 1 STO A 5 STO A
+keys: 4 STO A 2 CHS STO A 1 STO A 1 STO A
+keys: f RCL GSB A
+wait: 900
+keys: f CHS 1 f RCL RCL B  => 0.1667
+keys: RCL B  => -0.0556
+keys: RCL B  => -0.1111
+keys: RCL B  => -0.6667
+keys: f RCL
