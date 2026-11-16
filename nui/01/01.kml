@@ -1,0 +1,97 @@
+# HP-01 skin for the Nonpareil native port.
+# Generated art (tools/make_hp01_skin.py), not a photograph. Layout, colours
+# and legends follow the keyboard figure in the HP-01 Owner's Guide
+# (00001-90001 Rev. C, May 1977, p. 7) and its Keyboard Summary (pp. 8-9).
+
+global
+	title "01 Calculator Watch"
+	author "Nonpareil native port"
+	model "01"
+	image "hp01-background.png"
+	color 0 21 9 11
+end
+
+display
+	offset 53 26
+	size 360 64
+
+	color 0 16 10 10
+	color 1 16 10 10
+	color 2 255 54 36
+
+	digits 9
+		size 40 64
+		offset 0 0
+	end
+
+	segments
+		image "hp01-segments.png" offset 0 0 size 320 512
+		segment 'a' color 255 0 0  end
+		segment 'b' color 0 255 0  end
+		segment 'c' color 0 0 255  end
+		segment 'd' color 255 255 0  end
+		segment 'e' color 255 0 255  end
+		segment 'f' color 0 255 255  end
+		segment 'g' color 255 128 0  end
+		segment 'o' color 255 0 128  end
+		segment 'q' color 128 128 255  end
+	end
+end
+
+	scancode "r"  map 0 62 end
+	scancode "0"  map 0 15 end
+	scancode "1"  map 0 14 end
+	scancode "2"  map 0 12 end
+	scancode "3"  map 0 11 end
+	scancode "4"  map 0 9 end
+	scancode "s"  map 0 60 end
+	scancode "period"  map 0 54 end
+	scancode "5"  map 0 7 end
+	scancode "6"  map 0 6 end
+	scancode "7"  map 0 4 end
+	scancode "8"  map 0 3 end
+	scancode "9"  map 0 1 end
+	scancode "c"  map 0 57 end
+	scancode "semicolon"  map 0 55 end
+	scancode "plus"  map 0 31 end
+	scancode "minus"  map 0 30 end
+	scancode "asterisk"  map 0 28 end
+	scancode "slash"  map 0 27 end
+	scancode "equal"  map 0 25 end
+	scancode "p"  map 0 59 end
+	scancode "d"  map 0 52 end
+	scancode "question"  map 0 39 end
+	scancode "a"  map 0 38 end
+	scancode "asciicircum"  map 0 36 end
+	scancode "m"  map 0 35 end
+	scancode "percent"  map 0 33 end
+	scancode "t"  map 0 51 end
+
+button 62  image "key_62.png"  offset 32 154  end
+button 15  image "key_15.png"  offset 94 158  end
+button 14  image "key_14.png"  offset 152 158  end
+button 12  image "key_12.png"  offset 210 158  end
+button 11  image "key_11.png"  offset 268 158  end
+button 9  image "key_9.png"  offset 326 158  end
+button 60  image "key_60.png"  offset 380 154  end
+button 54  image "key_54.png"  offset 36 218  end
+button 7  image "key_7.png"  offset 94 218  end
+button 6  image "key_6.png"  offset 152 218  end
+button 4  image "key_4.png"  offset 210 218  end
+button 3  image "key_3.png"  offset 268 218  end
+button 1  image "key_1.png"  offset 326 218  end
+button 57  image "key_57.png"  offset 384 218  end
+button 55  image "key_55.png"  offset 36 290  end
+button 31  image "key_31.png"  offset 94 290  end
+button 30  image "key_30.png"  offset 152 290  end
+button 28  image "key_28.png"  offset 210 290  end
+button 27  image "key_27.png"  offset 268 290  end
+button 25  image "key_25.png"  offset 326 290  end
+button 59  image "key_59.png"  offset 384 290  end
+button 52  image "key_52.png"  offset 36 350  end
+button 39  image "key_39.png"  offset 94 350  end
+button 38  image "key_38.png"  offset 152 350  end
+button 36  image "key_36.png"  offset 210 350  end
+button 35  image "key_35.png"  offset 268 350  end
+button 33  image "key_33.png"  offset 326 350  end
+button 51  image "key_51.png"  offset 384 350  end
