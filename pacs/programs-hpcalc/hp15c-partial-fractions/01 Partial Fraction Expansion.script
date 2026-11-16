@@ -1,0 +1,16 @@
+model: 15c-192
+source: Pepin Torres, Partial Fraction Expansion for HP15c CE, pages 1-2 (member pf-users-guide.pdf): Matrix A (2 x N: row 1 the numerator, A[1,1] = 0; row 2 the poles, repeated ones together), GSB A, result in Matrix B, repeated poles in ascending order; "For 15.2 mode, the largest denominator order is 7"
+source: the guide's example, A = [[0 0 0 1 5] [4 -2 1 1 1]]: B = 0.055555 0.0185185 -0.074074 -0.11111 -.6666; 19 DIM (i) first (the listing's note)
+keys: 19 f SIN COS
+keys: 2 ENTER 5 f SIN A
+keys: f CHS 1 f RCL
+keys: 0 STO A 0 STO A 0 STO A 1 STO A 5 STO A
+keys: 4 STO A 2 CHS STO A 1 STO A 1 STO A 1 STO A
+keys: f RCL GSB A
+wait: 900
+keys: f CHS 1 f RCL RCL B  => 0.0556
+keys: RCL B  => 0.0185
+keys: RCL B  => -0.0741
+keys: RCL B  => -0.1111
+keys: RCL B  => -0.6667
+keys: f RCL

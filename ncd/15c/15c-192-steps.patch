@@ -1,0 +1,15 @@
+# HP-15C-192 ("Max", the CE's 15.2 mode): GTO CHS nnn reaches every program line.
+#
+# The memory-size patches (15c-192.patch) let program memory grow past the original
+# 448 lines, but kept the original ROM's limit test on the line number in GTO CHS nnn:
+# 0x0b6e-0x0b72 is "ldi 349; c=c+1 xs; ? a<c x; ?nc goto", which compares nnn with 449
+# (decimal) and raises Error 4 above 448. On Nonpareil's 15C-192 with a 512-line program,
+# GTO CHS 448 works and GTO CHS 449 and 500 gave Error 4.
+#
+# HP's own 15.2 mode NOPs the test (both words 000). These are the two words of HP's
+# 15.2-mode image, from the HP 15c CE firmware (ncd/15c/README.md: file, version, URL,
+# SHA-256), that are not in 15c-192.patch and run on Nonpareil's Nut core. HP's
+# CE-only words are left out (README.md). Checked by tests/voyager_firmware.script
+# (CTest voyager-firmware).
+0b71:000
+0b72:000

@@ -1,0 +1,56 @@
+# HP-15C CE, default mode (99 registers, 672 program lines): HP's words, from the
+# CE firmware's default-mode image, applied over 15c.rom.
+#
+# Source: HP 15c CE firmware 'HP_IAR_USB 120ms.bin' (checksum 0A0Ah), image 1 at file
+# offset 0x180, 16-bit little-endian Nut words; see ncd/15c/README.md for the file,
+# URL, SHA-256 and HP's permission. Every word of image 1 that differs from 15c.rom is
+# here, except:
+#   0d7b (HP 018), 13ba (HP 118): the CE's pause opcodes, in place of the 'lc 8' delay
+#     loops (stock 210); the CE runs its Nut code faster than the original, Nonpareil
+#     at the original speed, so the stock loops give the original's timing.
+#   3390 (HP 1dc for stock 3cc, the '? kb' after 'clr kb' in a keyboard loop) and
+#     33e6 (HP 3ac for stock 17a, 'a=a+1 m'): words for the CE's own hardware; 3ac is
+#     the word tools/import_16c_extended.py reverts in the 16C's CE port.
+#   13f9-13fd, 23f7-23fc (stock 000): CE routines that no Nut instruction reaches; the
+#     CE's ARM side calls them (mode switching).
+# Nonpareil keeps the stock words there. Not added: ROM checksum words. The CE's
+# image fails the original ON/x self-test, and the CE Owner's Handbook says so: 'Error 9:
+# Service. An incompatible self-test from the original HP-15C was attempted. This error
+# can be ignored.' Nonpareil shows the same Error 9.
+#
+# Checked by tests/voyager_firmware.script (CTest voyager-firmware) and
+# tests/voyager_selftest.c.
+
+# memory size: the register base and its uses, the 15C-192 patch sites with the 99-register constants
+0356:0a0
+035f:290
+0361:2d0
+0be9:0a0
+2644:2d0
+2965:0a0
+2968:0b0
+296e:0a1
+2971:0a2
+2975:0a3
+2a3d:09b
+2a4a:0a0
+
+# GTO CHS nnn line limit: 672 (stock 448), "ldi 373; c=c+c xs" for "ldi 349; c=c+1 xs"
+0b6f:373
+0b70:1f6
+
+# MEM display, the same words as the 15C-192 patch (J-F Garnier's MEM fix)
+273f:3cd
+2740:0dc
+2741:03b
+2744:000
+37f3:1c6
+37f4:016
+37f5:381
+37f6:0cc
+37f7:260
+37f8:03c
+37f9:2f6
+37fa:360
+37fb:276
+37fc:3e0
