@@ -1,0 +1,6 @@
+# Published NAV1 printed page [10]; scan-checked keystrokes: 200 A 10 B 18 C 0 D -> 16.19 knots.
+# It computes speed and never runs the pitch branch (printed step 56, KEYS ÷ / CODE +): that step is
+# settled by the manual's formula on the constructed case NAV1-04A.formula.examples.
+card pacs/cards-hp65-navigation/NAV1-04A.prog
+keys 73 82 82 11 72 82 12 72 53 13 82 14
+expect 16.19

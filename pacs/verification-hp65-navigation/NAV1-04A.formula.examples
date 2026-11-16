@@ -1,0 +1,9 @@
+# CONSTRUCTED, not published: the pitch round trip that runs printed step 56 (the pitch branch).
+# Worked independently from the p10 equation Speed = RPM x pitch x 60 x (1 - slip) / 6076:
+# 200 RPM, pitch 9'3" (keyed 9.03 = 9.25 ft), 18% slip -> 200 x 9.25 x 60 x 0.82 / 6076 = 14.98 knots;
+# that speed solved back for the pitch -> 9.25 ft, output in FF.II as 9 + 0.25 x .12 = 9.03.
+card pacs/cards-hp65-navigation/NAV1-04A.prog
+keys 73 82 82 11 54 83 82 74 12 72 53 13 82 14
+expect 14.98
+keys 14 82 12
+expect 9.03

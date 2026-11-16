@@ -1,0 +1,13 @@
+card scratch/EE2-10A-CODE-STO4.prog
+# Published example p40: 3 A, 2 B -> 0.33; .3 C -> 1.11; R/S -> 0.30; .5 D -> 1.67
+keys 74 11 73 12
+expect 0.33
+keys 83 74 13
+expect 1.11
+keys 84
+expect 0.30
+keys 83 63 14
+expect 1.67
+# Constructed (not published), unresolved lines: BW 2 ENTER V_d .5 E -> 0.5 x 1.5 x tau x 2 = 0.50
+keys 73 41 83 63 15
+expect 0.50

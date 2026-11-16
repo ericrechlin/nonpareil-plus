@@ -1,0 +1,9 @@
+card scratch/NAV1-04A-CODE-plus.prog
+# Published example (p10): 200 RPM, pitch 10 ft (10.00), 18 % slip -> speed 16.19 knots
+keys 73 82 82 11 72 82 12 72 53 13 82 14
+expect 16.19
+# Round trip, worked independently: pitch 9.03 (9.25 ft) -> speed 14.98; that speed -> pitch 9.03
+keys 54 83 82 74 12 82 14
+expect 14.98
+keys 14 82 12
+expect 9.03

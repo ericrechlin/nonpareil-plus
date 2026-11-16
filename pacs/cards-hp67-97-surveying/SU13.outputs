@@ -1,0 +1,37 @@
+# Surveying Pac PDF pages 86-87 (manual 13-01/13-02): Azimuth of the Sun example, all printed values.
+# Step 168 (no instruction printed) is settled as "-": see evidence/SU13-step168/README.md.
+# COR and DIF are published as "-.0249" / "-0.7600"; the compact paper/display form is -0.0249.
+setup SU13.setup
+observe a 3749.5000 3749.5000***
+setup SU13.tz
+observe b 5.0000,-0.0249 5.0000***,-0.0249***
+setup SU13.tp
+observe c 66.0000,28.5800 66.0000***,28.5800***
+setup SU13.dec
+observe A 1423.6000,-0.7600 1423.6000***,-0.7600***
+setup SU13.s1.ha
+observe B 77.5333 77.5333***
+setup SU13.s1.t
+observe D 16.3330 16.3330***
+setup SU13.s1.za
+observe E -62.1237,266.3447,188.4114 -62.1237***,266.3447***,188.4114***
+setup SU13.s2.ha
+observe C 258.1701 258.1701***
+setup SU13.s2.t
+observe D 16.3546 16.3546***
+setup SU13.s2.za
+observe E -297.2116,266.5551,188.3850 -297.2116***,266.5551***,188.3850***
+setup SU13.s3.ha
+observe B 78.3344 78.3344***
+setup SU13.s3.t
+observe D 16.3730 16.3730***
+setup SU13.s3.za
+observe E -62.5920,267.1224,188.3840 -62.5920***,267.1224***,188.3840***
+setup SU13.s4.ha
+observe C 258.5002 258.5002***
+setup SU13.s4.t
+observe D 16.3905 16.3905***
+setup SU13.s4.za
+observe E -296.4214,267.2709,188.3707 -296.4214***,267.2709***,188.3707***
+observe e 267.0232,188.3857 267.0232***,188.3857***
+final 188.3857 188.3857

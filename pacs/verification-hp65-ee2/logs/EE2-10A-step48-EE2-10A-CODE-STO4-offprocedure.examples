@@ -1,0 +1,12 @@
+# off-procedure (B, C, R/S, D, then E)
+card scratch/EE2-10A-CODE-STO4.prog
+keys 74 11 73 12
+expect 0.33
+keys 83 74 13
+expect 1.11
+keys 84
+expect 0.30
+keys 83 63 14
+expect 1.67
+keys 73 41 83 63 15
+expect 0.50

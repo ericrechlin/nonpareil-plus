@@ -1,0 +1,1227 @@
+{
+  "programs": [
+    {
+      "id": "NAV1-01A",
+      "number": 1,
+      "title": "Length Conversions",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        106
+      ],
+      "manual_example_pages": [
+        4
+      ],
+      "sides": [
+        {
+          "id": "NAV1-01A",
+          "manual_printed_page": 106,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-01A.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-01A.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-01A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 84,
+          "trailing_nops_omitted": 16
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-01A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-01A.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 7,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-01A.examples": "37bc2f092bb61b88e98482a46a02d713d01ba5531e1ff2d5b58ba97a86825b08",
+        "pacs/cards-hp65-navigation/NAV1-01A.prog": "81a5b4b2f1febb64cf9aef15126ecb6a0268cd9d0aa74e0a9f50e85fc317e8e9",
+        "pacs/verification-hp65-navigation/NAV1-01A.listing.json": "d0945c0119840f65694e2eb60e26e9db37d059023c6cc19be560a667601ea051",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-01A.transcription.txt": "1f7482805fbdccc6a6425a375618a7cc4c2d1567202e5af3d05222b246a01b3b"
+      }
+    },
+    {
+      "id": "NAV1-02A",
+      "number": 2,
+      "title": "Speed, Time, and Distance",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        107
+      ],
+      "manual_example_pages": [
+        6,
+        7
+      ],
+      "sides": [
+        {
+          "id": "NAV1-02A",
+          "manual_printed_page": 107,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-02A.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-02A.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-02A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 56,
+          "trailing_nops_omitted": 44
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-02A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-02A.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-02A.examples": "28f165e229f31803e32f7453f2409117d866bd4df0dff27e9ab8339200ca5055",
+        "pacs/cards-hp65-navigation/NAV1-02A.prog": "ad9a1a355dd7bc936d2f4b80c05c7a7866de987423f7870e464325e5cebe6098",
+        "pacs/verification-hp65-navigation/NAV1-02A.listing.json": "2df98e311d67c03a9306b1732d856e582f615c90d7b7736975cf9ba2d6d08032",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-02A.transcription.txt": "1133a92817b6a068bdf5796884a0a5394ef8a0dc8f52c6004f49964f5825f7ef"
+      }
+    },
+    {
+      "id": "NAV1-03A",
+      "number": 3,
+      "title": "Time-Arc Conversion",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        108
+      ],
+      "manual_example_pages": [
+        8
+      ],
+      "sides": [
+        {
+          "id": "NAV1-03A",
+          "manual_printed_page": 108,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-03A.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-03A.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-03A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 95,
+          "trailing_nops_omitted": 5
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-03A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-03A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-03A.examples": "fcd6b94cc63e550aa1f4ba2b9a56f3ae61f93e06ea70ec068f09cb5542324c1c",
+        "pacs/cards-hp65-navigation/NAV1-03A.prog": "7a6d3273618f786de1e7acbabb9d605006ae3903c4f9cff847f71827eea0c7ef",
+        "pacs/verification-hp65-navigation/NAV1-03A.listing.json": "37494d8fbcbc9c84f43cf7488cbbfe38c0d12bad787609004fc06d790b7ff6ab",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-03A.transcription.txt": "afbf80e7bc191558c23d4c1b4ec49597f9ed94072ca277cf1d377f2f7a83c5f0"
+      }
+    },
+    {
+      "id": "NAV1-04A",
+      "number": 4,
+      "title": "Propeller Slip",
+      "status": "settled-manual-formula",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        109
+      ],
+      "manual_example_pages": [
+        10
+      ],
+      "sides": [
+        {
+          "id": "NAV1-04A",
+          "manual_printed_page": 109,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-04A.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-04A.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-04A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "formula_settlement": [
+        {
+          "side": "NAV1-04A",
+          "step": 58,
+          "printed_code": "61",
+          "printed_keys_code": "81",
+          "use": "code",
+          "formula": "p10 Note 2: a pitch output such as 8.12 (8'12\") is to be read as 9'0\", i.e. the output is INT + FRAC x .12, the inverse of B's input INT + FRAC ÷ .12; this needs + (CODE 61)",
+          "constructed_scenario": "NAV1-04A.formula.examples",
+          "rejected": "÷ (KEYS, 81): the constructed round trip 200 RPM, pitch 9.03, 18% slip -> 14.98 knots -> pitch gives 300.00 instead of 9.03; the published 16.19 passes with either reading"
+        }
+      ],
+      "conflict_evidence": "pacs/verification-hp65-navigation/logs/NAV1-04A-conflict-runs.log",
+      "scenario": "pacs/verification-hp65-navigation/NAV1-04A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-04A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 1,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-04A.examples": "0244786b490ac607f0aea2f1f6c99ce1a496332dba5970443b9ade2865b59c7a",
+        "pacs/cards-hp65-navigation/NAV1-04A.prog": "3178949b0702d6c4c02332d4f577e91316809bfc901448d4f188c0050ea5abda",
+        "pacs/verification-hp65-navigation/NAV1-04A.listing.json": "78c51023d20a1982aad1faa4fbaed7cc597309710ca158b8ba19096ef6f9b861",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-04A.transcription.txt": "93b187f3c6b817fdc6eceaef5366d40def7d4070aaea513f51574fe0d43617fb",
+        "pacs/verification-hp65-navigation/NAV1-04A.formula.examples": "548dbf6e8b1d0fdb24c4664f40c88500d63ccb8731fca06d3401e4c4559bd854",
+        "pacs/verification-hp65-navigation/logs/NAV1-04A-conflict-runs.log": "8045a84f17e2329e2c28948c1fe29fd4c6ea3d6f330fbd5d9bd3a1018ec75753"
+      }
+    },
+    {
+      "id": "NAV1-05A",
+      "number": 5,
+      "title": "Fuel Consumption",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        110
+      ],
+      "manual_example_pages": [
+        13
+      ],
+      "sides": [
+        {
+          "id": "NAV1-05A",
+          "manual_printed_page": 110,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-05A.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-05A.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-05A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 64,
+          "trailing_nops_omitted": 36
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-05A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-05A.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 5,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-05A.examples": "7028919a8a428f3636b69e93bc74322ce1c7b5d12d5c442a564f22f41184b855",
+        "pacs/cards-hp65-navigation/NAV1-05A.prog": "b4a4f50268bcc030f5e559c669930d5b26fc2fb27c890318f79b50f50b5297f2",
+        "pacs/verification-hp65-navigation/NAV1-05A.listing.json": "3e1d80547a0a70250ee5da5fb77905f0fa3cf54390319c19b4d4464f5eb22ec2",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-05A.transcription.txt": "622f07b2c61d9dbf2382246438d11357e059086ae2f86f6e3639a8c56adbcc9c"
+      }
+    },
+    {
+      "id": "NAV1-06A",
+      "number": 6,
+      "title": "Distance to or Beyond Horizon",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        111
+      ],
+      "manual_example_pages": [
+        18
+      ],
+      "sides": [
+        {
+          "id": "NAV1-06A",
+          "manual_printed_page": 111,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-06A.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-06A.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-06A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 91,
+          "trailing_nops_omitted": 9
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-06A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-06A.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 5,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-06A.examples": "72593d7d2f81405fdcfb56606ff57636fa36a0fa6aa7ecbd4b1c2508848199e7",
+        "pacs/cards-hp65-navigation/NAV1-06A.prog": "8db035196d9c3727d326dd4808c3b01f347478ed0e40aeb1285febf9df736707",
+        "pacs/verification-hp65-navigation/NAV1-06A.listing.json": "6d56d96cce5d45001380b6e79e85da7c0adf34f3f73792b569db0271d7adc59c",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-06A.transcription.txt": "0ef3c96097fb83010a9cd0f99c6f2577ba9ba326e89700dba1391231d3ac8aa8"
+      }
+    },
+    {
+      "id": "NAV1-07A",
+      "number": 7,
+      "title": "Distance by Horizon Angle and Distance Short of Horizon",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        112
+      ],
+      "manual_example_pages": [
+        20,
+        22
+      ],
+      "sides": [
+        {
+          "id": "NAV1-07A",
+          "manual_printed_page": 112,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-07A.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-07A.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-07A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 81,
+          "trailing_nops_omitted": 19
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-07A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-07A.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 5,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-07A.examples": "30ae3e030454d63bbfe1b84763088f3f7f94fbfa2b0b04918f8e07e248e57f09",
+        "pacs/cards-hp65-navigation/NAV1-07A.prog": "e5765f6ff45c4685b32eb16f3480664438c44ab58f388e21f435ab62c25139c8",
+        "pacs/verification-hp65-navigation/NAV1-07A.listing.json": "cf5ffeab653b7ab6617f2e593b335fabccff15cc7f8ad516b6f33d8372492516",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-07A.transcription.txt": "de3cf5264b6f5d82b8f4336c0b103b404a51947f5122bedb6c72ca4e7c00c163"
+      }
+    },
+    {
+      "id": "NAV1-08A",
+      "number": 8,
+      "title": "Dead Reckoning",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        113
+      ],
+      "manual_example_pages": [
+        26
+      ],
+      "sides": [
+        {
+          "id": "NAV1-08A",
+          "manual_printed_page": 113,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-08A.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-08A.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-08A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-08A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-08A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 11,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-08A.examples": "459c9fb71bfeb668123667bdf197ae64d38b15aada4f5777959dae037dee04d5",
+        "pacs/cards-hp65-navigation/NAV1-08A.prog": "92d353da551c74b130aee21684e0a12fac8ab282113ef4679fd912afdd97afd1",
+        "pacs/verification-hp65-navigation/NAV1-08A.listing.json": "20c35bfe5be5ed11b2861eb337e4da62a20e3fa972bff56c959d42e9df0e00b0",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-08A.transcription.txt": "b2b4bba073a2afeffe051e3500ac853d68191459ab6b66a84bf278e71366fb82"
+      }
+    },
+    {
+      "id": "NAV1-09A",
+      "number": 9,
+      "title": "Rhumbline Navigation",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        114
+      ],
+      "manual_example_pages": [
+        29
+      ],
+      "sides": [
+        {
+          "id": "NAV1-09A",
+          "manual_printed_page": 114,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-09A.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-09A.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-09A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-09A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-09A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-09A.examples": "d09c81ad1d5f233af954d7d413f06c0a6df6985f4f3ffb610e6a1991becf7402",
+        "pacs/cards-hp65-navigation/NAV1-09A.prog": "2e33744711c8e4e0a1791f7aaa2f91bf4e934a73c64064728b89778ae6423ce6",
+        "pacs/verification-hp65-navigation/NAV1-09A.listing.json": "c9c68f267fba30b7b2fe9ff33abc7a64b7bed1840561e55f473ea08d8dbbb8c1",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-09A.transcription.txt": "fc949bf64d4064d077fbeb71f9240ed43382920bde25c460af05ba949c970fc8"
+      }
+    },
+    {
+      "id": "NAV1-10A",
+      "number": 10,
+      "title": "Great Circle Navigation",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        115
+      ],
+      "manual_example_pages": [
+        33
+      ],
+      "sides": [
+        {
+          "id": "NAV1-10A",
+          "manual_printed_page": 115,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-10A.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-10A.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-10A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 98,
+          "trailing_nops_omitted": 2
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-10A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-10A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-10A.examples": "7a9f3b800a69afd8a714bea1b98e2fd1ea9fe12cab46855f0977c28b3e91d4fc",
+        "pacs/cards-hp65-navigation/NAV1-10A.prog": "78e8afbc757df6e597797932bdf2d80e891a987a0f3e2dcceb6af1bf0344d6fe",
+        "pacs/verification-hp65-navigation/NAV1-10A.listing.json": "65357cc59614426ffb0048cb62bbb2587f4c707c19e89b73e383249dbd87afd6",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-10A.transcription.txt": "e39acb8e7b66865c055194913f15fc9ee8c066badfed9fd8a1d8bb3a20965752"
+      }
+    },
+    {
+      "id": "NAV1-11A",
+      "number": 11,
+      "title": "Great Circle Computation",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        116
+      ],
+      "manual_example_pages": [
+        36
+      ],
+      "sides": [
+        {
+          "id": "NAV1-11A",
+          "manual_printed_page": 116,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-11A.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-11A.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-11A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 96,
+          "trailing_nops_omitted": 4
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-11A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-10A.prog",
+        "pacs/cards-hp65-navigation/NAV1-11A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 5,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-11A.examples": "654f64372b38786f8ae689d595fb7c891a62c4001c3a4babc2788265a7c4e206",
+        "pacs/cards-hp65-navigation/NAV1-11A.prog": "78c9747339e6e158bf89697b7f38c2bdbe565f8f455cfd8b40b82bb17c1b4a7b",
+        "pacs/verification-hp65-navigation/NAV1-11A.listing.json": "da023ea8625f841796e57edd7070dd87dab5862a9b200261152e39e99d725fae",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-11A.transcription.txt": "3ed8467228643ecd1869f526da3db646b6502f8204e775c1ed13b48f5b368a13"
+      }
+    },
+    {
+      "id": "NAV1-12A",
+      "number": 12,
+      "title": "Composite Sailing",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        117
+      ],
+      "manual_example_pages": [
+        39
+      ],
+      "sides": [
+        {
+          "id": "NAV1-12B",
+          "manual_printed_page": 117,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-12B.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-12B.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-12B.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 92,
+          "trailing_nops_omitted": 8
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-12A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-12B.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-12A.examples": "ace40280ee13ae0ecb26a24a97192c9376693101ee68fac80e9d9cfb58be353d",
+        "pacs/cards-hp65-navigation/NAV1-12B.prog": "58580ba5756e7d044cfa2a681aa2860e17878850107c8c03a63a0ce10c3656a7",
+        "pacs/verification-hp65-navigation/NAV1-12B.listing.json": "d394c510c60789e6d496f6b5e77f6aebab95bfc482ffed0a78a9a587fbe63883",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-12B.transcription.txt": "9b194aff5f90e60f74297500ba1c604486c4cbcf294b45ecb07e9a40ce5b7824"
+      }
+    },
+    {
+      "id": "NAV1-13A",
+      "number": 13,
+      "title": "Sextant Altitude Corrections",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        118,
+        119,
+        120
+      ],
+      "manual_example_pages": [
+        41,
+        42
+      ],
+      "sides": [
+        {
+          "id": "NAV1-13A1",
+          "manual_printed_page": 118,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-13A1.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-13A1.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-13A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 96,
+          "trailing_nops_omitted": 4
+        },
+        {
+          "id": "NAV1-13A2",
+          "manual_printed_page": 119,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-13A2.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-13A2.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-13A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 95,
+          "trailing_nops_omitted": 5
+        },
+        {
+          "id": "NAV1-13A3",
+          "manual_printed_page": 120,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-13A3.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-13A3.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-13A3.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 68,
+          "trailing_nops_omitted": 32
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-13A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-13A1.prog",
+        "pacs/cards-hp65-navigation/NAV1-13A1.prog",
+        "pacs/cards-hp65-navigation/NAV1-13A2.prog",
+        "pacs/cards-hp65-navigation/NAV1-13A1.prog",
+        "pacs/cards-hp65-navigation/NAV1-13A3.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 5,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-13A.examples": "a0e51fa36c3e84863a1e886f70a731742c97cec915c62c4e52a723a747e38efa",
+        "pacs/cards-hp65-navigation/NAV1-13A1.prog": "d1c140d8ba3834d42c6d07a61b33a354e693fdf29261747e7e32d733fc17f746",
+        "pacs/verification-hp65-navigation/NAV1-13A1.listing.json": "05fc87c8e2d531ccf641776d5a3e7e3bf133854f1c8644516b8ea6c097f1a509",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-13A1.transcription.txt": "fa9429fda1aee6820aff29108f745b605c19a587b72bf9786ef05ebfaa941b20",
+        "pacs/cards-hp65-navigation/NAV1-13A2.prog": "eb19916bfbfadfb144aa5f5f7381ed6ac9075364c3cf272ff9c0f48fff97b79b",
+        "pacs/verification-hp65-navigation/NAV1-13A2.listing.json": "8864f302557e751ee216cb624e25478dfdc68a022987f3abb06d5f672e566533",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-13A2.transcription.txt": "653cc01eb24277807ececd0fef52de05d09446e787d1ea51549faf5cba0f3a3e",
+        "pacs/cards-hp65-navigation/NAV1-13A3.prog": "b2a82f08bf6f044be903140a815a3ccc44666ccff23ce94a875f63c547ba900b",
+        "pacs/verification-hp65-navigation/NAV1-13A3.listing.json": "4a7c11bb21ee219b842705581657b8c1d45e7aa2e2b9154651dc651c1458e673",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-13A3.transcription.txt": "ecc096f07d4f392a7a656728475b0c82daa6fb1d3a4cead5f5557fb4fc8648b3"
+      }
+    },
+    {
+      "id": "NAV1-14A",
+      "number": 14,
+      "title": "Long-Term Aries Almanac",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        121,
+        122
+      ],
+      "manual_example_pages": [
+        46
+      ],
+      "sides": [
+        {
+          "id": "NAV1-14A1",
+          "manual_printed_page": 121,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-14A1.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-14A1.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-14A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 91,
+          "trailing_nops_omitted": 9
+        },
+        {
+          "id": "NAV1-14A2",
+          "manual_printed_page": 122,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-14A2.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-14A2.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-14A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-14A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-14A1.prog",
+        "pacs/cards-hp65-navigation/NAV1-14A2.prog",
+        "pacs/cards-hp65-navigation/NAV1-14A1.prog",
+        "pacs/cards-hp65-navigation/NAV1-14A2.prog",
+        "pacs/cards-hp65-navigation/NAV1-14A1.prog",
+        "pacs/cards-hp65-navigation/NAV1-14A2.prog"
+      ],
+      "published_example_count": 3,
+      "display_assertion_count": 6,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-14A.examples": "3446e0f0e105e53fc721a9fa8018d9e5830a61f0cbddba621c64b0aef9fc6667",
+        "pacs/cards-hp65-navigation/NAV1-14A1.prog": "cfb7f2dc884087aff9d48752f8b266a116cf19ebda94e18cc3d4a93adad25c42",
+        "pacs/verification-hp65-navigation/NAV1-14A1.listing.json": "06726ff7b8bf58a72126b4870bb8a630f7843f4bb53ba30fd2172d0278912f20",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-14A1.transcription.txt": "5cb7adb8ac14e3f0d69328ec50af401341afb4d335d7ef0ba9e866149af3c341",
+        "pacs/cards-hp65-navigation/NAV1-14A2.prog": "66e0ad215057578b19257635276aaca16544cc6bc91fe51f49a3986ea5c2d4fd",
+        "pacs/verification-hp65-navigation/NAV1-14A2.listing.json": "b67ff59ac2228d7045efb13e102d80982c36e61a2e72176dd91d914699e542b8",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-14A2.transcription.txt": "80bf8d75e0a75d236bd8933e4f2b4e2873b2d44ced96f2ecde4979a5cf8f4662"
+      }
+    },
+    {
+      "id": "NAV1-15A",
+      "number": 15,
+      "title": "1974-1975 Sun Almanac",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        123,
+        124
+      ],
+      "manual_example_pages": [
+        49
+      ],
+      "sides": [
+        {
+          "id": "NAV1-15A1",
+          "manual_printed_page": 123,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-15A1.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-15A1.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-15A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 98,
+          "trailing_nops_omitted": 2
+        },
+        {
+          "id": "NAV1-15A2",
+          "manual_printed_page": 124,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-15A2.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-15A2.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-15A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 97,
+          "trailing_nops_omitted": 3
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-15A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-14A1.prog",
+        "pacs/cards-hp65-navigation/NAV1-14A2.prog",
+        "pacs/cards-hp65-navigation/NAV1-15A1.prog",
+        "pacs/cards-hp65-navigation/NAV1-15A2.prog",
+        "pacs/cards-hp65-navigation/NAV1-18A1.prog",
+        "pacs/cards-hp65-navigation/NAV1-14A1.prog",
+        "pacs/cards-hp65-navigation/NAV1-14A2.prog",
+        "pacs/cards-hp65-navigation/NAV1-15A1.prog",
+        "pacs/cards-hp65-navigation/NAV1-15A2.prog",
+        "pacs/cards-hp65-navigation/NAV1-18A1.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 10,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-15A.examples": "d736376de5eda1bc549124175e738d99ab03c528b5cbd9de4c74a00f03f37275",
+        "pacs/cards-hp65-navigation/NAV1-15A1.prog": "d09a7545dd5e4e34841d72f74ac83523f0716b62ea5d67bc9464bf67a704d580",
+        "pacs/verification-hp65-navigation/NAV1-15A1.listing.json": "0f8cd1f3e5e971b60ada89d302ac9786146578b2cd4670d3151dbed8f23f08fa",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-15A1.transcription.txt": "25bd90c066815f1cb7e9310987dc4bb51395c4203a5f33b0be3547aabfb66c58",
+        "pacs/cards-hp65-navigation/NAV1-15A2.prog": "52b0c30248a0ecc3bb44b0067bd0cf639b9c42412a3cbdffa2694d6adc277669",
+        "pacs/verification-hp65-navigation/NAV1-15A2.listing.json": "ee0267a41f6d59acf4da8940534c3f02a70e156062e19df87e5013bbcac1ad7b",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-15A2.transcription.txt": "a1db99812e1a8bf53cd537d1ec04885e2f29cdbc5f03018fc857005169deb60f"
+      }
+    },
+    {
+      "id": "NAV1-16A",
+      "number": 16,
+      "title": "Sunrise, Sunset, and Twilight",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        125
+      ],
+      "manual_example_pages": [
+        52,
+        53
+      ],
+      "sides": [
+        {
+          "id": "NAV1-16A",
+          "manual_printed_page": 125,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-16A.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-16A.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-16A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 96,
+          "trailing_nops_omitted": 4
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-16A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-14A1.prog",
+        "pacs/cards-hp65-navigation/NAV1-14A2.prog",
+        "pacs/cards-hp65-navigation/NAV1-15A1.prog",
+        "pacs/cards-hp65-navigation/NAV1-15A2.prog",
+        "pacs/cards-hp65-navigation/NAV1-16A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-16A.examples": "8282bd89b89f41b7012d04d4d7bae98017b1797ad40aa42e9b0c13cf601b53ef",
+        "pacs/cards-hp65-navigation/NAV1-16A.prog": "d9745ace95d4d3b5d7299e2ceb25fac42c01b99f2cd29d7979e8b2e1dab69c8e",
+        "pacs/verification-hp65-navigation/NAV1-16A.listing.json": "ac8497a6757248d0b5ff22f6876fc99f97c6cdc30042a634717dba1dfcb3c1b0",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-16A.transcription.txt": "525f342496653ad3fe1baceff1c4463849a4676a72241b56d3ab69520972f16e"
+      }
+    },
+    {
+      "id": "NAV1-17A",
+      "number": 17,
+      "title": "Long-Term Star Almanac",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133
+      ],
+      "manual_example_pages": [
+        55,
+        95
+      ],
+      "sides": [
+        {
+          "id": "NAV1-17A1",
+          "manual_printed_page": 126,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-17A1.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-17A1.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-17A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 86,
+          "trailing_nops_omitted": 14
+        },
+        {
+          "id": "NAV1-17A2",
+          "manual_printed_page": 127,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-17A2.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-17A2.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-17A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 85,
+          "trailing_nops_omitted": 15
+        },
+        {
+          "id": "NAV1-17A3",
+          "manual_printed_page": 128,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-17A3.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-17A3.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-17A3.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 87,
+          "trailing_nops_omitted": 13
+        },
+        {
+          "id": "NAV1-17A4",
+          "manual_printed_page": 129,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-17A4.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-17A4.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-17A4.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 86,
+          "trailing_nops_omitted": 14
+        },
+        {
+          "id": "NAV1-17A5",
+          "manual_printed_page": 130,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-17A5.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-17A5.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-17A5.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 86,
+          "trailing_nops_omitted": 14
+        },
+        {
+          "id": "NAV1-17A6",
+          "manual_printed_page": 131,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-17A6.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-17A6.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-17A6.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 86,
+          "trailing_nops_omitted": 14
+        },
+        {
+          "id": "NAV1-17A7",
+          "manual_printed_page": 132,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-17A7.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-17A7.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-17A7.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 88,
+          "trailing_nops_omitted": 12
+        },
+        {
+          "id": "NAV1-17A8",
+          "manual_printed_page": 133,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-17A8.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-17A8.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-17A8.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 88,
+          "trailing_nops_omitted": 12
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-17A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-14A1.prog",
+        "pacs/cards-hp65-navigation/NAV1-14A2.prog",
+        "pacs/cards-hp65-navigation/NAV1-17A3.prog",
+        "pacs/cards-hp65-navigation/NAV1-17A1.prog",
+        "pacs/cards-hp65-navigation/NAV1-17A2.prog",
+        "pacs/cards-hp65-navigation/NAV1-17A3.prog",
+        "pacs/cards-hp65-navigation/NAV1-17A4.prog",
+        "pacs/cards-hp65-navigation/NAV1-17A5.prog",
+        "pacs/cards-hp65-navigation/NAV1-17A6.prog",
+        "pacs/cards-hp65-navigation/NAV1-17A7.prog",
+        "pacs/cards-hp65-navigation/NAV1-17A8.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 97,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-17A.examples": "9bde9c5693a912f56da15ccbb5d7c2d25c4d90125ea0d1088cfccd34d564b56c",
+        "pacs/cards-hp65-navigation/NAV1-17A1.prog": "863451f128f3ba0bd7f1a526a7b6c7a20720cf0f11821a0118cdac545e55ed41",
+        "pacs/verification-hp65-navigation/NAV1-17A1.listing.json": "3dea71f56736d333ceee62c89d9e2680cbb1b8c964b82c489a3139eea2213a4e",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-17A1.transcription.txt": "c0b0d88b01eb17d179bb6e9c8e5e9792f46386645d256dac6639e25844eaaee0",
+        "pacs/cards-hp65-navigation/NAV1-17A2.prog": "f22de25813a60629d9db218bf61bac4ff3ed1476a3633e4a9055ef972443666c",
+        "pacs/verification-hp65-navigation/NAV1-17A2.listing.json": "ba6e62c8f84df11e16865ebe0d00ece5ad1f9ee9f8f62b23c454571e72200f2f",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-17A2.transcription.txt": "61fba0d817068a956ea3133ca656b07eb6614d421bd36ffe35b340da777361a2",
+        "pacs/cards-hp65-navigation/NAV1-17A3.prog": "2450594b15ebeb0af564274c9ed333502001f37ae3539cd8f0f93753ca9e6972",
+        "pacs/verification-hp65-navigation/NAV1-17A3.listing.json": "e3329148dc747531c45245712934a4a67229383d43a3637da373061a3c0e40f5",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-17A3.transcription.txt": "75016fd5418bcc66021076e96204a845f00d5110806a424b1661edf823cc7303",
+        "pacs/cards-hp65-navigation/NAV1-17A4.prog": "bdc8ae3464763b520205bc2b0d2851b77ed21efb3e7a25274c48de609fac379b",
+        "pacs/verification-hp65-navigation/NAV1-17A4.listing.json": "5f3b4a1b5871415bc9461aba0c69967cab494a2a0dd7e3364141b60e68a56feb",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-17A4.transcription.txt": "2ea709612fe2e3c96a568d2f58e3184b6df8c44fd6189b479eef564f7820859a",
+        "pacs/cards-hp65-navigation/NAV1-17A5.prog": "b1300eae33e12572b11d25e7d48c716cf3bcb1121f59562a5533c639b3a2963d",
+        "pacs/verification-hp65-navigation/NAV1-17A5.listing.json": "19178eed370dde5eee1197fd375b5f3d75877bd9b447319a60b57919ab1def0e",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-17A5.transcription.txt": "d1e37e7336719dbf0e786edc1690583116f5571f4158aba8f0c7301274baca91",
+        "pacs/cards-hp65-navigation/NAV1-17A6.prog": "c18c62339c0c18034368da7f0aeb8cdd5169e373b95bb1985a798bcb10659584",
+        "pacs/verification-hp65-navigation/NAV1-17A6.listing.json": "8f61f4b1090356c930b87b210f61fd99aca4883af49b0ba37794a3be7c47c71c",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-17A6.transcription.txt": "0499b357993c6b42776c27807e052c0c0a8426ca077bd05b8cef8edb324715f1",
+        "pacs/cards-hp65-navigation/NAV1-17A7.prog": "6c8510c82bc395abf412af33628fd1668ee99b780a1e0a5a49388f6bb0e2d716",
+        "pacs/verification-hp65-navigation/NAV1-17A7.listing.json": "b79735001afab3a43af7b98e9b8676b2b9c9cc029a4779a060fb42e9072d64bf",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-17A7.transcription.txt": "640f87bec97256b1753c30ed66a48c3f42f293d4d2a50fffc6733ab9320cee58",
+        "pacs/cards-hp65-navigation/NAV1-17A8.prog": "1a4ae3d42e35874af865ee7d0388ded82b661cf38ce36f65795e56a8771d9ca0",
+        "pacs/verification-hp65-navigation/NAV1-17A8.listing.json": "0d4729465f48b66715087a52f940a77e6f00219e669665c037a3c43cb70bf3cc",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-17A8.transcription.txt": "5f54f338ee2b9e868417828a79cc3ece9bb6f790c490323128db937670373e60"
+      }
+    },
+    {
+      "id": "NAV1-18A",
+      "number": 18,
+      "title": "Almanac Positions",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        134,
+        135
+      ],
+      "manual_example_pages": [
+        57
+      ],
+      "sides": [
+        {
+          "id": "NAV1-18A1",
+          "manual_printed_page": 134,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-18A1.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-18A1.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-18A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 94,
+          "trailing_nops_omitted": 6
+        },
+        {
+          "id": "NAV1-18A2",
+          "manual_printed_page": 135,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-18A2.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-18A2.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-18A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 95,
+          "trailing_nops_omitted": 5
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-18A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-14A1.prog",
+        "pacs/cards-hp65-navigation/NAV1-14A2.prog",
+        "pacs/cards-hp65-navigation/NAV1-17A3.prog",
+        "pacs/cards-hp65-navigation/NAV1-18A1.prog",
+        "pacs/cards-hp65-navigation/NAV1-14A1.prog",
+        "pacs/cards-hp65-navigation/NAV1-14A2.prog",
+        "pacs/cards-hp65-navigation/NAV1-17A3.prog",
+        "pacs/cards-hp65-navigation/NAV1-18A2.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 11,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-18A.examples": "da9fa28d1317c3aaee17cc1d56803f5a6929d1d43abb24903c1d8f0ee2db7c44",
+        "pacs/cards-hp65-navigation/NAV1-18A1.prog": "179d055e0acbffb2ef07e91a8846b21ec0d422b3909589b7a32fc0eed831efa3",
+        "pacs/verification-hp65-navigation/NAV1-18A1.listing.json": "341f6072fe16fc2d911fd444e8e59b767ec2a6b4c1d1a987b86170a2b9271eef",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-18A1.transcription.txt": "36d1ef9a63741dfbc1afec7b9a34c80816cf8e271d4188ce29bdd2bfbc777d7a",
+        "pacs/cards-hp65-navigation/NAV1-18A2.prog": "307bd167ff6dcbff9781b2a7fc1c6b94886fd5b4e5dba30a980530b58b0bcf89",
+        "pacs/verification-hp65-navigation/NAV1-18A2.listing.json": "bc4c646fc7220c9817df4b0990ed593d2a647e65ad95547058361668c341b0b7",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-18A2.transcription.txt": "e5ae491c9b8dbe6cc497e8aa295785ea267baf03037eb3cbcafeaae988acea84"
+      }
+    },
+    {
+      "id": "NAV1-19A",
+      "number": 19,
+      "title": "Sight Reduction Table",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        136
+      ],
+      "manual_example_pages": [
+        61,
+        62,
+        63
+      ],
+      "sides": [
+        {
+          "id": "NAV1-19A",
+          "manual_printed_page": 136,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-19A.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-19A.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-19A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-19A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-19A.prog"
+      ],
+      "published_example_count": 5,
+      "display_assertion_count": 10,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-19A.examples": "f89ab8f1295e01495420193165f617d0ee6b2e1ab4c8e3e114627cf01e06940b",
+        "pacs/cards-hp65-navigation/NAV1-19A.prog": "1f1273222edcd2557d5ab2a0c3232cd3f6b1a116ba72621fdd0d0cb2ebb684c7",
+        "pacs/verification-hp65-navigation/NAV1-19A.listing.json": "645e7268af193389154824226875a8c62382f945b59f26bc2b53e34131642272",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-19A.transcription.txt": "a3d38a34ca31ed108760a3cb0f1c02006bba761a4f8818b0a263bfb11031d235"
+      }
+    },
+    {
+      "id": "NAV1-20A",
+      "number": 20,
+      "title": "Most Probable Position",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        137
+      ],
+      "manual_example_pages": [
+        65
+      ],
+      "sides": [
+        {
+          "id": "NAV1-20A",
+          "manual_printed_page": 137,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-20A.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-20A.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-20A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 80,
+          "trailing_nops_omitted": 20
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-20A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-20A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 3,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-20A.examples": "ff6a1604caef7d26f2aedc8f6ae206fe86b19bb8636503a03dd9d586c787b57e",
+        "pacs/cards-hp65-navigation/NAV1-20A.prog": "b649520cd8259bf2f8de984e5fcdb40f117d80c10e47a49d0b5f3d58ac45814a",
+        "pacs/verification-hp65-navigation/NAV1-20A.listing.json": "211a3fa1d18ade7962495b1b4b6af1edf2cbfce4bb5a2ed4cb080f582f41d407",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-20A.transcription.txt": "25db70d15d79c4b71e23696999134127c90eec05fe7e75236692c1c31326e932"
+      }
+    },
+    {
+      "id": "NAV1-21A",
+      "number": 21,
+      "title": "Fix by Two Observations",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        138
+      ],
+      "manual_example_pages": [
+        67
+      ],
+      "sides": [
+        {
+          "id": "NAV1-21A",
+          "manual_printed_page": 138,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-21A.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-21A.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-21A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-21A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-21A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-21A.examples": "f533a12cdd7eb60d61d3fa48470b755eab67f37be1179f081d6a0abc0419747d",
+        "pacs/cards-hp65-navigation/NAV1-21A.prog": "a7010a06c48b62c9a88f21ad7a977f421698b63ac3d03636d92dac73af02aba2",
+        "pacs/verification-hp65-navigation/NAV1-21A.listing.json": "3d51a2d0c56c1d506f7ecde6b0a1552294356e7444961320fe1fcba2afef8547",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-21A.transcription.txt": "b33374e0a3f5e150adfb38ff3448b996bfd5cfea608477ca83c0d7e775803ad8"
+      }
+    },
+    {
+      "id": "NAV1-22A",
+      "number": 22,
+      "title": "Fix by Three Observations",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        139
+      ],
+      "manual_example_pages": [
+        68
+      ],
+      "sides": [
+        {
+          "id": "NAV1-22A",
+          "manual_printed_page": 139,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-22A.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-22A.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-22A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 66,
+          "trailing_nops_omitted": 34
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-22A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-22A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-22A.examples": "0b5e99fde79f8f6815a0dca73a2525c9c0a55e6cab2448c98851a4a54f246d70",
+        "pacs/cards-hp65-navigation/NAV1-22A.prog": "7d4c2361b5f6e25c8d390ff9bdb04c17f60031ffced93d467a4deb2a334325eb",
+        "pacs/verification-hp65-navigation/NAV1-22A.listing.json": "07743409dd4e43930f49591233060b3775500a5c95820fd23026258b2c8ba5ea",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-22A.transcription.txt": "81dd551b2b8c041c7a57fcfe74b45fc1551e51a1116c7b362a7ae9ca7cdd5dcc"
+      }
+    },
+    {
+      "id": "NAV1-23A",
+      "number": 23,
+      "title": "Distance Off an Object by Two Bearings",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        140
+      ],
+      "manual_example_pages": [
+        71
+      ],
+      "sides": [
+        {
+          "id": "NAV1-23A",
+          "manual_printed_page": 140,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-23A.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-23A.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-23A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 57,
+          "trailing_nops_omitted": 43
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-23A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-23A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 4,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-23A.examples": "ea604ffbd44b528af1e36fbd8752dc94327d17ca7eb75d2e17eb151a12e1a1ca",
+        "pacs/cards-hp65-navigation/NAV1-23A.prog": "4a8e20cc222074a60bbd6eaf0e90cb077084fa961ce56fbcfb57e6d0a3135254",
+        "pacs/verification-hp65-navigation/NAV1-23A.listing.json": "45d8d3c701a19cac5aba0b84a2989ee39dd52b05572ca5a1160c7fd8af66d3d8",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-23A.transcription.txt": "13c2ae3fd279f05d887526840e1a414993254e5b7122a19bb467aa80e0983679"
+      }
+    },
+    {
+      "id": "NAV1-24A",
+      "number": 24,
+      "title": "Vector Addition",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        141
+      ],
+      "manual_example_pages": [
+        72
+      ],
+      "sides": [
+        {
+          "id": "NAV1-24A",
+          "manual_printed_page": 141,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-24A.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-24A.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-24A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 70,
+          "trailing_nops_omitted": 30
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-24A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-24A.prog"
+      ],
+      "published_example_count": 2,
+      "display_assertion_count": 5,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-24A.examples": "c90c895d89af723e8c8d5da86ccbcb4fe94d631ce70969aeeb476e6ab4a67626",
+        "pacs/cards-hp65-navigation/NAV1-24A.prog": "8f604aa5cdd0d333c44281e5fad05e269ae434898116d840bc8419bf5e8c93e0",
+        "pacs/verification-hp65-navigation/NAV1-24A.listing.json": "0224c0452bda34e77c0a48bfca2c9e6b2be872fe2a931f05c3ebcfb1f170aa2e",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-24A.transcription.txt": "57a70dc5fb7bb3c4a4a87eb5054568b7fef2d6ad4c8c7fcdeca0340dc0a4bb2d"
+      }
+    },
+    {
+      "id": "NAV1-25A",
+      "number": 25,
+      "title": "Velocity to Change Relative Position",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        142
+      ],
+      "manual_example_pages": [
+        75
+      ],
+      "sides": [
+        {
+          "id": "NAV1-25A",
+          "manual_printed_page": 142,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-25A.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-25A.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-25A.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-25A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-25A.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 2,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-25A.examples": "3559df49c23249f5dcd9e20761f5acce438663cc4fb68e411fa76a96884d734c",
+        "pacs/cards-hp65-navigation/NAV1-25A.prog": "55b0a8b03cefab4d6bf2aa98f80505bece32db4dba0f683fcb4372aa8a5fd416",
+        "pacs/verification-hp65-navigation/NAV1-25A.listing.json": "5ae1a1ed21d63a72c0b1a36aefc6ae1bb2f7be81512abe1502c33e5d8a53a6d1",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-25A.transcription.txt": "301ca8c24ba393112db8554a3efbf0158bdec6b42f939be5d9e6f360c396d306"
+      }
+    },
+    {
+      "id": "NAV1-26A",
+      "number": 26,
+      "title": "Maneuvering Relative to Another Vessel",
+      "status": "verified-selected-published-examples",
+      "source": "Hand CODE|KEYS transcription of the primary listing (CODE-vs-KEYS and OCR cross-checks), ROM key entry and virtual card capture",
+      "manual_listing_pages": [
+        143,
+        144,
+        145
+      ],
+      "manual_example_pages": [
+        78,
+        79
+      ],
+      "sides": [
+        {
+          "id": "NAV1-26A1",
+          "manual_printed_page": 143,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-26A1.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-26A1.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-26A1.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 100,
+          "trailing_nops_omitted": 0
+        },
+        {
+          "id": "NAV1-26A2",
+          "manual_printed_page": 144,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-26A2.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-26A2.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-26A2.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 90,
+          "trailing_nops_omitted": 10
+        },
+        {
+          "id": "NAV1-26A3",
+          "manual_printed_page": 145,
+          "card_file": "pacs/cards-hp65-navigation/NAV1-26A3.prog",
+          "listing": "pacs/verification-hp65-navigation/NAV1-26A3.listing.json",
+          "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-26A3.transcription.txt",
+          "manual_step_count": 100,
+          "exported_step_count": 99,
+          "trailing_nops_omitted": 1
+        }
+      ],
+      "scenario": "pacs/verification-hp65-navigation/NAV1-26A.examples",
+      "scenario_card_sequence": [
+        "pacs/cards-hp65-navigation/NAV1-26A1.prog",
+        "pacs/cards-hp65-navigation/NAV1-26A2.prog",
+        "pacs/cards-hp65-navigation/NAV1-26A3.prog"
+      ],
+      "published_example_count": 1,
+      "display_assertion_count": 11,
+      "sha256": {
+        "pacs/verification-hp65-navigation/NAV1-26A.examples": "52e6ed39f107c3af36014cd7e3b7f4833a3cb1ff2a1c4e9269c7554111a5b81f",
+        "pacs/cards-hp65-navigation/NAV1-26A1.prog": "5d4b78ae34559e437c06d5adb64b3aced88fece423fa90b8ea6b104eae3da2f5",
+        "pacs/verification-hp65-navigation/NAV1-26A1.listing.json": "42eedf24b6a84c057376f08996719400f7ad16953343a77316e6813a8330faa1",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-26A1.transcription.txt": "e0f9458855d0e1304a5d0a7891a7e7db534fe5c298010b201edb131e59543af1",
+        "pacs/cards-hp65-navigation/NAV1-26A2.prog": "0b9f79e4c3ff1c7c9c2f184d95d7496b3084ab9712543fe5d6241a84889bf075",
+        "pacs/verification-hp65-navigation/NAV1-26A2.listing.json": "f0d2e587f8b2668873dec3d293da338355cf619bc7ee67010f52dd7aa6cb457d",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-26A2.transcription.txt": "b29751bda6ce9304c459646d9dc6a9fe7fbf5473669ff6a4611092f85d13da14",
+        "pacs/cards-hp65-navigation/NAV1-26A3.prog": "7045213863c0379c7fbadc87fc625299a353bb613409d3a3f8f3d7a4bf8125d0",
+        "pacs/verification-hp65-navigation/NAV1-26A3.listing.json": "79854bfbada466061075d6268d63bbeb68cf6cbef30914cf67396257bda8ba69",
+        "pacs/verification-hp65-navigation/transcriptions/NAV1-26A3.transcription.txt": "d03a2f178609850ea2b9647a4740575d053432f9505fa6018ee6cb9e142327ce"
+      }
+    }
+  ]
+}

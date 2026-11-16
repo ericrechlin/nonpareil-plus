@@ -1,0 +1,44 @@
+{
+  "note": "The four Standard Pac listing cells that no scan prints legibly (HP-67 Rev D, HP-97 Rev C, the Internet Archive Rev D copy and both German editions; see ../comparison-01-07.md, ../comparison-08-14.md and ../evidence/alternate-scans). The normalized transcripts keep them UNKNOWN as read; tests/standard_operations.py substitutes the readings below. Each is settled by the manual's own published example or printed formula, worked independently, with every other candidate keyed into the HP-97 ROM and rejected. Evidence: ../evidence/cell-resolution/.",
+  "cells": [
+    {
+      "program": 3,
+      "slot": 173,
+      "as_read": "UNKNOWN (faded operation; a few residual dots)",
+      "resolved": "*",
+      "method": "program formula",
+      "basis": "No published example reaches step 173: it runs only for an x projection (key D) on an exponential fit (key c), and the manual's examples are linear (1, 2) and power (3). The manual prints the exponential curve y = a e^(bx) (03-03). Steps 152-172 leave ln(y/a) in X and 1/b in Y (step 155 takes 1/b; step 169 divides y by a; step 172 takes LN), so x = ln(y/a)/b needs multiplication. Keyed into the HP-97 ROM with each of 49 one-key operations at 173, a constructed exponential fit (y = 3 e^(0.5x), x = 1..4, then y = 30) projects x = 4.61 = 2 ln 10 only with multiplication. The residual marks fit the listing's small x-shaped multiplication glyph. This cell is settled by the printed formula, not by a published example.",
+      "status": "settled-manual-formula",
+      "formula": "03-03: the exponential curve y = a e^(bx); the x projection (key D on a fit chosen with c) is x = ln(y/a)/b, and steps 152-172 leave ln(y/a) in X and 1/b in Y, so step 173 must multiply",
+      "constructed_case": "y = 3 e^(0.5x) at x = 1..4, then project y = 30: x = 2 ln 10 = 4.61 (common/STD03-exponential.examples)",
+      "rejected": "the other 48 one-key operations (-, +, /, LN, x<>y, ...) each give a different projection or an error (evidence/cell-resolution/03e/)"
+    },
+    {
+      "program": 4,
+      "slot": 62,
+      "as_read": "STO with an operand shaped like 6 or 8",
+      "resolved": "STO 8",
+      "method": "published example",
+      "basis": "Keyed into the HP-97 ROM, STO 6 fails the manual's example 04-03/04 (12.111976 against the printed 12.281976); STO 8 passes every published result of both examples.",
+      "status": "settled-published-example"
+    },
+    {
+      "program": 10,
+      "slot": 86,
+      "as_read": "RCL with an operand shaped like 6 or 8",
+      "resolved": "RCL 8",
+      "method": "published example and program formula",
+      "basis": "Steps 085-090 compute R3 R? - R2 R9 for the inverse; every neighbouring block computes one cofactor of the adjugate, and the only cofactor of that form is R3 R8 - R2 R9. The manual's example 1 (10-04/05) prints the full inverse; keyed into the HP-97 ROM, RCL 8 reproduces all twelve printed inverse lines and the products 4.349717270-03, 0.08, -0.02, while RCL 6 prints -0.02 for the second inverse line (printed -0.03). Worked by hand, the example's inverse times (1, 1, 1) is 10/2299 = 4.3497172684-03. (The products and determinant alone do not separate the readings: 0.08 is rounded.)",
+      "status": "settled-published-example"
+    },
+    {
+      "program": 13,
+      "slot": 16,
+      "as_read": "digit shaped like 6 or 8 in the constant .52?4163",
+      "resolved": "8",
+      "method": "published example",
+      "basis": "The constant seeds the problem generator. Keyed into the HP-97 ROM, digit 6 gives the second prompt 8.5 against the printed 1.4; digit 8 reproduces all 22 published prompts of example 13-03 in order.",
+      "status": "settled-published-example"
+    }
+  ]
+}

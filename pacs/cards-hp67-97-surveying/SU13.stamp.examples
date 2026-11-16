@@ -1,0 +1,66 @@
+# Surveying Pac PDF pages 86-87 (manual 13-01/13-02): Azimuth of the Sun example (August 14, 1976).
+# LAT 37 49.5; TZ 5, watch correction -2m49s; T 66 F, P 28.58 in Hg; DEC 14 23.6, DIF -0.76.
+# Step 168 (no instruction printed) is settled as "-": see evidence/SU13-step168/README.md.
+key DEG
+input 3749.5
+key a
+input 5
+key ENTER
+input .0249
+key CHS
+key b
+input 66
+key ENTER
+input 28.58
+key c
+input 1423.6
+key ENTER
+input .76
+key CHS
+key A
+# Sight 1 (direct): HA D 77.5333, time 16.3330, ZA 62.1237 -> Sun's AZ 266.3447, REF AZ 188.4114.
+input 77.5333
+key B
+input 16.3330
+key D
+input 62.1237
+key CHS
+key E
+expect 188.4114
+# Sight 2 (reverse): HA R 258.1701, time 16.3546, ZA 297.2116 -> REF AZ 188.3850.
+input 258.1701
+key C
+input 16.3546
+key D
+input 297.2116
+key CHS
+key E
+expect 188.3850
+# Sight 3 (direct): HA D 78.3344, time 16.3730, ZA 62.5920 -> REF AZ 188.3840.
+input 78.3344
+key B
+input 16.3730
+key D
+input 62.5920
+key CHS
+key E
+expect 188.3840
+# Sight 4 (reverse): HA R 258.5002, time 16.3905, ZA 296.4214 -> REF AZ 188.3707.
+input 258.5002
+key C
+input 16.3905
+key D
+input 296.4214
+key CHS
+key E
+expect 188.3707
+# Averages (f E): Sun's AZ 267.0232, REF AZ 188.3857.
+key e
+expect 188.3857
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 4
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

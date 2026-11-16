@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art version="1" card-file="Surv1-21A.prog" source-url="https://literature.hpcalc.org/community/hp65-pac-surveying-en.pdf" source-sha256="f6dc2f9ebd44e0e426ec1482e5c5dadc4021b4e0e692bceeaecddb38ce53300a" page="60" render-scale="1900" crop="125,286,868,141" invert="true" image-sha256="a1dca1d328995aab581287afaa212b8a6cbc57f98b56504f13c956a46a4d87e4" page-sha256="dd7878c2fe728ef3152702f4ec2f1ac6c6e19140d6ac39cbca428cfa02050fac" renderer="pdftoppm version 24.02.0" deskew-millidegrees="0" />

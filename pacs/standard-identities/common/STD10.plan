@@ -1,0 +1,5 @@
+setup STD10.examples
+setup STD10-inverse.examples
+# The printed inverse, alpha1..gamma3 and d1..d3 (HP-97 paper). The HP-67 shows d2 and d3 (both 1.00) as one unbroken display, so its ordered display list ends with one 1.00.
+observe E 0.05,-0.03,0.02,0.02,0.05,-0.06,-0.06,0.06,0.03,1.00,1.00 0.05***,-0.03***,0.02***,0.02***,0.05***,-0.06***,-0.06***,0.06***,0.03***,1.00***,1.00***,1.00***
+observe c 4.349717270-03,0.08,-0.02 4.349717270-03***,0.08***,-0.02***
