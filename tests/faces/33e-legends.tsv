@@ -1,0 +1,44 @@
+# Independent transcription of the HP-33E Owner's Handbook keyboard figure, made from the scan alone by a separate reader that had not seen the face. Press photograph used only as a second reader for doubtful glyphs; differences are noted, the figure's text is kept.
+# Source: HP-33E Owner's Handbook and Programming Guide, part number 00033-90001, February 1978 (title page), hp33e-ohpg-en.pdf PDF page 7 (keyboard figure); figure crop 33e-007-cal.png, 600 dpi render of a 400 dpi scan.
+# PDF SHA-256: 9123e47b8ea6908e9d2bdb9d5a1dac32fb688e27267e8382e1d645c9e9c96062
+# Notes: gold legends on the faceplate above keys; blue legends on key fronts. f key gold, g key blue; no legends above f or g.
+# CLEAR: the word CLEAR in small gold spaced capitals over a bracket line that spans the whole ENTER ↑/CHS/EEX/CLx row (PREFIX, PRGM, REG, STK under it). In the figure the bracket line itself is drawn black/grey with small downturned ends; the press photograph shows a gold line.
+# x̂ written as x + U+0302, x̄ as x + U+0304; ŷ as precomposed U+0177. 'r' above STO and 's' on the Σ+ front are lower case.
+# Relational legends (x≤y, x>y, x≠y, x=y gold; x<0, x>0, x≠0, x=0 blue) use italic x and y; ≤ drawn with a slanted lower bar.
+# 'LST x' above the • key: figure reads LST x (script x, clear gap); the press photograph shows 'LAST x'.
+# Key-front superscripts (⁻¹ on SIN/COS/TAN fronts, ˣ on eˣ/10ˣ, ² on x²) are faint but legible.
+# row	col	cap	cap_ink	above	front	below	key_colour	comment
+1	1	SST	white	gold:FIX	blue:BST	-	black	
+1	2	GSB	white	gold:SCI	blue:RTN	-	black	
+1	3	GTO	white	gold:ENG	blue:NOP	-	black	
+1	4	f	white	-	-	-	gold	
+1	5	g	white	-	-	-	blue	
+2	1	x≷y	white	gold:x̂	blue:DEG	-	black	
+2	2	R↓	white	gold:ŷ	blue:RAD	-	black	
+2	3	STO	white	gold:r	blue:GRD	-	black	lowercase r
+2	4	RCL	white	gold:L.R.	blue:x̄	-	black	
+2	5	Σ+	white	gold:Σ−	blue:s	-	black	lowercase s
+3	1	ENTER ↑	white	gold:PREFIX	blue:MANT	-	black	double-width key; under CLEAR bracket
+3	2	CHS	white	gold:PRGM	blue:INT	-	black	under CLEAR bracket
+3	3	EEX	white	gold:REG	blue:FRAC	-	black	under CLEAR bracket
+3	4	CLx	white	gold:STK	blue:ABS	-	black	script x; under CLEAR bracket
+4	1	−	black	gold:x≤y	blue:x<0	-	white	italic x and y
+4	2	7	black	gold:SIN	blue:SIN⁻¹	-	white	
+4	3	8	black	gold:COS	blue:COS⁻¹	-	white	
+4	4	9	black	gold:TAN	blue:TAN⁻¹	-	white	
+5	1	+	black	gold:x>y	blue:x>0	-	white	
+5	2	4	black	gold:→R	blue:→P	-	white	
+5	3	5	black	gold:→RAD	blue:→DEG	-	white	
+5	4	6	black	gold:→H.MS	blue:→H	-	white	
+6	1	×	black	gold:x≠y	blue:x≠0	-	white	
+6	2	1	black	gold:LN	blue:eˣ	-	white	italic e
+6	3	2	black	gold:LOG	blue:10ˣ	-	white	
+6	4	3	black	gold:yˣ	blue:1/x	-	white	italic y; front 1/x drawn as fraction with raised 1
+7	1	÷	black	gold:x=y	blue:x=0	-	white	
+7	2	0	black	gold:√x	blue:x²	-	white	superscript 2 faint
+7	3	•	black	gold:LST x	blue:π	-	white	photo shows LAST x
+7	4	R/S	black	gold:PAUSE	blue:%	-	white	
+bracket	CLEAR	gold	3,1	3,4
+switch	OFF	ON
+switch	PRGM	RUN
+brand	[hp logo, outlined box] HEWLETT • PACKARD 33E

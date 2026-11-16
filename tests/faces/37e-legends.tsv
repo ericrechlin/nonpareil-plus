@@ -1,0 +1,41 @@
+# Independent transcription of the HP-37E Owner's Handbook keyboard figure, made from the scan alone by a separate reader that had not seen the face. Press photograph used only as a second reader for doubtful glyphs; no differences found.
+# Source: HP-37E Owner's Handbook, part number 00037-90001, March 1978 (title page), hp37e-oh-en.pdf PDF page 6 (keyboard figure); figure crop 37e-06-cal.png, 600 dpi render of a 400 dpi scan.
+# PDF SHA-256: 678b2bcf238f24ef46ee8ff0bb8e1e7b8900044a14407f5ea88dece062b42199
+# Notes: one prefix key only (gold f at row 2 col 5); all shifted legends gold, on the faceplate above the keys; no key-front legends. No CLEAR bracket: 'CL FIN' and 'CL ALL' are ordinary above-legends.
+# Row 3 order is ENTER ↑, CHS, x≷y, CLx (x≷y is in row 3, R↓ is its shifted legend). Digits 7-9, 4-6, 1-3, 0 and • have no legends.
+# '12×' and '12÷' set tight (no gap). '1/x' above PV drawn as a fraction with raised 1. 'ŷ,r' above × has a comma and no space; 's' above + is lower case; Δ in 'Δ%' drawn as an outline triangle. 'CL FIN' and 'CL ALL' have a clear space.
+# x̄ written as x + U+0304; ŷ as precomposed U+0177.
+# row	col	cap	cap_ink	above	front	below	key_colour	comment
+1	1	n	white	gold:12×	-	-	black	
+1	2	i	white	gold:12÷	-	-	black	
+1	3	PV	white	gold:1/x	-	-	black	above-legend drawn as fraction with raised 1
+1	4	PMT	white	gold:√x	-	-	black	
+1	5	FV	white	gold:yˣ	-	-	black	italic y
+2	1	STO	white	gold:eˣ	-	-	black	italic e
+2	2	RCL	white	gold:LN	-	-	black	
+2	3	%	white	gold:Δ%	-	-	black	Δ drawn as outline triangle
+2	4	%T	white	gold:PRICE	-	-	black	
+2	5	f	white	-	-	-	gold	gold prefix key; no g key on this model
+3	1	ENTER ↑	white	gold:AMORT	-	-	black	double-width key
+3	2	CHS	white	gold:CL FIN	-	-	black	
+3	3	x≷y	white	gold:R↓	-	-	black	
+3	4	CLx	white	gold:CL ALL	-	-	black	script x
+4	1	−	black	gold:x̄	-	-	white	
+4	2	7	black	-	-	-	white	
+4	3	8	black	-	-	-	white	
+4	4	9	black	-	-	-	white	
+5	1	+	black	gold:s	-	-	white	lowercase s
+5	2	4	black	-	-	-	white	
+5	3	5	black	-	-	-	white	
+5	4	6	black	-	-	-	white	
+6	1	×	black	gold:ŷ,r	-	-	white	comma, no space
+6	2	1	black	-	-	-	white	
+6	3	2	black	-	-	-	white	
+6	4	3	black	-	-	-	white	
+7	1	÷	black	gold:n!	-	-	white	
+7	2	0	black	-	-	-	white	
+7	3	•	black	-	-	-	white	
+7	4	Σ+	black	gold:Σ−	-	-	white	
+switch	OFF	ON
+switch	BEGIN	END
+brand	[hp logo, outlined box] HEWLETT • PACKARD 37E

@@ -1,0 +1,46 @@
+# Independent transcription of the HP-38E/38C combined handbook keyboard figure, made from the scan alone by a separate reader that had not seen the face. Press photograph used only as a second reader for doubtful glyphs; differences are noted, the figure's text is kept.
+# Source: HP-38E/38C Owner's Handbook and Programming Guide, part number 00038-90038 Rev. B, August 1980 (title page), hp38e38c-ohpg-en.pdf PDF page 9 (keyboard figure); figure crop 38c-009-cal.png, 600 dpi render of a 400 dpi scan.
+# PDF SHA-256: 6dda6f696c6c8e5397927c40bbcc8fb6b7c95d1ee7e8b51c2c838d20748f08d4
+# The combined handbook shows ONE calculator for both models: its nameplate reads '38E', not '38C' (brand line below kept as printed). The keyboard legends are identical to the HP-38E handbook figure. The press photograph of the HP-38C has the same legends with nameplate '38C' (and a gold-toned faceplate trim).
+# Notes: gold legends on the faceplate above keys; blue legends on key fronts (on the black keys the blue is dark and low-contrast in the scan). f key gold, g key blue; no legends above f or g.
+# CLEAR: gold bracket line with the word CLEAR over the whole ENTER ↑/CHS/x≷y/CLx row (PREFIX, FIN, Σ, ALL under it).
+# Row 3 order is ENTER ↑, CHS, x≷y, CLx. Keys 7, 8, 9, 4, 5, 6, 1, 2, 3, 0 and • have no gold legend above.
+# Fronts CF₀ (subscript 0), CFⱼ and Nⱼ (tiny subscript, read as j: doubtful, photo shows CFj, Nj); x̄w is x̄ followed by a subscript-size w (written 'x̄w').
+# 'LAST X' (ENTER ↑ front): in the figure the X looks like a plain capital X, not the script x of the CLx cap; the press photograph shows 'LAST x' with script x. Figure kept, doubtful.
+# 'CL P' (CLx front): clear gap in the figure; the press photograph shows 'CLP'. 'x̂,r' and 'ŷ,r' (1 and 2 fronts): separator looks like a period at this size; comma confirmed by the photograph and the Function and Key Index (hp38e-ohpg-en.pdf PDF page 13).
+# x̂ written as x + U+0302, x̄ as x + U+0304; ŷ as precomposed U+0177. Subscripts ₀ U+2080, ⱼ U+2C7C.
+# row	col	cap	cap_ink	above	front	below	key_colour	comment
+1	1	n	white	gold:AMORT	blue:12×	-	black	
+1	2	i	white	gold:INT	blue:12÷	-	black	front ÷ faint
+1	3	PV	white	gold:NPV	blue:CF₀	-	black	subscript 0
+1	4	PMT	white	gold:RND	blue:CFⱼ	-	black	subscript j doubtful (tiny stroke; could be i); photo CFj
+1	5	FV	white	gold:IRR	blue:Nⱼ	-	black	subscript j doubtful (tiny stroke; could be i); photo Nj
+2	1	STO	white	gold:√x	blue:yˣ	-	black	italic y
+2	2	RCL	white	gold:%T	blue:eˣ	-	black	italic e
+2	3	%	white	gold:Δ%	blue:LN	-	black	Δ drawn as outline triangle
+2	4	f	white	-	-	-	gold	
+2	5	g	white	-	-	-	blue	
+3	1	ENTER ↑	white	gold:PREFIX	blue:LAST X	-	black	double-width key; under CLEAR bracket; front X looks like a plain capital X in the figure (photo: LAST x with script x)
+3	2	CHS	white	gold:FIN	blue:EEX	-	black	under CLEAR bracket
+3	3	x≷y	white	gold:Σ	blue:R↓	-	black	under CLEAR bracket
+3	4	CLx	white	gold:ALL	blue:CL P	-	black	script x; under CLEAR bracket; front has a gap CL P (photo: CLP)
+4	1	−	black	gold:ΔDAYS	blue:P/R	-	white	Δ drawn as outline triangle, no space before DAYS
+4	2	7	black	-	blue:GTO	-	white	
+4	3	8	black	-	blue:BST	-	white	
+4	4	9	black	-	blue:SST	-	white	
+5	1	+	black	gold:DATE	blue:MEM	-	white	
+5	2	4	black	-	blue:PSE	-	white	
+5	3	5	black	-	blue:x≤y	-	white	italic x and y
+5	4	6	black	-	blue:x=0	-	white	
+6	1	×	black	gold:INTGR	blue:FRAC	-	white	
+6	2	1	black	-	blue:x̂,r	-	white	separator looks like a period in the figure; comma per photo and Function Key Index
+6	3	2	black	-	blue:ŷ,r	-	white	separator looks like a period in the figure; comma per photo and Function Key Index
+6	4	3	black	-	blue:n!	-	white	
+7	1	÷	black	gold:1/x	blue:x̄w	-	white	above-legend drawn as fraction with raised 1; front x̄ with subscript w
+7	2	0	black	-	blue:x̄	-	white	
+7	3	•	black	-	blue:s	-	white	lowercase s
+7	4	R/S	black	gold:Σ+	blue:Σ−	-	white	
+bracket	CLEAR	gold	3,1	3,4
+switch	OFF	ON
+switch	D.MY BEGIN	M.DY END
+brand	[hp logo, outlined box] HEWLETT • PACKARD 38E

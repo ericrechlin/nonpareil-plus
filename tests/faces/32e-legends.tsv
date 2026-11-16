@@ -1,0 +1,42 @@
+# Independent transcription of the HP-32E Owner's Handbook keyboard figure, made from the scan alone by a separate reader that had not seen the face. Press photograph used only as a second reader for doubtful glyphs; differences are noted, the figure's text is kept.
+# Source: HP-32E Advanced Scientific Calculator Owner's Handbook, part number 00032-90001 Rev. B, July 1978 (title page), hp32e-oh-en.pdf PDF page 6 (keyboard figure); figure crop 32e-06-cal.png, 600 dpi render of a 400 dpi scan.
+# PDF SHA-256: 27c7fdaf2f2c8c9475910647fa35533b297ec522e2ddbbffe06ccc38af5b095f
+# Notes: gold legends on the faceplate above keys; blue legends on key fronts. f key gold, g key blue; no legends above f or g.
+# CLEAR: gold bracket line with the word CLEAR over the whole ENTER ↑/CHS/EEX/CLx row (PREFIX, ALL, REG, Σ under it); the line starts at the left edge of ENTER ↑.
+# Key-front legends are small and partly blurred; ⁻¹ superscripts on SIN/COS/TAN and SINH/COSH/TANH fronts and the ˣ on the eˣ/10ˣ fronts are faint but legible. R↓ front x̂ written as x + U+0302; ŷ above R↓ written as precomposed U+0177.
+# 'Q' above x≷y and 'Q⁻¹' on its front (upper-case Q). 's' on the RCL front and 'r' on the STO front are lower case. '→ °F' above + has a visible gap between arrow and degree sign.
+# 'LST x' on the yˣ front has a clear gap; the press photograph shows 'LSTx' set tight.
+# row	col	cap	cap_ink	above	front	below	key_colour	comment
+1	1	√x	white	gold:FIX	blue:x²	-	black	superscript 2 faint
+1	2	1/x	white	gold:SCI	blue:π	-	black	drawn as fraction with raised 1
+1	3	yˣ	white	gold:ENG	blue:LST x	-	black	photo front reads LSTx (no gap)
+1	4	f	white	-	-	-	gold	
+1	5	g	white	-	-	-	blue	
+2	1	x≷y	white	gold:Q	blue:Q⁻¹	-	black	photo front reads Q-1
+2	2	R↓	white	gold:ŷ	blue:x̂	-	black	
+2	3	STO	white	gold:L.R.	blue:r	-	black	
+2	4	RCL	white	gold:x̄	blue:s	-	black	lowercase s
+2	5	Σ+	white	gold:Σ−	blue:n!	-	black	
+3	1	ENTER ↑	white	gold:PREFIX	blue:MANT	-	black	double-width key; under CLEAR bracket
+3	2	CHS	white	gold:ALL	blue:RAD	-	black	under CLEAR bracket
+3	3	EEX	white	gold:REG	blue:GRD	-	black	under CLEAR bracket
+3	4	CLx	white	gold:Σ	blue:DEG	-	black	script x; under CLEAR bracket
+4	1	−	black	gold:→in	blue:→mm	-	white	
+4	2	7	black	gold:SIN	blue:SIN⁻¹	-	white	
+4	3	8	black	gold:COS	blue:COS⁻¹	-	white	
+4	4	9	black	gold:TAN	blue:TAN⁻¹	-	white	
+5	1	+	black	gold:→°F	blue:→°C	-	white	gap between arrow and °F above
+5	2	4	black	gold:→R	blue:→P	-	white	
+5	3	5	black	gold:→RAD	blue:→DEG	-	white	
+5	4	6	black	gold:→H.MS	blue:→H	-	white	
+6	1	×	black	gold:→lbm	blue:→kg	-	white	
+6	2	1	black	gold:SINH	blue:SINH⁻¹	-	white	
+6	3	2	black	gold:COSH	blue:COSH⁻¹	-	white	
+6	4	3	black	gold:TANH	blue:TANH⁻¹	-	white	
+7	1	÷	black	gold:→gal	blue:→ltr	-	white	
+7	2	0	black	gold:LN	blue:eˣ	-	white	italic e
+7	3	•	black	gold:LOG	blue:10ˣ	-	white	
+7	4	%	black	gold:%Σ	blue:Δ%	-	white	Δ drawn as outline triangle
+bracket	CLEAR	gold	3,1	3,4
+switch	OFF	ON
+brand	[hp logo, outlined box] HEWLETT • PACKARD 32E

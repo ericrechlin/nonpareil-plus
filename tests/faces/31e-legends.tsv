@@ -1,0 +1,43 @@
+# Independent transcription of the HP-31E Owner's Handbook keyboard figure, made from the scan alone by a separate reader that had not seen the face. Press photograph used only as a second reader for doubtful glyphs; differences are noted, the figure's text is kept.
+# Source: HP-31E Scientific Calculator Owner's Handbook, part number 00031-90001 Rev. B, July 1978 (title page), hp31e-oh-en.pdf PDF page 5 (fold-out keyboard figure); figure crop 31e-05-cal.png, 600 dpi render of a 400 dpi scan.
+# PDF SHA-256: d4d8c7528fe712ffc505602404fc3c6dfaea865d97a05f874bfdc2a908b2da61
+# Notes: one prefix key only (gold f at row 2 col 5); no g key and no key-front legends on this model. All shifted legends are gold, on the faceplate above the keys.
+# ENTER ↑ carries two above-legends, MANT (left, over the left half) and PREFIX (right half). The CLEAR bracket line starts over PREFIX, not over MANT, and runs to the right edge of CLx (over PREFIX, ALL, REG, STK).
+# CLEAR bracket: label CLEAR printed gold in small spaced capitals; the bracket line itself is drawn black/grey in the figure (the press photograph shows a gold line).
+# 'LST x' above RCL: figure reads LST x (script x, clear gap); the press photograph shows 'LAST x'.
+# 1/x cap drawn as a fraction with a raised 1 (¹/x). '→ °F' and '→ °C' have a visible gap between arrow and degree sign; the other arrow legends are set tight. 'lbm', 'in', 'mm', 'kg' lower case.
+# SIN⁻¹/COS⁻¹/TAN⁻¹: function names upper case in the figure, superscript ⁻¹ clear.
+# row	col	cap	cap_ink	above	front	below	key_colour	comment
+1	1	√x	white	gold:FIX	-	-	black	
+1	2	1/x	white	gold:SCI	-	-	black	drawn as fraction with raised 1
+1	3	yˣ	white	gold:π	-	-	black	italic y
+1	4	eˣ	white	gold:10ˣ	-	-	black	italic e
+1	5	LN	white	gold:LOG	-	-	black	
+2	1	x≷y	white	gold:DEG	-	-	black	
+2	2	R↓	white	gold:RAD	-	-	black	
+2	3	STO	white	gold:GRD	-	-	black	
+2	4	RCL	white	gold:LST x	-	-	black	photo shows LAST x
+2	5	f	white	-	-	-	gold	gold prefix key; no g key on this model
+3	1	ENTER ↑	white	gold:MANT | gold:PREFIX	-	-	black	double-width key; CLEAR bracket starts over PREFIX (right half), not over MANT
+3	2	CHS	white	gold:ALL	-	-	black	under CLEAR bracket
+3	3	EEX	white	gold:REG	-	-	black	under CLEAR bracket
+3	4	CLx	white	gold:STK	-	-	black	script x; under CLEAR bracket
+4	1	−	black	gold:→R	-	-	white	
+4	2	7	black	gold:SIN	-	-	white	
+4	3	8	black	gold:COS	-	-	white	
+4	4	9	black	gold:TAN	-	-	white	
+5	1	+	black	gold:→P	-	-	white	
+5	2	4	black	gold:SIN⁻¹	-	-	white	
+5	3	5	black	gold:COS⁻¹	-	-	white	
+5	4	6	black	gold:TAN⁻¹	-	-	white	
+6	1	×	black	gold:→DEG	-	-	white	
+6	2	1	black	gold:→in	-	-	white	
+6	3	2	black	gold:→°F	-	-	white	gap between arrow and °F in figure
+6	4	3	black	gold:→lbm	-	-	white	
+7	1	÷	black	gold:→RAD	-	-	white	
+7	2	0	black	gold:→mm	-	-	white	
+7	3	•	black	gold:→°C	-	-	white	gap between arrow and °C in figure
+7	4	%	black	gold:→kg	-	-	white	
+bracket	CLEAR	gold	3,1	3,4
+switch	OFF	ON
+brand	[hp logo, outlined box] HEWLETT • PACKARD 31E
