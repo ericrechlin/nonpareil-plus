@@ -1,0 +1,45 @@
+# Independent transcription of the HP-41C/CV/CX keyboard legends from HP's press photographs HP 41C.jpg, HP 41CV.jpg and HP 41CX.jpg, made from the photographs alone by a separate reader that had not seen the face. Kept as written.
+# Sources: hp-press-photos/photos/HP 41C.jpg (1294x1797), HP 41CV.jpg (1307x1815), HP 41CX.jpg (1277x1773); rows cropped and enlarged 2x-6x with PIL; letter gaps in the gold legends measured on gold-pixel column profiles of HP 41C.jpg. The Owner's Handbook figure was not needed and not used.
+# 41CV and 41CX against 41C: compared key by key (caps, gold legends, blue front letters, and the four top-row keys); every legend is identical, including the spacing of x=y ?, x>y ?, SF, CF and LASTx. The only differences seen are not legends: the faceplate border line is silver on the 41C and gold/orange on the 41CV and 41CX, and the model badge below the keyboard reads 41C, 41CV or 41CX.
+# How read: cap = white legend on the key top; above = gold legend on the faceplate above the key; front = blue legend on the key's lower front face. The four top-row keys (ON, USER, PRGM, ALPHA) are grey rocker-style keys with white legends only. The gold shift key (row 4 col 1) is blank. SST, the back-arrow key and R/S have empty front faces.
+# Blue front letters are written as printed (capital letters, so the 6 key's front is capital X and the x key's front is capital Y); x and y in mathematical legends are written lowercase per the convention, although the photographs show them in HP's italic/script x and y.
+#row	col	cap	above	front	comment
+1	1	ON			grey top-row key
+1	2	USER			grey top-row key
+1	3	PRGM			grey top-row key
+1	4	ALPHA			grey top-row key
+2	1	Σ+	Σ−	A	
+2	2	1/x	yˣ	B	cap printed with a raised 1 and slanted fraction bar, script x
+2	3	√x	x²	C	root sign with overbar across the x
+2	4	LOG	10ˣ	D	
+2	5	LN	eˣ	E	gold e is italic
+3	1	x≷y	CLΣ	F	exchange symbol drawn as > over <, script x and y
+3	2	R↓	%	G	
+3	3	SIN	SIN⁻¹	H	gold legend printed with a small gap before ⁻¹
+3	4	COS	COS⁻¹	I	
+3	5	TAN	TAN⁻¹	J	gold legend printed with a small gap before ⁻¹
+4	1				gold shift key, no legends
+4	2	XEQ	ASN	K	
+4	3	STO	LBL	L	
+4	4	RCL	GTO	M	
+4	5	SST	BST		front face blank
+5	1	ENTER ↑	CATALOG	N	double-width key; clear word gap between ENTER and the arrow; CATALOG centred over the whole key
+5	2	CHS	ISG	O	
+5	3	EEX	RTN	P	
+5	4	←	CLx/A		cap is a bold left arrow only; x in the gold legend is a script x; front face blank
+6	1	−	x=y ?	Q	visible gap before ? (about twice the letter spacing)
+6	2	7	SF	R	S and F printed with wide letter spacing, but not read as a word gap
+6	3	8	CF	S	C and F printed with wide letter spacing, but not read as a word gap
+6	4	9	FS?	T	no gap before ?
+7	1	+	x≤y?	U	no gap before ? (the wide ≤ sign squeezes the legend); ≤ drawn with its lower bar slanted
+7	2	4	BEEP	V	
+7	3	5	P→R	W	
+7	4	6	R→P	X	
+8	1	×	x>y ?	Y	visible gap before ?
+8	2	1	FIX	Z	
+8	3	2	SCI	=	
+8	4	3	ENG	?	
+9	1	÷	x=0 ?	:	gap before ? is narrower than in x=y ? and x>y ? but still wider than the letter spacing; read as a gap, uncertain
+9	2	0	π	SPACE	
+9	3	•	LASTx	,	script x; slight gap between T and x, about the same as the L-to-x gap in CLx/A, so not read as a word gap (could be read as LAST x)
+9	4	R/S	VIEW		front face blank
