@@ -1,0 +1,16 @@
+model: 15c-192
+source: Pepin Torres, Quick Start Guide, Audio EQ Cookbook HP15c CE software pac, pages 1-2 (member audio_eq_cookbook_quick_start_guide.pdf): Fs in R9, f0 in R.0, Q in R.1, A in R.2, GSB C; filter n's coefficients in row n of Matrix B (bn) and Matrix A (an; row 1 for the first six filters); GSB D with the B row in Y and fx in X gives H(fx), GSB 0 its magnitude in dB
+source: the guide gives no worked numbers; checked against the cookbook's formulas (R. Bristow-Johnson), worked independently for a low-pass (row 1) with Fs 48000, f0 1000, Q 0.7071, A 1: b0 b1 b2 = 0.0043 0.0086 0.0043, a0 a1 a2 = 1.0923 -1.9829 0.9077 (not normalised by a0), |H(f0)| = 20 log 0.7071 = -3.0104 dB
+keys: 48000 STO 9 1000 STO . 0 .7071 STO . 1 1 STO . 2 GSB C
+wait: 900
+keys: f CHS 1 f RCL RCL B  => 0.0043
+keys: RCL B  => 0.0086
+keys: RCL B  => 0.0043
+keys: f CHS 1 RCL A  => 1.0923
+keys: RCL A  => -1.9829
+keys: RCL A  => 0.9077
+keys: f RCL 1 ENTER 1000 GSB D
+wait: 300
+keys: GSB 0
+wait: 60
+keys:  => -3.0104

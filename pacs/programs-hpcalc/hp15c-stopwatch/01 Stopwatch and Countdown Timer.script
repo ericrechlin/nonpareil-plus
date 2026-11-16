@@ -1,0 +1,6 @@
+model: 15c
+source: Pepin Torres, User Guide, Stopwatch and Countdown Timer for HP15c CE (rev1), page 1 (member stopwatch_countdown_timer_for_hp15c_users_guide.pdf): the countdown shows the count in PSE units until it reaches zero, then the display blinks until a key is pressed
+source: the guide gives no worked numbers; the stopwatch's running tally depends on the PSE duration and is not checked
+keys: 3 GSB A
+wait: 10
+keys: ←  => 0.0000

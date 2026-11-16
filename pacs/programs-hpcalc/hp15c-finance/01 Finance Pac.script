@@ -1,0 +1,43 @@
+model: 15c-192
+source: the guide (member Finance_15c_2.pdf) has no worked examples; each function is checked against independent maths: SETTLED BY FORMULA, NOT VERIFIED against a published example
+source: TVM (keys A-E, from the HP-15C Advanced Functions Handbook): n 360, i 0.75 %, PV 100000, FV 0 -> PMT = -100000 x .0075 / (1 - 1.0075^-360) = -804.6226
+source: dates (MM.DDYYYY): 1 Jan 2000 is Julian Day 2451545; 4 July 1776 was a Thursday (4); 1 Jan to 31 Dec 2000 is 365 days; 1 Jan 2000 + 60 days = 1 Mar 2000
+source: NPV (years in R.9, flows in R0-R2, rate in X): -1000, 500, 600 at 10 % = -49.5868; IRR (SOLVE .1) = 6.3941 %
+source: weighted average of 10 at 5 and 30 at 6 = 5.75 (volumes 40); sales tax 10 %: 110 with tax = 100 + 10, 100 before tax = 110
+keys: 360 GSB A .75 GSB B 100000 GSB C 0 GSB E GSB D
+wait: 20
+keys: R/S
+wait: 60
+keys:  => -804.6226
+keys: 1.012000 GSB 6
+wait: 20
+keys:  => 2,451,545.000
+keys: 7.041776 GSB . 5
+wait: 20
+keys:  => 4.0000
+keys: 1.012000 ENTER 12.312000 GSB 9
+wait: 20
+keys:  => 365.0000
+keys: 1.012000 ENTER 60 GSB . 9
+wait: 20
+keys:  => 3.0120
+keys: 2451545 GSB . 6
+wait: 20
+keys:  => 1.0120
+keys: 1000 CHS STO 0 500 STO 1 600 STO 2 2 STO . 9 10 GSB . 1
+wait: 60
+keys:  => -49.5868
+keys: 0 ENTER 20 f ÷ . 1
+wait: 300
+keys:  => 6.3941
+keys: f x≷y 10 ENTER 5 Σ+ 30 ENTER 6 Σ+ GSB 0
+wait: 20
+keys:  => 5.7500
+keys: x≷y  => 40.0000
+keys: 10 STO . 8 110 GSB 8
+wait: 20
+keys:  => 100.0000
+keys: x≷y  => 10.0000
+keys: 100 GSB . 8
+wait: 20
+keys:  => 110.0000

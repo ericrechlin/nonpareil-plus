@@ -1,0 +1,21 @@
+model: 15c
+title: Stopwatch and Countdown Timer
+source: hpcalc.org item 9697, "Stopwatch and Countdown Timer for HP 15c 1.0", Pepin Torres, 2025-07-26: https://www.hpcalc.org/details/9697
+source: https://www.hpcalc.org/other/apps/stopwatch15c.zip (SHA-256 073d4f1019393f1da86de2a8c88c5d264e864baf44ac6edbb673c693b64d8d2c)
+source: member stopwatch_and_countdown_timer/stopwatch_countdown_timer.mem (SHA-256 2fe50270a6979673246d3cf1297923c13f9877f1920869ee7982e4c5edd73bf0), the author's HP 15c CE memory image (copied to source/), read back through the 15c program display by tools/hpcalc_programs.py decode; keyed in again it reproduces every program register of the image
+source: member stopwatch_and_countdown_timer/stopwatch_countdown_timer.15c (SHA-256 c7229d0e5c3b32b7c80633c7258e7761f801694f360bff55b9dd76b012ba6dde), the author's text listing: identical step for step
+
+001  42,21,11
+002  42,31
+003  1
+004  30
+005  43,30,0
+006  22,11
+007  43,4,9
+008  43,32
+009  42,21,12
+010  42,31
+011  1
+012  40
+013  22,12
+014  43,32

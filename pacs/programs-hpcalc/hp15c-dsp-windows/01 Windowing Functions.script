@@ -1,0 +1,14 @@
+model: 15c
+source: Pepin Torres, User Guide, Windowing Function Figure of Merit Calculator for HP15c CE (rev1), pages 1-2 (member dsp_windows_for_hp15c_users_guide.pdf): R2 window ID, R3 N, R4 alpha, R5 f, GSB A, figures of merit in Matrix E (E[1..7])
+source: the guide gives no worked numbers; checked against the standard definitions (Harris, Proc. IEEE 1978), worked independently for window 2 (cos^alpha, alpha = 2: Hann, periodic) with N = 16 at f = 0.5 bin: coherent gain 1/2, ENBW 3/2 bins, processing loss 10 log 1.5 = 1.7609 dB (power 2/3), scalloping loss 1.4235 dB (linear 0.8488), worst-case loss 3.1844 dB (power 0.4804), |H(f)|/N = 0.4244 (-7.4441 dB), arg H(f) = -pi/2
+# The full version reports the losses in dB as negative numbers (gains); the smaller one as linear and power ratios.
+keys: 2 STO 2 16 STO 3 2 STO 4 .5 STO 5 GSB A
+wait: 900
+keys: f CHS 1 f RCL RCL E  => 0.5000
+keys: RCL E  => 1.5000
+keys: RCL E  => -1.7609
+keys: RCL E  => -1.4235
+keys: RCL E  => -3.1844
+keys: RCL E  => -7.4441
+keys: RCL E  => -1.5708
+keys: f RCL
