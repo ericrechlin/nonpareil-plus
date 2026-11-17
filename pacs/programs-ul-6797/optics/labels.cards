@@ -1,0 +1,102 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Optics
+# (pacs/manuals-ul-6797/hp6797-ul-optics.pdf; SHA-256 and pages in README.md).
+# Each User Instructions page draws the card its program is labelled on: the title, the gold (f) row
+# above and the white row of A-E labels. Transcribed from those drawings (tools/ul_cards.py sheet);
+# format and conventions: pacs/programs-ul-6797/README.md, "The label card".
+# [NN] is the program's number in the book's table; "page" is the PDF page of the drawing.
+# A label drawn on two lines is written \stack{upper}{lower}; a drawn fraction \frac{num}{den}.
+
+[01a]
+# Handwritten drawing. The two cards of Optical Design I are drawn one after the other: card 1 "OPTICAL DESIGN 1A"
+# on PDF page 7, card 2 "OPTICAL DESIGN 1B" on PDF page 10 (the detector lists both for each program).
+page: 7
+title: OPTICAL DESIGN 1A
+n: LOAD N|LOAD δN|LOAD EFL|RUN|
+
+[01b]
+# Handwritten drawing of card 2 (see 01a).
+page: 10
+title: OPTICAL DESIGN 1B
+f: →R1_{b}|R2_{b}|R3_{b}|R4_{b}|
+n: →R1_{a}|R2_{a}|R3_{a}|R4_{a}|RUN
+
+[02]
+page: 16
+title: OPTICAL RAY TRACE  OPTICAL DESIGN II
+f: ENT DATA|MOD DATA|MOD N|MOD Y_{o}|OSC' tol
+n: 1',L'|LA'|OSC'|efl|LA' tol
+
+[03]
+# Handwritten drawing, the keys boxed in a grid.
+page: 21
+title: LENS CALC - SAG, ANGLE, MIN/MAX
+f: f →|±/\stack{MAX}{MIN}|±/\stack{MAX}{MIN}|±/\stack{MAX}{MIN}|max/min
+n: START|R|D|S|φ
+# LOOK: the first f label is handwritten "f →"; the first letter is not certain.
+
+[04]
+# The keys are boxed off by vertical rules. The S of the title is overdrawn with a small mark.
+page: 26
+title: RAY TRACE-- SPHERES,PARABOLOIDS AND FLATS
+f: parabola|see int?|find a'b'|→α,(x,y)|→α ,y_{i}
+n: →R, d|→f_{a}, f_{b}|→r_{i}|→a, b|→a,y_{i}
+# LOOK: the Greek letter in the fourth and fifth f labels is drawn as a curly letter that reads α (or ∝); transcribed α.
+
+[05]
+page: 31
+title: GENERAL LENS TRACER
+f: →a,(x_{o}y_{o})|→α,(x_{o}y_{o})|→α,b|→α,y_{i}|f(y)
+n: see int?|→r_{i}|→a,b|→a,y_{i}|find a'b'
+# LOOK: the first f label has its arrow and "a" overstruck; the Greek letter of the second to fourth f labels reads α (or ∝).
+
+[06]
+# Handwritten drawing. The large middle line "LA', OSC' MERIDINAL/PARAXIAL" is the title; the small words
+# above are the f row.
+page: 36
+title: LA', OSC' MERIDINAL/PARAXIAL
+f: MERID.|BEND.|LA'OSC'||PARAXIAL
+n: Q (Q_{x})|\stack{SIN U}{(SIN U')}|S' OR ℓ'|y (y')|u (u')
+# LOOK: the second Q of the first n label has a small stray mark after it (an x or a prime).
+
+[07]
+# Handwritten drawing in very small letters.
+page: 41
+title: First Order Raytracing
+f: Recall A Matrix|Recall B Matrix|Invert Stk Mat.|y↑u↑N_{o}↑N_{k}→H ȳ↑a↑R/S|Recall E Mat.
+n: a_{1}↑a_{2}↑a_{3}↑a_{4}|b_{1}↑b_{2}↑b_{3}↑b_{4}|N'↑N↑R→K R/S|d'↑N'→D' R/S|Mult. A B
+# LOOK: the fourth f label is too small and crowded to read with certainty; the text is a best reading. The "M" of Matrix is drawn like an H.
+
+[08]
+# The title runs over two lines, "Fraunhofer Diffraction" / "(monodisperse)".
+page: 46
+title: Fraunhofer Diffraction (monodisperse)
+n: Start||||
+
+[09]
+# Handwritten drawing.
+page: 51
+title: KUBELKA-MUNK
+n: sd↑kd→R,T|R↑T→sd,kd|→R_{∞}|R_{∞}→sd/kd|\frac{sd}{kd}→R_{∞}
+# LOOK: the subscript of R in the third to fifth labels is tiny and reads "∞"; transcribed so.
+
+[10]
+# Handwritten drawing.
+page: 56
+title: RAY TRACE PARABOLA
+f: PRINT CONST|θ_{y} TILT||Z_{i}|Z_{o}
+n: SCAN MIR.|θ_{x}↑θ_{y}|X_{m}-SCANY|X_{m}↑Y_{m}-STP|X_{o}↑Y_{o}
+
+[11]
+# The fifth key carries three tiers: "P?" above, then h, n and ℓ'_n (italic), then E, R/S and R/S below them;
+# the italic "n" before "Start" is part of the first label.
+page: 63
+title: PARAXIAL RAY TRACING PART 1 - Tracing
+f: ||||P?
+n: n  Start|EFL|||\stack{h  n  ℓ'_{n}}{E  R/S  R/S}
+# LOOK: the fifth n label stacks three pairs (h over E, n over R/S, ℓ'_n over R/S) that are written here as two lines.
+
+[12]
+# "N" and "DEL" are both printed in the third column, which they share; written as one label.
+page: 68
+title: PARAXIAL RAY TRACING  Part 2 Store
+n: Initialize||N  DEL||

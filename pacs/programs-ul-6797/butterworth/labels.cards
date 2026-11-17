@@ -1,0 +1,67 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Butterworth and Chebyshev Filters
+# (pacs/manuals-ul-6797/hp6797-ul-butterworth.pdf; SHA-256 and pages in README.md). Transcribed from the card
+# drawn on each program's User Instructions page; format: pacs/programs-ul-6797/README.md, "The label card".
+# Programs 04-10 are hand-lettered grid cards: the upper cell of a key is its f row, the lower cell its n row.
+
+[01]
+page: 9
+title: BUTTERWORTH FILTER
+f: Poles||→ NUMERATOR||
+n: Data||f→rad/sa|rad/sa→f|
+
+[02]
+page: 18
+title: Butterworth and Chebyshev Filter Response
+f: (Ripple)|f_{U}|\stack{CHEBYSHEV}{LP: f→Atten}|BP: f→Atten|HP: f→Atten
+n: # Poles|f_{L}|\stack{BUTTERWORTH}{LP:f→Atten}|BP:f→Atten|HP:f→Atten
+# LOOK: the CHEBYSHEV and BUTTERWORTH rows are drawn over each other across the last three keys.
+
+[03]
+page: 25
+f: ||A_{MAX}|\stack{CHEBYSHEV}{f}|τ_{g}
+n: n|f_{MIN}|f_{MAX}|\stack{BUTTERWORTH}{f}|τ_{g}
+# LOOK: the words CHEBYSHEV and BUTTERWORTH head the fourth key's two rows.
+
+[04]
+page: 33
+f: Butterworth|Chebychev|||
+n: A_{p}(dB)|A_{s}(dB)|n→λ|λ→n|λ→A_{s}
+
+[05]
+page: 42
+f: Butterworth|\stack{Convert Chebychev}{-3dB@ω=1}|Sinh^{-1}(x)|Cosh^{-1}(x)|Tanh^{-1}(x)
+n: n|\stack{Chebychev}{εdB}|Sinh(x)|Cosh(x)|Tanh(x)
+# LOOK: the inverse-function labels read Sinh^{-1}(x), Cosh^{-1}(x), Tanh^{-1}(x).
+
+[06]
+page: 53
+f: Type 1|Type 2|Type 6|Type 7|All Types
+n: f_{center}|Bandwidth|Resistance||
+
+[07]
+page: 66
+f: Type 8|Type 9|Type 10|Type 11|All Types
+n: f_{center}|BW|R||
+
+[08]
+page: 84
+f: \stack{Lowpass}{Type 1}|\stack{Lowpass}{Type 2}|\stack{Highpass}{Type 1}|\stack{Highpass}{Type 2}|
+n: f_{center}|BW|R|\stack{Bandstop}{Type 1}|\stack{Bandstop}{Type 2}
+# The next page (85) draws a second card that reads only "CONTINUED FROM PREVIOUS PAGE".
+
+[09]
+page: 91
+title: Y→Δ , Δ→Y TRANSFORMATION
+f: C|L, R|||print stored elements
+n: element 1|element M|element 2|Y→Δ|Δ→Y
+# LOOK: the second key's lower cell reads "element M".
+
+[10a]
+page: 100
+title: Chebychev Active L.P. Filters & Pole locations, CARD #1
+n: ε_{dB}|filter order, n|resistance R|f_{-3dB} and start|f_{-εdB} and start
+
+[10b]
+page: 101
+title: Chebychev Active L.P. Filters & Pole locations CARD #2 (FOR 3^{rd} order section)
+n: START||||

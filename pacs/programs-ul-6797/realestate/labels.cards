@@ -1,0 +1,82 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Real Estate
+# (pacs/manuals-ul-6797/hp6797-ul-realestate.pdf; SHA-256 and pages in README.md).
+# Each User Instructions page draws the card its program is labelled on: the title, the gold (f) row
+# above and the white row of A-E labels. Transcribed from those drawings (tools/ul_cards.py sheet);
+# format and conventions: pacs/programs-ul-6797/README.md, "The label card".
+# [NN] is the program's number in the book's table; "page" is the PDF page of the drawing.
+
+[01]
+page: 7
+# "PREPAYMENT / YIELD" and "PREPAYMENT / PERIOD" are each one name over two lines, joined
+title: MORTGAGE YIELD
+f: f START||||
+n: n|FT YIELD|PREPAYMENT YIELD|PREPAYMENT PERIOD|SUMMATION
+
+[02]
+page: 12
+title: MORTGAGE PRICING NO. 1
+f: f START||||
+n: COMPUTE|(i)|(PMT)|(PV)|(Y)
+
+[03]
+page: 17
+# "f START" is drawn at the title's height, left of it; E carries three lines: "Yield STO 0", "i_2 ↑", "pmt_2 ↑", "pv_2"
+title: MORTGAGE PRICING NO. 2
+f: f START|i_{1} (STO)|pmt_{1} (STO)|pv_{i} (STO)|Yield STO 0
+n: ||CALCULATE||i_{2} ↑ pmt_{2} ↑ pv_{2}
+# LOOK: E, the three lower lines (i_2 ↑, pmt_2 ↑, pv_2) stand below "Yield STO 0" and the last is cut by the card edge
+
+[04]
+page: 22
+title: YEARLY AMORTIZATION SCHEDULE
+f: →Sched.||||P?
+n: Y1 ↑ Y2|i|PMT|PV|→INT:R.B.
+
+[05]
+page: 27
+# no title drawn: the book's program title
+title: Amount of Equity at Any Time
+f: D$|D%||Ns|Es
+n: N made|i|PMT|Pp|Epp
+
+[06]
+page: 31
+title: ELLWOOD INCOME VALUATION FOR INCOME PROPERTY APPRAISAL
+f: ||||
+n: δ i_{1}  n_{1}|α  n_{2}|i_{2}||(i + x)^{y}
+
+[07]
+page: 35
+# "TAXABLE / INCOME" etc. are each one name over two lines, joined; "f start" is drawn above CAP RATE
+title: INCOME PROPERTY ANALYSIS
+f: f start||||
+n: CAP RATE|TAXABLE INCOME|SPENDABLE INCOME|EQUITY INCOME|NEXT YEAR
+
+[08]
+page: 40
+# handwritten; "NEW / INC/WEEK" in C is one name over two lines, joined
+title: RETURN ON EQUITY RENTAL PROPERTY
+f: START|INC/WEEK|NEW INC/WEEK|→ INC, EQ,%|P?
+n: PY|1ST MORT|1ST i|2ND MORT|2ND i
+# LOOK: A n "PY" is handwritten and could be "PV"
+
+[09]
+page: 49
+# handwritten, every key boxed in two boxes (upper = f row, lower = n row); the title is above the boxes
+title: REAL ESTATE INVESTMENT ANALYSIS
+f: down payment|Value bldg life RATE|Straight line depr. amt /yr||tax bracket (incremental)
+# LOOK: B f: "Value" and "RATE" are written at an angle around "bldg / life"; the order is not clear
+n: first mortgage PV↑ n↑ %/yr|second mort. PV↑ %/yr|net income|Compute full analysis. enter yr #|compute abbr. analysis enter yr #
+
+[10]
+page: 56
+title: INTERNAL RATE OF RETURN
+f: ||||
+n: INV|CF MAX|CF|-IRR|
+
+[11]
+page: 67
+# the book draws a second, empty card (PDF page 68); the n labels are boxed
+title: DEPRECIATION SCHEDULES
+f: →S.L.|→SOYD|→D.B.|→CROSS|P?
+n: SBV|SAL|LIFE|YR|FACT

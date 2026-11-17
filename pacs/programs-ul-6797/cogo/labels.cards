@@ -1,0 +1,85 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: COGO-Surveying
+# (pacs/manuals-ul-6797/hp6797-ul-cogo.pdf; SHA-256 and pages in README.md). Transcribed from the card
+# drawn on each program's User Instructions page; format: pacs/programs-ul-6797/README.md, "The label card".
+# Every card has an upper label line (the f row) and a lower one (the n row).
+
+[01]
+page: 13
+title: COGO -01:  BASIC TRAVERSE, INVERSE AND SIDESHOTS
+f: AZ→|BRG/QD INPUT|SUPP. ∠|MODE|AREA↓
+n: P.O.B.|BRG  TRAV|INVERSE|DEFLEC.TRAV|R
+
+[02]
+page: 19
+title: COGO-02:  BEARING - BEARING INTERSECTION
+f: AZ→BRG|BRG/QD INPUT|SUPP. ∠||AREA
+n: P.O.B.|BRG. TRAV.|N_{3}E_{3}/N_{2}E_{2}|DEFLEC.TRAV|R↓PRINT
+
+[03]
+page: 24
+title: COGO-03  BEARING DISTANCE INTERSECTION
+f: AZ→BRG.|BRG/QD INPUT|SUPP. ∠||
+n: P.O.B.|BRG. TRAV.|N_{3}E_{3}, R|DEF. TRAV|R↓,PRINT
+
+[04]
+page: 29
+title: COGO-04:  DISTANCE-DISTANCE INTERSECTION
+f: AZ→BRG.|BRG/QD INPUT|SUPP. ∠||AREA
+n: P.O.B.|BRG.TRAV.|INVRS/DIST|DEF.TRAV.|R↓PRINT
+
+[05]
+page: 34
+title: COGO-05: TRAVERSE OF CURVE
+f: AZ→BRG|BRG/QD INPUT|SUPP. ∠||
+n: P.O.B.|BRG.TRAV.|±Δ,±R|DEF.TRAV.|R↓ PRINT
+
+[06]
+page: 39
+title: COGO-06; CURVE INVERSE AND TRAVERSE
+f: AZ→BRG|BRG/QD INPUT|SUPP. ∠||AREA
+n: P.O.B.|BRG.TRAV.|INVERSE,R.|DEFLEC.TRAV.|R ↓ PRINT
+
+[07]
+page: 44
+title: COGO-07:  COMPASS RULE ADJUSTMENT
+f: |BRQ/QD INPUT|SUPP. ∠|PART NO.|AREA
+n: P.O.B.,INIT|BEARING TRAV.|INVERSE|DEF TRAV/P/R|R↓,PRINT
+# LOOK: the second f label is drawn BRQ/QD (a slip for BRG/QD).
+
+[08]
+page: 49
+title: COGO-08:  ROTATION OF AXES
+f: AZ→BRG|BRG/QD INPUT|SUPP. ∠||AREA
+n: P.O.B.&INIT.|BRG.TRAV.|INVERSE|DEFLEC.TRAV|R↓ PRINT
+
+[09a]
+page: 54
+title: COGO -09:  CRANDALL'S RULE ADJUSTMENT\\CARD I
+f: AZ→BRG|BRG/QD input|SUPP. ∠|PART NO.|
+n: P.O.B,init|BRG TRAV|INVERSE|DEF.TRAV/P/R|R↓PRINT
+# Card I is drawn at the top of PDF page 54, card II below the table.
+
+[09b]
+page: 54
+title: COGO-09  CRANDALL'S RULE ADJUSTMENT\\CARD II
+f: |BRG/QD INPUT|||AREA
+n: Initialize|BRG.Trav|Inverse|Def. Trav.|R↓Print
+
+[10]
+page: 60
+title: COGO-10:  TRANSIT RULE ADJUSTMENT
+f: |BRQ/QD INPUT||PART NO.|AREA
+n: P.O.B.INIT|BEARING TRAV|INVERSE|DEF TRAV/P/R|R↓,PRINT
+# LOOK: the second f label is drawn BRQ/QD, as on program 07.
+
+[11]
+page: 65
+title: COGO-11:  TO INSCRIBE CURVE
+f: AZ→BRG|BRG/QD INPUT|SUPP. ∠||
+n: P.O.B.,INIT|AZ TRAV|RAD↑|DEFLEC.TRAV|R↓PRINT
+
+[12]
+page: 70
+title: COGO-12:  SLOPE SHOT TRAVERSE
+f: AZ → BRG|BRG/QD INPUT|SUPP. ∠||AREA
+n: P.O.B init.|AZIMUTH INP|INVERSE|DEFLEC. ∠|R↓PRINT

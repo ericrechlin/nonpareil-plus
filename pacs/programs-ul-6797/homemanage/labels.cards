@@ -1,0 +1,85 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Home Management
+# (pacs/manuals-ul-6797/hp6797-ul-homemanage.pdf; SHA-256 and pages in README.md).
+# Each User Instructions page draws the card its program is labelled on: the title, the gold (f) row
+# above and the white row of A-E labels. Transcribed from those drawings (tools/ul_cards.py sheet);
+# format and conventions: pacs/programs-ul-6797/README.md, "The label card".
+# [NN] is the program's number in the book's table; "page" is the PDF page of the drawing.
+# A label drawn on two lines of one size is written \stack{upper}{lower}.
+
+[01]
+# Handwritten drawing of card 1 (PDF page 8). Also drawn: "(FORM 1040)" over "(SCHED. D,G)" at the top right,
+# and a boxed "STORE" over the second to fourth keys with arrows down to OTI, CG and AyrTI (not placed in any
+# cell). PDF page 9 draws the program's second card, handwritten: "TAX TABLE CARD 1 (or 2)" with three lines of
+# text ("MARRIED-JOINT $1,000-39,999 (or $40,000+)", "MARRIED-SEPARATE $1,000-19,999 (or $20,000+)",
+# "INDIVIDUAL $1,000-19,999 (or $20,000+)") and no key labels; it is not a block of its own.
+page: 8
+title: INCOME TAX PLANNING-I
+n: START|OTI|CG|A_{yr}TI|RUN
+
+[02]
+page: 14
+title: TRUE COST OF INSURANCE POLICY
+f: Init||||
+n: \stack{Face}{Amount}|\stack{Dividend}{Premiums}|\stack{C.V.Beg.}{C.V.End}|\stack{Int. Rate}{Cost/Thou.}|\stack{Cost/Thou.}{Int. Rate}
+
+[03]
+# PDF page 20 draws the program's second card with the same labels.
+page: 19
+title: AUTOMOBILE COST/TIRE COST
+f: Tire 1|Tire 2|Tire 3|Best Buy|Display
+n: Auto 1|Auto 2|Use|Years|Cost
+
+[04]
+page: 25
+title: COMPARISON SHOPPING
+n: New Data|\stack{Price ↑}{Amt.}|Cheapest|\stack{Correct}{Error}|
+
+[05]
+# Handwritten drawing.
+page: 29
+title: TIME & CHARGES
+n: CHG1|CHG2|RUN||
+
+[06]
+# The title "Reconcile Checking Account" is printed underlined, on three lines, at the top right; dashes are
+# printed between the two lines of the second and third keys.
+page: 33
+title: Reconcile Checking Account
+f: |\stack{Clear}{Out Chks}|\stack{Clear}{Out Dep}||
+n: Balance|Out Chks|Out Dep|Clear|
+
+[07]
+page: 37
+title: SAVINGS ACCOUNT COMPOUNDED DAILY
+n: Year|i|Date|Deposit|Withdraw
+
+[08]
+page: 43
+title: ACCUMULATED INT/REMAINING BAL
+f: →SCHED||||P?
+n: J,K|i|PMT|PV|→INT;RB
+
+[09a]
+# The line at the top reads "(# Shares E↑ Price R/S)", then "fE" and "Print/No Print" after wide gaps; it is
+# used as the title. PDF page 55 draws the program's second card with the same labels.
+page: 54
+title: (# Shares E↑ Price R/S)  fE  Print/No Print
+n: \stack{NEW}{PORTFOLIO}|\stack{ADD}{STOCK}|\stack{DELETE}{STOCK#?}|\stack{DATE}{ASSEMBLED}|\stack{CORRECT}{ENTRY#?}
+
+[09b]
+# PDF page 49 draws the program's second card with the same labels.
+page: 48
+title: (Price ↑ Dividends R/S)
+n: Initial|Totals|||Print
+
+[10]
+# PDF page 65 draws the program's second card: blank (no title, no labels).
+page: 64
+title: DCF RATE
+n: START|\stack{LUMP}{SUM}|SERIES|\stack{CALC}{RATE}|\stack{NEXT}{PASS}
+
+[11]
+page: 72
+title: DIET PLANNING
+f: Male|Female|Metric|English|
+n: Basal Met||Cal/Day|Diet|Init
