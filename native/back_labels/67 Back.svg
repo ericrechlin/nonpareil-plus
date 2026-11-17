@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg version="1.1" width="150" height="121.4" viewBox="0 0 150 121.4" xmlns="http://www.w3.org/2000/svg">
+<title>HP-67 back label</title>
+<desc>Drawn by tools/make_67_back.py from Eric Rechlin's scan of the HP-67 back label (67-back.jpg). Text: TeX Gyre Heros Bold standing in for Helvetica.</desc>
+<text xml:space="preserve" style="font-weight:bold;font-size:3.4000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="47.6096" y="9.5000">USEFUL CONVERSION FACTORS</text>
+<path d="M 45.6096,11.5000 L 104.3904,11.5000" fill="none" stroke="#2c292a" stroke-width="0.55" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"/>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="6.0000" y="19.0000">TEMPERATURE</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="38.0000" y="19.0000">FAHRENHEIT</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="73.6497" y="19.0000">= 1.8 CELSIUS + 32</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="38.0000" y="23.0000">CELSIUS</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="73.6497" y="23.0000">= 5/9 (FAHRENHEIT − 32)</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="38.0000" y="27.0000">KELVIN</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="73.6497" y="27.0000">= CELSIUS + 273.15</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="38.0000" y="31.0000">RANKINE</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="73.6497" y="31.0000">= FAHRENHEIT + 459.67</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="6.0000" y="37.2000">PRESSURE</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="38.0000" y="37.2000">1 ATMOSPHERE</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="73.6497" y="37.2000">= 760 mmHg AT SEA LEVEL</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="38.0000" y="41.2000">1 ATMOSPHERE</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="73.6497" y="41.2000">= 14.7 POUNDS PER SQUARE INCH</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="38.0000" y="45.2000">1 ATMOSPHERE</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="73.6497" y="45.2000">= 101 325 PASCALS</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="6.0000" y="51.4000">ENERGY</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="38.0000" y="51.4000">1 BRITISH THERMAL UNIT</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="73.6497" y="51.4000">= 1 055.055 853 JOULES</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="38.0000" y="55.4000">1 KILOCALORIE (MEAN)</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="73.6497" y="55.4000">= 4 190.02 JOULES</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="38.0000" y="59.4000">1 WATT-HOUR</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="73.6497" y="59.4000">= 3 600 JOULES*</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="6.0000" y="65.6000">MASS</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="38.0000" y="65.6000">1 OUNCE (MASS)</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="73.6497" y="65.6000">= 28.349 523 12 GRAMS</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="38.0000" y="69.6000">1 POUND (MASS)</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="73.6497" y="69.6000">= 0.453 592 37 KILOGRAM*</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="6.0000" y="75.8000">LENGTH</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="38.0000" y="75.8000">1 INCH</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="73.6497" y="75.8000">= 25.4 MILLIMETERS*</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="38.0000" y="79.8000">1 FOOT</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="73.6497" y="79.8000">= 0.304 8 METER*</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="38.0000" y="83.8000">1 MILE (STATUTE)†</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="73.6497" y="83.8000">= 1.609 344 KILOMETERS*</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="6.0000" y="90.0000">AREA</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="38.0000" y="90.0000">1 SQUARE FOOT</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="73.6497" y="90.0000">= 0.092 903 04 SQUARE METER*</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="38.0000" y="94.0000">1 ACRE</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="73.6497" y="94.0000">= 43 560 SQUARE FEET</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="6.0000" y="100.2000">VOLUME</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="38.0000" y="100.2000">1 GALLON (FLUID)†</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="73.6497" y="100.2000">= 3.785 411 784 LITERS*</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="6.0000" y="106.4000">FORCE</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="38.0000" y="106.4000">1 POUND (FORCE)</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.7000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="73.6497" y="106.4000">= 4.448 221 615 NEWTONS</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.2000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="52.3235" y="114.4000">† U.S. VALUES CHOSEN   *EXACT VALUES</text>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.2000px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="63.4489" y="118.4000">MADE IN SINGAPORE</text>
+<path d="M 2.0000,2.0000 H 148.0000 V 119.4000 H 2.0000 Z" fill="none" stroke="#2c292a" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"/>
+</svg>
