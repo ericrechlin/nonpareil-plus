@@ -1,0 +1,161 @@
+model: 97
+title: To Inscribe Curve
+source: HP-67/97 Users' Library Solutions: COGO-Surveying, program COGO-11 (book pages 59-63; PDF pages 63-67); key codes are HP-97 (the forms read "97 Program Listing I/II"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 4.
+# Note: Angles are entered and shown in DD.MMSS. Traverse at least one leg first (A, then B, f b or D); at the PI turn the new heading with a "zero" distance (D, then R/S with no entry: the result is only displayed), then key the radius and C: TAN, then E for ARC, CHD and the central angle; R/S traverses to the P.T.
+# Note: There is no inverse traverse and no area recall here (the book's example finishes with COGO-01). C and D leave the calculator in RAD and register 5 in radians: before continuing with COGO-01's D, key RCL 5, R→D, STO 5 (the book's Operating Limits).
+# The forms' FLAGS box names flag 1 "NON PRINT"; the program uses flag 2 for it (steps 049, 094).
+001  *LBLA  21 11
+002  STO2  35 02
+003  R↓  -31
+004  STO1  35 01
+005  CLX  -51
+006  STO6  35 06
+007  1  01
+008  8  08
+009  0  00
+010  STO9  35 09
+011  RTN  24
+012  *LBLC  21 13
+013  RAD  16 -22
+014  STO8  35 08
+015  ENT↑  -21
+016  ×  -35
+017  RCL7  36 07
+018  2  02
+019  ÷  -24
+020  TAN  43
+021  STO3  35 03
+022  LSTX  16 -63
+023  -  -45
+024  ×  -35
+025  ST-6  35 -45 06
+026  RCL8  36 08
+027  RCL3  36 03
+028  ABS  16 31
+029  ×  -35
+030  STO4  35 04
+031  LSTX  16 -63
+032  TAN⁻¹  16 43
+033  STO3  35 03
+034  COS  42
+035  ×  -35
+036  2  02
+037  ×  -35
+038  RCL3  36 03
+039  ENT↑  -21
+040  +  -55
+041  RCL8  36 08
+042  ×  -35
+043  RCL4  36 04
+044  RCL7  36 07
+045  R→D  16 46
+046  →HMS  16 35
+047  *LBLE  21 15
+048  R↓  -31
+049  F2?  16 23 02
+050  R/S  51
+051  PRTX  -14
+052  R/S  51
+053  RCL5  36 05
+054  RCL4  36 04
+055  GTO2  22 02
+056  *LBLb  21 16 12
+057  DEG  16 -21
+058  X⇄Y  -41
+059  HMS→  16 36
+060  X⇄Y  -41
+061  ENT↑  -21
+062  ENT↑  -21
+063  2  02
+064  ÷  -24
+065  INT  16 34
+066  RCL9  36 09
+067  ×  -35
+068  X⇄Y  -41
+069  RCL9  36 09
+070  ×  -35
+071  COS  42
+072  R↑  16 -31
+073  ×  -35
+074  -  -45
+075  →HMS  16 35
+076  *LBLB  21 12
+077  0  00
+078  GTO1  22 01
+079  *LBLD  21 14
+080  RCL5  36 05
+081  *LBL1  21 01
+082  RAD  16 -22
+083  X⇄Y  -41
+084  HMS→  16 36
+085  D→R  16 45
+086  +  -55
+087  EEX  -23
+088  CHS  -22
+089  9  09
+090  CF3  16 22 03
+091  R/S  51
+092  F3?  16 23 03
+093  GTO8  22 08
+094  SF2  16 21 02
+095  *LBL2  21 02
+096  →R  44
+097  ST+1  35 -55 01
+098  STO3  35 03
+099  X⇄Y  -41
+100  ST+2  35 -55 02
+101  STO4  35 04
+102  2  02
+103  ÷  -24
+104  RCL2  36 02
+105  -  -45
+106  ×  -35
+107  ST+6  35 -55 06
+108  RCL4  36 04
+109  RCL3  36 03
+110  →P  34
+111  X⇄Y  -41
+112  RCL5  36 05
+113  -  -45
+114  STO7  35 07
+115  RCL5  36 05
+116  +  -55
+117  STO5  35 05
+118  R→D  16 46
+119  →HMS  16 35
+120  RCL2  36 02
+121  RCL1  36 01
+122  R↑  16 -31
+123  GTOE  22 15
+124  *LBL8  21 08
+125  X⇄Y  -41
+126  R↓  -31
+127  GTO2  22 02
+128  *LBLa  21 16 11
+129  DEG  16 -21
+130  HMS→  16 36
+131  ENT↑  -21
+132  SIN  41
+133  SIN⁻¹  16 41
+134  X<0?  16 -45
+135  CHS  -22
+136  →HMS  16 35
+137  PRTX  -14
+138  R↓  -31
+139  9  09
+140  0  00
+141  ÷  -24
+142  1  01
+143  +  -55
+144  INT  16 34
+145  PRTX  -14
+146  RTN  24
+147  *LBLc  21 16 13
+148  ABS  16 31
+149  RCL9  36 09
+150  X⇄Y  -41
+151  CHS  -22
+152  HMS+  16 -55
+153  RTN  24
+154  R/S  51

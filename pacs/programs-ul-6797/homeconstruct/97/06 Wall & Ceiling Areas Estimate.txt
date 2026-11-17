@@ -1,0 +1,70 @@
+model: 97
+title: Wall & Ceiling Areas Estimate
+source: HP-67/97 Users' Library Solutions: Home Construction Estimating, program 6 (book pages 23-27; PDF pages 27-31); key codes are HP-97 (the form reads "97 Program Listing I")
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: label E occurs twice, as printed: the first E after C gives the gross area (ceiling plus wall), the E after D the net area (the label search runs forward from the current step).
+# Note: f E (e) initializes; the totals (f A) are printed on the 97 (PRTX; pauses on the 67) and end with the total net area. Registers outside R4-R9 are left alone, so the Estimate series can go on.
+001  *LBLe  21 16 15
+002  0  00
+003  STO6  35 06
+004  STO7  35 07
+005  STO8  35 08
+006  RTN  24
+007  *LBLA  21 11
+008  STO9  35 09
+009  RTN  24
+010  *LBLB  21 12
+011  STO4  35 04
+012  R↓  -31
+013  STO5  35 05
+014  R↑  16 -31
+015  ×  -35
+016  ST+7  35 -55 07
+017  RTN  24
+018  ST-7  35 -45 07
+019  R/S  51
+020  *LBLC  21 13
+021  RCL4  36 04
+022  RCL5  36 05
+023  +  -55
+024  2  02
+025  ×  -35
+026  RCL9  36 09
+027  ×  -35
+028  ST+8  35 -55 08
+029  RTN  24
+030  *LBLE  21 15
+031  +  -55
+032  RTN  24
+033  *LBLD  21 14
+034  ST+6  35 -55 06
+035  -  -45
+036  RCL4  36 04
+037  RCL5  36 05
+038  ×  -35
+039  -  -45
+040  RTN  24
+041  *LBLE  21 15
+042  RCL4  36 04
+043  RCL5  36 05
+044  ×  -35
+045  +  -55
+046  RTN  24
+047  *LBLa  21 16 11
+048  RCL7  36 07
+049  PRTX  -14
+050  RCL8  36 08
+051  PRTX  -14
+052  +  -55
+053  PRTX  -14
+054  RCL6  36 06
+055  PRTX  -14
+056  RCL8  36 08
+057  -  -45
+058  CHS  -22
+059  PRTX  -14
+060  RCL7  36 07
+061  +  -55
+062  PRTX  -14
+063  RTN  24
+064  R/S  51

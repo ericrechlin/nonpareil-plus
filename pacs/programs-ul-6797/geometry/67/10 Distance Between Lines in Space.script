@@ -1,0 +1,12 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Geometry, page 53 (PDF page 57), the sample problem and its repeat with line 1 changed
+# SET STATUS FIX 2 is the power-on display; A-D show the x of their point (page 54).
+# Line 1: (30, 14, 10) and (0, 46, 10); line 2: (124, 50, -30) and (0, 36, 16): distance 2.59.
+keys: 30 ENTER 14 ENTER 10 A                     => 30.00
+keys: 0 ENTER 46 ENTER 10 B                      => 0.00
+keys: 124 ENTER 50 ENTER 30 CHS C                => 124.00
+keys: 0 ENTER 36 ENTER 16 D                      => 0.00
+keys: E                                          => 2.59
+# Line 1's second point moved to (5, 48, 7): distance 3.02.
+keys: 5 ENTER 48 ENTER 7 B                       => 5.00
+keys: E                                          => 3.02

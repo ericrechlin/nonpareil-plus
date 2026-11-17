@@ -1,0 +1,76 @@
+model: 97
+title: Demography II: Expectation of Life and Reproductive Value
+source: HP-67/97 Users' Library Solutions: Biology, program 2 (book pages 7-10; PDF pages 11-14); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# The worked example's v2 is printed 1.595; the program shows 1.596 (v2 = 1.59563 for r = .0552).
+001  *LBLA  21 11
+002  CLRG  16 -53
+003  STO1  35 01
+004  RTN  24
+005  *LBLB  21 12
+006  DSP3  -63 03
+007  STO4  35 04
+008  X⇄Y  -41
+009  STO3  35 03
+010  ×  -35
+011  RCL7  36 07
+012  +  -55
+013  STO7  35 07
+014  R↓  -31
+015  STO2  35 02
+016  RCL1  36 01
+017  ×  -35
+018  STO5  35 05
+019  RCL6  36 06
+020  RCL3  36 03
+021  +  -55
+022  STO6  35 06
+023  RCL2  36 02
+024  RCL3  36 03
+025  RCL4  36 04
+026  ×  -35
+027  ×  -35
+028  RCL9  36 09
+029  +  -55
+030  STO9  35 09
+031  RCL2  36 02
+032  RTN  24
+033  *LBLC  21 13
+034  RCL6  36 06
+035  RCL3  36 03
+036  ÷  -24
+037  R/S  51
+038  RCL5  36 05
+039  CHS  -22
+040  eˣ  33
+041  RCL3  36 03
+042  ×  -35
+043  RCL4  36 04
+044  ×  -35
+045  RCL8  36 08
+046  +  -55
+047  STO8  35 08
+048  RCL5  36 05
+049  eˣ  33
+050  RCL3  36 03
+051  ÷  -24
+052  ×  -35
+053  RTN  24
+054  *LBLD  21 14
+055  DSP4  -63 04
+056  RCL7  36 07
+057  R/S  51
+058  RCL1  36 01
+059  eˣ  33
+060  RTN  24
+061  *LBLE  21 15
+062  RCL9  36 09
+063  RCL7  36 07
+064  ÷  -24
+065  R/S  51
+066  RCL7  36 07
+067  LN  32
+068  RCL1  36 01
+069  ÷  -24
+070  RTN  24
+071  R/S  51

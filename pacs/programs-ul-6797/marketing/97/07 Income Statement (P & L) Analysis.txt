@@ -1,0 +1,209 @@
+model: 97
+title: Income Statement (P & L) Analysis
+source: HP-67/97 Users' Library Solutions: Marketing/Sales, program 7 (book pages 32-39; PDF pages 36-43); key codes are HP-97 ("97 Program Listing I/II", an HP-97 printer tape)
+# SET STATUS: flags 0-2 off (flag 3 not marked); no angle or display mode marked.
+# Note: the tax rate is 48%: the constant .52 (1 - .48) is at steps 043-045, 063-065,
+# 111-113 and 189-191 (Program Description I gives older step numbers: 44-5, 64-5,
+# 112-3, 190-1). Steps 099-103 (1 4 CHS STOI GTO(i)) are marked "superfluous junk" on
+# the form and are never reached.
+# Note: after a variable is changed, run a solution (A-E) before using f a - f e.
+001  *LBLA  21 11
+002  STOA  35 11
+003  F3?  16 23 03
+004  RTN  24
+005  RCLC  36 13
+006  GSB2  23 02
+007  ÷  -24
+008  STO9  35 09
+009  1  01
+010  GSB4  23 04
+011  ÷  -24
+012  STOA  35 11
+013  RTN  24
+014  *LBLB  21 12
+015  STOB  35 12
+016  F3?  16 23 03
+017  RTN  24
+018  RCLC  36 13
+019  GSB2  23 02
+020  ÷  -24
+021  STO9  35 09
+022  CHS  -22
+023  RCLA  36 11
+024  +  -55
+025  RCLA  36 11
+026  ÷  -24
+027  EEX  -23
+028  2  02
+029  ×  -35
+030  STOB  35 12
+031  RTN  24
+032  *LBLC  21 13
+033  STOC  35 13
+034  F3?  16 23 03
+035  RTN  24
+036  GSB1  23 01
+037  GSB2  23 02
+038  ×  -35
+039  STOC  35 13
+040  RTN  24
+041  *LBL2  21 02
+042  RCLE  36 15
+043  .  -62
+044  5  05
+045  2  02
+046  ÷  -24
+047  RCLD  36 14
+048  +  -55
+049  CHS  -22
+050  EEX  -23
+051  2  02
+052  +  -55
+053  EEX  -23
+054  2  02
+055  ÷  -24
+056  RTN  24
+057  *LBLD  21 14
+058  STOD  35 14
+059  F3?  16 23 03
+060  RTN  24
+061  GSB3  23 03
+062  RCLE  36 15
+063  .  -62
+064  5  05
+065  2  02
+066  ÷  -24
+067  -  -45
+068  STOD  35 14
+069  RTN  24
+070  *LBLa  21 16 11
+071  STO6  35 06
+072  R↓  -31
+073  STOA  35 11
+074  SPC  16 -11
+075  SPC  16 -11
+076  RCLB  36 12
+077  PRTX  -14
+078  RCLC  36 13
+079  PRTX  -14
+080  RCLD  36 14
+081  PRTX  -14
+082  SPC  16 -11
+083  *LBL5  21 05
+084  CF3  16 22 03
+085  GSBE  23 15
+086  0  00
+087  X>Y?  16 -34
+088  R/S  51
+089  RCLA  36 11
+090  PRTX  -14
+091  RCLE  36 15
+092  PRTX  -14
+093  SPC  16 -11
+094  RCLA  36 11
+095  RCL6  36 06
+096  -  -45
+097  STOA  35 11
+098  GTO5  22 05
+099  1  01
+100  4  04
+101  CHS  -22
+102  STOI  35 46
+103  GTOi  22 45
+104  *LBLE  21 15
+105  STOE  35 15
+106  F3?  16 23 03
+107  RTN  24
+108  GSB3  23 03
+109  RCLD  36 14
+110  -  -45
+111  .  -62
+112  5  05
+113  2  02
+114  ×  -35
+115  STOE  35 15
+116  RTN  24
+117  *LBL3  21 03
+118  RCLC  36 13
+119  GSB1  23 01
+120  ÷  -24
+121  CHS  -22
+122  1  01
+123  +  -55
+124  EEX  -23
+125  2  02
+126  ×  -35
+127  RTN  24
+128  *LBL1  21 01
+129  RCLA  36 11
+130  *LBL4  21 04
+131  RCLB  36 12
+132  EEX  -23
+133  2  02
+134  ÷  -24
+135  CHS  -22
+136  1  01
+137  +  -55
+138  ×  -35
+139  STO9  35 09
+140  RTN  24
+141  *LBLd  21 16 14
+142  GSBe  23 16 15
+143  RCL9  36 09
+144  RCLD  36 14
+145  ×  -35
+146  EEX  -23
+147  2  02
+148  ÷  -24
+149  STO8  35 08
+150  RTN  24
+151  *LBLe  21 16 15
+152  RCL9  36 09
+153  RCLE  36 15
+154  EEX  -23
+155  2  02
+156  ÷  -24
+157  ×  -35
+158  STO7  35 07
+159  RTN  24
+160  *LBLc  21 16 13
+161  RCL9  36 09
+162  RTN  24
+163  *LBLb  21 16 12
+164  RCLA  36 11
+165  PRTX  -14
+166  RCL9  36 09
+167  -  -45
+168  LSTX  16 -63
+169  X⇄Y  -41
+170  CHS  -22
+171  PRTX  -14
+172  X⇄Y  -41
+173  PRTX  -14
+174  SPC  16 -11
+175  RCLC  36 13
+176  CHS  -22
+177  PRTX  -14
+178  +  -55
+179  PRTX  -14
+180  SPC  16 -11
+181  GSBd  23 16 14
+182  CHS  -22
+183  PRTX  -14
+184  X⇄Y  -41
+185  R↓  -31
+186  +  -55
+187  PRTX  -14
+188  SPC  16 -11
+189  .  -62
+190  5  05
+191  2  02
+192  X⇄Y  -41
+193  ×  -35
+194  LSTX  16 -63
+195  -  -45
+196  PRTX  -14
+197  LSTX  16 -63
+198  +  -55
+199  PRTX  -14
+200  R/S  51

@@ -1,0 +1,28 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Geometry, page 48 (PDF page 52), the sample problem: D1 = [10, 20, 30], D2 = [-20, 30, -60], Rf = 10, run four times (above, below, left, right)
+# Hand-written for each model (FIX keys differ).
+# SET STATUS: FIX, n = 4 (keyed: FIX DSP 4).
+# f b overwrites line 2's registers, so each case keys in Rf and both lines again (page 49: "for a
+# new case go back to 2"). The displays after A and the first line (Rf, then x1' = x1 - Rf sin theta1
+# or x1 + Rf sin theta1; D and E shift a line as B or C by the sign of its angle) are checked so that each key waits for the program to stop.
+keys: FIX DSP 4
+# Above (B, B): x = -4.5096, y = 23.1699.
+keys: 10 A                                       => 10.0000
+keys: 10 ENTER 20 ENTER 30 B                     => 5.0000
+keys: 20 CHS ENTER 30 ENTER 60 CHS B f A         => -4.5096
+keys: f B                                        => 23.1699
+# Below (C, C): x = -11.8301, y = -4.1506.
+keys: 10 A                                       => 10.0000
+keys: 10 ENTER 20 ENTER 30 C                     => 15.0000
+keys: 20 CHS ENTER 30 ENTER 60 CHS C f A         => -11.8301
+keys: f B                                        => -4.1506
+# Left (D, D): x = -21.8301, y = 13.1699.
+keys: 10 A                                       => 10.0000
+keys: 10 ENTER 20 ENTER 30 D                     => 5.0000
+keys: 20 CHS ENTER 30 ENTER 60 CHS D f A         => -21.8301
+keys: f B                                        => 13.1699
+# Right (E, E): x = 5.4904, y = 5.8494.
+keys: 10 A                                       => 10.0000
+keys: 10 ENTER 20 ENTER 30 E                     => 15.0000
+keys: 20 CHS ENTER 30 ENTER 60 CHS E f A         => 5.4904
+keys: f B                                        => 5.8494

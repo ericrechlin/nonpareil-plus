@@ -1,0 +1,35 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Pulmonary, page 7 (PDF page 13), sample problem
+# Hand-written for each model (print: lines on the 97 only).
+# Print mode MAN (switch 1 position 0), so the tape holds only the program's PRTX output.
+switch: 1 0
+# "Load male spirometry card sides 1 & 2: 60 [CHS] [A] 28 [f] [A]": program 1 is loaded and
+# stores height (in, keyed negative) and age; then the female card is loaded, registers kept
+# (load:, as reading the card does).
+load: 01 Pulmonary Medicine-Male Spirometry Standards.txt
+keys: 60 CHS A 28 f A
+load: 02 Pulmonary Medicine-Female Spirometry Standards.txt
+# Measured VC 3: predicted VC and % predicted.
+keys: 3 B                                => 89.98
+print: 3.33 ***
+print: 89.98 ***
+# Predicted FEV1, MEFR, MVV, RV, TLC, FRC.
+keys: f B                                => 2.70
+print: 2.70 ***
+keys: C                                  => 5.15
+print: 5.15 ***
+keys: f C                                => 87.16
+print: 87.16 ***
+keys: D                                  => 1.36
+print: 1.36 ***
+keys: f D                                => 4.25
+print: 4.25 ***
+keys: E                                  => 2.30
+print: 2.30 ***
+# FEF: predicted (printed), 25% VC; t25% .40 shows 75% VC; t75% 1.0: actual FEF and % predicted.
+keys: f E                                => 0.75
+print: 3.46 ***
+keys: .40 R/S                            => 2.25
+keys: 1.0 R/S                            => 72.23
+print: 2.50 ***
+print: 72.23 ***

@@ -1,0 +1,31 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Geometry, pages 2-4 (PDF pages 6-8), the four sample problems, run in order
+# Hand-written for each model: FIX n is f DSP DSP n and H← is g H← (HMS→, 31 74 = f #74)
+# on the 67; no printer (PRTX is f -x-, a pause), so only the steady display is checked;
+# the result is the last value paused, so each run waits out its pause before the next keys.
+# SET STATUS: FIX, n = 4 (keyed: f DSP DSP 4).
+keys: f DSP DSP 4
+# Page 2: coordinates of a point, a = 1.290, b = 1.470, d = 2.000, e = .568:
+# x = .8679, y = 1.186. The book writes y to three places, so the display is checked in FIX 3;
+# the program shows it in FIX 4 (1.1864: b sin(alpha + theta) from the page 2 equations is 1.18644).
+keys: 1.29 ENTER 1.47 ENTER 2 ENTER .568 A   => 1.2900
+keys: B
+wait: 6
+keys: f DSP DSP 3                              => 1.186
+keys: f DSP DSP 4                              => 1.1864
+# Page 3: inclined hole, a = 1.630, b = .260, r1 = .200, d2 = .4375: theta = 59.7007, x = 1.0619.
+keys: 1.63 ENTER .26 ENTER .2 ENTER .4375 A  => 1.6300
+keys: C                                      => 1.0619
+wait: 6
+# Page 4, sample 1: sine bar K = 5, gage blocks e = 1.7101: alpha = 20.0000.
+keys: 5 ENTER 1.7101 f D                     => 5.0000
+keys: D                                      => 20.0000
+wait: 6
+# Sample 2: K = 10, alpha = 32.12 degrees: e = 5.3169.
+keys: 10 ENTER 32.12 f E                     => 10.0000
+keys: E                                      => 5.3169
+wait: 6
+# Sample 3: K = 5, alpha = 21 deg 12' 41" (21.1241, converted by H←, the 67's HMS→ = f #74): e = 1.8090.
+keys: 5 ENTER 21.1241 f #74 f E              => 5.0000
+keys: E                                      => 1.8090
+wait: 6

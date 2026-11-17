@@ -1,0 +1,85 @@
+model: 97
+title: Economic Insulation Thickness
+source: HP-67/97 Users' Library Solutions: Energy Conservation, program 3 (book pages 14-17; PDF pages 20-23); key codes are HP-97 (the form reads "97 Program Listing I")
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: A stores the constant 3.46 x 10^-3 (R6) that D and E use: press A (with I or any value) before D R/S or E R/S.
+001  *LBLA  21 11
+002  STO1  35 01
+003  3  03
+004  .  -62
+005  4  04
+006  6  06
+007  EEX  -23
+008  3  03
+009  CHS  -22
+010  STO6  35 06
+011  RCL1  36 01
+012  R/S  51
+013  RCL2  36 02
+014  RCL3  36 03
+015  ×  -35
+016  RCL4  36 04
+017  ×  -35
+018  RCL5  36 05
+019  ×  -35
+020  RCL7  36 07
+021  ÷  -24
+022  √X  54
+023  RCL6  36 06
+024  ×  -35
+025  6  06
+026  RCL5  36 05
+027  ×  -35
+028  -  -45
+029  STO1  35 01
+030  RTN  24
+031  *LBLB  21 12
+032  STO2  35 02
+033  R↓  -31
+034  STO5  35 05
+035  RTN  24
+036  *LBLC  21 13
+037  STO3  35 03
+038  RTN  24
+039  *LBLD  21 14
+040  STO4  35 04
+041  R/S  51
+042  RCL1  36 01
+043  RCL5  36 05
+044  6  06
+045  ×  -35
+046  +  -55
+047  RCL6  36 06
+048  ÷  -24
+049  X²  53
+050  RCL2  36 02
+051  RCL5  36 05
+052  ×  -35
+053  RCL3  36 03
+054  ×  -35
+055  RCL7  36 07
+056  ÷  -24
+057  ÷  -24
+058  STO4  35 04
+059  RTN  24
+060  *LBLE  21 15
+061  STO7  35 07
+062  R/S  51
+063  RCL2  36 02
+064  RCL5  36 05
+065  ×  -35
+066  RCL4  36 04
+067  ×  -35
+068  RCL3  36 03
+069  ×  -35
+070  RCL1  36 01
+071  RCL5  36 05
+072  6  06
+073  ×  -35
+074  +  -55
+075  RCL6  36 06
+076  ÷  -24
+077  X²  53
+078  ÷  -24
+079  STO7  35 07
+080  RTN  24

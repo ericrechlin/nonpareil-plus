@@ -1,0 +1,12 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: EE (Lab), page 30 (PDF page 34), problems 1 and 2
+# Hand-written for the 97: ENG 2 (the form's SET STATUS) is ENG DSP 2.
+keys: ENG DSP 2
+# Problem 1: V1 = 0 (not keyed), V2 = 12, Vi = 8, C = 47 uF, t = 1 s; R = 19.4 kohm.
+keys: 12 A 8 B 47 EEX CHS 6 C 1 E
+keys: D                        => 19.4 03
+# Problem 2: V1 = 12, V2 = -24, R = 1 Mohm, C = 47 uF; t for Vi = -23, -22, -21 V.
+keys: 12 f A 24 CHS A 23 CHS B 1 EEX 6 D 47 EEX CHS 6 C
+keys: E                        => 168. 00
+keys: 22 CHS B E               => 136. 00
+keys: 21 CHS B E               => 117. 00

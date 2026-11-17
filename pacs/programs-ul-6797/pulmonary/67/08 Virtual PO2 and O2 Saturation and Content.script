@@ -1,0 +1,30 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Pulmonary, page 42 (PDF page 48), sample problems 1-2, run in order; and the Pulmonary Program Series example, pages 11-12 (PDF pages 17-18), venous, arterial and alveolar blood
+# Hand-written for each model: no printer on the 67 (PRTX is a pause), so only the steady display is checked.
+# (1) Page 42: PO2 75, PCO2 45, pH 7.35, BT 40 C: virtual PO2; estimated SAT; content with
+# Hgb 16; stored as venous (E shows the stored arterial content, none yet).
+keys: 75 f B 45 f C 7.35 f D
+keys: 40 f E                             => 59.71
+keys: A                                  => 90.92
+keys: B 16 C                             => 19.68
+keys: E                                  => 0.00
+# (2) The same blood with an actual PO2 of 75 (f A recalls it).
+keys: f A A                              => 95.08
+keys: B C                                => 20.62
+# (3) Page 11, venous blood: PO2 40, PCO2 44, pH 7.375 (in the series stored by Blood
+# Acid-Base Status; keyed here), BT 39; Hgb 15 (keyed here); stored as venous.
+keys: 40 f B 44 f C 7.375 f D
+keys: 39 f E                             => 34.64
+keys: A                                  => 66.54
+keys: B 15 C                             => 13.48
+keys: E
+# (4) Page 11, arterial blood: PO2 90, PCO2 40, pH 7.4, the BT (39) recalled by f D;
+# the Hgb (15) recalled by B; stored as arterial.
+keys: 90 f B 40 f C 7.4 f D f E          => 80.59
+keys: A                                  => 95.91
+keys: B C                                => 19.53
+keys: D
+# (5) Page 12, alveolar: PAO2 148.31 (from the Alveolar-Arterial Oxygen Tension Difference
+# program; keyed here as printed); the Hgb recalled.
+keys: 148.31 A                           => 98.91
+keys: B C                                => 20.34

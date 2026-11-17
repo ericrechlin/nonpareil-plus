@@ -1,0 +1,29 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Games, page 61 (PDF page 65), sample problem: seed 25, eight shots, a direct hit on the eighth, and the new game
+# Hand-written for each model (RCL I is h RC I on the 67; the win is printed on the 97).
+# The book lists each display in turn: after A, 15.00 (the torpedoes, a
+# pause: steps 051-052 RCL I PSE) and then 0.00; after each shot the distance
+# (a pause, step 064) and the torpedoes left. The program stops on 0.00 after
+# the torpedoes left pause (steps 053-054 CLX R/S); the steady display is
+# checked, and the book's torpedoes left with RCL I (the count is I).
+# The distances (31.02, 29.02, 30.36 ...) show only in pauses and are not checked.
+# The win prints 8888888888 (PRTX; a pause on the 67) and a new game starts
+# by itself, seeded from the last one: 15.00 (RCL I) and 0.00 again.
+keys: 25 A                     => 0.00
+keys: h RCL => 15.00
+keys: 50 ENTER 50 R/S          => 0.00
+keys: h RCL => 14.00
+keys: 40 ENTER 50 R/S          => 0.00
+keys: h RCL => 13.00
+keys: 30 ENTER 50 R/S          => 0.00
+keys: h RCL => 12.00
+keys: 35 ENTER 50 R/S          => 0.00
+keys: h RCL => 11.00
+keys: 38 ENTER 50 R/S          => 0.00
+keys: h RCL => 10.00
+keys: 39 ENTER 50 R/S          => 0.00
+keys: h RCL => 9.00
+keys: 39 ENTER 21 R/S          => 0.00
+keys: h RCL => 8.00
+keys: 39 ENTER 79 R/S          => 0.00
+keys: h RCL => 15.00

@@ -1,0 +1,83 @@
+model: 97
+title: Genetic Inference from Truncate Data
+source: HP-67/97 Users' Library Solutions: Biology, program 11 (book pages 51-54; PDF pages 55-58); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLE  21 15
+002  DSP3  -63 03
+003  CLRG  16 -53
+004  STO1  35 01
+005  RTN  24
+006  *LBLA  21 11
+007  RCL1  36 01
+008  X⇄Y  -41
+009  STO2  35 02
+010  Yˣ  31
+011  1  01
+012  -  -45
+013  CHS  -22
+014  ÷  -24
+015  RCL2  36 02
+016  ×  -35
+017  STO3  35 03
+018  ST+7  35 -55 07
+019  X⇄Y  -41
+020  ST+6  35 -55 06
+021  RCL3  36 03
+022  1  01
+023  RCL1  36 01
+024  -  -45
+025  ×  -35
+026  ST+4  35 -55 04
+027  1  01
+028  ST+5  35 -55 05
+029  RCL5  36 05
+030  R/S  51
+031  *LBLB  21 12
+032  RCL6  36 06
+033  RCL7  36 07
+034  ÷  -24
+035  RTN  24
+036  *LBLC  21 13
+037  RCL6  36 06
+038  RCL4  36 04
+039  -  -45
+040  ENT↑  -21
+041  ×  -35
+042  RCL4  36 04
+043  ÷  -24
+044  RTN  24
+045  *LBLD  21 14
+046  .  -62
+047  4  04
+048  5  05
+049  X>Y?  16 -34
+050  GTO1  22 01
+051  X⇄Y  -41
+052  .  -62
+053  6  06
+054  3  03
+055  5  05
+056  ×  -35
+057  .  -62
+058  5  05
+059  5  05
+060  +  -55
+061  CHS  -22
+062  eˣ  33
+063  RTN  24
+064  *LBL1  21 01
+065  X⇄Y  -41
+066  2  02
+067  .  -62
+068  4  04
+069  3  03
+070  ×  -35
+071  .  -62
+072  0  00
+073  4  04
+074  5  05
+075  +  -55
+076  CHS  -22
+077  eˣ  33
+078  RTN  24
+079  R/S  51

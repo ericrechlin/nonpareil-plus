@@ -1,0 +1,22 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Medical Practitioner, page 24 (PDF page 30), solutions 1 (male) and 2 (female)
+# Each result is printed (PRTX: printed on the 97, a pause on the 67) and left in the display; the book's
+# short forms are shown in the program's display mode ("60" and "54" are 60.00 and 54.00 in FIX 2).
+# 1) Male: triceps 9 mm, scapular 12 mm, 132 lbs (keyed negative: lbs).
+keys: f A                      => 0.00
+keys: 9 f B                    => 9.00
+keys: 12 f C                   => 12.00
+keys: 132 CHS f E              => 60.00
+keys: A                        => 1.07112
+keys: B                        => 12.46
+keys: C                        => 7.47
+keys: D                        => 52.53
+# 2) Female: triceps 8 mm, iliac 15 mm, 54 kg.
+keys: f A                      => 1.00
+keys: 8 f B                    => 8.00
+keys: 15 f D                   => 15.00
+keys: 54 f E                   => 54.00
+keys: A                        => 1.05721
+keys: B                        => 18.07
+keys: C                        => 9.76
+keys: D                        => 44.24

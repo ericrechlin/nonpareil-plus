@@ -1,0 +1,228 @@
+model: 97
+title: Traverse, Inverse, and Sideshots
+source: HP-67/97 Users' Library Solutions: Forestry, program 10 (book pages 42-54; PDF pages 46-58; listing pages 53-54, printed sideways); key codes are HP-97 (the forms read "97 Program Listing I/II"; printed listing)
+# SET STATUS: flags 0 and 1 on, 2 and 3 off, DEG, FIX 4.
+# Note: f a toggles flag 0 (shows 1 for bearing/azimuth input, 0 for field angles) and f b toggles flag 1 (1
+# traverse, 0 sideshots); the book says to press again if the display is not the one wanted. Results are printed
+# (PRINTx) on the 97 and paused on the 67.
+001  *LBLA  21 11
+002  CLRG  16 -53
+003  1  01
+004  STOI  35 46
+005  SPC  16 -11
+006  PRTX  -14
+007  R↓  -31
+008  STO8  35 08
+009  X⇄Y  -41
+010  PRTX  -14
+011  STO7  35 07
+012  X⇄Y  -41
+013  PRTX  -14
+014  1  01
+015  8  08
+016  0  00
+017  STO9  35 09
+018  R/S  51
+019  *LBLB  21 12
+020  F0?  16 23 00
+021  GTO0  22 00
+022  RCL9  36 09
+023  HMS+  16 -55
+024  *LBLC  21 13
+025  HMS→  16 36
+026  F0?  16 23 00
+027  GTO1  22 01
+028  RCL0  36 00
+029  +  -55
+030  GTO1  22 01
+031  *LBL0  21 00
+032  X⇄Y  -41
+033  HMS→  16 36
+034  X⇄Y  -41
+035  ENT↑  -21
+036  ENT↑  -21
+037  2  02
+038  ÷  -24
+039  INT  16 34
+040  RCL9  36 09
+041  ×  -35
+042  X⇄Y  -41
+043  RCL9  36 09
+044  ×  -35
+045  COS  42
+046  R↑  16 -31
+047  ×  -35
+048  -  -45
+049  *LBL1  21 01
+050  1  01
+051  →R  44
+052  *LBL8  21 08
+053  →P  34
+054  X⇄Y  -41
+055  X>0?  16 -44
+056  GTO7  22 07
+057  3  03  # code printed 63 (a faded 03); KEY ENTRY 3 and the constant 360 (comment "360 + AZ") settle 03
+058  6  06
+059  0  00
+060  +  -55
+061  *LBL7  21 07
+062  F1?  16 23 01
+063  STO0  35 00
+064  STOA  35 11
+065  →HMS  16 35
+066  SPC  16 -11
+067  PRTX  -14
+068  RTN  24
+069  *LBLD  21 14
+070  SPC  16 -11
+071  PRTX  -14
+072  HMS→  16 36
+073  X⇄Y  -41
+074  PRTX  -14
+075  →R  44
+076  X≤Y?  16 -35
+077  X⇄Y  -41
+078  R/S  51
+079  *LBLd  21 16 14
+080  RCL6  36 06
+081  SPC  16 -11
+082  SPC  16 -11
+083  PRTX  -14
+084  R↓  -31
+085  RCL4  36 04
+086  ABS  16 31
+087  RCL5  36 05
+088  +  -55
+089  PRTX  -14
+090  R↓  -31
+091  CF1  16 22 01
+092  GSBc  23 16 13
+093  SF1  16 21 01
+094  R↓  -31
+095  R↓  -31
+096  R/S  51
+097  *LBLc  21 16 13
+098  RCL8  36 08
+099  -  -45
+100  RCL3  36 03
+101  -  -45
+102  X⇄Y  -41
+103  RCL7  36 07
+104  -  -45
+105  RCL2  36 02
+106  -  -45
+107  GSB8  23 08
+108  HMS→  16 36
+109  X⇄Y  -41
+110  GSB4  23 04
+111  R↑  16 -31
+112  RCL1  36 01
+113  RTN  24
+114  *LBLE  21 15
+115  RCL0  36 00
+116  X⇄Y  -41
+117  F1?  16 23 01
+118  GTO4  22 04
+119  RCLA  36 11
+120  X⇄Y  -41
+121  *LBL4  21 04
+122  F1?  16 23 01
+123  ST+6  35 -55 06
+124  STO1  35 01
+125  PRTX  -14
+126  →R  44
+127  F1?  16 23 01
+128  GTO2  22 02
+129  X⇄Y  -41
+130  RCL3  36 03
+131  +  -55
+132  RCL8  36 08
+133  +  -55
+134  X⇄Y  -41
+135  RCL2  36 02
+136  +  -55
+137  RCL7  36 07
+138  +  -55
+139  RCLA  36 11
+140  GTO3  22 03
+141  *LBL2  21 02
+142  ST+2  35 -55 02
+143  X⇄Y  -41
+144  ST+3  35 -55 03
+145  2  02
+146  ÷  -24
+147  RCL3  36 03
+148  -  -45
+149  ×  -35
+150  ST+4  35 -55 04
+151  RCL3  36 03
+152  RCL8  36 08
+153  +  -55
+154  RCL2  36 02
+155  RCL7  36 07
+156  +  -55
+157  RCL0  36 00
+158  *LBL3  21 03
+159  →HMS  16 35
+160  ISZI  16 26 46
+161  RCLI  36 46
+162  SPC  16 -11
+163  SPC  16 -11
+164  PRTX  -14
+165  R↓  -31
+166  R↓  -31
+167  PRTX  -14
+168  X⇄Y  -41
+169  PRTX  -14
+170  RTN  24
+171  *LBLe  21 16 15
+172  CF2  16 22 02
+173  STOA  35 11
+174  X>0?  16 -44
+175  SF2  16 21 02
+176  X⇄Y  -41
+177  HMS→  16 36
+178  STOB  35 12
+179  SIN  41
+180  RCLB  36 12
+181  D→R  16 45
+182  STOC  35 13
+183  -  -45
+184  F2?  16 23 02
+185  CHS  -22
+186  RCLA  36 11
+187  X²  53
+188  ×  -35
+189  2  02
+190  ÷  -24
+191  ST+5  35 -55 05
+192  SPC  16 -11
+193  PRTX  -14
+194  RCL1  36 01
+195  ST-6  35 -45 06
+196  RCLC  36 13
+197  RCLA  36 11
+198  ×  -35
+199  ABS  16 31
+200  ST+6  35 -55 06
+201  RCLB  36 12
+202  →HMS  16 35
+203  RCLA  36 11
+204  PRST  16 -14
+205  R/S  51
+206  *LBLa  21 16 11
+207  1  01
+208  F0?  16 23 00
+209  0  00
+210  SF0  16 21 00
+211  X=0?  16 -43
+212  CF0  16 22 00
+213  R/S  51
+214  *LBLb  21 16 12
+215  1  01
+216  F1?  16 23 01
+217  0  00
+218  SF1  16 21 01
+219  X=0?  16 -43
+220  CF1  16 22 01
+221  R/S  51

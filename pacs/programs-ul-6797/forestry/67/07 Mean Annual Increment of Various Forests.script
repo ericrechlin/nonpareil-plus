@@ -1,0 +1,13 @@
+# copied by tools/ul_6797.py from ../97/07 Mean Annual Increment of Various Forests.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Forestry, page 28 (PDF page 32), sample problems a-j (site indices: hemlock et al. A, lodgepole pine B, western white pine C, alder D, Englemann spruce E)
+keys: 100 A                     => 130.34
+keys: 80 B                      => 82.90
+keys: 30 C                      => 61.70
+keys: 50 D                      => 32.00
+keys: 20 E                      => 20.00
+keys: 120 A                     => 169.15
+keys: 60 B                      => 59.16
+keys: 70 C                      => 136.01
+keys: 60 D                      => 49.18
+keys: 50 E                      => 77.60

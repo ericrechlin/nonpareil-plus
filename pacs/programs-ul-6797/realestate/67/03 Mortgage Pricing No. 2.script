@@ -1,0 +1,14 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Real Estate Investment, page 12 (PDF page 16), sample problem (wrap-around mortgage at 22.5%)
+# The book's "9.5 ÷ 12 STO B" is keyed 9.5 ENTER 12 ÷ STO B (likewise 22.5 and 10.25).
+keys: f A                      => 0.00
+keys: 9.5 ENTER 12 ÷ STO B     => 0.79
+keys: 1161.67 STO C            => 1161.67
+keys: 125647 STO D             => 125647.00
+keys: 22.5 ENTER 12 ÷ STO 0    => 1.88
+keys: 10.25 ENTER 12 ÷ ENTER   => 0.85
+keys: 2300 ENTER               => 2300.00
+keys: 214123                   => 214123.
+keys: C
+wait: 30
+keys:                          => 57510.36

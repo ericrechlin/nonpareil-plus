@@ -1,0 +1,29 @@
+# copied by tools/ul_6797.py from ../97/08 Drywall and Insulation Estimate.script
+model: 67
+# (the 97 script without its printer switch and print: lines)
+source: HP-67/97 Users' Library Solutions: Home Construction Estimating, program 8, page 33 (PDF page 37), sample problem: drywall 3615 sq. ft., wall insulation 932 sq. ft., ceiling insulation 1120 sq. ft.; painter $11.28, carpenter $13.21
+# The book continues the series after the Wallpaper Estimate ("the cost for those items was $6,034"): R1-R3 hold
+# that program's totals, 9808 BF/SF, $2838 material, $3196 labor (program 7, page 29), stored here.
+keys: 9808 STO 1 2838 STO 2 3196 STO 3
+keys: 11.28 ENTER 13.21 f B    => 11.28
+# drywall: material, installation hours, labor, total; joint system and texturing at the painter's rate
+keys: 3615 A 8.7 B             => 315.00
+keys: 1.5 C                    => 54.00
+keys: D                        => 713.00
+keys: E                        => 1028.00
+keys: 1.2 C                    => 43.50
+keys: f D                      => 491.00
+keys: .4 C                     => 14.50
+keys: f D                      => 164.00
+# wall insulation
+keys: 932 A 11 B               => 103.00
+keys: 1.5 C                    => 14.00
+keys: D                        => 185.00
+keys: E                        => 288.00
+# ceiling insulation
+keys: 1120 A 20.4 B            => 228.00
+keys: 1 C                      => 11.00
+keys: D                        => 145.00
+keys: E                        => 373.00
+# grand totals: 15475 BF/SF, 3484 material, 4894 labor, 8378 total
+keys: f A                      => 8378.00

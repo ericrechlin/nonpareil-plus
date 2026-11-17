@@ -1,0 +1,231 @@
+model: 67
+title: Complex Impedance Calculator - AC Circuit Calculator
+source: HP-67/97 Users' Library Solutions: EE (Lab), program 5 (book pages 19-23; PDF pages 23-27); key codes are HP-67 ("67 Program Listing")
+# SET STATUS: flag 0 on, flags 1-3 off, DEG, FIX 2.
+# Labels 0, 2, 3, 5, c and d appear more than once, as printed: the 67/97 label search runs forward
+# from the current step, so each GTO/GSB (and GTO (i) with I = 2, 3 or 5) finds the next one.
+# Note: key a complex number as imaginary part, ENTER, real part; A is the complex ENTER; B +, C -, D ×, E ÷, f A roll down, f D 1/Z, f E exchange X and Y. f B (STO) and f C (RCL) pause showing 0.: key the location 0-6 during the pause. The display shows the real part; h x⇄y shows the imaginary part (exchange back before continuing).
+001  f LBL 8  31 25 08
+002  h SF 0  35 51 00
+003  RCL 4  34 04
+004  RCL 5  34 05
+005  RCL 6  34 06
+006  RCL 7  34 07
+007  h RTN  35 22
+008  f LBL 0  31 25 00
+009  STO 9  33 09
+010  h x⇄y  35 52
+011  STO 8  33 08
+012  2  02
+013  h F? 0  35 71 00
+014  GTO 0  22 00
+015  h STI  35 33
+016  h F? 3  35 71 03
+017  h RTN  35 22
+018  h F? 2  35 71 02
+019  5  05
+020  h STI  35 33
+021  h RTN  35 22
+022  f LBL 0  31 25 00
+023  h F? 3  35 71 03
+024  3  03
+025  h STI  35 33
+026  h CF 2  35 61 02
+027  h RTN  35 22
+028  f LBL 1  31 25 01
+029  RCL 2  34 02
+030  STO 0  33 00
+031  RCL 3  34 03
+032  STO 1  33 01
+033  h F? 3  35 71 03
+034  GTO 4  22 04
+035  h RTN  35 22
+036  f LBL 4  31 25 04
+037  RCL 4  34 04
+038  STO 2  33 02
+039  RCL 5  34 05
+040  STO 3  33 03
+041  h F? 2  35 71 02
+042  GTO 5  22 05
+043  h RTN  35 22
+044  f LBL 5  31 25 05
+045  RCL 8  34 08
+046  STO 4  33 04
+047  RCL 9  34 09
+048  STO 5  33 05
+049  h RTN  35 22
+050  f LBL 6  31 25 06
+051  RCL 8  34 08
+052  STO 6  33 06
+053  RCL 9  34 09
+054  STO 7  33 07
+055  h RTN  35 22
+056  f LBL 7  31 25 07
+057  RCL 4  34 04
+058  STO 6  33 06
+059  RCL 5  34 05
+060  STO 7  33 07
+061  h RTN  35 22
+062  f LBL 9  31 25 09
+063  RCL 6  34 06
+064  STO 4  33 04
+065  RCL 7  34 07
+066  STO 5  33 05
+067  h RTN  35 22
+068  f LBL A  31 25 11
+069  f GSB 0  31 22 00
+070  GTO (i)  22 24
+071  f LBL 3  31 25 03
+072  f GSB 4  31 22 04
+073  f GSB 9  31 22 09
+074  f GSB 6  31 22 06
+075  f LBL 2  31 25 02
+076  h SF 3  35 51 03
+077  h SF 2  35 51 02
+078  f GSB 1  31 22 01
+079  f GSB 6  31 22 06
+080  h CF 0  35 61 00
+081  f LBL 5  31 25 05
+082  h RTN  35 22
+083  g LBL a  32 25 11
+084  f GSB 0  31 22 00
+085  GTO (i)  22 24
+086  f LBL 2  31 25 02
+087  f GSB 7  31 22 07
+088  g GSB a  32 22 11  # the "g" is blotted on the scan; the code 32 22 11 settles it
+089  f LBL 3  31 25 03
+090  RCL 8  34 08
+091  STO 0  33 00
+092  RCL 9  34 09
+093  STO 1  33 01
+094  GTO 8  22 08
+095  g LBL d  32 25 14
+096  g GSB d  32 22 14  # calls the next LBL d (step 122, the invert routine): the label search runs forward
+097  f GSB 0  31 22 00
+098  GTO (i)  22 24
+099  f LBL 3  31 25 03
+100  h SF 3  35 51 03
+101  f GSB 1  31 22 01
+102  f GSB 9  31 22 09
+103  f LBL 2  31 25 02
+104  f GSB 6  31 22 06
+105  GTO 8  22 08
+106  f LBL E  31 25 15
+107  g GSB d  32 22 14
+108  f LBL D  31 25 14
+109  g →P  32 72
+110  h x⇄y  35 52
+111  h R↓  35 53
+112  h R↓  35 53
+113  g →P  32 72
+114  h R↑  35 54
+115  ×  71
+116  h R↓  35 53
+117  +  61
+118  h R↑  35 54
+119  f R←  31 72
+120  f GSB 0  31 22 00
+121  GTO (i)  22 24
+122  g LBL d  32 25 14
+123  g →P  32 72
+124  h 1/x  35 62
+125  h x⇄y  35 52
+126  CHS  42
+127  h x⇄y  35 52
+128  f R←  31 72
+129  h RTN  35 22
+130  f LBL C  31 25 13
+131  CHS  42
+132  h x⇄y  35 52
+133  CHS  42
+134  h x⇄y  35 52
+135  f LBL B  31 25 12
+136  h x⇄y  35 52
+137  h R↓  35 53
+138  +  61
+139  h R↓  35 53
+140  +  61
+141  h R↑  35 54
+142  f GSB 0  31 22 00
+143  GTO (i)  22 24
+144  f LBL 2  31 25 02
+145  g GSB a  32 22 11
+146  f GSB 6  31 22 06
+147  GTO 8  22 08
+148  g LBL a  32 25 11
+149  RCL 2  34 02
+150  STO 4  33 04
+151  RCL 3  34 03
+152  STO 5  33 05
+153  RCL 0  34 00
+154  STO 2  33 02
+155  RCL 1  34 01
+156  STO 3  33 03
+157  h RTN  35 22
+158  f LBL 3  31 25 03
+159  f GSB 1  31 22 01
+160  f GSB 6  31 22 06
+161  GTO 8  22 08
+162  g LBL e  32 25 15
+163  f GSB 0  31 22 00
+164  h SF 2  35 51 02
+165  GTO (i)  22 24
+166  f LBL 2  31 25 02
+167  f GSB 7  31 22 07
+168  f GSB 5  31 22 05
+169  GTO 8  22 08
+170  f LBL 3  31 25 03
+171  h SF 2  35 51 02
+172  h SF 3  35 51 03
+173  f GSB 1  31 22 01
+174  GTO 8  22 08
+175  g LBL c  32 25 13
+176  h SF 2  35 51 02
+177  f GSB A  31 22 11
+178  g GSB c  32 22 13  # calls the next LBL c (step 204, the location entry routine): the label search runs forward
+179  RCL E  34 15
+180  h STI  35 33
+181  RCL (i)  34 24
+182  STO 7  33 07
+183  f ISZ  31 34
+184  RCL (i)  34 24
+185  STO 6  33 06
+186  GTO 8  22 08
+187  g LBL b  32 25 12
+188  f GSB 0  31 22 00
+189  g GSB c  32 22 13
+190  GTO (i)  22 24
+191  f LBL 3  31 25 03
+192  h SF 3  35 51 03
+193  f GSB 1  31 22 01
+194  f GSB 9  31 22 09
+195  f LBL 2  31 25 02
+196  RCL E  34 15
+197  h STI  35 33  # KEY ENTRY written over a struck-out entry ("h RCL"-like); the code 35 33 and the same RCL E, h STI at steps 179-180 settle h STI
+198  f GSB 6  31 22 06
+199  STO (i)  33 24
+200  f ISZ  31 34
+201  h x⇄y  35 52
+202  STO (i)  33 24
+203  GTO 8  22 08
+204  g LBL c  32 25 13
+205  3  03
+206  CHS  42
+207  h x⇄I  35 24
+208  0  00
+209  DSP 0  23 00
+210  h PAUSE  35 72
+211  h F? 3  35 71 03
+212  GTO f c  22 31 13
+213  GTO (i)  22 24
+214  g LBL c  32 25 13
+215  DSP 2  23 02
+216  5  05
+217  +  61
+218  2  02
+219  ×  71
+220  STO E  33 15
+221  h R↓  35 53
+222  h R↓  35 53
+223  h x⇄I  35 24
+224  h RTN  35 22

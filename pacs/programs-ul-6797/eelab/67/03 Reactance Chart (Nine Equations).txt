@@ -1,0 +1,211 @@
+model: 67
+title: Reactance Chart (Nine Equations)
+source: HP-67/97 Users' Library Solutions: EE (Lab), program 3 (book pages 9-13; PDF pages 13-17); key codes are HP-67 (the form reads "97 Program Listing")
+# SET STATUS: flags 2 and 3 on, display "varies" (the form gives no angle mode).
+# Note: a value keyed before A-D or a-e is stored (flag 3, data entry); the same key without a new entry computes that quantity from the two knowns. Megahertz: key the value, CHS, then A or B. E clears the registers before a new problem.
+001  f LBL E  31 25 15
+002  f CL Reg  31 43
+003  R/S  84
+004  f LBL A  31 25 11
+005  f X< 0  31 71
+006  GTO 2  22 02
+007  1  01
+008  h STi  35 33
+009  h X⇄Y  35 52
+010  h F? 3  35 71 03
+011  GTO 0  22 00
+012  DSP 2  23 02
+013  RCL 2  34 02
+014  RCL 3  34 03
+015  ×  71
+016  f √X  31 54
+017  h π  35 73
+018  ×  71
+019  2  02
+020  ×  71
+021  f X≠Y  31 61  # KEY ENTRY printed "f X≠Y", but the 67 has no f x≠y: 31 61 is f x≠0 (as at steps 034-038), and the f prefix agrees; kept as printed
+022  h 1/X  35 62
+023  f X≠Y  31 61  # KEY ENTRY printed "f X≠Y", but the 67 has no f x≠y: 31 61 is f x≠0 (as at steps 034-038), and the f prefix agrees; kept as printed
+024  STO 1  33 01
+025  f X≠Y  31 61  # KEY ENTRY printed "f X≠Y", but the 67 has no f x≠y: 31 61 is f x≠0 (as at steps 034-038), and the f prefix agrees; kept as printed
+026  h RTN  35 22
+027  2  02
+028  h π  35 73
+029  ×  71
+030  RCL 2  34 02
+031  ×  71
+032  RCL 4  34 04
+033  ×  71
+034  f X≠0  31 61
+035  h 1/X  35 62
+036  f X≠0  31 61
+037  STO 1  33 01
+038  f X≠0  31 61
+039  h RTN  35 22
+040  RCL 5  34 05
+041  2  02
+042  h π  35 73
+043  ×  71
+044  RCL 3  34 03
+045  ×  71
+046  ÷  81
+047  STO 1  33 01
+048  h RTN  35 22
+049  f LBL B  31 25 12
+050  f X<Y  31 71  # KEY ENTRY printed "f X<Y", but the 67 has no f x<y: 31 71 is f x<0, as in the twin LBL A at step 005 (megahertz keyed with CHS); kept as printed
+051  GTO 2  22 02
+052  EEX  43
+053  3  03
+054  ×  71
+055  f GSB A  31 22 11
+056  EEX  43
+057  3  03
+058  ÷  81
+059  DSP 3  23 03
+060  h RTN  35 22
+061  f LBL 0  31 25 00
+062  STO (i)  33 24
+063  h RTN  35 22
+064  f LBL 2  31 25 02
+065  CHS  42
+066  EEX  43
+067  6  06
+068  ×  71
+069  f GSB A  31 22 11
+070  EEX  43
+071  6  06
+072  ÷  81
+073  DSP 3  23 03
+074  h RTN  35 22
+075  g LBL c  32 25 13
+076  3  03
+077  h STi  35 33
+078  h X⇄Y  35 52
+079  h F? 3  35 71 03
+080  GTO 0  22 00
+081  DSP 4  23 04
+082  RCL 5  34 05
+083  RCL 1  34 01
+084  2  02
+085  h π  35 73
+086  ×  71
+087  ×  71
+088  ÷  81
+089  STO 3  33 03
+090  f X≠Y  31 61  # KEY ENTRY printed "f X≠Y", but the 67 has no f x≠y: 31 61 is f x≠0 (as at steps 034-038), and the f prefix agrees; kept as printed
+091  h RTN  35 22
+092  4  04
+093  h π  35 73
+094  g X²  32 54
+095  ×  71
+096  RCL 1  34 01
+097  g X²  32 54
+098  ×  71
+099  RCL 2  34 02
+100  ×  71
+101  h 1/x  35 62
+102  STO 3  33 03
+103  h RTN  35 22
+104  g LBL d  32 25 14
+105  EEX  43
+106  3  03
+107  ÷  81
+108  g GSB c  32 22 13
+109  EEX  43
+110  3  03
+111  ×  71
+112  h RTN  35 22
+113  g LBL e  32 25 15
+114  EEX  43
+115  6  06
+116  ÷  81
+117  g GSB c  32 22 13
+118  EEX  43
+119  6  06
+120  ×  71
+121  h RTN  35 22
+122  f LBL D  31 25 14
+123  5  05
+124  h STi  35 33
+125  h X⇄Y  35 52
+126  h F? 3  35 71 03  # printed with a capital "H"
+127  GTO 0  22 00
+128  DSP 2  23 02
+129  2  02
+130  h π  35 73
+131  ×  71
+132  RCL 1  34 01
+133  ×  71
+134  RCL 3  34 03
+135  ×  71
+136  STO 5  33 05
+137  h RTN  35 22
+138  f LBL C  31 25 13
+139  4  04
+140  h STi  35 33
+141  h X⇄Y  35 52
+142  h F? 3  35 71 03
+143  GTO 0  22 00
+144  DSP 2  23 02
+145  2  02
+146  h π  35 73
+147  ×  71
+148  RCL 1  34 01
+149  ×  71
+150  RCL 2  34 02
+151  ×  71
+152  h 1/x  35 62
+153  STO 4  33 04
+154  h RTN  35 22
+155  f LBL 1  31 25 01
+156  2  02
+157  h STi  35 33
+158  h X⇄Y  35 52
+159  h F? 3  35 71 03
+160  GTO 0  22 00
+161  DSP 5  23 05
+162  2  02
+163  h π  35 73
+164  ×  71
+165  RCL 1  34 01
+166  ×  71
+167  RCL 4  34 04
+168  ×  71
+169  f X≠Y  31 61  # KEY ENTRY printed "f X≠Y", but the 67 has no f x≠y: 31 61 is f x≠0 (as at steps 034-038), and the f prefix agrees; kept as printed
+170  h 1/x  35 62
+171  f X≠Y  31 61  # KEY ENTRY printed "f X≠Y", but the 67 has no f x≠y: 31 61 is f x≠0 (as at steps 034-038), and the f prefix agrees; kept as printed
+172  STO 2  33 02
+173  f X≠Y  31 61  # KEY ENTRY printed "f X≠Y", but the 67 has no f x≠y: 31 61 is f x≠0 (as at steps 034-038), and the f prefix agrees; kept as printed
+174  h RTN  35 22
+175  4  04
+176  h π  35 73
+177  g X²  32 54
+178  ×  71
+179  RCL 1  34 01
+180  g X²  32 54
+181  ×  71
+182  RCL 3  34 03
+183  ×  71
+184  h 1/x  35 62
+185  STO 2  33 02
+186  h RTN  35 22
+187  g LBL a  32 25 11  # KEY CODE printed "35-25-11" (not an HP-67 instruction); KEY ENTRY g LBL a and the twin g LBL b/c/d/e (32 25 ..) settle 32 25 11
+188  EEX  43
+189  6  06
+190  ÷  81
+191  f GSB 1  31 22 01
+192  EEX  43
+193  6  06
+194  ×  71
+195  h RTN  35 22
+196  g LBL b  32 25 12
+197  EEX  43
+198  1  01
+199  2  02
+200  ÷  81
+201  f GSB 1  31 22 01
+202  EEX  43
+203  1  01
+204  2  02
+205  ×  71
+206  h RTN  35 22

@@ -1,0 +1,7 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Energy Conservation, program 5, page 24 (PDF page 30), sample problem; user instructions page 25 (PDF page 31)
+# W = 247,000 lb/hr, Cp = 0.585, T1 = 410, T2 = 150, t1 = 100, t2 = 347.5 F, A = 9390 sq ft.
+# The book writes Q as 37568700; the FIX 2 display shows 37568700.00.
+keys: 247000 B .585 C 410 ENTER 150 - D 0 A    => 37568700.00
+keys: 410 ENTER 347.5 ENTER 150 ENTER 100 E    => 56.02
+keys: D 9390 C 0 B                             => 71.42

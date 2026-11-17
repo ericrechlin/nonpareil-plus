@@ -1,0 +1,70 @@
+model: 97
+title: Painting Estimate
+source: HP-67/97 Users' Library Solutions: Home Construction Estimating, program 10 (book pages 40-43; PDF pages 44-47); key codes are HP-97 (the form reads "97 Program Listing I")
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: store the labor rate with f B (b; it also copies Y into R8, then shows Y). Key area ENTER coverage per gallon A, cost per gallon B, labor factor (sq. ft. per hour) C, then D and E.
+# Note: the totals (f A, printed by PRST on the 97) go on from the earlier Estimate programs' registers R1-R3 when this card is read after them.
+001  *LBL0  21 00
+002  .  -62
+003  5  05
+004  +  -55
+005  INT  16 34
+006  RTN  24
+007  *LBLA  21 11
+008  X⇄Y  -41
+009  STO4  35 04
+010  X⇄Y  -41
+011  ÷  -24
+012  .  -62
+013  4  04
+014  9  09
+015  +  -55
+016  GSB0  23 00
+017  STO5  35 05
+018  RTN  24
+019  *LBLB  21 12
+020  RCL5  36 05
+021  ×  -35
+022  GSB0  23 00
+023  ST+2  35 -55 02
+024  STO6  35 06
+025  RTN  24
+026  *LBLC  21 13
+027  RCL4  36 04
+028  X⇄Y  -41
+029  ÷  -24
+030  2  02
+031  ×  -35
+032  GSB0  23 00
+033  2  02
+034  ÷  -24
+035  RTN  24
+036  *LBLD  21 14
+037  RCL0  36 00
+038  ×  -35
+039  GSB0  23 00
+040  STO7  35 07
+041  ST+3  35 -55 03
+042  RTN  24
+043  *LBLE  21 15
+044  RCL6  36 06
+045  RCL7  36 07
+046  +  -55
+047  RTN  24
+048  *LBLa  21 16 11
+049  RCL1  36 01
+050  RCL2  36 02
+051  ENT↑  -21
+052  ENT↑  -21
+053  RCL3  36 03
+054  +  -55
+055  RCL3  36 03
+056  X⇄Y  -41
+057  PRST  16 -14
+058  RTN  24
+059  *LBLb  21 16 12
+060  STO0  35 00
+061  X⇄Y  -41
+062  STO8  35 08
+063  RTN  24
+064  R/S  51

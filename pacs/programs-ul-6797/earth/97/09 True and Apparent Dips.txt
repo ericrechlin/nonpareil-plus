@@ -1,0 +1,84 @@
+model: 97
+title: True and Apparent Dips
+source: HP-67/97 Users' Library Solutions: Earth Sciences, program 9 (book pages 34-37; PDF pages 40-43); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# Note: angles in degrees and decimals; directions are azimuths with North 0, West 90, South 180, East 270.
+# Note: enter the smaller apparent dip first; angles must be greater than zero.
+001  *LBLA  21 11
+002  CLRG  16 -53
+003  STO6  35 06
+004  R↓  -31
+005  STO5  35 05
+006  R↓  -31
+007  STO4  35 04
+008  R↓  -31
+009  STO3  35 03
+010  RCL4  36 04
+011  RCL6  36 06
+012  -  -45
+013  ABS  16 31
+014  STO7  35 07
+015  SIN  41
+016  1/X  52
+017  RCL3  36 03
+018  TAN  43
+019  1/X  52
+020  RCL5  36 05
+021  TAN  43
+022  ×  -35
+023  RCL7  36 07
+024  COS  42
+025  -  -45
+026  ×  -35
+027  TAN⁻¹  16 43
+028  STO8  35 08
+029  RCL6  36 06
+030  RCL4  36 04
+031  X>Y?  16 -34
+032  GTO5  22 05
+033  RCL8  36 08
+034  +  -55
+035  STO2  35 02
+036  GTO1  22 01
+037  *LBL5  21 05
+038  RCL8  36 08
+039  -  -45
+040  STO2  35 02
+041  GTO1  22 01
+042  *LBLB  21 12
+043  CLRG  16 -53
+044  STO2  35 02
+045  X⇄Y  -41
+046  STO1  35 01
+047  X⇄Y  -41
+048  RCL1  36 01
+049  X=Y?  16 -33
+050  GTO1  22 01
+051  RCL4  36 04
+052  RCL2  36 02
+053  -  -45
+054  SIN  41
+055  RCL1  36 01
+056  TAN  43
+057  ×  -35
+058  TAN⁻¹  16 43
+059  ABS  16 31
+060  STO3  35 03
+061  *LBL4  21 04
+062  PRTX  -14
+063  R/S  51
+064  X⇄Y  -41
+065  PRTX  -14
+066  RTN  24
+067  *LBL1  21 01
+068  RCL3  36 03
+069  TAN  43
+070  RCL4  36 04
+071  RCL2  36 02
+072  -  -45
+073  COS  42
+074  ÷  -24
+075  TAN⁻¹  16 43
+076  STO1  35 01
+077  GTO4  22 04
+078  R/S  51

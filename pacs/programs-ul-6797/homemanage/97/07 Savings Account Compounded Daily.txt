@@ -1,0 +1,92 @@
+model: 97
+title: Savings Account Compounded Daily
+source: HP-67/97 Users' Library Solutions: Home Management, program 7 (book pages 31-34; PDF pages 35-38); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+001  *LBLA  21 11
+002  STO3  35 03
+003  0  00
+004  STO4  35 04
+005  RTN  24
+006  *LBLB  21 12
+007  3  03
+008  6  06
+009  5  05
+010  2  02
+011  5  05
+012  STO6  35 06
+013  ÷  -24
+014  1  01
+015  +  -55
+016  LN  32
+017  STO5  35 05  # the code reads 35 65 on the faint tape; STO5 and the comment "-> R5" settle 35 05
+018  0  00
+019  RTN  24
+020  *LBLC  21 13
+021  RCL4  36 04
+022  X⇄Y  -41
+023  STO4  35 04
+024  -  -45
+025  0  00
+026  X≤Y?  16 -35
+027  1  01
+028  RCL3  36 03
+029  +  -55
+030  STO3  35 03
+031  3  03
+032  RCL4  36 04
+033  1  01
+034  +  -55
+035  INT  16 34
+036  X>Y?  16 -34
+037  GTO0  22 00
+038  9  09
+039  +  -55
+040  +  -55
+041  X⇄Y  -41
+042  1  01
+043  -  -45
+044  *LBL9  21 09
+045  RCL6  36 06
+046  ×  -35
+047  EEX  -23
+048  2  02
+049  ÷  -24
+050  INT  16 34
+051  RCL4  36 04
+052  FRC  16 44
+053  EEX  -23
+054  2  02
+055  ×  -35
+056  +  -55
+057  X⇄Y  -41
+058  3  03
+059  0  00
+060  .  -62
+061  6  06
+062  ×  -35
+063  INT  16 34
+064  +  -55
+065  RCL2  36 02
+066  X⇄Y  -41
+067  STO2  35 02
+068  -  -45
+069  CHS  -22
+070  RCL5  36 05
+071  ×  -35
+072  eˣ  33
+073  1  01
+074  -  -45
+075  RCL1  36 01
+076  ×  -35
+077  ST+0  35 -55 00
+078  CHS  -22
+079  *LBLE  21 15
+080  CHS  -22
+081  *LBLD  21 14
+082  ST+1  35 -55 01
+083  RCL1  36 01
+084  RTN  24
+085  *LBL0  21 00
+086  R↑  16 -31
+087  GTO9  22 09
+088  R/S  51

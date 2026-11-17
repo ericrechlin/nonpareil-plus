@@ -1,0 +1,145 @@
+model: 97
+title: Distance-Distance Intersection and Traverse
+source: HP-67/97 Users' Library Solutions: COGO-Surveying, program COGO-04 (book pages 23-27; PDF pages 27-31); key codes are HP-97 (the forms read "97 Program Listing I/II"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 4.
+# Note: Angles are entered and shown in DD.MMSS. For the intersection, plan points #1, #2, #3 in clockwise order: from #1 make the inverse to #2 (N2 ENTER E2 C; E reads Easting, azimuth, distance), then key R1 (the distance #2-#3) R/S, which shows R1², and R2 (the distance #1-#3) R/S: the traverse ends at #3 (Northing; E for Easting, azimuth and distance).
+001  *LBLA  21 11
+002  STO2  35 02
+003  R↓  -31
+004  STO1  35 01
+005  CLX  -51
+006  STO6  35 06
+007  1  01
+008  8  08
+009  0  00
+010  STO9  35 09
+011  RTN  24
+012  *LBLC  21 13
+013  RCL2  36 02
+014  -  -45
+015  X⇄Y  -41
+016  RCL1  36 01
+017  -  -45
+018  *LBL0  21 00
+019  STO8  35 08
+020  X⇄Y  -41
+021  STO7  35 07
+022  2  02
+023  ÷  -24
+024  RCL2  36 02
+025  +  -55
+026  ×  -35
+027  ST-6  35 -45 06
+028  RCL7  36 07
+029  RCL8  36 08
+030  →P  34
+031  STO4  35 04
+032  X⇄Y  -41
+033  STO5  35 05
+034  →HMS  16 35
+035  STO3  35 03
+036  RCL7  36 07
+037  RCL2  36 02
+038  +  -55
+039  STO2  35 02
+040  RCL8  36 08
+041  RCL1  36 01
+042  +  -55
+043  STO1  35 01
+044  RCL4  36 04
+045  *LBLE  21 15
+046  R↓  -31
+047  PRTX  -14
+048  R/S  51
+049  STO3  35 03
+050  X²  53
+051  R/S  51
+052  X²  53
+053  -  -45
+054  RCL4  36 04
+055  X²  53
+056  +  -55
+057  RCL4  36 04
+058  RCL3  36 03
+059  ×  -35
+060  2  02
+061  ×  -35
+062  ÷  -24
+063  CHS  -22
+064  COS⁻¹  16 42
+065  RCL5  36 05
+066  +  -55
+067  RCL3  36 03
+068  GTO1  22 01
+069  *LBLb  21 16 12
+070  X⇄Y  -41
+071  HMS→  16 36
+072  X⇄Y  -41
+073  ENT↑  -21
+074  ENT↑  -21
+075  2  02
+076  ÷  -24
+077  INT  16 34
+078  RCL9  36 09
+079  ×  -35
+080  X⇄Y  -41
+081  RCL9  36 09
+082  ×  -35
+083  COS  42
+084  R↑  16 -31
+085  ×  -35
+086  -  -45
+087  →HMS  16 35
+088  *LBLB  21 12
+089  0  00
+090  STO5  35 05
+091  +  -55
+092  *LBLD  21 14
+093  HMS→  16 36
+094  RCL5  36 05
+095  +  -55
+096  EEX  -23
+097  CHS  -22
+098  9  09
+099  CF3  16 22 03
+100  R/S  51
+101  F3?  16 23 03
+102  GSB8  23 08
+103  *LBL1  21 01
+104  →R  44
+105  GTO0  22 00
+106  *LBL8  21 08
+107  X⇄Y  -41
+108  R↓  -31
+109  RTN  24
+110  *LBLe  21 16 15
+111  RCL6  36 06
+112  ABS  16 31
+113  PRTX  -14
+114  RTN  24
+115  *LBLa  21 16 11
+116  HMS→  16 36
+117  ENT↑  -21
+118  SIN  41
+119  SIN⁻¹  16 41
+120  X<0?  16 -45
+121  CHS  -22
+122  →HMS  16 35
+123  PRTX  -14
+124  R↓  -31
+125  9  09
+126  0  00
+127  ÷  -24
+128  1  01
+129  +  -55
+130  INT  16 34
+131  PRTX  -14
+132  RTN  24
+133  *LBLc  21 16 13
+134  ABS  16 31
+135  RCL9  36 09
+136  X⇄Y  -41
+137  CHS  -22
+138  HMS+  16 -55
+139  RTN  24
+140  R/S  51

@@ -1,0 +1,89 @@
+model: 97
+title: Earthquake Seismic Wave Radiation Pattern: Shear Fault
+source: HP-67/97 Users' Library Solutions: Earth Sciences, program 4 (book pages 13-16; PDF pages 19-22); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: not filled in on the form (the User Instructions: the program operates in any angular mode).
+001  *LBLA  21 11
+002  STO1  35 01
+003  R↓  -31
+004  STO2  35 02
+005  GSBE  23 15
+006  RTN  24
+007  *LBLB  21 12
+008  STO5  35 05
+009  X⇄Y  -41
+010  STO6  35 06
+011  GSBD  23 14
+012  STO7  35 07
+013  GSBD  23 14
+014  STO8  35 08
+015  ×  -35
+016  2  02
+017  ×  -35
+018  R/S  51
+019  1  01
+020  SIN⁻¹  16 41
+021  ST+6  35 -55 06
+022  GSBD  23 14
+023  RCL8  36 08
+024  ×  -35
+025  GSBD  23 14
+026  RCL7  36 07
+027  ×  -35
+028  +  -55
+029  R/S  51
+030  0  00
+031  STO6  35 06
+032  RCL5  36 05
+033  1  01
+034  SIN⁻¹  16 41
+035  -  -45
+036  STO5  35 05
+037  R↑  16 -31
+038  GSBD  23 14
+039  RCL8  36 08
+040  ×  -35
+041  X⇄Y  -41
+042  STO8  35 08
+043  X⇄Y  -41
+044  GSBD  23 14
+045  RCL7  36 07
+046  ×  -35
+047  +  -55
+048  R/S  51
+049  RCL8  36 08
+050  →P  34
+051  R/S  51
+052  X⇄Y  -41
+053  RTN  24
+054  *LBLD  21 14
+055  RCL1  36 01
+056  RCL5  36 05
+057  -  -45
+058  COS  42
+059  RCL2  36 02
+060  COS  42
+061  ×  -35
+062  RCL6  36 06
+063  COS  42
+064  ×  -35
+065  RCL6  36 06
+066  SIN  41
+067  RCL2  36 02
+068  SIN  41
+069  ×  -35
+070  +  -55
+071  *LBLE  21 15
+072  RCL1  36 01
+073  RCL3  36 03
+074  STO1  35 01
+075  R↓  -31
+076  STO3  35 03
+077  R↓  -31
+078  RCL2  36 02
+079  RCL4  36 04
+080  STO2  35 02
+081  R↓  -31
+082  STO4  35 04
+083  R↓  -31
+084  RTN  24
+085  R/S  51

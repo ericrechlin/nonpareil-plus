@@ -1,0 +1,95 @@
+model: 67
+title: Word Game Subroutine
+source: HP-67/97 Users' Library Solutions: Games, program 6 (book pages 30-34; PDF pages 34-38); key codes are HP-67 (hand-lettered "67 Program Listing I")
+# SET STATUS: flags 0-3 off; DEG; FIX, n = 2.
+# Note: a subroutine for word game programs, merged after the calling program (9 MERGE; the caller ends by step 134). Call it with n STO 8, f GSB 3: it builds the next word of a Word Encoder data card in R(n) (letters 1-5) and R(n+1) (letters 6-10), the letter count in B. Register A must be 0 on the first call: the subroutine then waits in a pause loop showing 0 until the word card is read (merged).
+001  f LBL 3  31 25 03
+002  RCL A  34 11
+003  f X≠0  31 61
+004  GTO 5  22 05
+005  9  09
+006  h ST I  35 33
+007  STO 9  33 09
+008  f P⇄S  31 42
+009  h CF 3  35 61 03
+010  DSP 0  23 00
+011  CLX  44
+012  STO C  33 13
+013  f LBL 4  31 25 04
+014  g MERGE  32 41
+015  h PAUSE  35 72
+016  h F? 3  35 71 03
+017  h F? 3  35 71 03
+018  GTO 4  22 04
+019  f P⇄S  31 42
+020  f GSB 7  31 22 07
+021  STO A  33 11
+022  f LBL 5  31 25 05
+023  1  01
+024  -  51
+025  STO A  33 11
+026  f GSB 7  31 22 07
+027  STO B  33 12
+028  RCL 8  34 08
+029  h ST I  35 33
+030  CLX  44
+031  STO (i)  33 24
+032  f ISZ  31 34
+033  STO (i)  33 24
+034  f DSZ  31 33
+035  CLX  44
+036  STO 8  33 08
+037  f LBL 6  31 25 06
+038  f GSB 7  31 22 07
+039  RCL (i)  34 24
+040  EEX  43
+041  2  02
+042  ×  71
+043  +  61
+044  STO (i)  33 24
+045  1  01
+046  STO + 8  33 61 08
+047  5  05
+048  RCL 8  34 08
+049  g X=Y  32 51
+050  f GSB 9  31 22 09
+051  RCL B  34 12
+052  RCL 8  34 08
+053  g X≠Y  32 61
+054  GTO 6  22 06
+055  5  05
+056  -  51
+057  f X<0  31 71
+058  RCL 8  34 08
+059  f X>0  31 81
+060  f GSB 9  31 22 09
+061  h RTN  35 22
+062  f LBL 7  31 25 07
+063  RCL C  34 13
+064  f X≠0  31 61
+065  GTO 8  22 08
+066  RCL 9  34 09
+067  h X⇄I  35 24
+068  f ISZ  31 34
+069  RCL (i)  34 24
+070  STO C  33 13
+071  h X⇄Y  35 52
+072  h X⇄I  35 24
+073  STO 9  33 09
+074  RCL C  34 13
+075  f LBL 8  31 25 08
+076  EEX  43
+077  2  02
+078  ×  71
+079  g FRAC  32 83
+080  STO C  33 13
+081  h LSTX  35 82
+082  f INT  31 83
+083  h RTN  35 22
+084  f LBL 9  31 25 09
+085  2  02
+086  ×  71
+087  g 10ˣ  32 53
+088  STO ÷ (i)  33 81 24
+089  f ISZ  31 34
+090  h RTN  35 22

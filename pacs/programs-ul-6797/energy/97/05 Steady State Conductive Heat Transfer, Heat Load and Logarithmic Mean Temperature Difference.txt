@@ -1,0 +1,91 @@
+model: 97
+title: Steady State Conductive Heat Transfer, Heat Load and Logarithmic Mean Temperature Difference
+source: HP-67/97 Users' Library Solutions: Energy Conservation, program 5 (book pages 23-26; PDF pages 29-32); key codes are HP-97 (the form reads "97 Program Listing I"); table of contents: "Steady State Cond. Heat Trans., Heat Load & Logarithmic Mean Temp Diff."
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: A-D store a nonzero x (Q, U or W, A or Cp, delta tm or delta t); 0 then the key computes that variable from the other three.
+001  *LBLA  21 11
+002  0  00
+003  X⇄Y  -41
+004  X≠Y?  16 -32
+005  GTO1  22 01
+006  RCL2  36 02
+007  RCL3  36 03
+008  RCL4  36 04
+009  ×  -35
+010  ×  -35
+011  STO1  35 01
+012  RTN  24
+013  *LBLB  21 12
+014  0  00
+015  X⇄Y  -41
+016  X≠Y?  16 -32
+017  GTO2  22 02
+018  RCL1  36 01
+019  RCL3  36 03
+020  RCL4  36 04
+021  ×  -35
+022  ÷  -24
+023  STO2  35 02
+024  RTN  24
+025  *LBLC  21 13
+026  0  00
+027  X⇄Y  -41
+028  X≠Y?  16 -32
+029  GTO3  22 03
+030  RCL1  36 01
+031  RCL2  36 02
+032  RCL4  36 04
+033  ×  -35
+034  ÷  -24
+035  STO3  35 03
+036  RTN  24
+037  *LBLD  21 14
+038  0  00
+039  X⇄Y  -41
+040  X≠Y?  16 -32
+041  GTO4  22 04
+042  RCL1  36 01
+043  RCL2  36 02
+044  RCL3  36 03
+045  ×  -35
+046  ÷  -24
+047  STO4  35 04
+048  RTN  24
+049  *LBLE  21 15
+050  -  -45
+051  R↓  -31
+052  X≠Y?  16 -32
+053  GTO0  22 00
+054  R↑  16 -31
+055  STO4  35 04
+056  RTN  24
+057  *LBL0  21 00
+058  -  -45
+059  R↑  16 -31
+060  X=Y?  16 -33
+061  R/S  51
+062  X≤Y?  16 -35
+063  X⇄Y  -41
+064  STO5  35 05
+065  STO6  35 06
+066  R↓  -31
+067  ST-5  35 -45 05
+068  ST÷6  35 -24 06
+069  RCL5  36 05
+070  RCL6  36 06
+071  LN  32
+072  ÷  -24
+073  STO4  35 04
+074  RTN  24
+075  *LBL1  21 01
+076  STO1  35 01
+077  R/S  51
+078  *LBL2  21 02
+079  STO2  35 02
+080  R/S  51
+081  *LBL3  21 03
+082  STO3  35 03
+083  R/S  51
+084  *LBL4  21 04
+085  STO4  35 04
+086  R/S  51

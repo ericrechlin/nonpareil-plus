@@ -1,0 +1,81 @@
+model: 97
+title: Grid of Points: Calculate Discrete Points
+source: HP-67/97 Users' Library Solutions: Geometry, program 8 (book pages 42-45; PDF pages 46-49); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 4.
+001  *LBLA  21 11
+002  GSBe  23 16 15
+003  STO1  35 01
+004  R↓  -31
+005  STO2  35 02
+006  1  01
+007  RTN  24
+008  *LBLB  21 12
+009  GSBe  23 16 15
+010  STO3  35 03
+011  R↓  -31
+012  STO6  35 06
+013  2  02
+014  RTN  24
+015  *LBLe  21 16 15
+016  X⇄Y  -41
+017  COS  42
+018  LSTX  16 -63
+019  SIN  41
+020  ENT↑  -21
+021  R↑  16 -31
+022  ×  -35
+023  LSTX  16 -63
+024  R↑  16 -31
+025  ×  -35
+026  RTN  24
+027  *LBLC  21 13
+028  STO5  35 05
+029  R↓  -31
+030  STO4  35 04
+031  3  03
+032  RTN  24
+033  *LBLD  21 14
+034  1  01
+035  -  -45
+036  STO8  35 08
+037  R↓  -31
+038  1  01
+039  -  -45
+040  STO7  35 07
+041  RCL8  36 08
+042  RCL1  36 01
+043  ×  -35
+044  RCL7  36 07
+045  RCL3  36 03
+046  ×  -35
+047  +  -55
+048  RCL4  36 04
+049  +  -55
+050  GSB1  23 01
+051  RCL8  36 08
+052  RCL2  36 02
+053  ×  -35
+054  RCL7  36 07
+055  RCL6  36 06
+056  ×  -35
+057  +  -55
+058  RCL5  36 05
+059  +  -55
+060  RTN  24
+061  *LBL1  21 01
+062  F0?  16 23 00
+063  PRTX  -14
+064  F0?  16 23 00
+065  RTN  24
+066  R/S  51
+067  RTN  24
+068  *LBLE  21 15
+069  F0?  16 23 00
+070  GTO2  22 02
+071  SF0  16 21 00
+072  1  01
+073  RTN  24
+074  *LBL2  21 02
+075  CF0  16 22 00
+076  0  00
+077  RTN  24

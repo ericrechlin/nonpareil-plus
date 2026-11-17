@@ -1,0 +1,177 @@
+model: 67
+title: Simultaneous Equations in Six Unknowns (card 2)
+source: HP-67/97 Users' Library Solutions: Industrial Engineering, program 10, card 2/2 (book pages 67-70 and 73-74, listing 73-74; PDF pages 71-74 and 77-78, listing 77-78); key codes are HP-67 (the forms read "67 Program Listing I" and "II")
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# Card 2/2, merged by card 1's g MERGE (step 053): its steps follow card 1's steps 001-053, and it
+# calls card 1's subroutines (B, C, E, 0-9), so it cannot run on its own. Steps 167-224 of the
+# form are blank. The form prints a step number only every ten rows; steps are counted row by row
+# and agree with every printed number.
+# Note: card 2 of 2: engage it right after v5 R/S (card 1); it is merged in and the program stops
+# Note: showing A55. Enter w5, k5, r6 ... k6 with R/S; after k6 it runs about 20 s and shows r;
+# Note: A, R/S ... show r, s, t, u, v, w.
+001  RCL 9  34 09
+002  f GSB E  31 22 15
+003  STO 0  33 00
+004  R/S  84
+005  RCL 4  34 04
+006  RCL A  34 11
+007  f GSB E  31 22 15
+008  RCL 3  34 03
+009  f GSB 5  31 22 05
+010  RCL 2  34 02
+011  f GSB 1  31 22 01
+012  RCL 1  34 01
+013  RCL 8  34 08
+014  f GSB B  31 22 12
+015  R/S  84
+016  RCL 4  34 04
+017  f GSB 9  31 22 09
+018  RCL 3  34 03
+019  f GSB 4  31 22 04
+020  RCL 2  34 02
+021  f GSB 0  31 22 00
+022  RCL 1  34 01
+023  RCL 7  34 07
+024  f GSB B  31 22 12
+025  STO 0  33 00
+026  R/S  84
+027  STO 5  33 05
+028  R/S  84
+029  RCL 5  34 05
+030  RCL E  34 15
+031  f GSB E  31 22 15
+032  STO 4  33 04
+033  R/S  84
+034  RCL 5  34 05
+035  RCL D  34 14
+036  f GSB E  31 22 15
+037  RCL 4  34 04
+038  f GSB 8  31 22 08
+039  STO 3  33 03
+040  R/S  84
+041  RCL 5  34 05
+042  RCL C  34 13
+043  f GSB E  31 22 15
+044  RCL 4  34 04
+045  f GSB 7  31 22 07
+046  RCL 3  34 03
+047  f GSB 3  31 22 03
+048  STO 2  33 02
+049  R/S  84
+050  RCL 5  34 05
+051  RCL B  34 12
+052  f GSB E  31 22 15
+053  RCL 4  34 04
+054  f GSB 6  31 22 06
+055  RCL 3  34 03
+056  f GSB 2  31 22 02
+057  RCL 2  34 02  # KEY ENTRY register digit smudged; KEY CODE 34 02 settles it
+058  RCL 9  34 09
+059  f GSB E  31 22 15
+060  STO 1  33 01
+061  R/S  84
+062  RCL 5  34 05
+063  RCL A  34 11
+064  f GSB E  31 22 15
+065  RCL 4  34 04
+066  f GSB 5  31 22 05
+067  RCL 3  34 03
+068  f GSB 1  31 22 01
+069  RCL 2  34 02
+070  RCL 8  34 08
+071  f GSB E  31 22 15
+072  RCL 1  34 01
+073  RCL 6  34 06
+074  f GSB E  31 22 15
+075  RCL 0  34 00
+076  h X:Y  35 52
+077  STO 0  33 00  # KEY ENTRY register digit is a blot; KEY CODE 33 00 settles STO 0
+078  R/S  84
+079  h X:Y  35 52
+080  h R↓  35 53
+081  h X:Y  35 52
+082  RCL 5  34 05
+083  h X:Y  35 52
+084  STO 5  33 05
+085  h R↓  35 53
+086  f GSB 9  31 22 09
+087  RCL 4  34 04
+088  f GSB 4  31 22 04
+089  RCL 3  34 03  # row overprinted (RCL 3 / 34 03 over f GSB 0); read RCL 3, 34 03, the RCL-then-GSB pattern of 085-090
+090  f GSB 0  31 22 00
+091  RCL 2  34 02
+092  RCL 7  34 07
+093  f GSB E  31 22 15
+094  RCL 1  34 01
+095  RCL 5  34 05
+096  f GSB B  31 22 12
+097  RCL 5  34 05
+098  RCL 4  34 04
+099  RCL 6  34 06
+100  f GSB E  31 22 15
+101  STO 3  33 03
+102  RCL 7  34 07
+103  RCL 4  34 04
+104  RCL 8  34 08
+105  f GSB E  31 22 15
+106  RCL 3  34 03
+107  RCL 9  34 09
+108  f GSB E  31 22 15
+109  STO 2  33 02
+110  0  00
+111  g GSBfe  32 22 15
+112  f GSB 1  31 22 01
+113  RCL 3  34 03
+114  f GSB 2  31 22 02
+115  RCL 2  34 02
+116  f GSB 3  31 22 03
+117  STO 1  33 01
+118  4  04
+119  g GSBfe  32 22 15
+120  f GSB 5  31 22 05
+121  RCL 3  34 03
+122  f GSB 6  31 22 06
+123  RCL 2  34 02
+124  f GSB 7  31 22 07
+125  RCL 1  34 01
+126  f GSB 8  31 22 08
+127  STO 0  33 00
+128  9  09
+129  g GSBfe  32 22 15
+130  RCL A  34 11
+131  f GSB E  31 22 15
+132  RCL 3  34 03
+133  RCL B  34 12
+134  f GSB E  31 22 15
+135  RCL 2  34 02
+136  RCL C  34 13
+137  f GSB E  31 22 15
+138  RCL 1  34 01
+139  RCL D  34 14
+140  f GSB E  31 22 15
+141  RCL 0  34 00
+142  RCL E  34 15
+143  f GSB E  31 22 15
+144  STO 5  33 05
+145  f LBL A  31 25 11
+146  RCL 5  34 05
+147  R/S  84
+148  RCL 0  34 00
+149  R/S  84
+150  RCL 1  34 01
+151  R/S  84
+152  RCL 2  34 02
+153  R/S  84
+154  RCL 3  34 03
+155  R/S  84
+156  RCL 4  34 04
+157  R/S  84
+158  GTO A  22 11
+159  g LBL fe  32 25 15
+160  1  01
+161  0  00
+162  +  61
+163  h STI  35 33
+164  RCL(i)  34 24
+165  RCL 4  34 04
+166  h RTN  35 22

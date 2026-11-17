@@ -1,0 +1,71 @@
+model: 97
+title: Drywall and Insulation Estimate
+source: HP-67/97 Users' Library Solutions: Home Construction Estimating, program 8 (book pages 32-35; PDF pages 36-39); key codes are HP-97 (the form reads "97 Program Listing I")
+# SET STATUS: flags 0-3 off, DEG, FIX (n left blank on the form; FIX 2 is used).
+# Note: store the rates with painter's rate ENTER carpenter's rate f B (b). D prices labor hours at the carpenter's rate, f D (d) at the painter's rate (joint system, texturing); do not press E after f D.
+# Note: the totals (f A, printed by PRST on the 97) go on from the earlier Estimate programs' registers R1-R3 when this card is read after them.
+001  *LBL0  21 00
+002  .  -62
+003  5  05
+004  +  -55
+005  INT  16 34
+006  RTN  24
+007  *LBLA  21 11
+008  STO4  35 04
+009  ST+1  35 -55 01
+010  RTN  24
+011  *LBLB  21 12
+012  RCL4  36 04
+013  EEX  -23
+014  2  02
+015  ÷  -24
+016  ×  -35
+017  GSB0  23 00
+018  ST+2  35 -55 02
+019  STO6  35 06
+020  RTN  24
+021  *LBLC  21 13
+022  RCL4  36 04
+023  EEX  -23
+024  2  02
+025  ÷  -24
+026  ×  -35
+027  2  02
+028  ×  -35
+029  GSB0  23 00
+030  2  02
+031  ÷  -24
+032  RTN  24
+033  *LBLD  21 14
+034  RCL0  36 00
+035  *LBL2  21 02
+036  ×  -35
+037  GSB0  23 00
+038  STO7  35 07
+039  ST+3  35 -55 03
+040  RTN  24
+041  *LBLd  21 16 14
+042  RCL8  36 08
+043  GTO2  22 02
+044  *LBLE  21 15
+045  RCL6  36 06
+046  RCL7  36 07
+047  +  -55
+048  RTN  24
+049  *LBLa  21 16 11
+050  RCL1  36 01
+051  RCL2  36 02
+052  ENT↑  -21
+053  ENT↑  -21
+054  RCL3  36 03
+055  +  -55
+056  RCL3  36 03
+057  X⇄Y  -41
+058  PRST  16 -14
+059  RTN  24
+060  *LBLb  21 16 12
+061  STO0  35 00
+062  X⇄Y  -41
+063  STO8  35 08
+064  RTN  24
+065  R/S  51

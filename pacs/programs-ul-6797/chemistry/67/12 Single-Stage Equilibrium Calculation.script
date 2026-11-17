@@ -1,0 +1,16 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Chemistry, page 60 (PDF page 64), solution
+# Hand-written for each model: D's -x- steps are pauses on the 67 (x and y of each component; the last y
+# stays) and print on the 97 (the book's tape).
+# SET STATUS FIX 5 (keyed: DSP 5).
+keys: DSP 5                    => 0.00000
+keys: 5 A                      => 5.00000
+keys: .15 ENTER 12.75 B .25 ENTER 5.61 B .05 ENTER 1.4 B .3 ENTER .705 B .25 ENTER .375 B  => 0.00000
+# C: the book says about 72 s.
+keys: .5 C
+wait: 150
+keys:                          => 0.80243
+# D: x1 y1 ... x5 y5 (pauses); y5 stays.
+keys: D
+wait: 90
+keys:                          => 0.18807

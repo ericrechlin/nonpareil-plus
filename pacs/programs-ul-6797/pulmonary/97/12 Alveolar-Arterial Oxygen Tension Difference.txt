@@ -1,0 +1,86 @@
+model: 97
+title: Alveolar-Arterial Oxygen Tension Difference
+source: HP-67/97 Users' Library Solutions: Pulmonary, program 12 (book pages 59-62; PDF pages 65-68); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLA  21 11
+002  STO8  35 08
+003  RCL5  36 05
+004  FRC  16 44
+005  EEX  -23
+006  3  03
+007  ×  -35
+008  RTN  24
+009  *LBLB  21 12
+010  EEX  -23
+011  3  03
+012  ÷  -24
+013  RCL5  36 05
+014  INT  16 34
+015  +  -55
+016  STO5  35 05
+017  EEX  -23
+018  2  02
+019  ÷  -24
+020  RTN  24
+021  *LBLC  21 13
+022  STO1  35 01
+023  EEX  -23
+024  2  02
+025  ×  -35
+026  INT  16 34
+027  RCL5  36 05
+028  FRC  16 44
+029  +  -55
+030  STO5  35 05
+031  RCL9  36 09
+032  RCL2  36 02
+033  FRC  16 44
+034  RCL2  36 02
+035  INT  16 34
+036  0  00
+037  X=Y?  16 -33
+038  GTO1  22 01
+039  R↓  -31
+040  EEX  -23
+041  4  04
+042  ÷  -24
+043  ÷  -24
+044  *LBL1  21 01
+045  R↑  16 -31
+046  STO9  35 09
+047  R↓  -31
+048  RTN  24
+049  *LBLD  21 14
+050  RCL1  36 01
+051  CHS  -22
+052  X⇄Y  -41
+053  ÷  -24
+054  LSTX  16 -63
+055  1/X  52
+056  1  01
+057  -  -45
+058  RCL1  36 01
+059  ×  -35
+060  RCL8  36 08
+061  7  07
+062  6  06
+063  0  00
+064  ÷  -24
+065  ×  -35
+066  +  -55
+067  RCL8  36 08
+068  +  -55
+069  STO1  35 01
+070  RCL5  36 05
+071  FRC  16 44
+072  EEX  -23
+073  3  03
+074  ×  -35
+075  -  -45
+076  PRTX  -14
+077  RTN  24
+078  *LBLE  21 15
+079  RCL1  36 01
+080  PRTX  -14
+081  RTN  24
+082  R/S  51

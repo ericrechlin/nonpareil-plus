@@ -1,0 +1,86 @@
+model: 97
+title: Anaerobic PCO2 and pH Change
+source: HP-67/97 Users' Library Solutions: Pulmonary, program 9 (book pages 46-49; PDF pages 52-55); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLA  21 11
+002  RCL5  36 05
+003  EEX  -23
+004  2  02
+005  ÷  -24
+006  RTN  24
+007  *LBLB  21 12
+008  EEX  -23
+009  2  02
+010  ×  -35
+011  INT  16 34
+012  RCL5  36 05
+013  FRC  16 44
+014  +  -55
+015  STO5  35 05
+016  RCL6  36 06
+017  EEX  -23
+018  3  03
+019  ÷  -24
+020  RTN  24
+021  *LBLC  21 13
+022  EEX  -23
+023  3  03
+024  ×  -35
+025  INT  16 34
+026  RCL6  36 06
+027  FRC  16 44
+028  +  -55
+029  STO6  35 06
+030  LSTX  16 -63
+031  EEX  -23
+032  3  03
+033  ×  -35
+034  RTN  24
+035  *LBLD  21 14
+036  3  03
+037  7  07
+038  -  -45
+039  STO1  35 01
+040  .  -62
+041  0  00
+042  1  01
+043  9  09
+044  ×  -35
+045  10ˣ  16 33
+046  RCL5  36 05
+047  ×  -35
+048  INT  16 34
+049  RCL5  36 05
+050  FRC  16 44
+051  +  -55
+052  STO5  35 05
+053  EEX  -23
+054  2  02
+055  ÷  -24
+056  PRTX  -14
+057  RTN  24
+058  *LBLE  21 15
+059  RCL1  36 01
+060  3  03
+061  7  07
+062  +  -55
+063  EEX  -23
+064  3  03
+065  ÷  -24
+066  RCL6  36 06
+067  RCL1  36 01
+068  1  01
+069  4  04
+070  .  -62
+071  6  06
+072  ×  -35
+073  -  -45
+074  INT  16 34
+075  +  -55
+076  STO6  35 06
+077  EEX  -23
+078  3  03
+079  ÷  -24
+080  PRTX  -14
+081  RTN  24
+082  R/S  51

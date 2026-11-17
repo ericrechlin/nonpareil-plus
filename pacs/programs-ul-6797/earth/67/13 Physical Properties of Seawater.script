@@ -1,0 +1,21 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Earth Sciences, page 54 (PDF page 60), solution: seawater at the surface (z = 0), 20 C, S = 34.994 per mil, 100 bars
+# hand-written: the 97 script checks the printed lines; on the HP-67 PRTX is a pause of about 5 s, so each
+# check is followed by a wait, and FIX is keyed f DSP.
+# SET STATUS: FIX 4 (keyed: f DSP DSP 4).
+keys: f DSP DSP 4              => 0.0000
+keys: f A                      => 0.0000
+keys: f B                      => 1.0000
+keys: 20 A                     => 20.0000
+wait: 6
+keys: 34.994 B                 => 34.9940
+wait: 6
+keys: 100 C                    => 100.0000
+wait: 6
+# freezing point (C), thermal conductivity (W/cm deg), surface tension (N/m); the book writes
+# 5.9035-03 and 7.3533-02 as printed; the SCI 4 display shows a blank before the exponent.
+keys: E                        => -1.9215
+wait: 6
+keys: f C                      => 5.9035 -03
+wait: 6
+keys: f E                      => 7.3533 -02

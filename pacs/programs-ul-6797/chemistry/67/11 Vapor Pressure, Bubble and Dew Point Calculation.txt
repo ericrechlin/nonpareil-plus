@@ -1,0 +1,179 @@
+model: 67
+title: Vapor Pressure, Bubble and Dew Point Calculation
+source: HP-67/97 Users' Library Solutions: Chemistry, program 11 (book pages 54-58; PDF pages 58-62); key codes are HP-67 (the form reads "67 Program Listing", handwritten)
+# The Program Description I title reads "67 Vapor Pressure, Bubble and Dew Point Calculation".
+# The form writes most keys without their f/g/h prefix ("STO A", "LOG", "DSZ", "RTN" ...) and the * of each label in the
+# STEP column; the KEY CODE column has the prefixes.
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: Store N in I and press A with the Nth component's data (Pv, T, Pv', T', in mm Hg and deg F); for each further
+# Note: component key its data and press R/S twice. Then store the seed T (deg R) in A, total pressure in B, the accuracy
+# Note: in C, the step in T (deg R) in D, N in E, and the mole fractions in S1-S5 (component N in S(N)); B gives the
+# Note: bubble point, D the dew point (deg F). For a vapor pressure: N in I, T (deg R) in A, then C.
+001  *LBL A  31 25 11
+002  STO A  33 11
+003  R↓  35 53
+004  STO B  33 12
+005  R↓  35 53
+006  STO C  33 13
+007  R↓  35 53
+008  STO D  33 14
+009  LOG  31 53
+010  RCL C  34 13
+011  4  04
+012  6  06
+013  0  00
+014  +  61
+015  STO C  33 13
+016  ×  71
+017  RCL B  34 12
+018  LOG  31 53
+019  RCL A  34 11
+020  4  04
+021  6  06
+022  0  00
+023  +  61
+024  STO A  33 11
+025  ×  71
+026  -  51
+027  RCL C  34 13
+028  RCL A  34 11
+029  -  51
+030  ÷  81
+031  STO (i)  33 24
+032  RCL D  34 14
+033  LOG  31 53
+034  RCL C  34 13
+035  ×  71
+036  RCL (i)  34 24
+037  RCL C  34 13
+038  ×  71
+039  -  51
+040  x↔I  35 24
+041  5  05
+042  +  61
+043  x↔I  35 24
+044  STO (i)  33 24
+045  x↔I  35 24
+046  5  05
+047  -  51
+048  x↔I  35 24
+049  DSZ  31 33
+050  R/S  84
+051  R/S  84
+052  GTO A  22 11
+053  *LBL B  31 25 12
+054  RCL E  34 15
+055  STO I  35 33
+056  CL X  44
+057  STO 0  33 00
+058  *LBL 0  31 25 00
+059  GSB 1  31 22 01
+060  ×  71
+061  GSB 2  31 22 02
+062  DSZ  31 33
+063  GTO 0  22 00
+064  RCL 0  34 00
+065  1  01
+066  -  51
+067  x>0  31 81
+068  GTO 3  22 03
+069  ABS  35 64
+070  RCL C  34 13
+071  x↔y  35 52
+072  x≤y  32 71
+073  GTO 4  22 04
+074  GSB 5  31 22 05
+075  GTO B  22 12
+076  *LBL C  31 25 13
+077  RCL A  34 11
+078  x↔I  35 24
+079  5  05
+080  +  61
+081  x↔I  35 24
+082  RCL (i)  34 24
+083  x↔y  35 52
+084  ÷  81
+085  x↔I  35 24
+086  5  05
+087  -  51
+088  x↔I  35 24
+089  RCL (i)  34 24
+090  +  61
+091  10ˣ  32 53
+092  RTN  35 22
+093  *LBL D  31 25 14
+094  RCL E  34 15
+095  STO I  35 33
+096  CL x  44
+097  STO 0  33 00
+098  *LBL 6  31 25 06
+099  GSB 1  31 22 01
+100  x↔y  35 52
+101  ÷  81
+102  GSB 2  31 22 02
+103  DSZ  31 33
+104  GTO 6  22 06
+105  RCL 0  34 00
+106  1  01
+107  -  51
+108  x>0  31 81
+109  GTO 7  22 07
+110  ABS  35 64
+111  RCL C  34 13
+112  x↔y  35 52
+113  x≤y  32 71
+114  GTO 4  22 04
+115  GSB b  32 22 12
+116  GTO D  22 14
+117  *LBL 1  31 25 01
+118  GSB C  31 22 13
+119  RCL B  34 12
+120  ÷  81
+121  x↔I  35 24
+122  1  01
+123  0  00
+124  +  61
+125  x↔I  35 24
+126  RCL (i)  34 24
+127  RTN  35 22
+128  *LBL 2  31 25 02
+129  x↔I  35 24
+130  1  01
+131  0  00
+132  -  51
+133  x↔I  35 24
+134  STO +0  33 61 00
+135  RTN  35 22
+136  *LBL 3  31 25 03
+137  GSB b  32 22 12  # KEY CODE middle digits written over ("32 ?2 12"); KEY ENTRY GSB b and the same GSB b at step 115 settle 32 22 12
+138  GSB a  32 22 11
+139  GTO B  22 12
+140  *LBL 4  31 25 04
+141  RCL A  34 11
+142  4  04
+143  6  06
+144  0  00
+145  -  51
+146  RTN  35 22
+147  *LBL 5  31 25 05
+148  RCL A  34 11
+149  RCL D  34 14
+150  +  61
+151  STO A  33 11
+152  RTN  35 22
+153  *LBL 7  31 25 07
+154  GSB 5  31 22 05
+155  GSB a  32 22 11
+156  GTO D  22 14
+157  *LBL a  32 25 11
+158  RCL D  34 14
+159  5  05
+160  ÷  81
+161  STO D  33 14
+162  RTN  35 22
+163  *LBL b  32 25 12
+164  RCL A  34 11
+165  RCL D  34 14
+166  +  51  # KEY ENTRY printed "+", KEY CODE 51 (-): the code stands. LBL b lowers T by the step (T - dT): the dew loop (D) calls it when the sum of x is below 1 (T too high) and LBL 5 raises T (T + dT) the other way; with 61 (+) in its place the example's bubble point does not converge (the display overflows) and the vapor pressure ends in Error
+167  STO A  33 11
+168  RTN  35 22

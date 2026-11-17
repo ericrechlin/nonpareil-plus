@@ -1,0 +1,83 @@
+model: 97
+title: Basic EKG Determinations
+source: HP-67/97 Users' Library Solutions: Cardiac, program 12 (book pages 54-57; PDF pages 58-61); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing, one page)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLA  21 11
+002  -  -45
+003  STO1  35 01
+004  DSP0  -63 00
+005  1  01
+006  1  01
+007  1  01
+008  RTN  24
+009  *LBLB  21 12
+010  -  -45
+011  STO3  35 03
+012  RCL1  36 01
+013  +  -55
+014  STO2  35 02
+015  DSP1  -63 01
+016  PRTX  -14
+017  RTN  24
+018  *LBLC  21 13
+019  RCL1  36 01
+020  ENT↑  -21
+021  .  -62
+022  5  05
+023  7  07
+024  7  07
+025  4  04
+026  ×  -35
+027  RCL3  36 03
+028  ENT↑  -21
+029  1  01
+030  .  -62
+031  1  01
+032  5  05
+033  4  04
+034  7  07
+035  ×  -35
+036  +  -55
+037  ENT↑  -21
+038  RCL1  36 01
+039  →P  34
+040  X⇄Y  -41
+041  5  05
+042  7  07
+043  -  -45
+044  DSP0  -63 00
+045  PRTX  -14
+046  R/S  51
+047  X⇄Y  -41
+048  ABS  16 31
+049  DSP1  -63 01
+050  PRTX  -14
+051  RTN  24
+052  *LBLD  21 14
+053  ENT↑  -21
+054  ENT↑  -21
+055  6  06
+056  0  00
+057  X⇄Y  -41
+058  ÷  -24
+059  X≤Y?  16 -35
+060  GTO5  22 05
+061  DSP0  -63 00
+062  PRTX  -14
+063  RTN  24
+064  *LBL5  21 05
+065  DSP2  -63 02
+066  PRTX  -14
+067  RTN  24
+068  *LBLE  21 15
+069  X>Y?  16 -34
+070  X⇄Y  -41
+071  √X  54
+072  .  -62
+073  3  03
+074  9  09
+075  ×  -35
+076  DSP2  -63 02
+077  PRTX  -14
+078  RTN  24
+079  R/S  51

@@ -1,0 +1,103 @@
+model: 97
+title: Experience (Learning) Curve for Manufacturing Cost
+source: HP-67/97 Users' Library Solutions: Marketing/Sales, program 5 (book pages 24-27; PDF pages 28-31); key codes are HP-97 ("97 Program Listing I", an HP-97 printer tape)
+# SET STATUS: none marked on the form (FIX 2 in the example).
+# Note: a key with a nonzero entry stores it (A C1, B r, C Cn, D N) and shows 0.00; a key
+# pressed with 0 in the display computes that variable. E takes j in X and i in Y
+# (registers 5 and 8) and gives the average cost of units i to j.
+001  *LBLA  21 11
+002  STO1  35 01
+003  0  00
+004  X≠Y?  16 -32
+005  GSBe  23 16 15
+006  GSB1  23 01
+007  RCL4  36 04
+008  X⇄Y  -41
+009  Yˣ  31
+010  RCL3  36 03
+011  X⇄Y  -41
+012  ÷  -24
+013  RTN  24
+014  *LBLB  21 12
+015  STO2  35 02
+016  0  00
+017  X≠Y?  16 -32
+018  GSBe  23 16 15
+019  RCL4  36 04
+020  LOG  16 32
+021  2  02
+022  LOG  16 32
+023  ÷  -24
+024  RCL3  36 03
+025  RCL1  36 01
+026  ÷  -24
+027  LOG  16 32
+028  X⇄Y  -41
+029  ÷  -24
+030  10ˣ  16 33
+031  RTN  24
+032  *LBLC  21 13
+033  STO3  35 03
+034  0  00
+035  X≠Y?  16 -32
+036  GSBe  23 16 15
+037  GSB1  23 01
+038  RCL4  36 04
+039  X⇄Y  -41
+040  Yˣ  31
+041  RCL1  36 01
+042  ×  -35
+043  RTN  24
+044  *LBLD  21 14
+045  STO4  35 04
+046  0  00
+047  X≠Y?  16 -32
+048  GSBe  23 16 15
+049  GSB1  23 01
+050  RCL3  36 03
+051  RCL1  36 01
+052  ÷  -24
+053  LOG  16 32
+054  X⇄Y  -41
+055  ÷  -24
+056  10ˣ  16 33
+057  0  00
+058  .  -62
+059  5  05
+060  +  -55
+061  INT  16 34
+062  RTN  24
+063  *LBL1  21 01
+064  RCL2  36 02
+065  LOG  16 32
+066  2  02   # the tape shows a speck before the 2 (".2"); the code 02 is the digit 2 (log r / log 2)
+067  LOG  16 32
+068  ÷  -24
+069  RTN  24
+070  *LBLe  21 16 15
+071  0  00
+072  R/S  51
+073  *LBLE  21 15
+074  STO5  35 05
+075  GSB1  23 01
+076  1  01
+077  +  -55
+078  STO7  35 07
+079  Yˣ  31
+080  STO9  35 09
+081  R↓  -31
+082  STO8  35 08
+083  RCL7  36 07
+084  Yˣ  31
+085  CHS  -22
+086  RCL9  36 09
+087  +  -55
+088  RCL7  36 07
+089  ÷  -24
+090  RCL1  36 01
+091  ×  -35
+092  RCL5  36 05
+093  RCL8  36 08
+094  -  -45
+095  ÷  -24
+096  R/S  51

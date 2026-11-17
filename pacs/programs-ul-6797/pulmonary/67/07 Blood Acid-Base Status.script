@@ -1,0 +1,21 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Pulmonary, page 36 (PDF page 42), sample problem; and the Pulmonary Program Series example, page 11 (PDF page 17), venous and arterial blood
+# Hand-written for each model: no printer on the 67 (PRTX is a pause), so only the steady display is checked.
+# (1) Page 36: PCO2 45, pH 7.35, Hgb 16: TCO2, base excess, plasma HCO3-.
+keys: 45 A 7.35 B 16 C
+keys: D                                  => 25.39
+keys: E                                  => -1.36
+keys: f B                                => 24.01
+# (2) Page 11, venous blood: PCO2 44, pH 7.375, Hgb 15.
+keys: 44 A 7.375 B 15 C
+keys: D                                  => 26.22
+keys: E                                  => 0.01
+# (3) Page 11, arterial blood: PCO2 40, pH 7.4, the Hgb (15) recalled from R9; base excess.
+# The series' TCO2 (25.18) is not checked: run alone, D shows 25.17. In the series R6
+# also holds the BT (39) that Virtual PO2 stored as its fraction (R6 = 1000 pH + BT/1000),
+# so D's pH (R6/1000) is 7.400039 there; that run needs the other program's registers.
+keys: 40 A 7.4 B
+keys: D
+# Let D's PRTX pause end before E (a key during the pause would stop the program).
+wait: 10
+keys: E                                  => -0.04

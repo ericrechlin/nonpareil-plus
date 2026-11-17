@@ -1,0 +1,88 @@
+model: 97
+title: Impedance Cardiac Output, Systemic and Pulmonary Resistance
+source: HP-67/97 Users' Library Solutions: Cardiac, program 11 (book pages 50-53; PDF pages 54-57); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing, one page)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# f E toggles flag 0: set (1.00), the resistances are per CI (divided by the BSA in R1);
+# clear (0.00), per CO (page 52; the listing's comments at steps 075 and 079 both say "by CO").
+001  *LBLd  21 16 14
+002  STO1  35 01
+003  RTN  24
+004  *LBLA  21 11
+005  ×  -35
+006  STO9  35 09
+007  RCL2  36 02
+008  RTN  24
+009  *LBLB  21 12
+010  STO2  35 02
+011  ENT↑  -21
+012  ×  -35
+013  1  01
+014  3  03
+015  5  05
+016  ×  -35
+017  STO8  35 08
+018  RCL2  36 02
+019  RTN  24
+020  *LBLC  21 13
+021  STO3  35 03
+022  ENT↑  -21
+023  ×  -35
+024  1/X  52
+025  RCL9  36 09
+026  RCL8  36 08
+027  ×  -35
+028  ×  -35
+029  PRTX  -14
+030  RTN  24
+031  *LBLD  21 14
+032  ×  -35
+033  EEX  -23
+034  3  03
+035  ÷  -24
+036  STO4  35 04
+037  PRTX  -14
+038  RCL1  36 01
+039  ÷  -24
+040  PRTX  -14
+041  RTN  24
+042  *LBLa  21 16 11
+043  STO7  35 07
+044  -  -45
+045  3  03
+046  ÷  -24
+047  RCL7  36 07
+048  +  -55
+049  PRTX  -14
+050  *LBL2  21 02
+051  STO6  35 06
+052  RCL4  36 04
+053  ÷  -24
+054  F0?  16 23 00
+055  GSB0  23 00
+056  PRTX  -14
+057  R/S  51
+058  8  08
+059  0  00
+060  ×  -35
+061  PRTX  -14
+062  RTN  24
+063  *LBLb  21 16 12
+064  CHS  -22
+065  RCL6  36 06
+066  +  -55
+067  GTO2  22 02
+068  *LBL0  21 00
+069  RCL1  36 01
+070  ÷  -24
+071  RTN  24
+072  *LBLe  21 16 15
+073  F0?  16 23 00
+074  GTO1  22 01
+075  SF0  16 21 00
+076  1  01
+077  RTN  24
+078  *LBL1  21 01
+079  CF0  16 22 00
+080  0  00
+081  RTN  24
+082  R/S  51

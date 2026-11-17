@@ -1,0 +1,22 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: EE (Lab), page 40 (PDF page 44), sample problems (1) and (2)
+# Hand-written for the 97: ENG 3 (the form's SET STATUS) is ENG DSP 3. Each routine prints
+# its first values (PRTX) and stops on the last.
+switch: 1 0                    # print mode MAN: only PRTX prints
+keys: ENG DSP 3
+# (1) fc = 10 kHz, R0 = 100 ohm, "T" low pass, m = 0.5 (f a: m mode). The book writes the
+# zero f a leaves as 0.00.
+keys: f A                      => 0.000 00
+keys: 10 EEX 3 ENTER 100 A     => 10.00 03
+keys: f B                      => 1.592 -03
+print: 318.3-09 ***
+keys: .5 f C                   => 795.8 -06
+print: 1.194-03 ***
+print: 159.2-09 ***
+# (2) fc = 75 Hz, R0 = 50 ohm, "pi" high pass, f-infinity = 65 Hz.
+keys: 75 ENTER 50 A            => 75.00 00
+keys: D                        => 21.22 -06
+print: 106.1-03 ***
+keys: 65 E                     => 140.9 -03
+print: 212.7-03 ***
+print: 42.54-06 ***

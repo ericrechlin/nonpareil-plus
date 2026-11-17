@@ -1,0 +1,8 @@
+# copied by tools/ul_6797.py from ../67/01 Astro 1 - Mean Obliquity of the Ecliptic and Greenwich Sidereal Time.script
+model: 97
+source: HP-67/97 Users' Library Solutions: Astrology, program 1, page 2 (PDF page 6), sample problem: 0148 hours GMT on April 20, 1976
+keys: DSP 4                    => 0.0000   # SET STATUS FIX 4
+keys: 4.201976 A               => 27869.0000
+keys: 1.48 B                   => 23.2633
+keys: R/S                      => 15.4107
+keys: R/S                      => 0.7630

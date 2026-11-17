@@ -1,0 +1,11 @@
+# copied by tools/ul_6797.py from ../97/11 Genetic Inference from Truncate Data.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Biology, page 52 (PDF page 56), sample problem (p = 0.75, three data sets)
+# A shows the counter n (the number of data sets entered).
+keys: .75 E                                    => 0.750
+keys: 3 ENTER 3 ENTER 2 A                      => 1.000
+keys: 4 ENTER 2 ENTER 4 A                      => 2.000
+keys: 2 ENTER 1 ENTER 7 A                      => 3.000
+keys: B                                        => 0.269
+keys: C                                        => 0.047
+keys: D                                        => 0.853

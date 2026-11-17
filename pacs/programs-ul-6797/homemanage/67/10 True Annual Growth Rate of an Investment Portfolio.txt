@@ -1,0 +1,206 @@
+model: 67
+title: True Annual Growth Rate (DCF) of Investment Portfolio
+source: HP-67/97 Users' Library Solutions: Home Management, program 10 (book pages 54-64; PDF pages 58-68); key codes are HP-67 (the form reads "67 Program Listing")
+# SET STATUS: flags 0-3 off, DEG, FIX 4.
+# Note: three passes over the same data. E sets up the next pass (1.0000, 2.0000, 3.0000);
+# each pass the data are keyed in again (A, B, C), and D gives 1 + i/100, refined each pass;
+# pass 3 pauses with 1 + i2/100 and ends with the rate in percent.
+001  g LBL fe  32 25 15
+002  h x≷y  35 52
+003  ↑  41
+004  g FRAC  32 83
+005  -  51
+006  h LST X  35 82
+007  EEX  43
+008  4  04
+009  ×  71
+010  h x≷y  35 52
+011  1  01
+012  2  02
+013  ÷  81
+014  +  61
+015  RCL 5  34 05
+016  h x≷y  35 52
+017  -  51
+018  h RTN  35 22
+019  f LBL A  31 25 11
+020  h F? 0  35 71 00
+021  GTO f a  22 31 11
+022  f CLREG  31 43
+023  STO 1  33 01
+024  g GSB fe  32 22 15
+025  CHS  42
+026  STO 5  33 05
+027  RCL 1  34 01
+028  h RTN  35 22
+029  f LBL B  31 25 12
+030  h F? 0  35 71 00
+031  GTO f b  22 31 12
+032  g GSB fe  32 22 15
+033  h x≷y  35 52
+034  f LBL 0  31 25 00
+035  ×  71
+036  h LST X  35 82
+037  f x<0  31 71
+038  GTO 1  22 01
+039  STO + 2  33 61 02
+040  h R↓  35 53
+041  STO - 4  33 51 04
+042  h RTN  35 22
+043  f LBL 1  31 25 01
+044  STO - 1  33 51 01
+045  h R↓  35 53
+046  STO + 3  33 61 03
+047  h RTN  35 22
+048  f LBL C  31 25 13
+049  h F? 0  35 71 00
+050  GTO f c  22 31 13
+051  STO 6  33 06
+052  h R↓  35 53
+053  h x≷y  35 52
+054  STO × 6  33 71 06
+055  CHS  42
+056  h x≷y  35 52
+057  ×  71
+058  h LST X  35 82
+059  +  61
+060  2  02
+061  4  04
+062  ÷  81
+063  g GSB fe  32 22 15
+064  +  61
+065  RCL 6  34 06
+066  GTO 0  22 00
+067  g LBL fa  32 25 11
+068  0  00
+069  STO 1  33 01
+070  STO 2  33 02
+071  h x≷y  35 52
+072  -  51
+073  g LBL fb  32 25 12
+074  0  00
+075  STO 3  33 03
+076  +  61
+077  f LBL 2  31 25 02
+078  g GSB fe  32 22 15
+079  RCL 3  34 03
+080  -  51
+081  RCL (i)  34 24
+082  h x≷y  35 52
+083  h yˣ  35 63
+084  ×  71
+085  f x<0  31 71
+086  GTO 3  22 03
+087  STO + 2  33 61 02
+088  h RTN  35 22
+089  f LBL 3  31 25 03
+090  STO - 1  33 51 01
+091  h RTN  35 22
+092  g LBL fc  32 25 13
+093  STO 4  33 04
+094  CLX  44
+095  1  01
+096  2  02
+097  ÷  81
+098  ×  71
+099  STO 3  33 03
+100  RCL (i)  34 24
+101  h LST X  35 82
+102  STO - 3  33 51 03
+103  h yˣ  35 63
+104  1  01
+105  -  51
+106  h x≷y  35 52
+107  RCL (i)  34 24
+108  h x≷y  35 52
+109  h yˣ  35 63
+110  1  01
+111  -  51
+112  h x≷y  35 52
+113  ÷  81
+114  RCL 4  34 04
+115  ×  71
+116  GTO 2  22 02
+117  f LBL D  31 25 14
+118  h F? 0  35 71 00
+119  GTO f d  22 31 14
+120  RCL 2  34 02
+121  RCL 1  34 01
+122  ÷  81
+123  STO 6  33 06
+124  RCL 4  34 04
+125  RCL 2  34 02
+126  ÷  81
+127  RCL 3  34 03
+128  RCL 1  34 01
+129  ÷  81
+130  -  51
+131  h 1/x  35 62
+132  h yˣ  35 63
+133  STO 7  33 07
+134  h RTN  35 22
+135  g LBL f d  32 25 14
+136  RCL (i)  34 24
+137  RCL 6  34 06
+138  f LOG  31 53
+139  RCL 6  34 06
+140  RCL 2  34 02
+141  ÷  81
+142  RCL 1  34 01
+143  ×  71
+144  f LOG  31 53
+145  ÷  81
+146  h yˣ  35 63
+147  h F? 1  35 71 01
+148  GTO 5  22 05
+149  STO 8  33 08
+150  h RTN  35 22
+151  f LBL 5  31 25 05
+152  STO 3  33 03
+153  f -x-  31 84
+154  RCL 8  34 08
+155  RCL 7  34 07
+156  -  51
+157  ↑  41
+158  ×  71
+159  h LST X  35 82
+160  RCL 3  34 03
+161  -  51
+162  RCL 8  34 08
+163  +  61
+164  f x≠0  31 61
+165  GTO 6  22 06
+166  CLX  44
+167  1  01
+168  f LBL 6  31 25 06
+169  ÷  81
+170  RCL 7  34 07
+171  1  01
+172  -  51
+173  +  61
+174  EEX  43
+175  2  02
+176  ×  71
+177  h RTN  35 22
+178  f LBL E  31 25 15
+179  h F? 0  35 71 00
+180  GTO 8  22 08
+181  h SF 0  35 51 00
+182  h CF 1  35 61 01
+183  7  07
+184  h STI  35 33
+185  2  02
+186  h RTN  35 22
+187  f LBL 8  31 25 08
+188  h F? 1  35 71 01
+189  GTO 9  22 09
+190  h SF 1  35 51 01
+191  8  08
+192  h STI  35 33
+193  3  03
+194  h RTN  35 22
+195  f LBL 9  31 25 09
+196  h CF 0  35 61 00
+197  h CF 1  35 61 01
+198  1  01
+199  h RTN  35 22

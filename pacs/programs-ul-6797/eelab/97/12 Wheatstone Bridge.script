@@ -1,0 +1,15 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: EE (Lab), page 53 (PDF page 57), problems 1 (polar) and 2 (real)
+# Hand-written for the 97: ENG 2 is ENG DSP 2 (the 67 keys h DSP DSP 2). The book writes the ENG 2 display as 1.00E00, 333. E00.
+keys: ENG DSP 2
+# Problem 1: 5 kohm at 0, 3 kohm at -90, 200 ohm at 90 degrees.
+keys: C                        => 1.00 00
+keys: 0 ENTER 5 EEX 3 R/S      => 2.00 00
+keys: 90 CHS ENTER 3 EEX 3 R/S => 3.00 00
+keys: 90 ENTER 200 R/S         => 333. 00
+keys: R/S                      => 180. 00
+# Problem 2: 200, 100, 300 ohm.
+keys: B                        => 1.00 00
+keys: 200 R/S                  => 2.00 00
+keys: 100 R/S                  => 3.00 00
+keys: 300 R/S                  => 600. 00

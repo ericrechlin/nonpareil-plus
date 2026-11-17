@@ -1,0 +1,137 @@
+model: 97
+title: Rotation of Axes
+source: HP-67/97 Users' Library Solutions: COGO-Surveying, program COGO-08 (book pages 43-47; PDF pages 47-51); key codes are HP-97 (the forms read "97 Program Listing I/II"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 4.
+# Note: Angles are entered and shown in DD.MMSS. A stores the P.O.B. and stops: key the azimuth to be rotated, ENTER, the desired azimuth, R/S (shows the difference). To translate as well, store new P.O.B. coordinates in R1 and R2. At each distance stop the display shows 1.0000-09 (a stand-in for a zero distance); key the distance and R/S.
+# Note: As printed, f a (azimuth to bearing) prints the bearing twice (steps 112-113, PRTX PRTX) and gives no quadrant number, unlike the other COGO programs.
+001  *LBLA  21 11
+002  STO2  35 02
+003  STO4  35 04
+004  R↓  -31
+005  STO1  35 01
+006  STO3  35 03
+007  R/S  51
+008  X⇄Y  -41
+009  CHS  -22
+010  HMS+  16 -55
+011  HMS→  16 36
+012  STO7  35 07
+013  LSTX  16 -63
+014  0  00
+015  STO6  35 06
+016  1  01
+017  8  08
+018  0  00
+019  STO9  35 09
+020  +  -55
+021  R↓  -31
+022  RTN  24
+023  *LBLC  21 13
+024  RCL4  36 04
+025  -  -45
+026  X⇄Y  -41
+027  RCL3  36 03
+028  -  -45
+029  GTO0  22 00
+030  *LBLb  21 16 12
+031  X⇄Y  -41
+032  HMS→  16 36
+033  X⇄Y  -41
+034  ENT↑  -21
+035  ENT↑  -21
+036  2  02
+037  ÷  -24
+038  INT  16 34
+039  RCL9  36 09
+040  ×  -35
+041  X⇄Y  -41
+042  RCL9  36 09
+043  ×  -35
+044  COS  42
+045  R↑  16 -31
+046  ×  -35
+047  -  -45
+048  →HMS  16 35
+049  *LBLB  21 12
+050  0  00
+051  STO5  35 05
+052  +  -55
+053  CF3  16 22 03
+054  *LBLD  21 14
+055  HMS→  16 36
+056  RCL5  36 05
+057  +  -55
+058  F3?  16 23 03
+059  GSB1  23 01
+060  EEX  -23
+061  CHS  -22
+062  9  09
+063  CF3  16 22 03
+064  R/S  51
+065  F3?  16 23 03
+066  GSB8  23 08
+067  →R  44
+068  *LBL0  21 00
+069  ST+3  35 -55 03
+070  X⇄Y  -41
+071  ST+4  35 -55 04
+072  X⇄Y  -41
+073  →P  34
+074  STO8  35 08
+075  X⇄Y  -41
+076  RCL7  36 07
+077  +  -55
+078  STO5  35 05
+079  X⇄Y  -41
+080  →R  44
+081  ST+1  35 -55 01
+082  X⇄Y  -41
+083  ST+2  35 -55 02
+084  2  02
+085  ÷  -24
+086  RCL2  36 02
+087  -  -45
+088  ×  -35
+089  ST+6  35 -55 06
+090  RCL8  36 08
+091  RCL5  36 05
+092  →HMS  16 35
+093  RCL2  36 02
+094  RCL1  36 01
+095  R↑  16 -31
+096  *LBLE  21 15
+097  R↓  -31
+098  PRTX  -14
+099  RTN  24
+100  *LBL1  21 01
+101  RCL7  36 07
+102  -  -45
+103  RTN  24
+104  *LBLa  21 16 11
+105  HMS→  16 36
+106  ENT↑  -21
+107  SIN  41
+108  SIN⁻¹  16 41
+109  X<0?  16 -45
+110  CHS  -22
+111  →HMS  16 35
+112  PRTX  -14
+113  PRTX  -14
+114  RTN  24
+115  *LBLe  21 16 15
+116  RCL6  36 06
+117  ABS  16 31
+118  PRTX  -14
+119  RTN  24
+120  *LBL8  21 08
+121  X⇄Y  -41
+122  R↓  -31
+123  RTN  24
+124  *LBLc  21 16 13
+125  ABS  16 31
+126  RCL9  36 09
+127  X⇄Y  -41
+128  CHS  -22
+129  HMS+  16 -55
+130  RTN  24
+131  R/S  51

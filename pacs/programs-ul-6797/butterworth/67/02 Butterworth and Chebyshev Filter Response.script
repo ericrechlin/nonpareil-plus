@@ -1,0 +1,28 @@
+# copied by tools/ul_6797.py from ../97/02 Butterworth and Chebyshev Filter Response.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Butterworth and Chebyshev Filters, pages 9-11 (PDF pages 15-17), the three sample problems: Butterworth band pass, Chebyshev low pass and Chebyshev band pass
+# Page 9: Butterworth band pass, 5 poles, fLCO = 10, fHCO = 14 (MHz).
+keys: 5 A 10 B 14 f B 9 D      => -17.68
+keys: 10 D                     => -3.01
+# 11 and 13 MHz: the book writes -0.00; the attenuation is -0.0042 dB, which FIX 2
+# cannot show, so the calculator shows it in scientific notation (all ten digits).
+keys: 11 D                     => -4.239089689-03
+keys: 12 D                     => 0.00
+keys: 13 D                     => -4.239089689-03
+keys: 14 D                     => -3.01
+keys: 15 D                     => -17.68
+# Page 10: Chebyshev low pass, ripple 3 dB, fCO = 10 MHz, 5 poles.
+keys: 5 A 3 f A 10 f B 7 f C   => -1.61
+keys: 8 f C                    => -2.99
+keys: 9 f C                    => -1.45
+keys: 10 f C                   => -3.00
+keys: 11 f C                   => -13.52
+keys: 12 f C                   => -21.04
+# Page 11: Chebyshev band pass, ripple 3 dB, fLCO = 10, fHCO = 14 MHz, 5 poles.
+keys: 5 A 3 f A 10 B 14 f B 9 f D => -35.76
+keys: 10 f D                   => -3.00
+keys: 11 f D                   => -0.96
+keys: 12 f D                   => 0.00
+keys: 13 f D                   => -0.96
+keys: 14 f D                   => -3.00
+keys: 15 f D                   => -35.76

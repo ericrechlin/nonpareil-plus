@@ -1,0 +1,211 @@
+model: 97
+title: Normalized Lowpass to Bandpass Filter Transformation for Types 1, 2, 6 and 7
+source: HP-67/97 Users' Library Solutions: Butterworth and Chebyshev Filters, program 6 (book pages 39-49; PDF pages 45-55); key codes are HP-97 (the forms read "97 Program Listing I" and "II"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, RAD, ENG, n = 3.
+# Note: run program 5 (Lowpass Normalized Coefficients) first: this program reads n (R6) and the
+# Note: normalized coefficients it leaves in S0-S9, A, B and C.
+# LBL 6 appears six times (steps 065, 078, 107, 117, 128, 190): each GTO 6 goes to the next LBL 6 below it, as printed.
+001  *LBLA  21 11
+002  Pi  16 -24
+003  2  02
+004  ×  -35
+005  ×  -35
+006  STO0  35 00
+007  RTN  24
+008  *LBLB  21 12
+009  Pi  16 -24
+010  ×  -35
+011  2  02
+012  ×  -35
+013  RCL0  36 00
+014  ÷  -24
+015  1/X  52
+016  STO1  35 01
+017  RTN  24
+018  *LBLC  21 13
+019  STO2  35 02
+020  RTN  24
+021  *LBLe  21 16 15
+022  GSBa  23 16 11
+023  GSBb  23 16 12
+024  GSBc  23 16 13
+025  GSBd  23 16 14
+026  RTN  24
+027  *LBLa  21 16 11
+028  SPC  16 -11
+029  1  01
+030  PRTX  -14
+031  SPC  16 -11
+032  SF1  16 21 01
+033  GTO0  22 00
+034  *LBLb  21 16 12
+035  SPC  16 -11
+036  2  02
+037  PRTX  -14
+038  SPC  16 -11
+039  CF1  16 22 01
+040  *LBL0  21 00
+041  RCL1  36 01
+042  RCL2  36 02
+043  ÷  -24
+044  RCL0  36 00
+045  ÷  -24
+046  STO4  35 04
+047  RCL2  36 02
+048  X²  53
+049  ×  -35
+050  STO5  35 05
+051  0  00
+052  STO7  35 07
+053  *LBL1  21 01
+054  GSB9  23 09
+055  X≤Y?  16 -35
+056  RTN  24
+057  RCLi  36 45
+058  RCL4  36 04
+059  SF0  16 21 00
+060  F1?  16 23 01
+061  GTO6  22 06
+062  CLX  -51
+063  RCL5  36 05
+064  CF0  16 22 00
+065  *LBL6  21 06
+066  GSB8  23 08
+067  GSB9  23 09
+068  X≤Y?  16 -35
+069  RTN  24
+070  RCLi  36 45
+071  RCL5  36 05
+072  CF0  16 22 00
+073  F1?  16 23 01
+074  GTO6  22 06
+075  CLX  -51
+076  RCL4  36 04
+077  SF0  16 21 00
+078  *LBL6  21 06
+079  GSB8  23 08
+080  GTO1  22 01
+081  *LBLc  21 16 13
+082  SPC  16 -11
+083  6  06
+084  PRTX  -14
+085  GSB5  23 05
+086  RCL2  36 02
+087  X²  53
+088  ST×4  35 -35 04
+089  ST÷5  35 -24 05
+090  CF0  16 22 00
+091  CF1  16 22 01
+092  GTO2  22 02
+093  *LBLd  21 16 14
+094  SPC  16 -11
+095  7  07
+096  PRTX  -14
+097  SPC  16 -11
+098  GSB5  23 05
+099  CF0  16 22 00
+100  SF1  16 21 01
+101  *LBL2  21 02
+102  GSB9  23 09
+103  X≤Y?  16 -35
+104  GTO6  22 06
+105  GSB4  23 04
+106  GTO2  22 02
+107  *LBL6  21 06
+108  SF0  16 21 00
+109  GSB4  23 04
+110  SPC  16 -11
+111  RTN  24
+112  *LBL4  21 04
+113  F1?  16 23 01
+114  GTO6  22 06
+115  RCL5  36 05
+116  PRTX  -14
+117  *LBL6  21 06
+118  F0?  16 23 00
+119  GTO6  22 06
+120  RCLi  36 45
+121  RCLE  36 15
+122  X⇄Y  -41
+123  STOE  35 15
+124  ×  -35
+125  1/X  52
+126  √X  54
+127  STO9  35 09
+128  *LBL6  21 06
+129  F0?  16 23 00
+130  0  00
+131  RCL1  36 01
+132  X⇄Y  -41
+133  -  -45
+134  RCL8  36 08
+135  -  -45
+136  RCL4  36 04
+137  ×  -35
+138  PRTX  -14
+139  RCL5  36 05
+140  F1?  16 23 01
+141  PRTX  -14
+142  SPC  16 -11
+143  F0?  16 23 00
+144  RTN  24
+145  RCL9  36 09
+146  RCL4  36 04
+147  ×  -35
+148  PRTX  -14
+149  SPC  16 -11
+150  RCL9  36 09
+151  STO8  35 08
+152  RTN  24
+153  *LBL5  21 05
+154  0  00
+155  STO7  35 07
+156  SPC  16 -11
+157  GSB9  23 09
+158  RCLi  36 45
+159  STOE  35 15
+160  RCL2  36 02
+161  ÷  -24
+162  RCL0  36 00
+163  ÷  -24
+164  STO4  35 04
+165  RCL2  36 02
+166  RCLE  36 15
+167  ÷  -24
+168  RCL0  36 00
+169  ÷  -24
+170  RCL1  36 01
+171  ÷  -24
+172  STO5  35 05
+173  0  00
+174  STO8  35 08
+175  RTN  24
+176  *LBL8  21 08
+177  ×  -35
+178  STO8  35 08
+179  F0?  16 23 00
+180  PRTX  -14
+181  RCL0  36 00
+182  X²  53
+183  ×  -35
+184  1/X  52
+185  PRTX  -14
+186  F0?  16 23 00
+187  GTO6  22 06
+188  RCL8  36 08
+189  PRTX  -14
+190  *LBL6  21 06
+191  SPC  16 -11
+192  RTN  24
+193  *LBL9  21 09
+194  1  01
+195  ST+7  35 -55 07
+196  RCL7  36 07
+197  9  09
+198  +  -55
+199  STOI  35 46
+200  RCL7  36 07
+201  RCL6  36 06
+202  1  01
+203  +  -55
+204  RTN  24

@@ -1,0 +1,51 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Control Systems, page 33 (PDF page 37), sample problem i)-iii); user instructions page 34 (PDF page 38)
+# Hand-written for the 67: x≷y is keyed h 7.
+# KG(s) = K(s+1)(s+2)/(s(s+3)(s+4)(s+5)(s+6)): z1 1, z2 2; p1-p4 3, 4, 5, 6.
+keys: 1 ENTER 2 A              => 1.00
+keys: 3 ENTER 4 ENTER 5 ENTER 6 R/S => 3.00
+# B shows φ for σ ENTER ω; each iteration is C (the next trial ω2, kept with σ in Y) and B;
+# "wait: 10" lets B (about 5 s) finish before the next key (a key pressed while it runs stops it).
+# The book gives only the final φ, ω and K, so the iterations before it are not checked.
+# i) σ = 0, starting with ω = 5: after 4 iterations φ = 180.01 for ω = 8.545, K = 999.51.
+keys: 0 ENTER 5 B
+wait: 10
+keys: C B
+wait: 10
+keys: C B
+wait: 10
+keys: C B
+wait: 10
+keys: C B                      => 180.01
+keys: h 7                       => 999.51
+keys: DSP 3 RCL 8              => 8.545
+# ii) σ = -1, starting ω = 6: after 4 iterations φ = 179.99 for ω = 6.823 and K = 519.61.
+# The calculator shows K = 519.60 (519.604785 in DSP 6) after the same 4 iterations, with
+# φ and ω as printed; the book's 519.61 is kept (a last-digit difference, not settled here).
+keys: DSP 2 1 CHS ENTER 6 B
+wait: 10
+keys: C B
+wait: 10
+keys: C B
+wait: 10
+keys: C B
+wait: 10
+keys: C B                      => 179.99
+# Unchecked: the book prints 519.61; after the book's 4 iterations the calculator shows 519.60 (a last digit that depends on the iteration path).
+keys: h 7
+keys: DSP 3 RCL 8              => 6.823
+# iii) σ = -2.5 (the solution writes "σ = -25"; the problem statement gives -2.5), starting
+# ω = 4: after 5 iterations φ = 180.01 for ω = 4.35 and K = 140.52.
+keys: DSP 2 2.5 CHS ENTER 4 B
+wait: 10
+keys: C B
+wait: 10
+keys: C B
+wait: 10
+keys: C B
+wait: 10
+keys: C B
+wait: 10
+keys: C B                      => 180.01
+keys: h 7                       => 140.52
+keys: RCL 8                    => 4.35

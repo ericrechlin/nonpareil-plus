@@ -1,0 +1,79 @@
+model: 97
+title: Ejection Fraction, Ejected Volume, Cardiac Output
+source: HP-67/97 Users' Library Solutions: Cardiac, program 9 (book pages 41-44; PDF pages 45-48); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing, one page). Program Description I titles it "Ejection Fraction - Ejected Volume - Cardiac Output".
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLA  21 11
+002  STO2  35 02
+003  R↓  -31
+004  STO1  35 01
+005  RTN  24
+006  *LBLB  21 12
+007  STO4  35 04
+008  R↓  -31
+009  STO3  35 03
+010  RTN  24
+011  *LBLa  21 16 11
+012  STO6  35 06
+013  R↓  -31
+014  STO5  35 05
+015  RTN  24
+016  *LBLC  21 13
+017  RCL4  36 04
+018  X²  53
+019  RCL1  36 01
+020  ×  -35
+021  RCL2  36 02
+022  ÷  -24
+023  STO7  35 07
+024  RCL3  36 03
+025  X²  53
+026  STO8  35 08
+027  RCL7  36 07
+028  X⇄Y  -41
+029  ÷  -24
+030  CHS  -22
+031  1  01
+032  +  -55
+033  STO7  35 07
+034  RCL8  36 08
+035  ×  -35
+036  STO8  35 08
+037  RCL7  36 07
+038  EEX  -23
+039  2  02
+040  ×  -35
+041  PRTX  -14
+042  STO7  35 07
+043  RTN  24
+044  *LBLD  21 14
+045  RCL8  36 08
+046  8  08
+047  ×  -35
+048  3  03
+049  ÷  -24
+050  Pi  16 -24
+051  ÷  -24
+052  RCL1  36 01
+053  ÷  -24
+054  STO8  35 08
+055  RCL5  36 05
+056  X²  53
+057  RCL5  36 05
+058  ×  -35
+059  RCL8  36 08
+060  X⇄Y  -41
+061  ÷  -24
+062  PRTX  -14
+063  STO8  35 08
+064  RTN  24
+065  *LBLE  21 15
+066  RCL8  36 08
+067  RCL6  36 06
+068  ×  -35
+069  EEX  -23
+070  3  03
+071  ÷  -24
+072  PRTX  -14
+073  STO9  35 09
+074  RTN  24
+075  R/S  51

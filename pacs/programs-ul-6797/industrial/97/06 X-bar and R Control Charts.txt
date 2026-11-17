@@ -1,0 +1,163 @@
+model: 97
+title: X-bar and R Control Charts
+source: HP-67/97 Users' Library Solutions: Industrial Engineering, program 6 (book pages 35-41; PDF pages 39-45); "x̄ AND R CONTROL CHARTS"; key codes are HP-97 (printed "97 Program Listing")
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: labels E, a, b and c each occur twice, as printed: the first press runs the first one and stops (R/S), the next press of the same key finds the second (the label search runs forward from the current step).
+# Note: B sets print mode (1 in RE): results are printed with PRTX (a pause on the HP-67).
+001  *LBLA  21 11
+002  CLRG  16 -53
+003  CF0  16 22 00
+004  CF1  16 22 01
+005  0  00
+006  RTN  24
+007  *LBLB  21 12
+008  1  01
+009  STOE  35 15
+010  RTN  24
+011  *LBLC  21 13
+012  STO0  35 00
+013  RCL4  36 04
+014  STOA  35 11
+015  RCL5  36 05
+016  STOB  35 12
+017  RCL0  36 00
+018  GSB9  23 09
+019  F1?  16 23 01
+020  GTO1  22 01
+021  0  00
+022  STO1  35 01
+023  STO2  35 02
+024  STO3  35 03
+025  X⇄Y  -41
+026  STO4  35 04
+027  STO5  35 05
+028  SF1  16 21 01
+029  *LBL1  21 01
+030  RCL4  36 04
+031  X⇄Y  -41
+032  X>Y?  16 -34
+033  STO4  35 04
+034  RCL5  36 05
+035  X⇄Y  -41
+036  X≤Y?  16 -35
+037  STO5  35 05
+038  F0?  16 23 00
+039  CHS  -22
+040  ST+2  35 -55 02
+041  X²  53
+042  F0?  16 23 00
+043  CHS  -22
+044  ST+3  35 -55 03
+045  RCL1  36 01
+046  1  01
+047  F0?  16 23 00
+048  CHS  -22
+049  +  -55
+050  STO1  35 01
+051  GSB9  23 09
+052  RTN  24
+053  *LBLE  21 15
+054  GSB7  23 07
+055  RCL4  36 04
+056  GSB9  23 09
+057  R/S  51
+058  *LBLE  21 15
+059  RCL5  36 05
+060  GSB9  23 09
+061  RTN  24
+062  *LBLa  21 16 11
+063  CF1  16 22 01
+064  RCL6  36 06
+065  1  01
+066  +  -55
+067  STO6  35 06
+068  RCL2  36 02
+069  RCL1  36 01
+070  ÷  -24
+071  GSB9  23 09
+072  ST+7  35 -55 07
+073  R/S  51
+074  *LBLa  21 16 11
+075  RCL4  36 04
+076  RCL5  36 05
+077  -  -45
+078  ST+8  35 -55 08
+079  GSB9  23 09
+080  GSB7  23 07
+081  R/S  51
+082  *LBLb  21 16 12
+083  RCL7  36 07
+084  RCL6  36 06
+085  ÷  -24
+086  GSB9  23 09
+087  RTN  24
+088  *LBLb  21 16 12
+089  RCL8  36 08
+090  RCL6  36 06
+091  ÷  -24
+092  STO3  35 03
+093  GSB9  23 09
+094  GSB7  23 07
+095  R/S  51
+096  *LBLc  21 16 13
+097  RCL3  36 03
+098  ×  -35
+099  RCL7  36 07
+100  RCL6  36 06
+101  ÷  -24
+102  X⇄Y  -41
+103  -  -45
+104  GSB9  23 09
+105  R/S  51
+106  *LBLc  21 16 13
+107  LSTX  16 -63
+108  2  02
+109  ×  -35
+110  +  -55
+111  GSB9  23 09
+112  GSB7  23 07
+113  R/S  51
+114  *LBLd  21 16 14
+115  RCL3  36 03
+116  ×  -35
+117  GSB9  23 09
+118  GSB7  23 07
+119  R/S  51
+120  *LBLe  21 16 15
+121  RCL3  36 03
+122  ×  -35
+123  GSB9  23 09
+124  GSB7  23 07
+125  RTN  24
+126  *LBLD  21 14
+127  STO0  35 00
+128  RCLA  36 11
+129  STO4  35 04
+130  RCLB  36 12
+131  STO5  35 05
+132  RCL0  36 00
+133  SF0  16 21 00
+134  GSBC  23 13
+135  RCLA  36 11
+136  STO4  35 04
+137  RCLB  36 12
+138  STO5  35 05
+139  CF0  16 22 00
+140  RCL1  36 01
+141  RTN  24
+142  *LBL9  21 09
+143  RCLE  36 15
+144  X>0?  16 -44
+145  GTO8  22 08
+146  R↓  -31
+147  RTN  24
+148  *LBL8  21 08
+149  R↓  -31
+150  PRTX  -14
+151  RTN  24
+152  *LBL7  21 07
+153  RCLE  36 15
+154  X>0?  16 -44
+155  SPC  16 -11
+156  R↓  -31
+157  RTN  24

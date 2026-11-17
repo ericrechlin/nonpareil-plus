@@ -1,0 +1,18 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Cardiac, page 29 (PDF page 33), sample problem; and the Pediatric Cath Lab Example, page 2 (PDF page 6)
+# Hand-written for each model (print: lines on the 97 only).
+# Print mode MAN (switch 1 position 0), so the tape holds only the program's PRTX output.
+switch: 1 0
+# (1) Page 29: right atrium 85 % (R-SYST), pulmonary artery 88 % (R-PUL), left atrium
+# 95 % (L-PUL), left ventricle 93 % (L-SYST); E: L-R shunt; E again: R-L shunt (negative).
+keys: 85 A 88 B 95 C 93 D
+keys: E                                  => 30.00
+print: 30.00 ***
+keys: E                                  => -20.00
+print: -20.00 ***
+# (2) Page 2 (Pediatric Cath Lab Example): R-SYST 55, R-PUL 62, L-SYST 84.5, L-PUL 97.
+keys: 55 A 62 B 97 C 84.5 D
+keys: E                                  => 16.67
+print: 16.67 ***
+keys: E                                  => -29.76
+print: -29.76 ***

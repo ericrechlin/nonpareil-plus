@@ -1,0 +1,21 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Butterworth and Chebyshev Filters, pages 57-58 (PDF pages 63-64), sample problem: type 11 Chebychev bandpass, 5th order, 0.5 dB, fo = 1 MHz, BW = 20 kHz, R = 50 ohms
+# hand-written: the 67 has no printer (PRTX pauses), so only the common inductor L, the value
+# left in X at the end, is checked here (the 97 script checks the whole tape); RAD, FIX and ENG
+# are keyed differently.
+# Solution step 1: load program 5 and obtain the 5th order, .5 dB Chebychev coefficients.
+load: 05 Butterworth and Chebyshev Lowpass Normalized Coefficients.txt
+# Program 5's SET STATUS: RAD (h CHS) and FIX 6 (f DSP DSP 6).
+keys: h CHS f DSP DSP 6        => 0.000000
+keys: 5 A .5 B
+wait: 120
+# Step 2: load this program (registers kept).
+load: 07 Normalized Lowpass to Bandpass Filter Transformation for Types 8, 9, 10, and 11.txt
+# ENG 3 (h DSP DSP 3), the format of the book's tape (the form marks SCI 3, see the listing).
+keys: CLx h DSP DSP 3          => 0.000 00
+# Steps 3-6: fo = 10^6 Hz, BW = 2 x 10^4 Hz, R = 50 ohms, type 11 (f d).
+keys: EEX 6 A 2 EEX 4 B 50 C
+keys: f D
+wait: 120
+# The last value left in X is the common inductor L (R3), printed 93.30-09 on the book's tape.
+keys:                          => 93.30 -09

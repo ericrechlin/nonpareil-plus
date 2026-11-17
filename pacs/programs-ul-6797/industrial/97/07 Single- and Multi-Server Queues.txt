@@ -1,0 +1,220 @@
+model: 97
+title: Single- and Multi-Server Queues
+source: HP-67/97 Users' Library Solutions: Industrial Engineering, program 7 (book pages 42-50; PDF pages 46-54); key codes are HP-97 (printed "97 Program Listing")
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: labels B, C, D, c and d each occur twice, as printed: the first press runs the first one and stops (R/S), the next press of the same key finds the second (the label search runs forward from the current step).
+# Note: results are printed with PRTX (a pause on the HP-67). f c (L for finite customers) takes about m/30 minutes.
+001  *LBLA  21 11
+002  GSB9  23 09
+003  STO1  35 01
+004  STOI  35 46
+005  R↓  -31
+006  STO2  35 02
+007  X⇄Y  -41
+008  STO5  35 05
+009  ÷  -24
+010  STO3  35 03
+011  PRTX  -14
+012  R/S  51
+013  *LBLB  21 12
+014  1  01
+015  STO4  35 04
+016  0  00
+017  *LBL1  21 01
+018  RCL4  36 04
+019  +  -55
+020  LSTX  16 -63
+021  RCL3  36 03
+022  ×  -35
+023  RCL1  36 01
+024  RCLI  36 46
+025  -  -45
+026  1  01
+027  +  -55
+028  ÷  -24
+029  STO4  35 04
+030  R↓  -31
+031  DSZI  16 25 46
+032  GTO1  22 01
+033  1  01
+034  RCL3  36 03
+035  RCL1  36 01
+036  ÷  -24
+037  -  -45
+038  RCL4  36 04
+039  X⇄Y  -41
+040  ÷  -24
+041  STOI  35 46
+042  +  -55
+043  1/X  52
+044  SPC  16 -11
+045  PRTX  -14
+046  R/S  51
+047  *LBLB  21 12
+048  RCLI  36 46
+049  ×  -35
+050  STOI  35 46
+051  PRTX  -14
+052  R/S  51
+053  *LBLC  21 13
+054  RCLI  36 46
+055  RCL3  36 03
+056  ×  -35
+057  RCL1  36 01
+058  RCL3  36 03
+059  -  -45
+060  ÷  -24
+061  STO4  35 04
+062  SPC  16 -11
+063  PRTX  -14
+064  R/S  51
+065  *LBLC  21 13
+066  RCL3  36 03
+067  +  -55
+068  STO6  35 06
+069  PRTX  -14
+070  R/S  51
+071  *LBLD  21 14
+072  RCL4  36 04
+073  RCL2  36 02
+074  ÷  -24
+075  SPC  16 -11
+076  PRTX  -14
+077  R/S  51
+078  *LBLD  21 14
+079  RCL6  36 06
+080  RCL2  36 02
+081  ÷  -24
+082  PRTX  -14
+083  R/S  51
+084  *LBLE  21 15
+085  SPC  16 -11
+086  PRTX  -14
+087  RCL1  36 01
+088  RCL5  36 05
+089  ×  -35
+090  RCL2  36 02
+091  -  -45
+092  ×  -35
+093  CHS  -22
+094  eˣ  33
+095  RCLI  36 46
+096  ×  -35
+097  PRTX  -14
+098  SPC  16 -11
+099  R/S  51
+100  *LBL9  21 09
+101  R↓  -31
+102  R↓  -31
+103  SPC  16 -11
+104  PRTX  -14
+105  R↑  16 -31
+106  PRTX  -14
+107  R↑  16 -31
+108  PRTX  -14
+109  RTN  24
+110  *LBLa  21 16 11
+111  GSB8  23 08
+112  STO2  35 02
+113  R↓  -31
+114  STO1  35 01
+115  R/S  51
+116  *LBLb  21 16 12
+117  GSB8  23 08
+118  STO8  35 08
+119  ÷  -24
+120  STO3  35 03
+121  PRTX  -14
+122  R/S  51
+123  *LBLc  21 16 13
+124  CLX  -51
+125  STO7  35 07  # KEY ENTRY faded on the scan ("STC7"); KEY CODE 35 07 settles STO7
+126  1  01
+127  STO4  35 04
+128  STO5  35 05
+129  STO6  35 06
+130  *LBL3  21 03
+131  RCL2  36 02
+132  RCL4  36 04
+133  X>Y?  16 -34
+134  X⇄Y  -41
+135  RCL3  36 03
+136  X⇄Y  -41
+137  ÷  -24
+138  RCL1  36 01
+139  RCL4  36 04
+140  -  -45
+141  1  01
+142  +  -55
+143  ×  -35
+144  RCL5  36 05
+145  ×  -35
+146  STO5  35 05
+147  EEX  -23
+148  CHS  -22
+149  9  09
+150  0  00
+151  X>Y?  16 -34
+152  GTO2  22 02
+153  R↓  -31
+154  ST+6  35 -55 06
+155  RCL4  36 04
+156  ×  -35
+157  ST+7  35 -55 07
+158  RCL1  36 01
+159  RCL4  36 04
+160  1  01
+161  +  -55
+162  STO4  35 04
+163  X≤Y?  16 -35
+164  GTO3  22 03
+165  *LBL2  21 02
+166  RCL7  36 07
+167  RCL6  36 06
+168  ÷  -24
+169  STO5  35 05
+170  SPC  16 -11
+171  PRTX  -14
+172  R/S  51
+173  *LBLc  21 16 13
+174  RCL8  36 08
+175  ×  -35
+176  PRTX  -14
+177  R/S  51
+178  *LBLd  21 16 14
+179  RCL5  36 05
+180  RCL1  36 01
+181  ÷  -24
+182  1  01
+183  -  -45
+184  RCL3  36 03
+185  1  01
+186  +  -55
+187  ×  -35
+188  STO7  35 07
+189  1  01
+190  +  -55
+191  RCL1  36 01
+192  ×  -35
+193  SPC  16 -11
+194  PRTX  -14
+195  R/S  51
+196  *LBLd  21 16 14
+197  RCL8  36 08
+198  ×  -35
+199  PRTX  -14
+200  R/S  51
+201  *LBLe  21 16 15
+202  RCL7  36 07
+203  CHS  -22
+204  SPC  16 -11
+205  PRTX  -14
+206  SPC  16 -11
+207  R/S  51
+208  *LBL8  21 08
+209  R↓  -31
+210  SPC  16 -11
+211  PRTX  -14
+212  R↑  16 -31
+213  PRTX  -14
+214  RTN  24

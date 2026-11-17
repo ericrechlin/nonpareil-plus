@@ -1,0 +1,67 @@
+model: 97
+title: Conservation of Energy (card 2)
+source: HP-67/97 Users' Library Solutions: Energy Conservation, program 10, card 2 (SI units; book pages 44-51; PDF pages 50-55, 57); key codes are HP-97 (the form reads "97 Program Listing II")
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: card 2 of 2: card 2 is for SI units (kg/m3, m/s, m, N/m2, J/kg), card 1 (10a) for English units; read the one for your units, each runs alone.
+# Note: A (density) starts a case; B, C, D add v, z, P to the running total (downstream values negative); 0 then B, C, D or E converts the total to v, z, P or energy per unit mass.
+# Note: as printed, E with a nonzero x does not add it to the total (steps 052-055: 0, X=Y?, RCL8, RTN): it returns 0 and the total is unchanged.
+001  *LBLA  21 11
+002  STO4  35 04
+003  CLX  -51
+004  STO8  35 08
+005  9  09
+006  .  -62
+007  8  08
+008  0  00
+009  6  06
+010  6  06
+011  5  05
+012  STO6  35 06
+013  RTN  24
+014  *LBLB  21 12
+015  ENT↑  -21
+016  ABS  16 31
+017  ×  -35
+018  2  02
+019  ÷  -24
+020  0  00
+021  X≠Y?  16 -32
+022  GTO1  22 01
+023  RCL8  36 08
+024  2  02
+025  ×  -35
+026  √X  54
+027  RTN  24
+028  *LBLC  21 13
+029  ENT↑  -21
+030  RCL6  36 06
+031  ×  -35
+032  0  00
+033  X≠Y?  16 -32
+034  GTO1  22 01
+035  RCL8  36 08
+036  RCL6  36 06
+037  ÷  -24
+038  RTN  24
+039  *LBLD  21 14
+040  ENT↑  -21
+041  RCL4  36 04
+042  ÷  -24
+043  0  00
+044  X≠Y?  16 -32
+045  GTO1  22 01
+046  RCL8  36 08
+047  RCL4  36 04
+048  ×  -35
+049  RTN  24
+050  *LBLE  21 15
+051  ENT↑  -21
+052  0  00
+053  X=Y?  16 -33
+054  RCL8  36 08
+055  RTN  24
+056  *LBL1  21 01
+057  R↓  -31
+058  ST+8  35 -55 08
+059  0  00
+060  RTN  24

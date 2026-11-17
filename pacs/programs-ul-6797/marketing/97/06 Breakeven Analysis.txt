@@ -1,0 +1,84 @@
+model: 97
+title: Breakeven Analysis
+source: HP-67/97 Users' Library Solutions: Marketing/Sales, program 6 (book pages 28-31; PDF pages 32-35); key codes are HP-97 ("97 Program Listing I", an HP-97 printer tape)
+# The form's title is "BREAK-EVEN ANALYSIS"; the table of contents reads "BREAKEVEN ANALYSIS".
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: A-E store a keyed-in value (flag 3: digits entered); pressed with no new
+# entry they compute that variable.
+001  *LBLA  21 11
+002  STOA  35 11
+003  F3?  16 23 03
+004  RTN  24
+005  RCLB  36 12
+006  RCLC  36 13
+007  -  -45
+008  RCLD  36 14
+009  ×  -35
+010  RCLE  36 15
+011  -  -45
+012  STOA  35 11
+013  RTN  24
+014  *LBLB  21 12
+015  STOB  35 12
+016  F3?  16 23 03
+017  RTN  24
+018  RCLA  36 11
+019  RCLE  36 15
+020  +  -55
+021  RCLD  36 14
+022  ÷  -24
+023  RCLC  36 13
+024  +  -55
+025  STOB  35 12
+026  RTN  24
+027  *LBLC  21 13
+028  STOC  35 13
+029  F3?  16 23 03
+030  RTN  24
+031  RCLB  36 12
+032  RCLA  36 11
+033  RCLE  36 15
+034  +  -55
+035  RCLD  36 14
+036  ÷  -24
+037  -  -45
+038  STOC  35 13
+039  RTN  24
+040  *LBLD  21 14
+041  STOD  35 14
+042  F3?  16 23 03
+043  RTN  24
+044  RCLA  36 11
+045  RCLE  36 15
+046  +  -55
+047  RCLB  36 12
+048  RCLC  36 13
+049  -  -45
+050  ÷  -24
+051  STOD  35 14
+052  RTN  24
+053  *LBLE  21 15
+054  STOE  35 15
+055  F3?  16 23 03
+056  RTN  24
+057  RCLB  36 12
+058  RCLC  36 13
+059  -  -45
+060  RCLD  36 14
+061  ×  -35
+062  RCLA  36 11
+063  -  -45
+064  STOE  35 15
+065  RTN  24
+066  *LBLa  21 16 11
+067  RCLB  36 12
+068  RCLC  36 13
+069  -  -45
+070  RCLD  36 14
+071  ×  -35
+072  STOI  35 46
+073  RCLI  36 46
+074  RCLA  36 11
+075  -  -45
+076  ÷  -24
+077  RTN  24

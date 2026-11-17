@@ -1,0 +1,213 @@
+model: 97
+title: Paraxial Ray Tracing Part 1: Tracing
+source: HP-67/97 Users' Library Solutions: Optics, program 11 (book pages 55-61; PDF pages 59-65); key codes are HP-97 (the form reads "97 Program Listing"; printed listing)
+# SET STATUS: flags 1, 2, 3 off (flag 0 not marked); trig and display not marked.
+# Note: store the lens data first with program 12 (Paraxial Ray Tracing Part 2: Storing: registers 4 up, two coded items per register), then load this program (registers kept) and key the number of surfaces n, A.
+# Note: f E toggles printing of the slope u and height y at each surface (flag 1); E (h) with ℓ'n, n R/S, ℓ'n R/S gives h', m and m̄ (PRTX: printed on the 97, pauses on the 67).
+001  *LBLA  21 11
+002  2  02
+003  ×  -35
+004  6  06
+005  +  -55
+006  DSP3  -63 03
+007  STO2  35 02
+008  SF2  16 21 02
+009  4  04
+010  STOI  35 46
+011  GSB5  23 05
+012  RCLE  36 15
+013  X=0?  16 -43
+014  GTOd  22 16 14
+015  RCL0  36 00
+016  X=0?  16 -43
+017  GTO6  22 06
+018  ×  -35
+019  F1?  16 23 01
+020  PRTX  -14
+021  STO1  35 01
+022  GTOb  22 16 12
+023  *LBLd  21 16 14
+024  RCL1  36 01
+025  RCL0  36 00
+026  X=0?  16 -43
+027  GTOb  22 16 12
+028  ÷  -24
+029  F1?  16 23 01
+030  PRTX  -14
+031  STOE  35 15
+032  GTOb  22 16 12
+033  *LBL6  21 06
+034  RCL1  36 01
+035  RCLE  36 15
+036  X=0?  16 -43
+037  GTOb  22 16 12
+038  ÷  -24
+039  F1?  16 23 01
+040  PRTX  -14
+041  STO0  35 00
+042  GTOb  22 16 12
+043  *LBLb  21 16 12
+044  RCLA  36 11
+045  RCL1  36 01
+046  ×  -35
+047  RCLC  36 13
+048  RCLB  36 12
+049  -  -45
+050  ×  -35
+051  RCLB  36 12
+052  RCLE  36 15
+053  ×  -35
+054  +  -55
+055  RCLC  36 13
+056  ÷  -24
+057  F1?  16 23 01
+058  PRTX  -14
+059  STOE  35 15
+060  RCL1  36 01
+061  RCLD  36 14
+062  RCLE  36 15
+063  ×  -35
+064  -  -45
+065  RCL2  36 02
+066  RCLI  36 46
+067  X=Y?  16 -33
+068  GTO1  22 01
+069  R↓  -31
+070  R↓  -31
+071  F1?  16 23 01
+072  PRTX  -14
+073  STO1  35 01
+074  GTO5  22 05
+075  *LBL1  21 01
+076  RCL1  36 01
+077  RCLE  36 15
+078  ÷  -24
+079  SPC  16 -11
+080  PRTX  -14
+081  F0?  16 23 00
+082  GTOa  22 16 11
+083  RTN  24
+084  STOD  35 14
+085  SPC  16 -11
+086  RTN  24
+087  *LBLB  21 12
+088  RCL7  36 07
+089  GSBC  23 13
+090  RCLE  36 15
+091  ÷  -24
+092  PRTX  -14
+093  RTN  24
+094  *LBL5  21 05
+095  GSB2  23 02
+096  X≠0?  16 -42
+097  GSB7  23 07
+098  STOA  35 11
+099  GSB3  23 03
+100  STOB  35 12
+101  GSB2  23 02
+102  STOC  35 13
+103  GSB3  23 03
+104  STOD  35 14
+105  F2?  16 23 02
+106  GTO4  22 04
+107  GTOb  22 16 12
+108  *LBL7  21 07
+109  1/X  52
+110  RTN  24
+111  *LBL4  21 04
+112  GSB2  23 02
+113  STOE  35 15
+114  GSB3  23 03
+115  STO0  35 00
+116  GSB2  23 02
+117  STO1  35 01
+118  ISZI  16 26 46
+119  RTN  24
+120  *LBL2  21 02
+121  RCLi  36 45
+122  GSBC  23 13
+123  RTN  24
+124  *LBL3  21 03
+125  RCLi  36 45
+126  GSBD  23 14
+127  ISZI  16 26 46
+128  RTN  24
+129  *LBLC  21 13
+130  INT  16 34
+131  EEX  -23
+132  3  03
+133  CHS  -22
+134  ×  -35
+135  RTN  24
+136  *LBLD  21 14
+137  FRC  16 44
+138  ABS  16 31
+139  EEX  -23
+140  1  01
+141  ×  -35
+142  ENT↑  -21
+143  INT  16 34
+144  5  05
+145  X⇄Y  -41
+146  X>Y?  16 -34
+147  GTOc  22 16 13
+148  STO3  35 03
+149  LSTX  16 -63
+150  FRC  16 44
+151  GTO9  22 09
+# Step 151: the second digit of the code is faint and reads like 3; KEY ENTRY GTO9 and the decoding logic (go on to *LBL9 at step 160) settle 22 09.
+152  *LBLc  21 16 13
+153  4  04
+154  -  -45
+155  STO3  35 03
+156  R↓  -31
+157  R↓  -31
+158  CHS  -22
+159  FRC  16 44
+160  *LBL9  21 09
+161  1  01
+162  0  00
+163  RCL3  36 03
+164  2  02
+165  -  -45
+166  Yˣ  31
+167  ×  -35
+168  RTN  24
+169  *LBLe  21 16 15
+170  F1?  16 23 01
+171  GTO8  22 08
+172  SF1  16 21 01
+173  1  01
+174  RTN  24
+175  *LBL8  21 08
+176  CF1  16 22 01
+177  0  00
+178  RTN  24
+179  *LBLE  21 15
+180  EEX  -23
+181  3  03
+182  ×  -35
+183  STO7  35 07
+184  0  00
+185  STO6  35 06
+186  SF0  16 21 00
+187  R/S  51
+188  GSBA  23 11
+189  *LBLa  21 16 11
+190  R/S  51
+191  STOD  35 14
+192  RCL1  36 01
+193  RCLD  36 14
+194  RCLE  36 15
+195  ×  -35
+196  -  -45
+197  PRTX  -14
+198  CF0  16 22 00
+199  RCL7  36 07
+200  GSBC  23 13
+201  ÷  -24
+202  PRTX  -14
+203  X²  53
+204  PRTX  -14
+205  RTN  24
+206  R/S  51

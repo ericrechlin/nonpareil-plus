@@ -1,0 +1,85 @@
+model: 97
+title: Transient Temperature Distribution in a Semi-Infinite Solid with Convection Boundary Condition
+source: HP-67/97 Users' Library Solutions: Energy Conservation, program 9 (book pages 40-43; PDF pages 46-49); key codes are HP-97 (the form reads "97 Program Listing I"); the Program Title reads "Transient Temperature Distribution In A Semi-Infinite Solid With Convection Boundary Condition"
+# SET STATUS: flags 0-3 off, DEG, FIX 4 (FIX is checked; the n cell's "4" is written over the ENG box).
+# Note: store x STO 4, theta STO 5, alpha STO 6, h STO 7, k STO 8, then press A, B, C, D in turn (D shows the factor x-bar); A changes R4-R7, so store all five again for a new case.
+001  *LBLA  21 11
+002  RCL8  36 08
+003  ST÷7  35 -24 07
+004  RCL6  36 06
+# 004: the KEY CODE's last pair looks like "66" (a smudged 0); KEY ENTRY RCL6 settles 36 06.
+005  ST×5  35 -35 05
+006  RCL4  36 04
+007  RCL7  36 07
+008  ×  -35
+009  STO6  35 06
+010  RCL4  36 04
+011  2  02
+012  ÷  -24
+013  RCL5  36 05
+014  √X  54
+015  ÷  -24
+016  STO4  35 04
+017  RCL7  36 07
+018  RCL5  36 05
+019  √X  54
+020  ×  -35
+021  +  -55
+022  RTN  24
+023  *LBLB  21 12
+024  STO1  35 01
+025  ENT↑  -21
+026  ×  -35
+027  2  02
+028  ×  -35
+029  STO2  35 02
+030  1  01
+031  STO3  35 03
+032  RCL1  36 01
+033  *LBL1  21 01
+034  RCL2  36 02
+035  RCL3  36 03
+036  2  02
+037  +  -55
+038  STO3  35 03
+039  ÷  -24
+040  RCL1  36 01
+041  ×  -35
+042  STO1  35 01
+043  +  -55
+044  X≠Y?  16 -32
+045  GTO1  22 01
+046  2  02
+047  ×  -35
+048  Pi  16 -24
+049  √X  54
+050  RCL2  36 02
+051  2  02
+052  ÷  -24
+053  eˣ  33
+054  ×  -35
+055  ÷  -24
+056  RTN  24
+057  *LBLC  21 13
+058  1  01
+059  X⇄Y  -41
+060  -  -45
+061  STO8  35 08
+062  RCL7  36 07
+063  RCL5  36 05
+064  √X  54
+065  ×  -35
+066  X²  53
+067  RCL6  36 06
+068  +  -55
+069  eˣ  33
+070  RCL8  36 08
+071  ×  -35
+072  STO8  35 08
+073  RCL4  36 04
+074  GTOB  22 12
+075  RTN  24
+076  *LBLD  21 14
+077  RCL8  36 08
+078  +  -55
+079  RTN  24

@@ -1,0 +1,30 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Medical Practitioner, page 54 (PDF page 60), sample problem and sample solution, years 1-5
+# Hand-written for each model (print: lines on the 97 only). On the 67 the spendable and equity incomes
+# are -x- pauses (about 5 s); the steady display (the rate) is checked.
+# Interest 9 3/4 % a year is .8125 % a month (STO B (.8125)); tax bracket 40 (%).
+keys: f A                      => 0.00
+keys: .8125 STO B 7000 STO C 635000 STO D 750000 STO 0
+keys: 112500 STO 1 35 STO 2 95000 STO 3 40 STO 4
+keys: A                        => 15.00
+# Year 1
+keys: B                        => 32887.48
+keys: C                        => 13.34
+keys: D                        => 33.43
+# Inflation 7 % (current year): E advances one year (shows the year count, DSP 0).
+keys: 7 E                      => 1.
+keys: B                        => 43118.33
+keys: C                        => 10.04
+keys: D                        => 23.39
+keys: 7.5 E                    => 2.
+keys: B                        => 54742.55
+keys: C                        => 8.51
+keys: D                        => 18.66
+keys: 8 E                      => 3.
+keys: B                        => 67955.64
+keys: C                        => 7.65
+keys: D                        => 15.93
+keys: 8.5 E                    => 4.
+keys: B                        => 82987.43
+keys: C                        => 7.12
+keys: D                        => 14.17

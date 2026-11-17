@@ -1,0 +1,17 @@
+# copied by tools/ul_6797.py from ../97/01 Earthquake Magnitude - Energy Conversion.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Earth Sciences, page 2 (PDF page 8), solutions 1 and 2
+# Results are shown by PRTX (on the HP-67 a pause of about 5 s): each check is followed by a wait, so that the program has stopped before the next keys.
+# 1. Magnitude 6: Richter, Hodgson and Gordon energy (ergs), SCI 9.
+keys: 6 D A                    => 1.258925412 22
+wait: 6
+keys: B                        => 2.511886431 20
+wait: 6
+keys: C                        => 6.918309709 20
+wait: 6
+# 2. 1.258925412 x 10^22 ergs (Richter) to B.T.U., ft-lbs and joules.
+keys: 1.258925412 EEX 22 E     => 1.193524237 12
+wait: 6
+keys: R/S                      => 9.285330269 14
+wait: 6
+keys: R/S                      => 1.258925412 15

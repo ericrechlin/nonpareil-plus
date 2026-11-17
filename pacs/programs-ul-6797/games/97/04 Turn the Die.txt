@@ -1,0 +1,190 @@
+model: 97
+title: Turn the Die
+source: HP-67/97 Users' Library Solutions: Games, program 4 (book pages 19-23; PDF pages 23-27); key codes are HP-97 (the forms read "97 Program Listing I" and "II"; the listing is an HP-97 printer tape with some steps written in by hand)
+# SET STATUS: flags 0-3 off; DEG; FIX, n = 0.
+# Labels 2 and c are the "ERROR" labels of the Labels table: they are not in the listing, so GTO 2 and GTO c stop with Error, as intended.
+# Note: E takes the point (10 to 99), A the user's face (1 to 6), B lets the HP-97 move first (with no keyboard entry before it: if there is one, press B twice). A user win shows 9.999999999 99; an HP-97 win flashes PT.PTPTPT.
+001  *LBLE  21 15  # written in by hand on the tape (KEY ENTRY and KEY CODE)
+002  DSP0  -63 00
+003  CF3  16 22 03
+004  STOA  35 11
+005  .  -62
+006  1  01
+007  2  02
+008  STO0  35 00
+009  STO9  35 09
+010  .  -62
+011  4  04
+012  1  01
+013  STO8  35 08
+014  STO4  35 04
+015  .  -62
+016  4  04
+017  2  02
+018  STO7  35 07
+019  .  -62
+020  6  06
+021  3  03
+022  STO6  35 06
+023  .  -62
+024  5  05
+025  1  01
+026  STO5  35 05
+027  .  -62
+028  6  06
+029  3  03
+030  1  01
+031  STO3  35 03
+032  .  -62
+033  2  02
+034  1  01
+035  STO2  35 02
+036  .  -62
+037  5  05
+038  1  01
+039  2  02
+040  STO1  35 01
+041  P⇄S  16 -51
+042  RCLA  36 11
+043  CLRG  16 -53
+044  1  01
+045  0  00
+046  X>Y?  16 -34
+047  SIN⁻¹  16 41
+048  CLX  -51
+049  EEX  -23
+050  2  02
+051  X≤Y?  16 -35
+052  SIN⁻¹  16 41
+053  X⇄Y  -41
+054  INT  16 34
+055  STOA  35 11
+056  PRTX  -14
+057  SPC  16 -11  # retouched by hand on the tape
+058  SPC  16 -11
+059  RTN  24
+060  *LBLA  21 11
+061  CF3  16 22 03
+062  STOE  35 15
+063  7  07
+064  X≤Y?  16 -35
+065  SIN⁻¹  16 41
+066  R↓  -31
+067  X<0?  16 -45
+068  √X  54
+069  X=0?  16 -43
+070  GTOB  22 12
+071  RCLC  36 13
+072  X=Y?  16 -33
+073  GTO2  22 02
+074  CLX  -51
+075  RCLD  36 14
+076  X=Y?  16 -33
+077  GTO2  22 02
+078  X⇄Y  -41
+079  RCLB  36 12
+080  +  -55
+081  RCLA  36 11
+082  X=Y?  16 -33
+083  GTO3  22 03
+084  X≤Y?  16 -35
+085  GTO4  22 04
+086  GSB9  23 09
+087  *LBLB  21 12
+088  F3?  16 23 03
+089  RTN  24
+090  RCLA  36 11
+091  RCLB  36 12
+092  -  -45
+093  GSBD  23 14
+094  STOI  35 46
+095  RCLB  36 12
+096  +  -55
+097  RCLA  36 11
+098  P⇄S  16 -51
+099  RCLi  36 45
+100  P⇄S  16 -51
+101  STOi  35 45
+102  *LBL6  21 06
+103  RCLi  36 45
+104  1  01
+105  0  00
+106  ×  -35
+107  FRC  16 44
+108  STOi  35 45
+109  LSTX  16 -63
+110  INT  16 34
+111  X=0?  16 -43
+112  GTOc  22 16 13  # written in by hand on the tape
+113  RCLC  36 13  # written in by hand on the tape
+114  X=Y?  16 -33  # code retouched by hand on the tape
+115  GTO6  22 06
+116  CLX  -51
+117  RCLD  36 14
+118  X=Y?  16 -33
+119  GTO6  22 06
+120  R↓  -31
+121  STOE  35 15
+122  RCLB  36 12
+123  +  -55
+124  RCLA  36 11
+125  X⇄Y  -41
+126  X>Y?  16 -34
+127  GTO6  22 06  # the label digit (6, in both columns) is written over by hand on the tape
+128  GSB9  23 09
+129  SPC  16 -11
+130  RCLA  36 11
+131  X≠Y?  16 -32
+132  RTN  24
+133  *LBL4  21 04
+134  X⇄Y  -41
+135  PRTX  -14
+136  X⇄Y  -41
+137  PRTX  -14
+138  SPC  16 -11
+139  RCLA  36 11
+140  EEX  -23
+141  2  02
+142  ×  -35
+143  9  09
+144  9  09
+145  ÷  -24
+146  DSP9  -63 09
+147  PRTX  -14
+148  *LBL8  21 08
+149  DSP9  -63 09
+150  PSE  16 51
+151  GTO8  22 08
+152  *LBL9  21 09
+153  7  07
+154  RCLE  36 15
+155  PRTX  -14
+156  STOC  35 13
+157  -  -45
+158  STOD  35 14
+159  LSTX  16 -63
+160  RCLB  36 12
+161  +  -55
+162  STOB  35 12
+163  PRTX  -14
+164  RTN  24
+165  *LBL3  21 03
+166  RCLE  36 15
+167  PRTX  -14  # written in by hand on the tape
+168  X⇄Y  -41  # written in by hand on the tape
+169  PRTX  -14  # written in by hand on the tape
+170  7  07  # written in by hand on the tape
+171  5  05
+172  N!  16 52
+173  PRTX  -14
+174  *LBLD  21 14
+175  9  09
+176  ÷  -24
+177  FRC  16 44
+178  9  09
+179  ×  -35
+180  .  -62
+181  1  01
+182  +  -55
+183  INT  16 34
+184  RTN  24  # written in by hand on the tape

@@ -1,0 +1,76 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: COGO-Surveying, page 34 (PDF page 38), sample problem: inverse B to PT, curve of radius -186 (TAN, ARC, DELTA), zero-deflection traverse to C, inverses to A and B, area
+# hand-written: RAD and FIX are keyed differently on the 67 (h CHS, f DSP DSP n), and the 67 has no printer: PRTX is a
+# pause of about 5 s (a key pressed during it is lost), so each checked line waits for the pauses to end.
+# SET STATUS: RAD (keyed: h RAD, h CHS on the 67) and FIX 4 (keyed: f DSP DSP 4).
+# The book writes 1100 for N at A; the display is FIX 4 (1100.0000).
+# At the distance stop the program shows 10^-9 (the User Instructions write 1.0000-09): too small for FIX 4, it shows in full, 1.000000000-09.
+keys: h CHS f DSP DSP 4
+wait: 6
+keys:                          => 0.0000
+keys: 987.0428 ENTER 1590.4753 A
+wait: 6
+keys:                          => 180.0000
+keys: 1115.0754 ENTER 1821.1357 C
+wait: 6
+keys:                          => 1115.0754
+keys: E
+wait: 6
+keys:                          => 1821.1357
+keys: E
+wait: 6
+keys:                          => 60.5800
+keys: E
+wait: 6
+keys:                          => 263.8116
+keys: 186 CHS R/S
+wait: 6
+keys:                          => 187.0907
+keys: E
+wait: 6
+keys:                          => 293.2557
+keys: E
+wait: 6
+keys:                          => -90.2006
+keys: 0 D
+wait: 6
+keys:                          => 1.000000000-09
+keys: 88.9393 R/S
+wait: 6
+keys:                          => 1200.6547
+keys: E
+wait: 6
+keys:                          => 1845.3509
+keys: E
+wait: 6
+keys:                          => 15.4757
+keys: E
+wait: 6
+keys:                          => 88.9393
+keys: 1100 ENTER 1200 C
+wait: 6
+keys:                          => 1100.0000
+keys: E
+wait: 6
+keys:                          => 1200.0000
+keys: E
+wait: 6
+keys:                          => -98.5154
+keys: E
+wait: 6
+keys:                          => 653.1532
+keys: 987.0428 ENTER 1590.4753 C
+wait: 6
+keys:                          => 987.0428
+keys: E
+wait: 6
+keys:                          => 1590.4753
+keys: E
+wait: 6
+keys:                          => 106.0803
+keys: E
+wait: 6
+keys:                          => 406.4853
+keys: f E
+wait: 6
+keys:                          => 74394.9005

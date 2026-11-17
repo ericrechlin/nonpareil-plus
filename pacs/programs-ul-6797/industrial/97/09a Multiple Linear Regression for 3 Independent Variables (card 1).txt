@@ -1,0 +1,189 @@
+model: 97
+title: Multiple Linear Regression for 3 Independent Variables (card 1)
+source: HP-67/97 Users' Library Solutions: Industrial Engineering, program 9 (book pages 57-64, listing 63-64; PDF pages 61-68, listing 67-68); key codes are HP-97 (the forms read "97 Program Listing I Card 1" and "II"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# Note: card 1 of 2: A starts, B sets print mode, C enters x, y, z, t (D removes a point), E,
+# Note: f d and f e print the sums. Then read card 2 (09b), registers kept, for the coefficients.
+001  *LBLA  21 11
+002  CF0  16 22 00
+003  CF1  16 22 01
+004  CLRG  16 -53
+005  P⇄S  16 -51
+006  CLRG  16 -53
+007  P⇄S  16 -51
+008  0  00
+009  RTN  24
+010  *LBLB  21 12
+011  SF0  16 21 00
+012  1  01
+013  RTN  24
+014  *LBLC  21 13
+015  X⇄I  16 -41
+016  ST×1  35 -35 01
+017  ST×2  35 -35 02
+018  ST×3  35 -35 03
+019  ST×4  35 -35 04
+020  X⇄I  16 -41
+021  STOD  35 14
+022  GSB0  23 00
+023  ST+4  35 -55 04
+024  X²  53
+025  GSB0  23 00
+026  ST+0  35 -55 00
+027  R↓  -31
+028  STOC  35 13
+029  GSB0  23 00
+030  ST+3  35 -55 03
+031  P⇄S  16 -51
+032  ST+5  35 -55 05
+033  X²  53
+034  GSB0  23 00
+035  ST+8  35 -55 08
+036  P⇄S  16 -51
+037  R↓  -31
+038  STOB  35 12
+039  GSB0  23 00
+040  ST+2  35 -55 02
+041  P⇄S  16 -51
+042  ST+0  35 -55 00
+043  X²  53
+044  GSB0  23 00
+045  ST+2  35 -55 02
+046  P⇄S  16 -51
+047  R↓  -31
+048  STOA  35 11
+049  GSB0  23 00
+050  ST+1  35 -55 01
+051  ST+5  35 -55 05
+052  X²  53
+053  GSB0  23 00
+054  ST+6  35 -55 06
+055  RCLA  36 11
+056  RCLB  36 12
+057  ×  -35
+058  GSB0  23 00
+059  ST+7  35 -55 07
+060  P⇄S  16 -51
+061  ST+1  35 -55 01
+062  P⇄S  16 -51
+063  RCLA  36 11
+064  RCLD  36 14
+065  ×  -35
+066  GSB0  23 00
+067  ST+9  35 -55 09
+068  RCLB  36 12
+069  RCLC  36 13
+070  ×  -35
+071  GSB0  23 00
+072  P⇄S  16 -51
+073  ST+3  35 -55 03
+074  ST+7  35 -55 07
+075  RCLB  36 12
+076  RCLD  36 14
+077  ×  -35
+078  GSB0  23 00
+079  ST+4  35 -55 04
+080  RCLC  36 13
+081  RCLD  36 14
+082  ×  -35
+083  GSB0  23 00
+084  ST+9  35 -55 09
+085  RCLA  36 11
+086  RCLC  36 13
+087  ×  -35
+088  GSB0  23 00
+089  ST+6  35 -55 06
+090  P⇄S  16 -51
+091  ST+8  35 -55 08
+092  F0?  16 23 00
+093  GSB9  23 09
+094  RCLI  36 46
+095  1  01
+096  GSB0  23 00
+097  +  -55
+098  STOI  35 46
+099  RCL4  36 04
+100  STOA  35 11
+101  RCLI  36 46
+102  STOB  35 12
+103  ST÷1  35 -24 01
+104  ST÷2  35 -24 02
+105  ST÷3  35 -24 03
+106  ST÷4  35 -24 04
+107  F0?  16 23 00
+108  GSB8  23 08
+109  RTN  24
+110  *LBL9  21 09
+111  RCLA  36 11
+112  PRTX  -14
+113  RCLB  36 12
+114  PRTX  -14
+115  RCLC  36 13
+116  PRTX  -14
+117  RCLD  36 14
+118  PRTX  -14
+119  RTN  24
+120  *LBL8  21 08
+121  DSP0  -63 00
+122  PRTX  -14
+123  DSP2  -63 02
+124  SPC  16 -11
+125  RTN  24
+126  *LBL0  21 00
+127  F1?  16 23 01
+128  CHS  -22
+129  RTN  24
+130  *LBLD  21 14
+131  SF1  16 21 01
+132  GSBC  23 13
+133  CF1  16 22 01
+134  RTN  24
+135  *LBLE  21 15
+136  RCL1  36 01
+137  RCLI  36 46
+138  ×  -35
+139  PRTX  -14
+140  RCL2  36 02
+141  RCLI  36 46
+142  ×  -35
+143  PRTX  -14
+144  RCL3  36 03
+145  RCLI  36 46
+146  ×  -35
+147  PRTX  -14
+148  RCL4  36 04
+149  RCLI  36 46
+150  ×  -35
+151  PRTX  -14
+152  SPC  16 -11
+153  RTN  24
+154  *LBLd  21 16 14
+155  RCL7  36 07
+156  PRTX  -14
+157  RCL8  36 08
+158  PRTX  -14
+159  RCL9  36 09
+160  PRTX  -14
+161  P⇄S  16 -51
+162  RCL3  36 03
+163  PRTX  -14
+164  RCL4  36 04
+165  PRTX  -14
+166  RCL9  36 09
+167  PRTX  -14
+168  P⇄S  16 -51
+169  SPC  16 -11
+170  RTN  24
+171  *LBLe  21 16 15
+172  RCL6  36 06
+173  PRTX  -14
+174  P⇄S  16 -51
+175  RCL2  36 02
+176  PRTX  -14
+177  RCL8  36 08
+178  PRTX  -14
+179  P⇄S  16 -51
+180  RCL0  36 00
+181  PRTX  -14
+182  SPC  16 -11
+183  RTN  24

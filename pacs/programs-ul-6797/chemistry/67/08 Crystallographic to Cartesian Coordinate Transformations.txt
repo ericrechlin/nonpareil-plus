@@ -1,0 +1,231 @@
+model: 67
+title: Crystallographic to Cartesian Coordinate Transformations
+source: HP-67/97 Users' Library Solutions: Chemistry, program 8 (book pages 39-43; PDF pages 43-47); key codes are HP-67 (the form reads "67 Program Listing", handwritten)
+# The form writes most keys without their f/g/h prefix ("STO 7", "RTN", "COS", "ISZ" ...); the KEY CODE column has them.
+# LBL 1 and LBL 3 each appear twice (steps 091 and 193, 141 and 190): a GSB or GTO finds the next one below it.
+# SET STATUS: flags 0-3 off, DEG, FIX 3.
+# Note: Input a, b, c (A) before alpha, beta, gamma (f A). Compute a distance (f D) before the angle (E).
+001  *LBL A  31 25 11
+002  STO 7  33 07
+003  STO 8  33 08
+004  STO 9  33 09
+005  R↓  35 53
+006  STO 4  33 04
+007  STO 5  33 05
+008  R↓  35 53
+009  STO 1  33 01
+010  CLX  44
+011  RTN  35 22
+012  *LBL a  32 25 11
+013  STO C  33 13
+014  R↓  35 53
+015  STO B  33 12
+016  R↓  35 53
+017  COS  31 63
+018  STO A  33 11
+019  RCL C  34 13
+020  COS  31 63
+021  STO D  33 14
+022  STO × 4  33 71 04
+023  RCL C  34 13
+024  SIN  31 62
+025  STO E  33 15
+026  STO × 5  33 71 05
+027  RCL B  34 12
+028  COS  31 63
+029  STO 0  33 00
+030  STO × 7  33 71 07
+031  RCL B  34 12
+032  SIN  31 62
+033  STO × 8  33 71 08
+034  STO × 9  33 71 09
+035  RCL E  34 15
+036  ×  71
+037  RCL D  34 14
+038  RCL 0  34 00
+039  ×  71
+040  RCL A  34 11
+041  x⇄y  35 52
+042  -  51
+043  x⇄y  35 52
+044  ÷  81
+045  STO × 8  33 71 08
+046  COS⁻¹  32 63
+047  SIN  31 62
+048  STO × 9  33 71 09
+049  CLX  44
+050  RTN  35 22
+051  *LBL B  31 25 12
+052  1  01
+053  1  01
+054  STO E  33 15
+055  R↓  35 53
+056  GSB 0  31 22 00
+057  1  01
+058  RTN  35 22
+059  *LBL C  31 25 13
+060  1  01
+061  4  04
+062  STO E  33 15
+063  R↓  35 53
+064  GSB 0  31 22 00
+065  2  02
+066  RTN  35 22
+067  *LBL D  31 25 14
+068  1  01
+069  7  07
+070  STO E  33 15
+071  R↓  35 53
+072  GSB 0  31 22 00
+073  3  03
+074  RTN  35 22
+075  *LBL 0  31 25 00
+076  STO B  33 12
+077  R↓  35 53
+078  STO A  33 11
+079  R↓  35 53
+080  STO 0  33 00
+081  1  01
+082  STO I  35 33
+083  GSB 1  31 22 01
+084  2  02
+085  STO I  35 33
+086  GSB 1  31 22 01
+087  3  03
+088  STO I  35 33
+089  GSB 1  31 22 01
+090  RTN  35 22
+091  *LBL 1  31 25 01
+092  0  00
+093  RCL 0  34 00
+094  GSB 2  31 22 02
+095  RCL A  34 11
+096  GSB 2  31 22 02
+097  RCL B  34 12
+098  GSB 2  31 22 02
+099  PSE  35 72
+100  RCL E  34 15
+101  x⇄I  35 24
+102  R↓  35 53
+103  STO (i)  33 24
+104  ISZ  31 34
+105  R↑  35 54
+106  x⇄I  35 24
+107  STO E  33 15
+108  RTN  35 22
+109  *LBL 2  31 25 02
+110  RCL (i)  34 24
+111  ×  71
+112  +  61
+113  ISZ  31 34
+114  ISZ  31 34
+115  ISZ  31 34
+116  RTN  35 22
+117  *LBL d  32 25 14
+118  STO 0  33 00
+119  1  01
+120  1  01
+121  STO I  35 33
+122  0  00
+123  GSB 3  31 22 03
+124  GSB 3  31 22 03
+125  GSB 3  31 22 03
+126  √x  31 54
+127  STO A  33 11
+128  0  00
+129  GSB 3  31 22 03
+130  GSB 3  31 22 03
+131  GSB 3  31 22 03
+132  √x  31 54
+133  STO B  33 12
+134  0  00
+135  GSB 4  31 22 04
+136  GSB 4  31 22 04
+137  GSB 4  31 22 04
+138  √x  31 54
+139  STO C  33 13
+140  GTO 9  22 09
+141  *LBL 3  31 25 03
+142  RCL (i)  34 24
+143  GSB 5  31 22 05
+144  RCL (i)  34 24
+145  -  51
+146  x²  32 54
+147  +  61
+148  DSZ  31 33
+149  DSZ  31 33
+150  RTN  35 22
+151  *LBL 4  31 25 04
+152  RCL (i)  34 24
+153  GSB 7  31 22 07
+154  RCL (i)  34 24
+155  -  51
+156  x²  32 54
+157  ISZ  31 34
+158  ISZ  31 34
+159  ISZ  31 34
+160  ISZ  31 34
+161  ISZ  31 34
+162  ISZ  31 34
+163  +  61
+164  ISZ  31 34
+165  RTN  35 22
+166  *LBL 5  31 25 05
+167  ISZ  31 34
+168  ISZ  31 34
+169  ISZ  31 34
+170  RTN  35 22
+171  *LBL 7  31 25 07
+172  RCL I  35 34
+173  6  06
+174  -  51
+175  STO I  35 33
+176  R↓  35 53
+177  RTN  35 22
+178  *LBL 9  31 25 09
+179  1  01
+180  2  02
+181  RCL 0  34 00
+182  x=y?  32 51
+183  GTO 1  22 01
+184  1  01
+185  3  03
+186  x=y?  32 51
+187  GTO 3  22 03
+188  RCL B  34 12
+189  RTN  35 22
+190  *LBL 3  31 25 03
+191  RCL C  34 13
+192  RTN  35 22
+193  *LBL 1  31 25 01
+194  RCL A  34 11
+195  RTN  35 22
+196  *LBL E  31 25 15
+197  P⇄S  31 42
+198  0  00
+199  STO I  35 33
+200  GSB e  32 22 15
+201  GSB e  32 22 15
+202  GSB e  32 22 15
+203  RCL A  34 11
+204  ÷  81
+205  RCL B  34 12
+206  ÷  81
+207  COS⁻¹  32 63
+208  P⇄S  31 42
+209  RTN  35 22
+210  *LBL e  32 25 15
+211  ISZ  31 34
+212  RCL (i)  34 24
+213  GSB 5  31 22 05
+214  RCL (i)  34 24
+215  STO E  33 15
+216  -  51
+217  GSB 5  31 22 05
+218  RCL (i)  34 24
+219  RCL E  34 15
+220  -  51
+221  ×  71
+222  +  61
+223  GSB 7  31 22 07
+224  RTN  35 22

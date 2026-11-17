@@ -1,0 +1,174 @@
+model: 67
+title: Kinetics Using Lineweaver-Burk or Hofstee Plots
+source: HP-67/97 Users' Library Solutions: Chemistry, program 9 (book pages 44-48; PDF pages 48-52); key codes are HP-67 (the form reads "67 Program Listing", typed)
+# The form writes most keys without their f/g/h prefix ("CF 0", "P<>S", "Rtn", "Rcl i" ...); the KEY CODE column has them.
+# The typed form writes × as the letter "x" (steps 068, 081, 092, 107, 120); written × here.
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+001  *Lbl b  32 25 12
+002  CF 0  35 61 00
+003  SF 1  35 51 01
+004  P<>S  31 42
+005  Cl Reg  31 43
+006  P<>S  31 42
+007  1  01
+008  Rtn  35 22
+009  *Lbl c  32 25 13
+010  CF 1  35 61 01
+011  SF 0  35 51 00
+012  P<>S  31 42  # KEY CODE printed "31 41" (not an HP-67 instruction); KEY ENTRY P<>S and the same P<>S at steps 004, 006 settle 31 42
+013  Cl Reg  31 43
+014  P<>S  31 42  # KEY CODE printed "31 41" (not an HP-67 instruction); KEY ENTRY P<>S and the same P<>S at steps 004, 006 settle 31 42
+015  1  01
+016  Rtn  35 22
+017  *Lbl A  31 25 11  # KEY CODE printed "35 25 11" (not an HP-67 instruction); KEY ENTRY *Lbl A settles 31 25 11
+018  CF 3  35 61 03
+019  *Lbl 8  31 25 08
+020  F? 1  35 71 01
+021  1/X  35 62
+022  STO D  33 14
+023  X<>Y  35 52
+024  F? 1  35 71 01
+025  1/X  35 62
+026  F? 0  35 71 00
+027  GTO 9  22 09
+028  STO C  33 13
+029  *Lbl 2  31 25 02
+030  F? 3  35 71 03
+031  GTO 0  22 00
+032  Σ+  21
+033  *Lbl 7  31 25 07
+034  Ent  41
+035  1  01
+036  +  61
+037  Rcl C  34 13
+038  X<>Y  35 52
+039  Rcl D  34 14
+040  X<>Y  35 52
+041  Rtn  35 22
+042  *Lbl B  31 25 12
+043  SF 3  35 51 03
+044  1  01
+045  CHS  42
+046  ↓  35 53
+047  GTO 8  22 08
+048  *Lbl 9  31 25 09
+049  ÷  81
+050  STO C  33 13
+051  Rcl D  34 14
+052  X<>Y  35 52
+053  GTO 2  22 02
+054  *Lbl 0  31 25 00
+055  Σ-  35 21
+056  GTO 7  22 07
+057  *Lbl d  32 25 14
+058  STO A  33 11
+059  P<>S  31 42
+060  Rcl 2  34 02
+061  1/X  35 62
+062  Rcl 1  34 01
+063  Rcl A  34 11
+064  F? 1  35 71 01
+065  1/X  35 62
+066  X<>Y  35 52
+067  -  51
+068  ×  71
+069  F? 1  35 71 01
+070  1/X  35 62
+071  P<>S  31 42
+072  Rtn  35 22
+073  *Lbl e  32 25 15
+074  STO A  33 11
+075  P<>S  31 42
+076  Rcl 1  34 01
+077  Rcl 2  34 02
+078  Rcl A  34 11
+079  F? 1  35 71 01
+080  1/X  35 62
+081  ×  71
+082  +  61
+083  F? 1  35 71 01
+084  1/X  35 62
+085  P<>S  31 42
+086  Rtn  35 22
+087  *Lbl C  31 25 13
+088  P<>S  31 42
+089  Rcl 8  34 08
+090  Rcl 4  34 04
+091  Rcl 6  34 06
+092  ×  71
+093  Rcl 9  34 09
+094  ÷  81
+095  -  51
+096  Ent↑  41
+097  Ent↑  41
+098  Rcl 4  34 04
+099  x²  32 54
+100  Rcl 9  34 09
+101  ÷  81
+102  Rcl 5  34 05
+103  X<>Y  35 52
+104  -  51
+105  ÷  81
+106  STO 2  33 02
+107  ×  71
+108  Rcl 6  34 06
+109  x²  32 54
+110  Rcl 9  34 09
+111  ÷  81
+112  CHS  42
+113  Rcl 7  34 07
+114  +  61
+115  ÷  81
+116  Pause  35 72
+117  Rcl 6  34 06
+118  Rcl 4  34 04
+119  Rcl 2  34 02
+120  ×  71
+121  -  51
+122  Rcl 9  34 09
+123  ÷  81
+124  STO 1  33 01
+125  Pause  35 72
+126  Rcl 2  34 02
+127  P<>S  31 42
+128  Rtn  35 22
+129  *Lbl D  31 25 14
+130  P<>S  31 42
+131  Rcl 1  34 01
+132  F? 1  35 71 01
+133  1/X  35 62
+134  STO 0  33 00
+135  Pause  35 72
+136  Rcl 2  34 02
+137  F? 1  35 71 01
+138  GTO 4  22 04
+139  CHS  42
+140  STO 3  33 03
+141  Pause  35 72
+142  Rtn  35 22
+143  *Lbl 4  31 25 04
+144  Rcl 1  34 01
+145  ÷  81
+146  STO 3  33 03
+147  Pause  35 72
+148  P<>S  31 42
+149  Rtn  35 22
+150  *Lbl a  32 25 11
+151  Cl Reg  31 43
+152  P<>S  31 42
+153  ST i  35 33
+154  1  01
+155  Rtn  35 22
+156  *Lbl E  31 25 15
+157  P<>S  31 42
+158  Rcl i  35 34
+159  Rcl 3  34 03
+160  P<>S  31 42
+161  Rcl 3  34 03
+162  P<>S  31 42
+163  ÷  81
+164  1  01
+165  -  51
+166  ÷  81
+167  STO E  33 15
+168  Rtn  35 22  # KEY CODE printed "35 72" (h PAUSE); KEY ENTRY Rtn and every other Rtn settle 35 22 (the last step: either way E ends showing Ki)

@@ -1,0 +1,134 @@
+model: 67
+title: Mortgage Pricing No. 2
+source: HP-67/97 Users' Library Solutions: Real Estate Investment, program 3 (book pages 11-15; PDF pages 15-19); key codes are HP-67 (the form reads "67 Program Listing")
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: f a initializes. Store the first mortgage's monthly rate, payment and balance in B, C, D and the monthly yield in R0; key the second mortgage's monthly rate ENTER payment ENTER balance and press C for the price.
+001  f LBL A  31 25 11
+002  0  00
+003  STO A  33 11
+004  GSB 0  31 22 00
+005  RCL E  34 15
+006  LST X  35 82
+007  -  51
+008  RCL D  34 14
+009  LST X  35 82
+010  -  51
+011  Divide  81
+# as printed: the form writes ÷ as "Divide" (code 81)
+012  f LN  31 52
+013  RCL 7  34 07
+014  f LN  31 52
+015  Divide  81
+# as printed: the form writes ÷ as "Divide" (code 81)
+016  STO A  33 11
+017  h RTN  35 22
+018  f LBL C  31 25 13
+019  f P ex S  31 42
+# as printed: the form writes P⇄S as "P ex S" (code 31 42)
+020  STO 0  33 00
+021  h ↓  35 53
+022  STO 1  33 01
+023  h ↓  35 53
+024  STO 2  33 02
+025  f P ex S  31 42
+# as printed: the form writes P⇄S as "P ex S" (code 31 42)
+026  GSB A  31 22 11
+027  f P ex S  31 42
+# as printed: the form writes P⇄S as "P ex S" (code 31 42)
+028  STO 7  33 07
+029  RCL B  34 12
+030  STO 3  33 03
+031  RCL C  34 13
+032  STO 4  33 04
+033  RCL D  34 14
+034  STO 5  33 05
+035  RCL 0  34 00
+036  STO D  33 14
+037  RCL 1  34 01
+038  STO C  33 13
+039  RCL 2  34 02
+040  STO B  33 12
+041  f P ex S  31 42
+# as printed: the form writes P⇄S as "P ex S" (code 31 42)
+042  GSB A  31 22 11
+043  f P ex S  31 42
+# as printed: the form writes P⇄S as "P ex S" (code 31 42)
+044  STO 6  33 06
+045  RCL 1  34 01
+046  RCL 4  34 04
+047  -  51
+048  STO C  33 13
+049  RCL 7  34 07
+050  STO A  33 11
+051  f P ex S  31 42
+# as printed: the form writes P⇄S as "P ex S" (code 31 42)
+052  RCL 0  34 00
+053  STO B  33 12
+054  GSB D  31 22 14
+055  STO 2  33 02
+056  f P ex S  31 42
+# as printed: the form writes P⇄S as "P ex S" (code 31 42)
+057  RCL 6  34 06
+058  RCL 7  34 07
+059  -  51
+060  STO A  33 11
+061  RCL 1  34 01
+062  STO C  33 13
+063  f P ex S  31 42
+# as printed: the form writes P⇄S as "P ex S" (code 31 42)
+064  GSB D  31 22 14
+065  STO E  33 15
+066  0  00
+067  STO C  33 13
+068  f P ex S  31 42
+# as printed: the form writes P⇄S as "P ex S" (code 31 42)
+069  RCL 7  34 07
+070  STO A  33 11
+071  f P ex S  31 42
+# as printed: the form writes P⇄S as "P ex S" (code 31 42)
+072  GSB D  31 22 14
+073  STO + 2  33 61 02
+074  RCL 2  34 02
+075  H RTN  35 22
+076  f LBL D  31 25 14
+077  1  01
+078  STO D  33 14
+079  GSB 0  31 22 00
+080  +  61
+081  STO D  33 14
+082  h RTN  35 22
+083  f LBL 0  31 25 00
+084  RCL D  34 14
+085  1  01
+086  STO 5  33 05
+087  RCL B  34 12
+088  f %  31 82
+089  STO 9  33 09
+090  +  61
+091  STO 7  33 07
+092  RCL A  34 11
+093  CHS  42
+094  yˣ  35 63
+095  STO 8  33 08
+096  RCL E  34 15
+097  ×  71
+098  1  01
+099  RCL 8  34 08
+100  -  51
+101  STO 4  33 04
+102  RCL C  34 13
+103  RCL 9  34 09
+104  Divide  81
+# as printed: the form writes ÷ as "Divide" (code 81)
+105  STO 3  33 03
+106  RCL 5  34 05
+107  ×  71
+108  ×  71
+109  h RTN  35 22
+110  g LBL a  32 25 11
+111  CL REG  31 43
+112  CL X  44
+113  f P ex S  31 42
+# as printed: the form writes P⇄S as "P ex S" (code 31 42)
+114  CL REG  31 43
+115  h RTN  35 22

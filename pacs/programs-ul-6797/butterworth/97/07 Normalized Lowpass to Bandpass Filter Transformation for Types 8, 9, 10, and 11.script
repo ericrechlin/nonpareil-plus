@@ -1,0 +1,44 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Butterworth and Chebyshev Filters, pages 57-58 (PDF pages 63-64), sample problem: type 11 Chebychev bandpass, 5th order, 0.5 dB, fo = 1 MHz, BW = 20 kHz, R = 50 ohms
+# The printer is set to MAN so the tape holds only the programs' output (the book's tape,
+# printed in NORM, also has the keyed lines "5.000000 GSBA", "1.+06 GSBA" ...).
+switch: 1 0
+# Solution step 1: load the normalized lowpass program (program 5) and obtain the 5th order,
+# .5 dB Chebychev coefficients.
+load: 05 Butterworth and Chebyshev Lowpass Normalized Coefficients.txt
+# Program 5's SET STATUS: RAD and FIX 6.
+keys: f CHS FIX DSP 6          => 0.000000
+keys: 5 A .5 B
+print: 1.059259 ***
+print: 1.705770 ***
+print: 1.229627 ***
+print: 2.540827 ***
+print: 1.229627 ***
+print: 1.705770 ***
+wait: 5
+# Step 2: load this program (registers kept).
+load: 07 Normalized Lowpass to Bandpass Filter Transformation for Types 8, 9, 10, and 11.txt
+# The display is set to ENG 3, the format of the book's tape (the form marks SCI 3, see the listing).
+keys: CLx ENG DSP 3            => 0.000 00
+# Steps 3-6: fo = 10^6 Hz, BW = 2 x 10^4 Hz, R = 50 ohms, type 11 (f d).
+keys: EEX 6 A 2 EEX 4 B 50 C
+keys: f D
+# The heading 11 is still being entered when PRTX prints it, so it prints as keyed, "11.".
+print: 11.
+print: 267.7-09 ***
+print: 93.30-09 ***
+print: 3.749-09 ***
+print: 270.8-09 ***
+print: 93.30-09 ***
+print: 8.246-06 ***
+print: 271.5-09 ***
+print: 93.30-09 ***
+print: 3.072-09 ***
+print: 272.2-09 ***
+print: 93.30-09 ***
+print: 6.756-06 ***
+print: 275.2-09 ***
+print: 93.30-09 ***
+# The last value left in X is the common inductor L (R3).
+wait: 5
+keys:                          => 93.30 -09

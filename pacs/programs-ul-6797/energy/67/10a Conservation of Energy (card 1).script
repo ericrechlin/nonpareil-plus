@@ -1,0 +1,12 @@
+# copied by tools/ul_6797.py from ../97/10a Conservation of Energy (card 1).script
+model: 67
+source: HP-67/97 Users' Library Solutions: Energy Conservation, program 10, page 46 (PDF page 52), example 1 ("Using card 1"); user instructions page 49 (PDF page 55)
+# A water tower 100 ft high, water 62.4 lb/ft3: the pressure at the base.
+keys: 62.4 A 100 C D           => 43.33
+# Flowing out at 10 ft/sec (the total from the tower is kept): the static pressure.
+keys: 10 CHS B D               => 42.66
+# The maximum frictionless flow velocity.
+keys: 62.4 A 100 C B           => 80.21
+# 10000 lb/hr pumped to the top at 20 ft/sec with a 2 psi friction drop: the power at the pump.
+keys: 62.4 A 20 B 2 D 100 C E  => 0.14
+keys: 10000 ×                  => 1424.29

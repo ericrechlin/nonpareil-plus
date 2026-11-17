@@ -1,0 +1,9 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Pulmonary, page 31 (PDF page 37), sample problem
+# Hand-written for each model (print: lines on the 97 only).
+# Print mode MAN (switch 1 position 0), so the tape holds only the program's PRTX output.
+switch: 1 0
+# Weight 50 kg, PaCO2 25 (normal lung: PECO2 not entered), TV 900 ml, present dead space 25 ml.
+keys: 50 A 25 B 900 D
+keys: 25 E                               => 343.50
+print: 343.50 ***

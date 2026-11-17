@@ -1,0 +1,49 @@
+model: 97
+title: Pole-Zero to Group Delay
+source: HP-67/97 Users' Library Solutions: Control Systems, program 5 (book pages 19-22; PDF pages 23-26); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 3.
+# Note: The poles and zeros are keyed into the program: GTO 0, then in W/PRGM key, after the LBL 0 at step 001, for each pole -σp ENTER -Ωp C and for each zero -σz ENTER -Ωz D (or RCL n from registers 4-8, A-I), back to RUN. Key the reference frequency ω0 and press B (TD0); then each ω and A gives the group delay.
+001  *LBL0  21 00
+002  RCL2  36 02
+003  F1?  16 23 01
+004  GTO3  22 03
+005  RCL3  36 03
+006  -  -45
+007  R/S  51
+008  *LBLA  21 11
+009  CF1  16 22 01
+010  STO1  35 01
+011  0  00
+012  STO2  35 02
+013  GTO0  22 00
+014  *LBLB  21 12
+015  SF1  16 21 01
+016  STO1  35 01
+017  0  00
+018  STO2  35 02
+019  GTO0  22 00
+020  *LBLC  21 13
+021  RCL1  36 01
+022  +  -55
+023  X⇄Y  -41
+024  →P  34
+025  LSTX  16 -63
+026  X⇄Y  -41
+027  X²  53
+028  ÷  -24
+029  ST+2  35 -55 02
+030  RTN  24
+031  *LBLD  21 14
+032  RCL1  36 01
+033  +  -55
+034  X⇄Y  -41
+035  →P  34
+036  LSTX  16 -63
+037  X⇄Y  -41
+038  X²  53
+039  ÷  -24
+040  ST-2  35 -45 02
+041  RTN  24
+042  *LBL3  21 03
+043  STO3  35 03
+044  R/S  51

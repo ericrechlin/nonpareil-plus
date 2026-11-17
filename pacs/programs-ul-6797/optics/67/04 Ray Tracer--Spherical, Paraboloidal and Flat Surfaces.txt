@@ -1,0 +1,223 @@
+model: 67
+title: Ray Tracer--Spherical, Paraboloidal and Flat Surfaces
+source: HP-67/97 Users' Library Solutions: Optics, program 4 (book pages 20-24; PDF pages 24-28); key codes are HP-67 (the form reads "67 Program Listing"; typed, step numbers only every tenth row)
+# SET STATUS: flags 0-3 off, DEG, FIX 5.
+# Note: f b (display the intercept) sets flag 2, which the test at step 110 clears: press f b again
+# Note: before each D, f D, E or f E that should stop at (xi, yi).
+001  *LBL a  32 25 11
+002  SF 0  35 51 00
+003  CF 1  35 61 01
+004  GTO 3  22 03
+005  *LBL B  31 25 12
+006  CF 0  35 61 00
+007  SF 1  35 51 01
+008  GTO 3  22 03
+009  *LBL A  31 25 11
+010  CF 1  35 61 01
+011  CF 0  35 61 00
+012  *LBL 3  31 25 03
+013  STO 6  33 06
+014  R↓  35 53
+015  STO 5  33 05
+016  R/S  84
+017  *LBL b  32 25 12
+018  SF 2  35 51 02
+019  R/S  84
+020  *LBL C  31 25 13
+021  STO 0  33 00
+022  R/S  84
+023  *LBL e  32 25 15
+024  x↔y  35 52
+025  tan  31 64
+026  x↔y  35 52
+027  *LBL E  31 25 15
+028  x↔y  35 52
+029  STO 1  33 01
+030  x↔y  35 52
+031  F? 0  35 71 00
+032  GTO 2  22 02
+033  F?1  35 71 01
+034  GTO 2  22 02
+035  STO 4  33 04
+036  x²  32 54
+037  RCL 5  34 05
+038  x²  32 54
+039  x↔y  35 52
+040  GSB 9  31 22 09
+041  CHS  42
+042  RCL 5  34 05
+043  +  61
+044  RCL 6  34 06
+045  +  61
+046  GTO 4  22 04
+047  *LBL d  32 25 14
+048  R↓  35 53
+049  x↔y  35 52
+050  tan  31 64
+051  x  71  # the typed form writes × as x
+052  LST x  35 82
+053  x↔y  35 52
+054  R↑  35 54
+055  x↔y  35 52
+056  -  51
+057  *LBL D  31 25 14
+058  x↔y  35 52
+059  x ≠ 0?  31 61
+060  GTO 5  22 05
+061  x↔y  35 52
+062  GTO E  22 15
+063  *LBL 5  31 25 05
+064  STO 1  33 01
+065  x↔y  35 52
+066  STO 2  33 02
+067  F?0  35 71 00
+068  GTO 0  22 00
+069  F?1  35 71 01
+070  GTO 1  22 01
+071  x  71  # the typed form writes × as x
+072  RCL 5  34 05
+073  RCL 6  34 06
+074  +  61
+075  STO 9  33 09
+076  x↔y  35 52
+077  -  51
+078  RCL 1  34 01
+079  x²  32 54
+080  1  01
+081  +  61
+082  STO 8  33 08
+083  /  81
+084  RCL 9  34 09
+085  RCL 5  34 05
+086  +  61
+087  RCL 6  34 06
+088  x  71  # the typed form writes × as x
+089  RCL 2  34 02
+090  x²  32 54
+091  +  61
+092  RCL 8  34 08
+093  /  81
+094  x↔y  35 52
+095  ENT  41
+096  ENT  41
+097  x  71  # the typed form writes × as x
+098  R↑  35 54
+099  GSB 9  31 22 09
+100  -  51
+101  *LBL 4  31 25 04
+102  ENT  41
+103  STO 3  33 03
+104  RCL 1  34 01
+105  x  71  # the typed form writes × as x
+106  RCL 2  34 02
+107  +  61
+108  STO 4  33 04
+109  x↔y  35 52
+110  F?2  35 71 02
+111  R/S  84
+112  *LBL c  32 25 13
+113  RCL 1  34 01
+114  atan  32 64  # the typed form writes TAN⁻¹ as atan
+115  F?0  35 71 00
+116  GTO 7  22 07
+117  F?1  35 71 01
+118  GTO 7  22 07
+119  RCL 4  34 04
+120  RCL 5  34 05
+121  /  81
+122  asin  32 62  # the typed form writes SIN⁻¹ as asin
+123  GTO 6  22 06
+124  *LBL 7  31 25 07
+125  RCL 5  34 05
+126  F?0  35 71 00
+127  GSB 8  31 22 08
+128  atan  32 64  # the typed form writes TAN⁻¹ as atan
+129  *LBL 6  31 25 06
+130  STO 8  33 08
+131  +  61
+132  sin  31 62
+133  RCL 0  34 00
+134  /  81
+135  asin  32 62  # the typed form writes SIN⁻¹ as asin
+136  RCL 8  34 08
+137  -  51
+138  tan  31 64
+139  ENT  41
+140  STO A  33 11
+141  RCL 3  34 03
+142  x  71  # the typed form writes × as x
+143  RCL 4  34 04
+144  x↔y  35 52
+145  -  51
+146  STO B  33 12
+147  R/S  84
+148  *LBL 0  31 25 00
+149  RCL 1  34 01
+150  1/x  35 62
+151  STO 8  33 08
+152  x²  32 54
+153  RCL 2  34 02
+154  RCL 1  34 01
+155  /  81
+156  RCL 6  34 06
+157  +  61
+158  RCL 5  34 05
+159  x  71  # the typed form writes × as x
+160  4  04
+161  x  71  # the typed form writes × as x
+162  -  51
+163  SQRT  31 54
+164  RCL 1  34 01
+165  ABS  35 64
+166  LST x  35 82
+167  /  81
+168  CHS  42
+169  x  71  # the typed form writes × as x
+170  RCL 8  34 08
+171  +  61
+172  RCL 5  34 05
+173  /  81
+174  2  02
+175  /  81
+176  GTO 2  22 02
+177  *LBL 1  31 25 01
+178  RCL 2  34 02
+179  RCL 1  34 01
+180  RCL 6  34 06
+181  x  71  # the typed form writes × as x
+182  +  61
+183  1  01
+184  RCL 1  34 01
+185  RCL 5  34 05
+186  x  71  # the typed form writes × as x
+187  -  51
+188  /  81
+189  ENT  41
+190  *LBL 2  31 25 02
+191  STO 4  33 04
+192  RCL 4  34 04
+193  F?0  35 71 00
+194  x²  32 54
+195  RCL 5  34 05
+196  x  71  # the typed form writes × as x
+197  RCL 6  34 06
+198  +  61
+199  STO 3  33 03
+200  F?2  35 71 02
+201  R/S  84
+202  GTO c  22 31 13
+203  *LBL 8  31 25 08
+204  RCL 4  34 04
+205  x  71  # the typed form writes × as x
+206  2  02
+207  x  71  # the typed form writes × as x
+208  RTN  35 22
+209  *LBL 9  31 25 09
+210  -  51
+211  SQRT  31 54
+212  RCL 5  34 05
+213  ABS  35 64
+214  LST x  35 82
+215  /  81
+216  x  71  # the typed form writes × as x
+217  RTN  35 22

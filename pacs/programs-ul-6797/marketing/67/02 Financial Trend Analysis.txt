@@ -1,0 +1,145 @@
+model: 67
+title: Financial Trend Analysis
+source: HP-67/97 Users' Library Solutions: Marketing/Sales, program 2 (book pages 11-15; PDF pages 15-19); key codes are HP-67 (hand-written "67 Program Listing")
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: labels B, D and E each occur more than once, as printed; the label search
+# runs forward from the current step, so repeated presses of B give a, b and r²,
+# of D the trend and the geometric mean, of E sigma and sigma_E.
+001  L BL a  32 25 11
+002  CL Reg  31 43
+003  1  01
+004  STO 1  33 01
+005  RTN  35 22
+006  LBL A  31 25 11
+007  LN  31 52
+008  STO 7  33 07
+009  STO + 4  33 61 04
+010  x²  32 54
+011  STO + 5  33 61 05
+012  x⇄y  35 52
+013  STO + 2  33 61 02
+014  x²  32 54
+015  STO + 3  33 61 03
+016  LST X  35 82
+017  RCL 7  34 07
+018  ×  71
+019  STO + 6  33 61 06
+020  RCL 1  34 01
+021  1  01
+022  +  61
+023  STO 1  33 01
+024  RTN  35 22
+025  LBL b  32 25 12
+026  LN  31 52
+027  STO 7  33 07
+028  STO - 4  33 51 04
+029  x²  32 54
+030  STO - 5  33 51 05
+031  x⇄y  35 52
+032  STO - 2  33 51 02
+033  x²  32 54
+034  STO - 3  33 51 03
+035  LST X  35 82
+036  RCL 7  34 07
+037  ×  71
+038  STO - 6  33 51 06
+039  1  01
+040  STO - 1  33 51 01
+041  RCL 1  34 01
+042  RTN  35 22
+043  LBL B  31 25 12
+044  1  01
+045  STO - 1  33 51 01
+046  RCL 6  34 06
+047  RCL 2  34 02
+048  RCL 4  34 04
+049  ×  71
+050  RCL 1  34 01
+051  ÷  81
+052  -  51
+053  STO 9  33 09
+054  RCL 3  34 03
+055  RCL 2  34 02
+056  x²  32 54
+057  RCL 1  34 01
+058  ÷  81
+059  -  51
+060  ÷  81
+061  STO 7  33 07
+062  RCL 4  34 04
+063  RCL 7  34 07
+064  RCL 2  34 02
+065  ×  71
+066  -  51
+067  RCL 1  34 01
+068  ÷  81
+069  eˣ  32 52
+070  STO 8  33 08
+071  RTN  35 22   # the form prints the KEY CODE 25 22, not an HP-67 instruction; KEY ENTRY RTN is 35 22, as at every other RTN
+072  LBL B  31 25 12
+073  RCL 7  34 07
+074  RTN  35 22
+075  LBL B  31 25 12
+076  RCL 7  34 07
+077  RCL 9  34 09
+078  ×  71
+079  RCL 5  34 05
+080  RCL 4  34 04
+081  x²  32 54
+082  RCL 1  34 01
+083  ÷  81
+084  -  51
+085  ÷  81
+086  STO 0  33 00
+087  RTN  35 22
+088  LBL C  31 25 13
+089  Enter  41
+090  RCL 7  34 07
+091  ×  71
+092  eˣ  32 52
+093  RCL 8  34 08
+094  ×  71
+095  RTN  35 22
+096  LBL D  31 25 14
+097  RCL 7  34 07
+098  eˣ  32 52
+099  1  01
+100  -  51
+101  EEX  43
+102  2  02
+103  ×  71
+104  RTN  35 22
+105  LBL D  31 25 14
+106  RCL 4  34 04
+107  Enter  41
+108  RCL 1  34 01
+109  ÷  81
+110  eˣ  32 52
+111  RTN  35 22
+112  LBL E  31 25 15
+113  RCL 5  34 05
+114  Enter  41
+115  RCL 4  34 04
+116  x²  32 54
+117  Enter  41
+118  RCL 1  34 01
+119  ÷  81
+120  -  51
+121  Enter  41
+122  RCL 1  34 01
+123  Enter  41
+124  1  01
+125  -  51
+126  ÷  81
+127  √x  31 54
+128  STO A  33 11
+129  RTN  35 22
+130  LBL E  31 25 15
+131  1  01
+132  Enter  41
+133  RCL 0  34 00   # the form prints the KEY CODE 00 (the digit 0); KEY ENTRY RCL 0 (r² in R0) and the example's sigma_E 0.16 = 0.44 x sqrt(1 - r²) settle 34 00
+134  -  51
+135  √x  31 54
+136  RCL A  34 11
+137  ×  71
+138  RTN  35 22

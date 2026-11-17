@@ -1,0 +1,25 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Medical Practitioner, page 43 (PDF page 49), sample problems 1-5, run in order
+# Hand-written for each model: FIX 0 is f DSP DSP 0 on the 67; no printer (PRTX is f -x-, a pause
+# of about 5 s), so only the steady display is checked. FIX 0 shows a trailing point ("5556.").
+keys: f DSP DSP 0                            => 0.
+# (1) 68.5 in, 175 lb, age 41: estimated blood volume.
+keys: 68.5 ENTER 175 ENTER 41 f A            => 5556.
+# (2) Surgery at 9:15: BSA 1.94, normal EFR 121, starting deficit -1122 (pauses), surgical EFR.
+keys: 9.15 B                                 => 202.
+# Status at 10:25: the surgical deficit ("236") is only a PSE; total deficit.
+keys: 10.25 R/S                              => -1358.
+# 1100 ml given: remaining deficit.
+keys: 1100 +                                 => -258.
+# (3) Hct 45%: acceptable blood loss; Hct 25%: packed RBC to transfuse.
+keys: 45 D                                   => 1852.
+keys: 25 D                                   => -278.
+# (4) The book's 1.4 % and 1.2 % are paused in DSP 1; the program then sets DSP 0, so the display
+# shows "1.". The value is still in X: f DSP DSP 1 shows it.
+keys: 2500 ENTER 120 ENTER 170 f E           => 1.
+keys: f DSP DSP 1                            => 1.4
+keys: f DSP DSP 0 2000 ENTER 80 E            => 1.
+keys: f DSP DSP 1                            => 1.2
+keys: f DSP DSP 0
+# (5) 12 drops/ml set: dose 192 ug/min and 0.01000 % (pauses), drops/min.
+keys: 12 f B                                 => 23.

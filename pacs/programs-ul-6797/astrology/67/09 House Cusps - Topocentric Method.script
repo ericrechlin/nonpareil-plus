@@ -1,0 +1,248 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Astrology, program 9, page 42 (PDF page 46), sample problem: 0148 hours GMT on April 20, 1976, latitude 37N20, longitude 121W55, tropical and sidereal cusps and medians in the standard, 8-fold and 12-fold systems (partial solutions); user instructions page 43 (PDF page 47)
+# Hand-written for each model: the SET STATUS flag is set with the model's own keys.
+# "Note - execute the sample problem in Astro3": Astro 1, Astro 2 and Astro 3 are loaded and
+# run on their examples (pages 2, 7, 12; Astro 3 with the geocentric latitude, R/S after B),
+# each program loaded with the registers kept (load:, as reading its card does).
+# Each cusp: the cusp number (A, B or C, then R/S after each deg-in-sign), R/S degree,
+# R/S sign, R/S deg-in-sign. The book's table gives each row once, with its number in each
+# system; every system is run in both zodiacs.
+load: 01 Astro 1 - Mean Obliquity of the Ecliptic and Greenwich Sidereal Time.txt
+keys: DSP 4                    => 0.0000   # Astro 1 SET STATUS FIX 4
+keys: 4.201976 A               => 27869.0000
+keys: 1.48 B                   => 23.2633
+load: 02 Astro 2 - Moon's Ascending Node, Nutation, and SVP.txt
+# Astro 2's SET STATUS: FIX 4, flag 2 on (h SF 2; #nn: key code).
+keys: DSP 4
+keys: h #51 2
+keys: A                        => 223.2603
+keys: f E                      => 23.2626
+load: 03 Astro 3 - Local Sidereal Time, Geocentric Latitude, MC and Ascendant.txt
+# Astro 3's SET STATUS: n = 4, flags 0 and 2 on (h SF 0, h SF 2).
+keys: DSP 4
+keys: h #51 0
+keys: h #51 2
+keys: 121.55 CHS A             => 7.3327
+keys: 37.20 B                  => 37.2000
+keys: R/S                      => 37.0852
+load: 09 House Cusps - Topocentric Method.txt
+# The card's SET STATUS: FIX 0, flag 0 on (h SF 0).
+keys: DSP 0
+keys: h #51 0
+# Tropical zodiac (default).
+# standard: A
+keys: A                      => 10.
+keys: R/S                    => 111.3704
+keys: R/S                    => 4.0000
+keys: R/S                    => 21.3704
+keys: R/S                    => 11.
+keys: R/S                    => 144.3002
+keys: R/S                    => 5.0000
+keys: R/S                    => 24.3002
+keys: R/S                    => 12.
+keys: R/S                    => 174.0357
+keys: R/S                    => 6.0000
+keys: R/S                    => 24.0357
+keys: R/S                    => 1.
+keys: R/S                    => 199.0722
+keys: R/S                    => 7.0000
+keys: R/S                    => 19.0722
+keys: R/S                    => 2.
+keys: R/S                    => 226.5936
+keys: R/S                    => 8.0000
+keys: R/S                    => 16.5936
+keys: R/S                    => 3.
+keys: R/S                    => 258.1516
+keys: R/S                    => 9.0000
+keys: R/S                    => 18.1516
+# 8-fold: B
+keys: B                      => 3.5
+keys: R/S                    => 111.3704
+keys: R/S                    => 4.0000
+keys: R/S                    => 21.3704
+keys: R/S                    => 3.0
+keys: R/S                    => 136.2949
+keys: R/S                    => 5.0000
+keys: R/S                    => 16.2949
+keys: R/S                    => 2.5
+keys: R/S                    => 159.4924
+keys: R/S                    => 6.0000
+keys: R/S                    => 9.4924
+keys: R/S                    => 2.0
+keys: R/S                    => 180.4511
+keys: R/S                    => 7.0000
+keys: R/S                    => 0.4511
+keys: R/S                    => 1.5
+keys: R/S                    => 199.0722
+keys: R/S                    => 7.0000
+keys: R/S                    => 19.0722
+keys: R/S                    => 1.0
+keys: R/S                    => 219.4057
+keys: R/S                    => 8.0000
+keys: R/S                    => 9.4057
+keys: R/S                    => 8.5
+keys: R/S                    => 242.1507
+keys: R/S                    => 9.0000
+keys: R/S                    => 2.1507
+keys: R/S                    => 8.0
+keys: R/S                    => 266.2838
+keys: R/S                    => 9.0000
+keys: R/S                    => 26.2838   # the deg-in-sign cell's last digit is the writer's open 8 (as in its "28"); the degree cell reads 266°28'38"
+# 12-fold: C
+keys: C                      => 10.5
+keys: R/S                    => 111.3704
+keys: R/S                    => 4.0000
+keys: R/S                    => 21.3704
+keys: R/S                    => 11.0
+keys: R/S                    => 128.1901
+keys: R/S                    => 5.0000
+keys: R/S                    => 8.1901
+keys: R/S                    => 11.5
+keys: R/S                    => 144.3002
+keys: R/S                    => 5.0000
+keys: R/S                    => 24.3002
+keys: R/S                    => 12.0
+keys: R/S                    => 159.4924
+keys: R/S                    => 6.0000
+keys: R/S                    => 9.4924
+keys: R/S                    => 12.5
+keys: R/S                    => 174.0357
+keys: R/S                    => 6.0000
+keys: R/S                    => 24.0357
+keys: R/S                    => 1.0
+keys: R/S                    => 187.0907
+keys: R/S                    => 7.0000
+keys: R/S                    => 7.0907
+keys: R/S                    => 1.5
+keys: R/S                    => 199.0722
+keys: R/S                    => 7.0000
+keys: R/S                    => 19.0722
+keys: R/S                    => 2.0
+keys: R/S                    => 212.3549
+keys: R/S                    => 8.0000
+keys: R/S                    => 2.3549
+keys: R/S                    => 2.5
+keys: R/S                    => 226.5936
+keys: R/S                    => 8.0000
+keys: R/S                    => 16.5936
+keys: R/S                    => 3.0
+keys: R/S                    => 242.1507
+keys: R/S                    => 9.0000
+keys: R/S                    => 2.1507
+keys: R/S                    => 3.5
+keys: R/S                    => 258.1516
+keys: R/S                    => 9.0000
+keys: R/S                    => 18.1516
+keys: R/S                    => 4.0
+keys: R/S                    => 274.4822
+keys: R/S                    => 10.0000
+keys: R/S                    => 4.4822
+# Sidereal zodiac (f E).
+keys: f E                    => 4.4822
+# standard: A
+keys: A                      => 10.
+keys: R/S                    => 87.1220
+keys: R/S                    => 3.0000
+keys: R/S                    => 27.1220
+keys: R/S                    => 11.
+keys: R/S                    => 120.0517
+keys: R/S                    => 5.0000
+keys: R/S                    => 0.0517
+keys: R/S                    => 12.
+keys: R/S                    => 149.3913
+keys: R/S                    => 5.0000
+keys: R/S                    => 29.3913
+keys: R/S                    => 1.
+keys: R/S                    => 174.4237
+keys: R/S                    => 6.0000
+keys: R/S                    => 24.4237
+keys: R/S                    => 2.
+keys: R/S                    => 202.3452
+keys: R/S                    => 7.0000
+keys: R/S                    => 22.3452
+keys: R/S                    => 3.
+keys: R/S                    => 233.5031
+keys: R/S                    => 8.0000
+keys: R/S                    => 23.5031
+# 8-fold: B
+keys: B                      => 3.5
+keys: R/S                    => 87.1220
+keys: R/S                    => 3.0000
+keys: R/S                    => 27.1220
+keys: R/S                    => 3.0
+keys: R/S                    => 112.0505
+keys: R/S                    => 4.0000
+keys: R/S                    => 22.0505
+keys: R/S                    => 2.5
+keys: R/S                    => 135.2440
+keys: R/S                    => 5.0000
+keys: R/S                    => 15.2440
+keys: R/S                    => 2.0
+keys: R/S                    => 156.2027
+keys: R/S                    => 6.0000
+keys: R/S                    => 6.2027
+keys: R/S                    => 1.5
+keys: R/S                    => 174.4237
+keys: R/S                    => 6.0000
+keys: R/S                    => 24.4237
+keys: R/S                    => 1.0
+keys: R/S                    => 195.1613
+keys: R/S                    => 7.0000
+keys: R/S                    => 15.1613
+keys: R/S                    => 8.5
+keys: R/S                    => 217.5023
+keys: R/S                    => 8.0000
+keys: R/S                    => 7.5023
+keys: R/S                    => 8.0
+keys: R/S                    => 242.0354
+keys: R/S                    => 9.0000
+keys: R/S                    => 2.0354
+# 12-fold: C
+keys: C                      => 10.5
+keys: R/S                    => 87.1220
+keys: R/S                    => 3.0000
+keys: R/S                    => 27.1220
+keys: R/S                    => 11.0
+keys: R/S                    => 103.5416
+keys: R/S                    => 4.0000
+keys: R/S                    => 13.5416
+keys: R/S                    => 11.5
+keys: R/S                    => 120.0517
+keys: R/S                    => 5.0000
+keys: R/S                    => 0.0517
+keys: R/S                    => 12.0
+keys: R/S                    => 135.2440
+keys: R/S                    => 5.0000
+keys: R/S                    => 15.2440
+keys: R/S                    => 12.5
+keys: R/S                    => 149.3913
+keys: R/S                    => 5.0000
+keys: R/S                    => 29.3913
+keys: R/S                    => 1.0
+keys: R/S                    => 162.4423
+keys: R/S                    => 6.0000
+keys: R/S                    => 12.4423
+keys: R/S                    => 1.5
+keys: R/S                    => 174.4237
+keys: R/S                    => 6.0000
+keys: R/S                    => 24.4237
+keys: R/S                    => 2.0
+keys: R/S                    => 188.1104
+keys: R/S                    => 7.0000
+keys: R/S                    => 8.1104
+keys: R/S                    => 2.5
+keys: R/S                    => 202.3452
+keys: R/S                    => 7.0000
+keys: R/S                    => 22.3452
+keys: R/S                    => 3.0
+keys: R/S                    => 217.5023
+keys: R/S                    => 8.0000
+keys: R/S                    => 7.5023
+keys: R/S                    => 3.5
+keys: R/S                    => 233.5031
+keys: R/S                    => 8.0000
+keys: R/S                    => 23.5031
+keys: R/S                    => 4.0
+keys: R/S                    => 250.2337
+keys: R/S                    => 9.0000
+keys: R/S                    => 10.2337

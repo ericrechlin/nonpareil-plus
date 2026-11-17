@@ -1,0 +1,40 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Games, page 32 (PDF page 36), sample problem: the word card of the Word Encoder sample ("CREATIVE", "MINDS"; page 25) read by the subroutine, called as n = 3 (f LBL A, 3, STO 8, f GSB 3, h RTN)
+# Hand-written for each model (the GSB key differs).
+# The word card is made as the book makes it: the Word Encoder (program 5)
+# sample runs in this calculator and f a writes the card (data: write).
+# The subroutine is then keyed in (load:; the Word Encoder's initialization
+# has cleared the registers, so A = 0 as the first call requires).
+# The book's program A (3 STO 8 f GSB 3, RTN) is keyed from the keyboard:
+# the subroutine's RTN stops it as A's RTN would. The letters, below 1, show
+# in scientific notation under the subroutine's DSP 0: the book's .2524170710
+# shows as 2.524170710-01.
+load: 05 Word Encoder.txt
+keys: f E                      => 49.00
+keys: 8 A 7 D 6 D 8 C 7 B 1 C 9 D 2 B
+keys: 8 C                      => 40.00
+keys: 5 A 5 B 9 D 5 C 8 B
+keys: 1 B                      => 34.00
+# Word Encoder f a: Crd until a blank card is fed; then 49.
+keys: f A                      => Crd
+data: write words
+keys:                          => 49.00
+load: 06 Word Game Subroutine.txt
+# Solution 1: A runs the pause loop (zero display) waiting for the card.
+keys: 3 STO 8 f GTO 3
+wait: 3
+# Solution 2: the word card is read during the loop (MERGE); the program
+# runs a few seconds and stops.
+data: read words
+wait: 30
+# Solutions 3-5: 8 letters; R3 and R4 hold CREAT and IVE.
+keys: RCL B                    => 8.
+keys: RCL 3                    => 2.524170710-01
+keys: RCL 4                    => 2.702170000-01
+# Solution 6: A again builds the next word (A = 1 word left: no card read).
+keys: 3 STO 8 f GTO 3
+wait: 30
+# Solutions 7-9: 5 letters, MINDS; R4 is 0.
+keys: RCL B                    => 5.
+keys: RCL 3                    => 5.271408010-02
+keys: RCL 4                    => 0.

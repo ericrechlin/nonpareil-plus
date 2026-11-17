@@ -1,0 +1,37 @@
+model: 67
+# Hand-written for the 67 (P⇄S is f CHS there).
+source: HP-67/97 Users' Library Solutions: Industrial Engineering, pages 21-22 (PDF pages 25-26), sample problem: invoice, inventory review, inventory addition
+# The data card's registers (page 21), keyed in as the book does: product A
+# (code 4) in R4, B (code 5) in R5, C (code 14) in S4 through P⇄S (f CHS on the 67).
+keys: 10000.0231 STO 4
+keys: 15000.1215 STO 5
+keys: 25000.0635 f CHS STO 4 f CHS
+keys: f A                      => 0.00
+keys: 4 A                      => 4.
+keys: 500 B                    => 1155.00
+keys: 5 A                      => 5.
+keys: 1000 B                   => 12150.00
+keys: 14 A                     => 14.
+keys: 2000 B                   => 12700.00
+# C shows the sub total units (3500, on a pause; printed 3500*** on the 97) and then the dollars,
+# printed 26005 in the book and shown in DSP 2.
+keys: C                        => 26005.00
+keys: 4 A                      => 4.
+keys: f D                      => 9500.
+keys: 5 A                      => 5.
+keys: f D                      => 14000.
+keys: 14 A                     => 14.
+keys: f D                      => 23000.
+# page 22: add 5000 units of each to inventory, then review it.
+keys: 4 A                      => 4.
+keys: 5000 E                   => 5000.
+keys: 5 A                      => 5.
+keys: 5000 E                   => 5000.
+keys: 14 A                     => 14.
+keys: 5000 E                   => 5000.
+keys: 4 A                      => 4.
+keys: f D                      => 14500.
+keys: 5 A                      => 5.
+keys: f D                      => 19000.
+keys: 14 A                     => 14.
+keys: f D                      => 28000.

@@ -1,0 +1,16 @@
+# copied by tools/ul_6797.py from ../97/10 Mixture Viscosities.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Chemistry, page 50 (PDF page 54), sample problem: CO2, O2, N2 (three gases: M4 = 1, mu4 = 1, X4 = 0)
+# SET STATUS FIX 5 (keyed: DSP 5); the book's answer 1714.29912 shows five decimals.
+# mu3 for N2: the data table gives 1754 x 10^-7; in the handwritten solution the last digit reads like "1759", but this
+# hand writes 4 closed like a 9 (the solution's "44.01"). 1754 is keyed: it gives the book's 1714.29912 (the Wilke formula
+# of page 49 evaluated independently gives 1714.29912 with 1754 and 1718.13873 with 1759, as does the program).
+# The book shows the inputs in no particular display setting ("44.01", "1462", ".133"); they are checked in FIX 5.
+keys: DSP 5                    => 0.00000
+keys: 44.01 ENTER 32.0 ENTER 28.016 ENTER 1 A  => 44.01000
+keys: 1462 ENTER 2031 ENTER 1754 ENTER 1 B     => 1462.00000
+keys: .133 ENTER .039 ENTER .828 ENTER 0 C     => 0.13300
+# D evaluates 16 Phi terms (y^x each) and runs longer than the 30 s a check waits: the run is let go on first.
+keys: D
+wait: 60
+keys:                          => 1714.29912

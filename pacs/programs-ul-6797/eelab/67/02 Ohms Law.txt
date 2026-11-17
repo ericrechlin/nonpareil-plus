@@ -1,0 +1,113 @@
+model: 67
+title: Ohms Law
+source: HP-67/97 Users' Library Solutions: EE (Lab), program 2 (book pages 5-8; PDF pages 9-12); key codes are HP-67 ("67 Program Listing")
+# SET STATUS: not printed on the form (no labels/flags/status box); the program sets none.
+# Note: key a value then its key (B watts, C amps, D volts, E ohms) to store it; press a key with no new entry to compute that quantity (flag 3, data entry, tells the two apart).
+001  f LBL B  31 25 12
+002  STO B  33 12
+003  F? 3  35 71 03
+004  h RTN  35 22
+005  RCL C  34 13
+006  x=0  31 51
+007  GTO 0  22 00
+008  RCL D  34 14
+009  x=0  31 51
+010  GTO 1  22 01
+011  ×  71
+012  STO B  33 12
+013  h RTN  35 22
+014  f LBL C  31 25 13
+015  STO C  33 13
+016  F? 3  35 71 03
+017  h RTN  35 22
+018  RCL B  34 12
+019  x=0  31 51
+020  GTO 2  22 02
+021  RCL D  34 14
+022  x=0  31 51
+023  GTO 3  22 03
+024  ÷  81
+025  STO C  33 13
+026  h RTN  35 22
+027  f LBL D  31 25 14
+028  STO D  33 14
+029  F? 3  35 71 03
+030  h RTN  35 22
+031  RCL B  34 12
+032  x=0  31 51
+033  GTO 4  22 04
+034  RCL C  34 13
+035  x=0  31 51
+036  GTO 5  22 05
+037  ÷  81
+038  STO D  33 14
+039  h RTN  35 22
+040  f LBL E  31 25 15
+041  STO E  33 15
+042  F? 3  35 71 03
+043  h RTN  35 22
+044  RCL B  34 12
+045  x=0  31 51
+046  GTO 6  22 06
+047  RCL C  34 13
+048  x=0  31 51
+049  GTO 7  22 07
+050  x²  32 54
+051  ÷  81
+052  h RTN  35 22
+053  f LBL 0  31 25 00
+054  RCL D  34 14
+055  x²  32 54
+056  RCL E  34 15
+057  ÷  81
+058  STO B  33 12
+059  h RTN  35 22
+060  f LBL 1  31 25 01
+061  RCL C  34 13
+062  x²  32 54
+063  RCL E  34 15
+064  ×  71
+065  h RTN  35 22
+066  f LBL 2  31 25 02
+067  RCL D  34 14
+068  RCL E  34 15
+069  ÷  81
+070  STO C  33 13
+071  h RTN  35 22
+072  f LBL 3  31 25 03
+073  RCL B  34 12
+074  RCL E  34 15
+075  ÷  81
+076  √x  31 54
+077  STO C  33 13
+078  h RTN  35 22
+079  f LBL 4  31 25 04
+080  RCL C  34 13
+081  RCL E  34 15
+082  ×  71
+083  STO D  33 14
+084  h RTN  35 22
+085  f LBL 5  31 25 05
+086  RCL B  34 12
+087  RCL E  34 15
+088  ×  71
+089  √x  31 54
+090  STO D  33 14
+091  h RTN  35 22
+092  f LBL 6  31 25 06
+093  RCL D  34 14
+094  RCL C  34 13
+095  ÷  81
+096  STO E  33 15
+097  h RTN  35 22
+098  f LBL 7  31 25 07
+099  RCL D  34 14
+100  x²  32 54
+101  RCL B  34 12
+102  ÷  81
+103  STO E  33 15
+104  h RTN  35 22
+105  f LBL A  31 25 11
+106  CL REG  31 43
+107  CL X  44
+108  h RTN  35 22

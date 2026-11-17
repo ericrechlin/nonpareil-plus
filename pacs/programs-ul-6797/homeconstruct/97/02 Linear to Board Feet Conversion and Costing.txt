@@ -1,0 +1,52 @@
+model: 97
+title: Linear to Board Feet Conversion and Costing
+source: HP-67/97 Users' Library Solutions: Home Construction Estimating, program 2 (book pages 5-8; PDF pages 9-12); key codes are HP-97 (the form reads "97 Program Listing I")
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: press f A (a) first: it clears the totals and sets the waste factor (R5) to 1; C multiplies by R5, so C gives 0 until a or b has run.
+001  *LBLA  21 11
+002  ×  -35
+003  1  01
+004  2  02
+005  ÷  -24
+006  STO1  35 01
+007  DSP2  -63 02
+008  RTN  24
+009  *LBLB  21 12
+010  STO2  35 02
+011  RTN  24
+012  *LBLC  21 13
+013  RCL1  36 01
+014  ×  -35
+015  RCL5  36 05
+016  ×  -35
+017  ST+3  35 -55 03
+018  DSP0  -63 00
+019  RTN  24
+020  *LBLD  21 14
+021  RCL2  36 02
+022  ×  -35
+023  ST+4  35 -55 04
+024  RTN  24
+025  *LBLE  21 15
+026  DSP0  -63 00
+027  RCL3  36 03
+028  R/S  51
+029  RCL4  36 04
+030  RTN  24
+031  *LBLa  21 16 11
+032  DSP2  -63 02
+033  CLRG  16 -53
+034  1  01
+035  STO5  35 05
+036  RTN  24
+037  *LBLb  21 16 12
+038  DSP2  -63 02
+039  1  01
+040  0  00
+041  0  00
+042  ÷  -24
+043  1  01
+044  +  -55
+045  STO5  35 05
+046  RTN  24
+047  R/S  51

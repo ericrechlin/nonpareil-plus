@@ -1,0 +1,77 @@
+model: 97
+title: Blood Alcohol
+source: HP-67/97 Users' Library Solutions: Medical Practitioner, program 3 (book pages 9-12; PDF pages 15-18); key codes are HP-97 (the form reads "97 Program Listing I"; a printed tape listing, one page)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 3 (page 11).
+001  *LBLA  21 11
+002  STO1  35 01
+003  R/S  51
+004  2  02
+005  .  -62
+006  2  02
+007  0  00
+008  4  04
+009  6  06
+010  2  02
+011  ×  -35
+012  STO1  35 01
+013  R/S  51
+014  *LBLB  21 12
+015  STO2  35 02
+016  R/S  51
+017  .  -62
+018  0  00
+019  3  03
+020  3  03
+021  8  08
+022  1  01
+023  3  03
+024  0  00
+025  8  08
+026  7  07
+027  ×  -35
+028  STO2  35 02
+029  R/S  51
+030  *LBLC  21 13
+031  STO3  35 03
+032  R/S  51
+033  2  02
+034  ÷  -24
+035  STO3  35 03
+036  R/S  51
+037  *LBLD  21 14
+038  STO4  35 04
+039  R/S  51
+040  *LBLE  21 15
+041  RCL3  36 03
+042  RCL2  36 02
+043  ×  -35
+044  5  05
+045  0  00
+046  ÷  -24
+047  1  01
+048  RCL4  36 04
+049  X≤Y?  16 -35
+050  GTO1  22 01
+051  X⇄Y  -41
+052  -  -45
+053  GTO2  22 02
+054  *LBL1  21 01
+055  R↓  -31
+056  R↓  -31
+057  0  00
+058  *LBL2  21 02
+059  -  -45
+060  3  03
+061  .  -62
+062  7  07
+063  5  05
+064  1  01
+065  ×  -35
+066  RCL1  36 01
+067  ÷  -24
+068  0  00
+069  X≤Y?  16 -35
+070  X⇄Y  -41
+071  DSP3  -63 03
+072  RTN  24
+073  R/S  51

@@ -1,0 +1,16 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Butterworth and Chebyshev Filters, pages 17-18 (PDF pages 23-24), sample problems 1-3 (Butterworth) and a-c (Chebyshev)
+# SET STATUS: ENG 2 (keyed: ENG DSP 2).
+keys: ENG DSP 2                => 0.00 00
+# Page 17, Butterworth. 1: low pass (fMIN = 0), cutoff 100 MHz, n = 4, at 90 MHz.
+keys: 4 A 0 B 100 EEX 6 C 90 EEX 6 D E => 6.22 -09
+# 2: high pass (fMAX = 10^50, User Instructions step 7), cutoff 100 MHz, n = 7, at 110 MHz.
+keys: 7 A 100 EEX 6 B 1 EEX 50 C 110 EEX 6 D E => 10.1 -09
+# 3: band pass 400-500 MHz, n = 5, at 450 MHz.
+keys: 5 A 400 EEX 6 B 500 EEX 6 C 450 EEX 6 D E => 10.2 -09
+# Page 18, Chebyshev. a: band pass 400-500 MHz, 4 poles, ripple 0.5 dB, at 510 MHz.
+keys: 4 A 400 EEX 6 B 500 EEX 6 C .5 f C 510 EEX 6 f D f E => 10.8 -09
+# b: low pass, cutoff 100 MHz, 4 poles, ripple 0.1 dB, at 95 MHz.
+keys: 4 A 0 B 100 EEX 6 C .1 f C 95 EEX 6 f D f E => 6.32 -09
+# c: high pass, cutoff 100 MHz, 6 poles, ripple 1 dB, at 110 MHz.
+keys: 6 A 100 EEX 6 B 1 EEX 50 C 1 f C 110 EEX 6 f D f E => 12.0 -09

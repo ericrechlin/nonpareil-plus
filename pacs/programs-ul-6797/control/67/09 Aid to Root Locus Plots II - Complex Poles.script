@@ -1,0 +1,57 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Control Systems, page 37 (PDF page 41), sample problem (1)-(3); user instructions page 38 (PDF page 42)
+# Hand-written for the 67: x≷y is keyed h 7.
+# KG(s) = K/(s(s+12+5i)(s+12-5i)) = K(s+1)(s+2)/(s(s+1)(s+2)(s+12+5i)(s+12-5i)):
+# z1 1, z2 2; p1 1, p2 2, α 12, β 5.
+keys: 1 ENTER 2 A              => 1.00
+keys: 1 ENTER 2 ENTER 12 ENTER 5 R/S => 1.00
+# B shows φ for σ ENTER ω; each iteration is C (the next trial ω2, kept with σ in Y) and B;
+# "wait: 10" lets B (about 5 s) finish before the next key (a key pressed while it runs stops it).
+# The book gives only the final φ, ω and K, so the iterations before it are not checked;
+# K is printed to the digits the book gives (DSP 0, DSP 1).
+# (1) σ = -1, starting with ω = 12: after 3 iterations ω = 11.14, φ = 180.00, K = 2750.
+keys: 1 CHS ENTER 12 B
+wait: 10
+keys: C B
+wait: 10
+keys: C B
+wait: 10
+keys: C B                      => 180.00
+keys: h 7 DSP 0                => 2750.
+keys: DSP 2 RCL 8              => 11.14
+# (2) σ = -2, starting with ω = 10: after 3 iterations ω = 9.22, φ = 180.01, K = 1780.7.
+keys: 2 CHS ENTER 10 B
+wait: 10
+keys: C B
+wait: 10
+keys: C B
+wait: 10
+keys: C B                      => 180.01
+keys: h 7 DSP 1                => 1780.7
+keys: DSP 2 RCL 8              => 9.22
+# (3) σ = -4, starting with ω = 5.5: after 8 iterations ω = 5.00, φ = 180.01, K = 656.3.
+# The calculator converges more slowly: after 8 iterations it shows φ = 180.05, ω = 5.01 and
+# K = 657.3 (657.28); φ = 180.01 is reached after 11 iterations, at ω = 5.00 (5.0017) with
+# K = 656.2 (656.21). The book's values are kept (not settled here).
+keys: 4 CHS ENTER 5.5 B
+wait: 10
+keys: C B
+wait: 10
+keys: C B
+wait: 10
+keys: C B
+wait: 10
+keys: C B
+wait: 10
+keys: C B
+wait: 10
+keys: C B
+wait: 10
+keys: C B
+wait: 10
+# Unchecked: the book prints 180.01; after the book's 8 iterations the calculator shows phi 180.05, omega 5.01, K 657.3; the book's figures are reached only after 11 iterations (the exact root is omega 5, K 656).
+keys: C B
+# Unchecked: the book prints 656.3; after the book's 8 iterations the calculator shows phi 180.05, omega 5.01, K 657.3; the book's figures are reached only after 11 iterations (the exact root is omega 5, K 656).
+keys: h 7 DSP 1
+# Unchecked: the book prints 5.00; after the book's 8 iterations the calculator shows phi 180.05, omega 5.01, K 657.3; the book's figures are reached only after 11 iterations (the exact root is omega 5, K 656).
+keys: DSP 2 RCL 8

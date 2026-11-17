@@ -1,0 +1,40 @@
+model: 97
+title: Price Elasticity of Demand
+source: HP-67/97 Users' Library Solutions: Marketing/Sales, program 4 (book pages 20-23; PDF pages 24-27); key codes are HP-97 ("97 Program Listing I", an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, FIX 2 (no angle mode marked).
+001  *LBLA  21 11
+002  STO4  35 04
+003  X⇄Y  -41
+004  STO2  35 02
+005  X⇄Y  -41
+006  RTN  24
+007  *LBLB  21 12
+008  RCL2  36 02
+009  STO1  35 01
+010  RCL4  36 04
+011  STO3  35 03
+012  R↑  16 -31
+013  STO2  35 02
+014  R↑  16 -31
+015  STO4  35 04
+016  4  04
+017  STOI  35 46
+018  *LBL1  21 01
+019  GSB2  23 02
+020  DSZI  16 25 46
+021  GTO1  22 01
+022  ÷  -24
+023  CHS  -22
+024  RTN  24
+025  *LBL2  21 02
+026  RCLi  36 45
+027  ENT↑  -21
+028  DSZI  16 25 46
+029  RCLi  36 45
+030  -  -45
+031  X⇄Y  -41
+032  LSTX  16 -63
+033  +  -55
+034  ÷  -24
+035  RTN  24
+036  R/S  51

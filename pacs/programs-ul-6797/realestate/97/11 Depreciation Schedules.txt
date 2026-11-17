@@ -1,0 +1,228 @@
+model: 97
+title: Depreciation Schedules
+source: HP-67/97 Users' Library Solutions: Real Estate Investment, program 11 (book pages 55-66; PDF pages 59-70); key codes are HP-97 (the form reads "97 Program Listing"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: f E toggles the print flag (shows 1.00 print on, 0.00 off); with it off each result stops for R/S.
+001  *LBLa  21 16 11
+002  F0?  16 23 00
+003  SPC  16 -11
+004  RCLD  36 14
+005  GSB9  23 09
+006  RCLA  36 11
+007  RCLB  36 12
+008  -  -45
+009  RCLC  36 13
+010  ÷  -24
+011  STOI  35 46
+012  GSB9  23 09
+013  RCLC  36 13
+014  RCLD  36 14
+015  -  -45
+016  RCLI  36 46
+017  ×  -35
+018  GSB9  23 09
+019  RCLB  36 12
+020  +  -55
+021  GSB9  23 09
+022  RCLI  36 46
+023  RCLD  36 14
+024  ×  -35
+025  GSB9  23 09
+026  1  01
+027  GSBD  23 14
+028  RCLC  36 13
+029  RCLD  36 14
+030  X≤Y?  16 -35
+031  GTOa  22 16 11
+032  RTN  24
+033  *LBLb  21 16 12
+034  F0?  16 23 00
+035  SPC  16 -11
+036  RCLD  36 14
+037  GSB9  23 09
+038  RCLA  36 11
+039  RCLB  36 12
+040  -  -45
+041  STO8  35 08
+042  RCLC  36 13
+043  GSB2  23 02
+044  STO7  35 07
+045  RCLC  36 13
+046  1  01
+047  +  -55
+048  RCLD  36 14
+049  -  -45
+050  RCL7  36 07
+051  ÷  -24
+052  RCL8  36 08
+053  ×  -35
+054  GSB9  23 09
+055  RCLC  36 13
+056  RCLD  36 14
+057  -  -45
+058  X<0?  16 -45
+059  GTO3  22 03
+060  GSB2  23 02
+061  RCL7  36 07
+062  ÷  -24
+063  STO4  35 04
+064  RCL8  36 08
+065  ×  -35
+066  *LBL3  21 03
+067  STO6  35 06
+068  GSB9  23 09
+069  RCLB  36 12
+070  +  -55
+071  GSB9  23 09
+072  1  01
+073  RCL4  36 04
+074  -  -45
+075  RCL8  36 08
+076  ×  -35
+077  GSB9  23 09
+078  1  01
+079  GSBD  23 14
+080  RCLC  36 13
+081  RCLD  36 14
+082  X≤Y?  16 -35
+083  GTOb  22 16 12
+084  RTN  24
+085  *LBL2  21 02
+086  ENT↑  -21
+087  FRC  16 44
+088  ENT↑  -21
+089  +  -55
+090  X⇄Y  -41
+091  INT  16 34
+092  +  -55
+093  LSTX  16 -63
+094  1  01
+095  +  -55
+096  ×  -35
+097  2  02
+098  ÷  -24
+099  RTN  24
+100  *LBLc  21 16 13
+101  F0?  16 23 00
+102  SPC  16 -11
+103  RCLD  36 14
+104  GSB9  23 09
+# printer-tape code faint (its last digit reads like 5); the mnemonic GSB9 and the other GSB9 steps settle 23 09
+105  GSB4  23 04
+106  RCLD  36 14
+107  1  01
+108  -  -45
+109  Yˣ  31
+110  RCLA  36 11
+111  ×  -35
+112  RCL8  36 08
+# printer-tape code faint (reads like 36 06); the mnemonic RCL8 settles 36 08
+113  ×  -35
+114  STOI  35 46
+115  GSB9  23 09
+116  1  01
+117  RCL7  36 07
+118  RCLD  36 14
+119  Yˣ  31
+120  -  -45
+121  RCLA  36 11
+122  ×  -35
+123  STO9  35 09
+124  RCLA  36 11
+125  RCLB  36 12
+126  -  -45
+127  RCL9  36 09
+128  -  -45
+129  GSB9  23 09
+130  RCLB  36 12
+131  +  -55
+132  GSB9  23 09
+133  RCL9  36 09
+134  GSB9  23 09
+135  1  01
+136  GSBD  23 14
+137  RCLC  36 13
+138  RCLD  36 14
+139  X≤Y?  16 -35
+140  GTOc  22 16 13
+141  RTN  24
+142  *LBLD  21 14
+143  RCLD  36 14
+144  +  -55
+145  STOD  35 14
+146  RTN  24
+147  *LBL4  21 04
+148  1  01
+149  RCLE  36 15
+150  RCLC  36 13
+151  ÷  -24
+152  STO8  35 08
+153  -  -45
+154  STO7  35 07
+155  RTN  24
+156  *LBLe  21 16 15
+157  F0?  16 23 00
+158  GTO0  22 00
+159  SF0  16 21 00
+160  1  01
+161  RTN  24
+162  *LBL0  21 00
+163  0  00
+164  CF0  16 22 00
+165  RTN  24
+166  *LBL9  21 09
+167  F0?  16 23 00
+168  GTO1  22 01
+169  R/S  51
+170  RTN  24
+171  *LBL1  21 01
+172  PRTX  -14
+173  RTN  24
+174  *LBLd  21 16 14
+175  0  00
+176  STOD  35 14
+177  GSB4  23 04
+178  *LBL8  21 08
+179  RCL7  36 07
+180  1  01
+181  GSBD  23 14
+182  1  01
+183  -  -45
+184  Yˣ  31
+185  RCLA  36 11
+186  ×  -35
+187  RCL8  36 08
+# printer-tape code faint (reads like 36 06); the mnemonic RCL8 settles 36 08
+188  ×  -35
+189  RCL7  36 07
+190  RCLD  36 14
+191  1  01
+192  -  -45
+193  Yˣ  31
+194  RCLA  36 11
+195  ×  -35
+196  RCLB  36 12
+197  -  -45
+198  STO9  35 09
+199  RCLC  36 13
+200  1  01
+201  +  -55
+202  RCLD  36 14
+203  -  -45
+204  ÷  -24
+205  X⇄Y  -41
+206  X>Y?  16 -34
+207  GTO8  22 08
+208  RCLD  36 14
+209  1  01
+210  -  -45
+211  GSB9  23 09
+212  RCLC  36 13
+213  X⇄Y  -41
+214  -  -45
+215  GSB9  23 09
+216  RCL9  36 09
+217  RCLB  36 12
+218  +  -55
+219  GTO9  22 09
+220  R/S  51

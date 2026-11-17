@@ -1,0 +1,90 @@
+model: 97
+title: Valve Area
+source: HP-67/97 Users' Library Solutions: Cardiac, program 5 (book pages 24-27; PDF pages 28-31); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing, one page)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLa  21 16 11
+002  F0?  16 23 00
+003  GTO3  22 03
+004  SF0  16 21 00
+005  1  01
+006  RTN  24
+007  *LBL3  21 03
+008  CF0  16 22 00
+009  0  00
+010  RTN  24
+011  *LBLA  21 11
+012  STO9  35 09
+013  CF1  16 22 01
+014  RTN  24
+015  *LBLB  21 12
+016  F1?  16 23 01
+017  GTO1  22 01
+018  STO1  35 01
+019  SF1  16 21 01
+020  1  01
+021  STOI  35 46
+022  1  01
+023  RTN  24
+024  *LBL1  21 01
+025  ST+1  35 -55 01
+026  ISZI  16 26 46
+027  RCLI  36 46
+028  RTN  24
+029  *LBLC  21 13
+030  RCL1  36 01
+031  RCLI  36 46
+032  ÷  -24
+033  CF1  16 22 01
+034  STO1  35 01
+035  PRTX  -14
+036  RTN  24
+037  *LBLD  21 14
+038  RCL9  36 09
+039  X⇄Y  -41
+040  ÷  -24
+041  6  06
+042  0  00
+043  ×  -35
+044  STO8  35 08
+045  RCL7  36 07
+046  EEX  -23
+047  2  02
+048  ÷  -24
+049  RTN  24
+050  *LBLE  21 15
+051  ENT↑  -21
+052  ENT↑  -21
+053  EEX  -23
+054  2  02
+055  ×  -35
+056  INT  16 34
+057  RCL7  36 07
+058  FRC  16 44
+059  +  -55
+060  STO7  35 07
+061  R↓  -31
+062  RCL8  36 08
+063  ÷  -24
+064  .  -62
+065  0  00
+066  4  04
+067  4  04
+068  5  05
+069  ÷  -24
+070  RCL1  36 01
+071  √X  54
+072  ÷  -24
+073  CF1  16 22 01
+074  F0?  16 23 00
+075  GTO2  22 02
+076  PRTX  -14
+077  STO8  35 08
+078  RTN  24
+079  *LBL2  21 02
+080  .  -62
+081  7  07
+082  ÷  -24
+083  CHS  -22
+084  PRTX  -14
+085  RTN  24
+086  R/S  51

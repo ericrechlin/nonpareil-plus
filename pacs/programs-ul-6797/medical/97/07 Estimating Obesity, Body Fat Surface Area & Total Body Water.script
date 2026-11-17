@@ -1,0 +1,11 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Medical Practitioner, page 29 (PDF page 35), solutions 1-4: a 6'6" (78 in) male, 200 lbs, large frame
+keys: f A                      => 1.00
+keys: f D                      => 4.00
+keys: 78 A                     => 1.98
+keys: 200 B                    => 90.72
+# C pauses on the critical index (29.90) and stops on the subject's (not obese: it does not flash).
+keys: C                        => 23.11
+keys: D                        => 19.48
+keys: E                        => 2.26
+keys: f E                      => 51.50

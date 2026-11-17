@@ -1,0 +1,177 @@
+model: 97
+title: Chebyshev Active Lowpass Filter Design and Pole Locations (card 1)
+source: HP-67/97 Users' Library Solutions: Butterworth and Chebyshev Filters, program 10 (book pages 88-97, listing 96-97; PDF pages 94-103, listing 102-103); key codes are HP-97 (the forms read "97 Program Listing I" and "II"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, RAD, ENG, n = 5.
+# Note: card 1 of 2. For an odd filter order card 1 ends showing .111111111 (step 171): read
+# Note: card 2 (10b, the third order section) then and press A.
+001  *LBLA  21 11
+002  F2?  16 23 02
+003  P⇄S  16 -51
+004  STOB  35 12
+005  RTN  24
+006  *LBLB  21 12
+007  F2?  16 23 02
+008  P⇄S  16 -51
+009  STOA  35 11
+010  2  02
+011  ÷  -24
+012  ENT↑  -21
+013  INT  16 34
+014  CF0  16 22 00
+015  X=Y?  16 -33
+016  SF0  16 21 00
+017  *LBL4  21 04
+018  RCLA  36 11
+019  2  02
+020  ×  -35
+021  1/X  52
+022  Pi  16 -24
+023  ×  -35
+024  STOE  35 15
+025  RCLB  36 12
+026  1  01
+027  0  00
+028  ÷  -24
+029  10ˣ  16 33
+030  1  01
+031  -  -45
+032  √X  54
+033  1/X  52
+034  STO5  35 05
+035  ENT↑  -21
+036  X²  53
+037  1  01
+038  +  -55
+039  √X  54
+040  +  -55
+041  LN  32
+042  RCLA  36 11
+043  ÷  -24
+044  eˣ  33
+045  STO2  35 02
+046  ENT↑  -21
+047  1/X  52
+048  -  -45
+049  2  02
+050  ÷  -24
+051  STOC  35 13
+052  RCL2  36 02
+053  ENT↑  -21
+054  1/X  52
+055  +  -55
+056  2  02
+057  ÷  -24
+058  STOD  35 14
+059  RTN  24
+060  *LBLC  21 13
+061  F2?  16 23 02
+062  P⇄S  16 -51
+063  STO6  35 06
+064  RTN  24
+065  *LBLD  21 14
+066  Pi  16 -24
+067  2  02
+068  ×  -35
+069  ×  -35
+070  F3?  16 23 03
+071  STO9  35 09
+072  F2?  16 23 02
+073  P⇄S  16 -51
+074  RCL5  36 05
+075  ENT↑  -21
+076  X²  53
+077  1  01
+078  -  -45
+079  √X  54
+080  +  -55
+081  LN  32
+082  RCLA  36 11
+083  ÷  -24
+084  eˣ  33
+085  ENT↑  -21
+086  1/X  52
+087  +  -55
+088  2  02
+089  ÷  -24
+090  1/X  52
+091  RCL9  36 09
+092  ×  -35
+093  STO3  35 03
+094  1  01
+095  STO0  35 00
+096  GTO1  22 01
+097  *LBLE  21 15
+098  Pi  16 -24
+099  2  02
+100  ×  -35
+101  ×  -35
+102  F3?  16 23 03
+103  STO3  35 03
+104  F2?  16 23 02
+105  P⇄S  16 -51
+106  SPC  16 -11
+107  1  01
+108  STO0  35 00
+109  *LBL1  21 01
+110  SPC  16 -11
+111  RCL0  36 00
+112  RCLE  36 15
+113  ×  -35
+114  STO1  35 01
+115  COS  42
+116  RCLD  36 14
+117  ×  -35
+118  STO7  35 07
+119  RCL1  36 01
+120  SIN  41
+121  RCLC  36 13
+122  ×  -35
+123  STO8  35 08
+124  →P  34
+125  RCL3  36 03
+126  ×  -35
+127  PRTX  -14
+128  STO2  35 02
+129  X⇄Y  -41
+130  COS  42
+131  1/X  52
+132  STO1  35 01
+133  2  02
+134  ÷  -24
+135  PRTX  -14
+136  2  02
+137  ST+0  35 -55 00
+138  F0?  16 23 00
+139  GTO3  22 03
+140  RCL0  36 00
+141  1  01
+142  +  -55
+143  RCLA  36 11
+144  X≤Y?  16 -35
+145  GTO2  22 02
+146  *LBL3  21 03
+147  RCL1  36 01
+148  RCL2  36 02
+149  ÷  -24
+150  RCL6  36 06
+151  ÷  -24
+152  PRTX  -14
+153  RCL1  36 01
+154  X²  53
+155  ÷  -24
+156  PRTX  -14
+157  RCL0  36 00
+158  RCLA  36 11
+159  X>Y?  16 -34
+160  GTO1  22 01
+161  SPC  16 -11
+162  SPC  16 -11
+163  RTN  24
+164  *LBL2  21 02
+165  RCLC  36 13
+166  RCL3  36 03
+167  ×  -35
+168  PRTX  -14
+169  9  09
+170  1/X  52
+171  RTN  24

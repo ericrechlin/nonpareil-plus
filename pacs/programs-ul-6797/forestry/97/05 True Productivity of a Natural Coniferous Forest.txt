@@ -1,0 +1,76 @@
+model: 97
+title: True Productivity of a Natural Coniferous Forest
+source: HP-67/97 Users' Library Solutions: Forestry, program 5 (book pages 18-22; PDF pages 22-26); key codes are HP-97 (the form reads "97 Program Listing I"; printed listing)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: the constants are for ponderosa pine (C = 1.8 at steps 052-054, S = 370 at steps 064-066); the
+# Program Description (book page 19) gives C and S for other species, to be keyed there instead.
+001  *LBLA  21 11
+002  0  00
+003  STO2  35 02
+004  STOI  35 46
+005  RTN  24
+006  *LBLB  21 12
+007  STO1  35 01
+008  RTN  24
+009  *LBLC  21 13
+010  2  02
+011  ÷  -24
+012  X²  53
+013  Pi  16 -24
+014  ×  -35
+015  1  01
+016  4  04
+017  4  04
+018  ÷  -24
+019  RCL1  36 01
+020  X⇄Y  -41
+021  ÷  -24
+022  .  -62
+023  5  05
+024  +  -55
+025  INT  16 34
+026  ST+2  35 -55 02
+027  ISZI  16 26 46
+028  RTN  24
+029  *LBLD  21 14
+030  STO3  35 03
+031  RCL2  36 02
+032  X⇄Y  -41
+033  ÷  -24
+034  STO2  35 02
+035  RCLI  36 46
+036  RCL3  36 03
+037  ÷  -24
+038  RCL1  36 01
+039  ×  -35
+040  RCL2  36 02
+041  ÷  -24
+042  Pi  16 -24
+043  ÷  -24
+044  √X  54
+045  2  02
+046  4  04
+047  ×  -35
+048  STO4  35 04
+049  LOG  16 32
+050  1  01
+051  -  -45
+052  1  01
+053  .  -62
+054  8  08
+055  ×  -35
+056  RCL2  36 02
+057  LOG  16 32
+058  +  -55
+059  10ˣ  16 33
+060  STO5  35 05
+061  RTN  24
+062  *LBLE  21 15
+063  RCL5  36 05
+064  3  03
+065  7  07
+066  0  00
+067  ÷  -24
+068  ×  -35
+069  RTN  24
+070  R/S  51

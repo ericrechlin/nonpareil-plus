@@ -1,0 +1,37 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Butterworth and Chebyshev Filters, pages 92-93 (PDF pages 98-99), sample problem: 7th order, 1 dB ripple Chebychev lowpass, 1000 Hz cutoff (1 dB down), R = 10000 ohms
+# The printer is set to MAN so the tape holds only the program's output (card 2's User
+# Instructions step 2; the book's tape also has the keyed lines "1. GSBA", "7. GSBB" ...).
+switch: 1 0
+# SET STATUS: RAD (keyed: f RAD, f CHS on the 97) and ENG 5 (keyed: ENG DSP 5).
+keys: f CHS ENG DSP 5          => 0.00000 00
+# Ripple 1 dB (A), order 7 (B), R = 10^4 ohms (C), 1000 Hz, 1 dB down (E).
+keys: 1 A 7 B 1 EEX 4 C 1000 E
+# First resonator (second order): wn, Q, C1A, C2A.
+print: 6.26014+03 ***
+print: 10.8987+00 ***
+print: 348.192-09 ***
+print: 732.846-12 ***
+# Second resonator (second order): wn, Q, C1B, C2B.
+print: 5.07911+03 ***
+print: 3.15586+00 ***
+print: 124.268-09 ***
+print: 3.11935-09 ***
+# Third resonator (third order): wn, Q of the pole pair, then sigma of the real pole.
+print: 3.01626+03 ***
+print: 1.29693+00 ***
+print: 1.29066+03 ***
+# The order is odd: the program stops showing 1/9 ("display .111111111", step 169-170),
+# which ENG 5 shows as 111.111-03: the operator reads card 2 and presses A.
+wait: 5
+keys:                          => 111.111 -03
+card: 10b Chebyshev Active Lowpass Filter Design and Pole Locations (card 2).txt
+# A card read also sets the status recorded on the card. The harness's card 2 is written by a
+# calculator in its power-on status (DEG, FIX 2), so card 2's own SET STATUS, RAD and ENG 5, is
+# keyed after the read.
+keys: f CHS ENG DSP 5
+# Card 2: C1C, C2C, C3C (the stack is left holding other values; only the tape is checked).
+keys: A
+print: 84.2120-09 ***
+print: 161.111-09 ***
+print: 6.27702-09 ***

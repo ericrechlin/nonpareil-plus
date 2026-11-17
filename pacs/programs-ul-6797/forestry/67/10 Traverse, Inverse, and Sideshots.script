@@ -1,0 +1,253 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Forestry, pages 43-51 (PDF pages 47-55): the examples for Bearing/Azimuth Traverse (43), Closure for Traverses (49), Field Angle Traverse (44-45), Inverse (46), Sideshots (47-48), Slope Distance Reduction (48) and Curved Sides (50-51), run in that order on one calculator
+# Hand-written for the 67: the 97 script without its print: lines (the 67 pauses on each PRINTx value), R↓ and
+# x≷y keyed as h R↓ (h 8) and h x≷y (h 7), and a 60 s wait after each run (each -x- pauses about 5 s on the 67): the last value paused is the
+# one left in the display, so it is steady before the program has stopped. A leaves 180 (the constant in R9) in the display and the book gives no display there, so the
+# script waits instead of checking. f a / f b toggle flags 0 / 1; the book's footnote "If you don't get the
+# output shown, repeat the step" is followed where the previous example left a flag the other way (noted).
+# SET STATUS: flags 0 and 1 on, FIX 4. The examples start from f a, f b (from power-on flags 0 and 1 are off,
+# and the first f a, f b show 1.0000 as in the book).
+keys: DSP 4
+# Bearing/Azimuth Traverse (page 43)
+keys: f A
+wait: 60
+keys:                              => 1.0000
+keys: f B
+wait: 60
+keys:                              => 1.0000
+keys: 100 ENTER 500 A
+wait: 60
+keys: 86.0223 ENTER 1 B
+wait: 60
+keys:                              => 86.0223
+keys: 103.5 E
+wait: 60
+keys:                              => 603.2529
+keys: 18.5843 ENTER 4 B
+wait: 60
+keys:                              => 341.0117
+keys: 101.96 E
+wait: 60
+keys:                              => 570.0939
+keys: 64.1319 ENTER 3 B
+wait: 60
+keys:                              => 244.1319
+keys: 120.44 E
+wait: 60
+keys:                              => 461.6395
+keys: 37.2651 ENTER 2 B
+wait: 60
+keys:                              => 142.3309
+keys: 63.17 E
+wait: 60
+keys:                              => 500.0490
+# Closure for Traverses (page 49): closing coordinates N100, E500.
+keys: 100 ENTER 500 f D
+wait: 60
+keys: f C
+wait: 60
+keys:                              => 1.0378
+keys: h 8 h 8
+wait: 60
+keys:                              => 500.0000
+keys: f D
+wait: 60
+keys: 8855 ENTER 43560 ÷
+wait: 60
+keys:                              => 0.2033
+# Field Angle Traverse (pages 44-45): N100, E150, reference azimuth 235-12-17.
+keys: f A
+wait: 60
+keys:                              => 0.0000
+# flag 1 is still on from the traverse above: the first f b shows 0.0000, the second the book's 1.0000
+keys: f B
+wait: 60
+keys:                              => 0.0000
+keys: f B
+wait: 60
+keys:                              => 1.0000
+keys: 100 ENTER 150 A
+wait: 60
+keys: 235.1217 B
+wait: 60
+keys:                              => 55.1217
+keys: 160.2817 CHS B
+wait: 60
+keys:                              => 74.4360
+keys: 41.201 E
+wait: 60
+keys:                              => 189.7470
+keys: 137.1243 B
+wait: 60
+keys:                              => 31.5643
+keys: 37.928 E
+wait: 60
+keys:                              => 209.8151
+keys: 54.4519 C
+wait: 60
+keys:                              => 86.4202
+keys: 33.442 E
+wait: 60
+keys:                              => 243.2017
+keys: 39.3505 CHS C
+wait: 60
+keys:                              => 47.0657
+keys: 47.723 E
+wait: 60
+keys:                              => 278.1698
+# The same with a reference bearing (page 45): N55-12-17E toward the beginning point.
+# flag 0 is off and flag 1 on after the field angle traverse: f a and f b are each pressed twice (the book's
+# "repeat the step") to show the book's 0.0000 and 1.0000
+keys: f A
+wait: 60
+keys:                              => 1.0000
+keys: f A
+wait: 60
+keys:                              => 0.0000
+keys: f B
+wait: 60
+keys:                              => 0.0000
+keys: f B
+wait: 60
+keys:                              => 1.0000
+keys: 100 ENTER 150 A
+wait: 60
+keys: f A
+wait: 60
+keys:                              => 1.0000
+keys: 55.1217 ENTER 1 B
+wait: 60
+keys:                              => 55.1217
+keys: f A
+wait: 60
+keys:                              => 0.0000
+keys: 160.2817 CHS B
+wait: 60
+keys:                              => 74.4400
+keys: 41.201 E
+wait: 60
+keys:                              => 189.7470
+# Inverse (page 46): the field angle traverse's points as coordinates.
+# flag 1 is on: the first f b shows 0.0000, the second the book's 1.0000
+keys: f B
+wait: 60
+keys:                              => 0.0000
+keys: f B
+wait: 60
+keys:                              => 1.0000
+keys: 100 ENTER 150 A
+wait: 60
+keys: 110.8487 ENTER 189.7470 f C
+wait: 60
+keys:                              => 41.2010
+keys: 143.0327 ENTER 209.8151 f C
+wait: 60
+keys:                              => 37.9281
+keys: 144.9574 ENTER 243.2017 f C
+wait: 60
+keys:                              => 33.4420
+keys: 177.4338 ENTER 278.1698 f C
+wait: 60
+keys:                              => 47.7230
+# Sideshots (pages 47-48): from N110, E180, reference azimuth 106-37-14.
+keys: 110 ENTER 180 A
+wait: 60
+keys: f A
+wait: 60
+keys:                              => 1.0000
+# flag 1 is on: the first f b shows 0.0000, the second the book's 1.0000
+keys: f B
+wait: 60
+keys:                              => 0.0000
+keys: f B
+wait: 60
+keys:                              => 1.0000
+keys: 106.3714 C
+wait: 60
+keys:                              => 106.3714
+keys: f A
+wait: 60
+keys:                              => 0.0000
+keys: f B
+wait: 60
+keys:                              => 0.0000
+keys: 77.4028 B
+wait: 60
+keys:                              => 4.1742
+keys: 62.03 E
+wait: 60
+keys:                              => 184.6455
+keys: 36.2248 CHS C
+wait: 60
+keys:                              => 70.1426
+keys: 80.21 E
+wait: 60
+keys:                              => 255.4873
+keys: f A
+wait: 60
+keys:                              => 1.0000
+keys: 25.1408 ENTER 2 B
+wait: 60
+keys:                              => 154.4552
+keys: 44.89 E
+wait: 60
+keys:                              => 199.1384
+keys: 100 ENTER 120 f C
+wait: 60
+keys:                              => 60.8276
+# Slope Distance Reduction (page 48): SD 104.74, zenith angle 87-52-37; D leaves HD in the display.
+keys: 104.74 ENTER 87.5237 D
+wait: 60
+keys:                              => 104.6681
+keys: h 7
+wait: 60
+keys:                              => 3.8802
+# Curved Sides for Traverses (pages 50-51): field angle traverse from N0, E0.
+keys: f A
+wait: 60
+keys:                              => 0.0000
+keys: f B
+wait: 60
+keys:                              => 1.0000
+keys: 0 ENTER 0 A
+wait: 60
+keys: 0 B
+wait: 60
+keys:                              => 180.0000
+keys: 89.5422 B
+wait: 60
+keys:                              => 89.5422
+keys: 1018.8 ENTER 1.0807 D
+wait: 60
+keys:                              => 1018.6000
+keys: E
+wait: 60
+keys:                              => 1018.5986
+keys: 64.3218 B
+wait: 60
+keys:                              => 334.2640
+keys: 570.3 E
+wait: 60
+keys:                              => 772.5792
+keys: 44 ENTER 750.4 CHS f E
+wait: 60
+keys: 116.3142 B
+wait: 60
+keys:                              => 270.5822
+keys: 770.3 E
+wait: 60
+keys:                              => 2.3902
+keys: 89.1710 B
+wait: 60
+keys:                              => 180.1532
+keys: 529.6 ENTER 2.1103 CHS D
+wait: 60
+keys:                              => 529.2152
+keys: E
+wait: 60
+keys:                              => -0.0010
+keys: 0 ENTER 0 f D
+wait: 60
+keys: 445437 ENTER 43560 ÷
+wait: 60
+keys:                              => 10.2258

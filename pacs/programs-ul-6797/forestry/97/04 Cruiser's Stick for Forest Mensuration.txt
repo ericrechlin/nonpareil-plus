@@ -1,0 +1,69 @@
+model: 97
+title: Cruiser's Stick for Forest Mensuration
+source: HP-67/97 Users' Library Solutions: Forestry, program 4 (book pages 14-17; PDF pages 18-21); key codes are HP-97 (the form reads "97 Program Listing I"; printed listing)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: the log length keyed at R/S (step 6) is kept, plus 0.3 for bucking (flag 1 set); to change it,
+# clear flag 1 (CF 1) first. For metres the User Instructions say to change step 031 from 3 to 1.
+001  *LBLA  21 11
+002  STO1  35 01
+003  RTN  24
+004  *LBLB  21 12
+005  2  02
+006  ÷  -24
+007  RCL1  36 01
+008  X⇄Y  -41
+009  ÷  -24
+010  1  01
+011  -  -45
+012  RCL1  36 01
+013  X⇄Y  -41
+014  ÷  -24
+015  2  02
+016  ×  -35
+017  .  -62
+018  5  05
+019  +  -55
+020  INT  16 34
+021  RTN  24
+022  *LBLC  21 13
+023  ×  -35
+024  RCL1  36 01
+025  ÷  -24
+026  R/S  51
+027  *LBL2  21 02
+028  F1?  16 23 01
+029  GTO0  22 00
+030  .  -62
+031  3  03
+032  +  -55
+033  STO3  35 03
+034  R↓  -31
+035  SF1  16 21 01
+036  *LBL0  21 00
+037  RCL3  36 03
+038  ÷  -24
+039  STO5  35 05
+040  FRC  16 44
+041  .  -62
+042  5  05
+043  X≤Y?  16 -35
+044  GTO1  22 01
+045  RCL5  36 05
+046  INT  16 34
+047  R/S  51
+048  *LBL1  21 01
+049  RCL5  36 05
+050  INT  16 34
+051  +  -55
+052  R/S  51
+053  *LBLD  21 14
+054  STO4  35 04
+055  RTN  24
+056  *LBLE  21 15
+057  RCL4  36 04
+058  ×  -35
+059  X⇄Y  -41
+060  ÷  -24
+061  R/S  51
+062  GTO2  22 02
+063  R/S  51

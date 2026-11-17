@@ -1,0 +1,89 @@
+model: 97
+title: Stroke Work
+source: HP-67/97 Users' Library Solutions: Cardiac, program 8 (book pages 37-40; PDF pages 41-44); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing, one page)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# Note: step 039 is printed FRC (16 44) in both columns, kept as printed. Where the other programs
+# Note: "tangle CO with BSA" (R7 = 100 CO + BSA/100) they use INT here, so as printed D keeps only
+# Note: the fraction of 100 CO in R7: the CO is not saved for C or later programs. The stroke work
+# Note: (from the stack) and SWI are not affected.
+001  *LBLA  21 11
+002  F1?  16 23 01
+003  GTO1  22 01
+004  STO1  35 01
+005  1  01
+006  CHS  -22
+007  STOI  35 46
+008  SF1  16 21 01
+009  1  01
+010  RTN  24
+011  *LBL1  21 01
+012  ST+1  35 -55 01
+013  DSZI  16 25 46
+014  RCLI  36 46
+015  CHS  -22
+016  RTN  24
+017  *LBLB  21 12
+018  RCL1  36 01
+019  RCLI  36 46
+020  CHS  -22
+021  ÷  -24
+022  STO1  35 01
+023  PRTX  -14
+024  CF1  16 22 01
+025  RTN  24
+026  *LBLC  21 13
+027  STO8  35 08
+028  RCL7  36 07
+029  EEX  -23
+030  2  02
+031  ÷  -24
+032  RTN  24
+033  *LBLD  21 14
+034  ENT↑  -21
+035  ENT↑  -21
+036  EEX  -23
+037  2  02
+038  ×  -35
+039  FRC  16 44
+040  RCL7  36 07
+041  FRC  16 44
+042  +  -55
+043  STO7  35 07
+044  R↓  -31
+045  RCL8  36 08
+046  ×  -35
+047  6  06
+048  0  00
+049  ÷  -24
+050  RCL1  36 01
+051  ×  -35
+052  1  01
+053  3  03
+054  .  -62
+055  6  06
+056  ×  -35
+057  STO9  35 09
+058  PRTX  -14
+059  CF1  16 22 01
+060  RTN  24
+061  RCL7  36 07
+062  FRC  16 44
+063  EEX  -23
+064  2  02
+065  ×  -35
+066  R/S  51
+067  *LBLE  21 15
+068  STO1  35 01
+069  EEX  -23
+070  2  02
+071  ÷  -24
+072  RCL7  36 07
+073  INT  16 34
+074  +  -55
+075  STO7  35 07
+076  RCL9  36 09
+077  RCL1  36 01
+078  ÷  -24
+079  PRTX  -14
+080  RTN  24
+081  R/S  51

@@ -1,0 +1,23 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Control Systems, page 10 (PDF page 14), sample problem; option 3 from the user instructions, page 12 (PDF page 16)
+# F(s) = (8s³ - 1)/(3s³ + 8), rewritten (s³ - 0.125)/(0.375s³ + 1): G 0, H 0, K -0.125, L 0.375, M 0, N 0, P 1;
+# f = 10⁻⁵⁰ (zero is not allowed) and 0.1 Hz.
+# Option 3 (s³ in the numerator): GTO 1; in W/PRGM delete the LBL 1 at step 026 (f DEL, DEL
+# being the f function of key -52) and key RCL 8, - after step 025 (H/ω - ω for H/ω - Qω, Q = 1). The book's
+# solution writes "[g][DEL][RCL] 8[-]"; page 12 writes f DEL. Then back to RUN.
+keys: GTO 1                    => 0.00
+switch: 2 0
+keys: f #-52                   => 025 -24
+keys: RCL 8                    => 026 36 08
+keys: −                        => 027 -45
+switch: 2 1
+keys: 0 ENTER 0 ENTER .125 CHS A        => 0.00
+keys: .375 ENTER 0 ENTER 0 ENTER 1 B    => 0.38
+# F = 0 Hz (10⁻⁵⁰): gain in dB, volts/volt (R/S), phase in degrees (E).
+keys: EEX 5 0 CHS D            => -18.06
+keys: R/S                      => 0.13
+keys: E                        => 180.00
+# F = 0.1 Hz.
+keys: .1 D                     => -11.16
+keys: R/S                      => 0.28
+keys: E                        => -111.43

@@ -1,0 +1,62 @@
+model: 97
+title: Concrete Volume
+source: HP-67/97 Users' Library Solutions: Home Construction Estimating, program 1 (book pages 1-4; PDF pages 5-8); key codes are HP-97 (the form reads "97 Program Listing I")
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: dimensions are keyed as feet.inches (fff.ii): 78'6" is 78.06, 20" is .20.
+001  *LBLA  21 11
+002  ENT↑  -21
+003  FRC  16 44
+004  .  -62
+005  1  01
+006  2  02
+007  ÷  -24
+008  X⇄Y  -41
+009  INT  16 34
+010  +  -55
+011  3  03
+012  ÷  -24
+013  STO1  35 01
+014  RTN  24
+015  *LBLB  21 12
+016  ENT↑  -21
+017  FRC  16 44
+018  .  -62
+019  1  01
+020  2  02
+021  ÷  -24
+022  X⇄Y  -41
+023  INT  16 34
+024  +  -55
+025  3  03
+026  ÷  -24
+027  STO2  35 02
+028  RTN  24
+029  *LBLC  21 13
+030  ENT↑  -21
+031  FRC  16 44
+032  .  -62
+033  1  01
+034  2  02
+035  ÷  -24
+036  X⇄Y  -41
+037  INT  16 34
+038  +  -55
+039  3  03
+040  ÷  -24
+041  STO3  35 03
+042  RTN  24
+043  *LBLE  21 15
+044  RCL1  36 01
+045  RCL2  36 02
+046  RCL3  36 03
+047  ×  -35
+048  ×  -35
+049  ST+4  35 -55 04
+050  RTN  24
+051  *LBLD  21 14
+052  RCL4  36 04
+053  RTN  24
+054  *LBLa  21 16 11
+055  CLRG  16 -53
+056  RTN  24
+057  R/S  51

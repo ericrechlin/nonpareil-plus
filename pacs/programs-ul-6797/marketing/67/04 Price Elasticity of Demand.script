@@ -1,0 +1,7 @@
+# copied by tools/ul_6797.py from ../97/04 Price Elasticity of Demand.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Marketing/Sales, page 21 (PDF page 25), sample problem (price ENTER quantity)
+keys: 6 ENTER 0 A              => 0.00
+keys: 4 ENTER 10 B             => 5.00
+keys: 2 ENTER 20 B             => 1.00
+keys: 0 ENTER 30 B             => 0.20

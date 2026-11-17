@@ -1,0 +1,17 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Cardiac, page 42 (PDF page 46), sample problem
+# Hand-written for each model: no printer on the 67 (PRTX is f -x-, a pause of about 5 s),
+# so only the steady display is checked, after "wait:" lets the pauses end.
+# LED 12.6, LES 9.7 cm; AED 68.5, AES 23.2 cm2; f 1.54, HR 72: EF, EV, CO.
+keys: 12.6 ENTER 9.7 A                   => 12.60
+keys: 68.5 ENTER 23.2 B                  => 68.50
+keys: 1.54 ENTER 72 f A                  => 1.54
+keys: C
+wait: 10
+keys:                                    => 85.10
+keys: D
+wait: 10
+keys:                                    => 73.65
+keys: E
+wait: 10
+keys:                                    => 5.30

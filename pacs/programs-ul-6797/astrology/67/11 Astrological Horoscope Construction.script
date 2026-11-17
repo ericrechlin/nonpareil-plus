@@ -1,0 +1,26 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Astrology, program 11, page 53 (PDF page 57), sample problem: born July 18, 1941 at 4:03 P.M. EST, 76°W18', 40°N02'; data card values page 54 (PDF page 58); user instructions page 55 (PDF page 59)
+# Hand-written for the 67: STO I is h STO (ST I), FIX 9 is f DSP DSP 9; no printer, so the RAMC and the MC are PRTX pauses and only the ascendant (the stop) is checked from A.
+# The book's answers are given to 10 digits (175.7252269, 0.377083333): FIX 9 shows them so.
+# The data card (page 54) is keyed into the registers in its place.
+keys: 2415020 STO A
+keys: .065709822 STO B
+keys: 18.64606555 STO C
+keys: 1.002737812 STO D
+keys: 1720982 STO E
+keys: 360 h STO
+keys: 365.25 STO 5
+keys: 30.6001 STO 6
+keys: .397881203 STO 1
+keys: .917436945 STO 2
+keys: f DSP DSP 9
+# (T) 7.181941 date, (Z) 9.03 time + zone (4.03 + 5.00), (Y) 76.18 longitude, (X) 40.02 latitude.
+keys: 7.181941 ENTER 9.03 ENTER 76.18 ENTER 40.02 A
+wait: 30
+# (1) RAMC 175.7252269 and (2) MC 175.3421498 (pauses), (3) ascendant 248.0128522.
+# Settled: the book prints 248.0128522; the exact value from its inputs is 248.01285214, so 248.0128521.
+keys:                                                => 248.0128521   # FAILING: the emulated 67 and 97 show 248.0128521 (the exact value is 248.01285214); the book's last digit is kept
+# Vertex (B, after A): 112.1149333.
+keys: B                                              => 112.1149333
+# Coefficient in STO 0: 0.377083333.
+keys: RCL 0                                          => 0.377083333

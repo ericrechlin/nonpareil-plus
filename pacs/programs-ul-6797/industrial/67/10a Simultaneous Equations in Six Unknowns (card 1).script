@@ -1,0 +1,210 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Industrial Engineering, pages 68-70 (PDF pages 72-74): the sample system (page 68), entered per the User Instructions (page 70); the determinant example's values c1 ... c5 (page 69: shown after s2, t3, u4, v5 and w6; c4 is the A55 shown once card 2/2 is in); the solution r ... w (page 68); the inverse (page 69: one run per column of the identity matrix as k)
+# Hand-written for the 67: FIX n is f DSP DSP n, SCI n is g DSP DSP n.
+# Card 2/2: the book engages it right after v5 R/S, to be read in the PAUSE after g MERGE (steps
+# 053-054). A card: line there does not merge (tried: card: right after the v5 R/S, and after waits
+# of 0.2 to 2.4 s; the run goes on to step 055 and stops showing 17442.00, and the card then loads as a
+# new program and the run ends in Error), so the script takes the book's own way for a missed card
+# (User Instructions steps 9-11): g MERGE (g #41), read card 2/2 (card: has a second calculator
+# write it, both sides, and this one read it, its ROM doing the MERGE), R/S, which shows A55.
+# Display settings are the script's, chosen to show the book's digits: FIX 4 for c4, FIX 3 for
+# c5, SCI 9 for the ten-digit solutions, FIX 8 for the inverse.
+keys: 17 A
+keys: 34 R/S 170 R/S 748 R/S 3816.5 R/S 19669 R/S 1781.6 R/S
+keys: 34 R/S 170 R/S                     => 102.00
+keys: 748 R/S 3816.5 R/S 19669 R/S 105325.625 R/S 4864.65 R/S
+keys: 170 R/S 748 R/S 3816.5 R/S         => 484.50
+keys: 19669 R/S 105325.625 R/S 573286.75 R/S 22810.975 R/S
+keys: 748 R/S 3816.5 R/S 19669 R/S 105325.625 R/S => 2180.25
+keys: 573286.75 R/S 3172438.532 R/S 90845.9625 R/S
+keys: 3816.5 R/S 19669 R/S 105325.625 R/S 573286.75 R/S 3172438.532 R/S
+# The run passes g MERGE and its PAUSE and stops (step 055): the book's steps 9-11.
+wait: 5
+keys: g #41
+card: 10b Simultaneous Equations in Six Unknowns (card 2).txt
+keys: f DSP DSP 4 R/S                    => 9447.7507
+keys: f DSP DSP 2 17757325.57 R/S 412295.4438 R/S
+keys: 19669 R/S 105325.625 R/S 573286.75 R/S 3172438.532 R/S 17757325.57 R/S f DSP DSP 3 100361561.9 R/S => 39365.555
+keys: f DSP DSP 2 1856770.791 R/S
+wait: 60
+keys:                                    => -11.53
+keys: g DSP DSP 9 A                      => -1.152568830 01
+keys: R/S                                => -2.886312210 01
+keys: R/S                                => 4.532824695 01
+keys: R/S                                => 1.755025950 00
+keys: R/S                                => -2.615475715 00
+keys: R/S                                => 1.994145369-01
+# Inverse, column 1: k = column 1 of the identity matrix (the book says "of order 5";
+# the matrix is 6 x 6). Card 1/2 is read again (load:) for each run.
+load: 10a Simultaneous Equations in Six Unknowns (card 1).txt
+keys: f DSP DSP 2
+keys: 17 A
+keys: 34 R/S 170 R/S 748 R/S 3816.5 R/S 19669 R/S 1 R/S
+keys: 34 R/S 170 R/S                     => 102.00
+keys: 748 R/S 3816.5 R/S 19669 R/S 105325.625 R/S 0 R/S
+keys: 170 R/S 748 R/S 3816.5 R/S         => 484.50
+keys: 19669 R/S 105325.625 R/S 573286.75 R/S 0 R/S
+keys: 748 R/S 3816.5 R/S 19669 R/S 105325.625 R/S => 2180.25
+keys: 573286.75 R/S 3172438.532 R/S 0 R/S
+keys: 3816.5 R/S 19669 R/S 105325.625 R/S 573286.75 R/S 3172438.532 R/S
+# The run passes g MERGE and its PAUSE and stops (step 055): the book's steps 9-11.
+wait: 5
+keys: g #41
+card: 10b Simultaneous Equations in Six Unknowns (card 2).txt
+keys: f DSP DSP 4 R/S                    => 9447.7507
+keys: f DSP DSP 2 17757325.57 R/S 0 R/S
+keys: 19669 R/S 105325.625 R/S 573286.75 R/S 3172438.532 R/S 17757325.57 R/S f DSP DSP 3 100361561.9 R/S => 39365.555
+keys: f DSP DSP 2 0 R/S
+wait: 60
+keys: f DSP DSP 8 A                      => 0.23704060
+keys: R/S                                => -0.00407230
+keys: R/S                                => -0.07938403
+keys: R/S                                => 0.00976420
+keys: R/S                                => 0.00381044
+keys: R/S                                => -0.00057157
+# Inverse, column 2: k = column 2 of the identity matrix (the book says "of order 5";
+# Card 1/2 read again.
+load: 10a Simultaneous Equations in Six Unknowns (card 1).txt
+keys: f DSP DSP 2
+keys: 17 A
+keys: 34 R/S 170 R/S 748 R/S 3816.5 R/S 19669 R/S 0 R/S
+keys: 34 R/S 170 R/S                     => 102.00
+keys: 748 R/S 3816.5 R/S 19669 R/S 105325.625 R/S 1 R/S
+keys: 170 R/S 748 R/S 3816.5 R/S         => 484.50
+keys: 19669 R/S 105325.625 R/S 573286.75 R/S 0 R/S
+keys: 748 R/S 3816.5 R/S 19669 R/S 105325.625 R/S => 2180.25
+keys: 573286.75 R/S 3172438.532 R/S 0 R/S
+keys: 3816.5 R/S 19669 R/S 105325.625 R/S 573286.75 R/S 3172438.532 R/S
+# The run passes g MERGE and its PAUSE and stops (step 055): the book's steps 9-11.
+wait: 5
+keys: g #41
+card: 10b Simultaneous Equations in Six Unknowns (card 2).txt
+keys: f DSP DSP 4 R/S                    => 9447.7507
+keys: f DSP DSP 2 17757325.57 R/S 0 R/S
+keys: 19669 R/S 105325.625 R/S 573286.75 R/S 3172438.532 R/S 17757325.57 R/S f DSP DSP 3 100361561.9 R/S => 39365.555
+keys: f DSP DSP 2 0 R/S
+wait: 60
+keys: f DSP DSP 8 A                      => -0.00407230
+keys: R/S                                => 0.30094782
+keys: R/S                                => -0.06239595
+keys: R/S                                => -0.06620895
+keys: R/S                                => 0.02375172
+keys: R/S                                => -0.00206822
+# Inverse, column 3: k = column 3 of the identity matrix (the book says "of order 5";
+# Card 1/2 read again.
+load: 10a Simultaneous Equations in Six Unknowns (card 1).txt
+keys: f DSP DSP 2
+keys: 17 A
+keys: 34 R/S 170 R/S 748 R/S 3816.5 R/S 19669 R/S 0 R/S
+keys: 34 R/S 170 R/S                     => 102.00
+keys: 748 R/S 3816.5 R/S 19669 R/S 105325.625 R/S 0 R/S
+keys: 170 R/S 748 R/S 3816.5 R/S         => 484.50
+keys: 19669 R/S 105325.625 R/S 573286.75 R/S 1 R/S
+keys: 748 R/S 3816.5 R/S 19669 R/S 105325.625 R/S => 2180.25
+keys: 573286.75 R/S 3172438.532 R/S 0 R/S
+keys: 3816.5 R/S 19669 R/S 105325.625 R/S 573286.75 R/S 3172438.532 R/S
+# The run passes g MERGE and its PAUSE and stops (step 055): the book's steps 9-11.
+wait: 5
+keys: g #41
+card: 10b Simultaneous Equations in Six Unknowns (card 2).txt
+keys: f DSP DSP 4 R/S                    => 9447.7507
+keys: f DSP DSP 2 17757325.57 R/S 0 R/S
+keys: 19669 R/S 105325.625 R/S 573286.75 R/S 3172438.532 R/S 17757325.57 R/S f DSP DSP 3 100361561.9 R/S => 39365.555
+keys: f DSP DSP 2 0 R/S
+wait: 60
+# v: the book's row 5, column 3 is overstruck (-.008599?5, a 9 struck over another digit);
+# read -.00859995 as at row 3, column 5 (the inverse of a symmetric matrix is symmetric).
+keys: f DSP DSP 8 A                      => -0.07938403
+keys: R/S                                => -0.06239595
+keys: R/S                                => 0.06240250
+keys: R/S                                => 0.00928796
+keys: R/S                                => -0.00859995
+keys: R/S                                => 0.00095261
+# Inverse, column 4: k = column 4 of the identity matrix (the book says "of order 5";
+# Card 1/2 read again.
+load: 10a Simultaneous Equations in Six Unknowns (card 1).txt
+keys: f DSP DSP 2
+keys: 17 A
+keys: 34 R/S 170 R/S 748 R/S 3816.5 R/S 19669 R/S 0 R/S
+keys: 34 R/S 170 R/S                     => 102.00
+keys: 748 R/S 3816.5 R/S 19669 R/S 105325.625 R/S 0 R/S
+keys: 170 R/S 748 R/S 3816.5 R/S         => 484.50
+keys: 19669 R/S 105325.625 R/S 573286.75 R/S 0 R/S
+keys: 748 R/S 3816.5 R/S 19669 R/S 105325.625 R/S => 2180.25
+keys: 573286.75 R/S 3172438.532 R/S 1 R/S
+keys: 3816.5 R/S 19669 R/S 105325.625 R/S 573286.75 R/S 3172438.532 R/S
+# The run passes g MERGE and its PAUSE and stops (step 055): the book's steps 9-11.
+wait: 5
+keys: g #41
+card: 10b Simultaneous Equations in Six Unknowns (card 2).txt
+keys: f DSP DSP 4 R/S                    => 9447.7507
+keys: f DSP DSP 2 17757325.57 R/S 0 R/S
+keys: 19669 R/S 105325.625 R/S 573286.75 R/S 3172438.532 R/S 17757325.57 R/S f DSP DSP 3 100361561.9 R/S => 39365.555
+keys: f DSP DSP 2 0 R/S
+wait: 60
+keys: f DSP DSP 8 A                      => 0.00976420
+keys: R/S                                => -0.06620895
+keys: R/S                                => 0.00928796
+keys: R/S                                => 0.01782172
+keys: R/S                                => -0.00603319
+keys: R/S                                => 0.00051864
+# Inverse, column 5: k = column 5 of the identity matrix (the book says "of order 5";
+# Card 1/2 read again.
+load: 10a Simultaneous Equations in Six Unknowns (card 1).txt
+keys: f DSP DSP 2
+keys: 17 A
+keys: 34 R/S 170 R/S 748 R/S 3816.5 R/S 19669 R/S 0 R/S
+keys: 34 R/S 170 R/S                     => 102.00
+keys: 748 R/S 3816.5 R/S 19669 R/S 105325.625 R/S 0 R/S
+keys: 170 R/S 748 R/S 3816.5 R/S         => 484.50
+keys: 19669 R/S 105325.625 R/S 573286.75 R/S 0 R/S
+keys: 748 R/S 3816.5 R/S 19669 R/S 105325.625 R/S => 2180.25
+keys: 573286.75 R/S 3172438.532 R/S 0 R/S
+keys: 3816.5 R/S 19669 R/S 105325.625 R/S 573286.75 R/S 3172438.532 R/S
+# The run passes g MERGE and its PAUSE and stops (step 055): the book's steps 9-11.
+wait: 5
+keys: g #41
+card: 10b Simultaneous Equations in Six Unknowns (card 2).txt
+keys: f DSP DSP 4 R/S                    => 9447.7507
+keys: f DSP DSP 2 17757325.57 R/S 1 R/S
+keys: 19669 R/S 105325.625 R/S 573286.75 R/S 3172438.532 R/S 17757325.57 R/S f DSP DSP 3 100361561.9 R/S => 39365.555
+keys: f DSP DSP 2 0 R/S
+wait: 60
+# r: the book prints -.00381044 (row 1, column 5) but .00381044 at row 5, column 1; the inverse of
+# a symmetric matrix is symmetric, and a direct solve gives +0.0038104: a printed sign error,
+# kept as printed (this check fails).
+# Settled by that symmetry: +0.00381044 is checked.
+keys: f DSP DSP 8 A                      => 0.00381044
+keys: R/S                                => 0.02375172
+keys: R/S                                => -0.00859995
+keys: R/S                                => -0.00603319
+keys: R/S                                => 0.00264614
+keys: R/S                                => -0.00025403
+# Inverse, column 6: k = column 6 of the identity matrix (the book says "of order 5";
+# Card 1/2 read again.
+load: 10a Simultaneous Equations in Six Unknowns (card 1).txt
+keys: f DSP DSP 2
+keys: 17 A
+keys: 34 R/S 170 R/S 748 R/S 3816.5 R/S 19669 R/S 0 R/S
+keys: 34 R/S 170 R/S                     => 102.00
+keys: 748 R/S 3816.5 R/S 19669 R/S 105325.625 R/S 0 R/S
+keys: 170 R/S 748 R/S 3816.5 R/S         => 484.50
+keys: 19669 R/S 105325.625 R/S 573286.75 R/S 0 R/S
+keys: 748 R/S 3816.5 R/S 19669 R/S 105325.625 R/S => 2180.25
+keys: 573286.75 R/S 3172438.532 R/S 0 R/S
+keys: 3816.5 R/S 19669 R/S 105325.625 R/S 573286.75 R/S 3172438.532 R/S
+# The run passes g MERGE and its PAUSE and stops (step 055): the book's steps 9-11.
+wait: 5
+keys: g #41
+card: 10b Simultaneous Equations in Six Unknowns (card 2).txt
+keys: f DSP DSP 4 R/S                    => 9447.7507
+keys: f DSP DSP 2 17757325.57 R/S 0 R/S
+keys: 19669 R/S 105325.625 R/S 573286.75 R/S 3172438.532 R/S 17757325.57 R/S f DSP DSP 3 100361561.9 R/S => 39365.555
+keys: f DSP DSP 2 1 R/S
+wait: 60
+keys: f DSP DSP 8 A                      => -0.00057157
+keys: R/S                                => -0.00206822
+keys: R/S                                => 0.00095261
+keys: R/S                                => 0.00051864
+keys: R/S                                => -0.00025403
+keys: R/S                                => 0.00002540

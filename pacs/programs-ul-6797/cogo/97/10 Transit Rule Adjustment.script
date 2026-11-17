@@ -1,0 +1,42 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: COGO-Surveying, page 55 (PDF page 59), sample problem: part 1 traverse A-B-C-A (Fig. 1), part 2 closing error and precision ratio, part 3 adjusted traverse (Fig. 2) and area
+# SET STATUS: FIX 4 (keyed: FIX DSP 4). The results are also printed (PRTX); the steady display is checked.
+# At each distance stop the program shows 10^-9 (the User Instructions write 1.0000-09): too small for FIX 4, it shows in full, 1.000000000-09.
+keys: FIX DSP 4                => 0.0000
+# Part 1 (traverse)
+keys: 1 f D                    => 1.0000
+keys: 1030 ENTER 1515 A        => 180.0000
+keys: 25.1743 B                => 1.000000000-09
+keys: 215.5 R/S                => 1224.8374
+keys: E                        => 1607.0796
+keys: 89.1926 ENTER 4 f B      => 1.000000000-09
+keys: 323.73 R/S               => 1228.6574
+keys: E                        => 1283.3721
+keys: 49.2139 ENTER 2 f B      => 1.000000000-09
+keys: 304.5 R/S                => 1030.3387
+keys: E                        => 1514.4347
+# Part 2 (closing error, precision ratio)
+keys: 2 f D                    => 2.0000
+keys: 1030 ENTER 1515 C        => 1030.0000
+keys: E                        => 1515.0000
+keys: E                        => 120.5534
+keys: E                        => 0.6590
+keys: D                        => 1280.3425
+# Part 3 (adjust; the traverse is closed, so A is skipped). The book writes the closing point as 1030 and 1515; the display is FIX 4.
+keys: 3 f D                    => 3.0000
+keys: 25.1743 B                => 1.000000000-09
+keys: 215.5 R/S                => 1224.6712
+keys: E                        => 1607.1600
+keys: E                        => 25.2001
+keys: E                        => 215.3841
+keys: 89.1926 ENTER 4 f B      => 1.000000000-09
+keys: 323.73 R/S               => 1228.4879
+keys: E                        => 1283.7355
+keys: E                        => -89.1926
+keys: E                        => 323.4471
+keys: 49.2139 ENTER 2 f B      => 1.000000000-09
+keys: 304.5 R/S                => 1030.0000
+keys: E                        => 1515.0000
+keys: E                        => 130.3819
+keys: E                        => 304.7634
+keys: f E                      => 31656.5953

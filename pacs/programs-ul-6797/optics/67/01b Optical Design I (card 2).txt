@@ -1,0 +1,230 @@
+model: 67
+title: Optical Design I (card 2)
+source: HP-67/97 Users' Library Solutions: Optics, program 1 (book pages 1-8; PDF pages 5-12); card B, listing book pages 7-8 (PDF 11-12); key codes are HP-67
+# SET STATUS: flags 0-3 off, DEG, FIX 3.
+# Note: card 2 of 2 ("Optical Design IB"): read it after card 1 ("Optical Design IA") has run A, B, C and D (registers kept). E computes the two solutions (shows C3b); then A-D give the radii R1a-R4a and f a - f d the radii R1b-R4b (R/S after E steps through them in that order). Do not mix the a and b radii in one design.
+# The form writes P⇄S with a one-way arrow, "f P→S" or "f P←S" (both 31 42, the one P⇄S key); kept as printed.
+001  f LBL E  31 25 15
+002  RCL 6  34 06
+003  RCL A  34 11
+004  ×  71
+005  RCL D  34 14
+006  ×  71
+007  RCL 7  34 07
+008  RCL A  34 11
+009  g x²  32 54
+010  ×  71
+011  -  51
+012  f P→S  31 42  # as printed (a one-way arrow); 31 42 is the P⇄S key
+013  RCL 6  34 06
+014  RCL B  34 12
+015  ×  71
+016  RCL D  34 14
+017  ×  71
+018  +  61
+019  RCL 7  34 07
+020  RCL B  34 12
+021  g x²  32 54
+022  ×  71
+023  +  61
+024  RCL 4  34 04
+025  ÷  81
+026  RCL B  34 12
+027  ÷  81
+028  4  04
+029  ×  71
+030  STO C  33 13
+031  f P←S  31 42  # as printed (a one-way arrow); 31 42 is the P⇄S key
+032  RCL 3  34 03
+033  RCL A  34 11
+034  ×  71
+035  RCL 4  34 04
+036  RCL A  34 11
+037  ×  71
+038  g x²  32 54
+039  f P→S  31 42  # as printed (a one-way arrow); 31 42 is the P⇄S key
+040  RCL 3  34 03
+041  ×  71
+042  RCL B  34 12
+043  ×  71
+044  RCL B  34 12
+045  RCL 4  34 04
+046  ×  71
+047  g x²  32 54
+048  ÷  81
+049  +  61
+050  STO 8  33 08
+051  RCL 3  34 03
+052  RCL 1  34 01
+053  RCL B  34 12
+054  g x²  32 54
+055  ×  71
+056  RCL B  34 12
+057  ÷  81
+058  f P←S  31 42  # as printed (a one-way arrow); 31 42 is the P⇄S key
+059  h x⇄y  35 52
+060  RCL C  34 13
+061  ×  71
+062  2  02
+063  ×  71
+064  -  51
+065  RCL 4  34 04
+066  ×  71
+067  RCL A  34 11
+068  ×  71
+069  RCL 1  34 01
+070  RCL A  34 11
+071  g x²  32 54
+072  ×  71
+073  f x⇄y  35 52
+074  f P→S  31 42  # as printed (a one-way arrow); 31 42 is the P⇄S key
+075  RCL 4  34 04
+076  ÷  81
+077  +  61
+078  STO 9  33 09
+079  RCL 0  34 00
+080  RCL B  34 12
+081  g x²  32 54
+082  ×  71
+083  RCL 2  34 02
+084  RCL B  34 12
+085  ×  71
+086  RCL D  34 14
+087  ×  71
+088  +  61
+089  RCL 5  34 05
+090  RCL D  34 14
+091  g x²  32 54
+092  ×  71
+093  +  61
+094  RCL B  34 12
+095  ×  71
+096  RCL 1  34 01
+097  RCL B  34 12
+098  ×  71
+099  RCL 4  34 04
+100  RCL D  34 14
+101  ×  71
+102  +  61
+103  RCL C  34 13
+104  RCL 3  34 03
+105  ×  71
+106  -  51
+107  RCL C  34 13
+108  ×  71
+109  RCL B  34 12
+110  ×  71
+111  -  51
+112  f P←S  31 42  # as printed (a one-way arrow); 31 42 is the P⇄S key
+113  RCL 0  34 00
+114  RCL A  34 11
+115  3  03
+116  h yˣ  35 63
+117  ×  71
+118  +  61
+119  RCL 2  34 02
+120  RCL A  34 11
+121  g x²  32 54
+122  ×  71
+123  RCL D  34 14
+124  ×  71
+125  -  51
+126  RCL 5  34 05
+127  RCL A  34 11
+128  ×  71
+129  RCL D  34 14
+130  g x²  32 54
+131  ×  71
+132  +  61
+133  f P→S  31 42  # as printed (a one-way arrow); 31 42 is the P⇄S key
+134  RCL 8  34 08
+135  ×  71
+136  4  04
+137  ×  71
+138  CHS  42
+139  RCL 9  34 09
+140  g x²  32 54
+141  +  61
+142  f √x  31 54
+143  ENT↑  41
+144  CHS  42
+145  RCL 9  34 09
+146  -  51
+147  2  02
+148  ÷  81
+149  RCL 8  34 08
+150  ÷  81
+151  STO E  33 15
+152  h x⇄y  35 52
+153  RCL 9  34 09
+154  -  51
+155  2  02
+156  ÷  81
+157  RCL 8  34 08
+158  ÷  81
+159  h ST I  35 33
+160  RCL 4  34 04
+161  RCL B  34 12
+162  ×  71
+163  h 1/x  35 62
+164  f P←S  31 42  # as printed (a one-way arrow); 31 42 is the P⇄S key
+165  RCL 4  34 04
+166  ×  71
+167  RCL A  34 11
+168  ×  71
+169  ENT↑  41
+170  ENT↑  41
+171  RCL E  34 15
+172  ×  71
+173  CHS  42
+174  RCL C  34 13
+175  +  61
+176  STO 8  33 08
+177  h R↓  35 53
+178  h RC I  35 34
+179  ×  71
+180  CHS  42
+181  RCL C  34 13
+182  +  61
+183  STO 9  33 09
+184  R/S  84  # C3b
+185  f LBL A  31 25 11
+186  RCL A  34 11
+187  RCL E  34 15
+188  +  61
+189  h 1/x  35 62
+190  R/S  84  # R1a
+191  f LBL B  31 25 12
+192  RCL E  34 15
+193  h 1/x  35 62
+194  R/S  84  # R2a
+195  f LBL C  31 25 13
+196  RCL 8  34 08
+197  h 1/x  35 62
+198  R/S  84  # R3a
+199  f LBL D  31 25 14
+200  RCL 8  34 08
+201  RCL B  34 12
+202  -  51
+203  h 1/x  35 62
+204  R/S  84  # R4a
+205  g LBL a  32 25 11
+206  RCL A  34 11
+207  h RC I  35 34
+208  +  61
+209  h 1/x  35 62
+210  R/S  84  # R1b
+211  g LBL b  32 25 12
+212  h RC I  35 34
+213  h 1/x  35 62
+214  R/S  84  # R2b
+215  g LBL c  32 25 13
+216  RCL 9  34 09
+217  h 1/x  35 62
+218  R/S  84  # R3b
+219  g LBL d  32 25 14
+220  RCL 9  34 09
+221  RCL B  34 12
+222  -  51
+223  h 1/x  35 62
+224  R/S  84  # R4b

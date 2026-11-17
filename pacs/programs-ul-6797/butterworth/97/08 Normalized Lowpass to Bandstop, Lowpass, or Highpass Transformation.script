@@ -1,0 +1,112 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Butterworth and Chebyshev Filters, pages 67-68, 71 and 76 (PDF pages 73-74, 77 and 82), the lowpass, highpass and bandstop examples
+# The printer is set to MAN so the tape holds only the programs' output (the book's tapes,
+# printed in NORM, also have the keyed lines "4.000000 GSBA", "1183.301 GSBB" ...).
+# Each example first runs program 5 (Lowpass Normalized Coefficients), then loads this one
+# (registers kept). The headings (31., 32., 41. ...) are printed while the number is still
+# being entered, so they print as keyed, with no ***, as on the book's tapes.
+switch: 1 0
+# Lowpass (pages 67-68): Butterworth, n = 4; f-3dB = 1183.301 Hz, R = 1000 ohms; forms 1 and 2.
+load: 05 Butterworth and Chebyshev Lowpass Normalized Coefficients.txt
+keys: CLx f CHS FIX DSP 6      => 0.000000
+keys: 4 A f A
+print: 0.765367 ***
+print: 1.847759 ***
+print: 1.847759 ***
+print: 0.765367 ***
+wait: 5
+load: 08 Normalized Lowpass to Bandstop, Lowpass, or Highpass Transformation.txt
+# This program's SET STATUS: DEG and ENG 3.
+keys: CLx f ENTER ENG DSP 3    => 0.000 00
+keys: 1183.301 B 1000 C f A
+print: 31.
+print: 102.9-09 ***
+print: 248.5-03 ***
+print: 248.5-09 ***
+print: 102.9-03 ***
+wait: 5
+keys: f B
+print: 32.
+print: 102.9-03 ***
+print: 248.5-09 ***
+print: 248.5-03 ***
+print: 102.9-09 ***
+wait: 5
+# Highpass (page 71): Chebychev, n = 7, 1 dB; cutoff 54 MHz (B), R = 300 ohms; forms 1 (f c) and 2 (f d).
+load: 05 Butterworth and Chebyshev Lowpass Normalized Coefficients.txt
+keys: CLx f CHS FIX DSP 6      => 0.000000
+keys: 7 A 1 B
+# The tape's 1.017205 (the slashed 0 reads like a 6 at low resolution).
+print: 1.017205 ***
+print: 2.166557 ***
+print: 1.111509 ***
+print: 3.093642 ***
+print: 1.173521 ***
+print: 3.093642 ***
+print: 1.111509 ***
+print: 2.166557 ***
+wait: 5
+load: 08 Normalized Lowpass to Bandstop, Lowpass, or Highpass Transformation.txt
+keys: CLx f ENTER ENG DSP 3    => 0.000 00
+keys: 54 EEX 6 B 300 C f C
+print: 41.
+print: 408.1-09 ***
+print: 8.839-12 ***
+print: 285.8-09 ***
+# C4's first digit on the tape lacks its upper right dots and reads like a 6; the schematic on
+# the same page gives this capacitor as 8.37 pF, so it is 8.372-12.
+print: 8.372-12 ***
+print: 285.8-09 ***
+print: 8.839-12 ***
+print: 408.1-09 ***
+wait: 5
+keys: f D
+print: 42.
+print: 4.535-12 ***
+print: 795.5-09 ***
+print: 3.176-12 ***
+print: 753.5-09 ***
+print: 3.176-12 ***
+print: 795.5-09 ***
+print: 4.535-12 ***
+wait: 5
+# Bandstop (pages 75-76): Chebychev, n = 5, 1 dB; centre 63 MHz, bandwidth 6 MHz, R = 75 ohms;
+# forms 1 (D) and 2 (E). The tape's last line, "38.52-89", is retouched by hand on the page; it
+# reads 38.52-09, the value of L1 above it.
+load: 05 Butterworth and Chebyshev Lowpass Normalized Coefficients.txt
+keys: CLx f CHS FIX DSP 6      => 0.000000
+keys: 5 A 1 B
+print: 1.033815 ***
+print: 2.134882 ***
+print: 1.091107 ***
+print: 3.000923 ***
+print: 1.091107 ***
+print: 2.134882 ***
+wait: 5
+load: 08 Normalized Lowpass to Bandstop, Lowpass, or Highpass Transformation.txt
+keys: CLx f ENTER ENG DSP 3    => 0.000 00
+keys: 63 EEX 6 A 6 EEX 6 B 75 C D
+print: 21.
+print: 6.849-12 ***
+print: 931.9-09 ***
+print: 324.1-12 ***
+print: 19.69-09 ***
+print: 9.627-12 ***
+print: 662.9-09 ***
+print: 324.1-12 ***
+print: 19.69-09 ***
+print: 6.849-12 ***
+print: 931.9-09 ***
+wait: 5
+keys: E
+print: 22.
+print: 165.7-12 ***
+print: 38.52-09 ***
+print: 3.500-12 ***
+print: 1.823-06 ***
+print: 117.9-12 ***
+print: 54.15-09 ***
+print: 3.500-12 ***
+print: 1.823-06 ***
+print: 165.7-12 ***
+print: 38.52-09 ***

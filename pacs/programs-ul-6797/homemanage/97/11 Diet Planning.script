@@ -1,0 +1,19 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Home Management, page 67 (PDF page 71), sample problem: a man, 70 in., 170 lb., 35 years; sleeps 8 h, sits 4, stands 8, walks 3, exercises 1; wants to lose 10 lb. in 8 weeks
+keys: E                                => 0.00
+keys: f A                              => 0.00
+# The solution writes [f] [A] for "Set for English units" too; the user instructions
+# (page 68) give f D for English (flag 2 clear, as at power-on).
+keys: f D                              => 0.00
+# Basal metabolism, Cal./day (printed on the 97).
+keys: 70 ENTER 170 ENTER 35 A          => 1708.
+# C shows the activity number before each entry of hours; the last gives Cal./day to
+# maintain weight.
+keys: C                                => 0.
+keys: 8 R/S                            => 1.
+keys: 4 R/S                            => 2.
+keys: 8 R/S                            => 3.
+keys: 3 R/S                            => 4.
+keys: 1 R/S                            => 3484.
+# Diet: 8 weeks, -10 lb.
+keys: 8 ENTER 10 CHS D                 => 2859.

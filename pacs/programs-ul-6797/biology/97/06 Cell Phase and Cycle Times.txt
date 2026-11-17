@@ -1,0 +1,77 @@
+model: 97
+title: Cell Phase and Cycle Times
+source: HP-67/97 Users' Library Solutions: Biology, program 6 (book pages 26-30; PDF pages 30-34); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLA  21 11
+002  STO1  35 01
+003  +  -55
+004  STO2  35 02
+005  +  -55
+006  STO3  35 03
+007  +  -55
+008  STO4  35 04
+009  RTN  24
+010  *LBLa  21 16 11
+011  STO8  35 08
+012  X⇄Y  -41
+013  STO6  35 06
+014  RTN  24
+015  *LBLb  21 16 12
+016  LOG  16 32
+017  X⇄Y  -41
+018  LOG  16 32
+019  -  -45
+020  STO6  35 06
+021  R↓  -31
+022  2  02
+023  LOG  16 32
+024  ×  -35
+025  RCL6  36 06
+026  ÷  -24
+027  STO6  35 06
+028  RTN  24
+029  *LBL0  21 00
+030  RCL8  36 08
+031  ÷  -24
+032  1  01
+033  +  -55
+034  LOG  16 32
+035  2  02
+036  LOG  16 32
+037  ÷  -24
+038  RCL6  36 06
+039  ×  -35
+040  RTN  24
+041  *LBLB  21 12
+042  RCL3  36 03
+043  GSB0  23 00
+044  STO5  35 05
+045  RCL4  36 04
+046  GSB0  23 00
+047  STO7  35 07
+048  RCL5  36 05
+049  -  -45
+050  RTN  24
+051  *LBLC  21 13
+052  RCL2  36 02
+053  GSB0  23 00
+054  STO5  35 05
+055  RCL3  36 03
+056  GSB0  23 00
+057  RCL5  36 05
+058  -  -45
+059  RTN  24
+060  *LBLD  21 14
+061  RCL1  36 01
+062  GSB0  23 00
+063  STO5  35 05
+064  RCL2  36 02
+065  GSB0  23 00
+066  RCL5  36 05
+067  -  -45
+068  RTN  24
+069  *LBLE  21 15
+070  RCL1  36 01
+071  GSB0  23 00
+072  RTN  24
+073  R/S  51

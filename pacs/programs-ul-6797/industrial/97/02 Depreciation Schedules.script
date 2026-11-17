@@ -1,0 +1,56 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Industrial Engineering, pages 13-15 (PDF pages 17-19), examples 1 and 2, print mode off (each value stops with R/S)
+# Example 1 (page 13): SBV 375000, SAL 30000, LIFE 40; year 1 and year 15.
+keys: 375000 STO A 30000 STO B
+keys: 40 STO C 1 STO D
+# Straight line
+keys: f A                      => 1.00
+keys: R/S                      => 8625.00
+keys: R/S                      => 336375.00
+keys: R/S                      => 366375.00
+keys: R/S                      => 8625.00
+keys: 15 STO D f A             => 15.00
+keys: R/S                      => 8625.00
+keys: R/S                      => 215625.00
+keys: R/S                      => 245625.00
+keys: R/S                      => 129375.00
+# SOYD (pages 13-14)
+keys: 1 STO D f B              => 1.00
+keys: R/S                      => 16829.27
+keys: R/S                      => 328170.73
+keys: R/S                      => 358170.73
+keys: R/S                      => 16829.27
+keys: 15 STO D f B             => 15.00
+keys: R/S                      => 10939.02
+keys: R/S                      => 136737.80
+keys: R/S                      => 166737.80
+keys: R/S                      => 208262.20
+# Declining balance, factor 1.5 (page 14)
+keys: 1 STO D 1.5 STO E f C    => 1.00
+keys: R/S                      => 14062.50
+keys: R/S                      => 330937.50
+keys: R/S                      => 360937.50
+keys: R/S                      => 14062.50
+keys: 15 STO D f C             => 15.00
+keys: R/S                      => 8235.18
+keys: R/S                      => 181369.51
+keys: R/S                      => 211369.51
+keys: R/S                      => 163630.49
+# Example 2 (page 15): crossover point, the last declining balance year, then
+# straight line for the remaining 22 years.
+# f D runs 18 passes with a blank display (over a minute on the emulated 97).
+keys: f D
+wait: 120
+keys:                          => 18.00
+keys: R/S                      => 22.00
+keys: R/S                      => 188471.01
+keys: 18 STO D f C             => 18.00
+keys: R/S                      => 7343.03
+keys: R/S                      => 158471.01
+keys: R/S                      => 188471.01
+keys: R/S                      => 186528.99
+keys: 188471.01 STO A 22 STO C
+keys: 1 STO D f A              => 1.00
+keys: R/S                      => 7203.23
+keys: R/S                      => 151267.78
+keys: R/S                      => 181267.78

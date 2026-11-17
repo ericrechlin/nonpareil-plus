@@ -1,0 +1,24 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Control Systems, page 15 (PDF page 19), sample problem; option 3 from the user instructions, page 17 (PDF page 21)
+# F(s) = (8s³ - 1)/(s²(s² - 2)), rewritten (s³ - 0.125)/(s²(0.125s² - 0.25)): G 0, H 0, K -0.125,
+# N 2, L 0.125, M 0, P -0.25; F = 0.1 and 1.0 Hz.
+# Hand-written for the 67 (the W/PRGM switch and the codes shown differ from the 97).
+# Option 3 (s³ in the numerator), as page 17 gives it: GTO 1; in W/PRGM key RCL 8, x², - after the
+# LBL 1 at step 055 (H - ω² for H - Qω², Q = 1); back to RUN. (The solution on page 15 writes
+# "[g][DEL][g][DEL][RCL]8[√‾][x²][-]", HP-65 keystrokes: the 67/97 program has nothing to delete there.)
+keys: GTO 1                    => 0.00
+switch: 1 0
+keys: RCL 8                    => 056 34 08
+keys: g #54                    => 057 32 54
+keys: −                        => 058 51
+switch: 1 1
+keys: 0 ENTER 0 ENTER .125 CHS A          => 0.00
+keys: 2 ENTER .125 ENTER 0 ENTER .25 CHS B => 2.00
+# F = 0.1 Hz: gain in dB, volts/volt (R/S), phase in degrees (E).
+keys: .1 D                     => 7.42
+keys: R/S                      => 2.35
+keys: E                        => -116.74
+# F = 1.0 Hz.
+keys: 1 D                      => 1.67
+keys: R/S                      => 1.21
+keys: E                        => -90.03

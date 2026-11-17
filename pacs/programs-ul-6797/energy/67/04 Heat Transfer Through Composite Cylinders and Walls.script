@@ -1,0 +1,11 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Energy Conservation, program 4, page 20 (PDF page 26), examples 1 and 2; user instructions page 21 (PDF page 27)
+# Hand-written for the 67: RTN is h GTO (h RTN); the 97 script keys RTN.
+# Example 1: steel pipe (D 4 in., k 25) with 2 in. of asbestos (k 0.1) to 9 in.; h inside 1000, outside 5;
+# diameters in feet (inches / 12). The first A initializes and adds the inner surface.
+keys: 4 ENTER 12 ÷ 1000 A 5 ENTER 12 ÷ 25 B 9 ENTER 12 ÷ .1 B 9 ENTER 12 ÷ 5 A C   => 0.98
+keys: 115 ×                    => 112.44
+keys: 100 ×                    => 11244.20
+# Example 2: wall of 1 ft of brick (k 0.4) and 1 in. of wood (k 0.12), h 23 and 5. RTN first: the first E initializes.
+keys: h GTO 1 ENTER .4 E 1 ENTER 12 ÷ .12 E 23 D 5 D C   => 0.29
+keys: 70 ×                     => 20.36

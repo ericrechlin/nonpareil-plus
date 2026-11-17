@@ -1,0 +1,234 @@
+model: 97
+title: Income Tax Planning - I
+source: HP-67/97 Users' Library Solutions: Medical Practitioner, program 13 (book pages 58-64; PDF pages 64-70); key codes are HP-97 (the forms read "97 Program Listing I" and "II"; a printed tape listing). Not the listing of Home Management program 1 of the same title (an HP-67 listing, 200 steps): this one is 205 steps, with A at 038 and E at 106
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2 (page 64).
+# The LABELS box on page 64 gives label addresses (A 038, B 027, E 102, a 177, b 174, c 131, d 134, 0 001,
+# 1 025, 2 045, 3 040, 4 051, 5 064, 6 011, 7 071, 8 079, 9 058) that fit the 200-step Home Management
+# listing, not this one (here E is at 106, a at 181 ...); the listing's own steps are transcribed.
+# Note: the program reads a pair of tax table data cards (page 62). A starts the first load: it shows the
+# Note: card number asked for (1 or 2) in a MERGE/PAUSE loop until that card's data card is read; E reads
+# Note: the other card the same way when a tax amount needs it. Card 1 holds taxable amounts $1,000-39,999
+# Note: (married-joint; $1,000-19,999 separate or individual), card 2 the amounts above.
+# Data card 1, married-joint (page 62): R0 1.0401, R1 1.0001415, R2 2.0002916, R3 3.0004517,
+# R4 4.0006219, R5 8.0013822, R6 12.0022625, R7 16.0032628, R8 20.0043832, R9 24.0056636,
+# S0 28.0071039, S1 32.0086642, S2 36.0103445, S3 52000.
+# Data card 2, married-joint (page 62): R0 2.0402, R1 40.0121448, R2 44.0140650, R3 52.0180653,
+# R4 64.0244255, R5 76.0310258, R6 88.0379860, R7 100.0451862, R8 120.0575864, R9 140.0703866,
+# S0 160.0835868, S1 180.0971869, S2 200.1109870, S3 52000.
+# Data card 1, married-separate (page 62): R0 1.0201, R1 0., R2 0., R3 1.0001416, R4 2.0003119,
+# R5 4.0006922, R6 6.0011325, R7 8.0016328, R8 10.0021932, R9 12.0028336, S0 14.0035539,
+# S1 16.0043342, S2 18.0051745, S3 26000.
+# Data card 2, married-separate (page 62): R0 2.0202, R1 20.0060748, R2 22.0070350, R3 26.0090353,
+# R4 32.0122155, R5 38.0155158, R6 44.0189960, R7 50.0225962, R8 60.0287964, R9 70.0351966,
+# S0 80.0417968, S1 90.0485969, S2 100.0554970, S3 26000.
+# Data card 1, individual (page 62): R0 1.0201, R1 0., R2 0., R3 1.0001416, R4 2.0003119,
+# R5 4.0006921, R6 6.0011124, R7 8.0015925, R8 10.0020927, R9 12.0026329, S0 14.0032131,
+# S1 16.0038334, S2 18.0045136, S3 38000.
+# Data card 2, individual (page 62): R0 2.0202, R1 20.0052338, R2 22.0059940, R3 26.0075945,
+# R4 32.0102950, R5 38.0132955, R6 44.0165960, R7 50.0201962, R8 60.0263964, R9 70.0327966,
+# S0 80.0393968, S1 90.0461969, S2 100.0530970, S3 38000.
+001  *LBL0  21 00
+002  EEX  -23
+003  3  03
+004  ÷  -24
+005  STOE  35 15
+006  1  01
+007  X≤Y?  16 -35
+008  GTO6  22 06
+009  9  09
+010  R/S  51
+011  *LBL6  21 06
+012  RCLI  36 46
+013  FRC  16 44
+014  EEX  -23
+015  3  03
+016  ×  -35
+017  ENT↑  -21
+018  INT  16 34
+019  RCLE  36 15
+020  X⇄Y  -41
+021  X>Y?  16 -34
+022  GTO1  22 01
+023  2  02
+024  GTOB  22 12
+025  *LBL1  21 01
+026  1  01
+027  *LBLB  21 12
+028  R↑  16 -31
+029  FRC  16 44
+030  EEX  -23
+031  1  01
+032  ×  -35
+033  INT  16 34
+034  X=Y?  16 -33
+035  GTO5  22 05
+036  R↓  -31
+037  GTO3  22 03
+038  *LBLA  21 11
+039  SF2  16 21 02
+040  *LBL3  21 03
+041  RCL0  36 00
+042  ABS  16 31
+043  R↓  -31
+044  1  01
+045  3  03
+046  STOI  35 46
+047  X⇄Y  -41
+048  *LBL2  21 02
+049  MRG  16 -62
+050  PSE  16 51
+051  F3?  16 23 03
+052  GTO4  22 04
+053  GTO2  22 02
+054  *LBL4  21 04
+055  RCL0  36 00
+056  STOI  35 46
+057  LSTX  16 -63
+058  STO0  35 00
+059  R↓  -31
+060  INT  16 34
+061  X=Y?  16 -33
+062  GTO9  22 09
+063  R↓  -31
+064  GTO3  22 03
+065  *LBL9  21 09
+066  F2?  16 23 02
+067  RTN  24
+068  *LBL5  21 05
+069  RCLI  36 46
+070  FRC  16 44
+071  1  01
+072  2  02
+073  +  -55
+074  STOI  35 46
+075  *LBL7  21 07
+076  RCLE  36 15
+077  RCLi  36 45
+078  INT  16 34
+079  X≤Y?  16 -35
+080  GTO8  22 08
+081  DSZI  16 25 46
+082  GTO7  22 07
+083  *LBL8  21 08
+084  RCLi  36 45
+085  FRC  16 44
+086  EEX  -23
+087  5  05
+088  ×  -35
+089  ENT↑  -21
+090  INT  16 34
+091  EEX  -23
+092  1  01
+093  ×  -35
+094  X⇄Y  -41
+095  FRC  16 44
+096  RCLE  36 15
+097  RCLi  36 45
+098  INT  16 34
+099  -  -45
+100  EEX  -23
+101  3  03
+102  ×  -35
+103  ×  -35
+104  +  -55
+105  RTN  24
+106  *LBLE  21 15
+107  RCLB  36 12
+108  GSB0  23 00
+109  STO0  35 00
+110  5  05
+111  EEX  -23
+112  4  04
+113  RCLC  36 13
+114  X=0?  16 -43
+115  SF2  16 21 02
+116  X≤Y?  16 -35
+117  GTOc  22 16 13
+118  X⇄Y  -41
+119  4  04
+120  ÷  -24
+121  ST+0  35 -55 00
+122  2  02
+123  ×  -35
+124  RCLB  36 12
+125  +  -55
+126  GSB0  23 00
+127  ST-0  35 -45 00
+128  RCLB  36 12
+129  RCLC  36 13
+130  2  02
+131  ÷  -24
+132  +  -55
+133  GSB0  23 00
+134  GTOd  22 16 14
+135  *LBLc  21 16 13
+136  4  04
+137  ÷  -24
+138  *LBLd  21 16 14
+139  ST+0  35 -55 00
+140  RCL0  36 00
+141  F2?  16 23 02
+142  0  00
+143  STOA  35 11
+144  RCLB  36 12
+145  RCLC  36 13
+146  2  02
+147  ÷  -24
+148  +  -55
+149  RCLD  36 14
+150  X=0?  16 -43
+151  GTOb  22 16 12
+152  .  -62
+153  3  03
+154  ×  -35
+155  STOD  35 14
+156  -  -45
+157  3  03
+158  EEX  -23
+159  3  03
+160  X⇄Y  -41
+161  X≤Y?  16 -35
+162  GTOb  22 16 12
+163  5  05
+164  ÷  -24
+165  RCLD  36 14
+166  +  -55
+167  GSB0  23 00
+168  STO0  35 00
+169  RCLD  36 14
+170  GSB0  23 00
+171  RCL0  36 00
+172  X⇄Y  -41
+173  -  -45
+174  4  04
+175  ×  -35
+176  ST+0  35 -55 00
+177  GTOa  22 16 11
+178  *LBLb  21 16 12
+179  0  00
+180  STO0  35 00
+181  *LBLa  21 16 11
+182  RCL0  36 00
+183  P⇄S  16 -51
+184  STO4  35 04
+185  P⇄S  16 -51
+186  RCLD  36 14
+187  .  -62
+188  3  03
+189  ÷  -24
+190  STOD  35 14
+191  RCLB  36 12
+192  RCLC  36 13
+193  2  02
+194  ÷  -24
+195  +  -55
+196  GSB0  23 00
+197  3  03
+198  X⇄Y  -41
+199  RCLA  36 11
+200  P⇄S  16 -51
+201  RCL4  36 04
+202  P⇄S  16 -51
+203  PRST  16 -14
+204  RTN  24
+205  R/S  51

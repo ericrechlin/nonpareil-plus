@@ -1,0 +1,85 @@
+model: 97
+title: Shingle Estimate
+source: HP-67/97 Users' Library Solutions: Home Construction Estimating, program 5 (book pages 19-22; PDF pages 23-26); key codes are HP-97 (the form reads "97 Program Listing I")
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: store the labor rate with f B (b). Key ceiling area ENTER, rise ENTER, span, then A (pitch = rise/span, 1/4 is 1 ENTER 4).
+# Note: the totals (f A, printed by PRST on the 97) go on from the Lumber Estimate's registers R1-R3 when this card is read after it.
+001  *LBL0  21 00
+002  .  -62
+003  5  05
+004  +  -55
+005  INT  16 34
+006  RTN  24
+007  *LBLA  21 11
+008  R↑  16 -31
+009  R↑  16 -31
+010  X⇄Y  -41
+011  R↓  -31
+012  GSB0  23 00
+013  ENT↑  -21
+014  R↑  16 -31
+015  R↑  16 -31
+016  2  02
+017  ÷  -24
+018  ÷  -24
+019  TAN⁻¹  16 43
+020  COS  42
+021  ÷  -24
+022  GSB0  23 00
+023  ST+1  35 -55 01
+024  RTN  24
+025  *LBLB  21 12
+026  .  -62
+027  0  00
+028  3  03
+029  ×  -35
+030  .  -62
+031  5  05
+032  +  -55
+033  GSB0  23 00
+034  3  03
+035  ÷  -24
+036  STO4  35 04
+037  RTN  24
+038  *LBLC  21 13
+039  RCL4  36 04
+040  ×  -35
+041  GSB0  23 00
+042  ST+2  35 -55 02
+043  STO5  35 05
+044  RTN  24
+045  *LBLD  21 14
+046  RCL4  36 04
+047  ×  -35
+048  2  02
+049  ×  -35
+050  GSB0  23 00
+051  2  02
+052  ÷  -24
+053  R/S  51
+054  RCL0  36 00
+055  ×  -35
+056  GSB0  23 00
+057  ST+3  35 -55 03
+058  STO6  35 06
+059  RTN  24
+060  *LBLE  21 15
+061  RCL5  36 05
+062  RCL6  36 06
+063  +  -55
+064  RTN  24
+065  *LBLa  21 16 11
+066  RCL1  36 01
+067  RCL2  36 02
+068  ENT↑  -21
+069  ENT↑  -21
+070  RCL3  36 03
+071  +  -55
+072  RCL3  36 03
+073  X⇄Y  -41
+074  PRST  16 -14
+075  RTN  24
+076  *LBLb  21 16 12
+077  STO0  35 00
+078  RTN  24
+079  R/S  51

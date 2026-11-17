@@ -1,0 +1,15 @@
+model: 67
+# Hand-written for each model: P⇄S is f CHS on the 67 and f CLx on the 97.
+source: HP-67/97 Users' Library Solutions: Games, page 15 (PDF page 19), sample game: new seed .8573608925 (E), two rounds (A) and the pot (B)
+# The wheels are the book's data card (Registers table, page 18), keyed in here:
+# R4-R9, A-E, and 1 in S9 (through P⇄S, which is f CHS on the 67).
+keys: .5235425653 STO 4 .2525025252 STO 5 .1314153514 STO 6
+keys: .1635104154 STO 7 .2631342341 STO 8 .0345431343 STO 9
+keys: 10 STO A .1 CHS STO B .3 STO C 997 STO D .5284163 STO E
+keys: f CHS 1 STO 9 f CHS CLx    => 0.00
+keys: .8573608925 E            => 0.00
+# A shows the symbols one at a time in pauses (0.3, 0.31, 0.315) and stops on the last.
+keys: A                        => 0.315
+keys: B                        => -0.10
+keys: A                        => 0.165
+keys: B                        => 0.00

@@ -1,0 +1,143 @@
+model: 67
+title: Word Encoder
+source: HP-67/97 Users' Library Solutions: Games, program 5 (book pages 24-29; PDF pages 28-33); key codes are HP-67 (hand-lettered "67 Program Listing I" and "II")
+# SET STATUS: flags 0-3 off; DEG; FIX, n = 0.
+# Label d is the "error" label of the Labels table: it is not in the listing, so GTO f d stops with Error (the User Instructions name the step to look at).
+# Note: f e initializes (49 positions); A takes the number of letters (1 to 10), then each letter is keyed as the digit of its key on the alpha overlay (ABC on 1 ... YZ-blank on 9) followed by B (left letter), C (center) or D (right). E resets the word; f a writes the string (S0-S9) on a data card.
+001  f LBL A  31 25 11
+002  h F? 0  35 71 00
+003  h F? 2  35 71 02
+004  GTO f d  22 31 14
+005  h F? 1  35 71 01
+006  GTO f d  22 31 14
+007  STO 8  33 08
+008  h RC I  35 34
+009  STO 2  33 02
+010  RCL 5  34 05
+011  STO 3  33 03
+012  RCL 6  34 06
+013  STO 4  33 04
+014  CLX  44
+015  STO 7  33 07
+016  RCL 0  34 00
+017  RCL 8  34 08
+018  1  01
+019  g X>Y  32 81
+020  GTO f d  22 31 14
+021  +  61
+022  1  01
+023  2  02
+024  g X≤Y  32 71
+025  GTO f d  22 31 14
+026  h R↓  35 53
+027  -  51
+028  f X<0  31 71
+029  GTO 2  22 02
+030  STO 0  33 00
+031  RCL 8  34 08
+032  h SF 1  35 51 01
+033  GTO B  22 12
+034  f LBL D  31 25 14
+035  9  09
+036  +  61
+037  f LBL C  31 25 13
+038  9  09
+039  +  61
+040  f LBL B  31 25 12
+041  h F? 1  35 71 01
+042  h F? 2  35 71 02
+043  GTO f d  22 31 14
+044  RCL 5  34 05
+045  EEX  43
+046  2  02
+047  ×  71
+048  +  61
+049  STO 5  33 05
+050  1  01
+051  STO + 6  33 61 06
+052  RCL 6  34 06
+053  5  05
+054  g X≠Y  32 61
+055  GTO 0  22 00
+056  RCL 5  34 05
+057  EEX  43
+058  1  01
+059  0  00
+060  ÷  81
+061  STO (i)  33 24
+062  CLX  44
+063  STO 5  33 05
+064  STO 6  33 06
+065  f ISZ  31 34
+066  f LBL 0  31 25 00
+067  RCL 8  34 08
+068  RCL 7  34 07
+069  g X≠Y  32 61
+070  GTO 1  22 01
+071  h CF 1  35 61 01
+072  1  01
+073  STO + 1  33 61 01
+074  RCL 0  34 00
+075  g X≤Y  32 71
+076  GTO f a  22 31 11
+077  f -x-  31 84
+078  h RTN  35 22
+079  f LBL 1  31 25 01
+080  1  01
+081  STO + 7  33 61 07
+082  RCL 7  34 07
+083  h RTN  35 22
+084  f LBL E  31 25 15
+085  h F? 1  35 71 01
+086  h F? 2  35 71 02
+087  GTO f d  22 31 14
+088  CF 1  35 61 01
+089  RCL 2  34 02
+090  h ST I  35 33
+091  RCL 3  34 03
+092  STO 5  33 05
+093  RCL 4  34 04
+094  STO 6  33 06
+095  RCL 8  34 08
+096  1  01
+097  +  61
+098  STO + 0  33 61 00
+099  f LBL 2  31 25 02
+100  RCL 0  34 00
+101  f -x-  31 84
+102  h RTN  35 22
+103  g LBL a  32 25 11
+104  h F? 1  35 71 01
+105  GTO f d  22 31 14
+106  RCL 5  34 05
+107  RCL 6  34 06
+108  2  02
+109  ×  71
+110  g 10ˣ  32 53
+111  ÷  81
+112  STO (i)  33 24
+113  RCL 1  34 01
+114  f CL REG  31 43
+115  f P⇄S  31 42
+116  EEX  43
+117  2  02
+118  ÷  81
+119  STO + 0  33 61 00
+120  f W/DATA  31 41
+121  g LBL e  32 25 15
+122  h SF 0  35 51 00
+123  h CF 1  35 61 01
+124  h CF 2  35 61 02
+125  f CL REG  31 43
+126  f P⇄S  31 42
+127  f CL REG  31 43
+128  1  01
+129  STO 6  33 06
+130  1  01
+131  0  00
+132  h ST I  35 33
+133  4  04
+134  9  09
+135  STO 0  33 00
+136  f -x-  31 84
+137  h RTN  35 22

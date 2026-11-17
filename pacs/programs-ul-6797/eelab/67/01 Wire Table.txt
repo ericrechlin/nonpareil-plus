@@ -1,0 +1,109 @@
+model: 67
+title: Wire Table
+source: HP-67/97 Users' Library Solutions: EE (Lab), program 1 (book pages 1-4; PDF pages 5-8); key codes are HP-67 ("67 Program Listing")
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: copper resistivity is in steps 007-011 (10575 ohm-c.m./1000 ft) and 052-057 (10.575 per foot); change both for another metal (page 1).
+001  f LBL A  31 25 11
+002  DSP 0  23 00
+003  STO A  33 11
+004  h RTN  35 22
+005  f LBL B  31 25 12
+006  DSP 4  23 04
+007  1  01
+008  0  00
+009  5  05
+010  7  07
+011  5  05
+012  f GSB 1  31 22 01
+013  ÷  81
+014  h RTN  35 22
+015  f LBL C  31 25 13
+016  DSP 1  23 01
+017  f GSB 1  31 22 01
+018  h RTN  35 22
+019  f LBL D  31 25 14
+020  DSP 1  23 01
+021  f GSB 1  31 22 01
+022  f √x  31 54
+023  h RTN  35 22
+024  f LBL 1  31 25 01
+025  .  83
+026  7  07
+027  9  09
+028  3  03
+029  0  00
+030  6  06
+031  RCL A  34 11
+032  h yˣ  35 63
+033  1  01
+034  0  00
+035  5  05
+036  5  05
+037  3  03
+038  0  00
+039  ×  71
+040  h RTN  35 22
+041  g LBL b  32 25 12
+042  DSP 4  23 04
+043  STO B  33 12
+044  h RTN  35 22
+045  f LBL E  31 25 15
+046  DSP 1  23 01
+047  STO E  33 15
+048  h RTN  35 22
+049  g LBL a  32 25 11
+050  h F? 2  35 71 02
+051  GTO 3  22 03
+052  1  01
+053  0  00
+054  .  83
+055  5  05
+056  7  07
+057  5  05
+058  RCL E  34 15
+059  ×  71
+060  RCL B  34 12
+061  ÷  81
+062  f LBL 2  31 25 02
+063  f LOG  31 53
+064  1  01
+065  0  00
+066  5  05
+067  5  05
+068  3  03
+069  0  00
+070  f LOG  31 53
+071  -  51
+072  .  83
+073  7  07
+074  9  09
+075  3  03
+076  0  00
+077  6  06
+078  f LOG  31 53
+079  ÷  81
+080  f INT  31 83
+081  DSP 0  23 00
+082  h RTN  35 22
+083  g LBL c  32 25 13
+084  DSP 2  23 02
+085  STO C  33 13
+086  h SF 2  35 51 02
+087  h RTN  35 22
+088  g LBL d  32 25 14
+089  DSP 2  23 02
+090  STO D  33 14  # KEY CODE printed "33 15" (STO E); KEY ENTRY STO D, the RCL D at step 095 and the register box (D Iamps) settle 33 14 (with 33 15 f d would overwrite the length in E and C would multiply by an empty D)
+091  h SF 2  35 51 02
+092  h RTN  35 22
+093  f LBL 3  31 25 03
+094  RCL C  34 13
+095  RCL D  34 14
+096  ×  71
+097  GTO 2  22 02
+098  g LBL e  32 25 15
+099  f CL REG  31 43
+100  f P⇄S  31 42
+101  f CL REG  31 43
+102  0  00
+103  h RTN  35 22
+104  R/S  84

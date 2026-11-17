@@ -1,0 +1,185 @@
+model: 67
+title: Astro 2 - Moon's Ascending Node, Nutation, and SVP
+source: HP-67/97 Users' Library Solutions: Astrology, program 2 (book pages 6-10; PDF pages 10-14); key codes are HP-67 (the form reads "67 Program Listing", handwritten)
+# SET STATUS: flag 2 on, flags 0, 1, 3 off, DEG, FIX 4.
+# Note: run Astro 1 (program 1) first, then load this program: it uses the registers Astro 1 leaves (T in A, the mean obliquity in B).
+# Note: flag 2 on lets E (correct the obliquity for nutation) run once; h F? 2 clears it, and a second E goes to the error routine (LBL 3: 0 ÷).
+# KEY ENTRY "↑" is ENTER↑ (41), as the form writes it.
+001  f LBL A  31 25 11
+002  7  07
+003  .  83
+004  4  04
+005  8  08
+006  RCL A  34 11
+007  ×  71
+008  6  06
+009  9  09
+010  6  06
+011  2  02
+012  9  09
+013  1  01
+014  1  01
+015  .  83
+016  2  02
+017  3  03
+018  -  51
+019  RCL A  34 11
+020  ×  71
+021  9  09
+022  3  03
+023  3  03
+024  0  00
+025  5  05
+026  9  09
+027  .  83
+028  7  07
+029  9  09
+030  +  61
+031  3  03
+032  6  06
+033  0  00
+034  0  00
+035  STO 3  33 03
+036  ÷  81
+037  3  03
+038  6  06
+039  0  00
+040  STO 4  33 04
+041  ÷  81
+042  g FRAC  32 83
+043  RCL 4  34 04
+044  ×  71
+045  0  00
+046  g x≤y  32 71
+047  GTO 1  22 01
+048  RCL 4  34 04
+049  +  61
+050  f LBL 1  31 25 01
+051  +  61
+052  STO 1  33 01
+053  2  02
+054  5  05
+055  9  09
+056  2  02
+057  0  00
+058  5  05
+059  5  05
+060  3  03
+061  6  06
+062  RCL A  34 11
+063  ×  71
+064  2  02
+065  0  00
+066  1  01
+067  3  03
+068  8  08
+069  1  01
+070  6  06
+071  +  61
+072  RCL 3  34 03
+073  ÷  81
+074  STO 2  33 02
+075  f COS  31 63
+076  .  83
+077  5  05
+078  5  05
+079  ×  71
+080  RCL 1  34 01
+081  f COS  31 63
+082  9  09
+083  .  83
+084  2  02
+085  1  01
+086  ×  71
+087  +  61
+088  RCL 3  34 03
+089  ÷  81
+090  STO 5  33 05
+091  1  01
+092  7  07
+093  .  83
+094  2  02
+095  3  03
+096  RCL 1  34 01
+097  f SIN  31 62
+098  ×  71
+099  1  01
+100  .  83
+101  2  02
+102  7  07
+103  RCL 2  34 02
+104  f SIN  31 62
+105  ×  71
+106  +  61
+107  1  01
+108  .  83
+109  1  01
+110  1  01
+111  RCL A  34 11
+112  ×  71
+113  5  05
+114  0  00
+115  2  02
+116  5  05
+117  .  83
+118  6  06
+119  4  04
+120  +  61
+121  RCL A  34 11
+122  ×  71
+123  -  51
+124  8  08
+125  4  04
+126  0  00
+127  3  03
+128  8  08
+129  .  83
+130  2  02
+131  7  07
+132  -  51
+133  RCL 3  34 03
+134  ÷  81
+135  STO E  33 15
+136  f LBL C  31 25 13
+137  RCL 1  34 01
+138  g →HMS  32 74
+139  R/S  84
+140  ↑  41
+141  ↑  41
+142  3  03
+143  0  00
+144  ÷  81
+145  f INT  31 83
+146  1  01
+147  +  61
+148  R/S  84
+149  1  01
+150  -  51
+151  3  03
+152  0  00
+153  ×  71
+154  -  51
+155  R/S  84
+156  RCL E  34 15
+157  3  03
+158  0  00
+159  +  61
+160  g →HMS  32 74
+161  R/S  84
+162  GTO C  22 13
+163  f LBL 3  31 25 03
+164  0  00
+165  ÷  81
+166  GTO 3  22 03
+167  g LBL E  32 25 15
+168  h F? 2  35 71 02
+169  GTO 4  22 04
+170  GTO 3  22 03
+171  f LBL 4  31 25 04
+172  RCL B  34 12
+173  RCL 5  34 05
+174  +  61
+175  STO B  33 12
+176  →HMS  32 74
+177  R/S  84
+178  R/S  84  # KEY ENTRY blank on the form, KEY CODE 84 (R/S) only; written as R/S from the code (after the R/S at 177, never reached)

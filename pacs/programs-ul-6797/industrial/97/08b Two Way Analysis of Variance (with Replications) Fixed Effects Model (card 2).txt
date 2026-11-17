@@ -1,0 +1,109 @@
+model: 97
+title: Two Way Analysis of Variance (with Replications) Fixed Effects Model (card 2)
+source: HP-67/97 Users' Library Solutions: Industrial Engineering, program 8 card 2 (book pages 51-56, listing 56; PDF pages 55-60, listing 60); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: not printed on the card 2 form.
+# Note: card 2 of 2: read it during the PAUSE that ends card 1's C (08a, step 224); it runs from
+# Note: step 001 and prints SS int, SS error, the df, MS, F and omega^2 values (DSP 4).
+001  RCL7  36 07
+002  PRTX  -14
+003  RCLD  36 14
+004  PRTX  -14
+005  SPC  16 -11
+006  RCLC  36 13
+007  1  01
+008  -  -45
+009  STOC  35 13
+010  PRTX  -14
+011  ST÷9  35 -24 09
+012  RCLB  36 12
+013  1  01
+014  -  -45
+015  STOB  35 12
+016  PRTX  -14
+017  ST÷8  35 -24 08
+018  RCLB  36 12
+019  RCLC  36 13
+020  ×  -35
+021  STOI  35 46
+022  PRTX  -14
+023  ST÷7  35 -24 07
+024  RCLA  36 11
+025  RCLB  36 12
+026  -  -45
+027  RCLC  36 13
+028  -  -45
+029  RCLI  36 46
+030  -  -45
+031  1  01
+032  -  -45
+033  PRTX  -14
+034  RCLD  36 14
+035  X⇄Y  -41
+036  ÷  -24
+037  STOD  35 14
+038  SPC  16 -11
+039  RCL9  36 09
+040  PRTX  -14
+041  RCL8  36 08
+042  PRTX  -14
+043  RCL7  36 07
+044  PRTX  -14
+045  RCLD  36 14
+046  PRTX  -14
+047  SPC  16 -11
+048  9  09
+049  STOI  35 46
+050  *LBL7  21 07
+051  RCLi  36 45
+052  RCLD  36 14
+053  ÷  -24
+054  PRTX  -14
+055  DSZI  16 25 46
+056  RCLI  36 46
+057  6  06
+058  X≠Y?  16 -32
+059  GTO7  22 07
+060  SPC  16 -11
+061  DSP4  -63 04
+062  RCLC  36 13
+063  RCL9  36 09
+064  ×  -35
+065  RCLC  36 13
+066  RCLD  36 14
+067  ×  -35
+068  -  -45
+069  RCLD  36 14
+070  RCLE  36 15
+071  +  -55
+072  ÷  -24
+073  PRTX  -14
+074  RCLB  36 12
+075  RCL8  36 08
+076  ×  -35
+077  RCLB  36 12
+078  RCLD  36 14
+079  ×  -35
+080  -  -45
+081  RCLD  36 14
+082  RCLE  36 15
+083  +  -55
+084  ÷  -24
+085  PRTX  -14
+086  RCLB  36 12
+087  RCLC  36 13
+088  ×  -35
+089  RCL7  36 07
+090  ×  -35
+091  RCLB  36 12
+092  RCLC  36 13
+093  ×  -35
+094  RCLD  36 14
+095  ×  -35
+096  -  -45
+097  RCLD  36 14
+098  RCLE  36 15
+099  +  -55
+100  ÷  -24
+101  PRTX  -14
+102  RTN  24
+103  R/S  51

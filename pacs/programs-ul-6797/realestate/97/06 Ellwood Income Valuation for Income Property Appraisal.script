@@ -1,0 +1,12 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Real Estate Investment, page 26 (PDF page 30), sample problem: n1 19, i1 .102, i2 .063, delta .80, alpha -.10, AAI 10,000, 5-year horizon
+# The book gives the factor 9.1043, the value $91,043 and the Ellwood coefficient .109838765;
+# the script sets DSP 4, DSP 0 and DSP 9 to see those digits (the form's status is FIX 2).
+keys: .80 ENTER .102 ENTER 19 A => 0.80
+keys: -.10 ENTER 5 B           => 0.90
+keys: DSP 4
+keys: .063 C                   => 9.1043
+keys: 10000 ×
+keys: DSP 0                    => 91043.
+keys: DSP 9
+keys: E                        => 0.109838765

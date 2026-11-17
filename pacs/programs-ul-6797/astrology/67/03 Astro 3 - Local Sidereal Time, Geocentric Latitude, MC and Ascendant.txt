@@ -1,0 +1,121 @@
+model: 67
+title: Astro 3 - Local Sidereal Time, Geocentric Latitude, MC and Ascendant
+source: HP-67/97 Users' Library Solutions: Astrology, program 3 (book pages 11-15; PDF pages 15-19); key codes are HP-67 (the form reads "67 Program Listing", handwritten)
+# SET STATUS: flags 0 and 2 on, flags 1 and 3 off, DEG, n = 4 (the FIX box is not ticked; the example shows FIX 4).
+# Note: run Astro 1 and Astro 2 (programs 1 and 2) first, then load this program: it uses the registers they leave (T in A, the obliquity in B, the sidereal time and its angle in C and D, SVP in E).
+# Note: flag 0 on is tropical (the default; f a sets it), off is sidereal (f e). Flag 2 on makes the first A or B copy C and D to registers 8 and 9 (LBL 1).
+# Note: the program has no LBL 0: GTO 0 ends a routine with "Error" on purpose (the LABELS box marks 0 "Error").
+# KEY ENTRY "↑" is ENTER↑ (41), "H←" is HMS→ (31 74) and "R←" is →R (31 72), as the form writes them.
+001  f LBL 1  31 25 01
+002  RCL C  34 13
+003  STO 8  33 08
+004  RCL D  34 14
+005  STO 9  33 09
+006  h π  35 73
+007  STO 0  33 00
+008  h R↑  35 54
+009  h RTN  35 22
+010  f LBL 3  31 25 03
+011  0  00
+012  g x≤y  32 71
+013  GTO 4  22 04
+014  3  03
+015  6  06
+016  0  00
+017  +  61
+018  f LBL 4  31 25 04
+019  +  61
+020  h RTN  35 22
+021  f LBL A  31 25 11
+022  h F? 2  35 71 02
+023  f GSB 1  31 22 01
+024  f H←  31 74
+025  RCL 9  34 09
+026  +  61
+027  f GSB 3  31 22 03
+028  STO D  33 14
+029  1  01
+030  5  05
+031  ÷  81
+032  g →HMS  32 74
+033  R/S  84
+034  GTO 0  22 00
+035  f LBL B  31 25 12
+036  h F? 2  35 71 02
+037  f GSB 1  31 22 01
+038  f H←  31 74
+039  STO C  33 13
+040  h LST X  35 82
+041  R/S  84
+042  RCL C  34 13
+043  f TAN  31 64
+044  .  83
+045  9  09
+046  9  09
+047  3  03
+048  3  03
+049  0  00
+050  5  05
+051  ×  71
+052  g TAN⁻¹  32 64
+053  STO C  33 13
+054  g →HMS  32 74
+055  R/S  84
+056  GTO 0  22 00
+057  f LBL C  31 25 13
+058  RCL D  34 14
+059  1  01
+060  f R←  31 72
+061  RCL B  34 12
+062  f COS  31 63
+063  ×  71
+064  GTO 5  22 05
+065  f LBL D  31 25 14
+066  RCL D  34 14
+067  1  01
+068  f R←  31 72
+069  RCL B  34 12
+070  1  01
+071  f R←  31 72
+072  h R↑  35 54
+073  ×  71
+074  h x≷y  35 52
+075  RCL C  34 13
+076  f TAN  31 64
+077  ×  71
+078  +  61
+079  CHS  42
+080  f LBL 5  31 25 05
+081  g →P  32 72
+082  h x≷y  35 52
+083  RCL E  34 15
+084  h F? 0  35 71 00
+085  CL X  44
+086  +  61
+087  f GSB 3  31 22 03
+088  g →HMS  32 74
+089  R/S  84
+090  ↑  41
+091  ↑  41
+092  3  03
+093  0  00
+094  ÷  81
+095  f INT  31 83
+096  1  01
+097  +  61
+098  R/S  84
+099  1  01
+100  -  51
+101  3  03
+102  0  00
+103  ×  71
+104  -  51
+105  R/S  84
+106  GTO 0  22 00
+107  g LBL A  32 25 11
+108  h SF 0  35 51 00
+109  R/S  84
+110  GTO 0  22 00
+111  g LBL E  32 25 15
+112  h CF 0  35 61 00
+113  R/S  84

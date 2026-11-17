@@ -1,0 +1,115 @@
+model: 97
+title: Strata Thickness
+source: HP-67/97 Users' Library Solutions: Earth Sciences, program 8 (book pages 29-33; PDF pages 35-39); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2 (User Instructions, page 32).
+# Note: angles are entered as D.MS (DD.MMSS).
+001  *LBLA  21 11
+002  STO2  35 02
+003  R↓  -31
+004  STO1  35 01
+005  CLX  -51
+006  STO3  35 03
+007  GSB0  23 00
+008  PRTX  -14
+009  RTN  24
+010  *LBL0  21 00
+011  RCL2  36 02
+012  HMS→  16 36
+013  ENT↑  -21
+014  SIN  41
+015  STO5  35 05
+016  R↓  -31
+017  COS  42
+018  STO6  35 06
+019  RCL3  36 03
+020  HMS→  16 36
+021  ENT↑  -21
+022  SIN  41
+023  STO7  35 07
+024  R↓  -31
+025  COS  42
+026  STO8  35 08
+027  RCL1  36 01
+028  RCL5  36 05
+029  ×  -35
+030  RTN  24
+031  *LBLB  21 12  # the tape is faint: the letter reads like E; the code 21 12 and the label card (t2 on B) settle B
+032  STO3  35 03
+033  R↓  -31
+034  STO2  35 02
+035  R↓  -31
+036  STO1  35 01
+037  RCL2  36 02
+038  RCL3  36 03
+039  HMS+  16 -55
+040  HMS→  16 36
+041  SIN  41
+042  RCL1  36 01
+043  ×  -35
+044  PRTX  -14
+045  RTN  24
+046  *LBLC  21 13
+047  STO3  35 03
+048  R↓  -31
+049  STO2  35 02
+050  R↓  -31
+051  STO1  35 01
+052  RCL2  36 02
+053  RCL3  36 03
+054  CHS  -22
+055  HMS+  16 -55
+056  HMS→  16 36
+057  SIN  41
+058  RCL1  36 01
+059  ×  -35
+060  PRTX  -14
+061  RTN  24
+062  *LBLD  21 14
+063  STO4  35 04
+064  R↓  -31
+065  STO3  35 03
+066  R↓  -31
+067  STO2  35 02
+068  R↓  -31
+069  STO1  35 01
+070  GSB0  23 00
+071  RCL5  36 05
+072  RCL8  36 08
+073  ×  -35
+074  RCL4  36 04
+075  HMS→  16 36
+076  SIN  41
+077  ×  -35
+078  RCL6  36 06
+079  RCL7  36 07
+080  ×  -35
+081  +  -55
+082  RCL1  36 01
+083  ×  -35
+084  PRTX  -14
+085  RTN  24
+086  *LBLE  21 15
+087  STO4  35 04
+088  R↓  -31
+089  STO3  35 03
+090  R↓  -31
+091  STO2  35 02
+092  R↓  -31
+093  STO1  35 01
+094  GSB0  23 00
+095  RCL5  36 05
+096  RCL8  36 08
+097  ×  -35
+098  RCL4  36 04
+099  HMS→  16 36
+100  SIN  41
+101  ×  -35
+102  RCL6  36 06
+103  RCL7  36 07
+104  ×  -35
+105  -  -45
+106  RCL1  36 01
+107  ×  -35
+108  PRTX  -14
+109  RTN  24
+110  R/S  51

@@ -1,0 +1,168 @@
+model: 67
+title: Single-Stage Equilibrium Calculation
+source: HP-67/97 Users' Library Solutions: Chemistry, program 12 (book pages 59-63; PDF pages 63-67); key codes are HP-67 (the form reads "67 Program Listing", typed)
+# The Program Description I title reads "Single Stage Equilibrium Flash Calculation".
+# The form writes some keys without their prefix ("STO D", "RCL (i)", "GTO 0" ...) and × as the letter "X"; the KEY CODE
+# column decides. "h ST I" and "h RC I" are the 67's STO I / RCL I keys.
+# SET STATUS: flags 0-3 off, DEG, FIX 5.
+# Note: f A toggles the pause mode (flag 1): 1.00 shows f(V/F) at each trial of C, 0.00 does not.
+001  f LBL A  31 25 11
+002  1  01
+003  -  51
+004  h ST I  35 33  # the 67's h STI key (STO I), as the form writes it
+005  STO D  33 14
+006  1  01
+007  +  61
+008  h RTN  35 22
+009  f LBL B  31 25 12
+010  STO (i)  33 24
+011  h x≷y  35 52
+012  f P≷S  31 42
+013  STO (i)  33 24
+014  f P≷S  31 42
+015  f DSZ  31 33
+016  GTO 0  22 00
+017  f LBL 0  31 25 00
+018  h RC I  35 34  # the 67's h RCI key (RCL I), as the form writes it
+019  1  01
+020  +  61
+021  h RTN  35 22
+022  g LBL c  32 25 13
+023  STO A  33 11
+024  RCL D  34 14
+025  h ST I  35 33  # the 67's h STI key (STO I), as the form writes it
+026  0  00
+027  STO E  33 15
+028  f LBL 6  31 25 06
+029  f GSB 1  31 22 01
+030  f DSZ  31 33
+031  GTO 6  22 06
+032  f GSB 1  31 22 01
+033  RCL E  34 15
+034  h RTN  35 22
+035  f LBL 1  31 25 01
+036  RCL A  34 11
+037  RCL (i)  34 24
+038  1  01
+039  -  51
+040  ×  71  # the typed form writes × as "X"
+041  1  01
+042  +  61
+043  h F0?  35 71 00
+044  g x²  32 54
+045  RCL (i)  34 24
+046  f P≷S  31 42
+047  RCL (i)  34 24
+048  h x≷y  35 52
+049  1  01
+050  -  51
+051  h F0?  35 71 00
+052  g x²  32 54
+053  ×  71  # the typed form writes × as "X"
+054  h x≷y  35 52
+055  ÷  81
+056  f P≷S  31 42
+057  RCL E  34 15
+058  +  61
+059  STO E  33 15
+060  h RTN  35 22
+061  f LBL 2  31 25 02
+062  RCL A  34 11
+063  h SF 0  35 51 00
+064  g GSB c  32 22 13
+065  CHS  42
+066  h CF 0  35 61 00
+067  h RTN  35 22
+068  f LBL C  31 25 13
+069  STO A  33 11
+070  h ABS  35 64
+071  g FRAC  32 83
+072  g GSB c  32 22 13
+073  STO C  33 13
+074  h F1?  35 71 01  # KEY CODE printed "35 71 00" (F0?); KEY ENTRY "h F1?" and the program settle 35 71 01: f A (LBL a, steps 151-160) toggles the pause mode in flag 1 ("PAUSE?"), and flag 0 is always clear here (LBL 2 clears it at step 066), so F0? would never pause. The example (pause mode off) runs the same either way
+075  h PAUSE  35 72
+076  h ABS  35 64
+077  EEX  43
+078  6  06
+079  CHS  42
+080  g x>y  32 81
+081  GTO 4  22 04
+082  f GSB 2  31 22 02
+083  RCL C  34 13
+084  h x≷y  35 52
+085  ÷  81
+086  RCL A  34 11
+087  h x≷y  35 52
+088  -  51
+089  GTO C  22 13
+090  f LBL 4  31 25 04
+091  RCL A  34 11
+092  h RTN  35 22
+093  f LBL D  31 25 14
+094  f GSB E  31 22 15
+095  RCL D  34 14
+096  h ST I  35 33  # the 67's h STI key (STO I), as the form writes it
+097  f LBL 7  31 25 07
+098  f GSB 5  31 22 05
+099  f DSZ  31 33
+100  GTO 7  22 07
+101  f GSB 5  31 22 05
+102  h RTN  35 22
+103  f LBL 5  31 25 05
+104  RCL (i)  34 24
+105  RCL E  34 15
+106  ×  71  # the typed form writes × as "X"
+107  1  01
+108  +  61
+109  RCL E  34 15
+110  1  01
+111  +  61
+112  h x≷y  35 52
+113  ÷  81
+114  f P≷S  31 42
+115  RCL (i)  34 24
+116  ×  71  # the typed form writes × as "X"
+117  f -x-  31 84
+118  RCL (i)  34 24
+119  1  01
+120  RCL E  34 15
+121  h 1/x  35 62
+122  +  61
+123  ×  71  # the typed form writes × as "X"
+124  RCL E  34 15
+125  h 1/x  35 62
+126  f P≷S  31 42
+127  RCL (i)  34 24
+128  ÷  81
+129  1  01
+130  +  61
+131  ÷  81
+132  f -x-  31 84
+133  h RTN  35 22
+134  f LBL E  31 25 15
+135  RCL A  34 11
+136  1  01
+137  RCL A  34 11
+138  -  51
+139  ÷  81
+140  STO E  33 15
+141  h RTN  35 22
+142  g LBL e  32 25 15
+143  ENTER↑  41
+144  ENTER↑  41
+145  RCL A  34 11
+146  ×  71  # the typed form writes × as "X"
+147  f -x-  31 84
+148  -  51
+149  f -x-  31 84
+150  h RTN  35 22
+151  g LBL a  32 25 11
+152  h F1?  35 71 01
+153  GTO 8  22 08
+154  h SF 1  35 51 01
+155  1  01
+156  h RTN  35 22
+157  f LBL 8  31 25 08
+158  0  00
+159  h CF 1  35 61 01
+160  h RTN  35 22

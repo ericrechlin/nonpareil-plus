@@ -1,0 +1,58 @@
+model: 97
+title: Diversity and Equitability Indices
+source: HP-67/97 Users' Library Solutions: Biology, program 3 (book pages 11-14; PDF pages 15-18); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLA  21 11
+002  CLRG  16 -53
+003  RTN  24
+004  *LBLB  21 12
+005  STO6  35 06
+006  ST+2  35 -55 02
+007  LOG  16 32
+008  RCL6  36 06
+009  ×  -35
+010  ST+3  35 -55 03
+011  1  01
+012  ST+9  35 -55 09
+013  RCL9  36 09
+014  RTN  24
+015  *LBLD  21 14
+016  RCL3  36 03
+017  RCL2  36 02
+018  ÷  -24
+019  STO4  35 04
+020  RCL2  36 02
+021  LOG  16 32
+022  RCL4  36 04
+023  -  -45
+024  3  03
+025  .  -62
+026  3  03
+027  2  02
+028  1  01
+029  9  09
+030  STO1  35 01
+031  ×  -35
+032  RTN  24
+033  *LBLE  21 15
+034  STO7  35 07
+035  RCL2  36 02
+036  LOG  16 32
+037  RCL1  36 01
+038  ×  -35
+039  STO8  35 08  # the code prints faintly (like "35 06"); 08 from KEY ENTRY STO8 and step 041 RCL8 (250 dpi)
+040  RCL7  36 07
+041  RCL8  36 08
+042  ÷  -24
+043  RTN  24
+044  *LBLC  21 13
+045  STO6  35 06
+046  ST-2  35 -45 02
+047  LOG  16 32
+048  RCL6  36 06
+049  ×  -35
+050  ST-3  35 -45 03
+051  1  01
+052  ST-9  35 -45 09
+053  RTN  24
+054  R/S  51

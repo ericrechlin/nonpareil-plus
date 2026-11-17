@@ -1,0 +1,31 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Butterworth and Chebyshev Filters, page 2 (PDF page 8), sample problems 1-3: Amax = 5 dB at 1 k rad/sec, Amin = 45 dB at 4.85 k rad/sec
+# hand-written: RAD, FIX and x≷y (h 7) are keyed differently on the 67.
+# SET STATUS: RAD (keyed: h RAD, h CHS on the 67); FIX 2 is the power-on setting.
+keys: h CHS                    => 0.00
+# 1) n = 4
+keys: 5 ENTER 1000 ENTER 45 ENTER 4850 A => 4.00
+# 2) A(w) in dB; the book gives four decimals, so DSP 4 is keyed for these.
+keys: f DSP DSP 4              => 4.0000
+keys: 700 B                    => 0.5102
+keys: 800 B                    => 1.3442
+keys: 900 B                    => 2.8573
+keys: 1000 B                   => 5.0000
+keys: 1100 B                   => 7.5090
+keys: 1200 B                   => 10.1273
+keys: 4850 B                   => 58.2085
+# 3) the poles: f A shows alpha, x<>y shows omega, R/S the next pole. The book writes
+# each pole as -alpha+j omega, the form (s + alpha +- j omega) of problem 3; the third
+# and fourth poles are the conjugates of the second and first, and the display shows
+# their omega negative (-347.52, -838.98) where the book writes +j347.52 and +j838.98.
+keys: f DSP DSP 2              => 58.21
+keys: f A                      => -347.52
+keys: h 7                       => 838.98
+keys: R/S                      => -838.98
+keys: h 7                       => 347.52
+keys: R/S                      => -838.98
+keys: h 7                       => -347.52
+keys: R/S                      => -347.52
+keys: h 7                       => -838.98
+# Step 8: "Repeat step 7 until "Error" appears".
+keys: R/S                      => Error

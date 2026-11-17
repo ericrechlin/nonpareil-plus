@@ -1,0 +1,93 @@
+model: 97
+title: Dead Space Fraction
+source: HP-67/97 Users' Library Solutions: Pulmonary, program 11 (book pages 54-58; PDF pages 60-64); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLA  21 11
+002  SF0  16 21 00
+003  STO1  35 01
+004  RCL2  36 02
+005  RTN  24
+006  *LBLB  21 12
+007  SF1  16 21 01
+008  STO8  35 08
+009  F0?  16 23 00
+010  GTO0  22 00
+011  CLX  -51
+012  RTN  24
+013  *LBL0  21 00
+014  RCL1  36 01
+015  X⇄Y  -41
+016  ÷  -24
+017  PRTX  -14
+018  RTN  24
+019  *LBLC  21 13
+020  F0?  16 23 00
+021  GTO0  22 00
+022  GTO1  22 01
+023  *LBL0  21 00
+024  F1?  16 23 01
+025  GTO2  22 02
+026  RCL1  36 01
+027  X⇄Y  -41
+028  ÷  -24
+029  STO8  35 08
+030  *LBL2  21 02
+031  RCL1  36 01
+032  EEX  -23
+033  4  04
+034  ÷  -24
+035  FRC  16 44
+036  RCL8  36 08
+037  INT  16 34
+038  +  -55
+039  STO2  35 02
+040  CF0  16 22 00
+041  CF1  16 22 01
+042  RCL5  36 05
+043  EEX  -23
+044  2  02
+045  ÷  -24
+046  RTN  24
+047  *LBLD  21 14
+048  RCL1  36 01
+049  .  -62
+050  8  08
+051  6  06
+052  3  03
+053  ×  -35
+054  X⇄Y  -41
+055  ÷  -24
+056  LSTX  16 -63
+057  EEX  -23
+058  2  02
+059  ×  -35
+060  INT  16 34
+061  RCL5  36 05
+062  FRC  16 44
+063  +  -55
+064  STO5  35 05
+065  R↓  -31
+066  STO1  35 01
+067  PRTX  -14
+068  RTN  24
+069  *LBLE  21 15
+070  ENT↑  -21
+071  ENT↑  -21
+072  RCL1  36 01
+073  -  -45
+074  X⇄Y  -41
+075  ÷  -24
+076  PRTX  -14
+077  RTN  24
+078  *LBL1  21 01
+079  F1?  16 23 01
+080  GTO0  22 00
+081  CLX  -51
+082  ÷  -24
+083  RTN  24
+084  *LBL0  21 00
+085  RCL8  36 08
+086  ×  -35
+087  STO1  35 01
+088  GTO2  22 02
+089  R/S  51

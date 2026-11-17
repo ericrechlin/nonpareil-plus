@@ -1,0 +1,35 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: COGO-Surveying, page 39 (PDF page 43), sample problem: part 1 traverse A-B-C-D (Fig. 1), part 2 closing error on A and precision ratio, part 3 adjusted traverse by inverses (Fig. 2), area
+# SET STATUS: FIX 4 (keyed: FIX DSP 4). The results are also printed (PRTX); the steady display is checked.
+# At each distance stop the program shows 10^-9 (the User Instructions write 1.0000-09): too small for FIX 4, it shows in full, 1.000000000-09.
+# The closing error is calculated with C, as the Solution keys it (the User Instructions, step 6, write D).
+keys: FIX DSP 4                => 0.0000
+keys: 1 f D                    => 1.0000
+keys: 1030 ENTER 1515 A        => 180.0000
+keys: 25.1743 B                => 1.000000000-09
+keys: 215.5 R/S                => 1224.8374
+keys: E                        => 1607.0796
+keys: 89.1926 ENTER 4 f B      => 1.000000000-09
+keys: 323.73 R/S               => 1228.6574
+keys: E                        => 1283.3721
+keys: 49.2139 ENTER 2 f B      => 1.000000000-09
+keys: 304.5 R/S                => 1030.3387
+keys: E                        => 1514.4347
+keys: 2 f D                    => 2.0000
+keys: 1030 ENTER 1515 C        => 1030.0000
+keys: E                        => 1515.0000
+keys: E                        => 120.5534
+keys: E                        => 0.6590
+keys: D                        => 1280.3425
+keys: 3 f D                    => 3.0000
+keys: 1224.8374 ENTER 1607.0796 C => 1224.7509
+keys: E                        => 1607.2240
+keys: 1228.6574 ENTER 1283.3721 C => 1228.4410
+keys: E                        => 1283.7334
+keys: E                        => -89.2047
+keys: E                        => 323.5116
+keys: 1030.3387 ENTER 1514.4347 C => 1030.0000
+keys: E                        => 1515.0000
+keys: E                        => 130.3754
+keys: E                        => 304.7344
+keys: f E                      => 31670.2331

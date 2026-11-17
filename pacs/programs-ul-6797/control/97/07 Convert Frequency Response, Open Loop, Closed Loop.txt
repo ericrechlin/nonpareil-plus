@@ -1,0 +1,69 @@
+model: 97
+title: Convert Frequency Response, Open Loop, Closed Loop
+source: HP-67/97 Users' Library Solutions: Control Systems, program 7 (book pages 28-31; PDF pages 32-35); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# Note: A (open loop to closed loop) or B (closed to open) shows 0.00; key the phase in degrees and press R/S (1.00); key the magnitude and press C (or the log magnitude and D, or decibels and E): the converted magnitude (log, dB) is shown, RCL 2 gives the converted phase.
+001  *LBLA  21 11
+002  0  00
+003  STO6  35 06
+004  *LBL5  21 05
+005  0  00
+006  R/S  51
+007  STO4  35 04
+008  RCL6  36 06
+009  -  -45
+010  1  01
+011  R/S  51
+012  *LBLB  21 12
+013  1  01
+014  8  08
+015  0  00
+016  STO6  35 06
+017  GTO5  22 05
+018  *LBLC  21 13
+019  X⇄Y  -41
+020  R↓  -31
+021  STO5  35 05
+022  →R  44
+023  1  01
+024  +  -55
+025  →P  34
+026  RCL5  36 05
+027  X⇄Y  -41
+028  ÷  -24
+029  STO1  35 01
+030  X⇄Y  -41
+031  CHS  -22
+032  RCL4  36 04
+033  +  -55
+034  STO2  35 02
+035  X⇄Y  -41
+036  F1?  16 23 01
+037  GTO1  22 01
+038  F0?  16 23 00
+039  GTO2  22 02
+040  R/S  51
+041  *LBLD  21 14
+042  10ˣ  16 33
+043  SF1  16 21 01
+044  GTOC  22 13
+045  *LBL1  21 01
+046  CF1  16 22 01
+047  LOG  16 32
+048  STO1  35 01
+049  R/S  51
+050  *LBLE  21 15
+051  2  02
+052  0  00
+053  ÷  -24
+054  10ˣ  16 33
+055  SF0  16 21 00
+056  GTOC  22 13
+057  *LBL2  21 02
+058  CF0  16 22 00
+059  LOG  16 32
+060  2  02
+061  0  00
+062  ×  -35
+063  STO1  35 01
+064  R/S  51

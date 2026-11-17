@@ -1,0 +1,119 @@
+model: 97
+title: Heat Flow - Geophysics
+source: HP-67/97 Users' Library Solutions: Earth Sciences, program 12 (book pages 46-52; PDF pages 52-58); key codes are HP-97 (the forms read "97 Program Listing I" and "II"; the listing is an HP-97 printer tape); "Heat Flow" in the table of contents, "Heat Flow - Geophysics" on the Program Description
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2 (D and f d set SCI 9).
+001  *LBLD  21 14
+002  SCI  -12
+003  DSP9  -63 09
+004  RTN  24
+005  *LBLA  21 11
+006  STO3  35 03
+007  R↓  -31
+008  STO2  35 02
+009  R↓  -31
+010  STO1  35 01
+011  2  02
+012  .  -62
+013  3  03
+014  0  00
+015  5  05
+016  8  08
+017  8  08
+018  EEX  -23
+019  1  01
+020  0  00
+021  ×  -35
+022  RCL2  36 02
+023  ÷  -24
+024  RCL3  36 03
+025  ×  -35
+026  STO4  35 04
+027  PRTX  -14
+028  RTN  24
+029  *LBLB  21 12
+030  STO5  35 05
+031  RCL4  36 04
+032  ×  -35
+033  3  03
+034  .  -62
+035  1  01
+036  5  05
+037  3  03
+038  6  06
+039  EEX  -23
+040  1  01
+041  3  03
+042  ÷  -24
+043  STO6  35 06
+044  PRTX  -14
+045  SF1  16 21 01
+046  RTN  24
+047  *LBLC  21 13
+048  RCL6  36 06
+049  ×  -35
+050  EEX  -23
+051  5  05
+052  ×  -35
+053  STO7  35 07
+054  PRTX  -14
+055  RTN  24
+056  *LBLd  21 16 14
+057  SCI  -12
+058  DSP9  -63 09
+059  CF1  16 22 01
+060  RTN  24
+061  *LBLa  21 16 11
+062  F1?  16 23 01
+063  GTO1  22 01
+064  STO6  35 06
+065  R↓  -31
+066  *LBL1  21 01
+067  RCL6  36 06
+068  X⇄Y  -41
+069  ÷  -24
+070  R↓  -31
+071  STO8  35 08
+072  X>Y?  16 -34
+073  GTO9  22 09
+074  *LBL8  21 08
+075  STO7  35 07
+076  R↑  16 -31
+077  ×  -35
+078  X⇄Y  -41
+079  RCL7  36 07
+080  2  02
+081  ÷  -24
+082  -  -45
+083  ×  -35
+084  EEX  -23
+085  1  01
+086  0  00
+087  ×  -35
+088  RCL8  36 08
+089  STO7  35 07
+090  X⇄Y  -41
+091  STO8  35 08
+092  PRTX  -14
+093  RTN  24
+094  *LBL9  21 09
+095  CLX  -51
+096  R↓  -31
+097  ENT↑  -21
+098  GTO8  22 08
+099  *LBLb  21 16 12
+100  ÷  -24
+101  EEX  -23
+102  5  05
+103  ×  -35
+104  ST+9  35 -55 09
+105  RTN  24
+106  *LBLc  21 16 13
+107  STO1  35 01
+108  RCL9  36 09
+109  ST×1  35 -35 01
+110  RCL8  36 08
+111  ST+1  35 -55 01
+112  RCL1  36 01
+113  PRTX  -14
+114  RTN  24
+115  R/S  51

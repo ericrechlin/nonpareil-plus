@@ -1,0 +1,84 @@
+model: 97
+title: Classical Control Gains
+source: HP-67/97 Users' Library Solutions: Control Systems, program 10 (book pages 40-44; PDF pages 44-48); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# Note: Open loop test: key R ENTER L and press A (0.00); closed loop test: key ku ENTER Pu and press B (0.00). Then C gives kc for P control; D gives kc, R/S Ti for PI control; E gives kc, R/S Ti, R/S T0 for PID control.
+001  *LBLA  21 11
+002  STO2  35 02
+003  ×  -35
+004  1/X  52
+005  STO1  35 01
+006  STO3  35 03
+007  .  -62
+008  9  09
+009  ×  -35
+010  STO4  35 04
+011  RCL1  36 01
+012  1  01
+013  .  -62
+014  2  02
+015  ×  -35
+016  STO5  35 05
+017  RCL2  36 02
+018  2  02
+019  ×  -35
+020  STO7  35 07
+021  1  01
+022  .  -62
+023  6  06
+024  5  05
+025  ×  -35
+026  STO6  35 06
+027  RCL2  36 02
+028  2  02
+029  ÷  -24
+030  STO8  35 08
+031  CLX  -51
+032  RTN  24
+033  *LBLB  21 12
+034  STO2  35 02
+035  R↓  -31
+036  STO1  35 01
+037  2  02
+038  ÷  -24
+039  STO3  35 03
+040  .  -62
+041  9  09
+042  ×  -35
+043  STO4  35 04
+044  RCL1  36 01
+045  .  -62
+046  6  06
+047  ×  -35
+048  STO5  35 05
+049  RCL2  36 02
+050  2  02
+051  ÷  -24
+052  STO7  35 07
+053  4  04
+054  ÷  -24
+055  STO8  35 08
+056  RCL2  36 02
+057  .  -62
+058  8  08
+059  3  03
+060  ×  -35
+061  STO6  35 06
+062  CLX  -51
+063  RTN  24
+064  *LBLC  21 13
+065  RCL3  36 03
+066  RTN  24
+067  *LBLD  21 14
+068  RCL4  36 04
+069  R/S  51
+070  RCL6  36 06
+071  RTN  24
+072  *LBLE  21 15
+073  RCL5  36 05
+074  R/S  51
+075  RCL7  36 07
+076  R/S  51
+077  RCL8  36 08
+078  RTN  24
+079  R/S  51

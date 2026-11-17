@@ -1,0 +1,85 @@
+model: 97
+title: Pacemaker Rate and Interval Averager
+source: HP-67/97 Users' Library Solutions: Medical Practitioner, program 2 (book pages 5-8; PDF pages 11-14); key codes are HP-97 (the form reads "67 Program Listing I")
+# SET STATUS: no SET STATUS box on the form; the program sets DSP 1 and DSP 2 itself (B, C).
+# The typed KEY ENTRY "x" (multiply, -35) is written ×, the slashed zero "Ø" (044) 0, and "R" (029, 033; KEY CODE -31, the arrow not typed) R↓.
+# Note: step 041 is printed "RCL D" with KEY CODE 21 14 (LBL D); it is keyed as RCL D, 36 14 (see the step).
+001  LBL E  21 15
+002  .  -62
+003  1  01
+004  ×  -35
+005  RCL E  36 15
+006  +  -55
+007  ENT ↑  -21
+008  PRT X  -14
+009  1/X  52
+010  Σ+  56
+011  RTN  24
+012  LBL B  21 12
+013  X̄  16 53
+014  X⇄Y  -41
+015  STO 1  35 01
+016  S  16 54
+017  X⇄Y  -41
+018  LBL 1  21 01
+019  ENT ↑  -21
+020  P⇄S  16 -51
+021  RCL 9  36 09
+022  P⇄S  16 -51
+023  √X  54
+024  ÷  -24
+025  RCL 1  36 01
+026  SPC  16 -11
+027  DSP 1  -63 01
+028  PRT X  -14
+029  R↓  -31
+030  DSP 2  -63 02
+031  PRT X  -14
+032  DSP 1  -63 01
+033  R↓  -31
+034  RTN  24
+035  LBL C  21 13
+036  X̄  16 53
+037  RCL D  36 14
+038  ×  -35
+039  STO 1  35 01
+040  S  16 54
+041  RCL D  36 14  # printed with KEY CODE 21 14 (LBL D); the KEY ENTRY RCL D settles 36 14: the interval's standard deviation is s × 60000 (RCL D), as the mean's at 037-038, and a second LBL D here would leave s unscaled
+042  ×  -35
+043  GTO 1  22 01
+044  0  00
+045  LBL D  21 14
+046  .  -62
+047  1  01
+048  ×  -35
+049  RCL E  36 15
+050  +  -55
+051  CHS  -22
+052  PRT X  -14
+053  CHS  -22
+054  ENT ↑  -21
+055  1/X  52
+056  Σ-  16 56
+057  RTN  24
+058  LBL A  21 11
+059  CL RG  16 -53
+060  P⇄S  16 -51
+061  CL RG  16 -53
+062  STO E  35 15
+063  SPC  16 -11
+064  PRT X  -14
+065  SPC  16 -11
+066  6  06
+067  EEX  -23
+068  4  04
+069  STO D  35 14
+070  X⇄Y  -41
+071  RTN  24
+072  LBL e  21 16 15
+073  SPC  16 -11
+074  P⇄S  16 -51
+075  RCL 9  36 09
+076  PRT X  -14
+077  P⇄S  16 -51
+078  RTN  24
+079  R/S  51

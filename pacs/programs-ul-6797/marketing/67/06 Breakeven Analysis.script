@@ -1,0 +1,12 @@
+# copied by tools/ul_6797.py from ../97/06 Breakeven Analysis.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Marketing/Sales, page 29 (PDF page 33), examples 1-2 (Cooper Company textbooks)
+# A-E with a new entry show it (the User Instructions output column: F, P, V, U, GP)
+keys: 12000 A                  => 12000.00
+keys: 13 B                     => 13.00
+keys: 6.75 C                   => 6.75
+keys: 0 E                      => 0.00
+keys: D                        => 1920.00
+keys: 2000 D                   => 2000.00
+keys: f A                      => 25.00
+keys: 5000 D f A               => 1.62

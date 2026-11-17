@@ -1,0 +1,27 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Medical Practitioner, page 19 (PDF page 25), solutions A-D, run in order on one calculator (B uses the age 64 stored by A)
+# Hand-written for each model: the 67 has no printer (PRTX is a pause of about 5 s), so the steady display is
+# checked, and printed values that the program leaves in a register or in X are recalled or shown in DSP 1
+# (keyed f DSP DSP 1). PAO2 (74, 696), the base deficits (-5.5, -9.3) and PCO2 (44) are only paused.
+# SET STATUS FIX 0 (page 22) keyed first.
+keys: f DSP DSP 0              => 0.
+# A. The solution keys "195[↑] 64[A]", but the patient "weighs 195 pounds" (Sample Problem A) and pounds are
+# entered with f a (User Instructions step 2; the card's "a:English"). The book's 146 meq is f a's: 0.3 x 5.5 x
+# (195 / 2.205 kg) = 145.9, where A (195 taken as kg) gives 0.3 x 5.5 x 195 = 321.75. The script keys f a.
+keys: 195 ENTER 64 f A
+wait: 2
+# Significant (A-a)DO2 8 is left in X; (A-a)DO2 24 is stored in R1.
+keys: 50 ENTER 63 ENTER .21 B  => 8.
+keys: RCL 1                    => 24.
+keys: 21 ENTER 7.15 E          => 146.
+# B. On 100% oxygen: PaO2 150 (the Sample Problem leaves the value out; the solution keys 150), PCO2 17.
+keys: 150 ENTER 17 ENTER 1 B   => 480.
+keys: RCL 1                    => 546.
+keys: C                        => 27.
+# C. Airflow 12 L/min, 44% O2: the flow (paused in DSP 1) is left in X in DSP 0.
+keys: 12 ENTER .44 D           => 5.
+keys: f DSP DSP 1              => 4.9
+# D. pH 7.2, CO2 content 18 (f e): HCO3- is left in X (paused in DSP 1); then 7.2 E with it in Y.
+keys: 7.2 ENTER 18 f E         => 17.
+keys: f DSP DSP 1              => 16.7
+keys: 7.2 E                    => 247.

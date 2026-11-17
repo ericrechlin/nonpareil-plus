@@ -1,0 +1,22 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Astrology, program 2, page 7 (PDF page 11), sample problem: 0148 hours GMT on April 20, 1976; user instructions page 8 (PDF page 12)
+# Hand-written for each model: the SET STATUS flag 2 is set with the model's own keys.
+# "First, execute Astro. 1, then, using Astro. 2": Astro 1 is loaded and run on the same
+# sample problem (its example, page 2), then Astro 2 is loaded with the registers kept
+# (load:, as reading the Astro 2 card does).
+load: 01 Astro 1 - Mean Obliquity of the Ecliptic and Greenwich Sidereal Time.txt
+keys: DSP 4                    => 0.0000   # SET STATUS FIX 4
+keys: 4.201976 A               => 27869.0000
+keys: 1.48 B                   => 23.2633
+keys: R/S                      => 15.4107
+keys: R/S                      => 0.7630
+load: 02 Astro 2 - Moon's Ascending Node, Nutation, and SVP.txt
+# The loaded card's SET STATUS (a program card carries it): FIX 4 and flag 2 on.
+keys: DSP 4
+# f SF 2 (#nn: key code): SET STATUS flag 2 on
+keys: f #21 2
+keys: A                        => 223.2603
+keys: R/S                      => 8.0000
+keys: R/S                      => 13.2603
+keys: R/S                      => 5.3516
+keys: f E                      => 23.2626

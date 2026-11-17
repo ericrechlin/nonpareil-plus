@@ -1,0 +1,20 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Chemistry, page 30 (PDF page 34), solution steps 1-5 (data a-f)
+# SET STATUS FIX 4 (keyed: DSP 4; User Instructions step 1 shows 0.0000).
+# The book types "8.06x10^-6" and "4.03x10^-5"; B shows them in SCI 2.
+keys: DSP 4                    => 0.0000
+keys: A                        => 1.0
+keys: 1.2 f A                  => 1.2
+keys: 31 f B                   => 31.0
+keys: 0 ENTER 97.9 C           => 1.
+keys: .25 B                    => 8.06 -06
+keys: 58 C                     => 2.
+keys: .50 B 37.2 C             => 3.
+keys: .75 B 23.1 C             => 4.
+keys: 1.00 B 14.5 C            => 5.
+keys: 1.25 B                   => 4.03 -05
+keys: 9 C                      => 6.
+# R/S: a (21245) and i (0.0187) are -x- pauses (5 s each), then r stays; the run is let go on first.
+keys: R/S
+wait: 20
+keys:                          => 0.9998

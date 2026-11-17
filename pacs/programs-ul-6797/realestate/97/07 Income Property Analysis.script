@@ -1,0 +1,45 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Real Estate Investment, page 30 (PDF page 34), sample problem and sample solution, years 1-5
+# Hand-written for the 97: C and D print (PRINTx) the spendable income and the equity
+# income and stop on the rate; E (the inflation rate keyed in) stops on the year counter
+# in DSP 0.
+switch: 1 0                    # print mode MAN: only PRTX prints
+# Inflation: 7% (current year), 7 1/2% (next year), 8% (next year), 8 1/2% thereafter.
+keys: f A                      => 0.00
+keys: .8125 STO B 7000 STO C 635000 STO D 750000 STO 0
+keys: 112500 STO 1 35 STO 2 95000 STO 3 40 STO 4 => 40.00
+keys: A                        => 15.00
+# Year 1
+keys: B                        => 32887.48
+keys: C                        => 13.34
+print: 15345.01 ***
+keys: D                        => 33.43
+print: 38446.77 ***
+keys: 7 E                      => 1.
+# Year 2
+keys: B                        => 43118.33
+keys: C                        => 10.04
+print: 19127.67 ***
+keys: D                        => 23.39
+print: 44585.28 ***
+keys: 7.5 E                    => 2.
+# Year 3
+keys: B                        => 54742.55
+keys: C                        => 8.51
+print: 23506.10 ***
+keys: D                        => 18.66
+print: 51559.82 ***
+keys: 8 E                      => 3.
+# Year 4
+keys: B                        => 67955.64
+keys: C                        => 7.65
+print: 28573.12 ***
+keys: D                        => 15.93
+print: 59487.67 ***
+keys: 8.5 E                    => 4.
+# Year 5
+keys: B                        => 82987.43
+keys: C                        => 7.12
+print: 34439.61 ***
+keys: D                        => 14.17
+print: 68506.74 ***

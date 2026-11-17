@@ -1,0 +1,87 @@
+model: 97
+title: Bouguer Anomoly Gravity Reduction
+source: HP-67/97 Users' Library Solutions: Earth Sciences, program 10 (book pages 38-41; PDF pages 44-47); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape); "Anomoly" as printed in the table of contents and on the Program Description (the back cover spells it "Anomaly")
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# Note: the station latitude is entered as DD.MMSS.
+001  *LBLA  21 11
+002  STO1  35 01
+003  RTN  24
+004  *LBLB  21 12
+005  STO2  35 02
+006  RTN  24
+007  *LBLC  21 13
+008  ENT↑  -21
+009  RCL1  36 01
+010  ×  -35
+011  RCL2  36 02
+012  +  -55
+013  R/S  51
+014  ENT↑  -21
+015  .  -62
+016  0  00
+017  6  06
+018  0  00
+019  6  06
+020  *LBL1  21 01
+021  ×  -35
+022  +  -55
+023  R/S  51
+024  +  -55
+025  R/S  51
+026  HMS→  16 36
+027  STO4  35 04
+028  SIN  41
+029  ENT↑  -21
+030  ×  -35
+031  .  -62
+032  0  00
+033  0  00
+034  5  05
+035  2  02
+036  8  08
+037  8  08
+038  4  04
+039  ×  -35
+040  1  01
+041  +  -55
+042  RCL4  36 04
+043  2  02
+044  ×  -35
+045  SIN  41
+046  ENT↑  -21
+047  ×  -35
+048  .  -62
+049  0  00
+050  0  00
+051  0  00
+052  0  00  # the tape's code reads like 03 (faint dots); the KEY ENTRY 0 and the constant .0000059 of the formula settle 00
+053  0  00
+054  5  05
+055  9  09
+056  ×  -35
+057  -  -45
+058  9  09
+059  7  07
+060  8  08
+061  0  00
+062  4  04
+063  9  09
+064  ×  -35
+065  -  -45
+066  PRTX  -14
+067  RTN  24
+068  *LBLD  21 14
+069  ENT↑  -21
+070  RCL1  36 01
+071  ×  -35
+072  RCL2  36 02
+073  +  -55
+074  R/S  51
+075  ENT↑  -21
+076  .  -62
+077  1  01
+078  9  09
+079  8  08
+080  8  08
+081  GTO1  22 01
+082  R/S  51

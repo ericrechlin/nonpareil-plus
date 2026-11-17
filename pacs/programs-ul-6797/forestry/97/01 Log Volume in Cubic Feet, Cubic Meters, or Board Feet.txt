@@ -1,0 +1,89 @@
+model: 97
+title: Log Volume in Cubic Feet, Cubic Meters, or Board Feet
+source: HP-67/97 Users' Library Solutions: Forestry, program 1 (book pages 1-4; PDF pages 5-8); key codes are HP-97 (the form reads "97 Program Listing I"; printed listing)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+001  *LBLA  21 11
+002  STO1  35 01
+003  RTN  24
+004  *LBLB  21 12
+005  STO2  35 02
+006  X⇄Y  -41
+007  STO3  35 03
+008  RTN  24
+009  *LBLC  21 13
+010  RCL3  36 03
+011  RCL1  36 01
+012  RCL2  36 02
+013  ×  -35
+014  8  08
+015  ÷  -24
+016  +  -55
+017  X²  53
+018  Pi  16 -24
+019  ×  -35
+020  5  05
+021  7  07
+022  6  06
+023  ÷  -24
+024  RCL2  36 02
+025  ×  -35
+026  RTN  24
+027  *LBLD  21 14
+028  CF1  16 22 01
+029  1  01
+030  STO4  35 04
+031  0  00
+032  STO5  35 05
+033  RCL3  36 03
+034  STO6  35 06
+035  RCL2  36 02
+036  STO7  35 07
+037  *LBL1  21 01
+038  RCL7  36 07
+039  4  04
+040  X≤Y?  16 -35
+041  GTO2  22 02
+042  RCL7  36 07
+043  4  04
+044  ÷  -24
+045  STO4  35 04
+046  SF1  16 21 01
+047  *LBL2  21 02
+048  RCL6  36 06
+049  X²  53
+050  .  -62
+051  2  02
+052  ×  -35
+053  RCL6  36 06
+054  .  -62
+055  6  06
+056  4  04
+057  ×  -35
+058  -  -45
+059  RCL4  36 04
+060  ×  -35
+061  RCL5  36 05
+062  +  -55
+063  STO5  35 05
+064  F1?  16 23 01
+065  RTN  24
+066  RCL7  36 07
+067  4  04
+068  -  -45
+069  STO7  35 07
+070  RCL6  36 06
+071  RCL1  36 01
+072  +  -55
+073  STO6  35 06
+074  GTO1  22 01
+075  *LBLE  21 15
+076  GSBC  23 13
+077  3  03
+078  5  05
+079  .  -62
+080  3  03
+081  1  01
+082  4  04
+083  ÷  -24
+084  RTN  24
+085  R/S  51

@@ -1,0 +1,80 @@
+model: 97
+title: Discounted Cash Flow Analysis - Net Present Value
+source: HP-67/97 Users' Library Solutions: Medical Practitioner, program 11 (book pages 47-52; PDF pages 53-58); key codes are HP-97 (the form reads "97 Program Listing I"; a printed tape listing, one page)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2 (page 52).
+# Note: A and D stop inside subroutine 9 (R/S) showing the investment or the NPV; in print mode
+# Note: (f e shows 1.00) it is printed first.
+001  *LBLA  21 11
+002  CHS  -22
+003  STOA  35 11
+004  0  00
+005  STO9  35 09
+006  1  01
+007  STOC  35 13
+008  RCLA  36 11
+009  CHS  -22
+010  GSB9  23 09
+011  RTN  24
+012  *LBLB  21 12
+013  EEX  -23
+014  2  02
+015  ÷  -24
+016  STOB  35 12
+017  LSTX  16 -63
+018  ×  -35
+019  RTN  24
+020  *LBLC  21 13
+021  STOC  35 13
+022  RTN  24
+023  *LBLD  21 14
+024  STOD  35 14
+025  1  01
+026  RCLB  36 12
+027  +  -55
+028  RCLC  36 13
+029  ST+9  35 -55 09
+030  Yˣ  31
+031  STOE  35 15
+032  RCLA  36 11
+033  ×  -35
+034  RCLE  36 15
+035  1  01
+036  -  -45
+037  RCLB  36 12
+038  ÷  -24
+039  RCLD  36 14
+040  ×  -35
+041  +  -55
+042  STOA  35 11
+043  1  01
+044  RCLB  36 12
+045  +  -55
+046  RCL9  36 09
+047  Yˣ  31
+048  ÷  -24
+049  1  01
+050  STOC  35 13
+051  R↓  -31
+052  GSB9  23 09
+053  RTN  24
+054  *LBLE  21 15
+055  RCL9  36 09
+056  RTN  24
+057  *LBLe  21 16 15
+058  F0?  16 23 00
+059  GTO1  22 01
+060  SF0  16 21 00
+061  1  01
+062  RTN  24
+063  *LBL1  21 01
+064  0  00
+065  CF0  16 22 00
+066  RTN  24
+067  *LBL9  21 09
+068  F0?  16 23 00
+069  GTO2  22 02
+070  R/S  51
+071  RTN  24
+072  *LBL2  21 02
+073  PRTX  -14
+074  R/S  51

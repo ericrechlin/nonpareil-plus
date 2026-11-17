@@ -1,0 +1,77 @@
+model: 97
+title: Sheathing and Subfloor Estimate
+source: HP-67/97 Users' Library Solutions: Home Construction Estimating, program 9 (book pages 36-39; PDF pages 40-43); key codes are HP-97 (the form reads "97 Program Listing I")
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: store the labor rate with f B (b). Key net area ENTER plywood sheet area (usually 32) A, cost per 1000 sq. ft. B, labor factor C, then D and E.
+# Note: the totals (f A, printed by PRST on the 97) go on from the earlier Estimate programs' registers R1-R3 when this card is read after them.
+001  *LBL0  21 00
+002  .  -62
+003  5  05
+004  +  -55
+005  INT  16 34
+006  RTN  24
+007  *LBLA  21 11
+008  STO5  35 05
+009  X⇄Y  -41
+010  GSB0  23 00
+011  X⇄Y  -41
+012  ÷  -24
+013  .  -62
+014  4  04
+015  9  09
+016  +  -55
+017  GSB0  23 00
+018  RCL5  36 05
+019  ×  -35
+020  ST+1  35 -55 01
+021  STO4  35 04
+022  RTN  24
+023  *LBLB  21 12
+024  RCL4  36 04
+025  EEX  -23
+026  3  03
+027  ÷  -24
+028  ×  -35
+029  GSB0  23 00
+030  ST+2  35 -55 02
+031  STO6  35 06
+032  RTN  24
+033  *LBLC  21 13
+034  RCL4  36 04
+035  EEX  -23
+036  3  03
+037  ÷  -24
+038  ×  -35
+039  2  02
+040  ×  -35
+041  GSB0  23 00
+042  2  02
+043  ÷  -24
+044  RTN  24
+045  *LBLD  21 14
+046  RCL0  36 00
+047  ×  -35
+048  GSB0  23 00
+049  STO7  35 07
+050  ST+3  35 -55 03
+051  RTN  24
+052  *LBLE  21 15
+053  RCL6  36 06
+054  RCL7  36 07
+055  +  -55
+056  RTN  24
+057  *LBLa  21 16 11
+058  RCL1  36 01
+059  RCL2  36 02
+060  ENT↑  -21
+061  ENT↑  -21
+062  RCL3  36 03
+063  +  -55
+064  RCL3  36 03
+065  X⇄Y  -41
+066  PRST  16 -14
+067  RTN  24
+068  *LBLb  21 16 12
+069  STO0  35 00
+070  RTN  24
+071  R/S  51

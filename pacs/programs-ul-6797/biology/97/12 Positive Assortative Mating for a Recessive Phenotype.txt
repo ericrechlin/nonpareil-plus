@@ -1,0 +1,72 @@
+model: 97
+title: Positive Assortative Mating for a Recessive Phenotype
+source: HP-67/97 Users' Library Solutions: Biology, program 12 (book pages 55-58; PDF pages 59-62); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLA  21 11
+002  DSP4  -63 04
+003  STO5  35 05
+004  R↓  -31
+005  STO1  35 01
+006  R↓  -31
+007  STO2  35 02
+008  R↓  -31
+009  0  00
+010  STOI  35 46
+011  R↓  -31
+012  *LBL1  21 01
+013  DSZI  16 25 46
+014  GSB3  23 03
+015  ENT↑  -21
+016  ×  -35
+017  1  01
+018  ENT↑  -21
+019  2  02
+020  RCL1  36 01
+021  ×  -35
+022  -  -45
+023  RCL3  36 03
+024  ×  -35
+025  +  -55
+026  1  01
+027  RCL3  36 03
+028  -  -45
+029  ÷  -24
+030  RCL2  36 02
+031  ×  -35
+032  1  01
+033  RCL2  36 02
+034  -  -45
+035  RCL1  36 01
+036  ENT↑  -21
+037  ×  -35
+038  ×  -35
+039  +  -55
+040  STO4  35 04
+041  RCLI  36 46
+042  CHS  -22
+043  RCL5  36 05
+044  X≠Y?  16 -32
+045  GTO0  22 00
+046  RCL4  36 04
+047  R/S  51
+048  *LBL0  21 00
+049  RCL4  36 04
+050  RCL3  36 03
+051  -  -45
+052  RCL3  36 03
+053  ÷  -24
+054  EEX  -23
+055  5  05
+056  CHS  -22
+057  X≤Y?  16 -35
+058  GTO2  22 02
+059  RCL4  36 04
+060  R/S  51
+061  *LBL2  21 02
+062  RCL4  36 04
+063  GTO1  22 01
+064  *LBL3  21 03
+065  STO3  35 03
+066  RCL1  36 01
+067  RTN  24
+068  R/S  51

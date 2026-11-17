@@ -1,0 +1,30 @@
+model: 67
+# Hand-written for the 67 (no printer): the faces and totals are PRTX pauses
+# here; the 97 script checks them as printed.
+source: HP-67/97 Users' Library Solutions: Games, page 20 (PDF page 24), sample problems (a) point 18, HP-97 first (B): user wins; (b) point 22, user first: HP-97 wins; with the printed tape (solutions)
+# Each move prints (on the 67: pauses on) the face turned up and the new total (PRTX); after each
+# round the program stops showing the point. A user win stops on the overflow
+# 9.999999999 99 (75 N!); an HP-97 win prints the total and the point, then
+# flashes PT.PTPTPT (DSP 9) until R/S.
+keys: 18 E                     => 18.
+keys: B                        => 18.
+keys: 4 A                      => 18.
+keys: 3 A                      => 18.
+keys: 4 A                      => 18.
+keys: 3 A                      => 9.999999999 99
+# User Instructions step 6: R/S clears the win display, then a new point.
+# The overflow of 75 N! halts the program before its PRTX (step 173): R/S
+# goes on and prints it (the book's tape; a pause on the 67), then LBL D runs and stops.
+keys: R/S
+wait: 8
+keys: 22 E                     => 22.
+keys: 5 A                      => 22.
+keys: 2 A                      => 22.
+keys: 2 A                      => 22.
+keys: 2 A                      => 22.
+# The user must exceed the point; the book does not print the face keyed: the
+# tape's total 23 (= 21 + 2) gives 2.
+keys: 2 A
+wait: 15
+stop:
+keys:                          => 22.22222222

@@ -1,0 +1,64 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Butterworth and Chebyshev Filters, pages 67-68, 71 and 76 (PDF pages 73-74, 77 and 82), the lowpass, highpass and bandstop examples
+# hand-written: the 67 has no printer (PRTX pauses), and the element values exist only on the
+# book's tapes. What the 67 can show of them is checked: program 5's coefficients in S0-S6
+# (P⇄S is f CHS on the 67) and, for the bandstop forms, the last element, left in R8 by LBL 8.
+# The lowpass and highpass runs are keyed as the book does but have no value to check on the 67
+# (the 97 script checks their tapes). RAD, DEG, FIX and ENG are keyed differently on the 67.
+# Lowpass (pages 67-68): Butterworth, n = 4; f-3dB = 1183.301 Hz, R = 1000 ohms; forms 1 and 2.
+load: 05 Butterworth and Chebyshev Lowpass Normalized Coefficients.txt
+keys: CLx h CHS f DSP DSP 6    => 0.000000
+keys: 4 A f A
+wait: 120
+keys: f CHS RCL 0              => 0.765367
+keys: RCL 1                    => 1.847759
+keys: RCL 2                    => 1.847759
+keys: RCL 3 f CHS              => 0.765367
+load: 08 Normalized Lowpass to Bandstop, Lowpass, or Highpass Transformation.txt
+# This program's SET STATUS: DEG (h ENTER) and ENG 3 (h DSP DSP 3).
+keys: CLx h ENTER h DSP DSP 3  => 0.000 00
+keys: 1183.301 B 1000 C f A
+wait: 120
+keys: f B
+wait: 120
+# Highpass (page 71): Chebychev, n = 7, 1 dB; cutoff 54 MHz (B), R = 300 ohms; forms 1 (f c) and 2 (f d).
+load: 05 Butterworth and Chebyshev Lowpass Normalized Coefficients.txt
+keys: CLx h CHS f DSP DSP 6    => 0.000000
+keys: 7 A 1 B
+wait: 120
+# w-3dB in R0 (the tape's 1.017205), then g1 ... g7.
+keys: RCL 0                    => 1.017205
+keys: f CHS RCL 0              => 2.166557
+keys: RCL 1                    => 1.111509
+keys: RCL 2                    => 3.093642
+keys: RCL 3                    => 1.173521
+keys: RCL 4                    => 3.093642
+keys: RCL 5                    => 1.111509
+keys: RCL 6 f CHS              => 2.166557
+load: 08 Normalized Lowpass to Bandstop, Lowpass, or Highpass Transformation.txt
+keys: CLx h ENTER h DSP DSP 3  => 0.000 00
+keys: 54 EEX 6 B 300 C f C
+wait: 120
+keys: f D
+wait: 120
+# Bandstop (pages 75-76): Chebychev, n = 5, 1 dB; centre 63 MHz, bandwidth 6 MHz, R = 75 ohms.
+load: 05 Butterworth and Chebyshev Lowpass Normalized Coefficients.txt
+keys: CLx h CHS f DSP DSP 6    => 0.000000
+keys: 5 A 1 B
+wait: 120
+keys: RCL 0                    => 1.033815
+keys: f CHS RCL 0              => 2.134882
+keys: RCL 1                    => 1.091107
+keys: RCL 2                    => 3.000923
+keys: RCL 3                    => 1.091107
+keys: RCL 4 f CHS              => 2.134882
+load: 08 Normalized Lowpass to Bandstop, Lowpass, or Highpass Transformation.txt
+keys: CLx h ENTER h DSP DSP 3  => 0.000 00
+keys: 63 EEX 6 A 6 EEX 6 B 75 C D
+wait: 120
+# Form 1 ends with C5, L5 = 6.849-12, 931.9-09 on the tape; R8 holds C5.
+keys: RCL 8                    => 6.849 -12
+keys: E
+wait: 120
+# Form 2 ends with C5, L5 = 165.7-12, 38.52-09 on the tape; R8 holds L5.
+keys: RCL 8                    => 38.52 -09

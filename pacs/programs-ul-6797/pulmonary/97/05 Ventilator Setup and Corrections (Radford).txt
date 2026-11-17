@@ -1,0 +1,185 @@
+model: 97
+title: Ventilator Setup and Corrections (Radford)
+source: HP-67/97 Users' Library Solutions: Pulmonary, program 5 (book pages 23-29; PDF pages 29-35); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# Note: for a female of 23 kg or less, D's GTO 2 (step 068) looks meant for the male curve at
+# Note: LBL 2 (step 023), but the label search runs down from step 068 and finds the altitude
+# Note: routine's LBL 2 (step 129) first: D then shows the R1 left from before, less .05 x weight/2000
+# Note: of it (0.00 on a fresh start), not a tidal volume. Kept as printed; the example is a
+# Note: 170 lb male.
+001  *LBLA  21 11
+002  X<0?  16 -45
+003  GSB0  23 00
+004  STO6  35 06
+005  RTN  24
+006  *LBL0  21 00
+007  2  02
+008  .  -62
+009  2  02
+010  CHS  -22
+011  ÷  -24
+012  RTN  24
+013  *LBLB  21 12
+014  STO3  35 03
+015  RTN  24
+016  *LBLC  21 13
+017  STO8  35 08
+018  RTN  24
+019  *LBLD  21 14
+020  RCL3  36 03
+021  X=0?  16 -43
+022  GTO1  22 01
+023  *LBL2  21 02
+024  8  08
+025  RCL6  36 06
+026  X≤Y?  16 -35
+027  GTO3  22 03
+028  2  02
+029  4  04
+030  9  09
+031  ENT↑  -21
+032  6  06
+033  1  01
+034  GTO4  22 04
+035  *LBL3  21 03
+036  1  01
+037  9  09
+038  3  03
+039  ENT↑  -21
+040  1  01
+041  2  02
+042  4  04
+043  *LBL4  21 04
+044  RCL6  36 06
+045  LOG  16 32
+046  ×  -35
+047  +  -55
+048  EEX  -23
+049  2  02
+050  ÷  -24
+051  10ˣ  16 33
+052  RCL8  36 08
+053  ÷  -24
+054  RCL6  36 06
+055  2  02
+056  .  -62
+057  2  02
+058  ×  -35
+059  +  -55
+060  STO1  35 01
+061  PRTX  -14
+062  RTN  24
+063  *LBL1  21 01
+064  2  02
+065  3  03
+066  RCL6  36 06
+067  X≤Y?  16 -35
+068  GTO2  22 02
+069  2  02
+070  7  07
+071  2  02
+072  ENT↑  -21
+073  4  04
+074  4  04
+075  .  -62
+076  2  02
+077  GTO4  22 04
+078  *LBLE  21 15
+079  RCL1  36 01
+080  +  -55
+081  STO1  35 01
+082  PRTX  -14
+083  RTN  24
+084  *LBLa  21 16 11
+085  X>0?  16 -44
+086  GTO0  22 00
+087  GTO1  22 01
+088  *LBL0  21 00
+089  1  01
+090  .  -62
+091  8  08
+092  ×  -35
+093  3  03
+094  2  02
+095  +  -55
+096  CHS  -22
+097  *LBL1  21 01
+098  CHS  -22
+099  9  09
+100  9  09
+101  -  -45
+102  0  00
+103  X>Y?  16 -34
+104  GTO0  22 00
+105  +  -55
+106  .  -62
+107  0  00
+108  5  05
+109  ×  -35
+110  RCL1  36 01
+111  ×  -35
+112  RCL1  36 01
+113  +  -55
+114  STO1  35 01
+115  PRTX  -14
+116  RTN  24
+117  *LBL0  21 00
+118  RCL1  36 01
+119  RTN  24
+120  *LBLb  21 16 12
+121  X<0?  16 -45
+122  GTO2  22 02
+123  3  03
+124  .  -62
+125  2  02
+126  8  08
+127  CHS  -22
+128  ×  -35
+129  *LBL2  21 02
+130  CHS  -22
+131  2  02
+132  EEX  -23
+133  3  03
+134  ÷  -24
+135  RCL1  36 01
+136  ×  -35
+137  .  -62
+138  0  00
+139  5  05
+140  ×  -35
+141  RCL1  36 01
+142  +  -55
+143  STO1  35 01
+144  PRTX  -14
+145  RTN  24
+146  *LBLc  21 16 13
+147  RCL1  36 01
+148  .  -62
+149  1  01
+150  ×  -35
+151  RCL1  36 01
+152  +  -55
+153  STO1  35 01
+154  PRTX  -14
+155  RTN  24
+156  *LBLd  21 16 14
+157  RCL1  36 01
+158  RCL6  36 06
+159  1  01
+160  .  -62
+161  1  01
+162  ×  -35
+163  -  -45
+164  STO1  35 01
+165  PRTX  -14
+166  RTN  24
+167  *LBLe  21 16 15
+168  RCL1  36 01
+169  .  -62
+170  2  02
+171  ×  -35
+172  RCL1  36 01
+173  +  -55
+174  PRTX  -14
+175  RTN  24
+176  R/S  51

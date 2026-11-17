@@ -1,0 +1,121 @@
+model: 67
+title: Bell-Fruit (Mills Standard)
+source: HP-67/97 Users' Library Solutions: Games, program 3 (book pages 13-18; PDF pages 17-22); key codes are HP-67 (typed "67 Program Listing I")
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Data card (page 18, the Registers table): R4 .5235425653, R5 .2525025252, R6 .1314153514, R7 .1635104154,
+# R8 .2631342341, R9 .0345431343, A 10, B -.1, C .3, D 997, E .5284163 (the seed), S9 1
+# Note: the three wheels are a data card: store R4-R9 and A-E as above (R0, the pot, starts at 0). S9 holds 1 only to make the card prompt "Crd" (page 16); the program does not use it.
+# Note: E stores a new seed and clears the pot; A plays a round (the three symbols show one at a time in pauses), B shows the pot. The listing ends at step 112: E halts at the R/S of the empty step 113.
+# The wheel digits agree with the odds table of page 14 (e.g. 3 x 7 x 20 = 420 cherry-cherry-anything).
+001  f LBL A  31 25 11
+002  3  03
+003  h ST I  35 33
+004  f LBL 9  31 25 09
+005  g GSBf e  32 22 15
+006  2  02
+007  ×  71
+008  h RC I  35 34
+009  2  02
+010  ×  71
+011  2  02
+012  +  61
+013  +  61
+014  h X⇄I  35 24
+015  RCL (i)  34 24
+016  h X⇄Y  35 52
+017  h ST I  35 33
+018  h R↓  35 53
+019  g GSBf e  32 22 15
+020  RCL A  34 11
+021  ×  71
+022  f INT  31 83
+023  g 10ˣ  32 53
+024  ×  71
+025  g FRAC  32 83
+026  RCL A  34 11
+027  ×  71
+028  f INT  31 83
+029  STO (i)  33 24
+030  f DSZ  31 33
+031  GTO 9  22 09
+032  1  01
+033  RCL 3  34 03
+034  g X=Y  32 51
+035  GTO 1  22 01
+036  RCL 2  34 02
+037  g X≠Y  32 61
+038  GTO 3  22 03
+039  RCL 1  34 01
+040  g X≠Y  32 61
+041  GTO 2  22 02
+042  1  01
+043  f GSB 0  31 22 00
+044  h SF 0  35 51 00
+045  6  06
+046  h X⇄Y  35 52
+047  g X=Y  32 51
+048  GTO 4  22 04
+049  f LBL 2  31 25 02
+050  f X≠0  31 61
+051  GTO 3  22 03
+052  6  06
+053  RCL 3  34 03
+054  g X=Y  32 51
+055  GTO 3  22 03
+056  1  01
+057  f LBL 4  31 25 04
+058  h F? 0  35 71 00
+059  9  09
+060  f GSB 0  31 22 00
+061  f LBL 3  31 25 03
+062  h CF 0  35 61 00
+063  3  03
+064  h ST I  35 33
+065  0  00
+066  f LBL 5  31 25 05
+067  RCL (i)  34 24
+068  4  04
+069  h RC I  35 34
+070  -  51
+071  h X⇄I  35 24
+072  DSP (i)  23 24
+073  h X⇄I  35 24
+074  g 10ˣ  32 53
+075  ÷  81
+076  +  61
+077  h PAUSE  35 72
+078  f DSZ  31 33
+079  GTO 5  22 05
+080  RCL B  34 12
+081  f LBL 0  31 25 00
+082  STO + 0  33 61 00
+083  h R↓  35 53
+084  h RTN  35 22
+085  f LBL 1  31 25 01
+086  .  83
+087  2  02
+088  f GSB 0  31 22 00
+089  RCL 2  34 02
+090  g X≠Y  32 61  # KEY CODE printed 35 61; the KEY ENTRY g X≠Y (32 61, as at steps 037 and 040) and the logic (a second cherry adds RCL C, .3, to the .2) settle it.
+091  GTO 3  22 03
+092  RCL C  34 13
+093  f GSB 0  31 22 00
+094  GTO 3  22 03
+095  f LBL B  31 25 12
+096  DSP 2  23 02
+097  RCL 0  34 00
+098  h RTN  35 22
+099  g LBLf e  32 25 15
+100  RCL E  34 15
+101  RCL D  34 14
+102  ×  71
+103  g FRAC  32 83
+104  STO E  33 15
+105  h RTN  35 22
+106  f LBL E  31 25 15
+107  STO 0  33 00
+108  STO - 0  33 51 00
+109  g FRAC  32 83
+110  g X²  32 54
+111  STO E  33 15
+112  CLX  44

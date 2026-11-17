@@ -1,0 +1,23 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: COGO-Surveying, page 24 (PDF page 28), solution: inverse A-B, distance-distance intersection C (R1 = 276.03, R2 = 496.0369), inverse C-A, area
+# SET STATUS: FIX 4 (keyed: FIX DSP 4). The results are also printed (PRTX); the steady display is checked.
+# The input 180 after A is from the general User Instructions (page 6).
+# After R1 R/S the program shows R1² (User Instructions, page 25); the solution gives no value for it.
+# The book writes the distance BC as 276.03; the display is FIX 4 (276.0300).
+keys: FIX DSP 4                => 0.0000
+keys: 1100 ENTER 1200 A        => 180.0000
+keys: 1200.6548 ENTER 1845.3508 C => 1200.6548
+keys: E                        => 1845.3508
+keys: E                        => 81.0806
+keys: E                        => 653.1532
+keys: 276.03 R/S
+wait: 3
+keys: 496.0369 R/S             => 978.8711
+keys: E                        => 1681.0202
+keys: E                        => -143.2748
+keys: E                        => 276.0300
+keys: 1100 ENTER 1200 C        => 1100.0000
+keys: E                        => 1200.0000
+keys: E                        => -75.5157
+keys: E                        => 496.0369
+keys: f E                      => 63293.8059

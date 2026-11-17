@@ -1,0 +1,139 @@
+model: 97
+title: Portfolio Data Card
+source: HP-67/97 Users' Library Solutions: Home Management, program 9 "Stock Portfolio Valuation and Data Card", the data card program (printed second) (book pages 48-53; PDF pages 52-57); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing)
+# SET STATUS: flags 0-3 off, FIX 2 (angle not marked).
+# Note: writes the data cards that Stock Portfolio Valuation (09b) reads. After the
+# 18th stock it asks for a blank card (W/DATA), then clears the registers for the next card.
+# In the book's example, the valuation program card (09b) is read after the portfolio is
+# built, with the data still in the registers.
+001  *LBLA  21 11
+002  0  00
+003  STOI  35 46
+004  *LBL1  21 01
+005  ISZI  16 26 46
+006  GSB3  23 03
+007  GSBa  23 16 11
+008  GTO1  22 01
+009  RTN  24
+010  *LBLB  21 12
+011  1  01
+012  STOI  35 46
+013  *LBL2  21 02
+014  GSB3  23 03
+015  RCLi  36 45
+016  X=0?  16 -43
+017  GTOa  22 16 11
+018  ISZI  16 26 46
+019  GTO2  22 02
+020  RTN  24
+021  *LBLC  21 13
+022  DSP6  -63 06
+023  RCL0  36 00
+024  -  -45
+025  STOI  35 46
+026  RCLi  36 45
+027  R/S  51
+028  0  00
+029  STOi  35 45
+030  DSP2  -63 02
+031  RTN  24
+032  *LBLD  21 14
+033  DSP6  -63 06
+034  F0?  16 23 00
+035  PRTX  -14
+036  P⇄S  16 -51
+037  STO9  35 09
+038  P⇄S  16 -51
+039  DSP2  -63 02
+040  F0?  16 23 00
+041  SPC  16 -11
+042  RTN  24
+043  *LBLE  21 15
+044  DSP6  -63 06
+045  RCL0  36 00
+046  -  -45
+047  STOI  35 46
+048  GSBa  23 16 11
+049  DSP2  -63 02
+050  R/S  51
+051  *LBLa  21 16 11
+052  RCLI  36 46
+053  RCL0  36 00
+054  +  -55
+055  GSB5  23 05
+056  X⇄Y  -41
+057  F0?  16 23 00
+058  PRTX  -14
+059  X⇄Y  -41
+060  F0?  16 23 00
+061  PRTX  -14
+062  GSBb  23 16 12
+063  EEX  -23
+064  3  03
+065  ÷  -24
+066  +  -55
+067  F0?  16 23 00
+068  SPC  16 -11
+069  F0?  16 23 00
+070  SPC  16 -11
+071  STOi  35 45
+072  RTN  24
+073  *LBL3  21 03
+074  1  01
+075  8  08
+076  RCLI  36 46
+077  X≤Y?  16 -35
+078  RTN  24
+079  R↓  -31
+080  WDTA  16 -61
+081  0  00
+082  R/S  51
+083  R↓  -31
+084  RCL0  36 00
+085  +  -55
+086  CLRG  16 -53
+087  P⇄S  16 -51
+088  CLRG  16 -53
+089  STO0  35 00
+090  GTOA  22 11
+091  RTN  24
+092  *LBLb  21 16 12
+093  ENT↑  -21
+094  FRC  16 44
+095  X=0?  16 -43
+096  GTOc  22 16 13
+097  EEX  -23
+098  1  01
+099  ×  -35
+100  INT  16 34
+101  LSTX  16 -63
+102  FRC  16 44
+103  ÷  -24
+104  EEX  -23
+105  1  01
+106  ÷  -24
+107  X⇄Y  -41
+108  INT  16 34
+109  *LBLc  21 16 13
+110  +  -55
+111  RTN  24
+112  *LBLe  21 16 15
+113  F0?  16 23 00
+114  GTO4  22 04
+115  SF0  16 21 00
+116  1  01
+117  RTN  24
+118  *LBL4  21 04
+119  0  00
+120  CF0  16 22 00
+121  RTN  24
+122  *LBL5  21 05
+123  F0?  16 23 00
+124  GTO6  22 06
+125  R/S  51
+126  RTN  24
+127  *LBL6  21 06
+128  PRTX  -14
+129  R/S  51
+130  RTN  24
+131  R/S  51

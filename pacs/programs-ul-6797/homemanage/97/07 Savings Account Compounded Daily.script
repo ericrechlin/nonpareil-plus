@@ -1,0 +1,40 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Home Management, page 32 (PDF page 36), sample problem: starting year 1976, interest 5.25%, eleven transactions
+# Registers are clear at power-on (the book's step 2, f CL REG).
+keys: 1976 A
+keys: 5.25 B
+# 1. July 1 deposit $1500.00
+keys: 7.01 C
+keys: 1500 D                   => 1500.00
+# 2. September 22 deposit $154.50
+keys: 9.22 C
+keys: 154.50 D                 => 1672.50
+# 3. September 27 withdraw $148.00
+keys: 9.27 C
+keys: 148 E                    => 1525.70
+# 4. October 15 deposit $133.33
+keys: 10.15 C
+keys: 133.33 D                 => 1662.99
+# 5. October 16 withdraw $15.87
+keys: 10.16 C
+keys: 15.87 E                  => 1647.35
+# 6. November 5 withdraw $180.00
+keys: 11.05 C
+keys: 180 E                    => 1472.10
+# 7. February 12 deposit $40.00 (the year changes by itself)
+keys: 2.12 C
+keys: 40 D                     => 1533.19
+# 8. July 7 withdraw $300.00
+keys: 7.07 C
+keys: 300 E                    => 1265.48
+# 9. November 22 withdraw $50.00
+keys: 11.22 C
+keys: 50 E                     => 1240.83
+# 10. May 5 deposit $173.21
+keys: 5.05 C
+keys: 173.21 D                 => 1443.64
+# 11. October 22 withdraw $400.00
+keys: 10.22 C
+keys: 400 E                    => 1079.34
+# Total interest.
+keys: RCL 0                    => 172.17

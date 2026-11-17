@@ -1,0 +1,119 @@
+model: 97
+title: Tangent Circle to Two Straight Lines With a Given Radius
+source: HP-67/97 Users' Library Solutions: Geometry, program 9 (book pages 46-51; PDF pages 50-55); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape). Program Description I titles it "Tangent Circle to Two Straight Lines with a Given Radius".
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 4.
+# Note: step 088 is printed X⇄Y, so GTO3 (step 089) always runs and f b takes y from line 2 (steps 090-097 are never reached; they take it from line 1). The scan has "X>Y" written by hand beside step 088, which would make the choice conditional. Kept as printed: f b fails (tan 90) when line 2 is vertical.
+001  *LBLA  21 11
+002  STO8  35 08
+003  RTN  24
+004  *LBLB  21 12
+005  RCL8  36 08
+006  GTO1  22 01
+007  *LBLC  21 13
+008  RCL8  36 08
+009  CHS  -22
+010  *LBL1  21 01
+011  X⇄Y  -41
+012  F1?  16 23 01
+013  GTO2  22 02
+014  STO3  35 03
+015  X⇄Y  -41
+016  →R  44
+017  X⇄Y  -41
+018  R↓  -31
+019  +  -55
+020  STO2  35 02
+021  R↓  -31
+022  X⇄Y  -41
+023  -  -45
+024  STO1  35 01
+025  SF1  16 21 01
+026  RTN  24
+027  *LBL2  21 02
+028  STO6  35 06
+029  X⇄Y  -41
+030  →R  44
+031  X⇄Y  -41
+032  R↓  -31
+033  +  -55
+034  STO5  35 05
+035  R↓  -31
+036  X⇄Y  -41
+037  -  -45
+038  STO4  35 04
+039  CF1  16 22 01
+040  RTN  24
+041  *LBLD  21 14
+042  X<0?  16 -45
+043  GTOC  22 13
+044  GTOB  22 12
+045  *LBLE  21 15
+046  X<0?  16 -45
+047  GTOB  22 12
+048  GTOC  22 13
+049  RTN  24
+050  *LBLa  21 16 11
+051  RCL5  36 05
+052  RCL2  36 02
+053  -  -45
+054  RCL3  36 03
+055  COS  42
+056  STO7  35 07
+057  ×  -35
+058  RCL6  36 06
+059  COS  42
+060  STO8  35 08
+061  ×  -35
+062  RCL1  36 01
+063  RCL8  36 08
+064  ×  -35
+065  RCL3  36 03
+066  SIN  41
+067  ×  -35
+068  +  -55
+069  RCL4  36 04
+070  RCL7  36 07
+071  ×  -35
+072  RCL6  36 06
+073  SIN  41
+074  ×  -35
+075  -  -45
+076  RCL3  36 03
+077  RCL6  36 06
+078  -  -45
+079  SIN  41
+080  ÷  -24
+081  STO7  35 07
+082  RTN  24
+083  *LBLb  21 16 12
+084  RCL3  36 03
+085  ABS  16 31
+086  9  09
+087  0  00
+088  X⇄Y  -41  # printed X⇄Y; "X>Y" is written by hand beside it in the scan (see the Note)
+089  GTO3  22 03
+090  RCL7  36 07
+091  RCL1  36 01
+092  -  -45
+093  RCL3  36 03
+094  TAN  43
+095  ×  -35
+096  RCL2  36 02
+097  GTO4  22 04
+098  *LBL3  21 03
+099  RCL7  36 07
+100  RCL4  36 04
+101  -  -45
+102  RCL6  36 06
+103  TAN  43
+104  ×  -35
+105  RCL5  36 05
+106  *LBL4  21 04
+107  +  -55
+108  STO5  35 05
+109  RCL7  36 07
+110  STO4  35 04
+111  R↓  -31
+112  SPC  16 -11
+113  R/S  51
+114  RTN  24

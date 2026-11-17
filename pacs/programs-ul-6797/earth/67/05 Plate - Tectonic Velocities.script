@@ -1,0 +1,23 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Earth Sciences, page 18 (PDF page 24), solutions 1 (Europe relative to North America, Minster et al. 1974) and 2 (hot-spots relative to the Pacific plate)
+# hand-written: the HP-67 keys CL REG as f EEX and R↓ as h 8.
+# 1. CL REG (f EEX on the 67, code 31 43); Eurasian plate into memory, North American plate subtracted.
+keys: f EEX 1.46 ENTER 3.968 CHS ENTER 9.193 D
+wait: 2
+keys: 2.114 ENTER 4.816 CHS ENTER 6.472 C
+wait: 2
+keys: D
+wait: 2
+# (a) omega (cm/yr), lambda-omega and L-omega (deg)
+keys: RCL 1 RCL 2 RCL 3 B      => 2.92
+keys: h 8                      => 127.64
+keys: h 8                      => 68.52
+# (b) mid-Atlantic ridge at 45 N, 28 W: Vn (printed "- 0.44"), Ve, V (cm/yr), Z (deg)
+keys: 45 ENTER 28 CHS E        => -0.44
+keys: R/S                      => 2.61
+keys: R/S                      => 2.65
+keys: R/S                      => 99.59
+# 2. 9.23 cm/yr about 67.3 N, 59.4 W: omega-z, omega-y, omega-x
+keys: f EEX 67.3 ENTER 59.4 CHS ENTER 9.23 A => 8.52
+keys: h 8                      => -3.07
+keys: h 8                      => 1.81

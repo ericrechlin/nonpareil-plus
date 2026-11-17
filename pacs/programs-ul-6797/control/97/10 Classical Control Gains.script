@@ -1,0 +1,18 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Control Systems, page 42 (PDF page 46), sample problems 1-2; user instructions page 43 (PDF page 47)
+# 1. Open loop test, L = 1, R = 1/2: a) P kc = 2; b) PI kc = 1.8, Ti = 3.3; c) PID kc = 2.4, Ti = 2.0, T0 = 0.5.
+keys: .5 ENTER 1 A             => 0.00
+keys: C                        => 2.00
+keys: D                        => 1.80
+keys: R/S                      => 3.30
+keys: E                        => 2.40
+keys: R/S                      => 2.00
+keys: R/S                      => 0.50
+# 2. Closed loop test, ku = 10, Pu = 50: a) kc = 5; b) kc = 4.5, Ti = 41.5; c) kc = 6, Ti = 25, T0 = 6.25.
+keys: 10 ENTER 50 B            => 0.00
+keys: C                        => 5.00
+keys: D                        => 4.50
+keys: R/S                      => 41.50
+keys: E                        => 6.00
+keys: R/S                      => 25.00
+keys: R/S                      => 6.25

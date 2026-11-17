@@ -1,0 +1,18 @@
+# copied by tools/ul_6797.py from ../97/01 Blood Pressure Averages and Mean Arterial Pressure.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Medical Practitioner, page 2 (PDF page 8), sample problem: readings 120/80, 140/90, 130/85 (150/100 keyed in error and deleted)
+# The book writes the results without a decimal point ("93."; "130", "85", "3"); DSP 0 shows "130." ...
+keys: f A                      => 0.
+keys: 120 A 80 B C             => 93.
+keys: 140 A 90 B C             => 107.
+# An erroneous reading, then D and E take it out again.
+keys: 150 A 100 B C            => 117.
+keys: 150 D 100 E              => 117.
+# The last reading: each R/S shows the average.
+keys: 130 A                    => 130.
+keys: R/S                      => 130.
+keys: 85 B                     => 85.
+keys: R/S                      => 85.
+keys: C                        => 100.
+keys: R/S                      => 100.
+keys: R/S                      => 3.

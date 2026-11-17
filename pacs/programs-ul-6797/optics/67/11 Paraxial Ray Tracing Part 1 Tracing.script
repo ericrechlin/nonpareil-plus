@@ -1,0 +1,57 @@
+# copied by tools/ul_6797.py from ../97/11 Paraxial Ray Tracing Part 1 Tracing.script
+model: 67
+# (the 97 script without its printer switch and print: lines)
+source: HP-67/97 Users' Library Solutions: Optics, page 58 (PDF page 62), problems 1 and 2 (the 3-surface lens), with the data stored as on page 63 (program 12)
+# The book's procedure: store the data with the Storing Program (Part 2), read the Tracing Program (Part 1),
+# run problem 1; for problem 2 read the Storing Program again (the book says "Part 1" there: a slip, the keys
+# 6 C, 0 R/S, -18 R/S are Part 2's error-correction entry, re-storing register 6: u1 = 0, l1 = -18), then the
+# Tracing Program again. Each card is read between runs (card: a second calculator writes it, this one reads it;
+# registers are kept).
+card: 12 Paraxial Ray Tracing Part 2 Storing.txt
+# Page 63: store the lens data (R1 N1 N2 t1 u1 l1 y1, then R N N' t for surfaces 2 and 3).
+keys: A                        => 4.
+keys: 1.674 R/S              => 4.
+keys: 1.0 R/S                => 5.
+keys: 1.517 R/S              => 5.
+keys: .349 R/S               => 6.
+keys: 0 R/S                  => 6.
+keys: 0 R/S                  => 7.
+keys: .55 R/S                => 8.
+keys: -1.032 R/S             => 8.
+keys: 1.517 R/S              => 9.
+keys: 1.649 R/S              => 9.
+keys: .10 R/S                => 10.
+keys: -2.35 R/S              => 10.
+keys: 1.649 R/S              => 11.
+keys: 1.0 R/S                => 11.
+card: 11 Paraxial Ray Tracing Part 1 Tracing.txt
+# Problem 1: print option on, trace a ray parallel to the axis at y1 = 0.55 (u2 y2 u3 y3 u4 printed), BFL; B gives EFL.
+keys: f E                      => 1.00
+keys: 3 A
+wait: 120
+keys:                          => 2.069
+keys: B                        => 2.255
+card: 12 Paraxial Ray Tracing Part 2 Storing.txt
+# Problem 2 a: the object 18 to the left: register 6 holds u1 = 0, l1 = -18.
+keys: 6 C                      => 6.
+keys: 0 R/S                    => 6.
+keys: -18 R/S                  => 7.
+card: 11 Paraxial Ray Tracing Part 1 Tracing.txt
+# Problem 2 c-g: print option off (f E), l'n (A), h = 0.55 (E), n R/S gives BFL, l'n R/S gives h', m and m-bar.
+# A printed error, kept as printed: the book shows 0.00 after f E, as if flag 1 (print) were still set from
+# problem 1. Reading the Part 1 card sets the status recorded on it (problem 1 shows 1.00 after f E, read from
+# the same card, so flag 1 is clear after the read): f E turns printing on and shows 1.00 (settled below).
+# With printing on, A and R/S also print u and y at each surface (not in the book), so h' -0.078 and
+# m -0.142 (printed only) are not checked; the displays 2.390, 0.000, 2.069 and m-bar 0.020 are.
+# Settled: the book's aim is "print option off" (its 0.00); after the card read f E first turns
+# printing on (1.00, as in problem 1), so f E is pressed again to turn it off, showing the book's 0.00.
+keys: f E                      => 1.00
+keys: f E                      => 0.00
+keys: 3 A
+wait: 120
+keys:                          => 2.390
+keys: 0.55 E                   => 0.000
+keys: 3 R/S
+wait: 120
+keys:                          => 2.069
+keys: 2.390 R/S                => 0.020

@@ -1,0 +1,18 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Marketing/Sales, page 43 (PDF page 47), examples 1-2
+# Example 1: investment 250,000, ten annual cash flows (no more than 22: no B)
+keys: 250000 A                 => 250000.00
+keys: 46423 C 40710 C 36638 C 34097 C 32485 C 23199 C 21612 C 20037 C 18460 C 311406 C => 10.00
+keys: D
+wait: 120
+keys:                          => 13.98
+# Example 2: investment 30,000, 24 monthly cash flows (more than 22: the largest,
+# 35,000, keyed with B first)
+keys: 30000 A                  => 30000.00
+keys: 35000 B                  => 35000.00
+keys: 16 C 50 C 175 C 181 C 143 C 147 C 151 C 176 C 184 C 193 C 157 C 190 C => 12.00
+keys: 201 C 195 C 178 C 197 C 210 C 220 C 206 C 194 C 187 C 190 C 201 C 35000 C => 24.00
+keys: D
+wait: 300
+keys:                          => 1.15
+keys: 12 *                     => 13.79

@@ -1,0 +1,153 @@
+model: 97
+title: Basic Traverse, Inverse and Sideshots
+source: HP-67/97 Users' Library Solutions: COGO-Surveying, program COGO-01 (book pages 7-11; PDF pages 11-15); key codes are HP-97 (the forms read "97 Program Listing I/II"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 4.
+# Note: Angles are entered and shown in DD.MMSS. f d is the mode switch: 0 f d traverse, 1 f d single side shot, 2 f d multiple side shots. At each distance stop the display shows 1.0000-09 (a stand-in for a zero distance); key the distance and R/S.
+# Labels 0, 1 and 2 each occur twice, as printed: GTO i after 0, 1 or 2 f d finds the second of each (steps 124-135).
+001  *LBLA  21 11
+002  STO2  35 02
+003  R↓  -31
+004  STO1  35 01
+005  CLX  -51
+006  STO6  35 06
+007  1  01
+008  8  08
+009  0  00
+010  STO9  35 09
+011  RTN  24
+012  *LBLC  21 13
+013  RCL2  36 02
+014  -  -45
+015  X⇄Y  -41
+016  RCL1  36 01
+017  -  -45
+018  GTO0  22 00
+019  *LBLb  21 16 12
+020  X⇄Y  -41
+021  HMS→  16 36
+022  X⇄Y  -41
+023  ENT↑  -21
+024  ENT↑  -21
+025  2  02
+026  ÷  -24
+027  INT  16 34
+028  RCL9  36 09
+029  ×  -35
+030  X⇄Y  -41
+031  RCL9  36 09
+032  ×  -35
+033  COS  42
+034  R↑  16 -31
+035  ×  -35
+036  -  -45
+037  GTO2  22 02
+038  *LBLB  21 12
+039  HMS→  16 36
+040  GTO2  22 02
+041  *LBLD  21 14
+042  HMS→  16 36
+043  RCL5  36 05
+044  +  -55
+045  *LBL2  21 02
+046  EEX  -23
+047  CHS  -22
+048  9  09
+049  CF3  16 22 03
+050  R/S  51
+051  F3?  16 23 03
+052  GSB8  23 08
+053  →R  44
+054  *LBL0  21 00
+055  STO8  35 08
+056  X⇄Y  -41
+057  STO7  35 07
+058  RCL2  36 02
+059  +  -55
+060  RCL8  36 08
+061  RCL1  36 01
+062  +  -55
+063  RCL7  36 07
+064  RCL8  36 08
+065  →P  34
+066  STO4  35 04
+067  R↓  -31
+068  →HMS  16 35
+069  STO3  35 03
+070  F1?  16 23 01
+071  GTO1  22 01
+072  F2?  16 23 02
+073  GTO1  22 01
+074  LSTX  16 -63
+075  STO5  35 05
+076  R↓  -31
+077  R↓  -31
+078  STO1  35 01
+079  R↓  -31
+080  STO2  35 02
+081  RCL7  36 07
+082  2  02
+083  ÷  -24
+084  -  -45
+085  RCL8  36 08
+086  ×  -35
+087  ST-6  35 -45 06
+088  RCL2  36 02
+089  RCL1  36 01
+090  RCL3  36 03
+091  *LBL1  21 01
+092  RCL4  36 04
+093  X⇄Y  -41
+094  R↓  -31
+095  *LBLE  21 15
+096  R↓  -31
+097  PRTX  -14
+098  RTN  24
+099  *LBL8  21 08
+100  X⇄Y  -41
+101  R↓  -31
+102  RTN  24
+103  *LBLa  21 16 11
+104  HMS→  16 36
+105  ENT↑  -21
+106  SIN  41
+107  SIN⁻¹  16 41
+108  X<0?  16 -45
+109  CHS  -22
+110  →HMS  16 35
+111  PRTX  -14
+112  R↓  -31
+113  9  09
+114  0  00
+115  ÷  -24
+116  1  01
+117  +  -55
+118  INT  16 34
+119  PRTX  -14
+120  RTN  24
+121  *LBLd  21 16 14
+122  STOI  35 46
+123  GTOi  22 45
+124  *LBL0  21 00
+125  CF1  16 22 01
+126  CF2  16 22 02
+127  RTN  24
+128  *LBL1  21 01
+129  SF2  16 21 02
+130  CF1  16 22 01
+131  RTN  24
+132  *LBL2  21 02
+133  SF1  16 21 01
+134  CF2  16 22 02
+135  RTN  24
+136  *LBLe  21 16 15
+137  RCL6  36 06
+138  ABS  16 31
+139  PRTX  -14
+140  RTN  24
+141  *LBLc  21 16 13
+142  ABS  16 31
+143  RCL9  36 09
+144  X⇄Y  -41
+145  CHS  -22
+146  HMS+  16 -55
+147  RTN  24

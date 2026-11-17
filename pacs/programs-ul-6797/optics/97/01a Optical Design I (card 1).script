@@ -1,0 +1,27 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Optics, page 2 (PDF page 6), sample problem (crown BSC-2 N 1.5193, dN .00804; flint DF-4 N 1.6509, dN .01904; EFL 124), keyed per the User Instructions (pages 3 and 6)
+# Hand-written for each model: on the 97 FIX n is FIX DSP n. Card 1's SET STATUS is FIX 0, card 2's FIX 3
+# (a real program card sets the display when read; the harness's load: does not, so it is keyed).
+keys: FIX DSP 0                     => 0.
+keys: A                        => 1.
+keys: 1.5193 R/S               => 2.
+keys: 1.6509 R/S               => 0.
+keys: B                        => 1.
+keys: .00804 R/S               => 2.
+keys: .01904 R/S               => 0.
+keys: C                        => 1.
+keys: 124 R/S                  => 0.
+keys: D                        => 0.
+# "Load card B": card 2, registers kept.
+load: 01b Optical Design I (card 2).txt
+keys: FIX DSP 3                     => 0.000
+keys: E                        => -0.020
+keys: A                        => 21.846
+keys: B                        => 78.225
+keys: C                        => 22.824
+keys: D                        => 17.318
+# The second solution: the book writes f A - f D (f a - f d; the third is written "f BC", the B struck out).
+keys: f A                      => 75.352
+keys: f B                      => -50.710
+keys: f C                      => -51.007
+keys: f D                      => -176.242

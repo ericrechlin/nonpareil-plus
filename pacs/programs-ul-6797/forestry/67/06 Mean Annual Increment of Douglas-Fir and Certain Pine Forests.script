@@ -1,0 +1,7 @@
+# copied by tools/ul_6797.py from ../97/06 Mean Annual Increment of Douglas-Fir and Certain Pine Forests.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Forestry, page 24 (PDF page 28), sample problems a-d: Douglas-fir site indices 150 and 70 (A), pine 160 and 80 (B)
+keys: 150 A                     => 149.72
+keys: 160 B                     => 233.53
+keys: 70 A                      => 39.66
+keys: 80 B                      => 60.25

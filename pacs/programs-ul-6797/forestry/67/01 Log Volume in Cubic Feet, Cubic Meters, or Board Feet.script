@@ -1,0 +1,6 @@
+# copied by tools/ul_6797.py from ../97/01 Log Volume in Cubic Feet, Cubic Meters, or Board Feet.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Forestry, page 2 (PDF page 6), sample problem: t = .5, d = 10, L = 32
+keys: .5 A 10 ENTER 32 B C      => 25.13
+keys: D                         => 162.84
+keys: E                         => 0.71

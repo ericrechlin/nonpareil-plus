@@ -1,0 +1,24 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Chemistry, page 20 (PDF page 24), examples 1-4
+# f A toggles the mode (flag 0) and shows it: 0.00 ideal gas, 1.00 Redlich-Kwong. The book says "Select ideal gas
+# by pressing f A until 0.00 is displayed" (User Instructions step 2: "using mode toggle"), and its keystroke lines
+# show presses from some earlier state: "f A f A" in example 1, one "f A" in examples 2-4. From power-on (flag 0
+# clear) and one example after another, the toggle needs one press in examples 1 and 3 and two in 2 and 4 to show
+# the book's mode; each press is checked.
+# Example 1 (book: f A f A -> 0.00)
+keys: f A                      => 0.00
+keys: 25000 B .63 C 83.14 D 1200 E A  => 2.51
+# Example 2 (book: f A -> 0.00)
+keys: f A                      => 1.00
+keys: f A                      => 0.00
+keys: 513 E 29 #52 C 0.7302 D 1 A B   => 12.92
+keys: #52                      => 0.08
+keys: 1.32 A 555 E B #52       => 0.09
+# Example 3 (book: f A -> 1.00)
+keys: f A                      => 1.00
+keys: 305.5 f B 48.2 f C 82.05 D 1 C 400 E 800 B A  => 36.27
+# Example 4 (book: f A -> 1.00)
+keys: f A                      => 0.00
+keys: f A                      => 1.00
+keys: 72.9 f C 304.2 f B 82.05 D 6 C 50 A 500 E B  => 4695.86
+keys: 5000 B C                 => 6.39

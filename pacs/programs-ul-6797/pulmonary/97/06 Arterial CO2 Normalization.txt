@@ -1,0 +1,55 @@
+model: 97
+title: Arterial CO2 Normalization
+source: HP-67/97 Users' Library Solutions: Pulmonary, program 6 (book pages 30-33; PDF pages 36-39); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLA  21 11
+002  X<0?  16 -45
+003  GSB1  23 01
+004  STO6  35 06
+005  RTN  24
+006  *LBL1  21 01
+007  2  02
+008  .  -62
+009  2  02
+010  CHS  -22
+011  ÷  -24
+012  RTN  24
+013  *LBLB  21 12
+014  STO1  35 01
+015  5  05
+016  -  -45
+017  STO8  35 08
+018  RCL1  36 01
+019  RTN  24
+020  *LBLC  21 13
+021  STO8  35 08
+022  RTN  24
+023  *LBLD  21 14
+024  STO7  35 07
+025  RTN  24
+026  *LBLE  21 15
+027  RCL6  36 06
+028  1  01
+029  .  -62
+030  4  04
+031  7  07
+032  ×  -35
+033  +  -55
+034  RCL7  36 07
+035  X⇄Y  -41
+036  -  -45
+037  4  04
+038  0  00
+039  RCL1  36 01
+040  RCL8  36 08
+041  -  -45
+042  -  -45
+043  ÷  -24
+044  4  04
+045  0  00
+046  RCL1  36 01
+047  -  -45
+048  ×  -35
+049  PRTX  -14
+050  RTN  24
+051  R/S  51

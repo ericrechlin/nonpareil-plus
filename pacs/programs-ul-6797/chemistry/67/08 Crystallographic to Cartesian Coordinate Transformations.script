@@ -1,0 +1,19 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Chemistry, page 40 (PDF page 44), solutions 1-7
+# SET STATUS FIX 3 (keyed: DSP 3).
+# B, C and D pause (PSE) on x, y and z of the point and then show the point number; the steady value is checked.
+keys: DSP 3                    => 0.000
+keys: 11.716 ENTER 8.102 ENTER 11.166 A  => 0.000
+keys: 90.00 ENTER 106.14 ENTER 90.00 f A  => 0.000
+# 3) x1 6.267, y1 3.322, z1 2.027 (pauses)
+keys: 0.585 ENTER 0.410 ENTER 0.189 B  => 1.000
+# 4) x2 5.424, y2 2.098, z2 1.823 (pauses)
+keys: 0.508 ENTER 0.259 ENTER 0.170 C  => 2.000
+# 5) x3 4.932, y3 2.017, z3 0.365 (pauses)
+keys: 0.430 ENTER 0.249 ENTER 0.034 D  => 3.000
+# 6) distances 1-2, 2-3, 1-3
+keys: 12 f D                   => 1.500
+keys: RCL B                    => 1.541
+keys: RCL C                    => 2.499
+# 7) angle 1-2-3
+keys: E                        => 110.536

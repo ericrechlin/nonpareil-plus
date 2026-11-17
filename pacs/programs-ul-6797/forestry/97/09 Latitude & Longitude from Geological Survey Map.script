@@ -1,0 +1,16 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Forestry, page 38 (PDF page 42), solutions 1-4 (the book writes the positions as 56° 45' 00" etc.; FIX 4 shows D.MS as 56.4500)
+# SET STATUS FIX 4 (DSP 4 from power-on FIX 2).
+keys: DSP 4
+# 1. Latitude: reference 56-40' N, scale 1:100,000, 9.28 cm north.
+keys: 56.4 A 100000 B 9.28 D E  => 56.4500
+keys: RCL 4                     => 111355.4656
+# 2. Latitude: reference 41-32'-30" N, scale 1:24,000, 7.58 in south.
+keys: 41.3230 A 24000 B 7.58 CHS C E  => 41.3000
+keys: RCL 4                     => 111062.7586
+# 3. Longitude: reference parallel 56-37' N, 1:100,000, 10.23 cm west (decreasing), reference 8-40' E.
+keys: 56.37 A 100000 B 10.23 CHS D 8.40 f E  => 8.3000
+keys: RCL 4                     => 61397.8967
+# 4. Longitude: reference parallel 41-30' N, 1:24,000, 5.7 in (increasing), reference 72-45' W.
+keys: 41.30 A 24000 B 5.7 C 72.45 f E  => 72.4730
+keys: RCL 4                     => 83498.5421

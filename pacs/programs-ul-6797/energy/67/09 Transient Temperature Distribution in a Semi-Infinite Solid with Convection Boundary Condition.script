@@ -1,0 +1,18 @@
+# copied by tools/ul_6797.py from ../97/09 Transient Temperature Distribution in a Semi-Infinite Solid with Convection Boundary Condition.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Energy Conservation, program 9, page 41 (PDF page 47), sample problem: x = 10^-2, theta = 10^-1, alpha = 7.141 x 10^-3, k = 6.322 x 10^-3, h = 0.6; Ti = 1050, T-infinity = 450; user instructions page 42 (PDF page 48)
+keys: DSP 4                    => 0.0000   # SET STATUS FIX 4
+keys: 1 EEX CHS 2 STO 4 1 EEX CHS 1 STO 5 7.141 EEX CHS 3 STO 6
+keys: 6 EEX CHS 1 STO 7 6.322 EEX CHS 3 STO 8
+# A, B (the error function series), C and D are pressed one at a time, each after the program
+# stops (the book gives only the final x-bar): the waits keep each key off a running program.
+keys: A
+wait: 10
+keys: B
+wait: 60
+keys: C
+wait: 60
+keys: D                        => 0.3973
+# The book writes T = 688.40 (2 places; the FIX 4 display has 4): DSP 2 is keyed to check it.
+keys: 1050 ENTER 450 - × 450 +
+keys: DSP 2                    => 688.40

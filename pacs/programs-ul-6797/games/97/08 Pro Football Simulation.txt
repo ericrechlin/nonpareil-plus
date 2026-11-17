@@ -1,0 +1,147 @@
+model: 97
+title: Pro Football Simulation
+source: HP-67/97 Users' Library Solutions: Games, program 8 (book pages 40-44; PDF pages 44-48); key codes are HP-97 (the forms read "97 Program Listing I" and "II"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off; DEG; FIX, n = 2.
+# Data card (page 44, the DATA register tape, printed in FIX 3): R0 .5284163 (the seed; its last digits written in by hand), R1 2.000,
+# R2 6.001, R3 9.002, R4 12.003, R5 15.004, R6 17.105, R7 21.404, R8 24.503, R9 36.802, A-E and I 0,
+# S0 17.013, S1 13.006, S2 17.106, S3 25.002, S4-S9 0
+# Each play code is G3.G2G1 (G3 the integer part, G2 one digit, G1 two digits), so the tape's three decimals are exact. R9 is read 36.802 (the dot-matrix 0 has a slash, the 8 a bar).
+# Note: the play codes are a data card (both sides): store R0-R9 as above, then f P⇄S, S0-S3 (as R0-R3), f P⇄S again. S8 counts the plays and S9 holds the status.
+001  *LBLE  21 15
+002  STOI  35 46
+003  9  09
+004  X⇄Y  -41
+005  X>Y?  16 -34
+006  SF2  16 21 02
+007  RCLi  36 45
+008  INT  16 34
+009  LSTX  16 -63
+010  FRC  16 44
+011  1  01
+012  0  00
+013  X⇄Y  -41
+014  ×  -35
+015  INT  16 34
+016  LSTX  16 -63
+017  FRC  16 44
+018  EEX  -23
+019  2  02
+020  ×  -35
+021  GSBe  23 16 15
+022  RTN  24
+023  *LBLe  21 16 15
+024  SF1  16 21 01
+025  STOA  35 11
+026  5  05
+027  X⇄Y  -41
+028  X>Y?  16 -34
+029  CHS  -22
+030  STOD  35 14
+031  R↓  -31
+032  R↓  -31
+033  STOB  35 12
+034  X=0?  16 -43
+035  CF1  16 22 01
+036  R↓  -31
+037  STOC  35 13
+038  CLX  -51
+039  F2?  16 23 02
+040  GTOA  22 11
+041  RTN  24
+042  *LBLB  21 12
+043  GSBd  23 16 14
+044  RCLD  36 14
+045  -  -45
+046  STOE  35 15
+047  GTO0  22 00
+048  *LBLA  21 11
+049  GSBd  23 16 14
+050  2  02
+051  ×  -35
+052  RCLD  36 14
+053  3  03
+054  ×  -35
+055  -  -45
+056  STOE  35 15
+057  GTO0  22 00
+058  *LBLD  21 14
+059  RCLB  36 12
+060  STOD  35 14
+061  GTOB  22 12
+062  *LBLC  21 13
+063  RCLB  36 12
+064  STOD  35 14
+065  GTOA  22 11
+066  *LBLd  21 16 14
+067  RCL0  36 00
+068  9  09
+069  9  09
+070  7  07
+071  ×  -35
+072  FRC  16 44
+073  STO0  35 00
+074  RCLC  36 13
+075  ×  -35
+076  INT  16 34
+077  RTN  24
+078  *LBL0  21 00
+079  F1?  16 23 01
+080  GTO1  22 01
+081  4  04
+082  0  00
+083  STOC  35 13
+084  GSBd  23 16 14
+085  X=0?  16 -43
+086  ÷  -24
+087  GSBc  23 16 13
+088  RTN  24
+089  *LBL1  21 01
+090  RCLA  36 11
+091  STOC  35 13
+092  GSBd  23 16 14
+093  X=0?  16 -43
+094  RTN  24
+095  9  09
+096  STOC  35 13
+097  GSBd  23 16 14
+098  X=0?  16 -43
+099  ÷  -24
+100  GSBc  23 16 13
+101  RTN  24
+102  *LBLc  21 16 13
+103  P⇄S  16 -51
+104  1  01
+105  ST+8  35 -55 08
+106  RCLE  36 15
+107  ENT↑  -21
+108  ENT↑  -21
+109  RCL9  36 09
+110  +  -55
+111  .  -62
+112  1  01
+113  +  -55
+114  STO9  35 09
+115  X⇄Y  -41
+116  PRTX  -14
+117  R↓  -31
+118  P⇄S  16 -51
+119  RTN  24
+120  *LBLa  21 16 11
+121  P⇄S  16 -51
+122  STO9  35 09
+123  P⇄S  16 -51
+124  RTN  24
+125  *LBLb  21 16 12
+126  STOI  35 46
+127  *LBL2  21 02
+128  RCL0  36 00
+129  9  09
+130  9  09
+131  7  07
+132  ×  -35
+133  FRC  16 44
+134  STO0  35 00
+135  DSZI  16 25 46
+136  GTO2  22 02
+137  RTN  24
+138  R/S  51

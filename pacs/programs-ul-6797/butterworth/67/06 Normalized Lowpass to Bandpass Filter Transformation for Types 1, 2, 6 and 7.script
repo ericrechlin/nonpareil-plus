@@ -1,0 +1,21 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Butterworth and Chebyshev Filters, pages 44-45 (PDF pages 50-51), sample problem: type 6 Butterworth bandpass, 5th order, fo = 10 kHz, BW = 500 Hz, R = 50 ohms
+# hand-written: the 67 has no printer (PRTX pauses), so only the common capacitor C, the value
+# left in X at the end, is checked here (the 97 script checks the whole tape); RAD, FIX and ENG
+# are keyed differently. Program 5's coefficients are checked by its own 67 script.
+# Solution step 1: load program 5 and obtain the 5th order Butterworth coefficients.
+load: 05 Butterworth and Chebyshev Lowpass Normalized Coefficients.txt
+# Program 5's SET STATUS: RAD (h CHS) and FIX 6 (f DSP DSP 6).
+keys: h CHS f DSP DSP 6        => 0.000000
+keys: 5 A f A
+wait: 120
+# Step 2: load this program (registers kept).
+load: 06 Normalized Lowpass to Bandpass Filter Transformation for Types 1, 2, 6 and 7.txt
+# This program's SET STATUS: RAD (h CHS) and ENG 3 (h DSP DSP 3).
+keys: CLx h CHS h DSP DSP 3    => 0.000 00
+# Steps 3-6: fo = 10^4 Hz, BW = 500 Hz, R = 50 ohms, type 6 (f c).
+keys: EEX 4 A 500 B 50 C
+keys: f C
+wait: 120
+# The last value left in X is the common capacitor C (R5), printed 25.75-09 on the book's tape.
+keys:                          => 25.75 -09

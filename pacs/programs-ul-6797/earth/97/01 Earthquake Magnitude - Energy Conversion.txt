@@ -1,0 +1,96 @@
+model: 97
+title: Earthquake Magnitude - Energy Conversion
+source: HP-67/97 Users' Library Solutions: Earth Sciences, program 1 (book pages 1-4; PDF pages 7-10); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLD  21 14
+002  SCI  -12
+003  DSP9  -63 09
+004  STO2  35 02
+005  RTN  24
+006  *LBLA  21 11
+007  1  01
+008  1  01
+009  .  -62
+010  3  03
+011  STO1  35 01
+012  1  01
+013  .  -62
+014  8  08
+015  STO4  35 04
+016  GTO9  22 09
+017  *LBLB  21 12
+018  1  01
+019  1  01
+020  .  -62
+021  4  04
+022  STO1  35 01
+023  1  01
+024  .  -62
+025  5  05
+026  STO4  35 04
+027  GTO9  22 09
+028  *LBLC  21 13
+029  1  01
+030  2  02
+031  .  -62
+032  2  02
+033  STO1  35 01
+034  1  01
+035  .  -62
+036  4  04
+037  4  04
+038  STO4  35 04
+039  *LBL9  21 09
+040  ENT↑  -21
+041  RCL2  36 02
+042  ×  -35
+043  RCL1  36 01
+044  +  -55
+045  10ˣ  16 33
+046  ENT↑  -21
+047  STO3  35 03
+048  PRTX  -14
+049  RTN  24
+050  *LBLE  21 15
+051  STO3  35 03
+052  9  09
+053  .  -62
+054  4  04
+055  8  08
+056  0  00
+057  5  05
+058  EEX  -23
+059  1  01
+060  1  01
+061  CHS  -22
+062  ×  -35
+063  STO5  35 05
+064  PRTX  -14
+065  R/S  51
+066  RCL3  36 03
+067  ENT↑  -21
+068  7  07
+069  .  -62
+070  3  03
+071  7  07
+072  5  05
+073  6  06
+074  EEX  -23
+075  8  08
+076  CHS  -22
+077  ×  -35
+078  STO6  35 06
+079  PRTX  -14
+080  R/S  51
+081  RCL3  36 03
+082  ENT↑  -21
+083  1  01
+084  EEX  -23
+085  7  07
+086  CHS  -22
+087  ×  -35
+088  STO7  35 07
+089  PRTX  -14
+090  R/S  51
+091  RTN  24
+092  R/S  51

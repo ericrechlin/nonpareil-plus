@@ -1,0 +1,66 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Geometry, page 34 (PDF page 38), the example: P1 = (10, 10), theta = -30, H = 20, N = 6; the six points, then P0 and P-1 at request
+# Hand-written for each model (FIX keys differ; print: lines on the 97 only).
+# SET STATUS: FIX, n = 4 (keyed: FIX DSP 4). Print mode MAN, so the tape holds only PRTX output.
+switch: 1 0
+keys: FIX DSP 4
+keys: 10 ENTER 10 ENTER 30 CHS A                 => 1.0000
+keys: 20 ENTER 6 B                               => 2.0000
+# Manual mode (page 34: C -> 1.0000, R/S -> 10.0000, R/S -> 10.0000 etc.): i, x_i, y_i for
+# i = 1 ... 6, each by R/S, as in the page 34 table.
+keys: C                                          => 1.0000
+keys: R/S                                        => 10.0000
+keys: R/S                                        => 10.0000
+keys: R/S                                        => 2.0000
+keys: R/S                                        => 27.3205
+keys: R/S                                        => 0.0000
+keys: R/S                                        => 3.0000
+keys: R/S                                        => 44.6410
+keys: R/S                                        => -10.0000
+keys: R/S                                        => 4.0000
+keys: R/S                                        => 61.9615
+keys: R/S                                        => -20.0000
+keys: R/S                                        => 5.0000
+keys: R/S                                        => 79.2820
+keys: R/S                                        => -30.0000
+keys: R/S                                        => 6.0000
+keys: R/S                                        => 96.6025
+keys: R/S                                        => -40.0000
+# Done: the display flashes zeros (DSP 9, a PSE loop) until R/S stops it.
+keys: R/S
+wait: 3
+stop: R/S
+# Auto mode (E sets flag 1, display 1.0000): the six points are printed as i, x_i, y_i.
+# The manual run counted I down to 0, so the line is keyed in again (A, B: page 35 step 12, "go to 2").
+keys: FIX DSP 4
+keys: 10 ENTER 10 ENTER 30 CHS A                 => 1.0000
+keys: 20 ENTER 6 B                               => 2.0000
+keys: E                                          => 1.0000
+keys: C
+wait: 40
+stop: R/S
+print: 1.0000 ***
+print: 10.0000 ***
+print: 10.0000 ***
+print: 2.0000 ***
+print: 27.3205 ***
+print: 0.0000 ***
+print: 3.0000 ***
+print: 44.6410 ***
+print: -10.0000 ***
+print: 4.0000 ***
+print: 61.9615 ***
+print: -20.0000 ***
+print: 5.0000 ***
+print: 79.2820 ***
+print: -30.0000 ***
+print: 6.0000 ***
+print: 96.6025 ***
+print: -40.0000 ***
+# Points at request (page 34, written to three places: DSP 3): i D prints x_i (auto mode)
+# and shows y_i. P0: x = -7.321, y = 20.000; P-1: x = -24.641, y = 30.000.
+keys: DSP 3
+keys: 0 D                                        => 20.000
+print: -7.321 ***
+keys: 1 CHS D                                    => 30.000
+print: -24.641 ***

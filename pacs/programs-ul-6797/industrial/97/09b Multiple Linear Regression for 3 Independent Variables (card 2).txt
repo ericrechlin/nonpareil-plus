@@ -1,0 +1,232 @@
+model: 97
+title: Multiple Linear Regression for 3 Independent Variables (card 2)
+source: HP-67/97 Users' Library Solutions: Industrial Engineering, program 9 card 2 (book pages 57-66, listing 65-66; PDF pages 61-70, listing 69-70); key codes are HP-97 (the forms read "97 Program Listing I" and "II"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 3.
+# Note: card 2 of 2: read it after the data are entered with card 1 (09a); its registers are
+# Note: card 1's sums. C (or f c, zero intercept) prints a, b, c, d; D prints R^2; x ENTER y
+# Note: ENTER z E prints t-hat. C and f c change the sums: for another regression on the same
+# Note: data, read the data card (or enter the data again with card 1).
+001  *LBLc  21 16 13
+002  SF1  16 21 01
+003  *LBLC  21 13
+004  0  00
+005  STOE  35 15
+006  5  05
+007  STOD  35 14
+008  RCL5  36 05
+009  STOC  35 13
+010  RCL9  36 09
+011  STO5  35 05
+012  GSBb  23 16 12
+013  0  00
+014  STOE  35 15
+015  1  01
+016  0  00
+017  STOD  35 14
+018  P⇄S  16 -51
+019  RCL0  36 00
+020  RCL4  36 04
+021  STO0  35 00
+022  X⇄Y  -41
+023  P⇄S  16 -51
+024  STOC  35 13
+025  GSBb  23 16 12
+026  0  00
+027  STOE  35 15
+028  1  01
+029  5  05
+030  STOD  35 14
+031  P⇄S  16 -51
+032  RCL5  36 05
+033  RCL9  36 09
+034  STO5  35 05
+035  X⇄Y  -41
+036  P⇄S  16 -51
+037  STOC  35 13
+038  GSBb  23 16 12
+039  *LBL2  21 02
+040  RCL6  36 06
+041  ST÷6  35 -24 06
+042  ST÷7  35 -24 07
+043  ST÷8  35 -24 08
+044  ST÷9  35 -24 09
+045  6  06
+046  STOE  35 15
+047  5  05
+048  STOD  35 14
+049  P⇄S  16 -51
+050  RCL1  36 01
+051  P⇄S  16 -51
+052  STOC  35 13
+053  GSBb  23 16 12
+054  5  05
+055  STOE  35 15
+056  1  01
+057  0  00
+058  STOD  35 14
+059  P⇄S  16 -51
+060  RCL6  36 06
+061  P⇄S  16 -51
+062  STOC  35 13
+063  GSBb  23 16 12
+064  *LBL3  21 03
+065  P⇄S  16 -51
+066  RCL2  36 02
+067  ST÷2  35 -24 02
+068  ST÷3  35 -24 03
+069  ST÷4  35 -24 04
+070  P⇄S  16 -51
+071  1  01
+072  1  01
+073  STOE  35 15
+074  5  05
+075  STOD  35 14
+076  P⇄S  16 -51
+077  RCL7  36 07
+078  P⇄S  16 -51
+079  STOC  35 13
+080  GSBb  23 16 12
+081  P⇄S  16 -51
+082  RCLA  36 11
+083  STO1  35 01
+084  X²  53
+085  RCLB  36 12
+086  ÷  -24
+087  STO6  35 06
+088  RCL9  36 09
+089  RCL8  36 08
+090  X≠0?  16 -42
+091  ÷  -24
+092  STOD  35 14
+093  RCL3  36 03
+094  ×  -35
+095  RCL4  36 04
+096  -  -45
+097  CHS  -22
+098  RCL2  36 02
+099  P⇄S  16 -51
+100  ÷  -24
+101  STOC  35 13
+102  RCL7  36 07
+103  ×  -35
+104  CHS  -22
+105  RCLD  36 14
+106  RCL8  36 08
+107  ×  -35
+108  -  -45
+109  RCL9  36 09
+110  +  -55
+111  RCL6  36 06
+112  ÷  -24
+113  STOB  35 12
+114  RCL1  36 01
+115  ×  -35
+116  CHS  -22
+117  RCLC  36 13
+118  RCL2  36 02
+119  ×  -35
+120  -  -45
+121  RCLD  36 14
+122  RCL3  36 03
+123  ×  -35
+124  -  -45
+125  RCL4  36 04
+126  +  -55
+127  F1?  16 23 01
+128  0  00
+129  STOA  35 11
+130  F1?  16 23 01
+131  GTO7  22 07
+132  PRTX  -14
+133  *LBL7  21 07
+134  RCLB  36 12
+135  RCLC  36 13
+136  RCLD  36 14
+137  GTO9  22 09
+138  *LBLb  21 16 12
+139  RCLE  36 15
+140  1  01
+141  +  -55
+142  STOE  35 15
+143  STOI  35 46
+144  RCLC  36 13
+145  GSBa  23 16 11
+146  RCLE  36 15
+147  4  04
+148  X=Y?  16 -33
+149  RTN  24
+150  5  05
+151  +  -55
+152  X=Y?  16 -33
+153  RTN  24
+154  5  05
+155  +  -55
+156  X=Y?  16 -33
+157  RTN  24
+158  5  05
+159  +  -55
+160  X=Y?  16 -33
+161  RTN  24
+162  GTOb  22 16 12
+163  *LBLa  21 16 11
+164  RCLi  36 45
+165  ×  -35
+166  RCLI  36 46
+167  RCLD  36 14
+168  +  -55
+169  STOI  35 46
+170  X⇄Y  -41
+171  ST-i  35 -45 45
+172  RTN  24
+173  *LBLE  21 15
+174  RCLD  36 14
+175  ×  -35
+176  X⇄Y  -41
+177  RCLC  36 13
+178  ×  -35
+179  +  -55
+180  X⇄Y  -41
+181  RCLB  36 12
+182  ×  -35
+183  +  -55
+184  RCLA  36 11
+185  +  -55
+186  *LBL8  21 08
+187  PRTX  -14
+188  SPC  16 -11
+189  CF1  16 22 01
+190  RTN  24
+191  *LBLD  21 14
+192  RCL5  36 05
+193  RCLB  36 12
+194  ×  -35
+195  P⇄S  16 -51
+196  RCL1  36 01
+197  RCLA  36 11
+198  ×  -35
+199  +  -55
+200  RCL0  36 00
+201  RCLC  36 13
+202  ×  -35
+203  +  -55
+204  RCL5  36 05
+205  RCLD  36 14
+206  ×  -35
+207  +  -55
+208  RCL6  36 06
+209  -  -45
+210  P⇄S  16 -51
+211  LSTX  16 -63
+212  RCL0  36 00
+213  -  -45
+214  CHS  -22
+215  ÷  -24
+216  GTO8  22 08
+217  *LBL9  21 09
+218  R↓  -31
+219  R↓  -31
+220  PRTX  -14
+221  R↑  16 -31
+222  PRTX  -14
+223  R↑  16 -31
+224  GTO8  22 08

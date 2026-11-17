@@ -1,0 +1,279 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Forestry, pages 43-51 (PDF pages 47-55): the examples for Bearing/Azimuth Traverse (43), Closure for Traverses (49), Field Angle Traverse (44-45), Inverse (46), Sideshots (47-48), Slope Distance Reduction (48) and Curved Sides (50-51), run in that order on one calculator
+# The book lists the printed values (PRINTx, "***"); they are checked with print: (the 67 pauses on them
+# instead). A leaves 180 (the constant in R9) in the display and the book gives no display there, so the
+# script waits instead of checking. f a / f b toggle flags 0 / 1; the book's footnote "If you don't get the
+# output shown, repeat the step" is followed where the previous example left a flag the other way (noted).
+# SET STATUS: flags 0 and 1 on, FIX 4. The examples start from f a, f b (from power-on flags 0 and 1 are off,
+# and the first f a, f b show 1.0000 as in the book).
+switch: 1 0
+keys: DSP 4
+# Bearing/Azimuth Traverse (page 43)
+keys: f A                          => 1.0000
+keys: f B                          => 1.0000
+keys: 100 ENTER 500 A
+wait: 10
+print: 1.0000 ***
+print: 100.0000 ***
+print: 500.0000 ***
+keys: 86.0223 ENTER 1 B            => 86.0223
+print: 86.0223 ***
+keys: 103.5 E                      => 603.2529
+print: 103.5000 ***
+print: 2.0000 ***
+print: 107.1482 ***
+print: 603.2529 ***
+keys: 18.5843 ENTER 4 B            => 341.0117
+print: 341.0117 ***
+keys: 101.96 E                     => 570.0939
+print: 101.9600 ***
+print: 3.0000 ***
+print: 203.5657 ***
+print: 570.0939 ***
+keys: 64.1319 ENTER 3 B            => 244.1319
+print: 244.1319 ***
+keys: 120.44 E                     => 461.6395
+print: 120.4400 ***
+print: 4.0000 ***
+print: 151.1880 ***
+print: 461.6395 ***
+keys: 37.2651 ENTER 2 B            => 142.3309
+print: 142.3309 ***
+keys: 63.17 E                      => 500.0490
+print: 63.1700 ***
+print: 5.0000 ***
+print: 101.0366 ***
+print: 500.0490 ***
+# Closure for Traverses (page 49): closing coordinates N100, E500.
+keys: 100 ENTER 500 f D
+wait: 10
+print: 389.0700 ***
+print: 8855.4922 ***
+print: 182.4219 ***
+print: 1.0378 ***
+print: 6.0000 ***
+print: 100.0000 ***
+print: 500.0000 ***
+keys: f C                          => 1.0378
+print: 182.4219 ***
+print: 1.0378 ***
+print: 7.0000 ***
+print: 100.0000 ***
+print: 500.0000 ***
+keys: R↓ R↓                        => 500.0000
+keys: f D
+wait: 10
+print: 390.1078 ***
+print: 8855.4668 ***
+print: 270.0000 ***
+print: 2.450000000-09 ***
+print: 8.0000 ***
+print: 100.0000 ***
+print: 500.0000 ***
+keys: 8855 ENTER 43560 ÷           => 0.2033
+# Field Angle Traverse (pages 44-45): N100, E150, reference azimuth 235-12-17.
+keys: f A                          => 0.0000
+# flag 1 is still on from the traverse above: the first f b shows 0.0000, the second the book's 1.0000
+keys: f B                          => 0.0000
+keys: f B                          => 1.0000
+keys: 100 ENTER 150 A
+wait: 10
+print: 1.0000 ***
+print: 100.0000 ***
+print: 150.0000 ***
+keys: 235.1217 B                   => 55.1217
+print: 55.1217 ***
+keys: 160.2817 CHS B               => 74.4360
+print: 74.4360 ***
+keys: 41.201 E                     => 189.7470
+print: 41.2010 ***
+print: 2.0000 ***
+print: 110.8487 ***
+print: 189.7470 ***
+keys: 137.1243 B                   => 31.5643
+print: 31.5643 ***
+keys: 37.928 E                     => 209.8151
+print: 37.9280 ***
+print: 3.0000 ***
+print: 143.0327 ***
+print: 209.8151 ***
+keys: 54.4519 C                    => 86.4202
+print: 86.4202 ***
+keys: 33.442 E                     => 243.2017
+print: 33.4420 ***
+print: 4.0000 ***
+print: 144.9574 ***
+print: 243.2017 ***
+keys: 39.3505 CHS C                => 47.0657
+print: 47.0657 ***
+keys: 47.723 E                     => 278.1698
+print: 47.7230 ***
+print: 5.0000 ***
+print: 177.4338 ***
+print: 278.1698 ***
+# The same with a reference bearing (page 45): N55-12-17E toward the beginning point.
+# flag 0 is off and flag 1 on after the field angle traverse: f a and f b are each pressed twice (the book's
+# "repeat the step") to show the book's 0.0000 and 1.0000
+keys: f A                          => 1.0000
+keys: f A                          => 0.0000
+keys: f B                          => 0.0000
+keys: f B                          => 1.0000
+keys: 100 ENTER 150 A
+wait: 10
+print: 1.0000 ***
+print: 100.0000 ***
+print: 150.0000 ***
+keys: f A                          => 1.0000
+keys: 55.1217 ENTER 1 B            => 55.1217
+print: 55.1217 ***
+keys: f A                          => 0.0000
+keys: 160.2817 CHS B               => 74.4400
+print: 74.4400 ***
+keys: 41.201 E                     => 189.7470
+print: 41.2010 ***
+print: 2.0000 ***
+print: 110.8487 ***
+print: 189.7470 ***
+# Inverse (page 46): the field angle traverse's points as coordinates.
+# flag 1 is on: the first f b shows 0.0000, the second the book's 1.0000
+keys: f B                          => 0.0000
+keys: f B                          => 1.0000
+keys: 100 ENTER 150 A
+wait: 10
+print: 1.0000 ***
+print: 100.0000 ***
+print: 150.0000 ***
+keys: 110.8487 ENTER 189.7470 f C  => 41.2010
+print: 74.4360 ***
+print: 41.2010 ***
+print: 2.0000 ***
+print: 110.8487 ***
+print: 189.7470 ***
+keys: 143.0327 ENTER 209.8151 f C  => 37.9281
+print: 31.5643 ***
+print: 37.9281 ***
+print: 3.0000 ***
+print: 143.0327 ***
+print: 209.8151 ***
+keys: 144.9574 ENTER 243.2017 f C  => 33.4420
+print: 86.4202 ***
+print: 33.4420 ***
+print: 4.0000 ***
+print: 144.9574 ***
+print: 243.2017 ***
+keys: 177.4338 ENTER 278.1698 f C  => 47.7230
+print: 47.0657 ***
+print: 47.7230 ***
+print: 5.0000 ***
+print: 177.4338 ***
+print: 278.1698 ***
+# Sideshots (pages 47-48): from N110, E180, reference azimuth 106-37-14.
+keys: 110 ENTER 180 A
+wait: 10
+print: 1.0000 ***
+print: 110.0000 ***
+print: 180.0000 ***
+keys: f A                          => 1.0000
+# flag 1 is on: the first f b shows 0.0000, the second the book's 1.0000
+keys: f B                          => 0.0000
+keys: f B                          => 1.0000
+keys: 106.3714 C                   => 106.3714
+print: 106.3714 ***
+keys: f A                          => 0.0000
+keys: f B                          => 0.0000
+keys: 77.4028 B                    => 4.1742
+print: 4.1742 ***
+keys: 62.03 E                      => 184.6455
+print: 62.0300 ***
+print: 2.0000 ***
+print: 171.8558 ***
+print: 184.6455 ***
+keys: 36.2248 CHS C                => 70.1426
+print: 70.1426 ***
+keys: 80.21 E                      => 255.4873
+print: 80.2100 ***
+print: 3.0000 ***
+print: 137.1167 ***
+print: 255.4873 ***
+keys: f A                          => 1.0000
+keys: 25.1408 ENTER 2 B            => 154.4552
+print: 154.4552 ***
+keys: 44.89 E                      => 199.1384
+print: 44.8900 ***
+print: 4.0000 ***
+print: 69.3942 ***
+print: 199.1384 ***
+keys: 100 ENTER 120 f C            => 60.8276
+print: 260.3216 ***
+print: 60.8276 ***
+print: 5.0000 ***
+print: 100.0000 ***
+print: 120.0000 ***
+# Slope Distance Reduction (page 48): SD 104.74, zenith angle 87-52-37; D leaves HD in the display.
+keys: 104.74 ENTER 87.5237 D       => 104.6681
+print: 87.5237 ***
+print: 104.7400 ***
+keys: x≷y                          => 3.8802
+# Curved Sides for Traverses (pages 50-51): field angle traverse from N0, E0.
+keys: f A                          => 0.0000
+keys: f B                          => 1.0000
+keys: 0 ENTER 0 A
+wait: 10
+print: 1.0000 ***
+print: 0.0000 ***
+print: 0.0000 ***
+keys: 0 B                          => 180.0000
+print: 180.0000 ***
+keys: 89.5422 B                    => 89.5422
+print: 89.5422 ***
+keys: 1018.8 ENTER 1.0807 D        => 1018.6000
+print: 1.0807 ***
+print: 1018.8000 ***
+keys: E                            => 1018.5986
+print: 1018.6000 ***
+print: 2.0000 ***
+print: 1.6691 ***
+print: 1018.5986 ***
+keys: 64.3218 B                    => 334.2640
+print: 334.2640 ***
+keys: 570.3 E                      => 772.5792
+print: 570.3000 ***
+print: 3.0000 ***
+print: 516.1752 ***
+print: 772.5792 ***
+keys: 44 ENTER 750.4 CHS f E
+wait: 10
+print: -20633.8201 ***
+# C, L, delta and R are printed by PRINT: STACK (step 204), which labels the four registers T, Z, Y, X where
+# the book's page writes "***" after every printed value; the values are the book's.
+print: 570.3000 T
+print: 576.2658 Z
+print: 44.0000 Y
+print: -750.4000 X
+keys: 116.3142 B                   => 270.5822
+print: 270.5822 ***
+keys: 770.3 E                      => 2.3902
+print: 770.3000 ***
+print: 4.0000 ***
+print: 529.2529 ***
+print: 2.3902 ***
+keys: 89.1710 B                    => 180.1532
+print: 180.1532 ***
+keys: 529.6 ENTER 2.1103 CHS D     => 529.2152
+print: -2.1103 ***
+print: 529.6000 ***
+keys: E                            => -0.0010
+print: 529.2152 ***
+print: 5.0000 ***
+print: 0.0431 ***
+print: -0.0010 ***
+keys: 0 ENTER 0 f D
+wait: 10
+print: 2894.3811 ***
+print: 445437.4280 ***
+print: 178.3656 ***
+print: 0.0431 ***
+print: 6.0000 ***
+print: 0.0000 ***
+print: 2.900000000-11 ***
+keys: 445437 ENTER 43560 ÷         => 10.2258

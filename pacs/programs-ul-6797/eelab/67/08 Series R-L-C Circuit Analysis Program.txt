@@ -1,0 +1,228 @@
+model: 67
+title: Series R-L-C Circuit Analysis Program
+source: HP-67/97 Users' Library Solutions: EE (Lab), program 8 (book pages 34-38; PDF pages 38-42); key codes are HP-67 (hand-written "67 Program Listing")
+# SET STATUS: flags 0-3 off, RAD, ENG 4.
+# Note: A shows beta squared (negative: underdamped, 0: critically damped, positive: overdamped); R/S then gives t peak, the normalized i peak and (underdamped only) the normalized capacitor voltage reversal.
+# Note: Vc ENTER delta-t B shows i(t) at t = 0, delta-t, 2 delta-t ... in a PRINT x pause (printed on the 97) without end; R/S stops it.
+001  f LBL A  31 25 11
+002  CF 0  35 61 00
+003  CF 1  35 61 01
+004  STO 2  33 02
+005  x↔y  35 52
+006  STO 1  33 01
+007  ENTER  41
+008  R↓  35 53
+009  ×  71
+010  1/x  35 62
+011  RND  31 24
+012  R↓  35 53
+013  STO 0  33 00
+014  ÷  81
+015  2  02
+016  ×  71
+017  1/x  35 62
+018  STO 3  33 03
+019  x²  32 54
+020  RND  31 24
+021  R↑  35 54
+022  -  51
+023  x=0?  31 51
+024  GTO 0  22 00
+025  x>0?  31 81
+026  GTO 1  22 01
+027  R/S  84
+028  STO E  33 15
+029  SF 0  35 51 00
+030  ABS  35 64
+031  √x  31 54
+032  STO 4  33 04
+033  RCL 3  34 03
+034  ÷  81
+035  TAN⁻¹  32 64
+036  RCL 4  34 04
+037  ÷  81
+038  STO 5  33 05
+039  R/S  84
+040  RCL 5  34 05
+041  ENTER  41
+042  RCL 4  34 04
+043  ×  71
+044  SIN  31 62
+045  x↔y  35 52
+046  RCL 3  34 03
+047  ×  71
+048  CHS  42
+049  eˣ  32 52
+050  ×  71
+051  RCL 4  34 04
+052  RCL 1  34 01
+053  ×  71
+054  1/x  35 62
+055  ×  71
+056  STO 6  33 06
+057  R/S  84
+058  RCL 3  34 03
+059  RCL 4  34 04
+060  ÷  81
+061  π  35 73
+062  ×  71
+063  CHS  42
+064  eˣ  32 52
+065  STO 7  33 07
+066  R/S  84
+067  RTN  35 22
+068  f LBL 0  31 25 00
+069  R/S  84
+070  STO E  33 15
+071  RCL 3  34 03
+072  1/x  35 62
+073  STO 4  33 04
+074  R/S  84
+075  1  01
+076  CHS  42
+077  eˣ  32 52
+078  2  02
+079  ×  71
+080  RCL 0  34 00
+081  ÷  81
+082  STO 5  33 05
+083  RTN  35 22
+084  f LBL 1  31 25 01
+085  R/S  84
+086  STO E  33 15
+087  SF 1  35 51 01
+088  √x  31 54
+089  STO 4  33 04
+090  1  01
+091  ENTER  41
+092  RCL 4  34 04
+093  RCL 3  34 03
+094  ÷  81
+095  +  61
+096  1  01
+097  LST X  35 82
+098  -  51
+099  ÷  81
+100  ln  31 52
+101  RCL 4  34 04
+102  2  02
+103  ×  71
+104  ÷  81
+105  STO 5  33 05
+106  R/S  84
+107  RCL 4  34 04
+108  RCL 5  34 05
+109  ×  71
+110  GSB 2  31 22 02
+111  RCL 3  34 03
+112  RCL 5  34 05
+113  ×  71
+114  CHS  42
+115  eˣ  32 52
+116  ×  71
+117  RCL 1  34 01
+118  RCL 4  34 04
+119  ×  71
+120  ÷  81
+121  STO 6  33 06
+122  RTN  35 22
+123  f LBL B  31 25 12
+124  0  00
+125  STO I  35 33  # printed "STO i": the 67's h ST I (STO I)
+126  R↓  35 53
+127  F0?  35 71 00
+128  GTO C  22 13
+129  F1?  35 71 01
+130  GTO E  22 15
+131  GTO D  22 14
+132  f LBL C  31 25 13
+133  STO 9  33 09
+134  x↔y  35 52
+135  RCL 1  34 01
+136  RCL 4  34 04
+137  ×  71
+138  1/x  35 62
+139  ×  71
+140  STO A  33 11
+141  f LBL 3  31 25 03
+142  GSB 4  31 22 04
+143  ENTER  41
+144  ENTER  41
+145  RCL 4  34 04
+146  ×  71
+147  SIN  31 62
+148  x↔y  35 52
+149  RCL 3  34 03
+150  ×  71
+151  CHS  42
+152  eˣ  32 52
+153  ×  71
+154  RCL A  34 11
+155  ×  71
+156  STO B  33 12
+157  -x-  31 84  # -x- is the 67's PRINT x key (pause, on the 97 PRTX)
+158  ISZ  31 34
+159  GTO 3  22 03
+160  f LBL D  31 25 14
+161  STO 9  33 09
+162  x↔y  35 52
+163  RCL 1  34 01
+164  ÷  81
+165  STO A  33 11
+166  f LBL 5  31 25 05
+167  GSB 4  31 22 04
+168  ENTER  41
+169  ENTER  41
+170  RCL 3  34 03
+171  ×  71
+172  CHS  42
+173  eˣ  32 52
+174  ×  71
+175  RCL A  34 11
+176  ×  71
+177  STO B  33 12
+178  -x-  31 84
+179  ISZ  31 34
+180  GTO 5  22 05
+181  f LBL E  31 25 15
+182  STO 9  33 09
+183  x↔y  35 52
+184  RCL 1  34 01
+185  RCL 4  34 04
+186  ×  71
+187  1/x  35 62
+188  ×  71
+189  STO A  33 11
+190  f LBL 6  31 25 06
+191  GSB 4  31 22 04
+192  ENTER  41
+193  ENTER  41
+194  RCL 4  34 04
+195  ×  71
+196  GSB 2  31 22 02
+197  x↔y  35 52
+198  RCL 3  34 03
+199  ×  71
+200  CHS  42
+201  eˣ  32 52
+202  ×  71
+203  RCL A  34 11
+204  ×  71
+205  STO B  33 12
+206  -x-  31 84
+207  ISZ  31 34
+208  GTO 6  22 06
+209  f LBL 2  31 25 02
+210  eˣ  32 52
+211  ENTER  41
+212  1/x  35 62
+213  -  51
+214  2  02
+215  ÷  81
+216  RTN  35 22
+217  f LBL 4  31 25 04
+218  RCL 9  34 09
+219  RCL I  35 34  # printed "RCL i": the 67's h RC I (RCL I)
+220  ×  71
+221  STO C  33 13
+222  RTN  35 22

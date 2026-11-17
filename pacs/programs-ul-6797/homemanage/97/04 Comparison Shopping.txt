@@ -1,0 +1,57 @@
+model: 97
+title: Comparison Shopping
+source: HP-67/97 Users' Library Solutions: Home Management, program 4 (book pages 19-22; PDF pages 23-26); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+001  *LBLB  21 12
+002  F1?  16 23 01
+003  GTO0  22 00
+004  STO1  35 01
+005  STO5  35 05
+006  ÷  -24
+007  STO2  35 02
+008  STO4  35 04
+009  SF1  16 21 01
+010  GTO1  22 01
+011  *LBL0  21 00
+012  STO3  35 03
+013  ÷  -24
+014  STO6  35 06
+015  RCL2  36 02
+016  X≤Y?  16 -35
+017  GTO1  22 01
+018  STO4  35 04
+019  RCL1  36 01
+020  STO5  35 05
+021  RCL6  36 06
+022  STO2  35 02
+023  RCL3  36 03
+024  STO1  35 01
+025  *LBL1  21 01
+026  DSZI  16 25 46
+027  RCLI  36 46
+028  CHS  -22
+029  DSP0  -63 00
+030  RTN  24
+031  *LBLC  21 13
+032  DSP2  -63 02
+033  RCL1  36 01
+034  RTN  24
+035  RCL1  36 01
+036  RCL2  36 02
+037  ×  -35
+038  R/S  51
+039  RCL2  36 02
+040  DSP4  -63 04
+041  R/S  51
+042  *LBLA  21 11
+043  CF1  16 22 01
+044  CLRG  16 -53
+045  CLX  -51
+046  RTN  24
+047  *LBLD  21 14
+048  RCL4  36 04
+049  STO2  35 02
+050  RCL5  36 05
+051  STO1  35 01
+052  RTN  24
+053  R/S  51

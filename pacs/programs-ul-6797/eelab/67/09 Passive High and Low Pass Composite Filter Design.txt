@@ -1,0 +1,194 @@
+model: 67
+title: Passive High and Low Pass Composite Filter Design
+source: HP-67/97 Users' Library Solutions: EE (Lab), program 9 (book pages 39-43; PDF pages 43-47); key codes are HP-67 (hand-written "67 Program Listing")
+# SET STATUS: flags 0-3 off, DEG, ENG 3.
+# Note: fc ENTER R0 A first. f B / B (T / pi low pass) and f D / D (T / pi high pass) give the prototype; then f C / C (low pass) or f E / E (high pass) with f-infinity give the m-derived section; f a first to key m instead of f-infinity. Each shows its values in PRINT x pauses (printed on the 97), the last one at the stop (page 41).
+001  g LBL f a  32 25 11
+002  h SF 0  35 51 00
+003  h RTN  35 22
+004  f LBL A  31 25 11
+005  STO 2  33 02
+006  h R↓  35 53
+007  STO 1  33 01
+008  h RTN  35 22
+009  g LBL f b  32 25 12
+010  f GSB 2  31 22 02
+011  RCL 4  34 04
+012  f -x-  31 84  # f -x- is the 67's PRINT x key (pause, on the 97 PRTX)
+013  RCL 3  34 03
+014  2  02
+015  ÷  81
+016  h RTN  35 22
+017  f LBL B  31 25 12
+018  f GSB 2  31 22 02
+019  RCL 4  34 04
+020  2  02
+021  ÷  81
+022  f -x-  31 84
+023  RCL 3  34 03
+024  h RTN  35 22
+025  g LBL f d  32 25 14
+026  f GSB 3  31 22 03
+027  RCL 5  34 05
+028  f -x-  31 84
+029  2  02
+030  RCL 6  34 06
+031  ×  71
+032  h RTN  35 22
+033  f LBL D  31 25 14
+034  f GSB 3  31 22 03
+035  2  02
+036  RCL 5  34 05
+037  ×  71
+038  f -x-  31 84
+039  RCL 6  34 06
+040  h RTN  35 22
+041  f LBL 1  31 25 01
+042  h π  35 73
+043  RCL 1  34 01
+044  ×  71
+045  h RTN  35 22
+046  f LBL 2  31 25 02
+047  RCL 2  34 02
+048  f GSB 1  31 22 01
+049  ÷  81
+050  STO 3  33 03
+051  f GSB 1  31 22 01
+052  RCL 2  34 02
+053  ×  71
+054  h 1/x  35 62
+055  STO 4  33 04
+056  h RTN  35 22
+057  f LBL 3  31 25 03
+058  RCL 2  34 02
+059  f GSB 1  31 22 01
+060  4  04
+061  ×  71
+062  ÷  81
+063  STO 5  33 05
+064  f GSB 1  31 22 01  # the KEY ENTRY 1 is written like "i"; KEY CODE 01 and the same f GSB 1 at steps 051, 059 settle GSB 1
+065  4  04
+066  ×  71
+067  RCL 2  34 02
+068  ×  71
+069  h 1/x  35 62
+070  STO 6  33 06
+071  h RTN  35 22
+072  g LBL f c  32 25 13
+073  STO 0  33 00
+074  f GSB 5  31 22 05
+075  RCL 0  34 00
+076  h F? 0  35 71 00
+077  f GSB 4  31 22 04
+078  f GSB 7  31 22 07
+079  RCL 3  34 03
+080  ×  71
+081  f -x-  31 84
+082  RCL 4  34 04
+083  RCL 7  34 07
+084  ×  71
+085  f -x-  31 84
+086  RCL 7  34 07
+087  RCL 3  34 03
+088  ×  71
+089  2  02
+090  ÷  81
+091  h RTN  35 22
+092  f LBL C  31 25 13
+093  STO 0  33 00
+094  f GSB 5  31 22 05
+095  RCL 0  34 00
+096  h F? 0  35 71 00
+097  f GSB 4  31 22 04
+098  RCL 4  34 04
+099  RCL 7  34 07
+100  ×  71
+101  2  02
+102  ÷  81
+103  f -x-  31 84
+104  RCL 3  34 03
+105  RCL 7  34 07
+106  ×  71
+107  f -x-  31 84
+108  f GSB 7  31 22 07
+109  RCL 4  34 04
+110  ×  71
+111  h RTN  35 22
+112  f LBL 4  31 25 04
+113  STO 7  33 07
+114  h CF 0  35 61 00
+115  h RTN  35 22
+116  f LBL 5  31 25 05
+117  RCL 1  34 01
+118  h x↔y  35 52
+119  ÷  81
+120  g x²  32 54
+121  CHS  42
+122  1  01
+123  +  61
+124  h ABS  35 64
+125  f √x  31 54
+126  STO 7  33 07
+127  h RTN  35 22
+128  f LBL 7  31 25 07
+129  RCL 7  34 07
+130  g x²  32 54
+131  CHS  42
+132  1  01
+133  +  61
+134  RCL 7  34 07
+135  ÷  81
+136  4  04
+137  ÷  81
+138  h RTN  35 22
+139  g LBL f e  32 25 15
+140  STO 0  33 00
+141  f GSB 6  31 22 06
+142  RCL 0  34 00
+143  h F? 0  35 71 00
+144  f GSB 4  31 22 04
+145  RCL 6  34 06
+146  f GSB 7  31 22 07
+147  ÷  81
+148  f -x-  31 84
+149  RCL 5  34 05
+150  RCL 7  34 07
+151  ÷  81
+152  f -x-  31 84
+153  RCL 6  34 06
+154  RCL 7  34 07
+155  ÷  81
+156  2  02
+157  ×  71
+158  h RTN  35 22
+159  f LBL E  31 25 15
+160  STO 0  33 00
+161  f GSB 6  31 22 06
+162  RCL 0  34 00
+163  h F? 0  35 71 00
+164  f GSB 4  31 22 04
+165  RCL 5  34 05
+166  RCL 7  34 07
+167  ÷  81
+168  2  02
+169  ×  71
+170  f -x-  31 84
+171  RCL 6  34 06
+172  RCL 7  34 07
+173  ÷  81
+174  f -x-  31 84
+175  RCL 5  34 05
+176  f GSB 7  31 22 07
+177  ÷  81
+178  h RTN  35 22
+179  f LBL 6  31 25 06
+180  RCL 1  34 01
+181  ÷  81
+182  g x²  32 54
+183  CHS  42
+184  1  01
+185  +  61
+186  h ABS  35 64
+187  f √x  31 54
+188  STO 7  33 07
+189  h RTN  35 22

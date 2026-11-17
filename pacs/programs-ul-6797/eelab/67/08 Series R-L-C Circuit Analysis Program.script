@@ -1,0 +1,13 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: EE (Lab), page 35 (PDF page 39), sample problem: R = 2 ohm, L = 4 uH, C = 1 uF, Vc = 1 kV, delta-t = 0.2 us
+# Hand-written for the 67: RAD and ENG 4 (the form's SET STATUS) are h CHS and h DSP DSP 4.
+keys: h CHS h DSP DSP 4
+keys: 2 ENTER 4 EEX CHS 6 ENTER 1 EEX CHS 6 A   => -187.50 09
+keys: R/S                                       => 2.4184 -06
+keys: R/S                                       => 273.15 -03
+keys: R/S                                       => 163.03 -03
+# B pauses i(t) for t = 0, 0.2 us, 0.4 us ... (0.0000 00, 47.502 00, 90.032 00 ...) without
+# end: on the 67 the pauses cannot be checked (the 97 script checks them printed); R/S stops it.
+keys: 1 EEX 3 ENTER .2 EEX CHS 6 B
+wait: 3
+stop: R/S

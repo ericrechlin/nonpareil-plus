@@ -1,0 +1,133 @@
+model: 67
+title: Wye-Delta Transformations
+source: HP-67/97 Users' Library Solutions: EE (Lab), program 6 (book pages 24-28; PDF pages 28-32); key codes are HP-67 (hand-written "67 Program Listing")
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: key each impedance as jX ENTER R, then A, B, C (Z1, Z2, Z3 or Za, Zb, Zc); D gives the delta (Za, Zb, Zc), E the wye (Z1, Z2, Z3), each as R (pause, printed on the 97) then jX. Key 0 (not CLx) for a zero part (page 24).
+001  f LBL A  31 25 11
+002  STO 0  33 00
+003  h x↔y  35 52  # KEY CODE printed "35 22" (h RTN); KEY ENTRY h x↔y and the same STO/x↔y/STO in B and C (steps 008, 013, 35 52) settle 35 52
+004  STO 1  33 01
+005  h RTN  35 22
+006  f LBL B  31 25 12
+007  STO 2  33 02
+008  h x↔y  35 52
+009  STO 3  33 03
+010  h RTN  35 22
+011  f LBL C  31 25 13
+012  STO 4  33 04
+013  h x↔y  35 52
+014  STO 5  33 05
+015  h RTN  35 22
+016  f LBL D  31 25 14
+017  f GSB 0  31 22 00
+018  RCL 3  34 03
+019  RCL 2  34 02
+020  f GSB 3  31 22 03
+021  RCL 5  34 05
+022  RCL 4  34 04
+023  f GSB 3  31 22 03
+024  RCL 1  34 01
+025  RCL 0  34 00
+026  f GSB 3  31 22 03
+027  h RTN  35 22
+028  f LBL E  31 25 15
+029  RCL 1  34 01
+030  RCL 0  34 00
+031  f GSB 1  31 22 01
+032  RCL 3  34 03
+033  RCL 2  34 02
+034  f GSB 2  31 22 02
+035  f GSB 4  31 22 04
+036  RCL 3  34 03
+037  RCL 2  34 02
+038  f GSB 1  31 22 01
+039  RCL 5  34 05
+040  RCL 4  34 04
+041  f GSB 2  31 22 02
+042  f GSB 4  31 22 04
+043  RCL 1  34 01
+044  RCL 0  34 00
+045  f GSB 1  31 22 01
+046  RCL 5  34 05
+047  RCL 4  34 04
+048  f GSB 2  31 22 02
+049  f GSB 4  31 22 04
+050  h RTN  35 22
+051  f LBL 0  31 25 00
+052  f P↔S  31 42
+053  0  00
+054  STO 4  33 04
+055  STO 6  33 06
+056  f P↔S  31 42
+057  RCL 1  34 01
+058  RCL 0  34 00
+059  f GSB 1  31 22 01
+060  RCL 3  34 03
+061  RCL 2  34 02
+062  f GSB 2  31 22 02
+063  Σ+  21
+064  RCL 3  34 03
+065  RCL 2  34 02
+066  f GSB 1  31 22 01
+067  RCL 5  34 05
+068  RCL 4  34 04
+069  f GSB 2  31 22 02
+070  Σ+  21
+071  RCL 1  34 01
+072  RCL 0  34 00
+073  f GSB 1  31 22 01
+074  RCL 5  34 05
+075  RCL 4  34 04
+076  f GSB 2  31 22 02
+077  Σ+  21
+078  RCL Σ+  34 21  # RCL Σ+ as printed; the ROM mnemonic is RCLΣ; spelling only
+079  f GSB 1  31 22 01
+080  h RTN  35 22
+081  f LBL 1  31 25 01
+082  g →P  32 72
+083  STO 6  33 06
+084  h x↔y  35 52
+085  STO 7  33 07
+086  h RTN  35 22
+087  f LBL 2  31 25 02
+088  g →P  32 72
+089  STO × 6  33 71 06  # printed "STO*6"
+090  h x↔y  35 52
+091  STO + 7  33 61 07
+092  RCL 7  34 07
+093  RCL 6  34 06
+094  f R←  31 72  # printed "f R←": the 67's f →R key (polar to rectangular), code 31 72
+095  h RTN  35 22
+096  f LBL 3  31 25 03
+097  g →P  32 72
+098  STO 8  33 08
+099  h x↔y  35 52
+100  STO 9  33 09
+101  RCL 6  34 06
+102  RCL 8  34 08
+103  ÷  81  # printed "/"
+104  STO A  33 11
+105  RCL 7  34 07
+106  RCL 9  34 09
+107  -  51
+108  RCL A  34 11
+109  f R←  31 72
+110  f -x-  31 84  # f -x- is the 67's PRINT x key (pause, on the 97 PRTX)
+111  h x↔y  35 52
+112  f -x-  31 84
+113  h RTN  35 22
+114  f LBL 4  31 25 04
+115  RCL 0  34 00
+116  RCL 2  34 02
+117  RCL 4  34 04
+118  +  61
+119  +  61
+120  STO E  33 15
+121  RCL 1  34 01
+122  RCL 3  34 03
+123  RCL 5  34 05
+124  +  61
+125  +  61
+126  RCL E  34 15
+127  f GSB 3  31 22 03
+128  h RTN  35 22

@@ -1,0 +1,82 @@
+model: 67
+title: "L" Attenuator (Generator Impedance Greater than Load Impedance)
+source: HP-67/97 Users' Library Solutions: EE (Lab), program 10 (book pages 44-47; PDF pages 48-51); key codes are HP-67 (the form reads "97 Program Listing")
+# SET STATUS: not given on the form (no LABELS/SET STATUS box); C sets DSP 4.
+# Note: use only where the generator impedance is equal to or greater than the load impedance (page 44).
+001  f LBL A  31 25 11
+002  STO A  33 11
+003  h RTN  35 22
+004  f LBL B  31 25 12
+005  STO B  33 12
+006  h RTN  35 22
+007  f LBL C  31 25 13
+008  DSP 4  23 04
+009  2  02
+010  0  00
+011  ÷  81
+012  g 10ˣ  32 53
+013  STO C  33 13
+014  RCL A  34 11
+015  RCL B  34 12
+016  ÷  81
+017  f √x  31 54
+018  STO 3  33 03
+019  ↑  41
+020  g x²  32 54
+021  1  01
+022  -  51
+023  f √x  31 54
+024  +  61
+025  g x²  32 54
+026  f LOG  31 53
+027  1  01
+028  0  00
+029  ×  71
+030  h RTN  35 22
+031  g LBL c  32 25 13
+032  f GSB C  31 22 13
+033  GTO C  22 13
+034  f LBL D  31 25 14
+035  RCL A  34 11
+036  RCL 3  34 03
+037  ÷  81
+038  RCL C  34 13
+039  RCL 3  34 03
+040  ×  71
+041  1  01
+042  -  51
+043  RCL C  34 13
+044  ÷  81
+045  ×  71
+046  STO D  33 14
+047  h RTN  35 22
+048  f LBL E  31 25 15
+049  RCL A  34 11
+050  RCL 3  34 03
+051  ÷  81
+052  RCL C  34 13
+053  RCL 3  34 03
+054  -  51
+055  h 1/x  35 62
+056  ×  71
+057  STO E  33 15
+058  h RTN  35 22
+059  g LBL a  32 25 11
+060  RCL A  34 11
+061  RCL D  34 14
+062  +  61
+063  h 1/x  35 62
+064  RCL E  34 15
+065  h 1/x  35 62
+066  +  61
+067  h 1/x  35 62
+068  h RTN  35 22
+069  g LBL b  32 25 12
+070  RCL D  34 14
+071  RCL E  34 15
+072  ×  71
+073  RCL D  34 14
+074  RCL E  34 15
+075  +  61
+076  ÷  81
+077  h RTN  35 22

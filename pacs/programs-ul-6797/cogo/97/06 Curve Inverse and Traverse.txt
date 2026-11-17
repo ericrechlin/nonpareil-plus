@@ -1,0 +1,163 @@
+model: 97
+title: Curve Inverse and Traverse
+source: HP-67/97 Users' Library Solutions: COGO-Surveying, program COGO-06 (book pages 33-37; PDF pages 37-41); key codes are HP-97 (the forms read "97 Program Listing I/II"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, RAD, FIX, n = 4.
+# Note: Angles are entered and shown in DD.MMSS. The calculator must be in RAD (as the SET STATUS): C (inverse) uses the angle mode as it finds it. Inverse to the PT with C, read N, E, azimuth and chord length with E, then key the radius (+ curving right, - left) and R/S for TAN, then E for ARC and DELTA. At each distance stop the display shows 1.0000-09 (a stand-in for a zero distance); key the distance and R/S.
+001  *LBLA  21 11
+002  STO2  35 02
+003  R↓  -31
+004  STO1  35 01
+005  CLX  -51
+006  STO6  35 06
+007  1  01
+008  8  08
+009  0  00
+010  STO9  35 09
+011  RTN  24
+012  *LBLb  21 16 12
+013  DEG  16 -21
+014  X⇄Y  -41
+015  HMS→  16 36
+016  X⇄Y  -41
+017  ENT↑  -21
+018  ENT↑  -21
+019  2  02
+020  ÷  -24
+021  INT  16 34
+022  RCL9  36 09
+023  ×  -35
+024  X⇄Y  -41
+025  RCL9  36 09
+026  ×  -35
+027  COS  42
+028  R↑  16 -31
+029  ×  -35
+030  -  -45
+031  →HMS  16 35
+032  *LBLB  21 12
+033  0  00
+034  STO5  35 05
+035  +  -55
+036  *LBLD  21 14
+037  RAD  16 -22
+038  HMS→  16 36
+039  D→R  16 45
+040  RCL5  36 05
+041  +  -55
+042  EEX  -23
+043  CHS  -22
+044  9  09
+045  CF3  16 22 03
+046  R/S  51
+047  F3?  16 23 03
+048  GSB8  23 08
+049  →R  44
+050  GTO0  22 00
+051  *LBLC  21 13
+052  RCL2  36 02
+053  -  -45
+054  X⇄Y  -41
+055  RCL1  36 01
+056  -  -45
+057  *LBL0  21 00
+058  STO3  35 03
+059  X⇄Y  -41
+060  STO4  35 04
+061  2  02
+062  ÷  -24
+063  RCL2  36 02
+064  +  -55
+065  ×  -35
+066  ST-6  35 -45 06
+067  RCL4  36 04
+068  RCL2  36 02
+069  +  -55
+070  STO2  35 02
+071  RCL3  36 03
+072  RCL1  36 01
+073  +  -55
+074  STO1  35 01
+075  RCL4  36 04
+076  RCL3  36 03
+077  →P  34
+078  STO4  35 04
+079  X⇄Y  -41
+080  STO5  35 05
+081  R→D  16 46
+082  →HMS  16 35
+083  STO3  35 03
+084  R↓  -31
+085  *LBLE  21 15
+086  R↓  -31
+087  PRTX  -14
+088  R/S  51
+089  STO8  35 08
+090  RCL4  36 04
+091  2  02
+092  ÷  -24
+093  RCL8  36 08
+094  ÷  -24
+095  ENT↑  -21
+096  SIN⁻¹  16 41
+097  STO7  35 07
+098  ST+5  35 -55 05
+099  COS  42
+100  ×  -35
+101  RCL7  36 07
+102  -  -45
+103  RCL8  36 08
+104  X²  53
+105  ×  -35
+106  ST-6  35 -45 06
+107  RCL7  36 07
+108  2  02
+109  ×  -35
+110  R→D  16 46
+111  LSTX  16 -63
+112  X⇄Y  -41
+113  →HMS  16 35
+114  X⇄Y  -41
+115  RCL8  36 08
+116  ×  -35
+117  RCL8  36 08
+118  RCL7  36 07
+119  TAN  43
+120  ×  -35
+121  R↑  16 -31
+122  GTOE  22 15
+123  *LBL8  21 08
+124  X⇄Y  -41
+125  R↓  -31
+126  RTN  24
+127  *LBLe  21 16 15
+128  RCL6  36 06
+129  ABS  16 31
+130  PRTX  -14
+131  RTN  24
+132  *LBLa  21 16 11
+133  DEG  16 -21
+134  HMS→  16 36
+135  ENT↑  -21
+136  SIN  41
+137  SIN⁻¹  16 41
+138  X<0?  16 -45
+139  CHS  -22
+140  →HMS  16 35
+141  PRTX  -14
+142  R↓  -31
+143  9  09
+144  0  00
+145  ÷  -24
+146  1  01
+147  +  -55
+148  INT  16 34
+149  PRTX  -14
+150  RAD  16 -22
+151  RTN  24
+152  *LBLc  21 16 13
+153  ABS  16 31
+154  RCL9  36 09
+155  X⇄Y  -41
+156  CHS  -22
+157  HMS+  16 -55
+158  RTN  24

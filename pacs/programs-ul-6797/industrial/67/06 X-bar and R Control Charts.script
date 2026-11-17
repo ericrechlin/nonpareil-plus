@@ -1,0 +1,47 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Industrial Engineering, pages 37-38 (PDF pages 41-42), example (three samples of five, n = 5, A2 = 0.58, D3 = 0, D4 = 2.11)
+# Hand-written for each model (print: lines on the 97 only).
+# B sets print mode: on the 67 each printed (***) value is shown in a PRTX
+# pause; the steady display, the last value, is checked.
+keys: A                        => 0.00
+keys: B                        => 1.00
+# Sample 1
+keys: 10.04 C                  => 1.00
+keys: 10 C                     => 2.00
+keys: 10.02 C                  => 3.00
+keys: 11.11 C                  => 4.00   # error
+keys: 11.11 D                  => 3.00   # correction
+keys: 10.01 C                  => 4.00
+keys: 10.02 C                  => 5.00
+keys: E                        => 10.04   # x1 max
+keys: E                        => 10.00   # x1 min
+keys: f A                      => 10.02   # x-bar 1
+keys: f A                      => 0.04   # R1
+# Sample 2
+keys: 10 C                     => 1.00
+keys: 10.01 C                  => 2.00
+keys: 10.03 C                  => 3.00
+keys: 10.02 C                  => 4.00
+keys: 10.01 C                  => 5.00
+keys: E                        => 10.03   # x2 max
+keys: E                        => 10.00   # x2 min
+keys: f A                      => 10.01   # x-bar 2
+keys: f A                      => 0.03   # R2
+# Sample 3
+keys: 10.02 C                  => 1.00
+keys: 10.02 C                  => 2.00
+keys: 10.04 C                  => 3.00   # error
+keys: 10.04 D                  => 2.00   # correction
+keys: 10.02 C                  => 3.00
+keys: 10.04 C                  => 4.00
+keys: 10.01 C                  => 5.00
+keys: E                        => 10.04   # x3 max
+keys: E                        => 10.01   # x3 min
+keys: f A                      => 10.02   # x-bar 3
+keys: f A                      => 0.03   # R3
+keys: f B                      => 10.02   # x-double-bar
+keys: f B                      => 0.03   # R-bar
+keys: 0.58 f C                 => 10.00   # lower x-bar limit (A2 = 0.58)
+keys: f C                      => 10.04   # upper x-bar limit
+keys: 0 f D                    => 0.00   # L_R (D3 = 0)
+keys: 2.11 f E                 => 0.07   # U_R (D4 = 2.11)

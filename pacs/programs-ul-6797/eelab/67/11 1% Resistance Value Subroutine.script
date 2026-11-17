@@ -1,0 +1,7 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: EE (Lab), page 49 (PDF page 53), the four sample entries; the routine is called with A (the label this transcription gives the blank LBL at step 001)
+# Input, calculated grade, actual grade, actual available value (ENG 3).
+keys: 3500 A                   => 3.480 03
+keys: 6300 A                   => 6.340 03
+keys: 106284 A                 => 107.0 03
+keys: 312247 A                 => 309.0 03

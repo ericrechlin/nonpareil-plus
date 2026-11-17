@@ -1,0 +1,231 @@
+model: 67
+title: Electronic Contract Bridge Score Pad (card 2)
+source: HP-67/97 Users' Library Solutions: Games, program 9, card 2 (book pages 45-50, 53-54; listing pages 53-54, PDF pages 57-58); key codes are HP-67 (hand-lettered "67 Program Listing I/II - Card 2")
+# SET STATUS: flags 0-3 off; DEG; FIX, n = 5.
+# Label 3 occurs twice (steps 212 and 219), as printed: GTO 3 at step 215 finds the second (the label search runs forward).
+# The hand-lettered form writes keys without their prefix (X⇄Y, STI, P⇄S, -x- ...); KEY ENTRY is as printed.
+# Note: card 2 of program 9 (read card 1 first and press f a). Key the contract tricks (CHS for a "they" contract) and the suit (A clubs/diamonds, B hearts/spades, C notrump); then answer the prompts: 22222.22222 doubled? (R/S, 1 R/S or 2 R/S), 33333.33333 honors? (R/S, 100 R/S or 150 R/S), 44444.44444 outcome (tricks made R/S, or tricks down CHS R/S). 99999.99999: the rubber is complete, read card 1 and press A.
+001  LBLb  32 25 12
+002  F2?  35 71 02
+003  GSBc  32 22 13
+004  ST+i  33 61 24
+005  RTN  35 22
+006  LBLc  32 25 13
+007  RCL4  34 04
+008  X≤Y?  31 71  # KEY ENTRY as printed; the KEY CODE 31 71 is f x<0 (the same routine on card 1, steps 028-029, reads RCL4 X<0? 31 71: is it a "they" contract?), and it is what is keyed
+009  SF2  35 51 02
+010  R↓  35 53
+011  EEX  43
+012  5  05
+013  ÷  81
+014  RTN  35 22
+015  LBL0  31 25 00
+016  0  00
+017  STOB  33 12
+018  STO2  33 02
+019  RCL0  34 00
+020  -x-  31 84
+021  RCL5  34 05
+022  X≠0?  31 61
+023  GTO7  22 07
+024  RCL6  34 06
+025  X≠0?  31 61
+026  GTO9  22 09
+027  RCL1  34 01  # the R of KEY ENTRY is written over (it reads "BCL1"); the code 34 01 is RCL 1
+028  R/S  84
+029  LBL7  31 25 07
+030  RCL6  34 06
+031  X≠0?  31 61
+032  GTO8  22 08
+033  RCL1  34 01
+034  PSE  35 72
+035  RCLC  34 13
+036  PSE  35 72
+037  GTO7  22 07
+038  LBL8  31 25 08
+039  RCL1  34 01
+040  PSE  35 72
+041  GTO8  22 08
+042  LBL9  31 25 09
+043  RCL1  34 01
+044  PSE  35 72
+045  RCLD  34 14
+046  PSE  35 72
+047  GTO9  22 09
+048  LBLA  31 25 11
+049  2  02
+050  0  00
+051  GTOa  22 31 11
+052  LBLC  31 25 13
+053  1  01
+054  0  00
+055  STOB  33 12
+056  X⇄Y  35 52
+057  LBLB  31 25 12
+058  3  03
+059  0  00
+060  LBLa  32 25 11
+061  STOA  33 11
+062  R↓  35 53
+063  CF2  35 61 02
+064  X<0?  31 71
+065  SF2  35 51 02
+066  STO4  33 04
+067  ABS  35 64
+068  STO3  33 03
+069  RCL4  34 04
+070  RCL5  34 05
+071  ×  71
+072  X>0?  31 81
+073  SF0  35 51 00
+074  RCL4  34 04
+075  RCL6  34 06
+076  ×  71
+077  X<0?  31 71
+078  SF1  35 51 01
+079  CF3  35 61 03
+080  RCLD  34 14
+081  R/S  84
+082  F3?  35 71 03
+083  STO2  33 02
+084  RCLC  34 13
+085  3  03
+086  ×  71
+087  R/S  84
+088  F3?  35 71 03
+089  GSBb  32 22 12
+090  RCLE  34 15
+091  R/S  84
+092  STO7  33 07
+093  RCL3  34 03
+094  X≤Y?  32 71
+095  GTOD  22 14
+096  RCL2  34 02
+097  X>0?  31 81
+098  GTO1  22 01
+099  RCL7  34 07
+100  ENT↑  41
+101  F0?  35 71 00
+102  +  61
+103  F1?  35 71 01
+104  +  61
+105  RCL9  34 09
+106  ×  71
+107  GTOd  22 31 14
+108  LBL1  31 25 01
+109  2  02
+110  F0?  35 71 00
+111  3  03
+112  F1?  35 71 01
+113  3  03
+114  RCL8  34 08
+115  ×  71
+116  RCL7  34 07
+117  ×  71
+118  RCL8  34 08
+119  +  61
+120  RCL2  34 02
+121  ×  71
+122  GTOd  22 31 14
+123  LBLd  32 25 14
+124  F2?  35 71 02
+125  GTOe  22 31 15
+126  EEX  43
+127  5  05
+128  ÷  81
+129  LBLe  32 25 15
+130  ST-0  33 51 00
+131  RCL4  34 04
+132  X<0?  31 71
+133  SF2  35 51 02
+134  GTO0  22 00
+135  LBLD  31 25 14
+136  1  01
+137  .  83
+138  5  05
+139  RCL8  34 08
+140  5  05
+141  ×  71
+142  F0?  35 71 00
+143  ×  71
+144  F1?  35 71 01
+145  ×  71
+146  RCL3  34 03
+147  5  05
+148  -  51
+149  X<0?  31 71
+150  0  00
+151  ×  71
+152  GSBb  32 22 12
+153  ISZ  31 34
+154  RCL3  34 03
+155  ST-7  33 51 07
+156  RCLA  34 11
+157  ×  71
+158  RCLB  34 12
+159  +  61
+160  RCL2  34 02
+161  ENT↑  41
+162  +  61
+163  X>0?  31 81
+164  ×  71
+165  X=0?  31 51
+166  R↓  35 53
+167  GSBb  32 22 12
+168  0  00
+169  STI  35 33
+170  RCL7  34 07
+171  RCL8  34 08
+172  ×  71
+173  RCL2  34 02
+174  ×  71
+175  ENT↑  41
+176  F0?  35 71 00
+177  +  61
+178  F1?  35 71 01
+179  +  61
+180  RCL7  34 07
+181  RCLA  34 11
+182  ×  71
+183  X≤Y?  32 71
+184  R↓  35 53
+185  GSBb  32 22 12
+186  RCL2  34 02
+187  X>0?  31 81
+188  RCL9  34 09
+189  GSBb  32 22 12
+190  RCL1  34 01
+191  RCL8  34 08
+192  X≤Y?  32 71
+193  GSB3  31 22 03
+194  RCL1  34 01
+195  FRAC  32 83
+196  EEX  43
+197  5  05
+198  ×  71
+199  RCL8  34 08
+200  X≤Y?  32 71
+201  GSB4  31 22 04
+202  RCL5  34 05
+203  RCL6  34 06
+204  →P  32 72
+205  4  04
+206  X>Y?  32 81
+207  GTO0  22 00
+208  RCLC  34 13
+209  9  09
+210  ×  71
+211  R/S  84
+212  LBL3  31 25 03
+213  2  02
+214  ST+5  33 61 05
+215  GTO3  22 03
+216  LBL4  31 25 04
+217  2  02
+218  ST+6  33 61 06
+219  LBL3  31 25 03
+220  RCL1  34 01
+221  ST+0  33 61 00
+222  0  00
+223  STO1  33 01
+224  RTN  35 22

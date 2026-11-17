@@ -1,0 +1,17 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: EE (Lab), page 6 (PDF page 10), sample problems (1) and (2)
+# (1) 12 amps at 78 volts: watts, then ohms.
+keys: A                        => 0.00
+keys: 12 C                     => 12.00
+keys: 78 D                     => 78.00
+keys: B                        => 936.00
+keys: E                        => 6.50
+# (2) 12 volts across 1/4 to 1 ohm. The book's keystrokes read "[A] [1] [2] [E] [.] [2] [5] [B] = 576":
+# as printed, 12 goes to ohms and .25 B stores .25 watts (the display shows 0.25, no 576). The problem
+# ("power at 12 volts", 576 = 12^2/.25) and the following cases (.5 E B = 288 ...) settle 12 D .25 E B.
+keys: A                        => 0.00
+keys: 12 D                     => 12.00
+keys: .25 E B                  => 576.00
+keys: .5 E B                   => 288.00
+keys: .75 E B                  => 192.00
+keys: 1 E B                    => 144.00

@@ -1,0 +1,229 @@
+model: 67
+title: Lens Calculations-Sag, Angle, Min/Max
+source: HP-67/97 Users' Library Solutions: Optics, program 3 (book pages 15-19; PDF pages 19-23); key codes are HP-67 (the form reads "67 Program Listing"; handwritten, step numbers only every tenth row)
+# SET STATUS: flags 0-3 off, DEG, FIX 3.
+# Note: labels b, c and d occur three times and e twice; f b (c, d, e) runs the next one after the
+# Note: step where the program last stopped, so press them in the order of the User Instructions.
+# Note: the angles are shown as DD.MMSS.
+001  f LBL A  31 25 11
+002  f CL REG  31 43
+003  CLX  44
+004  DSP 3  23 03
+005  h RTN  35 22
+006  f LBL B  31 25 12
+007  h F? 3  35 71 03
+008  GTO 0  22 00
+009  RCL 1  34 01
+010  g x²  32 54
+011  RCL 4  34 04
+012  g x²  32 54
+013  4  04
+014  ×  71
+015  +  61
+016  RCL 4  34 04
+017  8  08
+018  ×  71
+019  ÷  81
+020  STO 7  33 07
+021  h RTN  35 22
+022  g LBL f b  32 25 12
+023  RCL 3  34 03
+024  g x²  32 54
+025  RCL 6  34 06
+026  g x²  32 54
+027  4  04
+028  ×  71
+029  +  61
+030  RCL 6  34 06
+031  8  08
+032  ×  71
+033  ÷  81
+034  STO 8  33 08
+035  h RTN  35 22
+036  g LBL f b  32 25 12
+037  RCL 2  34 02
+038  g x²  32 54
+039  RCL 5  34 05
+040  g x²  32 54
+041  4  04
+042  ×  71
+043  +  61
+044  RCL 5  34 05
+045  8  08
+046  ×  71
+047  ÷  81
+048  STO 9  33 09
+049  h RTN  35 22
+050  f LBL 0  31 25 00
+051  STO 7  33 07
+052  h RTN  35 22
+053  g LBL f b  32 25 12
+054  STO C  33 13
+055  RCL 7  34 07
+056  +  61
+057  STO 8  33 08
+058  RCL 7  34 07
+059  RCL C  34 13
+060  -  51
+061  STO 9  33 09
+062  RCL C  34 13
+063  h CF 3  35 61 03
+064  h RTN  35 22
+065  f LBL C  31 25 13
+066  h F? 3  35 71 03
+067  GTO 1  22 01
+068  RCL 7  34 07
+069  RCL 4  34 04
+070  ×  71
+071  2  02
+072  ×  71
+073  RCL 4  34 04
+074  g x²  32 54
+075  -  51
+076  f √x  31 54
+077  2  02
+078  ×  71
+079  STO 1  33 01
+080  h RTN  35 22
+081  g LBL f c  32 25 13
+082  RCL 9  34 09
+083  RCL 5  34 05
+084  ×  71
+085  2  02
+086  ×  71
+087  RCL 5  34 05
+088  g x²  32 54
+089  -  51
+090  f √x  31 54
+091  2  02
+092  ×  71
+093  STO 2  33 02
+094  h RTN  35 22
+095  g LBL f c  32 25 13
+096  RCL 8  34 08
+097  RCL 6  34 06
+098  ×  71
+099  2  02
+100  ×  71
+101  RCL 6  34 06
+102  g x²  32 54
+103  -  51
+104  f √x  31 54
+105  2  02
+106  ×  71
+107  STO 3  33 03
+108  h RTN  35 22
+109  f LBL 1  31 25 01
+110  STO 1  33 01
+111  h RTN  35 22
+112  g LBL f c  32 25 13
+113  STO A  33 11
+114  RCL 1  34 01
+115  +  61
+116  STO 2  33 02
+117  RCL 1  34 01
+118  RCL A  34 11
+119  -  51
+120  STO 3  33 03
+121  RCL A  34 11
+122  h CF 3  35 61 03
+123  h RTN  35 22
+124  f LBL D  31 25 14
+125  h F? 3  35 71 03
+126  GTO 2  22 02
+127  RCL 7  34 07
+128  g x²  32 54
+129  4  04
+130  ×  71
+131  RCL 1  34 01
+132  g x²  32 54
+133  -  51
+134  f √x  31 54
+135  2  02
+136  ÷  81
+137  CHS  42
+138  RCL 7  34 07
+139  +  61
+140  STO 4  33 04
+141  h RTN  35 22
+142  g LBL f d  32 25 14
+143  RCL 9  34 09
+144  g x²  32 54
+145  4  04
+146  ×  71
+147  RCL 2  34 02
+148  g x²  32 54
+149  -  51
+150  f √x  31 54
+151  2  02
+152  ÷  81
+153  CHS  42
+154  RCL 9  34 09
+155  +  61
+156  STO 5  33 05
+157  h RTN  35 22
+158  g LBL f d  32 25 14
+159  RCL 8  34 08
+160  g x²  32 54
+161  4  04
+162  ×  71
+163  RCL 3  34 03
+164  g x²  32 54
+165  -  51
+166  f √x  31 54
+167  2  02
+168  ÷  81
+169  CHS  42
+170  RCL 8  34 08
+171  +  61
+172  STO 6  33 06
+173  h RTN  35 22
+174  f LBL 2  31 25 02
+175  STO 4  33 04
+176  h RTN  35 22
+177  g LBL f d  32 25 14
+178  STO B  33 12
+179  RCL 4  34 04
+180  +  61
+181  STO 5  33 05
+182  RCL 4  34 04
+183  RCL B  34 12
+184  -  51
+185  STO 6  33 06
+186  RCL 6  34 12  # KEY ENTRY printed "RCL6", KEY CODE printed 3412 (RCL B): the code is kept; it shows the tolerance just stored (as RCL C at step 062 and RCL A at step 121 do), and the example (.7 f b shows 0.700) agrees
+187  h CF 3  35 61 03  # KEY CODE printed "3561" (the 03 left off); KEY ENTRY h CF3 and steps 063, 122 give 35 61 03
+188  h RTN  35 22
+189  f LBL E  31 25 15
+190  RCL 1  34 01
+191  2  02
+192  ÷  81
+193  RCL 7  34 07
+194  RCL 4  34 04
+195  -  51
+196  ÷  81
+197  g TAN⁻¹  32 64
+198  DSP 4  23 04
+199  g →HMS  32 74
+200  h RTN  35 22
+201  g LBL f e  32 25 15
+202  RCL 2  34 02
+203  2  02
+204  ÷  81
+205  RCL 9  34 09
+206  RCL 5  34 05
+207  -  51
+208  ÷  81
+209  g TAN⁻¹  32 64
+210  g →HMS  32 74
+211  h RTN  35 22
+212  g LBL f e  32 25 15
+213  RCL 3  34 03
+214  2  02
+215  ÷  81
+216  RCL 8  34 08
+217  RCL 6  34 06
+218  -  51
+219  ÷  81
+220  g TAN⁻¹  32 64
+221  g →HMS  32 74
+222  h RTN  35 22

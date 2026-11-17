@@ -1,0 +1,234 @@
+model: 67
+title: Atmospheric Thermodynamics
+source: HP-67/97 Users' Library Solutions: Earth Sciences, program 15 (book pages 63-71; PDF pages 69-77); key codes are HP-67 (the forms read "67 Program Listing I" and "II", hand-written)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 3.
+# Data card (book page 71): R0 242.6254453, R1 -4271.071252, R2 269782133.1, R3 624.46846, R4 0.36664504,
+# R5 3.823128854-03, R6 -1.029627108-03, R7 1.041185084,
+# S0 273.16, S1 3.496503497, S2 1.062445218, S3 2.400738510, S4 0.151978365, S5 1670.312578,
+# S6 111.2137286, S7 5284.246205, S8 8384300.279, S9 0.975473802
+# Note: store R0-R7, then f P⇄S, S0-S9 (as R0-R9), then f P⇄S again (the book: "best stored on a magnetic card").
+# Note: registers: A Tw, B Td, C U, D T, E p. f d takes T (Y) and p (X); f b, f c, f a store Tw, Td, U and stop (R/S then goes on).
+# The form writes P⇄S as "PS" (f P⇄S here), × as "x", x⇄y as "xy", STO I and RCL I as "h STI" and "h RCI".
+001  g LBLf e  32 25 15
+002  RCL 0  34 00
+003  +  61
+004  h 1/x  35 62
+005  RCL 1  34 01
+006  ×  71
+007  g eˣ  32 52
+008  RCL 2  34 02
+009  ×  71
+010  h RTN  35 22  # the code is printed 25 22; the KEY ENTRY h RTN settles 35 22 (25 is not a prefix)
+011  f LBL E  31 25 15
+012  RCL E  34 15
+013  h xy  35 52
+014  g GSBf e  32 22 15
+015  ÷  81
+016  1  01
+017  −  51
+018  h 1/x  35 62
+019  RCL 3  34 03
+020  ×  71
+021  h RTN  35 22
+022  g LBLf d  32 25 14
+023  STO E  33 15
+024  h xy  35 52
+025  STO D  33 14
+026  h RTN  35 22
+027  g LBLf b  32 25 12
+028  STO A  33 11
+029  h RTN  35 22
+030  f GSB E  31 22 15
+031  RCL D  34 14
+032  RCL 6  34 06
+033  ×  71
+034  RCL 7  34 07
+035  +  61
+036  RCL D  34 14
+037  RCL A  34 11
+038  −  51
+039  ×  71
+040  h STI  35 33
+041  RCL 4  34 04
+042  ×  71
+043  −  51
+044  1  01
+045  RCL 5  34 05
+046  h RCI  35 34
+047  ×  71
+048  +  61
+049  ÷  81
+050  h STI  35 33
+051  RCL E  34 15
+052  ×  71
+053  h RCI  35 34
+054  RCL 3  34 03
+055  +  61
+056  ÷  81
+057  RCL 2  34 02
+058  ÷  81
+059  f LN  31 52
+060  h yx  35 62  # the KEY ENTRY reads "h yx"; the code 35 62 is h 1/x, which the formula (Td = R1 / ln(...) - R0) needs
+061  RCL 1  34 01
+062  ×  71
+063  RCL 0  34 00
+064  −  51
+065  h RTN  35 22
+066  g LBLf c  32 25 13
+067  STO B  33 12
+068  h RTN  35 22  # the code is printed 25 22; the KEY ENTRY h RTN settles 35 22
+069  RCL B  34 12
+070  f GSB E  31 22 15
+071  RCL D  34 14
+072  f GSB E  31 22 15
+073  ÷  81
+074  h RTN  35 22
+075  g LBLf a  32 25 11
+076  STO C  33 13
+077  h RTN  35 22
+078  RCL D  34 14
+079  f GSB E  31 22 15
+080  ×  71
+081  STO 8  33 08
+082  RCL 5  34 05
+083  ×  71
+084  RCL 4  34 04
+085  +  61
+086  RCL 6  34 06
+087  RCL D  34 14
+088  ×  71
+089  RCL 7  34 07
+090  +  61
+091  ×  71
+092  STO 9  33 09
+093  RCL D  34 14
+094  ×  71
+095  STO + 8  33 61 08
+096  RCL D  34 14
+097  3  03
+098  1  01
+099  CHS  42
+100  h STI  35 33
+101  h R↓  35 53
+102  ENTER  41
+103  ENTER  41
+104  f GSB E  31 22 15
+105  STO A  33 11
+106  h xy  35 52
+107  RCL 9  34 09
+108  ×  71
+109  +  61
+110  RCL 8  34 08
+111  −  51
+112  RCL 0  34 00
+113  h R↑  35 54
+114  +  61
+115  g x²  32 54
+116  RCL 1  34 01
+117  h xy  35 52
+118  ÷  81
+119  RCL A  34 11
+120  ×  71
+121  RCL 9  34 09
+122  −  51
+123  ÷  81
+124  +  61
+125  h LSTx  35 82
+126  h ABS  35 64
+127  .  83
+128  0  00
+129  1  01
+130  −  51
+131  f x>0  31 81
+132  GTO (i)  22 24
+133  h R↓  35 53
+134  h RTN  35 22
+135  g LBL A  31 25 11  # the KEY ENTRY is written with g; the code 31 (f) is f LBL A
+136  RCL D  34 14
+137  g GSBf e  32 22 15
+138  RCL C  34 13
+139  ×  71
+140  RCL D  34 14
+141  f GSB 0  31 22 00
+142  ÷  81
+143  f P⇄S  31 42
+144  RCL 4  34 04
+145  h yˣ  35 63
+146  RCL 5  34 05  # the code's last digit is overwritten (reads like 06); the KEY ENTRY RCL 5 and T_LCL = S5 (...)^S4 - S6 (page 70) settle 34 05
+147  ×  71
+148  RCL 6  34 06
+149  f P⇄S  31 42
+150  −  51
+151  R/S  84
+152  f GSB 0  31 22 00
+153  RCL D  34 14
+154  f GSB 0  31 22 00
+155  ÷  81
+156  RCL E  34 15
+157  ×  71
+158  h RTN  35 22
+159  f LBL B  31 25 12
+160  RCL D  34 14
+161  f GSB E  31 22 15
+162  RCL C  34 13
+163  ×  71
+164  f P⇄S  31 42
+165  RCL 2  34 02
+166  h yˣ  35 63
+167  RCL 3  34 03
+168  ×  71
+169  f P⇄S  31 42
+170  RCL D  34 14
+171  +  61
+172  h RTN  35 22  # the code is printed 25 22; the KEY ENTRY h RTN settles 35 22
+173  f LBL D  31 25 14
+174  f P⇄S  31 42
+175  RCL 0  34 00
+176  +  61
+177  EEX  43
+178  3  03
+179  RCL E  34 15
+180  ÷  81
+181  RCL 1  34 01
+182  h 1/x  35 62
+183  h yˣ  35 63
+184  ×  71
+185  RCL 0  34 00
+186  −  51
+187  f P⇄S  31 42
+188  h RTN  35 22
+189  f LBL C  31 25 13
+190  RCL D  34 14
+191  g GSBf e  32 22 15
+192  RCL E  34 15
+193  ÷  81
+194  RCL D  34 14
+195  f P⇄S  31 42
+196  RCL 0  34 00
+197  +  61
+198  ÷  81
+199  h STI  35 33
+200  RCL 7  34 07
+201  ×  71
+202  RCL 9  34 09
+203  +  61
+204  h RCI  35 34
+205  RCL D  34 14
+206  RCL 0  34 00
+207  +  61
+208  ÷  81
+209  RCL 8  34 08
+210  ×  71
+211  1  01
+212  +  61
+213  ÷  81
+214  f P⇄S  31 42
+215  h RTN  35 22
+216  f LBL 0  31 25 00  # the code is printed 21 25 00; the KEY ENTRY f LBL 0 settles 31 25 00
+217  f P⇄S  31 42
+218  RCL 0  34 00
+219  +  61
+220  RCL 1  34 01
+221  f P⇄S  31 42
+222  h yˣ  35 63
+223  h RTN  35 22

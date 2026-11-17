@@ -1,0 +1,227 @@
+model: 67
+title: Production Monitor & Record
+source: HP-67/97 Users' Library Solutions: Industrial Engineering, program 4 (book pages 25-30; PDF pages 29-34); "Production Monitor & Record Prog #1, Revision A"; key codes are HP-67 (hand-written "67 Program Listing")
+# SET STATUS: flag 0 off, DEG, FIX 2.
+# Note: step 005 (H←, h.ms to hours) is Revision A's optional step; the book's sample problem gives decimal hours, so with step 005 keyed the hours are entered in h.ms (convert them with →H.MS first, as page 26 says).
+# Note: -x- shows each recalled value for a pause on the HP-67 (printed on the HP-97); W/DATA asks for a data card (Crd) to keep the totals.
+001  *LBL A  31 25 11
+002  STO A  33 11
+003  R/S  84
+004  *LBL B  31 25 12
+005  H←  31 74
+006  STO B  33 12
+007  *LBL C  31 25 13
+008  RCL C  34 13
+009  RCL 9  34 09
+010  P⇄S  31 42
+011  STO 9  33 09
+012  X⇄Y  35 52
+013  STO 7  33 07
+014  P⇄S  31 42
+015  *LBL 1  31 25 01
+016  RCL A  34 11
+017  RCL B  34 12
+018  GSB 2  31 22 02
+019  ST I  35 33
+020  PAUSE  35 72
+021  RCL 8  34 08
+022  X=0?  31 51
+023  GSB 6  31 22 06
+024  RCL 9  34 09
+025  X=0?  31 51
+026  GSB 0  31 22 00
+027  1  01
+028  F?0  35 71 00
+029  CHS  42
+030  STO+0  33 61 00
+031  STO+1  33 61 01
+032  STO+2  33 61 02
+033  RCL A  34 11
+034  F?0  35 71 00
+035  CHS  42
+036  STO+3  33 61 03
+037  STO+4  33 61 04
+038  STO+5  33 61 05
+039  RCL B  34 12
+040  F?0  35 71 00
+041  CHS  42
+042  STO+6  33 61 06
+043  STO+7  33 61 07
+044  STO+8  33 61 08
+045  RCL I  35 34
+046  2  02
+047  X>Y?  32 81
+048  GSB 4  31 22 04
+049  F?0  35 71 00
+050  GTO 8  22 08
+051  RCL C  34 13
+052  RCL I  35 34
+053  X>Y?  32 81
+054  STO C  33 13
+055  RCL 9  34 09
+056  X>Y?  32 81
+057  GSB 5  31 22 05
+058  RCL I  35 34
+059  RTN  35 22
+060  GTO 3  22 03
+061  *LBL 8  31 25 08
+062  P⇄S  31 42
+063  RCL 9  34 09
+064  RCL 7  34 07
+065  P⇄S  31 42
+066  STO C  33 13
+067  X⇄Y  35 52
+068  STO 9  33 09
+069  CF0  35 61 00
+070  RTN  35 22
+071  *LBL 0  31 25 00
+072  9  09
+073  STO 9  33 09
+074  RTN  35 22
+075  *LBL 2  31 25 02
+076  ÷  81
+077  3  03
+078  6  06
+079  0  00
+080  0  00
+081  ÷  81
+082  RTN  35 22
+083  *LBL 4  31 25 04
+084  1  01
+085  F?0  35 71 00
+086  CHS  42
+087  P⇄S  31 42
+088  STO+0  33 61 00
+089  STO+1  33 61 01
+090  STO+2  33 61 02
+091  P⇄S  31 42
+092  RTN  35 22
+093  *LBL 5  31 25 05
+094  RCL I  35 34
+095  STO 9  33 09
+096  RTN  35 22
+097  *LBL c  32 25 13
+098  RCL 3  34 03
+099  -x-  31 84
+100  RCL 6  34 06
+101  -x-  31 84
+102  GSB 2  31 22 02
+103  -x-  31 84
+104  RCL 6  34 06
+105  RCL 0  34 00
+106  ÷  81
+107  -x-  31 84
+108  RCL 3  34 03
+109  RCL 0  34 00
+110  ÷  81
+111  -x-  31 84
+112  RCL C  34 13
+113  -x-  31 84
+114  RCL 9  34 09
+115  -x-  31 84
+116  P⇄S  31 42
+117  RCL 0  34 00
+118  P⇄S  31 42
+119  -x-  31 84
+120  RCL 0  34 00
+121  R/S  84
+122  2  02
+123  3  03
+124  STO I  35 33
+125  1  01
+126  R/S  84
+127  STO+(i)  33 61 24
+128  ISZ  31 34
+129  STO+(i)  33 61 24
+130  0  00
+131  STO 0  33 00
+132  STO 3  33 03
+133  STO 6  33 06
+134  STO 9  33 09
+135  STO C  33 13
+136  P⇄S  31 42
+137  STO 0  33 00
+138  P⇄S  31 42
+139  W/DATA  31 41
+140  R/S  84
+141  *LBL d  32 25 14
+142  2  02
+143  3  03
+144  STO I  35 33
+145  RCL 4  34 04
+146  GSB 7  31 22 07
+147  RCL 7  34 07
+148  GSB 7  31 22 07
+149  RCL 4  34 04
+150  RCL 7  34 07
+151  GSB 2  31 22 02
+152  -x-  31 84
+153  RCL 7  34 07
+154  RCL 1  34 01
+155  ÷  81
+156  -x-  31 84
+157  RCL 4  34 04
+158  RCL 1  34 01
+159  ÷  81
+160  -x-  31 84
+161  P⇄S  31 42
+162  RCL 1  34 01
+163  GSB 7  31 22 07
+164  RCL D  34 14
+165  -x-  31 84
+166  P⇄S  31 42
+167  RCL 1  34 01
+168  GSB 7  31 22 07
+169  R/S  84
+170  0  00
+171  STO 1  33 01
+172  STO 4  33 04
+173  STO 7  33 07
+174  STO D  33 14
+175  P⇄S  31 42
+176  STO 1  33 01
+177  P⇄S  31 42
+178  W/DATA  31 41
+179  R/S  84
+180  *LBL e  32 25 15
+181  2  02
+182  4  04
+183  STO I  35 33
+184  RCL 5  34 05
+185  GSB 7  31 22 07
+186  RCL 8  34 08
+187  GSB 7  31 22 07
+188  RCL 5  34 05
+189  RCL 8  34 08
+190  GSB 2  31 22 02
+191  -x-  31 84
+192  RCL 8  34 08
+193  RCL 2  34 02
+194  ÷  81
+195  -x-  31 84
+196  RCL 5  34 05
+197  RCL 2  34 02
+198  ÷  81
+199  -x-  31 84
+200  P⇄S  31 42
+201  RCL 2  34 02
+202  GSB 7  31 22 07
+203  P⇄S  31 42
+204  RCL E  34 15
+205  -x-  31 84
+206  RCL 2  34 02
+207  GSB 7  31 22 07
+208  R/S  84
+209  GTO 3  22 03
+210  *LBL 7  31 25 07
+211  -x-  31 84
+212  RCL(i)  34 24
+213  ÷  81
+214  -x-  31 84
+215  RTN  35 22
+216  *LBL D  31 25 14
+217  SF0  35 51 00
+218  GTO 1  22 01
+219  *LBL 6  31 25 06
+220  P⇄S  31 42
+221  RTN  35 22

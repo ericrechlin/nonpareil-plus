@@ -1,0 +1,235 @@
+model: 67
+title: Simultaneous Equations in Six Unknowns (card 1)
+source: HP-67/97 Users' Library Solutions: Industrial Engineering, program 10, card 1/2 (book pages 67-72, listing 71-72; PDF pages 71-76, listing 75-76); key codes are HP-67 (the forms read "67 Program Listing I" and "II"; the card is "6 EQUATIONS CARD 1/2")
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# The typewritten form prints a step number only every ten rows (001, 010, 020 ...); steps are
+# counted row by row and agree with every printed number. KEY ENTRY is as typed: "×" for the
+# typewriter's x, "h X:I"/"h X:Y", "STO(i)"/"RCL(i)", "g LBLfa", "GTOfa".
+# Note: card 1 of 2. Put side 1 of card 2/2 in the reader slot without engaging it. Enter r1 (A),
+# Note: then s1 ... v5 with R/S. Engage card 2/2 at once after v5 R/S: step 224 (GTOfa) goes to
+# Note: g MERGE (step 053), card 2/2 is merged in after card 1's steps 001-053 during the PAUSE
+# Note: (step 054), and the program stops showing A55. Missed it: g MERGE, read card 2/2, R/S.
+001  f LBL B  31 25 12
+002  ×  71
+003  -  51
+004  f LBL C  31 25 13
+005  RCL 0  34 00
+006  ÷  81
+007  STO(i)  33 24
+008  f DSZ  31 33
+009  h RTN  35 22
+010  f LBL 0  31 25 00
+011  0  00
+012  GTO D  22 14
+013  f LBL 1  31 25 01
+014  1  01
+015  GTO D  22 14
+016  f LBL 2  31 25 02
+017  2  02
+018  GTO D  22 14
+019  f LBL 3  31 25 03
+020  3  03
+021  GTO D  22 14
+022  f LBL 4  31 25 04
+023  4  04
+024  GTO D  22 14
+025  f LBL 5  31 25 05
+026  5  05
+027  GTO D  22 14
+028  f LBL 6  31 25 06
+029  6  06
+030  GTO D  22 14
+031  f LBL 7  31 25 07
+032  7  07
+033  GTO D  22 14
+034  f LBL 8  31 25 08
+035  8  08
+036  GTO D  22 14
+037  f LBL 9  31 25 09
+038  9  09
+039  f LBL D  31 25 14
+040  1  01
+041  0  00
+042  +  61
+043  h X:I  35 24
+044  RCL(i)  34 24
+045  h X:Y  35 52
+046  h X:I  35 24
+047  h R↓  35 53
+048  f LBL E  31 25 15
+049  ×  71
+050  -  51
+051  h RTN  35 22
+052  g LBLfa  32 25 11
+053  g MERGE  32 41
+054  h PAUSE  35 72
+055  R/S  84
+056  h SPACE  35 84
+057  f LBL A  31 25 11
+058  STO 0  33 00
+059  R/S  84
+060  h X:I  35 24
+061  2  02
+062  4  04
+063  h X:I  35 24
+064  f GSB C  31 22 13
+065  R/S  84
+066  f GSB C  31 22 13
+067  R/S  84
+068  f GSB C  31 22 13
+069  R/S  84  # the "R/S" is smeared; KEY CODE 84 and the R/S pattern of steps 065-077 settle it
+070  f GSB C  31 22 13
+071  R/S  84
+072  f GSB C  31 22 13
+073  R/S  84
+074  f GSB C  31 22 13
+075  R/S  84
+076  STO 1  33 01
+077  R/S  84
+078  RCL 1  34 01
+079  RCL E  34 15
+080  f GSB E  31 22 15
+081  STO 0  33 00
+082  R/S  84
+083  RCL 1  34 01
+084  RCL D  34 14
+085  f GSB B  31 22 12
+086  R/S  84
+087  RCL 1  34 01
+088  RCL C  34 13
+089  f GSB B  31 22 12
+090  R/S  84
+091  RCL 1  34 01
+092  RCL B  34 12
+093  f GSB B  31 22 12
+094  R/S  84
+095  RCL 1  34 01
+096  RCL A  34 11
+097  f GSB B  31 22 12
+098  R/S  84
+099  RCL 1  34 01
+100  f GSB 9  31 22 09
+101  f GSB C  31 22 13
+102  R/S  84
+103  STO 2  33 02
+104  R/S  84
+105  RCL 2  34 02
+106  RCL E  34 15
+107  f GSB E  31 22 15
+108  STO 1  33 01
+109  R/S  84
+110  RCL 2  34 02
+111  RCL D  34 14
+112  f GSB E  31 22 15
+113  RCL 1  34 01
+114  f GSB 8  31 22 08
+115  STO 0  33 00
+116  R/S  84
+117  RCL 2  34 02
+118  RCL C  34 13
+119  f GSB E  31 22 15
+120  RCL 1  34 01
+121  f GSB 7  31 22 07
+122  f GSB C  31 22 13
+123  R/S  84
+124  RCL 2  34 02
+125  RCL B  34 12
+126  f GSB E  31 22 15
+127  RCL 1  34 01
+128  f GSB 6  31 22 06
+129  f GSB C  31 22 13
+130  R/S  84
+131  RCL 2  34 02
+132  RCL A  34 11
+133  f GSB E  31 22 15
+134  RCL 1  34 01
+135  f GSB 5  31 22 05
+136  f GSB C  31 22 13
+137  R/S  84
+138  RCL 2  34 02
+139  f GSB 9  31 22 09
+140  RCL 1  34 01
+141  f GSB 4  31 22 04
+142  f GSB C  31 22 13
+143  R/S  84
+144  STO 3  33 03
+145  R/S  84
+146  RCL 3  34 03
+147  RCL E  34 15
+148  f GSB E  31 22 15
+149  STO 2  33 02
+150  R/S  84
+151  RCL 3  34 03
+152  RCL D  34 14
+153  f GSB E  31 22 15
+154  RCL 2  34 02
+155  f GSB 8  31 22 08
+156  STO 1  33 01
+157  R/S  84
+158  RCL 3  34 03  # the register digit of KEY ENTRY is a blot; KEY CODE 34 03 and the pattern (RCL 3 at 151, 167) settle RCL 3
+159  RCL C  34 13
+160  f GSB E  31 22 15
+161  RCL 2  34 02
+162  f GSB 7  31 22 07
+163  RCL 1  34 01
+164  f GSB 3  31 22 03
+165  STO 0  33 00
+166  R/S  84
+167  RCL 3  34 03
+168  RCL B  34 12
+169  f GSB E  31 22 15
+170  RCL 2  34 02
+171  f GSB 6  31 22 06
+172  RCL 1  34 01
+173  f GSB 2  31 22 02
+174  f GSB C  31 22 13
+175  R/S  84
+176  RCL 3  34 03
+177  RCL A  34 11
+178  f GSB E  31 22 15
+179  RCL 2  34 02
+180  f GSB 5  31 22 05
+181  RCL 1  34 01
+182  f GSB 1  31 22 01
+183  f GSB C  31 22 13
+184  R/S  84
+185  RCL 3  34 03
+186  f GSB 9  31 22 09
+187  RCL 2  34 02
+188  f GSB 4  31 22 04
+189  RCL 1  34 01
+190  f GSB 0  31 22 00
+191  f GSB C  31 22 13
+192  R/S  84
+193  STO 4  33 04
+194  R/S  84
+195  RCL 4  34 04
+196  RCL E  34 15
+197  f GSB E  31 22 15
+198  STO 3  33 03
+199  R/S  84
+200  RCL 4  34 04
+201  RCL D  34 14
+202  f GSB E  31 22 15
+203  RCL 3  34 03
+204  f GSB 8  31 22 08
+205  STO 2  33 02
+206  R/S  84
+207  RCL 4  34 04
+208  RCL C  34 13
+209  f GSB E  31 22 15
+210  RCL 3  34 03
+211  f GSB 7  31 22 07
+212  RCL 2  34 02
+213  f GSB 3  31 22 03
+214  STO 1  33 01
+215  R/S  84
+216  RCL 4  34 04
+217  RCL B  34 12
+218  f GSB E  31 22 15
+219  RCL 3  34 03
+220  f GSB 6  31 22 06
+221  RCL 2  34 02
+222  f GSB 2  31 22 02
+223  RCL 1  34 01
+224  GTOfa  22 31 11

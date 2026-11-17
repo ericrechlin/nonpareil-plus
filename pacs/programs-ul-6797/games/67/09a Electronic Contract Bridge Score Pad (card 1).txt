@@ -1,0 +1,231 @@
+model: 67
+title: Electronic Contract Bridge Score Pad (card 1)
+source: HP-67/97 Users' Library Solutions: Games, program 9, card 1 (book pages 45-52; listing pages 51-52, PDF pages 55-56); key codes are HP-67 (hand-lettered "67 Program Listing I/II - Card 1")
+# SET STATUS: flags 0-3 off; DEG; FIX, n = 5.
+# Label 5 occurs twice (steps 012 and 017), as printed: GTO 5 at step 008 finds the first, GTO 5 at step 014 the second (the label search runs forward).
+# The hand-lettered form writes keys without their prefix (X⇄Y, STI, RCI, P⇄S, -x- ...); KEY ENTRY is as printed.
+# Note: the program is on two cards. Card 1 (this listing): f a starts a new rubber, A scores a finished or unfinished rubber, E records the players' individual scores (W ENTER N ENTER E ENTER S E), B shows them. Card 2 (program 9b) scores each hand; the user changes cards between hands and rubbers, keeping the registers.
+001  LBLA  31 25 11
+002  RCL5  34 05
+003  RCL6  34 06
+004  →P  32 72
+005  4  04
+006  X⇄Y  35 52
+007  X=Y?  32 51
+008  GTO5  22 05
+009  X>Y?  32 81
+010  GTO6  22 06
+011  GTOd  22 31 14
+012  LBL5  31 25 05
+013  7  07
+014  GTO5  22 05
+015  LBL6  31 25 06
+016  5  05
+017  LBL5  31 25 05
+018  RCL8  34 08
+019  ×  71
+020  GTOb  22 31 12
+021  LBLc  32 25 13
+022  EEX  43
+023  5  05
+024  ÷  81
+025  RTN  35 22
+026  LBLb  32 25 12
+027  CF2  35 61 02
+028  RCL4  34 04
+029  X<0?  31 71
+030  SF2  35 51 02  # the middle code is blotted on the scan; KEY ENTRY SF2 and SF's code 35 51 (as in "h SF 2") settle it
+031  R↓  35 53
+032  F2?  35 71 02
+033  GSBc  32 22 13
+034  ST+0  33 61 00
+035  GTOa  22 31 11
+036  LBLd  32 25 14
+037  1  01
+038  5  05
+039  0  00
+040  STO7  33 07
+041  RCL5  34 05
+042  ×  71
+043  ST+0  33 61 00
+044  RCL7  34 07
+045  EEX  43
+046  5  05
+047  ÷  81
+048  RCL6  34 06
+049  ×  71
+050  ST+0  33 61 00
+051  RCL1  34 01
+052  ST+0  33 61 00
+053  INT  31 83
+054  RCL1  34 01
+055  FRAC  32 83
+056  EEX  43
+057  5  05
+058  ×  71
+059  X=Y?  32 51
+060  GTOa  22 31 11
+061  X>Y?  32 81
+062  GTO9  22 09
+063  RCL9  34 09
+064  ST+0  33 61 00
+065  GTOa  22 31 11
+066  LBL9  31 25 09
+067  RCL9  34 09
+068  EEX  43
+069  5  05
+070  ÷  81
+071  ST+0  33 61 00
+072  LBLa  32 25 11
+073  0  00
+074  STO1  33 01
+075  STO3  33 03
+076  STO5  33 05
+077  STO6  33 06
+078  5  05
+079  0  00
+080  STO9  33 09
+081  STO8  33 08
+082  ST+8  33 61 08
+083  9  09
+084  1/X  35 62
+085  EEX  43
+086  5  05
+087  ×  71
+088  STOC  33 13
+089  ENT↑  41
+090  +  61
+091  STOD  33 14
+092  2  02
+093  ×  71
+094  STOE  33 15
+095  RCL0  34 00
+096  R/S  84
+097  LBLE  31 25 15
+098  STOA  33 11
+099  R↓  35 53
+100  STOC  33 13
+101  R↓  35 53
+102  STOB  33 12
+103  R↓  35 53
+104  STOD  33 14
+105  2  02
+106  0  00
+107  STI  35 33
+108  RCL0  34 00
+109  STOE  33 15
+110  P⇄S  31 42
+111  LBLe  32 25 15
+112  1  01
+113  0  00
+114  RCLi  34 24
+115  X≤Y?  32 71
+116  GTO0  22 00
+117  2  02
+118  1  01
+119  RCI  35 34  # KEY CODE printed 35 39 (no such key); KEY ENTRY RCI, its code 35 34 at steps 128, 166, 185 ..., and the logic (21 compared with I) settle it
+120  X≤Y?  32 71
+121  GTO1  22 01
+122  RCLE  34 15
+123  FRAC  32 83
+124  GTO2  22 02
+125  LBL0  31 25 00
+126  2  02
+127  1  01
+128  RCI  35 34
+129  X≤Y?  32 71
+130  GTO3  22 03
+131  RCLE  34 15
+132  FRAC  32 83
+133  EEX  43
+134  5  05
+135  ×  71
+136  GTO4  22 04
+137  LBL3  31 25 03
+138  RCLE  34 15
+139  INT  31 83
+140  GTO4  22 04
+141  LBL1  31 25 01
+142  RCLE  34 15
+143  INT  31 83
+144  EEX  43
+145  5  05
+146  ÷  81
+147  LBL2  31 25 02
+148  RCLi  34 24
+149  1  01
+150  0  00
+151  -  51
+152  STOi  33 24
+153  R↓  35 53
+154  LBL4  31 25 04
+155  RCLi  34 24
+156  1  01
+157  -  51
+158  X⇄I  35 24
+159  X⇄Y  35 52
+160  ST+i  33 61 24
+161  R↓  35 53
+162  X⇄I  35 24
+163  ISZ  31 34
+164  2  02
+165  3  03
+166  RCI  35 34
+167  X≤Y?  32 71
+168  GTOe  22 31 15
+169  P⇄S  31 42
+170  0  00
+171  STI  35 33
+172  STO0  33 00
+173  GTOa  22 31 11
+174  LBLB  31 25 12
+175  DSP0  23 00
+176  1  01
+177  0  00
+178  STI  35 33
+179  LBL7  31 25 07
+180  INT  31 83
+181  RCLi  34 24
+182  EEX  43
+183  8  08
+184  ÷  81
+185  RCI  35 34
+186  9  09
+187  -  51
+188  +  61
+189  EEX  43
+190  8  08
+191  ×  71
+192  -x-  31 84
+193  ISZ  31 34
+194  RCI  35 34
+195  2  02
+196  0  00
+197  X>Y?  32 81
+198  GTO7  22 07
+199  RCI  35 34
+200  1  01
+201  0  00
+202  -  51
+203  STI  35 33
+204  LBL8  31 25 08
+205  RCLi  34 24
+206  FRAC  32 83
+207  EEX  43
+208  3  03
+209  ÷  81
+210  RCI  35 34
+211  1  01
+212  +  61
+213  +  61
+214  EEX  43
+215  8  08
+216  ×  71
+217  -x-  31 84
+218  ISZ  31 34
+219  RCI  35 34
+220  2  02
+221  0  00
+222  X>Y?  32 81
+223  GTO8  22 08
+224  RTN  35 22

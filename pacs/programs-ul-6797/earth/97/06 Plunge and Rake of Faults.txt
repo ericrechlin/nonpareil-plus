@@ -1,0 +1,76 @@
+model: 97
+title: Plunge and Rake of Faults
+source: HP-67/97 Users' Library Solutions: Earth Sciences, program 6 (book pages 21-24; PDF pages 27-30); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLA  21 11
+002  2  02
+003  ÷  -24
+004  ENT↑  -21
+005  INT  16 34
+006  X≠Y?  16 -32
+007  GTO1  22 01
+008  R↑  16 -31
+009  R↑  16 -31
+010  CHS  -22
+011  R↑  16 -31
+012  R↑  16 -31
+013  *LBL1  21 01
+014  R↓  -31
+015  INT  16 34
+016  1  01
+017  8  08
+018  0  00
+019  ×  -35
+020  +  -55
+021  STO1  35 01
+022  RTN  24
+023  *LBLB  21 12
+024  2  02
+025  ÷  -24
+026  ENT↑  -21
+027  INT  16 34
+028  X≠Y?  16 -32
+029  GTO2  22 02
+030  R↑  16 -31
+031  R↑  16 -31
+032  CHS  -22
+033  R↑  16 -31
+034  R↑  16 -31
+035  *LBL2  21 02
+036  R↓  -31
+037  INT  16 34
+038  1  01
+039  8  08
+040  0  00
+041  ×  -35
+042  +  -55
+043  STO2  35 02
+044  RTN  24
+045  *LBLC  21 13
+046  STO3  35 03
+047  RTN  24
+048  *LBLD  21 14
+049  RCL3  36 03
+050  TAN  43
+051  RCL1  36 01
+052  RCL2  36 02
+053  X>Y?  16 -34
+054  X⇄Y  -41
+055  -  -45
+056  STO5  35 05
+057  SIN  41
+058  ×  -35
+059  TAN⁻¹  16 43
+060  STO4  35 04
+061  PRTX  -14
+062  RTN  24
+063  *LBLE  21 15
+064  RCL5  36 05
+065  COS  42
+066  RCL4  36 04
+067  COS  42
+068  ×  -35
+069  COS⁻¹  16 42
+070  PRTX  -14
+071  RTN  24
+072  R/S  51

@@ -1,0 +1,25 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Butterworth and Chebyshev Filters, page 35 (PDF page 41), sample problem: 5th order Chebychev, 1 dB ripple, then converted to -3 dB at the bandedge (f b)
+# hand-written: the 67 has no printer (PRTX pauses), so the book's tape values are checked
+# in the registers the program stores them in; RAD, FIX and P⇄S are keyed differently.
+# SET STATUS: RAD (keyed: h RAD, h CHS on the 67) and FIX 6 (keyed: f DSP DSP 6).
+keys: h CHS f DSP DSP 6        => 0.000000
+keys: 5 A
+# B: w-3dB (R0), then the coefficients g1 ... g5 (S0-S4; the tape's values, symmetric).
+keys: 1 B
+wait: 120
+keys: RCL 0                    => 1.033815
+# S0-S4 through P⇄S (f CHS on the 67).
+keys: f CHS RCL 0              => 2.134882
+keys: RCL 1                    => 1.091107
+keys: RCL 2                    => 3.000923
+keys: RCL 3                    => 1.091107
+keys: RCL 4 f CHS              => 2.134882
+# f b: the coefficients times w-3dB, so alpha(1) = -3 dB; they replace the stored ones.
+keys: f B
+wait: 120
+keys: f CHS RCL 0              => 2.207072
+keys: RCL 1                    => 1.128003
+keys: RCL 2                    => 3.102398
+keys: RCL 3                    => 1.128003
+keys: RCL 4 f CHS              => 2.207072

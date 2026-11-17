@@ -1,0 +1,34 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Real Estate Investment, page 30 (PDF page 34), sample problem and sample solution, years 1-5
+# Hand-written for the 67 (no printer; the 97 script has the print lines). C and D show
+# the spendable income and the equity income in a -x- pause and stop on the rate; E
+# (the inflation rate keyed in) stops on the year counter in DSP 0.
+# Inflation: 7% (current year), 7 1/2% (next year), 8% (next year), 8 1/2% thereafter.
+keys: f A                      => 0.00
+keys: .8125 STO B 7000 STO C 635000 STO D 750000 STO 0
+keys: 112500 STO 1 35 STO 2 95000 STO 3 40 STO 4 => 40.00
+keys: A                        => 15.00
+# Year 1
+keys: B                        => 32887.48
+keys: C                        => 13.34
+keys: D                        => 33.43
+keys: 7 E                      => 1.
+# Year 2
+keys: B                        => 43118.33
+keys: C                        => 10.04
+keys: D                        => 23.39
+keys: 7.5 E                    => 2.
+# Year 3
+keys: B                        => 54742.55
+keys: C                        => 8.51
+keys: D                        => 18.66
+keys: 8 E                      => 3.
+# Year 4
+keys: B                        => 67955.64
+keys: C                        => 7.65
+keys: D                        => 15.93
+keys: 8.5 E                    => 4.
+# Year 5
+keys: B                        => 82987.43
+keys: C                        => 7.12
+keys: D                        => 14.17

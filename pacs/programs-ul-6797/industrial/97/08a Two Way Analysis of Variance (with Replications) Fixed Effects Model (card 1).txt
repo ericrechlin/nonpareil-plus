@@ -1,0 +1,231 @@
+model: 97
+title: Two Way Analysis of Variance (with Replications) Fixed Effects Model (card 1)
+source: HP-67/97 Users' Library Solutions: Industrial Engineering, program 8 (book pages 51-55, listing 54-55; PDF pages 55-59, listing 58-59); key codes are HP-97 (the forms read "97 Program Listing I" and "II"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# Note: card 1 of 2. C computes the sums of squares, prints SS total, SS row and SS col, and
+# Note: ends in a PAUSE (step 224): read card 2 (08b) during that pause (card 2 is "auto-read":
+# Note: it runs from its step 001). D (optional) sets flag 1 to print each entry and cell sum.
+001  *LBLA  21 11
+002  CLRG  16 -53
+003  P⇄S  16 -51
+004  CLRG  16 -53
+005  STOA  35 11
+006  R↓  -31
+007  STOB  35 12
+008  R↓  -31
+009  STOC  35 13
+010  R↑  16 -31
+011  ×  -35
+012  1  01
+013  6  06
+014  X⇄Y  -41
+015  X>Y?  16 -34
+016  GTO9  22 09
+017  1  01
+018  STOI  35 46
+019  0  00
+020  RTN  24
+021  *LBL9  21 09
+022  0  00
+023  ÷  -24
+024  RTN  24
+025  *LBLB  21 12
+026  F1?  16 23 01
+027  PRTX  -14
+028  ST+i  35 -55 45
+029  X²  53
+030  ST+0  35 -55 00
+031  RCLD  36 14
+032  1  01
+033  +  -55
+034  STOD  35 14
+035  RCLA  36 11
+036  RCLD  36 14
+037  X=Y?  16 -33
+038  GSB1  23 01
+039  RTN  24
+040  *LBL1  21 01
+041  PSE  16 51
+042  RCLE  36 15
+043  1  01
+044  +  -55
+045  STOE  35 15
+046  RCLi  36 45
+047  F1?  16 23 01
+048  SPC  16 -11
+049  F1?  16 23 01
+050  PRTX  -14
+051  F1?  16 23 01
+052  SPC  16 -11
+053  RCLI  36 46
+054  1  01
+055  7  07
+056  X⇄I  16 -41
+057  R↓  -31
+058  R↓  -31
+059  ST+i  35 -55 45
+060  ISZI  16 26 46
+061  X²  53
+062  ST+i  35 -55 45
+063  R↑  16 -31
+064  X⇄I  16 -41
+065  0  00
+066  STOD  35 14
+067  RCLB  36 12
+068  RCLE  36 15
+069  X=Y?  16 -33
+070  GSB2  23 02
+071  ISZI  16 26 46
+072  RCLI  36 46
+073  1  01
+074  -  -45
+075  RTN  24
+076  *LBLD  21 14
+077  SF1  16 21 01
+078  RTN  24
+079  *LBLE  21 15
+080  ST-i  35 -45 45
+081  X²  53
+082  ST-0  35 -45 00
+083  RCLD  36 14
+084  1  01
+085  -  -45
+086  STOD  35 14
+087  RTN  24
+088  *LBL2  21 02
+089  1  01
+090  7  07
+091  X⇄I  16 -41
+092  STOE  35 15
+093  RCLi  36 45
+094  X²  53
+095  ISZI  16 26 46
+096  ISZI  16 26 46
+097  ST+i  35 -55 45
+098  DSZI  16 25 46
+099  DSZI  16 25 46
+100  0  00
+101  STOi  35 45
+102  RCLE  36 15
+103  X⇄I  16 -41
+104  0  00
+105  STOE  35 15
+106  RTN  24
+107  *LBLC  21 13
+108  RCL0  36 00
+109  STOE  35 15
+110  0  00
+111  STO0  35 00
+112  1  01
+113  STOI  35 46
+114  STOD  35 14
+115  *LBLe  21 16 15
+116  RCLB  36 12
+117  RCLC  36 13
+118  ×  -35
+119  RCLD  36 14
+120  +  -55
+121  X=Y?  16 -33
+122  GTO3  22 03
+123  RCLi  36 45
+124  ST+0  35 -55 00
+125  RCLB  36 12
+126  RCLI  36 46
+127  +  -55
+128  STOI  35 46
+129  GTOe  22 16 15
+130  *LBL3  21 03
+131  RCLD  36 14
+132  RCLB  36 12
+133  1  01
+134  +  -55
+135  X=Y?  16 -33
+136  GTO4  22 04
+137  RCLD  36 14
+138  1  01
+139  +  -55
+140  STOI  35 46
+141  STOD  35 14
+142  RCL0  36 00
+143  X²  53
+144  P⇄S  16 -51
+145  ST+7  35 -55 07
+146  P⇄S  16 -51
+147  0  00
+148  STO0  35 00
+149  RCLI  36 46
+150  GTOe  22 16 15
+151  *LBL4  21 04
+152  0  00
+153  STO0  35 00
+154  1  01
+155  6  06
+156  STOI  35 46
+157  *LBLb  21 16 12
+158  RCLi  36 45
+159  ST+0  35 -55 00
+160  DSZI  16 25 46
+161  GTOb  22 16 12
+162  1  01
+163  9  09
+164  STOI  35 46
+165  RCLA  36 11
+166  RCLB  36 12
+167  ×  -35
+168  ST÷i  35 -24 45
+169  DSZI  16 25 46
+170  RCLA  36 11
+171  ST÷i  35 -24 45
+172  DSZI  16 25 46
+173  RCLC  36 13
+174  RCLA  36 11
+175  ×  -35
+176  ST÷i  35 -24 45
+177  RCL0  36 00
+178  X²  53
+179  RCLA  36 11
+180  RCLB  36 12
+181  ×  -35
+182  RCLC  36 13
+183  ×  -35
+184  STOA  35 11
+185  ÷  -24
+186  STO0  35 00
+187  *LBL5  21 05
+188  RCL0  36 00
+189  ST-i  35 -45 45
+190  ISZI  16 26 46
+191  RCLI  36 46
+192  2  02
+193  0  00
+194  X≠Y?  16 -32
+195  GTO5  22 05
+196  RCLE  36 15
+197  RCL0  36 00
+198  -  -45
+199  STOE  35 15
+200  P⇄S  16 -51
+201  RCL7  36 07
+202  RCL8  36 08
+203  X⇄Y  -41
+204  STO8  35 08
+205  R↓  -31
+206  STO7  35 07
+207  RCLE  36 15
+208  RCL7  36 07
+209  -  -45
+210  STOD  35 14
+211  RCL7  36 07
+212  RCL8  36 08
+213  -  -45
+214  RCL9  36 09
+215  -  -45
+216  STO7  35 07
+217  RCLE  36 15
+218  SPC  16 -11
+219  PRTX  -14
+220  RCL9  36 09
+221  PRTX  -14
+222  RCL8  36 08
+223  PRTX  -14
+224  PSE  16 51

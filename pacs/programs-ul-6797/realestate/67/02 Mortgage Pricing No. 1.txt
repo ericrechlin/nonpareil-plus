@@ -1,0 +1,211 @@
+model: 67
+title: Mortgage Pricing No. 1
+source: HP-67/97 Users' Library Solutions: Real Estate Investment, program 2 (book pages 6-10; PDF pages 10-14); key codes are HP-67 (the form reads "67 Program Listing")
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: f a sets a 12-month balloon period (R2); store another period in R2 after f a. The total amortization period in months is left in R6.
+# Note: A runs for about 1 minute 20 seconds in the book's example.
+001  f LBL A  31 25 11
+002  RCL D  34 14
+003  RCL B  34 12
+004  f %  31 82
+005  RCL C  34 13
+006  g x>y  32 81
+007  GTO 5  22 05
+008  F? 1  35 71 01
+009  GTO 6  22 06
+010  -  51
+011  RCL 1  34 01
+012  f LBL 8  31 25 08
+013  ×  71
+014  RCL 0  34 00
+015  h x⇄y  35 52
+016  -  51
+017  RCL D  34 14
+018  h x⇄y  35 52
+019  -  51
+020  STO D  33 14
+021  1  01
+022  E+  21
+# as printed: the form writes Σ+ as E+ (code 21 is Σ+)
+023  RCL 2  34 02
+024  STO + 6  33 61 06
+025  SF 1  35 51 01
+026  GTO A  22 11
+027  f LBL 5  31 25 05
+028  GSB E  31 22 15
+029  RCL 1  34 01
+030  STO + 6  33 61 06
+031  RCL E+  34 21
+# as printed: RCL Σ+ (34 21) written RCL E+
+032  f x=0  31 51
+033  GTO 7  22 07
+034  RCL A  34 11
+035  RCL 2  34 02
+036  -  51
+037  f LBL 2  31 25 02
+038  STO A  33 11
+039  RCL 2  34 02
+040  STO + 6  33 61 06
+041  GSB D  31 22 14
+042  RCL 0  34 00
+043  g x>y  32 81
+044  GTO 3  22 03
+045  -  51
+046  STO D  33 14
+047  1  01
+048  E+  21
+# as printed: the form writes Σ+ as E+ (code 21 is Σ+)
+049  GSB E  31 22 15
+050  RCL 2  34 02
+051  g x>y  32 81
+052  GTO 4  22 04
+053  -  51
+054  GTO 2  22 02
+055  f LBL 3  31 25 03
+056  h x⇄y  35 52
+057  STO 5  33 05
+058  GTO 1  22 01
+059  f LBL 4  31 25 04
+060  h x⇄y  35 52
+061  STO + 6  33 61 06
+062  f LBL 1  31 25 01
+063  RCL 6  34 06
+064  RCL 2  34 02
+065  -  51
+066  STO A  33 11
+067  RCL E  34 15
+068  1  01
+069  2  02
+070  ÷  81
+071  STO B  33 12
+072  GSB D  31 22 14
+073  STO + 5  33 61 05
+# the KEY CODE cell is blank on the form; KEY ENTRY STO + 5 and the comment "Hold total" (R5 is the partial total, recalled at step 096) settle 33 61 05
+074  RCL E+  34 21
+# as printed: RCL Σ+ (34 21) written RCL E+
+075  STO A  33 11
+076  RCL E  34 15
+077  STO B  33 12
+078  RCL 0  34 00
+079  STO C  33 13
+080  GSB D  31 22 14
+081  RCL E  34 15
+082  1  01
+083  2  02
+084  ÷  81
+085  STO B  33 12
+086  h x⇄y  35 52
+087  STO E  33 15
+088  RCL 1  34 01
+089  1  01
+090  2  02
+091  ÷  81
+092  STO A  33 11
+093  0  00
+094  STO C  33 13
+095  g GSB d  32 22 14
+096  RCL 5  34 05
+097  +  61
+098  h RTN  35 22
+099  f LBL 0  31 25 00
+100  1  01
+101  ST I  35 33
+102  RCL B  34 12
+103  f %  31 82
+104  STO 9  33 09
+105  +  61
+106  STO 7  33 07
+107  RCL A  34 11
+108  CHS  42
+109  yˣ  35 63
+110  STO 8  33 08
+111  1  01
+112  RCL 8  34 08
+113  -  51
+114  STO 4  33 04
+115  RCL C  34 13
+116  RCL 9  34 09
+117  ÷  81
+118  STO 3  33 03
+119  h RC I  35 34
+120  ×  71
+121  ×  71
+122  h RTN  35 22
+123  g LBL a  32 25 11
+124  f CL REG  31 43
+125  f P⇄S  31 42
+126  f CL REG  31 43
+127  1  01
+128  2  02
+129  STO 2  33 02
+130  h CF 1  35 61 01
+131  CL X  44
+132  h RTN  35 22
+133  f LBL E  31 25 15
+134  0  00
+135  STO A  33 11
+136  f GSB 0  31 22 00
+137  0  00
+138  LST X  35 82
+139  -  51
+140  RCL D  34 14
+141  LST X  35 82
+142  -  51
+143  ÷  81
+144  f LN  31 52
+145  RCL 7  34 07
+146  f LN  31 52
+147  ÷  81
+148  STO A  33 11
+149  h RTN  35 22
+150  f LBL D  31 25 14
+151  1  01
+152  STO D  33 14
+153  f GSB 0  31 22 00
+154  STO D  33 14
+155  h RTN  35 22
+156  f LBL 6  31 25 06
+157  -  51
+158  RCL 2  34 02
+159  GTO 8  22 08
+160  f LBL 7  31 25 07
+161  RCL A  34 11
+162  RCL 1  34 01
+163  -  51
+164  GTO 2  22 02
+165  g LBL d  32 25 14
+166  1  01
+167  STO D  33 14
+168  h CF 1  35 61 01
+169  RCL D  34 14
+170  f x=0  31 51
+171  h SF 1  35 51 01
+172  1  01
+173  h ST I  35 33
+174  RCL B  34 12
+175  f %  31 82
+176  STO 9  33 09
+177  +  61
+178  STO 7  33 07
+179  RCL A  34 11
+180  CHS  42
+181  h yˣ  35 63
+182  STO 8  33 08
+183  RCL E  34 15
+184  ×  71
+185  1  01
+186  RCL 8  34 08
+187  -  51
+188  STO 4  33 04
+189  RCL C  34 13
+190  RCL 9  34 09
+191  ÷  81
+192  h F? 1  35 71 01
+193  CHS  42
+194  STO 3  33 03
+195  h RC I  35 34
+196  ×  71
+197  ×  71
+198  +  61
+199  STO D  33 14
+200  h RTN  35 22

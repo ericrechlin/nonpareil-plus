@@ -1,0 +1,17 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: EE (Lab), page 25 (PDF page 29), sample problem (wye to delta)
+# Hand-written for the 97: D prints R then jX of Za, Zb, Zc (PRTX).
+# The book gives Za = 2388.9 + j0, Zb = 45.75 + j0, Zc = 86.52 + j0 ("the real part of
+# each impedance is displayed first").
+switch: 1 0                    # print mode MAN: only PRTX prints
+keys: 0 ENTER 43.35 A
+keys: 0 ENTER 1.57 B
+keys: 0 ENTER 81.98 C
+keys: D                        => 0.00
+# Settled: the book rounds Za to 2388.9; the tape prints it to the cent.
+print: 2388.92 ***
+print: 0.00 ***
+print: 45.75 ***
+print: 0.00 ***
+print: 86.52 ***
+print: 0.00 ***

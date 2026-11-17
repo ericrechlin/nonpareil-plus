@@ -1,0 +1,25 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Home Management, pages 13-14 (PDF pages 17-18), sample problems 1 (two cars) and 2 (three tires)
+switch: 1 0                    # print mode MAN: only PRTX prints
+# 1. "Wombat 1" $4,000, 25/15 mpg; "Lightfoot 2" $3,000, 30/20 mpg; 12,000 miles a year,
+# 50% highway; 3 years; 6% interest, fuel $0.60 a gallon.
+keys: 4000 ENTER 25 ENTER 15 A         => 4000.00
+keys: 3000 ENTER 30 ENTER 20 B         => 3000.00
+keys: 12000 ENTER 50 C                 => 10.00
+keys: 3 D                              => 421.88
+keys: 6 ENTER 0.60 E                   => 1010.82
+# 2. Excise tax ENTER, single tire price ENTER, estimated life f A / f B / f C: the
+# 4 tire cost.
+keys: 2.52 ENTER 54.22 ENTER 36000 f A => 226.96
+keys: 1.96 ENTER 36.57 ENTER 25000 f B => 154.12
+keys: 1.22 ENTER 29.88 ENTER 17000 f C => 124.40
+# Best buy: tire 2 (price 36.57, 162 miles per dollar).
+keys: f D                              => 36.5700162
+# Display (printed on the 97): price - miles/$ and the 4 tire price of each tire.
+keys: f E                              => 124.40
+print: 54.2200159 ***
+print: 226.96 ***
+print: 36.5700162 ***
+print: 154.12 ***
+print: 29.8800137 ***
+print: 124.40 ***

@@ -1,0 +1,247 @@
+model: 67
+title: Ray Tracer
+source: HP-67/97 Users' Library Solutions: Optics, program 6 (book pages 30-34; PDF pages 34-38); key codes are HP-67 (the form reads "67 Program Listing"; hand-written). Program Description I titles it "Ray Trace".
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 8.
+# Data card (page 31, the sample problem's Maksutov Cassegrain telescope, standard data card format): R0 1, R7 1, R8 -8.000, R9 1.5185,
+# S0 .54, S1 -8.314, S2 1, S3 13.51, S4 -35.820, S5 -1, S6 -12.71, S7 -15.200, S8 1, S9 0, I 8
+# (R0 surface counter, R7 N0, then R, N, t per surface; t = 0 at the last surface).
+# Note: the program reads its lens data from a data card of 4 surfaces (R0, R7-R9, S0-S9, I); read it before each trace. Longer systems: at a display of 19, MERGE the next data card and press R/S.
+001  *LBL A  31 25 11
+002  RCL A  34 11
+003  (i)  34 24
+# the form writes RCL (i) as "(i)": code 34 24 is RCL (i) (the ROM prints RCLi).
+004  ÷  81
+005  RCL B  34 12
+006  -  51
+007  STO 6  33 06
+008  RCL 7  34 07
+009  ISZ  31 34
+010  (i)  34 24
+# the form writes RCL (i) as "(i)": code 34 24 is RCL (i) (the ROM prints RCLi).
+011  STO 7  33 07
+012  ÷  81
+013  ×  71
+014  STO 5  33 05
+015  SIN⁻¹  32 62
+016  CHS  42
+017  RCL 6  34 06
+018  SIN⁻¹  32 62
+019  +  61
+020  RCL B  34 12
+021  SIN⁻¹  32 62
+022  +  61
+023  SIN  31 62
+024  RCL B  34 12
+025  x⇄y  35 52
+026  STO B  33 12
+# KEY CODE printed 32 12; a correction "33 ... 12" is written in the next row's code cell: STO B (KEY ENTRY) is 33 12.
+027  SIN⁻¹  32 62
+# the code cell also holds the correction for step 026 (33 ... 12) over a struck-out "32 62".
+028  COS  31 63
+029  RCL 5  34 05
+030  SIN⁻¹  32 62
+031  COS  31 63
+032  +  61
+033  RCL A  34 11
+034  ×  71
+035  x⇄y  35 52
+036  SIN⁻¹  32 62
+# printed 32 36 62 with 36 struck out.
+037  COS  31 63
+038  RCL 6  34 06
+039  SIN⁻¹  32 62
+040  COS  31 63
+041  +  61
+042  ÷  81
+043  STO 5  33 05
+044  RCL B  34 12
+045  ÷  81
+046  STO 3  33 03
+047  RCL 5  34 05
+048  RCL B  34 12
+049  ISZ  31 34
+050  (i)  34 24
+# the form writes RCL (i) as "(i)": code 34 24 is RCL (i) (the ROM prints RCLi).
+051  ×  71
+052  -  51
+053  STO A  33 11
+054  GSB 0  31 22 00
+055  x=0  31 51
+056  GTO 2  22 02
+057  GTO 3  22 03
+058  *LBL 2  31 25 02
+059  F1?  35 71 01
+060  GTO e  22 31 15
+061  RCL C  34 13
+062  RCL 3  34 03
+063  R/S  84
+064  x⇄y  35 52
+065  RCL B  34 12
+066  ×  71
+067  RCL 5  34 05
+068  x⇄y  35 52
+069  -  51
+070  RCL B  34 12
+071  SIN⁻¹  32 62
+# printed 32 36 62 with 36 struck out.
+072  COS  31 63
+073  ÷  81
+074  STO 4  33 04
+075  R/S  84
+076  *LBL 3  31 25 03
+077  1  01
+078  9  09
+079  RC I  35 34
+080  ISZ  31 34
+081  x=y  32 61
+# KEY ENTRY reads x=y; the code cell is "32 36 6?" with 36 struck and its last digit overwritten, "61" written beside it: 32 61 (g x≠y). x≠y is the logic (go on with the next surface unless I has reached 19, the card's last register) and the same loop in the paraxial trace (steps 187-192) prints x≠y 32 61.
+082  GTO A  22 11
+083  F1?  35 71 01
+084  GTO 4  22 04
+085  GSB 6  31 22 06
+086  GTO A  22 11
+087  LBL 6  31 25 06
+088  1  01
+089  9  09
+090  ST I  35 33
+091  R/S  84
+092  8  08
+093  ST I  35 33
+094  RTN  35 22
+095  *LBL 4  31 25 04
+096  4  04
+097  STO - 0  33 51 00
+098  8  08
+099  ST I  35 33
+100  RCL 1  34 01
+101  STO 7  33 07
+102  GTO E  22 15
+103  *LBL C  31 25 13
+104  SF 1  35 51 01
+105  RCL 0  34 00
+106  STO 2  33 02
+107  RCL 7  34 07
+108  STO 1  33 01
+109  GTO A  22 11
+110  *LBL 0  31 25 00
+111  RCL 0  34 00
+112  PAUSE  35 72
+113  1  01
+114  STO + 0  33 61 00
+115  (i)  34 24
+# the form writes RCL (i) as "(i)": code 34 24 is RCL (i) (the ROM prints RCLi).
+116  RTN  35 22
+117  *LBL E  31 25 15
+118  RCL D  34 14
+119  (i)  34 24
+# the form writes RCL (i) as "(i)": code 34 24 is RCL (i) (the ROM prints RCLi).
+120  ÷  81
+121  ISZ  31 34
+122  (i)  34 24
+# the form writes RCL (i) as "(i)": code 34 24 is RCL (i) (the ROM prints RCLi).
+123  RCL 7  34 07
+124  -  51
+125  ×  71
+126  (i)  34 24
+# the form writes RCL (i) as "(i)": code 34 24 is RCL (i) (the ROM prints RCLi).
+127  ÷  81
+128  RCL 7  34 07
+129  RCL E  34 15
+130  ×  71
+131  (i)  34 24
+# the form writes RCL (i) as "(i)": code 34 24 is RCL (i) (the ROM prints RCLi).
+132  STO 7  33 07
+133  ÷  81
+134  +  61
+135  STO E  33 15
+136  ISZ  31 34
+137  (i)  34 24
+# the form writes RCL (i) as "(i)": code 34 24 is RCL (i) (the ROM prints RCLi).
+138  ×  71
+139  RCL D  34 14
+140  x⇄y  35 52
+141  -  51
+142  STO D  33 14
+143  RCL E  34 15
+144  ÷  81
+145  STO 2  33 02
+146  GSB 0  31 22 00
+147  x=0  31 51
+148  GTO 1  22 01
+149  GTO 5  22 05
+150  *LBL 1  31 25 01
+151  F1?  35 71 01
+152  GTO c  22 31 13
+153  RCL C  34 13
+154  RCL 2  34 02
+155  R/S  84
+156  x⇄y  35 52
+157  RCL E  34 15
+158  ×  71
+159  RCL D  34 14
+160  x⇄y  35 52
+161  -  51
+162  STO 4  33 04
+163  R/S  84
+164  *LBL c  32 25 13
+165  CF 1  35 61 01
+166  RCL 3  34 03
+167  RCL 2  34 02
+168  -  51
+169  STO 5  33 05
+170  R/S  84
+171  RCL E  34 15
+172  RCL B  34 12
+173  ÷  81
+174  RCL 2  34 02
+175  RCL C  34 13
+176  -  51
+177  ×  71
+178  RCL 3  34 03
+179  RCL C  34 13
+180  -  51
+181  ÷  81
+182  1  01
+183  -  51
+184  STO 6  33 06
+185  R/S  84
+186  *LBL 5  31 25 05
+187  1  01
+188  9  09
+189  RC I  35 34
+190  ISZ  31 34
+191  x≠y  32 61
+192  GTO E  22 15
+193  F1?  35 71 01
+194  GTO a  22 31 11
+195  GSB 6  31 22 06
+196  GTO E  22 15
+197  LBL e  32 25 15
+198  RCL 1  34 01
+199  STO 7  33 07
+200  RCL 2  34 02
+201  STO 0  33 00
+202  8  08
+203  ST I  35 33
+204  GTO E  22 15
+205  LBL a  32 25 11
+206  GSB 6  31 22 06
+207  RCL 0  34 00
+208  STO 2  33 02
+209  RCL 7  34 07
+210  STO 1  33 01
+211  GTO A  22 11
+212  *LBL B  31 25 12
+213  ST I  35 33
+214  (i)  34 24
+# the form writes RCL (i) as "(i)": code 34 24 is RCL (i) (the ROM prints RCLi).
+215  1/x  35 62
+216  RCL 1  34 01
+217  +  61
+218  1/x  35 62
+219  STO (i)  33 24
+220  PAUSE  35 72
+221  RC I  35 34
+222  3  03
+223  +  61
+224  R/S  84

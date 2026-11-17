@@ -1,0 +1,94 @@
+model: 67
+title: Hangman Word Game
+source: HP-67/97 Users' Library Solutions: Games, program 7 (book pages 35-39; PDF pages 39-43); key codes are HP-67 (hand-lettered "67 Program Listing I")
+# SET STATUS: flags 0-3 off; DEG; FIX, n = 2.
+# Label d is the "error" label of the Labels table: it is not in the listing, so GTO f d stops with Error.
+# GTO (i) at step 053 jumps back 23 steps (I = -23, step 027) to step 030: the loop over the ten letter positions.
+# Note: the program needs the Word Game Subroutine (program 6) merged after step 087: in RUN mode, GTO . 087, g MERGE, read the subroutine card (it ends at step 177). Then f e initializes, A takes the next word from a Word Encoder data card (read during the zero pause loop) and flashes its letter count; a letter (digit of its overlay key, then B, C or D) shows the positions where it occurs and the number of wrong guesses (PP.WW).
+001  f LBL A  31 25 11
+002  h F? 0  35 71 00
+003  GTO f d  22 31 14
+004  CLX  44
+005  STO 4  33 04
+006  STO 8  33 08
+007  f GSB 3  31 22 03
+008  h SF 0  35 51 00
+009  DSP 0  23 00
+010  RCL B  34 12
+011  f -x-  31 84
+012  h RTN  35 22
+013  f LBL D  31 25 14
+014  9  09
+015  +  61
+016  f LBL C  31 25 13
+017  9  09
+018  +  61
+019  f LBL B  31 25 12
+020  STO 3  33 03
+021  CLX  44
+022  STO 5  33 05
+023  STO 6  33 06
+024  2  02
+025  3  03
+026  CHS  42
+027  h ST I  35 33
+028  RCL 0  34 00
+029  STO 2  33 02
+030  1  01
+031  STO + 6  33 61 06
+032  RCL 6  34 06
+033  6  06
+034  g X=Y  32 51
+035  h SF 2  35 51 02
+036  RCL 1  34 01
+037  h F? 2  35 71 02
+038  STO 2  33 02
+039  RCL 2  34 02
+040  EEX  43
+041  2  02
+042  ×  71
+043  g FRAC  32 83
+044  STO 2  33 02
+045  h LSTX  35 82
+046  f INT  31 83
+047  RCL 3  34 03
+048  g X=Y  32 51
+049  f GSB 0  31 22 00
+050  RCL 6  34 06
+051  RCL B  34 12
+052  g X≠Y  32 61
+053  GTO (i)  22 24
+054  .  83
+055  0  00
+056  1  01
+057  RCL 4  34 04
+058  RCL 5  34 05
+059  f X=0  31 51
+060  h R↓  35 53
+061  +  61
+062  g FRAC  32 83
+063  STO 4  33 04
+064  DSP 2  23 02
+065  h LSTX  35 82
+066  h RTN  35 22
+067  f LBL 0  31 25 00
+068  1  01
+069  0  00
+070  g X²  32 54
+071  h LSTX  35 82
+072  RCL 6  34 06
+073  g X=Y  32 51
+074  h R↓  35 53
+075  CLX  44
+076  RCL 5  34 05
+077  ×  71
+078  RCL 6  34 06
+079  +  61
+080  STO 5  33 05
+081  h RTN  35 22
+082  g LBL e  32 25 15
+083  f CL REG  31 43
+084  f LBL E  31 25 15
+085  h CF 0  35 61 00
+086  CLX  44
+087  h RTN  35 22

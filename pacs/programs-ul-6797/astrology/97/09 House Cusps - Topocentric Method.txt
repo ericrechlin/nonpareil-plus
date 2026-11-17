@@ -1,0 +1,197 @@
+model: 97
+title: House Cusps - Topocentric Method
+source: HP-67/97 Users' Library Solutions: Astrology, program 9 (book pages 41-45; PDF pages 45-49); key codes are HP-97 (the form reads "67 Program Listing", the listing is a printer tape)
+# SET STATUS: flag 0 on, flags 1-3 off, DEG, FIX 0.
+# Note: run Astro 1, Astro 2 and Astro 3 (programs 1-3) first, then load this program: it uses the registers they leave (the obliquity in B, the latitude in C, the MC right ascension in D, SVP in E).
+# Note: flag 0 on is the tropical zodiac (the default; f a sets it), off is sidereal (f e). A starts the standard cusps, B the 8-fold and C the 12-fold cusps and medians.
+001  *LBL1  21 01
+002  RCL0  36 00
+003  Pi  16 -24
+004  X=Y?  16 -33
+005  P⇄S  16 -51
+006  RCLC  36 13
+007  1  01
+008  →R  44
+009  STO4  35 04
+010  ÷  -24
+011  RCLB  36 12
+012  1  01
+013  →R  44
+014  STO5  35 05
+015  R↓  -31
+016  ×  -35
+017  STO6  35 06
+018  3  03
+019  0  00
+020  STO7  35 07
+021  4  04
+022  5  05
+023  STO8  35 08
+024  1  01
+025  5  05
+026  7  07
+027  .  -62
+028  5  05
+029  STO9  35 09
+030  0  00
+031  STO3  35 03
+032  RTN  24
+033  *LBLa  21 16 11
+034  SF0  16 21 00
+035  R/S  51
+036  *LBLe  21 16 15
+037  CF0  16 22 00
+038  R/S  51
+039  *LBL9  21 09
+040  DSP0  -63 00
+041  1  01
+042  2  02
+043  RCL1  36 01
+044  1  01
+045  +  -55
+046  X>Y?  16 -34
+047  1  01
+048  STO1  35 01
+049  RCL7  36 07
+050  ×  -35
+051  6  06
+052  0  00
+053  +  -55
+054  STO3  35 03
+055  GTO2  22 02
+056  *LBL7  21 07
+057  DSP1  -63 01
+058  1  01
+059  2  02
+060  .  -62
+061  5  05
+062  RCL1  36 01
+063  .  -62
+064  5  05
+065  +  -55
+066  X>Y?  16 -34
+067  1  01
+068  STO1  35 01
+069  RCL7  36 07
+070  ×  -35
+071  RCL8  36 08
+072  +  -55
+073  STO3  35 03
+074  GTO2  22 02
+075  *LBL8  21 08
+076  DSP1  -63 01
+077  .  -62
+078  5  05
+079  RCL1  36 01
+080  .  -62
+081  5  05
+082  -  -45
+083  X≠Y?  16 -32
+084  GTO6  22 06
+085  8  08
+086  .  -62
+087  5  05
+088  *LBL6  21 06
+089  STO1  35 01
+090  RCL8  36 08
+091  CHS  -22
+092  ×  -35
+093  RCL9  36 09
+094  +  -55
+095  STO3  35 03
+096  GTO2  22 02
+097  *LBLA  21 11
+098  GSB1  23 01
+099  DSP0  -63 00
+100  1  01
+101  0  00
+102  STO1  35 01
+103  9  09
+104  STOI  35 46
+105  GTO2  22 02
+106  *LBLB  21 12
+107  GSB1  23 01
+108  DSP1  -63 01
+109  3  03
+110  .  -62
+111  5  05
+112  STO1  35 01
+113  8  08
+114  STOI  35 46
+115  GTO2  22 02
+116  *LBLC  21 13
+117  GSB1  23 01
+118  DSP1  -63 01
+119  1  01
+120  0  00
+121  .  -62
+122  5  05
+123  STO1  35 01
+124  7  07
+125  STOI  35 46
+126  *LBL2  21 02
+127  RCL3  36 03
+128  RCLD  36 14
+129  +  -55
+130  1  01
+131  →R  44
+132  RCL5  36 05
+133  ×  -35
+134  RCL3  36 03
+135  9  09
+136  0  00
+137  ÷  -24
+138  1  01
+139  -  -45
+140  ABS  16 31
+141  4  04
+142  ÷  -24
+143  FRC  16 44
+144  4  04
+145  ×  -35
+146  2  02
+147  -  -45
+148  ABS  16 31
+149  1  01
+150  -  -45
+151  RCL6  36 06
+152  ×  -35
+153  -  -45
+154  →P  34
+155  R↓  -31
+156  RCLE  36 15
+157  F0?  16 23 00
+158  CLX  -51
+159  +  -55
+160  3  03
+161  6  06
+162  0  00
+163  +  -55
+164  LSTX  16 -63
+165  ÷  -24
+166  LSTX  16 -63
+167  X⇄Y  -41
+168  FRC  16 44
+169  ×  -35
+170  RCL1  36 01
+171  R/S  51
+172  R↓  -31
+173  →HMS  16 35
+174  DSP4  -63 04
+175  R/S  51
+176  ENT↑  -21
+177  ENT↑  -21
+178  RCL7  36 07
+179  ÷  -24
+180  INT  16 34
+181  1  01
+182  +  -55
+183  R/S  51
+184  1  01
+185  -  -45
+186  RCL7  36 07
+187  ×  -35
+188  -  -45
+189  R/S  51
+190  GTOi  22 45
+191  R/S  51

@@ -1,0 +1,207 @@
+model: 97
+title: Normalized Lowpass to Bandpass Filter Transformation for Types 8, 9, 10, and 11
+source: HP-67/97 Users' Library Solutions: Butterworth and Chebyshev Filters, program 7 (book pages 50-62; PDF pages 56-68); key codes are HP-97 (the forms read "97 Program Listing I" and "II"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, GRAD, SCI, n = 3, as marked; the book's tape (page 58) is printed in ENG 3 ("267.7-09").
+# Note: run program 5 (Lowpass Normalized Coefficients) first: this program reads n (R6) and the
+# Note: normalized coefficients it leaves in S0-S9, A, B and C.
+# Note: the form's SET STATUS marks GRAD and SCI 3, but the book's printed output is in ENG 3; the program uses no trigonometry.
+# LBL 5 appears four times (steps 084, 110, 124, 137): each GTO 5 goes to the next LBL 5 below it, as printed.
+001  *LBLA  21 11
+002  Pi  16 -24
+003  ×  -35
+004  2  02
+005  ×  -35
+006  STO0  35 00
+007  RTN  24
+008  *LBLB  21 12
+009  Pi  16 -24
+010  ×  -35
+011  2  02
+012  ×  -35
+013  RCL0  36 00
+014  ÷  -24
+015  1/X  52
+016  STO1  35 01
+017  RTN  24
+018  *LBLC  21 13
+019  STO2  35 02
+020  RTN  24
+021  *LBLe  21 16 15
+022  GSBa  23 16 11
+023  GSBb  23 16 12
+024  GSBc  23 16 13
+025  GSBd  23 16 14
+026  RTN  24
+027  *LBLa  21 16 11
+028  SPC  16 -11
+029  8  08
+030  PRTX  -14
+031  SPC  16 -11
+032  CF0  16 22 00
+033  CF1  16 22 01
+034  CF2  16 22 02
+035  GSB8  23 08
+036  GTO0  22 00
+037  *LBLb  21 16 12
+038  SPC  16 -11
+039  9  09
+040  PRTX  -14
+041  SPC  16 -11
+042  CF0  16 22 00
+043  SF1  16 21 01
+044  CF2  16 22 02
+045  GSB8  23 08
+046  RCL2  36 02
+047  X²  53
+048  ST×3  35 -35 03
+049  ST×4  35 -35 04
+050  ST÷5  35 -24 05
+051  GTO0  22 00
+052  *LBLc  21 16 13
+053  SPC  16 -11
+054  1  01
+055  0  00
+056  PRTX  -14
+057  SPC  16 -11
+058  CF0  16 22 00
+059  CF1  16 22 01
+060  SF2  16 21 02
+061  GSB8  23 08
+062  GTO0  22 00
+063  *LBLd  21 16 14
+064  SPC  16 -11
+065  1  01
+066  1  01
+067  PRTX  -14
+068  SPC  16 -11
+069  CF0  16 22 00
+070  SF1  16 21 01
+071  SF2  16 21 02
+072  GSB8  23 08
+073  RCL2  36 02
+074  X²  53
+075  ST×3  35 -35 03
+076  ST×4  35 -35 04
+077  ST÷5  35 -24 05
+078  *LBL0  21 00
+079  GSB9  23 09
+080  X≤Y?  16 -35
+081  GTO5  22 05
+082  GSB7  23 07
+083  GTO0  22 00
+084  *LBL5  21 05
+085  SF0  16 21 00
+086  GSB9  23 09
+087  GSB7  23 07
+088  RTN  24
+089  *LBL2  21 02
+090  SF2  16 21 02
+091  RCLD  36 14
+092  CHS  -22
+093  STOD  35 14
+094  ×  -35
+095  RTN  24
+096  *LBL3  21 03
+097  SF2  16 21 02
+098  RCLD  36 14
+099  X>0?  16 -44
+100  GTO5  22 05
+101  RCL9  36 09
+102  CHS  -22
+103  RCL5  36 05
+104  ×  -35
+105  PRTX  -14
+106  SPC  16 -11
+107  RCL9  36 09
+108  STO8  35 08
+109  RTN  24
+110  *LBL5  21 05
+111  RCL4  36 04
+112  RCL9  36 09
+113  ÷  -24
+114  PRTX  -14
+115  SPC  16 -11
+116  RCL9  36 09
+117  STO8  35 08
+118  RTN  24
+119  *LBL7  21 07
+120  F1?  16 23 01
+121  GTO5  22 05
+122  RCL3  36 03
+123  PRTX  -14
+124  *LBL5  21 05
+125  F0?  16 23 00
+126  GTO5  22 05
+127  RCLi  36 45
+128  RCLE  36 15
+129  X⇄Y  -41
+130  STOE  35 15
+131  ×  -35
+132  √X  54
+133  1/X  52
+134  F2?  16 23 02
+135  GSB2  23 02
+136  STO9  35 09
+137  *LBL5  21 05
+138  F0?  16 23 00
+139  0  00
+140  RCL1  36 01
+141  +  -55
+142  RCL8  36 08
+143  +  -55
+144  RCL5  36 05
+145  ×  -35
+146  PRTX  -14
+147  RCL3  36 03
+148  F1?  16 23 01
+149  PRTX  -14
+150  SPC  16 -11
+151  F0?  16 23 00
+152  RTN  24
+153  F2?  16 23 02
+154  GTO3  22 03
+155  RCL4  36 04
+156  RCL9  36 09
+157  ÷  -24
+158  PRTX  -14
+159  SPC  16 -11
+160  RCL9  36 09
+161  STO8  35 08
+162  RTN  24
+163  *LBL8  21 08
+164  0  00
+165  STO7  35 07
+166  STO8  35 08
+167  GSB9  23 09
+168  RCLi  36 45
+169  STOE  35 15
+170  RCL2  36 02
+171  ×  -35
+172  RCL0  36 00
+173  ×  -35
+174  1/X  52
+175  STO4  35 04
+176  RCL1  36 01
+177  ÷  -24
+178  STO3  35 03
+179  RCLE  36 15
+180  RCL2  36 02
+181  ×  -35
+182  RCL0  36 00
+183  ÷  -24
+184  STO5  35 05
+185  1  01
+186  STOD  35 14
+187  RTN  24
+188  *LBL9  21 09
+189  1  01
+190  ST+7  35 -55 07
+191  RCL7  36 07
+192  9  09
+193  +  -55
+194  STOI  35 46
+195  RCL7  36 07
+196  RCL6  36 06
+197  1  01
+198  +  -55
+199  RTN  24

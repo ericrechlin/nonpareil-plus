@@ -1,0 +1,15 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: EE (Lab), page 35 (PDF page 39), sample problem: R = 2 ohm, L = 4 uH, C = 1 uF, Vc = 1 kV, delta-t = 0.2 us
+# Hand-written for the 97: RAD and ENG 4 (the form's SET STATUS) are f CHS and ENG DSP 4;
+# B prints i(t) (PRTX) for t = 0, 0.2 us, 0.4 us ... without end; R/S stops it.
+switch: 1 0                    # print mode MAN: only PRTX prints
+keys: f CHS ENG DSP 4
+keys: 2 ENTER 4 EEX CHS 6 ENTER 1 EEX CHS 6 A   => -187.50 09
+keys: R/S                                       => 2.4184 -06
+keys: R/S                                       => 273.15 -03
+keys: R/S                                       => 163.03 -03
+keys: 1 EEX 3 ENTER .2 EEX CHS 6 B
+print: 0.0000+00 ***
+print: 47.502+00 ***
+print: 90.032+00 ***
+stop: R/S

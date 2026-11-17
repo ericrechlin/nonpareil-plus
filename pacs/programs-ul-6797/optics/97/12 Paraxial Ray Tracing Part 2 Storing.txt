@@ -1,0 +1,133 @@
+model: 97
+title: Paraxial Ray Tracing Part 2: Storing
+source: HP-67/97 Users' Library Solutions: Optics, program 12 (book pages 62-66; PDF pages 66-70); key codes are HP-97 (the form reads "97 Program Listing"; printed listing)
+# SET STATUS: flag 2 off (flags 0, 1, 3 not marked), DEG, FIX.
+# Note: stores the lens data for program 11 (Paraxial Ray Tracing Part 1: Tracing), two coded items per register from register 4 up: after A, key each item R/S in the order R1 N1 N2 t1 u1 ℓ1 y1, then R N N' t for each further surface; the display shows the register being filled. n C re-stores register n. Then load program 11 (registers kept).
+001  *LBLA  21 11
+002  CLRG  16 -53
+003  P⇄S  16 -51
+004  CLRG  16 -53
+005  SF2  16 21 02
+006  DSP0  -63 00
+007  4  04
+008  STOI  35 46
+009  PRTX  -14
+010  *LBLB  21 12
+011  DSP0  -63 00
+012  RCLI  36 46
+013  R/S  51
+014  DSP3  -63 03
+015  PRTX  -14
+016  F2?  16 23 02
+017  GTO1  22 01
+018  X<0?  16 -45
+019  GSBb  23 16 12
+020  .  -62
+021  9  09
+022  9  09
+023  9  09
+024  X⇄Y  -41
+025  X>Y?  16 -34
+026  GTO6  22 06
+027  EEX  -23
+028  1  01
+029  CHS  -22
+030  GSBd  23 16 14
+031  .  -62
+032  2  02
+033  GTOe  22 16 15
+034  *LBL1  21 01
+035  X<0?  16 -45
+036  SF0  16 21 00
+037  EEX  -23
+038  3  03
+039  ×  -35
+040  ST+i  35 -55 45
+041  7  07
+042  RCLI  36 46
+043  X=Y?  16 -33
+044  GTOc  22 16 13
+045  GTOB  22 12
+046  *LBL6  21 06
+047  9  09
+048  .  -62
+049  9  09
+050  9  09
+051  9  09
+052  X⇄Y  -41
+053  X>Y?  16 -34
+054  GTO7  22 07
+055  EEX  -23
+056  2  02
+057  CHS  -22
+058  GSBd  23 16 14
+059  .  -62
+060  3  03
+061  GTOe  22 16 15
+062  *LBL7  21 07
+063  9  09
+064  9  09
+065  .  -62
+066  9  09
+067  9  09
+068  9  09
+069  X⇄Y  -41
+070  X>Y?  16 -34
+071  GTO8  22 08
+072  EEX  -23
+073  3  03
+074  CHS  -22
+075  GSBd  23 16 14
+076  .  -62
+077  4  04
+078  GTOe  22 16 15
+079  *LBL8  21 08
+080  EEX  -23
+081  4  04
+082  CHS  -22
+083  GSBd  23 16 14
+084  .  -62
+085  5  05
+086  GTOe  22 16 15
+087  *LBLb  21 16 12
+088  CHS  -22
+089  .  -62
+090  4  04
+091  GSB2  23 02
+092  R↓  -31
+093  RTN  24
+094  *LBLd  21 16 14
+095  ×  -35
+096  GTO2  22 02
+097  *LBLe  21 16 15
+098  GSB2  23 02
+099  CF0  16 22 00
+100  ISZI  16 26 46
+101  RCLI  36 46
+102  DSP0  -63 00
+103  PRTX  -14
+104  SF2  16 21 02
+105  GTOB  22 12
+106  RTN  24
+107  *LBLc  21 16 13
+108  8  08
+109  STOI  35 46
+110  DSP0  -63 00
+111  PRTX  -14
+112  SF2  16 21 02
+113  GTOB  22 12
+114  RTN  24
+115  *LBLC  21 13
+116  STOI  35 46
+117  DSP0  -63 00
+118  PRTX  -14
+119  0  00
+120  STOi  35 45
+121  SF2  16 21 02
+122  GTOB  22 12
+123  *LBL2  21 02
+124  F0?  16 23 00
+125  CHS  -22
+126  ST+i  35 -55 45
+127  RTN  24
+128  R/S  51

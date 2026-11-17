@@ -1,0 +1,97 @@
+model: 97
+title: Mean Annual Increment of Douglas-Fir and Certain Pine Forests
+source: HP-67/97 Users' Library Solutions: Forestry, program 6 (book pages 23-26; PDF pages 27-30); key codes are HP-97 (the form reads "97 Program Listing I"; printed listing)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: steps 015-024 key .012207163; the Program Description (book page 23) prints the coefficient as
+# .012207165. The listing is kept as printed (the difference is below 0.0001 for site indices up to 200).
+001  *LBLA  21 11
+002  STO1  35 01
+003  3  03
+004  5  05
+005  4  04
+006  3  03
+007  1  01
+008  2  02
+009  9  09
+010  EEX  -23
+011  1  01
+012  1  01
+013  CHS  -22
+014  ×  -35
+015  .  -62
+016  0  00
+017  1  01
+018  2  02
+019  2  02
+020  0  00
+021  7  07
+022  1  01
+023  6  06
+024  3  03  # printed 3 (both columns); the Program Description's coefficient ends in 5
+025  -  -45
+026  RCL1  36 01
+027  ×  -35
+028  .  -62
+029  0  00
+030  3  03
+031  2  02
+032  9  09
+033  2  02
+034  9  09
+035  9  09
+036  1  01
+037  1  01
+038  -  -45
+039  RCL1  36 01
+040  ×  -35
+041  1  01
+042  0  00
+043  .  -62
+044  3  03
+045  0  00
+046  3  03
+047  3  03
+048  1  01
+049  3  03
+050  +  -55
+051  CHS  -22
+052  RTN  24
+053  *LBLB  21 12
+054  STO2  35 02
+055  .  -62
+056  0  00
+057  0  00
+058  9  09
+059  0  00
+060  1  01
+061  0  00
+062  8  08
+063  5  05
+064  4  04
+065  3  03
+066  ×  -35
+067  .  -62
+068  0  00
+069  0  00
+070  3  03
+071  3  03
+072  8  08
+073  9  09
+074  0  00
+075  0  00
+076  5  05
+077  6  06
+078  +  -55
+079  RCL2  36 02
+080  ×  -35
+081  2  02
+082  .  -62
+083  3  03
+084  0  00
+085  5  05
+086  3  03
+087  5  05
+088  7  07
+089  +  -55
+090  RTN  24
+091  R/S  51

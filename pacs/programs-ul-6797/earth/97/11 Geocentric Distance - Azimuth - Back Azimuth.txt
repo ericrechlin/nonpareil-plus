@@ -1,0 +1,105 @@
+model: 97
+title: Geocentric Distance - Azimuth - Back Azimuth
+source: HP-67/97 Users' Library Solutions: Earth Sciences, program 11 (book pages 42-45; PDF pages 48-51); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# Note: degree mode; North latitude and East longitude are positive; azimuth is measured clockwise from North through East.
+001  *LBLA  21 11
+002  STO3  35 03
+003  X⇄Y  -41
+004  GSBC  23 13
+005  1  01
+006  →R  44
+007  STO2  35 02
+008  R↓  -31
+009  STO1  35 01
+010  R/S  51
+011  *LBLB  21 12
+012  STO6  35 06
+013  X⇄Y  -41
+014  GSBC  23 13
+015  1  01
+016  →R  44
+017  STO5  35 05
+018  X⇄Y  -41
+019  STO4  35 04
+020  RCL1  36 01
+021  ×  -35
+022  X⇄Y  -41
+023  RCL2  36 02
+024  ×  -35
+025  RCL6  36 06
+026  RCL3  36 03
+027  -  -45
+028  1  01
+029  →R  44
+030  STO6  35 06
+031  X⇄Y  -41
+032  STO7  35 07
+033  R↓  -31
+034  ×  -35
+035  +  -55
+036  RCL2  36 02
+037  RCL4  36 04
+038  ×  -35
+039  STO4  35 04
+040  RCL1  36 01
+041  RCL5  36 05
+042  ×  -35
+043  RCL6  36 06
+044  ×  -35
+045  -  -45
+046  RCL5  36 05
+047  RCL7  36 07
+048  ×  -35
+049  X⇄Y  -41
+050  →P  34
+051  R↑  16 -31
+052  →P  34
+053  R↓  -31
+054  R/S  51
+055  GSB0  23 00
+056  R/S  51
+057  RCL2  36 02
+058  RCL7  36 07
+059  CHS  -22
+060  ×  -35
+061  RCL5  36 05
+062  RCL1  36 01
+063  ×  -35
+064  RCL6  36 06
+065  RCL4  36 04
+066  ×  -35
+067  -  -45
+068  →P  34
+069  *LBL0  21 00
+070  X⇄Y  -41
+071  0  00
+072  X⇄Y  -41
+073  X>Y?  16 -34
+074  RTN  24
+075  3  03
+076  6  06
+077  0  00
+078  +  -55
+079  RTN  24
+080  *LBLC  21 13
+081  TAN  43
+082  RCL8  36 08
+083  ×  -35
+084  TAN⁻¹  16 43
+085  RTN  24
+086  *LBLD  21 14
+087  .  -62
+088  9  09
+089  9  09
+090  3  03
+091  3  03
+092  0  00
+093  5  05
+094  STO8  35 08
+095  RTN  24
+096  *LBLE  21 15
+097  1  01
+098  STO8  35 08
+099  RTN  24
+100  R/S  51

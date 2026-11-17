@@ -1,0 +1,21 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: COGO-Surveying, page 44 (PDF page 48), sample problem: P.O.B. A, rotate azimuth 25°20'23" to 25°17'43", bearing traverses A-B-C-A (Fig. 2), area
+# SET STATUS: FIX 4 (keyed: FIX DSP 4). The results are also printed (PRTX); the steady display is checked.
+# At each distance stop the program shows 10^-9 (the User Instructions write 1.0000-09): too small for FIX 4, it shows in full, 1.000000000-09.
+# The Solution gives no display after A; the User Instructions give Northing (1030.0000).
+keys: FIX DSP 4                => 0.0000
+keys: 1030 ENTER 1515 A        => 1030.0000
+keys: 25.2023 ENTER 25.1743 R/S => -0.0240
+keys: 25.2023 B                => 1.000000000-09
+keys: 215.4836 R/S             => 1224.8226
+keys: E                        => 1607.0726
+keys: E                        => 25.1743
+keys: 89.2047 ENTER 4 f B      => 1.000000000-09
+keys: 323.5116 R/S             => 1228.2621
+keys: E                        => 1283.5792
+keys: E                        => -89.2327
+keys: 49.2206 ENTER 2 f B      => 1.000000000-09
+keys: 304.7344 R/S             => 1030.0004
+keys: E                        => 1514.9995
+keys: E                        => 130.3514
+keys: f E                      => 31670.7934

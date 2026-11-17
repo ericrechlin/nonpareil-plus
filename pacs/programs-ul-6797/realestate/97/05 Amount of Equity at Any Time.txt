@@ -1,0 +1,92 @@
+model: 97
+title: Amount of Equity at Any Time
+source: HP-67/97 Users' Library Solutions: Real Estate Investment, program 5 (book pages 21-24; PDF pages 25-28); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+001  *LBLA  21 11
+002  STOA  35 11
+003  RTN  24
+004  *LBLB  21 12
+005  EEX  -23
+006  2  02
+007  ÷  -24
+008  STOB  35 12
+009  1  01
+010  +  -55
+011  STO9  35 09
+012  RTN  24
+013  *LBLC  21 13
+014  STOC  35 13
+015  RTN  24
+016  *LBLD  21 14
+017  STOD  35 14
+018  RTN  24
+019  *LBLE  21 15
+020  SF1  16 21 01
+021  RCLD  36 14
+022  *LBL9  21 09
+023  STO4  35 04
+024  RCLD  36 14
+025  F0?  16 23 00
+026  GTO8  22 08
+027  RCL1  36 01
+028  GTO7  22 07
+029  *LBL8  21 08
+030  RCL2  36 02
+031  %  55
+032  STO1  35 01
+033  *LBL7  21 07
+034  -  -45
+035  STO0  35 00
+036  RCLB  36 12
+037  ×  -35
+038  RCLC  36 13
+039  ÷  -24
+040  1  01
+041  X⇄Y  -41
+042  -  -45
+043  1/X  52
+044  LN  32
+045  RCL9  36 09
+046  LN  32
+047  ÷  -24
+048  STO5  35 05
+049  *LBL1  21 01
+050  1  01
+051  RCL9  36 09
+052  RCLA  36 11
+053  RCL5  36 05
+054  -  -45
+055  Yˣ  31
+056  -  -45
+057  RCLB  36 12
+058  ÷  -24
+059  RCLC  36 13
+060  ×  -35
+061  F1?  16 23 01
+062  GTO0  22 00
+063  RCL3  36 03
+064  GTO1  22 01
+065  *LBL0  21 00
+066  RCLD  36 14
+067  *LBL1  21 01
+068  X⇄Y  -41
+069  -  -45
+070  PRTX  -14
+071  SPC  16 -11
+072  RTN  24
+073  *LBLa  21 16 11
+074  STO1  35 01
+075  CF0  16 22 00
+076  RTN  24
+077  *LBLb  21 16 12
+078  STO2  35 02
+079  SF0  16 21 00
+080  RTN  24
+081  *LBLd  21 16 14
+082  STO3  35 03
+083  RTN  24
+084  *LBLe  21 16 15
+085  CF1  16 22 01
+086  RCL2  36 02
+087  GTO9  22 09
+088  R/S  51

@@ -1,0 +1,209 @@
+model: 67
+title: Mortgage Yield
+source: HP-67/97 Users' Library Solutions: Real Estate Investment, program 1 (book pages 1-5; PDF pages 5-9); key codes are HP-67 (the form reads "67 Program Listing")
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: the book's sample E after 5000 D, C gives 10,628.00 payments and 15,628.00 total; 75.92 months x 140 is 10,628.80, which both calculators show (15,628.80 total).
+# Note: after C, only E and R/S (the next prepayment point) give meaningful results; get A, B and D before C (the book's Operating Limits).
+001  f LBL A  31 25 11
+002  0  00
+003  STO A  33 11
+004  GSB 0  31 22 00
+005  RCL E  34 15
+006  LST X  35 82
+007  -  51
+008  RCL D  34 14
+009  LST X  35 82
+010  -  51
+011  ÷  81
+012  f LN  31 52
+013  RCL 7  34 07
+014  f LN  31 52
+015  ÷  81
+016  STO A  33 11
+017  h RTN  35 22
+018  f LBL 4  31 25 04
+019  1  01
+020  STO D  33 14
+021  f GSB 0  31 22 00
+022  STO D  33 14
+023  h RTN  35 22
+024  f LBL 0  31 25 00
+025  1  01
+026  STO 5  33 05
+027  RCL B  34 12
+028  f %  31 82
+029  STO 9  33 09
+030  +  61
+031  STO 7  33 07
+032  RCL A  34 11
+033  CHS  42
+034  yˣ  35 63
+035  STO 8  33 08
+036  RCL E  34 15
+037  ×  71
+038  1  01
+039  RCL 8  34 08
+040  -  51
+041  STO 4  33 04
+042  RCL C  34 13
+043  RCL 9  34 09
+044  ÷  81
+045  STO 3  33 03
+046  RCL 5  34 05
+047  ×  71
+048  ×  71
+049  h RTN  35 22
+050  g LBL a  32 25 11
+051  CL REG  31 43
+052  P⇄S  31 42
+053  CL REG  31 43
+054  CL X  44
+055  h RTN  35 22
+056  f LBL 3  31 25 03
+057  0  00
+058  STO B  33 12
+059  2  02
+060  1  01
+061  ST I  35 33
+062  RCL E  34 15
+063  RCL A  34 11
+064  RCL C  34 13
+065  ×  71
+066  +  61
+067  RCL D  34 14
+068  -  51
+069  RCL A  34 11
+070  ÷  81
+071  RCL D  34 14
+072  ÷  81
+073  .  83
+074  9  09
+075  CHS  42
+076  x≤y  32 71
+077  x⇄y  35 52
+078  f GSB 5  31 22 05
+079  x=0  31 51
+080  h RTN  35 22
+081  f LBL 6  31 25 06
+082  f GSB 0  31 22 00
+083  +  61
+084  RCL D  34 14
+085  -  51
+086  RCL 8  34 08
+087  RCL A  34 11
+088  RCL 7  34 07
+089  ÷  81
+090  ×  71
+091  STO 6  33 06
+092  RCL 4  34 04
+093  RCL 9  34 09
+094  ÷  81
+095  -  51
+096  RCL 5  34 05
+097  ×  71
+098  RCL C  34 13
+099  ×  71
+100  RCL 9  34 09
+101  ÷  81
+102  RCL 6  34 06
+103  RCL E  34 15
+104  ×  71
+105  -  51
+106  ÷  81
+107  CHS  42
+108  f GSB 5  31 22 05
+109  RCL B  34 12
+110  ÷  81
+111  f RND  31 24
+112  x≠0  31 61
+113  GTO 6  22 06
+114  RCL B  34 12
+115  h RTN  35 22
+116  f LBL 5  31 25 05
+117  EEX  43
+118  2  02
+119  ×  71
+120  STO + (i)  33 61 24
+121  h RTN  35 22
+122  f LBL C  31 25 13
+123  STO 1  33 01
+124  P⇄S  31 42
+125  RCL B  34 12
+126  STO 4  33 04
+127  P⇄S  31 42
+128  f GSB A  31 22 11
+129  STO 2  33 02
+130  RCL 1  34 01
+131  -  51
+132  STO A  33 11
+133  f LBL 9  31 25 09
+134  f GSB 4  31 22 04
+135  STO E  33 15
+136  RCL 0  34 00
+137  STO D  33 14
+138  RCL 1  34 01
+139  STO A  33 11
+140  f GSB 3  31 22 03
+141  1  01
+142  2  02
+143  ×  71
+144  f LBL 2  31 25 02
+145  R/S  84
+146  STO 1  33 01
+147  RCL 2  34 02
+148  x⇄y  35 52
+149  -  51
+150  STO A  33 11
+151  P⇄S  31 42
+152  RCL 4  34 04
+153  P⇄S  31 42
+154  STO B  33 12
+155  GTO 9  22 09
+156  f LBL E  31 25 15
+157  RCL E  34 15
+158  -x-  31 84
+159  RCL 1  34 01
+160  RCL C  34 13
+161  ×  71
+162  -x-  31 84
+163  +  61
+164  -x-  31 84
+165  GTO 2  22 02
+166  f LBL B  31 25 12
+167  f GSB A  31 22 11
+168  RCL B  34 12
+169  STO 1  33 01
+170  RCL D  34 14
+171  STO 2  33 02
+172  RCL 0  34 00
+173  STO D  33 14
+174  f GSB 3  31 22 03
+175  RCL 2  34 02
+176  STO D  33 14
+177  RCL 1  34 01
+178  STO B  33 12
+179  R↓  35 53
+180  R↓  35 53
+181  1  01
+182  2  02
+183  ×  71
+184  h RTN  35 22
+185  f LBL D  31 25 14
+186  E+  21
+# as printed: the form writes Σ+ as E+ (code 21 is Σ+)
+187  f GSB A  31 22 11
+188  STO 1  33 01
+189  RCL D  34 14
+190  STO 2  33 02
+191  RCL E+  34 21
+# as printed: RCL Σ+ (34 21) written RCL E+
+192  STO D  33 14
+193  f GSB A  31 22 11
+194  RCL 1  34 01
+195  STO A  33 11
+196  -  51
+197  CHS  42
+198  RCL 2  34 02
+199  STO D  33 14
+200  x⇄y  35 52
+201  h RTN  35 22

@@ -1,0 +1,230 @@
+model: 67
+title: Optical Design II
+source: HP-67/97 Users' Library Solutions: Optics, program 2 (book pages 9-14; PDF pages 13-18), listing book pages 13-14 (PDF 17-18); key codes are HP-67 (the form reads "67 Program Listing")
+# SET STATUS: flags 0-3 off, DEG, FIX 4.
+# Note: two LBL A, as printed (steps 001 and 103): A traces the rays and shows l'; A again (the search runs on from the step where the trace stopped) shows L'. Steps 208-211 (9 EEX CHS 5) are four wavelengths in inches: change them for other units.
+# Note: f a loads the data: it shows the register number, key its value and R/S (registers 0-9 and S0-S9: Y0, N1, R1, T1, R2, T2, N2, R3, T3, R4 / T4, N3, R5, T5, R6, T6, N4, R7, T7, R8). Clear the primary and secondary registers before a new system; a zero ends a system of fewer than four lenses.
+001  f LBL A  31 25 11
+002  h CF 1  35 61 01
+003  2  02
+004  h ST I  35 33
+005  CLX  44
+006  STO C  33 13
+007  STO D  33 14
+008  RCL 0  34 00
+009  STO B  33 12
+010  RCL 2  34 02
+011  ÷  81
+012  GTO 3  22 03
+013  f LBL 2  31 25 02
+014  RCL A  34 11
+015  f GSB 0  31 22 00
+016  f LBL 3  31 25 03
+017  ↑  41
+018  ↑  41
+019  ↑  41
+020  f DSZ  31 33
+021  RCL (i)  34 24
+022  STO E  33 15
+023  ÷  81
+024  f GSB 6  31 22 06
+025  ÷  81
+026  f ISZ  31 34
+027  RCL (i)  34 24
+028  ×  71
+029  RCL (i)  34 24
+030  +  61
+031  f ISZ  31 34
+032  RCL (i)  34 24
+033  -  51
+034  STO A  33 11
+035  RCL E  34 15
+036  RCL E  34 15
+037  1  01
+038  -  51
+039  RCL B  34 12
+040  ×  71
+041  RCL D  34 14
+042  f DSZ  31 33
+043  RCL (i)  34 24
+044  ×  71
+045  +  61
+046  h x⇄y  35 52
+047  ÷  81
+048  f GSB 7  31 22 07
+049  RCL A  34 11
+050  f ISZ  31 34
+051  f GSB 0  31 22 00
+052  ↑  41
+053  ↑  41
+054  ↑  41
+055  RCL E  34 15
+056  ×  71
+057  f GSB 6  31 22 06
+058  ×  71
+059  RCL (i)  34 24
+060  ×  71
+061  RCL (i)  34 24
+062  +  61
+063  f ISZ  31 34
+064  STO A  33 11
+065  2  02
+066  0  00
+067  h RC I  35 34
+068  -  51
+069  f x=0  31 51
+070  h SF 1  35 51 01
+071  f x≠0  31 61
+072  RCL (i)  34 24
+073  CHS  42
+074  RCL A  34 11
+075  +  61
+076  STO A  33 11
+077  1  01
+078  RCL E  34 15
+079  -  51
+080  RCL B  34 12
+081  ×  71
+082  RCL E  34 15
+083  RCL D  34 14
+084  ×  71
+085  f DSZ  31 33
+086  RCL (i)  34 24
+087  ×  71
+088  +  61
+089  f GSB 7  31 22 07
+090  h F? 1  35 71 01
+091  GTO 4  22 04
+092  f ISZ  31 34
+093  f ISZ  31 34
+094  RCL (i)  34 24
+095  f x≠0  31 61
+096  GTO 2  22 02
+097  f LBL 4  31 25 04
+098  RCL B  34 12
+099  RCL D  34 14
+100  ÷  81
+101  h CF 0  35 61 00
+102  h RTN  35 22  # l' (the form's comment)
+103  f LBL A  31 25 11
+104  RCL A  34 11
+105  h RTN  35 22  # L'
+106  f LBL B  31 25 12
+107  f GSB 9  31 22 09
+108  f GSB 4  31 22 04
+109  RCL A  34 11
+110  -  51
+111  h RTN  35 22
+112  f LBL C  31 25 13
+113  f GSB 9  31 22 09
+114  1  01
+115  RCL B  34 12
+116  RCL C  34 13
+117  f SIN  31 62
+118  ÷  81
+119  RCL A  34 11
+120  ÷  81
+121  -  51
+122  h RTN  35 22
+123  f LBL D  31 25 14
+124  f GSB 9  31 22 09
+125  RCL 0  34 00
+126  RCL D  34 14
+127  ÷  81
+128  h RTN  35 22
+129  g LBL a  32 25 11
+130  h SF 0  35 51 00
+131  0  00
+132  h ST I  35 33
+133  f LBL 5  31 25 05
+134  R/S  84
+135  STO (i)  33 24
+136  f ISZ  31 34
+137  h RC I  35 34
+138  GTO 5  22 05
+139  g LBL b  32 25 12
+140  0  00
+141  R/S  84
+142  h SF 0  35 51 00
+143  h ST I  35 33
+144  h R↓  35 53
+145  STO (i)  33 24
+146  GTO f b  22 31 12
+147  f LBL 6  31 25 06
+148  g SIN⁻¹  32 62
+149  CHS  42
+150  h x⇄y  35 52
+151  g SIN⁻¹  32 62
+152  +  61
+153  RCL C  34 13
+154  +  61
+155  STO C  33 13
+156  f SIN  31 62
+157  ÷  81
+158  RCL E  34 15
+159  h RTN  35 22
+160  f LBL 7  31 25 07
+161  RCL (i)  34 24
+162  ÷  81
+163  STO D  33 14
+164  f ISZ  31 34
+165  h F? 1  35 71 01
+166  h RTN  35 22
+167  RCL (i)  34 24
+168  ×  71
+169  CHS  42
+170  RCL B  34 12
+171  +  61
+172  STO B  33 12
+173  h RTN  35 22
+174  f LBL 0  31 25 00
+175  RCL (i)  34 24
+176  -  51
+177  RCL (i)  34 24
+178  ÷  81
+179  RCL C  34 13
+180  f SIN  31 62
+181  ×  71
+182  h RTN  35 22
+183  g LBL c  32 25 13
+184  h SF 0  35 51 00
+185  1  01
+186  ↑  41
+187  f LBL 8  31 25 08
+188  h ST I  35 33
+189  h x⇄y  35 52
+190  R/S  84
+191  STO (i)  33 24
+192  h R↓  35 53
+193  1  01
+194  +  61
+195  h RC I  35 34
+196  5  05
+197  +  61
+198  GTO 8  22 08
+199  f LBL 9  31 25 09
+200  h F? 0  35 71 00
+201  f GSB A  31 22 11
+202  h RTN  35 22
+203  g LBL d  32 25 14
+204  h SF 0  35 51 00
+205  STO 0  33 00
+206  h RTN  35 22
+207  f LBL E  31 25 15
+208  9  09
+209  eex  43
+210  CHS  42  # circled on the form, as printed
+211  5  05
+212  RCL C  34 13
+213  f SIN  31 62
+214  g x²  32 54
+215  ÷  81
+216  h RTN  35 22
+217  g LBL e  32 25 15
+218  f GSB E  31 22 15
+219  8  08
+220  ÷  81
+221  RCL C  34 13
+222  f SIN  31 62
+223  ×  71
+224  h RTN  35 22

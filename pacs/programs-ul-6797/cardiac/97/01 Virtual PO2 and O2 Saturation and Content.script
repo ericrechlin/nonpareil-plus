@@ -1,0 +1,20 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Cardiac, page 6 (PDF page 10), sample problems 1-2, run in order
+# Hand-written for each model (print: lines on the 97 only).
+# Print mode MAN (switch 1 position 0), so the tape holds only the program's PRTX output.
+switch: 1 0
+# (1) PO2 75, PCO2 45, pH 7.35, BT 40 C: virtual PO2; estimated SAT; content with Hgb 16;
+# stored as venous (E shows the stored arterial content, none yet).
+keys: 75 f B 45 f C 7.35 f D
+keys: 40 f E                           => 59.71
+print: 59.71 ***
+keys: A                                => 90.92
+print: 90.92 ***
+keys: B 16 C                           => 19.68
+print: 19.68 ***
+keys: E                                => 0.00
+# (2) The same blood with an actual PO2 of 75 (f A recalls it).
+keys: f A A                            => 95.08
+print: 95.08 ***
+keys: B C                              => 20.62
+print: 20.62 ***

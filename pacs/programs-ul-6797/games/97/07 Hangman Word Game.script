@@ -1,0 +1,39 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Games, page 36 (PDF page 40), sample problem: a game of Hangman with the word card of the Word Encoder sample ("CREATIVE"; page 25)
+# Hand-written for each model (MERGE is g MERGE on the 67, f . on the 97).
+# The word card is made as the book makes it: the Word Encoder (program 5)
+# sample runs in this calculator and f a writes the card (data: write).
+# Hangman is then keyed in (load:) and the Word Game Subroutine (program 6)
+# merged after step 087 from its own program card (card:, written by a
+# second calculator), as the book instructs.
+load: 05 Word Encoder.txt
+keys: f E                      => 49.00
+keys: 8 A 7 D 6 D 8 C 7 B 1 C 9 D 2 B
+keys: 8 C                      => 40.00
+keys: 5 A 5 B 9 D 5 C 8 B
+keys: 1 B                      => 34.00
+# Word Encoder f a: Crd until a blank card is fed; then 49.
+keys: f A                      => Crd
+data: write words
+keys:                          => 49.00
+load: 07 Hangman Word Game.txt
+# Link the subroutine into step 088: GTO . 087, f MERGE (f .), read its card.
+keys: GTO . 0 8 7 f .
+card: 06 Word Game Subroutine.txt
+# Solution 1: f e initializes.
+keys: f E                      => 0.00
+# Solution 2: A enters the subroutine's zero pause loop; the word card is
+# read there, and A shows 8, the letters in the word (a 5-second -x-, then
+# it stops on it).
+keys: A
+wait: 3
+data: read words
+wait: 30
+keys:                          => 8.
+# Solutions 3-7: R (6 D), B (7 C), E (8 C), O (5 D), A (7 B): the positions
+# of the letter and the wrong guesses, PP.WW.
+keys: 6 D                      => 2.00
+keys: 7 C                      => 0.01
+keys: 8 C                      => 38.01
+keys: 5 D                      => 0.02
+keys: 7 B                      => 4.02

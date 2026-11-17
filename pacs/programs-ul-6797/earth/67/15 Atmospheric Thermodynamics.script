@@ -1,0 +1,33 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Earth Sciences, page 64 (PDF page 70), sample problem: p = 900 mb, T = 10 C, U = 0.6
+# SET STATUS: FIX 3 (keyed: f DSP DSP 3).
+keys: f DSP DSP 3              => 0.000
+# The data card (book page 71), keyed: R0-R7, then S0-S9 through P⇄S (f CHS on the 67, code 31 42).
+keys: 242.6254453 STO 0 4271.071252 CHS STO 1 269782133.1 STO 2 624.46846 STO 3 .36664504 STO 4
+keys: 3.823128854 EEX 3 CHS STO 5 1.029627108 CHS EEX 3 CHS STO 6 1.041185084 STO 7
+keys: f CHS
+keys: 273.16 STO 0 3.496503497 STO 1 1.062445218 STO 2 2.40073851 STO 3 .151978365 STO 4
+keys: 1670.312578 STO 5 111.2137286 STO 6 5284.246205 STO 7 8384300.279 STO 8 .975473802 STO 9
+keys: f CHS
+# p = 900 mb, T = 10 C: T, es (mb), Gamma-m (C/100 m), theta (C), qs (g/kg)
+keys: 10 ENTER 900 f D         => 10.000
+keys: f E                      => 12.261
+keys: C                        => 0.507
+keys: RCL D D                  => 18.662
+keys: RCL D E                  => 8.625
+# U = 0.6: Tw (also stores U); Td (also stores Tw); store Td
+keys: .6 f A
+keys: R/S
+wait: 30
+keys:                          => 6.255
+keys: f B
+keys: R/S                      => 2.668
+keys: f C                      => 2.668
+# Te, theta-e, e(T) (mb), T_LCL (C), p_LCL (mb), q (g/kg) twice
+keys: B                        => 23.766
+keys: D                        => 32.850
+keys: RCL B f E                => 7.397
+keys: A                        => 1.381
+keys: R/S                      => 807.802
+keys: RCL B E                  => 5.175
+keys: RCL D E RCL C ×          => 5.175

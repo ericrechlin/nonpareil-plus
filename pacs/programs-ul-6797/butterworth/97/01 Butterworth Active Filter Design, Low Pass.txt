@@ -1,0 +1,146 @@
+model: 97
+title: Butterworth Active Filter Design, Low Pass
+source: HP-67/97 Users' Library Solutions: Butterworth and Chebyshev Filters, program 1 (book pages 1-5; PDF pages 7-11); key codes are HP-97 (the forms read "97 Program Listing I" and "II"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, RAD, FIX, n = 2.
+# Note: f c (User Instructions step 9, the numerator (wL')^2n) is printed as LBL c at step 120, which
+# Note: runs on into LBL d (125, the pole routine) and its RTN at 137; the steps Yˣ R/S that would finish
+# Note: it stand after that RTN (138-139) and are never reached. Kept as printed; the book gives no value for it.
+001  *LBLA  21 11
+002  STO4  35 04
+003  R↓  -31
+004  STO3  35 03
+005  R↓  -31
+006  STO2  35 02
+007  R↓  -31
+008  STO1  35 01
+009  RCL3  36 03
+010  GSBE  23 15
+011  RCL1  36 01
+012  GSBE  23 15
+013  ÷  -24
+014  LOG  16 32
+015  RCL4  36 04
+016  RCL2  36 02
+017  ÷  -24
+018  LOG  16 32
+019  ÷  -24
+020  2  02
+021  ÷  -24
+022  .  -62
+023  9  09
+024  9  09
+025  +  -55
+026  INT  16 34
+027  STO5  35 05
+028  RCL2  36 02
+029  RCL1  36 01
+030  GSBE  23 15
+031  RCL5  36 05
+032  2  02
+033  ×  -35
+034  1/X  52
+035  Yˣ  31
+036  ÷  -24
+037  STO6  35 06
+038  RCL5  36 05
+039  RTN  24
+040  *LBLB  21 12
+041  ENT↑  -21
+042  ENT↑  -21
+043  RCL6  36 06
+044  ÷  -24
+045  RCL5  36 05
+046  2  02
+047  ×  -35
+048  Yˣ  31
+049  1  01
+050  +  -55
+051  LOG  16 32
+052  1  01
+053  0  00
+054  ×  -35
+055  RTN  24
+056  *LBLE  21 15
+057  1  01
+058  0  00
+059  ÷  -24
+060  10ˣ  16 33
+061  1  01
+062  -  -45
+063  RTN  24
+064  *LBLC  21 13
+065  Pi  16 -24
+066  2  02
+067  ×  -35
+068  ×  -35
+069  RTN  24
+070  *LBLD  21 14
+071  Pi  16 -24
+072  ÷  -24
+073  2  02
+074  ÷  -24
+075  RTN  24
+076  *LBLa  21 16 11
+077  1  01
+078  STO7  35 07
+079  RCL5  36 05
+080  2  02
+081  ÷  -24
+082  FRC  16 44
+083  0  00
+084  X=Y?  16 -33
+085  GTOe  22 16 15
+086  *LBLb  21 16 12
+087  RCL5  36 05
+088  1  01
+089  -  -45
+090  RCL7  36 07
+091  GSBd  23 16 14
+092  R/S  51
+093  RCL5  36 05
+094  RCL7  36 07
+095  1  01
+096  +  -55
+097  STO7  35 07
+098  X≤Y?  16 -35
+099  GTOb  22 16 12
+100  0  00
+101  ÷  -24
+102  *LBLe  21 16 15
+103  RCL5  36 05
+104  1  01
+105  +  -55
+106  RCL7  36 07
+107  1  01
+108  -  -45
+109  GSBd  23 16 14
+110  R/S  51
+111  RCL5  36 05
+112  RCL7  36 07
+113  1  01
+114  +  -55
+115  STO7  35 07
+116  X≤Y?  16 -35
+117  GTOe  22 16 15
+118  0  00
+119  ÷  -24
+120  *LBLc  21 16 13
+121  RCL6  36 06
+122  RCL5  36 05
+123  2  02
+124  ×  -35
+125  *LBLd  21 16 14
+126  2  02
+127  ×  -35
+128  +  -55
+129  Pi  16 -24
+130  ×  -35
+131  RCL5  36 05
+132  ÷  -24
+133  2  02
+134  ÷  -24
+135  RCL6  36 06
+136  →R  44
+137  RTN  24
+138  Yˣ  31
+139  R/S  51

@@ -1,0 +1,150 @@
+model: 97
+title: Slope Shot Traverse
+source: HP-67/97 Users' Library Solutions: COGO-Surveying, program COGO-12 (book pages 64-68; PDF pages 68-72); key codes are HP-97 (the forms read "97 Program Listing I/II"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 4.
+# Note: Angles are entered and shown in DD.MMSS. B (azimuth), f b (bearing ENTER quadrant) or D (deflection) stops at 1.0000-09 for the slope distance (R/S), then at 0 for the vertical angle (+ uphill, R/S): Northing and Easting are printed, then E gives the azimuth, the horizontal and the vertical distance.
+# Note: For zenith angles (ZA = 90 - VA) the book's Program Listing Addendum (page 68) inserts 9, 0, X⇄Y, - after step 063 (HMS→); this listing is the vertical-angle version as printed.
+001  *LBLA  21 11
+002  STO2  35 02
+003  R↓  -31
+004  STO1  35 01
+005  CLX  -51
+006  STO6  35 06
+007  1  01
+008  8  08
+009  0  00
+010  STO9  35 09
+011  RTN  24
+012  *LBLC  21 13
+013  RCL2  36 02
+014  -  -45
+015  X⇄Y  -41
+016  RCL1  36 01
+017  -  -45
+018  GTO0  22 00
+019  *LBLb  21 16 12
+020  X⇄Y  -41
+021  HMS→  16 36
+022  X⇄Y  -41
+023  ENT↑  -21
+024  ENT↑  -21
+025  2  02
+026  ÷  -24
+027  INT  16 34
+028  RCL9  36 09
+029  ×  -35
+030  X⇄Y  -41
+031  RCL9  36 09
+032  ×  -35
+033  COS  42
+034  R↑  16 -31
+035  ×  -35
+036  -  -45
+037  →HMS  16 35
+038  *LBLB  21 12
+039  HMS→  16 36
+040  STO0  35 00
+041  GTO1  22 01
+042  *LBLD  21 14
+043  HMS→  16 36
+044  RCL5  36 05
+045  +  -55
+046  STO0  35 00
+047  *LBL1  21 01
+048  0  00
+049  STO3  35 03
+050  EEX  -23
+051  CHS  -22
+052  9  09
+053  CF3  16 22 03
+054  R/S  51
+055  F3?  16 23 03
+056  GSB8  23 08
+057  STO4  35 04
+058  0  00
+059  CF3  16 22 03
+060  R/S  51
+061  F3?  16 23 03
+062  GSB8  23 08
+063  HMS→  16 36
+064  X⇄Y  -41
+065  →R  44
+066  X⇄Y  -41
+067  STO3  35 03
+068  R↓  -31
+069  RCL0  36 00
+070  X⇄Y  -41
+071  →R  44
+072  *LBL0  21 00
+073  STO7  35 07
+074  X⇄Y  -41
+075  STO8  35 08
+076  2  02
+077  ÷  -24
+078  RCL2  36 02
+079  +  -55
+080  ×  -35
+081  ST-6  35 -45 06
+082  RCL2  36 02
+083  RCL8  36 08
+084  +  -55
+085  STO2  35 02
+086  RCL1  36 01
+087  RCL7  36 07
+088  +  -55
+089  STO1  35 01
+090  RCL8  36 08
+091  RCL7  36 07
+092  →P  34
+093  STO4  35 04
+094  X⇄Y  -41
+095  STO5  35 05
+096  →HMS  16 35
+097  SF2  16 21 02
+098  R↓  -31
+099  *LBLE  21 15
+100  R↓  -31
+101  PRTX  -14
+102  F2?  16 23 02
+103  GTO2  22 02
+104  RTN  24
+105  *LBL2  21 02
+106  R↓  -31
+107  RCL3  36 03
+108  GTOE  22 15
+109  RTN  24
+110  *LBL8  21 08
+111  X⇄Y  -41
+112  R↓  -31
+113  RTN  24
+114  *LBLa  21 16 11
+115  HMS→  16 36
+116  ENT↑  -21
+117  SIN  41
+118  SIN⁻¹  16 41
+119  X<0?  16 -45
+120  CHS  -22
+121  →HMS  16 35
+122  PRTX  -14
+123  R↓  -31
+124  9  09
+125  0  00
+126  ÷  -24
+127  1  01
+128  +  -55
+129  INT  16 34
+130  PRTX  -14
+131  RTN  24
+132  *LBLe  21 16 15
+133  RCL6  36 06
+134  ABS  16 31
+135  PRTX  -14
+136  RTN  24
+137  *LBLc  21 16 13
+138  ABS  16 31
+139  RCL9  36 09
+140  X⇄Y  -41
+141  CHS  -22
+142  HMS+  16 -55
+143  RTN  24
+144  R/S  51

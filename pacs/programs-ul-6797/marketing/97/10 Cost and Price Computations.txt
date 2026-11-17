@@ -1,0 +1,211 @@
+model: 97
+title: Cost and Price Computations
+source: HP-67/97 Users' Library Solutions: Marketing/Sales, program 10 (book pages 51-55; PDF pages 55-59); key codes are HP-97 ("97 Program Listing I/II", an HP-97 printer tape)
+# The table of contents reads "COST & PRICE COMPUTATIONS"; the form reads "COST AND PRICE COMPUTATIONS".
+# SET STATUS: none marked on the form (FIX 2 in the example).
+# Note: A-D (selling price, cost, margin %, markup %) and f a - f e (list, net,
+# discounts 1-3 %) store a keyed-in value (flag 3: digits entered) and compute
+# their variable when pressed with no new entry. For fewer than three discounts,
+# store 0 for the others.
+001  *LBLa  21 16 11
+002  STO1  35 01
+003  F3?  16 23 03
+004  RTN  24
+005  RCL5  36 05
+006  RCL4  36 04
+007  RCL3  36 03
+008  RCL2  36 02
+009  ×  -35
+010  ×  -35
+011  ÷  -24
+012  RND  16 24
+013  STO1  35 01
+014  RTN  24
+015  *LBLb  21 16 12
+016  STO5  35 05
+017  F3?  16 23 03
+018  RTN  24
+019  RCL4  36 04
+020  RCL3  36 03
+021  RCL2  36 02
+022  RCL1  36 01
+023  ×  -35
+024  ×  -35
+025  ×  -35
+026  RND  16 24
+027  STO5  35 05
+028  RTN  24
+029  *LBLc  21 16 13
+030  EEX  -23
+031  2  02
+032  ÷  -24
+033  1  01
+034  X⇄Y  -41
+035  -  -45
+036  STO2  35 02
+037  F3?  16 23 03
+038  RTN  24
+039  RCL5  36 05
+040  RCL4  36 04
+041  RCL3  36 03
+042  RCL1  36 01
+043  GSB1  23 01
+044  STO2  35 02
+045  EEX  -23
+046  2  02
+047  ×  -35
+048  RTN  24
+049  *LBLd  21 16 14
+050  EEX  -23
+051  2  02
+052  ÷  -24
+053  1  01
+054  X⇄Y  -41
+055  -  -45
+056  STO3  35 03
+057  F3?  16 23 03
+058  RTN  24
+059  RCL5  36 05
+060  RCL4  36 04
+061  RCL2  36 02
+062  RCL1  36 01
+063  GSB1  23 01
+064  STO3  35 03
+065  EEX  -23
+066  2  02
+067  ×  -35
+068  RTN  24
+069  *LBLe  21 16 15
+070  EEX  -23
+071  2  02
+072  ÷  -24
+073  1  01
+074  X⇄Y  -41
+075  -  -45
+076  STO4  35 04
+077  F3?  16 23 03
+078  RTN  24
+079  RCL5  36 05
+080  RCL3  36 03
+081  RCL2  36 02
+082  RCL1  36 01
+083  GSB1  23 01
+084  STO4  35 04
+085  EEX  -23
+086  2  02
+087  ×  -35
+088  RTN  24
+089  *LBL1  21 01
+090  ×  -35
+091  ×  -35
+092  ÷  -24
+093  1  01
+094  X⇄Y  -41
+095  -  -45
+096  RTN  24
+097  *LBLA  21 11
+098  STOA  35 11
+099  SF2  16 21 02
+100  F3?  16 23 03
+101  RTN  24
+102  RCLB  36 12
+103  RCLC  36 13
+104  F1?  16 23 01
+105  CHS  -22
+106  1  01
+107  +  -55
+108  F1?  16 23 01
+109  1/X  52
+110  ×  -35
+111  STOA  35 11
+112  RTN  24
+113  *LBLB  21 12
+114  STOB  35 12
+115  SF2  16 21 02
+116  F3?  16 23 03
+117  RTN  24
+118  RCLA  36 11
+119  RCLC  36 13
+120  F1?  16 23 01
+121  CHS  -22
+122  1  01
+123  +  -55
+124  F1?  16 23 01
+125  1/X  52
+126  1/X  52
+127  ×  -35
+128  STOB  35 12
+129  RTN  24
+130  *LBLC  21 13
+131  F3?  16 23 03
+132  GTO2  22 02
+133  RCLC  36 13
+134  F2?  16 23 02
+135  GTO4  22 04
+136  ENT↑  -21
+137  ENT↑  -21
+138  1  01
+139  +  -55
+140  1/X  52
+141  ×  -35
+142  STOC  35 13
+143  SF1  16 21 01
+144  EEX  -23
+145  2  02
+146  ×  -35
+147  RTN  24
+148  *LBL2  21 02
+149  1  01
+150  %  55
+151  STOC  35 13
+152  SF1  16 21 01
+153  CF2  16 22 02
+154  RTN  24
+155  *LBLD  21 14
+156  F3?  16 23 03
+157  GTO3  22 03
+158  F2?  16 23 02
+159  GTO5  22 05
+160  RCLC  36 13
+161  ENT↑  -21
+162  ENT↑  -21
+163  CHS  -22
+164  1  01
+165  +  -55
+166  1/X  52
+167  ×  -35
+168  STOC  35 13
+169  CF1  16 22 01
+170  EEX  -23
+171  2  02
+172  ×  -35
+173  RTN  24
+174  *LBL3  21 03
+175  CF1  16 22 01
+176  CF2  16 22 02
+177  1  01
+178  %  55
+179  STOC  35 13
+180  RTN  24
+181  *LBL4  21 04
+182  RCLA  36 11
+183  RCLB  36 12
+184  %CH  16 55
+185  CHS  -22
+186  SF1  16 21 01
+187  1  01
+188  %  55
+189  STOC  35 13
+190  X⇄Y  -41
+191  RTN  24
+192  *LBL5  21 05
+193  RCLB  36 12
+194  RCLA  36 11
+195  %CH  16 55
+196  CF1  16 22 01
+197  1  01
+198  %  55
+199  STOC  35 13
+200  X⇄Y  -41
+201  RTN  24
+202  R/S  51

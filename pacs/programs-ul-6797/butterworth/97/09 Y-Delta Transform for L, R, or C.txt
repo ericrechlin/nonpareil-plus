@@ -1,0 +1,98 @@
+model: 97
+title: Y-Delta Transform for L, R, or C
+source: HP-67/97 Users' Library Solutions: Butterworth and Chebyshev Filters, program 9 (book pages 82-87; PDF pages 88-93); key codes are HP-97 (the forms read "Program Listing I" and "II"; the listing is an HP-97 printer tape)
+# SET STATUS: flag 0 on, flags 1-3 off, DEG, FIX, n = 5.
+001  *LBLA  21 11
+002  STOA  35 11
+003  RTN  24
+004  *LBLB  21 12
+005  STOB  35 12
+006  RTN  24
+007  *LBLC  21 13
+008  STOC  35 13
+009  RTN  24
+010  *LBLa  21 16 11
+011  CF0  16 22 00
+012  RTN  24
+013  *LBLb  21 16 12
+014  SF0  16 21 00
+015  RTN  24
+016  *LBLe  21 16 15
+017  SPC  16 -11
+018  RCLA  36 11
+019  PRTX  -14
+020  RCLB  36 12
+021  PRTX  -14
+022  +  -55
+023  RCLC  36 13
+024  PRTX  -14
+025  +  -55
+026  PRTX  -14
+027  SPC  16 -11
+028  RTN  24
+029  *LBLD  21 14
+030  GSBe  23 16 15
+031  F0?  16 23 00
+032  GTO0  22 00
+033  *LBL1  21 01
+034  RCLA  36 11
+035  RCLB  36 12
+036  +  -55
+037  RCLC  36 13
+038  +  -55
+039  STOD  35 14
+040  RCLA  36 11
+041  RCLB  36 12
+042  ×  -35
+043  RCLD  36 14
+044  ÷  -24
+045  STOE  35 15
+046  RCLA  36 11
+047  RCLC  36 13
+048  ×  -35
+049  RCLD  36 14
+050  ÷  -24
+051  RCLE  36 15
+052  STOA  35 11
+053  R↓  -31
+054  STOE  35 15
+055  RCLB  36 12
+056  RCLC  36 13
+057  ×  -35
+058  RCLD  36 14
+059  ÷  -24
+060  STOC  35 13
+061  RCLE  36 15
+062  STOB  35 12
+063  GTOe  22 16 15
+064  *LBLE  21 15
+065  GSBe  23 16 15
+066  F0?  16 23 00
+067  GTO1  22 01
+068  *LBL0  21 00
+069  RCLA  36 11
+070  RCLB  36 12
+071  ×  -35
+072  RCLB  36 12
+073  RCLC  36 13
+074  ×  -35
+075  +  -55
+076  RCLA  36 11
+077  RCLC  36 13
+078  ×  -35
+079  +  -55
+080  STOD  35 14
+081  RCLC  36 13
+082  ÷  -24
+083  STOE  35 15
+084  RCLD  36 14
+085  RCLB  36 12
+086  ÷  -24
+087  STOB  35 12
+088  RCLD  36 14
+089  RCLA  36 11
+090  ÷  -24
+091  STOC  35 13
+092  RCLE  36 15
+093  STOA  35 11
+094  GTOe  22 16 15

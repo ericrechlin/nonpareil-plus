@@ -1,0 +1,16 @@
+# copied by tools/ul_6797.py from ../97/09 Sales Force Requirements.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Marketing/Sales, page 48 (PDF page 52), sample problem (3 territories, 2000 calls per salesman)
+keys: 2000 A                   => 2000.00
+keys: 3 B                      => 1.00
+keys: 1000 C                   => 1.00
+keys: D                        => 3000.00
+keys: 7 B                      => 2.00
+keys: 2500 C                   => 2.00
+keys: D                        => 17500.00
+keys: 10 B                     => 3.00
+keys: 3000 C                   => 3.00
+keys: D                        => 30000.00
+keys: E                        => 20.00
+keys: E                        => 6500.00
+keys: E                        => 25.00

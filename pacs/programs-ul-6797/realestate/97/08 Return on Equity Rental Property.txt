@@ -1,0 +1,133 @@
+model: 97
+title: Return on Equity Rental Property
+source: HP-67/97 Users' Library Solutions: Real Estate Investment, program 8 (book pages 34-38; PDF pages 38-42); key codes are HP-97 (the form reads "67 Program Listing"; handwritten)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: f E toggles print mode (shows 1.00 on, 0.00 off). In print mode f D prints the results and GTO (i), with I = -222 from f A, branches back 222 steps (forward 2 in the 224-step memory) to skip each PSE; otherwise each result is shown in a pause and the last one stays.
+# Note: the book's sample shows 160.00 after 125 f B 160 f C; f C stores and shows the annual income, 160 x 52 = 8320.00.
+# Note: step 042 is printed X=0? with code 16-34 (X>Y?); it is keyed as X=0? (16 -43), as the entry and the comment say.
+001  *LBLA  21 11
+002  STO1  35 01
+003  R/S  51
+004  *LBLB  21 12
+005  STO2  35 02
+006  R/S  51
+007  *LBLC  21 13
+008  STO3  35 03
+009  R/S  51
+010  *LBLD  21 14
+011  STO4  35 04
+012  R/S  51
+013  *LBLE  21 15
+014  STO5  35 05
+015  R/S  51
+016  *LBLa  21 16 11
+017  CLRG  16 -53
+018  2  02
+019  2  02
+020  2  02
+021  CHS  -22
+022  STO I  35 46
+023  CLX  -51
+024  R/S  51
+025  LBLb  21 16 12
+026  ENT↑  -21
+027  5  05
+028  2  02
+029  ×  -35
+030  STO6  35 06
+031  R/S  51
+032  *LBLc  21 16 13
+033  ENT↑  -21
+034  5  05
+035  2  02
+036  ×  -35
+037  STO7  35 07
+038  SF1  16 21 01
+039  R/S  51
+040  *LBLd  21 16 14
+041  RCL7  36 07
+042  X=0?  16 -43
+# KEY CODE printed 16-34 (X>Y?); KEY ENTRY X=0? and the comment "check if new income input - if no cancel F1" settle 16 -43 (the 34 / 43 digits transposed). The example passes either way (R7 is not 0 and equals Y).
+043  CF1  16 22 01
+044  RCL2  36 02
+045  RCL3  36 03
+046  %  55
+047  STO8  35 08
+048  RCL4  36 04
+049  RCL5  36 05
+050  %  55
+051  ST+8  35 -55 08
+052  RCL2  36 02
+053  RCL4  36 04
+054  +  -55
+055  RCL1  36 01
+056  X⇄Y  -41
+057  -  -45
+058  STO9  35 09
+059  RCL6  36 06
+060  RCL8  36 08
+061  -  -45
+062  F0?  16 23 00
+063  SPC  16 -11
+064  F0?  16 23 00
+065  PRTX  -14
+066  F0?  16 23 00
+067  GTOi  22 45
+068  PSE  16 51
+069  RCL9  36 09
+070  F0?  16 23 00
+071  PRTX  -14
+072  F0?  16 23 00
+073  GTOi  22 45
+074  PSE  16 51
+075  ÷  -24
+076  1  01
+077  0  00
+078  0  00
+079  ×  -35
+080  F0?  16 23 00
+081  PRTX  -14
+082  F0?  16 23 00
+083  GTOi  22 45
+084  PSE  16 51
+085  F1?  16 23 01
+086  GTO1  22 01
+087  R/S  51
+088  *LBL1  21 01
+089  RCL7  36 07
+090  RCL8  36 08
+091  -  -45
+092  F0?  16 23 00
+093  SPC  16 -11
+094  F0?  16 23 00
+095  PRTX  -14
+096  F0?  16 23 00
+097  GTOi  22 45
+098  PSE  16 51
+099  RCL9  36 09
+100  F0?  16 23 00
+101  PRTX  -14
+102  F0?  16 23 00
+103  GTOi  22 45
+104  PSE  16 51
+105  ÷  -24
+106  1  01
+107  0  00
+108  0  00
+109  ×  -35
+110  F0?  16 23 00
+111  RRTX  -14
+# as printed: RRTX, code -14 (PRTX)
+112  R/S  51
+113  LBLe  21 16 15
+114  F0?  16 23 00
+115  GTO0  22 00
+116  SF0  16 21 00
+117  CLX  -51
+118  1  01
+119  RTN  24
+120  LBL0  21 00
+121  CF0  16 22 00
+122  CLX  -51
+123  0  00
+124  RTN  24

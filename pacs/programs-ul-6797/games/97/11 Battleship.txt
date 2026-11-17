@@ -1,0 +1,117 @@
+model: 97
+title: Battleship
+source: HP-67/97 Users' Library Solutions: Games, program 11 (book pages 60-63; PDF pages 64-67); key codes are HP-97 (the forms read "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off; DEG; FIX, n = 2.
+# Note: key a seed (10 < X < 100) and A: the torpedoes left (15) pause, then 0.00. Each shot X ENTER Y R/S pauses the distance and stops on the torpedoes left. A direct hit prints (PRTX) 8888888888, the fifth minor hit 7777777777, and a lost game 1111111111; a new game then starts. The difficulty is set by steps 065, 075, 038 and 035-036 (page 60).
+001  *LBLA  21 11
+002  LOG  16 32
+003  FRC  16 44
+004  EEX  -23
+005  2  02
+006  ×  -35
+007  STO3  35 03
+008  INT  16 34
+009  STO1  35 01
+010  LSTX  16 -63
+011  FRC  16 44
+012  EEX  -23
+013  2  02
+014  ×  -35
+015  ABS  16 31
+016  INT  16 34
+017  STO2  35 02
+018  RCL1  36 01
+019  INT  16 34
+020  STO1  35 01
+021  1  01
+022  1  01
+023  1  01
+024  1  01
+025  1  01
+026  1  01
+027  1  01
+028  1  01
+029  1  01
+030  1  01
+031  STO8  35 08
+032  8  08
+033  ×  -35
+034  STO6  35 06
+035  1  01
+036  6  06
+037  STOI  35 46
+038  7  07
+039  STO7  35 07
+040  RCL8  36 08
+041  7  07
+042  ×  -35
+043  STO5  35 05
+044  *LBL2  21 02
+045  DSZI  16 25 46
+046  GTO6  22 06
+047  RCL8  36 08
+048  PRTX  -14
+049  GTO9  22 09
+050  *LBL6  21 06
+051  RCLI  36 46
+052  PSE  16 51
+053  CLX  -51
+054  R/S  51
+055  RCL2  36 02
+056  -  -45
+057  X²  53
+058  X⇄Y  -41
+059  RCL1  36 01
+060  -  -45
+061  X²  53
+062  +  -55
+063  √X  54
+064  PSE  16 51
+065  5  05
+066  X⇄Y  -41
+067  X>Y?  16 -34
+068  GTO2  22 02
+069  1  01
+070  X⇄Y  -41
+071  X≤Y?  16 -35
+072  GTO1  22 01
+073  1  01
+074  ST+0  35 -55 00
+075  4  04
+076  RCL0  36 00
+077  X>Y?  16 -34
+078  GTO3  22 03
+079  ST-7  35 -45 07
+080  RCL7  36 07
+081  ST-1  35 -45 01
+082  ST-2  35 -45 02
+083  RCL1  36 01
+084  X<0?  16 -45
+085  GTO5  22 05
+086  RCL2  36 02
+087  X<0?  16 -45
+088  GTO5  22 05
+089  GTO2  22 02
+090  *LBL5  21 05
+091  RCL7  36 07
+092  2  02
+093  ×  -35
+094  ST+1  35 -55 01
+095  ST+2  35 -55 02
+096  GTO2  22 02
+097  *LBL3  21 03
+098  RCL5  36 05
+099  PRTX  -14
+100  GTO9  22 09
+101  *LBL1  21 01
+102  RCL6  36 06
+103  PRTX  -14
+104  *LBL9  21 09
+105  CLX  -51
+106  STO0  35 00
+107  RCL3  36 03
+108  Pi  16 -24
+109  ×  -35
+110  GTOA  22 11
+111  RTN  24
+112  R/S  51

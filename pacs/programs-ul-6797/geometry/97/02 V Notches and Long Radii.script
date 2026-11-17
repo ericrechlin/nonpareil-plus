@@ -1,0 +1,36 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Geometry, pages 9-10 (PDF pages 13-14), V notch samples 1-2 and long radii samples 1-2, run in order
+# Hand-written for each model (FIX keys differ; print: lines on the 97 only).
+# SET STATUS: FIX, n = 3 (keyed: FIX DSP 3). Print mode MAN, so the tape holds only PRTX output.
+switch: 1 0
+keys: FIX DSP 3
+# Page 9, V notch sample 1: a = 1.500, b = 2.125, c = 1.750, d = 2.800, r1 = .4375, r2 = .875:
+# x = .875, y = .700, alpha = 63.942, beta = 29.901 (B prints all four; beta stays in the display).
+keys: 1.5 ENTER 2.125 ENTER 1.75 ENTER 2.8 A   => 2.800
+keys: .4375 ENTER .875 f A                     => 0.438
+keys: B                                        => 29.901
+print: 0.875 ***
+print: 0.700 ***
+print: 63.942 ***
+print: 29.901 ***
+# Sample 2 (phi = 0): a = 1.500, b = 1.900, c = 1.800, d = 2.900, r1 = .500, r2 = .900:
+# 1111111111 (the special-case flag), x = 1.000, y = .425, alpha = beta = 55.150.
+keys: 1.5 ENTER 1.9 ENTER 1.8 ENTER 2.9 A      => 2.900
+keys: .5 ENTER .9 f A                          => 0.500
+keys: B                                        => 55.150
+print: 1111111111.
+print: 1.000 ***
+print: 0.425 ***
+print: 55.150 ***
+# Page 10, long radii sample 1 (convex): L = 1.000, r = .15625, h = .270: R = 2.8062
+# (the book writes four places: printed in FIX 3 as 2.806, then shown in FIX 4).
+keys: 1 ENTER .15625 ENTER .27 C               => 1.000
+keys: D                                        => 2.806
+print: 2.806 ***
+keys: FIX DSP 4                                => 2.8062
+# Sample 2 (concave): L = 1.300, r = .15625, h = .378: R = 3.4142.
+keys: FIX DSP 3
+keys: 1.3 ENTER .15625 ENTER .378 C            => 1.300
+keys: E                                        => 3.414
+print: 3.414 ***
+keys: FIX DSP 4                                => 3.4142

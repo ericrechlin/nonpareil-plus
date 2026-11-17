@@ -1,0 +1,230 @@
+model: 97
+title: Compass Rule Adjustment
+source: HP-67/97 Users' Library Solutions: COGO-Surveying, program COGO-07 (book pages 38-42; PDF pages 42-46); key codes are HP-97 (the forms read "97 Program Listing I/II"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 4.
+# Note: Angles are entered and shown in DD.MMSS. A three-part program, the part chosen with n f d (1 traverse, 2 closing error and precision ratio, 3 adjusted traverse). Each part stops at its own R/S (steps 002, 102, 154), so A, C and D find the part's own label searching forward from there. At each distance stop the display shows 1.0000-09 (a stand-in for a zero distance); key the distance and R/S. There is no azimuth-to-bearing routine (f a).
+# Labels A and C each occur three times (steps 054, 103, 155 and 066, 110, 163) and D twice (035, 140), as printed: the label search runs forward from the part's stop.
+001  *LBL1  21 01
+002  R/S  51
+003  *LBLc  21 16 13
+004  ABS  16 31
+005  1  01
+006  8  08
+007  0  00
+008  X⇄Y  -41
+009  CHS  -22
+010  HMS+  16 -55
+011  RTN  24
+012  *LBLb  21 16 12
+013  X⇄Y  -41
+014  HMS→  16 36
+015  X⇄Y  -41
+016  ENT↑  -21
+017  ENT↑  -21
+018  2  02
+019  ÷  -24
+020  INT  16 34
+021  RCLA  36 11
+022  ×  -35
+023  X⇄Y  -41
+024  RCLA  36 11
+025  ×  -35
+026  COS  42
+027  R↑  16 -31
+028  ×  -35
+029  -  -45
+030  →HMS  16 35
+031  *LBLB  21 12
+032  0  00
+033  STO5  35 05
+034  +  -55
+035  *LBLD  21 14
+036  HMS→  16 36
+037  RCL5  36 05
+038  +  -55
+039  EEX  -23
+040  CHS  -22
+041  9  09
+042  CF3  16 22 03
+043  R/S  51
+044  F3?  16 23 03
+045  GSB8  23 08
+046  →R  44
+047  ISZI  16 26 46
+048  ISZI  16 26 46
+049  ISZI  16 26 46
+050  GTOi  22 45
+051  *LBLd  21 16 14
+052  STOI  35 46
+053  GTOi  22 45
+054  *LBLA  21 11
+055  CLRG  16 -53
+056  STO2  35 02
+057  R↓  -31
+058  STO1  35 01
+059  1  01
+060  STOI  35 46
+061  1  01
+062  8  08
+063  0  00
+064  STOA  35 11
+065  GTO1  22 01
+066  *LBLC  21 13
+067  RCL2  36 02
+068  -  -45
+069  X⇄Y  -41
+070  RCL1  36 01
+071  -  -45
+072  GTO9  22 09
+073  *LBL4  21 04
+074  DSZI  16 25 46
+075  DSZI  16 25 46
+076  DSZI  16 25 46
+077  *LBL9  21 09
+078  CF1  16 22 01
+079  ST+1  35 -55 01
+080  ABS  16 31
+081  ST+7  35 -55 07
+082  CLX  -51
+083  LSTX  16 -63
+084  X⇄Y  -41
+085  ST+2  35 -55 02
+086  ABS  16 31
+087  ST+8  35 -55 08
+088  CLX  -51
+089  LSTX  16 -63
+090  X⇄Y  -41
+091  →P  34
+092  STO4  35 04
+093  ST+3  35 -55 03
+094  X⇄Y  -41
+095  STO5  35 05
+096  →HMS  16 35
+097  RCL2  36 02
+098  RCL1  36 01
+099  R↑  16 -31
+100  GTOE  22 15
+101  *LBL2  21 02
+102  R/S  51
+103  *LBLA  21 11
+104  CLX  -51
+105  ENT↑  -21
+106  ENT↑  -21
+107  RCL2  36 02
+108  RCL1  36 01
+109  GTO2  22 02
+110  *LBLC  21 13
+111  F1?  16 23 01
+112  GTO2  22 02
+113  SF1  16 21 01
+114  RCL2  36 02
+115  -  -45
+116  ST+2  35 -55 02
+117  STO8  35 08
+118  X⇄Y  -41
+119  RCL1  36 01
+120  -  -45
+121  ST+1  35 -55 01
+122  STO7  35 07
+123  RCL3  36 03
+124  ST÷7  35 -24 07
+125  ST÷8  35 -24 08
+126  R↓  -31
+127  →P  34
+128  ST÷3  35 -24 03
+129  RCL3  36 03
+130  STO9  35 09
+131  R↓  -31
+132  X⇄Y  -41
+133  →HMS  16 35
+134  RCL2  36 02
+135  STO4  35 04
+136  RCL1  36 01
+137  STO3  35 03
+138  R↑  16 -31
+139  GTOE  22 15
+140  *LBLD  21 14
+141  F1?  16 23 01
+142  GTO5  22 05
+143  GTO2  22 02
+144  *LBL5  21 05
+145  CLX  -51
+146  ENT↑  -21
+147  ENT↑  -21
+148  ENT↑  -21
+149  STO6  35 06
+150  RCL9  36 09
+151  R↑  16 -31
+152  GTOE  22 15
+153  *LBL3  21 03
+154  R/S  51
+155  *LBLA  21 11
+156  0  00
+157  STO6  35 06
+158  RCL2  36 02
+159  STO4  35 04
+160  RCL1  36 01
+161  STO3  35 03
+162  GTO3  22 03
+163  *LBLC  21 13
+164  RCL4  36 04
+165  -  -45
+166  X⇄Y  -41
+167  RCL3  36 03
+168  -  -45
+169  GTO7  22 07
+170  *LBL6  21 06
+171  DSZI  16 25 46
+172  DSZI  16 25 46
+173  DSZI  16 25 46
+174  *LBL7  21 07
+175  ST+3  35 -55 03
+176  X⇄Y  -41
+177  ST+4  35 -55 04
+178  STO5  35 05
+179  X⇄Y  -41
+180  →P  34
+181  ENT↑  -21
+182  ENT↑  -21
+183  LSTX  16 -63
+184  X⇄Y  -41
+185  RCL7  36 07
+186  ×  -35
+187  +  -55
+188  ST+1  35 -55 01
+189  RCL8  36 08
+190  R↑  16 -31
+191  ×  -35
+192  RCL5  36 05
+193  +  -55
+194  ST+2  35 -55 02
+195  STO5  35 05
+196  2  02
+197  ÷  -24
+198  RCL2  36 02
+199  -  -45
+200  X⇄Y  -41
+201  ×  -35
+202  ST+6  35 -55 06
+203  RCL5  36 05
+204  LSTX  16 -63
+205  →P  34
+206  X⇄Y  -41
+207  STO5  35 05
+208  →HMS  16 35
+209  RCL2  36 02
+210  RCL1  36 01
+211  R↑  16 -31
+212  *LBLE  21 15
+213  R↓  -31
+214  PRTX  -14
+215  GTOi  22 45
+216  *LBL8  21 08
+217  X⇄Y  -41
+218  R↓  -31
+219  RTN  24
+220  *LBLe  21 16 15
+221  RCL6  36 06
+222  ABS  16 31
+223  PRTX  -14
+224  R/S  51

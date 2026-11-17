@@ -1,0 +1,29 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Industrial Engineering, page 2 (PDF page 6), sample problem: internal rate of return
+# f A shows each Newton iteration on PAUSE (10.56, 14.58, 15.00, 15.00); the steady
+# display after it is checked (the run is blank for over 1.5 s between pauses, so the
+# script waits for it to stop; the emulated 97 takes over 60 s).
+keys: 5 A                      => 0.00
+keys: 55280 CHS R/S            => 1.00
+keys: 4 B                      => 1.00
+keys: 12000 R/S                => 5.00
+keys: 42280 R/S                => 0.00
+keys: f A
+wait: 120
+keys:                          => 15.00
+# page 3 (PDF page 7): present value at 10 % and 20 %, then the internal rate of return
+keys: 4 A                      => 0.00
+keys: 1000 CHS R/S             => 1.00
+keys: 500 R/S                  => 2.00
+keys: 400 R/S                  => 3.00
+keys: 300 R/S                  => 4.00
+keys: 100 R/S                  => 0.00
+keys: 10 f B                   => 78.82
+keys: 20 f B                   => -83.72
+keys: f A
+wait: 120
+keys:                          => 14.49
+# page 4 (PDF page 8): economic payout time (n) for F0 = -300000, i = 8 %, PMT = 75000
+keys: 300000 CHS ENTER         => -300000.00
+keys: 8 ENTER                  => 8.00
+keys: 75000 D                  => 5.01

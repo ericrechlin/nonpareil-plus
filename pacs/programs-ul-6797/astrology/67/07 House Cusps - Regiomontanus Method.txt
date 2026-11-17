@@ -1,0 +1,183 @@
+model: 67
+title: House Cusps - Regiomontanus Method
+source: HP-67/97 Users' Library Solutions: Astrology, program 7 (book pages 31-35; PDF pages 35-39); key codes are HP-67 (the form reads "67 Program Listing", handwritten)
+# SET STATUS: flag 0 on, flags 1-3 off, DEG, FIX 0.
+# Note: run Astro 1, Astro 2 and Astro 3 (programs 1-3) first, then load this program: it uses the registers they leave (the obliquity in B, the latitude in C, the MC right ascension in D, SVP in E).
+# Note: flag 0 on is the tropical zodiac (the default; f a sets it), off is sidereal (f e). A starts the standard cusps, B the 8-fold and C the 12-fold cusps and medians.
+# KEY ENTRY "↑" is ENTER↑ (41) and "R←" is →R (31 72), as the form writes them.
+001  LBL 1  31 25 01
+002  RCL 0  34 00
+003  π  35 73
+004  X=Y?  32 51
+005  P⇄S  31 42
+006  RCL C  34 13
+007  1  01
+008  R←  31 72
+009  STO 4  33 04
+010  ÷  81
+011  RCL B  34 12
+012  1  01
+013  R←  31 72
+014  STO 5  33 05
+015  R↓  35 53
+016  ×  71
+017  STO 6  33 06
+018  3  03
+019  0  00
+020  STO 7  33 07
+021  4  04
+022  5  05
+023  STO 8  33 08
+024  1  01
+025  5  05
+026  7  07
+027  .  83
+028  5  05
+029  STO 9  33 09
+030  0  00
+031  STO 3  33 03
+032  RTN  35 22
+033  g LBL a  32 25 11
+034  SF 0  35 51 00
+035  R/S  84
+036  g LBL e  32 25 15
+037  CF 0  35 61 00
+038  R/S  84
+039  LBL 9  31 25 09
+040  DSP 0  23 00
+041  1  01
+042  2  02
+043  RCL 1  34 01
+044  1  01
+045  +  61
+046  X>Y?  32 81
+047  1  01
+048  STO 1  33 01
+049  RCL 7  34 07
+050  ×  71
+051  6  06
+052  0  00
+053  +  61
+054  STO 3  33 03
+055  GTO 2  22 02
+056  LBL 7  31 25 07
+057  DSP 1  23 01
+058  1  01
+059  2  02
+060  .  83
+061  5  05
+062  RCL 1  34 01
+063  .  83
+064  5  05
+065  +  61
+066  X>Y?  32 81
+067  1  01
+068  STO 1  33 01
+069  RCL 7  34 07
+070  ×  71
+071  RCL 8  34 08
+072  +  61
+073  STO 3  33 03
+074  GTO 2  22 02
+075  LBL 8  31 25 08
+076  DSP 1  23 01
+077  .  83
+078  5  05
+079  RCL 1  34 01
+080  .  83
+081  5  05
+082  -  51
+083  X≠Y?  32 61
+084  GTO 6  22 06
+085  8  08
+086  .  83
+087  5  05
+088  LBL 6  31 25 06
+089  STO 1  33 01
+090  RCL 8  34 08
+091  CHS  42
+092  ×  71
+093  RCL 9  34 09
+094  +  61
+095  STO 3  33 03
+096  GTO 2  22 02
+097  LBL A  31 25 11
+098  GSB 1  31 22 01
+099  DSP 0  23 00
+100  1  01
+101  0  00
+102  STO 1  33 01
+103  9  09
+104  STO I  35 33
+105  GTO 2  22 02
+106  LBL B  31 25 12
+107  GSB 1  31 22 01
+108  DSP 1  23 01
+109  3  03
+110  .  83
+111  5  05
+112  STO 1  33 01
+113  8  08
+114  STO I  35 33
+115  GTO 2  22 02
+116  LBL C  31 25 13
+117  GSB 1  31 22 01
+118  DSP 1  23 01
+119  1  01
+120  0  00
+121  .  83
+122  5  05
+123  STO 1  33 01
+124  7  07
+125  STO I  35 33
+126  LBL 2  31 25 02
+127  RCL 3  34 03
+128  RCL D  34 14
+129  +  61
+130  1  01
+131  R←  31 72
+132  RCL 5  34 05
+133  ×  71
+134  RCL 3  34 03
+135  SIN  31 62
+136  RCL 6  34 06
+137  ×  71
+138  -  51
+139  →P  32 72
+140  R↓  35 53
+141  RCL E  34 15
+142  F? 0  35 71 00
+143  CL X  44
+144  +  61
+145  3  03
+146  6  06
+147  0  00
+148  +  61
+149  LST X  35 82
+150  ÷  81
+151  LST X  35 82
+152  X⇄Y  35 52
+153  FRAC  32 83
+154  ×  71
+155  RCL 1  34 01
+156  R/S  84
+157  R↓  35 53
+158  →HMS  32 74
+159  DSP 4  23 04
+160  R/S  84
+161  ↑  41
+162  ↑  41
+163  RCL 7  34 07
+164  ÷  81
+165  INT  31 83
+166  1  01
+167  +  61
+168  R/S  84
+169  1  01
+170  -  51
+171  RCL 7  34 07
+172  ×  71
+173  -  51
+174  R/S  84
+175  GTO (i)  22 24
+176  R/S  84

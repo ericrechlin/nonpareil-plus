@@ -1,0 +1,231 @@
+model: 67
+title: Astrological Horoscope Construction
+source: HP-67/97 Users' Library Solutions: Astrology, program 11 (book pages 51-57; PDF pages 55-61); key codes are HP-67 (the form reads "67 Program Listing", typed)
+# SET STATUS: flags not marked, DEG, FIX (n not given).
+# Note: the program needs its data card (page 54): A = 2415020, B = .065709822, C = 18.64606555, D = 1.002737812, E = 1720982, I = 360, R5 = 365.25, R6 = 30.6001, R1 = 0.397881203 (sin of the 1950 obliquity), R2 = 0.917436945 (its cosine). Key them in before use.
+# Note: A takes the date MM.DDYYYY in T, the time plus time zone HH.MMSS in Z, the longitude in Y and the latitude in X (DD.MMSS); it shows the RAMC and the MC (PRTX pauses on the 67) and stops on the ascendant, in degrees. B (only after A) gives the vertex. D and E (noon or midnight ephemeris) interpolate the planets' places.
+# The typed KEY ENTRY "X" (multiply, KEY CODE 71) is written ×; "X<Y?" at 096 and 174 is kept as typed (KEY CODE 32 71 is x≤y).
+001  *LBL A  31 25 11
+002  CF 1  35 61 01
+003  CF 0  35 61 00
+004  HMS→  31 74
+005  STO3  33 03
+006  R ↓  35 53
+007  HMS→  31 74
+008  STO4  33 04
+009  R ↓  35 53
+010  HMS→  31 74
+011  STO 0  33 00
+012  R ↓  35 53
+013  ENT  41
+014  INT  31 83
+015  STO7  33 07
+016  -  51
+017  EEX  43
+018  2  02
+019  ×  71
+020  ENT  41
+021  INT  31 83
+022  STO8  33 08
+023  -  51
+024  EEX  43
+025  4  04
+026  ×  71
+027  STO9  33 09
+028  RCL7  34 07
+029  1  01
+030  +  61
+031  ENT  41
+032  1/x  35 62
+033  .  83
+034  7  07
+035  +  61
+036  CHS  42
+037  INT  31 83
+038  STO+9  33 61 09
+039  1  01
+040  2  02
+041  ×  71
+042  -  51
+043  RCL6  34 06
+044  ×  71
+045  INT  31 83
+046  RCL9  34 09
+047  RCL5  34 05
+048  ×  71
+049  INT  31 83
+050  +  61
+051  RCL8  34 08
+052  +  61
+053  RCL E  34 15
+054  +  61
+055  RCLA  34 11
+056  -  51
+057  RCLB  34 12
+058  ×  71
+059  2  02
+060  4  04
+061  STO8  33 08
+062  ÷  81
+063  FRC  32 83
+064  RCL8  34 08
+065  ×  71
+066  RCLC  34 13
+067  +  61
+068  RCL 0  34 00
+069  ENT  41
+070  ENT  41
+071  RCL 8  34 08
+072  ÷  81
+073  STO 0  33 00
+074  R ↓  35 53
+075  RCLD  34 14
+076  ×  71
+077  +  61
+078  1  01
+079  5  05
+080  ×  71
+081  RCL4  34 04
+082  -  51
+083  GSB9  31 22 09
+084  R ↓  35 53
+085  STO9  33 09
+086  PRTX  31 84
+087  TAN  31 64
+088  RCL 9  34 09
+089  2  02
+090  7  07
+091  0  00
+092  X≤Y?  32 71
+093  SF2  35 51 02
+094  3  03
+095  ÷  81
+096  X<Y?  32 71  # KEY ENTRY typed "X<Y?" (no bar under <); KEY CODE 32 71 is g x≤y, as at step 092
+097  F3?  35 71 03
+098  R ↓  35 53
+099  R ↓  35 53
+100  RCL2  34 02
+101  F2?  35 71 02
+102  GTO8  22 08
+103  F3?  35 71 03
+104  GTOa  22 31 11
+105  GTO1  22 01
+106  *LBL7  31 25 07
+107  F0?  35 71 00
+108  RTN  35 22
+109  9  09
+110  0  00
+111  +  61
+112  GSB9  31 22 09
+113  R ↓  35 53
+114  R/S  84
+115  *LBLC  31 25 13
+116  F1?  35 71 01
+117  GTO7  22 07
+118  SF1  35 51 01
+119  RCL9  34 09
+120  COS  31 63
+121  RCL3  34 03
+122  COS  31 63
+123  ×  71
+124  STO4  33 04
+125  RCL3  34 03
+126  COS  31 63
+127  RCL9  34 09
+128  SIN  31 62
+129  RCL2  34 02
+130  ×  71
+131  STO7  33 07
+132  ×  71
+133  RCL3  34 03
+134  SIN  31 62
+135  RCL1  34 01
+136  ×  71
+137  +  61
+138  RCL4  34 04
+139  X<0?  31 71  # KEY ENTRY printed with a hollow "<" (the typeface), as at 142
+140  GTO1  22 01
+141  X↔Y  35 52
+142  X<0?  31 71
+143  GTO2  22 02
+144  X↔Y  35 52
+145  *LBLa  32 25 11
+146  GSB4  31 22 04
+147  GSB3  31 22 03
+148  *LBL1  31 25 01
+149  GSB4  31 22 04
+150  1  01
+151  8  08
+152  0  00
+153  +  61
+154  GTO3  22 03
+155  *LBL2  31 25 02
+156  X↔Y  35 52
+157  *LBL8  31 25 08
+158  GSB4  31 22 04
+159  RCL I  35 34
+160  +  61
+161  GTO3  22 03
+162  *LBL4  31 25 04
+163  ÷  81
+164  TAN⁻¹  32 64
+165  RTN  35 22
+166  *LBL3  31 25 03
+167  F1?  35 71 01
+168  GTO7  22 07
+169  PRTX  31 84
+170  GTOC  22 13
+171  *LBLD  31 25 14
+172  RCL0  34 00
+173  1  01
+174  X<Y?  32 71  # KEY ENTRY typed "X<Y?"; KEY CODE 32 71 is g x≤y (as at 092, 096)
+175  GTO 0  22 00
+176  X↔Y  35 52
+177  X>0?  31 81
+178  GTO6  22 06
+179  X↔Y  35 52
+180  CHS  42
+181  *LBL0  31 25 00
+182  PRTX  31 84
+183  STO-0  33 51 00
+184  *LBL6  31 25 06
+185  R/S  84
+186  HMS→  31 74
+187  X↔Y  35 52
+188  HMS→  31 74
+189  -  51
+190  LSTX  35 82
+191  X↔Y  35 52
+192  RCL0  34 00
+193  ×  71
+194  +  61
+195  GTO6  22 06
+196  *LBLE  31 25 15
+197  .  83
+198  5  05
+199  STO+0  33 61 00
+200  GTOD  22 14
+201  *LBL9  31 25 09
+202  RCL I  35 34
+203  X >Y?  32 81
+204  RTN  35 22
+205  -  51
+206  GTO9  22 09
+207  *LBLB  31 25 12
+208  SF0  35 51 00
+209  RCL9  34 09
+210  COS  31 63
+211  RCL1  34 01
+212  RCL3  34 03
+213  TAN  31 64
+214  ÷  81
+215  RCL7  34 07
+216  -  51
+217  X<0?  31 71
+218  GTO5  22 05
+219  GTO1  22 01
+220  *LBL5  31 25 05
+221  X↔Y  35 52
+222  X<0?  31 71
+223  GTO4  22 04
+224  GTO8  22 08

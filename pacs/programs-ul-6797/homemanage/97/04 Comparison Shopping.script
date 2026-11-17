@@ -1,0 +1,16 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Home Management, page 20 (PDF page 24), sample problem: ketchup 1 $.85 16.5 oz, ketchup 2 $.69 14.75 oz, catsup $.78 16.0 oz
+# The book shows no output for the entries (B shows the item number, "Item Ent.").
+keys: A
+keys: .85 ENTER 16.5 B
+wait: 1
+keys: .69 ENTER 14.75 B
+wait: 1
+keys: .78 ENTER 16.0 B
+wait: 1
+keys: C                        => 14.75
+keys: R/S                      => 0.69
+# Printed error: the book shows 0.468 for the price/weight; 0.69 / 14.75 = 0.04678, which
+# DSP 4 shows as 0.0468. Kept as printed.
+# Settled: the book shows 0.468; 0.69 / 14.75 = 0.04678, which DSP 4 shows as 0.0468.
+keys: R/S                      => 0.0468

@@ -1,0 +1,126 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Games, pages 46-48 (PDF pages 50-52), sample problem: one rubber of eight hands (hands 1-4 complete it, hands 5-8 leave it unfinished), the individual scores of players 1-4 and their review
+# Hand-written for the 97: the -x- outputs (*** in the book) are printed
+# and checked with print: (printer in MAN); FIX 5 is keyed FIX DSP 5.
+# The cards are changed between runs (load:, registers kept). Keying a
+# listing in (CLEAR PRGM) sets FIX 2 and clears the flags; a card read sets
+# the status recorded on the card (FIX 5, flags off), so FIX 5 is keyed
+# again after each load. After a hand
+# with a side vulnerable the display alternates in a PSE loop (not steady):
+# the script lets it run, and R/S stops it before the next hand.
+# SET STATUS: FIX 5 (keyed: FIX DSP 5).
+switch: 1 0                    # print mode MAN: only -x- (PRTX) prints
+keys: FIX DSP 5                => 0.00000
+# Card 1: initialize (f a).
+keys: f A                      => 0.00000
+load: 09b Electronic Contract Bridge Score Pad (card 2).txt
+keys: FIX DSP 5
+# Hand 1: "they" 3 spades, not doubled, no honors, made 4: above 30 (-x-), below 90.
+keys: 3 CHS B                  => 22222.22222
+keys: R/S                      => 33333.33333
+keys: R/S                      => 44444.44444
+keys: 4 R/S
+wait: 6
+keys:                          => 0.00090
+print: 0.00030 ***
+# Hand 2: "we" 5 clubs, honors 100, down 1: above "we" 100, "they" 80; below "they" 90.
+keys: 5 A                      => 22222.22222
+keys: R/S                      => 33333.33333
+keys: 100 R/S                  => 44444.44444
+keys: 1 CHS R/S
+wait: 6
+keys:                          => 0.00090
+print: 100.00080 ***
+# Hand 3: "we" 3 notrump doubled, made 3: above "we" 350, "they" 170; then
+# 0.00000 / 11111.11111 alternate ("we" vulnerable).
+keys: 3 C                      => 22222.22222
+keys: 1 R/S                    => 33333.33333
+keys: R/S                      => 44444.44444
+keys: 3 R/S
+wait: 10
+print: 350.00170 ***
+# Hand 4: "we" 6 hearts redoubled, honors 150, made 6: rubber complete.
+keys: R/S
+keys: 6 B                      => 22222.22222
+keys: 2 R/S                    => 33333.33333
+keys: 150 R/S                  => 44444.44444
+keys: 6 R/S
+wait: 6
+keys:                          => 99999.99999
+load: 09a Electronic Contract Bridge Score Pad (card 1).txt
+keys: FIX DSP 5
+keys: A                        => 2720.00170
+# Individual scores: W 1, N 2, E 3, S 4.
+keys: 1 ENTER 2 ENTER 3 ENTER 4 E
+wait: 5
+keys:                          => 0.00000
+load: 09b Electronic Contract Bridge Score Pad (card 2).txt
+keys: FIX DSP 5
+# Hand 5: "we" 5 diamonds doubled, down 2: above "they" 300; nothing below.
+keys: 5 A                      => 22222.22222
+keys: 1 R/S                    => 33333.33333
+keys: R/S                      => 44444.44444
+keys: 2 CHS R/S
+wait: 6
+keys:                          => 0.00000
+print: 0.00300 ***
+# Hand 6: "they" 2 hearts, made 3: above "they" 330; below "they" 60.
+keys: 2 CHS B                  => 22222.22222
+keys: R/S                      => 33333.33333
+keys: R/S                      => 44444.44444
+keys: 3 R/S
+wait: 6
+keys:                          => 0.00060
+print: 0.00330 ***
+# Hand 7: "they" 4 clubs, made 5: above "they" 490; then 0.00000 /
+# 22222.22222 alternate ("they" vulnerable).
+keys: 4 CHS A                  => 22222.22222
+keys: R/S                      => 33333.33333
+keys: R/S                      => 44444.44444
+keys: 5 R/S
+wait: 10
+print: 0.00490 ***
+# Hand 8: "we" 3 spades, made 3: above "they" 490; then 90.00000 /
+# 22222.22222 alternate.
+keys: R/S
+keys: 3 B                      => 22222.22222
+keys: R/S                      => 33333.33333
+keys: R/S                      => 44444.44444
+keys: 3 R/S
+wait: 10
+print: 0.00490 ***
+# Unfinished rubber and partial game (the book's R/S stops the loop on its
+# 22222.22222 phase; the stop phase depends on timing and is not checked).
+keys: R/S
+load: 09a Electronic Contract Bridge Score Pad (card 1).txt
+keys: FIX DSP 5
+keys: A                        => 140.00790
+# Individual scores: W 4, N 2, E 3, S 1.
+keys: 4 ENTER 2 ENTER 3 ENTER 1 E
+wait: 5
+keys:                          => 0.00000
+# B shows each player's score NN000ZZZZ (players 1-4: 310, 2860, 960, 3510;
+# 5-20: none), printed by -x-, and stops on 20.
+keys: B
+wait: 120
+keys:                          => 20.
+print: 100000310. ***
+print: 200002860. ***
+print: 300000960. ***
+print: 400003510. ***
+print: 500000000. ***
+print: 600000000. ***
+print: 700000000. ***
+print: 800000000. ***
+print: 900000000. ***
+print: 1000000000. ***
+print: 1100000000. ***
+print: 1200000000. ***
+print: 1300000000. ***
+print: 1400000000. ***
+print: 1500000000. ***
+print: 1600000000. ***
+print: 1700000000. ***
+print: 1800000000. ***
+print: 1900000000. ***
+print: 2000000000. ***

@@ -1,0 +1,24 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Pulmonary, page 55 (PDF page 61), sample problem (all three ways)
+# Hand-written for each model (print: lines on the 97 only).
+# Print mode MAN (switch 1 position 0), so the tape holds only the program's PRTX output.
+switch: 1 0
+# VCO2 266, VO2 280: RQ; C stores both (shows the stored PaCO2, none yet);
+# PaCO2 45: alveolar minute volume; VE 7: VD/VT.
+keys: 266 A
+keys: 280 B                              => 0.95
+print: 0.95 ***
+keys: C 45 D                             => 5.10
+print: 5.10 ***
+keys: 7 E                                => 0.27
+print: 0.27 ***
+# Or: VO2 280 and RQ .95 (C calculates the VCO2).
+keys: 280 B .95 C 45 D                   => 5.10
+print: 5.10 ***
+keys: 7 E                                => 0.27
+print: 0.27 ***
+# Or, RQ not desired: VCO2 266, PaCO2 45, VE 7.
+keys: 266 A 45 D                         => 5.10
+print: 5.10 ***
+keys: 7 E                                => 0.27
+print: 0.27 ***

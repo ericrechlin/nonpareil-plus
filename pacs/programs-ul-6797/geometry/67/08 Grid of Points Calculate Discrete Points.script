@@ -1,0 +1,37 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Geometry, page 43 (PDF page 47), the example: theta1 = 0, H1 = 10; theta2 = 90, H2 = 20; X11 = Y11 = 0; the four points of the table
+# Hand-written for each model: FIX n is f DSP DSP n on the 67; no printer (PRTX is f -x-,
+# a pause of about 5 s), so only the steady display is checked, and "wait: 6" lets the
+# last pause end before the next keys (a key pressed during a pause is lost).
+# SET STATUS: FIX, n = 4 (keyed: f DSP DSP 4).
+keys: f DSP DSP 4
+keys: 0 ENTER 10 A                               => 1.0000
+wait: 6
+keys: 90 ENTER 20 B                              => 2.0000
+wait: 6
+keys: 0 ENTER 0 C                                => 3.0000
+wait: 6
+# Manual mode: i ENTER j D shows x_ij, R/S shows y_ij (page 43: 1 ENTER 2 D -> 10.0000, R/S -> 0.0000).
+keys: 1 ENTER 1 D                                => 0.0000
+wait: 6
+keys: R/S                                        => 0.0000
+wait: 6
+keys: 1 ENTER 2 D                                => 10.0000
+wait: 6
+keys: R/S                                        => 0.0000
+wait: 6
+keys: 2 ENTER 1 D                                => 0.0000
+wait: 6
+keys: R/S                                        => 20.0000
+wait: 6
+keys: 1 CHS ENTER 3 D                            => 20.0000
+wait: 6
+keys: R/S                                        => -40.0000
+wait: 6
+# Auto mode (E, page 44 step 6): D prints x_ij and shows y_ij.
+keys: E                                          => 1.0000
+wait: 6
+keys: 1 ENTER 2 D                                => 0.0000
+wait: 6
+keys: 1 CHS ENTER 3 D                            => -40.0000
+wait: 6

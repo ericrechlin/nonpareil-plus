@@ -1,0 +1,89 @@
+model: 97
+title: Fick Cardiac Output
+source: HP-67/97 Users' Library Solutions: Cardiac, program 4 (book pages 20-23; PDF pages 24-27); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing, one page)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLa  21 16 11
+002  RCL4  36 04
+003  R/S  51
+004  *LBLA  21 11
+005  STO4  35 04
+006  RCL3  36 03
+007  RTN  24
+008  *LBLB  21 12
+009  STO3  35 03
+010  RCL2  36 02
+011  RTN  24
+012  *LBLC  21 13
+013  INT  16 34
+014  ENT↑  -21
+015  ENT↑  -21
+016  RCL2  36 02
+017  FRC  16 44
+018  +  -55
+019  STO2  35 02
+020  CLX  -51
+021  RCL4  36 04
+022  RCL3  36 03
+023  -  -45
+024  ÷  -24
+025  1  01
+026  0  00
+027  ÷  -24
+028  STO1  35 01
+029  EEX  -23
+030  2  02
+031  ×  -35
+032  INT  16 34
+033  RCL7  36 07
+034  FRC  16 44
+035  +  -55
+036  STO7  35 07
+037  RCL1  36 01
+038  PRTX  -14
+039  RTN  24
+040  RCL7  36 07
+041  FRC  16 44
+042  EEX  -23
+043  2  02
+044  ×  -35
+045  R/S  51
+046  *LBLD  21 14
+047  STO8  35 08
+048  EEX  -23
+049  2  02
+050  ÷  -24
+051  RCL7  36 07
+052  INT  16 34
+053  +  -55
+054  STO7  35 07
+055  EEX  -23
+056  2  02
+057  ÷  -24
+058  RCL8  36 08
+059  ÷  -24
+060  PRTX  -14
+061  RTN  24
+062  *LBLE  21 15
+063  RCL7  36 07
+064  X⇄Y  -41
+065  ÷  -24
+066  1  01
+067  0  00
+068  ×  -35
+069  STO1  35 01
+070  PRTX  -14
+071  RTN  24
+072  *LBL1  21 01
+073  RCL7  36 07
+074  FRC  16 44
+075  EEX  -23
+076  2  02
+077  ×  -35
+078  ÷  -24
+079  CHS  -22
+080  PRTX  -14
+081  R/S  51
+082  RCL1  36 01
+083  PRTX  -14
+084  R/S  51
+085  GTO1  22 01

@@ -1,0 +1,62 @@
+model: 97
+title: Heat Transfer Through Composite Cylinders and Walls
+source: HP-67/97 Users' Library Solutions: Energy Conservation, program 4 (book pages 18-22; PDF pages 24-28); key codes are HP-97 (the form reads "97 Program Listing I")
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: labels A, D and E each occur twice: the first A (cylinders) or D/E (walls) after RTN initializes, the next A, D or E adds a term.
+# Note: press RTN before a new calculation (the user instructions' "RTN=START").
+001  *LBLA  21 11
+002  Pi  16 -24
+003  STO6  35 06
+004  CLX  -51
+005  STO8  35 08
+006  R↓  -31
+007  X⇄Y  -41
+008  STO7  35 07
+009  X⇄Y  -41
+010  GTOA  22 11
+011  *LBL1  21 01
+012  RTN  24
+013  *LBLA  21 11
+014  ×  -35
+015  1/X  52
+016  ST+8  35 -55 08
+017  RTN  24
+018  *LBLB  21 12
+019  1/X  52
+020  X⇄Y  -41
+021  RCL7  36 07
+022  X⇄Y  -41
+023  STO7  35 07
+024  ÷  -24
+025  LN  32
+026  ×  -35
+027  2  02
+028  ÷  -24
+029  ST-8  35 -45 08
+030  GTO1  22 01
+031  *LBLC  21 13
+032  RCL8  36 08
+033  1/X  52
+034  RCL6  36 06
+035  ×  -35
+036  STO4  35 04
+037  RTN  24
+038  *LBLD  21 14
+039  1  01
+040  X⇄Y  -41
+041  *LBLE  21 15
+042  1  01
+043  STO6  35 06
+044  CLX  -51
+045  STO8  35 08
+046  R↓  -31
+047  GTOE  22 15
+048  *LBL2  21 02
+049  RTN  24
+050  *LBLE  21 15
+051  X⇄Y  -41
+052  ÷  -24
+053  *LBLD  21 14
+054  1/X  52
+055  ST+8  35 -55 08
+056  GTO2  22 02

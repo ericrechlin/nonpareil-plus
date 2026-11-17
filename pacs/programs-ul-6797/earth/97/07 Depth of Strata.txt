@@ -1,0 +1,103 @@
+model: 97
+title: Depth of Strata
+source: HP-67/97 Users' Library Solutions: Earth Sciences, program 7 (book pages 25-28; PDF pages 31-34); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# Note: angles are entered as DD.MMSS. Step 095 is printed GTO D (22 14), kept as printed: E (d5) then
+# Note: runs D again, which stores the stack over R1-R4, so E does not give d5 = S (tan d cos s sin a - sin s);
+# Note: GTO 2 (22 02) there would (flag 1 clear at LBL 2 gives the minus sign). The book's example uses D only.
+001  *LBLA  21 11
+002  CLRG  16 -53
+003  STO2  35 02
+004  R↓  -31
+005  STO1  35 01
+006  GSB0  23 00
+007  PRTX  -14
+008  RTN  24
+009  *LBL0  21 00
+010  SF1  16 21 01
+011  RCL2  36 02
+012  HMS→  16 36
+013  TAN  43
+014  STO5  35 05
+015  RCL3  36 03
+016  HMS→  16 36
+017  ENT↑  -21
+018  SIN  41
+019  STO6  35 06
+020  R↓  -31
+021  COS  42
+022  STO7  35 07
+023  RCL4  36 04
+024  HMS→  16 36
+025  SIN  41
+026  STO8  35 08
+027  RCL1  36 01
+028  RCL5  36 05
+029  ×  -35
+030  RTN  24
+031  *LBLB  21 12
+032  CLRG  16 -53
+033  STO3  35 03
+034  R↓  -31
+035  STO2  35 02
+036  R↓  -31
+037  STO1  35 01
+038  GSB0  23 00
+039  *LBL1  21 01
+040  RCL5  36 05
+041  RCL7  36 07
+042  ×  -35
+043  RCL6  36 06
+044  F1?  16 23 01
+045  CHS  -22
+046  +  -55
+047  RCL1  36 01
+048  ×  -35
+049  PRTX  -14
+050  RTN  24
+051  *LBLC  21 13
+052  CLRG  16 -53
+053  STO3  35 03
+054  R↓  -31
+055  STO2  35 02
+056  R↓  -31
+057  STO1  35 01
+058  GSB0  23 00
+059  CF1  16 22 01
+060  GTO1  22 01
+061  *LBLD  21 14
+062  STO4  35 04
+063  R↓  -31
+064  STO3  35 03
+065  R↓  -31
+066  STO2  35 02
+067  R↓  -31
+068  STO1  35 01
+069  GSB0  23 00
+070  *LBL2  21 02
+071  RCL5  36 05
+072  RCL7  36 07
+073  ×  -35
+074  RCL8  36 08
+075  ×  -35
+076  RCL6  36 06
+077  CHS  -22
+078  F1?  16 23 01
+079  CHS  -22
+080  +  -55
+081  RCL1  36 01
+082  ×  -35
+083  PRTX  -14
+084  RTN  24
+085  *LBLE  21 15
+086  STO4  35 04
+087  R↓  -31
+088  STO3  35 03
+089  R↓  -31
+090  STO2  35 02
+091  R↓  -31
+092  STO1  35 01
+093  GSB0  23 00
+094  CF1  16 22 01
+095  GTOD  22 14  # printed GTO D (22 14) in both columns; see the Note above
+096  R/S  51

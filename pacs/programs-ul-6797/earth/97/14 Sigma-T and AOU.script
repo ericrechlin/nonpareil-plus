@@ -1,0 +1,31 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Earth Sciences, page 59 (PDF page 65), solution: seawater at 27.65 C, salinity 34.055 per mil, dissolved oxygen 2 ml/l
+# The printer is set to MAN so the tape holds only the program's PRTX output (LBL 9, print mode on).
+switch: 1 0
+# SET STATUS: FIX 4 (keyed: FIX DSP 4).
+keys: FIX DSP 4                => 0.0000
+# The data card (User Instructions step 1, page 60), keyed: R0-R9 and I, then the secondary registers through P⇄S (f CLx on the 97, code 16 -51).
+keys: 2.04742 CHS EEX 6 CHS STO 0 2.06066 EEX 4 CHS STO 1 1.23382 CHS EEX 2 CHS STO 2 9.92488 EEX 2 CHS STO 3
+keys: 5.60566 EEX 8 CHS STO 4 6.633 CHS EEX 6 CHS STO 5 5.40236 EEX 8 CHS STO 6 2.88542 CHS EEX 6 CHS STO 7
+keys: 2.71588 EEX 4 CHS STO 8 5.92851 CHS EEX 3 CHS STO 9 89.31 STO I
+keys: f CLx
+keys: 4.31145 EEX 5 CHS STO 0 8.04296 EEX 1 CHS STO 1 1.14 CHS EEX 2 CHS STO 2 1.734292 CHS EEX 2 STO 3
+keys: 2.496339 EEX 2 STO 4 1.433483 EEX 2 STO 5 2.18492 CHS EEX 1 STO 6 3.3096 CHS EEX 2 CHS STO 7
+keys: 1.4259 EEX 2 CHS STO 8 1.7 CHS EEX 3 CHS STO 9
+keys: f CLx
+keys: f A                      => 1.0000
+keys: 27.65 A                  => 27.6500
+print: 27.6500 ***
+keys: 34.055 B                 => 34.0550
+print: 34.0550 ***
+# sigma-t, sigma-g (specific gravity), rho (g/ml)
+keys: D                        => 21.8305
+print: 21.8305 ***
+keys: R/S                      => 21.8049
+print: 21.8049 ***
+keys: R/S                      => 1.0218
+print: 1.0218 ***
+# DO 2 ml/l (printed), then AOU (ug-at/l)
+keys: 2 C                      => 227.3250
+print: 2.0000 ***
+print: 227.3250 ***

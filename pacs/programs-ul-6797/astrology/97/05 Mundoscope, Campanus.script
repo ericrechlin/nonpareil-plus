@@ -1,0 +1,65 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Astrology, program 5, page 22 (PDF page 26), sample problem: 0148 hours GMT on April 20, 1976, latitude 37N20, longitude 121W55, Zmc = 15 Cancer 00 = 105°00'00"; user instructions page 23 (PDF page 27)
+# Hand-written for each model: the SET STATUS flags are set with the model's own keys.
+# "Note: Astro 1, Astro 2, & Astro 3 were executed prior to the Campanus Mundoscope"
+# (epsilon = 23°26'26", phi = 37N20, alpha MC = 7h33m27s "will approximate these results"):
+# they are loaded and run on their examples (pages 2, 7, 12), each program loaded with the
+# registers kept (load:, as reading its card does). Astro 3 is run without the geocentric
+# latitude (B, no R/S): phi = 37N20, as the note gives it.
+load: 01 Astro 1 - Mean Obliquity of the Ecliptic and Greenwich Sidereal Time.txt
+keys: DSP 4                    => 0.0000   # Astro 1 SET STATUS FIX 4
+keys: 4.201976 A               => 27869.0000
+keys: 1.48 B                   => 23.2633
+load: 02 Astro 2 - Moon's Ascending Node, Nutation, and SVP.txt
+# Astro 2's SET STATUS: FIX 4, flag 2 on (f SF 2; #nn: key code).
+keys: DSP 4
+keys: f #21 2
+keys: A                        => 223.2603
+keys: f E                      => 23.2626
+load: 03 Astro 3 - Local Sidereal Time, Geocentric Latitude, MC and Ascendant.txt
+# Astro 3's SET STATUS: n = 4, flags 0 and 2 on (f SF 0, f SF 2).
+keys: DSP 4
+keys: f #21 0
+keys: f #21 2
+keys: 121.55 CHS A             => 7.3327
+keys: 37.20 B                  => 37.2000
+load: 05 Mundoscope, Campanus.txt
+# The card's SET STATUS: FIX 4, flags 0 and 1 on (f SF 0, f SF 1).
+keys: DSP 4
+keys: f #21 0
+keys: f #21 1
+# Step 6: Zmc = 15 Cancer (sign 4): deg-in-sign ENTER sign f C, 105°.
+keys: 15 ENTER 4 f C           => 105.0000
+# Step 8A, counterclockwise (default): delta ENTER alpha (hours) A; R/S sign; R/S deg-in-sign.
+# Sun: 25°41'04" = 25 Aries 41'04".
+keys: 11.3042 ENTER 1.5204 A   => 25.4104
+keys: R/S                      => 1.0000
+keys: R/S                      => 25.4104
+# Moon: 277°36'33" = 7 Capricorn 36'33".
+keys: 17.5338 CHS ENTER 19.0406 A => 277.3633
+keys: R/S                      => 10.0000
+keys: R/S                      => 7.3633
+# Mercury: 43°23'21" = 13 Taurus 23'21".
+keys: 19.1023 ENTER 2.5935 A   => 43.2321
+keys: R/S                      => 2.0000
+keys: R/S                      => 13.2321
+# Step 7: clockwise output (D only clears flag 0; X is unchanged).
+keys: D                        => 13.2321
+# Sun: 184°18'56" = 4 Libra 18'56".
+keys: 11.3042 ENTER 1.5204 A   => 184.1856
+keys: R/S                      => 7.0000
+keys: R/S                      => 4.1856
+# Moon: 292°23'27" = 22 Capricorn 23'27".
+keys: 17.5338 CHS ENTER 19.0406 A => 292.2327
+keys: R/S                      => 10.0000
+keys: R/S                      => 22.2327
+# Mercury: 166°36'39" = 16 Virgo 36'39".
+keys: 19.1023 ENTER 2.5935 A   => 166.3639
+keys: R/S                      => 6.0000
+keys: R/S                      => 16.3639
+# Back to counterclockwise (B), and the same bodies from the table's ecliptic coordinates
+# (step 8C: beta ENTER lambda E).
+keys: B                        => 16.3639
+keys: 0 ENTER 30.0641 E        => 25.4104
+keys: 4.4202 ENTER 285.1659 E  => 277.3633
+keys: 2.0412 ENTER 47.5808 E   => 43.2321

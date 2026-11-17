@@ -1,0 +1,55 @@
+model: 97
+title: Physiologic Shunt and Fick
+source: HP-67/97 Users' Library Solutions: Pulmonary, program 13 (book pages 63-66; PDF pages 69-72); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLA  21 11
+002  STO1  35 01
+003  RCL4  36 04
+004  RTN  24
+005  *LBLB  21 12
+006  STO4  35 04
+007  RCL3  36 03
+008  RTN  24
+009  *LBLC  21 13
+010  STO3  35 03
+011  RCL2  36 02
+012  RTN  24
+013  *LBLD  21 14
+014  INT  16 34
+015  RCL2  36 02
+016  FRC  16 44
+017  +  -55
+018  STO2  35 02
+019  RCL4  36 04
+020  RCL3  36 03
+021  -  -45
+022  ÷  -24
+023  1  01
+024  0  00
+025  ÷  -24
+026  STO8  35 08
+027  EEX  -23
+028  2  02
+029  ×  -35
+030  INT  16 34
+031  RCL7  36 07
+032  FRC  16 44
+033  +  -55
+034  STO7  35 07
+035  RCL8  36 08
+036  PRTX  -14
+037  RTN  24
+038  *LBLE  21 15
+039  RCL1  36 01
+040  RCL4  36 04
+041  -  -45
+042  RCL1  36 01
+043  RCL3  36 03
+044  -  -45
+045  ÷  -24
+046  EEX  -23
+047  2  02
+048  ×  -35
+049  PRTX  -14
+050  RTN  24
+051  R/S  51

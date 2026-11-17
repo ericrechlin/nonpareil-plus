@@ -1,0 +1,50 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: EE (Lab), page 10 (PDF page 14), sample problems (1)-(9)
+# The form's SET STATUS has flags 2 and 3 on: flag 2 is never tested, and flag 3 is set by each keyed entry, so the power-on state runs the examples.
+# (1) 250 pF and 5 uH: resonant frequency in Hz and kHz.
+keys: E
+keys: 250 f B
+keys: 5 f E
+keys: A                        => 4501581.58
+keys: B                        => 4501.582
+# (2) 100 pF with a reactance of 100 ohms.
+keys: E
+keys: 100 C
+keys: 100 f B
+keys: A                        => 15915494.31
+keys: B                        => 15915.494
+# (3) .02 H with a reactance of 16 ohms.
+keys: E
+keys: 16 D
+keys: .02 f C
+keys: A                        => 127.32
+# (4) reactance of 250 pF at 3.2 MHz.
+keys: E
+keys: 3.2 CHS A
+keys: 250 f B
+keys: C                        => 198.94
+# (5) reactance of 10 H at 60 Hz.
+keys: E
+keys: 60 A
+keys: 10 f C
+keys: D                        => 3769.91
+# (6) inductor of 4 ohms at 300 Hz, in mH.
+keys: E
+keys: 4 D
+keys: 300 A
+keys: f D                      => 2.1221
+# (7) inductor resonating with 250 pF at 3.2 MHz, in uH (the book: 9.894 6).
+keys: E
+keys: 3.2 CHS A
+keys: 250 f B
+keys: f E                      => 9.8946
+# (8) capacitor of 4 ohms at 300 Hz, in uF (the book: 132.629 12).
+keys: E
+keys: 4 C
+keys: 300 A
+keys: f A                      => 132.62912
+# (9) capacitor resonating with 12 H at 120 Hz, in uF (the book: 0.146 59).
+keys: E
+keys: 120 A
+keys: 12 f C
+keys: f A                      => 0.14659

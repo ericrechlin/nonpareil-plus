@@ -1,0 +1,24 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Real Estate Investment, page 35 (PDF page 39), sample problem and solution (keystrokes); then the same results in print mode (User Instructions step 3, page 36)
+# Without print mode f D shows the net income and the equity in pauses (PSE), then the
+# % return; with a new income (f C, flag 1) it goes on to the new net income, the equity
+# and the new % return, and stops on it.
+# Printed error, kept as printed: the book shows 160.00 after "125 f B 160 f C"; LBL c
+# multiplies the weekly income by 52 (steps 033-037, "changes weekly income to annual"; the
+# User Instructions output is N-INC/ANNUM), so f C shows 160 x 52 = 8320.00 on both calculators.
+switch: 1 0                    # print mode MAN: only PRTX prints
+keys: f A                      => 0.00
+keys: 57000 A 37600 B 10 C     => 10.00
+keys: 5000 D 13 E              => 13.00
+# Settled: the output column is N-INC/ANNUM and f C multiplies the weekly 160 by 52: 8320.00, not the book's 160.00.
+keys: 125 f B 160 f C          => 8320.00
+keys: f D                      => 27.15
+# Print mode (f E): the six results are printed, in two groups after a blank line.
+keys: f E                      => 1.00
+keys: f D                      => 27.15
+print: 2090.00 ***
+print: 14400.00 ***
+print: 14.51 ***
+print: 3910.00 ***
+print: 14400.00 ***
+print: 27.15 ***

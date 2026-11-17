@@ -1,0 +1,47 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Industrial Engineering, pages 46-47 (PDF pages 50-51), examples 1 (bank, infinite customers) and 2 (laundromat, finite customers)
+# Hand-written for each model (print: lines on the 97 only).
+# Every result is printed (PRTX, the book's *** lines) and shown; the 97's print
+# switch is MAN, so only PRTX prints.
+switch: 1 0                    # print mode MAN: only PRTX prints
+# Example 1 (page 46): mu = .5, lambda = 1.2 customers per minute, 3 tellers.
+# A prints mu, lambda, n and rho; the book writes mu as "0.5 ***", but FIX 2
+# prints it 0.50 like the 1.20, 3.00 and 2.40 printed with it (the same value).
+keys: .5 ENTER 1.2 ENTER 3 A   => 2.40   # rho
+print: 0.50 ***
+print: 1.20 ***
+print: 3.00 ***
+print: 2.40 ***
+keys: B                        => 0.06   # P0
+print: 0.06 ***
+keys: B                        => 0.65   # Pb
+print: 0.65 ***
+keys: C                        => 2.59   # Lq
+print: 2.59 ***
+keys: C                        => 4.99   # L
+print: 4.99 ***
+keys: D                        => 2.16   # Tq
+print: 2.16 ***
+keys: D                        => 4.16   # T
+print: 4.16 ***
+keys: 2 E                      => 0.36   # t, P(t)
+print: 2.00 ***
+print: 0.36 ***
+# Example 2 (page 47): 12 washers (m), one service person (n), s = 4, a = 60 hours.
+keys: 12 ENTER 1 f A           => 12.00   # m, n
+print: 12.00 ***
+print: 1.00 ***
+keys: 4 ENTER 60 f B           => 0.07   # s, a, rho
+print: 4.00 ***
+print: 60.00 ***
+print: 0.07 ***
+keys: f C                      => 1.64   # L
+print: 1.64 ***
+keys: f C                      => 98.66   # T
+print: 98.66 ***
+keys: f D                      => 0.95   # Lq
+print: 0.95 ***
+keys: f D                      => 57.24   # Tq
+print: 57.24 ***
+keys: f E                      => 0.92   # F
+print: 0.92 ***

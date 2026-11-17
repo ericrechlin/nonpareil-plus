@@ -1,0 +1,11 @@
+# copied by tools/ul_6797.py from ../67/06 Reconcile Checking Account.script
+model: 97
+source: HP-67/97 Users' Library Solutions: Home Management, page 28 (PDF page 32), sample problem: statement balance $432.96, five outstanding checks, two outstanding deposits
+keys: D 432.96 A
+keys: 47.82 B 5.63 B 25 B 36.47 B 96.02 B
+keys: 100 C 256.03 C
+wait: 1
+# Current checkbook balance; B and C show the count (in a pause) and the total.
+keys: A                                => 578.05
+keys: B                                => 210.94
+keys: C                                => 356.03

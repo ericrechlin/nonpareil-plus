@@ -1,0 +1,39 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Astrology, program 3, page 12 (PDF page 16), sample problem: 0148 hours GMT on April 20, 1976, latitude 37N20, longitude 121W55; user instructions page 13 (PDF page 17)
+# Hand-written for each model: the SET STATUS flags are set with the model's own keys.
+# "First, execute Astro. 1, then execute Astro 2. Then, with Astro 3": Astro 1 and Astro 2
+# are loaded and run on the same date (their examples, pages 2 and 7), each program loaded
+# with the registers kept (load:, as reading its card does).
+load: 01 Astro 1 - Mean Obliquity of the Ecliptic and Greenwich Sidereal Time.txt
+keys: DSP 4                    => 0.0000   # SET STATUS FIX 4
+keys: 4.201976 A               => 27869.0000
+keys: 1.48 B                   => 23.2633
+load: 02 Astro 2 - Moon's Ascending Node, Nutation, and SVP.txt
+# The card's SET STATUS: FIX 4, flag 2 on (f SF 2; #nn: key code).
+keys: DSP 4
+keys: f #21 2
+keys: A                        => 223.2603
+# "Note: use the true obliquity as computed by Astro 2 (23°26'26")": f E.
+keys: f E                      => 23.2626
+load: 03 Astro 3 - Local Sidereal Time, Geocentric Latitude, MC and Ascendant.txt
+# The card's SET STATUS: n = 4, flags 0 and 2 on (f SF 0, f SF 2).
+keys: DSP 4
+keys: f #21 0
+keys: f #21 2
+keys: 121.55 CHS A             => 7.3327
+keys: 37.20 B                  => 37.2000
+keys: R/S                      => 37.0852
+keys: C                        => 111.3704
+keys: R/S                      => 4.0000
+keys: R/S                      => 21.3704
+keys: D                        => 199.0722
+keys: R/S                      => 7.0000
+keys: R/S                      => 19.0722
+# Change from tropical mode (default) to sidereal: f E.
+keys: f E
+keys: C                        => 87.1220
+keys: R/S                      => 3.0000
+keys: R/S                      => 27.1220
+keys: D                        => 174.4237
+keys: R/S                      => 6.0000
+keys: R/S                      => 24.4237

@@ -1,0 +1,80 @@
+model: 97
+title: Total Daily Amount of Solar Radiation
+source: HP-67/97 Users' Library Solutions: Energy Conservation, program 7 (book pages 31-34; PDF pages 37-40); key codes are HP-97 (the form reads "97 Program Listing I")
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: E clears the total in R7; A takes the latitude, B the sun's declination (north +, south -) and shows the day length (H.MMSS); C the total radiation (hours), added to R7; D recalls R7.
+# Note: C leaves the calculator in RAD (B sets DEG again).
+001  *LBLA  21 11
+002  DSP4  -63 04
+003  STO1  35 01
+004  R/S  51
+005  *LBLB  21 12
+006  STO2  35 02
+007  DEG  16 -21
+008  RCL1  36 01
+009  SIN  41
+010  RCL2  36 02
+011  SIN  41
+012  ×  -35
+013  STO3  35 03
+014  RCL1  36 01
+015  COS  42
+016  RCL2  36 02
+017  COS  42
+018  ×  -35
+019  STO4  35 04
+020  X≤Y?  16 -35
+021  GTO1  22 01
+022  RCL3  36 03
+023  RCL4  36 04
+024  ÷  -24
+025  CHS  -22
+026  COS⁻¹  16 42
+027  7  07
+028  .  -62
+029  5  05
+030  ÷  -24
+031  STO5  35 05
+032  →HMS  16 35
+033  R/S  51
+034  *LBLC  21 13
+035  RCL5  36 05
+036  Pi  16 -24
+037  ×  -35
+038  2  02
+039  4  04
+040  ÷  -24
+041  STO6  35 06
+042  RAD  16 -22
+043  RCL3  36 03
+044  RCL6  36 06
+045  ×  -35
+046  RCL4  36 04
+047  RCL6  36 06
+048  SIN  41
+049  ×  -35
+050  +  -55
+051  2  02
+052  4  04
+053  ×  -35
+054  Pi  16 -24
+055  ÷  -24
+056  ENT↑  -21
+057  ENT↑  -21
+058  RCL7  36 07
+059  +  -55
+060  STO7  35 07
+061  R↓  -31
+062  R/S  51
+063  *LBLD  21 14
+064  RCL7  36 07
+065  R/S  51
+066  *LBLE  21 15
+067  0  00
+068  STO7  35 07
+069  R/S  51
+070  *LBL1  21 01
+071  2  02
+072  4  04
+073  STO5  35 05
+074  R/S  51

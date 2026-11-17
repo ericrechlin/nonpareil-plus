@@ -1,0 +1,90 @@
+model: 97
+title: Electromagnetic Seismograph Frequency Response
+source: HP-67/97 Users' Library Solutions: Earth Sciences, program 3 (book pages 9-12; PDF pages 15-18); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLA  21 11
+002  STO6  35 06
+003  GSBB  23 12
+004  STO7  35 07
+005  R↓  -31
+006  STO8  35 08
+007  GSBB  23 12
+008  RCL8  36 08
+009  R↑  16 -31
+010  STO8  35 08
+011  R↓  -31
+012  RCL7  36 07
+013  →P  34
+014  R↓  -31
+015  R↓  -31
+016  →P  34
+017  X⇄Y  -41
+018  R↓  -31
+019  ×  -35
+020  R↓  -31
+021  +  -55
+022  R↑  16 -31
+023  CHS  -22
+024  →R  44
+025  RCL5  36 05
+026  RCL1  36 01
+027  ×  -35
+028  RCL2  36 02
+029  ×  -35
+030  RCL3  36 03
+031  ×  -35
+032  RCL4  36 04
+033  ×  -35
+034  4  04
+035  ×  -35
+036  RCL6  36 06
+037  X²  53
+038  ÷  -24
+039  -  -45
+040  X⇄Y  -41
+041  →P  34
+042  1/X  52
+043  RCL6  36 06
+044  ÷  -24
+045  R/S  51
+046  *LBL0  21 00
+047  X⇄Y  -41
+048  R/S  51
+049  GTO0  22 00
+050  *LBLB  21 12
+051  CLX  -51
+052  RCL3  36 03
+053  RCL4  36 04
+054  STO3  35 03
+055  R↓  -31
+056  STO4  35 04
+057  2  02
+058  ×  -35
+059  RCL1  36 01
+060  RCL2  36 02
+061  STO1  35 01
+062  R↓  -31
+063  STO2  35 02
+064  RCL6  36 06
+065  ÷  -24
+066  ×  -35
+067  LSTX  16 -63
+068  X²  53
+069  1  01
+070  -  -45
+071  RTN  24
+072  *LBLC  21 13
+073  1/X  52
+074  *LBLD  21 14
+075  Pi  16 -24
+076  ×  -35
+077  2  02
+078  ×  -35
+079  RTN  24
+080  *LBLE  21 15
+081  LOG  16 32
+082  2  02
+083  0  00
+084  ×  -35
+085  RTN  24
+086  R/S  51

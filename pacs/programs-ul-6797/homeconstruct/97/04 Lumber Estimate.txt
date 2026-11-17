@@ -1,0 +1,83 @@
+model: 97
+title: Lumber Estimate
+source: HP-67/97 Users' Library Solutions: Home Construction Estimating, program 4 (book pages 13-18; PDF pages 17-22); key codes are HP-97 (the form reads "97 Program Listing I")
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: clear the registers and store the labor rate with f B (b) first. A gives the pieces for one side (the book doubles it by hand: 2 ×).
+# Note: f A (a) shows the totals with PRST (printed on the 97): BF, material, labor, then material plus labor in X.
+001  *LBLA  21 11
+002  X⇄Y  -41
+003  GSB0  23 00
+004  X⇄Y  -41
+005  1  01
+006  2  02
+007  X⇄Y  -41
+008  ÷  -24
+009  ×  -35
+010  1  01
+011  .  -62
+012  4  04
+013  +  -55
+014  GSB0  23 00
+015  RTN  24
+016  *LBL0  21 00
+017  .  -62
+018  5  05
+019  +  -55
+020  INT  16 34
+021  RTN  24
+022  *LBLB  21 12
+023  1  01
+024  2  02
+025  ÷  -24
+026  GSB0  23 00
+027  STO4  35 04
+028  ST+1  35 -55 01
+029  RTN  24
+030  *LBLC  21 13
+031  RCL4  36 04
+032  ×  -35
+033  EEX  -23
+034  3  03
+035  ÷  -24
+036  GSB0  23 00
+037  STO5  35 05
+038  ST+2  35 -55 02
+039  RTN  24
+040  *LBLD  21 14
+041  RCL4  36 04
+042  ×  -35
+043  EEX  -23
+044  3  03
+045  ÷  -24
+046  2  02
+047  ×  -35
+048  GSB0  23 00
+049  2  02
+050  ÷  -24
+051  R/S  51
+052  RCL0  36 00
+053  ×  -35
+054  GSB0  23 00
+055  STO6  35 06
+056  ST+3  35 -55 03
+057  RTN  24
+058  *LBLE  21 15
+059  RCL5  36 05
+060  RCL6  36 06
+061  +  -55
+062  RTN  24
+063  *LBLa  21 16 11
+064  RCL1  36 01
+065  RCL2  36 02
+066  ENT↑  -21
+067  ENT↑  -21
+068  RCL3  36 03
+069  +  -55
+070  RCL3  36 03
+071  X⇄Y  -41
+072  PRST  16 -14
+073  RTN  24
+074  *LBLb  21 16 12
+075  STO0  35 00
+076  RTN  24
+077  R/S  51

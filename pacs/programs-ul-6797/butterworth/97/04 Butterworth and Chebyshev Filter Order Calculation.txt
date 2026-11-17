@@ -1,0 +1,107 @@
+model: 97
+title: Butterworth and Chebyshev Filter Order Calculation
+source: HP-67/97 Users' Library Solutions: Butterworth and Chebyshev Filters, program 4 (book pages 22-28; PDF pages 28-34); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flag 1 on (Butterworth), flags 0, 2, 3 off, DEG, FIX, n = 2.
+# LBL 3 appears three times (steps 031, 051, 066): each GTO 3 goes to the next LBL 3 below it, as printed.
+001  *LBLA  21 11
+002  GSB0  23 00
+003  STO1  35 01
+004  RTN  24
+005  *LBLB  21 12
+006  GSB0  23 00
+007  STO2  35 02
+008  RTN  24
+009  *LBL0  21 00
+010  1  01
+011  0  00
+012  ÷  -24
+013  10ˣ  16 33
+014  1  01
+015  -  -45
+016  RTN  24
+017  *LBLC  21 13
+018  STO3  35 03
+019  RCL2  36 02
+020  RCL1  36 01
+021  ÷  -24
+022  √X  54
+023  F1?  16 23 01
+024  GTO3  22 03
+025  GSB2  23 02
+026  RCL3  36 03
+027  ÷  -24
+028  GSB1  23 01
+029  STO4  35 04
+030  RTN  24
+031  *LBL3  21 03
+032  RCL3  36 03
+033  1/X  52
+034  Yˣ  31
+035  STO4  35 04
+036  RTN  24
+037  *LBLD  21 14
+038  STO4  35 04
+039  RCL2  36 02
+040  RCL1  36 01
+041  ÷  -24
+042  √X  54
+043  F1?  16 23 01
+044  GTO3  22 03
+045  GSB2  23 02
+046  RCL4  36 04
+047  GSB2  23 02
+048  ÷  -24
+049  STO3  35 03
+050  RTN  24
+051  *LBL3  21 03
+052  LN  32
+053  RCL4  36 04
+054  LN  32
+055  ÷  -24
+056  STO3  35 03
+057  RTN  24
+058  *LBLE  21 15
+059  F1?  16 23 01
+060  GTO3  22 03
+061  GSB2  23 02
+062  RCL3  36 03
+063  ×  -35
+064  GSB1  23 01
+065  GTO4  22 04
+066  *LBL3  21 03
+067  RCL3  36 03
+068  Yˣ  31
+069  *LBL4  21 04
+070  X²  53
+071  RCL1  36 01
+072  ×  -35
+073  1  01
+074  +  -55
+075  LOG  16 32
+076  1  01
+077  0  00
+078  ×  -35
+079  RTN  24
+080  *LBL1  21 01
+081  eˣ  33
+082  ENT↑  -21
+083  1/X  52
+084  +  -55
+085  2  02
+086  ÷  -24
+087  RTN  24
+088  *LBL2  21 02
+089  ENT↑  -21
+090  X²  53
+091  1  01
+092  -  -45
+093  √X  54
+094  +  -55
+095  LN  32
+096  RTN  24
+097  *LBLa  21 16 11
+098  SF1  16 21 01
+099  RTN  24
+100  *LBLb  21 16 12
+101  CF1  16 22 01
+102  RTN  24

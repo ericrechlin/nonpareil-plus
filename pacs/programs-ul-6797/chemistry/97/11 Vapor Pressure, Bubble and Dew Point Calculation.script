@@ -1,0 +1,16 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Chemistry, page 55 (PDF page 59), solution: ethylene glycol (component 2) and water (component 1) at 760 mm Hg
+# Hand-written for each model: STO I is h STO (67) / STO I (97), P<>S is f CHS (67) / f CLx (97).
+# The book keys the dew point with the same .196/.804 still in S2/S1 (no new y values).
+keys: 2 STO I 310 ENTER 338 ENTER 220 ENTER 320 A  => -5150.31
+keys: 5942 ENTER 338 ENTER 4636 ENTER 320 R/S R/S  => -3727.35
+keys: 760 STO B .001 STO C 2 STO D STO E f CLx .196 STO 2 .804 STO 1 f CLx  => 0.80
+# B: the book says it runs about 100 s.
+keys: 212 ENTER 460 + STO A B
+wait: 300
+keys:                          => 221.12
+# D: the book says it runs about 130 s, and writes the dew point "308.8" with a mark after the 8; FIX 2 shows 308.80.
+keys: 2 STO D 338 ENTER 460 + STO A D
+wait: 300
+keys:                          => 308.80
+keys: 2 STO I 395 ENTER 460 + STO A C  => 834.89

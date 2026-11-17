@@ -1,0 +1,117 @@
+model: 67
+title: Beer's Law and Absorbtivity Calculations
+source: HP-67/97 Users' Library Solutions: Chemistry, program 6 (book pages 29-33; PDF pages 33-37); key codes are HP-67 (the form reads "67 Program Listing", handwritten)
+# The Program Description I title reads "Beer's Law/Absorbtivity Calculations".
+# SET STATUS: flags 0-3 off, FIX 4 (no angle mode marked).
+001  f LBL A  31 25 11
+002  f CL REG  31 43
+003  f P⇄S  31 42
+004  f CL REG  31 43
+005  1  01
+006  STO A  33 11
+007  f FIX  31 23
+008  DSP 1  23 01
+009  h RTN  35 22
+010  g LBL a  32 25 11
+011  STO A  33 11
+012  h RTN  35 22
+013  f LBL B  31 25 12
+014  RCL B  34 12
+015  ÷  81
+016  EEX  43
+017  3  03
+018  ÷  81
+019  DSP 2  23 02
+020  g SCI  32 23
+021  h RTN  35 22
+022  g LBL b  32 25 12
+023  STO B  33 12
+024  h RTN  35 22
+025  f LBL D  31 25 14
+026  Σ+  21
+027  f FIX  31 23
+028  DSP 0  23 00
+029  R/S  84
+030  GTO 1  22 01
+031  g LBL d  32 25 14
+032  h Σ-  35 21
+033  R/S  84
+034  GTO 1  22 01
+035  f LBL C  31 25 13
+036  f GSB E  31 22 15
+037  Σ+  21
+038  f FIX  31 23
+039  DSP 0  23 00
+040  R/S  84
+041  GTO 1  22 01
+042  g LBL c  32 25 13
+043  f GSB E  31 22 15
+044  h Σ-  35 21
+045  R/S  84
+046  GTO 1  22 01
+047  f LBL E  31 25 15
+048  f LOG  31 53
+049  2  02
+050  -  51
+051  CHS  42
+052  f FIX  31 23
+053  DSP 4  23 04
+054  h RTN  35 22
+055  g LBL e  32 25 15
+056  2  02
+057  -  51
+058  CHS  42
+059  g 10ˣ  32 53
+060  f FIX  31 23
+061  DSP 1  23 01
+062  h RTN  35 22
+063  f LBL 1  31 25 01
+064  f P⇄S  31 42
+065  RCL 9  34 09
+066  RCL 8  34 08
+067  ×  71
+068  RCL 4  34 04
+069  RCL 6  34 06
+070  ×  71
+071  -  51
+072  STO C  33 13
+073  RCL 9  34 09
+074  RCL 7  34 07
+075  ×  71
+076  RCL 6  34 06
+077  g x²  32 54
+078  -  51
+079  STO D  33 14
+080  ÷  81
+081  RCL A  34 11
+082  ÷  81
+083  f FIX  31 23
+084  DSP 0  23 00
+085  f -x-  31 84
+086  RCL 7  34 07
+087  RCL 4  34 04
+088  ×  71
+089  RCL 6  34 06
+090  RCL 8  34 08
+091  ×  71
+092  -  51
+093  RCL D  34 14
+094  ÷  81
+095  DSP 4  23 04
+096  f -x-  31 84
+097  RCL C  34 13
+098  RCL D  34 14
+099  f √x  31 54
+100  ÷  81
+101  RCL 9  34 09
+102  RCL 5  34 05
+103  ×  71
+104  RCL 4  34 04
+105  g x²  32 54
+106  -  51
+107  f √x  31 54
+108  ÷  81
+109  f P⇄S  31 42
+110  R/S  84
+111  GTO 1  22 01
+112  h RTN  35 22

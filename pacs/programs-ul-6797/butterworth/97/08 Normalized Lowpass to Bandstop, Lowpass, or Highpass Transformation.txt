@@ -1,0 +1,185 @@
+model: 97
+title: Normalized Lowpass to Bandstop, Lowpass, or Highpass Transformation
+source: HP-67/97 Users' Library Solutions: Butterworth and Chebyshev Filters, program 8 (book pages 63-81; PDF pages 69-87); key codes are HP-97 (the forms read "97 Program Listing I" and "II"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, ENG, n = 3.
+# Note: run program 5 (Lowpass Normalized Coefficients) first: this program reads n (R6) and the
+# Note: normalized coefficients it leaves in S0-S9, A, B and C.
+# LBL 6 appears three times (steps 059, 072, 089): each GTO 6 goes to the next LBL 6 below it, as printed.
+001  *LBLA  21 11
+002  Pi  16 -24
+003  2  02
+004  ×  -35
+005  ×  -35
+006  STO0  35 00
+007  RTN  24
+008  *LBLB  21 12
+009  Pi  16 -24
+010  ×  -35
+011  2  02
+012  ×  -35
+013  STO1  35 01
+014  RTN  24
+015  *LBLC  21 13
+016  STO2  35 02
+017  RTN  24
+018  *LBLD  21 14
+019  SPC  16 -11
+020  2  02
+021  1  01
+022  PRTX  -14
+023  SPC  16 -11
+024  CF1  16 22 01
+025  GTO0  22 00
+026  *LBLE  21 15
+027  SPC  16 -11
+028  2  02
+029  2  02
+030  PRTX  -14
+031  SPC  16 -11
+032  SF1  16 21 01
+033  *LBL0  21 00
+034  RCL2  36 02
+035  RCL1  36 01
+036  ×  -35
+037  RCL0  36 00
+038  X²  53
+039  ÷  -24
+040  STO4  35 04
+041  RCL2  36 02
+042  X²  53
+043  ÷  -24
+044  STO5  35 05
+045  0  00
+046  STO7  35 07
+047  *LBL1  21 01
+048  GSB9  23 09
+049  X≤Y?  16 -35
+050  RTN  24
+051  RCLi  36 45
+052  RCL4  36 04
+053  CF0  16 22 00
+054  F1?  16 23 01
+055  GTO6  22 06
+056  CLX  -51
+057  RCL5  36 05
+058  SF0  16 21 00
+059  *LBL6  21 06
+060  GSB8  23 08
+061  GSB9  23 09
+062  X≤Y?  16 -35
+063  RTN  24
+064  RCLi  36 45
+065  RCL5  36 05
+066  SF0  16 21 00
+067  F1?  16 23 01
+068  GTO6  22 06
+069  CLX  -51
+070  RCL4  36 04
+071  CF0  16 22 00
+072  *LBL6  21 06
+073  GSB8  23 08
+074  GTO1  22 01
+075  *LBL8  21 08
+076  ×  -35
+077  STO8  35 08
+078  F0?  16 23 00
+079  PRTX  -14
+080  RCL0  36 00
+081  X²  53
+082  ×  -35
+083  1/X  52
+084  PRTX  -14
+085  F0?  16 23 00
+086  GTO6  22 06
+087  RCL8  36 08
+088  PRTX  -14
+089  *LBL6  21 06
+090  SPC  16 -11
+091  RTN  24
+092  *LBLa  21 16 11
+093  SPC  16 -11
+094  3  03
+095  1  01
+096  PRTX  -14
+097  SPC  16 -11
+098  CF0  16 22 00
+099  GSB7  23 07
+100  GTO2  22 02
+101  *LBLb  21 16 12
+102  SPC  16 -11
+103  3  03
+104  2  02
+105  PRTX  -14
+106  SPC  16 -11
+107  CF0  16 22 00
+108  GSB7  23 07
+109  RCL2  36 02
+110  X²  53
+111  ST÷4  35 -24 04
+112  ST×5  35 -35 05
+113  GTO2  22 02
+114  *LBLd  21 16 14
+115  SPC  16 -11
+116  4  04
+117  2  02
+118  PRTX  -14
+119  SPC  16 -11
+120  SF0  16 21 00
+121  GSB7  23 07
+122  GTO2  22 02
+123  *LBLc  21 16 13
+124  SPC  16 -11
+125  4  04
+126  1  01
+127  PRTX  -14
+128  SPC  16 -11
+129  SF0  16 21 00
+130  GSB7  23 07
+131  RCL2  36 02
+132  X²  53
+133  ST÷4  35 -24 04
+134  ST×5  35 -35 05
+135  *LBL2  21 02
+136  GSB9  23 09
+137  X≤Y?  16 -35
+138  RTN  24
+139  RCLi  36 45
+140  F0?  16 23 00
+141  1/X  52
+142  RCL5  36 05
+143  ×  -35
+144  PRTX  -14
+145  GSB9  23 09
+146  X≤Y?  16 -35
+147  RTN  24
+148  RCLi  36 45
+149  F0?  16 23 00
+150  1/X  52
+151  RCL4  36 04
+152  ×  -35
+153  PRTX  -14
+154  GTO2  22 02
+155  *LBL7  21 07
+156  RCL2  36 02
+157  RCL1  36 01
+158  ÷  -24
+159  STO4  35 04
+160  RCL2  36 02
+161  X²  53
+162  ÷  -24
+163  STO5  35 05
+164  0  00
+165  STO7  35 07
+166  RTN  24
+167  *LBL9  21 09
+168  1  01
+169  ST+7  35 -55 07
+170  RCL7  36 07
+171  9  09
+172  +  -55
+173  STOI  35 46
+174  RCL7  36 07
+175  RCL6  36 06
+176  1  01
+177  +  -55
+178  RTN  24

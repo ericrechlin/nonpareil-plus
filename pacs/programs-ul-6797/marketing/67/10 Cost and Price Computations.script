@@ -1,0 +1,13 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Marketing/Sales, page 52 (PDF page 56), sample problems a)-e)
+# hand-written for the 67: x⇄y is h x⇄y (key code 52 under h) on its keyboard
+# a) margin 20%, cost 160: selling price
+keys: 20 C 160 B A             => 200.00
+# b) margin 30%: markup
+keys: 30 C D                   => 42.86
+# c) list 3.28, net 1.45, discounts 48% and 5%: the third
+keys: 3.28 f A 1.45 f B 48 f C 5 f D f E => 10.51
+# d) list 6.20, discounts 50% and 2% (third 0): net
+keys: 6.20 f A 50 f C 2 f D 0 f E f B => 3.04
+# e) 20%, 5% and .5% as one discount: net of list 1, 1 - net
+keys: 1 f A 20 f C 5 f D .5 f E f B 1 h #52 - => 0.24

@@ -1,0 +1,87 @@
+model: 97
+title: Bode of Second-Order over Second-Order Times S**N Transfer Function
+source: HP-67/97 Users' Library Solutions: Control Systems, program 4 (book pages 14-18; PDF pages 18-22); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# Note: As printed the program computes F(s) = (Gs² + Hs + K)/(s^N (Ls² + Ms + P)). Key G ENTER H ENTER K and press A; N ENTER L ENTER M ENTER P and press B; key the frequency F (Hz, not 0) and press D for decibels, R/S for the magnitude; E gives the phase angle.
+# Note: Page 17 gives four options that edit the program in W/PRGM (radians/second inputs; dB = 10 log; s³ in the numerator; s³ in the denominator). The sample problem uses option 3: GTO 1, in W/PRGM key RCL 8, x², - (+ for -s³) after the LBL 1 at step 055, back to RUN.
+001  *LBLA  21 11
+002  STO3  35 03
+003  R↓  -31
+004  STO2  35 02
+005  R↓  -31
+006  STO1  35 01
+007  RTN  24
+008  *LBLB  21 12
+009  STO7  35 07
+010  R↓  -31
+011  STO6  35 06
+012  R↓  -31
+013  STO5  35 05
+014  R↓  -31
+015  STO4  35 04
+016  RTN  24
+017  *LBLD  21 14
+018  2  02
+019  ×  -35
+020  Pi  16 -24
+021  ×  -35
+022  STO8  35 08
+023  RCL6  36 06
+024  *LBL2  21 02
+025  RCL7  36 07
+026  RCL8  36 08
+027  ÷  -24
+028  RCL5  36 05
+029  RCL8  36 08
+030  ×  -35
+031  -  -45
+032  →P  34
+033  RCL8  36 08
+034  RCL4  36 04
+035  Yˣ  31
+036  ×  -35
+037  1  01
+038  SIN⁻¹  16 41
+039  RCL4  36 04
+040  ×  -35
+041  X⇄Y  -41
+042  R↓  -31
+043  +  -55
+044  R↑  16 -31
+045  STO9  35 09
+046  R↓  -31
+047  RCL3  36 03
+048  RCL8  36 08
+049  ÷  -24
+050  RCL1  36 01
+051  RCL8  36 08
+052  ×  -35
+053  -  -45
+054  RCL2  36 02
+055  *LBL1  21 01
+056  X⇄Y  -41
+057  RCL9  36 09
+058  R↓  -31
+059  →P  34
+060  R↑  16 -31
+061  ÷  -24
+062  R↓  -31
+063  -  -45
+064  CHS  -22
+065  R↑  16 -31
+066  ENT↑  -21
+067  LOG  16 32
+068  2  02
+069  0  00
+070  ×  -35
+071  R/S  51
+072  X⇄Y  -41
+073  RTN  24
+074  *LBLE  21 15
+075  R↑  16 -31
+076  1  01
+077  →R  44
+078  →P  34
+079  R↓  -31
+080  RTN  24
+081  R/S  51

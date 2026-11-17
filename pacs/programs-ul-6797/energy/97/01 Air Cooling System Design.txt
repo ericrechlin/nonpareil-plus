@@ -1,0 +1,96 @@
+model: 97
+title: Air Cooling System Design
+source: HP-67/97 Users' Library Solutions: Energy Conservation, program 1 (book pages 1-5; PDF pages 7-11); key codes are HP-97 (the form reads "97 Program Listing I")
+# SET STATUS: flags 0-3 off, DEG, FIX 4.
+# Note: a value keyed into A (t1), B (t2), C (V) or D (P) is stored and the display shows 0; with that 0 in X, the key of the unknown computes it.
+001  *LBLA  21 11
+002  STO1  35 01
+003  0  00
+004  X≠Y?  16 -32
+005  RTN  24
+006  GSBE  23 15
+007  RCL4  36 04
+008  RCL6  36 06
+009  CHS  -22
+010  RCL3  36 03
+011  +  -55
+012  RCL3  36 03
+013  ÷  -24
+014  ENT↑  -21
+015  RCL8  36 08
+016  ×  -35
+017  RCL7  36 07
+018  -  -45
+019  RTN  24
+020  *LBLB  21 12
+021  STO2  35 02
+022  0  00
+023  X≠Y?  16 -32
+024  RTN  24
+025  GSBE  23 15
+026  RCL1  36 01
+027  RCL7  36 07
+028  +  -55
+029  RCL3  36 03
+030  ×  -35
+031  ENT↑  -21
+032  RCL4  36 04
+033  RCL6  36 06
+034  ×  -35
+035  CHS  -22
+036  RCL3  36 03
+037  +  -55
+038  ÷  -24
+039  RCL7  36 07
+040  -  -45
+041  RTN  24
+042  *LBLC  21 13
+043  STO3  35 03
+044  0  00
+045  X≠Y?  16 -32
+046  RTN  24
+047  GSBE  23 15
+048  RCL8  36 08
+049  RCL4  36 04
+050  ×  -35
+051  RCL6  36 06
+052  ×  -35
+053  ENT↑  -21
+054  RCL5  36 05
+055  ÷  -24
+056  RTN  24
+057  *LBLD  21 14
+058  STO4  35 04
+059  0  00
+060  X≠Y?  16 -32
+061  RTN  24
+062  GSBE  23 15
+063  RCL5  36 05
+064  RCL3  36 03
+065  ×  -35
+066  RCL6  36 06
+067  ÷  -24
+068  ENT↑  -21
+069  RCL8  36 08
+070  ÷  -24
+071  RTN  24
+072  *LBLE  21 15
+073  5  05
+074  .  -62
+075  9  09
+076  7  07
+077  4  04
+078  STO6  35 06
+079  4  04
+080  6  06
+081  0  00
+082  STO7  35 07
+083  RCL2  36 02
+084  RCL1  36 01
+085  -  -45
+086  STO5  35 05
+087  RCL2  36 02
+088  RCL7  36 07
+089  +  -55
+090  STO8  35 08
+091  RTN  24

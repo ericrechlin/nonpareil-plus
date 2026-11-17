@@ -1,0 +1,12 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Pulmonary, page 25 (PDF page 31), sample problems 1-2, run in order
+# Hand-written for each model: no printer on the 67 (PRTX is a pause), so only the steady display is checked.
+# (1) 170 lb (keyed negative), male, 15 breaths/min: basal tidal volume; ventilator dead
+# space 25 ml; fever 101 F (keyed negative); altitude 500 ft (keyed negative).
+keys: 170 CHS A 1 B 15 C
+keys: D                                  => 462.15
+keys: 25 E                               => 487.15
+keys: 101 CHS f A                        => 535.86
+keys: 500 CHS f B                        => 542.56
+# (2) The same patient in metabolic acidosis.
+keys: f E                                => 651.07

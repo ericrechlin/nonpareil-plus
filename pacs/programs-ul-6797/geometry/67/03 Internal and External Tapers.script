@@ -1,0 +1,47 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Geometry, pages 15-16 (PDF pages 19-20), samples 1-4, run in order
+# Hand-written for each model: FIX n is f DSP DSP n on the 67; no printer (PRTX is f -x-,
+# a pause of about 5 s), so only the steady display is checked, and "wait: 6" lets the
+# last pause end before the next keys (a key pressed during a pause is lost).
+# The form leaves DISP blank and the book writes its results to 3, 4 or 5 places, so each
+# sample is run in FIX with the places the book gives the angle, and the display is then
+# switched to the places it gives x.
+# Page 15, sample 1 (internal taper): b = 1.150, c = 1.050, d = .800, r1 = .21875, r2 = .34375:
+# C = .2806, D = .5099, phi = 11.2753, theta = 50.6377, R1 = .4601.
+keys: f DSP DSP 4
+keys: 1.15 ENTER 1.05 ENTER .8 ENTER .21875 A   => 1.1500
+wait: 6
+keys: .34375 f A                                => 0.3438
+wait: 6
+keys: B                                         => 0.4601
+wait: 6
+# Sample 2 (external taper, case 1): a = .820, b = 1.430, r1 = .21875, r2 = .46875:
+# phi = 20.444, x = .28625 (printed in FIX 3 as 0.286).
+keys: f DSP DSP 3
+keys: .82 ENTER 1.43 ENTER .21875 ENTER .46875 A => 0.820
+wait: 6
+keys: C                                         => 0.286
+wait: 6
+keys: f DSP DSP 5                                 => 0.28625
+wait: 6
+# Page 16, sample 3 (external taper, case 2): a = .830, b = 1.070, r = .21875, h = .5625:
+# phi = 23.106, x = .28008 (printed in FIX 3 as 0.280).
+# The book's x is cut off, not rounded: x = a - r - r cot(theta) with tan(2 theta) = h/(b - a)
+# (page 16) is 0.2800876, which FIX 5 shows as 0.28009. Kept as printed; this check fails.
+keys: f DSP DSP 3
+keys: .83 ENTER 1.07 ENTER .21875 ENTER .5625 A  => 0.830
+wait: 6
+keys: D                                         => 0.280
+wait: 6
+# Settled: the book cuts x = .2800876 (its page-16 formula) to .28008; FIX 5 rounds it to 0.28009.
+keys: f DSP DSP 5                                 => 0.28009
+wait: 6
+# Sample 4 (external taper, case 3): c = .625, d = 1.250, r1 = .250, r2 = .4375:
+# phi = 25.3769, x = .09882 (printed in FIX 4 as 0.0988).
+keys: f DSP DSP 4
+keys: .625 ENTER 1.25 ENTER .25 ENTER .4375 A    => 0.6250
+wait: 6
+keys: E                                         => 0.0988
+wait: 6
+keys: f DSP DSP 5                                 => 0.09882
+wait: 6

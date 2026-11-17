@@ -1,0 +1,6 @@
+# copied by tools/ul_6797.py from ../97/05 True Productivity of a Natural Coniferous Forest.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Forestry, page 20 (PDF page 24), sample problem: ponderosa pine, 40 BAF prism, two plots (30, 42, 25 and 45, 28, 32, 40 in), site-index productivity 80
+keys: A 40 B 30 C 42 C 25 C 45 C
+keys: 28 C 32 C 40 C 2 D        => 202.94
+keys: 80 E                      => 43.88

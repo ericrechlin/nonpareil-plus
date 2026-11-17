@@ -1,0 +1,176 @@
+model: 97
+title: V Notches and Long Radii
+source: HP-67/97 Users' Library Solutions: Geometry, program 2 (book pages 8-13; PDF pages 12-17); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 3.
+001  *LBLA  21 11
+002  STO4  35 04
+003  R↓  -31
+004  STO3  35 03
+005  R↓  -31
+006  STO2  35 02
+007  R↓  -31
+008  STO1  35 01
+009  R↓  -31
+010  RTN  24
+011  *LBLa  21 16 11
+012  STO6  35 06
+013  R↓  -31
+014  STO5  35 05
+015  RTN  24
+016  *LBLB  21 12
+017  RCL3  36 03
+018  RCL5  36 05
+019  -  -45
+020  STO3  35 03
+021  RCL1  36 01
+022  RCL5  36 05
+023  -  -45
+024  STO1  35 01
+025  RCL2  36 02
+026  RCL6  36 06
+027  -  -45
+028  STO2  35 02
+029  RCL4  36 04
+030  RCL6  36 06
+031  -  -45
+032  STO4  35 04
+033  RCL2  36 02
+034  RCL1  36 01
+035  -  -45
+036  RCL4  36 04
+037  RCL3  36 03
+038  -  -45
+039  STO8  35 08
+040  ÷  -24
+041  TAN⁻¹  16 43
+042  X=0?  16 -43
+043  GTO1  22 01
+044  STO7  35 07
+045  COS  42
+046  RCL8  36 08
+047  X⇄Y  -41
+048  ÷  -24
+049  STO8  35 08
+050  RCL6  36 06
+051  RCL5  36 05
+052  -  -45
+053  X⇄Y  -41
+054  ÷  -24
+055  STO2  35 02
+056  RCL5  36 05
+057  X⇄Y  -41
+058  ÷  -24
+059  STO4  35 04
+060  RCL1  36 01
+061  RCL7  36 07
+062  SIN  41
+063  RCL4  36 04
+064  ×  -35
+065  -  -45
+066  SPC  16 -11
+067  PRTX  -14
+068  RCL3  36 03
+069  RCL7  36 07
+070  COS  42
+071  RCL4  36 04
+072  ×  -35
+073  -  -45
+074  PRTX  -14
+075  9  09
+076  0  00
+077  RCL7  36 07
+078  +  -55
+079  RCL2  36 02
+080  SIN⁻¹  16 41
+081  STO2  35 02
+082  -  -45
+083  PRTX  -14
+084  9  09
+085  0  00
+086  RCL7  36 07
+087  -  -45
+088  RCL2  36 02
+089  -  -45
+090  PRTX  -14
+091  RTN  24
+092  *LBL1  21 01
+093  SPC  16 -11
+094  1  01
+095  1  01
+096  1  01
+097  1  01
+098  1  01
+099  1  01
+100  1  01
+101  1  01
+102  1  01
+103  1  01
+104  PRTX  -14
+105  RCL1  36 01
+106  PRTX  -14
+107  RCL6  36 06
+108  RCL5  36 05
+109  -  -45
+110  RCL8  36 08
+111  ÷  -24
+112  STO0  35 00  # the second code digit is blurred toward a 6 in the scan (35 06 would be STO6); a printer tape prints mnemonic and code from one byte, and the tape's STO0, the RCL0 at step 122 and Registers "0 Used" settle 35 00
+113  RCL5  36 05
+114  X⇄Y  -41
+115  ÷  -24
+116  RCL3  36 03
+117  X⇄Y  -41
+118  -  -45
+119  PRTX  -14
+120  9  09
+121  0  00
+122  RCL0  36 00  # code blurred like step 112's; the mnemonic RCL0 settles 36 00
+123  SIN⁻¹  16 41
+124  -  -45
+125  PRTX  -14
+126  SPC  16 -11
+127  RTN  24
+128  *LBLC  21 13
+129  STO3  35 03
+130  R↓  -31
+131  STO2  35 02
+132  R↓  -31
+133  STO1  35 01
+134  RTN  24
+135  *LBLD  21 14
+136  RCL1  36 01
+137  X²  53
+138  RCL2  36 02
+139  2  02
+140  ×  -35
+141  RCL3  36 03
+142  -  -45
+143  8  08
+144  ×  -35
+145  ÷  -24
+146  RCL3  36 03
+147  2  02
+148  ÷  -24
+149  -  -45
+150  SPC  16 -11
+151  PRTX  -14
+152  SPC  16 -11
+153  RTN  24
+154  *LBLE  21 15
+155  RCL1  36 01
+156  X²  53
+157  RCL3  36 03
+158  RCL2  36 02
+159  2  02
+160  ×  -35
+161  -  -45
+162  8  08
+163  ×  -35
+164  ÷  -24
+165  RCL3  36 03
+166  2  02
+167  ÷  -24
+168  +  -55
+169  SPC  16 -11
+170  PRTX  -14
+171  SPC  16 -11
+172  RTN  24

@@ -1,0 +1,167 @@
+model: 97
+title: Grid of Points: Calculates All Points
+source: HP-67/97 Users' Library Solutions: Geometry, program 7 (book pages 37-41; PDF pages 41-45); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape). Program Description I titles it "Grid of Points: Calculates all points".
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 4.
+001  *LBLA  21 11
+002  DSP4  -63 04
+003  SF1  16 21 01
+004  GSBe  23 16 15
+005  STO1  35 01
+006  R↓  -31
+007  STO2  35 02
+008  1  01
+009  RTN  24
+010  *LBLB  21 12
+011  DSP4  -63 04
+012  GSBe  23 16 15
+013  STO3  35 03
+014  R↓  -31
+015  STO4  35 04
+016  2  02
+017  RTN  24
+018  *LBLC  21 13
+019  DSP4  -63 04
+020  STOI  35 46
+021  R↓  -31
+022  1  01
+023  -  -45
+024  STO5  35 05
+025  STO7  35 07
+026  1  01
+027  STO6  35 06
+028  3  03
+029  RTN  24
+030  *LBLD  21 14
+031  DSP4  -63 04
+032  4  04
+033  RTN  24
+034  *LBLe  21 16 15
+035  X⇄Y  -41
+036  COS  42
+037  LSTX  16 -63
+038  SIN  41
+039  ENT↑  -21
+040  R↑  16 -31
+041  ×  -35
+042  LSTX  16 -63
+043  R↑  16 -31
+044  ×  -35
+045  RTN  24
+046  *LBLE  21 15
+047  DSP4  -63 04
+048  SPC  16 -11
+049  RCL6  36 06
+050  GSB6  23 06
+051  R↑  16 -31
+052  GSB6  23 06
+053  R↑  16 -31
+054  GSB6  23 06
+055  X⇄Y  -41
+056  R↑  16 -31
+057  R↑  16 -31
+058  *LBL2  21 02
+059  F1?  16 23 01
+060  GTO1  22 01
+061  *LBL3  21 03  # faded in the scan; the code 21 03 and GTO3 at step 076 settle it
+062  GSBb  23 16 12  # faded mnemonic; the code 23 16 12 settles it
+063  RCL1  36 01
+064  -  -45
+065  GSB6  23 06
+066  X⇄Y  -41
+067  RCL2  36 02
+068  -  -45
+069  GSB6  23 06
+070  RCL7  36 07
+071  1  01
+072  -  -45
+073  STO7  35 07
+074  0  00
+075  X≠Y?  16 -32
+076  GTO3  22 03
+077  SF1  16 21 01
+078  R↓  -31
+079  RCL5  36 05
+080  STO7  35 07
+081  *LBL4  21 04
+082  DSZI  16 25 46
+083  GTO5  22 05
+084  0  00
+085  GTO8  22 08
+086  *LBL5  21 05
+087  GSBb  23 16 12
+088  RCL3  36 03
+089  +  -55
+090  GSB6  23 06
+091  X⇄Y  -41
+092  RCL4  36 04
+093  +  -55
+094  GSB6  23 06
+095  ENT↑  -21
+096  ENT↑  -21
+097  GTO2  22 02
+098  *LBL1  21 01
+099  GSBb  23 16 12
+100  RCL1  36 01
+101  +  -55
+102  GSB6  23 06
+103  X⇄Y  -41
+104  RCL2  36 02
+105  +  -55
+106  GSB6  23 06
+107  RCL7  36 07
+108  1  01
+109  -  -45
+110  STO7  35 07
+111  0  00
+112  X≠Y?  16 -32
+113  GTO1  22 01
+114  CF1  16 22 01
+115  R↓  -31
+116  RCL5  36 05
+117  STO7  35 07
+118  GTO4  22 04
+119  *LBLb  21 16 12
+120  R↓  -31
+121  R↓  -31
+122  X⇄Y  -41
+123  RCL6  36 06
+124  1  01
+125  +  -55
+126  STO6  35 06
+127  GSB6  23 06
+128  R↓  -31
+129  RTN  24
+130  *LBLa  21 16 11
+131  F0?  16 23 00
+132  GTO7  22 07
+133  SF0  16 21 00
+134  CLX  -51
+135  1  01
+136  RTN  24
+137  *LBL7  21 07
+138  CF0  16 22 00
+139  CLX  -51
+140  0  00
+141  RTN  24
+142  *LBL6  21 06
+143  F0?  16 23 00
+144  PRTX  -14
+145  F0?  16 23 00
+146  RTN  24
+147  R/S  51
+148  RTN  24
+149  *LBL8  21 08
+150  DSP9  -63 09
+151  0  00
+152  0  00
+153  0  00
+154  0  00
+155  0  00
+156  0  00
+157  0  00
+158  0  00
+159  0  00
+160  PSE  16 51
+161  GTO8  22 08
+162  RTN  24
+163  R/S  51

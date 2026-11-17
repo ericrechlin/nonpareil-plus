@@ -1,0 +1,84 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: COGO-Surveying, page 60 (PDF page 64), sample problem (1)-(10): bearing traverse A to PI, zero-distance deflection at the PI, curve of radius 186, traverse to PT, deflection traverse to C; then COGO-01 (program 1) for the inverse traverse C to A and the area
+# hand-written: FIX is keyed differently on the 67 (f DSP DSP n), and the 67 has no printer: PRTX is a
+# pause of about 5 s (a key pressed during it is lost), so each checked line waits for the pauses to end.
+# SET STATUS: FIX 4 (keyed: f DSP DSP 4).
+keys: f DSP DSP 4
+wait: 6
+keys:                          => 0.0000
+keys: 1100 ENTER 1200 A
+wait: 6
+keys:                          => 180.0000
+# At the distance stop the program shows 10^-9 (the book writes 1.0000-09): too small for FIX 4, it shows in full, 1.000000000-09.
+keys: 73.5157 ENTER 2 f B
+wait: 6
+keys:                          => 1.000000000-09
+keys: 593.576 R/S
+wait: 6
+keys:                          => 935.0526
+keys: E
+wait: 6
+keys:                          => 1770.1972
+keys: 90.2006 CHS D
+wait: 6
+keys:                          => 1.000000000-09
+# R/S with no entry: the zero distance; the PI's Northing is shown, not printed ("display only, ignore").
+keys: R/S
+wait: 6
+keys:                          => 935.0526
+keys: 186 C
+wait: 6
+keys:                          => 187.0907
+keys: E
+wait: 6
+keys:                          => 293.2556
+keys: E
+wait: 6
+keys:                          => 263.8116
+keys: E
+wait: 6
+keys:                          => -90.2006
+keys: R/S
+wait: 6
+keys:                          => 1115.0754
+keys: E
+wait: 6
+keys:                          => 1821.1357
+keys: E
+wait: 6
+keys:                          => 15.4757
+keys: E
+wait: 6
+keys:                          => 187.0907
+keys: 0 D
+wait: 6
+keys:                          => 1.000000000-09
+keys: 88.9393 R/S
+wait: 6
+keys:                          => 1200.6548
+keys: E
+wait: 6
+keys:                          => 1845.3508
+keys: E
+wait: 6
+keys:                          => 15.4757
+# "Load COGO-01 and complete": program 1's card, registers kept (load:). Reading a program card also sets the
+# status recorded with it (COGO-01's SET STATUS: DEG, FIX 4); load: keys only the program (and leaves FIX 2), so
+# DEG (h ENTER; C and D above left the calculator in RAD) and FIX 4 (f DSP DSP 4) are keyed here.
+load: 01 Basic Traverse, Inverse and Sideshots.txt
+keys: h ENTER f DSP DSP 4
+keys: 1100 ENTER 1200 C
+wait: 6
+keys:                          => 1100.0000
+keys: E
+wait: 6
+keys:                          => 1200.0000
+keys: E
+wait: 6
+keys:                          => -98.5154
+keys: E
+wait: 6
+keys:                          => 653.1532
+keys: f E
+wait: 6
+keys:                          => 74394.8957

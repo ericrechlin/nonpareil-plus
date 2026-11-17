@@ -1,0 +1,154 @@
+model: 67
+title: Optical Design I (card 1)
+source: HP-67/97 Users' Library Solutions: Optics, program 1 (book pages 1-8; PDF pages 5-12); card A, listing book pages 4-5 (PDF 8-9); key codes are HP-67
+# SET STATUS: flags 0-3 off, DEG, FIX 0.
+# Note: card 1 of 2 ("Optical Design IA"): A, B and C take the refractive indices, the dispersions and the EFL; D computes the G-sums and leaves them in the registers. Then read card 2 ("Optical Design IB", the next listing) and press E: the registers are kept.
+001  f LBL A  31 25 11
+002  1  01
+003  R/S  84
+004  STO E  33 15
+005  2  02
+006  R/S  84
+007  h ST I  35 33
+008  CLX  44
+009  h RTN  35 22
+010  f LBL B  31 25 12
+011  1  01
+012  R/S  84
+013  STO A  33 11
+014  2  02
+015  R/S  84
+016  STO B  33 12
+017  CLX  44
+018  h RTN  35 22
+019  f LBL C  31 25 13
+020  1  01
+021  R/S  84
+022  STO 8  33 08
+023  CLX  44
+024  h RTN  35 22
+025  f LBL D  31 25 14
+026  RCL E  34 15
+027  1  01
+028  -  51
+029  RCL A  34 11
+030  ÷  81
+031  STO C  33 13
+032  h RC I  35 34
+033  1  01
+034  -  51
+035  RCL B  34 12
+036  ÷  81
+037  STO D  33 14
+038  RCL C  34 13
+039  RCL D  34 14
+040  -  51
+041  RCL 8  34 08
+042  ×  71
+043  RCL A  34 11
+044  ×  71
+045  h 1/x  35 62
+046  STO A  33 11  # CA
+047  RCL D  34 14
+048  RCL C  34 13
+049  -  51
+050  RCL 8  34 08
+051  ×  71
+052  RCL B  34 12
+053  ×  71
+054  h 1/x  35 62
+055  STO B  33 12  # CB
+056  RCL E  34 15
+057  1  01
+058  -  51
+059  RCL A  34 11
+060  ×  71
+061  STO D  33 14  # PA
+062  RCL E  34 15
+063  f GSB 1  31 22 01
+064  h RC I  35 34
+065  f GSB 1  31 22 01
+066  h RTN  35 22
+067  f LBL 1  31 25 01
+068  STO 9  33 09
+069  1  01
+070  -  51
+071  STO 8  33 08
+072  RCL 9  34 09
+073  g x²  32 54
+074  ×  71
+075  2  02
+076  ÷  81
+077  STO 0  33 00  # G1
+078  RCL 9  34 09
+079  2  02
+080  ×  71
+081  1  01
+082  +  61
+083  RCL 8  34 08
+084  ×  71
+085  2  02
+086  ÷  81
+087  STO 1  33 01  # G2
+088  RCL 9  34 09
+089  3  03
+090  ×  71
+091  1  01
+092  +  61
+093  RCL 8  34 08
+094  ×  71
+095  2  02
+096  ÷  81
+097  STO 2  33 02  # G3
+098  RCL 9  34 09
+099  2  02
+100  +  61
+101  RCL 8  34 08
+102  ×  71
+103  2  02
+104  ÷  81
+105  RCL 9  34 09
+106  ÷  81
+107  STO 3  33 03  # G4
+108  RCL 9  34 09
+109  g x²  32 54
+110  1  01
+111  -  51
+112  2  02
+113  ×  71
+114  RCL 9  34 09
+115  ÷  81
+116  STO 4  33 04  # G5
+117  RCL 9  34 09
+118  3  03
+119  ×  71
+120  2  02
+121  +  61
+122  RCL 8  34 08
+123  ×  71
+124  RCL 9  34 09
+125  ÷  81
+126  2  02
+127  ÷  81
+128  STO 5  33 05  # G6
+129  RCL 9  34 09
+130  2  02
+131  ×  71
+132  1  01
+133  +  61
+134  RCL 8  34 08
+135  ×  71
+136  RCL 9  34 09
+137  ÷  81
+138  2  02
+139  ÷  81
+140  STO 6  33 06  # G7
+141  RCL 9  34 09
+142  RCL 8  34 08
+143  ×  71
+144  2  02
+145  ÷  81
+146  STO 7  33 07  # G8
+147  f P⇄S  31 42
+148  CLX  44
+149  h RTN  35 22

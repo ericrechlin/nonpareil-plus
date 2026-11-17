@@ -1,0 +1,87 @@
+model: 97
+title: Plate - Tectonic Velocities
+source: HP-67/97 Users' Library Solutions: Earth Sciences, program 5 (book pages 17-20; PDF pages 23-26); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: not filled in on the form (Operating Limits: the calculator must be in degree mode).
+001  *LBLA  21 11
+002  R↓  -31
+003  X⇄Y  -41
+004  R↑  16 -31
+005  →R  44
+006  X⇄Y  -41
+007  R↓  -31
+008  →R  44
+009  X⇄Y  -41
+010  R↑  16 -31
+011  RTN  24
+012  *LBLB  21 12
+013  R↓  -31
+014  X⇄Y  -41
+015  →P  34
+016  R↑  16 -31
+017  X⇄Y  -41
+018  →P  34
+019  R↓  -31
+020  X⇄Y  -41
+021  R↑  16 -31
+022  RTN  24
+023  *LBLC  21 13
+024  CHS  -22
+025  R↓  -31
+026  CHS  -22
+027  R↓  -31
+028  CHS  -22
+029  R↓  -31
+030  R↓  -31
+031  RTN  24
+032  *LBLD  21 14
+033  ST+3  35 -55 03
+034  R↓  -31
+035  ST+2  35 -55 02
+036  R↓  -31
+037  ST+1  35 -55 01
+038  R↓  -31
+039  R↓  -31
+040  RTN  24
+041  *LBLE  21 15
+042  X⇄Y  -41
+043  STO4  35 04
+044  X⇄Y  -41
+045  STO5  35 05
+046  RCL1  36 01
+047  →R  44
+048  RCL5  36 05
+049  RCL2  36 02
+050  →R  44
+051  R↑  16 -31
+052  -  -45
+053  CHS  -22
+054  ENT↑  -21
+055  R/S  51
+056  R↓  -31
+057  R↓  -31
+058  +  -55
+059  RCL4  36 04
+060  1  01
+061  →R  44
+062  R↓  -31
+063  ×  -35
+064  R↑  16 -31
+065  RCL3  36 03
+066  ×  -35
+067  -  -45
+068  CHS  -22
+069  R/S  51
+070  X⇄Y  -41
+071  →P  34
+072  R/S  51
+073  X⇄Y  -41
+074  0  00
+075  X⇄Y  -41
+076  X>Y?  16 -34
+077  RTN  24
+078  3  03
+079  6  06
+080  0  00
+081  +  -55
+082  RTN  24
+083  R/S  51

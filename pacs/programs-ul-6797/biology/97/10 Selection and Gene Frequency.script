@@ -1,0 +1,15 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Biology, page 48 (PDF page 52), solutions (A), (B) and (C)
+# (A) n = 5: q5, then q-hat.
+# E echoes n (not a book value).
+keys: 5 E                                      => 5.00
+keys: 0.9 ENTER 0.5 ENTER 1 ENTER 0.4 A        => 0.520
+keys: C                                        => 0.455
+# (B) q' = 0.48: n, then q-hat.
+# E echoes q' in the DSP 3 that A left (not a book value).
+keys: 0.48 E                                   => 0.480
+keys: 0.9 ENTER 0.5 ENTER 1 ENTER 0.4 B        => 7.
+keys: C                                        => 0.455
+# (C) q-hat alone: W1, W1, W2, W3, then A C (or B C).
+keys: 0.5 ENTER 0.5 ENTER 1 ENTER 0.4 A C      => 0.455
+keys: 0.5 ENTER 0.5 ENTER 1 ENTER 0.4 B C      => 0.455
