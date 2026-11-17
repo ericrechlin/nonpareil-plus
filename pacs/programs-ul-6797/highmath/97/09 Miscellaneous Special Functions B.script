@@ -1,0 +1,28 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: High-Level Math, page 51 (PDF page 55), sample problems 1-7; flag 1 on and FIX 2 from the SET STATUS
+# SET STATUS has flag 1 on (store the computed starting values z0, z1); the calculator starts with it clear: SF 1 (f LBL 1).
+keys: f LBL 1
+keys: 5 ENTER↑ 6 ENTER↑ 2 A
+wait: 60
+keys:  => 705565.00
+keys: 3.5 ENTER↑ 4 ENTER↑ .3 B
+wait: 60
+keys:  => 37.93
+keys: 5 ENTER↑ 2 C
+wait: 60
+keys:  => -16.00
+keys: 3 ENTER↑ 6 D
+wait: 60
+keys:  => 846.00
+keys: 3 ENTER↑ 6 E
+wait: 60
+keys:  => 1704.00
+keys: 4 ENTER↑ .96 f A
+wait: 60
+keys:  => 0.63
+# (7): f b stores z0 = T0.3(0.96) = 0.996 and z1 = T1.3(0.96) = 0.933 and shows z1, which the book writes to three
+# places (0.933); FIX 3 is set to see it, then FIX 2 again for T3.3(0.96).
+keys: 0.933 ENTER↑ 0.996 f B FIX DSP 3  => 0.933
+keys: FIX DSP 2 3.3 ENTER↑ .96 D
+wait: 60
+keys:  => 0.59

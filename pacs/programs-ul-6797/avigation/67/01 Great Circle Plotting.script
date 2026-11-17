@@ -1,0 +1,5 @@
+# copied by tools/ul_6797.py from ../97/01 Great Circle Plotting.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Avigation, page 2 (PDF page 6), sample problem: St. Helena (15 55 S, 5 44 W) to Bermuda (32 19 N, 64 51 W), latitude at 35 17 W
+keys: 15.55 CHS A 5.44 B 32.19 A
+keys: 64.51 B 35.17 C          => 11.17

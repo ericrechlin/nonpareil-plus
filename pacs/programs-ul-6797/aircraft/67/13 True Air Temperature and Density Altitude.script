@@ -1,0 +1,7 @@
+# copied by tools/ul_6797.py from ../97/13 True Air Temperature and Density Altitude.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Aircraft Operation, page 59 (PDF page 63), sample problems 1 (M 0.87, CT 0.80, IT 8 C, PALT 10,000 ft) and 2 (low speed, T 12 C, PALT 9,000 ft)
+# The book keys problem 1 on one line and shows T, then DALT; the script checks each.
+keys: .87 A .8 B 8 C           => -22.21
+keys: 10000 E                  => 7852.96
+keys: 12 D 9000 E              => 10703.11

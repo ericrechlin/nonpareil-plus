@@ -1,0 +1,28 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: High-Level Math, page 17 (PDF page 21), sample problems 1 and 2: r3 (card 1), then card 2 read while r3 flashes: r4 (2.00, -5.00)
+# Hand-written for the 67 (P<>S is f CHS, STO I is h STO; no printer: r1 and r2 are pauses, so r3 and r4 are checked).
+# The book keys the 16 elements during the pauses after A (step 049 PSE stores each with STO (i)). The loader
+# cannot: its key pacing is longer than a pause, so the first pauses pass before the first key after A can land.
+# The same values are stored where steps 038-052 put them (a1-a10 in S0-S9, a11-a15 in A-E, a16 in I) and the
+# program is started at step 053 (GTO . 053), the step after the input loop.
+# After r3 the program loops at LBL 4 (MRG, PSE) with r3 flashing; card 2 is read
+# there (card: below: written by a second 67, read by this one, whose ROM merges it), and the program goes on to r4.
+# Card 2's steps replace card 1's after step 035, so for the second matrix card 1 is read again (User
+# Instructions step 6: "For a new matrix go to 1").
+# (1)
+keys: f CHS 1 STO 0 0 STO 1 1 STO 2 0 STO 3 1 STO 4 0 STO 5 2 STO 6 -1 STO 7 3 STO 8 -1 STO 9 f CHS
+keys: 0 STO A 2 STO B -2 STO C -1 STO D -1 STO E 0 h STO
+keys: GTO . 0 5 3 R/S
+wait: 20
+card: 04b Characteristic Equation of a 4x4 Matrix (card 2).txt
+wait: 10
+keys:  => 2.00
+# (2): card 1 read again
+card: 04a Characteristic Equation of a 4x4 Matrix (card 1).txt
+keys: f CHS 1 STO 0 0 STO 1 0 STO 2 0 STO 3 1 STO 4 0 STO 5 2 STO 6 -1 STO 7 3 STO 8 -1 STO 9 f CHS
+keys: 0 STO A 2 STO B -2 STO C -1 STO D -1 STO E 0 h STO
+keys: GTO . 0 5 3 R/S
+wait: 20
+card: 04b Characteristic Equation of a 4x4 Matrix (card 2).txt
+wait: 10
+keys:  => -5.00

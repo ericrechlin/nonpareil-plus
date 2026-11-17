@@ -1,0 +1,78 @@
+model: 97
+title: Determining In-Flight Winds
+source: HP-67/97 Users' Library Solutions: Aircraft Operation, program 10 (book pages 43-46; PDF pages 47-50); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flag 1 on, flags 0, 2, 3 off, DEG, FIX, n = 4.
+001  *LBLa  21 16 11
+002  CLRG  16 -53
+003  SF1  16 21 01
+004  DSP4  -63 04
+005  CLX  -51
+006  RTN  24
+007  *LBLA  21 11
+008  STO1  35 01
+009  RTN  24
+010  *LBLB  21 12
+011  INT  16 34
+012  STO2  35 02
+013  LSTX  16 -63
+014  FRC  16 44
+015  EEX  -23
+016  3  03
+017  ×  -35
+018  STO3  35 03
+019  RTN  24
+020  *LBLC  21 13
+021  STO5  35 05
+022  F1?  16 23 01
+023  STO4  35 04
+024  CF1  16 22 01
+025  RTN  24
+026  *LBLD  21 14
+027  STO6  35 06
+028  RTN  24
+029  *LBLE  21 15
+030  RCL3  36 03
+031  →R  44
+032  STO7  35 07
+033  X⇄Y  -41
+034  STO8  35 08
+035  RCL2  36 02
+036  RCL6  36 06
+037  RCL5  36 05
+038  RCL4  36 04
+039  CHS  -22
+040  HMS+  16 -55
+041  HMS→  16 36
+042  ÷  -24
+043  →R  44
+044  ST-7  35 -45 07
+045  CLX  -51
+046  RCL8  36 08
+047  -  -45
+048  CHS  -22
+049  RCL7  36 07
+050  →P  34
+051  EEX  -23
+052  3  03
+053  ÷  -24
+054  X⇄Y  -41
+055  RCL1  36 01
+056  +  -55
+057  ENT↑  -21
+058  CLX  -51
+059  X>Y?  16 -34
+060  GSBe  23 16 15
+061  .  -62
+062  5  05
+063  +  -55
+064  INT  16 34
+065  +  -55
+066  DSP3  -63 03
+067  RTN  24
+068  *LBLe  21 16 15
+069  CLX  -51
+070  3  03
+071  6  06
+072  0  00
+073  +  -55
+074  RTN  24

@@ -1,0 +1,74 @@
+model: 97
+title: Tri-Color Print Exposure (Photo)
+source: HP-67/97 Users' Library Solutions: Photo Dark Room, program 6 (book pages 23-26; PDF pages 27-30); key codes are HP-97 (the form reads "97 Program Listing"; KEY ENTRY is the printer's)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+001  *LBLA  21 11
+002  .  -62
+003  0  00
+004  2  02
+005  ×  -35
+006  3  03
+007  ÷  -24
+008  STO4  35 04
+009  X⇄Y  -41
+010  3  03
+011  0  00
+012  ×  -35
+013  STO5  35 05
+014  SIN  41
+015  ×  -35
+016  10ˣ  16 33
+017  ST×1  35 -35 01
+018  RCL5  36 05
+019  1  01
+020  2  02
+021  0  00
+022  +  -55
+023  SIN  41
+024  RCL4  36 04
+025  ×  -35
+026  10ˣ  16 33
+027  ST×2  35 -35 02
+028  RCL5  36 05
+029  2  02
+030  4  04
+031  0  00
+032  +  -55
+033  SIN  41
+034  RCL4  36 04  # the faint code reads 35 04 (STO4); KEY ENTRY RCL4 is 36 04, as at step 024
+035  ×  -35
+036  10ˣ  16 33
+037  ST×3  35 -35 03
+038  DSP1  -63 01
+039  GTOD  22 14
+040  *LBLB  21 12
+041  .  -62
+042  3  03
+043  ×  -35
+044  1  01
+045  0  00
+046  X⇄Y  -41
+047  Yˣ  31
+048  ENT↑  -21
+049  ENT↑  -21
+050  ENT↑  -21
+051  ST×1  35 -35 01
+052  R↓  -31
+053  ST×2  35 -35 02
+054  R↓  -31
+055  ST×3  35 -35 03
+056  *LBLD  21 14
+057  0  00
+058  RCL1  36 01
+059  RCL2  36 02
+060  RCL3  36 03
+061  PRST  16 -14
+062  RTN  24
+063  *LBLC  21 13
+064  STO3  35 03
+065  R↓  -31
+066  STO2  35 02
+067  R↓  -31
+068  STO1  35 01
+069  RTN  24
+070  R/S  51

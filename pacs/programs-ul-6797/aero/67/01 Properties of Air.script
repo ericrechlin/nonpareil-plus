@@ -1,0 +1,10 @@
+# copied by tools/ul_6797.py from ../97/01 Properties of Air.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Aeronautical Engineering, page 2 (PDF page 6), sample problem: air at 300 degrees F
+# The book writes mu as 1.6146 x 10^-5 (SCI 4: 1.6146 -05).
+keys: 300 E A                  => 1.3930
+keys: 300 E B                  => 0.2428
+keys: 300 E C                  => 0.1743
+keys: 300 E D                  => 1.6146 -05
+# The book writes 759.70; A-D leave DSP 4 and E sets FIX, so the display is 759.7000.
+keys: 300 E                    => 759.7000

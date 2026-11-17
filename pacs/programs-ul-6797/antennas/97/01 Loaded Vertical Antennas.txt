@@ -1,0 +1,88 @@
+model: 97
+title: Loaded Vertical Antennas
+source: HP-67/97 Users' Library Solutions: Antennas, program 1 (book pages 1-4; PDF pages 5-8); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLa  21 16 11
+002  CF1  16 22 01
+003  RTN  24
+004  *LBLA  21 11
+005  F1?  16 23 01
+006  GTO1  22 01
+007  STO1  35 01
+008  SF1  16 21 01
+009  RTN  24
+010  *LBLB  21 12
+011  STO2  35 02
+012  RTN  24
+013  *LBLC  21 13
+014  STO3  35 03
+015  RTN  24
+016  *LBLD  21 14
+017  STO4  35 04
+018  RTN  24
+019  *LBLE  21 15
+020  STO5  35 05
+021  RTN  24
+022  *LBL1  21 01
+023  RCL1  36 01
+024  RCL2  36 02
+025  RCL3  36 03
+026  +  -55
+027  +  -55
+028  RCL4  36 04
+029  ÷  -24
+030  LOG  16 32
+031  1  01
+032  3  03
+033  8  08
+034  ×  -35
+035  RCL3  36 03
+036  RCL5  36 05
+037  3  03
+038  2  02
+039  .  -62
+040  8  08
+041  ÷  -24
+042  STO8  35 08
+043  ×  -35
+044  STO6  35 06
+045  TAN  43
+046  1/X  52
+047  RCL2  36 02
+048  RCL8  36 08
+049  ×  -35
+050  STO7  35 07
+051  TAN  43
+052  -  -45
+053  ×  -35
+054  2  02
+055  ÷  -24
+056  Pi  16 -24
+057  ÷  -24
+058  RCL5  36 05
+059  ÷  -24
+060  R/S  51
+061  RCL7  36 07
+062  COS  42
+063  ENT↑  -21
+064  ENT↑  -21
+065  RCL6  36 06
+066  ×  -35
+067  2  02
+068  ÷  -24
+069  X⇄Y  -41
+070  1  01
+071  +  -55
+072  RCL7  36 07
+073  ×  -35
+074  2  02
+075  ÷  -24
+076  +  -55
+077  ENT↑  -21
+078  ×  -35
+079  8  08
+080  2  02
+081  .  -62
+082  3  03
+083  ÷  -24
+084  RTN  24

@@ -1,0 +1,99 @@
+model: 97
+title: Position and/or Navigation by Two VOR's
+source: HP-67/97 Users' Library Solutions: Avigation, program 6 (book pages 23-28; PDF pages 27-32); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 0 (f a also sets DSP 0).
+001  *LBLa  21 16 11
+002  DSP0  -63 00
+003  CLX  -51
+004  RTN  24
+005  *LBLA  21 11
+006  STO1  35 01
+007  RTN  24
+008  *LBLA  21 11
+009  STO2  35 02
+010  RTN  24
+011  *LBLB  21 12
+012  STO3  35 03
+013  RTN  24
+014  *LBLC  21 13
+015  STO4  35 04
+016  RTN  24
+017  *LBLc  21 16 13
+018  RCL2  36 02
+019  RCL4  36 04
+020  -  -45
+021  SIN  41
+022  RCL3  36 03
+023  ×  -35
+024  RCL2  36 02
+025  RCL1  36 01
+026  -  -45
+027  SIN  41
+028  ÷  -24
+029  ABS  16 31
+030  RTN  24
+031  *LBLD  21 14
+032  STO5  35 05
+033  RTN  24
+034  *LBLD  21 14
+035  STO6  35 06
+036  RTN  24
+037  *LBLE  21 15
+038  RCL3  36 03
+039  RCL1  36 01
+040  RCL2  36 02
+041  -  -45
+042  SIN  41
+043  ÷  -24
+044  RCL2  36 02
+045  RCL4  36 04
+046  -  -45
+047  SIN  41
+048  ×  -35
+049  ABS  16 31
+050  2  02
+051  7  07
+052  0  00
+053  RCL1  36 01
+054  -  -45
+055  X⇄Y  -41
+056  →R  44
+057  STO7  35 07
+058  X⇄Y  -41
+059  STO8  35 08
+060  9  09
+061  0  00
+062  RCL5  36 05
+063  -  -45
+064  RCL6  36 06
+065  →R  44
+066  ST+7  35 -55 07
+067  X⇄Y  -41
+068  ST+8  35 -55 08   # the tape's key code reads "35-55 06" (the last digit is a 6, read at 300 dpi) beside ST+8; a printer tape prints both from one byte, so the code is taken from the mnemonic: R8 is the vector's other component (STO8 at step 059, RCL8 at step 069)
+069  RCL8  36 08
+070  RCL7  36 07
+071  →P  34
+072  X⇄Y  -41
+073  9  09
+074  0  00
+075  X⇄Y  -41
+076  -  -45
+077  0  00
+078  X⇄Y  -41
+079  X≤Y?  16 -35
+080  GSBe  23 16 15
+081  STO7  35 07
+082  R↓  -31
+083  R↓  -31
+084  STO8  35 08
+085  RCL7  36 07
+086  RTN  24
+087  *LBLE  21 15
+088  RCL8  36 08
+089  RTN  24
+090  *LBLe  21 16 15
+091  3  03
+092  6  06
+093  0  00
+094  +  -55
+095  RTN  24

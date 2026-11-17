@@ -1,0 +1,230 @@
+model: 67
+title: Horse Race
+source: HP-67/97 Users' Library Solutions: Games of Chance, program 9 (book pages 48-52; PDF pages 52-56); key codes are HP-67 (hand-written "67 Program Listing")
+# SET STATUS: flags 0-3 off, FIX (n not filled in).
+# The form writes the shifted keys without their prefix (π for h π, a / c / d for
+# f a / g c, CF 0 for h CF 0 ...); KEY ENTRY is as printed.
+001  g LBL a  32 25 11
+002  RCL E  34 15
+003  π  35 73
+004  +  61
+005  2  02
+006  9  09
+007  ×  71
+008  FRAC  32 83
+009  STO E  33 15
+010  RTN  35 22
+011  LBL E  31 25 15
+012  CF 0  35 61 00
+013  CF 1  35 61 01
+014  DSP 0  23 00
+015  CL REG  31 43  # the 67's CL REG key (ROM CLRG): as printed
+016  P⇄S  31 42
+017  CL REG  31 43  # the 67's CL REG key (ROM CLRG): as printed
+018  1  01
+019  R/S  84
+020  STO E  33 15
+021  2  02
+022  R/S  84
+023  STO D  33 14
+024  h (STI)  35 33  # the form's h (STI) is h ST I (ROM STOI): as printed
+025  LBL 9  31 25 09
+026  a  32 22 11  # the form writes the bare label for GSB a (the 67 keys it as g then A: 32 22 11): as printed
+027  DSZ  31 33
+028  GTO 9  22 09
+029  1  01
+030  0  00
+031  ×  71
+032  1  01
+033  +  61
+034  INT  31 83
+035  STO B  33 12
+036  6  06
+037  ×  71
+038  STO C  33 13
+039  1  01
+040  h (STI)  35 33  # the form's h (STI) is h ST I (ROM STOI): as printed
+041  LBL 1  31 25 01
+042  RCL D  34 14
+043  h (RCI)  35 34  # the form's h (RCI) is h RC I (ROM RCLI): as printed
+044  x>y  32 81
+045  GTO f e  22 31 15
+046  R/S  84
+047  STO (i)  33 24
+048  STO + 9  33 61 09
+049  ISZ  31 34
+050  GTO 1  22 01
+051  g LBL e  32 25 15
+052  DSZ  31 33
+053  RCL 9  34 09
+054  STO A  33 11
+055  LBL 8  31 25 08
+056  RCL (i)  34 24
+057  RCL A  34 11
+058  ÷  81
+059  1/x  35 62
+060  1  01
+061  -  51
+062  STO (i)  33 24
+063  CHS  42
+064  P⇄S  31 42
+065  STO (i)  33 24
+066  P⇄S  31 42
+067  DSZ  31 33
+068  GTO 8  22 08
+069  P⇄S  31 42
+070  RCL B  34 12
+071  STO 0  33 00
+072  RCL C  34 13
+073  STO 9  33 09
+074  LBL 2  31 25 02
+075  CLX  44
+076  DSP 0  23 00
+077  R/S  84
+078  h (STI)  35 33  # the form's h (STI) is h ST I (ROM STOI): as printed
+079  P⇄S  31 42
+080  RCL (i)  34 24
+081  DSP 1  23 01
+082  PSE  35 72
+083  P⇄S  31 42
+084  GTO 2  22 02
+085  LBL D  31 25 14
+086  a  32 22 11  # the form writes the bare label for GSB a (the 67 keys it as g then A: 32 22 11): as printed
+087  RCL D  34 14
+088  ×  71
+089  1  01
+090  +  61
+091  INT  31 83
+092  h (STI)  35 33  # the form's h (STI) is h ST I (ROM STOI): as printed
+093  RCL (i)  34 24
+094  π  35 73
+095  x=y  32 51
+096  GTO D  22 14
+097  R↓  35 53
+098  RCL 0  34 00
+099  STO + (i)  33 61 24
+100  RCL (i)  34 24
+101  RCL 9  34 09
+102  x≤y  32 71
+103  GTO 3  22 03
+104  GTO D  22 14
+105  LBL 3  31 25 03
+106  F? 0  35 71 00
+107  GTO 4  22 04
+108  h (RCI)  35 34  # the form's h (RCI) is h RC I (ROM RCLI): as printed
+109  STO A  33 11
+110  SF 0  35 51 00
+111  π  35 73
+112  STO (i)  33 24
+113  GTO D  22 14
+114  LBL 4  31 25 04
+115  F? 1  35 71 01
+116  GTO 5  22 05
+117  h (RCI)  35 34  # the form's h (RCI) is h RC I (ROM RCLI): as printed
+118  STO B  33 12
+119  SF 1  35 51 01
+120  π  35 73
+121  STO (i)  33 24
+122  GTO D  22 14
+123  LBL 5  31 25 05
+124  h (RCI)  35 34  # the form's h (RCI) is h RC I (ROM RCLI): as printed
+125  STO C  33 13
+126  RCL A  34 11
+127  EEX  43
+128  2  02
+129  ×  71
+130  RCL B  34 12
+131  EEX  43
+132  1  01
+133  ×  71
+134  +  61
+135  RCL C  34 13
+136  +  61
+137  P⇄S  31 42
+138  RTN  35 22
+139  LBL A  31 25 11
+140  RCL A  34 11
+141  c  32 22 13  # the form writes the bare label for GSB c (32 22 13): as printed
+142  d  32 22 14  # the form writes the bare label for GSB d (32 22 14): as printed
+143  STO 0  33 00
+144  -x-  31 84
+145  RCL B  34 12
+146  c  32 22 13  # the form writes the bare label for GSB c (32 22 13): as printed
+147  2  02
+148  ÷  81
+149  d  32 22 14  # the form writes the bare label for GSB d (32 22 14): as printed
+150  -x-  31 84
+151  RCL C  34 13
+152  c  32 22 13  # the form writes the bare label for GSB c (32 22 13): as printed
+153  2  02
+154  .  83
+155  9  09
+156  ÷  81
+157  d  32 22 14  # the form writes the bare label for GSB d (32 22 14): as printed
+158  -x-  31 84
+159  CLX  44
+160  DSP 0  23 00
+161  RTN  35 22
+162  LBL B  31 25 12
+163  RCL B  34 12
+164  c  32 22 13  # the form writes the bare label for GSB c (32 22 13): as printed
+165  2  02
+166  .  83
+167  2  02
+168  ÷  81
+169  d  32 22 14  # the form writes the bare label for GSB d (32 22 14): as printed
+170  STO 0  33 00
+171  -x-  31 84
+172  RCL C  34 13
+173  c  32 22 13  # the form writes the bare label for GSB c (32 22 13): as printed
+174  3  03
+175  ÷  81
+176  STO + 0  33 61 00
+177  RCL 0  34 00
+178  3  03
+179  ÷  81
+180  d  32 22 14  # the form writes the bare label for GSB d (32 22 14): as printed
+181  -x-  31 84
+182  CLX  44
+183  DSP 0  23 00
+184  RTN  35 22
+185  LBL C  31 25 13
+186  RCL C  34 13
+187  c  32 22 13  # the form writes the bare label for GSB c (32 22 13): as printed
+188  3  03
+189  .  83
+190  3  03
+191  ÷  81
+192  d  32 22 14  # the form writes the bare label for GSB d (32 22 14): as printed
+193  -x-  31 84
+194  CLX  44
+195  DSP 0  23 00
+196  RTN  35 22
+197  g LBL c  32 25 13
+198  h (STI)  35 33  # the form's h (STI) is h ST I (ROM STOI): as printed
+199  RCL (i)  34 24
+200  2  02
+201  ×  71
+202  2  02
+203  +  61
+204  RTN  35 22
+205  g LBL d  32 25 14
+206  INT  31 83
+207  ENT↑  41
+208  LST X  35 82
+209  FRAC  32 83
+210  5  05
+211  ×  71
+212  INT  31 83
+213  .  83
+214  2  02
+215  ×  71
+216  +  61
+217  DSP 2  23 02
+218  2  02
+219  .  83
+220  2  02
+221  x>y  32 81
+222  x≷y  35 52
+223  R↓  35 53
+224  RTN  35 22

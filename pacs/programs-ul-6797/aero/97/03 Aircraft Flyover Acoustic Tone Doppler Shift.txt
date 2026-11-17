@@ -1,0 +1,89 @@
+model: 97
+title: Aircraft Flyover Acoustic Tone Doppler Shift
+source: HP-67/97 Users' Library Solutions: Aeronautical Engineering, program 3 (book pages 9-12; PDF pages 13-16); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLA  21 11
+002  STO2  35 02
+003  X⇄Y  -41
+004  STO4  35 04
+005  X⇄Y  -41
+006  RTN  24
+007  *LBLB  21 12
+008  STO3  35 03
+009  X⇄Y  -41
+010  STO6  35 06
+011  RTN  24
+012  *LBLC  21 13
+013  FIX  -11
+014  DSP2  -63 02
+015  STO1  35 01
+016  RCL4  36 04
+017  4  04
+018  5  05
+019  9  09
+020  +  -55
+021  √X  54
+022  2  02
+023  9  09
+024  .  -62
+025  0  00
+026  4  04
+027  ×  -35
+028  RCL3  36 03
+029  X⇄Y  -41
+030  ÷  -24
+031  RCL1  36 01
+032  RCL2  36 02
+033  +  -55
+034  COS  42
+035  ×  -35
+036  CHS  -22
+037  1  01
+038  +  -55
+039  1/X  52
+040  R/S  51
+041  RCL6  36 06
+042  ×  -35
+043  STO5  35 05
+044  RTN  24
+045  *LBLD  21 14
+046  STO5  35 05
+047  0  00
+048  STOI  35 46
+049  *LBL1  21 01
+050  DSZI  16 25 46
+051  RCLI  36 46
+052  CHS  -22
+053  1  01
+054  6  06
+055  +  -55
+056  1  01
+057  0  00
+058  ÷  -24
+059  10ˣ  16 33
+060  STO7  35 07
+061  1  01
+062  .  -62
+063  1  01
+064  2  02
+065  2  02
+066  5  05
+067  ×  -35
+068  RCL5  36 05
+069  X>Y?  16 -34
+070  GTO1  22 01
+071  RCL7  36 07
+072  RCL5  36 05
+073  X⇄Y  -41
+074  ÷  -24
+075  R/S  51
+076  RCLI  36 46
+077  CHS  -22
+078  1  01
+079  6  06
+080  +  -55
+081  R/S  51
+082  RCL7  36 07
+083  SCI  -12
+084  DSP1  -63 01
+085  RTN  24

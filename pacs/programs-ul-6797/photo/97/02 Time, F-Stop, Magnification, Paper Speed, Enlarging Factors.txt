@@ -1,0 +1,77 @@
+model: 97
+title: Time, F-Stop, Magnification, Paper Speed, Enlarging Factors
+source: HP-67/97 Users' Library Solutions: Photo Dark Room, program 2 (book pages 6-9; PDF pages 10-13); key codes are HP-97 (the form reads "97 Program Listing"; KEY ENTRY is the printer's)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Steps 002-006 are the K factor 31.25 of the sample problem ("must be determined by
+# user, see page 1"; User Instructions step 1: key it in as KK.kk).
+001  *LBLE  21 15
+002  3  03
+003  1  01
+004  .  -62
+005  2  02
+006  5  05
+007  STO5  35 05
+008  RTN  24
+009  *LBLA  21 11
+010  STO1  35 01
+011  RTN  24
+012  *LBLa  21 16 11
+013  RCL5  36 05
+014  RCL3  36 03
+015  RCL2  36 02
+016  ×  -35
+017  ENT↑  -21
+018  ×  -35
+019  RCL5  36 05
+020  ×  -35
+021  RCL4  36 04
+022  ÷  -24
+023  STO1  35 01
+024  RTN  24
+025  *LBLB  21 12
+026  STO2  35 02
+027  RTN  24
+028  *LBLb  21 16 12
+029  RCL1  36 01
+030  RCL5  36 05
+031  ÷  -24
+032  RCL4  36 04
+033  ×  -35
+034  RCL3  36 03
+035  ENT↑  -21
+036  ×  -35
+037  ÷  -24
+038  √X  54
+039  STO2  35 02
+040  RTN  24
+041  *LBLC  21 13
+042  STO3  35 03
+043  RTN  24
+044  *LBLc  21 16 13
+045  RCL1  36 01
+046  RCL5  36 05
+047  ÷  -24
+048  RCL4  36 04
+049  ×  -35
+050  RCL2  36 02
+051  ENT↑  -21
+052  ×  -35
+053  ÷  -24
+054  √X  54
+055  STO3  35 03
+056  RTN  24
+057  *LBLD  21 14
+058  STO4  35 04
+059  RTN  24
+060  *LBLd  21 16 14
+061  RCL5  36 05
+062  RCL1  36 01
+063  ÷  -24
+064  RCL3  36 03
+065  RCL2  36 02
+066  ×  -35
+067  ENT↑  -21
+068  ×  -35
+069  ×  -35
+070  STO4  35 04
+071  RTN  24

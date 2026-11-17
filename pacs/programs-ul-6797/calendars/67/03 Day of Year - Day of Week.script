@@ -1,0 +1,22 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Calendars, page 14 (PDF page 18), solutions (1)-(5), run in order from power-on after f E (store constants) and E (print option on)
+# Hand-written for the 67 (no printer): the 97 script without its print: lines.
+# With flag 0 set, PRTX pauses about 5 s on the 67; the last value is shown during its
+# pause and after the stop, so each run is let finish (wait:) before the next key.
+keys: f E                      => 0.00
+keys: E                        => 1.00
+# (1) Day of year of July 4, 1976.
+keys: 7.041976 A               => 186.
+wait: 8
+# (2) Remaining days in the year.
+keys: C                        => 180.
+wait: 8
+# (3) Day of week (0 = Sunday).
+keys: D                        => 0.
+wait: 8
+# (4) Date of the 320th day of 1957.
+keys: 1957 ENTER               => 1957.
+keys: 320 B                    => 11.161957
+wait: 8
+# (5) Day of week (6 = Saturday).
+keys: D                        => 6.

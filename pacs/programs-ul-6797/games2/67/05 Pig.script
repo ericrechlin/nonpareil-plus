@@ -1,0 +1,14 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Games of Chance, page 24 (PDF page 28), sample problem (3 players, seed 5)
+# Hand-written for the 67 (no printer: PRTX pauses). The book marks printed values "***" and the display "*". Each throw prints the
+# die, the total of previous turns and the big total; the display is the player.
+keys: 3 f E                    => 1.
+keys: 5 E                      => 1.
+keys: C                        => 5.
+keys: C                        => 2.
+keys: C                        => 6.
+keys: 1 A                      => 1.
+keys: A                        => 1.
+keys: A                        => 1.
+keys: A                        => 1.
+keys: B                        => 2.

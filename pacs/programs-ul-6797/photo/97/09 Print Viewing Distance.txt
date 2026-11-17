@@ -1,0 +1,96 @@
+model: 97
+title: Print Viewing Distance
+source: HP-67/97 Users' Library Solutions: Photo Dark Room, program 9 (book pages 35-38; PDF pages 39-42); key codes are HP-97 (the form reads "97 Program Listing"; KEY ENTRY is the printer's)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+001  *LBLA  21 11
+002  STO1  35 01
+003  CLX  -51
+004  RCL2  36 02
+005  X≠Y?  16 -32
+006  GTO4  22 04
+007  RCL1  36 01
+008  GTO1  22 01
+009  *LBL4  21 04
+010  1  01
+011  RCL1  36 01
+012  ×  -35
+013  ×  -35
+014  RTN  24
+015  *LBLB  21 12
+016  STO2  35 02
+017  CLX  -51
+018  RCL1  36 01
+019  X≠Y?  16 -32
+020  GTO5  22 05
+021  RCL2  36 02
+022  GTO1  22 01
+023  *LBL5  21 05
+024  1  01
+025  RCL2  36 02
+026  ×  -35
+027  ×  -35
+028  RTN  24
+029  *LBLC  21 13
+030  STO3  35 03
+031  CLX  -51
+032  RCL1  36 01
+033  X=Y?  16 -33
+034  GTO2  22 02
+035  RCL3  36 03
+036  X⇄Y  -41
+037  ÷  -24
+038  RTN  24
+039  *LBLD  21 14
+040  CLRG  16 -53
+041  RTN  24
+042  *LBLE  21 15
+043  2  02
+044  5  05
+045  .  -62
+046  4  04
+047  ÷  -24
+048  R/S  51
+049  1  01
+050  2  02
+051  ÷  -24
+052  RTN  24
+053  *LBL1  21 01
+054  RCL3  36 03
+055  0  00
+056  X=Y?  16 -33
+057  RTN  24
+058  +  -55
+059  X⇄Y  -41
+060  ÷  -24
+061  RTN  24
+062  *LBL2  21 02
+063  RCL3  36 03
+064  RCL2  36 02
+065  0  00
+066  X=Y?  16 -33
+067  RTN  24
+068  +  -55
+069  ÷  -24
+070  RTN  24
+071  *LBLa  21 16 11
+072  →P  34
+073  STO4  35 04
+074  R↓  -31
+075  R↓  -31
+076  →P  34
+077  RCL4  36 04
+078  X⇄Y  -41
+079  ÷  -24
+080  RTN  24
+081  *LBLb  21 16 12
+082  1  01
+083  2  02
+084  ×  -35
+085  *LBLc  21 16 13
+086  2  02
+087  5  05
+088  .  -62
+089  4  04
+090  ×  -35
+091  RTN  24
+092  R/S  51

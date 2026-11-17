@@ -1,0 +1,6 @@
+# copied by tools/ul_6797.py from ../97/08 DME Speed Correction.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Avigation, page 35 (PDF page 39), sample problem: course 265, 220 TO radial, DME speed 123 knots; then 7 n.m. away and 10,000 ft above the station
+# f a sets DSP 0 (step 002), so the book's 174 and 179 show as "174." and "179.".
+keys: f A 265 A 220 B 123 C    => 174.
+keys: 7 D 10000 E              => 179.

@@ -1,0 +1,13 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: High-Level Math, page 64 (PDF page 68), sample problems 1-2; RAD and SCI 9 from the SET STATUS (page 67)
+# The 67 keymap names only the unshifted keys: RAD is h CHS, SCI is g DSP, D→R is g #73 (the 2 key),
+# TAN and COS are f #64 and f #63 (the 6 and 5 keys).
+keys: h CHS g DSP DSP 9
+# (1) The book writes the result as 23.71650742; in SCI 9 the display is 2.371650742 01.
+keys: EEX 10 ENTER EEX CHS 11 A  => 2.371650742 01
+# (2) phi = 80 degrees, k' = cos 24 degrees, as the book keys them.
+keys: 80 g #73  => 1.396263402 00
+keys: f #64  => 5.671281833 00
+keys: 24 g #73  => 4.188790205-01
+keys: f #63  => 9.135454576-01
+keys: E  => 1.344059030 00

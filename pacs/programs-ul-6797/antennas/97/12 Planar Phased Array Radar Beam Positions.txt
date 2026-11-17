@@ -1,0 +1,88 @@
+model: 97
+title: Planar Phased Array Radar Beam Positions
+source: HP-67/97 Users' Library Solutions: Antennas, program 12 (book pages 50-53; PDF pages 54-57); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX (n left blank).
+001  *LBLa  21 16 11
+002  STO7  35 07
+003  RTN  24
+004  *LBLA  21 11
+005  STO1  35 01
+006  SIN⁻¹  16 41
+007  COS  42
+008  STO2  35 02
+009  X⇄Y  -41
+010  STO3  35 03
+011  SIN⁻¹  16 41
+012  COS  42
+013  STO4  35 04
+014  GSBC  23 13
+015  ×  -35
+016  X⇄Y  -41
+017  RCL1  36 01
+018  ×  -35
+019  -  -45
+020  GSBD  23 14
+021  STO8  35 08
+022  R/S  51
+023  GSBE  23 15
+024  +  -55
+025  SIN⁻¹  16 41
+026  RTN  24
+027  *LBLB  21 12
+028  ENT↑  -21
+029  ENT↑  -21
+030  1  01
+031  ×  -35
+032  SIN  41
+033  STO1  35 01
+034  R↓  -31
+035  COS  42
+036  STO2  35 02
+037  R↓  -31
+038  SIN  41
+039  STO3  35 03
+040  R↓  -31
+041  COS  42
+042  STO4  35 04
+043  GSBC  23 13
+044  RCL2  36 02
+045  ×  -35
+046  R↑  16 -31
+047  RCL1  36 01
+048  ×  -35
+049  +  -55
+050  GSBD  23 14
+051  SIN  41
+052  STO8  35 08
+053  R/S  51
+054  GSBE  23 15
+055  -  -45
+056  RTN  24
+057  *LBLC  21 13
+058  RCL7  36 07
+059  COS  42
+060  STO5  35 05
+061  RCL7  36 07
+062  SIN  41
+063  STO6  35 06
+064  R↓  -31
+065  ×  -35
+066  RTN  24
+067  *LBLD  21 14
+068  RCL2  36 02
+069  RCL3  36 03
+070  ×  -35
+071  X⇄Y  -41
+072  ÷  -24
+073  TAN⁻¹  16 43
+074  RTN  24
+075  *LBLE  21 15
+076  RCL5  36 05
+077  RCL1  36 01
+078  ×  -35
+079  RCL6  36 06
+080  RCL4  36 04
+081  RCL2  36 02
+082  ×  -35
+083  ×  -35
+084  RTN  24

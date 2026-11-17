@@ -1,0 +1,119 @@
+model: 97
+title: Anesthesia Parameters II
+source: HP-67/97 Users' Library Solutions: Anesthesia, program 2 (book pages 6-9; PDF pages 10-13); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing, one page)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 1.
+# Data card (registers, page 9): R0 99420.220, R1 116303.2274, R2 131500.230, R3 107974.222,
+# R4 133947.2137 (the last digit sits under the cell border; 7 by example 4: 22.72 needs C = 213.7, 213 gives 21.84), R5 105926.213; S0 6.78574, S1 6.90328, S2 7.02808, S3 6.8468, S4 7.08798,
+# S5 6.92546 (each Rn holds 100 B + C / 1000, Sn holds A, for agent n + 1).
+001  *LBLa  21 16 11
+002  3  03
+003  2  02
+004  -  -45
+005  5  05
+006  ×  -35
+007  9  09
+008  ÷  -24
+009  *LBLA  21 11
+010  STOE  35 15
+011  RTN  24
+012  *LBLB  21 12
+013  1  01
+014  -  -45
+015  STOI  35 46
+016  RCLi  36 45
+017  INT  16 34
+018  EEX  -23
+019  2  02
+020  ÷  -24
+021  CHS  -22
+022  RCLi  36 45
+023  FRC  16 44
+024  EEX  -23
+025  3  03
+026  ×  -35
+027  RCLE  36 15
+028  PRTX  -14
+029  +  -55
+030  ÷  -24
+031  X⇄Y  -41
+032  1  01
+033  0  00
+034  +  -55
+035  STOI  35 46
+036  CLX  -51
+037  RCLi  36 45
+038  +  -55
+039  10ˣ  16 33
+040  STOD  35 14
+041  PRTX  -14
+042  SPC  16 -11
+043  RTN  24
+044  *LBLb  21 16 12
+045  STOB  35 12
+046  R↓  -31
+047  STOC  35 13
+048  *LBL0  21 00
+049  GSBB  23 12
+050  RCLE  36 15
+051  RCLB  36 12
+052  +  -55
+053  STOE  35 15
+054  RCLC  36 13
+055  GTO0  22 00
+056  *LBLc  21 16 13
+057  STOB  35 12
+058  R↓  -31
+059  STOA  35 11
+060  X⇄Y  -41
+061  STOC  35 13
+062  PRTX  -14
+063  X⇄Y  -41
+064  PRTX  -14
+065  *LBL1  21 01
+066  GSBC  23 13
+067  PRTX  -14
+068  SPC  16 -11
+069  DSP1  -63 01
+070  RCLC  36 13
+071  RCLB  36 12
+072  RCLA  36 11
+073  +  -55
+074  STOA  35 11
+075  PRTX  -14
+076  GTO1  22 01
+077  *LBLC  21 13
+078  SF2  16 21 02
+079  GSBD  23 14
+080  R↓  -31
+081  +  -55
+082  LSTX  16 -63
+083  R↑  16 -31
+084  ×  -35
+085  X⇄Y  -41
+086  ÷  -24
+087  1  01
+088  X>Y?  16 -34
+089  DSP2  -63 02
+090  R↓  -31
+091  RTN  24
+092  *LBLD  21 14
+093  7  07
+094  6  06
+095  0  00
+096  ×  -35
+097  LSTX  16 -63
+098  RCLD  36 14
+099  -  -45
+100  ÷  -24
+101  RCLD  36 14
+102  7  07
+103  .  -62
+104  6  06
+105  ÷  -24
+106  F2?  16 23 02
+107  RTN  24
+108  PRTX  -14
+109  R↓  -31
+110  PRTX  -14
+111  SPC  16 -11
+112  RTN  24

@@ -1,0 +1,45 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Anesthesia, page 7 (PDF page 11), sample problems 1-5, run in order; data card from the register table, page 9 (PDF page 13)
+# Hand-written for each model: on the 67 FIX n is f DSP DSP n and P⇄S is f CHS; no printer
+# (PRTX is f -x-, a pause of about 5 s), so only the steady display is checked, after
+# "wait:" lets the pauses end (a key pressed during a pause is lost).
+# SET STATUS: FIX, n = 1. The data card (side 1 and side 2) is keyed in from the register table.
+keys: f DSP DSP 1
+keys: 99420.220 STO 0 116303.2274 STO 1 131500.230 STO 2 107974.222 STO 3 133947.2137 STO 4 105926.213 STO 5
+keys: f CHS 6.78574 STO 0 6.90328 STO 1 7.02808 STO 2 6.8468 STO 3 7.08798 STO 4 6.92546 STO 5 f CHS
+# (1) 68.5 F to C; Pv of halothane (4): pauses on 20.3, stops on Pv.
+keys: 68.5 f A                         => 20.3
+keys: 4 B
+wait: 10
+keys:                                  => 245.6
+# (2) Pv table for chloroform (2) from 18 C in 0.5 C steps (18.0, 145.9, 18.5, 149.1 ...
+# in pauses); the table runs until R/S. The halted display is not checked.
+keys: 18 A                             => 18.0
+keys: 2 ENTER .5 f B
+wait: 22
+stop: R/S
+# (3) 21 C, halothane: Pv; delivered concentration for 2500 ml diluent, 85 then 25 ml kettle flow.
+keys: 21 A                             => 21.0
+keys: 4 B
+wait: 10
+keys:                                  => 253.2
+keys: 2500 ENTER 85 C                  => 1.6
+# Below 1 % C sets DSP 2, which stays set.
+keys: 2500 ENTER 25 C                  => 0.49
+# (4) Methoxyflurane (5) at 20 C (DSP 2 is still set: the book's "20" shows 20.00),
+# then the concentration table: 2000 ml diluent, kettle flow 20, 40 ... ml (2000, 20,
+# 0.03, 40, 0.06 ... in pauses; runs until R/S).
+keys: 20 A                             => 20.00
+keys: 5 B
+wait: 10
+keys:                                  => 22.72
+keys: 2000 ENTER 20 ENTER 20 f C
+wait: 27
+stop: R/S
+# (5) 150 ml through the kettle: % saturated vapor (2.99, a pause) and vaporizer output.
+# The table loop switches between DSP 1 and DSP 2, so where R/S halts it decides the
+# display; the book's 2.99 and 154.62 are DSP 2, keyed here.
+keys: f DSP DSP 2
+keys: 150 D
+wait: 15
+keys:                                  => 154.62

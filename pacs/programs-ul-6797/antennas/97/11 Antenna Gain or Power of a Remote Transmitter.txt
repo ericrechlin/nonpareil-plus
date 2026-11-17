@@ -1,0 +1,62 @@
+model: 97
+title: Antenna Gain or Power of a Remote Transmitter
+source: HP-67/97 Users' Library Solutions: Antennas, program 11 (book pages 46-49; PDF pages 50-53); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLa  21 16 11
+002  Pi  16 -24
+003  4  04
+004  ×  -35
+005  ENT↑  -21
+006  ×  -35
+007  .  -62
+008  2  02
+009  9  09
+010  9  09
+011  7  07
+012  9  09
+013  2  02
+014  5  05
+015  ENT↑  -21
+016  ×  -35
+017  ÷  -24
+018  STO8  35 08
+019  CLX  -51
+020  RTN  24
+021  *LBLA  21 11
+022  ST÷8  35 -24 08
+023  RTN  24
+024  *LBLB  21 12
+025  ×  -35
+026  ENT↑  -21
+027  ×  -35
+028  ST×8  35 -35 08
+029  RTN  24
+030  *LBLC  21 13
+031  ÷  -24
+032  RCL8  36 08
+033  ×  -35
+034  RTN  24
+035  *LBLD  21 14
+036  1  01
+037  .  -62
+038  8  08
+039  5  05
+040  3  03
+041  2  02
+042  5  05
+043  ×  -35
+044  RTN  24
+045  *LBLE  21 15
+046  1  01
+047  .  -62
+048  6  06
+049  0  00
+050  9  09
+051  3  03
+052  4  04
+053  7  07
+054  2  02
+055  1  01
+056  9  09
+057  ×  -35
+058  RTN  24

@@ -1,0 +1,63 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Beams and Columns, page 43 (PDF page 49), examples 1 and 2 (card 1 part); user instructions page 44 (PDF page 50)
+# Hand-written for the 97 (the same run as the 67 script, with the 97's keys: CL REG is f 2,
+# STI is STO I). PRINT x prints e_b, M_b, P_b (B) and 0, 0, Pu (C); MAN print mode
+# (switch 1 position 0) so the tape holds only that output.
+# Card 2 is read during the pause loop that ends D (user instructions step 7, page 45):
+# the script halts the loop (stop: R/S), loads card 2 (load:, registers kept, as reading
+# the card does) and runs it from its step 001 (LBL E) with R/S, as the calculator goes on
+# after the card is read. Card 2 shows e and Mu, then stops on Pu.
+switch: 1 0
+# Step 1 of the instructions: f CL REG, CLx h STI (both show 0.00 on a fresh calculator).
+keys: f 2                                            => 0.00
+keys: CLx STO I                                      => 0.00
+# Example 1. f a shows Ey in DSP 5 (the book writes .00207).
+keys: 60000 ENTER 3750 f A                           => 0.00207
+keys: 20 A 20 A 17.5 A 2.5 A 3.0 A                   => 3.00
+# 1.) B: e_b, M_b, P_b (the book writes 10.46, 4,039,107.84 and 386,165.63).
+keys: B                                              => 386165.63
+print: 10.46 ***
+print: 4039107.84 ***
+print: 386165.63 ***
+# 2.) C: 0, 0 and Pu (the book writes 1,131,112.5).
+keys: C                                              => 1131112.50
+print: 0.00 ***
+print: 0.00 ***
+print: 1131112.50 ***
+# 3.) D: e_d = 4.84 >= e_min; the pause loop then flashes the step (+1) until card 2 is read.
+keys: 4.84 D
+wait: 10
+stop: R/S
+keys:                                                => 1.00
+# Card 2: e, Mu and Pu (the book writes e = 4.84, Mu = 3,184,176.81, Pu = 658,197.39;
+# the second digit of Pu is a flat-topped 5: Mu / Pu = 4.84 = e).
+load: 08b Concrete Columns Ultimate Strength Design (card 2).txt
+
+keys: R/S
+wait: 600
+keys:                                                => 658197.39
+print: 4.84 ***
+print: 3184176.81 ***
+print: 658197.39 ***
+# Example 2: card 1 is read again (instructions step 8: a new problem goes to step 1).
+load: 08a Concrete Columns Ultimate Strength Design (card 1).txt
+
+# Again from step 1 (f CL REG leaves X, so only CLx STO I shows 0.00).
+keys: f 2 CLx STO I                                  => 0.00
+keys: 60000 ENTER 3750 f A                           => 0.00207
+keys: 36 A 36 A 33.49 A 2.51 A 11.43 A               => 11.43
+# 1.0 D: e_d below e_min = .1 t = 3.6 calls Error (0/0 at label c).
+keys: 1.0 D                                          => Error
+keys: CLx 10.00 D
+wait: 10
+stop: R/S
+keys:                                                => 1.00
+# Card 2: e, Mu and Pu (the book writes e = 9.99 in, Mu = 21,493,813.47, Pu = 2,150,761.79).
+load: 08b Concrete Columns Ultimate Strength Design (card 2).txt
+
+keys: R/S
+wait: 600
+keys:                                                => 2150761.79
+print: 9.99 ***
+print: 21493813.47 ***
+print: 2150761.79 ***

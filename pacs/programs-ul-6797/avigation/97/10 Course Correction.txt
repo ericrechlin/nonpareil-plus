@@ -1,0 +1,87 @@
+model: 97
+title: Course Correction
+source: HP-67/97 Users' Library Solutions: Avigation, program 10 (book pages 42-47; PDF pages 46-51); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2 (the n is a handwritten stroke written over the ENG line, read as 2, the power-on setting).
+001  *LBLa  21 16 11
+002  CLRG  16 -53
+003  CLX  -51
+004  RTN  24
+005  *LBLA  21 11
+006  STO1  35 01
+007  RTN  24
+008  *LBLB  21 12
+009  STO4  35 04
+010  RTN  24
+011  *LBLC  21 13
+012  STO2  35 02
+013  RTN  24
+014  *LBLD  21 14
+015  STO3  35 03
+016  RTN  24
+017  *LBLE  21 15
+018  RCL2  36 02
+019  0  00
+020  X≤Y?  16 -35
+021  GTO3  22 03
+022  RCL2  36 02
+023  X²  53
+024  RCL1  36 01
+025  X²  53
+026  -  -45
+027  √X  54
+028  ENT↑  -21
+029  *LBL3  21 03
+030  R↓  -31
+031  STO5  35 05
+032  RCL4  36 04
+033  -  -45
+034  X²  53
+035  RCL1  36 01
+036  X²  53
+037  +  -55
+038  √X  54
+039  STO6  35 06
+040  RCL1  36 01
+041  X⇄Y  -41
+042  ÷  -24
+043  SIN⁻¹  16 41
+044  STO7  35 07
+045  RCL3  36 03
+046  X>0?  16 -44
+047  GTO1  22 01
+048  CHS  -22
+049  RCL1  36 01
+050  RCL5  36 05
+051  ÷  -24
+052  TAN⁻¹  16 43
+053  +  -55
+054  *LBL1  21 01
+055  RCL7  36 07
+056  +  -55
+057  STO8  35 08
+058  3  03
+059  6  06
+060  0  00
+061  X≤Y?  16 -35
+062  GSBe  23 16 15
+063  0  00
+064  RCL8  36 08
+065  X≤Y?  16 -35
+066  GSBd  23 16 14
+067  0  00
+068  +  -55
+069  STO8  35 08
+070  RTN  24
+071  *LBLE  21 15
+072  RCL6  36 06
+073  RTN  24
+074  *LBLe  21 16 15
+075  -  -45
+076  STO8  35 08
+077  RTN  24
+078  *LBLd  21 16 14
+079  3  03
+080  6  06
+081  0  00
+082  +  -55
+083  RTN  24

@@ -1,0 +1,96 @@
+model: 97
+title: Mach Number and True Airspeed
+source: HP-67/97 Users' Library Solutions: Aeronautical Engineering, program 7 (book pages 28-31; PDF pages 32-35); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLA  21 11
+002  3  03
+003  5  05
+004  6  06
+005  6  06
+006  EEX  -23
+007  CHS  -22
+008  6  06
+009  ×  -35
+010  CHS  -22
+011  5  05
+012  1  01
+013  8  08
+014  .  -62
+015  6  06
+016  7  07
+017  +  -55
+018  LSTX  16 -63
+019  ÷  -24
+020  5  05
+021  .  -62
+022  2  02
+023  5  05
+024  6  06
+025  3  03
+026  Yˣ  31
+027  STO6  35 06
+028  RTN  24
+029  *LBLB  21 12
+030  6  06
+031  6  06
+032  1  01
+033  .  -62
+034  5  05
+035  ÷  -24
+036  GSBE  23 15
+037  3  03
+038  .  -62
+039  5  05
+040  Yˣ  31
+041  1  01
+042  -  -45
+043  RCL6  36 06
+044  ÷  -24
+045  1  01
+046  +  -55
+047  .  -62
+048  2  02
+049  8  08
+050  6  06
+051  Yˣ  31
+052  1  01
+053  -  -45
+054  5  05
+055  ×  -35
+056  √X  54
+057  STO4  35 04
+058  RTN  24
+059  *LBLC  21 13
+060  STO3  35 03
+061  RTN  24
+062  *LBLD  21 14
+063  2  02
+064  7  07
+065  3  03
+066  +  -55
+067  STO5  35 05
+068  RCL4  36 04
+069  GSBE  23 15
+070  ÷  -24
+071  RCL5  36 05
+072  -  -45
+073  RCL3  36 03
+074  ×  -35
+075  RCL5  36 05
+076  +  -55
+077  √X  54
+078  3  03
+079  9  09  # the KEY ENTRY 9 is faint (its top is missing, it reads like a 3); the code is 09 and the formula is TAS = 39 M ...
+080  ×  -35
+081  RCL4  36 04
+082  ×  -35
+083  RTN  24
+084  *LBLE  21 15
+085  ENT↑  -21
+086  ×  -35
+087  .  -62
+088  2  02
+089  ×  -35
+090  1  01
+091  +  -55
+092  RTN  24

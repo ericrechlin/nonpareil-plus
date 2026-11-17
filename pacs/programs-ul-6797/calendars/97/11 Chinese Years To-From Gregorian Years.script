@@ -1,0 +1,25 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Calendars, page 60 (PDF page 64), sample problems (1)-(5); User Instructions page 61
+# (1) Convert the years 1924 and 1864 to Chinese years.
+# E initializes and shows 0 (page 61 prints "0."; from power-on the display is still FIX 2).
+keys: E                        => 0.00
+keys: 1924 A                   => 1.01
+keys: E 1864 A                 => 1.01
+# (2) Convert the Chinese year 1.01 to Gregorian year.
+keys: E 1.01 B                 => 1924.
+keys: C                        => 1984.
+keys: C                        => 2044.
+keys: E 1.01 B                 => 1924.
+keys: D                        => 1864.
+keys: D                        => 1804.
+# (3) Convert the year 1975 to Chinese year and back. After B's DSP 0, E shows "0." as page 61 prints.
+keys: E                        => 0.
+keys: 1975 A                   => 2.04
+keys: B                        => 1975.
+# (4) Convert the year 1776 to Chinese year and back.
+keys: E 1776 A                 => 3.09
+keys: B                        => 1956.
+keys: D D D                    => 1776.
+# (5) The illegal Chinese year 1.02 (parity 1 + 2 = 3) results in Error.
+# The book writes "Error"; the emulated HP-97 display shows "Error ." (decimal point lit); the book's value is kept, so this check FAILS on the 97 (reported in the book README).
+keys: E 1.02 B                 => Error

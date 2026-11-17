@@ -1,0 +1,12 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Beams and Columns, pages 36-37 (PDF pages 42-43), sample problems 1 and 2
+# SET STATUS is ENG 3 (the loader starts in FIX 2); the book's "x 10^n" values are the ENG 3 display.
+keys: ENG DSP 3
+# 1. SI units, L = 7.5 m and 12 m.
+keys: 248 EEX 6 f A 9.46 EEX CHS 3 A 7.5 B
+keys: 81 EEX CHS 3 C D                          => 918.2 03
+keys: E                                         => 1.736 06
+keys: 12 B D                                    => 442.8 03
+keys: E                                         => 844.5 03
+# 2. English units, with I instead of k.
+keys: 33000 f B 20 A 223 f C 350 B D            => 241.0 03

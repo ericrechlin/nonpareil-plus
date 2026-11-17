@@ -1,0 +1,40 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Calendars, page 45 (PDF page 49), solutions (1), (2), (3) last line, (4); page 46 (PDF page 50), expanded Long Count solution (6)
+# Hand-written for the 97 (STI is STO I; PRTX prints each output, marked * on page 45).
+# MAN print mode (switch 1 position 0) so the tape holds only the program's PRTX output.
+switch: 1 0
+# SET STATUS: FIX 8.
+keys: DSP 8
+# (1) 9.12.2.0.16 -> 5 Cib 14 Yaxkin
+keys: 9.12020016 A             => 5.14140600
+print: 5.14140600 ***
+# (2) LC 1842 - 8 -> 5 Ix 17 Cumku, then ten distance-number steps of 1 day (D prints each)
+keys: 1842 ENTER 8 − f A       => 5.12171700
+print: 5.12171700 ***
+keys: 10 STO I 1 D
+wait: 120
+keys:                          => 2.02020000
+print: 6.13181700 ***
+print: 7.14191700 ***
+print: 8.15001800 ***
+print: 9.16011800 ***
+print: 10.17021800 ***
+print: 11.18031800 ***
+print: 12.19041800 ***
+print: 13.20000000 ***
+print: 1.01010000 ***
+print: 2.02020000 ***
+# (3) last line: card 2 leaves the distance number 15039 in X (book page 45); keyed here.
+keys: 15039 STO 0 E            => 0.02011319
+print: 0.02011319 ***
+# (4) the 17138th day of the CR -> 4 Ahau 8 Cumku
+keys: 17138 C                  => 4.18081700
+print: 4.18081700 ***
+# Page 46, (6): the reduced distance number -2438400000 (the book stores it in S9 and
+# recalls it; keyed directly here); CLx A starts from LC 0. The book gives no value for
+# CLx A, so the printed lines after this point are not checked.
+keys: CLx A
+wait: 20
+keys: 1 STO I 2438400000 CHS D
+wait: 30
+keys:                          => 7.18030000

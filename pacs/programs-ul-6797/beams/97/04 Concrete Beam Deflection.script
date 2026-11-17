@@ -1,0 +1,25 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Beams and Columns, page 19 (PDF page 25), sample problem
+# Print mode MAN (switch 1 position 0), so only PREG prints.
+# The form's SET STATUS is blank; the book's printed tape is in FIX 3.
+# A ends with PREG: the tape lists R0-R9, A-E and I (labels handwritten beside them in the book).
+switch: 1 0
+keys: FIX DSP 3
+keys: 12 STO 1 8.5 STO 2 10 STO 3 4000 STO 4 150 STO 5 75 STO 6 .5 STO 7 0 STO 8 20 STO 9
+keys: A                     => 1.087
+print: 1.087 0
+print: 12.000 1
+print: 8.500 2
+print: 10.000 3
+print: 4000.000 4
+print: 150.000 5
+print: 75.000 6
+print: 0.500 7
+print: 0.000 8
+print: 20.000 9
+print: 11250.000 A
+print: 7905.694 B
+print: 1000.000 C
+print: 200.331 D  # the scan's tape prints 0 and 8 alike (1000.000 reads 1888.888); 200.331 by the program and the 0.621 + 0.466 = 1.087 check
+print: 477.837 E
+print: 0.621 I    # the tape's 6 reads like a 5; 1.087 (the book's result) = 0.621 creep + 0.466 immediate

@@ -1,0 +1,5 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Aeronautical Engineering, page 24 (PDF page 28), sample problem: M1 = 2.0, delta = 10 deg, k = 1.4
+# SET STATUS: FIX 4 (keyed: FIX DSP 4).
+keys: FIX DSP 4                => 0.0000
+keys: 2 x² STO 1 10 STO 2 1.4 STO 3 A => 39.3139

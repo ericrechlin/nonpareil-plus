@@ -1,0 +1,42 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Test Statistics, page 19 (PDF page 23), example: ranks of four samples (6, 8, 9 and 10 values)
+keys: A                        => 0.00
+keys: 29 B
+keys: 5 B
+keys: 26 B
+keys: 10 B
+keys: 33 B
+keys: 30 B                     => 6.00
+keys: C                        => 1.00
+keys: 11 B
+keys: 12 B
+keys: 9 B
+keys: 7 B
+keys: 20 B
+keys: 18 B
+keys: 19 B
+keys: 21 B
+keys: C                        => 2.00
+keys: 14 B
+keys: 28 B
+keys: 8 B
+keys: 25 B
+keys: 17 B
+keys: 15 B
+keys: 32 B
+keys: 4 B
+keys: 2 B
+keys: C                        => 3.00
+keys: 6 B
+keys: 27 B
+keys: 3 B
+keys: 16 B
+keys: 24 B
+keys: 13 B
+keys: 1 B
+keys: 31 B
+keys: 22 B
+keys: 23 B
+keys: C                        => 4.00
+keys: D                        => 2.29
+keys: E                        => 3.00

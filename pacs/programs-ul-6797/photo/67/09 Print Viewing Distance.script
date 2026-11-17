@@ -1,0 +1,20 @@
+# copied by tools/ul_6797.py from ../97/09 Print Viewing Distance.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Photo Dark Room, page 36 (PDF page 40), sample problems A-D
+# A) 135 mm lens, enlarged 8 times: "3.54 feet. [D]135 [A]8 [B][E][R/S] -> 3.54"
+# (A shows 0.00, User Instructions step 3; B the viewing distance in mm, E inches,
+# R/S feet; only the values the book prints are checked.)
+keys: D 135 A                  => 0.00
+keys: 8 B
+keys: E
+keys: R/S                      => 3.54
+# B) 20 feet, 105 mm lens: "58.06X[D]105 [A]20[f][B][C] -> 58.06X (negative size)"
+keys: D 105 A                  => 0.00
+keys: 20 f B
+keys: C                        => 58.06
+# C) 12X print viewed from 1800 mm: "150.00 mm lense [D]12 [B]1800 [C] -> 150.00"
+keys: D 12 B                   => 0.00
+keys: 1800 C                   => 150.00
+# D) 24 x 36 mm negative, 508 x 762 mm print:
+# "21.17 X 24[ENT↑]36[ENT↑] 508[ENT↑] 762[F][A] -> 21.17 X"
+keys: 24 ENTER 36 ENTER 508 ENTER 762 f A => 21.17

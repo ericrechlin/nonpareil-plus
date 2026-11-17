@@ -1,0 +1,209 @@
+model: 67
+title: Roulette Game
+source: HP-67/97 Users' Library Solutions: Games of Chance, program 7 (book pages 34-38; PDF pages 38-42); key codes are HP-67 (hand-written "67 Program Listing")
+# SET STATUS: flags 0-3 off, DEG, FIX 0.
+# Labels 0, 4 and 7 each appear more than once, as printed: the 67/97 label search
+# runs forward from the current step, so each GTO/GSB finds the next one.
+001  f LBL A  31 25 11
+002  RCL 0  34 00
+003  h π  35 73
+004  +  61
+005  5  05
+006  h yˣ  35 63
+007  g FRAC  32 83
+008  STO 0  33 00
+009  EEX  43
+010  3  03
+011  ×  71
+012  f INT  31 83
+013  3  03
+014  7  07
+015  ÷  81
+016  g FRAC  32 83
+017  3  03
+018  7  07
+019  ×  71
+020  f INT  31 83
+021  STO 3  33 03
+022  CLx  44
+023  h RTN  35 22
+024  f LBL B  31 25 12
+025  STO 1  33 01
+026  h R↓  35 53
+027  STO 2  33 02
+028  RCL 1  34 01
+029  f x=0  31 51
+030  GTO 0  22 00
+031  1  01
+032  g x>y  32 81
+033  GTO 0  22 00
+034  h R↓  35 53
+035  g FRAC  32 83
+036  f x=0  31 51
+037  GTO 1  22 01
+038  h LSTx  35 82
+039  f INT  31 83
+040  h x≷y  35 52
+041  EEX  43
+042  2  02
+043  ×  71
+044  -  51
+045  h ABS  35 64
+046  1  01
+047  +  61
+048  3  03
+049  6  06
+050  h x≷y  35 52
+051  ÷  81
+052  f INT  31 83
+053  1  01
+054  -  51
+055  STO 4  33 04
+056  CLx  44
+057  h RTN  35 22
+058  f LBL 0  31 25 00
+059  1  01
+060  STO 4  33 04
+061  CLx  44
+062  h RTN  35 22
+063  f LBL 1  31 25 01
+064  3  03
+065  5  05
+066  STO 4  33 04
+067  CLx  44
+068  h RTN  35 22
+069  f LBL C  31 25 13
+070  f GSB A  31 22 11
+071  g LBL c  32 25 13
+072  DSP 0  23 00
+073  RCL 4  34 04
+074  3  03
+075  5  05
+076  g x=y  32 51
+077  GTO 2  22 02
+078  RCL 1  34 01
+079  f INT  31 83
+080  f x=0  31 51
+081  GTO 3  22 03
+082  RCL 3  34 03
+083  h x≷y  35 52
+084  g x≤y  32 71
+085  GTO 4  22 04
+086  f LBL 9  31 25 09
+087  RCL 3  34 03
+088  h PAUSE  35 72
+089  RCL 2  34 02
+090  CHS  42
+091  f -x-  31 84
+092  h PAUSE  35 72
+093  h PAUSE  35 72
+094  1  01
+095  0  00
+096  +  61
+097  h ST I  35 33
+098  RCL 2  34 02
+099  STO - (i)  33 51 24
+100  h RC I  35 34
+101  h LSTx  35 82
+102  -  51
+103  GTO D  22 14
+104  f LBL 2  31 25 02
+105  RCL 3  34 03
+106  RCL 1  34 01
+107  g x=y  32 51
+108  GTO 8  22 08
+109  GTO 9  22 09
+110  f LBL 3  31 25 03
+111  h LSTx  35 82
+112  .  83
+113  2  02
+114  h x≷y  35 52
+115  g x≠y  32 61
+116  GTO 0  22 00
+117  f GSB 7  31 22 07
+118  h F? 0  35 71 00
+119  GTO 9  22 09
+120  f LBL 8  31 25 08
+121  RCL 2  34 02
+122  RCL 4  34 04
+123  ×  71
+124  STO 2  33 02
+125  RCL 3  34 03
+126  h PAUSE  35 72
+127  RCL 2  34 02
+128  f -x-  31 84
+129  h PAUSE  35 72
+130  h PAUSE  35 72
+131  1  01
+132  0  00
+133  +  61
+134  h ST I  35 33
+135  RCL 2  34 02
+136  STO + (i)  33 61 24
+137  h RC I  35 34
+138  h LSTx  35 82
+139  -  51
+140  GTO D  22 14
+141  f LBL 4  31 25 04
+142  RCL 1  34 01
+143  g FRAC  32 83
+144  EEX  43
+145  2  02
+146  ×  71
+147  RCL 3  34 03
+148  g x≤y  32 71
+149  GTO 8  22 08
+150  GTO 9  22 09
+151  f LBL 0  31 25 00
+152  f GSB 7  31 22 07
+153  h F? 0  35 71 00  # the form prints "f F? Ø" with KEY CODE 31 71 00, which is two steps (f x<0 = 31 71, then 0); F? is h F? on the 67, as at step 118 (h F? Ø 35 71 00) in the same GSB 7 / F? 0 / GTO pattern: settled as 35 71 00
+154  GTO 8  22 08
+155  GTO 9  22 09
+156  f LBL 7  31 25 07
+157  RCL 3  34 03
+158  2  02
+159  ÷  81
+160  g FRAC  32 83
+161  f x=0  31 51
+162  GTO 4  22 04
+163  h SF 0  35 51 00
+164  h RTN  35 22
+165  f LBL 4  31 25 04
+166  h CF 0  35 61 00
+167  h RTN  35 22
+168  f LBL D  31 25 14
+169  1  01
+170  0  00
+171  +  61
+172  h ST I  35 33
+173  RCL (i)  34 24
+174  h RTN  35 22
+175  f LBL E  31 25 15
+176  RCL 3  34 03
+177  g x>y  32 81
+178  GTO 7  22 07
+179  g x=y  32 51
+180  GTO 0  22 00
+181  1  01
+182  4  04
+183  h RTN  35 22
+184  f LBL 7  31 25 07
+185  .  83
+186  7  07
+187  DSP 1  23 01
+188  h RTN  35 22
+189  f LBL 0  31 25 00
+190  CLx  44
+191  f -x-  31 84
+192  h RTN  35 22
+193  g LBL d  32 25 14
+194  1  01
+195  0  00
+196  +  61
+197  h ST I  35 33
+198  h R↓  35 53
+199  STO + (i)  33 61 24
+200  h RTN  35 22
+201  g LBL a  32 25 11
+202  STO 0  33 00
+203  h RTN  35 22

@@ -1,0 +1,100 @@
+model: 97
+title: Anesthesia: Vapor Pressure of Trichlorethylene
+source: HP-67/97 Users' Library Solutions: Anesthesia, program 13 (book pages 55-58; PDF pages 59-62); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing). Program Description I titles it "Anesthesia: Vapor Pressure of Trichloroethylene".
+# SET STATUS (user instructions, page 57): flags 0-3 off, DEG, FIX, n = 2.
+# Data card side 1 (register contents tape, page 58): R0 6.836940000, R1 1198.477000, R2 216.4360000, R3 131.4000000, R4 1.460000000
+# (A', B, C of the Antoine equation, mol. wt., spec. grav.).
+# The program is that of program 6 (Vapor Pressure of Water), step for step (page 26).
+# the title is the table of contents' spelling ("Trichlorethylene"); the card reads "Trichloroethylene".
+001  *LBLA  21 11
+002  STO7  35 07
+003  RCL2  36 02
+004  +  -55
+005  RCL1  36 01
+006  X⇄Y  -41
+007  ÷  -24
+008  RCL0  36 00
+009  -  -45
+010  CHS  -22
+011  10ˣ  16 33
+012  STO6  35 06
+013  R/S  51
+014  7  07
+015  6  06
+016  0  00
+017  ÷  -24
+018  RTN  24
+019  *LBLB  21 12
+020  X>0?  16 -44
+021  GTO1  22 01
+022  CHS  -22
+023  .  -62
+024  3  03
+025  0  00
+026  4  04
+027  8  08
+028  ×  -35
+029  *LBL1  21 01
+030  1  01
+031  .  -62
+032  2  02
+033  4  04
+034  1  01
+035  CHS  -22
+036  EEX  -23
+037  4  04
+038  CHS  -22
+039  ×  -35
+040  eˣ  33
+041  7  07
+042  6  06
+043  0  00
+044  .  -62
+045  9  09
+046  3  03
+047  8  08
+048  ×  -35
+049  STO5  35 05
+050  RTN  24
+051  *LBLb  21 16 12
+052  STO5  35 05
+053  RTN  24
+054  *LBLC  21 13
+055  RCL3  36 03
+056  RCL4  36 04
+057  ÷  -24
+058  EEX  -23
+059  3  03
+060  ÷  -24
+061  RCL5  36 05
+062  7  07
+063  6  06
+064  0  00
+065  -  -45
+066  ×  -35
+067  RCL7  36 07
+068  2  02
+069  7  07
+070  3  03
+071  .  -62
+072  1  01
+073  5  05
+074  +  -55
+075  ÷  -24
+076  6  06
+077  .  -62
+078  2  02
+079  3  03
+080  6  06
+081  EEX  -23
+082  4  04
+083  ÷  -24
+084  RCL6  36 06
+085  LN  32
+086  +  -55
+087  eˣ  33
+088  R/S  51
+089  RCL6  36 06
+090  %CH  16 55
+091  RTN  24
+092  R/S  51

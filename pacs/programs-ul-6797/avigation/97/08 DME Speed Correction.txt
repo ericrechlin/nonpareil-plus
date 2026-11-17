@@ -1,0 +1,43 @@
+model: 97
+title: DME Speed Correction
+source: HP-67/97 Users' Library Solutions: Avigation, program 8 (book pages 34-37; PDF pages 38-41); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 0 (f a also sets DSP 0).
+001  *LBLa  21 16 11
+002  DSP0  -63 00
+003  CLX  -51
+004  RTN  24
+005  *LBLA  21 11
+006  STO1  35 01
+007  RTN  24
+008  *LBLB  21 12
+009  STO2  35 02
+010  RTN  24
+011  *LBLC  21 13
+012  RCL2  36 02
+013  RCL1  36 01
+014  -  -45
+015  COS  42
+016  ÷  -24
+017  ABS  16 31
+018  STO3  35 03
+019  RTN  24
+020  *LBLD  21 14
+021  STO4  35 04
+022  RTN  24
+023  *LBLE  21 15
+024  ENT↑  -21
+025  6  06
+026  0  00
+027  7  07
+028  6  06
+029  ÷  -24
+030  X²  53
+031  RCL4  36 04
+032  X²  53
+033  +  -55
+034  √X  54
+035  RCL4  36 04
+036  ÷  -24
+037  RCL3  36 03
+038  ×  -35
+039  RTN  24

@@ -1,0 +1,25 @@
+# copied by tools/ul_6797.py from ../97/11 Image Projection Data.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Photo Dark Room, page 44 (PDF page 48), sample problem [1]-[7] (35 mm slides, 8' screen, 80 mm lens)
+# "[f] [C] = 120, [R/S] = 35 (mm), [f] [E] = 15.96; 80 [E] = 3.15", [B] = 0,
+#  8 (ENTER), 12 (X), (C)=0; A 18.9' [1]; 6[A] = 0, [C] = 30.4" [2]; 96[C] = 0,
+#  [B] = 1.0" [3] [D] = 8.37.8sq' [4]; R/S = 140 people [5]; R/S = 16.0' min [6];
+#  R/S = 48.0' max [7]"
+# The displays follow the program's DSP settings (120. in DSP 0, 0.0 in DSP 1).
+keys: f C                      => 120.
+keys: R/S                      => 35.
+keys: f E                      => 15.96
+keys: 80 E                     => 3.15
+keys: B                        => 0.0
+keys: 8 ENTER 12 × C           => 0.0
+keys: A                        => 18.9
+keys: 6 A                      => 0.0
+keys: C                        => 30.4
+keys: 96 C                     => 0.0
+keys: B                        => 1.0
+# [4] the book prints "8.37.8 sq'": a misprint of 837.8 (8 x 12 = 96 in., 96^2 / 11 =
+# 837.8, and 837.8 / 6 = 140 people at [5]); checked as 837.8.
+keys: D                        => 837.8
+keys: R/S                      => 140.
+keys: R/S                      => 16.0
+keys: R/S                      => 48.0

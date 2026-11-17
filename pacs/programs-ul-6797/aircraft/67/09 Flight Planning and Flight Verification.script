@@ -1,0 +1,28 @@
+# copied by tools/ul_6797.py from ../97/09 Flight Planning and Flight Verification.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Aircraft Operation, pages 38-40 (PDF pages 42-44), part 1 (flight plan) and part 2 (flight verification)
+# The book writes the DSP 0 results without the decimal point (20 is 20.).
+keys: f A 0 A 80 C 20 D        => 20.
+keys: E                        => 0.1500
+keys: A                        => 0.1500
+keys: 105 C 53 D               => 73.
+keys: E                        => 0.4517
+keys: A                        => 0.3017
+keys: 105 C 41 D               => 114.
+keys: E                        => 1.0843
+keys: A                        => 0.2326
+# Part 2. The book writes the first ETA as 10.32; E leaves DSP 4, so the display is 10.3200.
+keys: f A 10.17 A 80 C 20 D E  => 10.3200
+keys: 10.3110 A                => 0.1410
+keys: R/S                      => 0.1410
+keys: B                        => 85.
+keys: 110 C 53 D               => 73.
+keys: E                        => 11.0005
+keys: 11.0110 A                => 0.3000
+keys: R/S                      => 0.4410
+keys: B                        => 106.
+keys: C 41 D                   => 114.
+keys: E                        => 11.2422
+keys: 11.2350 A                => 0.2240
+keys: R/S                      => 1.0650
+keys: B                        => 109.

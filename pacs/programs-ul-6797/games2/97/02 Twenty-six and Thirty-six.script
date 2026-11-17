@@ -1,0 +1,75 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Games of Chance, pages 7-9 (PDF pages 11-13), sample problems "Twenty-six" and "Thirty-six" 1)-3)
+# Twenty-six (page 7): the thirteen throws of ten dice are shown by PRTX (printed on
+# the 97 in MAN mode), then PSE shows 20.00 (times 4 was rolled) and 0.00 (won this
+# round); the steady display is the overall winnings. The 130 throws take a while.
+switch: 1 0                    # print mode MAN: only PRTX prints
+keys: .231659 E                => 0.23
+keys: 4 A
+wait: 300
+keys:                          => -0.25
+print: 6144412142. ***
+print: 4455163443. ***
+print: 5655442523. ***
+print: 4223642136. ***
+print: 6533163612. ***
+print: 2533616115. ***
+print: 2554325666. ***
+print: 5261254245. ***
+print: 6131342352. ***
+print: 6363131626. ***
+print: 6351665453. ***
+print: 6322124643. ***
+print: 1634213363. ***
+# Thirty-six (pages 8-9): the player's running sum flashes in a PSE loop (LBL 3) and
+# CHS or CLX pressed during a pause is taken as data (CHS: roll again, CLX: stop).
+# "stop:" holds the key until the display stands still; "wait: 0.7" puts the next
+# press into the next pause (any wait from 0.4 to 1.0 s works on the 97).
+# 1) Sums 4, 6, 8, 12, 15, 21, 27, 29, 35, stop; the calculator goes over 36: 20.00.
+keys: .384691 E                => 0.38
+keys: 10 B
+wait: 0.7
+stop: CHS
+wait: 0.7
+stop: CHS
+wait: 0.7
+stop: CHS
+wait: 0.7
+stop: CHS
+wait: 0.7
+stop: CHS
+wait: 0.7
+stop: CHS
+wait: 0.7
+stop: CHS
+wait: 0.7
+stop: CHS
+wait: 0.7
+stop: CLx
+keys:                          => 20.00
+# 2) The calculator rolls first (sums 1 ... 36, about 30 s), then the player's sums
+# 5, 11, 15, 16, 17, 19, 23, 29, 33 and one roll too many: -10.00.
+keys: .895727 E                => 0.90
+keys: 10 C
+wait: 40
+wait: 0.7
+stop: CHS
+wait: 0.7
+stop: CHS
+wait: 0.7
+stop: CHS
+wait: 0.7
+stop: CHS
+wait: 0.7
+stop: CHS
+wait: 0.7
+stop: CHS
+wait: 0.7
+stop: CHS
+wait: 0.7
+stop: CHS
+wait: 0.7
+stop: CHS
+keys:                          => -10.00
+# 3) Total won at thirty-six.
+keys: D                        => 0.00

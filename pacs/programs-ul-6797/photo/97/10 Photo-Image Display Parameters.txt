@@ -1,0 +1,98 @@
+model: 97
+title: Photo/Image Display Parameters
+source: HP-67/97 Users' Library Solutions: Photo Dark Room, program 10 (book pages 39-42; PDF pages 43-46); key codes are HP-97 (the form reads "97 Program Listing"; KEY ENTRY is the printer's)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# The printout is faint (8 and 6 look alike): register 8 is the display dimension and 6
+# the visual acuity distance (User Instructions step 14), and 72912 at steps 003-007 is
+# 12 in./ft x 6076 ft/n.mi. (Program Description I).
+001  *LBLa  21 16 11
+002  ÷  -24
+003  7  07
+004  2  02
+005  9  09
+006  1  01
+007  2  02
+008  ×  -35
+009  DSP2  -63 02
+010  STO1  35 01
+011  RTN  24
+012  *LBLA  21 11
+013  1  01
+014  2  02
+015  ×  -35
+016  X⇄Y  -41
+017  ÷  -24
+018  DSP5  -63 05
+019  STO2  35 02
+020  RTN  24
+021  *LBLB  21 12
+022  STO8  35 08
+023  X⇄Y  -41
+024  ÷  -24
+025  DSP2  -63 02
+026  STO3  35 03
+027  RTN  24
+028  *LBLC  21 13
+029  STO7  35 07
+030  X⇄Y  -41
+031  ÷  -24
+032  DSP2  -63 02
+033  STO4  35 04
+034  R/S  51
+035  1/X  52
+036  STO5  35 05
+037  RTN  24
+038  *LBLD  21 14
+039  2  02
+040  ÷  -24
+041  .  -62
+042  0  00
+043  0  00
+044  0  00
+045  1  01
+046  4  04
+047  5  05
+048  4  04
+049  4  04
+050  ÷  -24
+051  DSP2  -63 02
+052  STO6  35 06
+053  RTN  24
+054  *LBLE  21 15
+055  DSP4  -63 04
+056  RCL1  36 01
+057  R/S  51
+058  RCL2  36 02
+059  R/S  51
+060  RCL3  36 03
+061  R/S  51
+062  RCL4  36 04
+063  R/S  51
+064  RCL5  36 05
+065  R/S  51
+066  RCL6  36 06
+067  R/S  51
+068  RCL7  36 07
+069  R/S  51
+070  RCL8  36 08
+071  R/S  51
+072  GTOE  22 15
+073  *LBLb  21 16 12
+074  DSP4  -63 04
+075  RCL1  36 01
+076  RCL2  36 02
+077  RCL3  36 03
+078  RCL4  36 04
+079  PRST  16 -14
+080  RCL5  36 05
+081  RCL6  36 06
+082  RCL7  36 07
+083  RCL8  36 08
+084  PRST  16 -14
+085  RTN  24
+086  *LBLd  21 16 14
+087  RCL8  36 08
+088  RCL7  36 07
+089  ÷  -24
+090  RTN  24
+091  R/S  51

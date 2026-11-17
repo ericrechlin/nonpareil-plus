@@ -1,0 +1,81 @@
+model: 97
+title: Great Circle Navigation
+source: HP-67/97 Users' Library Solutions: Avigation, program 3 (book pages 10-13; PDF pages 14-17); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLa  21 16 11
+002  CF2  16 22 02
+003  CLRG  16 -53
+004  DEG  16 -21
+005  CLX  -51
+006  RTN  24
+007  *LBLA  21 11
+008  HMS→  16 36
+009  RCL1  36 01
+010  STO2  35 02
+011  X⇄Y  -41
+012  STO1  35 01
+013  RTN  24
+014  *LBLB  21 12
+015  HMS→  16 36
+016  RCL3  36 03
+017  STO4  35 04
+018  X⇄Y  -41
+019  STO3  35 03
+020  RTN  24
+021  *LBLC  21 13
+022  RCL4  36 04
+023  RCL3  36 03
+024  -  -45
+025  ENT↑  -21
+026  SIN  41
+027  0  00
+028  X>Y?  16 -34
+029  SF2  16 21 02
+030  +  -55
+031  CLX  -51
+032  +  -55
+033  COS  42
+034  RCL2  36 02
+035  COS  42
+036  STO6  35 06
+037  ×  -35
+038  RCL1  36 01
+039  COS  42
+040  ×  -35
+041  RCL1  36 01
+042  SIN  41
+043  STO7  35 07
+044  RCL2  36 02
+045  SIN  41
+046  STO8  35 08
+047  ×  -35
+048  +  -55
+049  COS⁻¹  16 42
+050  ENT↑  -21
+051  ENT↑  -21
+052  6  06
+053  0  00
+054  ×  -35
+055  RTN  24
+056  *LBLD  21 14
+057  3  03
+058  6  06
+059  0  00
+060  GSBC  23 13
+061  R↓  -31
+062  ENT↑  -21
+063  COS  42
+064  RCL8  36 08
+065  ×  -35
+066  RCL7  36 07
+067  X⇄Y  -41
+068  -  -45
+069  X⇄Y  -41
+070  SIN  41
+071  ÷  -24
+072  RCL6  36 06
+073  ÷  -24
+074  COS⁻¹  16 42
+075  F2?  16 23 02
+076  -  -45
+077  RTN  24

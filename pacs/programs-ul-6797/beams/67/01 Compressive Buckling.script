@@ -1,0 +1,11 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Beams and Columns, page 2 (PDF page 8), examples 1 and 2
+# Hand-written for the 67: ENG 3 is h DSP DSP 3 (the 97's ENG DSP 3).
+# The book writes results in scientific notation (3.242 x 10^-3, 2.249 x 10^5);
+# the ENG 3 display shows them as 3.242 -03 and 224.9 03. Example 1 prints the
+# zero after E as "0.00", example 2 as "0.000 x 10^0": both are the ENG 3 zero, 0.000 00.
+keys: h DSP DSP 3
+keys: 0 A 15000 B 30 EEX 6 C 8 E      => 0.000 00
+keys: D                               => 3.242 -03
+keys: 1 A 30 EEX 6 C 700 D 40 ENTER 12 × E   => 0.000 00
+keys: B                               => 224.9 03

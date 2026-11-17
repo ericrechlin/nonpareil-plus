@@ -1,0 +1,66 @@
+model: 97
+title: Pilot Unit Conversions
+source: HP-67/97 Users' Library Solutions: Aircraft Operation, program 5 (book pages 20-23; PDF pages 24-27); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLA  21 11
+002  3  03
+003  2  02
+004  -  -45
+005  1  01
+006  .  -62
+007  8  08
+008  ÷  -24
+009  RTN  24
+010  *LBLa  21 16 11
+011  1  01
+012  .  -62
+013  8  08
+014  ×  -35
+015  3  03
+016  2  02
+017  +  -55
+018  RTN  24
+019  *LBLB  21 12
+020  .  -62
+021  8  08
+022  6  06
+023  8  08
+024  9  09
+025  7  07
+026  8  08
+027  ×  -35
+028  RTN  24
+029  *LBLb  21 16 12
+030  .  -62
+031  8  08
+032  6  06
+033  8  08
+034  9  09
+035  7  07
+036  8  08
+037  ÷  -24
+038  RTN  24
+039  *LBLC  21 13
+040  .  -62
+041  2  02
+042  6  06
+043  4  04
+044  2  02
+045  ×  -35
+046  RTN  24
+047  *LBLc  21 16 13
+048  .  -62
+049  2  02
+050  6  06
+051  4  04
+052  2  02
+053  ÷  -24
+054  RTN  24
+055  *LBLD  21 14
+056  6  06
+057  ×  -35
+058  RTN  24
+059  *LBLd  21 16 14
+060  6  06
+061  ÷  -24
+062  RTN  24

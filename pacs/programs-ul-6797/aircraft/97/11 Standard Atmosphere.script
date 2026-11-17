@@ -1,0 +1,8 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Aircraft Operation, page 49 (PDF page 53), sample problems 1 (27,000 ft) and 2 (70,000 ft)
+# The book writes 1.38 x 10^-4 for the density in SCI (1.38 -04).
+keys: 27000 A B                => -38.49
+keys: C                        => 0.90
+keys: 661.51 ×                 => 596.97
+keys: 70000 A E                => 0.06
+keys: .002377 × SCI            => 1.38 -04

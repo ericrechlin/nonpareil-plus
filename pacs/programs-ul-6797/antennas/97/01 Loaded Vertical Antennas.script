@@ -1,0 +1,8 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Antennas, page 2 (PDF page 6), sample problem: A = 24, B = 55, C = 55 inches, a = .125 inch, F = 7.2 MHz; then B = 0, C = 110
+# The solution keys [C] with no number: C stores the 55 still in X from 55 [B].
+keys: RTN R/S 24 A 55 B C .125 D 7.2 E
+keys: A                        => 41.24
+keys: R/S                      => 3.87
+keys: 0 B 110 C A              => 20.62
+keys: R/S                      => 1.77

@@ -1,0 +1,238 @@
+model: 67
+title: Beam on Elastic Foundation with Point Load-Any Location
+source: HP-67/97 Users' Library Solutions: Beams and Columns, program 10 (book pages 55-59; PDF pages 61-65); key codes are HP-67 (the form reads "67 Program Listing"; step numbers only every tenth row)
+# SET STATUS: flags 0-3 off, DEG, FIX 2 (the program sets RAD and DSP 6 at steps 002-003).
+# There is no LBL 3: GTO 3 (steps 051, 218) is the "Error message" of the labels table (a GTO to a missing label shows Error).
+001  g LBL a  32 25 11
+002  h RAD  35 42
+003  DSP 6  23 06
+004  STO 0  33 00
+005  h ↓  35 53
+# as typed: the form writes R↓ (h, key 53) as "h ↓"
+006  STO 1  33 01
+007  h ↓  35 53
+# as typed: the form writes R↓ (h, key 53) as "h ↓"
+008  STO 3  33 03
+009  h x⇄y  35 52
+010  STO 4  33 04
+011  ÷  81
+012  4  04
+013  h 1/x  35 62
+014  ×  71
+015  h LST x  35 82
+016  h yˣ  35 63
+017  STO 9  33 09
+018  STO × 0  33 71 00
+019  STO × 1  33 71 01
+020  g x²  32 54
+021  2  02
+022  ×  71
+023  STO × 4  33 71 04
+024  RCL 3  34 03
+025  STO ÷ 1  33 81 01
+026  RCL 0  34 00
+027  f GSB 1  31 22 01
+028  STO E  33 15
+029  g x²  32 54
+030  RCL B  34 12
+031  h ST I  35 33
+# as written: the HP-67 key legend ST I (35 33) is the 97's STO I; the checker's spelling rules do not map ST I to STOI
+032  g x²  32 54
+033  h x⇄y  35 52
+034  -  51
+035  STO ÷ 1  33 81 01
+036  h RTN  35 22
+037  f LBL E  31 25 15
+038  h CF 0  35 61 00
+039  RCL 9  34 09
+040  ×  71
+041  STO D  33 14
+042  h x⇄y  35 52
+043  RCL 9  34 09
+044  ×  71
+045  STO C  33 13
+046  g x≤y  32 71
+047  f GSB 2  31 22 02
+048  RCL 0  34 00
+049  RCL C  34 13
+050  g x>y  32 81
+051  GTO 3  22 03
+052  -  51
+053  f GSB 1  31 22 01
+054  STO 2  33 02
+055  h ↓  35 53
+# as typed: the form writes R↓ (h, key 53) as "h ↓"
+056  STO 5  33 05
+057  h ↓  35 53
+# as typed: the form writes R↓ (h, key 53) as "h ↓"
+058  STO 7  33 07
+059  RCL B  34 12
+060  STO 8  33 08
+061  RCL C  34 13
+062  f GSB 1  31 22 01
+063  STO A  33 11
+064  h ↓  35 53
+# as typed: the form writes R↓ (h, key 53) as "h ↓"
+065  STO C  33 13
+066  h ↓  35 53
+# as typed: the form writes R↓ (h, key 53) as "h ↓"
+067  STO 6  33 06
+068  RCL B  34 12
+069  RCL 5  34 05
+070  ×  71
+071  RCL 6  34 06
+072  RCL 2  34 02
+073  ×  71
+074  -  51
+075  RCL E  34 15
+076  ×  71
+077  RCL A  34 11
+078  RCL 7  34 07
+079  ×  71
+080  RCL C  34 13
+081  RCL 8  34 08
+082  ×  71
+083  -  51
+084  h RC I  35 34
+# as written: the HP-67 key legend RC I (35 34) is the 97's RCL I
+085  ×  71
+086  +  61
+087  STO 3  33 03
+088  h RC I  35 34
+# as written: the HP-67 key legend RC I (35 34) is the 97's RCL I
+089  RCL C  34 13
+090  RCL 7  34 07
+091  ×  71
+092  ×  71
+093  RCL E  34 15
+094  RCL 6  34 06
+095  RCL 5  34 05
+096  ×  71
+097  ×  71
+098  -  51
+099  STO 2  33 02
+100  RCL D  34 14
+101  f GSB 1  31 22 01
+102  STO A  33 11
+103  h ↓  35 53
+# as typed: the form writes R↓ (h, key 53) as "h ↓"
+104  STO D  33 14
+105  h x⇄y  35 52
+106  STO C  33 13
+107  ×  71
+108  STO 7  33 07
+109  RCL A  34 11
+110  RCL B  34 12
+111  ×  71
+112  STO 8  33 08
+113  RCL D  34 14
+114  RCL B  34 12
+115  ×  71
+116  STO 5  33 05
+117  STO 6  33 06
+118  RCL A  34 11
+119  RCL C  34 13
+120  ×  71
+121  STO + 5  33 61 05
+122  STO - 6  33 51 06
+123  h RTN  35 22
+124  f LBL A  31 25 11
+125  RCL 7  34 07
+126  RCL 2  34 02
+127  ×  71
+128  2  02
+129  ×  71
+130  RCL 5  34 05
+131  RCL 3  34 03
+132  ×  71
+133  +  61
+134  RCL 1  34 01
+135  ×  71
+136  STO A  33 11
+137  h RTN  35 22
+138  f LBL B  31 25 12
+139  RCL 2  34 02
+140  RCL 6  34 06
+141  ×  71
+142  RCL 3  34 03
+143  RCL 7  34 07
+144  ×  71
+145  +  61
+146  RCL 1  34 01
+147  RCL 9  34 09
+148  ×  71
+149  2  02
+150  ×  71
+151  ×  71
+152  h F? 0  35 71 00
+153  CHS  42
+154  STO B  33 12
+155  h RTN  35 22
+156  f LBL C  31 25 13
+157  RCL 2  34 02
+158  RCL 8  34 08
+159  ×  71
+160  2  02
+161  ×  71
+162  RCL 3  34 03
+163  RCL 6  34 06
+164  ×  71
+165  -  51
+166  RCL 1  34 01
+167  RCL 4  34 04
+168  ×  71
+169  ×  71
+170  STO C  33 13
+171  h RTN  35 22
+172  f LBL D  31 25 14
+173  RCL 2  34 02
+174  RCL 5  34 05
+175  ×  71
+176  RCL 3  34 03
+177  RCL 8  34 08
+178  ×  71
+179  +  61
+180  RCL 9  34 09
+181  RCL 1  34 01
+182  ×  71
+183  RCL 4  34 04
+184  ×  71
+185  2  02
+186  ×  71
+187  ×  71
+188  h F? 0  35 71 00
+189  CHS  42
+190  STO D  33 14
+191  h RTN  35 22
+192  f LBL 1  31 25 01
+193  STO A  33 11
+194  g eˣ  32 52
+195  ↑  41
+# as typed: the form writes ENTER↑ (41) as "↑"
+196  h 1/x  35 62
+197  -  51
+198  2  02
+199  ÷  81
+200  STO B  33 12
+201  g x²  32 54
+202  1  01
+203  +  61
+204  f √x  31 54
+205  RCL A  34 11
+206  f COS  31 63
+207  RCL A  34 11
+208  f SIN  31 62
+209  h RTN  35 22
+210  f LBL 2  31 25 02
+211  RCL 0  34 00
+212  h x⇄y  35 52
+213  -  51
+214  STO C  33 13
+215  RCL 0  34 00
+216  RCL D  34 14
+217  g x>y  32 81
+218  GTO 3  22 03
+219  -  51
+220  STO D  33 14
+221  h SF 0  35 51 00
+222  h RTN  35 22

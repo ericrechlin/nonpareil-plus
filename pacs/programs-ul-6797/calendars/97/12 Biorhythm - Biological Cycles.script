@@ -1,0 +1,27 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Calendars, program 12, page 64 (PDF page 68), sample problem: born March 26, 1961 at 1815 PST; June 21, 1976 at noon PST
+# Hand-written for each model: the SET STATUS flag 2 is set with the model's own keys.
+# f SF 2 (#nn: key code): SET STATUS flag 2 on
+keys: f #21 2                => 0.00
+keys: 3.261961 A               => 2437385.00
+keys: R/S                      => 6.00   # book writes "6.0 = Sunday" (FIX 2 shows 6.00)
+keys: 18.15 f A                => 0.26
+keys: 6.211976 B               => 2442951.00
+keys: R/S                      => 0.00
+keys: f C                      => 5565.74
+keys: R/S                      => 795.07
+keys: C                        => 22.74
+keys: R/S                      => 0.99
+keys: R/S                      => -0.07
+keys: R/S                      => 1.00
+# The book (an HP-67 listing) writes "Error"; the emulated HP-97 display shows "Error ." (decimal point lit); the book's value is kept, so this check FAILS on the 97 (reported in the book README).
+keys: R/S                      => Error
+keys: CLx                      => 0.00
+keys: D                        => 21.74
+keys: R/S                      => 0.78
+keys: R/S                      => -0.99
+keys: R/S                      => 0.17
+keys: E                        => 21.74
+keys: R/S                      => 0.66
+keys: R/S                      => -0.84
+keys: R/S                      => -0.54

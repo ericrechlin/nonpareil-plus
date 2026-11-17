@@ -1,0 +1,16 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Antennas, page 42 (PDF page 46), sample problem: f = 20 MHz, D = 5 km, h1 = 0.1 km, h2 = 0.01 km, H = 0.01 km; data card from the equations, page 41 (PDF page 45)
+# Hand-written for each model (P⇄S keys differ; print: lines on the 97 only).
+# The data card (constants in S0-S9) is keyed in from the equations on page 41 (P⇄S is f CLx);
+# the register table on page 44 gives S1 and S8 rounded (1.03 x 10^-3, 0.88).
+# Print mode MAN (switch 1 position 0), so the tape holds only the program's PRTX output.
+switch: 1 0
+keys: f CLx 41.87 STO 0 1.033 EEX 3 CHS STO 1 31.1 STO 2 66.2 STO 3 1070 STO 4 7500 STO 5
+keys: 2.68 EEX 3 CHS STO 6 28.34 STO 7 .879 STO 8 3.78 EEX 3 CHS STO 9 f CLx
+keys: 20 A                     => 20.00
+keys: 5 B                      => 5.00
+keys: .1 ENTER .01 C           => 0.10
+keys: .01 D                    => 0.01
+keys: E                        => 109.54
+print: 72.44 ***
+print: 109.54 ***

@@ -1,0 +1,29 @@
+# copied by tools/ul_6797.py from ../67/04 Azimuth Pattern of Cylindrical Array of Antennas.script
+model: 97
+source: HP-67/97 Users' Library Solutions: Antennas, page 15 (PDF page 19), sample problem: four-sided array, field at azimuth 140 deg relative to 10 deg
+# Each D or amplitude entry pauses on the face number n (not checked: a pause) and stops on the pattern angle alpha n.
+keys: 4 ENTER 90 ENTER 3 A
+keys: 10 ENTER 2 B
+keys: 2.2 C                    => 0.00
+keys: 10 D                     => 0.00
+keys: 0 ENTER 0 R/S            => 540.28
+keys: 1 ENTER 1 R/S            => 270.00
+keys: 7 ENTER 90 R/S           => -140.06
+keys: 0.05 ENTER 0.9 R/S       => 180.00
+keys: 50 CHS ENTER 180 R/S     => -410.28
+keys: 0.08 ENTER 0.9 R/S       => 90.00
+keys: 10 ENTER 270 R/S         => 517.06
+keys: 0.05 ENTER 1.0 R/S       => 3.22
+keys: 140 D                    => 130.00
+keys: 30 ENTER 0 R/S           => -135.69
+# The solution keys 0.02 [↑] 0 [R/S] for face 1 (the feed table gives A1 = 1.0); keyed as printed, and the later values agree.
+keys: 0.02 ENTER 0 R/S         => 40.00
+keys: 5 ENTER 90 R/S           => 661.26
+keys: 0.54 ENTER 0.9 R/S       => 310.00
+keys: 6 ENTER 180 R/S          => 351.69
+keys: 0.41 ENTER 0.9 R/S       => 220.00
+# Settled: the book writes -226.26; the program shows -266.26 here, and the next two values (2.01, 0.62) agree with the book: a slip in the handwritten solution.
+# -226.26 is the handwritten solution's transposed digits; its next values need -266.26.
+keys: 30 ENTER 270 R/S         => -266.26
+keys: 0.02 ENTER 1 R/S         => 2.01
+keys: 3.22 ÷                   => 0.62

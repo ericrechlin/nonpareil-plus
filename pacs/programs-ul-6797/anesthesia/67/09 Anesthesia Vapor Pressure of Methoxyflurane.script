@@ -1,0 +1,20 @@
+# copied by tools/ul_6797.py from ../97/09 Anesthesia Vapor Pressure of Methoxyflurane.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Anesthesia, page 40 (PDF page 44), sample problems 1-5; data card from the register contents, page 42 (PDF page 46)
+# SET STATUS: FIX 2 (the power-on setting). The data card (side 1) is keyed in from the
+# register contents.
+keys: 7.08219 STO 0 1336.579 STO 1 213.48 STO 2 165 STO 3 1.42 STO 4
+# (1) Pv at 100 C in mm Hg, then in atm.
+keys: 100 A                            => 658.43
+keys: R/S                              => 0.87
+# (2) Pv at 40 C in mm Hg, then in atm.
+keys: 40 A                             => 64.46
+keys: R/S                              => 0.08
+# (3) 4500 ft; (4) 1000 m: atmospheric pressure.
+keys: 4500 CHS B                       => 641.84
+keys: 1000 B                           => 672.13
+# (5) Gibbs-corrected Pv at 35 C and 2500 ft, and the % correction (the display switches
+# to scientific for so small a number).
+keys: 35 A 2500 CHS B
+keys: C                                => 50.49
+keys: R/S                              => 4.104123050-05

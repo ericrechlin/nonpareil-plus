@@ -1,0 +1,81 @@
+model: 97
+title: Chuck-a-Luck Dice Game
+source: HP-67/97 Users' Library Solutions: Games of Chance, program 3 (book pages 13-16; PDF pages 17-20); key codes are HP-97 (the form reads "67 Program Listing")
+# SET STATUS: flags 0-3 off, DEG, FIX 0.
+001  *LBL A  21 11
+002  DSP 0  -63 00
+003  f INT  16 34
+004  f LASTX  16 -63  # the book writes "f LASTX" for LST X (ROM LSTX): as printed, codes agree
+005  f X≠Y  16 -32
+006  GTO f e  22 16 15
+007  DSP 3  -63 03
+008  STO 0  35 00
+009  1  01
+010  f X>Y  16 -34
+011  GTO f e  22 16 15
+012  CLX  -51
+013  7  07
+014  f X≤Y  16 -35
+015  GTO e  22 16 15
+016  CLX  -51
+017  STO I  35 46
+018  STO 3  35 03
+019  GSB 1  23 01
+020  GSB 1  23 01
+021  GSB 1  23 01
+022  RCL I  36 46
+023  f X=0  16 -43
+024  GTO 0  22 00
+025  RCL 1  36 01
+026  ×  -35
+027  STO + 4  35 -55 04
+028  RCL 3  36 03
+029  +  -55
+030  RTN  24
+031  *LBL 0  21 00
+032  RCL 1  36 01
+033  STO - 4  35 -45 04
+034  RCL 3  36 03
+035  +  -55
+036  CHS  -22
+037  RTN  24
+038  *LBL 1  21 01
+039  RCL 0  36 00
+040  RCL 5  36 05
+041  f π  16 -24
+042  +  -55
+043  x²  53
+044  f FRAC  16 44
+045  STO 5  35 05
+046  6  06
+047  ×  -35
+048  1  01
+049  +  -55
+050  f INT  16 34
+051  f X=Y  16 -33
+052  f ISZ I  16 26 46
+053  STO + 3  35 -55 03
+054  1  01
+055  0  00
+056  STO ÷ 3  35 -24 03
+057  RTN  24
+058  *LBL B  21 12
+059  DSP 0  -63 00
+060  f INT  16 34
+061  f LASTX  16 -63  # the book writes "f LASTX" for LST X (ROM LSTX): as printed, codes agree
+062  f X≠Y  16 -32
+063  GTO e  22 16 15
+064  STO 1  35 01
+065  RTN  24
+066  *LBL D  21 14
+067  CLX  -51
+068  STO 4  35 04
+069  *LBL C  21 13
+070  DSP 0  -63 00
+071  RCL 4  36 04  # the form prints KEY CODE 3504 (the code of STO 4); KEY ENTRY "RCL4", the comment "display winnings" and the example (C shows 15.) give 36 04
+072  RTN  24
+073  *LBL E  21 15
+074  f π  16 -24
+075  +  -55
+076  STO 5  35 05
+077  GTO E  22 15

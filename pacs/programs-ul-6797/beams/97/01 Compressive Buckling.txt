@@ -1,0 +1,85 @@
+model: 97
+title: Compressive Buckling
+source: HP-67/97 Users' Library Solutions: Beams and Columns, program 1 (book pages 1-4; PDF pages 7-10); key codes are HP-97 (the form reads "97 Program Listing")
+# SET STATUS: flags 0-3 off, DEG, ENG 3.
+001  *LBLA  21 11
+002  Pi  16 -24
+003  ENT↑  -21
+004  ×  -35
+005  STO1  35 01
+006  R↓  -31
+007  0  00
+008  X=Y?  16 -33
+009  RTN  24
+010  CLX  -51
+011  4  04
+012  ST÷1  35 -24 01
+013  CLX  -51
+014  1  01
+015  X=Y?  16 -33
+016  RTN  24
+017  CLX  -51
+018  1  01
+019  6  06
+020  ST×1  35 -35 01
+021  2  02
+022  RTN  24
+023  *LBLB  21 12
+024  STO2  35 02
+025  0  00
+026  X≠Y?  16 -32
+027  RTN  24
+028  RCL1  36 01
+029  RCL3  36 03
+030  ×  -35
+031  RCL4  36 04
+032  ×  -35
+033  RCL5  36 05
+034  ÷  -24
+035  STO2  35 02
+036  RTN  24
+037  *LBLC  21 13
+038  STO3  35 03
+039  0  00
+040  X≠Y?  16 -32
+041  RTN  24
+042  RCL2  36 02
+043  RCL1  36 01
+044  ÷  -24
+045  RCL4  36 04
+046  ÷  -24
+047  RCL5  36 05
+048  ×  -35
+049  STO3  35 03
+050  RTN  24
+051  *LBLD  21 14
+052  STO4  35 04
+053  0  00
+054  X≠Y?  16 -32
+055  RTN  24
+056  RCL2  36 02
+057  RCL1  36 01
+058  ÷  -24
+059  RCL3  36 03
+060  ÷  -24
+061  RCL5  36 05
+062  ×  -35
+063  STO4  35 04
+064  RTN  24
+065  *LBLE  21 15
+066  ENT↑  -21
+067  ×  -35
+068  STO5  35 05
+069  0  00
+070  X≠Y?  16 -32
+071  RTN  24
+072  RCL1  36 01
+073  RCL2  36 02
+074  ÷  -24
+075  RCL3  36 03
+076  ×  -35
+077  RCL4  36 04
+078  ×  -35
+079  STO5  35 05
+080  √X  54
+081  RTN  24

@@ -1,0 +1,6 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Avigation, page 39 (PDF page 43), sample problem: 220 at 15 knots for 30 n.m., 160 at 10 knots for 45 n.m., 135 at 40 knots for 20 n.m.
+# f A (initialize) shows 0.00, as the User Instructions (page 40) give.
+keys: f A                      => 0.00
+keys: 220.15 A 30 B 160.10 A 45 B
+keys: 135.40 A 20 B C          => 162.15

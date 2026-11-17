@@ -1,0 +1,7 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Beams and Columns, page 51 (PDF page 57), sample problem (aluminum channel, 3 elements)
+keys: 10.3 EEX 6 ENTER 70000 ENTER 50 ENTER 3 f A    => 10300000.00
+keys: 2 ENTER .075 A                                 => 1.00
+keys: 3.5 ENTER .063 B                               => 2.00
+keys: 1 ENTER .05 A                                  => 20846.26
+keys: RCL 8                                          => 24552.52

@@ -1,0 +1,105 @@
+model: 67
+title: Azimuth Pattern of Cylindrical Array of Antennas
+source: HP-67/97 Users' Library Solutions: Antennas, program 4 (book pages 14-18; PDF pages 18-22); key codes are HP-67 (the form reads "67 Program Listing I"; handwritten; Listing II is blank)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# The table of contents spells the title "AZIMITH PATTERN OF CYLINDRICAL ARRAY OF ANTENNAS".
+001  f LBL A  31 25 11
+002  STO A  33 11
+003  h R↓  35 53
+004  STO B  33 12
+005  h R↓  35 53
+006  STO C  33 13
+007  f GSB 1  31 22 01
+008  h RTN  35 22
+009  f LBL B  31 25 12
+010  STO D  33 14
+011  h R↓  35 53
+012  STO E  33 15
+013  f GSB 1  31 22 01
+014  h RTN  35 22
+015  f LBL C  31 25 13
+016  STO 9  33 09
+017  f GSB 1  31 22 01
+018  h RTN  35 22
+019  f LBL 1  31 25 01
+020  CLX  44
+021  3  03
+022  6  06
+023  0  00
+024  ↑  41
+025  ↑  41
+026  RCL A  34 11
+027  ×  71
+028  RCL 9  34 09
+029  f x=0  31 51
+030  h RTN  35 22
+031  ÷  81
+032  STO 8  33 08
+033  h x≷y  35 52
+034  RCL D  34 14
+035  ×  71
+036  RCL 9  34 09
+037  ÷  81
+038  STO 7  33 07
+039  CLX  44
+040  h RTN  35 22
+041  f LBL D  31 25 14
+042  STO 5  33 05
+043  1  01
+044  STO 6  33 06
+045  3  03
+046  5  05
+047  CHS  42
+048  h ST I  35 33
+049  CLX  44
+050  STO 4  33 04
+051  STO 3  33 03
+052  RCL 5  34 05
+053  f COS  31 63
+054  RCL 8  34 08
+055  ×  71
+056  RCL 5  34 05
+057  f SIN  31 62
+058  RCL 7  34 07
+059  ×  71
+060  +  61
+061  RCL 5  34 05
+062  RCL E  34 15
+063  -  51
+064  f x<0  31 71
+065  f GSB 3  31 22 03
+066  RCL 6  34 06
+067  h PAUSE  35 72
+068  h R↓  35 53
+069  R/S  84
+070  +  61
+071  h R↑  35 54
+072  +  61
+073  R/S  84
+074  +  61
+075  f →R  31 72
+076  STO + 3  33 61 03
+077  h x≷y  35 52
+078  STO + 4  33 61 04
+079  RCL C  34 13
+080  RCL 6  34 06
+081  g x=y  32 51
+082  GTO 2  22 02
+083  1  01
+084  STO + 6  33 61 06
+085  RCL B  34 12
+086  STO - 5  33 51 05
+087  GTO (i)  22 24
+088  f LBL 2  31 25 02
+089  RCL 4  34 04
+090  RCL 3  34 03
+091  g →P  32 72
+092  h RTN  35 22
+093  f LBL 3  31 25 03
+094  3  03
+095  6  06
+096  0  00
+097  +  61
+098  f x<0  31 71
+099  GTO 3  22 03
+100  h RTN  35 22

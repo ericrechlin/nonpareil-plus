@@ -1,0 +1,73 @@
+model: 97
+title: Macro-photography and Enlarging
+source: HP-67/97 Users' Library Solutions: Photo Dark Room, program 1 (book pages 1-5; PDF pages 5-9); key codes are HP-97 (the form reads "97 Program Listing"; KEY ENTRY is the printer's)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+001  *LBLA  21 11
+002  STO1  35 01
+003  X⇄Y  -41
+004  STO6  35 06
+005  RTN  24
+006  *LBLB  21 12
+007  SF1  16 21 01
+008  GTO2  22 02
+009  *LBLC  21 13
+010  SF1  16 21 01
+011  GTO3  22 03
+012  *LBLD  21 14
+013  SF1  16 21 01
+014  GTO4  22 04
+015  *LBLE  21 15
+016  SF1  16 21 01
+017  *LBL5  21 05
+018  STO5  35 05
+019  2  02
+020  RCL5  36 05
+021  2  02
+022  ÷  -24
+023  Yˣ  31
+024  1  01
+025  -  -45
+026  F1?  16 23 01
+027  GTO6  22 06
+028  STO4  35 04
+029  RTN  24
+030  *LBL6  21 06
+031  CF1  16 22 01
+032  *LBL4  21 04
+033  STO4  35 04
+034  RCL1  36 01
+035  ×  -35
+036  *LBL3  21 03
+037  STO3  35 03
+038  RCL1  36 01
+039  ENT↑  -21
+040  ×  -35
+041  RCL3  36 03
+042  ÷  -24
+043  RCL1  36 01
+044  +  -55
+045  RCL6  36 06
+046  -  -45
+047  *LBL2  21 02
+048  STO2  35 02
+049  RCL6  36 06
+050  +  -55
+051  ENT↑  -21
+052  ENT↑  -21
+053  RCL1  36 01
+054  -  -45
+055  ÷  -24
+056  LN  32
+057  2  02
+058  ×  -35
+059  2  02
+060  LN  32
+061  ÷  -24
+062  GTO5  22 05
+063  *LBLa  21 16 11
+064  RCL2  36 02
+065  RCL3  36 03
+066  RCL4  36 04
+067  RCL5  36 05
+068  PRST  16 -14
+069  RTN  24

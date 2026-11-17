@@ -1,0 +1,208 @@
+model: 67
+title: Complete Maya Calendar (card 2)
+source: HP-67/97 Users' Library Solutions: Calendars, program 9, card 2 (book pages 43-52, listing pages 51-52; PDF pages 47-56, listing PDF 55-56); key codes are HP-67 (the form reads "67 Program Listing")
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Registers: A 13, B 20, C 260, D 365, E 18980 (stored by the program).
+001  f LBL A  31 25 11
+002  4  04
+003  h ST I  35 33  # the 67's h ST I is the printer's STI (ROM mnemonic STOI); spelling only
+004  2  02
+005  5  05
+006  ×  71
+007  STO 5  33 05
+008  h x≷y  35 52
+009  f LBL 1  31 25 01
+010  ENTER  41
+011  f INT  31 83
+012  STO (i)  33 24  # STO (i) as printed; the ROM mnemonic is STOi; spelling only
+013  -  51
+014  RCL 5  34 05
+015  ×  71
+016  f DSZ  31 33  # f DSZ (DSZ I) as printed; the ROM mnemonic is DSZI; spelling only
+017  GTO 1  22 01
+018  4  04
+019  0  00
+020  RCL 4  34 04
+021  RCL 3  34 03
+022  -  51
+023  f x>0  31 81
+024  GTO 2  22 02
+025  1  01
+026  3  03
+027  STO A  33 11
+028  +  61
+029  f x>0  31 81
+030  GTO 2  22 02
+031  RCL A  34 11
+032  +  61
+033  f LBL 2  31 25 02
+034  ×  71
+035  2  02
+036  6  06
+037  0  00
+038  STO C  33 13
+039  ÷  81
+040  g FRAC  32 83
+041  RCL C  34 13
+042  ×  71
+043  RCL 3  34 03
+044  +  61
+045  STO 9  33 09
+046  3  03
+047  6  06
+048  5  05
+049  STO D  33 14
+050  RCL 1  34 01
+051  2  02
+052  0  00
+053  STO B  33 12
+054  ×  71
+055  RCL 2  34 02
+056  +  61
+057  R/S  84
+058  f LBL B  31 25 12
+059  3  03
+060  -  51
+061  +  61
+062  DSP 0  23 00
+063  f RND  31 24
+064  f x=0  31 51
+065  GTO 3  22 03
+066  STO 8  33 08
+067  GTO 4  22 04
+068  f LBL 3  31 25 03
+069  RCL D  34 14
+070  STO 8  33 08
+071  f LBL 4  31 25 04
+072  1  01
+073  8  08
+074  9  09
+075  8  08
+076  0  00
+077  STO E  33 15
+078  RCL D  34 14
+079  RCL 9  34 09
+080  RCL 8  34 08
+081  -  51
+082  f x>0  31 81
+083  GTO 6  22 06
+084  f LBL 5  31 25 05
+085  RCL C  34 13
+086  +  61
+087  f x>0  31 81
+088  GTO 6  22 06
+089  GTO 5  22 05
+090  f LBL 6  31 25 06
+091  ×  71
+092  h x≷y  35 52
+093  ÷  81
+094  g FRAC  32 83
+095  ×  71
+096  RCL 8  34 08
+097  +  61
+098  f RND  31 24
+099  STO 7  33 07
+100  DSP 2  23 02
+101  f-x-  31 84  # f -x- is the 67's PRINT x key (pause, on the 97 PRTX); spelling only
+102  h RTN  35 22
+103  f LBL C  31 25 13
+104  STO 7  33 07
+105  1  01
+106  8  08
+107  4  04
+108  2  02
+109  STO 6  33 06
+110  +  61
+111  RCL 0  34 00
+112  h x≷y  35 52
+113  -  51
+114  1  01
+115  8  08
+116  9  09
+117  8  08
+118  0  00
+119  STO E  33 15
+120  ÷  81
+121  ENTER  41
+122  g FRAC  32 83
+123  f x=0  31 51
+124  GTO 7  22 07
+125  h R↓  35 53
+126  f INT  31 83
+127  1  01
+128  f LBL 7  31 25 07
+129  +  61
+130  RCL E  34 15
+131  ×  71
+132  RCL 6  34 06
+133  RCL 7  34 07
+134  +  61
+135  +  61
+136  STO 0  33 00
+137  DSP 2  23 02
+138  h RTN  35 22
+139  f LBL D  31 25 14
+140  9  09
+141  ÷  81
+142  g FRAC  32 83
+143  9  09
+144  ×  71
+145  0  00
+146  h x≷y  35 52
+147  f x=0  31 51
+148  9  09
+149  +  61
+150  f-x-  31 84  # f -x- is the 67's PRINT x key (pause, on the 97 PRTX); spelling only
+151  h RTN  35 22
+152  f LBL E  31 25 15
+153  f P≷S  31 42
+154  STO 0  33 00
+155  f P≷S  31 42
+156  2  02
+157  9  09
+158  .  83
+159  5  05
+160  3  03
+161  0  00
+162  5  05
+163  8  08
+164  9  09
+165  STO 5  33 05
+166  ÷  81
+167  g FRAC  32 83
+168  RCL 5  34 05
+169  ×  71
+170  9  09
+171  -  51
+172  RCL 5  34 05
+173  h x≷y  35 52
+174  f x<0  31 71
+175  +  61
+176  f-x-  31 84  # f -x- is the 67's PRINT x key (pause, on the 97 PRTX); spelling only
+177  h RTN  35 22
+178  g LBLf e  32 25 15  # book prints KEY CODE 31 25 15 (f LBL E, a second label E); KEY ENTRY "g LBLf e", the LABELS box (e Venus) and User Instructions step 2e (f E for Venus age) settle it as LBL e, 32 25 15
+179  f P≷S  31 42
+180  STO 0  33 00
+181  f P≷S  31 42
+182  5  05
+183  8  08
+184  3  03
+185  .  83
+186  9  09
+187  2  02
+188  1  01
+189  STO 6  33 06
+190  ÷  81
+191  g FRAC  32 83
+192  RCL 6  34 06
+193  ×  71
+194  1  01
+195  1  01
+196  0  00
+197  -  51
+198  RCL 6  34 06
+199  h x≷y  35 52
+200  f x<0  31 71
+201  +  61
+202  f-x-  31 84  # f -x- is the 67's PRINT x key (pause, on the 97 PRTX); spelling only
+203  h RTN  35 22

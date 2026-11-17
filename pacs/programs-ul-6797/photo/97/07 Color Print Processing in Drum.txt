@@ -1,0 +1,83 @@
+model: 97
+title: Color Print Processing in Drum
+source: HP-67/97 Users' Library Solutions: Photo Dark Room, program 7 (book pages 27-30; PDF pages 31-34); key codes are HP-97 (the form reads "97 Program Listing"; KEY ENTRY is the printer's)
+# No SET STATUS box on the form; the loader's power-on state (flags clear, DEG, FIX 2) is used.
+# The printout is faint (8 and 6 look alike); the constants .012, .00643 and K = 1.983,
+# 2.29, 2.427 are the ones on the Program Description I page (book page 27).
+001  *LBLD  21 14
+002  1  01
+003  X>Y?  16 -34
+004  GTO0  22 00
+005  R↓  -31
+006  4  04
+007  X≤Y?  16 -35
+008  GTO0  22 00
+009  R↓  -31
+010  STOA  35 11
+011  RTN  24
+012  *LBL0  21 00
+013  0  00
+014  ÷  -24
+015  *LBLC  21 13
+016  RCLA  36 11
+017  6  06
+018  +  -55
+019  STOI  35 46
+020  GTOi  22 45
+021  *LBLA  21 11
+022  .  -62
+023  0  00
+024  1  01
+025  2  02
+026  ×  -35
+027  STO1  35 01
+028  RTN  24
+029  *LBLB  21 12
+030  .  -62
+031  0  00
+032  0  00
+033  6  06
+034  4  04
+035  3  03
+036  ×  -35
+037  STO2  35 02
+038  RTN  24
+039  *LBL7  21 07
+040  1  01
+041  .  -62
+042  9  09
+043  8  08
+044  3  03
+045  ENT↑  -21
+046  RCL1  36 01
+047  -  -45
+048  RCL2  36 02
+049  -  -45
+050  10ˣ  16 33
+051  RTN  24
+052  *LBL8  21 08
+053  2  02
+054  .  -62
+055  2  02
+056  9  09
+057  ENT↑  -21
+058  RCL1  36 01
+059  -  -45
+060  RCL2  36 02
+061  -  -45
+062  10ˣ  16 33
+063  RTN  24
+064  *LBL9  21 09
+065  2  02
+066  .  -62
+067  4  04
+068  2  02
+069  7  07
+070  ENT↑  -21
+071  RCL1  36 01
+072  -  -45
+073  RCL2  36 02
+074  -  -45
+075  10ˣ  16 33
+076  RTN  24
+077  R/S  51

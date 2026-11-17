@@ -1,0 +1,93 @@
+model: 97
+title: Behrens-Fisher Statistic
+source: HP-67/97 Users' Library Solutions: Test Statistics, program 4 (book pages 13-16; PDF pages 17-20); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+001  *LBLa  21 16 11
+002  0  00
+003  STO1  35 01
+004  STO2  35 02
+005  STO3  35 03
+006  STO4  35 04
+007  RTN  24
+008  *LBLA  21 11
+009  RCL2  36 02
+010  -  -45
+011  RCL4  36 04
+012  -  -45
+013  RCL1  36 01
+014  1  01
+015  +  -55
+016  ÷  -24
+017  ENT↑  -21
+018  ENT↑  -21
+019  RCL4  36 04
+020  +  -55
+021  ENT↑  -21
+022  ENT↑  -21
+023  RCL2  36 02
+024  +  -55
+025  STO2  35 02
+026  LSTX  16 -63
+027  -  -45
+028  -  -45
+029  STO4  35 04
+030  R↓  -31
+031  ×  -35
+032  RCL1  36 01
+033  ×  -35
+034  1  01
+035  LSTX  16 -63
+036  +  -55
+037  ABS  16 31
+038  STO1  35 01
+039  ×  -35
+040  ST+3  35 -55 03
+041  RCL1  36 01
+042  RTN  24
+043  *LBLB  21 12
+044  RCL2  36 02
+045  STO5  35 05
+046  RCL3  36 03
+047  RCL1  36 01
+048  1  01
+049  -  -45
+050  ÷  -24
+051  RCL1  36 01
+052  ÷  -24
+053  STO6  35 06
+054  RTN  24
+055  *LBLC  21 13
+056  STO7  35 07
+057  RTN  24
+058  *LBLD  21 14
+059  RCL5  36 05
+060  RCL2  36 02
+061  -  -45
+062  RCL7  36 07
+063  -  -45
+064  RCL3  36 03
+065  RCL1  36 01
+066  1  01
+067  -  -45
+068  ÷  -24
+069  RCL1  36 01
+070  ÷  -24
+071  STO8  35 08
+072  RCL6  36 06
+073  +  -55
+074  √X  54
+075  ÷  -24
+076  RTN  24
+077  *LBLE  21 15
+078  RCL6  36 06
+079  RCL8  36 08
+080  ÷  -24
+081  √X  54
+082  TAN⁻¹  16 43
+083  RTN  24
+084  *LBLb  21 16 12
+085  RCL1  36 01
+086  CHS  -22
+087  STO1  35 01
+088  R↓  -31
+089  GTOA  22 11

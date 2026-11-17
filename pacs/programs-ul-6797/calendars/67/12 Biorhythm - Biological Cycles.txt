@@ -1,0 +1,230 @@
+model: 67
+title: Biorhythm - Biological Cycles
+source: HP-67/97 Users' Library Solutions: Calendars, program 12 (book pages 63-67; PDF pages 67-71); key codes are HP-67 (the form reads "67 Program Listing", handwritten)
+# SET STATUS: flag 2 on, flags 0, 1, 3 off, DEG, FIX 2.
+# Flag 2 on makes the first A or B run LBL 9 (store the constants); h F? 2 then clears it.
+# KEY ENTRY "↑" is ENTER↑ (41), as the form writes it.
+001  f LBL 9  31 25 09
+002  1  01
+003  2  02
+004  STO A  33 11
+005  1  01
+006  4  04
+007  6  06
+008  1  01
+009  STO 2  33 02
+010  4  04
+011  8  08
+012  0  00
+013  0  00
+014  STO 3  33 03
+015  3  03
+016  2  02
+017  1  01
+018  1  01
+019  3  03
+020  STO 4  33 04
+021  2  02
+022  2  02
+023  9  09
+024  9  09
+025  1  01
+026  7  07
+027  0  00
+028  STO 5  33 05
+029  EEX  43
+030  2  02
+031  STO 6  33 06
+032  EEX  43
+033  4  04
+034  STO 7  33 07
+035  3  03
+036  6  06
+037  0  00
+038  h STI  35 33  # the 67's h STI key (STO I), as the form writes it
+039  RTN  35 22
+040  f LBL 0  31 25 00
+041  ↑  41
+042  h ABS  35 64
+043  ÷  81
+044  STO 8  33 08
+045  h LST X  35 82
+046  ↑  41
+047  f INT  31 83  # KEY CODE printed "33 83" (not an HP-67 instruction); KEY ENTRY f INT and the same f INT at steps 053, 066 settle 31 83
+048  STO C  33 13
+049  -  51
+050  RCL 6  34 06
+051  ×  71
+052  ↑  41
+053  f INT  31 83
+054  STO D  33 14
+055  -  51
+056  RCL 7  34 07
+057  ×  71
+058  RCL 8  34 08
+059  ×  71
+060  RCL C  34 13
+061  1  01
+062  4  04
+063  -  51
+064  RCL A  34 11
+065  ÷  81
+066  f INT  31 83
+067  STO 9  33 09
+068  +  61
+069  STO 8  33 08
+070  RCL 3  34 03
+071  +  61
+072  RCL 2  34 02
+073  ×  71
+074  4  04
+075  ÷  81
+076  f INT  31 83
+077  RCL C  34 13
+078  2  02
+079  -  51
+080  RCL 9  34 09
+081  RCL A  34 11
+082  ×  71
+083  -  51
+084  3  03
+085  0  00
+086  .  83
+087  5  05
+088  9  09
+089  ×  71
+090  f INT  31 83
+091  +  61
+092  RCL D  34 14
+093  +  61
+094  RCL 4  34 04
+095  -  51
+096  RCL 5  34 05
+097  h x≷y  35 52
+098  g x≤y  32 71
+099  RTN  35 22
+100  RCL 8  34 08
+101  RCL 6  34 06
+102  +  61
+103  h LST X  35 82
+104  ÷  81
+105  f INT  31 83
+106  .  83
+107  7  07
+108  5  05
+109  ×  71
+110  f INT  31 83
+111  -  51
+112  2  02
+113  +  61
+114  RTN  35 22
+115  f LBL 3  31 25 03
+116  R/S  84
+117  0  00
+118  ÷  81
+119  GTO 3  22 03
+120  f LBL A  31 25 11
+121  STO 0  33 00  # handwritten "STO C"-like; this hand's 0 looks like C (also steps 124, 126, 157, 199); the code 33 00 settles STO 0
+122  h F? 2  35 71 02
+123  f GSB 9  31 22 09
+124  RCL 0  34 00
+125  f GSB 0  31 22 00
+126  STO 0  33 00
+127  R/S  84
+128  GTO 5  22 05
+129  f LBL B  31 25 12
+130  STO 1  33 01
+131  h F? 2  35 71 02
+132  f GSB 9  31 22 09
+133  RCL 1  34 01
+134  f GSB 0  31 22 00
+135  STO 1  33 01
+136  R/S  84
+137  f LBL 5  31 25 05
+138  7  07
+139  STO E  33 15
+140  h R↓  35 53
+141  GTO 4  22 04
+142  f LBL C  31 25 13
+143  2  02
+144  3  03
+145  STO E  33 15
+146  GTO 1  22 01
+147  f LBL D  31 25 14
+148  2  02
+149  8  08
+150  STO E  33 15
+151  GTO 1  22 01
+152  f LBL E  31 25 15
+153  3  03
+154  3  03
+155  STO E  33 15
+156  f LBL 1  31 25 01
+157  RCL 0  34 00
+158  RCL 1  34 01
+159  -  51
+160  h ABS  35 64
+161  f LBL 4  31 25 04
+162  ↑  41
+163  ↑  41
+164  RCL E  34 15
+165  ÷  81
+166  f INT  31 83
+167  RCL E  34 15
+168  ×  71
+169  -  51
+170  R/S  84
+171  RCL E  34 15
+172  ÷  81
+173  R/S  84
+174  h RC I  35 34  # the 67's h RC I key (RCL I), as the form writes it
+175  ×  71
+176  1  01
+177  f R←  31 72  # printed "f R←": the 67's f →R key (polar to rectangular), code 31 72
+178  h x≷y  35 52
+179  R/S  84
+180  h x≷y  35 52
+181  GTO 3  22 03
+182  g LBL a  32 25 11
+183  f GSB 2  31 22 02
+184  STO + 0  33 61 00
+185  GTO 3  22 03
+186  g LBL b  32 25 12
+187  f GSB 2  31 22 02
+188  STO + 1  33 61 01
+189  GTO 3  22 03  # KEY CODE printed "23 03" (DSP 3); KEY ENTRY GTO 3 and the twin routine at step 185 (GTO 3, 22 03) settle 22 03
+190  f LBL 2  31 25 02
+191  f H←  31 74  # printed "f H←": the 67's f →H key (H.MS to hours), code 31 74
+192  RCL A  34 11
+193  -  51
+194  2  02
+195  4  04
+196  ÷  81
+197  RTN  35 22
+198  g LBL c  32 25 13
+199  RCL 0  34 00
+200  RCL 1  34 01
+201  -  51
+202  h ABS  35 64
+203  R/S  84
+204  7  07
+205  ÷  81
+206  f INT  31 83
+207  h LST X  35 82
+208  g FRAC  32 83
+209  .  83
+210  7  07
+211  ×  71
+212  +  61
+213  GTO 3  22 03
+214  g LBL d  32 25 14
+215  RCL 1  34 01
+216  1  01
+217  +  61
+218  STO 1  33 01
+219  R/S  84
+220  GTO 5  22 05
+221  g LBL e  32 25 15
+222  STO E  33 15
+223  GTO 1  22 01
+224  R/S  84

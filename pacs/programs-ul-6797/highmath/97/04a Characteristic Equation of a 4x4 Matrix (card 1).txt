@@ -1,0 +1,201 @@
+model: 97
+title: Characteristic Equation of a 4 x 4 Matrix (card 1)
+source: HP-67/97 Users' Library Solutions: High-Level Math, program 4 (book pages 16-21; PDF pages 20-25), card 1 (sides 1 and 2): 97 Program Listing I-II, book pages 19-20 (PDF 23-24); key codes are HP-97
+# The program title on the book's form reads "67 - Characteristic Equation of a 4 x 4 Matrix".
+# Card 2 (book page 21) is merged by the MRG at step 034 while LBL 4 pauses after r3 is printed: see "04b".
+# Two printed errors in the r3 part (steps 130, 152; see their comments) give a wrong r3 for a general matrix;
+# the book's examples have a6 = a11 = a16 = 0, where both terms vanish, so they still print the book's values.
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: Read card 1 (both sides) first, then A and the 16 elements. After r1, r2 and r3 are printed the program
+# Note: loops at LBL 4 (MRG, PSE) with r3 flashing: during one of those pauses read side 1 of card 2 ("04b").
+# Note: The MRG merges card 2 in with card 1's steps kept (card 2 calls card 1's LBL 0); the program goes on and prints r4.
+# Note: Steps 130 (RCLA) and 152 (RCLB) are printed so, but the formula on page 16 needs RCL5 (a6) at step 130
+# Note: and RCLC (a13) at step 152. As printed, r3 is right when a6 = a11 = a16 = 0, as in the book's examples;
+# Note: for a general matrix it is wrong (a test matrix gave -701 where the true r3 is -650). The listing stays as printed.
+001  *LBL0  21 00
+002  RCL5  36 05
+003  RCL9  36 09
+004  ×  -35
+005  RCL6  36 06
+006  RCL8  36 08
+007  GSB3  23 03
+008  RCL1  36 01
+009  ×  -35
+010  RCL6  36 06
+011  RCL7  36 07
+012  ×  -35
+013  RCL4  36 04
+014  RCL9  36 09
+015  GSB3  23 03
+016  RCL2  36 02
+017  GSB2  23 02
+018  RCL4  36 04
+019  RCL8  36 08
+020  ×  -35
+021  RCL5  36 05
+022  RCL7  36 07
+023  GSB3  23 03
+024  RCL3  36 03
+025  *LBL2  21 02
+026  ×  -35
+027  +  -55
+028  RTN  24
+029  *LBL3  21 03
+030  ×  -35
+031  -  -45
+032  RTN  24
+033  *LBL4  21 04
+034  MRG  16 -62
+035  PSE  16 51
+036  GTO4  22 04
+037  *LBLA  21 11
+038  9  09
+039  STOI  35 46
+040  *LBL1  21 01
+041  ISZI  16 26 46
+042  2  02
+043  5  05
+044  RCLI  36 46
+045  X≠Y?  16 -32
+046  SF2  16 21 02
+047  9  09
+048  -  -45
+049  PSE  16 51
+050  STOi  35 45
+051  F2?  16 23 02
+052  GTO1  22 01
+053  P⇄S  16 -51
+054  RCL0  36 00
+055  RCL5  36 05
+056  +  -55
+057  RCLA  36 11
+058  +  -55
+059  RCLI  36 46
+060  +  -55
+061  CHS  -22
+062  PRTX  -14
+063  RCL0  36 00
+064  RCLA  36 11
+065  +  -55
+066  RCL5  36 05
+067  ×  -35
+068  RCL0  36 00
+069  RCLI  36 46
+070  +  -55
+071  RCLA  36 11
+072  GSB2  23 02
+073  RCL0  36 00
+074  RCL5  36 05
+075  +  -55
+076  RCLI  36 46
+077  GSB2  23 02
+078  RCL7  36 07
+079  RCLD  36 14
+080  GSB3  23 03
+081  RCLB  36 12
+082  RCLE  36 15
+083  GSB3  23 03
+084  RCL6  36 06
+085  RCL9  36 09
+086  GSB3  23 03
+087  RCL1  36 01
+088  RCL4  36 04
+089  GSB3  23 03
+090  RCL2  36 02
+091  RCL8  36 08
+092  GSB3  23 03
+093  RCL3  36 03
+094  RCLC  36 13
+095  GSB3  23 03
+096  PRTX  -14
+097  RCL0  36 00
+098  RCL5  36 05
+099  RCL6  36 06
+100  RCL7  36 07
+101  P⇄S  16 -51
+102  STO3  35 03
+103  R↓  -31
+104  STO2  35 02
+105  R↓  -31
+106  STO1  35 01
+107  R↓  -31
+108  STO0  35 00
+109  P⇄S  16 -51
+110  RCL9  36 09
+111  P⇄S  16 -51
+112  STO4  35 04
+113  RCLA  36 11
+114  STO5  35 05
+115  RCLB  36 12
+116  STO6  35 06
+117  RCLD  36 14
+118  STO7  35 07
+119  RCLE  36 15
+120  STO8  35 08
+121  RCLI  36 46
+122  STO9  35 09
+123  GSB0  23 00
+124  ST×0  35 -35 00
+125  P⇄S  16 -51
+126  CHS  -22
+127  RCLI  36 46
+128  RCLA  36 11
+129  +  -55
+130  RCLA  36 11  # printed so (KEY ENTRY and KEY CODE agree); the formula on page 16 (-a1(a6a11+a6a16+...)) needs RCL5 (a6) here: see the README
+131  ×  -35
+132  RCLA  36 11
+133  RCLI  36 46
+134  GSB2  23 02
+135  RCL7  36 07
+136  RCLD  36 14
+137  GSB3  23 03
+138  RCLB  36 12
+139  RCLE  36 15
+140  GSB3  23 03
+141  RCL6  36 06
+142  RCL9  36 09
+143  GSB3  23 03
+144  RCL0  36 00
+145  GSB3  23 03
+146  RCLA  36 11
+147  RCLI  36 46
+148  +  -55
+149  RCL4  36 04
+150  ×  -35
+151  RCL7  36 07
+152  RCLB  36 12  # printed so (both columns agree); the formula (a2[... -a8a13 ...]) needs RCLC (a13) here: see the README
+153  GSB3  23 03
+154  RCL6  36 06
+155  RCL8  36 08
+156  GSB3  23 03
+157  RCL1  36 01
+158  GSB2  23 02
+159  RCL5  36 05
+160  RCLI  36 46
+161  +  -55
+162  RCL8  36 08
+163  ×  -35
+164  RCL9  36 09
+165  RCL4  36 04
+166  GSB3  23 03
+167  RCLB  36 12
+168  RCLC  36 13
+169  GSB3  23 03
+170  RCL2  36 02
+171  GSB2  23 02
+172  RCL5  36 05
+173  RCLA  36 11
+174  +  -55
+175  RCLC  36 13
+176  ×  -35
+177  RCL8  36 08
+178  RCLE  36 15
+179  GSB3  23 03
+180  RCL4  36 04
+181  RCLD  36 14
+182  GSB3  23 03
+183  RCL3  36 03
+184  GSB2  23 02
+185  PRTX  -14
+186  GTO4  22 04
+187  R/S  51

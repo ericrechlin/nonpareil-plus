@@ -1,0 +1,55 @@
+model: 97
+title: Characteristic Equation of a 4 x 4 Matrix (card 2)
+source: HP-67/97 Users' Library Solutions: High-Level Math, program 4 (book pages 16-21; PDF pages 20-25), card 2 side 1: 97 Program Listing I, book page 21 (PDF 25); key codes are HP-97
+# Card 2 is not run on its own: it is merged (MRG, card 1 step 034) into memory after card 1's step 035 while
+# card 1 pauses, and calls card 1's LBL 0 (steps 001-024) and the data card 1 left in the registers.
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: Side 1 of card 2, read while card 1 flashes r3 (card 1's MRG at step 034). It is merged in with card 1's
+# Note: steps kept and calls card 1's LBL 0, so it does not run on its own; it computes and prints r4.
+001  RCL4  36 04
+002  RCL8  36 08
+003  RCLC  36 13
+004  P⇄S  16 -51
+005  STO7  35 07
+006  R↓  -31
+007  STO4  35 04
+008  R↓  -31
+009  STO1  35 01
+010  GSB0  23 00
+011  P⇄S  16 -51
+012  RCL1  36 01
+013  ×  -35
+014  RCL5  36 05
+015  RCL9  36 09
+016  P⇄S  16 -51
+017  RCLD  36 14
+018  STO8  35 08
+019  R↓  -31
+020  STO5  35 05
+021  R↓  -31
+022  STO2  35 02
+023  R↓  -31
+024  ST-0  35 -45 00
+025  GSB0  23 00
+026  P⇄S  16 -51
+027  RCL2  36 02
+028  ×  -35
+029  RCL6  36 06
+030  P⇄S  16 -51
+031  STO3  35 03
+032  R↓  -31
+033  ST+0  35 -55 00
+034  RCLA  36 11
+035  STO6  35 06
+036  RCLE  36 15
+037  STO9  35 09
+038  GSB0  23 00
+039  P⇄S  16 -51
+040  RCL3  36 03
+041  P⇄S  16 -51
+042  ×  -35
+043  ST-0  35 -45 00
+044  RCL0  36 00
+045  PRTX  -14
+046  RTN  24
+047  R/S  51

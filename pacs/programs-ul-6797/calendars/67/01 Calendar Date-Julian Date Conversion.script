@@ -1,0 +1,23 @@
+# copied by tools/ul_6797.py from ../97/01 Calendar Date-Julian Date Conversion.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Calendars, page 3 (PDF page 7), sample problems 1-4
+# The book prints the Julian dates as "2440588.00" etc., but the program ends
+# routine A with DSP 0 (step 091), so the display shows "2440588."; the values
+# are the book's, only the trailing ".00" of its typed solution differs.
+# Problem 1: Jan 1, 1970 -> JD 2,440,588.
+keys: 1970.0101 A              => 2440588.
+# Problem 2: days from Aug 28, 1940 to Aug 28, 1975 = 12,783. The solution
+# prints the inputs as "1970.0828" and "1975.0825", which contradict the problem
+# statement (Aug 28, 1940 / Aug 28, 1975) and its own results (2429870 is
+# Aug 28, 1940 and 2442653 is Aug 28, 1975); the problem statement's dates are keyed.
+keys: 1940.0828 A              => 2429870.
+keys: STO 9                    => 2429870.
+keys: 1975.0828 A              => 2442653.
+keys: RCL 9 -                  => 12783.
+# Problem 3: JD 2,440,588 -> 1970.0101 (E sets DSP 4).
+keys: 2440588 E                => 1970.0101
+# Problem 4: 12,783 days after JD 2429870 (Aug 28, 1940) -> Aug 28, 1975.
+# The book prints the sum as 2442653.00; after E in problem 3 the display is
+# DSP 4, which a 7-digit integer part cuts to 3 decimals.
+keys: 2429870 ENTER 12783 +    => 2442653.000
+keys: E                        => 1975.0828

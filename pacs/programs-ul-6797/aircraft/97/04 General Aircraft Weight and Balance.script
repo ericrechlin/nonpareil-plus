@@ -1,0 +1,11 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Aircraft Operation, page 17 (PDF page 21), sample problem: empty plane, pilot, passenger, oil, fuel
+# The book's keystrokes leave out the fuel (120, arm 25) that its table lists and its answers include
+# (without it the sums are 1505 and 21035); the script keys it, "120 A 25 B", from the table.
+# The book writes 1625 and 24035; the display is FIX 2. The book gives no display for the inputs.
+keys: f E 1200 A 15000 C 180 A 11.25 B
+keys: 110 A 41 B 15 A 500 CHS C
+keys: 120 A 25 B
+keys: f A                      => 1625.00
+keys: f B                      => 14.79
+keys: f C                      => 24035.00

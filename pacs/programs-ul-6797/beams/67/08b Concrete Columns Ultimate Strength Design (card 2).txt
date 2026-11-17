@@ -1,0 +1,231 @@
+model: 67
+title: Concrete Columns Ultimate Strength Design (card 2)
+source: HP-67/97 Users' Library Solutions: Beams and Columns, program 8, card 2 (book pages 40-49; PDF pages 46-51 and 54-55); key codes are HP-67 (the form reads "67 Program Listing"; handwritten)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+001  f LBL E  31 25 15
+002  f P≷S  31 42
+003  RCL 2  34 02
+004  f P≷S  31 42
+005  RCL 5  34 05
+006  ÷  81
+007  h LST X  35 82
+008  RCL 3  34 03
+009  -  51
+010  ×  71
+011  STO 6  33 06
+012  RCL 2  34 02
+013  RCL 5  34 05
+014  g x≤y  32 71
+015  h SF 2  35 51 02
+016  f P≷S  31 42
+017  RCL 2  34 02
+018  f P≷S  31 42
+019  h x≷y  35 52
+020  ÷  81
+021  h LST X  35 82
+022  RCL 2  34 02
+023  h F? 2  35 71 02
+024  h x≷y  35 52
+025  -  51
+026  ×  71
+027  STO 7  33 07
+028  RCL 3  34 03
+029  RCL 5  34 05
+030  g x≤y  32 71
+031  h RTN  35 22
+032  f P≷S  31 42
+033  RCL 0  34 00
+034  f P≷S  31 42
+035  ×  71
+036  STO A  33 11
+037  RCL 1  34 01
+038  g x>y  32 81
+039  GTO f a  22 31 11
+040  f GSB 1  31 22 01
+041  RCL 0  34 00
+042  ×  71
+043  RCL 1  34 01
+044  f GSB 2  31 22 02
+045  STO 8  33 08
+046  CLx  44
+047  STO 9  33 09
+048  GTO f d  22 31 14
+049  g LBL a  32 25 11
+050  f GSB 1  31 22 01
+051  RCL 0  34 00
+052  ×  71
+053  RCL A  34 11
+054  f GSB 2  31 22 02
+055  STO 8  33 08
+056  RCL 1  34 01
+057  RCL A  34 11
+058  -  51
+059  2  02
+060  ÷  81
+061  ×  71
+062  STO 9  33 09
+063  g LBL d  32 25 14
+064  RCL D  34 14
+065  RCL 6  34 06
+066  g x>y  32 81
+067  GTO f a  22 31 11
+068  g x=y  32 51
+069  GTO f a  22 31 11
+070  RCL 6  34 06
+071  f GSB 3  31 22 03
+072  f GSB 1  31 22 01
+073  -  51
+074  RCL 4  34 04
+075  f GSB 2  31 22 02
+076  STO + 8  33 61 08
+077  f GSB 4  31 22 04
+078  GTO f d  22 31 14
+079  g LBL a  32 25 11
+# g LBL a is printed at steps 049, 079 and 138, and g LBL d at 063, 087 and 148 (codes 32 25 11 and 32 25 14 each time): GTO searches forward from the current step, so each GTO f a / GTO f d reaches the next one.
+080  RCL C  34 13
+081  f GSB 1  31 22 01
+082  -  51
+083  RCL 4  34 04
+084  f GSB 2  31 22 02
+085  STO + 8  33 61 08
+086  f GSB 4  31 22 04
+087  g LBL d  32 25 14
+088  RCL 2  34 02
+089  RCL A  34 11
+090  g x>y  32 81
+091  GTO f a  22 31 11
+092  g x=y  32 51
+093  GTO f a  22 31 11
+094  RCL 2  34 02
+095  RCL 5  34 05
+096  g x>y  32 81
+097  GTO f b  22 31 12
+098  g x=y  32 51
+099  GTO f c  22 31 13
+100  RCL D  34 14
+101  RCL 7  34 07
+102  g x>y  32 81
+103  GTO f e  22 31 15
+104  g x=y  32 51
+105  GTO f e  22 31 15
+106  RCL 7  34 07
+107  f GSB 3  31 22 03
+108  RCL 4  34 04
+109  f GSB 2  31 22 02
+110  CHS  42
+111  STO + 8  33 61 08
+112  CHS  42
+113  f GSB 4  31 22 04
+114  GTO f d  22 31 14
+115  g LBL e  32 25 15
+116  RCL C  34 13
+117  RCL 4  34 04
+118  f GSB 2  31 22 02
+119  CHS  42
+120  STO + 8  33 61 08
+121  CHS  42
+122  f GSB 4  31 22 04
+123  GTO f d  22 31 14
+124  g LBL c  32 25 13
+125  0  00
+126  STO + 8  33 61 08
+127  STO + 9  33 61 09
+128  GTO f d  22 31 14
+129  g LBL b  32 25 12
+130  RCL 7  34 07
+131  f GSB 3  31 22 03
+132  RCL 4  34 04
+133  f GSB 2  31 22 02
+134  STO + 8  33 61 08
+135  CHS  42
+136  f GSB 4  31 22 04
+137  GTO f d  22 31 14
+138  g LBL a  32 25 11
+139  RCL 7  34 07
+140  f GSB 3  31 22 03
+141  f GSB 1  31 22 01
+142  -  51
+143  RCL 4  34 04
+144  f GSB 2  31 22 02
+145  STO + 8  33 61 08
+146  CHS  42
+147  f GSB 4  31 22 04
+148  g LBL d  32 25 14
+149  RCL E  34 15
+150  RCL 9  34 09
+151  RCL 8  34 08
+152  ÷  81
+153  f P≷S  31 42
+154  RCL 1  34 01
+155  f P≷S  31 42
+156  f x<0  31 71
+157  GTO 8  22 08
+158  h ↓  35 53
+# written "h↓" (h and the R↓ key, its legend read as the arrow); the code 35 53 is R↓.
+159  g x≤y  32 71
+160  GTO 6  22 06
+161  GTO 5  22 05
+162  f LBL 8  31 25 08
+163  h ↓  35 53
+# written "h↓" (h and the R↓ key, its legend read as the arrow); the code 35 53 is R↓.
+164  g x>y  32 81
+165  GTO 6  22 06
+166  GTO 5  22 05
+167  f LBL 5  31 25 05
+168  f P≷S  31 42
+169  RCL 1  34 01
+170  f P≷S  31 42
+171  STO + 5  33 61 05
+172  GTO E  22 15
+173  f LBL 6  31 25 06
+174  f DSZ  31 33
+175  GTO 7  22 07
+176  f -x-  31 84
+177  RCL 9  34 09
+178  f -x-  31 84
+179  RCL 8  34 08
+180  f -x-  31 84
+181  h RTN  35 22
+182  f LBL 7  31 25 07
+183  f P≷S  31 42
+184  RCL 1  34 01
+185  f P≷S  31 42
+186  CHS  42
+187  STO + 5  33 61 05
+188  CHS  42
+189  EEX  43
+190  1  01
+191  ÷  81
+192  f P≷S  31 42
+193  STO 1  33 01
+194  f P≷S  31 42
+195  GTO 5  22 05
+196  f LBL 1  31 25 01
+197  RCL B  34 12
+198  .  83
+199  8  08
+200  5  05
+201  ×  71
+202  h RTN  35 22
+203  f LBL 2  31 25 02
+204  ×  71
+205  .  83
+206  7  07
+207  ×  71
+208  h RTN  35 22
+209  f LBL 3  31 25 03
+210  2  02
+211  9  09
+212  EEX  43
+213  6  06
+214  ×  71
+215  h RTN  35 22
+216  f LBL 4  31 25 04
+217  RCL 1  34 01
+218  2  02
+219  ÷  81
+220  RCL 3  34 03
+221  -  51
+222  ×  71
+223  STO + 9  33 61 09
+224  h RTN  35 22

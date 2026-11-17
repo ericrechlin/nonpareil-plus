@@ -1,0 +1,16 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Antennas, page 10 (PDF page 14), sample problem: H = 20 m, L = 114 m, tilt 70 deg, sigma = 0.001 mho/m, eR = 4, TOA 6 to 24 deg in steps of 6, 16 MHz
+# hand-written: FIX and SF keys differ, and the 67 has no printer: the results (the 97 script's print: lines) are PRINTx pauses here, so only the input displays are checked.
+# SET STATUS: FIX 4 (keyed: f DSP DSP 4) and flag 1 on (keyed: h SF 1).
+keys: f DSP DSP 4              => 0.0000
+keys: h #51 1
+keys: 20 B                     => 20.0000
+keys: 114 C                    => 114.0000
+keys: 70 D                     => 1.2217
+keys: .001 f D                 => 0.0010
+keys: 4 f E                    => 4.0000
+keys: 6 f A                    => 6.0000
+keys: 6 f B                    => 6.0000
+keys: 24 f C                   => 24.0000
+keys: 16 E                     => 16.0000
+keys: A

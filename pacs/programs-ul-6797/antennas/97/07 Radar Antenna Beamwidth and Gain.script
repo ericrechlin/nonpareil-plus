@@ -1,0 +1,12 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Antennas, page 29 (PDF page 33), sample problems 1 (uniform weighting, 500 MHz, Lx = 50 m, Ly = 25 m) and 2 (cosine weighting, 10 m circular, 3000 MHz)
+# (1) rectangular antenna (f a)
+keys: f A 500 A                => 0.60
+keys: 50 ENTER 25 B            => 0.61
+keys: R/S                      => 1.22
+keys: R/S                      => 45.57
+keys: 1.5 +                    => 47.07
+# (2) The solution keys "[d] [B]"; there is no label d: the circular antenna is f b (LBL b sets flag 1, User Instructions step 3), keyed f B.
+keys: f B 3000 A               => 0.10
+keys: 10 C                     => 0.76
+keys: R/S                      => 46.70

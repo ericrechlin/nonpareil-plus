@@ -1,0 +1,70 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Calendars, page 23 (PDF page 27), sample problems 1-5
+# m A, d B, w C (0=Sun ... 6=Sat), starting year D -> first year; R/S -> next.
+# A, B and C show nothing the book gives, so the script lets each finish ("wait:").
+# The book lists the years as plain integers ("1952, 1958 ..."); the program
+# does not set the display, so it shows them in the power-on FIX 2 ("1952.00").
+# Each year is printed by PRTX (step 092) before the stop; the 97 also prints it.
+# FAILING (problems 1, 3 and 5; the book's values are kept): for a month after
+# February, A runs CLX (step 012) and falls into *LBL1 (013) before keying 2.6.
+# On the emulated ROM the label step re-enables stack lift, so 2.6 is pushed
+# instead of replacing the cleared X, and [2.6 f(m)] comes out 0. Problems 2
+# (August: [2.6 x 19] = 49, a multiple of 7) and 4 (February, which takes the
+# *LBL0 path) are unaffected and pass. Shown instead: problem 1 1957, 1963,
+# 1968, 1974, 1985; problem 3 2002; problem 5 1928, 1934, 1945, 1951, 1956.
+# Problem 1: starting in 1949, May 11 a Sunday -> 1952, 1958, 1969, 1975, 1980, etc.
+keys: 5 A
+wait: 3
+keys: 11 B
+wait: 3
+keys: 0 C
+wait: 3
+keys: 1949 D                   => 1952.00
+keys: R/S                      => 1958.00
+keys: R/S                      => 1969.00
+keys: R/S                      => 1975.00
+keys: R/S                      => 1980.00
+# Problem 2: starting in 1969, Aug 16 a Saturday -> 1969, 1975, 1980, 1986, 1997, etc.
+keys: 8 A
+wait: 3
+keys: 16 B
+wait: 3
+keys: 6 C
+wait: 3
+keys: 1969 D                   => 1969.00
+keys: R/S                      => 1975.00
+keys: R/S                      => 1980.00
+keys: R/S                      => 1986.00
+keys: R/S                      => 1997.00
+# Problem 3: starting in 2000, Christmas first a Sunday -> 2005.
+keys: 12 A
+wait: 3
+keys: 25 B
+wait: 3
+keys: 0 C
+wait: 3
+keys: 2000 D                   => 2005.00
+# Problem 4: starting in 1964, Feb 14 a Thursday -> 1974, 1980, 1985, 1991, 2002, etc.
+keys: 2 A
+wait: 3
+keys: 14 B
+wait: 3
+keys: 4 C
+wait: 3
+keys: 1964 D                   => 1974.00
+keys: R/S                      => 1980.00
+keys: R/S                      => 1985.00
+keys: R/S                      => 1991.00
+keys: R/S                      => 2002.00
+# Problem 5: starting in 1927, July 14 a Tuesday -> 1931, 1936, 1942, 1953, 1959, etc.
+keys: 7 A
+wait: 3
+keys: 14 B
+wait: 3
+keys: 2 C
+wait: 3
+keys: 1927 D                   => 1931.00
+keys: R/S                      => 1936.00
+keys: R/S                      => 1942.00
+keys: R/S                      => 1953.00
+keys: R/S                      => 1959.00

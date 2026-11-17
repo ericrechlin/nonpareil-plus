@@ -1,0 +1,99 @@
+model: 97
+title: Chinese Years To/From Gregorian Years
+source: HP-67/97 Users' Library Solutions: Calendars, program 11 (book pages 58-62; PDF pages 62-66); key codes are HP-97 (the form reads "97 Program Listing"; printer-tape listing)
+# SET STATUS: boxes left blank on the form (page 61).
+001  *LBLE  21 15
+002  CLRG  16 -53
+003  3  03
+004  1  01
+005  7  07
+006  6  06
+007  CHS  -22
+008  STO1  35 01
+009  1  01
+010  0  00
+011  STO2  35 02
+012  1  01
+013  2  02
+014  STO3  35 03
+015  0  00
+016  RTN  24
+017  *LBLA  21 11
+018  RCL1  36 01
+019  -  -45
+020  STO5  35 05
+021  RCL5  36 05
+022  RCL2  36 02
+023  ÷  -24
+024  INT  16 34
+025  RCL2  36 02
+026  ×  -35
+027  -  -45
+028  1  01
+029  +  -55
+030  RCL5  36 05
+031  RCL5  36 05
+032  RCL3  36 03
+033  ÷  -24
+034  INT  16 34
+035  RCL3  36 03
+036  ×  -35
+037  -  -45
+038  1  01
+039  +  -55
+040  EEX  -23
+041  2  02
+042  ÷  -24
+043  +  -55
+044  DSP2  -63 02
+045  RTN  24
+046  *LBLB  21 12
+047  INT  16 34
+048  STO6  35 06
+049  LSTX  16 -63
+050  FRC  16 44
+051  EEX  -23
+052  2  02
+053  ×  -35
+054  X>Y?  16 -34
+055  GSB0  23 00
+056  STO7  35 07
+057  RCL6  36 06
+058  RCL7  36 07
+059  -  -45
+060  2  02
+061  ÷  -24
+062  STO8  35 08
+063  FRC  16 44
+064  0  00
+065  X≠Y?  16 -32
+066  ÷  -24
+067  RCL8  36 08
+068  RCL3  36 03
+069  ×  -35
+070  RCL7  36 07
+071  +  -55
+072  1  01
+073  -  -45
+074  1  01
+075  9  09  # faint print, KEY ENTRY and code read 5/03 or 9/09: settled as 9 09 by the base year 1924 (steps 074-077, comment "1924-1983")
+076  2  02
+077  4  04
+078  +  -55
+079  DSP0  -63 00
+080  RTN  24
+081  *LBLC  21 13
+082  6  06
+083  0  00
+084  +  -55
+085  RTN  24
+086  *LBLD  21 14
+087  6  06
+088  0  00
+089  -  -45
+090  RTN  24
+091  *LBL0  21 00
+092  RCL3  36 03
+093  -  -45
+094  RTN  24
+095  R/S  51

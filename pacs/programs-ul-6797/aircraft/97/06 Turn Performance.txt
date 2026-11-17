@@ -1,0 +1,54 @@
+model: 97
+title: Turn Performance
+source: HP-67/97 Users' Library Solutions: Aircraft Operation, program 6 (book pages 24-28; PDF pages 28-32); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLa  21 16 11
+002  DEG  16 -21
+003  DSP2  -63 02
+004  RTN  24
+005  *LBLA  21 11
+006  STO1  35 01
+007  RTN  24
+008  *LBLB  21 12
+009  STO2  35 02
+010  RTN  24
+011  *LBLC  21 13
+012  STO3  35 03
+013  RTN  24
+014  *LBLD  21 14
+015  RCL3  36 03
+016  COS  42
+017  1/X  52
+018  RTN  24
+019  *LBLd  21 16 14
+020  GSBD  23 14
+021  √X  54
+022  RCL2  36 02
+023  ×  -35
+024  RTN  24
+025  *LBLE  21 15
+026  RCL1  36 01
+027  X²  53
+028  3  03
+029  4  04
+030  2  02
+031  0  00
+032  8  08
+033  ÷  -24
+034  RCL3  36 03
+035  TAN  43
+036  ÷  -24
+037  RTN  24
+038  *LBLe  21 16 15
+039  RCL1  36 01
+040  .  -62
+041  0  00
+042  0  00
+043  5  05
+044  5  05
+045  ×  -35
+046  RCL3  36 03
+047  TAN  43
+048  ÷  -24
+049  →HMS  16 35
+050  RTN  24

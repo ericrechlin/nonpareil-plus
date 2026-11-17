@@ -1,0 +1,35 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Test Statistics, page 24 (PDF page 28), example: 30 observations in sequence
+keys: A                        => 0.00
+keys: .53 B                    => 1.00
+keys: .52 C
+keys: .39 C
+keys: .49 C
+keys: .97 C
+keys: .29 C
+keys: .65 C
+keys: .30 C
+keys: .40 C
+keys: .06 C
+keys: .14 C
+keys: .16 C
+keys: .68 C
+keys: .22 C
+keys: .68 C
+keys: .08 C
+keys: .52 C
+keys: .50 C
+keys: .63 C
+keys: .20 C
+keys: .67 C
+keys: .44 C
+keys: .64 C
+keys: .40 C
+keys: .97 C
+keys: .03 C
+keys: .73 C
+keys: .24 C
+keys: .57 C
+keys: .35 C                    => 30.00
+keys: D                        => 2.81
+keys: E                        => -2.29

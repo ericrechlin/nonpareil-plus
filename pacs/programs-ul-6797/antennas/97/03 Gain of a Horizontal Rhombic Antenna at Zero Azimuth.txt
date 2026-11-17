@@ -1,0 +1,204 @@
+model: 97
+title: Gain of a Horizontal Rhombic Antenna at Zero Azimuth
+source: HP-67/97 Users' Library Solutions: Antennas, program 3 (book pages 9-13; PDF pages 13-17); key codes are HP-97 (the forms read "97 Program Listing I/II"; the listing is an HP-97 printer tape)
+# SET STATUS: flag 1 on (print the input), flags 0, 2, 3 unmarked; DEG, FIX, n = 4.
+# Note: Each gain is printed rounded to 0.1 dB with the take-off angle added in the fourth decimal (18.7006 is 18.7 dB at 6 degrees); with flag 1 set, A first prints the input data.
+# Step 001's KEY ENTRY is faint and reads like *LBLE; the code 21 12 and the comment (H, label B) give *LBLB.
+001  *LBLB  21 12
+002  STOC  35 13
+003  RTN  24
+004  *LBLC  21 13
+005  STOD  35 14
+006  RTN  24
+007  *LBLD  21 14
+008  D→R  16 45
+009  STOE  35 15
+010  RTN  24
+011  *LBLE  21 15
+012  STO5  35 05
+013  RTN  24
+014  *LBLa  21 16 11
+015  INT  16 34
+016  STO1  35 01
+017  RTN  24
+018  *LBLb  21 16 12
+019  INT  16 34
+020  STO2  35 02
+021  RTN  24
+022  *LBLc  21 16 13
+023  INT  16 34
+024  STO3  35 03
+025  RTN  24
+026  *LBLd  21 16 14
+027  STOA  35 11
+028  RTN  24
+029  *LBLe  21 16 15
+030  STOB  35 12
+031  RTN  24
+032  *LBLA  21 11
+033  F1?  16 23 01
+034  GSB1  23 01
+035  RCL5  36 05
+036  RCL1  36 01
+037  STO4  35 04
+038  *LBL2  21 02
+039  GSB0  23 00
+040  X<0?  16 -45
+041  SF0  16 21 00
+042  DSP1  -63 01
+043  RND  16 24
+044  RCL4  36 04
+045  EEX  -23
+046  4  04
+047  CHS  -22
+048  ×  -35
+049  F0?  16 23 00
+050  CHS  -22
+051  CF0  16 22 00
+052  +  -55
+053  DSP4  -63 04
+054  PRTX  -14
+055  RCL2  36 02
+056  RCL4  36 04
+057  +  -55
+058  STO4  35 04
+059  RCL3  36 03
+060  -  -45
+061  X>0?  16 -44
+062  RTN  24
+063  RCL5  36 05
+064  RCL4  36 04
+065  GTO2  22 02
+066  *LBL1  21 01
+067  FIX  -11
+068  DSP1  -63 01
+069  RCLC  36 13
+070  RCLD  36 14
+071  RCLE  36 15
+072  R→D  16 46
+073  RCL5  36 05
+074  PRST  16 -14
+075  ENG  -13
+076  DSP2  -63 02
+077  RCLA  36 11
+078  PRTX  -14
+079  RCLB  36 12
+080  PRTX  -14
+081  SPC  16 -11
+082  FIX  -11
+083  DSP3  -63 03
+084  RTN  24
+085  *LBL0  21 00
+086  P⇄S  16 -51
+087  COS  42
+088  STO1  35 01
+089  LSTX  16 -63
+090  SIN  41
+091  STO2  35 02
+092  RAD  16 -22
+093  R↓  -31
+094  R↓  -31
+095  2  02
+096  9  09
+097  9  09
+098  .  -62
+099  8  08
+100  X⇄Y  -41
+101  ÷  -24
+102  STO3  35 03
+103  Pi  16 -24
+104  X⇄Y  -41
+105  ÷  -24
+106  STO4  35 04
+107  1  01
+108  RCL1  36 01
+109  RCLE  36 15
+110  SIN  41
+111  ×  -35
+112  -  -45
+113  STO5  35 05
+114  RCLA  36 11
+115  RCL3  36 03
+116  ×  -35
+117  6  06
+118  0  00
+119  ×  -35
+120  CHS  -22
+121  RCLB  36 12
+122  RCL1  36 01
+123  X²  53
+124  -  -45
+125  →P  34
+126  √X  54
+127  X⇄Y  -41
+128  2  02
+129  ÷  -24
+130  X⇄Y  -41
+131  →R  44
+132  STO6  35 06
+133  R↓  -31
+134  STO7  35 07
+135  CHS  -22
+136  R↑  16 -31
+137  CHS  -22
+138  RCL2  36 02
+139  +  -55
+140  →P  34
+141  X⇄Y  -41
+142  RCL6  36 06
+143  RCL2  36 02
+144  +  -55
+145  RCL7  36 07
+146  X⇄Y  -41
+147  →P  34
+148  R↓  -31
+149  -  -45
+150  STO7  35 07
+151  X⇄Y  -41
+152  R↑  16 -31
+153  ÷  -24
+154  STO6  35 06
+155  RCL7  36 07
+156  RCL2  36 02
+157  RCL4  36 04
+158  ×  -35
+159  RCLC  36 13
+160  ×  -35
+161  4  04
+162  ×  -35
+163  -  -45
+164  COS  42
+165  ×  -35
+166  2  02
+167  ×  -35
+168  1  01
+169  +  -55
+170  RCL6  36 06
+171  X²  53
+172  +  -55
+173  RCL5  36 05
+174  RCL4  36 04
+175  ×  -35
+176  RCLD  36 14
+177  ×  -35
+178  SIN  41
+179  X²  53
+180  RCLE  36 15
+181  COS  42
+182  ×  -35
+183  RCL5  36 05
+184  ÷  -24
+185  X²  53
+186  ×  -35
+187  2  02
+188  .  -62
+189  1  01
+190  6  06
+191  ×  -35
+192  LOG  16 32
+193  1  01
+194  0  00
+195  ×  -35
+196  DEG  16 -21
+197  P⇄S  16 -51
+198  RTN  24

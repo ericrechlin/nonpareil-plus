@@ -1,0 +1,5 @@
+# copied by tools/ul_6797.py from ../97/10 Determining In-Flight Winds.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Aircraft Operation, page 44 (PDF page 48), sample problem: course 150, TAS 110, steer 165, 70 n.m. from 3:05:20 to 3:40:20, variation 7.5 E
+# The answer: wind 273 degrees at 32 knots (true).
+keys: f A 7.5 A 150.110 B 3.0520 C 70 D 3.4020 C 165 E   => 273.032

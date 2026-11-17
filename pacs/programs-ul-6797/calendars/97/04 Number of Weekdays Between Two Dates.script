@@ -1,0 +1,33 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Calendars, page 19 (PDF page 23), sample problems 1-7
+# Each problem keys two dates with A; the output of the first A (the difference
+# from the date before it) is to be ignored (User Instructions, page 20), so the
+# script lets it finish ("wait:") and checks only the second.
+# The book writes zero as a slashed 0 ("199.Ø", "Ø.5"); A ends with DSP 1.
+# Problem 1: Sept 2, 1963 and June 5, 1964 (the problem's "9,021963" is 9.021963).
+keys: 9.021963 A
+wait: 5
+keys: 6.051964 A               => 199.0
+# Problem 2: Apr 10, 1974 and Apr 16, 1974.
+keys: 4.101974 A
+wait: 5
+keys: 4.161974 A               => 4.0
+# Problem 3: Apr 12, 1974 and Apr 14, 1974.
+keys: 4.121974 A
+wait: 5
+keys: 4.141974 A               => 0.5
+# Problem 4: Apr 1, 1974 and May 1, 1974.
+keys: 4.011974 A
+wait: 5
+keys: 5.011974 A               => 22.0
+# Problem 5: Apr 1, 1974 and Apr 1, 1975.
+keys: 4.011974 A
+wait: 5
+keys: 4.011975 A               => 261.0
+# Problem 6: Jan 1, 1860 and Jan 1, 1960.
+keys: 1.011860 A
+wait: 5
+keys: 1.011960 A               => 26089.5
+# Problem 7: day of week of Jan 1, 1960. The book prints "5 (Friday)"; B sets
+# DSP 0, so the display shows "5.".
+keys: B                        => 5.

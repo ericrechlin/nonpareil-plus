@@ -1,0 +1,103 @@
+model: 97
+title: Antennas
+source: HP-67/97 Users' Library Solutions: Antennas, program 8 (book pages 32-36; PDF pages 36-40); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: the form's SET STATUS box is not printed on this page (the listing fills it); the example runs from power-on (flags clear, DEG, FIX 2).
+001  *LBLa  21 16 11
+002  1  01
+003  8  08
+004  0  00
+005  Pi  16 -24
+006  ÷  -24
+007  1  01
+008  .  -62
+009  4  04
+010  ×  -35
+011  STO1  35 01
+012  0  00
+013  STOI  35 46
+014  RTN  24
+015  *LBLA  21 11
+016  DSZI  16 25 46
+017  GTO0  22 00
+018  STO8  35 08
+019  RCL5  36 05
+020  ÷  -24
+021  RCL1  36 01
+022  ×  -35
+023  R/S  51
+024  RCL1  36 01
+025  RCL4  36 04
+026  ÷  -24
+027  RCL8  36 08
+028  ×  -35
+029  RTN  24
+030  *LBL0  21 00
+031  STO2  35 02
+032  R↓  -31
+033  STO3  35 03
+034  R/S  51
+035  *LBLB  21 12
+036  DSZI  16 25 46
+037  GTO1  22 01
+038  STO8  35 08
+039  RCL3  36 03
+040  ÷  -24
+041  RCL1  36 01
+042  ×  -35
+043  R/S  51
+044  RCL1  36 01
+045  RCL2  36 02
+046  ÷  -24
+047  RCL8  36 08
+048  ×  -35
+049  RTN  24
+050  *LBL1  21 01
+051  STO4  35 04
+052  R↓  -31
+053  STO5  35 05
+054  RTN  24
+055  *LBLC  21 13
+056  1  01
+# step 056: the row is half covered by the REGISTERS box; "1" and "01" are legible, and C must leave I = 1 for the DSZ I tests of A, B, D and E ("calculate flag").
+057  STOI  35 46
+058  R↓  -31
+059  RTN  24
+060  *LBLD  21 14
+061  DSZI  16 25 46
+062  GTO6  22 06
+063  ENT↑  -21
+064  ×  -35
+065  RCL7  36 07
+066  1  01
+067  0  00
+068  ÷  -24
+069  10ˣ  16 33
+070  ×  -35
+071  4  04
+072  ÷  -24
+073  Pi  16 -24
+074  ÷  -24
+075  RTN  24
+076  *LBL6  21 06
+077  STO6  35 06
+078  RTN  24
+079  *LBLE  21 15
+080  DSZI  16 25 46
+081  GTO7  22 07
+082  ENT↑  -21
+083  ×  -35
+084  RCL6  36 06
+085  4  04
+086  ×  -35
+087  Pi  16 -24
+088  ×  -35
+089  ÷  -24
+090  1/X  52
+091  LOG  16 32
+092  1  01
+093  0  00
+094  ×  -35
+095  RTN  24
+096  *LBL7  21 07
+097  STO7  35 07
+098  RTN  24

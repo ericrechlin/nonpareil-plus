@@ -1,0 +1,17 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Calendars, page 45 (PDF page 49), solution (3) (distance number between 6 Imix 19 Zotz and 4 Ahau 13 Mol), the card 2 part
+# Hand-written for the 97 (P⇄S is f CLx; PRTX prints the results of B).
+# MAN print mode (switch 1 position 0) so the tape holds only the program's PRTX output.
+# The book writes the results without decimals ("79,", "16139", "12198", "15039"); card 2
+# runs in FIX 2 (SET STATUS) and sets DSP 2 itself, so the display shows .00.
+# The last step of the solution (load card 1, STO 0, E -> 0.02011319) is in the card 1 script.
+switch: 1 0
+keys: 6.191903 A               => 79.00
+keys: 3 B                      => 16139.00
+print: 16139.00 ***
+keys: f CLx STO 9 f CLx
+keys: 4.181307 A
+wait: 10
+keys: 3 B                      => 12198.00
+print: 12198.00 ***
+keys: RCL E f CLx RCL 9 f CLx − +   => 15039.00

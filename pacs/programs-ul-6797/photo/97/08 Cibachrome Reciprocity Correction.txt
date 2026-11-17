@@ -1,0 +1,101 @@
+model: 97
+title: Cibachrome Reciprocity Correction
+source: HP-67/97 Users' Library Solutions: Photo Dark Room, program 8 (book pages 31-34; PDF pages 35-38); key codes are HP-97 (the form reads "97 Program Listing"; KEY ENTRY is the printer's)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# The printout is faint (8 and 6 look alike); the constants 1.279, 6.4, 15, 3, 1.12, 1.08,
+# 7.2, 20 and 16.5 are the ones on the Program Description I page (book page 31), and
+# 1.48 at steps 075-078 is log 30 (the 30 s limit there).
+001  *LBLA  21 11
+002  DSP0  -63 00
+003  LOG  16 32
+004  STO1  35 01
+005  GSBE  23 15
+006  RCL8  36 08
+007  STO3  35 03
+008  RCL7  36 07
+009  STO2  35 02
+010  R/S  51
+011  RCL3  36 03
+012  R/S  51
+013  *LBLB  21 12
+014  1  01
+015  .  -62
+016  2  02
+017  7  07
+018  9  09
+019  ×  -35
+020  RCL1  36 01
+021  +  -55
+022  STO1  35 01
+023  10ˣ  16 33
+024  RTN  24
+025  *LBLC  21 13
+026  GSBE  23 15
+027  RCL7  36 07
+028  RCL2  36 02
+029  -  -45
+030  RTN  24
+031  *LBLD  21 14
+032  RCL8  36 08
+033  RCL3  36 03
+034  -  -45
+035  RTN  24
+036  *LBLE  21 15
+037  6  06
+038  .  -62
+039  4  04
+040  CHS  -22
+041  ENT↑  -21
+042  1  01
+043  5  05
+044  RCL1  36 01
+045  ×  -35
+046  +  -55
+047  RCL1  36 01
+048  ENT↑  -21
+049  ×  -35
+050  3  03
+051  ×  -35
+052  -  -45
+053  STO7  35 07
+054  1  01
+055  .  -62
+056  1  01
+057  2  02
+058  ENT↑  -21
+059  1  01
+060  .  -62
+061  0  00
+062  8  08
+063  RCL1  36 01
+064  ×  -35
+065  +  -55
+066  RCL1  36 01
+067  ENT↑  -21
+068  ×  -35
+069  7  07
+070  .  -62
+071  2  02
+072  ×  -35
+073  -  -45
+074  STO8  35 08
+075  1  01
+076  .  -62
+077  4  04
+078  8  08
+079  RCL1  36 01
+080  X≤Y?  16 -35
+081  RTN  24
+082  RCL1  36 01
+083  2  02
+084  0  00
+085  ×  -35
+086  CHS  -22
+087  1  01
+088  6  06
+089  .  -62
+090  5  05
+091  +  -55
+092  STO8  35 08
+093  RTN  24
+094  R/S  51

@@ -1,0 +1,86 @@
+model: 97
+title: Loaded Dipole Antennas
+source: HP-67/97 Users' Library Solutions: Antennas, program 2 (book pages 5-8; PDF pages 9-12); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLA  21 11
+002  2  02
+003  ÷  -24
+004  STO7  35 07
+005  RTN  24
+006  *LBLB  21 12
+007  STO1  35 01
+008  RTN  24
+009  *LBLC  21 13
+010  STO6  35 06
+011  2  02
+012  3  03
+013  4  04
+014  RCL6  36 06
+015  ÷  -24
+016  STO3  35 03
+# The KEY CODE cell of step 017 is smudged; RTN, 24.
+017  RTN  24
+018  *LBLD  21 14
+019  STO9  35 09
+020  RTN  24
+021  *LBLE  21 15
+022  RCL7  36 07
+023  RCL1  36 01
+024  -  -45
+025  STO2  35 02
+026  RCL3  36 03
+027  RCL1  36 01
+028  -  -45
+029  STO4  35 04
+030  RCL3  36 03
+031  ÷  -24
+032  ENT↑  -21
+033  ×  -35
+034  1  01
+035  -  -45
+036  STO8  35 08
+037  RCL9  36 09
+038  2  02
+039  4  04
+040  X⇄Y  -41
+041  ÷  -24
+042  STO5  35 05
+043  RCL4  36 04
+044  ×  -35
+045  LN  32
+046  1  01
+047  -  -45
+048  RCL8  36 08
+049  ×  -35
+050  RCL4  36 04
+051  ÷  -24
+052  RCL2  36 02
+053  RCL3  36 03
+054  ÷  -24
+055  ENT↑  -21
+056  ×  -35
+057  1  01
+058  -  -45
+059  RCL2  36 02
+060  RCL5  36 05
+061  ×  -35
+062  LN  32
+063  1  01
+064  -  -45
+065  ×  -35
+066  RCL2  36 02
+067  ÷  -24
+068  -  -45
+069  EEX  -23
+070  6  06
+071  ×  -35
+072  6  06
+073  8  08
+074  ÷  -24
+075  RCL6  36 06
+076  Pi  16 -24
+077  ×  -35
+078  ENT↑  -21
+079  ×  -35
+080  ÷  -24
+081  RTN  24

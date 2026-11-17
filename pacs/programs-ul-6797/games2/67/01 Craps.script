@@ -1,0 +1,13 @@
+# copied by tools/ul_6797.py from ../97/01 Craps.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Games of Chance, page 2 (PDF page 6), sample problem 1-8, run from power-on (no seed), non-print mode
+# Each roll shows the dice (PRINTX: printed on the 97, a pause on the 67) and then,
+# when the game ends, the winnings; the steady display is checked.
+keys: 5 B                      => 5.00
+keys: A                        => 5.00
+keys: A                        => 3.6 09
+keys: A                        => 5.5 10
+keys: A                        => 2.2 04
+keys: A                        => 3.5 08
+keys: A                        => 5.00
+keys: C                        => 10.00

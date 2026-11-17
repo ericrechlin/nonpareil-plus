@@ -1,0 +1,87 @@
+model: 97
+title: Aircraft Climb
+source: HP-67/97 Users' Library Solutions: Aeronautical Engineering, program 10 (book pages 40-44; PDF pages 44-48); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLA  21 11
+002  STO5  35 05
+003  R↓  -31
+004  STO6  35 06
+005  R↓  -31
+006  STO7  35 07
+007  R↓  -31
+008  STO8  35 08
+009  RTN  24
+010  *LBLD  21 14
+011  RCL4  36 04
+012  RCL8  36 08
+013  -  -45
+014  RCL4  36 04
+015  RCL6  36 06
+016  -  -45
+017  ÷  -24
+018  LN  32
+019  RCL3  36 03
+020  ÷  -24
+021  RCL4  36 04
+022  ×  -35
+023  CHS  -22
+024  1  01
+025  6  06
+026  .  -62
+027  7  07
+028  ×  -35
+029  STO9  35 09
+030  →HMS  16 35
+031  RTN  24
+032  *LBLB  21 12
+033  RCL1  36 01
+034  RCL5  36 05
+035  -  -45
+036  RCL5  36 05
+037  RCL7  36 07
+038  -  -45
+039  ÷  -24
+040  LSTX  16 -63
+041  2  02
+042  ÷  -24
+043  RCL1  36 01
+044  RCL2  36 02
+045  -  -45
+046  +  -55
+047  ×  -35
+048  GSBD  23 14
+049  HMS→  16 36
+050  ×  -35
+051  RTN  24
+052  *LBLC  21 13
+053  ENT↑  -21
+054  ENT↑  -21
+055  RCL5  36 05
+056  RCL7  36 07
+057  +  -55
+058  2  02
+059  ÷  -24
+060  CHS  -22
+061  RCL2  36 02
+062  +  -55
+063  RCL9  36 09
+064  ×  -35
+065  -  -45
+066  RCL1  36 01
+067  RCL7  36 07
+068  -  -45
+069  ÷  -24
+070  RCL9  36 09
+071  +  -55
+072  →HMS  16 35
+073  R/S  51
+074  X⇄Y  -41
+075  RCL1  36 01
+076  RCL5  36 05
+077  -  -45
+078  ÷  -24
+079  →HMS  16 35
+080  CHS  -22
+081  HMS+  16 -55
+082  CHS  -22
+083  RTN  24

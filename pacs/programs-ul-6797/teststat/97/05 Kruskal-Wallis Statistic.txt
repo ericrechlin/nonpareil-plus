@@ -1,0 +1,61 @@
+model: 97
+title: Kruskal-Wallis Statistic
+source: HP-67/97 Users' Library Solutions: Test Statistics, program 5 (book pages 17-22; PDF pages 21-26); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# The book prints two User Instructions pages (20 and 21): page 20 deletes an erroneous R with f B
+# (LBL b, steps 049-055); page 21 says GTO 1 R/S, which this listing has no LBL 1 for.
+001  *LBLA  21 11
+002  CLRG  16 -53
+003  0  00
+004  RTN  24
+005  *LBLB  21 12
+006  ST+2  35 -55 02
+007  RCL1  36 01
+008  1  01
+009  +  -55
+010  STO1  35 01
+011  RTN  24
+012  *LBLC  21 13
+013  RCL1  36 01
+014  ST+5  35 -55 05
+015  RCL2  36 02
+016  X²  53
+017  X⇄Y  -41
+018  ÷  -24
+019  ST+3  35 -55 03
+020  RCL4  36 04
+021  1  01
+022  +  -55
+023  STO4  35 04
+024  0  00
+025  STO1  35 01
+026  STO2  35 02
+027  RCL4  36 04
+028  RTN  24
+029  *LBLD  21 14
+030  RCL3  36 03
+031  4  04
+032  ×  -35
+033  RCL5  36 05
+034  ÷  -24
+035  RCL5  36 05
+036  1  01
+037  +  -55
+038  ÷  -24
+039  LSTX  16 -63
+040  -  -45
+041  3  03
+042  ×  -35
+043  RTN  24
+044  *LBLE  21 15
+045  RCL4  36 04
+046  1  01
+047  -  -45
+048  RTN  24
+049  *LBLb  21 16 12
+050  ST-2  35 -45 02
+051  RCL1  36 01
+052  1  01
+053  -  -45
+054  STO1  35 01
+055  RTN  24

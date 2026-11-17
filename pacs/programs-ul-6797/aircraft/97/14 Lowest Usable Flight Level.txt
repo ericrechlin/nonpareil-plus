@@ -1,0 +1,45 @@
+model: 97
+title: Lowest Usable Flight Level
+source: HP-67/97 Users' Library Solutions: Aircraft Operation, program 14 (book pages 62-65; PDF pages 66-69); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# The form's LABELS table gives C "RCL ASET" and D "→LUFL"; the listing (and the User
+# Instructions) have C compute the flight level and D recall the altimeter setting.
+001  *LBLA  21 11
+002  CLX  -51
+003  STO8  35 08
+004  RTN  24
+005  *LBLB  21 12
+006  STO8  35 08
+007  RTN  24
+008  *LBLD  21 14
+009  RCL8  36 08
+010  RTN  24
+011  *LBLC  21 13
+012  2  02
+013  9  09
+014  .  -62
+015  9  09
+016  2  02
+017  RCL8  36 08
+018  X>Y?  16 -34
+019  X⇄Y  -41
+020  ENT↑  -21
+021  +  -55
+022  6  06
+023  0  00
+024  .  -62
+025  8  08
+026  2  02
+027  X⇄Y  -41
+028  -  -45
+029  INT  16 34
+030  5  05
+031  0  00
+032  0  00
+033  ×  -35
+034  1  01
+035  8  08
+036  EEX  -23
+037  3  03
+038  +  -55   # the tape's + is faint and looks like ÷; the code -55 is +, and LUFL = 18,000 + 500 x INT(...)
+039  RTN  24

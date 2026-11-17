@@ -1,0 +1,10 @@
+# copied by tools/ul_6797.py from ../97/03 Differences Among Proportions.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Test Statistics, page 10 (PDF page 14), example: three samples (n, x) = (400, 232), (500, 260), (400, 197)
+keys: A                        => 0.00
+keys: 400 ENTER 232 B
+keys: 500 ENTER 260 B
+keys: 400 ENTER 197 B          => 3.00
+keys: C                        => 6.47
+keys: D                        => 2.00
+keys: E                        => 0.53

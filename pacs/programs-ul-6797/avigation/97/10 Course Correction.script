@@ -1,0 +1,5 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Avigation, page 45 (PDF page 49), sample problem: DOC 15.6 (left), T DIST 180, H INI 85.5, D FLN 104 (input as -104)
+keys: f A                      => 0.00
+keys: 15.6 A 180 B 85.5 D 104 CHS C E   => 96.93
+keys: E                        => 78.74

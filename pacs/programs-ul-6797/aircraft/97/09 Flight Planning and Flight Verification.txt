@@ -1,0 +1,78 @@
+model: 97
+title: Flight Planning and Flight Verification
+source: HP-67/97 Users' Library Solutions: Aircraft Operation, program 9 (book pages 37-42; PDF pages 41-46); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLa  21 16 11
+002  CLX  -51
+003  CLRG  16 -53
+004  SF1  16 21 01
+005  *LBL0  21 00
+006  DSP0  -63 00
+007  R/S  51
+008  GTO0  22 00
+009  *LBLA  21 11
+010  RCL1  36 01
+011  STO2  35 02
+012  X⇄Y  -41
+013  STO1  35 01
+014  F1?  16 23 01
+015  GTO4  22 04
+016  X⇄Y  -41
+017  CHS  -22
+018  HMS+  16 -55
+019  ENT↑  -21
+020  CLX  -51
+021  X>Y?  16 -34
+022  GSBb  23 16 12
+023  HMS+  16 -55
+024  RCL5  36 05
+025  X⇄Y  -41
+026  HMS+  16 -55
+027  STO5  35 05
+028  LSTX  16 -63
+029  *LBL4  21 04
+030  CF1  16 22 01
+031  DSP4  -63 04
+032  R/S  51
+033  RCL5  36 05
+034  GTO4  22 04
+035  *LBLC  21 13
+036  STO3  35 03
+037  GTO0  22 00
+038  *LBLD  21 14
+039  STO4  35 04
+040  ST+6  35 -55 06
+041  RCL6  36 06
+042  GTO0  22 00
+043  *LBLE  21 15
+044  RCL4  36 04
+045  RCL3  36 03
+046  ÷  -24
+047  →HMS  16 35
+048  RCL1  36 01
+049  HMS+  16 -55
+050  2  02
+051  4  04
+052  X>Y?  16 -34
+053  CLX  -51
+054  CHS  -22
+055  HMS+  16 -55
+056  GTO4  22 04
+057  *LBLB  21 12
+058  RCL4  36 04
+059  RCL1  36 01
+060  RCL2  36 02
+061  CHS  -22
+062  HMS+  16 -55
+063  HMS→  16 36
+064  ENT↑  -21
+065  CLX  -51
+066  X>Y?  16 -34
+067  GSBb  23 16 12
+068  +  -55
+069  ÷  -24
+070  GTO0  22 00
+071  *LBLb  21 16 12
+072  2  02
+073  4  04
+074  RTN  24

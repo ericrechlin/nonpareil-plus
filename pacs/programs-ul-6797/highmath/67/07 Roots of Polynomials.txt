@@ -1,0 +1,215 @@
+model: 67
+title: Roots of Polynomials
+source: HP-67/97 Users' Library Solutions: High-Level Math, program 7 (book pages 35-43; PDF pages 39-47); key codes are HP-67 (the form reads "67 Program Listing")
+# SET STATUS: flags not marked (flags 1 and 2 are struck through on the form), DEG; DISP not marked.
+# Handwritten listing. Only every tenth step is numbered on the form; the rest are counted and agree with
+# every printed number. The hand writes the exchange keys as X≶Y / P≶S (written X≷Y / P≷S here) and × as "X".
+# h DEG is used as a no-op (Program Description I, Operating Limits 3).
+001  f LBL E  31 25 15
+002  STO D  33 14
+003  RCL C  34 13
+004  ×  71
+005  h X≷Y  35 52
+006  STO E  33 15
+007  RCL B  34 12
+008  ×  71
+009  +  61
+010  RCL D  34 14
+011  RCL B  34 12
+012  ×  71
+013  RCL C  34 13
+014  RCL E  34 15
+015  ×  71
+016  -  51
+017  h RTN  35 22
+018  f LBL A  31 25 11
+019  RCL A  34 11
+020  h STI  35 33  # KEY ENTRY as written: the 67 keyboard's h ST I (35 33), STO I
+021  0  00
+022  ENTER  41
+023  0  00
+024  g LBL a  32 25 11
+025  RCL (i)  34 24  # KEY ENTRY as written: RCL (i) as on the keyboard (34 24)
+026  +  61
+027  f GSB E  31 22 15
+028  f DSZ  31 33  # KEY ENTRY as written: f DSZ (31 33) is DSZ I
+029  GTO f a  22 31 11
+030  RCL (i)  34 24  # KEY ENTRY as written: RCL (i) as on the keyboard (34 24)
+031  +  61
+032  h RTN  35 22
+033  f LBL B  31 25 12
+034  RCL A  34 11
+035  h STI  35 33  # KEY ENTRY as written: the 67 keyboard's h ST I (35 33), STO I
+036  0  00
+037  ENTER  41
+038  0  00
+039  g LBL b  32 25 12
+040  h RCI  35 34  # KEY ENTRY as written: the 67 keyboard's h RC I (35 34), RCL I
+041  RCL (i)  34 24  # KEY ENTRY as written: RCL (i) as on the keyboard (34 24)
+042  ×  71
+043  +  61
+044  f DSZ  31 33  # KEY ENTRY as written: f DSZ (31 33) is DSZ I
+045  f GSB E  31 22 15
+046  f ISZ  31 34  # KEY ENTRY as written: f ISZ (31 34) is ISZ I
+047  f DSZ  31 33  # KEY ENTRY as written: f DSZ (31 33) is DSZ I
+048  GTO f b  22 31 12
+049  h RTN  35 22
+050  f LBL C  31 25 13
+051  h SF 2  35 51 02
+052  g LBL c  32 25 13
+053  f GSB A  31 22 11
+054  g R→P  32 72  # KEY ENTRY as written: g R→P (32 72) is →P
+055  h PAUSE  35 72  # KEY ENTRY as written: h PAUSE (35 72) is PSE
+056  f P≷S  31 42
+057  f X=0  31 51
+058  GTO 9  22 09
+059  RCL 9  34 09
+060  g X>Y  32 81
+061  GTO 8  22 08
+062  h R↓  35 53
+063  RCL 7  34 07
+064  h F? 2  35 71 02
+065  GTO 7  22 07
+066  g X>Y  32 81
+067  GTO 7  22 07
+068  2  02
+069  STO ÷ 5  33 81 05
+070  STO ÷ 6  33 81 06
+071  RCL B  34 12
+072  RCL 5  34 05
+073  -  51
+074  STO B  33 12
+075  RCL C  34 13
+076  RCL 6  34 06
+077  -  51
+078  STO C  33 13
+079  f P≷S  31 42
+080  GTO f c  22 31 13
+081  f LBL 7  31 25 07
+082  h R↓  35 53
+083  STO 7  33 07
+084  h X≷Y  35 52
+085  STO 8  33 08
+086  f P≷S  31 42
+087  f GSB B  31 22 12
+088  g R→P  32 72  # KEY ENTRY as written: g R→P (32 72) is →P
+089  f P≷S  31 42
+090  h 1/x  35 62  # written "h Vx" (looks like √x); code 35 62 is h 1/x, and the step needs 1/x (|f| / |f'| for delta z)
+091  RCL 7  34 07
+092  ×  71
+093  CHS  42
+094  h X≷Y  35 52
+095  CHS  42
+096  RCL 8  34 08
+097  +  61
+098  h X≷Y  35 52
+099  f R←P  31 72  # KEY ENTRY as written: written "R←P"; f 72 (31 72) is →R (P→R)
+100  STO 5  33 05
+101  RCL B  34 12
+102  +  61
+103  STO B  33 12
+104  h X≷Y  35 52
+105  STO 6  33 06
+106  RCL C  34 13
+107  +  61
+108  STO C  33 13
+109  f P≷S  31 42
+110  GTO f c  22 31 13
+111  f LBL 8  31 25 08
+112  h F? 2  35 71 02
+113  GTO 7  22 07
+114  RCL C  34 13
+115  f X=0  31 51
+116  GTO 9  22 09
+117  h ABS  35 64
+118  RCL 9  34 09
+119  g X≤Y  32 71
+120  GTO 9  22 09
+121  0  00
+122  STO C  33 13
+123  f P≷S  31 42
+124  GTO f c  22 31 13
+125  f LBL 9  31 25 09
+126  0  00
+127  h STI  35 33  # KEY ENTRY as written: the 67 keyboard's h ST I (35 33), STO I
+128  RCL C  34 13
+129  f X≠0  31 61
+130  f DSZ  31 33  # KEY ENTRY as written: f DSZ (31 33) is DSZ I
+131  RCL B  34 12
+132  f P≷S  31 42
+133  h RTN  35 22
+134  f LBL D  31 25 14
+135  h CF 1  35 61 01
+136  RCL C  34 13
+137  f X≠0  31 61
+138  h SF 1  35 51 01
+139  RCL A  34 11
+140  h STI  35 33  # KEY ENTRY as written: the 67 keyboard's h ST I (35 33), STO I
+141  0  00
+142  f ISZ  31 34  # KEY ENTRY as written: f ISZ (31 34) is ISZ I
+143  STO (i)  33 24  # KEY ENTRY as written: STO (i) as on the keyboard (33 24)
+144  f ISZ  31 34  # KEY ENTRY as written: f ISZ (31 34) is ISZ I
+145  STO (i)  33 24  # KEY ENTRY as written: STO (i) as on the keyboard (33 24)
+146  0  00
+147  h STI  35 33  # KEY ENTRY as written: the 67 keyboard's h ST I (35 33), STO I
+148  g LBL d  32 25 14
+149  f ISZ  31 34  # KEY ENTRY as written: f ISZ (31 34) is ISZ I
+150  h F? 1  35 71 01
+151  f ISZ  31 34  # KEY ENTRY as written: f ISZ (31 34) is ISZ I
+152  RCL (i)  34 24  # KEY ENTRY as written: RCL (i) as on the keyboard (34 24)
+153  f DSZ  31 33  # KEY ENTRY as written: f DSZ (31 33) is DSZ I
+154  h DEG  35 41
+155  h F? 1  35 71 01
+156  f DSZ  31 33  # KEY ENTRY as written: f DSZ (31 33) is DSZ I
+157  h DEG  35 41
+158  STO (i)  33 24  # KEY ENTRY as written: STO (i) as on the keyboard (33 24)
+159  f ISZ  31 34  # KEY ENTRY as written: f ISZ (31 34) is ISZ I
+160  RCL A  34 11
+161  h RCI  35 34  # KEY ENTRY as written: the 67 keyboard's h RC I (35 34), RCL I
+162  g X≤Y  32 71
+163  GTO f d  22 31 14
+164  1  01
+165  h F? 1  35 71 01
+166  2  02
+167  RCL A  34 11
+168  -  51
+169  CHS  42
+170  STO A  33 11
+171  RCL B  34 12
+172  2  02
+173  ×  71
+174  STO D  33 14
+175  RCL B  34 12
+176  g X²  32 54
+177  RCL C  34 13
+178  g X²  32 54
+179  +  61
+180  CHS  42
+181  STO E  33 15
+182  h F? 1  35 71 01
+183  GTO f e  22 31 15
+184  RCL B  34 12
+185  STO D  33 14
+186  0  00
+187  STO E  33 15
+188  g LBL e  32 25 15
+189  RCL A  34 11
+190  h STI  35 33  # KEY ENTRY as written: the 67 keyboard's h ST I (35 33), STO I
+191  f LBL 6  31 25 06
+192  f ISZ  31 34  # KEY ENTRY as written: f ISZ (31 34) is ISZ I
+193  RCL (i)  34 24  # KEY ENTRY as written: RCL (i) as on the keyboard (34 24)
+194  RCL E  34 15
+195  ×  71
+196  f DSZ  31 33  # KEY ENTRY as written: f DSZ (31 33) is DSZ I
+197  RCL (i)  34 24  # KEY ENTRY as written: RCL (i) as on the keyboard (34 24)
+198  RCL D  34 14
+199  ×  71
+200  +  61
+201  f DSZ  31 33  # KEY ENTRY as written: f DSZ (31 33) is DSZ I
+202  h DEG  35 41
+203  STO + (i)  33 61 24  # KEY ENTRY as written: STO + (i) as on the keyboard (33 61 24)
+204  h RCI  35 34  # KEY ENTRY as written: the 67 keyboard's h RC I (35 34), RCL I
+205  f X>0  31 81
+206  GTO 6  22 06
+207  RCL A  34 11
+208  h RTN  35 22

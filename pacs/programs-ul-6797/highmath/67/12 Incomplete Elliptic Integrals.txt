@@ -1,0 +1,160 @@
+model: 67
+title: Incomplete Elliptic Integrals
+source: HP-67/97 Users' Library Solutions: High-Level Math, program 12 (book pages 63-67; PDF pages 67-71); key codes are HP-67 (the form reads "67 Program Listing", handwritten)
+# SET STATUS: flags 0-3 off, RAD, SCI 9.
+# Step numbers are printed only at 001, 010, 020 ...; the rows were counted between them.
+001  f LBL A  31 25 11
+002  1  01
+003  E↑  41  # E↑ is the book's ENTER↑
+004  GTO C  22 13
+005  f LBL B  31 25 12
+006  1  01
+007  E↑  41  # E↑ is the book's ENTER↑
+008  0  00
+009  GTO C  22 13
+010  f LBL D  31 25 14
+011  0  00
+012  E↑  41  # E↑ is the book's ENTER↑
+013  1  01
+014  GTO C  22 13
+015  f LBL E  31 25 15
+016  g x²  32 54
+017  h LST x  35 82
+018  h x⇄y  35 52
+019  1  01
+020  h x⇄y  35 52
+021  f LBL C  31 25 13
+022  f P⇄S  31 42
+023  STO 3  33 03
+024  h x⇄y  35 52
+025  STO 2  33 02  # the KEY ENTRY cell has a stray stroke after the 2 (STO 2'); the code 33 02 is clear
+026  -  51
+027  STO 8  33 08
+028  1  01
+029  STO 0  33 00
+030  h R↑  35 54
+031  f x=0  31 51
+032  h RTN  35 22
+033  h ABS  35 64
+034  ÷  81
+035  STO 4  33 04
+036  STO 7  33 07
+037  h R↑  35 54
+038  h ABS  35 64
+039  STO 1  33 01
+040  0  00
+041  g x=y  32 51
+042  ÷  81
+043  STO 6  33 06
+044  h ST I  35 33  # h ST I is the book's 67 key name for STO I (printer STOI)
+045  h R↓  35 53
+046  g x²  32 54
+047  h x⇄y  35 52
+048  g x²  32 54
+049  +  61
+050  h LST x  35 82
+051  1  01
+052  +  61
+053  STO ÷ 7  33 81 07
+054  ÷  81
+055  f √x  31 54
+056  STO 5  33 05
+057  f LBL 0  31 25 00
+058  RCL 7  34 07
+059  RCL 0  34 00
+060  RCL 1  34 01
+061  ×  71
+062  STO 9  33 09
+063  RCL 6  34 06
+064  ×  71
+065  RCL 5  34 05
+066  ÷  81
+067  STO + 7  33 61 07
+068  cl x  44
+069  h LST x  35 82
+070  ÷  81
+071  RCL 6  34 06
+072  +  61
+073  2  02
+074  ÷  81
+075  STO 6  33 06
+076  RCL 9  34 09
+077  RCL 5  34 05
+078  ÷  81
+079  STO + 5  33 61 05
+080  RCL 9  34 09
+081  CHS  42
+082  RCL 4  34 04
+083  ÷  81
+084  h LST x  35 82
+085  +  61
+086  f x≠0  31 61
+087  GTO 1  22 01
+088  RCL 9  34 09
+089  f √x  31 54
+090  EEX  43
+091  CHS  42
+092  1  01
+093  2  02
+094  ×  71
+095  f LBL 1  31 25 01
+096  STO 4  33 04
+097  RCL 3  34 03
+098  RCL 2  34 02
+099  RCL 1  34 01
+100  ×  71
+101  STO + 3  33 61 03
+102  cl x  44
+103  RCL 0  34 00
+104  ÷  81
+105  RCL 2  34 02
+106  +  61
+107  2  02
+108  ÷  81
+109  STO 2  33 02
+110  RCL 0  34 00
+111  RCL 1  34 01
+112  STO + 0  33 61 00
+113  -  51
+114  h ABS  35 64
+115  RCL 0  34 00
+116  ÷  81
+117  EEX  43
+118  CHS  42
+119  5  05
+120  g x>y  32 81
+121  GTO 2  22 02
+122  h RC I  35 34  # h RC I is the book's 67 key name for RCL I (printer RCLI)
+123  2  02
+124  ×  71
+125  h ST I  35 33  # h ST I is the book's 67 key name for STO I (printer STOI)
+126  h LST x  35 82
+127  RCL 9  34 09
+128  f √x  31 54
+129  ×  71
+130  STO 1  33 01
+131  RCL 4  34 04
+132  f x<0  31 71
+133  f ISZ  31 34  # f ISZ is the book's 67 key name for ISZ I (printer ISZI)
+134  GTO 0  22 00
+135  f LBL 2  31 25 02
+136  RCL 0  34 00
+137  RCL 4  34 04
+138  f x<0  31 71
+139  f ISZ  31 34  # f ISZ is the book's 67 key name for ISZ I (printer ISZI)
+140  ÷  81
+141  g TAN⁻¹  32 64
+142  h RC I  35 34  # h RC I is the book's 67 key name for RCL I (printer RCLI)
+143  h π  35 73
+144  ×  71
+145  +  61
+146  RCL 2  34 02  # the code's 02 is written over another digit; 02 is legible and matches the KEY ENTRY
+147  ×  71
+148  RCL 0  34 00
+149  ÷  81
+150  RCL 6  34 06
+151  RCL 8  34 08
+152  ×  71
+153  -  51
+154  f P⇄S  31 42
+155  h RTN  35 22

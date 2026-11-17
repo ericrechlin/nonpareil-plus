@@ -1,0 +1,93 @@
+model: 97
+title: Normal and Oblique Shock Parameters for Compressible Flow
+source: HP-67/97 Users' Library Solutions: Aeronautical Engineering, program 5 (book pages 19-22; PDF pages 23-26); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLa  21 16 11
+002  STO1  35 01
+003  R↓  -31
+004  STO2  35 02
+005  R↓  -31
+006  STO3  35 03
+007  1  01
+008  -  -45
+009  STO7  35 07
+010  2  02
+011  +  -55
+012  STO8  35 08
+013  *LBL0  21 00
+014  RCL2  36 02
+015  SIN  41
+016  RCL1  36 01
+017  ×  -35
+018  X²  53
+019  STO4  35 04
+020  RCL8  36 08
+021  ×  -35
+022  STO5  35 05
+023  RCL7  36 07
+024  RCL4  36 04
+025  ×  -35
+026  STO6  35 06
+027  R/S  51
+028  *LBLA  21 11
+029  RCL5  36 05
+030  RCL8  36 08
+031  ×  -35
+032  RCL1  36 01
+033  X²  53
+034  ×  -35
+035  RCL4  36 04
+036  RCL3  36 03
+037  ×  -35
+038  1  01
+039  +  -55
+040  4  04
+041  ×  -35
+042  RCL4  36 04
+043  1  01
+044  -  -45
+045  ×  -35
+046  -  -45
+047  GSBC  23 13
+048  ×  -35
+049  GSBB  23 12
+050  ÷  -24
+051  RCL8  36 08
+052  ÷  -24
+053  RCL5  36 05
+054  ÷  -24
+055  √X  54
+056  RTN  24
+057  *LBLB  21 12
+058  RCL3  36 03
+059  RCL4  36 04
+060  ×  -35
+061  2  02
+062  ×  -35
+063  RCL7  36 07
+064  -  -45
+065  RCL8  36 08
+066  ÷  -24
+067  RTN  24
+068  *LBLC  21 13
+069  RCL5  36 05
+070  RCL6  36 06
+071  2  02
+072  +  -55
+073  ÷  -24
+074  RTN  24
+075  *LBLD  21 14
+076  GSBB  23 12
+077  GSBC  23 13
+078  ÷  -24
+079  RTN  24
+080  *LBLE  21 15
+081  GSBC  23 13
+082  GSBB  23 12
+083  ÷  -24
+084  RCL7  36 07
+085  1/X  52
+086  Yˣ  31
+087  GSBC  23 13
+088  ×  -35
+089  RTN  24

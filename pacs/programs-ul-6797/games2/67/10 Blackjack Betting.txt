@@ -1,0 +1,53 @@
+model: 67
+title: Blackjack Betting
+source: HP-67/97 Users' Library Solutions: Games of Chance, program 10 (book pages 53-56; PDF pages 57-60); key codes are HP-67 (hand-written "67 Program Listing")
+# SET STATUS: flags 0-3 off, DEG, FIX 3.
+001  f LBL A  31 25 11
+002  1  01
+003  STO + 1  33 61 01
+004  h RTN  35 22
+005  f LBL B  31 25 12
+006  f ISZ  31 34
+007  h RTN  35 22
+008  f LBL D  31 25 14
+009  STO 0  33 00
+010  CLX  44
+011  STO 1  33 01
+012  h ST I  35 33
+013  f P⇄S  31 42
+014  STO 9  33 09
+015  f P⇄S  31 42
+016  h RTN  35 22
+017  f LBL E  31 25 15
+018  RCL 0  34 00
+019  STO 3  33 03
+020  CLX  44
+021  STO 2  33 02
+022  f P⇄S  31 42
+023  RCL 9  34 09
+024  f P⇄S  31 42
+025  STO - 3  33 51 03
+026  STO + 2  33 61 02  # the form's middle code is blotted ("33 ?1 02"); KEY ENTRY STO + 2 and the comment ("increase the index") give 33 61 02
+027  RCL 1  34 01
+028  STO - 3  33 51 03
+029  h RC I  35 34
+030  STO - 3  33 51 03
+031  STO - 2  33 51 02
+032  h CF 1  35 61 01
+033  RCL 2  34 02
+034  RCL 3  34 03
+035  ÷  81
+036  EEX  43
+037  2  02
+038  ×  71
+039  f INT  31 83
+040  f x<0  31 71
+041  h SF 1  35 51 01
+042  RCL 3  34 03
+043  EEX  43
+044  3  03
+045  ÷  81
+046  h F? 1  35 71 01
+047  CHS  42
+048  +  61
+049  h RTN  35 22

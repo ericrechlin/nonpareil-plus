@@ -1,0 +1,15 @@
+# copied by tools/ul_6797.py from ../97/11 Mann-Whitney Statistic.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Test Statistics, page 47 (PDF page 51), example: n2 = 10, ranks of sample 1 (n1 = 9)
+keys: 10 A
+keys: 7 B
+keys: 1 B
+keys: 4 B
+keys: 12 B
+keys: 14 B
+keys: 5 B
+keys: 10 B
+keys: 3 B
+keys: 13 B                     => 9.00
+keys: C                        => 66.00
+keys: D                        => 1.71

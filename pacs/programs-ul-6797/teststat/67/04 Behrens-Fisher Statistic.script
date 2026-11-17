@@ -1,0 +1,26 @@
+# copied by tools/ul_6797.py from ../97/04 Behrens-Fisher Statistic.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Test Statistics, page 14 (PDF page 18), example: D = 0, x (8 values) and y (10 values); theta in DEG (the book also gives 0.84 radians, 53.20 grads)
+keys: f A                      => 0.00
+keys: 79 A
+keys: 84 A
+keys: 108 A
+keys: 114 A
+keys: 120 A
+keys: 103 A
+keys: 122 A
+keys: 120 A                    => 8.00
+keys: B                        => 34.60
+keys: f A                      => 0.00
+keys: 91 A
+keys: 103 A
+keys: 90 A
+keys: 113 A
+keys: 108 A
+keys: 87 A
+keys: 100 A
+keys: 80 A
+keys: 99 A
+keys: 54 A                     => 10.00
+keys: 0 C D                    => 1.73
+keys: E                        => 47.88

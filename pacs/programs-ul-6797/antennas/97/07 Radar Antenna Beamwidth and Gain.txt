@@ -1,0 +1,88 @@
+model: 97
+title: Radar Antenna Beamwidth and Gain
+source: HP-67/97 Users' Library Solutions: Antennas, program 7 (book pages 28-31; PDF pages 32-35); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLa  21 16 11
+002  CF1  16 22 01
+003  RTN  24
+004  *LBLb  21 16 12
+005  SF1  16 21 01
+006  RTN  24
+007  *LBLA  21 11
+008  2  02
+009  9  09
+010  9  09
+011  .  -62
+012  8  08
+013  X⇄Y  -41
+014  ÷  -24
+015  STO1  35 01
+016  RTN  24
+017  *LBLB  21 12
+018  F1?  16 23 01
+019  GTO1  22 01
+020  5  05
+021  1  01
+022  GTOE  22 15
+023  *LBL1  21 01
+024  5  05
+025  8  08
+026  .  -62
+027  4  04
+028  GTOE  22 15
+029  *LBLC  21 13
+030  F1?  16 23 01
+031  GTO2  22 02
+032  6  06
+033  8  08
+034  GTOE  22 15
+035  *LBL2  21 02
+036  7  07
+037  6  06
+038  GTOE  22 15
+039  *LBLD  21 14
+040  F1?  16 23 01
+041  GTO3  22 03
+042  7  07
+043  4  04
+044  .  -62
+045  5  05
+046  GTOE  22 15
+047  *LBL3  21 03
+048  8  08
+049  0  00
+050  *LBLE  21 15
+051  RCL1  36 01
+052  ×  -35
+053  STO2  35 02
+054  X⇄Y  -41
+055  ÷  -24
+056  STO3  35 03
+057  F1?  16 23 01
+058  GTO9  22 09
+059  R↓  -31
+060  RCL2  36 02
+061  X⇄Y  -41
+062  ÷  -24
+063  RCL3  36 03
+064  X⇄Y  -41
+065  R/S  51
+066  X⇄Y  -41
+067  *LBL8  21 08
+068  R/S  51
+069  ×  -35
+070  2  02
+071  7  07
+072  EEX  -23
+073  3  03
+074  X⇄Y  -41
+075  ÷  -24
+076  LOG  16 32
+077  1  01
+078  0  00
+079  ×  -35
+080  R/S  51
+081  *LBL9  21 09
+082  ENT↑  -21
+083  GTO8  22 08
+084  R/S  51

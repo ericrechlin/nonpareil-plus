@@ -1,0 +1,228 @@
+model: 97
+title: New Moon and Full Moon Day of Month
+source: HP-67/97 Users' Library Solutions: Calendars, program 13 (book pages 68-72; PDF pages 72-76); key codes are HP-97 (the form reads "97 Program Listing", printer-tape listing)
+# SET STATUS: flags 0-3 off, DEG, FIX 4.
+# The tables R, L and M live in R0-R6 and S0-S9 ("Load Data Tape", User Instructions page 70).
+# The data tape puts 13 for February in R4 (.11130002) where the Table M sketch (page 69) prints 12;
+# the script keys the data tape as printed.
+001  *LBLB  21 12
+002  SF2  16 21 02
+003  *LBLA  21 11
+004  DSP4  -63 04
+005  F0?  16 23 00
+006  PRTX  -14
+007  INT  16 34
+008  STOA  35 11
+009  LSTX  16 -63
+010  FRC  16 44
+011  STOC  35 13
+012  EEX  -23
+013  4  04
+014  ×  -35
+015  STOB  35 12
+016  2  02
+017  RCLA  36 11
+018  X≤Y?  16 -35
+019  GSB0  23 00
+020  RCLB  36 12
+021  *LBL1  21 01
+022  0  00
+023  STO7  35 07
+024  1  01
+025  5  05
+026  8  08
+027  2  02
+028  RCLB  36 12
+029  X≤Y?  16 -35
+030  GTO3  22 03
+031  1  01
+032  3  03
+033  STO7  35 07
+034  1  01
+035  9  09
+036  0  00
+037  0  00
+038  STOD  35 14
+039  *LBL2  21 02
+040  RCLB  36 12
+041  RCLD  36 14
+042  X≤Y?  16 -35
+043  GTO3  22 03
+044  EEX  -23
+045  2  02
+046  -  -45
+047  STOD  35 14
+048  1  01
+049  ST-7  35 -45 07
+050  GTO2  22 02
+051  *LBL3  21 03
+052  RCLB  36 12
+053  4  04
+054  7  07
+055  1  01
+056  2  02
+057  +  -55
+058  7  07
+059  6  06
+060  ÷  -24
+061  INT  16 34
+062  STOD  35 14
+063  LSTX  16 -63  # KEY CODE printed faintly ("16-53"-like); KEY ENTRY LSTX and steps 009, 101, 198 settle 16 -63
+064  FRC  16 44
+065  7  07
+066  6  06
+067  ×  -35
+068  RND  16 24
+069  4  04
+070  ÷  -24
+071  INT  16 34
+072  STOE  35 15
+073  LSTX  16 -63  # printed faintly ("16-53"-like); settled as at step 063
+074  FRC  16 44
+075  4  04
+076  ×  -35
+077  STO8  35 08
+078  RCLD  36 14
+079  4  04
+080  ÷  -24
+081  INT  16 34
+082  ST-7  35 -45 07
+083  RCLE  36 15
+084  5  05
+085  ÷  -24
+086  STOI  35 46
+087  FRC  16 44
+088  1  01
+089  0  00
+090  ×  -35
+091  STO9  35 09
+092  GSB9  23 09
+093  STOE  35 15
+094  1  01
+095  0  00
+096  ÷  -24
+097  FRC  16 44
+098  1  01
+099  0  00
+100  ×  -35
+101  LSTX  16 -63
+102  +  -55
+103  STOI  35 46
+104  0  00
+105  STO9  35 09  # printed faintly ("35 39"-like); KEY ENTRY STO9 settles 35 09
+106  GSB9  23 09
+107  RCLE  36 15
+108  X=Y?  16 -33
+109  GTO8  22 08
+110  2  02
+111  ST+9  35 -55 09
+112  GSB9  23 09
+113  RCLE  36 15
+114  X=Y?  16 -33
+115  GTO8  22 08
+116  2  02
+117  ST+9  35 -55 09
+118  GSB9  23 09
+119  *LBL8  21 08
+120  RCLI  36 46
+121  RCL8  36 08
+122  -  -45
+123  1  01
+124  0  00
+125  X>Y?  16 -34
+126  GTO6  22 06
+127  R↓  -31
+128  STOI  35 46
+129  *LBL7  21 07
+130  GSB9  23 09
+131  ST+7  35 -55 07
+132  RCLA  36 11
+133  1  01
+134  -  -45
+135  4  04
+136  ÷  -24
+137  4  04
+138  +  -55
+139  STOI  35 46
+140  FRC  16 44
+141  8  08
+142  ×  -35
+143  STO9  35 09
+144  GSB9  23 09
+145  ST-7  35 -45 07
+146  F2?  16 23 02
+147  GSBe  23 16 15
+148  RCL7  36 07
+149  3  03
+150  0  00
+151  X≤Y?  16 -35
+152  GSB5  23 05
+153  0  00
+154  RCL7  36 07
+155  X>Y?  16 -34
+156  GTO4  22 04
+157  3  03
+158  0  00
+159  RCL7  36 07
+160  +  -55
+161  GTO4  22 04
+162  *LBL5  21 05
+163  -  -45
+164  RTN  24
+165  *LBL0  21 00
+166  RCLB  36 12
+167  1  01
+168  -  -45
+169  STOB  35 12
+170  RTN  24
+171  *LBL9  21 09
+172  RCL9  36 09
+173  10ˣ  16 33
+174  RCLi  36 45
+175  ×  -35
+176  FRC  16 44
+177  EEX  -23
+178  2  02
+179  ×  -35
+180  INT  16 34
+181  RTN  24
+182  *LBL6  21 06
+183  +  -55
+184  STOI  35 46
+185  5  05
+186  RCL9  36 09
+187  2  02
+188  +  -55
+189  X>Y?  16 -34
+190  0  00
+191  STO9  35 09
+192  GTO7  22 07
+193  *LBL4  21 04
+194  EEX  -23
+195  2  02
+196  ÷  -24
+197  RCLC  36 13
+198  LSTX  16 -63
+199  ÷  -24
+200  +  -55
+201  RCLA  36 11
+202  +  -55
+203  DSP6  -63 06
+204  F0?  16 23 00
+205  PRTX  -14
+206  RTN  24
+207  *LBLE  21 15
+208  F0?  16 23 00
+209  GTOa  22 16 11
+210  SF0  16 21 00
+211  1  01
+212  RTN  24
+213  *LBLa  21 16 11
+214  CF0  16 22 00
+215  CLX  -51
+216  RTN  24
+217  *LBLe  21 16 15
+218  1  01
+219  5  05
+220  ST+7  35 -55 07
+221  RTN  24

@@ -1,0 +1,60 @@
+model: 97
+title: Differences Among Proportions
+source: HP-67/97 Users' Library Solutions: Test Statistics, program 3 (book pages 9-12; PDF pages 13-16); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+001  *LBLA  21 11
+002  CLRG  16 -53
+003  0  00
+004  RTN  24
+005  *LBLB  21 12
+006  ST+1  35 -55 01
+007  -  -45
+008  STO4  35 04
+009  ST+2  35 -55 02
+010  LSTX  16 -63
+011  +  -55
+012  LSTX  16 -63
+013  ENT↑  -21
+014  ×  -35
+015  X⇄Y  -41
+016  ÷  -24
+017  ST+5  35 -55 05
+018  LSTX  16 -63
+019  RCL4  36 04
+020  ENT↑  -21
+021  ×  -35
+022  X⇄Y  -41
+023  ÷  -24
+024  ST+6  35 -55 06
+025  1  01
+026  RCL3  36 03
+027  +  -55
+028  STO3  35 03
+029  RTN  24
+030  *LBLC  21 13
+031  RCL5  36 05
+032  RCL1  36 01
+033  ÷  -24
+034  RCL6  36 06
+035  RCL2  36 02
+036  ÷  -24
+037  +  -55
+038  1  01
+039  -  -45
+040  RCL1  36 01
+041  RCL2  36 02
+042  +  -55
+043  ×  -35
+044  RTN  24
+045  *LBLD  21 14
+046  RCL3  36 03
+047  1  01
+048  -  -45
+049  RTN  24
+050  *LBLE  21 15
+051  RCL1  36 01
+052  RCL1  36 01
+053  RCL2  36 02
+054  +  -55
+055  ÷  -24
+056  RTN  24

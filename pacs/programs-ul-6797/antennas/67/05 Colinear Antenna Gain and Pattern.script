@@ -1,0 +1,12 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Antennas, page 20 (PDF page 24), sample problems (1) half-wave dipole and (2) two 1 1/4-wave dipoles spaced 1/2 wave
+# hand-written: RAD, FIX and STO I are keyed differently on the 67, and the 67 has no printer: B's printed gain is a PRINTx pause here,
+# and the plot of problem (3), which exists only on the printer tape, is not scripted (the 97 script checks it).
+# SET STATUS: RAD (keyed: h RAD, h CHS on the 67) and FIX 3 (keyed: f DSP DSP 3).
+keys: h CHS f DSP DSP 3        => 0.000
+keys: A                        => 3.010
+keys: .5 STO 1 1 h STO B       => 2.15
+# (2) The solution's "0.5" before 1.25 is struck through. B runs longer than the 30 s a display check waits.
+keys: 1.25 STO 1 .5 STO 2 2 STO 3 0 h STO B
+wait: 60
+keys:                          => 8.33

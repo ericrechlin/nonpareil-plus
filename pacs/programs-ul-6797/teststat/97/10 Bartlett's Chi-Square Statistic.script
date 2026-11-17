@@ -1,0 +1,11 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Test Statistics, page 43 (PDF page 47), example: six samples (s^2, f)
+keys: A
+keys: 5.5 ENTER 10 B
+keys: 5.1 ENTER 20 B
+keys: 5.2 ENTER 17 B
+keys: 4.7 ENTER 18 B
+keys: 4.8 ENTER 8 B
+keys: 4.3 ENTER 15 B           => 6.00
+keys: C                        => 0.25
+keys: R/S                      => 5.00

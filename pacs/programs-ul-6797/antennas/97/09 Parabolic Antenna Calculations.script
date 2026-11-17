@@ -1,0 +1,14 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Antennas, page 38 (PDF page 42), sample problems A (10 ft antenna at 6.175 GHz, 55% efficiency) and B (45 dB at 11.2 GHz, 65% efficiency)
+# The solution gives only the answers; the keys follow the User Instructions (page 39). Flag 1 stays clear (feet), so f C is not pressed.
+# The KEYS column of step 4 ("Run") shows only B: the card's top row (GHz, %, m or ft over A, B, C) and LBL b (efficiency) make it f B.
+# SET STATUS: FIX 1 (keyed: FIX DSP 1).
+keys: FIX DSP 1                => 0.0
+# A: f a leaves 55 (per cent) in X for step 4.
+keys: 6.175 f A                => 55.0
+keys: f B 10 A                 => 43.3
+keys: 10 C                     => 1.1
+keys: 15 D                     => 2.4
+keys: 1 E                      => 10.4
+# B
+keys: 11.2 f A 65 f B 45 B     => 6.2

@@ -1,0 +1,6 @@
+# copied by tools/ul_6797.py from ../97/02 Loaded Dipole Antennas.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Antennas, page 6 (PDF page 10), sample problem: A = 130 feet, B = 16.5 feet, 1.8 MHz, DIA = 0.1 inch
+# The solution prints "1.8[C2 .1[D]" for 1.8 [C] .1 [D].
+keys: 130 A 16.5 B 1.8 C .1 D
+keys: E                        => 59.38

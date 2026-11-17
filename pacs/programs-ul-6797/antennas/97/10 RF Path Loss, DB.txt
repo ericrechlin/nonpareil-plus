@@ -1,0 +1,129 @@
+model: 97
+title: RF Path Loss, DB
+source: HP-67/97 Users' Library Solutions: Antennas, program 10 (book pages 41-45; PDF pages 45-49); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# Note: the program needs ten constants in the secondary registers S0-S9 (a data card in the book): 41.87, 1.033 x 10^-3, 31.1, 66.2, 1070, 7500, 2.68 x 10^-3, 28.34, 0.879, 3.78 x 10^-3 (the equations, page 41; the register table, page 44, writes them rounded).
+001  *LBLA  21 11
+002  STO5  35 05
+003  RTN  24
+004  *LBLB  21 12
+005  STO6  35 06
+006  RTN  24
+007  *LBLC  21 13
+008  STO3  35 03
+009  R↓  -31
+010  STO2  35 02
+011  RTN  24
+012  *LBLD  21 14
+013  STO4  35 04
+014  RTN  24
+015  *LBLE  21 15
+016  2  02
+017  0  00
+018  STOA  35 11
+019  1  01
+020  0  00
+021  STOI  35 46
+022  RCLi  36 45
+023  RCL5  36 05
+024  RCL6  36 06
+025  ×  -35
+026  ×  -35
+027  LOG  16 32
+028  RCLA  36 11
+029  ×  -35
+030  STOB  35 12
+031  ISZI  16 26 46
+032  RCLi  36 45
+033  RCL5  36 05
+034  RCL6  36 06
+035  ×  -35
+036  X²  53
+037  X²  53
+038  ÷  -24
+039  ISZI  16 26 46
+040  RCLi  36 45
+041  RCL5  36 05
+042  RCL2  36 02
+043  ×  -35
+044  X²  53
+045  ×  -35
+046  1  01
+047  +  -55
+048  ×  -35
+049  RCLi  36 45
+050  RCL5  36 05
+051  RCL3  36 03
+052  ×  -35
+053  X²  53
+054  ×  -35
+055  1  01
+056  +  -55
+057  ×  -35
+058  LOG  16 32
+059  RCLA  36 11
+060  2  02
+061  ÷  -24
+062  ×  -35
+063  CHS  -22
+064  STOD  35 14
+065  ISZI  16 26 46
+066  RCLi  36 45
+067  ISZI  16 26 46
+068  RCLi  36 45
+069  RCL4  36 04
+070  RCL6  36 06
+071  ÷  -24
+072  ×  -35
+073  +  -55
+074  ISZI  16 26 46
+075  RCLi  36 45
+076  RCL4  36 04
+077  RCL6  36 06
+078  ÷  -24
+079  X²  53
+080  ×  -35
+081  -  -45
+082  ISZI  16 26 46
+083  RCLi  36 45
+084  RCL5  36 05
+085  ×  -35
+086  +  -55
+087  ISZI  16 26 46
+088  RCLi  36 45
+089  RCL5  36 05
+090  LOG  16 32
+091  ×  -35
+092  +  -55
+093  ISZI  16 26 46
+094  RCLi  36 45
+095  RCL6  36 06
+096  ×  -35
+097  +  -55
+098  ISZI  16 26 46
+099  RCLi  36 45
+100  RCL6  36 06
+101  X²  53
+102  ×  -35
+103  -  -45
+104  STOC  35 13
+105  RCLB  36 12
+106  PRTX  -14
+107  RCLC  36 13
+108  RCLD  36 14
+109  X>Y?  16 -34
+110  GTO0  22 00
+111  *LBL2  21 02
+112  R↓  -31
+113  X>Y?  16 -34
+114  GTO1  22 01
+115  R↓  -31
+116  *LBL1  21 01
+117  PRTX  -14
+118  SPC  16 -11
+119  SPC  16 -11
+120  RTN  24
+121  *LBL0  21 00
+122  X⇄Y  -41
+123  GTO2  22 02
+124  R/S  51

@@ -1,0 +1,19 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Anesthesia, page 48 (PDF page 52), sample problems 1-5; data card from the register contents, page 50 (PDF page 54)
+# SET STATUS: FIX 2 (the power-on setting). The data card (side 1) is keyed in from the
+# register contents.
+keys: 4.25274 STO 0 136.8463 STO 1 56.191 STO 2 126 STO 3 1.13 STO 4
+# (1) Pv at 40 C in mm Hg, then in atm.
+keys: 40 A                             => 676.22
+keys: R/S                              => 0.89
+# (2) Pv at 20 C in mm Hg, then in atm.
+keys: 20 A                             => 286.18
+keys: R/S                              => 0.38
+# (3) 4500 ft; (4) 1000 m: atmospheric pressure.
+keys: 4500 CHS B                       => 641.84
+keys: 1000 B                           => 672.13
+# (5) Gibbs-corrected Pv at 35 C and 2500 ft, and the % correction (the display switches
+# to scientific for so small a number).
+keys: 35 A 2500 CHS B
+keys: C                                => 565.05
+keys: R/S                              => 3.928881328-05

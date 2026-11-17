@@ -1,0 +1,57 @@
+model: 97
+title: Great Circle Plotting
+source: HP-67/97 Users' Library Solutions: Avigation, program 1 (book pages 1-4; PDF pages 5-8); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+001  *LBLA  21 11
+002  HMS→  16 36
+003  RCL1  36 01
+004  STO2  35 02
+005  X⇄Y  -41
+006  STO1  35 01
+007  RTN  24
+008  *LBLB  21 12
+009  HMS→  16 36
+010  RCL3  36 03
+011  STO4  35 04
+012  X⇄Y  -41
+013  STO3  35 03
+014  RTN  24
+015  *LBLC  21 13
+016  HMS→  16 36
+017  STO7  35 07
+018  RCL4  36 04
+019  RCL1  36 01
+020  GSBE  23 15
+021  RCL7  36 07
+022  RCL3  36 03
+023  RCL2  36 02
+024  GSBE  23 15
+025  -  -45
+026  RCL4  36 04
+027  RCL7  36 07
+028  RCL1  36 01
+029  GSBE  23 15
+030  -  -45
+031  RCL3  36 03
+032  RCL7  36 07
+033  RCL2  36 02
+034  GSBE  23 15
+035  +  -55
+036  RCL3  36 03
+037  RCL4  36 04
+038  -  -45
+039  SIN  41
+040  ÷  -24
+041  TAN⁻¹  16 43
+042  STO8  35 08
+043  →HMS  16 35
+044  RTN  24
+045  *LBLE  21 15
+046  TAN  43
+047  X⇄Y  -41
+048  COS  42
+049  ×  -35
+050  X⇄Y  -41
+051  SIN  41
+052  ×  -35
+053  RTN  24

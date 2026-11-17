@@ -1,0 +1,10 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Aircraft Operation, pages 25-26 (PDF pages 29-30), sample problem: 30 and 45 degree bank, TAS 115 knots, stall speed 60 knots
+keys: f A 115 A 60 B 30 C D    => 1.15
+keys: f D                      => 64.47
+keys: E                        => 0.67
+keys: f E                      => 1.05
+keys: 45 C D                   => 1.41
+keys: f D                      => 71.35
+keys: E                        => 0.39
+keys: f E                      => 0.38

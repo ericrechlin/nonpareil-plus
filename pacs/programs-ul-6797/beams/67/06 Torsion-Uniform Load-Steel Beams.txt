@@ -1,0 +1,233 @@
+model: 67
+title: Torsion-Uniform Load-Steel Beams (Wide Flange)
+source: HP-67/97 Users' Library Solutions: Beams and Columns, program 6 (book pages 28-32; PDF pages 34-38); key codes are HP-67 (the form reads "67 Program Listing"; handwritten, step numbers only every tenth row)
+# SET STATUS: FIX 2 (flag and angle boxes left blank).
+001  *LBL A  31 25 11
+002  CF 0  35 61 00
+# the handwritten 0 of CF 0 looks like a C; the code is 35 61 00
+003  STO 9  33 09
+004  R↓  35 53
+005  STO ÷ 9  33 81 09
+006  R↓  35 53
+007  STO 8  33 08
+008  .  83
+009  3  03
+010  STO 3  33 03
+011  RTN  35 22
+012  *LBL B  31 25 12
+013  STO 4  33 04
+014  R↓  35 53
+015  STO 7  33 07
+016  STO 1  33 01
+017  R↓  35 53
+018  STO 6  33 06
+019  ÷  81
+020  2  02
+021  9  09
+022  ×  71
+023  1  01
+024  1  01
+025  .  83
+026  2  02
+027  STO × 6  33 71 06
+028  ÷  81
+029  √x  31 54
+030  STO 5  33 05
+031  STO 0  33 00
+032  1  01
+033  2  02
+034  STO × 7  33 71 07
+035  STO × 6  33 71 06
+036  EEX  43
+037  3  03
+038  STO × 6  33 71 06
+039  RCL 0  34 00
+040  RTN  35 22
+041  *LBL C  31 25 13
+042  GSB b  32 22 12
+043  RCL 4  34 04
+044  2  02
+045  4  04
+046  STO × 1  33 71 01
+047  ÷  81
+048  RCL 8  34 08
+049  ÷  81
+050  STO 4  33 04
+051  GSB c  32 22 13
+052  RCL 0  34 00
+053  2  02
+054  ÷  81
+055  RCL D  34 14
+056  -  51
+057  RCL 2  34 02
+058  -  51
+059  RCL B  34 12
+060  ×  71
+061  GSB 7  31 22 07
+062  F0?  35 71 00
+063  GTO 8  22 08
+064  RCL D  34 14
+065  RCL 2  34 02
+066  -  51
+067  GTO 0  22 00
+068  *LBL D  31 25 14
+069  2  02
+070  STO × 0  33 71 00
+071  STO × 7  33 71 07
+072  STO × 3  33 71 03
+073  R↓  35 53
+074  GSB b  32 22 12
+075  RCL 4  34 04
+076  9  09
+077  6  06
+078  STO × 01  33 71 01
+# the form writes the register as 01 (STO x 1, code 33 71 01)
+079  ÷  81
+080  RCL 8  34 08
+081  ÷  81
+082  STO 4  33 04
+083  GSB c  32 22 13
+084  GSB 5  31 22 05
+085  GSB 7  31 22 07
+086  F0?  35 71 00
+087  GTO 8  22 08
+088  RCL 2  34 02
+089  GTO 0  22 00
+090  *LBL E  31 25 15
+091  2  02
+092  STO × 0  33 71 00
+093  STO × 7  33 71 07
+094  STO × 6  33 71 06
+095  STO × 3  33 71 03
+096  R↓  35 53
+097  SF 2  35 51 02
+098  GSB b  32 22 12
+099  RCL 4  34 04
+100  1  01
+101  4  04
+102  4  04
+103  STO × 1  33 71 01
+104  ÷  81
+105  RCL 8  34 08
+106  ÷  81
+107  STO 4  33 04
+108  GSB c  32 22 13
+109  GSB 5  31 22 05
+110  GSB 7  31 22 07
+111  F0?  35 71 00
+112  GTO 8  22 08
+113  RCL D  34 14
+114  1/x  35 62
+115  RCL 0  34 00
+116  1/x  35 62
+117  -  51
+118  GTO 0  22 00
+119  *LBL b  32 25 12
+120  STO × 5  33 71 05
+121  R↓  35 53
+122  STO × 5  33 71 05
+123  STO + 4  33 61 04
+124  R↓  35 53
+125  1  01
+126  2  02
+127  ×  71
+128  STO × 5  33 71 05
+129  STO × 4  33 71 04
+130  STO × 4  33 71 04
+131  RCL 0  34 00
+132  ÷  81
+133  STO 0  33 00
+134  RTN  35 22
+135  *LBL c  32 25 13
+136  RCL 0  34 00
+137  STO B  33 12
+138  *LBL 6  31 25 06
+139  eˣ  32 52
+140  STO A  33 11
+141  RCL B  34 12
+142  CHS  42
+143  eˣ  32 52
+144  STO B  33 12
+145  -  51
+146  RCL A  34 11
+147  RCL B  34 12
+148  +  61
+149  F2?  35 71 02
+150  GTO 1  22 01
+151  F1?  35 71 01
+152  GTO 9  22 09
+153  STO 2  33 02
+154  ÷  81
+155  STO D  33 14
+156  2  02
+157  STO ÷ 2  33 81 02
+158  RCL 0  34 00
+159  1/x  35 62
+160  ENTER↑  41
+161  ENTER↑  41
+162  RCL 2  34 02
+163  1/x  35 62
+164  ×  71
+165  -  51
+166  STO 2  33 02
+167  *LBL 2  31 25 02
+168  RCL 5  34 05
+169  RCL 7  34 07
+170  ÷  81
+171  STO × 9  33 71 09
+172  RCL 5  34 05
+173  RCL 6  34 06
+174  ÷  81
+175  STO A  33 12
+# printed as KEY ENTRY "STO A" with KEY CODE 33 12 (STO B). The code is right: steps 059 (RCL B) and 207 multiply the angle term by this wLea/JG (the comment beside it), and nothing reads A before step 140 overwrites it.
+176  RTN  35 22
+177  *LBL 1  31 25 01
+178  ÷  81
+179  STO D  33 14
+180  RCL 0  34 00
+181  2  02
+182  ÷  81
+183  STO B  33 12
+184  SF 1  35 51 01
+185  GTO 6  22 06
+186  *LBL 9  31 25 09
+187  ÷  81
+188  STO 2  33 02
+189  CF 1  35 61 01
+190  GTO 2  22 02
+191  *LBL d  32 25 14
+192  R↓  35 53
+193  R↓  35 53
+194  RCL 0  34 00
+195  RCL 7  34 07
+196  ×  71
+197  RCL 1  34 01
+198  ÷  81
+199  SF 0  35 51 00
+200  GTO 0  22 00
+201  *LBL 5  31 25 05
+202  RCL 0  34 00
+203  2  02
+204  ÷  81
+205  RCL 0  34 02
+# printed as KEY ENTRY "RCL 0" with KEY CODE 34 02 (RCL 2). The code is right: L/2a minus the R2 term of step 166 (as in C, steps 052-058); L/2a - L/a would make no sense.
+206  -  51
+207  STO B  34 12
+# printed as KEY ENTRY "STO B" with KEY CODE 34 12 (RCL B). The code is right: the angle of twist is (L/2a - R2) x B, as in C (steps 057-060); STO B would square the term.
+208  ×  71
+209  RTN  35 22
+210  *LBL 0  31 25 00
+211  RCL 9  34 09
+212  ×  71
+213  RCL 4  34 04
+214  +  61
+215  *LBL 8  31 25 08
+216  RTN  35 22
+217  *LBL 7  31 25 07
+218  RCL 3  34 03
+219  RCL 0  34 00
+220  x≤y  32 71
+221  GTO d  22 31 14
+222  R↓  35 53
+223  R↓  35 53
+224  RTN  35 22

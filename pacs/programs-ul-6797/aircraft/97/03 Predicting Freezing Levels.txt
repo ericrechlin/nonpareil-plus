@@ -1,0 +1,75 @@
+model: 97
+title: Predicting Freezing Levels
+source: HP-67/97 Users' Library Solutions: Aircraft Operation, program 3 (book pages 12-15; PDF pages 16-19); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# Note: As printed, the Fahrenheit wet-air branch (E with flag 1 clear) lacks a divide after 2.7 (step 048; a hand correction on the scan adds it), so it gives Alt + (T-32) x 2700 instead of Alt + 1000 (T-32)/2.7. The Celsius branch is right.
+# A printed error, kept as printed: the Fahrenheit wet branch (E with flag 1 clear, steps 042-054) has no
+# divide after 2.7 (compare steps 019-022, 3.6 ÷). On the page the code 07 of step 048 is struck out by
+# hand and "÷" written beside it, marking the missing ÷ (-24); as printed the branch computes
+# Alt + (T-32) × 2.7 × 10^3 instead of Alt + 1000 (T-32)/2.7. The book's example (Celsius) does not use it.
+001  *LBLA  21 11
+002  STO7  35 07
+003  SF1  16 21 01
+004  RTN  24
+005  *LBLB  21 12
+006  STO7  35 07
+007  CF1  16 22 01
+008  RTN  24
+009  *LBLC  21 13
+010  STO8  35 08
+011  RTN  24
+012  *LBLD  21 14
+013  F1?  16 23 01
+014  GTOa  22 16 11
+015  RCL7  36 07
+016  3  03
+017  2  02
+018  -  -45
+019  3  03
+020  .  -62
+021  6  06
+022  ÷  -24
+023  EEX  -23
+024  3  03
+025  ×  -35
+026  RCL8  36 08
+027  +  -55
+028  RTN  24
+029  *LBLa  21 16 11
+030  RCL7  36 07
+031  2  02
+032  ÷  -24
+033  EEX  -23
+034  3  03
+035  ×  -35
+036  RCL8  36 08
+037  +  -55
+038  RTN  24
+039  *LBLE  21 15
+040  F1?  16 23 01
+041  GTOb  22 16 12
+042  RCL7  36 07
+043  3  03
+044  2  02
+045  -  -45
+046  2  02
+047  .  -62
+048  7  07  # printed tape; the code is struck out by hand and "÷" written beside it (the missing ÷, see above)
+049  EEX  -23
+050  3  03
+051  ×  -35
+052  RCL8  36 08
+053  +  -55
+054  RTN  24
+055  *LBLb  21 16 12
+056  RCL7  36 07
+057  1  01
+058  .  -62
+059  5  05
+060  ÷  -24
+061  EEX  -23
+062  3  03
+063  ×  -35
+064  RCL8  36 08
+065  +  -55
+066  RTN  24

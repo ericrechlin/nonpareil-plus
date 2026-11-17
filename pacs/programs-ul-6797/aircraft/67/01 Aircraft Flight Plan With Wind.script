@@ -1,0 +1,24 @@
+# copied by tools/ul_6797.py from ../97/01 Aircraft Flight Plan With Wind.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Aircraft Operation, pages 2-5 (PDF pages 6-9), sample problem: four legs, fuel 8 gal/hr, TAS 105, magnetic variation 15 E
+# The book writes the DSP 0 results without the decimal point (240 is 240.).
+keys: f E 8 A 105 A 230.30 B 15 B 249 C   => 240.
+keys: C                        => 79.
+keys: 91 D                     => 1.0918
+keys: D                        => 1.0918
+keys: E                        => 9.2
+keys: 282 C                    => 267.
+keys: C                        => 90.
+keys: 22 D                     => 0.1444
+keys: D                        => 1.2403
+keys: E                        => 2.0
+keys: 300.20 B 245 C           => 252.
+keys: C                        => 89.
+keys: 60.5 D                   => 0.4050
+keys: D                        => 2.0453
+keys: E                        => 5.4
+keys: 218 C                    => 228.
+keys: C                        => 96.
+keys: 50 D                     => 0.3124
+keys: D                        => 2.3616
+keys: E                        => 4.2

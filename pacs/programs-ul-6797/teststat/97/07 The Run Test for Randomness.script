@@ -1,0 +1,5 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Test Statistics, page 29 (PDF page 33), example: 14 R's, 11 B's, 9 runs
+keys: 14 ENTER 11 A 9 B C      => 13.32
+keys: D                        => 2.41
+keys: E                        => -1.79
