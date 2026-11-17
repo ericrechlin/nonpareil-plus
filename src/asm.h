@@ -77,6 +77,8 @@ extern uint16_t asm_memory[16 * 4096];
 
 
 void pseudo_fillto(int addr, int val);
+/* Woodstock: one object word per address, each at its own address. */
+void pseudo_fillto_words(int addr, int val);
 
 void pseudo_include (char *s);
 

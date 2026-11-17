@@ -161,6 +161,7 @@ static bool close_source (void)
   return include_nest >= 0;
 }
 
+/* s is borrowed from the parser; open_source copies the resolved path. */
 void pseudo_include (char *s)
 {
   char *p;
@@ -172,7 +173,7 @@ void pseudo_include (char *s)
   open_source (s2);
 
   free (p);
-  free (s);
+  free (s2);
 }
 
 
@@ -199,6 +200,34 @@ void pseudo_fillto(int addr, int val)
       }
       pc = (pc + 1) & pc_mask[arch];  // XXX will this show the wrong PC in the listing for fillto?
     }
+  last_instruction_type = OTHER_INST;
+}
+
+
+/* Like pseudo_fillto, but each word is written at its own address (the
+   object writers print pc + obj_word_count - 1) and the line itself
+   emits nothing, so the listing shows it without words. */
+void pseudo_fillto_words(int addr, int val)
+{
+  while (pc < addr)
+    {
+      obj_word_count = 1;
+      switch (pass)
+      {
+      case PASS_INITIAL:
+	break;
+      case PASS_FWD_REF:
+	asm_memory[pc] = val;
+	break;
+      case PASS_FINAL:
+	write_obj[arch](obj_file, val);
+	break;
+      }
+      pc = (pc + 1) & pc_mask[arch];
+      if (! pc)
+	break;   /* .fillto 010000: up to the end of the address space */
+    }
+  obj_word_count = 0;
   last_instruction_type = OTHER_INST;
 }
 
@@ -597,6 +626,11 @@ int main (int argc, char *argv[])
     fclose (obj_file);
   if (list_file)
     fclose (list_file);
+  free_symbol_table (global_symtab);
+  for (rom = 0; rom < MAXROM; rom++)
+    free_symbol_table (symtab [rom]);
+  free ((void *) copyright_string);
+  free ((void *) license_string);
   exit (0);
 }
 
@@ -645,7 +679,7 @@ static void write_obj_woodstock (FILE *f, int opcode)
 	  unsigned int i;
 	  fprintf (f, "[");
 	  for (i = 0; i < (8 * sizeof (bank_mask)); i++)
-	    if (bank_mask & (1 << i))
+	    if (bank_mask & (UINT32_C (1) << i))
 	      fprintf (f, "%d", i);
 	  fprintf (f, "]");
 	}
