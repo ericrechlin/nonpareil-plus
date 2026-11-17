@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg version="1.1" width="150" height="153.9" viewBox="0 0 150 153.9" xmlns="http://www.w3.org/2000/svg">
+<title>HP-45 back label</title>
+<desc>Drawn by tools/make_45_back.py from Eric Rechlin's 45-back-alternative-9.jpg, with his original 45-back.jpg for the layout. Text: TeX Gyre Heros.</desc>
+<text xml:space="preserve" style="font-weight:bold;font-size:3.8782px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="34.7217" y="11.7801">HEWLETT-PACKARD HP-45 INSTRUCTIONS</text>
+<g transform="translate(6.9110,0) scale(0.95678,1) translate(-6.9110,0)">
+<text xml:space="preserve" style="font-weight:bold;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="6.9110" y="15.3927">LOW BATTERY:</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="33.3702" y="15.3927">LIGHTS ALL DECIMAL POINTS.</text>
+</g>
+<g transform="translate(6.9110,0) scale(0.93569,1) translate(-6.9110,0)">
+<text xml:space="preserve" style="font-weight:bold;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="6.9110" y="19.6335">BLINKING DISPLAY:</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="40.1959" y="19.6335">IMPROPER OPERATION, PRESS</text>
+<path d="M 90.9069,16.6885 H 98.2238 V 20.3874 H 90.9069 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="91.6922" y="19.6335">CLx</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="99.0091" y="19.6335">.</text>
+</g>
+<g transform="translate(6.9110,0) scale(0.96976,1) translate(-6.9110,0)">
+<text xml:space="preserve" style="font-weight:bold;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="6.9110" y="24.0314">GOLD LETTER FUNCTIONS:</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="52.2248" y="24.0314">PRESS</text>
+<path d="M 63.9661,21.0864 H 70.8771 V 24.7853 H 63.9661 Z" fill="#d4af37"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="71.6625" y="24.0314">, THEN KEY ASSOCIATED WITH THE FUNCTION.</text>
+</g>
+<g transform="translate(6.7539,0) scale(1.07821,1) translate(-6.7539,0)">
+<text xml:space="preserve" style="font-weight:bold;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="6.7539" y="28.5864">ROUNDING:</text>
+<path d="M 26.2097,25.6414 H 32.8091 V 29.3403 H 26.2097 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="26.9950" y="28.5864">FIX</text>
+<path d="M 33.5945,25.6414 H 36.9621 V 29.3403 H 33.5945 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="34.3798" y="28.5864">n</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="37.7474" y="28.5864">OR</text>
+<path d="M 43.3805,25.6414 H 50.2915 V 29.3403 H 43.3805 Z" fill="#d4af37"/>
+<path d="M 51.0769,25.6414 H 58.0350 V 29.3403 H 51.0769 Z" fill="none" stroke="#d4af37" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:bold;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#d4af37" x="51.8622" y="28.5864">SCI</text>
+<path d="M 58.8204,25.6414 H 62.1880 V 29.3403 H 58.8204 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="59.6057" y="28.5864">n</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="62.9733" y="28.5864">ROUNDS DISPLAY TO n = 0, 1, ..., 9 DECIMAL</text>
+</g>
+<g transform="translate(6.5969,0) scale(0.95790,1) translate(-6.5969,0)">
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="6.5969" y="32.8272">PLACES IN FIXED OR SCIENTIFIC NOTATION. OVERFLOW FORCES SCIENTIFIC NOTATION.</text>
+</g>
+<g transform="translate(6.7539,0) scale(0.99535,1) translate(-6.7539,0)">
+<text xml:space="preserve" style="font-weight:bold;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="6.7539" y="37.0681">STACK REGISTERS:</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="40.2198" y="37.0681">X, Y, Z, AND T CONTAINING x, y, z, AND t. x IS DISPLAYED.</text>
+</g>
+<g transform="translate(6.5969,0) scale(0.99419,1) translate(-6.5969,0)">
+<text xml:space="preserve" style="font-weight:bold;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="6.5969" y="41.4660">STORAGE REGISTERS:</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="44.9137" y="41.4660">R</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.3269px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="47.2471" y="42.1257">1</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="48.5409" y="41.4660">, R</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.3269px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="52.6712" y="42.1257">2</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="53.9650" y="41.4660">, ..., R</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.3269px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="62.5876" y="42.1257">9</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="64.7798" y="41.4660">CONTAINING r</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.3269px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="87.0440" y="42.1257">1</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="88.3378" y="41.4660">, r</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.3269px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="91.2109" y="42.1257">2</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="92.5047" y="41.4660">, ..., r</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.3269px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="99.8701" y="42.1257">9</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="101.1639" y="41.4660">.</text>
+<path d="M 102.8477,38.5209 H 111.0630 V 42.2199 H 102.8477 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="103.6330" y="41.4660">STO</text>
+<path d="M 111.8484,38.5209 H 115.2160 V 42.2199 H 111.8484 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="112.6337" y="41.4660">n</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="116.0013" y="41.4660">STORES x → R</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.3269px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="139.1672" y="42.1257">n</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="140.4610" y="41.4660">.</text>
+</g>
+<g transform="translate(6.5969,0) scale(1.03769,1) translate(-6.5969,0)">
+<path d="M 6.5969,42.7618 H 14.6312 V 46.4607 H 6.5969 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="7.3822" y="45.7068">RCL</text>
+<path d="M 15.4166,42.7618 H 18.7842 V 46.4607 H 15.4166 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="16.2019" y="45.7068">n</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="19.5695" y="45.7068">RECALLS r</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.3269px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="36.2717" y="46.3665">n</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="38.4640" y="45.7068">→ X.</text>
+</g>
+<g transform="translate(6.5969,0) scale(1.03972,1) translate(-6.5969,0)">
+<text xml:space="preserve" style="font-weight:bold;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="6.5969" y="49.9476">REGISTER ARITHMETIC:</text>
+<path d="M 45.8057,47.0026 H 54.0211 V 50.7016 H 45.8057 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="46.5910" y="49.9476">STO</text>
+<path d="M 54.8064,47.0026 H 58.2645 V 50.7016 H 54.8064 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="55.5918" y="49.9476">×</text>
+<path d="M 59.0498,47.0026 H 62.4174 V 50.7016 H 59.0498 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="59.8352" y="49.9476">n</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="63.2028" y="49.9476">STORES r</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.3269px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="78.4668" y="50.6073">n</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="80.6590" y="49.9476">× x → R</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.3269px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="92.4230" y="50.6073">n</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="93.7168" y="49.9476">, x UNCHANGED.</text>
+<path d="M 120.5379,47.0026 H 128.5723 V 50.7016 H 120.5379 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="121.3232" y="49.9476">RCL</text>
+<path d="M 129.3576,47.0026 H 132.8157 V 50.7016 H 129.3576 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="130.1430" y="49.9476">×</text>
+<path d="M 133.6011,47.0026 H 136.9687 V 50.7016 H 133.6011 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="134.3864" y="49.9476">n</text>
+</g>
+<g transform="translate(6.4398,0) scale(1.01280,1) translate(-6.4398,0)">
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="6.4398" y="54.3455">RECALLS x × r</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.3269px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="28.4422" y="55.0052">n</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="30.6345" y="54.3455">→ X, r</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.3269px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="39.7935" y="55.0052">n</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="41.9858" y="54.3455">UNCHANGED. ALSO WORKS USING</text>
+<path d="M 98.2588,51.4005 H 101.7169 V 55.0995 H 98.2588 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="99.0441" y="54.3455">+</text>
+<path d="M 102.5022,51.4005 H 105.9603 V 55.0995 H 102.5022 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="103.2876" y="54.3455">−</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="106.7457" y="54.3455">AND</text>
+<path d="M 114.3534,51.4005 H 117.8115 V 55.0995 H 114.3534 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="115.1388" y="54.3455">÷</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="118.5969" y="54.3455">.</text>
+</g>
+<g transform="translate(6.5969,0) scale(0.95156,1) translate(-6.5969,0)">
+<text xml:space="preserve" style="font-weight:bold;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="6.5969" y="58.7435">CLEARING:</text>
+<path d="M 25.3351,55.7984 H 32.6521 V 59.4974 H 25.3351 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="26.1205" y="58.7435">CLx</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="33.4374" y="58.7435">CLEARS DISPLAY;</text>
+<path d="M 62.6016,55.7984 H 69.5126 V 59.4974 H 62.6016 Z" fill="#d4af37"/>
+<path d="M 70.2980,55.7984 H 82.6437 V 59.4974 H 70.2980 Z" fill="none" stroke="#d4af37" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:bold;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#d4af37" x="70.9056" y="58.7435">CLEAR</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="83.4290" y="58.7435">CLEARS STACK AND R</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.3269px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="118.9858" y="59.4031">5</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="121.1781" y="58.7435">THROUGH R</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.3269px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="140.7469" y="59.4031">8</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="142.0407" y="58.7435">.</text>
+</g>
+<g transform="translate(6.7539,0) scale(0.97641,1) translate(-6.7539,0)">
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="6.7539" y="62.9843">TURNING HP-45 OFF, THEN ON, CLEARS ENTIRE MACHINE.</text>
+</g>
+<g transform="translate(6.7539,0) scale(0.97758,1) translate(-6.7539,0)">
+<text xml:space="preserve" style="font-weight:bold;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="6.7539" y="67.2251">SUMMING:</text>
+<path d="M 24.2350,64.2801 H 29.6387 V 67.9791 H 24.2350 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="25.0204" y="67.2251">Σ+</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="30.4240" y="67.2251">SIMULTANEOUSLY ACCUMULATES n → R</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.3269px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="95.2518" y="67.8848">5</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="96.5455" y="67.2251">, Σx</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.3269px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="101.9039" y="66.2356">2</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="104.0962" y="67.2251">→ R</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.3269px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="110.5599" y="67.8848">6</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="111.8537" y="67.2251">, Σx → R</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.3269px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="124.5742" y="67.8848">7</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="125.8680" y="67.2251">, AND</text>
+</g>
+<g transform="translate(7.5393,0) scale(1.01009,1) translate(-7.5393,0)">
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="7.5393" y="71.4660">Σy → R</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.3269px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="18.4629" y="72.1257">8</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="19.7567" y="71.4660">. USE</text>
+<path d="M 28.9836,68.5209 H 35.8946 V 72.2199 H 28.9836 Z" fill="#d4af37"/>
+<path d="M 36.6800,68.5209 H 49.0257 V 72.2199 H 36.6800 Z" fill="none" stroke="#d4af37" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:bold;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#d4af37" x="37.2876" y="71.4660">CLEAR</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="49.8110" y="71.4660">PRIOR TO STARTING ACCUMULATION.</text>
+</g>
+<g transform="translate(6.9110,0) scale(0.93671,1) translate(-6.9110,0)">
+<text xml:space="preserve" style="font-weight:bold;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="6.9110" y="75.8639">TRIGONOMETRY:</text>
+<path d="M 35.1671,72.9188 H 42.0781 V 76.6178 H 35.1671 Z" fill="#d4af37"/>
+<path d="M 42.8634,72.9188 H 51.4375 V 76.6178 H 42.8634 Z" fill="none" stroke="#d4af37" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:bold;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#d4af37" x="43.6488" y="75.8639">DEG</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="52.2229" y="75.8639">,</text>
+<path d="M 53.9067,72.9188 H 60.8177 V 76.6178 H 53.9067 Z" fill="#d4af37"/>
+<path d="M 61.6030,72.9188 H 69.9961 V 76.6178 H 61.6030 Z" fill="none" stroke="#d4af37" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:bold;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#d4af37" x="62.2995" y="75.8639">RAD</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="70.7815" y="75.8639">, OR</text>
+<path d="M 78.2115,72.9188 H 85.1225 V 76.6178 H 78.2115 Z" fill="#d4af37"/>
+<path d="M 85.9078,72.9188 H 94.6597 V 76.6178 H 85.9078 Z" fill="none" stroke="#d4af37" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:bold;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#d4af37" x="86.6932" y="75.8639">GRD</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="95.4450" y="75.8639">SELECTS MODE. TURNS ON IN</text>
+</g>
+<g transform="translate(6.1257,0) scale(0.96047,1) translate(-6.1257,0)">
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="6.1257" y="80.1047">DECIMAL DEGREES. CONVERSIONS WITH</text>
+<path d="M 72.8149,77.1597 H 79.7259 V 80.8586 H 72.8149 Z" fill="#d4af37"/>
+<path d="M 80.5113,77.1597 H 93.3934 V 80.8586 H 80.5113 Z" fill="none" stroke="#d4af37" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:bold;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#d4af37" x="81.2966" y="80.1047">D.MS→</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="94.1788" y="80.1047">USE FORMAT D.MMSS, e.g.,</text>
+</g>
+<g transform="translate(6.1257,0) scale(0.90676,1) translate(-6.1257,0)">
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="6.1257" y="84.5026">33°6'5" IS 33.0605. TRIG FUNCTIONS (BLACK KEYS) CLEAR R</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.3269px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="100.2437" y="85.1623">9</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="101.5375" y="84.5026">.</text>
+</g>
+<g transform="translate(6.1257,0) scale(0.98234,1) translate(-6.1257,0)">
+<text xml:space="preserve" style="font-weight:bold;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="6.1257" y="88.5864">LAST x:</text>
+<path d="M 19.1209,85.6414 H 26.0319 V 89.3403 H 19.1209 Z" fill="#d4af37"/>
+<path d="M 26.8173,85.6414 H 38.9852 V 89.3403 H 26.8173 Z" fill="none" stroke="#d4af37" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:bold;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#d4af37" x="27.3344" y="88.5864">LAST x</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="39.7705" y="88.5864">RECALLS x LOST IN EVALUATING LAST FUNCTION.</text>
+</g>
+<g transform="translate(6.1257,0) scale(1.01368,1) translate(-6.1257,0)">
+<text xml:space="preserve" style="font-weight:bold;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#2c292a" x="6.1257" y="93.2984">STACK:</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="19.1177" y="93.2984">ALL ENTRIES INCLUDING</text>
+<path d="M 59.2315,90.3534 H 67.2659 V 94.0524 H 59.2315 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="60.0168" y="93.2984">RCL</text>
+<path d="M 68.0512,90.3534 H 71.4188 V 94.0524 H 68.0512 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="68.8365" y="93.2984">n</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="72.2041" y="93.2984">AND</text>
+<path d="M 79.8119,90.3534 H 86.7229 V 94.0524 H 79.8119 Z" fill="#d4af37"/>
+<path d="M 87.5082,90.3534 H 99.6762 V 94.0524 H 87.5082 Z" fill="none" stroke="#d4af37" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:bold;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#d4af37" x="88.0253" y="93.2984">LAST x</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="100.4615" y="93.2984">RAISE STACK EXCEPT</text>
+</g>
+<g transform="translate(6.5969,0) scale(0.93432,1) translate(-6.5969,0)">
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="6.5969" y="97.6963">THOSE FOLLOWING</text>
+<path d="M 38.8087,94.7513 H 53.7948 V 98.4503 H 38.8087 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="39.5941" y="97.6963">ENTER↑</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="54.5802" y="97.6963">,</text>
+<path d="M 56.2640,94.7513 H 63.5809 V 98.4503 H 56.2640 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="57.0493" y="97.6963">CLx</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="64.3662" y="97.6963">, OR</text>
+<path d="M 71.7963,94.7513 H 77.1999 V 98.4503 H 71.7963 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="72.5816" y="97.6963">Σ+</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="77.9853" y="97.6963">.</text>
+</g>
+<path d="M 19.0052,99.8953 H 29.6073 V 103.0366 H 19.0052 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.2623px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="19.6109" y="102.0597">ENTER↑</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="18.0662" y="106.3634">t</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="17.7553" y="110.0545">z</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="17.7553" y="113.6670">y</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="17.7553" y="117.3581">x</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="29.8055" y="106.3351">T</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="29.8055" y="110.0262">Z</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="29.7301" y="113.6387">Y</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="29.7301" y="117.3298">X</text>
+<path d="M 20.4188,109.5550 C 20.9424,109.3979 22.5131,109.0707 23.5602,108.6126 C 24.6073,108.1545 25.7461,107.3037 26.7016,106.8063 C 27.6571,106.3089 28.8613,105.8246 29.2932,105.6283" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 29.2932,105.6283 L 28.1263,106.9276 L 27.5469,105.6531 Z" fill="#2c292a"/>
+<path d="M 20.4188,113.0890 C 20.9424,112.9581 22.5131,112.7618 23.5602,112.3037 C 24.6073,111.8455 25.7461,110.8377 26.7016,110.3403 C 27.6571,109.8429 28.8613,109.4895 29.2932,109.3194" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 29.2932,109.3194 L 28.0611,110.5571 L 27.5480,109.2545 Z" fill="#2c292a"/>
+<path d="M 20.4188,116.6230 C 20.9424,116.4921 22.4869,116.2958 23.5602,115.8377 C 24.6335,115.3796 25.9031,114.3586 26.8586,113.8743 C 27.8141,113.3901 28.8874,113.0890 29.2932,112.9319" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 29.2932,112.9319 L 28.0538,114.1623 L 27.5484,112.8567 Z" fill="#2c292a"/>
+<path d="M 20.4188,116.6230 C 21.8979,116.6230 27.8141,116.6230 29.2932,116.6230" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 29.2932,116.6230 L 27.6932,117.3230 L 27.6932,115.9230 Z" fill="#2c292a"/>
+<path d="M 47.1204,100.1309 H 52.7749 V 103.1152 H 47.1204 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="47.5982" y="102.3581">x</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="50.9752" y="102.3581">y</text>
+<path d="M 49.1623,100.9948 L 50.1047,100.9948" fill="none" stroke="#2c292a" stroke-width="0.3141" stroke-linecap="butt"/>
+<path d="M 50.7330,100.9948 L 50.1047,101.3089 L 50.1047,100.6806 Z" fill="#2c292a"/>
+<path d="M 50.7330,102.2513 L 49.7906,102.2513" fill="none" stroke="#2c292a" stroke-width="0.3141" stroke-linecap="butt"/>
+<path d="M 49.1623,102.2513 L 49.7906,101.9372 L 49.7906,102.5654 Z" fill="#2c292a"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="42.5688" y="106.5204">t</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="42.2579" y="110.2901">z</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="42.2579" y="113.8241">y</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="42.2579" y="117.5937">x</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="54.7793" y="106.4921">T</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="54.7793" y="110.2618">Z</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="54.7039" y="113.7958">Y</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="54.7039" y="117.5654">X</text>
+<path d="M 45.5497,105.7853 C 47.0157,105.7853 52.8796,105.7853 54.3455,105.7853" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 54.3455,105.7853 L 52.7455,106.4853 L 52.7455,105.0853 Z" fill="#2c292a"/>
+<path d="M 45.5497,109.5550 C 47.0157,109.5550 52.8796,109.5550 54.3455,109.5550" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 54.3455,109.5550 L 52.7455,110.2550 L 52.7455,108.8550 Z" fill="#2c292a"/>
+<path d="M 45.5497,113.4817 C 46.1387,113.6126 48.0366,113.8089 49.0838,114.2670 C 50.1309,114.7251 50.9555,115.7984 51.8325,116.2304 C 52.7094,116.6623 53.9267,116.7539 54.3455,116.8586" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 54.3455,116.8586 L 52.6235,117.1497 L 52.9631,115.7915 Z" fill="#2c292a"/>
+<path d="M 45.5497,116.8586 C 46.1387,116.7277 48.0366,116.5707 49.0838,116.0733 C 50.1309,115.5759 50.9555,114.3717 51.8325,113.8743 C 52.7094,113.3770 53.9267,113.2199 54.3455,113.0890" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 54.3455,113.0890 L 53.0272,114.2344 L 52.6096,112.8981 Z" fill="#2c292a"/>
+<path d="M 71.8586,100.1309 H 77.5131 V 103.0366 H 71.8586 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="72.6076" y="102.3188">R↓</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="67.7782" y="106.7560">t</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="67.4673" y="110.4471">z</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="67.4673" y="113.9812">y</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="67.4673" y="117.7508">x</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="79.6746" y="106.7277">T</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="79.6746" y="110.4188">Z</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="79.5992" y="113.9529">Y</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="79.5992" y="117.7225">X</text>
+<path d="M 70.2880,105.8639 C 70.8770,106.0864 72.7094,106.6492 73.8220,107.1990 C 74.9346,107.7487 76.1126,108.7435 76.9634,109.1623 C 77.8141,109.5812 78.5995,109.6204 78.9267,109.7120" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 78.9267,109.7120 L 77.1972,109.9547 L 77.5747,108.6066 Z" fill="#2c292a"/>
+<path d="M 70.2880,109.7120 C 70.8770,109.8822 72.7094,110.2356 73.8220,110.7330 C 74.9346,111.2304 76.1126,112.2775 76.9634,112.6963 C 77.8141,113.1152 78.5995,113.1545 78.9267,113.2461" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 78.9267,113.2461 L 77.1972,113.4887 L 77.5747,112.1406 Z" fill="#2c292a"/>
+<path d="M 70.2880,113.2461 C 70.8770,113.4162 72.7094,113.7696 73.8220,114.2670 C 74.9346,114.7644 76.1126,115.7723 76.9634,116.2304 C 77.8141,116.6885 78.5995,116.8848 78.9267,117.0157" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 78.9267,117.0157 L 77.1812,117.0714 L 77.7011,115.7715 Z" fill="#2c292a"/>
+<path d="M 70.0524,116.8586 C 70.4450,116.5576 71.7277,116.2042 72.4084,115.0524 C 73.0890,113.9005 73.5079,111.3482 74.1361,109.9476 C 74.7644,108.5471 75.3796,107.3429 76.1780,106.6492 C 76.9764,105.9555 78.4686,105.9293 78.9267,105.7853" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 78.9267,105.7853 L 77.6102,106.9329 L 77.1904,105.5973 Z" fill="#2c292a"/>
+<path d="M 93.6126,95.8115 H 97.0681 V 99.5812 H 93.6126 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.5855px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="94.3346" y="98.3749">ln</text>
+<path d="M 98.1675,95.8115 H 103.8220 V 99.5812 H 98.1675 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.5855px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="98.8398" y="98.3749">SIN</text>
+<path d="M 88.5864,100.1309 H 94.6335 V 103.5079 H 88.5864 Z" fill="#d4af37"/>
+<path d="M 95.6545,100.6806 H 103.1152 V 103.2723 H 95.6545 Z" fill="none" stroke="#d4af37" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.3700px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#d4af37" x="95.2373" y="102.5984">→D.MS</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.3700px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="104.6298" y="103.3445">, etc.</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="92.6735" y="106.7560">t</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="92.3626" y="110.5257">z</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="92.3626" y="114.2168">y</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="92.3626" y="117.9079">x</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="104.4128" y="106.7277">T</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="104.4128" y="110.4974">Z</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="104.3374" y="114.1885">Y</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="104.3374" y="117.8796">X</text>
+<path d="M 95.0262,106.0209 C 96.4921,106.0209 102.3560,106.0209 103.8220,106.0209" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 103.8220,106.0209 L 102.2220,106.7209 L 102.2220,105.3209 Z" fill="#2c292a"/>
+<path d="M 95.0262,109.7906 C 96.4921,109.7906 102.3560,109.7906 103.8220,109.7906" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 103.8220,109.7906 L 102.2220,110.4906 L 102.2220,109.0906 Z" fill="#2c292a"/>
+<path d="M 95.0262,113.4817 C 96.4921,113.4817 102.3560,113.4817 103.8220,113.4817" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 103.8220,113.4817 L 102.2220,114.1817 L 102.2220,112.7817 Z" fill="#2c292a"/>
+<path d="M 95.0262,117.1728 L 98.1675,117.1728" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.5855px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="98.2642" y="117.8513">f(x)</text>
+<path d="M 101.9372,117.1728 C 102.3037,117.1728 103.7696,117.1728 104.1361,117.1728" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 104.1361,117.1728 L 102.5361,117.8728 L 102.5361,116.4728 Z" fill="#2c292a"/>
+<path d="M 115.4450,100.3665 H 118.7435 V 103.5079 H 115.4450 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.5855px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="115.9450" y="102.6157">%</text>
+<path d="M 120.3927,100.1309 H 126.2827 V 103.5079 H 120.3927 Z" fill="#d4af37"/>
+<path d="M 126.6754,100.3665 H 132.5654 V 103.5079 H 126.6754 Z" fill="none" stroke="#d4af37" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.5855px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#d4af37" x="127.5288" y="102.6157">Δ%</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="117.0190" y="106.7560">t</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="116.7081" y="110.5257">z</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="116.7081" y="114.2168">y</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="116.7081" y="117.9079">x</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="129.9364" y="106.7277">T</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="129.9364" y="110.4974">Z</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="129.8610" y="114.1885">Y</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="129.8610" y="117.8796">X</text>
+<path d="M 120.1571,106.0209 C 121.7016,106.0209 127.8796,106.0209 129.4241,106.0209" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 129.4241,106.0209 L 127.8241,106.7209 L 127.8241,105.3209 Z" fill="#2c292a"/>
+<path d="M 120.1571,109.7906 C 121.7016,109.7906 127.8796,109.7906 129.4241,109.7906" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 129.4241,109.7906 L 127.8241,110.4906 L 127.8241,109.0906 Z" fill="#2c292a"/>
+<path d="M 120.1571,113.4817 C 121.7016,113.4817 127.8796,113.4817 129.4241,113.4817" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 129.4241,113.4817 L 127.8241,114.1817 L 127.8241,112.7817 Z" fill="#2c292a"/>
+<path d="M 119.0576,116.2304 L 119.8429,117.0157" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 119.6859,116.8586 L 120.8232,117.2722" fill="none" stroke="#2c292a" stroke-width="0.3141" stroke-linecap="butt"/>
+<path d="M 121.4136,117.4869 L 120.7158,117.5674 L 120.9305,116.9770 Z" fill="#2c292a"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.5855px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="121.4802" y="117.8513">f(x, y)</text>
+<path d="M 128.1675,117.1728 C 128.4031,117.1728 129.3455,117.1728 129.5812,117.1728" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 129.5812,117.1728 L 127.9812,117.8728 L 127.9812,116.4728 Z" fill="#2c292a"/>
+<path d="M 16.6492,119.3717 H 19.6335 V 122.1204 H 16.6492 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.5855px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="17.3864" y="121.4246">+</text>
+<path d="M 21.4398,119.3717 H 24.5026 V 122.1204 H 21.4398 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.5855px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="22.2162" y="121.4246">−</text>
+<path d="M 25.7592,119.3717 H 28.9005 V 122.1204 H 25.7592 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.5855px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="26.5749" y="121.4246">×</text>
+<path d="M 30.3927,119.3717 H 33.5340 V 122.1204 H 30.3927 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.5855px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="31.2084" y="121.4246">÷</text>
+<path d="M 17.9058,123.2984 H 23.7958 V 126.6754 H 17.9058 Z" fill="#d4af37"/>
+<path d="M 25.2880,123.4555 H 31.1780 V 126.5969 H 25.2880 Z" fill="none" stroke="#d4af37" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#d4af37" x="26.7082" y="126.0000">y</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:1.9391px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#d4af37" x="28.7299" y="124.4764">x</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="17.2808" y="130.1592">t</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="16.9699" y="133.8503">z</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="16.9699" y="137.5414">y</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="16.9699" y="141.3110">x</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="29.5699" y="130.1309">T</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="29.5699" y="133.8220">Z</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="29.4945" y="137.5131">Y</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="29.4945" y="141.2827">X</text>
+<path d="M 20.0262,129.3455 C 21.5576,129.3455 27.6832,129.3455 29.2147,129.3455" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 29.2147,129.3455 L 27.6147,130.0455 L 27.6147,128.6455 Z" fill="#2c292a"/>
+<path d="M 20.0262,129.4241 C 20.6806,129.5550 22.7749,129.7906 23.9529,130.2094 C 25.1309,130.6283 26.2042,131.4529 27.0942,131.9372 C 27.9843,132.4215 28.9267,132.9188 29.2932,133.1152" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 29.2932,133.1152 L 27.5523,132.9767 L 28.2134,131.7426 Z" fill="#2c292a"/>
+<path d="M 20.4188,133.1152 C 21.0079,133.2461 22.8403,133.4424 23.9529,133.9005 C 25.0654,134.3586 26.2042,135.3796 27.0942,135.8639 C 27.9843,136.3482 28.9267,136.6492 29.2932,136.8063" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 29.2932,136.8063 L 27.5468,136.8194 L 28.0983,135.5326 Z" fill="#2c292a"/>
+<path d="M 18.8482,137.9058 L 19.7906,139.6335" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 19.6335,139.4764 L 20.8312,140.2386" fill="none" stroke="#2c292a" stroke-width="0.3141" stroke-linecap="butt"/>
+<path d="M 21.3613,140.5759 L 20.6626,140.5036 L 20.9999,139.9736 Z" fill="#2c292a"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="21.9176" y="141.3110">y</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:1.9391px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="23.5466" y="139.7906">x</text>
+<path d="M 25.4450,140.5759 C 26.0864,140.5759 28.6518,140.5759 29.2932,140.5759" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 29.2932,140.5759 L 27.6932,141.2759 L 27.6932,139.8759 Z" fill="#2c292a"/>
+<path d="M 46.3351,123.6911 H 52.6178 V 126.5969 H 46.3351 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="47.1419" y="125.8791">→P</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="42.5688" y="130.3162">t</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="42.2579" y="134.0073">z</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="42.2579" y="137.6199">y</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="42.2579" y="141.3895">x</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="54.6223" y="130.2880">T</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="54.6223" y="133.9791">Z</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="54.5468" y="137.5916">Y</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="54.5468" y="141.3613">X</text>
+<path d="M 45.5497,129.5812 C 47.0157,129.5812 52.8796,129.5812 54.3455,129.5812" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 54.3455,129.5812 L 52.7455,130.2812 L 52.7455,128.8812 Z" fill="#2c292a"/>
+<path d="M 45.5497,133.2723 C 47.0157,133.2723 52.8796,133.2723 54.3455,133.2723" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 54.3455,133.2723 L 52.7455,133.9723 L 52.7455,132.5723 Z" fill="#2c292a"/>
+<path d="M 45.1571,136.8848 L 47.5131,136.8848" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="48.6628" y="137.6199">θ</text>
+<path d="M 51.4398,136.8848 C 51.9241,136.8848 53.8613,136.8848 54.3455,136.8848" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 54.3455,136.8848 L 52.7455,137.5848 L 52.7455,136.1848 Z" fill="#2c292a"/>
+<path d="M 45.1571,140.6545 L 47.5131,140.6545" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="49.0101" y="141.3895">r</text>
+<path d="M 51.4398,140.6545 C 51.9241,140.6545 53.8613,140.6545 54.3455,140.6545" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 54.3455,140.6545 L 52.7455,141.3545 L 52.7455,139.9545 Z" fill="#2c292a"/>
+<path d="M 67.9319,123.4555 H 73.8220 V 126.6754 H 67.9319 Z" fill="#d4af37"/>
+<path d="M 75.5497,123.9267 H 81.2827 V 126.5969 H 75.5497 Z" fill="none" stroke="#d4af37" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#d4af37" x="76.0046" y="125.9969">→R</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="67.6997" y="130.3162">t</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="67.3888" y="134.0073">z</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="67.2753" y="137.6199">θ</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="67.6226" y="141.3895">r</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="79.4390" y="130.2880">T</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="79.4390" y="133.9791">Z</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="79.3636" y="137.5916">Y</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="79.3636" y="141.3613">X</text>
+<path d="M 69.8953,129.5812 C 71.4005,129.5812 77.4215,129.5812 78.9267,129.5812" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 78.9267,129.5812 L 77.3267,130.2812 L 77.3267,128.8812 Z" fill="#2c292a"/>
+<path d="M 69.8953,133.2723 C 71.4005,133.2723 77.4215,133.2723 78.9267,133.2723" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 78.9267,133.2723 L 77.3267,133.9723 L 77.3267,132.5723 Z" fill="#2c292a"/>
+<path d="M 69.8953,136.8848 L 72.2513,136.8848" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="73.5144" y="137.6199">y</text>
+<path d="M 76.1780,136.8848 C 76.6361,136.8848 78.4686,136.8848 78.9267,136.8848" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 78.9267,136.8848 L 77.3267,137.5848 L 77.3267,136.1848 Z" fill="#2c292a"/>
+<path d="M 69.8953,140.6545 L 72.2513,140.6545" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="73.5144" y="141.3895">x</text>
+<path d="M 76.1780,140.6545 C 76.6361,140.6545 78.4686,140.6545 78.9267,140.6545" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 78.9267,140.6545 L 77.3267,141.3545 L 77.3267,139.9545 Z" fill="#2c292a"/>
+<path d="M 92.6702,123.4555 H 98.5602 V 126.9110 H 92.6702 Z" fill="#d4af37"/>
+<path d="M 99.7382,123.6911 H 105.8639 V 126.8325 H 99.7382 Z" fill="none" stroke="#d4af37" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:bold;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std Bold';fill:#d4af37" x="100.8544" y="125.9969">x̄ s</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="92.2808" y="130.7089">t</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="91.9699" y="134.4000">z</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="91.9699" y="137.9340">y</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="91.9699" y="141.7037">x</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="104.0202" y="130.6806">T</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="104.0202" y="134.3717">Z</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="103.9447" y="137.9058">Y</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="103.9447" y="141.6754">X</text>
+<path d="M 94.6335,133.1152 C 95.1571,132.9843 96.7277,132.7618 97.7749,132.3298 C 98.8220,131.8979 99.9084,130.9293 100.9162,130.5236 C 101.9241,130.1178 103.3377,130.0000 103.8220,129.8953" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 103.8220,129.8953 L 102.4061,130.9176 L 102.1102,129.5492 Z" fill="#2c292a"/>
+<path d="M 94.3979,136.6492 C 94.9607,136.5183 96.6885,136.2827 97.7749,135.8639 C 98.8613,135.4450 99.9084,134.5288 100.9162,134.1361 C 101.9241,133.7435 103.3377,133.6126 103.8220,133.5079" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 103.8220,133.5079 L 102.4061,134.5302 L 102.1102,133.1618 Z" fill="#2c292a"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="97.0764" y="137.9340">S</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:1.9391px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="98.7037" y="137.8272">x</text>
+<path d="M 100.5236,137.1990 C 101.0733,137.1990 103.2723,137.1990 103.8220,137.1990" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 103.8220,137.1990 L 102.2220,137.8990 L 102.2220,136.4990 Z" fill="#2c292a"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="99.0380" y="141.7037">x̄</text>
+<path d="M 101.3089,140.9686 C 101.7277,140.9686 103.4031,140.9686 103.8220,140.9686" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 103.8220,140.9686 L 102.2220,141.6686 L 102.2220,140.2686 Z" fill="#2c292a"/>
+<path d="M 117.4084,124.0838 H 123.0628 V 126.9110 H 117.4084 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.5855px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="117.6501" y="126.1759">RCL</text>
+<path d="M 124.6335,124.0838 H 130.6021 V 126.9110 H 124.6335 Z" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linejoin="miter"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.5855px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="126.0846" y="126.1759">Σ+</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="117.0190" y="130.4733">t</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="116.7081" y="134.2429">z</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="116.7081" y="137.9340">y</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="116.7081" y="141.5466">x</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="128.7584" y="130.4450">T</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="128.7584" y="134.2147">Z</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="128.6830" y="137.9058">Y</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.6932px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="128.6830" y="141.5183">X</text>
+<path d="M 119.2147,136.8848 C 119.5026,136.3482 120.1047,134.6597 120.9424,133.6649 C 121.7801,132.6702 122.9974,131.5445 124.2408,130.9162 C 125.4843,130.2880 127.7094,130.0654 128.4031,129.8953" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 128.4031,129.8953 L 127.0160,130.9563 L 126.6824,129.5966 Z" fill="#2c292a"/>
+<path d="M 119.2147,140.5759 C 119.5681,140.0524 120.4581,138.4293 121.3351,137.4346 C 122.2120,136.4398 123.2984,135.2356 124.4764,134.6073 C 125.6545,133.9791 127.7487,133.8220 128.4031,133.6649" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 128.4031,133.6649 L 127.0107,134.7190 L 126.6840,133.3576 Z" fill="#2c292a"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="122.8321" y="137.9340">r</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:1.9391px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="123.8588" y="137.8272">8</text>
+<path d="M 126.2827,137.1990 C 126.6754,137.1990 128.2461,137.1990 128.6387,137.1990" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 128.6387,137.1990 L 127.0387,137.8990 L 127.0387,136.4990 Z" fill="#2c292a"/>
+<text xml:space="preserve" style="font-weight:normal;font-size:2.8009px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="122.8321" y="141.7037">r</text>
+<text xml:space="preserve" style="font-weight:normal;font-size:1.9391px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="123.8588" y="141.5969">7</text>
+<path d="M 126.2827,140.9686 C 126.6754,140.9686 128.2461,140.9686 128.6387,140.9686" fill="none" stroke="#2c292a" stroke-width="0.3927" stroke-linecap="butt"/>
+<path d="M 128.6387,140.9686 L 127.0387,141.6686 L 127.0387,140.2686 Z" fill="#2c292a"/>
+<g transform="translate(34.8691,0) scale(1.04785,1) translate(-34.8691,0)">
+<text xml:space="preserve" style="font-weight:normal;font-size:3.2319px;font-family:'Helvetica LT Std';-inkscape-font-specification:'Helvetica LT Std ';fill:#2c292a" x="34.8691" y="145.7592">MADE IN U.S.A., PATENT PENDING, 3.75 V 500 mW</text>
+</g>
+<path d="M 32.6702,9.1099 H 10.6806 C 7.3842,9.1099 4.7120,11.7821 4.7120,15.0785 V 140.1047 C 4.7120,143.4012 7.3842,146.0733 10.6806,146.0733 H 32.9843 M 117.8010,146.0733 H 138.5340 C 141.8305,146.0733 144.5026,143.4012 144.5026,140.1047 V 15.0785 C 144.5026,11.7821 141.8305,9.1099 138.5340,9.1099 H 118.9005" fill="none" stroke="#2c292a" stroke-width="0.4712"/>
+</svg>
