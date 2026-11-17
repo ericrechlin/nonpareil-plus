@@ -1,0 +1,15 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Photo Dark Room, page 16 (PDF page 20), sample problems 1-3
+# Old pack 35Y + 20M, f/5.6, 35 s; old box 00Y 10M 25C speed 105; new box 20Y 00M 05C speed 85.
+# 1) "20[↑] 0[↑] 5[A] / 0[↑] 10[↑] 25[B] / 35[↑] 20[↑] 0[C] -> New Printing pack = 75y + 30M"
+# (yellow, R/S magenta, R/S cyan: the book names 75Y and 30M, cyan 0)
+keys: 20 ENTER 0 ENTER 5 A     => 0.00
+keys: 0 ENTER 10 ENTER 25 B    => 0.00
+keys: 35 ENTER 20 ENTER 0 C    => 75.00
+keys: R/S                      => 30.00
+keys: R/S                      => 0.00
+# 2) "35[↑] 105[↑] 85[0] = 28.33 seconds": the book prints [0] for [D] (User
+# Instructions step 5: old exposure ↑ old box speed ↑ new box speed D).
+keys: 35 ENTER 105 ENTER 85 D  => 28.33
+# 3) "5.6[E] = 7.93 ≈ f/8"
+keys: 5.6 E                    => 7.93

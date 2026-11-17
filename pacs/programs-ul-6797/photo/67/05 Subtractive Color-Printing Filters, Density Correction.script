@@ -1,0 +1,18 @@
+# copied by tools/ul_6797.py from ../97/05 Subtractive Color-Printing Filters, Density Correction.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Photo Dark Room, page 20 (PDF page 24), sample problems 1-4
+# 1) Pack 15Y + 20M, add 35Y + 10M: "[E]10[A] 5[A] 20[B] -> -0.67 f/stops"
+keys: E 10 A 5 A
+keys: 20 B                     => -0.67
+# 2) 90M + 40C to 5M + 50C from f/5.6:
+# "[E]5.6 [STO] [7] 50 [CHS] [B] 30[CHS][B] 5[CHS][B] 10[C] -> f/6.93"
+keys: E 5.6 STO 7
+keys: 50 CHS B 30 CHS B 5 CHS B
+keys: 10 C                     => 6.93
+# 3) 5M + 50C to 5Y + 35C: "5 [CHS] [B] 5[A] 10[CHS][C] 5[CHS][C] -> f/7.93"
+keys: 5 CHS B 5 A 10 CHS C
+keys: 5 CHS C                  => 7.93
+# 4) 25Y + 40C to 10Y + 5C:
+# "[E]10[CHS][A] 5[CHS][A] 30[CHS][C] 5[CHS][C] -> Increase of 1.33 F/stops"
+keys: E 10 CHS A 5 CHS A 30 CHS C
+keys: 5 CHS C                  => 1.33
