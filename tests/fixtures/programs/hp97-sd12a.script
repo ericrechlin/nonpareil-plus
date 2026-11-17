@@ -1,0 +1,6 @@
+model: 97
+source: HP-67/97 Standard Pac, page 12-03 (PDF page 84), examples 1 and 4
+# The 97 sets FIX with its FIX key and the digits with DSP n.
+keys: FIX DSP 2                => 0.00
+keys: 3 ENTER 8 ÷ A            => 9.53
+keys: 6 E f C                  => 0.72
