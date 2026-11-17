@@ -1,0 +1,229 @@
+model: 97
+title: Equations of Particle Motion
+source: HP-67/97 Users' Library Solutions: Physics, program 7 (book pages 32-36; PDF pages 36-40); key codes are HP-97 (the forms read "97 Program Listing I/II", printed by the HP-97)
+# SET STATUS: flags 0-2 on, flag 3 off, DEG, FIX 2.
+# Note: f e (reset) sets flags 0-2 and puts π in R5 (no acceleration entered); key it before each new case.
+001  *LBLA  21 11
+002  1  01
+003  CF0  16 22 00
+004  GTO0  22 00
+005  *LBLB  21 12
+006  2  02
+007  CF1  16 22 01
+008  GTO0  22 00
+009  *LBLC  21 13
+010  3  03
+011  CF2  16 22 02
+012  GTO0  22 00
+013  *LBLD  21 14
+014  4  04
+015  GTO0  22 00
+016  *LBLE  21 15
+017  5  05
+018  *LBL0  21 00
+019  STOI  35 46
+020  R↓  -31
+021  STOi  35 45
+022  RCL3  36 03
+023  X²  53
+024  RCL4  36 04
+025  X²  53
+026  -  -45
+027  2  02
+028  ÷  -24
+029  STO0  35 00
+030  CLX  -51
+031  RTN  24
+032  *LBL1  21 01
+033  F1?  16 23 01
+034  GTO9  22 09
+035  F2?  16 23 02
+036  GTO8  22 08
+037  RCL4  36 04
+038  RCL3  36 03
+039  +  -55
+040  RCL2  36 02
+041  ×  -35
+042  2  02
+043  ÷  -24
+044  RTN  24
+045  *LBL8  21 08  # label 8 occurs twice, as printed (GTO 8 at 036 finds 045, at 148 finds 177)
+046  RCL4  36 04
+047  RCL2  36 02
+048  ×  -35
+049  RCL2  36 02
+050  X²  53
+051  RCL5  36 05
+052  ×  -35
+053  2  02
+054  ÷  -24
+055  +  -55
+056  RTN  24
+057  *LBL9  21 09  # label 9 occurs twice, as printed (GTO 9 at 034 finds 057, at 111 finds 122: the search runs forward)
+058  RCL0  36 00
+059  RCL5  36 05
+060  ÷  -24
+061  RTN  24
+062  *LBL2  21 02
+063  RCL5  36 05
+064  Pi  16 -24
+065  X=Y?  16 -33
+066  GTO6  22 06
+067  F0?  16 23 00
+068  GTO7  22 07
+069  RCL4  36 04
+070  X²  53
+071  RCL5  36 05
+072  RCL1  36 01
+073  2  02
+074  ×  -35
+075  ×  -35
+076  +  -55
+077  √X  54
+078  STO9  35 09
+079  RCL4  36 04
+080  CHS  -22
+081  +  -55
+082  LSTX  16 -63
+083  RCL9  36 09
+084  -  -45
+085  RCL5  36 05
+086  ÷  -24
+087  PSE  16 51
+088  LSTX  16 -63
+089  X⇄Y  -41
+090  R↓  -31
+091  ÷  -24
+092  RTN  24
+093  *LBL7  21 07  # label 7 occurs twice, as printed (GTO 7 at 068 finds 093, at 188 finds 202)
+094  RCL3  36 03
+095  RCL4  36 04
+096  -  -45
+097  RCL5  36 05
+098  ÷  -24
+099  RTN  24
+100  *LBL6  21 06  # label 6 occurs twice, as printed (GTO 6 at 066 finds 100, at 190 finds 209)
+101  RCL1  36 01
+102  2  02
+103  ×  -35
+104  RCL3  36 03
+105  RCL4  36 04
+106  +  -55
+107  ÷  -24
+108  RTN  24
+109  *LBL3  21 03
+110  F0?  16 23 00
+111  GTO9  22 09
+112  F1?  16 23 01
+113  GTOa  22 16 11
+114  RCL1  36 01
+115  2  02
+116  ×  -35
+117  RCL2  36 02
+118  ÷  -24
+119  RCL4  36 04
+120  -  -45
+121  RTN  24
+122  *LBL9  21 09  # label 9 occurs twice, as printed (GTO 9 at 034 finds 057, at 111 finds 122: the search runs forward)
+123  RCL4  36 04
+124  RCL5  36 05
+125  RCL2  36 02
+126  ×  -35
+127  +  -55
+128  RTN  24
+129  *LBLa  21 16 11
+130  RCL4  36 04
+131  X²  53
+132  RCL1  36 01
+133  RCL5  36 05
+134  2  02
+135  ×  -35
+136  ×  -35
+137  +  -55
+138  √X  54
+139  RTN  24
+140  *LBL4  21 04
+141  F0?  16 23 00
+142  GTOb  22 16 12
+143  F1?  16 23 01
+144  GTOc  22 16 13
+145  RCL5  36 05
+146  Pi  16 -24
+147  X=Y?  16 -33
+148  GTO8  22 08
+149  RCL1  36 01
+150  RCL2  36 02
+151  ÷  -24
+152  RCL5  36 05
+153  RCL2  36 02
+154  ×  -35
+155  2  02
+156  ÷  -24
+157  -  -45
+158  RTN  24
+159  *LBLb  21 16 12
+160  RCL3  36 03
+161  RCL5  36 05
+162  RCL2  36 02
+163  ×  -35
+164  -  -45
+165  RTN  24
+166  *LBLc  21 16 13
+167  RCL3  36 03
+168  X²  53
+169  RCL5  36 05
+170  RCL1  36 01
+171  2  02
+172  ×  -35
+173  ×  -35
+174  -  -45
+175  √X  54
+176  RTN  24
+177  *LBL8  21 08  # label 8 occurs twice, as printed (GTO 8 at 036 finds 045, at 148 finds 177)
+178  RCL1  36 01
+179  2  02
+180  ×  -35
+181  RCL2  36 02
+182  ÷  -24
+183  RCL3  36 03
+184  -  -45
+185  RTN  24
+186  *LBL5  21 05
+187  F0?  16 23 00
+188  GTO7  22 07
+189  F1?  16 23 01
+190  GTO6  22 06
+191  RCL1  36 01
+192  RCL4  36 04
+193  RCL2  36 02
+194  ×  -35
+195  -  -45
+196  RCL2  36 02
+197  X²  53
+198  ÷  -24
+199  2  02
+200  ×  -35
+201  RTN  24
+202  *LBL7  21 07  # label 7 occurs twice, as printed (GTO 7 at 068 finds 093, at 188 finds 202)
+203  RCL3  36 03
+204  RCL4  36 04
+205  -  -45
+206  RCL2  36 02
+207  ÷  -24
+208  RTN  24
+209  *LBL6  21 06  # label 6 occurs twice, as printed (GTO 6 at 066 finds 100, at 190 finds 209)
+210  RCL0  36 00
+211  RCL1  36 01
+212  ÷  -24
+213  RTN  24
+214  *LBLe  21 16 15
+215  SF0  16 21 00
+216  SF1  16 21 01
+217  SF2  16 21 02
+218  Pi  16 -24
+219  STO5  35 05
+220  0  00  # KEY CODE 00 with a stray mark before it
+221  RTN  24
+222  *LBLd  21 16 14
+223  STOI  35 46
+224  GTOi  22 45

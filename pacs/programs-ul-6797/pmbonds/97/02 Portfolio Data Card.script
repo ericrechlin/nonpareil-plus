@@ -1,0 +1,44 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Portfolio Management/Bonds and Notes, page 8 (PDF page 12), sample problem: a portfolio of October 25, 1977; later stocks 2 and 4 are sold and a stock is added
+# Hand-written for each model (the W/DATA, P⇄S and CL REG keys differ).
+# The book's output for D is "10.25 1977": D stores the date in S9 and leaves DSP 2, so the
+# display shows 10.25.
+keys: 10.251977 D                      => 10.25
+# A prompts with the register number; shares ENTER price (25-5/8 keyed 25.58) R/S.
+keys: A                                => 1.00
+keys: 100 ENTER 25.58 R/S              => 2.00
+keys: 400 ENTER 66 R/S                 => 3.00
+keys: 50 ENTER 89.78 R/S               => 4.00
+keys: 300 ENTER 18.38 R/S              => 5.00
+keys: 500 ENTER 65.14 R/S              => 6.00
+# "6 (ignore)": W/DATA (f 0 on the 97) writes the data card. The secondary registers are
+# not all zero (S9 holds the date), so the calculator asks for a second side (Crd again).
+keys: f 0                              => Crd
+data: write portfolio-1
+keys:                                  => Crd
+data: write portfolio-2
+keys:                                  => 6.00
+# Later: the registers are cleared (CL REG, P⇄S, CL REG) and the data card is read again
+# (both sides).
+keys: f 2 f CLx f 2 CLx                => 0.00
+data: read portfolio-1
+keys:                                  => Crd
+data: read portfolio-2
+keys:                                  => 0.00
+# C shows the register (DSP 6) and R/S clears it (the book writes 400.06600 and 0 for the
+# displays 400.066000 and 0.00).
+keys: 2 C                              => 400.066000
+keys: R/S                              => 0.00
+keys: 4 C                              => 300.018375
+keys: R/S                              => 0.00
+# B prompts with the first empty register (2): 200 at 30-1/4. The book shows the packed
+# register, 200.030250: the program leaves DSP 2 (200.03), so it is checked in DSP 6.
+keys: B                                => 2.00
+keys: 200 ENTER 30.14 R/S              => 200.03
+keys: DSP 6                            => 200.030250
+keys: DSP 2
+keys: f 0                              => Crd
+data: write new-portfolio-1
+keys:                                  => Crd
+data: write new-portfolio-2
+keys:                                  => 200.03

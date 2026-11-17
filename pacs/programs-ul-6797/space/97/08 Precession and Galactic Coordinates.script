@@ -1,0 +1,20 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Space Science, program 8, page 39 (PDF page 45), Abell cluster 1656; user instructions page 40 (PDF page 46); constants card page 42 (PDF page 48)
+# Hand-written for the 97 (no h key; P<>S is f CLx; FIX is FIX DSP).
+# Constants card keyed by hand (P<>S is f CLx on the 67): R6-R9, A-E, then S0-S2.
+keys: 6.400694444 EEX CHS 3 STO 6 3.877777778 EEX CHS 8 STO 7 8.388888889 EEX CHS 9 STO 8 5 EEX CHS 12 STO 9
+keys: 2.197222222 EEX CHS 8 STO A 5.568561111 EEX CHS 3 STO B 2.369444444 CHS EEX CHS 8 STO C
+keys: 1.183333337 CHS EEX CHS 8 STO D 1.166666667 CHS EEX CHS 11 STO E
+keys: f CLx
+keys: 167.75 STO 0 62.6 STO 1 57 CHS STO 2
+keys: f CLx
+keys: FIX DSP 4
+keys: f A                          => 1.0000
+keys: f B                          => 1.0000
+keys: 1855 A
+keys: 1950 B                       => 1950.0000
+keys: 28.46 ENTER 12.5248 D        => 58.1767
+keys: x≷y                        => 87.9582
+keys: f C x≷y
+keys: E                            => 12.5248
+keys: x≷y                        => 28.4560

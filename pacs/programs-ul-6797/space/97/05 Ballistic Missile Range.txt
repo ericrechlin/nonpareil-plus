@@ -1,0 +1,212 @@
+model: 97
+title: Space Science and Technology No. 4: Ballistic Missile Range
+source: HP-67/97 Users' Library Solutions: Space Science, program 5 (book pages 21-26; PDF pages 27-32); key codes are HP-97 (the form reads "97 Program Listing I" and is an HP-97 printer tape). The program is "Space Science and Technology No. (4)" in the table of contents (the book has no No. (3)); it is the fifth program of the book.
+# Note: the program is on one card; a second (data) card holds the planetary constants (below). The user reads the data card, selects the body with f E (n = index no., 0 Moon, 1 Mercury ... 9 Pluto; these are index numbers, not register numbers), then keys h (f A), V1 (f B), the elevation angle (f C) and the target altitude (f D).
+# Note: GTO 0 at steps 062, 085, 138 and 170 is as printed; the program has no LBL 0 (each follows an RTN and is not reached in the examples).
+# Data card (page 22, primary registers): R0 4.90098 03, R1 1.73929 03, R2 2.15215 04, R3 2.42099 03, R4 3.24815 05, R5 6.052 03, R6 3.986012 05, R7 6.371017 03, R8 4.3043 04, R9 3.38755 03,
+# RA 1.324948 11, RB 6.96 05, RC 0, RD 0, RE 0, RI 0.
+# Data card (page 22, secondary registers): S0 1.26658 08, S1 7.1375 04, S2 3.79416 07, S3 6.04 04, S4 5.77892 06, S5 2.35 04, S6 6.855 06, S7 2.5 04, S8 3.31237 05, S9 2.93 03,
+# SA 1.324948 11, SB 6.96 05, SC 0, SD 0, SE 0.
+# Registers: R0 R1 (km), R1 1/a, R2 p, R3 e, R4 E1, R5 Et, R9 h target, RA u, RB V1, RC RE (radius), RD h, RE elevation angle.
+# SET STATUS: flags 0-3 off, DEG, FIX 2 (the form shows no SET STATUS marks).
+001  *LBLA  21 11
+002  RCLC  36 13
+003  RCLD  36 14
+004  +  -55
+005  STO0  35 00
+006  2  02
+007  X⇄Y  -41
+008  ÷  -24
+009  RCLB  36 12
+010  X²  53
+011  RCLA  36 11
+012  ÷  -24
+013  -  -45
+014  STO1  35 01
+015  RCL0  36 00
+016  RCLB  36 12
+017  ×  -35
+018  RCLE  36 15
+019  COS  42
+020  ×  -35
+021  X²  53
+022  RCLA  36 11
+023  ÷  -24
+024  STO2  35 02
+025  RCL1  36 01
+026  ×  -35
+027  1  01
+028  X⇄Y  -41
+029  -  -45
+030  √X  54
+031  STO3  35 03
+032  RCL2  36 02
+033  RCL0  36 00
+034  ÷  -24
+035  1  01
+036  -  -45
+037  X⇄Y  -41
+038  ÷  -24
+039  COS⁻¹  16 42
+040  RCL2  36 02
+041  RCLC  36 13
+042  RCL9  36 09
+043  +  -55
+044  ÷  -24
+045  1  01
+046  -  -45
+047  RCL3  36 03
+048  ÷  -24
+049  COS⁻¹  16 42
+050  2  02
+051  Pi  16 -24
+052  ×  -35
+053  X⇄Y  -41
+054  D→R  16 45
+055  -  -45
+056  X⇄Y  -41
+057  D→R  16 45
+058  -  -45
+059  RCLC  36 13
+060  ×  -35
+061  RTN  24
+062  GTO0  22 00
+063  *LBLB  21 12
+064  RCL3  36 03
+065  1  01
+066  +  -55
+067  RCL1  36 01
+068  1/X  52
+069  ×  -35
+070  RCLC  36 13
+071  -  -45
+072  R/S  51
+073  RCLC  36 13
+074  +  -55
+075  RCLA  36 11
+076  X⇄Y  -41
+077  ÷  -24
+078  √X  54
+079  R/S  51
+080  RCLA  36 11
+081  RCL0  36 00
+082  ÷  -24
+083  √X  54
+084  RTN  24
+085  GTO0  22 00
+086  *LBLC  21 13
+087  1  01
+088  RCL0  36 00
+089  RCL1  36 01
+090  ×  -35
+091  -  -45
+092  RCL3  36 03
+093  ÷  -24
+094  COS⁻¹  16 42
+095  STO4  35 04
+096  1  01
+097  RCLC  36 13
+098  RCL9  36 09
+099  +  -55
+100  RCL1  36 01
+101  ×  -35
+102  -  -45
+103  RCL3  36 03
+104  ÷  -24
+105  COS⁻¹  16 42
+106  D→R  16 45
+107  2  02
+108  Pi  16 -24
+109  ×  -35
+110  X⇄Y  -41
+111  -  -45
+112  R→D  16 46
+113  STO5  35 05
+114  D→R  16 45
+115  X⇄Y  -41
+116  D→R  16 45
+117  -  -45
+118  RCL5  36 05
+119  SIN  41
+120  RCL4  36 04
+121  SIN  41
+122  -  -45
+123  RCL3  36 03
+124  ×  -35
+125  -  -45
+126  RCL1  36 01
+127  1/X  52
+128  3  03
+129  ENT↑  -21
+130  2  02
+131  ÷  -24
+132  Yˣ  31
+133  RCLA  36 11
+134  √X  54
+135  ÷  -24
+136  ×  -35
+137  RTN  24
+138  GTO0  22 00
+139  *LBLD  21 14
+140  RCL1  36 01
+141  1/X  52
+142  2  02
+143  ×  -35
+144  RCLC  36 13
+145  RCL9  36 09
+146  +  -55
+147  -  -45
+148  1/X  52
+149  RCL1  36 01
+150  1/X  52
+151  2  02
+152  ×  -35
+153  RCL0  36 00
+154  -  -45
+155  1/X  52
+156  +  -55
+157  2  02
+158  X⇄Y  -41
+159  ÷  -24
+160  RCLA  36 11
+161  ×  -35
+162  √X  54
+163  RCL0  36 00
+164  RCLB  36 12
+165  ×  -35
+166  ÷  -24
+167  COS⁻¹  16 42
+168  STOE  35 15
+169  RTN  24
+170  GTO0  22 00
+171  *LBLE  21 15
+172  1  01
+173  .  -62
+174  8  08
+175  5  05
+176  2  02
+177  ÷  -24
+178  RTN  24
+179  *LBLe  21 16 15
+180  2  02
+181  ×  -35
+182  STOI  35 46
+183  RCLi  36 45
+184  ISZI  16 26 46
+185  RCLi  36 45
+186  STOC  35 13
+187  R↓  -31
+188  STOA  35 11
+189  R/S  51
+190  *LBLa  21 16 11
+191  STOD  35 14
+192  R/S  51
+193  *LBLb  21 16 12
+194  STOB  35 12
+195  R/S  51
+196  *LBLc  21 16 13
+197  STOE  35 15
+198  R/S  51
+199  *LBLd  21 16 14
+200  STO9  35 09
+201  R/S  51

@@ -1,0 +1,30 @@
+# copied by tools/ul_6797.py from ../67/03 Special Relativity Conversions.script
+model: 97
+source: HP-67/97 Users' Library Solutions: Physics, page 14 (PDF page 18), solutions 1)-4) (MeV, c = 1)
+# SET STATUS FIX 4. The book writes the results as v=.8596c, P=.8596MeV/c ...; FIX 4 shows 0.8596.
+# Each keyed value is stored and shown again (R/S in the program).
+keys: DSP 4                    => 0.0000
+# 1) m = .511, E = 1.0: v and P.
+keys: A
+keys: .511 C                   => 0.5110
+keys: 1 D                      => 1.0000
+keys: B                        => 0.8596
+keys: E                        => 0.8596
+# 2) E = 500, P = 498: v and m.
+keys: A
+keys: 500 D                    => 500.0000
+keys: 498 E                    => 498.0000
+keys: B                        => 0.9960
+keys: C                        => 44.6766
+# 3) v = .9, E = 1.1723: m and P.
+keys: A
+keys: .9 B                     => 0.9000
+keys: 1.1723 D                 => 1.1723
+keys: C                        => 0.5110
+keys: E                        => 1.0551
+# 4) v = .3, m = .511: E and P.
+keys: A
+keys: .3 B                     => 0.3000
+keys: .511 C                   => 0.5110
+keys: D                        => 0.5357
+keys: E                        => 0.1607

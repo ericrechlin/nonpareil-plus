@@ -1,0 +1,18 @@
+# copied by tools/ul_6797.py from ../67/02 Local Sidereal Time and Obliquity from Local Standard Time.script
+model: 97
+source: HP-67/97 Users' Library Solutions: Space Science, program 2, page 7 (PDF page 13), sample problem; user instructions page 8 (PDF page 14)
+# Set FIX 4 (the form's SET STATUS).
+# Observatory at 121d57' West, time zone 8, 14 October 1974: local sidereal time at 2000, 2015, 2030, 2045 hrs, and the obliquity.
+keys: f DSP DSP 4
+keys: 10.141974 A
+keys: 121.57 B
+keys: 8 C
+keys: 20.00 E          => 21.2525
+keys: 20.15 E          => 21.4028
+keys: 20.30 E          => 21.5530
+keys: 20.45 E          => 22.1033
+# Printed error kept: the book prints the obliquity as 22.2633. The listing's formula gives 23.2633 (23d26'33"):
+# With JD1900 = 27715 and tG = 28 h: T = (28/24 + 27715 - 0.5)/36525 = 0.75881, eps = (84428260 - 46845 T - 5.9 T^2)/3600000 = 23.4424 deg = 23d26'33".
+# The true mean obliquity in 1974 is 23d26'33"; 22.2633 is a misprint of 23.2633 (the sidereal times above agree with the program).
+# Settled: the book prints 22.2633; the obliquity is 23°26'33" (23.4424°).
+keys: R/S              => 23.2633

@@ -1,0 +1,120 @@
+model: 97
+title: Estate/Gift Tax Portfolio Valuation
+source: HP-67/97 Users' Library Solutions: Taxes, program 12 (book pages 69-74; PDF pages 75-80; not in the table of contents); key codes are HP-97 (97 Program Listing I, page 73; Listing II, page 74, is blank)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: the tax law is that of 1977 (IRS estate and gift tax valuation of securities, 1976 regulations) and long obsolete; the program is kept as printed.
+# Note: label C is printed twice (steps 103 and 107, both codes 21 13); the first one runs, so C sets the print mode (1.00). The book's
+# user instructions also list "C c" to suppress print, which would need a label c (21 16 13): there is none in the listing, kept as printed.
+# Note: n ENTER N f e starts a case (n days from the last quote to the valuation date, N days between the quotes); the quotes go in with
+# A (early date) and B (later date), two per date; the number of shares is keyed during the one-second pause that shows the price.
+# Note: the table of contents (page 4) does not list this program; it is the last in the book (pages 69-74).
+001  *LBL 3  21 03
+002  STO 9  35 09
+003  GSB D  23 14
+004  RCL 8  36 08
+005  RCL 9  36 09
+006  DSP 2  -63 02
+007  ×  -35
+008  RND  16 24
+009  ST+3  35 -55 03
+010  1  01
+011  ST+6  35 -55 06
+012  R↓  -31
+013  F0?  16 23 00
+014  GTO 4  22 04
+015  RTN  24
+016  *LBL A  21 11
+017  ST+1  35 -55 01
+018  RCL 4  36 04
+019  1  01
+020  -  -45
+021  STO 4  35 04
+022  GTO 1  22 01
+023  *LBL B  21 12
+024  ST+2  35 -55 02
+025  RCL 5  36 05
+026  1  01
+027  -  -45
+028  STO 5  35 05
+029  *LBL 1  21 01
+030  0  00
+031  X=Y?  16 -33
+032  ÷  -24
+033  R↓  -31
+034  DSZ I  16 25 46
+035  GTO 0  22 00
+036  RCL 2  36 02
+037  RCL 1  36 01
+038  -  -45
+039  RCL 7  36 07
+040  ×  -35
+041  RCL 1  36 01
+042  +  -55
+043  2  02
+044  ÷  -24
+045  3  03
+046  CHS  -22
+047  STO I  35 46
+048  CLX  -51
+049  +  -55
+050  DSP 5  -63 05
+051  STO 8  35 08
+052  CF3  16 22 03
+053  PSE  16 51
+054  F3?  16 23 03
+055  GTO 3  22 03
+056  GTO i  22 45
+057  *LBL 0  21 00
+058  R↓  -31
+059  RTN  24
+060  *LBL D  21 14
+061  4  04
+062  STO I  35 46
+063  3  03
+064  STO 4  35 04
+065  STO 5  35 05
+066  CLX  -51
+067  STO 1  35 01
+068  STO 2  35 02
+069  RCL 6  36 06
+070  RTN  24
+071  *LBL e  21 16 15
+072  ÷  -24
+073  STO 7  35 07
+074  GSB D  23 14
+075  0  00
+076  STO 6  35 06
+077  STO 3  35 03
+078  RTN  24
+079  *LBL E  21 15
+080  RCL 3  36 03
+081  F0?  16 23 00
+082  GTO 0  22 00
+083  RTN  24
+084  *LBL 0  21 00
+085  PRTX  -14
+086  SPC  16 -11
+087  SPC  16 -11
+088  RTN  24
+089  *LBL 4  21 04
+090  DSP 0  -63 00
+091  RCL 6  36 06
+092  PRTX  -14
+093  RCL 9  36 09
+094  PRTX  -14
+095  DSP 5  -63 05
+096  RCL 8  36 08
+097  PRTX  -14
+098  DSP 2  -63 02
+099  R↑  16 -31
+100  PRTX  -14
+101  SPC  16 -11
+102  RTN  24
+103  *LBL C  21 13
+104  SF0  16 21 00
+105  1  01
+106  RTN  24
+107  *LBL C  21 13
+108  CF0  16 22 00
+109  0  00
+110  RTN  24

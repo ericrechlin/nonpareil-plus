@@ -1,0 +1,11 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Space Science, program 10, page 51 (PDF page 57), sample problem; user instructions page 52 (PDF page 58)
+# The book writes t2 = 15.0395328 minutes (the tape shows 15.03953260, which gives -2.850818983-02); the final X is -2.850818940-02 on the tape. Z and Y (1.160747099-02, 3.356191327-02) are checked below.
+keys: 1 ENTER .07436574 A
+keys: 0 ENTER .143819 ENTER 2.040523 ENTER 2.460809 B
+keys: 15.0395328 ENTER .314554 ENTER 2.503334 ENTER 1.988041 C
+keys: E
+wait: 20
+keys:  => -2.850818940-02
+keys: R↓                        => 3.356191327-02
+keys: R↓                        => 1.160747099-02

@@ -1,0 +1,112 @@
+model: 97
+title: Invoicing
+source: HP-67/97 Users' Library Solutions: Small Business, program 2 (book pages 11-14; PDF pages 15-18); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+001  *LBL A  21 11
+002  CLRG  16 -53
+003  P⇄S  16 -51
+004  CLRG  16 -53
+005  2  02
+006  STO I  35 46
+007  0  00
+008  RTN  24
+009  *LBL B  21 12
+010  STO E  35 15
+011  RTN  24
+012  *LBL C  21 13
+013  STO D  35 14
+014  RTN  24
+015  *LBL D  21 14
+016  STO C  35 13
+017  RTN  24
+018  *LBL E  21 15
+019  GSB 5  23 05
+020  STO i  35 45
+021  ST+ 0  35 -55 00
+022  ST+ 1  35 -55 01
+023  ISZ I  16 26 46
+024  2  02
+025  2  02
+026  RCL I  36 46
+027  X>Y?  16 -34
+028  GTO 9  22 09
+029  R↓  -31
+030  R↓  -31
+031  RTN  24
+032  *LBL 5  21 05
+033  RCL C  36 13
+034  ENT↑  -21
+035  ENT↑  -21
+036  RCL E  36 15
+037  EEX  -23
+038  2  02
+039  ÷  -24
+040  ×  -35
+041  -  -45
+042  RCL D  36 14
+043  ×  -35
+044  RTN  24
+045  *LBL a  21 16 11
+046  RCL 0  36 00
+047  ENT↑  -21
+048  CLx  -51
+049  STO 0  35 00
+050  X≷Y  -41
+051  GSB 2  23 02
+052  RTN  24
+053  *LBL b  21 16 12
+054  RCL 1  36 01
+055  GSB 2  23 02
+056  RTN  24
+057  *LBL c  21 16 13
+058  2  02
+059  STO I  35 46
+060  *LBL 1  21 01
+061  RCL i  36 45
+062  X=0?  16 -43
+063  GTO 4  22 04
+064  RCL 1  36 01
+065  ÷  -24
+066  EEX  -23
+067  2  02
+068  ×  -35
+069  GSB 2  23 02
+070  ISZ I  16 26 46
+071  2  02
+072  1  01
+073  RCL I  36 46
+074  X≤Y?  16 -35
+075  GTO 1  22 01
+076  *LBL 4  21 04
+077  1  01
+078  0  00
+079  0  00
+080  GSB 2  23 02
+081  RTN  24
+082  *LBL 2  21 02
+083  F0?  16 23 00
+084  GTO 3  22 03
+085  R/S  51
+086  RTN  24
+087  *LBL 3  21 03
+088  PRTX  -14
+089  RTN  24
+090  *LBL e  21 16 15
+091  F0?  16 23 00
+092  GTO 0  22 00
+093  SF0  16 21 00
+094  1  01
+095  RTN  24
+096  *LBL 0  21 00
+097  CF0  16 22 00
+098  0  00
+099  RTN  24
+100  *LBL d  21 16 14
+101  DSZ I  16 25 46
+102  0  00
+103  STO i  35 45
+104  GSB 5  23 05
+105  ST- 0  35 -45 00
+106  ST- 1  35 -45 01
+107  RCL 0  36 00
+108  R/S  51

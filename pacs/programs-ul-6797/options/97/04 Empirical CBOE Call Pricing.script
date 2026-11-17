@@ -1,0 +1,9 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Options/Technical Stock Analysis, page 18 (PDF page 22), sample problem a)-c)
+# a) 3-month call at $45
+keys: 8 E 48 ENTER 25 A 40.5 ENTER 6 B
+keys: 3 ENTER 45 C             => 2.25
+# b) 2 months at $35
+keys: 2 ENTER 35 C             => 7.38
+# c) dividend paid during the option (f b), 6 months at $50
+keys: f B 6 ENTER 50 C         => 2.30

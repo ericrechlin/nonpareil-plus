@@ -1,0 +1,14 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Physics, page 18 (PDF page 22), sample problem: beta = (.4, .5, .6), x' = (1, 2, 3, 4)
+# Hand-written for each model: the book's *** values (|beta| .88; t 15.01, z 10.71, y 8.43) are PRINTx on the
+# 97 (checked with print:; a pause on the 67); the displays are checked.
+switch: 1 0                    # print mode MAN: only PRINTx prints
+keys: 3 E                      => 3.00
+keys: .4 ENTER .5 ENTER .6 A   => 2.09
+print: 0.88 ***
+keys: 1 ENTER 2 ENTER 3 ENTER 4 B  => 1.00
+keys: D                        => 1.41
+keys: C                        => 6.14
+print: 15.01 ***
+print: 10.71 ***
+print: 8.43 ***

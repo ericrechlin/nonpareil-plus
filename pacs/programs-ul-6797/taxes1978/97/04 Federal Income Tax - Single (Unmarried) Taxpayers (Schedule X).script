@@ -1,0 +1,29 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: 1978 Taxes, page 21 (PDF page 27), sample problem (taxable incomes a-l: A for the tax, B for the top bracket rate)
+# a) the book prints 113.34; the program shows 113.35. Proof: Schedule X (page 20) gives 70 + 15% of
+# (2,989 - 2,700) = 70 + 43.35 = 113.35 exactly, and every other answer of the example matches the
+# program. Kept as printed: this check fails.
+# Settled: Schedule X on page 20 gives 70 + 15% x (2989 - 2700) = 113.35.
+keys: 2989 A            => 113.35
+keys: B                 => 15.
+keys: 8062 A            => 1081.02
+keys: B                 => 21.
+keys: 10041 A           => 1551.84
+keys: B                 => 24.
+keys: 17326 A           => 3559.06
+keys: B                 => 31.
+keys: 23092 A           => 5568.96
+keys: B                 => 38.
+keys: 29843 A           => 8329.35
+keys: B                 => 45.
+keys: 34074 A           => 10233.30
+keys: B                 => 45.
+keys: 48721 A           => 18102.60
+keys: B                 => 60.
+keys: 74565 A           => 34350.90
+keys: B                 => 66.
+keys: 98685 A           => 50664.65
+keys: B                 => 69.
+keys: 117632 A          => 63892.40
+keys: B                 => 70.
+keys: 1234 A            => 0.00

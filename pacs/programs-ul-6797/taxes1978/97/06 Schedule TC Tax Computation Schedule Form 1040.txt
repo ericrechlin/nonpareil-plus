@@ -1,0 +1,145 @@
+model: 97
+title: Schedule TC Tax Computation Schedule Form 1040
+source: HP-67/97 Users' Library Solutions: 1978 Taxes, program 6 (book pages 31-35; PDF pages 37-41); key codes are HP-97 (the form reads "97 Program Listing")
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: 1977 tax law (the book says its tables and calculations apply equally to 1978 returns); obsolete today.
+001  *LBL A  21 11
+002  STO 2  35 02
+003  RTN  24
+004  *LBL B  21 12
+005  STO 1  35 01
+006  RTN  24
+007  *LBL C  21 13
+008  STO 4  35 04
+009  RTN  24
+010  *LBL 0  21 00
+011  ISZ I  16 26 46
+012  DSP 0  -63 00
+013  RCL I  36 46
+014  PRTX  -14
+015  DSP 2  -63 02
+016  RTN  24
+017  *LBL E  21 15
+018  0  00
+019  STO I  35 46
+020  GSB 0  23 00
+021  RCL 1  36 01
+022  PRTX  -14
+023  GSB 0  23 00
+024  RCL 2  36 02
+025  7  07
+026  5  05
+027  0  00
+028  ×  -35
+029  PRTX  -14
+030  GSB 0  23 00
+031  R↓  -31
+032  RCL 1  36 01
+033  x≷y  -41
+034  -  -45
+035  STO 3  35 03
+036  PRTX  -14
+037  GSB 0  23 00
+038  RCL 4  36 04
+039  PRTX  -14
+040  GSB 0  23 00
+041  RCL 2  36 02
+042  3  03
+043  5  05
+044  ×  -35
+045  PRTX  -14
+046  STO 0  35 00
+047  RCL 5  36 05
+048  3  03
+049  x=y?  16 -33
+050  GTO 3  22 03
+051  GSB 0  23 00
+052  RCL 3  36 03
+053  PRTX  -14
+054  GSB 0  23 00
+055  RCL 5  36 05
+056  2  02
+057  x=y?  16 -33
+058  GTO 2  22 02
+059  RCL 5  36 05
+060  5  05
+061  x=y?  16 -33
+062  GTO 2  22 02
+063  2  02
+064  2  02
+065  0  00
+066  0  00
+067  PRTX  -14
+068  STO 6  35 06
+069  *LBL 4  21 04
+070  GSB 0  23 00
+071  RCL 3  36 03
+072  RCL 6  36 06
+073  -  -45
+074  PRTX  -14
+075  GSB 0  23 00
+076  R↓  -31
+077  2  02
+078  %  55
+079  STO 9  35 09
+080  1  01
+081  8  08
+082  0  00
+083  x>y?  16 -34
+084  GTO 1  22 01
+085  PRTX  -14
+086  *LBL 5  21 05
+087  GSB 0  23 00
+088  R↓  -31
+089  RCL 0  36 00
+090  x>y?  16 -34
+091  GTO 6  22 06
+092  R↓  -31
+093  PRTX  -14
+094  *LBL 7  21 07
+095  ST- 4  35 -45 04
+096  GSB 0  23 00
+097  RCL 4  36 04
+098  x≠0?  16 -42
+099  GTO 8  22 08
+100  0  00
+101  PRTX  -14
+102  RTN  24
+103  *LBL 8  21 08
+104  PRTX  -14
+105  RTN  24
+106  *LBL 6  21 06
+107  RCL 0  36 00
+108  PRTX  -14
+109  GTO 7  22 07
+110  RTN  24
+111  *LBL 1  21 01
+112  RCL 9  36 09
+113  PRTX  -14
+114  GTO 5  22 05
+115  RTN  24
+116  *LBL 2  21 02
+117  3  03
+118  2  02
+119  0  00
+120  0  00
+121  PRTX  -14
+122  STO 6  35 06
+123  GTO 4  22 04
+124  RTN  24
+125  *LBL a  21 16 11
+126  STO 5  35 05
+127  RTN  24
+128  *LBL 3  21 03
+129  9  09
+130  STO I  35 46
+131  GSB 0  23 00
+132  RCL 0  36 00
+133  PRTX  -14
+134  GSB 0  23 00
+135  RCL 4  36 04
+136  RCL 0  36 00
+137  -  -45
+138  PRTX  -14
+139  RTN  24
+140  R/S  51

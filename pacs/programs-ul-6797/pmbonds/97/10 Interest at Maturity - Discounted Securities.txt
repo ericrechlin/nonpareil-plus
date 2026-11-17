@@ -1,0 +1,172 @@
+model: 97
+title: Interest at Maturity/Discounted Securities
+source: HP-67/97 Users' Library Solutions: Portfolio Management/Bonds and Notes, program 10 "Interest at Maturity/Discounted Securities" (book pages 57-62; PDF pages 61-66); key codes are HP-97 (the form reads "97 Program Listing I"; a printed tape listing)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# Note: interest at maturity: DIM ENTER DSM A, basis (360 or 365) B, coupon rate C, then
+# the yield D or the price E, and D or E for the other. Discounted securities: DSM f A,
+# then the discount rate f B, the yield f d (f D) or the price f e (f E); f d / f e alone
+# give the yield / price. A value keyed before D, E, f D or f E is stored (flag 3).
+001  *LBLA  21 11
+002  STOA  35 11
+003  X⇄Y  -41
+004  STO9  35 09
+005  X⇄Y  -41
+006  RTN  24
+007  *LBLB  21 12
+008  STOB  35 12
+009  EEX  -23
+010  2  02
+011  STO8  35 08
+012  X⇄Y  -41
+013  RTN  24
+014  *LBLC  21 13
+015  STOC  35 13
+016  RTN  24
+017  *LBLD  21 14
+018  STOD  35 14
+019  F3?  16 23 03
+020  RTN  24
+021  RCL9  36 09
+022  RCLB  36 12
+023  ÷  -24
+024  RCLC  36 13
+025  ×  -35
+026  RCL8  36 08
+027  +  -55
+028  RCL9  36 09
+029  RCLA  36 11
+030  -  -45
+031  RCLB  36 12
+032  ÷  -24
+033  RCLC  36 13
+034  ×  -35
+035  RCLE  36 15
+036  +  -55
+037  ÷  -24
+038  1  01
+039  -  -45
+040  RCLB  36 12
+041  ×  -35
+042  RCLA  36 11
+043  ÷  -24
+044  RCL8  36 08
+045  ×  -35
+046  STOD  35 14
+047  RTN  24
+048  *LBLE  21 15
+049  STOE  35 15
+050  F3?  16 23 03
+051  RTN  24
+052  RCL9  36 09
+053  RCLB  36 12
+054  ÷  -24
+055  RCLC  36 13
+056  ×  -35
+057  RCL8  36 08
+058  ÷  -24
+059  1  01
+060  +  -55
+061  RCLA  36 11
+062  RCLB  36 12
+063  ÷  -24
+064  RCLD  36 14
+065  ×  -35
+066  RCL8  36 08
+067  ÷  -24
+068  1  01
+069  +  -55
+070  ÷  -24
+071  RCL9  36 09
+072  RCLA  36 11
+073  -  -45
+074  RCLB  36 12
+075  ÷  -24
+076  RCLC  36 13
+077  ×  -35
+078  RCL8  36 08
+079  ÷  -24
+080  -  -45
+081  EEX  -23
+082  2  02
+083  ×  -35
+084  STOE  35 15
+085  RTN  24
+086  *LBLa  21 16 11
+087  STOA  35 11
+088  CF1  16 22 01
+089  RTN  24
+090  *LBLb  21 16 12
+091  SF1  16 21 01
+092  STOI  35 46
+093  RCLA  36 11
+094  ×  -35
+095  3  03
+096  6  06
+097  0  00
+098  ÷  -24
+099  EEX  -23
+100  2  02
+101  X⇄Y  -41
+102  -  -45
+103  STO7  35 07
+104  GSBc  23 16 13
+105  RCLI  36 46
+106  RTN  24
+107  *LBLc  21 16 13
+108  EEX  -23
+109  2  02
+110  X⇄Y  -41
+111  -  -45
+112  LSTX  16 -63
+113  ÷  -24
+114  RCLA  36 11
+115  ÷  -24
+116  3  03
+117  .  -62
+118  6  06
+119  EEX  -23
+120  4  04
+121  ×  -35
+122  STOD  35 14
+123  RTN  24
+124  *LBLd  21 16 14
+125  F1?  16 23 01
+126  GTO2  22 02
+127  STOD  35 14
+128  F3?  16 23 03
+129  RTN  24
+130  RCLE  36 15
+131  GSBc  23 16 13
+132  RTN  24
+133  *LBLe  21 16 15
+134  STOE  35 15
+135  F1?  16 23 01
+136  GTO1  22 01
+137  F3?  16 23 03
+138  RTN  24
+139  1  01
+140  RCLD  36 14
+141  EEX  -23
+142  2  02
+143  ÷  -24
+144  RCLA  36 11
+145  ×  -35
+146  3  03
+147  6  06
+148  0  00
+149  ÷  -24
+150  +  -55
+151  EEX  -23
+152  2  02
+153  X⇄Y  -41
+154  ÷  -24
+155  STOE  35 15
+156  RTN  24
+157  *LBL1  21 01
+158  RCL7  36 07
+159  STOE  35 15
+160  RTN  24
+161  *LBL2  21 02
+162  RCLD  36 14
+163  RTN  24
+164  R/S  51

@@ -1,0 +1,77 @@
+model: 97
+title: Reliability: Intra-Class Correlation
+source: HP-67/97 Users' Library Solutions: Reliability/QA, program 1 (book pages 1-4; PDF pages 5-8); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+001  *LBLA  21 11
+002  ST+7  35 -55 07
+003  X²  53
+004  ST+2  35 -55 02
+005  RCL8  36 08
+006  1  01
+007  +  -55
+008  STO8  35 08
+009  RTN  24
+010  *LBLB  21 12
+011  RCL7  36 07
+012  ST+1  35 -55 01
+013  X²  53
+014  RCL8  36 08
+015  ÷  -24
+016  ST+3  35 -55 03
+017  LSTX  16 -63
+018  ST+4  35 -55 04
+019  X²  53
+020  ST+5  35 -55 05
+021  1  01
+022  ST+6  35 -55 06
+023  CLX  -51
+024  STO7  35 07
+025  STO8  35 08
+026  RTN  24
+027  *LBLC  21 13
+028  RCL3  36 03
+029  RCL1  36 01
+030  X²  53
+031  RCL4  36 04
+032  ÷  -24
+033  -  -45
+034  RCL6  36 06
+035  1  01
+036  -  -45
+037  ÷  -24
+038  STO7  35 07
+039  RCL2  36 02
+040  RCL3  36 03
+041  -  -45
+042  RCL4  36 04
+043  RCL6  36 06
+044  -  -45
+045  ÷  -24
+046  STO8  35 08
+047  RCL6  36 06
+048  1  01
+049  -  -45
+050  1/X  52
+051  RCL4  36 04
+052  RCL5  36 05
+053  RCL4  36 04
+054  ÷  -24
+055  -  -45
+056  ×  -35
+057  STO9  35 09
+058  RCL7  36 07
+059  RCL8  36 08
+060  -  -45
+061  RCL7  36 07
+062  RCL9  36 09
+063  1  01
+064  -  -45
+065  RCL8  36 08
+066  ×  -35
+067  +  -55
+068  ÷  -24
+069  R/S  51
+070  RCL7  36 07
+071  RCL8  36 08
+072  ÷  -24
+073  R/S  51

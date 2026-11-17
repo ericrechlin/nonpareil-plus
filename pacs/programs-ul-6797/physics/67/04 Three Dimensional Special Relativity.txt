@@ -1,0 +1,167 @@
+model: 67
+title: Three Dimensional Special Relativity
+source: HP-67/97 Users' Library Solutions: Physics, program 4 (book pages 17-21; PDF pages 21-25), listing book pages 20-21 (PDF 24-25); key codes are HP-67 (the form reads "67 Program Listing I/II")
+# SET STATUS: flags 0-3 off, FIX 2 (no angle mode marked).
+# Note: E sets the number of space dimensions N (1, 2 or 3; N = 3 when flags 0 and 1 are clear, as at power-on). A takes beta (bx ENTER by ENTER bz A for N = 3), shows |beta| (-x-: printed on the 97, a pause on the 67) and then gamma; B takes x' (x ENTER y ENTER z ENTER ct B); C shows ct, z, y (-x-) and then x of the event in the other frame; D shows c delta-tau (negative for a spacelike interval); f a takes gamma and shows beta.
+001  LBL D  31 25 14
+002  RCL 6  34 06
+003  F? 0  35 71 00
+004  GTO 4  22 04
+005  RCL 4  34 04
+006  R→P  32 72
+007  F? 1  35 71 01
+008  GTO 4  22 04
+009  RCL 5  34 05
+010  R→P  32 72
+011  LBL 4  31 25 04
+012  x²  32 54
+013  RCL 7  34 07
+014  x²  32 54
+015  -  51
+016  CHS  42
+017  x<0  31 71
+018  SF 0  35 51 02  # KEY ENTRY as printed; the code 35 51 02 is SF 2, which step 021 (F? 2, "- for spacelike") tests and clears; SF 0 would set N = 1
+019  ABS  35 64
+020  √x  31 54
+021  F? 2  35 71 02
+022  CHS  42
+023  RTN  35 22
+024  LBL a  32 25 11
+025  STO B  33 12
+026  x²  32 54
+027  1/x  35 62
+028  1  01
+029  -  51
+030  CHS  42
+031  √x  31 54
+032  STO A  33 11
+033  RTN  35 22
+034  LBL e  32 25 15
+035  RCL 6  34 06
+036  RCL 3  34 03
+037  ×  71
+038  F0?  35 71 00
+039  RTN  35 22
+040  RCL 1  34 01
+041  RCL 4  34 04
+042  ×  71
+043  +  61
+044  F? 1  35 71 01
+045  RTN  35 22
+046  RCL 2  34 02
+047  RCL 5  34 05
+048  ×  71
+049  +  61
+050  RTN  35 22
+051  LBL A  31 25 11
+052  STO 3  33 03
+053  F? 0  35 71 00
+054  GTO 6  22 06
+055  x≷y  35 52
+056  R→P  32 72
+057  LST x  35 82
+058  STO 1  33 01
+059  x≷y  35 52
+060  F? 1  35 71 01
+061  GTO 6  22 06
+062  R↑  35 54
+063  STO 2  33 02
+064  R→P  32 72
+065  LBL 6  31 25 06
+066  STO A  33 11
+067  COS⁻¹  32 63
+068  SIN  31 62
+069  1/x  35 62
+070  STO B  33 12
+071  RCL A  34 11
+072  -x-  31 84
+073  x≷y  35 52
+074  RTN  35 22
+075  LBL B  31 25 12
+076  STO 7  33 07
+077  R↓  35 53
+078  STO 6  33 06
+079  R↓  35 53
+080  STO 4  33 04
+081  R↓  35 53
+082  STO 5  33 05
+083  RTN  35 22
+084  LBL C  31 25 13
+085  GSB e  32 22 15
+086  RCL A  34 11
+087  x²  32 54
+088  ÷  81
+089  RCL B  34 12
+090  1  01
+091  -  51
+092  ×  71
+093  RCL B  34 12
+094  RCL 7  34 07
+095  ×  71
+096  +  61
+097  STO C  33 13
+098  3  03
+099  STO 0  33 00
+100  ST I  35 33
+101  LBL 0  31 25 00
+102  RCL 0  34 00
+103  ST I  35 33
+104  RCL C  34 13
+105  RCL (i)  34 24
+106  ×  71
+107  RC I  35 34
+108  3  03
+109  +  61
+110  ST I  35 33
+111  CLx  44
+112  RCL (i)  34 24
+113  +  61
+114  P≷S  31 42
+115  STO (i)  33 24
+116  P≷S  31 42
+117  2  02
+118  F? 0  35 71 00
+119  STO - 0  33 51 00
+120  .  83
+121  5  05
+122  F? 1  35 71 01
+123  STO - 0  33 51 00
+124  0  00
+125  ST I  35 33
+126  DSZ (i)  32 33
+127  GTO 0  22 00
+128  RCL 7  34 07
+129  GSB e  32 22 15
+130  +  61
+131  RCL B  34 12
+132  ×  71
+133  P≷S  31 42
+134  STO 7  33 07
+135  -x-  31 84
+136  RCL 6  34 06
+137  -x-  31 84
+138  F? 0  35 71 00
+139  GTO 5  22 05
+140  RCL 4  34 04
+141  -x-  31 84
+142  F? 1  35 71 01
+143  GTO 5  22 05
+144  RCL 5  34 05
+145  LBL 5  31 25 05
+146  P≷S  31 42
+147  RTN  35 22
+148  LBL E  31 25 15
+149  ST I  35 33
+150  GTO (i)  22 24
+151  LBL 1  31 25 01
+152  CF 1  35 61 01
+153  SF 0  35 51 00
+154  RTN  35 22
+155  LBL 2  31 25 02
+156  CF 0  35 61 00
+157  SF 1  35 51 01
+158  RTN  35 22
+159  LBL 3  31 25 03
+160  CF 0  35 61 00
+161  CF 1  35 61 01
+162  RTN  35 22

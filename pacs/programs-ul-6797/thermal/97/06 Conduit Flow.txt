@@ -1,0 +1,198 @@
+model: 97
+title: Conduit Flow
+source: HP-67/97 Users' Library Solutions: Thermal and Transport Sciences, program 6 (book pages 34-40; PDF pages 38-44); key codes are HP-97 (the forms read "97 Program Listing I" and "II"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, ENG, n = 2.
+# Note: f a stores the viscosity mu, f b the kinematic viscosity nu (f a sets the divide-by-rho flag, flag 2); f c rho, f d epsilon, A length L, B diameter D, C total fitting coefficient KT. D stores or calculates the velocity, E (or f e, in psi) the pressure drop; R↓ then shows Re and f. Solving for v takes several minutes. The program is on both sides of one card.
+001  *LBL a  21 16 11
+002  SF 2  16 21 02
+003  GTO 0  22 00
+004  *LBL b  21 16 12
+005  CF 2  16 22 02
+006  *LBL 0  21 00
+007  STO 9  35 09
+008  GTO 0  22 00
+009  *LBL c  21 16 13
+010  STO A  35 11
+011  GTO 0  22 00
+012  *LBL d  21 16 14
+013  STO E  35 15
+014  GTO 0  22 00
+015  *LBL A  21 11
+016  STO 3  35 03
+017  GTO 0  22 00
+018  *LBL B  21 12
+019  STO D  35 14
+020  GTO 0  22 00
+021  *LBL C  21 13
+022  4  04
+023  ÷  -24
+024  STO 8  35 08
+025  *LBL 0  21 00
+026  CF 3  16 22 03
+027  RTN  24
+028  *LBL e  21 16 15
+029  4  04
+030  6  06
+031  3  03
+032  2  02
+033  ×  -35
+034  STO 4  35 04
+035  F3 ?  16 23 03
+036  RTN  24
+037  GSB E  23 15
+038  4  04
+039  6  06
+040  3  03
+041  2  02
+042  ÷  -24
+043  RTN  24
+044  *LBL E  21 15
+045  STO 4  35 04
+046  F3 ?  16 23 03
+047  RTN  24
+048  CF 0  16 22 00
+049  GSB 9  23 09
+050  RCL 2  36 02
+051  x²  53
+052  ×  -35
+053  RCL A  36 11
+054  ×  -35
+055  STO 4  35 04
+056  RCL 5  36 05
+057  1/x  52
+058  x²  53
+059  RCL 1  36 01
+060  RCL 4  36 04
+061  RTN  24
+062  *LBL D  21 14
+063  STO 2  35 02
+064  F3 ?  16 23 03
+065  RTN  24
+066  SF 0  16 21 00
+067  GSB 9  23 09
+068  *LBL 3  21 03
+069  RND  16 24
+070  STO 0  35 00
+071  GSB 8  23 08
+072  RND  16 24
+073  RCL 0  36 00
+074  X⇄Y  -41
+075  X≠Y ?  16 -32
+076  GTO 3  22 03
+077  RCL 5  36 05
+078  1/x  52
+079  x²  53
+080  RCL 1  36 01
+081  RCL 2  36 02
+082  RTN  24
+083  *LBL 9  21 09
+084  RCL A  36 11
+085  F2 ?  16 23 02
+086  ST÷9  35 -24 09
+087  RCL D  36 14
+088  RCL E  36 15
+089  ÷  -24
+090  STO 6  35 06
+091  LN  32
+092  1  01
+093  .  -62
+094  7  07
+095  3  03
+096  7  07
+097  STO 7  35 07
+098  ×  -35
+099  2  02
+100  .  -62
+101  2  02
+102  8  08
+103  +  -55
+104  STO C  35 13
+105  STO 5  35 05
+106  F0 ?  16 23 00
+107  GTO 7  22 07
+108  *LBL 8  21 08
+109  1  01
+110  6  06
+111  RCL 2  36 02
+112  RCL D  36 14
+113  ×  -35
+114  RCL 9  36 09
+115  ÷  -24
+116  STO 1  35 01
+117  2  02
+118  3  03
+119  0  00
+120  0  00
+121  X≤Y ?  16 -35
+122  GTO 2  22 02
+123  R↓  -31
+124  ÷  -24
+125  √x  54
+126  1/x  52
+127  GTO 7  22 07
+128  *LBL 2  21 02
+129  RCL C  36 13
+130  RCL 5  36 05
+131  -  -45
+132  4  04
+133  .  -62
+134  6  06
+135  7  07
+136  RCL 6  36 06
+137  ×  -35
+138  RCL 1  36 01
+139  ÷  -24
+140  RCL 5  36 05
+141  ×  -35
+142  1  01
+143  +  -55
+144  STO B  35 12
+145  LN  32
+146  RCL 7  36 07
+147  ×  -35
+148  -  -45
+149  RCL B  36 12
+150  1/x  52
+151  CHS  -22
+152  1  01
+153  +  -55
+154  RCL 7  36 07
+155  ×  -35
+156  RCL 5  36 05
+157  ÷  -24
+158  1  01
+159  +  -55
+160  ÷  -24
+161  ST+5  35 -55 05
+162  RCL 5  36 05
+163  ÷  -24
+164  ABS  16 31
+165  EEX  -23
+166  CHS  -22
+167  3  03
+168  X≤Y ?  16 -35
+169  GTO 2  22 02
+170  *LBL 7  21 07
+171  RCL 5  36 05
+172  1/x  52
+173  x²  53
+174  RCL 3  36 03
+175  ×  -35
+176  RCL D  36 14
+177  ÷  -24
+178  RCL 8  36 08
+179  +  -55
+180  2  02
+181  ×  -35
+182  RCL 4  36 04
+183  RCL A  36 11
+184  ÷  -24
+185  X⇄Y  -41
+186  F0 ?  16 23 00
+187  GTO 0  22 00
+188  RTN  24
+189  *LBL 0  21 00
+190  ÷  -24
+191  √x  54
+192  STO 2  35 02
+193  RTN  24

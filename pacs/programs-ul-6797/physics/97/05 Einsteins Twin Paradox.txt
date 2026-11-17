@@ -1,0 +1,106 @@
+model: 97
+title: Einsteins Twin Paradox
+source: HP-67/97 Users' Library Solutions: Physics, program 5 (book pages 22-26; PDF pages 26-30); key codes are HP-97 (the form reads "97 Program Listing I")
+# SET STATUS: flags 0-3 off, DEG, SCI 9.
+001  *LBLA  21 11
+002  CLRG  16 -53
+003  SCI  -12
+004  DSP9  -63 09
+005  CLX  -51
+006  3  03
+007  6  06
+008  0  00
+009  0  00
+010  STO0  35 00
+011  2  02
+012  4  04
+013  STO1  35 01
+014  3  03
+015  6  06
+016  5  05
+017  .  -62
+018  2  02
+019  5  05
+020  STO2  35 02
+021  3  03
+022  EEX  -23
+023  8  08  # KEY ENTRY: an 8 written over a 2; code 08
+024  X²  53  # KEY ENTRY written "X" with a faint exponent; code 53 is x²
+025  STOA  35 11
+026  RTN  24
+027  *LBLB  21 12
+028  X²  53
+029  STOB  35 12
+030  RTN  24
+031  *LBLC  21 13
+032  RCL0  36 00
+033  ×  -35  # the form writes × as "x"
+034  RCL1  36 01
+035  ×  -35  # the form writes × as "x"
+036  RCL2  36 02
+037  ×  -35  # the form writes × as "x"
+038  STOC  35 13
+039  RTN  24
+040  *LBLc  21 16 13
+041  RCLC  36 13
+042  GSB0  23 00
+043  ×  -35  # the form writes × as "x"
+044  RCL0  36 00
+045  ÷  -24
+046  RCL1  36 01
+047  ÷  -24
+048  RCL2  36 02
+049  ÷  -24
+050  STO3  35 03
+051  PSE  16 51
+052  SPC  16 -11
+053  PRTX  -14
+054  RTN  24
+055  *LBLD  21 14
+056  RCL0  36 00
+057  ×  -35  # the form writes × as "x"
+058  RCL1  36 01
+059  ×  -35  # the form writes × as "x"
+060  RCL2  36 02
+061  ×  -35  # the form writes × as "x"
+062  STOD  35 14
+063  RTN  24
+064  *LBLd  21 16 14
+065  RCLD  36 14
+066  GSB0  23 00
+067  ÷  -24
+068  RCL0  36 00
+069  ÷  -24
+070  RCL1  36 01
+071  ÷  -24
+072  RCL2  36 02
+073  ÷  -24
+074  STO4  35 04
+075  PSE  16 51
+076  SPC  16 -11
+077  PRTX  -14
+078  RTN  24
+079  *LBL0  21 00
+080  RCLB  36 12
+081  RCLA  36 11
+082  ÷  -24
+083  CHS  -22
+084  1  01
+085  +  -55
+086  √X  54
+087  RTN  24
+088  *LBLE  21 15
+089  RCL4  36 04
+090  +  -55
+091  PSE  16 51
+092  SPC  16 -11
+093  PRTX  -14
+094  RTN  24
+095  *LBLe  21 16 15
+096  RCL3  36 03
+097  +  -55
+098  PSE  16 51
+099  SPC  16 -11
+100  PRTX  -14
+101  RTN  24
+102  R/S  51  # printed on the row after 101 without a step number

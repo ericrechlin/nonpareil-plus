@@ -1,0 +1,182 @@
+model: 97
+title: Parallel and Counter Flow Heat Exchangers (card 2 side 2, cross-flow)
+source: HP-67/97 Users' Library Solutions: Thermal and Transport Sciences, program 7 (book pages 41-51; PDF pages 45-55); key codes are HP-97 (the forms read "97 Program Listing I" and "II"; the listing is an HP-97 printer tape); card 2 side 2 (listing page 51, book page 51)
+# SET STATUS: flags 0-3 off, DEG, FIX 2 (the form's SET STATUS is blank on card 2).
+# Note: a two-card program with four segments (the book: card 1 side 1 = controller, steps 001-104; card 1 side 2 = parallel and counter flow, steps 113-209; card 2 side 1 = parallel-counter-flow, steps 113-174; card 2 side 2 = cross-flow, steps 113-173). Each slave segment is read over steps 113 onward and the controller (card 1 side 1) stays in memory.
+# Note: this listing is the memory image with the controller (steps 001-104) and the slave segment as printed. Steps 105-112 are not printed on the form (blank rows); they are keyed here as R/S (code 84 on the 67, 51 on the 97), the content of unprogrammed memory, so that the segment's steps keep the printed numbers 113 onward.
+# Note: f a stores Tcin and then f b Cc (m_c ENTER cpc f b), f c Thin, f d Ch; f e toggles counter-flow (1.00) / parallel-flow (0.00); E: effectiveness from Tho; A: AU from effectiveness; B: q from AU; C: Tco from q; D: Tho from Tco.
+# Note: card 2 side 2 (cross-flow, both fluids unmixed) is read over steps 113 onward; its FIX 0 (step 114) is in the printed listing; the SET STATUS on that form is blank.
+# Note: solving for AU by cross-flow takes a long time (iterative).
+001  *LBL a  21 16 11
+002  STO 2  35 02
+003  RTN  24
+004  *LBL b  21 16 12
+005  ×  -35
+006  STO 3  35 03
+007  RTN  24
+008  *LBL c  21 16 13
+009  STO 1  35 01
+010  RTN  24
+011  *LBL d  21 16 14
+012  ×  -35
+013  STO 4  35 04
+014  RTN  24
+015  *LBL e  21 16 15
+016  F1 ?  16 23 01
+017  GTO 0  22 00
+018  0  00
+019  SF 1  16 21 01
+020  RTN  24
+021  *LBL 0  21 00
+022  1  01
+023  CF 1  16 22 01
+024  RTN  24
+025  *LBL A  21 11
+026  STO 5  35 05
+027  GSB 1  23 01
+028  GSB 0  23 00
+029  STO 8  35 08
+030  RTN  24
+031  *LBL B  21 12
+032  STO 8  35 08
+033  GSB 1  23 01
+034  GSB 2  23 02
+035  RCL 7  36 07
+036  ×  -35
+037  RCL 1  36 01
+038  RCL 2  36 02
+039  -  -45
+040  ×  -35
+041  STO 6  35 06
+042  RTN  24
+043  *LBL C  21 13
+044  STO 6  35 06
+045  RCL 3  36 03
+046  ÷  -24
+047  RCL 2  36 02
+048  +  -55
+049  RTN  24
+050  *LBL D  21 14
+051  RCL 2  36 02
+052  -  -45
+053  RCL 3  36 03
+054  ×  -35
+055  RCL 4  36 04
+056  ÷  -24
+057  RCL 1  36 01
+058  -  -45
+059  CHS  -22
+060  RTN  24
+061  *LBL E  21 15
+062  STO 5  35 05
+063  GSB 1  23 01
+064  RCL 4  36 04
+065  RCL 7  36 07
+066  ÷  -24
+067  RCL 1  36 01
+068  RCL 5  36 05
+069  -  -45
+070  ×  -35
+071  RCL 1  36 01
+072  RCL 2  36 02
+073  -  -45
+074  ÷  -24
+075  STO 5  35 05
+076  RTN  24
+077  *LBL 0  21 00
+078  X≠0 ?  16 -42
+079  GTO 0  22 00
+080  1  01
+081  RCL 5  36 05
+082  -  -45
+083  LN  32
+084  CHS  -22
+085  RTN  24
+086  *LBL 2  21 02
+087  X≠0 ?  16 -42
+088  GTO 2  22 02
+089  1  01
+090  RCL 8  36 08
+091  CHS  -22
+092  eˣ  33
+093  -  -45
+094  RTN  24
+095  *LBL 1  21 01
+096  RCL 3  36 03
+097  RCL 4  36 04
+098  X>Y ?  16 -34
+099  X⇄Y  -41
+100  STO 7  35 07
+101  X⇄Y  -41
+102  ÷  -24
+103  STO 0  35 00
+104  RTN  24
+105  R/S  51   # step not printed (blank row on the form): unprogrammed memory is R/S
+106  R/S  51   # step not printed (blank row on the form): unprogrammed memory is R/S
+107  R/S  51   # step not printed (blank row on the form): unprogrammed memory is R/S
+108  R/S  51   # step not printed (blank row on the form): unprogrammed memory is R/S
+109  R/S  51   # step not printed (blank row on the form): unprogrammed memory is R/S
+110  R/S  51   # step not printed (blank row on the form): unprogrammed memory is R/S
+111  R/S  51   # step not printed (blank row on the form): unprogrammed memory is R/S
+112  R/S  51   # step not printed (blank row on the form): unprogrammed memory is R/S
+113  *LBL 0  21 00
+114  FIX  -11
+115  0  00
+116  STO A  35 11
+117  1  01
+118  RCL 5  36 05
+119  CHS  -22
+120  STO D  35 14
+121  +  -55
+122  LN  32
+123  CHS  -22
+124  STO 8  35 08
+125  *LBL 6  21 06
+126  RCL 8  36 08
+127  GSB 2  23 02
+128  RCL 5  36 05
+129  -  -45
+130  STO B  35 12
+131  RCL A  36 11
+132  RCL 8  36 08
+133  STO A  35 11
+134  -  -45
+135  RCL D  36 14
+136  RCL B  36 12
+137  STO D  35 14
+138  -  -45
+139  ÷  -24
+140  ×  -35
+141  ST- 8  35 -45 08
+142  RCL 8  36 08
+143  ÷  -24
+144  RND  16 24
+145  X≠0 ?  16 -42
+146  GTO 6  22 06
+147  RCL 8  36 08
+148  RTN  24
+149  *LBL 2  21 02
+150  RCL 8  36 08
+151  RCL 7  36 07
+152  ÷  -24
+153  ENT↑  -21
+154  ENT↑  -21
+155  .  -62
+156  2  02
+157  2  02
+158  yˣ  31
+159  RCL 0  36 00
+160  ÷  -24
+161  ÷  -24
+162  LST X  16 -63
+163  X⇄Y  -41
+164  CHS  -22
+165  eˣ  33
+166  1  01
+167  -  -45
+168  ×  -35
+169  eˣ  33
+170  CHS  -22
+171  1  01
+172  +  -55
+173  RTN  24

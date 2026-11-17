@@ -1,0 +1,126 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Taxes, pages 53-55 (PDF pages 59-61), sample problems 1d, 2c, 3, 4 and 1a-1c; the display and tape values of page 54-55
+# Run from power-on. Problem 1d first (the instructions' own column, page 54, starts with 0.00 in the display: nothing stored yet),
+# then 2c (after 1d, with the stored data), the Schedule G line output of 2c (page 55), problem 4 (general tax routine E),
+# and last the other first-problem cases (1a: income averaging not applicable, the display is all 9s; 1b; 1c).
+# Page 54 prints the tax and rate for 2c as "1,380" (the cell is cut off); the tape shows 0.22, so 1380.22 is keyed.
+# 1d) taxable income 40,000, base period 8,000 7,000 6,000 4,500: 8,014.80
+keys: 40000 A        => 0.00
+keys: 8000 R/S        => 0.00
+keys: 7000 R/S        => 0.00
+keys: 6000 R/S        => 0.00
+keys: 4500 R/S        => 17192.00
+keys: 15200 R/S        => 1.00
+keys: 2260.25 R/S        => 11490.00
+keys: 11200 R/S        => 1.00
+keys: 1380.22 R/S        => 8014.80
+# 2c) 20,000 with the stored base period, the stored rate on tape (0.25) is wrong for 13,192: corrected 11,200 / 1380.22; then the stored rate fits: 3,316.00
+keys: 20000 A        => 8000.00
+keys: R/S        => 7000.00
+keys: R/S        => 6000.00
+keys: R/S        => 4500.00
+keys: R/S        => 13192.00
+keys: 11200 R/S        => 1.00
+keys: 1380.22 R/S        => 11490.00
+keys: R/S        => 3316.00
+# 3) the line entries for Schedule G (page 55); the 97's tape also carries the keys' echoes before them
+keys: D
+wait: 3
+print: 40000.00 GSBA
+print: 8000.00 R/S
+print: 7000.00 R/S
+print: 6000.00 R/S
+print: 4500.00 R/S
+print: 0.00 ***
+print: 15200.00 R/S
+print: 2260.25 R/S
+print: 0.00 ***
+print: 11200.00 R/S
+print: 1380.22 R/S
+print: 20000.00 GSBA
+print: R/S
+print: R/S
+print: R/S
+print: R/S
+print: 0.25 ***
+print: 11200.00 R/S
+print: 1380.22 R/S
+print: 0.22 ***
+print: R/S
+print: GSBD
+print: 1. ***
+print: 8000.00 ***
+print: 7000.00 ***
+print: 6000.00 ***
+print: 4500.00 ***
+print: 3. ***
+print: 3200.00 ***
+print: 3200.00 ***
+print: 3200.00 ***
+print: 3200.00 ***
+print: 4. ***
+print: 11200.00 ***
+print: 10200.00 ***
+print: 9200.00 ***
+print: 7700.00 ***
+print: 5. ***
+print: 20000.00 ***
+print: 7. ***
+print: 20000.00 ***
+print: 9. ***
+print: 20000.00 ***
+print: 10. ***
+print: 11490.00 ***
+print: 11. ***
+print: 8510.00 ***
+print: 12. ***
+print: 11490.00 ***
+print: 13. ***
+print: 1702.00 ***
+print: 14. ***
+print: 13192.00 ***
+print: 15. ***
+print: 13192.00 ***
+print: 16. ***
+print: 1818.24 ***
+print: 17. ***
+print: 1818.24 ***
+print: 18. ***
+print: 1443.80 ***
+print: 19. ***
+print: 374.44 ***
+print: 20. ***
+print: 1497.76 ***
+print: 24. ***
+print: 3316.00 ***
+# line 18 reads 1443.80 on the tape (1818.24 - 374.44); the 8 of the scan is faint.
+# 4) the general tax routine: tax on 9,847 (0.22 on tape is wrong for it); bracket 9,200, 1000.19: 1,122.93
+keys: 9847 E        => 9847.00
+keys: 9200 R/S        => 1.00
+keys: 1000.19 R/S        => 1122.93
+# 1a) 10,000 with base period 7,000 5,500 6,000 5,000: income averaging not applicable (display all 9s)
+keys: 10000 A
+keys: 7000 R/S
+keys: 5500 R/S
+keys: 6000 R/S
+keys: 5000 R/S        => 9.999999999 99
+# 1b) 20,000: 3,278.80 (brackets 11,200 / 1380.22 and 9,200 / 1000.19)
+keys: 20000 A
+keys: 7000 R/S
+keys: 5500 R/S
+keys: 6000 R/S
+keys: 5000 R/S        => 12712.00
+keys: 11200 R/S        => 1.00
+keys: 1380.22 R/S        => 10890.00
+keys: 9200 R/S        => 1.00
+keys: 1000.19 R/S        => 3278.80
+# 1c) 20,000 with base period 8,000 7,000 6,000 4,500: 3,316.00
+keys: 20000 A
+keys: 8000 R/S
+keys: 7000 R/S
+keys: 6000 R/S
+keys: 4500 R/S        => 13192.00
+keys: 11200 R/S        => 1.00
+keys: 1380.22 R/S        => 11490.00
+keys: 11200 R/S        => 1.00
+keys: 1380.22 R/S        => 3316.00

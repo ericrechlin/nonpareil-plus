@@ -1,0 +1,98 @@
+model: 97
+title: Account Posting
+source: HP-67/97 Users' Library Solutions: Small Business, program 3 (book pages 15-18; PDF pages 19-22); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing)
+# SET STATUS: the form's set status is not printed; flags 0-3 off, DEG, FIX 2.
+# Note: As printed, A sets DSP 0 (step 006) and nothing resets it on the normal path, so posted amounts print without cents; the register contents keep them (RCL in DSP 2).
+001  CLx  -51
+002  SF 2  16 21 02
+003  GSB d  23 16 14
+004  *LBL A  21 11
+005  STO I  35 46
+006  DSP 0  -63 00
+007  PRTX  -14
+008  GSB 2  23 02
+009  *LBL C  21 13
+010  R/S  51
+011  *LBL E  21 15
+012  PRTX  -14
+013  ST+ i  35 -55 45
+014  GTO C  22 13
+015  *LBL B  21 12
+016  SPC  16 -11
+017  0  00
+018  STO I  35 46
+019  PREG  16 -13
+020  P⇄S  16 -51
+021  PREG  16 -13
+022  P⇄S  16 -51
+023  *LBL d  21 16 14
+024  2  02
+025  4  04
+026  STO I  35 46
+027  RCL i  36 45
+028  ENT↑  -21
+029  *LBL D  21 14
+030  DSZ I  16 25 46
+031  GTO a  22 16 11
+032  RCL i  36 45
+033  +  -55
+034  SPC  16 -11
+035  SPC  16 -11
+036  PRTX  -14
+037  F2?  16 23 02
+038  GTO b  22 16 12
+039  WDTA  16 -61
+040  DSP 5  -63 05
+041  7  07
+042  1  01
+043  0  00
+044  .  -62
+045  7  07
+046  7  07
+047  3  03
+048  4  04
+049  5  05
+050  ENT↑  -21
+051  RTN  24
+052  *LBL a  21 16 11
+053  RCL i  36 45
+054  +  -55
+055  GTO D  22 14
+056  *LBL b  21 16 12
+057  CLx  -51
+058  GTO A  22 11
+059  RTN  24
+060  *LBL 2  21 02
+061  ENT↑  -21
+062  2  02
+063  4  04
+064  X≷Y  -41
+065  X>Y?  16 -34
+066  GTO 1  22 01
+067  X<0?  16 -45
+068  GTO 3  22 03
+069  RTN  24
+070  *LBL 1  21 01
+071  9  09
+072  9  09
+073  9  09
+074  9  09
+075  9  09
+076  9  09
+077  9  09
+078  9  09
+079  EEX  -23
+080  9  09
+081  9  09
+082  DSP 9  -63 09
+083  PRTX  -14
+084  R/S  51
+085  GTO 2  22 02
+086  *LBL 3  21 03
+087  0  00
+088  DSP 9  -63 09
+089  PRTX  -14
+090  R/S  51
+091  DSP 2  -63 02
+092  GTO A  22 11
+093  R/S  51

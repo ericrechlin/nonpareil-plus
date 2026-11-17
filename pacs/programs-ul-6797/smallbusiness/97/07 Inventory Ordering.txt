@@ -1,0 +1,87 @@
+model: 97
+title: Inventory Ordering
+source: HP-67/97 Users' Library Solutions: Small Business, program 7 (book pages 34-37; PDF pages 38-41); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing). Printed title: Inventory Ordering--Demand Average with Order Point Expo. Smoothed MAD & Order Quantity
+# SET STATUS: flags 0-3 off, FIX 2 (the form marks no angle mode).
+001  *LBL e  21 16 15
+002  CLRG  16 -53
+003  P⇄S  16 -51
+004  CLRG  16 -53
+005  CLx  -51
+006  ENT↑  -21
+007  ENT↑  -21
+008  ENT↑  -21
+009  R/S  51
+010  *LBL A  21 11
+011  Σ+  56
+012  R/S  51
+013  *LBL B  21 12
+014  x̄  16 53
+015  CLRG  16 -53
+016  P⇄S  16 -51
+017  CLRG  16 -53
+018  STO I  35 46
+019  R/S  51
+020  *LBL C  21 13
+021  ENT↑  -21
+022  RCL I  36 46
+023  -  -45
+024  ABS  16 31
+025  Σ+  56
+026  R/S  51
+027  *LBL D  21 14
+028  RCLΣ  36 56
+029  P⇄S  16 -51
+030  RCL 9  36 09
+031  P⇄S  16 -51
+032  ÷  -24
+033  STO 1  35 01
+034  RCL I  36 46
+035  STO 2  35 02
+036  RCL 1  36 01
+037  R/S  51
+038  *LBL E  21 15
+039  ENT↑  -21
+040  STO 4  35 04
+041  RCL 2  36 02
+042  -  -45
+043  ABS  16 31
+044  STO 5  35 05
+045  RCL 4  36 04
+046  .  -62
+047  1  01
+048  ×  -35
+049  RCL 2  36 02
+050  .  -62
+051  9  09
+052  ×  -35
+053  +  -55
+054  STO 4  35 04
+055  RCL 5  36 05
+056  .  -62
+057  1  01
+058  ×  -35
+059  RCL 1  36 01
+060  .  -62
+061  9  09
+062  ×  -35
+063  +  -55
+064  STO 5  35 05
+065  RCL 4  36 04
+066  +  -55
+067  STO 6  35 06
+068  RCL 5  36 05
+069  R/S  51
+070  *LBL a  21 16 11
+071  RCL 4  36 04
+072  R/S  51
+073  *LBL b  21 16 12
+074  RCL 6  36 06
+075  R/S  51
+076  *LBL c  21 16 13
+077  RCL 5  36 05
+078  R/S  51
+079  *LBL d  21 16 14
+080  LSTX  16 -63
+081  Σ-  16 56
+082  RTN  24
+083  R/S  51

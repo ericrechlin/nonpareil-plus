@@ -1,0 +1,157 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Taxes, pages 44-47 (PDF pages 50-53), sample problems 1a-d, 2, 3 (the Form 4726 tape of page 47) and 4
+# Data entry: the program asks for each amount in a pause (1.00, 2.00, 3.00 flashing) and takes digits keyed during it. The harness
+# keys too slowly for that, so each pause is stopped (stop:), the amount keyed (the digits set flag 3, as keying during the pause
+# does) and R/S resumes it: the program then goes on exactly as in the book. After the third entry the program stops showing the
+# taxable amount; 8a/8b then take the bracket and the tax on it with the rate on the excess (T.RR) with R/S, as page 45 says.
+# The printed tape's sample tax rate is 0.00 here in FIX 2 where the book's instructions write "0.".
+# Problem 1a) married taxpayer: 31,238.57
+keys: 80000 A
+stop:
+keys: 105000 R/S
+wait: 0.5
+stop:
+keys: 95000 R/S
+wait: 0.5
+stop:
+keys: 9000 R/S           => 80000.00
+keys: 79200 R/S
+keys: 31020.58 R/S
+wait: 2
+keys:                    => 63380.95
+keys: 55200 R/S
+keys: 18060.53 R/S
+wait: 2
+keys:                    => 31238.57
+# Problem 3) the Form 4726 line output for 1a) (page 47)
+keys: D
+wait: 3
+print: 80000.00 GSBA
+print: R/S
+print: 105000.00 R/S
+print: R/S
+print: 95000.00 R/S
+print: R/S
+print: 9000.00 R/S
+print: 0.00 ***
+print: 79200.00 R/S
+print: 31020.58 R/S
+print: 0.00 ***
+print: 55200.00 R/S
+print: 18060.53 R/S
+print: GSBD
+print: 1. ***
+print: 95000.00 ***
+print: 2. ***
+print: 105000.00 ***
+print: 3. ***
+print: 0.90 ***
+print: 4. ***
+print: 80000.00 ***
+print: 5. ***
+print: 72380.95 ***
+print: 6. ***
+print: 9000.00 ***
+print: 7. ***
+print: 63380.95 ***
+print: 8. ***
+print: 55200.00 ***
+print: 9. ***
+print: 8180.95 ***
+print: 10. ***
+print: 4090.48 ***
+print: 11. ***
+print: 31484.00 ***
+print: 12. ***
+print: 22395.90 ***
+print: 13. ***
+print: 9088.10 ***
+print: 14. ***
+print: 18060.00 ***
+print: 15. ***
+print: 31238.57 ***
+# Problem 1b) single taxpayer: 35,672.67 (Schedule X brackets 72,200 and 62,200)
+keys: 80000 B
+stop:
+keys: 105000 R/S
+wait: 0.5
+stop:
+keys: 95000 R/S
+wait: 0.5
+stop:
+keys: 9000 R/S           => 80000.00
+keys: 72200 R/S
+keys: 32790.66 R/S
+wait: 2
+keys:                    => 63380.95
+keys: 62200 R/S
+keys: 26390.64 R/S
+wait: 2
+keys:                    => 35672.67
+# Problem 1c) head of household: 33,781.52 (Schedule Z brackets 78,200 and 54,200)
+keys: 80000 C
+stop:
+keys: 105000 R/S
+wait: 0.5
+stop:
+keys: 95000 R/S
+wait: 0.5
+stop:
+keys: 9000 R/S           => 80000.00
+keys: 78200 R/S
+keys: 33920.62 R/S
+wait: 2
+keys:                    => 63380.95
+keys: 54200 R/S
+keys: 19760.58 R/S
+wait: 2
+keys:                    => 33781.52
+# Problem 1d) estate or trust: 38,556.67 (the estates table, page 44: brackets 80,000 and 60,000)
+keys: 80000 f A
+stop:
+keys: 105000 R/S
+wait: 0.5
+stop:
+keys: 95000 R/S
+wait: 0.5
+stop:
+keys: 9000 R/S           => 80000.00
+keys: 80000 R/S
+keys: 41790.68 R/S
+wait: 2
+keys:                    => 63380.95
+keys: 60000 R/S
+keys: 28790.64 R/S
+wait: 2
+keys:                    => 38556.67
+# Problem 2) the same again with the stored tax rates (step 8 alternate: R/S, R/S)
+keys: 80000 f A
+stop:
+keys: 105000 R/S
+wait: 0.5
+stop:
+keys: 95000 R/S
+wait: 0.5
+stop:
+keys: 9000 R/S           => 80000.00
+keys: R/S
+wait: 2
+keys:                    => 63380.95
+keys: R/S
+wait: 2
+keys:                    => 38556.67
+# Problem 4) earned income 10,000: the maximum tax is not applicable. The book says the display is all 9s (overflow);
+# FAILING: the listing takes LN of a negative number (step 113, X<0? LN) and the calculators show Error.
+keys: 80000 A
+stop:
+keys: 105000 R/S
+wait: 0.5
+stop:
+keys: 10000 R/S
+wait: 0.5
+stop:
+keys: 9000 R/S
+wait: 1
+# Unchecked: the book says an all-9s display for earned income $10,000; X<0? LN reaches LN of a
+# negative and the calculators show Error. Not settled.
+keys:

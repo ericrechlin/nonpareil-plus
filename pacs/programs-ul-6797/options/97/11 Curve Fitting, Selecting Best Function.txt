@@ -1,0 +1,230 @@
+model: 97
+title: Curve Fitting, Selecting Best Function
+source: HP-67/97 Users' Library Solutions: Options/Technical Stock Analysis, program 11 (book pages 51-55; PDF pages 55-59); key codes are HP-97 (typed "97 Program Listing")
+# Note: labels 1, 2, 3 and 4 each appear twice, as printed: a label search runs forward from the current step, so GSB 1-4 in B (steps 027-030) and GSB i (step 033) find the fitting routines at steps 041-130, and GTO i in E (step 198) finds the evaluation routines at steps 199-224. For step 7 of the User Instructions (GTO A, GTO N, R/S) the search from A finds the fitting routine.
+# The typed form writes Σ+ as Σ, x as × and *LBL 6 without its asterisk (step 175, code 21 06).
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+001  *LBLA  21 11
+002  Σ  56  # typed "Σ" as printed; code 56 is Σ+
+003  LSTX  16 -63  # KEY CODE printed "16 63", without the minus of the lower keypad; KEY ENTRY LSTX settles 16 -63
+004  STOA  35 11
+005  LN  32
+006  STOB  35 12
+007  X⇄Y  -41
+008  STOC  35 13
+009  LN  32
+010  STOD  35 14
+011  RCLB  36 12
+012  P⇄S  16 -51
+013  Σ  56  # typed "Σ" as printed; code 56 is Σ+
+014  RCLD  36 14
+015  RCLA  36 11
+016  ×  -35
+017  ST+3  35 -55 03
+018  RCLB  36 12
+019  RCLC  36 13
+020  ×  -35
+021  ST+2  35 -55 02
+022  P⇄S  16 -51
+023  RTN  24
+024  *LBLB  21 12
+025  0  00
+026  STOC  35 13
+027  GSB1  23 01
+028  GSB2  23 02
+029  GSB3  23 03
+030  GSB4  23 04
+031  RCLD  36 14
+032  STOI  35 46
+033  GSBi  23 45
+034  RCLD  36 14
+035  PRTX  -14
+036  RCLA  36 11
+037  PRTX  -14
+038  RCLB  36 12
+039  PRTX  -14
+040  R/S  51
+041  *LBL1  21 01
+042  1  01
+043  8  08
+044  GSB0  23 00
+045  STO3  35 03
+046  1  01
+047  4  04
+048  GSB0  23 00
+049  STO2  35 02
+050  1  01
+051  6  06
+052  GSB0  23 00
+053  STO1  35 01
+054  1  01
+055  5  05
+056  GSB0  23 00
+057  STO0  35 00
+058  1  01
+059  7  07
+060  GSB0  23 00
+061  STOE  35 15
+062  GSBC  23 13
+063  1  01
+064  F2?  16 23 02
+065  STOD  35 14
+066  RTN  24
+067  *LBL2  21 02
+068  SF0  16 21 00
+069  RCL6  36 06
+070  STO1  35 01
+071  RCL7  36 07
+072  STOE  35 15
+073  1  01
+074  3  03
+075  GSB0  23 00
+076  STO3  35 03
+077  1  01
+078  4  04
+079  GSB0  23 00
+080  STO2  35 02
+081  1  01
+082  5  05
+083  GSB0  23 00
+084  STO0  35 00
+085  GSBC  23 13
+086  CF0  16 22 00
+087  2  02
+088  F2?  16 23 02
+089  STOD  35 14
+090  RTN  24
+091  *LBL3  21 03
+092  RCL4  36 04
+093  STO2  35 02
+094  RCL5  36 05
+095  STO0  35 00
+096  1  01
+097  2  02
+098  GSB0  23 00
+099  STO3  35 03
+100  1  01
+101  6  06
+102  GSB0  23 00
+103  STO1  35 01
+104  1  01
+105  7  07
+106  GSB0  23 00
+107  STOE  35 15
+108  GSBC  23 13
+109  3  03
+110  F2?  16 23 02
+111  STOD  35 14
+112  RTN  24
+113  *LBL4  21 04
+114  SF0  16 21 00
+115  RCL8  36 08
+116  STO3  35 03
+117  RCL4  36 04
+118  STO2  35 02
+119  RCL6  36 06
+120  STO1  35 01
+121  RCL5  36 05
+122  STO0  35 00
+123  RCL7  36 07
+124  STOE  35 15
+125  GSBC  23 13
+126  CF0  16 22 00
+127  4  04
+128  F2?  16 23 02
+129  STOD  35 14
+130  RTN  24
+131  *LBLC  21 13
+132  3  03
+133  GSB0  23 00
+134  2  02
+135  GSB0  23 00
+136  1  01
+137  GSB0  23 00
+138  x  -35  # the typed form writes × as x
+139  RCL9  36 09
+140  ÷  -24
+141  -  -45
+142  STOB  35 12
+143  0  00
+144  GSB0  23 00
+145  2  02
+146  GSB0  23 00
+147  x²  53
+148  RCL9  36 09
+149  ÷  -24
+150  -  -45
+151  ÷  -24
+152  RCLB  36 12
+153  x⇄y  -41
+154  STOB  35 12
+155  x⇄y  -41
+156  x  -35  # the typed form writes × as x
+157  2  02
+158  4  04
+159  GSB0  23 00
+160  1  01
+161  GSB0  23 00
+162  x²  53
+163  RCL9  36 09
+164  ÷  -24
+165  -  -45
+166  ÷  -24
+167  F1?  16 23 01
+168  STOC  35 13
+169  RCLC  36 13
+170  x> y?  16 -34
+171  GTO6  22 06
+172  x⇄y  -41
+173  STOC  35 13
+174  SF2  16 21 02
+175  LBL6  21 06  # typed without the asterisk; code 21 06 is *LBL6
+176  1  01
+177  GSB0  23 00
+178  2  02
+179  GSB0  23 00
+180  RCLB  36 12
+181  x  -35  # the typed form writes × as x
+182  -  -45
+183  RCL9  36 09
+184  ÷  -24
+185  F0?  16 23 00
+186  eˣ  33
+187  STOA  35 11
+188  RTN  24
+189  *LBL0  21 00
+190  STOI  35 46
+191  R↓  -31
+192  RCLi  36 45
+193  RTN  24
+194  *LBLE  21 15
+195  RCLD  36 14
+196  STOI  35 46
+197  R↓  -31
+198  GTOi  22 45
+199  *LBL1  21 01
+200  RCLB  36 12
+201  x  -35  # the typed form writes × as x
+202  RCLA  36 11
+203  +  -55
+204  RTN  24
+205  *LBL2  21 02
+206  RCLB  36 12
+207  x  -35  # the typed form writes × as x
+208  eˣ  33
+209  RCLA  36 11
+210  x  -35  # the typed form writes × as x
+211  RTN  24
+212  *LBL3  21 03
+213  LN  32
+214  RCLB  36 12
+215  x  -35  # the typed form writes × as x
+216  RCLA  36 11
+217  +  -55
+218  RTN  24
+219  *LBL4  21 04
+220  RCLB  36 12
+221  yˣ  31
+222  RCLA  36 11
+223  x  -35  # the typed form writes × as x
+224  RTN  24

@@ -1,0 +1,18 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Taxes, pages 37-38 (PDF pages 43-44), sample problems 1 and 2
+# The 67 shows each PRINT x in a pause of about 5 s (the values are the 97 tape of page 38; see the 97 script). After D the
+# program stops with the line counter, 10.00, in the display (not printed in the book): that is what is checked.
+# Problem 1
+keys: 299.98 A
+keys: 99 B
+keys: 10000 C
+keys: 100 D
+wait: 130
+keys:                   => 10.00
+# Problem 2
+keys: 300.01 A
+keys: 400 B
+keys: 20000 C
+keys: 1600 D
+wait: 130
+keys:                   => 10.00

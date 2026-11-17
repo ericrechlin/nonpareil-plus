@@ -1,0 +1,74 @@
+model: 67
+title: Stock Portfolio Beta Coefficient Analysis
+source: HP-67/97 Users' Library Solutions: Portfolio Management/Bonds and Notes, program 3 (book pages 13-16; PDF pages 17-20); key codes are HP-67 (hand-lettered "67 Program Listing I")
+# SET STATUS: flags 0-3 off (angle and display not marked).
+# Note: B, C, D store each stock's price, shares and beta; the products P×S×β are kept two
+# per register (R2-R24: the integer part, then the second one added /10^5 to the fraction,
+# toggled by flag 2), so at most 46 stocks: the 47th stops with Error (g SIN⁻¹ of 25,
+# step 028). A stock worth $100,000 or more must be entered as several issues.
+001  f LBL A  31 25 11
+002  f CL REG  31 43
+003  1  01
+004  h STI  35 33
+005  h CF 2  35 61 02
+006  0  00
+007  h RTN  35 22
+008  f LBL B  31 25 12
+009  STO 0  33 00
+010  h RTN  35 22
+011  f LBL C  31 25 13
+012  RCL 0  34 00
+013  ×  71
+014  STO 0  33 00
+015  STO + 1  33 61 01
+016  h RTN  35 22
+017  f LBL D  31 25 14
+018  RCL 0  34 00
+019  ×  71
+020  STO 0  33 00
+021  h F? 2  35 71 02
+022  GTO 0  22 00
+023  f ISZ  31 34
+024  h RCI  35 34
+025  2  02
+026  5  05
+027  g x=y  32 51
+028  g SIN⁻¹  32 62
+029  RCL 0  34 00
+030  STO (i)  33 24
+031  h SF 2  35 51 02
+032  0  00
+033  h RTN  35 22
+034  f LBL 0  31 25 00
+035  EEX  43
+036  5  05
+037  ÷  81
+038  STO + (i)  33 61 24
+039  0  00
+040  h RTN  35 22
+041  f LBL E  31 25 15
+042  0  00
+043  STO 0  33 00
+044  1  01
+045  h STI  35 33
+046  f LBL 1  31 25 01
+047  f ISZ  31 34
+048  RCL (i)  34 24
+049  f x=0  31 51
+050  GTO 2  22 02
+051  f INT  31 83
+052  RCL 1  34 01
+053  ÷  81
+054  STO + 0  33 61 00
+055  RCL (i)  34 24
+056  g FRAC  32 83
+057  EEX  43
+058  5  05
+059  ×  71
+060  RCL 1  34 01
+061  ÷  81
+062  STO + 0  33 61 00
+063  GTO 1  22 01
+064  f LBL 2  31 25 02
+065  RCL 0  34 00
+066  h RTN  35 22

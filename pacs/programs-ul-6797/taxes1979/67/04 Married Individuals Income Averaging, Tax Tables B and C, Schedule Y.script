@@ -1,0 +1,19 @@
+# copied by tools/ul_6797.py from ../97/04 Married Individuals Income Averaging, Tax Tables B and C, Schedule Y.script
+model: 67
+# (the 97 script without its printer switch and print: lines)
+source: HP-67/97 Users' Library Solutions: 1979 Taxes, pages 22-23 (PDF pages 26-27), example 1 (joint, Schedule G) and example 2 (top bracket rate)
+# The printer is set to MAN so the tape holds only the PRTX output.
+# Example 1 (joint): base period incomes 8000, 7000, 9200, 8200 (1978-1975), 1979 income 40000.
+# The book's lines 12, 13, 14, 15, 16, 17 and 19, 20 and 21, 22, 23, 24, 28, 25 and 26.
+keys: 8000 STO A               => 8000.00
+keys: 7000 STO B               => 7000.00
+keys: 9200 STO C               => 9200.00
+keys: 8200 STO D               => 8200.00
+keys: 40000 A
+wait: 40
+keys:                          => 10226.00
+# Example 2 (joint): 9 exemptions, tax table income 40000, top bracket rate.
+keys: 9 STO E                  => 9.00
+keys: 40000 C
+wait: 10
+keys: E                        => 37.00

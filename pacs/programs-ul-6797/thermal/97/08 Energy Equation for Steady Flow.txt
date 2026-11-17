@@ -1,0 +1,98 @@
+model: 97
+title: Energy Equation for Steady Flow
+source: HP-67/97 Users' Library Solutions: Thermal and Transport Sciences, program 8 (book pages 52-55; PDF pages 56-59); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: f a initializes (CLRG, flag 0 set = input mode). In input mode f b, f c, f d, f e, A, B, C, D, E store P1/W, Z1, V1^2/2g, Hp, P2/W, Z2, V2^2/2g, HT, HL and the program stops at step 091 (R/S, from LBL 9). To find the one unknown term: key 0, f CLF 0 (clear flag 0), then the label key of the unknown; the result is printed.
+# Note: kept as printed: step 020 is GSB 4 where the other input labels have GTO 4, so a program run of f d would go on into LBL e; and step 024 is STO 3 where STO 4 might be expected. Neither is reached in input mode (the program stops at step 091 first) and the book's example does not depend on them.
+001  *LBL a  21 16 11
+002  CLRG  16 -53
+003  SF 0  16 21 00
+004  0  00
+005  RTN  24
+006  *LBL b  21 16 12
+007  STO 1  35 01
+008  GSB 3  23 03
+009  STO 1  35 01
+010  GTO 4  22 04
+011  *LBL c  21 16 13
+012  STO 2  35 02
+013  GSB 3  23 03
+014  STO 2  35 02
+015  GTO 4  22 04
+016  *LBL d  21 16 14
+017  STO 3  35 03
+018  GSB 3  23 03
+019  STO 3  35 03
+020  GSB 4  23 04
+021  *LBL e  21 16 15
+022  STO 4  35 04
+023  GSB 3  23 03
+024  STO 3  35 03
+025  GTO 4  22 04
+026  *LBL A  21 11
+027  STO 5  35 05
+028  GSB 3  23 03
+029  CHS  -22
+030  STO 5  35 05
+031  GTO 4  22 04
+032  *LBL B  21 12
+033  STO 6  35 06
+034  GSB 3  23 03
+035  CHS  -22
+036  STO 6  35 06
+037  GTO 4  22 04
+038  *LBL C  21 13
+039  STO 7  35 07
+040  GSB 3  23 03
+041  CHS  -22
+042  STO 7  35 07
+043  GTO 4  22 04
+044  *LBL D  21 14
+045  STO 8  35 08
+046  GSB 3  23 03
+047  CHS  -22
+048  STO 8  35 08
+049  GTO 4  22 04
+050  *LBL E  21 15
+051  STO 9  35 09
+052  GSB 3  23 03
+053  CHS  -22
+054  STO 9  35 09
+055  GTO 4  22 04
+056  *LBL 1  21 01
+057  RCL 1  36 01
+058  RCL 2  36 02
+059  +  -55
+060  RCL 3  36 03
+061  +  -55
+062  RCL 4  36 04
+063  +  -55
+064  STO A  35 11
+065  RTN  24
+066  *LBL 2  21 02
+067  RCL 5  36 05
+068  RCL 6  36 06
+069  +  -55
+070  RCL 7  36 07
+071  +  -55
+072  RCL 8  36 08
+073  +  -55
+074  RCL 9  36 09
+075  +  -55
+076  STO B  35 12
+077  RTN  24
+078  *LBL 3  21 03
+079  GSB 9  23 09
+080  GSB 1  23 01
+081  GSB 2  23 02
+082  RCL A  36 11
+083  -  -45
+084  RTN  24
+085  *LBL 4  21 04
+086  PRT X  -14
+087  SPC  16 -11
+088  RTN  24
+089  *LBL 9  21 09
+090  F0 ?  16 23 00
+091  R/S  51
+092  RTN  24

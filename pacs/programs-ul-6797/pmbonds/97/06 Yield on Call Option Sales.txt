@@ -1,0 +1,167 @@
+model: 97
+title: Yield on Call Option Sales
+source: HP-67/97 Users' Library Solutions: Portfolio Management/Bonds and Notes, program 6 (book pages 32-37; PDF pages 36-41); key codes are HP-97 (the form reads "97 Program Listing I"; a printed tape listing)
+# SET STATUS: flags 0-3 off, FIX, n = 2 (angle not marked).
+# Note: f a # shares; f b toggles margin (1) / cash (0); f c margin rate. A: stock price
+# ENTER dividend/share, then the stock commission R/S; B: exercise price ENTER days, then the
+# exercise commission R/S; C: option premium, then the option commission R/S. D yield if
+# exercised (R/S annualized), E unexercised (R/S annualized), f e the same with buy and sell
+# commissions, f d breakeven. Commissions are keyed as in manual mode (1.2 % 44.5 +).
+# f d sets flag 2 (breakeven) and leaves it set until a margin yield tests it: the book's
+# margin yield if called (64.87) is computed with it still set from f d.
+001  *LBLa  21 16 11
+002  STO1  35 01
+003  RTN  24
+004  *LBLb  21 16 12
+005  F0?  16 23 00
+006  GTO4  22 04
+007  SF0  16 21 00
+008  1  01
+009  RTN  24
+010  *LBL4  21 04
+011  CF0  16 22 00
+012  0  00
+013  RTN  24
+014  *LBLc  21 16 13
+015  STO8  35 08
+016  R/S  51
+017  *LBLA  21 11
+018  RCL1  36 01
+019  STO4  35 04
+020  STO2  35 02
+021  R↓  -31
+022  ST×4  35 -35 04
+023  X⇄Y  -41
+024  ST×2  35 -35 02
+025  RCL2  36 02
+026  R/S  51
+027  STO3  35 03
+028  X=0?  16 -43
+029  STO4  35 04
+030  RCL2  36 02
+031  +  -55
+032  STO2  35 02
+033  R/S  51
+034  *LBLB  21 12
+035  RCL1  36 01
+036  STO6  35 06
+037  R↓  -31
+038  3  03
+039  6  06
+040  5  05
+041  ÷  -24
+042  STO7  35 07
+043  R↓  -31
+044  ST×6  35 -35 06
+045  RCL6  36 06
+046  R/S  51
+047  RCL6  36 06
+048  X⇄Y  -41
+049  -  -45
+050  STO6  35 06
+051  R/S  51
+052  *LBLC  21 13
+053  RCL1  36 01
+054  ×  -35
+055  STO5  35 05
+056  R/S  51
+057  RCL5  36 05
+058  X⇄Y  -41
+059  -  -45
+060  STO5  35 05
+061  R/S  51
+062  *LBLD  21 14
+063  RCL6  36 06
+064  RCL5  36 05
+065  +  -55
+066  RCL4  36 04
+067  +  -55
+068  RCL2  36 02
+069  -  -45
+070  GSB4  23 04
+071  ÷  -24
+072  EEX  -23
+073  2  02
+074  ×  -35
+075  RTN  24
+076  RCL7  36 07
+077  1/X  52
+078  ×  -35
+079  RTN  24
+080  *LBLE  21 15
+081  RCL4  36 04
+082  RCL5  36 05
+083  +  -55
+084  F1?  16 23 01
+085  GSB2  23 02
+086  GSB4  23 04
+087  ÷  -24
+088  EEX  -23
+089  2  02
+090  ×  -35
+091  CF1  16 22 01
+092  RTN  24
+093  RCL7  36 07
+094  1/X  52
+095  ×  -35
+096  RTN  24
+097  *LBLe  21 16 15
+098  SF1  16 21 01
+099  GTOE  22 15
+100  RTN  24
+101  *LBL2  21 02
+102  RCL3  36 03
+103  2  02
+104  ×  -35
+105  X=0?  16 -43
+106  GTO3  22 03
+107  -  -45
+108  RTN  24
+109  *LBL3  21 03
+110  ÷  -24
+111  RTN  24
+112  *LBL4  21 04
+113  F0?  16 23 00
+114  GTO1  22 01
+115  RCL2  36 02
+116  RCL5  36 05
+117  -  -45
+118  RTN  24
+119  *LBL1  21 01
+120  RCL8  36 08
+121  ENT↑  -21
+122  EEX  -23
+123  2  02
+124  ÷  -24
+125  RCL7  36 07
+126  ×  -35
+127  RCL2  36 02
+128  .  -62
+129  5  05
+130  ×  -35
+131  ×  -35
+132  F2?  16 23 02
+133  CHS  -22
+134  -  -45
+135  RCL2  36 02
+136  .  -62
+137  5  05
+138  ×  -35
+139  RCL5  36 05
+140  -  -45
+141  RTN  24
+142  *LBLd  21 16 14
+143  SF2  16 21 02
+144  RCL2  36 02
+145  RCL5  36 05
+146  -  -45
+147  RCL4  36 04
+148  -  -45
+149  F0?  16 23 00
+150  GSB4  23 04
+151  F0?  16 23 00
+152  R↓  -31
+153  RCL1  36 01
+154  ÷  -24
+155  RTN  24
+156  R/S  51

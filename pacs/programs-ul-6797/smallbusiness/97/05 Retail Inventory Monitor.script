@@ -1,0 +1,24 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Small Business, page 25 (PDF page 29), sample problem: initial inventory of 1000 units at 150000, three purchases and three sales
+# f A resets; Qo ENTER Co A; each purchase Qp ENTER Cp ENTER Up B; each sale Qs ENTER Cs ENTER Us C.
+keys: f A
+keys: 1000 ENTER 150000 A
+keys: 100 ENTER 100 ENTER 1 B
+keys: 25 ENTER 300 ENTER 2 B
+keys: 1 ENTER 1500 ENTER 5 B
+keys: 15 ENTER 225 ENTER 1 C
+keys: 100 ENTER 175 ENTER 1 C
+keys: 1000 ENTER 1300 ENTER 10 C
+# D shows the sum of purchase quantities; each R/S the next result.
+keys: D                                => 126.00
+# Printed error, proven: the book shows "115 units" for the sum of the sales quantities, but
+# 15 + 100 + 1000 = 1115; the final stock 11 (= 1000 + 126 - 1115), the retail value 1488.45
+# (= 11 x 150875 / 1115) and the cost of goods sold 162447.38 (= 164050 / 1126 x 1115) that
+# follow all need 1115. Settled: 1115.00 is checked.
+keys: R/S                              => 1115.00
+keys: R/S                              => 11.00
+keys: R/S                              => 1488.45
+keys: R/S                              => 162447.38
+keys: R/S                              => 14050.00
+keys: R/S                              => 150875.00
+keys: R/S                              => 0.90

@@ -1,0 +1,7 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Physics, page 60 (PDF page 64), sample problem 1-2: <3/2 2 1/2 0|5/2 1/2>, entered per the User Instructions (page 61)
+# SET STATUS: SCI 9 (flag 0 is set by the program itself, step 114).
+keys: SCI DSP 9
+keys: 1.5 A 2 B 2.5 C .5 f A 0 f B .5 CHS f C
+keys: D                        => 2.927700221-01
+keys: RCL E                    => 1.195228610-01

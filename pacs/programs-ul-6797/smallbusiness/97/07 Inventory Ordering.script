@@ -1,0 +1,15 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Small Business, page 35 (PDF page 39), sample problem: twelve months of sales, the current usage 8
+# f E (the book's f e) initialises; each history value is keyed with A (12 months), B gives the average; the
+# values are keyed again with C (12 months), D gives MAD; the current usage 8 with E gives the
+# smoothed MAD, f A (f a) the weighted average projection, f B (f b) the order point quantity.
+keys: f E                              => 0.00
+keys: 3 A 6 A 8 A 7 A 4 A 4 A 4 A 6 A 7 A 6 A
+keys: 4 A 5 A                          => 12.00
+keys: B                                => 5.33
+keys: 3 C 6 C 8 C 7 C 4 C 4 C 4 C 6 C 7 C 6 C
+keys: 4 C 5 C                          => 12.00
+keys: D                                => 1.33
+keys: 8 E                              => 1.47
+keys: f A                              => 5.60
+keys: f B                              => 7.07

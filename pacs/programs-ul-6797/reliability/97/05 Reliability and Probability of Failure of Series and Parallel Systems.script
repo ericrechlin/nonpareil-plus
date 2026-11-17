@@ -1,0 +1,8 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Reliability/QA, page 18 (PDF page 22), sample problem: two parallel groups in series (lambda11 = 2E-4, lambda12 = 1.5E-2; lambda21 = 3.4E-3, lambda22 = 1.2E-2, lambda23 = 2.5E-2), t = 10 hours
+# The solution keys DSP 8 (the SET STATUS display); it writes .99888578 and .00111422, which the display shows with a leading 0.
+keys: DSP 8
+keys: f A
+keys: 10 A 2 B .0002 C .015 C
+keys: 3 B .0034 C .025 C .012 C => 0.99888578
+keys: D                        => 0.00111422

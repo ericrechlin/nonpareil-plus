@@ -1,0 +1,95 @@
+model: 97
+title: Federal Corporate Income Tax
+source: HP-67/97 Users' Library Solutions: Small Business, program 11 (book pages 59-63; PDF pages 63-67); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing). Printed title: 97-Federal Corporate Income Tax
+# SET STATUS: flags 0-3 off, FIX 2 (the form marks no angle mode).
+# Note: kept as printed. B (1975-77) compares the earnings with 2500 (steps 033-036), not
+# 25000 (as in A and at 054-058): earnings between 2500 and 25000 are taxed through LBL 2 at
+# 22% of (earnings - 25000) + 5000. The book's own results for 1975 (8679 -> 1409.38 and
+# 14695 -> 2732.90) are what this listing gives; 20% would give 1735.80 and 2939.00.
+001  *LBL A  21 11
+002  2  02
+003  5  05
+004  0  00
+005  0  00
+006  0  00
+007  X≷Y  -41
+008  X>Y?  16 -34
+009  GTO 1  22 01
+010  2  02
+011  2  02
+012  %  55
+013  PRTX  -14
+014  R/S  51
+015  *LBL 1  21 01
+016  2  02
+017  5  05
+018  0  00
+019  0  00
+020  0  00
+021  -  -45
+022  4  04
+023  8  08
+024  %  55
+025  5  05
+026  5  05
+027  0  00
+028  0  00
+029  +  -55
+030  PRTX  -14
+031  R/S  51
+032  *LBL B  21 12
+033  2  02
+034  5  05
+035  0  00
+036  0  00
+037  X≷Y  -41
+038  X>Y?  16 -34
+039  GTO 2  22 02
+040  2  02
+041  0  00
+042  %  55
+043  PRTX  -14
+044  R/S  51
+045  *LBL 2  21 02
+046  5  05
+047  0  00
+048  0  00
+049  0  00
+050  0  00
+051  X≷Y  -41
+052  X>Y?  16 -34
+053  GTO 3  22 03
+054  2  02
+055  5  05
+056  0  00
+057  0  00
+058  0  00
+059  -  -45
+060  2  02
+061  2  02
+062  %  55
+063  5  05
+064  0  00
+065  0  00
+066  0  00
+067  +  -55
+068  PRTX  -14
+069  R/S  51
+070  *LBL 3  21 03
+071  5  05
+072  0  00
+073  0  00
+074  0  00
+075  0  00
+076  -  -45
+077  4  04
+078  8  08
+079  %  55
+080  1  01
+081  0  00
+082  5  05
+083  0  00
+084  0  00
+085  +  -55
+086  PRTX  -14
+087  R/S  51

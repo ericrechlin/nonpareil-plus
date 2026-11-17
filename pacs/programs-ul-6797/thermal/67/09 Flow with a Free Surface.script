@@ -1,0 +1,15 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Thermal and Transport Sciences, page 57 (PDF page 61), sample problems 1 and 2
+# Hand-written for the 67 (no printer): SCI 2 is g DSP DSP 2.
+# An input leaves 0 in the display (the program stops at step 186 R/S with X = 0); the unknown is the key pressed without an input.
+keys: g DSP DSP 2
+keys: .001 A   => 0.00 00
+keys: .013 B   => 0.00 00
+keys: 5 ENTER 12 ÷ C   => 0.00 00
+keys: 5 D   => 0.00 00
+keys: E                          => 1.01 01
+keys: .001 f A   => 0.00 00
+keys: .014 f B   => 0.00 00
+keys: 4 f C   => 0.00 00
+keys: 200 f E   => 0.00 00
+keys: f D                        => 2.20 00

@@ -1,0 +1,229 @@
+model: 97
+title: Miscellaneous Special Functions A
+source: HP-67/97 Users' Library Solutions: High-Level Math, program 8 (book pages 44-49; PDF pages 48-53); key codes are HP-97 (the form reads "97 Program Listing"); listing printed as HP-97 printer tape
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Registers before use (from the data card, User Instructions step 1): S1-S8 the Gamma polynomial
+# coefficients b1-b8 (Program Description I, page 44), S9 = 1 (page 45).
+# Steps 068-070 (4 0 0) are the 400-term limit of F(a,b;c;x) that page 44 says may be changed.
+# Data card (pages 44-45, the Gamma polynomial b1-b8 and 1): S1 -0.577191652, S2 0.988205891, S3 -0.897056937,
+# S4 0.918206857, S5 -0.756704078, S6 0.482199394, S7 -0.193527818, S8 0.035868343, S9 1
+001  *LBLA  21 11
+002  X<0?  16 -45
+003  LN  32
+004  P⇄S  16 -51
+005  ENT↑  -21
+006  1  01
+007  X>Y?  16 -34
+008  GTO4  22 04
+009  -  -45
+010  1  01
+011  *LBL8  21 08  # the code's second digit is faint on the tape and reads like 06; *LBL8 (KEY ENTRY), GTO8 at step 048 and the LABELS box ("8 USED") settle 08
+012  X⇄Y  -41
+013  X>Y?  16 -34
+014  GTO1  22 01
+015  ENT↑  -21
+016  ENT↑  -21
+017  ENT↑  -21
+018  RCL8  36 08
+019  ×  -35
+020  RCL7  36 07
+021  GSB0  23 00
+022  RCL6  36 06
+023  GSB0  23 00
+024  RCL5  36 05
+025  GSB0  23 00
+026  RCL4  36 04
+027  GSB0  23 00
+028  RCL3  36 03
+029  GSB0  23 00
+030  RCL2  36 02
+031  GSB0  23 00
+032  RCL1  36 01
+033  GSB0  23 00
+034  GSB2  23 02
+035  RCL9  36 09
+036  ×  -35
+037  1  01
+038  STO9  35 09
+039  CLX  -51
+040  +  -55
+041  P⇄S  16 -51
+042  RTN  24
+043  *LBL1  21 01
+044  ST×9  35 -35 09
+045  X⇄Y  -41
+046  -  -45
+047  1  01
+048  GTO8  22 08
+049  *LBL0  21 00
+050  +  -55
+051  ×  -35
+052  RTN  24
+053  *LBL4  21 04
+054  X⇄Y  -41
+055  ENT↑  -21
+056  ST÷9  35 -24 09
+057  GSB2  23 02
+058  P⇄S  16 -51
+059  GTOA  22 11
+060  *LBLB  21 12
+061  STO3  35 03
+062  R↓  -31
+063  STO4  35 04
+064  R↓  -31
+065  STO5  35 05
+066  R↓  -31
+067  STO6  35 06
+068  4  04
+069  0  00
+070  0  00
+071  STOI  35 46
+072  0  00
+073  STOA  35 11
+074  1  01
+075  STOB  35 12
+076  *LBL3  21 03
+077  RCL3  36 03
+078  RCLA  36 11
+079  RCL6  36 06
+080  GSB0  23 00
+081  RCLA  36 11
+082  RCL5  36 05
+083  GSB0  23 00
+084  RCL4  36 04
+085  RCLA  36 11
+086  +  -55
+087  ÷  -24
+088  RCLA  36 11
+089  GSB2  23 02
+090  STOA  35 11
+091  ÷  -24
+092  RCLB  36 12
+093  ×  -35
+094  STOB  35 12
+095  +  -55
+096  X=Y?  16 -33
+097  RTN  24
+098  DSZI  16 25 46
+099  GTO3  22 03
+100  0  00
+101  ÷  -24
+102  *LBLC  21 13
+103  STOB  35 12
+104  R↓  -31
+105  CHS  -22
+106  GSB9  23 09
+107  STOC  35 13
+108  R↓  -31
+109  STOD  35 14
+110  R↓  -31
+111  GSB2  23 02
+112  STOE  35 15
+113  RCLB  36 12
+114  +  -55
+115  GSBA  23 11
+116  STO7  35 07
+117  RCLE  36 15
+118  GSBA  23 11
+119  ST÷7  35 -24 07
+120  RCLB  36 12
+121  1  01
+122  +  -55
+123  GSBA  23 11
+124  ST÷7  35 -24 07
+125  RCLB  36 12
+126  RCLD  36 14
+127  +  -55
+128  RCLE  36 15
+129  +  -55
+130  RCLB  36 12
+131  CHS  -22
+132  RCLE  36 15
+133  RCLC  36 13
+134  GSBB  23 12
+135  RCL7  36 07
+136  ×  -35
+137  RTN  24
+138  *LBLD  21 14
+139  R↓  -31
+140  R↓  -31
+141  CLX  -51
+142  R↓  -31
+143  CLX  -51
+144  R↓  -31
+145  GTOC  22 13
+146  *LBLE  21 15
+147  R↓  -31
+148  STO1  35 01
+149  R↑  16 -31
+150  CHS  -22
+151  ENT↑  -21
+152  CHS  -22
+153  RCL1  36 01
+154  CHS  -22
+155  GSB9  23 09
+156  .  -62
+157  5  05
+158  X⇄Y  -41
+159  GTOB  22 12
+160  *LBLa  21 16 11
+161  STO1  35 01
+162  R↓  -31
+163  CHS  -22
+164  GSB9  23 09
+165  STO2  35 02
+166  R↓  -31
+167  2  02
+168  ×  -35
+169  STO3  35 03
+170  RCL1  36 01
+171  +  -55
+172  GSBA  23 11
+173  STO7  35 07
+174  RCL3  36 03
+175  GSBA  23 11
+176  ST÷7  35 -24 07
+177  RCL1  36 01
+178  GSB2  23 02
+179  GSBA  23 11
+180  ST÷7  35 -24 07
+181  RCL3  36 03
+182  RCL1  36 01
+183  +  -55
+184  RCL1  36 01
+185  CHS  -22
+186  RCL3  36 03
+187  GSB9  23 09
+188  RCL2  36 02
+189  GSBB  23 12
+190  RCL7  36 07
+191  ×  -35
+192  RTN  24
+193  *LBLb  21 16 12
+194  GSB2  23 02
+195  GSBE  23 15
+196  RCL1  36 01
+197  ×  -35
+198  STO8  35 08
+199  RCL1  36 01
+200  RCL5  36 05
+201  GSB2  23 02
+202  GSBE  23 15
+203  RCL8  36 08
+204  -  -45
+205  1  01
+206  RCL1  36 01
+207  X²  53
+208  -  -45
+209  ÷  -24
+210  CHS  -22
+211  RTN  24
+212  *LBL9  21 09
+213  GSB2  23 02
+214  2  02
+215  ÷  -24
+216  RTN  24
+217  *LBL2  21 02
+218  1  01
+219  +  -55
+220  RTN  24

@@ -1,0 +1,51 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Space Science, program 5, page 23 (PDF page 29), sample problems I-III; user instructions page 24 (PDF page 30); data card page 22 (PDF page 28)
+# The data card (page 22) keyed into the primary registers R0-R9, A, B, then the secondary registers S0-S9, A, B (P<>S is f CHS on the 67).
+keys: 4.90098 EEX 3 STO 0 1.73929 EEX 3 STO 1 2.15215 EEX 4 STO 2 2.42099 EEX 3 STO 3 3.24815 EEX 5 STO 4
+keys: 6.052 EEX 3 STO 5 3.986012 EEX 5 STO 6 6.371017 EEX 3 STO 7 4.3043 EEX 4 STO 8 3.38755 EEX 3 STO 9
+keys: 1.324948 EEX 11 STO A 6.96 EEX 5 STO B
+keys: f CHS
+keys: 1.26658 EEX 8 STO 0 7.1375 EEX 4 STO 1 3.79416 EEX 7 STO 2 6.04 EEX 4 STO 3 5.77892 EEX 6 STO 4
+keys: 2.35 EEX 4 STO 5 6.855 EEX 6 STO 6 2.5 EEX 4 STO 7 3.31237 EEX 5 STO 8 2.93 EEX 3 STO 9
+keys: 1.324948 EEX 11 STO A 6.96 EEX 5 STO B
+keys: f CHS
+# Problem I: IRBM from the earth (3rd planet: index 3), burn-out altitude 60 km, V1 = 1.5 km/s, elevation 30 deg, target altitude 0.
+keys: 3 f E
+keys: 60 f A
+keys: 1.5 f B
+keys: 30 f C
+keys: 0 f D
+keys: A                         => 281.81
+keys: B                         => 90.14
+keys: C                         => 219.48
+keys: D                         => 38.54
+keys: A                         => 290.32
+# Problem II: burn-out altitude 20 km, same velocity, target altitude 3 km, 30 deg.
+keys: 20 f A
+keys: 30 f C
+keys: 3 f D
+keys: A                         => 230.66
+keys: B                         => 49.76
+keys: C                         => 179.05
+keys: D                         => 42.50
+keys: A                         => 250.78
+# Problem III: the moon (index 0). The book: "Load data card again" (problems I and II overwrite R0-R5 and R9).
+keys: 4.90098 EEX 3 STO 0 1.73929 EEX 3 STO 1 2.15215 EEX 4 STO 2 2.42099 EEX 3 STO 3 3.24815 EEX 5 STO 4
+keys: 6.052 EEX 3 STO 5 3.986012 EEX 5 STO 6 6.371017 EEX 3 STO 7 4.3043 EEX 4 STO 8 3.38755 EEX 3 STO 9
+keys: 1.324948 EEX 11 STO A 6.96 EEX 5 STO B
+keys: f CHS
+keys: 1.26658 EEX 8 STO 0 7.1375 EEX 4 STO 1 3.79416 EEX 7 STO 2 6.04 EEX 4 STO 3 5.77892 EEX 6 STO 4
+keys: 2.35 EEX 4 STO 5 6.855 EEX 6 STO 6 2.5 EEX 4 STO 7 3.31237 EEX 5 STO 8 2.93 EEX 3 STO 9
+keys: 1.324948 EEX 11 STO A 6.96 EEX 5 STO B
+keys: f CHS
+# Same inputs as problem I.
+keys: 0 f E
+keys: 60 f A
+keys: 1.5 f B
+keys: 30 f C
+keys: 0 f D
+keys: A                         => 2725.60
+keys: B                         => 593.74
+keys: C                         => 3032.18
+keys: D                         => 21.00
+keys: A                         => 2858.99

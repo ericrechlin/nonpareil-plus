@@ -1,0 +1,213 @@
+model: 67
+title: Celestial Position
+source: HP-67/97 Users' Library Solutions: Space Science, program 6 (book pages 27-32; PDF pages 33-38); key codes are HP-67. One card, both sides (the user instructions say "Load sides 1 and 2"): side 1 holds steps 001-112 (Program Listing I), side 2 steps 113-207 (Program Listing II); transcribed as one 207-step listing.
+# Note: the year is built into the program: steps 008-011 (1977) and the sidereal constant in steps 072-078 (.276518 is 1977) must be changed each year (page 27-28: 1976 .274436, 1977 .276511 mean / .276518 apparent, 1978 .275848 mean / .275851 apparent, 1979 .275185, 1980 .274522).
+# Note: the listing has two LBL C: step 106 (computes the azimuth) and step 165 (display only, reached by the same key); as printed, GSB C and key C run the first.
+# SET STATUS: flags 0-3 off, DEG, FIX 5 (the form marks all four flags OFF, DEG and FIX 5).
+001  LBL a  32 25 11
+002  DSP 5  23 05
+003  →H  31 74  # as printed (→H); 31 74 is H.MS to decimal hours (HMS→)
+004  STO 2  33 02
+005  x⇄y  35 52
+006  →H  31 74  # as printed (→H); 31 74 is H.MS to decimal hours (HMS→)
+007  STO 1  33 01
+008  1  01
+009  9  09
+010  7  07
+011  7  07
+012  DSP 0  23 00
+013  RTN  35 22
+014  LBL b  32 25 12
+015  x⇄y  35 52
+016  STO 4  33 04
+017  3  03
+018  x>y  32 81
+019  GTO 1  22 01
+020  GSB 1  31 22 01
+021  R↑  35 54
+022  4  04
+023  ÷  81
+024  FRAC  32 83
+025  x=0  31 51
+026  1  01
+027  RCL 3  34 03
+028  +  61
+029  INT  31 83
+030  RCL 4  34 04
+031  .  83
+032  4  04
+033  x  71
+034  2  02
+035  .  83
+036  3  03
+037  +  61
+038  INT  31 83
+039  -  51
+040  STO 3  33 03
+041  RTN  35 22
+042  LBL 1  31 25 01
+043  R↓  35 53
+044  1  01
+045  -  51
+046  3  03
+047  1  01
+048  x  71
+049  +  61
+050  STO 3  33 03
+051  RTN  35 22
+052  LBL A  31 25 11
+053  SF 0  35 51 00
+054  GSB 2  31 22 02
+055  STO 6  33 06
+056  x⇄y  35 52
+057  →H  31 74  # as printed (→H); 31 74 is H.MS to decimal hours (HMS→)
+058  STO 5  33 05
+059  RTN  35 22
+060  LBL B  31 25 12
+061  SF 0  35 51 00
+062  STO C  33 13
+063  RCL 2  34 02
+064  3  03
+065  6  06
+066  0  00
+067  STO 7  33 07
+068  ÷  81
+069  1  01
+070  x⇄y  35 52
+071  -  51
+072  .  83
+073  2  02
+074  7  07
+075  6  06
+076  5  05
+077  1  01
+078  8  08
+079  +  61
+080  x⇄y  35 52
+081  →H  31 74  # as printed (→H); 31 74 is H.MS to decimal hours (HMS→)
+082  2  02
+083  4  04
+084  ÷  81
+085  RCL 3  34 03
+086  +  61
+087  1  01
+088  .  83
+089  0  00
+090  0  00
+091  2  02
+092  7  07
+093  3  03
+094  7  07
+095  9  09
+096  x  71
+097  +  61
+098  FRAC  32 83
+099  2  02
+100  4  04
+101  x  71
+102  →H.MS  32 74  # as printed (→H.MS); 32 74 is decimal hours to H.MS
+103  STO 0  33 00
+104  DSP 5  23 05
+105  RTN  35 22
+106  LBL C  31 25 13
+107  RCL 0  34 00
+108  CF 0  35 61 00
+109  GSB 2  31 22 02
+110  RCL 6  34 06
+111  -  51
+112  STO 8  33 08
+113  RCL 1  34 01
+114  SIN  31 62
+115  RCL 5  34 05
+116  SIN  31 62
+117  x  71
+118  RCL 1  34 01
+119  COS  31 63
+120  RCL 5  34 05
+121  COS  31 63
+122  x  71
+123  RCL 8  34 08
+124  COS  31 63
+125  x  71
+126  +  61
+127  STO 9  33 09
+128  SIN⁻¹  32 62
+129  STO A  33 11
+130  RCL 5  34 05
+131  SIN  31 62
+132  RCL 9  34 09
+133  RCL 1  34 01
+134  SIN  31 62
+135  x  71
+136  -  51
+137  RCL 1  34 01
+138  COS  31 63
+139  ÷  81
+140  RCL A  34 11
+141  COS  31 63
+142  ÷  81
+143  COS⁻¹  32 63
+144  RCL 8  34 08
+145  SIN  31 62
+146  DSP 1  23 01
+147  x<0  31 71
+148  GTO 3  22 03
+149  R↓  35 53
+150  RCL 7  34 07
+151  x⇄y  35 52
+152  -  51
+153  STO B  33 12
+154  RTN  35 22
+155  LBL 3  31 25 03
+156  R↓  35 53
+157  STO B  33 12
+158  RTN  35 22
+159  LBL 4  31 25 04
+160  RTN  35 22
+161  LBL E  31 25 15
+162  DSP 5  23 05
+163  RCL 0  34 00
+164  RTN  35 22
+165  LBL C  31 25 13
+166  DSP 1  23 01
+167  RCL B  34 12
+168  GTO 4  22 04
+169  LBL D  31 25 14
+170  F?0  35 71 00
+171  GSB C  31 22 13
+172  DSP 1  23 01
+173  RCL A  34 11
+174  GTO 4  22 04
+175  LBL 2  31 25 02
+176  →H  31 74  # as printed (→H); 31 74 is H.MS to decimal hours (HMS→)
+177  1  01
+178  5  05
+179  x  71
+180  RTN  35 22
+181  LBL c  32 25 13
+182  RCL A  34 11
+183  STO D  33 14
+184  RCL B  34 12
+185  STO E  33 15
+186  RCL C  34 13
+187  .  83
+188  1  01
+189  +  61
+190  GSB B  31 22 12
+191  GSB C  31 22 13
+192  RCL E  34 15
+193  -  51
+194  6  06
+195  x  71
+196  STO E  33 15
+197  DSP 3  23 03
+198  RTN  35 22
+199  LBL d  32 25 14
+200  RCL A  34 11
+201  RCL D  34 14
+202  -  51
+203  6  06
+204  x  71
+205  STO D  33 14
+206  DSP 3  23 03
+207  RTN  35 22

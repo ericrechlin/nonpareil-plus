@@ -1,0 +1,17 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: 1978 Taxes, page 47 (PDF page 53), sample problems 1-5 (the book's intermediate Schedule G lines are shown by PRINTx pauses; the checks are the last output, line 25, or the tax)
+# 1. Joint, taxable income 21,760, base period 19,220 18,600 21,014 17,210 (B-E): line 11 is
+# negative (-1,053.20) and the book shows Error (the program branches to the undefined label 0).
+keys: 19220 STO B 18600 STO C 21014 STO D 17210 STO E
+keys: 21760 A      => Error
+keys: CLx
+# 2. Joint, 43,630: line 25.
+keys: 43630 A      => 10855.71
+# 3. Married filing separately, 31,400, base 14,610 16,840 10,205 8,615.
+keys: 14610 STO B 16840 STO C 10205 STO D 8615 STO E
+keys: 31400 B
+wait: 30
+keys:              => 9761.44
+# 4 and 5: tax without averaging, joint 47,315 (C) and separate 29,800 (D).
+keys: 47315 C      => 14117.50
+keys: 29800 D      => 10196.00

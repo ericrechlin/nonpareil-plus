@@ -1,0 +1,59 @@
+# copied by tools/ul_6797.py from ../97/09 Depreciation Schedules.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Small Business, pages 47-49 (PDF pages 51-53), Examples 1 and 2: starting book value 375000, salvage 30000, life 40 years, declining balance factor 1.5
+# f D runs a loop that takes the emulated calculator about half a minute, hence the waits.
+# Print mode off (flag 0 clear): the program stops with R/S for each value.
+keys: 375000 STO A 30000 STO B 40 STO C 1 STO D
+# Straight line, 1st year.
+keys: f A                              => 1.00
+keys: R/S                              => 8625.00
+keys: R/S                              => 336375.00
+keys: R/S                              => 366375.00
+keys: R/S                              => 8625.00
+# Jump ahead to the 15th year.
+keys: 15 STO D f A                     => 15.00
+keys: R/S                              => 8625.00
+keys: R/S                              => 215625.00
+keys: R/S                              => 245625.00
+keys: R/S                              => 129375.00
+# Sum of the years' digits, 1st year.
+keys: 1 STO D f B                      => 1.00
+keys: R/S                              => 16829.27
+keys: R/S                              => 328170.73
+keys: R/S                              => 358170.73
+keys: R/S                              => 16829.27
+keys: 15 STO D f B                     => 15.00
+keys: R/S                              => 10939.02
+keys: R/S                              => 136737.80
+keys: R/S                              => 166737.80
+keys: R/S                              => 208262.20
+# Declining balance (factor 1.5), 1st year and the 15th.
+keys: 1 STO D 1.5 STO E f C            => 1.00
+keys: R/S                              => 14062.50
+keys: R/S                              => 330937.50
+keys: R/S                              => 360937.50
+keys: R/S                              => 14062.50
+keys: 15 STO D f C                     => 15.00
+keys: R/S                              => 8235.18
+keys: R/S                              => 181369.51
+keys: R/S                              => 211369.51
+keys: R/S                              => 163630.49
+# Example 2: the crossover point (the last year to use declining balance, the remaining life and the
+# remaining book value), then the schedules on each side of it.
+keys: f D
+wait: 60
+keys:                                  => 18.00
+keys: R/S                              => 22.00
+keys: R/S
+wait: 20
+keys:                                  => 188471.01
+keys: 18 STO D f C                     => 18.00
+keys: R/S                              => 7343.03
+keys: R/S                              => 158471.01
+keys: R/S                              => 188471.01
+keys: R/S                              => 186528.99
+keys: 188471.01 STO A 22 STO C
+keys: 1 STO D f A                      => 1.00
+keys: R/S                              => 7203.23
+keys: R/S                              => 151267.78
+keys: R/S                              => 181267.78

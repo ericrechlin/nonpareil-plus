@@ -1,0 +1,211 @@
+model: 67
+title: 32-P Remaining on MM.DDYYYY Given MCI on Earlier MM.DDYYYY
+source: HP-67/97 Users' Library Solutions: Physics, program 13 (book pages 64-68; PDF pages 68-72); key codes are HP-67 (the form reads "67 Program Listing")
+# SET STATUS: flags 0-3 off, DEG, display "varies" (A, B and C set DSP 2 / DSP 0, D and E set SCI 4).
+# Note: Key date 1 (MM.DDYYYY) A and date 2 B (each shows its Julian day number), then C for the days between.
+# Note: D takes the mCi on date 1 and shows the DPM, then the CPM on date 2 (30% counting efficiency);
+# Note: f c takes the CPM on date 1 and shows the CPM, then the mCi on date 2. Date 1 must be earlier than date 2.
+# Note: Step 064 is printed STO 6 with code 33 08; the code (STO 8) is what is keyed.
+001  f LBL A  31 25 11
+002  f FIX  31 23
+003  DSP 2  23 02  # the code's first digit is written over; 2 of DSP (23) as the KEY ENTRY says
+004  RCL 4  34 04
+005  RCL C  34 13
+006  -  51
+007  3  03
+008  GTO 0  22 00
+009  f LBL B  31 25 12
+010  RCL 3  34 03
+011  RCL C  34 13
+012  +  61
+013  4  04
+014  f LBL 0  31 25 00
+015  h STO I  35 33
+016  h R↓  35 53  # written "h RV" (R↓)
+017  3  03
+018  6  06
+019  5  05
+020  .  83
+021  2  02
+022  5  05
+023  STO 5  33 05
+024  3  03
+025  0  00
+026  .  83
+027  6  06
+028  0  00
+029  0  00
+030  1  01
+031  STO 6  33 06
+032  h R↓  35 53
+033  h R↓  35 53
+034  h F3?  35 71 03
+035  GTO 1  22 01
+036  h ST i  33 24  # written "h STi": STO (i)
+037  1  01
+038  2  02
+039  2  02
+040  .  83
+041  1  01
+042  -  51
+043  RCL 5  34 05
+044  ÷  81
+045  f INT  31 83
+046  STO 9  33 09
+047  RCL 5  34 05
+048  ×  71
+049  f INT  31 83
+050  h RC i  34 24  # written "h RCi": RCL (i)
+051  -  51
+052  CHS  42
+053  STO A  33 11
+054  RCL 6  34 06
+055  ÷  81
+056  f INT  31 83
+057  STO 7  33 07
+058  RCL A  34 11
+059  h x⇄y  35 52
+060  RCL 6  34 06
+061  ×  71
+062  f INT  31 83
+063  -  51
+064  STO 6  33 08  # KEY ENTRY printed STO 6, KEY CODE 33 08 (STO 8): the code stands, as the day of month goes to R8 (registers: R8 DD, R6 30.6001; step 067 RCL 8 reads it back)
+065  RCL 7  34 07
+066  1  01
+067  RCL 8  34 08
+068  f %  31 82
+069  -  51
+070  -  51
+071  RCL 7  34 07
+072  1  01
+073  4  04
+074  ÷  81
+075  GSB 2  31 22 02
+076  RCL 9  34 09
+077  EEX  43
+078  6  06
+079  ÷  81
+080  +  61
+081  DSP 6  23 06
+082  h RTN  35 22
+083  f LBL 1  31 25 01
+084  h R↓  35 53
+085  ↑  41
+086  f INT  31 83
+087  STO 7  33 07
+088  -  51
+089  EEX  43
+090  2  02
+091  ×  71
+092  ↑  41
+093  f INT  31 83
+094  STO 8  33 08
+095  -  51
+096  EEX  43
+097  4  04
+098  ×  71
+099  STO 9  33 09
+100  RCL 7  34 07
+101  1  01
+102  +  61
+103  ↑  41
+104  h 1/x  35 62
+105  .  83
+106  7  07
+107  +  61
+108  CHS  42
+109  GSB 2  31 22 02
+110  RCL 6  34 06
+111  ×  71
+112  f INT  31 83
+113  RCL 9  34 09
+114  RCL 5  34 05
+115  ×  71
+116  f INT  31 83
+117  +  61  # a prefix written before the + is struck out; the code is 61 (+)
+118  RCL 8  34 08
+119  +  61
+120  h ST i  33 24  # written "h STi": STO (i)
+121  1  01
+122  7  07
+123  2  02
+124  0  00
+125  9  09
+126  8  08
+127  2  02
+128  +  61
+129  DSP 0  23 00
+130  h RTN  35 22
+131  f LBL 2  31 25 02
+132  f INT  31 83
+133  STO + 9  33 61 09
+134  1  01
+135  2  02
+136  ×  71
+137  -  51
+138  h RTN  35 22
+139  f LBL C  31 25 13
+140  DSP 0  23 00
+141  STO C  33 13
+142  h F3  35 71 03  # written "h F3": F? 3
+143  h RTN  35 22
+144  RCL 4  34 04
+145  RCL 3  34 03
+146  -  51
+147  STO C  33 13
+148  h RTN  35 22
+149  h F3  35 71 03  # written "h F3": F? 3. Steps 149-152 follow a RTN with no label before LBL D, so they are never run (and there is no LBL 4)
+150  GTO 4  22 04
+151  f GTO c  31 22 13  # KEY ENTRY printed "f GTO c", KEY CODE 31 22 13 (GSB C); kept as printed, never run
+152  DSP 1  23 01
+153  f LBL D  31 25 14
+154  STO 0  33 00
+155  1  01
+156  4  04
+157  .  83
+158  3  03
+159  STO 2  33 02
+160  2  02
+161  .  83
+162  2  02
+163  EEX  43
+164  9  09
+165  STO 1  33 01
+166  f LBL E  31 25 15
+167  2  02
+168  RCL C  34 13
+169  RCL 2  34 02
+170  ÷  81
+171  h yˣ  35 63
+172  h 1/x  35 62
+173  RCL 0  34 00
+174  RCL 1  34 01
+175  ×  71
+176  ×  71
+177  g SCI  32 23
+178  DSP 4  23 04
+179  f -x-  31 84
+180  ↑  41
+181  .  83
+182  3  03
+183  ×  71
+184  f -x-  31 84
+185  h RTN  35 22
+186  g LBL c  32 25 13
+187  STO A  33 11
+188  RCL C  34 13
+189  RCL 2  34 02
+190  ÷  81
+191  .  83
+192  5  05
+193  h x⇄y  35 52
+194  h yˣ  35 63
+195  RCL A  34 11
+196  ×  71
+197  f -x-  31 84
+198  .  83
+199  3  03
+200  ÷  81
+201  RCL 1  34 01
+202  ÷  81
+203  h RTN  35 22

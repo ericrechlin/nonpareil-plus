@@ -1,0 +1,224 @@
+model: 97
+title: Ballistics Trajectory Computations
+source: HP-67/97 Users' Library Solutions: Physics, program 8 (book pages 37-42; PDF pages 41-46); key codes are HP-97 (the form reads "97 Program Listing", a printer listing)
+# SET STATUS: flags 0 and 1 on, flags 2-3 off, DEG, FIX (n written "2, 4, 0").
+# Note: the program reads constants from a data card (book page 39, a printout of the registers): the Mayevski
+# Note: A and N per velocity zone in S0-S9, the zone limits in B-E.
+# Data card (register printout, page 39): S0 4.064882535-03, S1 1.55, S2 1.247951766-03, S3 1.7, S4 1.316000000-08,
+# S5 2.0, S6 9.569787630-03, S7 3.0, S8 6.336817507-14, S9 5.0, A 0.0, B 1800.0, C 1370.0, D 1230.0, E 970.0, I 0.0
+# (the printout numbers the secondary registers S0-S9 as 10-19).
+# Note: the book's values for the 1800-1370 and 1370-1230 zone constants disagree: the register printout (page 39)
+# Note: has S4 1.316-08 and S6 9.569787630-03, the zone table on the same page 1.316(10^-3) and 9.569787630(10^-8)
+# Note: (its 8 written over another digit), the register form (page 41) 1.316(10^-8) and 9.57(10^-3). The data card
+# Note: is recorded as printed in the printout; the sample problem (2800 to 2385 ft/s) uses only the zones above 1800 ft/s.
+001  *LBLA  21 11
+002  F0?  16 23 00
+003  SPC  16 -11
+004  GSBD  23 14
+005  RCL7  36 07
+006  STO2  35 02
+007  1  01
+008  0  00
+009  STOI  35 46
+010  RCLA  36 11
+011  STO4  35 04
+012  GSB1  23 01
+013  RCL9  36 09
+014  GSB1  23 01
+015  RCL6  36 06
+016  DSP3  -63 03
+017  GSB1  23 01
+018  DSP0  -63 00
+019  F0?  16 23 00
+020  SPC  16 -11
+021  *LBLB  21 12
+022  F0?  16 23 00
+023  SPC  16 -11
+024  GSB8  23 08
+025  F0?  16 23 00
+026  SPC  16 -11
+027  GSB2  23 02
+028  GSB3  23 03
+029  GSB4  23 04
+030  GSB5  23 05
+031  GSB6  23 06
+032  RCL7  36 07
+033  ST+2  35 -55 02
+034  RCL2  36 02
+035  RCL8  36 08
+036  X≤Y?  16 -35
+037  RTN  24
+038  GTOB  22 12
+039  *LBL1  21 01
+040  F0?  16 23 00
+041  GTOa  22 16 11
+042  PSE  16 51
+043  PSE  16 51
+044  RTN  24
+045  *LBLa  21 16 11
+046  PRTX  -14
+047  RTN  24
+048  *LBL2  21 02
+049  RCL4  36 04
+050  GSB7  23 07
+051  RCL7  36 07
+052  ×  -35
+053  2  02
+054  ×  -35
+055  RCL6  36 06
+056  ÷  -24
+057  CHS  -22
+058  RCL4  36 04
+059  X²  53
+060  +  -55
+061  √X  54
+062  GSB1  23 01
+063  RTN  24
+064  *LBL3  21 03
+065  RCL4  36 04
+066  X⇄Y  -41
+067  +  -55
+068  LSTX  16 -63
+069  STO4  35 04
+070  X⇄Y  -41
+071  STO3  35 03
+072  RCL4  36 04
+073  X²  53
+074  RCL9  36 09
+075  ×  -35
+076  4  04
+077  5  05
+078  0  00
+079  2  02
+080  4  04
+081  0  00
+082  ÷  -24
+083  F1?  16 23 01
+084  GSB1  23 01
+085  RTN  24
+086  *LBL4  21 04
+087  RCL3  36 03
+088  1/X  52
+089  2  02
+090  ×  -35
+091  RCL7  36 07
+092  ×  -35
+093  ST+5  35 -55 05
+094  ×  -35
+095  RCL5  36 05
+096  DSP4  -63 04
+097  F1?  16 23 01
+098  GSB1  23 01
+099  RTN  24
+100  *LBL5  21 05
+101  X²  53
+102  4  04
+103  8  08
+104  .  -62
+105  2  02
+106  6  06
+107  ×  -35
+108  DSP2  -63 02
+109  GSB1  23 01
+110  RTN  24
+111  *LBL6  21 06
+112  4  04
+113  ×  -35
+114  3  03
+115  ÷  -24
+116  RCL4  36 04
+117  RCLA  36 11
+118  ÷  -24
+119  √X  54
+120  2  02
+121  ×  -35
+122  1  01
+123  +  -55
+124  ×  -35
+125  GSB1  23 01
+126  RTN  24
+127  *LBL7  21 07
+128  2  02
+129  6  06
+130  EEX  -23
+131  2  02
+132  X≤Y?  16 -35
+133  GTO0  22 00
+134  X⇄Y  -41
+135  RCLB  36 12
+136  X≤Y?  16 -35
+137  GTOc  22 16 13
+138  X⇄Y  -41
+139  RCLC  36 13
+140  X≤Y?  16 -35
+141  GTOe  22 16 15
+142  X⇄Y  -41
+143  RCLD  36 14
+144  X≤Y?  16 -35
+145  GTOd  22 16 14
+146  1  01
+147  8  08
+148  STOI  35 46
+149  *LBLb  21 16 12
+150  RCL4  36 04
+151  RCLi  36 45
+152  ISZI  16 26 46
+153  RCLi  36 45
+154  X⇄Y  -41
+155  R↓  -31
+156  Yˣ  31
+157  R↑  16 -31
+158  ×  -35
+159  RTN  24
+160  *LBL0  21 00
+161  1  01
+162  0  00
+163  STOI  35 46
+164  GTOb  22 16 12
+165  *LBLc  21 16 13
+166  1  01
+167  2  02
+168  STOI  35 46
+169  GTOb  22 16 12
+170  *LBLe  21 16 15
+171  1  01
+172  4  04
+173  STOI  35 46
+174  GTOb  22 16 12
+175  *LBLd  21 16 14
+176  1  01
+177  6  06
+178  STOI  35 46
+179  GTOb  22 16 12
+180  *LBLD  21 14
+181  0  00
+182  STO2  35 02
+183  STO5  35 05
+184  RTN  24
+185  *LBL8  21 08
+186  RCL2  36 02
+187  3  03
+188  ÷  -24
+189  DSP0  -63 00
+190  GSB1  23 01
+191  RTN  24
+192  *LBLE  21 15
+193  STO0  35 00
+194  X⇄Y  -41
+195  STO1  35 01
+196  STO4  35 04
+197  GSB7  23 07
+198  2  02
+199  ×  -35
+200  RCL7  36 07
+201  ×  -35
+202  RCL1  36 01
+203  X²  53
+204  CHS  -22
+205  RCL0  36 00
+206  X²  53
+207  +  -55
+208  ÷  -24
+209  GSB1  23 01
+210  RTN  24
+211  R/S  51

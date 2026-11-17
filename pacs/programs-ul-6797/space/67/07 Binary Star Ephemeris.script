@@ -1,0 +1,15 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Space Science, program 7, page 35 (PDF page 41), SS-Tau orbit for 1976.9; user instructions page 34 (PDF page 40)
+# The book: B shows 0. then 1.000 (data cards not used: parameters keyed by hand); 2, 3 ... 7 and Crd follow each R/S.
+# A pauses on rho = 0.498 (PRINTx on the 67), then shows theta = 71.661 (steady, checked).
+keys: f DSP DSP 3
+keys: B   => 1.000
+keys: 91.044 R/S   => 2.000
+keys: 1897.58 R/S
+keys: .604 R/S
+keys: .561 R/S
+keys: 131.28 R/S
+keys: 52.86 R/S
+keys: 64.28 R/S   => Crd
+keys: R/S
+keys: 1976.9 A   => 71.661

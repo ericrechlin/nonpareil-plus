@@ -1,0 +1,227 @@
+model: 97
+title: Maximum Tax on Earned Income - 1977 and After
+source: HP-67/97 Users' Library Solutions: Taxes, program 8 (book pages 41-50; PDF pages 47-56); key codes are HP-97 (97 Program Listing I and II, pages 49-50)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: the tax law is that of 1977 (Form 4726, maximum tax on personal service income, Sec. 1348) and long obsolete; the program is kept as printed.
+# Note: A (married), B (single), C (head of household) or f a (estate or trust) take the taxable income and stop with 1.00 flashing;
+# then enter adjusted gross income, earned net income and tax preference income, each with R/S (the display flashes 2.00, 3.00); f b toggles
+# the print option; D prints the Form 4726 line entries. Data must be entered during a pause in the display, not during the loop cycle.
+001  *LBL A  21 11
+002  GSB d  23 16 14
+003  2  02
+004  ST×3  35 -35 03
+005  CLX  -51
+006  5  05
+007  5  05
+008  2  02
+009  EEX  -23
+010  2  02
+011  STO 0  35 00
+012  GTO 3  22 03
+013  *LBL B  21 12
+014  GSB d  23 16 14
+015  4  04
+016  2  02
+017  6  06
+018  GTO 2  22 02
+019  *LBL C  21 13
+020  GSB d  23 16 14
+021  3  03
+022  2  02
+023  1  01
+024  *LBL 2  21 02
+025  ST+3  35 -55 03
+026  CLX  -51
+027  4  04
+028  0  00
+029  2  02
+030  EEX  -23
+031  2  02
+032  STO 0  35 00
+033  GTO 3  22 03
+034  *LBL a  21 16 11
+035  GSB d  23 16 14
+036  CLX  -51
+037  2  02
+038  6  06
+039  EEX  -23
+040  3  03
+041  STO 0  35 00
+042  *LBL 3  21 03
+043  RCL 2  36 02
+044  X≤Y?  16 -35
+045  Yˣ  31
+046  -  -45
+047  2  02
+048  ÷  -24
+049  CHS  -22
+050  STO 4  35 04
+051  RCL 1  36 01
+052  2  02
+053  1  01
+054  STO I  35 46
+055  CLX  -51
+056  +  -55
+057  GSB E  23 15
+058  STO 5  35 05
+059  RCL 2  36 02
+060  ISZ I  16 26 46
+061  GSB E  23 15
+062  STO 6  35 06
+063  CHS  -22
+064  RCL 4  36 04
+065  +  -55
+066  RCL 5  36 05
+067  +  -55
+068  RCL 3  36 03
+069  1  01
+070  0  00
+071  ×  -35
+072  STO 3  35 03
+073  +  -55
+074  STO A  35 11
+075  F0?  16 23 00
+076  SPC  16 -11
+077  F0?  16 23 00
+078  PRTX  -14
+079  RTN  24
+080  *LBL d  21 16 14
+081  3  03
+082  CHS  -22
+083  STO I  35 46
+084  X≷Y  -41
+085  9  09
+086  0  00
+087  3  03
+088  STO 3  35 03
+089  X≷Y  -41
+090  F0?  16 23 00
+091  PRTX  -14
+092  STO 1  35 01
+093  1  01
+094  GSB c  23 16 13
+095  F0?  16 23 00
+096  PRTX  -14
+097  STO 9  35 09
+098  ÷  -24
+099  2  02
+100  GSB c  23 16 13
+101  F0?  16 23 00
+102  PRTX  -14
+103  STO 8  35 08
+104  ×  -35
+105  STO 2  35 02
+106  3  03
+107  GSB c  23 16 13
+108  F0?  16 23 00
+109  PRTX  -14
+110  STO 7  35 07
+111  -  -45
+112  STO 2  35 02
+113  X<0?  16 -45
+114  LN  32
+115  RTN  24
+116  *LBL E  21 15
+117  CF2  16 22 02
+118  CF3  16 22 03
+119  GSB 1  23 01
+120  F2?  16 23 02
+121  RTN  24
+122  1  01
+123  R/S  51
+124  ×  -35
+125  INT  16 34
+126  X≷Y  -41
+127  LSTX  16 -63
+128  FRC  16 44
+129  STO i  35 45
+130  ×  -35
+131  -  -45
+132  CHS  -22
+133  R↑  16 -31
+134  RCL i  36 45
+135  ×  -35
+136  X≷Y  -41
+137  ST+i  35 -55 45
+138  -  -45
+139  RTN  24
+140  *LBL 1  21 01
+141  RCL i  36 45
+142  FRC  16 44
+143  PRTX  -14
+144  X≷Y  -41
+145  R/S  51
+146  F3?  16 23 03
+147  RTN  24
+148  ×  -35
+149  RCL i  36 45
+150  INT  16 34
+151  -  -45
+152  SF2  16 21 02
+153  RTN  24
+154  *LBL c  21 16 13
+155  CF3  16 22 03
+156  PSE  16 51
+157  F3?  16 23 03
+158  GTO 0  22 00
+159  GTO i  22 45
+160  *LBL 0  21 00
+161  X≷Y  -41
+162  R↓  -31
+163  RTN  24
+164  *LBL b  21 16 12
+165  F0?  16 23 00
+166  GTO 4  22 04
+167  SF0  16 21 00
+168  1  01
+169  RTN  24
+170  *LBL 4  21 04
+171  CF0  16 22 00
+172  0  00
+173  RTN  24
+174  *LBL 5  21 05
+175  ISZ I  16 26 46
+176  X≷I  16 -41
+177  DSP 0  -63 00
+178  PRTX  -14
+179  DSP 2  -63 02
+180  X≷I  16 -41
+181  PRTX  -14
+182  RTN  24
+183  *LBL D  21 14
+184  0  00
+185  STO I  35 46
+186  RCL 8  36 08
+187  GSB 5  23 05
+188  RCL 9  36 09
+189  GSB 5  23 05
+190  ÷  -24
+191  GSB 5  23 05
+192  RCL 1  36 01
+193  GSB 5  23 05
+194  ×  -35
+195  GSB 5  23 05
+196  RCL 7  36 07
+197  GSB 5  23 05
+198  -  -45
+199  GSB 5  23 05
+200  RCL 0  36 00
+201  GSB 5  23 05
+202  -  -45
+203  GSB 5  23 05
+204  RCL 4  36 04
+205  GSB 5  23 05
+206  RCL 5  36 05
+207  GSB 5  23 05
+208  RCL 6  36 06
+209  GSB 5  23 05
+210  -  -45
+211  GSB 5  23 05
+212  RCL 3  36 03
+213  GSB 5  23 05
+214  +  -55
+215  RCL 4  36 04
+216  +  -55
+217  GSB 5  23 05
+218  RTN  24
+219  R/S  51

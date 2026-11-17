@@ -1,0 +1,23 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Small Business, page 16 (PDF page 20), sample problem: every register holds its own number; three amounts posted to register 6; the invalid register numbers
+# Hand-written for each model (the P⇄S key differs and the 67 has no printer, so no print: lines;
+# the 67 shows each PRTX output in a pause and PREG pauses on every register).
+# The sample problem starts with all registers loaded with their own number (register 6 holds
+# 6.00): R0-R9 hold 0-9, the registers 10-19 are S0-S9, 20-24 are A-E (the secondary A-E
+# hold 20-24 too, as the tape shows), so the grand total is 300.
+keys: 0 STO 0 1 STO 1 2 STO 2 3 STO 3 4 STO 4 5 STO 5 6 STO 6 7 STO 7 8 STO 8 9 STO 9
+keys: 20 STO A 21 STO B 22 STO C 23 STO D 24 STO E
+keys: f CHS 10 STO 0 11 STO 1 12 STO 2 13 STO 3 14 STO 4 15 STO 5 16 STO 6 17 STO 7 18 STO 8 19 STO 9
+keys: 20 STO A 21 STO B 22 STO C 23 STO D 24 STO E f CHS
+# Note: the book shows two decimals, but the program works in DSP 0 (step 006); checks follow the
+# calculator, the book's text is in the comments.
+keys: R/S => 0.   # book: 0.00; the program shows DSP 0 (step 006)
+keys: 6 A => 6.   # book: 6.00; the program shows DSP 0 (step 006)
+keys: 97.01 E => 97.   # book: 97.01; the program shows DSP 0 (step 006)
+keys: 19.76 E => 20.   # book: 19.76; the program shows DSP 0 (step 006)
+keys: 12.18 E => 12.   # book: 12.18; the program shows DSP 0 (step 006)
+# B lists the registers, prints the new grand total and writes the data card (two sides).
+keys: B
+wait: 300
+keys:                                  => Crd
+keys: f DSP 2 RCL 6                      => 134.95   # book: 134.95 (R6 = 6 + 97.01 + 19.76 + 12.18)

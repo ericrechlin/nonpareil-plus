@@ -1,0 +1,24 @@
+model: 67
+# Hand-written: 1/x is h 1/x (code 35 62) on the 67, #52 on the 97.
+source: HP-67/97 Users' Library Solutions: Thermal and Transport Sciences, page 18 (PDF page 22), examples 1-4
+# Example 1, ideal gas: 0.63 g moles of air in 25,000 cm3 at 1200 K, R = 83.14: pressure in bars.
+# The book keys f A f A and says to press f A until 0.00 is displayed; from the power-on state (flag 0 clear) one f A gives 0.00.
+keys: f A                        => 0.00
+keys: 25000 B .63 C 83.14 D
+keys: 1200 E A                   => 2.51
+# Example 2, ideal gas (0.00 again: two f A from here): specific volume of a gas at 1 atm, 513 R, molecular weight 29, R = 0.7302.
+keys: f A f A                    => 0.00
+keys: 513 E 29 #35 #62 C 0.7302
+keys: D 1 A B                    => 12.92
+# Density, then at 1.32 atm and 555 R.
+keys: #35 #62                        => 0.08
+keys: 1.32 A 555 E B #35 #62         => 0.09
+# Example 3, Redlich-Kwong: V = 800 cm3/g mole at 400 K, Tc 305.5, Pc 48.2, R 82.05: pressure in atm.
+keys: f A                        => 1.00
+keys: 305.5 f B 48.2 f C 82.05
+keys: D 1 C 400 E 800 B A        => 36.27
+# Example 4, Redlich-Kwong (1.00 after two f A): 6 g moles CO2 at 50 atm, 500 K, Tc 304.2, Pc 72.9: volume in cm3, then moles in 5 liters.
+keys: f A f A                    => 1.00
+keys: 72.9 f C 304.2 f B 82.05
+keys: D 6 C 50 A 500 E B         => 4695.86
+keys: 5000 B C                   => 6.39

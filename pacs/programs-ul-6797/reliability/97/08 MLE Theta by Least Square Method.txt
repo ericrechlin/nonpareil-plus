@@ -1,0 +1,43 @@
+model: 97
+title: MLE: θ̂ by Least Square Method
+source: HP-67/97 Users' Library Solutions: Reliability/QA, program 8 (book pages 30-37; PDF pages 34-41); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: clear the registers (f CL REG) first. B sets DSP 4.
+001  *LBLA  21 11
+002  X²  53
+003  ST+1  35 -55 01
+004  1  01
+005  ST+2  35 -55 02
+006  X≷Y  -41
+007  RTN  24
+008  *LBLB  21 12
+009  RCL2  36 02
+010  ENT↑  -21
+011  ENT↑  -21
+012  ENT↑  -21
+013  1  01
+014  ST+3  35 -55 03
+015  RCL3  36 03
+016  X≷Y  -41
+017  R↓  -31
+018  -  -45
+019  X≷Y  -41
+020  ÷  -24
+021  DSP4  -63 04
+022  RTN  24
+023  *LBLC  21 13
+024  LN  32
+025  RTN  24
+026  *LBLD  21 14
+027  ENT↑  -21
+028  R/S  51
+029  ×  -35
+030  ST+4  35 -55 04
+031  RTN  24
+032  *LBLE  21 15
+033  RCL4  36 04
+034  RCL1  36 01
+035  ÷  -24
+036  CHS  -22
+037  1/X  52
+038  RTN  24

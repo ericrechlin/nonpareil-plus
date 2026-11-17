@@ -1,0 +1,165 @@
+model: 67
+title: Kepler's Equation
+source: HP-67/97 Users' Library Solutions: Space Science, program 9 (book pages 43-49; PDF pages 49-55); key codes are HP-67 (typewritten form headed "67 Program Listing", key entries typed with hyphens as f-LBL-A, h-RTN)
+# Note: this program ("Space Science and Technology No. (5) Kepler's Equation") is not in the book's table of contents (which lists 8 programs); it follows Precession/Galactic Coordinates on pages 43-49.
+# Note: the printed form's step 100 has KEY ENTRY "+" and no KEY CODE; the code is 61 (+), set by the form's own step count and the program's flow (R1 + R4: v + dv).
+# Note: step 065 is printed with KEY ENTRY "GTO-3" but KEY CODE "33-03" (STO 3). Transcribed GTO 3 (22 03): the entry and the flow (LBL 3 follows) say GTO 3, and STO 3 would overwrite n and fail the example (it shows 16.5320 instead of 17.0453); with 22 03 every printed value of the example is reproduced.
+# Data (registers, page 45): R_A mu (km3/s2), R_B period (s), R_C periapsis distance (km), R_D time at periapsis (hh.mmss), R_E 3600, R_7 stop difference, R_9 new time, R_4 dv; the planetary mu and radius table is on page 47.
+# SET STATUS: flags 0-3 off, DEG, FIX 4 (the form prints no SET STATUS).
+001  f LBL A  31 25 11
+002  1  01
+003  RCL B  34 12
+004  g x²  32 54
+005  RCL A  34 11
+006  x  71
+007  h π  35 73
+008  g x²  32 54
+009  4  04
+010  x  71
+011  ÷  81
+012  h x≷y  35 52
+013  3  03
+014  ÷  81
+015  h y^x  35 63  # as printed (h-y^x); the code 35 63 is y^x
+016  STO 0  33 00
+017  RCL C  34 13
+018  h x≷y  35 52
+019  ÷  81
+020  -  51
+021  STO C  33 13
+022  h π  35 73
+023  2  02
+024  x  71
+025  RCL B  34 12
+026  ÷  81
+027  STO 3  33 03
+028  h RTN  35 22
+029  f LBL B  31 25 12
+030  STO 1  33 01
+031  1  01
+032  h x≷y  35 52
+033  1  01
+034  RCL C  34 13
+035  g x²  32 54
+036  -  51
+037  RCL 0  34 00
+038  x  71
+039  h x≷y  35 52
+040  f COS  31 63
+041  RCL C  34 13
+042  x  71
+043  1  01
+044  +  61
+045  ÷  81
+046  STO 2  33 02
+047  RCL 0  34 00
+048  ÷  81
+049  -  51
+050  RCL C  34 13
+051  ÷  81
+052  h RAD  35 42
+053  g COS  32 63  # as printed (g-cos, the arc cosine: E = cos^-1[(1 - r/a)/e]); the code 32 63 is COS^-1
+054  ENT  41
+055  ENT  41
+056  RCL 1  34 01
+057  g RAD  32 73  # as printed (g-RAD); the code 32 73 is D->R (degrees to radians), as the program needs for v
+058  h π  35 73
+059  g x>y  32 81
+060  GTO 1  22 01
+061  GTO 2  22 02
+062  f LBL 1  31 25 01
+063  h R↓  35 53
+064  h R↓  35 53
+065  GTO 3  22 03  # printed code 33 03 (STO 3) against entry GTO-3: GTO 3 settled from the program's flow and the example, see the note above
+066  f LBL 3  31 25 03
+067  f SIN  31 62
+068  RCL C  34 13
+069  x  71
+070  -  51
+071  RCL 3  34 03
+072  ÷  81
+073  h PAUSE  35 72
+074  h DEG  35 41
+075  RCL E  34 15
+076  ÷  81
+077  g H.MS  32 74  # as printed (g-hms); the code 32 74 is decimal hours to H.MS (dt in hms)
+078  RCL D  34 14
+079  h HMS+  35 83
+080  h RTN  35 22
+081  f LBL 2  31 25 02
+082  h x≷y  35 52
+083  CLX  44
+084  2  02
+085  x  71
+086  h x≷y  35 52
+087  -  51
+088  ENT  41
+089  GTO 3  22 03
+090  f LBL C  31 25 13
+091  f GSB B  31 22 12
+092  STO 8  33 08
+093  RCL 9  34 09
+094  g x>y  32 81
+095  GTO 4  22 04
+096  GTO 5  22 05
+097  f LBL 4  31 25 04
+098  RCL 1  34 01
+099  RCL 4  34 04
+100  +  61
+101  GTO C  22 13
+102  f LBL 5  31 25 05
+103  RCL 8  34 08
+104  RCL 9  34 09
+105  CHS  42
+106  h HMS+  35 83
+107  h ABS  35 64
+108  RCL 7  34 07
+109  g x≤y  32 71
+110  GTO 6  22 06
+111  GTO 7  22 07
+112  f LBL 6  31 25 06
+113  RCL 1  34 01
+114  RCL 4  34 04
+115  -  51
+116  RCL 4  34 04
+117  5  05
+118  ÷  81
+119  STO 4  33 04
+120  +  61
+121  GTO C  22 13
+122  f LBL 7  31 25 07
+123  RCL 2  34 02
+124  RCL 1  34 01
+125  h RTN  35 22
+126  f LBL D  31 25 14
+127  2  02
+128  RCL 2  34 02
+129  ÷  81
+130  RCL 0  34 00
+131  h 1/x  35 62
+132  -  51
+133  RCL A  34 11
+134  x  71
+135  f √x  31 54
+136  h RTN  35 22
+137  f LBL E  31 25 15
+138  1  01
+139  RCL C  34 13
+140  g x²  32 54
+141  -  51
+142  RCL 0  34 00
+143  x  71
+144  RCL A  34 11
+145  x  71
+146  f √x  31 54
+147  h x≷y  35 52
+148  RCL 2  34 02
+149  x  71
+150  ÷  81
+151  g SIN⁻¹  32 62
+152  R/S  84
+153  9  09
+154  0  00
+155  h x≷y  35 52
+156  -  51
+157  h RTN  35 22

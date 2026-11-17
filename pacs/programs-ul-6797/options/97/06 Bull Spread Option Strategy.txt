@@ -1,0 +1,75 @@
+model: 97
+title: Bull Spread Option Strategy
+source: HP-67/97 Users' Library Solutions: Options/Technical Stock Analysis, program 6 (book pages 27-31; PDF pages 31-35); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing, codes from the tape's mnemonics)
+# Note: labels A and B each appear three times and D and E twice, as printed: each press of a label key finds the next one after the current step, so the inputs go in the order of the User Instructions (A: # short, price, exercise price; B: # long, price, exercise price; D twice; E twice).
+# Steps 052-069 are printed darker than the rest of the tape (a later printing); they are read as printed.
+# SET STATUS: not filled in.
+001  *LBLA  21 11
+002  STO1  35 01
+003  RTN  24
+004  *LBLA  21 11
+005  STO2  35 02
+006  RTN  24
+007  *LBLA  21 11
+008  STO3  35 03
+009  RTN  24
+010  *LBLB  21 12
+011  STO4  35 04
+012  RTN  24
+013  *LBLB  21 12
+014  STO5  35 05
+015  RTN  24
+016  *LBLB  21 12
+017  STO6  35 06
+018  RTN  24
+019  *LBLC  21 13
+020  STO7  35 07
+021  RTN  24
+022  *LBLD  21 14
+023  RCL6  36 06
+024  RCL5  36 05
+025  +  -55
+026  RCL1  36 01
+027  RCL4  36 04
+028  ÷  -24
+029  RCL2  36 02
+030  ×  -35
+031  -  -45
+032  RTN  24
+033  *LBLD  21 14
+034  RCL7  36 07
+035  ÷  -24
+036  1  01
+037  -  -45
+038  EEX  -23
+039  2  02
+040  ×  -35
+041  RTN  24
+042  *LBLE  21 15
+043  RCL1  36 01
+044  RCL4  36 04
+045  ÷  -24
+046  STO8  35 08
+047  RCL2  36 02
+048  RCL3  36 03
+049  +  -55
+050  ×  -35
+051  RCL5  36 05
+052  RCL6  36 06
+053  +  -55
+054  -  -45
+055  RCL8  36 08
+056  1  01
+057  -  -45
+058  ÷  -24
+059  RTN  24
+060  *LBLE  21 15
+061  RCL7  36 07
+062  ÷  -24
+063  1  01
+064  -  -45
+065  EEX  -23
+066  2  02
+067  ×  -35
+068  RTN  24
+069  R/S  51

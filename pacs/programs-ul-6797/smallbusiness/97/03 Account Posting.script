@@ -1,0 +1,114 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Small Business, page 16 (PDF page 20), sample problem: every register holds its own number; three amounts posted to register 6; the invalid register numbers
+# Print mode MAN (switch 1 position 0): the book says to run with the printer in manual mode.
+switch: 1 0
+# The sample problem starts with all registers loaded with their own number (register 6 holds
+# 6.00): R0-R9 hold 0-9, the registers 10-19 are S0-S9, 20-24 are A-E (the secondary A-E
+# print 20-24 too, as the tape shows), so the grand total is 300.
+keys: 0 STO 0
+keys: 1 STO 1
+keys: 2 STO 2
+keys: 3 STO 3
+keys: 4 STO 4
+keys: 5 STO 5
+keys: 6 STO 6
+keys: 7 STO 7
+keys: 8 STO 8
+keys: 9 STO 9
+keys: 20 STO A
+keys: 21 STO B
+keys: 22 STO C
+keys: 23 STO D
+keys: 24 STO E
+keys: f CLx
+keys: 10 STO 0
+keys: 11 STO 1
+keys: 12 STO 2
+keys: 13 STO 3
+keys: 14 STO 4
+keys: 15 STO 5
+keys: 16 STO 6
+keys: 17 STO 7
+keys: 18 STO 8
+keys: 19 STO 9
+keys: 20 STO A
+keys: 21 STO B
+keys: 22 STO C
+keys: 23 STO D
+keys: 24 STO E
+keys: f CLx
+# R/S starts the program: the grand total, then it is set up to post to register 0. The waits
+# let the printer finish (a key pressed while the program prints would stop it).
+# Note: the book's tape shows two decimals (0.00, 6.00, 97.01 ...), but the program prints in
+# DSP 0 (step 006), so the checks below are what it prints; the book's text is in the comments.
+keys: R/S
+wait: 30
+print: 300.00 ***
+print: 0. ***   # book: 0.00; the program prints in DSP 0 (step 006)
+# 6 A selects register 6, then three amounts are posted (E).
+keys: 6 A
+wait: 30
+print: 6. ***   # book: 6.00; the program prints in DSP 0 (step 006)
+keys: 97.01 E
+wait: 30
+print: 97. ***   # book: 97.01; the program prints in DSP 0 (step 006)
+keys: 19.76 E
+wait: 30
+print: 20. ***   # book: 19.76; the program prints in DSP 0 (step 006)
+keys: 12.18 E
+wait: 30
+print: 12. ***   # book: 12.18; the program prints in DSP 0 (step 006)
+# B lists the registers (R6 now holds 6 + 128.95), prints the new grand total and writes the
+# data card (two sides: both register sets are in use).
+keys: B
+wait: 60
+print: 0. 0   # book: 0.00; the program prints in DSP 0 (step 006)
+print: 1. 1   # book: 1.00; the program prints in DSP 0 (step 006)
+print: 2. 2   # book: 2.00; the program prints in DSP 0 (step 006)
+print: 3. 3   # book: 3.00; the program prints in DSP 0 (step 006)
+print: 4. 4   # book: 4.00; the program prints in DSP 0 (step 006)
+print: 5. 5   # book: 5.00; the program prints in DSP 0 (step 006)
+print: 135. 6   # book: 134.95; the program prints in DSP 0 (step 006)
+print: 7. 7   # book: 7.00; the program prints in DSP 0 (step 006)
+print: 8. 8   # book: 8.00; the program prints in DSP 0 (step 006)
+print: 9. 9   # book: 9.00; the program prints in DSP 0 (step 006)
+print: 20. A   # book: 20.00; the program prints in DSP 0 (step 006)
+print: 21. B   # book: 21.00; the program prints in DSP 0 (step 006)
+print: 22. C   # book: 22.00; the program prints in DSP 0 (step 006)
+print: 23. D   # book: 23.00; the program prints in DSP 0 (step 006)
+print: 24. E   # book: 24.00; the program prints in DSP 0 (step 006)
+print: 0. I   # book: 0.00; the program prints in DSP 0 (step 006)
+print: 10. 0   # book: 10.00; the program prints in DSP 0 (step 006)
+print: 11. 1   # book: 11.00; the program prints in DSP 0 (step 006)
+print: 12. 2   # book: 12.00; the program prints in DSP 0 (step 006)
+print: 13. 3   # book: 13.00; the program prints in DSP 0 (step 006)
+print: 14. 4   # book: 14.00; the program prints in DSP 0 (step 006)
+print: 15. 5   # book: 15.00; the program prints in DSP 0 (step 006)
+print: 16. 6   # book: 16.00; the program prints in DSP 0 (step 006)
+print: 17. 7   # book: 17.00; the program prints in DSP 0 (step 006)
+print: 18. 8   # book: 18.00; the program prints in DSP 0 (step 006)
+print: 19. 9   # book: 19.00; the program prints in DSP 0 (step 006)
+print: 20. A   # book: 20.00; the program prints in DSP 0 (step 006)
+print: 21. B   # book: 21.00; the program prints in DSP 0 (step 006)
+print: 22. C   # book: 22.00; the program prints in DSP 0 (step 006)
+print: 23. D   # book: 23.00; the program prints in DSP 0 (step 006)
+print: 24. E   # book: 24.00; the program prints in DSP 0 (step 006)
+print: 0. I   # book: 0.00; the program prints in DSP 0 (step 006)
+print: 429. ***   # book: 428.95; the program prints in DSP 0 (step 006)
+keys:                                  => Crd
+data: write posting-1
+keys:                                  => Crd
+data: write posting-2
+keys:                                  => 710.77345
+# Cents kept in the registers: R6 = 6 + 97.01 + 19.76 + 12.18 (checked in DSP 2).
+keys: DSP 2 RCL 6                      => 134.95   # book: 134.95
+keys: DSP 0
+# Invalid register numbers: 25 (greater than 24) and -1 (smaller than 0).
+keys: 25 A
+wait: 30
+print: 25. ***   # book: 25.00; DSP 0
+print: 9.999999999+99 ***
+keys: CLx -1 A
+wait: 30
+print: -1. ***
+print: 0.000000000 ***

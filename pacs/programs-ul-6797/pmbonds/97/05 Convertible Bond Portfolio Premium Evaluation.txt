@@ -1,0 +1,110 @@
+model: 97
+title: Convertible Bond Portfolio Premium Evaluation
+source: HP-67/97 Users' Library Solutions: Portfolio Management/Bonds and Notes, program 5 (book pages 28-31; PDF pages 32-35); key codes are HP-97 (the form reads "97 Program Listing I"; a printed tape listing)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# Note: up to 14 bond issues: conversion factor and weight packed XXX.XXYY (weight YY,
+# 1-99) in R0-R9 and A-D (C.F. 1-14), kept on side 2 of the program card (E writes them).
+# f a initializes; A takes the bond price (percent of par; no entry skips the issue), B the
+# stock price. For fewer than 14 issues, steps 091-092 (23) can be changed: 22 for 13, 21
+# for 12, etc.
+001  *LBLa  21 16 11
+002  RCLD  36 14
+003  RCLC  36 13
+004  RCLB  36 12
+005  RCLA  36 11
+006  P⇄S  16 -51
+007  CLRG  16 -53
+008  P⇄S  16 -51
+009  STOA  35 11
+010  R↓  -31
+011  STOB  35 12
+012  R↓  -31
+013  STOC  35 13
+014  R↓  -31
+015  STOD  35 14
+016  CF3  16 22 03
+017  RTN  24
+018  *LBLA  21 11
+019  DSP2  -63 02
+020  RCLi  36 45
+021  F3?  16 23 03
+022  GTO3  22 03
+023  GTO2  22 02
+024  *LBL3  21 03
+025  EEX  -23
+026  2  02
+027  ×  -35
+028  ENT↑  -21
+029  FRC  16 44
+030  STOE  35 15
+031  -  -45
+032  EEX  -23
+033  3  03
+034  ÷  -24
+035  ÷  -24
+036  *LBL2  21 02
+037  ISZI  16 26 46
+038  1  01
+039  0  00
+040  RCLI  36 46
+041  X=Y?  16 -33
+042  GSB7  23 07
+043  R↓  -31
+044  R↓  -31
+045  RTN  24
+046  *LBL7  21 07
+047  ENT↑  -21
+048  +  -55
+049  STOI  35 46
+050  RTN  24
+051  *LBLB  21 12
+052  X⇄Y  -41
+053  %CH  16 55
+054  DSP1  -63 01
+055  1  01
+056  0  00
+057  0  00
+058  X≤Y?  16 -35
+059  DSP0  -63 00
+060  X⇄Y  -41
+061  ENT↑  -21
+062  ENT↑  -21
+063  RCLE  36 15
+064  ENT↑  -21
+065  R↓  -31
+066  ×  -35
+067  R↑  16 -31
+068  Σ+  56
+069  CF3  16 22 03
+070  R↓  -31
+071  R↓  -31
+072  RTN  24
+073  *LBLC  21 13
+074  RCLΣ  36 56
+075  ÷  -24
+076  DSP1  -63 01
+077  RTN  24
+078  *LBLD  21 14
+079  DSP4  -63 04
+080  0  00
+081  STOI  35 46
+082  *LBL4  21 04
+083  RCLi  36 45
+084  PSE  16 51
+085  ISZI  16 26 46
+086  1  01
+087  0  00
+088  RCLI  36 46
+089  X=Y?  16 -33
+090  GSB7  23 07
+091  2  02
+092  3  03
+093  RCLI  36 46
+094  X>Y?  16 -34
+095  RTN  24
+096  GTO4  22 04
+097  *LBLE  21 15
+098  GSBa  23 16 11
+099  WDTA  16 -61
+100  RTN  24
+101  R/S  51

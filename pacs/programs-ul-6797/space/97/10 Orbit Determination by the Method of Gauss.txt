@@ -1,0 +1,224 @@
+model: 97
+title: Orbit Determination by the Method of Gauss
+source: HP-67/97 Users' Library Solutions: Space Science, program 10 (book pages 50-54; PDF pages 56-60); key codes are HP-97 (the form reads "97 Program Listing I/II", an HP-97 printer tape). The table of contents (PDF page 4) lists 8 programs and not this one nor Kepler's Equation; the cover says "10 programs in Space Sciences".
+# Note: the output is printed on the HP-97 (PRST, step 206); on the HP-67 roll the stack down to read the velocity (x-dot in X, y-dot in Y, z-dot in Z). Inputs: mu ENTER k A; t1 ENTER z1 ENTER y1 ENTER x1 B; t2 ENTER z2 ENTER y2 ENTER x2 C; then E. Do not repeat step 3 (B) without repeating step 4 (C).
+# Note: the GTO 0 at step 208 has no LBL 0 (as printed; the label list says "0 Error"): the program is stopped by R/S at 207.
+# Registers: R0 r1, R1 x1, R2 y1, R3 z1, R4 x2, R5 y2, R6 z2, R7 r2, R8 a^(3/2), R9 E2-E1, S0 m, S1 l, S2 y, S4 chi, S5 sin((E2-E1)/2), S6 E2-E1, RA k, RB mu, RC t1, RD t2 and tau, RE used and g-dot... (the form: "Used & c'/k"), RI f.
+# SET STATUS: flags 0-3 off, GRAD (as marked on the form; the program sets RAD itself), FIX 4.
+001  *LBL A  21 11
+002  STO A  35 11
+003  R↓  -31
+004  STO B  35 12
+005  R/S  51
+006  *LBL B  21 12
+007  STO 1  35 01
+008  R↓  -31
+009  STO 2  35 02
+010  R↓  -31
+011  STO 3  35 03
+012  R↓  -31
+013  STO C  35 13
+014  R/S  51
+015  *LBL C  21 13
+016  STO 4  35 04
+017  R↓  -31
+018  STO 5  35 05
+019  R↓  -31
+020  STO 6  35 06
+021  R↓  -31
+022  STO D  35 14
+023  R/S  51
+024  *LBL E  21 15
+025  RAD  16 -22
+026  RCL D  36 14
+027  RCL C  36 13
+028  -  -45
+029  RCL A  36 11
+030  ×  -35
+031  STO D  35 14
+032  RCL 1  36 01
+033  RCL 2  36 02
+034  →P  34
+035  RCL 3  36 03
+036  →P  34
+037  STO 0  35 00
+038  RCL 4  36 04
+039  RCL 5  36 05
+040  →P  34
+041  RCL 6  36 06
+042  →P  34
+043  STO 7  35 07
+044  RCL 1  36 01
+045  RCL 4  36 04
+046  ×  -35
+047  RCL 2  36 02
+048  RCL 5  36 05
+049  ×  -35
+050  +  -55
+051  RCL 3  36 03
+052  RCL 6  36 06
+053  ×  -35
+054  +  -55
+055  RCL 0  36 00
+056  ÷  -24
+057  RCL 7  36 07
+058  ÷  -24
+059  COS⁻¹  16 42
+060  2  02
+061  ÷  -24
+062  COS  42
+063  RCL 0  36 00
+064  RCL 7  36 07
+065  ×  -35
+066  √X  54
+067  ×  -35
+068  STO E  35 15
+069  RCL 0  36 00
+070  RCL 7  36 07
+071  +  -55
+072  RCL E  36 15
+073  ÷  -24
+074  4  04
+075  ÷  -24
+076  .  -62
+077  5  05
+078  -  -45
+079  RCL D  36 14
+080  X²  53
+081  RCL B  36 12
+082  ×  -35
+083  RCL E  36 15
+084  2  02
+085  ×  -35
+086  3  03
+087  Yˣ  31
+088  ÷  -24
+089  P⇄S  16 -51
+090  STO 0  35 00
+091  R↓  -31
+092  STO 1  35 01
+093  1  01
+094  STO 2  35 02
+095  *LBL 9  21 09
+096  RCL 2  36 02
+097  X²  53
+098  1/X  52
+099  RCL 0  36 00
+100  ×  -35
+101  RCL 1  36 01
+102  -  -45
+103  STO 4  35 04
+104  4  04
+105  ×  -35
+106  1  01
+107  RCL 4  36 04
+108  -  -45
+109  ×  -35
+110  √X  54
+111  STO 5  35 05
+112  1  01
+113  RCL 4  36 04
+114  2  02
+115  ×  -35
+116  -  -45
+117  →P  34
+118  X⇄Y  -41
+119  2  02
+120  ×  -35
+121  STO 6  35 06
+122  ENT↑  -21
+123  SIN  41
+124  -  -45
+125  RCL 5  36 05
+126  3  03
+127  Yˣ  31
+128  ÷  -24
+129  RCL 1  36 01
+130  RCL 4  36 04
+131  +  -55
+132  ×  -35
+133  1  01
+134  +  -55
+135  RCL 2  36 02
+136  X⇄Y  -41
+137  STO 2  35 02
+138  ÷  -24
+139  1  01
+140  -  -45
+141  FIX  -11
+142  DSP 9  -63 09
+143  RND  16 24
+144  X≠0?  16 -42
+145  GTO 9  22 09
+146  RCL D  36 14
+147  RCL B  36 12
+148  √X  54
+149  ×  -35
+150  2  02
+151  ÷  -24
+152  RCL 2  36 02
+153  ÷  -24
+154  RCL E  36 15
+155  ÷  -24
+156  RCL 5  36 05
+157  ÷  -24
+158  RCL 6  36 06
+159  P⇄S  16 -51
+160  STO 9  35 09
+161  X⇄Y  -41
+162  STO 8  35 08
+163  X²  53
+164  ST× 8  35 -35 08
+165  RCL 0  36 00
+166  ÷  -24
+167  RCL 9  36 09
+168  COS  42
+169  1  01
+170  -  -45
+171  ×  -35
+172  1  01
+173  +  -55
+174  STO I  35 46
+175  RCL 9  36 09
+176  SIN  41
+177  LSTX  16 -63
+178  -  -45
+179  RCL 8  36 08
+180  ×  -35
+181  RCL B  36 12
+182  √X  54
+183  ÷  -24
+184  RCL D  36 14
+185  +  -55
+186  RCL A  36 11
+187  ÷  -24
+188  STO E  35 15
+189  DSP 9  -63 09
+190  RCL 4  36 04
+191  RCL 1  36 01
+192  GSB 8  23 08
+193  STO 4  35 04
+194  RCL 5  36 05
+195  RCL 2  36 02
+196  GSB 8  23 08
+197  STO 5  35 05
+198  RCL 6  36 06
+199  RCL 3  36 03
+200  GSB 8  23 08
+201  STO 6  35 06
+202  0  00
+203  X⇄Y  -41
+204  RCL 5  36 05
+205  RCL 4  36 04
+206  PRST  16 -14
+207  R/S  51
+208  GTO 0  22 00
+209  *LBL 8  21 08
+210  SCI  -12
+211  RCL I  36 46
+212  ×  -35
+213  -  -45
+214  RCL E  36 15
+215  ÷  -24
+216  RTN  24
+217  R/S  51

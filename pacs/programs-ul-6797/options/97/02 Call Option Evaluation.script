@@ -1,0 +1,25 @@
+# copied by tools/ul_6797.py from ../67/02 Call Option Evaluation.script
+model: 97
+source: HP-67/97 Users' Library Solutions: Options/Technical Stock Analysis, page 7 (PDF page 11), sample problem a)-d) (HP stock, 3/28/77)
+# a) May series: implied volatility (E solves for V by the secant method from the guess in R6;
+# the search runs longer than a check waits, so the scripts wait: before checking the root)
+keys: 1.0625 STO 1 .05 STO 2 56 ENTER 365 ÷ STO 3 80 STO 4 75.5 STO 5 .3 STO 6
+keys: E
+wait: 60
+keys:                          => 0.21
+# a) Aug series
+keys: 3.75 STO 1 146 ENTER 365 ÷ STO 3
+keys: E
+wait: 60
+keys:                          => 0.26
+# b) slope wrt stock price
+# Settled: the book's "0.26 STO 6" stores the 0.26 shown (E's unrounded 0.2617 in X), which gives
+# its 0.44 and 7.65; re-keying 0.26 gives 0.44 and 7.60.
+keys: STO 6 D                  => 0.44
+# c) slope wrt time ($/year). Both calculators show 7.60 with V = 0.26 (the exact Black-Scholes
+# value is 7.603). The book's 7.65 is the slope at the unrounded implied volatility 0.2617 that E
+# leaves in X: pressing STO 6 right after E in b) (instead of keying 0.26) gives 0.44 and then 7.65.
+# Kept as printed (failing).
+keys: f D                      => 7.65
+# d) Aug option price at volatility 0.30
+keys: .30 STO 6 C              => 4.47

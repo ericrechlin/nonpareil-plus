@@ -1,0 +1,90 @@
+model: 97
+title: Working Capital Needs - Bardahl Formula
+source: HP-67/97 Users' Library Solutions: Small Business, program 12 (book pages 64-68; PDF pages 68-72); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: the labels A (001, 004, 007), C (013, 016) and D (019, 022) repeat on purpose: the
+# program relies on the forward label search, so each further press of A, C or D takes the
+# next one (A: store, then subtract depreciation, then subtract income tax; C and D: the
+# beginning, then the ending inventory or receivables). f E (LBL e) calculates.
+# A missing input ends in GTO 9, which has no LBL 9: Error.
+001  *LBL A  21 11
+002  STO 1  35 01
+003  RTN  24
+004  *LBL A  21 11
+005  ST- 1  35 -45 01
+006  RTN  24
+007  *LBL A  21 11
+008  ST- 1  35 -45 01
+009  RTN  24
+010  *LBL B  21 12
+011  STO 2  35 02
+012  RTN  24
+013  *LBL C  21 13
+014  STO 3  35 03
+015  RTN  24
+016  *LBL C  21 13
+017  STO 4  35 04
+018  RTN  24
+019  *LBL D  21 14
+020  STO 6  35 06
+021  RTN  24
+022  *LBL D  21 14
+023  STO 7  35 07
+024  RTN  24
+025  *LBL E  21 15
+026  STO 5  35 05
+027  RTN  24
+028  *LBL e  21 16 15
+029  RCL 1  36 01
+030  X≠0?  16 -42
+031  RCL 2  36 02
+032  X≠0?  16 -42
+033  RCL 3  36 03
+034  X≠0?  16 -42
+035  RCL 4  36 04
+036  X≠0?  16 -42
+037  RCL 5  36 05
+038  X≠0?  16 -42
+039  RCL 6  36 06
+040  X≠0?  16 -42
+041  RCL 7  36 07
+042  X=0?  16 -43
+043  GTO 9  22 09
+044  RCL 3  36 03
+045  RCL 4  36 04
+046  +  -55
+047  2  02
+048  ÷  -24
+049  RCL 2  36 02
+050  ÷  -24
+051  3  03
+052  6  06
+053  5  05
+054  STO 8  35 08
+055  ×  -35
+056  STO 9  35 09
+057  RCL 6  36 06
+058  RCL 7  36 07
+059  +  -55
+060  2  02
+061  ÷  -24
+062  RCL 5  36 05
+063  ÷  -24
+064  RCL 8  36 08
+065  ×  -35
+066  STO 8  35 08
+067  +  -55
+068  3  03
+069  6  06
+070  5  05
+071  ÷  -24
+072  ENT↑  -21
+073  ENT↑  -21
+074  RCL 1  36 01
+075  ×  -35
+076  RTN  24
+077  *LBL a  21 16 11
+078  CLRG  16 -53
+079  0  00
+080  RTN  24
+081  R/S  51

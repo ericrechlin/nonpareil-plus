@@ -1,0 +1,234 @@
+model: 97
+title: Critical Reactor Code
+source: HP-67/97 Users' Library Solutions: Physics, program 10 (book pages 47-53; PDF pages 51-57); key codes are HP-97 (a printed tape listing, Program Listing I and II)
+# SET STATUS: flag 0 off, flag 1 on or off (on: sphere, off: cube), flag 2 off, flag 3 on, DEG, FIX, n = 5.
+# Note: the program reads its constants from a data card (book page 48 lists the registers, page 49 the values
+# for U-235, Pu-239, H2O, D2O and C). Book page 49, U-235 fuel in a graphite (C) moderator, as the sample uses:
+# Data card (page 49): R0 19.1, R1 238, R2 .04833, R4 .0002728, R5 3.0, R6 38, R7 .0608, R8 580, R9 2.6,
+# S8 59, S9 1.55, B 680, C 2.7 (R3 and R2 are computed by B; the enrichment A is not printed).
+# Note: store the enrichment % in A, the fuel pin radius a in D and the fuel cell radius b in E (User Instructions
+# step 5 prints STO D for b; register E holds b), and the reactor radius in S6 (P⇄S STO 6 P⇄S).
+# Note: run A, B, C, D, then E (set flag 1 for a sphere, clear it for a cube); f e recalls K (S5 = η f ρ ε PL).
+001  *LBLA  21 11
+002  1  01
+003  0  00
+004  0  00
+005  RCLA  36 11
+006  -  -45
+007  RCLA  36 11
+008  ÷  -24
+009  RCLC  36 13
+010  ×  -35
+011  RCLB  36 12
+012  +  -55
+013  RCL8  36 08
+014  RCL9  36 09
+015  ×  -35
+016  X⇄Y  -41
+017  ÷  -24
+018  P⇄S  16 -51
+019  STO0  35 00
+020  STO5  35 05
+021  P⇄S  16 -51
+022  RTN  24
+023  *LBLB  21 12
+024  RCL0  36 00
+025  RCL1  36 01
+026  ÷  -24
+027  .  -62
+028  6  06
+029  0  00
+030  2  02
+031  3  03
+032  ×  -35
+033  STO2  35 02
+034  RCLA  36 11
+035  %  55
+036  RCLB  36 12
+037  ×  -35
+038  1  01
+039  0  00
+040  0  00
+041  RCLA  36 11
+042  -  -45
+043  RCL2  36 02
+044  X⇄Y  -41
+045  %  55
+046  RCLC  36 13
+047  ×  -35
+048  +  -55  # adds N (left in Y by % at 045), not the fissile term N A% σa of 034-037, to ΣaF: as printed; the book's f .811 agrees (with the fissile term f is 0.81179)
+049  STO3  35 03
+050  P⇄S  16 -51
+051  RCLD  36 14
+052  RCL9  36 09
+053  ÷  -24
+054  2  02
+055  ÷  -24
+056  STOI  35 46
+057  6  06
+058  Yˣ  31
+059  4  04
+060  8  08
+061  1/X  52
+062  ×  -35
+063  RCLI  36 46
+064  4  04
+065  Yˣ  31
+066  1  01
+067  2  02
+068  1/X  52
+069  ×  -35
+070  CHS  -22
+071  +  -55
+072  RCLI  36 46
+073  X²  53
+074  .  -62
+075  5  05
+076  ×  -35
+077  +  -55
+078  1  01
+079  +  -55
+080  RCLE  36 15
+081  X²  53
+082  STOI  35 46
+083  RCLD  36 14
+084  X²  53
+085  -  -45
+086  RCLI  36 46
+087  ÷  -24
+088  ×  -35
+089  P⇄S  16 -51
+090  RCL4  36 04
+091  RCL3  36 03
+092  ÷  -24
+093  ×  -35
+094  P⇄S  16 -51
+095  STO1  35 01
+096  RCLE  36 15
+097  RCL8  36 08
+098  ÷  -24
+099  STOI  35 46
+100  RCLD  36 14
+101  RCL8  36 08
+102  ÷  -24
+103  ÷  -24
+104  LN  32
+105  RCLI  36 46
+106  X²  53
+107  RCLD  36 14
+108  RCL8  36 08
+109  ÷  -24
+110  X²  53
+111  -  -45
+112  RCLI  36 46
+113  X²  53
+114  X⇄Y  -41
+115  ÷  -24
+116  ×  -35
+117  .  -62
+118  7  07
+119  5  05
+120  -  -45
+121  RCLD  36 14
+122  RCL8  36 08
+123  ÷  -24
+124  4  04
+125  ÷  -24
+126  RCLI  36 46
+127  ÷  -24
+128  RCLI  36 46
+129  ÷  -24
+130  +  -55
+131  RCLI  36 46
+132  X²  53
+133  ×  -35
+134  2  02
+135  ÷  -24
+136  1  01
+137  +  -55
+138  RCL1  36 01
+139  +  -55
+140  1/X  52
+141  STO1  35 01
+142  ST×5  35 -35 05
+143  P⇄S  16 -51
+144  RTN  24
+145  *LBLC  21 13
+146  RCL0  36 00
+147  RCLD  36 14
+148  ×  -35
+149  √X  54
+150  RCL6  36 06
+151  X⇄Y  -41
+152  ÷  -24
+153  RCL5  36 05
+154  +  -55
+155  RCLD  36 14
+156  X²  53
+157  ×  -35
+158  RCL2  36 02
+159  ×  -35
+160  RCL7  36 07
+161  ÷  -24
+162  RCLE  36 15
+163  X²  53
+164  RCLD  36 14
+165  X²  53
+166  -  -45
+167  ÷  -24
+168  CHS  -22
+169  eˣ  33
+170  P⇄S  16 -51
+171  STO2  35 02
+172  ST×5  35 -35 05
+173  P⇄S  16 -51
+174  RTN  24
+175  *LBLD  21 14
+176  RCLD  36 14
+177  X²  53
+178  STOI  35 46
+179  RCLE  36 15
+180  X²  53
+181  RCLI  36 46
+182  -  -45
+183  ÷  -24
+184  .  -62
+185  1  01
+186  ×  -35
+187  1  01
+188  +  -55
+189  P⇄S  16 -51
+190  STO3  35 03
+191  ST×5  35 -35 05
+192  P⇄S  16 -51
+193  RTN  24
+194  *LBLE  21 15
+195  P⇄S  16 -51
+196  Pi  16 -24
+197  RCL6  36 06
+198  ÷  -24
+199  X²  53
+200  F1?  16 23 01
+201  GTO1  22 01
+202  3  03
+203  ×  -35
+204  *LBL1  21 01
+205  STOI  35 46
+206  RCL8  36 08
+207  GSB9  23 09
+208  STO4  35 04
+209  ST×5  35 -35 05
+210  P⇄S  16 -51
+211  RTN  24
+212  *LBL9  21 09
+213  X²  53
+214  ×  -35
+215  1  01
+216  +  -55
+217  1/X  52
+218  RTN  24
+219  *LBLe  21 16 15
+220  P⇄S  16 -51
+221  RCL5  36 05
+222  P⇄S  16 -51
+223  RTN  24

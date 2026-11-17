@@ -1,0 +1,234 @@
+model: 97
+title: Psychrometric Properties
+source: HP-67/97 Users' Library Solutions: Thermal and Transport Sciences, program 1 (book pages 1-10; PDF pages 5-14); key codes are HP-97 (the forms read "97 Program Listing I" and "II"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX 1.
+# Data card, English units (page 9): R2 .24, R3 .622, R4 .3701, R5 32, R6 459.67, R7 2.04466 EEX 6, R8 -7071.3, R9 385, RA 14.696, RI 140;
+# then f P⇄S: S1 1, S2 32, S3 .445, S4 1061, S5 .467, S6 -143.956, S7 5.24506 EEX 8, S8 -11071, S9 460; f P⇄S again.
+# Data card, SI units (page 9): R2 1.0048, R3 .622, R4 286.7, R5 0, R6 273.15, R7 1.40974 EEX 7, R8 -3928.5, R9 231.667, RA 101.325, RI 80;
+# then f P⇄S: S1 4.1868, S2 0, S3 1.8631, S4 2501, S5 .467, S6 -79.97556, S7 3.61633 EEX 9, S8 -6150.6, S9 273.33; f P⇄S again.
+# Note: the constants are a data card (English or SI units): store them as listed above before running; the program uses RI (140 or 80) to tell the card apart.
+# Note: the program is on both sides of one program card (224 steps). B, C and D print all results with PRTX; E gives the saturation pressure for a temperature in X.
+001  *LBL A  21 11
+002  STO A  35 11
+003  RTN  24
+004  *LBL B  21 12
+005  GSB 2  23 02
+006  STO 0  35 00
+007  GSB E  23 15
+008  GSB 3  23 03
+009  X<0 ?  16 -45
+010  R/S  51
+011  GSB 4  23 04
+012  X<0 ?  16 -45
+013  R/S  51
+014  STO C  35 13
+015  .  -62
+016  2  02
+017  X≤Y ?  16 -35
+018  R/S  51
+019  R↓  -31
+020  RCL A  36 11
+021  ×  -35
+022  RCL C  36 13
+023  RCL 3  36 03
+024  +  -55
+025  ÷  -24
+026  GSB 5  23 05
+027  GTO 8  22 08
+028  *LBL C  21 13
+029  GSB 2  23 02
+030  STO D  35 14
+031  RCL B  36 12
+032  GSB E  23 15
+033  X⇄Y  -41
+034  %  55
+035  STO E  35 15
+036  GTO 0  22 00
+037  *LBL D  21 14
+038  GSB 2  23 02
+039  GSB 5  23 05
+040  RCL E  36 15
+041  *LBL 0  21 00
+042  GSB 3  23 03
+043  X<0 ?  16 -45
+044  R/S  51
+045  STO C  35 13
+046  .  -62
+047  2  02
+048  X≤Y ?  16 -35
+049  R/S  51
+050  DSP 5  -63 05
+051  RCL I  36 46
+052  STO 1  35 01
+053  *LBL 1  21 01
+054  RCL 1  36 01
+055  F2 ?  16 23 02
+056  CHS  -22
+057  ST-0  35 -45 00
+058  2  02
+059  ST÷1  35 -24 01
+060  RCL 0  36 00
+061  GSB E  23 15
+062  GSB 3  23 03
+063  X<0 ?  16 -45
+064  GTO 1  22 01
+065  GSB 4  23 04
+066  RCL C  36 13
+067  -  -45
+068  RND  16 24
+069  X=0 ?  16 -43
+070  GTO 8  22 08
+071  X<0 ?  16 -45
+072  SF 2  16 21 02
+073  GTO 1  22 01
+074  *LBL E  21 15
+075  RCL 5  36 05
+076  X>Y ?  16 -34
+077  P⇄S  16 -51
+078  X>Y ?  16 -34
+079  SF 2  16 21 02
+080  R↓  -31
+081  RCL 9  36 09
+082  +  -55
+083  1/X  52
+084  RCL 8  36 08
+085  ×  -35
+086  eˣ  33
+087  RCL 7  36 07
+088  ×  -35
+089  F2 ?  16 23 02
+090  P⇄S  16 -51
+091  RTN  24
+092  *LBL 2  21 02
+093  SPC  16 -11
+094  CF 2  16 22 02
+095  DSP 1  -63 01
+096  RCL 6  36 06
+097  X<0 ?  16 -45
+098  P⇄S  16 -51
+099  R↓  -31
+100  X⇄Y  -41
+101  STO B  35 12
+102  STO 0  35 00
+103  PRT X  -14
+104  X⇄Y  -41
+105  RTN  24
+106  *LBL 3  21 03
+107  RCL 3  36 03
+108  X⇄Y  -41
+109  ×  -35
+110  RCL A  36 11
+111  LST X  16 -63
+112  -  -45
+113  ÷  -24
+114  RTN  24
+115  *LBL 4  21 04
+116  RCL 0  36 00
+117  RCL 0  36 00
+118  GSB 6  23 06
+119  ×  -35
+120  RCL 0  36 00
+121  RCL B  36 12
+122  -  -45
+123  RCL 2  36 02
+124  ×  -35
+125  +  -55
+126  RCL 0  36 00
+127  RCL B  36 12
+128  GSB 6  23 06
+129  ÷  -24
+130  RTN  24
+131  *LBL 5  21 05
+132  STO E  35 15
+133  RCL B  36 12
+134  GSB E  23 15
+135  ÷  -24
+136  1  01
+137  X⇄Y  -41
+138  X>Y ?  16 -34
+139  R/S  51
+140  EEX  -23
+141  2  02
+142  ×  -35
+143  STO D  35 14
+144  RTN  24
+145  *LBL 6  21 06
+146  P⇄S  16 -51
+147  RCL 3  36 03
+148  ×  -35
+149  RCL 4  36 04
+150  +  -55
+151  X⇄Y  -41
+152  RCL 2  36 02
+153  -  -45
+154  X<0 ?  16 -45
+155  GSB 7  23 07
+156  RCL 1  36 01
+157  ×  -35
+158  -  -45
+159  P⇄S  16 -51
+160  RTN  24
+161  *LBL 7  21 07
+162  RCL 5  36 05
+163  ×  -35
+164  RCL 6  36 06
+165  +  -55
+166  RTN  24
+167  *LBL 8  21 08
+168  DSP 1  -63 01
+169  RCL 0  36 00
+170  PRT X  -14
+171  RCL E  36 15
+172  X=0 ?  16 -43
+173  GTO 9  22 09
+174  RCL 5  36 05
+175  GSB E  23 15
+176  X>Y ?  16 -34
+177  P⇄S  16 -51
+178  RCL E  36 15
+179  RCL 7  36 07
+180  ÷  -24
+181  LN  32
+182  1/X  52
+183  RCL 8  36 08
+184  ×  -35
+185  RCL 9  36 09
+186  -  -45
+187  PRT X  -14
+188  RCL 6  36 06
+189  X<0 ?  16 -45
+190  P⇄S  16 -51
+191  *LBL 9  21 09
+192  SPC  16 -11
+193  RCL A  36 11
+194  PRT X  -14
+195  DSP 4  -63 04
+196  RCL E  36 15
+197  PRT X  -14
+198  SPC  16 -11
+199  RCL C  36 13
+200  PRT X  -14
+201  DSP 1  -63 01
+202  RCL D  36 14
+203  PRT X  -14
+204  RCL B  36 12
+205  RCL 2  36 02
+206  ×  -35
+207  RCL 5  36 05
+208  RCL B  36 12
+209  GSB 6  23 06
+210  RCL C  36 13
+211  ×  -35
+212  +  -55
+213  PRT X  -14
+214  RCL B  36 12
+215  RCL 6  36 06
+216  +  -55
+217  RCL 4  36 04
+218  ×  -35
+219  RCL A  36 11
+220  RCL E  36 15
+221  -  -45
+222  ÷  -24
+223  PRT X  -14
+224  RTN  24

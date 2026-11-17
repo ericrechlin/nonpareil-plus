@@ -1,0 +1,19 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Thermal and Transport Sciences, page 12 (PDF page 16), solutions 1 and 2
+# Solution 1, English units: 29.92 in Hg, wet bulb 64 F, dry bulb 77 F.
+# f a initializes the constants (display 0.); f c stores the barometric pressure; A shows the vapor pressure (inches Hg).
+keys: f A                        => 0.
+keys: 29.92 f C                  => 29.92
+keys: 64 ENTER 77 A              => 0.4567
+# C absolute humidity (grains per pound), D relative humidity %, E dew point F.
+keys: C                          => 68.
+keys: D                          => 49.
+keys: E                          => 57.
+# Solution 2, metric units: f b switches flag 0 on (display 1.); 760 mm Hg, wet bulb 18 C, dry bulb 25 C.
+keys: f A                        => 0.
+keys: f B                        => 1.
+keys: 760 f C                    => 29.92
+keys: 18 ENTER 25 A              => 11.93
+keys: C                          => 10.
+keys: D                          => 50.
+keys: E                          => 14.

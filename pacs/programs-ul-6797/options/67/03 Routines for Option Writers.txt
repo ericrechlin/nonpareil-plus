@@ -1,0 +1,221 @@
+model: 67
+title: Routines for Option Writers
+source: HP-67/97 Users' Library Solutions: Options/Technical Stock Analysis, program 3 (book pages 11-16; PDF pages 15-20); key codes are HP-67 (typed "67 Program Listing")
+# f b shows the high and low break-even points with PRINTx (a pause on the 67, printed on the 97) and
+# leaves the maximum profit point in X; f c shows MYOI the same way and leaves the cash flow return.
+# The register table on page 15 lists "99" for A; A is written by the program (step 063, the d1 term), and no example reads a stored value from it.
+# SET STATUS: flags 0-3 off, trig not marked, FIX 2.
+001  f LBL C  31 25 13
+002  STO C  33 13
+003  h x-y  35 52  # the typed form writes x⇄y as x-y
+004  3  03
+005  6  06
+006  5  05
+007  ÷  81
+008  STO 3  33 03
+009  h 1/x  35 62
+010  STO E  33 15
+011  h LST x  35 82
+012  h RTN  35 22
+013  f LBL D  31 25 14
+014  STO 4  33 04
+015  h RTN  35 22
+016  f LBL B  31 25 12
+017  EEX  43
+018  2  02
+019  ÷  81
+020  STO 5  33 05
+021  h RTN  35 22
+022  f LBL E  31 25 15
+023  f GSB 5  31 22 05
+024  RCL 1  34 01
+025  X  71  # the typed form writes × as X
+026  STO 8  33 08
+027  f GSB 4  31 22 04
+028  RCL 2  34 02
+029  X  71  # the typed form writes × as X
+030  RCL 7  34 07
+031  CHS  42
+032  g eˣ  32 52
+033  X  71  # the typed form writes × as X
+034  CHS  42
+035  RCL 8  34 08
+036  +  61
+037  STO D  33 14
+038  h RTN  35 22
+039  f LBL 4  31 25 04
+040  RCL A  34 11
+041  RCL 0  34 00
+042  2  02
+043  ÷  81
+044  -  51
+045  GTO 1  22 01
+046  f LBL 5  31 25 05
+047  RCL 4  34 04
+048  RCL 3  34 03
+049  f √x  31 54
+050  X  71  # the typed form writes × as X
+051  STO 0  33 00
+052  h 1/x  35 62
+053  RCL 5  34 05
+054  RCL 3  34 03
+055  X  71  # the typed form writes × as X
+056  STO 7  33 07
+057  RCL 1  34 01
+058  RCL 2  34 02
+059  ÷  81
+060  f Ln  31 52
+061  +  61
+062  X  71  # the typed form writes × as X
+063  STO A  33 11
+064  RCL 0  34 00
+065  2  02
+066  ÷  81
+067  +  61
+068  f LBL 1  31 25 01
+069  f x > o  31 81  # as typed ("o" for 0); code 31 81 is f x>0?
+070  GTO 2  22 02
+071  CHS  42
+072  h SF 0  35 51 00
+073  f LBL 2  31 25 02
+074  STO 6  33 06
+075  .  83
+076  3  03
+077  3  03
+078  2  02
+079  7  07
+080  X  71  # the typed form writes × as X
+081  1  01
+082  +  61
+083  h 1/x  35 62
+084  STO 9  33 09
+085  .  83
+086  1  01
+087  2  02
+088  CHS  42
+089  X  71  # the typed form writes × as X
+090  RCL 9  34 09
+091  g x²  32 54
+092  .  83
+093  9  09
+094  3  03
+095  7  07
+096  1  01
+097  X  71  # the typed form writes × as X
+098  .  83
+099  4  04
+100  3  03
+101  6  06
+102  2  02
+103  +  61
+104  +  61
+105  RCL 9  34 09
+106  X  71  # the typed form writes × as X
+107  STO B  33 12
+108  RCL 6  34 06
+109  g x²  32 54
+110  2  02
+111  ÷  81
+112  CHS  42
+113  g eˣ  32 52
+114  2  02
+115  h π  35 73
+116  X  71  # the typed form writes × as X
+117  f √x  31 54
+118  ÷  81
+119  RCL B  34 12
+120  X  71  # the typed form writes × as X
+121  h F? 0  35 71 00
+122  GTO 3  22 03
+123  CHS  42
+124  1  01
+125  +  61
+126  f LBL 3  31 25 03
+127  h CF 0  35 61 00
+128  h RTN  35 22
+129  g LBL e  32 25 15
+130  f GSB 5  31 22 05
+131  STO 0  33 00
+132  h RTN  35 22
+133  g LBL d  32 25 14
+134  EEX  43
+135  2  02
+136  RCL 0  34 00
+137  h 1/x  35 62
+138  DSP 0  23 00
+139  f RND  31 24
+140  STO 6  33 06
+141  X  71  # the typed form writes × as X
+142  h RTN  35 22
+143  g LBL c  32 25 13
+144  DSP 2  23 02
+145  RCL D  34 14
+146  RCL 6  34 06
+147  X  71  # the typed form writes × as X
+148  STO 7  33 07
+149  RCL 2  34 02
+150  RCL C  34 13
+151  +  61
+152  +  61
+153  RCL 1  34 01
+154  -  51
+155  h LST x  35 82
+156  ÷  81
+157  EEX  43
+158  2  02
+159  X  71  # the typed form writes × as X
+160  STO 8  33 08
+161  f -x-  31 84
+162  RCL 7  34 07
+163  RCL 1  34 01
+164  ÷  81
+165  EEX  43
+166  2  02
+167  X  71  # the typed form writes × as X
+168  STO 9  33 09
+169  h RTN  35 22
+170  g LBL a  32 25 11
+171  RCL 8  34 08
+172  RCL 9  34 09
+173  g x>y  32 81
+174  h x-y  35 52  # the typed form writes x⇄y as x-y
+175  RCL E  34 15
+176  X  71  # the typed form writes × as X
+177  h RTN  35 22
+178  f LBL A  31 25 11
+179  STO 1  33 01
+180  h R↓  35 53
+181  STO 2  33 02
+182  DSP 2  23 02
+183  1  01
+184  2  02
+185  CHS  42
+186  h ST I  35 33
+187  h R↓  35 53  # an asterisk (the form's label mark) is typed beside this step, which is not a label
+188  h RTN  35 22
+189  g LBL b  32 25 12
+190  RCL 7  34 07
+191  RCL 2  34 02
+192  RCL 1  34 01
+193  -  51
+194  +  61
+195  RCL 6  34 06
+196  1  01
+197  -  51
+198  f x = 0  31 51
+199  GTO 6  22 06
+200  ÷  81
+201  f LBL 7  31 25 07
+202  RCL 2  34 02
+203  +  61
+204  f -x-  31 84
+205  RCL 2  34 02
+206  f -x-  31 84
+207  RCL 1  34 01
+208  RCL 7  34 07
+209  -  51
+210  f -x-  31 84
+211  h RTN  35 22
+212  f LBL 6  31 25 06
+213  RCL 7  34 07
+214  GTO (i)  22 24

@@ -1,0 +1,71 @@
+model: 97
+title: MIL-STD-883 Calculated Leak Rate
+source: HP-67/97 Users' Library Solutions: Reliability/QA, program 6 (book pages 21-24; PDF pages 25-28); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX 3.
+# Note: store R in R8, t1 in R1, t2 in R2, v in R3, 2.678 (Ma/M for helium) in R4 and the allowed error (.01) in R5, then A gives L. RCL 3 then gives the number of iterations. For a new case store R, t1, t2 and v again (A scales R1 and R2 and counts in R3).
+001  *LBLA  21 11
+002  RCL8  36 08
+003  CHS  -22
+004  STO7  35 07
+005  RCL4  36 04
+006  RCL3  36 03
+007  ÷  -24
+008  ST×1  35 -35 01
+009  ST×2  35 -35 02
+010  0  00
+011  STO3  35 03
+012  *LBLB  21 12
+013  RCL7  36 07
+014  RCL2  36 02
+015  ×  -35
+016  eˣ  33
+017  RCL7  36 07
+018  RCL1  36 01
+019  ×  -35
+020  eˣ  33
+021  1  01
+022  -  -45
+023  ×  -35
+024  RCL4  36 04
+025  ×  -35
+026  5  05
+027  ×  -35
+028  RCL7  36 07
+029  ×  -35
+030  RCL8  36 08
+031  -  -45
+032  STO6  35 06
+033  RCL8  36 08
+034  ÷  -24
+035  ABS  16 31
+036  RCL5  36 05
+037  X>Y?  16 -34
+038  GTOC  22 13
+039  RCL7  36 07
+040  RCL6  36 06
+041  RCL2  36 02
+042  4  04
+043  0  00
+044  ×  -35
+045  RCL7  36 07
+046  ×  -35
+047  2  02
+048  7  07
+049  -  -45
+050  RCL1  36 01
+051  ×  -35
+052  RCL7  36 07
+053  ×  -35
+054  ÷  -24
+055  +  -55
+056  CHS  -22
+057  STO7  35 07
+058  1  01
+059  ST+3  35 -55 03
+060  GTOB  22 12
+061  RTN  24
+062  *LBLC  21 13
+063  RCL7  36 07
+064  CHS  -22
+065  R/S  51
+066  RTN  24

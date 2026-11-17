@@ -1,0 +1,180 @@
+model: 97
+title: Percentages and Proportions with Tabulator
+source: HP-67/97 Users' Library Solutions: Small Business, program 4 (book pages 19-23; PDF pages 23-27); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: steps 160-161 (F3? GTO 5) are struck through by hand in the book ("Superfluous - F3
+# cannot be set"); they are kept here because the printed step numbers 162-174 follow them.
+001  *LBL A  21 11
+002  CF 2  16 22 02
+003  CLRG  16 -53
+004  P⇄S  16 -51
+005  CLRG  16 -53
+006  INT  16 34
+007  1  01
+008  X>Y?  16 -34
+009  GTO 2  22 02
+010  CLx  -51
+011  2  02
+012  4  04
+013  X≷Y  -41
+014  X≤Y?  16 -35
+015  GTO 0  22 00
+016  GTO 7  22 07
+017  *LBL 0  21 00
+018  1  01
+019  %  55
+020  +  -55
+021  STO I  35 46
+022  0  00
+023  ENT↑  -21
+024  ENT↑  -21
+025  ENT↑  -21
+026  *LBL 8  21 08
+027  R/S  51
+028  F2?  16 23 02
+029  GSB 1  23 01
+030  ST+ i  35 -55 45
+031  ST+ 0  35 -55 00
+032  X≷Y  -41
+033  R↓  -31
+034  +  -55
+035  LSTX  16 -63
+036  CF 3  16 22 03
+037  F0?  16 23 00
+038  PRTX  -14
+039  DSZ I  16 25 46
+040  GTO 8  22 08
+041  F0?  16 23 00
+042  SPC  16 -11
+043  SF 2  16 21 02
+044  RCL I  36 46
+045  EEX  -23
+046  4  04
+047  %  55
+048  +  -55
+049  STO I  35 46
+050  CLx  -51
+051  ENT↑  -21
+052  R↑  16 -31
+053  F0?  16 23 00
+054  PRTX  -14
+055  F0?  16 23 00
+056  SPC  16 -11
+057  GTO 8  22 08
+058  *LBL 1  21 01
+059  0  00
+060  ENT↑  -21
+061  ENT↑  -21
+062  R↑  16 -31
+063  RTN  24
+064  *LBL B  21 12
+065  CF 3  16 22 03
+066  F2?  16 23 02
+067  GTO 1  22 01
+068  ISZ I  16 26 46
+069  -  -45
+070  LSTX  16 -63
+071  ST- 0  35 -45 00
+072  ST- i  35 -45 45
+073  F0?  16 23 00
+074  SPC  16 -11
+075  GTO 8  22 08
+076  *LBL 1  21 01
+077  R↑  16 -31
+078  RCL I  36 46
+079  FRC  16 44
+080  1  01
+081  +  -55
+082  STO I  35 46
+083  R↓  -31
+084  -  -45
+085  LSTX  16 -63
+086  ST- 0  35 -45 00
+087  ST- i  35 -45 45
+088  F0?  16 23 00
+089  SPC  16 -11
+090  GTO 8  22 08
+091  *LBL a  21 16 11
+092  F0?  16 23 00
+093  GTO 0  22 00
+094  SF 0  16 21 00
+095  CLx  -51
+096  SPC  16 -11
+097  1  01
+098  GTO 8  22 08
+099  *LBL 0  21 00
+100  CF 0  16 22 00
+101  CLx  -51
+102  0  00
+103  GTO 8  22 08
+104  *LBL C  21 13
+105  CF 1  16 22 01
+106  *LBL 6  21 06
+107  SPC  16 -11
+108  RCL I  36 46
+109  FRC  16 44
+110  EEX  -23
+111  4  04
+112  %  55
+113  X≷I  16 -41
+114  DSP 2  -63 02
+115  F1?  16 23 01
+116  DSP 3  -63 03
+117  *LBL 4  21 04
+118  RCL i  36 45
+119  F1?  16 23 01
+120  GSB E  23 15
+121  F3?  16 23 03
+122  GSB E  23 15
+123  PRTX  -14
+124  R↓  -31
+125  DSZ I  16 25 46
+126  GTO 4  22 04
+127  SPC  16 -11
+128  RCL 0  36 00
+129  F1?  16 23 01
+130  GSB E  23 15
+131  F3?  16 23 03
+132  GSB E  23 15
+133  PRTX  -14
+134  R↓  -31
+135  STO I  35 46
+136  R↑  16 -31
+137  CF 1  16 22 01
+138  CF 3  16 22 03
+139  GTO 8  22 08
+140  *LBL D  21 14
+141  F3?  16 23 03
+142  GTO 3  22 03
+143  SF 1  16 21 01
+144  GTO 6  22 06
+145  *LBL 2  21 02
+146  LSTX  16 -63
+147  *LBL 7  21 07
+148  PSE  16 51
+149  GTO 7  22 07
+150  *LBL E  21 15
+151  R↑  16 -31
+152  ×  -35
+153  LSTX  16 -63
+154  RCL 0  36 00
+155  X≷Y  -41
+156  R↓  -31
+157  ÷  -24
+158  F1?  16 23 01
+159  GTO 5  22 05
+160  F3?  16 23 03  # struck through in the book (superfluous: F3 cannot be set here)
+161  GTO 5  22 05  # struck through in the book (superfluous: F3 cannot be set here)
+162  SF 3  16 21 03
+163  RTN  24
+164  *LBL 5  21 05
+165  R↑  16 -31
+166  ÷  -24
+167  EEX  -23
+168  2  02
+169  ×  -35
+170  RTN  24
+171  *LBL 3  21 03
+172  SF 3  16 21 03
+173  CF 1  16 22 01
+174  GTO 6  22 06

@@ -1,0 +1,19 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: 1978 Taxes, pages 37-38 (PDF pages 43-44), sample problems 1 and 2 (the 97 prints each line number and amount)
+# The inputs A-C show intermediate values the book does not print; D prints the ten lines (the program
+# stops with 10.00, its line counter, in the display), so the printed lines are the checks.
+# Problem 1: insurance 299.98 (A), medicine and drugs 99 (B), adjusted gross income 10,000 (C), doctors, dentists, hospitals 100 (D).
+keys: 299.98 A
+keys: 99 B
+keys: 10000 C
+keys: 100 D
+wait: 150
+keys:                  => 10.00
+# Problem 2
+keys: 300.01 A
+keys: 400 B
+keys: 20000 C
+keys: 1600 D
+wait: 150
+keys:                  => 10.00
+

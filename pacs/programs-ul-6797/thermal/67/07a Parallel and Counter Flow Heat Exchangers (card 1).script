@@ -1,0 +1,37 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Thermal and Transport Sciences, pages 44-45 (PDF pages 48-49), examples 1 and 2
+# Hand-written for the 67: STO I and RCL I are h STO and h RCL (codes 35 33 and 35 34).
+# Example 1: water cools an oil from 200 F to 110 F; area for counter-flow, parallel-flow, parallel-counter-flow and cross-flow.
+# The book keys f E once to reach counter-flow (1.00); from a fresh start the toggle first gives 0.00 (parallel), so f E is pressed twice (the book: "press f E until 1.00 appears").
+keys: 55 f A 20000 ENTER 1 f B 200 f C 37000 ENTER .53 f D f E     => 0.00
+keys: f E                        => 1.00
+keys: 110 E                      => 0.62
+keys: h STO                      => 0.62
+keys: A                          => 31587.76
+keys: 25 ÷                       => 1263.51
+# Parallel-flow: a violation of the second law, shown as Error (CLx clears it).
+keys: f E                        => 0.00
+keys: h RCL                      => 0.62
+keys: A                          => Error
+keys: CLx                        => -0.23
+# Card 2 side 1, parallel-counter-flow (the book: clear "Crd" with CLx).
+load: 07b Parallel and Counter Flow Heat Exchangers (card 2 side 1).txt
+keys: h RCL A                    => Error
+keys: CLx                        => -0.06
+# Card 2 side 2, cross-flow (iterative: several minutes).
+load: 07c Parallel and Counter Flow Heat Exchangers (card 2 side 2).txt
+keys: CLx h RCL A
+wait: 600
+keys:                            => 39383.22
+keys: 25 ÷                       => 1575.33
+# Example 2: counter-flow exchanger, area 1000 ft2, U = 27 (registers kept; card 1 read again).
+# On a calculator a card read keeps flag 1 (set by the last f E, parallel), so the book's CLx f E gives 1.00. The loader's card change leaves flag 1 clear,
+# so here f E first gives 0.00 and a second f E gives the book's 1.00 (counter-flow selected either way).
+load: 07a Parallel and Counter Flow Heat Exchangers (card 1).txt
+keys: CLx f E                    => 0.00
+keys: f E                        => 1.00
+keys: 27 ENTER 1000 ×            => 27000.00
+keys: B                          => 1656452.69
+keys: C                          => 137.82
+keys: D                          => 115.53
+keys: E                          => 0.58

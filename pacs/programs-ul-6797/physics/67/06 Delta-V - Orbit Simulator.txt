@@ -1,0 +1,229 @@
+model: 67
+title: Delta-V - Orbit Simulator
+source: HP-67/97 Users' Library Solutions: Physics, program 6 (book pages 27-31; PDF pages 31-35); key codes are HP-67 (the forms read "67 Program Listing I/II")
+# SET STATUS: flags 0-3 off, DEG, SCI 6.
+# Note: before running, store 3600 in R5, 360 in RD, 180 in RB, and G*M (6.6732E-11 times the mass of the attracting body in kg; 3.98991E14 for the Earth) in R4 (User Instructions steps 2-3).
+001  LBL a  32 25 11
+002  STO 1  33 01
+003  x⇄y  35 52
+004  STO 0  33 00
+005  RTN  35 22
+006  LBL b  32 25 12
+007  STO 3  33 03
+008  x⇄y  35 52
+009  STO 2  33 02
+010  SF 1  35 51 01
+011  RTN  35 22
+012  LBL C  31 25 13
+013  RCL 2  34 02
+014  x²  32 54  # the typed form writes x² as "X**2"
+015  2  02
+016  ÷  81
+017  RCL 4  34 04
+018  RCL 0  34 00
+019  ÷  81
+020  -  51
+021  STO 6  33 06
+022  RCL 3  34 03
+023  RCL 1  34 01
+024  -  51
+025  SIN  31 62
+026  RCL 0  34 00
+027  ×  71  # the typed form writes × as "*"
+028  RCL 2  34 02
+029  ×  71  # the typed form writes × as "*"
+030  STO 7  33 07
+031  x²  32 54  # the typed form writes x² as "X**2"
+032  2  02
+033  ×  71  # the typed form writes × as "*"
+034  RCL 6  34 06
+035  ×  71  # the typed form writes × as "*"
+036  RCL 4  34 04
+037  x²  32 54  # the typed form writes x² as "X**2"
+038  ÷  81
+039  1  01
+040  +  61
+041  √x  31 54
+042  STO 8  33 08
+043  1  01
+044  CLF 0  35 61 00
+045  x≤y  32 71
+046  STF 0  35 51 00
+047  RCL 1  34 01
+048  RCL 7  34 07
+049  x²  32 54  # the typed form writes x² as "X**2"
+050  RCL 4  34 04
+051  ÷  81
+052  STO 9  33 09
+053  RCL 0  34 00
+054  ÷  81
+055  1  01
+056  -  51
+057  RCL 8  34 08
+058  ÷  81
+059  GSB d  32 22 14
+060  COS⁻¹  32 63  # printed "COS-1" (superscript -1)
+061  RCL 3  34 03
+062  RCL 1  34 01
+063  -  51
+064  COS  31 63
+065  LST X  35 82
+066  SIN  31 62
+067  ×  71  # the typed form writes × as "*"
+068  x<0  31 71
+069  GTO 7  22 07
+070  R↓  35 53
+071  CHS  42
+072  R↑  35 54
+073  LBL 7  31 25 07
+074  R↓  35 53
+075  +  61
+076  GSB e  32 22 15
+077  STO A  33 11
+078  CLF 1  35 61 01
+079  RCL 8  34 08
+080  RTN  35 22
+081  LBL D  31 25 14
+082  F? 1  35 71 01  # printed "TF 1" (test flag 1)
+083  GSB C  31 22 13
+084  RCL 8  34 08
+085  Pause  35 72
+086  1  01
+087  +  61
+088  1/X  35 62
+089  RCL 9  34 09
+090  ×  71  # the typed form writes × as "*"
+091  STO C  33 13
+092  RCL A  34 11
+093  RTN  35 22
+094  LBL E  31 25 15
+095  F? 0  35 71 00  # printed "TF 0" (test flag 0)
+096  GTO 2  22 02
+097  RCL 9  34 09
+098  1  01
+099  RCL 8  34 08
+100  x²  32 54  # the typed form writes x² as "X**2"
+101  -  51
+102  ÷  81
+103  STO E  33 15
+104  LST X  35 82
+105  √x  31 54
+106  ×  71  # the typed form writes × as "*"
+107  RCL E  34 15
+108  R/S  84
+109  RCL E  34 15
+110  x²  32 54  # the typed form writes x² as "X**2"
+111  LST X  35 82
+112  ×  71  # the typed form writes × as "*"
+113  RCL 4  34 04
+114  ÷  81
+115  √x  31 54
+116  2  02
+117  ×  71  # the typed form writes × as "*"
+118  π  35 73
+119  ×  71  # the typed form writes × as "*"
+120  RCL 5  34 05
+121  ÷  81
+122  RTN  35 22
+123  LBL 2  31 25 02
+124  RCL C  34 13
+125  1  01
+126  RCL 8  34 08
+127  1/X  35 62
+128  -  51
+129  x≠0  31 61
+130  GTO 3  22 03
+131  RTN  35 22
+132  LBL 3  31 25 03
+133  ÷  81
+134  R/S  84
+135  RCL 8  34 08
+136  1/X  35 62
+137  COS⁻¹  32 63  # printed "COS-1" (superscript -1)
+138  RTN  35 22
+139  LBL A  31 25 11
+140  STO 1  33 01
+141  RCL A  34 11
+142  -  51
+143  COS  31 63
+144  RCL 8  34 08
+145  ×  71  # the typed form writes × as "*"
+146  1  01
+147  +  61
+148  RCL 9  34 09
+149  ÷  81
+150  1/X  35 62
+151  STO 0  33 00
+152  RCL 4  34 04
+153  x⇄y  35 52
+154  ÷  81
+155  RCL 6  34 06
+156  +  61
+157  2  02
+158  ×  71  # the typed form writes × as "*"
+159  √x  31 54
+160  STO 2  33 02
+161  RCL 7  34 07
+162  RCL 0  34 00
+163  RCL 2  34 02
+164  ×  71  # the typed form writes × as "*"
+165  ÷  81
+166  GSB d  32 22 14
+167  SIN⁻¹  32 62  # printed "SIN-1" (superscript -1)
+168  RCL 7  34 07
+169  RCL 1  34 01
+170  RCL A  34 11
+171  -  51
+172  SIN  31 62
+173  ×  71  # the typed form writes × as "*"
+174  x>0  31 81
+175  GTO 4  22 04
+176  CLX  44
+177  RCL B  34 12
+178  -  51
+179  CHS  42
+180  R↑  35 54
+181  LBL 4  31 25 04
+182  R↓  35 53  # KEY ENTRY: the R↓ is written over (looks struck through); code 35 53 is R↓
+183  RCL 1  34 01
+184  +  61
+185  GSB e  32 22 15
+186  STO 3  33 03
+187  RCL 0  34 00
+188  RTN  35 22
+189  LBL B  31 25 12
+190  x⇄y  35 52
+191  →R  31 72
+192  RCL 3  34 03
+193  RCL 2  34 02
+194  →R  31 72
+195  x⇄y  35 52
+196  R↓  35 53
+197  +  61
+198  R↓  35 53
+199  +  61
+200  R↑  35 54
+201  →P  32 72
+202  STO 2  33 02
+203  x⇄y  35 52
+204  GSB e  32 22 15
+205  STO 3  33 03
+206  SF 1  35 51 01
+207  RTN  35 22
+208  LBL e  32 25 15
+209  RCL D  34 14
+210  ÷  81
+211  FRAC  32 83
+212  1  01
+213  +  61
+214  FRAC  32 83
+215  RCL D  34 14
+216  ×  71  # the typed form writes × as "*"
+217  RTN  35 22
+218  LBL d  32 25 14
+219  INT  31 83
+220  x≠0  31 61
+221  RTN  35 22
+222  CLX  44
+223  LST X  35 82
+224  RTN  35 22

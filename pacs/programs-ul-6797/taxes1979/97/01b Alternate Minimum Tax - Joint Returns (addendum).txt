@@ -1,0 +1,195 @@
+model: 97
+title: 1979 Alternate Minimum Tax - Joint Returns (addendum)
+source: HP-67/97 Users' Library Solutions: 1979 Taxes, program 1 with the printed addendum (PDF page 57, 00097-90252) applied to the listing (book pages 1-6; PDF pages 5-10); key codes are HP-97
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: the 1979 US federal tax law, long obsolete; kept as a record of the book.
+# Note: this is program 1 as the book's addendum corrects it (a tax form changed after printing): STO I inserted between steps 013 and 014 of the printed listing, RCL A, RCL I, -, STO A between 107 and 108, steps 161 and 165 deleted, and X<0?, 0 inserted between 166 and 167 and between 175 and 176 (step numbers here are those of the corrected program).
+# The addendum prints no listing; this one applies its five instructions to the printed listing of 01 (181 steps) and gives 188 steps.
+001  *LBLA  21 11
+002  STO1  35 01
+003  STOA  35 11
+004  1  01
+005  4  04
+006  STO2  35 02
+007  0  00
+008  STO5  35 05
+009  STO6  35 06
+010  3  03
+011  4  04
+012  0  00
+013  0  00
+014  STOI  35 46
+015  ST-1  35 -45 01
+016  2  02
+017  1  01
+018  STO4  35 04
+019  GSB8  23 08
+020  2  02
+021  STO5  35 05
+022  GSB8  23 08
+023  4  04
+024  3  03
+025  STO4  35 04
+026  GSB8  23 08
+027  2  02
+028  ST-4  35 -45 04
+029  3  03
+030  STO5  35 05
+031  GSB8  23 08
+032  1  01
+033  ST+4  35 -55 04
+034  GSB8  23 08
+035  2  02
+036  ST+4  35 -55 04
+037  4  04
+038  STO5  35 05
+039  GSB8  23 08
+040  9  09
+041  ST+4  35 -55 04
+042  GSB8  23 08
+043  5  05
+044  STO5  35 05
+045  GSB8  23 08
+046  5  05
+047  3  03
+048  ST+4  35 -55 04
+049  6  06
+050  STO5  35 05
+051  GSB8  23 08
+052  3  03
+053  6  06
+054  ST+4  35 -55 04
+055  GSB8  23 08
+056  1  01
+057  1  01
+058  4  04
+059  ST+4  35 -55 04
+060  5  05
+061  STO5  35 05
+062  GSB8  23 08
+063  1  01
+064  8  08
+065  ST-4  35 -45 04
+066  GSB8  23 08
+067  5  05
+068  3  03
+069  0  00
+070  STO4  35 04
+071  GSB8  23 08
+072  4  04
+073  STO5  35 05
+074  GSB8  23 08
+075  2  02
+076  STO5  35 05
+077  GSB8  23 08
+078  0  00
+079  STO5  35 05
+080  9  09
+081  9  09
+082  ST×4  35 -35 04
+083  *LBL8  21 08
+084  RCL5  36 05
+085  ST+2  35 -55 02
+086  RCL4  36 04
+087  EEX  -23
+088  2  02
+089  x  -35
+090  ST-1  35 -45 01
+091  RCL2  36 02
+092  %  55
+093  ST+6  35 -55 06
+094  RCL1  36 01
+095  X>0?  16 -44
+096  RTN  24
+097  RCL2  36 02
+098  %  55
+099  ST+6  35 -55 06
+100  RCL6  36 06
+101  PRTX  -14
+102  2  02
+103  ÷  -24
+104  EEX  -23
+105  4  04
+106  X≤Y?  16 -35
+107  X⇄Y  -41
+108  STOE  35 15
+109  RCLA  36 11
+110  RCLI  36 46
+111  -  -45
+112  STOA  35 11
+113  PRTX  -14
+114  R/S  51
+115  *LBLB  21 12
+116  STOB  35 12
+117  RTN  24
+118  *LBLC  21 13
+119  STOC  35 13
+120  RCLA  36 11
+121  +  -55
+122  RCLB  36 12
+123  +  -55
+124  STO0  35 00
+125  0  00
+126  STO3  35 03
+127  STO7  35 07
+128  1  01
+129  STO8  35 08
+130  GSB9  23 09
+131  2  02
+132  STO8  35 08
+133  1  01
+134  0  00
+135  STO7  35 07
+136  GSB9  23 09
+137  2  02
+138  ST×7  35 -35 07
+139  GSB9  23 09
+140  5  05
+141  ST+7  35 -55 07
+142  9  09
+143  9  09
+144  ST×8  35 -35 08
+145  *LBL9  21 09
+146  RCL8  36 08
+147  2  02
+148  EEX  -23
+149  4  04
+150  x  -35
+151  ST-0  35 -45 00
+152  RCL7  36 07
+153  %  55
+154  ST+3  35 -55 03
+155  RCL0  36 00
+156  X>0?  16 -44
+157  RTN  24
+158  RCL7  36 07
+159  %  55
+160  RCL3  36 03
+161  +  -55
+162  STO3  35 03
+163  PRTX  -14
+164  RTN  24
+165  *LBLD  21 14
+166  RCLC  36 13
+167  RCLE  36 15
+168  +  -55
+169  -  -45
+170  X<0?  16 -45
+171  0  00
+172  1  01
+173  5  05
+174  %  55
+175  PRTX  -14
+176  CHS  -22
+177  RCL3  36 03
+178  +  -55
+179  RCL6  36 06
+180  -  -45
+181  X<0?  16 -45
+182  0  00
+183  PRTX  -14
+184  R/S  51
+185  *LBLE  21 15
+186  RCL2  36 02
+187  PRTX  -14
+188  R/S  51

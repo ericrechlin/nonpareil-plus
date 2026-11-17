@@ -1,0 +1,212 @@
+model: 67
+title: Precession and Galactic Coordinates
+source: HP-67/97 Users' Library Solutions: Space Science, program 8 (book pages 38-42; PDF pages 44-48); key codes are HP-67 (handwritten "67 Program Listing"). The program is on two card sides (sides 1 and 2 of the program card; one 204-step listing) and a constants card (below).
+# Data card (page 42, the "constants card", registers 0-25 of the book): R0-R5 0, R6 6.400694444 -03, R7 3.877777778 -08, R8 8.388888889 -09, R9 5.0 -12,
+# S0 167.75, S1 62.6, S2 -57.0, S3-S9 0, RA 2.197222222 -08, RB 5.568561111 -03, RC -2.369444444 -08, RD -1.183333337 -08, RE -1.166666667 -11.
+# Note: RD is printed -1.183333337-8 on the card-contents list and -1.183333333 on the register diagram of page 41; the list was keyed (it fails no example: see the script).
+# Note: the book's step 11 reads the program card sides 1 and 2 and then the constants card; flags 0 (no round) and 1 (precess) are set by f a / f b (toggles), IE and FE start at 1900.
+# SET STATUS: flags 0-3 off, DEG, FIX 4.
+001  f LBL A  31 25 11
+002  1  01
+003  9  09
+004  0  00
+005  0  00
+006  -  51
+007  ENTER  41
+008  CHS  42
+009  RCL 4  34 04
+010  +  61
+011  STO +5  33 61 05
+012  h R↓  35 53
+013  STO 4  33 04
+014  GTO 1  22 01
+015  f LBL B  31 25 12
+016  1  01
+017  9  09
+018  0  00
+019  0  00
+020  -  51
+021  RCL 4  34 04
+022  -  51
+023  STO 5  33 05
+024  f LBL 1  31 25 01
+025  RCL 9  34 09
+026  RCL 5  34 05
+027  x  71
+028  RCL 8  34 08
+029  +  61
+030  RCL 5  34 05
+031  x  71
+032  RCL 4  34 04
+033  RCL 7  34 07
+034  x  71
+035  +  61
+036  RCL 6  34 06
+037  +  61
+038  RCL 5  34 05
+039  x  71
+040  STO 0  33 00
+041  RCL 5  34 05
+042  g x²  32 54
+043  RCL A  34 11
+044  x  71
+045  +  61
+046  STO 2  33 02
+047  RCL E  34 15
+048  RCL 5  34 05
+049  x  71
+050  RCL D  34 14
+051  +  61
+052  RCL 5  34 05
+053  x  71
+054  RCL 4  34 04
+055  RCL C  34 13
+056  x  71
+057  +  61
+058  RCL B  34 12
+059  +  61
+060  RCL 5  34 05
+061  x  71
+062  STO 1  33 01
+063  g LBL d  32 25 14
+064  RCL 4  34 04
+065  1  01
+066  9  09
+067  0  00
+068  0  00
+069  +  61
+070  STO 3  33 03
+071  RCL 5  34 05
+072  +  61
+073  RCL 3  34 03
+074  h x≷y  35 52
+075  h RTN  35 22
+076  f LBL C  31 25 13
+077  f GSB 5  31 22 05
+078  f GSB 2  31 22 02
+079  h RTN  35 22
+080  f LBL 5  31 25 05
+081  f H←  31 74
+082  1  01
+083  5  05
+084  x  71
+085  h x≷y  35 52
+086  f H←  31 74
+087  f LBL 0  31 25 00
+088  STO 3  33 03
+089  h x≷y  35 52
+090  RCL 0  34 00
+091  +  61
+092  h x≷y  35 52
+093  f cos  31 63
+094  f R←  31 72
+095  RCL 3  34 03
+096  f SIN  31 62
+097  g →P  32 72
+098  h x≷y  35 52
+099  RCL 1  34 01
+100  -  51
+101  h x≷y  35 52
+102  f R←  31 72
+103  g sin⁻¹  32 62
+104  STO 3  33 03
+105  h R↓  35 53
+106  g →P  32 72
+107  h x≷y  35 52
+108  RCL 2  34 02
+109  +  61
+110  1  01
+111  0  00
+112  8  08
+113  0  00
+114  +  61
+115  3  03
+116  6  06
+117  0  00
+118  ÷  81
+119  g FRAC  32 83
+120  3  03
+121  6  06
+122  0  00
+123  x  71
+124  RCL 3  34 03
+125  h RTN  35 22
+126  f LBL 2  31 25 02
+127  g →H.MS  32 74  # as printed (g →H.MS); the code 32 74 is decimal hours to H.MS
+128  h x≷y  35 52
+129  1  01
+130  5  05
+131  ÷  81
+132  g →H.MS  32 74  # as printed (g →H.MS); the code 32 74 is decimal hours to H.MS
+133  h F? 0  35 71 00
+134  h RTN  35 22
+135  f RND  31 24
+136  f H←  31 74
+137  g →H.MS  32 74  # as printed (g →H.MS); the code 32 74 is decimal hours to H.MS
+138  h x≷y  35 52
+139  f RND  31 24
+140  f H←  31 74
+141  g →H.MS  32 74  # as printed (g →H.MS); the code 32 74 is decimal hours to H.MS
+142  h x≷y  35 52
+143  h RTN  35 22
+144  f LBL D  31 25 14
+145  h F? 1  35 71 01
+146  f GSB C  31 22 13
+147  f P≷S  31 42
+148  f GSB 5  31 22 05
+149  h x≷y  35 52
+150  f P≷S  31 42
+151  h RTN  35 22
+152  f LBL E  31 25 15
+153  f P≷S  31 42
+154  f GSB 6  31 22 06
+155  h x≷y  35 52
+156  f GSB 0  31 22 00
+157  f GSB 2  31 22 02
+158  f GSB 6  31 22 06
+159  f P≷S  31 42
+160  h F? 1  35 71 01
+161  f GSB C  31 22 13
+162  h RTN  35 22
+163  g LBL c  32 25 13
+164  RCL 4  34 04
+165  RCL 5  34 05
+166  CHS  42
+167  STO 5  33 05
+168  -  51
+169  STO 4  33 04
+170  h R↓  35 53
+171  f LBL 6  31 25 06
+172  RCL 0  34 00
+173  CHS  42
+174  RCL 2  34 02
+175  CHS  42
+176  STO 0  33 00
+177  h R↓  35 53
+178  STO 2  33 02
+179  CLX  44
+180  RCL 1  34 01
+181  CHS  42
+182  STO 1  33 01
+183  h R↓  35 53
+184  h RTN  35 22
+185  g LBL a  32 25 11
+186  h F? 0  35 71 00
+187  GTO 3  22 03
+188  h SF 0  35 51 00
+189  1  01
+190  h RTN  35 22
+191  f LBL 3  31 25 03
+192  h CF 0  35 61 00
+193  0  00
+194  h RTN  35 22
+195  g LBL b  32 25 12
+196  h F? 1  35 71 01
+197  GTO 4  22 04
+198  h SF 1  35 51 01
+199  1  01
+200  h RTN  35 22
+201  f LBL 4  31 25 04
+202  h CF 1  35 61 01
+203  0  00
+204  h RTN  35 22

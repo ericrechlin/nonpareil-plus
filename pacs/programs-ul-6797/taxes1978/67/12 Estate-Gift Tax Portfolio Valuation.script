@@ -1,0 +1,26 @@
+# copied by tools/ul_6797.py from ../97/12 Estate-Gift Tax Portfolio Valuation.script
+model: 67
+source: HP-67/97 Users' Library Solutions: 1978 Taxes, page 63 (PDF page 69), sample problem (n = 1, N = 3; ABC 3/5 and 9/11, DEF 7/8 and 6/6.5, GHI 13/13.25 and 14.125/15)
+# Partial: the program shows the valuation price (flashing, in a PSE pause of about 1 s) and
+# waits for the share count to be keyed during that pause. The harness's keys are pressed
+# one at a time and a key during the pause ends it, so a multi-digit count (100, 300, 500)
+# cannot be keyed in the pause: the example is run with one share (the digit 1), which sets
+# flag 3 as the book's entry does, and the book's valuation prices (the 6.00000, 7.08333 and
+# 13.60417 of the flashing display) are read from R8 (FIX 2 shows them as 6.00, 7.08 and 13.60). The book's values (600.00, 2125.00,
+# 6802.08) and total (9527.08) are not reached: see the book README.
+keys: 1 ENTER 3 f E              => 0.00
+keys: 3 A                        => 3.00
+keys: 5 A                        => 5.00
+keys: 9 B                        => 9.00
+keys: 11 B 1                     => 6.00
+keys: RCL 8                      => 6.00
+keys: 7 A                        => 7.00
+keys: 8 A                        => 8.00
+keys: 6 B                        => 6.00
+keys: 6.5 B 1                    => 7.08
+keys: RCL 8                      => 7.08
+keys: 13 A                       => 13.00
+keys: 13.25 A                    => 13.25
+keys: 14.125 B                   => 14.13
+keys: 15 B 1                     => 13.60
+keys: RCL 8                      => 13.60

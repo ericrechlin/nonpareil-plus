@@ -1,0 +1,228 @@
+model: 67
+title: Saturated Steam Properties
+source: HP-67/97 Users' Library Solutions: Thermal and Transport Sciences, program 5 (book pages 28-33; PDF pages 32-37); key codes are HP-67 (the forms read "97 Program Listing I" and "II", but the codes are HP-67 codes, hand-written)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2, 3, 4 (the program sets its own display).
+# Data card (page 32, REGISTERS table; the data card itself is not printed in the book): R3 6473.878, R4 14.01875, R5 391.6036, R6 1142.342,
+# R7 .11642 EEX -4, R8 .8086 EEX -11, R9 430.8419; then f P⇄S: S3 15.47538, S4 .8422 EEX -4, S5 .7085 EEX -7, S6 .150326 EEX -4,
+# S7 .40488 EEX -7, S8 .665584 EEX -10, S9 .4053 EEX -13; f P⇄S again.
+# Note: the constants are a data card (side 1 and side 2 of a second card): store them as listed before running. The 391.6036 of the register table is 391.6063 in the Program Description I equation for liquid enthalpy; the table value is what the data card holds, and the example (liquid enthalpy 376.001) decides it.
+# Note: f a: saturation pressure for a temperature in degF; A: key in a pressure in psia; B degF, C liquid enthalpy, D vapor enthalpy, E liquid specific volume then R/S vapor specific volume.
+001  g LBL A  32 25 11
+002  STO D  33 14
+003  DSP 2  23 02
+004  2  02
+005  0  00
+006  0  00
+007  f LBL 1  31 25 01
+008  STO E  33 15
+009  f GSB B  31 22 12
+010  h ST I  35 33
+011  RCL D  34 14
+012  -  51
+013  h ABS  35 64
+014  .  83
+015  0  00
+016  0  00
+017  5  05
+018  g x>y  32 81
+019  GTO 2  22 02
+020  RCL E  34 15
+021  h RC I  35 34
+022  RCL D  34 14
+023  ÷  81
+024  4  04
+025  .  83
+026  5  05
+027  6  06
+028  h Yˣ  35 63
+029  ÷  81
+030  GTO 1  22 01
+031  f LBL 2  31 25 02
+032  RCL E  34 15
+033  h RTN  35 22
+034  f LBL A  31 25 11
+035  STO E  33 15
+036  DSP 2  23 02
+037  h RTN  35 22
+038  f LBL B  31 25 12
+039  f GSB 3  31 22 03
+040  f P⇄S  31 42
+041  8  08
+042  5  05
+043  7  07
+044  6  06
+045  .  83
+046  6  06
+047  5  05
+048  RCL 3  34 03
+049  RCL E  34 15
+050  f LN  31 52
+051  -  51
+052  ÷  81
+053  4  04
+054  5  05
+055  9  09
+056  .  83
+057  2  02
+058  1  01
+059  6  06
+060  -  51
+061  RCL E  34 15
+062  .  83
+063  0  00
+064  2  02
+065  3  03
+066  7  07
+067  2  02
+068  ×  71
+069  -  51
+070  RCL E  34 15
+071  g x²  32 54
+072  RCL 4  34 04
+073  ×  71
+074  +  61
+075  RCL E  34 15
+076  3  03
+077  h Yˣ  35 63
+078  RCL 5  34 05
+079  ×  71
+080  -  51
+081  f P⇄S  31 42
+082  h RTN  35 22
+083  f LBL C  31 25 13
+084  DSP 3  23 03
+085  f GSB 3  31 22 03
+086  RCL 3  34 03
+087  RCL 4  34 04
+088  RCL E  34 15
+089  f LN  31 52
+090  -  51
+091  ÷  81
+092  RCL 5  34 05
+093  -  51
+094  RCL E  34 15
+095  .  83
+096  0  00
+097  2  02
+098  2  02
+099  9  09
+100  1  01
+101  5  05
+102  ×  71
+103  +  61
+104  h RTN  35 22
+105  f LBL D  31 25 14
+106  DSP 3  23 03
+107  f GSB 3  31 22 03
+108  RCL E  34 15
+109  5  05
+110  h Yˣ  35 63
+111  RCL 8  34 08
+112  ×  71
+113  RCL E  34 15
+114  4  04
+115  h Yˣ  35 63
+116  .  83
+117  1  01
+118  5  05
+119  7  07
+120  EEX  43
+121  CHS  42
+122  7  07
+123  ×  71
+124  -  51
+125  RCL E  34 15
+126  3  03
+127  h Yˣ  35 63
+128  RCL 7  34 07
+129  ×  71
+130  +  61
+131  RCL E  34 15
+132  g x²  32 54
+133  .  83
+134  0  00
+135  0  00
+136  4  04
+137  1  01
+138  9  09
+139  4  04
+140  ×  71
+141  -  51
+142  RCL E  34 15
+143  .  83
+144  7  07
+145  6  06
+146  8  08
+147  3  03
+148  3  03
+149  ×  71
+150  +  61
+151  RCL 6  34 06
+152  +  61
+153  h RTN  35 22
+154  f LBL E  31 25 15
+155  DSP 4  23 04
+156  f GSB 3  31 22 03
+157  RCL 9  34 09
+158  RCL E  34 15
+159  1  01
+160  .  83
+161  6  06
+162  6  06
+163  +  61
+164  ÷  81
+165  .  83
+166  2  02
+167  0  00
+168  3  03
+169  1  01
+170  +  61
+171  RCL E  34 15
+172  2  02
+173  5  05
+174  8  08
+175  EEX  43
+176  CHS  42
+177  6  06
+178  ×  71
+179  -  51
+180  STO D  33 14
+181  RCL E  34 15
+182  f P⇄S  31 42
+183  3  03
+184  h Yˣ  35 63
+185  RCL 8  34 08
+186  ×  71
+187  RCL E  34 15
+188  4  04
+189  h Yˣ  35 63
+190  RCL 9  34 09
+191  ×  71
+192  -  51
+193  RCL E  34 15
+194  g x²  32 54
+195  RCL 7  34 07
+196  ×  71
+197  -  51
+198  RCL E  34 15
+199  RCL 6  34 06
+200  ×  71
+201  +  61
+202  .  83
+203  0  00
+204  1  01
+205  6  06
+206  5  05
+207  5  05
+208  +  61
+209  f P⇄S  31 42
+210  R/S  84
+211  RCL D  34 14
+212  h RTN  35 22
+213  f LBL 3  31 25 03
+214  1  01
+215  RCL 4  34 04
+216  g x>y  32 81
+217  h RTN  35 22
+218  f P⇄S  31 42
+219  h RTN  35 22

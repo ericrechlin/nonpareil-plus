@@ -1,0 +1,146 @@
+model: 97
+title: Estimating Inventory
+source: HP-67/97 Users' Library Solutions: Small Business, program 6 (book pages 28-33; PDF pages 32-37); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: kept as printed. Steps 010 and 028 (the calculation of I1 with A and of P with B, with
+# no number keyed) call GSB 0, but the printed listing has no LBL 0: those two calculations
+# stop with Error. The book's examples use only E (I2 from I1, P, S, R) and the retail method.
+001  *LBL A  21 11
+002  STO A  35 11
+003  F3?  16 23 03
+004  RTN  24
+005  RCL E  36 15
+006  RCL B  36 12
+007  -  -45
+008  1  01
+009  RCL D  36 14
+010  GSB 0  23 00
+011  -  -45
+012  RCL C  36 13
+013  ×  -35
+014  +  -55
+015  STO A  35 11
+016  RTN  24
+017  *LBL B  21 12
+018  STO B  35 12
+019  F3?  16 23 03
+020  RTN  24
+021  RCL E  36 15
+022  RCL A  36 11
+023  -  -45
+024  RCL B  36 12
+025  -  -45
+026  1  01
+027  RCL D  36 14
+028  GSB 0  23 00
+029  -  -45
+030  RCL C  36 13
+031  ×  -35
+032  +  -55
+033  STO B  35 12
+034  RTN  24
+035  *LBL C  21 13
+036  STO C  35 13
+037  F3?  16 23 03
+038  RTN  24
+039  RCL A  36 11
+040  RCL E  36 15
+041  -  -45
+042  RCL B  36 12
+043  +  -55
+044  1  01
+045  RCL D  36 14
+046  EEX  -23
+047  2  02
+048  ÷  -24
+049  -  -45
+050  ÷  -24
+051  STO C  35 13
+052  RTN  24
+053  *LBL D  21 14
+054  STO D  35 14
+055  F3?  16 23 03
+056  RTN  24
+057  1  01
+058  RCL A  36 11
+059  RCL E  36 15
+060  -  -45
+061  RCL B  36 12
+062  +  -55
+063  RCL C  36 13
+064  ÷  -24
+065  -  -45
+066  EEX  -23
+067  2  02
+068  ×  -35
+069  STO D  35 14
+070  RTN  24
+071  *LBL E  21 15
+072  STO E  35 15
+073  F3?  16 23 03
+074  RTN  24
+075  RCL A  36 11
+076  RCL B  36 12
+077  +  -55
+078  1  01
+079  RCL D  36 14
+080  EEX  -23
+081  2  02
+082  ÷  -24
+083  -  -45
+084  RCL C  36 13
+085  ×  -35
+086  -  -45
+087  STO E  35 15
+088  RTN  24
+089  *LBL a  21 16 11
+090  0  00
+091  STO 1  35 01
+092  CLx  -51
+093  1  01
+094  STO I  35 46
+095  R↓  -31
+096  GTO 9  22 09
+097  *LBL b  21 16 12
+098  R↑  16 -31
+099  STO 2  35 02
+100  CLx  -51
+101  2  02
+102  STO I  35 46
+103  R↓  -31
+104  GSB 9  23 09
+105  RCL 1  36 01
+106  RCL 2  36 02
+107  -  -45
+108  STO 3  35 03
+109  RCL 2  36 02
+110  RTN  24
+111  *LBL c  21 16 13
+112  RCL 3  36 03
+113  RTN  24
+114  *LBL d  21 16 14
+115  0  00
+116  STO 4  35 04
+117  CLx  -51
+118  4  04
+119  STO I  35 46
+120  R↓  -31
+121  *LBL 9  21 09
+122  R↓  -31
+123  R↓  -31
+124  ST+ i  35 -55 45
+125  R↑  16 -31
+126  ST+ i  35 -55 45
+127  R↑  16 -31
+128  ST+ i  35 -55 45
+129  RCL i  36 45
+130  RTN  24
+131  *LBL e  21 16 15
+132  RCL 3  36 03
+133  RCL 4  36 04
+134  ×  -35
+135  RCL 1  36 01
+136  ÷  -24
+137  STO 5  35 05
+138  RTN  24
+139  R/S  51

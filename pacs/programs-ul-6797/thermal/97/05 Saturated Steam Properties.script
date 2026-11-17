@@ -1,0 +1,21 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Thermal and Transport Sciences, page 30 (PDF page 34), solutions 1-3
+# Hand-written for the 97: P⇄S is f CLx here (f CHS on the 67).
+# The data card (page 32 register table), keyed: R3-R9, then S3-S9 through P⇄S (f CLx on the 97, code 16 -51).
+keys: 6473.878 STO 3 14.01875 STO 4 391.6036 STO 5 1142.342 STO 6 .11642 EEX CHS 4 STO 7 .8086 EEX CHS 11 STO 8 430.8419 STO 9
+keys: f CLx
+keys: 15.47538 STO 3 .8422 EEX CHS 4 STO 4 .7085 EEX CHS 7 STO 5 .150326 EEX CHS 4 STO 6 .40488 EEX CHS 7 STO 7 .665584 EEX CHS 10 STO 8 .4053 EEX CHS 13 STO 9
+keys: f CLx
+# 1) 250 psia: temperature, liquid enthalpy, vapor enthalpy, liquid specific volume, then vapor specific volume.
+keys: 250 A                      => 250.00
+keys: B                          => 400.65
+keys: C                          => 376.001
+keys: D                          => 1200.774
+keys: E                          => 0.0187
+keys: R/S                        => 1.8506
+# 2) 300 degF: pressure (the book's 66.48 has a 7 written over the 8).
+keys: 300 f A                    => 66.47
+# 3) 350 degF: pressure, liquid enthalpy, vapor enthalpy.
+keys: 350 f A                    => 134.39
+keys: C                          => 321.485
+keys: D                          => 1193.342

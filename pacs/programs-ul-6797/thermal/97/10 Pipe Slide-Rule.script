@@ -1,0 +1,31 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Thermal and Transport Sciences, page 62 (PDF page 66), sample problem: n = .013, S = .1, D = 144 inches, Q = 850.3 cfs
+# Hand-written for the 97: its script is the 67 one with RAD keyed as f CHS.
+# SET STATUS: RAD (keyed: f CHS on the 97), FIX 2. The sample uses the "ft/1000" slope .1.
+keys: f CHS
+keys: .013 A                     => 0.01
+# Solve for Q: n, S, D and D/d = 1 (100%), then B; and D/d = .82.
+keys: .1 C                       => 0.10
+keys: 144 D                      => 144.00
+keys: 1 E                        => 1.00
+keys: B                          => 850.30
+keys: .82 E                      => 0.82
+keys: B                          => 850.64
+# Solve for S, D (rounds up to a standard size), D/d, with Q = 850.3.
+keys: 850.3 B                    => 850.30
+keys: 1 E                        => 1.00
+keys: C                          => 0.10
+keys: 144 D                      => 144.00
+keys: E
+wait: 120
+keys:                            => 100.82
+keys: .1 C                       => 0.10
+keys: 1 E                        => 1.00
+keys: D
+wait: 30
+keys:                            => 144.00
+# Velocity: Q, D and D/d (1, then .82).
+keys: 144 D                      => 144.00
+keys: f E                        => 7.52
+keys: .82 E                      => 0.82
+keys: f E                        => 8.57

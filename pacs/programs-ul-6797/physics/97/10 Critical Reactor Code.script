@@ -1,0 +1,21 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Physics, page 50 (PDF page 54), sample problem: natural uranium, graphite moderated, a = 1.02 cm, b = 25.4 cm, a sphere of radius 5 m; data card from the table on page 49 (PDF page 53), registers per page 48 and the register table (page 52)
+# Hand-written for each model (FIX, SF and P⇄S keys differ). P⇄S is f CLx on the 97, SF 1 is f #21 1.
+# The data card (U-235 fuel, C moderator columns of page 49) is keyed in, with the sample's a, b and R (500 cm, in S6).
+# The enrichment A is on the data card but not printed; the sample says natural uranium, keyed here as 0.72 %
+# (the natural U-235 atom abundance; not from the book). With it the program gives η 1.43305 and K 1.00713,
+# not the book's 1.33 and .936; an enrichment of 0.593 to 0.594 % reproduces both (f, ρ, ε and PL depend little
+# or not at all on it). Each check sets the display to the book's number of decimals. The book's ρ .98 is the
+# first digits of 0.98520 (FIX 5), which FIX 2 rounds to 0.99: left as printed, failing.
+keys: 19.1 STO 0 238 STO 1 .04833 STO 2 .0002728 STO 4 3.0 STO 5 38 STO 6 .0608 STO 7 580 STO 8 2.6 STO 9
+keys: 680 STO B 2.7 STO C .72 STO A 1.02 STO D 25.4 STO E
+keys: f CLx 59 STO 8 1.55 STO 9 500 STO 6 f CLx
+# Unchecked: the book's 1.33 depends on the enrichment in register A, which the book never prints (its data card); 0.72 % gives other values.
+keys: FIX DSP 2 A
+keys: FIX DSP 3 B        => 0.811
+# Settled: the book cuts rho = 0.98520 to .98; FIX 2 shows 0.99.
+keys: FIX DSP 2 C        => 0.99
+keys: FIX DSP 4 D        => 1.0002
+keys: f #21 1 FIX DSP 3 E   => 0.879
+# Unchecked: the book's 0.936 depends on the enrichment in register A, which the book never prints (its data card); 0.72 % gives other values.
+keys: f E

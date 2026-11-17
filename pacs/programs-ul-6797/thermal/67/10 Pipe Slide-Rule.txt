@@ -1,0 +1,229 @@
+model: 67
+title: Pipe Slide-Rule
+source: HP-67/97 Users' Library Solutions: Thermal and Transport Sciences, program 10 (book pages 61-65; PDF pages 65-69); key codes are HP-67 (the forms read "67 Program Listing I" and "II", hand-written; only every tenth step number is printed)
+# SET STATUS: flags 0-3 off, RAD, FIX, n = 2.
+# Note: n on A; Q, S, D and D/d on B, C, D, E: key a number first to store it, or press the key alone to calculate that unknown (given n and any three of the four). f E calculates the velocity V from Q, D and D/d. The program is on both sides of one card (223 steps); the form prints only every tenth step number, the others are counted.
+# Note: the display of depth percentage is merged: 100.82 means 100% and 82%.
+001  LBL E  31 25 15
+002  F3 ?  35 71 03
+003  GTO 1  22 01
+004  3  03
+005  5  05
+006  CHS  42
+007  ST I  35 33
+008  π  35 73
+009  STO 3  33 03
+010  4  04
+011  STO 1  33 01
+012  CHS  42
+013  STO 2  33 02
+014  LBL b  32 25 12
+015  RCL D  34 14
+016  8  08
+017  ↑  41
+018  3  03
+019  ÷  81
+020  yˣ  35 63
+021  RCL C  34 13
+022  √x  31 54
+023  x  71
+024  RCL A  34 11
+025  ÷  81
+026  3  03
+027  2  02
+028  0  00
+029  x²  32 54
+030  ÷  81
+031  STO 5  33 05
+032  RCL 3  34 03
+033  ↑  41
+034  SIN  31 62
+035  -  51
+036  5  05
+037  yˣ  35 63
+038  RCL 3  34 03
+039  x²  32 54
+040  ÷  81
+041  3  03
+042  1/x  35 62
+043  yˣ  35 63
+044  RCL 5  34 05
+045  x  71
+046  F2 ?  35 71 02
+047  RTN  35 22
+048  RCL B  34 12
+049  -  51
+050  STO 0  33 00
+051  RCL 1  34 01
+052  RCL 3  34 03
+053  STO 1  33 01
+054  -  51
+055  RCL 2  34 02
+056  RCL 0  34 00
+057  STO 2  33 02
+058  -  51
+059  ÷  81
+060  x  71
+061  CHS  42
+062  STO + 3  33 61 03
+063  RCL 3  34 03
+064  ÷  81
+065  RND  31 24
+066  x≠0  31 61
+067  GTO (i)  22 24
+068  7  07
+069  RCL 3  34 03
+070  x>y  32 81
+071  GTO c  22 31 13
+072  2  02
+073  ÷  81
+074  cos  31 63
+075  1  01
+076  -  51
+077  2  02
+078  ÷  81
+079  CHS  42
+080  F1 ?  35 71 01
+081  GTO 6  22 06
+082  STO 6  33 06
+083  .  83
+084  8  08
+085  1  01
+086  9  09
+087  6  06
+088  x≤y  32 71
+089  GTO 5  22 05
+090  RCL 6  34 06
+091  RTN  35 22
+092  LBL 5  31 25 05
+093  SF 1  35 51 01
+094  RCL 3  34 03
+095  STO 7  33 07
+096  π  35 73
+097  2  02
+098  x  71
+099  STO 1  33 01
+100  CHS  42
+101  STO 2  33 02
+102  6  06
+103  STO 3  33 03
+104  GTO b  22 31 12
+105  LBL 6  31 25 06
+106  CF 1  35 61 01
+107  RND  31 24
+108  EEX  43
+109  2  02
+110  x  71
+111  STO + 6  33 61 06   # the KEY ENTRY column reads "STO ÷ 6" (the sign is hard to tell) but the KEY CODE 33 61 06 is STO +; the code is what gives the book 100.82 (33 81 06, STO ÷, gives a wrong answer), so it stands
+112  RCL 7  34 07
+113  STO 3  33 03
+114  RCL 6  34 06
+115  RTN  35 22
+116  LBL 1  31 25 01
+117  ↑  41
+118  ↑  41
+119  2  02
+120  x  71
+121  1  01
+122  -  51
+123  CHS  42
+124  COS⁻¹  32 63
+125  2  02
+126  x  71
+127  STO 3  33 03
+128  R↓  35 53
+129  RTN  35 22
+130  LBL A  31 25 11
+131  STO A  33 11
+132  RTN  35 22
+133  LBL B  31 25 12
+134  F3 ?  35 71 03
+135  GTO 2  22 02
+136  SF 2  35 51 02
+137  GSB b  32 22 12
+138  LBL 2  31 25 02
+139  STO B  33 12
+140  RTN  35 22
+141  LBL C  31 25 13
+142  F3 ?  35 71 03
+143  GTO 3  22 03
+144  1  01
+145  STO C  33 13
+146  GSB 5  31 22 05
+147  x²  32 54
+148  LBL 3  31 25 03
+149  STO C  33 13
+150  RTN  35 22
+151  LBL e  32 25 15
+152  RCL 3  34 03
+153  ↑  41
+154  SIN  31 62
+155  -  51
+156  1/x  35 62
+157  RCL B  34 12
+158  x  71
+159  RCL D  34 14
+160  x²  32 54
+161  ÷  81
+162  1  01
+163  1  01
+164  5  05
+165  2  02
+166  x  71
+167  RTN  35 22
+168  LBL D  31 25 14
+169  F3 ?  35 71 03
+170  GTO 4  22 04
+171  1  01
+172  STO D  33 14
+173  GSB 5  31 22 05
+174  .  83
+175  3  03
+176  7  07
+177  5  05
+178  yˣ  35 63
+179  3  03
+180  ÷  81
+181  2  02
+182  x⇄y  35 52
+183  x≤y  32 71
+184  GTO 7  22 07
+185  2  02
+186  .  83
+187  6  06
+188  7  07
+189  x⇄y  35 52
+190  x≤y  32 71
+191  GTO 8  22 08
+192  4  04
+193  x⇄y  35 52
+194  x≤y  32 71
+195  GTO 9  22 09
+196  .  83
+197  9  09
+198  9  09
+199  9  09
+200  +  61
+201  INT  31 83
+202  3  03
+203  x  71
+204  LBL 4  31 25 04
+205  STO D  33 14
+206  RTN  35 22
+207  LBL 7  31 25 07
+208  6  06
+209  GTO 4  22 04
+210  LBL 8  31 25 08
+211  8  08
+212  GTO 4  22 04
+213  LBL 9  31 25 09
+214  1  01
+215  2  02
+216  GTO 4  22 04
+217  LBL 5  31 25 05
+218  SF 2  35 51 02
+219  GSB b  32 22 12
+220  RCL B  34 12
+221  ÷  81
+222  1/x  35 62
+223  RTN  35 22

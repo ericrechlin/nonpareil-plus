@@ -1,0 +1,30 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Portfolio Management/Bonds and Notes, page 68 (PDF page 72), sample problems I (bond) and II (preferred stock)
+# I. Bond price 50, coupon 4.5%; stock price 20, dividend $1.00; 20 shares per bond.
+keys: E                                 => 0.00
+keys: 50 A                              => 50.00
+keys: 4.5 R/S                           => 4.50
+keys: 20 B                              => 20.00
+keys: 1 R/S                             => 1.00
+keys: 20 C                              => 40.00
+keys: R/S                               => 25.00
+keys: R/S                               => 50.00
+keys: R/S                               => 20.00
+keys: R/S                               => 9.00
+# The book writes the incremental payout as 25.
+keys: R/S                               => 25.00
+keys: R/S                               => 0.00
+# II. Preferred 60 3/8, dividend 5.25; common 28 1/2, dividend 0; 2.03 shares.
+keys: 60.375 A                          => 60.38
+keys: 5.25 R/S                          => 5.25
+keys: 28.5 B                            => 28.50
+keys: 0 R/S                             => 0.00
+keys: 2.03 C                            => 57.86
+keys: R/S                               => 29.74
+# The book gives no output here: with flag 1 clear the program stops again at step 035
+# (no conversion parity price), still showing 29.74; one more R/S goes on.
+keys: R/S                               => 29.74
+keys: R/S                               => 4.17
+keys: R/S                               => 8.70
+keys: R/S                               => 208.33
+keys: R/S                               => 0.00

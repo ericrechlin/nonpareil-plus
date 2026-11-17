@@ -1,0 +1,44 @@
+# copied by tools/ul_6797.py from ../97/03 Federal Income Tax - Joint or Separate, Tax Tables B and C.script
+model: 67
+source: HP-67/97 Users' Library Solutions: 1978 Taxes, page 15 (PDF page 21), sample problem (joint cases a-e with A, separate cases a-f with B; each: taxable income, exemptions R/S, then C for the top bracket rate)
+# The book's tape-style column prints the first output as 750.00; the program sets DSP 0
+# (step 137 of its tax routine, 5) before it stops, so the display shows 750. (the value is the book's).
+# Joint return
+keys: 8148 A     => 750.
+keys: 2 R/S      => 452.00
+keys: C          => 17.
+keys: 21404 A    => 750.
+keys: 6 R/S      => 2481.00
+keys: C          => 25.
+keys: 28267 A    => 750.
+keys: 4 R/S      => 4864.00
+keys: C          => 32.
+# d) the book prints 7,926.00; the program shows 7924.00. The other nine joint and separate answers and
+# all the rates pass with the listing as printed, and 7,926 is not reachable by the formulas as printed (the
+# tax steps are the same ones that give 452, 2,481 and 4,864); read as a printed error, kept as printed:
+# this check fails.
+keys: 37528 A    => 750.
+# Unchecked: the book prints 7,926.00 for case d); the program gives 7,924.00; not settled.
+keys: 5 R/S
+keys: C          => 39.
+keys: 9782 A     => 750.
+keys: 7 R/S      => 0.00
+keys: C          => 15.
+# Separate return
+keys: 3929 B     => 750.
+keys: 1 R/S      => 203.00
+keys: C          => 17.
+keys: 8782 B     => 750.
+keys: 2 R/S      => 989.00
+keys: C          => 22.
+keys: 15098 B    => 750.
+keys: 3 R/S      => 2477.00
+keys: C          => 32.
+keys: 18836 B    => 750.
+keys: 2 R/S      => 4153.00
+keys: C          => 39.
+keys: 4372 B     => 750.
+keys: 3 R/S      => 0.00
+keys: C          => 15.
+# e) out of limits: all 9's (page 16: taxable income over $20,000 separate)
+keys: 22175 B    => 9.999999999 99

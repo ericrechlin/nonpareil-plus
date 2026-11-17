@@ -1,0 +1,69 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Thermal and Transport Sciences, pages 4-5 (PDF pages 8-9), sample problems 1-6
+# Hand-written for each model (print: lines on the 97 only).
+# Print mode MAN (switch 1 position 0), so the tape holds only the program's PRTX output.
+switch: 1 0
+# English data card (page 9): R2-R9 and RA, RI = 140, then the secondary registers S1-S9 through P⇄S.
+keys: .24 STO 2 .622 STO 3 .3701 STO 4 32 STO 5 459.67 STO 6 2.04466 EEX 6 STO 7 7071.3 CHS STO 8 385 STO 9 14.696 STO A 140 STO I
+keys: f CLx
+keys: 1 STO 1 32 STO 2 .445 STO 3 1061 STO 4 .467 STO 5 143.956 CHS STO 6 5.24506 EEX 8 STO 7 11071 CHS STO 8 460 STO 9
+keys: f CLx
+# (1) Ptotal 14.696 psia, dry bulb 70 F, wet bulb 60 F: tdb, twb, tdp, Ptotal, Pvapor, w, phi, h, v.
+keys: 14.696 A 70 ENTER 60 B     => 13.5
+print: 70.0 ***
+print: 60.0 ***
+print: 53.7 ***
+print: 14.7 ***
+print: 0.2040 ***
+print: 0.0088 ***
+print: 56.0 ***
+print: 26.4 ***
+print: 13.5 ***
+# (2) Ptotal 25.0 psia, dry bulb 70 F, relative humidity 50 %.
+keys: 25.0 A 70 ENTER 50 C
+# The iterative solution takes about 1.5 to 2 minutes (page 1).
+wait: 150
+keys:                            => 7.9
+print: 70.0 ***
+print: 60.8 ***
+print: 50.6 ***
+print: 25.0 ***
+print: 0.1820 ***
+print: 0.0046 ***
+print: 50.0 ***
+print: 21.8 ***
+print: 7.9 ***
+# (3) t = 212 F: Psat.
+keys: 212 E                      => 14.7
+# SI data card (page 9).
+keys: 1.0048 STO 2 .622 STO 3 286.7 STO 4 0 STO 5 273.15 STO 6 1.40974 EEX 7 STO 7 3928.5 CHS STO 8 231.667 STO 9 101.325 STO A 80 STO I
+keys: f CLx
+keys: 4.1868 STO 1 0 STO 2 1.8631 STO 3 2501 STO 4 .467 STO 5 79.97556 CHS STO 6 3.61633 EEX 9 STO 7 6150.6 CHS STO 8 273.33 STO 9
+keys: f CLx
+# (4) Ptotal 101.325 kPa, dry bulb 25 C, wet bulb 20 C.
+keys: 101.325 A 25 ENTER 20 B    => 860.7
+print: 25.0 ***
+print: 20.0 ***
+print: 17.6 ***
+print: 101.3 ***
+print: 2.0166 ***
+print: 0.0126 ***
+print: 63.5 ***
+print: 57.3 ***
+print: 860.7 ***
+# (5) Ptotal 200 kPa, dry bulb 50 C, vapor pressure 4 kPa.
+keys: 200 A 50 ENTER 4 D
+# The iterative solution takes about 1.5 to 2 minutes (page 1).
+wait: 150
+keys:                            => 472.7
+print: 50.0 ***
+print: 35.7 ***
+print: 28.9 ***
+print: 200.0 ***
+print: 4.0000 ***
+print: 0.0127 ***
+print: 32.4 ***
+print: 83.2 ***
+print: 472.7 ***
+# (6) t = 100 C: Psat.
+keys: 100 E                      => 101.2

@@ -1,0 +1,103 @@
+model: 97
+title: Butterfly Options
+source: HP-67/97 Users' Library Solutions: Options/Technical Stock Analysis, program 7 (book pages 32-35; PDF pages 36-39); key codes are HP-97 (the form reads "97 Program Listing I"; a printed tape listing, codes from the tape's mnemonics). There is no Listing II.
+# Note: the User Instructions (page 34) give D for the maximum loss (step 8); the program's label for it is B, as the Solution on page 33 keys it ("B yields -262.50").
+# SET STATUS: flags 0-3 off, DEG (box faint), FIX 2.
+001  *LBLA  21 11
+002  STO4  35 04
+003  R/S  51
+004  STO1  35 01
+005  R/S  51
+006  STO5  35 05  # the faint digit is read 5: steps 013-014 (RCL5 RCL4 -, "EM - EL") need the middle exercise price in R5
+007  R/S  51
+008  STO2  35 02
+009  R/S  51
+010  STO6  35 06
+011  R/S  51
+012  STO3  35 03
+013  RCL5  36 05
+014  RCL4  36 04
+015  -  -45
+016  RCL1  36 01
+017  -  -45
+018  RCL2  36 02
+019  2  02
+020  ×  -35
+021  +  -55
+022  RCL3  36 03
+023  -  -45
+024  RCL7  36 07
+025  ×  -35
+026  RCL7  36 07
+027  -  -45
+028  2  02
+029  5  05
+030  -  -45
+031  RTN  24
+032  *LBLB  21 12  # the faint letter could be read E; B per the Solution ("B yields -262.50 = max loss") and the *LBLE of step 086 (initialize)
+033  RCL6  36 06
+034  RCL4  36 04
+035  -  -45
+036  RCL1  36 01
+037  -  -45
+038  RCL6  36 06
+039  RCL5  36 05
+040  -  -45
+041  RCL2  36 02
+042  X⇄Y  -41
+043  -  -45
+044  2  02
+045  ×  -35
+046  +  -55
+047  RCL3  36 03
+048  -  -45
+049  RCL7  36 07
+050  ×  -35
+051  1  01
+052  7  07
+053  5  05
+054  -  -45
+055  RTN  24
+056  *LBLC  21 13
+057  RCL5  36 05
+058  2  02
+059  ×  -35
+060  RCL2  36 02
+061  2  02
+062  ×  -35
+063  +  -55
+064  RCL4  36 04
+065  -  -45
+066  RCL1  36 01
+067  -  -45
+068  RCL3  36 03
+069  -  -45
+070  1  01
+071  .  -62
+072  7  07
+073  5  05
+074  -  -45
+075  RTN  24
+076  *LBLD  21 14
+077  RCL5  36 05
+078  2  02
+079  ×  -35
+080  X⇄Y  -41
+081  -  -45
+082  .  -62
+083  5  05
+084  -  -45
+085  RTN  24
+086  *LBLE  21 15
+087  CLRG  16 -53
+088  1  01
+089  0  00
+090  0  00
+091  STO7  35 07
+092  0  00
+093  ENT↑  -21
+094  ENT↑  -21
+095  ENT↑  -21
+096  ENT↑  -21
+097  RTN  24
+098  R/S  51

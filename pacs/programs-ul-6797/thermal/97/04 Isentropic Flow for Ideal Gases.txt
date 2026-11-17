@@ -1,0 +1,164 @@
+model: 97
+title: Isentropic Flow for Ideal Gases
+source: HP-67/97 Users' Library Solutions: Thermal and Transport Sciences, program 4 (book pages 22-27; PDF pages 26-31); key codes are HP-97 (the forms read "97 Program Listing I" and "II"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX 3.
+# Note: f a stores k; A-E input or output M, T/T0, P/P0, rho/rho0 and A/A* (subsonic; f e for supersonic); f b prints k, M and all the ratios. Flag 3 means "data was just input": clear it (or key the input again) before calculating from a prior input. The program is on both sides of one card.
+001  *LBL a  21 16 11
+002  STO 2  35 02
+003  1  01
+004  -  -45
+005  STO 3  35 03
+006  1/x  52
+007  STO 4  35 04
+008  RCL 2  36 02
+009  RTN  24
+010  *LBL A  21 11
+011  F3 ?  16 23 03
+012  GTO 0  22 00
+013  RCL 1  36 01
+014  √x  54
+015  RTN  24
+016  *LBL 0  21 00
+017  x²  53
+018  STO 1  35 01
+019  √x  54
+020  RTN  24
+021  *LBL B  21 12
+022  F3 ?  16 23 03
+023  GTO 0  22 00
+024  2  02
+025  RCL 1  36 01
+026  RCL 3  36 03
+027  ×  -35
+028  2  02
+029  +  -55
+030  ÷  -24
+031  RTN  24
+032  *LBL 0  21 00
+033  2  02
+034  X⇄Y  -41
+035  ÷  -24
+036  2  02
+037  -  -45
+038  RCL 3  36 03
+039  ÷  -24
+040  STO 1  35 01
+041  √x  54
+042  RTN  24
+043  *LBL C  21 13
+044  F3 ?  16 23 03
+045  GTO 0  22 00
+046  GSB B  23 12
+047  RCL 2  36 02
+048  RCL 3  36 03
+049  ÷  -24
+050  yˣ  31
+051  RTN  24
+052  *LBL 0  21 00
+053  RCL 3  36 03
+054  RCL 2  36 02
+055  ÷  -24
+056  yˣ  31
+057  SF 3  16 21 03
+058  GTO B  22 12
+059  *LBL D  21 14
+060  F3 ?  16 23 03
+061  GTO 0  22 00
+062  GSB B  23 12
+063  RCL 4  36 04
+064  yˣ  31
+065  RTN  24
+066  *LBL 0  21 00
+067  SF 3  16 21 03
+068  RCL 3  36 03
+069  yˣ  31
+070  GTO B  22 12
+071  *LBL E  21 15
+072  3  03
+073  CHS  -22
+074  X⇄Y  -41
+075  F3 ?  16 23 03
+076  GTO 1  22 01
+077  GTO 3  22 03
+078  *LBL 1  21 01
+079  ENT↑  -21
+080  STO 6  35 06
+081  FRC  16 44
+082  √x  54
+083  +  -55
+084  X⇄Y  -41
+085  yˣ  31
+086  STO 1  35 01
+087  *LBL 2  21 02
+088  RCL 6  36 06
+089  GSB 3  23 03
+090  ÷  -24
+091  1  01
+092  -  -45
+093  .  -62
+094  5  05
+095  RCL 8  36 08
+096  ÷  -24
+097  .  -62
+098  5  05
+099  RCL 1  36 01
+100  ÷  -24
+101  -  -45
+102  ÷  -24
+103  ST+1  35 -55 01
+104  RCL 1  36 01
+105  ÷  -24
+106  ABS  16 31
+107  EEX  -23
+108  CHS  -22
+109  4  04
+110  X≤Y ?  16 -35
+111  GTO 2  22 02
+112  RCL 1  36 01
+113  √x  54
+114  RTN  24
+115  *LBL e  21 16 15
+116  3  03
+117  X⇄Y  -41
+118  F3 ?  16 23 03
+119  GTO 1  22 01
+120  *LBL 3  21 03
+121  2  02
+122  RCL 2  36 02
+123  1  01
+124  +  -55
+125  ÷  -24
+126  RCL 3  36 03
+127  LST X  16 -63
+128  ÷  -24
+129  STO 7  35 07
+130  RCL 1  36 01
+131  ×  -35
+132  +  -55
+133  STO 8  35 08
+134  RCL 7  36 07
+135  2  02
+136  ×  -35
+137  1/x  52
+138  yˣ  31
+139  RCL 1  36 01
+140  √x  54
+141  ÷  -24
+142  RTN  24
+143  *LBL b  21 16 12
+144  SPC  16 -11
+145  CF 3  16 22 03
+146  RCL 2  36 02
+147  PRT X  -14
+148  SPC  16 -11
+149  GSB A  23 11
+150  PRT X  -14
+151  GSB B  23 12
+152  PRT X  -14
+153  GSB C  23 13
+154  PRT X  -14
+155  GSB D  23 14
+156  PRT X  -14
+157  GSB E  23 15
+158  PRT X  -14
+159  RTN  24

@@ -1,0 +1,21 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Small Business, page 60 (PDF page 64), sample problems: corporate taxes for 1974 (A) and 1975-1977 (B)
+# Hand-written for each model (print: lines on the 97 only). Print mode MAN (switch 1 position 0).
+# Each calculation prints the tax (PRTX) and stops.
+switch: 1 0
+keys: 15000 A                          => 3300.00
+print: 3300.00 ***
+keys: 83487 A                          => 33573.76
+print: 33573.76 ***
+# The book prints 1.409.38 (a stray period) for the first 1975 result: read as 1,409.38,
+# which is what the program gives.
+keys: 8679 B                           => 1409.38
+print: 1409.38 ***
+keys: 14695 B                          => 2732.90
+print: 2732.90 ***
+keys: 94256 B                          => 31742.88
+print: 31742.88 ***
+keys: 267 B                            => 53.40
+print: 53.40 ***
+keys: 234987 B                         => 99293.76
+print: 99293.76 ***

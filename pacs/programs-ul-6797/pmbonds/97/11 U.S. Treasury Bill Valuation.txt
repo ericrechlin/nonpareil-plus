@@ -1,0 +1,93 @@
+model: 97
+title: U.S. Treasury Bill Valuation
+source: HP-67/97 Users' Library Solutions: Portfolio Management/Bonds and Notes, program 11 (book pages 63-66; PDF pages 67-70); key codes are HP-97 (the form reads "97 Program Listing I"; a printed tape listing with handwritten comments)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# Note: A quotation date (mm.dd; may be omitted for 12.31), B maturity date (shows the days
+# to maturity, at most 360), bid C, ask C (the price per $100 on the mean of the quotes; for
+# one quote key it and press C twice), face amount D (market value). Leap days are not
+# counted: add a day to the maturity date if the period spans Feb 29.
+# Label C occurs twice, as printed (steps 063 and 065): the first C stops at 063 (R/S) with
+# the bid; the second C finds the label after it (065) and averages the quotes.
+001  *LBLA  21 11
+002  GSBe  23 16 15
+003  STO1  35 01
+004  RTN  24
+005  *LBLB  21 12
+006  GSBe  23 16 15
+007  RCL1  36 01
+008  -  -45
+009  0  00
+010  STO1  35 01
+011  X≤Y?  16 -35
+012  GTO3  22 03
+013  CLX  -51
+014  3  03
+015  6  06
+016  5  05
+017  +  -55
+018  ENT↑  -21
+019  *LBL3  21 03
+020  CLX  -51
+021  3  03
+022  6  06
+023  0  00
+024  X>Y?  16 -34
+025  R↓  -31
+026  RTN  24
+027  *LBLe  21 16 15
+028  ENT↑  -21
+029  INT  16 34
+030  STO2  35 02
+031  -  -45
+032  EEX  -23
+033  2  02
+034  ×  -35
+035  STO3  35 03
+036  2  02
+037  RCL2  36 02
+038  X>Y?  16 -34
+039  GTO1  22 01
+040  0  00
+041  GTO2  22 02
+042  *LBL1  21 01
+043  .  -62
+044  4  04
+045  ×  -35
+046  .  -62
+047  3  03
+048  +  -55
+049  +  -55
+050  INT  16 34
+051  CHS  -22
+052  *LBL2  21 02
+053  RCL3  36 03
+054  +  -55
+055  RCL2  36 02
+056  1  01
+057  -  -45
+058  3  03
+059  1  01
+060  ×  -35
+061  +  -55
+062  RTN  24
+063  *LBLC  21 13
+064  R/S  51
+065  *LBLC  21 13
+066  +  -55
+067  2  02
+068  ÷  -24
+069  ×  -35
+070  3  03
+071  6  06
+072  0  00
+073  ÷  -24
+074  EEX  -23
+075  2  02
+076  -  -45
+077  CHS  -22
+078  RTN  24
+079  *LBLD  21 14
+080  LSTX  16 -63
+081  ÷  -24
+082  ×  -35
+083  RTN  24

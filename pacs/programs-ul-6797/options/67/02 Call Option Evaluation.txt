@@ -1,0 +1,212 @@
+model: 67
+title: Call Option Evaluation
+source: HP-67/97 Users' Library Solutions: Options/Technical Stock Analysis, program 2 (book pages 6-10; PDF pages 10-14); key codes are HP-67 (hand-written "67 Program Listing")
+# Label 0 appears twice, as printed (steps 015 and 078): the label search runs forward from the
+# current step, so GTO 0 at step 011 finds step 015 and GTO 0 at step 073 finds step 078.
+# SET STATUS: flags 0-3 off, DEG, FIX (n not filled in).
+001  *LBL A  31 25 11
+002  h STI  35 33
+003  RCL (i)  34 24
+004  f P⇄S  31 42
+005  STO (i)  33 24
+006  f P⇄S  31 42
+007  DSP 2  23 02
+008  h RTN  35 22
+009  *LBL e  32 25 15
+010  h F0?  35 71 00
+011  GTO 0  22 00
+012  h SF 0  35 51 00
+013  1  01
+014  h RTN  35 22
+015  *LBL 0  31 25 00
+016  0  00
+017  h CF0  35 61 00
+018  h RTN  35 22
+019  *LBL a  32 25 11
+020  h SF1  35 51 01
+021  STO E  33 15
+022  h RTN  35 22
+023  *LBL D  31 25 14
+024  5  05
+025  GTO 2  22 02
+026  *LBL d  32 25 14
+027  3  03
+028  *LBL 2  31 25 02
+029  f GSB A  31 22 11
+030  *LBL B  31 25 12
+031  EEX  43
+032  CHS  42
+033  2  02
+034  RCL E  34 15
+035  h F1?  35 71 01
+036  h x⇄y  35 52
+037  h R↓  35 53
+038  f %  31 82
+039  f x=0?  31 51
+040  h LST X  35 82
+041  STO C  33 13
+042  2  02
+043  ÷  81
+044  -  51
+045  STO A  33 11
+046  STO 0  33 00
+047  f GSB 1  31 22 01
+048  STO D  33 14
+049  RCL A  34 11
+050  RCL C  34 13
+051  +  61
+052  STO 0  33 00
+053  f GSB 1  31 22 01
+054  STO B  33 12
+055  RCL D  34 14
+056  -  51
+057  RCL C  34 13
+058  ÷  81
+059  h RTN  35 22
+060  *LBL C  31 25 13
+061  1  01
+062  f GSB A  31 22 11
+063  0  00
+064  STO 1  33 01
+065  f GSB 1  31 22 01
+066  h RTN  35 22
+067  *LBL E  31 25 15
+068  6  06
+069  f GSB A  31 22 11
+070  f FIX  31 23
+071  f GSB B  31 22 12
+072  RCL B  34 12
+073  GTO 0  22 00
+074  *LBL 6  31 25 06
+075  RCL 0  34 00
+076  f GSB 1  31 22 01
+077  STO B  33 12
+078  *LBL 0  31 25 00
+079  RCL A  34 11
+080  RCL 0  34 00
+081  STO A  33 11
+082  -  51
+083  RCL D  34 14
+084  RCL B  34 12
+085  STO D  33 14
+086  -  51
+087  ÷  81
+088  ×  71
+089  STO-0  33 51 00
+090  RCL 0  34 00
+091  h F0?  35 71 00
+092  h PSE  35 72
+093  ÷  81
+094  f RND  31 24
+095  f x≠0?  31 61
+096  GTO 6  22 06
+097  RCL 0  34 00
+098  h RTN  35 22
+099  *LBL 1  31 25 01
+100  STO (i)  33 24
+101  RCL 6  34 06
+102  g x²  32 54
+103  2  02
+104  ÷  81
+105  STO 8  33 08
+106  f GSB 2  31 22 02
+107  STO 7  33 07
+108  RCL 8  34 08
+109  CHS  42
+110  f GSB 2  31 22 02
+111  f GSB 3  31 22 03
+112  RCL 4  34 04
+113  ×  71
+114  RCL 2  34 02
+115  RCL 3  34 03
+116  ×  71
+117  g eˣ  32 52
+118  ÷  81
+119  RCL 1  34 01
+120  +  61
+121  RCL 7  34 07
+122  h x⇄y  35 52
+123  STO 7  33 07
+124  h x⇄y  35 52
+125  f GSB 3  31 22 03
+126  RCL 5  34 05
+127  ×  71
+128  RCL 7  34 07
+129  -  51
+130  f P⇄S  31 42
+131  RCL (i)  34 24
+132  f P⇄S  31 42
+133  STO (i)  33 24
+134  h R↓  35 53
+135  h RTN  35 22
+136  *LBL 2  31 25 02
+137  RCL 2  34 02
+138  +  61
+139  RCL 3  34 03
+140  ×  71
+141  RCL 5  34 05
+142  RCL 4  34 04
+143  ÷  81
+144  f LN  31 52
+145  +  61
+146  RCL 6  34 06
+147  ÷  81
+148  RCL 3  34 03
+149  f √x  31 54
+150  ÷  81
+151  h RTN  35 22
+152  *LBL 3  31 25 03
+153  f P⇄S  31 42
+154  STO 7  33 07
+155  f x<0?  31 71
+156  h SF 2  35 51 02
+157  h ABS  35 64
+158  .  83
+159  3  03
+160  3  03
+161  2  02
+162  7  07
+163  ×  71
+164  1  01
+165  +  61
+166  h 1/x  35 62
+167  STO 8  33 08
+168  g x²  32 54
+169  .  83
+170  9  09
+171  3  03
+172  7  07
+173  1  01
+174  ×  71
+175  RCL 8  34 08
+176  .  83
+177  1  01
+178  2  02
+179  ×  71
+180  -  51
+181  .  83  # KEY CODE printed 81 (÷); KEY ENTRY "." and the constant .4362 of Q(x) (Program Description I) settle 83
+182  4  04
+183  3  03
+184  6  06
+185  2  02
+186  +  61
+187  RCL 8  34 08
+188  ×  71
+189  h π  35 73
+190  2  02
+191  ×  71
+192  f √x  31 54
+193  ÷  81
+194  RCL 7  34 07
+195  f P⇄S  31 42
+196  g x²  32 54
+197  2  02
+198  ÷  81
+199  g eˣ  32 52
+200  ÷  81
+201  h F2?  35 71 02
+202  h RTN  35 22
+203  CHS  42
+204  1  01
+205  +  61
+206  h RTN  35 22

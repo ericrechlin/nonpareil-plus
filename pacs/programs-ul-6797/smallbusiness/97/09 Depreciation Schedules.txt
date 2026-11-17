@@ -1,0 +1,228 @@
+model: 97
+title: Depreciation Schedules
+source: HP-67/97 Users' Library Solutions: Small Business, program 9 (book pages 42-53; PDF pages 46-57); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: the program stops with R/S after each value (print mode off: flag 0 clear; f E sets and
+# clears the print flag). Store the inputs first (STO A SBV, STO B SAL, STO C LIFE, STO D YR,
+# STO E FACT), then f A (straight line), f B (sum of the years' digits), f C (declining
+# balance) or f D (crossover) and R/S through the values.
+001  *LBL a  21 16 11
+002  F0?  16 23 00
+003  SPC  16 -11
+004  RCL D  36 14
+005  GSB 9  23 09
+006  RCL A  36 11
+007  RCL B  36 12
+008  -  -45
+009  RCL C  36 13
+010  ÷  -24
+011  STO I  35 46
+012  GSB 9  23 09
+013  RCL C  36 13
+014  RCL D  36 14
+015  -  -45
+016  RCL I  36 46
+017  ×  -35
+018  GSB 9  23 09
+019  RCL B  36 12
+020  +  -55
+021  GSB 9  23 09
+022  RCL I  36 46
+023  RCL D  36 14
+024  ×  -35
+025  GSB 9  23 09
+026  1  01
+027  GSB D  23 14
+028  RCL C  36 13
+029  RCL D  36 14
+030  X≤Y?  16 -35
+031  GTO a  22 16 11
+032  RTN  24
+033  *LBL b  21 16 12
+034  F0?  16 23 00
+035  SPC  16 -11
+036  RCL D  36 14
+037  GSB 9  23 09
+038  RCL A  36 11
+039  RCL B  36 12
+040  -  -45
+041  STO 8  35 08
+042  RCL C  36 13
+043  GSB 2  23 02
+044  STO 7  35 07
+045  RCL C  36 13
+046  1  01
+047  +  -55
+048  RCL D  36 14
+049  -  -45
+050  RCL 7  36 07
+051  ÷  -24
+052  RCL 8  36 08
+053  ×  -35
+054  GSB 9  23 09
+055  RCL C  36 13
+056  RCL D  36 14
+057  -  -45
+058  X<0?  16 -45
+059  GTO 3  22 03
+060  GSB 2  23 02
+061  RCL 7  36 07
+062  ÷  -24
+063  STO 4  35 04
+064  RCL 8  36 08
+065  ×  -35
+066  *LBL 3  21 03
+067  STO 6  35 06
+068  GSB 9  23 09
+069  RCL B  36 12
+070  +  -55
+071  GSB 9  23 09
+072  1  01
+073  RCL 4  36 04
+074  -  -45
+075  RCL 8  36 08
+076  ×  -35
+077  GSB 9  23 09
+078  1  01
+079  GSB D  23 14
+080  RCL C  36 13
+081  RCL D  36 14
+082  X≤Y?  16 -35
+083  GTO b  22 16 12
+084  RTN  24
+085  *LBL 2  21 02
+086  ENT↑  -21
+087  FRC  16 44
+088  ENT↑  -21
+089  +  -55
+090  X≷Y  -41
+091  INT  16 34
+092  +  -55
+093  LSTX  16 -63
+094  1  01
+095  +  -55
+096  ×  -35
+097  2  02
+098  ÷  -24
+099  RTN  24
+100  *LBL c  21 16 13
+101  F0?  16 23 00
+102  SPC  16 -11
+103  RCL D  36 14
+104  GSB 9  23 09
+105  GSB 4  23 04
+106  RCL D  36 14
+107  1  01
+108  -  -45
+109  Yˣ  31
+110  RCL A  36 11
+111  ×  -35
+112  RCL 8  36 08
+113  ×  -35
+114  STO I  35 46
+115  GSB 9  23 09
+116  1  01
+117  RCL 7  36 07
+118  RCL D  36 14
+119  Yˣ  31
+120  -  -45
+121  RCL A  36 11
+122  ×  -35
+123  STO 9  35 09
+124  RCL A  36 11
+125  RCL B  36 12
+126  -  -45
+127  RCL 9  36 09
+128  -  -45
+129  GSB 9  23 09
+130  RCL B  36 12
+131  +  -55
+132  GSB 9  23 09
+133  RCL 9  36 09
+134  GSB 9  23 09
+135  1  01
+136  GSB D  23 14
+137  RCL C  36 13
+138  RCL D  36 14
+139  X≤Y?  16 -35
+140  GTO c  22 16 13
+141  RTN  24
+142  *LBL D  21 14
+143  RCL D  36 14
+144  +  -55
+145  STO D  35 14
+146  RTN  24
+147  *LBL 4  21 04
+148  1  01
+149  RCL E  36 15
+150  RCL C  36 13
+151  ÷  -24
+152  STO 8  35 08
+153  -  -45
+154  STO 7  35 07
+155  RTN  24
+156  *LBL e  21 16 15
+157  F0?  16 23 00
+158  GTO 0  22 00
+159  SF 0  16 21 00
+160  1  01
+161  RTN  24
+162  *LBL 0  21 00
+163  0  00
+164  CF 0  16 22 00
+165  RTN  24
+166  *LBL 9  21 09
+167  F0?  16 23 00
+168  GTO 1  22 01
+169  R/S  51
+170  RTN  24
+171  *LBL 1  21 01
+172  PRTX  -14
+173  RTN  24
+174  *LBL d  21 16 14
+175  0  00
+176  STO D  35 14
+177  GSB 4  23 04
+178  *LBL 8  21 08
+179  RCL 7  36 07
+180  1  01
+181  GSB D  23 14
+182  1  01
+183  -  -45
+184  Yˣ  31
+185  RCL A  36 11
+186  ×  -35
+187  RCL 8  36 08  # the scan is ambiguous (6 or 8); settled by the logic: FACT/LIFE is in R8 (step 152), the crossover test needs SBV(1-F/L)^(K-1)(F/L), and 6 gives a runaway loop
+188  ×  -35
+189  RCL 7  36 07
+190  RCL D  36 14
+191  1  01
+192  -  -45
+193  Yˣ  31
+194  RCL A  36 11
+195  ×  -35
+196  RCL B  36 12
+197  -  -45
+198  STO 9  35 09
+199  RCL C  36 13
+200  1  01
+201  +  -55
+202  RCL D  36 14
+203  -  -45
+204  ÷  -24
+205  X≷Y  -41
+206  X>Y?  16 -34
+207  GTO 8  22 08
+208  RCL D  36 14
+209  1  01
+210  -  -45
+211  GSB 9  23 09
+212  RCL C  36 13
+213  X≷Y  -41
+214  -  -45
+215  GSB 9  23 09
+216  RCL 9  36 09
+217  RCL B  36 12
+218  +  -55
+219  GTO 9  22 09
+220  R/S  51

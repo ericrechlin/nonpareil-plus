@@ -1,0 +1,96 @@
+model: 97
+title: Specification Compliance from Limits and Regression Analysis
+source: HP-67/97 Users' Library Solutions: Reliability/QA, program 2 (book pages 5-8; PDF pages 9-12); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: E gives Y and X (R/S) at L with flag 1 clear, at U with flag 1 set. GTO 1 R/S, GTO 2 R/S and GTO 3 R/S put z for the 90%, 95% and 99% limits in X before E.
+# Note: the 95% and 99% constants are printed 21.645 (steps 075-080) and 32.3237 (steps 083-089), not 1.645 and 2.3263 (the normal z values); they are kept as printed, so GTO 2 and GTO 3 give wrong limits. The example uses GTO 1 (1.2817) only.
+001  *LBLa  21 16 11
+002  STO8  35 08
+003  R↓  -31
+004  STO3  35 03
+005  R↓  -31
+006  STO2  35 02
+007  R↓  -31
+008  STO1  35 01
+009  R/S  51
+010  STO5  35 05
+011  R↓  -31
+012  STO6  35 06
+013  R↓  -31
+014  STO4  35 04
+015  CLX  -51
+016  ENT↑  -21
+017  ENT↑  -21
+018  ENT↑  -21
+019  R/S  51
+020  *LBLA  21 11
+021  RCL8  36 08
+022  RCL2  36 02
+023  ×  -35
+024  RCL1  36 01
+025  +  -55
+026  STO7  35 07
+027  R/S  51
+028  *LBLB  21 12
+029  RCL4  36 04
+030  -  -45
+031  RCL3  36 03
+032  ÷  -24
+033  R/S  51
+034  *LBLC  21 13
+035  RCL6  36 06
+036  RCL7  36 07
+037  -  -45
+038  RCL3  36 03
+039  ÷  -24
+040  R/S  51
+041  *LBLD  21 14
+042  RCL8  36 08
+043  RCL5  36 05
+044  +  -55
+045  STO8  35 08
+046  R/S  51
+047  *LBLE  21 15
+048  STO9  35 09
+049  RCL3  36 03
+050  ×  -35
+051  F1?  16 23 01
+052  GTO4  22 04
+053  RCL4  36 04
+054  *LBL5  21 05
+055  +  -55
+056  R/S  51
+057  RCL1  36 01
+058  -  -45
+059  RCL2  36 02
+060  ÷  -24
+061  R/S  51
+062  *LBL4  21 04
+063  CHS  -22
+064  RCL6  36 06
+065  GTO5  22 05
+066  *LBL1  21 01
+067  1  01
+068  .  -62
+069  2  02
+070  8  08
+071  1  01
+072  7  07
+073  R/S  51
+074  *LBL2  21 02
+075  2  02  # steps 075-080 key 21.645 as printed; the one-sided normal z for 95% is 1.645 (LBL 1 keys 1.2817 for 90%): the 2 repeats the label number; kept as printed
+076  1  01
+077  .  -62
+078  6  06
+079  4  04
+080  5  05
+081  R/S  51
+082  *LBL3  21 03
+083  3  03  # steps 083-089 key 32.3237 as printed; the one-sided normal z for 99% is 2.3263: the 3 repeats the label number; kept as printed
+084  2  02
+085  .  -62
+086  3  03
+087  2  02
+088  3  03
+089  7  07
+090  R/S  51

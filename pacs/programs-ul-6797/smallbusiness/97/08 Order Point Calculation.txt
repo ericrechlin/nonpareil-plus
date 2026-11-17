@@ -1,0 +1,55 @@
+model: 97
+title: Order Point Calculation
+source: HP-67/97 Users' Library Solutions: Small Business, program 8 (book pages 38-41; PDF pages 42-45); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing)
+# SET STATUS: flags 0-3 off, FIX 2 (the form marks no angle mode).
+# Note: the last MAD and the last order quantity (the results of the sample problem of the
+# accompanying program, 1.47 and 5.60) are keyed in with ENTER, then the current usage and A.
+001  *LBL e  21 16 15
+002  CLRG  16 -53
+003  P⇄S  16 -51
+004  CLx  -51
+005  ENT↑  -21
+006  ENT↑  -21
+007  ENT↑  -21
+008  R/S  51
+009  *LBL A  21 11
+010  STO 3  35 03
+011  R↓  -31
+012  STO 2  35 02
+013  R↓  -31
+014  STO 1  35 01
+015  RCL 3  36 03
+016  RCL 2  36 02
+017  -  -45
+018  ABS  16 31
+019  STO 4  35 04
+020  RCL 3  36 03
+021  .  -62
+022  1  01
+023  ×  -35
+024  RCL 2  36 02
+025  .  -62
+026  9  09
+027  ×  -35
+028  +  -55
+029  STO 5  35 05
+030  RCL 4  36 04
+031  .  -62
+032  1  01
+033  ×  -35
+034  RCL 1  36 01
+035  .  -62
+036  9  09
+037  ×  -35
+038  +  -55
+039  STO 6  35 06
+040  R/S  51
+041  *LBL B  21 12
+042  RCL 5  36 05
+043  R/S  51
+044  *LBL C  21 13
+045  RCL 6  36 06
+046  RCL 5  36 05
+047  +  -55
+048  RTN  24
+049  R/S  51

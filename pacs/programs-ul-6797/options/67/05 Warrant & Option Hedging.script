@@ -1,0 +1,19 @@
+# copied by tools/ul_6797.py from ../97/05 Warrant & Option Hedging.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Options/Technical Stock Analysis, page 23 (PDF page 27), sample problem (XYZ stock at 9 3/4, warrant 1 for 1 at $34 selling for $1.75, 547 days)
+keys: 547 ENTER .5 A           => 0.50
+# one warrant sold per share: maximum return, lower break-even, upper break-even (division by zero:
+# the book's "Error", footnote 2: "Infinity: To clear press CLX and continue")
+keys: 1 ENTER 34 ENTER 1.75 ENTER 9.75 B  => 133.28
+keys: R/S                      => 8.00
+keys: R/S                      => Error
+keys: CLx
+# returns at hypothetical closing prices
+keys: 5 D                      => -15.18
+keys: 10 D                     => 16.93
+keys: 20 D                     => 70.41
+# C: one more warrant sold (two per share)
+keys: C                        => 100.95
+keys: R/S                      => 6.25
+keys: R/S                      => 61.75
+keys: 5 D                      => -2.21

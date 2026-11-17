@@ -1,0 +1,183 @@
+model: 97
+title: Hourly Payroll
+source: HP-67/97 Users' Library Solutions: Small Business, program 1 (book pages 1-10; PDF pages 5-14); key codes are HP-97 (the form reads "97 Program Listing"; a printed tape listing)
+# SET STATUS: flags 0-3 off, FIX, n = 5 (the form marks no angle mode).
+# Note: the program runs on an employee data card made from the Standard Weekly Employee Data
+# Card (married or single, page 4): the user keys the year to date gross (STO 1), hourly scale
+# (STO B), dues rate (STO C), union benefits rate (STO E), social security number (STO D) and
+# the allowance value 14.4 x number of allowances (STO 9 of the other register set, f P<>S), then
+# writes the card (f W/DATA, both sides). Step 134 writes the card again after each payroll.
+# The listing has no card read: the registers are read from the card by the calculator.
+# Standard Married Data Card (page 11): R4 16500.0585, R5 10000.007, R6 21.00001, R9 4200.007,
+# RA 6.85714, RD 100; all other primary registers 0.
+# S2 48.17, S3 96.2000816, S4 173.1702356, S5 264.2503903, S6 346.2805953, S7 433.3208389,
+# S8 500.3610533, SA 6.85714, SD 100 (S0, S1, S9 and the rest 0).
+# Standard Single Data Card (page 12): R4 16500.0585, R5 10000.007, R6 21.00001, R9 4200.007,
+# RA 6.85714, RD 100.
+# S2 25.16, S3 67.2000672, S4 115.2301632, S5 183.2103196, S6 240.2604393, S7 279.3005407,
+# S8 346.3607417, SA 6.85714.
+001  *LBL A  21 11
+002  2  02
+003  1  01
+004  STO I  35 46
+005  DSP 9  -63 09
+006  0  00
+007  PRTX  -14
+008  RTN  24
+009  *LBL B  21 12
+010  DSP 2  -63 02
+011  PRTX  -14
+012  RCL D  36 14
+013  DSP 0  -63 00
+014  PRTX  -14
+015  RCL 1  36 01
+016  DSP 2  -63 02
+017  PRTX  -14
+018  SPC  16 -11
+019  SPC  16 -11
+020  RTN  24
+021  *LBL E  21 15
+022  STO 3  35 03
+023  R↓  -31
+024  STO 2  35 02
+025  R↓  -31
+026  STO 0  35 00
+027  GSB 0  23 00
+028  RCL B  36 12
+029  ×  -35
+030  STO 7  35 07
+031  RCL 2  36 02
+032  ST+ 0  35 -55 00
+033  GSB 0  23 00
+034  1  01
+035  .  -62
+036  5  05
+037  ×  -35
+038  RCL B  36 12
+039  ×  -35
+040  ST+ 7  35 -55 07
+041  RCL 3  36 03
+042  ST+ 0  35 -55 00
+043  GSB 0  23 00
+044  SPC  16 -11
+045  SPC  16 -11
+046  2  02
+047  ×  -35
+048  RCL B  36 12
+049  ×  -35
+050  ST+ 7  35 -55 07
+051  9  09
+052  STO I  35 46
+053  RCL 7  36 07
+054  P⇄S  16 -51
+055  STO 0  35 00
+056  RCL 9  36 09
+057  ST- 0  35 -45 00
+058  RCL 0  36 00
+059  0  00
+060  X>Y?  16 -34
+061  STO 0  35 00
+062  *LBL 1  21 01
+063  DSZ I  16 25 46
+064  RCL 0  36 00
+065  RCL i  36 45
+066  INT  16 34
+067  X≤Y?  16 -35
+068  GTO 2  22 02
+069  GTO 1  22 01
+070  *LBL 2  21 02
+071  -  -45
+072  RCL i  36 45
+073  FRC  16 44
+074  EEX  -23
+075  2  02
+076  ×  -35
+077  ENT↑  -21
+078  ENT↑  -21
+079  INT  16 34
+080  R↑  16 -31
+081  X≷Y  -41
+082  %  55
+083  R↑  16 -31
+084  FRC  16 44
+085  EEX  -23
+086  3  03
+087  ×  -35
+088  +  -55
+089  P⇄S  16 -51
+090  STO 3  35 03
+091  1  01
+092  STO I  35 46
+093  RCL 7  36 07
+094  GSB 0  23 00
+095  RCL 3  36 03
+096  GSB 0  23 00
+097  STO 3  35 03
+098  RCL 6  36 06
+099  %  55
+100  GSB 0  23 00
+101  ST+ 3  35 -55 03
+102  GSB D  23 14
+103  GSB 0  23 00
+104  ST+ 3  35 -55 03
+105  GSB D  23 14
+106  STO 2  35 02
+107  GSB 0  23 00
+108  ST+ 3  35 -55 03
+109  RCL C  36 13
+110  RCL 0  36 00
+111  ×  -35
+112  GSB 0  23 00
+113  ST+ 3  35 -55 03
+114  RCL 3  36 03
+115  GSB 0  23 00
+116  RCL 7  36 07
+117  RCL 3  36 03
+118  -  -45
+119  GSB 0  23 00
+120  GSB D  23 14
+121  GSB 0  23 00
+122  RCL A  36 11
+123  RCL 2  36 02
+124  ×  -35
+125  GSB 0  23 00
+126  RCL E  36 15
+127  RCL 0  36 00
+128  ×  -35
+129  GSB 0  23 00
+130  RCL 7  36 07
+131  ST+ 1  35 -55 01
+132  RCL 1  36 01
+133  GSB 0  23 00
+134  WDTA  16 -61
+135  RTN  24
+136  *LBL D  21 14
+137  RCL i  36 45
+138  INT  16 34
+139  RCL 1  36 01
+140  -  -45
+141  RCL 7  36 07
+142  X≤Y?  16 -35
+143  GTO d  22 16 14
+144  X≷Y  -41
+145  *LBL d  21 16 14
+146  RCL i  36 45
+147  FRC  16 44
+148  ×  -35
+149  X<0?  16 -45
+150  0  00
+151  RTN  24
+152  *LBL 0  21 00
+153  DSP 2  -63 02
+154  RND  16 24
+155  RCL I  36 46
+156  EEX  -23
+157  5  05
+158  ISZ I  16 26 46
+159  ÷  -24
+160  +  -55
+161  DSP 5  -63 05
+162  PRTX  -14
+163  SPC  16 -11
+164  RTN  24
+165  R/S  51

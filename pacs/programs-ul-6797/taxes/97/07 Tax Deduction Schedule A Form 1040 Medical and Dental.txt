@@ -1,0 +1,99 @@
+model: 97
+title: Tax Deduction Schedule A Form 1040 Medical and Dental
+source: HP-67/97 Users' Library Solutions: Taxes, program 7 (book pages 36-40; PDF pages 42-46); key codes are HP-97 (97 Program Listing I, page 40)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: the tax law is that of 1977 (Schedule A, Form 1040, lines 1-10) and long obsolete; the program is kept as printed.
+# Note: run A (insurance premiums), B (medicine and drugs), C (adjusted gross income), D (doctors, dentists, hospitals) in that
+# order: D prints the ten line numbers and entries (PRINT x: printed on the 97, a pause on the 67).
+001  *LBL A  21 11
+002  ENT↑  -21
+003  ENT↑  -21
+004  ENT↑  -21
+005  2  02
+006  ÷  -24
+007  1  01
+008  5  05
+009  0  00
+010  X≷Y  -41
+011  X≤Y?  16 -35
+012  GTO 1  22 01
+013  1  01
+014  5  05
+015  0  00
+016  *LBL 1  21 01
+017  STO 0  35 00
+018  R↓  -31
+019  R↓  -31
+020  CLX  -51
+021  RCL 0  36 00
+022  -  -45
+023  STO 4  35 04
+024  RTN  24
+025  *LBL B  21 12
+026  STO 1  35 01
+027  RTN  24
+028  *LBL C  21 13
+029  ENT↑  -21
+030  ENT↑  -21
+031  ENT↑  -21
+032  .  -62
+033  0  00
+034  1  01
+035  ×  -35
+036  STO 2  35 02
+037  CHS  -22
+038  RCL 1  36 01
+039  +  -55
+040  0  00
+041  X≷Y  -41
+042  X>Y?  16 -34
+043  GTO 2  22 02
+044  0  00
+045  *LBL 2  21 02
+046  STO 3  35 03
+047  R↓  -31
+048  R↓  -31
+049  CLX  -51
+050  .  -62
+051  0  00
+052  3  03
+053  ×  -35
+054  STO 7  35 07
+055  RTN  24
+056  *LBL D  21 14
+057  STO 5  35 05
+058  RCL 3  36 03
+059  +  -55
+060  RCL 4  36 04
+061  +  -55
+062  STO 6  35 06
+063  RCL 7  36 07
+064  -  -45
+065  0  00
+066  X≷Y  -41
+067  X>Y?  16 -34
+068  GTO 3  22 03
+069  0  00
+070  *LBL 3  21 03
+071  STO 8  35 08
+072  RCL 0  36 00
+073  +  -55
+074  STO 9  35 09
+075  0  00
+076  STO I  35 46
+077  *LBL 4  21 04
+078  SPC  16 -11
+079  RCL I  36 46
+080  1  01
+081  +  -55
+082  PRTX  -14
+083  RCL i  36 45
+084  PRTX  -14
+085  ISZ I  16 26 46
+086  9  09
+087  RCL I  36 46
+088  X>Y?  16 -34
+089  R/S  51
+090  GTO 4  22 04
+091  RTN  24
+092  R/S  51

@@ -1,0 +1,156 @@
+model: 97
+title: Days Between Dates
+source: HP-67/97 Users' Library Solutions: Portfolio Management/Bonds and Notes, program 8 (book pages 46-51; PDF pages 50-55); key codes are HP-97 (the form reads "97 Program Listing I"; a printed tape listing)
+# SET STATUS: flags 0-3 off, DEG, FIX, n = 2.
+# Note: the book's program BD-14. Dates MM.DDYYYY: DT1 (A, the earlier), DT2 (B); C gives
+# the actual days (1901-2099), D the days on a 30/360 basis. Both also leave R0 = -PER, the
+# remaining semiannual coupon periods, for Bond Price and Yield (program 7, BD-15).
+001  *LBLA  21 11
+002  STO7  35 07
+003  RTN  24
+004  *LBLB  21 12
+005  STO1  35 01
+006  RTN  24
+007  *LBLC  21 13
+008  RCL7  36 07
+009  GSBE  23 15
+010  STO2  35 02
+011  LSTX  16 -63
+012  STO0  35 00
+013  RCL1  36 01
+014  GSBE  23 15
+015  LSTX  16 -63
+016  ST-0  35 -45 00
+017  CLX  -51
+018  RCL2  36 02
+019  -  -45
+020  RCL4  36 04
+021  2  02
+022  ÷  -24
+023  ST÷0  35 -24 00
+024  X⇄Y  -41
+025  RTN  24
+026  *LBLE  21 15
+027  GSB4  23 04
+028  STO6  35 06
+029  3  03
+030  6  06
+031  5  05
+032  STO4  35 04
+033  ×  -35
+034  2  02
+035  RCL3  36 03
+036  X>Y?  16 -34
+037  GTO0  22 00
+038  ×  -35
+039  CLX  -51
+040  RCL6  36 06
+041  1  01
+042  -  -45
+043  STO6  35 06
+044  GTO1  22 01
+045  *LBL0  21 00
+046  .  -62
+047  4  04
+048  ×  -35
+049  .  -62
+050  3  03
+051  +  -55
+052  +  -55
+053  INT  16 34
+054  -  -45
+055  RCL6  36 06
+056  *LBL1  21 01
+057  CLX  -51
+058  RCL5  36 05
+059  +  -55
+060  RCL3  36 03
+061  1  01
+062  -  -45
+063  3  03
+064  1  01
+065  ×  -35
+066  +  -55
+067  RCL6  36 06
+068  4  04
+069  ÷  -24
+070  INT  16 34
+071  X⇄Y  -41
+072  +  -55
+073  RTN  24
+074  *LBLD  21 14
+075  3  03
+076  0  00
+077  STO2  35 02
+078  RCL7  36 07
+079  GSBe  23 16 15
+080  STO0  35 00
+081  RCL1  36 01
+082  GSBe  23 16 15
+083  RCL0  36 00
+084  -  -45
+085  STO0  35 00
+086  RCL4  36 04
+087  CHS  -22
+088  2  02
+089  ÷  -24
+090  ST÷0  35 -24 00
+091  R↓  -31
+092  RTN  24
+093  *LBLe  21 16 15
+094  GSB4  23 04
+095  3  03
+096  6  06
+097  0  00
+098  STO4  35 04
+099  ×  -35
+100  RCL3  36 03
+101  3  03
+102  0  00
+103  ×  -35
+104  +  -55
+105  RCL5  36 05
+106  3  03
+107  1  01
+108  X=Y?  16 -33
+109  GTO2  22 02
+110  R↓  -31
+111  STO2  35 02
+112  +  -55
+113  RTN  24
+114  *LBL2  21 02
+115  R↓  -31
+116  R↓  -31
+117  RCL2  36 02
+118  3  03
+119  0  00
+120  X=Y?  16 -33
+121  GTO3  22 03
+122  R↓  -31
+123  CLX  -51
+124  RCL5  36 05
+125  STO2  35 02
+126  +  -55
+127  RTN  24
+128  *LBL3  21 03
+129  R↓  -31
+130  STO2  35 02
+131  +  -55
+132  RTN  24
+133  *LBL4  21 04
+134  ENT↑  -21
+135  INT  16 34
+136  STO3  35 03
+137  -  -45
+138  EEX  -23
+139  2  02
+140  ×  -35
+141  ENT↑  -21
+142  INT  16 34
+143  STO5  35 05
+144  -  -45
+145  EEX  -23
+146  4  04
+147  ×  -35
+148  RTN  24
+149  R/S  51

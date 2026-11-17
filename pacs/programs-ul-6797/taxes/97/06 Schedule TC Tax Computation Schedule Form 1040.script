@@ -1,0 +1,63 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Taxes, page 32 (PDF page 38), sample problems: single (box 1) and married filing separately (box 3); user instructions page 33
+# The book's keystrokes for the single case list "8760 [E]"; the tax goes in with C (user instructions page 33, and
+# the married filing separately column "12210 [C]"), then E runs. Each line number and entry is printed (PRINT x):
+# the 97 script checks the tape (the keys' own echoes come first), the 67 script only the last line shown.
+# SINGLE
+keys: 1 f A
+print: 1.00 GSBa
+keys: 1 A
+print: 1.00 GSBA
+keys: 30000 B
+print: 30000.00 GSBB
+keys: 8760 C
+print: 8760.00 GSBC
+keys: E                    => 8580.00
+print: GSBE
+print: 1. ***
+print: 30000.00 ***
+print: 2. ***
+print: 750.00 ***
+print: 3. ***
+print: 29250.00 ***
+print: 4. ***
+print: 8760.00 ***
+print: 5. ***
+print: 35.00 ***
+print: 6. ***
+print: 29250.00 ***
+print: 7. ***
+print: 2200.00
+print: 8. ***
+print: 27050.00 ***
+print: 9. ***
+print: 180.00 ***
+print: 10. ***
+print: 180.00 ***
+print: 11. ***
+print: 8580.00 ***
+# MARRIED FILING SEPARATELY
+keys: 3 f A
+print: 3.00 GSBa
+keys: 3 A
+print: 3.00 GSBA
+keys: 33600 B
+print: 33600.00 GSBB
+keys: 12210 C
+print: 12210.00 GSBC
+keys: E                    => 12105.00
+print: GSBE
+print: 1. ***
+print: 33600.00 ***
+print: 2. ***
+print: 2250.00 ***
+print: 3. ***
+print: 31350.00 ***
+print: 4. ***
+print: 12210.00 ***
+print: 5. ***
+print: 105.00 ***
+print: 10. ***
+print: 105.00 ***
+print: 11. ***
+print: 12105.00 ***

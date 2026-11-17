@@ -1,0 +1,21 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Thermal and Transport Sciences, page 24 (PDF page 28), examples 1 (k = 1.38, M = 0.93) and 2 (k = 1.74, supersonic A/A* = 1.60)
+# hand-written: the 97 script also checks f b's printed tape; on the 67 PRTX pauses, so only the last display is checked.
+# SET STATUS: FIX 3 (keyed: f DSP DSP 3).
+keys: f DSP DSP 3                => 0.000
+# Example 1: T/T0, then T in K and C; then P/P0 and P in mm Hg (.93 is keyed again, as the book says, to set the data flag).
+keys: 1.38 f A                 => 1.380
+keys: .93 A                    => 0.930
+keys: B                        => 0.859
+keys: 288 ×                    => 247.352
+keys: 273 −                    => -25.648
+keys: .93 A C                  => 0.575
+keys: 700 ×                    => 402.843
+# Example 2
+keys: 1.74 f A                 => 1.740
+keys: 1.60 f E                 => 2.105
+keys: B                        => 0.379
+keys: C                        => 0.102
+keys: D                        => 0.269
+# f b: automatic output (k, M, T/T0, P/P0, rho/rho0, A/A*), each value paused; the last is A/A*.
+keys: f B                      => 1.600

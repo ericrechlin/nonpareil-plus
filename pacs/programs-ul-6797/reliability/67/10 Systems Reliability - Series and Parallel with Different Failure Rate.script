@@ -1,0 +1,15 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Reliability/QA, pages 44-45 (PDF pages 48-49), sample problem: two retro rockets, lambda1 = 6E-6, lambda2 = 23E-6 per hour, t = 1000 hours (complete keystrokes, page 45)
+# Hand-written for each model: the example starts with f REG (clear registers; f CL REG is f 2 on the HP-97, f EEX on the HP-67).
+# The keystroke page also shows the display while each lambda is keyed in; only the results are checked.
+keys: f EEX                    => 0.00
+keys: DSP 6
+# FAILING, printed error: the book shows 1.00 after 1000 A; DSP 6 has just been keyed (the line above, as the book does), so the display is 1.000000. The book's value is kept.
+# Settled: the same value as the display shows it: the keystrokes set DSP 6 first; the book's 1.00 is the User Instructions' FIX 2.
+keys: 1000 A                   => 1.000000
+keys: 6 EEX 6 CHS B            => 0.994018
+keys: 23 EEX 6 CHS B           => 0.971416
+keys: C                        => 0.028584
+keys: 6 EEX 6 CHS D            => 0.005982
+keys: 23 EEX 6 CHS D           => 0.000136
+keys: E                        => 0.999864

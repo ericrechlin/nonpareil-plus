@@ -1,0 +1,57 @@
+model: 97
+title: MLE: θ̂ from Hazard Rate
+source: HP-67/97 Users' Library Solutions: Reliability/QA, program 7 (book pages 25-29; PDF pages 29-33); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: clear the registers (f CL REG) first: A and the times count down in I from 0.
+001  *LBLA  21 11
+002  *LBL3  21 03
+003  ST+1  35 -55 01
+004  R/S  51
+005  -  -45
+006  DSZI  16 25 46
+007  GTO4  22 04
+008  GTO3  22 03
+009  *LBL4  21 04
+010  R/S  51
+011  LSTX  16 -63
+012  GTO3  22 03
+013  *LBLB  21 12
+014  RCL1  36 01
+015  RCLI  36 46
+016  CHS  -22
+017  ÷  -24
+018  RTN  24
+019  *LBLC  21 13
+020  1/X  52
+021  RCLI  36 46
+022  CHS  -22
+023  ÷  -24
+024  ST+2  35 -55 02
+025  RCL2  36 02
+026  DSP4  -63 04
+027  *LBL1  21 01
+028  R/S  51
+029  1/X  52
+030  RCLI  36 46
+031  1  01
+032  ST+5  35 -55 05
+033  RCL5  36 05
+034  X≷Y  -41
+035  R↓  -31
+036  +  -55
+037  ÷  -24
+038  CHS  -22
+039  ST+2  35 -55 02
+040  GTO1  22 01
+041  *LBLD  21 14
+042  RCL2  36 02
+043  RCLI  36 46
+044  CHS  -22
+045  ÷  -24
+046  DSP4  -63 04
+047  RTN  24
+048  *LBLE  21 15
+049  GSBD  23 14
+050  1/X  52
+051  DSP4  -63 04
+052  RTN  24

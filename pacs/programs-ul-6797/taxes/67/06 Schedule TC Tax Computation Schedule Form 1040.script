@@ -1,0 +1,21 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Taxes, page 32 (PDF page 38), sample problems: single (box 1) and married filing separately (box 3); user instructions page 33
+# The book's keystrokes for the single case list "8760 [E]"; the tax goes in with C (user instructions page 33, and
+# the married filing separately column "12210 [C]"), then E runs. Each line number and entry is printed (PRINT x):
+# the 67 shows each in a pause of about 5 s, so this script waits and checks only the last line (line 11).
+# SINGLE
+keys: 1 f A
+keys: 1 A
+keys: 30000 B
+keys: 8760 C
+keys: E
+wait: 130
+keys:                    => 8580.00
+# MARRIED FILING SEPARATELY
+keys: 3 f A
+keys: 3 A
+keys: 33600 B
+keys: 12210 C
+keys: E
+wait: 130
+keys:                    => 12105.00

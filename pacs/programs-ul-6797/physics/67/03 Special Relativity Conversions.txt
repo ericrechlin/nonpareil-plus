@@ -1,0 +1,117 @@
+model: 67
+title: Special Relativity Conversions
+source: HP-67/97 Users' Library Solutions: Physics, program 3 (book pages 13-16; PDF pages 17-20), listing book page 16 (PDF 20); key codes are HP-67 (the form reads "67 Program Listing I")
+# SET STATUS: flags 0-3 off, DEG, FIX 4.
+# Note: A clears the registers. Key a known value and press its key (B v, C m, D E, E P); with no number keyed, the key finds that quantity from the known ones (R1 v, R2 m, R3 E, R4 P; c = 1). Error when there is not enough data or no real solution.
+001  *LBL A  31 25 11
+002  CL REG  31 43
+003  CF 3  35 61 03
+004  R/S  84
+005  *LBL B  31 25 12
+006  1  01
+007  GSB 0  31 22 00
+008  RCL 2  34 02
+009  x=0?  31 51
+010  GTO 1  22 01
+011  RCL 3  34 03
+012  x≠0?  31 61
+013  GTO 3  22 03
+014  GSB 6  31 22 06
+015  ENTER  41
+016  *LBL 7  31 25 07
+017  R↓  35 53
+018  RCL 4  34 04
+019  x↔y  35 52
+020  /  81
+021  GTO c  22 31 13
+022  *LBL C  31 25 13
+023  2  02
+024  GSB 0  31 22 00
+025  x=0?  31 51
+026  GTO 4  22 04
+027  RCL 3  34 03
+028  x  71  # the typed form writes × as x
+029  LST x  35 82
+030  x≠0?  31 61
+031  GTO 2  22 02
+032  RCL 4  34 04
+033  ENTER  41
+034  ENTER  41
+035  RCL 1  34 01
+036  /  81
+037  *LBL 2  31 25 02
+038  ENTER  41
+039  R↓  35 53
+040  GSB 3  31 22 03
+041  R↑  35 54
+042  x  71  # the typed form writes × as x
+043  GTO c  22 31 13
+044  *LBL 3  31 25 03
+045  /  81
+046  asin  32 62  # the form writes SIN⁻¹ (g sin) as asin
+047  cos  31 63
+048  RTN  35 22
+049  *LBL D  31 25 14
+050  3  03
+051  GSB 0  31 22 00
+052  x=0?  31 51
+053  GTO 6  22 06
+054  RCL 2  34 02
+055  x=0?  31 51
+056  GTO 7  22 07
+057  *LBL 8  31 25 08
+058  x↔y  35 52
+059  asin  32 62  # the form writes SIN⁻¹ (g sin) as asin
+060  cos  31 63
+061  /  81
+062  RTN  35 22
+063  *LBL E  31 25 15
+064  4  04
+065  GSB 0  31 22 00
+066  x=0?  31 51
+067  GTO 9  22 09
+068  RCL 2  34 02
+069  x≠0?  31 61
+070  GSB 8  31 22 08
+071  RCL 3  34 03
+072  x=0?  31 51
+073  R↓  35 53
+074  RCL 1  34 01
+075  x  71  # the typed form writes × as x
+076  *LBL c  32 25 13
+077  x=0?  31 51
+078  /  81
+079  RTN  35 22
+080  *LBL 0  31 25 00
+081  ST I  35 33
+082  F? 3  35 71 03
+083  GTO b  22 31 12
+084  RCL(i)  34 24
+085  x≠0?  31 61
+086  R/S  84
+087  RCL 1  34 01
+088  RTN  35 22
+089  *LBL b  32 25 12
+090  R↓  35 53
+091  STO(i)  33 24
+092  R/S  84
+093  *LBL 1  31 25 01
+094  RCL 3  34 03
+095  ENTER  41
+096  GTO 7  22 07
+097  *LBL 4  31 25 04
+098  RCL 4  34 04
+099  GTO d  22 31 14
+100  *LBL 6  31 25 06
+101  RCL 2  34 02
+102  GSB c  32 22 13
+103  RCL 4  34 04
+104  GSB c  32 22 13
+105  R→P  32 72
+106  RTN  35 22
+107  *LBL 9  31 25 09
+108  RCL 2  34 02
+109  *LBL d  32 25 14
+110  GSB c  32 22 13
+111  RCL 3  34 03
+112  GTO 2  22 02

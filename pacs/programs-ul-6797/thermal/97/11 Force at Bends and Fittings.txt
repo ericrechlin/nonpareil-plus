@@ -1,0 +1,64 @@
+model: 97
+title: Force at Bends and Fittings
+source: HP-67/97 Users' Library Solutions: Thermal and Transport Sciences, program 11 (book pages 66-69; PDF pages 70-73); key codes are HP-97 (the form reads "97 Program Listing I"; the listing is an HP-97 printer tape)
+# SET STATUS: flags 0-3 off, DEG, FIX 2.
+# Note: Q ENTER W A; V1x ENTER V2x B gives Fx; V1y ENTER V2y C gives Fy; D gives the force F (magnitude printed; the angle in degrees is printed after it; the display shows the magnitude); E the reaction R and its angle.
+001  *LBL A  21 11
+002  STO B  35 12
+003  X⇄Y  -41
+004  STO A  35 11
+005  ×  -35
+006  3  03
+007  2  02
+008  .  -62
+009  1  01
+010  7  07
+011  3  03
+012  9  09
+013  ÷  -24
+014  STO C  35 13
+015  RTN  24
+016  *LBL B  21 12
+017  STO 2  35 02
+018  X⇄Y  -41
+019  STO 1  35 01
+020  -  -45
+021  RCL C  36 13
+022  ×  -35
+023  STO 3  35 03
+024  GTO 9  22 09
+025  *LBL C  21 13
+026  STO 5  35 05
+027  X⇄Y  -41
+028  STO 4  35 04
+029  -  -45
+030  RCL C  36 13
+031  ×  -35
+032  STO 6  35 06
+033  GTO 9  22 09
+034  *LBL D  21 14
+035  RCL 6  36 06
+036  RCL 3  36 03
+037  →P  34
+038  STO 7  35 07
+039  PRT X  -14
+040  X⇄Y  -41
+041  GSB 9  23 09
+042  X⇄Y  -41
+043  RTN  24
+044  *LBL E  21 15
+045  RCL 6  36 06
+046  CHS  -22
+047  RCL 3  36 03
+048  CHS  -22
+049  →P  34
+050  STO 8  35 08
+051  PRT X  -14
+052  X⇄Y  -41
+053  GSB 9  23 09
+054  X⇄Y  -41
+055  RTN  24
+056  *LBL 9  21 09
+057  PRT X  -14
+058  SPC  16 -11
+059  RTN  24

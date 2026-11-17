@@ -1,0 +1,10 @@
+# copied by tools/ul_6797.py from ../97/07 Butterfly Options.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Options/Technical Stock Analysis, page 33 (PDF page 37), sample problem (XYZ: strike 40 at 13 1/4, 50 at 7, 60 at 1 5/8)
+# D uses the upside breakeven left in X by C, so C comes first (as in the Solution).
+keys: E                        => 0.00
+keys: 40 A 13.25 R/S 50 R/S 7 R/S 60 R/S
+keys: 1.625 R/S                => 787.50
+keys: B                        => -262.50
+keys: C                        => 57.38
+keys: D                        => 42.13
