@@ -26,6 +26,7 @@ see <https://www.gnu.org/licenses/>.
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 #include "symtab.h"
 #include "arch.h"
@@ -44,6 +45,10 @@ void wasm_error (char *s);
   }
 
 %token <integer> INTEGER
+/* Discarded lookahead/error tokens own their lexer allocations.
+   Successful reductions release or transfer strings in their actions. */
+%destructor { free ($$); } <string>
+
 %token <string> IDENT
 %token <integer> FIELDSPEC
 
@@ -65,10 +70,14 @@ void wasm_error (char *s);
 %token DECIMAL
 %token DELAYED
 %token DISPLAY
+%token BANK2
+%token BANK3
+%token ON
 %token DOWN
 %token DW
 %token EQU
 %token EXCHANGE
+%token FILLNOP
 %token FSC
 %token GO
 %token HI
@@ -124,7 +133,7 @@ line		:	'.' pseudo_op
 		|	error
 		;
 
-label		: IDENT ':'	{ do_label ($1); }
+label		: IDENT ':'	{ do_label ($1); free ($1); }
 		;
 
 expr		: INTEGER { $$ = $1; }
@@ -139,10 +148,12 @@ expr		: INTEGER { $$ = $1; }
 				error ("undefined symbol '%s'\n", $1);
 			      $$ = 0;
 			    }
+                            free ($1);
 			}
 		;
 
 pseudo_op	: ps_org
+		| ps_fillnop
 		| ps_bank
 		| ps_rom
 		| ps_symtab
@@ -157,13 +168,24 @@ pseudo_op_label	: ps_dw
 pseudo_op_special_label	: ps_equ ;
 
 ps_equ		: IDENT '.' EQU expr { $4 = range ($4, 0, 07777);
-				       define_symbol ($1, $4); };
+				       define_symbol ($1, $4); free ($1); };
 
 ps_org		: ORG expr { $2 = range ($2, 0, 07777);
 			     pc = $2;
 			     last_instruction_type = OTHER_INST; };
 
-ps_bank		: BANK expr { $2 = range ($2, 0, 1);
+/* .fillnop ADDR: nop (0) words from here up to ADDR, as a ROM must be
+   fully initialised (build_ncd); the reconstructed HP-95C's free space.
+   Code that already runs past ADDR is an error: the space ran out, and
+   whatever follows would move.
+   Not named .fillto: ncd/spice/32e.asm has a .fillto that this
+   assembler has always ignored, and its object must not change. */
+ps_fillnop	: FILLNOP expr { $2 = range ($2, 0, 010000);
+				if (pc > $2)
+				  error (".fillnop %05o: the code before it already reaches %05o\n", $2, pc);
+				pseudo_fillto_words ($2, 0); };
+
+ps_bank		: BANK expr { $2 = range ($2, 0, 3);
 			      bank_mask = 1 << $2; };
 
 ps_rom		: ROM expr { $2 = range ($2, 0, MAXROM - 1);
@@ -353,7 +375,7 @@ status_inst     : inst_set_stat
                 | inst_tst_stat_e
                 ;
 
-stat_bit_name	: IDENT { $$ = 0; }
+stat_bit_name	: IDENT { $$ = 0; free ($1); }
 		| KEY { $$ = 0; }
 		| F { $$ = 0; };
 
@@ -437,6 +459,8 @@ misc_inst       : inst_load_const
 		| inst_decimal
 		| inst_rom_check
 		| inst_bank_toggle
+		| inst_bank2
+		| inst_bank3
 		| inst_woodstock
                 ;
 
@@ -533,6 +557,17 @@ inst_bank_toggle: BANK TOGGLE               { emit (01060); }
 						  error ("'bank toggle' target value incorrect - requested %05o, actual %05o\n", $5, tgt);
 						}
 					    }
+		;
+
+/* The reconstructed 95C's bank 2 overlay (D28); only a ROM built for
+   arch_variant 64 does anything with these two opcodes. */
+inst_bank2	: BANK2 ON                  { emit (01510); }
+		| BANK2 OFF                 { emit (01560); }
+		;
+
+/* bank 3 (D36): the second overlay, 00200 and 00600 */
+inst_bank3	: BANK3 ON                  { emit (00200); }
+		| BANK3 OFF                 { emit (00600); }
 		;
 
 inst_woodstock	: HI IAM WOODSTOCK	    { emit (01760); } ;

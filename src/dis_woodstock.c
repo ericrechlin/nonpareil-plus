@@ -34,7 +34,21 @@ MA 02111, USA.
 #include "proc.h"
 #include "digit_ops.h"
 #include "proc_woodstock.h"
+#include "dis_dialect.h"
 
+
+// The HP dialect follows the conventions of HP's own Woodstock-series
+// ROM listings (as reproduced in the annotated HP-25 "Project Squash"
+// listing): upper case, HP operand order ("if 0 = b[wp]", "if 0 # c[m]"),
+// "select rom n"/"delayed rom n" without the Nonpareil '@' marker, and
+// "then go to" continuation lines.  Card-reader, printer and self-test
+// rows with no surviving HP name keep the Nonpareil text.
+static bool woodstock_hp_dialect (void)
+{
+  np_dialect_t d = np_dialect_get ();
+  return np_dialect_supported (ARCH_WOODSTOCK, d) &&
+    (d == NP_DIALECT_HP);
+}
 
 #define STATE_THEN_GOTO 1
 
@@ -155,6 +169,128 @@ static misc_inst_info_t misc_info [16] =
   { NULL,         "p <- %d",                NULL,         p_set_map,  flow_no_branch },
 };
 
+// HP dialect variants: same decoding, HP listing vocabulary.
+
+static misc_inst_info_t misc_10_info_hp [16] =
+{
+  [00010 >> 6] = { NULL, "CLEAR REGISTERS",       NULL, NULL, flow_no_branch },
+  [00110 >> 6] = { NULL, "CLEAR STATUS",          NULL, NULL, flow_no_branch },
+  [00210 >> 6] = { NULL, "DISPLAY TOGGLE",        NULL, NULL, flow_no_branch },
+  [00310 >> 6] = { NULL, "DISPLAY OFF",           NULL, NULL, flow_no_branch },
+  [00410 >> 6] = { NULL, "M1 EXCHANGE C",         NULL, NULL, flow_no_branch },
+  [00510 >> 6] = { NULL, "M1 -> C",               NULL, NULL, flow_no_branch },
+  [00610 >> 6] = { NULL, "M2 EXCHANGE C",         NULL, NULL, flow_no_branch },
+  [00710 >> 6] = { NULL, "M2 -> C",               NULL, NULL, flow_no_branch },
+  [01010 >> 6] = { NULL, "STACK -> A",            NULL, NULL, flow_no_branch },
+  [01110 >> 6] = { NULL, "DOWN ROTATE",           NULL, NULL, flow_no_branch },
+  [01210 >> 6] = { NULL, "Y -> A",                NULL, NULL, flow_no_branch },
+  [01310 >> 6] = { NULL, "C -> STACK",            NULL, NULL, flow_no_branch },
+  [01410 >> 6] = { NULL, "DECIMAL",               NULL, NULL, flow_no_branch },
+  [01510 >> 6] = { NULL, NULL,                    NULL, NULL, flow_no_branch },
+  [01610 >> 6] = { NULL, "F -> A[X]",             NULL, NULL, flow_no_branch },
+  [01710 >> 6] = { NULL, "F EXCHANGE A[X]",       NULL, NULL, flow_no_branch },
+};
+
+static misc_inst_info_t misc_20_info_hp [16] =
+{
+  [00020 >> 6] = { NULL, "KEYS -> ROM ADDRESS",   NULL, NULL, flow_uncond_branch_keycode },
+  [00120 >> 6] = { NULL, "KEYS -> A",             NULL, NULL, flow_no_branch },
+  [00220 >> 6] = { NULL, "A -> ROM ADDRESS",      NULL, NULL, flow_uncond_branch_computed },
+  [00320 >> 6] = { NULL, "RESET TWF",             NULL, NULL, flow_no_branch },
+  [00420 >> 6] = { NULL, "BINARY",                NULL, NULL, flow_no_branch },
+  [00520 >> 6] = { NULL, "ROTATE LEFT A",         NULL, NULL, flow_no_branch },
+  [00620 >> 6] = { NULL, "P - 1 -> P",            NULL, NULL, flow_no_branch },
+  [00720 >> 6] = { NULL, "P + 1 -> P",            NULL, NULL, flow_no_branch },
+  [01020 >> 6] = { NULL, "RETURN",                NULL, NULL, flow_subroutine_return },
+  [01120 >> 6] = { NULL, "pick print home?",      NULL, NULL, flow_no_branch },
+  [01220 >> 6] = { NULL, "pick print cr?",        NULL, NULL, flow_no_branch },
+  [01320 >> 6] = { NULL, "pick key?",             NULL, NULL, flow_no_branch },
+  [01420 >> 6] = { NULL, "pick print 0",          NULL, NULL, flow_no_branch },
+  [01520 >> 6] = { NULL, "pick print 1",          NULL, NULL, flow_no_branch },
+  [01620 >> 6] = { NULL, "pick print 2",          NULL, NULL, flow_no_branch },
+  [01720 >> 6] = { NULL, "pick print 3",          NULL, NULL, flow_no_branch },
+};
+
+static misc_inst_info_t misc_60_info_hp [16] =
+{
+  [00060 >> 6] = { NULL, "crc sf 8",              NULL, NULL, flow_no_branch },
+  [00160 >> 6] = { NULL, "crc fs?c 8",            NULL, NULL, flow_no_branch },
+  [00260 >> 6] = { NULL, "crc sf 9",              NULL, NULL, flow_no_branch },
+  [00360 >> 6] = { NULL, "crc fs?c 9",            NULL, NULL, flow_no_branch },
+  [00460 >> 6] = { NULL, "crc sf 10",             NULL, NULL, flow_no_branch },
+  [00560 >> 6] = { NULL, "crc fs?c 10",           NULL, NULL, flow_no_branch },
+  [00660 >> 6] = { NULL, "crc sf 11",             NULL, NULL, flow_no_branch },
+  [00760 >> 6] = { NULL, "crc fs?c 11",           NULL, NULL, flow_no_branch },
+  [01060 >> 6] = { NULL, "BANK SWITCH",           NULL, NULL, flow_bank_switch },
+  [01160 >> 6] = { NULL, "C -> DATA ADDRESS",     NULL, NULL, flow_no_branch },
+  [01260 >> 6] = { NULL, "CLEAR DATA REGISTERS",  NULL, NULL, flow_no_branch },
+  [01360 >> 6] = { NULL, "C -> DATA",             NULL, NULL, flow_no_branch },
+  [01460 >> 6] = { NULL, "ROM CHECKSUM",          NULL, NULL, flow_subroutine_return },
+  [01560 >> 6] = { NULL, NULL,                    NULL, NULL, flow_no_branch },
+  [01660 >> 6] = { NULL, "pick print 6",          NULL, NULL, flow_no_branch },
+  [01760 >> 6] = { NULL, "HI I'M WOODSTOCK",      NULL, NULL, flow_no_branch },
+};
+
+
+static misc_inst_info_t misc_info_hp [16] =
+{
+  { misc_00_info, NULL,                      NULL,         NULL,       flow_no_branch },
+  { NULL,         "1 -> S %d",               NULL,         NULL,       flow_no_branch },
+  { misc_10_info_hp, NULL,                    NULL,         NULL,       flow_no_branch },
+  { NULL,         "0 -> S%d",                NULL,         NULL,       flow_no_branch },
+  { misc_20_info_hp, NULL,                   NULL,         NULL,       flow_no_branch },
+  { NULL,         "if 1 = S %d",              NULL,         NULL,       flow_cond_branch },
+  { NULL,         "load constant %d",        NULL,         NULL,       flow_no_branch },
+  { NULL,         "if 0 = S %d",              NULL,         NULL,       flow_cond_branch },
+  { NULL,         "select rom %02o (%%s)",   NULL,         NULL,       flow_select_rom },
+  { NULL,         "if p = %d",               NULL,         p_test_map, flow_cond_branch },
+  { NULL,         "c -> register %d",        NULL,         NULL,       flow_no_branch },
+  { NULL,         "if p # %d",               NULL,         p_test_map, flow_cond_branch },
+  { misc_60_info_hp, NULL,                   NULL,         NULL,       flow_no_branch },
+  { NULL,         "delayed rom %02o",        NULL,         NULL,       flow_delayed_rom },
+  { NULL,         "register -> c %d",        "data -> c",  NULL,       flow_no_branch },
+  { NULL,         "p <- %d",                 NULL,         p_set_map,  flow_no_branch },
+};
+
+static char *arith_mnem_hp [32] =
+  {
+    "0 -> A[%s]",
+    "0 -> B[%s]",
+    "A EXCHANGE B[%s]",
+    "A -> B[%s]",
+    "A EXCHANGE C[%s]",
+    "C -> A[%s]",
+    "B -> C[%s]",
+    "B EXCHANGE C[%s]",
+    "0 -> C[%s]",
+    "A + B -> A[%s]",
+    "A + C -> A[%s]",
+    "C + C -> C[%s]",
+    "A + C -> C[%s]",
+    "A + 1 -> A[%s]",
+    "SHIFT LEFT A[%s]",
+    "C + 1 -> C[%s]",
+    "A - B -> A[%s]",
+    "A - C -> C[%s]",
+    "A - 1 -> A[%s]",
+    "C - 1 -> C[%s]",
+    "0 - C -> C[%s]",
+    "0 - C - 1 -> C[%s]",
+    "if 0 = B[%s]",
+    "if 0 = C[%s]",
+    "if A >= C[%s]",
+    "if A >= B[%s]",
+    "if 0 # A[%s]",
+    "if 0 # C[%s]",
+    "A - C -> A[%s]",
+    "SHIFT RIGHT A[%s]",
+    "SHIFT RIGHT B[%s]",
+    "SHIFT RIGHT C[%s]"
+  };
+
+static char *field_mnem_hp [8] =
+  { "P", "WP", "XS", "X", "S", "M", "W", "MS" };
+
 
 typedef struct
 {
@@ -207,7 +343,7 @@ static bool two_word_inst (rom_word_t op1)
 {
   if (op1 & 01)  // "jsb" and "if n/c goto" instructions are single word
     return false;
-  
+
   if (op1 & 02)  // arithmetic comparisons are two word
     return arith_info [op1 >> 5].cond_branch;
 
@@ -229,24 +365,26 @@ static void disassemble_misc (rom_word_t op1,
 {
   int inst = (op1 >> 2) & 017;
   int arg = op1 >> 6;
+  misc_inst_info_t *info = woodstock_hp_dialect () ? & misc_info_hp [0]
+						   : & misc_info [0];
 
-  if (misc_info [inst].map)
-    arg = misc_info [inst].map [arg];
-  if (misc_info [inst].subtable)
+  if (info [inst].map)
+    arg = info [inst].map [arg];
+  if (info [inst].subtable)
     {
-      if (misc_info [inst].subtable [arg].mnem)
-	buf_printf (& buf, & len, "%s", misc_info [inst].subtable [arg].mnem);
+      if (info [inst].subtable [arg].mnem)
+	buf_printf (& buf, & len, "%s", info [inst].subtable [arg].mnem);
       else
 	buf_printf (& buf, & len, "op @%04o", op1);
-      *flow_type = misc_info [inst].subtable [arg].flow;
+      *flow_type = info [inst].subtable [arg].flow;
     }
   else
     {
-      if ((arg == 0) && misc_info [inst].arg_0_mnem)
-	buf_printf (& buf, & len, misc_info [inst].arg_0_mnem);
+      if ((arg == 0) && info [inst].arg_0_mnem)
+	buf_printf (& buf, & len, info [inst].arg_0_mnem);
       else
-	buf_printf (& buf, & len, misc_info [inst].mnem, arg);
-      *flow_type = misc_info [inst].flow;
+	buf_printf (& buf, & len, info [inst].mnem, arg);
+      *flow_type = info [inst].flow;
     }
   if ((*flow_type) == flow_select_rom)
     {
@@ -272,8 +410,7 @@ static void disassemble_jsb (rom_word_t op1,
 			     char *buf,
 			     int len)
 {
-      buf_printf (& buf, & len, "jsb %%s");
-      *target_bank = *bank;
+      buf_printf (& buf, & len, woodstock_hp_dialect () ? "JSB %%s" : "jsb %%s");
       *target_addr = ((*addr) & 07400) + (op1 >> 2);
       *flow_type = flow_subroutine_call;
 }
@@ -291,12 +428,15 @@ static void disassemble_nc_goto (rom_word_t op1,
   if (* carry_known_clear)
     {
       *flow_type = flow_uncond_branch;
-      buf_printf (& buf, & len, "go to %%s");
+      buf_printf (& buf, & len,
+		  woodstock_hp_dialect () ? "GO TO %%s" : "go to %%s");
     }
   else
     {
       *flow_type = flow_cond_branch;
-      buf_printf (& buf, & len, "if n/c go to %%s");
+      buf_printf (& buf, & len,
+		  woodstock_hp_dialect () ? "IF N/C GO TO %%s"
+					  : "if n/c go to %%s");
     }
   *target_bank = *bank;
   *target_addr = ((*addr) & 07400) + (op1 >> 2);
@@ -339,7 +479,8 @@ bool woodstock_disassemble (sim_t        *sim,
 
   if (*inst_state == inst_woodstock_then_goto)
     {
-      buf_printf (& buf, & len, "  then go to %%s");
+      buf_printf (& buf, & len, woodstock_hp_dialect () ?
+		  "  THEN GO TO %%s" : "  then go to %%s");
       *flow_type = flow_cond_branch;
       *target_bank = *bank;
       *target_addr = ((*addr) & 06000) + op1;
@@ -350,6 +491,15 @@ bool woodstock_disassemble (sim_t        *sim,
       switch (op1 & 3)
 	{
 	case 0:  // misc
+	  if ((op1 == 01510 || op1 == 01560 || op1 == 00200 || op1 == 00600) &&
+	      (calcdef_get_arch_variant (sim_get_calcdef (sim)) & AV_BANK2))
+	    {
+	      // The reconstructed 95C's bank 2 and bank 3 overlays (D28, D36).
+	      buf_printf (& buf, & len, op1 == 01510 ? "bank 2 on" :
+			  op1 == 01560 ? "bank 2 off" :
+			  op1 == 00200 ? "bank 3 on" : "bank 3 off");
+	      break;
+	    }
 	  disassemble_misc (op1, bank, addr,
 			    flow_type,
 			    target_bank, target_addr,
@@ -368,7 +518,10 @@ bool woodstock_disassemble (sim_t        *sim,
 	  {
 	    int op = op1 >> 5;
 	    int field = (op1 >> 2) & 7;
-	    buf_printf (& buf, & len, arith_info [op].mnem, field_mnem [field]);
+	    if (woodstock_hp_dialect ())
+	      buf_printf (& buf, & len, arith_mnem_hp [op], field_mnem_hp [field]);
+	    else
+	      buf_printf (& buf, & len, arith_info [op].mnem, field_mnem [field]);
 	    if (arith_info [op].can_set_carry)
 	      new_carry_known_clear = false;
 	  }
@@ -397,7 +550,7 @@ bool woodstock_disassemble (sim_t        *sim,
 	      warning ("delayed select precedes non-branch instruction!\n");
 	      *flow_type = flow_uncond_branch;
 	    }
-	  *target_addr = (*target_addr & ~ *delayed_select_mask) | 
+	  *target_addr = (*target_addr & ~ *delayed_select_mask) |
 	    (*delayed_select_mask & *delayed_select_addr);
 	}
     }
