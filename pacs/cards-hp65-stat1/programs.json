@@ -1,0 +1,345 @@
+{
+  "program_count": 37,
+  "official_side_count": 40,
+  "verified_program_count": 37,
+  "verified_side_count": 40,
+  "remaining_programs": [],
+  "programs": [
+    {
+      "id": "Stat1-01A",
+      "number": 1,
+      "title": "Mean, Standard Deviation, Standard Error",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-01A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-02A",
+      "number": 2,
+      "title": "Mean, Standard Deviation, Standard Error (Grouped Data)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-02A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-03A",
+      "number": 3,
+      "title": "Permutation and Combination",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-03A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-04A",
+      "number": 4,
+      "title": "Arithmetic, Geometric, Harmonic and Generalized Means",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-04A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-05A",
+      "number": 5,
+      "title": "Sums for Two Variables",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-05A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-06A",
+      "number": 6,
+      "title": "Basic Statistics (Two Variables)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-06A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-07A",
+      "number": 7,
+      "title": "Moments, Skewness and Kurtosis (For Grouped or Ungrouped Data)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-07A1.prog",
+        "Stat1-07A2.prog"
+      ]
+    },
+    {
+      "id": "Stat1-08A",
+      "number": 8,
+      "title": "Random Number Generator",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-08A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-09A",
+      "number": 9,
+      "title": "Analysis of Variance (One Way)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-09A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-10A",
+      "number": 10,
+      "title": "Normal Distribution",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-10A1.prog",
+        "Stat1-10A2.prog"
+      ]
+    },
+    {
+      "id": "Stat1-11A",
+      "number": 11,
+      "title": "Inverse Normal Integral",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-11A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-12A",
+      "number": 12,
+      "title": "Chi-Square Distribution",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-12A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-13A",
+      "number": 13,
+      "title": "t Distribution",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-13A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-14A",
+      "number": 14,
+      "title": "F Distribution",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-14A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-15A",
+      "number": 15,
+      "title": "Bivariate Normal Distribution",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-15A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-16A",
+      "number": 16,
+      "title": "Logarithmic Normal Distribution",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-16A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-17A",
+      "number": 17,
+      "title": "Weibull Distribution",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-17A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-18A",
+      "number": 18,
+      "title": "Binomial Distribution",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-18A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-19A",
+      "number": 19,
+      "title": "Negative Binomial Distribution",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-19A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-20A",
+      "number": 20,
+      "title": "Hypergeometric Distribution",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-20A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-21A",
+      "number": 21,
+      "title": "Poisson Distribution",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-21A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-22A",
+      "number": 22,
+      "title": "Linear Regression",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-22A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-23A",
+      "number": 23,
+      "title": "Exponential Curve Fit",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-23A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-24A",
+      "number": 24,
+      "title": "Power Curve Fit",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-24A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-25A",
+      "number": 25,
+      "title": "Logarithmic Curve Fit",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-25A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-26A",
+      "number": 26,
+      "title": "Least Squares Regression of y = cxᵃ + dxᵇ",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-26A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-27A",
+      "number": 27,
+      "title": "Multiple Linear Regression",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-27A1.prog",
+        "Stat1-27A2.prog"
+      ]
+    },
+    {
+      "id": "Stat1-28A",
+      "number": 28,
+      "title": "Parabolic Curve Fit",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-28A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-29A",
+      "number": 29,
+      "title": "Paired t Statistic",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-29A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-30A",
+      "number": 30,
+      "title": "t Statistic for Two Means",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-30A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-31A",
+      "number": 31,
+      "title": "Chi-Square Evaluation",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-31A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-32A",
+      "number": 32,
+      "title": "2 x k Contingency Table",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-32A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-33A",
+      "number": 33,
+      "title": "Bartlett's Chi-Square Statistic",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-33A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-34A",
+      "number": 34,
+      "title": "Spearman's Rank Correlation Coefficient",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-34A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-35A",
+      "number": 35,
+      "title": "Mann-Whitney Statistic",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-35A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-36A",
+      "number": 36,
+      "title": "Kendall's Coefficient of Concordance",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-36A.prog"
+      ]
+    },
+    {
+      "id": "Stat1-37A",
+      "number": 37,
+      "title": "Biserial Correlation Coefficient",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Stat1-37A.prog"
+      ]
+    }
+  ]
+}

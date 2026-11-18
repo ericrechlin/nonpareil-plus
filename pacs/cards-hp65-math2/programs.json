@@ -1,0 +1,345 @@
+{
+  "program_count": 37,
+  "official_side_count": 40,
+  "verified_program_count": 37,
+  "verified_side_count": 40,
+  "remaining_programs": [],
+  "programs": [
+    {
+      "id": "Math2-01A",
+      "number": 1,
+      "title": "Octal Arithmetic",
+      "card_files": [
+        "Math2-01A.prog"
+      ],
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "id": "Math2-02A",
+      "number": 2,
+      "title": "Integer Base Conversion",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-02A.prog"
+      ]
+    },
+    {
+      "id": "Math2-03A",
+      "number": 3,
+      "title": "Base Conversion",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-03A.prog"
+      ]
+    },
+    {
+      "id": "Math2-04A",
+      "number": 4,
+      "title": "Complex Arithmetic",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-04A.prog"
+      ]
+    },
+    {
+      "id": "Math2-05A",
+      "number": 5,
+      "title": "Complex Functions: modulus, square, square root, reciprocal",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-05A.prog"
+      ]
+    },
+    {
+      "id": "Math2-06A",
+      "number": 6,
+      "title": "Complex Functions: integer powers and roots",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-06A.prog"
+      ]
+    },
+    {
+      "id": "Math2-07A",
+      "number": 7,
+      "title": "Complex Functions: exponential and logarithms",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-07A.prog"
+      ]
+    },
+    {
+      "id": "Math2-08A",
+      "number": 8,
+      "title": "Complex Functions: complex powers, roots and logarithms",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-08A.prog"
+      ]
+    },
+    {
+      "id": "Math2-09A",
+      "number": 9,
+      "title": "Complex Trigonometric and Hyperbolic Functions: sine",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-09A.prog"
+      ]
+    },
+    {
+      "id": "Math2-10A",
+      "number": 10,
+      "title": "Complex Trigonometric and Hyperbolic Functions: cosine",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-10A.prog"
+      ]
+    },
+    {
+      "id": "Math2-11A",
+      "number": 11,
+      "title": "Complex Trigonometric and Hyperbolic Functions: tangent",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-11A.prog"
+      ]
+    },
+    {
+      "id": "Math2-12A",
+      "number": 12,
+      "title": "Complex Inverse Trigonometric and Hyperbolic Functions: sine",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-12A.prog"
+      ]
+    },
+    {
+      "id": "Math2-13A",
+      "number": 13,
+      "title": "Complex Inverse Trigonometric and Hyperbolic Functions: cosine",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-13A.prog"
+      ]
+    },
+    {
+      "id": "Math2-14A",
+      "number": 14,
+      "title": "Complex Inverse Trigonometric and Hyperbolic Functions: tangent",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-14A.prog"
+      ]
+    },
+    {
+      "id": "Math2-15A",
+      "number": 15,
+      "title": "Polynomial Evaluation (Complex)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-15A.prog"
+      ]
+    },
+    {
+      "id": "Math2-16A",
+      "number": 16,
+      "title": "Intersections of a Line and a Conic Section",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-16A1.prog",
+        "Math2-16A2.prog"
+      ]
+    },
+    {
+      "id": "Math2-17A",
+      "number": 17,
+      "title": "Vector Products and Angle Between Vectors",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-17A.prog"
+      ]
+    },
+    {
+      "id": "Math2-18A",
+      "number": 18,
+      "title": "Partial Sum and Partial Product",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-18A.prog"
+      ]
+    },
+    {
+      "id": "Math2-19A",
+      "number": 19,
+      "title": "Gaussian Quadrature on a Finite Interval",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-19A1.prog",
+        "Math2-19A2.prog"
+      ]
+    },
+    {
+      "id": "Math2-20A",
+      "number": 20,
+      "title": "Gaussian Quadrature on an Infinite Interval",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-20A.prog"
+      ]
+    },
+    {
+      "id": "Math2-21A",
+      "number": 21,
+      "title": "Bessel Function Jₙ(x)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-21A.prog"
+      ]
+    },
+    {
+      "id": "Math2-22A",
+      "number": 22,
+      "title": "Kelvin Functions",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-22A.prog"
+      ]
+    },
+    {
+      "id": "Math2-23A",
+      "number": 23,
+      "title": "Euler Phi Function",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-23A.prog"
+      ]
+    },
+    {
+      "id": "Math2-24A",
+      "number": 24,
+      "title": "Gamma Function",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-24A1.prog",
+        "Math2-24A2.prog"
+      ]
+    },
+    {
+      "id": "Math2-25A",
+      "number": 25,
+      "title": "Incomplete Gamma Function",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-25A.prog"
+      ]
+    },
+    {
+      "id": "Math2-26A",
+      "number": 26,
+      "title": "Error Function and Complementary Error Function",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-26A.prog"
+      ]
+    },
+    {
+      "id": "Math2-27A",
+      "number": 27,
+      "title": "Confluent Hypergeometric Function",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-27A.prog"
+      ]
+    },
+    {
+      "id": "Math2-28A",
+      "number": 28,
+      "title": "Gaussian Hypergeometric Function",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-28A.prog"
+      ]
+    },
+    {
+      "id": "Math2-29A",
+      "number": 29,
+      "title": "Chebyshev Polynomial",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-29A.prog"
+      ]
+    },
+    {
+      "id": "Math2-30A",
+      "number": 30,
+      "title": "Legendre Polynomial",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-30A.prog"
+      ]
+    },
+    {
+      "id": "Math2-31A",
+      "number": 31,
+      "title": "Hermite Polynomial",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-31A.prog"
+      ]
+    },
+    {
+      "id": "Math2-32A",
+      "number": 32,
+      "title": "Laguerre Polynomial",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-32A.prog"
+      ]
+    },
+    {
+      "id": "Math2-33A",
+      "number": 33,
+      "title": "Sine Integral",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-33A.prog"
+      ]
+    },
+    {
+      "id": "Math2-34A",
+      "number": 34,
+      "title": "Cosine Integral",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-34A.prog"
+      ]
+    },
+    {
+      "id": "Math2-35A",
+      "number": 35,
+      "title": "Exponential Integral",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-35A.prog"
+      ]
+    },
+    {
+      "id": "Math2-36A",
+      "number": 36,
+      "title": "Fresnel Integrals",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-36A.prog"
+      ]
+    },
+    {
+      "id": "Math2-37A",
+      "number": 37,
+      "title": "Complete Elliptic Integrals",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Math2-37A.prog"
+      ]
+    }
+  ]
+}

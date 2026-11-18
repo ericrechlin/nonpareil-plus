@@ -1,0 +1,264 @@
+{
+  "program_count": 27,
+  "official_side_count": 38,
+  "verified_program_count": 27,
+  "verified_side_count": 38,
+  "remaining_programs": [],
+  "excluded_programs": [],
+  "programs": [
+    {
+      "id": "Med1-01A",
+      "number": 1,
+      "title": "Weight Conversions",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-01A1.prog",
+        "Med1-01A2.prog",
+        "Med1-01A3.prog"
+      ]
+    },
+    {
+      "id": "Med1-02A",
+      "number": 2,
+      "title": "Length Conversions",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-02A1.prog",
+        "Med1-02A2.prog"
+      ]
+    },
+    {
+      "id": "Med1-03A",
+      "number": 3,
+      "title": "Volume Conversions",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-03A1.prog",
+        "Med1-03A2.prog",
+        "Med1-03A3.prog"
+      ]
+    },
+    {
+      "id": "Med1-04A",
+      "number": 4,
+      "title": "English-Metric Conversions",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-04A.prog"
+      ]
+    },
+    {
+      "id": "Med1-05A",
+      "number": 5,
+      "title": "Master Patient Identification",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-05A.prog"
+      ]
+    },
+    {
+      "id": "Med1-06A",
+      "number": 6,
+      "title": "Male Vital Capacity",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-06A1.prog",
+        "Med1-06A2.prog",
+        "Med1-06A3.prog"
+      ]
+    },
+    {
+      "id": "Med1-07A",
+      "number": 7,
+      "title": "Female Vital Capacity",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-07A1.prog",
+        "Med1-07A2.prog",
+        "Med1-07A3.prog"
+      ]
+    },
+    {
+      "id": "Med1-08A",
+      "number": 8,
+      "title": "Lung Diffusion",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-08A.prog"
+      ]
+    },
+    {
+      "id": "Med1-09A",
+      "number": 9,
+      "title": "Respiratory Gas Conversions",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-09A1.prog",
+        "Med1-09A2.prog"
+      ]
+    },
+    {
+      "id": "Med1-10A",
+      "number": 10,
+      "title": "Ventilator Setup",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-10A1.prog",
+        "Med1-10A2.prog"
+      ]
+    },
+    {
+      "id": "Med1-11A",
+      "number": 11,
+      "title": "PaCO₂ Normalization (Suwa)",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-11A.prog"
+      ]
+    },
+    {
+      "id": "Med1-12A",
+      "number": 12,
+      "title": "Blood Acid-Base Status",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-12A.prog"
+      ]
+    },
+    {
+      "id": "Med1-13A",
+      "number": 13,
+      "title": "Virtual PO₂",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-13A.prog"
+      ]
+    },
+    {
+      "id": "Med1-14A",
+      "number": 14,
+      "title": "O₂ Saturation and Content",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-14A.prog"
+      ]
+    },
+    {
+      "id": "Med1-15A",
+      "number": 15,
+      "title": "Anaerobic PCO₂ and pH Change",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-15A.prog"
+      ]
+    },
+    {
+      "id": "Med1-16A",
+      "number": 16,
+      "title": "Anaerobic PO₂ Change",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-16A.prog"
+      ]
+    },
+    {
+      "id": "Med1-17A",
+      "number": 17,
+      "title": "Dead Space Fraction",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-17A.prog"
+      ]
+    },
+    {
+      "id": "Med1-18A",
+      "number": 18,
+      "title": "A-a O₂ Difference",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-18A.prog"
+      ]
+    },
+    {
+      "id": "Med1-19A",
+      "number": 19,
+      "title": "Physiologic Shunt and Fick",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-19A.prog"
+      ]
+    },
+    {
+      "id": "Med1-20A",
+      "number": 20,
+      "title": "Dubois Body Surface Area",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-20A.prog"
+      ]
+    },
+    {
+      "id": "Med1-21A",
+      "number": 21,
+      "title": "Boyd Body Surface Area",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-21A.prog"
+      ]
+    },
+    {
+      "id": "Med1-22A",
+      "number": 22,
+      "title": "Dye Curve Cardiac Output",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-22A.prog"
+      ]
+    },
+    {
+      "id": "Med1-23A",
+      "number": 23,
+      "title": "Fick Cardiac Output",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-23A.prog"
+      ]
+    },
+    {
+      "id": "Med1-24A",
+      "number": 24,
+      "title": "Valve Area",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-24A.prog"
+      ]
+    },
+    {
+      "id": "Med1-25A",
+      "number": 25,
+      "title": "Anatomic Shunts",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-25A.prog"
+      ]
+    },
+    {
+      "id": "Med1-26A",
+      "number": 26,
+      "title": "Contractility",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-26A.prog"
+      ]
+    },
+    {
+      "id": "Med1-27A",
+      "number": 27,
+      "title": "Stroke Work",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "Med1-27A.prog"
+      ]
+    }
+  ]
+}
