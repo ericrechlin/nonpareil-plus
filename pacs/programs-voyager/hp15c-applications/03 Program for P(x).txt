@@ -1,0 +1,87 @@
+model: 15c
+title: Program for P(x), Q(x), erfc(x) and erf(x)
+source: HP 15c Collector's Edition Advanced Functions Handbook (Edition 3, July 2023), book pages 60-64 (PDF pages 65-67); https://literature.hpcalc.org/official/hp15c-ce-afh-en.pdf (SHA-256 96df8b77bbabba32155dde224c4a5fc44eefd8e7967d391ce6edf880db874efc)
+# Step 001: the book prints 42,32,11 (confirmed on the page image) where f LBL A is 42,21,11 (compare f LBL B at step 005); the KEYSTROKES column prints f LBL A and 42,32,11 cannot be keyed, so the step is 42,21,11, as the keystrokes say
+001  42,21,11    # printed error kept settled: the book prints 42,32,11 (confirmed on the page image), which cannot be keyed; the KEYSTROKES column prints f LBL A and the example runs GSB A, so the step is f LBL A, 42,21,11
+002  44 2
+003  16
+004  22 2
+005  42,21,12
+006  44 2
+007  42,21 2
+008  2
+009  11
+010  10
+011  32 13
+012  2
+013  10
+014  45 2
+015  44 0
+016  33
+017  43 32
+018  42,21,13
+019  1
+020  32 4
+021  43 6 1
+022  22 5
+023  1
+024  30
+025  42,21 5
+026  16
+027  43 32
+028  42,21,15
+029  0
+030  42,21 4
+031  43 5 1
+032  44 1
+033  34
+034  44 0
+035  43 16
+036  1
+037  48
+038  6
+039  43,30 8
+040  22 6
+041  0
+042  45 0
+043  42,20 0
+044  2
+045  20
+046  42,21 3
+047  43,26
+048  11
+049  10
+050  43 32
+051  42,21 6
+052  43 4 1
+053  0
+054  45 0
+055  43 11
+056  16
+057  12
+058  42,20 1
+059  32 3
+060  45 0
+061  36
+062  43 16
+063  10
+064  20
+065  45 1
+066  43 36
+067  30
+068  40
+069  16
+070  43 32
+071  42,21 0
+072  43 11
+073  16
+074  12
+075  43 32
+076  42,21 1
+077  43 20
+078  43 32
+079  43 12
+080  16
+081  11
+082  15
+083  43 32

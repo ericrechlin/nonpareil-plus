@@ -1,0 +1,52 @@
+model: 15c
+source: HP 15c CE Advanced Functions Handbook, book pages 33-38 (PDF pages 37-42): every worked example of the annuity program - savings account, mortgage, balloon payment, loan balance and accrued interest, lease
+# The book's setup: g P/R (run mode), f CLEAR REG (f #34), f FIX 2, f USER, g CF 0 (end-of-period payments; g SF 0 for beginning).
+# A label stores its variable and stops; R/S then runs the SOLVE driver (the book prints this as "A <R/S>").
+keys: f #34
+keys: f 7 2
+keys: f #45
+keys: g 5 0
+keys: 9 ENTER 12 × A  => 108.00
+keys: 5.75 ENTER 12 ÷ B  => 0.48
+keys: 155 CHS C  => -155.00
+keys: E R/S  => 259.74
+keys: 275 E  => 275.00
+keys: B R/S  # the SOLVE for i is slow on the emulated 15C (display "running"): wait it out
+wait: 120
+keys:   => 0.53
+keys: 12 ×  => 6.39
+keys: f #34
+keys: 30 ENTER 12 × A  => 360.00
+keys: 13 ENTER 12 ÷ B  => 1.08
+keys: 30000 C  => 30,000.00
+keys: D R/S  => -331.86
+keys: f #34
+keys: 36 A  => 36.00
+keys: 10 ENTER 12 ÷ B  => 0.83
+keys: 3600 CHS C  => -3,600.00
+keys: 100 D  => 100.00
+keys: E R/S  => 675.27
+keys: f #34
+keys: 360 A  => 360.00
+keys: 14 ENTER 12 ÷ B  => 1.17
+keys: 50000 CHS C  => -50,000.00
+keys: D R/S  => 592.44
+keys: 24 A  => 24.00
+keys: E R/S  => 49,749.56
+keys: STO #25  => 49,749.56
+keys: 12 A  => 12.00
+keys: E R/S  => 49,883.48
+keys: RCL #25  => 49,749.56
+keys: -  => 133.92
+keys: RCL 4  => 592.44
+keys: 12 ×  => 7,109.23
+keys: x<>y -  => 6,975.31
+keys: f #34
+keys: g 4 0
+keys: 5 ENTER 12 × A  => 60.00
+keys: 13 ENTER 12 ÷ B  => 1.08
+keys: 63000 CHS C  => -63,000.00
+keys: 10000 E  => 10,000.00
+keys: D R/S  => 1,300.16
+keys: 70000 CHS C  => -70,000.00
+keys: D R/S  => 1,457.73

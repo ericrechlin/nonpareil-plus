@@ -1,0 +1,20 @@
+model: 15c
+title: Program to Store the Calculated Eigenvalues in Matrix E (appended after the eigenvector program)
+source: HP 15c Collector's Edition Advanced Functions Handbook (Edition 3, July 2023), book pages 159 (PDF pages 163); https://literature.hpcalc.org/official/hp15c-ce-afh-en.pdf (SHA-256 96df8b77bbabba32155dde224c4a5fc44eefd8e7967d391ce6edf880db874efc)
+# The book prints these steps as 127-142: the program is appended after the eigenvector program (the eigenvalue program's 77 steps plus the eigenvector program's 49 steps occupy 001-126). Renumbered 001-016 for the loader.
+001  42,21,15
+002  45,23,11
+003  44 0
+004  1
+005  42,23,15
+006  42,21 8
+007  45 0
+008  36
+009  45,43,11
+010  45 0
+011  1
+012  44,43,15
+013  42 5 0
+014  22 8
+015  42,16 1
+016  43 32

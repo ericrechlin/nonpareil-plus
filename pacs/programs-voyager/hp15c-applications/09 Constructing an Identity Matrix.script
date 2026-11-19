@@ -1,0 +1,30 @@
+model: 15c
+source: HP 15c CE Advanced Functions Handbook, book page 119 (PDF page 123): the program builds an identity matrix in the matrix whose descriptor is in the Index register; the book prints no numeric example, so this checks the 3 x 3 identity it describes (A is first filled with other numbers)
+keys: f #34
+keys: f #45
+keys: f 7 2
+keys: 3 ENTER 3 f #23 A
+keys: f #16 1
+keys: 7 STO A
+keys: 8 STO A
+keys: 9 STO A
+keys: 4 STO A
+keys: 5 STO A
+keys: 6 STO A
+keys: 1 STO A
+keys: 2 STO A
+keys: 3 STO A
+keys: RCL #16 A
+keys: STO #25
+keys: GSB 8
+wait: 40
+keys: f #16 1
+keys: RCL A  => 1.00
+keys: RCL A  => 0.00
+keys: RCL A  => 0.00
+keys: RCL A  => 0.00
+keys: RCL A  => 1.00
+keys: RCL A  => 0.00
+keys: RCL A  => 0.00
+keys: RCL A  => 0.00
+keys: RCL A  => 1.00

@@ -1,0 +1,83 @@
+model: 15c
+source: HP 15c CE Advanced Functions Handbook, book pages 138-139 (PDF pages 142-143): Example - CPI regressed on PPI and unemployment, 1969-1979 (11 observations): the full model (Res SS 13.51217504, Reg SS 587.9878252, sigma^2 1.689021880, b = 1.245864326 0.379758235 0.413552218) and the reduced model without UR (Res SS 16.78680552, Reg SS 584.7131947, sigma^2 1.865200613, b1 3.701730745, b2 0.380094935). FIX 9 is f 7 9; the book's third regression is not keyed. The keys are split into short lines so each long matrix operation can finish
+keys: f #34
+keys: 1 f #23 #24
+keys: f #16 0
+keys: f 7 4
+keys: 11 ENTER 3
+keys: f #23 A
+keys: 11 ENTER 1
+keys: f #23 B
+keys: f #16 1
+keys: f #45
+keys: 1 STO A
+keys: 3.9 STO A
+keys: 3.5 STO A
+keys: 1 STO A
+keys: 3.7 STO A
+keys: 4.9 STO A
+keys: 1 STO A
+keys: 3.3 STO A
+keys: 5.9 STO A
+keys: 1 STO A
+keys: 4.5 STO A
+keys: 5.6 STO A
+keys: 1 STO A
+keys: 13.1 STO A
+keys: 4.9 STO A
+keys: 1 STO A
+keys: 18.9 STO A
+keys: 5.6 STO A
+keys: 1 STO A
+keys: 9.2 STO A
+keys: 8.5 STO A
+keys: 1 STO A
+keys: 4.6 STO A
+keys: 7.7 STO A
+keys: 1 STO A
+keys: 6.1 STO A
+keys: 7 STO A
+keys: 1 STO A
+keys: 7.8 STO A
+keys: 6 STO A
+keys: 1 STO A
+keys: 19.3 STO A
+keys: 5.8 STO A
+keys: 5.4 STO B
+keys: 5.9 STO B
+keys: 4.3 STO B
+keys: 3.3 STO B
+keys: 6.2 STO B
+keys: 11 STO B
+keys: 9.1 STO B
+keys: 5.8 STO B
+keys: 6.5 STO B
+keys: 7.6 STO B
+keys: 11.5 STO B
+keys: f 7 9
+keys: GSB A
+wait: 300
+keys:   => 13.51217504
+keys: R↓  => 587.9878252
+keys: R↓
+keys: R↓  => 1.689021880
+keys: RCL D  => 1.245864326
+keys: RCL D  => 0.379758235
+keys: RCL D  => 0.413552218
+keys: GSB B
+wait: 60
+keys:   => d 3 1
+keys: RCL #16 A  => A 11 3
+keys: f #16 4  => A 3 11
+keys: 2 ENTER 11
+keys: f #23 A  => 11.00000000
+keys: RCL #16 A
+keys: f #16 4
+keys: GSB A
+wait: 300
+keys:   => 16.78680552
+keys: R↓  => 584.7131947
+keys: R↓
+keys: R↓  => 1.865200613
+keys: RCL D  => 3.701730745
+keys: RCL D  => 0.380094935

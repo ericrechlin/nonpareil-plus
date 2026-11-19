@@ -1,0 +1,36 @@
+model: 15c
+source: HP 15c CE Advanced Functions Handbook, book pages 169-171 (PDF pages 173-175): Example - the box of largest volume with length plus girth 100 cm (function subroutine E is steps 120-149 of the listing): first run to Error 1 (bounding search failed), then five more samples with N = 8, ending at h = w = 16.6661. The intermediate blinking displays are not checked, only each stop
+keys: f #34
+keys: 13 f #23 #24  => 13.0000
+keys: g 5 0
+keys: f #45
+keys: f #16 1
+keys: 2 ENTER 1
+keys: f #23 A  => 1.0000
+keys: 15 STO A  => 15.0000
+keys: STO A  => 15.0000
+keys: 3 STO 2  => 3.0000
+keys: .1 STO 3  => 0.1000
+keys: .05 STO 4  => 0.0500
+keys: 4 STO 5  => 4.0000
+keys: GSB A
+wait: 600
+keys:   => Error 1
+keys: #35
+keys: 5 STO 7  => 5.000 00
+keys: 8 STO 5  => 8.000 00
+keys: R/S
+wait: 600
+keys:   => 9.253 03
+keys: R/S
+wait: 600
+keys:   => 9.259 03
+keys: R/S
+wait: 600
+keys:   => 9.259 03
+keys: R/S
+wait: 600
+keys: #35  => 7.726 -02
+keys: f 7 4  => 0.0773
+keys: RCL A  => 16.6661
+keys: RCL A  => 16.6661

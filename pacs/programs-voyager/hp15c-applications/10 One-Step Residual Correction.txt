@@ -1,0 +1,17 @@
+model: 15c
+title: One-Step Residual Correction
+source: HP 15c Collector's Edition Advanced Functions Handbook (Edition 3, July 2023), book pages 119-121 (PDF pages 124); https://literature.hpcalc.org/official/hp15c-ce-afh-en.pdf (SHA-256 96df8b77bbabba32155dde224c4a5fc44eefd8e7967d391ce6edf880db874efc)
+001  42,21,11
+002  45,16,11
+003  44,16,14
+004  45,16,12
+005  45,16,14
+006  42,26,13
+007  10
+008  42,26,12
+009  42,16 6
+010  45,16,14
+011  10
+012  45,16,13
+013  40
+014  43 32

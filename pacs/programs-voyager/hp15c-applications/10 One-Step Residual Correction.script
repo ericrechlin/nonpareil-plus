@@ -1,0 +1,50 @@
+model: 15c
+source: HP 15c CE Advanced Functions Handbook, book pages 120-121 (PDF pages 124-125): Example - the inverse of A = [[33 16 72] [-24 -10 -57] [-8 -4 -17]] by solving AX = B for X with B the identity; uncorrected solution C and corrected solution B
+# FIX 9 (f 7 9) shows nine decimals; the book prints ten significant digits (C(3,2) 0.6666666836 is shown 0.666666684, B(3,2) 0.6666666667 is 0.666666667). f MATRIX 1 is f #16 1, DIM is f #23, RCL MATRIX is RCL #16; STO A / RCL A in User mode store/recall the next element.
+keys: f #34
+keys: f #45
+keys: f 7 9
+keys: 3 ENTER 3 f #23 A
+keys: 3 ENTER 3 f #23 B
+keys: f #16 1
+keys: 33 STO A
+keys: 16 STO A
+keys: 72 STO A
+keys: 24 CHS STO A
+keys: 10 CHS STO A
+keys: 57 CHS STO A
+keys: 8 CHS STO A
+keys: 4 CHS STO A
+keys: 17 CHS STO A
+keys: f #16 1
+keys: 1 STO B
+keys: 0 STO B
+keys: 0 STO B
+keys: 0 STO B
+keys: 1 STO B
+keys: 0 STO B
+keys: 0 STO B
+keys: 0 STO B
+keys: 1 STO B
+keys: GSB A
+wait: 40
+keys: f #16 1
+keys: RCL C  => -9.666666881
+keys: RCL C  => -2.666666726
+keys: RCL C  => -32.00000071
+keys: RCL C  => 8.000000167
+keys: RCL C  => 2.500000046
+keys: RCL C  => 25.50000055
+keys: RCL C  => 2.666666728
+keys: RCL C  => 0.666666684
+keys: RCL C  => 9.000000203
+keys: f #16 1
+keys: RCL B  => -9.666666667
+keys: RCL B  => -2.666666667
+keys: RCL B  => -32.00000000
+keys: RCL B  => 8.000000000
+keys: RCL B  => 2.500000000
+keys: RCL B  => 25.50000000
+keys: RCL B  => 2.666666667
+keys: RCL B  => 0.666666667
+keys: RCL B  => 9.000000000

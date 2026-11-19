@@ -1,0 +1,13 @@
+model: 15c
+source: HP 15c CE Advanced Functions Handbook, pages 77-78 (PDF pages 81-82): Example - store 2 + 3i and 7 + 4i in elements 1 and 2 of the 5 x 2 matrix C, recall and add them (the book keys the labels as f D / f E; here GSB D / GSB E)
+keys: f #34
+keys: 5 ENTER 2
+keys: f #23 C  => 2.0000
+keys: 2 ENTER 3 f #25  => 2.0000
+keys: 1 GSB D  => 2.0000
+keys: 7 ENTER 4 f #25  => 7.0000
+keys: 2 GSB D  => 7.0000
+keys: 1 GSB E  => 2.0000
+keys: 2 GSB E  => 7.0000
+keys: +  => 9.0000
+keys: f #30  => 7.0000

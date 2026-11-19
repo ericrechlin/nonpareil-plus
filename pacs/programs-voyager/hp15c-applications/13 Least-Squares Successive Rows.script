@@ -1,0 +1,120 @@
+model: 15c
+source: HP 15c CE Advanced Functions Handbook, book pages 147-148 (PDF pages 151-152): Example - the CPI regression of the previous example fitted row by row (11 rows, then the 1968 row: CPI 4.2, PPI 2.5, UR 3.6); current estimates and q, residual sum of squares, b1..b3. Each B is given time to finish before the next key
+keys: f #34
+keys: 2 f #23 #24  => 2.0000
+keys: f #45
+keys: f #16 0
+keys: 5 ENTER 4
+keys: f #23 A  => 4.0000
+keys: 0 STO #16 A  => 0.0000
+keys: 1 GSB A  => 1.0000
+keys: 1 R/S  => 2.0000
+keys: 3.9 R/S  => 3.0000
+keys: 3.5 R/S  => 4.0000
+keys: 5.4 R/S  => 1.0000
+keys: GSB B
+wait: 120
+keys:   => 5.0000
+keys: 1 GSB A  => 1.0000
+keys: 1 R/S  => 2.0000
+keys: 3.7 R/S  => 3.0000
+keys: 4.9 R/S  => 4.0000
+keys: 5.9 R/S  => 1.0000
+keys: GSB B
+wait: 120
+keys:   => 5.0000
+keys: 1 GSB A  => 1.0000
+keys: 1 R/S  => 2.0000
+keys: 3.3 R/S  => 3.0000
+keys: 5.9 R/S  => 4.0000
+keys: 4.3 R/S  => 1.0000
+keys: GSB B
+wait: 120
+keys:   => 5.0000
+keys: 1 GSB A  => 1.0000
+keys: 1 R/S  => 2.0000
+keys: 4.5 R/S  => 3.0000
+keys: 5.6 R/S  => 4.0000
+keys: 3.3 R/S  => 1.0000
+keys: GSB B
+wait: 120
+keys:   => 5.0000
+keys: 1 GSB A  => 1.0000
+keys: 1 R/S  => 2.0000
+keys: 13.1 R/S  => 3.0000
+keys: 4.9 R/S  => 4.0000
+keys: 6.2 R/S  => 1.0000
+keys: GSB B
+wait: 120
+keys:   => 5.0000
+keys: 1 GSB A  => 1.0000
+keys: 1 R/S  => 2.0000
+keys: 18.9 R/S  => 3.0000
+keys: 5.6 R/S  => 4.0000
+keys: 11 R/S  => 1.0000
+keys: GSB B
+wait: 120
+keys:   => 5.0000
+keys: 1 GSB A  => 1.0000
+keys: 1 R/S  => 2.0000
+keys: 9.2 R/S  => 3.0000
+keys: 8.5 R/S  => 4.0000
+keys: 9.1 R/S  => 1.0000
+keys: GSB B
+wait: 120
+keys:   => 5.0000
+keys: 1 GSB A  => 1.0000
+keys: 1 R/S  => 2.0000
+keys: 4.6 R/S  => 3.0000
+keys: 7.7 R/S  => 4.0000
+keys: 5.8 R/S  => 1.0000
+keys: GSB B
+wait: 120
+keys:   => 5.0000
+keys: 1 GSB A  => 1.0000
+keys: 1 R/S  => 2.0000
+keys: 6.1 R/S  => 3.0000
+keys: 7 R/S  => 4.0000
+keys: 6.5 R/S  => 1.0000
+keys: GSB B
+wait: 120
+keys:   => 5.0000
+keys: 1 GSB A  => 1.0000
+keys: 1 R/S  => 2.0000
+keys: 7.8 R/S  => 3.0000
+keys: 6 R/S  => 4.0000
+keys: 7.6 R/S  => 1.0000
+keys: GSB B
+wait: 120
+keys:   => 5.0000
+keys: 1 GSB A  => 1.0000
+keys: 1 R/S  => 2.0000
+keys: 19.3 R/S  => 3.0000
+keys: 5.8 R/S  => 4.0000
+keys: 11.5 R/S  => 1.0000
+keys: GSB B
+wait: 120
+keys:   => 5.0000
+keys: GSB C
+wait: 120
+keys:   => 3.6759
+keys: f 7 9  => 3.675891055
+keys: g #11  => 13.51217505
+keys: RCL C  => 1.245864306
+keys: RCL C  => 0.379758235
+keys: RCL C  => 0.413552221
+keys: 1 GSB A  => 1.000000000
+keys: 1 R/S  => 2.000000000
+keys: 2.5 R/S  => 3.000000000
+keys: 3.6 R/S  => 4.000000000
+keys: 4.2 R/S  => 1.000000000
+keys: GSB B
+wait: 120
+keys:   => 5.000000000
+keys: GSB C
+wait: 120
+keys:   => 3.700256908
+keys: g #11  => 13.69190119
+keys: RCL C  => 1.581596327
+keys: RCL C  => 0.373826487
+keys: RCL C  => 0.370971848

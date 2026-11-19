@@ -1,0 +1,6 @@
+model: 15c
+source: HP 15c CE Advanced Functions Handbook, book page 64 (PDF page 68): Example - Q(20), P(1.234), erf(0.5) in SCI 3 display format
+keys: f 8 3
+keys: 20 GSB B  => 2.754 -89
+keys: 1.234 GSB A  => 8.914 -01
+keys: .5 GSB E  => 5.205 -01

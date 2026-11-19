@@ -1,0 +1,40 @@
+model: 15c
+source: HP 15c CE Advanced Functions Handbook, book pages 43-44 (PDF pages 47-48): the duplex example (NPV -4,108.06 at 9%, IRR 8.04) and the 15-year income example (IRR 10.06, 10.0649 in FIX 4). DIM is f #23, f MATRIX 1 is f #16 1; the IRR SOLVE is slow on the emulated 15C (display "running"), so the script waits it out
+keys: f #34
+keys: f 7 2
+keys: 5 f #23 #24  => 5.00
+keys: 6 ENTER 2
+keys: f #23 C  => 2.00
+keys: f #16 1  => 2.00
+keys: f #45
+keys: 80000 CHS STO C  => -80,000.00
+keys: 1 STO C  => 1.00
+keys: 600 CHS STO C  => -600.00
+keys: 1 STO C  => 1.00
+keys: 6500 STO C  => 6,500.00
+keys: 1 STO C  => 1.00
+keys: 8000 STO C  => 8,000.00
+keys: 2 STO C  => 2.00
+keys: 7500 STO C  => 7,500.00
+keys: 2 STO C  => 2.00
+keys: 91000 STO C  => 91,000.00
+keys: 1 STO C  => 1.00
+keys: 9  => 9
+keys: A  => -4,108.06
+keys: B
+wait: 600
+keys:   => 8.04
+keys: 3 ENTER 2
+keys: f #23 C  => 2.00
+keys: f #16 1  => 2.00
+keys: 620000000 CHS
+keys: STO C  => -620,000,000.0
+keys: 1 STO C  => 1.00
+keys: 100000000 STO C  => 100,000,000.0
+keys: 10 STO C  => 10.00
+keys: 5000000 STO C  => 5,000,000.00
+keys: 5 STO C  => 5.00
+keys: B
+wait: 600
+keys:   => 10.06
+keys: f 7 4  => 10.0649

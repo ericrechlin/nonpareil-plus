@@ -1,0 +1,80 @@
+model: 15c
+title: Eigenvalues of a Symmetric Real Matrix
+source: HP 15c Collector's Edition Advanced Functions Handbook (Edition 3, July 2023), book pages 148-153 (PDF pages 154-157); https://literature.hpcalc.org/official/hp15c-ce-afh-en.pdf (SHA-256 96df8b77bbabba32155dde224c4a5fc44eefd8e7967d391ce6edf880db874efc)
+001  42,21,11
+002  45,16,11
+003  44,16,12
+004  44,16,13
+005  42,16 4
+006  45,16,12
+007  44 26
+008  40
+009  2
+010  10
+011  44,16,11
+012  42,16 8
+013  44 2
+014  43 35
+015  44 3
+016  44,16,13
+017  42,16 1
+018  42,21 0
+019  45 0
+020  45 1
+021  43,30 5
+022  22 3
+023  43,30 7
+024  22 1
+025  34
+026  45,43,12
+027  16
+028  44 12 u
+029  22 0
+030  42,21 1
+031  45,43,11    # printed error kept settled: the book prints 43,43,11 (confirmed on the page image), which cannot be keyed; the KEYSTROKES column prints RCL g A, and 45,43,11 keys and reads back as that step
+032  43 16
+033  44,40 3
+034  43 36
+035  36
+036  40
+037  45 0
+038  36
+039  45,43,11
+040  45 1
+041  36
+042  45,43,11
+043  30
+044  43,30 3
+045  22 2
+046  16
+047  34
+048  16
+049  34
+050  42,21 2
+051  43 1
+052  43 35
+053  4
+054  10
+055  25
+056  44 12 u
+057  22 0
+058  42,21 3
+059  1
+060  44 13
+061  44 12 u
+062  22 0
+063  45 3
+064  45,10 2
+065  31
+066  2
+067  45,16,12
+068  10
+069  45,16,13
+070  30
+071  45,16,11
+072  42,26,13
+073  42,16 5
+074  45,16,12
+075  42,26,11
+076  20
+077  22 11

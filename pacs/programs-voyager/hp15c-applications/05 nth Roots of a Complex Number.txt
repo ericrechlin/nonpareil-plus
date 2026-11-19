@@ -1,0 +1,40 @@
+model: 15c
+title: Calculating the nth Roots of a Complex Number
+source: HP 15c Collector's Edition Advanced Functions Handbook (Edition 3, July 2023), book pages 78-80 (PDF pages 82-83); https://literature.hpcalc.org/official/hp15c-ce-afh-en.pdf (SHA-256 96df8b77bbabba32155dde224c4a5fc44eefd8e7967d391ce6edf880db874efc)
+001  42,21,11
+002  34
+003  15
+004  43 36
+005  33
+006  43 4 8
+007  14
+008  44 2
+009  42 30
+010  44 3
+011  3
+012  6
+013  0
+014  43 33
+015  10
+016  44 4
+017  0
+018  44 25
+019  42,21 0
+020  45 4
+021  45,20,25
+022  42 30
+023  43 35
+024  1
+025  43 7
+026  42 1
+027  45 2
+028  45 3
+029  42 25
+030  20
+031  45 25
+032  34
+033  1
+034  44,40,25
+035  33
+036  31
+037  22 0

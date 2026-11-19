@@ -1,0 +1,5 @@
+model: 15c
+source: HP 15c CE Advanced Functions Handbook, book page 80 (PDF page 84): Example - the 100 roots of 1; z0 and z1 (the imaginary parts, shown by holding f (i), are not checked: the display lasts only while the key is held)
+keys: 100 ENTER 1
+keys: GSB A  => 1.0000
+keys: R/S  => 0.9980

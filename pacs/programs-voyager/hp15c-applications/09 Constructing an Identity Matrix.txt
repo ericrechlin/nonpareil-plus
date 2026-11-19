@@ -1,0 +1,15 @@
+model: 15c
+title: Constructing an Identity Matrix
+source: HP 15c Collector's Edition Advanced Functions Handbook (Edition 3, July 2023), book pages 119-120 (PDF pages 123); https://literature.hpcalc.org/official/hp15c-ce-afh-en.pdf (SHA-256 96df8b77bbabba32155dde224c4a5fc44eefd8e7967d391ce6edf880db874efc)
+001  42,21 8
+002  42,16 1
+003  42,21 9
+004  45 0
+005  45 1
+006  43,30 6
+007  43,35
+008  43,30 5
+009  26
+010  44 24 u
+011  22 9
+012  43 32

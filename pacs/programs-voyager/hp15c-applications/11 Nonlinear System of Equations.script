@@ -1,0 +1,19 @@
+model: 15c
+source: HP 15c CE Advanced Functions Handbook, book page 127 (PDF page 131): Example - n = 11, a = 0.05, initial guess (3.25, 20.5); the first Newton iteration (norm of f 1.1677, norm of d 1.0980, x1 3.5519, x2 2.1556 01). The later iterations are tabulated by the book to three digits and are not keyed
+keys: f #34
+keys: 5 f #23 #24  => 5.0000
+keys: 11 STO 2  => 11.0000
+keys: .05 STO 3  => 0.0500
+keys: 2 ENTER 1
+keys: f #23 A  => 1.0000
+keys: f #45
+keys: f #16 1  => 1.0000
+keys: 3.25 STO A  => 3.2500
+keys: 20.5 STO A  => 20.5000
+keys: f 8 4  => 2.0500 01
+keys: GSB A
+wait: 900
+keys:   => 1.1677 00
+keys: R↓  => 1.0980 00
+keys: RCL A  => 3.5519 00
+keys: RCL A  => 2.1556 01

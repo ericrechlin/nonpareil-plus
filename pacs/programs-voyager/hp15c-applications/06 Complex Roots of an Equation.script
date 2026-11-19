@@ -1,0 +1,7 @@
+model: 15c
+source: HP 15c CE Advanced Functions Handbook, book page 84 (PDF page 88): Example - the roots of z + 9 + 8 exp(-z) = 0 for n = 0: A gives Re(A(0)); B three times gives Re(z1), Re(z2), Re(z3) (the held f (i) imaginary part 2.8319 and the residual are not checked)
+keys: f #45
+keys: 0 A  => 1.6279
+keys: B  => -0.1487
+keys: B  => -0.1497
+keys: B  => -0.1497

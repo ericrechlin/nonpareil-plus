@@ -1,0 +1,47 @@
+model: 15c
+title: Least-Squares Using Normal Equations
+source: HP 15c Collector's Edition Advanced Functions Handbook (Edition 3, July 2023), book pages 131-136 (PDF pages 139-140); https://literature.hpcalc.org/official/hp15c-ce-afh-en.pdf (SHA-256 96df8b77bbabba32155dde224c4a5fc44eefd8e7967d391ce6edf880db874efc)
+001  42,21,11
+002  45,16,12
+003  42,16 8
+004  43 11
+005  45,16,11
+006  36
+007  42,26,13
+008  42,16 5
+009  43 36
+010  45,16,12    # printed error kept settled: the book prints 45,16,22, which cannot be keyed as one step; the KEYSTROKES column prints RCL MATRIX B (the MATRIX glyph and B), and 45,16,12 keys and reads back as that step
+011  42,26,14
+012  42,16 5
+013  34
+014  10
+015  45,16,11
+016  34
+017  42,26,12
+018  42,16 6
+019  42,16 8
+020  43 11
+021  45,23,11
+022  30
+023  10
+024  36
+025  36
+026  45,16,13
+027  42,26,13
+028  10
+029  43 33
+030  45,16,12
+031  42,16 8
+032  43 11
+033  30
+034  43 36
+035  43 32
+036  42,21,12
+037  45,16,11
+038  45,16,14
+039  16
+040  42,26,12
+041  42,16 6
+042  45,16,14
+043  16
+044  43 32

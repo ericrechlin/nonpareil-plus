@@ -1,0 +1,14 @@
+model: 11c
+source: HP-11C Solutions Handbook, book pages 11-12 (PDF pages 13-14): Example (new origin (7, -4), rotation 27 degrees counterclockwise)
+# f USER is f on the RCL key (#45); g DEG is g 7, f FIX 4 is f 7 4
+keys: f #45 g 7 f 7 4
+keys: 7 ENTER 4 CHS A => 7.0000
+keys: 27 R/S => 1.0000
+keys: 9 CHS ENTER 7 B => -9.2622
+keys: R/S => 17.0649
+keys: 5 CHS ENTER 4 CHS B => -10.6921
+keys: R/S => 5.4479
+keys: 6 ENTER 8 B => 4.5569
+keys: R/S => 11.1461
+keys: 2.7 ENTER 3.6 CHS C => 11.0401
+keys: R/S => -5.9818

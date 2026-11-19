@@ -1,0 +1,30 @@
+model: 15c
+source: HP 15c CE Advanced Functions Handbook, book page 94 (PDF page 98): Example - the streamline of P(z) = 1/z + z through z0 = -2 + 0.1i with step h = 0.5 and n = 9 points; the final display A 9 2 and the nine (x, y) pairs stored in matrix A. The book's second example (Re(P(z)) with the Re<>Im instruction removed from B) is not scripted: it needs a different subroutine B
+keys: f #34
+keys: f #45
+keys: 6 f #23 #24
+keys: 9 ENTER .5 ENTER 2 CHS ENTER
+keys: .1 f #25  => -2.0000
+keys: GSB A
+wait: 600
+keys:   => A 9 2
+keys: g 4 8
+keys: f #16 1
+keys: RCL A  => -2.0000
+keys: RCL A  => 0.1000
+keys: RCL A  => -1.5000
+keys: RCL A  => 0.1343
+keys: RCL A  => -1.0000
+keys: RCL A  => 0.4484
+keys: RCL A  => -0.5000
+keys: RCL A  => 0.9161
+keys: RCL A  => 0.0000
+keys: RCL A  => 1.0382
+keys: RCL A  => 0.5000
+keys: RCL A  => 0.9161
+keys: RCL A  => 1.0000
+keys: RCL A  => 0.4484
+keys: RCL A  => 1.5000
+keys: RCL A  => 0.1343
+keys: RCL A  => 2.0000
+keys: RCL A  => 0.1000

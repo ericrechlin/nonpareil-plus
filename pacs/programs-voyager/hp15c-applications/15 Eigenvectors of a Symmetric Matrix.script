@@ -1,0 +1,51 @@
+model: 15c
+source: HP 15c CE Advanced Functions Handbook, book page 158 (PDF page 162): Example - the eigenvectors of A = [[0 1 2] [1 2 3] [2 3 4]] for lambda = -0.8730, 0 and 6.8730. The correction norms depend on the random start (the book says so) and are not checked; the eigenvector components, scaled so the largest is 1, are
+keys: f #34
+keys: 2 f #23 #24  => 2.0000
+keys: f #45
+keys: 3 ENTER 3
+keys: f #23 A  => 3.0000
+keys: f #16 1  => 3.0000
+keys: 0 STO A
+keys: 1 STO A
+keys: 2 STO A
+keys: 1 STO A
+keys: 2 STO A
+keys: 3 STO A
+keys: 2 STO A
+keys: 3 STO A
+keys: 4 STO A
+keys: .8730 CHS
+keys: GSB C
+wait: 300
+keys: R/S
+wait: 300
+keys: R/S
+wait: 300
+keys: R/S
+wait: 300
+keys: R/S
+wait: 300
+keys: R/S
+wait: 300
+keys: RCL C  => 1.0000
+keys: RCL C  => 0.2254
+keys: RCL C  => -0.5492
+keys: 0 GSB C
+wait: 300
+keys: R/S
+wait: 300
+keys: RCL C  => -0.5000
+keys: RCL C  => 1.0000
+keys: RCL C  => -0.5000
+keys: 6.8730 GSB C
+wait: 300
+keys: R/S
+wait: 300
+keys: R/S
+wait: 300
+keys: R/S
+wait: 300
+keys: RCL C  => 0.3923
+keys: RCL C  => 0.6961
+keys: RCL C  => 1.0000

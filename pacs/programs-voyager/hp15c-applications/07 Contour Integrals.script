@@ -1,0 +1,13 @@
+model: 15c
+source: HP 15c CE Advanced Functions Handbook, book page 89 (PDF page 93): Example - the integral of exp(iz)/(z + 1/z) from 1 + 0i to 1 + 6i in SCI 2: Re(I) -3.24-01, Re(Delta I) 7.87-04, then FIX 4 0.0008 (the held f (i) displays of the imaginary parts are not checked). The listing includes the book's function subroutine B (steps 046-057)
+keys: f #34
+keys: 7 f #23 #24
+keys: f 8 2
+keys: 1 ENTER  => 1.00 00
+keys: 1 ENTER 6
+keys: f #25  => 1.00 00
+keys: GSB A
+wait: 600
+keys:   => -3.24 -01
+keys: x<>y  => 7.87 -04
+keys: f 7 4  => 0.0008
