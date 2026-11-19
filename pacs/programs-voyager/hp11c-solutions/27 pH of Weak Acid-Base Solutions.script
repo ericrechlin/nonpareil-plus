@@ -1,0 +1,18 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 146 (PDF page 148): Examples 1 (acetic acid) and 2 (ammonium chloride) (f USER = f #45; f FIX 2 = f 7 2; R-down = R↓)
+keys: f #45 f 7 2
+keys: EEX 4 CHS ENTER
+keys: 1.8 EEX 5 CHS D => 4.46
+keys: R↓ => 3.45 -05
+keys: R↓ => 1.80 -05
+keys: R↓ => 1.10 -07
+# Step 6 of the instruction table (the base branch, label E): pOH, [OH-] and Kb from pH, [H+], Ka. The book prints no numbers for it; these follow its formulas: pOH = 14 - 4.4647 = 9.54, [OH-] = 10^-9.5353 = 2.90e-10, Kb = Kw/Ka = 1e-14 / 1.8e-5 = 5.56e-10.
+keys: R↓ => 4.46
+keys: E => 9.54
+keys: R↓ => 2.90 -10
+keys: R↓ => 5.56 -10
+keys: 3 EEX 6 CHS ENTER
+keys: 4.75 C => 6.97
+keys: R↓ => 1.08 -07
+keys: R↓ => 5.62 -10
+keys: R↓ => 4.04 -11

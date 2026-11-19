@@ -1,0 +1,13 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 27 (PDF page 29): Example 1, y' = (sin x + arctan(y/x)) / (y - ln sqrt(x^2 + y^2)), x0 = y0 = 1, h = 0.5. The function is keyed after step 060 (LBL 0) as the book shows: GTO 0, g P/R, the keystrokes, g P/R (g RAD = g 8; g ->P = g #26; g LN = g #12; f USER = f #45; f FIX 2 = f 7 2)
+keys: GTO 0
+keys: g R/S
+keys: g 8 STO 6 x<>y STO 7 x<>y g #26 g #12 STO 8 R↓ RCL 6 SIN + RCL 7 RCL 8 - /
+keys: g R/S
+keys: f #45 f 7 2
+keys: 1 ENTER ENTER . 5 A => 1.50
+keys: R/S => 2.06
+keys: R/S => 2.00
+keys: R/S => 2.78
+keys: R/S => 2.50
+keys: R/S => 3.28

@@ -1,0 +1,9 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 42 (PDF page 44): Example, the circle through (1, 1), (3.5, -7.6) and (12, 0.8) (f USER = f #45; f FIX 2 = f 7 2)
+keys: f #45 f 7 2
+keys: 1 ENTER 1 A => 1.00
+keys: 3.5 ENTER 7.6 CHS B => -11.25
+keys: 12 ENTER . 8 C => -94.10
+keys: D => 6.45
+keys: R/S => -2.08
+keys: R/S => 6.26

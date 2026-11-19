@@ -1,0 +1,13 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 46 (PDF page 48): Example 1, V1 = (2, 5, 2) and V2 = (3, 3, -4) (f USER = f #45; f FIX 2 = f 7 2; g DEG = g 7)
+keys: f #45 f 7 2 g 7
+keys: 2 ENTER 5 ENTER 2 A => 2.00
+keys: 3 ENTER ENTER 4 CHS R/S => 3.00
+keys: B => 5.00
+keys: R/S => 8.00
+keys: R/S => -2.00
+keys: C => 13.00
+keys: D => -26.00
+keys: R/S => 14.00
+keys: R/S => -9.00
+keys: E => 67.16

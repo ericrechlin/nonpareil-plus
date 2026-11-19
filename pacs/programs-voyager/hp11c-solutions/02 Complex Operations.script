@@ -1,0 +1,21 @@
+model: 11c
+source: HP-11C Solutions Handbook, book pages 18-21 (PDF pages 20-23): Examples 1 to 4 (z1 / (z2 + z3); the three cube roots of 8; e^(z^-2) for z = 1 + i; sin(2 + 3i)). The book prints 2.500 for 2.5000 in example 1 (f USER = f #45; f FIX 4 = f 7 4)
+keys: f #45 f 7 4
+keys: 1 ENTER 2 CHS ENTER 3 CHS ENTER 4 A => 2.0000
+keys: E => 0.2500
+keys: 13 ENTER 23 C => 2.5000
+keys: x<>y => 9.0000
+keys: 0 ENTER 8 ENTER 3 GSB 3 => 2.0000
+keys: x<>y => 0.0000
+keys: x<>y => 2.0000
+keys: R/S => -1.0000
+keys: x<>y => 1.7321
+keys: x<>y => -1.0000
+keys: R/S => -1.0000
+keys: x<>y => -1.7321
+keys: 1 ENTER ENTER 2 GSB 0 => 0.0000
+keys: E => 0.0000
+keys: GSB 1 => 0.8776
+keys: x<>y => -0.4794
+keys: 3 ENTER 2 GSB 4 => 9.1545
+keys: x<>y => -4.1689

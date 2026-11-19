@@ -1,0 +1,9 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 188 (PDF page 190): the instruction table (A displays MAX, B displays -N); the book has no worked example for Nim, so after the instruction table's A and B the script plays the moves of steps 5 and 6: a positive display after your move (the HP-11C moves next), a negative one after its move; the numbers are the program's, they leave a total of 1 mod (MAX+1) as the strategy requires (f USER = f #45)
+keys: f #45
+keys: 3 A => 3.0000
+keys: 15 B => -15.
+keys: 1 R/S => 14.
+keys: R/S => -13.
+keys: 2 R/S => 11.
+keys: R/S => -9.

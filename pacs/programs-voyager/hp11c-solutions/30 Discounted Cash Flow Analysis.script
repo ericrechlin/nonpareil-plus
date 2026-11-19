@@ -1,0 +1,22 @@
+model: 11c
+source: HP-11C Solutions Handbook, book pages 157-159 (PDF pages 159-161): Example 1, the $70,000 property at 13.75%, and Example 2, purchase versus lease of a photocopier at 15% (present values 4,250.71 and 4,391.32; the book prints no display after 0 A, 15 B, 533 D, 1375 D, 5 C; the values shown there are added so that each key waits for the previous one) (f USER = f #45; f FIX 2 = f 7 2)
+keys: f #45 f 7 2
+keys: 70000 CHS A
+keys: 13.75 B 14000 D => -57,692.31
+keys: 11000 D => -49,190.92
+keys: 3 C 10000 D => -31,172.57
+keys: 9100 D => -26,971.76
+keys: 2 C 9000 D => -20,108.39
+keys: E => 8.00
+keys: 4500 D => -18,696.99
+keys: 71000 D => 879.93
+keys: 0 A => 0.00
+keys: 15 B => 15.00
+keys: 533 D => 463.48
+keys: 948 D => 1,180.30
+keys: 1375 D => 2,084.39
+keys: 1815 D => 3,122.12
+keys: 2270 D => 4,250.71
+keys: 0 A => 0.00
+keys: 5 C => 5.00
+keys: 1310 D => 4,391.32

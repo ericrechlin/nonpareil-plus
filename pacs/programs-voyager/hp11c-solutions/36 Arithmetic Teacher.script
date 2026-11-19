@@ -1,0 +1,17 @@
+model: 11c
+source: HP-11C Solutions Handbook, book pages 187-188 (PDF pages 189-190): Example, MAX = 10, s = 0.2, then the division path (D) on the same sequence of problems (f USER = f #45); the program sets FIX 2 itself
+keys: f #45
+keys: 10 A => 10.00
+keys: . 2 R/S => 9.03
+keys: 12 R/S => 5.05
+keys: 0 B => 4.00
+keys: 0 C => 3.05
+keys: 7 R/S => -3.05
+keys: 8 R/S => 1.04
+# The division path (D): the book's example does not use it. On the same seed the first problems are 9.03, 5.05, 4.00 (as above); a wrong quotient restates the problem with a minus sign, a right one brings the next problem.
+keys: 10 A => 10.00
+keys: . 2 R/S => 9.03
+keys: 4 D => -9.03
+keys: 3 D => 5.05
+keys: 5 D => -5.05
+keys: 1 D => 4.00
