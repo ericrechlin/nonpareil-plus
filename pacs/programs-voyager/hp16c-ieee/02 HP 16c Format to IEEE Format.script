@@ -1,0 +1,14 @@
+model: 16c
+source: HP 16c Collector's Edition Owner's Handbook, book page 119 (PDF page 123): Examples (STATUS: 2-32-0000)
+# The book's STATUS line: 2's complement, word size 32, flags clear. Set the word size first (DEC 32 f WSIZE, keycode 42 44).
+# EEX on the 16c is the gold legend of the CHS key: f EEX = f #49.
+keys: DEC 3 2 f #44
+keys: f #45 .
+keys: 8 f #49 7 2 => 8 72
+keys: GSB A => 7F800000 h
+keys: f #45 .
+keys: 1 . 4 0 4 f #49 4 5 CHS => 1.404 -45
+keys: GSB A => 1 h
+keys: f #45 .
+keys: 3 . 1 4 1 5 9 2 6 5 4 => 3.141592654
+keys: GSB A => 40490Fdb h

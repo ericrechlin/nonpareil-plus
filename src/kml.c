@@ -26,8 +26,15 @@ MA 02111, USA.
 #include <string.h>
 #include <unistd.h>
 
+#ifndef NP_NATIVE
 #include <gsf/gsf-infile.h>
+#else
+typedef void GsfInfile;
+typedef void GsfInput;
+#endif
+#ifndef NP_NATIVE
 #include <gsf/gsf-input.h>
+#endif
 
 #include "util.h"
 #include "display.h"
@@ -47,6 +54,7 @@ char kml_linebuf [KML_LINEBUF_SIZE];
 void yyerror (char *fmt, ...)
 {
   va_list ap;
+  kml_errors++;
 
   fprintf (stderr, "%d: ", kml_lineno);
 
@@ -82,6 +90,7 @@ int kml_yyinput (char *buf, size_t max_size)
   unsigned char const * rp;
   size_t r;
 
+#ifndef NP_NATIVE
   if (kml_gsfinput)
     {
       size = gsf_input_remaining (kml_gsfinput);
@@ -97,6 +106,7 @@ int kml_yyinput (char *buf, size_t max_size)
 	return 0;
     }
   else
+#endif
     {
       // not very efficient
       r = fread (buf, 1, max_size, yyin);
@@ -116,21 +126,36 @@ kml_t *read_kml_file (char *fn)
   if (! yyin)
     return (NULL);
  
+  // Prepared skins are small. Bound parser allocations before tokenization.
+  if (fseek(yyin,0,SEEK_END) || ftell(yyin)<0 || ftell(yyin)>1024*1024) {
+    fclose(yyin); yyin=NULL; return NULL;
+  }
+  rewind(yyin);
   kml = alloc (sizeof (kml_t));
 
   yy_kml = kml;
 
   kml_lineno = 1;
-
-  yyparse ();
-  
-  fclose (yyin);
-  yyin = NULL;
-
-  return (kml);
+  kml_tokenpos = 0;
+  kml_errors = 0;
+  kml_linebuf[0] = 0;
+  yyrestart(yyin);
+  int result=yyparse();
+  if(ferror(yyin))result=1;
+  fclose(yyin);
+  yyin=NULL;
+  yylex_destroy();
+  yy_kml=NULL;
+  if(result || kml_errors) { free_kml(kml); return NULL; }
+  /* Nonpareil 0.78/0.79: "segment 'a' scaled" takes its pixels from the
+     skin's own image. */
+  if(kml->segment_scaled && !kml->segment_image_fn && kml->image_fn)
+    kml->segment_image_fn=strdup(kml->image_fn);
+  return kml;
 }
 
 
+#ifndef NP_NATIVE
 kml_t *read_kml_file_from_gsfinfile (GsfInfile *nui, char *fn)
 {
   kml_t *kml;
@@ -158,6 +183,7 @@ kml_t *read_kml_file_from_gsfinfile (GsfInfile *nui, char *fn)
 
   return (kml);
 }
+#endif
 
 void kml_include (char *fn UNUSED)
 {
@@ -165,19 +191,25 @@ void kml_include (char *fn UNUSED)
 }
 
 
-static void free_kml_command_list (kml_command_list_t *list)
+void free_kml_command_list (kml_command_list_t *list)
 {
-  while (list)
-    {
-      kml_command_list_t *next = list->next;
-      if (list->then_part)
-	free_kml_command_list (list->then_part);
-      if (list->else_part)
-	free_kml_command_list (list->then_part);
-      free (list);
-      list = next;
+  // Flatten child lists in place: malformed deeply nested conditionals must
+  // not overflow the C stack during parser error cleanup.
+  while (list) {
+    kml_command_list_t *child=list->then_part ? list->then_part : list->else_part;
+    if(child) {
+      if(list->then_part)list->then_part=NULL; else list->else_part=NULL;
+      kml_command_list_t *tail=child;
+      while(tail->next)tail=tail->next;
+      tail->next=list;
+      list=child;
+    } else {
+      kml_command_list_t *next=list->next;
+      free(list);list=next;
     }
+  }
 }
+
 
 void free_kml (kml_t *kml)
 {
@@ -186,9 +218,18 @@ void free_kml (kml_t *kml)
 
   /* ISO/IEC 9899 paragraph 7.20.3.2 says free(NULL) has no effect. */
   free (kml->title);
+  free (kml->label);
   free (kml->author);
   free (kml->model);
+  free (kml->hardware);
+  free (kml->rom_fn);
   free (kml->image_fn);
+  free (kml->image_cr);
+  free (kml->default_overlay_image_fn);
+  free (kml->face_fn);
+  free (kml->face_alt_fn);
+  free (kml->segment_image_fn);
+  free (kml->annunciator_image_fn);
 
   for (i = 0; i < KML_MAX_GLOBAL_COLOR; i++)
     free (kml->global_color [i]);
@@ -197,7 +238,7 @@ void free_kml (kml_t *kml)
     free (kml->display_color [i]);
 
   for (i = 0; i < KML_MAX_SEGMENT; i++)
-    free (kml->segment [KML_MAX_SEGMENT]);
+    free (kml->segment [i]);
 
   for (i = 0; i < KML_MAX_ANNUNCIATOR; i++)
     free (kml->annunciator [i]);
@@ -207,6 +248,7 @@ void free_kml (kml_t *kml)
       {
 	free_kml_command_list (kml->button [i]->onup);
 	free_kml_command_list (kml->button [i]->ondown);
+	free (kml->button [i]->image_fn);
 	free (kml->button [i]);
       }
 
@@ -216,6 +258,14 @@ void free_kml (kml_t *kml)
       free_kml_command_list (scancode->commands);
       free (scancode);
     }
+  for(i=0;i<KML_MAX_SWITCH;i++) if(kml->kswitch[i]) {
+    for(int j=0;j<KML_MAX_SWITCH_POSITION;j++) if(kml->kswitch[i]->position[j]) {
+      kml_switch_position_t *p=kml->kswitch[i]->position[j];
+      free(p->image_fn);free_kml_command_list(p->onselect);free_kml_command_list(p->ondeselect);free(p);
+    }
+    free(kml->kswitch[i]);
+  }
+  free (kml);
 }
 
 
@@ -242,8 +292,10 @@ static void print_kml_global (FILE *f, kml_t *kml)
 {
   fprintf (f, "global\n");
   print_kml_string (f, "title",        kml->title);
+  print_kml_string (f, "label",        kml->label);
   print_kml_string (f, "author",       kml->author);
   print_kml_string (f, "model",        kml->model);
+  if(kml->orientation) print_kml_string(f,"orientation",kml->orientation==KML_ORIENTATION_HORIZONTAL?"horizontal":"vertical");
   print_kml_string (f, "image",        kml->image_fn);
   if (kml->has_transparency)
     fprintf (f, "\ttransparency %d\n", kml->transparency_threshold);
@@ -340,6 +392,7 @@ void print_kml (FILE *f, kml_t *kml)
   kml_scancode_t *scancode;
 
   print_kml_global (f, kml);
+  if(kml->has_paper) fprintf(f,"paper offset %d %d size %d %d end\n",kml->paper_offset.x,kml->paper_offset.y,kml->paper_size.width,kml->paper_size.height);
   for (i = 0; i < KML_MAX_ANNUNCIATOR; i++)
     if (kml->annunciator [i])
       print_kml_annunciator (f, kml, i);
@@ -367,6 +420,8 @@ void rescale_kml_file (kml_t *kml, int factor) {
 
   rescale_kml_offset(&kml->background_offset, factor);
   rescale_kml_size(&kml->background_size, factor);
+  rescale_kml_offset(&kml->paper_offset, factor);
+  rescale_kml_size(&kml->paper_size, factor);
 
   rescale_kml_size(&kml->display_size, factor);
   rescale_kml_offset(&kml->display_offset, factor);

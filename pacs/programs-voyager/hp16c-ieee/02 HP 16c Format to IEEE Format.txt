@@ -1,0 +1,78 @@
+model: 16c
+title: Conversion from HP 16c Format to IEEE Format
+source: HP 16c Collector's Edition Owner's Handbook, Edition 2, November 2025, Appendix D (Programs for Format Conversion), book pages 118-119 (PDF pages 122-123); https://literature.hpcalc.org/official/hp16c-ce-oh-en.pdf (SHA-256 51d32ee22863d07c80c21ad8b7599287baf4822ca9f6be5138d5b85fb1ad0780)
+# Keycodes as printed in the book's Display columns; the hex digit keys B and D, which the book prints as b and d, are written B and D.
+001  43,22,A
+002  42 2
+003  23
+004  43,5,4
+005  43,5,5
+006  43 49
+007  43 21
+008  9
+009  d
+010  40
+011  34
+012  43,5,0
+013  43 2
+014  43,4,0
+015  43 8
+016  34
+017  43 2
+018  22 9
+019  1
+020  40
+021  43,22,6
+022  44 32
+023  33
+024  2
+025  0
+026  42 44
+027  8
+028  0
+029  40
+030  1
+031  8
+032  42 7
+033  42 20
+034  43,6,4
+035  43 24
+036  42 A
+037  45 32
+038  F
+039  F
+040  43 3
+041  22 7
+042  34
+043  33
+044  33
+045  43 35
+046  43 33
+047  43 33
+048  43,4,5
+049  43,22,7
+050  33
+051  42 40
+052  43,6,0
+053  21 8
+054  9
+055  42 F
+056  43,5,4
+057  43 21
+058  43,22,8
+059  8
+060  42 4
+061  43 21
+062  43,22,9
+063  43 8
+064  3
+065  0
+066  43 1
+067  34
+068  33
+069  0
+070  34
+071  42 4
+072  10
+073  0
+074  22 6
