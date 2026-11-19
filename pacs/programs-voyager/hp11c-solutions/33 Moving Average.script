@@ -1,0 +1,12 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 176 (PDF page 178): Example 1, six-period moving average of monthly sales (f USER = f #45); the program sets FIX 2 itself
+keys: f #45
+keys: 6 A => 6.00
+keys: 125 B => 1.00
+keys: 183 B => 2.00
+keys: 207 B => 3.00
+keys: C => 171.67
+keys: 222 B => 4.00
+keys: 198 B => 5.00
+keys: 240 B => 195.83
+keys: 225 B => 212.50

@@ -1,0 +1,19 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 74 (PDF page 76): Example, three treatments (f USER = f #45; f FIX 2 = f 7 2)
+keys: f #45 f 7 2
+keys: A 10 Σ+ => 1.00
+keys: 8 Σ+ => 2.00
+keys: 5 Σ+ 12 Σ+ 14 Σ+
+keys: 11 Σ+ => 6.00
+keys: B => 60.00
+keys: 6 Σ+ => 1.00
+keys: 9 Σ+ 8 Σ+
+keys: 13 Σ+ => 4.00
+keys: B => 36.00
+keys: 14 Σ+ => 1.00
+keys: 13 Σ+ 10 Σ+ 17 Σ+
+keys: 16 Σ+ => 5.00
+keys: B => 70.00
+keys: C => 3.79
+keys: R/S => 2.00
+keys: R/S => 12.00

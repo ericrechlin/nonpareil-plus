@@ -1,0 +1,12 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 132 (PDF page 134): Example, maximum cyclic load for syp = 70,000, se = 25,000, K = 1.25, FS = 2.0, minimum load 2,000, area 0.5 (f USER = f #45; f FIX 2 = f 7 2)
+keys: f #45 f 7 2
+keys: 70000 ENTER => 70,000.00
+keys: 25000 ENTER => 25,000.00
+keys: 1.25 ENTER => 1.25
+keys: 2 A => 70,000.00
+keys: 2000 C => 2,000.00
+keys: . 5 D => 0.50
+keys: B
+wait: 2
+keys: R/S => 8,888.89

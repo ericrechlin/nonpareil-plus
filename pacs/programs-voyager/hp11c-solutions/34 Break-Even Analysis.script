@@ -1,0 +1,12 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 180 (PDF page 182): Example, the Delux Publishing Company magazine (f USER = f #45; f FIX 2 = f 7 2)
+keys: f #45 f 7 2
+keys: . 4 ENTER . 5 ENTER
+keys: EEX 6 A => 10,000,000.00
+keys: R/S => 5,000,000.00
+keys: 125 EEX 5 B => 250,000.00
+keys: R/S => 0.20
+keys: 2 EEX 7 C => 3,000,000.00
+keys: R/S => 0.75
+keys: 5 EEX 6 D => 60,000,000.00
+keys: R/S => 30,000,000.00

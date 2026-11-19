@@ -1,0 +1,7 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 61 (PDF page 63): Example, I(2.201, 11) and I(2.75, 30) (f USER = f #45; f FIX 2 = f 7 2)
+keys: f #45 f 7 2
+keys: 2.201 ENTER => 2.20
+keys: 11 A => 0.95
+keys: 2.75 ENTER => 2.75
+keys: 30 A => 0.99

@@ -1,0 +1,11 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 65 (PDF page 67): Examples 1 and 2, Q(4.21) with v1 = 7, v2 = 6 and Q(2.25) with v1 = 4, v2 = 20 (f USER = f #45; f FIX 2 = f 7 2)
+keys: f #45 f 7 2
+keys: 7 A => 7.00
+keys: 6 B => 6.00
+keys: 4.21 C => 0.17
+keys: E => 0.05
+keys: 4 A => 4.00
+keys: 20 B => 20.00
+keys: 2.25 C => 0.69
+keys: D => 0.10

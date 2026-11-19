@@ -1,0 +1,5 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 154 (PDF page 156): Example, $2500 car loan for 36 months at $86.67 a month (f USER = f #45; f FIX 2 = f 7 2)
+keys: f #45 f 7 2
+keys: 36 ENTER 2500 ENTER 86.67 CHS A => 1.25
+keys: 12 * => 15.01

@@ -1,0 +1,23 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 172 (PDF page 174): Example, $375,000 book value, $30,000 salvage, 40 years: straight-line then declining-balance (factor 1.5) schedules; and the sum-of-the-years-digits part (page 173) (f USER = f #45; f FIX 2 = f 7 2)
+keys: f #45 f 7 2
+keys: 40 ENTER 30000 ENTER 375000 ENTER 1 A => 40.00
+keys: 1 R/S => 8,625.00
+keys: R/S => 336,375.00
+keys: R/S => 366,375.00
+keys: 15 C => 8,625.00
+keys: R/S => 215,625.00
+keys: R/S => 245,625.00
+keys: 1.5 STO 4
+keys: 1 C => 14,062.50
+keys: R/S => 330,937.50
+keys: R/S => 360,937.50
+keys: 15 C => 8,235.18
+keys: R/S => 181,369.51
+keys: R/S => 211,369.51
+keys: 40 ENTER 30000 ENTER 375000 ENTER 1 B => 16,829.27
+keys: R/S => 328,170.73
+keys: R/S => 358,170.73
+keys: 15 C => 10,939.02
+keys: R/S => 136,737.80
+keys: R/S => 166,737.80

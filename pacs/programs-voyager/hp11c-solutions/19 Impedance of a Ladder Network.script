@@ -1,0 +1,11 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 95 (PDF page 97): Example, f = 4 MHz, ladder of 796 pF, 2.56 uH, 2400 pF and 50 ohms (f USER = f #45; g DEG = g 7; f FIX 4 = f 7 4)
+keys: f #45 g 7 f 7 4
+keys: 4 EEX 6 A => 25,132,741.23
+keys: 50 C => 50.0000
+keys: 2400 EEX CHS 12 E => 15.7362
+keys: x<>y => -71.6559
+keys: 2.56 EEX CHS 6 B D => 49.6509
+keys: x<>y => 84.2754
+keys: 796 EEX CHS 12 E => 497.6942
+keys: x<>y => 0.9840

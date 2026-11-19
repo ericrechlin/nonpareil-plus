@@ -1,0 +1,23 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 78 (PDF page 80): Example, two tests in a class, with the book's erroneous entry (5 ENTER B) corrected by 5 ENTER C (f USER = f #45; f FIX 2 = f 7 2)
+keys: f #45 f 7 2
+keys: A
+keys: 6 ENTER 7 B => 1.00
+keys: 14 ENTER 11 B => 2.00
+keys: 3 ENTER 4 B => 3.00
+keys: 1 ENTER 2 B => 4.00
+keys: 11 ENTER 8 B => 5.00
+keys: 5 ENTER B => 6.00
+keys: 5 ENTER C => 5.00
+keys: 15 ENTER B => 6.00
+keys: 4 ENTER 1 B => 7.00
+keys: 2 ENTER 9 B => 8.00
+keys: 9 ENTER 6 B => 9.00
+keys: 10 ENTER B => 10.00
+keys: 5 ENTER B => 11.00
+keys: 8 ENTER 13 B => 12.00
+keys: 13 ENTER 12 B => 13.00
+keys: 7 ENTER 3 B => 14.00
+keys: 12 ENTER 14 B => 15.00
+keys: D => 0.76
+keys: R/S => 2.85

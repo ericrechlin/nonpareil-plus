@@ -1,0 +1,21 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 127 (PDF page 129): Examples 1 and 2 (f USER = f #45; f FIX 4 = f 7 4; STO I / RCL I = STO #25 / RCL #25)
+keys: f #45 f 7 4
+keys: 264 STO 1
+keys: 35 ENTER 5280 * 3600 / STO #25 => 51.3333
+keys: 4 STO 0
+keys: 0 STO 2 STO 3
+keys: A
+wait: 3
+keys: RCL 3 => 7.3333
+keys: 5 STO 0
+keys: 0 STO 1 STO 2
+keys: A
+wait: 3
+keys: RCL 1 => 348.3333
+keys: 264 - => 84.3333
+keys: 125 ENTER 5280 * 3600 / STO 2 => 183.3333
+keys: 15 STO 3
+keys: 0 STO #25 STO 1 STO 0 A => 12.2222
+keys: RCL 1 => 1,120.3704
+keys: RCL 0 => 12.2222

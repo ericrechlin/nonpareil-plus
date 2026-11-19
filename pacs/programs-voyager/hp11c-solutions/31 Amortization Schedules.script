@@ -1,0 +1,41 @@
+model: 11c
+source: HP-11C Solutions Handbook, book pages 164-165 (PDF pages 166-167): Examples 1 (the $80,000 mortgage, periods 1-3 and 4-15) and 2 (the old $30,000 mortgage's schedule, periods 1-2 and 36) (f USER = f #45; f FIX 2 = f 7 2)
+keys: f #45 f 7 2
+keys: 1 A => 1.00
+keys: 3 A => 3.00
+keys: 16 ENTER 12 / R/S => 1.33
+keys: 1075.81 CHS R/S
+wait: 1
+keys: 80000 R/S
+wait: 1
+keys: B => -3,199.63
+keys: R/S => 79,972.20
+keys: 4 A => 4.00
+keys: 15 A => 15.00
+keys: B => -12,786.80
+keys: R/S => 79,849.28
+keys: 1 A => 1.00
+keys: 2 A => 2.00
+keys: 7 ENTER 12 / R/S
+wait: 1
+keys: 200 CHS R/S
+wait: 1
+keys: 30000 R/S
+wait: 1
+keys: C => 1.00
+keys: R/S => -175.00
+keys: R/S => -25.00
+keys: R/S => 29,975.00
+keys: R/S => -175.00
+keys: R/S => 2.00
+keys: R/S => -174.85
+keys: R/S => -25.15
+keys: R/S => 29,949.85
+keys: R/S => -349.85
+keys: 36 A => 36.00
+keys: A => 36.00
+keys: C => 36.00
+keys: R/S => -169.36
+keys: R/S => -30.64
+keys: R/S => 29,001.75
+keys: R/S => -6,201.75

@@ -1,0 +1,33 @@
+model: 11c
+title: Spearman's Rank Correlation Coefficient
+source: HP-11C Solutions Handbook, 00011-90009, April 1981, book pages 74-77 (PDF pages 76-79); https://literature.hpcalc.org/community/hp11c-sh-en.pdf (SHA-256 5d875a5cc97e436b30da804822d3304aa874d931a4859964560fcd882c15d4f0)
+001  42,21,11
+002  42 32
+003  43 32
+004  42,21,12
+005  30
+006  49
+007  43 32
+008  42,21,13
+009  30
+010  43 49
+011  43 32
+012  42,21,14
+013  1
+014  45 2
+015  6
+016  20
+017  45 0
+018  43 11
+019  1
+020  30
+021  45 0
+022  20
+023  10
+024  30
+025  31
+026  45 0
+027  1
+028  30
+029  11
+030  20

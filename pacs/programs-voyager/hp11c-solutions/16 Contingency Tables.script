@@ -1,0 +1,31 @@
+model: 11c
+source: HP-11C Solutions Handbook, book pages 83-85 (PDF pages 85-87): Example 1 (2 x 3 table, with the book's erroneous entry 6 ENTER 9 A corrected by 6 ENTER 9 B). Example 2 (the 3 x 4 table of pages 84-85, PDF pages 86-87, with the book's deliberately wrong column 3 entry 4 ENTER 49 ENTER 80 A corrected by the same entry with B, then 49 ENTER ENTER 80 A; no g SF 1, since the table has three rows). (f USER = f #45; f FIX 4 = f 7 4)
+keys: f #45 f 7 4
+keys: GSB 0 g 4 1 => 0.0000
+keys: 2 ENTER 3 A => 1.0000
+keys: 5 ENTER 8 A => 2.0000
+keys: 6 ENTER 9 A => 3.0000
+keys: R/S => 15.0000
+keys: 6 ENTER 9 B => 2.0000
+keys: R/S => -15.0000
+keys: 4 ENTER 7 A => 3.0000
+keys: C => 0.0221
+keys: R/S => 0.0276
+keys: D => 11.0000
+keys: R/S => 18.0000
+keys: E => 29.0000
+keys: GSB 0 => 0.0000
+keys: 36 ENTER 31 ENTER 58 A => 1.0000
+keys: 67 ENTER 60 ENTER 87 A => 2.0000
+keys: 4 ENTER 49 ENTER 80 A => 3.0000
+keys: R/S => 133.0000
+keys: 4 ENTER 49 ENTER 80 B => 2.0000
+keys: R/S => -133.0000
+keys: 49 ENTER ENTER 80 A => 3.0000
+keys: 58 ENTER 54 ENTER 68 A => 4.0000
+keys: C => 3.3574
+keys: R/S => 0.0692
+keys: D => 210.0000
+keys: R/S => 194.0000
+keys: R/S => 293.0000
+keys: E => 697.0000

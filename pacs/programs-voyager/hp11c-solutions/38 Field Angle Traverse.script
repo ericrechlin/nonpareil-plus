@@ -1,0 +1,24 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 194 (PDF page 196, the figure and keystrokes): Example, the four-sided traverse (f USER = f #45; g DEG = g 7); the program sets FIX 4 itself
+keys: f #45 g 7
+keys: 150 A
+keys: 400 R/S
+keys: 311.3955 R/S
+keys: 113.3455 R/S
+wait: 1
+keys: 177.966 R/S => 224.5150
+keys: R/S => 561.6150
+keys: 100.2455 CHS B
+wait: 1
+keys: 86.0139 ENTER 161.88 C => 356.5285
+keys: R/S => 468.5999
+keys: 87.3559 R/S
+wait: 1
+keys: 203.69 R/S => 232.3373
+keys: R/S => 307.1498
+keys: 100.4559 CHS B
+wait: 1
+keys: 124 R/S => 149.9048
+keys: R/S => 399.7829
+keys: D => 667.1471
+keys: R/S => 26,558.8326

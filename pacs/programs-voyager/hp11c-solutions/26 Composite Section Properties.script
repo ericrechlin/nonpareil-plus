@@ -1,0 +1,38 @@
+model: 11c
+source: HP-11C Solutions Handbook, book pages 139-141 (PDF pages 141-143): Example 1, the 3 x 5 rectangle and Example 2, the three-section beam of book pages 140-141 (PDF pages 142-143; g DEG = g 7) (f USER = f #45; f FIX 2 = f 7 2; f CLEAR REG = f #34)
+keys: f #45 f 7 2 f #34
+keys: 2.5 ENTER 1.5 A => 2.50
+keys: 5 ENTER 3 B => 15.00
+keys: R/S => 15.00
+keys: R/S => 2.50
+keys: R/S => 1.50
+keys: R/S => 45.00
+keys: R/S => 125.00
+keys: R/S => 170.00
+keys: R/S => 11.25
+keys: R/S => 31.25
+keys: R/S => 0.00
+keys: R/S => 11.25
+keys: R/S => 31.25
+keys: f #34
+keys: g 7
+keys: 1 ENTER 6 A => 1.00
+keys: 2 ENTER 10 B => 20.00
+keys: 7 ENTER .5 A => 7.00
+keys: 14 ENTER 1 B => 14.00
+keys: 13.5 ENTER 8.5 A => 13.50
+keys: 1 ENTER 15 B => 15.00
+keys: R/S => 49.00
+keys: R/S => 6.54
+keys: R/S => 5.19
+keys: R/S => 2,256.33
+keys: R/S => 3,676.33
+keys: R/S => 5,932.67
+keys: RCL 0 => 1,890.25
+keys: R/S => 934.49
+keys: R/S => 1,580.00
+keys: RCL 2 => 225.61
+keys: R/S => -17.48
+keys: R/S => 863.46
+keys: R/S => 1,651.04
+keys: R/S => 2,514.49

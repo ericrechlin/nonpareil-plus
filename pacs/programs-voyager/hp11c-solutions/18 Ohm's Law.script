@@ -1,0 +1,18 @@
+model: 11c
+source: HP-11C Solutions Handbook, book pages 91-92 (PDF pages 93-94): Examples 1 (V = 43.2, I = 0.1) and 2 (V kept, R = 430) (f USER = f #45; f FIX 4 = f 7 4)
+keys: f #45 f 7 4
+keys: 43.2 A => 0.0000
+keys: . 1 B => 0.0000
+keys: C => 0.0000
+keys: D => 0.0000
+keys: E => 43.2000
+keys: R/S => 0.1000
+keys: R/S => 432.0000
+keys: R/S => 4.3200
+keys: 0 B => 0.0000
+keys: 430 C => 0.0000
+keys: D => 0.0000
+keys: E => 43.2000
+keys: R/S => 0.1005
+keys: R/S => 430.0000
+keys: R/S => 4.3401

@@ -1,0 +1,31 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 70 (PDF page 72): Example 1 (ungrouped data) and Example 2 (grouped data) (f USER = f #45; f FIX 4 = f 7 4)
+# The book prints the counter i as 1.000 ... 9.000 (three decimals); in FIX 4 the calculator shows 1.0000 ... 9.0000: the checks expect that.
+keys: f #45 f 7 4
+keys: A
+keys: 2.1 B => 1.0000
+keys: 3.5 B => 2.0000
+keys: 4.2 B => 3.0000
+keys: 6.5 B => 4.0000
+keys: 4.1 B => 5.0000
+keys: 3.6 B => 6.0000
+keys: 5.3 B => 7.0000
+keys: 3.7 B => 8.0000
+keys: 4.9 B => 9.0000
+keys: D => 4.2111
+keys: R/S => 1.3899
+keys: R/S => 0.3864
+keys: R/S => 5.4894
+keys: E => 0.2358
+keys: R/S => 2.8417
+keys: A 3 ENTER 4 C => 1.0000
+keys: 2 ENTER 5 C => 2.0000
+keys: 4 ENTER 3 C => 3.0000
+keys: 6 ENTER 2 C => 4.0000
+keys: 1 ENTER 1 C => 5.0000
+keys: D => 3.1333
+keys: R/S => 1.9822
+keys: R/S => 2.1381
+keys: R/S => 11.0479
+keys: E => 0.7661
+keys: R/S => 2.8117

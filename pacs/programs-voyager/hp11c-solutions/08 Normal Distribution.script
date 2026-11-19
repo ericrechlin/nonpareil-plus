@@ -1,0 +1,14 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 51 (PDF page 53): Example, f(x) and Q(x) for x = 1.18 and x = -2.28 (f USER = f #45; f SCI 2 = f 8 2)
+keys: f #45 f 8 2
+# The book prints 2.31 -01 for 0.2316419 in SCI 2; the calculator rounds to 2.32 -01 (2.316419 rounds up): a misprint, the check expects 2.32.
+keys: 0.2316419 STO 3 => 2.32 -01
+keys: 1.330274429 STO 4 => 1.33 00
+keys: 1.821255978 CHS STO 5 => -1.82 00
+keys: 1.781477937 STO 6 => 1.78 00
+keys: 0.356563782 CHS STO 7 => -3.57 -01
+keys: 0.31938153 STO 8 => 3.19 -01
+keys: 1.18 A => 1.99 -01
+keys: B => 1.19 -01
+keys: 2.28 CHS A => 2.97 -02
+keys: B => 9.89 -01

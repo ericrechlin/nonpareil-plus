@@ -1,0 +1,13 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 100 (PDF page 102): Examples 1 to 4 (f USER = f #45; f FIX 2 = f 7 2)
+keys: f #45 f 7 2
+keys: 6 A => 2.00
+keys: 7 C => 0.45
+keys: B => 2.61
+keys: GSB 1 => 8.35
+keys: 50 GSB 4 => 50.00
+keys: 37 ENTER 62 E => 70.19
+keys: R/S => 0.35
+keys: 72 GSB 4 => 72.00
+keys: 7 ENTER . 5 D => 9.23
+keys: R/S => 212.50

@@ -1,0 +1,17 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 88 (PDF page 90): Examples 1 and 2 (f USER = f #45; f FIX 4 = f 7 4). Thousands commas as the book and the calculator print them.
+keys: f #45 f 7 4
+keys: . 1 EEX CHS 3 B => 0.0000
+keys: . 2 EEX CHS 6 C => 0.0000
+keys: A => 0.0000
+keys: D => 22.3607
+keys: R/S => 35,588.1272
+keys: R/S => 0.0001
+keys: R/S => 2.0000 -07
+keys: 100 A => 0.0000
+keys: B => 0.0000
+keys: . 1 EEX CHS 6 C => 0.0000
+keys: D => 15,915.4943
+keys: R/S => 100.0000
+keys: R/S => 25.3303
+keys: R/S => 1.0000 -07

@@ -1,0 +1,11 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 57 (PDF page 59): Examples 1 and 2 (f USER = f #45; f SCI 2 = f 8 2)
+keys: f #45 f 8 2
+keys: 20 A => 3.63 05
+keys: 9.6 B => 1.53 -02
+keys: C => 2.51 -02
+keys: 15 B => 5.72 -02
+keys: C => 2.24 -01
+keys: 3 A => 8.86 -01
+keys: 7.82 B => 2.24 -02
+keys: C => 9.50 -01

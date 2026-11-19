@@ -1,0 +1,14 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 111 (PDF page 113): Example, water in a 3 m x 20 tube heat exchanger (f USER = f #45; f ENG 2 = f 9 2; RCL I = RCL #25; f 1/x = f #15; g x^2 = g #11)
+keys: f #45 f 9 2
+keys: 9.3 EEX CHS 7 STO 0 => 930. -09
+keys: EEX 3 STO 1 => 1.00 03
+keys: 3 EEX CHS 4 STO 2 => 300. -06
+keys: 60 ENTER 2 * STO 3 => 120. 00
+keys: 2.54 EEX CHS 2 STO 4 => 25.4 -03
+keys: 16 ENTER 2 / STO 5 => 8.00 00
+keys: 3.05 STO 6 => 3.05 00
+keys: 1.737 STO 8 => 1.74 00
+keys: A => 522. 03
+keys: RCL #25 => 83.3 03
+keys: RCL 9 f #15 g #11 => 10.2 -03
