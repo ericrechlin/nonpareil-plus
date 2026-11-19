@@ -1,0 +1,53 @@
+model: 12c
+title: Seasonal Variation Factors Based on Centered Moving Averages (monthly)
+source: HP-12C Solutions Handbook (00012-90009 Rev. F, July 1987), book pages 76-78 (PDF pages 78-80); https://literature.hpcalc.org/community/hp12c-sh-en.pdf (SHA-256 9a3ea0da3c3c34c395b595da5918ee6c44df6b59021b087a709ce3665aa61cca)
+# Note: 49 steps as printed on book pages 77-78 (the step after 38, STO .2, is 39 = 2, then / + RCL 0 /). An earlier transcription carried an extra step 39 (+) that shifted steps 39-49 by one. The book prints no worked example for this listing (only the keystroke instructions).
+01  45 1
+02  2
+03  10
+04  45 2
+05  44 1
+06  40
+07  45 3
+08  44 2
+09  40
+10  45 4
+11  44 3
+12  40
+13  45 5
+14  44 4
+15  40
+16  45 6
+17  44 5
+18  40
+19  45 7
+20  44 6
+21  40
+22  45 8
+23  44 7
+24  40
+25  45 9
+26  44 8
+27  40
+28  45 48 0
+29  44 9
+30  40
+31  45 48 1
+32  44 48 0
+33  40
+34  45 48 2
+35  44 48 1
+36  40
+37  45 48 3
+38  44 48 2
+39  2
+40  10
+41  40
+42  45 0
+43  10
+44  31
+45  45 6
+46  23
+47  31
+48  44 48 3
+49  43 33 01

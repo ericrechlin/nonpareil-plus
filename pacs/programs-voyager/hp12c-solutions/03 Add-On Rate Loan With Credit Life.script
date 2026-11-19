@@ -1,0 +1,16 @@
+model: 12c
+source: HP-12C Solutions Handbook, book pages 27 and 29 (PDF pages 29 and 31): the keystroke procedure for the add-on rate of an 18-month 14% APR loan, then the program's Example 1 ($3100 over 36 months at 6.75%, credit life 1%)
+keys: f #35  => 0.00
+keys: 18 n 14 g #12  => 1.17
+keys: 100 PV PMT  => -6.19
+keys: RCL PV RCL n ÷ + CHS
+keys: 12 ×  => 7.63
+keys: f #34
+keys: 36 STO 0  => 36.00
+keys: 6.75 STO 1  => 6.75
+keys: 1 STO 2  => 1.00
+keys: 3100 STO 3  => 3,100.00
+keys: R/S  => -107.42
+keys: R/S  => 116.02
+keys: R/S  => -651.10
+keys: R/S  => 12.39

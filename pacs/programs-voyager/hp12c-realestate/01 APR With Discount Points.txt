@@ -1,0 +1,20 @@
+model: 12c
+title: Annual Percentage Rate of a Loan With Discount Points
+source: HP-12C Real Estate Applications Handbook (00012-90015 Rev. B, March 1984), book pages 22-24 (PDF pages 24-26); https://literature.hpcalc.org/community/hp12c-realestate-en.pdf (SHA-256 464e7448b2197bb041b397ff0153fc02b513d93ac26399f3e2ab4b228c09a4c4)
+01  43 11
+02  45 1
+03  43 12
+04  45 2
+05  13
+06  45 3
+07  14
+08  15
+09  45 13
+10  45 4
+11  25
+12  30
+13  13
+14  12
+15  1
+16  2
+17  20

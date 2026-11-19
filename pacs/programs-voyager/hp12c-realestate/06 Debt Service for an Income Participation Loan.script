@@ -1,0 +1,17 @@
+model: 12c
+source: HP-12C Real Estate Applications Handbook, book page 45 (PDF page 47): Example - $60,000 minimum debt service plus 20% of income over $75,000; income $65,000 growing 10%/year
+keys: 60000 STO 0  => 60,000.00
+keys: 65000 STO 1  => 65,000.00
+keys: 75000 STO 2  => 75,000.00
+keys: 20 STO 3  => 20.00
+keys: 10 STO 4  => 10.00
+keys: R/S  => 0.00
+keys: R/S  => 60,000.00
+keys: R/S  => 0.00
+keys: R/S  => 60,000.00
+keys: R/S  => 730.00
+keys: R/S  => 60,730.00
+keys: R/S  => 2,303.00
+keys: R/S  => 62,303.00
+keys: R/S  => 4,033.30
+keys: R/S  => 64,033.30

@@ -1,0 +1,30 @@
+model: 12c
+title: Present Value of an Increasing Annuity
+source: HP-12C Real Estate Applications Handbook (00012-90015 Rev. B, March 1984), book pages 73-76 (PDF pages 75-78); https://literature.hpcalc.org/community/hp12c-realestate-en.pdf (SHA-256 464e7448b2197bb041b397ff0153fc02b513d93ac26399f3e2ab4b228c09a4c4)
+01  42 34
+02  1
+03  45 0
+04  25
+05  40
+06  45 2
+07  21
+08  1
+09  45 1
+10  25
+11  40
+12  24
+13  12
+14  45 3
+15  45 2
+16  10
+17  11
+18  45 4
+19  14
+20  15
+21  42 34
+22  14
+23  45 0
+24  12
+25  45 2
+26  11
+27  13

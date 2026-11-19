@@ -1,0 +1,10 @@
+model: 12c
+source: HP-12C Real Estate Applications Handbook, book page 24 (PDF page 26): Example - $100,000 loan, payments of $1,280.83 at 15% nominal, 3 points, payback after 3 years / 10 years, then 4 points
+keys: 15 STO 1  => 15.00
+keys: 100000 STO 2  => 100,000.00
+keys: 1280.83 CHS STO 3  => -1,280.83
+keys: 3 STO 4  => 3.00
+keys: 3 R/S  => 16.28
+keys: 10 R/S  => 15.61
+keys: 4 STO 4  => 4.00
+keys: 3 R/S  => 16.71

@@ -1,0 +1,9 @@
+model: 12c
+source: HP-12C Real Estate Applications Handbook, Appendix A, book page 97 (PDF page 99): Example - $75,000 loan at 16% with payments of $1,125, end-of-period mode
+keys: f #34
+keys: 16 g #12  => 1.33
+keys: 75000 PV  => 75,000.00
+keys: 1125 CHS PMT  => -1,125.00
+keys: 0 STO 0  => 0.00
+keys: R/S  => 165.89
+keys: f 9  => 165.8880344

@@ -1,0 +1,12 @@
+model: 12c
+source: HP-12C Real Estate Applications Handbook, book page 51 (PDF page 53): Example - 10-year holding period, 15% equity yield, 25% increase in value, 75% loan-to-value at 12% for 25 years
+keys: 10 STO 1  => 10.00
+keys: 15 STO 2  => 15.00
+keys: 25 STO 3  => 25.00
+keys: 75 STO 4  => 75.00
+keys: 12 STO 5  => 12.00
+keys: 25 STO 6  => 25.00
+keys: f 6  => 25.000000
+keys: R/S  => 0.029643
+keys: R/S  => 0.127767
+keys: R/S  => 0.115454

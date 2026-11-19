@@ -1,0 +1,71 @@
+model: 12c
+title: After-Tax Cash Flows
+source: HP-12C Solutions Handbook (00012-90009 Rev. F, July 1987), book pages 14-17 (PDF pages 16-19); https://literature.hpcalc.org/community/hp12c-sh-en.pdf (SHA-256 9a3ea0da3c3c34c395b595da5918ee6c44df6b59021b087a709ce3665aa61cca)
+# Note: steps 01-66 are as printed on book pages 15-16; an earlier transcription carried a stray first line (43 8) that shifted every step by one and lacked the printed step 67 (g GTO 09). Corrected from the page images.
+01  0
+02  11
+03  44 1
+04  45 7
+05  26
+06  2
+07  10
+08  44 7
+09  1
+10  44 40 1
+11  1
+12  2
+13  42 11
+14  44 0
+15  45 5
+16  11
+17  45 12
+18  45 6
+19  12
+20  33
+21  44 6
+22  33
+23  45 13
+24  45 4
+25  13
+26  33
+27  44 4
+28  33
+29  43 35
+30  43 33 36
+31  45 1
+32  42 25
+33  44 30 0
+34  0
+35  43 33 17
+36  11
+37  45 2
+38  45 8
+39  25
+40  44 40 2
+41  33
+42  45 48 0
+43  25
+44  30
+45  45 3
+46  45 9
+47  25
+48  44 40 3
+49  33
+50  30
+51  1
+52  45 7
+53  44 20 0
+54  30
+55  20
+56  45 14
+57  1
+58  2
+59  20
+60  40
+61  45 0
+62  30
+63  45 1
+64  43 31
+65  34
+66  31
+67  43 33 09

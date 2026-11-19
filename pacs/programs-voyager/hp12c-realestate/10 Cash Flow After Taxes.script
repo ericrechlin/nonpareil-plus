@@ -1,0 +1,15 @@
+model: 12c
+source: HP-12C Real Estate Applications Handbook, book pages 67-68 (PDF pages 69-70): Example - $420,000 improvement basis recovered over 15 years straight line, NOI $65,000 up 5%, 40% tax, $400,000 loan at 12% paying $4,114.45 monthly
+keys: 420000 ENTER 15 ÷ STO 1  => 28,000.00
+keys: 65000 STO 2  => 65,000.00
+keys: 5 STO 3  => 5.00
+keys: 40 STO 4  => 40.00
+keys: 12 g #12  => 1.00
+keys: 400000 PV  => 400,000.00
+keys: 4114.45 CHS PMT  => -4,114.45
+keys: R/S  => 19,995.36
+keys: R/S  => 21,871.72
+keys: R/S  => 23,836.26
+keys: R/S  => 25,892.63
+keys: R/S  => 28,044.64
+keys: RCL PV  => 390,652.96

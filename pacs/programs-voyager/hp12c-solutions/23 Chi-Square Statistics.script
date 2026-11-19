@@ -1,0 +1,27 @@
+model: 12c
+source: HP-12C Solutions Handbook, book pages 106-107 (PDF pages 108-109): Example 1 - 120 tosses of a die (observed 25, 17, 15, 23, 24, 16; expected 20 each), the keystroke procedure then the program; chi-square 5.00
+keys: f #35  => 0.00
+keys: 25 ENTER 20 STO 0 - ENTER × RCL 0 ÷ +  => 1.25
+keys: 17 ENTER 20 -
+keys: ENTER × RCL 0 ÷ +  => 1.70
+keys: 15 ENTER 20 -
+keys: ENTER × RCL 0 ÷ +  => 2.95
+keys: 23 ENTER 20 -
+keys: ENTER × RCL 0 ÷ +  => 3.40
+keys: 24 ENTER 20 -
+keys: ENTER × RCL 0 ÷ +  => 4.20
+keys: 16 ENTER 20 -
+keys: ENTER × RCL 0 ÷ +  => 5.00
+keys: f #35  => 0.00
+keys: 25 ENTER
+keys: 20 R/S  => 1.25
+keys: 17 ENTER
+keys: 20 R/S  => 1.70
+keys: 15 ENTER
+keys: 20 R/S  => 2.95
+keys: 23 ENTER
+keys: 20 R/S  => 3.40
+keys: 24 ENTER
+keys: 20 R/S  => 4.20
+keys: 16 ENTER
+keys: 20 R/S  => 5.00

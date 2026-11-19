@@ -1,0 +1,6 @@
+model: 12c
+source: HP-12C Solutions Handbook, book page 32 (PDF page 34): Example - 30-month loan, prepaid at payment 25, finance charge $180, payment $39.33
+keys: 30 ENTER  => 30.00
+keys: 25 ENTER  => 25.00
+keys: 180 R/S  => 5.81
+keys: 39.33 R/S  => 190.84

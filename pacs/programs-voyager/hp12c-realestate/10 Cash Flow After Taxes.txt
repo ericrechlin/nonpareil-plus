@@ -1,0 +1,26 @@
+model: 12c
+title: Cash Flow After Taxes (Quick Estimate)
+source: HP-12C Real Estate Applications Handbook (00012-90015 Rev. B, March 1984), book pages 65-68 (PDF pages 67-70); https://literature.hpcalc.org/community/hp12c-realestate-en.pdf (SHA-256 464e7448b2197bb041b397ff0153fc02b513d93ac26399f3e2ab4b228c09a4c4)
+01  1
+02  2
+03  42 11
+04  45 1
+05  30
+06  45 2
+07  40
+08  45 4
+09  25
+10  45 14
+11  1
+12  2
+13  20
+14  45 2
+15  40
+16  34
+17  30
+18  31
+19  45 2
+20  45 3
+21  25
+22  44 40 2
+23  43 33 01

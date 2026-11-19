@@ -1,0 +1,11 @@
+model: 12c
+source: HP-12C Solutions Handbook, book page 74 (PDF page 76): Example 2 - the sales data of example 1 (211570, 112550, 190060) with the 3-element listing
+keys: f #35
+keys: 3 STO 0  => 3.00
+keys: 211570 STO 1  => 211,570.00
+keys: 112550 STO 2  => 112,550.00
+keys: 190060 STO 3  => 190,060.00
+keys: g #33 0 0 R/S  => 171,393.33
+keys: 131760 R/S  => 144,790.00
+keys: 300500 R/S  => 207,440.00
+keys: 271120 R/S  => 234,460.00

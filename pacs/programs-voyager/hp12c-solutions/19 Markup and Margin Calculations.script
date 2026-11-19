@@ -1,0 +1,26 @@
+model: 12c
+source: HP-12C Solutions Handbook, book pages 89 and 91 (PDF pages 91 and 93): the keystroke Examples 1 and 2, then the program's example (item selling for $38.00 with a 30% margin; markup 42.86%; markup raised to 50%). A "R/S R/S" is two scripted presses with a wait between.
+keys: f #35  => 0.00
+keys: 160 ENTER  => 160.00
+keys: 1 ENTER 20
+keys: % - ÷  => 200.00
+keys: 20 ENTER ENTER  => 20.00
+keys: 1 x<>y % - ÷  => 25.00
+keys: 21 ENTER  => 21.00
+keys: 1 ENTER 50
+keys: % + ÷  => 14.00
+keys: 50 ENTER ENTER  => 50.00
+keys: 1 x<>y % + ÷  => 33.33
+keys: f #35  => 0.00
+keys: 38 ENTER  => 38.00
+keys: 30 g #33 03  => 30.00
+keys: R/S
+wait: 1
+keys: R/S  => 26.60
+keys: 30 ENTER g #33 03
+keys: R/S  => 42.86
+keys: 26.6 ENTER  => 26.60
+keys: 50 g #33 00
+keys: R/S
+wait: 1
+keys: R/S  => 39.90

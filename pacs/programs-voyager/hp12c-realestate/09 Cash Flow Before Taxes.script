@@ -1,0 +1,16 @@
+model: 12c
+source: HP-12C Real Estate Applications Handbook, book page 65 (PDF page 67): Example - GSRI $25,000 up 12%/yr, other income $1,000 flat, 4% vacancy, operating expenses $10,000 up 10%/yr, debt service $13,650
+keys: 25000 STO 0  => 25,000.00
+keys: 12 STO 1  => 12.00
+keys: 1000 STO 2  => 1,000.00
+keys: 0 STO 3  => 0.00
+keys: 4 STO 4  => 4.00
+keys: 10000 STO 5  => 10,000.00
+keys: 10 STO 6  => 10.00
+keys: 13650 STO 7  => 13,650.00
+keys: R/S  => 15,000.00
+keys: R/S  => 1,350.00
+keys: R/S  => 16,880.00
+keys: R/S  => 3,230.00
+keys: R/S  => 19,005.60
+keys: R/S  => 5,355.60

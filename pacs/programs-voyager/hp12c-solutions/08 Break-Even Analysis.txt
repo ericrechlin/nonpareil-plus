@@ -1,0 +1,26 @@
+model: 12c
+title: Break-Even Analysis
+source: HP-12C Solutions Handbook (00012-90009 Rev. F, July 1987), book pages 54-57 (PDF pages 56-59); https://literature.hpcalc.org/community/hp12c-sh-en.pdf (SHA-256 9a3ea0da3c3c34c395b595da5918ee6c44df6b59021b087a709ce3665aa61cca)
+01  45 3
+02  45 2
+03  30
+04  43 33 00
+05  45 4
+06  20
+07  45 1
+08  30
+09  43 33 00
+10  45 5
+11  45 1
+12  40
+13  34
+14  10
+15  43 33 00
+16  45 1
+17  45 5
+18  40
+19  45 4
+20  10
+21  45 2
+22  40
+23  43 33 00

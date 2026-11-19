@@ -1,0 +1,23 @@
+model: 12c
+source: HP-12C Solutions Handbook, book page 35 (PDF page 37): Example - $50,000 over 30 years at 12.5%, payments graduating 5% a year for the first 5 years
+keys: f #35  => 0.00
+keys: 30 n  => 30.00
+keys: 12.5 i  => 12.50
+keys: 50000 PV  => 50,000.00
+keys: 5 ENTER  => 5.00
+keys: 5 R/S  => 1.00
+keys: R/S  => -448.88
+keys: R/S  => -50,914.67
+keys: R/S  => 2.00
+keys: R/S  => -471.33
+keys: R/S  => -51,665.07
+keys: R/S  => 3.00
+keys: R/S  => -494.89
+keys: R/S  => -52,215.34
+keys: R/S  => 4.00
+keys: R/S  => -519.64
+keys: R/S  => -52,523.86
+keys: R/S  => 5.00
+keys: R/S  => -545.62
+keys: R/S  => -52,542.97
+keys: R/S  => -572.90

@@ -1,0 +1,20 @@
+model: 12c
+source: HP-12C Solutions Handbook, book pages 92-93 (PDF pages 94-95): the keystroke example (list $3.28, net $1.45, discounts 48% and 5%; the third discount rate 10.51%), then the program's example, with the new net price 1.66 for a $3.75 list price
+keys: f #35  => 0.00
+keys: 1 ENTER ENTER
+keys: STO 1  => 1.00
+keys: 48 % - STO × 1
+keys: R↓  => 1.00
+keys: 5 % - STO × 1
+keys: R↓  => 1.00
+keys: 1.45 ENTER
+keys: 3.28 RCL 1  => 0.49
+keys: × ÷ - 100 ×  => 10.51
+keys: f #35  => 0.00
+keys: 1 STO 1  => 1.00
+keys: 48 R/S  => 0.52
+keys: 5 R/S  => 0.95
+keys: 1.45 ENTER
+keys: 3.28 g #33 07 R/S  => 10.51
+keys: R/S  => 0.89
+keys: 3.75 RCL 1 ×  => 1.66

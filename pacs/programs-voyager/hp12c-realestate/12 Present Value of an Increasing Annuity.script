@@ -1,0 +1,9 @@
+model: 12c
+source: HP-12C Real Estate Applications Handbook, book page 75 (PDF page 77): Example 1 - $1,000 monthly, up 10% each year for 8 years, 15% annual return
+keys: 15 ENTER 12 ÷ STO 0  => 1.25
+keys: 10 STO 1  => 10.00
+keys: 12 STO 2  => 12.00
+keys: 8 ENTER 12 × STO 3  => 96.00
+keys: 1000 STO 4  => 1,000.00
+keys: R/S  => 73,990.43
+keys: RCL 0 % +  => 74,915.31

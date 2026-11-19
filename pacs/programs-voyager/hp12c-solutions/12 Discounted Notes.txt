@@ -1,0 +1,33 @@
+model: 12c
+title: Discounted Notes
+source: HP-12C Solutions Handbook (00012-90009 Rev. F, July 1987), book pages 67-69 (PDF pages 69-71); https://literature.hpcalc.org/community/hp12c-sh-en.pdf (SHA-256 9a3ea0da3c3c34c395b595da5918ee6c44df6b59021b087a709ce3665aa61cca)
+01  45 1
+02  45 2
+03  43 26
+04  45 3
+05  10
+06  45 5
+07  25
+08  1
+09  34
+10  30
+11  45 4
+12  20
+13  44 5
+14  31
+15  45 1
+16  45 2
+17  43 26
+18  45 3
+19  34
+20  10
+21  45 4
+22  45 5
+23  10
+24  1
+25  30
+26  20
+27  26
+28  2
+29  20
+30  43 33 00

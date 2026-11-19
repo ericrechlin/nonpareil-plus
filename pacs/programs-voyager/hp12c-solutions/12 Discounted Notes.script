@@ -1,0 +1,16 @@
+model: 12c
+source: HP-12C Solutions Handbook, book pages 69-70 (PDF pages 71-72): Examples 1 and 2 - settlement 10/08/1980, maturity 3/21/1981, 360-day basis, redemption 100, discount rate 7.8; then settlement 6/25/1980, maturity 9/10/1980, price 99.45, redemption 101.33
+keys: g 5
+keys: 10.081980 STO 1  => 10.08
+keys: 3.211981 STO 2  => 3.21
+keys: 360 STO 3  => 360.00
+keys: 100 STO 4  => 100.00
+keys: 7.8 STO 5  => 7.80
+keys: R/S  => 96.45
+keys: R/S  => 8.09
+keys: 6.251980 STO 1  => 6.25
+keys: 9.101980 STO 2  => 9.10
+keys: 360 STO 3  => 360.00
+keys: 101.33 STO 4  => 101.33
+keys: 99.45 STO 5  => 99.45
+keys: g #33 15 R/S  => 8.84

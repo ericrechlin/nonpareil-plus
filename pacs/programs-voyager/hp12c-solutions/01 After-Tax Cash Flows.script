@@ -1,0 +1,46 @@
+model: 12c
+source: HP-12C Solutions Handbook, book pages 17-19 (PDF pages 19-21): Example 1 (triplex $100,000, 30 years at 12.25%, 20% down) and Example 2 (office building, straight-line, via f P/R f SL at step 32)
+keys: f #35  => 0.00
+keys: 100000 ENTER 20 % - PV  => 80,000.00
+keys: 12.25 g #12  => 1.02
+keys: 30 g #11  => 360.00
+keys: PMT  => -838.32
+keys: 9900 STO 2  => 9,900.00
+keys: 3291.75 STO 3  => 3,291.75
+keys: 75000 STO 4  => 75,000.00
+keys: 20 STO 5  => 20.00
+keys: 125 STO 6  => 125.00
+keys: 35 STO 7  => 35.00
+keys: 6 STO 8  => 6.00
+keys: 2.5 STO 9  => 2.50
+keys: 5 STO . 0  => 5.00
+keys: R/S  => -1,020.88
+keys: R/S  => -822.59
+keys: R/S  => -598.85
+keys: R/S  => -348.94
+keys: R/S  => -72.16
+keys: R/S  => 232.35
+keys: R/S  => 565.48
+keys: R/S  => 928.23
+keys: R/S  => 1,321.62
+keys: R/S  => 1,746.81
+keys: f #35 g #33 00
+keys: 1050000 PV
+keys: 9173.81 CHS PMT
+keys: 9.5 g #12
+keys: 25 g #11
+keys: 175200 STO 2  => 175,200.00
+keys: 40296 STO 3  => 40,296.00
+keys: 1200000 STO 4  => 1,200,000.00
+keys: 35 STO 5  => 35.00
+keys: 50 STO 7  => 50.00
+keys: 3.5 STO 8  => 3.50
+keys: 1.6 STO 9  => 1.60
+keys: 7 STO . 0  => 7.00
+keys: g #33 31
+keys: f #31 f #23  # f SL: the book shows 32- 42 23
+keys: f #31 R/S  => 18,021.07
+keys: R/S  => 20,014.26
+keys: R/S  => 22,048.90
+keys: R/S  => 24,123.14
+keys: R/S  => 26,234.69

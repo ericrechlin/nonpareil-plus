@@ -1,0 +1,11 @@
+model: 12c
+source: HP-12C Real Estate Applications Handbook, book page 54 (PDF page 56): Example - 70% loan-to-value, 20-year amortization at 11.5%, 18% equity return; then 12% for 25 years
+keys: 70 STO 0  => 70.00
+keys: 20 STO 1  => 20.00
+keys: 11.5 STO 2  => 11.50
+keys: 18 STO 3  => 18.00
+keys: f 6  => 18.000000
+keys: R/S  => 0.143580
+keys: 12 STO 2  => 12.000000
+keys: 25 STO 1  => 25.000000
+keys: R/S  => 0.142471

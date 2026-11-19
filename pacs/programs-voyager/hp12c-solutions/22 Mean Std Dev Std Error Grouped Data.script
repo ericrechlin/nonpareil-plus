@@ -1,0 +1,10 @@
+model: 12c
+source: HP-12C Solutions Handbook, pages 103-104 (PDF pages 105-106): Example 1 - 266 one-bedroom rentals (54 at $190, 32 at $195, 88 at $200, 92 at $206), keyed through the listing: data pairs, then g GTO 05 R/S for the mean, R/S standard deviation, R/S standard error
+keys: f #35  => 0.00
+keys: 190 ENTER ENTER 54 R/S  => 1.00
+keys: 195 ENTER ENTER 32 R/S  => 2.00
+keys: 200 ENTER ENTER 88 R/S  => 3.00
+keys: 206 ENTER ENTER 92 R/S  => 4.00
+keys: g #33 05 R/S  => 199.44
+keys: R/S  => 5.97
+keys: R/S  => 0.37

@@ -1,0 +1,6 @@
+model: 12c
+title: The Accelerated Cost Recovery System (ACRS)
+source: HP-12C Real Estate Applications Handbook (00012-90015 Rev. B, March 1984), book pages 69-70 (PDF pages 71-72); https://literature.hpcalc.org/community/hp12c-realestate-en.pdf (SHA-256 464e7448b2197bb041b397ff0153fc02b513d93ac26399f3e2ab4b228c09a4c4)
+01  45 1
+02  25
+03  44 30 0

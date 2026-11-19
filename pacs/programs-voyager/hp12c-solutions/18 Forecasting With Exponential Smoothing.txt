@@ -1,0 +1,46 @@
+model: 12c
+title: Forecasting With Exponential Smoothing
+source: HP-12C Solutions Handbook (00012-90009 Rev. F, July 1987), book pages 83-85 (PDF pages 85-87); https://literature.hpcalc.org/community/hp12c-sh-en.pdf (SHA-256 9a3ea0da3c3c34c395b595da5918ee6c44df6b59021b087a709ce3665aa61cca)
+01  36
+02  36
+03  45 6
+04  30
+05  36
+06  20
+07  44 40 4
+08  43 36
+09  31
+10  33
+11  33
+12  45 0
+13  20
+14  45 2
+15  45 1
+16  20
+17  40
+18  45 2
+19  16
+20  34
+21  44 2
+22  40
+23  45 0
+24  20
+25  45 1
+26  45 3
+27  20
+28  40
+29  44 3
+30  45 1
+31  20
+32  45 0
+33  10
+34  45 2
+35  40
+36  44 5
+37  45 3
+38  45 0
+39  10
+40  45 2
+41  40
+42  44 6
+43  43 33 00

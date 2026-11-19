@@ -1,0 +1,29 @@
+model: 12c
+title: Interest Rebate - Rule of 78's
+source: HP-12C Solutions Handbook (00012-90009 Rev. F, July 1987), book pages 30-32 (PDF pages 32-34); https://literature.hpcalc.org/community/hp12c-sh-en.pdf (SHA-256 9a3ea0da3c3c34c395b595da5918ee6c44df6b59021b087a709ce3665aa61cca)
+01  44 0
+02  33
+03  44 2
+04  33
+05  44 1
+06  45 2
+07  30
+08  44 2
+09  1
+10  40
+11  45 0
+12  20
+13  45 1
+14  36
+15  20
+16  45 1
+17  40
+18  10
+19  45 2
+20  20
+21  31
+22  45 2
+23  20
+24  34
+25  30
+26  43 33 00

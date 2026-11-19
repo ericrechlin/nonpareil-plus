@@ -1,0 +1,15 @@
+model: 12c
+source: HP-12C Solutions Handbook, book page 122 (PDF page 124): Example - 35 years, $1500 a year, 8.175% dividend rate, 40% tax rate (g BEG, key 7)
+keys: f #35  => 0.00
+keys: g 7
+keys: 40 STO 1  => 40.00
+keys: 35 n  => 35.00
+keys: 8.175 i  => 8.18
+keys: 1500 CHS PMT  => -1,500.00
+keys: FV  => 290,730.34
+keys: R/S  => -52,500.00
+keys: R/S  => 238,230.34
+keys: R/S  => 232,584.27
+keys: R/S  => 8,276.30
+keys: R/S  => 139,360.09
+keys: R/S  => 4,959.00

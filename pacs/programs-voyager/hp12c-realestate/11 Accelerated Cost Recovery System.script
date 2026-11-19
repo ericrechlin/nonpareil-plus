@@ -1,0 +1,8 @@
+model: 12c
+source: HP-12C Real Estate Applications Handbook, book page 70 (PDF page 72): Example - $825,000 total basis, $750,000 recovery basis; ACRS percentages 10% then 11%
+keys: 825000 STO 0  => 825,000.00
+keys: 750000 STO 1  => 750,000.00
+keys: 10 R/S  => 75,000.00
+keys: RCL 0  => 750,000.00
+keys: 11 R/S  => 82,500.00
+keys: RCL 0  => 667,500.00

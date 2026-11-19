@@ -1,0 +1,4 @@
+model: 12c
+source: HP-12C Solutions Handbook, book page 114 (PDF page 116): Example - a committee of three chosen from seven engineers, 7C3 = 35.00
+keys: 7 ENTER
+keys: 3 R/S  => 35.00

@@ -1,0 +1,49 @@
+model: 12c
+title: Program to Structure Gross Pretax Lease Payments
+source: HP-12C Leasing Applications Handbook (00012-90021, December 1982), Section 3, book pages 54-55 (PDF pages 56-57); https://literature.hpcalc.org/community/hp12c-leasing-en.pdf (SHA-256 bd5447cec27e6edab55d4ad8f6e87b50ad474fc1d124e869343c8ad6114e3cf4)
+# Note: the book's DISPLAY column prints the codes space-separated (43 8); kept as printed.
+01  43 8
+02  42 34
+03  45 2
+04  11
+05  45 4
+06  12
+07  45 8
+08  45 9
+09  45 7
+10  40
+11  1
+12  45 48 1
+13  25
+14  30
+15  44 48 0
+16  10
+17  30
+18  15
+19  13
+20  45 5
+21  40
+22  16
+23  45 7
+24  45 6
+25  40
+26  45 48 0
+27  10
+28  40
+29  44 1
+30  0
+31  15
+32  45 11
+33  45 3
+34  30
+35  11
+36  1
+37  16
+38  14
+39  13
+40  45 3
+41  40
+42  45 1
+43  34
+44  10
+45  16

@@ -1,0 +1,28 @@
+model: 12c
+source: HP-12C Solutions Handbook, book pages 52-53 (PDF pages 54-55): Example - Home Style Bagel Company, $1700 a year lease (first and last payments in advance), $750 buy back, $10,000 purchase at 12% over 10 years, sum-of-the-years-digits depreciation, 48% tax, 5% discount rate
+keys: f #35  => 0.00
+keys: 10 n 12 i
+keys: 10000 CHS PV  => -10,000.00
+keys: PMT  => 1,769.84
+keys: .48 STO 3  => 0.48
+keys: .05 ENTER 1 + STO 4  => 1.05
+keys: 10000 ENTER 1500 - STO 5  => 8,500.00
+keys: 10 STO 6  => 10.00
+keys: 1700 ENTER +  => 3,400.00
+keys: 1 RCL 3 - × STO 2  => 1,768.00
+keys: 200 ENTER 1700 R/S  => 312.36
+keys: 200 ENTER 1700 R/S  => 200.43
+keys: 1000 g #33 43  => 1,000.00
+keys: R/S  => 907.03
+keys: 200 ENTER 1700 R/S  => 95.05
+keys: 200 ENTER 1700 R/S  => -4.38
+keys: 1500 ENTER 1700 R/S  => -628.09
+keys: 300 ENTER 1700 R/S  => -226.44
+keys: 300 ENTER 1700 R/S  => -309.48
+keys: 300 ENTER 1700 R/S  => -388.81
+keys: 300 ENTER 0 R/S  => -1,034.72
+keys: 300 ENTER 0 R/S  => -1,080.88
+keys: 750 ENTER  => 750.00
+keys: 1 RCL 3 - ×  => 390.00
+keys: g #33 43 R/S  => 239.43
+keys: RCL 2  => -150.49

@@ -1,0 +1,31 @@
+model: 12c
+title: Exponential Curve Fit
+source: HP-12C Solutions Handbook (00012-90009 Rev. F, July 1987), book pages 94-96 (PDF pages 96-98); https://literature.hpcalc.org/community/hp12c-sh-en.pdf (SHA-256 9a3ea0da3c3c34c395b595da5918ee6c44df6b59021b087a709ce3665aa61cca)
+# Note: steps 06, 10, 13 and 25 are g y-hat,r (43 2) on book page 96; an earlier transcription read them as 43 22 (g e^x). Verified against the page image; the example reproduces.
+01  34
+02  43 23
+03  34
+04  49
+05  43 33 00
+06  43 2
+07  34
+08  31
+09  1
+10  43 2
+11  43 22
+12  0
+13  43 2
+14  43 22
+15  31
+16  34
+17  33
+18  10
+19  43 23
+20  31
+21  43 22
+22  1
+23  30
+24  31
+25  43 2
+26  43 22
+27  43 33 00

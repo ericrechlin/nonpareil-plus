@@ -1,0 +1,20 @@
+model: 12c
+title: Covariance
+source: HP-12C Solutions Handbook (00012-90009 Rev. F, July 1987), book pages 110-112 (PDF pages 112-114); https://literature.hpcalc.org/community/hp12c-sh-en.pdf (SHA-256 9a3ea0da3c3c34c395b595da5918ee6c44df6b59021b087a709ce3665aa61cca)
+# Note: steps 06 and 09-14 re-read from book page 111; an earlier transcription had 06 43 22 and 09-14 as 45 0, 43 36, 10, 43 48, 31, 45 1. The listing computes Sxy = r sx sy by g s x ENTER g y-hat,r R-down x, then S'xy = Sxy (n-1)/n.
+01  49
+02  43 33 00
+03  43 48
+04  20
+05  36
+06  43 2
+07  33
+08  20
+09  31
+10  45 1
+11  1
+12  30
+13  45 1
+14  10
+15  20
+16  43 33 00

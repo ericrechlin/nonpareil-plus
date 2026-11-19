@@ -1,0 +1,17 @@
+model: 12c
+source: HP-12C Real Estate Applications Handbook, book page 26 (PDF page 28): Example - $100,000 loan at 12% with monthly payments of $1,028.61, three payments the first year; then two more full years
+# f CLEAR FIN = f then the x<>y key (42 34); g 12/ = g then the i key (43 12); f AMORT = f then the n key (42 11)
+# The partial first year is keyed by hand; from year 2 each year is three R/S presses (the program stops at its R/S steps to show interest, principal, then balance)
+keys: f #34
+keys: 12 g #12  => 1.00
+keys: 100000 PV  => 100,000.00
+keys: 1028.61 CHS PMT  => -1,028.61
+keys: 3 f #11  => -2,999.13
+keys: x<>y  => -86.70
+keys: RCL PV  => 99,913.30
+keys: R/S  => -11,969.48
+keys: R/S  => -373.84
+keys: R/S  => 99,539.46
+keys: R/S  => -11,922.06
+keys: R/S  => -421.26
+keys: R/S  => 99,118.20

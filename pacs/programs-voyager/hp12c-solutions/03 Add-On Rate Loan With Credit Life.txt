@@ -1,0 +1,82 @@
+model: 12c
+title: Add-On Rate Loan With Credit Life
+source: HP-12C Solutions Handbook (00012-90009 Rev. F, July 1987), book pages 27-29 (PDF pages 29-31); https://literature.hpcalc.org/community/hp12c-sh-en.pdf (SHA-256 9a3ea0da3c3c34c395b595da5918ee6c44df6b59021b087a709ce3665aa61cca)
+# Note: steps 04 (1) and 57 (1) corrected from the page images (an earlier transcription had 11 and 0); steps 05-09 are as printed (1 RCL 0 1 2 0 0 / STO 4).
+01  43 8
+02  1
+03  45 0
+04  1
+05  2
+06  0
+07  0
+08  10
+09  44 4
+10  45 2
+11  20
+12  30
+13  43 36
+14  45 1
+15  20
+16  45 4
+17  20
+18  30
+19  45 4
+20  45 1
+21  20
+22  1
+23  40
+24  34
+25  10
+26  45 3
+27  20
+28  45 0
+29  10
+30  42 14
+31  16
+32  14
+33  31
+34  45 14
+35  45 0
+36  20
+37  16
+38  13
+39  45 13
+40  45 2
+41  25
+42  45 0
+43  20
+44  1
+45  2
+46  10
+47  44 5
+48  26
+49  2
+50  20
+51  43 24
+52  43 35
+53  43 33 61
+54  45 5
+55  48
+56  0
+57  1
+58  40
+59  42 14
+60  44 5
+61  45 5
+62  31
+63  45 13
+64  34
+65  30
+66  45 3
+67  30
+68  16
+69  31
+70  45 5
+71  45 3
+72  40
+73  13
+74  45 0
+75  11
+76  12
+77  45 43 12
+78  43 33 00

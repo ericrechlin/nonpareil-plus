@@ -1,0 +1,26 @@
+model: 12c
+title: Homeowner's Monthly Payment Estimator
+source: HP-12C Solutions Handbook (00012-90009 Rev. F, July 1987), book pages 116-118 (PDF pages 118-120); https://literature.hpcalc.org/community/hp12c-sh-en.pdf (SHA-256 9a3ea0da3c3c34c395b595da5918ee6c44df6b59021b087a709ce3665aa61cca)
+# Note: step 02 is 45 1 (RCL 1) on book page 117; an earlier transcription had 45 11. The example row "10 STO 2" (page 118) the text layer lacked is restored in the script.
+01  43 8
+02  45 1
+03  45 2
+04  25
+05  30
+06  13
+07  36
+08  43 36
+09  40
+10  45 3
+11  20
+12  1
+13  2
+14  26
+15  3
+16  10
+17  16
+18  36
+19  14
+20  14
+21  40
+22  43 33 00

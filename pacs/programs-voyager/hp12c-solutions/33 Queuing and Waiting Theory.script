@@ -1,0 +1,14 @@
+model: 12c
+source: HP-12C Solutions Handbook, book page 138 (PDF page 140): Example 3 - three tellers, 1.2 customers a minute, 0.5 served a minute per teller; P0, Pb, Lq, L, T and the probability of waiting 2 minutes or more
+keys: f #35  => 0.00
+keys: 3 STO 0 STO 7  => 3.00
+keys: 1.2 STO 8  => 1.20
+keys: .5 STO 9  => 0.50
+keys: ÷ STO . 0  => 2.40
+keys: R/S  => 2.16
+keys: RCL 1  => 0.06
+keys: RCL 2  => 0.65
+keys: RCL 3  => 2.59
+keys: RCL 4  => 4.99
+keys: RCL 5  => 4.16
+keys: 2 R/S  => 0.36

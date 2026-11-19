@@ -1,0 +1,5 @@
+model: 12c
+source: HP-12C Solutions Handbook, book page 109 (PDF page 111): Example - Q(1.18) and Q(2.1)
+keys: f #35  => 0.00
+keys: 1.18 R/S  => 0.12
+keys: 2.1 R/S  => 0.02

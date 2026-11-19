@@ -1,0 +1,6 @@
+model: 12c
+source: HP-12C Solutions Handbook, book page 58 (PDF page 60): Example 2 - fixed costs $35,000, variable cost $8.25, price $12.50; break-even volume, then gross profit at $14.00 and 10,000 units
+keys: 35000 STO 1  => 35,000.00
+keys: 8.25 STO 2  => 8.25
+keys: 12.5 STO 3  => 12.50
+keys: 0 STO 5  => 0.00

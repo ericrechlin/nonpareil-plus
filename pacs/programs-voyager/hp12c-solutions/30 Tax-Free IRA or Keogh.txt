@@ -1,0 +1,37 @@
+model: 12c
+title: Tax-Free Individual Retirement Account (IRA) or Keogh Plan
+source: HP-12C Solutions Handbook (00012-90009 Rev. F, July 1987), book pages 119-121 (PDF pages 121-123); https://literature.hpcalc.org/community/hp12c-sh-en.pdf (SHA-256 9a3ea0da3c3c34c395b595da5918ee6c44df6b59021b087a709ce3665aa61cca)
+01  45 11
+02  45 14
+03  20
+04  31
+05  40
+06  31
+07  45 1
+08  48
+09  5
+10  25
+11  16
+12  1
+13  40
+14  45 15
+15  20
+16  31
+17  1
+18  48
+19  1
+20  0
+21  45 11
+22  21
+23  10
+24  31
+25  45 12
+26  1
+27  45 1
+28  25
+29  30
+30  20
+31  12
+32  15
+33  31
+34  43 33 17

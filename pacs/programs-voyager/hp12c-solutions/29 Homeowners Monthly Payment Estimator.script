@@ -1,0 +1,20 @@
+model: 12c
+source: HP-12C Solutions Handbook, pages 116-118 (PDF pages 118-120): the keystroke procedure's example ($65,000 house, $25 per thousand tax rate, 10 3/4% interest, 35 years, 10% down), then the program's example and its two variations (10% interest; 20% down)
+keys: f #34  => 0.00
+keys: 10.75 g #12  => 0.90
+keys: 35 g #11  => 420.00
+keys: 65000 STO 1  => 65,000.00
+keys: 10 % - PV  => 58,500.00
+keys: 25 RCL 1 × 12000 ÷ CHS  => -135.42
+keys: ENTER PMT  => -135.42
+keys: PMT  => -536.74  # the payment on the $58,500 balance (not printed in the book); the check also lets the calculator finish
+keys: +  => -672.16
+keys: f #34
+keys: 10.75 g #12  => 0.90
+keys: 35 g #11  => 420.00
+keys: 65000 STO 1  => 65,000.00
+keys: 10 STO 2  => 10.00
+keys: 25 STO 3  => 25.00
+keys: R/S  => -672.16
+keys: 10 g #12 R/S  => -638.33
+keys: 20 STO 2 R/S  => -582.45

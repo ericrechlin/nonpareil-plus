@@ -1,0 +1,17 @@
+model: 12c
+title: Markup and Margin Calculations
+source: HP-12C Solutions Handbook (00012-90009 Rev. F, July 1987), book pages 88-90 (PDF pages 90-92); https://literature.hpcalc.org/community/hp12c-sh-en.pdf (SHA-256 9a3ea0da3c3c34c395b595da5918ee6c44df6b59021b087a709ce3665aa61cca)
+01  36
+02  43 33 04
+03  16
+04  1
+05  34
+06  25
+07  40
+08  10
+09  31
+10  43 36
+11  20
+12  43 36
+13  20
+14  43 33 00

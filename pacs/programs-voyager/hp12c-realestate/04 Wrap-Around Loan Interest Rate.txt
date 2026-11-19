@@ -1,0 +1,31 @@
+model: 12c
+title: Wrap-Around Loan Interest Rate
+source: HP-12C Real Estate Applications Handbook (00012-90015 Rev. B, March 1984), book pages 30-32 (PDF pages 32-34); https://literature.hpcalc.org/community/hp12c-realestate-en.pdf (SHA-256 464e7448b2197bb041b397ff0153fc02b513d93ac26399f3e2ab4b228c09a4c4)
+01  45 0
+02  12
+03  45 1
+04  13
+05  45 2
+06  14
+07  15
+08  45 6
+09  12
+10  45 7
+11  13
+12  45 8
+13  14
+14  15
+15  40
+16  15
+17  45 8
+18  45 2
+19  40
+20  44 5
+21  14
+22  45 7
+23  45 1
+24  40
+25  44 4
+26  13
+27  12
+28  44 3

@@ -1,0 +1,18 @@
+model: 12c
+source: HP-12C Solutions Handbook, book pages 45-46 (PDF pages 47-48): Example - 5.25% account, deposits and withdrawals January through July 1981
+keys: f #35
+keys: g 5
+keys: 1.191981 ENTER
+keys: 5.25 ENTER  => 5.25
+keys: 125 R/S  => 125.00
+keys: 2.241981 ENTER
+keys: 60 R/S  => 185.65
+keys: 3.161981 ENTER
+keys: 70 R/S  => 256.18
+keys: 4.061981 ENTER
+keys: 50 CHS R/S  => 206.95
+keys: 6.011981 ENTER
+keys: 175 R/S  => 383.62
+keys: 7.061981 ENTER
+keys: 100 CHS R/S  => 285.56
+keys: RCL 3  => 5.56

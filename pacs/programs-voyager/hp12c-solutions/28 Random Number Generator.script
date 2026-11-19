@@ -1,0 +1,8 @@
+model: 12c
+source: HP-12C Solutions Handbook, book page 115 (PDF page 117): Example - a sequence of 5 random numbers from the seed 0.5284163
+keys: f #35  => 0.00
+keys: R/S  => 0.83
+keys: R/S  => 0.56
+keys: R/S  => 0.27
+keys: R/S  => 0.04
+keys: R/S  => 0.20

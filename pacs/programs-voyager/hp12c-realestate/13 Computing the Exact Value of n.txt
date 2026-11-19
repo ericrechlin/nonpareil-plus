@@ -1,0 +1,28 @@
+model: 12c
+title: Computing the Exact Value of n
+source: HP-12C Real Estate Applications Handbook (00012-90015 Rev. B, March 1984), book pages 95-97 (PDF pages 97-99); https://literature.hpcalc.org/community/hp12c-realestate-en.pdf (SHA-256 464e7448b2197bb041b397ff0153fc02b513d93ac26399f3e2ab4b228c09a4c4)
+01  1
+02  45 12
+03  25
+04  44 1
+05  40
+06  44 2
+07  45 0
+08  21
+09  45 14
+10  20
+11  44 3
+12  45 15
+13  45 1
+14  20
+15  30
+16  45 13
+17  45 1
+18  20
+19  45 3
+20  40
+21  10
+22  43 23
+23  45 2
+24  43 23
+25  10

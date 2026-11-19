@@ -1,0 +1,29 @@
+model: 12c
+source: HP-12C Solutions Handbook, book pages 110-112 (PDF pages 112-114): Example 1 - the seven (x, y) pairs; sample covariance Sxy = -354.14 and population covariance S'xy = -303.55, by the keystroke procedure and by the program
+keys: f #35  => 0.00
+keys: 92 ENTER 26 #49
+keys: 85 ENTER 30 #49
+keys: 78 ENTER 44 #49
+keys: 81 ENTER 50 #49
+keys: 54 ENTER 62 #49
+keys: 51 ENTER 68 #49
+keys: 40 ENTER 74 #49  => 7.00
+keys: g #48
+wait: 2
+keys: × ENTER
+keys: g 2
+wait: 2
+keys: R↓ ×  => -354.14
+keys: RCL 1 1 - RCL 1
+wait: 1
+keys: ÷ ×  => -303.55
+keys: f #35  => 0.00
+keys: 92 ENTER 26 R/S
+keys: 85 ENTER 30 R/S
+keys: 78 ENTER 44 R/S
+keys: 81 ENTER 50 R/S
+keys: 54 ENTER 62 R/S
+keys: 51 ENTER 68 R/S
+keys: 40 ENTER 74 R/S  => 7.00
+keys: g #33 03 R/S  => -354.14
+keys: R/S  => -303.55

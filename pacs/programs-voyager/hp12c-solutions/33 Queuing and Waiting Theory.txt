@@ -1,0 +1,67 @@
+model: 12c
+title: Queuing and Waiting Theory
+source: HP-12C Solutions Handbook (00012-90009 Rev. F, July 1987), book pages 136-138 (PDF pages 138-140; the listing runs 01-34 on book page 136 and 35-63 on book page 137); https://literature.hpcalc.org/community/hp12c-sh-en.pdf (SHA-256 9a3ea0da3c3c34c395b595da5918ee6c44df6b59021b087a709ce3665aa61cca)
+# Note: the printed listing has a step 35 (STO 2, 44 2): it is the first row of the table on book page 137, after the page break. An earlier transcription took it for missing. Read from the page images.
+01  1
+02  44 30 0
+03  45 48 0
+04  45 0
+05  0
+06  43 34
+07  43 33 09
+08  43 33 16
+09  40
+10  21
+11  43 36
+12  43 3
+13  10
+14  49
+15  43 33 01
+16  45 48 0
+17  45 7
+18  21
+19  1
+20  45 48 0
+21  45 7
+22  10
+23  30
+24  10
+25  45 7
+26  43 3
+27  10
+28  44 6
+29  45 2
+30  40
+31  22
+32  44 1
+33  45 6
+34  20
+35  44 2
+36  45 48 0
+37  20
+38  45 7
+39  45 48 0
+40  30
+41  10
+42  44 3
+43  45 48 0
+44  40
+45  44 4
+46  45 8
+47  10
+48  44 5
+49  45 3
+50  45 8
+51  10
+52  44 6
+53  31
+54  45 8
+55  45 7
+56  45 9
+57  20
+58  30
+59  20
+60  43 22
+61  45 2
+62  20
+63  43 33 53

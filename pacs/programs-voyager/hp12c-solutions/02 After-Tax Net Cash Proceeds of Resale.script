@@ -1,0 +1,16 @@
+model: 12c
+source: HP-12C Solutions Handbook, book page 22 (PDF page 24): Example 1 - apartment complex bought for $900,000 with $700,000 loan (20 years at 9.5%), sold after 10 years for $1,750,000 with 8% commission; depreciable value $750,000 over 25 years, 125% DB, 48% tax
+keys: f #35  => 0.00
+keys: 700000 PV  => 700,000.00
+keys: 9.5 g #12  => 0.79
+keys: 20 g #11  => 240.00
+keys: PMT  # the scan\'s text layer prints -6.5624.92; the payment is 6,524.92 (book page 22, PDF 24)
+keys: PMT  => -6,524.92
+keys: 750000 STO 3  => 750,000.00
+keys: 25 STO 4  => 25.00
+keys: 125 STO 5  => 125.00
+keys: 48 STO 6  => 48.00
+keys: 900000 ENTER  => 900,000.00
+keys: 1750000 ENTER  => 1,750,000.00
+keys: 8 ENTER  => 8.00
+keys: 10 R/S  => 911,372.04

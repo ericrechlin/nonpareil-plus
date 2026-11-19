@@ -1,0 +1,17 @@
+model: 12c
+source: HP-12C Solutions Handbook, book page 82 (PDF page 84): Example - X-Presso Company sales, 9 years in three groups; constants a, b, c and the 10th and 12th year projections
+keys: f #35  => 0.00
+keys: 18 ENTER  => 18.00
+keys: 151 ENTER  => 151.00
+keys: 282 R/S  => 1.00
+keys: 41 ENTER  => 41.00
+keys: 188 ENTER  => 188.00
+keys: 322 R/S  => 2.00
+keys: 49 ENTER  => 49.00
+keys: 260 ENTER  => 260.00
+keys: 340 R/S  => 3.00
+keys: g #33 13 R/S  => 0.004
+keys: RCL 6  => 0.65
+keys: RCL 7  => 373.92
+keys: 10 R/S  => 349.09
+keys: 12 R/S  => 363.36

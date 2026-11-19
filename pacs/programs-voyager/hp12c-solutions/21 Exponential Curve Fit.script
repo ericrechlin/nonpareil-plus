@@ -1,0 +1,40 @@
+model: 12c
+source: HP-12C Solutions Handbook, book pages 95-97 (PDF pages 97-99): Example 1 - the stock price history 1976-1982 (correlation 0.95, A 27.34, B 0.31, effective growth rate 0.36, projected 232.35 at year 7), by the keystroke procedure and by the program
+keys: f #35  => 0.00
+keys: 45 g #23 1 #49  => 1.00
+keys: 51.5 g #23 2 #49  => 2.00
+keys: 53.75 g #23 3 #49  => 3.00
+keys: 80 g #23 4 #49  => 4.00
+keys: 122.5 g #23 5 #49  => 5.00
+keys: 210 g #23 6 #49  => 6.00
+keys: g 2
+wait: 2
+keys: x<>y  => 0.95
+keys: 1 g 2
+wait: 2
+keys: g #22
+wait: 1
+keys: 0 g 2
+wait: 2
+keys: g #22  => 27.34
+keys: x<>y R↓ ÷
+wait: 1
+keys: g #23  => 0.31
+keys: g #22
+wait: 1
+keys: 1 -  => 0.36
+keys: 7 g 2
+wait: 2
+keys: g #22  => 232.35
+keys: f #35  => 0.00
+keys: 45 ENTER 1 R/S  => 1.00
+keys: 51.5 ENTER 2 R/S  => 2.00
+keys: 53.75 ENTER 3 R/S  => 3.00
+keys: 80 ENTER 4 R/S  => 4.00
+keys: 122.5 ENTER 5 R/S  => 5.00
+keys: 210 ENTER 6 R/S  => 6.00
+keys: g #33 06 R/S  => 0.95
+keys: R/S  => 27.34
+keys: R/S  => 0.31
+keys: R/S  => 0.36
+keys: 7 R/S  => 232.35

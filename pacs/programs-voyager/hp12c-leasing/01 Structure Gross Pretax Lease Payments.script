@@ -1,0 +1,14 @@
+model: 12c
+source: HP-12C Leasing Applications Handbook (00012-90021, December 1982), Section 3, book page 56 (PDF pages 58-59): Example, structuring a 48-month lease with two payments in advance
+keys: f 2
+keys: 48 STO 2  => 48.00
+keys: 2 STO 3  => 2.00
+keys: 3 STO 4  => 3.00
+# 100000 ENTER 1500 + STO 5: equipment cost plus initial direct costs, stored in R5 (display 101,500.00)
+keys: 100000 ENTER 1500 + STO 5  => 101,500.00
+keys: 10000 STO 6  => 10,000.00
+keys: 2000 STO 7  => 2,000.00
+keys: 15000 STO 8  => 15,000.00
+keys: 2000 STO 9  => 2,000.00
+keys: 46 STO . 1  => 46.00
+keys: R/S  => 2,892.22

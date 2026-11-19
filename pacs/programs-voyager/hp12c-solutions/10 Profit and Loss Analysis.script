@@ -1,0 +1,20 @@
+model: 12c
+source: HP-12C Solutions Handbook, book page 63 (PDF page 65): Example - an item sold for $11.98, 35% discount, $2.50 manufacturing cost, 32% operating expense, 48% tax; then manufacturing cost $3.25; then the maximum operating expense
+keys: f #35  => 0.00
+keys: 100 STO 0  => 100.00
+keys: 1 ENTER .48 - STO 6  => 0.52
+keys: 11.98 STO 1  => 11.98
+keys: 35 STO 2  => 35.00
+keys: 2.50 STO 3  => 2.50
+keys: 32 STO 4  => 32.00
+keys: g #33 12 R/S  => 7.79
+keys: R/S  => 67.90
+keys: g #33 43 R/S  => 18.67
+keys: 3.25 STO 3  => 3.25
+keys: g #33 12 R/S  => 7.79
+keys: R/S  => 58.26
+keys: g #33 43 R/S  => 13.66
+keys: 0 STO 5  => 0.00
+keys: g #33 12 R/S  => 7.79
+keys: R/S  => 58.26
+keys: g #33 38 R/S  => 58.26

@@ -1,0 +1,12 @@
+model: 12c
+source: HP-12C Real Estate Applications Handbook, book page 32 (PDF page 34): Example - Mr. Seller requires 18% on the $80,091.34 net investment; net payment $1,318.68; 10-year analysis
+keys: f #34
+keys: 120 n  => 120.00
+keys: 9 g #12 STO 0  => 0.75
+keys: 139908.66 STO 1  => 139,908.66
+keys: 1258.79 CHS STO 2  => -1,258.79
+keys: 18 g #12 STO 6  => 1.50
+keys: 80091.34 STO 7  => 80,091.34
+keys: 1318.68 CHS STO 8  => -1,318.68
+keys: R/S  => 1.02
+keys: 12 ×  => 12.20

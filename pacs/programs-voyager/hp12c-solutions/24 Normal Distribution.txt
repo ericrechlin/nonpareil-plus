@@ -1,0 +1,33 @@
+model: 12c
+title: Normal Distribution
+source: HP-12C Solutions Handbook (00012-90009 Rev. F, July 1987), book pages 108-110 (PDF pages 110-112); https://literature.hpcalc.org/community/hp12c-sh-en.pdf (SHA-256 9a3ea0da3c3c34c395b595da5918ee6c44df6b59021b087a709ce3665aa61cca)
+# Note: steps 02 (8), 03 (3), 12 (6) and 15 (7) corrected from the page images (an earlier transcription had 44 7, 30, 2 and 44 0). Step 03's keystroke column prints "3." but its display column prints 3; the display is followed (the digit 3, not a decimal point). The listing computes Q(x) = 1/2 exp[-((83x+351)x+562)/(703/x+165)].
+01  44 0
+02  8
+03  3
+04  20
+05  3
+06  5
+07  1
+08  40
+09  45 0
+10  20
+11  5
+12  6
+13  2
+14  40
+15  7
+16  0
+17  3
+18  45 0
+19  10
+20  1
+21  6
+22  5
+23  40
+24  10
+25  16
+26  43 22
+27  2
+28  10
+29  43 33 00

@@ -1,0 +1,25 @@
+model: 12c
+title: Band of Investment Analysis
+source: HP-12C Real Estate Applications Handbook (00012-90015 Rev. B, March 1984), book pages 52-54 (PDF pages 54-56); https://literature.hpcalc.org/community/hp12c-realestate-en.pdf (SHA-256 464e7448b2197bb041b397ff0153fc02b513d93ac26399f3e2ab4b228c09a4c4)
+01  42 34
+02  1
+03  13
+04  45 1
+05  43 11
+06  45 2
+07  43 12
+08  14
+09  1
+10  2
+11  20
+12  45 0
+13  25
+14  44 4
+15  1
+16  45 0
+17  25
+18  30
+19  45 3
+20  25
+21  45 4
+22  30

@@ -1,0 +1,15 @@
+model: 12c
+source: HP-12C Solutions Handbook, book pages 130 and 133 (PDF pages 132 and 135): Example 1 by the keystroke procedure (first unit $875, r = 0.90, the 100th unit costs 434.51), then Example 2 by the program (the 100th unit actually costs $395: r 0.89, the 500th unit 299.14, the average cost of units 500 through 1000 is 280.00)
+keys: f #35  => 0.00
+keys: 875 ENTER  => 875.00
+keys: 100 ENTER  => 100.00
+keys: .9 g #23 2 g #23 ÷  => -0.15
+keys: y^x  => 0.50
+keys: ×  => 434.51
+keys: f #35  => 0.00
+keys: 875 ENTER  => 875.00
+keys: 395 ENTER  => 395.00
+keys: 100 R/S  => 0.89
+keys: 500 g #33 16 R/S  => 299.14
+keys: 1000 ENTER  => 1,000.00
+keys: 500 g #33 25 R/S  => 280.00

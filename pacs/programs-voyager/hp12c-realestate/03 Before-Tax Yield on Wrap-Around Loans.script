@@ -1,0 +1,12 @@
+model: 12c
+source: HP-12C Real Estate Applications Handbook, book pages 29-30 (PDF pages 31-32): Example - Sam Seller, $250,000 sale, $220,000 wrap at 13%, underlying $139,908.66 at 9%, 10-year analysis
+keys: f #34
+keys: 120 n  => 120.00
+keys: 9 g #12 STO 0  => 0.75
+keys: 139908.66 STO 1  => 139,908.66
+keys: 1258.79 CHS STO 2  => -1,258.79
+keys: 13 g #12 STO 3  => 1.08
+keys: 220000 STO 4  => 220,000.00
+keys: 2577.47 CHS STO 5  => -2,577.47
+keys: R/S  => 1.62
+keys: 12 ×  => 19.48

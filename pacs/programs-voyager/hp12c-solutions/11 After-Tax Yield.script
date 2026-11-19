@@ -1,0 +1,11 @@
+model: 12c
+source: HP-12C Solutions Handbook, book page 67 (PDF page 69): Example - a 7% bond bought October 1, 1981 for $70, sold 5 years later for $90, 25% capital-gains rate, 50% income tax
+keys: f #35  => 0.00
+keys: 70 STO 1  => 70.00
+keys: 90 STO 2  => 90.00
+keys: 7 STO 3  => 7.00
+keys: 25 STO 4  => 25.00
+keys: 50 STO 5  => 50.00
+keys: g 5
+keys: 10.011981 ENTER  => 10.01
+keys: 10.011986 R/S  => 8.53

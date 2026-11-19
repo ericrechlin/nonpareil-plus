@@ -1,0 +1,16 @@
+model: 12c
+source: HP-12C Solutions Handbook, book page 71 (PDF page 73): Example 1 - the 3-month moving average by the keystroke procedure (Sigma+, g x-bar, g Sigma-) for the six months' sales of an electronics firm. The 12-element listing is not run: the book gives no example for it (its 3-element form is 14).
+keys: f #35  => 0.00
+keys: 211570 #49  => 1.00
+keys: 112550 #49  => 2.00
+keys: 190060 #49  => 3.00
+keys: g 0  => 171,393.33
+keys: 211570 g #49  => 2.00
+keys: 131760 #49  => 3.00
+keys: g 0  => 144,790.00
+keys: 112550 g #49  => 2.00
+keys: 300500 #49  => 3.00
+keys: g 0  => 207,440.00
+keys: 190060 g #49  => 2.00
+keys: 271120 #49  => 3.00
+keys: g 0  => 234,460.00

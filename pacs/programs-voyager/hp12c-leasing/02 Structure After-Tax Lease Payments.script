@@ -1,0 +1,18 @@
+model: 12c
+source: HP-12C Leasing Applications Handbook (00012-90021, December 1982), Section 4, book pages 95-97 (PDF pages 97-99): Example 1 (48 payments, 2 in advance, 1.5% monthly after-tax yield), then Example 2 (ACRS present value changed to $30,286)
+keys: f 2
+keys: 1.5 i  => 1.50
+keys: 48 n  => 48.00
+keys: 2 STO 1  => 2.00
+keys: 100000 STO 2  => 100,000.00
+keys: 2778 STO 3  => 2,778.00
+keys: 10000 STO 4  => 10,000.00
+keys: 2000 STO 5  => 2,000.00
+keys: 15000 STO 6  => 15,000.00
+keys: 21000 STO 7  => 21,000.00
+keys: 2500 STO 8  => 2,500.00
+keys: 24872 STO 9  => 24,872.00
+keys: 46 STO . 0  => 46.00
+keys: R/S  => 3,044.78
+keys: 30286 STO 9  => 30,286.00
+keys: R/S  => 2,758.78

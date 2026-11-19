@@ -1,0 +1,28 @@
+model: 12c
+title: Seasonal Variation Factors Based on Centered Moving Averages (quarterly)
+source: HP-12C Solutions Handbook (00012-90009 Rev. F, July 1987), book pages 74-76 (PDF pages 76-78); https://literature.hpcalc.org/community/hp12c-sh-en.pdf (SHA-256 9a3ea0da3c3c34c395b595da5918ee6c44df6b59021b087a709ce3665aa61cca)
+01  45 1
+02  2
+03  10
+04  45 2
+05  44 1
+06  40
+07  45 3
+08  44 2
+09  40
+10  45 4
+11  44 3
+12  40
+13  45 5
+14  44 4
+15  2
+16  10
+17  40
+18  4
+19  10
+20  31
+21  45 2
+22  23
+23  31
+24  44 5
+25  43 33 01

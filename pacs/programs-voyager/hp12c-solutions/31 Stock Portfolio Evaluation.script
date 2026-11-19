@@ -1,0 +1,30 @@
+model: 12c
+source: HP-12C Solutions Handbook, book pages 125-126 (PDF pages 127-128): Example - the four-stock portfolio (Int'l Heartburn, P.D.Q., Datacrunch, N.W. Sundial); percent change per stock, then g GTO 48 for the portfolio figures
+keys: f #35  => 0.00
+keys: 100 ENTER  => 100.00
+keys: 25.58 R/S  => 1.00
+keys: .8 ENTER  => 0.80
+keys: 1.70 ENTER  => 1.70
+keys: 27.14 R/S  => 6.34
+keys: 200 ENTER  => 200.00
+keys: 30.14 R/S  => 1.00
+keys: 1.2 ENTER  => 1.20
+keys: 2.10 ENTER  => 2.10
+keys: 33.12 R/S  => 10.74
+keys: 50 ENTER  => 50.00
+keys: 89.78 R/S  => 1.00
+keys: 1.3 ENTER  => 1.30
+keys: 4.55 ENTER  => 4.55
+keys: 96.18 R/S  => 6.95
+keys: 500 ENTER  => 500.00
+keys: 65.14 R/S  => 1.00
+keys: .6 ENTER  => 0.60
+keys: 3.50 ENTER  => 3.50
+keys: 64.38 R/S  => -1.34
+keys: g #33 48
+keys: R/S  => 45,731.25
+keys: R/S  => 46,418.75
+keys: R/S  => 1.50
+keys: R/S  => 2,567.50
+keys: R/S  => 5.53
+keys: R/S  => 0.77

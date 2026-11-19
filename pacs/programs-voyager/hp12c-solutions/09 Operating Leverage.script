@@ -1,0 +1,7 @@
+model: 12c
+source: HP-12C Solutions Handbook, book page 60 (PDF page 62): Example 2 - fixed costs $35,000, variable cost $8.25, price $12.50, volumes 9,000 and 20,000
+keys: 35000 STO 1  => 35,000.00
+keys: 8.25 STO 2  => 8.25
+keys: 12.5 STO 3  => 12.50
+keys: 9000 R/S  => 11.77
+keys: 20000 R/S  => 1.70

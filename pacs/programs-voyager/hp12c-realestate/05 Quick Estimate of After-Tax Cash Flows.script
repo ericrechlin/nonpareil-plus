@@ -1,0 +1,14 @@
+model: 12c
+source: HP-12C Real Estate Applications Handbook, book page 37 (PDF page 39): Example - $150,000 wrap at 13% paying $1,691.75 monthly, underlying $90,000 at 8% paying $1,150.00, 45% tax rate
+keys: f #34
+keys: 12 STO 0  => 12.00
+keys: 8 ENTER 12 ÷ STO 1  => 0.67
+keys: 90000 STO 2  => 90,000.00
+keys: 1150 CHS STO 3  => -1,150.00
+keys: 13 ENTER 12 ÷ STO 4  => 1.08
+keys: 150000 STO 5  => 150,000.00
+keys: 1691.75 CHS STO 6  => -1,691.75
+keys: 45 STO 7  => 45.00
+keys: R/S  => 876.90
+keys: R/S  => 673.99
+keys: R/S  => 457.13
