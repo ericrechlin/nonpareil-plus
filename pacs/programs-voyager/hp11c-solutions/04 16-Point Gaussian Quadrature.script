@@ -1,0 +1,43 @@
+model: 11c
+source: HP-11C Solutions Handbook, book pages 30-31 (the 16 constants, PDF pages 32-33) and 31-32 (PDF pages 33-34, the listing); page 33 (PDF page 35): Example 1, the integral of sin x from 0 to pi in radians (the function is keyed after step 040: g RAD, SIN). Example 2 (5x^2 + 3 from 0 to 4, 118.6667) follows: g RTN g P/R g BST, two back-steps (#35) delete the SIN and RAD steps, then g x^2 5 x 3 +. f SCI 9 = f 8 9; g P/R = g R/S; g RAD = g 8; f USER = f #45; f pi = f #16
+keys: f 8 9
+keys: 2.715245941 EEX 2 CHS STO 1
+keys: 9.894009350 CHS EEX 1 CHS STO 2
+keys: 6.225352394 EEX 2 CHS STO 3
+keys: 9.445750231 CHS EEX 1 CHS STO 4
+keys: 9.515851168 EEX 2 CHS STO 5
+keys: 8.656312024 CHS EEX 1 CHS STO 6
+keys: 1.246289713 EEX 1 CHS STO 7
+keys: 7.554044084 CHS EEX 1 CHS STO 8
+keys: 1.495959888 EEX 1 CHS STO 9
+# x5 is in R.0 (R0 holds the integral).
+keys: 6.178762444 CHS EEX 1 CHS STO . 0
+keys: 1.691565194 EEX 1 CHS STO . 1
+keys: 4.580167777 CHS EEX 1 CHS STO . 2
+keys: 1.826034150 EEX 1 CHS STO . 3
+keys: 2.816035508 CHS EEX 1 CHS STO . 4
+# The book prints w8 = 1.894506150-01 (the exact value of the 16-point weight is 0.1894506105, two digits transposed in the book); keyed as printed.
+keys: 1.894506150 EEX 1 CHS STO . 5
+keys: 9.501250984 CHS EEX 2 CHS STO . 6
+# Key the function f(x) = sin x after the label B at step 040: GTO B, program mode, g RAD, SIN, run mode (the book prints steps 041 43 8 and 042 23).
+keys: f 7 4
+keys: GTO B
+keys: g R/S
+keys: g 8 SIN
+keys: g R/S
+keys: f #45
+keys: 0 ENTER f #16 A
+wait: 120
+keys:   => 2.0000
+# Example 2 (book pages 33-34): the function is replaced by 5x^2 + 3.
+keys: f #45
+keys: g #32
+keys: g R/S
+keys: g #21
+keys: #35
+keys: #35
+keys: g #11 5 * 3 +
+keys: g R/S
+keys: f #45
+keys: f 7 4
+keys: 0 ENTER 4 A => 118.6667

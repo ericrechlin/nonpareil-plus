@@ -1,0 +1,30 @@
+model: 11c
+source: HP-11C Solutions Handbook, book page 38 (PDF page 40): Example 1 (octal addresses to decimal) and Example 2 (octal to hexadecimal; the f CLEAR PREFIX hold display is not keyed) (f USER = f #45; f FIX 2 = f 7 2)
+keys: f #45 f 7 2
+keys: 177700 A
+wait: 3
+keys: 8 B
+wait: 3
+keys: D => 65,472.00
+wait: 20
+keys: 177735 E => 65,501.00
+keys: 177777 E => 65,535.00
+# The book shows 1.130000 16 and 1.302141 25 (a six-decimal scientific display, the format is not stated): f SCI 6 = f 8 6.
+keys: f 8 6
+keys: 7.200067 EEX 10 A
+wait: 3
+keys: 8 B
+wait: 3
+keys: 16 C
+wait: 3
+# The book warns that very large numbers take a long time: wait for the program, then check the display.
+keys: D
+wait: 400
+keys:   => 1.130000 16
+keys: 1.513561778 EEX 17 E
+wait: 3000
+# The book prints 1.302141 25 (then 1302141404 under f CLEAR PREFIX, 13.02141404 x 10^24 = D.2EE4 x 16^12). The input's last
+# digit 8 is not an octal digit, but the program just weights it by 8^k, and D2EE4 followed by eight zeros is exactly 1.513561778 x 8^17 in hex.
+# (The earlier version of this script pressed a bare f to show the display; the f prefix then swallowed the leading 1 of the next number, which
+# is where the 2.090707 14 came from. It was a script error, not an emulator difference.)
+keys:   => 1.302141 25

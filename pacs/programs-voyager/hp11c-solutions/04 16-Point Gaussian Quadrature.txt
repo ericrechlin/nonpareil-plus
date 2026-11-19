@@ -1,0 +1,44 @@
+model: 11c
+title: 16-Point Gaussian Quadrature
+source: HP-11C Solutions Handbook, 00011-90009, April 1981, book pages 30-34 (PDF pages 32-36); https://literature.hpcalc.org/community/hp11c-sh-en.pdf (SHA-256 5d875a5cc97e436b30da804822d3304aa874d931a4859964560fcd882c15d4f0)
+# Note: steps 010 (STO .7, 44 .7) and 016 (f LBL 0, 42,21,0) corrected from the page image; an earlier transcription had 44 7 and a second 44 25, so GTO 0 had no label (Error 4).
+001  42,21,11
+002  34
+003  44 .7
+004  30
+005  2
+006  10
+007  44 .8
+008  45 .7
+009  40
+010  44 .7
+011  0
+012  44 0
+013  1
+014  6
+015  44 25
+016  42,21,0
+017  45 24
+018  32 1
+019  44 .9
+020  45 24
+021  16
+022  32 1
+023  45 .9
+024  40
+025  42 5
+026  45 24
+027  20
+028  44,40,0
+029  42 5
+030  22 0
+031  45 .8
+032  44,20,0
+033  45 0
+034  43 32
+035  42,21,1
+036  45 .8
+037  20
+038  45 .7
+039  40
+040  42,21,12
