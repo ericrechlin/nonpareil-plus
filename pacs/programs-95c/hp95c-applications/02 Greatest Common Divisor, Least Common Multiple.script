@@ -1,0 +1,6 @@
+model: 95c
+source: HP-95C Applications, book page 23 (PDF page 25): user form and Example
+# Example: Find the GCD and LCM of 406 and 266. Key the pair in with GSB A
+# (the user form's step 2), then GSB 1 for the GCD; R/S then runs the LCM part.
+keys: 406 ENTER 266 GSB A GSB 1 => 14.00
+keys: R/S => 7714.00

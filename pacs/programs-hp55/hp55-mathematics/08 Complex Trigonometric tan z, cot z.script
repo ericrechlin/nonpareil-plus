@@ -1,0 +1,15 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 23 (PDF page 27): Examples 1-2
+# Set RADIAN mode first (the book's step 2): f RAD, the gold + key (#61).
+# tan z = (sin 2a + i sinh 2b) / (cos 2a + cosh 2b); cot z = 1/tan z.
+# Entry: b ENTER a ENTER, BST R/S (the form's b and a rows each end ENTER).
+keys: f #61
+# Example 1: tan(4 + .01i) = 1.16 + .02i
+keys: .01 ENTER 4 ENTER BST R/S => 1.16
+keys: x<>y => .02
+# Example 2: cot(4 + .01i) = .86 - .02i. The book re-enters z, then presses
+# R/S again without touching X or Y, so the second R/S is its own line here:
+# it resumes at step 39.
+keys: .01 ENTER 4 ENTER BST R/S => 1.16
+keys: R/S => .86
+keys: x<>y => -.02

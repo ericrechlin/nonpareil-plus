@@ -1,0 +1,54 @@
+model: 55
+title: Combination
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 8-9 (PDF pages 12-13)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+# mCn = m!/(n!(m-n)!) computed as the product (m-n+1)/1 x (m-n+2)/2 x ... x m/n
+# (book page 8); when n > m-n the program first swaps in mCn = mC(m-n). R1
+# holds max(n, m-n) and R2 the running product (book page 9). Rows 46-49 of the
+# book's table are blank. Conditional branches are f GTO nn (x<=y) and
+# g GTO nn (x=y); the book prints the key entry as "x<y 42" etc. for the f form.
+01.  −        51
+02.  f        31
+03.  LAST X   34
+04.  f        31
+05.  x<=y 42  -42
+06.  STO      33
+07.  0        00
+08.  1        01
+09.  STO      33
+10.  1        01
+11.  +        61
+12.  STO      33
+13.  2        02
+14.  CLx      44
+15.  g        32
+16.  x=y 44   -44
+17.  RDN      23
+18.  1        01
+19.  RCL      34
+20.  1        01
+21.  +        61
+22.  STO      33
+23.  1        01
+24.  f        31
+25.  x<=y 29  -29
+26.  RCL      34
+27.  2        02
+28.  GTO 00   -00
+29.  RCL      34
+30.  0        00
+31.  x><y     22
+32.  +        61
+33.  f        31
+34.  LAST X   34
+35.  ÷        81
+36.  RCL      34
+37.  2        02
+38.  x        71
+39.  STO      33
+40.  2        02
+41.  GTO 17   -17
+42.  x><y     22
+43.  GTO 06   -06
+44.  1        01
+45.  GTO 00   -00

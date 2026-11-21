@@ -1,0 +1,13 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 21 (PDF page 25): Examples 1-2
+# Set RADIAN mode first (the book's step 2): f RAD, the gold + key (#61).
+keys: f #61
+# Example 1: cos(2 + 3i) = -4.19 - 9.11i
+keys: 3 ENTER 2 BST R/S => -4.19
+keys: x<>y => -9.11
+# Example 2: sec(2 + 3i) = -.04 + .09i. The book re-enters z (b ENTER a,
+# BST R/S -> x) and then presses R/S again without touching X or Y (step 4),
+# so the second R/S is its own line here: it resumes at step 34.
+keys: 3 ENTER 2 BST R/S => -4.19
+keys: R/S => -.04
+keys: x<>y => .09

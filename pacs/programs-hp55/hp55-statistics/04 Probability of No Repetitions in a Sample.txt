@@ -1,0 +1,39 @@
+model: 55
+title: Probability of No Repetitions in a Sample
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 12-13 (PDF pages 16-17)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+# P = (1 - 1/m)(1 - 2/m)...(1 - (n-1)/m) for a sample of size n drawn with
+# replacement from m distinct objects (book page 12). The user keys m STO 1
+# (form step 2); the program stores the keyed n in R2, keeps the running
+# product in R0 and counts R2 down to 0. Steps 23-25 are storage arithmetic,
+# STO x 0. Rows 30-49 of the book's table are blank. Execution time grows
+# with n (book page 12).
+01.  STO      33
+02.  2        02
+03.  1        01
+04.  STO      33
+05.  0        00
+06.  RCL      34
+07.  1        01
+08.  RCL      34
+09.  2        02
+10.  1        01
+11.  −        51
+12.  STO      33
+13.  2        02
+14.  0        00
+15.  g        32
+16.  x=y 27   -27
+17.  RDN      23
+18.  x><y     22
+19.  ÷        81
+20.  1        01
+21.  x><y     22
+22.  −        51
+23.  STO      33
+24.  x        71
+25.  0        00
+26.  GTO 06   -06
+27.  RCL      34
+28.  0        00
+29.  GTO 00   -00

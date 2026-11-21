@@ -1,0 +1,17 @@
+model: 55
+source: HP-55 Statistics Programs, book page 13 (PDF page 17): Example
+# Birthday problem: user form step 2 keys m STO 1 (m = 365 here); each n is
+# keyed n BST R/S (step 3, repeated per form step 4). The larger n, the longer
+# the run (book page 12): examples 2 and 3 outlast the script check's window,
+# so they wait out the run and then read the result the program leaves in R0
+# (the same value it stops displaying).
+# Example 1: n = 4, P = 0.98
+keys: 365 STO 1 4 BST R/S => .98
+# Example 2: n = 23, P = 0.49
+keys: 23 BST R/S
+wait: 60
+keys: RCL 0 => .49
+# Example 3: n = 48, P = 0.04 (at least one shared birthday: 1 - .04 = 0.96)
+keys: 48 BST R/S
+wait: 150
+keys: RCL 0 => .04

@@ -1,0 +1,50 @@
+model: 55
+title: Complex Trigonometric cos z, sec z
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 20-21 (PDF pages 24-25)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# RADIAN mode (book page 20). R1 = a, R2 = e^b, R3 = cos a cosh b.
+# cos z: key b ENTER a, BST R/S -> x (R/S halt at step 33), x<>y -> y.
+# sec z: the same, then R/S again without touching X or Y -> x, x<>y -> y
+# (book page 25, step 4).
+01.  STO     33
+02.  1       01
+03.  f       31
+04.  cos     13
+05.  x><y    22
+06.  g       32
+07.  e^x     22
+08.  STO     33
+09.  2       02
+10.  ENTER   41
+11.  1/x     13
+12.  +       61
+13.  2       02
+14.  ÷       81
+15.  x       71
+16.  STO     33
+17.  3       03
+18.  RCL     34
+19.  1       01
+20.  f       31
+21.  sin     12
+22.  RCL     34
+23.  2       02
+24.  ENTER   41
+25.  1/x     13
+26.  −       51
+27.  2       02
+28.  ÷       81
+29.  x       71
+30.  CHS     42
+31.  RCL     34
+32.  3       03
+33.  R/S     84
+34.  g       32
+35.  R->P    00
+36.  1/x     13
+37.  x><y    22
+38.  CHS     42
+39.  x><y    22
+40.  f       31
+41.  P->R    00
+42.  GTO 00  -00

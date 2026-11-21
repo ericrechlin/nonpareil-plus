@@ -1,0 +1,13 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 17 (PDF page 21): Examples 1-3
+# Set RADIAN mode first (the book's step 2): f RAD, the gold + key (#61).
+keys: f #61
+# Example 1: (1 + i)^(2 - i) = 1.49 + 4.13i
+keys: 1 STO 2 1 STO 1 1 CHS ENTER 2 GTO 08 R/S => 1.49
+keys: x<>y => 4.13
+# Example 2: (1.49 + 4.13i)^(1/(2 - i)) = 1.00 + 1.00i
+keys: 4.13 STO 2 1.49 STO 1 1 CHS ENTER 2 BST R/S => 1.00
+keys: x<>y => 1.00
+# Example 3: 2^(3 + 4i) = -7.46 + 2.89i
+keys: 2 STO 1 4 ENTER 3 GTO 36 R/S => -7.46
+keys: x<>y => 2.89

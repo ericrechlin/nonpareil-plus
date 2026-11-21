@@ -1,0 +1,13 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 15 (PDF page 19): Examples 1-2
+# Example 1: (3 + 4.5i)^5 = 926.44 - 4533.47i
+keys: 5 STO 1 4.5 ENTER 3 GTO 15 R/S => 926.44
+keys: x<>y => -4533.47
+# Example 2: (5 + 3i)^(1/3) = 1.77 + .32i; -1.16 + 1.37i; -.61 - 1.69i
+# (the book's three cube roots: primary first, then R/S per further root)
+keys: 3 STO 1 3 ENTER 5 BST R/S => 1.77
+keys: x<>y => .32
+keys: R/S => -1.16
+keys: x<>y => 1.37
+keys: R/S => -.61
+keys: x<>y => -1.69

@@ -1,0 +1,8 @@
+model: 55
+source: HP-55 Statistics Programs, book page 9 (PDF page 13): Examples
+# User form step 2: key m, ENTER, n, then BST R/S => mCn (the program has no
+# R/S of its own; it stops on GTO 00 with the answer in X and R2).
+# Example 1: 73C4 = 1088430.00
+keys: 73 ENTER 4 BST R/S => 1088430.00
+# Example 2: 27C5 = 80730.00
+keys: 27 ENTER 5 BST R/S => 80730.00

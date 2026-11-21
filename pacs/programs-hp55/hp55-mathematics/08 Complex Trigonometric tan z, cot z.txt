@@ -1,0 +1,59 @@
+model: 55
+title: Complex Trigonometric tan z, cot z
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 22-23 (PDF pages 26-27)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# RADIAN mode (book page 22). R1 = 2a, R2 = e^2b, R3 = cos 2a + cosh 2b.
+# tan z = (sin 2a + i sinh 2b)/(cos 2a + cosh 2b); cot z = 1/tan z.
+# Entry: key b ENTER a ENTER, BST R/S -> x (R/S halt at step 38), x<>y -> y;
+# cot z: the same, then R/S again without touching X or Y -> x, x<>y -> y.
+# LOOK entry (book page 23): the form's boxes are too faint to read; the
+# b ENTER a ENTER order is settled by the register column (R1 = 2a) and the
+# book's Example 1 tan(4 + .01i) = 1.16 + .02i, which the emulator matches.
+
+01.  2       02
+02.  x       71
+03.  STO     33
+04.  1       01
+05.  f       31
+06.  cos     13
+07.  x><y    22
+08.  2       02
+09.  x       71
+10.  g       32
+11.  e^x     22
+12.  STO     33
+13.  2       02
+14.  ENTER   41
+15.  1/x     13
+16.  +       61
+17.  2       02
+18.  ÷       81
+19.  +       61
+20.  STO     33
+21.  3       03
+22.  RCL     34
+23.  2       02
+24.  ENTER   41
+25.  1/x     13
+26.  −       51
+27.  2       02
+28.  ÷       81
+29.  x><y    22
+30.  ÷       81
+31.  RCL     34
+32.  1       01
+33.  f       31
+34.  sin     12
+35.  RCL     34
+36.  3       03
+37.  ÷       81
+38.  R/S     84
+39.  g       32
+40.  R->P    00
+41.  1/x     13
+42.  x><y    22
+43.  CHS     42
+44.  x><y    22
+45.  f       31
+46.  P->R    00
+47.  GTO 00  -00

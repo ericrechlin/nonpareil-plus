@@ -1,0 +1,12 @@
+model: 55
+source: HP-55 Statistics Programs, book page 7 (PDF page 11): Examples
+# User form step 2: key m, BST R/S (m is displayed), then key n, R/S => mPn.
+# The book's step 2' fast path (n GTO 40 R/S when m < 69) stops at step 44 as
+# printed and does not reach a result, so both examples run the standard path,
+# which the book's m > 69 case (Example 2) needs anyway.
+# Example 1: 27P5 = 9687600.00
+keys: 27 BST R/S => 27.00
+keys: 5 R/S => 9687600.00
+# Example 2: 73P4 = 26122320.00
+keys: 73 BST R/S => 73.00
+keys: 4 R/S => 26122320.00

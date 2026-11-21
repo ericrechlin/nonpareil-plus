@@ -1,0 +1,56 @@
+model: 55
+title: Complex Arithmetic, +, -, ×, ÷
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 6-8 (PDF pages 10-12)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# R1 = x (real part), R2 = y (imaginary part) of the current value; the answer
+# is left in X, Y and in R1, R2 so operations chain (book page 6).
+# Entry: z2 keyed as b2 ENTER a2, then Addition GTO 05 R/S, Subtraction BST R/S,
+# Multiplication GTO 20 R/S, Division GTO 13 R/S (book page 8).
+01.  CHS     42
+02.  x><y    22
+03.  CHS     42
+04.  x><y    22
+05.  RCL     34
+06.  1       01
+07.  +       61
+08.  x><y    22
+09.  RCL     34
+10.  2       02
+11.  +       61
+12.  GTO 43  -43
+13.  g       32
+14.  R->P    00
+15.  1/x     13
+16.  x><y    22
+17.  CHS     42
+18.  x><y    22
+19.  GTO 22  -22
+20.  g       32
+21.  R->P    00
+22.  STO     33
+23.  3       03
+24.  RDN     23
+25.  RCL     34
+26.  2       02
+27.  RCL     34
+28.  1       01
+29.  g       32
+30.  R->P    00
+31.  RCL     34
+32.  3       03
+33.  x       71
+34.  STO     33
+35.  3       03
+36.  RDN     23
+37.  +       61
+38.  RCL     34
+39.  3       03
+40.  f       31
+41.  P->R    00
+42.  x><y    22
+43.  STO     33
+44.  2       02
+45.  x><y    22
+46.  STO     33
+47.  1       01
+48.  GTO 00  -00

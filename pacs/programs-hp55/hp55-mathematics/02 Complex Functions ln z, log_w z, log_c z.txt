@@ -1,0 +1,61 @@
+model: 55
+title: Complex Functions ln z, log_w z, log_c z
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 9-11 (PDF pages 13-15)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# RADIAN mode (book page 9). ln z: z keyed b1 ENTER a1, BST R/S.
+# log_w z: the base w stored (b2 STO 2, a2 STO 1), then z keyed
+# b1 ENTER a1, GTO 06 R/S. log_c z: c stored (c STO 1), z keyed
+# b1 ENTER a1, GTO 35 R/S. Answer x in X, y in Y (x<>y); R3 = |ln z|/|ln w|.
+# The form's log_w rows print "store z / enter w", but its Example 2
+# (log base 1+i of 1.49+4.13i = 2.00 - 1.00i) fixes the roles: the keyed
+# number is the argument z, the stored pair the base w.
+01.  g       32
+02.  R->P    00
+03.  f       31
+04.  ln      22
+05.  GTO 00  -00
+06.  g       32
+07.  R->P    00
+08.  f       31
+09.  ln      22
+10.  g       32
+11.  R->P    00
+12.  RCL     34
+13.  2       02
+14.  RCL     34
+15.  1       01
+16.  g       32
+17.  R->P    00
+18.  f       31
+19.  ln      22
+20.  g       32
+21.  R->P    00
+22.  x><y    22
+23.  RDN     23
+24.  ÷       81    # LOOK the smudged glyph reads "+" to OCR; the code 81
+                   # and Examples 2-3 (a division) settle the obelus ÷
+25.  STO     33
+26.  3       03
+27.  RDN     23
+28.  −       51    # LOOK same smudge; code 51 and Example 2 settle −
+29.  CHS     42
+30.  RCL     34
+31.  3       03
+32.  f       31
+33.  P->R    00
+34.  GTO 00  -00
+35.  g       32
+36.  R->P    00
+37.  f       31
+38.  ln      22
+39.  RCL     34
+40.  1       01
+41.  f       31
+42.  ln      22
+43.  ÷       81    # LOOK as step 24
+44.  x><y    22
+45.  f       31
+46.  LAST X  34
+47.  ÷       81    # LOOK as step 24
+48.  x><y    22
+49.  GTO 00  -00

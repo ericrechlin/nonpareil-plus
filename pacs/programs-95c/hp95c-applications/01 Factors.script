@@ -1,0 +1,21 @@
+model: 95c
+source: HP-95C Applications, book page 22 (PDF page 24): Examples
+# The program prints each factor with PRTX; the book's outputs show each value
+# followed by the *** marker. Printer switch (1) in NORM (2) also echoes the
+# keyed entry and R/S on the tape.
+switch: 1 2
+# Example 1: Find the prime factors of 924, i.e. 924 = 2 x 2 x 3 x 7 x 11.
+keys: 924 GTO A R/S
+print: 924.00 GTOA
+print: R/S
+print: 2.00 ***
+print: 2.00 ***
+print: 3.00 ***
+print: 7.00 ***
+print: 11.00 ***
+keys: 3623 GTO A R/S
+print: 3623.00 GTOA
+print: R/S
+# The prime search runs d to 61; each GTO 7 wraps the whole program memory.
+wait: 240
+print: 3623.00 ***

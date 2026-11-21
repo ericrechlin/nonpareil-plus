@@ -1,0 +1,11 @@
+model: 55
+source: HP-55 Statistics Programs, book page 11 (PDF page 15): Example
+# User form: step 2 initializes (BST R/S), step 3 keys each pair
+# (P[Ei] ENTER P[A/Ei] R/S, display shows i), step 4 computes P[Ek/A]
+# (P[Ek] ENTER P[A/Ek] GTO 29 R/S).
+# Example: P[E1] = 0.95, P[A/E1] = 0.005, P[E2] = 0.05, P[A/E2] = 0.995,
+# then P[E1/A] = .09.
+keys: BST R/S => 0.00
+keys: 0.95 ENTER 0.005 R/S => 1.00
+keys: 0.05 ENTER 0.995 R/S => 2.00
+keys: 0.95 ENTER 0.005 GTO 29 R/S => .09

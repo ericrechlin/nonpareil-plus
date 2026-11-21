@@ -1,0 +1,59 @@
+model: 55
+title: Permutation
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 6-7 (PDF pages 10-11)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+# mPn = m!/(m-n)! for integers 0 <= n <= m. R0 holds m; the standard path
+# (steps 05-34) multiplies the factors m down to m-n+1 so m may exceed 69,
+# while steps 40-49 (user form step 2': key n GTO 40 R/S when m < 69) use the
+# factorial key but stop at step 44 as printed. Conditional branches are
+# f GTO nn (x<=y) and g GTO nn (x=y); the book prints the key entry as
+# "x=y 35" etc. for the g form.
+01.  ENTER    41
+02.  STO      33
+03.  0        00
+04.  R/S      84
+05.  g        32
+06.  x=y 35   -35
+07.  f        31
+08.  x<=y 11  -11
+09.  0        00
+10.  ÷        81
+11.  1        01
+12.  g        32
+13.  x=y 32   -32
+14.  CLx      44
+15.  g        32
+16.  x=y 38   -38
+17.  +        61
+18.  −        51
+19.  1        01
+20.  +        61
+21.  x        71
+22.  f        31
+23.  LAST X   34
+24.  RCL      34
+25.  0        00
+26.  1        01
+27.  −        51
+28.  g        32
+29.  x=y 32   -32
+30.  RDN      23
+31.  GTO 19   -19
+32.  RDN      23
+33.  RDN      23
+34.  GTO 00   -00
+35.  f        31
+36.  n!       43
+37.  GTO 00   -00
+38.  1        01
+39.  GTO 00   -00
+40.  ENTER    41
+41.  f        31
+42.  n!       43
+43.  x><y     22
+44.  R/S      84
+45.  −        51
+46.  f        31
+47.  n!       43
+48.  ÷        81
+49.  GTO 00   -00

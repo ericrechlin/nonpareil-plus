@@ -1,0 +1,44 @@
+model: 55
+title: Bayes' Formula
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 10-11 (PDF pages 14-15)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+# P[Ek/A] = P[Ek]P[A/Ek] / sum over i of P[Ei]P[A/Ei] (book page 10). R0 holds
+# the running sum and R1 the index i. The loop (steps 06-17) stops on each
+# pair: key P[Ei] ENTER P[A/Ei] R/S and the display shows i; steps 18-28 (user
+# form step 3', GTO 18) subtract an erroneous pair again. Step 4: key
+# P[Ek] ENTER P[A/Ek] GTO 29 R/S => P[Ek/A]. Steps 08-10 are storage
+# arithmetic, STO + 0, and 19-21 STO - 0. Rows 34-49 of the book's table are
+# blank.
+01.  0        00
+02.  STO      33
+03.  0        00
+04.  STO      33
+05.  1        01
+06.  R/S      84
+07.  x        71
+08.  STO      33
+09.  +        61
+10.  0        00
+11.  RCL      34
+12.  1        01
+13.  1        01
+14.  +        61
+15.  STO      33
+16.  1        01
+17.  GTO 06   -06
+18.  x        71
+19.  STO      33
+20.  −        51
+21.  0        00
+22.  RCL      34
+23.  1        01
+24.  1        01
+25.  −        51
+26.  STO      33
+27.  1        01
+28.  GTO 06   -06
+29.  x        71
+30.  RCL      34
+31.  0        00
+32.  ÷        81
+33.  GTO 00   -00
