@@ -1,0 +1,53 @@
+model: 55
+title: Kruskal-Wallis Statistic
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 121-123 (PDF pages 125-127)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+01.  STO         33
+02.  +           61
+03.  2           02
+04.  RCL         34
+05.  1           01
+06.  1           01
+07.  +           61
+08.  STO         33
+09.  1           01
+10.  GTO 00      -00
+11.  RCL         34
+12.  1           01
+13.  STO         33
+14.  +           61
+15.  0           00
+16.  RCL         34
+17.  2           02
+18.  g           32
+19.  x²          42
+20.  x<>y        22
+21.  ÷           81
+22.  STO         33
+23.  +           61
+24.  3           03
+25.  RCL         34
+26.  4           04
+27.  1           01
+28.  +           61
+29.  STO         33
+30.  4           04
+31.  0           00
+32.  STO         33
+33.  1           01
+34.  STO         33
+35.  2           02
+36.  RCL         34
+37.  4           04
+38.  GTO 00      -00
+39.  ÷           81
+40.  RCL         34
+41.  0           00
+42.  1           01
+43.  +           61
+44.  ÷           81
+45.  f           31
+46.  LAST X      34
+47.  −           51
+48.  3           03
+49.  ×           71

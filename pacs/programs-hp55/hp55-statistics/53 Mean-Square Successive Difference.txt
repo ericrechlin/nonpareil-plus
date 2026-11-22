@@ -1,0 +1,53 @@
+model: 55
+title: Mean-Square Successive Difference
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 126-127 (PDF pages 130-131)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+01.  RCL         34
+02.  .           83
+03.  6           06
+04.  x<>y        22
+05.  −           51
+06.  f           31
+07.  LAST X      34
+08.  STO         33
+09.  .           83
+10.  6           06
+11.  Σ+          11
+12.  GTO 00      -00
+13.  g           32
+14.  s           33
+15.  g           32
+16.  x²          42
+17.  RCL         34
+18.  .           83
+19.  0           00
+20.  1           01
+21.  −           51
+22.  ×           71
+23.  RCL         34
+24.  .           83
+25.  4           04
+26.  x<>y        22
+27.  ÷           81
+28.  R/S         84
+29.  2           02
+30.  ÷           81
+31.  1           01
+32.  x<>y        22
+33.  −           51
+34.  RCL         34
+35.  .           83
+36.  0           00
+37.  2           02
+38.  −           51
+39.  RCL         34
+40.  .           83
+41.  0           00
+42.  g           32
+43.  x²          42
+44.  1           01
+45.  −           51
+46.  ÷           81
+47.  f           31
+48.  √x          42
+49.  ÷           81
