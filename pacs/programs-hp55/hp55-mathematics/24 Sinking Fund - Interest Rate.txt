@@ -1,0 +1,54 @@
+model: 55
+title: Sinking Fund - Interest Rate
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 60-62 (PDF pages 64-66)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# Store n in R1, the nonzero initial rate in R2, and FV/PMT in R3. Newton iteration leaves the rate in R2.
+01.  RCL          34
+02.  3            03
+03.  RCL          34
+04.  2            02
+05.  ×            71
+06.  1            01
+07.  +            61
+08.  RCL          34
+09.  2            02
+10.  1            01
+11.  +            61
+12.  RCL          34
+13.  1            01
+14.  yˣ           12
+15.  STO          33
+16.  4            04
+17.  −            51
+18.  RCL          34
+19.  1            01
+20.  1            01
+21.  RCL          34
+22.  2            02
+23.  1/x          13
+24.  +            61
+25.  ÷            81
+26.  1            01
+27.  −            51
+28.  RCL          34
+29.  4            04
+30.  ×            71
+31.  1            01
+32.  +            61
+33.  RCL          34
+34.  2            02
+35.  ÷            81
+36.  ÷            81
+37.  STO          33
+38.  +            61
+39.  2            02
+40.  ENTER        41
+41.  ×            71
+42.  EEX          43
+43.  CHS          42
+44.  1            01
+45.  2            02
+46.  f            31
+47.  x≤y 01       -01
+48.  RCL          34
+49.  2            02

@@ -1,0 +1,50 @@
+model: 55
+title: Determinant and Inverse of a 2 x 2 Matrix
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 78-79 (PDF pages 82-83)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# Store matrix entries rowwise in R1 through R4. The determinant is in R9. Resume to compute the inverse in R5 through R8.
+01.  RCL          34
+02.  4            04
+03.  RCL          34
+04.  1            01
+05.  ×            71
+06.  RCL          34
+07.  2            02
+08.  RCL          34
+09.  3            03
+10.  ×            71
+11.  −            51
+12.  STO          33
+13.  9            09
+14.  R/S          84
+15.  RCL          34
+16.  4            04
+17.  RCL          34
+18.  9            09
+19.  ÷            81
+20.  STO          33
+21.  5            05
+22.  RCL          34
+23.  1            01
+24.  RCL          34
+25.  9            09
+26.  ÷            81
+27.  STO          33
+28.  8            08
+29.  RCL          34
+30.  2            02
+31.  RCL          34
+32.  9            09
+33.  ÷            81
+34.  CHS          42
+35.  STO          33
+36.  6            06
+37.  RCL          34
+38.  3            03
+39.  RCL          34
+40.  9            09
+41.  ÷            81
+42.  CHS          42
+43.  STO          33
+44.  7            07
+45.  GTO 00       -00

@@ -1,0 +1,9 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 79 (PDF page 83)
+keys: 1 STO 1 4 STO 2 3 STO 3 2 STO 4 BST R/S => -10.00
+keys: R/S
+wait: 6
+keys: RCL 5 => -.20
+keys: RCL 6 => .40
+keys: RCL 7 => .30
+keys: RCL 8 => -.10

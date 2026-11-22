@@ -1,0 +1,12 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 62 (PDF page 66)
+keys: #24 4 10000 ENTER 600 ÷ STO 3 10 STO 1
+keys: .1365 STO 2 BST R/S
+wait: 60
+keys: RCL 2 => .1093
+keys: .10 STO 2 GTO 01 R/S
+wait: 60
+keys: RCL 2 => .1093
+keys: .20 STO 2 GTO 01 R/S
+wait: 60
+keys: RCL 2 => .1093
