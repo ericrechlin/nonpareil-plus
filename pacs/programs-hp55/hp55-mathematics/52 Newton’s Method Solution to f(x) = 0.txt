@@ -1,0 +1,42 @@
+model: 55
+title: Newton’s Method Solution to f(x) = 0
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 126-129 (PDF pages 130-133)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# The Newton driver is in steps 01–17. The following steps implement the printed cubic example. Replace them with f(x)/f′(x) for another equation and end with GTO 04.
+01.  RCL          34
+02.  1            01
+03.  GTO 18       -18
+04.  STO          33
+05.  −            51
+06.  1            01
+07.  ENTER        41
+08.  ×            71
+09.  EEX          43
+10.  1            01
+11.  2            02
+12.  CHS          42
+13.  f            31
+14.  x≤y 01       -01
+15.  RCL          34
+16.  1            01
+17.  GTO 00       -00
+18.  ENTER        41
+19.  ENTER        41
+20.  ENTER        41
+21.  ×            71
+22.  ×            71
+23.  x⇄y          22
+24.  2            02
+25.  ×            71
+26.  −            51
+27.  4            04
+28.  −            51
+29.  x⇄y          22
+30.  ENTER        41
+31.  ×            71
+32.  3            03
+33.  ×            71
+34.  2            02
+35.  −            51
+36.  ÷            81
+37.  GTO 04       -04

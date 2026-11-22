@@ -1,0 +1,8 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 117 (PDF page 121)
+keys: 1 STO 0 4 CHS STO 1 7 STO 2 10 CHS STO 3 0 STO 4 8 STO 5 2 BST R/S => 1.00
+keys: R/S => -2.00
+keys: R/S => 3.00
+keys: R/S => -4.00
+keys: R/S => -8.00
+keys: R/S => -8.00

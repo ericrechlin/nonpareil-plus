@@ -1,0 +1,5 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 128 (PDF page 132)
+keys: 10 STO 1 BST R/S
+wait: 60
+keys: => 2.00

@@ -1,0 +1,13 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 111 (PDF page 115)
+keys: .1 STO 4 .5 CHS ENTER 1 BST R/S => 1.10
+keys: x<>y => -.40
+keys: x<>y R/S => 1.20
+keys: x<>y => -.28
+keys: x<>y R/S => 1.30
+keys: x<>y => -.15
+keys: x<>y R/S => 1.40
+# At x = 1.4 the emulator uses scientific notation, printed as .01 in the manual.
+keys: x<>y => 9.090909000-03
+keys: x<>y R/S => 1.50
+keys: x<>y => .18

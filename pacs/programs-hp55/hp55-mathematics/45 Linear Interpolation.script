@@ -1,0 +1,4 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 113 (PDF page 117)
+keys: #24 5 1.2 STO 1 .30119 STO 2 1.3 STO 3 .27253 STO 4 1.27 BST R/S => .28113
+keys: 1.29 GTO 01 R/S => .27540
