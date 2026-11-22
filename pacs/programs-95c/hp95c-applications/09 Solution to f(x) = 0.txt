@@ -1,0 +1,90 @@
+model: 95c
+title: Solution to f(x) = 0
+source: HP-95C Applications (00095-90003, 1977), book pages 70-72 (PDF pages 72-74)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+# Slot A is the root finder. Slot B is the example function, ln(x) + 3x − R1.
+# Replace the instructions in slot B to solve a different function.
+A-001  S.1        35 66 1
+A-002  B          b
+A-003  S.2        35 66 2
+A-004  R/S        64
+A-005  S.3        35 66 3
+A-006  B          b
+A-007  S.4        35 66 4
+A-008  R/S        64
+A-009  2          2
+A-010  GTO1       63 1
+A-011  LBL0       61 63 0
+A-012  X=Y        61 41
+A-013  GTO9       63 9
+A-014  LSTX       61 0
+A-015  S.4        35 66 4
+A-016  R.5        45 66 5
+A-017  S.3        35 66 3
+A-018  2          2
+A-019  LBL1       61 63 1
+A-020  S.0        35 66 0
+A-021  R.1        45 66 1
+A-022  S.5        35 66 5
+A-023  R.5        45 66 5
+A-024  R.3        45 66 3
+A-025  -          49
+A-026  R.4        45 66 4
+A-027  R.2        45 66 2
+A-028  ÷          24
+A-029  1          1
+A-030  -          49
+A-031  EEX        23
+A-032  CHS        22
+A-033  9          9
+A-034  -          49
+A-035  ÷          24
+A-036  +          59
+A-037  X≠Y        61 42
+A-038  GTO2       63 2
+A-039  R.3        45 66 3
+A-040  -          49
+A-041  9          9
+A-042  ÷          24
+A-043  -          49
+A-044  X≠Y        61 42
+A-045  GTO2       63 2
+A-046  S.1        35 66 1
+A-047  R/S        64
+A-048  LBL2       61 63 2
+A-049  S.1        35 66 1
+A-050  B          b
+A-051  R.4        45 66 4
+A-052  R.2        45 66 2
+A-053  ×          39
+A-054  0          0
+A-055  LSTX       61 0
+A-056  R↑         13
+A-057  S.2        35 66 2
+A-058  X⇄Y        11
+A-059  ×          39
+A-060  X≤Y        61 43
+A-061  GTO0       63 0
+A-062  R↓         12
+A-063  X≤Y        61 43
+A-064  GTO0       63 0
+A-065  R.0        45 66 0
+A-066  R.4        45 66 4
+A-067  X⇄Y        11
+A-068  ÷          24
+A-069  S.4        35 66 4
+A-070  CL X       55
+A-071  LSTX       61 0
+A-072  ENT↑       21
+A-073  +          59
+A-074  GTO1       63 1
+A-075  LBL9       61 63 9
+A-076  R.1        45 66 1
+B-001  LN         61 4
+B-002  LSTX       61 0
+B-003  3          3
+B-004  ×          39
+B-005  +          59
+B-006  R 1        45 1
+B-007  -          49
+B-008  RTN        61 53

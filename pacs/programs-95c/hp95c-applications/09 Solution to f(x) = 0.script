@@ -1,0 +1,8 @@
+model: 95c
+source: HP-95C Applications, book pages 71-72 (PDF pages 73-74): Example
+keys: 10.8074 STO 1 1 A => -7.81
+keys: 5 R/S => 5.80
+keys: R/S
+wait: 120
+keys: => 3.21
+keys: B => 0.00
