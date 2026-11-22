@@ -1,0 +1,6 @@
+model: 95c
+source: HP-95C Applications (00095-90003, 1977), book pages 75-77 (PDF pages 77-79)
+keys: 0 ENTER 2 g 0 × A => 0.00
+keys: 16 R/S
+wait: 120
+keys: => 8.36

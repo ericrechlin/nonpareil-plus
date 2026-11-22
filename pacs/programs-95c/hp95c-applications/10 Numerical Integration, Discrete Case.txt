@@ -1,0 +1,47 @@
+model: 95c
+title: Numerical Integration, Discrete Case
+source: HP-95C Applications (00095-90003, 1977), book pages 72-74 (PDF pages 74-76)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+A-001  S 9        35 9
+A-002  R/S        64
+A-003  CL Σ       62 13
+A-004  S.1        35 66 1
+A-005  S.3        35 66 3
+A-006  CL X       55
+A-007  LBL9       61 63 9
+A-008  R/S        64
+A-009  S 8        35 8
+A-010  ENT↑       21
+A-011  +          59
+A-012  ENT↑       21
+A-013  +          59
+A-014  LSTX       61 0
+A-015  Σ+         67
+A-016  R/S        64
+A-017  S 8        35 8
+A-018  ENT↑       21
+A-019  +          59
+A-020  ENT↑       21
+A-021  Σ+         67
+A-022  GTO9       63 9
+A-023  LBL1       61 63 1
+A-024  2          2
+A-025  R.1        45 66 1
+A-026  GTO0       63 0
+A-027  LBL2       61 63 2
+A-028  R.0        45 66 0
+A-029  2          2
+A-030  ÷          24
+A-031  FRAC       62 1
+A-032  CHS        22
+A-033  X≠0        62 42
+A-034  √X         41
+A-035  3          3
+A-036  R.3        45 66 3
+A-037  LBL0       61 63 0
+A-038  R 8        45 8
+A-039  -          49
+A-040  R 9        45 9
+A-041  ×          39
+A-042  X⇄Y        11
+A-043  ÷          24

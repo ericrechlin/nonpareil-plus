@@ -1,0 +1,66 @@
+model: 95c
+title: Numerical Integration, Simpson's Rule
+source: HP-95C Applications (00095-90003, 1977), book pages 75-77 (PDF pages 77-79)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+# Slot B contains the manual’s example function. Replace it to integrate another function.
+A-001  S.3        35 66 3
+A-002  X⇄Y        11
+A-003  S.2        35 66 2
+A-004  R/S        64
+A-005  S I        35 52
+A-006  2          2
+A-007  ÷          24
+A-008  FRAC       62 1
+A-009  CHS        22
+A-010  X≠0        62 42
+A-011  √X         41
+A-012  R.2        45 66 2
+A-013  B          b
+A-014  S.1        35 66 1
+A-015  R.3        45 66 3
+A-016  B          b
+A-017  R.1        45 66 1
+A-018  +          59
+A-019  S.1        35 66 1
+A-020  R.3        45 66 3
+A-021  R.2        45 66 2
+A-022  S.5        35 66 5
+A-023  -          49
+A-024  I          52
+A-025  ÷          24
+A-026  S.4        35 66 4
+A-027  2          2
+A-028  S.0        35 66 0
+A-029  DSZ        62 52
+A-030  LBL9       61 63 9
+A-031  R.4        45 66 4
+A-032  R.5        45 66 5
+A-033  +          59
+A-034  S.5        35 66 5
+A-035  B          b
+A-036  6          6
+A-037  R.0        45 66 0
+A-038  -          49
+A-039  S.0        35 66 0
+A-040  ×          39
+A-041  R.1        45 66 1
+A-042  +          59
+A-043  S.1        35 66 1
+A-044  DSZ        62 52
+A-045  GTO9       63 9
+A-046  R.1        45 66 1
+A-047  R.4        45 66 4
+A-048  ×          39
+A-049  3          3
+A-050  ÷          24
+B-001  RAD        62 22
+B-002  COS        61 8
+B-003  1          1
+B-004  X⇄Y        11
+B-005  -          49
+B-006  .          66
+B-007  2          2
+B-008  5          5
+B-009  +          59
+B-010  1/X        44
+B-011  DEG        62 21

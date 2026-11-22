@@ -1,0 +1,14 @@
+model: 95c
+source: HP-95C Applications (00095-90003, 1977), book pages 77-79 (PDF pages 79-81)
+keys: .5 A => 0.25
+keys: 1 ENTER 1 R/S
+print: .50 A
+print: 1.00 ENT↑
+print: 1.00 R/S
+print: 1.50 ***
+print: 2.06 ***
+print: 2.00 ***
+print: 2.78 ***
+print: 2.50 ***
+print: 3.28 ***
+stop:

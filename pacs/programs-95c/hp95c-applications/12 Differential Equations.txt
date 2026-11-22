@@ -1,0 +1,82 @@
+model: 95c
+title: Differential Equations
+source: HP-95C Applications (00095-90003, 1977), book pages 77-79 (PDF pages 79-81)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+# This fourth-order Runge-Kutta listing calls the editable example derivative in slot B.
+# When replacing the derivative, finish by multiplying it by register .4 (h/2).
+A-001  2          2
+A-002  ÷          24
+A-003  S.4        35 66 4
+A-004  R/S        64
+A-005  S.3        35 66 3
+A-006  X⇄Y        11
+A-007  S.2        35 66 2
+A-008  SPC        61 14
+A-009  LBL9       61 63 9
+A-010  B          b
+A-011  S.1        35 66 1
+A-012  R.3        45 66 3
+A-013  +          59
+A-014  R.2        45 66 2
+A-015  R.4        45 66 4
+A-016  +          59
+A-017  S.2        35 66 2
+A-018  B          b
+A-019  S.0        35 66 0
+A-020  R.3        45 66 3
+A-021  +          59
+A-022  R.2        45 66 2
+A-023  B          b
+A-024  R.0        45 66 0
+A-025  X⇄Y        11
+A-026  +          59
+A-027  S.0        35 66 0
+A-028  CL X       55
+A-029  LSTX       61 0
+A-030  ENT↑       21
+A-031  +          59
+A-032  R.3        45 66 3
+A-033  +          59
+A-034  R.2        45 66 2
+A-035  R.4        45 66 4
+A-036  +          59
+A-037  S.2        35 66 2
+A-038  B          b
+A-039  R.1        45 66 1
+A-040  +          59
+A-041  R.0        45 66 0
+A-042  ENT↑       21
+A-043  +          59
+A-044  +          59
+A-045  3          3
+A-046  ÷          24
+A-047  R.3        45 66 3
+A-048  +          59
+A-049  S.3        35 66 3
+A-050  R.2        45 66 2
+A-051  PRTX       14
+A-052  R.3        45 66 3
+A-053  PRTX       14
+A-054  SPC        61 14
+A-055  X⇄Y        11
+A-056  GTO9       63 9
+B-001  RAD        62 22
+B-002  S 1        35 1
+B-003  X⇄Y        11
+B-004  S 2        35 2
+B-005  X⇄Y        11
+B-006  →P         62 6
+B-007  LN         61 4
+B-008  S 3        35 3
+B-009  R↓         12
+B-010  R 1        45 1
+B-011  SIN        61 7
+B-012  +          59
+B-013  R 2        45 2
+B-014  R 3        45 3
+B-015  -          49
+B-016  ÷          24
+B-017  DEG        62 21
+B-018  R.4        45 66 4
+B-019  ×          39
+B-020  RTN        61 53
