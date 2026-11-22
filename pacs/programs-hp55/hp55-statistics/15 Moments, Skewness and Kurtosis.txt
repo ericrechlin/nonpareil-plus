@@ -1,0 +1,53 @@
+model: 55
+title: Moments, Skewness and Kurtosis
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 34-36 (PDF pages 38-40)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+01.  x           71
+02.  3           03
+03.  x           71
+04.  −           51
+05.  RCL         34
+06.  1           01
+07.  ÷           81
+08.  RCL         34
+09.  0           00
+10.  3           03
+11.  y^x         12
+12.  2           02
+13.  x           71
+14.  +           61
+15.  R/S         84
+16.  RCL         34
+17.  .           83
+18.  2           02
+19.  RCL         34
+20.  0           00
+21.  RCL         34
+22.  .           83
+23.  5           05
+24.  x           71
+25.  4           04
+26.  x           71
+27.  −           51
+28.  RCL         34
+29.  .           83
+30.  4           04
+31.  RCL         34
+32.  0           00
+33.  g           32
+34.  x²          42
+35.  x           71
+36.  6           06
+37.  x           71
+38.  +           61
+39.  RCL         34
+40.  1           01
+41.  ÷           81
+42.  RCL         34
+43.  0           00
+44.  4           04
+45.  y^x         12
+46.  3           03
+47.  x           71
+48.  −           51
+49.  GTO 00      -00

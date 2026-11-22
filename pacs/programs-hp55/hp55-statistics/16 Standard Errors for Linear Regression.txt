@@ -1,0 +1,53 @@
+model: 55
+title: Standard Errors for Linear Regression
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 37-39 (PDF pages 41-43)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+01.  x           71
+02.  −           51
+03.  RCL         34
+04.  .           83
+05.  5           05
+06.  RCL         34
+07.  1           01
+08.  x           71
+09.  −           51
+10.  RCL         34
+11.  .           83
+12.  0           00
+13.  2           02
+14.  −           51
+15.  ÷           81
+16.  f           31
+17.  √x          42
+18.  R/S         84
+19.  RCL         34
+20.  .           83
+21.  2           02
+22.  RCL         34
+23.  .           83
+24.  1           01
+25.  g           32
+26.  x²          42
+27.  RCL         34
+28.  .           83
+29.  0           00
+30.  ÷           81
+31.  −           51
+32.  f           31
+33.  √x          42
+34.  ÷           81
+35.  RCL         34
+36.  .           83
+37.  2           02
+38.  RCL         34
+39.  .           83
+40.  0           00
+41.  ÷           81
+42.  f           31
+43.  √x          42
+44.  x><y        22
+45.  x           71
+46.  R/S         84
+47.  f           31
+48.  LAST X      34
+49.  GTO 00      -00

@@ -1,0 +1,11 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 37 (PDF page 41): Examples
+keys: f #61
+keys: 10.3 ENTER 3.14 BST R/S => 3.07
+keys: x<>y => 1.27
+keys: 10.3 ENTER 3.14 g 0
+wait: 2
+keys: #13 x<>y CHS x<>y f 0
+wait: 2
+keys: BST R/S => .03
+keys: x<>y => -.09

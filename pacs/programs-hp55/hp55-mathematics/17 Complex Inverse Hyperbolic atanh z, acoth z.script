@@ -1,0 +1,7 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 41 (PDF page 45): Examples
+keys: f #61
+keys: -5 ENTER 8 BST R/S => .09
+keys: x<>y => -1.51
+keys: -7 ENTER 0 GTO 37 R/S => 0.00
+keys: x<>y => .14

@@ -1,0 +1,20 @@
+model: 55
+source: HP-55 Statistics Programs, book page 39 (PDF page 43): Examples
+keys: g CLx => 0.00
+keys: 92 ENTER 26 Σ+ => 1.00
+keys: 85 ENTER 30 Σ+ => 2.00
+keys: 78 ENTER 44 Σ+ => 3.00
+keys: 81 ENTER 50 Σ+ => 4.00
+keys: 54 ENTER 62 Σ+ => 5.00
+keys: 51 ENTER 68 Σ+ => 6.00
+keys: 40 ENTER 74 Σ+ => 7.00
+
+keys: f #21 => 121.04
+keys: STO 0
+keys: x<>y STO 1 => -1.03
+keys: RCL . 4 => 35451.00
+keys: RCL 0 => 121.04
+keys: RCL . 3 => 481.00
+keys: BST R/S => 6.34
+keys: R/S => 7.47
+keys: R/S => .14
