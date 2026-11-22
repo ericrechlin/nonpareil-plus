@@ -1,0 +1,50 @@
+model: 55
+title: Moving Average
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 30-31 (PDF pages 34-35)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+01.  STO         33
+02.  .           83
+03.  6           06
+04.  RCL         34
+05.  8           08
+06.  STO         33
+07.  9           09
+08.  RCL         34
+09.  7           07
+10.  STO         33
+11.  8           08
+12.  RCL         34
+13.  6           06
+14.  STO         33
+15.  7           07
+16.  RCL         34
+17.  5           05
+18.  STO         33
+19.  6           06
+20.  RCL         34
+21.  4           04
+22.  STO         33
+23.  5           05
+24.  RCL         34
+25.  3           03
+26.  STO         33
+27.  4           04
+28.  RCL         34
+29.  2           02
+30.  STO         33
+31.  3           03
+32.  RCL         34
+33.  1           01
+34.  STO         33
+35.  2           02
+36.  RCL         34
+37.  0           00
+38.  STO         33
+39.  1           01
+40.  RCL         34
+41.  .           83
+42.  6           06
+43.  STO         33
+44.  0           00
+45.  Σ+          11
+46.  GTO 00      -00

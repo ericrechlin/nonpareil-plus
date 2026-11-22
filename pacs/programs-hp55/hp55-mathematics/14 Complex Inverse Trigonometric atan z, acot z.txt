@@ -1,0 +1,47 @@
+model: 55
+title: Complex Inverse Trigonometric atan z, acot z
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 34-35 (PDF pages 38-39)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+01.  STO         33
+02.  1           01
+03.  x><y        22
+04.  STO         33
+05.  2           02
+06.  1           01
+07.  +           61
+08.  x><y        22
+09.  g           32
+10.  R->P        00
+11.  1           01
+12.  RCL         34
+13.  2           02
+14.  −           51
+15.  RCL         34
+16.  1           01
+17.  g           32
+18.  R->P        00
+19.  x><y        22
+20.  R↓          23
+21.  ÷           81
+22.  f           31
+23.  ln          22
+24.  2           02
+25.  ÷           81
+26.  f           31
+27.  π           83
+28.  R↓          23
+29.  R↓          23
+30.  +           61
+31.  −           51
+32.  2           02
+33.  ÷           81
+34.  GTO 00      -00
+35.  g           32
+36.  R->P        00
+37.  1/x         13
+38.  x><y        22
+39.  CHS         42
+40.  x><y        22
+41.  f           31
+42.  P->R        00
+43.  GTO 01      -01

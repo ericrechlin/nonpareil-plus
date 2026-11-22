@@ -1,0 +1,13 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 31 (PDF page 35): Examples
+# The page's key-entry column says sin⁻¹. Its displayed code at step 47
+# is 12 on the calculator (sin). Code 13 selects cos instead.
+keys: f #61
+keys: 8 ENTER 5 BST R/S => .56
+keys: x<>y => 2.94
+keys: 8 ENTER 5 g 0
+wait: 2
+keys: #13 x<>y CHS x<>y f 0
+wait: 2
+keys: BST R/S => .06
+keys: x<>y => -.09

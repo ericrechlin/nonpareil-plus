@@ -1,0 +1,51 @@
+model: 55
+title: Generalized Mean
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 28-29 (PDF pages 32-33)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+01.  0           00
+02.  STO         33
+03.  0           00
+04.  STO         33
+05.  1           01
+06.  R/S         84
+07.  STO         33
+08.  2           02
+09.  R/S         84
+10.  RCL         34
+11.  2           02
+12.  y^x         12
+13.  RCL         34
+14.  1           01
+15.  +           61
+16.  STO         33
+17.  1           01
+18.  RCL         34
+19.  0           00
+20.  1           01
+21.  +           61
+22.  STO         33
+23.  0           00
+24.  GTO 09      -09
+25.  RCL         34
+26.  1           01
+27.  RCL         34
+28.  0           00
+29.  ÷           81
+30.  RCL         34
+31.  2           02
+32.  1/x         13
+33.  y^x         12
+34.  GTO 00      -00
+35.  RCL         34
+36.  2           02
+37.  y^x         12
+38.  STO         33
+39.  −           51
+40.  1           01
+41.  RCL         34
+42.  0           00
+43.  1           01
+44.  −           51
+45.  STO         33
+46.  0           00
+47.  GTO 09      -09

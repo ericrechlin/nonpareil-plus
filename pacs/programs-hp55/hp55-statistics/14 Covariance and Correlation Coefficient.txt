@@ -1,0 +1,32 @@
+model: 55
+title: Covariance and Correlation Coefficient
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 32-33 (PDF pages 36-37)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+01.  g           32
+02.  CL·R        44
+03.  R/S         84
+04.  f           31
+05.  L.R.        21
+06.  ENTER       41
+07.  g           32
+08.  s           33
+09.  ÷           81
+10.  ÷           81
+11.  R/S         84
+12.  ENTER       41
+13.  ENTER       41
+14.  g           32
+15.  s           33
+16.  x           71
+17.  x           71
+18.  R/S         84
+19.  RCL         34
+20.  .           83
+21.  0           00
+22.  ENTER       41
+23.  ENTER       41
+24.  1           01
+25.  −           51
+26.  ÷           81
+27.  ÷           81
+28.  GTO 00      -00

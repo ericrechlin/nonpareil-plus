@@ -1,0 +1,53 @@
+model: 55
+title: Complex Inverse Trigonometric asin z, acsc z
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 30-31 (PDF pages 34-35)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# Note: Step 47 uses display code 12 for sin⁻¹, as specified by the key-entry column. The printed display code 13 selects cos⁻¹.
+01.  x><y        22
+02.  STO         33
+03.  2           02
+04.  x><y        22
+05.  1           01
+06.  −           51
+07.  g           32
+08.  R->P        00
+09.  STO         33
+10.  3           03
+11.  f           31
+12.  P->R        00
+13.  2           02
+14.  +           61
+15.  g           32
+16.  R->P        00
+17.  RCL         34
+18.  3           03
+19.  +           61
+20.  2           02
+21.  ÷           81
+22.  ENTER       41
+23.  ENTER       41
+24.  ENTER       41
+25.  x           71
+26.  1           01
+27.  −           51
+28.  f           31
+29.  √x          42
+30.  +           61
+31.  f           31
+32.  ln          22
+33.  RCL         34
+34.  2           02
+35.  ENTER       41
+36.  g           32
+37.  x²          42
+38.  f           31
+39.  √x          42
+40.  ÷           81
+41.  x           71
+42.  x><y        22
+43.  RCL         34
+44.  3           03
+45.  −           51
+46.  g           32
+47.  sin⁻¹       12
+48.  GTO 00      -00

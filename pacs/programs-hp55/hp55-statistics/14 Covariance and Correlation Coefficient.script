@@ -1,0 +1,13 @@
+model: 55
+source: HP-55 Statistics Programs, book page 33 (PDF page 37): Examples
+keys: BST R/S => 0.00
+keys: 92 ENTER 26 Σ+ => 1.00
+keys: 85 ENTER 30 Σ+ => 2.00
+keys: 78 ENTER 44 Σ+ => 3.00
+keys: 81 ENTER 50 Σ+ => 4.00
+keys: 54 ENTER 62 Σ+ => 5.00
+keys: 51 ENTER 68 Σ+ => 6.00
+keys: 40 ENTER 74 Σ+ => 7.00
+keys: R/S => -.96
+keys: R/S => -354.14
+keys: R/S => -303.55

@@ -1,0 +1,23 @@
+model: 95c
+source: HP-95C Applications, book pages 16-17 (PDF pages 18-19)
+# Enter the coefficient matrix by columns in MAN print mode.
+switch: 1 0
+keys: 1 ENTER 3 ENTER -2 A => 1.00
+keys: 2 ENTER -1 ENTER 0 R/S => 2.00
+keys: -1 ENTER 1 ENTER 3 R/S => -23.00
+# B calls C once for each column of the inverse.
+keys: B
+print: 0.13 ***
+print: 0.48 ***
+print: 0.09 ***
+print: 0.26 ***
+print: -0.04 ***
+print: 0.17 ***
+print: -0.04 ***
+print: 0.17 ***
+print: 0.30 ***
+keys: => 0.30
+keys: 4 ENTER 7 ENTER 8 C
+print: 2.00 ***
+print: 3.00 ***
+print: 4.00 ***
