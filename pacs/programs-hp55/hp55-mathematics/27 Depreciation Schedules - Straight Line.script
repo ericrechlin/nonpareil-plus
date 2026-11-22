@@ -1,0 +1,5 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 69 (PDF page 73): the fleet-car example
+# $2100 (less salvage), 6 years, straight line: D and B_2.
+keys: 6 STO 1 2100 STO 3 2 STO 4 BST R/S => 350.00
+keys: R/S => 1400.00

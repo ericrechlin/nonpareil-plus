@@ -1,0 +1,50 @@
+model: 55
+title: Depreciation Schedules—Sum-of-the-Year's Digits
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 70-71 (PDF pages 74-75)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# R0 = D_k, R1 = n, R2 = n-k, R3 = PV (less salvage), R4 = k, R5 = S
+# (salvage). Store n, PV, k and S, BST R/S -> D_k; each further R/S shows
+# B_k = S + (n-k)D_k/2 then the next year's D_k.
+# The scan's key column prints the divide of step 22 as "="; the display
+# code (81) and the formula fix it.
+01.  RCL         34
+02.  1           01
+03.  RCL         34
+04.  4           04
+05.  −           51
+06.  STO         33
+07.  2           02
+08.  1           01
+09.  +           61
+10.  2           02
+11.  ×           71
+12.  RCL         34
+13.  3           03
+14.  ×           71
+15.  RCL         34
+16.  1           01
+17.  1           01
+18.  +           61
+19.  RCL         34
+20.  1           01
+21.  ×           71
+22.  ÷           81
+23.  STO         33
+24.  0           00
+25.  R/S         84
+26.  RCL         34
+27.  2           02
+28.  2           02
+29.  ÷           81
+30.  RCL         34
+31.  0           00
+32.  ×           71
+33.  RCL         34
+34.  5           05
+35.  +           61
+36.  R/S         84
+37.  1           01
+38.  STO         33
+39.  +           61
+40.  4           04
+41.  GTO 01      -01

@@ -1,0 +1,5 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 71 (PDF page 75): the car example
+# $2100 (less the $800 salvage), 6 years, SOYD: D_2 and B_2.
+keys: 6 STO 1 2100 STO 3 2 STO 4 800 STO 5 BST R/S => 500.00
+keys: R/S => 1800.00

@@ -1,0 +1,5 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 74 (PDF page 78): the fleet-car example
+# $2500, 6 years, double declining balance (R = 2): D_4 and B_4.
+keys: 2 ENTER 6 ÷ STO 1 2500 STO 3 4 STO 4 BST R/S => 246.91
+keys: R/S => 493.83
