@@ -1,0 +1,34 @@
+model: 55
+title: Area of a Triangle from Vertex Coordinates
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 164-165 (PDF pages 168-169)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# Store x₁, y₁, x₂, y₂, x₃ and y₃ in registers R1–R6. The routine returns the signed area.
+01.  RCL          34
+02.  1            01
+03.  RCL          34
+04.  4            04
+05.  RCL          34
+06.  6            06
+07.  −            51
+08.  ×            71
+09.  RCL          34
+10.  3            03
+11.  RCL          34
+12.  6            06
+13.  RCL          34
+14.  2            02
+15.  −            51
+16.  ×            71
+17.  +            61
+18.  RCL          34
+19.  5            05
+20.  RCL          34
+21.  2            02
+22.  RCL          34
+23.  4            04
+24.  −            51
+25.  ×            71
+26.  +            61
+27.  2            02
+28.  ÷            81
+29.  GTO 00       -00

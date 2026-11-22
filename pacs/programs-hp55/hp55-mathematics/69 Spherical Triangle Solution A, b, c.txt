@@ -1,0 +1,33 @@
+model: 55
+title: Spherical Triangle Solution A, b, c
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 168-169 (PDF pages 172-173)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# Store b, c and A in R2, R3 and R4. The remaining side a is also stored in R1 for the three-side program.
+01.  RCL          34
+02.  4            04
+03.  RCL          34
+04.  3            03
+05.  f            31
+06.  sin          12
+07.  f            31
+08.  R→P          00
+09.  RCL          34
+10.  2            02
+11.  f            31
+12.  sin          12
+13.  ×            71
+14.  RCL          34
+15.  2            02
+16.  f            31
+17.  cos          13
+18.  RCL          34
+19.  3            03
+20.  f            31
+21.  cos          13
+22.  ×            71
+23.  +            61
+24.  g            32
+25.  cos⁻¹        13
+26.  STO          33
+27.  1            01
+28.  GTO 00       -00

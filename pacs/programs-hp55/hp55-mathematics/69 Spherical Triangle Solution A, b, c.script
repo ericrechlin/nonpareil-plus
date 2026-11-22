@@ -1,0 +1,4 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 169 (PDF page 173)
+keys: 50.5 STO 2 47.3 STO 3 30 STO 4 BST R/S => 22.71
+keys: RCL 1 => 22.71

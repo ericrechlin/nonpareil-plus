@@ -1,0 +1,10 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 167 (PDF page 171)
+keys: 1 ENTER 3 BST R/S => 0.00
+keys: 2 ENTER 4 R/S => -1.50
+keys: 5 ENTER 4 R/S => -1.50
+keys: 5 ENTER 7 R/S => -16.50
+keys: 7 ENTER 5 R/S => -4.50
+keys: 7 ENTER 1 R/S => 23.50
+keys: 3 ENTER 1 R/S => 23.50
+keys: 1 ENTER 3 R/S => 19.50

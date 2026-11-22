@@ -1,0 +1,6 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 175 (PDF page 179)
+keys: 0 STO 1 1 STO 2 2 STO 3 1 ENTER 1 BST R/S => 0.00
+keys: x<>y => -1.00
+keys: 30 STO 1 1 CHS STO 2 4 STO 3 3 ENTER 1 GTO 01 R/S => 1.23
+keys: x<>y => -1.87
