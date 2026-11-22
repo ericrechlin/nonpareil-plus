@@ -1,0 +1,13 @@
+model: 55
+source: HP-55 Statistics Programs, book page 49 (PDF page 53): Examples
+keys: 1 STO 1 BST
+keys: 20 R/S => 9.00
+keys: f #43 => 362880.00
+keys: GTO 29 9.591 R/S => .02
+keys: f #24 9 => 1.527751934-02
+keys: #24 2
+keys: 1 STO 1 GTO 01
+keys: 3 R/S => .50
+keys: R/S => .89
+keys: 7.82 R/S => .02
+keys: f #24 9 => 2.235743714-02

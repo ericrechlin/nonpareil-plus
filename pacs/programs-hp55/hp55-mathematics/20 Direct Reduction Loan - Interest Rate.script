@@ -1,0 +1,13 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 50 (PDF page 54): Examples
+keys: #24 4 30000 ENTER 179.86 ÷ STO 3 360 STO 1
+keys: RCL 3 #13 RCL 1 ENTER #71 #13 RCL 3 #71 − STO 2 => .0047
+keys: BST R/S
+wait: 45
+keys: RCL 2 => .0050
+keys: .001 STO 2 GTO 01 R/S
+wait: 60
+keys: RCL 2 => .0050
+keys: .01 STO 2 GTO 01 R/S
+wait: 60
+keys: RCL 2 => .0050

@@ -1,0 +1,53 @@
+model: 55
+title: Chi-Square Density Function
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 48-49 (PDF pages 52-53)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+01.  ENTER       41
+02.  2           02
+03.  ÷           81
+04.  1           01
+05.  −           51
+06.  STO         33
+07.  0           00
+08.  R/S         84
+09.  .           83
+10.  5           05
+11.  g           32
+12.  x=y 20      -20
+13.  R↓          23
+14.  STO         33
+15.  x           71
+16.  1           01
+17.  1           01
+18.  −           51
+19.  GTO 09      -09
+20.  RCL         34
+21.  1           01
+22.  x           71
+23.  f           31
+24.  π           83
+25.  f           31
+26.  √x          42
+27.  x           71
+28.  R/S         84
+29.  STO         33
+30.  2           02
+31.  RCL         34
+32.  0           00
+33.  y^x         12
+34.  x><y        22
+35.  ÷           81
+36.  2           02
+37.  RCL         34
+38.  0           00
+39.  1           01
+40.  +           61
+41.  y^x         12
+42.  ÷           81
+43.  RCL         34
+44.  2           02
+45.  2           02
+46.  ÷           81
+47.  g           32
+48.  e^x         22
+49.  ÷           81

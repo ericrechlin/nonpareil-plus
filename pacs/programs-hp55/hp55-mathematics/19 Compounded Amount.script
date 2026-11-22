@@ -1,0 +1,8 @@
+model: 55
+source: HP-55 Mathematics Programs, book pages 46-47 (PDF pages 50-51): Examples and instructions
+keys: 5 STO 1 .06 STO 2 1500 STO 3 BST R/S => 2007.34
+keys: -5 STO 1 .06 STO 2 2007.34 STO 3 GTO 01 R/S => 1500.00
+keys: 200 ENTER 100 ÷ STO 4 .015 STO 2 GTO 12 R/S => 46.56
+keys: 3000 ENTER 2000 ÷ STO 4 60 STO 1 #24 4 GTO 24 R/S => .0068
+keys: 12 #71 100 #71 #24 2 => 8.14
+keys: 5 STO 1 .06 STO 2 1500 STO 3 GTO 33 R/S => 507.34

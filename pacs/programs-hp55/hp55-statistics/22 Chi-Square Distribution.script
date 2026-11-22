@@ -1,0 +1,12 @@
+model: 55
+source: HP-55 Statistics Programs, book page 51 (PDF page 55): Examples
+keys: .01527751934 ENTER 9.591 BST R/S => 9.59
+keys: 20 R/S
+wait: 120
+keys: f #24 5 => 2.50034 -02
+keys: #24 2 => .03
+keys: .02235743714 ENTER 7.82 GTO 01 R/S => 7.82
+keys: 3 R/S
+wait: 120
+keys: f #24 5 => 9.50118 -01
+keys: #24 2 => .95
