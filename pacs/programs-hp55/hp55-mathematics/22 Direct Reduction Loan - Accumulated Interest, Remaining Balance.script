@@ -1,0 +1,8 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 56 (PDF page 60): Examples 1-2
+# Monthly rate first: .08 / 12 (the example's mortgage is 8%/yr).
+# Example 1: $30,000, 30 years, $220.13 payment - interest in the first 36
+# payments (payments 1..36: j = 0, k = 36) -> $7108.72
+keys: .08 ENTER 12 ÷ STO 2 360 STO 1 220.13 STO 3 36 STO 4 0 STO 5 BST R/S => 7108.72
+# Example 2: remaining balance after the 36th payment -> $29,184.13
+keys: GTO 32 R/S => 29184.13

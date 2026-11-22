@@ -1,0 +1,11 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 53 (PDF page 57): Examples 1-3
+# Monthly rate first: .095 / 12 (the book's note).
+keys: .095 ENTER 12 ÷ STO 2
+# Example 1: payment on a $4000 loan, 30 months at 9.5%/yr -> $150.32
+keys: 4000 STO 3 30 STO 1 BST R/S => 150.32
+# Example 2: present value of $150/month for 30 months -> $3991.55
+keys: 150 STO 3 30 STO 1 GTO 15 R/S => 3991.55
+# Example 3: number of $100 payments on $4000 -> 48.29 (4.02 years)
+keys: 4000 ENTER 100 ÷ STO 3 GTO 32 R/S => 48.29
+keys: 12 ÷ => 4.02

@@ -1,0 +1,18 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 59 (PDF page 63): the three-row example
+# $30,000 at 7%/yr, $200 monthly. Monthly rate: .07 / 12.
+keys: .07 ENTER 12 ÷ STO 2 200 STO 3 30000 STO 4
+# Payment 1: I = 175.00, PP = 25.00, PV = 29,975.00
+keys: BST R/S => 175.00
+keys: R/S => 25.00
+keys: R/S => 29975.00
+# Payment 2: I = 174.85, PP = 25.15, PV = 29,949.85
+keys: R/S => 174.85
+keys: R/S => 25.15
+keys: R/S => 29949.85
+# Payment 3: I = 174.71, PP = 25.29, PV = 29,924.56
+keys: R/S => 174.71
+keys: R/S => 25.29
+keys: R/S => 29924.56
+# Accumulated interest after payment 3 (the example table's last column)
+keys: RCL 1 => 524.56
