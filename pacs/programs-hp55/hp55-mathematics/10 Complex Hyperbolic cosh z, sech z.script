@@ -1,0 +1,10 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 27 (PDF page 31): Examples
+keys: f #61
+# cosh(1 + 2i)
+keys: 2 ENTER 1 BST R/S => -.64
+keys: x<>y => 1.07
+# sech(1 + 2i), preserving X and Y at the first halt.
+keys: GTO 00 2 ENTER 1 BST R/S => -.64
+keys: R/S => -.41
+keys: x<>y => -.69

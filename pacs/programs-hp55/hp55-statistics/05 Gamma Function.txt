@@ -1,0 +1,53 @@
+model: 55
+title: Gamma Function
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 14-15 (PDF pages 18-19)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+01.  5           05
+02.  +           61
+03.  ENTER       41
+04.  1/x         13
+05.  ENTER       41
+06.  x           71
+07.  ENTER       41
+08.  ENTER       41
+09.  3           03
+10.  0           00
+11.  ÷           81
+12.  1           01
+13.  −           51
+14.  x           71
+15.  1           01
+16.  2           02
+17.  ÷           81
+18.  x><y        22
+19.  f           31
+20.  ln          22
+21.  −           51
+22.  x           71
+23.  +           61
+24.  CHS         42
+25.  g           32
+26.  e^x         22
+27.  x><y        22
+28.  ENTER       41
+29.  +           61
+30.  f           31
+31.  π           83
+32.  x           71
+33.  f           31
+34.  √x          42
+35.  x           71
+36.  STO         33
+37.  0           00
+38.  CLx         44
+39.  5           05
+40.  −           51
+41.  STO         33
+42.  ÷           81
+43.  0           00
+44.  1           01
+45.  +           61
+46.  f           31
+47.  x≤y 41      -41
+48.  RCL         34
+49.  0           00

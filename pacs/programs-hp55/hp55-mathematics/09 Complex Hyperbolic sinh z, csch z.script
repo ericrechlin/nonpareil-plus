@@ -1,0 +1,11 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 25 (PDF page 29): Examples
+# The user form specifies f RAD, on the gold + key.
+keys: f #61
+# sinh(3 - 2i)
+keys: -2 ENTER 3 BST R/S => -4.17
+keys: x<>y => -9.15
+# Start a new case and run again without disturbing X and Y at the halt.
+keys: GTO 00 2 ENTER 1 BST R/S => -.49
+keys: R/S => -.22
+keys: x<>y => -.64

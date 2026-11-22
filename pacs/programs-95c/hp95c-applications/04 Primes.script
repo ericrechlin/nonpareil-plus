@@ -1,0 +1,11 @@
+model: 95c
+source: HP-95C Applications, book page 21 (PDF page 23): Examples
+# The book asks for the first five primes above 100, then halts the search.
+switch: 1 0
+keys: 100 A
+print: 101.00 ***
+print: 103.00 ***
+print: 107.00 ***
+print: 109.00 ***
+print: 113.00 ***
+keys: R/S

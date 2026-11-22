@@ -1,0 +1,7 @@
+model: 55
+source: HP-55 Statistics Programs, book page 19 (PDF page 23): Examples
+# Allow time for the series to converge before checking the first halt.
+keys: 1.34 BST R/S
+wait: 5
+keys: => .94
+keys: R/S => .06

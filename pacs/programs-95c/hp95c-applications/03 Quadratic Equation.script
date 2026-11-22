@@ -1,0 +1,11 @@
+model: 95c
+source: HP-95C Applications, book page 7 (PDF page 9): Examples
+# The book prints the roots in MAN mode and briefly displays D at PSE.
+switch: 1 0
+keys: 6 CHS ENTER 1 ENTER 1 A
+print: -3.00 ***
+print: 2.00 ***
+keys: => 2.00
+keys: 5 ENTER 3 CHS ENTER 2 A
+print: 0.75 ***
+print: 1.39 ***

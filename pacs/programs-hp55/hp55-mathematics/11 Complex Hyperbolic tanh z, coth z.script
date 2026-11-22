@@ -1,0 +1,10 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 29 (PDF page 33): Examples
+keys: f #61
+# tanh(1 + 2i)
+keys: 2 ENTER 1 BST R/S => 1.17
+keys: x<>y => -.24
+# coth(1 + 2i), preserving X and Y at the first halt.
+keys: GTO 00 2 ENTER 1 BST R/S => 1.17
+keys: R/S => .82
+keys: x<>y => .17

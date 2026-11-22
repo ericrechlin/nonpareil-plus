@@ -1,0 +1,37 @@
+model: 95c
+title: Primes
+source: HP-95C Applications (00095-90003, 1977), book pages 20-21 (PDF pages 22-23)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+A-001  2          2
+A-002  ÷          24
+A-003  INT        61 1
+A-004  2          2
+A-005  ×          39
+A-006  1          1
+A-007  +          59
+A-008  S 0        35 0
+A-009  LBL8       61 63 8
+A-010  3          3
+A-011  S 1        35 1
+A-012  LBL9       61 63 9
+A-013  R 0        45 0
+A-014  R 1        45 1
+A-015  ÷          24
+A-016  LSTX       61 0
+A-017  X>Y        61 44
+A-018  GTO0       63 0
+A-019  X⇄Y        11
+A-020  INT        61 1
+A-021  LSTX       61 0
+A-022  X=Y        61 41
+A-023  GTO1       63 1
+A-024  2          2
+A-025  S+1        35 59 1
+A-026  GTO9       63 9
+A-027  LBL0       61 63 0
+A-028  R 0        45 0
+A-029  PRTX       14
+A-030  LBL1       61 63 1
+A-031  2          2
+A-032  S+0        35 59 0
+A-033  GTO8       63 8

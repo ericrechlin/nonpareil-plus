@@ -1,0 +1,53 @@
+model: 55
+title: Error Function and Complementary Error Function
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 18-19 (PDF pages 22-23)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+01.  STO         33
+02.  0           00
+03.  ENTER       41
+04.  x           71
+05.  2           02
+06.  x           71
+07.  STO         33
+08.  1           01
+09.  1           01
+10.  STO         33
+11.  2           02
+12.  RCL         34
+13.  0           00
+14.  RCL         34
+15.  1           01
+16.  RCL         34
+17.  2           02
+18.  2           02
+19.  +           61
+20.  STO         33
+21.  2           02
+22.  ÷           81
+23.  RCL         34
+24.  0           00
+25.  x           71
+26.  STO         33
+27.  0           00
+28.  +           61
+29.  g           32
+30.  x=y 32      -32
+31.  GTO 14      -14
+32.  2           02
+33.  x           71
+34.  f           31
+35.  π           83
+36.  f           31
+37.  √x          42
+38.  RCL         34
+39.  1           01
+40.  2           02
+41.  ÷           81
+42.  g           32
+43.  e^x         22
+44.  x           71
+45.  ÷           81
+46.  R/S         84
+47.  1           01
+48.  x><y        22
+49.  −           51

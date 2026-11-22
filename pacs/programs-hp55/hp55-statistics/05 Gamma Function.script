@@ -1,0 +1,7 @@
+model: 55
+source: HP-55 Statistics Programs, book page 15 (PDF page 19): Examples
+# The user form initializes with BST only once.
+keys: BST
+keys: 5.25 R/S => 35.21
+keys: 8 R/S => 5040.00
+keys: 3.34 R/S => 2.80
