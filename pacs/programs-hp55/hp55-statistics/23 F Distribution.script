@@ -1,0 +1,16 @@
+model: 55
+source: HP-55 Statistics Programs, book page 54 (PDF page 58): Examples
+# GTO 00 explicitly sets the start after loading. The printed form uses BST.
+# The power and series take longer than the immediate display check.
+keys: 0 STO 4 1 STO 5 GTO 00 => 1.00
+keys: 6 STO 1 7 STO 2 4.21 #13 RCL 1 × RCL 2 => 7.00
+keys: R/S
+wait: 45
+keys: => .95
+keys: 1 x<>y − => .05
+keys: 0 STO 4 1 STO 5 GTO 00 => 1.00
+keys: 20 STO 1 4 STO 2 2.25 #13 RCL 1 × RCL 2 => 4.00
+keys: R/S
+wait: 45
+keys: => .90
+keys: 1 x<>y − => .10

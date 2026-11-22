@@ -1,0 +1,57 @@
+model: 55
+title: F Distribution
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 52-54 (PDF pages 56-58)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+# Upper tail Q(x) of the F distribution for x, degrees of freedom v1 and v2,
+# by the book's series (page 53). Entry: X = v2, Y = v1*x (form step 4), or
+# the swapped pair (form step 5, v2 even), which yields 1 - Q(x).
+# R0 t, 1-t; R1 v1; R2 v2; R3 t^(v2/2); R4 0, 2, ...; R5 the series sum.
+01.  +            61
+02.  ÷            81
+03.  STO          33
+04.  0            00
+05.  RCL          34
+06.  2            02
+07.  2            02
+08.  ÷            81
+09.  y^x          12
+10.  STO          33
+11.  3            03
+12.  1            01
+13.  RCL          34
+14.  0            00
+15.  −            51
+16.  STO          33
+17.  0            00
+18.  1            01
+19.  RCL          34
+20.  2            02
+21.  RCL          34
+22.  4            04
+23.  +            61
+24.  ×            71
+25.  RCL          34
+26.  0            00
+27.  ×            71
+28.  RCL          34
+29.  4            04
+30.  2            02
+31.  +            61
+32.  STO          33
+33.  4            04
+34.  RCL          34
+35.  1            01
+36.  g            32
+37.  x=y 44       -44
+38.  R↓           23
+39.  ÷            81
+40.  STO          33
+41.  +            61
+42.  5            05
+43.  GTO 19       -19
+44.  RCL          34
+45.  5            05
+46.  RCL          34
+47.  3            03
+48.  ×            71
+49.  GTO 00       -00
