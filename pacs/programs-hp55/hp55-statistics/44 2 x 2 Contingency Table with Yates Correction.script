@@ -1,0 +1,4 @@
+model: 55
+source: HP-55 Statistics Programs, book page 105 (PDF page 109): Example
+keys: 9 STO 0 21 STO 1 17 STO 2 13 STO 3
+keys: BST R/S => 3.33

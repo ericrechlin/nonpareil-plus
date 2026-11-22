@@ -1,0 +1,10 @@
+model: 55
+source: HP-55 Statistics Programs, book page 99 (PDF page 103)
+keys: g #44 => 0.00
+keys: 25 #11 => 1.00
+keys: 17 #11 => 2.00
+keys: 15 #11 => 3.00
+keys: 23 #11 => 4.00
+keys: 24 #11 => 5.00
+keys: 16 #11 => 6.00
+keys: BST R/S => 5.00

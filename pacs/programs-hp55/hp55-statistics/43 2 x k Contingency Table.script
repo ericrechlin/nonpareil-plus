@@ -1,0 +1,8 @@
+model: 55
+source: HP-55 Statistics Programs, book page 103 (PDF page 107): Example
+keys: g CLx STO 0 STO 1 BST => 0.00
+keys: 2 ENTER 3 R/S => 1.00
+keys: 5 ENTER 8 R/S => 2.00
+keys: 4 ENTER 7 R/S => 3.00
+keys: GTO 26 R/S => .02
+keys: ENTER ENTER RCL 0 RCL 1 + + ÷ f #42 => .03

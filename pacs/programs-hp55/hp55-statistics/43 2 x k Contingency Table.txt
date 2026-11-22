@@ -1,0 +1,51 @@
+model: 55
+title: 2 x k Contingency Table
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 102-103 (PDF pages 106-107)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+01.  STO         33
+02.  3           03
+03.  STO         33
+04.  +           61
+05.  1           01
+06.  x<>y        22
+07.  STO         33
+08.  2           02
+09.  STO         33
+10.  +           61
+11.  0           00
+12.  +           61
+13.  f           31
+14.  √x          42
+15.  RCL         34
+16.  3           03
+17.  x<>y        22
+18.  ÷           81
+19.  RCL         34
+20.  2           02
+21.  f           31
+22.  LAST X      34
+23.  ÷           81
+24.  Σ+          11
+25.  GTO 00      -00
+26.  RCL         34
+27.  .           83
+28.  2           02
+29.  RCL         34
+30.  0           00
+31.  ÷           81
+32.  RCL         34
+33.  .           83
+34.  4           04
+35.  RCL         34
+36.  1           01
+37.  ÷           81
+38.  +           61
+39.  1           01
+40.  −           51
+41.  RCL         34
+42.  0           00
+43.  RCL         34
+44.  1           01
+45.  +           61
+46.  ×           71
+47.  GTO 00      -00

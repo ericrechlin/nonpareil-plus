@@ -1,0 +1,4 @@
+model: 55
+source: HP-55 Statistics Programs, book page 97 (PDF page 101)
+keys: .12 STO 0 31 STO 1 0 STO 2 BST R/S => .65
+keys: GTO 20 R/S => .64

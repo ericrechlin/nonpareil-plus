@@ -1,0 +1,50 @@
+model: 55
+title: Chi-Square Evaluation (Expected Values Unequal)
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 100-101 (PDF pages 104-105)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+# Press BST and R/S to initialize. For each category, enter its
+# observed frequency, ENTER, its expected frequency, and R/S.
+# To delete a pair, enter both the same way, then press GTO 25 and R/S.
+# Recall R1 to read chi-square.
+01.  0            00
+02.  STO          33
+03.  0            00
+04.  STO          33
+05.  1            01
+06.  R/S          84
+07.  −            51
+08.  f            31
+09.  LAST x       34
+10.  X⇄Y          22
+11.  g            32
+12.  x²           42
+13.  X⇄Y          22
+14.  ÷            81
+15.  STO          33
+16.  +            61
+17.  1            01
+18.  RCL          34
+19.  0            00
+20.  1            01
+21.  +            61
+22.  STO          33
+23.  0            00
+24.  GTO 06       -06
+25.  −            51
+26.  f            31
+27.  LAST x       34
+28.  X⇄Y          22
+29.  g            32
+30.  x²           42
+31.  X⇄Y          22
+32.  ÷            81
+33.  STO          33
+34.  −            51
+35.  1            01
+36.  RCL          34
+37.  0            00
+38.  1            01
+39.  −            51
+40.  STO          33
+41.  0            00
+42.  GTO 06       -06

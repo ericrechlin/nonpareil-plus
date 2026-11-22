@@ -1,0 +1,8 @@
+model: 55
+source: HP-55 Statistics Programs, book page 117 (PDF page 121)
+keys: 0 g #44 STO 0 STO 1 BST => 0.00
+keys: 400 ENTER 232 R/S => 1.00
+keys: 500 ENTER 260 R/S => 2.00
+keys: 400 ENTER 197 R/S => 3.00
+keys: GTO 28 R/S => 6.47
+keys: RCL 0 ENTER ENTER RCL 1 + ÷ => .53

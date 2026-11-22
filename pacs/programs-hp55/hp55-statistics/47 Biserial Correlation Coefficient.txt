@@ -1,0 +1,55 @@
+model: 55
+title: Biserial Correlation Coefficient
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 110-112 (PDF pages 114-116)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+# Clear the dotted registers with g CL .R, then press BST.
+# Enter Y as 0 ENTER Y Σ+ for X = 1, or Y ENTER 0 Σ+ for X = 0.
+# Store the normal ordinate a in R0 and the number of X = 1 observations
+# in R1. Press R/S for the biserial correlation coefficient.
+01.  RCL          34
+02.  .            83
+03.  3            03
+04.  RCL          34
+05.  .            83
+06.  1            01
+07.  +            61
+08.  STO          33
+09.  2            02
+10.  f            31
+11.  LAST x       34
+12.  RCL          34
+13.  .            83
+14.  0            00
+15.  ×            71
+16.  X⇄Y          22
+17.  RCL          34
+18.  1            01
+19.  ×            71
+20.  −            51
+21.  RCL          34
+22.  .            83
+23.  0            00
+24.  RCL          34
+25.  .            83
+26.  2            02
+27.  RCL          34
+28.  .            83
+29.  4            04
+30.  +            61
+31.  ×            71
+32.  RCL          34
+33.  2            02
+34.  g            32
+35.  x²           42
+36.  −            51
+37.  f            31
+38.  √x           42
+39.  RCL          34
+40.  0            00
+41.  RCL          34
+42.  .            83
+43.  0            00
+44.  ×            71
+45.  ×            71
+46.  ÷            81
+47.  GTO 00       -00

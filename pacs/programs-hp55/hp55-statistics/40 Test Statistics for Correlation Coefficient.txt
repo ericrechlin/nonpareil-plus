@@ -1,0 +1,56 @@
+model: 55
+title: Test Statistics for Correlation Coefficient
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 96-97 (PDF pages 100-101)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+# Store the sample correlation and sample size in R0 and R1.
+# For z, store the hypothesized population correlation in R2.
+# Press BST and R/S for t. Press GTO 20 and R/S for z.
+01.  RCL          34
+02.  1            01
+03.  2            02
+04.  −            51
+05.  f            31
+06.  √x           42
+07.  RCL          34
+08.  0            00
+09.  ×            71
+10.  1            01
+11.  RCL          34
+12.  0            00
+13.  ENTER ↑      41
+14.  ×            71
+15.  −            51
+16.  f            31
+17.  √x           42
+18.  ÷            81
+19.  R/S          84
+20.  RCL          34
+21.  0            00
+22.  1            01
+23.  +            61
+24.  1            01
+25.  RCL          34
+26.  0            00
+27.  −            51
+28.  ÷            81
+29.  1            01
+30.  RCL          34
+31.  2            02
+32.  −            51
+33.  ×            71
+34.  1            01
+35.  RCL          34
+36.  2            02
+37.  +            61
+38.  ÷            81
+39.  f            31
+40.  ln           22
+41.  RCL          34
+42.  1            01
+43.  3            03
+44.  −            51
+45.  f            31
+46.  √x           42
+47.  ×            71
+48.  2            02
+49.  ÷            81

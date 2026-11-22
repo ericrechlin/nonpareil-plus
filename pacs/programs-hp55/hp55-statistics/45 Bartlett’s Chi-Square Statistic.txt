@@ -1,0 +1,53 @@
+model: 55
+title: Bartlett’s Chi-Square Statistic
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 106-107 (PDF pages 110-111)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+01.  STO         33
+02.  +           61
+03.  3           03
+04.  1/x         13
+05.  STO         33
+06.  +           61
+07.  2           02
+08.  ÷           81
+09.  RCL         34
+10.  0           00
+11.  f           31
+12.  ln          22
+13.  RCL         34
+14.  1           01
+15.  ×           71
+16.  Σ+          11
+17.  GTO 00      -00
+18.  RCL         34
+19.  .           83
+20.  3           03
+21.  RCL         34
+22.  3           03
+23.  ÷           81
+24.  f           31
+25.  ln          22
+26.  RCL         34
+27.  3           03
+28.  ×           71
+29.  RCL         34
+30.  .           83
+31.  1           01
+32.  −           51
+33.  RCL         34
+34.  2           02
+35.  RCL         34
+36.  3           03
+37.  1/x         13
+38.  −           51
+39.  RCL         34
+40.  .           83
+41.  0           00
+42.  1           01
+43.  −           51
+44.  3           03
+45.  ×           71
+46.  ÷           81
+47.  1           01
+48.  +           61
+49.  ÷           81

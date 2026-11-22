@@ -1,0 +1,10 @@
+model: 55
+source: HP-55 Statistics Programs, book page 107 (PDF page 111): Example
+keys: g CLx STO 2 STO 3 BST => 0.00
+keys: 5.5 STO 0 10 STO 1 R/S => 1.00
+keys: 5.1 STO 0 20 STO 1 R/S => 2.00
+keys: 5.2 STO 0 17 STO 1 R/S => 3.00
+keys: 4.7 STO 0 18 STO 1 R/S => 4.00
+keys: 4.8 STO 0 8 STO 1 R/S => 5.00
+keys: 4.3 STO 0 15 STO 1 R/S => 6.00
+keys: GTO 18 R/S => .25

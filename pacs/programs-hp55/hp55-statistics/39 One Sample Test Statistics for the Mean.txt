@@ -1,0 +1,35 @@
+model: 55
+title: One Sample Test Statistics for the Mean
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 93-95 (PDF pages 97-99)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+# Clear the dotted registers with g CL .R and enter each observation and Σ+.
+# Enter the hypothesized mean, press BST and R/S, then press R/S for t.
+# Enter the population standard deviation, if known, and press R/S for z.
+01.  STO          33
+02.  0            00
+03.  R/S          84
+04.  f            31
+05.  x̄           33
+06.  RCL          34
+07.  0            00
+08.  −            51
+09.  RCL          34
+10.  .            83
+11.  0            00
+12.  f            31
+13.  √x           42
+14.  ×            71
+15.  STO          33
+16.  1            01
+17.  g            32
+18.  s            33
+19.  RCL          34
+20.  1            01
+21.  X⇄Y          22
+22.  ÷            81
+23.  R/S          84
+24.  RCL          34
+25.  1            01
+26.  X⇄Y          22
+27.  ÷            81
+28.  GTO 00       -00

@@ -1,0 +1,22 @@
+model: 55
+title: Chi-Square Evaluation (Expected Values Equal)
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 98-99 (PDF pages 102-103)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+# Clear the dotted registers with g CL .R and enter each observed
+# frequency and Σ+. To delete a frequency, enter it and press f Σ−.
+# Press BST and R/S to compute chi-square.
+01.  RCL          34
+02.  .            83
+03.  2            02
+04.  RCL          34
+05.  .            83
+06.  0            00
+07.  ×            71
+08.  RCL          34
+09.  .            83
+10.  1            01
+11.  ÷            81
+12.  f            31
+13.  LAST x       34
+14.  −            51
+15.  GTO 00       -00
