@@ -1,0 +1,78 @@
+model: 95c
+source: HP-95C Applications, book pages 115-118 (PDF pages 117-120)
+switch: 1 0
+keys: g ENTER f ENTER 2
+# Example 1, rectangle.
+# g #12 is g REG (clear registers).
+keys: g #12
+keys: 2.5 ENTER 1.5 A
+wait: 2
+keys: 5 ENTER 3 R/S => 15.00
+keys: B
+print: 15.00 ***
+print: 2.50 ***
+print: 1.50 ***
+print: 0.00 ***
+wait: 2
+keys: C
+print: 31.25 ***
+print: 11.25 ***
+print: 42.50 ***
+print: 0.00 ***
+wait: 2
+keys: 0 ENTER 0 ENTER 0 C
+print: 125.00 ***
+print: 45.00 ***
+print: 170.00 ***
+print: 56.25 ***
+wait: 2
+# Example 2, beam.
+keys: g #12
+keys: 1 ENTER 6 A => 1.00
+keys: 2 ENTER 10 R/S => 20.00
+keys: 7 ENTER .5 A => 7.00
+keys: 14 ENTER 1 R/S => 14.00
+keys: 13.5 ENTER 8.5 A => 13.50
+keys: 1 ENTER 15 R/S => 15.00
+keys: B
+print: 49.00 ***
+print: 6.54 ***
+print: 5.19 ***
+print: -17.48 ***
+wait: 2
+keys: C
+print: 1651.04 ***
+print: 863.46 ***
+print: 2514.49 ***
+print: 0.00 ***
+wait: 2
+keys: RCL .0 => 6.54
+keys: RCL .1 => 5.19
+keys: 0 => 0.
+keys: C
+print: 1580.00 ***
+print: 934.49 ***
+print: 2514.49 ***
+print: 225.61 ***
+wait: 2
+keys: 0 ENTER 0 ENTER 0 C
+print: 3676.33 ***
+print: 2256.33 ***
+print: 5932.67 ***
+print: 1890.25 ***
+wait: 2
+# Example 3, two rectangles and two lumped circles.
+keys: g #12
+keys: 0 ENTER 4.5 A => 0.00
+keys: 1 ENTER 8 R/S => 8.00
+keys: 3 ENTER 0 A => 3.00
+keys: 7 ENTER 1 R/S => 7.00
+keys: 0 ENTER 10.25 A => 0.00
+keys: 9.62 GSB 1 => 9.62
+keys: 8.25 ENTER 0 A => 8.25
+keys: 9.62 GSB 1 => 9.62
+keys: B
+print: 34.24 ***
+print: 2.93 ***
+print: 3.93 ***
+print: -36.74 ***

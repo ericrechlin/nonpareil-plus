@@ -1,0 +1,67 @@
+model: 95c
+title: Sight Reduction Table
+source: HP-95C Applications (00095-90003, 1977), book pages 65-67 (PDF pages 67-69)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+# Use DEG mode. Enter observer latitude with A, then declination and local hour
+# angle with R/S after each value. Enter all three angles in D.MS format.
+# Southern latitude and declination are negative. For meridian angle input in
+# place of local hour angle, east is negative. The program prints altitude
+# in D.MS and azimuth in decimal degrees.
+A-001  →H         61 39
+A-002  S 0        35 0
+A-003  RTN        61 53
+A-004  →H         61 39
+A-005  S 1        35 1
+A-006  R/S        64
+A-007  →H         61 39
+A-008  S 2        35 2
+A-009  R 0        45 0
+A-010  SIN        61 7
+A-011  R 1        45 1
+A-012  SIN        61 7
+A-013  ×          39
+A-014  R 0        45 0
+A-015  COS        61 8
+A-016  R 1        45 1
+A-017  COS        61 8
+A-018  ×          39
+A-019  R 2        45 2
+A-020  COS        61 8
+A-021  ×          39
+A-022  +          59
+A-023  S 3        35 3
+A-024  SIN⁻¹      62 7
+A-025  S 4        35 4
+A-026  →HMS       61 24
+A-027  FIX4       61 21 4
+A-028  PRTX       14
+A-029  FIX1       61 21 1
+A-030  R 1        45 1
+A-031  SIN        61 7
+A-032  R 3        45 3
+A-033  R 0        45 0
+A-034  SIN        61 7
+A-035  ×          39
+A-036  -          49
+A-037  R 0        45 0
+A-038  COS        61 8
+A-039  ÷          24
+A-040  R 4        45 4
+A-041  COS        61 8
+A-042  ÷          24
+A-043  COS⁻¹      62 8
+A-044  R 2        45 2
+A-045  SIN        61 7
+A-046  X<0        62 43
+A-047  GTO0       63 0
+A-048  R↓         12
+A-049  3          3
+A-050  6          6
+A-051  0          0
+A-052  X⇄Y        11
+A-053  -          49
+A-054  PRTX       14
+A-055  RTN        61 53
+A-056  LBL0       61 63 0
+A-057  R↓         12
+A-058  PRTX       14

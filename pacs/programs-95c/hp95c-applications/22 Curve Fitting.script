@@ -1,0 +1,39 @@
+model: 95c
+source: HP-95C Applications (00095-90003, 1977), book pages 84-85 (PDF pages 86-87)
+switch: 1 0
+# Example 1, power fit
+keys: A
+keys: 23 ENTER 16 D => 1.00
+keys: 30 ENTER 27 D => 2.00
+keys: 35 ENTER 33 D => 3.00
+keys: 38 ENTER 41 D => 4.00
+keys: 42 ENTER 56 D => 5.00
+keys: GSB 1 => 0.50
+print: 5.93 ***
+print: 0.50 ***
+keys: GSB 2 => 0.98
+# Example 1, exponential fit
+keys: A
+keys: 23 ENTER 16 B => 1.00
+keys: 30 ENTER 27 B => 2.00
+keys: 35 ENTER 33 B => 3.00
+keys: 38 ENTER 41 B => 4.00
+keys: 42 ENTER 56 B => 5.00
+keys: GSB 1 => 0.01
+print: 19.71 ***
+print: 0.01 ***
+keys: GSB 2 => 0.90
+# Example 2, logarithmic fit
+keys: A
+keys: 1431 ENTER 1 C => 1.00
+keys: 3506 ENTER 2 C => 2.00
+keys: 5177 ENTER 3 C => 3.00
+keys: 6658 ENTER 4 C => 4.00
+keys: 7810 ENTER 5 C => 5.00
+keys: 8592 ENTER 6 C => 6.00
+keys: GSB 1 => 4069.93
+print: 1066.15 ***
+print: 4069.93 ***
+keys: GSB 2 => 0.99
+keys: 7 GSB 3 => 8985.87
+keys: 10000 GSB 4 => 8.98

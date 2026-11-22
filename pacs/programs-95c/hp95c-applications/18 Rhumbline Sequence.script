@@ -1,0 +1,32 @@
+model: 95c
+source: HP-95C Applications, book pages 62-63 (PDF pages 64-65)
+switch: 1 0
+keys: g ENTER f ENTER 2
+keys: 35.40 A => 35.67
+keys: -139.45 R/S => -139.75
+keys: 37.49 R/S => 37.82
+keys: 122.25 R/S => 122.42
+keys: -20 B
+print: 35.4000 ***
+print: -139.4500 ***
+print: 60.5 ***
+print: 1053.7 ***
+print: 44.1829 ***
+print: -159.4500 ***
+print: 74.4 ***
+print: 861.1 ***
+print: 48.0934 ***
+print: -179.4500 ***
+print: 89.3 ***
+print: 799.3 ***
+print: 48.1843 ***
+print: 160.1500 ***
+print: 104.3 ***
+print: 851.0 ***
+print: 44.4839 ***
+print: 140.1500 ***
+print: 117.6 ***
+print: 905.5 ***
+print: 37.4900 ***
+print: 122.2500 ***
+print: 4470.7 ***

@@ -1,0 +1,109 @@
+model: 95c
+title: Curve Fitting
+source: HP-95C Applications (00095-90003, 1977), book pages 80-85 (PDF pages 82-87)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+A-001  CL Σ     62 13
+B-001  X⇄Y      11
+B-002  LN       61 4
+B-003  X⇄Y      11
+B-004  Σ+       67
+B-005  RTN      61 53
+B-006  LBL1     61 63 1
+B-007  LR       61 66
+B-008  eˣ       62 4
+B-009  PRTX     14
+B-010  X⇄Y      11
+B-011  PRTX     14
+B-012  RTN      61 53
+B-013  LBL2     61 63 2
+B-014  LR       61 66
+B-015  X⇄Y      11
+B-016  S        62 3
+B-017  LSTX     61 0
+B-018  ×        39
+B-019  X⇄Y      11
+B-020  ÷        24
+B-021  X²       42
+B-022  RTN      61 53
+B-023  LBL3     61 63 3
+B-024  ŷ        62 66
+B-025  eˣ       62 4
+B-026  RTN      61 53
+B-027  LBL4     61 63 4
+B-028  LR       61 66
+B-029  LSTX     61 0
+B-030  LN       61 4
+B-031  X⇄Y      11
+B-032  -        49
+B-033  X⇄Y      11
+B-034  ÷        24
+B-035  RTN      61 53
+C-001  LN       61 4
+C-002  Σ+       67
+C-003  RTN      61 53
+C-004  LBL1     61 63 1
+C-005  LR       61 66
+C-006  PRTX     14
+C-007  X⇄Y      11
+C-008  PRTX     14
+C-009  RTN      61 53
+C-010  LBL2     61 63 2
+C-011  LR       61 66
+C-012  X⇄Y      11
+C-013  S        62 3
+C-014  LSTX     61 0
+C-015  ×        39
+C-016  X⇄Y      11
+C-017  ÷        24
+C-018  X²       42
+C-019  RTN      61 53
+C-020  LBL3     61 63 3
+C-021  LN       61 4
+C-022  ŷ        62 66
+C-023  RTN      61 53
+C-024  LBL4     61 63 4
+C-025  LR       61 66
+C-026  LSTX     61 0
+C-027  X⇄Y      11
+C-028  -        49
+C-029  X⇄Y      11
+C-030  ÷        24
+C-031  eˣ       62 4
+D-001  LN       61 4
+D-002  X⇄Y      11
+D-003  LN       61 4
+D-004  X⇄Y      11
+D-005  Σ+       67
+D-006  RTN      61 53
+D-007  LBL1     61 63 1
+D-008  LR       61 66
+D-009  eˣ       62 4
+D-010  PRTX     14
+D-011  X⇄Y      11
+D-012  PRTX     14
+D-013  RTN      61 53
+D-014  LBL2     61 63 2
+D-015  LR       61 66
+D-016  X⇄Y      11
+D-017  S        62 3
+D-018  LSTX     61 0
+D-019  ×        39
+D-020  X⇄Y      11
+D-021  ÷        24
+D-022  X²       42
+D-023  RTN      61 53
+D-024  LBL3     61 63 3
+D-025  LN       61 4
+D-026  ŷ        62 66
+D-027  eˣ       62 4
+D-028  RTN      61 53
+D-029  LBL4     61 63 4
+D-030  LN       61 4
+D-031  R↓       12
+D-032  LR       61 66
+D-033  R↑       13
+D-034  X⇄Y      11
+D-035  -        49
+D-036  X⇄Y      11
+D-037  ÷        24
+D-038  eˣ       62 4

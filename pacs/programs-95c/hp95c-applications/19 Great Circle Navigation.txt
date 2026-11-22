@@ -1,0 +1,72 @@
+model: 95c
+title: Great Circle Navigation
+source: HP-95C Applications (00095-90003, 1977), book pages 63-65 (PDF pages 65-67)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+# Use DEG mode. Enter source latitude with A, then source longitude and
+# destination latitude and longitude with R/S after each value.
+# Use D.MS coordinates, with negative southern latitudes and eastern longitudes.
+# B computes great-circle distance in nautical miles and initial course in decimal degrees.
+A-001  →H         61 39
+A-002  S 0        35 0
+A-003  RTN        61 53
+A-004  →H         61 39
+A-005  S 1        35 1
+A-006  R/S        64
+A-007  →H         61 39
+A-008  S 2        35 2
+A-009  R/S        64
+A-010  →H         61 39
+A-011  S 3        35 3
+A-012  R/S        64
+B-001  R 0        45 0
+B-002  SIN        61 7
+B-003  R 2        45 2
+B-004  SIN        61 7
+B-005  ×          39
+B-006  R 0        45 0
+B-007  COS        61 8
+B-008  R 2        45 2
+B-009  COS        61 8
+B-010  ×          39
+B-011  R 3        45 3
+B-012  R 1        45 1
+B-013  -          49
+B-014  S 4        35 4
+B-015  COS        61 8
+B-016  ×          39
+B-017  +          59
+B-018  S 5        35 5
+B-019  COS⁻¹      62 8
+B-020  S 6        35 6
+B-021  6          6
+B-022  0          0
+B-023  ×          39
+B-024  PRTX       14
+B-025  R 2        45 2
+B-026  SIN        61 7
+B-027  R 0        45 0
+B-028  SIN        61 7
+B-029  R 5        45 5
+B-030  ×          39
+B-031  -          49
+B-032  R 0        45 0
+B-033  COS        61 8
+B-034  ÷          24
+B-035  R 6        45 6
+B-036  SIN        61 7
+B-037  ÷          24
+B-038  COS⁻¹      62 8
+B-039  R 4        45 4
+B-040  SIN        61 7
+B-041  X<0        62 43
+B-042  GTO0       63 0
+B-043  R↓         12
+B-044  3          3
+B-045  6          6
+B-046  0          0
+B-047  X⇄Y        11
+B-048  -          49
+B-049  RTN        61 53
+B-050  LBL0       61 63 0
+B-051  R↓         12
+B-052  PRTX       14

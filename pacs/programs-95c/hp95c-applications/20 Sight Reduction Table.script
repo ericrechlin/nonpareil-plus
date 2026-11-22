@@ -1,0 +1,9 @@
+model: 95c
+source: HP-95C Applications, book page 67 (PDF page 69)
+switch: 1 0
+keys: g ENTER f ENTER 2
+keys: 33.20 A => 33.33
+keys: -13.5106 R/S => -13.85
+keys: 2.3954 R/S
+print: 42.4447 ***
+print: 183.5 ***
