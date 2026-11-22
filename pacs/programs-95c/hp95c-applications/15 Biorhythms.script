@@ -1,0 +1,18 @@
+model: 95c
+source: HP-95C Applications, book pages 50-51 (PDF pages 52-53)
+switch: 1 0
+keys: f ENTER 2
+keys: 3.271948 A => 711656.00
+keys: 6.291976 GSB 1
+print: -1.00 ***
+print: -0.62 ***
+print: -1.00 ***
+wait: 2
+keys: R/S
+print: -0.98 ***
+print: -0.78 ***
+print: -0.97 ***
+print: -0.89 ***
+print: -0.90 ***
+print: -0.91 ***
+stop:

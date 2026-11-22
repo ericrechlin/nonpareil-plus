@@ -1,0 +1,74 @@
+model: 95c
+title: Sideshots
+source: HP-95C Applications (00095-90003, 1977), book pages 141-143 (PDF pages 143-145)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+# Use DEG mode. Enter hub northing and easting with D.
+# For a bearing sideshot, enter the bearing in D.MS and quadrant with GSB 1.
+# Then enter distance and press R/S for northing and easting.
+# For an inverse sideshot, enter northing and easting with GSB 2 for
+# distance and azimuth. Azimuths are in D.MS.
+D-001  FIX4       61 21 4
+D-002  CL R       62 12
+D-003  S 0        35 0
+D-004  X⇄Y        11
+D-005  S 1        35 1
+D-006  1          1
+D-007  8          8
+D-008  0          0
+D-009  S 2        35 2
+D-010  R/S        64
+D-011  LBL1       61 63 1
+D-012  ENT↑       21
+D-013  ENT↑       21
+D-014  2          2
+D-015  ÷          24
+D-016  INT        61 1
+D-017  R 2        45 2
+D-018  ×          39
+D-019  X⇄Y        11
+D-020  R 2        45 2
+D-021  ×          39
+D-022  COS        61 8
+D-023  R↑         13
+D-024  →H         61 39
+D-025  ×          39
+D-026  -          49
+D-027  LBL4       61 63 4
+D-028  1          1
+D-029  →R         61 6
+D-030  →P         62 6
+D-031  LBL5       61 63 5
+D-032  X⇄Y        11
+D-033  X>0        62 44
+D-034  GTO3       63 3
+D-035  3          3
+D-036  6          6
+D-037  0          0
+D-038  +          59
+D-039  LBL3       61 63 3
+D-040  S 3        35 3
+D-041  →HMS       61 24
+D-042  RTN        61 53
+D-043  R 3        45 3
+D-044  X⇄Y        11
+D-045  →R         61 6
+D-046  R 1        45 1
+D-047  +          59
+D-048  SPC        61 14
+D-049  PRTX       14
+D-050  X⇄Y        11
+D-051  R 0        45 0
+D-052  +          59
+D-053  PRTX       14
+D-054  R/S        64
+D-055  LBL2       61 63 2
+D-056  R 0        45 0
+D-057  -          49
+D-058  X⇄Y        11
+D-059  R 1        45 1
+D-060  -          49
+D-061  →P         62 6
+D-062  SPC        61 14
+D-063  PRTX       14
+D-064  GSB5       53 5
+D-065  PRTX       14

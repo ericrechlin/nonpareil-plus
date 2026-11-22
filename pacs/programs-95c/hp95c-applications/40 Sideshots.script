@@ -1,0 +1,18 @@
+model: 95c
+source: HP-95C Applications, book page 143 (PDF page 145)
+switch: 1 0
+keys: g ENTER
+keys: 110 ENTER 180 D => 180.0000
+keys: 4.1742 ENTER 1 GSB 1 => 4.1742
+keys: 62.03 R/S
+print: 171.8558 ***
+print: 184.6455 ***
+wait: 2
+keys: 25.1408 ENTER 2 GSB 1 => 154.4552
+keys: 44.89 R/S
+print: 69.3942 ***
+print: 199.1384 ***
+wait: 2
+keys: 100 ENTER 120 GSB 2
+print: 60.8276 ***
+print: 260.3216 ***

@@ -1,0 +1,62 @@
+model: 95c
+title: Inverse
+source: HP-95C Applications (00095-90003, 1977), book pages 138-140 (PDF pages 140-142)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+# Use DEG mode. Enter the initial northing and easting with C.
+# For each subsequent point, enter northing and easting and press GSB 1
+# to print horizontal distance and azimuth. Press D to print the area,
+# closure distance, and closure azimuth. Azimuths are in D.MS.
+C-001  FIX4       61 21 4
+C-002  CL R       62 12
+C-003  S 0        35 0
+C-004  X⇄Y        11
+C-005  S 1        35 1
+C-006  1          1
+C-007  8          8
+C-008  0          0
+C-009  S 2        35 2
+C-010  R/S        64
+C-011  LBL1       61 63 1
+C-012  R 6        45 6
+C-013  -          49
+C-014  R 0        45 0
+C-015  -          49
+C-016  S+6        35 59 6
+C-017  S 8        35 8
+C-018  X⇄Y        11
+C-019  R 5        45 5
+C-020  -          49
+C-021  R 1        45 1
+C-022  -          49
+C-023  S+5        35 59 5
+C-024  S 9        35 9
+C-025  X⇄Y        11
+C-026  2          2
+C-027  ÷          24
+C-028  R 6        45 6
+C-029  -          49
+C-030  ×          39
+C-031  S+7        35 59 7
+C-032  R 8        45 8
+C-033  R 9        45 9
+C-034  LBL2       61 63 2
+C-035  →P         62 6
+C-036  SPC        61 14
+C-037  PRTX       14
+C-038  X⇄Y        11
+C-039  X>0        62 44
+C-040  GTO3       63 3
+C-041  3          3
+C-042  6          6
+C-043  0          0
+C-044  +          59
+C-045  LBL3       61 63 3
+C-046  →HMS       61 24
+C-047  PRTX       14
+D-001  R 7        45 7
+D-002  ABS        61 2
+D-003  SPC        61 14
+D-004  PRTX       14
+D-005  R 6        45 6
+D-006  R 5        45 5
+D-007  JPC2       62 63 C2

@@ -1,0 +1,71 @@
+model: 95c
+title: Field Angle Traverse
+source: HP-95C Applications (00095-90003, 1977), book pages 132-134 (PDF pages 134-136)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+A-001  FIX4      61 21 4
+A-002  CL R      62 12
+A-003  S 0       35 0
+A-004  X⇄Y       11
+A-005  S 1       35 1
+A-006  1         1
+A-007  8         8
+A-008  0         0
+A-009  S 2       35 2
+A-010  R/S       64
+A-011  R 2       45 2
+A-012  HMS+      61 59
+A-013  →H        61 39
+A-014  GTO4      63 4
+A-015  LBL1      61 63 1
+A-016  R 2       45 2
+A-017  HMS+      61 59
+A-018  LBL2      61 63 2
+A-019  →H        61 39
+A-020  R 3       45 3
+A-021  +         59
+A-022  LBL4      61 63 4
+A-023  1         1
+A-024  →R        61 6
+A-025  →P        62 6
+A-026  LBL5      61 63 5
+A-027  X⇄Y       11
+A-028  X>0       62 44
+A-029  GTO3      63 3
+A-030  3         3
+A-031  6         6
+A-032  0         0
+A-033  +         59
+A-034  LBL3      61 63 3
+A-035  S 3       35 3
+A-036  →HMS      61 24
+A-037  R/S       64
+A-038  S+4       35 59 4
+A-039  R 3       45 3
+A-040  X⇄Y       11
+A-041  →R        61 6
+A-042  S+5       35 59 5
+A-043  X⇄Y       11
+A-044  S+6       35 59 6
+A-045  2         2
+A-046  ÷         24
+A-047  R 6       45 6
+A-048  −         49
+A-049  ×         39
+A-050  S+7       35 59 7
+A-051  R 5       45 5
+A-052  R 1       45 1
+A-053  +         59
+A-054  SPC       61 14
+A-055  PRTX      14
+A-056  R 6       45 6
+A-057  R 0       45 0
+A-058  +         59
+A-059  PRTX      14
+D-001  R 7       45 7
+D-002  ABS       61 2
+D-003  R/S       64
+D-004  R 6       45 6
+D-005  R 5       45 5
+D-006  →P        62 6
+D-007  R/S       64
+D-008  JPA5      62 63 A5

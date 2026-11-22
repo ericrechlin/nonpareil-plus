@@ -1,0 +1,29 @@
+model: 95c
+source: HP-95C Applications, book pages 52–53 (PDF pages 54–55): Example
+# The emulator prints the digit-entry zero without stars. After B prints
+# the calibrated constant, B-010 transfers to A, which stores it and
+# returns to the timer input stop after another zero print.
+switch: 1 0
+keys: 17000 A => 0.0000
+print: 0.0000
+keys: 0.0035 R/S => 0.0035
+keys: R/S
+wait: 90
+print: 0.0000
+keys: => 0.0000
+keys: 0.0108 R/S => 0.0108
+keys: R/S
+wait: 150
+print: 0.0000
+keys: => 0.0000
+keys: 9.5816 ENTER 9.5701 B
+print: 15413.3336 ***
+print: 0.0000
+keys: => 0.0000
+keys: 0.0205 R/S => 0.0205
+keys: R/S
+wait: 240
+print: 0.0000
+keys: => 0.0000
+
+keys: RCL 0 => 15413.3336

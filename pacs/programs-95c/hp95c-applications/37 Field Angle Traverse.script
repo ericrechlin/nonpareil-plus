@@ -1,0 +1,24 @@
+model: 95c
+source: HP-95C Applications, book page 134 (PDF page 136): Example
+switch: 1 0
+keys: 150 ENTER 400 A => 180.0000
+keys: 311.3955 R/S => 131.3955
+keys: 113.3455 GSB 1 => 65.1450
+keys: 177.966 R/S
+print: 224.5150 ***
+print: 561.6150 ***
+keys: 100.2455 CHS GSB 2 => 324.4955
+keys: 161.491 R/S
+print: 356.5285 ***
+print: 468.6000 ***
+keys: 87.3559 GSB 1 => 232.2554
+keys: 203.690 R/S
+print: 232.3372 ***
+print: 307.1498 ***
+keys: 100.4559 CHS GSB 2 => 131.3955
+keys: 124 R/S
+print: 149.9048 ***
+print: 399.7829 ***
+keys: D => 26558.8204
+keys: R/S => 0.2371
+keys: R/S => 246.1844

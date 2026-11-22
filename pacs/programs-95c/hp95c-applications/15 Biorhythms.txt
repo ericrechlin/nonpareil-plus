@@ -1,0 +1,102 @@
+model: 95c
+title: Biorhythms
+source: HP-95C Applications (00095-90003, 1977), book pages 48-51 (PDF pages 50-53)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+# Enter the birthdate with A and the target date with GSB 1, both as MM.DDYYYY.
+# The supported dates are January 1, 1901 through December 31, 2099.
+# The program sets RAD and prints the values for the 23-, 28-, and 33-day cycles.
+# Press R/S to print succeeding days and R/S again to stop.
+A-001  RAD        62 22
+A-002  GSB9       53 9
+A-003  S 9        35 9
+A-004  RTN        61 53
+A-005  LBL1       61 63 1
+A-006  GSB9       53 9
+A-007  R 9        45 9
+A-008  -          49
+A-009  S 8        35 8
+A-010  LBL8       61 63 8
+A-011  1          1
+A-012  8          8
+A-013  S 7        35 7
+A-014  SPC        61 14
+A-015  GSB7       53 7
+A-016  GSB7       53 7
+A-017  LBL7       61 63 7
+A-018  5          5
+A-019  S+7        35 59 7
+A-020  R 8        45 8
+A-021  R 7        45 7
+A-022  ÷          24
+A-023  FRAC       62 1
+A-024  2          2
+A-025  ×          39
+A-026  π          62 0
+A-027  ×          39
+A-028  SIN        61 7
+A-029  ENT↑       21
+A-030  ABS        61 2
+A-031  X≠0        62 42
+A-032  ÷          24
+A-033  LSTX       61 0
+A-034  EEX        23
+A-035  7          7
+A-036  +          59
+A-037  EEX        23
+A-038  7          7
+A-039  -          49
+A-040  ×          39
+A-041  PRTX       14
+A-042  RTN        61 53
+A-043  LBL6       61 63 6
+A-044  1          1
+A-045  S+8        35 59 8
+A-046  GSB8       53 8
+A-047  GTO6       63 6
+A-048  LBL9       61 63 9
+A-049  ENT↑       21
+A-050  INT        61 1
+A-051  S 6        35 6
+A-052  -          49
+A-053  EEX        23
+A-054  2          2
+A-055  ×          39
+A-056  ENT↑       21
+A-057  INT        61 1
+A-058  S 5        35 5
+A-059  -          49
+A-060  EEX        23
+A-061  4          4
+A-062  ×          39
+A-063  S 4        35 4
+A-064  2          2
+A-065  R 6        45 6
+A-066  X>Y        61 44
+A-067  GTO2       63 2
+A-068  1          1
+A-069  S-4        35 49 4
+A-070  1          1
+A-071  2          2
+A-072  S+6        35 59 6
+A-073  LBL2       61 63 2
+A-074  1          1
+A-075  S+6        35 59 6
+A-076  R 6        45 6
+A-077  3          3
+A-078  0          0
+A-079  .          66
+A-080  6          6
+A-081  ×          39
+A-082  INT        61 1
+A-083  R 4        45 4
+A-084  3          3
+A-085  6          6
+A-086  5          5
+A-087  .          66
+A-088  2          2
+A-089  5          5
+A-090  ×          39
+A-091  INT        61 1
+A-092  +          59
+A-093  R 5        45 5
+A-094  +          59
