@@ -1,0 +1,13 @@
+model: 55
+source: HP-55 Statistics Programs, book page 23 (PDF page 27): Examples
+# g CL·R clears the registers before the grouped observations are entered.
+keys: g CLx STO 0 BST => 0.00
+keys: 2 ENTER 5 R/S => 1.00
+keys: 3.4 ENTER 3 R/S => 2.00
+keys: 7 ENTER 4 R/S => 3.00
+keys: 11 ENTER 2 R/S => 4.00
+keys: 23 ENTER 3 R/S => 5.00
+keys: 3.41 ENTER 1 R/S => 6.00
+keys: GTO 25 R/S => 7.92
+keys: R/S => 7.52
+keys: R/S => 1.77

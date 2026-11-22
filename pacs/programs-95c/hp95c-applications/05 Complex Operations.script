@@ -1,0 +1,29 @@
+model: 95c
+source: HP-95C Applications, book pages 11-12 (PDF pages 13-14)
+# Use degrees and MAN print mode for the two examples on book pages 11–12.
+switch: 1 0
+keys: g ENTER
+# Enter each real part, then ENTER, the imaginary part and A.
+keys: -2 ENTER 1 A => -2.00
+keys: 4 ENTER -3 A => 4.00
+keys: GSB 1
+print: 2.00 ***
+print: -2.00 ***
+keys: => -2.00
+keys: GSB 5
+print: 0.25 ***
+print: 0.25 ***
+keys: => 0.25
+keys: 23 ENTER 13 A => 23.00
+keys: GSB 3
+print: 2.50 ***
+print: 9.00 ***
+keys: => 9.00
+keys: 8 ENTER 0 A => 8.00
+keys: 3 GSB 7
+print: 2.00 ***
+print: 0.00 ***
+print: -1.00 ***
+print: 1.73 ***
+print: -1.00 ***
+print: -1.73 ***

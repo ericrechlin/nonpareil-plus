@@ -1,0 +1,34 @@
+model: 55
+title: Random Number Generator
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 20-21 (PDF pages 24-25)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+01.  STO         33
+02.  0           00
+03.  R/S         84
+04.  f           31
+05.  π           83
+06.  RCL         34
+07.  0           00
+08.  +           61
+09.  5           05
+10.  y^x         12
+11.  ENTER       41
+12.  ENTER       41
+13.  EEX         43
+14.  9           09
+15.  +           61
+16.  EEX         43
+17.  9           09
+18.  −           51
+19.  1           01
+20.  −           51
+21.  −           51
+22.  1           01
+23.  f           31
+24.  x≤y 29      -29
+25.  R↓          23
+26.  STO         33
+27.  0           00
+28.  GTO 03      -03
+29.  −           51
+30.  GTO 26      -26

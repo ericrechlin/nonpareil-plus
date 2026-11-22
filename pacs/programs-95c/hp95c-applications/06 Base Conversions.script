@@ -1,0 +1,16 @@
+model: 95c
+source: HP-95C Applications, book pages 19-20 (PDF pages 21-22)
+# The display encodes bases above ten with two decimal digits per base digit.
+# These conversions can run longer than a display check’s 30-second wait.
+keys: 10 STO 1 8 STO 2 f ENTER 9 .2937 A
+wait: 60
+keys: => 0.226277543
+keys: 100 STO 1 16 STO 2 1.23 EEX CHS 12 A
+wait: 60
+keys: => 1.051003061-20
+keys: 8 STO 1 10 STO 2 f CHS 9 7.200067 EEX CHS 10 A
+wait: 60
+keys: => 6.752284066-09
+keys: 16 STO 1 100 STO 2 13.02141404 EEX 24 A
+wait: 60
+keys: => 3.710731485 15

@@ -1,0 +1,40 @@
+model: 55
+title: Harmonic Mean
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 26-27 (PDF pages 30-31)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+01.  0           00
+02.  STO         33
+03.  0           00
+04.  STO         33
+05.  1           01
+06.  R/S         84
+07.  1/x         13
+08.  RCL         34
+09.  1           01
+10.  +           61
+11.  STO         33
+12.  1           01
+13.  RCL         34
+14.  0           00
+15.  1           01
+16.  +           61
+17.  STO         33
+18.  0           00
+19.  GTO 06      -06
+20.  RCL         34
+21.  0           00
+22.  RCL         34
+23.  1           01
+24.  ÷           81
+25.  GTO 00      -00
+26.  1/x         13
+27.  STO         33
+28.  −           51
+29.  1           01
+30.  RCL         34
+31.  0           00
+32.  1           01
+33.  −           51
+34.  STO         33
+35.  0           00
+36.  GTO 06      -06

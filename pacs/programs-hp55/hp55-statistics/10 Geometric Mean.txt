@@ -1,0 +1,40 @@
+model: 55
+title: Geometric Mean
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 24-25 (PDF pages 28-29)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+01.  1           01
+02.  STO         33
+03.  1           01
+04.  0           00
+05.  STO         33
+06.  0           00
+07.  R/S         84
+08.  RCL         34
+09.  1           01
+10.  x           71
+11.  STO         33
+12.  1           01
+13.  RCL         34
+14.  0           00
+15.  1           01
+16.  +           61
+17.  STO         33
+18.  0           00
+19.  GTO 07      -07
+20.  RCL         34
+21.  1           01
+22.  RCL         34
+23.  0           00
+24.  1/x         13
+25.  y^x         12
+26.  GTO 00      -00
+27.  STO         33
+28.  ÷           81
+29.  1           01
+30.  RCL         34
+31.  0           00
+32.  1           01
+33.  −           51
+34.  STO         33
+35.  0           00
+36.  GTO 07      -07

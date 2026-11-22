@@ -1,0 +1,10 @@
+model: 55
+source: HP-55 Statistics Programs, book page 25 (PDF page 29): Examples
+keys: BST R/S => 0.00
+keys: 2 R/S => 1.00
+keys: 3.4 R/S => 2.00
+keys: 3.41 R/S => 3.00
+keys: 7 R/S => 4.00
+keys: 11 R/S => 5.00
+keys: 23 R/S => 6.00
+keys: GTO 20 R/S => 5.87
