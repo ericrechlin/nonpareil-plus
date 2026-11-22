@@ -1,0 +1,14 @@
+model: 95c
+source: HP-95C Applications (00095-90003, 1977), book page 92 (PDF page 94)
+keys: .2316419 STO 0 => 0.23
+# Page 92 repeats STO 0 for b1. Page 91's register table and A-035
+# specify register 1, which reproduces both printed examples.
+keys: .31938153 STO 1 => 0.32
+keys: .356563782 CHS STO 2 => -0.36
+keys: 1.781477937 STO 3 => 1.78
+keys: 1.821255978 CHS STO 4 => -1.82
+keys: 1.330274429 STO 5 => 1.33
+keys: 1.18 A => 0.20
+keys: R/S => 0.12
+keys: 2.28 A => 0.03
+keys: R/S => 0.01

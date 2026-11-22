@@ -1,0 +1,10 @@
+model: 95c
+source: HP-95C Applications (00095-90003, 1977), book page 94 (PDF page 96)
+keys: 2.515517 STO 0 => 2.52
+keys: .802853 STO 1 => 0.80
+keys: .010328 STO 2 => 0.01
+keys: 1.432788 STO 3 => 1.43
+keys: .189269 STO 4 => 0.19
+keys: .001308 STO 5 => 1.308000000-03
+keys: .12 A => 1.18
+keys: .05 A => 1.65

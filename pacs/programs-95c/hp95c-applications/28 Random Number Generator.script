@@ -1,0 +1,8 @@
+model: 95c
+source: HP-95C Applications, book page 97 (PDF page 99)
+keys: f ENTER 2
+keys: 0.5284163 A => 0.53
+keys: R/S => 0.83
+keys: R/S => 0.56
+keys: R/S => 0.27
+keys: R/S => 0.04

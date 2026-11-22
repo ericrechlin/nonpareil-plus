@@ -1,0 +1,14 @@
+model: 55
+source: HP-55 Statistics Programs, book page 72 (PDF page 76)
+keys: 8 STO 1 12 STO 2 6 STO 3 RCL 2 f #43
+wait: 5
+keys: f #34 RCL 3 − f #43 => 720.00
+keys: ÷ RCL 1 RCL 2 + f #43
+wait: 5
+keys: f #34 RCL 3 − f #43
+wait: 5
+keys: ÷ ÷ => .02
+keys: STO 4 3 STO 7 RCL 4 STO 5 STO 6 0 BST R/S => .32
+keys: R/S => .86
+keys: 5 STO 7 RCL 4 STO 5 STO 6 0 BST R/S => .02
+keys: R/S => 1.00

@@ -1,0 +1,5 @@
+model: 95c
+source: HP-95C Applications, book page 96 (PDF page 98)
+keys: f ENTER 2
+keys: 43 ENTER 3 A => 74046.00
+keys: 43 ENTER 3 B => 12341.00

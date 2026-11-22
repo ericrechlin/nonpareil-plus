@@ -1,0 +1,16 @@
+model: 95c
+source: HP-95C Applications, book page 109 (PDF page 111): Examples
+# LOOK: The page 109 scan appears to give 0.06 after GSB 3 for y = 0, x = −10.
+# The printed listing gives 0.00, consistent with the horizontal direction
+# and both printed reaction forces, so the display check uses 0.00.
+switch: 1 0
+keys: 8 CHS ENTER 7 CHS GSB 1 => -0.75
+keys: 0 ENTER 10 CHS GSB 3 => 0.00
+keys: 90 CHS ENTER 500 GSB 5
+print: -664.38 ***
+print: 437.50 ***
+keys: 30 GSB 2 => 0.50
+keys: 125 GSB 4 => 0.82
+keys: 240 ENTER 100 GSB 5
+print: 90.98 ***
+print: 50.19 ***

@@ -1,0 +1,45 @@
+model: 95c
+title: Coordinate Translation and Rotation
+source: HP-95C Applications (00095-90003, 1977), book pages 144-146 (PDF pages 146-148)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+# Use DEG mode. A stores the new origin and rotation.
+# GSB 1 transforms old coordinates to new. GSB 2 reverses the transform.
+A-001  S 7        35 7
+A-002  R↓         12
+A-003  S 9        35 9
+A-004  R↓         12
+A-005  S 8        35 8
+A-006  RTN        61 53
+A-007  LBL1       61 63 1
+A-008  R 9        45 9
+A-009  -          49
+A-010  X⇄Y        11
+A-011  R 8        45 8
+A-012  -          49
+A-013  →P         62 6
+A-014  X⇄Y        11
+A-015  R 7        45 7
+A-016  -          49
+A-017  X⇄Y        11
+A-018  →R         61 6
+A-019  PRTX       14
+A-020  X⇄Y        11
+A-021  PRTX       14
+A-022  SPC        61 14
+A-023  RTN        61 53
+A-024  LBL2       61 63 2
+A-025  X⇄Y        11
+A-026  →P         62 6
+A-027  X⇄Y        11
+A-028  R 7        45 7
+A-029  +          59
+A-030  X⇄Y        11
+A-031  →R         61 6
+A-032  R 8        45 8
+A-033  +          59
+A-034  PRTX       14
+A-035  X⇄Y        11
+A-036  R 9        45 9
+A-037  +          59
+A-038  PRTX       14
+A-039  SPC        61 14

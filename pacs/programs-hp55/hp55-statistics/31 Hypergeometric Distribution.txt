@@ -1,0 +1,57 @@
+model: 55
+title: Hypergeometric Distribution
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 70-72 (PDF pages 74-76)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+# Store a, b and n in R1 through R3. Use the factorial sequence
+# on the example page to compute f(0) and store it in R4.
+# For each x ≥ 1, store x in R7 and copy R4 into R5 and R6.
+# Enter 0, press BST and R/S for f(x), then R/S for P(x).
+01.  STO          33
+02.  0            00
+03.  RCL          34
+04.  1            01
+05.  −            51
+06.  RCL          34
+07.  0            00
+08.  RCL          34
+09.  3            03
+10.  −            51
+11.  ×            71
+12.  RCL          34
+13.  0            00
+14.  1            01
+15.  +            61
+16.  ÷            81
+17.  f            31
+18.  LAST x       34
+19.  RCL          34
+20.  2            02
+21.  RCL          34
+22.  3            03
+23.  −            51
+24.  +            61
+25.  ÷            81
+26.  RCL          34
+27.  5            05
+28.  ×            71
+29.  STO          33
+30.  5            05
+31.  STO          33
+32.  +            61
+33.  6            06
+34.  RCL          34
+35.  7            07
+36.  1            01
+37.  RCL          34
+38.  0            00
+39.  +            61
+40.  STO          33
+41.  0            00
+42.  g            32
+43.  x=y 45       -45
+44.  GTO 03       -03
+45.  RCL          34
+46.  5            05
+47.  R/S          84
+48.  RCL          34
+49.  6            06

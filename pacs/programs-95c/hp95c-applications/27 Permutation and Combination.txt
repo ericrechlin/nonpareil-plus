@@ -1,0 +1,75 @@
+model: 95c
+title: Permutation and Combination
+source: HP-95C Applications (00095-90003, 1977), book pages 94-96 (PDF pages 96-98)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+# Enter m, ENTER, n. A finds the number of permutations and B the number of combinations.
+A-001  X=Y        61 41
+A-002  GTO5       63 5
+A-003  X>Y        61 44
+A-004  GTO2       63 2
+A-005  X=0        62 41
+A-006  GTO3       63 3
+A-007  1          1
+A-008  X=Y        61 41
+A-009  GTO4       63 4
+A-010  -          49
+A-011  S I        35 52
+A-012  R↓         12
+A-013  S 9        35 9
+A-014  LBL1       61 63 1
+A-015  R 9        45 9
+A-016  1          1
+A-017  -          49
+A-018  S 9        35 9
+A-019  ×          39
+A-020  DSZ        62 52
+A-021  GTO1       63 1
+A-022  RTN        61 53
+A-023  LBL2       61 63 2
+A-024  0          0
+A-025  ÷          24
+A-026  LBL3       61 63 3
+A-027  1          1
+A-028  RTN        61 53
+A-029  LBL4       61 63 4
+A-030  R↓         12
+A-031  R↓         12
+A-032  RTN        61 53
+A-033  LBL5       61 63 5
+A-034  N!         62 2
+B-001  X>Y        61 44
+B-002  GTO2       63 2
+B-003  -          49
+B-004  LSTX       61 0
+B-005  X≤Y        61 43
+B-006  X⇄Y        11
+B-007  S 9        35 9
+B-008  1          1
+B-009  S 8        35 8
+B-010  +          59
+B-011  S 7        35 7
+B-012  R↓         12
+B-013  X=0        62 41
+B-014  GTO3       63 3
+B-015  LBL5       61 63 5
+B-016  1          1
+B-017  R 8        45 8
+B-018  +          59
+B-019  S 8        35 8
+B-020  X>Y        61 44
+B-021  GTO6       63 6
+B-022  R 9        45 9
+B-023  +          59
+B-024  R 8        45 8
+B-025  ÷          24
+B-026  S×7        35 39 7
+B-027  R↓         12
+B-028  GTO5       63 5
+B-029  LBL6       61 63 6
+B-030  R 7        45 7
+B-031  RTN        61 53
+B-032  LBL2       61 63 2
+B-033  0          0
+B-034  ÷          24
+B-035  LBL3       61 63 3
+B-036  1          1

@@ -1,0 +1,35 @@
+model: 95c
+title: Inverse Normal Integral
+source: HP-95C Applications (00095-90003, 1977), book pages 92-94 (PDF pages 94-96)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+A-001  ENT↑     21
+A-002  ×        39
+A-003  1/X      44
+A-004  LN       61 4
+A-005  √X       41
+A-006  S 6      35 6
+A-007  ENT↑     21
+A-008  ENT↑     21
+A-009  ENT↑     21
+A-010  R 5      45 5
+A-011  ×        39
+A-012  R 4      45 4
+A-013  +        59
+A-014  ×        39
+A-015  R 3      45 3
+A-016  +        59
+A-017  ×        39
+A-018  1        1
+A-019  +        59
+A-020  S 7      35 7
+A-021  CL X     55
+A-022  R 2      45 2
+A-023  ×        39
+A-024  R 1      45 1
+A-025  +        59
+A-026  ×        39
+A-027  R 0      45 0
+A-028  +        59
+A-029  R 7      45 7
+A-030  ÷        24
+A-031  -        49

@@ -1,0 +1,53 @@
+model: 55
+title: Weibull Distribution Parameter Calculation
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 62-63 (PDF pages 66-67)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+# Press BST and R/S to initialize. Enter the sample size and R/S.
+# Enter the observed failure times in increasing order, pressing R/S
+# after each. Press GTO 37 and R/S for the shape parameter b, then
+# press R/S for the scale parameter θ.
+01.  1            01
+02.  STO          33
+03.  0            00
+04.  g            32
+05.  CL .R        44
+06.  R/S          84
+07.  STO          33
+08.  1            01
+09.  R/S          84
+10.  f            31
+11.  ln           22
+12.  RCL          34
+13.  0            00
+14.  .            83
+15.  3            03
+16.  −            51
+17.  RCL          34
+18.  1            01
+19.  .            83
+20.  4            04
+21.  +            61
+22.  ÷            81
+23.  1            01
+24.  STO          33
+25.  +            61
+26.  0            00
+27.  X⇄Y          22
+28.  −            51
+29.  1/x          13
+30.  f            31
+31.  ln           22
+32.  f            31
+33.  ln           22
+34.  X⇄Y          22
+35.  Σ+           11
+36.  GTO 09       -09
+37.  f            31
+38.  L.R.         21
+39.  X⇄Y          22
+40.  R/S          84
+41.  ÷            81
+42.  CHS          42
+43.  g            32
+44.  eˣ           22
+45.  GTO 00       -00

@@ -1,0 +1,59 @@
+model: 95c
+title: Simply Supported Beams—Point Load
+source: HP-95C Applications (00095-90003, 1977), book pages 123-126 (PDF pages 125-128)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+B-001  S 0       35 0
+B-002  R 4       45 4
+B-003  X>Y       61 44
+B-004  GTO0      63 0
+B-005  CHS       22
+B-006  S 6       35 6
+B-007  CL X      55
+B-008  R 3       45 3
+B-009  −         49
+B-010  S 0       35 0
+B-011  GTO1      63 1
+B-012  LBL0      61 63 0
+B-013  R 3       45 3
+B-014  −         49
+B-015  CHS       22
+B-016  S 6       35 6
+B-017  LBL1      61 63 1
+B-018  1         1
+B-019  GSB2      53 2
+B-020  R 0       45 0
+B-021  ×         39
+B-022  R/S       64
+B-023  3         3
+B-024  √X        41
+B-025  GSB2      53 2
+B-026  R/S       64
+B-027  R 7       45 7
+B-028  R 0       45 0
+B-029  ×         39
+B-030  R/S       64
+B-031  R 7       45 7
+B-032  R/S       64
+B-033  LBL2      61 63 2
+B-034  R 0       45 0
+B-035  ×         39
+B-036  R 6       45 6
+B-037  →P        62 6
+B-038  X²        42
+B-039  R 3       45 3
+B-040  X²        42
+B-041  −         49
+B-042  R 5       45 5
+B-043  R 6       45 6
+B-044  ×         39
+B-045  R 3       45 3
+B-046  ÷         24
+B-047  S 7       35 7
+B-048  R 2       45 2
+B-049  ÷         24
+B-050  R 1       45 1
+B-051  ÷         24
+B-052  6         6
+B-053  ÷         24
+B-054  ×         39
+B-055  RTN       61 53

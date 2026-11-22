@@ -1,0 +1,54 @@
+model: 55
+title: Exponential Curve Fit
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 76-78 (PDF pages 80-82)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+# Press BST and R/S to initialize. Enter each pair as x, ENTER, y, R/S.
+# For deletion, enter the pair and press GTO 09 and R/S.
+# Press GTO 15 and R/S for a, then R/S for b and again for r².
+# For each prediction, enter x and press R/S.
+01.  g            32
+02.  CL .R        44
+03.  R/S          84
+04.  f            31
+05.  ln           22
+06.  X⇄Y          22
+07.  Σ+           11
+08.  GTO 03       -03
+09.  f            31
+10.  ln           22
+11.  X⇄Y          22
+12.  f            31
+13.  Σ−           11
+14.  GTO 03       -03
+15.  f            31
+16.  L.R.         21
+17.  g            32
+18.  eˣ           22
+19.  STO          33
+20.  0            00
+21.  R/S          84
+22.  X⇄Y          22
+23.  STO          33
+24.  1            01
+25.  R/S          84
+26.  g            32
+27.  x²           42
+28.  ENTER ↑      41
+29.  ENTER ↑      41
+30.  g            32
+31.  s            33
+32.  X⇄Y          22
+33.  ÷            81
+34.  g            32
+35.  x²           42
+36.  ×            71
+37.  R/S          84
+38.  RCL          34
+39.  1            01
+40.  ×            71
+41.  g            32
+42.  eˣ           22
+43.  RCL          34
+44.  0            00
+45.  ×            71
+46.  GTO 37       -37

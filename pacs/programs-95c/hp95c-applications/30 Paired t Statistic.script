@@ -1,0 +1,10 @@
+model: 95c
+source: HP-95C Applications, book page 102 (PDF page 104)
+keys: f ENTER 2
+keys: A 14 ENTER 17 B => 1.00
+keys: 17.5 ENTER 20.7 B => 2.00
+keys: 17 ENTER 21.6 B => 3.00
+keys: 17.5 ENTER 20.9 B => 4.00
+keys: 15.4 ENTER 17.2 B => 5.00
+keys: GSB 1 => -7.16
+keys: R/S => 4.00

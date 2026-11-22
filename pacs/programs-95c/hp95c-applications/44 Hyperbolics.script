@@ -1,0 +1,21 @@
+model: 95c
+source: HP-95C Applications, book pages 159-160 (PDF pages 161-162)
+switch: 1 0
+keys: g CHS f ENTER 2 GTO A
+keys: 2.5 GSB 1 => 6.05
+keys: 3.2 GSB 2 => 12.29
+keys: 1.9 GSB 3 => 0.96
+keys: -2.01 GSB 3 => -0.96
+keys: #44 => -1.04
+keys: -0.25 GSB 2 => 1.03
+keys: #44 => 0.97
+keys: 4.6 GSB 1 => 49.74
+keys: #44 => 0.02
+keys: GTO A
+keys: 2.4 GSB 4 => 1.61
+keys: 90 GSB 5 => 5.19
+# LOOK: Page 160 mistakenly shows C. The example requires CHS to enter -0.65.
+keys: -0.65 GSB 6 => -0.78
+keys: 3.4 #44 GSB 6 => 0.30
+keys: 0.4 #44 GSB 5 => 1.57
+keys: 2 #44 GSB 4 => 0.48

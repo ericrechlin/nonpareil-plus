@@ -1,0 +1,28 @@
+model: 55
+source: HP-55 Statistics Programs, book page 92 (PDF page 96)
+keys: g #44 => 0.00
+keys: 79 #11 => 1.00
+keys: 84 #11 => 2.00
+keys: 108 #11 => 3.00
+keys: 114 #11 => 4.00
+keys: 120 #11 => 5.00
+keys: 103 #11 => 6.00
+keys: 122 #11 => 7.00
+keys: 120 #11 => 8.00
+keys: RCL . 0 STO 0 RCL . 1 STO 1 RCL . 2 STO 2
+keys: f #33 => 106.25
+keys: STO 3
+keys: g #44 => 0.00
+keys: 91 #11 => 1.00
+keys: 103 #11 => 2.00
+keys: 90 #11 => 3.00
+keys: 113 #11 => 4.00
+keys: 108 #11 => 5.00
+keys: 87 #11 => 6.00
+keys: 100 #11 => 7.00
+keys: 80 #11 => 8.00
+keys: 99 #11 => 9.00
+keys: 54 #11 => 10.00
+keys: f #33 => 92.50
+keys: STO 4
+keys: 0 RCL 4 + RCL 3 BST R/S => 1.73

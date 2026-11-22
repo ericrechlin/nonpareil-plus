@@ -1,0 +1,7 @@
+model: 95c
+source: HP-95C Applications, book page 126 (PDF page 128): Example 1
+keys: 1.3 STO 1 30 EEX 6 STO 2 50 STO 3 44 STO 4 1000 STO 5 f #23 3
+keys: 38 B => -19.88 -03
+keys: R/S => 957.9 -06
+keys: R/S => 4.560 03
+keys: R/S => 120.0 00

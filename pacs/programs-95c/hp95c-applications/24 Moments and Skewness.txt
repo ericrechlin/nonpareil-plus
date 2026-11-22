@@ -1,0 +1,49 @@
+model: 95c
+title: Moments and Skewness
+source: HP-95C Applications (00095-90003, 1977), book pages 88-89 (PDF pages 90-91)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+A-001  CL Σ     62 13
+B-001  ENT↑     21
+B-002  X²       42
+B-003  Σ+       67
+B-004  RTN      61 53
+B-005  LBL1     61 63 1
+B-006  x̄       61 3
+B-007  X⇄Y      11
+B-008  S 0      35 0
+B-009  RTN      61 53
+B-010  R.1      45 66 1
+B-011  R.0      45 66 0
+B-012  ÷        24
+B-013  R 0      45 0
+B-014  X²       42
+B-015  -        49
+B-016  S 1      35 1
+B-017  RTN      61 53
+B-018  R.5      45 66 5
+B-019  R.0      45 66 0
+B-020  ÷        24
+B-021  R.1      45 66 1
+B-022  R 0      45 0
+B-023  ×        39
+B-024  R.0      45 66 0
+B-025  ÷        24
+B-026  3        3
+B-027  ×        39
+B-028  -        49
+B-029  R 0      45 0
+B-030  ENT↑     21
+B-031  X²       42
+B-032  ×        39
+B-033  2        2
+B-034  ×        39
+B-035  +        59
+B-036  S 2      35 2
+B-037  RTN      61 53
+B-038  R 2      45 2
+B-039  R 1      45 1
+B-040  1        1
+B-041  .        66
+B-042  5        5
+B-043  Yˣ       43
+B-044  ÷        24

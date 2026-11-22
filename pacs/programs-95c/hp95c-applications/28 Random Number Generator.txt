@@ -1,0 +1,14 @@
+model: 95c
+title: Random Number Generator
+source: HP-95C Applications (00095-90003, 1977), book pages 96-97 (PDF pages 98-99)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+# Enter the seed and press A. Each R/S computes the fractional part of 997 times the preceding value.
+A-001  S 0        35 0
+A-002  R/S        64
+A-003  R 0        45 0
+A-004  9          9
+A-005  9          9
+A-006  7          7
+A-007  ×          39
+A-008  FRAC       62 1
+A-009  GTOA       63 A

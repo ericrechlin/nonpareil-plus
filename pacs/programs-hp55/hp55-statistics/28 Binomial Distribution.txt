@@ -1,0 +1,56 @@
+model: 55
+title: Binomial Distribution
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 64-65 (PDF pages 68-69)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+# Store n in R1 and p in R2. Use the example’s setup to calculate
+# (1−p)ⁿ in R3 and replace R2 with p/(1−p), then press BST.
+# For x ≥ 1, enter x and press R/S for f(x), then R/S for P(x).
+01.  STO          33
+02.  6            06
+03.  0            00
+04.  STO          33
+05.  0            00
+06.  RCL          34
+07.  3            03
+08.  STO          33
+09.  4            04
+10.  STO          33
+11.  5            05
+12.  RCL          34
+13.  1            01
+14.  RCL          34
+15.  0            00
+16.  −            51
+17.  RCL          34
+18.  0            00
+19.  1            01
+20.  +            61
+21.  ÷            81
+22.  RCL          34
+23.  2            02
+24.  ×            71
+25.  RCL          34
+26.  4            04
+27.  ×            71
+28.  STO          33
+29.  4            04
+30.  STO          33
+31.  +            61
+32.  5            05
+33.  RCL          34
+34.  0            00
+35.  1            01
+36.  +            61
+37.  STO          33
+38.  0            00
+39.  RCL          34
+40.  6            06
+41.  g            32
+42.  x=y 44       -44
+43.  GTO 12       -12
+44.  RCL          34
+45.  4            04
+46.  R/S          84
+47.  RCL          34
+48.  5            05
+49.  GTO 00       -00

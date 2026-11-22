@@ -1,0 +1,25 @@
+model: 55
+source: HP-55 Statistics Programs, book page 75 (PDF page 79)
+keys: .2 STO 1 .1 STO 2 .2 STO 3 .15 STO 4 .17 STO 5 .18 STO 6 1 STO 7 STO 8
+keys: 20 f #43
+wait: 5
+keys: STO 0 STO . 0 BST
+keys: 1 R/S => .20
+keys: 2 R/S => .10
+keys: 3 R/S => .20
+keys: 4 R/S => .15
+keys: 5 R/S => .17
+keys: 5 R/S => .18
+keys: 1 R/S => 1.00
+keys: 1 R/S => 1.00
+keys: RCL 0 => 1.274857927-04
+keys: RCL . 0 STO 0
+keys: 2 R/S => .20
+keys: 4 R/S => .10
+keys: 0 R/S => .20
+keys: 4 R/S => .15
+keys: 2 R/S => .17
+keys: 8 R/S => .18
+keys: 1 R/S => 1.00
+keys: 1 R/S => 1.00
+keys: RCL 0 => 1.688980098-06

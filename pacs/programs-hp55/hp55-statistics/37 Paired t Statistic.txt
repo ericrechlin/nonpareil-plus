@@ -1,0 +1,39 @@
+model: 55
+title: Paired t Statistic
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 88-89 (PDF pages 92-93)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+# Press BST and R/S to initialize. Enter each pair as x, ENTER, y, R/S.
+# For deletion, enter the pair and press GTO 07 and R/S.
+# Press GTO 11 and R/S for t, then press R/S for the degrees of freedom.
+01.  g            32
+02.  CL .R        44
+03.  R/S          84
+04.  −            51
+05.  Σ+           11
+06.  GTO 03       -03
+07.  −            51
+08.  f            31
+09.  Σ−           11
+10.  GTO 03       -03
+11.  g            32
+12.  s            33
+13.  RCL          34
+14.  .            83
+15.  0            00
+16.  f            31
+17.  √x           42
+18.  ÷            81
+19.  STO          33
+20.  0            00
+21.  f            31
+22.  x̄           33
+23.  RCL          34
+24.  0            00
+25.  ÷            81
+26.  R/S          84
+27.  RCL          34
+28.  .            83
+29.  0            00
+30.  1            01
+31.  −            51
+32.  GTO 00       -00

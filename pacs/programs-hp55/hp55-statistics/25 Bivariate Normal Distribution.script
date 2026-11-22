@@ -1,0 +1,5 @@
+model: 55
+source: HP-55 Statistics Programs, book page 59 (PDF page 63)
+keys: -1 STO 0 1.5 STO 1 1 STO 2 .5 STO 3 1 ENTER .7 STO 4 g #42 − STO 5 BST
+keys: 1 ENTER 2 RCL 2 − RCL 3 ÷ STO 7 R/S => .04
+keys: -1 ENTER 1 RCL 2 − RCL 3 ÷ STO 7 R/S => .30

@@ -1,0 +1,9 @@
+model: 95c
+source: HP-95C Applications (00095-90003, 1977), book page 89 (PDF page 91)
+keys: A 2.1 B => 1.00
+keys: 3.5 B 4.2 B => 3.00
+keys: 6.5 B 4.1 B 3.6 B => 6.00
+keys: GSB 1 => 4.00
+keys: R/S => 1.72
+keys: R/S => 1.43
+keys: R/S => 0.63

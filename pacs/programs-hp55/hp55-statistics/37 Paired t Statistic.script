@@ -1,0 +1,10 @@
+model: 55
+source: HP-55 Statistics Programs, book page 89 (PDF page 93)
+keys: BST R/S => 0.00
+keys: 14 ENTER 17 R/S => 1.00
+keys: 17.5 ENTER 20.7 R/S => 2.00
+keys: 17 ENTER 21.6 R/S => 3.00
+keys: 17.5 ENTER 20.9 R/S => 4.00
+keys: 15.4 ENTER 17.2 R/S => 5.00
+keys: GTO 11 R/S => -7.16
+keys: R/S => 4.00

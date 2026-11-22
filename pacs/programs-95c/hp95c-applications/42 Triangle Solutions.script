@@ -1,0 +1,33 @@
+model: 95c
+source: HP-95C Applications, book pages 151-153 (PDF pages 153-155)
+switch: 1 0
+keys: g ENTER f ENTER 2
+# Example 1, SSS.
+keys: 2 ENTER 1 ENTER 2.75 g GTO A 1 R/S
+print: 2.00 ***
+print: 129.84 ***
+print: 1.00 ***
+print: 33.95 ***
+print: 2.75 ***
+print: 16.21 ***
+print: 0.77 ***
+wait: 2
+# Example 2, SAS. Convert 98° 12′ to decimal degrees.
+keys: 171.63 ENTER 98.12 f #39 297.35 A
+print: 171.63 ***
+print: 98.20 ***
+print: 297.35 ***
+print: 27.83 ***
+print: 363.91 ***
+print: 53.97 ***
+print: 25256.21 ***
+wait: 2
+# Example 3, SSA.
+keys: 140 ENTER 25 ENTER 103 C
+print: 140.00 ***
+print: 66.98 ***
+print: 25.00 ***
+print: 103.00 ***
+print: 132.24 ***
+print: 10.02 ***
+print: 1610.64 ***

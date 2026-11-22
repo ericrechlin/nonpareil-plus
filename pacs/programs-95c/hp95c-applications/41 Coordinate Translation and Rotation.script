@@ -1,0 +1,12 @@
+model: 95c
+source: HP-95C Applications, book page 146 (PDF page 148)
+switch: 1 0
+keys: g ENTER f ENTER 2
+keys: -1 ENTER 4 ENTER 30 A => -1.00
+keys: 1 ENTER 3 GSB 1
+print: 1.23 ***
+print: -1.87 ***
+wait: 2
+keys: 5 ENTER 7 GSB 2
+print: -0.17 ***
+print: 12.56 ***

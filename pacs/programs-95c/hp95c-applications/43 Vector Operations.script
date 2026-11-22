@@ -1,0 +1,23 @@
+model: 95c
+source: HP-95C Applications, book page 156 (PDF page 158)
+switch: 1 0
+keys: g ENTER f ENTER 2
+# Example 1, sum and polar form.
+keys: 225 ENTER 212 B => -190.81
+keys: 20 ENTER 320 B => 15.32
+keys: GSB 1
+print: -175.49 ***
+print: -132.09 ***
+wait: 2
+keys: R/S
+print: 219.64 ***
+print: -143.03 ***
+wait: 2
+# Example 2, dot product and angle.
+keys: 2 ENTER -5 A => 2.00
+keys: 4 ENTER 1 A => 4.00
+keys: GSB 3
+print: 3.00 ***
+wait: 2
+keys: GSB 4
+print: 82.23 ***

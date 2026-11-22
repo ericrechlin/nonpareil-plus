@@ -1,0 +1,52 @@
+model: 55
+title: Logarithmic Curve Fit
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 79-81 (PDF pages 83-85)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+# Press BST and R/S to initialize. Enter each pair as x, ENTER, y, R/S.
+# For deletion, enter the pair and press GTO 09 and R/S.
+# Press GTO 15 and R/S for a, then R/S for b and again for r².
+# For each prediction, enter x and press R/S.
+01.  g            32
+02.  CL .R        44
+03.  R/S          84
+04.  X⇄Y          22
+05.  f            31
+06.  ln           22
+07.  Σ+           11
+08.  GTO 03       -03
+09.  X⇄Y          22
+10.  f            31
+11.  ln           22
+12.  f            31
+13.  Σ−           11
+14.  GTO 03       -03
+15.  f            31
+16.  L.R.         21
+17.  STO          33
+18.  0            00
+19.  R/S          84
+20.  X⇄Y          22
+21.  STO          33
+22.  1            01
+23.  R/S          84
+24.  g            32
+25.  x²           42
+26.  ENTER ↑      41
+27.  ENTER ↑      41
+28.  g            32
+29.  s            33
+30.  X⇄Y          22
+31.  ÷            81
+32.  g            32
+33.  x²           42
+34.  ×            71
+35.  R/S          84
+36.  f            31
+37.  ln           22
+38.  RCL          34
+39.  1            01
+40.  ×            71
+41.  RCL          34
+42.  0            00
+43.  +            61
+44.  GTO 35       -35

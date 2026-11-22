@@ -1,0 +1,33 @@
+model: 95c
+title: Covariance and Correlation Coefficient
+source: HP-95C Applications (00095-90003, 1977), book pages 86-87 (PDF pages 88-89)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+A-001  CL Σ     62 13
+A-002  RTN      61 53
+A-003  LBL1     61 63 1
+A-004  R.5      45 66 5
+A-005  R.1      45 66 1
+A-006  R.3      45 66 3
+A-007  ×        39
+A-008  R.0      45 66 0
+A-009  ÷        24
+A-010  -        49
+A-011  R.0      45 66 0
+A-012  1        1
+A-013  -        49
+A-014  S 0      35 0
+A-015  ÷        24
+A-016  RTN      61 53
+A-017  R 0      45 0
+A-018  ×        39
+A-019  R.0      45 66 0
+A-020  ÷        24
+A-021  RTN      61 53
+A-022  LBL2     61 63 2
+A-023  LR       61 66
+A-024  X⇄Y      11
+A-025  S        62 3
+A-026  LSTX     61 0
+A-027  ×        39
+A-028  X⇄Y      11
+A-029  ÷        24

@@ -1,0 +1,58 @@
+model: 55
+title: t Statistic for Two Means
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 90-92 (PDF pages 94-96)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+# Clear the dotted registers with g CL .R. Enter each x observation
+# and Σ+. Copy R.0 through R.2 to R0 through R2, then store the mean
+# in R3. Clear the dotted registers again, enter each y and Σ+, and
+# store its mean in R4. Enter the hypothesized difference D, recall R4
+# and add, then recall R3, press BST and R/S for t.
+01.  X⇄Y          22
+02.  −            51
+03.  RCL          34
+04.  0            00
+05.  1/x          13
+06.  RCL          34
+07.  .            83
+08.  0            00
+09.  1/x          13
+10.  +            61
+11.  f            31
+12.  √x           42
+13.  ÷            81
+14.  RCL          34
+15.  2            02
+16.  RCL          34
+17.  3            03
+18.  g            32
+19.  x²           42
+20.  RCL          34
+21.  0            00
+22.  ×            71
+23.  −            51
+24.  RCL          34
+25.  .            83
+26.  2            02
+27.  +            61
+28.  RCL          34
+29.  4            04
+30.  g            32
+31.  x²           42
+32.  RCL          34
+33.  .            83
+34.  0            00
+35.  ×            71
+36.  −            51
+37.  RCL          34
+38.  0            00
+39.  RCL          34
+40.  .            83
+41.  0            00
+42.  +            61
+43.  2            02
+44.  −            51
+45.  ÷            81
+46.  f            31
+47.  √x           42
+48.  ÷            81
+49.  GTO 00       -00

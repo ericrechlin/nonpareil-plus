@@ -1,0 +1,58 @@
+model: 55
+title: Bivariate Normal Distribution
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 58-59 (PDF pages 62-63)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+# Store the two means and standard deviations in R0 through R3
+# and the correlation ρ in R4. Store 1−ρ² in R5 and press BST.
+# For each point, enter x, ENTER, then standardize y by subtracting the
+# second mean and dividing by its standard deviation. Store that value
+# in R7, then press R/S for the joint density.
+01.  g            32
+02.  x²           42
+03.  X⇄Y          22
+04.  RCL          34
+05.  0            00
+06.  −            51
+07.  RCL          34
+08.  1            01
+09.  ÷            81
+10.  STO          33
+11.  6            06
+12.  g            32
+13.  x²           42
+14.  +            61
+15.  RCL          34
+16.  6            06
+17.  RCL          34
+18.  7            07
+19.  ×            71
+20.  RCL          34
+21.  4            04
+22.  ×            71
+23.  2            02
+24.  ×            71
+25.  −            51
+26.  RCL          34
+27.  5            05
+28.  2            02
+29.  ×            71
+30.  ÷            81
+31.  CHS          42
+32.  g            32
+33.  eˣ           22
+34.  RCL          34
+35.  5            05
+36.  f            31
+37.  √x           42
+38.  RCL          34
+39.  1            01
+40.  ×            71
+41.  RCL          34
+42.  3            03
+43.  ×            71
+44.  2            02
+45.  ×            71
+46.  f            31
+47.  π            83
+48.  ×            71
+49.  ÷            81

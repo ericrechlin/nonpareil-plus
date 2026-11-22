@@ -1,0 +1,56 @@
+model: 55
+title: t Distribution
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 55-57 (PDF pages 59-61)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+# Set radians with f RAD and press BST. For even degrees of freedom,
+# store 0 in R3, then enter x, ENTER, the degrees of freedom, STO 1 and R/S.
+# For odd degrees of freedom, use the example’s setup and finishing
+# keystrokes. For one degree of freedom the book gives a manual sequence.
+01.  f            31
+02.  √x           42
+03.  ÷            81
+04.  g            32
+05.  tan⁻¹        14
+06.  STO          33
+07.  4            04
+08.  f            31
+09.  cos          13
+10.  g            32
+11.  x²           42
+12.  STO          33
+13.  2            02
+14.  1            01
+15.  STO          33
+16.  0            00
+17.  RCL          34
+18.  3            03
+19.  1            01
+20.  +            61
+21.  ×            71
+22.  RCL          34
+23.  3            03
+24.  2            02
+25.  +            61
+26.  STO          33
+27.  3            03
+28.  RCL          34
+29.  1            01
+30.  g            32
+31.  x=y 41       -41
+32.  R↓           23
+33.  ÷            81
+34.  RCL          34
+35.  2            02
+36.  ×            71
+37.  STO          33
+38.  +            61
+39.  0            00
+40.  GTO 17       -17
+41.  RCL          34
+42.  0            00
+43.  RCL          34
+44.  4            04
+45.  f            31
+46.  sin          12
+47.  ×            71
+48.  GTO 00       -00

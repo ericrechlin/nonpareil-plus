@@ -1,0 +1,58 @@
+model: 55
+title: Multinomial Distribution
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 73-75 (PDF pages 77-79)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+# Store up to eight category probabilities in R1 through R8, filling
+# unused positions with 1. Compute n!, store it in R0 and R.0, then
+# press BST. Enter each observed count and press R/S. For each unused
+# position enter 1 and press R/S. Recall R0 for the probability.
+# For another set of counts, restore R0 from R.0 and enter all eight counts.
+01.  f            31
+02.  n!           43
+03.  RCL          34
+04.  1            01
+05.  f            31
+06.  LAST x       34
+07.  yˣ           12
+08.  X⇄Y          22
+09.  ÷            81
+10.  STO          33
+11.  ×            71
+12.  0            00
+13.  RCL          34
+14.  1            01
+15.  STO          33
+16.  9            09
+17.  RCL          34
+18.  2            02
+19.  STO          33
+20.  1            01
+21.  RCL          34
+22.  3            03
+23.  STO          33
+24.  2            02
+25.  RCL          34
+26.  4            04
+27.  STO          33
+28.  3            03
+29.  RCL          34
+30.  5            05
+31.  STO          33
+32.  4            04
+33.  RCL          34
+34.  6            06
+35.  STO          33
+36.  5            05
+37.  RCL          34
+38.  7            07
+39.  STO          33
+40.  6            06
+41.  RCL          34
+42.  8            08
+43.  STO          33
+44.  7            07
+45.  RCL          34
+46.  9            09
+47.  STO          33
+48.  8            08
+49.  GTO 00       -00
