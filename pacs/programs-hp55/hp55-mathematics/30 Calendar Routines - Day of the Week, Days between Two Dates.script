@@ -1,0 +1,20 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 77 (PDF page 81): Examples 1-2
+# Example 1: Pearl Harbor, December 7, 1941. The program halts at 365.25*g
+# and 30.6*f; the book's instructions have the user key each integer part
+# back before R/S (365.25*1941 = 708950.25, 30.6*13 = 397.80; N = 88305).
+keys: 12 STO 1 7 STO 2 1941 STO 3 BST R/S => 708950.25
+keys: 708950 R/S => 397.80
+keys: 397 R/S => 88305.00
+# Day of the week (book step 7): N = 88305 = 7*12615 exactly, W = 0,
+# Sunday.
+keys: STO 8 ENTER 7 ÷ => 12615.00
+keys: 12615 ENTER 7 × RCL 8 − => 0.00
+# Example 2: February 28, 1972 -> March 1, 1972 (leap year): two days.
+keys: 2 STO 1 28 STO 2 1972 STO 3 GTO 01 R/S => 719907.75
+keys: 719907 R/S => 459.00
+keys: 459 R/S => 99345.00
+keys: STO 8 3 STO 1 1 STO 2 GTO 01 R/S => 720273.00
+keys: 720273 R/S => 122.40
+keys: 122 R/S => 99347.00
+keys: RCL 8 − => 2.00

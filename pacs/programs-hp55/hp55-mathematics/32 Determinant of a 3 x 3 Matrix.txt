@@ -1,0 +1,64 @@
+model: 55
+title: Determinant of a 3 x 3 Matrix
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 80-81 (PDF pages 84-85)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# R1..R9 = a11, a12, a13, a21, a22, a23, a31, a32, a33. Store the nine
+# entries row by row, BST R/S -> Det A in the display and in R0 (book page
+# 81 instructions). Expansion by minors about the first column: the left
+# half computes a11*(a22*a33 - a23*a32) and leaves the second minor's
+# factors, the right half (legible in the scan) finishes -a21*(...) +
+# a31*(...).
+# LOOK: the scan's left column (steps 01-24) is illegible; steps 25-47 are
+# legible and fix the structure. Steps 01-24 are settled by the formula:
+# RCL 5, RCL 9, x, RCL 6, RCL 8, x, - (first minor), RCL 1, x (times
+# a11), RCL 2, RCL 9, x, RCL 3, RCL 8, x (second minor's factors in
+# Y and X for the - at 25). The example matrix is recovered from the
+# printed solution (Det A = 54) by the scan at 400 dpi: [-1 0 3; 7 1 -1;
+# 2 3 0].
+01.  RCL         34
+02.  5           05
+03.  RCL         34
+04.  9           09
+05.  ×           71
+06.  RCL         34
+07.  6           06
+08.  RCL         34
+09.  8           08
+10.  ×           71
+11.  −           51
+12.  RCL         34
+13.  1           01
+14.  ×           71
+15.  RCL         34
+16.  2           02
+17.  RCL         34
+18.  9           09
+19.  ×           71
+20.  RCL         34
+21.  3           03
+22.  RCL         34
+23.  8           08
+24.  ×           71
+25.  −           51
+26.  RCL         34
+27.  4           04
+28.  ×           71
+29.  −           51
+30.  RCL         34
+31.  6           06
+32.  RCL         34
+33.  2           02
+34.  ×           71
+35.  RCL         34
+36.  3           03
+37.  RCL         34
+38.  5           05
+39.  ×           71
+40.  −           51
+41.  RCL         34
+42.  7           07
+43.  ×           71
+44.  +           61
+45.  STO         33
+46.  0           00
+47.  GTO 00      -00

@@ -1,0 +1,6 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 81 (PDF page 85): the example
+# A = [-1 0 3; 7 1 -1; 2 3 0] (the scan's printed matrix, confirmed by the
+# printed solution): Det A = 54.
+keys: 1 CHS STO 1 0 STO 2 3 STO 3 7 STO 4 1 STO 5 1 CHS STO 6 2 STO 7 3 STO 8 0 STO 9 BST R/S => 54.00
+keys: RCL 0 => 54.00

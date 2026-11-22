@@ -1,0 +1,65 @@
+model: 55
+title: Calendar Routines—Day of the Week, Days between Two Dates
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 75-77 (PDF pages 79-81)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# R1 = M (month), R2 = D (day), R3 = Y (year). March 1, 1700 is day 1;
+# valid to February 28, 2100 (add 2 days for 1700-1800, 1 for 1800-1900).
+# Steps 04-05 are the 55's conditional branch f GTO 11 (x<=y: with M in X
+# and 2 in Y, months 1-2 take the +13 / y-1 path). The two R/S halts (25,
+# 34) show 365.25*g and 30.6*f; the user keys each integer part back (the
+# book's instructions steps 4-5), and step 48 ends with N(M, D, Y) in the
+# display. Day of the week: W = N - 7*[N/7] (0 = Sunday); days between two
+# dates: N1 STO 8, then N2, RCL 8, -.
+# LOOK: the scan prints step 05's display as "-1"; the 55 stores the
+# conditional GTO with its two-digit target, and the emulator readback
+# settles it as -11 (branch target 11), which the f GTO description in the
+# HP-55 Owner's Handbook (one line, prefix separate) and the month logic
+# require. Step 27 and 36 print as "R{" in the scan: R-roll-down (23).
+01.  2           02
+02.  RCL         34
+03.  1           01
+04.  f           31
+05.  GTO 11      -11
+06.  1           01
+07.  +           61
+08.  RCL         34
+09.  3           03
+10.  GTO 18      -18
+11.  1           01
+12.  3           03
+13.  +           61
+14.  RCL         34
+15.  3           03
+16.  1           01
+17.  −           51
+18.  3           03
+19.  6           06
+20.  5           05
+21.  .           83
+22.  2           02
+23.  5           05
+24.  ×           71
+25.  R/S         84
+26.  x><y        22
+27.  R↓          23
+28.  x><y        22
+29.  3           03
+30.  0           00
+31.  .           83
+32.  6           06
+33.  ×           71
+34.  R/S         84
+35.  x><y        22
+36.  R↓          23
+37.  +           61
+38.  RCL         34
+39.  2           02
+40.  +           61
+41.  6           06
+42.  2           02
+43.  1           01
+44.  0           00
+45.  4           04
+46.  9           09
+47.  −           51
+48.  GTO 00      -00
