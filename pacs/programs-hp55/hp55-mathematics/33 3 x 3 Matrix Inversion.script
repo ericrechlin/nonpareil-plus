@@ -1,0 +1,18 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 84 (PDF page 88): the example
+# A = [-1 0 3; 7 1 -1; 2 3 0] (the determinant program's matrix, Det 54;
+# the printed inverse is [3 9 -3; -2 -6 20; 19 3 -1]/54). The script
+# stores the matrix and presets R0 = Det A (program 32's run, the book's
+# step 1), then checks all nine entries at FIX 2 (the book prints three
+# decimals). Each input supplies the four entries of the transposed minor.
+# The program returns (first × fourth − second × third) / Det A.
+keys: 1 CHS STO 1 0 STO 2 3 STO 3 7 STO 4 1 STO 5 1 CHS STO 6 2 STO 7 3 STO 8 0 STO 9 54 STO 0
+keys: RCL 5 RCL 9 RCL 6 RCL 8 BST R/S => .06
+keys: RCL 3 RCL 2 RCL 9 RCL 8 GTO 01 R/S => .17
+keys: RCL 2 RCL 3 RCL 5 RCL 6 GTO 01 R/S => -.06
+keys: RCL 6 RCL 4 RCL 9 RCL 7 GTO 01 R/S => -.04
+keys: RCL 1 RCL 3 RCL 7 RCL 9 GTO 01 R/S => -.11
+keys: RCL 3 RCL 1 RCL 6 RCL 4 GTO 01 R/S => .37
+keys: RCL 4 RCL 5 RCL 7 RCL 8 GTO 01 R/S => .35
+keys: RCL 2 RCL 1 RCL 8 RCL 7 GTO 01 R/S => .06
+keys: RCL 1 RCL 2 RCL 4 RCL 5 GTO 01 R/S => -.02

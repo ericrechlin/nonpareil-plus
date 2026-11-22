@@ -1,0 +1,6 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 87 (PDF page 91): the example
+# A = (2.34, 5.17, 7.43), B = (.072, .231, .409) -> A x B = (.40, -.42, .17)
+keys: 2.34 STO 1 5.17 STO 2 7.43 STO 3 .072 STO 4 .231 STO 5 .409 STO 6 BST R/S => .40
+keys: R/S => -.42
+keys: R/S => .17

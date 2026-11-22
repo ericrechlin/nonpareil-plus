@@ -1,0 +1,16 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 93 (PDF page 97): the example
+# x + y + z = 6; 3x + 5y + 4z = 23; 6x - 7y - 2z = 2 (the scan drops the
+# minus on 7y; the printed solution fixes it): Det A = -3, x = 3, y = 2,
+# z = 1.
+keys: 1 STO 1 1 STO 2 1 STO 3 3 STO 4 5 STO 5 4 STO 6 6 STO 7 7 CHS STO 8 2 CHS STO 9 BST R/S => -3.00
+keys: STO . 0
+# x: d's over column 1
+keys: 6 STO 1 23 STO 4 2 STO 7 GTO 01 R/S => -9.00
+keys: RCL . 0 ÷ => 3.00
+# y: restore column 1, d's over column 2
+keys: 1 STO 1 3 STO 4 6 STO 7 6 STO 2 23 STO 5 2 STO 8 GTO 01 R/S => -6.00
+keys: RCL . 0 ÷ => 2.00
+# z: restore column 2, d's over column 3
+keys: 1 STO 2 5 STO 5 7 CHS STO 8 6 STO 3 23 STO 6 2 STO 9 GTO 01 R/S => -3.00
+keys: RCL . 0 ÷ => 1.00

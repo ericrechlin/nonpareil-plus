@@ -1,0 +1,11 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 98 (PDF page 102): the worked example
+# a = (2.34, 5.17, 7.43), b = (.07, .23, .41).
+# Enter each pair and check the accumulated count before the next pair.
+keys: .07 ENTER 2.34 Σ+ => 1.00
+keys: .23 ENTER 5.17 Σ+ => 2.00
+keys: .41 ENTER 7.43 Σ+ => 3.00
+keys: BST R/S => 9.35
+keys: GTO 07 R/S => .48
+keys: RCL . 5 => 4.40
+keys: GTO 13 R/S => 8.11

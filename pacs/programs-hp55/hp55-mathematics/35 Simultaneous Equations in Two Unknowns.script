@@ -1,0 +1,5 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 90 (PDF page 94): the example
+# 7.32x - 9.08y = 3.14; 12.39x + 7.00y = .05 -> x = .14, y = -.24
+keys: 7.32 STO 1 9.08 CHS STO 2 3.14 STO 3 12.39 STO 4 7 STO 5 .05 STO 6 BST R/S => .14
+keys: R/S => -.24

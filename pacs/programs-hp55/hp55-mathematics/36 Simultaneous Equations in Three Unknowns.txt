@@ -1,0 +1,62 @@
+model: 55
+title: Simultaneous Equations in Three Unknowns
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 91-93 (PDF pages 95-97)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# Cramer's rule with no listing of its own: "The program for Determinant
+# of a 3 x 3 Matrix on p. 80 is also used here" (book page 91). The steps
+# below are that program verbatim (identical to file 32), carried here so
+# the worked example verifies in sequence exactly as the book directs the
+# user to re-enter it. Workflow (book page 92): store a1 b1 c1 a2 b2 c2
+# a3 b3 c3 in R1..R9, BST R/S -> Det A, STO .0 (the 55's second register
+# bank); store d1 d2 d3 over the first column (R1, R4, R7), BST R/S,
+# RCL .0, ÷ -> x; restore the first column, load d's over the second
+# (R2, R5, R8) -> y; over the third (R3, R6, R9) -> z. Det A = 0 flashes
+# zero. The book's note suggests keeping a1..b3 copies in R.1..R.6 for
+# long coefficients.
+01.  RCL         34
+02.  5           05
+03.  RCL         34
+04.  9           09
+05.  ×           71
+06.  RCL         34
+07.  6           06
+08.  RCL         34
+09.  8           08
+10.  ×           71
+11.  −           51
+12.  RCL         34
+13.  1           01
+14.  ×           71
+15.  RCL         34
+16.  2           02
+17.  RCL         34
+18.  9           09
+19.  ×           71
+20.  RCL         34
+21.  3           03
+22.  RCL         34
+23.  8           08
+24.  ×           71
+25.  −           51
+26.  RCL         34
+27.  4           04
+28.  ×           71
+29.  −           51
+30.  RCL         34
+31.  6           06
+32.  RCL         34
+33.  2           02
+34.  ×           71
+35.  RCL         34
+36.  3           03
+37.  RCL         34
+38.  5           05
+39.  ×           71
+40.  −           51
+41.  RCL         34
+42.  7           07
+43.  ×           71
+44.  +           61
+45.  STO         33
+46.  0           00
+47.  GTO 00      -00

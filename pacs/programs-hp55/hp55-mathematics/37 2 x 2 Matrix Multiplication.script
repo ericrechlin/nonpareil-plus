@@ -1,0 +1,7 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 95 (PDF page 99): the example
+# A = [1 2; -1 3], B = [1 -1; 2 4] -> C = [5 7; 5 13]
+keys: 1 STO 1 2 STO 2 1 CHS STO 3 3 STO 4 1 STO 5 1 CHS STO 6 2 STO 7 4 STO 8 BST R/S => 5.00
+keys: R/S => 7.00
+keys: R/S => 5.00
+keys: R/S => 13.00

@@ -1,0 +1,56 @@
+model: 55
+title: 2 x 2 Matrix Multiplication
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 94-95 (PDF pages 98-99)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# R1..R4 = a11 a12 a21 a22 (matrix A), R5..R8 = b11 b12 b21 b22 (B).
+# Store A then B, BST R/S -> c11; each further R/S shows c12, c21, c22.
+# LOOK: the scan's text layer garbles steps 09-23; a 400-dpi render reads
+# the whole left column and agrees with the formulas.
+01.  RCL         34
+02.  1           01
+03.  RCL         34
+04.  5           05
+05.  ×           71
+06.  RCL         34
+07.  2           02
+08.  RCL         34
+09.  7           07
+10.  ×           71
+11.  +           61
+12.  R/S         84
+13.  RCL         34
+14.  1           01
+15.  RCL         34
+16.  6           06
+17.  ×           71
+18.  RCL         34
+19.  2           02
+20.  RCL         34
+21.  8           08
+22.  ×           71
+23.  +           61
+24.  R/S         84
+25.  RCL         34
+26.  3           03
+27.  RCL         34
+28.  5           05
+29.  ×           71
+30.  RCL         34
+31.  4           04
+32.  RCL         34
+33.  7           07
+34.  ×           71
+35.  +           61
+36.  R/S         84
+37.  RCL         34
+38.  3           03
+39.  RCL         34
+40.  6           06
+41.  ×           71
+42.  RCL         34
+43.  4           04
+44.  RCL         34
+45.  8           08
+46.  ×           71
+47.  +           61
+48.  GTO 00      -00

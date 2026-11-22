@@ -1,0 +1,52 @@
+model: 55
+title: Simultaneous Equations in Two Unknowns
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 88-90 (PDF pages 92-94)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# R1 = a, R2 = b, R3 = e (ax + by = e), R4 = c, R5 = d, R6 = f
+# (cx + dy = f). Cramer's rule: BST R/S -> x, R/S -> y. If ad - bc = 0
+# the calculator flashes 0 (no unique solution, book page 88).
+# LOOK: the scan loses steps 01-07; steps 08-41 are legible and force the
+# x numerator's start (RCL 3, RCL 5, x, RCL 2 leads into the legible
+# RCL 6, x, - at steps 08-11), settled by Cramer's rule and the worked
+# example.
+01.  RCL         34
+02.  3           03
+03.  RCL         34
+04.  5           05
+05.  ×           71
+06.  RCL         34
+07.  2           02
+08.  RCL         34
+09.  6           06
+10.  ×           71
+11.  −           51
+12.  RCL         34
+13.  1           01
+14.  RCL         34
+15.  5           05
+16.  ×           71
+17.  RCL         34
+18.  2           02
+19.  RCL         34
+20.  4           04
+21.  ×           71
+22.  −           51
+23.  STO         33
+24.  0           00
+25.  ÷           81
+26.  R/S         84
+27.  RCL         34
+28.  1           01
+29.  RCL         34
+30.  6           06
+31.  ×           71
+32.  RCL         34
+33.  3           03
+34.  RCL         34
+35.  4           04
+36.  ×           71
+37.  −           51
+38.  RCL         34
+39.  0           00
+40.  ÷           81
+41.  GTO 00      -00
