@@ -1,0 +1,24 @@
+model: 95c
+source: HP-95C Applications, book pages 42-46 (PDF pages 44-48)
+switch: 1 0
+# Example 1, printed seed 58.
+keys: 58 A => 0.
+keys: 2 ENTER 1 C => 1.
+keys: 1 ENTER 2 C => 0.
+keys: 3 ENTER 0 C => 0.
+keys: R/S => 0.03
+keys: 1 ENTER 0 C => 1.
+keys: 1 ENTER 0 D => 505.
+wait: 10
+keys: R/S => 1.04
+# Example 2, printed seed 60.
+keys: 60 A => 0.
+keys: R/S => 1.
+keys: 7 ENTER 4 C => 1.
+keys: 8 ENTER 4 C => 0.
+keys: 7 ENTER 5 C => 1.
+keys: 7.5 ENTER 4.5 D => 505.
+wait: 10
+keys: R/S => 1.03
+keys: RCL 1 => 8.00
+keys: RCL 2 => 4.00

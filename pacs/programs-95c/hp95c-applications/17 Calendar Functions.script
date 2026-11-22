@@ -1,0 +1,11 @@
+model: 95c
+source: HP-95C Applications, book page 57 (PDF page 59), examples 1 and 2
+keys: 4.121961 A => 716420.
+keys: STO 1
+keys: 7.211969 A => 719442.
+keys: STO 2 RCL 1 - => 3022.
+keys: RCL 1 C => 3.
+keys: RCL 2 C => 1.
+keys: 6.111976 A => 721959.
+keys: 200 + => 722159.
+keys: B => 12.281976
