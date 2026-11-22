@@ -1,0 +1,8 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 67 (PDF page 71): the four-year example
+# $100,000 at 10%: C_1..C_4 (the first halt shows C_0 = -100000.00)
+keys: .1 STO 2 100000 STO 1 BST R/S => -100000.00
+keys: 34000 R/S => -69090.91
+keys: 27500 R/S => -46363.64
+keys: 59700 R/S => -1510.14
+keys: 7800 R/S => 3817.36

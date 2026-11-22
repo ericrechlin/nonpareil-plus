@@ -1,0 +1,60 @@
+model: 55
+title: Sinking Fund—Payment, Future Value, Number of Time Periods
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 63-65 (PDF pages 67-69)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# R1 = n, R2 = i (decimal per period), R3 = PMT, FV or FV/PMT depending on
+# the branch (book page 64 register column). Future value: PMT STO 3,
+# i STO 2, n STO 1, BST R/S. Payment: FV STO 3, i STO 2, n STO 1,
+# GTO 17 R/S. Number of payments: FV/PMT STO 3 (key FV ENTER PMT ÷ STO 3),
+# i STO 2, GTO 33 R/S.
+# The scan's key column misprints the divide signs of steps 12, 31 and 48
+# as plus signs; the display codes (81) and the formulas fix them.
+01.  RCL         34
+02.  2           02
+03.  1           01
+04.  +           61
+05.  RCL         34
+06.  1           01
+07.  y^x         12
+08.  1           01
+09.  −           51
+10.  RCL         34
+11.  2           02
+12.  ÷           81
+13.  RCL         34
+14.  3           03
+15.  ×           71
+16.  GTO 00      -00
+17.  RCL         34
+18.  2           02
+19.  RCL         34
+20.  3           03
+21.  ×           71
+22.  RCL         34
+23.  2           02
+24.  1           01
+25.  +           61
+26.  RCL         34
+27.  1           01
+28.  y^x         12
+29.  1           01
+30.  −           51
+31.  ÷           81
+32.  GTO 00      -00
+33.  RCL         34
+34.  3           03
+35.  RCL         34
+36.  2           02
+37.  ×           71
+38.  1           01
+39.  +           61
+40.  f           31
+41.  ln          22
+42.  RCL         34
+43.  2           02
+44.  1           01
+45.  +           61
+46.  f           31
+47.  ln          22
+48.  ÷           81
+49.  GTO 00      -00

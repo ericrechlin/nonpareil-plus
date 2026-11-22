@@ -1,0 +1,10 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 65 (PDF page 69): Examples 1-3
+# Monthly rate first: .07 / 12 (the examples' note).
+# Example 1: $100 a month for 5 years at 7%/yr -> $7,159.29
+keys: .07 ENTER 12 ÷ STO 2 100 STO 3 60 STO 1 BST R/S => 7159.29
+# Example 2: payment to reach $10,000 in 5 years -> $139.68
+keys: 10000 STO 3 60 STO 1 GTO 17 R/S => 139.68
+# Example 3: months to save $10,000 at $100 -> 79.01 (6.58 years)
+keys: 10000 ENTER 100 ÷ STO 3 GTO 33 R/S => 79.01
+keys: 12 ÷ => 6.58

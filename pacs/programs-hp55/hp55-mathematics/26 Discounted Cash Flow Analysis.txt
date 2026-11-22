@@ -1,0 +1,51 @@
+model: 55
+title: Discounted Cash Flow Analysis
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 66-67 (PDF pages 70-71)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# R1 = PV_0 (keyed positive; step 09 negates it), R2 = i (decimal per
+# period), R3 = k, R4 = C_k (accumulated net present value). Store PV_0 and
+# i, press BST R/S: the halt shows C_0 = -PV_0; then key each cash flow
+# PV_k and press R/S: the halt shows C_k (book page 67 instructions).
+# LOOK: the scan's OCR layer and a 400-dpi render leave the whole left
+# column (steps 01-24) illegible; only the right column (25-32) reads.
+# Steps 17-31 are forced by those anchors and the formulas: the loop body
+# builds (1+i)^(k+1) with STO 3 at 25-26, discounts the keyed PV_k at 28
+# and accumulates with STO + 4 at 29-31 (the OCR's codes for 29-31 are the
+# storage-arithmetic triple in column-shuffled order). Steps 01-16 are a
+# reconstruction: the zero-and-add init matches the book's storage-
+# arithmetic style (program 23) and fills the twelve steps exactly; the
+# ENTER at 15 only pairs the recalled C_k for the halt. All four worked
+# example values decide nothing between the equivalent fills, so the init
+# is marked reconstruction, not transcription.
+01.  0           00
+02.  STO         33
+03.  3           03
+04.  0           00
+05.  STO         33
+06.  4           04
+07.  RCL         34
+08.  1           01
+09.  CHS         42
+10.  STO         33
+11.  +           61
+12.  4           04
+13.  RCL         34
+14.  4           04
+15.  ENTER       41
+16.  R/S         84
+17.  RCL         34
+18.  2           02
+19.  1           01
+20.  +           61
+21.  RCL         34
+22.  3           03
+23.  1           01
+24.  +           61
+25.  STO         33
+26.  3           03
+27.  y^x         12
+28.  ÷           81
+29.  STO         33
+30.  +           61
+31.  4           04
+32.  GTO 13      -13
