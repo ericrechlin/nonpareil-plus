@@ -1,0 +1,6 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 133 (PDF page 137)
+keys: #24 4 100 BST R/S => 1.1736
+keys: 100 GTO 07 R/S => .0152
+keys: 100 GTO 13 R/S => .5868
+keys: 100 GTO 21 R/S => -6.7588

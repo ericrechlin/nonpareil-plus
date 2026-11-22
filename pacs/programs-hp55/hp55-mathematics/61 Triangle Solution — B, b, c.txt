@@ -1,0 +1,53 @@
+model: 55
+title: Triangle Solution — B, b, c
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 147-149 (PDF pages 151-153)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# Store B, b and c in R1, R2 and R3. In degrees, enter B in decimal degrees.
+# Press BST and R/S. Resume for C, A and a, then for the alternate C, A
+# and a when B is acute and b is less than c. Preserve the stack.
+01.  RCL          34
+02.  3            03
+03.  RCL          34
+04.  1            01
+05.  f            31
+06.  sin          12
+07.  ×            71
+08.  RCL          34
+09.  2            02
+10.  ÷            81
+11.  g            32
+12.  sin⁻¹        12
+13.  STO          33
+14.  5            05
+15.  R/S          84
+16.  RCL          34
+17.  1            01
+18.  +            61
+19.  1            01
+20.  g            32
+21.  sin⁻¹        12
+22.  2            02
+23.  ×            71
+24.  STO          33
+25.  4            04
+26.  X⇄Y          22
+27.  −            51
+28.  R/S          84
+29.  f            31
+30.  sin          12
+31.  RCL          34
+32.  2            02
+33.  ×            71
+34.  RCL          34
+35.  1            01
+36.  f            31
+37.  sin          12
+38.  ÷            81
+39.  R/S          84
+40.  RCL          34
+41.  4            04
+42.  RCL          34
+43.  5            05
+44.  −            51
+45.  R/S          84
+46.  GTO 16       -16

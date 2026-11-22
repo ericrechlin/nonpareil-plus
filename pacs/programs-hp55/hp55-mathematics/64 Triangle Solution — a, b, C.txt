@@ -1,0 +1,31 @@
+model: 55
+title: Triangle Solution — a, b, C
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 154-155 (PDF pages 158-159)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# Store a, b and C in R1, R2 and R3, with a the smaller side. In degrees,
+# enter C in decimal degrees. Press BST and R/S for c and resume for A
+# and B. Preserve the stack.
+01.  RCL          34
+02.  3            03
+03.  RCL          34
+04.  1            01
+05.  f            31
+06.  R←P          00
+07.  CHS          42
+08.  RCL          34
+09.  2            02
+10.  +            61
+11.  g            32
+12.  R→P          00
+13.  R/S          84
+14.  X⇄Y          22
+15.  R/S          84
+16.  RCL          34
+17.  3            03
+18.  +            61
+19.  f            31
+20.  cos          13
+21.  CHS          42
+22.  g            32
+23.  cos⁻¹        13
+24.  GTO 00       -00

@@ -1,0 +1,46 @@
+model: 55
+title: Equally Spaced Points on a Circle
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 144-146 (PDF pages 148-150)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# Store the center coordinates in R1 and R2, the starting angle in R3
+# and radius in R4. Enter the number of points, press BST and start.
+# Successive stops show x and y alternately. Preserve the stack between them.
+01.  1/x          13
+02.  1            01
+03.  g            32
+04.  sin⁻¹        12
+05.  4            04
+06.  ×            71
+07.  ×            71
+08.  STO          33
+09.  5            05
+10.  1            01
+11.  CHS          42
+12.  STO          33
+13.  6            06
+14.  1            01
+15.  STO          33
+16.  +            61
+17.  6            06
+18.  RCL          34
+19.  3            03
+20.  RCL          34
+21.  5            05
+22.  RCL          34
+23.  6            06
+24.  ×            71
+25.  +            61
+26.  RCL          34
+27.  4            04
+28.  f            31
+29.  R←P          00
+30.  RCL          34
+31.  1            01
+32.  +            61
+33.  R/S          84
+34.  x↔y          22
+35.  RCL          34
+36.  2            02
+37.  +            61
+38.  R/S          84
+39.  GTO 14       -14

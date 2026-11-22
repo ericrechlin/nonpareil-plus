@@ -1,0 +1,17 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 143 (PDF page 147)
+keys: 1 STO 1 1 STO 2 3.5 STO 3 -7.6 STO 4 BST R/S => -3.44
+keys: STO 5 R/S => 13.60
+keys: STO 6 12 STO 3 .8 STO 4 R/S => -.02
+keys: STO 7 R/S => 6.48
+keys: STO 8 GTO 28 R/S => -2.08
+keys: R/S => 6.45
+keys: RCL 1 − RCL 9 RCL 2 − g #82 => 6.26
+# Use (-1,0) as the first point and order the others as in the worked slopes.
+keys: -1 STO 1 0 STO 2 0 STO 3 1 STO 4 BST R/S => 1.00
+keys: STO 5 R/S => 0.00
+keys: STO 6 0 STO 3 -1 STO 4 R/S => -1.00
+keys: STO 7 R/S => 0.00
+keys: STO 8 GTO 28 R/S => 0.00
+keys: R/S => 0.00
+keys: RCL 1 − RCL 9 RCL 2 − g #82 => 1.00

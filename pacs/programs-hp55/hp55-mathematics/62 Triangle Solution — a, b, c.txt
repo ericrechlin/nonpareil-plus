@@ -1,0 +1,53 @@
+model: 55
+title: Triangle Solution — a, b, c
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 150-151 (PDF pages 154-155)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# Store sides a, b and c in R1, R2 and R3, with c the largest side.
+# Press BST and R/S for C. Resume for B and A. Preserve the stack.
+01.  RCL          34
+02.  1            01
+03.  ENTER ↑      41
+04.  ×            71
+05.  RCL          34
+06.  2            02
+07.  ENTER ↑      41
+08.  ×            71
+09.  +            61
+10.  RCL          34
+11.  3            03
+12.  ENTER ↑      41
+13.  ×            71
+14.  −            51
+15.  RCL          34
+16.  1            01
+17.  RCL          34
+18.  2            02
+19.  ×            71
+20.  2            02
+21.  ×            71
+22.  ÷            81
+23.  g            32
+24.  cos⁻¹        13
+25.  R/S          84
+26.  f            31
+27.  sin          12
+28.  RCL          34
+29.  3            03
+30.  ÷            81
+31.  RCL          34
+32.  2            02
+33.  X⇄Y          22
+34.  ×            71
+35.  f            31
+36.  LAST x       34
+37.  X⇄Y          22
+38.  g            32
+39.  sin⁻¹        12
+40.  R/S          84
+41.  R↓           23
+42.  RCL          34
+43.  1            01
+44.  ×            71
+45.  g            32
+46.  sin⁻¹        12
+47.  GTO 00       -00

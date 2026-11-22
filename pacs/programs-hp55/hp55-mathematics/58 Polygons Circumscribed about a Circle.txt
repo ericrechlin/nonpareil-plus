@@ -1,0 +1,33 @@
+model: 55
+title: Polygons Circumscribed about a Circle
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 140-141 (PDF pages 144-145)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# Store the number of sides in R1 and the radius in R2. After BST,
+# the first R/S gives the side length and the second gives the area.
+01.  1            01
+02.  g            32
+03.  sin⁻¹        12
+04.  2            02
+05.  ×            71
+06.  RCL          34
+07.  1            01
+08.  ÷            81
+09.  f            31
+10.  tan          14
+11.  RCL          34
+12.  2            02
+13.  ×            71
+14.  STO          33
+15.  3            03
+16.  2            02
+17.  ×            71
+18.  R/S          84
+19.  RCL          34
+20.  3            03
+21.  RCL          34
+22.  2            02
+23.  ×            71
+24.  RCL          34
+25.  1            01
+26.  ×            71
+27.  GTO 00       -00

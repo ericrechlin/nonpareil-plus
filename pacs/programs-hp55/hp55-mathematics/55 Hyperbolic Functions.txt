@@ -1,0 +1,34 @@
+model: 55
+title: Hyperbolic Functions
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 134-135 (PDF pages 138-139)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# Enter x and start at 01 (sinh), 09 (cosh) or 15 (tanh). Take 1/x
+# of the result for csch, sech or coth, respectively.
+01.  g            32
+02.  e^x          22
+03.  ENTER        41
+04.  1/x          13
+05.  −            51
+06.  2            02
+07.  ÷            81
+08.  GTO 00       -00
+09.  g            32
+10.  e^x          22
+11.  ENTER        41
+12.  1/x          13
+13.  +            61
+14.  GTO 06       -06
+15.  g            32
+16.  e^x          22
+17.  ENTER        41
+18.  1/x          13
+19.  −            51
+20.  ENTER        41
+21.  ENTER        41
+22.  f            31
+23.  LAST X       34
+24.  2            02
+25.  ×            71
+26.  +            61
+27.  ÷            81
+28.  GTO 00       -00
