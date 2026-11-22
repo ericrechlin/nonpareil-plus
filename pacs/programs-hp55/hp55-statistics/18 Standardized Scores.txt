@@ -1,0 +1,27 @@
+model: 55
+title: Standardized Scores
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 42-43 (PDF pages 46-47)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+01.  RCL         34
+02.  2           02
+03.  −           51
+04.  RCL         34
+05.  3           03
+06.  ÷           81
+07.  R/S         84
+08.  RCL         34
+09.  1           01
+10.  x           71
+11.  RCL         34
+12.  0           00
+13.  +           61
+14.  GTO 00      -00
+15.  f           31
+16.  x̄          33
+17.  STO         33
+18.  2           02
+19.  g           32
+20.  s           33
+21.  STO         33
+22.  3           03
+23.  GTO 00      -00

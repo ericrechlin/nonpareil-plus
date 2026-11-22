@@ -1,0 +1,38 @@
+model: 55
+source: HP-55 Statistics Programs, book page 43 (PDF page 47): Examples
+keys: g CLx => 0.00
+keys: 75 STO 0 10 STO 1
+keys: 57 Σ+ => 1.00
+keys: 62 Σ+ => 2.00
+keys: 73 Σ+ => 3.00
+keys: 48 Σ+ => 4.00
+keys: 78 Σ+ => 5.00
+keys: 54 Σ+ => 6.00
+keys: 59 Σ+ => 7.00
+keys: 75 Σ+ => 8.00
+keys: 67 Σ+ => 9.00
+keys: 81 Σ+ => 10.00
+keys: 66 Σ+ => 11.00
+keys: GTO 15 R/S => 10.54
+keys: 57 BST R/S => -.80
+keys: R/S => 66.98
+keys: 62 BST R/S => -.33
+keys: R/S => 71.72
+keys: 73 BST R/S => .72
+keys: R/S => 82.16
+keys: 48 BST R/S => -1.66
+keys: R/S => 58.44
+keys: 78 BST R/S => 1.19
+keys: R/S => 86.90
+keys: 54 BST R/S => -1.09
+keys: R/S => 64.13
+keys: 59 BST R/S => -.61
+keys: R/S => 68.88
+keys: 75 BST R/S => .91
+keys: R/S => 84.06
+keys: 67 BST R/S => .15
+keys: R/S => 76.47
+keys: 81 BST R/S => 1.48
+keys: R/S => 89.75
+keys: 66 BST R/S => .05
+keys: R/S => 75.52

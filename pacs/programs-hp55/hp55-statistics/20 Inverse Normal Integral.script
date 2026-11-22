@@ -1,0 +1,6 @@
+model: 55
+source: HP-55 Statistics Programs, book page 47 (PDF page 51): Examples
+keys: 2.515517 STO 0 .802853 STO 1 .010328 STO 2
+keys: 1.432788 STO 3 .189269 STO 4 .001308 STO 5 BST
+keys: .12 R/S => 1.18
+keys: .05 R/S => 1.65

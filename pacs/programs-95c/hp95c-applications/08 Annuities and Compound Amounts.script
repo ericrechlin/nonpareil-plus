@@ -1,0 +1,51 @@
+model: 95c
+source: HP-95C Applications, book pages 30-34 (PDF pages 32-36)
+# Example 1. Savings with monthly compounding, at 5.75% and 6%.
+keys: A => 1.00
+keys: -155 STO 4 => -155.00
+keys: 5.75 ENTER 12 ÷ STO 2 => 0.48
+keys: 9 ENTER 12 × STO 1 => 108.00
+keys: GSB 5 => 259.74
+keys: 6 ENTER 12 ÷ STO 2 => 0.50
+keys: GSB 5 => 265.62
+# Example 2. Fully amortizing 30-year mortgage.
+keys: A => 1.00
+keys: 30 ENTER 12 × STO 1 => 360.00
+keys: 30000 STO 4 => 30000.00
+keys: 9 ENTER 12 ÷ STO 2 => 0.75
+keys: GSB 3 => -241.39
+# Example 3. Annualized interest rate on a fixed-term annuity.
+keys: A => 1.00
+keys: -35000 STO 4 231 STO 3 20 ENTER 12 × STO 1 => 240.00
+keys: GSB 2
+wait: 120
+keys: => 0.42
+keys: 12 × => 5.00
+# Example 4. Balloon payment due with the last regular payment.
+keys: A => 1.00
+keys: -3600 STO 4 10 ENTER 12 ÷ STO 2 36 STO 1 100 STO 3
+keys: GSB 5 => 675.27
+# Example 5. Quarterly payments, then the equivalent lump-sum deposit.
+keys: A => 1.00
+keys: 50000 STO 5 3 ENTER 4 × STO 1 7 ENTER 4 ÷ STO 2
+keys: GSB 3 => -3780.69
+keys: 0 STO 3 GSB 4 => -40602.89
+# Example 6. Payments start at the beginning of the period.
+keys: A => 1.00
+keys: B => 0.00
+keys: -63000 STO 4 13 ENTER 12 ÷ STO 2 5 ENTER 12 × STO 1 10000 STO 5
+keys: GSB 3 => 1300.16
+keys: -70000 STO 4 GSB 3 => 1457.73
+keys: 1500 STO 3 GSB 2
+wait: 120
+keys: => 1.18
+keys: 12 × => 14.12
+# Example 7. Remaining principal and accrued interest.
+keys: A => 1.00
+keys: 360 STO 1 9.5 ENTER 12 ÷ STO 2 -50000 STO 4
+keys: GSB 3 => 420.43
+keys: 24 STO 1 GSB 5 => 49352.76
+keys: STO . 3 12 STO 1 GSB 5 => 49691.68
+keys: RCL . 3 − => 338.92
+keys: RCL 3 12 × => 5045.13
+keys: x<>y − => 4706.20

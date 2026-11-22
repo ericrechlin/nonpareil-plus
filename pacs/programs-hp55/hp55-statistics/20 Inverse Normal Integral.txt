@@ -1,0 +1,47 @@
+model: 55
+title: Inverse Normal Integral
+source: HP-55 Statistics Programs (00055-90004 Rev. C, 5/75), book pages 46-47 (PDF pages 50-51)
+source: https://literature.hpcalc.org/community/hp55-stat-en.pdf (SHA-256 305811761fbfb47e6007a12c9d1c5d50a80c7426720306dbe7de9f18161b6f7c)
+01.  ENTER       41
+02.  x           71
+03.  1/x         13
+04.  f           31
+05.  ln          22
+06.  f           31
+07.  √x          42
+08.  STO         33
+09.  6           06
+10.  ENTER       41
+11.  ENTER       41
+12.  ENTER       41
+13.  RCL         34
+14.  5           05
+15.  x           71
+16.  RCL         34
+17.  4           04
+18.  +           61
+19.  x           71
+20.  RCL         34
+21.  3           03
+22.  +           61
+23.  x           71
+24.  1           01
+25.  +           61
+26.  STO         33
+27.  7           07
+28.  CLx         44
+29.  RCL         34
+30.  2           02
+31.  x           71
+32.  RCL         34
+33.  1           01
+34.  +           61
+35.  x           71
+36.  RCL         34
+37.  0           00
+38.  +           61
+39.  RCL         34
+40.  7           07
+41.  ÷           81
+42.  −           51
+43.  GTO 00      -00

@@ -1,0 +1,9 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 43 (PDF page 47): Examples
+keys: f #61
+keys: 1 STO 2 2 STO 1 4 STO 4 3 STO 3 BST
+keys: 0 ENTER 18 R/S => 20.00
+keys: 1 ENTER -2 R/S => 27.00
+keys: 0 ENTER -10 R/S => 1.00
+keys: -7 ENTER 5 R/S => -106.00
+keys: x<>y => 220.00
