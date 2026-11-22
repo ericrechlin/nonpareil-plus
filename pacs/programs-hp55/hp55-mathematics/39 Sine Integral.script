@@ -1,0 +1,8 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 101 (PDF page 105)
+keys: .69 BST R/S
+wait: 30
+keys: => .67
+keys: 9.8 GTO 01 R/S
+wait: 75
+keys: => 1.67

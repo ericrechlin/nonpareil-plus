@@ -1,0 +1,50 @@
+model: 55
+title: Exponential Integral
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 104-105 (PDF pages 108-109)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# Compute Ei(x) for x > 0. The Euler–Mascheroni constant is entered by the program.
+01.  STO          33
+02.  1            01
+03.  1            01
+04.  STO          33
+05.  3            03
+06.  0            00
+07.  STO          33
+08.  2            02
+09.  RCL          34
+10.  1            01
+11.  f            31
+12.  LN           22
+13.  .            83
+14.  5            05
+15.  7            07
+16.  7            07
+17.  2            02
+18.  1            01
+19.  5            05
+20.  6            06
+21.  6            06
+22.  4            04
+23.  9            09
+24.  +            61
+25.  RCL          34
+26.  1            01
+27.  RCL          34
+28.  2            02
+29.  1            01
+30.  +            61
+31.  STO          33
+32.  2            02
+33.  ÷            81
+34.  RCL          34
+35.  3            03
+36.  ×            71
+37.  STO          33
+38.  3            03
+39.  RCL          34
+40.  2            02
+41.  ÷            81
+42.  +            61
+43.  g            32
+44.  x=y 00       -00
+45.  GTO 25       -25

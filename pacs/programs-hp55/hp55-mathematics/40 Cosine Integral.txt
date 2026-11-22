@@ -1,0 +1,49 @@
+model: 55
+title: Cosine Integral
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 102-103 (PDF pages 106-107)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# Store the Euler–Mascheroni constant in R4. Compute Ci(x) for x > 0.
+01.  ENTER        41
+02.  ×            71
+03.  CHS          42
+04.  STO          33
+05.  1            01
+06.  1            01
+07.  STO          33
+08.  3            03
+09.  0            00
+10.  STO          33
+11.  2            02
+12.  f            31
+13.  LAST X       34
+14.  f            31
+15.  LN           22
+16.  RCL          34
+17.  4            04
+18.  +            61
+19.  RCL          34
+20.  1            01
+21.  RCL          34
+22.  2            02
+23.  1            01
+24.  +            61
+25.  ÷            81
+26.  f            31
+27.  LAST X       34
+28.  1            01
+29.  +            61
+30.  STO          33
+31.  2            02
+32.  ÷            81
+33.  RCL          34
+34.  3            03
+35.  ×            71
+36.  STO          33
+37.  3            03
+38.  RCL          34
+39.  2            02
+40.  ÷            81
+41.  +            61
+42.  g            32
+43.  x=y 00       -00
+44.  GTO 19       -19

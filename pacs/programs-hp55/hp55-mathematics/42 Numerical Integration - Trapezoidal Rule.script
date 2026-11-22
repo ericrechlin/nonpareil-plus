@@ -1,0 +1,12 @@
+model: 55
+source: HP-55 Mathematics Programs, book page 107 (PDF page 111)
+keys: #24 4 .25 BST R/S => .1250
+keys: 0 R/S => 0.0000
+keys: 8 R/S => 1.0000
+keys: 0.0156 R/S => 1.0039
+keys: 0.1250 R/S => 1.0352
+keys: 0.4219 R/S => 1.1406
+keys: 1 R/S => 1.3906
+keys: 1.9531 R/S => 1.8789
+keys: 3.3750 R/S => 2.7227
+keys: 5.3594 R/S => 4.0625

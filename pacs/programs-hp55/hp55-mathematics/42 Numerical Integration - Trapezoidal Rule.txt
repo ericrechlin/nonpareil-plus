@@ -1,0 +1,38 @@
+model: 55
+title: Numerical Integration - Trapezoidal Rule
+source: HP-55 Mathematics Programs (00055-90003 Rev. C, 5/75), book pages 106-107 (PDF pages 110-111)
+source: https://literature.hpcalc.org/community/hp55-math-en.pdf (SHA-256 2aca00a6c4f8ad97c154844a985ce1e94e5aa97c345a24a31b3ea1e2ac66d3c8)
+# Enter h, then the two endpoint values and the interior ordinates in the user-form order. R1 accumulates the integral.
+01.  2            02
+02.  ÷            81
+03.  STO          33
+04.  0            00
+05.  R/S          84
+06.  RCL          34
+07.  0            00
+08.  ×            71
+09.  STO          33
+10.  1            01
+11.  R/S          84
+12.  RCL          34
+13.  0            00
+14.  ×            71
+15.  STO          33
+16.  +            61
+17.  1            01
+18.  2            02
+19.  STO          33
+20.  ×            71
+21.  0            00
+22.  RCL          34
+23.  1            01
+24.  R/S          84
+25.  RCL          34
+26.  0            00
+27.  ×            71
+28.  RCL          34
+29.  1            01
+30.  +            61
+31.  STO          33
+32.  1            01
+33.  GTO 24       -24
