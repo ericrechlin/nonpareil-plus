@@ -74,16 +74,22 @@ enum
 {
   event_periph_select = first_arch_event,
   event_ram_select,
-  event_display_state_change
+  event_display_state_change,
+  event_smart_periph_select
 };
 
 
 typedef uint16_t rom_addr_t;
 
 
-typedef struct
+typedef struct prog_mem_page_t
 {
   plugin_module_t *module;  // owning module, or NULL for mainframe
+#ifdef NP_NATIVE
+  struct prog_mem_page_t *underlying;
+  int bank_group;
+  unsigned module_file_page_plus_one; // moves with this page during HEPAX repaging
+#endif
   bool ram;
   bool write_enable;
   rom_word_t data [PAGE_SIZE];
@@ -133,13 +139,20 @@ typedef struct nut_reg_t
   inst_state_t inst_state;
 
   rom_word_t first_word;   /* long branch: remember first word */
+  bool xq_nop_return;      /* taken GSUBNC/GSUBC landed on 000: that NOP is RTN (V41 9O) */
 
+  bool coconut_keyboard; /* derived from platform; never serialized */
+  bool held_keys[256];
+  uint8_t voyager_wake_key; // key seen alongside ON, or ON itself while waiting
+  uint8_t min_clrkey;
   bool key_down;      /* true while a key is down */
   keyboard_state_t kb_state;
   int kb_debounce_cycle_counter;
   int key_buf;        /* most recently pressed key */
 
   bool awake;
+  uint32_t ce_pause_cycles; // optional CE ROM pause extension
+
 
   void (* op_fcn [1024])(struct sim_t *sim, int opcode);
 
@@ -157,6 +170,9 @@ typedef struct nut_reg_t
   ram_access_fn_t **ram_write_fn;
 
   // Peripherals:
+#ifdef NP_NATIVE
+  chip_t *hyster_chip;
+#endif
   uint16_t max_pf;
   uint8_t pf_addr;  // selected peripheral address
   bool *pf_exists;
@@ -186,6 +202,8 @@ typedef struct nut_reg_t
 
   chip_t *phineas_chip;   // opaque
 
+  chip_t *grapenuts_chip; // HP-IL controller
+  chip_t *blinky_chip;    // infrared printer interface
   chip_t *helios_chip;    // opaque
 
   chip_t *hepax_chip;     // opaque
@@ -193,6 +211,8 @@ typedef struct nut_reg_t
 
 
 // defined in dis_nut.c:
+void nut_long_branch_spelling (rom_word_t op2, const char **plain,
+			       const char **rel);
 bool nut_disassemble (sim_t        *sim,
 		      uint32_t     flags,
 		      // input and output:

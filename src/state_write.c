@@ -26,11 +26,15 @@ MA 02111, USA.
 #include <stdint.h>
 #include <stdio.h>
 
+#ifndef NP_NATIVE
 #include <gdk/gdk.h>
 #include <gtk/gtk.h>
 
 #include <gsf/gsf-infile.h>
 
+#else
+typedef void GsfInfile;
+#endif
 #include <libxml/xmlwriter.h>
 
 #include "util.h"
@@ -222,7 +226,7 @@ static void write_ram (sim_t *sim,
 
   for (addr = 0; addr < max_ram; addr++)
     {
-      if (sim_read_ram (sim, addr, & data))
+      if (sim_read_snapshot_ram (sim, addr, & data))
 	write_mem_loc (writer, false, 0, addr, "%014" PRIx64, data);
     }
 
@@ -322,7 +326,11 @@ void state_write_xml (sim_t *sim, char *fn)
   writer = xml_write_document (fn,
 			       "state",
 			       "http://nonpareil.brouhaha.com/dtd/state-1.0.dtd",
-			       9);  // max compression
+#ifdef NP_NATIVE
+                               0);  // portable to static builds without zlib
+#else
+                               9);  // max compression
+#endif
 
   xml_start_element (writer, "state");
   xml_write_attribute_string (writer, "version", "1.0");
@@ -331,8 +339,8 @@ void state_write_xml (sim_t *sim, char *fn)
 
   write_ui (sim, writer);
   write_chips (sim, NULL, writer);
-  write_memory (sim, NULL, writer);
   write_modules (sim, writer);
+  write_memory (sim, NULL, writer);
 
   xml_end_element (writer);  // state
 
