@@ -115,12 +115,12 @@ bool mod1_validate_file_header (mod1_file_header_t *header, size_t file_size)
 {
   bool status = true;
 
-  if (file_size &&
-      (file_size != (sizeof (mod1_file_header_t) +
-		     (header->NumPages * sizeof (mod1_file_page_t)))))
-    return false;  // file size invalid
-  if (strcmp (header->FileFormat, MOD_FORMAT) != 0)
-    return false;  // bad magic number
+  bool mod2 = memcmp(header->FileFormat, "MOD2", 5) == 0;
+  if (!mod2 && memcmp(header->FileFormat, "MOD1", 5) != 0)
+    return false;
+  size_t page_size = mod2 ? 8260 : MOD1_PAGE_SIZE;
+  if (file_size && file_size != MOD1_HEADER_SIZE + header->NumPages * page_size)
+    return false;
   if (header->MemModules > 4)
     status = bad_header_value ("MemModules", header->MemModules);
   if (header->XMemModules > 3)
@@ -137,6 +137,33 @@ bool mod1_validate_file_header (mod1_file_header_t *header, size_t file_size)
   return status;
 }
 
+
+#ifdef NP_NATIVE
+#include "sha-256.h"
+
+bool mod1_image_digest(FILE *f, char hex[65])
+{
+  mod1_file_header_t header;
+  if (fseek(f, 0, SEEK_END)) return false;
+  long size = ftell(f);
+  if (size <= 0 || fseek(f, 0, SEEK_SET) || !mod1_read_file_header(f, &header) ||
+      !mod1_validate_file_header(&header, (size_t)size) || fseek(f, 0, SEEK_SET))
+    return false;
+  uint8_t bytes[4096], digest[32];
+  struct Sha_256 hash;
+  sha_256_init(&hash, digest);
+  while (size > 0) {
+    size_t n = size > (long)sizeof bytes ? sizeof bytes : (size_t)size;
+    if (fread(bytes, 1, n, f) != n) return false;
+    sha_256_write(&hash, bytes, n);
+    size -= (long)n;
+  }
+  sha_256_close(&hash);
+  for (unsigned i = 0; i < sizeof digest; i++)
+    snprintf(hex + 2*i, 3, "%02x", digest[i]);
+  return fseek(f, MOD1_HEADER_SIZE, SEEK_SET) == 0;
+}
+#endif
 
 bool mod1_read_page (FILE *f, mod1_file_page_t *page)
 {
@@ -157,6 +184,30 @@ bool mod1_read_page (FILE *f, mod1_file_page_t *page)
 }
 
 
+/* MOD2 stores the same metadata followed by 4096 big-endian 10-bit words.
+ * Normalize to MOD1 packing so page placement and ROM loading stay shared. */
+bool mod2_read_page(FILE *f, mod1_file_page_t *page)
+{
+  uint8_t metadata[36], image[8192];
+  if (fread(metadata, 1, sizeof(metadata), f) != sizeof(metadata) ||
+      fread(image, 1, sizeof(image), f) != sizeof(image) ||
+      fread(page->PageCustom, 1, 32, f) != 32)
+    return false;
+  memcpy(page, metadata, sizeof(metadata));
+  for (unsigned i=0; i<1024; i++) {
+    unsigned w[4];
+    for (unsigned j=0; j<4; j++) {
+      w[j] = ((unsigned)image[8*i+2*j]<<8) | image[8*i+2*j+1];
+      if (w[j]>0x3ff) return false;
+    }
+    uint8_t *p=&page->Image[5*i];
+    p[0]=w[0]; p[1]=(w[0]>>8)|(w[1]<<2);
+    p[2]=(w[1]>>6)|(w[2]<<4); p[3]=(w[2]>>4)|(w[3]<<6);
+    p[4]=w[3]>>2;
+  }
+  return true;
+}
+
 bool mod1_validate_page (mod1_file_page_t *page)
 {
   bool status = true;
@@ -166,6 +217,8 @@ bool mod1_validate_page (mod1_file_page_t *page)
     status = bad_page_value ("Page", page->Page);
   if ((page->Bank == 0) || (page->Bank > 4))
     status = bad_page_value ("Bank", page->Bank);
+  if (page->PageGroup > MAX_PAGE_GROUP)
+    status = bad_page_value ("PageGroup", page->PageGroup);
   if (page->BankGroup > 8)
     status = bad_page_value ("BankGroup", page->BankGroup);
   if (page->RAM > 1)
