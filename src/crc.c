@@ -20,7 +20,9 @@ MA 02111, USA.
 
 #include <stdbool.h>
 #include <stdint.h>
+#include <stddef.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 #include "arch.h"
 #include "util.h"
@@ -64,11 +66,26 @@ typedef struct
   crc_card_side_t *card_side;  // card side image - storage owned by caller
   int head_position;  // head position on card, from 0 to CRC_MAX_WORD
                       // (CRC_MAX_WORD means card is done)
+#ifdef NP_NATIVE
+  /* Snapshot backing for the medium owned by the frontend during transport. */
+  bool saved_inserted;
+  crc_card_side_t saved_side;
+#endif
 } crc_reg_t;
 
 
 static reg_detail_t crc_reg_detail [] =
 {
+#ifdef NP_NATIVE
+  {{"flags", MAX_CRC_FLAG, 1, 2}, offsetof(crc_reg_t, flag), sizeof(((crc_reg_t *)0)->flag),
+   get_bools, set_bools, MAX_CRC_FLAG},
+  {{"position", 6, 1, 10}, offsetof(crc_reg_t, head_position), sizeof(int)},
+  {{"inserted", 1, 1, 2}, offsetof(crc_reg_t, saved_inserted), sizeof(bool)},
+  {{"write_protect", 1, 1, 2}, offsetof(crc_reg_t, saved_side.write_protect), sizeof(bool)},
+  {{"write_blocked", 1, 1, 2}, offsetof(crc_reg_t, saved_side.write_blocked), sizeof(bool)},
+  {{"dirty", 1, 1, 2}, offsetof(crc_reg_t, saved_side.dirty), sizeof(bool)},
+  {{"word", CRC_WORD_SIZE, CRC_MAX_WORD, 16}, offsetof(crc_reg_t, saved_side.word), sizeof(uint32_t)},
+#endif
 };
 
 
@@ -88,6 +105,23 @@ static chip_detail_t crc_chip_detail =
 };
 
 
+static void crc_return_card(sim_t *sim, chip_t *chip, crc_reg_t *reg)
+{
+  crc_card_side_t *side = reg->card_side;
+#ifdef NP_NATIVE
+  /* A standalone simulator can finish a restored card before a frontend
+     claims it. The message recipient takes ownership of the returned side. */
+  if (side == &reg->saved_side)
+    {
+      side = alloc(sizeof *side);
+      *side = reg->saved_side;
+    }
+#endif
+  sim_send_chip_msg_to_gui(sim, chip, side);
+  reg->card_side = NULL;
+  reg->head_position = 0;
+}
+
 static void crc_update_flags (sim_t *sim)
 {
   act_reg_t *act_reg = get_chip_data (sim->first_chip);
@@ -102,13 +136,34 @@ static void crc_update_flags (sim_t *sim)
     {
       crc_reg->flag [CRC_FLAG_CARD_INSERTED] = false;
       // notify GUI of completion
-      sim_send_chip_msg_to_gui (sim, act_reg->crc_chip, crc_reg->card_side);
-
-      crc_reg->card_side = NULL;
-      crc_reg->head_position = 0;
+      crc_return_card(sim, act_reg->crc_chip, crc_reg);
     }
 }
 
+
+#ifdef NP_NATIVE
+/* Move the restored medium into the frontend's normal ownership before the
+   candidate simulator replaces the current session. */
+bool crc_claim_restored_card(sim_t *sim, crc_card_side_t **side)
+{
+  chip_t *chip = sim_find_chip(sim, "CRC", 0);
+  if (!chip) return true;
+  crc_reg_t *reg = get_chip_data(chip);
+  if (!reg->card_side) return true;
+  *side = malloc(sizeof **side);
+  if (!*side) return false;
+  **side = *reg->card_side;
+  reg->card_side = *side;
+  return true;
+}
+
+/* Called by the synchronous native frontend on the simulation owner thread. */
+bool crc_can_insert (chip_t *chip)
+{
+  crc_reg_t *reg = get_chip_data (chip);
+  return !reg->card_side && !reg->flag[CRC_FLAG_MOTOR_ENABLE];
+}
+#endif
 
 static void crc_insert_card (sim_t *sim,
 			     crc_card_side_t *card_side)
@@ -122,6 +177,7 @@ static void crc_insert_card (sim_t *sim,
   if (crc_reg->flag [CRC_FLAG_MOTOR_ENABLE])
     fatal (3, "crc: card inserted while motor running\n");
 
+  card_side->write_blocked = false;
   crc_reg->card_side = card_side;
   crc_reg->head_position = 0;
   crc_reg->flag [CRC_FLAG_CARD_INSERTED] = true;
@@ -137,17 +193,14 @@ static bool crc_read (sim_t *sim)
   int i;
   uint32_t w;
 
-  if (! crc_reg->card_side)
-    fatal (3, "crc: read with no card\n");
-
-  if (crc_reg->flag [CRC_FLAG_WRITE_MODE])
-    fatal (3, "crc: read when in write mode\n");
-
-  if (! crc_reg->flag [CRC_FLAG_MOTOR_ENABLE])
-    fatal (3, "crc: read with motor off\n");
-
-  if (crc_reg->head_position >= CRC_MAX_WORD)
-    fatal (3, "crc: read past end of card\n");
+  /* Older snapshots can resume at this port with no medium. */
+  if (!crc_reg->card_side || crc_reg->flag[CRC_FLAG_WRITE_MODE] ||
+      !crc_reg->flag[CRC_FLAG_MOTOR_ENABLE] ||
+      (unsigned)crc_reg->head_position >= CRC_MAX_WORD)
+    {
+      reg_zero(act_reg->c, 0, WSIZE - 1);
+      return false;
+    }
 
   reg_zero (act_reg->c, 0, WSIZE - 1);
 
@@ -173,28 +226,25 @@ static bool crc_write (sim_t *sim)
   int i;
   uint32_t w = 0;
 
-  if (! crc_reg->card_side)
-    fatal (3, "crc: write with no card\n");
-
-  if (! crc_reg->flag [CRC_FLAG_WRITE_MODE])
-    fatal (3, "crc: write when in read mode\n");
-
-  if (crc_reg->card_side->write_protect)
-    fatal (3, "crc: write to write-protected card\n");
-
-  if (! crc_reg->flag [CRC_FLAG_MOTOR_ENABLE])
-    fatal (3, "crc: write with motor off\n");
-
-  if (crc_reg->head_position >= CRC_MAX_WORD)
-    fatal (3, "crc: write past end of card\n");
+  if (!crc_reg->card_side || !crc_reg->flag[CRC_FLAG_WRITE_MODE] ||
+      !crc_reg->flag[CRC_FLAG_MOTOR_ENABLE] ||
+      (unsigned)crc_reg->head_position >= CRC_MAX_WORD)
+    return false;
 
   for (i = 6; i >= 0; i--)
     {
       w <<= 4;
       w |= act_reg->c [7 + i];
     }
-  crc_reg->card_side->word [crc_reg->head_position++] = w;
-  crc_reg->card_side->dirty = true;
+  /* A clipped side still travels past the head with writing inhibited. */
+  if (crc_reg->card_side->write_protect)
+    crc_reg->card_side->write_blocked = true;
+  else
+    {
+      crc_reg->card_side->word [crc_reg->head_position] = w;
+      crc_reg->card_side->dirty = true;
+    }
+  crc_reg->head_position++;
 
   crc_update_flags (sim);
 
@@ -245,6 +295,12 @@ static void crc_reset (sim_t *sim)
   crc_reg_t *crc_reg = get_chip_data (act_reg->crc_chip);
   int i;
 
+#ifdef NP_NATIVE
+  /* A reset returns partially transported media rather than stranding it. */
+  if (crc_reg->card_side)
+    crc_return_card(sim, act_reg->crc_chip, crc_reg);
+  crc_reg->head_position = 0;
+#endif
   crc_reg->flag [CRC_FLAG_WRITE_MODE] = false;
   crc_reg->flag [CRC_FLAG_BUFFER_READY] = false;
   for (i = 0; i < MAX_CRC_FLAG; i++)
@@ -266,9 +322,20 @@ static void crc_event_fn (sim_t      *sim,
     {
     case event_reset:
     case event_wake:
+#ifndef NP_NATIVE
     case event_restore_completed:
+#endif
        crc_reset (sim);
        break;
+#ifdef NP_NATIVE
+    case event_save_starting:
+      crc_reg->saved_inserted = crc_reg->card_side != NULL;
+      crc_reg->saved_side = crc_reg->card_side ? *crc_reg->card_side : (crc_card_side_t){0};
+      break;
+    case event_restore_completed:
+      crc_reg->card_side = crc_reg->saved_inserted ? &crc_reg->saved_side : NULL;
+      break;
+#endif
     case event_cycle:
     case event_sleep:
       break;

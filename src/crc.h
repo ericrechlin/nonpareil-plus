@@ -37,6 +37,7 @@ MA 02111, USA.
 typedef struct
 {
   bool write_protect;
+  bool write_blocked;            // transport attempted to record on a protected side
   bool dirty;                    // set by sim thread if card is written
   uint32_t word [CRC_MAX_WORD];  // data [0] is header,
                                  // data [CRC_MAX_WORD - 1] is checksum
@@ -61,3 +62,8 @@ chip_t *crc_install (sim_t           *sim,
 		     chip_type_t     type,
 		     int32_t         index,
 		     int32_t         flags);
+
+#ifdef NP_NATIVE
+bool crc_claim_restored_card(sim_t *sim, crc_card_side_t **side);
+bool crc_can_insert (chip_t *chip);
+#endif
