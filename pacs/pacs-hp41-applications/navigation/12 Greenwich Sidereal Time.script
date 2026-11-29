@@ -1,0 +1,16 @@
+model: 41cv
+module: NAVIGATION.MOD
+source: HP-41 Navigation Pac manual, page 38 (PDF page 42), example
+# D+T is keyed XEQ ALPHA D, shift + (the plus sign in ALPHA), T, ALPHA. The manual's
+# box says SIZE 011, but D+T stores the date and time in registers 30 and 34 (the
+# Calendar functions say SIZE 037), so SIZE 037 is set. The display follows the
+# module (FIX 4 here, the manual shows 10.2720 and 261.1238; the DATE=/TIME=
+# prompts show as ATE=, TIME=0:00:00?). The values agree with the manual.
+xeq: SIZE
+keys: 037
+keys: XEQ ALPHA D shift + T ALPHA => ATE=0.000000?
+keys: 10.271980 R/S            => TIME=0:00:00?
+keys: 15 R/S                   => 15.0000
+keys: RCL 30                   => 10.2720
+xeq: JD                        => 2,444,540.125
+xeq: GST                       => 261.1238

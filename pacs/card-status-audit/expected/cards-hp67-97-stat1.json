@@ -1,0 +1,462 @@
+{
+  "ST02A": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      126,
+      127
+    ],
+    "status_pdf_page": 127,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "User instructions PDF 15: optional step 'To set print mode*' (program key after Initialize; '*Note: to clear print mode press ...'). Program-controlled print mode, not a pre-load flag/mode setting.",
+    "manifest_sides": [
+      "ST02A",
+      "ST02A-2"
+    ]
+  },
+  "ST10A": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      146,
+      147
+    ],
+    "status_pdf_page": 147,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "User instructions PDF 61: optional step 'To set print mode*' (program key after Initialize; '*Note: to clear print mode press ...'). Program-controlled print mode, not a pre-load flag/mode setting.",
+    "manifest_sides": [
+      "ST10A",
+      "ST10A-2"
+    ]
+  },
+  "ST11A": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      148,
+      149
+    ],
+    "status_pdf_page": 149,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "User instructions PDF 66: optional step 'To set print mode*' (program key after Initialize; '*Note: to clear print mode press ...'). Program-controlled print mode, not a pre-load flag/mode setting.",
+    "manifest_sides": [
+      "ST11A",
+      "ST11A-2"
+    ]
+  },
+  "ST12A": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      150,
+      151
+    ],
+    "status_pdf_page": 151,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "User instructions PDF 69: optional step 'To set print mode*' (program key after Initialize; '*Note: to clear print mode press ...'). Program-controlled print mode, not a pre-load flag/mode setting.",
+    "manifest_sides": [
+      "ST12A",
+      "ST12A-2"
+    ]
+  },
+  "ST18A": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      164,
+      165
+    ],
+    "status_pdf_page": 165,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "User instructions PDF 99: optional step 'To set print mode*' (program key after Initialize; '*Note: to clear print mode press ...'). Program-controlled print mode, not a pre-load flag/mode setting.",
+    "manifest_sides": [
+      "ST18A"
+    ]
+  },
+  "ST03A": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      128,
+      129
+    ],
+    "status_pdf_page": 129,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "User instructions PDF 19: optional step 'To set print mode*' (program key after Initialize; '*Note: to clear print mode press ...'). Program-controlled print mode, not a pre-load flag/mode setting.",
+    "manifest_sides": [
+      "ST03A",
+      "ST03A-2"
+    ]
+  },
+  "ST06A": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      134,
+      135
+    ],
+    "status_pdf_page": 135,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "User instructions PDF 38: optional step 'To set print mode*' (program key after Initialize; '*Note: to clear print mode press ...'). Program-controlled print mode, not a pre-load flag/mode setting.",
+    "manifest_sides": [
+      "ST06A",
+      "ST06A-2"
+    ]
+  },
+  "ST16A": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      160,
+      161
+    ],
+    "status_pdf_page": 161,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "User instructions PDF 86: optional step 'To set print mode*' (program key after Initialize; '*Note: to clear print mode press ...'). Program-controlled print mode, not a pre-load flag/mode setting.",
+    "manifest_sides": [
+      "ST16A",
+      "ST16A-2"
+    ]
+  },
+  "ST01A": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      124,
+      125
+    ],
+    "status_pdf_page": 125,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "User instructions PDF 9: optional step 'To set print mode*' (program key after Initialize; '*Note: to clear print mode press ...'). Program-controlled print mode, not a pre-load flag/mode setting.",
+    "manifest_sides": [
+      "ST01A",
+      "ST01A-2"
+    ]
+  },
+  "ST17A": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      162,
+      163
+    ],
+    "status_pdf_page": 163,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "User instructions PDF 92: optional step 'To set print mode*' (program key after Initialize; '*Note: to clear print mode press ...'). Program-controlled print mode, not a pre-load flag/mode setting.",
+    "manifest_sides": [
+      "ST17A",
+      "ST17A-2"
+    ]
+  },
+  "ST04A": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      130,
+      131
+    ],
+    "status_pdf_page": 131,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_sides": [
+      "ST04A",
+      "ST04A-2"
+    ]
+  },
+  "ST05A": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      132,
+      133
+    ],
+    "status_pdf_page": 133,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "User instructions PDF 31: optional step 'To set print mode*' (program key after Initialize; '*Note: to clear print mode press ...'). Program-controlled print mode, not a pre-load flag/mode setting.",
+    "manifest_sides": [
+      "ST05A",
+      "ST05A-2"
+    ]
+  },
+  "ST15A": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      158,
+      159
+    ],
+    "status_pdf_page": 159,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "User instructions PDF 81: optional step 'To set print mode*' (program key after Initialize; '*Note: to clear print mode press ...'). Program-controlled print mode, not a pre-load flag/mode setting.",
+    "manifest_sides": [
+      "ST15A",
+      "ST15A-2"
+    ]
+  },
+  "ST21A": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      170,
+      171
+    ],
+    "status_pdf_page": 171,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_sides": [
+      "ST21A",
+      "ST21A-2"
+    ]
+  },
+  "ST07A": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      136,
+      137
+    ],
+    "status_pdf_page": 137,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "User instructions PDF 43: optional step 'To set print mode*' (program key after Initialize; '*Note: to clear print mode press ...'). Program-controlled print mode, not a pre-load flag/mode setting.",
+    "manifest_sides": [
+      "ST07A",
+      "ST07A-2"
+    ]
+  },
+  "ST08A1": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      138,
+      139
+    ],
+    "status_pdf_page": 139,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "User instructions PDF 51: optional step 'To set print mode*' (program key after Initialize; '*Note: to clear print mode press ...'). Program-controlled print mode, not a pre-load flag/mode setting.",
+    "manifest_sides": [
+      "ST08A1",
+      "ST08A1-2"
+    ],
+    "note": "Listing L08-01/02 (card 1)."
+  },
+  "ST08A2": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      140,
+      141
+    ],
+    "status_pdf_page": 141,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "User instructions PDF 51: optional step 'To set print mode*' (program key after Initialize; '*Note: to clear print mode press ...'). Program-controlled print mode, not a pre-load flag/mode setting.",
+    "manifest_sides": [
+      "ST08A2"
+    ],
+    "note": "Listing L08-03/04 (Card 2)."
+  },
+  "ST09A1": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      142,
+      143
+    ],
+    "status_pdf_page": 143,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "User instructions PDF 58: optional step 'To set print mode*' (program key after Initialize; '*Note: to clear print mode press ...'). Program-controlled print mode, not a pre-load flag/mode setting.",
+    "manifest_sides": [
+      "ST09A1",
+      "ST09A1-2"
+    ],
+    "note": "Listing L09-01/02 (card 1)."
+  },
+  "ST09A2": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      144,
+      145
+    ],
+    "status_pdf_page": 145,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "User instructions PDF 58: optional step 'To set print mode*' (program key after Initialize; '*Note: to clear print mode press ...'). Program-controlled print mode, not a pre-load flag/mode setting.",
+    "manifest_sides": [
+      "ST09A2",
+      "ST09A2-2"
+    ],
+    "note": "Listing L09-03/04 (Card 2)."
+  },
+  "ST13A": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      152,
+      153
+    ],
+    "status_pdf_page": 153,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "User instructions PDF 71: optional step 'To set print mode*' (program key after Initialize; '*Note: to clear print mode press ...'). Program-controlled print mode, not a pre-load flag/mode setting.",
+    "manifest_sides": [
+      "ST13A",
+      "ST13A-2"
+    ]
+  },
+  "ST14A1": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      154,
+      155
+    ],
+    "status_pdf_page": 155,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "User instructions PDF 76: optional step 'To set print mode*' (program key after Initialize; '*Note: to clear print mode press ...'). Program-controlled print mode, not a pre-load flag/mode setting.",
+    "manifest_sides": [
+      "ST14A1",
+      "ST14A1-2"
+    ],
+    "note": "Listing L14-01/02 (card 1)."
+  },
+  "ST14A2": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      156,
+      157
+    ],
+    "status_pdf_page": 157,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "User instructions PDF 76: optional step 'To set print mode*' (program key after Initialize; '*Note: to clear print mode press ...'). Program-controlled print mode, not a pre-load flag/mode setting.",
+    "manifest_sides": [
+      "ST14A2",
+      "ST14A2-2"
+    ],
+    "note": "Listing L14-03/04 (Card 2)."
+  },
+  "ST19A": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      166,
+      167
+    ],
+    "status_pdf_page": 167,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "User instructions PDF 106: optional step 'To set print mode*' (program key after Initialize; '*Note: to clear print mode press ...'). Program-controlled print mode, not a pre-load flag/mode setting.",
+    "manifest_sides": [
+      "ST19A",
+      "ST19A-2"
+    ]
+  },
+  "ST20A": {
+    "manual": "67-stat.pdf",
+    "listing_pdf_pages": [
+      168,
+      169
+    ],
+    "status_pdf_page": 169,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "User instructions PDF 112: optional step 'To set print mode*' (program key after Initialize; '*Note: to clear print mode press ...'). Program-controlled print mode, not a pre-load flag/mode setting.",
+    "manifest_sides": [
+      "ST20A",
+      "ST20A-2"
+    ]
+  }
+}

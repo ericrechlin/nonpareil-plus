@@ -1,0 +1,45 @@
+model: 41cv
+module: REAL-ESTATE.MOD
+source: HP-41C Real Estate Pac manual, Internal Rate of Return, pages 24-26 (PDF pages 28-30), examples 1 and 2
+# The display holds 12 characters: the prompt CF 5=25,000.00? shows as F 5=25,000.00? (its tail, commas and points share a character).
+# Example 1 (two answers: the 25,000 payoff, then 20,000 by changing cash flow 5)
+xeq: SIZE
+keys: 031
+xeq: IRR                       => GROUPS?
+keys: N R/S                    => CF 0=?
+keys: 2000 CHS R/S             => CF 1=?
+keys: 2500 CHS R/S             => CF 2=?
+keys: 3000 CHS R/S             => CF 3=?
+keys: 3500 CHS R/S             => CF 4=?
+keys: 4000 CHS R/S             => CF 5=?
+keys: 25000 R/S                => CF 6=?
+keys: R/S                      => CF CHANGES?
+keys: N R/S                    => IRR=19.71
+keys: R/S                      => CF NO.=?
+keys: 5 R/S                    => F 5=25,000.00?
+keys: 20000 R/S                => CF NO.=?
+keys: R/S                      => IRR=10.96
+# Example 2
+xeq: SIZE
+keys: 039
+xeq: IRR                       => GROUPS?
+keys: R/S                      => CF 0=?
+keys: 40000 CHS R/S            => NO. CFS 0=?
+keys: 1 R/S                    => CF 1=?
+keys: 252.01 R/S               => NO. CFS 1=?
+keys: 12 R/S                   => CF 2=?
+keys: 264.61 R/S               => NO. CFS 2=?
+keys: 12 R/S                   => CF 3=?
+keys: 277.84 R/S               => NO. CFS 3=?
+keys: 12 R/S                   => CF 4=?
+keys: 291.73 R/S               => NO. CFS 4=?
+keys: 12 R/S                   => CF 5=?
+keys: 306.32 R/S               => NO. CFS 5=?
+keys: 12 R/S                   => CF 6=?
+keys: 321.64 R/S               => NO. CFS 6=?
+keys: 300 R/S                  => CF 7=?
+keys: R/S                      => CF CHANGES?
+keys: N R/S
+wait: 60
+keys:                          => IRR=0.70
+keys: 12 *                     => 8.40

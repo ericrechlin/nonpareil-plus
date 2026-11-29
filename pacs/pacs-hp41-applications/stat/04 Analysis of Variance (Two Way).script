@@ -1,0 +1,51 @@
+model: 41cv
+module: STAT.MOD
+source: HP-41C Stat Pac manual (00041-90030 Rev. E), Analysis of Variance (Two Way, No Replications), pages 24-25 (PDF pages 26-27), example
+# The display shows the Greek capital sigma as ?. Each data point is keyed on
+# its own line (the next digit must wait for the program to stop).
+xeq: SIZE
+keys: 018
+keys: XEQ ALPHA shift x≷y A O V T W O ALPHA   => ?AOVTWO
+keys: 7 A
+keys: 6 A
+keys: 8 A
+keys: 7 A                      => 4.00
+keys: R/S                      => SUM=28.00
+keys: 2 A
+keys: 4 A
+keys: 4 A
+keys: 4 A                      => 4.00
+keys: R/S                      => SUM=14.00
+keys: 4 A
+keys: 7 A
+keys: 7 C
+keys: 6 A
+keys: 5 A
+keys: 3 A                      => 4.00
+keys: R/S                      => SUM=18.00
+keys: R/S                      => COLUMN-WISE
+keys: 7 A
+keys: 2 A
+keys: 4 A                      => 3.00
+keys: R/S                      => SUM=13.00
+keys: 6 A
+keys: 4 A
+keys: 6 A                      => 3.00
+keys: R/S                      => SUM=16.00
+keys: 8 A
+keys: 4 A
+keys: 5 A                      => 3.00
+keys: R/S                      => SUM=17.00
+keys: 7 A
+keys: 4 A
+keys: 3 A                      => 3.00
+keys: R/S                      => SUM=14.00
+keys: E                        => RSS=26.00
+keys: R/S                      => CSS=3.33
+keys: R/S                      => TSS=36.00
+keys: R/S                      => ESS=6.67
+keys: R/S                      => DF1=2.00
+keys: R/S                      => DF2=3.00
+keys: R/S                      => DF3=6.00
+keys: R/S                      => F1=11.70
+keys: R/S                      => F2=1.00

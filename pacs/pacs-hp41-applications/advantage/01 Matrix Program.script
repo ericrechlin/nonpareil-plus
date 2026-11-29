@@ -1,0 +1,70 @@
+model: 41cv
+module: ADVANTAGE.MOD
+source: HP-41 Advantage Pac manual (00041-90546), The Matrix Program (MATRX), pages 25-28 (PDF pages 27-30), examples 1 (real 2x2) and 2 (complex 2x2)
+# The manual's element prompts (1:1=a11? ...) are symbolic; the program shows the
+# element's current value, which depends on memory, so those lines carry no check.
+xeq: FIX
+keys: 4
+xeq: SIZE
+keys: 008
+xeq: MATRX                     => RL CX
+keys: A                        => ORDER=?
+keys: 2 R/S                    => A I DT B SE
+keys: A
+keys: 3.8 R/S
+keys: 7.2 R/S
+keys: 1.3 R/S
+keys: .9 CHS R/S               => A I DT B SE
+keys: shift A                  => 1:1=3.8000
+keys: R/S                      => 1:2=7.2000
+keys: R/S                      => 2:1=1.3000
+keys: R/S                      => 2:2=-0.9000
+keys: R/S                      => A I DT B SE
+keys: B                        => A I DT B SE
+keys: shift A                  => 1:1=0.0704
+keys: R/S                      => 1:2=0.5634
+keys: R/S                      => 2:1=0.1017
+keys: R/S                      => 2:2=-0.2973
+keys: R/S                      => A I DT B SE
+keys: B                        => A I DT B SE
+keys: shift B                  => A I DT B SE
+keys: shift A                  => 1:1=3.8000
+keys: R/S                      => 1:2=1.3000
+keys: R/S                      => 2:1=7.2000
+keys: R/S                      => 2:2=-0.9000
+keys: R/S                      => A I DT B SE
+keys: shift B                  => A I DT B SE
+keys: C                        => DET=-12.7800
+keys: D
+keys: 16.5 R/S
+keys: 22.1 CHS R/S             => A I DT B SE
+keys: shift D                  => 1:1=16.5000
+keys: R/S                      => 2:1=-22.1000
+keys: R/S                      => A I DT B SE
+keys: E                        => A I DT B SE
+keys: shift D                  => 1:1=-11.2887
+keys: R/S                      => 2:1=8.2496
+keys: R/S                      => A I DT B SE
+# Example 2: complex matrix [1+2i 3+3i; 4+5i 6+7i]
+xeq: SIZE
+keys: 017
+xeq: MATRX                     => RL CX
+keys: B                        => ORDER=?
+keys: 2 R/S                    => A I DT B SE
+keys: A
+keys: 1 R/S
+keys: 2 R/S
+keys: 3 R/S
+keys: 4 R/S
+keys: 1.002 A                  => RE.1:2=3.0000?
+keys: R/S                      => IM.1:2=4.0000?
+keys: 3 R/S
+keys: 4 R/S
+keys: 5 R/S
+keys: 6 R/S
+keys: 7 R/S                    => A I DT B SE
+keys: B                        => A I DT B SE
+keys: shift A                  => RE.1:1=-0.9663
+keys: 2.002 A                  => RE.2:2=-0.2360
+keys: R/S                      => IM.2:2=-0.0225
+keys: R/S                      => A I DT B SE

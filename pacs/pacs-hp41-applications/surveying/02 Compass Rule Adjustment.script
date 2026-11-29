@@ -1,0 +1,29 @@
+model: 41cv
+module: SURVEY.MOD
+source: HP-41 Surveying Pac manual, page 31-32 (PDF pages 35-36), example
+# Display conventions: the 12-position display shows the right-hand end of a longer prompt ("N ADJ=106.8724" shows as "ADJ=106.8724"); the emulator text has "?" for the sigma of "SIGMA HD". The numbers are the manual's.
+xeq: SIZE
+keys: 016
+xeq: COMP                      => DATA IN?
+keys: N R/S                    => N BEG=?
+keys: 100 R/S                  => E BEG=?
+keys: 500 R/S                  => ?HD=?
+keys: 389.07 R/S               => N END=?
+keys: 101.0366 R/S             => E END=?
+keys: 500.049 R/S              => OPEN?
+keys: N R/S                    => N2=?
+keys: 107.1482 R/S             => E2=?
+keys: 603.2529 R/S             => ADJ=106.8724
+keys: R/S                      => ADJ=603.2399
+keys: R/S                      => N3=?
+keys: 203.5657 R/S             => E3=?
+keys: 570.0939 R/S             => ADJ=203.0183
+keys: R/S                      => ADJ=570.0680
+keys: R/S                      => N4=?
+keys: 151.188 R/S              => E4=?
+keys: 461.6395 R/S             => ADJ=150.3197
+keys: R/S                      => ADJ=461.5985
+keys: R/S                      => N5=?
+keys: 101.0366 R/S             => E5=?
+keys: 500.049 R/S              => ADJ=100.0000
+keys: R/S                      => ADJ=500.0000

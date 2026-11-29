@@ -1,0 +1,375 @@
+{
+  "total_programs": 18,
+  "verified_program_count": 18,
+  "verified_side_count": 35,
+  "remaining_programs": [],
+  "programs": [
+    {
+      "number": 1,
+      "id": "CE1-01A",
+      "title": "Vector Statics",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        11,
+        13
+      ],
+      "card_files": [
+        "CE1-01A.xml",
+        "CE1-01A-2.xml"
+      ],
+      "source_identity": "Teenix Civil Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 2,
+      "id": "CE1-02A1",
+      "title": "Section Properties",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        21,
+        22
+      ],
+      "card_files": [
+        "CE1-02A1.xml",
+        "CE1-02A1-2.xml",
+        "CE1-02B2.xml",
+        "CE1-02B2-2.xml"
+      ],
+      "source_identity": "Teenix Civil Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "not stamped: full four-side source workflow",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 3,
+      "id": "CE1-03A",
+      "title": "Properties of Special Sections",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        28
+      ],
+      "card_files": [
+        "CE1-03A.xml",
+        "CE1-03A-2.xml"
+      ],
+      "source_identity": "Teenix Civil Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 4,
+      "id": "CE1-04B",
+      "title": "Stress on an Element",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        33,
+        34
+      ],
+      "card_files": [
+        "CE1-04B.xml",
+        "CE1-04B-2.xml"
+      ],
+      "source_identity": "Teenix Civil Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 5,
+      "id": "CE1-05A",
+      "title": "Bending or Torsional Stress",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        37,
+        38
+      ],
+      "card_files": [
+        "CE1-05A.xml"
+      ],
+      "source_identity": "Teenix Civil Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 6,
+      "id": "CE1-06A",
+      "title": "Linear or Angular Deformation",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        41
+      ],
+      "card_files": [
+        "CE1-06A.xml"
+      ],
+      "source_identity": "Teenix Civil Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 7,
+      "id": "CE1-07A",
+      "title": "Cantilever Beams",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        48
+      ],
+      "card_files": [
+        "CE1-07A.xml",
+        "CE1-07A-2.xml"
+      ],
+      "source_identity": "Teenix Civil Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 8,
+      "id": "CE1-08A",
+      "title": "Cantilever Beams - Trapezoidal Load",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        52
+      ],
+      "card_files": [
+        "CE1-08A.xml",
+        "CE1-08A-2.xml"
+      ],
+      "source_identity": "Teenix Civil Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "CE1-09A",
+      "title": "Simply Supported Beams",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        57
+      ],
+      "card_files": [
+        "CE1-09A.xml",
+        "CE1-09A-2.xml"
+      ],
+      "source_identity": "Teenix Civil Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 10,
+      "id": "CE1-10A",
+      "title": "Simply Supported Beams - Trapezoidal Load",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        62
+      ],
+      "card_files": [
+        "CE1-10A.xml",
+        "CE1-10A-2.xml"
+      ],
+      "source_identity": "Teenix Civil Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 11,
+      "id": "CE1-11A",
+      "title": "Beams Fixed at Both Ends",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        67
+      ],
+      "card_files": [
+        "CE1-11A.xml",
+        "CE1-11A-2.xml"
+      ],
+      "source_identity": "Teenix Civil Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 12,
+      "id": "CE1-12A",
+      "title": "Beams Fixed at Both Ends - Trapezoidal Load",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        72
+      ],
+      "card_files": [
+        "CE1-12A.xml",
+        "CE1-12A-2.xml"
+      ],
+      "source_identity": "Teenix Civil Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 13,
+      "id": "CE1-13A",
+      "title": "Propped Cantilever Beams",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        78
+      ],
+      "card_files": [
+        "CE1-13A.xml",
+        "CE1-13A-2.xml"
+      ],
+      "source_identity": "Teenix Civil Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 14,
+      "id": "CE1-14A",
+      "title": "Propped Cantilever Beams - Trapezoidal Load",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        82
+      ],
+      "card_files": [
+        "CE1-14A.xml",
+        "CE1-14A-2.xml"
+      ],
+      "source_identity": "Teenix Civil Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 15,
+      "id": "CE1-15A",
+      "title": "Six-span Continuous Beams",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        88,
+        89
+      ],
+      "card_files": [
+        "CE1-15A.xml",
+        "CE1-15A-2.xml"
+      ],
+      "source_identity": "Teenix Civil Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 16,
+      "id": "CE1-16A",
+      "title": "Steel Column Formula",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        92
+      ],
+      "card_files": [
+        "CE1-16A.xml",
+        "CE1-16A-2.xml"
+      ],
+      "source_identity": "Teenix Civil Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 17,
+      "id": "CE1-17-manual",
+      "title": "Reinforced Concrete Beams",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        98
+      ],
+      "card_files": [
+        "CE1-17-manual.xml",
+        "CE1-17-manual-2.xml"
+      ],
+      "source_identity": "Primary HP67/97 Civil Engineering manual listing",
+      "card_origin": "primary-manual-ROM-written",
+      "listing_origin": "Primary manual PDF138-139 L17-01/02",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 18,
+      "id": "CE1-18A",
+      "title": "Bolt Torque",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        101,
+        102
+      ],
+      "card_files": [
+        "CE1-18A.xml"
+      ],
+      "source_identity": "Teenix Civil Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    }
+  ],
+  "exact_archive_side_count": 33,
+  "manual_ROM_side_count": 2
+}

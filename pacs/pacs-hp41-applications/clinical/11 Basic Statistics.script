@@ -1,0 +1,36 @@
+model: 41cv
+module: CLINICAL.MOD
+source: HP-41C Clinical Lab and Nuclear Medicine Pac manual, Basic Statistics, pages 54-55 (PDF pages 58-59), examples 1 and 2
+xeq: SIZE
+keys: 010
+xeq: BSTAT                     => X=?
+keys: 13.8 A                   => 1.000
+keys: 16.9 A                   => 2.000
+keys: 16.5 A                   => 3.000
+keys: 17.7 A                   => 4.000
+keys: 16 A                     => 5.000
+keys: 17.4 A                   => 6.000
+# 3.4 is the manual's deliberate error, removed again by C
+keys: 3.4 A                    => 7.000
+keys: 3.4 C                    => 6.000
+keys: 13.4 A                   => 7.000
+keys: 17.9 A                   => 8.000
+keys: 15.2 A                   => 9.000
+keys: D                        => MEAN=16.089
+keys: R/S                      => STD DEV=1.647
+keys: R/S                      => STD ERR=0.549
+keys: R/S                      => CV%=10.234
+# Example 2 (grouped data). The manual prints STD ERROR=0.177 here but STD ERR=0.549 in
+# example 1; the module shows STD ERR in both (known difference, the number agrees).
+keys: E                        => X=?
+keys: 5 ENTER 18 B             => 1.000
+keys: 9 ENTER 19 B             => 2.000
+keys: 12 ENTER 20 B            => 3.000
+keys: 12 ENTER 20 C            => 2.000
+keys: 13 ENTER 20 B            => 3.000
+keys: 7 ENTER 21 B             => 4.000
+keys: 1 ENTER 22 B             => 5.000
+keys: D                        => MEAN=19.714
+keys: R/S                      => STD DEV=1.045
+keys: R/S                      => STD ERR=0.177
+keys: R/S                      => CV%=5.302

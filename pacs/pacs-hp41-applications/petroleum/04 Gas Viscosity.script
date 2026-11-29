@@ -1,0 +1,19 @@
+model: 41cv
+module: PETROLEUM.MOD
+source: HP-41C Petroleum Fluids Pac manual (00041-90288 Rev. C), Gas Viscosity, pages 40-43 (PDF pages 42-45), examples 1 and 2
+xeq: SIZE
+keys: 018
+xeq: UG                        => Tc=?
+keys: 391 R/S                  => Pc=?
+keys: 688 R/S                  => GAS G=?
+keys: .74 R/S                  => T=?
+keys: 618 ALPHA                => F
+keys: R R/S                    => P=?
+keys: 125 ALPHA                => PSI
+keys: A T M R/S                => UG=0.0164
+xeq: P                         => P=?
+keys: 250 ALPHA                => PSI
+# KNOWN DIFFERENCE (display format): the manual prints 3673.9872, the module shows the thousands comma.
+keys: A T M R/S                => 3,673.9872
+keys: R↓                       => 5.3401
+xeq: CUG                       => 0.0248

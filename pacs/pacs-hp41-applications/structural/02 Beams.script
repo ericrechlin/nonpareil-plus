@@ -1,0 +1,46 @@
+model: 41cv
+module: STRUCTURAL.MOD
+source: HP-41C Structural Analysis Pac manual, Beams, pages 24, 25 and 30 (PDF pages 28, 29, 34), examples 1, 2 and 4 (example 3, the plot, is in "02 Beams (printer).script")
+# The 41 shows y as Y (the manual prints y=). The slope symbol shows as ?.
+# Example 1 (page 24)
+xeq: ENG
+keys: 3
+xeq: SIZE
+keys: 031
+xeq: SIMPLE                    => L=?
+keys: 70 R/S                   => RDY A-I
+keys: 20 ENTER 400 shift C     => 0.000 00
+keys: 50 ENTER 1000 shift C    => 0.000 00
+keys: 37 shift B               => 0.000 00
+keys: 70 ENTER 10000 CHS shift E => 0.000 00
+keys: 35 C                     => MX=31.66E3
+# Example 2 (page 25)
+xeq: SIZE
+keys: 025
+xeq: FIXED                     => L=?
+keys: 140 R/S                  => RDY A-I
+keys: 4.74 ENTER 30 EEX 6 shift A
+keys: 14 shift B
+keys: 30 ENTER 147000 shift E
+keys: 114 A                    => Y=43.72E-3
+keys: 114 B                    => ?=-3.155E-3
+keys: 114 C                    => MX=13.05E3
+keys: 114 D                    => V=444.7E0
+keys: E                        => FIXED
+keys: R/S                      => L=140.0E0
+keys: R/S                      => E*I=142.2E6
+keys: R/S                      => W=14.00E0
+keys: R/S                      => c=30.00E0
+keys: 50 R/S                   => M=147.0E3
+keys: 70 C                     => MX=-41.07E3
+# Example 4 (page 30)
+xeq: SIZE
+keys: 025
+xeq: CANT                      => L=?
+keys: 75 R/S                   => RDY A-I
+keys: 23 ENTER 35 ENTER 47 ENTER 27 shift D => 0.000 00
+keys: 5 ENTER 30 EEX 6 shift A => 150.0 06
+keys: 40 A                     => Y=-87.66E-3
+keys: 40 B                     => ?=4.006E-3
+keys: 40 C                     => MX=-4.785E3
+keys: 40 D                     => V=-546.8E0

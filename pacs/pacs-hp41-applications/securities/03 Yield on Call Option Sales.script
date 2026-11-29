@@ -1,0 +1,39 @@
+model: 41cv
+module: SECURITIES.MOD
+source: HP-41C Securities Pac manual (00041-90129), Yield on Call Option Sales, pages 21-22 (PDF pages 25-26), examples 1, 2 and 3
+xeq: SIZE
+keys: 021
+xeq: CALL                      => CASH?
+# Example 1: cash basis
+keys: R/S                      => NO SHS=?
+keys: 300 R/S                  => STOCK PRC=?
+keys: 20 R/S                   => DIVIDEND=?
+# the display shows the last 12 characters; the manual prints STOCK COMM%=?
+keys: .5 R/S                    => TOCK COMM%=?
+keys: 1.2 R/S                  => FLAT FEE=?
+keys: 44.5 R/S                 => OPT EXPRC=?
+keys: 25 R/S                   => OPT PREM=?
+keys: 3 ENTER 16 / 1 + R/S     => NO DAYS=?
+keys: 100 R/S                  => OPT COMM%=?
+keys: 1.43 R/S                 => FLAT FEE=?
+keys: 33 R/S                   => ACYLD=29.61
+keys: R/S                      => UNEX=8.07
+keys: shift C                  => BEP=18.83
+# Example 2: 50% margin
+keys: shift A                  => CASH?
+keys: N R/S                    => % MARGIN=?
+keys: 50 R/S                   => MARGIN INT=?
+keys: 7.2 R/S                  => NO SHS=?
+keys: D                        => ACYLD=60.47
+keys: shift D                  => YLD/C=6.38
+# Example 3: strike 30, 190 days, premium 2 1/8
+keys: shift A                  => CASH?
+keys: R/S                      => NO SHS=?
+keys: C                        => OPT EXPRC=?
+keys: 30 R/S                   => OPT PREM=?
+keys: 1 ENTER 8 / 2 + R/S      => NO DAYS=?
+keys: 190 R/S                  => OPT COMM%=?
+keys: E                        => UNEX=13.50
+keys: shift A                  => CASH?
+keys: N R/S                    => % MARGIN=?
+keys: E                        => UNEX=25.61

@@ -1,0 +1,37 @@
+model: 41cv
+module: FINANCE.MOD
+source: HP-41C Financial Decisions Pac manual (00041-90042 Rev. B), Net Present Value, pages 27-28 (PDF pages 31-32), the example
+xeq: SIZE
+keys: 033
+xeq: NPV                       => CLR?
+keys: R/S                      => GROUPS?
+keys: R/S                      => OTL GROUPS=?
+keys: 8 R/S                    => CF AMT=?
+keys: 180000 CHS R/S           => NO. CFS=?
+keys: 1 R/S                    => CF AMT=?
+keys: 3000 CHS R/S             => NO. CFS=?
+keys: 1 R/S                    => CF AMT=?
+keys: 800 CHS R/S              => NO. CFS=?
+keys: 1 R/S                    => CF AMT=?
+keys: 2000 R/S                 => NO. CFS=?
+keys: 3 R/S                    => CF AMT=?
+keys: 4000 R/S                 => NO. CFS=?
+keys: 23 R/S                   => CF AMT=?
+keys: 28000 CHS R/S            => NO. CFS=?
+keys: 1 R/S                    => CF AMT=?
+keys: 3000 R/S                 => NO. CFS=?
+keys: 59 R/S                   => CF AMT=?
+keys: 30000 R/S                => NO. CFS=?
+keys: 1 R/S                    => CF CHANGES?
+keys: N R/S                    => DSCNT RATE=?
+keys: 10 ENTER 12 / R/S
+wait: 120
+keys:                          => NPV=3,942.15
+keys: R/S                      => GROUP =?
+keys: 8 R/S                    => AMT=30,000.00?
+keys: 20000 R/S                => NO. CFS=1?
+keys: R/S                      => GROUP =?
+keys: R/S                      => NT RATE=0.83?
+keys: R/S
+wait: 120
+keys:                          => NPV=-835.70

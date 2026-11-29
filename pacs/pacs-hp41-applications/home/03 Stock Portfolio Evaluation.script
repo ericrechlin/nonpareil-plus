@@ -1,0 +1,62 @@
+model: 41cv
+module: HOME-MGT.MOD
+source: HP-41C Home Management Pac manual, Stock Portfolio Evaluation, pages 28-30 (PDF pages 32-34), example
+# The manual prints keystrokes for the first three stocks ("Continue as above for the remaining stocks"); PETS and ARF are keyed from the data table on page 28 (shares, price in XXX.YZ form: 67 3/4 = 67.34, 36, commissions 65 and 35.50).
+# The manual's keystroke list shows "132" for WWI's price without the R/S key; the display column shows BETA=? after it, so 132 R/S is keyed.
+# Not scripted: the optional magnetic card storage (shift D; needs a card reader and cards).
+# Display: 12 positions; longer text shows its right-hand end.
+xeq: SIZE
+keys: 063
+xeq: STOCKS                    => STOCKS
+keys: A                        => NO. STOCKS=?
+keys: 5 R/S                    => NAME=?
+keys: A M E L C R/S            => SHS AMELC=?
+keys: 20 R/S                   => PRC AMELC=?
+keys: 50.38 R/S                => COMM=?
+keys: 25 R/S                   => NAME=?
+keys: N W M R/S                => NO. SHS NWM=?
+keys: 120 R/S                  => PRC NWM=?
+keys: 13.14 R/S                => COMM=?
+keys: 32 R/S                   => NAME=?
+keys: W W I R/S                => NO. SHS WWI=?
+keys: 100 R/S                  => PRC WWI=?
+keys: 125.12 R/S               => COMM=?
+keys: 50 R/S                   => NAME=?
+keys: P E T S R/S              => O. SHS PETS=?
+keys: 150 R/S                  => PRC PETS=?
+keys: 67.34 R/S                => COMM=?
+keys: 65 R/S                   => NAME=?
+keys: A R F R/S                => NO. SHS ARF=?
+keys: 75 R/S                   => PRC ARF=?
+keys: 36 R/S                   => COMM=?
+keys: 35.5 R/S                 => END
+keys: B                        => % CHANGE
+keys: R/S                      => PRC AMELC=?
+keys: 42.12 R/S                => BETA=?
+keys: 1.15 R/S                 => DIV=?
+keys: 1.8 R/S                  => %CH=-15.63
+keys: R/S                      => PRC NWM=?
+keys: 16 R/S                   => BETA=?
+keys: 1.2 R/S                  => DIV=?
+keys: .8 R/S                   => %CH=20.75
+keys: R/S                      => PRC WWI=?
+keys: 132 R/S                  => BETA=?
+keys: .85 R/S                  => DIV=?
+keys: 6.6 R/S                  => %CH=5.18
+keys: R/S                      => PRC PETS=?
+keys: 88.18 R/S                => BETA=?
+keys: 1.05 R/S                 => DIV=?
+keys: 2.25 R/S                 => %CH=30.07
+keys: R/S                      => PRC ARF=?
+keys: 34.34 R/S                => BETA=?
+keys: 1.5 R/S                  => DIV=?
+keys: 1 R/S                    => %CH=-3.47
+keys: shift A                  => ANALYSIS
+keys: R/S                      => ORIG=28,010.00
+keys: R/S                      => NEW=31,795.00
+keys: R/S                      => %CH=13.51
+keys: R/S                      => DIV=1,204.50
+keys: R/S                      => %YLD=3.79
+keys: R/S                      => BETA=1.02
+keys: R/S                      => T. COMM=207.50
+keys: R/S                      => COST=28,217.50

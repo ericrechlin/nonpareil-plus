@@ -1,0 +1,18 @@
+# Primary Statistics I PDF16; manual display mode (CF0).
+fix 2
+key A
+input 5
+key C
+expect 120.00
+key A
+input 27
+key ENTER
+input 5
+key D
+expect 9687600.00
+key A
+input 73
+key ENTER
+input 4
+key E
+expect 1088430.00

@@ -1,0 +1,28 @@
+model: 41cv
+module: CLINICAL.MOD
+source: HP-41C Clinical Lab and Nuclear Medicine Pac manual, Blood Acid-Base Status, page 24 (PDF page 28), example
+# The display shows the not-equal sign as '?'; long prompts show as their last
+# 12 characters. Printer-only lines in parentheses are not shown.
+xeq: SIZE
+keys: 016
+xeq: BLOOD                     => PTNT?=?
+keys: 10183 R/S                => BT=?
+keys: 40 R/S                   => BT CORR?
+keys: Y R/S                    => PCO2=?
+keys: 51 R/S                   => 44.73
+keys: R/S                      => PH=?
+keys: 7.31 R/S                 => 7.35
+keys: R/S                      => TCO2=25.44
+keys: R/S                      => HGB=?
+keys: 16 R/S                   => BE=-1.21
+keys: R/S                      => HCO3-=24.07
+keys: shift E                  => TNT?=10,183.00
+keys: R/S                      => BLOOD STATUS
+keys: R/S                      => BT=40.00
+keys: R/S                      => BT CORR
+keys: R/S                      => PCO2=51.00
+keys: R/S                      => PH=7.31
+keys: R/S                      => TCO2=25.44
+keys: R/S                      => HGB=16.00
+keys: R/S                      => BE=-1.21
+keys: R/S                      => HCO3-=24.07

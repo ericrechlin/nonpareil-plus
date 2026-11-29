@@ -1,0 +1,34 @@
+# Civil I PDF21-22: rectangular section, four source sides.
+fix 2
+key DEG
+key a
+input 0
+key ENTER
+input 0
+key ENTER
+input 0
+key ENTER
+input 5
+key A
+input 3
+key ENTER
+input 5
+key A
+input 3
+key ENTER
+input 0
+key A
+input 0
+key ENTER
+input 0
+key A
+card CE1-02B2.xml
+card CE1-02B2-2.xml
+# Source card selects FIX3; normalize to the published FIX2 examples.
+fix 2
+key B
+expect 56.25
+key D
+expect 11.25
+key C
+expect 0.00

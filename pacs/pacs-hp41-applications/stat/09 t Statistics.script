@@ -1,0 +1,47 @@
+model: 41cv
+module: STAT.MOD
+source: HP-41C Stat Pac manual (00041-90030 Rev. E), t Statistics, page 53 (PDF page 55), examples 1 and 2
+# The display shows the Greek capital sigma as ?. Each data point is keyed on
+# its own line (the next digit must wait for the program to stop).
+# Example 1: paired t statistic
+xeq: SIZE
+keys: 015
+keys: XEQ ALPHA shift x≷y P T S T ALPHA   => ?PTST
+keys: 14 ENTER 17 A
+keys: 17.5 ENTER 20.7 A
+keys: 17 ENTER 21.6 A
+keys: 17 ENTER 15 A
+keys: 17 ENTER 15 C
+keys: 17.5 ENTER 20.9 A
+keys: 15.4 ENTER 17.2 A        => 5.00
+keys: E                        => DBAR=-3.20
+keys: R/S                      => SD=1.00
+keys: R/S                      => T=-7.16
+keys: R/S                      => DF=4.00
+# Example 2: t statistic for two means
+xeq: SIZE
+keys: 015
+keys: XEQ ALPHA shift x≷y T S T A T ALPHA   => ?TSTAT
+keys: 79 A
+keys: 84 A
+keys: 99 A
+keys: 99 C
+keys: 108 A
+keys: 114 A
+keys: 120 A
+keys: 103 A
+keys: 122 A
+keys: 120 A                    => 8.00
+keys: R/S                      => 0.00
+keys: 91 A
+keys: 103 A
+keys: 90 A
+keys: 113 A
+keys: 108 A
+keys: 87 A
+keys: 100 A
+keys: 80 A
+keys: 99 A
+keys: 54 A                     => 10.00
+keys: 0 E                      => T=1.73
+keys: R/S                      => DF=16.00

@@ -1,0 +1,31 @@
+model: 41cv
+module: STRUCTURAL.MOD
+source: HP-41C Structural Analysis Pac manual, Steel Column Formula, page 57 (PDF page 61), examples 1 and 2
+# Example 1
+xeq: ENG
+keys: 3
+xeq: SIZE
+keys: 009
+xeq: COLSI                     => N-M
+keys: 81 EEX CHS 3 B
+keys: 9.46 EEX CHS 3 A
+keys: 248 EEX 6 E
+keys: 7.5 C
+keys: F                        => Pa=905.9E3
+keys: G                        => PaS=905.9E3
+keys: H                        => PMAX=1.714E6
+# What are the allowable loads for L = 12 m?
+keys: 12 C
+keys: F                        => Pa=443.9E3
+keys: G                        => PaS=516.6E3
+keys: H                        => PMAX=850.8E3
+# Example 2
+xeq: COLE                      => LB-IN
+keys: 33000 E
+keys: 20 A
+keys: 223 shift B
+keys: 350 C
+keys: F                        => Pa=237.1E3
+# If K were 0.65
+keys: .65 D
+keys: F                        => Pa=310.1E3

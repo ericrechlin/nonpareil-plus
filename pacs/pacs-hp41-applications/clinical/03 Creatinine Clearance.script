@@ -1,0 +1,31 @@
+model: 41cv
+module: CLINICAL.MOD
+source: HP-41C Clinical Lab and Nuclear Medicine Pac manual, Creatinine Clearance, pages 19-20 (PDF pages 23-24), examples 1 and 2
+# The display shows the not-equal sign as '?'; long prompts show as their last
+# 12 characters. Printer-only lines in parentheses are not shown.
+xeq: SIZE
+keys: 015
+xeq: CREAT                     => PTNT?=?
+keys: 10095 R/S                => BSA CALC?
+keys: N R/S                    => BSA?
+keys: R/S                      => FLOW=?
+keys: R/S                      => VOL=?
+keys: 506 R/S                  => T=?
+keys: 240 R/S                  => U CREAT=?
+keys: 43.4 R/S                 => P CREAT=?
+keys: .91 R/S                  => CLEAR=100.55
+keys: shift E                  => TNT?=10,095.00
+keys: R/S                      => CREAT CLEAR
+keys: R/S                      => FLOW=2.11
+keys: R/S                      => U CREAT=43.40
+keys: R/S                      => P CREAT=0.91
+keys: R/S                      => CLEAR=100.55
+# Example 2
+keys: E                        => PTNT?=?
+keys: 10124 R/S                => BSA CALC?
+keys: N R/S                    => BSA?
+keys: 1.56 R/S                 => FLOW=?
+keys: 1.81 R/S                 => LOW CORR=2.01
+keys: R/S                      => U CREAT=?
+keys: 46.5 R/S                 => P CREAT=?
+keys: 1.03 R/S                 => T CLEAR=90.62

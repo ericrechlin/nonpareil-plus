@@ -1,0 +1,21 @@
+# Civil I PDF28: rectangle inertia and elliptical-section sizing.
+eng 3
+key a
+expect 1.00000
+input 42.5
+key B
+input 90
+key A
+key C
+expect 2.58206
+key E
+expect 575.703
+key c
+input 15
+key A
+input 1000
+key C
+key B
+expect 6.03600
+key D
+expect 71.1100

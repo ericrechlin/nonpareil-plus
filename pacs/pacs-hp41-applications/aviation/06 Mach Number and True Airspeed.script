@@ -1,0 +1,12 @@
+model: 41cv
+module: AVIATION.MOD
+source: HP-41C Aviation Pac manual, Mach Number and True Airspeed, page 29 (PDF page 33), example
+# The manual's displays that depend on previous program execution are not checked.
+xeq: SIZE
+keys: 039
+xeq: TAS                       => PALT=0.?
+keys: 8000 R/S                 => CAS=0.?
+keys: 120 R/S                  => CT=0.0?
+keys: .8 R/S                   => IAT=0.?
+keys: 5 CHS R/S                => MACH 0.21
+keys: R/S                      => TAS=133.59

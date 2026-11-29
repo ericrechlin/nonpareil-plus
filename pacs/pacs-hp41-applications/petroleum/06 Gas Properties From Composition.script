@@ -1,0 +1,53 @@
+model: 41cv
+module: PETROLEUM.MOD
+source: HP-41C Petroleum Fluids Pac manual (00041-90288 Rev. C), Gas Properties From Composition, pages 50-59 (PDF pages 52-61), examples 1 and 2
+xeq: SIZE
+keys: 045
+xeq: PROP                      => CLEAR? Y/N:N
+keys: Y R/S                    => %N2=?
+keys: 5 R/S                    => %CO2=?
+keys: 3 R/S                    => %H2S=?
+keys: 2 R/S                    => %METH=?
+keys: 74 R/S                   => %ETH=?
+keys: 8 R/S                    => %PROP=?
+keys: 6 R/S                    => %IBUT=?
+keys: R/S                      => %N-BUT=?
+keys: 2 R/S                    => %IPEN=?
+keys: R/S                      => %N-PEN=?
+keys: R/S                      => %N-HEX=?
+keys: shift E                  => %TOT=100.0000
+keys: R/S                      => GAS G=0.7419
+keys: R/S                      => Tc=394.3186
+keys: R/S                      => Pc=681.6880
+keys: R/S                      => CWA=9.2227
+keys: R/S                      => Tc*=385.0959
+keys: R/S                      => Pc*=665.4390
+# The module shows the thousands comma (the manual prints 1013.0920, 1117.7080, 1098.2599,
+# 1142.0740, 1162.2980, 1054.2520 without it); the 12-character display drops the first
+# letter of GHVD= and GHVW=.
+keys: R/S                      => NHV=1,013.0920
+keys: R/S                      => HVD=1,117.7080
+keys: R/S                      => HVW=1,098.2599
+keys: R/S                      => SP.HTS? Y/N:N
+keys: Y R/S                    => T=?
+keys: 50 R/S                   => CP=0.4391
+keys: R/S                      => CV=0.3466
+keys: R/S                      => K=1.2668
+xeq: SOUR                      => %N2=?
+keys: 0 R/S                    => %CO2=?
+keys: 1 R/S                    => %H2S=?
+keys: 9 R/S                    => 9.0000
+xeq: CGASG                     => 0.7455
+xeq: CTPC                      => 695.9962
+keys: R↓                       => 402.4777
+keys: R↓                       => 727.0380
+keys: R↓                       => 419.0696
+keys: shift .                  => 16.5919
+xeq: CHV                       => 1,142.0740
+keys: R↓                       => 1,162.2980
+keys: R↓                       => 1,054.2520
+xeq: GASG                      => GAS G=?
+keys: .7455 R/S                => 0.7455
+xeq: CCK                       => 1.2652
+keys: R↓                       => 0.3470
+keys: R↓                       => 0.4390

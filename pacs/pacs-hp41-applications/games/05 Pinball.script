@@ -1,0 +1,18 @@
+model: 41cv
+module: GAMES.MOD
+source: HP-41C Games Pac manual, pages 37-39 (PDF pages 41-43), example: set-up and start only (see the comment below)
+# Only the start of the manual's example is scripted: the seed, the quarter, the
+# games count and the push button. $0.25 SPENT is shown for about a second before
+# GAMES: 3 and is not checked.
+# NOT SCRIPTED: firing the ball (R/S) and the flipper presses (1 = L FLIPPER, 3 = R FLIPPER,
+# 2 = OUT). The manual's keystrokes (1, 1, 3, 1, 3, R/S, 3, 1, 1, 3, 2) must land within about
+# one second of the L FLIPPER / R FLIPPER / OUT message, and the example's SPINNER 600,
+# KICKOUT 50 ... 1240 ... 7240 / TILT 8510 lines are each shown for about a second. The script
+# runner only presses keys after the display has been steady for a while (an unchecked R/S line
+# waits until the program stops), so those presses cannot be timed and are not attempted.
+xeq: SIZE
+keys: 007
+xeq: PINBALL                   => SEED ?
+keys: .555555 R/S              => $.25=3 GAMES
+keys: A                        => GAMES: 3
+keys: E                        => FIRE

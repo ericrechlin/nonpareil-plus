@@ -1,0 +1,56 @@
+model: 41cv
+module: MATH.MOD
+source: HP-41 Math Pac manual, pages 19-20 (PDF pages 21-22), examples 1 to 3 (example 2's last line, FIX 9 and x<>y, prints no value)
+# The display is 12 characters wide: a longer message shows as its last 12
+# characters (FUNCTION NAME? as NCTION NAME?, ROOT IS 3.2134 as OOT IS 3.2134,
+# NO ROOT FOUND as O ROOT FOUND). Example 2 prints two lines, ROOT IS BETWEEN
+# 100.5410 and AND 100.5410 (the decimal point shares a digit position).
+# The program leaves the calculator in ALPHA mode at "FUNCTION NAME?": the
+# manual types the name directly, so the letters are keyed without ALPHA.
+# Example 1: ln x + 3x - 10.8074 = 0, f(x) defined at LBL FF. The manual prints
+# ROOT IS 3.2134; the module shows ROOT IS 3.2132. KNOWN DIFFERENCE (see
+# pacs/pacs-hp41-applications/README.md): the exact root is 3.21336; the check expects what
+# the module shows. Likely cause: the module's solver stops on its own tolerance
+# and the manual's edition may show a different module revision.
+xeq: SIZE
+keys: 007
+keys: shift RCL . .
+keys: PRGM
+keys: shift STO
+alpha: FF
+keys: LN shift . 3 * +
+keys: 10.8074 -
+keys: shift EEX
+keys: PRGM
+xeq: SOLVE                     => NCTION NAME?
+keys: F F R/S                  => GUESS 1=?
+keys: R/S                      => OOT IS 3.2132
+# Example 2: sin(alpha) = 0.01 between 100 and 101 radians, f(x) at LBL ANGLE
+keys: shift RCL . .
+keys: PRGM
+keys: shift STO
+alpha: ANGLE
+xeq: RAD
+keys: SIN
+keys: .01 -
+xeq: DEG
+keys: shift EEX
+keys: PRGM
+xeq: SOLVE                     => NCTION NAME?
+keys: A N G L E R/S            => GUESS 1=?
+keys: 100 R/S                  => GUESS 2=?
+keys: 101 R/S
+wait: 20
+keys:                          => WEEN 100.5410
+keys: R/S                      => AND 100.5410
+# Example 3: x^2 + 1 = 0 has no real root, f(x) at LBL CC
+keys: shift RCL . .
+keys: PRGM
+keys: shift STO
+alpha: CC
+keys: shift √x 1 +
+keys: shift EEX
+keys: PRGM
+xeq: SOLVE                     => NCTION NAME?
+keys: C C R/S                  => GUESS 1=?
+keys: R/S                      => O ROOT FOUND

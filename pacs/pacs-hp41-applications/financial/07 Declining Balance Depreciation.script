@@ -1,0 +1,38 @@
+model: 41cv
+module: FINANCE.MOD
+source: HP-41C Financial Decisions Pac manual (00041-90042 Rev. B), Declining Balance Depreciation, pages 36-37 (PDF pages 40-41), examples 1 and 2
+xeq: SIZE
+keys: 015
+xeq: DB                        => CLR?
+keys: R/S                    => DEP AMT=?
+keys: 200000 R/S             => LIFE=?
+keys: 30 R/S                 => SAL=?
+keys: 0 R/S                  => MONS YR1=?
+keys: 4 R/S                  => P1=?
+keys: 10 R/S                 => P2=?
+keys: 13 R/S                 => DB%=?
+keys: 150 R/S                => X-OVER?
+keys: R/S                    => YR 10
+keys: R/S                    => DEP=6,523.64
+keys: R/S                    => RBV=123,949.06
+keys: R/S                    => YR 11
+keys: R/S                    => DEP=6,197.45
+keys: R/S                    => RBV=117,751.61
+keys: R/S                    => YR 12
+keys: R/S                    => DEP=5,987.37
+keys: R/S                    => RBV=111,764.24
+keys: R/S                    => YR 13
+keys: R/S                    => DEP=5,987.37
+keys: R/S                    => RBV=105,776.87
+xeq: DB                        => CLR?
+keys: N R/S                  => MT=200,000.00?
+keys: R/S                    => LIFE=30.00?
+keys: R/S                    => SAL=0.00?
+keys: R/S                    => MONS YR1=4?
+keys: R/S                    => P1=10?
+keys: 15 R/S                 => P2=13?
+keys: 15 R/S                 => DB%=150.00?
+keys: R/S                    => X-OVER?
+keys: R/S                    => YR 15
+keys: R/S                    => DEP=5,987.37
+keys: R/S                    => RBV=93,802.13

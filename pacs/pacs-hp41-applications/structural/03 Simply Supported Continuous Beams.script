@@ -1,0 +1,81 @@
+model: 41cv
+module: STRUCTURAL.MOD
+source: HP-41C Structural Analysis Pac manual, Simply Supported Continuous Beams, pages 34-38 (PDF pages 38-42), examples 1 and 2 (the plot of example 2 is in "03 Simply Supported Continuous Beams (printer).script")
+# The slope symbol shows as ?.
+# Example 1 (pages 34-35)
+xeq: ENG
+keys: 3
+xeq: SIZE
+keys: 034
+xeq: FIXL                      => L=?
+keys: 100 R/S                  => RDY A-I
+keys: 1 ENTER 1 shift A        => 1.000 00
+keys: 25 shift B               => 0.000 00
+xeq: SPAN                      => L=?
+keys: 90 R/S
+keys: 25 shift B               => 0.000 00
+keys: 90 ENTER 1000 CHS ENTER 30 *
+xeq: LASTX
+keys: ENTER * 2 / 25 * -       => -41.25 03
+keys: shift E                  => 0.000 00
+xeq: SPAN                      => L=?
+xeq: MOMENTS                   => INT MOMENTS
+keys: R/S                      => M1L=-25.24E3
+keys: R/S                      => M1R=25.24E3
+keys: R/S                      => M2L=-12.03E3
+keys: R/S                      => M2R=12.03E3
+# Check the results: slope at the right end of the first span.
+xeq: SIMPLE                    => L=?
+keys: 100 R/S
+keys: 0 ENTER
+keys: 25.24 EEX 3 shift E      => 0.000 00
+keys: 25 shift B
+keys: 100 ENTER
+keys: 12.03 CHS EEX 3 shift E  => 0.000 00
+keys: 100 B                    => ?=220.0E3
+# Slope at the left end of the second span.
+xeq: SIMPLE                    => L=?
+keys: 90 R/S
+keys: 0 ENTER
+keys: 12.03 EEX 3 shift E      => 0.000 00
+keys: 25 shift B
+keys: 90 ENTER
+keys: 1000 CHS ENTER 30 *
+xeq: LASTX
+keys: ENTER *
+keys: 2 / 25 * - shift E       => 0.000 00
+keys: 0 B                      => ?=220.3E3
+# Example 2 (pages 36-37)
+xeq: SIZE
+keys: 039
+xeq: SIMPLE                    => L=?
+keys: 177.17 R/S               => RDY A-I
+keys: 1 ENTER 1 shift A        => 1.000 00
+keys: 88.58 ENTER 26976 shift C => 0.000 00
+xeq: SPAN                      => L=?
+keys: 147.64 R/S
+keys: 49.21 ENTER 15736 shift C => 0.000 00
+keys: 49.21 ENTER +
+keys: 15736 shift C            => 0.000 00
+xeq: SPAN                      => L=?
+keys: 147.64 R/S
+keys: 335 shift B              => 0.000 00
+keys: 147.64 ENTER 47.24 ENTER
+keys: 11240 CHS * shift E      => 0.000 00
+xeq: SPAN                      => L=?
+xeq: MOMENTS                   => INT MOMENTS
+keys: R/S                      => M1L=-720.2E3
+keys: R/S                      => M1R=720.2E3
+keys: R/S                      => M2L=-530.8E3
+keys: R/S                      => M2R=530.8E3
+# Replace the 26976 lb load of span 1 by 30000.
+keys: R/S                      => L=?
+keys: 177.17 R/S
+keys: 88.58 ENTER 30000 shift C => 0.000 00
+keys: 1
+xeq: NSPAN                     => L=?
+xeq: MOMENTS                   => INT MOMENTS
+keys: R/S                      => M1L=-778.3E3
+keys: R/S                      => M1R=778.3E3
+keys: R/S                      => M2L=-516.3E3
+keys: R/S                      => M2R=516.3E3

@@ -1,0 +1,62 @@
+model: 41cv
+module: SURVEY.MOD
+source: HP-41 Surveying Pac manual, pages 53-55 (PDF pages 57-59), examples 1 and 2
+# The manual shows the angle sign (an angle symbol) before "=" ; the emulator text has "?" there.
+xeq: SIZE
+keys: 014
+# --- Example 1: PC deflections, D=12 30 (arc), delta 35 30, interval 100 from station 8+00, PI at 9+32.12
+xeq: HORIZ                     => R=?
+keys: R/S                      => D=?
+keys: 12.3 R/S                 => DELTA=?
+keys: 35.3 R/S                 => R=458.3662
+keys: R/S                      => D=12.3000
+keys: R/S                      => DELTA=35.3000
+keys: R/S                      => L=284.0000
+keys: R/S                      => PC=?
+keys: R/S                      => PI=?
+keys: 932.12 R/S               => PT=1,069.3958
+keys: R/S                      => PI=932.1200
+keys: R/S                      => PC=785.3958
+keys: 800 G                    => PC PI TO CO
+keys: A                        => SC=14.6036
+keys: R/S                      => LC=14.6036
+keys: R/S                      => ?=0.5446
+keys: R/S                      => STA=800.0000
+keys: 100 I                    => PC PI TO CO
+keys: A                        => SC=99.8018
+keys: R/S                      => LC=114.3059
+keys: R/S                      => ?=7.0946
+keys: R/S                      => STA=900.0000
+keys: R/S                      => SC=99.8018
+keys: R/S                      => LC=212.6495
+keys: R/S                      => ?=13.2446
+keys: R/S                      => STA=1,000.0000
+keys: R/S                      => SC=69.3296
+keys: R/S                      => LC=279.4790
+keys: R/S                      => ?=17.4500
+keys: R/S                      => PT=1,069.3958
+# --- Example 2: tangent offsets, radius 458.366, delta 35 30, PC at 7+85.4
+xeq: HORIZ                     => R=?
+keys: 458.366 R/S              => DELTA=?
+keys: 35.3 R/S                 => R=458.3660
+keys: R/S                      => D=12.3000
+keys: R/S                      => DELTA=35.3000
+keys: R/S                      => L=283.9999
+keys: R/S                      => PC=?
+keys: 785.4 R/S                => PT=1,069.3999
+keys: R/S                      => PI=932.1241
+keys: R/S                      => PC=785.4000
+keys: 800 G                    => PC PI TO CO
+keys: C                        => TO=0.2325
+keys: R/S                      => TD=14.5975
+keys: R/S                      => STA=800.0000
+keys: 100 I                    => PC PI TO CO
+keys: C                        => TO=14.2516
+keys: R/S                      => TD=113.4098
+keys: R/S                      => STA=900.0000
+keys: R/S                      => TO=49.3253
+keys: R/S                      => TD=206.8455
+keys: R/S                      => STA=1,000.0000
+keys: R/S                      => TO=85.2031
+keys: R/S                      => TD=266.1745
+keys: R/S                      => PT=1,069.3999

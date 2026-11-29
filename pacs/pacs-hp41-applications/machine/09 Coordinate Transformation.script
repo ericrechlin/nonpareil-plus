@@ -1,0 +1,30 @@
+model: 41cv
+module: MACHINE.MOD
+source: HP-41 Machine Design Pac manual, page 58 (PDF page 62), example
+# The angle sign shows as "?". The manual prints the first prompt as XO=? (letter O); the module shows X0=?.
+xeq: SIZE
+keys: 008
+xeq: DEG
+xeq: FIX
+keys: 2
+xeq: COORD                     => X0=?
+keys: 7 R/S                    => Y0=?
+keys: 4 CHS R/S                => ?=?
+keys: 27 R/S                   => X=?
+keys: 9 CHS R/S                => Y=?
+keys: 7 R/S                    => XP=-9.26
+keys: R/S                      => YP=17.06
+keys: R/S                      => X=?
+keys: 5 CHS R/S                => Y=?
+keys: 4 CHS R/S                => XP=-10.69
+keys: R/S                      => YP=5.45
+keys: R/S                      => X=?
+keys: 6 R/S                    => Y=?
+keys: 8 R/S                    => XP=4.56
+keys: R/S                      => YP=11.15
+keys: R/S                      => X=?
+# Prompt for the prime system, then convert P4' (2.7, -3.6)
+keys: R/S                      => XP=?
+keys: 2.7 R/S                  => YP=?
+keys: 3.6 CHS R/S              => X=11.04
+keys: R/S                      => Y=-5.98

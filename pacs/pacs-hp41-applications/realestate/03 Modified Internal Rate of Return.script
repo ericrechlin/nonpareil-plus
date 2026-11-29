@@ -1,0 +1,24 @@
+model: 41cv
+module: REAL-ESTATE.MOD
+source: HP-41C Real Estate Pac manual, Modified Internal Rate of Return, pages 28-29 (PDF pages 32-33), example
+xeq: SIZE
+keys: 035
+xeq: MIRR                      => GROUPS?
+keys: R/S                      => CF 0=?
+keys: 180000 CHS R/S           => NO. CFS 0=?
+keys: 1 R/S                    => CF 1=?
+keys: 100000 R/S               => NO. CFS 1=?
+keys: 5 R/S                    => CF 2=?
+keys: 100000 CHS R/S           => NO. CFS 2=?
+keys: 5 R/S                    => CF 3=?
+keys: 0 R/S                    => NO. CFS 3=?
+keys: 9 R/S                    => CF 4=?
+keys: 200000 R/S               => NO. CFS 4=?
+keys: 1 R/S                    => CF 5=?
+keys: R/S                      => CF CHANGES?
+keys: N R/S                    => SAFE RATE=?
+keys: 6 ENTER 12 / R/S         => RISK RATE=?
+keys: 10 ENTER 12 / R/S
+wait: 60
+keys:                          => MIRR=0.81
+keys: 12 *                     => 9.70

@@ -1,0 +1,31 @@
+model: 41cv
+module: REAL-ESTATE.MOD
+source: HP-41C Real Estate Pac manual, APR of a Loan With Fees, pages 62-63 (PDF pages 66-67), examples 1 and 2
+# The manual presses gold C once and expects END. Gold C toggles flag 0 and shows the new mode;
+# a freshly opened calculator is in END, so the script presses it twice (BEGIN, then END).
+# KNOWN DIFFERENCE (see pacs/pacs-hp41-applications/README.md).
+# Example 1: 2 points. The percent key is H.
+xeq: SIZE
+keys: 013
+xeq: $                         => 0.00
+keys: shift E                  => 0.00
+keys: shift C                  => BEGIN
+keys: shift C                  => END
+keys: 30 shift A               => N=360.00
+keys: 11.5 shift B             => I=0.96
+keys: 50000 C                  => PV=50,000.00
+keys: D                        => PMT=-495.15
+keys: RCL C
+keys: 2
+keys: H
+keys: -
+keys: C                        => PV=49,000.00
+keys: B                        => I=0.98
+keys: 12 *                     => 11.76
+# Example 2: a fee of $750
+keys: 50000 ENTER
+keys: 750
+keys: -
+keys: C                        => PV=49,250.00
+keys: B                        => I=0.97
+keys: 12 *                     => 11.70

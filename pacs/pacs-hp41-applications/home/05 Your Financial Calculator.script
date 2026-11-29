@@ -1,0 +1,145 @@
+model: 41cv
+module: HOME-MGT.MOD
+source: HP-41C Home Management Pac manual, Your Financial Calculator, pages 38-43 (walk-through in the text, PDF pages 42-47) and examples 1-12, pages 49-58 (PDF pages 53-62)
+# The 12-position display shows long labels in full here; "N=" "I=" "PV=" "PMT=" "FV=" labels and values are the manual's.
+# Un-labelled results (6.44, 15.71 ...) are the x register after /, * or + as the manual prints them.
+xeq: SIZE
+keys: 010
+# --- Walk-through (pages 38-39): $1,000 deposit, $50 a month, 9% compounded monthly, 6 months
+xeq: FINANCE                   => 0.00
+keys: shift E                  => 0.00
+keys: shift C                  => BEGIN
+keys: shift C                  => END
+keys: 6 A                      => N=6.00
+keys: .75 B                    => I=0.75
+keys: 1000 CHS C               => PV=-1,000.00
+keys: 50 CHS D                 => PMT=-50.00
+keys: E                        => FV=1,351.53
+keys: 2000 E                   => FV=2,000.00
+keys: C                        => PV=-1,620.04
+# --- College fund (pages 40-43)
+keys: shift E                  => 0.00
+keys: shift C                  => BEGIN
+keys: 6 shift B                => I=0.50
+keys: 4 shift A                => N=48.00
+keys: 500 D                    => PMT=500.00
+keys: C                        => PV=-21,396.61
+keys: shift E                  => 0.00
+keys: 14 ENTER 2 * A           => N=28.00
+keys: 5.35 ENTER 2 / B         => I=2.68
+keys: 5000 CHS C               => PV=-5,000.00
+keys: E                        => FV=10,470.85
+keys: shift E                  => 0.00
+keys: shift C                  => END
+keys: 14 shift A               => N=168.00
+keys: 6 shift B                => I=0.50
+keys: 10925.76 E               => FV=10,925.76
+keys: D                        => PMT=-41.65
+keys: 35 CHS D                 => PMT=-35.00
+keys: A                        => N=188.54
+keys: 12 /                     => 15.71
+keys: 14 shift A               => N=168.00
+keys: 45 CHS D                 => PMT=-45.00
+keys: B                        => I=0.42
+keys: 12 *                     => 5.01
+# --- Example 1 (page 49): condominiums
+keys: shift E                  => 0.00
+keys: 5 A                      => N=5.00
+keys: 12 B                     => I=12.00
+keys: 17500 D                  => PMT=17,500.00
+keys: 540000 E                 => FV=540,000.00
+keys: C                        => PV=-369,494.09
+# --- Example 2 (page 50): lump sum, then semiannual deposits
+keys: shift E                  => 0.00
+keys: 15 ENTER 2 * A           => N=30.00
+keys: 5.75 ENTER 2 / B         => I=2.88
+keys: 10000 E                  => FV=10,000.00
+keys: C                        => PV=-4,272.72
+keys: 50 CHS D                 => PMT=-50.00
+keys: C                        => PV=-3,276.67
+# --- Example 3 (pages 50-51): payments at the beginning
+keys: shift E                  => 0.00
+keys: shift C                  => BEGIN
+keys: 2 shift A                => N=24.00
+keys: 6.25 shift B             => I=0.52
+keys: 50 CHS D                 => PMT=-50.00
+keys: E                        => FV=1,281.34
+keys: 1500 E                   => FV=1,500.00
+keys: D                        => PMT=-58.53
+keys: 50 CHS D                 => PMT=-50.00
+keys: A                        => N=27.81
+keys: 12 /                     => 2.32
+# --- Example 4 (page 52): declining property value
+keys: shift E                  => 0.00
+keys: 6 A                      => N=6.00
+keys: 2 CHS B                  => I=-2.00
+keys: 32000 CHS C              => PV=-32,000.00
+keys: E                        => FV=28,346.96
+# --- Example 5 (pages 52-53): interest rate, quarterly then monthly
+keys: shift E                  => 0.00
+keys: 8 ENTER 4 * A            => N=32.00
+keys: 6000 CHS C               => PV=-6,000.00
+keys: 10000 E                  => FV=10,000.00
+keys: B                        => I=1.61
+keys: 4 *                      => 6.44
+keys: 8 shift A                => N=96.00
+keys: B                        => I=0.53
+keys: 12 *                     => 6.40
+# --- Example 6 (pages 53-54): mortgage rate, then with balloon payment
+keys: shift E                  => 0.00
+keys: shift C                  => END
+keys: 25 shift A               => N=300.00
+keys: 230 CHS D                => PMT=-230.00
+keys: 32500 C                  => PV=32,500.00
+keys: B                        => I=0.58
+keys: 12 *                     => 7.01
+keys: 14000 CHS E              => FV=-14,000.00
+keys: 20 shift A               => N=240.00
+keys: B                        => I=0.60
+keys: 12 *                     => 7.21
+# --- Example 7 (pages 54-55): annual payment to reach $25,000
+keys: shift E                  => 0.00
+keys: shift C                  => BEGIN
+keys: 15 A                     => N=15.00
+keys: 5.75 B                   => I=5.75
+keys: 25000 E                  => FV=25,000.00
+keys: D                        => PMT=-1,035.17
+keys: 1000 CHS D               => PMT=-1,000.00
+keys: E                        => FV=24,150.72
+# --- Example 8 (page 55): oil field
+keys: shift E                  => 0.00
+keys: 30 B                     => I=30.00
+keys: 380000 CHS C             => PV=-380,000.00
+keys: 750000 E                 => FV=750,000.00
+keys: A                        => N=2.59
+# --- Example 9 (page 56): snowmobile
+keys: shift E                  => 0.00
+keys: shift C                  => END
+keys: 3 shift A                => N=36.00
+keys: 10 shift B               => I=0.83
+keys: 80 CHS D                 => PMT=-80.00
+keys: C                        => PV=2,479.30
+# --- Example 10
+keys: 2150 C                   => PV=2,150.00
+keys: D                        => PMT=-69.37
+# --- Example 11 (page 57): 20-year mortgage
+keys: shift E                  => 0.00
+keys: 20 shift A               => N=240.00
+keys: 8.5 shift B              => I=0.71
+keys: 27000 C                  => PV=27,000.00
+keys: D                        => PMT=-234.31
+# --- Example 12 (pages 57-58): log cabin loan
+keys: shift E                  => 0.00
+keys: 10.5 shift B             => I=0.88
+keys: 200 CHS D                => PMT=-200.00
+keys: 22000 C                  => PV=22,000.00
+keys: A                        => N=376.89
+keys: 12 /                     => 31.41
+keys: 376 A                    => N=376.00
+keys: E                        => FV=-175.88
+keys: RCL D                    => -200.00
+keys: +                        => -375.88
+keys: 377 A                    => N=377.00
+keys: E                        => FV=22.58
+keys: RCL D                    => -200.00
+keys: +                        => -177.42

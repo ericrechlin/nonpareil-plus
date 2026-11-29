@@ -1,0 +1,36 @@
+model: 41cv
+module: REAL-ESTATE.MOD
+source: HP-41C Real Estate Pac manual, The Rent or Buy Decision, pages 57-58 (PDF pages 61-62), example
+# KNOWN DIFFERENCE (see pacs/pacs-hp41-applications/README.md). The manual prints YLD=18.63, $GAIN=4,119.73,
+# VAL=74,267.31, $ APPREC=6.89 and B-E RENT=390.75 (its $ APPREC is a misprint for % APPREC);
+# the module shows the values the checks expect. PMT, VAL, COMM, RBAL and NCPR agree.
+# Independent check from the manual's page 72 formula: net cost of owning about 553 a month
+# against a rent of 550, PV=-13,950 and FV=22,254.81 over 24 months gives a monthly yield
+# near 1.94 percent, an annual yield near 23.3, as the module shows. The manual's figures
+# look like an earlier program revision. Display tails: B-E RENT=207.67 shows as E RENT=207.67.
+xeq: SIZE
+keys: 029
+xeq: RENT                      => PRICE=?
+keys: 65000 R/S                => DOWN PMT=?
+keys: 13000 R/S                => % INT=?
+keys: 13 R/S                   => TERM=?
+keys: 30 R/S                   => NO. YEARS=?
+keys: 2 R/S                    => % APPREC=?
+keys: 10 R/S                   => % COMM=?
+keys: 6 R/S                    => CLOSE COST=?
+keys: 950 R/S                  => TAX RATE=?
+keys: 30 R/S                   => TAXES=?
+keys: 110 R/S                  => MAINT=?
+keys: 70 R/S                   => RENT=?
+keys: 550 R/S                  => BANK % INT=?
+keys: 7.75 R/S                 => CHANGE?
+keys: N R/S                    => PMT=575.22
+keys: R/S                      => VAL=78,650.00
+keys: R/S                      => -COMM:4,719.00
+keys: R/S                      => -RBAL:51,676.19
+keys: R/S                      => NCPR=22,254.81
+keys: R/S                      => YLD=23.33
+keys: R/S                      => $GAIN=5,878.34
+keys: R/S                      => VAL=72,396.45
+keys: R/S                      => % APPREC=5.54
+keys: R/S                      => E RENT=207.67

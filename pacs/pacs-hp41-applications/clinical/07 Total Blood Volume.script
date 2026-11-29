@@ -1,0 +1,22 @@
+model: 41cv
+module: CLINICAL.MOD
+source: HP-41C Clinical Lab and Nuclear Medicine Pac manual, Total Blood Volume, pages 33-34 (PDF pages 37-38), example
+# The display shows the not-equal sign as '?'; long prompts show as their last
+# 12 characters. Printer-only lines in parentheses are not shown.
+xeq: SIZE
+keys: 014
+xeq: TBV                       => PTNT?=?
+keys: 10183 R/S                => BCK COUNT=?
+keys: 152 R/S                  => VOL INJ=?
+keys: 5 R/S                    => STD DIL=?
+keys: 250 R/S                  => STD CPM=?
+keys: 2518 R/S                 => BLOOD CPM=?
+keys: 837 R/S                  => TBV=4,317.52
+keys: shift E                  => TNT?=10,183.00
+keys: R/S                      => BLOOD VOL
+keys: R/S                      => COUNT=152.00
+keys: R/S                      => VOL INJ=5.00
+keys: R/S                      => TD DIL=250.00
+keys: R/S                      => D CPM=2,518.00
+keys: R/S                      => OD CPM=837.00
+keys: R/S                      => TBV=4,317.52

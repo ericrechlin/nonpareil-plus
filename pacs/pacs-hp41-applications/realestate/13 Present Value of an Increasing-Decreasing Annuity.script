@@ -1,0 +1,41 @@
+model: 41cv
+module: REAL-ESTATE.MOD
+source: HP-41C Real Estate Pac manual, Present Value of an Increasing/Decreasing Annuity, pages 64-66 (PDF pages 68-70), examples 1 and 2
+# The manual presses gold C once and expects END. Gold C toggles flag 0 and shows the new mode;
+# a freshly opened calculator is in END, so the script presses it twice (BEGIN, then END).
+# KNOWN DIFFERENCE (see pacs/pacs-hp41-applications/README.md).
+# Example 1: rents increasing 7 percent a year
+xeq: SIZE
+keys: 013
+xeq: $                         => 0.00
+keys: shift E                  => 0.00
+keys: shift C                  => BEGIN
+keys: shift C                  => END
+keys: 5 A                      => N=5.00
+keys: 1.07 ENTER               => 1.07
+keys: 1.12 I
+keys: B                        => I=4.67
+keys: shift <-
+keys: 8500
+keys: x≷y
+keys: /
+keys: D                        => PMT=7,943.93
+keys: C                        => PV=-34,706.26
+# Example 2: rents increasing by $500 a year
+keys: shift E                  => 0.00
+keys: shift C                  => BEGIN
+keys: shift C                  => END
+keys: 12 B                     => I=12.00
+keys: 8500 ENTER               => 8,500.00
+keys: 500 ENTER                => 500.00
+keys: .12 /
+keys: STO 10
+keys: +
+keys: D                        => PMT=12,666.67
+keys: 5 ENTER
+keys: A
+keys: RCL 10
+keys: *
+keys: CHS                      => -20,833.33
+keys: STO E
+keys: C                        => PV=-33,839.11

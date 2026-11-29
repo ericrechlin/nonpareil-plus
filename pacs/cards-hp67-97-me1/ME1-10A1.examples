@@ -1,0 +1,36 @@
+# ME I PDF77-78: user-supplied sqrt function and three-side synthesis.
+# Physical user function: replace C's empty RTN with GTO0; put LBL0,sqrt,RTN
+# in unused padding106..108. Existing algorithm/labels stay at original slots.
+patch 46:1
+instruction 22,82/22,-61
+run 0
+patch 105:3
+instruction 31,25,82/21,-61
+instruction 31,54/54
+instruction 35,22/24
+run 0
+fix 2
+key DEG
+input 3
+key ENTER
+input 5
+key ENTER
+input 9
+key D
+input 70
+key ENTER
+input 110
+key E
+expect 83.33
+input 100
+key ENTER
+input 140
+key a
+expect 115.90
+card ME1-10A2.xml
+card ME1-10A2-2.xml
+key b
+expect 1.03
+input 3.75
+key c
+expect -12.56

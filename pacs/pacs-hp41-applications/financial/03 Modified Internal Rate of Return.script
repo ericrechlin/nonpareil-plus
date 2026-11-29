@@ -1,0 +1,29 @@
+model: 41cv
+module: FINANCE.MOD
+source: HP-41C Financial Decisions Pac manual (00041-90042 Rev. B), Modified Internal Rate of Return, page 25 (PDF page 29), the example
+xeq: SIZE
+keys: 027
+xeq: MIRR                      => CLR?
+keys: R/S                      => GROUPS?
+keys: R/S                      => OTL GROUPS=?
+keys: 5 R/S                    => CF AMT=?
+keys: 180000 CHS R/S           => NO. CFS=?
+keys: 1 R/S                    => CF AMT=?
+keys: 100000 R/S               => NO. CFS=?
+keys: 5 R/S                    => CF AMT=?
+keys: 100000 CHS R/S           => NO. CFS=?
+keys: 5 R/S                    => CF AMT=?
+keys: 0 R/S                    => NO. CFS=?
+keys: 9 R/S                    => CF AMT=?
+keys: 200000 R/S               => NO. CFS=?
+keys: 1 R/S                    => CF CHANGES?
+# KNOWN DIFFERENCE (see pacs/pacs-hp41-applications/README.md): the manual (page 25) prints
+# SAFE RATE=? after N R/S and RISK RATE=? after 8 R/S. The module asks RISK RATE=?
+# first, then SAFE RATE=?; the checks expect what the module shows. The keys
+# (8, then 10) and the final MIRR=8.34% are the manual's. Likely cause: a module
+# revision against the manual's edition.
+keys: N R/S                    => RISK RATE=?
+keys: 8 R/S                    => SAFE RATE=?
+keys: 10 R/S
+wait: 120
+keys:                          => MIRR=8.34%

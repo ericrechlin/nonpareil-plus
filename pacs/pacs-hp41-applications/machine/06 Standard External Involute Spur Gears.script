@@ -1,0 +1,22 @@
+model: 41cv
+module: MACHINE.MOD
+source: HP-41 Machine Design Pac manual, page 41 (PDF page 45), example
+# The angle sign shows as "?".
+xeq: SIZE
+keys: 012
+xeq: FIX
+keys: 4
+xeq: DEG
+xeq: SPUR                      => N=?
+keys: 27 R/S                   => P=?
+keys: 8 R/S                    => D=3.3750
+keys: R/S                      => T=0.1963
+keys: R/S                      => dW=?
+keys: .24 R/S                  => ?=?
+keys: 20 R/S                   => INV?W=1.8565
+keys: R/S                      => ?W=25.6215
+keys: R/S                      => M=3.7514
+keys: R/S                      => RW=1.8787
+keys: R/S                      => Q=1.7587
+keys: R/S                      => THIN=?
+keys: .002 R/S                 => MT=3.7470

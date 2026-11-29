@@ -1,0 +1,35 @@
+model: 41cv
+module: NAVIGATION.MOD
+source: HP-41 Navigation Pac manual, page 32 (PDF page 36), example
+# SF 00 (the manual's first step: D.MT mode) is keyed as XEQ SF 00. The 12-character
+# display shows DATE= as ATE=, GHA<16>= as HA<16>=, DEC<16>= as C<16>= and
+# PLANET as LANET (it keeps the last 12 characters). The sight takes longer than a check
+# waits, hence the wait. The manual's extract is the Nautical Almanac page printed
+# on page 33 of the pac manual (Venus GHA 16h 11 deg 06.6', 17h 26 deg 06.7',
+# DEC 18 deg 40.2'N and 39.4'N), the values keyed here.
+# KNOWN DIFFERENCE: the manual prints PLANET a=1.4 A (away); the module shows
+# a=1.4 T (toward). Independent check from the keyed values: GHA at 16:25 is
+# 17 deg 21.6', DEC 18 deg 39.9'N, DR 38N 32W gives Hc = 66 deg 50.0'; the sextant
+# 66 deg 55.3' corrected for dip (4 m), refraction and parallax is Ho = 66 deg 51.5',
+# so Ho > Hc and the intercept is 1.4-1.5 nmi toward: the module is right and the
+# manual's A is a misprint. ZN=142.5 and a=1.4 agree.
+xeq: SIZE
+keys: 054
+xeq: SF
+keys: 00
+xeq: SIGHT                     => DRL=0:00.0N?
+keys: 38 R/S                   => DRLO=0:00.0W?
+keys: 32 R/S                   => ATE=0.000000?
+keys: 6.191975 R/S             => TIME=0:00:00?
+keys: 16.25 R/S                => HE=0. FT?
+keys: 4 CHS R/S                => HS=?
+keys: 66.553 R/S               => WHICH BODY?
+keys: N A R/S                  => SD OR HP=?
+keys: .01 R/S                  => HA<16>=0:00.0?
+keys: 11.066 R/S               => HA<17>=0:00.0?
+keys: 26.067 R/S               => C<16>=0:00.0N?
+keys: 18.402 R/S               => C<17>=0:00.0N?
+keys: 18.394 R/S
+wait: 20
+keys:                          => LANET a=1.4 T
+keys: R/S                      => ZN=142.5

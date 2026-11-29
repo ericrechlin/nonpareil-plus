@@ -1,0 +1,510 @@
+{
+  "ME1-04A": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      182,
+      183
+    ],
+    "status_pdf_page": 183,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "ME1-04A",
+      "ME1-04A-2"
+    ]
+  },
+  "ME1-05A": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      184,
+      185
+    ],
+    "status_pdf_page": 185,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "ME1-05A",
+      "ME1-05A-2"
+    ]
+  },
+  "ME1-06A": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      186,
+      187
+    ],
+    "status_pdf_page": 187,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "ME1-06A",
+      "ME1-06A-2"
+    ]
+  },
+  "ME1-07A": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      188,
+      189
+    ],
+    "status_pdf_page": 189,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "ME1-07A",
+      "ME1-07A-2"
+    ]
+  },
+  "ME1-08A": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      190,
+      191
+    ],
+    "status_pdf_page": 191,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "ME1-08A",
+      "ME1-08A-2"
+    ]
+  },
+  "ME1-15A": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      206,
+      207
+    ],
+    "status_pdf_page": 207,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "ME1-15A"
+    ]
+  },
+  "ME1-16A": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      208,
+      209
+    ],
+    "status_pdf_page": 209,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "ME1-16A",
+      "ME1-16A-2"
+    ]
+  },
+  "ME1-03A": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      180,
+      181
+    ],
+    "status_pdf_page": 181,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "ME1-03A",
+      "ME1-03A-2"
+    ]
+  },
+  "ME1-18A": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      212,
+      213
+    ],
+    "status_pdf_page": 213,
+    "angle": "RAD",
+    "format": "FIX",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF 134 (18-03): 'This program sets the angular mode of the calculator to radians. Erroneous answers will occur if degree mode is inadvertently set.'",
+    "manifest_ids": [
+      "ME1-18A",
+      "ME1-18A-2"
+    ]
+  },
+  "ME1-19B": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      214,
+      215
+    ],
+    "status_pdf_page": 215,
+    "angle": "RAD",
+    "format": "FIX",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF 145 (19-02): 'This program sets the angular mode of the calculator to radians.'",
+    "manifest_ids": [
+      "ME1-19B",
+      "ME1-19B-2"
+    ]
+  },
+  "ME1-20A": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      216,
+      217
+    ],
+    "status_pdf_page": 217,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "note": "Flag 0 ON box has a print smudge/underline but is not checked; OFF is checked (zoomed at 300 dpi).",
+    "manifest_ids": [
+      "ME1-20A",
+      "ME1-20A-2"
+    ]
+  },
+  "ME1-21A": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      218,
+      219
+    ],
+    "status_pdf_page": 219,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF 155 (21-02): flag 3 is the store/calculate data-input flag; 'clear flag 3 before pressing the appropriate user definable keys' when calculating from a prior input (runtime, not a load-time setting).",
+    "manifest_ids": [
+      "ME1-21A",
+      "ME1-21A-2"
+    ]
+  },
+  "ME1-22A": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      220,
+      221
+    ],
+    "status_pdf_page": 221,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "ME1-22A",
+      "ME1-22A-2"
+    ]
+  },
+  "ME1-01A1": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      174,
+      175
+    ],
+    "status_pdf_page": 175,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "ME1-01A1",
+      "ME1-01A1-2"
+    ]
+  },
+  "ME1-02A1": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      176,
+      177
+    ],
+    "status_pdf_page": 177,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "note": "Card 1 of program 2 (L02-01/02).",
+    "manifest_ids": [
+      "ME1-02A1",
+      "ME1-02A1-2"
+    ]
+  },
+  "ME1-02A2": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      178,
+      179
+    ],
+    "status_pdf_page": 179,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "note": "Card 2 of program 2 (L02-03/04).",
+    "manifest_ids": [
+      "ME1-02A2",
+      "ME1-02A2-2"
+    ]
+  },
+  "ME1-09A": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      192,
+      193
+    ],
+    "status_pdf_page": 193,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF 67 (09-06) step 2: 'Toggle ferrous (1) or non-ferrous (0) material mode' (f a, display 1.00/0.00); FLAGS column labels flag 0 'Ferrous?'.",
+    "manifest_ids": [
+      "ME1-09A",
+      "ME1-09A-2"
+    ]
+  },
+  "ME1-10A1": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      194,
+      195
+    ],
+    "status_pdf_page": 195,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "note": "Card 1 of program 10 (L10-01/02); manifest has a single side ME1-10A1.",
+    "manifest_ids": [
+      "ME1-10A1"
+    ]
+  },
+  "ME1-10A2": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      196,
+      197
+    ],
+    "status_pdf_page": 197,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "note": "Card 2 of program 10 (L10-03/04).",
+    "manifest_ids": [
+      "ME1-10A2",
+      "ME1-10A2-2"
+    ]
+  },
+  "ME1-11A": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      198,
+      199
+    ],
+    "status_pdf_page": 199,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "ME1-11A",
+      "ME1-11A-2"
+    ]
+  },
+  "ME1-13A": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      202,
+      203
+    ],
+    "status_pdf_page": 203,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [
+      1
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF 99 (13-04): 'When the program is loaded, roller follower and harmonic profile modes are automatically selected.' FLAGS column: flag 0 FLT/RLR, flag 1 HAR.",
+    "manifest_ids": [
+      "ME1-13A",
+      "ME1-13A-2"
+    ]
+  },
+  "ME1-14A": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      204,
+      205
+    ],
+    "status_pdf_page": 205,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [
+      1
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF 110 (14-03): 'When the program is loaded, the harmonic profile mode is assumed.' FLAGS column: flag 1 Har.",
+    "manifest_ids": [
+      "ME1-14A",
+      "ME1-14A-2"
+    ]
+  },
+  "ME1-17A": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      210,
+      211
+    ],
+    "status_pdf_page": 211,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "ME1-17A",
+      "ME1-17A-2"
+    ]
+  },
+  "ME1-12-manual": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      200,
+      201
+    ],
+    "status_pdf_page": 201,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "note": "Program 12 Progression of Slider Crank.",
+    "manifest_ids": [
+      "ME1-12-manual",
+      "ME1-12-manual-2"
+    ]
+  },
+  "ME1-23A1": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      222,
+      223
+    ],
+    "status_pdf_page": 223,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [
+      1
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF 168 (23-05) step 4: select counter-flow (1) or parallel-flow (0) using the mode toggle (display 1.00/0.00); PDF 170 example: 'Load side 1 and side 2 of card 1 and select counter-flow mode.' FLAGS column labels flag 1 'CNT?'.",
+    "note": "Card 1 of program 23 (L23-01/02).",
+    "manifest_ids": [
+      "ME1-23A1",
+      "ME1-23A1-2"
+    ]
+  },
+  "ME1-23A2": {
+    "manual": "67-me.pdf",
+    "listing_pdf_pages": [
+      224,
+      225
+    ],
+    "status_pdf_page": 225,
+    "angle": null,
+    "format": null,
+    "digits": null,
+    "flags_on": [],
+    "blank": true,
+    "unclear": null,
+    "instruction_note": null,
+    "note": "Card 2 of program 23 (L23-03/04; side 1 parallel-counter-flow, side 2 cross-flow). Its SET STATUS box is printed completely empty: no flag, TRIG or DISP box checked and n blank (verified at 300 dpi). Card 1 box (PDF 223) is DEG FIX 2 flag 1 ON.",
+    "manifest_ids": [
+      "ME1-23A2",
+      "ME1-23A2-2"
+    ]
+  }
+}

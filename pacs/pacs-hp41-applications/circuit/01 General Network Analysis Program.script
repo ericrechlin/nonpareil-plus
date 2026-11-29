@@ -1,0 +1,63 @@
+model: 41cv
+module: CIRCUIT.MOD
+source: HP-41C Circuit Analysis Pac manual, General Network Analysis Program, example 1, pages 12-14 (PDF pages 16-18)
+# Active high-pass filter, keystrokes without a printer. The 12-character
+# display shows long prompts as their last 12 characters, so some prompts
+# are checked by their tail (or left unchecked).
+xeq: SIZE
+keys: 082
+xeq: GNAP                      => GNAP
+keys: R/S                      => NODES=?
+keys: 4 R/S                    => BRANCHES=?
+keys: 7 R/S                    => N=4. B=7.
+keys: R/S                      => BRANCH 1.
+keys: 1 EEX CHS 6 B            => NODES: FR.TO=?
+keys: 1.03 R/S                 => BRANCH 2.
+keys: 7579 A                   => NODES: FR.TO=?
+keys: 3 R/S                    => BRANCH 3.
+keys: 1 EEX CHS 6 B            => NODES: FR.TO=?
+keys: 3.04 R/S                 => BRANCH 4.
+keys: 100 EEX CHS 9 B          => NODES: FR.TO=?
+keys: 3.02 R/S                 => BRANCH 5.
+keys: 334200 A                 => NODES: FR.TO=?
+keys: 4.02 R/S                 => BRANCH 6.
+keys: 10000 D                  => INPUT: V+.V-=?
+keys: .04 R/S                  => OUTPUT:IL.IE=?
+keys: .02 R/S                  => BRANCH 7.
+keys: 10 A                     => NODES: FR.TO=?
+keys: 2 R/S                    => DONE
+keys: F                        => FMIN=?
+keys: 1 R/S                    => FMAX=?
+keys: 100 R/S                  => F INCR =?
+keys: 10 USER sqrt USER CHS R/S => READY
+# The angle sign L of the manual's L=-5.77 shows here as ? (the font's angle glyph).
+keys: J
+wait: 30
+keys:                          => F=1.00
+keys: R/S                      => H=0.10
+keys: R/S                      => H=-19.96dB
+keys: R/S                      => ?=-5.77
+keys: R/S
+wait: 30
+keys:                          => F=3.16
+keys: R/S                      => H=1.05
+keys: R/S                      => H=0.41dB
+keys: R/S                      => ?=-19.36
+keys: R/S
+wait: 30
+keys:                          => F=10.00
+keys: R/S                      => H=10.00
+keys: R/S                      => H=20.00dB
+keys: R/S                      => ?=-90.00
+keys: R/S
+wait: 30
+keys:                          => F=31.62
+keys: R/S                      => H=10.48
+keys: R/S                      => H=20.41dB
+keys: R/S                      => ?=-160.64
+keys: R/S
+wait: 30
+keys:                          => F=100.00
+keys: R/S                      => H=10.05
+keys: R/S                      => H=20.04dB
+keys: R/S                      => ?=-174.23

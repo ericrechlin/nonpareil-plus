@@ -1,0 +1,56 @@
+model: 41cv
+module: CLINICAL.MOD
+source: HP-41C Clinical Lab and Nuclear Medicine Pac manual, t Statistics, pages 64-65 (PDF pages 68-69), examples 1 and 2, including the t Distribution follow-ups
+xeq: SIZE
+keys: 012
+xeq: TSTAT                     => X=?
+keys: 17.6 ENTER 17.4 A        => 1.000
+keys: 13 ENTER 12.9 A          => 2.000
+keys: 15.3 ENTER 15.2 A        => 3.000
+# 15.3 ENTER 15.2 is the manual's deliberate error, removed again by C
+keys: 15.3 ENTER 15.2 C        => 2.000
+keys: 15.3 ENTER 15.3 A        => 3.000
+keys: 15 ENTER 15.2 A          => 4.000
+keys: 15 ENTER 15 A            => 5.000
+keys: 14.6 ENTER 14.5 A        => 6.000
+keys: D                        => T STAT=0.598
+keys: R/S                      => DF=5.000
+keys: R/S                      => MEAN D=0.033
+keys: R/S                      => STD DEV=0.137
+# Interpretation with the t Distribution program
+xeq: SIZE
+keys: 015
+xeq: TDIST                     => DF=?
+keys: 5 R/S                    => X=?
+keys: .598 R/S                 => I F P
+keys: shift A                  => I<X>=0.424
+# Example 2 (two means)
+xeq: SIZE
+keys: 012
+xeq: TSTAT                     => X=?
+keys: 13.8 B                   => 1.000
+keys: 16.9 B                   => 2.000
+keys: 16.5 B                   => 3.000
+keys: 17.7 B                   => 4.000
+keys: 16 B                     => 5.000
+keys: 17.4 B                   => 6.000
+keys: 13.4 B                   => 7.000
+keys: 17.9 B                   => 8.000
+keys: 15.2 B                   => 9.000
+keys: R/S                      => DIFF=?
+keys: 0 R/S                    => Y=?
+keys: 11.9 B                   => 1.000
+keys: 14.4 B                   => 2.000
+keys: 13.7 B                   => 3.000
+keys: 16.8 B                   => 4.000
+keys: 11.7 B                   => 5.000
+keys: 14.9 B                   => 6.000
+keys: 12.3 B                   => 7.000
+keys: D                        => T STAT=2.756
+keys: R/S                      => DF=14.000
+xeq: SIZE
+keys: 015
+xeq: TDIST                     => DF=?
+keys: 14 R/S                   => X=?
+keys: 2.756 R/S                => I F P
+keys: shift A                  => I<X>=0.985

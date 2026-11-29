@@ -1,0 +1,37 @@
+model: 41cv
+module: SECURITIES.MOD
+source: HP-41C Securities Pac manual (00041-90129), Bonds and Notes, pages 12-14 (PDF pages 16-18), examples 1 to 4
+xeq: SIZE
+keys: 021
+xeq: BONDS                     => 0.00
+# Example 1: Treasury bond, Actual/365
+keys: shift B                  => 365
+keys: 4.091979 A
+keys: 12.141990 B
+keys: 4.75 C
+keys: 5 E
+keys: D                        => PRICE=97.80
+keys: R/S                      => AI=1.51
+# Example 2: same bond bought for 96
+keys: 96 D
+keys: E                        => YIELD=5.21
+# Example 3: Treasury bill, Actual/360
+keys: I                        => 0.00
+keys: shift A                  => NOTE
+keys: 7.021979 A
+keys: 10.301979 B
+keys: 97.5 D
+keys: 0 C
+keys: E                        => YIELD=7.82
+keys: R/S                      => YIELD=7.69
+# Example 4: after-tax yield
+keys: I                        => 0.00
+keys: shift C                  => INC TAX?
+keys: 50 R/S                   => GAINS TAX?
+keys: 25 R/S
+keys: 8.101977 A
+keys: 5.011992 B
+keys: 6.75 C
+keys: 102 shift D
+keys: 88 D
+keys: E                        => YIELD=4.42

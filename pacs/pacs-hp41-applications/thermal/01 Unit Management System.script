@@ -1,0 +1,53 @@
+model: 41cv
+module: THERMAL.MOD
+source: HP-41C Thermal and Transport Science Pac manual, pages 11-12 (PDF pages 13-14), -SI and SI- examples; the F=MA example (pages 15-16) keys the program in, then runs it
+# In ALPHA the "-" of a unit string is keyed shift - (the minus key itself types Q).
+xeq: FIX
+keys: 2
+# Convert 12 inches to meters, then the result to feet
+keys: 12                       => 12_
+keys: ALPHA I N ALPHA          => 12.00
+keys: XEQ ALPHA shift - S I ALPHA => 0.30
+keys: ALPHA F T ALPHA          => 0.30
+keys: XEQ ALPHA S I shift - ALPHA => 1.00
+# The same with the "to" operator
+keys: 12                       => 12_
+keys: ALPHA I N shift - F T ALPHA => 12.00
+keys: XEQ ALPHA shift - S I ALPHA => 1.00
+keys: XEQ ALPHA S I shift - ALPHA => 12.00
+# Example program F=MA (pages 15-16): key the program in (PRGM mode), insert the module's UNIT?, INPUT and OUTPUT.
+# In ALPHA the plain keys 2 and 3 type = and ?, "/" is shift /, "-" is shift -, "*" is shift *, digits are shift <digit>.
+# The display is 12 characters: line numbers of XROM lines are cut off. The program needs 5 registers: SIZE 005.
+keys: PRGM
+keys: shift STO ALPHA F 2 M A ALPHA => 01 LBL?F=MA
+keys: 5                        => 02 5_
+keys: XEQ ALPHA U N I T 3 ALPHA => 3 XROM?UNIT?
+keys: 2                        => 04 2_
+keys: STO 0 0                  => 05 STO 00
+keys: ALPHA K G ALPHA          => 06?KG
+keys: ALPHA shift STO 0 1 ALPHA => 07 ASTO 01
+keys: ALPHA M ALPHA            => 08?M
+keys: XEQ ALPHA I N P U T ALPHA => 9 XROM?INPUT
+keys: ALPHA M shift / S shift 2 ALPHA => 10?M/S2
+keys: ALPHA shift STO 0 1 ALPHA => 11 ASTO 01
+keys: ALPHA A ALPHA            => 12?A
+keys: XEQ ALPHA I N P U T ALPHA => 3 XROM?INPUT
+keys: RCL 03                   => 14 RCL 03
+keys: RCL 04                   => 15 RCL 04
+keys: *                        => 16 *
+keys: ALPHA N ALPHA            => 17?N
+keys: ALPHA shift STO 0 1 ALPHA => 18 ASTO 01
+keys: ALPHA F ALPHA            => 19?F
+keys: XEQ ALPHA O U T P U T ALPHA => XROM?OUTPUT
+keys: XEQ ALPHA R T N ALPHA    => 21 RTN
+keys: PRGM
+xeq: SIZE
+keys: 005
+# A car of 2500 pounds accelerating at 3 miles per hour per second: the force in pounds
+keys: XEQ ALPHA F 2 M A ALPHA  => UNT CNV? Y/N
+keys: Y R/S                    => M=?
+keys: 2500 R/S                 => UNITS M?
+keys: L B M R/S                => A=?
+keys: 3 R/S                    => UNITS A?
+keys: M I shift / H R shift * S R/S => UNITS F?
+keys: L B F R/S                => F=341.89 LBF

@@ -1,0 +1,20 @@
+model: 41cv
+module: STRESS.MOD
+source: HP-41C Stress Analysis Pac manual, page 54 (PDF page 56), example
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 007
+xeq: SODER                     => RDY A-F
+keys: 4000 B                   => SMIN=4,000.00
+keys: 70000 D                  => SYP=70,000.00
+keys: 25000 E                  => Se=25,000.00
+keys: 1.25 A                   => K=1.25
+keys: 2 F                      => FS=2.00
+keys: C                        => SMAX=17,777.78
+# Smax changed to 20000: what Se is needed
+keys: 20000 C
+keys: E                        => Se=30,434.78
+# Se back to 25000: the factor of safety
+keys: 25000 E
+keys: F                        => FS=1.75

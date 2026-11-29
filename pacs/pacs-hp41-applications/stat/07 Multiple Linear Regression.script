@@ -1,0 +1,41 @@
+model: 41cv
+module: STAT.MOD
+source: HP-41C Stat Pac manual (00041-90030 Rev. E), Multiple Linear Regression, pages 41 and 43 (PDF pages 43 and 45), examples 1 and 2
+# The display shows the Greek capital sigma as ?. Each data point is keyed on
+# its own line (the next digit must wait for the program to stop).
+# Example 1: three independent variables
+xeq: SIZE
+keys: 045
+keys: XEQ ALPHA shift x≷y M L R X Y Z ALPHA   => ?MLRXYZ
+keys: 7 ENTER 25 ENTER 6 ENTER 60 A
+keys: 1 ENTER 29 ENTER 15 ENTER 52 A
+keys: 11 ENTER 56 ENTER 8 ENTER 20 A
+keys: 11 ENTER 31 ENTER 8 ENTER 47 A
+keys: 7 ENTER 53 ENTER 6 ENTER 33 A
+keys: 7 ENTER 53 ENTER 6 ENTER 33 C
+keys: 7 ENTER 52 ENTER 6 ENTER 33 A   => 5.00
+# E takes longer than a check waits (30 s), so it is keyed first and the display checked after.
+keys: E
+keys:                          => R2=1.00
+keys: R/S                      => a=103.45
+keys: R/S                      => b=-1.28
+keys: R/S                      => c=-1.04
+keys: R/S                      => d=-1.34
+keys: 7 ENTER 25 ENTER 6 R/S   => T.=60.50
+keys: 1 ENTER 29 ENTER 15 R/S  => T.=52.00
+# Example 2: two independent variables
+xeq: SIZE
+keys: 045
+keys: XEQ ALPHA shift x≷y M L R X Y ALPHA   => ?MLRXY
+keys: 1.5 ENTER 0.7 ENTER 2.1 A
+keys: 0.46 ENTER 2.3 ENTER 4.0 A
+keys: 0.46 ENTER 2.3 ENTER 4.0 C
+keys: 0.45 ENTER 2.3 ENTER 4.0 A
+keys: 1.8 ENTER 1.6 ENTER 4.1 A
+keys: 2.8 ENTER 4.5 ENTER 9.4 A   => 4.00
+keys: E                        => R2=1.00
+keys: R/S                      => a=-0.10
+keys: R/S                      => b=0.79
+keys: R/S                      => c=1.63
+keys: 2 ENTER 3 R/S            => T.=6.37
+keys: 1.5 ENTER 0.7 R/S        => T.=2.23

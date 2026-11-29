@@ -1,0 +1,107 @@
+model: 41cv
+module: MACHINE.MOD
+source: HP-41 Machine Design Pac manual, page 32 (PDF page 36), example
+# The crank angle shows as "?". The 12-character display shows the last 12 characters of a
+# prompt (a decimal point or comma shares a digit; the last line loses its P). The manual lists 12 points (0 to 330
+# degrees, 7 outputs each) and prints only the first, the second's angle and the last.
+xeq: SIZE
+keys: 013
+xeq: FIX
+keys: 2
+xeq: DEG
+xeq: CRANK                     => CRANK=?
+keys: 2 R/S                    => ROD=?
+keys: 7 R/S                    => ECCEN=?
+keys: 1.5 R/S                  => INI ?=?
+keys: 0 R/S                    => ? INC=?
+keys: 30 R/S                   => N=?
+keys: 12 R/S                   => ? VEL=?
+# Convert RPM to degrees per second
+keys: 4800 ENTER
+keys: 360 *
+keys: 60 /
+keys: R/S                      => ?=0.00
+keys: R/S                      => X=8.84
+keys: R/S                      => PHI=12.37
+keys: R/S                      => V=-220.55
+keys: R/S                      => PHI.=8,424.26
+keys: R/S                      => a=-660,249.41
+keys: R/S                      => PHI:=271,732.24
+keys: R/S                      => ?=30.00
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S                      => ?=330.00
+keys: R/S                      => X=8.71
+keys: R/S                      => PHI=4.10
+keys: R/S                      => V=440.31
+keys: R/S                      => PHI.=7,144.40
+keys: R/S                      => a=-564,834.37
+keys: R/S                      => HI:=2,137,157.26
+keys: R/S                      => CRANK=?

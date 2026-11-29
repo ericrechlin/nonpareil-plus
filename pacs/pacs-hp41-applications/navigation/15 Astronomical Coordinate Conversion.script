@@ -1,0 +1,42 @@
+model: 41cv
+module: NAVIGATION.MOD
+source: HP-41 Navigation Pac manual, pages 43-44 (PDF pages 47-48), examples 1 and 2
+# FIX 8 as the manual says. The display follows the module (zero-padded to eight
+# decimals where the manual prints 440.527383 and -.00016111); the values agree.
+# Example 1 agrees with the manual (440.527383, 80.527383, -23.15628516).
+# Example 2: the manual keys 23.44184 STO 29 and prints 23.44188400 (and its text
+# gives the obliquity as 23.441884 degrees), so the key line is a misprint, a digit
+# short. Keyed as printed the module gives Z=-0.38667134 and Y=-0.89175060
+# (manual -0.38667203 and -0.89175030); X agrees. KNOWN DIFFERENCE (manual typo).
+# The same keys are then repeated with the obliquity 23.441884 of the text, and all
+# of X, Z and Y agree with the manual.
+xeq: SIZE
+keys: 030
+xeq: FIX
+keys: 8                        => 0.00000000
+keys: .3866720 CHS ENTER       => -0.38667200
+keys: .8917501 CHS ENTER       => -0.89175010
+keys: .1487897
+xeq: ZYXdHA                    => 440.5273830
+keys: 360
+xeq: MOD                       => 80.52738300
+keys: x≷y                      => -23.15628516
+keys: 23.44184 STO 29          => 23.44184000
+keys: 278.421161
+xeq: HR                        => 278.7032250
+keys: .000058 CHS
+xeq: HR                        => -0.00016111
+keys: .9832965
+xeq: LBRYZX                    => 0.14878894
+keys: RDN                      => -0.38667134
+keys: x≷y                      => -0.89175060
+# Same, with the obliquity of the manual's text (23.441884):
+keys: 23.441884 STO 29         => 23.44188400
+keys: 278.421161
+xeq: HR                        => 278.7032250
+keys: .000058 CHS
+xeq: HR                        => -0.00016111
+keys: .9832965
+xeq: LBRYZX                    => 0.14878894
+keys: RDN                      => -0.38667203
+keys: x≷y                      => -0.89175030

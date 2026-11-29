@@ -1,0 +1,25 @@
+model: 41cv
+module: CLINICAL.MOD
+source: HP-41C Clinical Lab and Nuclear Medicine Pac manual, Body Surface Area, pages 15-16 (PDF pages 19-20), examples 1 and 2
+# The display shows the not-equal sign as '?'. Long prompts show as their last
+# 12 characters (DUBOIS BSA=1.78 as BOIS BSA=1.78). The manual's printer-only
+# lines in parentheses are not shown without the printer.
+xeq: SIZE
+keys: 014
+xeq: BSA                       => PTNT?=?
+keys: 10183 R/S                => HT=?
+keys: 176 R/S                  => WT=?
+keys: 63.5 R/S                 => DUBOIS/BOYD?
+keys: D R/S                    => BOIS BSA=1.78
+keys: B                        => BOYD BSA=1.76
+# Example 2
+keys: E                        => PTNT?=?
+keys: 10070 R/S                => HT=?
+keys: 64 CHS R/S               => WT=?
+keys: 112 CHS R/S              => DUBOIS/BOYD?
+keys: B R/S                    => BOYD BSA=1.52
+keys: shift E                  => TNT?=10,070.00
+keys: R/S                      => BSA
+keys: R/S                      => HT=64.00IN
+keys: R/S                      => WT=112.00LB
+keys: R/S                      => BOYD BSA=1.52

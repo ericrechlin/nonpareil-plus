@@ -1,0 +1,26 @@
+model: 41cv
+module: HOME-MGT.MOD
+source: HP-41C Home Management Pac manual, The Rent or Buy Decision, pages 68-69 (PDF pages 72-73), example
+# Display: 12 positions; longer text shows its right-hand end.
+xeq: SIZE
+keys: 018
+xeq: BUY?                      => PRICE=?
+keys: 65000 R/S                => DOWN=?
+keys: 8000 R/S                 => % INT=?
+keys: 10.5 R/S                 => TERM=?
+keys: 30 R/S                   => RT PMT=521.40
+keys: R/S                      => YRS=?
+keys: 4 R/S                    => % APPR=?
+keys: 10 R/S                   => VAL=95,166.50
+keys: R/S                      => % COMM=?
+keys: 6 R/S                    => NCPR=33,800.45
+keys: R/S                      => CLOSE=?
+keys: 800 R/S                  => TAX RATE=?
+keys: 30 R/S                   => TAXES=?
+keys: 110 R/S                  => MAINT=?
+keys: 70 R/S                   => RENT=?
+keys: 400 R/S                  => ANN YLD=25.31
+keys: R/S                      => BANK % INT=?
+keys: 8.25 R/S                 => GAIN=14,755.47
+keys: R/S R/S                  => VAL=79,469.19
+keys: R/S                      => % APPR=5.15

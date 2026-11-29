@@ -1,0 +1,35 @@
+model: 41cv
+module: STAT.MOD
+source: HP-41C Stat Pac manual (00041-90030 Rev. E), Contingency Table, pages 60-61 (PDF pages 62-63), examples 1 and 2
+# The display shows the Greek capital sigma as ?. Each column is keyed on its
+# own line (the next digit must wait for the program to stop).
+# Example 1: 2 x k
+xeq: SIZE
+keys: 015
+keys: XEQ ALPHA shift x≷y C T K K ALPHA   => ?CTKK
+keys: 2 ENTER 3 A              => 1.00
+keys: R/S                      => CS=5.00
+keys: 5 ENTER 8 A
+keys: 4 ENTER 7 A              => 3.00
+keys: E                        => XSQ=0.02
+keys: R/S                      => CC=0.03
+keys: R/S                      => R1=11.00
+keys: R/S                      => R2=18.00
+keys: R/S                      => T=29.00
+# Example 2: 3 x k
+xeq: SIZE
+keys: 015
+keys: XEQ ALPHA shift x≷y C T K K K ALPHA   => ?CTKKK
+keys: 36 ENTER 31 ENTER 58 A   => 1.00
+keys: R/S                      => CS=125.00
+keys: 67 ENTER 60 ENTER 87 A
+keys: 4 ENTER 49 ENTER 80 A
+keys: 4 ENTER 49 ENTER 80 C
+keys: 49 ENTER 49 ENTER 80 A
+keys: 58 ENTER 54 ENTER 68 A   => 4.00
+keys: E                        => XSQ=3.36
+keys: R/S                      => CC=0.07
+keys: R/S                      => R1=210.00
+keys: R/S                      => R2=194.00
+keys: R/S                      => R3=293.00
+keys: R/S                      => T=697.00

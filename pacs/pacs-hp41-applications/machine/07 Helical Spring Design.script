@@ -1,0 +1,81 @@
+model: 41cv
+module: MACHINE.MOD
+source: HP-41 Machine Design Pac manual, pages 48-50 (PDF pages 52-54), examples 1 and 2
+# Display is ENG 3.
+xeq: SIZE
+keys: 019
+# Example 1: oil tempered wire (ASTM-A229), metric
+xeq: ENG
+keys: 3
+xeq: SPRING                    => FERROUS? Y/N
+keys: Y R/S                    => G=?
+keys: 7.93 EEX 4 R/S           => a=?
+keys: 1827 R/S                 => b=?
+keys: 304.7 CHS R/S            => P1=?
+keys: 270 R/S                  => L1=?
+keys: 62 R/S                   => P2=?
+keys: 470 R/S                  => L2=?
+keys: 50 R/S                   => OD=?
+keys: 38 R/S                   => d=?
+keys: 4 R/S                    => HIGH STRESS
+keys: R/S                      => LARGER WIRE
+keys: R/S                      => d=?
+# Check the current wire diameter with the back-arrow key
+# The manual prints 4.000; the module shows the ENG exponent field too (a display format difference).
+keys: ←                        => 4.000 00
+keys: 4.5 R/S                  => GOOD
+# KNOWN DIFFERENCE: the manual prints K=16.16E0. K = (P2-P1)/(L1-L2) = 200/12 = 16.67, and the manual's own
+# LF=78.20 (= 270/K + 62) needs K=16.67, so 16.16 is a misprint (digits transposed).
+keys: R/S                      => K=16.67E0
+keys: R/S                      => N=6.487E0
+keys: R/S                      => LF=78.20E0
+keys: R/S                      => LS=38.19E0
+keys: R/S                      => ID=29.00E0
+keys: R/S                      => OD=38.00E0
+keys: R/S                      => S1=303.1E0
+keys: R/S                      => S2=527.5E0
+keys: R/S                      => SS=748.4E0
+# Example 2: music wire (ASTM-A228), English units
+xeq: ENG
+keys: 3
+xeq: SPRING                    => FERROUS? Y/N
+keys: Y R/S                    => G=?
+keys: 11.5 EEX 6 R/S           => a=?
+keys: 157.4 EEX 3 R/S          => b=?
+keys: 50.2 CHS EEX 3 R/S       => P1=?
+keys: 1 R/S                    => L1=?
+keys: 1.5 R/S                  => P2=?
+keys: 10 R/S                   => L2=?
+keys: 1 R/S                    => OD=?
+keys: .225 R/S                 => d=?
+keys: .035 R/S                 => HIGH STRESS
+keys: R/S                      => LARGER WIRE
+keys: R/S                      => d=?
+keys: .04 R/S                  => NO CLEARANCE
+keys: R/S                      => SMALLER WIRE
+keys: R/S                      => d=?
+# Reduce P2 to 9.0 pounds
+xeq: SPRING                    => FERROUS? Y/N
+keys: R/S                      => G=?
+keys: R/S                      => a=?
+keys: R/S                      => b=?
+keys: R/S                      => P1=?
+keys: R/S                      => L1=?
+keys: R/S                      => P2=?
+keys: 9 R/S                    => L2=?
+keys: R/S                      => OD=?
+keys: R/S                      => ID=?
+keys: R/S                      => d=?
+keys: R/S                      => NO CLEARANCE
+keys: R/S                      => SMALLER WIRE
+keys: R/S                      => d=?
+keys: 0.035 R/S                => GOOD
+keys: R/S                      => K=16.00E0
+keys: R/S                      => N=19.66E0
+keys: R/S                      => LF=1.563E0
+keys: R/S                      => LS=758.0E-3
+keys: R/S                      => ID=155.0E-3
+keys: R/S                      => OD=225.0E-3
+keys: R/S                      => S1=14.47E3
+keys: R/S                      => S2=130.3E3
+keys: R/S                      => SS=186.3E3

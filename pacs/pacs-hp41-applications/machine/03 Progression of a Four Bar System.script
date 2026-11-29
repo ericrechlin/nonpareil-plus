@@ -1,0 +1,100 @@
+model: 41cv
+module: MACHINE.MOD
+source: HP-41 Machine Design Pac manual, pages 26-28 (PDF pages 30-32), examples 1 and 2
+# Digits in ALPHA are keyed with shift (the label name 4BAR), so XEQ ALPHA name ALPHA is keyed by hand.
+# Example 1: output link d, then connecting link c.
+xeq: SIZE
+keys: 020
+xeq: FIX
+keys: 4
+xeq: DEG
+keys: XEQ ALPHA shift 4 B A R ALPHA                      => a=?
+keys: 2 R/S                    => b=?
+keys: 1.5 R/S                  => c=?
+keys: 2 R/S                    => d=?
+keys: 1 R/S                    => TYPE B? Y/N
+keys: N R/S                    => LINK c? Y/N
+keys: N R/S                    => AUTO? Y/N
+keys: N R/S                    => ?b=?
+keys: 116 R/S                  => ?d=125.7484
+keys: R/S                      => ?.b=?
+keys: 150 R/S                  => ?.d=235.7572
+keys: R/S                      => ?:b=?
+keys: .23 R/S                  => ?:d=227.9894
+keys: R/S                      => ?b=?
+# For link c
+keys: XEQ ALPHA shift 4 B A R ALPHA                      => a=?
+keys: R/S                      => b=?
+keys: R/S                      => c=?
+keys: R/S                      => d=?
+keys: R/S                      => TYPE B? Y/N
+keys: R/S                      => LINK c? Y/N
+keys: Y R/S                    => AUTO? Y/N
+keys: R/S                      => ?b=?
+keys: R/S                      => ?c=195.5632
+keys: R/S                      => ?.b=?
+keys: R/S                      => ?.c=20.2953
+keys: R/S                      => ?:b=?
+keys: R/S                      => ?:c=204.9014
+keys: R/S                      => ?b=?
+# Example 2: automatic progression, shaker mechanism, b from 0 in 30 degree steps (12 points)
+keys: XEQ ALPHA shift 4 B A R ALPHA                      => a=?
+keys: 6 R/S                    => b=?
+keys: .5 R/S                   => c=?
+keys: 7 R/S                    => d=?
+keys: 3 R/S                    => TYPE B? Y/N
+keys: N R/S                    => LINK c? Y/N
+keys: N R/S                    => AUTO? Y/N
+keys: Y R/S                    => ?b0=?
+keys: 0 R/S                    => N=?
+keys: 12 R/S                   => ? INC=?
+keys: 30 R/S                   => ?.b=?
+keys: 360 CHS R/S              => ?b=0.0000
+keys: R/S                      => ?d=86.6926
+keys: R/S                      => ?.d=-27.6923
+keys: R/S                      => ?:d=339.2909
+keys: R/S                      => ?b=330.0000
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S                      => ?b=30.0000
+keys: R/S                      => ?d=90.0799
+keys: R/S                      => ?.d=-52.2294
+keys: R/S                      => ?:d=240.4647
+keys: R/S                      => a=?

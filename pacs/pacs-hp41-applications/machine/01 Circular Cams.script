@@ -1,0 +1,437 @@
+model: 41cv
+module: MACHINE.MOD
+source: HP-41 Machine Design Pac manual, pages 12-17 (PDF pages 16-21), example (roller follower cam, four sections)
+# Display is ENG 3; the cam angle shows as "?" and the 12-character display shows the
+# LAST 12 characters of each prompt (a decimal point shares a digit), so each check is
+# the manual's line cut to its tail. The manual's listing skips points ("etc."); the
+# script presses R/S through them. Page 12: "13 R/S" already shows the first point.
+xeq: SIZE
+keys: 020
+xeq: DEG
+xeq: ENG
+keys: 3
+xeq: CAM                       => FLAT? Y/N
+# section 1
+keys: N R/S                       => GRNDR=?
+keys: .5 R/S                       => Rb=?
+keys: 12 R/S                       => RR=?
+keys: 1 R/S                       => PROFILE?
+keys: P A R R/S                       => DUR=?
+keys: 130 R/S                       => LIFT=?
+keys: 4.5 CHS R/S                       => N INT=?
+keys: 13 R/S                       => ?=0.000E0
+keys: R/S                       => Y=0.000E0
+keys: R/S                       => R=12.00E0
+keys: R/S                       => dY/d?=0.000E0
+keys: R/S                       => d?2=-1.065E-3
+keys: R/S                       => PRS ?=0.000E0
+keys: R/S                       => ?G=0.000E0
+keys: R/S                       => RG=11.50E0
+keys: R/S                       => ? RC=0.000E0
+keys: R/S                       => RC=11.00E0
+keys: R/S                       => ?=10.00E0
+keys: R/S                       => Y=-53.25E-3
+keys: R/S                       => R=11.95E0
+keys: R/S                       => /d?=-10.65E-3
+keys: R/S                       => d?2=-1.065E-3
+keys: R/S                       => RS ?=-2.924E0
+keys: R/S                       => ?G=9.872E0
+keys: R/S                       => RG=11.45E0
+keys: R/S                       => ? RC=9.733E0
+keys: R/S                       => RC=10.95E0
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S                       => ?=120.0E0
+keys: R/S                       => Y=-4.447E0
+keys: R/S                       => R=7.553E0
+keys: R/S                       => /d?=-10.65E-3
+keys: R/S                       => /d?2=1.065E-3
+keys: R/S                       => RS ?=-4.619E0
+keys: R/S                       => ?G=119.7E0
+keys: R/S                       => RG=7.055E0
+keys: R/S                       => ? RC=119.3E0
+keys: R/S                       => RC=6.557E0
+keys: R/S                       => ?=130.0E0
+keys: R/S                       => Y=-4.500E0
+keys: R/S                       => R=7.500E0
+keys: R/S                       => dY/d?=0.000E0
+keys: R/S                       => /d?2=1.065E-3
+keys: R/S                       => PRS ?=0.000E0
+keys: R/S                       => ?G=130.0E0
+keys: R/S                       => RG=7.000E0
+keys: R/S                       => ? RC=130.0E0
+keys: R/S                       => RC=6.500E0
+keys: R/S                       => PROFILE?
+# section 2
+keys: H A R R/S                       => DUR=?
+keys: 100 R/S                       => LIFT=?
+keys: 2 R/S                       => N INT=?
+keys: 10 R/S                       => ?=130.0E0
+keys: R/S                       => Y=0.000E0
+keys: R/S                       => R=7.500E0
+keys: R/S                       => dY/d?=0.000E0
+keys: R/S                       => /d?2=987.0E-6
+keys: R/S                       => PRS ?=0.000E0
+keys: R/S                       => ?G=130.0E0
+keys: R/S                       => RG=7.000E0
+keys: R/S                       => ? RC=130.0E0
+keys: R/S                       => RC=6.500E0
+keys: R/S                       => ?=140.0E0
+keys: R/S                       => Y=48.94E-3
+keys: R/S                       => R=7.549E0
+keys: R/S                       => Y/d?=9.708E-3
+keys: R/S                       => /d?2=938.7E-6
+keys: R/S                       => PRS ?=4.214E0
+keys: R/S                       => ?G=140.3E0
+keys: R/S                       => RG=7.050E0
+keys: R/S                       => ? RC=140.6E0
+keys: R/S                       => RC=6.552E0
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S                       => ?=220.0E0
+keys: R/S                       => Y=1.951E0
+keys: R/S                       => R=9.451E0
+keys: R/S                       => Y/d?=9.708E-3
+keys: R/S                       => d?2=-938.7E-6
+keys: R/S                       => PRS ?=3.368E0
+keys: R/S                       => ?G=220.2E0
+keys: R/S                       => RG=8.952E0
+keys: R/S                       => ? RC=220.4E0
+keys: R/S                       => RC=8.453E0
+keys: R/S                       => ?=230.0E0
+keys: R/S                       => Y=2.000E0
+keys: R/S                       => R=9.500E0
+keys: R/S                       => dY/d?=0.000E0
+keys: R/S                       => d?2=-987.0E-6
+keys: R/S                       => PRS ?=0.000E0
+keys: R/S                       => ?G=230.0E0
+keys: R/S                       => RG=9.000E0
+keys: R/S                       => ? RC=230.0E0
+keys: R/S                       => RC=8.500E0
+keys: R/S                       => PROFILE?
+# section 3
+keys: D W E L L R/S                       => DUR=?
+keys: 30 R/S                       => LIFT=?
+keys: 0 R/S                       => N INT=?
+keys: 3 R/S                       => ?=230.0E0
+keys: R/S                       => Y=0.000E0
+keys: R/S                       => R=9.500E0
+keys: R/S                       => dY/d?=0.000E0
+keys: R/S                       => Y/d?2=0.000E0
+keys: R/S                       => PRS ?=0.000E0
+keys: R/S                       => ?G=230.0E0
+keys: R/S                       => RG=9.000E0
+keys: R/S                       => ? RC=230.0E0
+keys: R/S                       => RC=8.500E0
+keys: R/S                       => ?=240.0E0
+keys: R/S                       => Y=0.000E0
+keys: R/S                       => R=9.500E0
+keys: R/S                       => dY/d?=0.000E0
+keys: R/S                       => Y/d?2=0.000E0
+keys: R/S                       => PRS ?=0.000E0
+keys: R/S                       => ?G=240.0E0
+keys: R/S                       => RG=9.000E0
+keys: R/S                       => ? RC=240.0E0
+keys: R/S                       => RC=8.500E0
+keys: R/S                       => ?=250.0E0
+keys: R/S                       => Y=0.000E0
+keys: R/S                       => R=9.500E0
+keys: R/S                       => dY/d?=0.000E0
+keys: R/S                       => Y/d?2=0.000E0
+keys: R/S                       => PRS ?=0.000E0
+keys: R/S                       => ?G=250.0E0
+keys: R/S                       => RG=9.000E0
+keys: R/S                       => ? RC=250.0E0
+keys: R/S                       => RC=8.500E0
+keys: R/S                       => ?=260.0E0
+keys: R/S                       => Y=0.000E0
+keys: R/S                       => R=9.500E0
+keys: R/S                       => dY/d?=0.000E0
+keys: R/S                       => Y/d?2=0.000E0
+keys: R/S                       => PRS ?=0.000E0
+keys: R/S                       => ?G=260.0E0
+keys: R/S                       => RG=9.000E0
+keys: R/S                       => ? RC=260.0E0
+keys: R/S                       => RC=8.500E0
+keys: R/S                       => PROFILE?
+# section 4
+keys: C Y C R/S                       => DUR=?
+keys: 100 R/S                       => LIFT=?
+keys: 2.5 R/S                       => N INT=?
+keys: 10 R/S                       => ?=260.0E0
+keys: R/S                       => Y=0.000E0
+keys: R/S                       => R=9.500E0
+keys: R/S                       => dY/d?=0.000E0
+keys: R/S                       => Y/d?2=0.000E0
+keys: R/S                       => PRS ?=0.000E0
+keys: R/S                       => ?G=260.0E0
+keys: R/S                       => RG=9.000E0
+keys: R/S                       => ? RC=260.0E0
+keys: R/S                       => RC=8.500E0
+keys: R/S                       => ?=270.0E0
+keys: R/S                       => Y=16.13E-3
+keys: R/S                       => R=9.516E0
+keys: R/S                       => Y/d?=4.775E-3
+keys: R/S                       => /d?2=923.3E-6
+keys: R/S                       => PRS ?=1.647E0
+keys: R/S                       => ?G=270.1E0
+keys: R/S                       => RG=9.016E0
+keys: R/S                       => ? RC=270.2E0
+keys: R/S                       => RC=8.517E0
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S                       => ?=350.0E0
+keys: R/S                       => Y=2.484E0
+keys: R/S                       => R=11.98E0
+keys: R/S                       => Y/d?=4.775E-3
+keys: R/S                       => d?2=-923.3E-6
+keys: R/S                       => PRS ?=1.308E0
+keys: R/S                       => ?G=350.1E0
+keys: R/S                       => RG=11.48E0
+keys: R/S                       => ? RC=350.1E0
+keys: R/S                       => RC=10.98E0
+keys: R/S                       => ?=360.0E0
+keys: R/S                       => Y=2.500E0
+keys: R/S                       => R=12.00E0
+keys: R/S                       => dY/d?=0.000E0
+keys: R/S                       => Y/d?2=0.000E0
+keys: R/S                       => PRS ?=0.000E0
+keys: R/S                       => ?G=360.0E0
+keys: R/S                       => RG=11.50E0
+keys: R/S                       => ? RC=360.0E0
+keys: R/S                       => RC=11.00E0
+keys: R/S                       => PROFILE?

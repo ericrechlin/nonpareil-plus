@@ -1,0 +1,57 @@
+model: 41cv
+module: STAT.MOD
+# The display shows the Greek capital sigma as ? (the manual prints SX=... with a sigma);
+# the program names are typed as XEQ ALPHA, shifted x<>y (the sigma), the letters, ALPHA.
+source: HP-41C Stat Pac manual (00041-90030 Rev. E), Basic Statistics for Two Variables, pages 12-13 (PDF pages 14-15), examples 1 and 2
+xeq: SIZE
+keys: 012
+keys: XEQ ALPHA shift x≷y B S T A T ALPHA   => ?BSTAT
+keys: 26 ENTER 92 A
+keys: 100 ENTER 100 A
+keys: 100 ENTER 100 C
+keys: 30 ENTER 85 A
+keys: 44 ENTER 78 A
+keys: 50 ENTER 81 A
+keys: 62 ENTER 54 A
+keys: 68 ENTER 51 A
+keys: 74 ENTER 40 A            => 7.00
+keys: E                        => XBAR=50.57
+keys: R/S                      => YBAR=68.71
+keys: R/S                      => SX=18.50
+keys: R/S                      => SX.=17.13
+keys: R/S                      => SY=20.00
+keys: R/S                      => SY.=18.51
+keys: R/S                      => VX=36.58
+keys: R/S                      => VY=29.10
+keys: R/S                      => SXY=-354.14
+keys: R/S                      => SXY.=-303.55
+keys: R/S                      => GXY=-0.96
+keys: R/S                      => ?X=354.00
+keys: R/S                      => ?Y=481.00
+keys: R/S                      => ?XY=22200.00
+keys: R/S                      => ?X2=19956.00
+keys: R/S                      => ?Y2=35451.00
+xeq: SIZE
+keys: 012
+keys: XEQ ALPHA shift x≷y B S T G ALPHA   => ?BSTG
+keys: 4.8 ENTER 15.1 ENTER 1 A
+keys: 5.2 ENTER 11.5 ENTER 3 A
+keys: 3.8 ENTER 14.3 ENTER 1 A
+keys: 4.4 ENTER 13.6 ENTER 6 A
+keys: 4.1 ENTER 12.8 ENTER 2 A => 13.00
+keys: E                        => XBAR=4.52
+keys: R/S                      => YBAR=13.16
+keys: R/S                      => SX=0.45
+keys: R/S                      => SX.=0.43
+keys: R/S                      => SY=1.11
+keys: R/S                      => SY.=1.07
+keys: R/S                      => VX=9.93
+keys: R/S                      => VY=8.42
+keys: R/S                      => SXY=-0.31
+keys: R/S                      => SXY.=-0.28
+keys: R/S                      => GXY=-0.62
+keys: R/S                      => ?X=58.80
+keys: R/S                      => ?Y=171.10
+keys: R/S                      => ?XY=770.22
+keys: R/S                      => ?X2=268.38
+keys: R/S                      => ?Y2=2266.69

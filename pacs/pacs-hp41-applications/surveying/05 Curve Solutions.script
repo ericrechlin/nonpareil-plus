@@ -1,0 +1,26 @@
+model: 41cv
+module: SURVEY.MOD
+source: HP-41 Surveying Pac manual, pages 46-47 (PDF pages 50-51), examples 1 and 2
+xeq: SIZE
+keys: 005
+# --- Example 1: radius 100, arc length 150
+xeq: CURVE                     => R=?
+keys: 100 R/S                  => DELTA=?
+keys: R/S                      => L T C M E
+keys: 150 A                    => R=100.0000
+keys: R/S                      => D=57.1745
+keys: R/S                      => DELTA=85.5637
+keys: shift C                  => SEC=7,500.0000
+keys: R/S                      => SEG=2,512.5251
+keys: R/S                      => FIL=1,815.9646
+# --- Example 2: central angle 35 32 25, tangent 53, chord definition
+keys: shift A                  => R=?
+keys: shift E                  => D-CHD
+keys: R/S                      => R=?
+keys: R/S                      => D=?
+keys: R/S                      => DELTA=?
+keys: 35.3225 R/S              => L T C M E
+keys: 53 B                     => R=165.3717
+keys: R/S                      => D=35.1151
+keys: R/S                      => DELTA=35.3225
+keys: shift B                  => L=102.5792

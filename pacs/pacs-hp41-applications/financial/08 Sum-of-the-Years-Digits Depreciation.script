@@ -1,0 +1,16 @@
+model: 41cv
+module: FINANCE.MOD
+source: HP-41C Financial Decisions Pac manual (00041-90042 Rev. B), Sum-of-the-Years'-Digits Depreciation, page 39 (PDF page 43), the example
+xeq: SIZE
+keys: 015
+xeq: SOYD                      => CLR?
+keys: R/S                      => DEP AMT=?
+keys: 50000 R/S                => LIFE=?
+keys: 6 R/S                    => SAL=?
+keys: 8000 R/S                 => MONS YR1=?
+keys: 4 R/S                    => P1=?
+keys: 2 R/S                    => P2=?
+keys: 2 R/S                    => YR 2
+keys: R/S                      => DEP=11,333.33
+keys: R/S                      => RDV=26,666.67
+keys: R/S                      => RBV=34,666.67

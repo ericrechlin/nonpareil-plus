@@ -1,0 +1,29 @@
+model: 41cv
+module: GAMES.MOD
+module: 82143a.mod
+source: HP-41C Games Pac manual, pages 46-47 (PDF pages 50-51), example 3 (plot, with the printer)
+# The manual re-uses the dates of example 2 with the back arrow and three R/S; a new
+# calculator holds no previous dates, so the dates are keyed in. The plot rows are
+# graphics lines and are not checked. The three plots take several minutes of printer time, so
+# the script waits (wait: 900) before it checks that BIR=M.DDYYYY? has come back.
+# On the printer paper the manual shows BIRTHDATE: with a colon and X <UNITS= 1.> with a
+# down arrow, Y <UNITS= 1.> with a right arrow; the script's printer reading decodes the colon
+# as # and the arrows as f and r. KNOWN DIFFERENCE (see pacs/pacs-hp41-applications/README.md): the
+# three checks expect that reading; the program's characters are the manual's.
+xeq: SIZE
+keys: 026
+xeq: BIOR                      => BIR=M.DDYYYY?
+keys: 7.211950 R/S             => BIODATE?
+keys: 7.011980 R/S             => NO. OF DAYS?
+keys: 31 R/S                   => PLOT? Y/N
+keys: Y R/S
+print: BIOPLOT FROM 7/1/1980
+print: BIRTHDATE# 7/21/1950
+print: (graphics)
+print: PLOT OF BIOF
+print: X <UNITS= 1.> f
+print: Y <UNITS= 1.> r
+print: -1.10 1.10
+print: 0.00
+wait: 900
+keys:                          => BIR=M.DDYYYY?

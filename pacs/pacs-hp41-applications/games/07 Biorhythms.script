@@ -1,0 +1,35 @@
+model: 41cv
+module: GAMES.MOD
+source: HP-41C Games Pac manual, pages 45-46 (PDF pages 49-50), examples 1 and 2 (printer not attached)
+# BIRTHDATE: ... is shown for about a second before the date and is not checked.
+# Example 2 follows example 1 in one session; with no printer the PLOT? Y/N prompt
+# does not appear, so the manual's "N R/S" is skipped. The manual prints 9 R/S after
+# C R/S; the calculator needs a 10th to return to BIR=M.DDYYYY? (its last display row).
+# Example 1: Napoleon, born 8.151769, Waterloo 6.181815, 1 day
+xeq: SIZE
+keys: 026
+xeq: BIOR                      => BIR=M.DDYYYY?
+keys: 8.151769 R/S             => BIODATE?
+keys: 6.181815 R/S             => NO. OF DAYS?
+keys: 1 R/S                    => B:IO/C:RT/X:TR?
+keys: B R/S                    => 8/15/1769
+keys: R/S                      => 6/18/1815
+keys: R/S                      => PHY = -0.52
+keys: R/S                      => SEN = -0.43
+keys: R/S                      => COG = 0.87
+keys: R/S                      => BIR=M.DDYYYY?
+# Example 2: critical values for the month of Robert Noel's 30th birthday
+keys: 7.211950 R/S             => BIODATE?
+keys: 7.011980 R/S             => NO. OF DAYS?
+keys: 31 R/S                   => B:IO/C:RT/X:TR?
+keys: C R/S                    => 7/21/1950
+keys: R/S                      => PHY = 0 ON:
+keys: R/S                      => 7/11/1980
+keys: R/S                      => 7/22/1980
+keys: R/S                      => SEN = 0 ON:
+keys: R/S                      => 7/11/1980
+keys: R/S                      => 7/25/1980
+keys: R/S                      => COG = 0 ON:
+keys: R/S                      => 7/2/1980
+keys: R/S                      => 7/19/1980
+keys: R/S                      => BIR=M.DDYYYY?

@@ -1,0 +1,40 @@
+model: 41cv
+module: SURVEY.MOD
+source: HP-41 Surveying Pac manual, page 35-36 (PDF pages 39-40), example (open traverse)
+# Display conventions: the 12-position display shows the right-hand end of a longer prompt
+# ("N ADJ=291.4167" shows as "ADJ=291.4167"). The numbers are the manual's.
+xeq: SIZE
+keys: 016
+xeq: TRANSIT                   => DATA IN?
+keys: N R/S                    => N BEG=?
+keys: 200 R/S                  => E BEG=?
+keys: 800 R/S                  => N END=?
+keys: 352.2939 R/S             => E END=?
+keys: 988.2394 R/S             => OPEN?
+keys: Y R/S                    => N CORR=?
+keys: 352.1 R/S                => E CORR=?
+keys: 988.22 R/S               => N2=?
+keys: 291.475 R/S              => E2=?
+keys: 877.668 R/S              => N3=?
+keys: 215.3931 R/S             => E3=?
+keys: 921.8895 R/S             => N4=?
+keys: 262.4628 R/S             => E4=?
+keys: 1012.3096 R/S            => N5=?
+keys: 352.2939 R/S             => E5=?
+keys: 988.2394 R/S             => N6=?
+xeq: ADJUST                    => N2=?
+keys: 291.475 R/S              => E2=?
+keys: 877.668 R/S              => ADJ=291.4167
+keys: R/S                      => ADJ=877.6616
+keys: R/S                      => N3=?
+keys: 215.3931 R/S             => E3=?
+keys: 921.8895 R/S             => ADJ=215.2864
+keys: R/S                      => ADJ=921.8795
+keys: R/S                      => N4=?
+keys: 262.4628 R/S             => E4=?
+keys: 1012.3096 R/S            => ADJ=262.3261
+keys: R/S                      => ADJ=1,012.2922
+keys: R/S                      => N5=?
+keys: 352.2939 R/S             => E5=?
+keys: 988.2394 R/S             => ADJ=352.1000
+keys: R/S                      => ADJ=988.2200

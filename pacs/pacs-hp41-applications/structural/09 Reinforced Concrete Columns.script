@@ -1,0 +1,53 @@
+model: 41cv
+module: STRUCTURAL.MOD
+source: HP-41C Structural Analysis Pac manual, Reinforced Concrete Columns, pages 69-70 (PDF pages 73-74), examples 1 and 2
+# The manual says the e-input calculation is lengthy: the script waits before checking it.
+# Example 1 (page 69)
+xeq: SIZE
+keys: 026
+xeq: FIX
+keys: 2
+xeq: CONCOL                    => FY=?
+keys: 60000 R/S                => Fc=?
+keys: 4000 R/S                 => WIDTH=?
+keys: 16 R/S                   => THICKNESS=?
+keys: 20 R/S                   => DEPTH 1ST=?
+keys: 2.71 R/S                 => N-BARSETS=?
+keys: 5 R/S                    => AREAS 1..N=?
+keys: 3.12 R/S                 => AREAS 1..N=?
+keys: 3.12 R/S                 => AREAS 1..N=?
+keys: 3.12 R/S                 => AREAS 1..N=?
+keys: 3.12 R/S                 => AREAS 1..N=?
+keys: 3.12 R/S                 => PMAX=1,103.74
+keys: R/S                      => eb=12.74
+keys: R/S                      => Mb=4,194.49
+keys: R/S                      => Pb=329.34
+keys: R/S                      => e=?
+keys: 12 R/S
+wait: 240
+keys:                          => e=12.00
+keys: R/S                      => M=4,159.79
+keys: R/S                      => P=346.76
+keys: R/S                      => c=10.38
+# Example 2 (page 70). The manual prints the prompt AREAS 1N=? (its typesetting); the module shows AREAS 1..N=?, as in example 1.
+xeq: FIX
+keys: 2
+xeq: CONCOL                    => FY=?
+keys: 60000 R/S                => Fc=?
+keys: 5000 R/S                 => WIDTH=?
+keys: 20 R/S                   => THICKNESS=?
+keys: 20 R/S                   => DEPTH 1ST=?
+keys: 2.38 R/S                 => N-BARSETS=?
+keys: 2 R/S                    => AREAS 1..N=?
+keys: 3.16 R/S                 => AREAS 1..N=?
+keys: 3.16 R/S                 => PMAX=1,149.31
+keys: R/S                      => eb=9.95
+keys: R/S                      => Mb=4,844.29
+keys: R/S                      => Pb=486.98
+keys: R/S                      => e=?
+keys: 4 R/S
+wait: 240
+keys:                          => e=4.00
+keys: R/S                      => M=3,644.62
+keys: R/S                      => P=911.17
+keys: R/S                      => c=16.76

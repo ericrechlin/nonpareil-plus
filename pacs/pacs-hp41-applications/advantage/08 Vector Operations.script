@@ -1,0 +1,55 @@
+model: 41cv
+module: ADVANTAGE.MOD
+source: HP-41 Advantage Pac manual (00041-90546), Vector Operations (VC), pages 109-113 (PDF pages 112-115), examples 1 (triangle area with the Vector Calculator) and 2 (three loads along a 175 degree line, Alpha execution)
+# The angle glyph in the menu "DP CP (angle) M UV" shows as ? on the display.
+# Function names are keyed on the Alpha keyboard: V is the 4 key, S the 8 key, R the 7 key,
+# E the LN key, X the 6 key, Y the * key, D the LOG key, O the CHS key, T the 9 key,
+# and shift + gives the + sign.
+xeq: FIX
+keys: 4
+xeq: SIZE
+keys: 004
+xeq: VC                        => DP CP ? M UV
+keys: 2 ENTER                  => 2.0000
+keys: 2 CHS ENTER              => -2.0000
+keys: 3 CHS R/S                => DP CP ? M UV
+keys: 3 ENTER                  => 3.0000
+keys: 2 ENTER                  => 2.0000
+keys: 2 CHS                    => -2_
+keys: J                        => DP CP ? M UV
+keys: B                        => X=-10.0000
+keys: R/S                      => Y=5.0000
+keys: R/S                      => Z=-10.0000
+keys: J                        => DP CP ? M UV
+keys: D                        => M=15.0000
+keys: 2 /                      => 7.5000
+# Example 2: the User keyboard must be off (the manual's footnote: press USER)
+keys: USER
+xeq: SIZE
+keys: 010
+xeq: DEG
+keys: 0 ENTER                  => 0.0000
+keys: 62 ENTER                 => 62.0000
+keys: 185 shift 5              => 86.8522
+keys: x<>y                     => 163.3453
+keys: x<>y                     => 86.8522
+keys: XEQ ALPHA 4 LN ALPHA     => 86.8522
+keys: 0 ENTER                  => 0.0000
+keys: 143 ENTER                => 143.0000
+keys: 170 shift 5              => -135.7680
+keys: XEQ ALPHA 4 shift + ALPHA => -48.9158
+keys: 0 ENTER                  => 0.0000
+keys: 261 ENTER                => 261.0000
+keys: 100 shift 5              => -15.6434
+keys: 1 XEQ ALPHA 4 8 ALPHA    => -15.6434
+keys: XEQ ALPHA 4 shift + ALPHA => -64.5592
+keys: 0 ENTER                  => 0.0000
+keys: 175 ENTER                => 175.0000
+keys: 1 shift 5                => -0.9962
+keys: 2 XEQ ALPHA 4 8 ALPHA    => -0.9962
+keys: XEQ ALPHA LOG CHS 9 ALPHA => 78.8586
+keys: XEQ ALPHA 4 6 * ALPHA    => -64.5592
+keys: 1 XEQ ALPHA 4 7 ALPHA    => -15.6434
+keys: XEQ ALPHA 4 shift + ALPHA => -80.2027
+keys: 2 XEQ ALPHA 4 7 ALPHA    => -0.9962
+keys: XEQ ALPHA LOG CHS 9 ALPHA => 85.8342

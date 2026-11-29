@@ -1,0 +1,15 @@
+model: 41cv
+module: NAVIGATION.MOD
+source: HP-41 Navigation Pac manual, page 45 (PDF page 49), example
+# The manual's box says SIZE 011, but the program uses registers 14 and 15 (its
+# subroutine note names 7, 8, 14, 15): with SIZE 011 the module shows NONEXISTENT
+# after LO2, so SIZE 016 is set. LOI=? and LI=30:06:22N agree with the manual (the
+# 12-character display shows its prompts as the manual prints them).
+xeq: SIZE
+keys: 016
+xeq: LOTOL                     => L1=0:00:00N?
+keys: 33.3107 R/S              => LO1=0:00:00W?
+keys: 118.3832 R/S             => L2=0:00:00N?
+keys: 21.16 R/S                => LO2=0:00:00W?
+keys: 157.4442 R/S             => LOI=?
+keys: 135 R/S                  => LI=30:06:22N

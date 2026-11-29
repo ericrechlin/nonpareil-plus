@@ -1,0 +1,37 @@
+model: 41cv
+module: ADVANTAGE.MOD
+source: HP-41 Advantage Pac manual (00041-90546), Numerical Integration (INTEG), pages 82-84 (PDF pages 84-86), examples 1 (J0(1)) and 2 (display format and uncertainty)
+# The display shows the superscript T of LBL^T as ?. The manual's "00 REG nnn" lines
+# (free program registers) are not printed here.
+xeq: FIX
+keys: 4
+keys: PRGM shift RCL . .
+keys: shift STO
+keys: ALPHA TAN shift 0 shift 1 ALPHA => 01 LBL?J01
+keys: SIN                      => 02 SIN
+keys: COS                      => 03 COS
+keys: shift EEX                => 04 RTN
+keys: shift RCL . .
+keys: PRGM
+keys: ALPHA TAN shift 0 shift 1 ALPHA
+keys: 0 ENTER
+xeq: PI                        => 3.1416
+xeq: RAD                       => 3.1416
+xeq: INTEG                     => 2.4040
+xeq: PI                        => 3.1416
+keys: /                        => 0.7652
+# Example 2
+xeq: SCI
+keys: 2
+keys: 0 ENTER
+xeq: PI                        => 3.14 00
+xeq: INTEG                     => 2.40 00
+keys: x<>y                     => 1.57 -03
+xeq: SCI
+keys: 4                        => 1.5708 -03
+keys: RDN RDN                  => 3.1416 00
+# The four-digit integral takes longer than a check waits (30 s), so it waits first.
+xeq: INTEG
+wait: 120
+keys:                          => 2.4039 00
+keys: x<>y                     => 1.5708 -05

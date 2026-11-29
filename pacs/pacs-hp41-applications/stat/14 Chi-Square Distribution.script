@@ -1,0 +1,15 @@
+model: 41cv
+module: STAT.MOD
+source: HP-41C Stat Pac manual (00041-90030 Rev. E), Chi-Square Distribution, page 72 (PDF page 74), examples 1 and 2
+# The display shows the Greek capital sigma as ?.
+xeq: SIZE
+keys: 007
+keys: XEQ ALPHA shift x≷y C H I S Q D ALPHA   => ?CHISQD
+keys: 20 A                     => 362880.00
+keys: 9.6 C                    => F=0.02
+keys: 9.6 E                    => P=0.03
+keys: 15 E                     => P=0.22
+keys: 15 C                     => F=0.06
+keys: 3 A                      => 0.89
+keys: 7.82 C                   => F=0.02
+keys: 7.82 E                   => P=0.95

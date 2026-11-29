@@ -1,0 +1,50 @@
+model: 41cv
+module: PETROLEUM.MOD
+source: HP-41C Petroleum Fluids Pac manual (00041-90288 Rev. C), Total Isothermal Compressibility, pages 116-121 (PDF pages 118-123), examples 1 and 2
+# KNOWN DIFFERENCE: the module's prompt is Pb= where the manual prints PBP=.
+xeq: SIZE
+keys: 026
+xeq: ENG
+keys: 4
+xeq: CT
+keys: Y R/S                    => Tc=?
+keys: 429 R/S                  => Pc=?
+keys: 664 R/S                  => STD T=?
+keys: 60 R/S                   => STD P=?
+keys: 14.65 R/S                => SEP T=?
+keys: 100 R/S                  => SEP P=?
+keys: 125 R/S                  => OIL G=?
+keys: 39.8 R/S                 => GAS G=?
+keys: .83 R/S                  => %NACL=?
+keys: R/S                      => PPM=?
+keys: 10000 R/S                => %POR=?
+keys: 22 R/S                   => T=?
+keys: 155 R/S                  => RSI=?
+keys: 460 R/S                  => %SO=?
+keys: 53 R/S                   => %SW=?
+# KNOWN DIFFERENCE (12-character display): the manual prints %SG=12.0000E0, the display shows %SG=12.000E0.
+keys: 35 R/S                   => %SG=12.000E0
+keys: R/S                      => GS=837.29E-3
+keys: R/S                      => Pb=1.6415E3
+keys: R/S                      => P=?
+keys: 1000 R/S
+keys:                          => RSb=255.42E0
+keys: R/S                      => CTb=433.73E-6
+keys: R/S                      => %SO=?
+keys: 65 R/S                   => %SW=?
+keys: R/S                      => %SG=0.0000E0
+keys: R/S                      => P=?
+keys: 2000 R/S
+keys:                          => CT=14.532E-6
+xeq: STDTP                     => STD T=?
+keys: R/S                      => STD P=?
+keys: 15.025 R/S               => 15.025 00
+xeq: P                         => P=?
+keys: R/S                      => 2.0000 03
+xeq: CCT                       => 14.532 -06
+xeq: P                         => P=?
+keys: 1000 R/S                 => 1.0000 03
+keys: XEQ ALPHA C C T shift B ALPHA => 367.66 -06
+keys: R↓                       => 255.42 00
+xeq: FIX
+keys: 4                        => 255.4189

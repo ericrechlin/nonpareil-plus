@@ -1,0 +1,17 @@
+model: 41cv
+module: CLINICAL.MOD
+source: HP-41C Clinical Lab and Nuclear Medicine Pac manual, t Distribution, page 68 (PDF page 72), examples 1 and 2
+# The manual prints F, P and I with an angle-bracket glyph (e.g. F<x>=0.111); the display shows F<X>=0.111.
+xeq: SIZE
+keys: 015
+xeq: TDIST                     => DF=?
+keys: 9 R/S                    => X=?
+keys: 1.6 R/S                  => I F P
+keys: shift B                  => F<X>=0.111
+keys: 1.6 R/S                  => I F P
+keys: shift C                  => P<X>=0.928
+# Example 2
+keys: E                        => DF=?
+keys: 11 R/S                   => X=?
+keys: 1.83 R/S                 => I F P
+keys: shift A                  => I<X>=0.906

@@ -1,0 +1,120 @@
+model: 41cv
+module: STRESS.MOD
+source: HP-41C Stress Analysis Pac manual, pages 12-17 (PDF pages 14-19), examples 1 to 4
+# The display is 12 characters wide: the manual's ORIGINAL AXIS, PRINCIPAL AXIS and CENTROID AXIS
+# show here as their last 12 characters, and the angle symbol (the manual's A with a bar) shows as ?.
+# The manual's first PRINCIPAL AXIS list prints IX=31.25 (the E0 cut off); the module shows IX=31.25E0
+# (known difference, formatting only). Page 14 and 15 show the display in a printer-like font.
+xeq: SIZE
+keys: 017
+xeq: SECTION                   => X0=?
+keys: 0 R/S                    => Y0=?
+keys: 0 R/S                    => X1=?
+keys: 0 R/S                    => Y1=?
+keys: 5 R/S                    => X2=?
+keys: 3 R/S                    => Y2=?
+keys: 5 R/S                    => X3=?
+keys: 3 R/S                    => Y3=?
+keys: 0 R/S                    => X4=?
+keys: 0 R/S                    => Y4=?
+keys: 0 R/S                    => X5=?
+keys: B                        => RIGINAL AXIS
+keys: R/S                      => IX=125.0E0
+keys: R/S                      => IY=45.00E0
+keys: R/S                      => IXY=56.25E0
+keys: D                        => INCIPAL AXIS
+keys: R/S                      => IX=31.25E0
+keys: R/S                      => IY=11.25E0
+keys: R/S                      => IXY=0.000E0
+keys: R/S                      => ?=0.000E0
+keys: C                        => ENTROID AXIS
+keys: R/S                      => IX=31.25E0
+keys: R/S                      => IY=11.25E0
+keys: R/S                      => IXY=0.000E0
+# Example 2 (page 14-15)
+xeq: SECTION                   => X0=?
+keys: 0 R/S
+keys: 0 R/S
+keys: 0 R/S
+keys: 14 R/S
+keys: 16 R/S
+keys: 14 R/S
+keys: 16 R/S
+keys: 13 R/S
+keys: 1 R/S
+keys: 13 R/S
+keys: 1 R/S
+keys: 2 R/S
+keys: 11 R/S
+keys: 2 R/S
+keys: 11 R/S
+keys: 0 R/S
+keys: 0 R/S
+keys: 0 R/S                    => X9=?
+keys: A                        => CENTROID
+keys: R/S                      => X=5.194E0
+keys: R/S                      => Y=6.541E0
+keys: R/S                      => AREA=49.00E0
+keys: B                        => RIGINAL AXIS
+keys: R/S                      => IX=3.676E3
+keys: R/S                      => IY=2.256E3
+keys: R/S                      => IXY=1.890E3
+keys: C                        => ENTROID AXIS
+keys: R/S                      => IX=1.580E3
+keys: R/S                      => IY=934.5E0
+keys: R/S                      => IXY=225.6E0
+keys: D                        => INCIPAL AXIS
+keys: R/S                      => IX=1.651E3
+keys: R/S                      => IY=863.5E0
+keys: R/S                      => IXY=0.000E0
+keys: R/S                      => ?=-17.48E0
+# Example 3 (page 16)
+xeq: SECTION                   => X0=?
+keys: 3 R/S
+keys: 1 R/S
+keys: 3 R/S
+keys: 7 R/S
+keys: 14 R/S
+keys: 7 R/S
+keys: 3 R/S
+keys: 1 R/S                    => X4=?
+keys: shift B                  => X0=?
+keys: 4 R/S
+keys: 4 R/S
+keys: 9 R/S
+keys: 6 R/S
+keys: 4 R/S
+keys: 6 R/S
+keys: 4 R/S
+keys: 4 R/S                    => X4=?
+keys: A                        => CENTROID
+keys: R/S                      => X=6.845E0
+keys: R/S                      => Y=4.940E0
+keys: R/S                      => AREA=28.00E0
+# Example 4 (page 17): the hole is deleted as a circle of diameter -.5 at (.4, .6)
+xeq: SECTION                   => X0=?
+keys: 0 R/S
+keys: 0 R/S
+keys: 0 R/S
+keys: 2 R/S
+keys: 5 R/S
+keys: 2 R/S
+keys: 5 R/S
+keys: 1.4 R/S
+keys: .8 R/S
+keys: 1.4 R/S
+keys: .8 R/S
+keys: 0 R/S
+keys: 0 R/S
+keys: 0 R/S                    => X7=?
+keys: .4 ENTER
+keys: .6 ENTER
+keys: .5 CHS
+keys: shift C                  => 0.000 00
+keys: .4 ENTER
+keys: .6 ENTER
+keys: 0 x≷y                    => YOUR AXIS
+keys: R/S                      => IX=3.911E0
+keys: R/S                      => IY=19.54E0
+keys: R/S                      => IXY=6.930E0
+keys: R/S                      => J=23.45E0

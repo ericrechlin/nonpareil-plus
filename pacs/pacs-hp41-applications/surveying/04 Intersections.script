@@ -1,0 +1,40 @@
+model: 41cv
+module: SURVEY.MOD
+source: HP-41 Surveying Pac manual, pages 41-42 (PDF pages 45-46), examples 1 and 2
+# Display: the 12-position display shows the right-hand end of a longer text ("DIST1-2=353.5534" shows as "1-2=353.5534").
+xeq: SIZE
+keys: 015
+# --- Example 1: bearing-bearing intersection
+xeq: INTER                     => BB BD DD OFS
+keys: A                        => N1=?
+keys: 350 R/S                  => E1=?
+keys: 250 R/S                  => N2=?
+keys: 400 R/S                  => E2=?
+keys: 600 R/S                  => BRG1=?
+keys: 45.455 R/S               => QD=?
+keys: 1 R/S                    => BRG2=?
+keys: 25.303 R/S               => QD=?
+keys: 4 R/S                    => N 45.4550 E
+keys: R/S                      => IST1=356.2783
+keys: R/S                      => N 25.3030 W
+keys: R/S                      => IST2=219.9897
+keys: R/S                      => N3=598.5457
+keys: R/S                      => E3=505.2631
+keys: R/S R/S                  => N 81.5212 E
+keys: R/S                      => T1-2=353.5534
+# --- Example 2: offset
+keys: E                        => BB BD DD OFS
+keys: D                        => N1=?
+keys: 150 R/S                  => E1=?
+keys: 320 R/S                  => N2=?
+keys: 350 R/S                  => E2=?
+keys: 1420 R/S                 => BRG1=?
+keys: 53.0748 R/S              => QD=?
+keys: 1 R/S                    => N 53.0748 E
+keys: R/S                      => IST1=999.9991
+keys: R/S                      => N 36.5212 W
+keys: R/S                      => IST2=500.0018
+keys: R/S                      => N3=750.0009
+keys: R/S                      => E3=1,119.9982
+keys: R/S R/S                  => N 79.4143 E
+keys: R/S                      => 1-2=1,118.0340

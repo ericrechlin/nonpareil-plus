@@ -1,0 +1,15 @@
+model: 41cv
+module: FINANCE.MOD
+source: HP-41C Financial Decisions Pac manual (00041-90042 Rev. B), Days Between Dates, pages 44-45 (PDF pages 48-49), example 1 (365 day year, then 360 day year)
+xeq: SIZE
+keys: 018
+xeq: DAYS                      => CLR?
+keys: R/S                      => DATE1=?
+keys: 5.011975 R/S             => DATE2=?
+keys: 11.121980 R/S            => 365?
+keys: R/S                      => DAYS=2022
+xeq: DAYS                      => CLR?
+keys: N R/S                    => TE1=5.011975?
+keys: R/S                      => E2=11.121980?
+keys: R/S                      => 365?
+keys: N R/S                    => DAYS=1991

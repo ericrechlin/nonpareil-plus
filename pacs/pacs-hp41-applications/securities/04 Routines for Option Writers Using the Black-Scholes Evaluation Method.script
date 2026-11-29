@@ -1,0 +1,20 @@
+model: 41cv
+module: SECURITIES.MOD
+source: HP-41C Securities Pac manual (00041-90129), Routines for Option Writers Using the Black-Scholes Evaluation Model, pages 24-25 (PDF pages 28-29), the example
+xeq: SIZE
+keys: 015
+xeq: OPTION                    => PRC=?
+keys: 118.25 R/S               => STRK=?
+keys: 120 R/S                  => INT=?
+keys: 6 R/S                    => DIV=?
+keys: 1.5 R/S                  => DAYS=?
+keys: 35 R/S                   => VOL=?
+keys: .28 R/S                  => VAL=3.60
+keys: R/S                      => HR=0.48
+keys: R/S                      => SHS=200.00
+keys: R/S                      => MYOI=8.83
+keys: R/S                      => CFYLD=6.09
+keys: R/S                      => %RTN=63.47
+keys: R/S                      => LO=128.95
+keys: R/S                      => MAX=120.00
+keys: R/S                      => HI=111.05

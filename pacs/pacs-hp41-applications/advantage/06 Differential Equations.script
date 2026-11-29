@@ -1,0 +1,77 @@
+model: 41cv
+module: ADVANTAGE.MOD
+source: HP-41 Advantage Pac manual (00041-90546), Differential Equations (DIFEQ), pages 90-92 (PDF pages 92-94), examples 1 (first order, function FX) and 2 (second order, function DIF)
+# At NAME? the program waits with ALPHA on, so the function label is typed with the
+# Alpha keys only (F is the x<>y key, X the 6 key; D is LOG, I is COS).
+# The display shows the superscript T of LBL^T as ?.
+xeq: FIX
+keys: 4
+xeq: SIZE
+keys: 011
+keys: PRGM
+keys: shift RCL . .
+keys: shift STO
+alpha: FX                      => 01 LBL?FX
+xeq: RAD                       => 02 RAD
+keys: STO 08                   => 03 STO 08
+keys: x<>y                     => 04 X<>Y
+keys: STO 09                   => 05 STO 09
+keys: x<>y                     => 06 X<>Y
+keys: shift 6                  => 07 R-P
+keys: LN                       => 08 LN
+keys: STO 10                   => 09 STO 10
+keys: RDN                      => 10 RDN
+keys: RCL 08                   => 11 RCL 08
+keys: SIN                      => 12 SIN
+keys: +                        => 13 +
+keys: RCL 09                   => 14 RCL 09
+keys: RCL 10                   => 15 RCL 10
+keys: -                        => 16 -
+keys: /                        => 17 /
+xeq: DEG                       => 18 DEG
+keys: shift EEX                => 19 RTN
+keys: PRGM
+xeq: DIFEQ                     => NAME?
+keys: x<>y 6 R/S               => ORDER=?
+keys: 1 R/S                    => STEP SIZE=?
+keys: .5 R/S                   => X0=?
+keys: 1 R/S                    => Y0=?
+keys: 1 R/S                    => 1.5000
+keys: R/S                      => 2.0553
+keys: R/S                      => 2.0000
+keys: R/S                      => 2.7780
+keys: R/S                      => 2.5000
+keys: R/S                      => 3.2781
+# Example 2: (1 - x^2) y'' + x y = x, x0 = y0 = y0' = 0, h = 0.1
+keys: PRGM
+keys: shift RCL . .
+keys: shift STO
+alpha: DIF                     => 01 LBL?DIF
+keys: STO 08                   => 02 STO 08
+keys: RDN                      => 03 RDN
+keys: RDN                      => 04 RDN
+keys: 1                        => 05 1_
+keys: -                        => 06 -
+keys: RCL 08                   => 07 RCL 08
+keys: *                        => 08 *
+keys: shift .                  => 09 LASTX
+keys: shift √x                 => 10 X?2
+keys: 1                        => 11 1_
+keys: -                        => 12 -
+keys: /                        => 13 /
+keys: shift EEX                => 14 RTN
+keys: PRGM
+xeq: DIFEQ                     => NAME?
+keys: LOG COS x<>y R/S         => ORDER=?
+keys: 2 R/S                    => STEP SIZE=?
+keys: .1 R/S                   => X0=?
+keys: 0 R/S                    => Y0=?
+keys: 0 R/S                    => Y0.=?
+keys: 0 R/S                    => 0.1000
+keys: R/S                      => 0.0002
+keys: R/S                      => 0.2000
+keys: R/S                      => 0.0013
+keys: R/S                      => 0.3000
+keys: R/S                      => 0.0046
+keys: R/S                      => 0.4000
+keys: R/S                      => 0.0109

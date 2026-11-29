@@ -1,0 +1,70 @@
+model: 41cv
+module: MATH.MOD
+source: HP-41 Math Pac manual, pages 31-33 (PDF pages 33-35), examples 1 and 2
+# The display is 12 characters wide: FUNCTION NAME? shows as NCTION NAME?.
+# Example 1: y' = (sin x + atan(y/x)) / (y - ln(sqrt(x^2 + y^2))), f(x,y) at LBL FX
+xeq: SIZE
+keys: 011
+keys: shift RCL . .
+keys: PRGM
+keys: shift STO
+alpha: FX
+xeq: RAD
+keys: STO 08
+keys: x<>y
+keys: STO 09
+keys: x<>y
+keys: shift 6
+keys: LN
+keys: STO 10
+keys: R↓
+keys: RCL 08
+keys: SIN
+keys: +
+keys: RCL 09
+keys: RCL 10
+keys: -
+keys: ÷
+xeq: DEG
+keys: shift EEX
+keys: PRGM
+xeq: DIFEQ                     => NCTION NAME?
+keys: F X R/S                  => ORDER=?
+keys: 1 R/S                    => STEP SIZE=?
+keys: .5 R/S                   => X0=?
+keys: 1 R/S                    => Y0=?
+keys: 1 R/S                    => 1.5000
+keys: R/S                      => 2.0553
+keys: R/S                      => 2.0000
+keys: R/S                      => 2.7780
+keys: R/S                      => 2.5000
+keys: R/S                      => 3.2781
+# The prime of Y0' shows as a point (Y0.=?), as the manual prints it.
+# Example 2: (1 - x^2) y'' + x y' = x, x0 = y0 = y0' = 0, h = 0.1, f(x,y,y') at LBL DIF
+keys: shift RCL . .
+keys: PRGM
+keys: shift STO
+alpha: DIF
+keys: STO 08
+keys: R↓ R↓
+keys: 1 -
+keys: RCL 08
+keys: *
+keys: shift .
+keys: shift √x
+keys: 1 - ÷
+keys: PRGM
+xeq: DIFEQ                     => NCTION NAME?
+keys: D I F R/S                => ORDER=?
+keys: 2 R/S                    => STEP SIZE=?
+keys: .1 R/S                   => X0=?
+keys: 0 R/S                    => Y0=?
+keys: 0 R/S                    => Y0.=?
+keys: 0 R/S                    => 0.1000
+keys: R/S                      => 0.0002
+keys: R/S                      => 0.2000
+keys: R/S                      => 0.0013
+keys: R/S                      => 0.3000
+keys: R/S                      => 0.0046
+keys: R/S                      => 0.4000
+keys: R/S                      => 0.0109

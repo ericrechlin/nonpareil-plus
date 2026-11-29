@@ -1,0 +1,63 @@
+model: 41cv
+module: PETROLEUM.MOD
+source: HP-41C Petroleum Fluids Pac manual (00041-90288 Rev. C), Oil Isothermal Compressibility, pages 60-66 (PDF pages 62-68), examples 1, 2 and 3
+xeq: SIZE
+keys: 026
+xeq: SF
+keys: 09
+xeq: ENG
+keys: 4
+xeq: CO                        => Tc=?
+keys: 240 ALPHA                => K
+keys: R/S                      => Pc=?
+keys: 4580 ALPHA               => KPA
+keys: R/S                      => STD T=?
+keys: 15.6 ALPHA               => C
+keys: R/S                      => STD P=?
+keys: 1 ALPHA                  => KPA
+keys: A T M R/S                => SEP T=?
+keys: 38 R/S                   => SEP P=?
+keys: 860 R/S                  => OIL G=?
+keys: 39.8 ALPHA               => KG/M3
+keys: A P I R/S                => GAS G=?
+keys: .83 R/S                  => GS=837.14E-3
+keys: R/S                      => T=?
+keys: 68 R/S                   => RSI=?
+keys: 82 ALPHA                 => SCM/M3
+# KNOWN DIFFERENCE: the manual prints PBP=11.332E3; the module's label and prompt are Pb (and
+# CPb for the subroutine), see the Known differences table. The value agrees.
+keys: R/S                      => Pb=11.332E3
+keys: R/S                      => P=?
+keys: 70 ALPHA                 => KPA
+keys: A T M R/S                => RSb=47.019E0
+keys: R/S                      => COb=75.187E-6
+keys: R/S                      => P=?
+keys: 140 ALPHA                => KPA
+keys: A T M R/S                => CO=2.1453E-6
+keys: R/S                      => P=?
+xeq: SF
+keys: 10
+keys: R/S                      => CO, 1/KPA?
+keys: shift 1 shift / P S I R/S => CO=14.791E-6
+keys: 2.1453 EEX CHS 6         => 2.1453 -6_
+keys: ALPHA shift 1 shift / K P A shift - shift 1 shift / P S I ALPHA => 2.1453 -06
+xeq: CON                       => 14.791 -06
+xeq: RSI                       => RSI=?
+keys: 72 R/S                   => 405.03 00
+# The manual names the subroutine CPBP; the module's label is CPb.
+keys: XEQ ALPHA C P shift B ALPHA => 1.4730 03
+keys: ALPHA P S I shift - A T M ALPHA => 1.4730 03
+xeq: CON                       => 100.23 00
+xeq: CCO                       => 13.424 -06
+xeq: P                         => P=?
+keys: 70 ALPHA                 => KPA
+keys: A T M R/S                => 1.0287 03
+keys: XEQ ALPHA C C O shift B ALPHA                      => 518.40 -06
+keys: R↓                       => 264.50 00
+xeq: CF
+keys: 09
+xeq: CF
+keys: 10
+xeq: FIX
+keys: 4                        => 264.5003
+xeq: CGS                       => 0.8371

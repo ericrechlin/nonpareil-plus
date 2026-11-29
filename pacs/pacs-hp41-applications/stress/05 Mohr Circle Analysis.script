@@ -1,0 +1,19 @@
+model: 41cv
+module: STRESS.MOD
+source: HP-41C Stress Analysis Pac manual, pages 46-47 (PDF pages 48-49), example
+# The angle symbol (the manual's delta with a bar) shows as ?.
+# TAUMAX=15.52E3 shows as its last 12 characters, AUMAX=15.52E3.
+xeq: ENG
+keys: 3
+xeq: SIZE
+keys: 010
+xeq: MOHR                      => SX=?
+keys: 25000 R/S                => SY=?
+keys: 5000 CHS R/S             => SHEAR=?
+keys: 4000 R/S                 => S1=25.52E3
+keys: R/S                      => S2=-5.524E3
+keys: R/S                      => AUMAX=15.52E3
+keys: R/S                      => ?=-7.466E0
+keys: R/S                      => ARB ?=?
+keys: 7.466 CHS ENTER 45 + R/S => TAU=15.52E3
+keys: R/S                      => S=10.00E3

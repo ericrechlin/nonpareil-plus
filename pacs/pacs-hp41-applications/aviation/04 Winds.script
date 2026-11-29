@@ -1,0 +1,21 @@
+model: 41cv
+module: AVIATION.MOD
+source: HP-41C Aviation Pac manual, Winds (In-Flight Winds and Headwinds and Crosswinds), page 23 (PDF page 27), examples 1 and 2
+# Display difference: after HCW, 280 R/S the page prints WIND=273.032, the display shows
+# the prompt WIND=273.032? (the check uses what is shown).
+# The manual's displays that depend on previous program execution (VAR=0?,
+# VAR=8?) are not checked.
+xeq: SIZE
+keys: 040
+xeq: IFW                       => VAR=0?
+keys: 7.5 R/S                  => TAS=0?
+keys: 110 R/S                  => MC=000?
+keys: 150 R/S                  => T AT WP1=?
+keys: 3.0520 R/S               => D TO WP2=?
+keys: 70 R/S                   => T AT WP2=?
+keys: 3.4020 R/S               => STEERING=?
+keys: 165 R/S                  => WIND=273.032
+xeq: HCW                       => VAR=8?
+keys: 0 R/S                    => HDG=?
+keys: 280 R/S                  => WIND=273.032?
+keys: 240.025 R/S              => HW=19 LCW=16

@@ -1,0 +1,37 @@
+model: 41cv
+module: THERMAL.MOD
+source: HP-41C Thermal and Transport Science Pac manual, pages 32-33 (PDF pages 34-35), examples 1 and 2
+# The sigma of the sum-of-fitting-coefficients prompt shows as ? on the display. Unit strings are keyed in ALPHA:
+# digits as shift <digit>, "/" as shift /.
+xeq: ENG
+keys: 3
+xeq: SIZE
+keys: 018
+# Example 1: heat exchanger tubes, pressure loss, no unit management
+xeq: FLOW                      => UNT CNV? Y/N
+keys: N R/S                    => VIS=?
+keys: 9.3 EEX CHS 4 R/S        => DEN=?
+keys: 1000 R/S                 => IRREG=?
+keys: 3 EEX CHS 4 R/S          => L=?
+keys: 60 R/S                   => D=?
+keys: 2.54 EEX CHS 2 R/S       => ?K=?
+keys: 16 R/S                   => P V Q
+keys: C                        => Q=?
+keys: 1.545 EEX CHS 3 R/S      => P=521.6E3
+# Example 2: water tank, unit management and the H2O routine (the manual prints H20 and FTH20 with a zero; the letter O is meant, and is what the module has)
+xeq: FIX
+keys: 2
+keys: XEQ ALPHA H shift 2 O ALPHA => IRREG=?
+keys: 3.33 EEX CHS 6 R/S       => UNITS IRREG?
+keys: F T R/S                  => L=?
+keys: 250 R/S                  => UNITS L?
+keys: F T R/S                  => D=?
+keys: 3 R/S                    => UNITS D?
+keys: I N R/S                  => ?K=?
+keys: 2.25 R/S                 => P V Q
+keys: A                        => P=?
+keys: 78 R/S                   => UNITS P?
+keys: F T H shift 2 O R/S => UNITS V?
+keys: F T shift / S R/S        => V=17.71 FT/S
+keys: R/S                      => UNITS Q?
+keys: F T shift 3 shift / S R/S => Q=0.87 FT3/S

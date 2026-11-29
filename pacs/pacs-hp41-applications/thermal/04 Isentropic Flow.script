@@ -1,0 +1,30 @@
+model: 41cv
+module: THERMAL.MOD
+source: HP-41C Thermal and Transport Science Pac manual, pages 26-27 (PDF pages 28-29), examples 1 and 2
+xeq: FIX
+keys: 4
+xeq: SIZE
+keys: 008
+# Example 1: Mach 0.93, k = 1.38
+xeq: ISNFLOW                   => K=?
+keys: 1.38 R/S                 => M T P D A,a
+keys: A                        => M=?
+keys: .93 R/S                  => M=0.9300
+keys: R/S                      => T/T0=0.8589
+keys: R/S                      => P/P0=0.5755
+keys: R/S                      => D/D0=0.6701
+keys: R/S                      => a/a*=1.0043
+keys: R/S                      => M T P D A,a
+keys: .8589 ENTER 288 *        => 247.3632
+keys: 273 -                    => -25.6368
+keys: .5755 ENTER 700 *        => 402.8500
+# Example 2: A/A* = 1.60, k = 1.74
+xeq: ISNFLOW                   => K=?
+keys: 1.74 R/S                 => M T P D A,a
+keys: E                        => A/A*=?
+keys: 1.6 R/S                  => M=2.1054
+keys: R/S                      => T/T0=0.3788
+keys: R/S                      => P/P0=0.1020
+keys: R/S                      => D/D0=0.2693
+keys: R/S                      => A/A*=1.6000
+keys: R/S                      => M T P D A,a

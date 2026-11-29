@@ -1,0 +1,10 @@
+model: 41cv
+module: PETROLEUM.MOD
+source: HP-41C Petroleum Fluids Pac manual (00041-90288 Rev. C), Rock Compressibility, pages 112-114 (PDF pages 114-116), examples 1 and 2
+xeq: SIZE
+keys: 019
+xeq: CFR                       => %POR=?
+keys: 20 R/S                   => CFR=3.6468E-6
+xeq: %POR                      => %POR=?
+keys: 14 R/S                   => 14.0000
+xeq: CCFR                      => 4.2286 -06

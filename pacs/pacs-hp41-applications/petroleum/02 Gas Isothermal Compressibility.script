@@ -1,0 +1,28 @@
+model: 41cv
+module: PETROLEUM.MOD
+source: HP-41C Petroleum Fluids Pac manual (00041-90288 Rev. C), Gas Isothermal Compressibility, pages 30-33 (PDF pages 32-35), examples 1, 2 and 3
+xeq: SIZE
+keys: 018
+xeq: SF
+keys: 10
+keys: XEQ ALPHA C G ALPHA      => Tc=?
+keys: 383 R/S                  => Pc=?
+keys: 39.1 ALPHA               => PSI
+keys: A T M R/S                => T=?
+keys: 153 R/S                  => P=?
+keys: 335 ALPHA                => PSI
+keys: A T M R/S                => CG, 1/PSI?
+keys: shift 1 shift / K P A R/S            => CG=1.4460E-5
+xeq: CF
+keys: 10
+keys: XEQ ALPHA I T shift C P shift C ALPHA => Tc=?
+keys: R/S                      => Pc=?
+keys: 361.5 R/S                => 361.5000
+keys: 1.7 ENTER 2.8
+keys: XEQ ALPHA C C G ALPHA    => 0.0010
+keys: 1.5 ENTER 5
+keys: XEQ ALPHA C C R ALPHA    => 0.1459
+keys: R↓                       => 1.5000
+keys: R↓                       => 0.0000
+keys: R↓                       => 0.0000
+keys: shift .                  => 5.0000

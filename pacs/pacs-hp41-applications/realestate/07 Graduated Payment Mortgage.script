@@ -1,0 +1,24 @@
+model: 41cv
+module: REAL-ESTATE.MOD
+source: HP-41C Real Estate Pac manual, Graduated Payment Mortgage, page 47 (PDF page 51), example 1
+# The display holds 12 characters: BALn=-45,709.21 shows as ALn=-45,709.21.
+xeq: SIZE
+keys: 022
+xeq: GPMT                      => TERM=?
+keys: 30 R/S                   => INTEREST%=?
+keys: 11.25 R/S                => LOAN=?
+keys: 45000 R/S                => NO. PMT/YR=?
+keys: 12 R/S                   => % INCR=?
+keys: 5 R/S                    => YRS GRAD=?
+keys: 5 R/S                    => PMT1=-365.76
+keys: R/S                      => AL1=-45,709.21
+keys: R/S                      => PMT2=-384.05
+keys: R/S                      => AL2=-46,271.29
+keys: R/S                      => PMT3=-403.25
+keys: R/S                      => AL3=-46,657.31
+keys: R/S                      => PMT4=-423.41
+keys: R/S                      => AL4=-46,834.28
+keys: R/S                      => PMT5=-444.58
+keys: R/S                      => AL5=-46,764.66
+keys: R/S                      => PMT6=-466.81
+keys: R/S                      => AL6=-46,405.84

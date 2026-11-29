@@ -1,0 +1,76 @@
+model: 41cv
+module: MACHINE.MOD
+source: HP-41 Machine Design Pac manual, pages 53-55 (PDF pages 57-59), examples 1 and 2
+xeq: SIZE
+keys: 016
+# Example 1: f(t) = t^3 + 7t^2 - 14t + 40, keyed into program memory first
+keys: PRGM
+keys: shift RCL . .
+keys: shift STO
+alpha: FT
+keys: ENTER ENTER ENTER
+keys: 7 + * 14 - * 40 +
+keys: PRGM
+xeq: FIX
+keys: 2
+xeq: MOTION                    => M=?
+keys: 5 R/S                    => C=?
+keys: 2 R/S                    => K=?
+keys: 12 R/S                   => OMEGA=1.54
+keys: R/S                      => T INC=?
+keys: 0.05 R/S                 => END T=?
+keys: .25 R/S                  => CAL/T=?
+keys: 1 R/S                    => X0=?
+keys: 20 R/S                   => X.0=?
+keys: 0 R/S                    => FNC NAME?
+keys: F T R/S                  => T=0.00
+keys: R/S                      => X=20.00
+keys: R/S                      => X.=0.00
+keys: R/S                      => X:=-40.00
+keys: R/S                      => T=0.05
+keys: R/S                      => X=19.95
+keys: R/S                      => X.=-1.98
+keys: R/S                      => X:=-39.22
+keys: R/S                      => T=0.10
+keys: R/S                      => X=19.80
+keys: R/S                      => X.=-3.92
+keys: R/S                      => X:=-38.22
+keys: R/S                      => T=0.15
+keys: R/S                      => X=19.56
+keys: R/S                      => X.=-5.81
+keys: R/S                      => X:=-37.00
+keys: R/S                      => T=0.20
+keys: R/S                      => X=19.22
+keys: R/S                      => X.=-7.62
+keys: R/S                      => X:=-35.58
+keys: R/S                      => T=0.25
+keys: R/S                      => X=18.80
+keys: R/S                      => X.=-9.36
+keys: R/S                      => X:=-33.97
+# Example 2: 20 g mass, k = 1960, c = 50, no external force (a function ZERO must still be supplied)
+xeq: FIX
+keys: 2
+keys: PRGM
+keys: shift RCL . .
+keys: shift STO
+alpha: ZERO
+keys: shift ←
+keys: PRGM
+xeq: MOTION                    => M=?
+keys: 20 R/S                   => C=?
+keys: 50 R/S                   => K=?
+keys: 1960 R/S                 => OMEGA=9.82
+keys: R/S                      => T INC=?
+keys: .1 R/S                   => END T=?
+keys: 1 R/S                    => CAL/T=?
+keys: 10 R/S                   => X0=?
+keys: 4 R/S                    => X.0=?
+keys: 0 R/S                    => FNC NAME?
+keys: Z E R O R/S              => T=0.00
+keys: R/S                      => X=4.00
+keys: R/S                      => X.=0.00
+keys: R/S                      => X:=-392.00
+keys: R/S                      => T=0.10
+keys: R/S                      => X=2.33
+keys: R/S                      => X.=-29.31
+keys: R/S                      => X:=-154.93

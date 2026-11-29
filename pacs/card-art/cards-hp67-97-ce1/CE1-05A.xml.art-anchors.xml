@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art-anchors version="1" card-file="CE1-05A.xml" image-sha256="98a09e5fadf1c6f65db6b5cb20dc3dc2626ad55fc46376e08e62916907ac5fa0" card-sha256="7aa886d188576d98ef21fce011a835d8352dd9db4672b3cf612565c42591583a" printed-id="CE1-05A">
+  <region key="A" row="normal" x="66" y="105" w="87" h="25" anchor-x2="219">
+    <ink x="68" y="107" w="83" h="21" />
+  </region>
+  <region key="B" row="normal" x="218" y="104" w="84" h="24" anchor-x2="520">
+    <ink x="220" y="106" w="80" h="20" />
+  </region>
+  <region key="C" row="normal" x="370" y="105" w="72" h="22" anchor-x2="812">
+    <ink x="372" y="107" w="68" h="18" />
+  </region>
+  <region key="D" row="normal" x="527" y="105" w="70" h="22" anchor-x2="1124">
+    <ink x="529" y="107" w="66" h="18" />
+  </region>
+  <region key="E" row="normal" blank="true" />
+</card-art-anchors>

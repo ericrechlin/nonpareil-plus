@@ -1,0 +1,27 @@
+model: 41cv
+module: AVIATION.MOD
+source: HP-41C Aviation Pac manual, Position and Navigation by One or Two VOR's, pages 26-27 (PDF pages 30-31), two-VOR example 1 and one-VOR example 2
+# Display differences from the printed page: the page prints DIST VOR 12=? and MH=289.?,
+# the emulated display shows DIST VOR12=? and MH=289. (the checks use what is shown).
+# The program names 1VOR and 2VOR start with a digit, which xeq: would key as a letter
+# in ALPHA mode; the script keys them with shift 1 and shift 2.
+xeq: SIZE
+keys: 051
+keys: XEQ ALPHA shift 2 V O R ALPHA => R1<VOR1>=?
+keys: 170 R/S                  => R2<VOR2>=?
+keys: 250 R/S                  => DIST VOR12=?
+keys: 13 R/S                   => BRG VOR 12=?
+keys: 145 R/S                  => DIST>VOR1=13.
+keys: R/S                      => B<V1-DES>=?
+keys: 255 R/S                  => D<V1-DES>=?
+keys: 20 R/S                   => MH=289
+keys: R/S                      => DIST>DES=23.
+keys: XEQ ALPHA shift 1 V O R ALPHA => WIND=000.000?
+keys: 240.019 R/S              => VAR=0.?
+keys: 15 CHS R/S               => MH=289.
+keys: 35 R/S                   => TAS=0.?
+keys: 150 R/S                  => T AT R1=?
+keys: 3.2210 R/S               => R1<DEG>=?
+keys: 330 R/S                  => R2<DEG>=?
+keys: 240 R/S                  => T AT R2=?
+keys: 3.3430 R/S               => DIST=32.NM

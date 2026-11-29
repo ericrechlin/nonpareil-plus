@@ -1,0 +1,62 @@
+model: 41cv
+module: ADVANTAGE.MOD
+source: HP-41 Advantage Pac manual (00041-90546), Curve Fitting (CFIT), pages 138-140 (PDF pages 140-142), examples 1 (straight line, with a corrected data pair) and 2 (best fit)
+# The display shows the sigma of the manual's menu (sigma+ CLsigma FIT) and the up-arrow of
+# R^2 as ?. The manual prints "b= 1.7601" and "a= 1.8515" with a space before a positive
+# number; the emulated pac shows no space (b=1.7601, a=1.8515). The values are the manual's; only the manual's alignment space is dropped.
+xeq: FIX
+keys: 4
+xeq: SIZE
+keys: 018
+xeq: CFIT                      => ?+ CL? FIT
+keys: 104.5 ENTER 40.5         => 40.5_
+keys: A                        => ?+ CL? FIT
+keys: 102 ENTER 38.6           => 38.6_
+keys: A                        => ?+ CL? FIT
+keys: 100 ENTER 37.9           => 37.9_
+keys: A                        => ?+ CL? FIT
+keys: 97.5 ENTER 36.2          => 36.2_
+keys: A                        => ?+ CL? FIT
+keys: 95.5 ENTER 35.2          => 35.2_
+keys: A                        => ?+ CL? FIT
+keys: 95.5 ENTER 35.2          => 35.2_
+keys: shift A                  => ?+ CL? FIT
+keys: 95.5 ENTER 35.1          => 35.1_
+keys: A                        => ?+ CL? FIT
+keys: 94 ENTER 34.6            => 34.6_
+keys: A                        => ?+ CL? FIT
+keys: E                        => L EX LOG P B
+keys: A                        => LIN
+keys: R/S                      => a=33.5271
+keys: R/S                      => b=1.7601
+keys: R/S                      => R?2=0.9909
+keys: R/S                      => X=?
+keys: 37 R/S                   => Y=98.6526
+keys: R/S                      => X=?
+keys: 35 R/S                   => Y=95.1323
+keys: R/S                      => X=?
+keys: R/S                      => L EX LOG P B
+keys: R/S                      => ?+ CL? FIT
+# Example 2
+keys: C                        => ?+ CL? FIT
+keys: 2.16 ENTER .72           => .72_
+keys: A                        => ?+ CL? FIT
+keys: 1.61 ENTER 1.31          => 1.31_
+keys: A                        => ?+ CL? FIT
+keys: 1.16 ENTER 1.95          => 1.95_
+keys: A                        => ?+ CL? FIT
+keys: .85 ENTER 2.58           => 2.58_
+keys: A                        => ?+ CL? FIT
+keys: .5 ENTER 3.14            => 3.14_
+keys: A                        => ?+ CL? FIT
+keys: E                        => L EX LOG P B
+keys: E                        => LOG
+keys: R/S                      => a=1.8515
+keys: R/S                      => b=-1.1021
+keys: R/S                      => R?2=0.9893
+keys: R/S                      => X=?
+keys: 1.5 R/S                  => Y=1.4046
+keys: R/S                      => X=?
+keys: 2 R/S                    => Y=1.0875
+keys: R/S                      => X=?
+keys: R/S                      => L EX LOG P B

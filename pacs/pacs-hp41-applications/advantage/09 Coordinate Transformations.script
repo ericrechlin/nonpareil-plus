@@ -1,0 +1,51 @@
+model: 41cv
+module: ADVANTAGE.MOD
+source: HP-41 Advantage Pac manual (00041-90546), Coordinate Transformations (TR), pages 122-124 (PDF pages 124-126), examples 1 (2-D: P1, P2, P3 to the new system, P4' back) and 2 (3-D translation and rotation, both directions)
+# The display shows the manual's up-arrow in "tN tO NEW" and the triangle in "ROT(angle)?" as ?, so ROT?? is checked.
+xeq: FIX
+keys: 4
+xeq: SIZE
+keys: 017
+xeq: TR                        => Z0,Y0,X0 ?
+keys: 0 ENTER                  => 0.0000
+keys: 4 CHS ENTER              => -4.0000
+keys: 7 R/S                    => ROT??
+keys: 27 R/S                   => c,b,a ?
+keys: R/S                      => ?N ?O NEW
+keys: 0 ENTER 7 ENTER          => 7.0000
+keys: 9 CHS A                  => X=-9.2622
+keys: R/S                      => Y=17.0649
+keys: R/S                      => Z=0.0000
+keys: R/S                      => ?N ?O NEW
+keys: 0 ENTER 4 CHS ENTER      => -4.0000
+keys: 5 CHS A                  => X=-10.6921
+keys: R/S                      => Y=5.4479
+keys: R/S                      => Z=0.0000
+keys: R/S                      => ?N ?O NEW
+keys: 0 ENTER 8 ENTER          => 8.0000
+keys: 6 A                      => X=4.5569
+keys: R/S                      => Y=11.1461
+keys: R/S                      => Z=0.0000
+keys: R/S                      => ?N ?O NEW
+keys: 0 ENTER 3.6 CHS ENTER    => -3.6000
+keys: 2.7 B                    => X=11.0401
+keys: R/S                      => Y=-5.9818
+keys: R/S                      => Z=0.0000
+# Example 2
+keys: J                        => ?N ?O NEW
+keys: E                        => Z0,Y0,X0 ?
+keys: 4.25 ENTER 4 ENTER       => 4.0000
+keys: 2.45 R/S                 => ROT??
+keys: 62.5 R/S                 => c,b,a ?
+keys: 1 CHS ENTER              => -1.0000
+keys: 1 CHS ENTER              => -1.0000
+keys: 0 R/S                    => ?N ?O NEW
+keys: 7 ENTER 2.1 ENTER        => 2.1000
+keys: 3.9 A                    => X=3.5861
+keys: R/S                      => Y=0.2609
+keys: R/S                      => Z=0.5891
+keys: R/S                      => ?N ?O NEW
+keys: 1 ENTER 1 ENTER          => 1.0000
+keys: 1 B                      => X=2.9117
+keys: R/S                      => Y=4.3728
+keys: R/S                      => Z=5.8772

@@ -1,0 +1,37 @@
+model: 41cv
+module: MATH.MOD
+source: HP-41 Math Pac manual, pages 36-37 (PDF pages 38-39), the example
+# The display is 12 characters wide: the coefficients print as a2=3.0000E-8
+# (SCI notation spelled out in the prompt text, 12 characters).
+xeq: SIZE
+keys: 027
+xeq: FOUR                      => NO. SAMPLES=?
+keys: 12 R/S                   => NO. FREQ=?
+keys: 7 R/S                    => 1ST COEFF=?
+keys: 0 R/S                    => Y1=?
+keys: 14.758 R/S               => Y2=?
+keys: 17.732 R/S               => Y3=?
+keys: 2 R/S                    => Y4=?
+keys: 12 CHS R/S               => Y5=?
+keys: 7.758 CHS R/S            => Y6=?
+keys: 11 CHS R/S               => Y7=?
+keys: 9.026 CHS R/S            => Y8=?
+keys: 12 CHS R/S               => Y9=?
+keys: 2 R/S                    => Y10=?
+keys: 14.268 R/S               => Y11=?
+keys: 10.026 R/S               => Y12=?
+keys: 15 R/S                   => RECT?
+keys: R/S                      => a0=4.0000
+keys: R/S                      => b0=0.0000
+keys: R/S                      => a1=14.9998
+keys: R/S                      => b1=1.0000
+keys: R/S                      => a2=3.0000E-8
+keys: R/S                      => b2=1.0000
+keys: R/S                      => a3=-5.0000
+keys: R/S                      => b3=1.0000
+keys: R/S                      => a4=3.3333E-9
+keys: R/S                      => b4=3.2000E-9
+keys: R/S                      => a5=3.0002
+keys: R/S                      => b5=1.4673E-5
+keys: R/S                      => a6=0.0000
+keys: R/S                      => b6=2.3599E-8

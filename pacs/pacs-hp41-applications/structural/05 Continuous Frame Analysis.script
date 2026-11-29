@@ -1,0 +1,50 @@
+model: 41cv
+module: STRUCTURAL.MOD
+source: HP-41C Structural Analysis Pac manual, Continuous Frame Analysis, pages 48-49 (PDF pages 52-53), the example
+# The up arrow in the prompts DF^FEM? and KU^KL? shows as ?. The eight moment distribution
+# cycles take longer than a check waits, so the script waits before checking BEAM MOMENTS.
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 024
+xeq: FIXED                     => L=?
+keys: 20 R/S
+keys: 1 shift B
+keys: .2 shift B
+keys: 0 C                      => MX=-40.00
+keys: 20 C                     => MX=-40.00
+xeq: FIXED                     => L=?
+keys: 10 R/S
+keys: .2 shift B
+keys: 0 C                      => MX=-1.67
+keys: 10 C                     => MX=-1.67
+xeq: CFRAME                    => NO. OF SPANS?
+keys: 3 R/S                    => DF ? FEM?
+keys: .333 ENTER 40 R/S        => DF ? FEM?
+keys: .2 ENTER 40 CHS R/S      => DF ? FEM?
+keys: .4 ENTER 1.67 R/S        => DF ? FEM?
+keys: .4 ENTER 1.67 CHS R/S    => DF ? FEM?
+keys: .2 ENTER 40 R/S          => DF ? FEM?
+keys: .333 ENTER 40 CHS R/S    => CYCLES?
+keys: 8 R/S
+wait: 30
+keys:                          => BEAM MOMENTS
+keys: R/S                      => S1.=30.51
+keys: R/S                      => S2.=-36.13
+keys: R/S                      => 13.16
+keys: R/S                      => S3.=-13.16
+keys: R/S                      => 36.13
+keys: R/S                      => S4.=-30.51
+keys: R/S                      => COL. MOMENTS
+keys: R/S                      => KU ? KL?
+keys: 1 ENTER 1 R/S            => S1.=-15.26
+keys: R/S                      => -15.26
+keys: R/S                      => KU ? KL?
+keys: 1 ENTER 1 R/S            => S2.=11.49
+keys: R/S                      => 11.49
+keys: R/S                      => KU ? KL?
+keys: 1 ENTER 1 R/S            => S3.=-11.49
+keys: R/S                      => -11.49
+keys: R/S                      => KU ? KL?
+keys: 1 ENTER 1 R/S            => S4.=15.26
+keys: R/S                      => 15.26

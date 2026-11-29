@@ -1,0 +1,25 @@
+model: 41cv
+module: PETROLEUM.MOD
+source: HP-41C Petroleum Fluids Pac manual (00041-90288 Rev. C), Gas Formation Volume Factor, pages 34-38 (PDF pages 36-40), examples 1 and 2
+xeq: SIZE
+keys: 024
+xeq: CLRG
+xeq: BG                        => Tc=?
+keys: 390 R/S                  => Pc=?
+keys: 670 R/S                  => STD T=?
+keys: ←                        => 60.0000
+keys: ALPHA                    => F
+keys: R/S                      => STD P=?
+keys: ←                        => 14.6500
+keys: ALPHA                    => PSI
+keys: R/S                      => T=?
+keys: 205 R/S                  => P=?
+keys: 1500 R/S                 => BG=0.0110
+xeq: T                         => T=?
+keys: 400 ALPHA                => F
+keys: K R/S                    => 260.3300
+keys: ALPHA F shift - R ALPHA     => 260.3300
+xeq: CON                       => 720.0000
+keys: 390 ÷                    => 1.8462
+keys: 1500 ENTER 670 ÷         => 2.2388
+xeq: CBG                       => 0.0124

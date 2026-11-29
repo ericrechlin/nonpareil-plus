@@ -1,0 +1,8 @@
+{
+  "scope": "Source and negative controls only, 1/1 CTest PASS. Require exit1, intended card-load/numerical failure, and no sanitizer diagnostics. Historical evidence remains unchanged.",
+  "sha256": {
+    "tools/test_stat_cards.py": "276b5379c8b90cd67f5aee45af0f251ef3eb4a44a633667ecc7406233f9e1a9b",
+    "pacs/cards-hp67-97-stat1/evidence/ctest-hardened-source.log": "0b4d8195f6d937f6cc776844c5713c80a3c99d3dc97854b3f1978558d99f3026",
+    "pacs/cards-hp67-97-stat1/evidence/runtime-hardened-source.log": "f3df74dfa394c4e8f572a320f5501c357f02d517a631d8655ac9e85d3343d613"
+  }
+}

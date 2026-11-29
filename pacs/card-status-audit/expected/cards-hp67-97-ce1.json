@@ -1,0 +1,364 @@
+{
+  "CE1-01A": {
+    "manual": "67-civil.pdf",
+    "listing_pdf_pages": [
+      104,
+      105
+    ],
+    "status_pdf_page": 105,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "CE1-01A",
+      "CE1-01A-2"
+    ]
+  },
+  "CE1-02A1": {
+    "manual": "67-civil.pdf",
+    "listing_pdf_pages": [
+      106,
+      107
+    ],
+    "status_pdf_page": 107,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "note": "Card 1 of program 2 (L02-01/02).",
+    "manifest_ids": [
+      "CE1-02A1",
+      "CE1-02A1-2"
+    ]
+  },
+  "CE1-02B2": {
+    "manual": "67-civil.pdf",
+    "listing_pdf_pages": [
+      108,
+      109
+    ],
+    "status_pdf_page": 109,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "note": "Card 2 of program 2 (L02-03/04).",
+    "manifest_ids": [
+      "CE1-02B2",
+      "CE1-02B2-2"
+    ]
+  },
+  "CE1-05A": {
+    "manual": "67-civil.pdf",
+    "listing_pdf_pages": [
+      114,
+      115
+    ],
+    "status_pdf_page": 115,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "CE1-05A"
+    ]
+  },
+  "CE1-06A": {
+    "manual": "67-civil.pdf",
+    "listing_pdf_pages": [
+      116,
+      117
+    ],
+    "status_pdf_page": 117,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "CE1-06A"
+    ]
+  },
+  "CE1-07A": {
+    "manual": "67-civil.pdf",
+    "listing_pdf_pages": [
+      118,
+      119
+    ],
+    "status_pdf_page": 119,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "CE1-07A",
+      "CE1-07A-2"
+    ]
+  },
+  "CE1-09A": {
+    "manual": "67-civil.pdf",
+    "listing_pdf_pages": [
+      122,
+      123
+    ],
+    "status_pdf_page": 123,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "CE1-09A",
+      "CE1-09A-2"
+    ]
+  },
+  "CE1-11A": {
+    "manual": "67-civil.pdf",
+    "listing_pdf_pages": [
+      126,
+      127
+    ],
+    "status_pdf_page": 127,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "CE1-11A",
+      "CE1-11A-2"
+    ]
+  },
+  "CE1-13A": {
+    "manual": "67-civil.pdf",
+    "listing_pdf_pages": [
+      130,
+      131
+    ],
+    "status_pdf_page": 131,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "CE1-13A",
+      "CE1-13A-2"
+    ]
+  },
+  "CE1-03A": {
+    "manual": "67-civil.pdf",
+    "listing_pdf_pages": [
+      110,
+      111
+    ],
+    "status_pdf_page": 111,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "CE1-03A",
+      "CE1-03A-2"
+    ]
+  },
+  "CE1-04B": {
+    "manual": "67-civil.pdf",
+    "listing_pdf_pages": [
+      112,
+      113
+    ],
+    "status_pdf_page": 113,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "note": "Print is faint (FIX/SCI/GRAD/RAD boxes barely visible) but DEG x, ENG x, n=3 and all four OFF marks are legible at 400 dpi.",
+    "manifest_ids": [
+      "CE1-04B",
+      "CE1-04B-2"
+    ]
+  },
+  "CE1-08A": {
+    "manual": "67-civil.pdf",
+    "listing_pdf_pages": [
+      120,
+      121
+    ],
+    "status_pdf_page": 121,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "CE1-08A",
+      "CE1-08A-2"
+    ]
+  },
+  "CE1-10A": {
+    "manual": "67-civil.pdf",
+    "listing_pdf_pages": [
+      124,
+      125
+    ],
+    "status_pdf_page": 125,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "CE1-10A",
+      "CE1-10A-2"
+    ]
+  },
+  "CE1-12A": {
+    "manual": "67-civil.pdf",
+    "listing_pdf_pages": [
+      128,
+      129
+    ],
+    "status_pdf_page": 129,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "CE1-12A",
+      "CE1-12A-2"
+    ]
+  },
+  "CE1-14A": {
+    "manual": "67-civil.pdf",
+    "listing_pdf_pages": [
+      132,
+      133
+    ],
+    "status_pdf_page": 133,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "CE1-14A",
+      "CE1-14A-2"
+    ]
+  },
+  "CE1-15A": {
+    "manual": "67-civil.pdf",
+    "listing_pdf_pages": [
+      134,
+      135
+    ],
+    "status_pdf_page": 135,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "CE1-15A",
+      "CE1-15A-2"
+    ]
+  },
+  "CE1-16A": {
+    "manual": "67-civil.pdf",
+    "listing_pdf_pages": [
+      136,
+      137
+    ],
+    "status_pdf_page": 137,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_ids": [
+      "CE1-16A",
+      "CE1-16A-2"
+    ]
+  },
+  "CE1-17-manual": {
+    "manual": "67-civil.pdf",
+    "listing_pdf_pages": [
+      138,
+      139
+    ],
+    "status_pdf_page": 139,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "PDF 96 (17-03) step 2: 'Optional: toggle metric units (1 = kilograms and centimeters) or English units (0 = pounds and inches).' FLAGS column labels flag 0 'Metric'; default per box is OFF (English).",
+    "note": "Program 17 Reinforced Concrete Beams.",
+    "manifest_ids": [
+      "CE1-17-manual",
+      "CE1-17-manual-2"
+    ]
+  },
+  "CE1-18A": {
+    "manual": "67-civil.pdf",
+    "listing_pdf_pages": [
+      140
+    ],
+    "status_pdf_page": null,
+    "angle": null,
+    "format": null,
+    "digits": null,
+    "flags_on": [],
+    "blank": true,
+    "unclear": null,
+    "instruction_note": null,
+    "note": "Program 18 Bolt Torque: the listing is a single page (L18-01, PDF 140) with only a REGISTERS table; no LABELS/FLAGS/SET STATUS box is printed (PDF 141 is Notes). User instructions (PDF 101, 18-02) give no mode setting.",
+    "manifest_ids": [
+      "CE1-18A"
+    ]
+  }
+}

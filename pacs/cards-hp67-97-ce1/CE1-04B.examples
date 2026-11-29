@@ -1,0 +1,16 @@
+# Civil I PDF34: stress example, final displayed rotation and shear.
+eng 3
+key DEG
+input 25000
+key ENTER
+input 5000
+key CHS
+key ENTER
+input 4000
+key C
+key D
+expect -7.46600
+input 45
+key ADD
+key E
+expect 15.5203

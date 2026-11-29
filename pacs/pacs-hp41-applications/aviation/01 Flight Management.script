@@ -1,0 +1,17 @@
+model: 41cv
+module: AVIATION.MOD
+source: HP-41C Aviation Pac manual, Flight Management, page 10 (PDF page 14), examples 1 and 2
+# The program sets USER mode; the top-row keys A-E are D S T FF F.
+# The display is 12 characters: the manual's F FLOW=12900.00 shows as FLOW=12900.00,
+# and the prompt DSTFFF shows with its spaces as D S T FF F.
+xeq: SIZE
+keys: 006
+xeq: FM                        => D S T FF F
+keys: 10.7 D                   => F FLOW=10.70
+keys: 29.8 E                   => FUEL=29.80
+keys: 105 B                    => SPEED=105.00
+keys: A                        => DIST=292.43
+keys: C                        => TIME=2:47:06
+keys: 2150 E                   => FUEL=2150.00
+keys: .10 C                    => TIME=0:10:00
+keys: D                        => FLOW=12900.00

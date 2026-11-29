@@ -1,0 +1,125 @@
+model: 41cv
+module: STRUCTURAL.MOD
+source: HP-41C Structural Analysis Pac manual, Section Properties, pages 13-18 (PDF pages 17-22), examples 1 to 4
+# The display is 12 characters wide: ORIGINAL AXIS, PRINCIPAL AXIS and CENTROID AXIS
+# (13 and 14 characters) show as their last 12 characters. The angle character shows
+# as '?'. The module shows the section properties in ENG-like form (E0, E3) as the
+# manual's examples do; the manual prints the principal axis IX and IY of example 1
+# as 31.25 and 11.25E0 (the 31.25 lacks its E0 in the manual).
+# Run on a printerless 41: each R/S steps to the next output.
+# ---- Example 1 (page 13-14): rectangle 3 by 5 ----
+xeq: SIZE
+keys: 017
+xeq: SECTION                   => X0=?
+keys: 0 R/S                    => Y0=?
+keys: 0 R/S                    => X1=?
+keys: 0 R/S                    => Y1=?
+keys: 5 R/S                    => X2=?
+keys: 3 R/S                    => Y2=?
+keys: 5 R/S                    => X3=?
+keys: 3 R/S                    => Y3=?
+keys: 0 R/S                    => X4=?
+keys: 0 R/S                    => Y4=?
+keys: 0 R/S                    => X5=?
+keys: B                        => RIGINAL AXIS
+keys: R/S                      => IX=125.0E0
+keys: R/S                      => IY=45.00E0
+keys: R/S                      => IXY=56.25E0
+keys: D                        => INCIPAL AXIS
+keys: R/S                      => IX=31.25E0
+keys: R/S                      => IY=11.25E0
+keys: R/S                      => IXY=0.000E0
+keys: R/S                      => ?=0.000E0
+keys: C                        => ENTROID AXIS
+keys: R/S                      => IX=31.25E0
+keys: R/S                      => IY=11.25E0
+keys: R/S                      => IXY=0.000E0
+# ---- Example 2 (pages 15-16): channel-shaped beam ----
+xeq: SECTION                   => X0=?
+keys: 0 R/S                    => Y0=?
+keys: 0 R/S                    => X1=?
+keys: 0 R/S                    => Y1=?
+keys: 14 R/S                   => X2=?
+keys: 16 R/S                   => Y2=?
+keys: 14 R/S                   => X3=?
+keys: 16 R/S                   => Y3=?
+keys: 13 R/S                   => X4=?
+keys: 1 R/S                    => Y4=?
+keys: 13 R/S                   => X5=?
+keys: 1 R/S                    => Y5=?
+keys: 2 R/S                    => X6=?
+keys: 11 R/S                   => Y6=?
+keys: 2 R/S                    => X7=?
+keys: 11 R/S                   => Y7=?
+keys: 0 R/S                    => X8=?
+keys: 0 R/S                    => Y8=?
+keys: 0 R/S                    => X9=?
+keys: A                        => CENTROID
+keys: R/S                      => X=5.194E0
+keys: R/S                      => Y=6.541E0
+keys: R/S                      => AREA=49.00E0
+keys: B                        => RIGINAL AXIS
+keys: R/S                      => IX=3.676E3
+keys: R/S                      => IY=2.256E3
+keys: R/S                      => IXY=1.890E3
+keys: C                        => ENTROID AXIS
+keys: R/S                      => IX=1.580E3
+keys: R/S                      => IY=934.5E0
+keys: R/S                      => IXY=225.6E0
+keys: D                        => INCIPAL AXIS
+keys: R/S                      => IX=1.651E3
+keys: R/S                      => IY=863.5E0
+keys: R/S                      => IXY=0.000E0
+keys: R/S                      => ?=-17.48E0
+# ---- Example 3 (page 17): triangle with a triangular hole ----
+# The manual prints the prompts X4?= and X0?= (its typo for X4=? and X0=?).
+xeq: SECTION                   => X0=?
+keys: 3 R/S                    => Y0=?
+keys: 1 R/S                    => X1=?
+keys: 3 R/S                    => Y1=?
+keys: 7 R/S                    => X2=?
+keys: 14 R/S                   => Y2=?
+keys: 7 R/S                    => X3=?
+keys: 3 R/S                    => Y3=?
+keys: 1 R/S                    => X4=?
+keys: shift B                  => X0=?
+keys: 4 R/S                    => Y0=?
+keys: 4 R/S                    => X1=?
+keys: 9 R/S                    => Y1=?
+keys: 6 R/S                    => X2=?
+keys: 4 R/S                    => Y2=?
+keys: 6 R/S                    => X3=?
+keys: 4 R/S                    => Y3=?
+keys: 4 R/S                    => X4=?
+keys: A                        => CENTROID
+keys: R/S                      => X=6.845E0
+keys: R/S                      => Y=4.940E0
+keys: R/S                      => AREA=28.00E0
+# ---- Example 4 (page 18): polar moment of inertia about a hole's centre ----
+xeq: SECTION                   => X0=?
+keys: 0 R/S                    => Y0=?
+keys: 0 R/S                    => X1=?
+keys: 0 R/S                    => Y1=?
+keys: 2 R/S                    => X2=?
+keys: 5 R/S                    => Y2=?
+keys: 2 R/S                    => X3=?
+keys: 5 R/S                    => Y3=?
+keys: 1.4 R/S                  => X4=?
+keys: .8 R/S                   => Y4=?
+keys: 1.4 R/S                  => X5=?
+keys: .8 R/S                   => Y5=?
+keys: 0 R/S                    => X6=?
+keys: 0 R/S                    => Y6=?
+keys: 0 R/S                    => X7=?
+keys: .4 ENTER
+keys: .6 ENTER
+keys: .5 CHS
+keys: shift C                  => 0.000 00
+keys: .4 ENTER
+keys: .6 ENTER
+keys: 0
+keys: F                        => YOUR AXIS
+keys: R/S                      => IX=3.911E0
+keys: R/S                      => IY=19.54E0
+keys: R/S                      => IXY=6.930E0
+keys: R/S                      => J=23.45E0

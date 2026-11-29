@@ -1,0 +1,44 @@
+model: 41cv
+module: PETROLEUM.MOD
+source: HP-41C Petroleum Fluids Pac manual (00041-90288 Rev. C), Pseudocritical Temperature and Pressure From Gas Gravity, pages 44-49 (PDF pages 46-51), examples 1, 2 and 3
+xeq: SIZE
+keys: 029
+keys: XEQ ALPHA T shift C P shift C ALPHA
+keys: N R/S                    => GAS G=?
+keys: .74 R/S                  => %N2=?
+keys: 2 R/S                    => %CO2=?
+keys: 1 R/S                    => %H2S=?
+keys: 7 R/S                    => Tc=405.4069
+keys: R/S                      => Pc=714.4590
+keys: R/S                      => CWA=14.2174
+keys: R/S                      => Tc*=391.1895
+keys: R/S                      => Pc*=687.8330
+xeq: UG                        => Tc=?
+keys: R/S                      => Pc=?
+keys: R/S                      => GAS G=?
+keys: R/S                      => MW=?
+keys: R/S                      => T=?
+keys: 618 ALPHA                => F
+keys: R R/S                    => P=?
+keys: 125 ALPHA                => PSI
+keys: A T M R/S                => UG=0.0164
+keys: 343 ENTER 668
+xeq: CCWA                      => 638.5881
+keys: R↓                       => 328.7826
+keys: R↓                       => 668.0000
+keys: R↓                       => 343.0000
+keys: shift .                  => 14.2174
+keys: XEQ ALPHA T shift C P shift C ALPHA => COND? Y/N:N
+keys: R/S                      => GAS G=?
+keys: R/S                      => MW=?
+keys: R/S                      => %N2=?
+keys: 0 R/S                    => %CO2=?
+keys: 0 R/S                    => %H2S=?
+keys: 0 R/S                    => Tc=401.6550
+keys: R/S                      => Pc=667.5650
+keys: R/S                      => GAS G=?
+keys: XEQ ALPHA C T shift C P shift C ALPHA => 667.5650
+keys: R↓                       => 401.6550
+keys: R↓                       => 667.5650
+keys: R↓                       => 401.6550
+keys: shift .                  => 0.0000

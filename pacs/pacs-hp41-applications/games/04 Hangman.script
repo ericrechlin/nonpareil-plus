@@ -1,0 +1,33 @@
+model: 41cv
+module: GAMES.MOD
+source: HP-41C Games Pac manual, page 33 (PDF page 37), example (hide "I AM THE 41C")
+# In ALPHA mode (the program leaves it on at WORD?) key 0 is the space and a shifted digit key is the digit, as the manual shows (shifted 4, shifted 1, shifted 7).
+xeq: SIZE
+keys: 018
+xeq: CF
+keys: 21
+xeq: HANG                      => WORD?
+keys: I 0 A M 0 T H E 0 shift 4 shift 1 C
+keys: R/S                      => - -- --- ---
+keys: A
+keys: R/S                      => - A- --- ---
+keys: E
+keys: R/S                      => - A- --E ---
+keys: B
+keys: R/S                      => - A- --E ---
+keys: T
+keys: R/S                      => - A- T-E ---
+keys: H
+keys: R/S                      => - A- THE ---
+keys: shift 7
+keys: R/S                      => - A- THE ---
+keys: I
+keys: R/S                      => I A- THE ---
+keys: M
+keys: R/S                      => I AM THE ---
+keys: shift 4
+keys: R/S                      => I AM THE 4--
+keys: shift 1
+keys: R/S                      => I AM THE 41-
+keys: C
+keys: R/S                      => I AM THE 41C

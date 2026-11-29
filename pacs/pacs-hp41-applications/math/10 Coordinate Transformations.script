@@ -1,0 +1,31 @@
+model: 41cv
+module: MATH.MOD
+source: HP-41 Math Pac manual, pages 55-56 (PDF pages 57-58), examples 1 and 2
+xeq: SIZE
+keys: 025
+xeq: TRANS                     => 0.0000
+# Example 1: 2-dimensional, new origin (7, -4), rotation 27 degrees (DEG mode)
+keys: 7 ENTER 4 CHS ENTER
+keys: 27 A                     => 1.0000
+keys: 9 CHS ENTER 7 C          => -9.2622
+keys: R/S                      => 17.0649
+keys: 5 CHS ENTER 4 CHS C      => -10.6921
+keys: R/S                      => 5.4479
+keys: 6 ENTER 8 C              => 4.5569
+keys: R/S                      => 11.1461
+keys: 2.7 ENTER 3.6 CHS E      => 11.0401
+keys: R/S                      => -5.9818
+# Example 2: 3-dimensional, new origin (2.45, 4.00, 4.25), 62.5 degrees about (0, -1, -1)
+xeq: TRANS
+keys: 2.45 ENTER 4 ENTER
+keys: 4.25 shift A             => 2.4500
+keys: 0 ENTER 1 CHS ENTER
+keys: 1 CHS ENTER 62.5 shift B => 1.4142
+keys: 3.9 ENTER 2.1 ENTER
+keys: 7 shift C                => 3.5861
+keys: R/S                      => 0.2609
+keys: R/S                      => 0.5891
+keys: 1 ENTER 1 ENTER
+keys: 1 shift E                => 2.9117
+keys: R/S                      => 4.3728
+keys: R/S                      => 5.8772

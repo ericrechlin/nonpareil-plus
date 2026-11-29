@@ -1,0 +1,18 @@
+# Civil I PDF37-38 examples1/3, primary printed values.
+eng 3
+input 10000
+key A
+input 4.8
+key D
+input 2
+key C
+key B
+expect 24.0003
+input 30000
+key B
+input 3.8
+key D
+input 1
+key C
+key A
+expect 7.89503

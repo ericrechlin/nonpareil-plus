@@ -1,0 +1,43 @@
+model: 41cv
+module: MATH.MOD
+source: HP-41 Math Pac manual, pages 49-51 (PDF pages 51-53), examples 1 to 3
+# The display is 12 characters wide: AREA=25,256.2094 shows as EA=25,256.2094 and
+# AREA=1,610.6428 as REA=1,610.6428 (the comma and point share digit positions).
+xeq: SIZE
+keys: 008
+# Example 1: sides 2.0, 1.0 and 2.75 (SSS), angles in degrees
+xeq: DEG
+xeq: SSS                       => S1=?
+keys: 2 R/S                    => S2=?
+keys: 1 R/S                    => S3=?
+keys: 2.75 R/S                 => S1=2.0000
+keys: R/S                      => A1=129.8384
+keys: R/S                      => S2=1.0000
+keys: R/S                      => A2=33.9479
+keys: R/S                      => S3=2.7500
+keys: R/S                      => A3=16.2136
+keys: R/S                      => AREA=0.7679
+# Example 2: S1 = 171.63, A1 = 98 deg 12 min, S2 = 297.35 (SAS)
+xeq: SAS                       => S1=?
+keys: 171.63 R/S               => A1=?
+keys: 98.12
+xeq: HR
+keys: R/S                      => S2=?
+keys: 297.35 R/S               => S1=171.6300
+keys: R/S                      => A1=98.2000
+keys: R/S                      => S2=297.3500
+keys: R/S                      => A2=27.8270
+keys: R/S                      => S3=363.9118
+keys: R/S                      => A3=53.9730
+keys: R/S                      => EA=25,256.2094
+# Example 3: S1 = 140, S2 = 25, A2 = 103 (SSA)
+xeq: SSA                       => S1=?
+keys: 140 R/S                  => S2=?
+keys: 25 R/S                   => A2=?
+keys: 103 R/S                  => S1=140.0000
+keys: R/S                      => A1=66.9798
+keys: R/S                      => S2=25.0000
+keys: R/S                      => A2=103.0000
+keys: R/S                      => S3=132.2407
+keys: R/S                      => A3=10.0202
+keys: R/S                      => REA=1,610.6428

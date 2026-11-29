@@ -1,0 +1,30 @@
+model: 41cv
+module: MACHINE.MOD
+source: HP-41 Machine Design Pac manual, pages 66-67 (PDF pages 70-71), examples 1 to 5
+# In ALPHA a digit, "-", "*" and "/" are keyed with shift.
+xeq: FIX
+keys: 4
+# Example 1: 212 F to kelvins; 0 K to F
+keys: ALPHA F shift - K ALPHA
+keys: 212
+xeq: FCON                      => 373.1500
+keys: 0
+xeq: BCON                      => -459.6700
+# Example 2: 23 psi to atmospheres
+keys: ALPHA P S I shift - A T M ALPHA
+keys: 23
+xeq: FCON                      => 1.5651
+# Example 3: 88 ft/s to km/hr, and 100 km/hr back to ft/s
+keys: ALPHA F T shift / S shift - K M shift / H R ALPHA
+keys: 88
+xeq: FCON                      => 96.5606
+keys: 100
+xeq: BCON                      => 91.1344
+# Example 4: 10 ft to meters by the default SI conversion
+keys: ALPHA F T ALPHA
+keys: 10
+xeq: FCON                      => 3.0480
+# Example 5: 20 (Btu)(in)/((F)(ft^3)(s)) to W/((in^2)(C))
+keys: ALPHA B T U shift * I N shift / F shift * F T shift 3 shift * S shift - W shift / I N shift 2 shift * C ALPHA
+keys: 20
+xeq: FCON                      => 21.9803

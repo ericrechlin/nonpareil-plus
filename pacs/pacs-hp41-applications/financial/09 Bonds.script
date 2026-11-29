@@ -1,0 +1,28 @@
+model: 41cv
+module: FINANCE.MOD
+source: HP-41C Financial Decisions Pac manual (00041-90042 Rev. B), Bonds, pages 42-43 (PDF pages 46-47), the example and its two follow-up questions
+xeq: SIZE
+keys: 025
+xeq: BOND                      => CLR?
+keys: R/S                      => READY
+keys: shift B                  => 360?
+keys: R/S                      => 360
+keys: shift C                  => SEMI?
+keys: R/S                      => SEMI
+keys: shift D                  => MAT?
+keys: N R/S                    => CALL
+keys: shift E                  => BTAX?
+keys: R/S                      => BTAX
+keys: 8.101977 A               => 8.101977
+keys: 5.011992 B               => 5.011992
+keys: 6.75 C                   => 6.75
+keys: 88.03 I                  => 88.09
+keys: 102 F                    => 102.00
+keys: E                        => YIELD=8.23
+keys: shift E                  => BTAX?
+keys: N R/S                    => ATAX
+keys: 50 G                     => 50.00
+keys: 25 H                     => 25.00
+keys: E                        => YIELD=4.41
+keys: 4.75 E                   => 4.75
+keys: D                        => PRICE=84.34

@@ -1,0 +1,45 @@
+model: 41cv
+module: ADVANTAGE.MOD
+source: HP-41 Advantage Pac manual (00041-90546), Operations with Complex Numbers, pages 97-99 (PDF pages 99-101), examples z1/(z2+z3), cube roots of 8, e^(z^-2) and sin(2+3i)
+# Function names with ^ (the manual's up-arrow) or + * are keyed on the Alpha keyboard:
+# C is the sqrt key, shift ENTER the up-arrow, shift + and shift * the signs, Z the 1 key,
+# N the ENTER key, I the COS key, V the 4 key, S the 8 key, a digit is shift and its key.
+# C+  = sqrt shift +      CINV = sqrt COS ENTER 4      C* = sqrt shift *
+# Z^1/N = 1 shift ENTER shift 1 shift / ENTER      Z^N = 1 shift ENTER ENTER
+# e^Z = shift LN shift ENTER 1      SINZ = 8 COS ENTER 1
+xeq: FIX
+keys: 4
+xeq: SIZE
+keys: 005
+keys: 1 ENTER                  => 1.0000
+keys: 2 CHS ENTER              => -2.0000
+keys: 3 CHS ENTER 4            => 4_
+keys: XEQ ALPHA √x shift + ALPHA => U=2.0000
+keys: R/S                      => V=-2.0000
+keys: XEQ ALPHA √x COS ENTER 4 ALPHA => U=0.2500
+keys: R/S                      => V=0.2500
+keys: 13 ENTER 23              => 23_
+keys: XEQ ALPHA √x shift * ALPHA => U=2.5000
+keys: R/S                      => V=9.0000
+# Cube roots of 8
+keys: 0 ENTER                  => 0.0000
+keys: 8 ENTER 3                => 3_
+keys: XEQ ALPHA 1 shift ENTER shift 1 shift / ENTER ALPHA => U=2.0000
+keys: R/S                      => V=0.0000
+keys: R/S                      => U=-1.0000
+keys: R/S                      => V=1.7321
+keys: R/S                      => U=-1.0000
+keys: R/S                      => V=-1.7321
+# e^(z^-2), z = 1 + i
+keys: 1 ENTER                  => 1.0000
+keys: 1 ENTER 2                => 2_
+keys: XEQ ALPHA 1 shift ENTER ENTER ALPHA => U=0.0000
+keys: R/S                      => V=2.0000
+keys: XEQ ALPHA √x COS ENTER 4 ALPHA => U=0.0000
+keys: R/S                      => V=-0.5000
+keys: XEQ ALPHA shift LN shift ENTER 1 ALPHA => U=0.8776
+keys: R/S                      => V=-0.4794
+# sin (2 + 3i)
+keys: 3 ENTER 2                => 2_
+keys: XEQ ALPHA 8 COS ENTER 1 ALPHA => U=9.1545
+keys: R/S                      => V=-4.1689

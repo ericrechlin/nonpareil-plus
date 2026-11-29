@@ -1,0 +1,25 @@
+# ME I PDF125:27-tooth gear and pin measurements.
+fix 4
+key DEG
+input 8
+key ENTER
+input 27
+key A
+expect 0.1963
+input 20
+key ENTER
+input 0.24
+key B
+key C
+expect 1.8565
+key D
+expect 25.6215
+key E
+expect 3.7514
+input 0.002
+key a
+expect 3.7470
+key b
+expect 1.7587
+key c
+expect 1.8787

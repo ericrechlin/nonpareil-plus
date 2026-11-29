@@ -1,0 +1,63 @@
+model: 41cv
+module: MACHINE.MOD
+source: HP-41 Machine Design Pac manual, pages 60-61 (PDF pages 64-65), example 1
+# 16 bolt holes at 22.5 degrees on a 9.75 inch radius. The angle sign shows as "?".
+xeq: SIZE
+keys: 008
+xeq: FIX
+keys: 2
+xeq: POINTS                    => X0=?
+keys: 0 R/S                    => Y0=?
+keys: 0 R/S                    => R=?
+keys: 9.75 R/S                 => ?0=?
+keys: 0 R/S                    => DEL ?=?
+keys: 360 ENTER
+keys: 16 /
+keys: R/S                      => ?=0.00
+keys: R/S                      => X=9.75
+keys: R/S                      => Y=0.00
+keys: R/S                      => ?=22.50
+keys: R/S                      => X=9.01
+keys: R/S                      => Y=3.73
+keys: R/S                      => ?=45.00
+keys: R/S                      => X=6.89
+keys: R/S                      => Y=6.89
+keys: R/S                      => ?=67.50
+keys: R/S                      => X=3.73
+keys: R/S                      => Y=9.01
+keys: R/S                      => ?=90.00
+keys: R/S                      => X=0.00
+keys: R/S                      => Y=9.75
+keys: R/S                      => ?=112.50
+keys: R/S                      => X=-3.73
+keys: R/S                      => Y=9.01
+keys: R/S                      => ?=135.00
+keys: R/S                      => X=-6.89
+keys: R/S                      => Y=6.89
+keys: R/S                      => ?=157.50
+keys: R/S                      => X=-9.01
+keys: R/S                      => Y=3.73
+keys: R/S                      => ?=180.00
+keys: R/S                      => X=-9.75
+keys: R/S                      => Y=0.00
+keys: R/S                      => ?=202.50
+keys: R/S                      => X=-9.01
+keys: R/S                      => Y=-3.73
+keys: R/S                      => ?=225.00
+keys: R/S                      => X=-6.89
+keys: R/S                      => Y=-6.89
+keys: R/S                      => ?=247.50
+keys: R/S                      => X=-3.73
+keys: R/S                      => Y=-9.01
+keys: R/S                      => ?=270.00
+keys: R/S                      => X=0.00
+keys: R/S                      => Y=-9.75
+keys: R/S                      => ?=292.50
+keys: R/S                      => X=3.73
+keys: R/S                      => Y=-9.01
+keys: R/S                      => ?=315.00
+keys: R/S                      => X=6.89
+keys: R/S                      => Y=-6.89
+keys: R/S                      => ?=337.50
+keys: R/S                      => X=9.01
+keys: R/S                      => Y=-3.73

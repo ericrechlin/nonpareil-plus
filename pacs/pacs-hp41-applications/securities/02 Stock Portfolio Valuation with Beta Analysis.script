@@ -1,0 +1,45 @@
+model: 41cv
+module: SECURITIES.MOD
+source: HP-41C Securities Pac manual (00041-90129), Stock Portfolio Valuation with Beta Analysis, pages 17-18 (PDF pages 21-22), the example
+xeq: SIZE
+keys: 063
+xeq: STOCK                     => 0.00
+# historical data
+keys: A                        => NO GROUPS=?
+keys: 4 R/S                    => NO SHS1=?
+keys: 200 R/S                  => PRC=?
+keys: 14.125 R/S               => NO SHS2=?
+keys: 300 R/S                  => PRC=?
+keys: 91.75 R/S                => NO SHS3=?
+keys: 500 R/S                  => PRC=?
+# the manual's deliberate mistake (should be 88.375)
+keys: 88.325 R/S               => NO SHS4=?
+keys: E                        => NO SHS3=?
+keys: 500 R/S                  => PRC=?
+keys: 88.375 R/S               => NO SHS4=?
+keys: 1000 R/S                 => PRC=?
+keys: 40.5 R/S                 => 0.00
+# current data
+keys: B                        => PRC1=?
+keys: 17 R/S                   => BETA=?
+keys: 1.39 R/S                 => DIV=?
+keys: .5 R/S                   => %CH=20.35
+keys: R/S                      => PRC2=?
+keys: 75 R/S                   => BETA=?
+keys: 1.28 R/S                 => DIV=?
+keys: .8 R/S                   => %CH=-18.26
+keys: R/S                      => PRC3=?
+keys: 91.75 R/S                => BETA=?
+keys: 0 R/S                    => DIV=?
+keys: 7.7 R/S                  => %CH=3.82
+keys: R/S                      => PRC4=?
+keys: 52.25 R/S                => BETA=?
+keys: 1.17 R/S                 => DIV=?
+keys: 1.4 R/S                  => %CH=29.01
+# summary
+keys: shift A                  => OLD=115,037.50
+keys: R/S                      => NEW=124,025.00
+keys: R/S                      => %CH=7.81
+keys: R/S                      => DIV=5,590.00
+keys: R/S                      => YIELD=4.51
+keys: R/S                      => BETA=0.76

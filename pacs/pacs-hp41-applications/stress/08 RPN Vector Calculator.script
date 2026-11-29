@@ -1,0 +1,29 @@
+model: 41cv
+module: STRESS.MOD
+source: HP-41C Stress Analysis Pac manual, pages 57-58 (PDF pages 59-60), examples 1 and 2
+# The angle sign between magnitude and angle (the manual's angle symbol) shows as ?.
+# Example 1
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 016
+xeq: VECTOR                    => 0.00?0.00
+keys: 185 ENTER 62 R/S         => 185.00?62.00
+keys: 170 ENTER 143 A          => 270.12?100.43
+keys: 100 ENTER 261 A          => 178.94?111.15
+keys: 1 ENTER 175 D            => DOT=78.86
+keys: H                        => 1.00?175.00
+keys: G                        => 178.94?111.15
+keys: J                        => 100.00?261.00
+keys: A                        => 105.22?139.66
+keys: I                        => 1.00?175.00
+keys: D                        => DOT=85.83
+# Example 2
+xeq: FIX
+keys: 2
+xeq: VECTOR                    => 0.00?0.00
+keys: .3 ENTER 50 R/S          => 0.30?50.00
+keys: 300 ENTER 205 C          => Y*X=38.04
+keys: F                        => 0.30?50.00
+keys: shift D                  => 1.00?50.00
+keys: D                        => DOT=-271.89

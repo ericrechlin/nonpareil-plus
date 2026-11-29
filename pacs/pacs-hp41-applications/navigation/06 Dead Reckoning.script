@@ -1,0 +1,22 @@
+model: 41cv
+module: NAVIGATION.MOD
+source: HP-41 Navigation Pac manual, page 24 (PDF page 28), example
+# The module shows an e= prompt (eccentricity) first, which the manual's step list
+# does not have; R/S keeps e=0 (sphere). Manual text says direction 250.0, its keys
+# say 250.5; the keys are used (and the output matches the other 250.5 example).
+# The manual prints DRL=33:13:45N, DRLO=119:37:13W; the module shows 33:13:46N and
+# 119:37:14W (it rounds to the second, the manual truncates; independent: rhumb line
+# on a sphere gives 33:13:45.52N 119:37:13.8W). KNOWN DIFFERENCE. The 12-character
+# display shows DRLO= as RLO=.
+xeq: SIZE
+keys: 012
+xeq: DR                        => e=0.00000E0?
+keys: R/S                      => L1=0:00:00N?
+keys: 33.3107 R/S              => LO1=0:00:00W?
+keys: 118.3832 R/S             => D=0.0000?
+keys: 3.15
+xeq: HR                        => 3.2500
+keys: 16 *
+keys: R/S                      => C=0.0000?
+keys: 250.5 R/S                => DRL=33:13:46N
+keys: R/S                      => RLO=119:37:14W

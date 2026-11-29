@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art-anchors version="1" card-file="ME1-23A1-2.xml" image-sha256="3539d1b4b4c7bbc9e54f8a691b55e395e730c5f46026ba1b3f71f0ea74bea6fb" card-sha256="161f36b551432288437ba65c8dcbeeb172c5a721a9cec56711b5f0fcab7f9302" printed-id="ME1-23A1">
+  <region key="A" row="normal" x="91" y="104" w="64" h="22" anchor-x2="246">
+    <ink x="93" y="106" w="60" h="18" />
+  </region>
+  <region key="B" row="normal" x="239" y="105" w="62" h="24" anchor-x2="540">
+    <ink x="241" y="107" w="58" h="20" />
+  </region>
+  <region key="C" row="normal" x="378" y="104" w="62" h="26" anchor-x2="818">
+    <ink x="380" y="106" w="58" h="22" />
+  </region>
+  <region key="D" row="normal" x="523" y="105" w="82" h="26" anchor-x2="1128">
+    <ink x="525" y="107" w="78" h="22" />
+  </region>
+  <region key="E" row="normal" x="681" y="105" w="66" h="25" anchor-x2="1428">
+    <ink x="683" y="107" w="62" h="21" />
+  </region>
+  <region key="A" row="shifted" x="98" y="70" w="40" h="26" anchor-x2="236">
+    <ink x="100" y="72" w="36" h="22" />
+  </region>
+  <region key="B" row="shifted" x="228" y="67" w="77" h="29" anchor-x2="533">
+    <ink x="230" y="69" w="73" h="25" />
+  </region>
+  <region key="C" row="shifted" x="393" y="71" w="40" h="26" anchor-x2="826">
+    <ink x="395" y="73" w="36" h="22" />
+  </region>
+  <region key="D" row="shifted" x="520" y="67" w="79" h="30" anchor-x2="1119">
+    <ink x="522" y="69" w="75" h="26" />
+  </region>
+  <region key="E" row="shifted" x="686" y="71" w="55" h="24" anchor-x2="1427">
+    <ink x="688" y="73" w="51" h="20" />
+  </region>
+</card-art-anchors>

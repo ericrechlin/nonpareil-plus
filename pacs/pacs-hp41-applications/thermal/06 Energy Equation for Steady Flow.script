@@ -1,0 +1,45 @@
+model: 41cv
+module: THERMAL.MOD
+source: HP-41C Thermal and Transport Science Pac manual, pages 36-38 (PDF pages 38-40), examples 1 and 2
+# Unit strings are keyed in ALPHA: digits as shift <digit>, "/" as shift /. Each manual row shows the display after its keys.
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 012
+# Example 1: pump power for a water tower
+xeq: ENERGY                    => DENS=?
+keys: 62.4 R/S                 => UNITS DENS?
+keys: L B M shift / F T shift 3 R/S => MDOT=?
+keys: 10000 R/S                => UNITS MDOT?
+keys: L B M shift / H R R/S    => V1=?
+# V1 = 0 is set on initialization: skip the input
+keys: R/S                      => V2=?
+keys: 20 R/S                   => UNITS V2?
+keys: F T shift / S R/S        => Z2-Z1=?
+keys: 100 R/S                  => UNITS Z2-Z1?
+keys: F T R/S                  => P2-P1=?
+keys: 2 R/S                    => UNITS P2-P1?
+keys: P S I R/S                => PWRIN=?
+# PWRIN is the unknown: skip the input
+keys: R/S                      => V Z P PWR
+keys: D                        => UNITS PWRIN?
+# The manual prints PWRIN=0.56HP (no space before the unit); the module shows PWRIN=0.56 HP (known difference, formatting).
+keys: H P R/S                  => PWRIN=0.56 HP
+# Example 2: pressure difference in a converging passage, all SI (unit prompts skipped)
+xeq: ENERGY                    => DENS=?
+keys: 735 R/S                  => UNITS DENS?
+keys: R/S                      => MDOT=?
+keys: R/S                      => Q=?
+keys: 20 R/S                   => UNITS Q?
+keys: R/S                      => V1=?
+keys: 3 R/S                    => UNITS V1?
+keys: R/S                      => V2=?
+keys: 15 R/S                   => UNITS V2?
+keys: R/S                      => Z2-Z1=?
+keys: 3.7 CHS R/S              => UNITS Z2-Z1?
+keys: R/S                      => P2-P1=?
+keys: R/S                      => PWRIN=?
+keys: R/S                      => V Z P PWR
+keys: C                        => UNITS P2-P1?
+# The display is 12 characters: P2-P1=-52,710.82 PA shows as its last 12 characters.
+keys: R/S                      => =-52,710.82 PA

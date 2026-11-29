@@ -1,0 +1,32 @@
+model: 41cv
+module: SECURITIES.MOD
+source: HP-41C Securities Pac manual (00041-90129), Convertible Bond Investment Analysis, pages 39-40 (PDF pages 43-44), the example (questions 1 and 2)
+xeq: SIZE
+keys: 016
+xeq: CBOND                     => CFACT=?
+keys: 24.39 R/S                => BPRC=?
+keys: 88.5 R/S                 => CVAL=36.29
+keys: R/S                      => SPRC=?
+keys: 22.5 R/S                 => PREM=61.27
+keys: R/S                      => CPN=?
+keys: 3.125 R/S                => CYLD=3.53
+keys: R/S                      => DIV=?
+keys: 1.7 R/S                  => DYLD=41.46
+keys: R/S                      => %D=-10.21
+keys: R/S                      => SPRC=?
+keys: 35 R/S                   => BPRC=97.36
+keys: R/S                      => SPRC=?
+keys: 42 R/S                   => BPRC=102.44
+# the manual keys R/S twice here (the first shows SPRC=?, the second ST=?)
+keys: R/S                      => SPRC=?
+keys: R/S                      => ST=?
+keys: 3.101977 R/S             => MT=?
+keys: 8.151980 R/S             => N=6.86
+keys: R/S                      => AI=0.22
+keys: R/S                      => YLD=?
+keys: 8 R/S                    => IV=85.62
+keys: R/S                      => YLD=?
+keys: 9 R/S                    => IV=82.98
+# question 2: conversion price from the conversion factor
+keys: 24.39
+xeq: CONV                      => 41.00

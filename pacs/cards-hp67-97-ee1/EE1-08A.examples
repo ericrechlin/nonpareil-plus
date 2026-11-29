@@ -1,0 +1,22 @@
+# HP EE I PDF45 high-pass active filter, all component values at manual precision.
+clearflag 0
+eng 3
+input 10
+key a
+input 10
+key A
+input 1
+key b
+input 0.000001
+key B
+key D
+expect 1.000-06
+key RS
+expect 7.57903
+key RS
+expect 1.000-06
+key RS
+expect 100.0-09
+key RS
+expect 334.203
+key RS

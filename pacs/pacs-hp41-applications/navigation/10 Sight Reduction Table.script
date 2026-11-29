@@ -1,0 +1,29 @@
+model: 41cv
+module: NAVIGATION.MOD
+source: HP-41 Navigation Pac manual, page 36 (PDF page 40), examples 1, 2 and 3
+# The subroutine entry *SRT is called by XEQ ALPHA, shift and the multiply key (the
+# star in ALPHA), S R T, ALPHA, as the manual's key table prints it. FIX 2 as in
+# example 1. All displayed values agree with the manual.
+xeq: SIZE
+keys: 054
+xeq: FIX
+keys: 2                        => 0.00
+xeq: SRT                       => T=?
+keys: 30 R/S                   => L=?
+keys: 45 R/S                   => D=?
+keys: 0 R/S                    => Hc=37.76
+keys: x≷y                      => 219.23
+keys: 120 ENTER
+keys: 150 -                    => -30.00
+keys: 0 ENTER                  => 0.00
+keys: 45
+keys: XEQ ALPHA shift * S R T ALPHA => 37.76
+keys: 90 -
+keys: 60 CHS *                 => 3,134.33
+keys: x≷y                      => 26.57
+keys: 115 ENTER                => 115.00
+keys: 33.5 ENTER               => 33.50
+keys: 57.35
+xeq: HR                        => 57.58
+keys: XEQ ALPHA shift * S R T ALPHA => 16.08
+keys: x≷y                      => 329.63

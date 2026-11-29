@@ -1,0 +1,35 @@
+model: 41cv
+module: CIRCUIT.MOD
+module: 82143a.mod
+source: HP-41C Circuit Analysis Pac manual, Ladder Network Analysis Program, example 1, pages 25-26 (PDF pages 29-30): the Bode plot needs the HP-82143A printer
+# The display shows the last 12 characters of ICIS=2,500.00,100.00 and of
+# ZL=5,000.00+J0.00.
+# With the printer plugged in the entered elements and the plot are printed,
+# not shown (the printer needs no R/S); the printed lines are not checked.
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 051
+xeq: LNAP                      => BEGIN INPUT
+keys: .638 EEX CHS 6 B         => CS=6.38E-7
+keys: 1 EEX 6 shift A          => RP=1,000,000.00
+keys: 2500 ENTER 100 shift D   => =2,500.00,100.00
+keys: 3183 EEX CHS 12 shift B  => CP=3.18E-9
+keys: 5000 ENTER 0 E           => =5,000.00+J0.00
+keys: F                        => FMIN=?
+keys: 10 R/S                   => FMAX=?
+keys: 100000 R/S               => FINCR=?
+keys: 10 USER sqrt sqrt USER CHS R/S => FUNCTION?
+# The manual now keys PVdB R/S, 20 R/S, 50 R/S, 50 R/S for the printed Bode plot of
+# V2/V1 in dB (Ymin 20, Ymax 50, axis 50). The lowercase d is the shifted D key in
+# ALPHA. The program leaves ALPHA on at FUNCTION?, so ALPHA is pressed off, the name
+# is typed, and ALPHA is pressed on again. The plot is graphics on the printer paper
+# and has no value to check; the script waits for it to finish.
+keys: ALPHA
+alpha: PVdB
+keys: ALPHA
+keys: R/S                      => YMIN=?
+keys: 20 R/S                   => YMAX=?
+keys: 50 R/S
+keys: 50 R/S
+wait: 1500

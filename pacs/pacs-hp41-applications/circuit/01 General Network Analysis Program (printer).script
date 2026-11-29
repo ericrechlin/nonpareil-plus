@@ -1,0 +1,109 @@
+model: 41cv
+module: CIRCUIT.MOD
+module: 82143a.mod
+source: HP-41C Circuit Analysis Pac manual, General Network Analysis Program, examples 2, 3 and 4, pages 14-19 (PDF pages 18-23): the keystrokes assume the HP-82143A printer
+# With the printer plugged in, results, the circuit review and plots are
+# printed, not shown, and the printer needs no R/S after a prompt. Only
+# what the display still shows is checked; the printed lines are not.
+# Example 2: Bode plot of the transistor amplifier.
+xeq: SIZE
+keys: 062
+xeq: GNAP                      => NODES=?
+keys: 3 R/S                    => BRANCHES=?
+keys: 5 R/S
+keys: .638 EEX CHS 6 B         => NODES: FR.TO=?
+keys: 1.03 R/S
+keys: 2494 A                   => NODES: FR.TO=?
+keys: 3 R/S
+keys: .04 D                    => INPUT: V+.V-=?
+keys: 3 R/S                    => OUTPUT:IL.IE=?
+keys: 2 R/S
+keys: 5000 A                   => NODES: FR.TO=?
+keys: 2 R/S
+keys: 3183 EEX CHS 12 B        => NODES: FR.TO=?
+keys: 2 R/S                    => DONE
+keys: shift E
+wait: 30
+keys:
+keys: F                        => FMIN=?
+keys: 10 R/S                   => FMAX=?
+keys: 1 EEX 5 R/S              => F INCR =?
+keys: 10 USER sqrt sqrt USER CHS R/S => READY
+keys: H                        => YMIN=?
+keys: 20 R/S                   => YMAX=?
+keys: 50 R/S                   => AXIS=?
+keys: 50 R/S
+wait: 1500
+keys:
+# Example 3: Bode plots of an RLC circuit, 100 Hz to 100 kHz.
+xeq: SIZE
+keys: 059
+xeq: GNAP                      => NODES=?
+keys: 3 R/S                    => BRANCHES=?
+keys: 4 R/S
+keys: 200 EEX CHS 6 C          => NODES: FR.TO=?
+keys: 1.02 R/S
+keys: .33 A                    => NODES: FR.TO=?
+keys: 2.03 R/S
+keys: 220 EEX CHS 6 B          => NODES: FR.TO=?
+keys: 3 R/S
+keys: 20 A                     => NODES: FR.TO=?
+keys: 2 R/S                    => DONE
+keys: F                        => FMIN=?
+keys: 100 R/S                  => FMAX=?
+keys: 1 EEX 5 R/S              => F INCR =?
+keys: 10 USER sqrt sqrt sqrt USER CHS R/S => READY
+keys: H                        => YMIN=?
+keys: 50 CHS R/S               => YMAX=?
+keys: 10 R/S                   => AXIS=?
+keys: 0 R/S
+wait: 1500
+keys:
+keys: I                        => YMIN=?
+keys: 188 CHS R/S              => YMAX=?
+keys: 188 R/S                  => AXIS=?
+keys: 0 R/S
+wait: 1500
+keys:
+# Example 4: input impedance of a crystal model, plotted with the label Z IN.
+xeq: SIZE
+keys: 076
+xeq: GNAP                      => NODES=?
+keys: 4 R/S                    => BRANCHES=?
+keys: 5 R/S
+keys: 1 D                      => INPUT: V+.V-=?
+keys: 1 R/S                    => OUTPUT:IL.IE=?
+keys: .02 R/S
+keys: 4.85 EEX CHS 12 B        => NODES: FR.TO=?
+keys: 2 R/S
+keys: 138.5 EEX CHS 18 B       => NODES: FR.TO=?
+keys: 2.03 R/S
+keys: 500 EEX CHS 3 C          => NODES: FR.TO=?
+keys: 3.04 R/S
+keys: 10 A                     => NODES: FR.TO=?
+keys: 4 R/S                    => DONE
+keys: F                        => FMIN=?
+keys: 19125300 R/S             => FMAX=?
+keys: 19125800 R/S             => F INCR =?
+keys: 50 R/S                   => READY
+# The manual now keys in a two-line program, GTO .. (PACKING), PRGM, LBL "Z IN",
+# GTO "H<F>", PRGM, then stores Ymin 0 in 00, Ymax 50000 in 01, the name "Z IN" in
+# 04 (no axis) and 11, and runs XEQ PRPLOTP. The characters < and > are the shifted
+# I and J keys in ALPHA (the 41's back faceplate). The plot is graphics on the
+# printer paper and has no value to check; the script waits for it to finish.
+keys: shift RCL . .
+keys: PRGM
+keys: shift STO
+alpha: Z IN                    => 01 LBL?Z IN
+keys: shift RCL
+alpha: H<F>
+keys: PRGM
+keys: 0 STO 00
+keys: 50000 STO 01
+alpha: Z IN
+keys: ALPHA shift STO 04
+keys: shift STO 11
+keys: ALPHA
+xeq: PRPLOTP
+print: (graphics)
+wait: 1500

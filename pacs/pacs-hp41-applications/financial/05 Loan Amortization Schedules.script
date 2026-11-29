@@ -1,0 +1,61 @@
+model: 41cv
+module: FINANCE.MOD
+source: HP-41C Financial Decisions Pac manual (00041-90042 Rev. B), Loan Amortization Schedules, pages 31-32 (PDF pages 35-36), examples 1 and 2
+xeq: SIZE
+keys: 013
+xeq: AMORT                     => CLR?
+keys: R/S                      => I=?
+keys: 9.25 ENTER 12 / R/S      => PV=?
+keys: 80000 R/S                => PMT=?
+keys: 1297.30 R/S              => P1=?
+keys: 1 R/S                    => P2=?
+keys: 2 R/S                    => END?
+keys: R/S                      => SCHEDULE?
+keys: R/S                      => PER 1
+keys: R/S                      => INT=616.67
+keys: R/S                      => PRN=680.63
+keys: R/S                      => BAL=79,319.37
+keys: R/S                      => PER 2
+keys: R/S                      => INT=611.42
+keys: R/S                      => PRN=685.88
+keys: R/S                      => BAL=78,633.49
+keys: R/S                      => ?INT=1,228.09
+keys: R/S                      => ?PRN=1,366.51
+keys: R/S                      => BAL=78,633.49
+xeq: AMORT                     => CLR?
+keys: N R/S                    => I=0.77?
+keys: R/S                      => PV=80,000.00?
+keys: R/S                      => PMT=1,297.30?
+keys: R/S                      => P1=1?
+keys: R/S                      => P2=2?
+keys: 12 R/S                   => END?
+keys: R/S                      => SCHEDULE?
+keys: N R/S
+wait: 120
+keys:                          => ?INT=7,044.68
+keys: R/S                      => ?PRN=8,522.92
+keys: R/S                      => BAL=71,477.08
+xeq: SIZE                      # MONEY needs SIZE 015 (page 14); the example gives no SIZE for it
+keys: 015
+xeq: MONEY                     => CLR?
+keys: R/S                      => END?
+keys: R/S                      => READY
+keys: 25 shift A               => 300.00
+keys: 8 shift B                => 0.67
+keys: 175000 C                 => 175,000.00
+keys: D                        => PMT=-1,350.68
+xeq: AMORT                     => CLR?
+keys: N R/S                    => I=0.67?
+keys: R/S                      => PV=175,000.00?
+keys: R/S                      => PMT=-1,350.68?
+# the manual prints -1350.68 (no separator); the display here follows FIX 2 with separators
+xeq: RND                       => -1,350.68
+keys: R/S                      => P1=0?
+keys: 1 R/S                    => P2=130?
+keys: 60 R/S                   => END?
+keys: R/S                      => SCHEDULE?
+keys: N R/S
+wait: 120
+keys:                          => ?INT=67,520.07
+keys: R/S                      => ?PRN=13,520.73
+keys: R/S                      => BAL=161,479.27

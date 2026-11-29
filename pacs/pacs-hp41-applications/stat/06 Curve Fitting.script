@@ -1,0 +1,76 @@
+model: 41cv
+module: STAT.MOD
+source: HP-41C Stat Pac manual (00041-90030 Rev. E), Curve Fitting, pages 34-37 (PDF pages 36-39), examples 1 to 4
+# The display shows the Greek capital sigma as ?. Each data point is keyed on
+# its own line (the next digit must wait for the program to stop).
+# Example 1: straight line
+xeq: SIZE
+keys: 016
+keys: XEQ ALPHA shift x≷y L I N ALPHA   => ?LIN
+keys: 40.5 ENTER 104.5 A
+keys: 38.6 ENTER 102 A
+keys: 37.9 ENTER 100 A
+keys: 36.2 ENTER 97.5 A
+keys: 35.2 ENTER 95.5 A
+keys: 35.2 ENTER 95.5 C
+keys: 35.1 ENTER 95.5 A
+keys: 34.6 ENTER 94 A          => 6.00
+keys: E                        => R2=0.99
+keys: R/S                      => a=33.53
+keys: R/S                      => b=1.76
+keys: 37 R/S                   => Y.=98.65
+keys: 35 R/S                   => Y.=95.13
+# Example 2: exponential curve
+xeq: SIZE
+keys: 016
+keys: XEQ ALPHA shift x≷y E X P ALPHA   => ?EXP
+keys: .72 ENTER 2.16 A
+keys: 1.31 ENTER 1.61 A
+keys: 1.95 ENTER 1.16 A
+keys: 2.58 ENTER .85 A
+keys: 3.15 ENTER .05 A
+keys: 3.15 ENTER .05 C
+keys: 3.14 ENTER 0.5 A         => 5.00
+keys: E                        => R2=0.98
+keys: R/S                      => a=3.45
+keys: R/S                      => b=-0.58
+keys: 1.5 R/S                  => Y.=1.44
+keys: 2.0 R/S                  => Y.=1.08
+# Example 3: logarithmic curve
+xeq: SIZE
+keys: 016
+keys: XEQ ALPHA shift x≷y L O G ALPHA   => ?LOG
+keys: 3 ENTER 1.5 A
+keys: 4 ENTER 9.3 A
+keys: 6 ENTER 23.4 A
+keys: 10 ENTER 45.8 A
+keys: 12 ENTER 6.01 A
+keys: 12 ENTER 6.01 C
+keys: 12 ENTER 60.1 A          => 5.00
+keys: E                        => R2=0.98
+keys: R/S                      => a=-47.02
+keys: R/S                      => b=41.39
+keys: 8 R/S                    => Y.=39.06
+keys: 14.5 R/S                 => Y.=63.67
+# Example 4: power curve
+xeq: SIZE
+keys: 016
+keys: XEQ ALPHA shift x≷y P O W ALPHA   => ?POW
+keys: 10 ENTER 0.95 A
+keys: 12 ENTER 1.05 A
+keys: 15 ENTER 1.25 A
+keys: 17 ENTER 1.41 A
+keys: 20 ENTER 1.73 A
+keys: 22 ENTER 2.00 A
+keys: 25 ENTER 2.53 A
+keys: 27 ENTER 2.98 A
+keys: 30 ENTER 3.85 A
+keys: 32 ENTER 4.59 A
+keys: 35 ENTER 60.2 A
+keys: 35 ENTER 60.2 C
+keys: 35 ENTER 6.02 A          => 11.00
+keys: E                        => R2=0.94
+keys: R/S                      => a=0.03
+keys: R/S                      => b=1.46
+keys: 18 R/S                   => Y.=1.76
+keys: 23 R/S                   => Y.=2.52

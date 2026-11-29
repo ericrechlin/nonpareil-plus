@@ -1,0 +1,35 @@
+model: 41cv
+module: STRESS.MOD
+source: HP-41C Stress Analysis Pac manual, pages 49-51 (PDF pages 51-53), examples 1 and 2
+# The angle symbol (the manual's delta with a bar) shows as ?. TAUMAX=2.847E3 shows as its
+# last 12 characters, AUMAX=2.847E3.
+# Example 1: rectangular rosette
+xeq: ENG
+keys: 3
+xeq: SIZE
+keys: 010
+xeq: REC                       => e0=?
+keys: 90 EEX CHS 6 R/S         => e45=?
+keys: 137 EEX CHS 6 R/S        => e90=?
+keys: 305 EEX CHS 6 R/S        => e1=320.9E-6
+keys: R/S                      => e2=74.14E-6
+keys: R/S                      => ?=14.69E0
+keys: R/S                      => E=?
+keys: 30 EEX 6 R/S             => POISSON=?
+keys: .3 R/S                   => S1=11.31E3
+keys: R/S                      => S2=5.618E3
+keys: R/S                      => AUMAX=2.847E3
+keys: R/S                      => ?=14.69E0
+# Example 2: delta rosette
+xeq: DELTA                     => e0=?
+keys: 400 EEX CHS 6 R/S        => e60=?
+keys: 200 CHS EEX CHS 6 R/S    => e120=?
+keys: 20 CHS EEX CHS 6 R/S     => e1=415.5E-6
+keys: R/S                      => e2=-295.5E-6
+keys: R/S                      => ?=-8.498E0
+keys: R/S                      => E=?
+keys: 30 EEX 6 R/S             => POISSON=?
+keys: .3 R/S                   => S1=10.78E3
+keys: R/S                      => S2=-5.633E3
+keys: R/S                      => AUMAX=8.204E3
+keys: R/S                      => ?=-8.498E0

@@ -1,0 +1,47 @@
+model: 41cv
+module: SURVEY.MOD
+source: HP-41 Surveying Pac manual, pages 79-81 (PDF pages 83-85), examples 1 and 2
+# Example 1: the keystroke list prints "12507.72" for point 4's easting, but the data table
+# on the same page gives 2507.720; 2507.72 is keyed here.
+xeq: SIZE
+keys: 014
+# --- Example 1
+xeq: COORD                     => ROT. ?=?
+keys: R/S                      => N1 OLD=?
+keys: 999.063 R/S              => E1 OLD=?
+keys: 1932.096 R/S             => N2 OLD=?
+keys: 1011.164 R/S             => E2 OLD=?
+keys: 2810.942 R/S             => N1 NEW=?
+keys: 1932 R/S                 => E1 NEW=?
+keys: 1000 R/S                 => N2 NEW=?
+keys: 2811 R/S                 => E2 NEW=?
+keys: 1011 R/S                 => 0.7170
+keys: 1712.901 ENTER
+keys: 3775.734 A               => NEW=3,794.0557
+keys: R/S                      => NEW=334.7517
+keys: 1566.005 ENTER
+keys: 2507.72 A                => NEW=2,522.4175
+keys: R/S                      => NEW=448.2930
+keys: 2600 ENTER
+keys: 1500 B                   => OLD=516.8665
+keys: R/S                      => OLD=2,612.8967
+# --- Example 2
+keys: E                        => ROT. ?=?
+keys: 3 CHS R/S                => SCALE FACT.=?
+keys: R/S                      => N1 OLD=?
+keys: 150 R/S                  => E1 OLD=?
+keys: 400 R/S                  => N1 NEW=?
+keys: 100 R/S                  => E1 NEW=?
+keys: 350 R/S                  => 100.0000
+keys: 224.54 ENTER
+keys: 561.673 A                => NEW=165.9765
+keys: R/S                      => NEW=515.3526
+keys: 356.577 ENTER
+keys: 468.71 A                 => NEW=302.6979
+keys: R/S                      => NEW=429.4272
+keys: 187.151 ENTER
+keys: 261.767 B                => OLD=232.4138
+keys: R/S                      => OLD=307.3268
+keys: 285.12 ENTER
+keys: 397.85 B                 => OLD=337.3706
+keys: R/S                      => OLD=438.0960

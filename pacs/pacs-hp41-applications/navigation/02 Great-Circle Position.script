@@ -1,0 +1,20 @@
+model: 41cv
+module: NAVIGATION.MOD
+source: HP-41 Navigation Pac manual, page 13 (PDF page 17), example
+# HR shows 3.3 here, not the manual's 3.2500: the module leaves FIX 1 set (format only;
+# 3.15 HR is 3.25 as the product 16 x HR shows). The manual prints LO2=119:39:57W;
+# the module shows 119:39:58W. Independent: spherical formula gives 119:39:57.93W,
+# so the module rounds and the manual truncates (KNOWN DIFFERENCE).
+xeq: SIZE
+keys: 011
+xeq: GCPOS                     => L1=0:00:00N?
+keys: 33.3107 R/S              => LO1=0:00:00W?
+# Manual prints the prompt D=? (it assumes cleared registers); the module shows
+# the stored distance with its unit, as for every prompt after the first.
+keys: 118.3832 R/S             => D=0.0NMI?
+keys: 3.15
+xeq: HR                        => 3.3
+keys: 16 *
+keys: R/S                      => HI=0.0?
+keys: 260.6 R/S                => L2=33:22:22N
+keys: R/S                      => LO2=119:39:58W

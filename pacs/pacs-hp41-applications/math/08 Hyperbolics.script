@@ -1,0 +1,17 @@
+model: 41cv
+module: MATH.MOD
+source: HP-41 Math Pac manual, page 45 (PDF page 47), examples 1 and 2
+xeq: SIZE
+keys: 001
+keys: 2.5
+xeq: SINH                      => 6.0502
+keys: 3.2
+xeq: COSH                      => 12.2866
+keys: 1.9
+xeq: TANH                      => 0.9562
+keys: 2.4
+xeq: ASINH                     => 1.6094
+keys: 90
+xeq: ACOSH                     => 5.1929
+keys: .65 CHS
+xeq: ATANH                     => -0.7753

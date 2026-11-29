@@ -1,0 +1,27 @@
+model: 41cv
+module: CLINICAL.MOD
+source: HP-41C Clinical Lab and Nuclear Medicine Pac manual, Oxygen Saturation and Content, pages 28-29 (PDF pages 32-33), examples 1, 2 and 3
+# The display shows the not-equal sign as '?'; long prompts show as their last
+# 12 characters. Printer-only lines in parentheses are not shown.
+xeq: SIZE
+keys: 016
+# The script's xeq: cannot type the digit of O2SAT in ALPHA mode, so the keys are given
+# one by one (ALPHA O, shift 2 for the digit 2, S A T).
+keys: XEQ ALPHA O shift 2 S A T ALPHA => PTNT?=?
+keys: 10183 R/S                => BT=?
+keys: 40 R/S                   => BT CORR?
+keys: N R/S                    => PCO2=?
+keys: 45 R/S                   => PH=?
+keys: 7.35 R/S                 => PO2=?
+keys: 75 R/S                   => %SAT=90.92
+keys: R/S                      => HGB=?
+keys: 16 R/S                   => O2 CONT.=19.68
+# Example 2
+keys: B                        => PO2=?
+keys: 103 CHS R/S              => %SAT=97.72
+keys: R/S                      => HGB=?
+keys: 14.5 R/S                 => O2 CONT.=19.31
+# Example 3
+keys: C                        => %SAT=?
+keys: 92 R/S                   => HGB=?
+keys: 16 R/S                   => O2 CONT.=20.04

@@ -1,0 +1,23 @@
+model: 41cv
+module: SECURITIES.MOD
+source: HP-41C Securities Pac manual (00041-90129), Bull Spread Option Strategy, pages 30-31 (PDF pages 34-35), examples I (matched) and II (unmatched)
+xeq: SIZE
+keys: 009
+xeq: BULL                      => NO SOLD=?
+keys: 5 R/S                    => PRC=?
+keys: 2.875 R/S                => EXPRC=?
+keys: 30 R/S                   => NO BOUGHT=?
+keys: 5 R/S                    => PRC=?
+keys: 6 R/S                    => EXPRC=?
+keys: 25 R/S                   => CPRC=?
+keys: 28.75 R/S                => DBE=28.13
+keys: R/S                      => %CH=-2.17
+keys: R/S                      => UBE=INF
+keys: R/S                      => %CH=-100.00
+# Example II (unmatched): change the number sold to 10 (R01) and bought to 7 (R04)
+keys: 10 STO 01
+keys: 7 STO 04
+xeq: DBEP                      => DBE=26.89
+keys: R/S                      => %CH=-6.46
+xeq: UBEP                      => UBE=37.25
+keys: R/S                      => %CH=29.57

@@ -1,0 +1,61 @@
+model: 41cv
+module: STRUCTURAL.MOD
+module: 82143a.mod
+source: HP-41C Structural Analysis Pac manual, Simply Supported Continuous Beams, pages 37-39 (PDF pages 41-43), example 2 (plot of the moment distribution of span 1, with the printer)
+# The plot itself (PLOT OF BEAM, the units lines, the scale and the graph rows) is graphics and is not checked.
+xeq: ENG
+keys: 3
+xeq: SIZE
+keys: 039
+xeq: SIMPLE                    => L=?
+keys: 177.17 R/S               => RDY A-I
+keys: 88.58 ENTER 30000 shift C => 0.000 00
+keys: 177.17 ENTER
+keys: 778.3 CHS EEX 3 shift E  => 0.000 00
+keys: H
+print: SIMPLE
+print: L=177.2E0
+print: E*I=0.000E0
+print: a=88.58E0
+print: P=30.00E3
+print: c=177.2E0
+print: M=-778.3E3
+print: END
+keys:                          => X INC?
+keys: 10 R/S
+print: X=0.000E0
+print: MX=0.000E0
+print: X=10.00E0
+print: MX=106.1E3
+print: X=20.00E0
+print: MX=212.2E3
+print: X=30.00E0
+print: MX=318.2E3
+print: X=40.00E0
+print: MX=424.3E3
+print: X=50.00E0
+print: MX=530.4E3
+print: X=60.00E0
+print: MX=636.5E3
+print: X=70.00E0
+print: MX=742.6E3
+print: X=80.00E0
+print: MX=848.6E3
+print: X=90.00E0
+print: MX=912.1E3
+print: X=100.0E0
+print: MX=718.2E3
+print: X=110.0E0
+print: MX=524.3E3
+print: X=120.0E0
+print: MX=330.3E3
+print: X=130.0E0
+print: MX=136.4E3
+print: X=140.0E0
+print: MX=-57.50E3
+print: X=150.0E0
+print: MX=-251.4E3
+print: X=160.0E0
+print: MX=-445.3E3
+print: X=170.0E0
+print: MX=-639.3E3

@@ -1,0 +1,29 @@
+model: 41cv
+module: REAL-ESTATE.MOD
+source: HP-41C Real Estate Pac manual, Home Owner's Equity Analysis, pages 53-54 (PDF pages 57-58), example
+xeq: SIZE
+keys: 021
+xeq: EQ                        => PRICE=?
+keys: 62500 R/S                => DOWN PMT=?
+keys: 12500 R/S                => % INT=?
+keys: 13.25 R/S                => TERM=?
+keys: 30 R/S                   => PMT=562.89
+keys: R/S                      => % APPREC=?
+keys: 10 R/S                   => MONS YR 1=?
+keys: 10 R/S                   => TAXES=?
+keys: 1437.50 R/S              => % INCREASE=?
+keys: 8 R/S                    => YEAR 1
+keys: R/S                      => ?PMT=682.68
+keys: R/S                      => ?EQ=17,821.93
+keys: R/S                      => ?DED=6,713.22
+keys: R/S                      => VAL=67,708.33
+keys: R/S                      => YEAR 2
+keys: R/S                      => ?PMT=692.27
+keys: R/S                      => ?EQ=24,746.62
+keys: R/S                      => ?DED=8,153.33
+keys: R/S                      => VAL=74,479.17
+keys: R/S                      => YEAR 3
+keys: R/S                      => ?PMT=702.62
+keys: R/S                      => ?EQ=32,370.06
+keys: R/S                      => ?DED=8,255.86
+keys: R/S                      => VAL=81,927.08

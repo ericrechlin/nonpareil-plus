@@ -1,0 +1,89 @@
+model: 41cv
+module: STRUCTURAL.MOD
+module: 82143a.mod
+source: HP-41C Structural Analysis Pac manual, Beams, pages 25-29 (PDF pages 29-33), example 3 (plot, with the printer)
+# The plot itself (PLOT OF BEAM, the X and Y UNITS lines, the scale and the graph rows) is
+# graphics and is not checked.
+xeq: ENG
+keys: 3
+xeq: SIZE
+keys: 031
+xeq: SIMPLE                    => L=?
+keys: 70 R/S                   => RDY A-I
+keys: 20 ENTER 400 shift C
+keys: 50 ENTER 1000 shift C
+keys: 37 shift B
+keys: 70 ENTER 10000 CHS shift E
+keys: H
+print: SIMPLE
+print: L=70.00E0
+print: E*I=0.000E0
+print: a=20.00E0
+print: P=400.0E0
+print: a=50.00E0
+print: P=1.000E3
+print: W=37.00E0
+print: c=70.00E0
+print: M=-10.00E3
+print: END
+# The manual prints X INC=? (page 23 table) and XINC? (page 26); the module shows X INC?, which is a transient prompt spacing only.
+keys:                          => X INC?
+keys: 2.5 R/S
+print: X=0.000E0
+print: MX=0.000E0
+print: X=2.500E0
+print: MX=4.193E3
+print: X=5.000E0
+print: MX=8.155E3
+print: X=7.500E0
+print: MX=11.89E3
+print: X=10.00E0
+print: MX=15.39E3
+print: X=12.50E0
+print: MX=18.65E3
+print: X=15.00E0
+print: MX=21.69E3
+print: X=17.50E0
+print: MX=24.50E3
+print: X=20.00E0
+print: MX=27.07E3
+print: X=22.50E0
+print: MX=28.41E3
+print: X=25.00E0
+print: MX=29.53E3
+print: X=27.50E0
+print: MX=30.41E3
+print: X=30.00E0
+print: MX=31.06E3
+print: X=32.50E0
+print: MX=31.48E3
+print: X=35.00E0
+print: MX=31.66E3
+print: X=37.50E0
+print: MX=31.62E3
+print: X=40.00E0
+print: MX=31.34E3
+print: X=42.50E0
+print: MX=30.84E3
+print: X=45.00E0
+print: MX=30.10E3
+print: X=47.50E0
+print: MX=29.13E3
+print: X=50.00E0
+print: MX=27.93E3
+print: X=52.50E0
+print: MX=24.00E3
+print: X=55.00E0
+print: MX=19.83E3
+print: X=57.50E0
+print: MX=15.44E3
+print: X=60.00E0
+print: MX=10.81E3
+print: X=62.50E0
+print: MX=5.958E3
+print: X=65.00E0
+print: MX=869.6E0
+print: X=67.50E0
+print: MX=-4.450E3
+print: X=70.00E0
+print: MX=0.000E0

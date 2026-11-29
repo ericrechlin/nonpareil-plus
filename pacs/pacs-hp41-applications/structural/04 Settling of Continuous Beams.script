@@ -1,0 +1,35 @@
+model: 41cv
+module: STRUCTURAL.MOD
+source: HP-41C Structural Analysis Pac manual, Settling of Continuous Beams, page 43 (PDF page 47), the example
+# MOMENTS takes a few seconds, so the script waits before checking its first prompt.
+xeq: ENG
+keys: 3
+xeq: SIZE
+keys: 040
+xeq: FIXL                      => L=?
+keys: 110 R/S                  => RDY A-I
+keys: 5 ENTER 30 EEX 6 shift A
+keys: 0 ENTER 0 shift C
+xeq: SPAN                      => L=?
+keys: 80 R/S
+keys: 0 ENTER 0 shift C
+xeq: SPAN                      => L=?
+keys: 120 R/S
+keys: 75 ENTER 5000 shift C
+xeq: SPAN                      => L=?
+xeq: SETTLE                    => L1=?
+keys: 110 R/S                  => DELTA2=?
+keys: 3.6 R/S                  => L2=?
+keys: 80 R/S                   => DELTA3=?
+keys: 0 R/S                    => L3=?
+keys: 120 R/S                  => DELTA4=?
+keys: 4 CHS R/S                => END
+xeq: MOMENTS
+wait: 10
+keys:                          => INT MOMENTS
+keys: R/S                      => M1L=266.8E3
+keys: R/S                      => M1R=-266.8E3
+keys: R/S                      => M2L=-265.8E3
+keys: R/S                      => M2R=265.8E3
+keys: R/S                      => M3L=21.41E3
+keys: R/S                      => M3R=-21.41E3

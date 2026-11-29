@@ -1,0 +1,23 @@
+model: 41cv
+module: PETROLEUM.MOD
+source: HP-41C Petroleum Fluids Pac manual (00041-90288 Rev. C), Water Isothermal Compressibility, pages 92-97 (PDF pages 94-99), examples 1 and 2
+xeq: SIZE
+keys: 020
+xeq: CW
+keys: Y R/S                    => %NACL=?
+keys: R/S                      => PPM=?
+keys: 30000 R/S                => T=?
+keys: 200 R/S                  => P=?
+keys: 3000 R/S                 => CW=3.2549E-6
+xeq: CW                        => RSW>0? Y/N:Y
+keys: N R/S                    => %NACL=?
+keys: R/S                      => PPM=?
+keys: R/S                      => T=?
+keys: R/S                      => P=?
+keys: R/S                      => CW=2.8682E-6
+xeq: SF
+keys: 06
+xeq: %NACL                     => %NACL=?
+keys: R/S                      => PPM=?
+keys: 2 EEX 5 R/S              => 20.0000
+xeq: CCW                       => 2.5259 -06

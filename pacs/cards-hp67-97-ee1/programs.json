@@ -1,0 +1,383 @@
+{
+  "pac": "EE Pac I (HP; transcribed by Teenix)",
+  "program_count": 18,
+  "verified_program_count": 18,
+  "verified_side_count": 37,
+  "remaining_programs": [],
+  "programs": [
+    {
+      "number": 1,
+      "id": "EE1-01A1",
+      "title": "Network Transfer Functions",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        13
+      ],
+      "card_files": [
+        "EE1-01A1.xml",
+        "EE1-01A1-2.xml",
+        "EE1-01-output-manual.xml",
+        "EE1-01-output-manual-2.xml"
+      ],
+      "source_identity": "Primary-manual ROM-written Output + exact Teenix Input; official edition mapping not asserted",
+      "card_origin": "mixed-exact-Teenix-and-manual-ROM",
+      "listing_origin": "primary-manual PDF96-97",
+      "execution_models": [
+        "67",
+        "97"
+      ],
+      "stamp_coverage": "Output stage only; full four-side direct workflow"
+    },
+    {
+      "number": 2,
+      "id": "EE1-02A",
+      "title": "Reactive L-Network Impedance Matching",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        18
+      ],
+      "card_files": [
+        "EE1-02A.xml"
+      ],
+      "source_identity": "Teenix EE archive; HP67-format envelope, official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 3,
+      "id": "EE1-03A",
+      "title": "Class A Transistor Amplifier Bias Optimization",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        24,
+        25
+      ],
+      "card_files": [
+        "EE1-03A.xml",
+        "EE1-03A-2.xml"
+      ],
+      "source_identity": "Teenix EE archive; HP67-format envelope, official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ],
+      "stamp_coverage": "Full program, final published power gain"
+    },
+    {
+      "number": 4,
+      "id": "EE1-04A",
+      "title": "Transistor Amplifier Performance",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        28
+      ],
+      "card_files": [
+        "EE1-04A.xml",
+        "EE1-04A-2.xml"
+      ],
+      "source_identity": "Teenix EE archive; HP67-format envelope, official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 5,
+      "id": "EE1-05A",
+      "title": "Transistor Configuration Conversion",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        32
+      ],
+      "card_files": [
+        "EE1-05A.xml",
+        "EE1-05A-2.xml"
+      ],
+      "source_identity": "Teenix EE archive; HP67-format envelope, official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 6,
+      "id": "EE1-06A",
+      "title": "Parameter Conversion",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        36
+      ],
+      "card_files": [
+        "EE1-06A.xml",
+        "EE1-06A-2.xml"
+      ],
+      "source_identity": "Teenix EE archive; HP67-format envelope, official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 7,
+      "id": "EE1-07B",
+      "title": "Fourier Series",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        40,
+        41
+      ],
+      "card_files": [
+        "EE1-07B.xml",
+        "EE1-07B-2.xml"
+      ],
+      "source_identity": "Teenix EE archive; HP67-format envelope, official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 8,
+      "id": "EE1-08A",
+      "title": "Active Filter Design",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        45
+      ],
+      "card_files": [
+        "EE1-08A.xml",
+        "EE1-08A-2.xml"
+      ],
+      "source_identity": "Teenix EE archive; HP67-format envelope, official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "EE1-09A1",
+      "title": "Butterworth or Chebyshev Filter Design",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        51
+      ],
+      "card_files": [
+        "EE1-09A1.xml",
+        "EE1-09A1-2.xml",
+        "EE1-09A2.xml",
+        "EE1-09A2-2.xml"
+      ],
+      "source_identity": "Teenix EE archive; HP67-format envelope, official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ],
+      "stamp_coverage": "Filter-order stage only; full four-side direct workflow"
+    },
+    {
+      "number": 10,
+      "id": "EE1-10A",
+      "title": "Bode Plot of Butterworth and Chebyshev Filters",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        55,
+        56,
+        57
+      ],
+      "card_files": [
+        "EE1-10A.xml",
+        "EE1-10A-2.xml"
+      ],
+      "source_identity": "Teenix EE archive; HP67-format envelope, official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ],
+      "stamp_coverage": "Four retained group-delay samples after single-frequency sweep segments"
+    },
+    {
+      "number": 11,
+      "id": "EE1-11A",
+      "title": "Resistive Attenuator Design",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        60
+      ],
+      "card_files": [
+        "EE1-11A.xml",
+        "EE1-11A-2.xml"
+      ],
+      "source_identity": "Teenix EE archive; HP67-format envelope, official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 12,
+      "id": "EE1-12A",
+      "title": "Smith Chart Conversions",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        64
+      ],
+      "card_files": [
+        "EE1-12A.xml"
+      ],
+      "source_identity": "Teenix EE archive; HP67-format envelope, official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 13,
+      "id": "EE1-13A",
+      "title": "Transmission Line Impedance",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        68
+      ],
+      "card_files": [
+        "EE1-13A.xml"
+      ],
+      "source_identity": "Teenix EE archive; HP67-format envelope, official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 14,
+      "id": "EE1-14A",
+      "title": "Microstrip Calculations",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        72,
+        73
+      ],
+      "card_files": [
+        "EE1-14A.xml",
+        "EE1-14A-2.xml"
+      ],
+      "source_identity": "Teenix EE archive; HP67-format envelope, official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 15,
+      "id": "EE1-15A",
+      "title": "Transmission Line Calculations",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        78
+      ],
+      "card_files": [
+        "EE1-15A.xml",
+        "EE1-15A-2.xml"
+      ],
+      "source_identity": "Teenix EE archive; HP67-format envelope, official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 16,
+      "id": "EE1-16A",
+      "title": "Unilateral Design: Figure of Merit and Gain Circles",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        82,
+        83
+      ],
+      "card_files": [
+        "EE1-16A.xml",
+        "EE1-16A-2.xml"
+      ],
+      "source_identity": "Teenix EE archive; HP67-format envelope, official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 17,
+      "id": "EE1-17A",
+      "title": "Bilateral Design: Stability, Maximum Gain, Matching",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        86
+      ],
+      "card_files": [
+        "EE1-17A.xml",
+        "EE1-17A-2.xml"
+      ],
+      "source_identity": "Teenix EE archive; HP67-format envelope, official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 18,
+      "id": "EE1-18A",
+      "title": "Bilateral Design: Gain and Stability Circles",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        91
+      ],
+      "card_files": [
+        "EE1-18A.xml",
+        "EE1-18A-2.xml"
+      ],
+      "source_identity": "Teenix EE archive; HP67-format envelope, official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "no stamp listing: dependent source workflow",
+      "execution_models": [
+        "67",
+        "97"
+      ],
+      "stamp_coverage": "Direct workflow after EE17; no separate stamping claim"
+    }
+  ],
+  "exact_archive_side_count": 35,
+  "manual_ROM_side_count": 2
+}

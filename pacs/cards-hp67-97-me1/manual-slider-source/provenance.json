@@ -1,0 +1,17 @@
+{
+  "manual_url": "https://literature.hpcalc.org/community/hp6797-pac-mecheng-en.pdf",
+  "manual_sha256": "c5bb97019b19803aa39bdc7ceb34dbd80f5b6b4d961f2337425ea7b43ce4d658",
+  "listing_pdf_pages": [
+    200,
+    201
+  ],
+  "printed_pages": [
+    "L12-01",
+    "L12-02"
+  ],
+  "instruction_count": 192,
+  "manual_mnemonics_sha256": "79774f3cfb40bc620ee9ffa4e3020bdc6ad7bbbe092e217cf30f5a03c5980648",
+  "manual_listing_sha256": "56062b10ff6b2384665de9de2b527b73b536e4fd6a8a31d0091eb1585c22e9eb",
+  "method": "All192 primary-page mnemonics visually transcribed, then translated to HP97 physical key codes. First112 agree with archived ROM SST dump; second side differs. Actual stock ROM key entry/write/reload passes independent published examples on fresh67/97.",
+  "rejected_reason": "Archive second-side instructions disagree with primary listing; angular velocity0.08 instead of143.62 at zero crank angle on both models."
+}

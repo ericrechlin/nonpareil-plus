@@ -1,0 +1,36 @@
+model: 41cv
+module: STRUCTURAL.MOD
+source: HP-41C Structural Analysis Pac manual, Effective Moment of Inertia for Concrete Sections, pages 74-75 (PDF pages 78-79), examples 1 and 2
+# Example 1 (page 74): T section
+xeq: SIZE
+keys: 018
+xeq: FIX
+keys: 2
+xeq: ITCON                     => Fc=?
+keys: 2500 R/S                 => WIDTH=?
+keys: 48 R/S                   => STEM WIDTH=?
+keys: 12 R/S                   => DEPTH TEN=?
+keys: 24 R/S                   => DEPTH COMP=?
+keys: R/S                      => THICKNESS=?
+keys: 6 R/S                    => A TEN=?
+keys: 6.32 R/S                 => Kd=6.77
+keys: R/S                      => Ic=23,721.51
+keys: R/S                      => Ma=?
+keys: 2000000 R/S              => TTL HEIGHT=?
+keys: 28 R/S                   => Mc=788,928.74
+keys: R/S                      => Ie=24,629.15
+# Example 2 (page 75): rectangular section with compression steel
+xeq: FIX
+keys: 2
+xeq: IRCON                     => Fc=?
+keys: 2500 R/S                 => WIDTH=?
+keys: 12 R/S                   => DEPTH TEN=?
+keys: 19.5 R/S                 => DEPTH COMP=?
+keys: 2 R/S                    => A TEN=?
+keys: 4 R/S                    => A COMP=?
+keys: 1.2 R/S                  => Kd=7.61
+keys: R/S                      => Ic=8,135.29
+keys: R/S                      => Ma=?
+keys: 2100000 R/S              => TTL HEIGHT=?
+keys: 22 R/S                   => Mc=363,000.00
+keys: R/S                      => Ie=8,148.27

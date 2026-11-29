@@ -1,0 +1,13 @@
+model: 41cv
+module: PETROLEUM.MOD
+source: HP-41C Petroleum Fluids Pac manual (00041-90288 Rev. C), Gas-Water Ratio, pages 108-110 (PDF pages 110-112), examples 1 and 2
+xeq: SIZE
+keys: 020
+xeq: RSW                       => %NACL=?
+keys: R/S                      => PPM=?
+keys: 25000 R/S                => T=?
+keys: 150 R/S                  => P=?
+keys: 3100 R/S                 => RSW=13.9132
+xeq: CRSW                      => 13.9132
+keys: R↓                       => 0.0026
+keys: R↓                       => 0.8766

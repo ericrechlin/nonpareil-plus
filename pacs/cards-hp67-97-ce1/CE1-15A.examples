@@ -1,0 +1,44 @@
+# Civil I PDF88-89: three-span example from the published slope-factor summary.
+eng 3
+input 3
+key a
+input 720000
+key A
+input 0.02349
+key ENTER
+input 0.02349
+key CHS
+key B
+input 109
+key ENTER
+input 30000000
+key ENTER
+input 480
+key C
+expect 1.00000
+input 0.02349
+key ENTER
+input 0.03450
+key CHS
+key B
+key c
+expect 2.00000
+input 272
+key ENTER
+input 30000000
+key ENTER
+input 480
+key C
+expect 3.00000
+input 720000
+key CHS
+key D
+wait 3000000
+expect -720.003
+# Primary listing PDF134-135 stores converged internal moments every fourth
+# register, starting at R0 for last span; read R8/R4 for the two internal
+# supports. These are the positive opposite-end moments printed on PDF89.
+recall 8
+expect 125.503
+recall 4
+expect 698.303

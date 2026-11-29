@@ -1,0 +1,506 @@
+{
+  "pac": "Mechanical Engineering Pac I (HP; transcribed by Teenix)",
+  "program_count": 23,
+  "verified_program_count": 23,
+  "verified_side_count": 50,
+  "remaining_programs": [],
+  "programs": [
+    {
+      "number": 1,
+      "id": "ME1-01A1",
+      "title": "Vector Statics",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        13,
+        15
+      ],
+      "card_files": [
+        "ME1-01A1.xml",
+        "ME1-01A1-2.xml"
+      ],
+      "source_identity": "Teenix Mechanical Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 2,
+      "id": "ME1-02A1",
+      "title": "Section Properties",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "card_files": [
+        "ME1-02A1.xml",
+        "ME1-02A1-2.xml",
+        "ME1-02A2.xml",
+        "ME1-02A2-2.xml"
+      ],
+      "source_identity": "Teenix Mechanical Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "not stamped: multi-card source workflow",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 3,
+      "id": "ME1-03A",
+      "title": "Stress on an Element",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        31,
+        32
+      ],
+      "card_files": [
+        "ME1-03A.xml",
+        "ME1-03A-2.xml"
+      ],
+      "source_identity": "Teenix Mechanical Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 4,
+      "id": "ME1-04A",
+      "title": "Soderberg's Equation for Fatigue",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        35,
+        36
+      ],
+      "card_files": [
+        "ME1-04A.xml",
+        "ME1-04A-2.xml"
+      ],
+      "source_identity": "Teenix Mechanical Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 5,
+      "id": "ME1-05A",
+      "title": "Cantilever Beams",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        40,
+        41,
+        42
+      ],
+      "card_files": [
+        "ME1-05A.xml",
+        "ME1-05A-2.xml"
+      ],
+      "source_identity": "Teenix Mechanical Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 6,
+      "id": "ME1-06A",
+      "title": "Simply Supported Beams",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        46,
+        47
+      ],
+      "card_files": [
+        "ME1-06A.xml",
+        "ME1-06A-2.xml"
+      ],
+      "source_identity": "Teenix Mechanical Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 7,
+      "id": "ME1-07A",
+      "title": "Beams Fixed at Both Ends",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        52,
+        53
+      ],
+      "card_files": [
+        "ME1-07A.xml",
+        "ME1-07A-2.xml"
+      ],
+      "source_identity": "Teenix Mechanical Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 8,
+      "id": "ME1-08A",
+      "title": "Propped Cantilever Beams",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        58,
+        59,
+        60
+      ],
+      "card_files": [
+        "ME1-08A.xml",
+        "ME1-08A-2.xml"
+      ],
+      "source_identity": "Teenix Mechanical Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "ME1-09A",
+      "title": "Helical Spring Design",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        70,
+        71
+      ],
+      "card_files": [
+        "ME1-09A.xml",
+        "ME1-09A-2.xml"
+      ],
+      "source_identity": "Teenix Mechanical Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 10,
+      "id": "ME1-10A1",
+      "title": "Four Bar Function Generator",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        77,
+        78
+      ],
+      "card_files": [
+        "ME1-10A1.xml",
+        "ME1-10A2.xml",
+        "ME1-10A2-2.xml"
+      ],
+      "source_identity": "Teenix Mechanical Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "not stamped: multi-card source workflow",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 11,
+      "id": "ME1-11A",
+      "title": "Progression of Four Bar Linkage",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        84,
+        85
+      ],
+      "card_files": [
+        "ME1-11A.xml",
+        "ME1-11A-2.xml"
+      ],
+      "source_identity": "Teenix Mechanical Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 12,
+      "id": "ME1-12-manual",
+      "title": "Progression of Slider Crank",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        91,
+        92
+      ],
+      "card_files": [
+        "ME1-12-manual.xml",
+        "ME1-12-manual-2.xml"
+      ],
+      "source_identity": "Primary HP67/97 Mechanical Engineering manual listing",
+      "card_origin": "primary-manual-ROM-written",
+      "listing_origin": "Primary manual PDF200-201 L12-01/02",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 13,
+      "id": "ME1-13A",
+      "title": "Circular Cams",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        100,
+        101
+      ],
+      "card_files": [
+        "ME1-13A.xml",
+        "ME1-13A-2.xml"
+      ],
+      "source_identity": "Teenix Mechanical Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 14,
+      "id": "ME1-14A",
+      "title": "Linear Cams",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        110,
+        111,
+        112
+      ],
+      "card_files": [
+        "ME1-14A.xml",
+        "ME1-14A-2.xml"
+      ],
+      "source_identity": "Teenix Mechanical Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 15,
+      "id": "ME1-15A",
+      "title": "Gear Forces",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        119,
+        120,
+        121
+      ],
+      "card_files": [
+        "ME1-15A.xml"
+      ],
+      "source_identity": "Teenix Mechanical Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 16,
+      "id": "ME1-16A",
+      "title": "Standard External Involute Spur Gears",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        124,
+        125
+      ],
+      "card_files": [
+        "ME1-16A.xml",
+        "ME1-16A-2.xml"
+      ],
+      "source_identity": "Teenix Mechanical Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 17,
+      "id": "ME1-17A",
+      "title": "Belt Length",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        130,
+        131
+      ],
+      "card_files": [
+        "ME1-17A.xml",
+        "ME1-17A-2.xml"
+      ],
+      "source_identity": "Teenix Mechanical Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 18,
+      "id": "ME1-18A",
+      "title": "Free Vibrations",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        134,
+        135,
+        136
+      ],
+      "card_files": [
+        "ME1-18A.xml",
+        "ME1-18A-2.xml"
+      ],
+      "source_identity": "Teenix Mechanical Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 19,
+      "id": "ME1-19B",
+      "title": "Vibrations Forced by F₀ cos ωt",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        146,
+        147,
+        148
+      ],
+      "card_files": [
+        "ME1-19B.xml",
+        "ME1-19B-2.xml"
+      ],
+      "source_identity": "Teenix Mechanical Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 20,
+      "id": "ME1-20A",
+      "title": "Equations of State",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        152,
+        153
+      ],
+      "card_files": [
+        "ME1-20A.xml",
+        "ME1-20A-2.xml"
+      ],
+      "source_identity": "Teenix Mechanical Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 21,
+      "id": "ME1-21A",
+      "title": "Isentropic Flow for Ideal Gases",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        155,
+        156
+      ],
+      "card_files": [
+        "ME1-21A.xml",
+        "ME1-21A-2.xml"
+      ],
+      "source_identity": "Teenix Mechanical Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 22,
+      "id": "ME1-22A",
+      "title": "Conduit Flow",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        160,
+        161
+      ],
+      "card_files": [
+        "ME1-22A.xml",
+        "ME1-22A-2.xml"
+      ],
+      "source_identity": "Teenix Mechanical Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 23,
+      "id": "ME1-23A1",
+      "title": "Heat Exchangers",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        170,
+        171
+      ],
+      "card_files": [
+        "ME1-23A1.xml",
+        "ME1-23A1-2.xml",
+        "ME1-23A2.xml",
+        "ME1-23A2-2.xml"
+      ],
+      "source_identity": "Teenix Mechanical Engineering archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "not stamped: multi-card source workflow",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    }
+  ],
+  "exact_archive_side_count": 48,
+  "manual_ROM_side_count": 2
+}

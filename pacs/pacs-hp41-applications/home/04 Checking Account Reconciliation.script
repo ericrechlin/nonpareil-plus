@@ -1,0 +1,24 @@
+model: 41cv
+module: HOME-MGT.MOD
+source: HP-41C Home Management Pac manual, Checking Account Reconciliation, pages 32-33 (PDF pages 36-37), example
+# Display: the "not equal" sign in CHECK#1=? and DPST#1=? shows as "?" on the emulated display.
+xeq: SIZE
+keys: 007
+xeq: CHECK                     => BANK BAL=?
+keys: 432.96 R/S               => K BOOK BAL=?
+keys: 577 R/S                  => SERV CHG=?
+keys: 1.25 R/S                 => INT=?
+keys: R/S                      => CHECK?1=?
+keys: 47.82 R/S                => CHECK?2=?
+keys: 5.63 R/S                 => CHECK?3=?
+keys: 25 R/S                   => CHECK?4=?
+keys: 36.47 R/S                => CHECK?5=?
+keys: 96.02 R/S                => CHECK?6=?
+keys: R/S                      => TOTAL=210.94
+keys: R/S                      => DPST?1=?
+keys: 100 R/S                  => DPST?2=?
+keys: 256.03 R/S               => DPST?3=?
+keys: R/S                      => TOTAL=356.03
+keys: R/S                      => NK BAL=578.05
+keys: R/S                      => CK BAL=575.75
+keys: R/S                      => DIFF=2.30

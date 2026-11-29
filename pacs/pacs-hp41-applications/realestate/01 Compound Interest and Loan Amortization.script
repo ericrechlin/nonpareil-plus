@@ -1,0 +1,92 @@
+model: 41cv
+module: REAL-ESTATE.MOD
+source: HP-41C Real Estate Pac manual, Compound Interest and Loan Amortization, pages 17-22 (PDF pages 21-26), examples 1 to 6
+# The manual presses gold C once and expects END (examples 1, 2, 3, 6) or BEGIN (example 4).
+# Gold C toggles flag 0 and shows the new mode, so a freshly opened calculator (END) shows
+# BEGIN after one press, which is what example 4 needs but not the others: the script presses
+# C twice where the manual wants END from END. KNOWN DIFFERENCE (see ../README.md).
+xeq: SIZE
+keys: 013
+xeq: $                         => 0.00
+keys: shift C                  => BEGIN
+keys: shift C                  => END
+keys: 450 CHS D                => PMT=-450.00
+keys: 30 shift A               => N=360.00
+keys: 11.25 shift B            => I=0.94
+keys: C                        => PV=46,331.50
+keys: 45500 C                  => PV=45,500.00
+keys: D                        => PMT=-441.92
+# Example 2
+keys: shift E                  => 0.00
+keys: shift C                  => BEGIN
+keys: shift C                  => END
+keys: 3 A                      => N=3.00
+keys: 48000 CHS C              => PV=-48,000.00
+keys: 65500 E                  => FV=65,500.00
+keys: B                        => I=10.92
+# Example 3
+keys: shift E                  => 0.00
+keys: shift C                  => BEGIN
+keys: shift C                  => END
+keys: 70000 C                  => PV=70,000.00
+keys: 30 shift A               => N=360.00
+keys: 11 shift B               => I=0.92
+keys: D                        => PMT=-666.63
+xeq: RND                       => -666.63
+keys: STO D
+keys: 5 shift A                => N=60.00
+keys: E                        => FV=-68,014.96
+# Example 4
+keys: shift E                  => 0.00
+keys: shift C                  => BEGIN
+keys: 3 shift A                => N=36.00
+keys: 6 shift B                => I=0.50
+keys: 4000 E                   => FV=4,000.00
+keys: D                        => PMT=-101.18
+keys: 4025.50 E                => FV=4,025.50
+keys: B                        => I=0.53
+keys: 12 *                     => 6.40
+# Example 5
+xeq: $                         => 0.00
+keys: shift C                  => END
+keys: 80000 C                  => PV=80,000.00
+keys: 658.14 CHS D             => PMT=-658.14
+keys: 9.25 shift B             => I=0.77
+keys: J                        => START PER=?
+keys: 1 R/S                    => END PER=?
+keys: 2 R/S                    => INCREMENT=?
+keys: 1 R/S                    => PERIOD 1
+keys: R/S                      => INT=-616.67
+keys: R/S                      => PRN=-41.47
+keys: R/S                      => BAL=79,958.53
+keys: R/S                      => PERIOD 2
+keys: R/S                      => INT=-616.35
+keys: R/S                      => PRN=-41.79
+keys: R/S                      => BAL=79,916.74
+keys: R/S                      => ?INT=-1,233.02
+keys: R/S                      => ?PRN=-83.26
+keys: R/S                      => RBAL=79,916.74
+# Example 6
+xeq: $                         => 0.00
+keys: shift C                  => BEGIN
+keys: shift C                  => END
+keys: 10 shift A               => N=120.00
+keys: 10 shift B               => I=0.83
+keys: 25000 C                  => PV=25,000.00
+keys: D                        => PMT=-330.38
+xeq: RND                       => -330.38
+keys: STO D
+keys: J                        => START PER=?
+keys: 1 R/S                    => END PER=?
+keys: 24 R/S                   => INCREMENT=?
+keys: 12 R/S                   => PERIOD 12
+keys: R/S                      => INT=-2,430.97
+keys: R/S                      => PRN=-1,533.59
+keys: R/S                      => BAL=23,466.41
+keys: R/S                      => PERIOD 24
+keys: R/S                      => INT=-2,270.39
+keys: R/S                      => PRN=-1,694.17
+keys: R/S                      => BAL=21,772.24
+keys: R/S                      => ?INT=-4,701.36
+keys: R/S                      => ?PRN=-3,227.76
+keys: R/S                      => RBAL=21,772.24

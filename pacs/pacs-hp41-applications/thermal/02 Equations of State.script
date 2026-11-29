@@ -1,0 +1,86 @@
+model: 41cv
+module: THERMAL.MOD
+source: HP-41C Thermal and Transport Science Pac manual, pages 20-22 (PDF pages 22-24), examples 1 to 4
+# Unit strings are keyed in ALPHA: digits as shift <digit>, "-" as shift -.
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 014
+# Example 1 (ideal gas, no unit management)
+xeq: IDEAL                     => UNT CNV? Y/N
+keys: N R/S                    => R=?
+keys: 83.1434 R/S              => M WT=?
+keys: 1 R/S                    => P=?
+keys: R/S                      => V=?
+keys: 25000 R/S                => N=?
+keys: .63 R/S                  => T=?
+# The manual prints the menu as PVMT; on the mole basis (M WT=1) the module shows P V N T (known difference).
+keys: 1200 R/S                 => P V N T
+keys: A                        => P=2.51
+# Example 2 (ideal gas with unit management)
+xeq: IDEAL                     => UNT CNV? Y/N
+keys: Y R/S                    => M WT=?
+keys: 29 R/S                   => P=?
+keys: 1 R/S                    => UNITS P?
+keys: A T M R/S                => V=?
+keys: R/S                      => M=?
+keys: 1 R/S                    => UNITS M?
+keys: L B M R/S                => T=?
+keys: 55 R/S                   => UNITS T?
+keys: F R/S                    => P V M T
+keys: B                        => UNITS V?
+keys: F T shift 3 R/S          => V=12.96 FT3
+# If the pressure were increased to 19.40 psi
+keys: R/S                      => P=?
+keys: 19.4 R/S                 => UNITS P?
+keys: P S I R/S                => V=?
+keys: R/S                      => M=?
+keys: R/S                      => T=?
+keys: R/S                      => P V M T
+keys: B                        => UNITS V?
+keys: F T shift 3 R/S          => V=9.82 FT3
+# Example 3 (Redlich-Kwong, unit management)
+xeq: SIZE
+keys: 020
+xeq: KWONG                     => UNT CNV? Y/N
+keys: Y R/S                    => Tc=?
+keys: 305.5 R/S                => UNITS Tc?
+keys: K R/S                    => Pc=?
+keys: 48.2 R/S                 => UNITS Pc?
+keys: A T M R/S                => M WT=?
+keys: 1 R/S                    => P=?
+keys: R/S                      => V=?
+keys: 800 R/S                  => UNITS V?
+keys: C M shift 3 R/S          => N=?
+keys: 1 R/S                    => UNITS N?
+keys: G shift * M O L E R/S    => T=?
+keys: 127 R/S                  => UNITS T?
+keys: C R/S                    => P V N T
+keys: A                        => UNITS P?
+keys: P S I R/S                => P=533.27 PSI
+# Example 4 (Redlich-Kwong, mass basis)
+xeq: KWONG                     => UNT CNV? Y/N
+keys: Y R/S                    => Tc=?
+keys: 304.2 R/S                => UNITS Tc?
+keys: K R/S                    => Pc=?
+keys: 72.9 R/S                 => UNITS Pc?
+keys: A T M R/S                => M WT=?
+keys: 44 R/S                   => P=?
+keys: 50 R/S                   => UNITS P?
+keys: A T M R/S                => V=?
+keys: R/S                      => M=?
+keys: 264 R/S                  => UNITS M?
+keys: G R/S                    => T=?
+keys: 441 R/S                  => UNITS T?
+keys: F R/S                    => P V M T
+keys: B                        => UNITS V?
+keys: L R/S                    => V=4.70 L
+# How many grams could be contained in 5 liters
+keys: R/S                      => P=?
+keys: R/S                      => V=?
+keys: 5 R/S                    => UNITS V?
+keys: L R/S                    => M=?
+keys: R/S                      => T=?
+keys: R/S                      => P V M T
+keys: C                        => UNITS M?
+keys: G R/S                    => M=280.83 G

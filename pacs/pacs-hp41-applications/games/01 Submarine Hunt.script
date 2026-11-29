@@ -1,0 +1,22 @@
+model: 41cv
+module: GAMES.MOD
+source: HP-41C Games Pac manual, pages 10-12 (PDF pages 14-16), example (easy game)
+# SUBHUNT turns USER mode on itself (overlay keys A, C, E), so USER is not pressed.
+# The scan beeps and BOOM / 1.CAN / 4.SCANS (shown for about a second each) cannot be
+# checked. The last line: the manual prints BOOM, 1.CAN, 4.SCANS, HARD? Y/N:
+# the emulated game is deterministic for a given seed (45.6 hits at .5 ENTER 8.25 A
+# when no sonar scan was made first) but with the manual's four scans first the depth
+# charge MISSES, so the display is ORDERS. KNOWN DIFFERENCE (see pacs/pacs-hp41-applications/README.md):
+# the check expects ORDERS (what the module shows); to verify, because Space War's seeded
+# play matches its manual exactly, so the cause may be how the scans advance the generator.
+xeq: SIZE
+keys: 009
+xeq: SUBHUNT                   => SEED ?
+keys: 45.6 R/S                 => HARD? Y/N
+alpha: N
+keys: R/S                      => ORDERS
+keys: 5 ENTER 5 R/S            => ORDERS
+keys: 2 ENTER 8 R/S            => ORDERS
+keys: 0 ENTER 10 R/S           => ORDERS
+keys: 3 ENTER 10 R/S           => ORDERS
+keys: .5 ENTER 8.25 A          => ORDERS

@@ -1,0 +1,31 @@
+model: 41cv
+module: ADVANTAGE.MOD
+source: HP-41 Advantage Pac manual (00041-90546), The Time Value of Money (TVM), pages 148-150 (PDF pages 150-152), examples 1 (mortgage, End mode, two parts) and 2 (quarterly savings, Begin mode)
+# The manual prints PV=53955.92, PV=53500.00 and FV=4000.00; the display, set to FIX, separates thousands
+# with a comma (PV=53,955.92 ...), so the checks use that.
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 010
+xeq: TVM                       => N, I, PV,PMT,FV
+keys: 30 shift A               => N=360.00
+keys: R/S                      => N, I, PV,PMT,FV
+keys: 14.25 shift B            => I=1.19
+keys: R/S                      => N, I, PV,PMT,FV
+keys: 650 CHS D                => PMT=-650.00
+keys: R/S                      => N, I, PV,PMT,FV
+keys: C                        => PV=53,955.92
+keys: R/S                      => N, I, PV,PMT,FV
+keys: 53500 C                  => PV=53,500.00
+keys: R/S                      => N, I, PV,PMT,FV
+keys: D                        => PMT=-644.51
+# Example 2
+keys: shift E                  => N, I, PV,PMT,FV
+keys: shift D                  => BEGIN MODE
+keys: R/S                      => N, I, PV,PMT,FV
+keys: 3 ENTER 4 *              => 12.00
+keys: A                        => N=12.00
+keys: 11 ENTER 4 /             => 2.75
+keys: B                        => I=2.75
+keys: 4000 E                   => FV=4,000.00
+keys: D                        => PMT=-278.22

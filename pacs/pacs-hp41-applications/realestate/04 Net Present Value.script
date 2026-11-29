@@ -1,0 +1,26 @@
+model: 41cv
+module: REAL-ESTATE.MOD
+source: HP-41C Real Estate Pac manual, Net Present Value, page 32 (PDF page 36), example and its follow-up question
+# The display holds 12 characters: long prompts show as their tails (GROUP 3=87,500.00? as P 3=87,500.00?).
+xeq: SIZE
+keys: 033
+xeq: NPV                       => GROUPS?
+keys: R/S                      => CF 0=?
+keys: 70000 CHS R/S            => NO. CFS 0=?
+keys: 1 R/S                    => CF 1=?
+keys: 1000 CHS R/S             => NO. CFS 1=?
+keys: 2 R/S                    => CF 2=?
+keys: 800 R/S                  => NO. CFS 2=?
+keys: 56 R/S                   => CF 3=?
+keys: 87500 R/S                => NO. CFS 3=?
+keys: 1 R/S                    => CF 4=?
+keys: R/S                      => CF CHANGES?
+keys: N R/S                    => DSCNT RATE=?
+keys: 15 ENTER 12 / R/S        => NPV=1,373.74
+# Sale price of 84,000 instead
+keys: R/S                      => GROUP NO.=?
+keys: 3 R/S                    => P 3=87,500.00?
+keys: 84000 R/S                => O. CFS 3=1.00?
+keys: R/S                      => GROUP NO.=?
+keys: R/S                      => NT RATE=1.25?
+keys: R/S                      => NPV=-308.01

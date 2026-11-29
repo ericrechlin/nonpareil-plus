@@ -1,0 +1,39 @@
+model: 41cv
+module: FINANCE.MOD
+source: HP-41C Financial Decisions Pac manual (00041-90042 Rev. B), Compound Interest Solutions, pages 15-18 (PDF pages 19-22), examples 1, 2 and 3
+xeq: SIZE
+keys: 015
+xeq: MONEY                     => CLR?
+keys: R/S                      => END?
+keys: R/S                      => READY
+keys: 25 shift A               => 300.00
+keys: 9.75 shift B             => 0.81
+keys: 75000 C                  => 75,000.00
+keys: D                        => PMT=-668.35
+xeq: RND
+keys: STO D
+keys: 12 shift A               => 144.00
+keys: E                        => FV=-58,982.05
+xeq: MONEY                     => CLR?
+keys: R/S                      => END?
+keys: N R/S
+keys: 3 shift A                => 36.00
+keys: 6 shift B                => 0.50
+keys: 4000 E                   => 4,000.00
+keys: D                        => PMT=-101.18
+keys: 4025.50 E                => 4,025.50
+keys: B                        => I=0.53
+keys: 12 *                     => 6.40
+xeq: MONEY                     => CLR?
+keys: R/S                      => END?
+keys: N R/S
+keys: 12 A                     => 12.00
+keys: 12.5 shift B             => 1.04
+keys: 5000 C                   => 5,000.00
+keys: E                        => FV=-5,662.08
+keys: CHS 15000 +              => 20,662.08
+keys: C                        => 20,662.08
+keys: RCL E                    => -5,662.08
+keys: 0 E                      => 0.00
+keys: 18 A                     => 18.00
+keys: D                        => PMT=-1,251.78

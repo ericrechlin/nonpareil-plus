@@ -1,0 +1,102 @@
+model: 41cv
+module: ADVANTAGE.MOD
+source: HP-41 Advantage Pac manual (00041-90546), The Matrix Functions, pages 53-57 (PDF pages 55-59), examples 1 (determinant of inverse of transpose), 2 (complex circuit, MSYS) and 3 (cabbage and broccoli, MSYS)
+# The element prompts (1:1=  ?, RE.1:1=  ? ...) show the old register contents, which
+# the manual leaves blank, so those lines carry no check. Dimensions and results are checked.
+# Names with digits are keyed here by the Alpha keyboard (R is the 7 key, the comma the . key,
+# a digit is shift and its key), as the script's alpha: line would key the digit as a letter.
+# Example 1
+xeq: FIX
+keys: 4
+xeq: SIZE
+keys: 010
+keys: ALPHA 7 shift 0 ALPHA
+keys: 3.003
+xeq: MATDIM                    => 3.0030
+xeq: CF
+keys: 08
+xeq: MEDIT
+keys: 6 R/S
+keys: 3 R/S
+keys: 2 CHS R/S
+keys: 1 R/S
+keys: 4 R/S
+keys: 3 CHS R/S
+keys: 2 R/S
+keys: 3 R/S
+keys: 1 CHS R/S
+xeq: TRNPS
+xeq: MINV
+xeq: MDET                      => 0.0400
+# Example 2
+xeq: SIZE
+keys: 026
+alpha: R
+keys: 4.004
+xeq: MATDIM                    => 4.0040
+xeq: CMEDIT
+keys: 10 R/S
+keys: 200 R/S
+keys: 0 R/S
+keys: 200 CHS R/S
+keys: 0 R/S
+keys: 200 CHS R/S
+keys: 0 R/S
+keys: 170 R/S                  => -170.0000
+keys: ALPHA 7 shift 1 shift 7 ALPHA
+keys: 4.002
+xeq: MATDIM                    => 4.0020
+xeq: CMEDIT
+keys: 5 R/S
+keys: 0 R/S
+keys: 0 R/S
+keys: 0 R/S                    => 0.0000
+keys: ALPHA 7 . 7 shift 1 shift 7 ALPHA
+xeq: MSYS                      => 0.0000
+xeq: SF
+keys: 08
+keys: ALPHA 7 shift 1 shift 7 ALPHA
+xeq: CMEDIT                    => RE.1:1=0.0372
+keys: R/S                      => IM.1:1=0.1311
+keys: R/S                      => RE.2:1=0.0437
+keys: R/S                      => IM.2:1=0.1543
+# The manual stops here; one more R/S ends the editor so that the next steps are accepted.
+keys: R/S
+# Example 3 (flag 08, set above to view, is cleared first)
+xeq: CF
+keys: 08
+xeq: SIZE
+keys: 012
+alpha: R
+keys: 2.002
+xeq: MATDIM                    => 2.0020
+keys: ALPHA 7 shift 5 ALPHA
+keys: 2.003
+xeq: MATDIM                    => 2.0030
+xeq: CF
+keys: 08
+xeq: MEDIT
+keys: 274 R/S
+keys: 233 R/S
+keys: 331 R/S
+keys: 120.32 R/S
+keys: 112.96 R/S
+keys: 151.36 R/S               => 3.0010
+alpha: R
+xeq: MEDIT
+keys: 1 R/S
+keys: 1 R/S
+keys: .24 R/S
+keys: .86 R/S                  => 3.0010
+keys: ALPHA 7 . 7 shift 5 ALPHA
+xeq: MSYS
+xeq: SF
+keys: 08
+keys: ALPHA 7 shift 5 ALPHA
+xeq: MEDIT                     => 1:1=186.0000
+keys: R/S                      => 1:2=141.0000
+keys: R/S                      => 1:3=215.0000
+keys: R/S                      => 2:1=88.0000
+keys: R/S                      => 2:2=92.0000
+keys: R/S                      => 2:3=116.0000
+keys: R/S                      => 3.0010

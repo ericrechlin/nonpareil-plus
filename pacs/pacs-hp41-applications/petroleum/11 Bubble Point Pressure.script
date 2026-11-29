@@ -1,0 +1,19 @@
+model: 41cv
+module: PETROLEUM.MOD
+source: HP-41C Petroleum Fluids Pac manual (00041-90288 Rev. C), Bubble Point Pressure, pages 84-87 (PDF pages 86-89), examples 1 and 2
+# KNOWN DIFFERENCE: the manual names this program PBP (and its subroutine CPBP, its prompt PBP=);
+# the module's labels are Pb and CPb and its prompt is Pb=. The values agree. The module also shows
+# the thousands comma (manual 1954.3460, 3199.1174).
+xeq: SIZE
+keys: 026
+keys: XEQ ALPHA P shift B ALPHA => SEP T=?
+keys: 100 R/S                  => SEP P=?
+keys: 125 R/S                  => OIL G=?
+keys: 30 R/S                   => GAS G=?
+keys: .75 R/S                  => GAS GS=0.7550
+keys: R/S                      => T=?
+keys: 200 R/S                  => RS=?
+keys: 350 R/S                  => Pb=1,954.3460
+xeq: IRS                       => RS=?
+keys: 600 R/S                  => 600.0000
+keys: XEQ ALPHA C P shift B ALPHA => 3,199.1174

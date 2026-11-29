@@ -1,0 +1,17 @@
+model: 41cv
+module: MACHINE.MOD
+source: HP-41 Machine Design Pac manual, page 63 (PDF page 67), example
+# The program label is 3POINTS; in ALPHA a digit is keyed with shift.
+xeq: SIZE
+keys: 017
+xeq: FIX
+keys: 2
+keys: XEQ ALPHA shift 3 P O I N T S ALPHA => X1=?
+keys: 1 R/S                    => Y1=?
+keys: 1 R/S                    => X2=?
+keys: 3.5 R/S                  => Y2=?
+keys: 7.6 CHS R/S              => X3=?
+keys: 12 R/S                   => Y3=?
+keys: .8 R/S                   => Xc=6.45
+keys: R/S                      => Yc=-2.08
+keys: R/S                      => R=6.26

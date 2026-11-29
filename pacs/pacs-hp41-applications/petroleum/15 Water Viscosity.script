@@ -1,0 +1,37 @@
+model: 41cv
+module: PETROLEUM.MOD
+source: HP-41C Petroleum Fluids Pac manual (00041-90288 Rev. C), Water Viscosity, pages 102-107 (PDF pages 104-109), examples 1, 2 and 3
+xeq: SIZE
+keys: 020
+xeq: SF
+keys: 10
+xeq: ENG
+keys: 4
+xeq: UW                        => %NACL=?
+keys: 18 R/S                   => T=?
+keys: 50 ALPHA                 => F
+keys: C R/S                    => P=?
+keys: 180 ALPHA                => PSI
+keys: A T M R/S                => UW, CP?
+keys: P A shift * S R/S        => UW=825.48E-6
+keys: R/S                      => P=?
+keys: ←                        => 2.6453 03
+keys: ALPHA                    => PSI
+keys: ALPHA
+keys: 2 *
+keys: R/S                      => UW, PA*S?
+keys: R/S                      => UW=828.33E-6
+xeq: %NACL                     => %NACL=?
+keys: 0 R/S                    => 0.0000 00
+xeq: CUW                       => 547.93 -03
+keys: ALPHA                    => F
+keys: P A shift * S shift - C P ALPHA => 547.93 -03
+xeq: INCON                     => 547.93 -06
+keys: 120 ALPHA
+keys: C shift - F ALPHA        => 120.00 00
+xeq: CON                       => 248.00 00
+xeq: CPSAT                     => 28.793 00
+xeq: CF
+keys: 10
+xeq: FIX
+keys: 4                        => 28.7929

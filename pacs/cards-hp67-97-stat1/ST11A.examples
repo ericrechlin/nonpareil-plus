@@ -1,0 +1,26 @@
+# Primary Statistics I PDF66-67; display mode.
+fix 2
+key A
+input 11
+key C
+input 2.2
+key E
+wait 500000
+expect 0.97
+input 2.2
+key D
+wait 500000
+expect 0.04
+key A
+input 30
+key C
+input 1.75
+key CHS
+key D
+wait 500000
+expect 0.09
+input 1.75
+key CHS
+key E
+wait 500000
+expect 0.05

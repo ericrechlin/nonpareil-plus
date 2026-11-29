@@ -1,0 +1,53 @@
+model: 41cv
+module: STAT.MOD
+source: HP-41C Stat Pac manual (00041-90030 Rev. E), Analysis of Variance (One Way), pages 20-21 (PDF pages 22-23), example
+# The display shows the Greek capital sigma as ?. Each data point is keyed on
+# its own line (the next digit must wait for the program to stop).
+xeq: SIZE
+keys: 020
+keys: XEQ ALPHA shift x≷y A O V O N E ALPHA   => ?AOVONE
+keys: 88 A
+keys: 99 A
+keys: 96 A
+keys: 68 A
+keys: 85 A                     => 5.00
+keys: R/S                      => XBAR=87.20
+keys: R/S                      => S=12.15
+keys: R/S                      => SUM=436.00
+keys: 78 A
+keys: 62 A
+keys: 98 A
+keys: 83 A
+keys: 61 A
+keys: 88 A                     => 6.00
+keys: R/S                      => XBAR=78.33
+keys: R/S                      => S=14.62
+keys: R/S                      => SUM=470.00
+keys: 80 A
+keys: 61 A
+keys: 74 A
+keys: 92 A
+keys: 78 A
+keys: 54 A
+keys: 77 A                     => 7.00
+keys: R/S                      => XBAR=73.71
+keys: R/S                      => S=12.61
+keys: R/S                      => SUM=516.00
+keys: 71 A
+keys: 66 A
+keys: 66 C
+keys: 65 A
+keys: 90 A
+keys: 46 A                     => 4.00
+keys: R/S                      => XBAR=68.00
+keys: R/S                      => S=18.13
+keys: R/S                      => SUM=272.00
+keys: E                        => TSS=4530.00
+keys: R/S                      => TRSS=930.44
+keys: R/S                      => ESS=3599.56
+keys: R/S                      => DF1=3.00
+keys: R/S                      => DF2=18.00
+keys: R/S                      => DF3=21.00
+keys: R/S                      => TRMS=310.15
+keys: R/S                      => EMS=199.98
+keys: R/S                      => F=1.55

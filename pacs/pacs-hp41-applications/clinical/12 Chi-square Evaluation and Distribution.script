@@ -1,0 +1,20 @@
+model: 41cv
+module: CLINICAL.MOD
+source: HP-41C Clinical Lab and Nuclear Medicine Pac manual, Chi-square Evaluation and Distribution, pages 59-60 (PDF pages 63-64), example
+xeq: SIZE
+keys: 007
+xeq: CHI                       => O=?
+keys: 25601 A               => 1.000
+keys: 25546 A               => 2.000
+keys: 25592 A               => 3.000
+keys: 25820 A               => 4.000
+keys: 25569 A               => 5.000
+keys: 25553 A               => 6.000
+keys: 25841 A               => 7.000
+keys: 25560 A               => 8.000
+keys: 25633 A               => 9.000
+keys: 25464 A               => 10.000
+keys: D                        => CHI SQ=5.099
+keys: R/S                      => E=25,617.900
+keys: 9 shift A                => GAMMA=11.632
+keys: 5.099 shift C            => UM DIST=0.174

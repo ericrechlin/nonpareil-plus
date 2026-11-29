@@ -1,0 +1,284 @@
+{
+  "archive": "ee.zip",
+  "sha256": "c28845575ac1e33f6b53dc5da0f2c7d4fa7b0cb1d842affe4790bc28766cc21f",
+  "source_url": "https://www.teenix.org/HP-67%20EE%20Pac%20I.zip",
+  "sides": [
+    {
+      "member": "EE1-02A_1 Reactive L-Network Impedance Matching.hpp",
+      "member_sha256": "f7042cee893711fba4690b92b4225fc97758a7e8045412b385bad2683b35ce51",
+      "file": "EE1-02A.xml",
+      "xml_sha256": "e6511537d51df8a69a94a4a352ce2aa81c51db87e0b229ee09ea16facc8e33e2",
+      "source_title": "EE1-02A1_1 Network T"
+    },
+    {
+      "member": "EE1-04A_1 Transistor Amplifier Performance.hpp",
+      "member_sha256": "eb7c3ff3f4a510156baef409a29bd0b61ec74f3b806d7c849b747284630474a5",
+      "file": "EE1-04A.xml",
+      "xml_sha256": "fd4c383ceca23e149db8f31038d25e746380e777cc2516f835073607e72f3264",
+      "source_title": "EE1-04A1_1 Transisto"
+    },
+    {
+      "member": "EE1-04A_2 Transistor Amplifier Performance.hpp",
+      "member_sha256": "c73ace5eb1d3ed2ae06ccc6b26786911987a2fb1d6081a9950dd1e6e5b82b6ce",
+      "file": "EE1-04A-2.xml",
+      "xml_sha256": "854da674d53b9606f7d01b6512fe37ceded6e98470f9b8547727aa395903e5bf",
+      "source_title": "EE1-04A1_2 Transisto"
+    },
+    {
+      "member": "EE1-05A_1 Transistor Configuration Conversion.hpp",
+      "member_sha256": "7b9d8396c554407194282edfae3f414ad5080e8db74fcfec22fcbdc1738bed12",
+      "file": "EE1-05A.xml",
+      "xml_sha256": "4b11fdd64cca2d4cc24b2be714e2e301b9c862996a93b81d4ae84fd9804005ff",
+      "source_title": "EE1-05A1_1 Transisto"
+    },
+    {
+      "member": "EE1-05A_2 Transistor Configuration Conversion.hpp",
+      "member_sha256": "239d7f2756649ee46ed64e8dd91886bc79785e72bd9a8594d2a8ea80078a7b17",
+      "file": "EE1-05A-2.xml",
+      "xml_sha256": "e9a75954773b7e0d905c805a10f8dc3c402277ae6760dd5fe9767d32214d0dca",
+      "source_title": "EE1-05A1_2 Transisto"
+    },
+    {
+      "member": "EE1-06A_1 Parameter Conversion.hpp",
+      "member_sha256": "0cc31d26687622a612418b2461d7ff78192888085dc474ddb24e5c91e5f17120",
+      "file": "EE1-06A.xml",
+      "xml_sha256": "3988ad84331a1d5afdd89adcc89f9e733a12e1ca4257f76d0fac8e8876a5ffb5",
+      "source_title": "EE1-06A_1 Parameter "
+    },
+    {
+      "member": "EE1-06A_2 Parameter Conversion.hpp",
+      "member_sha256": "52674d5d7b003edb8e74c84a1248287d8abf44cbb1e89984b84ccefc910f1ada",
+      "file": "EE1-06A-2.xml",
+      "xml_sha256": "7f0762a499beda393e136d4992e022f5af1532752246448659383913f5638103",
+      "source_title": "EE1-06A_2 Parameter "
+    },
+    {
+      "member": "EE1-07B_1 Fourier Series.hpp",
+      "member_sha256": "1dcc55e9bb387265ea95fd71626719dde987f937bea54e21c547aa5a417f0ee2",
+      "file": "EE1-07B.xml",
+      "xml_sha256": "4a35e20bb31801b4497e57b7eb428a3830c5e9761e291dca87e9960a9b4a531c",
+      "source_title": "EE1-07B_1 Fourier Se"
+    },
+    {
+      "member": "EE1-07B_2 Fourier Series.hpp",
+      "member_sha256": "043babeaa8da9614727ea1208c4f2076272988fc298fed891c83e59444c7bdea",
+      "file": "EE1-07B-2.xml",
+      "xml_sha256": "fb261e08f836ad8982d10d376f941eb43065f6ca56eed02a0eb99ea9fc36b8e3",
+      "source_title": "EE1-07B_2 Fourier Se"
+    },
+    {
+      "member": "EE1-08A_1 Active Filter Design.hpp",
+      "member_sha256": "8058e8ed70766f78b93f17ec9a3f8670ed09895a603108d3aa392b2fa6a63dae",
+      "file": "EE1-08A.xml",
+      "xml_sha256": "44105c12abcbfb7721798e81a25705f7ca8c9fd5cc831caba878036676e78af1",
+      "source_title": "EE1-08A_1 Active Fil"
+    },
+    {
+      "member": "EE1-08A_2 Active Filter Design.hpp",
+      "member_sha256": "2d58422c11f2d767133f48e74fe0ee21da9d58e5ebf158d9b9b0f4ae1732429c",
+      "file": "EE1-08A-2.xml",
+      "xml_sha256": "1de6fcd7ae82648832f0b0e5a3e97b0f894ef8cafa05c306fda5cf82a01d04e7",
+      "source_title": "EE1-08A_2 Active Fil"
+    },
+    {
+      "member": "EE1-11A_1 Resistive Attenuator Design.hpp",
+      "member_sha256": "e6f77e7490e58d3a0902cee9560543245b28fcc7b5dcdf803be68ab163d85545",
+      "file": "EE1-11A.xml",
+      "xml_sha256": "3283fe7d0bbf1b5313ac877023c0cbaec5f7316721f16b123356a4dc11b0d2a9",
+      "source_title": "EE1-11A_1 Resistive "
+    },
+    {
+      "member": "EE1-11A_2 Resistive Attenuator Design.hpp",
+      "member_sha256": "a71b009c92fca2fbf0ac5741996bd34ec4c48993896f5dff9382cb3fef230afa",
+      "file": "EE1-11A-2.xml",
+      "xml_sha256": "3aec90d98161f69248d2bb1a07b1e1e63a797cc77b42f3adc7c22b75a3f2b5f3",
+      "source_title": "EE1-11A_2 Resistive "
+    },
+    {
+      "member": "EE1-12A_1 Smith Chart Conversions.hpp",
+      "member_sha256": "eeef2ead1d77f88d41b664cccecef829f3113219c5844cda7a3566d5412a2ad4",
+      "file": "EE1-12A.xml",
+      "xml_sha256": "167a7798c9dec161df935c33a468b8061163cdf3baa44f9cd76efb3b06a3c13a",
+      "source_title": "EE1-12A_1 Smith Char"
+    },
+    {
+      "member": "EE1-13A_1 Transmission Line Impedance.hpp",
+      "member_sha256": "55f5d353105dc12db0e282a9337bb524523ec870e09fbff533becc50eb6991ea",
+      "file": "EE1-13A.xml",
+      "xml_sha256": "23246a0d544a4d8d79bc0e7b53ed469b1cea34ecb854ce0577878dab8460d878",
+      "source_title": "EE1-13A_1 Transmissi"
+    },
+    {
+      "member": "EE1-14A_1 Microstrip Calculations.hpp",
+      "member_sha256": "106c2679448f7ab98d524c5ce95f113f4077f679ce82231016d8dcc630a218e9",
+      "file": "EE1-14A.xml",
+      "xml_sha256": "de44a7a62cab2ebb5732b5833e5bd1591702803162c826c8b3ed326016eb503d",
+      "source_title": "EE1-14A_1 Microstrip"
+    },
+    {
+      "member": "EE1-14A_2 Microstrip Calculations.hpp",
+      "member_sha256": "3cc306ffbae3bc92eb9b95253d6d013ba33a5db99accb8e92fa87536834ad6db",
+      "file": "EE1-14A-2.xml",
+      "xml_sha256": "fb257475ff35792060e008bdadfc6704b44a2607d1d2808393b2bcadf4b93c41",
+      "source_title": "EE1-14A_2 Microstrip"
+    },
+    {
+      "member": "EE1-15A_1 Transmission Line Calculations.hpp",
+      "member_sha256": "54afa7204d1f2905cfb2deb9799f9454cbd16efe55aef99218da764e3c2ae953",
+      "file": "EE1-15A.xml",
+      "xml_sha256": "4cd53189707ba93c85f827d6481ae837ac093c32c556aaa849de8e1aed0ef295",
+      "source_title": "EE1-15A_1 Transmissi"
+    },
+    {
+      "member": "EE1-15A_2 Transmission Line Calculations.hpp",
+      "member_sha256": "acbf2aeecc702c41df37856889b44b854a96a04e67e1511fa6968a23e852c1c4",
+      "file": "EE1-15A-2.xml",
+      "xml_sha256": "89bc273a3239e38632e1b989413d277f23c2ad0da96c6afde510e5c8d3f408d2",
+      "source_title": "EE1-15A_2 Transmissi"
+    },
+    {
+      "member": "EE1-16A_1 Unilateral Design- Figure of Merit, Maximum Unilateral Gain, Gain Circles.hpp",
+      "member_sha256": "1c8f3e151cec6294109f7bbfb98e9fc1378bb4db66814f9c10492844687d545b",
+      "file": "EE1-16A.xml",
+      "xml_sha256": "49e337eec09128b23abe757140787f2eda8d1ea3cf46d4e7f5cc7fb8e399c99e",
+      "source_title": "EE1-16A_1 Unilateral"
+    },
+    {
+      "member": "EE1-16A_2 Unilateral Design- Figure of Merit, Maximum Unilateral Gain, Gain Circles.hpp",
+      "member_sha256": "a20f049c1f0897154172acacdda0513ae92b77edac93edf002862db06840f017",
+      "file": "EE1-16A-2.xml",
+      "xml_sha256": "fe9111ac1d0dac55f56daefd12cb69c1481775a658823a9588ed68c586480b1a",
+      "source_title": "EE1-16A_2 Unilateral"
+    },
+    {
+      "member": "EE1-17A_1 Unilateral Design- Stability Factor, Maximum Gain, Optimum Matching.hpp",
+      "member_sha256": "1367aee10f1e663be5414ce34081a97d496ac37df99ac46643210a1177bcedda",
+      "file": "EE1-17A.xml",
+      "xml_sha256": "0f1069a7bf281b796840714ebe3905001e3cc85660598bc0a4902c332f45cf95",
+      "source_title": "EE1-17A_1 Unilateral"
+    },
+    {
+      "member": "EE1-17A_2 Unilateral Design- Stability Factor, Maximum Gain, Optimum Matching.hpp",
+      "member_sha256": "5c6fe93b8d2b5189a47c158e0dc119e2a4b60cd9dc191bf9e629a60fbacb1639",
+      "file": "EE1-17A-2.xml",
+      "xml_sha256": "71fbb075939939e9e2b312e617b56a2a162729b3ec5a015fea2a9890aa7bb3ed",
+      "source_title": "EE1-17A_2 Unilateral"
+    },
+    {
+      "member": "EE1-01A1_1 Network Transfer Functions - Input.hpp",
+      "member_sha256": "e93ce8af670e64ffb2d7f8e6e8df9ac2acb6c8d7d37a3df970c1903cd55439a8",
+      "file": "EE1-01A1.xml",
+      "xml_sha256": "e9e22f761cdc521480820f74df9758435b03bc77216fe24f3a5048f2d5404f1f",
+      "source_title": "EE1-01A1_1 Network T"
+    },
+    {
+      "member": "EE1-01A1_2 Network Transfer Functions - Input.hpp",
+      "member_sha256": "c97cf804161347da1738aae7c908f5d4b82c157022176214be471deefb90b431",
+      "file": "EE1-01A1-2.xml",
+      "xml_sha256": "33547ae65a63b17caea5c82b86a648685167d96f29abeb855d7dae76f8dd9a27",
+      "source_title": "EE1-01A1_2 Network T"
+    },
+    {
+      "member": "EE1-03A_1 Class A Transistor Amplifier Bias Optimization.hpp",
+      "member_sha256": "18ec7093c0aea64745e896b2d9b26089204c815538adaf1e258dfa71002b8384",
+      "file": "EE1-03A.xml",
+      "xml_sha256": "d3c1ebf946608c18ec03c80e945efaec488af427dc890e28467ea093b89bb02e",
+      "source_title": "EE1-03A1_1 Class A T"
+    },
+    {
+      "member": "EE1-03A_2 Class A Transistor Amplifier Bias Optimization.hpp",
+      "member_sha256": "9e0cd83cfc825c5e01048340d6d757d085465ec1ebdd3ad09f342afd17a6911c",
+      "file": "EE1-03A-2.xml",
+      "xml_sha256": "8b4f034ca73f583905ddcaa104d79cb0efcca024bf32f96cce366326f43d992d",
+      "source_title": "EE1-03A1_2 Class A T"
+    },
+    {
+      "member": "EE1-09A1_1 Butterworth or Chebyshev Filter Design.hpp",
+      "member_sha256": "471614c1964353d6da303c2ee9ed9f92a7addd306b8cf6fc2045ae966b0ea9b2",
+      "file": "EE1-09A1.xml",
+      "xml_sha256": "d5b9bd122d8f7afacf218c55007937adbde537db928999742ffee1397e80cc2f",
+      "source_title": "EE1-09A1_1 Butterwor"
+    },
+    {
+      "member": "EE1-09A1_2 Butterworth or Chebyshev Filter Design.hpp",
+      "member_sha256": "37885eeb9d9062849f398c6e3ac21a6fc366bb4aab591d0eb99ce03235d0eec4",
+      "file": "EE1-09A1-2.xml",
+      "xml_sha256": "f3b650f185c6ff9015c04e7bde1734f86379e0540d6489d23410cc6f36014e9d",
+      "source_title": "EE1-09A1_2 Butterwor"
+    },
+    {
+      "member": "EE1-09A2_1 Butterworth or Chebyshev Filter Design.hpp",
+      "member_sha256": "1d4804dde675b1bbf706aa15e7b67c8a6e32dd36a7856039cfc9d4325aeb96fd",
+      "file": "EE1-09A2.xml",
+      "xml_sha256": "84f4dce7698214914092e410c17926810df37cf51d5f88ab18c7a0029679e33f",
+      "source_title": "EE1-09A2_1 Butterwor"
+    },
+    {
+      "member": "EE1-09A2_2 Butterworth or Chebyshev Filter Design.hpp",
+      "member_sha256": "8c9e1355418517067ee8f0e7088488619f63eef9b2904ab2a12aa7c483dac926",
+      "file": "EE1-09A2-2.xml",
+      "xml_sha256": "f316a2d918783b879914fd4531bb9faf48267f46ba5398734ec1e41af2ac5cf6",
+      "source_title": "EE1-09A2_2 Butterwor"
+    },
+    {
+      "member": "EE1-10A_1 Bode Plot of Butterworth & Chebyshev Filters.hpp",
+      "member_sha256": "0b32b30a6155d58b0e3fef615097582aaf4256fec16fc3b646f28a7e17e1f5ac",
+      "file": "EE1-10A.xml",
+      "xml_sha256": "f7927db4bf5195d6706ca1c5de4a77a582653781d552bc8545c7060d983b47c1",
+      "source_title": "EE1-10A_1 Bode Plot "
+    },
+    {
+      "member": "EE1-10A_2 Bode Plot of Butterworth & Chebyshev Filters.hpp",
+      "member_sha256": "42392dbded3028907d72bd0bc25b4637601d821485d1f7891a766d82d0115f93",
+      "file": "EE1-10A-2.xml",
+      "xml_sha256": "209d6bbf59c442c74b56cf88790e58dcbc30c1642f95f5a6691103a1e88a3508",
+      "source_title": "EE1-10A_2 Bode Plot "
+    },
+    {
+      "member": "EE1-18A_1 Bilateral Design- Gain and Stability Circles.hpp",
+      "member_sha256": "f35bb4b9b58173ffa0525689d8c672336b8ef45ce7a6bc2f7bdb9f7b5e7f75b5",
+      "file": "EE1-18A.xml",
+      "xml_sha256": "9d7b36145adc57ae4d35eaa6e3ec9c341ea78f274a74c81c772585f61d18c345",
+      "source_title": "EE1-18A_1 Bilateral "
+    },
+    {
+      "member": "EE1-18A_2 Bilateral Design- Gain and Stability Circles.hpp",
+      "member_sha256": "2f3f5837957dfef545d617e97edf342605b083146dedd98017003de529a9b55d",
+      "file": "EE1-18A-2.xml",
+      "xml_sha256": "6ae86cfd6e9f1b455e3b6bbbc2a907e4aae572affcbb279bc5db43242cb1e66d",
+      "source_title": "EE1-18A_2 Bilateral "
+    }
+  ],
+  "manual_sides": [
+    {
+      "file": "EE1-01-output-manual.xml",
+      "xml_sha256": "ceab0361192b97fe65beecf087a29a26b50389328193e09c62ca76bbb906823f",
+      "origin": "ROM-written primary-manual listing"
+    },
+    {
+      "file": "EE1-01-output-manual-2.xml",
+      "xml_sha256": "73d5fd35b57743a28671b646c36103a706582b29126830e71d17df1683c5c88c",
+      "origin": "ROM-written primary-manual listing"
+    }
+  ],
+  "excluded_archive_members": [
+    {
+      "member": "EE1-01B2_1 Network Transfer Functions - Output.hpp",
+      "member_sha256": "8a3142d7cbb0517591cc7d3806af0c53dcdcf0a8e907153a0f68b175304bbae9",
+      "file": "EE1-01B2.xml",
+      "xml_sha256": "728e972dd443fb28e8808a8e46735c0ec7705609a29bd87acab4830e72fbb446",
+      "source_title": "EE1-01B2_1 Network T",
+      "status": "rejected-published-example",
+      "reason": "Original Output pair fails primary PDF13 transfer admittance on HP67 and HP97; cause/edition unresolved."
+    },
+    {
+      "member": "EE1-01B2_2 Network Transfer Functions - Output.hpp",
+      "member_sha256": "42f2f577fbede4baadc8262cae310ed750a5f65386b13ca28c8a22aed1ab0bcd",
+      "file": "EE1-01B2-2.xml",
+      "xml_sha256": "33547ae65a63b17caea5c82b86a648685167d96f29abeb855d7dae76f8dd9a27",
+      "source_title": "EE1-01B2_2 Network T",
+      "status": "rejected-published-example",
+      "reason": "Original Output pair fails primary PDF13 transfer admittance on HP67 and HP97; cause/edition unresolved."
+    }
+  ]
+}

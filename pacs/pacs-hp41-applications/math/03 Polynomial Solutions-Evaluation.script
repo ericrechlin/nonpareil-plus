@@ -1,0 +1,52 @@
+model: 41cv
+module: MATH.MOD
+source: HP-41 Math Pac manual, pages 23-24 (PDF pages 25-26), examples 1 to 4
+# Example 1: x^5 - x^4 - 101x^3 + 101x^2 + 100x - 100 = 0
+xeq: SIZE
+keys: 023
+xeq: POLY                      => DEGREE=?
+keys: 5 R/S                    => a4=?
+keys: 1 CHS R/S                => a3=?
+keys: 101 CHS R/S              => a2=?
+keys: 101 R/S                  => a1=?
+keys: 100 R/S                  => a0=?
+keys: 100 CHS R/S              => ROOTS?
+keys: R/S                      => ROOT=10.0000
+keys: R/S                      => ROOT=1.0000
+keys: R/S                      => ROOT=1.0000
+keys: R/S                      => ROOT=-1.0000
+keys: R/S                      => ROOT=-10.0000
+# Example 2: 4x^4 - 8x^3 - 13x^2 - 10x + 22 = 0, as x^4 - 2x^3 - 13/4 x^2 - 10/4 x + 22/4
+xeq: POLY                      => DEGREE=?
+keys: 4 R/S                    => a3=?
+keys: 2 CHS R/S                => a2=?
+keys: 13 ENTER 4 / CHS R/S     => a1=?
+keys: 10 ENTER 4 / CHS R/S     => a0=?
+keys: 22 ENTER 4 / R/S         => ROOTS?
+keys: R/S                      => U=-1.0000
+keys: R/S                      => V=1.0000
+keys: R/S                      => U=-1.0000
+keys: R/S                      => -V=-1.0000
+keys: R/S                      => ROOT=3.1180
+keys: R/S                      => ROOT=0.8820
+# Example 3: the x^2 coefficient changed from -13/4 to -5 (register 02)
+keys: 5 CHS STO 02
+xeq: ROOTS
+wait: 20
+keys:                          => U=-1.1386
+keys: R/S                      => V=0.8555
+keys: R/S                      => U=-1.1386
+keys: R/S                      => -V=-0.8555
+keys: R/S                      => ROOT=3.5031
+keys: R/S                      => ROOT=0.7741
+# Example 4: x^5 + 5x^4 - 3x^2 - 7x + 11 at x = 2.5 and x = -5
+xeq: POLY                      => DEGREE=?
+keys: 5 R/S                    => a4=?
+keys: 5 R/S                    => a3=?
+keys: 0 R/S                    => a2=?
+keys: 3 CHS R/S                => a1=?
+keys: 7 CHS R/S                => a0=?
+keys: 11 R/S                   => ROOTS?
+keys: N R/S                    => X=?
+keys: 2.5 R/S                  => F<X>=267.7188
+keys: 5 CHS R/S                => F<X>=-29.0000

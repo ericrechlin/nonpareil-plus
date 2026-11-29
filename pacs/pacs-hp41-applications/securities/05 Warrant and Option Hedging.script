@@ -1,0 +1,28 @@
+model: 41cv
+module: SECURITIES.MOD
+source: HP-41C Securities Pac manual (00041-90129), Warrant and Option Hedging, page 28 (PDF page 32), the example
+# the example keys SIZE 012 (the instruction form says 010)
+xeq: SIZE
+keys: 012
+xeq: HEDGING                   => DIV=?
+keys: .5 R/S                   => DAYS=?
+keys: 547 R/S                  => SPRC=?
+keys: 9.75 R/S                 => WPRC=?
+keys: 1.75 R/S                 => CPRC=?
+keys: 34 R/S                   => CRATE=?
+keys: 1 R/S                    => % MARGIN=?
+keys: 50 R/S                   => INT=?
+keys: 10 R/S                   => MRTN=133.28
+keys: R/S                      => LBE=8.00
+keys: R/S                      => NO UBE
+keys: R/S                      => XPRC=?
+keys: 5 R/S                    => ARTN=-15.18
+keys: R/S                      => XPRC=?
+keys: 10 R/S                   => ARTN=16.93
+keys: R/S                      => XPRC=?
+keys: 20 R/S                   => ARTN=70.41
+keys: C                        => MRTN=100.95
+keys: R/S                      => LBE=6.25
+keys: R/S                      => UBE=61.75
+keys: R/S                      => XPRC=?
+keys: 5 R/S                    => ARTN=-2.21

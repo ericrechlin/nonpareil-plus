@@ -1,0 +1,27 @@
+model: 41cv
+module: STAT.MOD
+source: HP-41C Stat Pac manual (00041-90030 Rev. E), Spearman's Rank Correlation Coefficient, page 64 (PDF page 66), example
+# The display shows the Greek capital sigma as ?. Each pair is keyed on its own
+# line (the next digit must wait for the program to stop).
+xeq: SIZE
+keys: 003
+keys: XEQ ALPHA shift x≷y S P E A R ALPHA   => ?SPEAR
+keys: 6 ENTER 7 A
+keys: 14 ENTER 11 A
+keys: 3 ENTER 4 A
+keys: 1 ENTER 2 A
+keys: 11 ENTER 8 A
+keys: 5 ENTER 5 A
+keys: 5 ENTER 5 C
+keys: 15 ENTER 15 A
+keys: 4 ENTER 1 A
+keys: 2 ENTER 9 A
+keys: 9 ENTER 6 A
+keys: 10 ENTER 10 A
+keys: 5 ENTER 5 A
+keys: 8 ENTER 13 A
+keys: 13 ENTER 12 A
+keys: 7 ENTER 3 A
+keys: 12 ENTER 14 A            => 15.00
+keys: E                        => RS=0.76
+keys: R/S                      => Z=2.85

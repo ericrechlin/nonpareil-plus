@@ -1,0 +1,145 @@
+model: 41cv
+module: HOME-MGT.MOD
+source: HP-41C Home Management Pac manual, Travel Expense Record, pages 22-24 (PDF pages 26-28), the September 17-21, 1979 example
+# Day 1 and the printed summaries are the manual's keystrokes. Days 2-5: the manual says to continue as with day 1; the amounts are the day columns of the table on page 22 (category sums and daily totals reproduce the printed 327.22 etc.).
+# Not scripted: the optional magnetic card storage (shift E, E; needs a card reader and cards).
+# Display: 12 positions; longer prompts show their right-hand end.
+xeq: SIZE
+keys: 063
+xeq: TRAVEL                       => TRAVEL EXP.
+keys: A                           => DATE?
+keys: 9.171979 R/S                => AUTO EXP=?
+keys: 9 R/S                       => AUTO EXP=?
+keys: 4.5 R/S                     => AUTO EXP=?
+keys: R/S                         => FARE EXP=?
+keys: R/S                         => ODGING EXP=?
+keys: 38 R/S                      => ODGING EXP=?
+keys: R/S                         => MEAL EXP=?
+keys: 5.25 R/S                    => MEAL EXP=?
+keys: 7.5 R/S                     => MEAL EXP=?
+keys: R/S                         => TELE EXP=?
+keys: 3.55 R/S                    => TELE EXP=?
+keys: R/S                         => ERTAIN EXP=?
+keys: R/S                         => OTHER EXP=?
+keys: 3.25 R/S                    => OTHER EXP=?
+keys: R/S                         => TOT. EXP.=71.05
+keys: R/S                         => END
+keys: B                           => DATE?
+keys: 9.181979 R/S                => AUTO EXP=?
+keys: 3.44 R/S                    => AUTO EXP=?
+keys: R/S                         => FARE EXP=?
+keys: 6.5 R/S                     => FARE EXP=?
+keys: R/S                         => ODGING EXP=?
+keys: 27.5 R/S                    => ODGING EXP=?
+keys: R/S                         => MEAL EXP=?
+keys: 16.8 R/S                    => MEAL EXP=?
+keys: R/S                         => TELE EXP=?
+keys: .75 R/S                     => TELE EXP=?
+keys: R/S                         => ERTAIN EXP=?
+keys: 15 R/S                      => ERTAIN EXP=?
+keys: R/S                         => OTHER EXP=?
+keys: 5.75 R/S                    => OTHER EXP=?
+keys: R/S                         => TOT. EXP.=75.74
+keys: R/S                         => END
+keys: B                           => DATE?
+keys: 9.191979 R/S                => AUTO EXP=?
+keys: 10.75 R/S                   => AUTO EXP=?
+keys: R/S                         => FARE EXP=?
+keys: R/S                         => ODGING EXP=?
+keys: 28.92 R/S                   => ODGING EXP=?
+keys: R/S                         => MEAL EXP=?
+keys: 15.35 R/S                   => MEAL EXP=?
+keys: R/S                         => TELE EXP=?
+keys: 5.4 R/S                     => TELE EXP=?
+keys: R/S                         => ERTAIN EXP=?
+keys: R/S                         => OTHER EXP=?
+keys: 2.35 R/S                    => OTHER EXP=?
+keys: R/S                         => TOT. EXP.=62.77
+keys: R/S                         => END
+keys: B                           => DATE?
+keys: 9.201979 R/S                => AUTO EXP=?
+keys: 9.67 R/S                    => AUTO EXP=?
+keys: R/S                         => FARE EXP=?
+keys: 2.75 R/S                    => FARE EXP=?
+keys: R/S                         => ODGING EXP=?
+keys: 35.5 R/S                    => ODGING EXP=?
+keys: R/S                         => MEAL EXP=?
+keys: 18 R/S                      => MEAL EXP=?
+keys: R/S                         => TELE EXP=?
+keys: R/S                         => ERTAIN EXP=?
+keys: 25 R/S                      => ERTAIN EXP=?
+keys: R/S                         => OTHER EXP=?
+keys: .75 R/S                     => OTHER EXP=?
+keys: R/S                         => TOT. EXP.=91.67
+keys: R/S                         => END
+keys: B                           => DATE?
+keys: 9.211979 R/S                => AUTO EXP=?
+keys: 8.35 R/S                    => AUTO EXP=?
+keys: R/S                         => FARE EXP=?
+keys: R/S                         => ODGING EXP=?
+keys: R/S                         => MEAL EXP=?
+keys: 15.3 R/S                    => MEAL EXP=?
+keys: R/S                         => TELE EXP=?
+keys: 2.34 R/S                    => TELE EXP=?
+keys: R/S                         => ERTAIN EXP=?
+keys: R/S                         => OTHER EXP=?
+keys: R/S                         => TOT. EXP.=25.99
+keys: R/S                         => END
+keys: C                           => TOTALS
+keys: R/S                         => DATE: 9.171979
+keys: R/S                         => OT. EXP.=327.22
+keys: R/S                         => AUTO=45.71
+keys: R/S                         => FARES=9.25
+keys: R/S                         => ODGING=129.92
+keys: R/S                         => MEALS=78.20
+keys: R/S                         => LEPHONE=12.04
+keys: R/S                         => TERTAIN=40.00
+keys: R/S                         => OTHER=12.10
+keys: R/S                         => END
+keys: D                           => DAILY
+keys: R/S                         => DATE: 9.171979
+keys: R/S                         => AUTO=13.50
+keys: R/S                         => FARES=0.00
+keys: R/S                         => LODGING=38.00
+keys: R/S                         => MEALS=12.75
+keys: R/S                         => ELEPHONE=3.55
+keys: R/S                         => NTERTAIN=0.00
+keys: R/S                         => OTHER=3.25
+keys: R/S                         => TOTAL=71.05
+keys: R/S                         => DATE: 9.181979
+keys: R/S                         => AUTO=3.44
+keys: R/S                         => FARES=6.50
+keys: R/S                         => LODGING=27.50
+keys: R/S                         => MEALS=16.80
+keys: R/S                         => ELEPHONE=0.75
+keys: R/S                         => TERTAIN=15.00
+keys: R/S                         => OTHER=5.75
+keys: R/S                         => TOTAL=75.74
+keys: R/S                         => DATE: 9.191979
+keys: R/S                         => AUTO=10.75
+keys: R/S                         => FARES=0.00
+keys: R/S                         => LODGING=28.92
+keys: R/S                         => MEALS=15.35
+keys: R/S                         => ELEPHONE=5.40
+keys: R/S                         => NTERTAIN=0.00
+keys: R/S                         => OTHER=2.35
+keys: R/S                         => TOTAL=62.77
+keys: R/S                         => DATE: 9.201979
+keys: R/S                         => AUTO=9.67
+keys: R/S                         => FARES=2.75
+keys: R/S                         => LODGING=35.50
+keys: R/S                         => MEALS=18.00
+keys: R/S                         => ELEPHONE=0.00
+keys: R/S                         => TERTAIN=25.00
+keys: R/S                         => OTHER=0.75
+keys: R/S                         => TOTAL=91.67
+keys: R/S                         => DATE: 9.211979
+keys: R/S                         => AUTO=8.35
+keys: R/S                         => FARES=0.00
+keys: R/S                         => LODGING=0.00
+keys: R/S                         => MEALS=15.30
+keys: R/S                         => ELEPHONE=2.34
+keys: R/S                         => NTERTAIN=0.00
+keys: R/S                         => OTHER=0.00
+keys: R/S                         => TOTAL=25.99
+keys: R/S                         => END

@@ -1,0 +1,36 @@
+model: 41cv
+module: SURVEY.MOD
+source: HP-41 Surveying Pac manual, pages 67-68 (PDF pages 71-72), examples 1 and 2
+# The angle sign is "?" in the emulator's text.
+xeq: SIZE
+keys: 015
+# --- Example 1: triangular parcel, 27,000 square meters
+xeq: PREAREA                   => TRI??
+keys: Y R/S                    => TRI?
+keys: R/S                      => COORDS?
+keys: Y R/S                    => N1=?
+keys: 1200 R/S                 => E1=?
+keys: 600 R/S                  => N2=?
+keys: 1100 R/S                 => E2=?
+keys: 800 R/S                  => BRG2=?
+keys: 9.3 R/S                  => QD=?
+keys: 4 R/S                    => AREA=?
+keys: 27000 R/S                => ?1=78.4911
+keys: R/S                      => T1-3=246.1671
+keys: R/S                      => ?2=53.5606
+keys: R/S                      => T2-3=298.7513
+keys: R/S                      => N3=1,394.6541
+keys: R/S                      => E3=750.6918
+# --- Example 2: trapezoidal parcel, 36,000 square feet
+xeq: PREAREA                   => TRI??
+keys: N R/S                    => TRAPZ
+keys: R/S                      => COORDS?
+keys: N R/S                    => ?1=?
+keys: 80 R/S                   => ?2=?
+keys: 75 R/S                   => DIST1-2=?
+keys: 220 R/S                  => AREA=?
+keys: 36000 R/S                => ?1=80.0000
+keys: R/S                      => T1-3=210.0220
+keys: R/S                      => ?2=75.0000
+keys: R/S                      => T2-4=214.1275
+keys: R/S                      => T3-4=128.1098

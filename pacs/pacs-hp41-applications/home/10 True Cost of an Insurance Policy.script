@@ -1,0 +1,15 @@
+model: 41cv
+module: HOME-MGT.MOD
+source: HP-41C Home Management Pac manual, The True Cost of an Insurance Policy, page 74 (PDF page 78), example
+# Display: 12 positions; two-part messages are checked on their last part.
+xeq: SIZE
+keys: 008
+xeq: INS                       => AMT=?
+keys: 50000 R/S                => DIV=?
+keys: 165 R/S                  => PREM=?
+keys: 1010 R/S                 => SH VAL BEG=?
+keys: 3302 R/S                 => SH VAL END=?
+keys: 4104 R/S                 => % INT=?
+keys: 6 R/S                    => ST=$6.57/THOU
+keys: R/S                      => COST/THOU=?
+keys: 3 R/S                    => % INT=2.20

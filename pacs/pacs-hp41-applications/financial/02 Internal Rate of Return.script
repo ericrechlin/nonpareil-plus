@@ -1,0 +1,58 @@
+model: 41cv
+module: FINANCE.MOD
+source: HP-41C Financial Decisions Pac manual (00041-90042 Rev. B), Internal Rate of Return, pages 20-22 (PDF pages 24-26), examples 1 and 2
+xeq: SIZE
+keys: 023
+xeq: IRR                       => CLR?
+keys: R/S                      => GROUPS?
+keys: N R/S                    => TOTL CFS=?
+keys: 6 R/S                    => CF AMT=?
+keys: 2000 CHS R/S             => CF AMT=?
+keys: 2500 CHS R/S             => CF AMT=?
+keys: 3000 CHS R/S             => CF AMT=?
+keys: 3500 CHS R/S             => CF AMT=?
+keys: 4000 CHS R/S             => CF AMT=?
+keys: 25000 R/S                => CF CHANGES?
+keys: N R/S
+wait: 120
+keys:                          => IRR=19.71%
+keys: R/S                      => CF =?
+keys: 6 R/S                    => AMT=25,000.00?
+keys: 20000 R/S                => CF =?
+keys: R/S
+wait: 120
+keys:                          => IRR=10.96%
+xeq: SIZE
+keys: 041
+xeq: IRR                       => CLR?
+keys: R/S                      => GROUPS?
+keys: R/S                      => OTL GROUPS=?
+keys: 12 R/S                   => CF AMT=?
+keys: 35000 CHS R/S            => NO. CFS=?
+keys: 1 R/S                    => CF AMT=?
+keys: 223 R/S                  => NO. CFS=?
+keys: 12 R/S                   => CF AMT=?
+keys: 230 R/S                  => NO. CFS=?
+keys: 12 R/S                   => CF AMT=?
+keys: 237 R/S                  => NO. CFS=?
+keys: 12 R/S                   => CF AMT=?
+keys: 244 R/S                  => NO. CFS=?
+keys: 12 R/S                   => CF AMT=?
+keys: 251 R/S                  => NO. CFS=?
+keys: 12 R/S                   => CF AMT=?
+keys: 258 R/S                  => NO. CFS=?
+keys: 12 R/S                   => CF AMT=?
+keys: 266 R/S                  => NO. CFS=?
+keys: 12 R/S                   => CF AMT=?
+keys: 274 R/S                  => NO. CFS=?
+keys: 12 R/S                   => CF AMT=?
+keys: 282 R/S                  => NO. CFS=?
+keys: 12 R/S                   => CF AMT=?
+keys: 291 R/S                  => NO. CFS=?
+keys: 12 R/S                   => CF AMT=?
+keys: 300 R/S                  => NO. CFS=?
+keys: 240 R/S                  => CF CHANGES?
+keys: N R/S
+wait: 120
+keys:                          => IRR=0.71%
+keys: 12 *                     => 8.51

@@ -1,0 +1,14 @@
+{
+  "primary_manual_pdf_pages": [
+    96,
+    97
+  ],
+  "instruction_count": 160,
+  "numerical_oracle_pdf_pages": [
+    13
+  ],
+  "manual_mnemonics_sha256": "62c14a9a1b5fe0af35289ab4b91b5e0096f6051353aed58b8717eb68a3ea65c9",
+  "manual_listing_sha256": "14a0dc2648b28bd25cc875c7a2f5bb5affb05c38af552661a2dd8bd8fe5ceb5a",
+  "fixture_derivation": "Unit series matrix [1,1;0,1] and shunt matrix [1,0;1,1]: (series*shunt)^3*series = [13,21;8,13]. Entries stored through keyboard. Full workflow separately computes them through original Input cards.",
+  "source_mismatch": "Original Teenix Output pair returns34.00000 for transfer admittance where published example specifies-29.41e-3. Edition/cause unresolved; pair excluded, not repaired."
+}

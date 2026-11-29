@@ -1,0 +1,41 @@
+model: 41cv
+module: PETROLEUM.MOD
+source: HP-41C Petroleum Fluids Pac manual (00041-90288 Rev. C), Oil Formation Volume Factor, pages 68-73 (PDF pages 70-75), examples 1, 2 and 3
+xeq: SIZE
+keys: 026
+# KNOWN DIFFERENCES: the module's prompt is Pb= where the manual prints PBP=, and it shows the
+# thousands comma (manual 1641.5439 and 1000.0000); the values agree.
+xeq: BO                        => SEP T=?
+keys: 100 R/S                  => SEP P=?
+keys: 125 R/S                  => OIL G=?
+keys: 39.8 R/S                 => GAS G=?
+keys: .83 R/S                  => GAS GS=0.8373
+keys: R/S                      => T=?
+keys: 155 R/S                  => RSI=?
+keys: 460 R/S                  => Pb=1,641.5439
+keys: R/S                      => BOBP=1.2673
+keys: R/S                      => P=?
+keys: 1000 R/S                 => RSb=255.4189
+keys: R/S                      => BOb=1.1705
+keys: R/S                      => P=?
+keys: 2000 R/S                 => BO=1.2604
+xeq: P                         => P=?
+keys: 1000 R/S                 => 1,000.0000
+keys: XEQ ALPHA C B O shift B ALPHA => 1.1705
+keys: R↓                       => 0.0005
+keys: R↓                       => 0.3032
+keys: R↓                       => 255.4189
+xeq: BO                        => SEP T=?
+keys: R/S                      => SEP P=?
+keys: R/S                      => OIL G=?
+keys: R/S                      => GAS G=?
+keys: R/S                      => MW=?
+keys: R/S                      => GAS GS=0.8373
+keys: R/S                      => T=?
+keys: R/S                      => RSI=?
+keys: 200 R/S                  => Pb=813.7880
+keys: R/S                      => BOBP=1.1443
+keys: R/S                      => P=?
+keys: R/S                      => BO=1.1406
+keys: 1.1443
+xeq: CBO                       => 1.1406

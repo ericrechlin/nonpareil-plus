@@ -1,0 +1,73 @@
+model: 41cv
+module: STRUCTURAL.MOD
+source: HP-41C Structural Analysis Pac manual, Reinforced Concrete Beams, pages 62-65 (PDF pages 66-69), examples 1 to 4
+# Example 1 (page 62)
+xeq: SIZE
+keys: 018
+xeq: FIX
+keys: 2
+xeq: RBEAM                     => FY=?
+keys: 40000 R/S                => Fc=?
+keys: 3000 R/S                 => .75Pb=0.03
+keys: R/S                      => .9KMAX=782.75
+keys: R/S                      => WIDTH=?
+keys: 10 R/S                   => DEPTH=?
+# d = sqrt(2,000,000 / (10 * 782.75)), worked on the keyboard in the manual
+keys: 2 EEX 6 ENTER 10 /
+keys: 782.75 /
+xeq: SQRT                      => 15.98
+keys: 16 R/S                   => LMT REN? Y/N
+keys: N R/S                    => MOMENT=?
+keys: 2000 R/S                 => K=868.06
+keys: R/S                      => A1=4.44
+# Example 2 (page 63)
+xeq: FIX
+keys: 2
+xeq: RBEAM                     => FY=?
+keys: 40000 R/S                => Fc=?
+keys: 3000 R/S                 => .75Pb=0.03
+keys: R/S                      => .9KMAX=782.75
+keys: R/S                      => WIDTH=?
+keys: 10 R/S                   => DEPTH=?
+keys: 16 R/S                   => LMT REN? Y/N
+keys: Y R/S                    => MOMENT=?
+keys: 2000 R/S                 => K=868.06
+keys: R/S                      => DEPTH COMP=?
+keys: 2.38 R/S                 => A1=3.97
+keys: R/S                      => A2=1.81
+keys: R/S                      => A1=?
+keys: 4 R/S                    => A2=?
+keys: 1.8 R/S                  => M=2,013.12
+# Example 3 (page 64)
+xeq: FIX
+keys: 2
+xeq: RBEAM                     => FY=?
+keys: 40000 R/S                => Fc=?
+keys: 3000 R/S                 => .75Pb=0.03
+keys: R/S                      => .9KMAX=782.75
+keys: R/S                      => WIDTH=?
+keys: 10 R/S                   => DEPTH=?
+keys: 16 R/S                   => LMT REN? Y/N
+keys: N R/S                    => MOMENT=?
+keys: 2750 R/S                 => K=1,193.58
+keys: R/S                      => DEPTH COMP=?
+keys: 2.5 R/S                  => A1=5.99
+# KNOWN DIFFERENCE (see pacs/pacs-hp41-applications/README.md): the manual (page 64) prints A1=1.54 for the
+# second output; the module shows A2=1.54, the compression steel area, as in example 2
+# (page 63: A1=3.97 then A2=1.81). A misprint in the manual.
+keys: R/S                      => A2=1.54
+# Example 4 (page 65): T beam
+xeq: FIX
+keys: 2
+xeq: TBEAM                     => FY=?
+keys: 60000 R/S                => Fc=?
+keys: 3000 R/S                 => .75Pb=0.02
+keys: R/S                      => .9KMAX=702.05
+keys: R/S                      => WIDTH=?
+keys: 47 R/S                   => STEM WIDTH=?
+keys: 11 R/S                   => DEPTH=?
+keys: 20 R/S                   => THICKNESS=?
+keys: 3 R/S                    => LMT REN? Y/N
+keys: N R/S                    => MOMENT=?
+keys: 6400 R/S                 => K=458.23
+keys: R/S                      => A1=6.46

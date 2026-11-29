@@ -1,0 +1,34 @@
+model: 41cv
+module: MACHINE.MOD
+source: HP-41 Machine Design Pac manual, page 37 (PDF page 41), examples 1 and 2
+# The program is driven from the top-row keys A (helical) and E (spiral bevel).
+# The angle sign shows as "?".
+xeq: SIZE
+keys: 009
+# Example 1: helical gear
+xeq: DEG
+xeq: FIX
+keys: 2
+xeq: GEAR                      => HEL WRM BEV
+keys: A                        => TRQ=?
+keys: 450000 R/S               => PCH R=?
+keys: 12 R/S                   => FT=37,500.00
+keys: R/S                      => HLX ?=?
+keys: 30 R/S                   => NPR ?=?
+keys: 17.5 R/S                 => FGS=13,652.84
+keys: R/S                      => FGAX=21,650.64
+keys: R/S                      => TRQ=?
+# Example 2: spiral bevel pinion
+xeq: DEG
+xeq: FIX
+keys: 2
+xeq: GEAR                      => HEL WRM BEV
+keys: E                        => TRQ=?
+keys: 745 R/S                  => PCH R=?
+keys: 1.73 R/S                 => FT=430.64
+keys: R/S                      => SPR ?=?
+keys: 35 R/S                   => NPR ?=?
+keys: 20 R/S                   => CON ?=?
+keys: 18 R/S                   => FbPAX=345.90
+keys: R/S                      => FbGAX=88.80
+keys: R/S                      => TRQ=?

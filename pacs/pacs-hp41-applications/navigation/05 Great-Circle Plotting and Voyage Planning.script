@@ -1,0 +1,164 @@
+model: 41cv
+module: NAVIGATION.MOD
+source: HP-41 Navigation Pac manual, pages 17-22 (PDF pages 21-26), examples 1, 2 and 3
+# Differences from the manual, all checked against the page images:
+# - The module shows an e= prompt (eccentricity, used for the rhumb-line legs)
+#   before L1=; the manual lists none. R/S keeps e=0 (sphere). KNOWN DIFFERENCE.
+# - The manual's results are printer listings and show seconds one lower than
+#   the module in many places (e.g. L2=33:19:26N vs 33:19:27N). The module
+#   rounds to the second, the printed listing evidently truncates. KNOWN DIFFERENCE.
+#   Manual's values where they differ: ex 1 L2=33:19:26N, L4=31:24:02N, L6=28:34:55N,
+#   L8=24:49:39N, L9=22:35:36N; ex 2 L2=31:55:43N, LO2=127:03:31W, LO5=147:49:19W,
+#   LO6=154:10:50W; ex 3 L2=39:07:35N, L3 LO=151:23:19E, L4=45:06:47N, LO4=158:05:21E,
+#   LO6=173:23:12E, L8=51:18:39N, L10 LO=151:30:19W, L11=49:13:08N, L12=47:17:27N,
+#   LO12=135:09:41W, L13=44:51:39N, LO13=127:53:01W.
+# - Prompts show the stored values (D=0.0000?, DLO=0:00:00?), not the manual's
+#   blank D=0.0? (it assumes cleared registers); 16 ENTER 24 x shows 384.0000
+#   (the manual's 384.) because the display format follows the module.
+# - The 12-character display shows LO10 as O10=..., and DLO=0:00:00W? as DLO=0:00:00?.
+# - Example 3 enters the east longitude as 139.45 CHS (the manual's key).
+# - LO7=178:07:36W is as printed in the manual and shown by the module.
+# - After the last point (L10 / L7 / L14) the manual stops; the program goes on
+#   to the next cycle, which is not checked.
+# - Examples 2 and 3 follow example 1 in one session, so their prompts show the
+#   previous example's values.
+xeq: SIZE
+keys: 054
+xeq: GCPLOT                    => e=0.00000E0?
+keys: R/S                      => L1=0:00:00N?
+keys: 33.3107 R/S              => LO1=0:00:00W?
+keys: 118.3832 R/S             => L2=0:00:00N?
+keys: 21.16 R/S                => LO2=0:00:00W?
+keys: 157.4442 R/S             => DLO=0:00:00?
+keys: 5 R/S                    => L1=33:31:07N
+keys: R/S                      => LO1=118:38:32W
+keys: R/S                      => C=260.3
+keys: R/S                      => D=68.99 NMI
+keys: R/S                      => L2=33:19:27N
+keys: R/S                      => LO2=120:00:00W
+keys: R/S                      => C=258.5
+keys: R/S                      => D=257.03 NMI
+keys: R/S                      => L3=32:28:17N
+keys: R/S                      => LO3=125:00:00W
+keys: R/S                      => C=255.8
+keys: R/S                      => D=262.57 NMI
+keys: R/S                      => L4=31:24:03N
+keys: R/S                      => LO4=130:00:00W
+keys: R/S                      => C=253.2
+keys: R/S                      => D=269.25 NMI
+keys: R/S                      => L5=30:06:22N
+keys: R/S                      => LO5=135:00:00W
+keys: R/S                      => C=250.7
+keys: R/S                      => D=277.02 NMI
+keys: R/S                      => L6=28:34:56N
+keys: R/S                      => LO6=140:00:00W
+keys: R/S                      => C=248.3
+keys: R/S                      => D=285.78 NMI
+keys: R/S                      => L7=26:49:25N
+keys: R/S                      => LO7=145:00:00W
+keys: R/S                      => C=246.1
+keys: R/S                      => D=295.38 NMI
+keys: R/S                      => L8=24:49:40N
+keys: R/S                      => LO8=150:00:00W
+keys: R/S                      => C=244.0
+keys: R/S                      => D=305.62 NMI
+keys: R/S                      => L9=22:35:37N
+keys: R/S                      => LO9=155:00:00W
+keys: R/S                      => C=242.5
+keys: R/S                      => D=172.30 NMI
+keys: R/S                      => L10=21:16:00N
+keys: R/S                      => O10=157:44:42W
+xeq: GCPLAN                    => e=0.00000E0?
+keys: R/S                      => L1=22:35:37N?
+keys: 33.1345 R/S              => O1=155:00:00W?
+keys: 119.3713 R/S             => L2=21:16:00N?
+keys: 21.16 R/S                => O2=157:44:42W?
+keys: 157.4442 R/S             => D=0.0000?
+keys: 16 ENTER
+keys: 24 *                     => 384.0000
+keys: R/S                      => L1=33:13:45N
+keys: R/S                      => LO1=119:37:13W
+keys: R/S                      => C=258.3
+keys: R/S                      => D=384.08 NMI
+keys: R/S                      => L2=31:55:44N
+keys: R/S                      => LO2=127:03:32W
+keys: R/S                      => C=254.4
+keys: R/S                      => D=384.07 NMI
+keys: R/S                      => L3=30:12:31N
+keys: R/S                      => LO3=134:15:27W
+keys: R/S                      => C=250.9
+keys: R/S                      => D=384.06 NMI
+keys: R/S                      => L4=28:06:36N
+keys: R/S                      => LO4=141:10:58W
+keys: R/S                      => C=247.7
+keys: R/S                      => D=384.04 NMI
+keys: R/S                      => L5=25:40:39N
+keys: R/S                      => LO5=147:49:20W
+keys: R/S                      => C=244.8
+keys: R/S                      => D=384.03 NMI
+keys: R/S                      => L6=22:57:26N
+keys: R/S                      => LO6=154:10:51W
+keys: R/S                      => C=242.9
+keys: R/S                      => D=222.57 NMI
+keys: R/S                      => L7=21:16:00N
+keys: R/S                      => LO7=157:44:42W
+xeq: GCPLAN                    => e=0.00000E0?
+keys: R/S                      => L1=22:57:26N?
+keys: 35.40 R/S                => O1=154:10:51W?
+keys: 139.45 CHS R/S           => L2=21:16:00N?
+keys: 43.22 R/S                => O2=157:44:42W?
+keys: 124.13 R/S               => D=384.0000?
+keys: 336 R/S                  => L1=35:40:00N
+keys: R/S                      => LO1=139:45:00E
+keys: R/S                      => C=51.8
+keys: R/S                      => D=336.05 NMI
+keys: R/S                      => L2=39:07:36N
+keys: R/S                      => LO2=145:17:44E
+keys: R/S                      => C=55.5
+keys: R/S                      => D=336.07 NMI
+keys: R/S                      => L3=42:17:51N
+keys: R/S                      => LO3=151:23:20E
+keys: R/S                      => C=59.8
+keys: R/S                      => D=336.09 NMI
+keys: R/S                      => L4=45:06:48N
+keys: R/S                      => LO4=158:05:22E
+keys: R/S                      => C=64.8
+keys: R/S                      => D=336.12 NMI
+keys: R/S                      => L5=47:29:55N
+keys: R/S                      => LO5=165:25:42E
+keys: R/S                      => C=70.4
+keys: R/S                      => D=336.15 NMI
+keys: R/S                      => L6=49:22:28N
+keys: R/S                      => LO6=173:23:13E
+keys: R/S                      => C=76.7
+keys: R/S                      => D=336.18 NMI
+keys: R/S                      => L7=50:39:55N
+keys: R/S                      => LO7=178:07:36W
+keys: R/S                      => C=83.4
+keys: R/S                      => D=336.20 NMI
+keys: R/S                      => L8=51:18:40N
+keys: R/S                      => LO8=169:17:03W
+keys: R/S                      => C=90.3
+keys: R/S                      => D=336.21 NMI
+keys: R/S                      => L9=51:16:42N
+keys: R/S                      => LO9=160:19:24W
+keys: R/S                      => C=97.3
+keys: R/S                      => D=336.20 NMI
+keys: R/S                      => L10=50:34:08N
+keys: R/S                      => O10=151:30:20W
+keys: R/S                      => C=103.9
+keys: R/S                      => D=336.18 NMI
+keys: R/S                      => L11=49:13:09N
+keys: R/S                      => O11=143:03:48W
+keys: R/S                      => C=110.1
+keys: R/S                      => D=336.15 NMI
+keys: R/S                      => L12=47:17:28N
+keys: R/S                      => O12=135:09:42W
+keys: R/S                      => C=115.7
+keys: R/S                      => D=336.12 NMI
+keys: R/S                      => L13=44:51:40N
+keys: R/S                      => O13=127:53:02W
+keys: R/S                      => C=119.6
+keys: R/S                      => D=181.63 NMI
+keys: R/S                      => L14=43:22:00N
+keys: R/S                      => O14=124:13:00W

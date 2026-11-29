@@ -1,0 +1,75 @@
+model: 41cv
+module: THERMAL.MOD
+source: HP-41C Thermal and Transport Science Pac manual, pages 45-47 (PDF pages 47-49), examples 1 and 2
+# Unit strings are keyed in ALPHA: digits as shift <digit>, "/" as shift /, "*" as shift *.
+# Each manual row shows the display after its keys. Example 2's "BTU/HR" row prints no R/S; one is keyed.
+# The display is 12 characters: AU=31.6E3 BTU/HR*F and Q=1.76E6 BTU/HR show as their last 12 characters (the manual prints SPELL CNFG: before the configuration prompt CNT,PAR,PRC,CRS, which shows here).
+xeq: ENG
+keys: 2
+xeq: SIZE
+keys: 023
+# Example 1
+xeq: HEATEX                    => UNT CNV? Y/N
+keys: Y R/S                    => TC IN=?
+keys: 55 R/S                   => UNITS TC IN?
+keys: F R/S                    => TH IN=?
+keys: 200 R/S                  => UNITS TH IN?
+keys: F R/S                    => MC=?
+keys: 20000 R/S                => UNITS MC?
+keys: L B M shift / H R R/S    => MH=?
+keys: 37000 R/S                => UNITS MH?
+keys: L B M shift / H R R/S    => CPC=?
+keys: 1 R/S                    => UNITS CPC?
+keys: B T U shift / L B M shift * F R/S => CPH=?
+keys: .53 R/S                  => UNITS CPH?
+keys: B T U shift / L B M shift * F R/S => CNT,PAR,PRC,CRS
+# Counterflow
+keys: C N T R/S                => E AU Q TC TH
+keys: E                        => THO=?
+keys: 110 R/S                  => UNITS THO?
+keys: F R/S                    => E=621.E-3
+keys: R/S                      => UNITS AU?
+keys: B T U shift / H R shift * F R/S => 6E3 BTU/HR*F
+keys: R/S                      => UNITS Q?
+keys: B T U shift / H R R/S    => 1.76E6 BTU/HR
+keys: R/S                      => UNITS TCO?
+keys: F R/S                    => TCO=143.E0 F
+keys: R/S                      => CNT,PAR,PRC,CRS
+# Parallel flow, with the calculated effectiveness
+keys: P A R R/S                => E AU Q TC TH
+keys: A                        => E=?
+keys: .621 R/S                 => 2ND LAW ERR
+keys: R/S                      => CNT,PAR,PRC,CRS
+# Parallel-counterflow
+keys: P R C R/S                => E AU Q TC TH
+keys: A                        => E=?
+keys: .621 R/S                 => 2ND LAW ERR
+keys: R/S                      => CNT,PAR,PRC,CRS
+# Crossflow
+keys: C R S R/S                => E AU Q TC TH
+keys: A                        => E=?
+keys: .621 R/S                 => UNITS AU?
+keys: B T U shift / H R shift * F R/S => 4E3 BTU/HR*F
+keys: R/S                      => UNITS Q?
+keys: B T U shift / H R R/S    => 1.77E6 BTU/HR
+keys: R/S                      => UNITS TCO?
+keys: F R/S                    => TCO=143.E0 F
+keys: R/S                      => UNITS THO?
+keys: F R/S                    => THO=110.E0 F
+keys: R/S                      => CNT,PAR,PRC,CRS
+# Out of ALPHA mode to calculate the areas (ft2): AU/U
+keys: ALPHA
+keys: 31.6 EEX 3 ENTER 25 /    => 1.26 03
+keys: 39.4 EEX 3 ENTER 25 /    => 1.58 03
+# Example 2: counterflow, AU = 27 * 1000, back in ALPHA mode
+keys: ALPHA                    => CNT,PAR,PRC,CRS
+keys: C N T R/S                => E AU Q TC TH
+keys: B                        => AU=?
+keys: 27 ENTER 1000 * R/S      => UNITS AU?
+keys: B T U shift / H R shift * F R/S => UNITS Q?
+keys: B T U shift / H R R/S    => 1.66E6 BTU/HR
+keys: R/S                      => UNITS TCO?
+keys: F R/S                    => TCO=138.E0 F
+keys: R/S                      => UNITS THO?
+keys: F R/S                    => THO=116.E0 F
+keys: R/S                      => E=583.E-3

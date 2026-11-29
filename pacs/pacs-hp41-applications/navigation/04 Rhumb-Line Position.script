@@ -1,0 +1,20 @@
+model: 41cv
+module: NAVIGATION.MOD
+source: HP-41 Navigation Pac manual, page 16 (PDF page 20), example
+# HR shows 3.3 (FIX 1 left set; manual 3.25: format only). The manual prints
+# L2=33:13:45N LO2=119:37:13W; the module 33:13:46N 119:37:14W. Independent
+# (rhumb line on a sphere): 33:13:45.52N 119:37:13.8W, so the module rounds and the
+# manual truncates (KNOWN DIFFERENCE).
+xeq: SIZE
+keys: 052
+xeq: RLPOS                     => e=0.00000E0?
+keys: R/S                      => L1=0:00:00N?
+keys: 33.3107 R/S              => LO1=0:00:00W?
+# Manual prints the prompt D=?; the module shows the stored distance with its unit.
+keys: 118.3832 R/S             => D=0.0NMI?
+keys: 3.15
+xeq: HR                        => 3.3
+keys: 16 *
+keys: R/S                      => C=0.0?
+keys: 250.5 R/S                => L2=33:13:46N
+keys: R/S                      => LO2=119:37:14W

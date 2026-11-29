@@ -1,0 +1,32 @@
+model: 41cv
+module: PETROLEUM.MOD
+source: HP-41C Petroleum Fluids Pac manual (00041-90288 Rev. C), Oil Viscosity, pages 74-79 (PDF pages 76-81), examples 1, 2 and 3
+xeq: SIZE
+keys: 026
+xeq: UO                        => SEP T=?
+keys: 100 R/S                  => SEP P=?
+keys: 125 R/S                  => OIL G=?
+keys: 38 R/S                   => GAS G=?
+keys: .64 R/S                  => GAS GS=0.6454
+keys: R/S                      => T=?
+keys: 150 R/S                  => UOd=2.4721
+keys: R/S                      => RSI=?
+# KNOWN DIFFERENCE: Pb= and the thousands comma (manual PBP=2107.0188), see the README.
+keys: 450 R/S                  => Pb=2,107.0188
+keys: R/S                      => UOBP=0.7324
+keys: R/S                      => P=?
+keys: 1500 R/S                 => RSb=300.6342
+keys: R/S                      => UOb=0.9133
+keys: R/S                      => P=?
+keys: 2300 R/S                 => UO=0.7458
+keys: .7324
+xeq: CUO                       => 0.7458
+xeq: OILG                      => OIL G=?
+keys: .876 ALPHA
+keys: S P G R R/S              => 30.0297
+keys: R↓                       => SPGR
+keys: R↓                       # the manual shows a blank display (the units entered by the user are not known)
+xeq: CUOd                      => 5.0760
+keys: 450                      => 450_
+keys: x≷y
+xeq: CUOb                      => 1.1491

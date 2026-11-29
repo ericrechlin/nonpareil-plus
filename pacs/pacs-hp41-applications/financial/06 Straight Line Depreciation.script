@@ -1,0 +1,32 @@
+model: 41cv
+module: FINANCE.MOD
+source: HP-41C Financial Decisions Pac manual (00041-90042 Rev. B), Straight Line Depreciation, page 34 (PDF page 38), the example
+xeq: SIZE
+keys: 015
+xeq: SL                        => CLR?
+keys: R/S                    => DEP AMT=?
+keys: 1000 R/S               => LIFE=?
+keys: 4 R/S                  => SAL=?
+keys: 200 R/S                => MONS YR1=?
+keys: 6 R/S                  => P1=?
+keys: 1 R/S                  => P2=?
+keys: 5 R/S                  => YR 1
+keys: R/S                    => DEP=100.00
+keys: R/S                    => RDV=700.00
+keys: R/S                    => RBV=900.00
+keys: R/S                    => YR 2
+keys: R/S                    => DEP=200.00
+keys: R/S                    => RDV=500.00
+keys: R/S                    => RBV=700.00
+keys: R/S                    => YR 3
+keys: R/S                    => DEP=200.00
+keys: R/S                    => RDV=300.00
+keys: R/S                    => RBV=500.00
+keys: R/S                    => YR 4
+keys: R/S                    => DEP=200.00
+keys: R/S                    => RDV=100.00
+keys: R/S                    => RBV=300.00
+keys: R/S                    => YR 5
+keys: R/S                    => DEP=100.00
+keys: R/S                    => RDV=0.00
+keys: R/S                    => RBV=200.00

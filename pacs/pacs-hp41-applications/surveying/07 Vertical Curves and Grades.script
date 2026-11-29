@@ -1,0 +1,33 @@
+model: 41cv
+module: SURVEY.MOD
+source: HP-41 Surveying Pac manual, pages 58-59 (PDF pages 62-63), example
+xeq: SIZE
+keys: 014
+xeq: VERT                      => CURVE?
+keys: Y R/S                    => PC=?
+keys: R/S                      => PI=?
+keys: 1424.08 R/S              => EL=?
+keys: 104.77 R/S               => GRADE BEG%=?
+keys: 5.1 CHS R/S              => GRADE END%=?
+keys: 2.4 R/S                  => L=?
+keys: 400 R/S                  => PC=1,224.0800
+keys: R/S                      => EL=114.9700
+keys: 1300 G                   => STA=1,300.0000
+keys: R/S                      => EL=111.6384
+keys: 100 I                    => STA=1,400.0000
+keys: R/S                      => EL=108.8994
+keys: R/S                      => STA=1,500.0000
+keys: R/S                      => EL=108.0354
+keys: R/S                      => STA=1,600.0000
+keys: R/S                      => EL=109.0464
+keys: R/S                      => PT=1,624.0800
+keys: R/S                      => EL=109.5700
+# low point
+keys: J                        => TA0=1,496.0800
+# KNOWN DIFFERENCE (see pacs/pacs-hp41-applications/README.md): the manual prints STA0=1496.0800; the
+# display shows STA0=1,496.0800 (the check expects the shown text; 12-character window).
+keys: R/S                      => EL0=108.0340
+# stations with elevation 109.00
+keys: 109 H                    => EL=109.0000
+keys: R/S                      => STA=1,597.5886
+keys: R/S                      => STA=1,394.5714

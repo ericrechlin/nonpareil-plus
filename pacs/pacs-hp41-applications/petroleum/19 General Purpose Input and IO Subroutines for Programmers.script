@@ -1,0 +1,149 @@
+model: 41cv
+module: PETROLEUM.MOD
+module: 82143a.mod
+source: HP-41C Petroleum Fluids Pac manual (00041-90288 Rev. C), General Purpose, Input, and I/O Subroutines for Programmers, pages 137-141 (PDF pages 139-143): the 76-step program ZBU is keyed in (the manual's listing, steps 01 to 76, the 77 END being the program's own end) and run with the HP-82143A printer
+# The manual's example listing is the program ZBU (Z, BG and UG against pressure). Its steps are keyed with
+# XEQ ALPHA name ALPHA (XROM for the module's routines); the pointer 7 in step 13 is one less than register 08.
+# KNOWN DIFFERENCE (see pacs/pacs-hp41-applications/README.md): the printer text reads P=1#000.0000 PSI where the
+# manual prints P=1000.0000 PSI; the runner's printer-character reading of the thousands comma.
+# The title Z BG UG is printed double-wide, which the runner reads as (graphics).
+xeq: SIZE
+keys: 029
+keys: shift RCL . .
+keys: PRGM
+keys: shift STO
+alpha: ZBU
+alpha: Z BG UG
+keys: 29
+xeq: TITLE
+xeq: FC?C
+keys: 25
+xeq: PROMPT
+keys: XEQ ALPHA I T shift C P shift C ALPHA
+xeq: STDTP
+xeq: GASG
+xeq: T
+keys: shift STO 00
+xeq: P
+keys: 7
+keys: STO 00
+alpha: KPA
+xeq: ASTO
+keys: . Y
+xeq: CLA
+xeq: ASTO
+keys: . Z
+alpha: P INC
+xeq: INU
+alpha: NO INC
+xeq: IN
+xeq: ADV
+keys: shift STO 01
+keys: RCL 17
+alpha: PSI
+xeq: ASTO
+keys: 01
+xeq: CLA
+xeq: ASTO
+keys: 02
+xeq: ASTO
+keys: . Z
+alpha: KPA
+xeq: ASTO
+keys: . Y
+alpha: P
+xeq: OUTU
+keys: XEQ 02
+xeq: CZ
+alpha: Z
+xeq: OUT
+keys: XEQ 02
+xeq: CBG
+keys: ALPHA F T shift 3 shift / S C F ALPHA
+xeq: ASTO
+keys: 01
+xeq: ASHF
+xeq: ASTO
+keys: 02
+keys: ALPHA M shift 3 shift / S C M ALPHA
+xeq: ASTO
+keys: . Y
+xeq: CLA
+xeq: ASTO
+keys: . Z
+alpha: BG
+xeq: OUTU
+keys: XEQ 02
+xeq: CUG
+alpha: CP
+xeq: ASTO
+keys: 01
+xeq: CLA
+xeq: ASTO
+keys: 02
+xeq: ASTO
+keys: . Z
+keys: ALPHA P A shift * S ALPHA
+xeq: ASTO
+keys: . Y
+alpha: UG
+xeq: OUTU
+xeq: ADV
+keys: RCL 08
+keys: STO + 17
+xeq: DSE
+keys: 09
+keys: shift RCL 01
+keys: shift RCL 00
+keys: shift STO 02
+keys: RCL 16
+keys: ALPHA F shift - R ALPHA
+xeq: CON
+keys: RCL 10
+keys: ÷
+keys: RCL 17
+keys: RCL 11
+keys: ÷
+keys: PRGM
+xeq: ZBU
+keys:    => Tc=?
+keys: 383 R/S   => Pc=?
+keys: 45.4 ALPHA   => PSI
+keys: A T M R/S   => STD T=?
+keys: 60 R/S   => STD P=?
+keys: 14.65 R/S   => GAS G=?
+keys: .74 R/S   => T=?
+keys: 300 R/S   => P=?
+keys: 500 R/S
+keys:     => P INC=?
+keys: 500 R/S
+keys:     => NO INC=?
+keys: 4 R/S
+wait: 120
+keys:     => P=?
+print: (graphics)
+print: Tc=383.0000 R
+print: Pc=45.4000 ATM
+print: STD T=60.0000 F
+print: STD P=14.6500 PSI
+print: GAS G=0.7400
+print: T=300.0000 F
+print: P=500.0000 PSI
+print: P INC=500.0000 PSI
+print: NO INC=4.0000
+print: P=500.0000 PSI
+print: Z=0.9734
+print: BG=0.0417 FT3/SCF
+print: UG=0.0153 CP
+print: P=1#000.0000 PSI
+print: Z=0.9530
+print: BG=0.0204 FT3/SCF
+print: UG=0.0159 CP
+print: P=1#500.0000 PSI
+print: Z=0.9400
+print: BG=0.0134 FT3/SCF
+print: UG=0.0168 CP
+print: P=2#000.0000 PSI
+print: Z=0.9350
+print: BG=0.0100 FT3/SCF
+print: UG=0.0178 CP

@@ -1,0 +1,26 @@
+# HP EE I PDF78 example1, exact lossy line calculation.
+clearflag 0
+fix 2
+input 2000000000
+key a
+input 0.850000000000
+key ENTER
+input 55.000000000000
+key A
+input 3.5
+key B
+input 0.000041870000
+key ENTER
+input 1.266400000000
+key C
+input 30.000000000000
+key CHS
+key ENTER
+input 75.000000000000
+key E
+fix 2
+expect 28.48
+key RS
+fix 2
+expect 48.01
+key RS

@@ -1,0 +1,38 @@
+model: 41cv
+module: THERMAL.MOD
+source: HP-41C Thermal and Transport Science Pac manual, pages 50-51 (PDF pages 52-53), the example
+# The display is 12 characters: the manual's LMAX=1.172E0 MIC shows as its last 12 characters (X=1.172E0 MIC).
+xeq: ENG
+keys: 3
+xeq: SIZE
+keys: 020
+xeq: BLKBODY                   => UNITS E?
+keys: J R/S                    => UNITS WV L?
+keys: M I C R/S                => UNITS AREA?
+keys: C M shift 2 R/S          => UNITS TIME?
+keys: S R/S                    => T=?
+keys: 2200 R/S                 => UNITS T?
+keys: C R/S                    => Eb=212.1E0
+keys: R/S                      => J/S*CM2
+keys: R/S                      => X=1.172E0 MIC
+keys: R/S                      => L1=?
+keys: .4 R/S                   => EbL=1.763E0
+keys: R/S                      => J/S*CM2*MIC
+keys: R/S                      => L2=?
+keys: .7 R/S                   => EbL=54.73E0
+keys: R/S                      => J/S*CM2*MIC
+keys: R/S                      => Eb12=6.661E0
+keys: R/S                      => J/S*CM2
+keys: R/S                      => T=?
+keys: 2300 R/S                 => UNITS T?
+keys: C R/S                    => Eb=248.5E0
+keys: R/S                      => J/S*CM2
+keys: R/S                      => X=1.126E0 MIC
+keys: R/S                      => L1=?
+keys: R/S                      => L2=?
+keys: R/S                      => Eb12=9.702E0
+keys: R/S                      => J/S*CM2
+# The percentages (the manual keys no ALPHA here; the program ends out of ALPHA mode)
+keys: 6.662 ENTER 212.1 / 100 * => 3.141 00
+keys: 9.702 ENTER 248.5 / 100 * => 3.904 00
+keys: 6.662 ENTER 9.702 /      => 686.7 -03

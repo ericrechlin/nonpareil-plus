@@ -1,0 +1,40 @@
+model: 41cv
+module: AVIATION.MOD
+source: HP-41C Aviation Pac manual, General Aircraft Weight and Balance, pages 12-13 (PDF pages 16-17), examples 1, 2 and 3
+xeq: SIZE
+# The display is 12 characters: the manual's FUEL=0. GAL? shows as FUEL=0.GAL? (the point shares a digit position) and REAR BAG=100.? as its last 12 characters, EAR BAG=100.?.
+keys: 021
+xeq: CLWB                      => FUEL IN LBS
+keys: R/S                      => FUEL IN GAL
+xeq: WB                        => FWD BAG=0.?
+keys: 1 CHS R/S                => PILOTS=0.?
+keys: 350 R/S                  => MOM ARM=?
+keys: 80.5 R/S                 => ROW1=0.?
+keys: R/S                      => MOM ARM=?
+keys: 118.1 R/S                => ROW2=0.?
+keys: 1 CHS R/S                => REAR BAG=0.?
+keys: 100 R/S                  => MOM ARM=?
+keys: 142.8 R/S                => FUEL=0.GAL?
+keys: 50 R/S                   => MOM ARM=?
+keys: 95 R/S                   => EMPTY WT=?
+keys: 1833 R/S                 => MOM ARM=?
+keys: 85.16 R/S                => GROSSWT=2,583.
+keys: R/S                      => NET WT=750.
+keys: R/S                      => MOM=227,053.
+keys: R/S                      => CG=88.
+xeq: WB                        => PILOTS=350.?
+keys: R/S                      => ROW1=0.?
+keys: 375 R/S                  => EAR BAG=100.?
+keys: R/S                      => FUEL=50.GAL?
+keys: R/S                      => GROSSWT=2,958.
+keys: R/S                      => NET WT=1,125.
+keys: R/S                      => MOM=271,341.
+keys: R/S                      => CG=92.
+xeq: WB                        => PILOTS=350.?
+keys: 400 R/S                  => ROW1=375.?
+keys: 425 R/S                  => EAR BAG=100.?
+keys: 0 R/S                    => FUEL=50.GAL?
+keys: R/S                      => GROSSWT=2,958.
+keys: R/S                      => NET WT=1,125.
+keys: R/S                      => MOM=266,991.
+keys: R/S                      => CG=90.

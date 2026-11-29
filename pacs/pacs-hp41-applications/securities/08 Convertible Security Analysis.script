@@ -1,0 +1,30 @@
+model: 41cv
+module: SECURITIES.MOD
+source: HP-41C Securities Pac manual (00041-90129), Convertible Security Analysis, pages 35-36 (PDF pages 39-40), examples 1 and 2
+xeq: SIZE
+keys: 007
+# Example 1: convertible bond
+xeq: CSEC                      => CBOND?
+keys: R/S                      => CPRC=?
+keys: 50 R/S                   => CPN=?
+keys: 4.5 R/S                  => PRC=?
+keys: 20 R/S                   => ANNDIV=?
+keys: 1 R/S                    => CRATIO=?
+keys: 20 R/S                   => CPRC=40.00
+keys: R/S                      => STPRC=25.00
+keys: R/S                      => CPAR=50.00
+keys: R/S                      => CPREM=20.00
+keys: R/S                      => CYLD=9.00
+keys: R/S                      => POUT=25.00
+# Example 2: convertible preferred stock
+xeq: CSEC                      => CBOND?
+keys: N R/S                    => CPRC=?
+keys: 3 ENTER 8 / 60 + R/S     => DIV=?
+keys: 5.25 R/S                 => PRC=?
+keys: 28.5 R/S                 => ANNDIV=?
+keys: 0 R/S                    => CRATIO=?
+keys: 2.03 R/S                 => CPRC=57.86
+keys: R/S                      => STPRC=29.74
+keys: R/S                      => CPREM=4.17
+keys: R/S                      => CYLD=8.70
+keys: R/S                      => POUT=208.33

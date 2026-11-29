@@ -1,0 +1,19 @@
+model: 41cv
+module: SECURITIES.MOD
+source: HP-41C Securities Pac manual (00041-90129), Bond Speculation Using Margin, page 43 (PDF page 47), the example
+xeq: SIZE
+keys: 009
+xeq: SPEC                      => PRC=?
+keys: 90 R/S                   => INT=?
+keys: 5.5 R/S                  => SELL=?
+keys: 100 R/S                  => MOS=?
+keys: 24 R/S                   => %MAR=?
+keys: 30 R/S                   => DAYS=?
+keys: 45 R/S                   => BINT=?
+keys: 8 R/S                    => FEE=?
+keys: 5 R/S                    => $REQ=281.78
+keys: R/S                      => SALE$=1,105.00
+keys: R/S                      => $LOAN=730.80
+keys: R/S                      => $NET=92.42
+keys: R/S                      => %PROFIT=32.80
+keys: R/S                      => ANN%=16.40

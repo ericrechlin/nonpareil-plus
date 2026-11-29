@@ -1,0 +1,38 @@
+model: 41cv
+module: REAL-ESTATE.MOD
+source: HP-41C Real Estate Pac manual, Price and Yield of a Mortgage Traded at a Discount/Premium, pages 59-61 (PDF pages 63-65), examples 1, 2 and 3
+# The manual presses gold C once and expects END. Gold C toggles flag 0 and shows the new mode;
+# a freshly opened calculator is in END, so the script presses it twice (BEGIN, then END).
+# KNOWN DIFFERENCE (see pacs/pacs-hp41-applications/README.md).
+# Example 1
+xeq: SIZE
+keys: 013
+xeq: $                         => 0.00
+keys: shift C                  => BEGIN
+keys: shift C                  => END
+keys: 72 A                     => N=72.00
+keys: 7.5 shift B              => I=0.63
+keys: 137.17 D                 => PMT=137.17
+keys: 2000 E                   => FV=2,000.00
+keys: C                        => PV=-9,210.48
+# Example 2
+keys: shift E                  => 0.00
+keys: shift C                  => BEGIN
+keys: shift C                  => END
+keys: 28 shift A               => N=336.00
+keys: 9.5 shift B              => I=0.79
+keys: 49350 CHS C              => PV=-49,350.00
+keys: D                        => PMT=420.40
+keys: 15 shift B               => I=1.25
+keys: C                        => PV=-33,114.65
+# Example 3
+keys: shift E                  => 0.00
+keys: shift C                  => BEGIN
+keys: shift C                  => END
+keys: 20 shift A               => N=240.00
+keys: 7 shift B                => I=0.58
+keys: 95000 CHS C              => PV=-95,000.00
+keys: D                        => PMT=736.53
+keys: 75000 CHS C              => PV=-75,000.00
+keys: B                        => I=0.85
+keys: 12 *                     => 10.26

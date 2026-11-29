@@ -1,0 +1,15 @@
+# HP EE I PDF51 Butterworth example: filter order and all six components.
+clearflag 0
+eng 3
+input 50
+key A
+input 100.000000000000
+key ENTER
+input 800.000000000000
+key c
+input 900.000000000000
+key ENTER
+input 30.000000000000
+key E
+wait 1000000
+expect 6.00000

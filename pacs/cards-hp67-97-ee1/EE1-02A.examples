@@ -1,0 +1,32 @@
+# HP EE I PDF18. CF0 per manual PDF8 selects manual output.
+clearflag 0
+# HP EE I PDF18, keyed listing starts with flag0 clear: check both outputs manually.
+fix 2
+input 50
+key ENTER
+input 50
+key A
+input 50
+key ENTER
+input 25
+key B
+key c
+expect -36.60
+key RS
+expect -6.70
+key RS
+key C
+expect 136.60
+key RS
+expect -93.30
+key RS
+key d
+expect -161.24
+key RS
+expect -111.24
+key RS
+key D
+expect -38.76
+key RS
+expect 11.24
+key RS

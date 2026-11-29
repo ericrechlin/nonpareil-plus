@@ -1,0 +1,48 @@
+model: 41cv
+module: ADVANTAGE.MOD
+source: HP-41 Advantage Pac manual (00041-90546), Finding the Roots of an Equation (SOLVE), pages 65-67 (PDF pages 67-69), examples 1 (x^2 - 3x - 10 = 0) and 2 (ridget flight time)
+# The display shows the superscript T of LBL^T as ?, and the arrow of E^X as ?.
+# The manual's "00 REG nnn" shows the free program registers, which is not printed here.
+xeq: FIX
+keys: 4
+keys: PRGM shift RCL . .
+keys: shift STO
+alpha: TEST                    => 01 LBL?TEST
+keys: 3                        => 02 3_
+keys: -                        => 03 -
+keys: *                        => 04 *
+keys: 10                       => 05 10_
+keys: -                        => 06 -
+keys: shift EEX                => 07 RTN
+keys: shift RCL . .
+keys: PRGM
+alpha: TEST                    # the manual shows TEST_ (ALPHA mode on); here ALPHA is off
+keys: 0 ENTER 10               => 10_
+xeq: SOLVE                     => 5.0000
+keys: RDN RDN                  => 0.0000
+keys: 0 ENTER 10 CHS           => -10_
+xeq: SOLVE                     => -2.0000
+keys: RDN RDN                  => 0.0000
+# Example 2
+keys: PRGM shift RCL . .
+keys: shift STO
+alpha: HIGH                    => 01 LBL?HIGH
+keys: 20 CHS                   => 02 -20_
+keys: /                        => 03 /
+keys: shift LN                 => 04 E?X
+keys: CHS                      => 05 CHS
+keys: 1                        => 06 1_
+keys: +                        => 07 +
+keys: 5000                     => 08 5000_
+keys: *                        => 09 *
+keys: x<>y                     => 10 X<>Y
+keys: 200                      => 11 200_
+keys: *                        => 12 *
+keys: -                        => 13 -
+keys: shift EEX                => 14 RTN
+keys: shift RCL . .
+keys: PRGM
+alpha: HIGH
+keys: 5 ENTER 6                => 6_
+xeq: SOLVE                     => 9.2843
+keys: RDN RDN                  => 0.0000

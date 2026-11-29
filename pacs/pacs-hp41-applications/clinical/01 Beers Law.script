@@ -1,0 +1,22 @@
+model: 41cv
+module: CLINICAL.MOD
+source: HP-41C Clinical Lab and Nuclear Medicine Pac manual, Beer's Law, page 13 (PDF page 17), example
+# The display shows the not-equal sign as '?', so PTNT#=? reads PTNT?=?. The manual's
+# parenthesised printer-only lines after 10183 R/S are not shown without the printer;
+# the reprint shows PTNT#=10,183.00 as its last 12 characters.
+xeq: SIZE
+keys: 015
+xeq: BEERS                     => PTNT?=?
+keys: 10183 R/S                => A STD=?
+keys: .41 R/S                  => A UNKN=?
+keys: R/S                      => %T UNKN=?
+keys: 46 R/S                   => C STD=?
+keys: 2 R/S                    => C UNKN=1.65
+keys: B                        => %T=?
+keys: 46 R/S                   => A=0.34
+keys: shift E                  => TNT?=10,183.00
+keys: R/S                      => BEERS LAW
+keys: R/S                      => A STD=0.41
+keys: R/S                      => %T UNKN=46.00
+keys: R/S                      => C STD=2.00
+keys: R/S                      => C UNKN=1.65

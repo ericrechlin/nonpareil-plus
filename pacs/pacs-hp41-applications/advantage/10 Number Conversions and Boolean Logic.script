@@ -1,0 +1,25 @@
+model: 41cv
+module: ADVANTAGE.MOD
+source: HP-41 Advantage Pac manual (00041-90546), Number Conversions and Boolean Logic, pages 130-131 (PDF pages 132-133), examples 1 (65 in binary, octal and hexadecimal) and 2 (rotate, add and AND)
+# After HEXIN the program takes the hexadecimal digits from the keys: the letters F and A are
+# the x<>y and Sigma+ keys (their Alpha letters), the digits the number keys.
+xeq: FIX
+keys: 4
+keys: 65                       => 65_
+xeq: BINVIEW                   => 100,0001 B
+xeq: OCTVIEW                   => 101 O
+xeq: HEXVIEW                   => 41 H
+# Example 2
+xeq: HEXIN                     => _ H
+# The manual prints FA407_ H; with FIX 4 the display groups four digits with a comma (F,A407_ H),
+# as it does for 100,0001 B, so the check uses that.
+keys: x<>y Σ+ 4 0 7            => F,A407_ H
+keys: ENTER                    => 1,025,031.000
+keys: 6                        => 6_
+xeq: ROTXY                     => 469,778,064.0
+xeq: BININ                     => _ B
+keys: 100100                   => 10,0100_ B
+keys: +                        => 469,778,100.0
+keys: 25                       => 25_
+xeq: AND                       => 16.0000
+xeq: OCTVIEW                   => 20 O

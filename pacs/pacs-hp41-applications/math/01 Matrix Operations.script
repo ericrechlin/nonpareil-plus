@@ -1,0 +1,98 @@
+model: 41cv
+module: MATH.MOD
+source: HP-41 Math Pac manual, pages 14-16 (PDF pages 16-18), examples 1 and 2
+# The display is 12 characters wide: the manual's C1, 4=-6.0000 E-10 and
+# C1, 5=-1.0000 E-10 show here as their last 12 characters (4=-6.0000E-10,
+# 5=-1.0000E-10). DET and the solution take longer than a check waits (30 s),
+# so those lines wait first.
+# Set-up, not in the manual: its text assumes fewer than 50 registers are
+# available, so that SET SIZE 50 is prompted; a fresh 41CV has more.
+xeq: SIZE
+keys: 020
+xeq: MATRIX                    => ORDER=?
+keys: 5 R/S                    => SET SIZE 50.
+xeq: SIZE
+keys: 050
+keys: R/S                      => A1,1=?
+keys: 6 R/S
+keys: 3 R/S
+keys: -2 R/S
+keys: 2 R/S
+keys: 3 R/S
+keys: 1 R/S
+keys: 4 R/S
+keys: -3 R/S
+keys: 4 R/S
+keys: 2 R/S
+keys: 2 R/S
+keys: 3 R/S
+keys: -1 R/S
+keys: -2 R/S
+keys: 9 R/S
+keys: 4 R/S
+keys: 3 R/S
+keys: 0 R/S
+keys: 2 R/S
+keys: 1 R/S
+keys: 3 R/S
+keys: 5 R/S
+keys: -6 R/S
+keys: 6 R/S
+keys: 2 R/S                    => 0.0000
+xeq: DET
+wait: 30
+keys:                          => DET=-200.0000
+xeq: INV                       => C1,1=0.2000
+keys: R/S                      => C2,1=-1.7500
+keys: R/S                      => C3,1=0.7000
+keys: R/S                      => C4,1=1.7250
+keys: R/S                      => C5,1=1.0000
+keys: R/S                      => C1,2=-0.1200
+keys: R/S                      => C2,2=-2.0000
+keys: R/S                      => C3,2=1.2800
+keys: R/S                      => C4,2=2.5400
+keys: R/S                      => C5,2=1.4000
+keys: R/S                      => C1,3=-0.0400
+keys: R/S                      => C2,3=0.5000
+keys: R/S                      => C3,3=-0.2400
+keys: R/S                      => C4,3=-0.5700
+keys: R/S                      => C5,3=-0.2000
+keys: R/S                      => 4=-6.0000E-10
+keys: R/S                      => C2,4=1.7500
+keys: R/S                      => C3,4=-0.5000
+keys: R/S                      => C4,4=-1.6250
+keys: R/S                      => C5,4=-1.0000
+keys: R/S                      => 5=-1.0000E-10
+keys: R/S                      => C2,5=1.5000
+keys: R/S                      => C3,5=-1.0000
+keys: R/S                      => C4,5=-1.7500
+keys: R/S                      => C5,5=-1.0000
+xeq: MATRIX                    => ORDER=?
+keys: 4 R/S                    => A1,1=?
+keys: 2 R/S
+keys: -1 R/S
+keys: 0 R/S
+keys: 0 R/S
+keys: -1 R/S
+keys: 3 R/S
+keys: -1 R/S
+keys: 0 R/S
+keys: 0 R/S
+keys: -1 R/S
+keys: 3 R/S
+keys: -1 R/S
+keys: 0 R/S
+keys: 0 R/S
+keys: -1 R/S
+keys: 3 R/S                    => 0.0000
+xeq: SIMEQ                     => B1=?
+keys: 34 R/S
+keys: 0 R/S
+keys: 0 R/S
+keys: 0 R/S                    => 0.0000
+keys: R/S
+wait: 30
+keys:                          => X1=21.0000
+keys: R/S                      => X2=8.0000
+keys: R/S                      => X3=3.0000
+keys: R/S                      => X4=1.0000

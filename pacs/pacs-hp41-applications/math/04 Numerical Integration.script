@@ -1,0 +1,40 @@
+model: 41cv
+module: MATH.MOD
+source: HP-41 Math Pac manual, pages 27-28 (PDF pages 29-30), examples 1 and 2
+# The display is 12 characters wide: FUNCTION NAME? shows as NCTION NAME?.
+# Example 1: discrete case, h = 0.25, f(x) given at 9 points
+xeq: SIZE
+keys: 008
+xeq: INTG                      => 0.0000
+keys: .25 A
+keys: 2 B
+keys: 2.8 B
+keys: 3.8 B
+keys: 5.2 B
+keys: 7 B
+keys: 9.2 B
+keys: 12.1 B
+keys: 15.6 B
+keys: 20 B
+keys: C                        => 16.6750
+keys: D                        => 16.5833
+# Example 2: integral of dx / (1 - cos x + 0.25) from 0 to 2 pi, f(x) at LBL FF
+keys: shift RCL . .
+keys: PRGM
+keys: shift STO
+alpha: FF
+xeq: RAD
+keys: COS
+keys: 1 x<>y -
+keys: .25 + #12
+xeq: DEG
+keys: shift EEX
+keys: PRGM
+xeq: INTG
+keys: 0 ENTER 2 shift 0 * shift A
+keys: 10 shift B               => NCTION NAME?
+keys: F F R/S                  => 8.2193
+keys: 30 shift B               => NCTION NAME?
+keys: F F R/S
+wait: 40
+keys:                          => 8.3774

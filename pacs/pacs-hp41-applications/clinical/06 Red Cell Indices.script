@@ -1,0 +1,13 @@
+model: 41cv
+module: CLINICAL.MOD
+source: HP-41C Clinical Lab and Nuclear Medicine Pac manual, Red Cell Indices, page 31 (PDF page 35), example
+# The display shows the not-equal sign as '?'. Printer-only lines in parentheses are not shown.
+xeq: SIZE
+keys: 014
+xeq: RCI                       => PTNT?=?
+keys: 10183 R/S                => COUNT=?
+keys: 2.25 R/S                 => HCT=?
+keys: 21 R/S                   => HGB=?
+keys: 7.2 R/S                  => MCV=93.33
+keys: R/S                      => MCH=32.00
+keys: R/S                      => MCHC=34.29

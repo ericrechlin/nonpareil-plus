@@ -1,0 +1,21 @@
+model: 41cv
+module: MACHINE.MOD
+source: HP-41 Machine Design Pac manual, page 21 (PDF page 25), example
+# Digits in ALPHA are keyed with shift (the label names contain a 4), so the name is keyed by hand.
+# The angle sign shows as "?" in the prompts.
+xeq: SIZE
+keys: 022
+xeq: DEG
+xeq: FIX
+keys: 4
+keys: XEQ ALPHA G E N shift 4 B A R ALPHA                      => ?b1=?
+keys: 70 R/S                   => ?d1=?
+keys: 100 R/S                  => ?b2=?
+keys: 83.3 R/S                 => ?d2=?
+keys: 116 R/S                  => ?b3=?
+keys: 110 R/S                  => ?d3=?
+keys: 140 R/S                  => a=?
+keys: 3.75 R/S                 => a=3.7500
+keys: R/S                      => b=-10.6413
+keys: R/S                      => c=2.9170
+keys: R/S                      => d=-12.2875

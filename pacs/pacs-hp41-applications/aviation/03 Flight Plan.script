@@ -1,0 +1,126 @@
+model: 41cv
+module: AVIATION.MOD
+source: HP-41C Aviation Pac manual, Flight Plan, pages 16-19 (PDF pages 20-23), example 1
+xeq: SIZE
+# Set-up, not in the manual's keystrokes: the text says the aircraft and loading are
+# those of the Weight and Balance example, with only a 100-pound passenger in row 1
+# and no baggage; its WB display PILOTS=400.? shows the state left by Weight and
+# Balance example 3, so the set-up repeats that example (pilots 400, row 1 425,
+# rear baggage 0, 50 gal) before the manual's WB, 350, 100 steps.
+# The display is 12 characters wide: longer prompts show as their last 12
+# characters, and the printed listing's lines (the manual prints them with the
+# printer) are the display's values, one R/S per line.
+xeq: SIZE
+keys: 063
+xeq: CLWB                      => FUEL IN LBS
+keys: R/S                      => FUEL IN GAL
+xeq: WB                        => FWD BAG=0.?
+keys: 1 CHS R/S                => PILOTS=0.?
+keys: 400 R/S                  => MOM ARM=?
+keys: 80.5 R/S                 => ROW1=0.?
+keys: 425 R/S                  => MOM ARM=?
+keys: 118.1 R/S                => ROW2=0.?
+keys: 1 CHS R/S                => REAR BAG=0.?
+keys: 0 R/S                    => MOM ARM=?
+keys: 142.8 R/S                => FUEL=0.GAL?
+keys: 50 R/S                   => MOM ARM=?
+keys: 95 R/S                   => EMPTY WT=?
+keys: 1833 R/S                 => MOM ARM=?
+keys: 85.16 R/S                => GROSSWT=2,958.
+# The manual's example starts here.
+xeq: WB                        => PILOTS=400.?
+keys: 350 R/S                  => ROW1=425.?
+keys: 100 R/S                  => REAR BAG=0.?
+keys: R/S                      => FUEL=50.GAL?
+keys: R/S                      => GROSSWT=2,583.
+keys: R/S                      => NET WT=750.
+keys: R/S                      => MOM=224,583.
+keys: R/S                      => CG=87.
+xeq: PLAN                      => VAR=0.?
+keys: 20 R/S                   => LEGS=0?
+keys: 4 R/S                    => L1 CRS=000?
+keys: 214 R/S                  => L1 DIST=0.?
+keys: 17 R/S                   => FL1=0.?
+keys: 8000 R/S                 => L2 CRS=000?
+keys: 286 R/S                  => L2 DIST=0.?
+keys: 24 R/S                   => FL2=8,000.?
+keys: R/S                      => L3 CRS=000?
+keys: 344 R/S                  => L3 DIST=0.?
+keys: 50 R/S                   => FL3=8,000.?
+keys: 6000 R/S                 => L4 CRS=000?
+keys: 343 R/S                  => L4 DIST=0.?
+keys: 46 R/S                   => FL4=6,000.?
+keys: R/S                      => START ALT=0.?
+keys: 246 R/S                  => DEST ALT=0.?
+keys: 11 R/S                   => WA3=000.000?
+keys: 270.015 R/S              => WA6=000.000?
+keys: 275.025 R/S              => WA9=000.000?
+keys: 280.030 R/S              => UEL FLOW=0.0?
+keys: 18 R/S                   => LIMB TAS=0.0?
+keys: 96 R/S                   => ROC=0.0?
+keys: 700 R/S                  => UEL FLOW=0.0?
+keys: 12 R/S                   => UISE TAS=0.0?
+keys: 150 R/S                  => UEL FLOW=0.0?
+keys: 9 R/S                    => CENT TAS=0.0?
+keys: 165 R/S                  => ROD=0.0?
+keys: 500 R/S                  => T.O. TIME=?
+keys: 1.05 R/S                 => LEG1
+keys: R/S                      => MC=214 D=17
+keys: R/S                      => IMB 246.-8,000.
+keys: R/S                      => HDG=221
+keys: R/S                      => GS=80.3
+keys: R/S                      => FUEL=3.3
+keys: R/S                      => FUEL=46.7GAL
+keys: R/S                      => G TIME=0:11:05
+keys: R/S                      => T/TIME=1:16:05
+keys: R/S                      => EVEL AT 8,000.
+keys: R/S                      => HDG=222
+keys: R/S                      => GS=128.3
+keys: R/S                      => FUEL=0.2
+keys: R/S                      => FUEL=46.5GAL
+keys: R/S                      => G TIME=0:01:01
+keys: R/S                      => T/TIME=1:17:06
+keys: R/S                      => LEG2
+keys: R/S                      => MC=286 D=24
+keys: R/S                      => EVEL AT 8,000.
+keys: R/S                      => HDG=281
+keys: R/S                      => GS=124.4
+keys: R/S                      => FUEL=2.3
+keys: R/S                      => FUEL=44.2GAL
+keys: R/S                      => G TIME=0:11:35
+keys: R/S                      => T/TIME=1:28:40
+keys: R/S                      => LEG3
+keys: R/S                      => MC=344 D=50
+keys: R/S                      => NT 8,000.-6,000.
+keys: R/S                      => HDG=335
+keys: R/S                      => GS=161.4
+keys: R/S                      => FUEL=0.6
+keys: R/S                      => FUEL=43.6GAL
+keys: R/S                      => G TIME=0:04:00
+keys: R/S                      => T/TIME=1:32:40
+keys: R/S                      => EVEL AT 6,000.
+keys: R/S                      => HDG=334
+keys: R/S                      => GS=147.5
+keys: R/S                      => FUEL=3.2
+keys: R/S                      => FUEL=40.4GAL
+keys: R/S                      => G TIME=0:15:58
+keys: R/S                      => T/TIME=1:48:38
+keys: R/S                      => LEG4
+keys: R/S                      => MC=343 D=46
+keys: R/S                      => EVEL AT 6,000.
+keys: R/S                      => HDG=333
+keys: R/S                      => GS=147.0
+keys: R/S                      => FUEL=1.1
+keys: R/S                      => FUEL=39.3GAL
+keys: R/S                      => G TIME=0:05:20
+keys: R/S                      => T/TIME=1:53:58
+keys: R/S                      => CENT 6,000.-11.
+keys: R/S                      => HDG=338
+keys: R/S                      => GS=165.0
+keys: R/S                      => FUEL=1.8
+keys: R/S                      => FUEL=37.5GAL
+keys: R/S                      => G TIME=0:11:59
+keys: R/S                      => T/TIME=2:05:57
+keys: R/S                      => LANDING WT,CG
+keys: R/S                      => GROSSWT=2,508.
+keys: R/S                      => CG=87.

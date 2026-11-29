@@ -1,0 +1,32 @@
+model: 41cv
+module: STAT.MOD
+source: HP-41C Stat Pac manual (00041-90030 Rev. E), Chi-Square Evaluation, pages 56-57 (PDF pages 58-59), examples 1 and 2
+# The display shows the Greek capital sigma as ?. Each data point is keyed on
+# its own line (the next digit must wait for the program to stop).
+# Example 1: unequal expected frequency
+xeq: SIZE
+keys: 008
+keys: XEQ ALPHA shift x≷y X S Q E V ALPHA   => ?XSQEV
+keys: 8 ENTER 9.6 A
+keys: 50 ENTER 46.75 A
+keys: 47 ENTER 51.85 A
+keys: 56 ENTER 54.4 A
+keys: 5 ENTER 8.25 A
+keys: 88 ENTER 88 A
+keys: 88 ENTER 88 C
+keys: 14 ENTER 9.15 A          => 6.00
+keys: E                        => XSQ=4.84
+# Example 2: equal expected frequency
+xeq: SIZE
+keys: 008
+keys: XEQ ALPHA shift x≷y E E F X S Q ALPHA   => ?EEFXSQ
+keys: 25 A
+keys: 17 A
+keys: 15 A
+keys: 22 A
+keys: 22 C
+keys: 23 A
+keys: 24 A
+keys: 16 A                     => 6.00
+keys: E                        => XSQ=5.00
+keys: R/S                      => E=20.00

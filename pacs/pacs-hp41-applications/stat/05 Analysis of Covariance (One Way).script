@@ -1,0 +1,53 @@
+model: 41cv
+module: STAT.MOD
+source: HP-41C Stat Pac manual (00041-90030 Rev. E), Analysis of Covariance (One Way), pages 30-31 (PDF pages 32-33), example
+# The display shows the Greek capital sigma as ?. Each data point is keyed on
+# its own line (the next digit must wait for the program to stop). The manual
+# prints the program name, then a pause (Pse), then NEW I=1.00.
+xeq: SIZE
+keys: 026
+keys: XEQ ALPHA shift x≷y A N O C O V ALPHA   => NEW I=1.00
+keys: 3 ENTER 10 A
+keys: 2 ENTER 8 A
+keys: 5 ENTER 5 A
+keys: 5 ENTER 5 C
+keys: 1 ENTER 8 A
+keys: 2 ENTER 11 A             => 4.00
+keys: R/S                      => SX=8.00
+keys: R/S                      => SY=37.00
+keys: R/S                      => NEW I=2.00
+keys: 4 ENTER 12 A
+keys: 3 ENTER 12 A
+keys: 3 ENTER 10 A
+keys: 5 ENTER 13 A             => 4.00
+keys: R/S                      => SX=15.00
+keys: R/S                      => SY=47.00
+keys: R/S                      => NEW I=3.00
+keys: 1 ENTER 6 A
+keys: 2 ENTER 5 A
+keys: 3 ENTER 8 A
+keys: 1 ENTER 7 A              => 4.00
+keys: R/S                      => SX=7.00
+keys: R/S                      => SY=26.00
+keys: R/S                      => NEW I=4.00
+keys: E                        => TSSX=17.00
+keys: R/S                      => ASSX=9.50
+keys: R/S                      => WSSX=7.50
+keys: R/S                      => TSSY=71.67
+keys: R/S                      => ASSY=55.17
+keys: R/S                      => WSSY=16.50
+keys: R/S                      => DF1=2.00
+keys: R/S                      => DF2=9.00
+keys: R/S                      => FX=5.70
+keys: R/S                      => FY=15.05
+keys: R/S                      => TSP=27.00
+keys: R/S                      => ASP=20.75
+keys: R/S                      => WSP=6.25
+keys: R/S                      => TSSY.=28.78
+keys: R/S                      => WSSY.=11.29
+keys: R/S                      => ASSY.=17.49
+keys: R/S                      => DF3=2.00
+keys: R/S                      => DF4=8.00
+keys: R/S                      => AMSY.=8.75
+keys: R/S                      => WMSY.=1.41
+keys: R/S                      => F=6.20

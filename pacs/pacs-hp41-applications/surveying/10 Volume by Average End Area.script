@@ -1,0 +1,50 @@
+model: 41cv
+module: SURVEY.MOD
+source: HP-41 Surveying Pac manual, pages 71-72 (PDF pages 75-76), example
+# The manual prints "Etc., Etc." after the first points of stations 2 and 3. The remaining
+# EL/D pairs below are read from the manual's cross-section figure (page 71), in the order
+# the manual says (station 2 counterclockwise from 7/20, station 3 clockwise from 8/6); they
+# reproduce the printed areas 216.00 and 321.50 exactly.
+# Display: "STA 1" shows as "STA1" on the emulated display; "TOT VOL=" is longer than 12 positions where noted.
+xeq: SIZE
+keys: 014
+xeq: ENDVOL                    => CU YDS?
+keys: Y R/S                    => CU YDS
+keys: R/S                      => STA1
+keys: R/S                      => EL?D=?
+keys: R/S                      => INT=?
+keys: 0 R/S                    => AREA=0.00
+keys: R/S                      => VOL=0.00
+keys: R/S                      => TOT VOL=0.00
+keys: R/S                      => STA2
+keys: R/S                      => EL?D=?
+keys: 7 ENTER 20 R/S           => EL?D=?
+keys: 6 ENTER 3 CHS R/S        => EL?D=?
+keys: 7 ENTER 18 CHS R/S       => EL?D=?
+keys: 2 CHS ENTER 12 CHS R/S   => EL?D=?
+keys: 0 ENTER 10 CHS R/S       => EL?D=?
+keys: 0 ENTER 0 R/S            => EL?D=?
+keys: 0 ENTER 10 R/S           => EL?D=?
+keys: 2 CHS ENTER 12 R/S       => EL?D=?
+keys: 7 ENTER 20 R/S           => EL?D=?
+keys: R/S                      => INT=?
+keys: 25 R/S                   => AREA=216.00
+keys: R/S                      => VOL=100.00
+keys: R/S                      => OT VOL=100.00
+keys: R/S                      => STA3
+keys: R/S                      => EL?D=?
+keys: 8 ENTER 6 R/S            => EL?D=?
+keys: 10 ENTER 30 R/S          => EL?D=?
+keys: 1 CHS ENTER 15 R/S       => EL?D=?
+keys: 1 CHS ENTER 14 R/S       => EL?D=?
+keys: 0 ENTER 12 R/S           => EL?D=?
+keys: 0 ENTER 0 R/S            => EL?D=?
+keys: 0 ENTER 8 CHS R/S        => EL?D=?
+keys: 1 CHS ENTER 10 CHS R/S   => EL?D=?
+keys: 4 ENTER 17 CHS R/S       => EL?D=?
+keys: 7 ENTER 21 CHS R/S       => EL?D=?
+keys: 8 ENTER 6 R/S            => EL?D=?
+keys: R/S                      => INT=?
+keys: 50 R/S                   => AREA=321.50
+keys: R/S                      => VOL=497.69
+keys: R/S                      => OT VOL=597.69

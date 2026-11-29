@@ -1,0 +1,25 @@
+model: 41cv
+module: THERMAL.MOD
+source: HP-41C Thermal and Transport Science Pac manual, page 24 (PDF page 26), the example
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 003
+xeq: POLYTRP                   => N=?
+keys: 1.43 R/S                 => P V T D
+keys: B                        => V2/V1=?
+# The manual leaves USER mode (the program turns it on) to use 1/x; the script keys it as XEQ 1/X (a key named 1/x is not parsed)
+keys: 8.5 USER                 => 8.5_
+keys: XEQ ALPHA shift 1 shift / X ALPHA                      => 0.12
+keys: USER R/S                 => P2/P1=21.33
+keys: R/S                      => V2/V1=0.12
+keys: R/S                      => T2/T1=2.51
+keys: R/S                      => D2/D1=8.50
+keys: 14.7 ENTER 21.33 *       => 313.55
+# The temperature ratio uses absolute temperatures
+keys: 65
+keys: ALPHA F ALPHA            => 65.00
+# The manual prints 291.49 (T1, K); (65+459.67)/1.8 = 291.4833, so the module's 291.48 is the correctly rounded value (known difference, a misprint in the manual).
+keys: XEQ ALPHA shift - S I ALPHA => 291.48
+keys: 2.51 *                   => 731.62
+keys: XEQ ALPHA S I shift - ALPHA                       => 857.25

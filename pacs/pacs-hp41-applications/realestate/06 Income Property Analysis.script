@@ -1,0 +1,168 @@
+model: 41cv
+module: REAL-ESTATE.MOD
+module: 82143a.mod
+source: HP-41C Real Estate Pac manual, Income Property Analysis, pages 41-45 (PDF pages 45-49), example (printer attached)
+# With the printer plugged in the manual prints every result and needs no R/S after PMT (the
+# R/S* lines are for no printer). Printed text is checked line by line. The runner reads the
+# printer's colon and comma as # and the sigma as z, and the manual's double-width "YEAR : n"
+# lines come out as (graphics). KNOWN DIFFERENCE (see pacs/pacs-hp41-applications/README.md): the expected
+# lines carry that reading; every number agrees with the manual. Manual's lines, e.g.
+# INIT INV:35,900.00 and +ΣCAP IMP:8,799.90.
+xeq: SIZE
+keys: 057
+xeq: IPA                       => PROJ PER=?
+keys: 5 R/S                    => APPREC%=?
+keys: 6 R/S                    => GROWTH%=?
+keys: 5 R/S                    => GROSS INC=?
+keys: 17580 R/S                => VACANCY%=?
+keys: 2 R/S                    => INCREASE%=?
+keys: 8 R/S                    => OP EXP=?
+keys: 3620 R/S                 => 1ST MTG=?
+keys: 62667.17 R/S             => INT%=?
+keys: 11.75 R/S                => TERM=?
+keys: 25 R/S                   => PMT=?
+keys: R/S
+print: PMT#648.48
+wait: 5
+keys:                          => 2ND MTG=?
+keys: 80932.83 R/S             => INT%=?
+keys: 11 R/S                   => TERM=?
+keys: 4 R/S                    => PMT=?
+keys: 750 R/S                  => 3RD MTG=?
+keys: 0 R/S                    => BLD DEP=?
+keys: 139500 R/S               => LIFE=?
+keys: 20 R/S                   => FACTOR=?
+keys: 125 R/S                  => PER PROP=?
+keys: 5000 R/S                 => LIFE=?
+keys: 5 R/S                    => FACTOR=?
+keys: 100 R/S                  => PRICE=?
+keys: 179500 R/S               => BASIS=?
+keys: 179500 R/S               => CAP IMP=?
+keys: 1500 R/S                 => TAX%=?
+keys: 50 R/S                   => CG TAX%=?
+keys: 30 R/S                   => FULL SCHED?
+keys: N R/S                    => LIST?
+keys: N R/S                    => CHANGE?
+keys: N R/S                    => TRANS CST%=?
+keys: 7 R/S
+print: INIT INV#35#900.00
+print: (graphics)
+print: GROSS INC#17#580.00
+print: -VAC#351.60
+print: -OP EXP#3#620.00
+print: =NOI#13#608.40
+print: -INT 1ST#7#340.11
+print: -INT 2ND#8#897.55
+print: -BLD DEP#8#718.75
+print: -PER PROP#1#000.00
+print: =TAX INC#-12#348.01
+print: *MTR#50.00
+print: =TAX LIAB#-6#174.01
+print: NOI#13#608.40
+print: -ANN PMTS#16#781.76
+print: -CAP IMP#1#500.00
+print: =BTCF#-4#673.36
+print: -TAX LIAB#-6#174.01
+print: =ATCF#1#500.65
+print: (graphics)
+print: GROSS INC#18#459.00
+print: -VAC#369.18
+print: -OP EXP#3#909.60
+print: =NOI#14#180.22
+print: -INT 1ST#7#285.33
+print: -INT 2ND#8#885.69
+print: -BLD DEP#8#173.83
+print: -PER PROP#1#000.00
+print: =TAX INC#-11#164.63
+print: *MTR#50.00
+print: =TAX LIAB#-5#582.32
+print: NOI#14#180.22
+print: -ANN PMTS#16#781.76
+print: -CAP IMP#1#620.00
+print: =BTCF#-4#221.54
+print: -TAX LIAB#-5#582.32
+print: =ATCF#1#360.78
+print: (graphics)
+print: GROSS INC#19#381.95
+print: -VAC#387.64
+print: -OP EXP#4#222.37
+print: =NOI#14#771.94
+print: -INT 1ST#7#223.75
+print: -INT 2ND#8#872.47
+print: -BLD DEP#7#662.96
+print: -PER PROP#1#000.00
+print: =TAX INC#-9#987.24
+print: *MTR#50.00
+print: =TAX LIAB#-4#993.62
+print: NOI#14#771.94
+print: -ANN PMTS#16#781.76
+print: -CAP IMP#1#749.60
+print: =BTCF#-3#759.42
+print: -TAX LIAB#-4#993.62
+print: =ATCF#1#234.20
+print: (graphics)
+print: GROSS INC#20#351.05
+print: -VAC#407.02
+print: -OP EXP#4#560.16
+print: =NOI#15#383.87
+print: -INT 1ST#7#154.53
+print: -INT 2ND#8#857.70
+print: -BLD DEP#7#184.03
+print: -PER PROP#1#000.00
+print: =TAX INC#-8#812.39
+print: *MTR#50.00
+print: =TAX LIAB#-4#406.20
+print: NOI#15#383.87
+print: -ANN PMTS#97#228.00
+print: -CAP IMP#1#889.57
+print: =BTCF#-83#733.70
+print: -TAX LIAB#-4#406.20
+print: =ATCF#-79#327.50
+print: (graphics)
+print: GROSS INC#21#368.60
+print: -VAC#427.37
+print: -OP EXP#4#924.97
+print: =NOI#16#016.26
+print: -INT 1ST#7#076.74
+print: -BLD DEP#6#735.03
+print: -PER PROP#1#000.00
+print: =TAX INC#1#204.49
+print: *MTR#50.00
+print: =TAX LIAB#602.25
+print: NOI#16#016.26
+print: -ANN PMTS#7#781.76
+print: -CAP IMP#2#040.73
+print: =BTCF#6#193.77
+print: -TAX LIAB#602.25
+print: =ATCF#5#591.52
+print: BASIS#179#500.00
+print: +zCAP IMP#8#799.90
+print: +TRANS COST#16#814.80
+print: -zBLD DEP#38#474.60
+print: -zPER DEP#5#000.00
+print: =TAX BASIS#161#640.10
+print: zBLD DEP#38#474.60
+print: +zPER DEP#5#000.00
+print: -zBLD SL#34#875.00
+print: -zPER SL#5#000.00
+print: =EXCESS#3#599.60
+print: *MTR#50.00
+print: =TAX#1#799.80
+print: SALE#240#211.49
+print: -TAX BASIS#161#640.10
+print: =GAIN#78#571.39
+print: -EXCESS#3#599.60
+print: =CAP GAIN#74#971.79
+print: *CGTAX#30.00
+print: =TAX#22#491.54
+print: SALE#240#211.49
+print: -TRANS COST#16#814.80
+print: -REM BAL#59#838.83
+print: =PROCEEDS#163#557.86
+print: -zTAX#24#291.34
+print: =ATPR#139#266.52
+print: +ATCF#5#591.52
+print: =zATCF#144#858.04
+print: EQTY YLD#11.58
+wait: 600
+keys:

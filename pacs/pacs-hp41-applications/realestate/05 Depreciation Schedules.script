@@ -1,0 +1,39 @@
+model: 41cv
+module: REAL-ESTATE.MOD
+source: HP-41C Real Estate Pac manual, Depreciation Schedules, pages 35-36 (PDF pages 39-40), examples 1 and 2
+# Example 1: 150% declining balance with crossover, years 11 to 13
+xeq: SIZE
+keys: 018
+xeq: DEPR                      => DEP AMT=?
+keys: 200000 R/S               => LIFE=?
+keys: 30 R/S                   => SALVAGE=?
+keys: 0 R/S                    => MONS YR 1=?
+keys: 4 R/S                    => START PER=?
+keys: 11 R/S                   => END PER=?
+keys: 13 R/S                   => DEP TYPE?
+keys: D B R/S                   => DB%=?
+keys: 150 R/S                  => X-OVER?
+keys: R/S                      => YEAR 11
+keys: R/S                      => DEP=6,197.45
+keys: R/S                      => RDV=117,751.61
+keys: R/S                      => RBV=117,751.61
+keys: R/S                      => YEAR 12
+keys: R/S                      => DEP=5,987.37
+keys: R/S                      => RDV=111,764.24
+keys: R/S                      => RBV=111,764.24
+keys: R/S                      => YEAR 13
+keys: R/S                      => DEP=5,987.37
+keys: R/S                      => RDV=105,776.87
+keys: R/S                      => RBV=105,776.87
+# Example 2: sum-of-the-years'-digits, year 2
+xeq: DEPR                      => DEP AMT=?
+keys: 50000 R/S                => LIFE=?
+keys: 6 R/S                    => SALVAGE=?
+keys: 8000 R/S                 => MONS YR 1=?
+keys: 4 R/S                    => START PER=?
+keys: 2 R/S                    => END PER=?
+keys: 2 R/S                    => DEP TYPE?
+keys: S O Y D R/S                 => YEAR 2
+keys: R/S                      => DEP=11,333.33
+keys: R/S                      => RDV=26,666.67
+keys: R/S                      => RBV=34,666.67

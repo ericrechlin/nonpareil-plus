@@ -1,0 +1,30 @@
+model: 41cv
+module: HOME-MGT.MOD
+source: HP-41C Home Management Pac manual, Home Owner's Equity Analysis, pages 64-65 (PDF pages 68-69), example
+# Display: 12 positions; "TOT EQUITY=" and its value are shown as two messages in the manual (value second).
+xeq: SIZE
+keys: 019
+xeq: HOME                      => PRICE=?
+keys: 62500 R/S                => DOWN=?
+keys: 9500 R/S                 => % INT=?
+keys: 9.75 R/S                 => TERM=?
+keys: 30 R/S                   => RT PMT=455.35
+keys: R/S                      => % APPR=?
+keys: 8 R/S                    => MONTHS=?
+keys: 10 R/S                   => TAXES=?
+keys: 1050 R/S                 => % INC=?
+keys: 4 R/S                    => YEAR 1
+keys: R/S                      => ON PMT=542.85
+keys: R/S                      => UITY=13,923.16
+keys: R/S                      => T DED=5,172.01
+keys: R/S                      => ALUE=66,666.67
+keys: R/S                      => YEAR 2
+keys: R/S                      => ON PMT=546.35
+keys: R/S                      => UITY=19,592.97
+keys: R/S                      => T DED=6,219.72
+keys: R/S                      => ALUE=72,000.00
+keys: R/S                      => YEAR 3
+keys: R/S                      => ON PMT=549.99
+keys: R/S                      => UITY=25,723.76
+keys: R/S                      => T DED=6,229.09
+keys: R/S                      => ALUE=77,760.00

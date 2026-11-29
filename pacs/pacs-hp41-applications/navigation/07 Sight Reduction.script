@@ -1,0 +1,38 @@
+model: 41cv
+module: NAVIGATION.MOD
+source: HP-41 Navigation Pac manual, pages 26-27 (PDF pages 30-31), example
+# Set-up from the manual ("if the dead reckoning example has just been run, the DR
+# position will be correctly stored"): the Dead Reckoning example is run first, so
+# the DR position is stored (the module's 33:13:46N 119:37:14W, see the Dead
+# Reckoning script). The page text gives the DR as 119 deg 67' 13" W (a misprint)
+# and the sextant reading as 73 deg 50'; the keys 74.40 are used as printed.
+# KNOWN DIFFERENCES: the manual prints the intercept SUN a=4.1 A and ZN=171.4; the
+# module shows SUN a=4.2 A and ZN=171.3. The DR position differs by one second from
+# the manual's (33:13:45N 119:37:13W), which cannot explain 0.1 nmi in the
+# intercept; running SIGHT with the manual's 33.1345 and 119.3713 gives the same
+# 4.2 and 171.3. Likely a module revision (almanac values) against the manual.
+# Display is 12 characters: DATE=0.000000? shows as ATE=0.000000?, DRLO= as LO=.
+# The calculation takes longer than a check waits, so it waits first.
+xeq: SIZE
+keys: 054
+xeq: DR                        => e=0.00000E0?
+keys: R/S                      => L1=0:00:00N?
+keys: 33.3107 R/S              => LO1=0:00:00W?
+keys: 118.3832 R/S             => D=0.0000?
+keys: 3.15
+xeq: HR                        => 3.2500
+keys: 16 *
+keys: R/S                      => C=0.0000?
+keys: 250.5 R/S                => DRL=33:13:46N
+keys: R/S                      => RLO=119:37:14W
+xeq: SIGHT                     => DRL=33:13:46N?
+keys: R/S                      => LO=119:37:14W?
+keys: R/S                      => ATE=0.000000?
+keys: 5.121980 R/S             => TIME=0:00:00?
+keys: 19.4520 R/S              => HE=0. FT?
+keys: 10 R/S                   => HS=?
+keys: 74.40 R/S                => WHICH BODY?
+keys: S U N L R/S
+wait: 20
+keys:                          => SUN a=4.2 A
+keys: R/S                      => ZN=171.3

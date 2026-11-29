@@ -1,0 +1,16 @@
+model: 41cv
+module: SECURITIES.MOD
+source: HP-41C Securities Pac manual (00041-90129), Butterfly Options, page 33 (PDF page 37), the example
+xeq: SIZE
+keys: 008
+xeq: BFLY                      => LOEX=?
+keys: 40 R/S                   => LOPRC=?
+keys: 13.25 R/S                => MIDEX=?
+keys: 50 R/S                   => MIDPRC=?
+keys: 7 R/S                    => HIEX=?
+keys: 60 R/S                   => HIPRC=?
+keys: 5 ENTER 8 / 1 + R/S      => COMM=?
+keys: 25 R/S                   => MAXPR=787.50
+keys: R/S                      => MAXLS=-262.50
+keys: R/S                      => BEHI=57.38
+keys: R/S                      => BELO=42.13

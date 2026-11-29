@@ -1,0 +1,41 @@
+model: 41cv
+module: STAT.MOD
+source: HP-41C Stat Pac manual (00041-90030 Rev. E), Moments, Skewness and Kurtosis, pages 16-17 (PDF pages 18-19), examples 1 and 2
+# The display shows the Greek capital sigma as ?; program names are typed as
+# XEQ ALPHA, shifted x<>y (the sigma), the letters, ALPHA.
+xeq: SIZE
+keys: 012
+keys: XEQ ALPHA shift x≷y M M T U G ALPHA   => ?MMTUG
+keys: 2.1 A
+keys: 3.5 A
+keys: 4.0 A
+keys: 4.0 C
+keys: 4.2 A
+keys: 6.5 A
+keys: 4.1 A
+keys: 3.6 A
+keys: 5.3 A
+keys: 3.7 A
+keys: 4.9 A   => 9.00
+keys: E                        => XBAR=4.21
+keys: R/S                      => M2=1.39
+keys: R/S                      => M3=0.39
+keys: R/S                      => M4=5.49
+keys: R/S                      => GM1=0.24
+keys: R/S                      => GM2=2.84
+xeq: SIZE
+keys: 012
+keys: XEQ ALPHA shift x≷y M M T G D ALPHA   => ?MMTGD
+keys: 3 ENTER 4 A
+keys: 2 ENTER 5 A
+keys: 4 ENTER 4 A
+keys: 4 ENTER 4 C
+keys: 4 ENTER 3 A
+keys: 6 ENTER 2 A
+keys: 1 ENTER 1 A   => 5.00
+keys: E                        => XBAR=3.13
+keys: R/S                      => M2=1.98
+keys: R/S                      => M3=2.14
+keys: R/S                      => M4=11.05
+keys: R/S                      => GM1=0.77
+keys: R/S                      => GM2=2.81

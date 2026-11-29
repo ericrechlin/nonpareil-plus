@@ -1,0 +1,420 @@
+{
+  "EE1-02A": {
+    "manual": "67-ee.pdf",
+    "listing_pdf_pages": [
+      98,
+      99
+    ],
+    "status_pdf_page": 99,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "Pac-wide, PDF 8-9 'A Word About Program Usage': programs with the display subroutine have flag 0 'set' initially (PRINT/PAUSE output); 'The user who desires that the machine stop to display each result must press CF0 (CLEAR FLAG 0) after loading the program.'",
+    "manifest_sides": [
+      "EE1-02A"
+    ]
+  },
+  "EE1-04A": {
+    "manual": "67-ee.pdf",
+    "listing_pdf_pages": [
+      102,
+      103
+    ],
+    "status_pdf_page": 103,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [
+      0,
+      1
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "Pac-wide, PDF 8-9 'A Word About Program Usage': programs with the display subroutine have flag 0 'set' initially (PRINT/PAUSE output); 'The user who desires that the machine stop to display each result must press CF0 (CLEAR FLAG 0) after loading the program.'",
+    "manifest_sides": [
+      "EE1-04A",
+      "EE1-04A-2"
+    ]
+  },
+  "EE1-05A": {
+    "manual": "67-ee.pdf",
+    "listing_pdf_pages": [
+      104,
+      105
+    ],
+    "status_pdf_page": 105,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "Pac-wide, PDF 8-9 'A Word About Program Usage': programs with the display subroutine have flag 0 'set' initially (PRINT/PAUSE output); 'The user who desires that the machine stop to display each result must press CF0 (CLEAR FLAG 0) after loading the program.'",
+    "manifest_sides": [
+      "EE1-05A",
+      "EE1-05A-2"
+    ]
+  },
+  "EE1-06A": {
+    "manual": "67-ee.pdf",
+    "listing_pdf_pages": [
+      106,
+      107
+    ],
+    "status_pdf_page": 107,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "Pac-wide, PDF 8-9 'A Word About Program Usage': programs with the display subroutine have flag 0 'set' initially (PRINT/PAUSE output); 'The user who desires that the machine stop to display each result must press CF0 (CLEAR FLAG 0) after loading the program.'",
+    "manifest_sides": [
+      "EE1-06A",
+      "EE1-06A-2"
+    ]
+  },
+  "EE1-07B": {
+    "manual": "67-ee.pdf",
+    "listing_pdf_pages": [
+      108,
+      109
+    ],
+    "status_pdf_page": 109,
+    "angle": "RAD",
+    "format": "FIX",
+    "digits": 3,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "Pac-wide, PDF 8-9 'A Word About Program Usage': programs with the display subroutine have flag 0 'set' initially (PRINT/PAUSE output); 'The user who desires that the machine stop to display each result must press CF0 (CLEAR FLAG 0) after loading the program.'",
+    "manifest_sides": [
+      "EE1-07B",
+      "EE1-07B-2"
+    ]
+  },
+  "EE1-08A": {
+    "manual": "67-ee.pdf",
+    "listing_pdf_pages": [
+      110,
+      111
+    ],
+    "status_pdf_page": 111,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "Pac-wide, PDF 8-9 'A Word About Program Usage': programs with the display subroutine have flag 0 'set' initially (PRINT/PAUSE output); 'The user who desires that the machine stop to display each result must press CF0 (CLEAR FLAG 0) after loading the program.'",
+    "manifest_sides": [
+      "EE1-08A",
+      "EE1-08A-2"
+    ]
+  },
+  "EE1-11A": {
+    "manual": "67-ee.pdf",
+    "listing_pdf_pages": [
+      118,
+      119
+    ],
+    "status_pdf_page": 119,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "Pac-wide, PDF 8-9 'A Word About Program Usage': programs with the display subroutine have flag 0 'set' initially (PRINT/PAUSE output); 'The user who desires that the machine stop to display each result must press CF0 (CLEAR FLAG 0) after loading the program.'",
+    "manifest_sides": [
+      "EE1-11A",
+      "EE1-11A-2"
+    ]
+  },
+  "EE1-12A": {
+    "manual": "67-ee.pdf",
+    "listing_pdf_pages": [
+      120,
+      121
+    ],
+    "status_pdf_page": 121,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "Pac-wide, PDF 8-9 'A Word About Program Usage': programs with the display subroutine have flag 0 'set' initially (PRINT/PAUSE output); 'The user who desires that the machine stop to display each result must press CF0 (CLEAR FLAG 0) after loading the program.'",
+    "manifest_sides": [
+      "EE1-12A"
+    ]
+  },
+  "EE1-13A": {
+    "manual": "67-ee.pdf",
+    "listing_pdf_pages": [
+      122,
+      123
+    ],
+    "status_pdf_page": 123,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "Pac-wide, PDF 8-9 'A Word About Program Usage': programs with the display subroutine have flag 0 'set' initially (PRINT/PAUSE output); 'The user who desires that the machine stop to display each result must press CF0 (CLEAR FLAG 0) after loading the program.'",
+    "manifest_sides": [
+      "EE1-13A"
+    ]
+  },
+  "EE1-14A": {
+    "manual": "67-ee.pdf",
+    "listing_pdf_pages": [
+      124,
+      125
+    ],
+    "status_pdf_page": 125,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_sides": [
+      "EE1-14A",
+      "EE1-14A-2"
+    ]
+  },
+  "EE1-15A": {
+    "manual": "67-ee.pdf",
+    "listing_pdf_pages": [
+      126,
+      127
+    ],
+    "status_pdf_page": 127,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "Pac-wide, PDF 8-9 'A Word About Program Usage': programs with the display subroutine have flag 0 'set' initially (PRINT/PAUSE output); 'The user who desires that the machine stop to display each result must press CF0 (CLEAR FLAG 0) after loading the program.'",
+    "manifest_sides": [
+      "EE1-15A",
+      "EE1-15A-2"
+    ]
+  },
+  "EE1-16A": {
+    "manual": "67-ee.pdf",
+    "listing_pdf_pages": [
+      128,
+      129
+    ],
+    "status_pdf_page": 129,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "Pac-wide, PDF 8-9 'A Word About Program Usage': programs with the display subroutine have flag 0 'set' initially (PRINT/PAUSE output); 'The user who desires that the machine stop to display each result must press CF0 (CLEAR FLAG 0) after loading the program.'",
+    "manifest_sides": [
+      "EE1-16A",
+      "EE1-16A-2"
+    ]
+  },
+  "EE1-17A": {
+    "manual": "67-ee.pdf",
+    "listing_pdf_pages": [
+      130,
+      131
+    ],
+    "status_pdf_page": 131,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "Pac-wide, PDF 8-9 'A Word About Program Usage': programs with the display subroutine have flag 0 'set' initially (PRINT/PAUSE output); 'The user who desires that the machine stop to display each result must press CF0 (CLEAR FLAG 0) after loading the program.'",
+    "manifest_sides": [
+      "EE1-17A",
+      "EE1-17A-2"
+    ]
+  },
+  "EE1-01A1": {
+    "manual": "67-ee.pdf",
+    "listing_pdf_pages": [
+      94,
+      95
+    ],
+    "status_pdf_page": 95,
+    "angle": "DEG",
+    "format": null,
+    "digits": 3,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": "DISP box has BOTH FIX and ENG checkboxes marked (confirmed at 600 dpi); n=3. Format cannot be determined from the box.",
+    "instruction_note": "Pac-wide, PDF 8-9 'A Word About Program Usage': programs with the display subroutine have flag 0 'set' initially (PRINT/PAUSE output); 'The user who desires that the machine stop to display each result must press CF0 (CLEAR FLAG 0) after loading the program.'",
+    "manifest_sides": [
+      "EE1-01A1",
+      "EE1-01A1-2"
+    ],
+    "note": "Listing L01-01/02 \"Network Transfer Functions-Input\"."
+  },
+  "EE1-01-output-manual": {
+    "manual": "67-ee.pdf",
+    "listing_pdf_pages": [
+      96,
+      97
+    ],
+    "status_pdf_page": 97,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "Pac-wide, PDF 8-9 'A Word About Program Usage': programs with the display subroutine have flag 0 'set' initially (PRINT/PAUSE output); 'The user who desires that the machine stop to display each result must press CF0 (CLEAR FLAG 0) after loading the program.'",
+    "manifest_sides": [
+      "EE1-01-output-manual",
+      "EE1-01-output-manual-2"
+    ],
+    "note": "Listing L01-03/04 \"Network Transfer Functions-Output\" (manual-derived ROM-written sides)."
+  },
+  "EE1-03A": {
+    "manual": "67-ee.pdf",
+    "listing_pdf_pages": [
+      100,
+      101
+    ],
+    "status_pdf_page": 101,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_sides": [
+      "EE1-03A",
+      "EE1-03A-2"
+    ]
+  },
+  "EE1-09A1": {
+    "manual": "67-ee.pdf",
+    "listing_pdf_pages": [
+      112,
+      113
+    ],
+    "status_pdf_page": 113,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "Pac-wide, PDF 8-9 'A Word About Program Usage': programs with the display subroutine have flag 0 'set' initially (PRINT/PAUSE output); 'The user who desires that the machine stop to display each result must press CF0 (CLEAR FLAG 0) after loading the program.'",
+    "manifest_sides": [
+      "EE1-09A1",
+      "EE1-09A1-2"
+    ],
+    "note": "Listing L09-01/02 (card 1)."
+  },
+  "EE1-09A2": {
+    "manual": "67-ee.pdf",
+    "listing_pdf_pages": [
+      114,
+      115
+    ],
+    "status_pdf_page": 115,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "Pac-wide, PDF 8-9 'A Word About Program Usage': programs with the display subroutine have flag 0 'set' initially (PRINT/PAUSE output); 'The user who desires that the machine stop to display each result must press CF0 (CLEAR FLAG 0) after loading the program.'",
+    "manifest_sides": [
+      "EE1-09A2",
+      "EE1-09A2-2"
+    ],
+    "note": "Listing L09-03/04 (card 2)."
+  },
+  "EE1-10A": {
+    "manual": "67-ee.pdf",
+    "listing_pdf_pages": [
+      116,
+      117
+    ],
+    "status_pdf_page": 117,
+    "angle": "RAD",
+    "format": "FIX",
+    "digits": 3,
+    "flags_on": [
+      1
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "manifest_sides": [
+      "EE1-10A",
+      "EE1-10A-2"
+    ]
+  },
+  "EE1-18A": {
+    "manual": "67-ee.pdf",
+    "listing_pdf_pages": [
+      132,
+      133
+    ],
+    "status_pdf_page": 133,
+    "angle": "DEG",
+    "format": "ENG",
+    "digits": 3,
+    "flags_on": [
+      0
+    ],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "Pac-wide, PDF 8-9 'A Word About Program Usage': programs with the display subroutine have flag 0 'set' initially (PRINT/PAUSE output); 'The user who desires that the machine stop to display each result must press CF0 (CLEAR FLAG 0) after loading the program.'",
+    "manifest_sides": [
+      "EE1-18A",
+      "EE1-18A-2"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+model: 41cv
+module: PETROLEUM.MOD
+source: HP-41C Petroleum Fluids Pac manual (00041-90288 Rev. C), Two-Phase Formation Volume Factor, pages 88-93 (PDF pages 90-95), examples 1 and 2
+# KNOWN DIFFERENCES: the module's prompt is Pb= (manual PBP=), its subroutine is CPb (manual CPBP),
+# and it shows the thousands comma (manual 1641.5439, 1620.1684, 1000.0000); the values agree.
+xeq: SIZE
+keys: 026
+xeq: BT                        => Tc=?
+keys: 429 R/S                  => Pc=?
+keys: 664 R/S                  => STD T=?
+keys: 60 R/S                   => STD P=?
+keys: 14.65 R/S                => SEP T=?
+keys: 100 R/S                  => SEP P=?
+keys: 125 R/S                  => OIL G=?
+keys: 39.8 R/S                 => GAS G=?
+keys: .83 R/S                  => GAS GS=0.8373
+keys: R/S                      => T=?
+keys: 155 R/S                  => RSI=?
+keys: 460 R/S                  => Pb=1,641.5439
+keys: R/S                      => BTBP=1.2673
+keys: R/S                      => P=?
+keys: 1000 R/S                 => RSb=255.4189
+keys: R/S                      => BTb=1.6950
+keys: R/S                      => P=?
+keys: 2000 R/S                 => BT=1.2604
+xeq: SEPTP                     => SEP T=?
+keys: 280 R/S                  => SEP P=?
+keys: XEQ ALPHA C P shift B ALPHA => 1,620.1684
+keys: XEQ ALPHA C B T shift B ALPHA                      => 1.2665
+xeq: CBT                       => 1.2596
+xeq: P                         => P=?
+keys: 1000 R/S                 => 1,000.0000
+keys: XEQ ALPHA C B T shift B ALPHA                      => 1.6858

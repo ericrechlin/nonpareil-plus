@@ -1,0 +1,59 @@
+model: 41cv
+module: NAVIGATION.MOD
+source: HP-41 Navigation Pac manual, pages 39-40 (PDF pages 43-44), examples 1 and 2
+# SIZE 054 is set: the manual's box says 011, but STAR uses registers 44 to 46 and
+# the example 2 program uses register 47. The display follows the module (FIX 4,
+# the manual shows 0.0000 and 89.1721 as here; DATE=/TIME= prompts show as ATE=,
+# TIME=0:00:00?). Example 1 agrees with the manual.
+# Example 2 keys in the 22-line program of page 40 (GTO .. , PRGM, LBL "WHICH?",
+# ..., GTO 47; the star in XROM "*STAR" is the shifted multiply key in ALPHA, X=Y?
+# is typed by name) and checks each program line against the printed listing; the
+# display shows line 01 as 1 LBL?WHICH? and line 07 as 7 XROM?*STAR (12 characters,
+# ? is the display's mark for the ALPHA text). 16 XEQ WHICH? then shows ALDEBARAN.
+xeq: SIZE
+keys: 054
+xeq: STAR                      => ATE=0.000000?
+keys: 1.011980 R/S             => TIME=0:00:00?
+keys: R/S                      => STAR NO.=?
+keys: 0 R/S                    => 0.0000
+keys: RCL 46                   => 89.1721
+xeq: STAR                      => ATE=1.011980?
+keys: 1.012080 R/S             => TIME=0:00:00?
+keys: R/S                      => STAR NO.=?
+keys: 0 R/S                    => 0.0000
+keys: RCL 46                   => 89.6531
+keys: shift RCL . .
+keys: PRGM
+keys: shift STO                => 01 LBL __
+alpha: WHICH?                  => 1 LBL?WHICH?
+keys: STO 05                   => 02 STO 05
+keys: 1.057                    => 03 1.057_
+keys: STO 47                   => 04 STO 47
+keys: shift STO 47             => 05 LBL 47
+xeq: SF                        => 06 SF __
+keys: 06                       => 06 SF 06
+keys: XEQ ALPHA shift * S T A R ALPHA => 7 XROM?*STAR
+keys: x≷y                      => 08 X<>Y
+xeq: FIX                       => 09 FIX _
+keys: 0                        => 09 FIX 0
+xeq: RND                       => 10 RND
+keys: RCL 05                   => 11 RCL 05
+xeq: RND                       => 12 RND
+xeq: X=Y?                      => 13 X=Y?
+keys: shift RCL 00             => 14 GTO 00
+xeq: ISG                       => 15 ISG __
+keys: 47                       => 15 ISG 47
+keys: shift RCL 47             => 16 GTO 47
+keys: R/S                      => 17 STOP
+keys: shift STO 00             => 18 LBL 00
+xeq: AVIEW                     => 19 AVIEW
+xeq: ISG                       => 20 ISG __
+keys: 47                       => 20 ISG 47
+keys: shift RCL 47             => 21 GTO 47
+keys: PRGM
+keys: 16
+xeq: WHICH?
+wait: 30
+keys:                          => ALDEBARAN
+wait: 30
+keys:                          => ALDEBARAN

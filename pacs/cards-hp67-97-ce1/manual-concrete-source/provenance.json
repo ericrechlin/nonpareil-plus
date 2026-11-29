@@ -1,0 +1,17 @@
+{
+  "manual_url": "https://literature.hpcalc.org/community/hp6797-pac-civileng-en.pdf",
+  "manual_sha256": "06cadc80728c2d639af6ff93c4d995411e897dc0b93b9dc71b144ee3070cd84a",
+  "listing_pdf_pages": [
+    138,
+    139
+  ],
+  "printed_pages": [
+    "L17-01",
+    "L17-02"
+  ],
+  "instruction_count": 223,
+  "manual_mnemonics_sha256": "b8f5ab61d0f3096a24cb95a740072bd60b463da8e4c210d5c5dbbfa11d9fbece",
+  "manual_listing_sha256": "90378ef7179569e13dc66f5d328198dee4029e3337e4132c820eca14e5cb2243",
+  "method": "All223 primary-page mnemonics transcribed and translated to HP97 physical key codes. Comparison with archived ROM SST dump identifies only step185: primary RCL(i), archive RCL I. Stock ROM key entry/write/reload passes independent example3 on fresh67/97.",
+  "rejected_reason": "Archive returns index1.00000 instead of published steel area1.93500 on both models."
+}

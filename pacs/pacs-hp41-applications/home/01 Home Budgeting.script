@@ -1,0 +1,326 @@
+model: 41cv
+module: HOME-MGT.MOD
+source: HP-41C Home Management Pac manual, Home Budgeting, pages 10-18 (PDF pages 14-22), the January example
+# Not scripted: the optional magnetic card steps (G, shift C, I, H, J store/read cards; they need a card reader and physical cards; the manual says to skip them without a reader). The manual prints keystrokes for the forecasts of the first three categories and for week 1; the rest (other forecasts, weeks 2-4) are keyed from the table on page 15, which reproduces the printed totals (ACTUAL=1,773.82, SURPLUS=13.82, TAX DED.=220.47). The prompt/summary lines the manual elides with dots are checked only at the ends. The YTD summary (page 18) is not itemised by the manual; it shows YTD NET=59.20 after SURPLUS.
+xeq: SIZE
+keys: 063
+xeq: BUDGET                      => BUDGET
+keys: shift A                    => MONTH?
+keys: J A N                      => JAN_
+keys: R/S                        => JAN
+keys: F                          => INCOME=?
+keys: 1760 R/S                 => FRCST=1,760.00
+keys: R/S                    => FOOD=?
+keys: 220 R/S                 => FRCST=220.00
+keys: R/S                    => SHELTER=?
+keys: 350 R/S                 => FRCST=350.00
+keys: R/S                    => HSHLD=?
+keys: 180 R/S                 => FRCST=180.00
+keys: R/S                    => CLOTHE=?
+keys: 165 R/S                 => FRCST=165.00
+keys: R/S                    => TRANS=?
+keys: 110 R/S                 => FRCST=110.00
+keys: R/S                    => INSURE=?
+keys: 100 R/S                 => FRCST=100.00
+keys: R/S                    => EDUCATE=?
+keys: 40 R/S                 => FRCST=40.00
+keys: R/S                    => REC=?
+keys: 160 R/S                 => FRCST=160.00
+keys: R/S                    => INVEST=?
+keys: 150 R/S                 => FRCST=150.00
+keys: R/S                    => GIFT=?
+keys: 45 R/S                 => FRCST=45.00
+keys: R/S                    => MED=?
+keys: 65 R/S                 => FRCST=65.00
+keys: R/S                    => TAX=?
+keys: 130 R/S                 => FRCST=130.00
+keys: R/S                    => MISC=?
+keys: 45 R/S                 => FRCST=45.00
+keys: R/S                    => END
+keys: A                          => INCOME=?
+keys: 865.92 R/S  => INCOME=?
+keys: R/S  => FOOD=?
+keys: 45 R/S  => FOOD=?
+keys: 60.32 R/S  => FOOD=?
+keys: R/S  => SHELTER=?
+keys: 14.5 R/S  => SHELTER=?
+keys: R/S  => HSHLD=?
+keys: 102.5 R/S  => HSHLD=?
+keys: R/S  => CLOTHE=?
+keys: 98.35 R/S  => CLOTHE=?
+keys: R/S  => TRANS=?
+keys: 78.1 R/S  => TRANS=?
+keys: R/S  => INSURE=?
+keys: R/S  => EDUCATE=?
+keys: 31.62 D  => EDUCATE=?
+keys: R/S  => REC=?
+keys: 32 R/S  => REC=?
+keys: R/S  => INVEST=?
+keys: 95 R/S  => INVEST=?
+keys: R/S  => GIFT=?
+keys: 5 D  => GIFT=?
+keys: R/S  => MED=?
+keys: 32.85 D  => MED=?
+keys: R/S  => TAX=?
+keys: R/S  => MISC=?
+keys: 5 R/S  => MISC=?
+keys: R/S  => END
+keys: E                          => JAN
+keys: R/S                        => INCOME
+keys: R/S                        => FRCST=1,760.00
+keys: R/S                        => ACTUAL=865.92
+keys: R/S                        => RPLUS=-894.08  # manual: SURPLUS=-894.08 (display shows the last 12 positions)
+keys: R/S                        => OT. EXP.=600.24  # manual: TOT. EXP.=600.24 (display shows the last 12 positions)
+keys: R/S                        => AN NET=265.68  # manual: JAN NET=265.68 (display shows the last 12 positions)
+keys: R/S                        => FOOD
+keys: R/S                        => FRCST=220.00
+keys: R/S                        => ACTUAL=105.32
+keys: R/S                        => ALANCE=114.68  # manual: BALANCE=114.68 (display shows the last 12 positions)
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S                        => TAX DED.=69.47
+keys: R/S                        => END
+# --- week 2: actual income and expenditures from the table on page 15 (the manual prints the keystrokes only for week 1)
+keys: A                          => INCOME=?
+keys: 25.8 R/S                   => INCOME=?
+keys: R/S                        => FOOD=?
+keys: 35.2 R/S                   => FOOD=?
+keys: R/S                        => SHELTER=?
+keys: 245 R/S                    => SHELTER=?
+keys: R/S                        => HSHLD=?
+keys: 15.28 R/S                  => HSHLD=?
+keys: R/S                        => CLOTHE=?
+keys: 15 R/S                     => CLOTHE=?
+keys: R/S                        => TRANS=?
+keys: 8.35 R/S                   => TRANS=?
+keys: R/S                        => INSURE=?
+keys: 50 R/S                     => INSURE=?
+keys: R/S                        => EDUCATE=?
+keys: R/S                        => REC=?
+keys: 12 R/S                     => REC=?
+keys: R/S                        => INVEST=?
+keys: 15 R/S                     => INVEST=?
+keys: R/S                        => GIFT=?
+keys: R/S                        => MED=?
+keys: R/S                        => TAX=?
+keys: 110 D                      => TAX=?
+keys: R/S                        => MISC=?
+keys: 22.5 R/S                   => MISC=?
+keys: R/S                        => END
+# --- week 3: actual income and expenditures from the table on page 15 (the manual prints the keystrokes only for week 1)
+keys: A                          => INCOME=?
+keys: 872.1 R/S                  => INCOME=?
+keys: R/S                        => FOOD=?
+keys: 72.35 R/S                  => FOOD=?
+keys: R/S                        => SHELTER=?
+keys: 25.84 R/S                  => SHELTER=?
+keys: R/S                        => HSHLD=?
+keys: 40 R/S                     => HSHLD=?
+keys: R/S                        => CLOTHE=?
+keys: 62.3 R/S                   => CLOTHE=?
+keys: R/S                        => TRANS=?
+keys: 10.5 R/S                   => TRANS=?
+keys: R/S                        => INSURE=?
+keys: R/S                        => EDUCATE=?
+keys: R/S                        => REC=?
+keys: 110 R/S                    => REC=?
+keys: R/S                        => INVEST=?
+keys: R/S                        => GIFT=?
+keys: 35 R/S                     => GIFT=?
+keys: R/S                        => MED=?
+keys: 16 D                       => MED=?
+keys: R/S                        => TAX=?
+keys: R/S                        => MISC=?
+keys: R/S                        => END
+# --- week 4: actual income and expenditures from the table on page 15 (the manual prints the keystrokes only for week 1)
+keys: A                          => INCOME=?
+keys: 10 R/S                     => INCOME=?
+keys: R/S                        => FOOD=?
+keys: 16.56 R/S                  => FOOD=?
+keys: R/S                        => SHELTER=?
+keys: 62.5 R/S                   => SHELTER=?
+keys: R/S                        => HSHLD=?
+keys: 25 R/S                     => HSHLD=?
+keys: R/S                        => CLOTHE=?
+keys: R/S                        => TRANS=?
+keys: 5 R/S                      => TRANS=?
+keys: R/S                        => INSURE=?
+keys: 50 R/S                     => INSURE=?
+keys: R/S                        => EDUCATE=?
+keys: R/S                        => REC=?
+keys: R/S                        => INVEST=?
+keys: 30 R/S                     => INVEST=?
+keys: R/S                        => GIFT=?
+keys: R/S                        => MED=?
+keys: 10 D                       => MED=?
+keys: R/S                        => TAX=?
+keys: 15 D                       => TAX=?
+keys: R/S                        => MISC=?
+keys: R/S                        => END
+keys: E                          => JAN
+keys: R/S                        => INCOME
+keys: R/S                        => FRCST=1,760.00
+keys: R/S                        => CTUAL=1,773.82
+keys: R/S                        => SURPLUS=13.82
+keys: R/S                        => T. EXP.=1,714.62  # manual: TOT. EXP.=1,714.62 (display shows the last 12 positions)
+keys: R/S                        => JAN NET=59.20
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S                        => AX DED.=220.47  # manual: TAX DED.=220.47 (display shows the last 12 positions)
+keys: R/S                        => END
+keys: shift D                    => YTD
+keys: R/S                        => INCOME
+keys: R/S                        => FRCST=1,760.00
+keys: R/S                        => CTUAL=1,773.82
+keys: R/S                        => SURPLUS=13.82
+keys: R/S                        => YTD NET=59.20
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S
+keys: R/S                        => AX DED.=220.47
+keys: R/S                        => END

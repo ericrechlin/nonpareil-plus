@@ -1,0 +1,20 @@
+# ME I PDF36: maximum cyclic load and revised endurance stress.
+eng 3
+input 70000
+key a
+input 25000
+key b
+input 0.5
+key A
+input 1.25
+key B
+input 2000
+key D
+input 2
+key E
+key C
+expect 8.88903
+input 10000
+key C
+key b
+expect 30.4303

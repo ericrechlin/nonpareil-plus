@@ -1,0 +1,24 @@
+model: 41cv
+module: SURVEY.MOD
+source: HP-41 Surveying Pac manual, page 63 (PDF page 67), example
+# The angle sign is "?" in the emulator's text.
+xeq: SIZE
+keys: 016
+xeq: RESECT                    => COORDS?
+keys: Y R/S                    => N1=?
+keys: 232 R/S                  => E1=?
+keys: 307 R/S                  => N2=?
+keys: 356 R/S                  => E2=?
+keys: 468 R/S                  => N3=?
+keys: 224 R/S                  => E3=?
+keys: 561 R/S                  => ?A=?
+keys: 62.4505 R/S              => ?B=?
+keys: 46.51 R/S                => ?D=75.1900
+keys: R/S                      => ?E=87.3106
+keys: R/S                      => NP=138.5604
+keys: R/S                      => EP=427.8368
+keys: R/S                      => IST1=203.2166
+keys: R/S                      => IST2=161.4714
+keys: R/S                      => IST3=152.7498
+keys: R/S                      => IST4=221.1178
+keys: R/S                      => IST5=158.2162

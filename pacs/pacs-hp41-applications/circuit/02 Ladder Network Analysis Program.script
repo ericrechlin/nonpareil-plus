@@ -1,0 +1,63 @@
+model: 41cv
+module: CIRCUIT.MOD
+source: HP-41C Circuit Analysis Pac manual, Ladder Network Analysis Program, examples 2 and 3, pages 26-28 (PDF pages 30-32); example 1 (needs the printer) is in the printer script
+# The manual's angle sign L (as in L-1.27) shows here as ?.
+# The display shows the last 12 characters of STUBS=54.00,100.00 and the like, and of
+# ZL=50.00+J100.00; the manual prints the whole.
+# Example 2: input impedance of a double-stub tuner, Z0 = 100 ohm.
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 053
+xeq: LNAP                      => LNAP
+keys: R/S                      => BEGIN INPUT
+keys: 54 ENTER 100
+xeq: STUBS                     => BS=54.00,100.00
+keys: 45 ENTER 100
+xeq: LINE                      => NE=45.00,100.00
+keys: 49.68 ENTER 100
+xeq: STUBS                     => BS=49.68,100.00
+keys: 90 ENTER 100
+xeq: LINE                      => NE=90.00,100.00
+keys: 50 ENTER 100 E           => =50.00+J100.00
+keys: F                        => FMIN=?
+keys: 1 R/S                    => FMAX=?
+keys: R/S                      => FINCR=?
+keys: R/S                      => FUNCTION?
+keys: Z I N R/S
+wait: 30
+keys:                          => F=1.00
+keys: R/S                      => ZIN=97.00
+keys: R/S                      => ?-1.27
+keys: R/S                      => ZIN=96.97
+keys: R/S                      => +J-2.15
+# Example 3: input impedance of a pi-type network at 1 MHz and 10 MHz.
+xeq: FIX
+keys: 0
+xeq: SIZE
+keys: 048
+xeq: LNAP                      => LNAP
+keys: R/S                      => BEGIN INPUT
+keys: 50 A                     => RS=50.
+keys: 100 EEX CHS 12 shift B   => CP=1.E-10
+keys: 10 EEX CHS 6 C           => LS=1.E-5
+keys: 50 EEX CHS 12 shift B    => CP=5.E-11
+keys: 50 ENTER 0 E             => ZL=50.+J0.
+keys: F                        => FMIN=?
+keys: 1 EEX 6 R/S              => FMAX=?
+keys: 10 EEX 6 R/S             => FINCR=?
+keys: 9 EEX 6 R/S              => FUNCTION?
+keys: Z I N R/S
+wait: 30
+keys:                          => F=1,000,000.
+keys: R/S                      => ZIN=122.
+keys: R/S                      => ?31.
+keys: R/S                      => ZIN=104.
+keys: R/S                      => +J63.
+keys: R/S
+wait: 30
+keys:                          => F=10,000,000.
+keys: R/S                      => ZIN=221.
+keys: R/S                      => ?-75.
+keys: R/S                      => ZIN=56.
+keys: R/S                      => +J-213.

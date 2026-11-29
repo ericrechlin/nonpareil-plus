@@ -1,0 +1,380 @@
+{
+  "archive": "me.zip",
+  "sha256": "69f3b9cc851402af6751d143f79424e2bf9a7910c99746ed95e1032400cbffd4",
+  "source_url": "https://www.teenix.org/HP-67%20ME%20Pac.zip",
+  "archive_side_count": 50,
+  "sides": [
+    {
+      "member": "ME1-04A_1 Soderberg's Equation For Fatigue.hpp",
+      "member_sha256": "5f41c6c0a888f07e0f3c5109a1be92e1f59c9371e33cf19c345ec30992dd6dde",
+      "file": "ME1-04A.xml",
+      "xml_sha256": "1737b5607645e32bfcbbc2c5c7fec3e0417a964e64fae707aad12b78a73e0b13",
+      "source_title": "ME1-04A_1 Soderberg'"
+    },
+    {
+      "member": "ME1-04A_2 Soderberg's Equation For Fatigue.hpp",
+      "member_sha256": "4a12f135f5593954fd689fbb275645e7f293d5d5697fa83c36a1a5dde174027e",
+      "file": "ME1-04A-2.xml",
+      "xml_sha256": "78cef56aed9de67a3ca0824403e1fd11fe6892455a70099fd0db5e2ba48ca806",
+      "source_title": "ME1-04A_2 Soderberg'"
+    },
+    {
+      "member": "ME1-05A_1 Cantilever Beams.hpp",
+      "member_sha256": "b51fc133503c9770003f3c34a59897a3c9771fb61096e4b2274e410bb8132468",
+      "file": "ME1-05A.xml",
+      "xml_sha256": "851745694d4566caff9cb3ec130e39806ae0d1cc09423b5fe60afedd04cfb45f",
+      "source_title": "ME1-05A_1 Cantilever"
+    },
+    {
+      "member": "ME1-05A_2 Cantilever Beams.hpp",
+      "member_sha256": "a0e10015af7a31a1164083087a9a4bd75cc7e06f4c689c481e12ed06a2d18d48",
+      "file": "ME1-05A-2.xml",
+      "xml_sha256": "d5fc20322cfbabc0119cf0c14d931a886e4891ee61be8bbfce4d5be8fa891d60",
+      "source_title": "ME1-05A_2 Cantilever"
+    },
+    {
+      "member": "ME1-06A_1 Simply Supported Beams.hpp",
+      "member_sha256": "97bcf23e68b9d80714ff75d58165f8571db380687755983badfdecc2d6a2fb98",
+      "file": "ME1-06A.xml",
+      "xml_sha256": "a6f5d56bc4fe66819368239406400da48b7a69d18cfe09ad1def2e80e6bd9767",
+      "source_title": "ME1-06A_1 Simply Sup"
+    },
+    {
+      "member": "ME1-06A_2 Simply Supported Beams.hpp",
+      "member_sha256": "aed5b0d08720b7236adb3c86070e10681d195c60d758de666981da55fd8e6e78",
+      "file": "ME1-06A-2.xml",
+      "xml_sha256": "6f08f284b421b7f8a963c703607f3f52043e5877bb8d4c2be16103972de084cd",
+      "source_title": "ME1-06A_2 Simply Sup"
+    },
+    {
+      "member": "ME1-07A_1 Beams Fixed At Both Ends.hpp",
+      "member_sha256": "8bae689251b15246259b6af95cfd80b42ec4de48d6ea2cd3339c9e707d4da8b5",
+      "file": "ME1-07A.xml",
+      "xml_sha256": "ef9cea7df215e3aff0a0a3f93efec9ad923cc6c623d0a9b788ef4b8305c0b704",
+      "source_title": "ME1-07A_1 Beams Fixe"
+    },
+    {
+      "member": "ME1-07A_2 Beams Fixed At Both Ends.hpp",
+      "member_sha256": "fc234ade0b67083aad388a80ae2807633e0a62bfc2c1bf7dde6f75319140ff94",
+      "file": "ME1-07A-2.xml",
+      "xml_sha256": "12b22ed4cb537fbae9a8fdcfcd5e96912dc6c5bf1492f12e5218d3a265ed2c86",
+      "source_title": "ME1-07A_2 Beams Fixe"
+    },
+    {
+      "member": "ME1-08A_1 Propped Cantilever Beams.hpp",
+      "member_sha256": "387c8d3fc8595ce6287fdfbc99b76d9547a1833e485d5b6170e2435a81ff313b",
+      "file": "ME1-08A.xml",
+      "xml_sha256": "c721c68700e5d35555d24f00df51cbc18fe3de3ce927991a5676b30cdd011468",
+      "source_title": "ME1-08A_1 Propped Ca"
+    },
+    {
+      "member": "ME1-08A_2 Propped Cantilever Beams.hpp",
+      "member_sha256": "ea796fd64d55d5681e0874b70e62920e8465c824c9c8fab3edb68f1109a3a944",
+      "file": "ME1-08A-2.xml",
+      "xml_sha256": "d95a421db73dd88e7843fff80f622bf08ed3b39d6535d962cb4e044925cc6bf2",
+      "source_title": "ME1-08A_2 Propped Ca"
+    },
+    {
+      "member": "ME1-15A_1 Gear Forces.hpp",
+      "member_sha256": "8cd21f4fb90205dbf966dd69e1c04a52fcb08fe6e3d3e5374c46307fb13fc8ce",
+      "file": "ME1-15A.xml",
+      "xml_sha256": "4645f912fccce1e2a50237201363e44351f6bd9b5ea2c1db66012334a51998a1",
+      "source_title": "ME1-15A_1 Gear Force"
+    },
+    {
+      "member": "ME1-16A_1 Standard External Involute Spur Gears.hpp",
+      "member_sha256": "2dde5ea22962f923b7771268046bc61f4c18f0456a1ef94291d34bb5210ca0f5",
+      "file": "ME1-16A.xml",
+      "xml_sha256": "9bd686148d0d9b4cc664faf7277d917a481ba96216e54c657b96d728bdcaca63",
+      "source_title": "ME1-16A_1 Standard E"
+    },
+    {
+      "member": "ME1-16A_2 Standard External Involute Spur Gears.hpp",
+      "member_sha256": "fb3cf2b6bd374aae2e29297ac2cc1c1e7360d1aec4ace91cc7fbfbb379a786ff",
+      "file": "ME1-16A-2.xml",
+      "xml_sha256": "5f18e16e3e2ceb48e7bad7d1d57ed521a55c9c2cbdf8406ea3837ca580f2b308",
+      "source_title": "ME1-16A_2 Standard E"
+    },
+    {
+      "member": "ME1-03A_1 Stress On An Element.hpp",
+      "member_sha256": "df66d57fd3090e885065486b43e1cf9f450537ab6d6257db2685b5253db190f6",
+      "file": "ME1-03A.xml",
+      "xml_sha256": "9f0af927b922c3960bda826c853b63c66414860f755b46475c65c1a18f334f72",
+      "source_title": "ME1-03A_1 Stress On "
+    },
+    {
+      "member": "ME1-03A_2 Stress On An Element.hpp",
+      "member_sha256": "d7404f6e88d17fb6fe5a87361cd5088bca125a87d489cf49361033c694594653",
+      "file": "ME1-03A-2.xml",
+      "xml_sha256": "f8fc609354579d794fa542b9683670a19096786cee1508faf980a441943e8ca2",
+      "source_title": "ME1-03A_2 Stress On "
+    },
+    {
+      "member": "ME1-18A_1 Free Vibrations.hpp",
+      "member_sha256": "e28f84b868a5d34900a25925eea37c94b77cedb12b668d60e4508025eaaa6e18",
+      "file": "ME1-18A.xml",
+      "xml_sha256": "5115f2db9714d1c081c0cd3354f2895f78c0dcc4e5fbb02dd8739d42168f2c74",
+      "source_title": "ME1-18A_1 Free Vibra"
+    },
+    {
+      "member": "ME1-18A_2 Free Vibrations.hpp",
+      "member_sha256": "bea26ee0661cf1342d0ddbaa7d29b6ad70c1b330d5efb4d7adc76e625413d3de",
+      "file": "ME1-18A-2.xml",
+      "xml_sha256": "8c0a331964e259ceca417d0f1c07d8999b1e16ef32e524ebf58ac7cf01289d8b",
+      "source_title": "ME1-18A_2 Free Vibra"
+    },
+    {
+      "member": "ME1-19B_1 Vibrations Forced By F0COSwt.hpp",
+      "member_sha256": "aa1c7014bb5192998d515deceeffa4af69d030ca613beb2983fd0eaf74ada3ee",
+      "file": "ME1-19B.xml",
+      "xml_sha256": "d90ff0408487fef560f8b51566e3d693d93a02d71b0bea1cc18d412d8fe2504e",
+      "source_title": "ME1-19B_1 Vibrations"
+    },
+    {
+      "member": "ME1-19B_2 Vibrations Forced By F0COSwt.hpp",
+      "member_sha256": "9900a91710ef80f8877d2825060284296fcb59a361a1bb35708016bbdd90501a",
+      "file": "ME1-19B-2.xml",
+      "xml_sha256": "afd175786345108be3a18f18291586228d61ae9e2f3701f24a5b1ab113765ca0",
+      "source_title": "ME1-19B_2 Vibrations"
+    },
+    {
+      "member": "ME1-20A_1 Equations Of State.hpp",
+      "member_sha256": "bb6768989c29575e28a4f154834bee99a6fb3aed2a950ac16ed6d0a83c2053a5",
+      "file": "ME1-20A.xml",
+      "xml_sha256": "a33ad4a7146b68d4d1e0c0ada677dc79793a443c36e2de6258d5297d22d05240",
+      "source_title": "ME1-20A_1 Equations "
+    },
+    {
+      "member": "ME1-20A_2 Equations Of State.hpp",
+      "member_sha256": "e8f531511dd50537f366e81d6b7eed530d9d5e22f110648b39c1d8f53aa6558a",
+      "file": "ME1-20A-2.xml",
+      "xml_sha256": "504f071c23c99c3c84068e8fc9217e5e2645513d4ac3f5a49c0dae7262e6396f",
+      "source_title": "ME1-20A_2 Equations "
+    },
+    {
+      "member": "ME1-21A_1 Isentropic Flow For Ideal Gases.hpp",
+      "member_sha256": "632b724709983ce32eb9908227803449102c95ba689cc4dbefcc68a891621aea",
+      "file": "ME1-21A.xml",
+      "xml_sha256": "dc526dd5183250f8d8792f83b31b1237ba89b85df66742b45f4481726b0dad6a",
+      "source_title": "ME1-21A_1 Isentropic"
+    },
+    {
+      "member": "ME1-21A_2 Isentropic Flow For Ideal Gases.hpp",
+      "member_sha256": "7bc718d3ea7a79b7e1cc74f1f4114d571960ddeb5576cc6dc411db5109d0b9fb",
+      "file": "ME1-21A-2.xml",
+      "xml_sha256": "0abe7e11f9f0a956122b6b8bb0f57369f419ebd54fdfaf77ab985cad5b06b4e0",
+      "source_title": "ME1-21A_2 Isentropic"
+    },
+    {
+      "member": "ME1-22A_1 Conduit Flow.hpp",
+      "member_sha256": "66cfcc2b8418e070f3ec94f197d9083ed0ace4a77882bb26941a5f6379fb9800",
+      "file": "ME1-22A.xml",
+      "xml_sha256": "5c9f8413e55b0138513e6661ab7775bf73de320a3076517759af338033bacb2e",
+      "source_title": "ME1-22A_1 Conduit Fl"
+    },
+    {
+      "member": "ME1-22A_2 Conduit Flow.hpp",
+      "member_sha256": "4aaeea416a49be68b3dd25a93656a55a1c25b42fc37af75ee0c56c9142f518cd",
+      "file": "ME1-22A-2.xml",
+      "xml_sha256": "a23cad4c022de2698019de7ec83264f8fccb4af93eaf6348163da81cf0d0c900",
+      "source_title": "ME1-22A_2 Conduit Fl"
+    },
+    {
+      "member": "ME1-01A1_1 Vector Statics.hpp",
+      "member_sha256": "39080de65c3dee3a6174216f160ff77cc1ed3e4bc00f30d12a2570f629dbe379",
+      "file": "ME1-01A1.xml",
+      "xml_sha256": "b468ba6aba36967d19c724e072589f93339eaf130de4d8e8fcbb85745f10935b",
+      "source_title": "ME1-01A1_1 Vector St"
+    },
+    {
+      "member": "ME1-01A1_2 Vector Statics.hpp",
+      "member_sha256": "4993a3c9a79e955d3d3df68c9a390cbb1d57bdd66445974a28cf482e13087a37",
+      "file": "ME1-01A1-2.xml",
+      "xml_sha256": "f036afadf7163be93f9f2701ce35f52562f44237dcb9cad2daab01a26ee1cd2a",
+      "source_title": "ME1-01A1_2 Vector St"
+    },
+    {
+      "member": "ME1-02A1_1 Section Properties - Input.hpp",
+      "member_sha256": "bf35f2f959915388ad4bac7fa6f325d54f8dc83d5bcabc3de9203afc113a49d5",
+      "file": "ME1-02A1.xml",
+      "xml_sha256": "1f974a5ed884651fa4616127322fd0b07b237162296e398a85c879e9b0381c08",
+      "source_title": "ME1-02A1_1 Section P"
+    },
+    {
+      "member": "ME1-02A1_2 Section Properties - Input.hpp",
+      "member_sha256": "abd9c18866dbd1301cb1c922b28147cdd78a56768c873ce5870012876ee3c802",
+      "file": "ME1-02A1-2.xml",
+      "xml_sha256": "ad4e70e290c8f2d0d879b23e8550f4ea581798eea747a60a0d8d11bcebb988d5",
+      "source_title": "ME1-02A1_2 Section P"
+    },
+    {
+      "member": "ME1-02A2_1 Section Properties - Output.hpp",
+      "member_sha256": "f9e74560882724c5089a366189f202e9ecb6652844af5312e2245f1c9e8fc5d9",
+      "file": "ME1-02A2.xml",
+      "xml_sha256": "8675a85b772b6c81ee8f0ace980a29c5613d4603c22b64392dff2eb18432d0e9",
+      "source_title": "ME1-02A2_1 Section P"
+    },
+    {
+      "member": "ME1-02A2_2 Section Properties - Output.hpp",
+      "member_sha256": "a7673e5edf1f8a4f89e84bf883062efaa98a469d83dbc4be3302b6ff7e92562f",
+      "file": "ME1-02A2-2.xml",
+      "xml_sha256": "e9ee67c18f05b0c6fdd18b4f27cd77b814b7a6e7d5cc410a46f45c8b88a1281c",
+      "source_title": "ME1-02A2_2 Section P"
+    },
+    {
+      "member": "ME1-09A_1 Helical Spring Design.hpp",
+      "member_sha256": "0acd8e4709c168481e5879227294f535289084a67186ebf3216e144e0fd13b4b",
+      "file": "ME1-09A.xml",
+      "xml_sha256": "07bc96a4eb5e80cb47c567fccc9404f6197914ded868d35e1e9e31ef4a04895e",
+      "source_title": "ME1-09A_1 Helical Sp"
+    },
+    {
+      "member": "ME1-09A_2 Helical Spring Design.hpp",
+      "member_sha256": "92fe23f38588348891181e53a2ff4aae87541979f0460c51a992b71202408859",
+      "file": "ME1-09A-2.xml",
+      "xml_sha256": "078a27d77a12c6c32c4580280c7afde8b78e5098896c8bd660fadd712e7dc389",
+      "source_title": "ME1-09A_2 Helical Sp"
+    },
+    {
+      "member": "ME1-10A1_1 Four Bar Function Generator.hpp",
+      "member_sha256": "01bbb924bdab53472aa5391c6432e03fa62b446ebcd0e3521667bec1de605e6e",
+      "file": "ME1-10A1.xml",
+      "xml_sha256": "c298e16e412edd9a33e33b0afc62ad62130bd88e41554efcccd14ae31c6c5289",
+      "source_title": "ME1-10A1_1 Four Bar "
+    },
+    {
+      "member": "ME1-10A2_1 Four Bar Function Generator.hpp",
+      "member_sha256": "b5f161e6c6a6bf4653fc0ca9674000226ae21d144646826d64a89468cec6471b",
+      "file": "ME1-10A2.xml",
+      "xml_sha256": "3b20b8b9766229411ee32b8801a8c59f5b56ff213244593d21ef5e7803029a60",
+      "source_title": "ME1-10A2_1 Four Bar "
+    },
+    {
+      "member": "ME1-10A2_2 Four Bar Function Generator.hpp",
+      "member_sha256": "8fd7e2b1ceb39df2d51d52dbb3ae28bde23a4b9bd018dd267511cbe766ff9f4e",
+      "file": "ME1-10A2-2.xml",
+      "xml_sha256": "0063c789197459e7efc69f19641fa03a5c3a43309bba27fed8581c14b86fb139",
+      "source_title": "ME1-10A2_2 Four Bar "
+    },
+    {
+      "member": "ME1-11A_1 Progression of Four-Bar System.hpp",
+      "member_sha256": "83f7d5ef318386a0a07c7556ec02b82cb144b4ef0224254318b6690581543409",
+      "file": "ME1-11A.xml",
+      "xml_sha256": "86474a554a7d00c1d7fa1f735d77d5d8c3e58440b9f9dbaa73e5b68a2c49024d",
+      "source_title": "ME1-11A_1 Progressio"
+    },
+    {
+      "member": "ME1-11A_2 Progression of Four-Bar System.hpp",
+      "member_sha256": "feb54b8fec4b5e698cfb6f45e7b6d7fbcab0f8e16c9cf265e41bf943c86466b5",
+      "file": "ME1-11A-2.xml",
+      "xml_sha256": "c2d8952d31a1f2405ba156e3ee26e5907f074e52360c5ba675228aeb57018f51",
+      "source_title": "ME1-11A_2 Progressio"
+    },
+    {
+      "member": "ME1-13A_1 Circular Cams.hpp",
+      "member_sha256": "43bd62f290ecbf376be453112117af97334489d24a9dbe06d8bbd599f1763aad",
+      "file": "ME1-13A.xml",
+      "xml_sha256": "ea7589e44df3d68e133bd1677a3ea60a6aa62162b1e393c27463d16ce8aae8bf",
+      "source_title": "ME1-13A_1 Circular C"
+    },
+    {
+      "member": "ME1-13A_2 Circular Cams.hpp",
+      "member_sha256": "b49ef7c04e5bb1f5f3f4253bc4c9e0cde7f610e0ac1109340ab2187cadbcf249",
+      "file": "ME1-13A-2.xml",
+      "xml_sha256": "fecbe564651f769444a529825175e2722ce87753fd4273200fb102c18c7947bf",
+      "source_title": "ME1-13A_2 Circular C"
+    },
+    {
+      "member": "ME1-14A_1 Linear Cams.hpp",
+      "member_sha256": "25764c58e0d9c4a6a6ca3b472fb402db260d7b5cd561c7af8f779fb412012030",
+      "file": "ME1-14A.xml",
+      "xml_sha256": "c0fe0f3f3e23d6731ba7e88806cdb47b4e17921bf1e801921c1e9c8d41a831d9",
+      "source_title": "ME1-14A_1 Linear Cam"
+    },
+    {
+      "member": "ME1-14A_2 Linear Cams.hpp",
+      "member_sha256": "6a6f37ff5c06b1c3c1346f318931f3b69db9624e6a3a077253f6d7b52336127d",
+      "file": "ME1-14A-2.xml",
+      "xml_sha256": "edcf66ca845983340bafe674c05e363abd2606af5769c968e8cf2f2954f07aec",
+      "source_title": "ME1-14A_2 Linear Cam"
+    },
+    {
+      "member": "ME1-17A_1 Belt Length.hpp",
+      "member_sha256": "a41ef51fcf4861f95ac043c01258c5c996ed960a329314147270433c78c602f6",
+      "file": "ME1-17A.xml",
+      "xml_sha256": "095e1f661ef60f0c0776e480014dea2d02ec4751015a97e2a927553cf302fa2c",
+      "source_title": "ME1-17A_1 Belt Lengt"
+    },
+    {
+      "member": "ME1-17A_2 Belt Length.hpp",
+      "member_sha256": "fb9afe9fce671240ddfa2ff40ca7cb7cf30b5e5dec827f8534c8cdcdebef2c00",
+      "file": "ME1-17A-2.xml",
+      "xml_sha256": "4d3dccf4a1080aa49edf72a99ad66f5e0cc8f3d7d9b20d895242251554cfc1b6",
+      "source_title": "ME1-17A_2 Belt Lengt"
+    },
+    {
+      "member": "ME1-23A1_1 Heat Exchangers, Parallel-Flow and Counter-Flow.hpp",
+      "member_sha256": "d166d219274401ad5d6dfbe2c99df4529d11345f1ab94741f756ae7c003402e2",
+      "file": "ME1-23A1.xml",
+      "xml_sha256": "fc892d7b3420f45cb86843316cebf3f5de41a15e87a7b8275fd64c2af3f132af",
+      "source_title": "ME1-23A1_1 Heat Exch"
+    },
+    {
+      "member": "ME1-23A1_2 Heat Exchangers, Parallel-Flow and Counter-Flow.hpp",
+      "member_sha256": "4e6bad1c7e7057e4fad9472c20a1870d00f30134fecef86dc451ca39644bc1fd",
+      "file": "ME1-23A1-2.xml",
+      "xml_sha256": "161f36b551432288437ba65c8dcbeeb172c5a721a9cec56711b5f0fcab7f9302",
+      "source_title": "ME1-23A1_2 Heat Exch"
+    },
+    {
+      "member": "ME1-23A2_1 Parallel Counter-Flow.hpp",
+      "member_sha256": "38564586bfd65f1efc9c19d804295dbb88094d78e040dcd492ebd8093d5e2df9",
+      "file": "ME1-23A2.xml",
+      "xml_sha256": "6b5ad307fe8a6ac244a593bbd5252e2d57b5f7906f8e12a9c1139db901d78fe7",
+      "source_title": "ME1-23A2_1 Parallel "
+    },
+    {
+      "member": "ME1-23A2_2 Cross-Flow.hpp",
+      "member_sha256": "92fe4e0242868ce838b96de19de12891770102058a283b6ca02a38fb16ff9da7",
+      "file": "ME1-23A2-2.xml",
+      "xml_sha256": "88523206a6f2b7f0e63c36cfaeb6c9502d654683fae7090869308f2c3e61f08b",
+      "source_title": "ME1-23A2_2 Cross-Flo"
+    }
+  ],
+  "manual_sides": [
+    {
+      "file": "ME1-12-manual.xml",
+      "xml_sha256": "e261a20de2eca29fa139456f92c87b24cbf5b33f149fcaeb4b7980d6be5ef871",
+      "origin": "HP97-ROM-key-entry/write",
+      "manual_pdf_pages": [
+        200,
+        201
+      ]
+    },
+    {
+      "file": "ME1-12-manual-2.xml",
+      "xml_sha256": "d9e7f16aefcb6ce17f47763122a966650ad590aa4d519294b68d86b516aa3cb1",
+      "origin": "HP97-ROM-key-entry/write",
+      "manual_pdf_pages": [
+        200,
+        201
+      ]
+    }
+  ],
+  "excluded_archive_members": [
+    {
+      "member": "ME1-12A_1 Progression Of Slider Crank.hpp",
+      "member_sha256": "a6e80e359e2b1ee95d76a4003ea9281147fdfbce0c04bdd6881e38537b210149",
+      "file": "ME1-12A.xml",
+      "xml_sha256": "0b8e6b569522ffd1a3fbb44091e75685201734c98bd97183febbf8ac6bf4f6f9",
+      "source_title": "ME1-12A_1 Progressio"
+    },
+    {
+      "member": "ME1-12A_2 Progression Of Slider Crank.hpp",
+      "member_sha256": "f1f65fa8e156205fce300336e8dd664e7ec418f759c015a22f8a8a9f00c21028",
+      "file": "ME1-12A-2.xml",
+      "xml_sha256": "6f24a61cabbbbdc5dcaa884bef7e1795e8cd012c5cadb60ceb6428cc9b1699db",
+      "source_title": "ME1-12A_2 Progressio"
+    }
+  ]
+}

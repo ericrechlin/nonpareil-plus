@@ -1,0 +1,40 @@
+model: 41cv
+module: NAVIGATION.MOD
+source: HP-41 Navigation Pac manual, page 29 (PDF page 33), example (Regulus, Mars, Jupiter)
+# SF 21 (the manual's first step) is keyed as XEQ SF 21. Without a printer, flag 21
+# makes the program show "NAME GHA=hhh:mm:ss" as a scrolling message; the display is
+# 12 characters, so it settles on its tail GHA=..., and each body takes longer than a
+# check waits (30 s), hence the waits. The DATE=/TIME= prompts show as ATE=.
+# KNOWN DIFFERENCES (the module's values, the manual's in brackets):
+#   Regulus  DEC=12:03:52N (12:03:51N), GHA agrees
+#   Mars     GHA=101:19:55 (101:19:49), DEC=14:55:51N (14:55:26N)
+#   Jupiter  GHA=100:00:41 (100:00:11), DEC=11:23:32N (11:23:25N)
+# The star differs by one second (the module rounds, the manual truncates). The
+# planets differ by up to 30 arc-seconds, well inside the pac's stated accuracy of
+# 2 to 3 arc-minutes for planets, so the likely cause is a module revision of the
+# planet series against the manual's edition.
+xeq: SIZE
+keys: 054
+xeq: SF
+keys: 21
+xeq: BODY                      => ATE=0.000000?
+keys: 3.081980 R/S             => TIME=0:00:00?
+keys: 6.0000 R/S               => WHICH BODY?
+keys: R E G U L U S R/S
+wait: 25
+keys:                          => GHA=104:16:33
+keys: R/S                      => DEC=12:03:52N
+xeq: BODY                      => ATE=3.081980?
+keys: R/S                      => TIME=6:00:00?
+keys: R/S                      => WHICH BODY?
+keys: M A R S R/S
+wait: 25
+keys:                          => GHA=101:19:55
+keys: R/S                      => DEC=14:55:51N
+xeq: BODY                      => ATE=3.081980?
+keys: R/S                      => TIME=6:00:00?
+keys: R/S                      => WHICH BODY?
+keys: J U P I T E R R/S
+wait: 25
+keys:                          => GHA=100:00:41
+keys: R/S                      => DEC=11:23:32N

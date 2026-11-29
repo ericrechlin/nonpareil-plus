@@ -1,0 +1,19 @@
+model: 41cv
+module: CLINICAL.MOD
+source: HP-41C Clinical Lab and Nuclear Medicine Pac manual, Radioactive Decay Corrections, page 43 (PDF page 47), examples 1 and 2
+# In ALPHA mode a digit is keyed with shift (the manual's "I shift 1 shift 3 shift 1").
+xeq: SIZE
+keys: 007
+xeq: RADCORR                   => ISOTOPE?
+keys: C R R/S                  => CR=667.20
+keys: R/S                      => A0=?
+keys: 200 R/S                  => T=?
+keys: 7 R/S                    => A=167.97
+# Example 2
+# The manual prints ISOTOPE=? here; the display shows the same prompt as the first ISOTOPE?.
+keys: E                        => ISOTOPE?
+keys: I shift 1 shift 3 shift 1 R/S => I131=193.20
+keys: R/S                      => A0=?
+keys: 50 R/S                   => T=?
+keys: R/S                      => A=?
+keys: 20 R/S                   => T=10.15

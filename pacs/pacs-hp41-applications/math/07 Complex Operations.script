@@ -1,0 +1,39 @@
+model: 41cv
+module: MATH.MOD
+source: HP-41 Math Pac manual, pages 42-43 (PDF pages 44-45), examples 1 to 4
+# The manual prints U=2.500 for example 1's last real part; the display shows
+# U=2.5000 (the other values print with four decimals).
+xeq: SIZE
+keys: 005
+# The names with a symbol are keyed on the shifted ALPHA keys: C+ as C shift +,
+# Z^N as Z shift ENTER N (the up arrow), e^Z with the lower-case e (shift LN).
+# Example 1: z1 / (z2 + z3), z1 = 23 + 13i, z2 = -2 + i, z3 = 4 - 3i
+keys: 1 ENTER 2 CHS ENTER
+keys: 3 CHS ENTER 4
+keys: XEQ ALPHA C shift + ALPHA     => U=2.0000
+keys: R/S                      => V=-2.0000
+xeq: CINV                      => U=0.2500
+keys: R/S                      => V=0.2500
+keys: 13 ENTER 23
+keys: XEQ ALPHA C shift × ALPHA     => U=2.5000
+keys: R/S                      => V=9.0000
+# Example 2: the 3 cube roots of 8
+keys: 0 ENTER 8 ENTER 3
+keys: XEQ ALPHA Z shift ENTER↑ shift 1 shift ÷ N ALPHA => U=2.0000
+keys: R/S                      => V=0.0000
+keys: R/S                      => U=-1.0000
+keys: R/S                      => V=1.7321
+keys: R/S                      => U=-1.0000
+keys: R/S                      => V=-1.7321
+# Example 3: e^(z^-2), z = 1 + i
+keys: 1 ENTER 1 ENTER 2
+keys: XEQ ALPHA Z shift ENTER↑ N ALPHA => U=0.0000
+keys: R/S                      => V=2.0000
+xeq: CINV                      => U=0.0000
+keys: R/S                      => V=-0.5000
+keys: XEQ ALPHA shift LN shift ENTER↑ Z ALPHA => U=0.8776
+keys: R/S                      => V=-0.4794
+# Example 4: sin(2 + 3i)
+keys: 3 ENTER 2
+xeq: SINZ                      => U=9.1545
+keys: R/S                      => V=-4.1689

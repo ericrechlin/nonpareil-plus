@@ -1,0 +1,90 @@
+model: 41cv
+module: CLINICAL.MOD
+source: HP-41C Clinical Lab and Nuclear Medicine Pac manual, Radioimmunoassay, pages 48-51 (PDF pages 52-55), example
+# Without the printer, the manual's "N R/S" (PRINT INPUT?) is not asked and the lines
+# in parentheses are not shown. Long prompts show as their last 12 characters. The manual
+# prints AVE STD B=9,513.00 etc. where the display shows STD B=9,513.00 (12 characters).
+# The two-part prompt AVE UNKN B= / 10,200.00 shows as KN B=10,200.00.
+xeq: SIZE
+keys: 016
+xeq: RIA
+keys:                          => TA FOR PLOT?
+keys: Y R/S                       => NSB=?
+keys: 425 R/S                     => NSB=?
+keys: 339 R/S                     => NSB=?
+keys: 342 R/S                     => NSB=?
+keys: 369 R/S                     => NSB=?
+keys: R/S                         => VE NSB=368.75
+keys: R/S                         => B0=?
+keys: 10670 R/S                   => B0=?
+keys: 10570 R/S                   => B0=?
+keys: 10925 R/S                   => B0=?
+keys: R/S                         => E B0=10,721.67
+keys: R/S                         => STD B=?
+keys: 9176 R/S                    => STD B=?
+keys: 9850 R/S                    => STD B=?
+keys: R/S                         => CONC=?
+keys: 25 R/S                      => STD B=9,513.00
+keys: R/S                         => NET B/B0=0.88
+keys: R/S                         => LOGIT=2.02
+keys: R/S                         => LOG CONC=1.40
+keys: R/S                         => STD B=?
+keys: 8453 R/S                    => STD B=?
+keys: 7967 R/S                    => STD B=?
+keys: R/S                         => CONC=?
+keys: 50 R/S                      => STD B=8,210.00
+keys: R/S                         => NET B/B0=0.76
+keys: R/S                         => LOGIT=1.14
+keys: R/S                         => LOG CONC=1.70
+keys: R/S                         => STD B=?
+keys: 6323 R/S                    => STD B=?
+keys: 6057 R/S                    => STD B=?
+keys: R/S                         => CONC=?
+keys: 100 R/S                     => STD B=6,190.00
+keys: R/S                         => NET B/B0=0.56
+keys: R/S                         => LOGIT=0.25
+keys: R/S                         => LOG CONC=2.00
+keys: R/S                         => STD B=?
+keys: 3866 R/S                    => STD B=?
+keys: 4088 R/S                    => STD B=?
+keys: R/S                         => CONC=?
+keys: 200 R/S                     => STD B=3,977.00
+keys: R/S                         => NET B/B0=0.35
+keys: R/S                         => LOGIT=-0.63
+keys: R/S                         => LOG CONC=2.30
+keys: R/S                         => STD B=?
+keys: 2027 R/S                    => STD B=?
+keys: 2221 R/S                    => STD B=?
+keys: R/S                         => CONC=?
+keys: 400 R/S                     => STD B=2,124.00
+keys: R/S                         => NET B/B0=0.17
+keys: R/S                         => LOGIT=-1.59
+keys: R/S                         => LOG CONC=2.60
+keys: R/S                         => STD B=?
+keys: 1251 R/S                    => STD B=?
+keys: 1462 R/S                    => STD B=?
+keys: R/S                         => CONC=?
+keys: 800 R/S                     => STD B=1,356.50
+keys: R/S                         => NET B/B0=0.10
+keys: R/S                         => LOGIT=-2.25
+keys: R/S                         => LOG CONC=2.90
+keys: R/S                         => STD B=?
+keys: C                           => R=-1.00
+keys: R/S                         => SLOPE=-2.89
+keys: R/S                         => INTCPT=6.03
+keys: R/S                         => UNKN B=?
+keys: 10230 R/S                   => UNKN B=?
+keys: 10170 R/S                   => UNKN B=?
+keys: R/S                         => KN B=10,200.00
+keys: R/S                         => NET B/B0=0.95
+keys: R/S                         => CONC=11.83
+keys: R/S                         => LOGIT=2.94
+keys: R/S                         => LOG CONC=1.07
+keys: R/S                         => UNKN B=?
+keys: 3270 R/S                    => UNKN B=?
+keys: 3400 R/S                    => UNKN B=?
+keys: R/S                         => NKN B=3,335.00
+keys: R/S                         => NET B/B0=0.29
+keys: R/S                         => CONC=254.57
+keys: R/S                         => LOGIT=-0.91
+keys: R/S                         => LOG CONC=2.41

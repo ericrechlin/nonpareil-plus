@@ -1,0 +1,20 @@
+# Primary Statistics I PDF69.
+fix 2
+key A
+input 7
+key C
+input 6
+key D
+input 4.21
+key E
+wait 500000
+expect 0.05
+key A
+input 4
+key C
+input 20
+key D
+input 2.25
+key E
+wait 500000
+expect 0.10

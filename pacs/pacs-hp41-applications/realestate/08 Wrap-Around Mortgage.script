@@ -1,0 +1,43 @@
+model: 41cv
+module: REAL-ESTATE.MOD
+source: HP-41C Real Estate Pac manual, Wrap-Around Mortgage, pages 49-51 (PDF pages 53-55), examples 1 and 2
+# Example 1, with its two follow-up questions (17% yield, then SUMMARY)
+xeq: SIZE
+keys: 035
+xeq: WRAP                      => PV 1ST=?
+keys: 150681.54 R/S            => TERM 1ST=?
+keys: 144 R/S                  => PMT 1ST=?
+keys: R/S                      => INT 1ST=?
+keys: 8 ENTER 12 / R/S         => BAL 1ST=?
+keys: 0 R/S                    => WRAP AMT=?
+keys: 250000 R/S               => WRAP TERM=?
+keys: 144 R/S                  => INT WRAP=?
+keys: 11 ENTER 12 / R/S        => BAL WRAP=?
+keys: 0 R/S                    => NO. POINTS=?
+keys: 0 R/S                    => YIELD=1.27
+keys: 12 *                     => 15.19
+keys: R/S                      => YIELD=?
+keys: 17 ENTER 12 / R/S        => WPMT=3,251.86
+keys: R/S                      => INT WRAP=0.98
+keys: 12 *                     => 11.79
+xeq: SUMMARY                   => NEW$=99,318.46
+keys: R/S                      => TERM1=144.00
+keys: R/S                      => PMT1=1,620.80
+keys: R/S                      => BAL1=0.00
+keys: R/S                      => YIELD=1.42
+# Example 2
+xeq: SIZE
+keys: 035
+xeq: WRAP                      => PV 1ST=?
+keys: 64531.63 R/S             => TERM 1ST=?
+keys: 10 ENTER 12 * R/S        => PMT 1ST=?
+keys: 716.43 R/S               => BAL 1ST=?
+keys: 0 R/S                    => WRAP AMT=?
+keys: 125000 R/S               => WRAP TERM=?
+keys: 180 R/S                  => INT WRAP=?
+keys: 11.5 ENTER 12 / R/S      => BAL WRAP=?
+keys: 75000 R/S                => NO. POINTS=?
+keys: 2 R/S
+wait: 60
+keys:                          => YIELD=1.22
+keys: 12 *                     => 14.69

@@ -1,0 +1,26 @@
+model: 41cv
+module: PETROLEUM.MOD
+source: HP-41C Petroleum Fluids Pac manual (00041-90288 Rev. C), Gas-Oil Ratio, pages 80-83 (PDF pages 82-85), examples 1 and 2
+xeq: SIZE
+keys: 026
+xeq: RS                        => SEP T=?
+keys: 100 R/S                  => SEP P=?
+keys: 125 R/S                  => OIL G=?
+keys: 30 R/S                   => GAS G=?
+keys: .75 R/S                  => GAS GS=0.7550
+keys: R/S                      => T=?
+keys: 200 R/S                  => RSI=?
+# KNOWN DIFFERENCES: the module's prompt is Pb= (manual PBP=) and it shows the thousands comma
+# (manual 1954.3460, 2219.6263); the values agree.
+keys: 350 R/S                  => Pb=1,954.3460
+keys: R/S                      => P=?
+keys: 1200 R/S                 => RSb=205.3054
+keys: R/S                      => P=?
+keys: 2100 R/S                 => RS=350.0000
+xeq: GASG                      => GAS G=?
+keys: R/S                      => MW=?
+keys: 18.9 R/S                 => 0.6525
+keys: XEQ ALPHA C P shift B ALPHA => 2,219.6263
+keys: 2100
+keys: XEQ ALPHA C R S shift B ALPHA => 329.4223
+keys: R↓                       => 0.1716

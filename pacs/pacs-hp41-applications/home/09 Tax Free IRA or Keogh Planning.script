@@ -1,0 +1,19 @@
+model: 41cv
+module: HOME-MGT.MOD
+source: HP-41C Home Management Pac manual, Tax Free Individual Retirement Account (IRA) or Keogh Planning, page 72 (PDF page 76), example
+# Display: 12 positions; two-part messages ("TOT PAID IN=" then "52,500.00") are checked on the value.
+xeq: SIZE
+keys: 013
+xeq: IRA                       => ANN PMT=?
+keys: 1500 R/S                 => YRS TO RET=?
+keys: 35 R/S                   => % INT=?
+keys: 8.175 R/S                => D IN=52,500.00
+keys: R/S                      => FV=290,730.34
+keys: R/S                      => DIV=238,230.34
+keys: R/S                      => NOW=?
+keys: 40 R/S                   => RETIRED=?
+keys: 20 R/S                   => TAX=232,584.27
+keys: R/S                      => % INFLAT=?
+keys: 7 R/S                    => M FV=21,784.53
+keys: R/S                      => FV=83,616.05
+keys: R/S                      => IM FV=7,831.73

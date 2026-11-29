@@ -1,0 +1,19 @@
+# ME I PDF161: heat-exchanger pressure loss only, no Reynolds/friction claim.
+eng 2
+input 0.00000093
+key b
+input 1000
+key c
+input 0.0003
+key d
+input 60
+key A
+input 0.0254
+key B
+input 16
+key C
+input 3.05
+key D
+key E
+wait 1000000
+expect 522.03

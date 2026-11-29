@@ -1,0 +1,27 @@
+# HP EE I PDF68, all three published examples.
+clearflag 0
+fix 2
+input 0.68
+key ENTER
+input 0.195
+key ENTER
+input 2.3
+key E
+expect 49.42
+key RS
+input 6
+key ENTER
+input 0.0808
+key ENTER
+input 1
+key A
+expect 600.08
+key RS
+input 0.1285
+key ENTER
+input 6
+key ENTER
+input 1
+key B
+expect 313.44
+key RS

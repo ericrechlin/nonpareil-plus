@@ -1,0 +1,22 @@
+# Civil I PDF41 example1: area and new deflection.
+eng 3
+input 50000
+key D
+input 0.001
+key B
+input 10
+key C
+# 2.068e11 using exact mantissa multiplication through physical keys.
+input 2068
+key ENTER
+input 100000000
+key MUL
+key E
+key A
+expect 2.418-03
+input 0.05
+key ENTER
+key MUL
+key A
+key B
+expect 967.1-06

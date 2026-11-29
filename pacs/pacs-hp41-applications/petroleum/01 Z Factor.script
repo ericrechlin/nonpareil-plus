@@ -1,0 +1,22 @@
+model: 41cv
+module: PETROLEUM.MOD
+source: HP-41C Petroleum Fluids Pac manual (00041-90288 Rev. C), Z Factor, pages 26-29 (PDF pages 28-31), examples 1 and 2
+xeq: SIZE
+keys: 000
+keys: XEQ ALPHA Z ALPHA        => SIZE>=18.0000
+xeq: SIZE
+keys: 018
+keys: R/S                      => Tc=?
+keys: 383 ALPHA                => R
+keys: R/S                      => Pc=?
+keys: 45.4 ALPHA               => PSI
+keys: A T M R/S                  => T=?
+keys: 150 ALPHA                => F
+keys: C R/S                    => P=?
+keys: 6340 R/S                => Z=1.1248
+keys: 1.5 ENTER 5
+keys: XEQ ALPHA C Z ALPHA      => 0.8110
+keys: R↓                       => 1.5000
+keys: R↓                       => 0.0000
+keys: R↓                       => 0.0000
+keys: shift .              => 5.0000

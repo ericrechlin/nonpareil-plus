@@ -1,0 +1,17 @@
+model: 41cv
+module: GAMES.MOD
+source: HP-41C Games Pac manual, page 41 (PDF page 45), example
+# The ROLLING / dice / YOU WIN / POINT= lines are shown for about a second each and
+# are not checked; the steady display after each key is. C shows the winnings, then
+# the program returns to PLACE BET after a pause (wait: 4).
+xeq: SIZE
+keys: 006
+xeq: CRAPS                     => SEED ?
+keys: 23 CHS R/S               => PLACE BET
+keys: 10 R/S                   => ROLL
+keys: A                        => PLACE BET
+keys: C                        => $10.00
+wait: 4
+keys: 5 R/S                    => ROLL
+keys: A                        => ROLL
+keys: A                        => PLACE BET

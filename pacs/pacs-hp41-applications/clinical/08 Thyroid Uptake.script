@@ -1,0 +1,47 @@
+model: 41cv
+module: CLINICAL.MOD
+source: HP-41C Clinical Lab and Nuclear Medicine Pac manual, Thyroid Uptake, pages 38-39 (PDF pages 42-43), examples 1 and 2
+# The display shows the not-equal sign as '?'; long prompts show as their last
+# 12 characters (PTNT PRERAD? fits). Printer-only lines in parentheses are not shown. In ALPHA mode a
+# digit is keyed with shift (the manual's "I shift 1 shift 3 shift 1").
+xeq: SIZE
+keys: 015
+xeq: THY                       => PTNT?=?
+keys: 10183 R/S                => PTNT PRERAD?
+keys: Y R/S                    => ISOTOPE?
+keys: I shift 1 shift 3 shift 1 R/S => I131=193.20
+keys: R/S                      => A0=?
+keys: 1 R/S                    => T=?
+keys: 0.24 R/S                 => A=0.92
+keys: R/S                      => STD CPM=?
+keys: 1500 R/S                 => STD BCK=?
+keys: 200 R/S                  => D CTS=1,300.00
+keys: R/S                      => PTNT CPM=?
+keys: 350 R/S                  => PTNT BCK=?
+keys: 100 R/S                  => NT CTS=250.00
+keys: R/S                      => %UPTAKE=19.23
+keys: R/S                      => REDOSE CTS=?
+keys: 75 R/S                   => EDOSE BCK=?
+keys: 25 R/S                   => %UPTAKE=15.70
+# Example 2
+keys: XEQ ALPHA T H Y ALPHA    => PTNT?=?
+keys: 10174 R/S                => PTNT PRERAD?
+keys: N R/S                    => STD CPM=?
+keys: 11500 R/S                => STD BCK=?
+keys: 1000 R/S                 => CTS=10,500.00
+keys: R/S                      => PTNT CPM=?
+keys: 2650 R/S                 => PTNT BCK=?
+keys: 500 R/S                  => T CTS=2,150.00
+keys: R/S                      => %UPTAKE=20.48
+keys: C                        => STD PRECTS=?
+keys: 14500 R/S                => OSE PRECTS=?
+keys: 12500 R/S                => %UPTAKE=23.75
+keys: shift E                  => TNT?=10,174.00
+keys: R/S                      => YROID UPTAKE
+keys: R/S                      => CPM=11,500.00
+keys: R/S                      => BCK=1,000.00
+keys: R/S                      => T CPM=2,650.00
+keys: R/S                      => T BCK=500.00
+# The manual's ACTIV DIFF CORR is a brief message shown before %UPTAKE=23.75 on the same
+# R/S (6 R/S after the E key, 8 displays), so only %UPTAKE is checked.
+keys: R/S                      => %UPTAKE=23.75

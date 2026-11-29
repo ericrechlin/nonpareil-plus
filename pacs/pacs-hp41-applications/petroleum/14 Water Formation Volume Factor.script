@@ -1,0 +1,19 @@
+model: 41cv
+module: PETROLEUM.MOD
+source: HP-41C Petroleum Fluids Pac manual (00041-90288 Rev. C), Water Formation Volume Factor, pages 98-101 (PDF pages 100-103), examples 1 and 2
+xeq: SIZE
+keys: 020
+xeq: BW
+keys: Y R/S                    => %NACL=?
+keys: 0 R/S                    => T=?
+keys: 100 R/S                  => P=?
+keys: 5000 R/S                 => BW=0.9990
+xeq: BW                        => RSW>0? Y/N:Y
+keys: N R/S                    => %NACL=?
+keys: R/S                      => PPM=?
+keys: R/S                      => T=?
+keys: R/S                      => P=?
+keys: R/S                      => BW=0.9910
+xeq: T                         => T=?
+keys: 200 R/S                  => 200.0000
+xeq: CBW                       => 1.0210

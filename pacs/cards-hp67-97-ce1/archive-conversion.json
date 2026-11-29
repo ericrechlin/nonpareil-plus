@@ -1,0 +1,275 @@
+{
+  "archive": "ce.zip",
+  "url": "https://www.teenix.org/HP-67CE.zip",
+  "sha256": "3590b6d422f307ff55827801ca36a849b9df69f9ba4bb90c2820cb98b7341ad5",
+  "archive_side_count": 35,
+  "sides": [
+    {
+      "member": "CE1-01A_1 Vector Statics.hpp",
+      "member_sha256": "1a79e0420aaaec3820e92eb578704b4a2adb489f8eda2816b8e91b68d0746ff0",
+      "source_title": "CE1-01A_1 Vector Statics",
+      "file": "CE1-01A.xml",
+      "xml_sha256": "b468ba6aba36967d19c724e072589f93339eaf130de4d8e8fcbb85745f10935b"
+    },
+    {
+      "member": "CE1-01A_2 Vector Statics.hpp",
+      "member_sha256": "3ae4d0cffb25d36aded95de9f01d11d6db3a870a19cd2097f378a64740b43edb",
+      "source_title": "CE1-01A Vector Statics",
+      "file": "CE1-01A-2.xml",
+      "xml_sha256": "f036afadf7163be93f9f2701ce35f52562f44237dcb9cad2daab01a26ee1cd2a"
+    },
+    {
+      "member": "CE1-02A1_1 Section Properties - Input.hpp",
+      "member_sha256": "b3d0e5bbce2b5cb28458cfc89414b98f468aa9ba9037e1f383517c3456c76ac2",
+      "source_title": "CE1-02A1 Section Properties - Input",
+      "file": "CE1-02A1.xml",
+      "xml_sha256": "d559b5e632ee0b5b6c76087450364f1217093fdda432b497b57fd6ddb881447e"
+    },
+    {
+      "member": "CE1-02A1_2 Section Properties - Input.hpp",
+      "member_sha256": "766cb80dcbc58bf2cf736f514265d032619ed33478f11d96b8c1fbe84670a74c",
+      "source_title": "CE1-02A1 Section Properties - Input",
+      "file": "CE1-02A1-2.xml",
+      "xml_sha256": "a9bee1c72d4fbfd0f2b1ae9edcacfcff3b184b0e7653aff773c530f6e97ce826"
+    },
+    {
+      "member": "CE1-02B2_1 Section Properties - Output.hpp",
+      "member_sha256": "01bf8bf0372acc6cfebba81e392fbcdd922ef5303523e17d9586909ba6708e04",
+      "source_title": "CE1-02B2 Section Properties - Output",
+      "file": "CE1-02B2.xml",
+      "xml_sha256": "e2de34af6de64c48be9a798e4a23c77e9fca3a1f8745ced0749029e499533588"
+    },
+    {
+      "member": "CE1-02B2_2 Section Properties - Output.hpp",
+      "member_sha256": "f4ed429c21212352d03e4b78539d00a8d192fd9f68f86187fbdb72e617b6e162",
+      "source_title": "CE1-02B2 Section Properties - Output",
+      "file": "CE1-02B2-2.xml",
+      "xml_sha256": "b4a768353e2e36ee1e4da11f3495435cbf150382f78c4c9ab203155c0331c408"
+    },
+    {
+      "member": "CE1-05A_1 Bending or Torsional Stress.hpp",
+      "member_sha256": "51743e1a5f74a22ef05bdc950586e5aa5f619aa11e9268af779938f8d61859c3",
+      "source_title": "CE1-05A Bending or Torsional Stress",
+      "file": "CE1-05A.xml",
+      "xml_sha256": "7aa886d188576d98ef21fce011a835d8352dd9db4672b3cf612565c42591583a"
+    },
+    {
+      "member": "CE1-06A_1 Linear or Angular Deformation.hpp",
+      "member_sha256": "7f31e60e945119c7c9b6bbb406d45ef320e4077ca7474310b199aac540228afe",
+      "source_title": "CD1-06A Linear or Angular Deformation",
+      "file": "CE1-06A.xml",
+      "xml_sha256": "69516711e2bbbecb68dbe4a8e73e58d93702e686d091c67c8a66d2bb13c9f447"
+    },
+    {
+      "member": "CE1-07A_1 Cantilever Beams.hpp",
+      "member_sha256": "0dfa25236ba3e2eee95c0b862ce57f41d6dc8f482ab207c7e3b58675a5deb2aa",
+      "source_title": "CE1-07A Cantilever Beams",
+      "file": "CE1-07A.xml",
+      "xml_sha256": "318bf0a2d84e06ffed6b8299c9254ed4e81ce78600e3802c893d83a562abe9ff"
+    },
+    {
+      "member": "CE1-07A_2 Cantilever Beams.hpp",
+      "member_sha256": "cafc6996169d8fa55e9f380936be10e45aed3bdcc1a2bae3e9f33c30561ea1f9",
+      "source_title": "CE1-07A Cantilever Beams",
+      "file": "CE1-07A-2.xml",
+      "xml_sha256": "deec74f2e8d18e12b4b40493abdb2722bbf45ba4b79fbe206be6227281fc7a53"
+    },
+    {
+      "member": "CE1-09A_1 Simply Supported Beams.hpp",
+      "member_sha256": "ae2d7e3e0223ca29a08a28667aecfcb1232e34098fa331687d93c455f1aa24ec",
+      "source_title": "CE1-09A Simply Supported Beams",
+      "file": "CE1-09A.xml",
+      "xml_sha256": "a6f5d56bc4fe66819368239406400da48b7a69d18cfe09ad1def2e80e6bd9767"
+    },
+    {
+      "member": "CE1-09A_2 Simply Supported Beams.hpp",
+      "member_sha256": "2be49490b3c6803c1e0b9f540925592962a2757fe0a0172c55f16933edcfc457",
+      "source_title": "CE1-09A Simply Supported Beams",
+      "file": "CE1-09A-2.xml",
+      "xml_sha256": "6f08f284b421b7f8a963c703607f3f52043e5877bb8d4c2be16103972de084cd"
+    },
+    {
+      "member": "CE1-11A_1 Beams Fixed at Both Ends.hpp",
+      "member_sha256": "f0dd85513a57e6ea7b1078a10347ea146eda79ed173836e9307d078739a7b983",
+      "source_title": "CE1-11A Beams Fixed at Both Ends",
+      "file": "CE1-11A.xml",
+      "xml_sha256": "ef9cea7df215e3aff0a0a3f93efec9ad923cc6c623d0a9b788ef4b8305c0b704"
+    },
+    {
+      "member": "CE1-11A_2 Beams Fixed at Both Ends.hpp",
+      "member_sha256": "9754ec78fd561b44a8e08952817aa1d0f7062bc6acdbc0bd6aa1c4769d876e26",
+      "source_title": "CE1-11A Beams Fixed at Both Ends",
+      "file": "CE1-11A-2.xml",
+      "xml_sha256": "12b22ed4cb537fbae9a8fdcfcd5e96912dc6c5bf1492f12e5218d3a265ed2c86"
+    },
+    {
+      "member": "CE1-13A_1 Propped Cantilever Beams.hpp",
+      "member_sha256": "29a47ae149cff96ba7e29ed893707ad05ea88e5ec9ec8b9c6fdcb659120aff7b",
+      "source_title": "CE1-13A Propped Cantilever Beams",
+      "file": "CE1-13A.xml",
+      "xml_sha256": "c721c68700e5d35555d24f00df51cbc18fe3de3ce927991a5676b30cdd011468"
+    },
+    {
+      "member": "CE1-13A_2 Propped Cantilever Beams.hpp",
+      "member_sha256": "49acdafcbca978579e0fbd9013d38b9ed9c0b2b42cc5ba3752eca2beda641c4e",
+      "source_title": "CE1-13A Propped Cantilever Beams",
+      "file": "CE1-13A-2.xml",
+      "xml_sha256": "d95a421db73dd88e7843fff80f622bf08ed3b39d6535d962cb4e044925cc6bf2"
+    },
+    {
+      "member": "CE1-03A_1 Properties of Special Sections.hpp",
+      "member_sha256": "d6f022d95af7de9fd8b052f9cb28c55277ec4af45033111e67335071dd2e646c",
+      "source_title": "CE1-03A Properties of Special Sections",
+      "file": "CE1-03A.xml",
+      "xml_sha256": "0a096739a29b28d327d40fcf70cb659d36b317d32bb50e086b01345392f0c1dc"
+    },
+    {
+      "member": "CE1-03A_2 Properties of Special Sections.hpp",
+      "member_sha256": "cb0ed2b88df8e8aea2c9cf26b88cff6c3b292391674738792e22ecb32725e413",
+      "source_title": "CE1-03A Properties of Special Sections",
+      "file": "CE1-03A-2.xml",
+      "xml_sha256": "d2ca33bd0c475c880123f8df13ca38f2ba053ae5eab3858f7eef9ee14665b4aa"
+    },
+    {
+      "member": "CE1-04B_1 Stress on an Element.hpp",
+      "member_sha256": "14c05cf5e97b76b44fa391e28a570316a28c19f209f5cd5f693844da980325eb",
+      "source_title": "CE1-04B Stress on an Element",
+      "file": "CE1-04B.xml",
+      "xml_sha256": "d7b6942c500efab0e1dffdff44431f7abca857c47c178f2bd355450b3cc95062"
+    },
+    {
+      "member": "CE1-04B_2 Stress on an Element.hpp",
+      "member_sha256": "b20d2e39b3cea141b91ad63b61ebc9736acba90838d2e23de062bf850b6cc0cb",
+      "source_title": "CE1-04B Stress on an Element",
+      "file": "CE1-04B-2.xml",
+      "xml_sha256": "741a1549a459fece6e3edb2eb4321c584dead223690618915fcee1297ce43474"
+    },
+    {
+      "member": "CE1-08A_1 Cantilever Beams - Trapezoidal Load.hpp",
+      "member_sha256": "d70f7ed8341bc2e56d8133afcb425d3bac760650ab166bf7a0c58d83ba517ce6",
+      "source_title": "CE1-08A Cantilever Beams - Trapezoidal Load",
+      "file": "CE1-08A.xml",
+      "xml_sha256": "3d9a2f79fd952e691a24a4c6ac0f71de128cd6734a44454caa06c278caa8b914"
+    },
+    {
+      "member": "CE1-08A_2 Cantilever Beams - Trapezoidal Load.hpp",
+      "member_sha256": "454e3a94ac8cc86f267c339c39c06dafe81ed0158cec24aaf087ed6e98670c44",
+      "source_title": "CE1-08A Cantilever Beams - Trapezoidal Load",
+      "file": "CE1-08A-2.xml",
+      "xml_sha256": "829c65a4beafb1f0efba9f6a252936a03953fb841a927028e35e5006ddb79595"
+    },
+    {
+      "member": "CE1-10A_1 Simply Supported Beams - Trapezoidal Load.hpp",
+      "member_sha256": "c9c7d5de14e7357f58eb722adfec02c84ee981478ae08c48ab28a13d2072be8d",
+      "source_title": "CE1-10A Simply Supported Beams - Trapezoidal Load",
+      "file": "CE1-10A.xml",
+      "xml_sha256": "28d3683c555a586251c777227f6ea130603e3caed816cb32917219870c908727"
+    },
+    {
+      "member": "CE1-10A_2 Simply Supported Beams - Trapezoidal Load.hpp",
+      "member_sha256": "7d3576ab9255a9f0f9ecbae04cef1d12c68b205b98f1069126857426c94ebc8d",
+      "source_title": "CE1-10A Simply Supported Beams - Trapezoidal Load",
+      "file": "CE1-10A-2.xml",
+      "xml_sha256": "8419cf423727029ce1c124fe1f37d6513b3325d9ce2a4e580a63dd01241d9f2d"
+    },
+    {
+      "member": "CE1-12A_1 Beams Fixed at Both Ends - Trapezoidal Loads.hpp",
+      "member_sha256": "a90c5bdae81d2dfe27d81dd0ebf5807b370196166882f0dcab18b94c412d9a6b",
+      "source_title": "CE1-12A Beams Fixed at Both Ends - Trapezoidal Loads",
+      "file": "CE1-12A.xml",
+      "xml_sha256": "f8fdfc2472ed130800790d0f16eafa64f6587c47f3d021bd2034e6be9f99d4d9"
+    },
+    {
+      "member": "CE1-12A_2 Beams Fixed at Both Ends - Trapezoidal Loads.hpp",
+      "member_sha256": "cab9d41f030a96bf8d3b932a435c5b7101feedfc2f79e3ec832bb770cadf4f42",
+      "source_title": "CE1-12A Beams Fixed at Both Ends - Trapezoidal Loads",
+      "file": "CE1-12A-2.xml",
+      "xml_sha256": "c6e2721ab9fdf3db8217563ae69674f19adaf66752a37949e20c1bed8c32b260"
+    },
+    {
+      "member": "CE1-14A_1 Propped Cantilever Beams - Trapezoidal Load.hpp",
+      "member_sha256": "9bf8c814a07e9dc5c51c2204695ce018175dc41fa757b3a49c2de4e701aa704f",
+      "source_title": "CE1-14A Propped Cantilever Beams - Trapezoidal Load",
+      "file": "CE1-14A.xml",
+      "xml_sha256": "7602b53f853c6df50b3fa3e11d6c1b85d5072656ff29614dfc5d3f7bed764d18"
+    },
+    {
+      "member": "CE1-14A_2 Propped Cantilever Beams - Trapezoidal Load.hpp",
+      "member_sha256": "45f64097e5d668cb79071a743fbc3cb8262f5eeac915a7c55672148179e78d11",
+      "source_title": "CE1-14A Propped Cantilever Beams - Trapezoidal Load",
+      "file": "CE1-14A-2.xml",
+      "xml_sha256": "ab3263233d4b92cc7b737a14de1843222f5167acd898122f306c19bf57d6940a"
+    },
+    {
+      "member": "CE1-15A_1 Six-span Continuous Beams.hpp",
+      "member_sha256": "f46d91c15997deaf7d565211639c6f1c83f97f59f328eb90da80a998d8b65b7c",
+      "source_title": "CE1-15A Six-span Continuous Beams",
+      "file": "CE1-15A.xml",
+      "xml_sha256": "8decf1642a1bd81e56ee01532bb1721ffd91f73b41f7f599355c21a6a7e7e54e"
+    },
+    {
+      "member": "CE1-15A_2 Six-span Continuous Beams.hpp",
+      "member_sha256": "1aa8c755efd81760eb6fa07bd071febfab76f1258319673fe0495cba343180a9",
+      "source_title": "CE1-15A Six-span Continuous Beams",
+      "file": "CE1-15A-2.xml",
+      "xml_sha256": "f55ab0b96ded95838d3a68a5be4092f232fdfe5a77287a1f6c12c65f2be532c0"
+    },
+    {
+      "member": "CE1-16A_1 Steel Column Formula.hpp",
+      "member_sha256": "6422cd282576a6c888698947d8ee86feca39c706f21930f7e404b717f44374b0",
+      "source_title": "CE1-16A Steel Column Formula",
+      "file": "CE1-16A.xml",
+      "xml_sha256": "190d50ad5e9590a8538ce17f0015910278bfb3da4d287aad0fcf664126a1db8e"
+    },
+    {
+      "member": "CE1-16A_2 Steel Column Formula.hpp",
+      "member_sha256": "53845812d5dfea1bbb00dddcd1b168d5fac9b2b4b3201e5c9bf7137053120520",
+      "source_title": "CE1-16A Steel Column Formula",
+      "file": "CE1-16A-2.xml",
+      "xml_sha256": "a4714711e3686f66b19564442b2ae5c9cb13061e32c18c82672a3de0c33a9560"
+    },
+    {
+      "member": "CE1-18A_1 Bolt Torque.hpp",
+      "member_sha256": "b6e8fea8e0e4bcb5f50ba6a7f779f01bbf61666484caa585545636a012f73a64",
+      "source_title": "CE1-18A Bolt Torque",
+      "file": "CE1-18A.xml",
+      "xml_sha256": "38e5220d836a96c7939b7bbb760e589034b4f3c663370857fc4009a6d001f35d"
+    }
+  ],
+  "manual_sides": [
+    {
+      "file": "CE1-17-manual.xml",
+      "xml_sha256": "0dabbb8aff518358527061f9e75b6b07eee8d7e889b88d852c6fe0ebcd81de2e",
+      "origin": "HP97-ROM-key-entry/write",
+      "manual_pdf_pages": [
+        138,
+        139
+      ]
+    },
+    {
+      "file": "CE1-17-manual-2.xml",
+      "xml_sha256": "496bb0c08c124e12f3a7325f31b9e5e2e4b7c0e5472ebee91138bcc0b1abe5e6",
+      "origin": "HP97-ROM-key-entry/write",
+      "manual_pdf_pages": [
+        138,
+        139
+      ]
+    }
+  ],
+  "excluded_archive_members": [
+    {
+      "member": "CE1-17B_1 Reinforced Concrete Beams.hpp",
+      "member_sha256": "f5a777c67bfd066b1546785d8de500a48309ddb08904fbcc9a9217aa60dfd758",
+      "source_title": "CE1-17B Reinforced Concrete Beams",
+      "file": "CE1-17B.xml",
+      "xml_sha256": "771528bdae0ed489eaf852f479e514c865a02fe592c701a90ca0461e3c4fe117"
+    },
+    {
+      "member": "CE1-17B_2 Reinforced Concrete Beams.hpp",
+      "member_sha256": "78e389604cce1d37461b1806b766cd340efce0e2e5f6fbb3aa9c907c645532cc",
+      "source_title": "CE1-17B Reinforced Concrete Beams",
+      "file": "CE1-17B-2.xml",
+      "xml_sha256": "c5cf669a8a4ca4280940114016c1ef5979e6af9449d0f0ca49617b7e801d94ef"
+    }
+  ]
+}
