@@ -3,7 +3,7 @@
 <!-- $Id$ -->
 <!-- Copyright 2008 Eric Smith <eric@brouhaha.com> -->
 
-<!ELEMENT magcard (word*)>
+<!ELEMENT magcard (word*, card-slot?)>
 <!ATTLIST magcard
           version       CDATA #REQUIRED
           word-size     CDATA #REQUIRED
@@ -13,3 +13,21 @@
           license       CDATA #IMPLIED>
 
 <!ELEMENT word (#PCDATA)>
+
+<!-- Lettering and physical write-protect perforations of an inserted card. -->
+<!ELEMENT card-slot EMPTY>
+<!ATTLIST card-slot
+          model    (65|67|97) #REQUIRED
+          pac      CDATA #REQUIRED
+          id       CDATA #REQUIRED
+          file     CDATA #REQUIRED
+          name     CDATA #REQUIRED
+          side     (1|2) #REQUIRED
+          clipped  (0|1|2|3) #REQUIRED
+          labelled (0|1) #REQUIRED
+          title    CDATA #REQUIRED
+          A        CDATA #REQUIRED
+          B        CDATA #REQUIRED
+          C        CDATA #REQUIRED
+          D        CDATA #REQUIRED
+          E        CDATA #REQUIRED>
