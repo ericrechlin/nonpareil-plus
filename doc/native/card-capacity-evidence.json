@@ -1,0 +1,241 @@
+{
+  "base": "ff06f34f1ef48dabb37fb6552a7cf67365ef7676",
+  "dependency": {
+    "upstream": "a3df0e3",
+    "local": "78b411a"
+  },
+  "policy": {
+    "cards_per_library": 512,
+    "collections": 64,
+    "total_cards": 8192,
+    "library_bytes": 16777216,
+    "aggregate_web_bytes": 134217728,
+    "file_bytes": 1048576,
+    "files_per_library": 1024
+  },
+  "evidence": {
+    "real_catalog": {
+      "collections": 17,
+      "cards": 480,
+      "statistics_included": true,
+      "newer_games_cards_not_included": true
+    },
+    "browser": [
+      {
+        "check": "Actual WASM exports authoritative limits and error function",
+        "errorExport": "function"
+      },
+      {
+        "check": "All real packaged collections including Statistics visible",
+        "collections": [
+          "cards-hp65-aviation",
+          "cards-hp65-ee1",
+          "cards-hp65-ee1",
+          "cards-hp65-ee1",
+          "cards-hp65-math1",
+          "cards-hp65-math2",
+          "cards-hp67-97-business",
+          "cards-hp67-97-clinical",
+          "cards-hp67-97-games",
+          "cards-hp67-97-math",
+          "cards-hp67-97-standard",
+          "cards-hp67-standard-manual",
+          "cards-hp97-standard-manual",
+          "cards-hp67-97-ce1",
+          "cards-hp67-97-ee1",
+          "cards-hp67-97-me1",
+          "cards-hp67-97-stat1"
+        ],
+        "cards": 480
+      },
+      {
+        "check": "Existing real STD08A numeric regression",
+        "input": "212 F -> Kelvin",
+        "display": "373.15"
+      },
+      {
+        "check": "513-card library rejected without losing prior handles/files/draft",
+        "status": "Import rejected: Invalid card manifest (maximum 512 cards per library)."
+      },
+      {
+        "check": "Real ZIP import with 513 entries accepts 512 metadata cards; aggregate exceeds 512",
+        "cards": 992,
+        "unchangedSTD08Asha256": "214e32ac70c5af1ec25321500ff6a9e41f7382ff4878bb2ca92a0a08e3b34843"
+      },
+      {
+        "check": "Real IndexedDB reload restores all collections and cards",
+        "state": {
+          "libraries": 18,
+          "cards": 992,
+          "handles": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "checksums": [
+            3805581632,
+            3198888843,
+            1538776004,
+            2211271324,
+            1517640220,
+            3234622801,
+            1522227658,
+            2061740628,
+            4140289581,
+            1392289651,
+            2842141494,
+            4083480653,
+            2525170841,
+            638585879,
+            1475843408,
+            4062151496,
+            3102520085,
+            645356887
+          ],
+          "nativeLabels": [
+            "* FUEL\nTAS",
+            "WIND\nv",
+            "C \u2192 HDG\n\u2192 GS",
+            "LEG \u2192 t\n\u2192 TTLt",
+            "\u2192 LEG\nFUEL"
+          ],
+          "sizes": [
+            42913,
+            2997,
+            14188,
+            86080,
+            55506,
+            16575,
+            56505,
+            8860,
+            12688,
+            54935,
+            36833,
+            30468,
+            30467,
+            50649,
+            54613,
+            73643,
+            68937,
+            762587
+          ],
+          "dirs": [
+            ".",
+            "..",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18"
+          ],
+          "draft": "* FUEL\nTAS",
+          "selected": "1:0"
+        }
+      },
+      {
+        "check": "Real IndexedDB over-capacity restore leaves live state and saved snapshot intact",
+        "status": "Saved cards not restored: Session limit: 64 collections. Existing libraries and saved snapshot preserved.",
+        "savedCollections": 65
+      },
+      {
+        "check": "Real IndexedDB late-invalid-member rollback preserves existing state",
+        "status": "Saved cards not restored: Invalid card manifest (maximum 512 cards per library). Existing libraries and saved snapshot preserved."
+      },
+      {
+        "check": "Real MEMFS write failure preserves staged manifest/native labels/draft/IndexedDB",
+        "ok": false,
+        "snapshotPreserved": true,
+        "status": "Unknown file open mode: wx"
+      },
+      {
+        "check": "Real MEMFS rename failure preserves staged manifest/native labels/draft/IndexedDB",
+        "ok": false,
+        "snapshotPreserved": true,
+        "status": "Unknown file open mode: wx"
+      },
+      {
+        "check": "Real WASM import thrown-refresh rollback preserves handles/files/native labels/draft",
+        "status": "Injected refresh failure"
+      }
+    ],
+    "js_double_checks": 25,
+    "packaging_boundary_tests": 6,
+    "existing_packaging_tests": 8,
+    "native_ctest": {
+      "passed": 2
+    },
+    "sanitizers": {
+      "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1",
+      "result": "PASS native parser, bridge admission, discovery with POSIX shims and existing card-library unit test"
+    },
+    "windows": "MinGW compile and POSIX shim execution only; no Windows runtime, GUI, clipboard or device access"
+  },
+  "source_sha256": {
+    "native/card_catalog_limits.h": "0be8afae41f5ce40046e1d2c76b90ea66540191b6d382a21433aa369e47a1169",
+    "native/web.c": "ad2557b62aae8bc8c362848807a705e1b25a4d84e3d1c8642d60d414e29d5204",
+    "native/win32_cards.h": "696e31c78442e174686371babcc83fdb7ea32b5f6c36e415d4de429696fb637a",
+    "web/app.js": "ee9ebd3ed4806e5098951769e0075d55cf496d54735ecbcceaaa53f4bc817c13",
+    "tools/card_pac_assets.py": "3aa32461d7155e4866898bf7ceb2a00d7dba99dcbb6e44b077f9b3576340b9ee",
+    "tests/card_catalog_capacity.c": "092b42724c8fb26373a9b8cb42091d0f0864aa120a5a9f5e9e710052212a5863",
+    "tests/win32_card_capacity_portable.c": "50fed2177f8db10432bb23382640ac83269608c3371eac3c2e19f14508f53a22",
+    "tests/run_card_catalog_capacity.py": "4deab4adf5bed895672f83b60c5806e038671e860da8d943f4e43a8c3a27cfce",
+    "tests/card_capacity_web.cjs": "c374b2a612b8172ef971bf303e80e32eed34da7debb03183028faead7814aa4d",
+    "tests/test_card_catalog_packaging.py": "0abcc8ee1d67fb104eaf6e3b030d5f5b9953b7caaaa3e1b1f7ad262b04ec87f0",
+    "tests/win32_card_discovery.c": "3d2ef427f4411b8bee9d0e986478043b8c5a2f99a0240afb56f11f592eeed087",
+    "tools/test_web_card_capacity.py": "215f9d351bfd4a24b97ebc66bfd3790268bd0b672fa4e11099bd6aafed7a6429"
+  },
+  "artifact_sha256": {
+    "build/wasm/app.js": "ee9ebd3ed4806e5098951769e0075d55cf496d54735ecbcceaaa53f4bc817c13",
+    "build/wasm/nonpareil_js.js": "f22834fe5cc6d53ff0eedfb82c15a8c60037386faae101371798efb0ad595de7",
+    "build/wasm/nonpareil_js.wasm": "bfad3826c2582148c47f42d4323401f1071e93fe901958f5d4f932bc493376a2",
+    "build/wasm/calculators/models.json": "118045696cf67daf277921002e83487dd45397bb6bf35287ffd8a0fd27cc1acb",
+    "build/win64/np-win32-card-discovery-test.exe": "6a226c3a5740114a6e4a0bc9caba8a18cf6d420cdb35ba9e53b42bf2b8752f61"
+  },
+  "logs": {
+    "/tmp/np-card-capacity-native-final.log": "a95fb4606fc596916073280341c713d95445a05c0817d9298dd4634df16e672c",
+    "/tmp/np-card-capacity-asan-final.log": "a95fb4606fc596916073280341c713d95445a05c0817d9298dd4634df16e672c",
+    "/tmp/np-card-capacity-js-final.log": "79d0312e2b83ce9268aa098d0d425b69db43eafebd63bce6884e30be016f086c",
+    "/tmp/np-card-capacity-boundaries-final.log": "70b9ed04403c8dd70ba049286b3b3b17b473a4795ef5bba0545da6754c018072",
+    "/tmp/np-card-capacity-packaging-final.log": "c81ad63d6f3a7195479fd8af71c87ab50585038b57e98db8d6d8df8bbda869b4",
+    "/tmp/np-card-capacity-ctest-final.log": "efc8069315f6fbc865d93b0941f9224d1e696827d35f4238e20d9afcdd8ec7b0",
+    "/tmp/np-card-capacity-unit-asan.log": "6d51f13a8cfd39adfa45700344725e140b3d0630c9ecfc76a96323a6e270fef9",
+    "/tmp/np-card-capacity-browser-final-pin.log": "3c1531fc60159cdd4baa439f7a64f303d345d796122cc312a420895634dbd82b",
+    "/tmp/np-card-capacity-mingw-build.log": "dbf8795f01a5a36a655477c2658b93c1bb99fd0cb6e2d86f628d54455b70bbac",
+    "/tmp/np-card-capacity-wasm-final-build.log": "208144aa7487b3dec21684fa98e9689db5976e72a25bd3429830aa8a4ecb8ecc"
+  },
+  "negative_controls": {
+    "pre_dependency_native": "/tmp/np-card-capacity-native-debug.log",
+    "pre_dependency_browser": "/tmp/np-card-capacity-browser-debug.log",
+    "initial_owned_server_stdout_stall": "/tmp/np-card-capacity-browser.log",
+    "old_manifest_partial_write_reproducer": "/tmp/np-capacity-label-repro.cjs"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "pac": "HP-65 Electrical Engineering Pac1 additions",
+  "new_numbered_program_count": 9,
+  "new_official_side_count": 9,
+  "alternative_card_count": 1,
+  "manifest_side_count": 10,
+  "programs": [
+    {
+      "number": 18,
+      "title": "Skin Effect and Coil Q",
+      "card_files": [
+        "EE1-18A-corrected.prog"
+      ],
+      "role": "manual-corrected alternative; not an additional numbered program",
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "number": 27,
+      "title": "Integrated Circuit Current Source",
+      "card_files": [
+        "EE1-27A.prog"
+      ],
+      "role": "new numbered program",
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "number": 28,
+      "title": "Transistor Bias",
+      "card_files": [
+        "EE1-28A.prog"
+      ],
+      "role": "new numbered program",
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "number": 29,
+      "title": "JFET Bias and Transconductance",
+      "card_files": [
+        "EE1-29A.prog"
+      ],
+      "role": "new numbered program",
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "number": 30,
+      "title": "Phase-Locked Loop",
+      "card_files": [
+        "EE1-30A.prog"
+      ],
+      "role": "new numbered program",
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "number": 31,
+      "title": "Fourier Series",
+      "card_files": [
+        "EE1-31A.prog"
+      ],
+      "role": "new numbered program",
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "number": 32,
+      "title": "Decibel Conversion",
+      "card_files": [
+        "EE1-32A.prog"
+      ],
+      "role": "new numbered program",
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "number": 33,
+      "title": "Voltage to dBm",
+      "card_files": [
+        "EE1-33A.prog"
+      ],
+      "role": "new numbered program",
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "number": 34,
+      "title": "Wire Tables Al and Annealed Cu",
+      "card_files": [
+        "EE1-34A.prog"
+      ],
+      "role": "new numbered program",
+      "status": "verified-selected-published-examples"
+    },
+    {
+      "number": 35,
+      "title": "Heat Sinks",
+      "card_files": [
+        "EE1-35A.prog"
+      ],
+      "role": "new numbered program",
+      "status": "verified-selected-published-examples"
+    }
+  ]
+}
