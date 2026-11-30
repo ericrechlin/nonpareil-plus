@@ -27,11 +27,15 @@ MA 02111, USA.
 #include <stdlib.h>
 #include <string.h>
 
+#ifndef NP_NATIVE
 #include <gdk/gdk.h>
 #include <gtk/gtk.h>
 
 #include <gsf/gsf-infile.h>
 
+#else
+typedef void GsfInfile;
+#endif
 #include <libxml/xmlwriter.h>
 #include <libxml/SAX.h>
 
@@ -329,7 +333,7 @@ static void parse_loc (sax_data_t *sdata, char **attrs)
   else
     {
       // write RAM
-      if (! sim_write_ram (sdata->sim, addr, & data))
+      if (! sim_write_snapshot_ram (sdata->sim, addr, & data))
 	fatal (3, "error writing '%014" PRIx64 "' to RAM addr %03x\n", data, addr);
     }
 }
@@ -339,7 +343,7 @@ static void parse_module (sax_data_t *sdata, char **attrs)
 {
   int i;
   bool got_port = false;
-  int32_t port;
+  int32_t port = 0;
   char *name = NULL;
   char *path = NULL;
 
@@ -361,7 +365,7 @@ static void parse_module (sax_data_t *sdata, char **attrs)
       else
 	warning ("unknown attribute '%s' in 'module' element\n", attrs [i]);
     }
-  if (! port)
+  if (! got_port || ! port)
     fatal (3, "missing 'port' attribute in 'module' element\n");
   if (! path)
     fatal (3, "missing 'path' attribute in 'module' element\n");
