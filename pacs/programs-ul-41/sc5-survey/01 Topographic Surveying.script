@@ -1,0 +1,41 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Surveying, program 01702C pages 2-3 (PDF 6-7), sample problem 1
+raw: 01 Topographic Surveying.txt
+keys: USER
+xeq: FIX
+keys: 1
+xeq: SIZE
+keys: 005
+xeq: TOPO                      => TOPO PT. EL?
+keys: 8166.8 R/S               => HI= ?
+keys: 5.85 R/S                 => HI=8,172.7
+keys: R/S                      => VERT?, %?
+keys: 95.38 R/S                => STD, TAPE?
+keys: A                        => T? C? B= ?
+keys: 9.38 ENTER
+keys: 9.00 ENTER
+keys: 8.62 R/S                 => S.D. CK=0.0
+keys: R/S                      => HD=75.3
+keys: R/S                      => EL=8,156.2
+keys: R/S                      => VERT?, %?
+keys: 88.12 R/S                => STD, TAPE?
+keys: B                        => SD= ?
+keys: 55.1 R/S                 => HD=55.1
+keys: R/S                      => ROD= ?
+keys: 0.00 R/S                 => EL=8,174.4
+# sample problem 3 (page 3): percent grades, keyed G for percent
+xeq: TOPO                      => TOPO PT. EL?
+keys: 8166.8 R/S               => HI= ?
+keys: 5.0 R/S                  => HI=8,171.8
+keys: R/S                      => VERT?, %?
+keys: .10 G                    => STD, TAPE?
+keys: B                        => SD= ?
+keys: 75 R/S                   => HD=74.6
+keys: R/S                      => ROD= ?
+keys: 5.0 R/S                  => EL=8,174.3
+keys: R/S                      => VERT?, %?
+keys: .60 CHS G                => STD, TAPE?
+keys: B                        => SD= ?
+keys: 125 R/S                  => HD=107.2
+keys: R/S                      => ROD= ?
+keys: 3.0 R/S                  => EL=8,104.5

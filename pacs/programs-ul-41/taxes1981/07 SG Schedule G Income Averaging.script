@@ -1,0 +1,23 @@
+model: 41cv
+source: HP-41 Users' Library Solutions, 1981 Taxes, Schedule G (Income Averaging), page 51 (PDF page 55), example
+# "TX", "TR" and "SG" loaded; flags 03 and 06 clear, flag 04 set (only the bottom-line values).
+xeq: SIZE
+keys: 010
+raw: 01 TX Income Tax Control Program.txt
+raw: 02 TR Federal Tax Rate Schedules.txt
+raw: 07 SG Schedule G Income Averaging.txt
+xeq: FIX
+keys: 0
+xeq: SF
+keys: 04
+keys: 38000
+xeq: TR                        => STATUS: 0.
+keys: 1 R/S                    => TAX=11,531.
+xeq: SG                        => SCHED G
+keys: R/S                      => LINE12: 0.
+keys: 25200 R/S
+wait: 30                       => GTAX=10,882.
+keys: R/S                      => LO TX=10,882.
+# KNOWN DIFFERENCE: the book prints GTAX=10,822. and LO TX=10,822 (page 51). The listing as printed gives
+# L19,20=7,028, L21=6,030, L22=998, L23=3,992, L27=11,020, 1.25%=138, so GTAX=11,020-138=10,882:
+# the printed 10,822 is most likely a transposed-digit misprint (see README).

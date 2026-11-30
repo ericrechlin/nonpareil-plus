@@ -1,0 +1,26 @@
+; model: 41cx
+; title: BEAM
+; source: HP-41 Users' Library Special Collection SC-2: Civil Engineering
+; source: https://literature.hpcalc.org/community/hp41-ul-sc2-civil.pdf
+
+; 36 Beams, typed listing (book pages 7-12 of the program, PDF pages 129-134). A typed row may be overstruck by the next one; the margin step numbers settle those rows.
+; The listing prints END (no .END.); the apostrophe before a name is the text/label quote.
+001 LBL "BEAM"
+002 CLRG
+003 8
+004 STO 07
+005 "L:"
+006 PROMPT
+007 STO 05
+008 "END:"
+009 AON
+010 PROMPT
+011 ASTO X
+012 AOFF
+013 XEQ IND X
+014 LBL 00
+015 STOP
+016 "XEQ ?"
+017 AVIEW
+018 GTO 00
+019 END

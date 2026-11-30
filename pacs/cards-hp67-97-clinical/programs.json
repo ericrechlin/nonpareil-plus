@@ -1,0 +1,790 @@
+{
+ "total_programs": 19,
+ "verified_program_count": 19,
+ "verified_side_count": 33,
+ "remaining_programs": [],
+ "programs": [
+  {
+   "number": 1,
+   "id": "CL01",
+   "title": "Beer's Law",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    112,
+    113
+   ],
+   "examples_pdf_pages": [
+    20
+   ],
+   "instruction_count": 136,
+   "card_files": [
+    "CL-01.xml",
+    "CL-01-2.xml"
+   ],
+   "card_origin": "primary-manual-ROM-written",
+   "execution_models": [
+    "67",
+    "97"
+   ],
+   "output_evidence": "HP97 actual printer glyph pixels and HP67 ordered timed displays",
+   "legacy": true
+  },
+  {
+   "number": 2,
+   "id": "CL02",
+   "title": "Protein Electrophoresis",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    114,
+    115
+   ],
+   "examples_pdf_pages": [
+    24,
+    25
+   ],
+   "instruction_count": 148,
+   "card_files": [
+    "CL-02.xml",
+    "CL-02-2.xml"
+   ],
+   "card_origin": "primary-manual-ROM-written",
+   "execution_models": [
+    "67",
+    "97"
+   ],
+   "output_evidence": "HP97 actual printer glyph pixels and HP67 ordered timed displays",
+   "legacy": true
+  },
+  {
+   "number": 3,
+   "id": "CL03",
+   "card_id": "CL1-03A",
+   "title": "LDH Isoenzymes",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    116,
+    117
+   ],
+   "examples_pdf_pages": [
+    28,
+    29
+   ],
+   "instruction_count": 114,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": [
+     0
+    ]
+   },
+   "card_files": [
+    "CL-03.xml",
+    "CL-03-2.xml"
+   ],
+   "labels": {
+    "A": "START",
+    "B": "LDH",
+    "C": "→%",
+    "c": "PTNT #",
+    "d": "P OFF?",
+    "e": "REPRINT"
+   },
+   "card_origin": "primary-manual-printed-listing-ROM-written",
+   "execution_models": [
+    "67",
+    "97"
+   ],
+   "manual_key_note": "PDF29: after C shows Error the manual presses CLX once and shows 0.00; on both ROMs the first key only clears Error (X=6.53 shown) and a second CLX gives 0.00. Root accepted; CL03.clx.examples presses CLX twice; single-CLX run kept as CL03.single-clx.negative. Blind independent re-transcription (research-cl03 holds the earlier attempt)."
+  },
+  {
+   "number": 4,
+   "id": "CL04",
+   "title": "Body Surface Area",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    118,
+    119
+   ],
+   "examples_pdf_pages": [
+    31,
+    32
+   ],
+   "instruction_count": 147,
+   "card_files": [
+    "CL-04.xml",
+    "CL-04-2.xml"
+   ],
+   "card_origin": "primary-manual-ROM-written",
+   "execution_models": [
+    "67",
+    "97"
+   ],
+   "output_evidence": "HP97 actual printer glyph pixels and HP67 ordered timed displays",
+   "legacy": true
+  },
+  {
+   "number": 5,
+   "id": "CL05",
+   "card_id": "CL1-05A",
+   "title": "Urea Clearance",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    120,
+    121
+   ],
+   "examples_pdf_pages": [
+    35,
+    36,
+    37
+   ],
+   "instruction_count": 131,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": [
+     0
+    ]
+   },
+   "card_files": [
+    "CL-05.xml",
+    "CL-05-2.xml"
+   ],
+   "labels": {
+    "a": "CLEAR",
+    "c": "PTNT #",
+    "d": "P OFF?",
+    "e": "REPRINT",
+    "A": "V↑t",
+    "B": "V̇",
+    "C": "Uurea",
+    "D": "Burea→C",
+    "E": "→% mn",
+    "b": "COR BSA?"
+   },
+   "card_origin": "primary-manual-printed-listing-ROM-written",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 6,
+   "id": "CL06",
+   "card_id": "CL1-06A",
+   "title": "Creatinine Clearance",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    122,
+    123
+   ],
+   "examples_pdf_pages": [
+    40
+   ],
+   "instruction_count": 98,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": [
+     0
+    ]
+   },
+   "card_files": [
+    "CL-06.xml"
+   ],
+   "labels": {
+    "a": "CLEAR",
+    "c": "PTNT #",
+    "d": "P OFF?",
+    "e": "REPRINT",
+    "A": "V↑t",
+    "B": "V̇",
+    "C": "Ucreat",
+    "D": "Pcreat→C",
+    "b": "COR BSA?"
+   },
+   "card_origin": "primary-manual-printed-listing-ROM-written",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 7,
+   "id": "CL07",
+   "card_id": "CL1-07A",
+   "title": "Amniotic Fluid Assay",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    124,
+    125
+   ],
+   "examples_pdf_pages": [
+    44
+   ],
+   "instruction_count": 146,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": [
+     0
+    ]
+   },
+   "card_files": [
+    "CL-07.xml",
+    "CL-07-2.xml"
+   ],
+   "labels": {
+    "a": "CLEAR",
+    "c": "PTNT #",
+    "d": "P OFF?",
+    "e": "REPRINT",
+    "A": "A365",
+    "B": "A550",
+    "C": "A450→Δ",
+    "D": "Wk→b",
+    "E": "Zone"
+   },
+   "card_origin": "primary-manual-printed-listing-ROM-written",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 8,
+   "id": "CL08",
+   "card_id": "CL1-08A",
+   "title": "Blood Acid-Base Status",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    126,
+    127
+   ],
+   "examples_pdf_pages": [
+    49
+   ],
+   "instruction_count": 186,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": [
+     0
+    ]
+   },
+   "card_files": [
+    "CL-08.xml",
+    "CL-08-2.xml"
+   ],
+   "labels": {
+    "a": "CLEAR",
+    "c": "PTNT #",
+    "d": "P OFF?",
+    "e": "REPRINT",
+    "A": "BT",
+    "B": "PCO2",
+    "C": "pH",
+    "D": "→TCO2",
+    "E": "Hgb→BE..."
+   },
+   "card_origin": "primary-manual-printed-listing-ROM-written",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 9,
+   "id": "CL09",
+   "card_id": "CL1-09A",
+   "title": "Oxygen Saturation and Content",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    128,
+    129
+   ],
+   "examples_pdf_pages": [
+    52,
+    53,
+    54,
+    55
+   ],
+   "instruction_count": 213,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": [
+     0
+    ]
+   },
+   "card_files": [
+    "CL-09.xml",
+    "CL-09-2.xml"
+   ],
+   "labels": {
+    "a": "CLEAR",
+    "c": "PTNT #",
+    "d": "P OFF?",
+    "e": "REPRINT",
+    "A": "BT",
+    "B": "PCO2",
+    "C": "pH",
+    "D": "PO2→Sat",
+    "E": "Hgb→Cont",
+    "b": "→RCL BT"
+   },
+   "card_origin": "primary-manual-printed-listing-ROM-written",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 10,
+   "id": "CL10",
+   "card_id": "CL1-10A",
+   "title": "Red Cell Indices",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    130,
+    131
+   ],
+   "examples_pdf_pages": [
+    58
+   ],
+   "instruction_count": 95,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": [
+     0
+    ]
+   },
+   "card_files": [
+    "CL-10.xml"
+   ],
+   "labels": {
+    "a": "CLEAR",
+    "c": "PTNT #",
+    "d": "P OFF?",
+    "e": "REPRINT",
+    "A": "COUNT",
+    "B": "HCT (%)",
+    "C": "Hgb→MCV",
+    "D": "→MCH",
+    "E": "→MCHC"
+   },
+   "card_origin": "primary-manual-printed-listing-ROM-written",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 11,
+   "id": "CL11",
+   "card_id": "CL1-11A",
+   "title": "Total Blood Volume",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    132,
+    133
+   ],
+   "examples_pdf_pages": [
+    62
+   ],
+   "instruction_count": 91,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": [
+     0
+    ]
+   },
+   "card_files": [
+    "CL-11.xml"
+   ],
+   "labels": {
+    "a": "CLEAR",
+    "c": "PTNT #",
+    "d": "P OFF?",
+    "e": "REPRINT",
+    "A": "BCK",
+    "B": "V INJ",
+    "C": "STD DIL",
+    "D": "STD CPM",
+    "E": "CPM→TBV"
+   },
+   "card_origin": "primary-manual-printed-listing-ROM-written",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 12,
+   "id": "CL12",
+   "card_id": "CL1-12A",
+   "title": "Schilling Test",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    134,
+    135
+   ],
+   "examples_pdf_pages": [
+    65,
+    66
+   ],
+   "instruction_count": 99,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": [
+     0
+    ]
+   },
+   "card_files": [
+    "CL-12.xml"
+   ],
+   "labels": {
+    "a": "CLEAR",
+    "c": "PTNT #",
+    "d": "P OFF?",
+    "e": "REPRINT",
+    "A": "Bck",
+    "B": "Std. dil.",
+    "C": "Std. CPM",
+    "D": "Urine Vol.",
+    "E": "CPM→%"
+   },
+   "card_origin": "primary-manual-printed-listing-ROM-written",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 13,
+   "id": "CL13",
+   "card_id": "CL1-13A",
+   "title": "Thyroid Uptake",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    136,
+    137
+   ],
+   "examples_pdf_pages": [
+    70,
+    71,
+    72
+   ],
+   "instruction_count": 125,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": [
+     0
+    ]
+   },
+   "card_files": [
+    "CL-13.xml",
+    "CL-13-2.xml"
+   ],
+   "labels": {
+    "A": "Std. CPM",
+    "B": "Std. Bck.",
+    "C": "Ptnt. CPM",
+    "D": "Ptnt. Bck.",
+    "E": "→% Up",
+    "a": "Rad C↑Bk",
+    "b": "Pre Sd↑D",
+    "c": "Ptnt #"
+   },
+   "card_origin": "primary-manual-printed-listing-ROM-written",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 14,
+   "id": "CL14",
+   "card_id": "CL1-14A",
+   "title": "Radioactive Decay Corrections",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    138,
+    139
+   ],
+   "examples_pdf_pages": [
+    72,
+    76,
+    77
+   ],
+   "instruction_count": 183,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "CL-14.xml",
+    "CL-14-2.xml"
+   ],
+   "labels": {
+    "A": "A0",
+    "B": "t (dd.hh)",
+    "C": "A",
+    "D": "Isotope #",
+    "E": "137Cs",
+    "a": "51Cr",
+    "b": "57Co",
+    "c": "99mTc",
+    "d": "125I",
+    "e": "131I"
+   },
+   "card_origin": "primary-manual-printed-listing-ROM-written",
+   "execution_models": [
+    "67",
+    "97"
+   ],
+   "reviewed_judgements": "step 131 partially inked, read as 7 (bar and diagonal match the page's 7s); step 172 printed PTN is RTN"
+  },
+  {
+   "number": 15,
+   "id": "CL15",
+   "card_id": "CL1-15A",
+   "title": "Radioimmunoassay",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    140,
+    141
+   ],
+   "examples_pdf_pages": [
+    82,
+    83,
+    84,
+    85,
+    86
+   ],
+   "instruction_count": 208,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "CL-15.xml",
+    "CL-15-2.xml"
+   ],
+   "labels": {
+    "A": "START",
+    "B": "NSB:→NSB̄",
+    "C": "B0:→B̄0",
+    "D": "STD B",
+    "E": "Conc.",
+    "a": "→r,m,b",
+    "b": "UNKN B",
+    "c": "→Conc.",
+    "d": "PRINT?",
+    "e": "PLOT?"
+   },
+   "card_origin": "primary-manual-printed-listing-ROM-written",
+   "execution_models": [
+    "67",
+    "97"
+   ],
+   "manual_note": "Remark 2 says r in RC and b in RA; the listing stores r in RA and b in RC"
+  },
+  {
+   "number": 16,
+   "id": "CL16",
+   "card_id": "CL1-16A",
+   "title": "Basic Statistics",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    142,
+    143
+   ],
+   "examples_pdf_pages": [
+    90,
+    91
+   ],
+   "instruction_count": 112,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "CL-16.xml"
+   ],
+   "labels": {
+    "A": "START",
+    "B": "xi(Σ+)",
+    "C": "fi↑xi(Σ+)",
+    "D": "→x̄,s",
+    "E": "→sx̄,CV",
+    "a": "PRINT?",
+    "b": "xk(Σ-)",
+    "c": "fk↑xk(Σ-)"
+   },
+   "card_origin": "primary-manual-printed-listing-ROM-written",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 17,
+   "id": "CL17",
+   "card_id": "CL1-17A",
+   "title": "Chi-square Evaluation and Distribution",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    144,
+    145
+   ],
+   "examples_pdf_pages": [
+    94,
+    95,
+    96,
+    97
+   ],
+   "instruction_count": 224,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "CL-17.xml",
+    "CL-17-2.xml"
+   ],
+   "labels": {
+    "A": "START",
+    "B": "Oi(Σ+)",
+    "C": "Oi↑Ei(Σ+)",
+    "D": "→χ²:E",
+    "E": "ν→Γ(ν/2)",
+    "a": "PRINT?",
+    "b": "Ok(Σ-)",
+    "c": "Ok↑Ek(Σ-)",
+    "d": "x→f(x)",
+    "e": "x→P(x)"
+   },
+   "card_origin": "primary-manual-printed-listing-ROM-written",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 18,
+   "id": "CL18",
+   "card_id": "CL1-18A",
+   "title": "t Statistics",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    146,
+    147
+   ],
+   "examples_pdf_pages": [
+    100,
+    101,
+    102,
+    103,
+    104
+   ],
+   "instruction_count": 171,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "CL-18.xml",
+    "CL-18-2.xml"
+   ],
+   "labels": {
+    "A": "START",
+    "B": "xi↑yi(Σ+)",
+    "C": "→t:df:D̄.SD",
+    "D": "xi,yi(Σ+)",
+    "E": "→t:df",
+    "a": "PRINT?",
+    "b": "xk↑yk(Σ-)",
+    "d": "xk,yk(Σ-)",
+    "e": "d"
+   },
+   "card_origin": "primary-manual-printed-listing-ROM-written",
+   "execution_models": [
+    "67",
+    "97"
+   ],
+   "chain_note": "Examples finish on the CL19 card with keyed t and df (checked in CL19)"
+  },
+  {
+   "number": 19,
+   "id": "CL19",
+   "card_id": "CL1-19A",
+   "title": "t Distribution",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    148,
+    149
+   ],
+   "examples_pdf_pages": [
+    102,
+    104,
+    107,
+    108,
+    109,
+    110
+   ],
+   "instruction_count": 223,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "CL-19.xml",
+    "CL-19-2.xml"
+   ],
+   "labels": {
+    "A": "ν",
+    "B": "x→f(x)",
+    "C": "x→P(x)",
+    "D": "x→I(x)",
+    "E": "PRINT?"
+   },
+   "card_origin": "primary-manual-printed-listing-ROM-written",
+   "execution_models": [
+    "67",
+    "97"
+   ],
+   "reviewed_judgements": "step 093 printed like LSTY read as LSTX (no LSTY instruction; same INT/LSTX/X≠Y? test at 050-052)"
+  }
+ ],
+ "pac_id": "clinical-manual",
+ "pac_name": "HP-67/97 Clinical Lab and Nuclear Medicine Pac",
+ "manual": "pacs/manuals-hp67-97/67-clinical.pdf",
+ "manual_short": "Clinical Lab and Nuclear Medicine Pac manual",
+ "manual_url": "https://literature.hpcalc.org/community/hp6797-pac-clinical-en.pdf"
+}

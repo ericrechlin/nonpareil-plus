@@ -1,0 +1,21 @@
+model: 41cx
+module: 82143a.mod
+source: HP-41 Users' Library Solutions: HVAC, book page 54 (PDF 58), parallel flow area
+raw: 08a Heat Exchangers Main Routine.txt
+raw: 08b Parallel Flow Subroutine.txt
+xeq: FIX
+keys: 4
+xeq: SIZE
+keys: 023
+# Same case as the counterflow example. The book prints only the area (AU/55) for this configuration.
+xeq: HEATX                     => TC IN=?
+keys: 50 R/S                   => TH IN=?
+keys: 168 R/S                  => MC=?
+keys: 4800 R/S                 => MH=?
+keys: 7700 R/S                 => CPC=?
+keys: 1 R/S                    => CPH=?
+keys: .42 R/S                  => E AU Q TC TH
+keys: E                        => THO=?
+keys: 117 R/S
+wait: 60                       => E AU Q TC TH
+keys: RCL 11 55 /              => 45.1494

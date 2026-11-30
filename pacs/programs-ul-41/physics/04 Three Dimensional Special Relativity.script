@@ -1,0 +1,20 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Physics, book page 24 (PDF page 28), observer moving with beta (.4, .5, .6)
+raw: 04 Three Dimensional Special Relativity.txt
+xeq: SIZE
+keys: 016
+keys: XEQ ALPHA shift 3 D ALPHA => DIMENSIONS?
+keys: 3 R/S                    => BX?
+keys: .4 R/S                   => BY?
+keys: .5 R/S                   => BZ?
+keys: .6 R/S                   => SPEED=0.8775
+keys: R/S                      => D.F.=2.0851
+keys: R/S                      => X PRIME?
+keys: 1 R/S                    => Y PRIME?
+keys: 2 R/S                    => Z PRIME?
+keys: 3 R/S                    => cT PRIME?
+keys: 4 R/S                    => cT=15.0130
+keys: R/S                      => Z=10.7102
+keys: R/S                      => Y=8.4251
+keys: R/S                      => X=6.1401
+keys: R/S                      => cdT=1.4142

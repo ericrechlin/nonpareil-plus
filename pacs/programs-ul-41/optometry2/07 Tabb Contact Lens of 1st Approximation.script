@@ -1,0 +1,19 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Optometry 2, book page 29 (PDF 35), example
+raw: 07 Tabb Contact Lens of 1st Approximation.txt
+xeq: SIZE
+keys: 012
+xeq: TABB                      => FLATTEST K?
+keys: 44 R/S                   => CORNEAL CYL.?
+keys: 1.5 R/S                  => DIA ?
+keys: .5 R/S                   => % TEAR ?
+keys: 30 R/S                   => CURVE =44.50
+keys: R/S                      => C. RAD=7.58
+keys: R/S                      => DIA=8.10
+keys: R/S                      => ZONE=6.68
+keys: R/S                      => ICR1=8.60
+keys: R/S                      => ICW1=0.20
+keys: R/S                      => ICR2=9.60
+keys: R/S                      => ICW2=0.30
+keys: R/S                      => ICR3=10.60
+keys: R/S                      => ICW3=0.20

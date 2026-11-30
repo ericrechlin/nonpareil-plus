@@ -1,0 +1,23 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Optometry 2, book page 39 (PDF 45), example
+raw: 09 Roggenkamp Specifications for Prism Ballast Front Toric or Prism Ballast Contact Lens.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 006
+xeq: LENS                      => FLATTEST K?
+keys: 44 R/S                   => CORNEAL TOR.?
+keys: 1.5 R/S                  => POWER ?
+keys: 3 CHS R/S                => CURVE=44.00
+keys: R/S                      => RAD=7.67
+keys: R/S                      => DIA=9.00
+keys: R/S                      => OZDR=7.70
+keys: R/S                      => OZDT=7.60
+keys: R/S                      => ICR=8.67
+keys: R/S                      => ICW=0.45
+keys: R/S                      => PCR=11.00
+keys: R/S                      => PCW=0.20
+keys: R/S                      => DELTA=2.00
+keys: R/S                      => CT=0.17
+keys: R/S                      => A1=105.00
+keys: R/S                      => A2=75.00

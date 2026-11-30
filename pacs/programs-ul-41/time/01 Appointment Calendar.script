@@ -1,0 +1,61 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Time, book pages 2-3 (PDF 6-7), appointments for the fourth week of January 1983
+# 605 bytes: the 41CX (it has the Time module and Extended Functions built in, so no module: line).
+raw: 01 Appointment Calendar.txt
+xeq: SIZE
+keys: 010                                      # the book assumes a SIZE below 049
+# The book: MDY mode, flags 28 and 29 set. The prompt DATE? starts from today's date; set the clock to Jan 28 1983.
+xeq: MDY
+xeq: SF
+keys: 28
+xeq: SF
+keys: 29
+keys: 1.281983
+xeq: SETDATE
+xeq: APPT                                      => APPTS?
+keys: 6 R/S                                    => SIZE>=49.
+xeq: SIZE
+keys: 049                                      => 48.
+keys: R/S                                      => DATE? 01/28
+# Entries are typed in ALPHA mode (the program turns it on): the 0 key is the space, shift 5 / shift . / shift / give 5 . /
+keys: 1.281983 R/S                             => TIME?
+keys: -5 R/S                                   => MSSG?
+keys: N I C K S 0 B I R T H D A Y 0 P R E S E N T R/S   => DATE? 01/28
+keys: R/S                                      => TIME?
+keys: 9.15 R/S                                 => MSSG?
+keys: D E N T I S T 0 A P P T R/S              => DATE? 01/28
+keys: R/S                                      => TIME?
+keys: 11.45 R/S                                => MSSG?
+keys: L U N C H 0 W I T H 0 J I M 0 B shift . R/S => DATE? 01/28
+keys: 1.291983 R/S                             => TIME?
+keys: R/S                                      => MSSG?
+keys: M A K E 0 L U N C H 0 R E S shift / N I C K R/S => DATE? 01/29
+keys: R/S                                      => TIME?
+keys: -2 R/S                                   => MSSG?
+keys: R E N E W 0 L I C E N S E R/S            => DATE? 01/29
+keys: 1.301983 R/S                             => TIME?
+keys: R/S                                      => MSSG?
+keys: N I C K 0 shift 5 0 T O D A Y R/S        => 0.00
+# [C] in USER mode: the calendar output (no printer: R/S advances). Long messages show their last 12 characters.
+keys: C                                        => FRIDAY
+keys: R/S                                      => 01/28/83
+keys: R/S                                      => 9:15:00 AM
+keys: R/S                                      => DENTIST APPT
+keys: R/S                                      => 11:45:00 AM
+keys: R/S                                      => H WITH JIM B.
+keys: R/S                                      => 5:00:00 PM
+keys: R/S                                      => HDAY PRESENT
+keys: R/S                                      => SATURDAY
+keys: R/S                                      => 01/29/83
+keys: R/S                                      => REMINDER
+keys: R/S                                      => NCH RES/NICK
+keys: R/S                                      => 2:00:00 PM
+keys: R/S                                      => ENEW LICENSE
+keys: R/S                                      => SUNDAY
+keys: R/S                                      => 01/30/83
+keys: R/S                                      => REMINDER
+keys: R/S                                      => NICK 5 TODAY
+keys: R/S                                      => -1.0000
+# The X Function/Memory version of LOAD and STORE (book page 14) has no example of its own; it is imported here, after the
+# example, so that the ROM-listing check knows it runs on this model.
+raw: 01c Appointment Calendar Load Store X Memory.txt

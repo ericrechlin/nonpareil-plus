@@ -1,0 +1,14 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Games, book page 35 (PDF page 39), example
+raw: 05 Scatter.txt
+xeq: SIZE
+keys: 022
+xeq: SCATTER                   => SEED?
+keys: .191062 R/S              => NO. OF ATOMS?
+keys: 4 R/S                    => READY
+keys: 2.0 R/S                  => 0,2
+keys: 4.0 R/S                  => 9,2
+keys: 3.3 A                    => 2 PROBES
+keys: 6.9 R/S                  => 6,9
+keys: 6.8 A                    => 8 PROBES
+keys: 0.8 R/S                  => 9,8

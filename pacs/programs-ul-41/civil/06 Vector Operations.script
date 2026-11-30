@@ -1,0 +1,16 @@
+model: 41cx
+# 41cx: the loader imports the RAW before the script runs, and the 41cv default memory holds about 310 bytes of program.
+source: HP-41 Users' Library Solutions: Civil Engineering, book page 34 (PDF page 38), example
+raw: 06 Vector Operations.txt
+xeq: SIZE
+keys: 008
+xeq: SPH                       => R?
+keys: 225 R/S                  => PHI?
+keys: 90 R/S                   => THETA?
+keys: 212 R/S                  => R?
+keys: 20 R/S                   => PHI?
+keys: 90 R/S                   => THETA?
+keys: 320 R/S
+xeq: ADD                       => R=219.64
+keys: R/S                      => PHI=90.00
+keys: R/S                      => THETA=216.97

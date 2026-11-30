@@ -1,0 +1,27 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Games, book page 47 (PDF page 51), example
+# The angle character (byte 1E) shows as ? here. The book prints the first altitude as
+# A=100000.00 M; the calculator shows the digit separators (A=100,000.00 M) like every later line.
+raw: 07 Orbital Lander.txt
+xeq: SIZE
+keys: 015
+xeq: ORBIT                     => A=100,000.00 M
+keys: R/S                      => ?=0.00
+keys: R/S                      => V=1,631.77 M/S
+keys: R/S                      => V?=0.00
+keys: R/S                      => F=2,000.00
+keys: 1000 A                   => A=99,957.06 M
+keys: R/S                      => ?=55.65
+keys: R/S                      => V=1,631.80 M/S
+keys: R/S                      => V?=0.00
+keys: R/S                      => F=2,000.00
+keys: 69 ENTER 10 * 180 ENTER 10 B => A=99,908.77 M
+keys: R/S                      => ?=55.95
+keys: R/S                      => V=941.88 M/S
+keys: R/S                      => V?=-0.59
+keys: R/S                      => F=1,310.00
+keys: 200 A                    => A=78,392.28 M
+keys: R/S                      => ?=61.89
+keys: R/S                      => V=974.77 M/S
+keys: R/S                      => V?=-12.14
+keys: R/S                      => F=1,310.00

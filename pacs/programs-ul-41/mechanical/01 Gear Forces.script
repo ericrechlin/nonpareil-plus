@@ -1,0 +1,22 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Mechanical Engineering, book page 4 (PDF page 8), examples 1 and 2
+raw: 01 Gear Forces.txt
+xeq: SIZE
+keys: 013
+xeq: GEAR                      => T?
+keys: 450000 R/S               => R?
+keys: 12 R/S                   => F=37,500.00
+keys: R/S                      => ALPHA?
+keys: 30 R/S                   => AN?
+keys: 17.5 R/S
+xeq: HEL                       => FGS=13,652.84
+keys: R/S                      => FGAX=21,650.64
+xeq: GEAR                      => T?
+keys: 745 R/S                  => R?
+keys: 1.73 R/S                 => F=430.64
+keys: R/S                      => ALPHA?
+keys: 35 R/S                   => AN?
+keys: 20 R/S
+xeq: BEV
+keys: 18 R/S                   => FBPAX=345.90
+keys: R/S                      => FBGAX=88.80

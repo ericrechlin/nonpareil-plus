@@ -1,0 +1,83 @@
+; model: 41cv
+; title: Shingle Estimate
+; source: HP-41 Users' Library Solutions: Home Construction Estimating
+; source: https://literature.hpcalc.org/community/hp41-ul-homeconst-en.pdf
+
+01 LBL "SHN"
+02 CLRG
+03 "LABOR RATE ?"
+04 PROMPT
+05 STO 00
+06 "COST/SQ. ?"
+07 PROMPT
+08 STO 02
+09 "LABOR/SQ. ?"
+10 PROMPT
+11 STO 03
+12 LBL A
+13 "AREA ?"
+14 PROMPT
+15 "RISE ?"
+16 PROMPT
+17 "SPAN ?"
+18 PROMPT
+19 2
+20 /
+21 /
+22 ATAN
+23 COS
+24 /
+25 XEQ 01
+26 ST+ 01
+27 "AREA="
+28 ARCL X
+29 PROMPT
+30 LBL B
+31 RCL 01
+32 1.1
+33 *
+34 1 E2
+35 /
+36 3
+37 1/X
+38 XEQ 00
+39 STO 04
+40 "SQRS="
+41 ARCL X
+42 PROMPT
+43 RCL 02
+44 *
+45 XEQ 01
+46 STO 05
+47 "MAT"
+48 XEQ 10
+49 RCL 04
+50 RCL 03
+51 *
+52 .5
+53 XEQ 00
+54 RCL 00
+55 *
+56 XEQ 01
+57 ST+ 05
+58 "LAB"
+59 XEQ 10
+60 RCL 05
+61 "TOTAL"
+62 LBL 10
+63 "⊢=$"
+64 ARCL X
+65 PROMPT
+66 RTN
+67 LBL 01
+68 1
+69 LBL 00
+70 /
+71 LASTX
+72 X<>Y
+73 .5
+74 +
+75 INT
+76 *
+77 RTN
+78 .END.

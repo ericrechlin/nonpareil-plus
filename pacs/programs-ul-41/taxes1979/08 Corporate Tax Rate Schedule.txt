@@ -1,0 +1,56 @@
+; model: 41cv
+; title: Corporate Tax Rate Schedule
+; source: HP-41 Users' Library Solutions: 1979 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1979-en.pdf
+
+; 1979 Corporate Tax Rate Schedule, book page 50 (PDF page 54)
+001 LBL "CORP"
+002 SF 21
+003 "TI ?"
+004 PROMPT
+005 STO 00
+006 17
+007 STO 02
+008 25
+009 STO 01
+010 0
+011 STO 03
+012 STO 04
+013 XEQ 09
+014 3
+015 STO 03
+016 XEQ 09
+017 10
+018 STO 03
+019 XEQ 09
+020 XEQ 09
+021 6
+022 STO 03
+023 99
+024 ST* 01
+025 LBL 09
+026 RCL 03
+027 ST+ 02
+028 RCL 01
+029 1 E3
+030 *
+031 ST- 00
+032 RCL 02
+033 %
+034 ST+ 04
+035 RCL 00
+036 X>0?
+037 RTN
+038 RCL 02
+039 %
+040 RCL 04
+041 +
+042 "IT=$"
+043 ARCL X
+044 AVIEW
+045 "TBR="
+046 ARCL 02
+047 "⊢%"
+048 AVIEW
+049 STOP
+050 .END.

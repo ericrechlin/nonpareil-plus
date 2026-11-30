@@ -1,0 +1,53 @@
+; model: 41cx
+; title: CO
+; source: HP-41 Users' Library Special Collection SC-2: Civil Engineering
+; source: https://literature.hpcalc.org/community/hp41-ul-sc2-civil.pdf
+
+; 36 Beams, typed listing (book pages 7-12 of the program, PDF pages 129-134). A typed row may be overstruck by the next one; the margin step numbers settle those rows.
+; The listing prints END (no .END.); the apostrophe before a name is the text/label quote.
+001 LBL "CO"
+002 RCL IND 07
+003 1
+004 ST+ 07
+005 *
+006 "W"
+007 PROMPT
+008 CHS
+009 STO IND 07
+010 RCL 05
+011 X↑2
+012 /
+013 RCL 05
+014 RCL Z
+015 -
+016 *
+017 LASTX
+018 X<> Z
+019 X↑2
+020 *
+021 ST+ 04
+022 RCL T
+023 /
+024 *
+025 ST+ 02
+026 X<>Y
+027 /
+028 RCL 05
+029 /
+030 RCL 05
+031 RCL T
+032 2
+033 *
+034 +
+035 *
+036 CHS
+037 ST+ 03
+038 RCL 07
+039 1
+040 +
+041 3
+042 STO IND Y
+043 2
+044 ST+ 07
+045 RTN
+046 END

@@ -1,0 +1,45 @@
+model: 41cx
+source: HP-41 Users' Library Solutions, 1982 Taxes, Form 6251, book pages 90-91 (PDF pages 94-95), sample problem
+# Needs "AM" and the common routines "O"; SIZE 055 as the book says. R/S is keyed at each output line (no printer).
+xeq: SIZE
+keys: 055
+raw: 08 O Common Routines.txt
+raw: 07 AM Form 6251 Alternate Minimum Tax.txt
+xeq: FIX
+keys: 0
+# A display longer than 12 cells shows its last 12 characters (LIN4c= 106,100. and LINE5= 107,000.).
+xeq: AM                        => ALT MIN TAX
+keys: R/S                      => STATS: 0.
+keys: 2 R/S                    => EXMPT: 0.
+keys: 7 R/S                    => LINE1: 0.
+keys: 80000 R/S                => LIN2a: 0.
+keys: 68700 R/S                => LIN2b= 3,400.
+keys: R/S                      => LIN2c= 7,000.
+keys: R/S                      => LIN2d= 79,100.
+keys: R/S                      => LINE3= 900.
+keys: R/S                      => LIN4a: 0.
+keys: 16100 R/S                => LIN4b: 0.
+keys: 90000 R/S                => IN4c= 106,100.
+keys: R/S                      => INE5= 107,000.
+keys: R/S                      => LINE6= 20,000.
+keys: R/S                      => LINE7= 87,000.
+keys: R/S                      => LINE8= 40,000.
+keys: R/S                      => LINE9= 47,000.
+keys: R/S                      => LIN10= 4,000.
+keys: R/S                      => LIN11= 9,400.
+keys: R/S                      => LIN12= 13,400.
+keys: R/S                      => LIN13: 0.
+keys: 123 R/S                  => LIN14: 0.
+keys: 1500 R/S                 => LIN15: 0.
+keys: R/S                      => LIN16= 1,623.
+keys: R/S                      => LIN17= 11,777.
+keys: R/S                      => LIN18: 0.
+keys: R/S                      => LIN19= 11,777.
+keys: R/S                      => LIN22= 900.
+keys: R/S                      => LIN23= 60,000.
+keys: R/S                      => LIN24= 0.
+keys: R/S                      => LIN25= 0.
+keys: R/S                      => LIN26: 0.
+keys: R/S                      => 27,20= 0.
+keys: R/S                      => LIN21= 11,777.
+keys: R/S                      => 11,777.

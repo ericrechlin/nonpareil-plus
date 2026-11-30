@@ -1,0 +1,30 @@
+model: 41cv
+module: 82143a.mod
+source: HP-41 Users' Library Solutions: Physics, book page 60 (PDF page 64), two isotopes, three samples
+raw: 08 Isotope Overlap Corrections.txt
+# FIX 0 (step 68): the display shows the trailing decimal point and the printed text keeps its trailing space (book prints TX=1,010. NEXT=2)
+xeq: SIZE
+keys: 011
+xeq: IOC                       => ISOTOPES?
+keys: 2 R/S                    => SPLOVER B-A?
+keys: .2 R/S                   => BKA?
+keys: 10 R/S                   => SPLOVER A-B?
+keys: .1 R/S                   => BKB?
+keys: 50 R/S                   => CPM A?
+keys: 1000 R/S                 => CPM B?
+keys: 500 R/S                  => TX= 1,010.
+keys: R/S                      => TY= 430.
+keys: R/S                      => NEXT= 2.
+keys: R/S                      => CPM A?
+keys: 2000 R/S                 => CPM B?
+keys: 1000 R/S                 => TX= 2,020.
+keys: R/S                      => TY= 920.
+keys: R/S                      => NEXT= 3.
+keys: R/S                      => CPM A?
+keys: 1400 R/S                 => CPM B?
+keys: 2200 R/S                 => TX= 1,078.
+keys: R/S                      => TY= 2,462.
+keys: R/S                      => NEXT= 4.
+keys: R/S                      => CPM A?
+keys: R/S                      => TOT. TX=4,108.
+keys: R/S                      => TOT. TY=3,812.

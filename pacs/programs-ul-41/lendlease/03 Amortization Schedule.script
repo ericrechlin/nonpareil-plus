@@ -1,0 +1,46 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Lending and Leasing, book pages 14-15 (PDF pages 20-21), examples 1 and 2
+raw: 03 Amortization Schedule.txt
+xeq: FIX
+keys: 2
+keys: USER
+xeq: SIZE
+keys: 009
+xeq: AMORT                     => INT ?
+keys: 9 ENTER 12 / R/S         => PMT ?
+keys: 167.84 R/S               => PV ?
+keys: 20000 R/S                => J ?
+keys: 1 R/S                    => K ?
+keys: 3 R/S
+keys: A                        => INT=449.60
+keys: R/S                      => BAL=19,946.08
+keys: C                        => J ?
+keys: 4 R/S                    => K ?
+keys: 15 R/S
+keys: A                        => INT=1,785.89
+keys: R/S                      => BAL=19,717.88
+# Example 2 (printer-less keystrokes): schedule for payments 1-2, then payment 36
+xeq: AMORT                     => INT ?
+keys: 7 ENTER 12 / R/S         => PMT ?
+keys: 200 R/S                  => PV ?
+keys: 30000 R/S                => J ?
+keys: 1 R/S                    => K ?
+keys: 2 R/S
+keys: B                        => PMT NO.=1.00
+keys: R/S                      => INT=175.00
+keys: R/S                      => PRIN=25.00
+keys: R/S                      => BAL=29,975.00
+keys: R/S                      => ? INT=175.00
+keys: R/S                      => PMT NO.=2.00
+keys: R/S                      => INT=174.85
+keys: R/S                      => PRIN=25.15
+keys: R/S                      => BAL=29,949.85
+keys: R/S                      => ? INT=349.85
+keys: C                        => J ?
+keys: 36 R/S                   => K ?
+keys: 36 R/S
+keys: B                        => PMT NO.=36.00
+keys: R/S                      => INT=169.36
+keys: R/S                      => PRIN=30.64
+keys: R/S                      => BAL=29,001.75
+keys: R/S                      => ? INT=6,201.75

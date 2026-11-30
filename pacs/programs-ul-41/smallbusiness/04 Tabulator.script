@@ -1,0 +1,45 @@
+model: 41cv
+raw: 04 Tabulator.txt
+source: HP-41 Users' Library Solutions, Small Business, Tabulator, pages 23-24 (PDF pages 29-30), example (booklet sales)
+keys: USER
+xeq: FIX
+keys: 2
+xeq: TAB                       => NO. COLUMNS ?
+keys: 5 R/S                    => NO. ROWS ?
+keys: 4 R/S                    => SIZE=15.00
+xeq: SIZE
+keys: 015
+keys: R/S                      => VALUE ?
+keys: 273 R/S                  => VALUE ?
+keys: 1093 R/S                 => VALUE ?
+keys: 423 R/S                  => VALUE ?
+keys: 118 R/S                  => VALUE ?
+keys: 284 R/S                  => VALUE ?
+keys: 847 R/S                  => VALUE ?
+keys: 654 R/S                  => VALUE ?
+keys: 255 R/S                  => VALUE ?
+keys: 303 R/S                  => VALUE ?
+keys: 1222 R/S                 => VALUE ?
+keys: 683 R/S                  => VALUE ?
+keys: 453 R/S                  => VALUE ?
+keys: 244 R/S                  => VALUE ?
+keys: 1027 R/S                 => VALUE ?
+keys: 540 R/S                  => VALUE ?
+keys: 755 R/S                  => VALUE ?
+keys: 252 R/S                  => VALUE ?
+keys: 978 R/S                  => VALUE ?
+keys: 570 R/S                  => VALUE ?
+keys: 805 R/S                  => TOT.=11,779.00
+keys: B                        => ROW,1.=1,356.00
+keys: R/S                      => ROW,2.=5,167.00
+keys: R/S                      => ROW,3.=2,870.00
+keys: R/S                      => ROW,4.=2,386.00
+keys: C                        => COL,1.=1,907.00
+keys: R/S                      => COL,2.=2,040.00
+keys: R/S                      => COL,3.=2,661.00
+keys: R/S                      => COL,4.=2,566.00
+keys: R/S                      => COL,5.=2,605.00
+keys: D                        => %,1.=11.51
+keys: R/S                      => %,2.=43.87
+keys: R/S                      => %,3.=24.37
+keys: R/S                      => %,4.=20.26

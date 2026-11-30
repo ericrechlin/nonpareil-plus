@@ -1,0 +1,91 @@
+; model: 41cv
+; title: SD Schedule D Capital Gains and Losses
+; source: HP-41 Users' Library Solutions: 1981 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1981-en.pdf
+
+; SD - Schedule D (Capital Gains and Losses), book pages 57-62 (PDF pages 61-66); listing on book page 61.
+01 LBL "SD"
+02 LBL 00
+03 "  SCHED D"
+04 FS?C 25
+05 FC? 21
+06 PROMPT
+07 44
+08 XEQ "P"
+09 "NSTG"
+10 XEQ "X"
+11 "NLTG"
+12 XEQ "X"
+13 +
+14 STO 01
+15 "19"
+16 XEQ "Y"
+17 ENTER↑
+18 X<0?
+19 GTO 06
+20 RCL 46
+21 X<0?
+22 CLX
+23 X>Y?
+24 RDN
+25 "20"
+26 XEQ "Y"
+27 .6
+28 *
+29 STO 47
+30 "CGD"
+31 XEQ "V"
+32 -
+33 STO 16
+34 "22"
+35 GTO 08
+36 LBL 06
+37 RCL 45
+38 X<0?
+39 GTO 06
+40 RDN
+41 2
+42 /
+43 GTO 07
+44 LBL 06
+45 RCL 46
+46 X<0?
+47 GTO 06
+48 RCL 01
+49 GTO 07
+50 LBL 06
+51 2
+52 /
+53 +
+54 LBL 07
+55 ENTER↑
+56 "23"
+57 XEQ "Y"
+58 -3 E3
+59 GTO IND 08
+60 LBL 03
+61 2
+62 /
+63 LBL 05
+64 LBL 04
+65 LBL 01
+66 LBL 02
+67 X<>Y
+68 STO 16
+69 "24"
+70 X>Y?
+71 GTO 08
+72 X<>Y
+73 STO 16
+74 LBL 08
+75 XEQ "Y"
+76 SF 25
+77 XEQ "DL"
+78 RCL 16
+79 "SD INC"
+80 XEQ "V"
+81 FC?C 06
+82 GTO 00
+83 ADV
+84 GTO "FA"
+85 .END.

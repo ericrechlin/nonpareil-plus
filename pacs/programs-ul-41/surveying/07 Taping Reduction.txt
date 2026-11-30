@@ -1,0 +1,132 @@
+; model: 41cv
+; title: Taping Reduction
+; source: HP-41 Users' Library Solutions: Surveying
+; source: https://literature.hpcalc.org/community/hp41-ul-surveying-en.pdf
+
+; HP-41 Users' Library Solutions: Surveying, program 7 (book pages 61-62 listing)
+01 LBL "TPRED"
+02 SF 21
+03 SF 27
+04 CF 01
+05 CLRG
+06 FIX 4
+07 20
+08 STO 00
+09 .009
+10 STO 01
+11 3 E7
+12 STO 02
+13 68
+14 STO 03
+15 645 E-8
+16 STO 04
+17 .015
+18 STO 05
+19 "T ↑ PULL"
+20 PROMPT
+21 LBL A
+22 STO 07
+23 RCL 00
+24 -
+25 RCL 01
+26 /
+27 RCL 02
+28 /
+29 STO 08
+30 X<>Y
+31 RCL 03
+32 -
+33 RCL 04
+34 *
+35 ST+ 08
+36 RCL 06
+37  E2
+38 /
+39 ST+ 08
+40 RCL 05
+41 X↑2
+42 24
+43 /
+44 RCL 07
+45 X↑2
+46 /
+47 STO 10
+48 "HD/SD,EL/SD,\x0D?"  ; the printed angle glyph, byte 0x0D
+49 PROMPT
+50 LBL B
+51 SF 01
+52 CF 02
+53 STO 11
+54 0
+55 STO 12
+56 LBL 00
+57 RCL 11
+58 ENTER↑
+59 ENTER↑
+60 ENTER↑
+61 *
+62 *
+63 RCL 10
+64 *
+65 X<>Y
+66 RCL 08
+67 *
+68 -
+69 -
+70 FS?C 02
+71 RTN
+72 LBL 01
+73 ST+ 09
+74 RCL 12
+75 FS? 00
+76 HMS
+77 RCL 11
+78 RCL 09
+79 R↑
+80 X<>Y
+81 "HD="
+82 FS?C 01
+83 GTO 02
+84 "EL CH="
+85 FS?C 00
+86 "\x0D="  ; the printed angle glyph, byte 0x0D
+87 ARCL T
+88 AVIEW
+89 "SD="
+90 LBL 02
+91 ARCL Z
+92 AVIEW
+93 "HDC="
+94 ARCL Y
+95 AVIEW
+96 "ΣHDC="
+97 ARCL X
+98 PROMPT
+99 LBL C
+100 CF 00
+101 STO 12
+102 X<>Y
+103 STO 11
+104 SF 02
+105 XEQ 00
+106 X↑2
+107 RCL 12
+108 X↑2
+109 -
+110 SQRT
+111 GTO 01
+112 LBL D
+113 SF 00
+114 HR
+115 STO 12
+116 X<>Y
+117 STO 11
+118 SF 02
+119 XEQ 00
+120 RCL 12
+121 X<>Y
+122 P-R
+123 X<=Y?
+124 X<>Y
+125 GTO 01
+126 END

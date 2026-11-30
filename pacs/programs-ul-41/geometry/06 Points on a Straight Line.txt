@@ -1,0 +1,53 @@
+; model: 41cv
+; title: Points on a Straight Line
+; source: HP-41 Users' Library Solutions: Geometry
+; source: https://literature.hpcalc.org/community/hp41-ul-geometry-en.pdf
+
+01 LBL "PLINE"
+02 "PTS. ON ST. L."
+03 AVIEW
+04 PSE
+05 "X1 ?"
+06 PROMPT
+07 STO 02
+08 "Y1 ?"
+09 PROMPT
+10 STO 03
+11 "THETA ?"
+12 PROMPT
+13 "H ?"
+14 PROMPT
+15 P-R
+16 STO 00
+17 RDN
+18 STO 01
+19 LBL 01
+20 "I ?"
+21 PROMPT
+22 1
+23 -
+24 STO 04
+25 RCL 00
+26 *
+27 RCL 02
+28 +
+29 "X"
+30 XEQ 11
+31 RCL 04
+32 RCL 01
+33 *
+34 RCL 03
+35 +
+36 "Y"
+37 XEQ 11
+38 RCL 04
+39 2
+40 +
+41 GTO 01
+42 LBL 11
+43 "⊢="
+44 ARCL X
+45 AVIEW
+46 STOP
+47 RTN
+48 END ; printed .END. (the ROM listing check shows END for an imported program)

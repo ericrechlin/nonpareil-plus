@@ -1,0 +1,16 @@
+; model: 41cv
+; title: World Time Converter Sample Cities
+; source: HP-41 Users' Library Solutions: Time Module Solutions I
+; source: https://literature.hpcalc.org/community/hp41-ul-time-en.pdf
+
+; Program 2, sample problem steps for the two example cities (book page 16, PDF 20: printed as a numbered list, not a tape).
+; "WT" is the global label of program 2; the user keys these at the end of program memory.
+01 LBL "CORV"
+02 -8
+03 "CORVALLIS"
+04 GTO "WT"
+05 LBL "SING"
+06 7.3
+07 "SINGAPORE"
+08 GTO "WT"
+09 END

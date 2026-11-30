@@ -1,0 +1,27 @@
+model: 41cx
+source: HP-41C Standard Applications Handbook, 00041-90018 Rev. D 8/80, Arithmetic Teacher, book page 23 (PDF page 25), example
+# 358 bytes: the 41cx is used (the 41cv import limit). The book shows "YES" or "NO" with the next problem; only the prompt that stays on is checked.
+xeq: SIZE
+keys: 010
+xeq: FIX
+keys: 0
+xeq: CF
+keys: 29
+raw: 04 Arithmetic Teacher.txt
+keys: .021946
+xeq: TEACH                          => MAX NUMBER?
+keys: 14 R/S                        => +, -, *, /?
+keys: shift - R/S                   => 12-5=?
+keys: 7 R/S                         => 14-13=?
+keys: 1 R/S                         => 13-6=?
+keys: 8 R/S                         => NO 13-6=?
+keys: 7 R/S                         => 14-11=?
+keys: 3 R/S                         => 14-7=?
+keys: 6 R/S                         => NO 14-7=?
+keys: 8 R/S                         => 13-2=?
+keys: 11 R/S                        => 14-13=?
+keys: 1 R/S                         => 14-10=?
+keys: 4 R/S                         => 12-9=?
+keys: 3 R/S                         => 14-10=?
+keys: 4 R/S                         => 90% RIGHT
+wait: 3

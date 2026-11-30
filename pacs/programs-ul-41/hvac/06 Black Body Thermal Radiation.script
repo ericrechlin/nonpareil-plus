@@ -1,0 +1,20 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: HVAC, book page 35 (PDF 39), lamp example
+raw: 06 Black Body Thermal Radiation.txt
+xeq: FIX
+keys: 4
+xeq: SIZE
+keys: 009
+keys: USER
+xeq: BB                        => UNITS?
+keys: S I R/S                  => TEMP?
+keys: 2400 R/S                 => WAVELENGTH?
+keys: .4 R/S                   => SOLVE
+keys: F                        => WV LNTH 2?
+wait: 60
+keys: .7 R/S                   => EbL-L=4.9679
+# The book prints EbTOT=188.094; in FIX 4 the 14-character prompt shows as its last 12 characters, bTOT=188.0938
+# (same value, 188.0938 rounds to the book's 188.094).
+keys: C                        => bTOT=188.0938
+keys: /                        => 0.0264
+keys: 100 *                    => 2.6412

@@ -1,0 +1,50 @@
+; model: 41cv
+; title: MIN Computation of Minimum Tax
+; source: HP-41 Users' Library Solutions: 1981 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1981-en.pdf
+
+; MIN - Computation of Minimum Tax (Form 4625), book pages 90-93 (PDF pages 94-97); listing on book page 93.
+01 LBL "MIN"
+02 LBL 00
+03 "  MIN TAX"
+04 FS?C 25
+05 FC? 21
+06 PROMPT
+07 51
+08 XEQ "P"
+09 "OTH PRF"
+10 XEQ "X"
+11 RCL 27
+12 "FT47"
+13 XEQ "Y"
+14 2
+15 /
+16 5 E3
+17 GTO IND 08
+18 LBL 05
+19 LBL 04
+20 LBL 01
+21 LBL 02
+22 ST+ X
+23 LBL 03
+24 LBL 02
+25 X>Y?
+26 X<>Y
+27 RDN
+28 "L7"
+29 XEQ "Y"
+30 -
+31 X<0?
+32 CLX
+33 "L8"
+34 XEQ "Y"
+35 15
+36 %
+37 STO 23
+38 "MIN TX"
+39 XEQ "V"
+40 FC?C 06
+41 GTO 00
+42 ADV
+43 GTO "F3"
+44 .END.

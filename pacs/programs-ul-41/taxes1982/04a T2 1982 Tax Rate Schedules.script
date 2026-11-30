@@ -1,0 +1,13 @@
+model: 41cx
+source: HP-41 Users' Library Solutions, 1982 Taxes, 1982 and 1983 Tax Rate Schedules, book page 46 (PDF page 50), sample problem
+# Needs "T2" and the common routines "O"; SIZE 029 as the book says.
+xeq: SIZE
+keys: 029
+raw: 08 O Common Routines.txt
+raw: 04a T2 1982 Tax Rate Schedules.txt
+xeq: FIX
+keys: 0
+keys: XEQ ALPHA T shift 2 ALPHA   => 82 TAX RATE
+keys: R/S                      => STATS: 0.
+keys: 2 R/S                    => TXABL: 0.
+keys: 23456 R/S                => TX82 = 3,751.

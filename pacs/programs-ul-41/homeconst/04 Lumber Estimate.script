@@ -1,0 +1,34 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Home Construction Estimating, book page 18 (PDF page 24), example
+raw: 04 Lumber Estimate.txt
+xeq: FIX
+keys: 2
+keys: USER
+xeq: SIZE
+keys: 006
+xeq: LUM                       => LABOR RATE ?
+keys: 13.21 R/S                => WTLP ?
+keys: B                        => LENGTH ?
+keys: 40 R/S                   => SPACING ?
+keys: 16 R/S                   => PCS=31.00
+keys: 2 * A                    => WTLP ?
+keys: 2 * 8 * 16 *             => 15,872.00
+keys: R/S                      => COST/1000BF?
+keys: 312.8 R/S                => LAB./1000BF?
+keys: 22 R/S                   => B.F. =1,323.00
+keys: R/S                      => MAT.=$414.00
+keys: R/S                      => HOURS =29.00
+keys: R/S                      => LAB.=$383.00
+keys: R/S                      => TOTAL=$797.00
+keys: A                        => WTLP ?
+keys: 2 ENTER 8 * 80 * 1 * R/S => COST/1000BF?
+keys: 312.8 R/S                => LAB./1000BF?
+keys: 20 R/S                   => B.F. =107.00
+keys: R/S                      => MAT.=$33.00
+keys: R/S                      => HOURS =2.00
+keys: R/S                      => LAB.=$26.00
+keys: R/S                      => TOTAL=$59.00
+keys: C                        => T. B.F.=1,430.00
+keys: R/S                      => T. MAT.=$447.00
+keys: R/S                      => T. LAB.=$409.00
+keys: R/S                      => COST=$856.00

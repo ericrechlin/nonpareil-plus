@@ -1,0 +1,113 @@
+PROG 100
+001: 02
+002: 31
+003: 09
+004: 33 03
+005: 31
+006: 42
+007: 23
+008: 00
+009: 32
+010: 51
+011: 21
+012: 83
+013: 02
+014: 84
+015: 23
+016: 11
+017: 31
+018: 61
+019: 33 01
+020: 22
+021: 00
+022: 61
+023: 33 02
+024: 22
+025: 00
+026: 23
+027: 12
+028: 31
+029: 61
+030: 33 03
+031: 22
+032: 00
+033: 61
+034: 33 04
+035: 22
+036: 05
+037: 23
+038: 13
+039: 31
+040: 61
+041: 22
+042: 01
+043: 02
+044: 34 02
+045: 71
+046: 01
+047: 61
+048: 34 03
+049: 02
+050: 71
+051: 35
+052: 02
+053: 71
+054: 34 01
+055: 71
+056: 34 04
+057: 71
+058: 81
+059: 22
+060: 00
+061: 23
+062: 01
+063: 34 03
+064: 02
+065: 35
+066: 02
+067: 71
+068: 34 01
+069: 71
+070: 34 04
+071: 71
+072: 01
+073: 34 02
+074: 81
+075: 02
+076: 61
+077: 71
+078: 81
+079: 22
+080: 00
+081: 23
+082: 14
+083: 34 04
+084: 34 02
+085: 81
+086: 23
+087: 05
+088: 21
+089: 06
+090: 32
+091: 51
+092: 84
+093: 23
+094: 15
+095: 31
+096: 51
+097: 84
+098: 35 01
+099: 35 01
+100: 35 01
+CARD
+6
+Title: 1-12A - Active Filter - High Pass
+A: f<sub>0</sub><br>G<sub>&nbsp;</sub>
+B: &alpha;<sub>&nbsp;</sub><br>C<sub>&nbsp;</sub>
+C: R<sub>2</sub><br>R<sub>5</sub>
+D: <br>C<sub>4</sub>
+E: <br>&uarr;
+HELP
+1
+Given the desired high frequency gain G, the desired corner frequency fc, the desired "alpha peaking factor" α (= 2ζ, where ζ is the damping factor) and a value for capacitor C = C₁ = C₃ (the capacitors in series between the signal input and the opamp's minus-input), the program computes values for R₂, R₅, and C₄.See the schematic in HP's documentation.
+END

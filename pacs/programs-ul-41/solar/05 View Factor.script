@@ -1,0 +1,15 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Solar, book page 52 (PDF page 58), example
+xeq: FIX
+keys: 4
+xeq: SIZE
+keys: 006
+raw: 05 View Factor.txt
+xeq: VIEW                       => WIDTH ?
+keys: 30 R/S                    => HEIGHT ?
+keys: 10 R/S                    => DEPTH ?
+keys: 20 R/S                    => F=0.1595
+keys: A                         => WIDTH ?
+keys: R/S                       => HEIGHT ?
+keys: 8 R/S                     => DEPTH ?
+keys: R/S                       => F=0.1379

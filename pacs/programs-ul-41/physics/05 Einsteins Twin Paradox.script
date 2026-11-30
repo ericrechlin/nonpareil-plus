@@ -1,0 +1,14 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Physics, book page 33 (PDF page 37), twin travelling at 87% of c
+raw: 05 Einsteins Twin Paradox.txt
+xeq: SIZE
+keys: 003
+xeq: TWIN                      => READY
+keys: 2.9979 EEX 8 ENTER
+keys: .87 *
+keys: A                        => V=260,817,300.0
+keys: 10 B                     => TS=10.0000
+keys: C                        => TE=20.2818
+# slower ship, 1 E4 m/s
+keys: EEX 4 A                  => V=10,000.0000
+keys: C                        => TE=10.0000

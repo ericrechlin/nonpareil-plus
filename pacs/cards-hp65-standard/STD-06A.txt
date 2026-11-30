@@ -1,0 +1,114 @@
+PROG
+100
+001: 31
+002: 42
+003: 21
+004: 04
+005: 23
+006: 01
+007: 32
+008: 51
+009: 24
+010: 84
+011: 23
+012: 11
+013: 32
+014: 61
+015: 33 02
+016: 84
+017: 33 01
+018: 22
+019: 01
+020: 23
+021: 12
+022: 32
+023: 61
+024: 33 04
+025: 84
+026: 33 03
+027: 22
+028: 01
+029: 23
+030: 13
+031: 34 04
+032: 34 01
+033: 81
+034: 31
+035: 61
+036: 22
+037: 00
+038: 34 02
+039: 34 01
+040: 81
+041: 34 04
+042: 41
+043: 71
+044: 01
+045: 61
+046: 33 05
+047: 71
+048: 01
+049: 51
+050: 31
+051: 09
+052: 34 02
+053: 81
+054: 33 06
+055: 22
+056: 00
+057: 23
+058: 14
+059: 13
+060: 34 02
+061: 34 06
+062: 71
+063: 34 04
+064: 81
+065: 01
+066: 61
+067: 34 04
+068: 34 01
+069: 71
+070: 34 05
+071: 81
+072: 71
+073: 23
+074: 00
+075: 35
+076: 02
+077: 02
+078: 71
+079: 34 03
+080: 71
+081: 81
+082: 22
+083: 01
+084: 23
+085: 15
+086: 31
+087: 51
+088: 84
+089: 35 01
+090: 35 01
+091: 35 01
+092: 35 01
+093: 35 01
+094: 35 01
+095: 35 01
+096: 35 01
+097: 35 01
+098: 35 01
+099: 35 01
+100: 35 01
+CARD
+6
+Title: STD-06A - Pi Network Impedance Matching
+A: R<sub>1</sub><br>R<sub>2</sub>
+B: f<br>Q
+C: C<sub>1</sub><br>C2
+D: <br>L<sub>1</sub>
+E: <br>&uarr;
+HELP
+1
+A lossless network is often used to match between two resistive impedances R₁ and R₂ by placing capacitors C₁ and C₂ in parallel to the resistors and connecting the two circuits using a coil L₁.Given the values of R₁ and R₂, the frequency (f), and the desired circuit Q (center frequency/desired half-power bandwidth), the values of C₁ and C₂, and L₁ are found.
+END

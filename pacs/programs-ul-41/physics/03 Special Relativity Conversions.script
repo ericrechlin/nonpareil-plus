@@ -1,0 +1,18 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Physics, book page 16 (PDF page 20), examples 1 and 2
+raw: 03 Special Relativity Conversions.txt
+xeq: SIZE
+keys: 005
+# the book prints .5110 (no leading zero); the calculator shows 0.5110
+xeq: SRC                       => ENTER KNOWNS
+# Example 1: electron, rest mass .511 MeV, total energy 1.0 MeV
+keys: .511 B                   => 0.5110
+keys: 1 D                      => 1.0000
+keys: A                        => V=0.8596
+keys: C                        => P=0.8596
+# Example 2: v = .9c, E = 1.1723 MeV
+xeq: SRC                       => ENTER KNOWNS
+keys: .9 A                     => 0.9000
+keys: 1.1723 D                 => 1.1723
+keys: B                        => M=0.5110
+keys: C                        => P=1.0551

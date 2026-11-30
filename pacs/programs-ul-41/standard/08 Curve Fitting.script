@@ -1,0 +1,70 @@
+model: 41cv
+source: HP-41C Standard Applications Handbook, 00041-90018 Rev. D 8/80, Curve Fitting, book pages 44-46 (PDF pages 46-48), examples 1-4
+xeq: SIZE
+keys: 016
+xeq: FIX
+keys: 2
+raw: 08 Curve Fitting.txt
+# Example 1: straight line (the book keys 35.2 by mistake, corrects it with C, then keys 35.1)
+xeq: LIN                              => LIN
+keys: 40.5 ENTER 104.5 A              => 1.00
+keys: 38.6 ENTER 102 A                => 2.00
+keys: 37.9 ENTER 100 A                => 3.00
+keys: 36.2 ENTER 97.5 A               => 4.00
+keys: 35.2 ENTER 95.5 A               => 5.00
+keys: 35.2 ENTER 95.5 C               => 4.00
+keys: 35.1 ENTER 95.5 A               => 5.00
+keys: 34.6 ENTER 94 A                 => 6.00
+keys: E                               => R2=0.99
+keys: R/S                             => a=33.53
+keys: R/S                             => b=1.76
+keys: 37 R/S                          => Y.=98.65
+keys: 35 R/S                          => Y.=95.13
+# Example 2: exponential curve
+xeq: EXP                              => EXP
+keys: .72 ENTER 2.16 A                => 1.00
+keys: 1.31 ENTER 1.61 A               => 2.00
+keys: 1.95 ENTER 1.16 A               => 3.00
+keys: 2.58 ENTER .85 A                => 4.00
+keys: 3.15 ENTER .05 A                => 5.00
+keys: 3.15 ENTER .05 C                => 4.00
+keys: 3.14 ENTER 0.5 A                => 5.00
+keys: E                               => R2=0.98
+keys: R/S                             => a=3.45
+keys: R/S                             => b=-0.58
+keys: 1.5 R/S                         => Y.=1.44
+keys: 2.0 R/S                         => Y.=1.08
+# Example 3: logarithmic curve
+xeq: LOG                              => LOG
+keys: 3 ENTER 1.5 A                   => 1.00
+keys: 4 ENTER 9.3 A                   => 2.00
+keys: 6 ENTER 23.4 A                  => 3.00
+keys: 10 ENTER 45.8 A                 => 4.00
+keys: 12 ENTER 6.01 A                 => 5.00
+keys: 12 ENTER 6.01 C                 => 4.00
+keys: 12 ENTER 60.1 A                 => 5.00
+keys: E                               => R2=0.98
+keys: R/S                             => a=-47.02
+keys: R/S                             => b=41.39
+keys: 8 R/S                           => Y.=39.06
+keys: 14.5 R/S                        => Y.=63.67
+# Example 4: power curve
+xeq: POW                              => POW
+keys: 10 ENTER 0.95 A                 => 1.00
+keys: 12 ENTER 1.05 A                 => 2.00
+keys: 15 ENTER 1.25 A                 => 3.00
+keys: 17 ENTER 1.41 A                 => 4.00
+keys: 20 ENTER 1.73 A                 => 5.00
+keys: 22 ENTER 2.00 A                 => 6.00
+keys: 25 ENTER 2.53 A                 => 7.00
+keys: 27 ENTER 2.98 A                 => 8.00
+keys: 30 ENTER 3.85 A                 => 9.00
+keys: 32 ENTER 4.59 A                 => 10.00
+keys: 35 ENTER 60.2 A                 => 11.00
+keys: 35 ENTER 60.2 C                 => 10.00
+keys: 35 ENTER 6.02 A                 => 11.00
+keys: E                               => R2=0.94
+keys: R/S                             => a=0.03
+keys: R/S                             => b=1.46
+keys: 18 R/S                          => Y.=1.76
+keys: 23 R/S                          => Y.=2.52

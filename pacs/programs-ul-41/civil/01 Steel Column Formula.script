@@ -1,0 +1,11 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Civil Engineering, book page 2 (PDF page 6), example 1
+raw: 01 Steel Column Formula.txt
+xeq: SIZE
+keys: 010
+xeq: METRIC                    => YPS?
+keys: 248 EEX 6 R/S            => A?
+keys: 9.46 EEX 3 CHS R/S       => L?
+keys: 7.5 R/S                  => K?
+keys: 81 EEX 3 CHS R/S         => Pa=918.2E3
+keys: R/S                      => PMAX=1.736E6

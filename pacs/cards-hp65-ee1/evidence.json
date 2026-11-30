@@ -1,0 +1,32 @@
+{
+  "manual_url": "https://literature.hpcalc.org/community/hp65-pac-ee1-en.pdf",
+  "manual_sha256": "bb156a5cd94def4c29c39898a7ff93b659385821d83724462192951a3f05b6da",
+  "programs": [
+    {
+      "id": "EE120",
+      "number": 20,
+      "title": "Reed Relay Design",
+      "card_files": [
+        "EE1-20A-1.prog",
+        "EE1-20A-2.prog"
+      ],
+      "scenario": "EE1-20.examples",
+      "manual_printed_pages": [
+        60,
+        61
+      ],
+      "hpp_sources": {
+        "EE1-20A-1.prog": "EEPac1/EE1-20A1.hpp",
+        "EE1-20A-2.prog": "EEPac1/EE1-20A2.hpp"
+      },
+      "sha256": {
+        "EE1-20A-1.prog": "1982bcef77d8b274b1711b4788d92c8fdd501726966363a3d2d8feed1d1b31f8",
+        "EE1-20A-2.prog": "5b6ab3fbac483aac2630a1c2738f191aa5d2d50964870f3bd5276fe5c1112747",
+        "EE1-20.examples": "b729b26e1ae26a0ac4859f9cc2d8c378ee73da569c192192c4de82115b93173e",
+        "EE1-20A-1.txt": "a63fa73719b74290c046191049869fb85b24ce4f6c2ccdd29dd330d212dd293e",
+        "EE1-20A-2.txt": "94668942d01fb3358d7a27fd5369a392ae67d29389367ef3581099dacbdd79a2"
+      },
+      "status": "verified-selected-published-examples"
+    }
+  ]
+}

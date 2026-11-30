@@ -1,0 +1,20 @@
+model: 41cx
+raw: 02 TX Income Tax Control Program.txt
+raw: 07a SX Federal Tax Rate Schedule Single.txt
+raw: 08 SG Schedule G Income Averaging.txt
+source: HP-41 Users' Library Solutions, Taxes (1980), Schedule G example (book page 44, PDF page 48)
+# The SG instructions say SIZE 005, but SG and TX's X routine use register 07 (STO 07, ISG 07), which needs SIZE 008 or more
+# (SIZE 005 gives NONEXISTENT at STO 07); the book's example keys no SIZE, so SIZE 025 (the size of the TX example) is used. The book prints "LINE 13:" and "LOTAX=" in its example; the listing's labels,
+# which the 41 shows, are "LINE13" and "LO TAX=".
+xeq: SIZE
+keys: 025
+xeq: FIX
+keys: 2
+keys: 38000
+xeq: R                         => XTAX=11,677.00
+xeq: SG                        => SCHED G
+keys: R/S                      => LINE13: 0.00
+keys: 25200 R/S                => XTAX=7,028.40
+keys: R/S                      => XTAX=6,030.00
+keys: R/S                      => GTAX=11,022.00
+keys: R/S                      => TAX=11,022.00

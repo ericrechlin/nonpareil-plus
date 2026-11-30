@@ -1,0 +1,127 @@
+; model: 41cx
+; title: SG Schedule G Income Averaging
+; source: HP-41 Users' Library Solutions: 1983 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1983-en.pdf
+
+; SG - Schedule G, Income Averaging, book pages 32-46 (PDF 38-52); listing on book pages 42-43 (PDF 48-49); 120 steps, SIZE 060.
+; Step 11 is printed wrapped: "SCHEDUL / E G". Step 106 is printed wrapped: RCL IND / X. Step 102 "NET  " read as 5 characters.
+01 LBL "SG"
+02 CF 04
+03 SF 12
+04 GTO 10
+05 LBL "GS"
+06 SF 04
+07 CF 12
+08 XEQ "O"
+09 LBL 10
+10 58
+11 "SCHEDULE G"
+12 XEQ "U"
+13 FC? 04
+14 XEQ "Z"
+15 52
+16 STO 00
+17 "79"
+18 XEQ 00
+19 "80"
+20 XEQ 00
+21 "81INC"
+22 XEQ "Y"
+23 "82INC"
+24 XEQ "Y"
+25 "TOTAL"
+26 RCL 58
+27 XEQ "V"
+28 ADV
+29 "LIN11"
+30 30
+31 %
+32 RND
+33 STO 58
+34 XEQ "V"
+35 "83INC"
+36 21
+37 STO 00
+38 RCL 21
+39 FS? 04
+40 XEQ "X"
+41 FC? 04
+42 XEQ "Z"
+43 "LIN18"
+44 RCL 58
+45 -
+46 XEQ "V"
+47 ADV
+48 "NG"
+49 3 E3
+50 X<>Y
+51 X<=Y?
+52 AVIEW
+53 X<=Y?
+54 GTO 01
+55 "LIN19"
+56 20
+57 %
+58 XEQ "V"
+59 "LIN20"
+60 RCL 58
+61 XEQ "V"
+62 "21,23"
+63 +
+64 XEQ "V"
+65 XEQ "R"
+66 "24,25"
+67 RND
+68 STO 59
+69 XEQ "V"
+70 RCL 58
+71 XEQ "R"
+72 "LIN26"
+73 XEQ "V"
+74 "LIN27"
+75 RCL 59
+76 X<>Y
+77 -
+78 XEQ "V"
+79 "LIN28"
+80 4
+81 *
+82 XEQ "V"
+83 "SGTAX"
+84 ST+ 59
+85 RCL 59
+86 XEQ "V"
+87 FC? 04
+88 GTO 01
+89 "LOTAX"
+90 RCL 59
+91 RCL 22
+92 X>Y?
+93 X<>Y
+94 STO 22
+95 XEQ "V"
+96 GTO 01
+97 LBL 00
+98 "⊢INC"
+99 XEQ "Z"
+100 "EXMP$"
+101 XEQ "Z"
+102 "NET  "
+103 RCL 00
+104 2
+105 -
+106 RCL IND X
+107 X<>Y
+108 RDN
+109 X<>Y
+110 -
+111 SF 06
+112 XEQ "V"
+113 ADV
+114 RTN
+115 LBL 01
+116 ADV
+117 FS?C 04
+118 XEQ "O"
+119 ADV
+120 .END.

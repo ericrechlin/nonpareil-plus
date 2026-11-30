@@ -1,0 +1,14 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Test Statistics, book page 29 (PDF page 35), example
+raw: 06 Mean-Square Successive Difference.txt
+keys: USER
+xeq: SIZE
+keys: 009
+xeq: MNSQD                     => MEAN SQ DIFF
+keys: .53 A
+keys: .52 A
+keys: .39 A
+keys: .49 A
+keys: .97 A                    => 5.00
+keys: E                        => ETA=1.27
+keys: R/S                      => Z=1.03

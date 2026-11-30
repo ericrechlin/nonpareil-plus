@@ -1,0 +1,160 @@
+; model: 41cv
+; title: Internal and External Tapers
+; source: HP-41 Users' Library Solutions: Geometry
+; source: https://literature.hpcalc.org/community/hp41-ul-geometry-en.pdf
+
+01 LBL "TAPERS"
+02 CF 01
+03 SF 21
+04 SF 27
+05 DEG
+06 "IN.,EX. TAPERS" ; LOOK: the printer wraps after "EX." so a space there is not visible; the book's display column shows IN.,EX. TAPERS
+07 AVIEW
+08 ADV
+09 STOP
+10 LBL A
+11 "R1?"
+12 PROMPT
+13 STO 00
+14 "R2?"
+15 PROMPT
+16 +
+17 ST+ X
+18 STO 01
+19 "c?"
+20 PROMPT
+21 *
+22 LASTX
+23 X↑2
+24 -
+25 SQRT
+26 STO 02
+27 RCL 01
+28 "d?"
+29 PROMPT
+30 *
+31 LASTX
+32 X↑2
+33 -
+34 SQRT
+35 STO 04
+36 RCL 02
+37 -
+38 "b?"
+39 PROMPT
+40 /
+41 ATAN
+42 STO 03
+43 90
+44 +
+45 2
+46 /
+47 TAN
+48 1/X
+49 ST* 00
+50 RCL 02
+51 "C"
+52 XEQ 11
+53 RCL 04
+54 "D"
+55 XEQ 11
+56 RCL 03
+57 "PHI"
+58 XEQ 11
+59 RCL 02
+60 RCL 00
+61 +
+62 "R1"
+63 GTO 11
+64 LBL B
+65 "R1?"
+66 PROMPT
+67 STO 00
+68 "R2?"
+69 PROMPT
+70 STO 01
+71 -
+72 "a?"
+73 FS? 01
+74 "c?"
+75 PROMPT
+76 RCL 00
+77 -
+78 STO 02
+79 "b?"
+80 FS? 01
+81 "d?"
+82 PROMPT
+83 RCL 01
+84 -
+85 -
+86 /
+87 FS?C 01
+88 RTN
+89 ATAN
+90 STO 03
+91 LASTX
+92 1/X
+93 RCL 00
+94 *
+95 RCL 02
+96 -
+97 CHS
+98 90
+99 RCL 03
+100 ST+ X
+101 -
+102 X<>Y
+103 GTO 05
+104 LBL C
+105 "H?"
+106 PROMPT
+107 "b?"
+108 PROMPT
+109 "a?"
+110 PROMPT
+111 STO 00
+112 -
+113 /
+114 ATAN
+115 STO 01
+116 CHS
+117 90
+118 +
+119 RCL 00
+120 RCL 01
+121 2
+122 /
+123 TAN
+124 1/X
+125 1
+126 +
+127 "R?"
+128 PROMPT
+129 *
+130 -
+131 LBL 05
+132 "X"
+133 XEQ 11
+134 RDN
+135 "PHI"
+136 GTO 11
+137 LBL D
+138 SF 01
+139 XEQ B
+140 ASIN
+141 STO 03
+142 RCL 00
+143 LASTX
+144 RCL 02
+145 *
+146 -
+147 RCL 03
+148 COS
+149 /
+150 GTO 05
+151 LBL 11
+152 "⊢="
+153 ARCL X
+154 AVIEW
+155 END

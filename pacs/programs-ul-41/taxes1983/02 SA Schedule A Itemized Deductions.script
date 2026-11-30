@@ -1,0 +1,40 @@
+model: 41cx
+source: HP-41 Users' Library Solutions, 1983 Taxes, Schedule A, book pages 21-22 (PDF pages 27-28), sample problem
+# Needs "SA" and the common routines "O" in memory; SIZE 051 as the book says.
+xeq: SIZE
+keys: 051
+raw: 07 O Common Routines.txt
+raw: 02 SA Schedule A Itemized Deductions.txt
+xeq: FIX
+keys: 0
+xeq: SA                        => SCHEDULE A
+keys: R/S                      => STATS: 0.
+keys: 2 R/S                    => AGI  : 0.
+keys: 47645 R/S                => DRUGS: 0.
+keys: 512 R/S                  => 1%AGI= 476.
+keys: R/S                      => NTDRG= 36.
+keys: R/S                      => DCTRS: 0.
+keys: 2340 R/S                 => TRNSP: 0.
+keys: 85 R/S                   => OTHER: 0.
+keys: 264 R/S                  => TOTAL= 2,725.
+keys: R/S                      => 5%AGI= 2,382.
+keys: R/S                      => NTMED= 343.
+keys: R/S                      => SLITX: 0.
+keys: 1373 R/S                 => RESTX: 0.
+keys: 833 R/S                  => SLSTX: 0.
+keys: 325 R/S                  => OTHER: 0.
+keys: R/S                      => TOTTX= 2,531.
+keys: R/S                      => MORTG: 0.
+keys: 2377 R/S                 => CDTCD: 0.
+keys: 62 R/S                   => OTHER: 0.
+keys: R/S                      => TOTIN= 2,439.
+keys: R/S                      => CNTRB: 0.
+keys: 560 R/S                  => CSLTY: 0.
+keys: R/S                      => DUES: 0.   # the book prints DUES : 0. ; the colon shares the cell of the space on the 41 display
+keys: 150 R/S                  => TXPRP: 0.
+keys: 40 R/S                   => OTHER: 0.
+keys: 44 R/S                   => TOTMS= 234.
+keys: R/S                      => GRDED= 6,107.
+keys: R/S                      => ZBRAM= 3,400.
+keys: R/S                      => DEDCT= 2,707.
+keys: R/S                      => 2,707.

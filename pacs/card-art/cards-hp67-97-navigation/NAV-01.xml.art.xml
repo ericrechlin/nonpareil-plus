@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art version="1" card-file="NAV-01.xml" source-url="https://literature.hpcalc.org/community/hp6797-pac-navigation-en.pdf" source-sha256="9cb296eea72544623992d47f3c5490de06b2e5d0abbdc143238ac3acfcbe33d3" page="10" render-scale="2600" crop="397,261,835,136" invert="false" image-sha256="7e03845a607685b7d012462f710776d7646a500df4b29a75b57af0f2cf4c5287" page-sha256="e091441e4674b07dfde0ccd8b73d9a529e6f973bd5ad9a5aed48bda45048113d" renderer="pdftoppm version 24.02.0" deskew-millidegrees="-112" />

@@ -1,0 +1,114 @@
+PROG
+100
+001: 23
+002: 11
+003: 35
+004: 83
+005: 22
+006: 01
+007: 34 01
+008: 34 01
+009: 34 02
+010: 51
+011: 34 04
+012: 61
+013: 23
+014: 09
+015: 84
+016: 35 07
+017: 22
+018: 09
+019: 23
+020: 01
+021: 33 01
+022: 24
+023: 23
+024: 12
+025: 35
+026: 83
+027: 22
+028: 02
+029: 34 03
+030: 34 02
+031: 22
+032: 09
+033: 23
+034: 02
+035: 41
+036: 34 03
+037: 01
+038: 61
+039: 33 03
+040: 35 07
+041: 33
+042: 61
+043: 02
+044: 22
+045: 09
+046: 23
+047: 13
+048: 35
+049: 83
+050: 22
+051: 03
+052: 34 05
+053: 34 04
+054: 22
+055: 09
+056: 23
+057: 03
+058: 41
+059: 34 05
+060: 01
+061: 61
+062: 33 05
+063: 35 07
+064: 33
+065: 61
+066: 04
+067: 22
+068: 09
+069: 23
+070: 14
+071: 31
+072: 43
+073: 31
+074: 42
+075: 21
+076: 83
+077: 02
+078: 24
+079: 23
+080: 15
+081: 41
+082: 01
+083: 33 08
+084: 35 08
+085: 24
+086: 35 01
+087: 35 01
+088: 35 01
+089: 35 01
+090: 35 01
+091: 35 01
+092: 35 01
+093: 35 01
+094: 35 01
+095: 35 01
+096: 35 01
+097: 35 01
+098: 35 01
+099: 35 01
+100: 35 01
+CARD
+6
+Title: STD-13A - Reconcile Checking Account
+A: <br>F Bal
+B: <br>SumChk
+C: <br>SumDep
+D: <br>Clear
+E: <br>Compute
+HELP
+1
+This program serves as an aid in reconciling personal checkbook tallies to bank statements. Inputs are outstanding checks (check which have not cancelled), outstanding deposits (deposits after the statement closing date), and bank statement balance.Outputs are final balance (this should agree with the personal checkbook tally), sum and total number of outstanding checks, and sum and number of outstanding deposits. All statement service charges should be subtracted from the checkbook tally before reconciling.
+END

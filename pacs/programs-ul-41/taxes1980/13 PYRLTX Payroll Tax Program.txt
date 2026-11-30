@@ -1,0 +1,156 @@
+; model: 41cx
+; title: PYRLTX Payroll Tax Program
+; source: HP-41 Users' Library Solutions: 1980 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1980-en.pdf
+
+; PYRLTX - Payroll Tax Program (federal income tax and FICA withholding, net pay), book pages 74-77 (PDF pages 78-81); listing on book pages 76-77.
+; The printed rate-table constants (steps 9-44, 74-90, 93-109) are transcribed from 250 dpi renderings of the scan.
+01 LBL "PYRLTX"
+02 "NO. OF W/H ALLO"
+03 "⊢W.?"
+04 PROMPT
+05 STO 03
+06 "PAYROLL PERIOD?"
+07 PROMPT
+08 LBL "DAILY"
+09 2.74
+10 ST* 03
+11 260
+12 GTO 04
+13 LBL "WEEKLY"
+14 19.23
+15 ST* 03
+16 52
+17 GTO 04
+18 LBL "BIWEEK"
+19 38.46
+20 ST* 03
+21 26
+22 GTO 04
+23 LBL "SEMI MO"
+24 41.66
+25 ST* 03
+26 24
+27 GTO 04
+28 LBL "MONTHLY"
+29 83.33
+30 ST* 03
+31 12
+32 GTO 04
+33 LBL "QURTRLY"
+34 250
+35 ST* 03
+36 4
+37 GTO 04
+38 LBL "SEMIANN"
+39 500
+40 ST* 03
+41 2
+42 GTO 04
+43 LBL "ANNUAL"
+44 1000
+45 ST* 03
+46 1
+47 LBL 04
+48 STO 02
+49 "GROSS PAY?"
+50 PROMPT
+51 STO 05
+52 6.13
+53 %
+54 STO 04
+55 RDN
+56 RCL 03
+57 -
+58 RCL 02
+59 *
+60 100
+61 /
+62 STO 00
+63 "SINGLE OR MARRI"
+64 CF 21
+65 "⊢ED?"
+66 AVIEW
+67 PSE
+68 "KEY 1 OR 2"
+69 PROMPT
+70 XEQ IND X
+71 XEQ 03
+72 GTO 10
+73 LBL 01
+74 1.5335445  ; printed 1.533544 with the final 5 wrapped to the next tape line
+75 STO 01
+76 CLX
+77 X<> 00
+78 14.2
+79 XEQ 03
+80 18.8
+81 XEQ 03
+82 35
+83 XEQ 03
+84 34
+85 XEQ 03
+86 40
+87 XEQ 03
+88 30
+89 XEQ 03
+90 53
+91 RTN
+92 LBL 02
+93 1.5333445  ; printed 1.533344 with the final 5 wrapped to the next tape line
+94 STO 01
+95 CLX
+96 X<> 00
+97 24
+98 XEQ 03
+99 42
+100 XEQ 03
+101 43
+102 XEQ 03
+103 41
+104 XEQ 03
+105 42
+106 XEQ 03
+107 44
+108 XEQ 03
+109 53
+110 RTN
+111 LBL 03
+112 -
+113 X<=0?
+114 RTN
+115 10
+116 ST* 01
+117 CLX
+118 RCL 01
+119 FRC
+120 X<> 01
+121 INT
+122 %
+123 ST+ 00
+124 RDN
+125 RTN
+126 LBL 10
+127 X<> 00
+128 100
+129 *
+130 RCL 02
+131 /
+132 RND
+133 "FED INC TAX W/H"
+134 SF 21
+135 "⊢="
+136 ARCL X
+137 AVIEW
+138 "FICA TAX W/H="
+139 ARCL 04
+140 AVIEW
+141 RCL 04
+142 +
+143 CHS
+144 RCL 05
+145 +
+146 "NET PAY="
+147 ARCL X
+148 AVIEW
+149 END

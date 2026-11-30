@@ -1,0 +1,23 @@
+model: 41cx
+# 41cx: the loader imports the RAW before the script runs, and the 41cv default memory holds about 310 bytes of program (this one has 361).
+source: HP-41 Users' Library Solutions: Civil Engineering, book pages 8-9 (PDF pages 12-13), example 1
+raw: 02 Reinforced Concrete Beams.txt
+keys: USER
+xeq: SIZE
+keys: 011
+xeq: ENG                       => AS?
+keys: 1 R/S                    => b?
+keys: 18 R/S                   => M?
+keys: 1.2 EEX 6 R/S            => d?
+keys: 26 R/S                   => FC?
+keys: 3500 R/S                 => FY?
+keys: 50000 R/S
+keys: A
+# the flashing 10.50 (PSE loop) is stopped with R/S, as the book says
+keys: R/S
+keys: RDN                      => 1.045 00
+keys: RDN                      => 1.872 00
+# the book prints [STO] -1 here; STO 01 (the As register) is meant
+keys: STO 01
+keys: 1 STO 03
+keys: C                        => M=2.116E6

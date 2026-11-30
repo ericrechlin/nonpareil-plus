@@ -1,0 +1,19 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Surveying, book page 16 (PDF page 22), example
+raw: 02 Two Instrument Radial Survey.txt
+keys: USER
+xeq: SIZE
+keys: 014
+keys: XEQ ALPHA shift 2 I R S ALPHA => NT ? ET
+keys: 100 ENTER 150 F          => ELT=?
+keys: 3476.5 G                 => HIT=?
+keys: 4.45 H                   => AZ=?
+keys: 107.4522 I               => AR ? SD ? ?
+keys: 65.2718 ENTER 10.71 ENTER 89.1354 A => AR ? SD ? ?
+keys: 75.1409 ENTER 157.36 ENTER 90.4838 B => HIP=?
+keys: 5.66 C                   => COMPUTE ?
+keys: E                        => HD=167.8827
+keys: R/S                      => AZ=182.5931
+keys: R/S                      => NP=-67.6539
+keys: R/S                      => EP=141.2373
+keys: R/S                      => ELP=3,472.9148

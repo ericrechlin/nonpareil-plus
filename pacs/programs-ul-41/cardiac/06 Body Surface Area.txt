@@ -1,0 +1,89 @@
+; model: 41cv
+; title: Body Surface Area
+; source: HP-41 Users' Library Solutions: Cardiac/Pulmonary
+; source: https://literature.hpcalc.org/community/hp41-ul-cardiac-en.pdf
+
+01 LBL "BSA"
+02 FIX 2
+03 SF 21
+04 SF 27
+05 LBL A
+06 "HT=?"
+07 PROMPT
+08 X>0?
+09 GTO 01
+10 CHS
+11 2.54
+12 *
+13 LBL 01
+14 STO 05
+15 "WT=?"
+16 PROMPT
+17 X>0?
+18 GTO 02
+19 CHS
+20 2.205
+21 /
+22 LBL 02
+23 STO 06
+24 "B/D?"
+25 AON
+26 PROMPT
+27 "⊢A"
+28 AOFF
+29 ASTO X
+30 GTO IND X
+31 LBL D
+32 LBL "DA"
+33 RCL 05
+34 .725
+35 Y↑X
+36 RCL 06
+37 .425
+38 Y↑X
+39 *
+40 139.2
+41 /
+42 STO 07
+43 "DUBOIS BSA"
+44 GTO 10
+45 LBL B
+46 LBL "BA"
+47 RCL 05
+48 .3
+49 Y↑X
+50 RCL 06
+51 1 E3
+52 *
+53 ENTER↑
+54 LOG
+55 .0188
+56 *
+57 .7285
+58 -
+59 Y↑X
+60 /
+61 3118
+62 /
+63 STO 07
+64 "BOYD BSA"
+65 GTO 10
+66 LBL C
+67 RCL 08
+68 "CO"
+69 XEQ 09
+70 STO 08
+71 RCL 07
+72 /
+73 "CI"
+74 LBL 10
+75 "⊢="
+76 ARCL X
+77 AVIEW
+78 RTN
+79 LBL 09
+80 "⊢="
+81 ARCL X
+82 "⊢?"
+83 PROMPT
+84 END

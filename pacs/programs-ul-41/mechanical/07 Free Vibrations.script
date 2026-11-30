@@ -1,0 +1,25 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Mechanical Engineering, book page 51 (PDF page 55), example
+raw: 07 Free Vibrations.txt
+keys: USER
+xeq: SIZE
+keys: 016
+xeq: VIB                       => M?
+keys: 20 R/S                   => C?
+keys: 50 R/S                   => K?
+keys: 20 ENTER 980 * 10 / R/S  => W=9.820
+keys: B                        => C=395.980
+keys: C                        => X?
+keys: 4 R/S                    => dX?
+keys: 0 R/S                    => T?
+keys: 0 R/S                    => X=4.000
+keys: R/S                      => dX=-1.000E-9
+keys: R/S                      => d2X=-392.000
+keys: D                        => T?
+keys: .1 R/S                   => X=2.334
+keys: R/S                      => dX=-29.296
+keys: R/S                      => d2X=-155.493
+keys: D                        => T?
+keys: 1 R/S                    => X=-1.114
+keys: R/S                      => dX=4.406
+keys: R/S                      => d2X=98.132

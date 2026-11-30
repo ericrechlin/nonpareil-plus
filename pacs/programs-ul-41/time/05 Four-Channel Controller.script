@@ -1,0 +1,57 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Time, book pages 50-52 (PDF 54-56), blood sugar test (example 1) and studio channels (example 3)
+# 469 bytes: the 41CX (Time module and Extended Functions built in, so no module: line).
+raw: 05 Four-Channel Controller.txt
+xeq: SIZE
+keys: 042
+keys: XEQ ALPHA shift 4 C O N ALPHA        => DATA X?
+keys: 3 R/S                                => NAME?
+# Message and names are typed in ALPHA mode (the program turns it on): 0 is the space key, shift / is "/".
+keys: B L T E S T R/S                      => ALARM/HMS?
+keys: .3 R/S                               => RESET?
+keys: 1 R/S                                => PRGM?
+keys: R/S                                  => BLTEST
+xeq: DATA                                  => CHANNEL?
+keys: 1 R/S                                => NOTES?
+keys: F A S T I N G 0 B L shift / S R/S    => DATA?
+keys: 80 R/S                               => 80.0000
+xeq: DATA                                  => CHANNEL?
+keys: 1 R/S                                => NOTES?
+keys: M O E 0 S U G A R R/S                => DATA?
+keys: 162 R/S                              => 162.0000
+# Recall the data of channel 1. The book assumes the printer is enabled (flag 21 set; R/S is not needed with one).
+# The elapsed times (book: 00:01:45.41 and 00:31:50.41, marked ** as approximate) depend on how long the example
+# took to run, so they are not checked. KNOWN DIFFERENCE: the first value shows as 80.000000 (book: 80.0).
+xeq: SF
+keys: 21
+keys: 1
+xeq: C                                     => BLTEST
+keys: R/S
+keys: R/S                                  => FASTING BL/S
+keys: R/S                                  => 80.000000
+keys: R/S
+keys: R/S                                  => MOE SUGAR
+keys: R/S                                  => 162.000000
+keys: R/S                                  => END
+# Example 2 (a control alarm that runs the HP-IL voltmeter program "V") needs an HP-IL loop and is not scripted.
+# Example 3: initialise channels 3 and 4.
+keys: 3
+xeq: b                                     => NAME?
+keys: M O D E L R/S                        => ALARM/HMS?
+keys: R/S                                  => MODEL
+keys: 4
+xeq: b                                     => NAME?
+keys: P R I N T S R/S                      => ALARM/HMS?
+keys: .3 R/S                               => RESET?
+keys: R/S                                  => PRGM?
+keys: R/S                                  => PRINTS
+keys: R/S                                  => ALARM/HMS?
+keys: 1 R/S                                => RESET?
+keys: .05 R/S                              => PRGM?
+keys: R/S                                  => PRINTS
+xeq: DATA                                  => CHANNEL?
+keys: 3 R/S                                => NOTES?
+keys: M O D E L R/S                        => DATA?
+keys: 25 R/S                               => 25.000000
+keys: 3
+xeq: C                                     => MODEL

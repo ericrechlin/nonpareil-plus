@@ -1,0 +1,30 @@
+; model: 41cv
+; title: Account Posting
+; source: HP-41 Users' Library Solutions: Small Business
+; source: https://literature.hpcalc.org/community/hp41-ul-smallbusiness-en.pdf
+
+; Small Business, Account Posting: POST (book page 20, PDF 26)
+01 LBL "POST"
+02 LBL A
+03 "ACCOUNT NO. ?"
+04 PROMPT
+05 "AMOUNT ?"
+06 PROMPT
+07 ST+ IND Y
+08 GTO A
+09 LBL B
+10 .024
+11 ENTER↑
+12 0
+13 LBL 01
+14 RCL IND Y
+15 +
+16 ISG Y
+17 GTO 01
+18 "G.T.=$"
+19 ARCL X
+20 PROMPT
+21 PRA
+22 PRREG
+23 STOP
+24 .END.

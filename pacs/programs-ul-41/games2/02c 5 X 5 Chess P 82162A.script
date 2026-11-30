@@ -1,0 +1,13 @@
+model: 41cx
+module: 82143a.mod
+raw: 02c 5 X 5 Chess P 82162A.txt
+source: HP-41 Users' Library Solutions: Games II, 5 X 5 Chess, print-board routine P (PDF page 40)
+# P prints the board held in R37-R96 with the BLDSPEC characters of the data card (R37-R49 must hold alpha
+# data, the book says); the book shows the output only as a picture (PDF page 31). The script puts one
+# alpha character in R43 (the empty-square character, which empty board registers select) and runs P:
+# the program's last numeric step leaves 4.009 in X (step 33), shown as 4.0090 in FIX 4.
+xeq: SIZE
+keys: 097
+alpha: A
+keys: ALPHA shift STO 4 3 ALPHA
+xeq: P                         => 4.0090

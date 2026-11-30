@@ -1,0 +1,12 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Antennas, book page 2 (PDF page 8), loaded vertical antenna example
+raw: 01 Loaded Vertical Antennas.txt
+xeq: SIZE
+keys: 010
+xeq: LVA                       => A?
+keys: 24 R/S                   => B?
+keys: 55 R/S                   => C?
+keys: 55 R/S                   => a?
+keys: .125 R/S                 => F?
+keys: 7.2 R/S                  => L=41.24
+keys: R/S                      => R=3.87

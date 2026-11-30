@@ -1,0 +1,22 @@
+# Printed June 1974 Standard manual page 47. June 1974 STD-15B published real and complex roots. Legacy filename STD15A contains revision B; earlier STD-15A manual lists real roots in opposite order.
+card pacs/cards-hp65-standard/STD-15A.prog
+keys 73 41
+expect 2.00
+keys 63 41
+expect 5.00
+keys 74 11
+expect 0.06
+keys 12
+expect -1.50
+keys 84
+expect -1.00
+keys 73 41
+expect 2.00
+keys 74 41
+expect 3.00
+keys 62 11
+expect -1.44
+keys 13
+expect -0.75
+keys 84
+expect 1.20

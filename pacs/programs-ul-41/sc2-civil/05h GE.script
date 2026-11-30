@@ -1,0 +1,44 @@
+model: 41cx
+xeq: SIZE
+keys: 014
+raw: 05g Q.txt
+raw: 05h GE.txt
+raw: 05o FF.txt
+# end code GE (G at 0, E at the end), beam of length 100, load 100 at 50: the EE-state registers of that load are keyed
+# (R02 = R04 = -1250, R03 = 50, load table 50, -100, code 3, pointer 11), then the end code runs; values from beam theory
+# (05 36 Beams.formula.py): EIy at 0, 25 and 50, V, M and EI*theta at 0, M at 50
+xeq: CLRG
+keys: 8 STO 07
+keys: 100 STO 05
+keys: 1250 CHS STO 02
+keys: 50 STO 03
+keys: 1250 CHS STO 04
+keys: 50 STO 08
+keys: 100 CHS STO 09
+keys: 3 STO 10
+keys: 11 STO 07
+xeq: GE                        => a =
+keys: 1 CHS R/S                => 0.0000
+xeq: SF
+keys: 00
+keys: 0 STO 06
+keys: 0 STO 05
+xeq: GG                        => -4,166,666.667
+keys: 3 CHS STO 06
+keys: 0 STO 05
+xeq: GG                        => 0.0000
+keys: 2 CHS STO 06
+keys: 0 STO 05
+xeq: GG                        => 1,250.0000
+keys: 1 CHS STO 06
+keys: 0 STO 05
+xeq: GG                        => 0.0000
+keys: 0 STO 06
+keys: 25 STO 05
+xeq: GG                        => -3,776,041.667
+keys: 0 STO 06
+keys: 50 STO 05
+xeq: GG                        => -2,604,166.667
+keys: 2 CHS STO 06
+keys: 50 STO 05
+xeq: GG                        => 1,250.0000

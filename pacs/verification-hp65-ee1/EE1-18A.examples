@@ -1,0 +1,19 @@
+# Printed EE1 manual pages [54, 55]; scan-checked keys.
+card pacs/cards-hp65-ee1/EE1-18A.prog
+keys 24 84 83 72 15 11 72 82 82 82 82 82 82 82 82 12 15 13 21 83 63
+expect 0.00066
+keys 15 14 21 73
+expect 2.61-03
+keys 14 21 83 73
+expect 0.83
+
+# Manual p128 corrected coefficient 25.59; original .0256 retained unchanged.
+card pacs/cards-hp65-ee1/EE1-18A-corrected.prog
+keys 24 84 83 72 15 11 72 82 82 82 82 82 82 82 82 12 15 13 21 83 63
+expect 0.00066
+keys 15 14 21 73
+expect 2.61-03
+keys 14 21 83 73
+expect 0.83
+keys 83 82 63 15 11 83 73 11 72 15 12 13 21 73
+expect 1.0805

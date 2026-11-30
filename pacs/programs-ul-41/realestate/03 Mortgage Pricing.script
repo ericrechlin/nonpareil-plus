@@ -1,0 +1,17 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Real Estate, book page 14 (PDF page 20), example
+raw: 03 Mortgage Pricing.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 021
+xeq: MPRC                      => I1 ?
+keys: 9.5 ENTER 12 /  R/S      => PMT1 ?
+keys: 1161.67 R/S              => PV1 ?
+keys: 125647 R/S               => I2 ?
+keys: 10.25 ENTER 12 /  R/S    => PMT2 ?
+keys: 2300 R/S                 => PV2 ?
+keys: 214123 R/S               => YIELD ?
+keys: 22.5 ENTER 12 /  R/S     => MORT. P.=246.00
+keys: R/S                      => MORT. P.=186.44
+keys: R/S                      => RICE=57,510.36

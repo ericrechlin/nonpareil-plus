@@ -1,0 +1,47 @@
+# Card chain CL04 (Body Surface Area, CL1-04A) -> CL05 (Urea Clearance, CL1-05A):
+# CL05 Example 2, PDF page 37 (manual 05-04). Patient 10142, male, 188 cm, 88.5 kg;
+# urine flow 2.7 ml/min, Uurea 798, Burea 21, corrected for BSA (Dubois).
+# Run with: np-stamp-card --verify <kml> manifest.xml CL04,CL04-2 CL04.chain-cl05.examples
+# Part 1, on the CL04 card (published keystrokes, PDF page 37). flag 0 is set first so
+# f D toggles print off (published 0.00).
+setflag 0
+key DEG
+fix 2
+key d
+expect 0.00
+input 188
+key A
+expect 188.00
+input 88.5
+key B
+expect 88.50
+key C
+# Dubois BSA, left at full precision in register A for CL05.
+expect 2.15
+# Part 2: load Urea Clearance side 1 and side 2 (registers are kept), PDF page 37.
+card CL-05.xml
+card CL-05-2.xml
+# CL05 SET STATUS (L05-02, PDF page 121): flag 0 ON, flags 1-3 OFF, DEG, FIX 2.
+setflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+key DEG
+fix 2
+input 10142
+key c
+expect 10142.05
+# f B: COR BSA?, shows the BSA recalled from register A (not keyed).
+key b
+expect 2.15
+input 2.7
+key B
+expect 2.17
+input 798
+key C
+expect 798.00
+input 21
+key D
+expect 82.53
+key E
+expect 109.76

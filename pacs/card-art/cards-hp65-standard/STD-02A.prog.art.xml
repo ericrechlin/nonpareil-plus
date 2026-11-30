@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art version="1" card-file="STD-02A.prog" source-url="https://literature.hpcalc.org/community/hp65-pac-standard-en.pdf" source-sha256="c85bea9017473f8cb707bb21b1e6901e263792e58fb6b3da3a8867ae23e0643d" page="14" render-scale="2700" crop="410,338,880,145" invert="true" image-sha256="c61c5961426251c66f0ed3667c2f24f2d6acd5feeb9d40de13c9ca2dcd09ca57" page-sha256="ddd13da241a2f01cc3e4cdd9f7b6347d76b13ef64d9cc3713797997a85eaffd7" renderer="pdftoppm version 24.02.0" deskew-millidegrees="-200" />

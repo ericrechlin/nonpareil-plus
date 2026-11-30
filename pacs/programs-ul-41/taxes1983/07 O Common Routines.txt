@@ -1,0 +1,119 @@
+; model: 41cx
+; title: O Common Routines
+; source: HP-41 Users' Library Solutions: 1983 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1983-en.pdf
+
+; O - Common Routines (entry points "O" "P" "Q" "S" "T" "U" "V" "W" "X" "Y" "Z"), book pages 93-97 (PDF 99-103); listing on book page 96 (PDF 102); 111 steps, 235 bytes.
+; Printed with wrapped operands (GTO IND 01, GTO IND Z, STO IND 27, RCL IND X, STO IND 00, RCL IND 00), written here as one step.
+; Step 02 prints six "=" signs (the description of the routine mentions 12); the printed tape and the 235-byte count agree with six.
+01 LBL "O"
+02 "======"
+03 ASTO T
+04 ARCL T
+05 FS? 55
+06 AVIEW
+07 RTN
+08 LBL "P"
+09 FC?C 00
+10 SF 00
+11 RTN
+12 LBL "Q"
+13 ASTO T
+14 "⊢S"
+15 ASTO Z
+16 "SCHED "
+17 ARCL T
+18 "⊢ ?"
+19 AON
+20 STOP
+21 AOFF
+22 ASTO X
+23 "Y"
+24 ASTO Y
+25 X=Y?
+26 GTO IND Z
+27 RTN
+28 LBL "U"
+29 CF 05
+30 CF 06
+31 CF 08
+32 CF 09
+33 SF 21
+34 ADV
+35 AVIEW
+36 ADV
+37 CF 12
+38 1
+39 STO 00
+40 RDN
+41 "STATS"
+42 X=0?
+43 RTN
+44 LBL "T"
+45 STO 27
+46 CLX
+47 STO IND 27
+48 RTN
+49 LBL "W"
+50 17
+51 GTO IND 01
+52 LBL 05
+53 LBL 02
+54 11
+55 +
+56 LBL 04
+57 LBL 01
+58 6
+59 +
+60 LBL 03
+61 1 E2
+62 *
+63 RTN
+64 LBL "S"
+65 RCL 00
+66 2
+67 -
+68 RCL IND X
+69 X<>Y
+70 RDN
+71 X<>Y
+72 -
+73 X<0?
+74 CLX
+75 FC? 06
+76 STO IND 00
+77 GTO 06
+78 LBL "V"
+79 SF 08
+80 LBL "X"
+81 LBL 06
+82 SF 05
+83 "⊢= "
+84 GTO 00
+85 LBL "Y"
+86 SF 06
+87 LBL "Z"
+88 CF 05
+89 CF 08
+90 "⊢: "
+91 RCL IND 00
+92 ARCL X
+93 FC? 00
+94 PROMPT
+95 STO IND 00
+96 ASTO T
+97 CLA
+98 ARCL T
+99 "⊢ "
+100 LBL 00
+101 ARCL X
+102 FC? 55
+103 FS?C 05
+104 AVIEW
+105 CLD
+106 RND
+107 FS?C 06
+108 ST+ IND 27
+109 FC?C 08
+110 ISG 00
+111 .END.

@@ -1,0 +1,11 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Calendars, book pages 1 and 2 (PDF pages 5 and 6), examples 1 and 2
+raw: 01 Calendar Date-Julian Date Conversions.txt
+xeq: SIZE
+keys: 007
+# Example 1: Julian Day number for July 4, 1979
+xeq: JUL                       => MM.DDYYYY ?
+keys: 7.041979 R/S             => JD=2,444,059.
+# Example 2: Gregorian date for Julian Date 2,444,233
+xeq: CAL                       => JULIAN DAY?
+keys: 2444233 R/S              => 12-25-1979

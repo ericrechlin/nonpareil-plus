@@ -1,0 +1,105 @@
+; model: 41cv
+; title: Break-Even Analysis
+; source: HP-41 Users' Library Solutions: Business Stat/Marketing/Sales
+; source: https://literature.hpcalc.org/community/hp41-ul-business-en.pdf
+
+01 LBL "BEA"
+02 1.1
+03 STO 00
+04 CF 22
+05 "FIXED ?"
+06 XEQ 09
+07 "PRICE ?"
+08 XEQ 09
+09 "VARIABLE ?"
+10 XEQ 09
+11 "UNITS ?"
+12 XEQ 09
+13 "G. PROFIT ?"
+14 XEQ 09
+15 GTO IND 06
+16 LBL 01
+17 RCL 02
+18 RCL 03
+19 -
+20 RCL 04
+21 *
+22 RCL 05
+23 -
+24 STO 01
+25 "FIXED"
+26 XEQ 00
+27 LBL 02
+28 RCL 01
+29 RCL 05
+30 +
+31 RCL 04
+32 /
+33 RCL 03
+34 +
+35 STO 02
+36 "PRICE"
+37 XEQ 00
+38 LBL 03
+39 RCL 02
+40 RCL 01
+41 RCL 05
+42 +
+43 RCL 04
+44 /
+45 -
+46 STO 03
+47 "VAR."
+48 XEQ 00
+49 LBL 04
+50 RCL 01
+51 RCL 05
+52 +
+53 RCL 02
+54 RCL 03
+55 -
+56 /
+57 STO 04
+58 "UNITS="
+59 ARCL X
+60 PROMPT
+61 LBL 05
+62 RCL 02
+63 RCL 03
+64 -
+65 RCL 04
+66 *
+67 RCL 01
+68 -
+69 STO 05
+70 "G.P."
+71 XEQ 00
+72 LBL B
+73 "UNITS ?"
+74 PROMPT
+75 RCL 02
+76 RCL 03
+77 -
+78 *
+79 STO 06
+80 RCL 06
+81 RCL 01
+82 -
+83 /
+84 "% LEV.="
+85 ARCL X
+86 PROMPT
+87 LBL 00
+88 "⊢=$"
+89 ARCL X
+90 PROMPT
+91 RTN
+92 LBL 09
+93 PROMPT
+94 STO IND 00
+95 RCL 00
+96 FC?C 22
+97 STO 06
+98 ISG 00
+99 RTN
+100 END ; printed .END. (the ROM lists END)

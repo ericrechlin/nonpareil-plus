@@ -1,0 +1,25 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Mechanical Engineering, book page 35 (PDF page 39), examples 1 and 2
+raw: 05 Spring Constant.txt
+xeq: SIZE
+keys: 005
+xeq: SP                        => X1?
+keys: 4 R/S                    => F1?
+keys: 0 R/S                    => X2?
+keys: 2.8 R/S                  => F2?
+keys: 270 R/S                  => K?
+keys: R/S
+xeq: K                         => K=225.00
+keys: 2.5 STO 02
+# KNOWN DIFFERENCE: the book prints F2=377.50. F2 = F1 + k(X1 - X2) = 0 + 225*(4 - 2.5) = 337.50,
+# which is what the calculator shows (printed digit transposition in the book).
+keys: XEQ ALPHA F shift 2 ALPHA => F2=337.50
+xeq: SP                        => X1?
+keys: 10 R/S                   => F1?
+keys: 215.93 R/S               => X2?
+keys: 10.25 R/S                => F2?
+keys: 222.60 R/S               => K?
+keys: R/S
+xeq: K                         => K=-26.68
+keys: 219.97 STO 03
+keys: XEQ ALPHA X shift 2 ALPHA => X2=10.15

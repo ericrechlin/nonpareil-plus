@@ -1,0 +1,16 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Test Statistics, book page 11 (PDF page 17), example
+raw: 03 Differences Among Proportions.txt
+keys: USER
+xeq: SIZE
+keys: 010
+xeq: DIFF                      => N1 ?
+keys: 400 R/S                  => X1 ?
+keys: 232 R/S                  => N2 ?
+keys: 500 R/S                  => X2 ?
+keys: 260 R/S                  => N3 ?
+keys: 400 R/S                  => X3 ?
+keys: 197 R/S                  => N4 ?
+keys: E                        => CHI-SQ=6.47
+keys: R/S                      => dF=2.00
+keys: R/S                      => THETA=0.53

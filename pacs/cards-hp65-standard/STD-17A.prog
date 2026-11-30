@@ -1,0 +1,116 @@
+PROG 100
+001: 23
+002: 11
+003: 21
+004: 83
+005: 00
+006: 01
+007: 05
+008: 33 01
+009: 31
+010: 51
+011: 15
+012: 23
+013: 13
+014: 31
+015: 51
+016: 00
+017: 33 03
+018: 23
+019: 02
+020: 34 03
+021: 03
+022: 35 23
+023: 01
+024: 12
+025: 23
+026: 01
+027: 01
+028: 33
+029: 61
+030: 03
+031: 34 01
+032: 01
+033: 51
+034: 34 03
+035: 51
+036: 04
+037: 81
+038: 31
+039: 83
+040: 35 00
+041: 51
+042: 00
+043: 35 21
+044: 22
+045: 02
+046: 34 03
+047: 23
+048: 12
+049: 33
+050: 51
+051: 01
+052: 34 01
+053: 00
+054: 35 21
+055: 22
+056: 15
+057: 32
+058: 61
+059: 22
+060: 08
+061: 21
+062: 83
+063: 01
+064: 03
+065: 05
+066: 00
+067: 07
+068: 83
+069: 01
+070: 84
+071: 23
+072: 08
+073: 05
+074: 05
+075: 01
+076: 07
+077: 08
+078: 84
+079: 23
+080: 15
+081: 34 01
+082: 31
+083: 61
+084: 42
+085: 35 01
+086: 32
+087: 51
+088: 84
+089: 35 01
+090: 35 01
+091: 35 01
+092: 35 01
+093: 35 01
+094: 35 01
+095: 35 01
+096: 35 01
+097: 35 01
+098: 35 01
+099: 35 01
+100: 35 01
+CARD
+6
+Title: STD-17A - The Game of Nimb
+A: <br>START
+B: <br>IF- YOU
+C: <br>IF+ ME
+D:
+E: 
+HELP
+1
+Nimb is a game virtually every computer knows and loves. The HP-65 is no exception. The rules are quite simple. Starting with a total of fifteen objects (or in this case the number fifteen) each player alternately subtracts one, two, or three, until only one is left.
+The player forced to take the last one is the loser. A negative sign indicates that it is the users move while a positive display indicates it is the HP-65's turn.As the challenger you are allowed to make the first move. It is possible to win but you must remember that your HP-65 is a master at this game and will not allow you to make an error and win. *
+Simply follow the user instruction form to play the game.Notes:The algorithm used in this game is general. Any positive integer value may be used for a starting value. Simply store it in register 1 after pressing A.* The HP-65 expects only chivalrous opponents. You could cheat by selecting numbers other than one, two
+or three.
+END

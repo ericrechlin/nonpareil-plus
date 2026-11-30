@@ -1,0 +1,14 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Physics, book page 77 (PDF page 81), j1=3/2, j2=2, J=5/2, M1=1/2, M2=0, M=1/2
+raw: 10 Clebsch-Gordan Coefficients and 3J Symbols.txt
+xeq: SIZE
+# the book prints 2.9277 E-1 and 1.1952 E-1 (spaced exponent); SCI 4 shows E-1
+keys: 018
+xeq: CGC                       => J1=?
+keys: 1.5 R/S                  => J2=?
+keys: 2 R/S                    => J=?
+keys: 2.5 R/S                  => M1=?
+keys: .5 R/S                   => M2=?
+keys: 0 R/S                    => M=?
+keys: .5 R/S                   => C.G.=2.9277E-1
+keys: R/S                      => 3J=1.1952E-1

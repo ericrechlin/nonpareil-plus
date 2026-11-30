@@ -1,0 +1,11 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Optometry 2, book page 7 (PDF 13), example
+raw: 02 Effective Power of Spectacle Lenses at Corneal Plane.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 002
+xeq: EFF                       => FC ?
+keys: R/S                      => FS ?
+keys: 9 CHS R/S                => d ?
+keys: 13 R/S                   => FC=-8.06

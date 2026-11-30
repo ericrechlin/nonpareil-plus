@@ -1,0 +1,61 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Home Construction Estimating, book page 31 (PDF page 37), example
+raw: 06 Wall and Ceiling Areas Estimate.txt
+xeq: FIX
+keys: 0
+keys: USER
+xeq: SIZE
+keys: 005
+xeq: AREA                      => HEIGHT ?
+keys: 7 R/S                    => LENGTH ?
+keys: 12 R/S                   => WIDTH ?
+keys: 14 R/S                   => OPENINGS ?
+keys: 86 R/S                   => N. WALL=278.
+keys: R/S                      => CEIL.=168.
+keys: R/S                      => TOTAL=446.
+# the book's display column is one line out of step here; with A at each TOTAL prompt the loop runs as printed
+keys: A                        => LENGTH ?
+keys: 8 R/S                    => WIDTH ?
+keys: 10 R/S                   => OPENINGS ?
+keys: 73 R/S                   => N. WALL=179.
+keys: R/S
+keys: R/S                      => TOTAL=259.
+keys: A                        => LENGTH ?
+keys: 3 R/S                    => WIDTH ?
+keys: 7 R/S                    => OPENINGS ?
+keys: 40 R/S                   => N. WALL=100.
+keys: R/S
+keys: R/S                      => TOTAL=121.
+keys: A                        => LENGTH ?
+keys: 16 R/S                   => WIDTH ?
+keys: 14 R/S                   => OPENINGS ?
+keys: 99 R/S                   => N. WALL=321.
+keys: R/S
+keys: R/S                      => TOTAL=545.
+keys: A                        => LENGTH ?
+keys: 4 R/S                    => WIDTH ?
+keys: 10 R/S                   => OPENINGS ?
+keys: 20 R/S                   => N. WALL=176.
+keys: R/S
+keys: R/S                      => TOTAL=216.
+keys: A                        => LENGTH ?
+keys: 16 R/S                   => WIDTH ?
+keys: 4 R/S                    => OPENINGS ?
+keys: 204 R/S                  => N. WALL=76.
+keys: R/S
+keys: R/S                      => TOTAL=140.
+keys: A                        => LENGTH ?
+keys: 20 R/S                   => WIDTH ?
+keys: 14 R/S                   => OPENINGS ?
+keys: 102 R/S                  => N. WALL=374.
+keys: R/S
+keys: R/S                      => TOTAL=654.
+keys: A                        => LENGTH ?
+keys: 14 R/S                   => WIDTH ?
+keys: 28 R/S                   => OPENINGS ?
+keys: 103 R/S                  => N. WALL=485.
+keys: R/S
+keys: R/S                      => TOTAL=877.
+keys: R/S                      => T.N. WALL=1,989.
+keys: R/S                      => T.G. WALL=2,716.
+keys: R/S                      => T. CEIL.=1,269.

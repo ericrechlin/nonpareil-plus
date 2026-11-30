@@ -1,0 +1,26 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Control Systems, book page 50 (PDF page 56), example
+raw: 08 Aid to Root Locus Plots II Complex Poles.txt
+xeq: SIZE
+keys: 009
+keys: XEQ ALPHA R O O T S 0 shift 2 ALPHA   => Z1?
+keys: 1 R/S                    => Z2?
+keys: 2 R/S                    => P1?
+keys: 1 R/S                    => P2?
+keys: 2 R/S                    => A?
+keys: 12 R/S                   => B?
+keys: 5 R/S                    => a?
+keys: 1 CHS R/S                => W?
+keys: 12 R/S
+wait: 120                      => K=2749.323
+keys: R/S                      => W=11.134
+keys: R/S                      => a?
+keys: 2 CHS R/S                => W?
+keys: 10 R/S
+wait: 120                      => K=1780.106
+keys: R/S                      => W=9.220
+keys: R/S                      => a?
+keys: 4 CHS R/S                => W?
+keys: 5.5 R/S
+wait: 120                      => K=656.209
+keys: R/S                      => W=5.002

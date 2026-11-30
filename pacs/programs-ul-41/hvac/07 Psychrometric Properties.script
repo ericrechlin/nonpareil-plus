@@ -1,0 +1,44 @@
+model: 41cx
+module: 82143a.mod
+source: HP-41 Users' Library Solutions: HVAC, book page 42 (PDF 46), examples 1 and 2
+raw: 07 Psychrometric Properties.txt
+xeq: FIX
+keys: 4
+xeq: SIZE
+keys: 010
+# Example 1: SI units, P = 101.325 kPa, Tdb = 25 C, Twb = 20 C. The printer is plugged in, so the results go to the
+# tape and the program goes straight on (the book's [R/S]* is for a calculator without a printer).
+xeq: PSYCHSI                   => P=?
+keys: 101.325 R/S              => Tdb=?
+keys: 25 R/S                   => TWb REL PV
+print: P=101.3250
+print: Tdb=25.0000
+print: PSAT=3.1762
+keys: A                        => TWb=?
+keys: 20 R/S
+wait: 60                       => P=?
+print: TWb=20.0000
+print: TdP=17.6023
+print: PV=2.0166
+print: W=0.0126
+print: REL=63.4931
+print: H=57.2983
+print: V=860.7494
+# Example 2: English units, P = 25 psi, Tdb = 70 F, PV = 0.182 psi
+xeq: PSYCHE                    => P=?
+keys: 25 R/S                   => Tdb=?
+keys: 70 R/S                   => TWb REL PV
+print: P=25.0000
+print: Tdb=70.0000
+print: PSAT=0.3640
+keys: E                        => PV=?
+keys: .182 R/S
+wait: 60                       => P=?
+print: PV=0.1820
+print: TWb=60.8398
+print: TdP=50.5726
+print: PV=0.1820
+print: W=0.0046
+print: REL=49.9988
+print: H=21.7817
+print: V=7.8987

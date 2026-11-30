@@ -1,0 +1,10 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: HVAC, book page 65 (PDF 69), examples 1 and 2
+raw: 09 Decibel Addition and Subtraction.txt
+xeq: FIX
+keys: 2
+# The labels are lower case ("dB-" at step 5, "dB+" at step 1), so the program is started with GTO .nnn and R/S.
+# Example 1: 74 dB total, 72 dB background -> 69.67 dB
+keys: 74 ENTER 72 shift RCL . 0 0 5 R/S => 69.67 dB
+# Example 2: 90 dB compressor, 85 dB background. The book prints 91.19dB (no space); step 15 is "⊢ dB" as printed.
+keys: 90 ENTER 85 shift RCL . 0 0 1 R/S => 91.19 dB

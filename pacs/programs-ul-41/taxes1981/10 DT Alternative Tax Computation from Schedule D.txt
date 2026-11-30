@@ -1,0 +1,96 @@
+; model: 41cv
+; title: DT Alternative Tax Computation from Schedule D
+; source: HP-41 Users' Library Solutions: 1981 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1981-en.pdf
+
+; DT - Alternative Tax Computation from Schedule D, book pages 68-74 (PDF pages 72-78); listing on book page 74.
+01 LBL "DT"
+02 LBL "AT"
+03 LBL 00
+04 " SCH D TAX"
+05 FS?C 25
+06 FC? 21
+07 PROMPT
+08 47
+09 XEQ "P"
+10 "81 STG"
+11 XEQ "X"
+12 "81 LTG"
+13 XEQ "X"
+14 STO 01
+15 +
+16 X<0?
+17 0
+18 RCL 01
+19 X<0?
+20 CLX
+21 X>0?
+22 RDN
+23 "27"
+24 XEQ "Y"
+25 X>0?
+26 GTO 06
+27 "NG"
+28 FS? 21
+29 AVIEW
+30 FC? 21
+31 PROMPT
+32 RCL 03
+33 GTO 10
+34 LBL 06
+35 RCL 01
+36 X>Y?
+37 X<>Y
+38 "28"
+39 XEQ "Y"
+40 RCL 47
+41 .6
+42 /
+43 X>Y?
+44 X<>Y
+45 STO 50
+46 "29"
+47 XEQ "Y"
+48 RCL 02
+49 "30"
+50 XEQ "Y"
+51 RCL Y
+52 .4
+53 *
+54 "31"
+55 XEQ "Y"
+56 -
+57 X<0?
+58 CLX
+59 "32"
+60 XEQ "Y"
+61 SF 02
+62 XEQ "R"
+63 XEQ "Y"
+64 1.25
+65 %
+66 "1.25%"
+67 XEQ "Y"
+68 -
+69 "33"
+70 XEQ "Y"
+71 RCL Y
+72 5
+73 /
+74 "34"
+75 XEQ "Y"
+76 +
+77 "DTAX"
+78 XEQ "V"
+79 RCL 03
+80 X>Y?
+81 X<>Y
+82 STO 03
+83 LBL 10
+84 "LO TX"
+85 XEQ "V"
+86 FC?C 06
+87 GTO 00
+88 ADV
+89 GTO "F2"
+90 .END.

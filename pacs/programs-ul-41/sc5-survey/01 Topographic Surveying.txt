@@ -1,0 +1,111 @@
+; model: 41cv
+; title: Topographic Surveying
+; source: HP-41 Users' Library Special Collection SC-5: Surveying
+; source: https://literature.hpcalc.org/community/hp41-ul-sc5-survey.pdf
+
+; Book 01702C, printed on typed program-listing forms (not an 82143A tape), pages 5-6 (PDF 9-10).
+001 LBL "TOPO"
+002 DEG
+003 "TOPO PT. EL?"
+004 PROMPT
+005 ENTER↑
+006 "HI= ?"
+007 PROMPT
+008 +
+009 STO 00
+010 "HI="
+011 ARCL X
+012 AVIEW
+013 STOP
+014 LBL 01
+015 180
+016 ENTER↑
+017 "VERT\x0D, %?"   ; \x0D is the angle sign printed after VERT (character 0x0D)
+018 PROMPT
+019 X>Y?   ; LOOK: the form's glyph is a > with an underline and no separate =; X<=Y? at 024 prints a visible =
+020 CHS
+021 HR
+022 1
+023 P-R
+024 X<=Y?
+025 X<>Y
+026 R-P
+027 RDN
+028 LBL 02
+029 STO 04
+030 "STD, TAPE?"
+031 PROMPT
+032 LBL A
+033 "T↑ C↑ B= ?"
+034 PROMPT
+035 STO 01
+036 RDN
+037 STO 02
+038 RDN
+039 STO 03
+040 RCL 01
+041 -
+042 100
+043 *
+044 STO 01
+045 RCL 03
+046 RCL 02
+047 -
+048 100
+049 *
+050 2
+051 *
+052 -
+053 "S.D. CK="
+054 ARCL X
+055 AVIEW
+056 PROMPT
+057 RCL 04
+058 COS
+059 X↑2
+060 RCL 01
+061 *
+062 "HD="
+063 ARCL X
+064 AVIEW
+065 STOP
+066 RCL 04
+067 TAN
+068 *
+069 RCL 00
+070 +
+071 RCL 02
+072 -
+073 "EL="
+074 ARCL X
+075 AVIEW
+076 STOP
+077 GTO 01
+078 LBL B
+079 RCL 04
+080 ENTER↑
+081 TAN
+082 X<>Y
+083 COS
+084 "SD= ?"
+085 PROMPT
+086 *
+087 "HD="
+088 ARCL X
+089 AVIEW
+090 PROMPT
+091 *
+092 RCL 00
+093 +
+094 "ROD= ?"
+095 PROMPT
+096 -
+097 "EL="
+098 ARCL X
+099 AVIEW
+100 STOP
+101 GTO 01
+102 LBL G
+103 ATAN
+104 GTO 02
+105 .END.

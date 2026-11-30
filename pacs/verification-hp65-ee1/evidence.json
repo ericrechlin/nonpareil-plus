@@ -1,0 +1,822 @@
+{
+  "programs": [
+    {
+      "number": 1,
+      "title": "Reactance Chart",
+      "scenario": "pacs/verification-hp65-ee1/EE1-01A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-01A.prog"
+      ],
+      "manual_printed_pages": [
+        8,
+        9
+      ],
+      "coverage": "Selected published examples.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-01A.prog": "e9d3f5ecba4b5b48e294845395bcc37df936c3fed473164a0c99f68d9d4c960b",
+        "pacs/verification-hp65-ee1/EE1-01A.examples": "bca9496670fce4ea2e6d7aec901cd5975095b974f9ef2be7182cd07ef2675d12"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-01A.prog": "EEPac1/EE1-01A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 5
+    },
+    {
+      "number": 2,
+      "title": "Series Resonant Circuit",
+      "scenario": "pacs/verification-hp65-ee1/EE1-02A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-02A.prog"
+      ],
+      "manual_printed_pages": [
+        12,
+        13
+      ],
+      "coverage": "First published circuit, resonance and all four frequency cases.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-02A.prog": "6d48d069fc289420afa1b792a4634d1bb979b9823f54e6c9b1c71a835307aa17",
+        "pacs/verification-hp65-ee1/EE1-02A.examples": "1bf1cc01b63c25e942f88db28227b56b545ed46a9b875736936f0cad4a7b4ff3"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-02A.prog": "EEPac1/EE1-02A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 9
+    },
+    {
+      "number": 3,
+      "title": "Parallel Resonant Circuit",
+      "scenario": "pacs/verification-hp65-ee1/EE1-03B.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-03B.prog"
+      ],
+      "manual_printed_pages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "coverage": "First published circuit and all nine frequencies entered directly; optional iteration and altered second example not tested.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-03B.prog": "95e10edce31d3a530f3afd7d1948067e1cf8c7ef582fbf091c71e805677781df",
+        "pacs/verification-hp65-ee1/EE1-03B.examples": "703019da210fe279c6e88d1f9bfd5369fc5b272cd95f3fab1e1424d96507e9e4"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-03B.prog": "EEPac1/EE1-03B.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 19
+    },
+    {
+      "number": 4,
+      "title": "Impedance of Ladder Network",
+      "scenario": "pacs/verification-hp65-ee1/EE1-04A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-04A.prog"
+      ],
+      "manual_printed_pages": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "coverage": "Second published ladder example, including erroneous element cancellation; frequency is decimal equivalent of 1/(2\u03c0).",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-04A.prog": "d92f68c3fb378d2ea89e66ae6431dc1e302ea86bd661bd054bff66bec94eec24",
+        "pacs/verification-hp65-ee1/EE1-04A.examples": "b39af923ad3d9049d1abf7d0885261a7e2f10a9de69f01c6fdee779883d78716"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-04A.prog": "EEPac1/EE1-04A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 15
+    },
+    {
+      "number": 5,
+      "title": "T Attenuator",
+      "scenario": "pacs/verification-hp65-ee1/EE1-05A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-05A.prog"
+      ],
+      "manual_printed_pages": [
+        22,
+        23
+      ],
+      "coverage": "Selected published examples.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-05A.prog": "32e9eeb13c57d19d3713cf02c3916d5d2f438d37fab2f7646ac0ab384a2bf66f",
+        "pacs/verification-hp65-ee1/EE1-05A.examples": "4f67577e0390f90abafb0c01370e17dce928bc3227d7ea1a9d764f33a8b32629"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-05A.prog": "EEPac1/EE1-05A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 8
+    },
+    {
+      "number": 6,
+      "title": "PI Attenuator",
+      "scenario": "pacs/verification-hp65-ee1/EE1-06A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-06A.prog"
+      ],
+      "manual_printed_pages": [
+        24,
+        25
+      ],
+      "coverage": "Selected published examples.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-06A.prog": "eba918fa8d352dd819d9c39a487be1048092f850b25bb02d5e542993a05e8d71",
+        "pacs/verification-hp65-ee1/EE1-06A.examples": "2e14f873dc87c2101cd4167f4a0b56c256dc9e461f9718d849da0a2a8375de20"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-06A.prog": "EEPac1/EE1-06A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 8
+    },
+    {
+      "number": 7,
+      "title": "WYE-Delta or Delta-WYE Transformation",
+      "scenario": "pacs/verification-hp65-ee1/EE1-07A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-07A1.prog",
+        "pacs/cards-hp65-ee1/EE1-07A2.prog"
+      ],
+      "manual_printed_pages": [
+        26,
+        27
+      ],
+      "coverage": "Published second example T-to-PI conversion, both cards and six output components.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-07A1.prog": "461c863b4c68a52663237cd13eaa7c7d2352b4748753319903ec2d5134b073b4",
+        "pacs/cards-hp65-ee1/EE1-07A2.prog": "4881335501a23ba298170685473158fe6c529fd5bf64e4708343f3591847ccb0",
+        "pacs/verification-hp65-ee1/EE1-07A.examples": "4c4db626bbda498ba0753f80872d420be05d2683795b39e006787237db350ca4"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-07A1.prog": "EEPac1/EE1-07A1.hpp",
+        "pacs/cards-hp65-ee1/EE1-07A2.prog": "EEPac1/EE1-07A2.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 6
+    },
+    {
+      "number": 8,
+      "title": "Minimum-Loss Pad Matching",
+      "scenario": "pacs/verification-hp65-ee1/EE1-08B.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-08B.prog"
+      ],
+      "manual_printed_pages": [
+        28,
+        29
+      ],
+      "coverage": "Selected published examples.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-08B.prog": "a2f69a805d272ad920567fa2f8f54252daf48e2c70cb67cd6a5e75d1c6e17f62",
+        "pacs/verification-hp65-ee1/EE1-08B.examples": "b720fccc2d5f265702800ffbb14708a03c6749694ab81a7db1af8d42f30615e3"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-08B.prog": "EEPac1/EE1-08B.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 3
+    },
+    {
+      "number": 9,
+      "title": "PI Network Impedance Matching",
+      "scenario": "pacs/verification-hp65-ee1/EE1-09A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-09A.prog"
+      ],
+      "manual_printed_pages": [
+        30,
+        31
+      ],
+      "coverage": "Both published examples on unchanged Greendyk source; differing Teenix remains quarantined.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-09A.prog": "85ebbf8b0fbb8321514baa964aeed61ccedf5fdecebfbe3ecda3d761770012d7",
+        "pacs/verification-hp65-ee1/EE1-09A.examples": "b9519ac86d50f29bf2ac0de495cda240754910779906384dd25b27f07e7e9c62"
+      },
+      "hpp_sources": {},
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 6
+    },
+    {
+      "number": 10,
+      "title": "Band Pass Filter Design",
+      "scenario": "pacs/verification-hp65-ee1/EE1-10A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-10A1.prog",
+        "pacs/cards-hp65-ee1/EE1-10A2.prog"
+      ],
+      "manual_printed_pages": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "coverage": "First published ideal filter; four components and all eight linear-sweep attenuation points across both cards. Modified logarithmic example untested.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-10A1.prog": "6fa383394f61ca7018d7bbedf27f7f9283d376b82db9b87af86f4c6c40550a4a",
+        "pacs/cards-hp65-ee1/EE1-10A2.prog": "374b959898803c1c3f46d85dd779abba3f87782d7931593ced5389b52e263a6b",
+        "pacs/verification-hp65-ee1/EE1-10A.examples": "16dbcda28debae81972a74919cf9d5e3470da1b31e636575e352789ece69367a"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-10A1.prog": "EEPac1/EE1-10A1.hpp",
+        "pacs/cards-hp65-ee1/EE1-10A2.prog": "EEPac1/EE1-10A2.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 20
+    },
+    {
+      "number": 11,
+      "title": "Active Filter \u2014 Low Pass",
+      "scenario": "pacs/verification-hp65-ee1/EE1-11A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-11A.prog"
+      ],
+      "manual_printed_pages": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "coverage": "First published example using default damping; C2 checked against explicit scientific value2.2e-6F, which contradicts prose220uF. Second example not tested.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-11A.prog": "2e9a4b093877b92ff5f3df8c43d7334a3db0dbe41da8b40cce9a01f3452cb64a",
+        "pacs/verification-hp65-ee1/EE1-11A.examples": "a33a21a23ef674917a4c98deb7ce54611f1b6d190c1e8c43b822e40f94eaa6ca"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-11A.prog": "EEPac1/EE1-11A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 4
+    },
+    {
+      "number": 12,
+      "title": "Active Filter \u2014 High Pass",
+      "scenario": "pacs/verification-hp65-ee1/EE1-12A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-12A.prog"
+      ],
+      "manual_printed_pages": [
+        40,
+        41,
+        42,
+        43
+      ],
+      "coverage": "Selected published examples.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-12A.prog": "98d314fee41e2850a909919172146dc9d7c2c606907df23cd172700f7f52dd38",
+        "pacs/verification-hp65-ee1/EE1-12A.examples": "0063f85f22936a25a47f0c84762a88f65162d3d4eede42953cc2aea8dbf16266"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-12A.prog": "EEPac1/EE1-12A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 6
+    },
+    {
+      "number": 13,
+      "title": "Butterworth Filter",
+      "scenario": "pacs/verification-hp65-ee1/EE1-13A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-13A.prog"
+      ],
+      "manual_printed_pages": [
+        44,
+        45
+      ],
+      "coverage": "Selected published examples.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-13A.prog": "10019cc989f94745d8e4eab499bcf62ef56739f1c0db2dff6d0333dc7752a9ad",
+        "pacs/verification-hp65-ee1/EE1-13A.examples": "af7d4466e909081c71b958152ac5d15016c813332f224e4947c5ab1bc17d5804"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-13A.prog": "EEPac1/EE1-13A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 6
+    },
+    {
+      "number": 14,
+      "title": "Chebyshev Filter",
+      "scenario": "pacs/verification-hp65-ee1/EE1-14A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-14A1.prog",
+        "pacs/cards-hp65-ee1/EE1-14A2.prog"
+      ],
+      "manual_printed_pages": [
+        46,
+        47
+      ],
+      "coverage": "Both Greendyk cards and all seven published components; differing Teenix14A2 remains quarantined.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-14A1.prog": "0a0e923cd5b7daaeaaa4e8b859bc3859f2ee3c5832dc23913dec366e4857078b",
+        "pacs/cards-hp65-ee1/EE1-14A2.prog": "e917db89ddedc130eaec847caf65503b9fca6a212930e521fc3c6b4cbee8da7f",
+        "pacs/verification-hp65-ee1/EE1-14A.examples": "b13aeac2f29400f05b960a0217786c539720e8a528f464c45693b8d8196d06f3"
+      },
+      "hpp_sources": {},
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 7
+    },
+    {
+      "number": 15,
+      "title": "Capacitance of Parallel Plates",
+      "scenario": "pacs/verification-hp65-ee1/EE1-15A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-15A.prog"
+      ],
+      "manual_printed_pages": [
+        48,
+        49
+      ],
+      "coverage": "Selected published examples.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-15A.prog": "fcbbcfda23b3786efde7f501c923867b7a05e37da5ccf3cab552d73b47855d09",
+        "pacs/verification-hp65-ee1/EE1-15A.examples": "6cf99db6ae6945cc13bcab77e4377e3f675f51c40857c66177c3c8c5e27162fe"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-15A.prog": "EEPac1/EE1-15A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 4
+    },
+    {
+      "number": 16,
+      "title": "Self Inductance of Straight Round Wire",
+      "scenario": "pacs/verification-hp65-ee1/EE1-16A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-16A.prog"
+      ],
+      "manual_printed_pages": [
+        50,
+        51
+      ],
+      "coverage": "Both published examples on unchanged Greendyk source; differing Teenix remains quarantined.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-16A.prog": "01869d1aece1e58128af847c0b28f80a0051d258ae850eb65014576293246367",
+        "pacs/verification-hp65-ee1/EE1-16A.examples": "df05a9c90b86da8b97ffc6cca336ca16adb2e4b50030a1dcedf75a7262eec9c7"
+      },
+      "hpp_sources": {},
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 4
+    },
+    {
+      "number": 17,
+      "title": "Inductance of a Single-Layer Close-Wound Coil",
+      "scenario": "pacs/verification-hp65-ee1/EE1-17A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-17A.prog"
+      ],
+      "manual_printed_pages": [
+        52,
+        53
+      ],
+      "coverage": "Selected published examples.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-17A.prog": "3cf688cb89d82e6e2d2b2a6ab7dd67e62a471a6bdd466dc6ace7d65199bf0547",
+        "pacs/verification-hp65-ee1/EE1-17A.examples": "0ada29ee2e6bdac3db9a656014f1dc4befd074b7e3d158be2fd073fbbed2ab25"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-17A.prog": "EEPac1/EE1-17A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 2
+    },
+    {
+      "number": 18,
+      "title": "Skin Effect and Coil Q",
+      "scenario": "pacs/verification-hp65-ee1/EE1-18A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-18A.prog",
+        "pacs/cards-hp65-ee1/EE1-18A-corrected.prog"
+      ],
+      "manual_printed_pages": [
+        54,
+        55
+      ],
+      "coverage": "Original legacy card passes first skin-depth/resistance example; corrected card passes both published examples. Original coil-Q result1.08e2 fails published1.08e5 and is a required negative control.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-18A.prog": "4866ff71ddea92d2b2ebfbe942e96ce5c1df634801688b716ab0e2fdd36d1b05",
+        "pacs/verification-hp65-ee1/EE1-18A.examples": "210225d835dbfd1e01660280ae7329c8d71e3b77926864a1540477b8b9b74351",
+        "pacs/cards-hp65-ee1/EE1-18A-corrected.prog": "d08d459d7013db986bc3021bb9718dd89fadf75b91240d041d1cfc5fd43dcfc9"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-18A.prog": "EEPac1/EE1-18A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "source_corrections": {
+        "pacs/cards-hp65-ee1/EE1-18A-corrected.prog": {
+          "member": "EEPac1/EE1-18A.hpp",
+          "steps": {
+            "67": "02",
+            "68": "05",
+            "69": "83",
+            "70": "05",
+            "71": "09"
+          },
+          "basis": "Printed EE1 p128 uses25.59 at steps67\u201371, while both archived streams use.0256. Original preserved unchanged."
+        }
+      },
+      "display_assertion_count": 7
+    },
+    {
+      "number": 19,
+      "title": "Transformer Design",
+      "scenario": "pacs/verification-hp65-ee1/EE1-19A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-19A.prog"
+      ],
+      "manual_printed_pages": [
+        56,
+        57
+      ],
+      "coverage": "Published core estimate and primary-turns calculation.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-19A.prog": "3ae8336e9d17e09dfdb26dccd814d7839a7de6cc4fc2b0fd576e40cc8d66dd4f",
+        "pacs/verification-hp65-ee1/EE1-19A.examples": "4c6a44d732a28310cc6be97a744b1bf9eefe771edd6482f1bd71dff0afe2d7d2"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-19A.prog": "EEPac1/EE1-19A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 2
+    },
+    {
+      "number": 21,
+      "title": "Impedance of Transmission Line",
+      "scenario": "pacs/verification-hp65-ee1/EE1-21A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-21A.prog"
+      ],
+      "manual_printed_pages": [
+        62,
+        63
+      ],
+      "coverage": "Selected published examples.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-21A.prog": "08aa8bb403d745ff8200609256496e0d1d1095983c847ad07445ea904954c703",
+        "pacs/verification-hp65-ee1/EE1-21A.examples": "cf8d52793acf7cf30a057c472dd7da1009609919ca0b37ef940739d2f6e1a764"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-21A.prog": "EEPac1/EE1-21A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 3
+    },
+    {
+      "number": 22,
+      "title": "Transmission Line Impedance Transformation",
+      "scenario": "pacs/verification-hp65-ee1/EE1-22A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-22A.prog"
+      ],
+      "manual_printed_pages": [
+        64,
+        65
+      ],
+      "coverage": "Selected published examples.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-22A.prog": "6b2b257c8eb695a04846f8e79411b51e14b4b34c9a228b4db88db9db6a641341",
+        "pacs/verification-hp65-ee1/EE1-22A.examples": "a45f35a20b1f3e5f6bef7d17fd0fa06baac829ea10e761b9c00fd5babd05d5cd"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-22A.prog": "EEPac1/EE1-22A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "manual_discrepancy": "Printed p65 input table says MHz, but p64 formula uses Hz. Published146MHz input is entered as146000000Hz; outputs are unchanged published values.",
+      "display_assertion_count": 5
+    },
+    {
+      "number": 23,
+      "title": "Microstrip Transmission Line",
+      "scenario": "pacs/verification-hp65-ee1/EE1-23A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-23A.prog"
+      ],
+      "manual_printed_pages": [
+        66,
+        67
+      ],
+      "coverage": "Selected published examples.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-23A.prog": "9ddf0f27ae245b3f6dde7524bd4a870269d892d813ae26507d41659eb356cfb1",
+        "pacs/verification-hp65-ee1/EE1-23A.examples": "a2b86e7d7913708a052c50a756bf286e8b246318dece019a4f07e060dbf0c3b6"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-23A.prog": "EEPac1/EE1-23A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 6
+    },
+    {
+      "number": 24,
+      "title": "S-Y Parameter Conversion",
+      "scenario": "pacs/verification-hp65-ee1/EE1-24A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-24A1.prog",
+        "pacs/cards-hp65-ee1/EE1-24A2.prog"
+      ],
+      "manual_printed_pages": [
+        68,
+        69
+      ],
+      "coverage": "First published S-to-Y example; both cards and all four complex outputs. Reverse Y-to-S example untested.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-24A1.prog": "c4cd1855ed84a625154dd546646cd091d23f5a2645fff51b598d8af0f92c11f2",
+        "pacs/cards-hp65-ee1/EE1-24A2.prog": "cb83fae8d1b89f03bb2535a1f2f9fb418e4c02e9c672e1ec6acd2ab2e81b1b99",
+        "pacs/verification-hp65-ee1/EE1-24A.examples": "8423f9872495c8a0077893f1e557974cb05897bd9c4e8ad9b54cef02c64a1538"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-24A1.prog": "EEPac1/EE1-24A1.hpp",
+        "pacs/cards-hp65-ee1/EE1-24A2.prog": "EEPac1/EE1-24A2.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 8
+    },
+    {
+      "number": 25,
+      "title": "Power Supply Rectifier Circuits",
+      "scenario": "pacs/verification-hp65-ee1/EE1-25A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-25A.prog"
+      ],
+      "manual_printed_pages": [
+        70,
+        71,
+        72,
+        73
+      ],
+      "coverage": "Selected published examples.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-25A.prog": "b35e3ef0934deb2af0911e5d5e304bec5515a25ec7343a47e40ea9d85404fbca",
+        "pacs/verification-hp65-ee1/EE1-25A.examples": "336b0c90be01bebfee81fd40e6fa95b4e616facc8676afbc2b0c30080f4648f8"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-25A.prog": "EEPac1/EE1-25A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 7
+    },
+    {
+      "number": 26,
+      "title": "Controlled Rectifier Circuits",
+      "scenario": "pacs/verification-hp65-ee1/EE1-26A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-26A.prog"
+      ],
+      "manual_printed_pages": [
+        74,
+        75,
+        76,
+        77
+      ],
+      "coverage": "Selected published examples.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-26A.prog": "5c986c2005fe1af0dc684b9a1043ac47a90c43a60907f92405c855384b9f19bb",
+        "pacs/verification-hp65-ee1/EE1-26A.examples": "64e34b3a87495790e670309575dfb90bd4cc2301b75c17d91622caea8322df47"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-26A.prog": "EEPac1/EE1-26A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 5
+    },
+    {
+      "number": 27,
+      "title": "Integrated Circuit Current Source",
+      "scenario": "pacs/verification-hp65-ee1/EE1-27A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-27A.prog"
+      ],
+      "manual_printed_pages": [
+        78,
+        79
+      ],
+      "coverage": "Selected published examples.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-27A.prog": "2927cc7d2affa8f81ae9264f10edb2b7504b9eebf919eb7073687d66a0eb79b0",
+        "pacs/verification-hp65-ee1/EE1-27A.examples": "50660add384f7d4110f305d34a9aedbf42bc0fd7a4b7570702ed0fccf336ab7c"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-27A.prog": "EEPac1/EE1-27A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 2
+    },
+    {
+      "number": 28,
+      "title": "Transistor Bias",
+      "scenario": "pacs/verification-hp65-ee1/EE1-28A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-28A.prog"
+      ],
+      "manual_printed_pages": [
+        80,
+        81,
+        82,
+        83
+      ],
+      "coverage": "Selected published examples.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-28A.prog": "ea2e00acd640239821f4392449443698e21f13f0ac9ff91f0338c95b165be59c",
+        "pacs/verification-hp65-ee1/EE1-28A.examples": "82241924154780bbca06ee634ce394b3014e59c7089c4e3fdac0bd51609326a5"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-28A.prog": "EEPac1/EE1-28A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 6
+    },
+    {
+      "number": 29,
+      "title": "JFET Bias and Transconductance",
+      "scenario": "pacs/verification-hp65-ee1/EE1-29A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-29A.prog"
+      ],
+      "manual_printed_pages": [
+        84,
+        85,
+        86,
+        87
+      ],
+      "coverage": "First published n-channel example only.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-29A.prog": "e934a2e1b6c09a53cfaea1c785b84bce0bcfc40d2c6309b8026e6eaa2ca093d0",
+        "pacs/verification-hp65-ee1/EE1-29A.examples": "a393615fd4d79cdd0919baddf75361ebc62c82fcbeb44e6f9578d941c37b41ad"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-29A.prog": "EEPac1/EE1-29A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 4
+    },
+    {
+      "number": 30,
+      "title": "Phase-Locked Loop",
+      "scenario": "pacs/verification-hp65-ee1/EE1-30A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-30A.prog"
+      ],
+      "manual_printed_pages": [
+        88,
+        89,
+        90,
+        91
+      ],
+      "coverage": "First published example, passive and active loops.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-30A.prog": "daff800a4392c288742932540b6272fe58e4433e13859bb5a48d81197b94bd02",
+        "pacs/verification-hp65-ee1/EE1-30A.examples": "1290dd698b43e58f9bcd7a577c12ff5f39b270f34cf2fb791fe67e7e9df8b1cb"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-30A.prog": "EEPac1/EE1-30A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 6
+    },
+    {
+      "number": 31,
+      "title": "Fourier Series",
+      "scenario": "pacs/verification-hp65-ee1/EE1-31A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-31A.prog"
+      ],
+      "manual_printed_pages": [
+        92,
+        93,
+        94,
+        95
+      ],
+      "coverage": "First cosine-series example: all12 samples and three nonzero coefficients. Tiny printed residual coefficients and sine modification not yet tested.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-31A.prog": "5f5bee176a0d00151e60b1e1e872fbcbe6fb990ebf9ea41daabe044e59248281",
+        "pacs/verification-hp65-ee1/EE1-31A.examples": "4d15fd02c91419610a9490153b85a4f15763c66c9da2b7ffeff71fee66ff7958"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-31A.prog": "EEPac1/EE1-31A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 4
+    },
+    {
+      "number": 32,
+      "title": "Decibel Conversion",
+      "scenario": "pacs/verification-hp65-ee1/EE1-32A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-32A.prog"
+      ],
+      "manual_printed_pages": [
+        96,
+        97
+      ],
+      "coverage": "Selected published examples.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-32A.prog": "47cb98324e0858fd7bc929cc601b35853e0fa5223fea67db72e79209409d7e06",
+        "pacs/verification-hp65-ee1/EE1-32A.examples": "b58878fe9856ba60f9483f28b2404b2934728e3b8a5304a1ffc0f0062578f034"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-32A.prog": "EEPac1/EE1-32A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 4
+    },
+    {
+      "number": 33,
+      "title": "Voltage to dBm",
+      "scenario": "pacs/verification-hp65-ee1/EE1-33A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-33A.prog"
+      ],
+      "manual_printed_pages": [
+        98,
+        99
+      ],
+      "coverage": "Selected published examples.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-33A.prog": "ba623a496d466d43aea8e420f7261f88334f3b9db36bb6340e3fcab566d1ea73",
+        "pacs/verification-hp65-ee1/EE1-33A.examples": "f2fd295fe134403162007cc16b22ea1f34902cef87eea16a71682ed86f318f9e"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-33A.prog": "EEPac1/EE1-33A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 3
+    },
+    {
+      "number": 34,
+      "title": "Wire Tables Al and Annealed Cu",
+      "scenario": "pacs/verification-hp65-ee1/EE1-34A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-34A.prog"
+      ],
+      "manual_printed_pages": [
+        100,
+        101
+      ],
+      "coverage": "Selected published examples.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-34A.prog": "82549d6d28244b958975d35debde4008736d3f2f114974dbc24b6d772b5382e1",
+        "pacs/verification-hp65-ee1/EE1-34A.examples": "2c2178559c71c3cdda899f55cf8dcc089278af89fef114ad7f8cf4bec61f461f"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-34A.prog": "EEPac1/EE1-34A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 9
+    },
+    {
+      "number": 35,
+      "title": "Heat Sinks",
+      "scenario": "pacs/verification-hp65-ee1/EE1-35A.examples",
+      "card_files": [
+        "pacs/cards-hp65-ee1/EE1-35A.prog"
+      ],
+      "manual_printed_pages": [
+        102,
+        103,
+        104,
+        105
+      ],
+      "coverage": "Selected published examples.",
+      "sha256": {
+        "pacs/cards-hp65-ee1/EE1-35A.prog": "624a679f55bddb236329ad6d9cce4671e0aa246be501eb3a234230edba27b3ec",
+        "pacs/verification-hp65-ee1/EE1-35A.examples": "71c805f585e9097cc964ca97069b5bd31fbbbb3725ff0f7519bd4f56a8620455"
+      },
+      "hpp_sources": {
+        "pacs/cards-hp65-ee1/EE1-35A.prog": "EEPac1/EE1-35A.hpp"
+      },
+      "status": "verified-selected-published-examples",
+      "display_assertion_count": 3
+    }
+  ],
+  "manual_url": "https://literature.hpcalc.org/community/hp65-pac-ee1-en.pdf",
+  "manual_sha256": "bb156a5cd94def4c29c39898a7ff93b659385821d83724462192951a3f05b6da",
+  "negative_controls": [
+    {
+      "number": 9,
+      "source": "EEPac1/EE1-09A.hpp",
+      "failure": "C2 expected2.4006e-9, actual0"
+    },
+    {
+      "number": 14,
+      "source": "EEPac1/EE1-14A2.hpp",
+      "failure": "C3 expected2.086e-9, actual5.214e-6"
+    },
+    {
+      "number": 16,
+      "source": "EEPac1/EE1-16A.hpp",
+      "failure": "inch-input low-frequency inductance expected0.15, actual0.00"
+    },
+    {
+      "number": 18,
+      "source": "EEPac1/EE1-18A.hpp",
+      "also_identical_legacy_steps": "pacs/cards-hp65-ee1/EE1-18A.prog",
+      "failure": "coilQ expected1.08e5, actual1.08e2"
+    }
+  ]
+}

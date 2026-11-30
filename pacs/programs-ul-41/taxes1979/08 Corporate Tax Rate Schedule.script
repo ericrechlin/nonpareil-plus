@@ -1,0 +1,10 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: 1979 Taxes, book page 48 (PDF page 52), example
+raw: 08 Corporate Tax Rate Schedule.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 005
+xeq: CORP                      => TI ?
+keys: 100100 R/S               => IT=$26,796.00
+keys: R/S                      => TBR=46.00%

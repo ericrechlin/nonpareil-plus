@@ -1,0 +1,78 @@
+model: 41cx
+xeq: SIZE
+keys: 021
+raw: 02 Retaining Wall Loads.txt
+xeq: FIX
+keys: 2
+xeq: WALL                      => HEIGHT?0.00
+keys: 20 R/S                   => ?SOIL?0.00
+keys: 30 R/S                   => ?WALL?0.00
+keys: 20 R/S                   => ?WALSL?0.00
+keys: 80 R/S                   => DENSE?0.00
+keys: 120 R/S                  => LOAD?0.00
+keys: 1000 R/S                 => WALDIS?0.00
+keys: 6 R/S                    => LOADWID?0.00
+keys: 7 R/S                    => DATA OK Y/N
+keys: Y R/S                    => ACT/PASS?
+keys: P A S S R/S              => R=110,433.72
+keys: R/S                      => YRESULT=13.17
+keys: R/S                      => PL=3,627.69
+keys: R/S                      => YLOAD=8.42
+keys: R/S                      => PS=106,806.02
+keys: R/S                      => Y SOIL=13.33
+keys: R/S                      => K=4.45
+keys: R/S                      => WALPRES Y/N
+keys: Y R/S                    => DISTANCE?
+keys: 5 R/S                    => PRES=2,978.46
+keys: R/S                      => NUPRES Y/N
+keys: Y R/S                    => DISTANCE?
+keys: 10 R/S                   => PRES=5,552.01
+keys: R/S                      => NUPRES Y/N
+keys: N R/S                    => NUWALL Y/N
+# same wall, active pressure with the surcharge (book page 7 of the example)
+keys: Y R/S                    => HEIGHT?20.00
+keys: R/S                      => ?SOIL?30.00
+keys: R/S                      => ?WALL?20.00
+keys: R/S                      => ?WALSL?80.00
+keys: R/S                      => DENSE?120.00
+keys: R/S                      => LOAD?1,000.00
+keys: R/S                      => WALDIS?6.00
+keys: R/S                      => LOADWID?7.00
+keys: R/S                      => DATA OK Y/N
+keys: Y R/S                    => ACT/PASS?
+keys: A C T R/S                => R=12,001.36
+keys: R/S                      => YRESULT=12.05
+keys: R/S                      => PL=2,955.72
+keys: R/S                      => YLOAD=8.13
+keys: R/S                      => PS=9,045.64
+keys: R/S                      => Y SOIL=13.33
+keys: R/S                      => K=0.38
+keys: R/S                      => WALPRES Y/N
+keys: Y R/S                    => DISTANCE?
+keys: 5 R/S                    => PRES=489.22
+keys: R/S                      => NUPRES Y/N
+keys: Y R/S                    => DISTANCE?
+keys: 10 R/S                   => PRES=619.67
+keys: R/S                      => NUPRES Y/N
+keys: N R/S                    => NUWALL Y/N
+# second problem: no surcharge load
+keys: Y R/S                    => HEIGHT?20.00
+keys: R/S                      => ?SOIL?30.00
+keys: R/S                      => ?WALL?20.00
+keys: R/S                      => ?WALSL?80.00
+keys: R/S                      => DENSE?120.00
+keys: R/S                      => LOAD?1,000.00
+keys: 0 R/S                    => DATA OK Y/N
+keys: Y R/S                    => ACT/PASS?
+keys: A C T R/S                => PS=9,045.64
+keys: R/S                      => Y SOIL=13.33
+keys: R/S                      => K=0.38
+keys: R/S                      => WALPRES Y/N
+keys: Y R/S                    => DISTANCE?
+keys: 5 R/S                    => PRES=226.14
+keys: R/S                      => NUPRES Y/N
+keys: Y R/S                    => DISTANCE?
+keys: 10 R/S                   => PRES=452.28
+keys: R/S                      => NUPRES Y/N
+keys: N R/S                    => NUWALL Y/N
+keys: N R/S                    => HEIGHT?0.00

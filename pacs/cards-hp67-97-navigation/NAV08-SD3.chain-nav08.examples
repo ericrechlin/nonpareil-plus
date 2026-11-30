@@ -1,0 +1,31 @@
+# Real two-card chain, Navigation PDF page 52 (manual 08-03): Deneb sight on Feb 10 1977
+# from 35.5305 N 141.4636 E, height of eye 65 ft. STAR DATA 3 (NAV-08A4) selects Deneb with
+# f c (D and E stored by the card's own program); then the NAV-08A1 card is read with the
+# registers intact. No star values are keyed.
+key c
+expect 45.17
+card NAV-08.xml
+card NAV-08-2.xml
+input 35.5305
+key ENTER
+input 141.4636
+key CHS
+key a
+input 65
+key b
+input 1977
+key ENTER
+input 2
+key ENTER
+input 10
+key A
+expect 360.0
+input 8.20
+key B
+expect 20.1843
+fix 1
+recall 7
+expect 311.8
+input 20.25
+key C
+expect 4.1

@@ -1,0 +1,25 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Geometry, book page 8 (PDF page 14), examples 1 and 2
+raw: 02 V Notches and Long Radii.txt
+xeq: FIX
+keys: 4
+keys: USER
+xeq: SIZE
+keys: 006
+xeq: VNOTCH                    => V NOTCHES, L.R.
+# Example 1: long radius, convex (B)
+keys: B                        => L?
+keys: 1 R/S                    => R?
+keys: .15625 R/S               => H?
+keys: .27 R/S                  => R=2.8062
+# Example 2: V notch
+keys: A                        => R2?
+keys: .875 R/S                 => R1?
+keys: .4375 R/S                => a?
+keys: 1.5 R/S                  => b?
+keys: 2.125 R/S                => c?
+keys: 1.75 R/S                 => d?
+keys: 2.8 R/S                  => X=0.8750
+keys: R/S                      => Y=0.7000
+keys: R/S                      => ALPHA=63.9420
+keys: R/S                      => BETA=29.9010

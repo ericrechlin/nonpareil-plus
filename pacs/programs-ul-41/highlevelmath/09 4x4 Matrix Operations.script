@@ -1,0 +1,51 @@
+model: 41cx
+# 719 bytes: too long for the 41CV import, so the 41CX
+source: HP-41 Users' Library Solutions: High-Level Math, book pages 70-71 (PDF pages 74-75), examples 1 and 2
+raw: 09 4x4 Matrix Operations.txt
+xeq: SIZE
+keys: 029
+keys: XEQ ALPHA shift 4 shift * shift 4 ALPHA => a1,1=?
+keys: 2 R/S => a2,1=?
+keys: 1 CHS R/S => a3,1=?
+keys: 0 R/S => a4,1=?
+keys: 0 R/S => a1,2=?
+keys: 1 CHS R/S => a2,2=?
+keys: 3 R/S => a3,2=?
+keys: 1 CHS R/S => a4,2=?
+keys: 0 R/S => a1,3=?
+keys: 0 R/S => a2,3=?
+keys: 1 CHS R/S => a3,3=?
+keys: 3 R/S => a4,3=?
+keys: 1 CHS R/S => a1,4=?
+keys: 0 R/S => a2,4=?
+keys: 0 R/S => a3,4=?
+keys: 1 CHS R/S => a4,4=?
+keys: 3 R/S => READY
+keys: R/S => READY
+keys: C => b1,1=?
+keys: 34 R/S => b2,1=?
+keys: 0 R/S => b3,1=?
+keys: 0 R/S => b4,1=?
+keys: 0 R/S => READY
+keys: R/S => X1,1=21.0000
+keys: R/S => X2,1=8.0000
+keys: R/S => X3,1=3.0000
+keys: R/S => X4,1=1.0000
+keys: R/S => READY
+keys: D => DET=34.0000
+keys: E => c1,1=0.6176
+keys: R/S => c2,1=0.2353
+keys: R/S => c3,1=0.0882
+keys: R/S => c4,1=0.0294
+keys: R/S => c1,2=0.2353
+keys: R/S => c2,2=0.4706
+keys: R/S => c3,2=0.1765
+keys: R/S => c4,2=0.0588
+keys: R/S => c1,3=0.0882
+keys: R/S => c2,3=0.1765
+keys: R/S => c3,3=0.4412
+keys: R/S => c4,3=0.1471
+keys: R/S => c1,4=0.0294
+keys: R/S => c2,4=0.0588
+keys: R/S => c3,4=0.1471
+keys: R/S => c4,4=0.3824

@@ -1,0 +1,93 @@
+; model: 41cv
+; title: Blood Chemistry II
+; source: HP-41 Users' Library Solutions: Cardiac/Pulmonary
+; source: https://literature.hpcalc.org/community/hp41-ul-cardiac-en.pdf
+
+01 LBL "ANRB"
+02 FIX 2
+03 SF 21
+04 SF 27
+05 LBL A
+06 RCL 05
+07 "PCO2"
+08 XEQ 09
+09 STO 05
+10 RCL 06
+11 "PH"
+12 XEQ 09
+13 STO 06
+14 XEQ 04
+15 37
+16 -
+17 STO 01
+18 .019
+19 *
+20 10↑X
+21 RCL 05
+22 *
+23 "PCO2"
+24 XEQ 10
+25 RCL 06
+26 RCL 01
+27 .0146
+28 *
+29 -
+30 "PH"
+31 GTO 10
+32 LBL B
+33 RCL 08
+34 "% SAT"
+35 XEQ 09
+36 STO 08
+37 RCL 10
+38 "PO2"
+39 XEQ 09
+40 STO 10
+41 XEQ 04
+42 RCL 08
+43 X↑2
+44 .312008
+45 *
+46 RCL 08
+47 62.5
+48 *
+49 -
+50 3130
+51 +
+52 RCL 08
+53 X↑2
+54 9.9313
+55 *
+56 RCL 08
+57 1993
+58 *
+59 -
+60 1 E5
+61 +
+62 /
+63 RCL 11
+64 37
+65 -
+66 *
+67 10↑X
+68 RCL 10
+69 *
+70 STO 10
+71 "PO2"
+72 LBL 10
+73 "⊢ CORR.="
+74 ARCL X
+75 AVIEW
+76 RTN
+77 LBL 04
+78 RCL 11
+79 "BT"
+80 XEQ 09
+81 STO 11
+82 RTN
+83 LBL 09
+84 "⊢="
+85 ARCL X
+86 "⊢?"
+87 PROMPT
+88 END

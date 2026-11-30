@@ -1,0 +1,25 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Cardiac/Pulmonary, book pages 10-11 (PDF pages 16-17), examples
+raw: 02 Lung Diffusion and Arterial CO2 Normalization.txt
+xeq: SIZE
+keys: 012
+xeq: DLCO                      => FICO=.3?
+keys: R/S                      => FICAR=?
+keys: 10 R/S                   => FACAR=?
+keys: 8 R/S                    => FACO=?
+keys: .159 R/S                 => BHT=?
+keys: 10 R/S                   => VA=?
+keys: 4930 R/S                 => DLCO=17.05
+keys: A                        => FICO=.3?
+keys: .45 R/S                  => FICAR=?
+keys: 10 R/S                   => FACAR=?
+keys: 8 R/S                    => FACO=?
+keys: .159 R/S                 => BHT=?
+keys: 10 R/S                   => VA=?
+keys: 4930 R/S                 => DLCO=33.84
+xeq: NORM                      => WT=?
+keys: 50 R/S                   => PaCO2=?
+keys: 25 R/S                   => LUNG NORMAL?
+keys: Y R/S                    => TV=?
+keys: 900 R/S                  => DSP=?
+keys: 25 R/S                   => DSadd=343.50

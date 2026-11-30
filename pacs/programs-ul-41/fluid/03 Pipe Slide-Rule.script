@@ -1,0 +1,19 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Fluid Dynamics and Hydraulics, book page 18 (PDF page 22), example
+raw: 03 Pipe Slide-Rule.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 013
+xeq: PSR
+keys: A                        => N ?
+keys: .013 R/S                 => S ?
+keys: .001 R/S                 => Q ?
+keys: 850.3 R/S                => D ?
+keys: 144 R/S                  => D/d ?
+keys: R/S                      => D/d=81.96
+keys: R/S                      => D/d=100.00
+keys: B                        => Q ?
+keys: 850.3 R/S                => D ?
+keys: 144 R/S                  => D/d ?
+keys: 81.96 R/S                => V=8.57

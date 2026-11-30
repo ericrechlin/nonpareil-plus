@@ -1,0 +1,113 @@
+PROG 100
+001: 32
+002: 51
+003: 24
+004: 23
+005: 11
+006: 33 01
+007: 84
+008: 23
+009: 12
+010: 32
+011: 61
+012: 33 04
+013: 84
+014: 33 03
+015: 22
+016: 00
+017: 23
+018: 13
+019: 33 05
+020: 41
+021: 41
+022: 02
+023: 71
+024: 35
+025: 02
+026: 71
+027: 33 06
+028: 32
+029: 61
+030: 35 01
+031: 24
+032: 34 03
+033: 34 04
+034: 71
+035: 31
+036: 09
+037: 02
+038: 71
+039: 35
+040: 02
+041: 71
+042: 35
+043: 04
+044: 22
+045: 00
+046: 23
+047: 15
+048: 31
+049: 51
+050: 24
+051: 23
+052: 14
+053: 34 04
+054: 34 06
+055: 71
+056: 33 07
+057: 01
+058: 35 07
+059: 34 06
+060: 71
+061: 34 03
+062: 71
+063: 51
+064: 34 01
+065: 71
+066: 34 07
+067: 35 07
+068: 31
+069: 01
+070: 34 01
+071: 81
+072: 33
+073: 81
+074: 07
+075: 35 07
+076: 09
+077: 00
+078: 51
+079: 42
+080: 34 07
+081: 35 07
+082: 31
+083: 61
+084: 22
+085: 00
+086: 35 07
+087: 24
+088: 23
+089: 01
+090: 34 02
+091: 34 05
+092: 61
+093: 84
+094: 13
+095: 14
+096: 84
+097: 35 07
+098: 84
+099: 22
+100: 01
+CARD
+6
+Title: 1-03B - Parallel Resonant Circuit
+A: <br>R
+B: C<br>L
+C: f<sub>r</sub><br>f
+D: ANG[Z]<br>MAG[Z]
+E: <br>&uarr;
+HELP
+1
+This program computes the input impedance Z and the undamped natural frequency fr of the parallel resonant circuit consisting of R, L and C connected in parallel. At any desired frequency, the magnitude and phase of Z are calculated and displayed. A special routine allows automatic incrementation of frequency as a plotting aid.
+END

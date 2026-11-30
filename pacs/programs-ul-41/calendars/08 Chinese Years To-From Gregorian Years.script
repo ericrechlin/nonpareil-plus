@@ -1,0 +1,13 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Calendars, book page 54 (PDF page 58), examples 1 and 2
+raw: 08 Chinese Years To-From Gregorian Years.txt
+keys: USER
+xeq: SIZE
+keys: 009
+# Example 1: 1956 to Chinese (the hyphen of G-C is typed in ALPHA with SHIFT -)
+keys: XEQ ALPHA G shift - C ALPHA => YEAR ?
+keys: 1956 R/S                 => R:3 C:9
+# Example 2: row 2, column 4 to Gregorian (the book shows the prompts as ROW? and COLUMN?; the listing, step 46 and 49, has the space)
+keys: XEQ ALPHA C shift - G ALPHA => ROW ?
+keys: 2 R/S                    => COLUMN ?
+keys: 4 R/S                    => 1975

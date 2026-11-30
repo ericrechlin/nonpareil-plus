@@ -1,0 +1,73 @@
+model: 41cx
+module: 82143a.mod
+module: CARD-RDR.MOD
+source: HP-41C Users' Library Solutions: Applied Statistics I (English), STAT.09 book page 61 (PDF page 65), example 1 (nested ANOVA, model II)
+# Model 41cx: the program (640 bytes) does not fit the emulated 41cv's free program memory (tool limit).
+# The program uses the card reader's 7DSZ (HP-67 function): CARD-RDR.MOD.
+# a = 4 groups, b = 3 subgroups, n = 2 measurements. The groups are keyed in the order of the tape (centre column, then the
+# right-hand column); the 14.12 of the last group is the printed erroneous entry (corrected with E to 4.12).
+raw: 09 Nested ANOVA.txt
+xeq: SIZE
+keys: 055
+xeq: FIX
+keys: 2
+keys: USER
+keys: XEQ ALPHA A N V A shift 5 ALPHA
+keys: 4 R/S
+keys: 3 R/S
+keys: 2 R/S
+keys: 3.28 R/S
+keys: 3.09 R/S
+keys: B
+wait: 3
+keys: 3.52 R/S
+keys: 3.48 R/S
+keys: B
+wait: 3
+keys: 2.88 R/S
+keys: 2.80 R/S
+keys: B
+wait: 3
+keys: 2.46 R/S
+keys: 2.44 R/S
+keys: B
+wait: 3
+keys: 1.87 R/S
+keys: 1.92 R/S
+keys: B
+wait: 3
+keys: 2.19 R/S
+keys: 2.19 R/S
+keys: B
+wait: 3
+keys: 2.77 R/S
+keys: 2.66 R/S
+keys: B
+wait: 3
+keys: 3.74 R/S
+keys: 3.44 R/S
+keys: B
+wait: 3
+keys: 2.55 R/S
+keys: 2.55 R/S
+keys: B
+wait: 3
+keys: 3.78 R/S
+keys: 3.87 R/S
+keys: B
+wait: 3
+keys: 4.07 R/S
+keys: 14.12 R/S
+keys: E
+keys: 14.12 R/S
+keys: 4.12 R/S
+keys: B
+wait: 3
+keys: 3.31 R/S
+keys: 3.31 R/S
+keys: B
+wait: 30
+keys:                          => S.C.=10.27
+keys: C
+wait: 5
+keys:                          => VAR.ERR.%=1.25

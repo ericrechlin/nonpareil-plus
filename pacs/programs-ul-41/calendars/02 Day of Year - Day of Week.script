@@ -1,0 +1,17 @@
+model: 41cx
+# 41cx: the loader imports the RAW before the script runs, and the 41cv default memory holds about 310 bytes of program (this one has 350).
+source: HP-41 Users' Library Solutions: Calendars, book page 9 (PDF page 13), examples 1 and 2
+raw: 02 Day of Year - Day of Week.txt
+xeq: SIZE
+keys: 011
+# Example 1: July 4, 1979
+xeq: DOY                       => MM.DDYYYY ?
+keys: 7.041979 R/S             => 185 DAY
+xeq: RDOY                      => 180 DAYS
+xeq: DOW                       => WED
+# Example 2: year 1956, 315th day
+xeq: DAT                       => YEAR ?
+keys: 1956 R/S                 => DOY ?
+keys: 315 R/S                  => 11-10-1956
+xeq: RDOY                      => 51 DAYS
+xeq: DOW                       => SAT

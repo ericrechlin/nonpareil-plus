@@ -1,0 +1,55 @@
+; model: 41cv
+; title: New Jobs Credit
+; source: HP-41 Users' Library Solutions: 1979 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1979-en.pdf
+
+; 1979 New Jobs Credit, book page 39 (PDF page 43). The tape prints ( and ) as angle-bracket glyphs.
+001 LBL "JOBS"
+002 SF 21
+003 FIX 2
+004 "1 YR. WAGES ?"
+005 PROMPT
+006 STO 00
+007 "1979 FUTA ?"
+008 PROMPT
+009 STO 01
+010 "2 YR. WAGES ?"
+011 PROMPT
+012 STO 02
+013 RCL 00
+014 "L2(c)=$"
+015 ARCL X
+016 AVIEW
+017 RCL 01
+018 30
+019 %
+020 "L3=$"
+021 ARCL X
+022 AVIEW
+023 RCL 00
+024 X>Y?
+025 X<>Y
+026 "L4=$"
+027 ARCL X
+028 AVIEW
+029 2
+030 /
+031 RCL 02
+032 "L6(c)=$"
+033 ARCL X
+034 AVIEW
+035 X<>Y
+036 "L7=$"
+037 ARCL X
+038 AVIEW
+039 X<>Y
+040 4
+041 /
+042 "L8=$"
+043 ARCL X
+044 AVIEW
+045 +
+046 "L9=$"
+047 ARCL X
+048 AVIEW
+049 .END.

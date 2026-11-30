@@ -1,0 +1,12 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Chemical Engineering, book page 29 (PDF page 33), Schmidt number 3.7, f = 0.011
+raw: 05 Von Karman Analogy.txt
+xeq: SIZE
+keys: 009
+xeq: ANALOG                    => SC? OR PR?
+keys: 3.7 R/S                  => ST?
+keys: R/S                      => KC/V?
+keys: R/S                      => F?
+keys: .011 R/S
+keys: XEQ ALPHA K C shift / V ALPHA   => KC/V=0.0023
+keys: 15 *                     => 0.0338

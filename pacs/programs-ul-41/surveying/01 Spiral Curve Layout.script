@@ -1,0 +1,56 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Surveying, book pages 3-4 (PDF pages 9-10), example
+raw: 01 Spiral Curve Layout.txt
+keys: USER
+xeq: SIZE
+keys: 026
+xeq: SPIRAL                    => PS OR PI, ?, ?
+keys: 35290.48 ENTER 40 F      => D OR R
+keys: 6 B                      => L=?
+keys: 300 C                    => SPIRAL DATA
+keys: R/S                      => L=300.0000
+keys: R/S                      => S=9.0000
+keys: R/S                      => D=5.5960
+keys: R/S                      => R=954.9297
+keys: R/S                      => PT=35,758.2759
+keys: R/S                      => PI=35,290.4800
+keys: R/S                      => ENTR SPIRAL
+keys: R/S                      => SC=35,091.6093
+keys: R/S                      => PI=34,991.8684
+keys: R/S                      => PS=34,791.6093
+keys: R/S                      => STA=?
+keys: 34800 D                  => TA=34,800.0000
+keys: R/S                      => CD=8.3907
+keys: R/S                      => ?=0.0008
+keys: R/S                      => STA, IV OR EX
+keys: 100 H                    => PS OR TN
+keys: D                        => TA=34,900.0000
+keys: R/S                      => CD=108.3887
+keys: R/S                      => ?=0.2330
+keys: R/S                      => TA=35,000.0000
+keys: R/S                      => CD=208.3375
+keys: R/S                      => ?=1.2651
+keys: R/S                      => TA=35,091.6093
+keys: R/S                      => CD=299.6711
+keys: R/S                      => ?=2.5958
+keys: R/S                      => STA, IV OR EX
+keys: E                        => EXIT SPIRAL
+keys: R/S                      => CS=35,458.2759
+keys: R/S                      => PI=35,558.0168
+keys: R/S                      => PT=35,758.2759
+keys: R/S                      => STA=?
+keys: 35700 D                  => TA=35,700.0000
+keys: R/S                      => CD=58.2758
+keys: R/S                      => ?=0.0648
+keys: R/S                      => STA, IV OR EX
+keys: 100 CHS H                => PS OR TN
+keys: D                        => TA=35,600.0000
+keys: R/S                      => CD=158.2625
+keys: R/S                      => ?=0.5006
+keys: R/S                      => TA=35,500.0000
+keys: R/S                      => CD=258.1204
+keys: R/S                      => ?=2.1324
+keys: R/S                      => TA=35,458.2759
+keys: R/S                      => CD=299.6711
+keys: R/S                      => ?=2.5958
+keys: R/S                      => STA, IV OR EX

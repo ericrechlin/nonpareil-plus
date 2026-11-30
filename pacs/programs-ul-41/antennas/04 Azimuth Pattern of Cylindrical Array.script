@@ -1,0 +1,33 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Antennas, book pages 17-18 (PDF pages 23-24), four-sided array example
+raw: 04 Azimuth Pattern of Cylindrical Array.txt
+xeq: SIZE
+keys: 025
+xeq: AZIPAT                    => N?
+keys: 4 R/S
+keys: 90 R/S                   => R?
+keys: 3 R/S                    => SCEW A.?
+keys: 10 R/S                   => SCEW L.?
+keys: 2 R/S                    => WAV. L?
+keys: 2.2 R/S
+keys: 10 R/S
+keys: R/S                      => PHASE R?
+keys: 0 R/S                    => PHASE N?
+keys: 0 R/S                    => AMP. R?
+keys: 1 R/S                    => AMP. N?
+keys: 1 R/S
+keys: R/S                      => PHASE R?
+keys: 7 R/S                    => PHASE N?
+keys: 90 R/S                   => AMP. R?
+keys: .05 R/S                  => AMP. N?
+keys: .9 R/S
+keys: R/S                      => PHASE R?
+keys: 50 CHS R/S               => PHASE N?
+keys: 180 R/S                  => AMP. R?
+keys: .08 R/S                  => AMP. N?
+keys: .9 R/S
+keys: R/S                      => PHASE R?
+keys: 10 R/S                   => PHASE N?
+keys: 270 R/S                  => AMP. R?
+keys: .05 R/S                  => AMP. N?
+keys: 1 R/S                    => M=3.22

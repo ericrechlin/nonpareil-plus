@@ -1,0 +1,22 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Chemical Engineering, book page 36 (PDF page 40), examples 1 and 2
+# model 41cx: this 326-byte RAW does not fit the emulated 41CV program memory at import (tool limit)
+raw: 06 Equations of State.txt
+xeq: SIZE
+keys: 015
+# Example 1: ideal gas, pressure of 0.63 g moles of air
+xeq: ID                        => P?
+keys: 0 R/S                    => V?
+keys: 25000 R/S                => N?
+keys: .63 R/S                  => R?
+keys: 83.14 R/S                => T?
+keys: 1200 R/S                 => P=2.51
+# Example 2: Redlich-Kwong, pressure of the gas
+xeq: RK                        => TC?
+keys: 305.5 R/S                => PC?
+keys: 48.2 R/S                 => P?
+keys: 0 R/S                    => V?
+keys: 800 R/S                  => N?
+keys: 1 R/S                    => R?
+keys: 82.05 R/S                => T?
+keys: 400 R/S                  => P=36.27

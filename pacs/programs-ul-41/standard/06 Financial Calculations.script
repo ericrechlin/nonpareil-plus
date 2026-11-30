@@ -1,0 +1,21 @@
+model: 41cv
+source: HP-41C Standard Applications Handbook, 00041-90018 Rev. D 8/80, Financial Calculations, book page 34 (PDF page 36), examples 1 and 2
+# 280 bytes. The book prints the reminder as "N, I, PV, PMT, FV" (typeset); the program's text is "N, I, PV, PMT,F" with "V" appended, so the display reads N, I, PV, PMT,FV.
+xeq: SIZE
+keys: 010
+xeq: FIX
+keys: 2
+raw: 06 Financial Calculations.txt
+keys: USER
+# Example 1: monthly payment on $40,000 at 8.5% for 30 years less one month
+keys: shift A                       => N, I, PV, PMT,FV
+keys: 40000 C                       => 40,000.00
+keys: 8.5 ENTER 12 / B              => 0.71
+keys: 30 ENTER 12 * 1 - A
+keys: D                             => PMT=$-307.75
+# Example 2: interest rate that turns $10,000 and $307.75 payments into $25,000 in 18 months
+keys: 18 A                          => 18.00
+keys: 25000 E                       => 25,000.00
+keys: 10000 CHS C
+keys: B                             => I=3.21%
+keys: 12 *                          => 38.51

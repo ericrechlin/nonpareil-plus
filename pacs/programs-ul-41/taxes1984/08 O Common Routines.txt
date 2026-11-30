@@ -1,0 +1,131 @@
+; model: 41cx
+; title: O Common Routines
+; source: HP-41 Users' Library Solutions: 1984 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1984-en.pdf
+
+; O - Common Routines (entry points "O" "P" "Q" "S" "T" "U" "V" "W" "X" "Y" "Z"), listing on book page 107 (PDF 111); 121 steps printed (the description says 111 steps, 235 bytes).
+; Wrapped operands (GTO IND 01, GTO IND Z, STO IND 27, RCL IND X, STO IND 00, RCL IND 00) and the text "LOAD ER / R" are written as one step.
+; Step 02 prints six "=" signs (the description says the separator is 12 wide: ASTO T / ARCL T doubles it).
+; Step 16 prints "SCHED with no closing quote; the prompt "SCHED A ?" in the sample problem needs the trailing space: "SCHED ".
+; LOOK: steps 10, 89 and 99 print faint flag digits; read as SF 00 (with 09 FC?C 00 this toggles flag 00 as the description says "P" does), SF 08 and CF 08 (flag 08 is tested at step 119 FC?C 08).
+001 LBL "O"
+002 "======"
+003 ASTO T
+004 ARCL T
+005 FS? 55
+006 AVIEW
+007 RTN
+008 LBL "P"
+009 FC?C 00
+010 SF 00
+011 RTN
+012 LBL "Q"
+013 ASTO T
+014 "⊢S"
+015 ASTO Z
+016 "SCHED "
+017 ARCL T
+018 "⊢ ?"
+019 AON
+020 STOP
+021 AOFF
+022 ASTO X
+023 "Y"
+024 ASTO Y
+025 X≠Y?
+026 RTN
+027 SF 25
+028 GTO IND Z
+029 CLA
+030 ARCL Z
+031 SF 25
+032 GETP
+033 FC?C 25
+034 GTO IND Z
+035 "LOAD ERR"
+036 PROMPT
+037 RTN
+038 LBL "U"
+039 CF 05
+040 CF 06
+041 CF 08
+042 CF 09
+043 SF 21
+044 ADV
+045 AVIEW
+046 ADV
+047 CF 12
+048 1
+049 STO 00
+050 RDN
+051 "STATS"
+052 X=0?
+053 RTN
+054 LBL "T"
+055 STO 27
+056 CLX
+057 STO IND 27
+058 RTN
+059 LBL "W"
+060 17
+061 GTO IND 01
+062 LBL 05
+063 LBL 02
+064 11
+065 +
+066 LBL 04
+067 LBL 01
+068 6
+069 +
+070 LBL 03
+071 1 E2
+072 *
+073 RTN
+074 LBL "S"
+075 RCL 00
+076 2
+077 -
+078 RCL IND X
+079 X<>Y
+080 RDN
+081 X<>Y
+082 -
+083 X<0?
+084 CLX
+085 FC? 06
+086 STO IND 00
+087 GTO 06
+088 LBL "V"
+089 SF 08
+090 LBL "X"
+091 LBL 06
+092 SF 05
+093 "⊢= "
+094 GTO 00
+095 LBL "Y"
+096 SF 06
+097 LBL "Z"
+098 CF 05
+099 CF 08
+100 "⊢: "
+101 RCL IND 00
+102 ARCL X
+103 FC? 00
+104 PROMPT
+105 STO IND 00
+106 ASTO T
+107 CLA
+108 ARCL T
+109 "⊢ "
+110 LBL 00
+111 ARCL X
+112 FC? 55
+113 FS?C 05
+114 AVIEW
+115 CLD
+116 RND
+117 FS?C 06
+118 ST+ IND 27
+119 FC?C 08
+120 ISG 00
+121 .END.

@@ -1,0 +1,38 @@
+model: 41cx
+source: HP-41 Users' Library Solutions, 1982 Taxes, Form 4625, book pages 77-78 (PDF pages 81-82), sample problem
+# Needs "MN" and the common routines "O"; SIZE 050 as the book says. R/S is keyed at each output line (no printer).
+xeq: SIZE
+keys: 050
+raw: 08 O Common Routines.txt
+raw: 06 MN Form 4625 Computation of Minimum Tax.txt
+xeq: FIX
+keys: 0
+xeq: MN                        => MINIMUM TAX
+keys: R/S                      => STATS: 0.
+keys: 2 R/S                    => L1<a>: 0.
+keys: 423 R/S                  => L1<b>: 0.
+keys: 2500 R/S                 => L1<c>: 0.
+keys: 4000 R/S                 => L1<d>: 0.
+keys: 6000 R/S                 => L1<e>: 0.
+keys: 2568 R/S                 => L1<F>: 0.
+keys: 4509 R/S                 => LINE2= 20,000.
+keys: R/S                      => LINE3: 0.
+keys: 123 R/S                  => LINE4: 0.
+keys: R/S                      => LINE5: 0.
+keys: R/S                      => LINE6= 123.
+keys: R/S                      => LINE7= 10,000.
+keys: R/S                      => LINE8= 10,000.
+keys: R/S                      => LINE9= 1,500.
+keys: R/S                      => LIN10: 0.
+keys: R/S                      => LIN11= 0.
+keys: R/S                      => LIN12= 0.
+keys: R/S                      => LIN13= 1,500.
+keys: R/S                      => LIN14: 0.
+keys: R/S                      => LIN15= 1,500.
+keys: R/S                      => 16<a>: 0.
+keys: R/S                      => 16<b>: 0.
+keys: R/S                      => 16<c>: 0.
+keys: R/S                      => 16<d>: 0.
+keys: R/S                      => LIN17= 0.
+keys: R/S                      => LIN18= 1,500.
+keys: R/S                      => 1,500.

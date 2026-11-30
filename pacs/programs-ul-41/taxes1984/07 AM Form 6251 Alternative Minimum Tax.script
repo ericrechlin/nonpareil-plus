@@ -1,0 +1,37 @@
+model: 41cx
+source: HP-41 Users' Library Solutions, 1984 Taxes, Form 6251, book pages 91-92 (PDF pages 95-96), sample problem (the book's table ends at LIN4L)
+# Needs "AM" and the common routines "O" in memory; SIZE 052 (the book says a number greater than 51).
+xeq: SIZE
+keys: 052
+raw: 08 O Common Routines.txt
+raw: 07 AM Form 6251 Alternative Minimum Tax.txt
+xeq: FIX
+keys: 0
+xeq: AM                        => ALT MIN TAX
+keys: R/S                      => STATS: 0.
+keys: 2 R/S                    => AGI  : 0.
+keys: 47645 R/S                => LN2a1: 0.
+keys: 343 R/S                  => LN2a2= 2,382.
+keys: R/S                      => LN2a3= 0.
+keys: R/S                      => LIN2b: 0.
+keys: 560 R/S                  => LIN2c: 0.
+keys: R/S                      => LIN2d: 0.
+keys: 2377 R/S                 => LN2e1: 0.
+keys: 62 R/S                   => LN2e2: 0.
+keys: 2340 R/S                 => LN2e3= 62.
+keys: R/S                      => LIN2F: 0.
+keys: R/S                      => LIN2G: 0.
+keys: R/S                      => LIN2H= 2,999.
+keys: R/S                      => LINE3= 44,646.
+keys: R/S                      => LIN4a: 0.
+keys: 200 R/S                  => LIN4b: 0.
+keys: 1361 R/S                 => LIN4c: 0.
+keys: 900 R/S                  => LIN4d: 0.
+keys: R/S                      => LIN4e: 0.
+keys: 1200 R/S                 => LIN4F: 0.
+keys: R/S                      => LIN4G: 0.
+keys: R/S                      => LIN4H: 0.
+keys: R/S                      => LIN4I: 0.
+keys: 150 R/S                  => LIN4J: 0.
+keys: R/S                      => LIN4K: 0.
+keys: R/S                      => LIN4L= 3,811.

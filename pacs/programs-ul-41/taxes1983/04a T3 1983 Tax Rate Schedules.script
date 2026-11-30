@@ -1,0 +1,14 @@
+model: 41cx
+source: HP-41 Users' Library Solutions, 1983 Taxes, 1983 and 1984 Tax Rate Schedules, book page 48 (PDF page 54), sample problem
+# Needs "T3" and the common routines "O" in memory; SIZE 029 as the book says.
+xeq: SIZE
+keys: 029
+raw: 07 O Common Routines.txt
+raw: 04a T3 1983 Tax Rate Schedules.txt
+xeq: FIX
+keys: 0
+keys: XEQ ALPHA T shift 3 ALPHA => 83 TAX RATE
+keys: R/S                      => STATS: 0.
+keys: 2 R/S                    => TXABL: 0.
+keys: 32147 R/S                => TX83 = 5,708.
+keys: R/S                      => 5,708.

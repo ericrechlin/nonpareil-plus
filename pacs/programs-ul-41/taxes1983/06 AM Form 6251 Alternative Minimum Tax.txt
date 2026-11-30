@@ -1,0 +1,187 @@
+; model: 41cx
+; title: AM Form 6251 Alternative Minimum Tax
+; source: HP-41 Users' Library Solutions: 1983 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1983-en.pdf
+
+; AM - Form 6251, Alternative Minimum Tax, book pages 78-92 (PDF 84-98); listing on book pages 89-90 (PDF 95-96); 179 steps, SIZE 052.
+; Step 04 is printed wrapped: "ALT MIN / TAX". Step 118 is printed wrapped: GTO IND / 01. Step 07 "AGI  " read as 5 characters.
+; Lower-case texts as printed: "LN2a1" "LN2a2" "LN2a3" "LIN2b" "LIN2c" "LIN2d" "LN2e1" "LN2e2" "LN2e3" and the single letters "a" "b" "c" "d" "e".
+01 LBL "AM"
+02 28
+03 SF 12
+04 "ALT MIN TAX"
+05 XEQ "U"
+06 XEQ "Z"
+07 "AGI  "
+08 17
+09 STO 00
+10 XEQ "Z"
+11 ADV
+12 "LN2a1"
+13 34
+14 STO 00
+15 XEQ "Z"
+16 "LN2a2"
+17 RCL 17
+18 20
+19 /
+20 XEQ "V"
+21 "LN2a3"
+22 XEQ 13
+23 STO 28
+24 "LIN2b"
+25 44
+26 STO 00
+27 XEQ "Y"
+28 "LIN2c"
+29 XEQ "Y"
+30 "LIN2d"
+31 40
+32 STO 00
+33 XEQ "Y"
+34 ADV
+35 "LN2e1"
+36 CHS
+37 RCL 43
+38 RND
+39 +
+40 X<0?
+41 CLX
+42 STO 30
+43 30
+44 STO 00
+45 XEQ "Z"
+46 RCL 40
+47 RND
+48 +
+49 STO 43
+50 "LN2e2"
+51 XEQ "Z"
+52 "LN2e3"
+53 RCL 30
+54 RND
+55 X>Y?
+56 X<>Y
+57 ST+ 28
+58 XEQ "V"
+59 "LIN2F"
+60 XEQ "Y"
+61 "LIN2G"
+62 XEQ "Y"
+63 "LIN2H"
+64 RCL 28
+65 XEQ "V"
+66 "LINE3"
+67 RCL 17
+68 RND
+69 X<>Y
+70 -
+71 STO 28
+72 XEQ "X"
+73 49
+74 XEQ "T"
+75 ADV
+76 "a"
+77 XEQ 10
+78 "b"
+79 29
+80 STO 00
+81 XEQ 10
+82 "c"
+83 36
+84 STO 00
+85 XEQ 10
+86 "d"
+87 XEQ 10
+88 "e"
+89 XEQ 10
+90 "F"
+91 XEQ 10
+92 "G"
+93 1
+94 ST+ 00
+95 XEQ 10
+96 ADV
+97 "H"
+98 XEQ 10
+99 "I"
+100 3
+101 ST+ 00
+102 XEQ 10
+103 "J"
+104 XEQ 10
+105 "K"
+106 XEQ 10
+107 "LIN4L"
+108 RCL 49
+109 XEQ "X"
+110 ADV
+111 "LINE5"
+112 RCL 28
+113 RND
+114 +
+115 XEQ "V"
+116 "LINE6"
+117 4
+118 GTO IND 01
+119 LBL 03
+120 1
+121 -
+122 LBL 04
+123 LBL 01
+124 1
+125 -
+126 LBL 05
+127 LBL 02
+128 1 E4
+129 *
+130 XEQ "V"
+131 "LINE7"
+132 XEQ 13
+133 X=0?
+134 GTO 09
+135 "LINE8"
+136 20
+137 %
+138 XEQ "V"
+139 STO 28
+140 "LINE9"
+141 22
+142 STO 00
+143 XEQ "Z"
+144 "LIN10"
+145 XEQ 11
+146 STO 28
+147 "LIN11"
+148 50
+149 STO 00
+150 XEQ "Z"
+151 "LIN12"
+152 XEQ 11
+153 LBL 09
+154 "AMTAX"
+155 RND
+156 STO 51
+157 XEQ "V"
+158 ADV
+159 ADV
+160 RTN
+161 GTO 00
+162 LBL 10
+163 ASTO L
+164 "LIN4"
+165 ARCL L
+166 XEQ "Y"
+167 RTN
+168 LBL 11
+169 RCL 28
+170 LBL 12
+171 RND
+172 X<>Y
+173 LBL 13
+174 RND
+175 -
+176 X<0?
+177 CLX
+178 XEQ "V"
+179 .END.

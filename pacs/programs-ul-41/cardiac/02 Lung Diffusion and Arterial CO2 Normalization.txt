@@ -1,0 +1,104 @@
+; model: 41cv
+; title: Lung Diffusion and Arterial CO2 Normalization
+; source: HP-41 Users' Library Solutions: Cardiac/Pulmonary
+; source: https://literature.hpcalc.org/community/hp41-ul-cardiac-en.pdf
+
+01 LBL "DLCO"
+02 LBL A
+03 FIX 2
+04 SF 21
+05 SF 27
+06 .3
+07 "FICO=.3?"
+08 PROMPT
+09 STO 00
+10 "FICAR=?"
+11 PROMPT
+12 STO 01
+13 "FACAR=?"
+14 PROMPT
+15 STO 02
+16 "FACO=?"
+17 PROMPT
+18 STO 03
+19 "BHT=?"
+20 PROMPT
+21 STO 08
+22 "VA=?"
+23 PROMPT
+24 .084
+25 *
+26 X<>Y
+27 /
+28 RCL 02
+29 RCL 01
+30 /
+31 RCL 00
+32 RCL 03
+33 /
+34 *
+35 LN
+36 *
+37 "DLCO"
+38 GTO 10
+39 LBL "NORM"
+40 LBL B
+41 FIX 2
+42 SF 21
+43 SF 27
+44 "WT=?"
+45 PROMPT
+46 X>0?
+47 GTO 00
+48 CHS
+49 2.205
+50 /
+51 LBL 00
+52 STO 06
+53 "PaCO2=?"
+54 PROMPT
+55 STO 01
+56 5
+57 -
+58 STO 08
+59 "Y"
+60 ASTO Y
+61 "LUNG NORMAL?"
+62 AON
+63 PROMPT
+64 AOFF
+65 ASTO X
+66 X=Y?
+67 GTO 01
+68 "PeCO2=?"
+69 PROMPT
+70 STO 08
+71 LBL 01
+72 "TV=?"
+73 PROMPT
+74 STO 07
+75 "DSP=?"
+76 PROMPT
+77 RCL 06
+78 1.47
+79 *
+80 +
+81 RCL 07
+82 X<>Y
+83 -
+84 40
+85 RCL 01
+86 RCL 08
+87 -
+88 -
+89 /
+90 40
+91 RCL 01
+92 -
+93 *
+94 "DSadd"
+95 LBL 10
+96 "⊢="
+97 ARCL X
+98 AVIEW
+99 END

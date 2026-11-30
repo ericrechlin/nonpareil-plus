@@ -1,0 +1,21 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Civil Engineering, book page 17 (PDF page 21), example
+raw: 03 Stress in Thick-Walled Cylinders.txt
+xeq: SIZE
+keys: 007
+xeq: CYL                       => RI?
+keys: 1 R/S                    => PI?
+keys: 10000 R/S                => RO?
+keys: 2 R/S                    => PO?
+keys: 150 R/S                  => R?
+keys: 1 R/S                    => SR=-10.00E3
+keys: R/S                      => ST=16.27E3
+keys: R/S                      => R?
+keys: 1.25 R/S                 => SR=-5.272E3
+keys: R/S                      => ST=11.54E3
+keys: R/S                      => R?
+keys: 1.75 R/S                 => SR=-1.155E3
+keys: R/S                      => ST=7.422E3
+keys: R/S                      => R?
+keys: 2 R/S                    => SR=-150.0E0
+keys: R/S                      => ST=6.417E3

@@ -1,0 +1,12 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Chemical Engineering, book page 44 (PDF page 48), compressor
+raw: 07 Reversible Polytropic Process.txt
+xeq: SIZE
+keys: 006
+xeq: GAS                       => N?
+keys: 1.43 R/S                 => 0.00
+keys: 8.5 #12                     # 1/x key
+keys: XEQ ALPHA V shift 2 shift / V shift 1 ALPHA   => 0.00
+keys: XEQ ALPHA T shift 2 shift / T shift 1 ALPHA   => T2/T1=2.51
+keys: 300 *                    => 752.96
+keys: 0 XEQ ALPHA P shift 2 shift / P shift 1 ALPHA => P2/P1=21.33

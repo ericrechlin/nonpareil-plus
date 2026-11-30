@@ -1,0 +1,18 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Cardiac/Pulmonary, book page 18 (PDF page 24), example
+# The long prompts show as their right-hand end. Model 41cx: the program (339 bytes) does not fit the
+# emulated 41cv's free program memory (tool limit).
+raw: 03 Ventilator Setup and Corrections.txt
+xeq: SIZE
+keys: 009
+xeq: VENT                      => WT=?
+keys: 170 CHS R/S              => M/F?
+keys: M R/S                    => BR=?
+keys: 15 R/S                   => SAL TV=461.74
+keys: R/S                      => DSV=?
+keys: 25 R/S                   => ORR TV=486.74
+keys: R/S                      => BT=?
+keys: 101 CHS R/S              => ORR TV=535.42
+keys: R/S                      => ALT=?
+keys: 500 CHS R/S              => ORR TV=542.11
+xeq: METACID                   => ORR TV=650.53

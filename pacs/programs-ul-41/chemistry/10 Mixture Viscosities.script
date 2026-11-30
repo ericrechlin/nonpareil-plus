@@ -1,0 +1,17 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Chemistry, book page 90 (PDF page 94), viscosity of a CO2 / O2 / N2 mixture at 1 atm and 293 K
+# The book shows "MUMIX-1714.30" (typesetting); the listing appends "=" and the calculator shows MUMIX=1714.30.
+raw: 10 Mixture Viscosities.txt
+xeq: SIZE
+keys: 029
+xeq: VISC                      => N=?
+keys: 3 R/S                    => M1=?
+keys: 44.01 R/S                => M2=?
+keys: 32 R/S                   => M3=?
+keys: 28.016 R/S               => MU1=?
+keys: 1462 R/S                 => MU2=?
+keys: 2031 R/S                 => MU3=?
+keys: 1754 R/S                 => X1=?
+keys: .133 R/S                 => X2=?
+keys: .039 R/S                 => X3=?
+keys: .828 R/S                 => MUMIX=1714.30

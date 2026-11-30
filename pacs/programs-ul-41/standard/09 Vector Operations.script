@@ -1,0 +1,16 @@
+model: 41cv
+source: HP-41C Standard Applications Handbook, 00041-90018 Rev. D 8/80, Vector Operations, book page 51 (PDF page 53), examples 1 and 2
+# The book prints the displays typeset as "U = 5.00, V = 9.00"; the program builds U=5.00,V=9.00.
+xeq: SIZE
+keys: 000
+xeq: FIX
+keys: 2
+raw: 09 Vector Operations.txt
+# Example 1: (4 + i6) + (1 + i3)
+keys: 6 ENTER 4 ENTER 3 ENTER 1
+xeq: CADD                           => U=5.00,V=9.00
+# Example 2: s^2 + 1 for s = 3 + j2
+keys: 2 ENTER 3 ENTER 2 ENTER 3
+xeq: CMULT                          => U=5.00,V=12.00
+keys: 0 ENTER 1
+xeq: CADD                           => U=6.00,V=12.00

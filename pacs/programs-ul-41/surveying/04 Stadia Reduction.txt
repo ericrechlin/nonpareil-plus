@@ -1,0 +1,95 @@
+; model: 41cv
+; title: Stadia Reduction
+; source: HP-41 Users' Library Solutions: Surveying
+; source: https://literature.hpcalc.org/community/hp41-ul-surveying-en.pdf
+
+; HP-41 Users' Library Solutions: Surveying, program 4 (book page 35 listing)
+01 LBL "STARED"
+02 DEG
+03 FIX 4
+04 SF 21
+05 SF 27
+06 1 E2
+07 STO 05
+08 0
+09 STO 06
+10 STO 07
+11 "EL ↑ HI"
+12 PROMPT
+13 LBL A
+14 X<>Y
+15 STO 00
+16 X<>Y
+17 STO 01
+18 STO 02
+19 "ROD=?"
+20 PROMPT
+21 LBL B
+22 STO 02
+23 "\x0D=?"  ; the printed angle glyph, byte 0x0D
+24 PROMPT
+25 LBL C
+26 STO 07
+27 HR
+28 1
+29 P-R
+30 X<=Y?
+31 X<>Y
+32 R-P
+33 RDN
+34 STO 03
+35 "INTV=?"
+36 PROMPT
+37 LBL D
+38 STO 04
+39 RCL 03
+40 RCL 06
+41 P-R
+42 RCL 03
+43 COS
+44 X↑2
+45 RCL 05
+46 *
+47 RCL 04
+48 *
+49 +
+50 X<>Y
+51 RCL 03
+52 2
+53 *
+54 SIN
+55 2
+56 /
+57 RCL 05
+58 *
+59 RCL 04
+60 *
+61 +
+62 RCL 01
+63 +
+64 RCL 02
+65 ADV
+66 "ROD="
+67 ARCL X
+68 AVIEW
+69 -
+70 RCL 00
+71 +
+72 RCL 07
+73 "\x0D="  ; the printed angle glyph, byte 0x0D
+74 ARCL X
+75 AVIEW
+76 RCL 04
+77 "INTV="
+78 ARCL X
+79 AVIEW
+80 ADV
+81 R↑
+82 "HD="
+83 ARCL X
+84 AVIEW
+85 R↑
+86 "EL CH="
+87 ARCL X
+88 PROMPT
+89 END

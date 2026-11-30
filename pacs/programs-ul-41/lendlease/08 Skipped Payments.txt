@@ -1,0 +1,82 @@
+; model: 41cv
+; title: Skipped Payments
+; source: HP-41 Users' Library Solutions: Lend/Lease/Savings
+; source: https://literature.hpcalc.org/community/hp41-ul-lendlease-en.pdf
+
+01 LBL "SKIP"
+02 "NO. PER./YR. ?"
+03 PROMPT
+04 STO 00
+05 "NO. YRS. ?"
+06 PROMPT
+07 STO 01
+08 "INT ?"
+09 PROMPT
+10 100
+11 /
+12 STO 02
+13 "PV ?"
+14 PROMPT
+15 STO 04
+16 "LAST PMT NO.?"
+17 PROMPT
+18 STO 05
+19 "   NO. PMTS SKI"
+20 "⊢PPED ?"
+21 PROMPT
+22 STO 06
+23 RCL 04
+24 RCL 02
+25 RCL 00
+26 /
+27 1
+28 +
+29 STO 07
+30 RCL 00
+31 RCL 01
+32 *
+33 CHS
+34 Y↑X
+35 1
+36 -
+37 CHS
+38 /
+39 RCL 07
+40 RCL 00
+41 Y↑X
+42 1
+43 -
+44 STO 03
+45 RCL 02
+46 *
+47 *
+48 RCL 00
+49 /
+50 RCL 07
+51 RCL 00
+52 RCL 05
+53 -
+54 Y↑X
+55 ST- 03
+56 CLX
+57 RCL 07
+58 RCL 00
+59 RCL 06
+60 -
+61 RCL 05
+62 -
+63 Y↑X
+64 RCL 03
+65 +
+66 /
+67 "E. PMT"
+68 XEQ 12
+69 RCL 07
+70 /
+71 "B. PMT"
+72 LBL 12
+73 "⊢="
+74 ARCL X
+75 PROMPT
+76 RTN
+77 .END.

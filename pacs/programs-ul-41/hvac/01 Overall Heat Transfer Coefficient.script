@@ -1,0 +1,16 @@
+model: 41cv
+module: 82143a.mod
+source: HP-41 Users' Library Solutions: HVAC, book page 2 (PDF 6), wall example
+raw: 01 Overall Heat Transfer Coefficient.txt
+xeq: FIX
+keys: 4
+xeq: HEAT                      => H X?K C R CL
+keys: 1.46 A                   => H X?K C R CL
+keys: .5 ENTER 5 B             => H X?K C R CL
+keys: 11 D                     => H X?K C R CL
+keys: 5 ENTER 12 B             => H X?K C R CL
+keys: 36 C                     => H X?K C R CL
+keys: 6 A                      => H X?K C R CL
+# With the printer plugged in, U=0.0807 goes to the tape and the program returns to the prompt.
+keys: R/S                      => H X?K C R CL
+keys: 20 *                     => 1.6134

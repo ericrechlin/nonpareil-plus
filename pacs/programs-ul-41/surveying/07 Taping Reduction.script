@@ -1,0 +1,20 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Surveying, book page 58 (PDF page 64), example
+raw: 07 Taping Reduction.txt
+keys: USER
+xeq: SIZE
+keys: 013
+xeq: TPRED                     => T ? PULL
+keys: 88 ENTER 20 A            => HD/SD,EL/SD,??
+keys: 100 B                    => HD=100.0000
+keys: R/S                      => HDC=99.9895
+keys: R/S                      => ?HDC=99.9895
+keys: 100 ENTER 3.75 CHS C     => EL CH=-3.7500
+keys: R/S                      => SD=100.0000
+keys: R/S                      => HDC=99.9191
+keys: R/S                      => ?HDC=199.9086
+keys: 35 STO 00                => 35.0000
+keys: 77.458 ENTER 88.0543 D   => ?=88.0543
+keys: R/S                      => SD=77.4580
+keys: R/S                      => HDC=77.4143
+keys: R/S                      => ?HDC=277.3229

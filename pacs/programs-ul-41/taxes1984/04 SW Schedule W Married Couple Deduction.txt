@@ -1,0 +1,65 @@
+; model: 41cx
+; title: SW Schedule W Married Couple Deduction
+; source: HP-41 Users' Library Solutions: 1984 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1984-en.pdf
+
+; SW - Schedule W (1984), listing on book page 54 (PDF 58); 57 steps printed (the description says 60 steps, 161 bytes).
+; Step 03 is printed wrapped: "SCHEDUL / E W". Step 43 wrapped: "TAXPAYE / R " (TAXPAYER + 1 space). Step 50 wrapped: RCL IND / 00.
+; Steps 53 "ADJ  " and 55 "NET  " are padded with 2 spaces as the tape shows. Steps 48 prints commas: "B,F,P".
+01 LBL "SW"
+02 LBL 00
+03 "SCHEDULE W"
+04 SF 12
+05 33
+06 XEQ "U"
+07 31
+08 STO 00
+09 "1"
+10 XEQ 01
+11 ADV
+12 38
+13 XEQ "T"
+14 "2"
+15 XEQ 01
+16 ADV
+17 RCL 31
+18 RCL 36
+19 +
+20 STO 03
+21 X<>Y
+22 "LINE6"
+23 RCL 35
+24 3 E4
+25 X<Y?
+26 X<>Y
+27 RDN
+28 X>Y?
+29 X<>Y
+30 XEQ "V"
+31 "LINE8"
+32 .1
+33 *
+34 RND
+35 STO 15
+36 XEQ "V"
+37 ADV
+38 ADV
+39 RTN
+40 GTO 00
+41 LBL 01
+42 ASTO T
+43 "TAXPAYER "
+44 ARCL T
+45 AVIEW
+46 "WAGES"
+47 XEQ "Y"
+48 "B,F,P"
+49 XEQ "Y"
+50 RCL IND 00
+51 "TOTAL"
+52 XEQ "X"
+53 "ADJ  "
+54 XEQ "Z"
+55 "NET  "
+56 XEQ "S"
+57 .END.

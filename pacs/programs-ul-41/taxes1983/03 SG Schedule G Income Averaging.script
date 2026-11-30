@@ -1,0 +1,33 @@
+model: 41cx
+source: HP-41 Users' Library Solutions, 1983 Taxes, Schedule G, book pages 35-36 (PDF pages 41-42), sample problem
+# Needs "SG", the 1983 rate program "T3" and the common routines "O" in memory; SIZE 060 as the book says.
+xeq: SIZE
+keys: 060
+raw: 07 O Common Routines.txt
+raw: 04a T3 1983 Tax Rate Schedules.txt
+raw: 03 SG Schedule G Income Averaging.txt
+xeq: FIX
+keys: 0
+xeq: SG                        => SCHEDULE G
+keys: R/S                      => STATS: 0.
+keys: 2 R/S                    => 79INC: 0.
+keys: 22850 R/S                => EXMP$: 0.
+keys: 2000 R/S                 => NET  = 20,850.
+keys: R/S                      => 80INC: 0.
+keys: 25680 R/S                => EXMP$: 0.
+keys: 2000 R/S                 => NET  = 23,680.
+keys: R/S                      => 81INC: 0.
+keys: 18470 R/S                => 82INC: 0.
+keys: 26510 R/S                => TOTAL= 89,510.
+keys: R/S                      => LIN11= 26,853.
+keys: R/S                      => 83INC: 0.
+keys: 40938 R/S                => LIN18= 14,085.
+keys: R/S                      => LIN19= 2,817.
+keys: R/S                      => LIN20= 26,853.
+keys: R/S                      => 21,23= 29,670.
+keys: R/S                      => 24,25= 4,974.
+keys: R/S                      => LIN26= 4,242.
+keys: R/S                      => LIN27= 732.
+keys: R/S                      => LIN28= 2,928.
+keys: R/S                      => SGTAX= 7,902.
+keys: R/S                      => 7,902.

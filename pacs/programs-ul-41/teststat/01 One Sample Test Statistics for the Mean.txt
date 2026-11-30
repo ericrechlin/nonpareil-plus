@@ -1,0 +1,50 @@
+; model: 41cv
+; title: One Sample Test Statistics for the Mean
+; source: HP-41 Users' Library Solutions: Test Statistics
+; source: https://literature.hpcalc.org/community/hp41-ul-teststat-en.pdf
+
+01 LBL "ONEST"
+02 FIX 2
+03 CLRG
+04 ΣREG 00
+05 "ONE SAMPLE T."
+06 AVIEW
+07 STOP
+08 LBL E
+09 "MU NAUGHT ?"
+10 PROMPT
+11 STO 06
+12 "SIGMA ?"
+13 PROMPT
+14 STO 07
+15 MEAN
+16 RCL 06
+17 -
+18 RCL 05
+19 SQRT
+20 *
+21 STO 08
+22 RCL 07
+23 /
+24 "Z"
+25 XEQ 11
+26 SDEV
+27 RCL 08
+28 X<>Y
+29 /
+30 "T"
+31 XEQ 11
+32 MEAN
+33 "XBAR"
+34 XEQ 11
+35 SDEV
+36 "S"
+37 XEQ 11
+38 XEQ E
+39 LBL 11
+40 "⊢="
+41 ARCL X
+42 AVIEW
+43 STOP
+44 RTN
+45 .END.

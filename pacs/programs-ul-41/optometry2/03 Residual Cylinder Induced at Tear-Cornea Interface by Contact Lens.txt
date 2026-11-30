@@ -1,0 +1,30 @@
+; model: 41cv
+; title: Residual Cylinder Induced at Tear-Cornea Interface by Contact Lens
+; source: HP-41 Users' Library Solutions: Optometry II (Contact Lens)
+; source: https://literature.hpcalc.org/community/hp41-ul-optometry2-en.pdf
+
+; HP-41 Users' Library Solutions: Optometry 2, program 3 Residual Cylinder Induced at Tear/Cornea Interface by Contact Lens (book pages 11-15, listing PDF 20)
+01 LBL "TEAR"
+02 "STEEPEST K?"
+03 PROMPT
+04 STO 00
+05 "FLATTEST K?"
+06 PROMPT
+07 337.5
+08 X<>Y
+09 /
+10 40
+11 X<>Y
+12 /
+13 337.5
+14 RCL 00
+15 /
+16 40
+17 X<>Y
+18 /
+19 -
+20 "F="
+21 ARCL X
+22 AVIEW
+23 RTN
+24 .END.

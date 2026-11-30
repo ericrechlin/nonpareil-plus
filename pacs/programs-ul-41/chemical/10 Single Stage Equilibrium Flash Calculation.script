@@ -1,0 +1,32 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Chemical Engineering, book pages 77-78 (PDF pages 81-82), five-component flash at 270 F and 50 psia
+# model 41cx: the RAW does not fit the emulated 41CV program memory at import (tool limit)
+raw: 10 Single Stage Equilibrium Flash Calculation.txt
+xeq: SIZE
+keys: 025
+xeq: SSE                       => N?
+keys: 5 R/S                    => K?
+keys: 12.75 R/S                => Z?
+keys: .15 R/S                  => K?
+keys: 5.61 R/S                 => Z?
+keys: .25 R/S                  => K?
+keys: 1.4 R/S                  => Z?
+keys: .05 R/S                  => K?
+keys: .705 R/S                 => Z?
+keys: .3 R/S                   => K?
+keys: .375 R/S                 => Z?
+keys: .25 R/S                  => ?
+# the Newton iteration runs several minutes of calculator time with "?" on the display
+keys: .5 R/S
+wait: 600
+keys:                          => V/F=0.80243
+keys: R/S                      => X=0.01438
+keys: R/S                      => Y=0.18339
+keys: R/S                      => X=0.05320
+keys: R/S                      => Y=0.29845
+keys: R/S                      => X=0.03785
+keys: R/S                      => Y=0.05299
+keys: R/S                      => X=0.39304
+keys: R/S                      => Y=0.27709
+keys: R/S                      => X=0.50153
+keys: R/S                      => Y=0.18807

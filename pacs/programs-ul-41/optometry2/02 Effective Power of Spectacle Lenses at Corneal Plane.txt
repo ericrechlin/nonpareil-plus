@@ -1,0 +1,39 @@
+; model: 41cv
+; title: Effective Power of Spectacle Lenses at Corneal Plane
+; source: HP-41 Users' Library Solutions: Optometry II (Contact Lens)
+; source: https://literature.hpcalc.org/community/hp41-ul-optometry2-en.pdf
+
+; HP-41 Users' Library Solutions: Optometry 2, program 2 Effective Power of Spectacle Lenses at Corneal Plane (book pages 6-10, listing PDF 15)
+01 LBL "EFF"
+02 CF 22
+03 "FC ?"
+04 PROMPT
+05 STO 00
+06 CF 00
+07 FC?C 22
+08 SF 00
+09 "FS ?"
+10 PROMPT
+11 FS? 00
+12 STO 00
+13 "d ?"
+14 PROMPT
+15 1000
+16 /
+17 STO 01
+18 RCL 00
+19 1
+20 RCL 01
+21 RCL 00
+22 *
+23 FS? 00
+24 CHS
+25 +
+26 /
+27 "FS="
+28 FS? 00
+29 "FC="
+30 ARCL X
+31 AVIEW
+32 RTN
+33 .END.

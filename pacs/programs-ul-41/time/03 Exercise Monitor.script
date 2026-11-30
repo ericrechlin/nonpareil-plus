@@ -1,0 +1,64 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Time, book pages 22-23 (PDF 26-27), Wonder Woman's 10 km course in 6 minutes
+# 528 bytes: the 41CX (Time module and Extended Functions built in, so no module: line).
+raw: 03 Exercise Monitor.txt
+xeq: SIZE
+keys: 026                                  # markers (6) + splits (1) + 19
+xeq: RUN                                   => PULSE? Y/N
+keys: Y R/S                                => LIMIT HMS?
+keys: R/S                                  => GOAL HMS?
+keys: .06 R/S                              => DISTANCE 1?
+keys: 1 R/S                                => DISTANCE 2?
+keys: 2.5 R/S                              => DISTANCE 3?
+keys: 4.2 R/S                              => DISTANCE 4?
+keys: 7 R/S                                => DISTANCE 5?
+keys: 9 R/S                                => DISTANCE 6?
+keys: 10 R/S                               => DISTANCE 7?
+keys: R/S                                  => N SPLITS?
+keys: 1 R/S                                => READY
+# KNOWN DIFFERENCE: the book lists the marker intervals in R19-R24 (0.003600 ... 0.060000). The listing, as printed,
+# stores the first distance with 17 ST+ 13 (steps 33-37), so the six intervals are in R18-R23; the values are the book's.
+xeq: FIX
+keys: 6
+keys: RCL 18                               => 0.003600
+keys: RCL 19                               => 0.013000
+keys: RCL 20                               => 0.023120
+keys: RCL 21                               => 0.041200
+keys: RCL 22                               => 0.052400
+keys: RCL 23                               => 0.060000
+# GO: the 15 second pulse interval, then the message alarm BEATS=? (the first key acknowledges the alarm).
+keys: R/S
+wait: 17                                   # the alarm text BEATS=? blinks, so it cannot be checked as steady
+keys: <-
+keys: 17 R/S                               => RATE=68
+keys: R/S                                  => 0
+# Marker alarms (control alarm "M"): eight tones, then MARK n at 36 s, 1:30, 2:31, 4:12, 5:24 and 6:00 after GO.
+# The waits keep each check inside the 30 s the script allows for a display to appear.
+wait: 10
+keys: => MARK 1
+keys: <-
+wait: 29
+keys: => MARK 2
+keys: <-
+wait: 36
+keys: => MARK 3
+keys: <-
+wait: 76
+keys: => MARK 4
+keys: <-
+wait: 47
+keys: => MARK 5
+keys: <-
+wait: 11
+keys: => MARK 6
+xeq: FIN                                   => WAIT
+# 15 s later the PULSE alarm, then BEATS=?; 29 beats in 15 s is 116 per minute.
+wait: 17
+keys: <-
+keys: <-
+keys: 29 R/S                               => RATE=116
+keys: <-                                   => 116
+xeq: REPLAY                                => PULSE 1=68
+keys: R/S                                  => PULSE 2=116
+# The book then shows PULSE 3=(n), a third pulse count that this example does not take; with R03 = 0 the program skips it.
+keys: R/S                                  => 00:00:00.00

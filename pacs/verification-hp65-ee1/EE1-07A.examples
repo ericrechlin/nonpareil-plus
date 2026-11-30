@@ -1,0 +1,16 @@
+# Printed EE1 manual pages [26, 27]; scan-checked keys.
+card pacs/cards-hp65-ee1/EE1-07A1.prog
+keys 24 84 72 82 14 63 15 63 14 63 15 73 82 14 72 82 15
+card pacs/cards-hp65-ee1/EE1-07A2.prog
+keys 15 11 21 83 73
+expect 65.00
+keys 12
+expect 20.00
+keys 11
+expect 35.00
+keys 12
+expect 25.00
+keys 11
+expect 17.50
+keys 12
+expect 12.50

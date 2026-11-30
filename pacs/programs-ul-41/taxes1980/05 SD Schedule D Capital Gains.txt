@@ -1,0 +1,114 @@
+; model: 41cx
+; title: SD Schedule D Capital Gains
+; source: HP-41 Users' Library Solutions: 1980 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1980-en.pdf
+
+; SD - Schedule D, Capital Gains, book pages 23-27 (PDF pages 27-31); listing on book pages 25-26.
+01 LBL "SD"
+02 SF 21
+03 CF 12
+04 ADV
+05 "  SCHED D"  ; LOOK: two spaces after the opening quote (glyph cells measured on a 250 dpi render; TX step 04 and FT step 02 have one)
+06 41
+07 STO 07
+08 AVIEW
+09 ADV
+10 "S-T CAP GN"
+11 XEQ "X"
+12 "S-T CAP LS"
+13 XEQ "X"
+14 -
+15 "OTH S-T"
+16 XEQ "X"
+17 +
+18 "NET S-T"
+19 XEQ "Y"
+20 X<0?
+21 SF 00
+22 "L-T CAP GN"
+23 XEQ "X"
+24 "L-T CAP LS"
+25 XEQ "X"
+26 -
+27 "OTH L-T"
+28 XEQ "X"
+29 +
+30 ENTER↑
+31 RDN
+32 "NET L-T"
+33 XEQ "Y"
+34 X<0?
+35 SF 01
+36 +
+37 "NET GN/LS"
+38 XEQ "Y"
+39 X<0?
+40 GTO 02
+41 "ALT MIN TAX?"
+42 PROMPT
+43 R↑
+44 SF 03
+45 X>Y?
+46 XEQ 01
+47 60
+48 %
+49 X<0?
+50 CLX
+51 STO 48
+52 "CAP GNS DED"
+53 XEQ "Y"
+54 CHS
+55 FS?C 03
+56 XEQ 04
+57 +
+58 GTO 08
+59 LBL 01
+60 X<>Y
+61 CF 03
+62 RTN
+63 LBL 04
+64 X<>Y
+65 RDN
+66 RTN
+67 LBL 02
+68 FC? 00
+69 GTO 03
+70 FC? 01
+71 GTO 05
+72 RCL 45
+73 RCL 46
+74 CHS
+75 RCL 47
+76 +
+77 +
+78 2
+79 /
+80 RCL 42
+81 RCL 43
+82 CHS
+83 RCL 44
+84 +
+85 +
+86 +
+87 GTO 05
+88 LBL 03
+89 2
+90 /
+91 LBL 05
+92 3 E3
+93 "JT/SEP? KEY 1/2"
+94 PROMPT
+95 /
+96 CHS
+97 X<Y?
+98 X<>Y
+99 LBL 08
+100 STO 16
+101 CF 00
+102 CF 01
+103 "SCH D INC"
+104 XEQ "Y"
+105 "F0"
+106 FS?C 06
+107 GTO "?"
+108 .END.

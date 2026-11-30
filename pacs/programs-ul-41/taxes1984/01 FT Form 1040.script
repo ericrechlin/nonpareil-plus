@@ -1,0 +1,44 @@
+model: 41cx
+source: HP-41 Users' Library Solutions, 1984 Taxes, Form 1040, book pages 4-6 (PDF pages 8-10), sample problem
+# Needs "FT", the 1984 rate program "T4" and the common routines "O" in memory; SIZE 029 as the book says (greater than 28).
+# Without a printer every output line halts the program (flag 21 set, AVIEW), so R/S is keyed at each.
+xeq: SIZE
+keys: 029
+raw: 08 O Common Routines.txt
+raw: 05a T4 1984 Tax Rate Schedules.txt
+raw: 01 FT Form 1040.txt
+xeq: FIX
+keys: 0
+xeq: FT                        => FORM 1040
+keys: R/S                      => STATS: 0.
+keys: 2 R/S                    => EXMPT: 0.
+keys: 4 R/S                    => WAGES: 0.
+keys: 38456 R/S                => INT  : 0.
+keys: 428 R/S                  => DIVID: 0.
+keys: 745 R/S                  => EXCLN: 0.
+keys: 200 R/S                  => NETDV= 545.
+keys: R/S                      => STRFD: 0.
+keys: 254 R/S                  => SCH C: 0.
+keys: R/S                      => SCH D: 0.
+keys: 1392 R/S                 => SCH E: 0.
+keys: 8633 R/S                 => OTHIN: 0.
+keys: 285 R/S                  => TOTIN= 49,993.
+keys: R/S                      => EXPNS: 0.
+keys: R/S                      => IRA  : 0.
+keys: 2000 R/S                 => SCH W: 0.
+keys: 348 R/S                  => TOTAD= 2,348.
+keys: R/S                      => AGI  = 47,645.
+keys: R/S                      => SCHED A ?
+keys: R/S                      => DEDCT: 0.
+keys: 2707 R/S                 => LIN35= 44,938.
+keys: R/S                      => EXMP$= 4,000.
+keys: R/S                      => TXABL= 40,938.
+keys: R/S                      => TX84T= 8,163.
+keys: R/S                      => SCHED G ?
+keys: R/S                      => CRDIT: 0.
+keys: 124 R/S                  => NETTX= 8,039.
+keys: R/S                      => OTHTX: 0.
+keys: R/S                      => TOTTX= 8,039.
+keys: R/S                      => TOTPD: 0.
+keys: 7855 R/S                 => BLDUE= 184.
+keys: R/S                      => 184.

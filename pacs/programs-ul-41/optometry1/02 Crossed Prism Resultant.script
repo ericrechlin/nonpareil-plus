@@ -1,0 +1,9 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Optometry 1, book page 13 (PDF 19), two crossed prisms
+raw: 02 Crossed Prism Resultant.txt
+xeq: SIZE
+keys: 005
+xeq: PRISM
+keys: 2 ENTER 10 R/S => PWR2? MER2
+keys: 3 ENTER 55 R/S => 4.64 PRISM D.
+keys: R/S => 37.2 DEG.

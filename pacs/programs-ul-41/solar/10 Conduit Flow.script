@@ -1,0 +1,19 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Solar, book page 90 (PDF page 96), example
+xeq: ENG
+keys: 3
+xeq: SIZE
+keys: 015
+raw: 10 Conduit Flow.txt
+xeq: CONDUIT                    => U=?
+keys: 9.3 EEX CHS 7 ENTER
+keys: EEX 3 * R/S               => RHO=?
+keys: EEX 3 R/S                 => E=?
+keys: 3 EEX CHS 4 R/S           => L=?
+keys: 60 R/S                    => D=?
+keys: 2.54 EEX CHS 2 R/S        => KT=?
+keys: 16 R/S                    => V=?
+keys: 3.05 R/S                  => DP=?
+keys: R/S                       => DP=521.9E3
+keys: R/S                       => Re=83.30E3
+keys: R/S                       => F=10.18E-3

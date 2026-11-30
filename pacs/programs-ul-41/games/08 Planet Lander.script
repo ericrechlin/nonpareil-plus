@@ -1,0 +1,13 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Games, book page 53 (PDF page 57), example (moon, g = 5.32)
+# The program runs on through AVIEW/PSE status lines (G=, FUEL=, V=, A=, THREE... ZERO...) and the
+# book's burn has to be keyed during the one-second ZERO... pause, so none of those displays is
+# steady. A game with no burn is checked to its end instead: free fall from A=5000 F at V=-500 F/S on
+# the moon lands at VF = -sqrt(500^2 + 2*5.32*5000) = -550.6, shown as VF=-551 F/S.
+raw: 08 Planet Lander.txt
+xeq: SIZE
+keys: 007
+keys: 5.32
+xeq: GRAVITY
+wait: 120
+keys: => VF=-551 F/S

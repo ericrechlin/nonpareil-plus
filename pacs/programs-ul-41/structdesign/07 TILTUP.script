@@ -1,0 +1,38 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Structural Design, TILTUP, book page 62 (PDF page 68), sample problem (5.5 in. tilt-up wall)
+module: 82143a.mod
+# FIX 2 and SIZE 017 as the book's status says (the 525-byte program does not import on the 41CV). The printer is attached (82143A module),
+# so the outputs are printed and the program does not stop between them (the book: "if printer is in use, you need not perform this
+# keystroke"). The calculation takes some seconds of 41 time: wait first. A # in a printed line stands for a lower-case letter the
+# comparison cannot show; print:# keeps it from starting a comment.
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 017
+raw: 07 TILTUP.txt
+xeq: TILTUP                    => PU1=
+keys: 1.10 R/S                 => PU2=
+keys: .963 R/S                 => H=
+keys: 5.5 R/S                  => d=
+keys: 2.75 R/S                 => e=
+keys: 6.25 R/S                 => QU=
+keys: .028 R/S                 => KLU=
+keys: 240 R/S                  => FC=
+keys: 4 R/S                    => FY=
+keys: 60 R/S
+wait: 120
+print: (graphics)
+print: PU1=1.10
+print: PU2=0.96
+print:#=5.50
+print: d=2.75
+print: e=6.25
+print:##=0.03
+print:###=240.00
+print:#c=4.00
+print:##=60.00
+print: AS=0.19 <0.29%>
+print: Ec=8.25E-4
+print: MR=30.51
+print: MA=30.22
+keys: N R/S                    => 0.00

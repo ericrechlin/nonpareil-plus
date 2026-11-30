@@ -1,0 +1,37 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Structural Design, MAG, book page 16 (PDF page 22), sample problem (10 x 10 in. column, one-way bending)
+module: 82143a.mod
+raw: 02 MAG.txt
+# SIZE 016 as the book says. The 41CX is used because the 523-byte program does not import on the 41CV. The slender-column question is answered Y; the program shows "MAG FACTOR" and "X AXIS" with a PSE, so the first
+# target is the next prompt, b=.
+xeq: SIZE
+keys: 016
+xeq: MAG                       => RECTANGULAR?
+keys: Y R/S                    => SLENDER COL?
+keys: Y R/S                    => b=
+keys: 10 R/S                   => T=
+keys: 10 R/S                   => PU=
+keys: 234 R/S                  => MU<DL>=
+keys: 50.4 R/S                 => MU<aL>=
+keys: 183.6 R/S                => IS=
+keys: 31.796 R/S               => K=
+keys: 1 R/S                    => LU=
+keys: 10.33 R/S                => FC=
+keys: 3000 R/S                 => CM=
+keys: 1 R/S                    => 1 WAY BEND?
+keys: Y R/S                    => OKAY?
+# The printer is attached (82143A module): the inputs are echoed and the factors printed (the book: MFX=1.78, MFY=1.00).
+print: (graphics)
+print: X AXIS
+print: b=10.00
+print: T=10.00
+print: PU=234.00
+print: MU<DL>=50.40
+print: MU<aL>=183.60
+print: IS=31.80
+print: K=1.00
+print: LU=10.33
+print: FC=3#000.00
+print: CM=1.00
+print: MFX=1.78
+print: MFY=1.00

@@ -1,0 +1,15 @@
+model: 41cx
+raw: 13 PYRLTX Payroll Tax Program.txt
+source: HP-41 Users' Library Solutions, Taxes (1980), PYRLTX example (book page 74, PDF page 78)
+# "SINGLE OR MARRIED?" is shown with PSE and then replaced by KEY 1 OR 2, which is the steady display.
+xeq: SIZE
+keys: 006
+xeq: FIX
+keys: 2
+xeq: PYRLTX                    => F W/H ALLOW.?
+keys: 2 R/S                    => ROLL PERIOD?
+xeq: BIWEEK                    => GROSS PAY?
+keys: 500 R/S                  => KEY 1 OR 2
+keys: 2 R/S                    => TAX W/H=54.81
+keys: R/S                      => TAX W/H=30.65
+keys: R/S                      => ET PAY=414.54

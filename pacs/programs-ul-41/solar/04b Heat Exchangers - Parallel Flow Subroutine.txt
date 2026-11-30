@@ -1,0 +1,41 @@
+; model: 41cx
+; title: Heat Exchangers - Parallel Flow Subroutine
+; source: HP-41 Users' Library Solutions: Solar Engineering
+; source: https://literature.hpcalc.org/community/hp41-ul-solar-en.pdf
+
+; no END is printed after the last RTN; the compiler adds one
+001 LBL "ACON"
+002 RCL 09
+003 1
+004 +
+005 RCL 10
+006 *
+007 CHS
+008 1
+009 +
+010 LN
+011 CHS
+012 1
+013 RCL 09
+014 +
+015 /
+016 RCL 07
+017 *
+018 RTN
+019 LBL "ECON"
+020 1
+021 +
+022 RCL 11
+023 RCL 07
+024 /
+025 *
+026 CHS
+027 E↑X
+028 CHS
+029 1
+030 +
+031 1
+032 RCL 09
+033 +
+034 /
+035 RTN

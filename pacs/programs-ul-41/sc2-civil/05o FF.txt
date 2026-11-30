@@ -1,0 +1,105 @@
+; model: 41cx
+; title: FF
+; source: HP-41 Users' Library Special Collection SC-2: Civil Engineering
+; source: https://literature.hpcalc.org/community/hp41-ul-sc2-civil.pdf
+
+; 36 Beams, typed listing (book pages 7-12 of the program, PDF pages 129-134). A typed row may be overstruck by the next one; the margin step numbers settle those rows.
+; The listing prints END (no .END.); the apostrophe before a name is the text/label quote.
+001 LBL "FF"
+002 "C-FCT:"
+003 PROMPT
+004 CHS
+005 STO 06
+006 LBL 08
+007 "X="
+008 PROMPT
+009 STO 05
+010 LBL "GG"
+011 8
+012 STO 04
+013 RCL 05
+014 X<0?
+015 RTN
+016 2
+017 RCL 06
+018 ABS
+019 X>Y?
+020 GTO 09
+021 1 E3
+022 /
+023 3
+024 +
+025 0
+026 LBL 04
+027 RCL 06
+028 RCL Z
+029 +
+030 INT
+031 FACT
+032 1/X
+033 RCL IND T
+034 *
+035 +
+036 RCL 05
+037 *
+038 DSE Y
+039 GTO 04
+040 RCL IND Y
+041 +
+042 LBL 05
+043 RCL 05
+044 RCL IND 04
+045 -
+046 X<=0?
+047 GTO 02
+048 2
+049 ST+ 04
+050 CLX
+051 RCL IND 04
+052 RCL 06
+053 +
+054 X<0?
+055 GTO 06
+056 Y↑X
+057 LASTX
+058 FACT
+059 /
+060 1
+061 ST- 04
+062 *
+063 RCL IND 04
+064 *
+065 +
+066 2
+067 LBL 03
+068 ST+ 04
+069 RCL 04
+070 RCL 07
+071 X>Y?
+072 GTO 00
+073 R↑
+074 FS? 00
+075 RTN
+076 PSE
+077 GTO 08
+078 LBL 09
+079 3
+080 X=Y?
+081 GTO 01
+082 0
+083 GTO 05
+084 LBL 02
+085 CLX
+086 3
+087 GTO 03
+088 LBL 06
+089 RCL T
+090 1
+091 GTO 03
+092 LBL 00
+093 R↑
+094 GTO 05
+095 LBL 01
+096 RCL 03
+097 GTO 05
+098 END

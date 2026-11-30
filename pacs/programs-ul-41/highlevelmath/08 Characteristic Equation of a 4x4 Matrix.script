@@ -1,0 +1,29 @@
+model: 41cx
+# 4x4 matrix program: the 41CX
+source: HP-41 Users' Library Solutions: High-Level Math, book page 59 (PDF page 63), example
+raw: 08 Characteristic Equation of a 4x4 Matrix.txt
+xeq: SIZE
+keys: 026
+xeq: CEM                      => a1,1=?
+keys: 1 R/S => a1,2=?
+keys: 0 R/S => a1,3=?
+keys: 1 R/S => a1,4=?
+keys: 0 R/S => a2,1=?
+keys: 1 R/S => a2,2=?
+keys: 0 R/S => a2,3=?
+keys: 2 R/S => a2,4=?
+keys: 1 CHS R/S => a3,1=?
+keys: 3 R/S => a3,2=?
+keys: 1 CHS R/S => a3,3=?
+keys: 0 R/S => a3,4=?
+keys: 2 R/S => a4,1=?
+keys: 2 CHS R/S => a4,2=?
+keys: 1 CHS R/S => a4,3=?
+keys: 1 CHS R/S => a4,4=?
+keys: 0 R/S => READY
+# KNOWN DIFFERENCE: the book prints R1=-1.000 ... R4=2.000 (three decimals); the listing as printed sets FIX 4 (step 32) and
+# nothing in the output routine changes it, so the calculator shows four decimals. The values agree.
+keys: R/S => R1=-1.0000
+keys: R/S => R2=0.0000
+keys: R/S => R3=7.0000
+keys: R/S => R4=2.0000

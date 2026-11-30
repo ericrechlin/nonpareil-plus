@@ -1,0 +1,77 @@
+; model: 41cx
+; title: WB
+; source: HP-41 Users' Library Special Collection SC-2: Civil Engineering
+; source: https://literature.hpcalc.org/community/hp41-ul-sc2-civil.pdf
+
+; 36 Beams, typed listing (book pages 7-12 of the program, PDF pages 129-134). A typed row may be overstruck by the next one; the margin step numbers settle those rows.
+; The listing prints END (no .END.); the apostrophe before a name is the text/label quote.
+001 LBL "WB"
+002 RCL 05
+003 RCL IND 07
+004 -
+005 STO 06
+006 X↑2
+007 LASTX
+008 *
+009 RCL IND 07
+010 3
+011 *
+012 RCL 05
+013 2
+014 *
+015 +
+016 X<>Y
+017 *
+018 LASTX
+019 3
+020 ST/ Z
+021 RDN
+022 RCL 05
+023 3
+024 *
+025 RCL IND 07
+026 +
+027 RCL IND 07
+028 +
+029 *
+030 20
+031 ST/ Z
+032 /
+033 RCL 05
+034 /
+035 RCL 05
+036 X↑2
+037 ST/ Z
+038 /
+039 RCL 06
+040 X↑2
+041 6
+042 /
+043 "WB"
+044 PROMPT
+045 ST* T
+046 ST* Z
+047 ST* Y
+048 ST/ 06
+049 X<> T
+050 ST- 02
+051 RCL Z
+052 ST+ 03
+053 RCL 05
+054 *
+055 -
+056 +
+057 ST- 04
+058 1
+059 ST+ 07
+060 RCL 06
+061 1/X
+062 ST- IND 07
+063 1
+064 ST+ 07
+065 5
+066 STO IND 07
+067 1
+068 ST+ 07
+069 RTN
+070 END

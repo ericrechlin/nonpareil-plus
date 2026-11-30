@@ -1,0 +1,17 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Solar, book page 22 (PDF page 28), example
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 005
+raw: 03 Energy Equivalents - Fuels and Prices.txt
+xeq: ENERGY                     => UNITS 1 ?
+keys: T C F R/S                 => $ ?
+keys: R/S                       => UNITS 2 ?
+keys: G J R/S                   => $ ?
+keys: R/S                       => % FOR 1 TO 2
+keys: 30 R/S                    => READY
+keys: 20 B                      => 5.86 GJ
+# KNOWN DIFFERENCE: the book prints 31.14 TCF; 10 GJ x 1.055 / 0.30 / 1.03 = 34.14 TCF, which is what the 41 shows
+# (the printed 31.14 is a typo in the book; the listing checks against the ROM)
+keys: 10 C                      => 34.14 TCF

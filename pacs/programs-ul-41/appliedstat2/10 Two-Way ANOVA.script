@@ -1,0 +1,71 @@
+model: 41cx
+module: CARD-RDR.MOD
+source: HP-41 Users' Library Solutions: Applied Statistics II, STAT.10 book page 4 (PDF page 8), example 1
+# Model 41cx: the program (753 bytes) does not fit the emulated 41cv's free program memory (tool limit).
+raw: 10 Two-Way ANOVA.txt
+xeq: SIZE
+keys: 030
+xeq: FIX
+keys: 2
+keys: USER
+# Example 1: A x B non significant (a = b = n = 2), model I (A)
+keys: XEQ ALPHA A N V A shift 6 ALPHA
+keys: 2 R/S
+keys: 2 R/S
+keys: 2 R/S
+keys: 65.2 R/S
+keys: 66.4 R/S
+keys: B
+keys:                          => ?=131.60
+keys: 69.5 R/S
+keys: 70.5 R/S
+keys: B
+keys:                          => ?.B=271.60
+keys: 68.7 R/S
+keys: 70.1 R/S
+keys: B
+keys:                          => ?=138.80
+keys: 73.8 R/S
+keys: 74.6 R/S
+keys: B
+keys:                          => ANVA
+keys: A
+keys:                          => S.C.=73.62
+keys: C
+keys:                          => S.C.=73.62
+keys: D
+keys:                          => S.C.=73.62
+# Example 2: A x B significant (a = b = 2, n = 3), with a correction
+keys: XEQ ALPHA A N V A shift 6 ALPHA
+keys: 2 R/S
+keys: 2 R/S
+keys: 3 R/S
+keys: 42.4 R/S
+keys: 143 R/S
+keys: 42.1 R/S
+keys: E
+keys: 143 R/S
+keys: 43 R/S
+keys: B
+keys:                          => ?=127.50
+keys: 45.3 R/S
+keys: 45.1 R/S
+keys: 46.4 R/S
+keys: B
+keys:                          => ?.B=264.30
+keys: 43.3 R/S
+keys: 43.9 R/S
+keys: 44.6 R/S
+keys: B
+keys:                          => ?=131.80
+keys: 44.6 R/S
+keys: 44.2 R/S
+keys: 45.5 R/S
+keys: B
+keys:                          => ANVA
+keys: A
+keys:                          => S.C.=18.860
+keys: C
+keys:                          => S.C.=18.86
+keys: D
+keys:                          => S.C.=18.86

@@ -1,0 +1,42 @@
+model: 41cx
+source: HP-41 Users' Library Solutions, 1983 Taxes, Schedule D, book pages 62-63 (PDF pages 68-69), sample problem
+# Needs "SD" and the common routines "O" in memory; SIZE 048 as the book says.
+# Losses are keyed negative (CHS) as the book says.
+xeq: SIZE
+keys: 048
+raw: 07 O Common Routines.txt
+raw: 05 SD Schedule D Capital Gains and Losses.txt
+xeq: FIX
+keys: 0
+xeq: SD                        => SCHEDULE D
+keys: R/S                      => STATS: 0.
+keys: 2 R/S                    => TXABL: 0.
+keys: 40938 R/S                => TOT1F: 0.
+keys: 5000 CHS R/S             => TOT1G: 0.
+keys: 6000 R/S                 => LINE2: 0.
+keys: 85 R/S                   => LINE3: 0.
+keys: 2400 R/S                 => LIN4F: 0.
+keys: 3000 CHS R/S             => LIN4G= 0.
+keys: R/S                      => LIN5F= -8,000.
+keys: R/S                      => LIN5G= 8,485.
+keys: R/S                      => LINE6= 485.
+keys: R/S                      => LINE7: 0.
+keys: R/S                      => LINE8= 485.
+keys: R/S                      => TOT9F: 0.
+keys: 8000 CHS R/S             => TOT9G: 0.
+keys: 9500 R/S                 => LIN10: 0.
+keys: 450 R/S                  => LIN11: 0.
+keys: 630 R/S                  => LN12F: 0.
+keys: R/S                      => LN12G: 0.
+keys: 750 R/S                  => LN13F= -8,000.
+keys: R/S                      => LN13G= 11,330.
+keys: R/S                      => LIN14= 3,330.
+keys: R/S                      => LIN15: 0.
+keys: 543 R/S                  => LIN16: 0.
+keys: 2623 R/S                 => LIN17= 6,496.
+keys: R/S                      => LIN18: 0.
+keys: 8000 CHS R/S             => LIN19= -1,504.
+keys: R/S                      => LIN20= -1,019.
+keys: R/S                      => LIN24= -510.
+keys: R/S                      => 25 LS= -510.
+keys: R/S                      => -510.

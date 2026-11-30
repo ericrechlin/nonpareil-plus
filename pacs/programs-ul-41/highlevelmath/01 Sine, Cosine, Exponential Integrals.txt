@@ -1,0 +1,83 @@
+; model: 41cv
+; title: Sine, Cosine, Exponential Integrals
+; source: HP-41 Users' Library Solutions: High-Level Math
+; source: https://literature.hpcalc.org/community/hp41-ul-highlevelmath-en.pdf
+
+01 LBL "SI"
+02 SF 27
+03 STOP
+04 LBL A
+05 STO 02
+06 STO 03
+07 X↑2
+08 CHS
+09 STO 00
+10 1
+11 STO 01
+12 RCL 02
+13 "S"
+14 LBL 00
+15 RCL 00
+16 RCL 01
+17 1
+18 +
+19 /
+20 LASTX
+21 XEQ 02
+22 X≠Y?
+23 GTO 00
+24 GTO 04
+25 LBL 02
+26 1
+27 +
+28 STO 01
+29 /
+30 RCL 02
+31 *
+32 STO 02
+33 RCL 01
+34 /
+35 +
+36 RTN
+37 LBL B
+38 STO 03
+39 X↑2
+40 CHS
+41 STO 00
+42 1
+43 STO 02
+44 0
+45 STO 01
+46 LASTX
+47 XEQ 01
+48 "C"
+49 GTO 00
+50 LBL 01
+51 LN
+52 .5772156649
+53 +
+54 RTN
+55 LBL C
+56 STO 03
+57 STO 00
+58 1
+59 STO 02
+60 0
+61 STO 01
+62 RCL 00
+63 XEQ 01
+64 LBL 03
+65 RCL 00
+66 RCL 01
+67 XEQ 02
+68 X≠Y?
+69 GTO 03
+70 "E"
+71 LBL 04
+72 FIX 2
+73 "⊢I("  ; LOOK: the tape prints < for the ( character; the book display shows SI(0.69)=
+74 ARCL 03
+75 "⊢)="  ; LOOK: the tape prints > for )
+76 ARCL X
+77 AVIEW
+78 END

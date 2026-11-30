@@ -1,0 +1,24 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Surveying, book page 25 (PDF page 31), example
+raw: 03 EDM Slope Reduction.txt
+keys: USER
+xeq: SIZE
+keys: 014
+xeq: EDM                       => SD=?
+keys: 10000 A                  => EL I=?
+keys: 5000 B                   => H DM=?
+keys: 5.12 C                   => H RFT=?
+keys: 5.75 D                   => ?=?
+keys: 85.302 H                 => H TH=?
+keys: 5.96 I                   => H TGT=?
+keys: 5.34 J                   => G EL=786.2840
+keys: R/S                      => TGT=5,786.2840
+keys: R/S                      => SL=9,966.4190
+keys: R/S                      => D I=9,968.8026
+# elevation of the target known: after H RFT, R/S skips the angle entry
+keys: 5.75 D                   => ?=?
+keys: R/S                      => EL TGT=?
+keys: 5786.284 E               => G EL=786.2840
+keys: R/S                      => TGT=5,786.2840
+keys: R/S                      => SL=9,966.4166
+keys: R/S                      => D I=9,968.8002

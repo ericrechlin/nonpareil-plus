@@ -1,0 +1,50 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Structural Design, REBAR, book page 70 (PDF page 76), sample problems 1 and 2 (development length)
+module: 82143a.mod
+# FIX 2 and SIZE 006 as the book's status says (the 520-byte program does not import on the 41CV). The printer is attached
+# (82143A module), so the results are printed and the program does not stop between them. The prompts are keyed as the book's rows show
+# them (a blank answer is "no"). A # in a printed line stands for a character the comparison cannot show; print:# keeps it from starting
+# a comment. The book's results: Ld=21.00 (sample 1) and Ld=12.00 (sample 2).
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 006
+raw: 09 REBAR.txt
+xeq: REBAR                     => FY=
+keys: 60000 R/S                => FC=
+keys: 3000 R/S                 => C/T?
+keys: T R/S                    => Db=
+keys: .625 R/S                 => TOP?
+keys: Y R/S                    => LT.WT?
+keys: R/S                      => SPA>=6?
+keys: N R/S                    => EX REF?
+keys: R/S                      => SPIRAL?
+keys: N R/S                    => GROUP?<3,4>
+keys: R/S                      => NEW PRGM?
+keys: N R/S                    => 0.00
+xeq: REBAR                     => FY=
+keys: 60000 R/S                => FC=
+keys: 4000 R/S                 => C/T?
+keys: T R/S                    => Db=
+keys: .5 R/S                   => TOP?
+keys: N R/S                    => LT.WT?
+keys: R/S                      => SPA>=6?
+keys: R/S                      => EX REF?
+keys: .85 R/S                  => SPIRAL?
+keys: N R/S                    => GROUP?<3,4>
+keys: R/S                      => NEW PRGM?
+keys: N R/S                    => 0.00
+print: (graphics)
+print: FY=60#000.00
+print: FC=3#000.00
+print:#T#
+print: Db=0.63
+print:# TOP#
+print: Ld=21.00
+print: (graphics)
+print: FY=60#000.00
+print: FC=4#000.00
+print:#T#
+print: Db=0.50
+print:#EX REF#
+print: Ld=12.00

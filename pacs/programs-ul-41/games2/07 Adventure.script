@@ -1,0 +1,14 @@
+model: 41cx
+module: CARD-RDR.MOD
+raw: 07 Adventure.txt
+source: HP-41 Users' Library Solutions: Games II, Adventure, book pages 99, 102-104 (PDF pages 103, 106-108), data registers and sample problem
+# The sample adventure ("Terriost Dam") lives in data cards that a script cannot feed, so this keys
+# one room by hand in the book's data format (R02 the room pointer, R06 minus the register of the
+# room's name, R04 the name) and checks the first display of the sample: "YOURE IN A HANGAR".
+xeq: SIZE
+keys: 096
+keys: 7 STO 0 2
+keys: 4 CHS STO 0 6
+alpha: HANGAR
+keys: ALPHA shift STO 0 4 ALPHA
+xeq: ADV                       => IN A HANGAR

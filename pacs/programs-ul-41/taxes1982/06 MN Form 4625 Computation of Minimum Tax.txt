@@ -1,0 +1,147 @@
+; model: 41cx
+; title: MN Form 4625 Computation of Minimum Tax
+; source: HP-41 Users' Library Solutions: 1982 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1982-en.pdf
+
+; MN - Form 4625, Computation of Minimum Tax, book pages 75-87 (PDF pages 79-91); listing on book pages 84-85 (PDF 88-89).
+; Step 05 is printed wrapped: "MINIMUM / TAX" (LOOK: the space is read from the title "MINIMUM TAX"; the wrap hides it).
+01 LBL "MN"
+02 CF 04
+03 SF 12
+04 36
+05 "MINIMUM TAX"
+06 XEQ "U"
+07 XEQ "Z"
+08 ADV
+09 30
+10 STO 00
+11 "abcdeF"
+12 ASTO 28
+13 6
+14 STO 29
+15 SF 10
+16 XEQ 00
+17 "LINE2"
+18 RCL 36
+19 XEQ "X"
+20 ADV
+21 40
+22 XEQ "T"
+23 "345"
+24 ASTO 28
+25 3
+26 STO 29
+27 CF 10
+28 XEQ 00
+29 "LINE6"
+30 RCL 40
+31 XEQ "X"
+32 ADV
+33 "LINE7"
+34 10
+35 ENTER^
+36 5
+37 RCL 01
+38 3
+39 X#Y?
+40 RDN
+41 RCL Z
+42 1 E3
+43 *
+44 RCL 40
+45 RND
+46 2
+47 /
+48 X<=Y?
+49 X<>Y
+50 XEQ "V"
+51 "LINE8"
+52 RCL 36
+53 RND
+54 X<>Y
+55 -
+56 X<0?
+57 CLX
+58 XEQ "V"
+59 "LINE9"
+60 15
+61 %
+62 STO 41
+63 XEQ "X"
+64 ADV
+65 "LIN10"
+66 XEQ "Z"
+67 "LIN11"
+68 15
+69 %
+70 XEQ "V"
+71 "LIN12"
+72 RCL 41
+73 X>Y?
+74 X<>Y
+75 XEQ "V"
+76 "LIN13"
+77 RCL 41
+78 RND
+79 X<>Y
+80 -
+81 STO 42
+82 XEQ "X"
+83 "LIN14"
+84 XEQ "Z"
+85 "LIN15"
+86 RCL 42
+87 RND
+88 +
+89 STO 44
+90 XEQ "X"
+91 ADV
+92 49
+93 XEQ "T"
+94 "abcd"
+95 ASTO 28
+96 4
+97 STO 29
+98 SF 04
+99 SF 10
+100 XEQ 00
+101 CF 04
+102 "LIN17"
+103 RCL 49
+104 XEQ "X"
+105 ADV
+106 "LIN18"
+107 RCL 44
+108 RND
+109 X<>Y
+110 -
+111 X<0?
+112 CLX
+113 XEQ "X"
+114 GTO 01
+115 LBL 00
+116 "     "
+117 ARCL 28
+118 ASTO X
+119 ASHF
+120 ASTO 28
+121 " "
+122 ARCL X
+123 ASHF
+124 ASTO X
+125 "LINE"
+126 FS? 10
+127 "L1<"
+128 FS? 04
+129 "16<"
+130 ARCL X
+131 FS? 10
+132 "⊢>"
+133 XEQ "Y"
+134 DSE 29
+135 GTO 00
+136 RTN
+137 LBL 01
+138 ADV
+139 ADV
+140 END

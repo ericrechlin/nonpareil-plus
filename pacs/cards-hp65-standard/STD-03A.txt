@@ -1,0 +1,114 @@
+PROG
+100
+001: 32
+002: 51
+003: 31
+004: 43
+005: 44
+006: 35
+007: 41
+008: 84
+009: 23
+010: 11
+011: 32
+012: 03
+013: 34 01
+014: 33 02
+015: 35 07
+016: 33 01
+017: 84
+018: 23
+019: 12
+020: 32
+021: 03
+022: 34 03
+023: 33 04
+024: 35 07
+025: 33 03
+026: 84
+027: 23
+028: 13
+029: 34 04
+030: 34 03
+031: 51
+032: 41
+033: 31
+034: 04
+035: 00
+036: 35 24
+037: 31
+038: 51
+039: 61
+040: 44
+041: 61
+042: 31
+043: 05
+044: 34 02
+045: 31
+046: 05
+047: 33 06
+048: 71
+049: 34 01
+050: 31
+051: 05
+052: 71
+053: 34 01
+054: 31
+055: 04
+056: 33 07
+057: 34 02
+058: 31
+059: 04
+060: 33 08
+061: 71
+062: 61
+063: 32
+064: 05
+065: 41
+066: 41
+067: 06
+068: 00
+069: 71
+070: 24
+071: 23
+072: 14
+073: 03
+074: 06
+075: 00
+076: 13
+077: 35 08
+078: 41
+079: 31
+080: 05
+081: 34 08
+082: 71
+083: 34 07
+084: 35 07
+085: 51
+086: 35 07
+087: 31
+088: 04
+089: 81
+090: 34 06
+091: 81
+092: 32
+093: 05
+094: 31
+095: 61
+096: 51
+097: 35 01
+098: 32
+099: 51
+100: 84
+CARD
+6
+Title: STD-03A - Great Circle Navigation
+A: <br>LAT
+B: <br>LNG
+C: <br>calc dist
+D: <br>calc hdg
+E: 
+HELP
+1
+This program accepts the coordinates of two points on the globe and calculates the great circle distance between them as well as the initial heading.The program inputs are latitude and longitude of the source (LATs , LNGs) and latitude and longitude of the destination (LATd, LNGd), (the above are expressed in the notation degrees-dot-minutes, i.e., 15.30 means 15° 30').Northern latitudes are entered as positive values while southern ones are entered as negative values.Western longitudes are entered as positive values while eastern ones are entered as negative values.The outputs are great circle distance (Dist) in nautical miles and initial great circle heading (Hdg) in decimal degrees. (You may convert back to degrees, minutes, seconds by pressing f →D.MS.)Any number of consecutive legs may be linked together without any reentry of data. Short legs are recommended since only the initial course heading is given and intermediate heading changes maywell be desirable.Note:No leg should pass more than half way around the earth. Legs directly north or south may cause flashing zeros when heading is calculated.
+END

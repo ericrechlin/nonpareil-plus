@@ -1,0 +1,106 @@
+; model: 41cv
+; title: Experience Learning Curve for Manufacturing Cost
+; source: HP-41 Users' Library Solutions: Business Stat/Marketing/Sales
+; source: https://literature.hpcalc.org/community/hp41-ul-business-en.pdf
+
+01 LBL "LEARN"
+02 CF 22
+03 FIX 2
+04 SF 21
+05 CLX
+06 RTN
+07 LBL A
+08 "COST1"
+09 STO 01
+10 FS?C 22
+11 GTO 02
+12 RCL 02
+13 XEQ 01
+14 RCL 04
+15 X<>Y
+16 Y↑X
+17 RCL 03
+18 X<>Y
+19 /
+20 STO 01
+21 GTO 02
+22 RTN
+23 LBL B
+24 "R"
+25 STO 02
+26 FS?C 22
+27 GTO 02
+28 RCL 04
+29 XEQ 00
+30 STO 02
+31 GTO 02
+32 LBL 00
+33 XEQ 01
+34 RCL 03
+35 RCL 01
+36 /
+37 LOG
+38 X<>Y
+39 /
+40 10↑X
+41 RTN
+42 LBL C
+43 "COSTN"
+44 STO 03
+45 FS?C 22
+46 GTO 02
+47 RCL 02
+48 XEQ 01
+49 RCL 04
+50 X<>Y
+51 Y↑X
+52 RCL 01
+53 *
+54 STO 03
+55 GTO 02
+56 LBL D
+57 "N"
+58 STO 04
+59 FS?C 22
+60 GTO 02
+61 RCL 02
+62 XEQ 00
+63 2
+64 1/X
+65 +
+66 INT
+67 STO 04
+68 GTO 02
+69 LBL 01
+70 LOG
+71 2
+72 LOG
+73 /
+74 RTN
+75 LBL E
+76 "AVG$"
+77 STO 05
+78 RCL 02
+79 XEQ 01
+80 1
+81 +
+82 STO 07
+83 Y↑X
+84 X<>Y
+85 STO 06
+86 RCL 07
+87 Y↑X
+88 -
+89 RCL 07
+90 /
+91 RCL 01
+92 *
+93 RCL 05
+94 RCL 06
+95 -
+96 /
+97 LBL 02
+98 "⊢="
+99 ARCL X
+100 AVIEW
+101 END ; printed .END. (the ROM lists END)

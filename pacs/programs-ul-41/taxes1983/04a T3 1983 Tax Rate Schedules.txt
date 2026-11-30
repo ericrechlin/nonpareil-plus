@@ -1,0 +1,135 @@
+; model: 41cx
+; title: T3 1983 Tax Rate Schedules
+; source: HP-41 Users' Library Solutions: 1983 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1983-en.pdf
+
+; T3 - 1983 tax rate schedules, book pages 46-50 (PDF 52-56); listing on book pages 51-52 (PDF 57-58); 128 steps, 350 bytes, SIZE 029.
+; Wrapped printed lines (texts, GTO IND 01, numbers over 10 characters) are written as one step; numbers joined from the wrapped digits.
+01 LBL "T3"
+02 SF 12
+03 "83 TAX RATE"
+04 CLX
+05 XEQ "U"
+06 CF 10
+07 XEQ "Z"
+08 21
+09 STO 00
+10 "TXABL"
+11 XEQ "Z"
+12 GTO 00
+13 LBL "R"
+14 SF 10
+15 LBL 00
+16 ENTER^
+17 CLX
+18 STO 27
+19 RDN
+20 SF 09
+21 1 E2
+22 /
+23 GTO IND 01
+24 LBL 01
+25 .23111041
+26 ENTER^
+27 1.12222234
+28 XEQ 11
+29 .23212132
+30 XEQ 12
+31 .53535374
+32 ENTER^
+33 .44455
+34 XEQ 11
+35 138
+36 XEQ 09
+37 GTO 10
+38 LBL 03
+39 CF 09
+40 2
+41 *
+42 LBL 02
+43 LBL 05
+44 .34212143
+45 ENTER^
+46 1.122224345
+47 XEQ 11
+48 .4142445353
+49 XEQ 12
+50 1.06
+51 ENTER^
+52 .5442
+53 XEQ 11
+54 142
+55 XEQ 09
+56 256
+57 XEQ 09
+58 238
+59 XEQ 09
+60 GTO 10
+61 LBL 11
+62 STO 28
+63 RDN
+64 LBL 12
+65 RDN
+66 X<=0?
+67 RTN
+68 R^
+69 1 E2
+70 *
+71 FRC
+72 X<>Y
+73 LASTX
+74 INT
+75 LBL 09
+76 -
+77 X>0?
+78 GTO 06
+79 RDN
+80 CLX
+81 RTN
+82 LBL 06
+83 10
+84 ST* 28
+85 CLX
+86 RCL 28
+87 FRC
+88 X<> 28
+89 INT
+90 %
+91 ST+ 27
+92 RDN
+93 X<>Y
+94 X>0?
+95 GTO 12
+96 X<>Y
+97 RTN
+98 LBL 04
+99 .23212122
+100 ENTER^
+101 1.122312445
+102 XEQ 11
+103 .3132325353
+104 XEQ 12
+105 .53
+106 ENTER^
+107 .3742
+108 XEQ 11
+109 106
+110 XEQ 09
+111 159
+112 XEQ 09
+113 212
+114 XEQ 09
+115 LBL 10
+116 RCL 27
+117 50
+118 FS?C 09
+119 ST+ X
+120 *
+121 "TX83"
+122 FS?C 10
+123 RTN
+124 "⊢ "
+125 XEQ "X"
+126 ADV
+127 ADV
+128 .END.

@@ -1,0 +1,11 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Mechanical Engineering, book page 65 (PDF page 69), example
+raw: 09 Linear or Angular Deformation.txt
+xeq: SIZE
+keys: 006
+xeq: LINEAR                    => A
+keys: R/S                      => DELTA
+keys: .001 R/S                 => L
+keys: 10 R/S                   => P
+keys: 50000 R/S                => E
+keys: 2.068 EEX 11 R/S         => A=2.418E-3

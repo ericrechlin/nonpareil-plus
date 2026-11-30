@@ -1,0 +1,16 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Control Systems, book page 1 (PDF page 7), example
+raw: 01 Frequency Response of a Transfer Function.txt
+xeq: SIZE
+keys: 010
+xeq: FREQ                      => K1=?
+keys: .2 R/S                   => Z2=?
+keys: 1.67 R/S                 => N3=?
+keys: 1 R/S                    => Z4=?
+keys: 1 R/S                    => Z5=?
+keys: 0 R/S                    => Z6=?
+keys: .5 R/S                   => W7=?
+keys: 6 R/S                    => W=?
+keys: .01 R/S                  => G<JW>=20.00
+keys: R/S                      => ?G<JW>=-89.71
+keys: R/S                      => LOG G=1.30

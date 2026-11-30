@@ -1,0 +1,81 @@
+; model: 41cv
+; title: SG Schedule G Income Averaging
+; source: HP-41 Users' Library Solutions: 1981 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1981-en.pdf
+
+; SG - Schedule G (Income Averaging), book pages 49-56 (PDF pages 53-60); listing on book page 55.
+01 LBL "SG"
+02 LBL "AT"
+03 LBL 00
+04 "  SCHED G"
+05 FS?C 25
+06 FC? 21
+07 PROMPT
+08 3
+09 XEQ "P"
+10 RCL 02
+11 "LINE12"
+12 XEQ "X"
+13 -
+14 "L13"
+15 XEQ "Y"
+16 3 E3
+17 X<=Y?
+18 GTO 06
+19 "NG"
+20 FS? 21
+21 AVIEW
+22 FC? 21
+23 PROMPT
+24 RCL 03
+25 GTO 10
+26 LBL 06
+27 RDN
+28 .2
+29 *
+30 "L15"
+31 XEQ "Y"
+32 RCL 04
+33 +
+34 "16,18"
+35 XEQ "Y"
+36 SF 02
+37 XEQ "R"
+38 "19,20"
+39 XEQ "Y"
+40 RCL 04
+41 SF 02
+42 XEQ "R"
+43 "L21"
+44 XEQ "Y"
+45 RCL Y
+46 X<>Y
+47 -
+48 "L22"
+49 XEQ "Y"
+50 4
+51 *
+52 "L23"
+53 XEQ "Y"
+54 +
+55 "L27"
+56 XEQ "Y"
+57 1.25
+58 %
+59 "1.25%"
+60 XEQ "Y"
+61 -
+62 "GTAX"
+63 XEQ "V"
+64 LBL 10
+65 RCL 03
+66 X>Y?
+67 X<>Y
+68 STO 03
+69 "LO TX"
+70 XEQ "V"
+71 FC?C 06
+72 GTO 00
+73 ADV
+74 GTO "F2"
+75 .END.

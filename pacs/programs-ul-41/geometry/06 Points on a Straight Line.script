@@ -1,0 +1,21 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Geometry, book page 39 (PDF page 45), example
+raw: 06 Points on a Straight Line.txt
+xeq: FIX
+keys: 4
+keys: USER
+xeq: SIZE
+keys: 005
+xeq: PLINE                     => X1 ?
+keys: 10 R/S                   => Y1 ?
+keys: 10 R/S                   => THETA ?
+keys: 30 CHS R/S               => H ?
+keys: 20 R/S                   => I ?
+keys: 1 R/S                    => X=10.0000
+keys: R/S                      => Y=10.0000
+keys: R/S                      => I ?
+keys: R/S                      => X=27.3205
+keys: R/S                      => Y=0.0000
+keys: R/S                      => I ?
+keys: R/S                      => X=44.6410
+keys: R/S                      => Y=-10.0000

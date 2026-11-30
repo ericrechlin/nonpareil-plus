@@ -1,0 +1,61 @@
+; model: 41cx
+; title: SG Schedule G Income Averaging
+; source: HP-41 Users' Library Solutions: 1980 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1980-en.pdf
+
+; SG - Schedule G, Income Averaging, book pages 43-49 (PDF pages 47-53); listing on book page 48.
+01 LBL "SG"
+02 SF 21
+03 CF 12
+04 ADV
+05 "  SCHED G"  ; LOOK: two spaces after the opening quote (glyph cells measured on a 250 dpi render; TX step 04 and FT step 02 have one)
+06 AVIEW
+07 ADV
+08 3
+09 STO 07
+10 "LINE13"
+11 XEQ "X"
+12 RCL 02
+13 X<>Y
+14 -
+15 3 E3
+16 X<=Y?
+17 GTO 06
+18 "NG"
+19 PROMPT
+20 RCL 03
+21 GTO 10
+22 LBL 06
+23 RDN
+24 .2
+25 *
+26 RND
+27 RCL 04
+28 +
+29 SF 02
+30 "R"
+31 XEQ "="
+32 ENTER↑
+33 ENTER↑
+34 RCL 04
+35 SF 02
+36 XEQ "R"
+37 -
+38 4
+39 *
+40 +
+41 "GTAX="
+42 ARCL X
+43 AVIEW
+44 RCL 03
+45 X>Y?
+46 X<>Y
+47 LBL 10
+48 STO 03
+49 "LO TAX="
+50 ARCL X
+51 AVIEW
+52 "F2"
+53 FS?C 06
+54 GTO "?"
+55 END

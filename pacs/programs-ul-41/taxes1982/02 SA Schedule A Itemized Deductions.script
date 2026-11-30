@@ -1,0 +1,45 @@
+model: 41cx
+source: HP-41 Users' Library Solutions, 1982 Taxes, Schedule A, book pages 20-21 (PDF pages 24-25), sample problem
+# Needs "SA" and the common routines "O"; SIZE 051 as the book says. R/S is keyed at each output line (no printer).
+xeq: SIZE
+keys: 051
+raw: 08 O Common Routines.txt
+raw: 02 SA Schedule A Itemized Deductions.txt
+xeq: FIX
+keys: 0
+xeq: SA                        => SCHEDULE A
+keys: R/S                      => STATS: 0.
+keys: 2 R/S                    => AGI  : 0.
+keys: 36444 R/S                => DRUGS: 0.
+keys: 412 R/S                  => 1%AGI= 364.
+keys: R/S                      => LINE3= 48.
+keys: R/S                      => MDINS: 0.
+keys: 372 R/S                  => DCTRS: 0.
+keys: 878 R/S                  => TRNSP: 0.
+keys: 49 R/S                   => OTHER: 0.
+keys: 89 R/S                   => LINE6= 1,436.
+keys: R/S                      => 3%AGI= 1,093.
+keys: R/S                      => LINE8= 343.
+keys: R/S                      => LINE9= 150.
+keys: R/S                      => TOTMD= 343.
+keys: R/S                      => SLITX: 0.
+keys: 1373 R/S                 => RESTX: 0.
+keys: 833 R/S                  => SLSTX: 0.
+keys: 325 R/S                  => OTHER: 0.
+keys: R/S                      => TOTTX= 2,531.
+keys: R/S                      => MORTG: 0.
+keys: 2377 R/S                 => CDTCD: 0.
+keys: 62 R/S                   => OTHER: 0.
+keys: R/S                      => TOTIN= 2,439.
+keys: R/S                      => CNTRB: 0.
+keys: 560 R/S                  => CSLTY: 0.
+# KNOWN DIFFERENCE: the book shows "DUES : 0."; the emulated display reads "DUES: 0." (listing step 111 is "DUES " with one space,
+# bytes f5 44 55 45 53 20, ROM readback agrees; likely the display merging the colon into the space cell).
+keys: R/S                      => DUES: 0.
+keys: 150 R/S                  => TXPRP: 0.
+keys: 40 R/S                   => OTHER: 0.
+keys: 44 R/S                   => TOTMS= 234.
+keys: R/S                      => GRDED= 6,107.
+keys: R/S                      => ZBRAM= 3,400.
+keys: R/S                      => DEDCT= 2,707.
+keys: R/S                      => 2,707.

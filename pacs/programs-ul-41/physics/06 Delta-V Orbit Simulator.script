@@ -1,0 +1,36 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Physics, book page 40 (PDF page 44), transfer from low to high earth orbit
+raw: 06 Delta-V Orbit Simulator.txt
+# The display has 12 cells and shows the angle sign as ?; the calculator groups digits with commas.
+# The book prints R=7100000.00 (first R=) and the other values without commas and clipped; the digits agree.
+# SF 21 in the program makes each AVIEW stop (no printer), so R/S steps through the output.
+xeq: SIZE
+keys: 011
+xeq: ORBIT                     => MASS ?
+keys: 5.979 EEX 24 R/S         => INIT. R ?
+keys: 7.1 EEX 6 R/S            => INIT. ? ?
+keys: 0 R/S                    => INIT. V ?
+keys: 7.4 EEX 3 R/S            => INIT. V? ?
+keys: 90 R/S                   => R=7,100,000.000
+keys: 90 ENTER
+keys: 2300 D                   => R=7,100,000.000
+keys: B                        => E=0.6743
+keys: R/S                      => ?P=359.9976
+keys: 359.9976 ENTER
+keys: 180 -
+keys: C                        => R=36,501,420.27
+keys: R/S                      => ?=179.9976
+keys: R/S                      => V=1,886.7759
+keys: R/S                      => V?=270.0009
+keys: 270.0009 ENTER
+keys: 1450 D                   => R=36,501,420.27
+keys: R/S                      => ?=179.9976
+keys: R/S                      => V=3,336.7759
+keys: R/S                      => V?=270.0009
+keys: B                        => E=0.0186
+keys: R/S                      => ?P=180.1643
+keys: R/S                      => N=36,501,417.46
+keys: R/S                      => ELLIPSE
+keys: R/S                      => A=37,192,989.78
+keys: R/S                      => B=37,186,559.62
+keys: R/S                      => T=19.8193

@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art-anchors version="1" card-file="NAV-02.xml" image-sha256="f4b4026828832c9533a39f9601bfe0d20dd39765d5846869384b7257ab62ac1e" card-sha256="15f87510deb97c5260bc568f72e50f93213dc600ecc79c75bf2c206c91de1e1a" printed-id="NAV-02A">
+  <region key="A" row="normal" x="90" y="105" w="75" h="26" anchor-x2="255">
+    <ink x="92" y="107" w="71" h="22" />
+  </region>
+  <region key="B" row="normal" x="238" y="105" w="63" h="24" anchor-x2="539">
+    <ink x="240" y="107" w="59" h="20" />
+  </region>
+  <region key="C" row="normal" x="403" y="104" w="35" h="22" anchor-x2="841">
+    <ink x="405" y="106" w="31" h="18" />
+  </region>
+  <region key="D" row="normal" x="532" y="104" w="72" h="23" anchor-x2="1136">
+    <ink x="534" y="106" w="68" h="19" />
+  </region>
+  <region key="E" row="normal" blank="true" />
+  <region key="A" row="shifted" x="90" y="70" w="72" h="27" anchor-x2="252">
+    <ink x="92" y="72" w="68" h="23" />
+  </region>
+  <region key="B" row="shifted" blank="true" />
+  <region key="C" row="shifted" blank="true" />
+  <region key="D" row="shifted" blank="true" />
+  <region key="E" row="shifted" blank="true" />
+</card-art-anchors>

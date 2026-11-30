@@ -1,0 +1,118 @@
+PROG
+100
+001: 23
+002: 11
+003: 33 07
+004: 71
+005: 33 01
+006: 24
+007: 23
+008: 12
+009: 33 02
+010: 43
+011: 02
+012: 33 05
+013: 24
+014: 23
+015: 13
+016: 32
+017: 71
+018: 31
+019: 61
+020: 22
+021: 01
+022: 33 03
+023: 24
+024: 23
+025: 14
+026: 31
+027: 61
+028: 22
+029: 01
+030: 33 04
+031: 24
+032: 23
+033: 15
+034: 31
+035: 51
+036: 31
+037: 71
+038: 24
+039: 23
+040: 01
+041: 32
+042: 51
+043: 34 02
+044: 34 07
+045: 81
+046: 34 05
+047: 81
+048: 01
+049: 61
+050: 34 01
+051: 35
+052: 05
+053: 33 06
+054: 01
+055: 51
+056: 34 06
+057: 81
+058: 34 07
+059: 71
+060: 34 02
+061: 81
+062: 34 05
+063: 71
+064: 32
+065: 81
+066: 22
+067: 03
+068: 34 03
+069: 35 07
+070: 81
+071: 22
+072: 04
+073: 23
+074: 03
+075: 34 04
+076: 71
+077: 23
+078: 04
+079: 33 08
+080: 21
+081: 83
+082: 02
+083: 34 05
+084: 71
+085: 83
+086: 05
+087: 61
+088: 31
+089: 83
+090: 34 05
+091: 81
+092: 84
+093: 35 01
+094: 35 01
+095: 35 01
+096: 35 01
+097: 35 01
+098: 35 01
+099: 35 01
+100: 35 01
+CARD
+6
+Title: STD-12A - Loan Repayment
+A: <br>y,per/yr
+B: <br>i%
+C: <br>PV
+D: <br>PMT
+E: <br>Calc(P)
+HELP
+1
+Given the term for a direct reduction loan in years, the number of periodic payments per year, and the annual interest rate in percent this program computes:
+1. Periodic payment amount, if the principal value borrowed is given.
+or
+2. The principal value if the periodic payment is given.
+A one half cent round-off routine is incorporated so that the answers are correct to the nearest cent.
+END

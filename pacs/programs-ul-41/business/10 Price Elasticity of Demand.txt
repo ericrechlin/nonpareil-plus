@@ -1,0 +1,49 @@
+; model: 41cv
+; title: Price Elasticity of Demand
+; source: HP-41 Users' Library Solutions: Business Stat/Marketing/Sales
+; source: https://literature.hpcalc.org/community/hp41-ul-business-en.pdf
+
+01 LBL "DEMAND"
+02 SF 21
+03 XEQ 03
+04 STO 02
+05 XEQ 04
+06 STO 04
+07 LBL 00
+08 XEQ 03
+09 X<> 02
+10 STO 01
+11 XEQ 04
+12 X<> 04
+13 STO 03
+14 4
+15 STO 00
+16 LBL 01
+17 XEQ 02
+18 DSE 00
+19 GTO 01
+20 /
+21 CHS
+22 "Ed="
+23 ARCL X
+24 AVIEW
+25 GTO 00
+26 LBL 02
+27 RCL IND 00
+28 ENTER↑
+29 DSE 00
+30 RCL IND 00
+31 -
+32 X<>Y
+33 LASTX
+34 +
+35 /
+36 RTN
+37 LBL 03
+38 "PRICE=?"
+39 PROMPT
+40 RTN
+41 LBL 04
+42 "QUANTITY=?"
+43 PROMPT
+44 END ; printed .END. (the ROM lists END)

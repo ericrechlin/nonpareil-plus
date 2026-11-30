@@ -1,0 +1,22 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Games, book page 18 (PDF page 22), example
+# The STUMBLE message is flashed by AVIEW and replaced at once by the next robot line.
+raw: 03 Robot Trap.txt
+xeq: SIZE
+keys: 014
+xeq: RT                        => SEED?
+keys: .12569 R/S               => NO. OF ROBOTS
+keys: 3 R/S                    => F. F. AT 7,8
+keys: R/S                      => F. F. AT 7,1
+keys: R/S                      => F. F. AT 3,6
+keys: R/S                      => F. F. AT 3,3
+keys: R/S                      => ROBOT AT 6,8
+keys: R/S                      => ROBOT AT 0,6
+keys: R/S                      => ROBOT AT 7,9
+keys: R/S                      => ANDROID: 6,1
+keys: 3 R/S                    => ROBOT AT 7,7
+keys: R/S                      => ROBOT AT 1,5
+keys: R/S                      => ANDROID: 7,0
+keys: 4 R/S                    => ROBOT AT 6,6
+keys: R/S                      => ROBOT AT 2,4
+keys: R/S                      => ANDROID: 6,0

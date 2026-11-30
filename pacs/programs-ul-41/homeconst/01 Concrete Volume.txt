@@ -1,0 +1,51 @@
+; model: 41cv
+; title: Concrete Volume
+; source: HP-41 Users' Library Solutions: Home Construction Estimating
+; source: https://literature.hpcalc.org/community/hp41-ul-homeconst-en.pdf
+
+01 LBL "CONC"
+02 CLRG
+03 "CONCRETE VOL."
+04 AVIEW
+05 PSE
+06 LBL A
+07 .002
+08 STO 00
+09 "W?"
+10 PROMPT
+11 XEQ 01
+12 "D?"
+13 PROMPT
+14 XEQ 01
+15 "L?"
+16 PROMPT
+17 XEQ 01
+18 RCL 01
+19 RCL 02
+20 *
+21 *
+22 ST+ 03
+23 XEQ 02
+24 RCL 03
+25 SF 00
+26 LBL 02
+27 "CU. YDS.="
+28 FS?C 00
+29 "TOTAL="
+30 ARCL X
+31 PROMPT
+32 RTN
+33 LBL 01
+34 ENTER↑
+35 FRC
+36 .12
+37 /
+38 X<>Y
+39 INT
+40 +
+41 3
+42 /
+43 ISG 00
+44 STO IND 00
+45 RTN
+46 .END.

@@ -1,0 +1,36 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Home Construction Estimating, book page 49 (PDF page 55), example
+raw: 09 Sheathing and Subfloor Estimate.txt
+xeq: FIX
+keys: 2
+keys: USER
+xeq: SIZE
+keys: 006
+xeq: SHE                       => LABOR RATE ?
+keys: 13.21 R/S                => NET AREA ?
+keys: 2075 R/S                 => PLYWD. AREA ?
+keys: 32 R/S                   => COST/1000SF?
+keys: 320 R/S                  => LAB./1000SF ?
+keys: 14 R/S                   => HRS=29.00
+keys: R/S                      => LABOR=$383.00
+keys: R/S                      => MAT.=$666.00
+keys: R/S                      => OTAL=$1,049.00
+keys: A                        => NET AREA ?
+# the book elides the walls (1093 sq. ft., $200, factor 13) and the 40x28 floor ($265, factor 12), 4x8 sheets (32 sq. ft.)
+keys: 1093 R/S                 => PLYWD. AREA ?
+keys: 32 R/S                   => COST/1000SF?
+keys: 200 R/S                  => LAB./1000SF ?
+keys: 13 R/S                   => HRS=14.50
+keys: R/S                      => LABOR=$192.00
+keys: A                        => NET AREA ?
+keys: 40 ENTER 28 * R/S        => PLYWD. AREA ?
+keys: 32 R/S                   => COST/1000SF?
+keys: 265 R/S                  => LAB./1000SF ?
+keys: 12 R/S                   => HRS=13.50
+keys: R/S                      => LABOR=$178.00
+keys: R/S                      => MAT.=$297.00
+keys: R/S                      => TOTAL=$475.00
+keys: R/S                      => T. PCS.=135.00
+keys: R/S                      => MAT.=$1,187.00
+keys: R/S                      => T. LAB.=$753.00
+keys: R/S                      => G.T.=$1,940.00

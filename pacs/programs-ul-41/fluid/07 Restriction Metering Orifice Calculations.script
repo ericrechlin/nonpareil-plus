@@ -1,0 +1,18 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Fluid Dynamics and Hydraulics, book page 54 (PDF page 58), nitrogen orifice example
+raw: 07 Restriction Metering Orifice Calculations.txt
+xeq: SIZE
+keys: 011
+xeq: ORF                       => Q ?
+keys: 3330 R/S                 => T ?
+keys: 560 R/S                  => G ?
+keys: .967 R/S                 => P ?
+keys: 23 R/S                   => dP ?
+keys: 3.61 R/S                 => K ?
+keys: 1.4 R/S                  => D ?
+keys: 1.939 R/S
+# the bore iteration is slow: allow it to finish
+wait: 120                      => d=0.585
+keys: R/S                      => QMAX ?
+keys: 4500 R/S
+wait: 120                      => HM=209.

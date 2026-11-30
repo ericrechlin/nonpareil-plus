@@ -1,0 +1,32 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: 1979 Taxes, book pages 22-23 (PDF pages 26-27), examples 1 and 2
+raw: 04 Married Individuals Income Averaging.txt
+xeq: SIZE
+keys: 015
+xeq: AVMAR                     => S/J ?
+keys: J R/S                    => 1975 BPI=?
+keys: 8200 R/S                 => 1976 BPI=?
+keys: 9200 R/S                 => 1977 BPI=?
+keys: 7000 R/S                 => 1978 BPI=?
+keys: 8000 R/S                 => 1979 TI=?
+keys: 40000 R/S                => L12=$32,400.00
+keys: R/S                      => L13=$9,720.00
+keys: R/S                      => L14=$30,280.00
+keys: R/S                      => L15=$9,720.00
+keys: R/S                      => L16=$6,056.00
+keys: R/S                      => L17=$15,776.00
+keys: R/S                      => L19=$15,776.00
+keys: R/S                      => L20=$2,217.96
+keys: R/S                      => L21=$2,217.96
+keys: R/S                      => L22=$1,011.60
+keys: R/S                      => L23=$1,206.36
+keys: R/S                      => L24=$4,825.44
+keys: R/S                      => L28=$7,043.40
+keys: R/S                      => L25=$10,226.00
+keys: R/S                      => L26=$10,226.00
+# Example 2 (separate): top bracket rate
+xeq: MTAX                      => S/J ?
+keys: S R/S                    => NO EX. ?
+keys: 3 R/S                    => 1979 TTI ?
+keys: 20001 R/S                => TAX=37%
+keys: R/S                      => TAX=$3,859.37

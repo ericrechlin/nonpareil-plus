@@ -1,0 +1,70 @@
+; model: 41cv
+; title: Economic Break Even for Solar Equipment
+; source: HP-41 Users' Library Solutions: Solar Engineering
+; source: https://literature.hpcalc.org/community/hp41-ul-solar-en.pdf
+
+; the listing ends with END (step 064) as printed; the prompts $/BTU? %INT? %INF? are printed without a space before the ?
+001 LBL "EBE"
+002 "$ SPENT ?"
+003 RCL 00
+004 PROMPT
+005 STO 00
+006 RCL 01
+007 "$/BTU?"
+008 PROMPT
+009 STO 01
+010 RCL 02
+011 "BTU/DAY ?"
+012 PROMPT
+013 STO 02
+014 RCL 03
+015 "%INT?"
+016 PROMPT
+017 STO 03
+018 RCL 04
+019 "%INF?"
+020 PROMPT
+021 STO 04
+022 RCL 03
+023 X<>Y
+024 -
+025 1
+026 %
+027 RCL 04
+028 1 E2
+029 /
+030 1
+031 +
+032 /
+033 RCL 00
+034 365
+035 RCL 01
+036 *
+037 RCL 02
+038 *
+039 /
+040 X<>Y
+041 X=0?
+042 GTO 01
+043 *
+044 CHS
+045 LN1+X
+046 CHS
+047 X<>Y
+048 LN1+X
+049 /
+050 GTO 02
+051 LBL 01
+052 LASTX
+053 RCL 00
+054 RCL 04
+055 %
+056 +
+057 X<>Y
+058 /
+059 LBL 02
+060 CLA
+061 ARCL X
+062 "⊢ YEARS"
+063 AVIEW
+064 END

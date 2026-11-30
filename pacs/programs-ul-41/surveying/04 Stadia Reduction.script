@@ -1,0 +1,29 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Surveying, book page 33 (PDF page 39), example
+raw: 04 Stadia Reduction.txt
+keys: USER
+xeq: SIZE
+keys: 008
+xeq: STARED                    => EL ? HI
+keys: 491 ENTER 5.2 A          => ROD=?
+keys: B                        => ?=?
+keys: 75.5 C                   => INTV=?
+keys: 1.31 D                   => ROD=5.2000
+keys: R/S                      => ?=75.5000
+keys: R/S                      => INTV=1.3100
+keys: R/S                      => HD=123.1532
+keys: R/S                      => L CH=522.0863
+keys: 8.1 B                    => ?=?
+keys: 93.18 C                  => INTV=?
+keys: 3.32 D                   => ROD=8.1000
+keys: R/S                      => ?=93.1800
+keys: R/S                      => INTV=3.3200
+keys: R/S                      => HD=330.8999
+keys: R/S                      => L CH=469.0204
+keys: 8.8 B                    => ?=?
+keys: 90 C                     => INTV=?
+keys: 4.06 D                   => ROD=8.8000
+keys: R/S                      => ?=90.0000
+keys: R/S                      => INTV=4.0600
+keys: R/S                      => HD=406.0000
+keys: R/S                      => L CH=487.4000

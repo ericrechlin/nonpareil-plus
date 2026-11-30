@@ -1,0 +1,40 @@
+model: 41cv
+raw: 01 Forecasting Using Exponential Smoothing.txt
+source: HP-41 Users' Library Solutions, Business Stat/Marketing/Sales, Forecasting Using Exponential Smoothing, pages 1-3 (PDF pages 5-7), example (deseasonalised test data)
+# The display is 12 characters; the book's up-arrow and Sigma in D2↑=, Σe2= show as ? on the 41's display. FIX 2 is the book's status.
+# [///] in the book's "1.02 [///] [B]" is the gold shift key (prints as [///] in the scan): shift B is the local label b.
+xeq: SIZE
+keys: 023
+xeq: FIX
+keys: 2
+keys: USER
+xeq: SMOOTH                    => ALPHA=?
+keys: .2 R/S                   => 0.00
+keys: 1.15 ENTER .94 ENTER
+keys: .89 ENTER 1.02 shift B   => 1.02
+keys: 4 ENTER 100 A            => 102.00
+keys: 100 B                    => B=1
+keys: R/S                      => D1=106.68
+keys: R/S                      => SD1=92.77
+keys: R/S                      => D2?=107.20
+keys: R/S                      => SD2?=114.04
+keys: 150 B                    => B=2
+keys: R/S                      => D2=119.37
+keys: R/S                      => SD2=126.99
+keys: R/S                      => D3?=121.24
+keys: R/S                      => SD3?=136.22
+keys: C                        => MD=33.80
+keys: R/S                      => T=1.00
+keys: R/S                      => ?e2=1142.44
+keys: R/S                      => B=2.00
+keys: R/S                      => V=571.22
+keys: 70 B                     => B=3
+keys: R/S                      => D3=100.02
+keys: R/S                      => SD3=112.38
+keys: R/S                      => D4?=99.54
+keys: R/S                      => SD4?=97.58
+keys: C                        => MD=46.37
+keys: R/S                      => T=-0.54
+keys: R/S                      => ?e2=4616.36
+keys: R/S                      => B=3.00
+keys: R/S                      => V=1538.79

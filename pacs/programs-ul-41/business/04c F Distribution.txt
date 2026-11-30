@@ -1,0 +1,106 @@
+; model: 41cv
+; title: F Distribution
+; source: HP-41 Users' Library Solutions: Business Stat/Marketing/Sales
+; source: https://literature.hpcalc.org/community/hp41-ul-business-en.pdf
+
+01 LBL "FDIST"
+02 SF 21
+03 CF 01
+04 0
+05 STO 05
+06 RTN
+07 LBL A
+08 STO 01
+09 "V1"
+10 GTO 10
+11 LBL B
+12 STO 02
+13 "V2"
+14 GTO 10
+15 LBL C
+16 "P"
+17 STO 06
+18 RCL 01
+19 *
+20 RCL 02
+21 +
+22 LASTX
+23 X<>Y
+24 /
+25 STO 03
+26 RCL 01
+27 2
+28 /
+29 FRC
+30 X≠0?
+31 GTO 01
+32 LBL 00
+33 RCL 03
+34 RCL 02
+35 2
+36 STO 07
+37 /
+38 Y↑X
+39 STO 04
+40 RCL 01
+41 2
+42 -
+43 2
+44 /
+45 STO 00
+46 X≠0?
+47 GTO 05
+48 RCL 04
+49 GTO 10
+50 LBL 05
+51 1
+52 STO 05
+53 RCL 03
+54 -
+55 STO 03
+56 RCL 02
+57 2
+58 /
+59 *
+60 ST+ 05
+61 DSE 00
+62 GTO 03
+63 GTO 02
+64 LBL 03
+65 RCL 02
+66 2
+67 +
+68 STO 02
+69 RCL 07
+70 2
+71 +
+72 STO 07
+73 /
+74 RCL 03
+75 *
+76 *
+77 ST+ 05
+78 DSE 00
+79 GTO 03
+80 LBL 02
+81 RCL 05
+82 RCL 04
+83 *
+84 RTN
+85 LBL 01
+86 RCL 01
+87 X<> 02
+88 STO 01
+89 1
+90 RCL 03
+91 -
+92 STO 03
+93 XEQ 00
+94 1
+95 X<>Y
+96 -
+97 LBL 10
+98 "⊢="
+99 ARCL X
+100 AVIEW
+101 END ; printed .END. (the ROM lists END)

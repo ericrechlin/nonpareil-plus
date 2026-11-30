@@ -1,0 +1,65 @@
+; model: 41cv
+; title: Gamma Function
+; source: HP-41 Users' Library Solutions: High-Level Math
+; source: https://literature.hpcalc.org/community/hp41-ul-highlevelmath-en.pdf
+
+001 LBL "GAMMA"
+002 1
+003 -
+004 "ILLEGAL X"
+005 X<0?
+006 GTO 01
+007 INT
+008 LASTX
+009 X=Y?
+010 GTO 02
+011 1
+012 STO 00
+013 X<>Y
+014 LBL 03
+015 X<=Y?
+016 GTO 00
+017 ST* 00
+018 1
+019 -
+020 GTO 03
+021 LBL 00
+022 ENTER↑
+023 ENTER↑
+024 ENTER↑
+025 .035868343
+026 *
+027 .193527818
+028 -
+029 *
+030 .482199394
+031 +
+032 *
+033 .756704078
+034 -
+035 *
+036 .918206857
+037 +
+038 *
+039 .897056937
+040 -
+041 *
+042 .988205891
+043 +
+044 *
+045 .577191652
+046 -
+047 *
+048 1
+049 +
+050 RCL 00
+051 *
+052 GTO 04
+053 LBL 02
+054 FACT
+055 LBL 04
+056 "GAMMA="
+057 ARCL X
+058 LBL 01
+059 AVIEW
+060 .END.

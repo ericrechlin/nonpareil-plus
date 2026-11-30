@@ -1,0 +1,28 @@
+model: 41cx
+xeq: SIZE
+keys: 014
+raw: 05m BEAM.txt
+raw: 05g Q.txt
+raw: 05a CO.txt
+raw: 05n SE.txt
+# 36 Beams example 1 (book page 5 of the example, PDF page 127): the load table of a beam 100 long, simply supported at 0
+# and built in at the end ("SE"), with concentrated loads 10 at 25 and 20 at 55. The book's FF results are in 05o FF.script
+# (the loader keeps at most four raw: lines per script).
+xeq: BEAM                      => L:
+keys: 100 R/S                  => END:
+keys: S E R/S                  => a =
+keys: 25 R/S                   => C-CH:
+keys: C O R/S                  => W
+keys: 10 R/S                   => a =
+keys: 55 R/S                   => C-CH:
+keys: C O R/S                  => W
+keys: 20 R/S                   => a =
+keys: 1 CHS R/S                => 0.0000
+# the load table: (a, -W, code 3) for each concentrated load, and the table pointer
+keys: RCL 08                   => 25.0000
+keys: RCL 09                   => -10.0000
+keys: RCL 10                   => 3.0000
+keys: RCL 11                   => 55.0000
+keys: RCL 12                   => -20.0000
+keys: RCL 13                   => 3.0000
+keys: RCL 07                   => 14.0000

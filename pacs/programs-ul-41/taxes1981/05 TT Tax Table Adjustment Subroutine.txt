@@ -1,0 +1,44 @@
+; model: 41cv
+; title: TT Tax Table Adjustment Subroutine
+; source: HP-41 Users' Library Solutions: 1981 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1981-en.pdf
+
+; TT - Tax Table Adjustment Subroutine, book pages 36-38 (PDF pages 40-42); listing on book page 37.
+01 LBL "TT"
+02 CF 25
+03 5 E4
+04 X<>Y
+05 X≠Y?
+06 X>Y?
+07 RTN
+08 XEQ "ZB"
+09 X<>Y
+10 X>Y?
+11 GTO 06
+12 CLX
+13 LBL 06
+14 SF 07
+15 " TAX TABLE"
+16 FS? 21
+17 AVIEW
+18 FC? 21
+19 PROMPT
+20 CLD
+21 CF 02
+22 3 E3
+23 X>Y?
+24 SF 02
+25 CLX
+26 25
+27 FC?C 02
+28 ST+ X
+29 X<>Y
+30 RCL X
+31 RCL Z
+32 MOD
+33 -
+34 X<>Y
+35 2
+36 /
+37 +
+38 .END.

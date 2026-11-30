@@ -1,0 +1,26 @@
+# Printed Standard manual pages [22]. Selected published manual example, scan-checked keys and outputs.
+card pacs/cards-hp65-standard/STD-06A.prog
+keys 24 84
+expect 0.000000
+keys 63 82 82 15 11
+expect 5.000002
+keys 63 82 11
+expect 5.000001
+keys 62 43 64 15 12
+expect 4.000006
+keys 72 82 12
+expect 1.000001
+keys 15 13
+expect 7.9577-10
+keys 13
+expect 2.4006-09
+keys 14
+expect 2.5639-06
+keys 34 72
+expect 5.000002
+keys 34 73
+expect 5.000001
+keys 34 74
+expect 4.000006
+keys 34 62
+expect 1.000001

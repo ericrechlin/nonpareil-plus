@@ -1,0 +1,95 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Structural Design, CONBM, book pages 48-49 (PDF pages 54-55), sample problems 1 (design, rectangular), 2 (analysis, rectangular, compression steel) and 3 (design, T beam)
+module: 82143a.mod
+# FIX 2 and SIZE 021 as the book's status says. The printer is attached (82143A module), so each output is printed and the program does not
+# stop between them (the book: "if printer is in use, you need not perform this keystroke"); the printed lines are checked in order.
+# Differences from the book's rows: the book's display column reads A?/D? for the prompt the listing prints as A/D?, and at "CHK MOM?" the book
+# shows only [R/S] where the program needs Y (a blank answer is no and ends the run); Y is keyed. See the book README.
+# The keys that compute the depth by hand in sample 1 (2000000 ENTER 10 / 783.41 / SQRT = 15.98) are not keyed; 16 is entered as the book does.
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 021
+raw: 05 CONBM.txt
+xeq: CONBM                     => A/D?
+keys: D R/S                    => RECT/T?
+keys: R/S                      => FY=
+keys: 40000 R/S                => Fc=
+keys: 3000 R/S                 => WIDTH=
+keys: 10 R/S                   => DEPTH=
+keys: 16 R/S                   => LMT REIN?
+keys: N R/S                    => MOMENT=
+keys: 2000 R/S                 => CHK MOM?
+keys: Y R/S                    => DEPTH COMP=
+keys: 2.5 R/S                  => A1=
+keys: 4.74 R/S                 => A2=
+keys: .4 R/S                   => NEW PRGM?
+keys: N R/S                    => 0.00
+xeq: CONBM                     => A/D?
+keys: A R/S                    => RECT/T?
+keys: R/S                      => FY=
+keys: 60000 R/S                => Fc=
+keys: 5000 R/S                 => WIDTH=
+keys: 14 R/S                   => DEPTH=
+keys: 26 R/S                   => DEPTH COMP=
+keys: 3 R/S                    => A1=
+keys: 6.24 R/S                 => A2=
+keys: 1.58 R/S                 => NEW PRGM?
+keys: N R/S                    => 0.00
+xeq: CONBM                     => A/D?
+keys: D R/S                    => RECT/T?
+keys: T R/S                    => FY=
+keys: 60000 R/S                => Fc=
+keys: 3000 R/S                 => WIDTH=
+keys: 47 R/S                   => STEM WIDTH=
+keys: 11 R/S                   => DEPTH=
+keys: 20 R/S                   => THICKNESS=
+keys: 3 R/S                    => LMT REIN?
+keys: N R/S                    => MOMENT=
+keys: 6400 R/S                 => CHK MOM?
+keys: Y R/S                    => DEPTH COMP=
+keys: 0 R/S                    => A1=
+keys: 6.4 R/S                  => A2=
+keys: 0 R/S                    => NEW PRGM?
+keys: N R/S                    => 0.00
+print: (graphics)
+print: FY=40#000.00
+print: Fc=3#000.00
+print: .75Pb=0.03
+print: .9KMAX=783.41
+print: WIDTH=10.00
+print: DEPTH=16.00
+print: MOMENT=2#000.00
+print: K=868.06
+print: A1=4.44
+print: DEPTH COMP=2.50
+print: A1=4.74
+print: A2=0.40
+print: M=2#158.44
+print: (graphics)
+print: FY=60#000.00
+print: Fc=5#000.00
+print: .75Pb=0.03
+print: .9KMAX=1#117.10
+print: WIDTH=14.00
+print: DEPTH=26.00
+print: DEPTH COMP=3.00
+print: A1=6.24
+print: A2=1.58
+print: M=7#865.21
+print: (graphics)
+print: FY=60#000.00
+print: Fc=3#000.00
+print: .75Pb=0.02
+print: .9KMAX=702.54
+print: WIDTH=47.00
+print: STEM WIDTH=11.00
+print: DEPTH=20.00
+print: THICKNESS=3.00
+print: MOMENT=6#400.00
+print: K=458.23
+print: A1=6.46
+print: DEPTH COMP=0.00
+print: A1=6.40
+print: A2=0.00
+print: M=6#351.00

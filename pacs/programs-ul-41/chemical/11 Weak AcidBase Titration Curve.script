@@ -1,0 +1,74 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Chemical Engineering, book pages 85-86 (PDF pages 89-90), phosphoric acid titrated with NaOH
+# model 41cx: the 410-byte RAW does not fit the emulated 41CV program memory at import (tool limit)
+raw: 11 Weak AcidBase Titration Curve.txt
+keys: USER
+xeq: SIZE
+keys: 026
+keys: XEQ ALPHA A shift / B ALPHA   => ACID Y/N
+keys: Y R/S                    => K?
+keys: 7.5 EEX CHS 3 R/S        => K?
+keys: 6.2 EEX CHS 8 R/S        => K?
+keys: EEX CHS 12 R/S           => K?
+keys: A                        => V?
+keys: 50 R/S                   => M?
+keys: .2 R/S                   => N?
+keys: .5 R/S                   => INIT. GUESS
+keys: R/S                      => VOLUME ADDED
+keys: 0 R/S                    => PH=1.454
+keys: R/S                      => VOLUME ADDED
+keys: 10 R/S
+wait: 300
+keys:                          => PH=2.192
+keys: R/S                      => VOLUME ADDED
+keys: 15 R/S
+wait: 300
+keys:                          => PH=2.637
+keys: R/S                      => VOLUME ADDED
+keys: 19.4 R/S
+wait: 300
+keys:                          => PH=3.654
+keys: R/S                      => VOLUME ADDED
+keys: 20 R/S
+wait: 300
+keys:                          => PH=4.677
+keys: R/S                      => VOLUME ADDED
+keys: 20.4 R/S
+wait: 300
+keys:                          => PH=5.527
+keys: R/S                      => VOLUME ADDED
+keys: 21 R/S
+wait: 300
+keys:                          => PH=5.930
+keys: R/S                      => VOLUME ADDED
+keys: 25 R/S
+wait: 300
+keys:                          => PH=6.731
+keys: R/S                      => VOLUME ADDED
+keys: 35 R/S
+wait: 300
+keys:                          => PH=7.685
+keys: R/S                      => VOLUME ADDED
+keys: 39 R/S
+wait: 300
+keys:                          => PH=8.483
+keys: R/S                      => VOLUME ADDED
+keys: 39.8 R/S
+wait: 300
+keys:                          => PH=9.142
+keys: R/S                      => VOLUME ADDED
+keys: 40.1 R/S
+wait: 300
+keys:                          => PH=9.832
+keys: R/S                      => VOLUME ADDED
+keys: 40.8 R/S
+wait: 300
+keys:                          => PH=10.584
+keys: R/S                      => VOLUME ADDED
+keys: 45 R/S
+wait: 300
+keys:                          => PH=11.457
+keys: R/S                      => VOLUME ADDED
+keys: 75 R/S
+wait: 300
+keys:                          => PH=12.845

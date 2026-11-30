@@ -1,0 +1,73 @@
+; model: 41cv
+; title: Amount of Equity at Any Time
+; source: HP-41 Users' Library Solutions: Real Estate
+; source: https://literature.hpcalc.org/community/hp41-ul-realestate-en.pdf
+
+001 LBL "EQTY"
+002 "N. PMTS MADE?"
+003 PROMPT
+004 STO 02
+005 "INT ?"
+006 PROMPT
+007 100
+008 /
+009 STO 06
+010 1
+011 +
+012 STO 09
+013 "PMT ?"
+014 PROMPT
+015 STO 07
+016 "PURCH. P. ?"
+017 PROMPT
+018 STO 08
+019 "$ DOWN ?"
+020 PROMPT
+021 STO 01
+022 "NET SALES P.?"
+023 PROMPT
+024 STO 03
+025 RCL 08
+026 RCL 01
+027 -
+028 STO 00
+029 RCL 06
+030 *
+031 RCL 07
+032 /
+033 1
+034 X<>Y
+035 -
+036 1/X
+037 LN
+038 RCL 09
+039 LN
+040 /
+041 STO 05
+042 1
+043 RCL 09
+044 RCL 02
+045 RCL 05
+046 -
+047 Y↑X
+048 -
+049 RCL 06
+050 /
+051 RCL 07
+052 *
+053 STO 04
+054 RCL 08
+055 -
+056 CHS
+057 "EPP"
+058 XEQ 09
+059 RCL 03
+060 RCL 04
+061 -
+062 "ES"
+063 LBL 09
+064 "⊢=$"
+065 ARCL X
+066 PROMPT
+067 RTN
+068 .END.

@@ -1,0 +1,18 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Civil Engineering, book page 68 (PDF page 72), example
+# The book prints T=1876.03 (no separator) and TMAX=114,335.98; the calculator shows the digit separator in both (T=1,876.03),
+# and the 12-character display shows the last 12 characters of TMAX=114,335.98. Same values.
+raw: 10 Bolt Torque.txt
+xeq: SIZE
+keys: 010
+xeq: BOLT                      => a?
+keys: 3.4 R/S                  => ??
+keys: 30 R/S                   => FT?
+keys: 0.15 R/S                 => DM?
+keys: 0.3344 R/S               => DC?
+keys: 0.8750 R/S               => FC?
+keys: 0.3 R/S                  => W?
+keys: 11000 R/S                => T?
+keys: R/S                      => T=1,876.03
+xeq: SHEAR                     => DR?
+keys: 0.2983 R/S               => MAX=114,335.98

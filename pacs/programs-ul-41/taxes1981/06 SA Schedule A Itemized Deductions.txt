@@ -1,0 +1,149 @@
+; model: 41cv
+; title: SA Schedule A Itemized Deductions
+; source: HP-41 Users' Library Solutions: 1981 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1981-en.pdf
+
+; SA - Schedule A (Itemized Deductions), book pages 39-48 (PDF pages 43-52); listing on book pages 46-47.
+01 LBL "SA"
+02 LBL 00
+03 "  SCHED A"
+04 FS?C 25
+05 FC? 21
+06 PROMPT
+07 27
+08 XEQ "P"
+09 "MED INS"
+10 XEQ "X"
+11 2
+12 /
+13 ENTER↑
+14 STO 01
+15 150
+16 STO T
+17 -
+18 X<0?
+19 CLX
+20 ST+ 01
+21 RDN
+22 X>Y?
+23 X<>Y
+24 "LINE1"
+25 XEQ "Y"
+26 "DRGS"
+27 XEQ "X"
+28 RCL 06
+29 .01
+30 *
+31 X<0?
+32 CLX
+33 "L3"
+34 XEQ "Y"
+35 -
+36 X<0?
+37 CLX
+38 "L4"
+39 XEQ "Y"
+40 RCL 01
+41 "L5"
+42 XEQ "Y"
+43 +
+44 "DCTRS"
+45 XEQ "X"
+46 +
+47 "HOSP"
+48 XEQ "X"
+49 +
+50 "TRNSP"
+51 XEQ "X"
+52 +
+53 "OTHR"
+54 XEQ "X"
+55 +
+56 "L7"
+57 XEQ "Y"
+58 RCL 06
+59 .03
+60 *
+61 X<0?
+62 CLX
+63 "L8"
+64 XEQ "Y"
+65 -
+66 X<0?
+67 CLX
+68 "L9"
+69 XEQ "Y"
+70 +
+71 "TOT MED"
+72 XEQ "Y"
+73 "ST.IN.TX"
+74 XEQ "X"
+75 "R.E TX"
+76 XEQ "X"
+77 +
+78 "SLS TX"
+79 XEQ "X"
+80 +
+81 "OTHR"
+82 XEQ "X"
+83 +
+84 "TOT TXS"
+85 XEQ "Y"
+86 +
+87 "MORTG"
+88 XEQ "X"
+89 "CRDT CD"
+90 XEQ "X"
+91 +
+92 "OTHR"
+93 XEQ "X"
+94 +
+95 STO 01
+96 "TOT INT"
+97 XEQ "Y"
+98 +
+99 "CONTRB"
+100 XEQ "X"
+101 ST+ 01
+102 +
+103 "CSLTY"
+104 XEQ "X"
+105 +
+106 "MISC"
+107 XEQ "X"
+108 ST+ 01
+109 +
+110 STO 21
+111 RCL 01
+112 -
+113 RCL 06
+114 X<0?
+115 GTO 14
+116 X<>Y
+117 -
+118 .6
+119 *
+120 RCL 01
+121 X<>Y
+122 -
+123 LBL 14
+124 X<0?
+125 CLX
+126 STO 44
+127 RCL 21
+128 "GRS DED"
+129 XEQ "Y"
+130 XEQ "ZB"
+131 "ZBA"
+132 XEQ "Y"
+133 -
+134 X<0?
+135 CLX
+136 STO 21
+137 "NET DED"
+138 XEQ "V"
+139 FC?C 06
+140 GTO 00
+141 ADV
+142 GTO "F1"
+143 .END.

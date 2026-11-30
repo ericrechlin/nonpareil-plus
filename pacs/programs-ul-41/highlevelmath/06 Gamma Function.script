@@ -1,0 +1,11 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: High-Level Math, book page 43 (PDF page 47), example
+raw: 06 Gamma Function.txt
+xeq: SIZE
+keys: 001
+xeq: FIX
+keys: 2
+keys: 5.25
+xeq: GAMMA                    => GAMMA=35.21
+keys: 8 R/S                   => GAMMA=5,040.00
+keys: 3.34 R/S                => GAMMA=2.80

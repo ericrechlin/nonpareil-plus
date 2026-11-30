@@ -1,0 +1,21 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Chemical Engineering, book page 58 (PDF page 62) table of equations; no worked example, formula-settled (see 09b formula.py)
+raw: 09b Nusselt and Biot Numbers.txt
+xeq: SIZE
+keys: 009
+xeq: NU                        => H
+keys: 50 R/S                   => X
+keys: .5 R/S                   => K
+keys: .34 R/S                  => NU
+keys: R/S                      => NU=73.53E0
+xeq: BI                        => H
+keys: 50 R/S                   => X
+keys: .5 R/S                   => K
+keys: R/S                      => BI
+keys: 10 R/S                   => K=2.500E0
+keys: shift RCL . 0 0 9        # GTO .009, the line of LBL "NUab"
+keys: R/S                      => Kc
+keys: .03 R/S                  => X
+keys: .5 R/S                   => Dab
+keys: .01 R/S                  => NUab
+keys: R/S                      => NUab=1.500E0

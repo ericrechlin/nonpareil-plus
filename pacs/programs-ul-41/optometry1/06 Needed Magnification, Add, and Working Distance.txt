@@ -1,0 +1,56 @@
+; model: 41cv
+; title: Needed Magnification, Add, and Working Distance
+; source: HP-41 Users' Library Solutions: Optometry I (General)
+; source: https://literature.hpcalc.org/community/hp41-ul-optometry1-en.pdf
+
+; HP-41 Users' Library Solutions: Optometry 1, program 6 Needed Magnification, Add, and Working Distance (book pages 33-37, listing PDF 42)
+01 LBL "NMAG"
+02 FIX 2
+03 LBL 01
+04 "BEST V. ACTY.?"
+05 PROMPT
+06 STO 00
+07 CLX
+08 "DESIRED V.A. ?"
+09 PROMPT
+10 STO 01
+11 CLX
+12 "REF. DIST. ?"
+13 PROMPT
+14 STO 02
+15 RCL 00
+16 RCL 01
+17 /
+18 "MAG="
+19 ARCL X
+20 AVIEW
+21 STOP
+22 STO 03
+23 RCL 02
+24 RCL 03
+25 /
+26 "WD="
+27 ARCL X
+28 AVIEW
+29 STOP
+30 STO 04
+31 1/X
+32 "PWR="
+33 ARCL X
+34 AVIEW
+35 STOP
+36 "TEL. MAG. ?"
+37 PROMPT
+38 RCL 04
+39 *
+40 "WD="
+41 ARCL X
+42 AVIEW
+43 STOP
+44 1/X
+45 "PWR="
+46 ARCL X
+47 AVIEW
+48 STOP
+49 GTO 01
+50 .END.

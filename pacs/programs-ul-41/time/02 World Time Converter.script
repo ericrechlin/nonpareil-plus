@@ -1,0 +1,20 @@
+model: 41cv
+module: TIME.MOD
+source: HP-41 Users' Library Solutions: Time, book pages 16-17 (PDF 20-21), Corvallis / Singapore example
+raw: 02 World Time Converter.txt
+raw: 02b World Time Converter Sample Cities.txt
+xeq: SIZE
+keys: 003
+# The book's answer depends on the time of day; the emulated clock is set so that it is reproducible
+# (the book sets the clock with T+X). 10.0000 = 10:00 AM on Thursday 1/15/2026 in Corvallis.
+keys: 10
+xeq: SETIME
+keys: 1.152026
+xeq: SETDATE
+xeq: CORV
+xeq: SING
+# Book: the Singapore time must come out 15-1/2 hours later than the Corvallis time (10:00 AM -> 1:30 AM next day).
+xeq: WTIME                                  => 1:30 AM FRI
+keys: XEQ ALPHA T shift 2 ALPHA             => SINGAP. TIME?
+# The book gives no number for T2: 9:00 AM in Singapore is 15.30 h ahead, i.e. 5:30 PM at home (X = 17.30).
+keys: 9 R/S                                 => 17.30

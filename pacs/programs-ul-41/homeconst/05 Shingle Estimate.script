@@ -1,0 +1,19 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Home Construction Estimating, book page 25 (PDF page 31), example
+raw: 05 Shingle Estimate.txt
+xeq: FIX
+keys: 2
+keys: USER
+xeq: SIZE
+keys: 006
+xeq: SHN                       => LABOR RATE ?
+keys: 11.9 R/S                 => COST/SQ. ?
+keys: 24.45 R/S                => LABOR/SQ. ?
+keys: 2 R/S                    => AREA ?
+keys: 58 ENTER 32 * R/S        => RISE ?
+keys: 8 R/S                    => SPAN ?
+keys: 32 R/S                   => AREA=2,075.00
+keys: B                        => SQRS=22.67
+keys: R/S                      => MAT=$554.00
+keys: R/S                      => LAB=$541.00
+keys: R/S                      => OTAL=$1,095.00

@@ -1,0 +1,42 @@
+; model: 41cx
+; title: AM1 Adjusted Itemized Deductions
+; source: HP-41 Users' Library Solutions: 1980 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1980-en.pdf
+
+; AM1 - Adjusted Itemized Deductions (subroutine of MAXTAX and AMINTX), book pages 64-65 (PDF pages 68-69); listing on book page 65.
+01 LBL "AM1"
+02 RCL 41
+03 RCL 30
+04 +
+05 RCL 31
+06 +
+07 RCL 32
+08 +
+09 RCL 33
+10 +
+11 RCL 38
+12 +
+13 STO 01
+14 CHS
+15 RCL 21
+16 +
+17 RCL 40
+18 +
+19 X<0?
+20 CLX
+21 RCL 06
+22 RCL 01
+23 -
+24 X<0?
+25 CLX
+26 60
+27 %
+28 X<>Y
+29 RDN
+30 -
+31 X<0?
+32 CLX
+33 "ADJ DEDS"
+34 XEQ "Y"
+35 RTN
+36 .END.

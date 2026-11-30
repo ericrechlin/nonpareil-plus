@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art-anchors version="1" card-file="STD-09A.prog" image-sha256="a0830c06b30253e912762bb514fe81d1d0e15afbcd33afb82f9f8f12a2ff38f1" card-sha256="25ff50a4e03ce009971b1558f2a046d425e240bb288853a4955407b3ebf67a1e" printed-id="STD 09A">
+  <region key="A" row="normal" x="113" y="80" w="40" h="24" anchor-x2="266">
+    <ink x="115" y="82" w="36" h="20" />
+  </region>
+  <region key="B" row="normal" x="263" y="85" w="32" h="19" anchor-x2="558">
+    <ink x="265" y="87" w="28" h="15" />
+  </region>
+  <region key="C" row="normal" x="416" y="81" w="33" h="29" anchor-x2="865">
+    <ink x="418" y="83" w="29" h="25" />
+  </region>
+  <region key="D" row="normal" x="558" y="86" w="42" h="24" anchor-x2="1158">
+    <ink x="560" y="88" w="38" h="20" />
+  </region>
+  <region key="E" row="normal" x="698" y="81" w="70" h="29" anchor-x2="1466">
+    <ink x="700" y="83" w="66" h="25" />
+  </region>
+</card-art-anchors>

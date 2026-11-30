@@ -1,0 +1,17 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Cardiac/Pulmonary, book page 51 (PDF page 57), example (mitral valve)
+raw: 08 Valve Area.txt
+xeq: SIZE
+keys: 012
+xeq: VALVE                     => MITRAL?
+keys: Y R/S                    => TIME=?
+keys: .55 R/S                  => PRESS DIFF=?
+keys: 10 R/S                   => PRESS DIFF=?
+keys: 12 R/S                   => PRESS DIFF=?
+keys: 8 R/S                    => PRESS DIFF=?
+keys: 6 R/S                    => PRESS DIFF=?
+keys: 2 R/S                    => PRESS DIFF=?
+keys: R/S                      => ESS DIFF=7.60
+keys: R/S                      => R-R=?
+keys: .94 R/S                  => CO=0.00?
+keys: 5.73 R/S                 => LVE AREA=1.90

@@ -1,0 +1,45 @@
+; model: 41cv
+; title: Vector Operations
+; source: HP-41C Standard Applications Handbook
+; source: https://literature.hpcalc.org/community/hp41-standard-en.pdf
+
+001 LBL "CSUB"
+002 CHS
+003 X<>Y
+004 CHS
+005 X<>Y
+006 LBL "CADD"
+007 X<>Y
+008 R↓
+009 +
+010 R↓
+011 +
+012 R↑
+013 GTO "UV"
+014 LBL "CDIV"
+015 R-P
+016 1/X
+017 X<>Y
+018 CHS
+019 GTO 00
+020 LBL "CMULT"
+021 R-P
+022 X<>Y
+023 LBL 00
+024 R↓
+025 R↓
+026 R-P
+027 R↑
+028 *
+029 R↓
+030 +
+031 R↑
+032 P-R
+033 LBL "UV"
+034 "U="
+035 ARCL X
+036 "⊢,V="
+037 ARCL Y
+038 AVIEW
+039 RTN
+040 .END.

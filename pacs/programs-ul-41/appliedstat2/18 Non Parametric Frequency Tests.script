@@ -1,0 +1,39 @@
+model: 41cx
+module: CARD-RDR.MOD
+source: HP-41 Users' Library Solutions: Applied Statistics II, STAT.18 book page 68 (PDF page 72), examples 1 and 2
+# Model 41cx: the program (746 bytes) does not fit the emulated 41cv's free program memory (tool limit).
+# Example 3 (2 x 2 table, chi-square test, page 69) is not keyed.
+raw: 18 Non Parametric Frequency Tests.txt
+xeq: SIZE
+keys: 040
+xeq: FIX
+keys: 3
+keys: USER
+# Example 1: goodness of fit (observed, expected)
+keys: A
+keys: 118 R/S
+keys: 125 R/S
+keys: 485 R/S
+keys: 500 R/S
+keys: 750 R/S
+keys: 750 R/S
+keys: 515 R/S
+keys: 500 R/S
+keys: 132 R/S
+keys: 125 R/S
+keys: B
+keys:                          => G=1.685
+keys: 4 R/S
+keys: 
+keys:                          => P=0.794
+# Example 2: 2 x 2 table, Fisher exact test
+xeq: FREQ
+keys: C
+keys: 1 R/S
+keys: 6 R/S
+keys: 4 R/S
+keys: 1 R/S
+keys: 
+keys:                          => N=12.00
+keys: D
+keys:                          => P.BIL=0.0909

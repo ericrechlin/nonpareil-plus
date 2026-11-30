@@ -1,0 +1,102 @@
+; model: 41cv
+; title: Bartletts Chi-Square Statistic
+; source: HP-41 Users' Library Solutions: Test Statistics
+; source: https://literature.hpcalc.org/community/hp41-ul-teststat-en.pdf
+
+01 LBL "BAR"
+02 FIX 0
+03 CLRG
+04 CF 01
+05 CF 29
+06 "BARTLETTS"
+07 AVIEW
+08 PSE
+09 GTO A
+10 LBL C
+11 FS? 01
+12 GTO 01
+13 STO 08
+14 RCL 01
+15 *
+16 ST- 00
+17 RCL 08
+18 LN
+19 RCL 01
+20 *
+21 ST- 06
+22 1
+23 ST- 05
+24 GTO b
+25 LBL 01
+26 ST- 03
+27 1/X
+28 ST- 04
+29 LBL A
+30 "F"
+31 RCL 05
+32 1
+33 +
+34 ARCL X
+35 "⊢?"
+36 PROMPT
+37 SF 01
+38 STO 01
+39 ST+ 03
+40 1/X
+41 ST+ 04
+42 LBL b
+43 "S"
+44 RCL 05
+45 1
+46 +
+47 ARCL X
+48 "⊢ SQ?"
+49 PROMPT
+50 CF 01
+51 STO 08
+52 RCL 01
+53 *
+54 ST+ 00
+55 RCL 08
+56 LN
+57 RCL 01
+58 *
+59 ST+ 06
+60 1
+61 ST+ 05
+62 GTO A
+63 LBL E
+64 FIX 2
+65 RCL 00
+66 RCL 03
+67 /
+68 LN
+69 RCL 03
+70 *
+71 RCL 06
+72 -
+73 RCL 04
+74 RCL 03
+75 1/X
+76 -
+77 RCL 05
+78 1
+79 -
+80 STO 02
+81 3
+82 *
+83 /
+84 1
+85 +
+86 /
+87 "CHI SQ"
+88 XEQ 11
+89 RCL 02
+90 "dF"
+91 LBL 11
+92 "⊢="
+93 ARCL X
+94 AVIEW
+95 STOP
+96 RTN
+97 .END.

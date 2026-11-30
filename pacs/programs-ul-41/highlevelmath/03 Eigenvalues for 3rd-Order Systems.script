@@ -1,0 +1,23 @@
+model: 41cx
+# 431 bytes: too long for the 41CV import, so the 41CX
+source: HP-41 Users' Library Solutions: High-Level Math, book pages 18-19 (PDF pages 22-23), example
+raw: 03 Eigenvalues for 3rd-Order Systems.txt
+xeq: SIZE
+keys: 022
+xeq: EV                       => a1,1=?
+keys: 1 R/S => a2,1=?
+keys: 0 R/S => a3,1=?
+keys: 0 R/S => a1,2=?
+keys: 0 R/S => a2,2=?
+keys: 0 R/S => a3,2=?
+keys: 1 R/S => a1,3=?
+keys: 0 R/S => a2,3=?
+keys: 1 CHS R/S => a3,3=?
+keys: .5 CHS R/S => READY
+keys: C
+wait: 20
+keys: => RLAM.1=-0.2500
+keys: R/S => ILAM.1=-0.9682
+keys: R/S => RLAM.2=-0.2500
+keys: R/S => ILAM.2=0.9682
+keys: R/S => LAM.3=1.0000

@@ -1,0 +1,38 @@
+model: 41cv
+source: HP-41C Standard Applications Handbook, 00041-90018 Rev. D 8/80, Root Finder, book pages 39-40 (PDF pages 41-42), examples 1 and 2
+xeq: SIZE
+keys: 008
+xeq: FIX
+keys: 4
+xeq: DEG
+# the 14-character prompt FUNCTION NAME? shows as its last 12 characters
+raw: 07 Root Finder.txt
+# Example 1: R(x) = x^3 - 6x^2 + 11x - 1 has a root between 0 and 1; the function is keyed in after the program
+keys: shift RCL . .
+keys: PRGM
+keys: shift STO
+alpha: R
+keys: ENTER ENTER ENTER
+keys: 6 - *
+keys: 11 + *
+keys: 1 -
+keys: shift EEX
+keys: PRGM
+xeq: ROOT                           => NCTION NAME?
+keys: R R/S                         => GUESS1=?
+keys: 0 R/S                         => GUESS2=?
+keys: 1 R/S                         => X=0.0958
+# Example 2: W(x) = sin(x - 30) - cos(2x + 60), root between 200 and 300 degrees
+keys: shift RCL . .
+keys: PRGM
+keys: shift STO
+alpha: WAVE
+keys: 30 - SIN
+keys: RCL 04
+keys: 2 * 60 + COS -
+keys: shift EEX
+keys: PRGM
+xeq: ROOT                           => NCTION NAME?
+keys: W A V E R/S                   => GUESS1=?
+keys: 200 R/S                       => GUESS2=?
+keys: 300 R/S                       => X=260.0000

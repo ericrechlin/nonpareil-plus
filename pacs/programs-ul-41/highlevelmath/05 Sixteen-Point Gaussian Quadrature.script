@@ -1,0 +1,40 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: High-Level Math, book page 36 (PDF page 40), examples 1 and 2
+raw: 05 Sixteen-Point Gaussian Quadrature.txt
+xeq: SIZE
+keys: 021
+xeq: FIX
+keys: 4
+keys: 2.715245941 EEX 2 CHS STO 01
+keys: 9.894009350 EEX 1 CHS STO 02
+keys: 6.225352394 EEX 2 CHS STO 03
+keys: 9.445750231 EEX 1 CHS STO 04
+keys: 9.515851168 EEX 2 CHS STO 05
+keys: 8.656312024 EEX 1 CHS STO 06
+keys: 1.246289713 EEX 1 CHS STO 07
+keys: 7.554044084 EEX 1 CHS STO 08
+keys: 1.495959888 EEX 1 CHS STO 09
+keys: 6.178762444 EEX 1 CHS STO 10
+keys: 1.691565194 EEX 1 CHS STO 11
+keys: 4.580167777 EEX 1 CHS STO 12
+keys: 1.826034150 EEX 1 CHS STO 13
+keys: 2.816035508 EEX 1 CHS STO 14
+keys: 1.894506105 EEX 1 CHS STO 15
+keys: 9.501250984 EEX 2 CHS STO 16
+# the book keys f(x)=1/X^2 under label X after the program: GTO .. PRGM, LBL X, 1/x, x^2, GTO .. PRGM
+keys: shift RCL . .
+keys: PRGM
+keys: shift STO
+alpha: X
+keys: #12
+keys: shift #13
+keys: shift RCL . .
+keys: PRGM
+xeq: GAUSS
+keys: A                       => NAME?
+keys: X R/S                   => a?
+keys: 1 R/S                   => b?
+keys: 4 R/S                   => 0.7500
+keys: B                       => NAME?
+keys: X R/S                   => a?
+keys: 1 R/S                   => 1.0000

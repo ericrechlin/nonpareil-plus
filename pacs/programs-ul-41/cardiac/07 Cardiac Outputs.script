@@ -1,0 +1,29 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Cardiac/Pulmonary, book pages 43-44 (PDF pages 49-50), examples 1 and 2
+raw: 07 Cardiac Outputs.txt
+xeq: SIZE
+keys: 012
+xeq: DYE                       => TIME=?
+keys: 1 R/S                    => DC=?
+keys: 5 R/S                    => DC=?
+keys: 20 R/S                   => DC=?
+keys: 45 R/S                   => DC=?
+keys: 60 R/S                   => DC=?
+keys: 50 R/S                   => DC=?
+keys: 38 R/S                   => DC=?
+keys: 28 R/S                   => DC=?
+keys: 20 R/S                   => AREA=318.32
+keys: R/S                      => CAL=?
+keys: .2 R/S                   => DOSE=?
+keys: 3 R/S                    => CO=2.83
+# Example 2 follows example 1 as in the book: the Fick prompts recall what the dye run left in R04, R03, R02
+# (the book prints them as "( )").
+xeq: FICK                      => CaO2=-6.00?
+keys: 18 R/S                   => CVO2=38.00?
+keys: 15 R/S                   => VO2=63.66?
+keys: 250 R/S                  => CO=8.33
+keys: R/S                      => BSA=0.00?
+keys: 2 R/S                    => CI=4.17
+keys: R/S                      => HEART BPM=?
+keys: 60 R/S                   => SV=138.83
+keys: R/S                      => SI=69.42

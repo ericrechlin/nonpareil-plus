@@ -1,0 +1,19 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Antennas, book page 30 (PDF page 36), five-sensor array example
+raw: 06 Beam Pattern for Uniform Array.txt
+xeq: SIZE
+keys: 009
+xeq: BMPAT                     => N?
+keys: 5 R/S                    => d?
+keys: 50 R/S                   => L?
+keys: 100 R/S
+keys: 0 R/S
+keys: 0 R/S                    => R=0.00 dB
+keys: R/S
+keys: 5 R/S                    => R=-0.66 dB
+keys: R/S
+keys: 10 R/S                   => R=-2.77 dB
+keys: R/S
+keys: 15 R/S                   => R=-6.88 dB
+keys: R/S
+keys: 20 R/S                   => R=-15.30 dB

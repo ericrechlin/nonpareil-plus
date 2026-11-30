@@ -1,0 +1,25 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Control Systems, book page 57 (PDF page 63), examples
+raw: 09 Classical Control Gains.txt
+xeq: SIZE
+keys: 009
+# the book shows two decimals; the program sets no format, so the display is in FIX 2
+xeq: FIX
+keys: 2
+xeq: OPEN                      => R?
+keys: .5 R/S                   => L?
+keys: 1 R/S                    => KC=2.00
+# the P, PI and PID titles are shown with PSE; the steady displays are the values
+keys: R/S                      => KC=1.80
+keys: R/S                      => TI=3.30
+keys: R/S                      => KC=2.40
+keys: R/S                      => TI=2.00
+keys: R/S                      => T0=0.50
+xeq: CLOSED                    => KU?
+keys: 10 R/S                   => PU?
+keys: 50 R/S                   => KC=5.00
+keys: R/S                      => KC=4.50
+keys: R/S                      => TI=41.50
+keys: R/S                      => KC=6.00
+keys: R/S                      => TI=25.00
+keys: R/S                      => T0=6.25

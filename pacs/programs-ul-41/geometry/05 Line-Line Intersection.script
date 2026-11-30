@@ -1,0 +1,19 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Geometry, book page 33 (PDF page 39), example
+raw: 05 Line-Line Intersection.txt
+xeq: FIX
+keys: 4
+xeq: SIZE
+keys: 007
+xeq: LINE                      => LINE INTRSEC
+keys: A                        => X1 ?
+keys: 10 R/S                   => Y1 ?
+keys: 20 R/S                   => X2 ?
+keys: 40 R/S                   => Y2 ?
+keys: 30 R/S                   => NEXT LINE ?
+keys: A                        => X1 ?
+keys: 10 CHS R/S               => Y1 ?
+keys: 30 R/S                   => X2 ?
+keys: 50 R/S                   => Y2 ?
+keys: 10 R/S                   => X=15.0000
+keys: R/S                      => Y=21.6667

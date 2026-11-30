@@ -1,0 +1,18 @@
+model: 41cv
+raw: 09 Working Capital Needs.txt
+source: HP-41 Users' Library Solutions, Small Business, Working Capital Needs, page 52 (PDF page 58), example
+xeq: FIX
+keys: 2
+xeq: CAP                       => EXP. ?
+keys: 105234 R/S               => DEP. ?
+keys: 9641 R/S                 => TAX ?
+keys: 4215 R/S                 => B. INV. ?
+keys: 15123 R/S                => E. INV. ?
+keys: 18765 R/S                => C.G.S. ?
+keys: 57241 R/S                => B. A/R ?
+keys: 25123 R/S                => E. A/R ?
+keys: 29678 R/S                => SALES ?
+keys: 247321 R/S               => /R TURN.=40.44
+keys: R/S                      => V. TURN.=108.04
+keys: R/S                      => DEMAND=0.41
+keys: R/S                      => ITAL=37,172.65

@@ -1,0 +1,17 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Optometry 2, book page 20 (PDF 26), example
+raw: 05 Contact Lens Power Necessary to Correct Ametropia.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 007
+xeq: AMETROP                   => SPH? CYL? AX
+keys: 2 CHS ENTER
+keys: 3 CHS ENTER
+keys: 180 R/S                  => FLATTEST K?
+keys: 45 R/S                   => STEEPEST K?
+keys: 47 R/S                   => BACK K?
+keys: 45.5 R/S                 => SPH=-2.50
+keys: R/S                      => CYL=-1.00
+# KNOWN DIFFERENCE: the book (page 20) shows AX=180; with FIX 2 (the status the book names) the 41 shows AX=180.00, as for program 6.
+keys: R/S                      => AX=180.00

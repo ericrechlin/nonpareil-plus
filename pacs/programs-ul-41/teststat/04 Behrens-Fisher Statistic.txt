@@ -1,0 +1,70 @@
+; model: 41cv
+; title: Behrens-Fisher Statistic
+; source: HP-41 Users' Library Solutions: Test Statistics
+; source: https://literature.hpcalc.org/community/hp41-ul-teststat-en.pdf
+
+01 LBL "BEH"
+02 FIX 2
+03 CLRG
+04 CF 01
+05 ΣREG 00
+06 "BEHRENS-FISH."
+07 AVIEW
+08 STOP
+09 LBL 05
+10 MEAN
+11 FS? 01
+12 GTO 02
+13 STO 06
+14 LBL 02
+15 STO 08
+16 "XBAR"
+17 FS? 01
+18 XEQ 01
+19 XEQ 11
+20 SDEV
+21 X↑2
+22 RCL 05
+23 /
+24 FS? 01
+25 GTO 03
+26 STO 07
+27 LBL 03
+28 STO 09
+29 CLΣ
+30 SF 01
+31 "S2/N"
+32 XEQ 11
+33 GTO 05
+34 LBL 01
+35 "YBAR"
+36 RTN
+37 LBL E
+38 "D ?"
+39 PROMPT
+40 CHS
+41 RCL 08
+42 -
+43 RCL 06
+44 +
+45 RCL 07
+46 RCL 09
+47 +
+48 SQRT
+49 /
+50 "d"
+51 XEQ 11
+52 RCL 07
+53 RCL 09
+54 /
+55 SQRT
+56 ATAN
+57 "THETA"
+58 LBL 11
+59 "⊢="
+60 ARCL X
+61 CLX
+62 AVIEW
+63 STOP
+64 RTN
+65 .END.

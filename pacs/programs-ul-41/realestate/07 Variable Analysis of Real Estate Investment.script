@@ -1,0 +1,18 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Real Estate, book page 32 (PDF page 38), example
+raw: 07 Variable Analysis of Real Estate Investment.txt
+xeq: FIX
+keys: 2
+keys: USER
+xeq: SIZE
+keys: 015
+xeq: VANYS                     => TAX B. ?
+keys: 25 R/S                   => INT. ?
+keys: 9.25 R/S                 => TERM ?
+keys: 30 R/S                   => CFAT ?
+keys: 1000 R/S                 => PV ?
+keys: R/S                      => DEP. ?
+keys: 2000 R/S                 => NOI ?
+keys: 4000 R/S                 => PV=33,040.94
+keys: A                        => PV ?
+keys: 33040.94 R/S             => CFBT=738.16

@@ -1,0 +1,128 @@
+; model: 41cv
+; title: Second Order Regulator
+; source: HP-41 Users' Library Solutions: Control Systems
+; source: https://literature.hpcalc.org/community/hp41-ul-control-en.pdf
+
+01 LBL "REG 2"   ; the printed wrap shows a speck after REG; read as the space of REG 2
+02 "A11?"
+03 PROMPT
+04 STO 01
+05 "A12?"
+06 PROMPT
+07 STO 02
+08 "A21?"
+09 PROMPT
+10 STO 03
+11 "A22?"
+12 PROMPT
+13 STO 04
+14 "b"   ; LOOK: printed without a question mark (checked at 300 dpi); the book example display shows b?
+15 PROMPT
+16 STO 05
+17 LBL C
+18 "Q11?"
+19 PROMPT
+20 "Q12?"
+21 PROMPT
+22 "Q22?"
+23 PROMPT
+24 "R?"
+25 PROMPT
+26 STO 07
+27 /
+28 STO 08
+29 LASTX
+30 *
+31 RCL 01
+32 *
+33 RCL 02
+34 /
+35 X<>Y
+36 2
+37 *
+38 -
+39 RCL 01
+40 *
+41 RCL 02
+42 /
+43 +
+44 RCL 07
+45 /
+46 STO 07
+47 RCL 02
+48 RCL 03
+49 *
+50 RCL 01
+51 RCL 04
+52 *
+53 -
+54 STO 06
+55 RCL 07
+56 SQRT
+57 RCL 05
+58 *
+59 RCL 06
+60 R-P
+61 RCL 06
+62 +
+63 STO 06
+64 2
+65 *
+66 RCL 05
+67 X↑2
+68 RCL 08
+69 *
+70 +
+71 SQRT
+72 RCL 01
+73 RCL 04
+74 +
+75 STO 07
+76 R-P
+77 RCL 07
+78 +
+79 STO 07
+80 RCL 01
+81 *
+82 RCL 06
+83 +
+84 STO 06
+85 RCL 05
+86 /
+87 "C1="
+88 XEQ d
+89 RCL 07
+90 RCL 02
+91 *
+92 STO 07
+93 RCL 05
+94 /
+95 "C2="
+96 XEQ d
+97 GTO C
+98 LBL A
+99 RCL 02
+100 RCL 03
+101 RCL 06
+102 -
+103 RCL 04
+104 RCL 07
+105 -
+106 RCL 01
+107 "A11="
+108 XEQ d
+109 R↑
+110 "A12="
+111 XEQ d
+112 R↑
+113 "A21="
+114 XEQ d
+115 R↑
+116 "A22="
+117 LBL d
+118 FIX 3
+119 ARCL X
+120 AVIEW
+121 STOP
+122 RTN
+123 .END.

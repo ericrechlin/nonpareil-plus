@@ -1,0 +1,50 @@
+model: 41cv
+source: HP-41C Standard Applications Handbook, 00041-90018 Rev. D 8/80, RPN Primer, book pages 9-11 (PDF pages 11-13), examples 1-3
+xeq: SIZE
+keys: 001
+xeq: FIX
+keys: 0
+xeq: CF
+keys: 29
+raw: 01 RPN Primer.txt
+# The routine E-up (SF 05, ENTER, GTO 14) cannot be named from the keyboard (no up-arrow key in ALPHA), so its two steps are keyed: SF 05, ENTER.
+# Example 1: (2 + b) b / (8 - b) for b = 3
+xeq: CLSTK                                  => X:0 Y:0 Z:0 T:0
+keys: XEQ ALPHA shift 2 ALPHA               => X:2 Y:0 Z:0 T:0
+xeq: SF
+keys: 05
+keys: ENTER
+keys: XEQ ALPHA shift 3 ALPHA               => X:3 Y:2 Z:0 T:0
+xeq: PL                                     => X:5 Y:0 Z:0 T:0
+xeq: LSTX                                   => X:3 Y:5 Z:0 T:0
+xeq: MU                                     => X:15 Y:0 Z:0 T:0
+keys: XEQ ALPHA shift 8 ALPHA               => X:8 Y:15 Z:0 T:0
+xeq: LSTX                                   => X:3 Y:8 Z:15 T:0
+xeq: MI                                     => X:5 Y:15 Z:0 T:0
+xeq: DI                                     => X:3 Y:0 Z:0 T:0
+# Example 2: 2 + 4 (9 - 7) / (6 - 4) without disturbing the result
+keys: 9
+xeq: SF
+keys: 05
+keys: ENTER
+keys: XEQ ALPHA shift 7 ALPHA               => X:7 Y:9 Z:3 T:0
+xeq: MI                                     => X:2 Y:3 Z:0 T:0
+keys: XEQ ALPHA shift 4 ALPHA               => X:4 Y:2 Z:3 T:0
+xeq: MU                                     => X:8 Y:3 Z:0 T:0
+keys: XEQ ALPHA shift 2 ALPHA               => X:2 Y:8 Z:3 T:0
+xeq: PL                                     => X:10 Y:3 Z:0 T:0
+keys: XEQ ALPHA shift 6 ALPHA               => X:6 Y:10 Z:3 T:0
+xeq: SF
+keys: 05
+keys: ENTER
+keys: XEQ ALPHA shift 4 ALPHA               => X:4 Y:6 Z:10 T:3
+xeq: MI                                     => X:2 Y:10 Z:3 T:3
+xeq: DI                                     => X:5 Y:3 Z:3 T:3
+# Example 3: 3 + 4i to polar form (R-P)
+keys: 4
+xeq: SF
+keys: 05
+keys: ENTER
+keys: XEQ ALPHA shift 3 ALPHA               => X:3 Y:4 Z:5 T:3
+keys: XEQ ALPHA R shift - P ALPHA           => 5
+xeq: STACK                                  => X:5 Y:53 Z:5 T:3

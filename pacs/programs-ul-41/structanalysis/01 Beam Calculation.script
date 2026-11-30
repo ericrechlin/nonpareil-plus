@@ -1,0 +1,46 @@
+model: 41cx
+module: 82143a.mod
+source: HP-41 Users' Library Solutions: Structural Analysis, book pages 5-6 (PDF pages 9-10), examples 1 and 2
+raw: 01 Beam Calculation.txt
+xeq: SIZE
+keys: 091
+# example 1, case I: span 8, loads 6/50/50 at 2 m spacing, q = 0.001
+# the tape's comma is the decimal point (SIGMA1,=16,00): ARCL X in FIX 0 gives "1."
+# the AVIEW of each entered value is replaced at once by the next prompt
+xeq: BEAM                      => SIGMA1.=
+keys: 16 R/S                   => SIGMA2.=
+keys: 18 R/S                   => SIGMA3.=
+keys: 24 R/S                   => F:L=
+keys: 300 R/S                  => MOM.L=
+keys: 0 R/S                    => MOM.R=
+keys: 0 R/S                    => SPAN=
+keys: 8 R/S                    => U.L.=
+keys: .001 R/S                 => N.P=
+keys: 3 R/S                    => DIST.3.=
+keys: 2 R/S                    => P3.=
+keys: 50 R/S                   => DIST.2.=
+keys: 2 R/S                    => P2.=
+keys: 50 R/S                   => DIST.1.=
+keys: 2 R/S                    => P1.=
+keys: 6 R/S
+wait: 20
+keys:                          => F:L=
+# example 2, case III: span 12, loads 160/50/120/90, q = 25, ML = -60, MR = 30
+keys: 300 R/S                  => MOM.L=
+keys: 60 CHS R/S               => MOM.R=
+keys: 30 R/S                   => SPAN=
+keys: 12 R/S                   => U.L.=
+keys: 25 R/S                   => N.P=
+keys: 4 R/S                    => DIST.4.=
+keys: 1 R/S                    => P4.=
+keys: 90 R/S                   => DIST.3.=
+keys: 3 R/S                    => P3.=
+keys: 120 R/S                  => DIST.2.=
+keys: 4 R/S                    => P2.=
+keys: 50 R/S                   => DIST.1.=
+keys: 2 R/S                    => P1.=
+keys: 160 R/S
+wait: 20
+keys:                          => F:L=
+# MAX.M of example 2 (tape: MAX.M=950,1)
+keys: RCL 17                   => 950.1

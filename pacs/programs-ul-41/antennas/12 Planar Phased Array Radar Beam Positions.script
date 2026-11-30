@@ -1,0 +1,18 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Antennas, book page 60 (PDF page 66), boresight 45 degree example
+raw: 12 Planar Phased Array Radar Beam Positions.txt
+xeq: SIZE
+keys: 010
+xeq: DEG                       => BS?
+keys: 45 R/S                   => SIN ALPHA?
+keys: .7071 CHS R/S            => SIN BETA?
+keys: .3 CHS R/S               => AZ=-44.39 DEG
+keys: R/S                      => ELE.=15.36 DEG
+keys: R/S                      => SIN ALPHA?
+keys: .707 R/S                 => SIN BETA?
+keys: .3 R/S                   => AZ=68.56 DEG
+keys: R/S                      => ELE.=43.56 DEG
+keys: R/S                      => SIN ALPHA?
+keys: .32 R/S                  => SIN BETA?
+keys: .6 R/S                   => AZ=66.43 DEG
+keys: R/S                      => ELE.=73.78 DEG

@@ -1,0 +1,40 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Home Construction Estimating, book page 43 (PDF page 49), example
+raw: 08 Drywall and Insulation Estimate.txt
+xeq: FIX
+keys: 2
+keys: USER
+xeq: SIZE
+keys: 005
+xeq: DRY                       => NET AREA ?
+keys: 3615 R/S                 => COST/100SF ?
+keys: 8.7 R/S                  => LAB./100SF ?
+keys: 1.5 R/S                  => LABOR RATE?
+keys: 13.21 R/S                => HOURS=54.00
+keys: R/S                      => LAB.=$713.00
+keys: R/S                      => MAT=$315.00
+keys: R/S                      => OTAL=$1,028.00
+keys: A                        => NET AREA ?
+keys: 3615 R/S                 => COST/100SF ?
+keys: 0 R/S                    => LAB./100SF ?
+keys: 1.2 R/S                  => LABOR RATE?
+keys: 11.28 R/S                => HOURS=43.50
+keys: R/S                      => LAB.=$491.00
+keys: A                        => NET AREA ?
+# the book elides the texturing (3615 sq. ft., .4 hr, painter) and the wall insulation (932 sq. ft., $11.00, 1.5 hr, carpenter)
+keys: 3615 R/S                 => COST/100SF ?
+keys: 0 R/S                    => LAB./100SF ?
+keys: .4 R/S                   => LABOR RATE?
+keys: 11.28 R/S                => HOURS=14.50
+keys: A                        => NET AREA ?
+keys: 932 R/S                  => COST/100SF ?
+keys: 11 R/S                   => LAB./100SF ?
+keys: 1.5 R/S                  => LABOR RATE?
+keys: 13.21 R/S                => HOURS=14.00
+keys: R/S                      => LAB.=$185.00
+keys: R/S                      => MAT=$103.00
+keys: R/S                      => TOTAL=$288.00
+keys: R/S                      => T. HRS.=126.00
+keys: R/S                      => T. MAT.=$418.00
+keys: R/S                      => LAB.=$1,553.00
+keys: R/S                      => G.T.=$1,971.00

@@ -1,0 +1,47 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Test Statistics, book page 23 (PDF page 29), example
+raw: 05 Kruskal-Wallis Statistic.txt
+keys: USER
+xeq: SIZE
+keys: 006
+xeq: KRU                       => R1,1 ?
+keys: 29 R/S                   => R1,2 ?
+keys: 5 R/S                   => R1,3 ?
+keys: 26 R/S                   => R1,4 ?
+keys: 10 R/S                   => R1,5 ?
+keys: 33 R/S                   => R1,6 ?
+keys: 30 R/S
+keys: B                        => R2,1 ?
+keys: 11 R/S                   => R2,2 ?
+keys: 12 R/S                   => R2,3 ?
+keys: 9 R/S                   => R2,4 ?
+keys: 7 R/S                   => R2,5 ?
+keys: 20 R/S                   => R2,6 ?
+keys: 18 R/S                   => R2,7 ?
+keys: 19 R/S                   => R2,8 ?
+keys: 21 R/S
+keys: B                        => R3,1 ?
+keys: 14 R/S                   => R3,2 ?
+keys: 28 R/S                   => R3,3 ?
+keys: 8 R/S                   => R3,4 ?
+keys: 25 R/S                   => R3,5 ?
+keys: 17 R/S                   => R3,6 ?
+keys: 15 R/S                   => R3,7 ?
+keys: 32 R/S                   => R3,8 ?
+keys: 4 R/S                   => R3,9 ?
+keys: 2 R/S
+keys: B                        => R4,1 ?
+keys: 6 R/S                   => R4,2 ?
+keys: 27 R/S                   => R4,3 ?
+keys: 3 R/S                   => R4,4 ?
+keys: 16 R/S                   => R4,5 ?
+keys: 24 R/S                   => R4,6 ?
+keys: 13 R/S                   => R4,7 ?
+keys: 1 R/S                   => R4,8 ?
+keys: 31 R/S                   => R4,9 ?
+keys: 22 R/S                   => R4,10 ?
+keys: 23 R/S
+keys: B                        => R5,1 ?
+keys: E                        => H=2.29
+keys: R/S                      => dF=3.00
+keys: R/S                      => N=33.00

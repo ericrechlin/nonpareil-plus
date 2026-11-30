@@ -1,0 +1,30 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Lending and Leasing, book pages 1-2 (PDF pages 7-8), 8% loan example
+raw: 01 Constant Payment to Principal Loan.txt
+xeq: FIX
+keys: 2
+keys: USER
+xeq: SIZE
+keys: 008
+xeq: CPMT
+keys: A                        => K ?
+keys: 1 R/S                    => INT ?
+keys: 8 R/S                    => CPMT ?
+keys: 5000 R/S                 => PV ?
+keys: 100000 R/S               => K=1.00
+keys: R/S                      => PMT. I.=8,000.00
+keys: R/S                      => PMT.=13,000.00
+keys: R/S                      => BAL.=95,000.00
+keys: R/S                      => T. INT.=8,000.00
+keys: R/S                      => K=2.00
+keys: R/S                      => PMT. I.=7,600.00
+keys: R/S                      => PMT.=12,600.00
+keys: R/S                      => BAL.=90,000.00
+keys: R/S                      => INT.=15,600.00
+keys: R/S                      => K=3.00
+keys: B                        => INT ?
+keys: 8 R/S                    => CPMT ?
+keys: 5000 R/S                 => PV ?
+keys: 100000 R/S               => B. PER. NO. ?
+keys: 5 R/S                    => E. PER. NO. ?
+keys: 10 R/S                   => INT.=32,400.00

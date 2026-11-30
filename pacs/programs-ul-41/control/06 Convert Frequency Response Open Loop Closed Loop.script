@@ -1,0 +1,17 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Control Systems, book page 37 (PDF page 43), example
+raw: 06 Convert Frequency Response Open Loop Closed Loop.txt
+xeq: SIZE
+keys: 007
+keys: XEQ ALPHA O shift - C ALPHA => ?G?
+keys: 91.79 CHS R/S            => G?
+keys: 39.99 R/S                => C/R=1.00
+keys: R/S                      => ?C/R=-1.43
+keys: XEQ ALPHA O shift - C ALPHA => ?G?
+keys: 107.61 CHS R/S           => G?
+keys: 3.87 R/S                 => C/R=1.05
+keys: R/S                      => ?C/R=-14.96
+keys: XEQ ALPHA O shift - C ALPHA => ?G?
+keys: 190.2 CHS R/S            => G?
+keys: .13 R/S                  => C/R=0.15
+keys: R/S                      => ?C/R=-191.71

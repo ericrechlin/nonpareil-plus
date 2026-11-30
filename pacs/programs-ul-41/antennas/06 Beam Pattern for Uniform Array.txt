@@ -1,0 +1,65 @@
+; model: 41cv
+; title: Beam Pattern for Uniform Array
+; source: HP-41 Users' Library Solutions: Antennas
+; source: https://literature.hpcalc.org/community/hp41-ul-antennas-en.pdf
+
+01 LBL "BMPAT"
+02 FIX 2
+03 "N?"
+04 PROMPT
+05 STO 04
+06 "d?"
+07 PROMPT
+08 STO 05
+09 "L?"
+10 PROMPT
+11 STO 06
+12 "\x0DS?"   ; \x0D is the angle sign (82143A set 0x0D)
+13 PROMPT
+14 SIN
+15 STO 08
+16 LBL A
+17 "\x0DI?"   ; \x0D is the angle sign (82143A set 0x0D)
+18 PROMPT
+19 SIN
+20 STO 07
+21 LBL C
+22 180
+23 RCL 05
+24 *
+25 RCL 06
+26 /
+27 STO 00
+28 RCL 07
+29 RCL 08
+30 -
+31 STO 01
+32 *
+33 RCL 04
+34 *
+35 SIN
+36 RCL 01
+37 RCL 00
+38 *
+39 SIN
+40 RCL 04
+41 *
+42 X=0?
+43 GTO 00
+44 /
+45 ABS
+46 LOG
+47 20
+48 *
+49 LBL B
+50 "R="
+51 ARCL X
+52 "⊢ dB"
+53 AVIEW
+54 STOP
+55 GTO A
+56 LBL 00
+57 0
+58 GTO B
+59 RTN
+60 .END.

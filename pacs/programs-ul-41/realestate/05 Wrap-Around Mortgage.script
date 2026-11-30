@@ -1,0 +1,21 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Real Estate, book page 23 (PDF page 29), example
+raw: 05 Wrap-Around Mortgage.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 011
+keys: USER
+xeq: WAM                       => N1 ?
+keys: B                        => N ?
+keys: 144 R/S                  => I ?
+keys: 9.5 R/S                  => PV ?
+keys: 300000 R/S               => PMT=3,499.12
+keys: A                        => N1 ?
+keys: 144 R/S                  => PMT1 ?
+keys: 2030.21 R/S              => PV1 ?
+keys: 200000 R/S               => N2 ?
+keys: 144 R/S                  => PMT2 ?
+keys: 3499.12 R/S              => PV2 ?
+keys: 300000 R/S               => BALLOON ?
+keys: 0 R/S                    => %YIELD=14.50

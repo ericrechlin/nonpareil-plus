@@ -1,0 +1,15 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Physics, book page 51 (PDF page 55), rock dropped off a 50 foot cliff
+raw: 07 Equations of Motion.txt
+xeq: SIZE
+keys: 005
+xeq: MOTION                    => T?
+keys: R/S                      => X?
+keys: 50 R/S                   => VF?
+keys: R/S                      => VI?
+keys: 0 R/S                    => A?
+keys: 32.16 R/S                => T=1.7634
+keys: R/S                      => X=50.0000
+keys: R/S                      => VF=56.7098
+keys: R/S                      => VI=0.0000
+keys: R/S                      => A=32.1600

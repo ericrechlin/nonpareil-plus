@@ -1,0 +1,13 @@
+model: 41cx
+raw: 07b SY Federal Tax Rate Schedule Married Joint.txt
+source: HP-41 Users' Library Solutions, Taxes (1980), Federal Tax Rate Schedules (book pages 36-37,39, PDF pages 40-41,43); the values are the married-joint taxes of the MAXTAX example (book page 50, PDF page 54) and Form 4726 (PDF page 56)
+xeq: SIZE
+keys: 004
+xeq: FIX
+keys: 2
+keys: 60000
+xeq: R                         => YTAX=19,678.00
+keys: 101372.97
+xeq: R                         => YTAX=42,808.05
+keys: 116809
+xeq: R                         => YTAX=52,285.76

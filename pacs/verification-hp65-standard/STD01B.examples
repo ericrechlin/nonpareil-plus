@@ -1,0 +1,10 @@
+# Printed Standard manual pages [9]. June 1974 revision, published first jet flight date example.
+card pacs/cards-hp65-standard/STD-01B.prog
+keys 53 11
+expect 8.00
+keys 73 52 12
+expect 27.00
+keys 72 54 74 54 13
+expect 1939.00
+keys 14
+expect 0.00

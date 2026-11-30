@@ -1,0 +1,77 @@
+; model: 41cv
+; title: Toric Contact Lens Parameters
+; source: HP-41 Users' Library Solutions: Optometry II (Contact Lens)
+; source: https://literature.hpcalc.org/community/hp41-ul-optometry2-en.pdf
+
+; HP-41 Users' Library Solutions: Optometry 2, program 6 Toric Contact Lens Parameters (book pages 24-27, listing PDF 32)
+01 LBL "PARA"
+02 "SPH↑ CYL↑ AX"
+03 PROMPT
+04 STO 02
+05 RDN
+06 STO 01
+07 RDN
+08 STO 00
+09 "KFR ?"
+10 PROMPT
+11 STO 03
+12 "KSR ?"
+13 PROMPT
+14 STO 04
+15 "KFCL ?"
+16 PROMPT
+17 STO 05
+18 "KSCL ?"
+19 PROMPT
+20 STO 06
+21 RCL 03
+22 RCL 05
+23 -
+24 RCL 04
+25 RCL 06
+26 -
+27 STO 07
+28 RDN
+29 RCL 00
+30 +
+31 "P="
+32 ARCL X
+33 AVIEW
+34 STOP
+35 337.5
+36 RCL 05
+37 /
+38 "R="
+39 ARCL X
+40 AVIEW
+41 STOP
+42 "AX="
+43 ARCL 02
+44 AVIEW
+45 STOP
+46 RCL 00
+47 RCL 01
+48 +
+49 RCL 07
+50 +
+51 "P="
+52 ARCL X
+53 AVIEW
+54 STOP
+55 337.5
+56 RCL 06
+57 /
+58 "R="
+59 ARCL X
+60 AVIEW
+61 STOP
+62 RCL 02
+63 90
+64 X<Y?
+65 CHS
+66 +
+67 "AX="
+68 ARCL X
+69 AVIEW
+70 RTN
+71 .END.

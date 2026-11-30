@@ -1,0 +1,15 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: HVAC, book page 69 (PDF 73), example
+raw: 10 Temperature Conversion.txt
+xeq: FIX
+keys: 2
+xeq: TCON                      => F C R K
+keys: 472 D                    => F C R K
+keys: C                        => 849.60
+keys: R/S                      => F C R K
+keys: 27 A                     => F C R K
+keys: B                        => -2.78
+keys: 25 B                     => F C R K
+keys: A                        => 77.00
+keys: 100 B                    => F C R K
+keys: A                        => 212.00

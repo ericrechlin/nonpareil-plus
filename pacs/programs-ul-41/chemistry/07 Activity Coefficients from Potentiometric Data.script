@@ -1,0 +1,21 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Chemistry, book page 61 (PDF page 65), standard electrode potential and activity coefficient
+# The book prints the point counts as 1.000 ... 6.000 (three decimals); the calculator starts in FIX 4 and shows 1.0000.
+raw: 07 Activity Coefficients from Potentiometric Data.txt
+xeq: SIZE
+keys: 015
+xeq: ACT                       => F=?
+keys: 1 R/S                    => NU=?
+keys: 2 R/S                    => EREF=?
+keys: 0 R/S                    => N=?
+keys: 1 R/S
+keys: .003215 ENTER .52053 A   => 1.0000
+keys: .004488 ENTER .50384 A   => 2.0000
+keys: .005619 ENTER .49257 A   => 3.0000
+keys: .007311 ENTER .47948 A   => 4.0000
+keys: .009138 ENTER .46860 A   => 5.0000
+keys: .011195 ENTER .45861 A   => 6.0000
+keys: D                        => R?2=0.9338
+keys: R/S                      => S.E.P.=0.2224
+keys: .007311 ENTER .47948 E   => M=0.0073
+keys: R/S                      => GAMMA=0.9188

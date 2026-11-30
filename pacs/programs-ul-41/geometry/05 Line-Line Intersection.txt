@@ -1,0 +1,87 @@
+; model: 41cv
+; title: Line-Line Intersection
+; source: HP-41 Users' Library Solutions: Geometry
+; source: https://literature.hpcalc.org/community/hp41-ul-geometry-en.pdf
+
+01 LBL "LINE"
+02 CF 00
+03 SF 21
+04 SF 27
+05 DEG
+06 1.006
+07 STO 00
+08 "LINE INTRSEC"
+09 LBL 01
+10 AVIEW
+11 STOP
+12 LBL A
+13 "X1 ?"
+14 PROMPT
+15 STO IND 00
+16 ISG 00
+17 "Y1 ?"
+18 PROMPT
+19 STO IND 00
+20 X<>Y
+21 "X2 ?"
+22 PROMPT
+23 -
+24 X<>Y
+25 "Y2 ?"
+26 PROMPT
+27 -
+28 /
+29 1/X
+30 GTO 02
+31 LBL C
+32 SF 00
+33 LBL B
+34 "X ?"
+35 PROMPT
+36 STO IND 00
+37 ISG 00
+38 "Y ?"
+39 PROMPT
+40 STO IND 00
+41 "M ?"
+42 FS? 00
+43 "THETA ?"
+44 PROMPT
+45 FS?C 00
+46 TAN
+47 LBL 02
+48 ISG 00
+49 STO IND 00
+50 "NEXT LINE ?"
+51 ISG 00
+52 GTO 01
+53 RCL 01
+54 RCL 03
+55 *
+56 RCL 04
+57 RCL 06
+58 *
+59 -
+60 RCL 05
+61 +
+62 RCL 02
+63 -
+64 RCL 03
+65 RCL 06
+66 -
+67 /
+68 "X"
+69 XEQ 11
+70 LBL D
+71 RCL 01
+72 -
+73 RCL 03
+74 *
+75 RCL 02
+76 +
+77 "Y"
+78 LBL 11
+79 "⊢="
+80 ARCL X
+81 AVIEW
+82 END

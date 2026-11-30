@@ -1,0 +1,28 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Solar, book page 81 (PDF page 87), example
+xeq: FIX
+keys: 4
+xeq: SIZE
+keys: 012
+raw: 09 Solar Panel Array.txt
+xeq: PANEL                      => MM.DDYYYY?
+keys: 12.211979 R/S             => LAT ?
+keys: 36.25 R/S                 => LONG ?
+keys: 97.3 R/S                  => TIME ?
+keys: 12 R/S                    => TIME MER ?
+keys: 90 R/S
+keys: 46 R/S                    => LENGTH ?
+keys: 7 R/S                     => V=5.0354
+keys: R/S                       => D1=13.6006
+keys: R/S                       => D2=8.7380
+# What about at 1 PM on 6/1/1979?
+keys: A                         => MM.DDYYYY?
+keys: 6.011979 R/S              => LAT ?
+keys: R/S                       => LONG ?
+keys: R/S                       => TIME ?
+keys: 13 R/S                    => TIME MER ?
+keys: R/S
+keys: R/S                       => LENGTH ?
+keys: R/S                       => V=5.0354
+keys: R/S                       => D1=6.1373
+keys: R/S                       => D2=1.2747

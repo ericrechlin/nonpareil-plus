@@ -1,0 +1,30 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Surveying, book page 49 (PDF page 55), example
+raw: 06 Azimuth of the Sun.txt
+keys: USER
+xeq: SIZE
+keys: 016
+xeq: AZIM                      => LAT=?
+keys: 3749.5 F                 => TZ ? COR=?
+keys: 5 ENTER .0249 CHS G      => T ? P=?
+keys: 66 ENTER 28.58 H         => DEC ? DIF=?
+keys: 1423.6 ENTER .76 CHS A   => HA D=?
+keys: 77.5333 B                => TIME=?
+keys: 16.3330 D                => VA / ZA CHS?
+keys: 62.1237 CHS E            => S AZ=266.3447
+keys: R/S                      => R AZ=188.4114
+keys: 258.1701 C               => TIME=?
+keys: 16.3546 D                => VA / ZA CHS?
+keys: 297.2116 CHS E           => S AZ=266.5551
+keys: R/S                      => R AZ=188.3850
+keys: 78.3344 B                => TIME=?
+keys: 16.3731 D                => VA / ZA CHS?
+keys: 62.5921 CHS E            => S AZ=267.1224
+keys: R/S                      => R AZ=188.3840
+keys: 258.5002 C               => TIME=?
+keys: 16.3905 D                => VA / ZA CHS?
+keys: 296.4214 CHS E           => S AZ=267.2709
+keys: R/S                      => R AZ=188.3707
+keys: J                        => MEAN
+keys: R/S                      => S AZ=267.0233
+keys: R/S                      => R AZ=188.3858

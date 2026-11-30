@@ -1,0 +1,106 @@
+; model: 41cv
+; title: RF Path Loss
+; source: HP-41 Users' Library Solutions: Antennas
+; source: https://literature.hpcalc.org/community/hp41-ul-antennas-en.pdf
+
+01 LBL "PL"
+02 FIX 2
+03 "FREQ.?"
+04 PROMPT
+05 STO 05
+06 "D?"
+07 PROMPT
+08 STO 06
+09 "H1?"
+10 PROMPT
+11 STO 02
+12 "H2?"
+13 PROMPT
+14 STO 03
+15 "H?"
+16 PROMPT
+17 STO 04
+18 20
+19 STO 07
+20 41.87
+21 RCL 05
+22 RCL 06
+23 *
+24 *
+25 LOG
+26 RCL 07
+27 *
+28 "L1="
+29 XEQ d
+30 66.2
+31 ENTER↑
+32 1070
+33 RCL 04
+34 RCL 06
+35 /
+36 *
+37 +
+38 7500
+39 RCL 04
+40 RCL 06
+41 /
+42 X↑2
+43 *
+44 -
+45 2.68 E-3
+46 RCL 05
+47 *
+48 +
+49 28.34
+50 RCL 05
+51 LOG
+52 *
+53 +
+54 .88
+55 RCL 06
+56 *
+57 +
+58 3.78 E-3
+59 RCL 06
+60 X↑2
+61 *
+62 -
+63 "L2="
+64 XEQ d
+65 1.03 E-3
+66 RCL 05
+67 RCL 06
+68 *
+69 X↑2
+70 X↑2
+71 /
+72 31.1
+73 RCL 05
+74 RCL 02
+75 *
+76 X↑2
+77 *
+78 1
+79 +
+80 *
+81 31.1
+82 RCL 05
+83 RCL 03
+84 *
+85 X↑2
+86 *
+87 1
+88 +
+89 *
+90 LOG
+91 RCL 07
+92 2
+93 /
+94 *
+95 CHS
+96 "L3="
+97 LBL d
+98 ARCL X
+99 AVIEW
+100 STOP
+101 .END.

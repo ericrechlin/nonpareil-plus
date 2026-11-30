@@ -1,0 +1,14 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Solar, book page 73 (PDF page 79), example
+# the book shows 19.10 YEARS: display set to FIX 2 (the 41 shows 19.1008 in FIX 4)
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 005
+raw: 08 Economic Break Even for Solar Equipment.txt
+xeq: EBE                        => $ SPENT ?
+keys: 2000 R/S                  => $/BTU?
+keys: 3.66 EEX 6 CHS R/S        => BTU/DAY ?
+keys: 75000 R/S                 => %INT?
+keys: 14.5 R/S                  => %INF?
+keys: 15 R/S                    => 19.10 YEARS

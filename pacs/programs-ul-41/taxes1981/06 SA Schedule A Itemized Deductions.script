@@ -1,0 +1,43 @@
+model: 41cv
+source: HP-41 Users' Library Solutions, 1981 Taxes, Schedule A (Itemized Deductions), pages 41-42 (PDF pages 45-46), example
+# Long displays show their last 12 characters. The book prints MRTG: in its example; the listing (step 87) is "MORTG".
+# "TX" supplies the subroutines "P", "X", "Y", "V", "ZB". One entry per line.
+xeq: SIZE
+keys: 045
+raw: 01 TX Income Tax Control Program.txt
+raw: 06 SA Schedule A Itemized Deductions.txt
+xeq: FIX
+keys: 2
+keys: 32903.06 STO 06
+keys: 2 STO 08
+xeq: SA                        => SCHED A
+keys: R/S                      => MED INS: 0.00
+keys: 276 R/S                  => LINE1=138.00
+keys: R/S                      => DRGS: 0.00
+keys: 400 R/S                  => L3=329.03
+keys: R/S                      => L4=70.97
+keys: R/S                      => L5=138.00
+keys: R/S                      => DCTRS: 0.00
+keys: 589 R/S                  => HOSP: 0.00
+keys: 237.86 R/S               => TRNSP: 0.00
+keys: 22.5 R/S                 => OTHR: 0.00
+keys: R/S                      => L7=1,058.33
+keys: R/S                      => L8=987.09
+keys: R/S                      => L9=71.24
+keys: R/S                      => OT MED=209.24
+keys: R/S                      => ST.IN.TX: 0.00
+keys: 1291.48 R/S              => R.E TX: 0.00
+keys: 529.66 R/S               => SLS TX: 0.00
+keys: 325 R/S                  => OTHR: 0.00
+keys: R/S                      => T TXS=2,146.14
+keys: R/S                      => MORTG: 0.00
+keys: 1556.59 R/S              => CRDT CD: 0.00
+keys: R/S                      => OTHR: 0.00
+keys: 74.9 R/S                 => T INT=1,631.49
+keys: R/S                      => CONTRB: 0.00
+keys: 529.5 R/S                => CSLTY: 0.00
+keys: 900 R/S                  => MISC: 0.00
+keys: 232.5 R/S                => S DED=5,648.87
+keys: R/S                      => ZBA=3,400.00
+keys: R/S                      => T DED=2,248.87
+keys: R/S                      => SCHED A

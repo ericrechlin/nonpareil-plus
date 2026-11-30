@@ -1,0 +1,56 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Test Statistics, book pages 61-64 (PDF pages 67-70), Option I and Option II examples
+# The book's displays are those without a printer; no printer module is plugged in, so flag 55 stays clear and the
+# program stops at every prompt (the book's display column). The program sets USER mode itself (step 75), so the
+# local labels are keyed as in the book: shift A is "a", shift E is "e", shift D is "d". 375 bytes: 41cx.
+# Option I
+raw: 11 Mann-Whitney Statistic.txt
+xeq: SIZE
+keys: 006
+keys: XEQ ALPHA M shift - W ALPHA => 1:F1?F2?
+keys: 3 ENTER
+keys: 5 R/S                    => 2:F1?F2?
+keys: 2 ENTER
+keys: 1 R/S                    => 3:F1?F2?
+keys: 3 ENTER
+keys: R/S                      => 4:F1?F2?
+keys: 44 ENTER
+keys: 66 R/S                   => 5:F1?F2?
+# the book finds the error and corrects it with XEQ "a"
+keys: shift A                  => 4:F1?F2?
+keys: 4 ENTER
+keys: 6 R/S                    => 5:F1?F2?
+keys: 2 ENTER
+keys: 1 R/S                    => 6:F1?F2?
+keys: 0 ENTER
+keys: 3 R/S                    => 7:F1?F2?
+keys: 2 R/S                    => 8:F1?F2?
+keys: 0 R/S                    => 9:F1?F2?
+keys: C                        => U=175.0000
+keys: R/S                      => Z=0.2146
+# Option II
+xeq: SIZE
+keys: 007
+keys: E                        => N1?
+keys: 16 R/S                   => N2?
+keys: 21 R/S                   => 1:F?R?
+keys: 3 ENTER
+keys: 4.5 R/S                  => 2:F?R?
+keys: 3 ENTER
+keys: 100 R/S                  => 3:F?R?
+keys: shift E                  => 2:F?R?
+keys: 2 ENTER
+keys: 10 R/S                   => 3:F?R?
+keys: 3 ENTER
+keys: 14.5 R/S                 => 4:F?R?
+keys: 5 ENTER
+keys: 225 R/S                  => 5:F?R?
+keys: 2 ENTER
+keys: 29 R/S                   => 6:F?R?
+keys: 5 ENTER
+keys: 225 shift D              => 5:F?R?
+keys: 4 ENTER
+keys: 22.5 R/S                 => 6:F?R?
+keys: 35 R/S                   => 7:F?R?
+keys: 37 R/S                   => U=175.0000
+keys: R/S                      => Z=0.2146

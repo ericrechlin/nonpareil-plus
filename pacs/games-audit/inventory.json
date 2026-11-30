@@ -1,0 +1,593 @@
+{
+  "base": "1eeb4ae580c4db351acf76fe58362e687bce8dbc",
+  "archive_url": "https://www.teenix.org/HP-67%20Games%20Pac%201.zip",
+  "archive_sha256": "12515129d3db872c198d7d8c7e609f816fc1cc99abbecf6ed689dfbc2c32f8ee",
+  "archive_bytes": 151743,
+  "member_count": 78,
+  "hpp_side_count": 37,
+  "program_count": 19,
+  "program_sets": 20,
+  "manual_url": "https://literature.hpcalc.org/community/hp6797-pac-games-en.pdf",
+  "manual_sha256": "95bbd7a707ab174e01b8d70694d44bede764653c0d449f1a60baa61a83431042",
+  "manual_bytes": 69159416,
+  "manual_edition": "Revision A, 1976",
+  "manual_part": "00097-90134",
+  "manual_program_count": 19,
+  "members": [
+    {
+      "member": "GA1-01A.bmp",
+      "bytes": 22734,
+      "sha256": "f2b1cd6b67d14b12d1425e66f0990810bf1c1b48711d221bbdc72b6a57425281"
+    },
+    {
+      "member": "GA1-01A.txt",
+      "bytes": 7442,
+      "sha256": "64803e6312a928b88b14f539173b7991c611ebcdc5582dcb6e9b057a1d8b1ea9"
+    },
+    {
+      "member": "GA1-01A_1 Game of 21 (Blackjack).hpp",
+      "bytes": 913,
+      "sha256": "22e751b764ad5418ba2e9cf6ca9164eeb5d472af2a03ce13399d91e94a6c21a6",
+      "id": "GA01A-1",
+      "title": "GA1-01A_1 Game of 21",
+      "file": "GA-01A-1.xml",
+      "converted_sha256": "f4b8183fe893841a06a02601942ece2d96969870e2e230de06633747c2458714",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-01A_2 Game of 21 (Blackjack).hpp",
+      "bytes": 920,
+      "sha256": "44414abb912b3731707a3133452241ee24e5a98c97c63a3ed72b83f2a306a568",
+      "id": "GA01A-2",
+      "title": "GA1-01A_2 Game of 21",
+      "file": "GA-01A-2.xml",
+      "converted_sha256": "61fc78712f9511bd14f799724f93073294d6e5a19237c371093ceb6ac8badaac",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-02A.bmp",
+      "bytes": 22734,
+      "sha256": "8cc457920924e5d82e18ed0f8fe08c9e456312114fd73a6707e2b073fa2305b8"
+    },
+    {
+      "member": "GA1-02A.txt",
+      "bytes": 7424,
+      "sha256": "56ca997a51c9e778af61af66f6d123f3b8ce51cc13d6366e129030c6ed5b8c31"
+    },
+    {
+      "member": "GA1-02A_1 Dice.hpp",
+      "bytes": 888,
+      "sha256": "fa95bc08b54568f2844b53a10393a4827949f419c9eedbb3ee7406c9101be02b",
+      "id": "GA02A-1",
+      "title": "GA1-02A_1 Dice",
+      "file": "GA-02A-1.xml",
+      "converted_sha256": "a082d2d84db2358968b9e0941a30f3ee1c5813a535d14d14798672809efe7691",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-03A.bmp",
+      "bytes": 22734,
+      "sha256": "10f2e4d7feb1f1e530f403a69a1c02108aec57aa2fdc411c7cf080d131a6fc63"
+    },
+    {
+      "member": "GA1-03A.txt",
+      "bytes": 7432,
+      "sha256": "6a08317ed0016da9b2728e492855dae72569085c6c5c211c504697e03846271a"
+    },
+    {
+      "member": "GA1-03A_1 Slot Machine.hpp",
+      "bytes": 893,
+      "sha256": "050e1ec089cbf884f45058fcd4601e7f281c7357c5b10c74a4190603de186b2a",
+      "id": "GA03A-1",
+      "title": "GA1-03A_1 Slot Machi",
+      "file": "GA-03A-1.xml",
+      "converted_sha256": "d5225f81c1d6e2a8d6c7325cb406214e3a8e635e8381ff03d57158f0ce9e0383",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-04A.bmp",
+      "bytes": 22734,
+      "sha256": "63951368bd5b2cca1bbe4da6befcfb434a5aef5f04cf2b3891704ba1eed7d508"
+    },
+    {
+      "member": "GA1-04A.txt",
+      "bytes": 7434,
+      "sha256": "051fcea4502fc3cbaae545eb4c593427c67a3337b72f51939b90f4232294347d"
+    },
+    {
+      "member": "GA1-04A_1 Submarine Hunt.hpp",
+      "bytes": 918,
+      "sha256": "c0695485df5e9fd819552d1b094041cd93bd4ce04ab7e238121a0a5cd9eb3332",
+      "id": "GA04A-1",
+      "title": "GA1-04A_1 Submarine ",
+      "file": "GA04A-1.xml",
+      "converted_sha256": "056ddd13d2915924471823b6930ce09e9955f93d2b33bbe433293b5cf1666b59",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-04A_2 Submarine Hunt.hpp",
+      "bytes": 872,
+      "sha256": "569a9ef0288c0b2c133cce8c786b942cdea6a7b1897eeec7d6200cc080fbf423",
+      "id": "GA04A-2",
+      "title": "GA1-04A_2 Submarine ",
+      "file": "GA04A-2.xml",
+      "converted_sha256": "9f90f9f390ee39d85a309141138ebf5cb9765045b74446f986481308bf983e62",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-05A.bmp",
+      "bytes": 22734,
+      "sha256": "0837e8685c0e36dafa7e698b7b1bb8f20e2c2c1ed535057aa392591871041919"
+    },
+    {
+      "member": "GA1-05A.txt",
+      "bytes": 7429,
+      "sha256": "4bf3672b03842bafd6d17ce0bd7651e533b1da7cb9e3da7f321dc0e80093a48b"
+    },
+    {
+      "member": "GA1-05A_1 Artillery.hpp",
+      "bytes": 903,
+      "sha256": "dcdda46421ef1043ade47ee5bf17d30b0b03b4654830c7f0e0fe9f9e0f78783e",
+      "id": "GA05A-1",
+      "title": "GA1-05A_1 Artillery",
+      "file": "GA05A-1.xml",
+      "converted_sha256": "c7482f6905a6d6cb00a44dbbbe28d86a630fc7067d8c25f637e4436a1498b85c",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-05A_2 Artillery.hpp",
+      "bytes": 885,
+      "sha256": "24b95177f636360529c5c67b5836223fdc6051bf03160c7c3bc4f7bfee8609b9",
+      "id": "GA05A-2",
+      "title": "GA1-05A_2 Artillery",
+      "file": "GA05A-2.xml",
+      "converted_sha256": "0d3e9cbc73cd9e4b44c9812b90031784ea0bc392ae4d852a0480f8c47b4bc6b0",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-06A1.bmp",
+      "bytes": 22734,
+      "sha256": "9b6c86efed9c247d62559901ab74ce9d153872cbb1b8cb058e30281d917d08da"
+    },
+    {
+      "member": "GA1-06A1.txt",
+      "bytes": 7431,
+      "sha256": "820ca9b5166fb80797f52552ea148f525fb2e3be35d871830fb221634c33e522"
+    },
+    {
+      "member": "GA1-06A1_1 Space War 1.hpp",
+      "bytes": 906,
+      "sha256": "be5230cc6fc7cdeda58ebde23d32457d6e333af9a0ad53804276148274850350",
+      "id": "GA06A1-1",
+      "title": "GA1-06A1_1 Space War",
+      "file": "GA06A1-1.xml",
+      "converted_sha256": "32430394a482b480dbf6ab455778502f3cac33e1f19ac40ba48f5b6930cb7607",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-06A1_2 Space War 1.hpp",
+      "bytes": 915,
+      "sha256": "693f7b56eeea81c0fe938f50861f9638f5afca579cb38147028d80904b90aed7",
+      "id": "GA06A1-2",
+      "title": "GA1-06A1_2 Space War",
+      "file": "GA06A1-2.xml",
+      "converted_sha256": "3bf574999ac89ad30ec4b6ee8711d1a498dd51cb14fdcc29bc67d975651b07f7",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-06A2.bmp",
+      "bytes": 22734,
+      "sha256": "ba2ef79556caeb516a40c0447dd1efc4a3ef7560b8dd627bb502e559f025e03a"
+    },
+    {
+      "member": "GA1-06A2.txt",
+      "bytes": 7431,
+      "sha256": "9a3a83a8e661c8c47eb5791aaf821afb925227de6d4bdf0c2b3ca542d742ca73"
+    },
+    {
+      "member": "GA1-06A2_1 Space War 2.hpp",
+      "bytes": 921,
+      "sha256": "a9e54a3a3d10cecfc3b316b934845028e6af9a96ceeab2120418d987a776ef9c",
+      "id": "GA06A2-1",
+      "title": "GA1-06A2_1 Space War",
+      "file": "GA06A2-1.xml",
+      "converted_sha256": "2027e7d955242f240c43e3603303956db4627dfbaab5299a05acca49663af71e",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-06A2_2 Space War 2.hpp",
+      "bytes": 910,
+      "sha256": "870ab5f49ebd75272fdfef864d87bbf2e5d442a1d68836d2870d1a93e143affa",
+      "id": "GA06A2-2",
+      "title": "GA1-06A2_2 Space War",
+      "file": "GA06A2-2.xml",
+      "converted_sha256": "139dda873a9100560d934a7191a90e553567e020dfbf2481c87d940903fe57e8",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-07A.bmp",
+      "bytes": 22734,
+      "sha256": "d8790a019b1765994ee50167124cfc8d9a30f357a2185752b788ecc4938ccfd1"
+    },
+    {
+      "member": "GA1-07A.txt",
+      "bytes": 7432,
+      "sha256": "62fbcc47d205e19da127d17b4375a5ecc92bae12b5fc4942f1dd8bea3b0bc775"
+    },
+    {
+      "member": "GA1-07A_1 Super Bagels.hpp",
+      "bytes": 929,
+      "sha256": "e356d692093ea6bf4234bce42ee343d81a388fc849f1b830e6305a30fb7d98a0",
+      "id": "GA07A-1",
+      "title": "GA1-07A_1 Super Bage",
+      "file": "GA-07A-1.xml",
+      "converted_sha256": "dac17d8482212ac3d0f8b297d1df3c9e4b8e965f371f1fccfff43b4956ca57c2",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-07A_2 Super Bagels.hpp",
+      "bytes": 913,
+      "sha256": "00a805e7c7b1282148b97c9474a3f32e58fe0a264e538948c48283560d1117a3",
+      "id": "GA07A-2",
+      "title": "GA1-07A_2 Super Bage",
+      "file": "GA-07A-2.xml",
+      "converted_sha256": "0ca73ffebcfc70cb892d0974a929a24039022f5789ae61b616c013448c10aff8",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-08A.bmp",
+      "bytes": 22734,
+      "sha256": "017eda6bc8d0c73709238ed0678a017b2837999dc0e627b3aa0974b485b6de73"
+    },
+    {
+      "member": "GA1-08A.txt",
+      "bytes": 7422,
+      "sha256": "b16e0c8b30acdd7559d54078d80d4e38ae4de60426e2265ce78fdb6f8f87fcd4"
+    },
+    {
+      "member": "GA1-08A_1 NIM.hpp",
+      "bytes": 905,
+      "sha256": "2baea734397611df6dfaba48f32d55f71cc66a872f84e62960dc94ac1d0865c4",
+      "id": "GA08A-1",
+      "title": "GA1-08A_1 NIM",
+      "file": "GA-08A-1.xml",
+      "converted_sha256": "1b7625cee3986cba37bd3307393c599c3bfdd4a789e40d5f81e940e88f5e5aae",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-08A_2 NIM.hpp",
+      "bytes": 925,
+      "sha256": "4c3fa5eb8c27df456ed3d187b49c668a11e1978fd8f70ca43e5ebd40af6eae58",
+      "id": "GA08A-2",
+      "title": "GA1-08A_2 NIM",
+      "file": "GA-08A-2.xml",
+      "converted_sha256": "f4649616b2adeb9ab739a51ede4bba0515b0eb77a8d71041309010b699e88696",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-09A.bmp",
+      "bytes": 22734,
+      "sha256": "4446acbccab8732a7133f262077df5eff3c993c73794e1c77bcf790a81178b0c"
+    },
+    {
+      "member": "GA1-09A.txt",
+      "bytes": 7431,
+      "sha256": "7a4650574c2ad25c10784c8056cddd2bb25443930abf2a6f36416d94631990df"
+    },
+    {
+      "member": "GA1-09A_1 Queen Board.hpp",
+      "bytes": 895,
+      "sha256": "52cad0b776a55dd492123aa0ad2a8e09f79a6043583f90ac2b055f17ddb2af42",
+      "id": "GA09A-1",
+      "title": "GA1-09A_1 Queen Boar",
+      "file": "GA-09A-1.xml",
+      "converted_sha256": "1d9590a58eb2bd7ebc947171c65875f50bbf623a9b0a941ca872f64fff6e83e5",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-10A.bmp",
+      "bytes": 22734,
+      "sha256": "4728a5d4447d76caed2a8659b5e6f4d664715bea08ceaaa9c965f1bfd970ba09"
+    },
+    {
+      "member": "GA1-10A.txt",
+      "bytes": 7428,
+      "sha256": "7f363693db97f008271d7379451089253d139832261d12389e78986b790ddfbd"
+    },
+    {
+      "member": "GA1-10A_1 Hexapawn.hpp",
+      "bytes": 871,
+      "sha256": "196a7c0e6a2ccd3fd1368b6bc343e7e9e801c84498b8c554c8e505a9d9a5666a",
+      "id": "GA10A-1",
+      "title": "GA1-10A_1 Hexapawn",
+      "file": "GA10A-1.xml",
+      "converted_sha256": "d4a13c2d9460fcc46ebb0692f8dd9807f8da7ad8936529382d38e60bd158c8a2",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-10A_2 Hexapawn.hpp",
+      "bytes": 858,
+      "sha256": "1fd904b9ca1a388bce89b5f7e901a0c2cb834519fb56661f772c8eadb2336336",
+      "id": "GA10A-2",
+      "title": "GA1-10A_2 Hexapawn",
+      "file": "GA10A-2.xml",
+      "converted_sha256": "fa35db4d9414e664511ee8d9e45f9cbd07a1d571fd37791f00b402d462a7451e",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-11A.bmp",
+      "bytes": 22734,
+      "sha256": "89b803c008ea12dced361e8c451e2d9c081948c829833c2ca9bb8ed88e9a6867"
+    },
+    {
+      "member": "GA1-11A.txt",
+      "bytes": 7431,
+      "sha256": "0eade1a77c3aa719028ed0e9a8602d5dda741c6bf818ee40513c63cc0115b6c8"
+    },
+    {
+      "member": "GA1-11A_1 Tic-Tac-Toe.hpp",
+      "bytes": 948,
+      "sha256": "6365da0efea894c70de8cfcab1f9df29dc5f81b9b34b47b14572b88d86960c2f",
+      "id": "GA11A-1",
+      "title": "GA1-11A_1 Tic-Tac-To",
+      "file": "GA-11A-1.xml",
+      "converted_sha256": "2614ac31ea3819e8054f6fbf59a5cd7621cf7ecf8c72cdeba6885615deb87e65",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-11A_2 Tic-Tac-Toe.hpp",
+      "bytes": 858,
+      "sha256": "f1f77326a944e252b20a1498a877a384bfebd398a2f91d1dbc9dd45c59a4fb0b",
+      "id": "GA11A-2",
+      "title": "GA1-11A_2 Tic-Tac-To",
+      "file": "GA-11A-2.xml",
+      "converted_sha256": "bfbed1fbdd9e4972d7fed0c39f1ed494c11eec263844aea7abb0d0746e3544ff",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-12A.bmp",
+      "bytes": 22734,
+      "sha256": "6b48ebfebf60e3cdd87ef4ad896dae92d1add2963f3e5a25513300f78e200569"
+    },
+    {
+      "member": "GA1-12A.txt",
+      "bytes": 7424,
+      "sha256": "9502869fcfdfb32ffdb20da905aadd2f333b41d1d81f8c2fe095e9efcb8ac09e"
+    },
+    {
+      "member": "GA1-12A_1 Wari.hpp",
+      "bytes": 918,
+      "sha256": "e41982e432b22cd8f961ed92e6bf8bc2cf5613ae9a883621c36ab4c53fc4b107",
+      "id": "GA12A-1",
+      "title": "GA1-12A_1 Wari",
+      "file": "GA12A-1.xml",
+      "converted_sha256": "4ff229d6d7c9d32c0650bddcbda8e5c0e6507ffc32bd64705b1e101fde312949",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-12A_2 Wari.hpp",
+      "bytes": 911,
+      "sha256": "c75b1429fef8af2feaf17a06120a79420666c3cb3578514d5dd8f0a43b46565c",
+      "id": "GA12A-2",
+      "title": "GA1-12A_2 Wari",
+      "file": "GA12A-2.xml",
+      "converted_sha256": "7d0bf5ac142457d381e9aa7220455ede180568da7c8cb41a63b2902fc5ab8a9b",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-13A.bmp",
+      "bytes": 22734,
+      "sha256": "a036039b49f14dd4b696318dd83f917e9e471b6cac7e3233085dd74daabc1427"
+    },
+    {
+      "member": "GA1-13A.txt",
+      "bytes": 7429,
+      "sha256": "b17642342a79d02ef204bad7d4359fd4573b09844b21924e5f6b4b58fe607916"
+    },
+    {
+      "member": "GA1-13A_1 Racetrack.hpp",
+      "bytes": 919,
+      "sha256": "805eb41aa9032273fab3f6850a2a7f2556305fc0d627a7d2cfd014923f26e8b8",
+      "id": "GA13A-1",
+      "title": "GA1-13A_1 Racetrack",
+      "file": "GA13A-1.xml",
+      "converted_sha256": "5043bed6e1b40e2b03a108384393e0569d4b6344020343a822d9de6d52affb31",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-13A_2 Racetrack.hpp",
+      "bytes": 905,
+      "sha256": "6b63c0ba1b5d975f1cc0c0f26c0b5f71a713de8c34f1d8936993e9dd86be2717",
+      "id": "GA13A-2",
+      "title": "GA1-13A_2 Racetrack",
+      "file": "GA13A-2.xml",
+      "converted_sha256": "10e76876ab0e951ea39d8bdb2d9e506ca519653da06ec2f1fd43f3b6fbf1fc73",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-14A.bmp",
+      "bytes": 22734,
+      "sha256": "9eb08d094089b28df9f44f4d949abd0e9f217611ee9b0c4cb76acaa0603e0e0d"
+    },
+    {
+      "member": "GA1-14A.txt",
+      "bytes": 7426,
+      "sha256": "b481c6d2ea31c456120a652d7f3efb6f35efc779876fcf908dfb04f42161d7c5"
+    },
+    {
+      "member": "GA1-14A_1 Teaser.hpp",
+      "bytes": 933,
+      "sha256": "e27e423dc27013aa4b74ccad6986f7342006a058568346d6986cffe24edd44aa",
+      "id": "GA14A-1",
+      "title": "GA1-14A_1 Teaser",
+      "file": "GA-14A-1.xml",
+      "converted_sha256": "c47fa128d63e35afa8b54a0bdff4c8edd51fa3b92a136fe4fa5fe2732a2114d4",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-14A_2 Teaser.hpp",
+      "bytes": 871,
+      "sha256": "1ae815147afb3d87ce61e926cc06a48e9555709e85a9b30e7d9b3b74251314e5",
+      "id": "GA14A-2",
+      "title": "GA1-14A_2 Teaser",
+      "file": "GA-14A-2.xml",
+      "converted_sha256": "c1584a0cecbe64e9d8e1c623ceb28cc77a945c442a7b19de7b8a086ea522d868",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-15A.bmp",
+      "bytes": 22734,
+      "sha256": "76ddd1ac5ae22811c9dfc4147da2a8ff9cb3460b70a250a9d8f7f9c96d0665c8"
+    },
+    {
+      "member": "GA1-15A.txt",
+      "bytes": 7424,
+      "sha256": "a49784be148e523df78cd341255be95d3e0a81a2927f11659e612fae913a59ef"
+    },
+    {
+      "member": "GA1-15A_1 Golf.hpp",
+      "bytes": 896,
+      "sha256": "a826286f4008939fa05ad4cbbfae25f1f4dd4d1bfefc7317b2b3fd91e3268bc7",
+      "id": "GA15A-1",
+      "title": "GA1-15A_1 Golf",
+      "file": "GA15A-1.xml",
+      "converted_sha256": "cef815c9b13597402ebdd6c41cd5b3aab8d12a05d773b9a48c5c3517ab73f245",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-15A_2 Golf.hpp",
+      "bytes": 881,
+      "sha256": "e1176935ceab171c69c018c6d9d4802302efc1996c8e28f14d492388c0b439f0",
+      "id": "GA15A-2",
+      "title": "GA1-15A_2 Golf",
+      "file": "GA15A-2.xml",
+      "converted_sha256": "035d582cc682a7c52d55dd2e1ffe94541f7f2cddd24a37d48184220072fd5d7e",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-16A.bmp",
+      "bytes": 22734,
+      "sha256": "95e94ba4e16752b113baeb63b983d1b0729b433f1031c65d30a61e34b667f168"
+    },
+    {
+      "member": "GA1-16A.txt",
+      "bytes": 7430,
+      "sha256": "2c4e546ca6ed75636523c48464ab6ba6c65e8a3edac6fd35621b5aad9d6c797c"
+    },
+    {
+      "member": "GA1-16A_1 The Dealer.hpp",
+      "bytes": 905,
+      "sha256": "c0f0b38ce7e11c9b3e8eecef6db19e3f3e7cddbfa0604f8caea05a0d9ffd3650",
+      "id": "GA16A-1",
+      "title": "GA1-16A_1 The Dealer",
+      "file": "GA-16A-1.xml",
+      "converted_sha256": "e915cb5ebe7ec08f3344308ee2cf91efeb104735df7f1e86b8d2d9789b45bc6b",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-16A_2 The Dealer.hpp",
+      "bytes": 903,
+      "sha256": "fce8133710524fe972e9f3e7a6575beea30dccf77c677e0848a7be82f452c24c",
+      "id": "GA16A-2",
+      "title": "GA1-16A_2 The Dealer",
+      "file": "GA-16A-2.xml",
+      "converted_sha256": "aa061ab469237a97865da864b455992fca9d06d67082960e9985101cf6533d4e",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-17A.bmp",
+      "bytes": 22734,
+      "sha256": "0f5c0e34bb712cb9acbd4b2a655a5506ee0c3f225c5c0eedbaceaa3d21255c65"
+    },
+    {
+      "member": "GA1-17A.txt",
+      "bytes": 7439,
+      "sha256": "060b4ddf668a90421593aacc117dfbba782aa9b39a0aa048f426931613c725c1"
+    },
+    {
+      "member": "GA1-17A_1 Bowling Scorekeeper.hpp",
+      "bytes": 931,
+      "sha256": "6982570ab87f3afcfb9a979c79519d55a41e5f325e1a2607e7bd39299b7ba125",
+      "id": "GA17A-1",
+      "title": "GA1-17A_1 Bowling Sc",
+      "file": "GA-17A-1.xml",
+      "converted_sha256": "184ce7cc4ae897bf2ca5bf39e8fedf1dc24411390d75225d7ab0730ae7daecb0",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-17A_2 Bowling Scorekeeper.hpp",
+      "bytes": 917,
+      "sha256": "a362c5a868cba9549809782b073bb175798548ce38445b91fe40fb8c3448980d",
+      "id": "GA17A-2",
+      "title": "GA1-17A_2 Bowling Sc",
+      "file": "GA-17A-2.xml",
+      "converted_sha256": "861c10da8fe0a2ca9277bba4bb64fb8c9395e182e72fbad82db884ee09ab27d3",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-18A.bmp",
+      "bytes": 22734,
+      "sha256": "e101416cfd326af662534e10056da0719aa1c1b96388e3e24daccc1743dc9ebf"
+    },
+    {
+      "member": "GA1-18A.txt",
+      "bytes": 7430,
+      "sha256": "8f4643a97b7dc79c5c8c5010074c8feda8dfc33bd58ce1715ac0eb2bf71cb216"
+    },
+    {
+      "member": "GA1-18A_1 BioRhythms.hpp",
+      "bytes": 899,
+      "sha256": "12023f7e375a4ab80a6ae07f88d341a97f37059123cfdb150599ac089154e0b7",
+      "id": "GA18A-1",
+      "title": "GA1-18A_1 BioRhythms",
+      "file": "GA-18A-1.xml",
+      "converted_sha256": "51774ae8b64b2ab1cf07cb2f0641bb806181609369c3673a77e1ca855e619eac",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-18A_2 BioRhythms.hpp",
+      "bytes": 923,
+      "sha256": "033965c22ecb6651a09b839266ec5ad252e00dfafb989e4de3938b0f4a597934",
+      "id": "GA18A-2",
+      "title": "GA1-18A_2 BioRhythms",
+      "file": "GA-18A-2.xml",
+      "converted_sha256": "32fb23be76a117ca6281dc34612e160ca96e61dc154a7d3e6a7adf5704e29139",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-19A.bmp",
+      "bytes": 22734,
+      "sha256": "3b267817c3017a5886fd37a06d8436149c1db3f9a3b0770551984bf98485a09a"
+    },
+    {
+      "member": "GA1-19A.txt",
+      "bytes": 7425,
+      "sha256": "d85fa582ef52c3833396222ef0d9390eb00138d87d6b55de1cbb677e7c7e1e32"
+    },
+    {
+      "member": "GA1-19A_1 Timer.hpp",
+      "bytes": 900,
+      "sha256": "3d510b8fe22463b6d35cbe6ac8684e81c788eb6a8fb074e7259b7715fa4c1cbb",
+      "id": "GA19A-1",
+      "title": "GA1-19A_1 Timer",
+      "file": "GA19A-1.xml",
+      "converted_sha256": "e6cd6439a004d3a3707185d2e24a916024a2d6428f73e53d261fcebf78ed27ba",
+      "word_count": 34
+    },
+    {
+      "member": "GA1-19A_2 Timer.hpp",
+      "bytes": 900,
+      "sha256": "993ab93e36b257aa3d1585bff757f8a41bf30e198496b2e8c18dbb48e33b2f51",
+      "id": "GA19A-2",
+      "title": "GA1-19A_2 Timer",
+      "file": "GA19A-2.xml",
+      "converted_sha256": "067d53ccdb930d8add37048c369d9578331ad8935ad205d46a39ee71f32f5bba",
+      "word_count": 34
+    },
+    {
+      "member": "HP-67 Games Pac I.pdf",
+      "bytes": 89690,
+      "sha256": "8a426a6a9ad8f9f3c5386a2fbbd1655529bc7507886438b669be392ded0982ed"
+    }
+  ]
+}

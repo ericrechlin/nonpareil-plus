@@ -1,0 +1,114 @@
+PROG
+100
+001: 23
+002: 11
+003: 33 01
+004: 02
+005: 00
+006: 09
+007: 00
+008: 06
+009: 00
+010: 00
+011: 00
+012: 33 05
+013: 34 01
+014: 24
+015: 23
+016: 12
+017: 33 01
+018: 06
+019: 03
+020: 07
+021: 08
+022: 02
+023: 00
+024: 00
+025: 33 05
+026: 34 01
+027: 24
+028: 23
+029: 13
+030: 33 02
+031: 24
+032: 23
+033: 13
+034: 33 03
+035: 24
+036: 23
+037: 14
+038: 33
+039: 61
+040: 02
+041: 33 07
+042: 84
+043: 23
+044: 14
+045: 33
+046: 61
+047: 03
+048: 84
+049: 23
+050: 14
+051: 33 04
+052: 24
+053: 23
+054: 15
+055: 34 01
+056: 32
+057: 09
+058: 34 03
+059: 34 02
+060: 51
+061: 32
+062: 09
+063: 51
+064: 34 05
+065: 34 02
+066: 61
+067: 81
+068: 34 05
+069: 34 03
+070: 61
+071: 81
+072: 31
+073: 09
+074: 33 06
+075: 34 05
+076: 34 07
+077: 61
+078: 71
+079: 84
+080: 34 06
+081: 34 05
+082: 71
+083: 84
+084: 34 06
+085: 34 04
+086: 34 05
+087: 61
+088: 71
+089: 24
+090: 35 01
+091: 35 01
+092: 35 01
+093: 35 01
+094: 35 01
+095: 35 01
+096: 35 01
+097: 35 01
+098: 35 01
+099: 35 01
+100: 35 01
+CARD
+6
+Title: STD-07B - EDM Slope Reduction
+A: <br>DI
+B: 
+C: <br>HT
+D: <br>EL
+E: <br>HDI
+HELP
+1
+Taking into consideration the curvature of the earth, this program reduces slope distance to horizontal distance at the instrument station elevation. The program assumes the slope distance between two points having known elevations was measured using an electronic distance measuring instrument. As options, the program will reduce the slope distance to a horizontal distance at sea level, and to a horizontal distance at any specified elevation. The value used for the radius of the earth is 20,906,000 feet or 6,378,200 meters.
+END

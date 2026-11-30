@@ -1,0 +1,19 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Cardiac/Pulmonary, book pages 37-38 (PDF pages 43-44), examples 1 and 2
+raw: 06 Body Surface Area.txt
+xeq: SIZE
+keys: 012
+xeq: BSA                       => HT=?
+keys: 176 R/S                  => WT=?
+keys: 63.5 R/S                 => B/D?
+keys: D R/S                    => BOIS BSA=1.78
+keys: B                        => BOYD BSA=1.76
+keys: A                        => HT=?
+keys: 60 CHS R/S               => WT=?
+keys: 100 CHS R/S              => B/D?
+keys: B R/S                    => BOYD BSA=1.40
+keys: C                        => CO=0.00?
+keys: 5 R/S                    => CI=3.58
+keys: D                        => BOIS BSA=1.39
+keys: C                        => CO=5.00?
+keys: R/S                      => CI=3.60

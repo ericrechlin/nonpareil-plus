@@ -1,0 +1,14 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Optometry 1, book page 34 (PDF 40), best VA 20/200, needed 20/50, 0.4 m
+raw: 06 Needed Magnification, Add, and Working Distance.txt
+xeq: SIZE
+keys: 005
+xeq: NMAG                      => BEST V. ACTY.?
+keys: 200 R/S                  => DESIRED V.A. ?
+keys: 50 R/S                   => REF. DIST. ?
+keys: .4 R/S                   => MAG=4.00
+keys: R/S                      => WD=0.10
+keys: R/S                      => PWR=10.00
+keys: R/S                      => TEL. MAG. ?
+keys: 2 R/S                    => WD=0.20
+keys: R/S                      => PWR=5.00

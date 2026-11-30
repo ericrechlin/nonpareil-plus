@@ -1,0 +1,116 @@
+PROG
+100
+001: 31
+002: 43
+003: 00
+004: 84
+005: 23
+006: 11
+007: 41
+008: 35
+009: 06
+010: 23
+011: 12
+012: 71
+013: 35
+014: 02
+015: 23
+016: 13
+017: 22
+018: 06
+019: 23
+020: 14
+021: 00
+022: 35 24
+023: 31
+024: 51
+025: 35 08
+026: 35
+027: 06
+028: 33 02
+029: 35 08
+030: 33 03
+031: 35 08
+032: 33 04
+033: 61
+034: 61
+035: 61
+036: 02
+037: 81
+038: 33 05
+039: 41
+040: 41
+041: 34 02
+042: 51
+043: 71
+044: 34 05
+045: 34 03
+046: 51
+047: 71
+048: 34 05
+049: 34 04
+050: 51
+051: 71
+052: 31
+053: 09
+054: 31
+055: 61
+056: 42
+057: 35 01
+058: 32
+059: 51
+060: 01
+061: 23
+062: 06
+063: 71
+064: 33
+065: 61
+066: 01
+067: 35
+068: 06
+069: 84
+070: 34 01
+071: 24
+072: 23
+073: 15
+074: 33 02
+075: 35 08
+076: 33 03
+077: 35 09
+078: 71
+079: 00
+080: 35 24
+081: 31
+082: 51
+083: 34 03
+084: 41
+085: 71
+086: 34 02
+087: 41
+088: 71
+089: 31
+090: 61
+091: 42
+092: 35 01
+093: 61
+094: 35
+095: 06
+096: 31
+097: 09
+098: 32
+099: 51
+100: 24
+CARD
+6
+Title: STD-16A - Areas and Solution of Right Triangles
+A: <br>Circle
+B: <br>Ellipse
+C: <br>Rectangle
+D: <br>Triangle
+E: <br>TriaSide
+HELP
+1
+This program finds:1. The area of a circle given the radius a2. The area of an ellipse given a and b3. The area of a rectangle given a and b4. The area of a triangle given a, b, and c5. The third side of a right triangle given the other two. (If the hypotenuse is one of the known legs it must be entered as a negative value.)The program also keeps a running total of the areas it has computed.
+Areas computed using only positive inputs are added to this total.
+To subtract an area from this total make the last dimension entered negative. Using this feature it is possible to find the area of combinations of circles, ellipses, rectangle and triangles.
+END

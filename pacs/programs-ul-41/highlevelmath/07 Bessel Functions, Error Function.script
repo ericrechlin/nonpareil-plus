@@ -1,0 +1,20 @@
+model: 41cx
+# 326 bytes: too long for the 41CV import, so the 41CX
+source: HP-41 Users' Library Solutions: High-Level Math, book page 50 (PDF page 54), examples 1-5
+raw: 07 Bessel Functions, Error Function.txt
+keys: USER
+xeq: SIZE
+keys: 007
+xeq: INIT
+keys: J                       => N?
+keys: 5 R/S                   => X?
+keys: 9.2 R/S                 => J=-0.1005
+keys: R/S                     => J0=-0.1367
+keys: R/S                     => J1=0.2174
+keys: I                       => N?
+keys: 3 R/S                   => X?
+keys: 4.7 R/S                 => I=7.4195
+keys: E                       => ACCURACY?
+keys: 6 R/S                   => X?
+keys: 4.55 R/S                => ERF=1.000000
+keys: R/S                     => =1.237405E-10   # the display holds the last 12 cells of ERFC=1.237405E-10

@@ -1,0 +1,67 @@
+model: 41cx
+module: 82143a.mod
+source: HP-41 Users' Library Solutions: Time, book pages 63-65 (PDF 67-69), file creation for two accounts over three days
+# 381 bytes: the 41CX (Extended Functions and Time built in); the printer module is plugged for PRA and the printout.
+raw: 06 Logbook.txt
+xeq: SIZE
+keys: 003
+# The clock is set so that the printed date is the book's 03/15/1982 and the elapsed times are reproducible.
+keys: 3.151982
+xeq: SETDATE
+keys: 12
+xeq: SETIME
+xeq: $TIME                                 => N ACCTS?
+keys: 2 R/S                                => N DAYS?
+keys: 3 R/S                                => FL NAME?
+# Typed in ALPHA mode: 0 is the space key, shift P is $, shift <digit> is the digit, shift - is -, shift . is .
+keys: shift P T D E M O R/S                => NAME?
+keys: N I C H O L A S 0 N A B I L R/S      => CODE?
+keys: J O B 0 N O 0 shift 9 shift 7 shift 3 shift 2 shift 1 shift - shift 4 shift . shift 5 R/S => REMARKS?
+keys: B U I L D I N G 0 W R E C K E R S R/S => NAME?
+keys: B E N J A M I N 0 E L I A S R/S      => CODE?
+keys: J O B 0 N O 0 shift 9 shift 7 shift 3 shift 3 shift 0 shift - shift 2 shift . shift 5 R/S => REMARKS?
+keys: P L U M B I N G 0 C O N T R A C T O R S R/S => 0.000000
+# The book's example: set the clock back four hours (T+X), start the clock for NICHOLAS and BEN, advance an hour, stop NICHOLAS.
+# The file name is typed once; with no input the file is the working file. The elapsed times depend on how long the example
+# takes (book: 01:05:00.00 and 03:00:00.0, approximate), so these are the values the emulated clock gives.
+keys: 4
+keys: CHS
+keys: XEQ ALPHA T shift + X ALPHA
+xeq: B                                 => FL NAME?
+keys: shift P T D E M O R/S            => ACCT?
+keys: N I C H O L A S R/S              => START
+xeq: B                                 => FL NAME?
+keys: R/S                              => ACCT?
+keys: B E N R/S                        => START
+keys: 1
+keys: XEQ ALPHA T shift + X ALPHA
+xeq: b                                 => FL NAME?
+keys: R/S                              => ACCT?
+keys: N I C H O L A S R/S              => 01:00:38.03
+keys: <-                               => 1.010564
+xeq: B                                 => FL NAME?
+keys: R/S                              => ACCT?
+keys: N I C H O L A S R/S              => START
+keys: 3
+keys: XEQ ALPHA T shift + X ALPHA
+xeq: b                                 => FL NAME?
+keys: R/S                              => ACCT?
+keys: N I C H O L A S R/S              => 03:00:20.98
+xeq: C                                 => FL NAME?
+keys: R/S                              => ACCT?
+keys: N I C H O L A S R/S              => 4.0344
+# [C] prints the file for NICHOLAS (the printer module is plugged; the printer shows : as #). The first two lines
+# are the [b] outputs above. The book's printout: name, code, remarks, date, time, date, time, ========, total.
+print: 01#00#38.03
+print: 03#00#20.98
+print: NICHOLAS NABIL
+print: JOB NO 97321-4.5
+print: BUILDING WRECKERS
+print: 03/15/1982
+print: 01#00#38
+print: 03/15/1982
+print: 03#00#20
+print: ========
+print: 04#02#03
+# KNOWN DIFFERENCE (tools): the compiler's name table lists INSREC twice (XROM 0,38 and XROM 25,25) and takes the
+# first, which is NONEXISTENT on the calculator; the listing writes XROM 25,25 for INSREC (steps 70, 88, 102, 105).

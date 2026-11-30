@@ -1,0 +1,19 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Mechanical Engineering, book page 12 (PDF page 16), example
+raw: 02 Stress on an Element.txt
+keys: USER
+xeq: SIZE
+keys: 016
+xeq: ROSETTA                   => RECT? Y/N
+keys: Y R/S                    => E?
+keys: 30 EEX 6 R/S             => RATIO?
+keys: .3 R/S                   => EA?
+keys: 90 EEX 6 CHS R/S         => EB?
+keys: 137 EEX 6 CHS R/S        => EC?
+keys: 305 EEX 6 CHS R/S        => E=320.9E-6
+keys: R/S                      => E=74.14E-6
+keys: R/S
+keys: R/S                      => S=11.31E3
+keys: R/S                      => S=5.618E3
+keys: R/S                      => TMAX=2.847E3
+keys: R/S

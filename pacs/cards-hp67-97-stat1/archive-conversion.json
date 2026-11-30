@@ -1,0 +1,330 @@
+{
+  "archive": "stat.zip",
+  "sha256": "6f0ff18599552216d70d03d1ff215c22194fba5836973da77114e082da2277be",
+  "source_url": "https://www.teenix.org/HP-67%20Stat%20Pac%20I.zip",
+  "archive_side_count": 46,
+  "sides": [
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L02a.hpp",
+      "member_sha256": "249d0d38517da6e3fe9b2045b9efe3cbc361fd1eee2b87874d4772e5c4f19b35",
+      "file": "ST-02A.xml",
+      "xml_sha256": "f71591cae9a331f7779309d7df4df0de2bfcf7214a524ebc86d365a6bee3c44e",
+      "source_title": "Factorial, Permutati"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L02b.hpp",
+      "member_sha256": "8fcff844f852914d64beedb48383f77a3344379e4a694bc69d7402373ab309d7",
+      "file": "ST-02A-2.xml",
+      "xml_sha256": "5fdb3f5cbe35e153804ee50d5fa38f4af39b22445306ba1ebcdcc15a1388be6c",
+      "source_title": "Factorial, Permutati"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L10a.hpp",
+      "member_sha256": "122e2d9fda59321f85786fe69922014491763ab6486ecaa72299a92d10896ce5",
+      "file": "ST-10A.xml",
+      "xml_sha256": "5740f746d05c372b94bc5f426c0487a71669f3c1556da5d71461a414f8d51e31",
+      "source_title": "Chi-Square Distribut"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L10b.hpp",
+      "member_sha256": "755a814d36c79a8ec91d34333857bf60bddcf2f2ce28e85ab1d0a9265a0ce2b6",
+      "file": "ST-10A-2.xml",
+      "xml_sha256": "54164077d35df27937db1f79a2633d8ad32bcad87ba55ea7f1a0a0a7feb79899",
+      "source_title": "Chi-Square Distribut"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L11a.hpp",
+      "member_sha256": "7d0723f21bb7517ed81ba114d1c7475b453fb4e960b083adc345552ce936db4a",
+      "file": "ST-11A.xml",
+      "xml_sha256": "cf150caaf78c7affc5b33a196ab620392244e270641374b4c95f9b96bd70cf85",
+      "source_title": "t Distribution"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L11b.hpp",
+      "member_sha256": "6b8bc08168aa448936d2674d45e29d7d26c6c82f2be5fa11573f40946462b402",
+      "file": "ST-11A-2.xml",
+      "xml_sha256": "77c62cbfecd09a487ffaf6e6b29eb0016a5b8a728e3dbee953cdc48fbcfdd2df",
+      "source_title": "t Distribution"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L12a.hpp",
+      "member_sha256": "21bd81af8390f557746831f090869603c66bdb95b3d0910bea92f1d2c723ae49",
+      "file": "ST-12A.xml",
+      "xml_sha256": "a6449e3fb619adcd8767447b12cda3417d3815bf589018a3816434fce86935ca",
+      "source_title": "F Distribution"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L12b.hpp",
+      "member_sha256": "605c428e618449205afd6957471f8f5ca955d912e9e90427ba0b846683ac719c",
+      "file": "ST-12A-2.xml",
+      "xml_sha256": "8fd6f9a98315e9036e2753b9ea675bd2a2189f6f9be1f3efd70e0ca276e01fb4",
+      "source_title": "F Distribution"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L18a.hpp",
+      "member_sha256": "c250211b97c7c4d3065bc45f082124ae976884cc110009eedde179dc8871bd10",
+      "file": "ST-18A.xml",
+      "xml_sha256": "47f7eb7f4631c2bf9f95f8eefe54273a18d19b399328568b4f19c4cd76c72707",
+      "source_title": "Spearman's RankCorre"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L03a.hpp",
+      "member_sha256": "eac6ce495eba2ae3fa4e2266608344ead589fb2383e6cc87de8527b5b41cdab7",
+      "file": "ST-03A.xml",
+      "xml_sha256": "ea2947912acfd8e662916f2cbc3af25898d6546887e865e8fff92821b2463bfd",
+      "source_title": "Moments, Skewness, K"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L03b.hpp",
+      "member_sha256": "0496ac8542278a9df76092d724ccecda48b1b7e59b008f56e70572c06d837f3c",
+      "file": "ST-03A-2.xml",
+      "xml_sha256": "6a6817b904b7572ebd41860a98b50916c854f9db360a8a1e36447c0631c14274",
+      "source_title": "Moments, Skewness, K"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L06a.hpp",
+      "member_sha256": "6d8643b1bd063b94d5a61cb301eff8b65e9b7a9df086129ce8dc288e706c1778",
+      "file": "ST-06A.xml",
+      "xml_sha256": "a59a05a1a27d90ee5214a2f711b4e106515d60207d62d126631ec474894641f2",
+      "source_title": "Variance, One Way"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L06b.hpp",
+      "member_sha256": "2ec73d8356b03836fd22aaf74ab4d2074f63fa1bb220ba9e1f810a8bc7cdbc2f",
+      "file": "ST-06A-2.xml",
+      "xml_sha256": "b8ba7fea068487bd11c580a8355719c2f92f6c5bdee4adc1b4d547f9f650b4f2",
+      "source_title": "Variance, One Way"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L16a.hpp",
+      "member_sha256": "14bef76d2a0f1588cdcf66ba06a215b3e1488a5e387f09315c65e981144055b5",
+      "file": "ST-16A.xml",
+      "xml_sha256": "d1a2bdbaeba0fe213aefdf5de8f53939acd27e6a291020f0dc93f828f0d15ab2",
+      "source_title": "Chi-Square Evaluatio"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L16b.hpp",
+      "member_sha256": "cdb6db1f505b99cb6a52a0a433ef1e7eb11dd0b34a10509d0e44aff815954a26",
+      "file": "ST-16A-2.xml",
+      "xml_sha256": "04c3534e730efbe687cfcd36df9c71d957f5f7eff6e1f9414e013017ecfb6566",
+      "source_title": "Chi-Square Evaluatio"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L01a.hpp",
+      "member_sha256": "c01a6139cc56d952a1eb530ea17b4c9d074a735d07baa56837908f47b5d1cd35",
+      "file": "ST-01A.xml",
+      "xml_sha256": "ccc94919f37dfba35936a4b4bbcf9dc110bdbad16604f4f0594c6ba0ff178129",
+      "source_title": "Basic Stat for 2 Var"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L01b.hpp",
+      "member_sha256": "caa7fe9f001c06bdc302ac7e7755a92731e216a1567f0d33c290fb3ef5bc06ae",
+      "file": "ST-01A-2.xml",
+      "xml_sha256": "ffca7647ab8e55b434240850385c7b8cd83c105d99cb13edcd1e358a3b04c111",
+      "source_title": "Basic Stat for 2 Var"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L17a.hpp",
+      "member_sha256": "54c45ed3bf149871d4c492391dd2276fee221b0c855887c77e9d6c73688cc831",
+      "file": "ST-17A.xml",
+      "xml_sha256": "5759dc8164fa2710e5320024b2a83c8969c16f8f94c330199ee690d28db80b5e",
+      "source_title": "Contingency Table"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L17b.hpp",
+      "member_sha256": "1946a08498d2ef2f724311a5c262bfd6c366b6b11db2c9e67b4f067bf40efaa5",
+      "file": "ST-17A-2.xml",
+      "xml_sha256": "bbb2fcc6c6d671506beda89a0ffd36f1df335abc82f3b442f8eb9a15f1e5f98b",
+      "source_title": "Contingency Table"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L04a.hpp",
+      "member_sha256": "15bc334d9cfd7641ba99dd78c29a70257084b401199a9bb1a2beed7436ccf356",
+      "file": "ST-04A.xml",
+      "xml_sha256": "ac4cbf391bb0be77fcebceaa2e0f6a145381279691f453733fb18e5d20974de9",
+      "source_title": "Random Number Genera"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L04b.hpp",
+      "member_sha256": "dd2909ee6f0b4dbd3fff9896b8eaa62a9ec01033acd3a930c24a73405f0a709b",
+      "file": "ST-04A-2.xml",
+      "xml_sha256": "800f4f2acfc5e086980284044e78cff3508052ad0f8c65f770c4b3c84b50a4cd",
+      "source_title": "Random Number Genera"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L05a.hpp",
+      "member_sha256": "2abf18cab90b7acaa68c380af4ac1c8c690f97cffc83a9ccb3c270e6b964c20c",
+      "file": "ST-05A.xml",
+      "xml_sha256": "fe6b17b53a61ef5812ed3354c65e3b084df0646b71d5c95f4fd26e7e3bd3b0c7",
+      "source_title": "Histogram"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L05b.hpp",
+      "member_sha256": "d9d55751221a65f62f5486e1ee18829428d3f47da38c4b0e1d7b2222688f3333",
+      "file": "ST-05A-2.xml",
+      "xml_sha256": "68bf3a5a423cc6ea1a9f9bb76a61933264feb1517aa9f2dada3328167f07cd66",
+      "source_title": "Histogram"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L15a.hpp",
+      "member_sha256": "51417d523056dc68306ef3ed9ff5bc330cd2114b5506011a5aa70aeddb0d2b71",
+      "file": "ST-15A.xml",
+      "xml_sha256": "d5b6aa7cddd7dcec7ac1e59a00fb5798b3ca7c3fa0ede78d66cd79e4dc520228",
+      "source_title": "t Statistics"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L15b.hpp",
+      "member_sha256": "6528cfeda11d60b5ae250003d58499d5dd0af62d0eb0cea206f92ce0fddb28db",
+      "file": "ST-15A-2.xml",
+      "xml_sha256": "ff710469138e6d59526d4b4f5af24eab3d04204fb3a2bbb3a9003c17e861e7fa",
+      "source_title": "t Statistics"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L21a.hpp",
+      "member_sha256": "367fe64ea214b5ca07f89b8b99c9e08d5ad952856d8a4c89dbc730c41fe5b4d9",
+      "file": "ST-21A.xml",
+      "xml_sha256": "fd0cb4f5827f68af2637fa3e15827a912dd3c94e0d8d7f4ce9da9ad69ef70b77",
+      "source_title": "Server Queues"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L21b.hpp",
+      "member_sha256": "071235566ac282ab84bd5cd802a4cc5789dd32ac94e4fd1b000281e74447dcd0",
+      "file": "ST-21A-2.xml",
+      "xml_sha256": "f9d8b4c2e0777032890b8402037095d79a6eac7b9de8739448bab58853d93977",
+      "source_title": "Server Queues"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L07a.hpp",
+      "member_sha256": "577750a238b78a134bf4d3887798a1937e1e0f90f11ae3fd092d5a418c9223f3",
+      "file": "ST-07A.xml",
+      "xml_sha256": "9176731cf46dfb38c3acdf9d005ca8f1c17ca94e78ed55f4ef74fac51f23a13c",
+      "source_title": "Variance, Two Way"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L07b.hpp",
+      "member_sha256": "43f6df5dbb6d494f981a850641aa7ed83bf33625f8dba3a827db1eca5e6d5fc9",
+      "file": "ST-07A-2.xml",
+      "xml_sha256": "1341cd98f141aa25c0b238704e14166becc3381a45a30adb28ba3163bd74327a",
+      "source_title": "Variance, Two Way"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L08A1a.hpp",
+      "member_sha256": "9eed720f5d815b909957c203eff6774f7e9847f3919a05d39b0b2c17c0ead46a",
+      "file": "ST-08A1.xml",
+      "xml_sha256": "320f499e210404665af681586bd9dd7802b137db694374ed3f957e556e441d60",
+      "source_title": "Covariance, One Way"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L08A1b.hpp",
+      "member_sha256": "e8f61f77f52a836ac5533086eb0ef48d35eb24d759ccb59fba9738dc036f5ab7",
+      "file": "ST-08A1-2.xml",
+      "xml_sha256": "285ea585e5e26a5ba3d91247046eb395929bd740d575803b27755d1b37c9569d",
+      "source_title": "Covariance, One Way"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L08A2a.hpp",
+      "member_sha256": "ce365151f4004e9492926c9df4c5aef4b9501573088535ac8dc15dbd2e33e232",
+      "file": "ST-08A2.xml",
+      "xml_sha256": "905389e5fed147fda2714afe0c13d35e4bfad577715ee6310b8d5842efd4331e",
+      "source_title": "Covariance, One Way"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L09A1a.hpp",
+      "member_sha256": "2031f5046ea0251abcf89d29b25c40fec4517a48756603c0ecb8b1cbbb059800",
+      "file": "ST-09A1.xml",
+      "xml_sha256": "e7091301113728491ec5122f91a229631a2f404f3144374cd2bb4cc9aa81af47",
+      "source_title": "Normal Distribution"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L09A1b.hpp",
+      "member_sha256": "86dcba9765a02174d8dfcff6ccc422b56944005e01c711560f6cf7cbb628d05f",
+      "file": "ST-09A1-2.xml",
+      "xml_sha256": "9712f4962589df73b54aba11ddaa3ed49116911a22c1d2279be13611c7e3d559",
+      "source_title": "Normal Distribution"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L09A2a.hpp",
+      "member_sha256": "1dd8c25f7d142decd6a272191ea3a53690de2aff56c3a649aa604f681f66fe14",
+      "file": "ST-09A2.xml",
+      "xml_sha256": "93b072bb7dd57107272eaeb3b1f317d36d611ed70965553da2f92bb9d8bd79f1",
+      "source_title": "Normal Distribution"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L09A2b.hpp",
+      "member_sha256": "08859ba43181ed9d9310a27cbab2a9f95b29dcfec2917bc51a83ebe18db985b9",
+      "file": "ST-09A2-2.xml",
+      "xml_sha256": "5e5017e6f76b26a7f62ae3571e1b39a7ff5e361773106988aa9c38164538858d",
+      "source_title": "Normal Distribution"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L13a.hpp",
+      "member_sha256": "df2bbbab64dede43d2e1edd9f770a7f711c5d69b0b4a51da5069ca3ee3e21346",
+      "file": "ST-13A.xml",
+      "xml_sha256": "ba6caf3fc80a6a54525701ab6b80fe14e4c8c623bcaccfcacb9ba03f91a0032f",
+      "source_title": "Multiple Linear Regr"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L13b.hpp",
+      "member_sha256": "f6ebabc87440c49ed43c175350b7e4a74ad563182339ecd90be03212362ed42e",
+      "file": "ST-13A-2.xml",
+      "xml_sha256": "4d1fc54dfabb0e2b6249ca1e2fa77ff35d3462dbeaf147e3c688d67f5cbdcd10",
+      "source_title": "Multiple Linear Regr"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L14A1a.hpp",
+      "member_sha256": "e6655b98cf295615ce886c57df76eb50fa89d4056a6bb238000699c9660e20fe",
+      "file": "ST-14A1.xml",
+      "xml_sha256": "1cde775a490a835e57bd172511e1907d47c9db73745f587410d7d4d020d31257",
+      "source_title": "Polynomial Approxima"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L14A1b.hpp",
+      "member_sha256": "442226aafd83346ec4b7b402f0b0b02c267e97711ffdf8b3b4de709c31f7954b",
+      "file": "ST-14A1-2.xml",
+      "xml_sha256": "b8ba05eb17cc202b909eb2b916d567688edbe78d5218cba44cc561e305afbad8",
+      "source_title": "Polynomial Approxima"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L14A2a.hpp",
+      "member_sha256": "5b82c460ed82684fdac1db5783c4dbd19972786bd3a97ff3673618e469d0f9db",
+      "file": "ST-14A2.xml",
+      "xml_sha256": "58c44ef81e4920df9912bf672abad7bfcffb219c5ba1aa9066cd201244a68d63",
+      "source_title": "Polynomial Approxima"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L14A2b.hpp",
+      "member_sha256": "f1f9f1ed40deec1e586d954b92f50c82097ca533b73c93f7d110c4bc743582e7",
+      "file": "ST-14A2-2.xml",
+      "xml_sha256": "7b57dbf539919f7a5f13672bc38044087f6884ccfc4c314f7685decbd9027d1d",
+      "source_title": "Polynomial Approxima"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L19a.hpp",
+      "member_sha256": "52b77f1a926685f02fccb3f57384ddc99e194876b848e8ae7f3f51c758afde07",
+      "file": "ST-19A.xml",
+      "xml_sha256": "7fa08e8cbd0a2eae94a19f03fc14705eeb2bc0e662168011a7a1415798ff7e00",
+      "source_title": "x & R Control Charts"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L19b.hpp",
+      "member_sha256": "76e2cf4f6529c2a59aac3f7ef6d0150f6b9fbdfd9ba8b3d573ba16cb89276d86",
+      "file": "ST-19A-2.xml",
+      "xml_sha256": "54290e3df0e794e5e6abd11118298d50d5e0969f3c4a68bfca1440240001a583",
+      "source_title": "x & R Control Charts"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L20a.hpp",
+      "member_sha256": "11b93978955d596134dfb027a5456b4722c3488c3847273d55dbcf69dcb034fb",
+      "file": "ST-20A.xml",
+      "xml_sha256": "64517f5a2f76cde101411c873cdd051e4b6a34bfe34bb5d7d32fb3e8b1865549",
+      "source_title": "Operating Characteri"
+    },
+    {
+      "member": "HP-67 Stat Pac I/67-Stat L20b.hpp",
+      "member_sha256": "a39e6763bf7047ca92ad393ba392d4cf42f44cf7352174fe5469e2d1af5ab0f0",
+      "file": "ST-20A-2.xml",
+      "xml_sha256": "7cf41adbf3a1bb952bf18161cd45f5987d766ba10ebbc5bcf7be7b7f13311632",
+      "source_title": "Operating Characteri"
+    }
+  ]
+}

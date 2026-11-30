@@ -1,0 +1,18 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Real Estate, book page 44 (PDF page 50), example
+raw: 09 Ellwood Income Valuation for Income Property Appraisal.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 009
+keys: USER
+xeq: ELL                       => LOAN TERM ?
+keys: 19 R/S                   => LOAN INT ?
+keys: 10.2 R/S                 => LOAN PROP. ?
+keys: 80 R/S                   => YRS PROJ. ?
+keys: 5 R/S                    => APP. ?
+keys: 10 CHS R/S               => YIELD ?
+# book prints COEF=0.11; the program text is "COEF." so the calculator shows COEF.=0.11
+keys: 6.3 R/S                  => COEF.=0.11
+keys: A                        => AAI ?
+keys: 10000 R/S                => ALUE=91,042.54

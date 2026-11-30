@@ -1,0 +1,54 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Time, book pages 74-75 (PDF 78-79), five flexibility exercises
+# 538 + 58 bytes: the 41CX (Time module and Extended Functions built in, so no module: line). SIZE = n * 4 + 11 = 31.
+raw: 07a Playback Programmable Timer PB.txt
+raw: 07b Playback Programmable Timer FASTP.txt
+xeq: SIZE
+keys: 031
+keys: XEQ ALPHA P B ALPHA                  => N STEPS?
+keys: 5 R/S                                => MESSAGE?
+keys: B O D Y 0 T W I S T S R/S            => STEP HMS?
+keys: .01 R/S                              => TONE/HMS?
+keys: .001 R/S                             => TONE N?
+keys: 9 R/S                                => MESSAGE?
+keys: F O O T 0 C I R C L E S R/S          => STEP HMS?
+keys: .003 R/S                             => TONE/HMS?
+keys: .001 R/S                             => TONE N?
+keys: 8 R/S                                => MESSAGE?
+keys: R/S                                  => PROGRAM?
+keys: F A S T P R/S                        => STEP HMS?
+keys: .01 R/S                              => MESSAGE?
+keys: C A L F 0 S T R E T C H R/S          => STEP HMS?
+keys: .0045 R/S                            => TONE/HMS?
+keys: .001 R/S                             => TONE N?
+keys: 7 R/S                                => MESSAGE?
+keys: R/S                                  => PROGRAM?
+keys: F A S T P R/S                        => STEP HMS?
+keys: .003 R/S                             => END
+# Recall the series ([C] in USER mode, step number in X). Long lines show their last 12 characters; the time lines
+# show "HMS= 00:01:00" with a blank after = (step 140 `"HMS= "`; the book's example prints HMS=00:01:00).
+# After each tone line the book presses R/S twice; the second display is the tone interval in X (0.0010).
+# KNOWN DIFFERENCE: for step 4 the book shows "TN=0/00:00:10"; the calculator shows TN 7 (the tone number keyed).
+keys: USER
+keys: 1
+keys: C                                    => =BODY TWISTS
+keys: R/S                                  => HMS= 00:01:00
+keys: R/S                                  => TN 9/00:00:10
+keys: R/S                                  => 0.0010
+keys: R/S                                  => FOOT CIRCLES
+keys: R/S                                  => HMS= 00:00:30
+keys: R/S                                  => TN 8/00:00:10
+keys: R/S                                  => 0.0010
+keys: R/S                                  => 3=PRGM, FASTP
+keys: R/S                                  => HMS= 00:01:00
+keys: R/S                                  => 0.0000
+keys: R/S                                  => CALF STRETCH
+keys: R/S                                  => HMS= 00:00:45
+keys: R/S                                  => TN 7/00:00:10
+keys: R/S                                  => 0.0010
+keys: R/S                                  => 5=PRGM, FASTP
+keys: R/S                                  => HMS= 00:00:30
+keys: R/S                                  => 0.0000
+# [E] toggles manual / auto mode; the book: "If AUTO is not seen in the display, try again".
+keys: E                                    => MANUAL
+keys: E                                    => AUTO

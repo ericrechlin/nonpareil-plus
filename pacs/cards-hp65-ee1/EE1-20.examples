@@ -1,0 +1,31 @@
+# EE1 manual printed pp.60-61; inches entered negatively.
+card pacs/cards-hp65-ee1/EE1-20A-1.prog
+keys 24 84 83 53 42 11 83 74 42 12 83 73 42 13 63 82 15 11 74 82 15 12 72 82 15 13 14
+expect 0.00
+card pacs/cards-hp65-ee1/EE1-20A-2.prog
+keys 11
+expect 0.00
+keys 13
+expect 43.
+keys 84
+expect 6479.
+keys 14
+expect 874.
+keys 84
+expect 114.
+keys 15
+expect 7.42
+keys 84
+expect 1.21
+keys 62 82 33 72 13
+expect 40.
+keys 84
+expect 3260.
+keys 14
+expect 220.
+keys 84
+expect 455.
+keys 15
+expect 3.71
+keys 84
+expect 0.61

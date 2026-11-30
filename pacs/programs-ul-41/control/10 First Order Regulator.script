@@ -1,0 +1,30 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Control Systems, book page 63 (PDF page 69), example
+raw: 10 First Order Regulator.txt
+xeq: SIZE
+keys: 005
+# the book shows two decimals; the program sets no format, so the display is in FIX 2
+xeq: FIX
+keys: 2
+keys: XEQ ALPHA R E G 0 shift 1 ALPHA   => a?
+keys: 1 CHS R/S                => b?
+keys: 1 R/S                    => Q?
+keys: 0 R/S                    => R?
+keys: 1 R/S                    => C=0.00
+keys: R/S                      => S=0.00
+keys: R/S                      => a=-1.00
+keys: R/S                      => T=1.00
+keys: XEQ ALPHA R E G 0 shift 1 ALPHA   => a?
+keys: 1 R/S                    => b?
+keys: 1 R/S                    => Q?
+keys: 0 R/S                    => R?
+keys: 1 R/S                    => C=2.00
+keys: R/S                      => S=2.00
+keys: R/S                      => a=-1.00
+keys: R/S                      => T=1.00
+keys: R/S                      => Q?
+keys: 1 R/S                    => R?
+keys: 1 R/S                    => C=2.41
+keys: R/S                      => S=2.41
+keys: R/S                      => a=-1.41
+keys: R/S                      => T=0.71

@@ -1,0 +1,17 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Mechanical Engineering, book page 70 (PDF page 74), example 1
+raw: 10 Constant Acceleration.txt
+xeq: SIZE
+keys: 004
+xeq: CA
+keys: 264 R/S                  => VO,WO?
+keys: 35 ENTER 5280 * 3600 / R/S => T?
+keys: 4 R/S                    => A?
+keys: R/S
+# KNOWN DIFFERENCE: the book prints A=7.733 (FIX 2 could not show three decimals).
+# a = (264 - 35*5280/3600*4)/(0.5*4^2) = 7.333, which the calculator shows as 7.33; the
+# book's following results (X=348.33, 84.33) agree with 7.333, so 7.733 is a printed typo.
+xeq: A                         => A=7.33
+keys: 5 STO 02
+xeq: X
+keys: 264 -                    => 84.33

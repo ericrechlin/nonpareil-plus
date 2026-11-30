@@ -1,0 +1,16 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Geometry, book page 2 (PDF page 8), inclined hole example
+raw: 01 Sine Plate Solutions.txt
+xeq: FIX
+keys: 4
+xeq: SIZE
+keys: 003
+xeq: SINP                      => SINE PLATE
+keys: B                        => R1 ?
+keys: .2 R/S                   => d2 ?
+keys: .4375 R/S                => a?
+keys: 1.63 R/S                 => b?
+keys: .26 R/S                  => THETA=59.7007
+# Known difference: the book shows X=1.0619. Steps 68 (GTO 11) and 78 (XEQ 11) are printed that way, so the
+# program ends after THETA and the second R/S shows the stack's X (59.7007); see the book README.
+keys: R/S                      => 59.7007

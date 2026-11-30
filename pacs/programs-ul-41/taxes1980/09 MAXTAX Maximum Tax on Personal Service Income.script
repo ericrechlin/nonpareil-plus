@@ -1,0 +1,32 @@
+model: 41cx
+raw: 09 MAXTAX Maximum Tax on Personal Service Income.txt
+raw: 11 AM1 Adjusted Itemized Deductions.txt
+raw: 07b SY Federal Tax Rate Schedule Married Joint.txt
+source: HP-41 Users' Library Solutions, Taxes (1980), MAXTAX example (book page 50, PDF page 54) and Form 4726 (PDF page 56)
+# KNOWN DIFFERENCE: the book prints MAX TAX=49,820.20, but Form 4726 line 17 (the maximum tax) and the very next display
+# (LO TAX, the lower of regular and maximum tax) are 49,842.20, which is what the 41 shows: a printed digit error.
+# The book says to load "SX", but the example shows YTAX (married, filing jointly) and status 2, so SY is loaded.
+# The registers F1 and FT leave (taxable income 02, regular tax 03, AGI 06, wages 10, capital gains deduction 48 =
+# the 43,672 subtracted on Form 4726 line 8) are keyed in directly.
+xeq: SIZE
+keys: 049
+xeq: FIX
+keys: 2
+keys: 116809 STO 02
+keys: 52285.76 STO 03
+keys: 135615 STO 06
+keys: 120000 STO 10
+keys: 43672 STO 48
+xeq: MAXTAX                    => MAX TAX
+keys: R/S                      => OTH P S INC?
+keys: 7960 R/S                 => INC=127,960.00
+keys: R/S                      => AGI=135,615.00
+keys: R/S                      => ADJ DEDS=0.00
+keys: R/S                      => TH TAX PREF?
+keys: 52520 R/S                => STATUS?
+keys: 2 R/S                    => YTAX=42,808.05
+keys: R/S                      => YTAX=19,678.00
+keys: R/S                      => YTAX=52,285.76
+keys: R/S                      => TAX=49,842.20
+keys: R/S                      => TAX=49,842.20
+keys: R/S                      => LOAD F2

@@ -1,0 +1,86 @@
+; model: 41cv
+; title: SYS Federal Tax Rate Schedule Married Separate
+; source: HP-41 Users' Library Solutions: 1980 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1980-en.pdf
+
+; SYS - Federal Tax Rate Schedule Y (Married, filing separately), book pages 36-37,40 (PDF pages 40-41,44); listing on book page 40.
+01 LBL "SYS"
+02 LBL "R"
+03 FC? 02
+04 STO 02
+05 50
+06 /
+07 STO 00
+08 CLX
+09 1.422334456  ; printed 1.422334 with 456 wrapped to the next tape line
+10 STO 01
+11 CLX
+12 X<> 00
+13 34
+14 XEQ 01
+15 21
+16 XEQ 01
+17 21
+18 XEQ 01
+19 43
+20 XEQ 01
+21 41
+22 XEQ 01
+23 42
+24 XEQ 01
+25 44
+26 XEQ 01
+27 53
+28 XEQ 01
+29 53
+30 XEQ 01
+31 STO 01
+32 CLX
+33 .655542
+34 X<> 01
+35 106
+36 XEQ 01
+37 142
+38 XEQ 01
+39 256
+40 XEQ 01
+41 238
+42 XEQ 01
+43 530
+44 XEQ 01
+45 530
+46 XEQ 01
+47 GTO 10
+48 LBL 01
+49 -
+50 X<=0?
+51 RTN
+52 10
+53 ST* 01
+54 CLX
+55 RCL 01
+56 FRC
+57 X<> 01
+58 INT
+59 %
+60 ST+ 00
+61 RDN
+62 RTN
+63 LBL 10
+64 X<> 00
+65 50
+66 *
+67 RND
+68 FC?C 07
+69 GTO 06
+70 .5
+71 +
+72 INT
+73 LBL 06
+74 "YSTAX="
+75 ARCL X
+76 AVIEW
+77 FS?C 02
+78 RTN
+79 STO 03
+80 END

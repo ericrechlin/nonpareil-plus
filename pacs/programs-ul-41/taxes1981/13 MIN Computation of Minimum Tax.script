@@ -1,0 +1,17 @@
+model: 41cv
+source: HP-41 Users' Library Solutions, 1981 Taxes, Computation of Minimum Tax (Form 4625), page 91 (PDF page 95), example
+# "TX" and "MIN" loaded; flags 03, 04 and 06 clear. The book prints L7= and L8= both 10,000 and no L9= (the listing has no L9).
+xeq: SIZE
+keys: 053
+raw: 01 TX Income Tax Control Program.txt
+raw: 13 MIN Computation of Minimum Tax.txt
+xeq: FIX
+keys: 0
+keys: 2 STO 08
+keys: 123 STO 27
+xeq: MIN                       => MIN TAX
+keys: R/S                      => OTH PRF: 0.
+keys: 20000 R/S                => FT47=123.
+keys: R/S                      => L7=10,000.
+keys: R/S                      => L8=10,000.
+keys: R/S                      => MIN TX=1,500.

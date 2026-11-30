@@ -1,0 +1,26 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Test Statistics, book page 74 (PDF page 80), example
+raw: 12 Kendalls Coefficient of Concordance.txt
+keys: USER
+xeq: SIZE
+keys: 007
+xeq: KEN                       => K?
+keys: 3 R/S                    => R1,1 ?
+keys: 6 R/S                    => R1,2 ?
+keys: 7 R/S                    => R1,3 ?
+keys: 3 R/S                    => S1=16
+keys: R/S                      => R2,1 ?
+keys: 1 R/S                    => R2,2 ?
+keys: 4 R/S                    => R2,3 ?
+keys: 2 R/S                    => S2=7
+keys: R/S                      => R3,1 ?
+keys: 9 R/S                    => R3,2 ?
+keys: 3 R/S                    => R3,3 ?
+keys: 5 R/S                    => S3=17
+keys: R/S                      => R4,1 ?
+keys: 2 R/S                    => R4,2 ?
+keys: 6 R/S                    => R4,3 ?
+keys: 1 R/S                    => S4=9
+keys: E                        => W=10.00
+keys: R/S                      => CHI SQ=90.00
+keys: R/S                      => dF=3.00

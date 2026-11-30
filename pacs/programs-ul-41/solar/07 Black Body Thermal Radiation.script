@@ -1,0 +1,16 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Solar, book page 66 (PDF page 72), example
+keys: USER
+xeq: SIZE
+keys: 009
+raw: 07 Black Body Thermal Radiation.txt
+xeq: BB                         => UNITS?
+keys: S I R/S                   => TEMP?
+keys: 2400 R/S                  => WAVELENGTH?
+keys: .4 R/S                    => SOLVE
+keys: F                         => WV LNTH 2?
+keys: .7 R/S                    => EbL-L=4.9679
+# KNOWN DIFFERENCE (display only): the book shows EbTOT=188.094; in FIX 4 the 41 shows EbTOT=188.0938 (12 characters: bTOT=188.0938)
+keys: C                         => bTOT=188.0938
+keys: /                         => 0.0264
+keys: 100 *                     => 2.6412

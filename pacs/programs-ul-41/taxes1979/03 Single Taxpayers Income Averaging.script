@@ -1,0 +1,30 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: 1979 Taxes, book pages 14-15 (PDF pages 18-19), examples 1 and 2
+raw: 03 Single Taxpayers Income Averaging.txt
+xeq: SIZE
+keys: 016
+xeq: AVSIN                     => 1975 TI=?
+keys: 5000 R/S                 => 1976 TI=?
+keys: 6000 R/S                 => 1977 TI=?
+keys: 7000 R/S                 => 1978 TI=?
+keys: 8000 R/S                 => 1979 TI=?
+keys: 40000 R/S                => L12=$30,400.00
+keys: R/S                      => L13=$9,120.00
+keys: R/S                      => L14=$30,880.00
+keys: R/S                      => L15=$9,120.00
+keys: R/S                      => L16=$6,176.00
+keys: R/S                      => L17=$15,296.00
+keys: R/S                      => L19=$15,296.00
+keys: R/S                      => L20=$2,693.80
+keys: R/S                      => L21=$2,693.80
+keys: R/S                      => L22=$1,202.20
+keys: R/S                      => L23=$1,491.60
+keys: R/S                      => L24=$5,966.40
+keys: R/S                      => L25=$12,657.00
+keys: R/S                      => L26=$12,657.00
+keys: R/S                      => L28=$8,660.20
+# Example 2: top bracket rate
+xeq: STAX                      => NO EX. ?
+keys: 3 R/S                    => 1979 TI=?
+keys: 20000 R/S                => TAX=30.%
+keys: R/S                      => TAX=$3,197.50

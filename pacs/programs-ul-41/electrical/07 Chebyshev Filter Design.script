@@ -1,0 +1,19 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Electrical Engineering, book page 51 (PDF page 57), low-pass example
+raw: 07 Chebyshev Filter Design.txt
+xeq: SIZE
+keys: 013
+keys: 50 STO 00
+keys: 500 STO 01
+keys: 3 STO 03
+keys: 30 STO 04
+keys: 600 STO 05
+xeq: CHEB                      => TYPE?
+keys: 1 R/S                    => N=7.000E0
+keys: R/S                      => C=22.40E-6
+keys: R/S                      => L=12.29E-3
+keys: R/S                      => C=29.53E-6
+keys: R/S                      => L=12.79E-3
+keys: R/S                      => C=29.53E-6
+keys: R/S                      => L=12.29E-3
+keys: R/S                      => C=22.40E-6

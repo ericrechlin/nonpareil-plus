@@ -1,0 +1,19 @@
+model: 41cx
+# 41cx: the loader imports the RAW before the script runs, and the 41cv default memory holds about 310 bytes of program.
+source: HP-41 Users' Library Solutions: Civil Engineering, book pages 60-61 (PDF pages 64-65), example 1
+raw: 09 Cantilever Beams.txt
+keys: USER
+xeq: SIZE
+keys: 011
+xeq: CANT                      => L?
+keys: 15 R/S                   => E?
+keys: 30 EEX 6 R/S             => I?
+keys: 4.7 R/S                  => a?
+keys: 8 R/S                    => P?
+keys: 100 R/S                  => b?
+keys: 0 R/S                    => W?
+keys: 0 R/S                    => c?
+keys: 0 R/S                    => M?
+keys: 0 R/S                    => X?
+keys: 12 R/S
+keys: A                        => Y=-211.8E-6

@@ -1,0 +1,24 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Chemistry, book pages 68-69 (PDF pages 72-73), monoclinic crystal, three atoms
+# Model 41cx: the program (428 bytes) does not fit the emulated 41cv's free program memory (tool limit).
+# Each X, Y, Z line is shown with PSE and goes by; the checks read the prompt that follows it.
+raw: 08 Crystallographic to Cartesian Coordinate Transformations.txt
+xeq: SIZE
+keys: 026
+xeq: XTAL                      => a=?
+keys: 11.716 R/S               => b=?
+keys: 8.102 R/S                => c=?
+keys: 11.166 R/S               => A=?
+keys: 90 R/S                   => B=?
+keys: 106.14 R/S               => C=?
+keys: 90 R/S                   => a1=?
+keys: .585 R/S                 => b1=?
+keys: .41 R/S                  => c1=?
+keys: .189 R/S                 => a2=?
+keys: .508 R/S                 => b2=?
+keys: .259 R/S                 => c2=?
+keys: .17 R/S                  => a3=?
+keys: .43 R/S                  => b3=?
+keys: .249 R/S                 => c3=?
+keys: .034 R/S                 => Z3=0.365
+keys: ENTER shift D            => D23=1.541

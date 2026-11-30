@@ -1,0 +1,92 @@
+; model: 41cv
+; title: Mean and Confidence Interval
+; source: HP-41 Users' Library Solutions: Applied Statistics I
+
+; HP-41C Users' Library Solutions: Applied Statistics I, STAT.01 (INT. CONF.), book page 11
+01 LBL "INTCONF"
+02 CLRG
+03 CF 00
+04 RTN
+05 LBL C
+06 STOP
+07 STO 00
+08 ADV
+09 SF 00
+10 LBL A
+11 LBL 01
+12 STOP
+13 ΣREG 14
+14 Σ+
+15 GTO 01
+16 LBL B
+17 MEAN
+18 "MOY."
+19 XEQ 11
+20 STO 01
+21 SDEV
+22 FS? 00
+23 RCL 00
+24 "D.S."
+25 XEQ 11
+26 RCL 19
+27 SQRT
+28 /
+29 STO 02
+30 "E.S."
+31 XEQ 11
+32 RCL 19
+33 1
+34 -
+35 STO 03
+36 "D.L."
+37 XEQ 11
+38 ADV
+39 2.3777
+40 RCL 03
+41 /
+42 E↑X
+43 .96
+44 +
+45 FS? 00
+46 1.96
+47 "P=0,95"
+48 AVIEW
+49 XEQ 02
+50 4.65
+51 RCL 03
+52 /
+53 E↑X
+54 1.576
+55 +
+56 FS? 00
+57 2.576
+58 "P=0,99"
+59 AVIEW
+60 XEQ 02
+61 RTN
+62 LBL 02
+63 RCL 02
+64 *
+65 STO 04
+66 RCL 01
+67 -
+68 CHS
+69 "L.I."
+70 XEQ 11
+71 LASTX
+72 RCL 04
+73 +
+74 "L.S."
+75 XEQ 11
+76 ADV
+77 RTN
+78 LBL 11
+79 "⊢="
+80 ARCL X
+81 AVIEW
+82 RTN
+83 LBL E
+84 STOP
+85 Σ-
+86 GTO 01
+87 .END.

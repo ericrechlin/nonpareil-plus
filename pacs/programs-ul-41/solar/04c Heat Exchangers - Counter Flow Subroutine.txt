@@ -1,0 +1,64 @@
+; model: 41cx
+; title: Heat Exchangers - Counter Flow Subroutine
+; source: HP-41 Users' Library Solutions: Solar Engineering
+; source: https://literature.hpcalc.org/community/hp41-ul-solar-en.pdf
+
+; no END is printed after the last RTN; the compiler adds one
+001 LBL "ACON"
+002 RCL 10
+003 1/X
+004 -
+005 1
+006 LASTX
+007 -
+008 /
+009 LN
+010 1
+011 RCL 09
+012 -
+013 X=0?
+014 GTO 10
+015 /
+016 RCL 07
+017 *
+018 RTN
+019 LBL 10
+020 RCL 10
+021 1
+022 RCL 10
+023 -
+024 /
+025 RCL 07
+026 *
+027 RTN
+028 LBL "ECON"
+029 1
+030 -
+031 RCL 11
+032 RCL 07
+033 /
+034 *
+035 E↑X
+036 1
+037 X<>Y
+038 -
+039 LASTX
+040 RCL 09
+041 *
+042 1
+043 X<>Y
+044 -
+045 X=0?
+046 GTO 11
+047 /
+048 RTN
+049 LBL 11
+050 RCL 11
+051 RCL 07
+052 /
+053 ENTER↑
+054 ENTER↑
+055 1
+056 +
+057 /
+058 RTN

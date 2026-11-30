@@ -1,0 +1,41 @@
+model: 41cx
+raw: 02 TX Income Tax Control Program.txt
+raw: 10 AMINTX Alternative Minimum Tax and Minimum Tax.txt
+raw: 11 AM1 Adjusted Itemized Deductions.txt
+source: HP-41 Users' Library Solutions, Taxes (1980), AMINTX example (book pages 56-57, PDF pages 60-61) and Form 6251 / Form 4625 (PDF pages 63-64)
+# AMINTX shows its results with TX's output routine "Y", so TX is loaded (the book says so too).
+# The registers the earlier FT, SA and SD runs leave are keyed in directly: regular tax 03 = 123, AGI 06, exemptions 09,
+# excess itemized deductions 21, taxes 30-33, casualty 38, zero bracket 40, medical 41, capital gains deduction 48.
+xeq: SIZE
+keys: 050
+xeq: FIX
+keys: 2
+keys: 123 STO 03
+keys: 80000 STO 06
+keys: 7 STO 09
+keys: 68700 STO 21
+keys: 15000 STO 30
+keys: 2000 STO 31
+keys: 1000 STO 32
+keys: 500 STO 33
+keys: 800 STO 38
+keys: 3400 STO 40
+keys: 700 STO 41
+keys: 90000 STO 48
+xeq: AMINTX                    => ALT MIN TAX
+keys: R/S                      => AGI=80,000.00
+keys: R/S                      => DEDS=68,700.00
+keys: R/S                      => BRKT=3,400.00
+keys: R/S                      => XEMPS=7,000.00
+keys: R/S                      => DEDS=16,100.00
+keys: R/S                      => DED=90,000.00
+keys: R/S                      => TI=107,000.00
+keys: R/S                      => SEP? KEY 1/2
+keys: 1 R/S                    => TAX=13,750.00
+keys: R/S                      => OT TAX PREF?
+keys: 126100 R/S               => N TAX=1,500.00
+keys: R/S                      => TAX=12,127.00
+# KNOWN DIFFERENCE: the book prints LOAD F4 here, but that prompt appears only when AMINTX was called from F1 (flag 06 set,
+# step 113). Run on its own, as in this example, the program reaches STOP (step 115) and leaves the alternative minimum tax
+# in X, 12,127.00.
+keys: R/S                      => 12,127.00

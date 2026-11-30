@@ -1,0 +1,46 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Solar, book pages 99-100 (PDF pages 105-106), sample problems, no printer
+xeq: SIZE
+keys: 031
+# the leading ./ keeps the ROM-listing check on the printer script (it needs the module for PRA)
+raw: ./11 Energy Cash Flow.txt
+xeq: ECF                        => NO. YEARS?
+keys: 5 R/S                     => START YEAR?
+keys: 1983 R/S                  => LOAN TERM?
+keys: 15 R/S                    => LOAN %?
+keys: 18 R/S                    => LOAN AMT?
+keys: 3500 R/S                  => E BEFORE?
+keys: 2800 R/S                  => E AFTER?
+keys: 1800 R/S                  => E $/UNIT?
+keys: .5 R/S                    => % E INF?
+keys: 20 R/S                    => % G INF?
+keys: 8 R/S                     => % M INF?
+keys: 8 R/S                     => M BEFORE?
+keys: 50 R/S                    => M AFTER?
+keys: 100 R/S                   => E % CH=-35.71
+keys: R/S                       => MO PMT=56.36
+keys: R/S                       => AN PMT=676.32
+keys: R/S                       => 83 1,606. 1,606.
+keys: R/S                       => 1,726. 1,726.
+keys: R/S                       => 84 1,778. 3,384.
+keys: R/S                       => 1,791. 3,517.
+keys: R/S                       => 85 1,970. 5,354.
+keys: R/S                       => Y 1,871. 5,389.
+keys: R/S                       => 86 2,184. 7,538.
+keys: R/S                       => ? 1,969. 7,357.
+keys: R/S                       => 87 2,421. 9,959.
+keys: R/S                       => ? 2,084. 9,442.
+# Part II: a 14% loan and annual maintenance of 250 (USER mode: B, shifted E, I, J)
+keys: USER
+keys: 14 B                       => LOAN %: 14.00
+keys: 250 shift E                => AFTER: 250.00
+keys: I                          => NO. YEARS?
+keys: 10 R/S                     => START YEAR?
+keys: J                          => E % CH=-35.71
+keys: R/S                        => MO PMT=46.61
+keys: R/S                        => AN PMT=559.32
+keys: R/S                        => 83 1,606. 1,606.
+keys: R/S                        => 1,768. 1,768.
+keys: R/S                        => 84 1,778. 3,384.
+keys: R/S                        => 1,841. 3,609.
+keys: R/S                        => 85 1,970. 5,354.

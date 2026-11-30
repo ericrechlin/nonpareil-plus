@@ -1,0 +1,85 @@
+; model: 41cv
+; title: Acuity Demand from Letter Size and Working Distance
+; source: HP-41 Users' Library Solutions: Optometry I (General)
+; source: https://literature.hpcalc.org/community/hp41-ul-optometry1-en.pdf
+
+; HP-41 Users' Library Solutions: Optometry 1, program 4 Acuity Demand from Letter Size and Working Distance (book pages 23-26, listing PDF 31)
+01 LBL "VISION"
+02 LBL 02
+03 "LTR SIZE-MM"
+04 PROMPT
+05 1 E3
+06 /
+07 STO 00
+08 "WRK DIST-M"
+09 PROMPT
+10 STO 01
+11 ADV
+12 RCL 00
+13 RCL 01
+14 /
+15 R-D
+16 60
+17 *
+18 5
+19 /
+20 1/X
+21 FIX 2
+22 CLA
+23 ARCL X
+24 "⊢ DEC. N."
+25 AVIEW
+26 STOP
+27 STO 02
+28 20
+29 ENTER↑
+30 RCL 02
+31 /
+32 STO 03
+33 20
+34 XEQ 01
+35 RCL 03
+36 XEQ 01
+37 .4
+38 RCL 02
+39 /
+40 FIX 2
+41 CLA
+42 ARCL X
+43 "⊢ M. NOT."
+44 AVIEW
+45 STOP
+46 RCL 00
+47 .0254
+48 /
+49 103
+50 1/X
+51 /
+52 FIX 0
+53 CLA
+54 ARCL X
+55 "⊢ PT. SML."
+56 AVIEW
+57 STOP
+58 RCL 00
+59 .0254
+60 /
+61 150
+62 1/X
+63 /
+64 CLA
+65 ARCL X
+66 "⊢ PT. LRG."
+67 AVIEW
+68 ADV
+69 STOP
+70 GTO 02
+71 LBL 01
+72 FIX 0
+73 CLA
+74 ARCL X
+75 "⊢ S. ACTY"
+76 AVIEW
+77 STOP
+78 RTN
+79 .END.

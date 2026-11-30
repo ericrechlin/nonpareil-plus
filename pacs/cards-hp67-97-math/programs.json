@@ -1,0 +1,312 @@
+{
+  "pac": "HP-67/97 Math I",
+  "program_count": 19,
+  "verified_program_count": 19,
+  "verified_side_count": 39,
+  "remaining_programs": [],
+  "programs": [
+    {
+      "number": 1,
+      "id": "MA01A",
+      "title": "Factors and Primes",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        9,
+        10
+      ],
+      "card_files": [
+        "MA-01A.xml",
+        "MA-01A-2.xml"
+      ],
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "ROM-SST-display"
+    },
+    {
+      "number": 2,
+      "id": "MA02A",
+      "title": "GCD, LCM, Dec2Frac",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        15,
+        16
+      ],
+      "card_files": [
+        "MA-02A.xml",
+        "MA-02A-2.xml"
+      ],
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "primary-manual PDF108\u2013109"
+    },
+    {
+      "number": 3,
+      "id": "MA03A",
+      "title": "Base Conversions",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        20
+      ],
+      "card_files": [
+        "MA-03A.xml",
+        "MA-03A-2.xml"
+      ],
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "ROM-SST-display"
+    },
+    {
+      "number": 4,
+      "id": "MA04A",
+      "title": "Optimal Scale, Plot",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        26
+      ],
+      "card_files": [
+        "MA-04A.xml",
+        "MA-04A-2.xml"
+      ],
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "ROM-SST-display"
+    },
+    {
+      "number": 5,
+      "id": "MA05A",
+      "title": "Complex Operations",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        31,
+        32
+      ],
+      "card_files": [
+        "MA-05A.xml",
+        "MA-05A-2.xml"
+      ],
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "ROM-SST-display"
+    },
+    {
+      "number": 6,
+      "id": "MA06A",
+      "title": "Polynomial Solutions",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        36,
+        37
+      ],
+      "card_files": [
+        "MA-06A.xml",
+        "MA-06A-2.xml"
+      ],
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "ROM-SST-display"
+    },
+    {
+      "number": 7,
+      "id": "MA07A",
+      "title": "4x4 Matrix Setup and Solutions",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        43,
+        44,
+        45
+      ],
+      "card_files": [
+        "MA-07A.xml",
+        "MA-07A-2.xml",
+        "MA-07A-3.xml",
+        "MA-07A-4.xml"
+      ],
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "ROM-SST-display, Matrix Setup only",
+      "stamp_coverage": "Matrix Setup only; Solutions covered by direct four-side source workflow on both models"
+    },
+    {
+      "number": 8,
+      "id": "MA08A",
+      "title": "Solution to f(x)",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        47,
+        48
+      ],
+      "card_files": [
+        "MA-08A.xml",
+        "MA-08A-2.xml"
+      ],
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "ROM-SST-display"
+    },
+    {
+      "number": 9,
+      "id": "MA09A",
+      "title": "Numerical Integratio",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        53
+      ],
+      "card_files": [
+        "MA-09A.xml"
+      ],
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "ROM-SST-display"
+    },
+    {
+      "number": 10,
+      "id": "MA10A",
+      "title": "Gaussian Quadrature",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        55,
+        56
+      ],
+      "card_files": [
+        "MA-10A.xml",
+        "MA-10A-2.xml"
+      ],
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "ROM-SST-display"
+    },
+    {
+      "number": 11,
+      "id": "MA11A",
+      "title": "Differential Equatio",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        60,
+        61
+      ],
+      "card_files": [
+        "MA-11A.xml",
+        "MA-11A-2.xml"
+      ],
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "ROM-SST-display"
+    },
+    {
+      "number": 12,
+      "id": "MA12A",
+      "title": "Interpolations",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        65
+      ],
+      "card_files": [
+        "MA-12A.xml",
+        "MA-12A-2.xml"
+      ],
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "ROM-SST-display"
+    },
+    {
+      "number": 13,
+      "id": "MA13A",
+      "title": "Coord. Transforms",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        70,
+        71
+      ],
+      "card_files": [
+        "MA-13A.xml",
+        "MA-13A-2.xml"
+      ],
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "ROM-SST-display"
+    },
+    {
+      "number": 14,
+      "id": "MA14A",
+      "title": "Intersections",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        77,
+        78
+      ],
+      "card_files": [
+        "MA-14A.xml",
+        "MA-14A-2.xml"
+      ],
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "ROM-SST-display"
+    },
+    {
+      "number": 15,
+      "id": "MA15A",
+      "title": "Circles",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        85,
+        86,
+        87
+      ],
+      "card_files": [
+        "MA-15A.xml",
+        "MA-15A-2.xml"
+      ],
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "ROM-SST-display"
+    },
+    {
+      "number": 16,
+      "id": "MA16A",
+      "title": "Spherical Triangles",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        91,
+        92,
+        93
+      ],
+      "card_files": [
+        "MA-16A.xml",
+        "MA-16A-2.xml"
+      ],
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "ROM-SST-display"
+    },
+    {
+      "number": 17,
+      "id": "MA17A",
+      "title": "Gamma Function",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        95
+      ],
+      "card_files": [
+        "MA-17A.xml",
+        "MA-17A-2.xml"
+      ],
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "ROM-SST-display"
+    },
+    {
+      "number": 18,
+      "id": "MA18A",
+      "title": "Bessel Functions",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        99,
+        100
+      ],
+      "card_files": [
+        "MA-18A.xml",
+        "MA-18A-2.xml"
+      ],
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "ROM-SST-display"
+    },
+    {
+      "number": 19,
+      "id": "MA19A",
+      "title": "Hyperbolics",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        104
+      ],
+      "card_files": [
+        "MA-19A.xml",
+        "MA-19A-2.xml"
+      ],
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "ROM-SST-display"
+    }
+  ]
+}

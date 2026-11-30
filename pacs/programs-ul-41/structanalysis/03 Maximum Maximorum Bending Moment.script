@@ -1,0 +1,46 @@
+model: 41cx
+module: 82143a.mod
+source: HP-41 Users' Library Solutions: Structural Analysis, book pages 31-32 (PDF pages 35-36), examples 1 and 2 (flag 01 clear: no extended output)
+raw: 03 Maximum Maximorum Bending Moment.txt
+xeq: SIZE
+keys: 030
+keys: USER
+# example 1: span 12, step 0.2, q = 6, psi = 1.5, four loads of 170 (the book keys XEQ M, B after d)
+xeq: M                         => L?
+keys: 12 R/S                   => INC?
+keys: .2 R/S                   => UL?
+keys: 6 R/S                    => d?
+keys: 1.5 R/S                  => N?
+keys: 4 R/S                    => a?
+keys: 3 R/S                    => P?
+keys: 170 R/S                  => a?
+keys: 4.4 R/S                  => P?
+keys: 170 R/S                  => a?
+keys: 1.5 R/S                  => P?
+keys: 170 R/S                  => a?
+keys: 4.4 R/S                  => P?
+keys: 170 R/S                  => D?
+# D? asks for the data card; with no card reader R/S continues
+keys: R/S
+wait: 300
+keys:                          => MM=1,674.92
+# example 2: span 24, step 1, q = 50, five loads (tape: aM=0.00 XM=14.63 MM=10.522,27)
+xeq: M                         => L?
+keys: 24 R/S                   => INC?
+keys: 1 R/S                    => UL?
+keys: 50 R/S                   => d?
+keys: 1.5 R/S                  => N?
+keys: 5 R/S                    => a?
+keys: 8 R/S                    => P?
+keys: 200 R/S                  => a?
+keys: 3 R/S                    => P?
+keys: 250 R/S                  => a?
+keys: 6 R/S                    => P?
+keys: 300 R/S                  => a?
+keys: 6 R/S                    => P?
+keys: 350 R/S                  => a?
+keys: 3 R/S                    => P?
+keys: 400 R/S                  => D?
+keys: R/S
+wait: 300
+keys:                          => MM=10,522.27

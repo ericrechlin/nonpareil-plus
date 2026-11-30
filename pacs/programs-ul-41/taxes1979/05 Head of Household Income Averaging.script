@@ -1,0 +1,30 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: 1979 Taxes, book pages 30-31 (PDF pages 34-35), examples 1 and 2
+raw: 05 Head of Household Income Averaging.txt
+xeq: SIZE
+keys: 016
+xeq: AVHH                      => 1975 TI=?
+keys: 5000 R/S                 => 1976 TI=?
+keys: 6000 R/S                 => 1977 TI=?
+keys: 7000 R/S                 => 1978 TI=?
+keys: 8000 R/S                 => 1979 TI=?
+keys: 40000 R/S                => L12=$30,400.00
+keys: R/S                      => L13=$9,120.00
+keys: R/S                      => L14=$30,880.00
+keys: R/S                      => L15=$9,120.00
+keys: R/S                      => L16=$6,176.00
+keys: R/S                      => L17=$15,296.00
+keys: R/S                      => L19=$15,296.00
+keys: R/S                      => L20=$2,552.96
+keys: R/S                      => L21=$2,552.96
+keys: R/S                      => L22=$1,118.40
+keys: R/S                      => L23=$1,434.56
+keys: R/S                      => L24=$5,738.24
+keys: R/S                      => L25=$11,799.00
+keys: R/S                      => L26=$11,799.00
+keys: R/S                      => L28=$8,291.20
+# Example 2: top bracket rate
+xeq: HHTAX                     => NO EX. ?
+keys: 8 R/S                    => 1979 TI=?
+keys: 20000 R/S                => TAX=24%
+keys: R/S                      => TAX=$1,750.00

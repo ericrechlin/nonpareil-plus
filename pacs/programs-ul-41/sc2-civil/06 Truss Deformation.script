@@ -1,0 +1,120 @@
+model: 41cx
+xeq: SIZE
+keys: 060
+raw: 06 Truss Deformation.txt
+# Book pages 5-10 of the example (PDF pages 149-154): the truss of 42 bars, E = 206000 N/mm2; superior polygon with its fictitious loads FP,
+# the two inclined bars (LBL S), the inferior polygon, and the strains (LBL T). The angle sign shows as ? on the display; FIX 0 puts a point after the numbers.
+xeq: ELTRUSS                   => E
+keys: 206000 R/S               => ? 1.
+keys: 31 R/S                   => ? 2.
+keys: 88 R/S                   => ? 3.
+keys: 61 R/S                   => ? 4.
+keys: 89 R/S                   => ? 5.
+keys: 30 R/S                   => ? 6.
+keys: 60 R/S                   => ? 7.
+keys: 90 R/S                   => ? 8.
+keys: 0 R/S                    => S30.
+keys: 53.22 CHS R/S            => S31.
+keys: 45.62 R/S                => S32.
+keys: 10.76 R/S                => S33.
+keys: 18.82 CHS R/S            => S34.
+keys: 50.84 CHS R/S            => S35.
+keys: 67.13 R/S                => S36.
+keys: EEX CHS 2 0 R/S          => S37.
+keys: 67.13 R/S                => S38.
+keys: 5.18 CHS R/S             => S39.
+keys: 13.25 R/S                => S40.
+keys: 62.65 CHS R/S            => S41.
+keys: 55.90 R/S                => S42.
+keys: 65.22 CHS R/S            => S43.
+keys: 0 R/S                    => OINT? Y OR N
+keys: Y R/S                    => R? RS 1.
+keys: 2 ENTER 31 R/S           => R? RS 2.
+keys: 1 ENTER 32 R/S           => R? RS 3.
+keys: 3 ENTER 30 R/S           => R? RS 1.
+keys: 3 ENTER 33 R/S           => R? RS 2.
+keys: 4 ENTER 34 R/S           => R? RS 3.
+keys: 5 ENTER 32 R/S           => R? RS 1.
+keys: 0 R/S                    => FP1.=0.001159
+keys: R/S                      => R? RS 1.
+keys: 5 ENTER 32 R/S           => R? RS 2.
+keys: 3 ENTER 33 R/S           => R? RS 3.
+keys: 4 ENTER 34 R/S           => R? RS 1.
+keys: 6 ENTER 35 R/S           => R? RS 2.
+keys: 5 ENTER 36 R/S           => R? RS 3.
+keys: 7 ENTER 33 R/S           => R? RS 1.
+keys: 6 ENTER 37 R/S           => R? RS 2.
+keys: 7 ENTER 38 R/S           => R? RS 3.
+keys: 5 ENTER 36 R/S           => R? RS 1.
+keys: 5 ENTER 39 R/S           => R? RS 2.
+keys: 4 ENTER 40 R/S           => R? RS 3.
+keys: 3 ENTER 38 R/S           => R? RS 1.
+keys: 0 R/S                    => FP2.=0.001705
+keys: R/S                      => R? RS 1.
+keys: 3 ENTER 38 R/S           => R? RS 2.
+keys: 5 ENTER 39 R/S           => R? RS 3.
+keys: 4 ENTER 40 R/S           => R? RS 1.
+keys: 2 ENTER 41 R/S           => R? RS 2.
+keys: 3 ENTER 42 R/S           => R? RS 3.
+keys: 1 ENTER 39 R/S           => R? RS 1.
+keys: 0 R/S                    => FP3.=0.001575
+# the inclined bars: XEQ S with the stress and the angle about X of the bar (book page 8)
+xeq: S                         => S
+keys: RCL 30                   => -53.220000
+keys: R/S                      => ? ABOUT X
+keys: RCL 01                   => 31.000000
+keys: R/S                      => FP=1.5523E-4
+xeq: S                         => S
+keys: RCL 42                   => -6.5220 01
+keys: R/S                      => ? ABOUT X
+keys: 180 RCL 01 -             => 1.4900 02
+keys: R/S                      => FP=-1.9023E-4
+# back to the inferior polygon: XEQ 04 asks ABOVE JOINT?, answer N
+keys: XEQ 0 4                  => OINT? Y OR N
+keys: N R/S                    => R? RS 1.
+keys: 3 ENTER 30 R/S           => R? RS 2.
+keys: 2 ENTER 31 R/S           => R? RS 3.
+keys: 1 ENTER 32 R/S           => R? RS 1.
+keys: 4 ENTER 34 R/S           => R? RS 2.
+keys: 5 ENTER 32 R/S           => R? RS 3.
+keys: 3 ENTER 33 R/S           => R? RS 1.
+keys: 5 ENTER 36 R/S           => R? RS 2.
+keys: 7 ENTER 33 R/S           => R? RS 3.
+keys: 6 ENTER 35 R/S           => R? RS 1.
+keys: 0 R/S                    => FP1.=0.001192
+keys: R/S                      => R? RS 1.
+keys: 7 ENTER 33 R/S           => R? RS 2.
+keys: 6 ENTER 35 R/S           => R? RS 3.
+keys: 5 ENTER 36 R/S           => R? RS 1.
+keys: 7 ENTER 38 R/S           => R? RS 2.
+keys: 5 ENTER 36 R/S           => R? RS 3.
+keys: 6 ENTER 37 R/S           => R? RS 1.
+keys: 0 R/S                    => FP2.=0.001398
+keys: R/S                      => R? RS 1.
+keys: 5 ENTER 36 R/S           => R? RS 2.
+keys: 6 ENTER 37 R/S           => R? RS 3.
+keys: 7 ENTER 38 R/S           => R? RS 1.
+keys: 4 ENTER 40 R/S           => R? RS 2.
+keys: 3 ENTER 38 R/S           => R? RS 3.
+keys: 5 ENTER 39 R/S           => R? RS 1.
+keys: 3 ENTER 42 R/S           => R? RS 2.
+keys: 1 ENTER 39 R/S           => R? RS 3.
+keys: 2 ENTER 41 R/S           => R? RS 1.
+keys: 0 R/S                    => FP3.=0.001665
+# the strains (LBL T): superior polygon, then inferior polygon
+xeq: T                         => L TOTAL
+keys: 13500 R/S                => X FP 1.
+keys: 2738 ENTER .001314 R/S   => X FP 2.
+keys: 6750 ENTER .001705 R/S   => X FP 3.
+keys: 10762 ENTER .001765 R/S  => X FP 4.
+keys: 0 R/S                    => ST 1.=6.18232
+keys: R/S                      => ST 2.=9.96953
+keys: R/S                      => ST 3.=6.91627
+xeq: T                         => L TOTAL
+keys: 13500 R/S                => X FP 1.
+keys: 3900 ENTER .001192 R/S   => X FP 2.
+keys: 6750 ENTER .001398 R/S   => X FP 3.
+keys: 9600 ENTER .001665 R/S   => X FP 4.
+keys: 0 R/S                    => ST 1.=7.90781
+keys: R/S                      => ST 2.=10.28940
+keys: R/S                      => ST 3.=8.68669

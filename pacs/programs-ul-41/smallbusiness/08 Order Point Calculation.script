@@ -1,0 +1,13 @@
+model: 41cv
+raw: 08 Order Point Calculation.txt
+source: HP-41 Users' Library Solutions, Small Business, Order Point Calculation, page 47 (PDF page 53), example
+xeq: SIZE
+keys: 005
+xeq: FIX
+keys: 2
+xeq: ORDPT                     => MAD,LT ?
+keys: 1.47 R/S                 => ORD. QTY. ?
+keys: 5.60 R/S                 => CURRENT USE?
+keys: 5 R/S                    => MAD=1.38
+keys: R/S                      => ORD. QTY.=5.54
+keys: R/S                      => ORD. PT.=6.92

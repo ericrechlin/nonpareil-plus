@@ -1,0 +1,25 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Home Construction Estimating, book page 1 (PDF page 7), example
+raw: 01 Concrete Volume.txt
+xeq: FIX
+keys: 2
+keys: USER
+xeq: SIZE
+keys: 004
+xeq: CONC                      => W?
+keys: .20 R/S                  => D?
+keys: .15 R/S                  => L?
+keys: 78.06 R/S                => CU. YDS.=6.06
+keys: A                        => W?
+keys: .20 R/S                  => D?
+keys: .15 R/S                  => L?
+keys: 54.06 R/S
+keys: A                        => W?
+keys: .20 R/S                  => D?
+keys: .09 R/S                  => L?
+keys: 64 R/S
+keys: A                        => W?
+keys: 2 R/S                    => D?
+keys: 1 R/S                    => L?
+keys: 39.03 R/S                => CU. YDS.=2.91
+keys: R/S                      => TOTAL=16.13

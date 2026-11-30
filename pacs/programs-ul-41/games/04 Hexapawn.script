@@ -1,0 +1,15 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Games, book page 25 (PDF page 29), examples 1 and 2
+# The display prints "to" in lower case in the book; the 41 shows TO.
+raw: 04 Hexapawn.txt
+xeq: SIZE
+keys: 014
+xeq: MACHINE                   => SEED?
+keys: .1111111111 R/S          => 8 TO 5
+keys: 1.5 R/S                  => 7 TO 4
+keys: E                        => AAAIIII...
+keys: 5.8 R/S                  => YOU WIN
+keys: A                        => 8 TO 5
+keys: 1.5 R/S                  => 7 TO 5
+keys: 3.5 R/S                  => 9 TO 5
+keys: 0 R/S                    => I WIN

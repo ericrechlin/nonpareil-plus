@@ -1,0 +1,38 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Structural Design, MWALL, book page 57 (PDF page 63), sample problem (masonry shear wall, wall no. 1)
+module: 82143a.mod
+# FIX 2 and SIZE 017 as the book's status says; the 387-byte program does not import on the 41CV. The printer is attached (82143A module),
+# so the outputs are printed and the program does not stop between them (the book: "if printer is in use, you need not perform this keystroke").
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 017
+raw: 06 MWALL.txt
+xeq: MWALL                     => WALL NO.
+keys: 1 R/S                    => T=
+keys: 9.63 R/S                 => L=
+keys: 8 R/S                    => d1=
+keys: 8 R/S                    => H=
+keys: 14 R/S                   => P=
+keys: 134 R/S                  => M=
+keys: 700 R/S                  => FM=
+keys: 3000 R/S                 => N=
+keys: 10 R/S                   => INPUT NEW F?
+keys: N R/S                    => NEW PRGM?
+keys: N R/S                    => 0.00
+print: (graphics)
+print: NO.1.
+print: T=9.63
+print: L=8.00
+print: d1=8.00
+print: H=14.00
+print: P=134.00
+print: M=700.00
+print: FM=3#000.00
+print: N=10.00
+print: A=2.54
+print: F=1#104.86
+print: Kd=33.69
+print: FS=17#809.07
+print: C=179.24
+print: T=45.24

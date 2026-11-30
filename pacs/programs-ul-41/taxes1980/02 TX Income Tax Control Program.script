@@ -1,0 +1,34 @@
+model: 41cx
+raw: 02 TX Income Tax Control Program.txt
+raw: 03 FT Income Tax Calculation Program 1.txt
+source: HP-41 Users' Library Solutions, Taxes (1980), Income Tax example (book pages 4-5, PDF pages 8-9): TX and FT run through Form 1040 up to LOAD F1
+# The book loads TX and FT only; F1 is loaded later (see 04 F1), so after the last R/S of FT the program asks LOAD F1.
+# No printer is attached, so every starred [R/S] of the book is pressed. The 41 shows the last 12 characters of a long
+# prompt, and the digit-group commas and the decimal point share a character cell.
+xeq: SIZE
+keys: 026
+xeq: FIX
+keys: 2
+xeq: TX                        => INCOME TAX
+keys: R/S                      => FORM 1040
+keys: R/S                      => STATUS: 0.00
+keys: 40000 R/S                => EXEMPS: 0.00
+keys: 7 R/S                    => WAGES: 0.00
+keys: R/S                      => INT: 0.00
+keys: R/S                      => DIVS: 0.00
+keys: R/S                      => EXCLSN: 0.00
+keys: R/S                      => NET DIV=0.00
+keys: R/S                      => ST TX RF: 0.00
+keys: R/S                      => SCH C: 0.00
+keys: R/S                      => SCH D: 0.00
+keys: 70000 R/S                => SCH D? KEY D
+keys: R/S                      => CAP GNS: 0.00
+keys: R/S                      => OTHR INC: 0.00
+keys: 10000 R/S                => S IN=80,000.00
+keys: R/S                      => EMP EXP: 0.00
+keys: R/S                      => KEOGH: 0.00
+keys: R/S                      => TOT ADJ=0.00
+keys: R/S                      => AGI=80,000.00
+keys: R/S                      => DEDS: 0.00
+keys: 68700 R/S                => SCH A? KEY A
+keys: R/S                      => LOAD F1

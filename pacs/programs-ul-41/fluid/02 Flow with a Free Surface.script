@@ -1,0 +1,21 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Fluid Dynamics and Hydraulics, book page 11 (PDF page 15), examples 1 and 2
+raw: 02 Flow with a Free Surface.txt
+keys: USER
+xeq: SIZE
+keys: 007
+xeq: FIX
+keys: 4
+xeq: FSFLO                     => LBL A OR B?
+keys: A                        => S ?
+keys: .001 R/S                 => N ?
+keys: .013 R/S                 => Q ?
+keys: R/S                      => R ?
+keys: 5 ENTER 12 / R/S         => A ?
+keys: 5 R/S                    => Q=10.0826
+keys: B                        => S ?
+keys: .001 R/S                 => N ?
+keys: .014 R/S                 => Q ?
+keys: 200 R/S                  => D ?
+keys: 4 R/S                    => K ?
+keys: R/S                      => K=2.1962

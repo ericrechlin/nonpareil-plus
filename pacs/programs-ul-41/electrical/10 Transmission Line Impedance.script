@@ -1,0 +1,17 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Electrical Engineering, book page 77 (PDF page 83), examples 1 to 3
+raw: 10 Transmission Line Impedance.txt
+xeq: SIZE
+keys: 004
+# Example 1: RG-218/U coaxial cable
+keys: .68 ENTER .195 ENTER
+keys: 2.3
+xeq: C                         => Z0=49.42
+# Example 2: open 2-wire line
+keys: 6 ENTER .0808 ENTER
+keys: 1
+xeq: OP                        => Z0=600.08
+# Example 3: single wire near ground
+keys: .1285 ENTER 6 ENTER
+keys: 1
+xeq: SW                        => Z0=313.44

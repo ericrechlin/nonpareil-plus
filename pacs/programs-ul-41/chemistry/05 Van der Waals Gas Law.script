@@ -1,0 +1,40 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Chemistry, book pages 42-44 (PDF pages 46-48), examples 1-3
+# Model 41cx: the program (339 bytes) does not fit the emulated 41cv's free program memory (tool limit).
+# Example 1 shows two decimals (N=0.25) without keying FIX; the book was run in FIX 2, so FIX 2 is set first.
+raw: 05 Van der Waals Gas Law.txt
+xeq: SIZE
+keys: 014
+xeq: FIX
+keys: 2
+xeq: GAS                       => a=?
+keys: .03412 R/S               => b=?
+keys: .0237 R/S                => P V N T VPTc
+keys: .25 C                    => N=0.25
+keys: 2.00 B                   => V=2.00
+keys: 2.50 A                   => P=2.50
+keys: D                        => T=243.07
+xeq: GAS                       => a=?
+keys: 3.592 R/S                => b=?
+keys: .04267 R/S               => P V N T VPTc
+keys: 1.50 C                   => N=1.50
+keys: 40 D                     => T=40.00
+keys: 10 A                     => P=10.00
+keys: B                        => V=0.07
+xeq: FIX
+keys: 4                        => 0.0667
+xeq: FIX
+keys: 2
+xeq: GAS                       => a=?
+keys: .24444 R/S               => b=?
+keys: .02661 R/S               => P V N T VPTc
+keys: 3398 B                   => V=3,398.00
+keys: 409 A                    => P=409.00
+keys: 294 D                    => T=294.00
+# Known difference: the book shows N=42,143.70. The program gives 42,144.14, which is also what the
+# printed equation gives for these inputs (n = 42144.1355 by solving (P + n^2 a/V^2)(V - nb) = nRT with R = 0.0820562).
+keys: C                        => N=42,144.14
+# Known difference: the book shows Vc=0.06152, Pc=12.78, Tc=33.16 one after the other (the program has no
+# stop between the three AVIEWs, so only the last is steady): the calculator ends on Tc=33.17, which is
+# 8a/(27Rb) = 33.1698 rounded; the book's 33.16 (and Pc=12.78, where 12.7855 rounds to 12.79) look truncated.
+keys: E                        => Tc=33.17

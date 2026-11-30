@@ -1,0 +1,35 @@
+model: 41cv
+raw: 02 Invoicing.txt
+source: HP-41 Users' Library Solutions, Small Business, Invoicing, pages 13-14 (PDF pages 19-20), example 1
+# The book elides the second bill ("..."); its two lines (12 at 10.50, 17 at 37.20, 2% discount) are keyed here.
+xeq: SIZE
+keys: 045
+keys: USER
+xeq: FIX
+keys: 2
+xeq: INVOICE                   => % DISC. ?
+keys: 2 R/S                    => UNITS ?
+keys: 25 R/S                   => PRICE ?
+keys: 2.75 R/S                 => NLT=$67.38
+keys: B                        => UNITS ?
+keys: 60 R/S                   => PRICE ?
+keys: 1.5 R/S                  => NLT=$88.20
+keys: B                        => UNITS ?
+keys: 71 R/S                   => PRICE ?
+keys: 1.5 R/S                  => NLT=$104.37
+keys: R/S                      => S.T.=$259.95
+keys: A                        => % DISC. ?
+keys: 2 R/S                    => UNITS ?
+keys: 12 R/S                   => PRICE ?
+keys: 10.5 R/S                 => NLT=$123.48
+keys: B                        => UNITS ?
+keys: 17 R/S                   => PRICE ?
+keys: 37.2 R/S                 => NLT=$619.75
+keys: R/S                      => S.T.=$743.23
+keys: R/S                      => G.T.=$1003.18
+keys: R/S                      => %T1=6.72
+keys: R/S                      => %T2=8.79
+keys: R/S                      => %T3=10.40
+keys: R/S                      => %T4=12.31
+keys: R/S                      => %T5=61.78
+keys: R/S                      => FINISHED

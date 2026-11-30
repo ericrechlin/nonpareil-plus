@@ -1,0 +1,20 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: 1979 Taxes, book page 2 (PDF page 6), example
+raw: 01 Alternative Minimum Tax Joint Returns.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 013
+xeq: MINTAX                    => TI ?
+keys: 4300 R/S                 => IT=$126.00
+# Known difference: the book shows L=$900.00, TOT T=$20,350.00 and AMT=$7,474.00. Steps 98-101 are printed
+# RCL 09, RCL 10, 0, STO 09 (verified at 200 dpi), which clears R09 and shows L=$0.00; the book's values
+# need R09=900 there (225 = 25% of 900). See the book README.
+keys: R/S                      => L=$0.00
+keys: R/S                      => AID ?
+keys: 42500 R/S                => CGD ?
+keys: 90000 R/S                => T T=$20,125.00
+keys: R/S                      => TTPI ?
+keys: 185000 R/S               => MT=$12,750.00
+keys: R/S                      => AMT=$7,249.00
+keys: R/S                      => TBR=14.00%

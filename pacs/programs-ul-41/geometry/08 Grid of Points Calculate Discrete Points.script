@@ -1,0 +1,23 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Geometry, book page 51 (PDF page 57), example
+raw: 08 Grid of Points Calculate Discrete Points.txt
+xeq: FIX
+keys: 4
+keys: USER
+xeq: SIZE
+keys: 008
+# GRID DIS. PTS. shows for the PSE, then X1 ? (the book lists both)
+xeq: GRIDISC                   => X1 ?
+keys: 1 R/S                    => Y1 ?
+keys: 1 R/S                    => H1 ?
+keys: 2 R/S                    => H2 ?
+keys: 3 R/S                    => THETA 1 ?
+keys: 30 R/S                   => THETA 2 ?
+keys: 90 R/S                   => I?
+keys: 1 R/S                    => J?
+keys: 1 R/S                    => X=1.0000
+keys: R/S                      => Y=1.0000
+keys: A                        => I?
+keys: 2.5 R/S                  => J?
+keys: 4 R/S                    => X=6.1962
+keys: R/S                      => Y=8.5000

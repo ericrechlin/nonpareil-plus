@@ -1,0 +1,17 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Geometry, book page 15 (PDF page 21), internal taper example
+raw: 03 Internal and External Tapers.txt
+xeq: FIX
+keys: 4
+xeq: SIZE
+keys: 005
+xeq: TAPERS                    => IN.,EX. TAPERS
+keys: A                        => R1?
+keys: .21875 R/S               => R2?
+keys: .34375 R/S               => c?
+keys: 1.05 R/S                 => d?
+keys: .8 R/S                   => b?
+keys: 1.15 R/S                 => C=0.2806
+keys: R/S                      => D=0.5099
+keys: R/S                      => PHI=11.2753
+keys: R/S                      => R1=0.4601

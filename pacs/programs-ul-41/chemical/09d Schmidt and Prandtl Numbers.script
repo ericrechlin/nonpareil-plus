@@ -1,0 +1,21 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Chemical Engineering, book page 58 (PDF page 62) table of equations; no worked example, formula-settled (see 09d formula.py)
+raw: 09d Schmidt and Prandtl Numbers.txt
+# KNOWN DIFFERENCE (printed program): the documented values are Pr = mu cp/k = 2.235E-3 and
+# Sc = mu/(rho Dab) = 1.220E-3 (09d formula.py). As printed, steps 39-46 compute K*PR/(CP*U) and invert
+# only when flag 00 is set, but XEQ a (unknown in K/Dab or PR/SC) clears it, so the result is the
+# reciprocal of the relation Pr k = cp mu; and for Schmidt the density D sits on the CP side, giving
+# Dab/(rho mu). The script expects what the calculator shows: Pr unknown 447.4E0 (= k/(cp mu)),
+# Sc unknown 211.2E-3 (= Dab/(rho mu)).
+xeq: SIZE
+keys: 008
+xeq: PR                        => U
+keys: .76 EEX 3 CHS R/S        => CP
+keys: 1 R/S                    => K
+keys: .34 R/S                  => PR
+keys: R/S                      => PR=447.4E0
+xeq: SC                        => U
+keys: .76 EEX 3 CHS R/S        => D
+keys: 62.3 R/S                 => Dab
+keys: .01 R/S                  => SC
+keys: R/S                      => SC=211.2E-3

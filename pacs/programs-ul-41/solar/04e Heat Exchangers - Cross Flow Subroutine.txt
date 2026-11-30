@@ -1,0 +1,60 @@
+; model: 41cx
+; title: Heat Exchangers - Cross Flow Subroutine
+; source: HP-41 Users' Library Solutions: Solar Engineering
+; source: https://literature.hpcalc.org/community/hp41-ul-solar-en.pdf
+
+; the listing ends with END (step 054) as printed; step 039 is printed STO Y and step 048 E↑X-1
+001 LBL "ACON"
+002 0
+003 STO 19
+004 1
+005 RCL 10
+006 CHS
+007 STO 21
+008 +
+009 LN
+010 CHS
+011 STO 11
+012 LBL 13
+013 RCL 11
+014 XEQ "ECON"
+015 RCL 10
+016 -
+017 STO 20
+018 RCL 19
+019 RCL 11
+020 STO 19
+021 -
+022 RCL 21
+023 RCL 20
+024 STO 21
+025 -
+026 /
+027 *
+028 ST- 11
+029 ABS
+030 1 E-4
+031 X<=Y?
+032 GTO 13
+033 RCL 11
+034 RTN
+035 LBL "ECON"
+036 RCL 11
+037 RCL 07
+038 /
+039 STO Y
+040 .22
+041 Y↑X
+042 RCL 09
+043 /
+044 /
+045 LASTX
+046 X<>Y
+047 CHS
+048 E↑X-1
+049 *
+050 E↑X
+051 CHS
+052 1
+053 +
+054 END

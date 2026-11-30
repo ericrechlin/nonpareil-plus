@@ -1,0 +1,16 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Electrical Engineering, book page 69 (PDF page 75), exact-solution example
+raw: 09 Transmission Line Calculations.txt
+xeq: SIZE
+keys: 012
+xeq: LINE                      => F?
+keys: 2 EEX 9 R/S              => VR?
+keys: 0.85 R/S                 => RO?
+keys: 55 R/S                   => L?
+keys: 3.5 R/S
+xeq: EXACT                     => G?
+keys: 0.00004187 R/S           => R?
+keys: 1.2664 R/S               => ZL?
+keys: 75 R/S                   => ?ZL?
+keys: 30 CHS R/S               => ?ZIN=28.48
+keys: R/S                      => ZIN=48.01

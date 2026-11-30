@@ -1,0 +1,162 @@
+; model: 41cx
+; title: MAX Computation of Maximum Tax
+; source: HP-41 Users' Library Solutions: 1981 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1981-en.pdf
+
+; MAX - Computation of Maximum Tax (Form 4726), book pages 76-84 (PDF pages 80-88); listing on book pages 82-83.
+; The year-specific constants are steps 128, 132, 136 (line 10 amounts, in hundreds) and 144, 148, 152 (line 16 amounts, in hundreds).
+01 LBL "MAX"
+02 LBL "AT"
+03 LBL 00
+04 "  MAX TAX"
+05 FS?C 25
+06 FC? 21
+07 PROMPT
+08 50
+09 XEQ "P"
+10 "PSNI"
+11 XEQ "X"
+12 RCL 06
+13 "AGI"
+14 XEQ "Y"
+15 X<Y?
+16 ENTER↑
+17 /
+18 1 E2
+19 *
+20 CF 02
+21 FS? 38
+22 SF 02
+23 FIX 2
+24 "PCT"
+25 XEQ "Y"
+26 1 E2
+27 /
+28 FC?C 02
+29 FIX 0
+30 RCL 02
+31 "L6"
+32 XEQ "Y"
+33 *
+34 "L7"
+35 XEQ "Y"
+36 RCL 44
+37 "AID"
+38 XEQ "Y"
+39 "OTH PRF"
+40 XEQ "X"
+41 +
+42 "L8"
+43 XEQ "Y"
+44 -
+45 STO 53
+46 "PSTI"
+47 XEQ "Y"
+48 ENTER↑
+49 XEQ 12
+50 "10"
+51 XEQ "Y"
+52 -
+53 X<0?
+54 CLX
+55 "11"
+56 XEQ "Y"
+57 X>0?
+58 GTO 06
+59 "NG"
+60 FS? 21
+61 AVIEW
+62 FC? 21
+63 PROMPT
+64 RCL 03
+65 GTO 10
+66 LBL 06
+67 2
+68 /
+69 STO 07
+70 "12"
+71 XEQ "Y"
+72 RCL 03
+73 .9875
+74 /
+75 "13"
+76 XEQ "Y"
+77 RCL Z
+78 SF 02
+79 XEQ "R"
+80 "14"
+81 XEQ "Y"
+82 -
+83 X<0?
+84 CLX
+85 "15"
+86 XEQ "Y"
+87 XEQ 13
+88 "16"
+89 XEQ "Y"
+90 +
+91 "17"
+92 XEQ "Y"
+93 1.25
+94 %
+95 "1.25%"
+96 XEQ "Y"
+97 -
+98 "19"
+99 XEQ "Y"
+100 RCL 07
+101 +
+102 STO 05
+103 STO 54
+104 "20"
+105 XEQ "Y"
+106 RCL 50
+107 X≠0?
+108 XEQ "AMX"
+109 RCL 05
+110 RCL 54
+111 X>Y?
+112 X<>Y
+113 "MAX TX"
+114 XEQ "V"
+115 RCL 03
+116 X>Y?
+117 X<>Y
+118 STO 03
+119 LBL 10
+120 "LO TX"
+121 XEQ "V"
+122 FC?C 06
+123 GTO 00
+124 ADV
+125 GTO "F2"
+126 LBL "M2"
+127 LBL 12
+128 600
+129 GTO IND 08
+130 LBL 04
+131 CLX
+132 447
+133 GTO 02
+134 LBL 01
+135 CLX
+136 415
+137 LBL 05
+138 LBL 02
+139 1 E2
+140 *
+141 RTN
+142 LBL "M3"
+143 LBL 13
+144 19678
+145 GTO IND 08
+146 LBL 04
+147 CLX
+148 13961
+149 GTO 02
+150 LBL 01
+151 CLX
+152 13392
+153 LBL 05
+154 LBL 02
+155 .END.

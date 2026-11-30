@@ -1,0 +1,81 @@
+; model: 41cv
+; title: Kruskal-Wallis Statistic
+; source: HP-41 Users' Library Solutions: Test Statistics
+; source: https://literature.hpcalc.org/community/hp41-ul-teststat-en.pdf
+
+01 LBL "KRU"
+02 CF 29
+03 FIX 0
+04 CLRG
+05 "KRUSKAL-WALL."
+06 AVIEW
+07 GTO A
+08 LBL C
+09 1
+10 ST- 01
+11 SF 00
+12 LBL A
+13 RCL 01
+14 1
+15 +
+16 RCL 04
+17 1
+18 +
+19 "R"
+20 ARCL X
+21 "⊢,"
+22 ARCL Y
+23 "⊢ ?"
+24 PROMPT
+25 FS? 00
+26 CHS
+27 ST+ 02
+28 1
+29 FC?C 00
+30 ST+ 01
+31 GTO A
+32 LBL B
+33 RCL 01
+34 ST+ 05
+35 RCL 02
+36 X↑2
+37 X<>Y
+38 /
+39 ST+ 03
+40 1
+41 ST+ 04
+42 0
+43 STO 01
+44 STO 02
+45 GTO A
+46 LBL E
+47 FIX 2
+48 RCL 03
+49 4
+50 *
+51 RCL 05
+52 /
+53 RCL 05
+54 1
+55 +
+56 /
+57 LASTX
+58 -
+59 3
+60 *
+61 "H"
+62 XEQ 11
+63 RCL 04
+64 1
+65 -
+66 "dF"
+67 XEQ 11
+68 RCL 05
+69 "N"
+70 LBL 11
+71 "⊢="
+72 ARCL X
+73 AVIEW
+74 STOP
+75 RTN
+76 .END.

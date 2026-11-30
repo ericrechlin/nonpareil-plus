@@ -1,0 +1,25 @@
+model: 41cv
+source: HP-41 Users' Library Solutions, 1981 Taxes, Schedule D Part V (Calculation of Capital Loss Carry Over), page 64 (PDF page 68), example
+# "TX", "SD" and "DL" loaded; flags 03, 04 and 06 clear. "DL" runs as a subprogram of "SD".
+xeq: SIZE
+keys: 048
+raw: 01 TX Income Tax Control Program.txt
+raw: 08 SD Schedule D Capital Gains and Losses.txt
+raw: 09 DL Schedule D Part V Capital Loss Carry Over.txt
+xeq: FIX
+keys: 0
+keys: 2 STO 08
+xeq: SD                        => SCHED D
+keys: R/S                      => NSTG: 0.
+keys: 238 R/S                  => NLTG: 0.
+keys: -8700 R/S                => 19=-8,462.
+keys: R/S                      => 23=-4,231.
+keys: R/S                      => 24=-3,000.
+keys: R/S                      => 36=0.
+keys: R/S                      => 42=-3,000.
+keys: R/S                      => 43=-8,700.
+keys: R/S                      => 44=238.
+keys: R/S                      => 45=-8,462.
+keys: R/S                      => 46=-6,000.
+keys: R/S                      => LTCO=-2,462.
+keys: R/S                      => SD INC=-3,000.

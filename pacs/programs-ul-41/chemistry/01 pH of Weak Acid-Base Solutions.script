@@ -1,0 +1,16 @@
+model: 41cx
+module: 82143a.mod
+source: HP-41 Users' Library Solutions: Chemistry, book page 2 (PDF page 6), example 2 (with the printer)
+# The book's printout has lower-case letters and square brackets (title "pH Calculations", "[BASE]=2.00E-3 M",
+# "pKa=9.32", "pOH=3.71", "[OH-]=1.95E-4"). The emulated printer shows characters it has no glyph for as
+# '#', which a script cannot write, and print: takes the printed lines in order, so the printout is not checked;
+# the display prompts are (the values on paper: pKa=9.32, pOH=3.71, Kb=2.09E-5, [OH-]=1.95E-4, ERR.=6.98E-7).
+raw: 01 pH of Weak Acid-Base Solutions.txt
+xeq: SIZE
+keys: 011
+xeq: FIX
+keys: 2
+xeq: PH                        => ACID/BASE?
+keys: B A S E R/S              => CONC. BASE?
+keys: .002 R/S                 => Kb,PKb,Ka,PKa
+keys: 9.32 D                   => ACID/BASE?

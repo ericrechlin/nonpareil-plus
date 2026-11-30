@@ -1,0 +1,5 @@
+# Printed Standard manual pages [56]. Selected published manual example, scan-checked keys and outputs.
+card pacs/cards-hp65-standard/STD-19A.prog
+keys 84
+wait 3000000
+expect -8.888888888-88

@@ -1,0 +1,63 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Structural Design, TRUSS, book page 74 (PDF page 80), sample problem (joints 1 and 2 of the truss)
+module: 82143a.mod
+# FIX 2 and SIZE 010 as the book's status says (the 310-byte program does not import on the 41CV). The printer is attached (82143A module),
+# so the results are printed. The prompts show with a decimal point after the force number (FIX 0 is set for them: "F4.="), and the angle
+# sign shows as ? on the 41's display. A # in a printed line stands for the angle sign (print:# keeps it from starting a comment).
+# The book's results: F2=-30.00, F1=25.98 (joint 1) and F2=-20.00, F1=-10.00 (joint 2). "?" below is the printed form of a force the
+# program was asked to solve for (no keyboard entry).
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 010
+raw: 10 TRUSS.txt
+xeq: TRUSS                     => N=
+keys: 4 R/S                    => ?4.=
+keys: 270 R/S                  => F4.=
+keys: 5 R/S                    => ?3.=
+keys: 90 R/S                   => F3.=
+keys: 20 R/S                   => ?2.=
+keys: 30 R/S                   => F2.=
+keys: R/S                      => ?1.=
+keys: 0 R/S                    => F1.=
+keys: R/S                      => NEW PRGM?
+keys: N R/S                    => 0.00
+xeq: TRUSS                     => N=
+keys: 5 R/S                    => ?5.=
+keys: 270 R/S                  => F5.=
+keys: 10 R/S                   => ?4.=
+keys: 30 R/S                   => F4.=
+keys: 30 R/S                   => ?3.=
+keys: 90 R/S                   => F3.=
+keys: 0 R/S                    => ?2.=
+keys: 30 R/S                   => F2.=
+keys: R/S                      => ?1.=
+keys: 330 R/S                  => F1.=
+keys: R/S                      => NEW PRGM?
+keys: N R/S                    => 0.00
+print: (graphics)
+print: N=4.00
+print:#4.=270.00
+print: F4.=5.00
+print:#3.=90.00
+print: F3.=20.00
+print:#2.=30.00
+print: F2.=?
+print:#1.=0.00
+print: F1.=?
+print: F2=-30.00
+print: F1=25.98
+print: (graphics)
+print: N=5.00
+print:#5.=270.00
+print: F5.=10.00
+print:#4.=30.00
+print: F4.=30.00
+print:#3.=90.00
+print: F3.=0.00
+print:#2.=30.00
+print: F2.=?
+print:#1.=330.00
+print: F1.=?
+print: F2=-20.00
+print: F1=-10.00

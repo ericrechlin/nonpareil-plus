@@ -1,0 +1,38 @@
+model: 41cx
+xeq: SIZE
+keys: 014
+raw: 05g Q.txt
+raw: 05a CO.txt
+raw: 05n SE.txt
+raw: 05o FF.txt
+# 36 Beams example 1 (book page 5 of the example, PDF page 127): beam of length 100, "SE" end, concentrated loads 10 at 25
+# and 20 at 55. BEAM (05m BEAM.script) is replaced by its three effects, CLRG, 8 STO 07 and L in R05 (the loader keeps at most
+# four raw: lines per script). Book results: EI*y(50) = -240846, EI*y(40) = -246420, EI*theta(0) = -9084.375, V(0) = 11.4919.
+xeq: CLRG
+keys: 8 STO 07
+keys: 100 STO 05
+xeq: SE                        => a =
+keys: 25 R/S                   => C-CH:
+keys: C O R/S                  => W
+keys: 10 R/S                   => a =
+keys: 55 R/S                   => C-CH:
+keys: C O R/S                  => W
+keys: 20 R/S                   => a =
+keys: 1 CHS R/S                => 0.0000
+xeq: FF                        => C-FCT:
+keys: 0 R/S                    => X=
+keys: 50 R/S                   => X=
+keys: 40 R/S                   => X=
+# the results of the book through GG (flag 00 set, delta in R06, x in R05): the value is left in X, FIX 4 shows the digits
+xeq: SF
+keys: 00
+keys: 0 STO 06
+keys: 50 STO 05
+xeq: GG                        => -240,846.3542
+keys: 40 STO 05
+xeq: GG                        => -246,420.0000
+keys: 1 CHS STO 06
+keys: 0 STO 05
+xeq: GG                        => -9,084.3750
+keys: 3 CHS STO 06
+xeq: GG                        => 11.4919

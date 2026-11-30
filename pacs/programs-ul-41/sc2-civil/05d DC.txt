@@ -1,0 +1,36 @@
+; model: 41cx
+; title: DC
+; source: HP-41 Users' Library Special Collection SC-2: Civil Engineering
+; source: https://literature.hpcalc.org/community/hp41-ul-sc2-civil.pdf
+
+; 36 Beams, typed listing (book pages 7-12 of the program, PDF pages 129-134). A typed row may be overstruck by the next one; the margin step numbers settle those rows.
+; The listing prints END (no .END.); the apostrophe before a name is the text/label quote.
+001 LBL "DC"
+002 1
+003 ST+ 07
+004 RCL 05
+005 1/X
+006 ENTER↑
+007 X↑2
+008 *
+009 LASTX
+010 6
+011 ST* Y
+012 ST* Z
+013 RDN
+014 2
+015 ST* Z
+016 RDN
+017 "EIY"
+018 PROMPT
+019 STO IND 07
+020 ST* Z
+021 *
+022 ST+ 04
+023 ST- 02
+024 RDN
+025 ST+ 03
+026 2
+027 ST+ 07
+028 RTN
+029 END

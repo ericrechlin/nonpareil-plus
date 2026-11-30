@@ -1,0 +1,17 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Physics, book page 86 (PDF page 90), examples 1 and 2
+raw: 11 32-P Remaining on Day of Year.txt
+xeq: SIZE
+# the book prints CPM=1.148E4 (SCI 4 gives 1.1484E4 = 0.3 x 3.8280E4); example 2 CPM=1.E-1 and MCI=1.85E-10 agree with the book
+keys: 013
+keys: XEQ ALPHA shift 3 shift 2 P ALPHA => DATE1?
+keys: 2.011979 R/S             => DATE2?
+keys: 8.041979 R/S             => MCI ON 1?
+keys: .130 R/S                 => DPM=3.8280E4
+keys: R/S                      => CPM=1.1484E4
+keys: R/S                      => DATE1?
+keys: 8.111978 R/S             => DATE2?
+keys: 8.041979 R/S             => MCI ON 1?
+keys: R/S                      => CPM ON 1?
+keys: 4.2 EEX 6 R/S            => CPM=1.E-1
+keys: R/S                      => MCI=1.85E-10

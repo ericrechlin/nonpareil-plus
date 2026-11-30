@@ -1,0 +1,10 @@
+model: 41cv
+raw: 04b t Distribution.txt
+source: HP-41 Users' Library Solutions, Business Stat/Marketing/Sales, Normal, Inverse Normal, t and F Distributions, Example 2 (Program 2), page 21 (PDF page 25)
+xeq: SIZE
+keys: 013
+keys: USER
+xeq: T                         => 0.0000
+keys: 11 A                     => V=11.0000
+keys: 2.2 B                    => F=0.0437
+keys: 2.2 C                    => P=0.9750

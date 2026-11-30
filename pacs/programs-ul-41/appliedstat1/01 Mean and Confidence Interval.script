@@ -1,0 +1,40 @@
+model: 41cv
+source: HP-41C Users' Library Solutions: Applied Statistics I (English), STAT.01 book page 10 (PDF page 14), examples 1 and 2
+raw: 01 Mean and Confidence Interval.txt
+xeq: SIZE
+keys: 026
+xeq: FIX
+keys: 2
+keys: USER
+# Example 1: sigma known (0.75)
+xeq: INTCONF
+keys: C
+keys: 0.75 R/S
+keys: 34.30 R/S
+keys: 34.60 R/S
+keys: 34.00 R/S
+keys: 34.85 R/S
+keys: 33.60 R/S
+keys: 34.20 R/S
+keys: 34.10 R/S
+keys: 33.80 R/S
+keys: 34.10 R/S
+keys: 36.45 R/S
+keys: B                        => L.S.=35.01
+# Example 2: s estimated, same data with one entry corrected (336.00 -> 33.60)
+xeq: INTCONF
+keys: A
+keys: 34.30 R/S
+keys: 34.60 R/S
+keys: 34.00 R/S
+keys: 34.85 R/S
+keys: 336.00 R/S
+keys: E
+keys: 336.00 R/S
+keys: 33.60 R/S
+keys: 34.20 R/S
+keys: 34.10 R/S
+keys: 33.80 R/S
+keys: 34.10 R/S
+keys: 36.45 R/S
+keys: B                        => L.S.=35.23

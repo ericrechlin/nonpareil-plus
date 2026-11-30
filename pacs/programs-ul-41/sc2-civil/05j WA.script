@@ -1,0 +1,37 @@
+model: 41cx
+xeq: SIZE
+keys: 014
+raw: 05g Q.txt
+raw: 05f EE.txt
+raw: 05j WA.txt
+raw: 05o FF.txt
+# WA 2 at a = 20 on a beam of length 100 with both ends built in (EE): V(0) = R_A, M(0) = M_A, theta(0) = 0,
+# EIy at 30, V and M at 60, all from beam theory (05 36 Beams.formula.py)
+xeq: CLRG
+keys: 8 STO 07
+keys: 100 STO 05
+xeq: EE                        => a =
+keys: 20 R/S                   => C-CH:
+keys: W A R/S                  => WA
+keys: 2 R/S                    => a =
+keys: 1 CHS R/S                => -1.0000
+xeq: SF
+keys: 00
+keys: 3 CHS STO 06
+keys: 0 STO 05
+xeq: GG                        => 61.4400
+keys: 2 CHS STO 06
+keys: 0 STO 05
+xeq: GG                        => -1,365.3333
+keys: 1 CHS STO 06
+keys: 0 STO 05
+xeq: GG                        => 0.0000
+keys: 0 STO 06
+keys: 30 STO 05
+xeq: GG                        => -338,753.3333
+keys: 3 CHS STO 06
+keys: 60 STO 05
+xeq: GG                        => -18.5600
+keys: 2 CHS STO 06
+keys: 60 STO 05
+xeq: GG                        => 721.0667

@@ -1,0 +1,31 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Home Construction Estimating, book page 55 (PDF page 61), example
+raw: 10 Painting Estimate.txt
+xeq: FIX
+keys: 2
+keys: USER
+xeq: SIZE
+keys: 007
+xeq: PAINT                     => LABOR RATE ?
+keys: 11.28 R/S                => LAB. FACTOR ?
+keys: 150 R/S                  => NET AREA ?
+keys: 10140 R/S                => COVERAGE ?
+keys: 450 R/S                  => COST/GAL. ?
+keys: 9.5 R/S                  => HRS.=67.50
+keys: R/S                      => LAB.=$761.00
+keys: R/S                      => MAT.=$219.00
+keys: R/S                      => TOTAL=$980.00
+keys: R/S                      => GALS.=23.00
+keys: A                        => LAB. FACTOR ?
+keys: 125 R/S                  => NET AREA ?
+keys: 2624 R/S                 => COVERAGE ?
+keys: 400 R/S                  => COST/GAL. ?
+keys: 10 R/S                   => HRS.=21.00
+keys: R/S                      => LAB.=$237.00
+keys: R/S                      => MAT.=$70.00
+keys: R/S                      => TOTAL=$307.00
+keys: R/S                      => GALS.=7.00
+keys: R/S                      => T. GALS.=30.00
+keys: R/S                      => T. MAT.=$289.00
+keys: R/S                      => T. LAB.=$998.00
+keys: R/S                      => G.T.=$1,287.00

@@ -1,0 +1,17 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Cardiac/Pulmonary, book page 33 (PDF page 39), example
+raw: 05 Blood Chemistry II.txt
+xeq: SIZE
+keys: 012
+# The book shows 0.00 after XEQ ANRB, then PCO2=0.00? after A. The program falls from LBL "ANRB" into LBL A, so the
+# calculator already shows PCO2=0.00? after XEQ ANRB; the check expects that (see the book README).
+xeq: ANRB                      => PCO2=0.00?
+keys: A                        => PCO2=0.00?
+keys: 45 R/S                   => PH=0.00?
+keys: 7.35 R/S                 => BT=0.00?
+keys: 40 R/S                   => O2 CORR.=51.31
+keys: R/S                      => PH CORR.=7.31
+keys: B                        => % SAT=0.00?
+keys: 90 R/S                   => PO2=0.00?
+keys: 75 R/S                   => BT=40.00?
+keys: R/S                      => O2 CORR.=92.31

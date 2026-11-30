@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art version="1" card-file="CL-04.xml" source-url="https://literature.hpcalc.org/community/hp6797-pac-clinical-en.pdf" source-sha256="c1b039315cf6908a0c574bcb8ad4d822942d2117e7dfb2d94c176eb430b9e768" page="30" render-scale="2600" crop="352,250,857,139" invert="false" image-sha256="9850b53c4ef85f91089dbd99e2f72d18e513aa052c15ad693eb6d79da4f012a1" page-sha256="ea1310a3ccffa0dac64f707e265b1e26e4d722af26a9af48619973f5f2e4a414" renderer="pdftoppm version 24.02.0" deskew-millidegrees="-278" />

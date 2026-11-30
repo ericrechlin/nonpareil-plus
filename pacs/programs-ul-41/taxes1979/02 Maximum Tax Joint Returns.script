@@ -1,0 +1,26 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: 1979 Taxes, book page 8 (PDF page 12), example 1
+raw: 02 Maximum Tax Joint Returns.txt
+xeq: SIZE
+keys: 016
+xeq: MAXTAX                    => C.G. DED. ?
+keys: 43672 R/S                => P.S. NET INC. ?
+keys: 127960 R/S               => L3=$127,960.00
+keys: R/S                      => AGI ?
+keys: 135615 R/S               => L4=$135,615.00
+keys: R/S                      => L5=94.36%
+keys: R/S                      => NO EX. ?
+keys: 7 R/S                    => TTI ?
+keys: 123809 R/S               => L6=$116,809.00
+keys: R/S                      => L7=$110,220.97
+keys: R/S                      => TAX P. I. ?
+keys: 52520 R/S                => L8=$8,848.00
+keys: R/S                      => L9=$101,372.97
+keys: R/S                      => L10=$60,000.00
+keys: R/S                      => L11=$41,372.97
+keys: R/S                      => L12=$20,686.49
+keys: R/S                      => L13=$52,285.76
+keys: R/S                      => L14=$42,808.05
+keys: R/S                      => L15=$9,477.71
+keys: R/S                      => L16=$19,678.00
+keys: R/S                      => L17=$49,842.20

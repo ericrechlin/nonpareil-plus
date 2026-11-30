@@ -1,0 +1,20 @@
+# Printed Standard manual pages [25]. June 1974 STD-07B example instruction table. Reflector height 5.75 follows table; narrative says 4.75. Separate station elevations, not old STD-07A elevation difference.
+card pacs/cards-hp65-standard/STD-07B.prog
+keys 72 82 82 82 82 11
+expect 10000.00
+keys 63 83 72 73 13
+expect 5.12
+keys 63 83 52 63 13
+expect 5.75
+keys 72 82 82 82 14
+expect 1000.00
+keys 74 63 54 82 83 64 74 14
+expect 3590.63
+keys 73 82 82 82 14
+expect 2000.00
+keys 15
+expect 9657.83
+keys 84
+expect 9657.37
+keys 84
+expect 9658.30

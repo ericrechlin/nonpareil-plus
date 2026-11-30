@@ -1,0 +1,19 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Mechanical Engineering, book pages 58-59 (PDF pages 62 and 63), example 1
+raw: 08 Interference Fits.txt
+xeq: SIZE
+keys: 009
+xeq: INTER                     => DI?
+keys: .75 R/S                  => DC?
+keys: .9375 R/S                => DO?
+keys: 1.125 R/S                => RATIO O?
+keys: .3 R/S                   => EO?
+keys: 30 EEX 6 R/S             => RATIO I?
+keys: .3 R/S                   => EI?
+keys: 30 EEX 6 R/S             => Pc?
+# the 12-character display shows the last characters of the prompt text DELTA=1.578E-3
+keys: 5000 R/S                 => ELTA=1.578E-3
+keys: R/S                      => STO=22.73E3
+keys: R/S                      => STCO=27.73E3
+keys: R/S                      => STCI=-22.78E3
+keys: R/S                      => STI=-27.78E3

@@ -1,0 +1,17 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Test Statistics, book page 49 (PDF page 55), example (table rearranged as 5 8 / 10 7)
+raw: 09 Fishers Exact Test for a 2 x 2 Contingency Table.txt
+keys: USER
+xeq: SIZE
+keys: 009
+xeq: FIS                       => a?
+keys: 5 R/S                    => b?
+keys: 8 R/S                    => c?
+keys: 10 R/S                   => d?
+keys: 7 R/S                    => P0=0.16
+keys: A                        => P1=0.06
+keys: A                        => P2=0.01
+keys: A
+keys: A
+keys: R/S                      => S4=0.23
+keys: E                        => S=0.23

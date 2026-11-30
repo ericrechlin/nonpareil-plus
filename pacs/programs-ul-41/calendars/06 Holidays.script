@@ -1,0 +1,14 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Calendars, book page 37 (PDF page 41), examples 1 and 2
+raw: 06 Holidays.txt
+xeq: SIZE
+keys: 000
+# Example 1: Labor Day 1980
+xeq: HOLDY                     => HOLIDAY ?
+# the program turns ALPHA on at the prompt: the holiday code is typed directly
+keys: L D R/S                  => YEAR?
+keys: 1980 R/S                 => 9-1-1980
+# Example 2: Washington's Birthday 1900
+xeq: HOLDY                     => HOLIDAY ?
+keys: W B R/S                  => YEAR?
+keys: 1900 R/S                 => 2-19-1900

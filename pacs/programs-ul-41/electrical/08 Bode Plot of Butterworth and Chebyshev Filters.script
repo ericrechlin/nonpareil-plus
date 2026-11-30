@@ -1,0 +1,32 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Electrical Engineering, book page 60 (PDF page 66), 6-pole Butterworth band-pass example
+raw: 08 Bode Plot of Butterworth and Chebyshev Filters.txt
+xeq: SIZE
+keys: 016
+xeq: SF
+keys: 00
+keys: 6 STO 00
+keys: 800 STO 02
+keys: 100 STO 03
+keys: 400 STO 04
+keys: 1600 STO 05
+keys: 2
+xeq: SQRT
+xeq: SQRT
+xeq: SQRT
+keys: STO 06
+xeq: BODE                      => ?
+wait: 3
+keys: 3 R/S                    => 0,1-?
+keys: 1 R/S                    => T=0.027
+keys: R/S                      => ?=161.536
+keys: R/S                      => MAG=-129.502
+keys: R/S                      => F=400.000
+keys: R/S                      => T=0.036
+keys: R/S                      => ?=158.504
+keys: R/S                      => MAG=-121.591
+keys: R/S                      => F=436.203
+keys: R/S                      => T=0.051
+keys: R/S                      => ?=154.506
+keys: R/S                      => MAG=-112.727
+keys: R/S                      => F=475.683

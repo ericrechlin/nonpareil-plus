@@ -1,0 +1,11 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Test Statistics, book page 6 (PDF page 12), example
+raw: 02 Test Statistics for the Correlation Coefficient.txt
+keys: USER
+xeq: SIZE
+keys: 003
+xeq: CORRTS                    => N ?
+keys: 31 R/S                   => R ?
+keys: .12 R/S                  => T=0.65
+keys: E                        => RHO NAUGHT ?
+keys: 0 R/S                    => Z=0.64

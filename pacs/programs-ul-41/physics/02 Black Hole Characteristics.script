@@ -1,0 +1,12 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Physics, book page 10 (PDF page 14), black hole example
+raw: 02 Black Hole Characteristics.txt
+keys: USER
+# the display holds 12 cells: the long results show as their last 12 (the book prints MASS=, TEMP=, RAD=, LIFE= in full)
+xeq: SIZE
+keys: 004
+xeq: HOLE                      => ENTER KNOWN
+keys: 1.99 EEX 33 D            => ASS=1.9900E33
+keys: B                        => EMP=5.0251E-8
+keys: A                        => D=295,512.3832
+keys: C                        => IFE=7.8806E71

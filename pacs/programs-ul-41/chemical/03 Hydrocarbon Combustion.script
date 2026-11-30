@@ -1,0 +1,19 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Chemical Engineering, book page 15 (PDF page 19), octane in 40% excess air
+raw: 03 Hydrocarbon Combustion.txt
+xeq: SIZE
+keys: 010
+xeq: HCC                       => C?
+keys: 8 R/S                    => H?
+keys: 18 R/S                   => O?
+keys: 0 R/S                    => S?
+keys: 0 R/S                    => N?
+keys: 0 R/S                    => %EXCESS AIR?
+keys: 40 R/S                   => AF,MASS=21.12
+keys: R/S                      => AF,MOLES=83.34
+keys: R/S                      => D MOLES=87.84
+keys: R/S                      => %SO2=0.00
+keys: R/S                      => %CO2=9.11
+keys: R/S                      => %H2O=10.25
+keys: R/S                      => %O2=5.69
+keys: R/S                      => %N2=74.95

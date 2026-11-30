@@ -1,0 +1,11 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Civil Engineering, book page 29 (PDF page 33), example 1
+raw: 05 Compressive Buckling.txt
+xeq: SIZE
+keys: 007
+xeq: COMPRES                   => GEOMETRY?
+keys: 0 R/S                    => P
+keys: 15000 R/S                => E
+keys: 30 EEX 6 R/S             => I
+keys: R/S                      => L
+keys: 8 R/S                    => I=3.242E-3

@@ -1,0 +1,21 @@
+model: 41cx
+# The book prints the display after '2 A', R/S as 'B 6,6,0,2,6,6,' (stray trailing comma, a typo).
+source: HP-41 Users' Library Solutions: Games, book page 60 (PDF page 64), example
+raw: 09 Wari.txt
+xeq: SIZE
+keys: 018
+xeq: WARI                      => SEED?
+keys: .9977663333 R/S          => A 4,4,4,4,4,4
+keys: R/S                      => B 4,4,4,4,4,4
+keys: R/S                      => A=0,   B=0
+keys: C                        => A 5,5,4,4,4,4
+keys: R/S                      => B 4,4,4,0,5,5
+keys: 6 A                      => A 5,5,4,4,4,0
+keys: R/S                      => B 5,5,5,1,5,5
+keys: C                        => A 6,6,4,4,4,0
+keys: R/S                      => B 5,5,0,2,6,6
+keys: 2 A                      => A 6,0,5,5,5,1
+keys: R/S                      => B 6,6,0,2,6,6
+keys: C                        => A 7,1,6,6,6,0
+keys: R/S                      => B 6,6,0,2,6,0
+keys: R/S                      => A=0,   B=2

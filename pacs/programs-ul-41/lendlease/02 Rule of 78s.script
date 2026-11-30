@@ -1,0 +1,13 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Lending and Leasing, book page 8 (PDF page 14), rebate example
+raw: 02 Rule of 78s.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 005
+xeq: RULE                      => N ?
+keys: 30 R/S                   => K ?
+keys: 25 R/S                   => PMT ?
+keys: 39.33 R/S                => FC ?
+keys: 180 R/S                  => REB=$5.81
+keys: R/S                      => BAL=$190.84

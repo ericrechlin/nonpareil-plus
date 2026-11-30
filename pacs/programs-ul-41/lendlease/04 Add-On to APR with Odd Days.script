@@ -1,0 +1,14 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Lending and Leasing, book page 22 (PDF page 28), car loan example
+raw: 04 Add-On to APR with Odd Days.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 008
+xeq: ADD                       => ODD ?
+keys: 18 R/S                   => N ?
+keys: 36 R/S                   => AIR ?
+keys: 6 R/S                    => PV ?
+keys: 3500 R/S                 => PMT=115.01
+keys: R/S                      => FC=640.36
+keys: R/S                      => APR=10.89

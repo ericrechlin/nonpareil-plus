@@ -1,0 +1,58 @@
+model: 41cx
+module: 82143a.mod
+source: HP-41C Users' Library Solutions: Applied Statistics I (English), STAT.02 book page 15 (PDF page 19), example 1 (ungrouped data)
+# Example 2 (log transform) is not keyed. The final display is the book's last printed line (sum f% = 100.000; the display shows Sigma as ?).
+# Model 41cx: the program (411 bytes) does not fit the emulated 41cv's free program memory (tool limit).
+raw: 02 Histogram - Normality Test.txt
+xeq: SIZE
+keys: 050
+xeq: FIX
+keys: 3
+keys: USER
+xeq: HIST
+keys: A
+keys: 10.025 R/S
+keys: 0.350 R/S
+keys: 12.200 R/S
+keys: 10.700 R/S
+keys: 12.100 R/S
+keys: 10.800 R/S
+keys: 12.900 R/S
+keys: 11.500 R/S
+keys: 11.900 R/S
+keys: 11.600 R/S
+keys: 11.800 R/S
+keys: 11.300 R/S
+keys: 10.400 R/S
+keys: 10.400 R/S
+keys: 11.200 R/S
+keys: 10.700 R/S
+keys: 10.700 R/S
+keys: 11.700 R/S
+keys: 11.600 R/S
+keys: 11.600 R/S
+keys: 10.800 R/S
+keys: 12.000 R/S
+keys: 11.100 R/S
+keys: 11.900 R/S
+keys: 11.000 R/S
+keys: 12.400 R/S
+keys: 12.300 R/S
+keys: 13.300 R/S
+keys: 11.900 R/S
+keys: 11.700 R/S
+keys: 12.200 R/S
+keys: 11.200 R/S
+keys: 10.200 R/S
+keys: 11.800 R/S
+keys: 11.800 R/S
+keys: 10.500 R/S
+keys: 10.900 R/S
+keys: 11.300 R/S
+keys: 11.800 R/S
+keys: 11.100 R/S
+keys: 11.600 R/S
+keys: 11.100 R/S
+keys: D
+wait: 20
+keys:                          => ?F%=100.000

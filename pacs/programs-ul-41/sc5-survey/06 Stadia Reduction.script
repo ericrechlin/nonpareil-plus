@@ -1,0 +1,66 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Surveying, program 02796C page 3-4 (PDF 87-88), sample problem 1 (the example HD, DE and elevations)
+# 295 steps: too long for a 41CV import, so a 41CX.
+raw: 06 Stadia Reduction.txt
+xeq: SIZE
+keys: 021
+xeq: STADIA                    => NO. PTS=?
+keys: 4 R/S                    => FIX 1,2?
+keys: 2 R/S                    => K=?
+keys: 100 R/S                  => C=?
+keys: 1.1 R/S                  => DSP V?
+keys: N R/S                    => DSP HD?
+keys: N R/S                    => DSP DE?
+keys: N R/S                    => DSP ELEV?
+keys: Y R/S                    => BEG ELEV=?
+keys: 103.5 R/S                => INT=?
+keys: 3.71 R/S                 => VERT?=?
+keys: 7.03 R/S                 => HI=?
+keys: R/S                      => ROD=?
+keys: R/S                      => ELEV 2=148.69
+keys: R/S                      => INT=?
+keys: 2.53 R/S                 => VERT?=?
+keys: 2.47 CHS R/S             => HI=?
+keys: R/S                      => ROD=?
+keys: R/S                      => ELEV 3=136.42
+keys: R/S                      => INT=?
+keys: 4.37 R/S                 => VERT?=?
+keys: 4.3 R/S                  => HI=?
+keys: R/S                      => ROD=?
+keys: R/S                      => ELEV 4=170.60
+keys: R/S                      => INT=?
+xeq: ADJ                       => DATA IN?
+keys: Y R/S                    => ?HD=1,055.42
+keys: R/S                      => ?DE=67.10
+keys: R/S                      => OPEN?
+keys: Y R/S                    => END ELEV=?
+keys: 172 R/S                  => ERROR=-1.40
+keys: R/S                      => DSP ADJ DE?
+keys: N R/S                    => ADJUST
+keys: R/S                      => ELEV 2=149.18
+keys: R/S                      => ELEV 3=137.24
+keys: R/S                      => ELEV 4=172.00
+# sample problem 2 (page 4): a closed level run with HD and DE known, no reduction run
+xeq: ADJ                       => DATA IN?
+keys: N R/S                    => FIX 1,2?
+keys: 1 R/S                    => ?HD=?
+keys: 919.7 R/S                => ERROR=?
+keys: .5 CHS R/S               => BEG ELEV=?
+keys: 157.2 R/S                => DSP ADJ DE?
+keys: Y R/S                    => ADJUST
+keys: R/S                      => HD 1-2=?
+keys: 350 R/S                  => DE 1-2=?
+keys: 27.3 R/S                 => ADJ DE=27.5
+keys: R/S                      => ELEV 2=184.7
+keys: R/S                      => HD 2-3=?
+keys: 272.3 R/S                => DE 2-3=?
+keys: 19.7 CHS R/S             => ADJ DE=-19.6
+keys: R/S                      => ELEV 3=165.1
+keys: R/S                      => HD 3-4=?
+keys: 117.4 R/S                => DE 3-4=?
+keys: 15.9 CHS R/S             => ADJ DE=-15.8
+keys: R/S                      => ELEV 4=149.3
+keys: R/S                      => HD 4-5=?
+keys: 180 R/S                  => DE 4-5=?
+keys: 7.8 R/S                  => ADJ DE=7.9
+keys: R/S                      => ELEV 5=157.2

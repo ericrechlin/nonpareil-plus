@@ -1,0 +1,24 @@
+model: 41cv
+module: 82143a.mod
+source: HP-41 Users' Library Solutions: HVAC, book pages 19-20 (PDF 23-24), examples 1 and 2
+raw: 04 Air Duct Conversion.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 003
+# Example 1: 15 x 8 in rectangular duct -> round. With the printer plugged in D=12.00 goes to the tape and the
+# program returns to the next a prompt.
+keys: XEQ ALPHA R E C shift - R N D ALPHA => a=?
+keys: 15 R/S                   => b=?
+keys: 8 R/S                    => a=?
+print: a=15.00
+print: b=8.00
+print: D=12.00
+# Example 2: 30 in round duct, 24 in one side -> other side (b=32 on the tape)
+keys: XEQ ALPHA R N D shift - R E C ALPHA => D=?
+keys: 30 R/S                   => a=?
+keys: 24 R/S                   => D=?
+print: D=30.00
+print: a=24.00
+# The book prints "b=32"; the calculator in FIX 2 prints b=32.00.
+print: b=32.00

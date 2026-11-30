@@ -1,0 +1,85 @@
+model: 41cx
+module: CARD-RDR.MOD
+source: HP-41 Users' Library Solutions: Applied Statistics II, STAT.15 book page 47 (PDF page 51), example 1
+# Model 41cx: the program (830 bytes) does not fit the emulated 41cv's free program memory (tool limit).
+raw: 15 Analysis of Covariance.txt
+xeq: SIZE
+keys: 055
+xeq: FIX
+keys: 2
+keys: USER
+xeq: ANCOVA
+keys: 3 R/S
+keys: 1.5 R/S
+keys: 26.8 R/S
+keys: 3 R/S
+keys: 24.2 R/S
+keys: 4.2 R/S
+keys: 25.8 R/S
+keys: 3.1 R/S
+keys: 23.5 R/S
+keys: 7.6 R/S
+keys: 19.9 R/S
+keys: 2.5 R/S
+keys: 25.3 R/S
+keys: 2.2 R/S
+keys: 26.2 R/S
+keys: 1.4 R/S
+keys: 24.8 R/S
+keys: B
+keys:                          => MOY.Y=24.56
+keys: 3.4 R/S
+keys: 29.3 R/S
+keys: 2.6 R/S
+keys: 27.9 R/S
+keys: 2.4 R/S
+keys: 32.1 R/S
+keys: 4.9 R/S
+keys: 24.1 R/S
+keys: 1.8 R/S
+keys: 24.6 R/S
+keys: 8.2 R/S
+keys: 24.4 R/S
+keys: 2.9 R/S
+keys: 29.7 R/S
+keys: 3.2 R/S
+keys: 35.4 R/S
+keys: B
+keys:                          => MOY.Y=28.44
+keys: 1.8 R/S
+keys: 32.5 R/S
+keys: 2.3 R/S
+keys: 29.2 R/S
+keys: 7 R/S
+keys: 30.4 R/S
+keys: 11.9 R/S
+keys: 22.5 R/S
+keys: 13.4 R/S
+keys: 27.3 R/S
+# the 13.40 was a keying error: call E, repeat the erroneous pair, then the correct one
+keys: E
+keys: 13.4 R/S
+keys: 27.3 R/S
+keys: 3.4 R/S
+keys: 27.3 R/S
+keys: 2.6 R/S
+keys: 37.9 R/S
+keys: 2.8 R/S
+keys: 30.8 R/S
+keys: 3.1 R/S
+keys: 29.5 R/S
+keys: B
+wait: 20
+keys:                          => S=2.97
+keys: 24.08 R/S
+keys: 28.38 R/S
+keys: 8 R/S
+keys: 8 R/S
+keys: 
+keys:                          => T.0,05=2.09
+keys: 24.08 R/S
+keys: 30.56 R/S
+keys: 8 R/S
+keys: 8 R/S
+keys: 
+keys:                          => T.0,05=2.09

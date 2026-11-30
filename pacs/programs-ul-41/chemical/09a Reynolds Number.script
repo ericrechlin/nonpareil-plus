@@ -1,0 +1,15 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Chemical Engineering, book page 59 (PDF page 63), Reynolds number of water in a 6 inch pipe
+raw: 09a Reynolds Number.txt
+# The tape prints the label as "Re" (lower case e, byte 65); the book keys XEQ ALPHA RE ALPHA, which the
+# calculator does not find (NONEXISTENT), and lower case cannot be keyed, so the program is started with
+# GTO .001 R/S at its LBL "Re" (line 1). The prompts then run as in the book.
+xeq: SIZE
+keys: 009
+keys: shift RCL . 0 0 1
+keys: R/S                      => X
+keys: 6 ENTER 12 / R/S         => V
+keys: 37 R/S                   => D
+keys: 62.3 R/S                 => U
+keys: .76 EEX 3 CHS R/S        => Re
+keys: R/S                      => Re=1.517E6

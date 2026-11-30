@@ -1,0 +1,158 @@
+; model: 41cx
+; title: AMN Computation of Alternative Minimum Tax
+; source: HP-41 Users' Library Solutions: 1981 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1981-en.pdf
+
+; AMN - Computation of Alternative Minimum Tax (Form 6251), book pages 95-101 (PDF pages 99-105); listing on book pages 100-101.
+01 LBL "AMN"
+02 LBL 00
+03 "ALT MIN TAX"
+04 FS?C 25
+05 FC? 21
+06 PROMPT
+07 XEQ "P"
+08 RCL 06
+09 "AGI"
+10 XEQ "Y"
+11 RCL 21
+12 "DEDS"
+13 XEQ "Y"
+14 XEQ "ZB"
+15 "ZBA"
+16 XEQ "Y"
+17 +
+18 RCL 09
+19 1 E3
+20 *
+21 "EXMPS"
+22 XEQ "Y"
+23 +
+24 "2d"
+25 XEQ "Y"
+26 -
+27 "L3"
+28 XEQ "Y"
+29 RCL 44
+30 "AID"
+31 XEQ "Y"
+32 RCL 47
+33 "CGD"
+34 XEQ "Y"
+35 +
+36 "4c"
+37 XEQ "Y"
+38 +
+39 STO 01
+40 "AMTI"
+41 XEQ "Y"
+42 XEQ 07
+43 "IV.D"
+44 XEQ "Y"
+45 X<> 01
+46 RCL 49
+47 X=0?
+48 GTO 06
+49 RDN
+50 1 E5
+51 GTO IND 08
+52 LBL 03
+53 2
+54 /
+55 LBL 05
+56 LBL 04
+57 LBL 01
+58 LBL 02
+59 X<>Y
+60 X<=Y?
+61 GTO 06
+62 "22"
+63 XEQ "Y"
+64 RCL 50
+65 "23"
+66 XEQ "Y"
+67 -
+68 "24"
+69 XEQ "Y"
+70 XEQ 07
+71 "25"
+72 XEQ "Y"
+73 RCL 50
+74 5
+75 /
+76 "26"
+77 XEQ "Y"
+78 +
+79 "27"
+80 XEQ "Y"
+81 RCL 01
+82 X>Y?
+83 X<>Y
+84 STO 01
+85 LBL 06
+86 RCL 01
+87 "L6"
+88 XEQ "Y"
+89 RCL 27
+90 "FT47"
+91 XEQ "Y"
+92 RCL 23
+93 "MIN TX"
+94 XEQ "Y"
+95 +
+96 "L10"
+97 XEQ "Y"
+98 -
+99 X<0?
+100 CLX
+101 STO 24
+102 "AMN TX"
+103 XEQ "V"
+104 FC?C 06
+105 GTO 00
+106 ADV
+107 GTO "F4"
+108 LBL 07
+109 0
+110 STO 00
+111 RDN
+112 1 E4
+113 2
+114 CF 02
+115 GTO IND 08
+116 LBL 03
+117 ST/ Y
+118 SF 02
+119 LBL 05
+120 LBL 04
+121 LBL 01
+122 LBL 02
+123 RDN
+124 /
+125 2
+126 10
+127 XEQ 08
+128 4
+129 10
+130 XEQ 08
+131 4
+132 5
+133 XEQ 08
+134 RCL 00
+135 1 E2
+136 2
+137 FS?C 02
+138 ST/ Y
+139 RDN
+140 *
+141 RTN
+142 LBL 08
+143 RDN
+144 -
+145 X<0?
+146 0
+147 RCL X
+148 R↑
+149 *
+150 ST+ 00
+151 RDN
+152 .END.

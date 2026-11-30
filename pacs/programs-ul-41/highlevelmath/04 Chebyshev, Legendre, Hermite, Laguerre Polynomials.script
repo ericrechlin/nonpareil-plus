@@ -1,0 +1,19 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: High-Level Math, book page 28 (PDF page 32), examples 1-4
+raw: 04 Chebyshev, Legendre, Hermite, Laguerre Polynomials.txt
+xeq: SIZE
+keys: 007
+xeq: T                        => N?
+keys: 3 R/S                   => X?
+keys: .4 R/S                  => T3(0.40)=-0.94
+xeq: P                        => N?
+keys: 10 R/S                  => X?
+keys: 0.98 R/S                => P10(0.98)=0.16
+xeq: H                        => N?
+keys: 5 R/S                   => X?
+keys: 3 R/S                   => (3.00)=3,816.00   # the book shows H5(3.00)=3,816.00; the display holds the last 12 cells
+xeq: L                        => N?
+keys: 6 R/S                   => X?
+keys: 3 R/S                   => L6(3.00)=-0.01
+xeq: FIX
+keys: 4                       => -0.0125

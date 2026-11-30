@@ -1,0 +1,1280 @@
+[
+  {
+    "member": "BD1-01B_1 Internal Rate Of Return.hpp",
+    "member_sha256": "1e9371dadcf2f41bd5d60510b765b9c4f2d0c9e167c9ce1d34fb243ddb493d9b",
+    "reference": "BD-01A.xml",
+    "reference_sha256": "7d0676306cd669784a0b9eb7e536c2cb87b5556a1b75e53b6edf3ec1525bd9dd",
+    "header_source": "3000222",
+    "header_reference": "3000222",
+    "different_words": []
+  },
+  {
+    "member": "BD1-01B_2 Internal Rate Of Return.hpp",
+    "member_sha256": "43864062342b1cdf3a705c63bc875b82c1d7008c8212d117b0263f460fbe7f96",
+    "reference": "BD-01A-2.xml",
+    "reference_sha256": "b8b00cbd85568f71fc2b2ebc34ceded940a4414c1610cd7aa36ffb0a70d36df6",
+    "header_source": "4000222",
+    "header_reference": "4000222",
+    "different_words": []
+  },
+  {
+    "member": "BD1-02B_1 IRR--Groups.hpp",
+    "member_sha256": "6fa496282b3f572fdeee906ecf723cc5f9a0d865acaa7d814b83b0f89ba128c0",
+    "reference": "BD-02A.xml",
+    "reference_sha256": "aa78235bd4d928f8037b196b191aa0f7a809c5a6d2c20a8abef269b343e6ec2f",
+    "header_source": "3000422",
+    "header_reference": "3000422",
+    "different_words": []
+  },
+  {
+    "member": "BD1-02B_2 IRR--Groups.hpp",
+    "member_sha256": "a15dc30b9621ce9535f15eb47c3faf4d48e519b3ca7efc2da8d941340404bab1",
+    "reference": "BD-02A-2.xml",
+    "reference_sha256": "35f74a0cdbe9e9a24193e1eb41747a979d02dc7819e0ac61158fab0f5f887e50",
+    "header_source": "4000422",
+    "header_reference": "4000422",
+    "different_words": []
+  },
+  {
+    "member": "BD1-03A_1 DCF-NPV.hpp",
+    "member_sha256": "eabaa70cd591fcf3b20db9c3175132b958f67f8546fe2d0d3ece52db71ece670",
+    "reference": "BD-03A.xml",
+    "reference_sha256": "85e6c8d93c83cfb556bdf95794a21216eb41982881c1889fb17fad262bfc47d0",
+    "header_source": "3100222",
+    "header_reference": "3100222",
+    "different_words": []
+  },
+  {
+    "member": "BD1-04A_1 Direct Reduction Loans,Sinking Fund.hpp",
+    "member_sha256": "1dc0757f0fd32f61e1254f33762e9693572feeddc596fd9f8f31047676f7c53d",
+    "reference": "BD-04A.xml",
+    "reference_sha256": "dab6d6ee3f5548533c7bab9919524b3e8358cf6ba5bfecab241b02c4d1b47466",
+    "header_source": "3000222",
+    "header_reference": "3000222",
+    "different_words": []
+  },
+  {
+    "member": "BD1-04A_2 Direct Reduction Loans,Sinking Fund.hpp",
+    "member_sha256": "7eddd73922096bf393acaabe414da2a37c06c325dcc70135e3f276ec3fa1e529",
+    "reference": "BD-04A-2.xml",
+    "reference_sha256": "d7fa8ce06daa1d7e81bac7ff6078273ffabb8c20e4afdda37b1b3c26498c0bc2",
+    "header_source": "4000222",
+    "header_reference": "4000222",
+    "different_words": []
+  },
+  {
+    "member": "BD1-05A_1 Accumulated Int,Remaining Bal.hpp",
+    "member_sha256": "fca2197dc891d2336489329cd54fe7068a1ff5da03c6855dfa464dc36a5afad6",
+    "reference": "BD-05A.xml",
+    "reference_sha256": "f109c1c0b6b27946c0689dabb1c43b8d275eb8f4af3b26dba30a7afae1ae456a",
+    "header_source": "3000222",
+    "header_reference": "3000222",
+    "different_words": []
+  },
+  {
+    "member": "BD1-05A_2 Accumulated Int,Remaining Bal.hpp",
+    "member_sha256": "2c42bfb57848f9e0bd1acdf060b8cc4bd378fa164197e797435e9db374684d4b",
+    "reference": "BD-05A-2.xml",
+    "reference_sha256": "265e59afbf51387544f81088e6ad21a99ea93d0ce5f36d8d73dcf7f50f1b4635",
+    "header_source": "4000222",
+    "header_reference": "4000222",
+    "different_words": [
+      7,
+      33
+    ],
+    "different_packed_payload_bytes": [
+      {
+        "offset": 22,
+        "source": "e0",
+        "reference": "00"
+      },
+      {
+        "offset": 23,
+        "source": "50",
+        "reference": "00"
+      },
+      {
+        "offset": 24,
+        "source": "07",
+        "reference": "00"
+      }
+    ]
+  },
+  {
+    "member": "BD1-06A_1 Wrap-Around Mortgage.hpp",
+    "member_sha256": "c551dca11c045c66c20895500fdcb89d2b9919e79c0f126975ae203af8549e08",
+    "reference": "BD-06A.xml",
+    "reference_sha256": "6ea2808aacbac57433dd3de65c0af868ec669870d3edbbd6815b5025383b2af4",
+    "header_source": "3000222",
+    "header_reference": "3000222",
+    "different_words": []
+  },
+  {
+    "member": "BD1-06A_2 Wrap-Around Mortgage.hpp",
+    "member_sha256": "cd1fdff896fd061cb46fdcf502ff400c24e0a94c23563596859f39e8e3f45f43",
+    "reference": "BD-06A-2.xml",
+    "reference_sha256": "33720b570071eab34db3af6fb968c2d1efb8c1f8087e20dca4e161a61bfa9139",
+    "header_source": "4000222",
+    "header_reference": "4000222",
+    "different_words": []
+  },
+  {
+    "member": "BD1-07A_1 Const Pmt To Principal.hpp",
+    "member_sha256": "f37af0c5cd7f20f6ca9691bc59a4f333ca635a61f28f123306a74cfd9d233c10",
+    "reference": "BD-07A.xml",
+    "reference_sha256": "62b32ad8a594618ce3648dd366e53eca1fce3030774b95a2554b584db0a97808",
+    "header_source": "3100222",
+    "header_reference": "3100222",
+    "different_words": []
+  },
+  {
+    "member": "BD1-08A_1 Add-On,Rule Of 78's.hpp",
+    "member_sha256": "328707bcd91dbdb89055cd7f1f1455c54a7c4d45a8968783dac9bab67796f8f7",
+    "reference": "BD-08A.xml",
+    "reference_sha256": "ea488c26b68b910b255ce6b41333b2b491abadb70bdeed39b369f1d2693107d5",
+    "header_source": "3000222",
+    "header_reference": "3000222",
+    "different_words": []
+  },
+  {
+    "member": "BD1-08A_2 Add-On,Rule Of 78's.hpp",
+    "member_sha256": "a0fbe6e86e891b46ce3ce0abb0e90256e5259603f22c22c81e7c36d27b64e6a2",
+    "reference": "BD-08A-2.xml",
+    "reference_sha256": "441af9a6e2fb60489fe4315476fd6a254a013b16e82fab3fb87e149225d19e14",
+    "header_source": "4000222",
+    "header_reference": "4000222",
+    "different_words": []
+  },
+  {
+    "member": "BD1-09A_1 Savings Plan - Leases.hpp",
+    "member_sha256": "64cef0b43a1061b202a77cf752544b7c66e9ed9ef60f3a4ee14409c7e55e4285",
+    "reference": "BD-09A.xml",
+    "reference_sha256": "8766992d19745072babffed2c09a52fa4e270d4caab90a509a78158320cf9201",
+    "header_source": "3000222",
+    "header_reference": "3000222",
+    "different_words": []
+  },
+  {
+    "member": "BD1-09A_2 Savings Plan - Leases.hpp",
+    "member_sha256": "952f4b847d0c2a8ded1a546b8a4eb80b34d62af8ade7702b09a1ee2b18f0c851",
+    "reference": "BD-09A-2.xml",
+    "reference_sha256": "4b5838a0d60575cb148f1a65afd3ce78f56c048b0f47d45ff33bdb797744dde3",
+    "header_source": "4000222",
+    "header_reference": "4000222",
+    "different_words": [
+      11,
+      33
+    ],
+    "different_packed_payload_bytes": [
+      {
+        "offset": 37,
+        "source": "15",
+        "reference": "75"
+      },
+      {
+        "offset": 38,
+        "source": "e3",
+        "reference": "e4"
+      }
+    ]
+  },
+  {
+    "member": "BD1-10A_1 Advance Payments.hpp",
+    "member_sha256": "670b67831c8b6ad9bd8467372fd15eb57c288ef4101752d8dcec4f9677e7980a",
+    "reference": "BD-10A.xml",
+    "reference_sha256": "b9b5ccb00ee831bf64e5b466c9563471860a953dbb2a5b6aeb6a2fb81ecf8316",
+    "header_source": "3000222",
+    "header_reference": "3000222",
+    "different_words": []
+  },
+  {
+    "member": "BD1-10A_2 Advance Payments.hpp",
+    "member_sha256": "b5738b656b6f73509b871584dd4fae295aee4d858515ca52581cd6dceffff0f4",
+    "reference": "BD-10A-2.xml",
+    "reference_sha256": "65382e886393512357d2cc982f26d4ddce5efdc60d20cb27b1c73912286f3e4b",
+    "header_source": "4000222",
+    "header_reference": "4000222",
+    "different_words": []
+  },
+  {
+    "member": "BD1-11A_1 Savings, Diff Per-Yr.hpp",
+    "member_sha256": "585829fa4f69747918f11d62867efdf967b1f038eb35fb1bae3ed908dafa0785",
+    "reference": "BD-11A.xml",
+    "reference_sha256": "8787ac2968ae8b837aa8507623c75ef79a120b92788606066676ea271fd0b2fe",
+    "header_source": "3000222",
+    "header_reference": "3000222",
+    "different_words": []
+  },
+  {
+    "member": "BD1-11A_2 Savings, Diff Per-Yr.hpp",
+    "member_sha256": "70879f4378416fd04c865cce709b64cac68e540026bd2e141d66c45874f38c2c",
+    "reference": "BD-11A-2.xml",
+    "reference_sha256": "d52ada1910cef2c357bc40dd4d49b10bd8e2d5a03ab33b0356c688b6c67c5df1",
+    "header_source": "4000222",
+    "header_reference": "4000222",
+    "different_words": []
+  },
+  {
+    "member": "BD1-12A_1 Simple Int,Int Conv.hpp",
+    "member_sha256": "87214564ae65b0b9e508bd958c2a834603ad00f65fc1fe1b2ef14b787f329159",
+    "reference": "BD-12A.xml",
+    "reference_sha256": "e837657d8cd2c7753c208ce9fedff6918708f63a4ec987294a9834098cfe4990",
+    "header_source": "3000222",
+    "header_reference": "3000222",
+    "different_words": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "different_packed_payload_bytes": [
+      {
+        "offset": 0,
+        "source": "81",
+        "reference": "59"
+      },
+      {
+        "offset": 1,
+        "source": "59",
+        "reference": "71"
+      },
+      {
+        "offset": 2,
+        "source": "71",
+        "reference": "93"
+      },
+      {
+        "offset": 3,
+        "source": "33",
+        "reference": "39"
+      },
+      {
+        "offset": 4,
+        "source": "31",
+        "reference": "61"
+      },
+      {
+        "offset": 5,
+        "source": "61",
+        "reference": "01"
+      },
+      {
+        "offset": 6,
+        "source": "01",
+        "reference": "81"
+      },
+      {
+        "offset": 7,
+        "source": "af",
+        "reference": "b9"
+      },
+      {
+        "offset": 8,
+        "source": "b9",
+        "reference": "e5"
+      },
+      {
+        "offset": 9,
+        "source": "e5",
+        "reference": "a0"
+      },
+      {
+        "offset": 10,
+        "source": "90",
+        "reference": "05"
+      },
+      {
+        "offset": 11,
+        "source": "09",
+        "reference": "01"
+      },
+      {
+        "offset": 12,
+        "source": "01",
+        "reference": "a0"
+      },
+      {
+        "offset": 13,
+        "source": "a0",
+        "reference": "af"
+      },
+      {
+        "offset": 14,
+        "source": "17",
+        "reference": "9f"
+      },
+      {
+        "offset": 15,
+        "source": "9f",
+        "reference": "c3"
+      },
+      {
+        "offset": 16,
+        "source": "c3",
+        "reference": "e7"
+      },
+      {
+        "offset": 17,
+        "source": "a7",
+        "reference": "01"
+      },
+      {
+        "offset": 18,
+        "source": "05",
+        "reference": "dd"
+      },
+      {
+        "offset": 19,
+        "source": "dd",
+        "reference": "87"
+      },
+      {
+        "offset": 20,
+        "source": "87",
+        "reference": "17"
+      },
+      {
+        "offset": 21,
+        "source": "e9",
+        "reference": "00"
+      },
+      {
+        "offset": 22,
+        "source": "00",
+        "reference": "ef"
+      },
+      {
+        "offset": 23,
+        "source": "ef",
+        "reference": "97"
+      },
+      {
+        "offset": 24,
+        "source": "e7",
+        "reference": "b7"
+      },
+      {
+        "offset": 25,
+        "source": "b1",
+        "reference": "e7"
+      },
+      {
+        "offset": 26,
+        "source": "e7",
+        "reference": "a1"
+      },
+      {
+        "offset": 27,
+        "source": "a1",
+        "reference": "e9"
+      },
+      {
+        "offset": 28,
+        "source": "21",
+        "reference": "e1"
+      },
+      {
+        "offset": 29,
+        "source": "e1",
+        "reference": "b1"
+      },
+      {
+        "offset": 30,
+        "source": "b1",
+        "reference": "39"
+      },
+      {
+        "offset": 31,
+        "source": "99",
+        "reference": "14"
+      },
+      {
+        "offset": 32,
+        "source": "17",
+        "reference": "bd"
+      },
+      {
+        "offset": 33,
+        "source": "bd",
+        "reference": "df"
+      },
+      {
+        "offset": 34,
+        "source": "df",
+        "reference": "21"
+      },
+      {
+        "offset": 35,
+        "source": "a0",
+        "reference": "25"
+      },
+      {
+        "offset": 36,
+        "source": "25",
+        "reference": "8d"
+      },
+      {
+        "offset": 37,
+        "source": "8d",
+        "reference": "d7"
+      },
+      {
+        "offset": 38,
+        "source": "37",
+        "reference": "97"
+      },
+      {
+        "offset": 39,
+        "source": "94",
+        "reference": "b3"
+      },
+      {
+        "offset": 40,
+        "source": "b3",
+        "reference": "e5"
+      },
+      {
+        "offset": 41,
+        "source": "e5",
+        "reference": "a0"
+      },
+      {
+        "offset": 42,
+        "source": "e7",
+        "reference": "c1"
+      },
+      {
+        "offset": 43,
+        "source": "c1",
+        "reference": "e7"
+      },
+      {
+        "offset": 44,
+        "source": "e7",
+        "reference": "d1"
+      },
+      {
+        "offset": 45,
+        "source": "d1",
+        "reference": "31"
+      },
+      {
+        "offset": 46,
+        "source": "37",
+        "reference": "9f"
+      },
+      {
+        "offset": 47,
+        "source": "9f",
+        "reference": "a3"
+      },
+      {
+        "offset": 48,
+        "source": "a3",
+        "reference": "e7"
+      },
+      {
+        "offset": 49,
+        "source": "e9",
+        "reference": "20"
+      },
+      {
+        "offset": 50,
+        "source": "20",
+        "reference": "9f"
+      },
+      {
+        "offset": 51,
+        "source": "9f",
+        "reference": "e7"
+      },
+      {
+        "offset": 52,
+        "source": "d7",
+        "reference": "27"
+      },
+      {
+        "offset": 53,
+        "source": "21",
+        "reference": "91"
+      },
+      {
+        "offset": 54,
+        "source": "91",
+        "reference": "b3"
+      },
+      {
+        "offset": 55,
+        "source": "b3",
+        "reference": "e9"
+      },
+      {
+        "offset": 56,
+        "source": "b9",
+        "reference": "e5"
+      },
+      {
+        "offset": 57,
+        "source": "e5",
+        "reference": "a0"
+      },
+      {
+        "offset": 58,
+        "source": "a0",
+        "reference": "45"
+      },
+      {
+        "offset": 59,
+        "source": "e5",
+        "reference": "3d"
+      },
+      {
+        "offset": 60,
+        "source": "37",
+        "reference": "cd"
+      },
+      {
+        "offset": 61,
+        "source": "cd",
+        "reference": "cf"
+      },
+      {
+        "offset": 62,
+        "source": "cf",
+        "reference": "b9"
+      },
+      {
+        "offset": 63,
+        "source": "9f",
+        "reference": "a3"
+      },
+      {
+        "offset": 64,
+        "source": "a3",
+        "reference": "e7"
+      },
+      {
+        "offset": 65,
+        "source": "e7",
+        "reference": "b1"
+      },
+      {
+        "offset": 66,
+        "source": "41",
+        "reference": "d7"
+      },
+      {
+        "offset": 67,
+        "source": "dd",
+        "reference": "87"
+      },
+      {
+        "offset": 68,
+        "source": "87",
+        "reference": "57"
+      },
+      {
+        "offset": 69,
+        "source": "57",
+        "reference": "9f"
+      },
+      {
+        "offset": 70,
+        "source": "40",
+        "reference": "ef"
+      },
+      {
+        "offset": 71,
+        "source": "ef",
+        "reference": "97"
+      },
+      {
+        "offset": 72,
+        "source": "97",
+        "reference": "57"
+      },
+      {
+        "offset": 73,
+        "source": "b7",
+        "reference": "ed"
+      },
+      {
+        "offset": 74,
+        "source": "e7",
+        "reference": "c1"
+      },
+      {
+        "offset": 75,
+        "source": "c1",
+        "reference": "e9"
+      },
+      {
+        "offset": 76,
+        "source": "e9",
+        "reference": "40"
+      },
+      {
+        "offset": 77,
+        "source": "e5",
+        "reference": "c0"
+      },
+      {
+        "offset": 78,
+        "source": "c0",
+        "reference": "a7"
+      },
+      {
+        "offset": 79,
+        "source": "a7",
+        "reference": "87"
+      },
+      {
+        "offset": 80,
+        "source": "57",
+        "reference": "d7"
+      },
+      {
+        "offset": 81,
+        "source": "dd",
+        "reference": "df"
+      },
+      {
+        "offset": 82,
+        "source": "df",
+        "reference": "b9"
+      },
+      {
+        "offset": 83,
+        "source": "b9",
+        "reference": "e5"
+      },
+      {
+        "offset": 84,
+        "source": "e0",
+        "reference": "ef"
+      },
+      {
+        "offset": 85,
+        "source": "ef",
+        "reference": "c9"
+      },
+      {
+        "offset": 86,
+        "source": "c9",
+        "reference": "b8"
+      },
+      {
+        "offset": 87,
+        "source": "88",
+        "reference": "65"
+      },
+      {
+        "offset": 88,
+        "source": "67",
+        "reference": "db"
+      },
+      {
+        "offset": 89,
+        "source": "db",
+        "reference": "e9"
+      },
+      {
+        "offset": 90,
+        "source": "e9",
+        "reference": "e0"
+      },
+      {
+        "offset": 91,
+        "source": "97",
+        "reference": "67"
+      },
+      {
+        "offset": 92,
+        "source": "67",
+        "reference": "eb"
+      },
+      {
+        "offset": 93,
+        "source": "eb",
+        "reference": "e9"
+      },
+      {
+        "offset": 94,
+        "source": "b9",
+        "reference": "e0"
+      },
+      {
+        "offset": 95,
+        "source": "e5",
+        "reference": "c0"
+      },
+      {
+        "offset": 96,
+        "source": "c0",
+        "reference": "a7"
+      },
+      {
+        "offset": 97,
+        "source": "a7",
+        "reference": "97"
+      },
+      {
+        "offset": 98,
+        "source": "97",
+        "reference": "b3"
+      },
+      {
+        "offset": 99,
+        "source": "b3",
+        "reference": "97"
+      },
+      {
+        "offset": 100,
+        "source": "97",
+        "reference": "e3"
+      },
+      {
+        "offset": 101,
+        "source": "e3",
+        "reference": "60"
+      },
+      {
+        "offset": 102,
+        "source": "60",
+        "reference": "ef"
+      },
+      {
+        "offset": 103,
+        "source": "ef",
+        "reference": "c1"
+      },
+      {
+        "offset": 104,
+        "source": "c1",
+        "reference": "97"
+      },
+      {
+        "offset": 105,
+        "source": "b0",
+        "reference": "be"
+      },
+      {
+        "offset": 106,
+        "source": "be",
+        "reference": "b9"
+      },
+      {
+        "offset": 107,
+        "source": "b9",
+        "reference": "e5"
+      },
+      {
+        "offset": 108,
+        "source": "e5",
+        "reference": "a0"
+      },
+      {
+        "offset": 109,
+        "source": "a0",
+        "reference": "ae"
+      },
+      {
+        "offset": 110,
+        "source": "ae",
+        "reference": "e9"
+      },
+      {
+        "offset": 111,
+        "source": "e9",
+        "reference": "b0"
+      }
+    ]
+  },
+  {
+    "member": "BD1-12A_2 Simple Int,Int Conv.hpp",
+    "member_sha256": "8d970194b05c8cef064e73f3733b8a09f0143395e5cbb9e011c895127840ca17",
+    "reference": "BD-12A-2.xml",
+    "reference_sha256": "c8348092ba67c9cac2ca7cbe5865f5f085c11f6811a7d7aee481f914b418ebb9",
+    "header_source": "4000222",
+    "header_reference": "4000222",
+    "different_words": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      24,
+      33
+    ],
+    "different_packed_payload_bytes": [
+      {
+        "offset": 0,
+        "source": "e1",
+        "reference": "11"
+      },
+      {
+        "offset": 1,
+        "source": "11",
+        "reference": "71"
+      },
+      {
+        "offset": 2,
+        "source": "71",
+        "reference": "a3"
+      },
+      {
+        "offset": 3,
+        "source": "e3",
+        "reference": "c7"
+      },
+      {
+        "offset": 4,
+        "source": "c0",
+        "reference": "d7"
+      },
+      {
+        "offset": 5,
+        "source": "d7",
+        "reference": "21"
+      },
+      {
+        "offset": 6,
+        "source": "21",
+        "reference": "e1"
+      },
+      {
+        "offset": 7,
+        "source": "81",
+        "reference": "a3"
+      },
+      {
+        "offset": 8,
+        "source": "a3",
+        "reference": "97"
+      },
+      {
+        "offset": 9,
+        "source": "97",
+        "reference": "d3"
+      },
+      {
+        "offset": 10,
+        "source": "a3",
+        "reference": "11"
+      },
+      {
+        "offset": 11,
+        "source": "17",
+        "reference": "60"
+      },
+      {
+        "offset": 12,
+        "source": "60",
+        "reference": "10"
+      },
+      {
+        "offset": 13,
+        "source": "10",
+        "reference": "81"
+      },
+      {
+        "offset": 14,
+        "source": "e9",
+        "reference": "c0"
+      },
+      {
+        "offset": 15,
+        "source": "c0",
+        "reference": "ce"
+      },
+      {
+        "offset": 16,
+        "source": "ce",
+        "reference": "b9"
+      },
+      {
+        "offset": 17,
+        "source": "d9",
+        "reference": "25"
+      },
+      {
+        "offset": 18,
+        "source": "21",
+        "reference": "91"
+      },
+      {
+        "offset": 19,
+        "source": "91",
+        "reference": "b3"
+      },
+      {
+        "offset": 20,
+        "source": "b3",
+        "reference": "e9"
+      },
+      {
+        "offset": 21,
+        "source": "d7",
+        "reference": "21"
+      },
+      {
+        "offset": 22,
+        "source": "21",
+        "reference": "91"
+      },
+      {
+        "offset": 23,
+        "source": "91",
+        "reference": "e3"
+      },
+      {
+        "offset": 24,
+        "source": "b3",
+        "reference": "e1"
+      },
+      {
+        "offset": 25,
+        "source": "e5",
+        "reference": "b0"
+      },
+      {
+        "offset": 26,
+        "source": "b0",
+        "reference": "a7"
+      },
+      {
+        "offset": 27,
+        "source": "a7",
+        "reference": "d7"
+      },
+      {
+        "offset": 28,
+        "source": "67",
+        "reference": "10"
+      },
+      {
+        "offset": 29,
+        "source": "10",
+        "reference": "81"
+      },
+      {
+        "offset": 30,
+        "source": "81",
+        "reference": "d3"
+      },
+      {
+        "offset": 31,
+        "source": "e3",
+        "reference": "11"
+      },
+      {
+        "offset": 32,
+        "source": "11",
+        "reference": "71"
+      },
+      {
+        "offset": 33,
+        "source": "71",
+        "reference": "a3"
+      },
+      {
+        "offset": 34,
+        "source": "a3",
+        "reference": "67"
+      },
+      {
+        "offset": 35,
+        "source": "e9",
+        "reference": "d0"
+      },
+      {
+        "offset": 36,
+        "source": "d0",
+        "reference": "de"
+      },
+      {
+        "offset": 37,
+        "source": "de",
+        "reference": "b9"
+      },
+      {
+        "offset": 38,
+        "source": "d9",
+        "reference": "25"
+      },
+      {
+        "offset": 39,
+        "source": "21",
+        "reference": "91"
+      },
+      {
+        "offset": 40,
+        "source": "91",
+        "reference": "c3"
+      },
+      {
+        "offset": 41,
+        "source": "c3",
+        "reference": "e9"
+      },
+      {
+        "offset": 42,
+        "source": "21",
+        "reference": "e1"
+      },
+      {
+        "offset": 43,
+        "source": "e1",
+        "reference": "11"
+      },
+      {
+        "offset": 44,
+        "source": "11",
+        "reference": "71"
+      },
+      {
+        "offset": 45,
+        "source": "b1",
+        "reference": "e3"
+      },
+      {
+        "offset": 46,
+        "source": "e5",
+        "reference": "e0"
+      },
+      {
+        "offset": 47,
+        "source": "e0",
+        "reference": "d7"
+      },
+      {
+        "offset": 48,
+        "source": "d7",
+        "reference": "21"
+      },
+      {
+        "offset": 49,
+        "source": "91",
+        "reference": "d3"
+      },
+      {
+        "offset": 50,
+        "source": "d3",
+        "reference": "e9"
+      },
+      {
+        "offset": 51,
+        "source": "e9",
+        "reference": "e0"
+      },
+      {
+        "offset": 52,
+        "source": "70",
+        "reference": "7e"
+      },
+      {
+        "offset": 53,
+        "source": "73",
+        "reference": "d0"
+      },
+      {
+        "offset": 54,
+        "source": "d0",
+        "reference": "21"
+      },
+      {
+        "offset": 55,
+        "source": "21",
+        "reference": "91"
+      },
+      {
+        "offset": 56,
+        "source": "d0",
+        "reference": "77"
+      },
+      {
+        "offset": 57,
+        "source": "77",
+        "reference": "df"
+      },
+      {
+        "offset": 58,
+        "source": "df",
+        "reference": "21"
+      },
+      {
+        "offset": 60,
+        "source": "ee",
+        "reference": "b9"
+      },
+      {
+        "offset": 61,
+        "source": "b9",
+        "reference": "e5"
+      },
+      {
+        "offset": 62,
+        "source": "e5",
+        "reference": "d0"
+      },
+      {
+        "offset": 63,
+        "source": "81",
+        "reference": "d3"
+      },
+      {
+        "offset": 64,
+        "source": "d3",
+        "reference": "21"
+      },
+      {
+        "offset": 65,
+        "source": "21",
+        "reference": "91"
+      },
+      {
+        "offset": 66,
+        "source": "21",
+        "reference": "e3"
+      },
+      {
+        "offset": 67,
+        "source": "e1",
+        "reference": "81"
+      },
+      {
+        "offset": 68,
+        "source": "81",
+        "reference": "10"
+      },
+      {
+        "offset": 69,
+        "source": "10",
+        "reference": "81"
+      },
+      {
+        "offset": 70,
+        "source": "9f",
+        "reference": "97"
+      },
+      {
+        "offset": 71,
+        "source": "97",
+        "reference": "83"
+      },
+      {
+        "offset": 72,
+        "source": "83",
+        "reference": "e7"
+      },
+      {
+        "offset": 73,
+        "source": "97",
+        "reference": "e1"
+      },
+      {
+        "offset": 74,
+        "source": "e3",
+        "reference": "e9"
+      },
+      {
+        "offset": 75,
+        "source": "e9",
+        "reference": "80"
+      },
+      {
+        "offset": 76,
+        "source": "80",
+        "reference": "9f"
+      },
+      {
+        "offset": 80,
+        "source": "e0",
+        "reference": "70"
+      },
+      {
+        "offset": 81,
+        "source": "71",
+        "reference": "0d"
+      },
+      {
+        "offset": 82,
+        "source": "0d",
+        "reference": "00"
+      }
+    ]
+  },
+  {
+    "member": "BD1-13A_1 Depreciation Schedules.hpp",
+    "member_sha256": "984763b9280bd986a2adfbe2b5ac6da204f802642817ac4511040b397c3cb210",
+    "reference": "BD-13A.xml",
+    "reference_sha256": "45b84ac3cdb29fc6c19d4758a3c8b4e6486e1da5e0d3f0307a4773a125b9dd1d",
+    "header_source": "3000222",
+    "header_reference": "3000222",
+    "different_words": []
+  },
+  {
+    "member": "BD1-13A_2 Depreciation Schedules.hpp",
+    "member_sha256": "adac1f3fa0fc217e6b489155605c3c80af4f41a0ccec92b397cf996b9d2d3aaf",
+    "reference": "BD-13A-2.xml",
+    "reference_sha256": "8e7c3fda710eed76183f880d75955e74cebf46303d48f7b77d093a1d372bf3f1",
+    "header_source": "4000222",
+    "header_reference": "4000222",
+    "different_words": []
+  },
+  {
+    "member": "BD1-19A_1 Break-Even Analysis.hpp",
+    "member_sha256": "7ee14eafc2482fc30c3b248ade414ddf354f24c9b24ebec63ff1c3ce62bd103a",
+    "reference": "BD-19A.xml",
+    "reference_sha256": "1c47f630830767f51c0d862ae8086e46e6139678776f6be57a069720c7e15da5",
+    "header_source": "3100222",
+    "header_reference": "3100222",
+    "different_words": []
+  }
+]

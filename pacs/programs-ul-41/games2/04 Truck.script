@@ -1,0 +1,12 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Games II, Truck, book page 57 (PDF page 61), sample problem, seed .987654321, route 89, speed 55
+# The program is 1640 bytes (the book's total): the import in tools/ul_41.py check does not hold it on
+# the 41CX (see the book README, tool gap). These steady prompts were run on a scratch RAW of steps 1-70
+# (same bytes, 41CX) and pass. The rest of the sample run is random (smokies, rock slides, wrecker).
+xeq: SIZE
+keys: 019
+raw: 04 Truck.txt
+xeq: TRUCK                     => SEED ?
+keys: .987654321 R/S           => ROUTE ?
+keys: 89 R/S                   => SPEED ?
+keys: 55 R/S                   => CH. SPEED/RT.?

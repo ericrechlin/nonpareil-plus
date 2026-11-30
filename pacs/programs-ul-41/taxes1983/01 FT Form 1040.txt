@@ -1,0 +1,167 @@
+; model: 41cx
+; title: FT Form 1040
+; source: HP-41 Users' Library Solutions: 1983 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1983-en.pdf
+
+; FT - Form 1040, book pages 1-13 (PDF 7-19); listing on book pages 14-15 (PDF 20-21); 160 steps, 440 bytes, SIZE 029, 64 program registers.
+; Step 04 is printed wrapped: "FORM 10 / 40". Steps 81 "TAX  " (TAX + 2 spaces) and 12 "INT  " read as 5-character texts.
+01 LBL "FT"
+02 SF 12
+03 12
+04 "FORM 1040"
+05 XEQ "U"
+06 XEQ "Z"
+07 "EXMPT"
+08 XEQ "Z"
+09 ADV
+10 "WAGES"
+11 XEQ "Y"
+12 "INT  "
+13 XEQ "Y"
+14 "DIVID"
+15 XEQ "Z"
+16 "EXCLN"
+17 XEQ "Z"
+18 "NETDV"
+19 SF 06
+20 SF 08
+21 XEQ "S"
+22 "STRFD"
+23 XEQ "Y"
+24 "SCH C"
+25 XEQ "Y"
+26 "SCH D"
+27 XEQ "Y"
+28 "SCH E"
+29 XEQ "Y"
+30 "OTHIN"
+31 XEQ "Y"
+32 "TOTIN"
+33 RCL 12
+34 XEQ "X"
+35 ADV
+36 16
+37 XEQ "T"
+38 "EXPNS"
+39 XEQ "Y"
+40 "IRA  "
+41 XEQ "Y"
+42 "SCH W"
+43 XEQ "Y"
+44 "TOTAD"
+45 RCL 16
+46 XEQ "X"
+47 ADV
+48 CF 10
+49 "AGI  "
+50 RCL 12
+51 RND
+52 X<>Y
+53 -
+54 STO 17
+55 XEQ "X"
+56 ADV
+57 "A"
+58 XEQ "Q"
+59 "DEDCT"
+60 FC? 10
+61 XEQ "Z"
+62 FC?C 10
+63 GTO 07
+64 XEQ "X"
+65 ADV
+66 XEQ "O"
+67 ADV
+68 LBL 07
+69 "LIN35"
+70 XEQ "S"
+71 "EXMP$"
+72 RCL 02
+73 RND
+74 1 E3
+75 *
+76 STO 20
+77 XEQ "X"
+78 "TXABL"
+79 XEQ "S"
+80 ADV
+81 "TAX  "
+82 X=0?
+83 GTO 09
+84 XEQ "W"
+85 X<>Y
+86 X<Y?
+87 CLX
+88 X=0?
+89 GTO 09
+90 CF 08
+91 5 E4
+92 X<>Y
+93 X#Y?
+94 X>Y?
+95 GTO 06
+96 ENTER^
+97 SF 08
+98 1
+99 *
+100 3 E3
+101 X<=Y?
+102 ISG L
+103 CLD
+104 RDN
+105 LASTX
+106 25
+107 *
+108 MOD
+109 LASTX
+110 2
+111 /
+112 RDN
+113 -
+114 R^
+115 +
+116 LBL 06
+117 XEQ "R"
+118 FC? 08
+119 "⊢ "
+120 FC?C 08
+121 GTO 09
+122 "⊢T"
+123 .5
+124 +
+125 INT
+126 LBL 09
+127 STO 22
+128 XEQ "X"
+129 ADV
+130 "G"
+131 XEQ "Q"
+132 25
+133 XEQ "T"
+134 "CRDIT"
+135 23
+136 STO 00
+137 XEQ "Z"
+138 "NETTX"
+139 SF 06
+140 SF 08
+141 XEQ "S"
+142 STO 22
+143 "OTHTX"
+144 XEQ "Y"
+145 "TOTTX"
+146 RCL 25
+147 XEQ "X"
+148 "TOTPD"
+149 XEQ "Z"
+150 "BLDUE"
+151 RCL 25
+152 RND
+153 -
+154 X>0?
+155 "REFND"
+156 ABS
+157 XEQ "X"
+158 ADV
+159 ADV
+160 .END.

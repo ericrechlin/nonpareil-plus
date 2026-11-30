@@ -1,0 +1,86 @@
+; model: 41cv
+; title: SZ Federal Tax Rate Schedule Head of Household
+; source: HP-41 Users' Library Solutions: 1980 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1980-en.pdf
+
+; SZ - Federal Tax Rate Schedule Z (Head of household), book pages 36-37,41 (PDF pages 40-41,45); listing on book page 41.
+01 LBL "SZ"
+02 LBL "R"
+03 FC? 02
+04 STO 02
+05 100
+06 /
+07 STO 00
+08 CLX
+09 1.422422556  ; printed 1.422422 with 556 wrapped to the next tape line
+10 STO 01
+11 CLX
+12 X<> 00
+13 23
+14 XEQ 01
+15 21
+16 XEQ 01
+17 21
+18 XEQ 01
+19 22
+20 XEQ 01
+21 31
+22 XEQ 01
+23 32
+24 XEQ 01
+25 32
+26 XEQ 01
+27 53
+28 XEQ 01
+29 53
+30 XEQ 01
+31 STO 01
+32 CLX
+33 .485452
+34 X<> 01
+35 53
+36 XEQ 01
+37 106
+38 XEQ 01
+39 159
+40 XEQ 01
+41 212
+42 XEQ 01
+43 265
+44 XEQ 01
+45 530
+46 XEQ 01
+47 GTO 10
+48 LBL 01
+49 -
+50 X<=0?
+51 RTN
+52 10
+53 ST* 01
+54 CLX
+55 RCL 01
+56 FRC
+57 X<> 01
+58 INT
+59 %
+60 ST+ 00
+61 RDN
+62 RTN
+63 LBL 10
+64 X<> 00
+65 100
+66 *
+67 RND
+68 FC?C 07
+69 GTO 06
+70 .5
+71 +
+72 INT
+73 LBL 06
+74 "ZTAX="
+75 ARCL X
+76 AVIEW
+77 FS?C 02
+78 RTN
+79 STO 03
+80 END

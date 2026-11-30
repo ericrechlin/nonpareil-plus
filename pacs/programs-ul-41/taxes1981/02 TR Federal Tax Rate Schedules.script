@@ -1,0 +1,15 @@
+model: 41cv
+source: HP-41 Users' Library Solutions, 1981 Taxes, Federal Tax Rate Schedules, pages 12-13 (PDF pages 16-17), example
+# "TX" supplies the subroutines "S" and "X" that "TR" calls.
+xeq: SIZE
+keys: 010
+raw: 01 TX Income Tax Control Program.txt
+raw: 02 TR Federal Tax Rate Schedules.txt
+xeq: FIX
+keys: 0
+keys: 23456
+xeq: TR                        => STATUS: 0.
+keys: 2 R/S                    => TAX=4,133.
+keys: RCL 02                   => 23,456.
+keys: R/S                      => STATUS: 2.
+keys: 1 R/S                    => TAX=5,285.

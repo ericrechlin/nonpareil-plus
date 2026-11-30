@@ -1,0 +1,38 @@
+; model: 41cx
+; title: Appointment Calendar Load Store X Memory
+; source: HP-41 Users' Library Solutions: Time Module Solutions I
+; source: https://literature.hpcalc.org/community/hp41-ul-time-en.pdf
+
+; Program 1, X Function/Memory Version of LOAD/STORE (book page 14, PDF 18, right column)
+01 LBL "LOAD"
+02 XEQ 00
+03 SIZE?
+04 FLSIZE
+05 CF 25
+06 X>Y?
+07 PSIZE
+08 CLX
+09 SEEKPT
+10 GETR
+11 RTN
+12 LBL "STORE"
+13 XEQ 00
+14 RCL 00
+15 FRC
+16 1 E3
+17 *
+18 1
+19 +
+20 CF 25
+21 CRFLD
+22 RCL 00
+23 FRC
+24 SEEKPT
+25 SAVERX
+26 RTN
+27 LBL 00
+28 "FL NAME?"
+29 AON
+30 STOP
+31 AOFF
+32 END

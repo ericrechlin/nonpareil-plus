@@ -1,0 +1,12 @@
+; model: 41cv
+; title: SPEL Development Routine
+; source: HP-41C Standard Applications Handbook
+; source: https://literature.hpcalc.org/community/hp41-standard-en.pdf
+
+001 LBL "SPEL"
+002 STO 07
+003 LBL 08
+004 ARCL IND 07
+005 ISG 07
+006 GTO 08
+007 RTN

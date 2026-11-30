@@ -1,0 +1,22 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Chemistry, book page 34 (PDF page 38), examples 1 (ideal gas) and 2 (Redlich-Kwong)
+# Model 41cx: the program (326 bytes) does not fit the emulated 41cv's free program memory (tool limit).
+raw: 04 Equations of State.txt
+xeq: SIZE
+keys: 015
+xeq: ID                        => P?
+keys: 0 R/S                    => V?
+keys: 25000 R/S                => N?
+keys: .63 R/S                  => R?
+keys: 83.14 R/S                => T?
+keys: 1200 R/S                 => P=2.51
+xeq: RK                        => TC?
+keys: 305.5 R/S                => PC?
+keys: 48.2 R/S                 => P?
+keys: 0 R/S                    => V?
+keys: 800 R/S                  => N?
+keys: 1 R/S                    => R?
+keys: 82.05 R/S                => T?
+# Known difference: the book shows P=36.29. The program gives 36.27, which is also what the printed
+# Redlich-Kwong equation (b = 0.0867 nRTc/Pc, a = 4.934 b nRTc^1.5) gives for these inputs (36.2669).
+keys: 400 R/S                  => P=36.27

@@ -1,0 +1,25 @@
+model: 41cv
+source: HP-41C Standard Applications Handbook, 00041-90018 Rev. D 8/80, Word Guessing Game, book pages 18-19 (PDF pages 20-21), example
+# The partly guessed word is shown by AVIEW for two PSEs before the next LETTER? prompt; each wait: lets the prompt come back (keys pressed meanwhile are lost).
+xeq: SIZE
+keys: 019
+xeq: FIX
+keys: 0
+xeq: CF
+keys: 29
+raw: 03 Word Guessing Game.txt
+xeq: WORDS                          => KEY IN WORD
+keys: H P shift - shift 4 shift 1 C R/S      => LETTER?
+keys: A R/S                         => LETTER?
+keys: P R/S                         => P
+wait: 3
+keys: C R/S                         => P C
+wait: 3
+keys: H R/S                         => HP C
+wait: 3
+keys: shift 4 R/S                   => HP 4 C
+wait: 3
+keys: shift 1 R/S                   => HP 41C
+wait: 3
+# the book: "YOU TOOK 7 GUESSES" (the display shows its last 12 characters) after DONE and WORD IS <HP-41C>
+keys: shift - R/S                   => OK 7 GUESSES

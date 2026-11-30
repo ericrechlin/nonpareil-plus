@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art-anchors version="1" card-file="BD-22A.xml" image-sha256="3731efc23c0d1c77e8444f9689841981989468862fbd7f20a4332fa68c94a512" card-sha256="474ffafd7b721a519ee26f5379d2a13de4061ed8ace22a4b49541e3c04d251e7" printed-id="BD1-22A">
+  <region key="A" row="normal" x="81" y="106" w="81" h="22" anchor-x2="243">
+    <ink x="83" y="108" w="77" h="18" />
+  </region>
+  <region key="B" row="normal" x="234" y="105" w="72" h="23" anchor-x2="540">
+    <ink x="236" y="107" w="68" h="19" />
+  </region>
+  <region key="C" row="normal" x="384" y="106" w="68" h="23" anchor-x2="836">
+    <ink x="386" y="108" w="64" h="19" />
+  </region>
+  <region key="D" row="normal" x="522" y="106" w="91" h="23" anchor-x2="1135">
+    <ink x="524" y="108" w="87" h="19" />
+  </region>
+  <region key="E" row="normal" x="676" y="106" w="84" h="23" anchor-x2="1436">
+    <ink x="678" y="108" w="80" h="19" />
+  </region>
+  <region key="A" row="shifted" x="98" y="70" w="47" h="22" anchor-x2="243">
+    <ink x="100" y="72" w="43" h="18" />
+  </region>
+  <region key="B" row="shifted" x="226" y="69" w="92" h="23" anchor-x2="544">
+    <ink x="228" y="71" w="88" h="19" />
+  </region>
+  <region key="C" row="shifted" x="392" y="70" w="56" h="22" anchor-x2="840">
+    <ink x="394" y="72" w="52" h="18" />
+  </region>
+  <region key="D" row="shifted" x="515" y="70" w="97" h="22" anchor-x2="1127">
+    <ink x="517" y="72" w="93" h="18" />
+  </region>
+  <region key="E" row="shifted" x="694" y="69" w="32" h="22" anchor-x2="1420">
+    <ink x="696" y="71" w="28" h="18" />
+  </region>
+</card-art-anchors>

@@ -1,0 +1,23 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Solar, book page 3 (PDF page 9), example
+xeq: SIZE
+keys: 026
+raw: 01 Solar-Beam Irradiation.txt
+xeq: IRRAD                      => MM.DDYYYY ?
+keys: 9.021981 R/S              => LAT. ?
+keys: 34.1 R/S                  => LONG. ?
+keys: 118.21 R/S                => TIME MER. ?
+keys: 120 R/S                   => SLOPE ?
+keys: 12.5 R/S                  => AZIMUTH ?
+keys: 9 CHS R/S                 => TRAN. COEF. ?
+keys: .7 R/S                    => A, B OR C?
+keys: 10.45 A                   => G=258
+keys: 14.2 A                    => G=213
+keys: 10.3 ENTER
+keys: 15.2 ENTER
+keys: .5 B
+# the run is long: let it finish first
+wait: 60                        => ?G=1173
+keys: 150 *                     => 175921
+keys: C                         => SUN R=5:34
+keys: R/S                       => SUN S=18:14

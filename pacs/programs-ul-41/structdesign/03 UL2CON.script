@@ -1,0 +1,79 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Structural Design, UL2CON, book pages 24-25 (PDF pages 30-31), sample problem 1 (22 x 22 in. column, 8 bars, uniaxial)
+module: 82143a.mod
+# FIX 2 and SIZE 046 (= 30 + 2n, n = 8 bars) as the book's status says; SIZE is keyed first because the program is large.
+# The book runs "MAG" first (MFX = MFY = 1.00 for this example, R13 and R14) and "MAG" leaves "MAG" in the X register
+# (ASTO X), which UL2CON checks. The cassette drive is not emulated, so MAG's result is set directly: 1 STO 13, 1 STO 14,
+# then ALPHA MAG ASTO X (ASTO is the shifted STO key in ALPHA mode).
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 046
+raw: 03 UL2CON.txt
+keys: 1 STO 13
+keys: 1 STO 14
+alpha: MAG
+keys: ALPHA
+keys: shift STO . X
+keys: ALPHA
+keys: XEQ ALPHA U L shift 2 C O N ALPHA   => UNIAX./X,Y?
+# The book's row for this prompt shows only [R/S] with the comment "Yes response"; the program takes only Y as yes (a blank
+# answer is no and then the angle never advances), so Y is keyed. See the book README.
+keys: Y R/S                    => FY=
+keys: 60000 R/S                => Fc=
+keys: 4000 R/S                 => b=
+keys: 22 R/S                   => T=
+keys: 22 R/S                   => AS1=
+keys: 1 R/S                    => N=
+keys: 8 R/S                    => P=
+keys: 621 R/S                  => MX=
+keys: 414 R/S                  => MY=
+keys: 0 R/S                    => INC=
+keys: 0 R/S                    => X ENT Y
+keys: 8.56 ENTER 8.56 R/S      => X ENT Y
+keys: 8.56 ENTER 0 R/S         => X ENT Y
+keys: 8.56 ENTER -8.56 R/S     => X ENT Y
+keys: 0 ENTER -8.56 R/S        => X ENT Y
+keys: -8.56 ENTER -8.56 R/S    => X ENT Y
+keys: -8.56 ENTER 0 R/S        => X ENT Y
+keys: -8.56 ENTER 8.56 R/S     => X ENT Y
+keys: 0 ENTER 8.56 R/S
+# The printer is attached (82143A module), so the outputs are printed and the program does not stop between them (the book:
+# "if printer is in use, you need not perform this keystroke"). The printed lines are checked in order; a # in a printed line
+# stands for a character with no Unicode form (thousands separator, the angle sign), and print:## avoids a comment.
+# The calculation takes minutes on a real 41: wait first.
+wait: 600
+print: (graphics)
+print: FY=60#000.00
+print: Fc=4#000.00
+print: b=22.00
+print: T=22.00
+print: AS1=1.00
+print: N=8.00
+print: P=621.00
+print: MX=414.00
+print: MY=0.00
+print: INC=0.00
+print: REBAR COORDINATES
+print: X=8.56 Y=8.56
+print: X=8.56 Y=0.00
+print: X=8.56 Y=-8.56
+print: X=0.00 Y=-8.56
+print: X=-8.56 Y=-8.56
+print: X=-8.56 Y=0.00
+print: X=-8.56 Y=8.56
+print: X=0.00 Y=8.56
+print: N.A.=90.00
+print: P=621.00
+print: MX=414.16
+print: MY=2.68E-8
+print: S#=3.71E-9
+print: B#=0.00
+print: N.A.=-1.00E-8
+print: P=621.00
+# Known difference: the book prints MX=2.92 E-8 here; the calculator shows -2.92E-8 (same digits, opposite sign; the value is
+# round-off of about 1E-8 against 414). See the book README.
+print: MX=-2.92E-8
+print: MY=414.16
+print: S#=-90.00
+print: B#=0.00

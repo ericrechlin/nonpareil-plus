@@ -1,0 +1,34 @@
+model: 41cx
+module: 82143a.mod
+source: HP-41 Users' Library Solutions: Surveying, program 01701C pages 3-5 (PDF 17-19), sample problems 1-4
+# 563 bytes: too long for a 41CV import, so a 41CX. The printer module is plugged in but no printer is attached (flag 21 clear): only the displayed prompts are checked.
+raw: 02 Circular Curve Layout.txt
+keys: USER
+xeq: SIZE
+keys: 012
+keys: A                        => BC STA= ?
+keys: 103.03 R/S               => B/L RAD=?
+keys: 500 R/S                  => O/S RAD=?
+keys: R/S                      => INTERVAL/PT?
+keys: R/S                      => END STA=?
+keys: 157.59 R/S               => EVEN STA=?
+keys: 125 R/S                  => NTERVAL B/L=
+keys: 25 R/S
+wait: 40
+keys:                          => NEXT CURVE ?
+keys: A                        => BC STA= ?
+keys: 103.03 R/S               => B/L RAD=?
+keys: 500 R/S                  => O/S RAD=?
+keys: 550 R/S                  => INTERVAL/PT?
+keys: R/S                      => END STA=?
+keys: 157.59 R/S               => EVEN STA=?
+keys: 125 R/S                  => NTERVAL B/L=
+keys: 25 R/S
+wait: 40
+keys:                          => NEXT CURVE ?
+keys: A                        => BC STA= ?
+keys: 103.03 R/S               => B/L RAD=?
+keys: 500 R/S                  => O/S RAD=?
+keys: R/S                      => INTERVAL/PT?
+keys: B                        => STA PT= ?
+keys: 137.56 R/S               => STA PT= ?

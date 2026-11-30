@@ -1,0 +1,19 @@
+model: 41cv
+source: HP-41 Users' Library Solutions, 1981 Taxes, Schedule D (Capital Gains and Losses), page 58 (PDF page 62), example
+# "TX" and "SD" loaded; flags 03, 04 and 06 clear (the book says "set flags 03 and 04" but shows every display).
+# "DL" is not loaded: its call at step 77 is ignored (flag 25).
+xeq: SIZE
+keys: 048
+raw: 01 TX Income Tax Control Program.txt
+raw: 08 SD Schedule D Capital Gains and Losses.txt
+xeq: FIX
+keys: 2
+keys: 2 STO 08
+xeq: SD                        => SCHED D
+keys: R/S                      => NSTG: 0.00
+keys: -933.75 R/S              => NLTG: 0.00
+keys: 4413.75 R/S              => 19=3,480.00
+keys: R/S                      => 20=3,480.00
+keys: R/S                      => CGD=2,088.00
+keys: R/S                      => 22=1,392.00
+keys: R/S                      => D INC=1,392.00

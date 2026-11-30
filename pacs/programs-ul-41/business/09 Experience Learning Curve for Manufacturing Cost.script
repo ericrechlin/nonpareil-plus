@@ -1,0 +1,15 @@
+model: 41cv
+raw: 09 Experience Learning Curve for Manufacturing Cost.txt
+source: HP-41 Users' Library Solutions, Business Stat/Marketing/Sales, Experience (Learning) Curve for Manufacturing Cost, page 60 (PDF page 64), example (pilot run)
+xeq: SIZE
+keys: 008
+keys: USER
+xeq: LEARN                     => 0.00
+keys: 975 A                    => COST1=975.00
+keys: 100 D                    => N=100.00
+keys: 643 C                    => COSTN=643.00
+keys: B                        => R=0.94
+keys: 10000 D                  => N=10,000.00
+keys: C                        => COSTN=424.05
+keys: 1 ENTER                  => 1.00
+keys: 10000 E                  => AVG$=466.13

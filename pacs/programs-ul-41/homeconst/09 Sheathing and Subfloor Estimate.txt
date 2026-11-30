@@ -1,0 +1,81 @@
+; model: 41cv
+; title: Sheathing and Subfloor Estimate
+; source: HP-41 Users' Library Solutions: Home Construction Estimating
+; source: https://literature.hpcalc.org/community/hp41-ul-homeconst-en.pdf
+
+01 LBL "SHE"
+02 CLRG
+03 "LABOR RATE ?"
+04 PROMPT
+05 STO 00
+06 LBL A
+07 "NET AREA ?"
+08 PROMPT
+09 "PLYWD. AREA ?"
+10 PROMPT
+11 ABS
+12 X<>Y
+13 LASTX
+14 /
+15 .49
+16 +
+17 XEQ 00
+18 ST+ 01
+19 *
+20 STO 04
+21 "COST/1000SF?"
+22 PROMPT
+23 1 E3
+24 /
+25 *
+26 XEQ 00
+27 ST+ 02
+28 STO 05
+29 "LAB./1000SF ?"
+30 PROMPT
+31 RCL 04
+32 1 E3
+33 /
+34 *
+35 2
+36 *
+37 XEQ 00
+38 2
+39 /
+40 "HRS="
+41 ARCL X
+42 PROMPT
+43 RCL 00
+44 *
+45 XEQ 00
+46 ST+ 03
+47 "LABOR"
+48 XEQ 11
+49 RCL 05
+50 "MAT."
+51 XEQ 11
+52 +
+53 "TOTAL"
+54 XEQ 11
+55 "T. PCS.="
+56 ARCL 01
+57 PROMPT
+58 RCL 02
+59 "T. MAT."
+60 XEQ 11
+61 RCL 03
+62 "T. LAB."
+63 XEQ 11
+64 +
+65 "G.T."
+66 LBL 11
+67 "⊢=$"
+68 ARCL X
+69 PROMPT
+70 RTN
+71 LBL 00
+72 .5
+73 +
+74 INT
+75 RTN
+76 .END.

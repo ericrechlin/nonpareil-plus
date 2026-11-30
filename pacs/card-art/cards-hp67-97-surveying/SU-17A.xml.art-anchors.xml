@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art-anchors version="1" card-file="SU-17A.xml" image-sha256="c12d38b2568e8443846b3c5705b6c9f5faf5912b13d045c36b7d8d3b968f35e4" card-sha256="b116e78579a355d5614e79406e3994ab035bef9a0291e4b6fbf2d765e32ed3d9" printed-id="SU1-17A1">
+  <region key="A" row="normal" x="113" y="104" w="17" h="24" anchor-x2="243">
+    <ink x="115" y="106" w="13" h="20" />
+  </region>
+  <region key="B" row="normal" x="260" y="105" w="16" h="22" anchor-x2="536">
+    <ink x="262" y="107" w="12" h="18" />
+  </region>
+  <region key="C" row="normal" x="385" y="106" w="53" h="21" anchor-x2="823">
+    <ink x="387" y="108" w="49" h="17" />
+  </region>
+  <region key="D" row="normal" x="529" y="103" w="60" h="24" anchor-x2="1118">
+    <ink x="531" y="105" w="56" h="20" />
+  </region>
+  <region key="E" row="normal" blank="true" />
+</card-art-anchors>

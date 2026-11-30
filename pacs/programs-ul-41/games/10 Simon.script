@@ -1,0 +1,13 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Games, book page 66 (PDF page 70), example
+# Seed pi (3.141592654 keyed) in R00. The sequences flash past (VIEW and tones), so only the
+# steady NUMBERS? prompts and the final message are checked.
+raw: 10 Simon.txt
+xeq: SIZE
+keys: 004
+keys: 3.141592654 STO 00
+xeq: SIMON                     => HOW MANY?
+keys: 3 R/S                    => NUMBERS?
+keys: 1 R/S                    => NUMBERS?
+keys: 9 R/S                    => NUMBERS?
+keys: 346 R/S                  => YOU MISSED 1

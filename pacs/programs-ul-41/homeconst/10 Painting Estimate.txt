@@ -1,0 +1,78 @@
+; model: 41cv
+; title: Painting Estimate
+; source: HP-41 Users' Library Solutions: Home Construction Estimating
+; source: https://literature.hpcalc.org/community/hp41-ul-homeconst-en.pdf
+
+01 LBL "PAINT"
+02 CLRG
+03 "LABOR RATE ?"
+04 PROMPT
+05 STO 00
+06 LBL A
+07 "LAB. FACTOR ?"
+08 PROMPT
+09 STO 01
+10 "NET AREA ?"
+11 PROMPT
+12 STO 04
+13 "COVERAGE ?"
+14 PROMPT
+15 /
+16 .49
+17 +
+18 XEQ 00
+19 STO 05
+20 ST+ 06
+21 "COST/GAL. ?"
+22 PROMPT
+23 *
+24 XEQ 00
+25 ST+ 02
+26 RCL 04
+27 RCL 01
+28 /
+29 2
+30 *
+31 XEQ 00
+32 2
+33 /
+34 "HRS.="
+35 ARCL X
+36 PROMPT
+37 RCL 00
+38 *
+39 XEQ 00
+40 ST+ 03
+41 "LAB."
+42 XEQ 11
+43 X<>Y
+44 "MAT."
+45 XEQ 11
+46 +
+47 "TOTAL"
+48 XEQ 11
+49 "GALS.="
+50 ARCL 05
+51 PROMPT
+52 "T. GALS.="
+53 ARCL 06
+54 PROMPT
+55 RCL 02
+56 "T. MAT."
+57 XEQ 11
+58 RCL 03
+59 "T. LAB."
+60 XEQ 11
+61 +
+62 "G.T."
+63 LBL 11
+64 "⊢=$"
+65 ARCL X
+66 PROMPT
+67 RTN
+68 LBL 00
+69 .5
+70 +
+71 INT
+72 RTN
+73 .END.

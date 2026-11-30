@@ -1,0 +1,143 @@
+; model: 41cv
+; title: Compressible Flow in Variable Area Ducts
+; source: HP-41 Users' Library Solutions: Fluid Dynamics and Hydraulics
+; source: https://literature.hpcalc.org/community/hp41-ul-fluid-en.pdf
+
+01 LBL "COMFLO"
+02 "LBL A OR B ?"
+03 PROMPT
+04 LBL A
+05 CF 01
+06 "K ?"
+07 PROMPT
+08 1
+09 +
+10 2
+11 /
+12 STO 03
+13 RCL 03
+14 1
+15 -
+16 STO 04
+17 /
+18 2
+19 /
+20 STO 02
+21 CF 22
+22 "A/A* ?"
+23 PROMPT
+24 FS? 22
+25 SF 01
+26 STO 05
+27 "GUESS FOR M?"   ; LOOK: the tape wraps after "F"; no space before the ? is printed (the book's example display reads "GUESS FOR M ?")
+28 FC? 22
+29 "M ?"
+30 PROMPT
+31 STO 01
+32 LBL 01
+33 RCL 01
+34 X↑2
+35 RCL 04
+36 *
+37 1
+38 +
+39 RCL 03
+40 /
+41 STO 06
+42 RCL 02
+43 Y↑X
+44 STO 07
+45 RCL 01
+46 /
+47 FC? 01
+48 GTO 02
+49 RCL 05
+50 -
+51 STO 08
+52 RCL 07
+53 CHS
+54 RCL 01
+55 X↑2
+56 /
+57 RCL 06
+58 RCL 02
+59 1
+60 -
+61 Y↑X
+62 +
+63 RCL 08
+64 X<>Y
+65 /
+66 ST- 01
+67 ABS
+68 RCL 01
+69 /
+70 1 E-3
+71 X<=Y?
+72 GTO 01
+73 RCL 01
+74 GTO 09
+75 LBL 02
+76 "A/A*"
+77 GTO 03
+78 LBL B
+79 "K ?"
+80 PROMPT
+81 STO 00
+82 1
+83 -
+84 ST/ 00
+85 2
+86 /
+87 STO 02
+88 CF 22
+89 "M ?"
+90 PROMPT
+91 FS? 22
+92 GTO 04
+93 "T/Ta ?"   ; the tape glyph after "T/T" is a lower-case a (the book's examples read T/To, P/Po)
+94 PROMPT
+95 FS? 22
+96 GTO 05
+97 "P/Pa ?"   ; as above
+98 PROMPT
+99 RCL 00
+100 CHS
+101 1/X
+102 Y↑X
+103 1
+104 -
+105 RCL 02
+106 /
+107 SQRT
+108 LBL 09
+109 "M"
+110 LBL 03
+111 "⊢="
+112 ARCL X
+113 PROMPT
+114 RTN
+115 LBL 04
+116 X↑2
+117 *
+118 1
+119 +
+120 STO 01
+121 1/X
+122 "T/Ta"   ; lower-case a as printed
+123 XEQ 03
+124 RCL 01
+125 RCL 00
+126 Y↑X
+127 1/X
+128 "P/Pa"   ; lower-case a as printed
+129 XEQ 03
+130 LBL 05
+131 1/X
+132 1
+133 -
+134 RCL 02
+135 /
+136 SQRT
+137 GTO 09
+138 .END.

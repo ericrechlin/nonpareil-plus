@@ -1,0 +1,22 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Control Systems, book page 22 (PDF page 28), example
+raw: 04 Bode of Third-Order over Third-Order Times SN Transfer Function.txt
+xeq: SIZE
+keys: 010
+keys: XEQ ALPHA B O D E shift 3 ALPHA   => Q?
+keys: 1 R/S                    => G?
+keys: 0 R/S                    => H?
+keys: 0 R/S                    => K?
+keys: .125 CHS R/S             => N?
+keys: 2 R/S                    => R?
+keys: 0 R/S                    => L?
+keys: .125 R/S                 => M?
+keys: 0 R/S                    => P?
+keys: .25 CHS R/S              => FREQ.?
+keys: .1 R/S                   => dB=7.4229
+keys: R/S                      => MAG=2.3504
+keys: R/S                      => ?=-116.7449
+keys: R/S                      => FREQ.?
+keys: 1 R/S                    => dB=1.6690
+keys: R/S                      => MAG=1.2118
+keys: R/S                      => ?=-90.0289

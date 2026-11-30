@@ -1,0 +1,35 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Test Statistics, book page 41 (PDF page 47), example
+raw: 08 Intraclass Correlation Coefficient.txt
+keys: USER
+xeq: SIZE
+keys: 010
+xeq: INT                       => N ?
+keys: 2 R/S                    => X1,1 ?
+keys: 71 R/S                   => X1,2 ?
+keys: 71 R/S                   => T1=142
+keys: R/S                      => X2,1 ?
+keys: 69 R/S                   => X2,2 ?
+keys: 72 R/S                   => T2=141
+keys: R/S                      => X3,1 ?
+keys: 59 R/S                   => X3,2 ?
+keys: 65 R/S                   => T3=124
+keys: R/S                      => X4,1 ?
+keys: 65 R/S                   => X4,2 ?
+keys: 64 R/S                   => T4=129
+keys: R/S                      => X5,1 ?
+keys: 66 R/S                   => X5,2 ?
+keys: 60 R/S                   => T5=126
+keys: R/S                      => X6,1 ?
+keys: 73 R/S                   => X6,2 ?
+keys: 72 R/S                   => T6=145
+keys: R/S                      => X7,1 ?
+keys: 68 R/S                   => X7,2 ?
+keys: 67 R/S                   => T7=135
+keys: R/S                      => X8,1 ?
+keys: 70 R/S                   => X8,2 ?
+keys: 68 R/S                   => T8=138
+keys: E                        => RI=0.70
+keys: R/S                      => F=5.61
+keys: R/S                      => dF1=7.00
+keys: R/S                      => dF2=8.00

@@ -1,0 +1,84 @@
+; model: 41cv
+; title: Valve Area
+; source: HP-41 Users' Library Solutions: Cardiac/Pulmonary
+; source: https://literature.hpcalc.org/community/hp41-ul-cardiac-en.pdf
+
+01 LBL "VALVE"
+02 LBL A
+03 CF 00
+04 CF 01
+05 SF 21
+06 SF 27
+07 FIX 2
+08 "Y"
+09 ASTO Y
+10 "MITRAL?"
+11 AON
+12 PROMPT
+13 AOFF
+14 ASTO X
+15 X=Y?
+16 SF 00
+17 "TIME=?"
+18 PROMPT
+19 STO 09
+20 CF 22
+21 LBL 00
+22 "PRESS DIFF=?"
+23 PROMPT
+24 FC?C 22
+25 GTO 02
+26 FS? 01
+27 GTO 01
+28 STO 01
+29 SF 01
+30 1
+31 STO 00
+32 PSE
+33 GTO 00
+34 LBL 01
+35 ST+ 01
+36 ISG 00
+37 LBL 15
+38 RCL 00
+39 PSE
+40 GTO 00
+41 LBL 02
+42 RCL 00
+43 ST/ 01
+44 RCL 01
+45 "AVE PRESS DIFF"
+46 XEQ 10
+47 RCL 09
+48 "R-R=?"
+49 PROMPT
+50 /
+51 60
+52 *
+53 STO 10
+54 RCL 08
+55 "CO="
+56 ARCL X
+57 "⊢?"
+58 PROMPT
+59 STO 08
+60 RCL 10
+61 /
+62 .0445
+63 /
+64 RCL 01
+65 SQRT
+66 /
+67 CLA
+68 FC? 00
+69 GTO 03
+70 .7
+71 /
+72 "MITRAL "
+73 LBL 03
+74 "⊢VALVE AREA"
+75 LBL 10
+76 "⊢="
+77 ARCL X
+78 AVIEW
+79 END

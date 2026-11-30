@@ -1,0 +1,58 @@
+# Real card chain, Navigation PDF page 70 (manual 11-09) Example 4: a small craft near
+# 23 N 150 W observes the Sun twice on June 4 1977. Two NAV-07A sun sights with P<>S
+# between them, then the NAV-11A card is read with all registers intact.
+key DEG
+clearflag 0
+input 23
+key ENTER
+input 150
+key a
+input 0
+key b
+input 1977
+key ENTER
+input 6
+key ENTER
+input 4
+key A
+input 21.45
+key B
+expect 86.5325
+input 86.07
+key D
+expect 30.7
+# Zn is printed only; D leaves DSP1, so recall it there as NAV07.examples does.
+recall 7
+expect 98.7
+# P<>S keeps the first LOP in the secondary registers.
+press 31,42/16,-51
+input 23
+key ENTER
+input 150
+key a
+input 0
+key b
+input 1977
+key ENTER
+input 6
+key ENTER
+input 4
+key A
+input 22
+key B
+expect 89.2154
+input 89
+key D
+expect 6.1
+recall 7
+expect 217.8
+card NAV-11.xml
+card NAV-11-2.xml
+clearflag 0
+input 0
+key A
+wait 3000000
+expect 23.1345
+key RS
+wait 1000000
+expect 150.3116

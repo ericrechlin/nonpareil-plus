@@ -1,0 +1,77 @@
+; model: 41cx
+; title: AMX Computation of Alternative Maximum Tax
+; source: HP-41 Users' Library Solutions: 1981 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1981-en.pdf
+
+; AMX - Computation of Alternative Maximum Tax (Form 4726), book pages 85-88 (PDF pages 89-92); listing on book page 88.
+01 LBL "AMX"
+02 XEQ 09
+03 STO 01
+04 "21"
+05 XEQ "Y"
+06 RCL 53
+07 X>Y?
+08 X<>Y
+09 "22"
+10 XEQ "Y"
+11 XEQ "M2"
+12 -
+13 "24"
+14 XEQ "Y"
+15 X<0?
+16 GTO 10
+17 2
+18 /
+19 "25"
+20 STO 07
+21 XEQ "Y"
+22 RCL 01
+23 SF 02
+24 XEQ "R"
+25 "26"
+26 XEQ "Y"
+27 XEQ 09
+28 RCL 53
+29 X<Y?
+30 X<>Y
+31 RDN
+32 SF 02
+33 XEQ "R"
+34 "27"
+35 XEQ "Y"
+36 -
+37 "28"
+38 XEQ "Y"
+39 XEQ "M3"
+40 +
+41 "29"
+42 XEQ "Y"
+43 1.25
+44 %
+45 "1.25%"
+46 XEQ "Y"
+47 -
+48 "31"
+49 XEQ "Y"
+50 RCL 50
+51 5
+52 /
+53 "32"
+54 XEQ "Y"
+55 +
+56 RCL 07
+57 +
+58 STO 05
+59 "33"
+60 XEQ "Y"
+61 LBL 10
+62 RCL 05
+63 RTN
+64 LBL 09
+65 RCL 50
+66 .4
+67 *
+68 RCL 02
+69 X<>Y
+70 -
+71 END

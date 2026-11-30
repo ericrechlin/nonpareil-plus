@@ -1,0 +1,76 @@
+; model: 41cv
+; title: Energy Equation for Steady Flow
+; source: HP-41 Users' Library Solutions: Fluid Dynamics and Hydraulics
+; source: https://literature.hpcalc.org/community/hp41-ul-fluid-en.pdf
+
+01 LBL "ENRG"
+02 CF 02
+03 SF 01
+04 1.1
+05 STO 00
+06 CF 22
+07 "P1"
+08 XEQ 15
+09 "Z1"
+10 XEQ 15
+11 "V1"
+12 XEQ 15
+13 "HP"
+14 XEQ 15
+15 "P2"
+16 XEQ 15
+17 "Z2"
+18 XEQ 15
+19 "V2"
+20 XEQ 15
+21 "HT"
+22 XEQ 15
+23 "HL"
+24 XEQ 15
+25 XEQ 16
+26 RCL 11
+27 STO 12
+28 XEQ 18
+29 RCL 12
+30 FC? 02
+31 X<>Y
+32 -
+33 CLA
+34 ARCL 10
+35 "⊢ HEAD="
+36 ARCL X
+37 PROMPT
+38 LBL 15
+39 FS? 01
+40 ASTO 10
+41 "⊢ HEAD ?"
+42 PROMPT
+43 STO IND 00
+44 FS?C 22
+45 GTO 10
+46 ST- IND 00
+47 CF 01
+48 RCL 00
+49 5
+50 X<=Y?
+51 SF 02
+52 LBL 10
+53 ISG 00
+54 RTN
+55 LBL 16
+56 5.009
+57 STO 00
+58 0
+59 LBL 17
+60 RCL IND 00
+61 +
+62 ISG 00
+63 GTO 17
+64 STO 11
+65 RTN
+66 LBL 18
+67 1.004
+68 STO 00
+69 0
+70 GTO 17
+71 .END.

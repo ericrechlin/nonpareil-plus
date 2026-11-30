@@ -1,0 +1,33 @@
+model: 41cx
+source: HP-41 Users' Library Solutions, 1984 Taxes, Schedule G, book pages 35-36 (PDF pages 39-40), sample problem
+# Needs "SG", the 1984 rate program "T4" and the common routines "O" in memory; SIZE 057 as the book says (greater than 56).
+xeq: SIZE
+keys: 057
+raw: 08 O Common Routines.txt
+raw: 05a T4 1984 Tax Rate Schedules.txt
+raw: 03 SG Schedule G Income Averaging.txt
+xeq: FIX
+keys: 0
+xeq: SG                        => SCHEDULE G
+keys: R/S                      => STATS: 0.
+keys: 2 R/S                    => 81INC: 0.
+keys: 14225 R/S                => 82INC: 0.
+keys: 26510 R/S                => 83INC: 0.
+keys: 16698 R/S                => TOTAL= 57,433.
+keys: R/S                      => LINE6= 19,144.
+keys: R/S                      => LINE7= 26,802.
+keys: R/S                      => 84INC: 0.
+keys: 40938 R/S                => LIN14= 14,136.
+keys: R/S                      => LIN15= 3,534.
+keys: R/S                      => LIN16= 26,802.
+keys: R/S                      => 17,19= 30,336.
+keys: R/S                      => 20,21= 4,912.
+# KNOWN DIFFERENCE: from here the book prints LIN22= 4016. LIN23= 897. LIN24= 2689. SGTAX= 7601. (no digit grouping, and the last
+# three off by 1 or 2). The book's own numbers disagree with each other: 4,912 - 4016 = 896, and 3 * 897 is not 2689. The listing is
+# verified (tape count and readback) and every earlier line agrees; the calculator rounds each displayed line (RND in routine "X"),
+# so line 23 is 4,912 - 4,016 = 896, line 24 is 3 * 896 = 2,688 and the tax is 4,912 + 2,688 = 7,600.
+keys: R/S                      => LIN22= 4,016.
+keys: R/S                      => LIN23= 896.
+keys: R/S                      => LIN24= 2,688.
+keys: R/S                      => SGTAX= 7,600.
+keys: R/S                      => 7,600.

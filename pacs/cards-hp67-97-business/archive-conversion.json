@@ -1,0 +1,118 @@
+{
+  "archive": "../sources/teenix/business.zip",
+  "archive_sha256": "43e924b46029f92672db6e214cd653c32d5ba4ed585156137de363bca062a155",
+  "cards": [
+    {
+      "program": "BD14A",
+      "file": "BD-14A.xml",
+      "source_member": "BD1-14A_1 Days Between Dates.hpp",
+      "source_sha256": "1f442a3d9e3ac878215e440544ce3fe1368cb9dd2dd3ead5da0dbd86cf028f05",
+      "output_sha256": "7b4a972c54394bc69728efa4f8666a7a2c69e0aec0537268d989fbc82786e751",
+      "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+    },
+    {
+      "program": "BD14A",
+      "file": "BD-14A-2.xml",
+      "source_member": "BD1-14A_2 Days Between Dates.hpp",
+      "source_sha256": "edb5eb685395f77517fa3997303b2e5307bad24a1e91f2c62984971a1a5b4f97",
+      "output_sha256": "4cab3cd4fd18d9efe28dd3ea8563af6622d341ec4f2c9fb8c52efe574d7fdff0",
+      "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+    },
+    {
+      "program": "BD15A",
+      "file": "BD-15A.xml",
+      "source_member": "BD1-15A_1 Bond Price And Yield.hpp",
+      "source_sha256": "b1905d300efb519d273efdb84942eca026c9348baa562b8c447ff1b0ca68c618",
+      "output_sha256": "64f8bba836119bbcd3777322faebf4942756000ed5ceabc7d85d65dcbeae5310",
+      "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+    },
+    {
+      "program": "BD15A",
+      "file": "BD-15A-2.xml",
+      "source_member": "BD1-15A_2 Bond Price And Yield.hpp",
+      "source_sha256": "120cff750e3f0aacbecdec008abdc76bffa71c58501565f610679e6a1026a362",
+      "output_sha256": "72ad6d332b3206ff30c49c0dcfffdf75b1b264d9cae903714ee9e11a2f70b5ba",
+      "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+    },
+    {
+      "program": "BD16A",
+      "file": "BD-16A.xml",
+      "source_member": "BD1-16A_1 Interest At Maturity,Discounted Securities.hpp",
+      "source_sha256": "6c0991b52ac1701a378124cb5d62b2f1094f6c189b5d97bef72d6348dd92d146",
+      "output_sha256": "9b95dc5948b425e7068433b705c0acf880f36e64d91972bdebaed6ca70b2d8ab",
+      "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+    },
+    {
+      "program": "BD16A",
+      "file": "BD-16A-2.xml",
+      "source_member": "BD1-16A_2 Interest At Maturity,Discounted Securities.hpp",
+      "source_sha256": "6ad55f7828cd7a78700f457847b9a273067d7c6eb36562c6e5a7394d8ffc7548",
+      "output_sha256": "266110e80dd0dcdea70f94d1f0ced4b2fd05a3da9bee599ad849406f1601384e",
+      "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+    },
+    {
+      "program": "BD17A",
+      "file": "BD-17A.xml",
+      "source_member": "BD1-17A_1 Linear - Exponential.hpp",
+      "source_sha256": "cd2bd2841c7714fa52c121e69c01de22277c8fd8bd8f7cd453ce97d7b4ec2507",
+      "output_sha256": "0ea7b45c13e07c553fa84393f1dce672df6a75c875739b6a935706274b045a05",
+      "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+    },
+    {
+      "program": "BD17A",
+      "file": "BD-17A-2.xml",
+      "source_member": "BD1-17A_2 Linear - Exponential.hpp",
+      "source_sha256": "c2561cb77dd2f234836df39ca0de6b115bed4885d8718fcf17aa15ed3cb3c505",
+      "output_sha256": "62ac7c482a8135a34ec0b08dd36848d223f6d59013b6d9a85a358e42e485505e",
+      "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+    },
+    {
+      "program": "BD18A",
+      "file": "BD-18A.xml",
+      "source_member": "BD1-18A_1 Multiple Linear Regression.hpp",
+      "source_sha256": "af858cb73d4d9617a0450341b37eb2780dd8187585fd67b49289eb46db622cea",
+      "output_sha256": "6886134b8aa473e0a6855588926fee46e0e87fca1b2b8318d9c44be98f5d2d57",
+      "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+    },
+    {
+      "program": "BD18A",
+      "file": "BD-18A-2.xml",
+      "source_member": "BD1-18A_2 Multiple Linear Regression.hpp",
+      "source_sha256": "385d5833fe9a31a7f6cbdbed0cbed0ddb9473e1be2b282a6d52b323c66473ccd",
+      "output_sha256": "abe7d9f47d540f438b94e86255a11008bb768386dc8fc42ff08e7f4fc4f76649",
+      "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+    },
+    {
+      "program": "BD20A",
+      "file": "BD-20A.xml",
+      "source_member": "BD1-20A_1 Invoicing.hpp",
+      "source_sha256": "e2607c215f6b929c6222d7eaa3ff20037760309109ccc1b0dd16125dd15df97a",
+      "output_sha256": "e86478bb7bc78391a62061e6183a7b0b51392e14ff13abf17ac28e6f7c1a63ae",
+      "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+    },
+    {
+      "program": "BD21A",
+      "file": "BD-21A.xml",
+      "source_member": "BD1-21A_1 Payroll.hpp",
+      "source_sha256": "3ec4a2725b2d8d5156e237063741c52569c56fdaef3e71eacd27da79a2558db0",
+      "output_sha256": "72cc2982eb286c1e80f1a267cfbb4d2de1d9b287b00ce219d2b98379f2ec41bf",
+      "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+    },
+    {
+      "program": "BD21A",
+      "file": "BD-21A-2.xml",
+      "source_member": "BD1-21A_2 Payroll.hpp",
+      "source_sha256": "749e9da8fffc000ec6031908832de0b8ca464ff5c627ef5b5ebbfd6cb669b8a2",
+      "output_sha256": "ef75fcdb912fce3a07d54a3736d1a4df177232b9c61cf758f75468e68d787dc4",
+      "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+    },
+    {
+      "program": "BD22A",
+      "file": "BD-22A.xml",
+      "source_member": "BD1-22A_1 Inventory.hpp",
+      "source_sha256": "a85709e910c2328cafe14b748622b3e2f78e13e900162ff5a775802d7388ecf4",
+      "output_sha256": "474ffafd7b721a519ee26f5379d2a13de4061ed8ace22a4b49541e3c04d251e7",
+      "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+    }
+  ]
+}

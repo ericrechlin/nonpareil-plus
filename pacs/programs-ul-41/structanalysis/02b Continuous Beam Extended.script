@@ -1,0 +1,32 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Structural Analysis, book page 22 (PDF page 26), example 5, extended program
+raw: 02b Continuous Beam Extended.txt
+xeq: SIZE
+keys: 025
+keys: USER
+# field 1 loads from the load-factor routines F (uniform load of width C) and G (trapezoid)
+xeq: CB                        => F.N?
+keys: 1 R/S                    => I?
+keys: 1 R/S                    => L?
+keys: 10 R/S                   => UL?
+keys: 30 R/S                   => X?
+keys: 4 R/S                    => P?
+keys: 500 R/S                  => X?
+keys: F                        => X?
+keys: 1.5 R/S                  => C?
+keys: 3 R/S                    => Q?
+keys: 50 R/S                   => X?
+keys: 6 R/S                    => C?
+keys: 2 R/S                    => Q?
+keys: 60 R/S                   => X?
+keys: B                        => F.N?
+keys: 2 R/S                    => I?
+keys: .8 R/S                   => L?
+keys: 8 R/S                    => UL?
+keys: 0 R/S                    => X?
+keys: G                        => QL?
+keys: 80 R/S                   => QR?
+keys: 50 R/S                   => QL?
+keys: E
+wait: 20
+keys:                          => MB=-1,038.62

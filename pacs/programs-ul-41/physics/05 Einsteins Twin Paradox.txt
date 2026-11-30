@@ -1,0 +1,61 @@
+; model: 41cv
+; title: Einsteins Twin Paradox
+; source: HP-41 Users' Library Solutions: Physics
+; source: https://literature.hpcalc.org/community/hp41-ul-physics-en.pdf
+
+01 LBL "TWIN"
+02 CF 22
+03 SF 27
+04 "READY"
+05 AVIEW
+06 RTN
+07 LBL A
+08 FS?C 22
+09 GTO 00
+10 1
+11 RCL 01
+12 RCL 02
+13 /
+14 X↑2
+15 -
+16 SQRT
+17 2.9979 E8
+18 *
+19 LBL 00
+20 STO 00
+21 "V="
+22 GTO 02
+23 LBL B
+24 FS?C 22
+25 GTO 00
+26 XEQ 01
+27 RCL 02
+28 *
+29 LBL 00
+30 STO 01
+31 "TS="
+32 GTO 02
+33 LBL C
+34 FS?C 22
+35 GTO 00
+36 XEQ 01
+37 1/X
+38 RCL 01
+39 *
+40 LBL 00
+41 STO 02
+42 "TE="
+43 LBL 02
+44 ARCL X
+45 AVIEW
+46 RTN
+47 LBL 01
+48 1
+49 RCL 00
+50 2.9979 E8
+51 /
+52 X↑2
+53 -
+54 SQRT
+55 RTN
+56 .END.

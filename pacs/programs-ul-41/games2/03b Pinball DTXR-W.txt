@@ -1,0 +1,31 @@
+; model: 41cx
+; title: Pinball DTXR-W
+; source: HP-41 Users' Library Solutions: Games II
+; source: https://literature.hpcalc.org/community/hp41-ul-games2-en.pdf
+
+; Appendix C of the Pinball chapter: utility routine to save and restore the game variables
+001 LBL "DTXR/W"
+002 CF 21
+003 LBL A
+004 36
+005 "READ SIDE 1"
+006 AVIEW
+007 RDTAX
+008 52.063
+009 "READ SIDE 2"
+010 AVIEW
+011 RDTAX
+012 RTN
+013 LBL e
+014 "WARNING"
+015 AVIEW
+016 BEEP
+017 36
+018 "WRITE SIDE 1"
+019 AVIEW
+020 WDTAX
+021 52.063
+022 "WRITE SIDE 2"
+023 AVIEW
+024 WDTAX
+025 END

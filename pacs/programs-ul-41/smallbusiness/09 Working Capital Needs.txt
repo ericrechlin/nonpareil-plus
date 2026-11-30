@@ -1,0 +1,52 @@
+; model: 41cv
+; title: Working Capital Needs
+; source: HP-41 Users' Library Solutions: Small Business
+; source: https://literature.hpcalc.org/community/hp41-ul-smallbusiness-en.pdf
+
+; Small Business, Working Capital Needs, Bardahl Formula: CAP (book page 54, PDF 60)
+01 LBL "CAP"
+02 "EXP. ?"
+03 PROMPT
+04 "DEP. ?"
+05 PROMPT
+06 "TAX ?"
+07 PROMPT
+08 +
+09 -
+10 "B. INV. ?"
+11 PROMPT
+12 "E. INV. ?"
+13 PROMPT
+14 +
+15 "C.G.S. ?"
+16 PROMPT
+17 /
+18 "B. A/R ?"
+19 PROMPT
+20 "E. A/R ?"
+21 PROMPT
+22 +
+23 "SALES ?"
+24 PROMPT
+25 /
+26 182.5
+27 ST* Z
+28 *
+29 "A/R TURN."
+30 XEQ 00
+31 X<>Y
+32 "INV. TURN."
+33 XEQ 00
+34 +
+35 365
+36 /
+37 "DEMAND"
+38 XEQ 00
+39 *
+40 "CAPITAL"
+41 LBL 00
+42 "⊢="
+43 ARCL X
+44 PROMPT
+45 RTN
+46 .END.

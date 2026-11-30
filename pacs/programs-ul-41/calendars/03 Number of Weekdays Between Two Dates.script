@@ -1,0 +1,23 @@
+model: 41cv
+module: 82143a.mod
+source: HP-41 Users' Library Solutions: Calendars, book page 17 (PDF page 21), examples 1 and 2
+raw: 03 Number of Weekdays Between Two Dates.txt
+xeq: SIZE
+keys: 004
+# With the printer attached the book's trailing [R/S] is not needed (footnote): the results go to the tape.
+# Example 1: September 2, 1963 to June 5, 1964
+xeq: WEEK                      => DATE 1?
+keys: 9.021963 R/S             => DATE 2?
+keys: 6.051964 R/S
+print: DATE 1 = 9.021963
+print: DATE 2 = 6.051964
+print: 199.0 WEEKDAYS
+print: DATE 2 = FRI.
+# Example 2: April 1, 1974 to May 1, 1974
+xeq: WEEK                      => DATE 1?
+keys: 4.011974 R/S             => DATE 2?
+keys: 5.011974 R/S
+print: DATE 1 = 4.011974
+print: DATE 2 = 5.011974
+print: 22.0 WEEKDAYS
+print: DATE 2 = WED.

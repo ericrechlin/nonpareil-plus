@@ -1,0 +1,22 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Real Estate, book page 38 (PDF page 44), example
+raw: 08 Real Estate Investment Analysis for Property and Land.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 023
+xeq: REI                       => PRICE ?
+keys: 52000 R/S                => INT ?
+keys: 9 R/S                    => INCOME ?
+keys: 6000 R/S                 => PV ?
+keys: 52000 ENTER .8 *  R/S    => EXPENSES ?
+keys: 1300 R/S                 => DEP. FACT. ?
+keys: 1.25 R/S                 => TAX B. ?
+keys: .28 R/S                  => APP. ?
+keys: .05 R/S                  => YEAR=1.00
+keys: R/S                      => CFBT=683.32
+keys: R/S                      => CFAT=1,185.91
+keys: R/S                      => GAIN=10,038.42
+keys: R/S                      => ROI=-3.48
+keys: R/S                      => YEAR=2.00
+keys: R/S                      => CFBT=683.32

@@ -1,0 +1,20 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Antennas, book page 35 (PDF page 41), rectangular and circular examples
+raw: 07 Radar Antenna Beamwidth and Gain.txt
+xeq: SIZE
+keys: 004
+# Example 1: uniformly weighted rectangular array
+xeq: REC                       => FREQ.?
+keys: 500 R/S                  => X?
+keys: 50 R/S                   => Y?
+keys: 25 R/S
+xeq: U                         => BWX=0.61
+keys: R/S                      => BWY=1.22
+keys: R/S                      => G=45.57
+keys: 1.5 +                    => 47.07
+# Example 2: cosine weighted 10 m circular antenna
+xeq: CIR                       => FREQ.?
+keys: 3000 R/S                 => d?
+keys: 10 R/S
+xeq: C                         => BW=0.76
+keys: R/S                      => G=46.70

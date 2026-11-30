@@ -1,0 +1,23 @@
+model: 41cv
+raw: 07 Inventory Ordering.txt
+source: HP-41 Users' Library Solutions, Small Business, Inventory Ordering, page 42 (PDF page 48), example
+xeq: SIZE
+keys: 019
+xeq: INVORD                    => X,1 ?
+keys: 3 R/S                    => X,2 ?
+keys: 6 R/S                    => X,3 ?
+keys: 8 R/S                    => X,4 ?
+keys: 7 R/S                    => X,5 ?
+keys: 4 R/S                    => X,6 ?
+keys: 4 R/S                    => X,7 ?
+keys: 4 R/S                    => X,8 ?
+keys: 6 R/S                    => X,9 ?
+keys: 7 R/S                    => X,10 ?
+keys: 6 R/S                    => X,11 ?
+keys: 4 R/S                    => X,12 ?
+keys: 5 R/S                    => CURRENT X ?
+keys: 8 R/S                    => AVG. USE=5.33
+keys: R/S                      => MAD=1.33
+keys: R/S                      => MAD,LT=1.47
+keys: R/S                      => ORD. QTY.=5.60
+keys: R/S                      => ORD. PT.=7.07

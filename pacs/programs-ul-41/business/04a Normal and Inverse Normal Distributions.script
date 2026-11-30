@@ -1,0 +1,9 @@
+model: 41cv
+raw: 04a Normal and Inverse Normal Distributions.txt
+source: HP-41 Users' Library Solutions, Business Stat/Marketing/Sales, Normal, Inverse Normal, t and F Distributions, Example 1 (Program 1), page 21 (PDF page 25)
+xeq: SIZE
+keys: 016
+keys: USER
+xeq: NORMAL                    => 0.0000
+keys: 1.18 A                   => F=0.1989
+keys: 1.18 B                   => Q=0.1190

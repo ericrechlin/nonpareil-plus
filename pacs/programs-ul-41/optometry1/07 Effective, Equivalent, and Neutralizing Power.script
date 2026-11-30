@@ -1,0 +1,12 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Optometry 1, book page 39 (PDF 45), F=16, B=-6, t=7 mm, n=1.523
+raw: 07 Effective, Equivalent, and Neutralizing Power.txt
+xeq: SIZE
+keys: 005
+xeq: EPWR                      => F. SUR. POWER?
+keys: 16 R/S                   => B. SUR. POWER?
+keys: 6 CHS R/S                => THICKNESS?
+keys: 7 R/S                    => INDEX OF R. ?
+keys: 1.523 R/S                => EF=11.18
+keys: R/S                      => EQ=10.44
+keys: R/S                      => NT=10.17

@@ -1,0 +1,11 @@
+model: 41cx
+module: CARD-RDR.MOD
+raw: 02a 5 X 5 Chess MCHESS.txt
+source: HP-41 Users' Library Solutions: Games II, 5 X 5 Chess, book pages 26 and 28 (PDF pages 30 and 32), sample problem and user instructions
+# The sample game needs the two-track data card (R18-R49) read by RDTAX, which a script cannot
+# feed, so only the start-up prompts that precede the card are checked: "SET SIZE 97" until SIZE is
+# set (the book's table prints it "SET SIZE 097"), then CARD.
+xeq: MCHESS                    => SET SIZE 97
+xeq: SIZE
+keys: 097
+xeq: MCHESS                    => CARD

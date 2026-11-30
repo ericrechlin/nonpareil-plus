@@ -1,0 +1,12 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Optometry 1, book page 43 (PDF 49), +10.00 lens moved from 14 mm to 18 mm
+raw: 08 Positional Effective Power.txt
+# The program sets no display format; the book's example shows two decimals, so FIX 2 is set first.
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 003
+xeq: LPWR                      => LENS PWR. ?
+keys: 10 R/S                   => ORIG. V. DIST.?
+keys: 14 R/S                   => NEW V. DIST.?
+keys: 18 R/S                   => 10.42 DIOP.

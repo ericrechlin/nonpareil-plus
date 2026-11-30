@@ -1,0 +1,18 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Physics, book page 3 (PDF page 9), lamp filament example
+raw: 01 Black Body Thermal Radiation.txt
+xeq: SIZE
+keys: 009
+keys: USER
+xeq: BB                        => UNITS?
+# the program turns ALPHA on at the prompt: the code is typed directly
+keys: S I R/S                  => TEMP?
+keys: 2400 R/S                 => WAVELENGTH?
+keys: .4 R/S                   => SOLVE
+keys: F                        => WV LNTH 2?
+keys: .7 R/S                   => EbL-L=4.9679
+# the book prints EbTOT=188.094; the display holds 12 cells, so the calculator shows bTOT=188.0938
+keys: C                        => bTOT=188.0938
+keys: /                        => 0.0264
+keys: 100
+keys: *                        => 2.6412

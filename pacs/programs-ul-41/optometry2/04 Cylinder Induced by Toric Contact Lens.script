@@ -1,0 +1,12 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Optometry 2, book page 16 (PDF 22), example
+raw: 04 Cylinder Induced by Toric Contact Lens.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 005
+xeq: TORIC                     => STEEPEST K?
+keys: 49 R/S                   => FLATTEST K?
+keys: 45 R/S                   => FLAT K MER?
+keys: 90 R/S                   => F=-1.83
+keys: R/S                      => 180.00 DEG

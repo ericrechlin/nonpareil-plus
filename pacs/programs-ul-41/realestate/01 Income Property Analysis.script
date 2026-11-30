@@ -1,0 +1,18 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Real Estate, book page 2 (PDF page 8), example
+module: 82143a.mod
+raw: 01 Income Property Analysis.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 016
+xeq: IPA                       => INT ?
+keys: 9.75 ENTER 12 /  R/S     => PMT ?
+keys: 7000 R/S                 => LOAN AMT ?
+keys: 635000 R/S               => PURCH. P. ?
+keys: 750000 R/S               => NOI ?
+keys: 112500 R/S               => LIFE ?
+keys: 35 R/S                   => LAND VAL. ?
+keys: 95000 R/S                => TAX BRACKET?
+keys: 40 R/S                   => INF/AP RATE?
+keys: 7 R/S                    => INF/AP RATE?

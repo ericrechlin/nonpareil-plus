@@ -1,0 +1,44 @@
+; model: 41cv
+; title: Order Point Calculation
+; source: HP-41 Users' Library Solutions: Small Business
+; source: https://literature.hpcalc.org/community/hp41-ul-smallbusiness-en.pdf
+
+; Small Business, Order Point Calculation: ORDPT (book page 49, PDF 55)
+01 LBL "ORDPT"
+02 "MAD,LT ?"
+03 PROMPT
+04 STO 01
+05 "ORD. QTY. ?"
+06 PROMPT
+07 STO 02
+08 "CURRENT USE?"
+09 PROMPT
+10 STO 03
+11 -
+12 ABS
+13 STO 04
+14 RCL 03
+15 .1
+16 ST* 04
+17 *
+18 RCL 02
+19 .9
+20 ST* 01
+21 *
+22 +
+23 RCL 04
+24 RCL 01
+25 +
+26 "MAD"
+27 XEQ 00
+28 X<>Y
+29 "ORD. QTY."
+30 XEQ 00
+31 +
+32 "ORD. PT."
+33 LBL 00
+34 "⊢="
+35 ARCL X
+36 PROMPT
+37 RTN
+38 .END.

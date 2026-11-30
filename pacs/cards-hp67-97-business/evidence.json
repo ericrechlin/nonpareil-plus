@@ -1,0 +1,989 @@
+{
+  "date": "2026-11-13",
+  "source_url": "https://literature.hpcalc.org/community/hp6797-pac-business-en.pdf",
+  "source_sha256": "06a1318eb9dc0c1679851edf62309af82c32f7fb42ab9376767a853f3f8d4db6",
+  "generated_ncd_sha256": {
+    "67": "a27bfc7ab0df353bbad9cf272722821e9639e9105b304cda13143a061a2afb56",
+    "97": "a81d1f44703e86bbe3a9b8a67c69902d2b5a8ec65c0f3ff2d95020932a22ed0a"
+  },
+  "programs": {
+    "BD01A": {
+      "listing_pdf_pages": [
+        100,
+        101
+      ],
+      "examples_pdf_pages": [
+        12
+      ],
+      "expected_displays": [
+        "13.98",
+        "12.00",
+        "24.00",
+        "1.15",
+        "13.79"
+      ],
+      "steps": 166,
+      "passed_execution": [
+        "HP-97 keyed listing",
+        "fresh HP-97 ROM-card reload",
+        "fresh HP-67 ROM-card reload",
+        "committed card(s), fresh HP-97 via np_card_load",
+        "committed card(s), fresh HP-67 via np_card_load"
+      ],
+      "artifacts_sha256": {
+        "BD01A.examples": "d16e0dc270868ef69074ad54700cc95db6f08151ae1716435ed0fd9ee2dc8865",
+        "BD01A.listing": "1dadaec012a682de2a73d595c68c655d614ebb1f3725526af86603e8862346b4",
+        "BD-01A.xml": "7d0676306cd669784a0b9eb7e536c2cb87b5556a1b75e53b6edf3ec1525bd9dd",
+        "BD-01A-2.xml": "b8b00cbd85568f71fc2b2ebc34ceded940a4414c1610cd7aa36ffb0a70d36df6"
+      }
+    },
+    "BD02A": {
+      "listing_pdf_pages": [
+        102,
+        103
+      ],
+      "examples_pdf_pages": [
+        16
+      ],
+      "expected_displays": [
+        "5.0000",
+        "15.2681",
+        "10.0649"
+      ],
+      "steps": 177,
+      "passed_execution": [
+        "HP-97 keyed listing",
+        "fresh HP-97 ROM-card reload",
+        "fresh HP-67 ROM-card reload",
+        "committed card(s), fresh HP-97 via np_card_load",
+        "committed card(s), fresh HP-67 via np_card_load"
+      ],
+      "artifacts_sha256": {
+        "BD02A.examples": "577a6fadc7bace564e4d0ce806bbfe71403e15885272a24c9bbefc9a1736ccb0",
+        "BD02A.listing": "885ee3d0b3cccbd707aca2aae744e0b077c4c3996ba9f74b21d552e1f3fb0d35",
+        "BD-02A.xml": "aa78235bd4d928f8037b196b191aa0f7a809c5a6d2c20a8abef269b343e6ec2f",
+        "BD-02A-2.xml": "35f74a0cdbe9e9a24193e1eb41747a979d02dc7819e0ac61158fab0f5f887e50"
+      }
+    },
+    "BD03A": {
+      "listing_pdf_pages": [
+        104,
+        105
+      ],
+      "examples_pdf_pages": [
+        19,
+        20,
+        21
+      ],
+      "expected_displays": [
+        "-57692.31",
+        "-49190.92",
+        "-31172.57",
+        "-26971.76",
+        "-20108.39",
+        "8.00",
+        "-18696.99",
+        "879.93",
+        "4250.71",
+        "4391.32"
+      ],
+      "steps": 74,
+      "passed_execution": [
+        "HP-97 keyed listing",
+        "fresh HP-97 ROM-card reload",
+        "fresh HP-67 ROM-card reload",
+        "committed card(s), fresh HP-97 via np_card_load",
+        "committed card(s), fresh HP-67 via np_card_load"
+      ],
+      "artifacts_sha256": {
+        "BD03A.examples": "2e4c2074acb54de6a94a8869dd0fc44184d3b3ddeb412b89f71170512817c0ab",
+        "BD03A.listing": "b9a091dc089e0f1516fce181fea155e71119e0d1907e5a03b50b49f1d764a9fe",
+        "BD-03A.xml": "85e6c8d93c83cfb556bdf95794a21216eb41982881c1889fb17fad262bfc47d0"
+      }
+    },
+    "BD19A": {
+      "listing_pdf_pages": [
+        136,
+        137
+      ],
+      "examples_pdf_pages": [
+        84
+      ],
+      "expected_displays": [
+        "1920.00",
+        "25.00",
+        "1.62"
+      ],
+      "steps": 78,
+      "passed_execution": [
+        "HP-97 keyed listing",
+        "fresh HP-97 ROM-card reload",
+        "fresh HP-67 ROM-card reload",
+        "committed card(s), fresh HP-97 via np_card_load",
+        "committed card(s), fresh HP-67 via np_card_load"
+      ],
+      "artifacts_sha256": {
+        "BD19A.examples": "602dd4d902b950cb0a24bb4ece357a4fab72a553990a9a40c69521e6106a47a7",
+        "BD19A.listing": "a2f526f294d6818624f92bcec38f50842868d79c1bc6b20c4a51182777b2917e",
+        "BD-19A.xml": "1c47f630830767f51c0d862ae8086e46e6139678776f6be57a069720c7e15da5"
+      }
+    },
+    "BD04A": {
+      "listing_pdf_pages": [
+        106,
+        107
+      ],
+      "examples_pdf_pages": [
+        24,
+        25,
+        26,
+        45
+      ],
+      "expected_displays": [
+        "360.00",
+        "0.77",
+        "44757.63",
+        "0.55",
+        "6.62",
+        "15730.27",
+        "1.39",
+        "16.67",
+        "175.33",
+        "8734.26",
+        "472.02",
+        "8.97",
+        "16.10",
+        "3780.69",
+        "11.51"
+      ],
+      "steps": 181,
+      "passed_execution": [
+        "HP-97 keyed listing",
+        "fresh HP-97 ROM-card reload",
+        "fresh HP-67 ROM-card reload",
+        "committed card(s), fresh HP-97 via np_card_load",
+        "committed card(s), fresh HP-67 via np_card_load"
+      ],
+      "artifacts_sha256": {
+        "BD04A.examples": "f94a2c6aa8408199d0c030ff34fb3ab87ed5ba9c08b45b53e3a00b8e04193662",
+        "BD04A.listing": "735430bc2fa0b937cd3fc08cbece9e33f9098686d319de1fdaf535bb645c40d5",
+        "BD-04A.xml": "dab6d6ee3f5548533c7bab9919524b3e8358cf6ba5bfecab241b02c4d1b47466",
+        "BD-04A-2.xml": "d7fa8ce06daa1d7e81bac7ff6078273ffabb8c20e4afdda37b1b3c26498c0bc2"
+      }
+    },
+    "BD05A": {
+      "listing_pdf_pages": [
+        108,
+        109
+      ],
+      "examples_pdf_pages": [
+        30,
+        31
+      ],
+      "expected_displays": [
+        "449.60",
+        "19946.08",
+        "1785.89",
+        "19717.88",
+        "1.00",
+        "175.00",
+        "25.00",
+        "29975.00",
+        "175.00",
+        "2.00",
+        "174.85",
+        "25.15",
+        "29949.85",
+        "349.85",
+        "36.00",
+        "169.36",
+        "30.64",
+        "29001.75",
+        "6201.75"
+      ],
+      "steps": 133,
+      "passed_execution": [
+        "HP-97 keyed listing",
+        "fresh HP-97 ROM-card reload",
+        "fresh HP-67 ROM-card reload",
+        "committed card(s), fresh HP-97 via np_card_load",
+        "committed card(s), fresh HP-67 via np_card_load"
+      ],
+      "artifacts_sha256": {
+        "BD05A.examples": "6ef12d518493c984e39585e79dc76d8e2de3a1c65dd9d3a165d317d1cce7583b",
+        "BD05A.listing": "4d2575c93490ed3f36a6439cfb986657d5e7a6ed182a3b22e86abc0a1e4365f0",
+        "BD-05A.xml": "f109c1c0b6b27946c0689dabb1c43b8d275eb8f4af3b26dba30a7afae1ae456a",
+        "BD-05A-2.xml": "265e59afbf51387544f81088e6ad21a99ea93d0ce5f36d8d73dcf7f50f1b4635"
+      }
+    },
+    "BD06A": {
+      "listing_pdf_pages": [
+        110,
+        111
+      ],
+      "examples_pdf_pages": [
+        33,
+        34
+      ],
+      "expected_displays": [
+        "144.00",
+        "3499.12",
+        "14.50",
+        "11.84"
+      ],
+      "steps": 135,
+      "passed_execution": [
+        "HP-97 keyed listing",
+        "fresh HP-97 ROM-card reload",
+        "fresh HP-67 ROM-card reload",
+        "committed card(s), fresh HP-97 via np_card_load",
+        "committed card(s), fresh HP-67 via np_card_load"
+      ],
+      "artifacts_sha256": {
+        "BD06A.examples": "dcba6785352bdbb2d3c311bb7408844dcf2ede315a0bac72645689edb02dade3",
+        "BD06A.listing": "3c4dd48d418304498b9bb5fc34bafc0aa3d1ee424a779741c76e6acd5cfec712",
+        "BD-06A.xml": "6ea2808aacbac57433dd3de65c0af868ec669870d3edbbd6815b5025383b2af4",
+        "BD-06A-2.xml": "33720b570071eab34db3af6fb968c2d1efb8c1f8087e20dca4e161a61bfa9139"
+      }
+    },
+    "BD07A": {
+      "listing_pdf_pages": [
+        112,
+        113
+      ],
+      "examples_pdf_pages": [
+        37,
+        38
+      ],
+      "expected_displays": [
+        "8000.00",
+        "13000.00",
+        "95000.00",
+        "8000.00",
+        "2.00",
+        "7600.00",
+        "12600.00",
+        "90000.00",
+        "15600.00",
+        "32400.00"
+      ],
+      "steps": 108,
+      "passed_execution": [
+        "HP-97 keyed listing",
+        "fresh HP-97 ROM-card reload",
+        "fresh HP-67 ROM-card reload",
+        "committed card(s), fresh HP-97 via np_card_load",
+        "committed card(s), fresh HP-67 via np_card_load"
+      ],
+      "artifacts_sha256": {
+        "BD07A.examples": "75b2bbabae94c1ff341c47734a08653e91667140c5d3e3802bd2f9231a39c3ad",
+        "BD07A.listing": "703c899010a0f283ba318ae6dd041420073e23dbd207a1dd96b258a240bddefe",
+        "BD-07A.xml": "62b32ad8a594618ce3648dd366e53eca1fce3030774b95a2554b584db0a97808"
+      }
+    },
+    "BD08A": {
+      "listing_pdf_pages": [
+        114,
+        115
+      ],
+      "examples_pdf_pages": [
+        41
+      ],
+      "expected_displays": [
+        "115.01",
+        "640.36",
+        "10.89",
+        "5.81",
+        "190.84"
+      ],
+      "steps": 165,
+      "passed_execution": [
+        "HP-97 keyed listing",
+        "fresh HP-97 ROM-card reload",
+        "fresh HP-67 ROM-card reload",
+        "committed card(s), fresh HP-97 via np_card_load",
+        "committed card(s), fresh HP-67 via np_card_load"
+      ],
+      "artifacts_sha256": {
+        "BD08A.examples": "b6c1c01249ea5d704e239545168db59eb595d24e42cb6def4254924292501aec",
+        "BD08A.listing": "0a2be3f789d1a7e60fdb32fd53ed5b960266c2b4b3958c510a56964bca81b02d",
+        "BD-08A.xml": "ea488c26b68b910b255ce6b41333b2b491abadb70bdeed39b369f1d2693107d5",
+        "BD-08A-2.xml": "441af9a6e2fb60489fe4315476fd6a254a013b16e82fab3fb87e149225d19e14"
+      }
+    },
+    "BD09A": {
+      "listing_pdf_pages": [
+        116,
+        117
+      ],
+      "examples_pdf_pages": [
+        44,
+        45
+      ],
+      "expected_displays": [
+        "32.00",
+        "1.61",
+        "6.44",
+        "144.87",
+        "12.07",
+        "3040.86",
+        "2394.88",
+        "26.19",
+        "11.47"
+      ],
+      "steps": 198,
+      "passed_execution": [
+        "HP-97 keyed listing",
+        "fresh HP-97 ROM-card reload",
+        "fresh HP-67 ROM-card reload",
+        "committed card(s), fresh HP-97 via np_card_load",
+        "committed card(s), fresh HP-67 via np_card_load"
+      ],
+      "artifacts_sha256": {
+        "BD09A.examples": "7d4db76f0d33ac7b9ce688600b628409827c0cc03481147112d221378932ec16",
+        "BD09A.listing": "d358616266caf04ba91d7f0ce0bbce14cf6d68ec0baaec4bba23f190f41114d7",
+        "BD-09A.xml": "8766992d19745072babffed2c09a52fa4e270d4caab90a509a78158320cf9201",
+        "BD-09A-2.xml": "4b5838a0d60575cb148f1a65afd3ce78f56c048b0f47d45ff33bdb797744dde3"
+      }
+    },
+    "BD10A": {
+      "listing_pdf_pages": [
+        118,
+        119
+      ],
+      "examples_pdf_pages": [
+        47
+      ],
+      "expected_displays": [
+        "17.33",
+        "453.84"
+      ],
+      "steps": 135,
+      "passed_execution": [
+        "HP-97 keyed listing",
+        "fresh HP-97 ROM-card reload",
+        "fresh HP-67 ROM-card reload",
+        "committed card(s), fresh HP-97 via np_card_load",
+        "committed card(s), fresh HP-67 via np_card_load"
+      ],
+      "artifacts_sha256": {
+        "BD10A.examples": "5cede4b1366ac8ad8ac663e0ae046230b6984aa2da8b3fe783b48d3c127ffdbe",
+        "BD10A.listing": "85658c42808205543742493185b1a8f9ded7dc4f2ae21e9ada70e0134bb1642a",
+        "BD-10A.xml": "b9b5ccb00ee831bf64e5b466c9563471860a953dbb2a5b6aeb6a2fb81ecf8316",
+        "BD-10A-2.xml": "65382e886393512357d2cc982f26d4ddce5efdc60d20cb27b1c73912286f3e4b"
+      }
+    },
+    "BD11A": {
+      "listing_pdf_pages": [
+        120,
+        121
+      ],
+      "examples_pdf_pages": [
+        49
+      ],
+      "expected_displays": [
+        "0.33",
+        "3203.59",
+        "3372.20",
+        "3.00",
+        "157.78"
+      ],
+      "steps": 168,
+      "passed_execution": [
+        "HP-97 keyed listing",
+        "fresh HP-97 ROM-card reload",
+        "fresh HP-67 ROM-card reload",
+        "committed card(s), fresh HP-97 via np_card_load",
+        "committed card(s), fresh HP-67 via np_card_load"
+      ],
+      "artifacts_sha256": {
+        "BD11A.examples": "bd7796b1cf8d82d15c18f6d03138ece808466fa6d5d8251f97a3ceac5aacefca",
+        "BD11A.listing": "9472b9f982e95df93f1633381d1ac68dd7def83703644b2f416fe6ed89622776",
+        "BD-11A.xml": "8787ac2968ae8b837aa8507623c75ef79a120b92788606066676ea271fd0b2fe",
+        "BD-11A-2.xml": "d52ada1910cef2c357bc40dd4d49b10bd8e2d5a03ab33b0356c688b6c67c5df1"
+      }
+    },
+    "BD12A": {
+      "listing_pdf_pages": [
+        122,
+        123
+      ],
+      "examples_pdf_pages": [
+        52,
+        53
+      ],
+      "expected_displays": [
+        "0.00",
+        "600.00",
+        "30600.00",
+        "591.78",
+        "30591.78",
+        "12.41",
+        "5.13",
+        "5.20"
+      ],
+      "steps": 191,
+      "passed_execution": [
+        "HP-97 keyed listing",
+        "fresh HP-97 ROM-card reload",
+        "fresh HP-67 ROM-card reload",
+        "committed card(s), fresh HP-97 via np_card_load",
+        "committed card(s), fresh HP-67 via np_card_load"
+      ],
+      "artifacts_sha256": {
+        "BD12A.examples": "531b242653f49cb292b6a54075e6bf4e1c526c6cccac7fdb20bbbe242b5bbc26",
+        "BD12A.listing": "655878272cbe59f48ea23a5769c851fc7f3d73772c4e14b1c4c1437eb481be71",
+        "BD-12A.xml": "e837657d8cd2c7753c208ce9fedff6918708f63a4ec987294a9834098cfe4990",
+        "BD-12A-2.xml": "c8348092ba67c9cac2ca7cbe5865f5f085c11f6811a7d7aee481f914b418ebb9"
+      }
+    },
+    "BD13A": {
+      "listing_pdf_pages": [
+        124,
+        125
+      ],
+      "examples_pdf_pages": [
+        58,
+        59,
+        60
+      ],
+      "expected_displays": [
+        "1.00",
+        "8625.00",
+        "336375.00",
+        "366375.00",
+        "8625.00",
+        "15.00",
+        "8625.00",
+        "215625.00",
+        "245625.00",
+        "129375.00",
+        "1.00",
+        "16829.27",
+        "328170.73",
+        "358170.73",
+        "16829.27",
+        "15.00",
+        "10939.02",
+        "136737.80",
+        "166737.80",
+        "208262.20",
+        "1.00",
+        "14062.50",
+        "330937.50",
+        "360937.50",
+        "14062.50",
+        "15.00",
+        "8235.18",
+        "181369.51",
+        "211369.51",
+        "163630.49",
+        "18.00",
+        "22.00",
+        "188471.01",
+        "18.00",
+        "7343.03",
+        "158471.01",
+        "188471.01",
+        "186528.99",
+        "1.00",
+        "7203.23",
+        "151267.78",
+        "181267.78"
+      ],
+      "steps": 220,
+      "passed_execution": [
+        "HP-97 keyed listing",
+        "fresh HP-97 ROM-card reload",
+        "fresh HP-67 ROM-card reload",
+        "committed card(s), fresh HP-97 via np_card_load",
+        "committed card(s), fresh HP-67 via np_card_load"
+      ],
+      "artifacts_sha256": {
+        "BD13A.examples": "427a13844f731588b11996e5185026070de1aeceeaf4e9c17aa46d2936554351",
+        "BD13A.listing": "3e8570d72d533f0fb1483a9a95c2ad8caf19e91755dcfff1cf5cb51750bae589",
+        "BD-13A.xml": "45b84ac3cdb29fc6c19d4758a3c8b4e6486e1da5e0d3f0307a4773a125b9dd1d",
+        "BD-13A-2.xml": "8e7c3fda710eed76183f880d75955e74cebf46303d48f7b77d093a1d372bf3f1"
+      }
+    },
+    "BD14A": {
+      "listing_pdf_pages": [
+        126,
+        127
+      ],
+      "examples_pdf_pages": [
+        63,
+        66,
+        67,
+        68
+      ],
+      "expected_displays": [
+        "4182.00",
+        "5749.00",
+        "2011.00",
+        "1980.00",
+        "2225.00",
+        "2256.00",
+        "3570.00",
+        "2241.00",
+        "6921.00"
+      ],
+      "steps": 149,
+      "passed_execution": [
+        "converted source card(s), fresh HP-97 via np_card_load",
+        "converted source card(s), fresh HP-67 via np_card_load",
+        "HP-97 ROM-display listing keyed into fresh HP-97",
+        "regenerated ROM-written cards reloaded into fresh HP-97 and HP-67"
+      ],
+      "artifacts_sha256": {
+        "BD14A.examples": "475f0eec66a8a0953c5f757eee0ea907de8508a01d1afe8d18734b7cc7f47da1",
+        "BD14A.listing": "77923c82894519f6d78409b86b8f6d7c27e08ef566a1afaa2339f197fc117e17",
+        "BD-14A.xml": "7b4a972c54394bc69728efa4f8666a7a2c69e0aec0537268d989fbc82786e751",
+        "BD-14A-2.xml": "4cab3cd4fd18d9efe28dd3ea8563af6622d341ec4f2c9fb8c52efe574d7fdff0"
+      },
+      "card_origin": "teenix-hpp-lossless-conversion",
+      "source_members": [
+        {
+          "program": "BD14A",
+          "file": "BD-14A.xml",
+          "source_member": "BD1-14A_1 Days Between Dates.hpp",
+          "source_sha256": "1f442a3d9e3ac878215e440544ce3fe1368cb9dd2dd3ead5da0dbd86cf028f05",
+          "output_sha256": "7b4a972c54394bc69728efa4f8666a7a2c69e0aec0537268d989fbc82786e751",
+          "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+        },
+        {
+          "program": "BD14A",
+          "file": "BD-14A-2.xml",
+          "source_member": "BD1-14A_2 Days Between Dates.hpp",
+          "source_sha256": "edb5eb685395f77517fa3997303b2e5307bad24a1e91f2c62984971a1a5b4f97",
+          "output_sha256": "4cab3cd4fd18d9efe28dd3ea8563af6622d341ec4f2c9fb8c52efe574d7fdff0",
+          "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+        }
+      ]
+    },
+    "BD15A": {
+      "listing_pdf_pages": [
+        128,
+        129
+      ],
+      "examples_pdf_pages": [
+        66,
+        67,
+        68
+      ],
+      "expected_displays": [
+        "68.29",
+        "68.31",
+        "0.48",
+        "3.34",
+        "3.35",
+        "9.92",
+        "96.24",
+        "5.33",
+        "5.08",
+        "3.00",
+        "99.75",
+        "3.06"
+      ],
+      "steps": 191,
+      "passed_execution": [
+        "converted source card(s), fresh HP-97 via np_card_load",
+        "converted source card(s), fresh HP-67 via np_card_load",
+        "HP-97 ROM-display listing keyed into fresh HP-97",
+        "regenerated ROM-written cards reloaded into fresh HP-97 and HP-67"
+      ],
+      "artifacts_sha256": {
+        "BD15A.examples": "456980acea08fb97df208adfe91842a34c679a6b7fe4d0789eb985238e9de79e",
+        "BD15A.listing": "da5425ec3c3a8a2ffdf0b81e1333a5f337d38100352887208a49e26ef3daf5ec",
+        "BD-15A.xml": "64f8bba836119bbcd3777322faebf4942756000ed5ceabc7d85d65dcbeae5310",
+        "BD-15A-2.xml": "72ad6d332b3206ff30c49c0dcfffdf75b1b264d9cae903714ee9e11a2f70b5ba"
+      },
+      "card_origin": "teenix-hpp-lossless-conversion",
+      "source_members": [
+        {
+          "program": "BD15A",
+          "file": "BD-15A.xml",
+          "source_member": "BD1-15A_1 Bond Price And Yield.hpp",
+          "source_sha256": "b1905d300efb519d273efdb84942eca026c9348baa562b8c447ff1b0ca68c618",
+          "output_sha256": "64f8bba836119bbcd3777322faebf4942756000ed5ceabc7d85d65dcbeae5310",
+          "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+        },
+        {
+          "program": "BD15A",
+          "file": "BD-15A-2.xml",
+          "source_member": "BD1-15A_2 Bond Price And Yield.hpp",
+          "source_sha256": "120cff750e3f0aacbecdec008abdc76bffa71c58501565f610679e6a1026a362",
+          "output_sha256": "72ad6d332b3206ff30c49c0dcfffdf75b1b264d9cae903714ee9e11a2f70b5ba",
+          "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+        }
+      ]
+    },
+    "BD16A": {
+      "listing_pdf_pages": [
+        130,
+        131
+      ],
+      "examples_pdf_pages": [
+        71,
+        72
+      ],
+      "expected_displays": [
+        "6.38",
+        "99.33",
+        "98.74",
+        "5.67",
+        "4.54"
+      ],
+      "steps": 164,
+      "passed_execution": [
+        "converted source card(s), fresh HP-97 via np_card_load",
+        "converted source card(s), fresh HP-67 via np_card_load",
+        "HP-97 ROM-display listing keyed into fresh HP-97",
+        "regenerated ROM-written cards reloaded into fresh HP-97 and HP-67"
+      ],
+      "artifacts_sha256": {
+        "BD16A.examples": "0da46ff6a9052f9c2d74f63445559edae96aeedca191a5457500155021f0048f",
+        "BD16A.listing": "ff44ac691abc435e9d2ca6d622ef199a326a98cc8dd369153240ee32bc716f29",
+        "BD-16A.xml": "9b95dc5948b425e7068433b705c0acf880f36e64d91972bdebaed6ca70b2d8ab",
+        "BD-16A-2.xml": "266110e80dd0dcdea70f94d1f0ced4b2fd05a3da9bee599ad849406f1601384e"
+      },
+      "card_origin": "teenix-hpp-lossless-conversion",
+      "source_members": [
+        {
+          "program": "BD16A",
+          "file": "BD-16A.xml",
+          "source_member": "BD1-16A_1 Interest At Maturity,Discounted Securities.hpp",
+          "source_sha256": "6c0991b52ac1701a378124cb5d62b2f1094f6c189b5d97bef72d6348dd92d146",
+          "output_sha256": "9b95dc5948b425e7068433b705c0acf880f36e64d91972bdebaed6ca70b2d8ab",
+          "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+        },
+        {
+          "program": "BD16A",
+          "file": "BD-16A-2.xml",
+          "source_member": "BD1-16A_2 Interest At Maturity,Discounted Securities.hpp",
+          "source_sha256": "6ad55f7828cd7a78700f457847b9a273067d7c6eb36562c6e5a7394d8ffc7548",
+          "output_sha256": "266110e80dd0dcdea70f94d1f0ced4b2fd05a3da9bee599ad849406f1601384e",
+          "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+        }
+      ]
+    },
+    "BD17A": {
+      "listing_pdf_pages": [
+        132,
+        133
+      ],
+      "examples_pdf_pages": [
+        76,
+        77
+      ],
+      "expected_displays": [
+        "0.00",
+        "1.00",
+        "2.00",
+        "3.00",
+        "4.00",
+        "41750.00",
+        "5700.00",
+        "0.99",
+        "43021.27",
+        "0.10",
+        "0.98",
+        "70250.00",
+        "0.00",
+        "1.00",
+        "2.00",
+        "3.00",
+        "42.63",
+        "7.84",
+        "0.95",
+        "45.06",
+        "0.12",
+        "0.96",
+        "13.17",
+        "83.65"
+      ],
+      "steps": 207,
+      "passed_execution": [
+        "converted source card(s), fresh HP-97 via np_card_load",
+        "converted source card(s), fresh HP-67 via np_card_load",
+        "HP-97 ROM-display listing keyed into fresh HP-97",
+        "regenerated ROM-written cards reloaded into fresh HP-97 and HP-67"
+      ],
+      "artifacts_sha256": {
+        "BD17A.examples": "6b76ca1077351cbe7fd8a1703a9593fc0d810a02351ddf2b582f7f6cc0cfcb3d",
+        "BD17A.listing": "f066b9b8daa78347c4e483470515a14104bc88d513ae8bd7efc759ad9efb17d4",
+        "BD-17A.xml": "0ea7b45c13e07c553fa84393f1dce672df6a75c875739b6a935706274b045a05",
+        "BD-17A-2.xml": "62ac7c482a8135a34ec0b08dd36848d223f6d59013b6d9a85a358e42e485505e"
+      },
+      "card_origin": "teenix-hpp-lossless-conversion",
+      "source_members": [
+        {
+          "program": "BD17A",
+          "file": "BD-17A.xml",
+          "source_member": "BD1-17A_1 Linear - Exponential.hpp",
+          "source_sha256": "cd2bd2841c7714fa52c121e69c01de22277c8fd8bd8f7cd453ce97d7b4ec2507",
+          "output_sha256": "0ea7b45c13e07c553fa84393f1dce672df6a75c875739b6a935706274b045a05",
+          "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+        },
+        {
+          "program": "BD17A",
+          "file": "BD-17A-2.xml",
+          "source_member": "BD1-17A_2 Linear - Exponential.hpp",
+          "source_sha256": "c2561cb77dd2f234836df39ca0de6b115bed4885d8718fcf17aa15ed3cb3c505",
+          "output_sha256": "62ac7c482a8135a34ec0b08dd36848d223f6d59013b6d9a85a358e42e485505e",
+          "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+        }
+      ]
+    },
+    "BD18A": {
+      "listing_pdf_pages": [
+        134,
+        135
+      ],
+      "examples_pdf_pages": [
+        79,
+        80
+      ],
+      "expected_displays": [
+        "0.00",
+        "5.00",
+        "-118499.03",
+        "314.71",
+        "2892.02",
+        "0.98",
+        "99678.08",
+        "136466.08",
+        "-73843.26"
+      ],
+      "steps": 213,
+      "passed_execution": [
+        "converted source card(s), fresh HP-97 via np_card_load",
+        "converted source card(s), fresh HP-67 via np_card_load",
+        "HP-97 ROM-display listing keyed into fresh HP-97",
+        "regenerated ROM-written cards reloaded into fresh HP-97 and HP-67"
+      ],
+      "artifacts_sha256": {
+        "BD18A.examples": "6ae28dc5656c4011e67fe724bcc802cd4cdbe246c9265ce7d52ac8e6f1b28e71",
+        "BD18A.listing": "5fef17c1a617c3c953d46f89ece0aa3e81b79fe3fcc8d7293a33d2590778f0f2",
+        "BD-18A.xml": "6886134b8aa473e0a6855588926fee46e0e87fca1b2b8318d9c44be98f5d2d57",
+        "BD-18A-2.xml": "abe7d9f47d540f438b94e86255a11008bb768386dc8fc42ff08e7f4fc4f76649"
+      },
+      "card_origin": "teenix-hpp-lossless-conversion",
+      "source_members": [
+        {
+          "program": "BD18A",
+          "file": "BD-18A.xml",
+          "source_member": "BD1-18A_1 Multiple Linear Regression.hpp",
+          "source_sha256": "af858cb73d4d9617a0450341b37eb2780dd8187585fd67b49289eb46db622cea",
+          "output_sha256": "6886134b8aa473e0a6855588926fee46e0e87fca1b2b8318d9c44be98f5d2d57",
+          "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+        },
+        {
+          "program": "BD18A",
+          "file": "BD-18A-2.xml",
+          "source_member": "BD1-18A_2 Multiple Linear Regression.hpp",
+          "source_sha256": "385d5833fe9a31a7f6cbdbed0cbed0ddb9473e1be2b282a6d52b323c66473ccd",
+          "output_sha256": "abe7d9f47d540f438b94e86255a11008bb768386dc8fc42ff08e7f4fc4f76649",
+          "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+        }
+      ]
+    },
+    "BD20A": {
+      "listing_pdf_pages": [
+        138,
+        139
+      ],
+      "examples_pdf_pages": [
+        87,
+        88
+      ],
+      "expected_displays": [
+        "67.38",
+        "88.20",
+        "104.37",
+        "259.95",
+        "123.48",
+        "619.75",
+        "743.23",
+        "42.10",
+        "33.91",
+        "117.87",
+        "193.88",
+        "1197.06",
+        "5.63",
+        "7.37",
+        "8.72",
+        "10.32",
+        "51.77",
+        "3.52",
+        "2.83",
+        "9.85",
+        "100.00"
+      ],
+      "steps": 108,
+      "passed_execution": [
+        "converted source card(s), fresh HP-97 via np_card_load",
+        "converted source card(s), fresh HP-67 via np_card_load",
+        "HP-97 ROM-display listing keyed into fresh HP-97",
+        "regenerated ROM-written cards reloaded into fresh HP-97 and HP-67"
+      ],
+      "artifacts_sha256": {
+        "BD20A.examples": "0a47aadb468d97309c09f7725f55a84d572bc0980ebdf1092a4bcc748e55cef2",
+        "BD20A.listing": "93ba89ca7f0f99fd71f385fd97e2ee9946b36408b8f766b96bccd565542c58e4",
+        "BD-20A.xml": "e86478bb7bc78391a62061e6183a7b0b51392e14ff13abf17ac28e6f7c1a63ae"
+      },
+      "card_origin": "teenix-hpp-lossless-conversion",
+      "source_members": [
+        {
+          "program": "BD20A",
+          "file": "BD-20A.xml",
+          "source_member": "BD1-20A_1 Invoicing.hpp",
+          "source_sha256": "e2607c215f6b929c6222d7eaa3ff20037760309109ccc1b0dd16125dd15df97a",
+          "output_sha256": "e86478bb7bc78391a62061e6183a7b0b51392e14ff13abf17ac28e6f7c1a63ae",
+          "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+        }
+      ]
+    },
+    "BD21A": {
+      "listing_pdf_pages": [
+        140,
+        141
+      ],
+      "examples_pdf_pages": [
+        92,
+        93
+      ],
+      "expected_displays": [
+        "553867778.0",
+        "0.10",
+        "1.00",
+        "150.00",
+        "20.50",
+        "2.90",
+        "8.78",
+        "1.50",
+        "2.50",
+        "7.50",
+        "1.00",
+        "105.32",
+        "2214.00",
+        "356.14",
+        "47.10",
+        "129.52",
+        "22.14",
+        "553867778.0",
+        "2214.00",
+        "356.14",
+        "47.10",
+        "129.52",
+        "22.14"
+      ],
+      "steps": 157,
+      "passed_execution": [
+        "converted source card(s), fresh HP-97 via np_card_load",
+        "converted source card(s), fresh HP-67 via np_card_load",
+        "HP-97 ROM-display listing keyed into fresh HP-97",
+        "regenerated ROM-written cards reloaded into fresh HP-97 and HP-67"
+      ],
+      "artifacts_sha256": {
+        "BD21A.examples": "5634ed69f1f9c1f42f9f60d85258d2d7dd5026d8b7055397d1ce8261f3678873",
+        "BD21A.listing": "052ddbdc9e7080ed0eff00e3641dd940d8ac68d5922a901a4d6238627d9f15dc",
+        "BD-21A.xml": "72cc2982eb286c1e80f1a267cfbb4d2de1d9b287b00ce219d2b98379f2ec41bf",
+        "BD-21A-2.xml": "ef75fcdb912fce3a07d54a3736d1a4df177232b9c61cf758f75468e68d787dc4"
+      },
+      "card_origin": "teenix-hpp-lossless-conversion",
+      "source_members": [
+        {
+          "program": "BD21A",
+          "file": "BD-21A.xml",
+          "source_member": "BD1-21A_1 Payroll.hpp",
+          "source_sha256": "3ec4a2725b2d8d5156e237063741c52569c56fdaef3e71eacd27da79a2558db0",
+          "output_sha256": "72cc2982eb286c1e80f1a267cfbb4d2de1d9b287b00ce219d2b98379f2ec41bf",
+          "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+        },
+        {
+          "program": "BD21A",
+          "file": "BD-21A-2.xml",
+          "source_member": "BD1-21A_2 Payroll.hpp",
+          "source_sha256": "749e9da8fffc000ec6031908832de0b8ca464ff5c627ef5b5ebbfd6cb669b8a2",
+          "output_sha256": "ef75fcdb912fce3a07d54a3736d1a4df177232b9c61cf758f75468e68d787dc4",
+          "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+        }
+      ]
+    },
+    "BD22A": {
+      "listing_pdf_pages": [
+        142,
+        143
+      ],
+      "examples_pdf_pages": [
+        97,
+        98
+      ],
+      "expected_displays": [
+        "2417126.00",
+        "425.00",
+        "10.03",
+        "425.00",
+        "169.00",
+        "370.00",
+        "56.00",
+        "224.00",
+        "2417126.00",
+        "0.00",
+        "2417126.00",
+        "10.03",
+        "425.00",
+        "169.00"
+      ],
+      "steps": 97,
+      "passed_execution": [
+        "converted source card(s), fresh HP-97 via np_card_load",
+        "converted source card(s), fresh HP-67 via np_card_load",
+        "HP-97 ROM-display listing keyed into fresh HP-97",
+        "regenerated ROM-written cards reloaded into fresh HP-97 and HP-67"
+      ],
+      "artifacts_sha256": {
+        "BD22A.examples": "48621442a265728c494cb9bf3a1da2f026989678b671192566d78842f9b3398b",
+        "BD22A.listing": "59ec55cc3e4d6852aa48626c82f147df1be9672dd1fb048f287c008667231f21",
+        "BD-22A.xml": "474ffafd7b721a519ee26f5379d2a13de4061ed8ace22a4b49541e3c04d251e7"
+      },
+      "card_origin": "teenix-hpp-lossless-conversion",
+      "source_members": [
+        {
+          "program": "BD22A",
+          "file": "BD-22A.xml",
+          "source_member": "BD1-22A_1 Inventory.hpp",
+          "source_sha256": "a85709e910c2328cafe14b748622b3e2f78e13e900162ff5a775802d7388ecf4",
+          "output_sha256": "474ffafd7b721a519ee26f5379d2a13de4061ed8ace22a4b49541e3c04d251e7",
+          "status": "verified-published-examples-on-fresh-HP67-and-HP97"
+        }
+      ]
+    }
+  },
+  "original_bd19a_checkpoint": {
+    "listing_printed_page": "L19-01",
+    "listing_pdf_page": 136,
+    "examples_printed_page": "19-03",
+    "examples_pdf_page": 84,
+    "labels_printed_page": "19-01",
+    "labels_pdf_page": 82,
+    "expected_displays": [
+      "1920.00",
+      "25.00",
+      "1.62"
+    ],
+    "passed_execution": [
+      "HP-97 keyed listing",
+      "HP-97 fresh card reload",
+      "HP-67 fresh card reload",
+      "HP-97 committed card via np_card_load",
+      "HP-67 committed card via np_card_load"
+    ],
+    "artifacts_sha256": {
+      "BD19A.listing": "a2f526f294d6818624f92bcec38f50842868d79c1bc6b20c4a51182777b2917e",
+      "BD19A.examples": "602dd4d902b950cb0a24bb4ece357a4fab72a553990a9a40c69521e6106a47a7",
+      "BD-19A.xml": "1c47f630830767f51c0d862ae8086e46e6139678776f6be57a069720c7e15da5"
+    }
+  }
+}

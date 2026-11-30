@@ -1,0 +1,30 @@
+model: 41cx
+module: 82143a.mod
+source: HP-41 Users' Library Solutions: Solar, book page 99 (PDF page 105), sample problem
+xeq: SIZE
+keys: 031
+raw: 11 Energy Cash Flow.txt
+xeq: ECF                        => NO. YEARS?
+keys: 5 R/S                     => START YEAR?
+keys: 1983 R/S                  => LOAN TERM?
+keys: 15 R/S                    => LOAN %?
+keys: 18 R/S                    => LOAN AMT?
+keys: 3500 R/S                  => E BEFORE?
+keys: 2800 R/S                  => E AFTER?
+keys: 1800 R/S                  => E $/UNIT?
+keys: .5 R/S                    => % E INF?
+keys: 20 R/S                    => % G INF?
+keys: 8 R/S                     => % M INF?
+keys: 8 R/S                     => M BEFORE?
+keys: 50 R/S                    => M AFTER?
+keys: 100 R/S
+wait: 30
+# The printer module is plugged in (the program calls PRA, PRBUF, ACA, ACX, SKPCHR), so the inputs are echoed on the
+# tape and the book's [R/S]* presses are not needed. The tape prints : and $ as #. The first five echoed lines are
+# checked; the sixth ("E $/UNIT# 0.50") cannot be written in a script (a # after a space starts a comment), so the
+# rest of the tape is not checked here. The values the book shows are checked on the display by the no-printer script.
+print: LOAN TERM# 15.00
+print: LOAN %# 18.00
+print: LOAN AMT# 3#500.00
+print: E BEFORE# 2#800.00
+print: E AFTER# 1#800.00

@@ -1,0 +1,21 @@
+; model: 41cx
+; title: Q
+; source: HP-41 Users' Library Special Collection SC-2: Civil Engineering
+; source: https://literature.hpcalc.org/community/hp41-ul-sc2-civil.pdf
+
+; 36 Beams, typed listing (book pages 7-12 of the program, PDF pages 129-134). A typed row may be overstruck by the next one; the margin step numbers settle those rows.
+; The listing prints END (no .END.); the apostrophe before a name is the text/label quote.
+001 LBL "Q"
+002 "a ="
+003 PROMPT
+004 X<0?
+005 RTN
+006 STO IND 07
+007 "C-CH:"
+008 AON
+009 PROMPT
+010 ASTO X
+011 AOFF
+012 XEQ IND X
+013 GTO "Q"
+014 END

@@ -1,0 +1,480 @@
+{
+  "pac": "Statistics Pac I (HP; transcribed by Teenix)",
+  "program_count": 21,
+  "verified_program_count": 21,
+  "verified_side_count": 46,
+  "remaining_programs": [],
+  "programs": [
+    {
+      "number": 1,
+      "id": "ST01A",
+      "title": "Basic Statistics for Two Variables",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "card_files": [
+        "ST-01A.xml",
+        "ST-01A-2.xml"
+      ],
+      "source_identity": "Teenix Statistics archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 2,
+      "id": "ST02A",
+      "title": "Factorial, Permutations/Combinations",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        15,
+        16
+      ],
+      "card_files": [
+        "ST-02A.xml",
+        "ST-02A-2.xml"
+      ],
+      "source_identity": "Teenix Statistics archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 3,
+      "id": "ST03A",
+      "title": "Moments, Skewness, Kurtosis",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        19,
+        20,
+        21
+      ],
+      "card_files": [
+        "ST-03A.xml",
+        "ST-03A-2.xml"
+      ],
+      "source_identity": "Teenix Statistics archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 4,
+      "id": "ST04A",
+      "title": "Random Number Generators",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        26,
+        27,
+        28
+      ],
+      "card_files": [
+        "ST-04A.xml",
+        "ST-04A-2.xml"
+      ],
+      "source_identity": "Teenix Statistics archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 5,
+      "id": "ST05A",
+      "title": "Histogram",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        31,
+        32,
+        33
+      ],
+      "card_files": [
+        "ST-05A.xml",
+        "ST-05A-2.xml"
+      ],
+      "source_identity": "Teenix Statistics archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 6,
+      "id": "ST06A",
+      "title": "Analysis of Variance, One Way",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        38,
+        39,
+        40,
+        41
+      ],
+      "card_files": [
+        "ST-06A.xml",
+        "ST-06A-2.xml"
+      ],
+      "source_identity": "Teenix Statistics archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 7,
+      "id": "ST07A",
+      "title": "Analysis of Variance, Two Way",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        43,
+        44,
+        45,
+        46
+      ],
+      "card_files": [
+        "ST-07A.xml",
+        "ST-07A-2.xml"
+      ],
+      "source_identity": "Teenix Statistics archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "execution_models": [
+        "67",
+        "97"
+      ],
+      "stamp_coverage": "HP97-ROM-key-entry-write-reload-67-and-97"
+    },
+    {
+      "number": 8,
+      "id": "ST08A1",
+      "title": "Analysis of Covariance, One Way",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "card_files": [
+        "ST-08A1.xml",
+        "ST-08A1-2.xml",
+        "ST-08A2.xml"
+      ],
+      "source_identity": "Teenix Statistics archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "execution_models": [
+        "67",
+        "97"
+      ],
+      "stamp_coverage": "not claimed: workflow replaces program cards"
+    },
+    {
+      "number": 9,
+      "id": "ST09A1",
+      "title": "Normal Distribution",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        58,
+        59
+      ],
+      "card_files": [
+        "ST-09A1.xml",
+        "ST-09A1-2.xml",
+        "ST-09A2.xml",
+        "ST-09A2-2.xml"
+      ],
+      "source_identity": "Teenix Statistics archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "execution_models": [
+        "67",
+        "97"
+      ],
+      "stamp_coverage": "not claimed: workflow replaces program cards"
+    },
+    {
+      "number": 10,
+      "id": "ST10A",
+      "title": "Chi-Square Distribution",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        61,
+        62
+      ],
+      "card_files": [
+        "ST-10A.xml",
+        "ST-10A-2.xml"
+      ],
+      "source_identity": "Teenix Statistics archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 11,
+      "id": "ST11A",
+      "title": "t Distribution",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        66,
+        67
+      ],
+      "card_files": [
+        "ST-11A.xml",
+        "ST-11A-2.xml"
+      ],
+      "source_identity": "Teenix Statistics archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 12,
+      "id": "ST12A",
+      "title": "F Distribution",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        69
+      ],
+      "card_files": [
+        "ST-12A.xml",
+        "ST-12A-2.xml"
+      ],
+      "source_identity": "Teenix Statistics archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 13,
+      "id": "ST13A",
+      "title": "Multiple Linear Regression",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        71,
+        72,
+        73
+      ],
+      "card_files": [
+        "ST-13A.xml",
+        "ST-13A-2.xml"
+      ],
+      "source_identity": "Teenix Statistics archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "execution_models": [
+        "67",
+        "97"
+      ],
+      "stamp_coverage": "HP97-ROM-key-entry-write-reload-67-and-97"
+    },
+    {
+      "number": 14,
+      "id": "ST14A1",
+      "title": "Polynomial Approximation",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        76,
+        77,
+        78
+      ],
+      "card_files": [
+        "ST-14A1.xml",
+        "ST-14A1-2.xml",
+        "ST-14A2.xml",
+        "ST-14A2-2.xml"
+      ],
+      "source_identity": "Teenix Statistics archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "execution_models": [
+        "67",
+        "97"
+      ],
+      "stamp_coverage": "not claimed: workflow replaces program cards"
+    },
+    {
+      "number": 15,
+      "id": "ST15A",
+      "title": "t Statistics",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        82,
+        83,
+        84,
+        85
+      ],
+      "card_files": [
+        "ST-15A.xml",
+        "ST-15A-2.xml"
+      ],
+      "source_identity": "Teenix Statistics archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 16,
+      "id": "ST16A",
+      "title": "Chi-Square Evaluation",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        87,
+        88,
+        89
+      ],
+      "card_files": [
+        "ST-16A.xml",
+        "ST-16A-2.xml"
+      ],
+      "source_identity": "Teenix Statistics archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 17,
+      "id": "ST17A",
+      "title": "Contingency Table",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        92,
+        93,
+        94,
+        95,
+        96,
+        97
+      ],
+      "card_files": [
+        "ST-17A.xml",
+        "ST-17A-2.xml"
+      ],
+      "source_identity": "Teenix Statistics archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 18,
+      "id": "ST18A",
+      "title": "Spearman's Rank Correlation Coefficient",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        99,
+        100,
+        101,
+        102
+      ],
+      "card_files": [
+        "ST-18A.xml"
+      ],
+      "source_identity": "Teenix Statistics archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    },
+    {
+      "number": 19,
+      "id": "ST19A",
+      "title": "x and R Control Charts",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        106,
+        107,
+        108
+      ],
+      "card_files": [
+        "ST-19A.xml",
+        "ST-19A-2.xml"
+      ],
+      "source_identity": "Teenix Statistics archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "execution_models": [
+        "67",
+        "97"
+      ],
+      "stamp_coverage": "HP97-ROM-key-entry-write-reload-67-and-97"
+    },
+    {
+      "number": 20,
+      "id": "ST20A",
+      "title": "Operating Characteristic Curves",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        112,
+        113,
+        114,
+        115
+      ],
+      "card_files": [
+        "ST-20A.xml",
+        "ST-20A-2.xml"
+      ],
+      "source_identity": "Teenix Statistics archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "execution_models": [
+        "67",
+        "97"
+      ],
+      "stamp_coverage": "HP97-ROM-key-entry-write-reload-67-and-97"
+    },
+    {
+      "number": 21,
+      "id": "ST21A",
+      "title": "Server Queues",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        119,
+        120,
+        121
+      ],
+      "card_files": [
+        "ST-21A.xml",
+        "ST-21A-2.xml"
+      ],
+      "source_identity": "Teenix Statistics archive; official model-specific edition not established",
+      "card_origin": "exact-Teenix-source",
+      "listing_origin": "HP97-ROM-SST-display",
+      "execution_models": [
+        "67",
+        "97"
+      ]
+    }
+  ]
+}

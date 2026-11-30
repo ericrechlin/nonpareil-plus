@@ -1,0 +1,57 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Structural Design, CIRCON, book pages 37-38 (PDF pages 43-44), sample problem 1 (16 in. circular column, 8 bars, "P" solution)
+module: 82143a.mod
+# FIX 2 and SIZE 032 (= 24 + n, n = 8) as the book's status says; SIZE first because the program is large. As in the UL2CON script,
+# the result of "MAG" (MFX = MFY = 1.00 in R13 and R14, "MAG" in the X register) is set directly: the cassette drive is not emulated.
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 032
+raw: 04 CIRCON.txt
+keys: 1 STO 13
+keys: 1 STO 14
+alpha: MAG
+keys: ALPHA
+keys: shift STO . X
+keys: ALPHA
+keys: XEQ ALPHA C I R C O N ALPHA   => P OR e?
+keys: P R/S                    => SPIRAL?
+keys: N R/S                    => FY=
+keys: 60000 R/S                => Fc=
+keys: 4000 R/S                 => D=
+keys: 16 R/S                   => D1=
+keys: 2.51 R/S                 => AS1=
+keys: 1.27 R/S                 => N=
+keys: 8 R/S                    => P=
+keys: 210 R/S                  => MX=
+keys: 140 R/S                  => MY=
+keys: 50 R/S                   => C/S?
+# The angle sign of "FIRST BAR (angle)?" shows as ? on the 41's display.
+keys: C R/S                    => FIRST BAR ??
+keys: 0 R/S
+# The printer is attached (82143A module), so the results are printed and the program does not stop between them (the book:
+# "if printer is in use, you need not perform this keystroke"). The printed lines are checked in order; a # in a printed line
+# stands for a character with no Unicode form (thousands separator, lower-case P); print:# avoids a comment.
+# The calculation takes minutes on a real 41: wait first.
+wait: 600
+print: (graphics)
+print:#P#
+print: FY=60#000.00
+print: Fc=4#000.00
+print: D=16.00
+print: D1=2.51
+print: AS1=1.27
+print: N=8.00
+print: P=210.00
+print: MX=140.00
+print: MY=50.00
+print: REBAR COORDINATES
+# The eight "Rb=5.49 angle=..." lines (the angle sign prints as #, which cannot follow a space in a script line) and the next
+# outputs are not matched as print lines: the results are read from the registers after the run (the book's values:
+# P=210.99 R12, MX=147.40 R13, MY=52.64 R14, cR=8.27 R08, B(angle)=19.65 R16).
+keys: N R/S                    => 0.00
+keys: RCL 12                   => 210.99
+keys: RCL 13                   => 147.40
+keys: RCL 14                   => 52.64
+keys: RCL 08                   => 8.27
+keys: RCL 16                   => 19.65

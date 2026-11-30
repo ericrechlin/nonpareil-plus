@@ -1,0 +1,38 @@
+model: 41cx
+module: 82143a.mod
+source: HP-41 Users' Library Solutions: Fluid Dynamics and Hydraulics, book pages 77-79 (PDF pages 81-83), dam spillway example with a printer
+raw: 10 Flood Routing and Hydrographs.txt
+keys: USER
+xeq: SIZE
+keys: 009
+xeq: FIX
+keys: 2
+xeq: HYDRO                     => TIME INTVL. ?
+keys: .25 R/S                  => TIME, PEAK Q?
+keys: 2.90 R/S                 => PEAK Q ?
+keys: 1400 R/S                 => A,B, OR C ?
+keys: C                        => A OR B ?
+# With the printer the results go to the tape and the program runs on until stopped; the book prints T, IN and OUT
+# for each step (it shows T=0.00, 0.25 and the lines from T=1.25 to T=1.50; the others are what the calculator prints).
+keys: B
+print: T=0.00
+print: IN=0.00
+print: T=0.25
+print: IN=17.69
+print: OUT=0.00
+print: T=0.50
+print: IN=70.75
+print: OUT=0.00
+print: T=0.75
+print: IN=159.19
+print: OUT=0.00
+print: T=1.00
+print: IN=283.00
+print: OUT=0.00
+print: T=1.25
+print: IN=442.18
+print: OUT=0.00
+print: T=1.50
+print: IN=636.74
+print: OUT=86.00
+stop:

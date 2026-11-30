@@ -1,0 +1,24 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Electrical Engineering, book pages 22-23 (PDF pages 28-29), example
+raw: 04 Class A Transistor Amplifier Bias Optimization.txt
+xeq: SIZE
+keys: 017
+keys: 30 STO 00
+keys: .2 STO 01
+keys: 70 STO 02
+keys: 0 STO 03
+keys: 150 STO 04
+keys: .36 STO 05
+keys: .001 STO 06
+keys: .1 STO 07
+keys: .52 STO 08
+keys: .72 STO 09
+xeq: BIAS                      => T=148.E0
+keys: R/S                      => I=18.0E-3
+keys: R/S                      => T=74.8E0
+keys: R/S                      => I=12.0E-3
+keys: R/S                      => H MAX?
+keys: 600 R/S                  => H MIN?
+# Known difference: step 136 is printed RCL 19 (book error; the book's values need RCL 10). Register 19 does not
+# exist at SIZE 017, so the calculator stops with NONEXISTENT where the book shows RE=115.E0.
+keys: 100 R/S                  => NONEXISTENT

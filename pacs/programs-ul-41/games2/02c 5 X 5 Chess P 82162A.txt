@@ -1,0 +1,48 @@
+; model: 41cx
+; title: 5 X 5 Chess P 82162A
+; source: HP-41 Users' Library Solutions: Games II
+; source: https://literature.hpcalc.org/community/hp41-ul-games2-en.pdf
+
+; HP-82162A version of the print-board routine P (book page 36, right column)
+01 LBL "P"
+02 SF 21
+03 ADV
+04 SF 12
+05 9
+06 SKPCOL
+07 49.053
+08 STO 13
+09 LBL 00
+10 ACCHR
+11 2
+12 SKPCOL
+13 X<>Y
+14 ISG X
+15 GTO 00
+16 56.06
+17 STO 15
+18 LBL 01
+19 PRBUF
+20 RCL 13
+21 ACCHR
+22 LBL 02
+23 2
+24 SKPCOL
+25 RCL IND 15
+26 INT
+27 43
+28 +
+29 RCL IND X
+30 ACSPEC
+31 ISG 15
+32 GTO 02
+33 4.009
+34 ST+ 15
+35 ISG 13
+36 GTO 01
+37 PRBUF
+38 ADV
+39 ADV
+40 ADV
+41 CF 12
+42 END

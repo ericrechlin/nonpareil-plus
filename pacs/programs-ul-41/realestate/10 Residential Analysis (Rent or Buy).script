@@ -1,0 +1,31 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Real Estate, book page 50 (PDF page 56), example (inputs and year 1 results from the table)
+raw: 10 Residential Analysis (Rent or Buy).txt
+xeq: FIX
+keys: 0
+xeq: SIZE
+keys: 014
+xeq: RES                       => LIST P. ?
+keys: 65900 R/S                => BAL. ?
+keys: 50000 R/S                => TERM ?
+keys: 30 R/S                   => INT ?
+keys: 8.5 R/S                  => APP. ?
+keys: 6 R/S                    => TAX B. ?
+keys: 22 R/S                   => P. TAX ?
+keys: 800 R/S                  => RENT ?
+keys: 400 R/S                  => SPAN ?
+keys: 5 R/S                    => YR=1.
+keys: R/S                      => S.P.=69,854.
+keys: R/S                      => BAL.=49,622.
+keys: R/S                      => PD.=378.
+keys: R/S                      => P. TAX=800.
+keys: R/S                      => INT=4,235.
+keys: R/S                      => C.O.=5,413.
+keys: R/S                      => T.S.=1,108.
+keys: R/S                      => A.C.=4,306.
+keys: R/S                      => A. PIT=451.
+keys: R/S                      => A.C.=359.
+keys: R/S                      => EQTY=20,232.
+keys: R/S                      => T.S.=1,108.
+keys: R/S                      => RENT=4,800.
+keys: R/S                      => YR=2.

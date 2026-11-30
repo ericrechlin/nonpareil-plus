@@ -1,0 +1,66 @@
+; model: 41cv
+; title: Mean-Square Successive Difference
+; source: HP-41 Users' Library Solutions: Test Statistics
+; source: https://literature.hpcalc.org/community/hp41-ul-teststat-en.pdf
+
+01 LBL "MNSQD"
+02 FIX 2
+03 CLRG
+04 SF 01
+05 ΣREG 00
+06 "MEAN SQ DIFF"
+07 AVIEW
+08 STOP
+09 LBL C
+10 RCL 08
+11 STO 07
+12 RCL 06
+13 -
+14 RCL 06
+15 Σ-
+16 STOP
+17 LBL A
+18 STO 06
+19 RCL 07
+20 STO 08
+21 -
+22 FS?C 01
+23 0
+24 RCL 06
+25 STO 07
+26 Σ+
+27 STOP
+28 LBL E
+29 RCL 03
+30 RCL 01
+31 RCL 00
+32 X↑2
+33 RCL 05
+34 /
+35 -
+36 /
+37 "ETA"
+38 XEQ 11
+39 2
+40 /
+41 1
+42 -
+43 CHS
+44 RCL 05
+45 2
+46 -
+47 RCL 05
+48 X↑2
+49 1
+50 -
+51 /
+52 SQRT
+53 /
+54 "Z"
+55 LBL 11
+56 "⊢="
+57 ARCL X
+58 AVIEW
+59 STOP
+60 RTN
+61 .END.

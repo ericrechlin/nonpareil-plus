@@ -1,0 +1,23 @@
+model: 41cx
+source: HP-41C Standard Applications Handbook, 00041-90018 Rev. D 8/80, Blackjack, book pages 55-56 (PDF pages 57-58), example
+xeq: SIZE
+keys: 028
+xeq: FIX
+keys: 0
+xeq: CF
+keys: 29
+raw: 10a Blackjack.txt
+# The book shows SHUFFLING and then 104; the program runs on, so only the final 104 stays. Every later display is the last 12 characters of the book's text
+# (the book: I SHOW 2 / YOU HAVE 107, then I HAVE 2J, I HAVE 2JK, BUST, YOUR BANK IS $2; the second round ends with YOUR BANK IS $4).
+# The book assigns DL, HT and S to keys; they are run by name here. The seed is pi, as in the book.
+xeq: SH                             => 104
+keys: 0 STO 21
+xeq: PI
+keys: STO 00
+keys: 2
+xeq: DL                             => YOU HAVE 107
+xeq: S                              => R BANK IS $2
+xeq: DL                             => YOU HAVE A5
+xeq: HT                             => YOU HAVE A57
+xeq: HT                             => OU HAVE A575
+xeq: S                              => R BANK IS $4

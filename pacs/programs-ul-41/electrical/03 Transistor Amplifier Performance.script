@@ -1,0 +1,32 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Electrical Engineering, book page 13 (PDF page 19), example
+raw: 03 Transistor Amplifier Performance.txt
+keys: USER
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 023
+keys: 0 ENTER 1100 ENTER 11
+xeq: HP
+keys: 0 ENTER 250 EEX 6 CHS
+keys: ENTER 12
+xeq: HP
+keys: 0 ENTER 50 ENTER
+keys: 21
+xeq: HP
+keys: 0 ENTER 25 EEX 6 CHS
+keys: ENTER 22
+xeq: HP
+keys: 0 ENTER 1000 ENTER
+keys: 0 ENTER 10000
+xeq: Z
+keys: A                        => MAG=-40.00
+keys: R/S                      => ?=0.00
+keys: B                        => MAG=-400.00
+keys: R/S                      => ?=0.00
+keys: C                        => MAG=-200.00
+keys: R/S                      => ?=0.00
+keys: D                        => MAG=1,000.00
+keys: R/S                      => ?=0.00
+keys: E                        => MAG=52,500.00
+keys: R/S                      => ?=0.00

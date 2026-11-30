@@ -1,0 +1,27 @@
+model: 41cv
+raw: 02 Monthly Seasonal Variation Factors.txt
+source: HP-41 Users' Library Solutions, Business Stat/Marketing/Sales, Monthly Seasonal Variation Factors, page 9 (PDF page 13), example (Econo-Wise, months 7-9)
+xeq: SIZE
+keys: 014
+xeq: SV                        => MONTH 1=?
+# Each entry is its own line: keys typed after R/S on the same line arrive while the program still runs.
+keys: 397 R/S                  => MONTH 2=?
+keys: 376 R/S                  => MONTH 3=?
+keys: 460 R/S                  => MONTH 4=?
+keys: 501 R/S                  => MONTH 5=?
+keys: 455 R/S                  => MONTH 6=?
+keys: 390 R/S                  => MONTH 7=?
+keys: 530 R/S                  => MONTH 8=?
+keys: 560 R/S                  => MONTH 9=?
+keys: 513 R/S                  => MONTH 10=?
+keys: 434 R/S                  => MONTH 11=?
+keys: 562 R/S                  => MONTH 12=?
+keys: 593 R/S                  => MONTH 13=?
+keys: 579 R/S                  => AVG=488.50
+keys: R/S                      => SV%=108.50
+keys: R/S                      => NEXT MONTH=?
+keys: 601 R/S                  => AVG=505.46
+keys: R/S                      => SV%=110.79
+keys: R/S                      => NEXT MONTH=?
+keys: 598 R/S                  => AVG=520.58
+keys: R/S                      => SV%=98.54

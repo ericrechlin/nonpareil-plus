@@ -1,0 +1,132 @@
+; model: 41cv
+; title: Hydrocarbon Combustion
+; source: HP-41 Users' Library Solutions: Chemical Engineering
+; source: https://literature.hpcalc.org/community/hp41-ul-chemical-en.pdf
+
+01 LBL "HCC"
+02 FIX 2
+03 "C?"
+04 PROMPT
+05 STO 01
+06 "H?"
+07 PROMPT
+08 STO 02
+09 "O?"
+10 PROMPT
+11 STO 03
+12 "S?"
+13 PROMPT
+14 STO 04
+15 "N?"
+16 PROMPT
+17 STO 09
+18 "%EXCESS AIR?"
+19 PROMPT
+20 100
+21 /
+22 1
+23 +
+24 STO 05
+25 RCL 01
+26 RCL 04
+27 +
+28 RCL 02
+29 4
+30 /
+31 +
+32 RCL 03
+33 2
+34 /
+35 -
+36 STO 06
+37 *
+38 4.762
+39 *
+40 STO 08
+41 RCL 02
+42 4
+43 /
+44 +
+45 RCL 03
+46 2
+47 /
+48 +
+49 RCL 09
+50 2
+51 /
+52 +
+53 STO 07
+54 RCL 08
+55 1.8094
+56 *
+57 RCL 01
+58 .7507
+59 *
+60 RCL 02
+61 .063
+62 *
+63 +
+64 RCL 03
+65 +
+66 2.004
+67 RCL 04
+68 *
+69 +
+70 .875
+71 RCL 09
+72 *
+73 +
+74 /
+75 "AF,MASS="
+76 XEQ d
+77 RCL 08
+78 "AF,MOLES="
+79 XEQ d
+80 RCL 07
+81 "PROD MOLES="
+82 XEQ d
+83 RCL 04
+84 XEQ E
+85 "%SO2="
+86 XEQ d
+87 RCL 01
+88 XEQ E
+89 "%CO2="
+90 XEQ d
+91 RCL 02
+92 2
+93 /
+94 XEQ E
+95 "%H2O="
+96 XEQ d
+97 RCL 05
+98 1
+99 -
+100 RCL 06
+101 *
+102 XEQ E
+103 "%O2="
+104 XEQ d
+105 RCL 08
+106 RCL 05
+107 RCL 06
+108 *
+109 -
+110 RCL 09
+111 2
+112 /
+113 +
+114 XEQ E
+115 "%N2="
+116 LBL d
+117 ARCL X
+118 AVIEW
+119 STOP
+120 RTN
+121 LBL E
+122 RCL 07
+123 /
+124 100
+125 *
+126 RTN
+127 .END.

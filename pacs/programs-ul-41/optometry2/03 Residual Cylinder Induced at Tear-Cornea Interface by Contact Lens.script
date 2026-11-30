@@ -1,0 +1,10 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Optometry 2, book page 12 (PDF 18), example
+raw: 03 Residual Cylinder Induced at Tear-Cornea Interface by Contact Lens.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 001
+xeq: TEAR                      => STEEPEST K?
+keys: 48 R/S                   => FLATTEST K?
+keys: 42 R/S                   => F=-0.71

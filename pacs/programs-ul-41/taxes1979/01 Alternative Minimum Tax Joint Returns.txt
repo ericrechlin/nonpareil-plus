@@ -1,0 +1,187 @@
+; model: 41cx
+; title: Alternative Minimum Tax Joint Returns
+; source: HP-41 Users' Library Solutions: 1979 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1979-en.pdf
+
+; 1979 Alternate Minimum Tax - Joint Returns, book pages 4-5 (PDF pages 8-9)
+; printed numbering: the tape prints step number 152 twice (AVIEW and "TTPI ?"), so printed numbers after it are one lower than here and the printed END is 179; the steps are as printed.
+001 LBL "MINTAX"
+002 SF 21
+003 "TI ?"
+004 PROMPT
+005 STO 01
+006 STO 09
+007 14
+008 STO 02
+009 0
+010 STO 05
+011 STO 06
+012 3400
+013 ST- 01
+014 STO 10
+015 21
+016 STO 04
+017 XEQ 08
+018 2
+019 STO 05
+020 XEQ 08
+021 43
+022 STO 04
+023 XEQ 08
+024 2
+025 ST- 04
+026 3
+027 STO 05
+028 XEQ 08
+029 1
+030 ST+ 04
+031 XEQ 08
+032 2
+033 ST+ 04
+034 4
+035 STO 05
+036 XEQ 08
+037 9
+038 ST+ 04
+039 XEQ 08
+040 5
+041 STO 05
+042 XEQ 08
+043 53
+044 ST+ 04
+045 6
+046 STO 05
+047 XEQ 08
+048 36
+049 ST+ 04
+050 XEQ 08
+051 114
+052 ST+ 04
+053 5
+054 STO 05
+055 XEQ 08
+056 18
+057 ST- 04
+058 XEQ 08
+059 530
+060 STO 04
+061 XEQ 08
+062 4
+063 STO 05
+064 XEQ 08
+065 2
+066 STO 05
+067 XEQ 08
+068 0
+069 STO 05
+070 99
+071 ST* 04 ; printed with a diamond before ST*; the diamond is dropped
+072 LBL 08
+073 RCL 05
+074 ST+ 02
+075 RCL 04
+076 100
+077 *
+078 ST- 01
+079 RCL 02
+080 %
+081 ST+ 06
+082 RCL 01
+083 X>0?
+084 RTN
+085 RCL 02
+086 %
+087 ST+ 06
+088 "IT=$"
+089 ARCL 06
+090 AVIEW
+091 RCL 06
+092 2
+093 /
+094 1 E4
+095 X<=Y?
+096 X<>Y
+097 STO 12
+098 RCL 09
+099 RCL 10
+100 0 ; LOOK: verified at 200 dpi; the book example needs R09 kept here (see README, known difference)
+101 STO 09
+102 "L=$"
+103 ARCL X
+104 AVIEW
+105 "AID ?"
+106 PROMPT
+107 STO 10
+108 "CGD ?"
+109 PROMPT
+110 STO 11
+111 RCL 09
+112 +
+113 RCL 10
+114 +
+115 STO 00
+116 0
+117 STO 03
+118 STO 07
+119 1
+120 STO 08
+121 XEQ 09
+122 2
+123 STO 08
+124 10
+125 STO 07
+126 XEQ 09
+127 2
+128 ST* 07
+129 XEQ 09
+130 5
+131 ST+ 07
+132 99
+133 ST* 08
+134 LBL 09
+135 RCL 08
+136 2 E4
+137 *
+138 ST- 00
+139 RCL 07
+140 %
+141 ST+ 03
+142 RCL 00
+143 X>0?
+144 RTN
+145 RCL 07
+146 %
+147 RCL 03
+148 +
+149 STO 03
+150 "TOT T=$"
+151 ARCL 03
+152 AVIEW
+153 "TTPI ?"
+154 PROMPT
+155 RCL 11
+156 RCL 12
+157 +
+158 -
+159 X<0?
+160 0
+161 15
+162 %
+163 "MT=$"
+164 ARCL X
+165 AVIEW
+166 CHS
+167 RCL 03
+168 +
+169 RCL 06
+170 X<0?
+171 0
+172 -
+173 "AMT=$"
+174 ARCL X
+175 AVIEW
+176 "TBR="
+177 ARCL 02
+178 "⊢%"
+179 AVIEW
+180 .END.

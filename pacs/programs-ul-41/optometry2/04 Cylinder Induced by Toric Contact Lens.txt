@@ -1,0 +1,58 @@
+; model: 41cv
+; title: Cylinder Induced by Toric Contact Lens
+; source: HP-41 Users' Library Solutions: Optometry II (Contact Lens)
+; source: https://literature.hpcalc.org/community/hp41-ul-optometry2-en.pdf
+
+; HP-41 Users' Library Solutions: Optometry 2, program 4 Cylinder Induced by Toric Contact Lens (book pages 16-19, listing PDF 24)
+01 LBL "TORIC"
+02 "STEEPEST K?"
+03 PROMPT
+04 STO 01
+05 20
+06 X<>Y
+07 X<=Y?
+08 GTO 00
+09 337.5
+10 RCL 01
+11 /
+12 LBL 00
+13 STO 04
+14 "FLATTEST K?"
+15 PROMPT
+16 STO 02
+17 20
+18 X<>Y
+19 X<=Y?
+20 GTO 00
+21 337.5
+22 RCL 02
+23 /
+24 LBL 00
+25 STO 00
+26 "FLAT K MER?"
+27 PROMPT
+28 STO 03
+29 -154
+30 RCL 04
+31 /
+32 -154
+33 RCL 00
+34 /
+35 X<>Y
+36 -
+37 CHS
+38 "F="
+39 ARCL X
+40 AVIEW
+41 STOP
+42 RCL 03
+43 90
+44 X<Y?
+45 CHS
+46 +
+47 CLA
+48 ARCL X
+49 "⊢ DEG"
+50 AVIEW
+51 RTN
+52 .END.

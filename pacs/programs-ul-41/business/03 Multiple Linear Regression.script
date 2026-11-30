@@ -1,0 +1,25 @@
+model: 41cv
+raw: 03 Multiple Linear Regression.txt
+source: HP-41 Users' Library Solutions, Business Stat/Marketing/Sales, Multiple Linear Regression, page 15 (PDF page 19), example (lot values)
+# [USER] is on; the book's shift (printed [///]) is not used in the example.
+# Z↑ shows as Z? on the 41's display (the up-arrow is not an ASCII glyph); the thousands commas are the 41's display of FIX 2 with flag 29 set.
+xeq: SIZE
+keys: 015
+keys: USER
+xeq: MULT                      => 0.00
+keys: 70 ENTER 70.8 ENTER
+keys: 101000 A                 => N=1.00
+keys: 90 ENTER 60 ENTER
+keys: 82190 A                  => N=2.00
+keys: 85 ENTER 90 ENTER
+keys: 170000 A                 => N=3.00
+keys: 40 ENTER 70 ENTER
+keys: 100000 A                 => N=4.00
+keys: 100 ENTER 60 ENTER
+keys: 90000 A                  => N=5.00
+keys: B                        => a=-118,499.03
+keys: R/S                      => b=314.71
+keys: R/S                      => c=2,892.02
+keys: C                        => R2=0.98
+keys: 50 ENTER 70 D            => Z?=99,678.08
+keys: 75 ENTER 80 D            => Z?=136,466.08

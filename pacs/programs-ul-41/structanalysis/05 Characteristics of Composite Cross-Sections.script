@@ -1,0 +1,78 @@
+model: 41cx
+module: 82143a.mod
+source: HP-41 Users' Library Solutions: Structural Analysis, book page 59 (PDF page 63), example 1
+raw: 05 Characteristics of Composite Cross-Sections.txt
+xeq: SIZE
+keys: 014
+keys: USER
+xeq: CS                        => SPL.B ?
+keys: 30 R/S                   => T ?
+keys: 1 R/S                    => Y ?
+keys: 59.5 R/S                 => SPL.B ?
+keys: .5 R/S                   => T ?
+keys: 58 R/S                   => Y ?
+keys: 30 R/S                   => SPL.B ?
+keys: 20 R/S                   => T ?
+keys: 1 R/S                    => Y ?
+keys: .5 R/S                   => SPL.B ?
+keys: H
+wait: 30
+keys:                          => YX ?
+keys: 60 R/S
+wait: 10
+keys:                          => YX ?
+keys: 0 R/S
+wait: 10
+keys:                          => YX ?
+# the steel section is extended by a plate (A) and a profile (B), as the tape continues
+keys: A                        => SPL.B ?
+keys: 40 R/S                   => T ?
+keys: 1 R/S                    => Y ?
+keys: .5 CHS R/S               => SPL.B ?
+keys: B                        => SPR.A ?
+keys: 38.4 R/S                 => Y ?
+keys: 57.18 R/S                => I ?
+keys: 354 R/S                  => SPR.A ?
+keys: H
+wait: 30
+keys:                          => YX ?
+keys: 60 R/S
+wait: 10
+keys:                          => YX ?
+keys: 0 R/S
+wait: 10
+keys:                          => YX ?
+# the printout as the tape (comma = decimal point there; the emulated printer shows the thousands comma as #); A =, M =, Y =, I = and R = are printed in double width
+print: SPL.B ?=30.00
+print: T ?=1.00
+print: Y ?=59.50
+print: SPL.B ?=0.50
+print: T ?=58.00
+print: Y ?=30.00
+print: SPL.B ?=20.00
+print: T ?=1.00
+print: Y ?=0.50
+print: (graphics)
+print: (graphics)
+print: (graphics)
+print: (graphics)
+print: (graphics)
+print: YX ?=60.00
+print: SX=-1#924.35
+print: YX ?=0.00
+print: SX=1#498.32
+print: SPL.B ?=40.00
+print: T ?=1.00
+print: Y ?=-0.50
+print: SPR.A ?=38.40
+print: Y ?=57.18
+print: I ?=354.00
+print: (graphics)
+print: (graphics)
+print: (graphics)
+print: (graphics)
+print: (graphics)
+print: YX ?=60.00
+print: SX=-4#017.41
+print: YX ?=0.00
+print: SX=3#820.36

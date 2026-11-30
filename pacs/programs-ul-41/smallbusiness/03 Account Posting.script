@@ -1,0 +1,17 @@
+model: 41cv
+module: 82143a.mod
+raw: 03 Account Posting.txt
+source: HP-41 Users' Library Solutions, Small Business, Account Posting, page 18 (PDF page 24), example
+xeq: SIZE
+keys: 025
+keys: USER
+xeq: FIX
+keys: 2
+xeq: POST                      => ACCOUNT NO. ?
+keys: 1 R/S                    => AMOUNT ?
+keys: 5 R/S                    => ACCOUNT NO. ?
+keys: 1 R/S                    => AMOUNT ?
+keys: 25 R/S                   => ACCOUNT NO. ?
+keys: 5 R/S                    => AMOUNT ?
+keys: 13 R/S                   => ACCOUNT NO. ?
+keys: B                        => G.T.=$43.00

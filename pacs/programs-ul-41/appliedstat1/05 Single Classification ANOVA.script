@@ -1,0 +1,83 @@
+model: 41cx
+module: 82143a.mod
+module: CARD-RDR.MOD
+source: HP-41C Users' Library Solutions: Applied Statistics I (English), STAT.05 book page 34 (PDF page 38), example 1 (Model I) and example 2 (Model II)
+# Model 41cx: the program (590 bytes) does not fit the emulated 41cv's free program memory (tool limit).
+# The program uses the card reader's 7DSZ (HP-67 function): CARD-RDR.MOD.
+raw: 05 Single Classification ANOVA.txt
+xeq: SIZE
+keys: 055
+xeq: FIX
+keys: 2
+keys: USER
+# Example 1: ANOVA Model I
+keys: XEQ ALPHA A N V A shift 1 ALPHA
+keys: 3 R/S
+keys: 118 R/S
+keys: 85 R/S
+keys: 80 R/S
+keys: 102 R/S
+keys: 75 R/S
+keys: 65 R/S
+keys: 86 R/S
+keys: 73 R/S
+keys: B
+keys: 120 R/S
+keys: 97 R/S
+keys: 103 R/S
+keys: 1105 R/S
+keys: 138 R/S
+keys: 96 R/S
+keys: E
+keys: 1105 R/S
+keys: 105 R/S
+keys: B
+keys: 100 R/S
+keys: 128 R/S
+keys: 113 R/S
+keys: 134 R/S
+keys: B
+wait: 30
+keys:                          => CHI.2.0,05=6.02
+# Example 2: ANOVA Model II (groups keyed in the order of the tape: left column, then right column)
+keys: XEQ ALPHA A N V A shift 1 ALPHA
+keys: 6 R/S
+keys: 103 R/S
+keys: 85 R/S
+keys: 138 R/S
+keys: 160 R/S
+keys: 74 R/S
+keys: B
+keys: -33 R/S
+keys: 54 R/S
+keys: 18 R/S
+keys: 42 R/S
+keys: 19 R/S
+keys: B
+keys: 58 R/S
+keys: 171 R/S
+keys: 193 R/S
+keys: 210 R/S
+keys: 33 R/S
+keys: B
+keys: 170 R/S
+keys: 96 R/S
+keys: 112 R/S
+keys: 151 R/S
+keys: 11 R/S
+keys: B
+keys: 133 R/S
+keys: 68 R/S
+keys: 90 R/S
+keys: 125 R/S
+keys: 4 R/S
+keys: B
+keys: 51 R/S
+keys: 102 R/S
+keys: -1 R/S
+keys: 68 R/S
+keys: 80 R/S
+keys: B
+wait: 30
+keys:                          => CHI.2.0,05=11.08
+keys: C                        => VAR.E%=71.93

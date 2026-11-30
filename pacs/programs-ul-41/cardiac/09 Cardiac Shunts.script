@@ -1,0 +1,18 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Cardiac/Pulmonary, book page 57 (PDF page 63), examples 1 and 2
+raw: 09 Cardiac Shunts.txt
+xeq: SIZE
+keys: 012
+xeq: ANATOM                    => R-SYST=?
+keys: 85 R/S                   => R-PUL=?
+keys: 88 R/S                   => L-PUL=?
+keys: 95 R/S                   => L-SYST=?
+keys: 93 R/S                   => R SHUNT=30.00
+keys: R/S                      => L SHUNT=20.00
+# Example 2 recalls R02 (R-PUL=88 from example 1) at the VO2 prompt; the book prints "( )".
+keys: XEQ ALPHA P H Y S ALPHA  => CAO2=0.00?
+keys: 20 R/S                   => CaO2=0.00?
+keys: 18 R/S                   => CVO2=0.00?
+keys: 15 R/S                   => S SHUNT=40.00
+keys: F                        => VO2=88.00?
+keys: 250 R/S                  => FICK CO=8.33

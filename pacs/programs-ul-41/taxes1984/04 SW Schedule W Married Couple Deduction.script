@@ -1,0 +1,25 @@
+model: 41cx
+source: HP-41 Users' Library Solutions, 1984 Taxes, Schedule W, book pages 48-49 (PDF pages 52-53), sample problem
+# Needs "SW" and the common routines "O" in memory; SIZE 041 as the book says (greater than 40).
+xeq: SIZE
+keys: 041
+raw: 08 O Common Routines.txt
+raw: 04 SW Schedule W Married Couple Deduction.txt
+xeq: FIX
+keys: 0
+xeq: SW                        => SCHEDULE W
+keys: R/S                      => TAXPAYER 1
+keys: R/S                      => WAGES: 0.
+keys: 34976 R/S                => B,F,P: 0.
+keys: 0 R/S                    => TOTAL= 34,976.
+keys: R/S                      => ADJ  : 0.
+keys: 2000 R/S                 => NET  = 32,976.
+keys: R/S                      => TAXPAYER 2
+keys: R/S                      => WAGES: 0.
+keys: 3480 R/S                 => B,F,P: 0.
+keys: 0 R/S                    => TOTAL= 3,480.
+keys: R/S                      => ADJ  : 0.
+keys: 0 R/S                    => NET  = 3,480.
+keys: R/S                      => LINE6= 3,480.
+keys: R/S                      => LINE8= 348.
+keys: R/S                      => 348.

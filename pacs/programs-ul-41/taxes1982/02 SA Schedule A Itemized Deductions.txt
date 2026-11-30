@@ -1,0 +1,149 @@
+; model: 41cx
+; title: SA Schedule A Itemized Deductions
+; source: HP-41 Users' Library Solutions: 1982 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1982-en.pdf
+
+; SA - Schedule A, Itemized Deductions, book pages 18-30 (PDF pages 22-34); listing on book pages 27-28 (PDF 31-32).
+; Step 11 is printed wrapped: "SCHEDUL / E A".
+01 LBL "SA"
+02 CF 10
+03 SF 12
+04 GTO 00
+05 LBL "AS"
+06 SF 10
+07 CF 12
+08 XEQ "O"
+09 LBL 00
+10 34
+11 "SCHEDULE A"
+12 XEQ "U"
+13 FC? 10
+14 XEQ "Z"
+15 17
+16 STO 00
+17 "AGI  "
+18 FC? 10
+19 XEQ "Z"
+20 FC? 10
+21 ADV
+22 29
+23 STO 00
+24 "DRUGS"
+25 XEQ "Z"
+26 "1%AGI"
+27 RCL 17
+28 1
+29 %
+30 XEQ "X"
+31 "LINE3"
+32 SF 06
+33 XEQ "S"
+34 2
+35 ST- 00
+36 "MDINS"
+37 XEQ "Y"
+38 "DCTRS"
+39 XEQ "Y"
+40 "TRNSP"
+41 XEQ "Y"
+42 "OTHER"
+43 XEQ "Y"
+44 "LINE6"
+45 RCL 34
+46 XEQ "X"
+47 "3%AGI"
+48 RCL 17
+49 3
+50 %
+51 XEQ "X"
+52 "LINE8"
+53 SF 06
+54 XEQ "S"
+55 "LINE9"
+56 RCL 34
+57 RND
+58 2
+59 /
+60 150
+61 X>Y?
+62 X<>Y
+63 XEQ "X"
+64 "TOTMD"
+65 RCL Z
+66 X<Y?
+67 X<>Y
+68 STO 50
+69 XEQ "X"
+70 ADV
+71 4
+72 ST- 00
+73 39
+74 XEQ "T"
+75 "SLITX"
+76 XEQ "Y"
+77 "RESTX"
+78 XEQ "Y"
+79 "SLSTX"
+80 XEQ "Y"
+81 "OTHER"
+82 XEQ "Y"
+83 "TOTTX"
+84 RCL 39
+85 RND
+86 ST+ 50
+87 XEQ "X"
+88 ADV
+89 43
+90 XEQ "T"
+91 "MORTG"
+92 XEQ "Y"
+93 "CDTCD"
+94 XEQ "Y"
+95 "OTHER"
+96 XEQ "Y"
+97 "TOTIN"
+98 RCL 43
+99 RND
+100 ST+ 50
+101 XEQ "X"
+102 ADV
+103 "CNTRB"
+104 XEQ "Z"
+105 ST+ 50
+106 ADV
+107 49
+108 XEQ "T"
+109 "CSLTY"
+110 XEQ "Y"
+111 "DUES "
+112 XEQ "Y"
+113 "TXPRP"
+114 XEQ "Y"
+115 "OTHER"
+116 XEQ "Y"
+117 "TOTMS"
+118 RCL 49
+119 RND
+120 ST+ 50
+121 XEQ "X"
+122 ADV
+123 "GRDED"
+124 RCL 50
+125 XEQ "X"
+126 "ZBRAM"
+127 XEQ "W"
+128 XEQ "X"
+129 18
+130 STO 00
+131 RDN
+132 "DEDCT"
+133 -
+134 X<0?
+135 CLX
+136 STO 18
+137 FS? 10
+138 RTN
+139 XEQ "X"
+140 ADV
+141 ADV
+142 END

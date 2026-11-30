@@ -1,0 +1,24 @@
+# Printed Standard manual pages [44, 45]. June 1974 STD-14B published function ln(x)+3x-10.8074. Legacy filename STD14A contains revision B. ROM-keyed function saved/reloaded; constant keyed after reload because card carries no data registers.
+card pacs/cards-hp65-standard/STD-14A.prog
+keys 22 15
+mode program
+keys 31 52 35 82 74 71 61 34 52 51 24
+save
+reload
+keys 72 82 83 53 82 52 62 33 52
+expect 10.81
+keys 83 82 82 82 82 82 72 11
+expect 0.00
+keys 72 12
+expect -7.81
+keys 73 13
+expect -4.11
+keys 62 13
+expect 2.58
+keys 14
+wait 3000000
+expect 3.21
+keys 15
+expect -0.00
+keys 21 54
+expect -4.000000000-08

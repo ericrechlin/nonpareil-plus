@@ -1,0 +1,13 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Optometry 1, book page 23 (PDF 29), 4.4 mm letter at 40 cm
+raw: 04 Acuity Demand from Letter Size and Working Distance.txt
+xeq: SIZE
+keys: 004
+xeq: VISION                    => LTR SIZE-MM
+keys: 4.4 R/S                  => WRK DIST-M
+keys: .4 R/S                   => 0.13 DEC. N.
+keys: R/S                      => 20. S. ACTY
+keys: R/S                      => 151. S. ACTY
+keys: R/S                      => 3.03 M. NOT.
+keys: R/S                      => 18. PT. SML.
+keys: R/S                      => 26. PT. LRG.

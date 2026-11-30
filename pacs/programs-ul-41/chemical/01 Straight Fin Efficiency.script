@@ -1,0 +1,17 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Chemical Engineering, book page 2 (PDF page 6), oil pan fins
+raw: 01 Straight Fin Efficiency.txt
+keys: USER
+xeq: SIZE
+keys: 008
+xeq: FIN                       => H?
+keys: 50 R/S                   => K?
+keys: 133 R/S                  => X?
+keys: .1 ENTER 12 / R/S        => L?
+keys: .5 ENTER 12 / R/S        => NF=0.94
+keys: R/S                      => NA?
+keys: 15 R/S                   => DELTA T?
+keys: 300 ENTER 110 - R/S      => Q=20,537.02
+keys: A                        => NA?
+keys: 0 R/S                    => DELTA T?
+keys: 300 ENTER 110 - R/S      => Q=9,500.00

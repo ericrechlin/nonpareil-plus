@@ -1,0 +1,27 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Cardiac/Pulmonary, book page 2 (PDF page 8), example (male, 72 in., age 28)
+# The listing prints the texts "% PRED", "25% VC", "75% VC" with a space; the book's example shows them without
+# (typesetting): the checks expect what the calculator shows. Model 41cx: the program (617 bytes) does not
+# fit the emulated 41cv's free program memory (a tool limit, see the book README).
+raw: 01 Pulmonary Functions Vital Capacity.txt
+xeq: SIZE
+keys: 008
+xeq: VITCAP                    => M/F?
+keys: M R/S                    => HT=?
+keys: 72 CHS R/S               => AGE=?
+keys: 28 R/S                   => 28.00
+keys: 5.2 A                    => VC=5.67
+keys: R/S                      => % PRED=91.76
+keys: B                        => FEV1=4.43
+keys: C                        => MEFR=8.62
+keys: D                        => MVV=149.31
+keys: E                        => RV=2.16
+keys: F                        => TLC=7.60
+keys: G                        => FRC=4.28
+keys: H                        => FEF=4.54
+keys: R/S                      => 25% VC=1.30
+keys: R/S                      => T25%=?
+keys: .4 R/S                   => 75% VC=3.90
+keys: R/S                      => T75%=?
+keys: 1 R/S                    => ACT FEF=4.33
+keys: R/S                      => % PRED=95.50

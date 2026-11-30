@@ -1,0 +1,108 @@
+model: 41cx
+module: CARD-RDR.MOD
+source: HP-41 Users' Library Solutions: Applied Statistics II, STAT.14 book pages 38 and 40 (PDF pages 42 and 44), examples 1 and 2
+# Model 41cx: the program (839 bytes) does not fit the emulated 41cv's free program memory (tool limit).
+raw: 14 Linear Regression.txt
+xeq: SIZE
+keys: 030
+xeq: FIX
+keys: 2
+keys: USER
+# Example 1: one value of Y for each X, log transform
+xeq: REGR
+keys: XEQ ALPHA F ALPHA
+keys: D
+keys: 1 R/S
+keys: 15.87 R/S
+keys: 2 R/S
+keys: 17.78 R/S
+keys: 4 R/S
+keys: 19.52 R/S
+keys: 18 R/S
+keys: 21.35 R/S
+keys: E
+keys: 18 R/S
+keys: 21.35 R/S
+keys: 8 R/S
+keys: 21.35 R/S
+keys: 16 R/S
+keys: 23.13 R/S
+keys: 32 R/S
+keys: 24.77 R/S
+keys: G
+keys:                          => S.C.=55.61
+keys: XEQ ALPHA H ALPHA
+keys: 10 R/S
+keys: 
+keys:                          => L.S.=21.96
+keys: XEQ ALPHA I ALPHA
+keys: 20 R/S
+keys: 
+keys:                          => L.S.=5.28
+# Example 2: n responses per X, log transform
+xeq: REGR
+keys: XEQ ALPHA F ALPHA
+keys: C
+keys: 6 R/S
+keys: 0.0625 R/S
+keys: 22 R/S
+keys: 22 R/S
+keys: 27 R/S
+keys: 23 R/S
+keys: 21 R/S
+keys: B
+keys:                          => ?Y.=115.00
+keys: 0.125 R/S
+keys: 47 R/S
+keys: 41 R/S
+keys: 44 R/S
+keys: 38 R/S
+keys: 45 R/S
+keys: B
+keys:                          => ?Y.=215.00
+keys: 0.25 R/S
+keys: 58 R/S
+keys: 63 R/S
+keys: 58 R/S
+keys: 58 R/S
+keys: 66 R/S
+keys: B
+keys:                          => ?Y.=303.00
+keys: 0.5 R/S
+keys: 78 R/S
+keys: 79 R/S
+keys: 78 R/S
+keys: 77 R/S
+keys: 74 R/S
+keys: B
+keys:                          => ?Y.=386.00
+keys: 1 R/S
+keys: 96 R/S
+keys: 91 R/S
+keys: 97 R/S
+keys: 85 R/S
+keys: 92 R/S
+keys: B
+keys:                          => ?Y.=461.00
+keys: 2 R/S
+keys: 109 R/S
+keys: 114 R/S
+keys: 111 R/S
+keys: 104 R/S
+keys: 109 R/S
+keys: B
+keys:                          => ?Y.=547.00
+keys: G
+keys:                          => S.C.=25,725.37
+keys: XEQ ALPHA H ALPHA
+keys: 0.55 R/S
+keys: 
+keys:                          => L.S.=79.81
+keys: XEQ ALPHA I ALPHA
+keys: 80 R/S
+keys: 82 R/S
+keys: 83 R/S
+keys: 85 R/S
+keys: 89 R/S
+keys: J
+keys:                          => L.S.=0.79

@@ -1,0 +1,36 @@
+model: 41cx
+# 477 bytes: too long for the 41CV import, so the 41CX
+source: HP-41 Users' Library Solutions: High-Level Math, book page 8 (PDF page 12), example
+raw: 02 Eigenvalues and Vectors of 3rd-Order Systems.txt
+xeq: SIZE
+keys: 028
+xeq: FIX
+keys: 4
+xeq: EVV                      => a1,1=?
+keys: 3 CHS R/S => a2,1=?
+keys: 2 R/S => a3,1=?
+keys: 0 R/S => a1,2=?
+keys: 1 R/S => a2,2=?
+keys: 3 CHS R/S => a3,2=?
+keys: 1 R/S => a1,3=?
+keys: 0 R/S => a2,3=?
+keys: 2 R/S => a3,3=?
+keys: 3 CHS R/S => READY
+keys: C => V1,1=?
+keys: 1 R/S => V1,2=?
+keys: 1 R/S => V1,3=?
+keys: 1 R/S => READY
+keys: R/S
+wait: 20
+keys: => LAM.1=-5.0000
+keys: R/S => V1,1=1.0000
+keys: R/S => V1,2=-2.0000
+keys: R/S => V1,3=1.0000
+keys: R/S => LAM.2=-3.0000
+keys: R/S => V2,1=1.0000
+keys: R/S => 2,2=-1.0000E-9   # the display shows the last 12 cells of V2,2=-1.0000E-9 (a comma takes no cell)
+keys: R/S => V2,3=-1.0000
+keys: R/S => LAM.3=-1.0000
+keys: R/S => V3,1=1.0000
+keys: R/S => V3,2=2.0000
+keys: R/S => V3,3=1.0000

@@ -1,0 +1,22 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Optometry 1, book page 48 (PDF 54), near Rx at 0.4 m
+raw: 09 Pratt, Sheard, and Percival Methods of Near Rx.txt
+# The program sets no display format; the book's example shows two decimals, so FIX 2 is set first.
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 011
+xeq: NRX                       => 7A?
+keys: 0 R/S                    => 13B?
+keys: 3 R/S                    => 14B?
+keys: 1.25 R/S                 => 15B?
+keys: 2 CHS R/S                => PD?
+keys: 60 R/S                   => d?
+keys: .4 R/S                   => B0?
+keys: 15 R/S                   => B1?
+keys: 3 R/S                    => DELTA 1.05
+keys: R/S                      => DELTA B0 7.00
+keys: R/S                      => DELTA 0.25
+keys: R/S                      => DELTA B0 1.00
+keys: R/S                      => DELTA 0.75
+keys: R/S                      => DELTA B0 3.00

@@ -1,0 +1,15 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Optometry 2, book page 34 (PDF 40), example
+raw: 08 May-Grant Contact Lens of 1st Approximation.txt
+xeq: SIZE
+keys: 003
+xeq: MAYGR                     => FLATTEST K?
+keys: 44 R/S                   => LENS POWER?
+keys: 3 CHS R/S                => B. CURVE=7.67
+keys: R/S                      => OPT. ZONE=7.67
+keys: R/S                      => DIA=9.07
+keys: R/S                      => ICR=8.67
+keys: R/S                      => ICW=0.30
+keys: R/S                      => PCR=9.17
+keys: R/S                      => PCW=0.40
+keys: R/S                      => THICK.=0.15

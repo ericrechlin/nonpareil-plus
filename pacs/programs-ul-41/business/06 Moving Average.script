@@ -1,0 +1,47 @@
+model: 41cv
+module: CARD-RDR.MOD
+module: EXT-FUNS.MOD
+raw: 06 Moving Average.txt
+source: HP-41 Users' Library Solutions, Business Stat/Marketing/Sales, Moving Average, pages 40-42 (PDF pages 44-46), examples 1 and 2
+xeq: SIZE
+keys: 006
+xeq: AVG                       => NO. OF AVGS ?
+keys: 2 R/S                    => N MAX?
+keys: 6 R/S                    => SET SIZE 15
+xeq: SIZE
+keys: 015
+keys: R/S                      => N2?
+keys: 3 R/S                    => DATA ?
+keys: 125 R/S                  => DATA ?
+keys: 183 R/S                  => DATA ?
+keys: 207 R/S                  => DATA ?
+keys: R/S                      => MA3=171.6667
+# the book's "[R/S] [R/S]": the first shows the partial MA6 (not printed in the book)
+keys: R/S
+keys: R/S                      => DATA ?
+keys: 222 R/S                  => DATA ?
+keys: R/S                      => MA3=204.0000
+# the book's "[R/S] [R/S]": the first shows the partial MA6 (not printed in the book)
+keys: R/S
+keys: R/S                      => DATA ?
+keys: 198 R/S                  => DATA ?
+keys: R/S                      => MA3=209.0000
+# the book's "[R/S] [R/S]": the first shows the partial MA6 (not printed in the book)
+keys: R/S
+keys: R/S                      => DATA ?
+keys: 240 R/S                  => DATA ?
+keys: R/S                      => MA3=220.0000
+keys: R/S                      => MA6=195.8333
+
+# Example 2 (the seventh month). The book records the data on a card with UPDATE, switches off and loads
+# the card again; here the data simply stay in memory (SIZE 015 is already set), so the card steps are left out.
+xeq: PT                        => DATA ?
+keys: 225 R/S                  => DATA ?
+keys: R/S                      => MA3=221.0000
+keys: R/S                      => MA6=212.5000
+xeq: OUT                       => PT1=225.0000
+keys: R/S                      => PT2=240.0000
+keys: R/S                      => PT3=198.0000
+keys: R/S                      => PT4=222.0000
+keys: R/S                      => PT5=207.0000
+keys: R/S                      => PT6=183.0000

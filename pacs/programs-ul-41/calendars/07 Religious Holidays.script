@@ -1,0 +1,16 @@
+model: 41cx
+# 41cx: the loader imports the RAW before the script runs, and the 41cv default memory holds about 310 bytes of program (this one has 339).
+source: HP-41 Users' Library Solutions: Calendars, book page 45 (PDF page 49), examples 1 and 2 (PDF page 50)
+raw: 07 Religious Holidays.txt
+xeq: SIZE
+keys: 012
+# Example 1: Easter 1980 (Golden Number 5)
+xeq: RL                        => YR?
+keys: 1980 R/S                 => HOL?
+# the program turns ALPHA on at the prompt; the Golden Number (5.) is shown by PSE, then the date
+keys: E A R/S                  => 4.061980
+# Example 2: Whitsunday 1968 (Golden Number 12)
+xeq: RL                        => YR?
+keys: 1968 R/S                 => HOL?
+# Golden Number 12. is shown by PSE, then the date
+keys: W S R/S                  => 6.021968

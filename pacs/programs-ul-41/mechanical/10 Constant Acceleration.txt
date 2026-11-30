@@ -1,0 +1,91 @@
+; model: 41cv
+; title: Constant Acceleration
+; source: HP-41 Users' Library Solutions: Mechanical Engineering
+; source: https://literature.hpcalc.org/community/hp41-ul-mechanical-en.pdf
+
+01 LBL "CA"
+02 FIX 2
+03 "X,\x0D?"
+04 PROMPT
+05 STO 00
+06 "VO,WO?"
+07 PROMPT
+08 STO 01
+09 "T?"
+10 PROMPT
+11 STO 02
+12 "A?"
+13 PROMPT
+14 STO 03
+15 STOP
+16 LBL "X"
+17 RCL 02
+18 X↑2
+19 RCL 03
+20 *
+21 2
+22 /
+23 RCL 02
+24 RCL 01
+25 *
+26 +
+27 STO 00
+28 "X,\x0D="
+29 GTO 05
+30 LBL "VO"
+31 RCL 00
+32 RCL 02
+33 /
+34 RCL 02
+35 RCL 03
+36 *
+37 2
+38 /
+39 -
+40 STO 01
+41 "VO,WO="
+42 GTO 05
+43 LBL A
+44 RCL 00
+45 RCL 01
+46 RCL 02
+47 *
+48 -
+49 RCL 02
+50 X↑2
+51 2
+52 /
+53 /
+54 STO 03
+55 "A="
+56 GTO 05
+57 LBL "T"
+58 CF 01
+59 XEQ 01
+60 RCL 01
+61 -
+62 RCL 03
+63 /
+64 STO 02
+65 "T="
+66 GTO 05
+67 LBL "V"
+68 SF 01
+69 LBL 01
+70 RCL 01
+71 X↑2
+72 RCL 03
+73 RCL 00
+74 *
+75 2
+76 *
+77 +
+78 SQRT
+79 FC? 01
+80 RTN
+81 "V,W="
+82 LBL 05
+83 ARCL X
+84 AVIEW
+85 STOP
+86 .END.

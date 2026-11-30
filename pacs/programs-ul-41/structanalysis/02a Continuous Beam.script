@@ -1,0 +1,65 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Structural Analysis, book pages 18 and 20 (PDF pages 22 and 24), example 1 case 1 and example 3 case 1
+raw: 02a Continuous Beam.txt
+xeq: SIZE
+keys: 025
+keys: USER
+# example 1, case 1: five fields (the book starts with XEQ CB or the key assigned to it)
+# where the tape shows no UL line the user pressed the next label at the UL? prompt
+xeq: CB                        => F.N?
+keys: 1 R/S                    => I?
+keys: .6 R/S                   => L?
+keys: 8 R/S                    => UL?
+keys: B                        => F.N?
+keys: 2 R/S                    => I?
+keys: 1 R/S                    => L?
+keys: 10 R/S                   => UL?
+keys: 24 R/S                   => X?
+keys: B                        => F.N?
+keys: 3 R/S                    => I?
+keys: .8 R/S                   => L?
+keys: 5 R/S                    => UL?
+keys: C                        => X?
+keys: 2 R/S                    => P?
+keys: 200 R/S                  => X?
+keys: B                        => F.N?
+keys: 4 R/S                    => I?
+keys: .5 R/S                   => L?
+keys: 4 R/S                    => UL?
+keys: 30 R/S                   => X?
+keys: B                        => F.N?
+keys: 5 R/S                    => I?
+keys: 1 EEX 9 R/S              => L?
+keys: 1 EEX 9 CHS R/S          => UL?
+keys: E
+wait: 20
+keys:                          => MB=-80.47
+# example 3, case 1: loads as end moments (ML,R / MR,L) with D
+xeq: CB                        => F.N?
+keys: 1 R/S                    => I?
+keys: .8 R/S                   => L?
+keys: 4 R/S                    => UL?
+keys: 0 R/S                    => X?
+keys: 2 R/S                    => P?
+keys: 80 R/S                   => X?
+keys: B                        => F.N?
+keys: 2 R/S                    => I?
+keys: .91 R/S                  => L?
+keys: 6 R/S                    => UL?
+keys: D                        => ML,R?
+keys: 293.33 R/S               => MR,L?
+keys: 293.33 R/S               => ML,R?
+keys: B                        => F.N?
+keys: 3 R/S                    => I?
+keys: 1 R/S                    => L?
+keys: 8 R/S                    => UL?
+keys: D                        => ML,R?
+keys: 600 R/S                  => MR,L?
+keys: 600 R/S                  => ML,R?
+keys: B                        => F.N?
+keys: 4 R/S                    => I?
+keys: .8 R/S                   => L?
+keys: 4 R/S                    => UL?
+keys: E
+wait: 20
+keys:                          => MB=-57.38

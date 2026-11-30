@@ -1,0 +1,47 @@
+model: 41cx
+module: 82143a.mod
+raw: 10 Depreciation Schedules.txt
+source: HP-41 Users' Library Solutions, Small Business, Depreciation Schedules, page 60 (PDF page 66), example
+# The printer module is needed for ADV (step 21); with it plugged in the 41 sets flag 55 and the schedule
+# lines are printed instead of shown one at a time ("If there is a printer in the system these [R/S]
+# operations won't be necessary"), so the book's values are checked on the printout. The tape prints a
+# comma as #. The long runs are waited for with an empty keys line.
+keys: USER
+xeq: SIZE
+keys: 012
+xeq: FIX
+keys: 2
+xeq: DEP                       => SBV ?
+keys: 375000 R/S               => SAL ?
+keys: 30000 R/S                => LIFE ?
+keys: 40 R/S                   => FACTOR ?
+keys: 1.5 R/S                  => A,B,C, OR D ?
+keys: D
+keys:                          => RBV=188,471.01
+keys: C                        => K=19.00
+keys: 18 R/S
+keys:                          => K=19.00
+xeq: DEP                       => SBV ?
+keys: 188471.01 R/S            => SAL ?
+keys: 30000 R/S                => LIFE ?
+keys: 22 R/S                   => FACTOR ?
+keys: 1.5 R/S                  => A,B,C, OR D ?
+keys: A                        => K=1.00
+keys: R/S
+keys:                          => K=2.00
+print: LAST YR.=18.00
+print: R. LIFE=22.00
+print: RBV=188#471.01
+print: K=19.00
+print: K=18.00
+print: DEP=7#343.03
+print: RDV=158#471.01
+print: RBV=188#471.01
+print: T. DEP.=186#528.99
+print: K=19.00
+print: K=1.00
+print: DEP=7#203.23
+print: RDV=151#267.78
+print: RBV=181#267.78
+print: T. DEP.=7#203.23
+print: K=2.00

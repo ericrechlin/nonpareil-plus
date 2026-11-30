@@ -1,0 +1,15 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Chemistry, book page 14 (PDF page 18), example (oxalic acid and sodium hydrogen oxalate)
+# The book's example shows the prompts K1?, K2?, Ca?, CS,1?, CS,2? (it also prints K1 = 5.9 x 15^2 and K2 = 6.5E-5
+# in the text, keyed 5.9E-2 and 6.4E-5 as in the keystrokes). The listing (step 25) appends "=?", so the
+# calculator shows K1=? etc.; the value display <H30+>=5.54E-3 is wider than 12 characters and shows from H.
+raw: 02 Acid-Base Equilibrium (Diprotic).txt
+xeq: SIZE
+keys: 015
+xeq: EQUIL                     => K1=?
+keys: 5.9 EEX CHS 2 R/S        => K2=?
+keys: 6.4 EEX CHS 5 R/S        => Ca=?
+keys: .01 R/S                  => CS,1=?
+keys: .05 R/S                  => CS,2=?
+keys: R/S                      => H30+>=5.54E-3
+keys: R/S                      => PH=2.26

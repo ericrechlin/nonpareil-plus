@@ -1,0 +1,39 @@
+; model: 41cv
+; title: Antenna Gain or Power of a Remote Transmitter
+; source: HP-41 Users' Library Solutions: Antennas
+; source: https://literature.hpcalc.org/community/hp41-ul-antennas-en.pdf
+
+01 LBL "AG"
+02 PI
+03 4
+04 *
+05 ENTER↑
+06 *
+07 .2997925
+08 ENTER↑
+09 *
+10 /
+11 STO 00
+12 CLX
+13 "GR?"
+14 PROMPT
+15 ST/ 00
+16 "R?"
+17 PROMPT
+18 "FREQ.?"
+19 PROMPT
+20 *
+21 ENTER↑
+22 *
+23 ST* 00
+24 LBL A
+25 "POWER RECVD?"
+26 PROMPT
+27 "POWER OR GAIN?"
+28 PROMPT
+29 /
+30 RCL 00
+31 *
+32 RTN
+33 GTO A
+34 .END.

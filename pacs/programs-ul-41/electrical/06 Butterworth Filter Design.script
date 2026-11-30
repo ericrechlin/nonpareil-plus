@@ -1,0 +1,24 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Electrical Engineering, book page 42 (PDF page 48), band-pass example
+raw: 06 Butterworth Filter Design.txt
+xeq: SIZE
+keys: 016
+xeq: BUT                       => R=?
+keys: 50 R/S                   => FO=?
+keys: 800 R/S
+xeq: BP                        => BW=?
+keys: 100 R/S                  => F1=?
+keys: 900 R/S                  => A=?
+keys: 30 R/S                   => N=6.000E0
+keys: R/S                      => C=16.48E-6
+keys: R/S                      => L=2.402E-3
+keys: R/S                      => L=112.5E-3
+keys: R/S                      => C=351.7E-9
+keys: R/S                      => C=61.49E-6
+keys: R/S                      => L=643.6E-6
+keys: R/S                      => L=153.7E-3
+keys: R/S                      => C=257.5E-9
+keys: R/S                      => C=45.02E-6
+keys: R/S                      => L=879.2E-6
+keys: R/S                      => L=41.19E-3
+keys: R/S                      => C=960.8E-9

@@ -1,0 +1,23 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: HVAC, book page 27 (PDF 31), examples 1 and 2
+raw: 05 Equations of State.txt
+xeq: SIZE
+keys: 015
+# Example 1: ideal gas, P unknown
+xeq: ID                        => P?
+keys: 0 R/S                    => V?
+keys: 25000 R/S                => N?
+keys: .63 R/S                  => R?
+keys: 83.14 R/S                => T?
+keys: 1200 R/S                 => P=2.51
+# Example 2: Redlich-Kwong, P unknown
+xeq: RK                        => TC?
+keys: 305.5 R/S                => PC?
+keys: 48.2 R/S                 => P?
+keys: 0 R/S                    => V?
+keys: 800 R/S                  => N?
+keys: 1 R/S                    => R?
+keys: 82.05 R/S                => T?
+# Known difference: the book shows P=36.29. The listing is verified step by step; the program's P=36.27 agrees with the
+# printed equations evaluated independently (b=45.088, a=9.7467E7, P=36.2669), so the book's value is not reproduced.
+keys: 400 R/S                  => P=36.27

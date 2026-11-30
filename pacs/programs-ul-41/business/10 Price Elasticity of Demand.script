@@ -1,0 +1,17 @@
+model: 41cv
+raw: 10 Price Elasticity of Demand.txt
+source: HP-41 Users' Library Solutions, Business Stat/Marketing/Sales, Price Elasticity of Demand, page 65 (PDF page 69), example
+# One entry per line: keys typed while the program is still running are lost.
+xeq: SIZE
+keys: 005
+xeq: DEMAND                    => PRICE=?
+keys: 6 R/S                    => QUANTITY=?
+keys: 0 R/S                    => PRICE=?
+keys: 4 R/S                    => QUANTITY=?
+keys: 10 R/S                   => Ed=5.0000
+keys: R/S                      => PRICE=?
+keys: 2 R/S                    => QUANTITY=?
+keys: 20 R/S                   => Ed=1.0000
+keys: R/S                      => PRICE=?
+keys: 0 R/S                    => QUANTITY=?
+keys: 30 R/S                   => Ed=0.2000

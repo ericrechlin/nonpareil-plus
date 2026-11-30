@@ -1,0 +1,35 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Antennas, book pages 68-69 (PDF pages 74-75), examples 1 and 2
+# Long prompts show their last 14 characters (RLONG. shows as LONG.). The book says this program needs an extra memory module: the 438-byte program does not import into the 41CV's
+# default program memory, so the example runs on a 41CX.
+raw: 13 Shortwave Transmission Path Calculations.txt
+xeq: SIZE
+keys: 013
+# Example 1: south San Francisco to Johannesburg
+xeq: SWTP                      => REC. LAT. ?
+keys: 37.4 R/S                 => REC. LONG. ?
+keys: 122.24 R/S               => TRAN. LAT. ?
+keys: 26.35 CHS R/S            => TRAN. LONG. ?
+keys: 28.8 CHS R/S             => BTR=302.0131
+keys: R/S                      => BRT=73.1754
+xeq: N                         => N=5
+keys: R/S                      => DMI=10,616.99
+keys: R/S                      => DKM=17,085.58
+xeq: RCP                       => RLAT.=40.3018
+keys: R/S                      => LONG.=102.5316
+keys: R/S                      => TLAT.=-17.4810
+keys: R/S                      => LONG.=-15.4036
+xeq: MNP                       => NLAT.=40.4144
+keys: R/S                      => NLONG.=96.1454
+xeq: MRP                       => M?
+keys: 5 R/S                    => IONESPHERE
+keys: R/S                      => MLAT.=21.0660
+keys: R/S                      => MLONG.=32.5557
+# Example 2: south San Francisco to Shepparton, Victoria
+xeq: SWTP                      => REC. LAT. ?
+keys: 37.4 R/S                 => REC. LONG. ?
+keys: 122.24 R/S               => TRAN. LAT. ?
+keys: 36.2 CHS R/S             => TRAN. LONG. ?
+keys: 145.25 CHS R/S           => BTR=59.0250
+keys: R/S                      => BRT=240.4653
+xeq: MNP                       => NO MNP

@@ -1,0 +1,30 @@
+; model: 41cx
+; title: Playback Programmable Timer FASTP
+; source: HP-41 Users' Library Solutions: Time Module Solutions I
+; source: https://literature.hpcalc.org/community/hp41-ul-time-en.pdf
+
+; Program 7, example program "FASTP" (book page 75, PDF 79), printed as a tape listing in the sample problem.
+01 LBL "FASTP"
+02 CF 02
+03 23
+04 RCL 03
+05 X<Y?
+06 SF 02
+07 11
+08 ENTER↑
+09 FS?C 02
+10 +
+11 STO 09
+12 RUNSW
+13 2 E-4
+14 TIME
+15 HMS+
+16 SETSW
+17 "↑↑FP"
+18 LBL "FP"
+19 TONE 9
+20 CLST
+21 RCLSW
+22 DSE 09
+23 XYZALM
+24 END

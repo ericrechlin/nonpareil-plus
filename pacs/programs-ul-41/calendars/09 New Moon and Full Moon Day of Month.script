@@ -1,0 +1,15 @@
+model: 41cx
+# 41cx: the loader imports the RAW before the script runs, and the 41cv default memory holds about 310 bytes of program (this one has 508).
+source: HP-41 Users' Library Solutions: Calendars, book page 59 (PDF page 63), examples 1 and 2
+raw: 09 New Moon and Full Moon Day of Month.txt
+xeq: SIZE
+keys: 026
+# Example 1: new moon, November 1979 (MOONS loads the table registers, then asks)
+xeq: MOONS                     => N OR F MOON?
+# the program turns ALPHA on at the prompt: N is typed directly
+keys: N R/S                    => MM.YYYY ?
+keys: 11.1979 R/S              => 11-18-1979
+# Example 2: full moon, January 1956 (MOON: the table is already in the registers)
+xeq: MOON                      => N OR F MOON?
+keys: F R/S                    => MM.YYYY ?
+keys: 1.1956 R/S               => 1-27-1956

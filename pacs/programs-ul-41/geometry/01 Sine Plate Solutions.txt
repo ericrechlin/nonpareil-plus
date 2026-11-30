@@ -1,0 +1,105 @@
+; model: 41cv
+; title: Sine Plate Solutions
+; source: HP-41 Users' Library Solutions: Geometry
+; source: https://literature.hpcalc.org/community/hp41-ul-geometry-en.pdf
+
+01 LBL "SINP"
+02 SF 21
+03 SF 27
+04 DEG
+05 "SINE PLATE"
+06 AVIEW
+07 LBL A
+08 "a?"
+09 PROMPT
+10 X↑2
+11 "b?"
+12 PROMPT
+13 STO 00
+14 X↑2
+15 -
+16 "d?"
+17 PROMPT
+18 "e?"
+19 PROMPT
+20 X<>Y
+21 R-P
+22 STO 01
+23 X<>Y
+24 STO 02
+25 RDN
+26 X↑2
+27 -
+28 CHS
+29 RCL 00
+30 /
+31 RCL 01
+32 /
+33 2
+34 /
+35 ACOS
+36 RCL 02
+37 +
+38 RCL 00
+39 P-R
+40 "X"
+41 XEQ 11
+42 RDN
+43 "Y"
+44 GTO 11
+45 LBL B
+46 "R1 ?"
+47 PROMPT
+48 STO 00
+49 2
+50 *
+51 "d2 ?"
+52 PROMPT
+53 +
+54 "a?"
+55 PROMPT
+56 RCL 00
+57 -
+58 STO 01
+59 "b?"
+60 PROMPT
+61 RCL 00
+62 +
+63 ST+ 01
+64 -
+65 /
+66 ASIN
+67 "THETA"
+68 GTO 11 ; printed error: probably XEQ 11 (the book's second R/S shows X=, which needs a return here); kept as printed
+69 TAN
+70 1/X
+71 RCL 00
+72 *
+73 RCL 01
+74 2
+75 /
+76 +
+77 "X"
+78 XEQ 11 ; printed error: probably GTO 11 (falls through into LBL C as printed); kept as printed
+79 LBL C
+80 "e?"
+81 PROMPT
+82 "K?"
+83 PROMPT
+84 /
+85 ASIN
+86 "ALPHA"
+87 GTO 11
+88 LBL D
+89 "K?"
+90 PROMPT
+91 "ALPHA?"
+92 PROMPT
+93 SIN
+94 *
+95 "e"
+96 LBL 11
+97 "⊢="
+98 ARCL X
+99 AVIEW
+100 END

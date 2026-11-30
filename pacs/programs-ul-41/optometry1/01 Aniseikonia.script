@@ -1,0 +1,25 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Optometry 1, book pages 3-4 (PDF 9-10), aniseikonia examples
+raw: 01 Aniseikonia.txt
+xeq: SIZE
+keys: 027
+xeq: ANSK
+keys: 1.2 ENTER 0.4 CHS ENTER 0.8 CHS R/S => 2.01 %
+keys: R/S => 120. DEG.
+keys: R/S => -1.21 %
+# Known difference: the book shows 30 DEG. Steps 56-60 (90, X<=Y?, -, X>Y?, +) add the stack residue Y (-2.8 here)
+# after the subtraction, so the keyed run gives 27 DEG.; the listing was re-read and is as printed (see README).
+keys: R/S => 27. DEG.
+keys: R/S => SPH? CYL? AX
+keys: 1 ENTER 2 CHS ENTER 30 R/S => SPH? CYL? AX
+keys: 2 ENTER 1 CHS ENTER 120 R/S => FS? N? DIST
+keys: 50 ENTER 1.523 ENTER 14 R/S => PCA? PFS? T
+keys: 6 ENTER ENTER 2.8 R/S => PCA? PFS? T
+keys: 6.5 ENTER ENTER 3.4 R/S => 1.0264 %
+keys: R/S => 120. DEG.
+keys: R/S => 0.9963 %
+keys: R/S => 30. DEG.
+keys: R/S => 1.0452 %
+keys: R/S => 30. DEG.
+keys: R/S => 1.0297 %
+keys: R/S => 120. DEG.

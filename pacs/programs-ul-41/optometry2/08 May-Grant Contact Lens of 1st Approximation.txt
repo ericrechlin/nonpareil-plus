@@ -1,0 +1,72 @@
+; model: 41cv
+; title: May-Grant Contact Lens of 1st Approximation
+; source: HP-41 Users' Library Solutions: Optometry II (Contact Lens)
+; source: https://literature.hpcalc.org/community/hp41-ul-optometry2-en.pdf
+
+; HP-41 Users' Library Solutions: Optometry 2, program 8 May-Grant Contact Lens of 1st Approximation (book pages 34-37, listing PDF 42)
+01 LBL "MAYGR"
+02 SF 21
+03 FIX 2
+04 "FLATTEST K?"
+05 PROMPT
+06 STO 01
+07 "LENS POWER?"
+08 PROMPT
+09 STO 02
+10 .3375
+11 RCL 01
+12 /
+13 1 E3
+14 *
+15 STO 00
+16 "B. CURVE="
+17 ARCL X
+18 AVIEW
+19 "OPT. ZONE="
+20 ARCL X
+21 AVIEW
+22 1.4
+23 +
+24 "DIA="
+25 ARCL X
+26 AVIEW
+27 RCL 00
+28 1
+29 +
+30 "ICR="
+31 ARCL X
+32 AVIEW
+33 .3
+34 "ICW="
+35 ARCL X
+36 AVIEW
+37 RCL 00
+38 1.5
+39 +
+40 "PCR="
+41 ARCL X
+42 AVIEW
+43 .4
+44 "PCW="
+45 ARCL X
+46 AVIEW
+47 "THICK.="
+48 RCL 02
+49 X<0?
+50 GTO 00
+51 .02
+52 *
+53 .18
+54 +
+55 ARCL X
+56 AVIEW
+57 STOP
+58 LBL 00
+59 .01
+60 *
+61 .18
+62 +
+63 ARCL X
+64 AVIEW
+65 RTN
+66 .END.

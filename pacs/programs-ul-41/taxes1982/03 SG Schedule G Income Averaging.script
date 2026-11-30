@@ -1,0 +1,37 @@
+model: 41cx
+source: HP-41 Users' Library Solutions, 1982 Taxes, Schedule G, book pages 33-34 (PDF pages 37-38), sample problem
+# Needs "SG", the 1982 rate program "T2" and the common routines "O"; SIZE 060 as the book says.
+xeq: SIZE
+keys: 060
+raw: 08 O Common Routines.txt
+raw: 04a T2 1982 Tax Rate Schedules.txt
+raw: 03 SG Schedule G Income Averaging.txt
+xeq: FIX
+keys: 0
+xeq: SG                        => SCHEDULE G
+keys: R/S                      => STATS: 0.
+keys: 2 R/S                    => 78INC: 0.
+keys: 22350 R/S                => EXMPT: 0.
+keys: 2 R/S                    => EXMP$= 1,500.
+keys: R/S                      => NET  = 20,850.
+keys: R/S                      => 79INC: 0.
+keys: 25680 R/S                => EXMPT: 0.
+keys: 2 R/S                    => EXMP$= 2,000.
+keys: R/S                      => NET  = 23,680.
+keys: R/S                      => 80INC: 0.
+keys: 21470 R/S                => EXMPT: 0.
+keys: 3 R/S                    => EXMP$= 3,000.
+keys: R/S                      => NET  = 18,470.
+keys: R/S                      => 81INC: 0.
+keys: 26510 R/S                => TOTAL= 89,510.
+keys: R/S                      => LIN13= 26,853.
+keys: R/S                      => 82INC: 0.
+keys: 37504 R/S                => LIN20= 10,651.
+keys: R/S                      => LIN21= 2,130.
+keys: R/S                      => 23,25= 28,983.
+keys: R/S                      => 26,27= 5,308.
+keys: R/S                      => LIN28= 4,690.
+keys: R/S                      => LIN29= 618.
+keys: R/S                      => LIN30= 2,472.
+keys: R/S                      => SGTAX= 7,780.
+keys: R/S                      => 7,780.

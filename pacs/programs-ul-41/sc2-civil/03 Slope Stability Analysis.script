@@ -1,0 +1,111 @@
+model: 41cx
+xeq: SIZE
+keys: 082
+raw: 03 Slope Stability Analysis.txt
+keys: USER
+xeq: CLRG
+keys: shift A
+# Problem 1: eight slices, all in soil I (book page 5 of the example)
+xeq: SLOPE                     => I X1.=?
+keys: 5 R/S                    => I Y1.=?
+keys: 1 CHS R/S               => I H1.=?
+keys: 3 R/S                    => I HW1.=?
+keys: 1 R/S                    => I X2.=?
+keys: 5 R/S                    => I Y2.=?
+keys: 0 R/S                    => I H2.=?
+keys: 7 R/S                    => I HW2.=?
+keys: 3 R/S                    => I X3.=?
+keys: 6 R/S                    => I Y3.=?
+keys: 0.9 R/S                  => I H3.=?
+keys: 12 R/S                   => I HW3.=?
+keys: 4 R/S                    => I X4.=?
+keys: 5 R/S                    => I Y4.=?
+keys: 1.8 R/S                  => I H4.=?
+keys: 13 R/S                   => I HW4.=?
+keys: 5 R/S                    => I X5.=?
+keys: 4 R/S                    => I Y5.=?
+keys: 2 R/S                    => I H5.=?
+keys: 12 R/S                   => I HW5.=?
+keys: 5 R/S                    => I X6.=?
+keys: 4 R/S                    => I Y6.=?
+keys: 2.6 R/S                  => I H6.=?
+keys: 10 R/S                   => I HW6.=?
+keys: 4 R/S                    => I X7.=?
+keys: 4 R/S                    => I Y7.=?
+keys: 3.8 R/S                  => I H7.=?
+keys: 7 R/S                    => I HW7.=?
+keys: 2 R/S                    => I X8.=?
+keys: 4 R/S                    => I Y8.=?
+keys: 6 R/S                    => I H8.=?
+keys: 3 R/S                    => I HW8.=?
+keys: 0 R/S                    => I X9.=?
+keys: R/S                      => I PHI?
+keys: 25 R/S                   => I C=?
+keys: 200 R/S                  => I W=?
+keys: 125 R/S                  => II X9.=?
+keys: R/S                      => II PHI=?
+keys: R/S                      => VER I:A-II:B
+keys: A
+wait: 120
+keys:                          => VER II:B
+keys: B
+wait: 120
+keys:                          => OMS-BSHP: C
+keys: C
+wait: 300
+keys:                          => BSHP F=1.8048
+keys: RCL 43                   => 1.7003
+xeq: CLRG
+keys: shift A
+# Problem 2: slices 1-6 in soil I, 7 and 8 in soil II (book pages 6-7 of the example)
+xeq: SLOPE                     => I X1.=?
+keys: 5 R/S                    => I Y1.=?
+keys: 1 CHS R/S               => I H1.=?
+keys: 3 R/S                    => I HW1.=?
+keys: 1 R/S                    => I X2.=?
+keys: 5 R/S                    => I Y2.=?
+keys: 0 R/S                    => I H2.=?
+keys: 7 R/S                    => I HW2.=?
+keys: 3 R/S                    => I X3.=?
+keys: 6 R/S                    => I Y3.=?
+keys: 0.9 R/S                  => I H3.=?
+keys: 12 R/S                   => I HW3.=?
+keys: 4 R/S                    => I X4.=?
+keys: 5 R/S                    => I Y4.=?
+keys: 1.8 R/S                  => I H4.=?
+keys: 13 R/S                   => I HW4.=?
+keys: 5 R/S                    => I X5.=?
+keys: 4 R/S                    => I Y5.=?
+keys: 2 R/S                    => I H5.=?
+keys: 12 R/S                   => I HW5.=?
+keys: 5 R/S                    => I X6.=?
+keys: 4 R/S                    => I Y6.=?
+keys: 2.6 R/S                  => I H6.=?
+keys: 10 R/S                   => I HW6.=?
+keys: 4 R/S                    => I X7.=?
+keys: R/S                      => I PHI?
+keys: 25 R/S                   => I C=?
+keys: 200 R/S                  => I W=?
+keys: 125 R/S                  => II X7.=?
+keys: 4 R/S                    => II Y7.=?
+keys: 3.8 R/S                  => II H7.=?
+keys: 7 R/S                    => II HW7.=?
+keys: 2 R/S                    => II X8.=?
+keys: 4 R/S                    => II Y8.=?
+keys: 6 R/S                    => II H8.=?
+keys: 3 R/S                    => II HW8.=?
+keys: 0 R/S                    => II X9.=?
+keys: R/S                      => II PHI=?
+keys: 37 R/S                   => II C=?
+keys: 50 R/S                   => II W=?
+keys: 130 R/S                  => VER I:A-II:B
+keys: A
+wait: 120
+keys:                          => VER II:B
+keys: B
+wait: 120
+keys:                          => OMS-BSHP: C
+keys: C
+wait: 300
+keys:                          => BSHP F=1.7539
+keys: RCL 43                   => 1.6008

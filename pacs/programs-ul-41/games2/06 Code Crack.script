@@ -1,0 +1,18 @@
+model: 41cx
+raw: 06 Code Crack.txt
+source: HP-41 Users' Library Solutions: Games II, Code Crack, book page 94 (PDF page 98), sample problem
+xeq: SIZE
+keys: 024
+xeq: CC                        => NO. DIGITS?
+keys: 4 R/S                    => NO. IN CODE?
+keys: 6 R/S                    => SEED?
+keys: .5284163 R/S             => GUESS4
+keys: 3366 R/S                 => 3366
+keys: 1212 R/S                 => 1212 **
+keys: 4512 R/S                 => 4512 ++++
+keys: 1245 R/S                 => OK, 4 TRIES
+xeq: C                         => GUESS4
+keys: 2235 R/S                 => 2235 ++
+keys: 1466 R/S                 => 1466 +
+keys: 3623 R/S                 => 3623 ++
+keys: 6552 R/S                 => OK, 4 TRIES

@@ -1,0 +1,42 @@
+model: 41cx
+source: HP-41 Users' Library Solutions, 1981 Taxes, Computation of Alternative Minimum Tax (Form 6251), pages 96-97 (PDF pages 100-101), example
+# "TX" and "AMN" loaded; flags 03, 04 and 06 clear. The book prints EXEMPS= but the listing (step 21) is "EXMPS".
+xeq: SIZE
+keys: 053
+raw: 01 TX Income Tax Control Program.txt
+raw: 14 AMN Computation of Alternative Minimum Tax.txt
+xeq: FIX
+keys: 0
+keys: 80000 STO 06
+keys: 2 STO 08
+keys: 7 STO 09
+keys: 68700 STO 21
+keys: 1500 STO 23
+keys: 123 STO 27
+keys: 16100 STO 44
+keys: 90000 STO 47
+keys: 42300 STO 49
+keys: 13000 STO 50
+xeq: AMN                       => ALT MIN TAX
+keys: R/S                      => AGI=80,000.
+keys: R/S                      => DEDS=68,700.
+keys: R/S                      => ZBA=3,400.
+keys: R/S                      => EXMPS=7,000.
+keys: R/S                      => 2d=79,100.
+keys: R/S                      => L3=900.
+keys: R/S                      => AID=16,100.
+keys: R/S                      => CGD=90,000.
+keys: R/S                      => 4c=106,100.
+keys: R/S                      => AMTI=107,000.
+keys: R/S                      => IV.D=13,750.
+keys: R/S                      => 22=107,000.
+keys: R/S                      => 23=13,000.
+keys: R/S                      => 24=94,000.
+keys: R/S                      => 25=10,800.
+keys: R/S                      => 26=2,600.
+keys: R/S                      => 27=13,400.
+keys: R/S                      => L6=13,400.
+keys: R/S                      => FT47=123.
+keys: R/S                      => MIN TX=1,500.
+keys: R/S                      => L10=1,623.
+keys: R/S                      => AMN TX=11,777.

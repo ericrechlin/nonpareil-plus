@@ -1,0 +1,93 @@
+; model: 41cx
+; title: FT Income Tax Calculation Program 1
+; source: HP-41 Users' Library Solutions: 1980 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1980-en.pdf
+
+; FT - Income Tax Calculation Program 1 (Form 1040), book pages 14-17 (PDF pages 18-21); listing on book page 16.
+01 LBL "FT"
+02 " FORM 1040"
+03 7
+04 STO 07
+05 AVIEW
+06 CF 12
+07 ADV
+08 "STATUS"
+09 XEQ "X"
+10 "EXEMPS"
+11 XEQ "X"
+12 "WAGES"
+13 XEQ "X"
+14 "INT"
+15 XEQ "X"
+16 +
+17 "DIVS"
+18 XEQ "X"
+19 "EXCLSN"
+20 XEQ "X"
+21 -
+22 X<0?
+23 CLX
+24 "NET DIV"
+25 XEQ "Y"
+26 +
+27 "ST TX RF"
+28 XEQ "X"
+29 +
+30 "SCH C"
+31 XEQ "X"
+32 +
+33 "SCH D"
+34 XEQ "X"
+35 "SCH D? KEY D"
+36 SF 27
+37 PROMPT
+38 CF 27
+39 GTO 06
+40 LBL D
+41 CF 27
+42 RDN
+43 STO 00
+44 SF 06
+45 "SD"
+46 GTO "?"
+47 LBL "F0"
+48 16
+49 STO 07
+50 RDN
+51 RCL 00
+52 LBL 06
+53 +
+54 "CAP GNS"
+55 XEQ "X"
+56 +
+57 "OTHR INC"
+58 XEQ "X"
+59 +
+60 "GRS IN"
+61 XEQ "Y"
+62 "EMP EXP"
+63 XEQ "X"
+64 "KEOGH"
+65 XEQ "X"
+66 +
+67 "TOT ADJ"
+68 XEQ "Y"
+69 -
+70 STO 06
+71 "AGI"
+72 XEQ "Y"
+73 "DEDS"
+74 XEQ "X"
+75 "SCH A? KEY A"
+76 SF 27
+77 PROMPT
+78 CF 27
+79 ENTER↑
+80 "F1"
+81 GTO "?"
+82 LBL A
+83 CF 27
+84 SF 06
+85 "SA"
+86 GTO "?"
+87 .END.

@@ -1,0 +1,57 @@
+model: 41cx
+module: CARD-RDR.MOD
+source: HP-41 Users' Library Solutions: Applied Statistics II, STAT.11 book page 12 (PDF page 16), example 1
+# Model 41cx: the program (624 bytes) does not fit the emulated 41cv's free program memory (tool limit).
+raw: 11 Three-Factor ANOVA.txt
+xeq: SIZE
+keys: 050
+xeq: FIX
+keys: 2
+keys: USER
+keys: XEQ ALPHA A N V A shift 7 ALPHA
+keys: 2 R/S
+keys: 4 R/S
+keys: 4 R/S
+keys: 3.37 R/S
+keys: 3.11 R/S
+keys: 3.23 R/S
+keys: 3.12 R/S
+keys: B
+keys:                          => ?B=12.83
+keys: 4.47 R/S
+keys: 3.79 R/S
+keys: 3.94 R/S
+keys: 3.14 R/S
+keys: B
+keys:                          => ?B=15.34
+keys: 4.66 R/S
+keys: 4.4 R/S
+keys: 3.76 R/S
+keys: 4.35 R/S
+keys: B
+keys:                          => ?B=17.17
+keys: 5.13 R/S
+keys: 4.28 R/S
+keys: 3.79 R/S
+keys: 3.53 R/S
+keys: B
+keys:                          => MOY=3.54
+keys: 3 R/S
+keys: 7.27 R/S
+keys: 6.86 R/S
+keys: 5.99 R/S
+keys: 5.54 R/S
+keys: B
+keys:                          => ?B=25.66
+keys: 6.6 R/S
+keys: 5.98 R/S
+keys: 6.02 R/S
+keys: 5.47 R/S
+keys: B
+keys:                          => ?B=24.07
+keys: 7.74 R/S
+keys: 6.87 R/S
+keys: 6.6 R/S
+keys: 6.73 R/S
+keys: B
+keys:                          => S.C.=57.04

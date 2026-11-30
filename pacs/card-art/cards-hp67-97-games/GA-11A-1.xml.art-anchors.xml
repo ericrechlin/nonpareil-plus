@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art-anchors version="1" card-file="GA-11A-1.xml" image-sha256="a006099d345dfc1aaf3729103863e07f6dcaa2786b43af30c463858776d2a290" card-sha256="2614ac31ea3819e8054f6fbf59a5cd7621cf7ecf8c72cdeba6885615deb87e65" printed-id="GA1-11A">
+  <region key="A" row="normal" x="84" y="103" w="81" h="22" anchor-x2="249">
+    <ink x="86" y="105" w="77" h="18" />
+  </region>
+  <region key="B" row="normal" blank="true" />
+  <region key="C" row="normal" blank="true" />
+  <region key="D" row="normal" blank="true" />
+  <region key="E" row="normal" blank="true" />
+  <region key="A" row="shifted" x="72" y="69" w="124" h="22" anchor-x2="268">
+    <ink x="74" y="71" w="120" h="18" />
+  </region>
+  <region key="B" row="shifted" blank="true" />
+  <region key="C" row="shifted" blank="true" />
+  <region key="D" row="shifted" blank="true" />
+  <region key="E" row="shifted" blank="true" />
+</card-art-anchors>

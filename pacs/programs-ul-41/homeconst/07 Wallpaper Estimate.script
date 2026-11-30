@@ -1,0 +1,28 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Home Construction Estimating, book page 37 (PDF page 43), example
+raw: 07 Wallpaper Estimate.txt
+xeq: FIX
+keys: 2
+keys: USER
+xeq: SIZE
+keys: 005
+xeq: WPAP                      => LABOR RATE ?
+keys: 11.83 R/S                => NET AREA ?
+keys: 80 R/S                   => COVERAGE ?
+keys: 30 R/S                   => COST/ROLL ?
+keys: 3.25 R/S                 => ROLLS/HR ?
+keys: 3 R/S                    => HOURS=1.00
+keys: R/S                      => LABOR=$12.00
+keys: R/S                      => ROLLS=3.00
+keys: R/S                      => MAT.=$10.00
+keys: A                        => NET AREA ?
+keys: 179 R/S                  => COVERAGE ?
+keys: 30 R/S                   => COST/ROLL ?
+keys: 6.50 R/S                 => ROLLS/HR ?
+keys: 3 R/S                    => HOURS=2.00
+keys: R/S                      => LABOR=$24.00
+keys: R/S                      => ROLLS=6.00
+keys: R/S                      => MAT.=$39.00
+keys: R/S                      => T. MAT.=$49.00
+keys: R/S                      => T. LAB.=$36.00
+keys: R/S                      => TOTAL=$85.00

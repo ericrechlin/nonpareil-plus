@@ -1,0 +1,15 @@
+model: 41cv
+source: HP-41C Standard Applications Handbook, 00041-90018 Rev. D 8/80, Hexadecimal-Decimal Conversion, book page 28 (PDF page 30), examples 1 and 2
+# The book prints the result of example 1 as "7 B" (typeset); the calculator shows 7B. Flag 29 stays set, as in the book's "291."
+xeq: SIZE
+keys: 021
+xeq: FIX
+keys: 0
+raw: 05 Hexadecimal-Decimal Conversion.txt
+keys: USER
+keys: A                             => READY
+# Example 1: 123 decimal to hexadecimal
+keys: 123 E                         => 7B
+# Example 2: 123 hexadecimal to decimal (keyed in ALPHA mode)
+keys: ALPHA shift 1 shift 2 shift 3 ALPHA
+keys: E                             => 291.

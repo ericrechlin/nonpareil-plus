@@ -1,0 +1,52 @@
+model: 41cx
+module: 82143a.mod
+source: HP-41 Users' Library Solutions: Surveying, program 01706C pages 4-5 (PDF 38-39), first sample problem
+# 475 bytes: too long for a 41CV import, so a 41CX. Printer module plugged in, no printer attached.
+raw: 03 Spirals.txt
+keys: USER
+xeq: SIZE
+keys: 022
+xeq: SP                        => Q=?
+keys: 20 R/S                   => a=?
+keys: 10 R/S                   => PS,PT STA=?
+keys: 4.2569 R/S               => TRNST STA=?
+keys: R/S                      => SITE STA=?
+keys: R/S                      => START STA=?
+keys: R/S                      => 4+25.69-STA=?
+keys: 4.5 R/S                  => C=24.41
+wait: 40
+keys:                          => 4+50.00-STA=?
+# the printout (the emulated printer shows the angle sign as #)
+print: 4+25.69
+print: 4+25.69
+print: 4+25.69
+print: 4+50.00
+print: X=0.04
+print: Y=24.41
+print:#D.MS=0.0555
+print: C=24.41
+# the book chains the next stations with auto-increment (I, 50, then D); the same stations are keyed here
+keys: 5.0 R/S
+wait: 40
+keys:                          => 5+0.00-STA=?
+print: 5+0.00
+print: X=1.22
+print: Y=75.26
+print:#D.MS=0.5534
+print: C=50.86
+keys: 5.5 R/S
+wait: 40
+keys:                          => 5+50.00-STA=?
+print: 5+50.00
+print: X=5.76
+print: Y=126.77
+print:#D.MS=2.3609
+print: C=51.72
+keys: 5.6569 R/S
+wait: 40
+keys:                          => 5+65.69-STA=?
+print: 5+65.69
+print: X=8.26
+print: Y=143.00
+print:#D.MS=3.1817
+print: C=16.41

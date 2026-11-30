@@ -1,0 +1,23 @@
+model: 41cx
+raw: 02 TX Income Tax Control Program.txt
+raw: 05 SD Schedule D Capital Gains.txt
+source: HP-41 Users' Library Solutions, Taxes (1980), Schedule D example (book page 23, PDF page 27)
+# SIZE 049 as the SD instructions say (the example itself keys no SIZE). The book prints "ALT MIN TX?" and
+# "SCHED D INC=" in its example; the listing's own labels, which the 41 shows, are "ALT MIN TAX?" and "SCH D INC=".
+xeq: SIZE
+keys: 049
+xeq: FIX
+keys: 2
+xeq: SD                        => SCHED D
+keys: R/S                      => T CAP GN: 0.00
+keys: 25000 R/S                => T CAP LS: 0.00
+keys: 8500 R/S                 => OTH S-T: 0.00
+keys: 6500 CHS R/S             => S-T=10,000.00
+keys: R/S                      => T CAP GN: 0.00
+keys: 200000 R/S               => T CAP LS: 0.00
+keys: 40000 R/S                => OTH L-T: 0.00
+keys: 10000 CHS R/S            => L-T=150,000.00
+keys: R/S                      => /LS=160,000.00
+keys: R/S                      => ALT MIN TAX?
+keys: R/S                      => DED=90,000.00
+keys: R/S                      => INC=70,000.00

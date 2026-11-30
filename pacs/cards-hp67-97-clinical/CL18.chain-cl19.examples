@@ -1,0 +1,156 @@
+# Card chain: t Statistics (CL1-18A) Examples 1 and 2 finishing on t Distribution (CL1-19A).
+# Verification only (card swaps; registers kept). User instructions PDF 100-101; Example 1 PDF 101-102;
+# Example 2 PDF 103-104; t Distribution instructions PDF 108.
+# Manual SET STATUS (PDF 147, 149): flags 0-3 OFF, DEG, FIX 2.
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+# --- CL18 Example 1 (paired t), PDF 101-102 ---
+key A
+expect 0.00
+key a
+expect 1.00
+input 17.6
+key ENTER
+input 17.4
+key B
+expect 1.00
+input 13
+key ENTER
+input 12.9
+key B
+expect 2.00
+input 15.3
+key ENTER
+input 15.2
+key B
+expect 3.00
+# Correct the erroneous third pair with f B (PDF 102).
+input 15.3
+key ENTER
+input 15.2
+key b
+expect 2.00
+input 15.3
+key ENTER
+input 15.3
+key B
+expect 3.00
+input 15
+key ENTER
+input 15.2
+key B
+expect 4.00
+input 15
+key ENTER
+input 15
+key B
+expect 5.00
+input 14.6
+key ENTER
+input 14.5
+key B
+expect 6.00
+# C: t = 0.60; R/S: df 5.00, D-bar 0.03, sD 0.14 (sD left in the display).
+key C
+expect 0.60
+key RS
+expect 0.14
+# PDF 102: load t Distribution (CL1-19A), then 5 A .60 D -> I(0.60) = 0.43.
+card CL-19.xml
+card CL-19-2.xml
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+input 5
+key A
+expect 5.00
+input .60
+key D
+expect 0.43
+# --- CL18 Example 2 (t for two means), PDF 103-104: reload t Statistics ---
+card CL-18.xml
+card CL-18-2.xml
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+key A
+expect 0.00
+# f A prints on (PDF 103, "if example 1 has not just been run"); flag 0 was cleared above.
+key a
+expect 1.00
+# Men (x values), key D (PDF 103).
+input 13.8
+key D
+expect 1.00
+input 16.9
+key D
+expect 2.00
+input 16.5
+key D
+expect 3.00
+input 17.7
+key D
+expect 4.00
+input 16
+key D
+expect 5.00
+input 17.4
+key D
+expect 6.00
+input 13.4
+key D
+expect 7.00
+input 17.9
+key D
+expect 8.00
+input 15.2
+key D
+expect 9.00
+# 0 f E: d = 0 (PDF 103).
+input 0
+key e
+expect 0.00
+# Women (y values), key D (PDF 104).
+input 11.9
+key D
+expect 1.00
+input 14.4
+key D
+expect 2.00
+input 13.7
+key D
+expect 3.00
+input 16.8
+key D
+expect 4.00
+input 11.7
+key D
+expect 5.00
+input 14.9
+key D
+expect 6.00
+input 12.3
+key D
+expect 7.00
+# E: t = 2.76; R/S: df = 14.00 (PDF 104).
+key E
+expect 2.76
+key RS
+expect 14.00
+# PDF 104: load t Distribution (CL1-19A), then 14 A 2.76 D -> I(2.76) = 0.98.
+card CL-19.xml
+card CL-19-2.xml
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+input 14
+key A
+expect 14.00
+input 2.76
+key D
+expect 0.98

@@ -1,0 +1,80 @@
+; model: 41cv
+; title: Invoicing
+; source: HP-41 Users' Library Solutions: Small Business
+; source: https://literature.hpcalc.org/community/hp41-ul-smallbusiness-en.pdf
+
+; Small Business, Invoicing: INVOICE (book page 16, PDF 22)
+01 LBL "INVOICE"
+02 CF 29
+03 CLRG
+04 4.044
+05 STO 00
+06 LBL A
+07 "% DISC. ?"
+08 PROMPT
+09 STO 03
+10 LBL B
+11 "UNITS ?"
+12 PROMPT
+13 "PRICE ?"
+14 PROMPT
+15 RCL 03
+16 %
+17 -
+18 *
+19 STO IND 00
+20 ST+ 01
+21 ST+ 02
+22 "NLT"
+23 ISG 00
+24 GTO 01
+25 ">LIM"
+26 PROMPT
+27 LBL 01
+28 XEQ 00
+29 RCL 01
+30 ST- 01
+31 "S.T."
+32 XEQ 00
+33 RCL 02
+34 "G.T."
+35 XEQ 00
+36 4.044
+37 STO 00
+38 LBL 02
+39 "%T"
+40 RCL 00
+41 3
+42 -
+43 FIX 0
+44 ARCL X
+45 FIX 2
+46 RCL IND 00
+47 X=0?
+48 GTO 03
+49 RCL 02
+50 /
+51 100
+52 *
+53 "⊢="
+54 ARCL X
+55 PROMPT
+56 ISG 00
+57 GTO 02
+58 LBL 03
+59 "FINISHED"
+60 PROMPT
+61 LBL E
+62 1
+63 ST- 00
+64 RCL IND 00
+65 ST- 01
+66 ST- 02
+67 ST- IND 00
+68 STOP
+69 LBL 00
+70 "⊢=$"
+71 ARCL X
+72 PROMPT
+73 RTN
+74 .END.

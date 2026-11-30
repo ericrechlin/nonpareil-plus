@@ -1,0 +1,13 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Electrical Engineering, book page 1 (PDF page 7), 555 timer example
+raw: 01 RC Timing.txt
+xeq: SIZE
+keys: 007
+xeq: RC                        => V1?
+keys: 0 R/S                    => V2?
+keys: 12 R/S                   => VI?
+keys: 8 R/S                    => C?
+keys: 47 EEX 6 CHS R/S         => R?
+keys: R/S                      => T?
+keys: 1 R/S                    => 1.000 00
+xeq: R                         => R=19.37E3

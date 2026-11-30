@@ -1,0 +1,112 @@
+; model: 41cx
+; title: F1 Income Tax Calculation Program 2
+; source: HP-41 Users' Library Solutions: 1980 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1980-en.pdf
+
+; F1 - Income Tax Calculation Program 2, book pages 18-21 (PDF pages 22-25); listing on book pages 20-21.
+01 LBL "F1"
+02 RCL 06
+03 X<>Y
+04 -
+05 X<0?
+06 CLX
+07 "LINE34"
+08 XEQ "Y"
+09 RCL 08
+10 SF 07
+11 X<Y?
+12 CF 07
+13 RDN
+14 RCL 09
+15 1 E3
+16 *
+17 "EXEMPS"
+18 XEQ "Y"
+19 -
+20 X<0?
+21 CLX
+22 STO 02
+23 X>0?
+24 FC? 07
+25 GTO 06
+26 .01
+27 -
+28 ENTER↑
+29 ENTER↑
+30 50
+31 MOD
+32 -
+33 25
+34 +
+35 LBL 06
+36 "TXABLE"
+37 XEQ "Y"
+38 SF 02
+39 "R"
+40 XEQ "="
+41 STO 03
+42 "SCH G? KEY G"
+43 SF 27
+44 PROMPT
+45 "MAX TAX? KEY B"
+46 PROMPT
+47 CF 27
+48 GTO "F2"
+49 LBL G
+50 SF 06
+51 CF 27
+52 "SG"
+53 GTO "?"
+54 LBL B
+55 CF 27
+56 "MAXTAX"
+57 GTO "?"
+58 LBL "F2"
+59 "INV/JOBS CR? KE"
+60 "⊢Y C"
+61 SF 27
+62 PROMPT
+63 CF 27
+64 0
+65 GTO "F3"
+66 LBL C
+67 CF 27
+68 SF 06
+69 "ITCJOB"
+70 GTO "?"
+71 LBL "F3"
+72 21
+73 STO 07
+74 RDN
+75 "OTH CRDTS"
+76 XEQ "X"
+77 +
+78 STO 22
+79 "ALTMINTX? KEY H"
+80 SF 27
+81 PROMPT
+82 CF 27
+83 0
+84 STO 00
+85 GTO "F4"
+86 LBL H
+87 CF 27
+88 SF 06
+89 "AMINTX"
+90 GTO "?"
+91 LBL "F4"
+92 RCL 03
+93 RCL 22
+94 -
+95 X<0?
+96 CLX
+97 +
+98 RCL 00
+99 +
+100 "OTH TAXES?"
+101 PROMPT
+102 +
+103 "NET TX"
+104 XEQ "Y"
+105 GTO "Z"
+106 END

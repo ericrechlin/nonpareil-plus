@@ -1,0 +1,30 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Geometry, book page 45 (PDF page 51), example
+raw: 07 Grid of Points Calculate All Points.txt
+xeq: FIX
+keys: 4
+keys: USER
+xeq: SIZE
+keys: 010
+# GRID ALL PTS shows for the PSE, then N1 ? (the book lists both)
+xeq: GRIDALL                   => N1 ?
+keys: 3 R/S                    => N2 ?
+keys: 2 R/S                    => X1 ?
+keys: 10 R/S                   => Y1 ?
+keys: 10 R/S                   => H1 ?
+keys: 10 R/S                   => H2 ?
+keys: 20 R/S                   => THETA 1 ?
+keys: 0 R/S                    => THETA 2 ?
+keys: 90 R/S                   => X1=10.0000
+keys: R/S                      => Y1=10.0000
+keys: R/S                      => X2=20.0000
+keys: R/S                      => Y2=10.0000
+keys: R/S                      => X3=30.0000
+keys: R/S                      => Y3=10.0000
+keys: R/S                      => X4=10.0000
+keys: R/S                      => Y4=30.0000
+keys: R/S                      => X5=20.0000
+keys: R/S                      => Y5=30.0000
+keys: R/S                      => X6=30.0000
+keys: R/S                      => Y6=30.0000
+keys: R/S                      => END

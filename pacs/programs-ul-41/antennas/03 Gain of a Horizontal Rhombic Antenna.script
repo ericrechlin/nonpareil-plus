@@ -1,0 +1,18 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Antennas, book page 11 (PDF page 17), rhombic antenna example
+raw: 03 Gain of a Horizontal Rhombic Antenna.txt
+xeq: SIZE
+keys: 024
+xeq: RHOMBIC                   => H?
+keys: 20 R/S                   => L?
+keys: 114 R/S
+keys: 70 R/S                   => FREQ?
+keys: 16 R/S                   => TOA L?
+keys: 6 R/S                    => TOA S?
+keys: 6 R/S                    => TOA H?
+keys: 24 R/S                   => S?
+keys: .001 R/S                 => E?
+keys: 4 R/S                    => G=18.7
+keys: R/S                      => G=20.8
+keys: R/S                      => G=15.0
+keys: R/S                      => G=-7.2

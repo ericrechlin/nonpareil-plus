@@ -1,0 +1,28 @@
+; model: 41cx
+; title: SE
+; source: HP-41 Users' Library Special Collection SC-2: Civil Engineering
+; source: https://literature.hpcalc.org/community/hp41-ul-sc2-civil.pdf
+
+; 36 Beams, typed listing (book pages 7-12 of the program, PDF pages 129-134). A typed row may be overstruck by the next one; the margin step numbers settle those rows.
+; The listing prints END (no .END.); the apostrophe before a name is the text/label quote.
+001 LBL "SE"
+002 XEQ "Q"
+003 RCL 02
+004 2
+005 /
+006 ST+ 04
+007 2
+008 /
+009 RCL 05
+010 *
+011 ST+ 01
+012 RCL 02
+013 1.5
+014 *
+015 RCL 05
+016 /
+017 ST+ 03
+018 CLX
+019 STO 02
+020 RTN
+021 END

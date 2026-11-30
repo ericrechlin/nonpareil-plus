@@ -1,0 +1,83 @@
+; model: 41cv
+; title: Loaded Vertical Antennas
+; source: HP-41 Users' Library Solutions: Antennas
+; source: https://literature.hpcalc.org/community/hp41-ul-antennas-en.pdf
+
+01 LBL "LVA"
+02 "A?"
+03 PROMPT
+04 STO 01
+05 "B?"
+06 PROMPT
+07 STO 02
+08 "C?"
+09 PROMPT
+10 STO 03
+11 "a?"
+12 PROMPT
+13 STO 04
+14 "F?"
+15 PROMPT
+16 STO 05
+17 RCL 01
+18 RCL 02
+19 RCL 03
+20 +
+21 +
+22 RCL 04
+23 /
+24 LOG
+25 138
+26 *
+27 RCL 03
+28 RCL 05
+29 32.8
+30 /
+31 STO 08
+32 *
+33 STO 06
+34 TAN
+35 1/X
+36 RCL 02
+37 RCL 08
+38 *
+39 STO 07
+40 TAN
+41 -
+42 *
+43 2
+44 /
+45 PI
+46 /
+47 RCL 05
+48 /
+49 "L="
+50 XEQ d
+51 RCL 07
+52 COS
+53 ENTER↑
+54 ENTER↑
+55 RCL 06
+56 *
+57 2
+58 /
+59 X<>Y
+60 1
+61 +
+62 RCL 07
+63 *
+64 2
+65 /
+66 +
+67 ENTER↑
+68 *
+69 82.3
+70 /
+71 "R="
+72 LBL d
+73 FIX 2
+74 ARCL X
+75 AVIEW
+76 STOP
+77 RTN
+78 .END.

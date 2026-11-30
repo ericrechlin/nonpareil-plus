@@ -1,0 +1,17 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Fluid Dynamics and Hydraulics, book page 62 (PDF page 66), turbine example
+raw: 08 Energy Equation for Steady Flow.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 013
+xeq: ENRG                      => P1 HEAD ?
+keys: 0 R/S                    => Z1 HEAD ?
+keys: 400 R/S                  => V1 HEAD ?
+keys: 0 R/S                    => HP HEAD ?
+keys: 0 R/S                    => P2 HEAD ?
+keys: 0 R/S                    => Z2 HEAD ?
+keys: 10 R/S                   => V2 HEAD ?
+keys: 100 ENTER 12.48 / shift SQRT 64.4 / R/S => HT HEAD ?
+keys: R/S                      => HL HEAD ?
+keys: 25 R/S                   => T HEAD=364.00   # book shows HT HEAD=364.00; the 12-cell display holds the last 12 characters

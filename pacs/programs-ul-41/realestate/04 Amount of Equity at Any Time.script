@@ -1,0 +1,15 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Real Estate, book page 19 (PDF page 25), example
+raw: 04 Amount of Equity at Any Time.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 010
+xeq: EQTY                      => N. PMTS MADE?
+keys: 72 R/S                   => INT ?
+keys: 7.5 ENTER 12 /  R/S      => PMT ?
+keys: 283.18 R/S               => PURCH. P. ?
+keys: 45000 R/S                => $ DOWN ?
+keys: 4500 R/S                 => NET SALES P.?
+keys: 63900 R/S                => EPP=$7,222.35
+keys: R/S                      => ES=$26,122.35

@@ -1,0 +1,17 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Test Statistics, book page 1 (PDF page 7), example
+raw: 01 One Sample Test Statistics for the Mean.txt
+xeq: SIZE
+keys: 009
+xeq: ONEST                     => ONE SAMPLE T.
+keys: 2.73 Σ+
+keys: .45 Σ+
+keys: 2.52 Σ+
+keys: 1.19 Σ+
+keys: 3.51 Σ+                  => 5.00
+keys: R/S                      => MU NAUGHT ?
+keys: 2 R/S                    => SIGMA ?
+keys: 1 R/S                    => Z=0.18
+keys: R/S                      => T=0.14
+keys: R/S                      => XBAR=2.08
+keys: R/S                      => S=1.24

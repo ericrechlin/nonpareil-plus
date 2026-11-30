@@ -1,0 +1,20 @@
+model: 41cx
+raw: 03a Pinball WIZARD.txt
+source: HP-41 Users' Library Solutions: Games II, Pinball, book pages 42-43 (PDF pages 46-47), sample problem (seed .251, one player, two credits)
+# Only the steady displays are checked: the game proper loops on AVIEW/PSE until a key is pressed and
+# its scoring devices are random. R28 "CREDIT" and R30 "PLAYER" are the two data registers the credit
+# and player displays read (book page 41); the other data registers are not needed for these steps.
+xeq: SIZE
+keys: 064
+alpha: CREDIT
+keys: ALPHA shift STO 2 8 ALPHA
+alpha: PLAYER
+keys: ALPHA shift STO 3 0 ALPHA
+keys: .251
+xeq: WIZARD                    =>  CAP-PINBALL
+# A digit key clears the AVIEW message first (the first XEQ typed over it is otherwise lost).
+keys: 0
+# The display carries the radix point of the number (flag 29 is set): ARCL 53 prints "1." in FIX 0.
+xeq: C                         => 1. CREDIT
+xeq: C                         => 2. CREDITS
+xeq: B                         => PLAYERS =1.

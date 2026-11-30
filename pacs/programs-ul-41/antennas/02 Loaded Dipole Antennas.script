@@ -1,0 +1,10 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Antennas, book page 7 (PDF page 13), loaded dipole example
+raw: 02 Loaded Dipole Antennas.txt
+xeq: SIZE
+keys: 010
+xeq: LDA                       => A?
+keys: 130 R/S                  => B?
+keys: 16.5 R/S                 => F?
+keys: 1.8 R/S                  => d?
+keys: 0.1 R/S                  => L=59.38

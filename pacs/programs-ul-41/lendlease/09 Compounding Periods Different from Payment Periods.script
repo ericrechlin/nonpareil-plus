@@ -1,0 +1,23 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Lending and Leasing, book page 61 (PDF page 67), examples 1 and 2
+raw: 09 Compounding Periods Different from Payment Periods.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 008
+# Example 1: future value
+xeq: CPDPP                     => NO. PMT/YR ?
+keys: 4 R/S                    => NO. PER./YR ?
+keys: 12 R/S                   => INT ?
+keys: 5 ENTER 12 / R/S         => NO. PMTS ?
+keys: 7 ENTER 4 * R/S          => PMT ?
+keys: 95 R/S                   => FV ?
+keys: R/S                      => FV=3,203.59
+# Example 2: monthly payment
+xeq: CPDPP                     => NO. PMT/YR ?
+keys: 12 R/S                   => NO. PER./YR ?
+keys: 4 R/S                    => INT ?
+keys: 5.25 ENTER 4 / R/S       => NO. PMTS ?
+keys: 24 R/S                   => PMT ?
+keys: R/S                      => FV ?
+keys: 4000 R/S                 => PMT=157.78

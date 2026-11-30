@@ -1,0 +1,13 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Geometry, book page 24 (PDF page 30), tangency with an arc
+raw: 04 Points of Tangency with Circles and Arcs.txt
+xeq: DEG
+xeq: SIZE
+keys: 007
+xeq: POINTS                    => POINTS OF T.
+keys: A                        => a?
+keys: 1.125 R/S                => R?
+keys: .75 R/S                  => X=0.3000
+keys: R/S                      => Y=0.6874
+keys: R/S                      => b=1.7185
+keys: R/S                      => THETA=23.5782

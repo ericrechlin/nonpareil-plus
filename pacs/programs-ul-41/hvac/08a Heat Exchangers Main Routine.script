@@ -1,0 +1,34 @@
+model: 41cx
+module: 82143a.mod
+source: HP-41 Users' Library Solutions: HVAC, book page 53 (PDF 57), example with the counterflow subroutine
+raw: 08a Heat Exchangers Main Routine.txt
+raw: 08c Counter Flow Subroutine.txt
+xeq: FIX
+keys: 4
+xeq: SIZE
+keys: 023
+# Example: cool a 168 F liquid to 117 F. The printer is plugged in, so the results go to the tape and the
+# program returns to the SELECT KEY prompt (the book's [R/S]* is for a calculator without a printer).
+xeq: HEATX                     => TC IN=?
+keys: 50 R/S                   => TH IN=?
+keys: 168 R/S                  => MC=?
+keys: 4800 R/S                 => MH=?
+keys: 7700 R/S                 => CPC=?
+keys: 1 R/S                    => CPH=?
+keys: .42 R/S                  => E AU Q TC TH
+keys: E                        => THO=?
+keys: 117 R/S                 => E AU Q TC TH
+print: TC IN=50.0000
+print: TH IN=168.0000
+# The printer shows the digit-group separator as #, as the calculator prints ARCL of 4,800.0000
+print: MC=4#800.0000
+print: MH=7#700.0000
+print: CPC=1.0000
+print: CPH=0.4200
+print: THO=117.0000
+print: E=0.4322
+print: AU=2#198.7662
+print: Q=164#933.9999
+print: TCO=84.3612
+# A = AU/U with U = 55 (AU is in register 11): the book's 39.9776 ft2
+keys: RCL 11 55 /              => 39.9776

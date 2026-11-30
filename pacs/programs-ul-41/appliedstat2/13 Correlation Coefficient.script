@@ -1,0 +1,45 @@
+model: 41cx
+module: CARD-RDR.MOD
+source: HP-41 Users' Library Solutions: Applied Statistics II, STAT.13 book page 28 (PDF page 32), example 1 (ungrouped data)
+# Model 41cx: the program (628 bytes) does not fit the emulated 41cv's free program memory (tool limit).
+# Example 2 (grouped data, pages 28-29) is not keyed.
+raw: 13 Correlation Coefficient.txt
+xeq: SIZE
+keys: 026
+xeq: FIX
+keys: 2
+keys: USER
+xeq: CORR
+keys: 40 R/S
+keys: 95 R/S
+keys: 8 R/S
+keys: 35 R/S
+keys: E
+keys: 8 R/S
+keys: 35 R/S
+keys: -8 R/S
+keys: 35 R/S
+keys: 27 R/S
+keys: 15 R/S
+keys: 75 R/S
+keys: 110 R/S
+keys: 62 R/S
+keys: 105 R/S
+keys: 5 R/S
+keys: 20 R/S
+keys: 60 R/S
+keys: 70 R/S
+keys: 43 R/S
+keys: 90 R/S
+keys: 70 R/S
+keys: 100 R/S
+keys: 5 R/S
+keys: 45 R/S
+keys: 50 R/S
+keys: 45 R/S
+keys: 45 R/S
+keys: 55 R/S
+keys: 20 R/S
+keys: 45 R/S
+keys: B                        => R.1.2=0.78
+keys: F                        => P=0.002

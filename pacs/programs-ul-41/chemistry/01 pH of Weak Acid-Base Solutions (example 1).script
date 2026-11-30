@@ -1,0 +1,14 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Chemistry, book page 1 (PDF page 5), example 1 (without the printer)
+raw: 01 pH of Weak Acid-Base Solutions.txt
+xeq: SIZE
+keys: 011
+xeq: FIX
+keys: 2
+xeq: PH                        => ACID/BASE?
+keys: R/S                      => CONC. ACID?
+keys: EEX CHS 4 R/S            => Ka,PKa,Kb,PKb
+keys: 1.8 EEX CHS 5 A          => PH=4.46
+keys: R/S                      => Ka=1.80E-5
+keys: R/S                      => <H+>=3.45E-5
+keys: R/S                      => ERR.=1.10E-7

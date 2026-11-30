@@ -1,0 +1,65 @@
+; model: 41cx
+; title: Counter Flow Subroutine
+; source: HP-41 Users' Library Solutions: Heating, Ventilating & Air Conditioning
+; source: https://literature.hpcalc.org/community/hp41-ul-hvac-en.pdf
+
+; HP-41 Users' Library Solutions: HVAC, program 8, counter flow subroutine (book page 61, PDF 65)
+; No END is printed; the compiler adds one.
+01 LBL "ACON"
+02 RCL 10
+03 1/X
+04 -
+05 1
+06 LASTX
+07 -
+08 /
+09 LN
+10 1
+11 RCL 09
+12 -
+13 X=0?
+14 GTO 10
+15 /
+16 RCL 07
+17 *
+18 RTN
+19 LBL 10
+20 RCL 10
+21 1
+22 RCL 10
+23 -
+24 /
+25 RCL 07
+26 *
+27 RTN
+28 LBL "ECON"
+29 1
+30 -
+31 RCL 11
+32 RCL 07
+33 /
+34 *
+35 E↑X
+36 1
+37 X<>Y
+38 -
+39 LASTX
+40 RCL 09
+41 *
+42 1
+43 X<>Y
+44 -
+45 X=0?
+46 GTO 11
+47 /
+48 RTN
+49 LBL 11
+50 RCL 11
+51 RCL 07
+52 /
+53 ENTER↑
+54 ENTER↑
+55 1
+56 +
+57 /
+58 RTN

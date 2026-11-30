@@ -1,0 +1,16 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Mechanical Engineering, book page 29 (PDF page 33), example
+raw: 04 Soderbergs Equation for Fatigue.txt
+xeq: SIZE
+keys: 010
+xeq: SEF                       => SYP?
+keys: 70000 R/S                => SE?
+keys: 25000 R/S                => A?
+keys: .5 R/S                   => K?
+keys: 1.25 R/S                 => PMAX?
+keys: R/S                      => PMIN?
+keys: 2000 R/S                 => FS?
+keys: 2 R/S
+xeq: PMAX                      => PMAX=8.889E3
+keys: 10000 STO 03
+xeq: SE                        => SE=30.43E3

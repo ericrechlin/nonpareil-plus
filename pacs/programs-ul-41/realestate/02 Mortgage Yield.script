@@ -1,0 +1,29 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Real Estate, book page 8 (PDF page 14), example
+raw: 02 Mortgage Yield.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 017
+keys: USER
+xeq: MYLD                      => INT ?
+keys: 8.5 ENTER 12 /  R/S      => PMT ?
+keys: 140 R/S                  => PV ?
+keys: 11125 R/S                => PURCH. P. ?
+keys: 7200 R/S                 => 7,200.00
+keys: A                        => PERIOD=117.24
+keys: B                        => YIELD=19.96
+keys: C                        => BAL ?
+keys: 5000 R/S                 => MONTHS=75.92
+keys: D                        => MONTHS ?
+keys: 75.92 R/S                => YIELD=20.98
+keys: E                        => LLOON=5,000.00
+keys: R/S                      => PMTS=10,628.80
+keys: R/S                      => C.R.=15,628.80
+keys: D                        => MONTHS ?
+keys: 24 R/S                   => YIELD=34.76
+keys: E                        => LLOON=9,530.16
+keys: R/S                      => PMTS=3,360.00
+keys: R/S                      => C.R.=12,890.16
+keys: D                        => MONTHS ?
+keys: 48 R/S                   => YIELD=24.25

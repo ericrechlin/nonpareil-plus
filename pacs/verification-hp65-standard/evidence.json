@@ -1,0 +1,385 @@
+{
+  "programs": [
+    {
+      "id": "STD01A",
+      "number": 1,
+      "scenario": "pacs/verification-hp65-standard/STD01A.examples",
+      "card_files": [
+        "pacs/cards-hp65-standard/STD-01A.prog"
+      ],
+      "manual_printed_pages": [
+        10
+      ],
+      "coverage": "Selected published manual example, scan-checked keys and outputs.",
+      "sha256": {
+        "pacs/cards-hp65-standard/STD-01A.prog": "7991b1ce1a2d61f6e15906eee9cf87e52c386c6cf5022c9853c595498f2db6c0",
+        "pacs/verification-hp65-standard/STD01A.examples": "4dda89534a9d38f3e54da49f80fcec9d42be256aa0813054efb53ccf01928cfa"
+      },
+      "display_assertion_count": 12,
+      "status": "verified-selected-published-examples",
+      "manual": "original"
+    },
+    {
+      "id": "STD01B",
+      "number": 1,
+      "scenario": "pacs/verification-hp65-standard/STD01B.examples",
+      "card_files": [
+        "pacs/cards-hp65-standard/STD-01B.prog"
+      ],
+      "manual_printed_pages": [
+        9
+      ],
+      "coverage": "June 1974 revision, published first jet flight date example.",
+      "sha256": {
+        "pacs/cards-hp65-standard/STD-01B.prog": "082c10c66755a29f05bb1c345717c102267690869a166b9e64a868637e2486cd",
+        "pacs/verification-hp65-standard/STD01B.examples": "03be3574c920af4ce3862329a772c69c8a95ed0399382eb0c49072b20e961b17"
+      },
+      "display_assertion_count": 4,
+      "status": "verified-selected-published-examples",
+      "manual": "rev674"
+    },
+    {
+      "id": "STD02A",
+      "number": 2,
+      "scenario": "pacs/verification-hp65-standard/STD02A.examples",
+      "card_files": [
+        "pacs/cards-hp65-standard/STD-02A.prog"
+      ],
+      "manual_printed_pages": [
+        13
+      ],
+      "coverage": "Selected published manual example, scan-checked keys and outputs.",
+      "sha256": {
+        "pacs/cards-hp65-standard/STD-02A.prog": "9c2dbd4a55add30bb010a4b75ae4563f196c67f434fcf50204131667b771a2d8",
+        "pacs/verification-hp65-standard/STD02A.examples": "5faab467396899f5b9e41f0c7c87127a252d14c51355d58904ff29d75473c4e5"
+      },
+      "display_assertion_count": 16,
+      "status": "verified-selected-published-examples",
+      "manual": "original"
+    },
+    {
+      "id": "STD03A",
+      "number": 3,
+      "scenario": "pacs/verification-hp65-standard/STD03A.examples",
+      "card_files": [
+        "pacs/cards-hp65-standard/STD-03A.prog"
+      ],
+      "manual_printed_pages": [
+        16
+      ],
+      "coverage": "Selected published manual example, scan-checked keys and outputs.",
+      "sha256": {
+        "pacs/cards-hp65-standard/STD-03A.prog": "aea609cbde65646af0a8fc5ec2d77fc945e960028ce25aa8d044a80dd36b0618",
+        "pacs/verification-hp65-standard/STD03A.examples": "0843c38891472329a38c8301af8a4ca55f677622db1662e2939e6ce12ba66e7a"
+      },
+      "display_assertion_count": 11,
+      "status": "verified-selected-published-examples",
+      "manual": "original"
+    },
+    {
+      "id": "STD04B",
+      "number": 4,
+      "scenario": "pacs/verification-hp65-standard/STD04B.examples",
+      "card_files": [
+        "pacs/cards-hp65-standard/STD-04B.prog"
+      ],
+      "manual_printed_pages": [
+        17
+      ],
+      "coverage": "June 1974 STD-04B published binary to octal example.",
+      "sha256": {
+        "pacs/cards-hp65-standard/STD-04B.prog": "fd4b4a338ad009d7c60525246fde7901b8deaf2438448becfe179b23cadbc8d0",
+        "pacs/verification-hp65-standard/STD04B.examples": "613f6975ebb66b609812b8c004fdbcaec16e5849fcc806d59c37defcf06803ea"
+      },
+      "display_assertion_count": 3,
+      "status": "verified-selected-published-examples",
+      "manual": "rev674"
+    },
+    {
+      "id": "STD05A",
+      "number": 5,
+      "scenario": "pacs/verification-hp65-standard/STD05A.examples",
+      "card_files": [
+        "pacs/cards-hp65-standard/STD-05A.prog"
+      ],
+      "manual_printed_pages": [
+        19
+      ],
+      "coverage": "Selected published manual example, scan-checked keys and outputs.",
+      "sha256": {
+        "pacs/cards-hp65-standard/STD-05A.prog": "1bd34d09a93ede273259fa1dd722df92fb300d902485647eeb8646725f60ee46",
+        "pacs/verification-hp65-standard/STD05A.examples": "40887a9163d71e60d5ff569979f8d61cc13ed38bc6f76669ecb3ef3e11d1fd7d"
+      },
+      "display_assertion_count": 5,
+      "status": "verified-selected-published-examples",
+      "manual": "original"
+    },
+    {
+      "id": "STD06A",
+      "number": 6,
+      "scenario": "pacs/verification-hp65-standard/STD06A.examples",
+      "card_files": [
+        "pacs/cards-hp65-standard/STD-06A.prog"
+      ],
+      "manual_printed_pages": [
+        22
+      ],
+      "coverage": "Selected published manual example, scan-checked keys and outputs.",
+      "sha256": {
+        "pacs/cards-hp65-standard/STD-06A.prog": "745d4f00546fb24b96a40a6320858bfcbfea6fdabbd73817eff709f511fa405c",
+        "pacs/verification-hp65-standard/STD06A.examples": "968911c17c46d6acac3d9f55fc791df729dca1e6acecee94fa2da5815cfce6f0"
+      },
+      "display_assertion_count": 12,
+      "status": "verified-selected-published-examples",
+      "manual": "original"
+    },
+    {
+      "id": "STD07B",
+      "number": 7,
+      "scenario": "pacs/verification-hp65-standard/STD07B.examples",
+      "card_files": [
+        "pacs/cards-hp65-standard/STD-07B.prog"
+      ],
+      "manual_printed_pages": [
+        25
+      ],
+      "coverage": "June 1974 STD-07B example instruction table. Reflector height 5.75 follows table; narrative says 4.75. Separate station elevations, not old STD-07A elevation difference.",
+      "sha256": {
+        "pacs/cards-hp65-standard/STD-07B.prog": "b568366fc2e7a26aba0e7bd1888fed2b17d01ca27e4f23f664fd1dff4bc41842",
+        "pacs/verification-hp65-standard/STD07B.examples": "db82528b80aca1e8e033d748a4f2cb8502365b31b2fcf0b84b3f7e62c31e2c3b"
+      },
+      "display_assertion_count": 9,
+      "status": "verified-selected-published-examples",
+      "manual": "rev674"
+    },
+    {
+      "id": "STD08A",
+      "number": 8,
+      "scenario": "pacs/verification-hp65-standard/STD08A.examples",
+      "card_files": [
+        "pacs/cards-hp65-standard/STD-08A.prog"
+      ],
+      "manual_printed_pages": [
+        27
+      ],
+      "coverage": "Selected published manual example, scan-checked keys and outputs.",
+      "sha256": {
+        "pacs/cards-hp65-standard/STD-08A.prog": "214e32ac70c5af1ec25321500ff6a9e41f7382ff4878bb2ca92a0a08e3b34843",
+        "pacs/verification-hp65-standard/STD08A.examples": "3190957dd976102835e9dbb492f8ba8c5badacc2531fcfda521ff0aac4a803c0"
+      },
+      "display_assertion_count": 2,
+      "status": "verified-selected-published-examples",
+      "manual": "original"
+    },
+    {
+      "id": "STD09A",
+      "number": 9,
+      "scenario": "pacs/verification-hp65-standard/STD09A.examples",
+      "card_files": [
+        "pacs/cards-hp65-standard/STD-09A.prog"
+      ],
+      "manual_printed_pages": [
+        29
+      ],
+      "coverage": "Selected published manual example, scan-checked keys and outputs.",
+      "sha256": {
+        "pacs/cards-hp65-standard/STD-09A.prog": "25ff50a4e03ce009971b1558f2a046d425e240bb288853a4955407b3ebf67a1e",
+        "pacs/verification-hp65-standard/STD09A.examples": "71f22921fa9dd5bb4e03a04a13e2fc348eca866de1995e79e62b17720cf11838"
+      },
+      "display_assertion_count": 2,
+      "status": "verified-selected-published-examples",
+      "manual": "original"
+    },
+    {
+      "id": "STD10A",
+      "number": 10,
+      "scenario": "pacs/verification-hp65-standard/STD10A.examples",
+      "card_files": [
+        "pacs/cards-hp65-standard/STD-10A.prog"
+      ],
+      "manual_printed_pages": [
+        31
+      ],
+      "coverage": "Selected published manual example, scan-checked keys and outputs.",
+      "sha256": {
+        "pacs/cards-hp65-standard/STD-10A.prog": "0a9aa001ff619e2fd7c92dccd43499f37a0a8a56b7f1b4a45f1e471e1cbb7817",
+        "pacs/verification-hp65-standard/STD10A.examples": "ef3153ce62041db5c480ba1fce299edd7e46653b8bf487426893063c0d6d9115"
+      },
+      "display_assertion_count": 2,
+      "status": "verified-selected-published-examples",
+      "manual": "original"
+    },
+    {
+      "id": "STD11A",
+      "number": 11,
+      "scenario": "pacs/verification-hp65-standard/STD11A.examples",
+      "card_files": [
+        "pacs/cards-hp65-standard/STD-11A.prog"
+      ],
+      "manual_printed_pages": [
+        33
+      ],
+      "coverage": "Selected published manual example, scan-checked keys and outputs.",
+      "sha256": {
+        "pacs/cards-hp65-standard/STD-11A.prog": "609ef06c8772dff789673340d8e2f5a3e390c0b59680f68d4a65f717664c1ee9",
+        "pacs/verification-hp65-standard/STD11A.examples": "05f4cfab944583b5df6098073fccb1ca8c0dcc96a7d8688d0fb9727d5d39b241"
+      },
+      "display_assertion_count": 5,
+      "status": "verified-selected-published-examples",
+      "manual": "original"
+    },
+    {
+      "id": "STD12A",
+      "number": 12,
+      "scenario": "pacs/verification-hp65-standard/STD12A.examples",
+      "card_files": [
+        "pacs/cards-hp65-standard/STD-12A.prog"
+      ],
+      "manual_printed_pages": [
+        36
+      ],
+      "coverage": "Selected published manual example, scan-checked keys and outputs.",
+      "sha256": {
+        "pacs/cards-hp65-standard/STD-12A.prog": "70166b435d2b9c412fb92798daad8fd21cb0c6a25cfc49575a8835703daa2cc0",
+        "pacs/verification-hp65-standard/STD12A.examples": "59eab6a46c79c4f87683aacfa460d4ce06d8c03b934c9a83fb1feb929456f3d5"
+      },
+      "display_assertion_count": 11,
+      "status": "verified-selected-published-examples",
+      "manual": "original"
+    },
+    {
+      "id": "STD13A",
+      "number": 13,
+      "scenario": "pacs/verification-hp65-standard/STD13A.examples",
+      "card_files": [
+        "pacs/cards-hp65-standard/STD-13A.prog"
+      ],
+      "manual_printed_pages": [
+        40
+      ],
+      "coverage": "Selected published manual example, scan-checked keys and outputs.",
+      "sha256": {
+        "pacs/cards-hp65-standard/STD-13A.prog": "08d147881f7a072b30f7b1d03add626873f1d505aa96a1661a2a4e94e938ed90",
+        "pacs/verification-hp65-standard/STD13A.examples": "efe40f2d914af5225babaf161f32046c4533f95eeb026c6e0d91cca3ced24224"
+      },
+      "display_assertion_count": 15,
+      "status": "verified-selected-published-examples",
+      "manual": "original"
+    },
+    {
+      "id": "STD14A",
+      "number": 14,
+      "scenario": "pacs/verification-hp65-standard/STD14A.examples",
+      "card_files": [
+        "pacs/cards-hp65-standard/STD-14A.prog"
+      ],
+      "manual_printed_pages": [
+        44,
+        45
+      ],
+      "coverage": "June 1974 STD-14B published function ln(x)+3x-10.8074. Legacy filename STD14A contains revision B. ROM-keyed function saved/reloaded; constant keyed after reload because card carries no data registers.",
+      "sha256": {
+        "pacs/cards-hp65-standard/STD-14A.prog": "19e221c51427db229f1ac2003242b2e4e46eed7845aecc321d3e0120f829d708",
+        "pacs/verification-hp65-standard/STD14A.examples": "a5ef87411b5865e579699707a85a27b700ca3bcf5fa6a94477660a7c6feecc1c"
+      },
+      "display_assertion_count": 8,
+      "status": "verified-selected-published-examples",
+      "manual": "rev674"
+    },
+    {
+      "id": "STD15A",
+      "number": 15,
+      "scenario": "pacs/verification-hp65-standard/STD15A.examples",
+      "card_files": [
+        "pacs/cards-hp65-standard/STD-15A.prog"
+      ],
+      "manual_printed_pages": [
+        47
+      ],
+      "coverage": "June 1974 STD-15B published real and complex roots. Legacy filename STD15A contains revision B; earlier STD-15A manual lists real roots in opposite order.",
+      "sha256": {
+        "pacs/cards-hp65-standard/STD-15A.prog": "26a3c3e9e6d46cec9bba0b77afc87e584a39043d8eb538692d39ee66d3c90f4e",
+        "pacs/verification-hp65-standard/STD15A.examples": "abec915e74f39639c35b9ab36e652c48531aae8fb3c209d73de04eb058aadd64"
+      },
+      "display_assertion_count": 10,
+      "status": "verified-selected-published-examples",
+      "manual": "rev674"
+    },
+    {
+      "id": "STD16A",
+      "number": 16,
+      "scenario": "pacs/verification-hp65-standard/STD16A.examples",
+      "card_files": [
+        "pacs/cards-hp65-standard/STD-16A.prog"
+      ],
+      "manual_printed_pages": [
+        50
+      ],
+      "coverage": "Selected published manual example, scan-checked keys and outputs.",
+      "sha256": {
+        "pacs/cards-hp65-standard/STD-16A.prog": "476add96600285441261549d42374ffa169ad9387cf08129de4c794884c2a4f4",
+        "pacs/verification-hp65-standard/STD16A.examples": "997f1668ba33fd1f8bbed172c7f8a016b01bf9022b08efa3e4d92d1991f38bad"
+      },
+      "display_assertion_count": 10,
+      "status": "verified-selected-published-examples",
+      "manual": "original"
+    },
+    {
+      "id": "STD17A",
+      "number": 17,
+      "scenario": "pacs/verification-hp65-standard/STD17A.examples",
+      "card_files": [
+        "pacs/cards-hp65-standard/STD-17A.prog"
+      ],
+      "manual_printed_pages": [
+        53
+      ],
+      "coverage": "Selected published manual example, scan-checked keys and outputs.",
+      "sha256": {
+        "pacs/cards-hp65-standard/STD-17A.prog": "4d4de23e75e03794b82d786e02b5e703e6764215438f1d9d906c0b8c315cf909",
+        "pacs/verification-hp65-standard/STD17A.examples": "57c5f89189f45399aa5f458d17daff91356baf9e035ce0c1226c0791e368db3f"
+      },
+      "display_assertion_count": 8,
+      "status": "verified-selected-published-examples",
+      "manual": "original"
+    },
+    {
+      "id": "STD18A",
+      "number": 18,
+      "scenario": "pacs/verification-hp65-standard/STD18A.examples",
+      "card_files": [
+        "pacs/cards-hp65-standard/STD-18A.prog"
+      ],
+      "manual_printed_pages": [
+        54
+      ],
+      "coverage": "Selected published manual example, scan-checked keys and outputs.",
+      "sha256": {
+        "pacs/cards-hp65-standard/STD-18A.prog": "56f0c737eeabbcc4a05e95a1fa3bbd510cec76966245dc7b8a0179d04055e468",
+        "pacs/verification-hp65-standard/STD18A.examples": "04d258cec4435c8210e03f462cd7eba2c63bc0c499e5394542a413208f37c5d8"
+      },
+      "display_assertion_count": 1,
+      "status": "verified-selected-published-examples",
+      "manual": "original"
+    },
+    {
+      "id": "STD19A",
+      "number": 19,
+      "scenario": "pacs/verification-hp65-standard/STD19A.examples",
+      "card_files": [
+        "pacs/cards-hp65-standard/STD-19A.prog"
+      ],
+      "manual_printed_pages": [
+        56
+      ],
+      "coverage": "Selected published manual example, scan-checked keys and outputs.",
+      "sha256": {
+        "pacs/cards-hp65-standard/STD-19A.prog": "2004cb3430b307e80fe96e18a531715dd612558502fad4cc2fddcfa24a69c459",
+        "pacs/verification-hp65-standard/STD19A.examples": "dd0c551522598e38c0ffc63875ba3e073a69296fec3f7fc1248195d2c1e4d498"
+      },
+      "display_assertion_count": 1,
+      "status": "verified-selected-published-examples",
+      "manual": "original"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+model: 41cx
+module: CARD-RDR.MOD
+raw: 01b Payroll EMP.txt
+source: HP-41 Users' Library Solutions, Small Business, Payroll, pages 1-2 (PDF pages 7-8), example 1 (EMP)
+# Typing in ALPHA: the program already set ALPHA on (AON), so one ALPHA press switches it off and alpha:
+# switches it on again for the letters (the scripts cannot key a period or digits there, so the first
+# name is "BEN A", not the book's "BEN A.").
+# Example 1 up to the card: the last step, WDTA, waits for the magnetic card, which a script cannot feed.
+xeq: EMP                       => NO. OF DED. ?
+keys: 5 R/S                    => SET SIZE 20
+xeq: SIZE
+keys: 020
+keys: R/S                      => FIRST NAME ?
+keys: ALPHA
+alpha: BBEN A    # the first letter after the ALPHA toggle is lost by the emulator's key timing, so it is keyed twice
+keys: R/S                      => LAST NAME ?
+alpha: WATERS
+keys: R/S                      => SOC SEC NO ?
+keys: 541800051 R/S            => M OR S?
+keys: ALPHA
+alpha: S
+keys: R/S                      => EXEMPTIONS ?
+keys: 1 R/S                    => WAGE ?
+keys: 6 R/S                    => O. T. FACTOR ?
+keys: 1.5 R/S                  => DED. NAME ?
+keys: ALPHA
+alpha: STOCK
+keys: R/S                      => % ?
+keys: 5 R/S                    => DED. NAME ?
+keys: R/S                      => DED. NAME ?
+keys: ALPHA
+alpha: UW
+keys: R/S                      => $ ?
+keys: 1 R/S                    => RDY 01 OF 02

@@ -1,0 +1,27 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Home Construction Estimating, book page 61 (PDF page 67), example
+raw: 11 Wood Floor Estimate.txt
+xeq: FIX
+keys: 2
+keys: USER
+xeq: SIZE
+keys: 006
+xeq: FLOOR                     => LABOR RATE ?
+keys: 13.34 R/S                => AREA ?
+keys: 1120 ENTER 1.333 * R/S   => COST/1000SF?
+keys: 1120 R/S                 => LAB. FACTOR ?
+keys: 32 R/S                   => HRS.=48.00
+keys: R/S                      => LAB.=$640.00
+keys: R/S                      => MAT.=$1,672.00
+keys: R/S                      => OTAL=$2,312.00
+keys: A                        => AREA ?
+keys: 1120 R/S                 => COST/1000SF?
+keys: 0 R/S                    => LAB. FACTOR ?
+keys: 10 R/S                   => HRS.=11.00
+keys: R/S                      => LAB.=$147.00
+keys: R/S                      => MAT.=$0.00
+keys: R/S                      => TOTAL=$147.00
+keys: R/S                      => T. HRS.=59.00
+keys: R/S                      => MAT.=$1,672.00
+keys: R/S                      => T. LAB.=$787.00
+keys: R/S                      => G.T.=$2,459.00

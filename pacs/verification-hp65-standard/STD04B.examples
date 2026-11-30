@@ -1,0 +1,8 @@
+# Printed Standard manual pages [17]. June 1974 STD-04B published binary to octal example.
+card pacs/cards-hp65-standard/STD-04B.prog
+keys 73 11
+expect 2.00
+keys 53 12
+expect 8.00
+keys 72 72 82 13
+expect 6.00

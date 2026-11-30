@@ -1,0 +1,31 @@
+model: 41cx
+raw: 02 TX Income Tax Control Program.txt
+raw: 04 F1 Income Tax Calculation Program 2.txt
+raw: 07b SY Federal Tax Rate Schedule Married Joint.txt
+source: HP-41 Users' Library Solutions, Taxes (1980), Income Tax example (book page 5, PDF page 9): F1 with the Married-Joint rate schedule SY, after FT
+# The book clears FT, loads F1 and SY and runs on from the registers FT filled. Here the registers FT leaves are keyed
+# directly (AGI 06, status 08, exemptions 09, excess itemized deductions 21 and in X): 80,000 / 40,000 / 7 / 68,700.
+# F1 starts from X = the deductions, as FT leaves it.
+xeq: SIZE
+keys: 026
+xeq: FIX
+keys: 2
+keys: 80000 STO 06
+keys: 40000 STO 08
+keys: 7 STO 09
+keys: 68700 STO 21
+keys: XEQ ALPHA F shift 1 ALPHA => NE34=11,300.00
+keys: R/S                      => XEMPS=7,000.00
+keys: R/S                      => XABLE=4,275.00
+keys: R/S                      => YTAX=123.00
+keys: R/S                      => SCH G? KEY G
+keys: R/S                      => X TAX? KEY B
+keys: R/S                      => BS CR? KEY C
+keys: R/S                      => TH CRDTS: 0.00
+keys: 307.5 R/S                => MINTX? KEY H
+keys: R/S                      => OTH TAXES?
+keys: 13627 R/S                => T TX=13,627.00
+keys: R/S                      => WHLD: 0.00
+keys: R/S                      => PYMTS: 0.00
+keys: 12000 R/S                => T PD=12,000.00
+keys: R/S                      => L DUE=1,627.00

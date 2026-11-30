@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art version="1" card-file="EE1-01A.prog" source-url="https://literature.hpcalc.org/community/hp65-pac-ee1-en.pdf" source-sha256="bb156a5cd94def4c29c39898a7ff93b659385821d83724462192951a3f05b6da" page="10" render-scale="2700" crop="395,333,877,144" invert="true" image-sha256="91718f258755da147dc8b50f4cbae50fc0f8a1e797e049a68c00efa9b41f4e3a" page-sha256="c28b2c40400d1863216c946809e33637b2ac7fa4aa96b0b6a14d873f9567f174" renderer="pdftoppm version 24.02.0" deskew-millidegrees="-211" />

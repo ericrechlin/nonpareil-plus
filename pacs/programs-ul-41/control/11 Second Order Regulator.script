@@ -1,0 +1,23 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Control Systems, book page 69 (PDF page 75), example
+raw: 11 Second Order Regulator.txt
+xeq: SIZE
+keys: 010
+keys: XEQ ALPHA R E G 0 shift 2 ALPHA   => A11?
+keys: 0 R/S                    => A12?
+keys: 1 R/S                    => A21?
+keys: 2 CHS R/S                => A22?
+# KNOWN DIFFERENCE: the tape prints step 14 as "b" and the calculator shows b; the book's example shows b?
+keys: 3 CHS R/S                => b
+keys: 1 R/S                    => Q11?
+keys: 1 R/S                    => Q12?
+keys: 0 R/S                    => Q22?
+keys: 1 R/S                    => R?
+keys: 1 R/S                    => C1=0.236
+keys: R/S                      => C2=0.236
+keys: R/S                      => Q11?
+keys: 4 R/S                    => Q12?
+keys: 0 R/S                    => Q22?
+keys: 0 R/S                    => R?
+keys: 1 R/S                    => C1=0.828
+keys: R/S                      => C2=0.264

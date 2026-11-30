@@ -1,0 +1,24 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Cardiac/Pulmonary, book page 65 (PDF page 71), examples 1 and 2
+raw: 10 Contractility and Stroke Work.txt
+xeq: SIZE
+keys: 012
+xeq: VMAX                      => TIME INT.=?
+keys: .005 R/S                 => P1=?
+keys: 10 R/S                   => P2=?
+keys: 20 R/S                   => P3=?
+keys: 40 R/S                   => P4=?
+keys: 60 R/S                   => P5=?
+keys: 80 R/S                   => P6=?
+keys: R/S                      => X dP/dT=4000
+keys: R/S                      => dP/dT/P=133.3
+keys: R/S                      => VMAX=5.14
+xeq: WORK                      => PSYST=?
+keys: 100 R/S                  => PSYST=?
+keys: 110 R/S                  => PSYST=?
+keys: R/S                      => AVE P=105.00
+keys: R/S                      => R-R=?
+keys: 1 R/S                    => CO=0.00?
+keys: 5 R/S                    => E WORK=119.00
+keys: R/S                      => BSA=0.00?
+keys: 2 R/S                    => W INDEX=59.50

@@ -1,0 +1,63 @@
+; model: 41cv
+; title: Stress in Thick-Walled Cylinders
+; source: HP-41 Users' Library Solutions: Civil Engineering
+; source: https://literature.hpcalc.org/community/hp41-ul-civil-en.pdf
+
+01 LBL "CYL"
+02 ENG 3
+03 "RI?"
+04 PROMPT
+05 X↑2
+06 STO 00
+07 "PI?"
+08 PROMPT
+09 STO 01
+10 *
+11 "RO?"
+12 PROMPT
+13 X↑2
+14 STO 02
+15 "PO?"
+16 PROMPT
+17 STO 03
+18 *
+19 -
+20 STO 06
+21 RCL 02
+22 RCL 00
+23 -
+24 STO 04
+25 RCL 00
+26 RCL 02
+27 *
+28 RCL 01
+29 RCL 03
+30 -
+31 *
+32 STO 05
+33 LBL "R"
+34 RCL 06
+35 RCL 04
+36 /
+37 RCL 05
+38 "R?"
+39 PROMPT
+40 X↑2
+41 /
+42 RCL 04
+43 /
+44 -
+45 "SR="
+46 XEQ d
+47 STOP
+48 LASTX
+49 2
+50 *
+51 +
+52 "ST="
+53 LBL d
+54 ARCL X
+55 AVIEW
+56 RTN
+57 GTO "R"
+58 .END.

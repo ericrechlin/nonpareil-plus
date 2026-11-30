@@ -1,0 +1,38 @@
+model: 41cv
+module: 82143a.mod
+module: CARD-RDR.MOD
+source: HP-41C Users' Library Solutions: Applied Statistics I (English), STAT.04 book page 28 (PDF page 32), example 1 (one-tailed test)
+raw: 04 Two Related Samples t Test.txt
+xeq: SIZE
+keys: 026
+xeq: FIX
+keys: 2
+keys: USER
+xeq: ECHPAIR
+keys: 985.00 R/S
+keys: 990.00 R/S
+keys: 1015.00 R/S
+keys: 980.00 R/S
+keys: 1980.00 R/S
+keys: 995.00 R/S
+keys: E
+keys: 1980.00 R/S
+keys: 995.00 R/S
+keys: 980.00 R/S
+keys: 995.00 R/S
+keys: 1000.00 R/S
+keys: 995.00 R/S
+keys: 1010.00 R/S
+keys: 990.00 R/S
+keys: 1005.00 R/S
+keys: 965.00 R/S
+keys: 995.00 R/S
+keys: 985.00 R/S
+keys: 1020.00 R/S
+keys: 995.00 R/S
+keys: 1045.00 R/S
+keys: 1005.00 R/S
+keys: B                        => D.L.=8.00
+keys: RCL 00                   => 17.22
+# one-tailed test (the book prints P=0,016)
+keys: shift A                  => P=0.016

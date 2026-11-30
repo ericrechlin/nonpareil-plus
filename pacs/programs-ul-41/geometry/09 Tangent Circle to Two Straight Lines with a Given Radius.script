@@ -1,0 +1,17 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Geometry, book page 57 (PDF page 63), example, position A (above)
+raw: 09 Tangent Circle to Two Straight Lines with a Given Radius.txt
+xeq: FIX
+keys: 4
+xeq: SIZE
+keys: 009
+xeq: TANGENT                   => R?
+keys: 10 R/S                   => WHERE(L,R,A,B)?
+keys: A R/S                    => X?
+keys: 10 R/S                   => Y?
+keys: 20 R/S                   => THETA ?
+keys: 30 R/S                   => X?
+keys: 20 CHS R/S               => Y?
+keys: 30 R/S                   => THETA ?
+keys: 60 CHS R/S               => X=-4.5096
+keys: R/S                      => Y=23.1699

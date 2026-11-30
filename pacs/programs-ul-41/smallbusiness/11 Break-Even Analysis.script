@@ -1,0 +1,21 @@
+model: 41cv
+raw: 11 Break-Even Analysis.txt
+source: HP-41 Users' Library Solutions, Small Business, Break-Even Analysis, page 68 (PDF page 74), examples 1 and 2 (Cooper Company)
+# FIX 2 is the book's status.
+xeq: SIZE
+keys: 007
+xeq: FIX
+keys: 2
+keys: USER
+xeq: BEA                       => FIXED ?
+keys: 12000 R/S                => PRICE ?
+keys: 13 R/S                   => VARIABLE ?
+keys: 6.75 R/S                 => UNITS ?
+keys: R/S                      => G. PROFIT ?
+# KNOWN DIFFERENCE: the book prints UNITS=1920.00; the program does not touch flag 29 and a 41 with digit separators on
+# (the power-on default) shows UNITS=1,920.00. The book's calculator evidently had flag 29 clear; see the book README.
+keys: 0 R/S                    => UNITS=1,920.00
+keys: B                        => UNITS ?
+keys: 2000 R/S                 => % LEV.=25.00
+keys: B                        => UNITS ?
+keys: 5000 R/S                 => % LEV.=1.62

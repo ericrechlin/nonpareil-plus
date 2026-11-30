@@ -1,0 +1,75 @@
+model: 41cx
+module: 82143a.mod
+module: CARD-RDR.MOD
+source: HP-41C Users' Library Solutions: Applied Statistics I (English), STAT.08 book page 52 (PDF page 56), example 1 (program used after STAT.05)
+# Model 41cx (tool limit for program size). The book's procedure: run STAT.05 on the data, clear it (CLP "ANVA1"), key in STAT.08
+# (the registers stay), then the least significant difference, Dunnett and subdivision of the treatment sum of squares.
+# Here STAT.05 is imported, the data of its example 1 keyed, then CLP and the import of STAT.08.
+raw: 05 Single Classification ANOVA.txt
+xeq: SIZE
+keys: 055
+xeq: FIX
+keys: 2
+keys: USER
+keys: XEQ ALPHA A N V A shift 1 ALPHA
+keys: 3 R/S
+keys: 118 R/S
+keys: 85 R/S
+keys: 80 R/S
+keys: 102 R/S
+keys: 75 R/S
+keys: 65 R/S
+keys: 86 R/S
+keys: 73 R/S
+keys: B
+wait: 30
+keys: 120 R/S
+keys: 97 R/S
+keys: 103 R/S
+keys: 138 R/S
+keys: 96 R/S
+keys: 105 R/S
+keys: B
+wait: 30
+keys: 100 R/S
+keys: 128 R/S
+keys: 113 R/S
+keys: 134 R/S
+keys: B
+wait: 30
+keys:                          => CHI.2.0,05=6.02
+xeq: CLP
+keys: ALPHA A N V A shift 1 ALPHA
+raw: 08 Comparisons Among Means.txt
+# least significant difference
+keys: A
+keys: 1 R/S
+keys: 2 R/S
+keys:                          => SIGN
+keys: 1 R/S
+keys: 3 R/S
+keys:                          => SIGN
+keys: 2 R/S
+keys: 3 R/S
+keys:                          => N.S.
+# Dunnett
+keys: B                        => T?
+keys: 2.44 R/S
+wait: 10
+keys:                          => SIGN
+# subdivision of the treatment sum of squares
+keys: C
+wait: 2
+keys: 2 R/S
+keys: 1 R/S
+keys: D
+wait: 3
+keys: 2 R/S
+keys: 3 R/S
+keys: D                        => P=0.003
+keys: 2 R/S
+keys: 2 R/S
+keys: D
+wait: 3
+keys: 3 R/S
+keys: D                        => P=0.420

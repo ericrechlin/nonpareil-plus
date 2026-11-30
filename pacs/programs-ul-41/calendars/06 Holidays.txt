@@ -1,0 +1,120 @@
+; model: 41cv
+; title: Holidays
+; source: HP-41 Users' Library Solutions: Calendars
+; source: https://literature.hpcalc.org/community/hp41-ul-calendars-en.pdf
+
+01 LBL "HOLDY"
+02 "HOLIDAY ?"
+03 AON
+04 PROMPT
+05 AOFF
+06 ASTO Y
+07 "YEAR?"
+08 PROMPT
+09 GTO IND Z
+10 LBL "MD"
+11 0
+12 XEQ 09
+13 5.14
+14 +
+15 GTO 05
+16 LBL "FD"
+17 3
+18 XEQ 09
+19 6.21
+20 +
+21 GTO 05
+22 LBL "ED"
+23 1
+24 XEQ 09
+25 11.08
+26 +
+27 GTO 05
+28 LBL "TG"
+29 5
+30 XEQ 09
+31 11.28
+32 +
+33 GTO 05
+34 LBL 09
+35 X<>Y
+36 ENTER↑
+37 ENTER↑
+38 RDN
+39 RDN
+40 5
+41 *
+42 4
+43 /
+44 INT
+45 +
+46 X<>Y
+47 1 E2
+48 /
+49 INT
+50 1
+51 +
+52 .75
+53 *
+54 INT
+55 -
+56 7
+57 /
+58 FRC
+59 .07
+60 *
+61 CHS
+62 X<>Y
+63 1 E6
+64 /
+65 +
+66 RTN
+67 LBL "WB"
+68 1
+69 -
+70 2
+71 XEQ 09
+72 2.210001
+73 +
+74 GTO 05
+75 LBL "LD"
+76 3
+77 XEQ 09
+78 9.07
+79 +
+80 GTO 05
+81 LBL "CD"
+82 5
+83 XEQ 09
+84 10.14
+85 +
+86 GTO 05
+87 LBL "MM"
+88 2
+89 XEQ 09
+90 5.31
+91 +
+92 LBL 05
+93 INT
+94 CLA
+95 FIX 0
+96 CF 29
+97 ARCL X
+98 LASTX
+99 FRC
+100 1 E2
+101 *
+102 INT
+103 "⊢-"
+104 ARCL X
+105 LASTX
+106 FRC
+107 1 E4
+108 *
+109 RND
+110 "⊢-"
+111 ARCL X
+112 AVIEW
+113 SF 29
+114 FIX 4
+115 END

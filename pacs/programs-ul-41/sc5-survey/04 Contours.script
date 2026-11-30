@@ -1,0 +1,18 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Surveying, program 00886C page 2 (PDF 61), sample problem
+raw: 04 Contours.txt
+xeq: SIZE
+keys: 007
+xeq: CON                       => CON. INT.=?
+keys: 1 R/S                    => DIS.=?
+keys: 50 R/S                   => LOW ELEV.=?
+keys: 39.7 R/S                 => HIGH ELEV.=?
+keys: 40.7 R/S                 => CON. 40.0=15.0
+wait: 6                        # the three PSEs, then BEEP and STOP
+keys: R/S                      => DIS.=?
+keys: 50 R/S                   => LOW ELEV.=?
+keys: 40.7 R/S                 => HIGH ELEV.=?
+keys: 48.3 R/S
+wait: 60
+keys:                          => CON. 48.0=48.0
+keys: R/S                      => DIS.=?

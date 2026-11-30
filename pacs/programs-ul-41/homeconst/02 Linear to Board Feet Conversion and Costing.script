@@ -1,0 +1,36 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Home Construction Estimating, book page 6 (PDF page 12), example
+raw: 02 Linear to Board Feet Conversion and Costing.txt
+xeq: FIX
+keys: 2
+keys: USER
+xeq: SIZE
+keys: 002
+xeq: LIN                       => SIZE <XX.X> ?
+keys: 2.4 R/S                  => % WASTE ?
+keys: 25 R/S                   => LINEAR FT. ?
+keys: 3256 R/S                 => UNIT COST ?
+keys: .265 R/S                 => B.F.=2,713.00
+keys: R/S                      => COST=718.95
+keys: A                        => SIZE <XX.X> ?
+keys: 2.6 R/S                  => % WASTE ?
+keys: 25 R/S                   => LINEAR FT. ?
+keys: 2665 R/S                 => UNIT COST ?
+keys: .257 R/S
+keys: R/S
+keys: A                        => SIZE <XX.X> ?
+keys: 2.12 R/S                 => % WASTE ?
+keys: 25 R/S                   => LINEAR FT. ?
+keys: 339 R/S                  => UNIT COST ?
+keys: .27 R/S
+keys: R/S
+keys: A                        => SIZE <XX.X> ?
+keys: 1.5 R/S                  => % WASTE ?
+keys: 25 R/S                   => LINEAR FT. ?
+keys: 850 R/S                  => UNIT COST ?
+keys: .46 R/S
+keys: R/S                      => COST=203.78
+keys: R/S                      => AL B.F.=7,335.00
+# KNOWN DIFFERENCE: the book prints TOTAL COST=3007.75; the four printed costs sum to 2007.76 (718.95+856.07+228.96+203.78),
+# so the book's 3 is a typo. The calculator shows 2,007.75 (digit separators are on by default; the book prints B.F.=2,713.00 in one place).
+keys: R/S                      => COST=2,007.75

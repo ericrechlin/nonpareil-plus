@@ -1,0 +1,70 @@
+; model: 41cv
+; title: DL Schedule D Part V Capital Loss Carry Over
+; source: HP-41 Users' Library Solutions: 1981 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1981-en.pdf
+
+; DL - Schedule D, Part V (Calculation of Capital Loss Carry Over), book pages 63-66 (PDF pages 67-70); listing on book page 66.
+01 LBL "DL"
+02 CF 25
+03 CLX
+04 STO 01
+05 RCL 45
+06 X>0?
+07 CLX
+08 "36"
+09 XEQ "Y"
+10 X=0?
+11 GTO 06
+12 RCL 46
+13 X<0?
+14 CLX
+15 "37"
+16 XEQ "Y"
+17 +
+18 ENTER↑
+19 "38"
+20 XEQ "Y"
+21 RCL 16
+22 "39"
+23 XEQ "Y"
+24 X<Y?
+25 RDN
+26 STO 01
+27 "40"
+28 XEQ "Y"
+29 -
+30 "STCO"
+31 XEQ "V"
+32 LBL 06
+33 RCL 16
+34 RCL 01
+35 -
+36 STO 01
+37 "42"
+38 XEQ "Y"
+39 RCL 46
+40 X>0?
+41 CLX
+42 "43"
+43 XEQ "Y"
+44 X=0?
+45 GTO 06
+46 RCL 45
+47 X<0?
+48 CLX
+49 "44"
+50 XEQ "Y"
+51 +
+52 "45"
+53 XEQ "Y"
+54 RCL 01
+55 2
+56 *
+57 "46"
+58 XEQ "Y"
+59 -
+60 LBL 06
+61 "LTCO"
+62 LBL 08
+63 XEQ "V"
+64 .END.

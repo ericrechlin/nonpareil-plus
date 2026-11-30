@@ -1,0 +1,23 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Physics, book page 68 (PDF page 72), titanium (Z=22, N=26)
+raw: 09 Semi-Empirical Nuclear Mass Formula.txt
+xeq: SIZE
+keys: 025
+xeq: NM                        => NUM PROT?
+keys: 22 R/S                   => NUM NEUT?
+keys: 26 R/S                   => B.E.=-404.5143
+keys: R/S                      => B.E./A=-8.4274
+keys: R/S                      => M=44,677.9077
+keys: R/S                      => M/A=930.7897
+keys: R/S                      => M.E.=0.0000
+keys: R/S                      => M.E./A=0.0000
+keys: R/S                      => EV=-752.6400
+keys: R/S                      => EV/A=-15.6800
+keys: R/S                      => ES=245.1351
+keys: R/S                      => ES/A=5.1070
+keys: R/S                      => Ec=95.4884
+keys: R/S                      => Ec/A=1.9893
+keys: R/S                      => ESYM=9.3667
+keys: R/S                      => ESYM/A=0.1951
+keys: R/S                      => EP=-1.8644
+keys: R/S                      => EP/A=-0.0388

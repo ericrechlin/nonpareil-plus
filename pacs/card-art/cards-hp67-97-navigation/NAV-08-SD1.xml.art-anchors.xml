@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art-anchors version="1" card-file="NAV-08-SD1.xml" image-sha256="5e6ef120c17b257af62e9ce23f1f73287f8d44d88f53cb65b746d41249e6d95a" card-sha256="b9254d4cacdd1b2c46509fc4646ea49d41c55c10e27df8564edcb130567f83de" printed-id="NAV-08A2">
+  <region key="A" row="normal" x="82" y="108" w="88" h="17" anchor-x2="252">
+    <ink x="84" y="110" w="84" h="13" />
+  </region>
+  <region key="B" row="normal" x="227" y="108" w="92" h="17" anchor-x2="546">
+    <ink x="229" y="110" w="88" h="13" />
+  </region>
+  <region key="C" row="normal" x="386" y="107" w="71" h="17" anchor-x2="843">
+    <ink x="388" y="109" w="67" h="13" />
+  </region>
+  <region key="D" row="normal" x="535" y="108" w="71" h="16" anchor-x2="1141">
+    <ink x="537" y="110" w="67" h="12" />
+  </region>
+  <region key="E" row="normal" x="667" y="107" w="106" h="21" anchor-x2="1440">
+    <ink x="669" y="109" w="102" h="17" />
+  </region>
+  <region key="A" row="shifted" x="76" y="71" w="93" h="19" anchor-x2="245">
+    <ink x="78" y="73" w="89" h="15" />
+  </region>
+  <region key="B" row="shifted" x="222" y="72" w="106" h="18" anchor-x2="550">
+    <ink x="224" y="74" w="102" h="14" />
+  </region>
+  <region key="C" row="shifted" x="380" y="71" w="87" h="19" anchor-x2="847">
+    <ink x="382" y="73" w="83" h="15" />
+  </region>
+  <region key="D" row="shifted" x="536" y="71" w="68" h="18" anchor-x2="1140">
+    <ink x="538" y="73" w="64" h="14" />
+  </region>
+  <region key="E" row="shifted" x="655" y="71" w="127" h="18" anchor-x2="1437">
+    <ink x="657" y="73" w="123" h="14" />
+  </region>
+</card-art-anchors>

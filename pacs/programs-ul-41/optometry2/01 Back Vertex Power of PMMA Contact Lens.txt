@@ -1,0 +1,60 @@
+; model: 41cv
+; title: Back Vertex Power of PMMA Contact Lens
+; source: HP-41 Users' Library Solutions: Optometry II (Contact Lens)
+; source: https://literature.hpcalc.org/community/hp41-ul-optometry2-en.pdf
+
+; HP-41 Users' Library Solutions: Optometry 2, program 1 Back Vertex Power of PMMA Contact Lens (book pages 1-5, listing PDF 10)
+01 LBL "BVP"
+02 "FSR ?"
+03 PROMPT
+04 STO 01
+05 "BSR ?"
+06 PROMPT
+07 STO 00
+08 "T ?"
+09 PROMPT
+10 1490
+11 /
+12 STO 02
+13 490
+14 RCL 01
+15 /
+16 STO 04
+17 "FSP="
+18 ARCL X
+19 AVIEW
+20 STOP
+21 490
+22 RCL 00
+23 /
+24 CHS
+25 STO 03
+26 "BSP="
+27 ARCL X
+28 AVIEW
+29 STOP
+30 RCL 04
+31 *
+32 RCL 02
+33 *
+34 STO 05
+35 RCL 04
+36 RCL 03
+37 +
+38 RCL 05
+39 -
+40 STO 05
+41 RCL 02
+42 RCL 04
+43 *
+44 1
+45 X<>Y
+46 -
+47 RCL 05
+48 X<>Y
+49 /
+50 "BVP="
+51 ARCL X
+52 AVIEW
+53 RTN
+54 .END.

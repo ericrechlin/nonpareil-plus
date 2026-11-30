@@ -1,0 +1,22 @@
+model: 41cv
+source: HP-41 Users' Library Solutions, 1981 Taxes, Alternative Tax Computation from Schedule D, page 70 (PDF page 74), example
+# "TX", "TR" and "DT" loaded; flags 03 and 06 clear, flag 04 set (intermediate results omitted).
+xeq: SIZE
+keys: 051
+raw: 01 TX Income Tax Control Program.txt
+raw: 02 TR Federal Tax Rate Schedules.txt
+raw: 10 DT Alternative Tax Computation from Schedule D.txt
+xeq: FIX
+keys: 0
+xeq: SF
+keys: 04
+keys: 13500 STO 47
+keys: 84957
+xeq: TR                        => STATUS: 0.
+keys: 2 R/S                    => TAX=32,741.
+xeq: DT                        => SCH D TAX
+keys: R/S                      => 81 STG: 0.
+keys: R/S                      => 81 LTG: 0.
+keys: 42300 R/S
+wait: 40                       => DTAX=32,441.
+keys: R/S                      => LO TX=32,441.

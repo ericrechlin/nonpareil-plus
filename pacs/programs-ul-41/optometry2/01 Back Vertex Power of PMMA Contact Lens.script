@@ -1,0 +1,13 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Optometry 2, book page 2 (PDF 8), example
+raw: 01 Back Vertex Power of PMMA Contact Lens.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 006
+xeq: BVP                       => FSR ?
+keys: 8 R/S                    => BSR ?
+keys: 7.4 R/S                  => T ?
+keys: .15 R/S                  => FSP=61.25
+keys: R/S                      => BSP=-66.22
+keys: R/S                      => BVP=-4.59

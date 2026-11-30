@@ -1,0 +1,39 @@
+model: 41cx
+module: 82143a.mod
+module: CARD-RDR.MOD
+source: HP-41C Users' Library Solutions: Applied Statistics I (English), STAT.03 book page 22 (PDF page 26), example 1 (F non significant)
+# Model 41cx: the program (551 bytes) does not fit the emulated 41cv's free program memory (tool limit).
+# The programs uses the card reader's 7ISZ / 7DSZ (HP-67 functions): CARD-RDR.MOD. Example 2 is not keyed.
+raw: 03 Two Independent Samples F and t Tests.txt
+xeq: SIZE
+keys: 026
+xeq: FIX
+keys: 2
+keys: USER
+xeq: ECHIND
+keys: 146.30 R/S
+keys: 140.50 R/S
+keys: 143.00 R/S
+keys: 143.90 R/S
+keys: 142.00 R/S
+keys: 1141.50 R/S
+keys: 141.60 R/S
+keys: 143.20 R/S
+keys: 144.50 R/S
+keys: 140.70 R/S
+keys: E
+keys: 1141.50 R/S
+keys: 141.50 R/S
+keys: B                        => 4.00
+# the mean of the first sample is printed (PRX) only; it is in R02
+keys: RCL 02                   => 142.72
+keys: 146.60 R/S
+keys: 143.00 R/S
+keys: 145.30 R/S
+keys: 149.50 R/S
+keys: 144.10 R/S
+keys: 149.40 R/S
+keys: 144.00 R/S
+keys: B                        => DL=15.00
+keys: RCL 10                   => 3.04
+keys: shift B                  => P=0.008

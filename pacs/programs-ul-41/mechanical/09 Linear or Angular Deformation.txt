@@ -1,0 +1,97 @@
+; model: 41cv
+; title: Linear or Angular Deformation
+; source: HP-41 Users' Library Solutions: Mechanical Engineering
+; source: https://literature.hpcalc.org/community/hp41-ul-mechanical-en.pdf
+
+01 LBL "LINEAR"
+02 CF 00
+03 CLX
+04 "A"
+05 PROMPT
+06 X=0?
+07 XEQ b
+08 STO 01
+09 CLX
+10 "DELTA"
+11 PROMPT
+12 X=0?
+13 XEQ b
+14 STO 02
+15 CLX
+16 "L"
+17 PROMPT
+18 X=0?
+19 XEQ a
+20 STO 03
+21 CLX
+22 "P"
+23 PROMPT
+24 X=0?
+25 XEQ a
+26 STO 04
+27 CLX
+28 "E"
+29 PROMPT
+30 X=0?
+31 XEQ b
+32 STO 05
+33 GTO 00
+34 LBL "ANGULAR"
+35 CF 00
+36 CLX
+37 "J"
+38 PROMPT
+39 X=0?
+40 XEQ b
+41 STO 01
+42 CLX
+43 "\x0D"
+44 PROMPT
+45 X=0?
+46 XEQ b
+47 STO 02
+48 CLX
+49 "L"
+50 PROMPT
+51 X=0?
+52 XEQ a
+53 STO 03
+54 CLX
+55 "T"
+56 PROMPT
+57 X=0?
+58 XEQ a
+59 STO 04
+60 CLX
+61 "G"
+62 PROMPT
+63 X=0?
+64 XEQ b
+65 STO 05
+66 GTO 00
+67 LBL a
+68 SF 00
+69 LBL b
+70 ASTO 00
+71 1
+72 RTN
+73 LBL 00
+74 ENG 3
+75 RCL 04
+76 RCL 03
+77 *
+78 RCL 02
+79 RCL 01
+80 *
+81 RCL 05
+82 *
+83 /
+84 FS? 00
+85 1/X
+86 CLA
+87 ARCL 00
+88 "⊢="
+89 ARCL X
+90 AVIEW
+91 STOP
+92 .END.

@@ -1,0 +1,13 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Antennas, book page 51 (PDF page 57), terrain obstacle example
+raw: 10 RF Path Loss.txt
+xeq: SIZE
+keys: 008
+xeq: PL                        => FREQ.?
+keys: 20 R/S                   => D?
+keys: 5 R/S                    => H1?
+keys: .1 R/S                   => H2?
+keys: .01 R/S                  => H?
+keys: .01 R/S                  => L1=72.44
+keys: R/S                      => L2=109.54
+keys: R/S                      => L3=85.38

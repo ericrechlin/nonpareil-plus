@@ -1,0 +1,121 @@
+; model: 41cv
+; title: P2 Federal Tax Form 1040 Page 2
+; source: HP-41 Users' Library Solutions: 1981 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1981-en.pdf
+
+; P2 - Federal Tax (Form 1040, Page 2), book pages 25-35 (PDF pages 29-39); listing on book pages 33-34.
+01 LBL "P2"
+02 LBL 00
+03 "  1040 P2"
+04 PROMPT
+05 XEQ "P"
+06 XEQ "S"
+07 5
+08 STO 07
+09 "AGI"
+10 XEQ "X"
+11 20
+12 STO 07
+13 LBL "FF"
+14 XEQ 11
+15 FS? 01
+16 GTO "SA"
+17 CF 06
+18 CF 25
+19 "DEDS"
+20 XEQ "X"
+21 LBL "F1"
+22 RCL 06
+23 X<>Y
+24 -
+25 "L32c"
+26 XEQ "Y"
+27 RCL 09
+28 1 E3
+29 *
+30 "EXMPS"
+31 XEQ "Y"
+32 -
+33 STO 02
+34 "TXABL"
+35 XEQ "V"
+36 X=0?
+37 GTO 09
+38 CF 07
+39 SF 25
+40 XEQ "TT"
+41 SF 02
+42 XEQ "R"
+43 FC? 07
+44 XEQ "Y"
+45 1.25
+46 %
+47 FS? 07
+48 GTO 06
+49 RND
+50 "1.25%"
+51 XEQ "Y"
+52 LBL 06
+53 -
+54 FC?C 07
+55 GTO 09
+56 .5
+57 +
+58 INT
+59 LBL 09
+60 STO 03
+61 "TAX"
+62 XEQ "V"
+63 XEQ 11
+64 FS?C 19
+65 GTO "AT"
+66 CF 06
+67 LBL "F2"
+68 21
+69 STO 07
+70 RDN
+71 "CRDTS"
+72 XEQ "X"
+73 -
+74 X<0?
+75 CLX
+76 STO 27
+77 "NET"
+78 XEQ "Y"
+79 XEQ 11
+80 GTO "MIN"
+81 CF 06
+82 "MIN TX"
+83 XEQ "X"
+84 LBL "F3"
+85 23
+86 STO 07
+87 XEQ 11
+88 GTO "AMN"
+89 CF 06
+90 "AMIN TX"
+91 XEQ "X"
+92 LBL "F4"
+93 24
+94 STO 07
+95 RCL 27
+96 RCL 23
+97 RCL 24
+98 +
+99 +
+100 "OTH TXS"
+101 XEQ "X"
+102 +
+103 "TOTL"
+104 XEQ "Y"
+105 CF 08
+106 XEQ "Z"
+107 FS? 05
+108 GTO "T1"
+109 SF 25
+110 GTO "FT"
+111 GTO 00
+112 LBL 11
+113 SF 06
+114 SF 25
+115 .END.

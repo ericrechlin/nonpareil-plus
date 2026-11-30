@@ -1,0 +1,49 @@
+model: 41cx
+source: HP-41 Users' Library Solutions, 1983 Taxes, Form 6251, book pages 80-82 (PDF pages 86-88), sample problem
+# Needs "AM" and the common routines "O" in memory; SIZE 052 as the book says.
+# KNOWN DIFFERENCE: the book prints LIN4L= 3,811. LINE5= 48,457. LINE7= 8,457. LINE8= 1,691.; the listed inputs 200+1361+900+1200
+# add to 3,661, which is what the calculator shows (LINE5 48,307. LINE7 8,307. LINE8 1,661.). The book's table seems to omit a 150 input.
+xeq: SIZE
+keys: 052
+raw: 07 O Common Routines.txt
+raw: 06 AM Form 6251 Alternative Minimum Tax.txt
+xeq: FIX
+keys: 0
+xeq: AM                        => ALT MIN TAX
+keys: R/S                      => STATS: 0.
+keys: 2 R/S                    => AGI  : 0.
+keys: 47645 R/S                => LN2a1: 0.
+keys: 343 R/S                  => LN2a2= 2,382.
+keys: R/S                      => LN2a3= 0.
+keys: R/S                      => LIN2b: 0.
+keys: 560 R/S                  => LIN2c: 0.
+keys: R/S                      => LIN2d: 0.
+keys: 2377 R/S                 => LN2e1: 0.
+keys: 62 R/S                   => LN2e2: 0.
+keys: 2340 R/S                 => LN2e3= 62.
+keys: R/S                      => LIN2F: 0.
+keys: R/S                      => LIN2G: 0.
+keys: R/S                      => LIN2H= 2,999.
+keys: R/S                      => LINE3= 44,646.
+keys: R/S                      => LIN4a: 0.
+keys: 200 R/S                  => LIN4b: 0.
+keys: 1361 R/S                 => LIN4c: 0.
+keys: 900 R/S                  => LIN4d: 0.
+keys: R/S                      => LIN4e: 0.
+keys: 1200 R/S                 => LIN4F: 0.
+keys: R/S                      => LIN4G: 0.
+keys: R/S                      => LIN4H: 0.
+keys: R/S                      => LIN4I: 0.
+keys: R/S                      => LIN4J: 0.
+keys: R/S                      => LIN4K: 0.
+keys: R/S                      => LIN4L= 3,661.
+keys: R/S                      => LINE5= 48,307.
+keys: R/S                      => LINE6= 40,000.
+keys: R/S                      => LINE7= 8,307.
+keys: R/S                      => LINE8= 1,661.
+keys: R/S                      => LINE9: 0.
+keys: 7778 R/S                 => LIN10= 0.
+keys: R/S                      => LIN11: 0.
+keys: R/S                      => LIN12= 0.
+keys: R/S                      => AMTAX= 0.
+keys: R/S                      => 0.

@@ -1,0 +1,122 @@
+; model: 41cx
+; title: AMINTX Alternative Minimum Tax and Minimum Tax
+; source: HP-41 Users' Library Solutions: 1980 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1980-en.pdf
+
+; AMINTX - Alternative Minimum Tax and Minimum Tax, book pages 56-62 (PDF pages 60-66); listing on book pages 61-62.
+01 LBL "AMINTX"
+02 CF 12
+03 SF 21
+04 ADV
+05 "ALT MIN TAX"
+06 0
+07 STO 01
+08 AVIEW
+09 ADV
+10 RCL 06
+11 "AGI"
+12 XEQ "Y"
+13 RCL 21
+14 "DEDS"
+15 XEQ "Y"
+16 RCL 40
+17 "0 BRKT"
+18 XEQ "Y"
+19 +
+20 RCL 09
+21 1 E3
+22 *
+23 "EXEMPS"
+24 XEQ "Y"
+25 +
+26 -
+27 X<0?
+28 CLX
+29 XEQ "AM1"
+30 RCL 48
+31 "CAP GN DED"
+32 XEQ "Y"
+33 +
+34 STO 49
+35 +
+36 "ALT MIN TI"
+37 XEQ "Y"
+38 2 E4
+39 "JT/SEP? KEY 1/2"
+40 PROMPT
+41 /
+42 STO 00
+43 -
+44 STO 07
+45 X<=0?
+46 GTO 01
+47 10
+48 %
+49 STO 01
+50 RCL 00
+51 ST+ X
+52 STO 00
+53 ST- 07
+54 RCL 07
+55 X<0?
+56 GTO 01
+57 10
+58 %
+59 ST+ 01
+60 RCL 00
+61 ST- 07
+62 RCL 07
+63 X<0?
+64 GTO 01
+65 5
+66 %
+67 ST+ 01
+68 LBL 01
+69 RCL 01
+70 "TOT TAX"
+71 XEQ "Y"
+72 RCL 03
+73 -
+74 X<0?
+75 GTO 02
+76 STO 01
+77 22
+78 STO 07
+79 "TOT TAX PREF?"
+80 PROMPT
+81 RCL 49
+82 -
+83 X<0?
+84 CLX
+85 RCL 03
+86 2
+87 /
+88 RCL 00
+89 4
+90 /
+91 X>Y?
+92 X<>Y
+93 RDN
+94 -
+95 X<0?
+96 CLX
+97 15
+98 %
+99 STO 00
+100 "MIN TAX"
+101 XEQ "Y"
+102 CHS
+103 RCL 01
+104 +
+105 X>0?
+106 GTO 03
+107 LBL 02
+108 CLX
+109 LBL 03
+110 "ALT MIN TAX"
+111 XEQ "Y"
+112 "F4"
+113 FS?C 06
+114 GTO "?"
+115 STOP
+116 END

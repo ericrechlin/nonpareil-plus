@@ -1,0 +1,21 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Test Statistics, book page 56 (PDF page 62), example
+raw: 10 Bartletts Chi-Square Statistic.txt
+keys: USER
+xeq: SIZE
+keys: 009
+xeq: BAR                       => F1?
+keys: 10 R/S                   => S1 SQ?
+keys: 5.5 R/S                   => F2?
+keys: 20 R/S                   => S2 SQ?
+keys: 5.1 R/S                   => F3?
+keys: 17 R/S                   => S3 SQ?
+keys: 5.2 R/S                   => F4?
+keys: 18 R/S                   => S4 SQ?
+keys: 4.7 R/S                   => F5?
+keys: 8 R/S                   => S5 SQ?
+keys: 4.8 R/S                   => F6?
+keys: 15 R/S                   => S6 SQ?
+keys: 4.3 R/S                   => F7?
+keys: E                        => CHI SQ=0.25
+keys: R/S                      => dF=5.00

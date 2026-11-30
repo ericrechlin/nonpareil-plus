@@ -1,0 +1,123 @@
+; model: 41cx
+; title: Trip Computer Calibration CAL
+; source: HP-41 Users' Library Solutions: Time Module Solutions I
+; source: https://literature.hpcalc.org/community/hp41-ul-time-en.pdf
+
+; Program 4, "CAL" (book pages 43-44, PDF 47-48). The tape wraps text after 12 columns; wrapped halves are joined.
+01 LBL "CAL"
+02 CF 03
+03 CF 04
+04 SF 09
+05 ΣREG 00
+06 CLΣ
+07 ΣREG 05
+08 CLΣ
+09 CLX
+10 "TACH RPM?"
+11 PROMPT
+12 X=0?
+13 GTO 00
+14 STO 16
+15 "GEAR? 3/4/5"
+16 PROMPT
+17 SF IND X
+18 26
+19 +
+20 X<> 16
+21 STO IND 16
+22 GTO 01
+23 LBL 00
+24 CF 09
+25 CF 22
+26 "SPEED?"
+27 PROMPT
+28 FC?C 22
+29 GTO "CAL"
+30 LBL 01
+31 RCLSW
+32 TIME
+33 STO 20
+34 X<>Y
+35 STO 19
+36 STOPSW
+37 CLX
+38 SETSW
+39 SW
+40 CLD
+41 ALMNOW
+42 RUNSW
+43 TIME
+44 RCL 20
+45 HMS-
+46 RCL 19
+47 HMS+
+48 56 E-6
+49 HMS-
+50 SETSW
+51 10
+52 STO 20
+53 9
+54 STO 19
+55 CLX
+56 STO 14
+57 STO 15
+58 LBL 02
+59 RCL IND 20
+60 RCL IND 19
+61 HMS-
+62 X<=0?
+63 GTO 03
+64 RCL 15
+65 HMS+
+66 STO 15
+67 ISG 14
+68 LBL 03
+69 DSE 20
+70 DSE 19
+71 GTO 02
+72 RCL 01
+73 RCL 00
+74 HMS-
+75 RCL 15
+76 HMS+
+77 HR
+78 RCL 14
+79 1
+80 +
+81 /
+82 .01
+83 HR
+84 X<>Y
+85 /
+86 STO 28
+87 "S/COREX="
+88 FIX 2
+89 ARCL X
+90 "⊢X"
+91 AVIEW
+92 FC?C 09
+93 RTN
+94 FC? 55
+95 STOP
+96 60
+97 *
+98 RCL IND 16
+99 1 E3
+100 /
+101 /
+102 "1K RPM, "
+103 FIX 0
+104 RCL 16
+105 26
+106 -
+107 ARCL X
+108 "⊢="
+109 FIX 1
+110 CF IND X
+111 ARCL Y
+112 X<>Y
+113 .1
+114 %
+115 STO IND 16
+116 AVIEW
+117 .END.

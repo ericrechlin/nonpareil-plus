@@ -1,0 +1,11 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Test Statistics, book page 35 (PDF page 41), roulette example
+raw: 07 The Run Test for Randomness.txt
+xeq: SIZE
+keys: 009
+xeq: RUNTEST                   => NO. OF RUNS ?
+keys: 9 R/S                    => NO. OF TYPE1?
+keys: 14 R/S                   => NO. OF TYPE2?
+keys: 11 R/S                   => MU=13.32
+keys: R/S                      => SIGMA=2.41
+keys: R/S                      => Z=-1.79

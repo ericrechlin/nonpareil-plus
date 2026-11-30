@@ -1,0 +1,114 @@
+PROG
+100
+001: 35
+002: 41
+003: 31
+004: 43
+005: 84
+006: 23
+007: 11
+008: 35
+009: 83
+010: 33 01
+011: 24
+012: 34 03
+013: 14
+014: 81
+015: 24
+016: 23
+017: 12
+018: 35
+019: 83
+020: 33 02
+021: 24
+022: 34 03
+023: 34 01
+024: 81
+025: 35
+026: 02
+027: 71
+028: 01
+029: 51
+030: 32
+031: 05
+032: 24
+033: 23
+034: 13
+035: 35
+036: 83
+037: 33 03
+038: 24
+039: 34 01
+040: 14
+041: 71
+042: 24
+043: 23
+044: 14
+045: 01
+046: 34 02
+047: 31
+048: 05
+049: 61
+050: 35
+051: 02
+052: 81
+053: 24
+054: 23
+055: 15
+056: 01
+057: 33 08
+058: 84
+059: 34 01
+060: 34 02
+061: 35
+062: 02
+063: 71
+064: 09
+065: 00
+066: 81
+067: 35
+068: 42
+069: 31
+070: 04
+071: 35 00
+072: 51
+073: 35
+074: 02
+075: 33 08
+076: 02
+077: 71
+078: 61
+079: 35 00
+080: 02
+081: 71
+082: 35 07
+083: 81
+084: 31
+085: 09
+086: 81
+087: 35
+088: 41
+089: 84
+090: 09
+091: 00
+092: 34 02
+093: 35 22
+094: 35 01
+095: 35 07
+096: 31
+097: 04
+098: 34 01
+099: 71
+100: 84
+CARD
+6
+Title: 1-26A - Controlled Rectifier Circuits
+A: &nbsp;<br>E<sub>P</sub>
+B: &nbsp;<br>&alpha;
+C: &nbsp;<br>V<sub>AVE</sub>
+D: &nbsp;<br>&nbsp;
+E: &nbsp;<br>CALC
+HELP
+1
+This program computes Vave, Vrms, and Vp-p as functions of Ep and α for the circuits shown (see HP documentation.) It also computes Ep (or α) given α and Vave (or Ep and Vave). The equations assume negligible voltage drops in the SCR's (or thyratrons) and in the other rectifiers. They also assume zero internal resistance in the chokes and zero equivalent series impedance in the power sources and transformers.
+END

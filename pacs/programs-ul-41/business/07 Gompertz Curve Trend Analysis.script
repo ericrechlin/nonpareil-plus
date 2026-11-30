@@ -1,0 +1,24 @@
+model: 41cv
+raw: 07 Gompertz Curve Trend Analysis.txt
+source: HP-41 Users' Library Solutions, Business Stat/Marketing/Sales, Gompertz Curve Trend Analysis, page 49 (PDF page 53), example (X-Presso Company)
+xeq: SIZE
+keys: 007
+keys: USER
+xeq: GOMP                      => 0.0000
+# One entry per line: keys typed while the program is still running are lost.
+keys: 18 A
+keys: 41 A
+keys: 49 A                  => 3.0000
+keys: 151 B
+keys: 188 B
+keys: 260 B                  => 6.0000
+keys: 282 C
+keys: 322 C
+keys: 340 C                  => 9.0000
+keys: D                        => a=0.0042
+keys: R/S                      => b=0.6456
+keys: R/S                      => c=373.9220
+keys: 10 E                     => Y.=349.0896
+keys: 12 E                     => Y.=363.3649
+keys: 100 E                    => Y.=373.9220
+keys: 5 E                      => Y.=202.5965

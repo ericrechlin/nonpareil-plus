@@ -1,0 +1,17 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Fluid Dynamics and Hydraulics, book page 27 (PDF page 31), water deck gun example
+raw: 04 Forces at Bends and Fittings.txt
+xeq: FIX
+keys: 1
+xeq: SIZE
+keys: 002
+xeq: FORCE                     => W ?
+keys: 62.4 R/S                 => Q ?
+keys: 2 R/S                    => V,X1 ?
+keys: 0 R/S                    => V,X2 ?
+keys: 108.25 R/S               => V,Y1 ?
+keys: 10 R/S                   => V,Y2 ?
+keys: 62.5 R/S                 => F,X=419.9?0.0
+keys: R/S                      => F,Y=203.6?90.0
+keys: R/S                      => F=466.7?25.9
+keys: R/S                      => R=466.7?-154.1

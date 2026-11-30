@@ -1,0 +1,33 @@
+model: 41cx
+raw: 12 ITCJOB Investment Tax Credit and Jobs Credit.txt
+source: HP-41 Users' Library Solutions, Taxes (1980), ITCJOB example (book page 67, PDF page 71)
+# KNOWN DIFFERENCE: the book prints L2<c>=200.00 after keying 250 for the first-year wages; the 41 shows 250.00, which is the
+# 250 on line 2 of Form 5884 (the 200 belongs to line 7, the second-year wages). A printed example error, not a listing error.
+# The book prints "L3=300", "1 YR. WAGES?" and "ITC+JOBS=300.00"; the listing's own labels and the FIX 2 format
+# make the 41 show L3=300.00, 1 YR. WAGES ? and ITC+JOBS CR=300.00.
+xeq: SIZE
+keys: 002
+xeq: FIX
+keys: 2
+xeq: ITCJOB                    => ITC? KEY I
+keys: I                        => INV CR
+keys: R/S                      => COST?
+keys: 1250 R/S                 => USEFUL LIFE?
+keys: 4 R/S                    => MORE? KEY c
+keys: shift C                  => COST?
+keys: 1250 R/S                 => USEFUL LIFE?
+keys: 5 R/S                    => MORE? KEY c
+keys: R/S                      => INV CR=125.00
+keys: R/S                      => BS CR? KEY J
+keys: J                        => JOBS CR
+keys: R/S                      => 1 YR. WAGES ?
+keys: 250 R/S                  => L2<c>=250.00
+keys: R/S                      => CUR YR FUTA?
+keys: 1000 R/S                 => L3=300.00
+keys: R/S                      => L4=250.00
+keys: R/S                      => L5=125.00
+keys: R/S                      => 2 YR. WAGES ?
+keys: 200 R/S                  => L7<c>=200.00
+keys: R/S                      => L8=50.00
+keys: R/S                      => OBS CR=175.00
+keys: R/S                      => OBS CR=300.00

@@ -1,0 +1,42 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: 1979 Taxes, book page 42 (PDF page 46), examples 1 and 2 and the rows of the example table
+raw: 07 Estates Trusts Death Credit Gift Tax.txt
+xeq: SIZE
+keys: 005
+xeq: ESTATE                    => 1979 TI ?
+keys: 1000 R/S                => TAX=$140.00
+keys: R/S                      => TAX=14.00%
+xeq: ESTATE                    => 1979 TI ?
+keys: 10000 R/S                => TAX=$2,084.50
+keys: R/S                      => TAX=28.00%
+xeq: ESTATE                    => 1979 TI ?
+keys: 30000 R/S                => TAX=$10,757.00
+keys: R/S                      => TAX=54.00%
+xeq: ESTATE                    => 1979 TI ?
+keys: 106100 R/S                => TAX=$58,822.00
+keys: R/S                      => TAX=70.00%
+# The prompt lines show only the last 12 characters of the 16-18 character text.
+xeq: CREDIT                    => ATE ?
+keys: 30000 R/S                => CREDIT=$0.00
+keys: R/S                      => TAX=0.00%
+xeq: CREDIT                    => ATE ?
+keys: 1000000 R/S                => DIT=$36,560.00
+keys: R/S                      => TAX=5.60%
+xeq: CREDIT                    => ATE ?
+keys: 5000000 R/S                => IT=$398,320.00
+keys: R/S                      => TAX=11.20%
+xeq: CREDIT                    => ATE ?
+keys: 10040100 R/S                => T=$1,082,816.00
+keys: R/S                      => TAX=16.00%
+xeq: GIFT                      => TTA ?
+keys: 7654.32 R/S                => TAX=$1,377.78
+keys: R/S                      => TAX=18.00%
+xeq: GIFT                      => TTA ?
+keys: 76543.21 R/S                => TAX=$17,301.23
+keys: R/S                      => TAX=26.00%
+xeq: GIFT                      => TTA ?
+keys: 765432.10 R/S                => AX=$254,318.52
+keys: R/S                      => TAX=39.00%
+xeq: GIFT                      => TTA ?
+keys: 7654321 R/S                => X=$4,408,824.70
+keys: R/S                      => TAX=70.00%

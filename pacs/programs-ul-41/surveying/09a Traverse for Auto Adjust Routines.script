@@ -1,0 +1,45 @@
+model: 41cx
+module: CARD-RDR.MOD
+source: HP-41 Users' Library Solutions: Surveying, book pages 77-78 (PDF pages 83-84), example
+raw: 09a Traverse for Auto Adjust Routines.txt
+# The data-card writes (WDTAX) cannot be fed in a script; the example is run to the first card prompt.
+# Courses 2-5 are keyed from the sketch (book page 77): the book prints values only for course 1 and 6.
+keys: USER
+xeq: SIZE
+keys: 026
+xeq: TRVAA                     => BEG N? BEG E
+keys: 100 ENTER 200 A          => N1=100.0000
+keys: R/S                      => E1=200.0000
+keys: R/S                      => COURSE 1
+keys: 22.1347 ENTER 4 B        => AZ=337.4613
+keys: R/S                      => HD OR SD ? ?
+keys: 152.06 D                 => HD=152.0600
+keys: R/S                      => N2=240.7581
+keys: R/S                      => E2=142.4725
+keys: R/S                      => NEXT COURSE?
+keys: 85.3016 ENTER 2 B
+keys: R/S
+keys: 238.95 D
+keys: R/S
+keys: R/S
+keys: R/S
+keys: 78.4247 C
+keys: R/S
+keys: 193.56 ENTER 91.14 I
+keys: R/S
+keys: R/S
+keys: R/S
+keys: 31.16 ENTER 3 B
+keys: R/S
+keys: 163.47 D
+keys: R/S
+keys: R/S
+keys: R/S
+keys: 265.575 C                => AZ=265.5750
+keys: R/S                      => HD OR SD ? ?
+keys: 286.2 D                  => HD=286.2000
+keys: R/S                      => N6=100.0320
+keys: R/S                      => E6=200.1251
+keys: R/S                      => NEXT COURSE?
+keys: 100 ENTER 200 E          => AT ERR=0.0320
+keys: R/S                      => EP ERR=0.1251

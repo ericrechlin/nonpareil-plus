@@ -1,0 +1,11 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Home Construction Estimating, book page 12 (PDF page 18), example
+raw: 03 Framing Board Feet.txt
+xeq: SIZE
+keys: 005
+xeq: FRAM                      => L1 ?
+keys: 47 R/S                   => L2 ?
+keys: 63 R/S                   => WIDTH ?
+keys: 30 R/S                   => INTERIOR ?
+# KNOWN DIFFERENCE (display only): the book prints 9289 B.F.; the 41 shows the digit separator and FIX 0 point.
+keys: 200 R/S                  => 9,289. B.F.

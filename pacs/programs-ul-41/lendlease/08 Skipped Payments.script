@@ -1,0 +1,14 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Lending and Leasing, book pages 54-55 (PDF pages 60-61), bulldozer example
+raw: 08 Skipped Payments.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 008
+xeq: SKIP                      => NO. PER./YR. ?
+keys: 12 R/S                   => NO. YRS. ?
+keys: 5 R/S                    => INT ?
+keys: 8.75 R/S                 => PV ?
+keys: 100000 R/S               => LAST PMT NO.?
+keys: 3 R/S                    => TS SKIPPED ?
+keys: 3 R/S                    => E. PMT=2,761.44

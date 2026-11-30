@@ -1,0 +1,158 @@
+{
+  "scope": "Runtime metadata only; original full provenance retained here and in per-program source evidence. No program bytes changed.",
+  "fields": [
+    {
+      "manifest": "pacs/cards-hp65-ee1/manifest.xml",
+      "id": "EE1-18A-corrected",
+      "manifest_sha256_before": "6df8bc434ea676e915594682ad3bf370da442ab975e6209cc348efa57f9fd5e6",
+      "previous": "Manual-corrected alternative to ../cards-hp65-ee1/EE118A.prog; printed EE1 p128 restores 25.59 at steps67–71 in place of archived .0256. Original bytes preserved. Original coil-Q negative control and exact correction: ../verification-hp65-ee1/evidence.json; ../verification-hp65-ee1/EE1-18A.examples.",
+      "replacement": "Manual-corrected EE1 p128, steps67-71: 25.59 replaces .0256. Original EE1-18A.prog preserved in cards-hp65-ee1. Correction and failure control: ../verification-hp65-ee1/evidence.json.",
+      "old_bytes": 307,
+      "new_bytes": 188
+    },
+    {
+      "manifest": "pacs/cards-hp65-math2/manifest.xml",
+      "id": "Math2-04A",
+      "manifest_sha256_before": "e98333f62c468ce4445b7b6f63833fbbcd3cae5e67308acea5a771f7e48aa2bb",
+      "previous": "Primary HP65 Math Pac 2 p73 listing independently transcribed and keyed through ROM; virtual card write/fresh reload verifies published examples on pp[13]. Full transcription and hashes: ../verification-hp65-math2/evidence.json. Serializer omits 42 trailing NOPs.",
+      "replacement": "HP65 Math2 p73: independently transcribed, ROM-keyed/written, fresh-reload examples verified. Full source, NOP counts and hashes: ../verification-hp65-math2/evidence.json.",
+      "old_bytes": 263,
+      "new_bytes": 171
+    },
+    {
+      "manifest": "pacs/cards-hp65-math2/manifest.xml",
+      "id": "Math2-05A",
+      "manifest_sha256_before": "e98333f62c468ce4445b7b6f63833fbbcd3cae5e67308acea5a771f7e48aa2bb",
+      "previous": "Primary HP65 Math Pac 2 p74 listing independently transcribed and keyed through ROM; virtual card write/fresh reload verifies published examples on pp[15]. Full transcription and hashes: ../verification-hp65-math2/evidence.json. Serializer omits 10 trailing NOPs.",
+      "replacement": "HP65 Math2 p74: independently transcribed, ROM-keyed/written, fresh-reload examples verified. Full source, NOP counts and hashes: ../verification-hp65-math2/evidence.json.",
+      "old_bytes": 263,
+      "new_bytes": 171
+    },
+    {
+      "manifest": "pacs/cards-hp65-math2/manifest.xml",
+      "id": "Math2-06A",
+      "manifest_sha256_before": "e98333f62c468ce4445b7b6f63833fbbcd3cae5e67308acea5a771f7e48aa2bb",
+      "previous": "Primary HP65 Math Pac 2 p75 listing independently transcribed and keyed through ROM; virtual card write/fresh reload verifies published examples on pp[17]. Full transcription and hashes: ../verification-hp65-math2/evidence.json. Serializer omits 47 trailing NOPs.",
+      "replacement": "HP65 Math2 p75: independently transcribed, ROM-keyed/written, fresh-reload examples verified. Full source, NOP counts and hashes: ../verification-hp65-math2/evidence.json.",
+      "old_bytes": 263,
+      "new_bytes": 171
+    },
+    {
+      "manifest": "pacs/cards-hp65-math2/manifest.xml",
+      "id": "Math2-07A",
+      "manifest_sha256_before": "e98333f62c468ce4445b7b6f63833fbbcd3cae5e67308acea5a771f7e48aa2bb",
+      "previous": "Primary HP65 Math Pac 2 p76 listing independently transcribed and keyed through ROM; virtual card write/fresh reload verifies published examples on pp[19]. Full transcription and hashes: ../verification-hp65-math2/evidence.json. Serializer omits 40 trailing NOPs.",
+      "replacement": "HP65 Math2 p76: independently transcribed, ROM-keyed/written, fresh-reload examples verified. Full source, NOP counts and hashes: ../verification-hp65-math2/evidence.json.",
+      "old_bytes": 263,
+      "new_bytes": 171
+    },
+    {
+      "manifest": "pacs/cards-hp65-math2/manifest.xml",
+      "id": "Math2-08A",
+      "manifest_sha256_before": "e98333f62c468ce4445b7b6f63833fbbcd3cae5e67308acea5a771f7e48aa2bb",
+      "previous": "Primary HP65 Math Pac 2 p77 listing independently transcribed and keyed through ROM; virtual card write/fresh reload verifies published examples on pp[21]. Full transcription and hashes: ../verification-hp65-math2/evidence.json. Serializer omits 15 trailing NOPs.",
+      "replacement": "HP65 Math2 p77: independently transcribed, ROM-keyed/written, fresh-reload examples verified. Full source, NOP counts and hashes: ../verification-hp65-math2/evidence.json.",
+      "old_bytes": 263,
+      "new_bytes": 171
+    },
+    {
+      "manifest": "pacs/cards-hp65-math2/manifest.xml",
+      "id": "Math2-09A",
+      "manifest_sha256_before": "e98333f62c468ce4445b7b6f63833fbbcd3cae5e67308acea5a771f7e48aa2bb",
+      "previous": "Primary HP65 Math Pac 2 p78 listing independently transcribed and keyed through ROM; virtual card write/fresh reload verifies published examples on pp[23]. Full transcription and hashes: ../verification-hp65-math2/evidence.json. Serializer omits 17 trailing NOPs.",
+      "replacement": "HP65 Math2 p78: independently transcribed, ROM-keyed/written, fresh-reload examples verified. Full source, NOP counts and hashes: ../verification-hp65-math2/evidence.json.",
+      "old_bytes": 263,
+      "new_bytes": 171
+    },
+    {
+      "manifest": "pacs/cards-hp65-math2/manifest.xml",
+      "id": "Math2-10A",
+      "manifest_sha256_before": "e98333f62c468ce4445b7b6f63833fbbcd3cae5e67308acea5a771f7e48aa2bb",
+      "previous": "Primary HP65 Math Pac 2 p79 listing independently transcribed and keyed through ROM; virtual card write/fresh reload verifies published examples on pp[25]. Full transcription and hashes: ../verification-hp65-math2/evidence.json. Serializer omits 20 trailing NOPs.",
+      "replacement": "HP65 Math2 p79: independently transcribed, ROM-keyed/written, fresh-reload examples verified. Full source, NOP counts and hashes: ../verification-hp65-math2/evidence.json.",
+      "old_bytes": 263,
+      "new_bytes": 171
+    },
+    {
+      "manifest": "pacs/cards-hp65-math2/manifest.xml",
+      "id": "Math2-11A",
+      "manifest_sha256_before": "e98333f62c468ce4445b7b6f63833fbbcd3cae5e67308acea5a771f7e48aa2bb",
+      "previous": "Primary HP65 Math Pac 2 p80 listing independently transcribed and keyed through ROM; virtual card write/fresh reload verifies published examples on pp[27]. Full transcription and hashes: ../verification-hp65-math2/evidence.json. Serializer omits 16 trailing NOPs.",
+      "replacement": "HP65 Math2 p80: independently transcribed, ROM-keyed/written, fresh-reload examples verified. Full source, NOP counts and hashes: ../verification-hp65-math2/evidence.json.",
+      "old_bytes": 263,
+      "new_bytes": 171
+    },
+    {
+      "manifest": "pacs/cards-hp65-math2/manifest.xml",
+      "id": "Math2-12A",
+      "manifest_sha256_before": "e98333f62c468ce4445b7b6f63833fbbcd3cae5e67308acea5a771f7e48aa2bb",
+      "previous": "Primary HP65 Math Pac 2 p81 listing independently transcribed and keyed through ROM; virtual card write/fresh reload verifies published examples on pp[29]. Full transcription and hashes: ../verification-hp65-math2/evidence.json. Serializer omits 0 trailing NOPs.",
+      "replacement": "HP65 Math2 p81: independently transcribed, ROM-keyed/written, fresh-reload examples verified. Full source, NOP counts and hashes: ../verification-hp65-math2/evidence.json.",
+      "old_bytes": 262,
+      "new_bytes": 171
+    },
+    {
+      "manifest": "pacs/cards-hp65-math2/manifest.xml",
+      "id": "Math2-13A",
+      "manifest_sha256_before": "e98333f62c468ce4445b7b6f63833fbbcd3cae5e67308acea5a771f7e48aa2bb",
+      "previous": "Primary HP65 Math Pac 2 p82 listing independently transcribed and keyed through ROM; virtual card write/fresh reload verifies published examples on pp[31]. Full transcription and hashes: ../verification-hp65-math2/evidence.json. Serializer omits 1 trailing NOPs.",
+      "replacement": "HP65 Math2 p82: independently transcribed, ROM-keyed/written, fresh-reload examples verified. Full source, NOP counts and hashes: ../verification-hp65-math2/evidence.json.",
+      "old_bytes": 262,
+      "new_bytes": 171
+    },
+    {
+      "manifest": "pacs/cards-hp65-math2/manifest.xml",
+      "id": "Math2-14A",
+      "manifest_sha256_before": "e98333f62c468ce4445b7b6f63833fbbcd3cae5e67308acea5a771f7e48aa2bb",
+      "previous": "Primary HP65 Math Pac 2 p83 listing independently transcribed and keyed through ROM; virtual card write/fresh reload verifies published examples on pp[33]. Full transcription and hashes: ../verification-hp65-math2/evidence.json. Serializer omits 28 trailing NOPs.",
+      "replacement": "HP65 Math2 p83: independently transcribed, ROM-keyed/written, fresh-reload examples verified. Full source, NOP counts and hashes: ../verification-hp65-math2/evidence.json.",
+      "old_bytes": 263,
+      "new_bytes": 171
+    },
+    {
+      "manifest": "pacs/cards-hp65-math2/manifest.xml",
+      "id": "Math2-15A",
+      "manifest_sha256_before": "e98333f62c468ce4445b7b6f63833fbbcd3cae5e67308acea5a771f7e48aa2bb",
+      "previous": "Primary HP65 Math Pac 2 p84 listing independently transcribed and keyed through ROM; virtual card write/fresh reload verifies published examples on pp[35]. Full transcription and hashes: ../verification-hp65-math2/evidence.json. Serializer omits 53 trailing NOPs.",
+      "replacement": "HP65 Math2 p84: independently transcribed, ROM-keyed/written, fresh-reload examples verified. Full source, NOP counts and hashes: ../verification-hp65-math2/evidence.json.",
+      "old_bytes": 263,
+      "new_bytes": 171
+    },
+    {
+      "manifest": "pacs/cards-hp65-math2/manifest.xml",
+      "id": "Math2-16A1",
+      "manifest_sha256_before": "e98333f62c468ce4445b7b6f63833fbbcd3cae5e67308acea5a771f7e48aa2bb",
+      "previous": "Primary HP65 Math Pac 2 p85 listing independently transcribed and keyed through ROM; virtual card write/fresh reload verifies both published p37 examples using cards 1 and 2 in sequence. Full transcription and hashes: ../verification-hp65-math2/evidence.json. Serializer omits 3 trailing NOPs.",
+      "replacement": "HP65 Math2 p85: independently transcribed, ROM-keyed/written, fresh-reload examples verified. Full source, NOP counts and hashes: ../verification-hp65-math2/evidence.json.",
+      "old_bytes": 293,
+      "new_bytes": 171
+    },
+    {
+      "manifest": "pacs/cards-hp65-math2/manifest.xml",
+      "id": "Math2-16A2",
+      "manifest_sha256_before": "e98333f62c468ce4445b7b6f63833fbbcd3cae5e67308acea5a771f7e48aa2bb",
+      "previous": "Primary HP65 Math Pac 2 p86 listing independently transcribed and keyed through ROM; virtual card write/fresh reload verifies both published p37 examples using cards 1 and 2 in sequence. Full transcription and hashes: ../verification-hp65-math2/evidence.json. Serializer omits 2 trailing NOPs.",
+      "replacement": "HP65 Math2 p86: independently transcribed, ROM-keyed/written, fresh-reload examples verified. Full source, NOP counts and hashes: ../verification-hp65-math2/evidence.json.",
+      "old_bytes": 293,
+      "new_bytes": 171
+    },
+    {
+      "manifest": "pacs/cards-hp65-math2/manifest.xml",
+      "id": "Math2-17A",
+      "manifest_sha256_before": "e98333f62c468ce4445b7b6f63833fbbcd3cae5e67308acea5a771f7e48aa2bb",
+      "previous": "Primary HP65 Math Pac 2 p87 listing independently transcribed and keyed through ROM; virtual card write/fresh reload verifies published examples on pp[39]. Full transcription and hashes: ../verification-hp65-math2/evidence.json. Serializer omits 4 trailing NOPs.",
+      "replacement": "HP65 Math2 p87: independently transcribed, ROM-keyed/written, fresh-reload examples verified. Full source, NOP counts and hashes: ../verification-hp65-math2/evidence.json.",
+      "old_bytes": 262,
+      "new_bytes": 171
+    },
+    {
+      "manifest": "pacs/cards-hp65-math2/manifest.xml",
+      "id": "Math2-18A",
+      "manifest_sha256_before": "e98333f62c468ce4445b7b6f63833fbbcd3cae5e67308acea5a771f7e48aa2bb",
+      "previous": "Primary HP65 Math Pac 2 p88 listing independently transcribed and keyed through ROM; virtual card write/fresh reload verifies published examples on pp[41]. Full transcription and hashes: ../verification-hp65-math2/evidence.json. Serializer omits 43 trailing NOPs.",
+      "replacement": "HP65 Math2 p88: independently transcribed, ROM-keyed/written, fresh-reload examples verified. Full source, NOP counts and hashes: ../verification-hp65-math2/evidence.json.",
+      "old_bytes": 263,
+      "new_bytes": 171
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+; model: 41cv
+; title: Convert Frequency Response Open Loop Closed Loop
+; source: HP-41 Users' Library Solutions: Control Systems
+; source: https://literature.hpcalc.org/community/hp41-ul-control-en.pdf
+
+01 LBL "O-C"
+02 SF 03
+03 0
+04 STO 06
+05 LBL 05
+06 "\x0DC/R?"
+07 FS? 03
+08 "\x0DG?"
+09 PROMPT
+10 STO 04
+11 RCL 06
+12 -
+13 1
+14 "C/R?"
+15 FS? 03
+16 "G?"
+17 PROMPT
+18 GTO C
+19 LBL "C-O"
+20 CF 03
+21 180
+22 STO 06
+23 GTO 05
+24 LBL C
+25 X<>Y
+26 RDN
+27 STO 05
+28 P-R
+29 1
+30 +
+31 R-P
+32 RCL 05
+33 X<>Y
+34 /
+35 STO 01
+36 X<>Y
+37 CHS
+38 RCL 04
+39 +
+40 STO 02
+41 X<>Y
+42 "G="
+43 FS? 03
+44 "C/R="
+45 XEQ d
+46 RCL 02
+47 "\x0DG="
+48 FS? 03
+49 "\x0DC/R="
+50 XEQ d
+51 FS? 03
+52 GTO "O-C"
+53 GTO "C-O"
+54 LBL d
+55 FIX 2
+56 ARCL X
+57 AVIEW
+58 STOP
+59 RTN
+60 .END.

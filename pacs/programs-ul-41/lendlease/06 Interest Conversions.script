@@ -1,0 +1,28 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Lending and Leasing, book pages 38-39 (PDF pages 44-45), examples 1-4
+raw: 06 Interest Conversions.txt
+xeq: FIX
+keys: 2
+keys: USER
+xeq: SIZE
+keys: 007
+xeq: CONV
+keys: A                        => <360/365> ?
+keys: 365 R/S                  => NO. DAYS ?
+keys: 90 R/S                   => INT RATE ?
+keys: 8 R/S                    => BEG. AMT ?
+keys: 30000 R/S                => ACC. INT ?
+keys: R/S                      => INT=591.78
+keys: +                        => 30,591.78
+# Example 2
+keys: B                        => NO. PER. ?
+keys: 4 R/S                    => NOM ?
+keys: R/S                      => EFF ?
+keys: 13 R/S                   => NOM=12.41
+# Example 3
+keys: C                        => NOM ?
+keys: 5 R/S                    => EFF ?
+keys: R/S                      => C.EFF=5.13
+# Example 4
+keys: D                        => NOM ?
+keys: 5 R/S                    => C.EFF=5.20

@@ -1,0 +1,68 @@
+; model: 41cx
+; title: Parallel-Counter Flow Subroutine
+; source: HP-41 Users' Library Solutions: Heating, Ventilating & Air Conditioning
+; source: https://literature.hpcalc.org/community/hp41-ul-hvac-en.pdf
+
+; HP-41 Users' Library Solutions: HVAC, program 8, parallel-counter flow subroutine (book page 62, PDF 66)
+; No END is printed; the compiler adds one.
+01 LBL "ACON"
+02 XEQ 12
+03 2
+04 *
+05 RCL 12
+06 2
+07 RCL 10
+08 /
+09 +
+10 RCL 08
+11 -
+12 /
+13 CHS
+14 1
+15 +
+16 LN
+17 RCL 12
+18 /
+19 CHS
+20 RCL 07
+21 /
+22 LASTX
+23 X↑2
+24 *
+25 RTN
+26 LBL "ECON"
+27 XEQ 12
+28 RCL 11
+29 RCL 07
+30 /
+31 RCL 12
+32 *
+33 CHS
+34 E↑X
+35 1
+36 X<>Y
+37 +
+38 1
+39 LASTX
+40 -
+41 /
+42 RCL 12
+43 *
+44 RCL 08
+45 +
+46 2
+47 X<>Y
+48 /
+49 RTN
+50 LBL 12
+51 RCL 09
+52 1
+53 +
+54 STO 08
+55 RCL 09
+56 X↑2
+57 1
+58 +
+59 SQRT
+60 STO 12
+61 RTN

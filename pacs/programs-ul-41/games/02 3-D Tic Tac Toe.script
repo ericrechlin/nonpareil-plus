@@ -1,0 +1,35 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Games, book page 9 (PDF page 13), example
+# The machine takes a while to choose a move: wait, then check the steady display.
+# KNOWN DIFFERENCE (book layout): the book prints the replies to 214 and 424 as 434 and 114
+# and then a further "MY MOVE: 434" row before "334, I WIN". The calculator answers 214 with
+# 114 and 424 with 434, then 111 wins at 334. All eight human moves and all eight machine moves
+# agree with the book's final boards (the book's display column is out of order).
+raw: 02 3-D Tic Tac Toe.txt
+xeq: SIZE
+keys: 026
+keys: XEQ ALPHA shift 3 D T T T ALPHA => READY
+keys: 242 R/S
+wait: 60
+keys: => MY MOVE: 322
+keys: 414 R/S
+wait: 60
+keys: => MY MOVE: 134
+keys: 123 R/S
+wait: 60
+keys: => MY MOVE: 234
+keys: 441 R/S
+wait: 60
+keys: => MY MOVE: 423
+keys: 141 R/S
+wait: 60
+keys: => MY MOVE: 232
+keys: 214 R/S
+wait: 60
+keys: => MY MOVE: 114
+keys: 424 R/S
+wait: 60
+keys: => MY MOVE: 434
+keys: 111 R/S
+wait: 60
+keys: => 334, I WIN

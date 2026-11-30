@@ -1,0 +1,74 @@
+; model: 41cv
+; title: Contours
+; source: HP-41 Users' Library Special Collection SC-5: Surveying
+; source: https://literature.hpcalc.org/community/hp41-ul-sc5-survey.pdf
+
+; Book 00886C, page 4 (PDF 63), on a typed program-listing form (not a tape). Printed END.
+001 LBL "CON"
+002 FIX 1
+003 "CON. INT.=?"
+004 PROMPT
+005 STO 00
+006 LBL 00
+007 "DIS.=?"
+008 PROMPT
+009 STO 01
+010 "LOW ELEV.=?"
+011 PROMPT
+012 STO 02
+013 "HIGH ELEV.=?"
+014 PROMPT
+015 STO 03
+016 RCL 02
+017 -
+018 RCL 01
+019 /
+020 STO 04
+021 RCL 02
+022 10
+023 /
+024 INT
+025 10
+026 *
+027 STO 05
+028 LBL 01
+029 RCL 05
+030 RCL 02
+031 X<=Y?
+032 GTO 02
+033 RCL 00
+034 ST+ 05
+035 GTO 01
+036 LBL 02
+037 RCL 05
+038 RCL 03
+039 X<=Y?
+040 GTO 03
+041 RCL 05
+042 RCL 02
+043 -
+044 RCL 04
+045 /
+046 STO 06
+047 RCL 01
+048 X<=Y?
+049 GTO 03
+050 "CON. "   ; LOOK: the form prints CON. and a trailing space is not visible; the book's example display shows "CON. 40.0=15.0"
+051 ARCL 05
+052 "⊢="
+053 ARCL 06
+054 AVIEW
+055 TONE 7
+056 PSE
+057 PSE
+058 PSE
+059 RCL 00
+060 ST+ 05
+061 RCL 03
+062 X>Y?
+063 GTO 02
+064 LBL 03
+065 BEEP
+066 STOP
+067 GTO 00
+068 .END.

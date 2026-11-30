@@ -1,0 +1,77 @@
+model: 41cx
+module: CARD-RDR.MOD
+module: 82143a.mod
+raw: 01b Payroll EMP.txt
+raw: 01a Payroll.txt
+source: HP-41 Users' Library Solutions, Small Business, Payroll, pages 1-3 (PDF pages 7-9), examples 1 and 2
+# The book keeps the employee on a magnetic card, which a script cannot feed. Example 1 (EMP) is keyed as
+# printed up to the card step; its registers then hold the data the card would carry, so WDTA is stopped
+# with R/S and example 2 runs PAYROLL on them (the book loads the card instead).
+# Typing in ALPHA: the program already set ALPHA on (AON), so one ALPHA press switches it off and alpha:
+# switches it on again for the letters (the scripts cannot key a period or digits there, so the first
+# name is "BEN A", not the book's "BEN A.").
+# With the printer module plugged in the 41 sets flag 55, so PAYROLL asks for the period ending date
+# (9.0179, as 9/1/79 in the book) and prints each result line instead of stopping at it; the book's
+# displays are therefore checked on the printout (the tape prints $ as #, and the sigma as z; a # after
+# a space would start a comment, hence "print:#" on the first one). The book's
+# no-printer run (R/S at every result) shows the same values.
+xeq: EMP                       => NO. OF DED. ?
+keys: 5 R/S                    => SET SIZE 20
+xeq: SIZE
+keys: 020
+keys: R/S                      => FIRST NAME ?
+keys: ALPHA
+alpha: BBEN A    # the first letter after the ALPHA toggle is lost by the emulator's key timing, so it is keyed twice
+keys: R/S                      => LAST NAME ?
+alpha: WATERS
+keys: R/S                      => SOC SEC NO ?
+keys: 541800051 R/S            => M OR S?
+keys: ALPHA
+alpha: S
+keys: R/S                      => EXEMPTIONS ?
+keys: 1 R/S                    => WAGE ?
+keys: 6 R/S                    => O. T. FACTOR ?
+keys: 1.5 R/S                  => DED. NAME ?
+keys: ALPHA
+alpha: STOCK
+keys: R/S                      => % ?
+keys: 5 R/S                    => DED. NAME ?
+keys: R/S                      => DED. NAME ?
+keys: ALPHA
+alpha: UW
+keys: R/S                      => $ ?
+keys: 1 R/S                    => RDY 01 OF 02
+keys: R/S
+xeq: PAYROLL                   => PER ENDING
+keys: 9.0179 R/S               => REG HOURS
+keys: 40 R/S                   => O. T. HOURS
+keys: 2 R/S                    => F ?
+# $42.41 is the federal tax and $15 the state tax in the book
+keys: 42.41 R/S                => S ?
+keys: 15 R/S                   => NET=$170.87
+print: % DEDUCTIONS
+print:# DEDUCTIONS
+print: BEN A
+print: WATERS
+print: 541-80-0051
+print: SINGLE
+print: 1 EXEMPT.
+print: PER ENDING 9/1/79
+print: REG HOURS 40.00
+print: #240.00
+print: O. T. HOURS 2.00
+print: #18.00
+print: G=#258.00
+print: F=#42.41
+print: S=#15.00
+print: FICA=#15.82
+print: STOCK=#12.90
+print: UW=#1.00
+print: zDED=#87.13
+print: zG=#258.00
+print: zF=#42.41
+print: zS=#15.00
+print: zFICA=#15.82
+print: zSTOCK=#12.90
+print: zUW=#1.00
+print: NET=#170.87

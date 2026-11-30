@@ -1,0 +1,43 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Structural Design, RIGID, book page 66 (PDF page 72), sample problem (8 in. masonry wall, piers 1, 2 and 3)
+module: 82143a.mod
+# FIX 2 and SIZE 005 as the book's status says (the program is 286 bytes, too long to import on the 41CV). The printer is attached
+# (82143A module), so the results are printed and the program does not stop between them. The book prints DEF=0.67 for pier 2
+# (R=15.02); the calculator prints DEF=0.067, which is 1/15.02: a typographical error in the book. See the book README.
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 005
+raw: 08 RIGID.txt
+xeq: RIGID                     => SELECT P,E?
+keys: N R/S                    => H=
+keys: 6 R/S                    => D=
+keys: 2 R/S                    => T=
+keys: 8 R/S                    => FIXED WALL?
+keys: Y R/S                    => OUTPUT ?R?
+keys: N R/S                    => H=
+keys: 6 R/S                    => D=
+keys: 5 R/S                    => T=
+keys: 8 R/S                    => FIXED WALL?
+keys: Y R/S                    => OUTPUT ?R?
+keys: N R/S                    => H=
+keys: 6 R/S                    => D=
+keys: 4 R/S                    => T=
+keys: 8 R/S                    => FIXED WALL?
+keys: Y R/S                    => OUTPUT ?R?
+keys: Y R/S                    => NEW PRGM?
+keys: N R/S                    => 0.00
+print: (graphics)
+print: H=6.00
+print: D=2.00
+print: T=8.00
+print: DEF=0.450 R=2.22
+print: H=6.00
+print: D=5.00
+print: T=8.00
+print: DEF=0.067 R=15.02
+print: H=6.00
+print: D=4.00
+print: T=8.00
+print: DEF=0.098 R=10.16
+print: zR=27.40

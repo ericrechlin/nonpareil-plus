@@ -1,0 +1,88 @@
+; model: 41cx
+; title: SX Federal Tax Rate Schedule Single
+; source: HP-41 Users' Library Solutions: 1980 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1980-en.pdf
+
+; SX - Federal Tax Rate Schedule X (Single), book pages 36-38 (PDF pages 40-42); listing on book page 38.
+01 LBL "SX"
+02 LBL "R"
+03 FC? 02
+04 STO 02
+05 100
+06 /
+07 STO 00
+08 CLX
+09 1.422123244  ; printed 1.422123 with 244 wrapped to the next tape line
+10 STO 01
+11 CLX
+12 X<> 00
+13 23
+14 XEQ 01
+15 11
+16 XEQ 01
+17 10
+18 XEQ 01
+19 21
+20 XEQ 01
+21 20
+22 XEQ 01
+23 23
+24 XEQ 01
+25 21
+26 XEQ 01
+27 21
+28 XEQ 01
+29 32
+30 XEQ 01
+31 STO 01
+32 CLX
+33 .5556852
+34 X<> 01
+35 53
+36 XEQ 01
+37 53
+38 XEQ 01
+39 53
+40 XEQ 01
+41 74
+42 XEQ 01
+43 138
+44 XEQ 01
+45 265
+46 XEQ 01
+47 265
+48 XEQ 01
+49 GTO 10
+50 LBL 01
+51 -
+52 X<=0?
+53 RTN
+54 10
+55 ST* 01
+56 CLX
+57 RCL 01
+58 FRC
+59 X<> 01
+60 INT
+61 %
+62 ST+ 00
+63 RDN
+64 RTN
+65 LBL 10
+66 X<> 00
+67 100
+68 *
+69 RND
+70 FC?C 07
+71 GTO 06
+72 .5
+73 +
+74 INT
+75 LBL 06
+76 "XTAX="
+77 ARCL X
+78 AVIEW
+79 FS?C 02
+80 RTN
+81 STO 03
+82 END

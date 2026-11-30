@@ -1,0 +1,22 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Test Statistics, book page 17 (PDF page 23), example
+raw: 04 Behrens-Fisher Statistic.txt
+keys: USER
+xeq: SIZE
+keys: 010
+xeq: BEH                       => BEHRENS-FISH.
+keys: 79 Σ+
+keys: 84 Σ+
+keys: 108 Σ+                   => 3.00
+keys: R/S                      => XBAR=90.33
+keys: R/S                      => S2/N=80.11
+keys: 91 Σ+
+keys: 103 Σ+
+keys: 90 Σ+
+keys: 113 Σ+
+keys: 108 Σ+                   => 5.00
+keys: R/S                      => YBAR=101.00
+keys: R/S                      => S2/N=20.90
+keys: E                        => D ?
+keys: 0 R/S                    => d=-1.06
+keys: R/S                      => THETA=62.94

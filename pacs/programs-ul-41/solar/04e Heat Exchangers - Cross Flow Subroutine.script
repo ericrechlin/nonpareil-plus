@@ -1,0 +1,22 @@
+model: 41cx
+module: 82143a.mod
+source: HP-41 Users' Library Solutions: Solar, book page 34 (PDF page 40), crossflow area
+raw: 04a Heat Exchangers - Main Routine.txt
+raw: 04e Heat Exchangers - Cross Flow Subroutine.txt
+xeq: FIX
+keys: 4
+xeq: SIZE
+keys: 023
+# Same case as the counterflow example; the printer module is plugged in (the main routine calls PRA).
+xeq: HEATX                     => TC IN=?
+keys: 50 R/S                   => TH IN=?
+keys: 168 R/S                  => MC=?
+keys: 4800 R/S                 => MH=?
+keys: 7700 R/S                 => CPC=?
+keys: 1 R/S                    => CPH=?
+keys: .42 R/S                  => E AU Q TC TH
+keys: E                        => THO=?
+keys: 117 R/S
+wait: 60                       => E AU Q TC TH
+# A = AU/U with U = 55 (AU is in register 11): the book's area
+keys: RCL 11 55 /              => 42.7940

@@ -1,0 +1,14 @@
+; model: 41cv
+; title: Appointment Calendar Load Store Card Reader
+; source: HP-41 Users' Library Solutions: Time Module Solutions I
+; source: https://literature.hpcalc.org/community/hp41-ul-time-en.pdf
+
+; Program 1, Card Reader Version of LOAD/STORE (book page 14, PDF 18, lower right)
+01 LBL "LOAD"
+02 RDTA
+03 RTN
+04 LBL "STORE"
+05 RCL 00
+06 FRC
+07 WDTAX
+08 END

@@ -1,0 +1,33 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Lending and Leasing, book pages 28-29 (PDF pages 34-35), savings account example
+raw: 05 Savings Plan.txt
+xeq: FIX
+keys: 2
+keys: USER
+xeq: SIZE
+keys: 012
+xeq: SAVE                      => INT ?
+keys: 5.25 R/S                 => CONT/PER ?
+alpha: CONT
+keys: R/S                      => LEAP/NORM ?
+alpha: LEAP
+keys: R/S                      => DATE ? <Y/N>
+# (ALPHA, letter and ALPHA are keyed one per line: "ALPHA Y ALPHA" on one line leaves ALPHA mode on)
+keys: ALPHA
+keys: Y
+keys: ALPHA
+keys: R/S                      => ? <360/365>
+keys: 360 R/S                  => QUARTER NO. ?
+keys: 1 R/S
+keys: A                        => DATE <MM.DD>?
+keys: 1.01 R/S                 => DEP. AMT ?
+keys: 4377.53 R/S              => NEXT TRANS. ?
+keys: B                        => DATE <MM.DD>?
+keys: 1.15 R/S                 => W/D AMT ?
+keys: 700 R/S                  => NEXT TRANS. ?
+keys: A                        => DATE <MM.DD>?
+keys: 3.05 R/S                 => DEP. AMT ?
+keys: 425 R/S                  => NEXT TRANS. ?
+keys: D                        => CC. INT=$52.36
+keys: R/S                      => BAL=$4,102.53
+keys: R/S                      => BAL=$4,154.89

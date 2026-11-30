@@ -1,0 +1,27 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Antennas, book page 24 (PDF page 30), colinear examples 1 and 2
+raw: 05 Colinear Antenna Gain and Pattern.txt
+xeq: SIZE
+keys: 011
+# Example 1: half-wave dipole, N=3 (dipole only: CF 01, SF 02)
+xeq: CF
+keys: 01
+xeq: SF
+keys: 02
+xeq: CAGP                      => PHASE SHIFT?
+keys: 0 R/S                    => DIPOLE L.?
+keys: .5 R/S                   => DIPOLE S.?
+keys: 0 R/S                    => N?
+keys: 3 R/S                    => G=2.15
+# Example 2: two 5/4 wavelength dipoles spaced 1/2 wavelength, N=2 (CF 01, CF 02)
+xeq: CF
+keys: 01
+xeq: CF
+keys: 02
+xeq: CAGP                      => PHASE SHIFT?
+keys: 0 R/S                    => DIPOLE L.?
+keys: 1.25 R/S                 => DIPOLE S.?
+keys: .5 R/S                   => N?
+keys: 2 R/S
+# the run takes longer than the 30 s the check allows, so let it finish first
+wait: 100                      => G=8.33

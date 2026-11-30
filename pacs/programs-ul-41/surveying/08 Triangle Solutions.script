@@ -1,0 +1,16 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Surveying, book page 67 (PDF page 73), example (SAS)
+raw: 08 Triangle Solutions.txt
+keys: USER
+xeq: SIZE
+keys: 008
+xeq: SAS                       => S1=?
+keys: 171.63 R/S               => A1=?
+keys: 98.12 R/S                => S2=?
+keys: 297.35 R/S               => S1=171.6300
+keys: R/S                      => A1=98.1200
+keys: R/S                      => S2=297.3500
+keys: R/S                      => A2=27.4937
+keys: R/S                      => S3=363.9118
+keys: R/S                      => A3=53.5823
+keys: R/S                      => EA=25,256.2094

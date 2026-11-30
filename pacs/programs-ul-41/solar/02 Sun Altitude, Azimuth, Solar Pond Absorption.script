@@ -1,0 +1,15 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Solar, book page 14 (PDF page 20), example
+xeq: FIX
+keys: 4
+xeq: SIZE
+keys: 009
+raw: 02 Sun Altitude, Azimuth, Solar Pond Absorption.txt
+xeq: ALMANAC                    => MM.DDYYYY ?
+keys: 9.011979 R/S              => LAT ?
+keys: 44.34 R/S                 => LONG ?
+keys: 123.17 R/S                => GMT ?
+keys: 20 R/S                    => ZN=174.5022
+keys: R/S                       => HC=53.5985
+keys: B                         => N ?
+keys: 1.33 R/S                  => %E=97.7355

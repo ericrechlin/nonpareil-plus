@@ -1,0 +1,99 @@
+; model: 41cv
+; title: World Time Converter
+; source: HP-41 Users' Library Solutions: Time Module Solutions I
+; source: https://literature.hpcalc.org/community/hp41-ul-time-en.pdf
+
+; Program 2 World Time Converter (book pages 19-, PDF 23)
+01 LBL "WTIME"
+02 X<0?
+03 GTO 08
+04 X<>Y
+05 ABS
+06 +
+07 GTO 09
+08 LBL 08
+09 -
+10 CHS
+11 LBL 09
+12 STO 00
+13 TIME
+14 XEQ 10
+15 CLA
+16 FIX 2
+17 ATIME
+18 "⊢ "
+19 X<>Y
+20 DOW
+21 X<> L
+22 X<>Y
+23 XEQ IND L
+24 AVIEW
+25 RTN
+26 LBL "T2"
+27 CLA
+28 ARCL 01
+29 "⊢. TIME?"
+30 PROMPT
+31 -12
+32 X<>Y
+33 X<0?
+34 +
+35 ABS
+36 24
+37 +
+38 RCL 00
+39 CHS
+40 XEQ 10
+41 CLA
+42 ARCL 01
+43 ARCL 02
+44 XYZALM
+45 RTN
+46 LBL 10
+47 HMS+
+48 ENTER↑
+49 ENTER↑
+50 24
+51 /
+52 INT
+53 DATE
+54 X<>Y
+55 DATE+
+56 LASTX
+57 24
+58 *
+59 ST- Z
+60 CLX
+61 STO T
+62 RDN
+63 X<>Y
+64 RTN
+65 LBL 00
+66 "⊢SUN"
+67 RTN
+68 LBL 01
+69 "⊢MON"
+70 RTN
+71 LBL 02
+72 "⊢TUE"
+73 RTN
+74 LBL 03
+75 "⊢WED"
+76 RTN
+77 LBL 04
+78 "⊢THU"
+79 RTN
+80 LBL 05
+81 "⊢FRI"
+82 RTN
+83 LBL 06
+84 "⊢SAT"
+85 RTN
+86 LBL "WT"
+87 FC? 55
+88 CF 21
+89 AVIEW
+90 ASTO 01
+91 ASHF
+92 ASTO 02
+93 END

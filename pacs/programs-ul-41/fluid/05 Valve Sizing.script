@@ -1,0 +1,14 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Fluid Dynamics and Hydraulics, book page 33 (PDF page 37), gas valve example
+raw: 05 Valve Sizing.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 004
+xeq: CV                        => L,G,V, OR S?
+keys: ALPHA G ALPHA R/S        => Q ?
+keys: 9000 R/S                 => P1 ?
+keys: 149.7 R/S                => P2 ?
+keys: 129.7 R/S                => G ?
+keys: 1 R/S                    => T ?
+keys: 10 R/S                   => CV=2.82

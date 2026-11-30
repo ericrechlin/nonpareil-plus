@@ -1,0 +1,14 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Lending and Leasing, book pages 47-48 (PDF pages 53-54), lease yield example
+raw: 07 Lease with Additional Payments in Advance.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 008
+xeq: ADV                       => NO. ADV. PMTS?
+keys: 3 R/S                    => NO. PER. ?
+keys: 60 R/S                   => PV ?
+keys: 25000 R/S                => RESID. ?
+keys: 0 R/S                    => PMT ?
+keys: 600 R/S                  => INT=1.44
+keys: 12 *                     => 17.33

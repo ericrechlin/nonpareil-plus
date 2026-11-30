@@ -1,0 +1,21 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Real Estate, book page 28 (PDF page 34), example
+raw: 06 Internal Rate of Return.txt
+keys: USER
+xeq: SIZE
+keys: 014
+xeq: IRR                       => CF,1 ?
+keys: 46423 R/S                => CF,2 ?
+keys: 40710 R/S                => CF,3 ?
+keys: 36638 R/S                => CF,4 ?
+keys: 34097 R/S                => CF,5 ?
+keys: 32485 R/S                => CF,6 ?
+keys: 23199 R/S                => CF,7 ?
+keys: 21612 R/S                => CF,8 ?
+keys: 20037 R/S                => CF,9 ?
+keys: 18460 R/S                => CF,10 ?
+keys: 311406 R/S               => CF,11 ?
+keys: A                        => INV ?
+keys: 250000 R/S
+wait: 120
+keys:                          => IRR=13.98

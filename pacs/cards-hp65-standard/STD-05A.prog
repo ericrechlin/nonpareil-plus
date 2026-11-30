@@ -1,0 +1,113 @@
+PROG 100
+001: 23
+002: 11
+003: 00
+004: 35 07
+005: 35 24
+006: 33 06
+007: 24
+008: 42
+009: 02
+010: 83
+011: 05
+012: 04
+013: 71
+014: 33 06
+015: 24
+016: 23
+017: 12
+018: 00
+019: 35 07
+020: 35 24
+021: 33 05
+022: 24
+023: 02
+024: 83
+025: 02
+026: 42
+027: 81
+028: 33 05
+029: 24
+030: 23
+031: 13
+032: 83
+033: 07
+034: 02
+035: 08
+036: 05
+037: 41
+038: 83
+039: 00
+040: 01
+041: 08
+042: 08
+043: 34 05
+044: 43
+045: 03
+046: 71
+047: 41
+048: 35 08
+049: 31
+050: 08
+051: 71
+052: 51
+053: 35
+054: 05
+055: 34 06
+056: 83
+057: 03
+058: 35
+059: 05
+060: 71
+061: 03
+062: 83
+063: 02
+064: 00
+065: 07
+066: 71
+067: 43
+068: 04
+069: 81
+070: 24
+071: 23
+072: 14
+073: 43
+074: 02
+075: 71
+076: 33
+077: 09
+078: 35 00
+079: 81
+080: 24
+081: 23
+082: 15
+083: 13
+084: 34
+085: 09
+086: 35 07
+087: 81
+088: 43
+089: 02
+090: 81
+091: 24
+092: 35 01
+093: 35 01
+094: 35 01
+095: 35 01
+096: 35 01
+097: 35 01
+098: 35 01
+099: 35 01
+100: 35 01
+CARD
+6
+Title: STD-05A - Body Surface Area
+A: <br>Height
+B: <br>Weight
+C: <br>BSA
+D: <br>CO
+E: <br>CI
+HELP
+1
+This program calculates the body surface area in square meters from the patient's height (in inches or centimeters) and weight (in pounds or kilograms). If height is in inches, enter it as a negative number andit will be converted to centimeters. Enter centimeters as a positive number.If weight is in pounds, enter as a negative number, and it will be converted to kilograms. Enter kilograms as a positive number.Also, the cardiac index (a normalized measure of cardiac blood output which removes the influence of patient size) is calculated from the height, weight, and cardiac output.
+END

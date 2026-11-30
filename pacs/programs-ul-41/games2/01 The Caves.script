@@ -1,0 +1,81 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Games II, The Caves, book pages 6-9 (PDF pages 10-13), sample problem, seed .741
+# Needs 76 data registers and 243 program registers: 1703 bytes only import with SIZE 070, so SIZE 070 is keyed,
+# the program imported, and SIZE 076 keyed again. Each R/S is followed by a wait (the messages run for seconds).
+# Only the steady cave prompts are checked (the book shows the AVIEW/PSE messages between them).
+# The book prints the prompt as "3* 2,4,0"; the program's text steps 154-158 carry spaces, so the
+# display is "3* 2, 4, 0".
+xeq: SIZE
+keys: 070
+raw: 01 The Caves.txt
+xeq: SIZE
+keys: 076
+xeq: CAVES                     => SEED ?
+keys: .741 R/S
+wait: 40
+keys: => 0* 1, 3, 5
+keys: 1 R/S
+wait: 20
+keys: => 1* 0, 2, 0
+keys: 2 R/S
+wait: 20
+keys: => 2* 1, 3, 9
+keys: 3 R/S
+wait: 20
+keys: => 3* 2, 4, 0
+keys: 4 R/S
+wait: 20
+keys: => 4* 3, 5, 11
+keys: 5 R/S
+wait: 20
+# The prompt "5* LT/RT, 45, 10" is 16 characters: the display shows its last 12.
+keys: => LT/RT, 45, 10
+xeq: I
+wait: 20
+keys: => 10* 9, 11, 17
+keys: 9 R/S
+wait: 20
+keys: => 9* 8, 10, 2
+keys: 8 R/S
+wait: 20
+keys: => 8* 7, 9, 15
+keys: 15 R/S
+wait: 20
+keys: => 15* 14, 16, 8
+keys: 16 R/S
+wait: 20
+keys: => 16* 15, 17, 23
+keys: 23 R/S
+wait: 20
+keys: => 23* 22, 24, 16
+keys: 24 R/S
+wait: 20
+keys: => GO BACK
+xeq: J
+wait: 20
+keys: => 23* 22, 24, 16
+keys: 22 R/S
+wait: 20
+keys: => 22* 21, 23, 29
+keys: 29 R/S
+wait: 20
+keys: => 29* 28, 30, 22
+xeq: E
+wait: 20
+keys: => 29* 28, 30, 22
+xeq: D
+wait: 20
+keys: => 29* 28, 30, 22
+keys: 30 R/S
+wait: 20
+# KNOWN DIFFERENCE (book misprint): the book prints "30* 29,31,27"; the calculator shows 37 (the next input, 37, is that neighbour).
+keys: => 30* 29, 31, 37
+keys: 37 R/S
+wait: 20
+keys: => 37* 36, 38, 30
+keys: 36 R/S
+wait: 20
+keys: => 36* 35, 37, 43
+keys: 35 R/S
+wait: 20
+keys: => SEED ?

@@ -1,0 +1,70 @@
+; model: 41cv
+; title: Wallpaper Estimate
+; source: HP-41 Users' Library Solutions: Home Construction Estimating
+; source: https://literature.hpcalc.org/community/hp41-ul-homeconst-en.pdf
+
+01 LBL "WPAP"
+02 CLRG
+03 "LABOR RATE ?"
+04 PROMPT
+05 STO 00
+06 LBL A
+07 "NET AREA ?"
+08 PROMPT
+09 XEQ 00
+10 "COVERAGE ?"
+11 PROMPT
+12 /
+13 .49
+14 +
+15 XEQ 00
+16 STO 01
+17 "COST/ROLL ?"
+18 PROMPT
+19 *
+20 XEQ 00
+21 STO 04
+22 ST+ 02
+23 RCL 01
+24 "ROLLS/HR ?"
+25 PROMPT
+26 /
+27 2
+28 *
+29 XEQ 00
+30 2
+31 /
+32 "HOURS="
+33 ARCL X
+34 PROMPT
+35 RCL 00
+36 *
+37 XEQ 00
+38 ST+ 03
+39 "LABOR"
+40 XEQ 11
+41 "ROLLS="
+42 ARCL 01
+43 PROMPT
+44 RCL 04
+45 "MAT."
+46 XEQ 11
+47 RCL 02
+48 "T. MAT."
+49 XEQ 11
+50 RCL 03
+51 "T. LAB."
+52 XEQ 11
+53 +
+54 "TOTAL"
+55 LBL 11
+56 "⊢=$"
+57 ARCL X
+58 PROMPT
+59 RTN
+60 LBL 00
+61 .5
+62 +
+63 INT
+64 RTN
+65 .END.

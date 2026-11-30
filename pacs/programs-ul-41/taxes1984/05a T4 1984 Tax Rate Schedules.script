@@ -1,0 +1,14 @@
+model: 41cx
+source: HP-41 Users' Library Solutions, 1984 Taxes, Tax Rate Schedules, book page 58 (PDF page 62), sample problem
+# Needs "T4" and the common routines "O" in memory; SIZE 029 as the book says (greater than 28).
+xeq: SIZE
+keys: 029
+raw: 08 O Common Routines.txt
+raw: 05a T4 1984 Tax Rate Schedules.txt
+xeq: FIX
+keys: 0
+keys: XEQ ALPHA T shift 4 ALPHA     => 84 TAX RATE
+keys: R/S                      => STATS: 0.
+keys: 2 R/S                    => TXABL: 0.
+keys: 32147 R/S                => TX84 = 5,419.
+keys: R/S                      => 5,419.

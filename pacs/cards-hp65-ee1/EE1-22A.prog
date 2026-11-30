@@ -1,0 +1,113 @@
+PROG 100
+001: 32
+002: 51
+003: 84
+004: 23
+005: 11
+006: 32
+007: 61
+008: 33 02
+009: 84
+010: 33 01
+011: 22
+012: 00
+013: 23
+014: 12
+015: 32
+016: 61
+017: 33 04
+018: 84
+019: 33 03
+020: 22
+021: 00
+022: 23
+023: 13
+024: 32
+025: 61
+026: 33 05
+027: 84
+028: 34 01
+029: 34 03
+030: 71
+031: 01
+032: 83
+033: 02
+034: 00
+035: 00
+036: 08
+037: 03
+038: 43
+039: 42
+040: 08
+041: 71
+042: 34 04
+043: 81
+044: 33 05
+045: 22
+046: 00
+047: 23
+048: 14
+049: 32
+050: 61
+051: 33 07
+052: 84
+053: 33 06
+054: 22
+055: 00
+056: 23
+057: 15
+058: 31
+059: 51
+060: 84
+061: 23
+062: 15
+063: 34 06
+064: 34 07
+065: 32
+066: 01
+067: 33 08
+068: 34 05
+069: 31
+070: 06
+071: 71
+072: 34 02
+073: 35 00
+074: 71
+075: 35 00
+076: 35 09
+077: 71
+078: 35 07
+079: 35 00
+080: 61
+081: 35 07
+082: 34 02
+083: 35 07
+084: 51
+085: 35 07
+086: 34 08
+087: 31
+088: 01
+089: 35 07
+090: 35 09
+091: 35 09
+092: 31
+093: 01
+094: 35 08
+095: 51
+096: 35 07
+097: 35 09
+098: 81
+099: 34 02
+100: 71
+CARD
+6
+Title: 1-22A - Transmission Line Impedance Transformation
+A: f<br>Z<sub>o</sub>
+B: L<br>V
+C: CALC&theta;<br>INPUT&theta;
+D: ANG[Z<sub>t</sub>]<br>MAG[Z<sub>t</sub>]
+E: CALC Z<sub>in</sub><br>&uarr;
+HELP
+1
+The electrical length of a lossless transmission line of characteristic impedance Z₀ ohms and length I cm is θ = 1.20083E-8 * l * f / v degrees (where l = physical length in cm, f = frequency in Hz, v = velocity factor line 1/√εr.)If such a line is terminated in Zt the input impedance of the line becomes Zin.This program computes θ from l, f, and v and computes Zin from θ and Zt.
+END

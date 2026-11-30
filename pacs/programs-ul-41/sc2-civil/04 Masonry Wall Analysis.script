@@ -1,0 +1,34 @@
+model: 41cx
+module: 82143a.mod
+xeq: SIZE
+keys: 021
+raw: 04 Masonry Wall Analysis.txt
+# Book page 2 of the example: cantilever retaining wall, then the revised data (d = 5.375, bar spacing 32).
+# The display shows the last 12 characters of a long prompt, and digit grouping commas (the book's handwriting-free printout has none).
+# The printout of the book is produced by the program (printer); the display prompts are checked.
+keys: XEQ ALPHA M A S shift 2 ALPHA => P= 0.000
+keys: 1500 R/S                 => M= 0.000
+keys: 5760 R/S                 => V= 0.000
+keys: 360 R/S                  => T= 0.000
+keys: 7.625 R/S                => d= 0.000
+keys: 3.8125 R/S               => H= 0.000
+keys: 96 R/S                   => R SIZE= 0.000
+keys: 4 R/S                    => PACING= 0.000
+keys: 16 R/S                   => F?c = 0.000
+keys: 750 R/S                  => N= 0.000
+keys: 40 R/S
+wait: 20
+keys:                          => FU = 92.3
+keys: B                        => P= 1,500.000
+keys: R/S                      => M= 5,760.000
+keys: R/S                      => V= 360.000
+keys: R/S                      => T= 7.625
+keys: R/S                      => d= 3.813
+keys: 5.375 R/S                => H= 96.000
+keys: R/S                      => R SIZE= 4.000
+keys: R/S                      => ACING= 16.000
+keys: 32 R/S                   => F?c = 750.000
+keys: R/S                      => N= 40.000
+keys: R/S
+wait: 20
+keys:                          => FU = 124.5

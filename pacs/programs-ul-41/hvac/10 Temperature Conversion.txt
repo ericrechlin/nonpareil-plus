@@ -1,0 +1,44 @@
+; model: 41cv
+; title: Temperature Conversion
+; source: HP-41 Users' Library Solutions: Heating, Ventilating & Air Conditioning
+; source: https://literature.hpcalc.org/community/hp41-ul-hvac-en.pdf
+
+; HP-41 Users' Library Solutions: HVAC, program 10 (book pages 69-72, listing page 71, PDF 75)
+; step 05: the printed line wraps after R (the scan shows F, C, R two cells apart each); two spaces between the letters assumed, as in the book display.
+01 LBL 00
+02 RTN
+03 LBL "TCON"
+04 SF 27
+05 "F  C  R  K"
+06 PROMPT
+07 LBL A
+08 459.67
+09 +
+10 1.8
+11 /
+12 GTO D
+13 LBL B
+14 273.15
+15 +
+16 GTO D
+17 LBL C
+18 1.8
+19 /
+20 LBL D
+21 PROMPT
+22 LBL A
+23 1.8
+24 *
+25 459.67
+26 -
+27 GTO 00
+28 LBL B
+29 273.15
+30 -
+31 GTO 00
+32 LBL C
+33 1.8
+34 *
+35 LBL D
+36 GTO 00
+37 .END.

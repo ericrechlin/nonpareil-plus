@@ -1,0 +1,40 @@
+model: 41cx
+raw: 02 TX Income Tax Control Program.txt
+raw: 06 SA Schedule A Itemized Deductions.txt
+source: HP-41 Users' Library Solutions, Taxes (1980), Schedule A example (book pages 29-30, PDF pages 33-34)
+# The adjusted gross income (80,000, from the FT example) is stored in register 06 first, as the SA instructions say (step 2);
+# the book's example takes it from the earlier run.
+xeq: SIZE
+keys: 042
+xeq: FIX
+keys: 2
+keys: 80000 STO 06
+xeq: SA                        => SCHED A
+keys: R/S                      => MED INS: 0.00
+keys: 375 R/S                  => LINE1=150.00
+keys: R/S                      => MEDICN: 0.00
+keys: 930 R/S                  => L3=800.00
+keys: R/S                      => L4=130.00
+keys: R/S                      => L5=225.00
+keys: R/S                      => DCTRS: 0.00
+keys: 1240 R/S                 => HOSP: 0.00
+keys: 1250 R/S                 => OTHR: 0.00
+keys: 105 R/S                  => L7=2,950.00
+keys: R/S                      => L8=2,400.00
+keys: R/S                      => L9=550.00
+keys: R/S                      => OT MED=700.00
+keys: R/S                      => ST.IN.TX: 0.00
+keys: 15000 R/S                => R.E. TX: 0.00
+keys: 2000 R/S                 => SLS TX: 0.00
+keys: 1000 R/S                 => OTHR: 0.00
+keys: 500 R/S                  => TXS=18,500.00
+keys: R/S                      => MORTG: 0.00
+keys: 9500 R/S                 => CRDT CD: 0.00
+keys: 500 R/S                  => OTHR: 0.00
+keys: 10000 R/S                => INT=20,000.00
+keys: R/S                      => CONTRB: 0.00
+keys: 25000 R/S                => CSLTY: 0.00
+keys: 800 R/S                  => MISC: 0.00
+keys: 7100 R/S                 => DED=72,100.00
+keys: R/S                      => 0 BRKT: 0.00
+keys: 3400 R/S                 => DED=68,700.00

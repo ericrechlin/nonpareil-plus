@@ -1,0 +1,68 @@
+; model: 41cv
+; title: Drywall and Insulation Estimate
+; source: HP-41 Users' Library Solutions: Home Construction Estimating
+; source: https://literature.hpcalc.org/community/hp41-ul-homeconst-en.pdf
+
+01 LBL "DRY"
+02 CLRG
+03 LBL A
+04 "NET AREA ?"
+05 PROMPT
+06 1 E2
+07 /
+08 STO 02
+09 "COST/100SF ?"
+10 PROMPT
+11 *
+12 XEQ 00
+13 ST+ 00
+14 STO 01
+15 "LAB./100SF ?"
+16 PROMPT
+17 RCL 02
+18 *
+19 2
+20 *
+21 XEQ 00
+22 2
+23 /
+24 STO 02
+25 ST+ 03
+26 "LABOR RATE?"
+27 PROMPT
+28 *
+29 XEQ 00
+30 ST+ 04
+31 "HOURS="
+32 ARCL 02
+33 PROMPT
+34 "LAB."
+35 XEQ 11
+36 RCL 01
+37 "MAT"
+38 XEQ 11
+39 +
+40 "TOTAL"
+41 XEQ 11
+42 "T. HRS.="
+43 ARCL 03
+44 PROMPT
+45 RCL 00
+46 "T. MAT."
+47 XEQ 11
+48 RCL 04
+49 "T. LAB."
+50 XEQ 11
+51 +
+52 "G.T."
+53 LBL 11
+54 "⊢=$"
+55 ARCL X
+56 PROMPT
+57 RTN
+58 LBL 00
+59 .5
+60 +
+61 INT
+62 RTN
+63 .END.

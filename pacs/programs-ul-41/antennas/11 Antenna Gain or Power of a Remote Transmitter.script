@@ -1,0 +1,13 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Antennas, book page 55 (PDF page 61), remote transmitter example
+raw: 11 Antenna Gain or Power of a Remote Transmitter.txt
+xeq: SIZE
+keys: 001
+xeq: FIX
+keys: 2
+xeq: AG                        => GR?
+keys: 15 R/S                   => R?
+keys: 750 ENTER 1.609347219 * R/S => FREQ.?
+keys: 120 R/S                  => POWER RECVD?
+keys: 15 EEX CHS 6 R/S         => WER OR GAIN?
+keys: 300 R/S                  => 122,868.76

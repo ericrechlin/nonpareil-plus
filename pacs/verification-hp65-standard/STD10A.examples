@@ -1,0 +1,6 @@
+# Printed Standard manual pages [31]. Selected published manual example, scan-checked keys and outputs.
+card pacs/cards-hp65-standard/STD-10A.prog
+keys 73 62 82 82 14
+expect 0.00
+keys 15
+expect 146.46

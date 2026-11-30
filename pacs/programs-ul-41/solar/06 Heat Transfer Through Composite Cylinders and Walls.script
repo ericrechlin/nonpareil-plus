@@ -1,0 +1,16 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Solar, book page 59 (PDF page 65), example (cylinders)
+xeq: SIZE
+keys: 009
+raw: 06 Heat Transfer Through Composite Cylinders and Walls.txt
+xeq: CYL                        => NO. OF SECTS?
+keys: 2 R/S                     => D?
+keys: 4 ENTER 12 / R/S          => H?
+keys: 1000 R/S                  => D?
+keys: 5 ENTER 12 / R/S          => K?
+keys: 25 R/S                    => D?
+keys: 9 ENTER 12 / R/S          => K?
+keys: .1 R/S                    => H?
+keys: 5 R/S                     => U=0.98
+keys: 115 *                     => 112.44
+keys: 100 *                     => 11,244.20

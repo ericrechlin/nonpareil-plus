@@ -1,0 +1,61 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Time, book pages 33-36 (PDF 37-40), Corvallis to Palo Alto trip and tachometer calibration
+# 575 + 237 bytes: the 41CX (Time module and Extended Functions built in, so no module: line).
+raw: 04a Trip Computer Calibration CAL.txt
+raw: 04b Trip Computer Calibration TRIP.txt
+xeq: SIZE
+keys: 032
+# The book's answers depend on the time of day: the trip is started at 7 a.m. (the clock is set; 1/27/2026).
+xeq: MDY
+keys: 7
+xeq: SETIME
+keys: 1.272026
+xeq: SETDATE
+xeq: TRIP                                  => ODOMETER?
+keys: 16000 R/S                            => COREX?
+keys: R/S                                  => DISTANCE?
+keys: 575 R/S                              => CHIME/HMS?
+# The book keys .05 (a 5-minute chime) "to see how the chime works". Here a 4-minute chime is keyed: a 5-minute
+# chime falls due exactly at the 25-minute mark where the next key presses are made and would disturb them.
+keys: .07 R/S                              => 0.0700
+# "Straight through in ten hours": required speed 575 / 10 = 57.5. The prompt is "ARRIVE HMS?": the tape breaks the
+# text after "ARRIVE" in column 11 of 12, so the blank is a space (the book's example shows it as ARRIVE/HMS?).
+xeq: D                                     => ODOMETER?
+keys: 16000 R/S                            => ARRIVE HMS?
+keys: 10 R/S                               => REQ SPD=57.5
+# 25 minutes of driving (the trip timer started with TRIP; the wait makes the elapsed time 25:00): 23 miles done,
+# so the 575 miles take 10 h 25 min: 5:25 PM, as the book shows.
+wait: 1467.5
+xeq: E                                     => ODOMETER?
+keys: 16023 R/S                            => 5:25 PM
+# Cancel the chime, then calibrate: tachometer 3000 RPM in 4th gear, five splits 55.4 s apart (stopwatch mode).
+xeq: A                                     => CHIME/HMS?
+keys: R/S                                  => 0.00
+xeq: F                                     => TACH RPM?
+keys: 3000 R/S                             => GEAR? 3/4/5
+keys: 4 R/S                                => 00:00:00.00?R00
+# The book: "00:00:00.00-->R00"; the arrow shows as ? here. R/S starts the stopwatch; ENTER^ marks a milepost.
+# In stopwatch mode each key press costs about 30 s of emulated time, so the waits below (25.15 s) make the splits
+# fall at the book's 55.4, 1:50.8, 2:46.2, 3:41.6 and 4:37.0.
+keys: R/S
+wait: 25.15
+keys: ENTER
+wait: 25.15
+keys: ENTER
+wait: 25.15
+keys: ENTER
+wait: 25.15
+keys: ENTER
+wait: 25.15
+keys: ENTER
+keys: R/S
+keys: shift <-                             => S/COREX=1.08X
+# KNOWN DIFFERENCE (display text only): the book prints "1K RPM, 4=21.7"; FIX 0 gives the gear as "4." (ARCL of an integer).
+keys: R/S                                  => 1K RPM, 4.=21.7
+# "e" with 55 gives the indicated speed for exactly 55 mph; "c" gives speed from RPM (book: INDIC=50.8, SPEED=58.5).
+keys: 55
+xeq: e                                     => INDIC=50.8
+xeq: c                                     => GEAR?
+keys: 4 R/S                                => SPEED?
+keys: R/S                                  => RPM?
+keys: 2700 R/S                             => SPEED=58.5

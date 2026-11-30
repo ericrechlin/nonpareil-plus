@@ -1,0 +1,90 @@
+; model: 41cv
+; title: Inventory Ordering
+; source: HP-41 Users' Library Solutions: Small Business
+; source: https://literature.hpcalc.org/community/hp41-ul-smallbusiness-en.pdf
+
+; Small Business, Inventory Ordering: INVORD (book page 44, PDF 50)
+01 LBL "INVORD"
+02 CF 29
+03 ΣREG 13
+04 CLRG
+05 1.012
+06 STO 00
+07 LBL 01
+08 "X,"
+09 FIX 0
+10 ARCL 00
+11 FIX 2
+12 "⊢ ?"
+13 PROMPT
+14 STO IND 00
+15 ISG 00
+16 GTO 01
+17 12
+18 STO 00
+19 LBL 02
+20 RCL IND 00
+21 Σ+
+22 DSE 00
+23 GTO 02
+24 1.012
+25 STO 00
+26 MEAN
+27 ENTER↑
+28 ENTER↑
+29 CLΣ
+30 LBL 03
+31 RCL IND 00
+32 -
+33 ABS
+34 Σ+
+35 RDN
+36 ISG 00
+37 GTO 03
+38 RCL 13
+39 RCL 18
+40 /
+41 STO 01
+42 RCL T
+43 STO 02
+44 "CURRENT X ?"
+45 PROMPT
+46 STO 04
+47 -
+48 ABS
+49 STO 05
+50 .1
+51 ST* 04
+52 ST* 05
+53 RCL 02
+54 .9
+55 *
+56 ST+ 04
+57 RCL 01
+58 .9
+59 *
+60 ST+ 05
+61 RCL 04
+62 RCL 05
+63 +
+64 STO 06
+65 RCL 02
+66 "AVG. USE"
+67 XEQ 00
+68 RCL 01
+69 "MAD"
+70 XEQ 00
+71 RCL 05
+72 "MAD,LT"
+73 XEQ 00
+74 RCL 04
+75 "ORD. QTY."
+76 XEQ 00
+77 RCL 06
+78 "ORD. PT."
+79 LBL 00
+80 "⊢="
+81 ARCL X
+82 PROMPT
+83 RTN
+84 .END.

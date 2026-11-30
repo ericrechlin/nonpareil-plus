@@ -1,0 +1,59 @@
+model: 41cx
+module: 82143a.mod
+module: CARD-RDR.MOD
+source: HP-41C Users' Library Solutions: Applied Statistics I (English), STAT.06 book page 40 (PDF page 44), example 1
+# Model 41cx: the program (502 bytes) does not fit the emulated 41cv's free program memory (tool limit).
+# The program uses the card reader's HP-67 functions 7ISZ and 7DSP: CARD-RDR.MOD.
+# The book keys the corrections as printed: E (last entry), and the lower-case e (an earlier entry of the block).
+raw: 06 Complete Block ANOVA.txt
+xeq: SIZE
+keys: 055
+xeq: FIX
+keys: 2
+keys: USER
+keys: XEQ ALPHA A N V A shift 2 ALPHA
+keys: 5 R/S
+keys: 5 R/S
+keys: 8 R/S
+keys: 2 R/S
+keys: 4 R/S
+keys: 3 R/S
+keys: 9 R/S
+keys: B                        => ?.B=26.00
+wait: 3
+keys: 10 R/S
+keys: 6 R/S
+keys: 10 R/S
+keys: 5 R/S
+keys: 7 R/S
+keys: B                        => ?.B=38.00
+wait: 3
+keys: 12 R/S
+keys: 7 R/S
+keys: 9 R/S
+keys: 9 R/S
+keys: 15 R/S
+keys: E
+keys: 15 R/S
+keys: 5 R/S
+keys: B                        => ?.B=42.00
+wait: 3
+keys: 13 R/S
+keys: 111 R/S
+keys: 8 R/S
+keys: 10 R/S
+keys: 5 R/S
+keys: shift E
+keys: 2 R/S
+keys: 111 R/S
+keys: 11 R/S
+keys: B                        => ?.B=47.00
+wait: 3
+keys: 11 R/S
+keys: 5 R/S
+keys: 10 R/S
+keys: 6 R/S
+keys: 3 R/S
+keys: B
+wait: 30
+keys:                          => S.C.=220.24

@@ -1,0 +1,31 @@
+model: 41cx
+module: 82143a.mod
+raw: 05 Flipo.txt
+source: HP-41 Users' Library Solutions: Games II, Flipo, book pages 77-78 (PDF pages 81-82), sample problem
+# No handicap, the calculator plays black first. The program stops on each of your plays with the
+# "n. Wrc.dd" line, then finds its own move (about a minute of calculator time) and prompts
+# "n+1. Brc.dd W?"; the display carries the radix point after the play number (flag 29 is set).
+# Plays 1-13 of the book's game; the book's page 80 lists all 60 (the same plays).
+xeq: SIZE
+keys: 103
+xeq: FLIPO                     => HANDICAP?
+keys: R/S                      => YOU 1ST?<D>
+keys: R/S                      => 1. B65.01 W?
+keys: 66 R/S                   => 2. W66.01
+wait: 100
+keys:                          => 3. B34.01 W?
+keys: 33 R/S                   => 4. W33.01
+wait: 100
+keys:                          => 5. B43.01 W?
+keys: 35 R/S                   => 6. W35.02
+wait: 100
+keys:                          => 7. B36.01 W?
+keys: 53 R/S                   => 8. W53.03
+wait: 100
+keys:                          => 9. B63.01 W?
+keys: 46 R/S                   => 10. W46.01
+wait: 100
+keys:                          => 11. B56.02 W?
+keys: 64 R/S                   => 12. W64.02
+wait: 100
+keys:                          => 13. B25.02 W?

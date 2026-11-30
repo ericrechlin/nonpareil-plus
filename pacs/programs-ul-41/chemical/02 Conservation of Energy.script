@@ -1,0 +1,23 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Chemical Engineering, book pages 7-8 (PDF pages 11-12), water tower, both examples
+raw: 02 Conservation of Energy.txt
+# the program sets no display format; the book's displays (P=43.33) are FIX 2
+xeq: FIX
+keys: 2
+keys: USER
+xeq: SIZE
+keys: 009
+xeq: ENG                       => DENSITY?
+keys: 62.4 R/S                 => V?
+keys: 0 R/S                    => Z?
+keys: 100 R/S                  => P?
+keys: R/S                      => E?
+keys: 0 R/S
+keys: C                        => P=43.33
+xeq: ENG                       => DENSITY?
+keys: 62.4 R/S                 => V?
+keys: 10 CHS R/S               => Z?
+keys: 100 R/S                  => P?
+keys: R/S                      => E?
+keys: 0 R/S
+keys: C                        => P=42.66

@@ -1,0 +1,18 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Chemical Engineering, book page 58 (PDF page 62) table of equations; no worked example, formula-settled (see 09c formula.py)
+raw: 09c Stanton and Lewis Numbers.txt
+xeq: SIZE
+keys: 008
+xeq: ST                        => H
+keys: 50 R/S                   => D
+keys: 62.3 R/S                 => V
+keys: 37 R/S                   => CP
+keys: 1 R/S                    => ST
+keys: R/S                      => ST=21.69E-3
+keys: shift RCL . 0 0 1        # GTO .001, the line of LBL "Le"
+keys: R/S                      => Kc
+keys: .3 R/S                   => D
+keys: 62.3 R/S                 => Dab
+keys: R/S                      => CP
+keys: 1 R/S                    => Le
+keys: 2 R/S                    => Dab=2.408E-3

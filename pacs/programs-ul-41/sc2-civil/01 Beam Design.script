@@ -1,0 +1,63 @@
+model: 41cx
+xeq: SIZE
+keys: 058
+raw: 01 Beam Design.txt
+keys: USER
+xeq: SF
+keys: 03
+xeq: BEAM                      => A? OR a?
+keys: A                        => L=?
+keys: 12 R/S                   => d1=?
+keys: 2 R/S                    => LOAD?(:W::P::M:)
+keys: 10 C                     => d2=?
+keys: 4 R/S                    => LOAD?(:W::P::M:)
+keys: 8 E                      => d3=?
+keys: 0 R/S                    => LOAD?(:W::P::M:)
+keys: 2 CHS C                  => d4=?
+keys: R/S                      => BEAM?(0,1,2)
+keys: 1 R/S
+wait: 100
+keys:                          => d.MAX=3.000?
+keys: 1 R/S                    => N.?(XEQ Q,M,S,Y)
+xeq: Q
+wait: 100
+xeq: M
+wait: 100
+keys: RCL 25                   => 146.444
+xeq: S
+wait: 100
+xeq: Y
+wait: 100
+keys:                          => /I AT X=7.000
+keys: RCL 27                   => 58.071
+keys: shift A                  => L=?
+keys: 4 B                      => d4=?
+keys: 4 R/S                    => LOAD?(:W::P::M:)
+keys: 3 D                      => d5=?
+keys: R/S                      => BEAM?(0,1,2)
+keys: 1 R/S
+wait: 100
+keys:                          => d.MAX=3.000?
+keys: 1 R/S                    => N.?(XEQ Q,M,S,Y)
+xeq: Q
+wait: 100
+xeq: M
+wait: 100
+keys: RCL 25                   => 149.361
+xeq: S
+wait: 100
+xeq: Y
+wait: 100
+keys:                          => TRY S>74.681
+keys: RCL 27                   => 59.798
+xeq: H                         => BEAM?
+keys: #63 shift 2 shift 1 #82 #64 R/S => WT?
+keys: shift 4 shift 4 R/S      => I?
+keys: 843 R/S                  => S?
+keys: 81.6 R/S                 => D/AF?
+keys: 7.050 R/S                => BF?
+keys: 6.5 R/S                  => TF?
+keys: .451 R/S                 => RT?
+keys: 1.59 R/S
+wait: 100
+keys:                          => SX = 74.681

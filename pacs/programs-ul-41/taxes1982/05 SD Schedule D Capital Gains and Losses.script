@@ -1,0 +1,48 @@
+model: 41cx
+source: HP-41 Users' Library Solutions, 1982 Taxes, Schedule D, book pages 59-60 (PDF pages 63-64), sample problem
+# Needs "SD" and the common routines "O"; SIZE 056 as the book says. R/S is keyed at each output line (no printer).
+xeq: SIZE
+keys: 056
+raw: 08 O Common Routines.txt
+raw: 05 SD Schedule D Capital Gains and Losses.txt
+xeq: FIX
+keys: 0
+xeq: SD                        => SCHEDULE D
+keys: R/S                      => STATS: 0.
+keys: 2 R/S                    => TXABL: 0.
+keys: 50234 R/S                => TOT1F: 0.
+keys: 5000 CHS R/S             => TOT1G: 0.
+keys: 6000 R/S                 => LIN2a: 0.
+keys: 85 R/S                   => LIN2b: 0.
+keys: 2400 R/S                 => LIN3F: 0.
+keys: 3000 CHS R/S             => LIN4F= -8,000.
+keys: R/S                      => LIN4G= 8,485.
+keys: R/S                      => LINE5= 485.
+keys: R/S                      => LINE6: 0.
+keys: R/S                      => LINE7= 485.
+keys: R/S                      => TOT8F: 0.
+keys: 8000 CHS R/S             => TOT8G: 0.
+keys: 9500 R/S                 => LIN9a: 0.
+keys: 450 R/S                  => LIN9b: 0.
+keys: 630 R/S                  => LN10F: 0.
+keys: R/S                      => LN10G: 0.
+keys: 750 R/S                  => LN11F= -8,000.
+keys: R/S                      => LN11G= 11,330.
+keys: R/S                      => LIN12= 3,330.
+keys: R/S                      => LIN13: 0.
+keys: 543 R/S                  => LIN14: 0.
+keys: 1760 R/S                 => LIN15: 0.
+keys: 863 R/S                  => LIN16= 6,496.
+keys: R/S                      => LIN17: 0.
+keys: 8000 CHS R/S             => LIN18= -1,504.
+keys: R/S                      => LIN19= -1,019.
+keys: R/S                      => LIN23= -510.
+keys: R/S                      => LIN24= -510.
+keys: R/S                      => LIN25= 0.
+keys: R/S                      => LIN31= -510.
+keys: R/S                      => LIN32= -1,504.
+keys: R/S                      => LIN33= 485.
+keys: R/S                      => LIN34= -1,019.
+keys: R/S                      => LIN35= -1,020.
+keys: R/S                      => LIN36= 1.
+keys: R/S                      => 1.

@@ -1,0 +1,30 @@
+model: 41cv
+source: HP-41 Users' Library Solutions, 1981 Taxes, Federal Tax (Form 1040, Page 1), page 19 (PDF page 23), example
+# Long displays show their last 12 characters.
+# "TX" supplies the subroutines "P", "S", "X", "Y", "V" that "FT" calls.
+# The book keys "427,5" for the interest; the displayed I+D=990.00 shows it is 427.5.
+xeq: SIZE
+keys: 021
+raw: 01 TX Income Tax Control Program.txt
+raw: 03 FT Federal Tax Form 1040 Page 1.txt
+xeq: FIX
+keys: 2
+xeq: FT                        => 1040
+keys: R/S                      => STATUS: 0.00
+keys: 2 R/S                    => EXMPS: 0.00
+keys: 7 R/S                    => WAGES: 0.00
+keys: 20814.65 R/S             => INT: 0.00
+keys: 427.5 R/S                => DIVS: 0.00
+keys: 562.5 R/S                => I+D=990.00
+keys: R/S                      => EXCLSN: 0.00
+keys: 400 R/S                  => ET I+D=590.00
+keys: R/S                      => S.T RF: 0.00
+keys: R/S                      => SCH C: 0.00
+keys: R/S                      => SCH D: 0.00
+keys: 1392 R/S                 => SCH E: 0.00
+keys: 11354.85 R/S             => OTH IN: 0.00
+keys: 2250 R/S                 => S IN=36,401.50
+keys: R/S                      => EXPS: 0.00
+keys: 3498.44 R/S              => IRA: 0.00
+keys: R/S                      => T ADJ=3,498.44
+keys: R/S                      => AGI=32,903.06

@@ -1,0 +1,32 @@
+model: 41cx
+module: 82143a.mod
+source: HP-41 Users' Library Solutions: HVAC, book page 13 (PDF 17), examples 1 and 2
+raw: 03 Air Flow in Circular Ducts.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 018
+# Example 1: 6000 CFM, 70 F, 29 inHg, 100 ft of 20 in conduit, no fittings
+xeq: AIRDUCT                   => T,F=?
+keys: 70 R/S                   => INHG=?
+keys: 29 R/S                   => L,FT=?
+keys: 100 R/S                  => ?K=?
+keys: 0 R/S                    => D,IN=?
+keys: 20 R/S                   => dP V Q
+keys: C                        => Q,CFM=?
+# With the printer plugged in the answers go to the tape and the program returns to the next D,IN prompt.
+keys: 6000 R/S                 => D,IN=?
+# The book's INH2O=0.41 and V,FPM=2750.73 are in registers 07 (Pa-scaled) and 08 (m/s).
+keys: RCL 07 248.8 /           => 0.41
+keys: RCL 08 196.9 *           => 2,750.73
+# Example 2: 30 inch duct, known dP
+keys: 30 R/S                   => dP V Q
+keys: A                        => INH2O=?
+keys: R/S
+wait: 30                       => D,IN=?
+keys: RCL 08 196.9 *           => 3,551.69
+keys: 28 R/S                   => dP V Q
+keys: A                        => INH2O=?
+keys: R/S
+wait: 30                       => D,IN=?
+keys: RCL 08 196.9 *           => 3,401.48

@@ -1,0 +1,80 @@
+; model: 41cv
+; title: Test Statistics for the Correlation Coefficient
+; source: HP-41 Users' Library Solutions: Test Statistics
+; source: https://literature.hpcalc.org/community/hp41-ul-teststat-en.pdf
+
+01 LBL "CORRTS"
+02 FIX 2
+03 "COR. COEF. T.S."
+04 AVIEW
+05 PSE
+06 "N ?"
+07 PROMPT
+08 STO 01
+09 3
+10 X<>Y
+11 X<=Y?
+12 GTO 09
+13 "R ?"
+14 PROMPT
+15 STO 00
+16 XEQ 00
+17 RCL 01
+18 2
+19 -
+20 1
+21 RCL 00
+22 X↑2
+23 -
+24 /
+25 SQRT
+26 RCL 00
+27 *
+28 "T"
+29 GTO 11
+30 LBL E
+31 "RHO NAUGHT ?"
+32 PROMPT
+33 STO 02
+34 XEQ 00
+35 RCL 00
+36 1
+37 +
+38 1
+39 RCL 00
+40 -
+41 /
+42 1
+43 RCL 02
+44 -
+45 *
+46 1
+47 RCL 02
+48 +
+49 /
+50 LN
+51 RCL 01
+52 3
+53 -
+54 SQRT
+55 *
+56 2
+57 /
+58 "Z"
+59 LBL 11
+60 "⊢="
+61 ARCL X
+62 AVIEW
+63 STOP
+64 RTN
+65 LBL 00
+66 ABS
+67 1
+68 X<>Y
+69 X>Y?
+70 GTO 09
+71 RTN
+72 LBL 09
+73 0
+74 /
+75 .END.

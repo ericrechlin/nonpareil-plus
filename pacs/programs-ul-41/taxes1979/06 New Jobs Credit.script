@@ -1,0 +1,15 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: 1979 Taxes, book page 37 (PDF page 41), example
+raw: 06 New Jobs Credit.txt
+xeq: SIZE
+keys: 003
+xeq: JOBS                      => 1 YR. WAGES ?
+keys: 25000 R/S                => 1979 FUTA ?
+keys: 100000 R/S               => 2 YR. WAGES ?
+keys: 20000 R/S                => (c)=$25,000.00
+keys: R/S                      => L3=$30,000.00
+keys: R/S                      => L4=$25,000.00
+keys: R/S                      => (c)=$20,000.00
+keys: R/S                      => L7=$12,500.00
+keys: R/S                      => L8=$5,000.00
+keys: R/S                      => L9=$17,500.00

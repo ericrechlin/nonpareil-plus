@@ -1,0 +1,7 @@
+model: 41cx
+module: CARD-RDR.MOD
+raw: 03b Pinball DTXR-W.txt
+source: HP-41 Users' Library Solutions: Games II, Pinball, Appendix C (PDF page 51), utility routine DTXR/W
+# The routine reads and writes magnetic cards (RDTAX, WDTAX), which a script cannot feed. LBL A (read)
+# shows "READ SIDE 1" (steps 5-6) and waits for the card.
+xeq: A                         => READ SIDE 1

@@ -1,0 +1,19 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Geometry, book page 65 (PDF page 71), example
+raw: 10 Distance Between Lines in Space.txt
+xeq: SIZE
+keys: 014
+# the AVIEW of the title is replaced at once by the first prompt
+xeq: DIST                      => X1 ?
+keys: 30 R/S                   => Y1 ?
+keys: 14 R/S                   => Z1 ?
+keys: 10 R/S                   => X1-PRIME ?
+keys: 0 R/S                    => Y1-PRIME ?
+keys: 46 R/S                   => Z1-PRIME ?
+keys: 10 R/S                   => X2 ?
+keys: 124 R/S                  => Y2 ?
+keys: 50 R/S                   => Z2 ?
+keys: 30 CHS R/S               => X2-PRIME ?
+keys: 0 R/S                    => Y2-PRIME ?
+keys: 36 R/S                   => Z2-PRIME ?
+keys: 16 R/S                   => D=2.5940

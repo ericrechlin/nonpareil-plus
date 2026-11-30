@@ -1,0 +1,25 @@
+# Primary Statistics I PDF58-59: both normal distribution examples, four source sides.
+fix 2
+key A
+card ST-09A2.xml
+card ST-09A2-2.xml
+input 1.18
+key C
+expect 0.20
+input 1.18
+key D
+expect 0.12
+input 2.28
+key CHS
+key D
+expect 0.99
+input 2.28
+key CHS
+key C
+expect 0.03
+input 0.12
+key E
+expect 1.18
+input 0.95
+key E
+expect -1.65

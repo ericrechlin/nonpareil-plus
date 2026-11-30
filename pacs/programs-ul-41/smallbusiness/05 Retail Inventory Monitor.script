@@ -1,0 +1,40 @@
+model: 41cv
+raw: 05 Retail Inventory Monitor.txt
+source: HP-41 Users' Library Solutions, Small Business, Retail Inventory Monitor, page 30 (PDF page 36), example
+# The book elides the middle transactions ("..."): the purchases 25 units at 300/2 and 1 at 1500/5, and the
+# sales 15 at 225/1 and 100 at 175/1 are keyed here from the example's data.
+keys: USER
+xeq: SIZE
+keys: 006
+xeq: FIX
+keys: 2
+xeq: RET                       => INIT. QUANT. ?
+keys: 1000 R/S                 => INIT. COST ?
+keys: 150000 R/S               => QTY <PURCH>?
+keys: 100 R/S                  => COST ?
+keys: 100 R/S                  => UNIT OF COST
+keys: 1 R/S A                  => QTY <PURCH>?
+keys: 25 R/S                   => COST ?
+keys: 300 R/S                  => UNIT OF COST
+keys: 2 R/S A                  => QTY <PURCH>?
+keys: 1 R/S                    => COST ?
+keys: 1500 R/S                 => UNIT OF COST
+keys: 5 R/S B                  => QTY <SOLD> ?
+keys: 15 R/S                   => COST ?
+keys: 225 R/S                  => UNIT OF COST
+keys: 1 R/S B                  => QTY <SOLD> ?
+keys: 100 R/S                  => COST ?
+keys: 175 R/S                  => UNIT OF COST
+keys: 1 R/S B                  => QTY <SOLD> ?
+keys: 1000 R/S                 => COST ?
+keys: 1300 R/S                 => UNIT OF COST
+keys: 10 R/S C                 => PURCH.=$126.00
+# A 12-character display shows the last 12 cells of each message.
+keys: R/S                      => ALES=$1,115.00
+keys: R/S                      => ND INV.=$11.00
+keys: R/S                      => VAL.=$1,488.45
+# The book prints C.G.S.=$16,2447.38 (comma misplaced); the value is (150000+14050)/1126*1115 = 162,447.38.
+keys: R/S                      => G.S.=$162,447.38
+keys: R/S                      => EXP.=$14,050.00
+keys: R/S                      => SS=$150,875.00
+keys: R/S                      => MARGIN=%90.02

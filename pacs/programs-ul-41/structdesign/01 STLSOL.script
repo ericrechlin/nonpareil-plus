@@ -1,0 +1,125 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Structural Design, STLSOL, book pages 4-6 (PDF pages 10-12), sample problems 1 (W12x53 beam) and 2 (W14x90 column)
+module: 82143a.mod
+# SIZE 030 first (the book: "set size to at least 30"). The book reads the section properties of W12X53 from the cassette
+# tape; the emulated 41 has no tape drive, so DESIGNATION? is answered with R/S alone and the special-section prompts
+# are keyed with the W12X53 values the book lists in Appendix C (book page 81, PDF page 87): A=15.6, d=12.06, bf=9.995,
+# tf=.575, tw=.345, Sx=70.6, rx=5.23, Sy=19.2, ry=2.48, rt=2.71 (sample 2: W14X90, book page 82, PDF page 89: 26.5, 14.02, 14.52, .71, .44, 143,
+# 6.14, 49.9, 3.7, 3.99). Everything after that is as the book keys it.
+xeq: SIZE
+keys: 030
+raw: 01 STLSOL.txt
+xeq: STLSOL                    => COLUMN?
+keys: N R/S                    => NEW SHAPE?
+keys: Y R/S                    => DESIGNATION?
+keys: R/S                      => A=
+keys: 15.6 R/S                 => d=
+keys: 12.06 R/S                => BF=
+keys: 9.995 R/S                => TF=
+keys: .575 R/S                 => TW=
+keys: .345 R/S                 => SX=
+keys: 70.6 R/S                 => RX=
+keys: 5.23 R/S                 => SY=
+keys: 19.2 R/S                 => RY=
+keys: 2.48 R/S                 => RT=
+keys: 2.71 R/S                 => REVIEW?
+keys: N R/S                    => MAKE FILE?
+keys: N R/S                    => NEW DESIGN?
+keys: Y R/S                    => FYLD=
+keys: 36 R/S                   => L=
+keys: 240 R/S                  => Lb=
+keys: 240 R/S                  => MX=
+keys: 1191 R/S                 => MY=
+keys: 104.4 R/S                => CHANGES?
+# The printer is attached (82143A module), so the results are printed, as the book says ("if printer is in use you need not
+# press R/S"). The printed lines are checked in order; the comparison shows a character the printer table has no Unicode for as #
+# (written print:## because a # after a space would start a comment).
+print: (graphics)
+print: PROPERTIES
+print: A=15.60
+print: d=12.06
+print: b#=10.00
+print:##=0.58
+print:##=0.35
+print: SX=70.60
+print:##=5.23
+print: SY=19.20
+print:##=2.48
+print:##=2.71
+print: DESIGN DATA
+print: FYLD=36.00
+print: L=240.00
+print: Lb=240.00
+print: MX=1#191.00
+print: MY=104.40
+print: Lc EXCEEDED
+print: FbX=22.00
+print: FbY=27.00
+print:#b#=16.87
+print:#b#=5.44
+print: 0.97<=1.00
+keys: N R/S                    => NEW PRGM?
+keys: N R/S                    => 0.00
+xeq: STLSOL                    => COLUMN?
+keys: Y R/S                    => NEW SHAPE?
+keys: Y R/S                    => DESIGNATION?
+keys: R/S                      => A=
+keys: 26.5 R/S                 => d=
+keys: 14.02 R/S                => BF=
+keys: 14.52 R/S                => TF=
+keys: .71 R/S                  => TW=
+keys: .44 R/S                  => SX=
+keys: 143 R/S                  => RX=
+keys: 6.14 R/S                 => SY=
+keys: 49.9 R/S                 => RY=
+keys: 3.7 R/S                  => RT=
+keys: 3.99 R/S                 => REVIEW?
+keys: N R/S                    => MAKE FILE?
+keys: N R/S                    => NEW DESIGN?
+keys: Y R/S                    => FYLD=
+keys: 36 R/S                   => KX=
+keys: 1.2 R/S                  => LX=
+keys: 288 R/S                  => KY=
+keys: 1 R/S                    => LY=
+keys: 288 R/S                  => COMBINED?
+keys: Y R/S                    => MX=
+keys: 1440 R/S                 => MY=
+keys: 0 R/S                    => P=
+keys: 262 R/S                  => CMX=
+keys: .4 R/S                   => CMY=
+keys: 0 R/S                    => Lb=
+keys: 288 R/S                  => CHANGES?
+keys: N R/S                    => NEW PRGM?
+keys: N R/S                    => 0.00
+print: (graphics)
+print: PROPERTIES
+print: A=26.50
+print: d=14.02
+print: b#=14.52
+print:##=0.71
+print:##=0.44
+print: SX=143.00
+print:##=6.14
+print: SY=49.90
+print:##=3.70
+print:##=3.99
+print: DESIGN DATA
+print: FYLD=36.00
+print: KX=1.20
+print: LX=288.00
+print: KY=1.00
+print: LY=288.00
+print: MX=1#440.00
+print: MY=0.00
+print: P=262.00
+print: CMX=0.40
+print: CMY=0.00
+print: Lc EXCEEDED
+print: Fa=15.59
+print: Pa=413.25
+print:#a=9.89
+print: FbX=22.00
+print: FbY=27.00
+print:#b#=10.07
+print:#b#=0.00
+print: 0.91<=1.00

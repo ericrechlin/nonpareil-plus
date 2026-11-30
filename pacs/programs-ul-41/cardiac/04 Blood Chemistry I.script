@@ -1,0 +1,26 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Cardiac/Pulmonary, book pages 26 (PDF page 32), examples 1 and 2
+# model 41cx: the program (344 bytes) does not fit the emulated 41cv's free program memory (tool limit).
+raw: 04 Blood Chemistry I.txt
+xeq: SIZE
+keys: 012
+xeq: ACID                      => PCO2=0.00?
+keys: 45 R/S                   => PH=0.00?
+keys: 7.35 R/S                 => HGB=0.00?
+keys: 16 R/S                   => TCO2=25.39
+keys: R/S                      => BE=-1.36
+keys: R/S                      => HCO3-=24.01
+keys: XEQ ALPHA P O shift 2 ALPHA => PO2=0.00?
+keys: 75 R/S                   => PCO2=45.00?
+keys: R/S                      => PH=7.35?
+keys: R/S                      => BT=0.00?
+keys: 40 R/S                   => VPO2=59.70
+keys: R/S                      => % SAT=90.92
+keys: D                        => % SAT=90.92?
+keys: R/S                      => HGB=16.00?
+keys: R/S                      => O2 CONT=19.68
+keys: shift E                  => 19.68
+keys: 75 C                     => % SAT=95.08
+keys: D                        => % SAT=95.08?
+keys: R/S                      => HGB=16.00?
+keys: R/S                      => O2 CONT=20.62

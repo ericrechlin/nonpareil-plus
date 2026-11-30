@@ -1,0 +1,25 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Fluid Dynamics and Hydraulics, book page 68 (PDF page 72), K = 1.4, A/A* = 1.5 example
+raw: 09 Compressible Flow in Variable Area Ducts.txt
+keys: USER
+xeq: SIZE
+keys: 009
+xeq: FIX
+keys: 4
+xeq: COMFLO                    => LBL A OR B ?
+keys: A                        => K ?
+keys: 1.4 R/S                  => A/A* ?
+keys: 1.5 R/S                  => GUESS FOR M?
+keys: .5 R/S                   => M=0.4303
+keys: A                        => K ?
+keys: 1.4 R/S                  => A/A* ?
+keys: 1.5 R/S                  => GUESS FOR M?
+keys: 1.5 R/S                  => M=1.8541
+keys: B                        => K ?
+keys: 1.4 R/S                  => M ?
+keys: .4303 R/S                => T/Ta=0.9643
+keys: R/S                      => P/Pa=0.8805
+keys: B                        => K ?
+keys: 1.4 R/S                  => M ?
+keys: 1.8541 R/S               => T/Ta=0.5926
+keys: R/S                      => P/Pa=0.1602

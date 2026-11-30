@@ -1,0 +1,14 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Control Systems, book page 29 (PDF page 35), example
+raw: 05 Routh Test for Continuous and Discrete Time System Stability.txt
+xeq: SIZE
+keys: 026
+xeq: ROUTH                     => N?
+keys: 4 R/S                    => A0?
+keys: 1 R/S                    => A1?
+keys: 2 R/S                    => A2?
+keys: 1 R/S                    => A3?
+keys: 4 R/S                    => A4?
+keys: 4 R/S                    => TEST? SHIFT?
+# the first column 1, 2, -1, 12, 4 is shown with PSE; the steady display is the final one
+xeq: TEST                      => RHP ROOTS 2

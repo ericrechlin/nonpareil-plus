@@ -1,0 +1,25 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Antennas, book page 45 (PDF page 51), 10 foot parabolic antenna at 6.175 GHz
+raw: 09 Parabolic Antenna Calculations.txt
+xeq: SIZE
+keys: 007
+xeq: FIX
+keys: 2
+xeq: SF
+keys: 00
+xeq: CF
+keys: 01
+# 1. gain at 55% efficiency
+xeq: GAIN                      => FREQ.?
+keys: 6.175 R/S                => % EFF.?
+keys: 55 R/S                   => DIA. ?
+keys: 10 R/S                   => dB1=43.30
+# 2. 3 dB beamwidth (the frequency and efficiency are not asked again)
+keys: XEQ ALPHA shift 3 shift D B ALPHA => DIA. ?
+keys: 10 R/S
+# 3. 15 dB beamwidth
+keys: XEQ ALPHA N shift D B ALPHA => N?
+keys: 15 R/S
+# 4. dB down at 1 degree off axis
+keys: XEQ ALPHA shift D B ALPHA
+keys: 1 R/S                    => dB=10.38

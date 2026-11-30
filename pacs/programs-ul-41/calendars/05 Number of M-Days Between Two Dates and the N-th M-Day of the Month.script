@@ -1,0 +1,17 @@
+model: 41cx
+# 41cx: the loader imports the RAW before the script runs, and the 41cv default memory holds about 310 bytes of program (this one has 332).
+source: HP-41 Users' Library Solutions: Calendars, book page 30 (PDF page 34), examples 1 and 2
+raw: 05 Number of M-Days Between Two Dates and the N-th M-Day of the Month.txt
+xeq: SIZE
+keys: 005
+# Example 1: Saturdays between July 4, 1776 and July 4, 1976
+xeq: NDAYS                     => M-DAY ?
+keys: 6 R/S                    => DATE 1 ?
+keys: 7.041776 R/S             => DATE 2 ?
+keys: 7.041976 R/S             => 10436 TIMES
+# Example 2: the second Wednesday of June, 1984
+xeq: NTHDAY                    => MONTH ?
+keys: 6 R/S                    => YEAR ?
+keys: 1984 R/S                 => M-DAY ?
+keys: 3 R/S                    => NUM. ?
+keys: 2 R/S                    => 6-13-1984

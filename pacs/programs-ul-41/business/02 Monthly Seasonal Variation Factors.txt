@@ -1,0 +1,87 @@
+; model: 41cv
+; title: Monthly Seasonal Variation Factors
+; source: HP-41 Users' Library Solutions: Business Stat/Marketing/Sales
+; source: https://literature.hpcalc.org/community/hp41-ul-business-en.pdf
+
+01 LBL "SV"
+02 SF 21
+03 12
+04 STO 00
+05 1
+06 LBL 00
+07 FIX 0
+08 CF 29
+09 "MONTH "
+10 ARCL X
+11 "⊢=?"
+12 PROMPT
+13 FIX 2
+14 SF 29
+15 STO IND Y
+16 RDN
+17 1
+18 +
+19 13
+20 X<>Y
+21 X<=Y?
+22 GTO 00
+23 LBL 01
+24 RCL 01
+25 2
+26 /
+27 RCL 02
+28 STO 01
+29 +
+30 RCL 03
+31 STO 02
+32 +
+33 RCL 04
+34 STO 03
+35 +
+36 RCL 05
+37 STO 04
+38 +
+39 RCL 06
+40 STO 05
+41 +
+42 RCL 07
+43 STO 06
+44 +
+45 RCL 08
+46 STO 07
+47 +
+48 RCL 09
+49 STO 08
+50 +
+51 RCL 10
+52 STO 09
+53 +
+54 RCL 11
+55 STO 10
+56 +
+57 RCL 12
+58 STO 11
+59 +
+60 RCL 13
+61 STO 12
+62 2
+63 /
+64 +
+65 RCL 00
+66 /
+67 "AVG="
+68 ARCL X
+69 AVIEW
+70 RCL 06
+71 X<>Y
+72 /
+73 1E2
+74 *
+75 "SV%="
+76 ARCL X
+77 AVIEW
+78 "NEXT MONTH=?"
+79 PROMPT
+80 STO 13
+81 GTO 01
+82 END ; printed .END. (the ROM lists END)

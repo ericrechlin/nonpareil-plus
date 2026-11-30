@@ -1,0 +1,30 @@
+model: 41cv
+module: 82143a.mod
+source: HP-41 Users' Library Solutions: HVAC, book page 7 (PDF 11), Seattle wall example
+raw: 02 Insulation Break Even Analysis.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 009
+xeq: INSUL                     => U=?
+keys: .28 R/S                  => $/BTU=?
+keys: 3.66 EEX CHS 6 R/S       => %INT=?
+keys: 11 R/S                   => %INF=?
+keys: 15 R/S                   => DEGDY=?
+keys: 5145 R/S                 => R=?
+keys: 11 R/S                   => $/FT2=?
+# With the printer plugged in (flag 55 set) YEARS=2.81 and YEARS=3.95 go to the tape and the program goes straight on
+# to the next R prompt; the book's [R/S]* after each result is for a calculator without a printer.
+keys: .25 R/S                  => R=?
+# The result is also on the stack (T after the next prompt's inputs): three R-down show it, a fourth restores the stack.
+keys: RDN
+keys: RDN
+keys: RDN                      => 2.81
+keys: RDN
+keys: 19 R/S                   => $/FT2=?
+keys: .4 R/S                   => R=?
+# The result is also on the stack (T after the next prompt's inputs): three R-down show it, a fourth restores the stack.
+keys: RDN
+keys: RDN
+keys: RDN                      => 3.95
+keys: RDN

@@ -1,0 +1,54 @@
+; model: 41cv
+; title: Wall and Ceiling Areas Estimate
+; source: HP-41 Users' Library Solutions: Home Construction Estimating
+; source: https://literature.hpcalc.org/community/hp41-ul-homeconst-en.pdf
+
+01 LBL "AREA"
+02 CLRG
+03 LBL B
+04 "HEIGHT ?"
+05 PROMPT
+06 STO 00
+07 LBL A
+08 "LENGTH ?"
+09 PROMPT
+10 "WIDTH ?"
+11 PROMPT
+12 *
+13 STO 04
+14 ST+ 01
+15 LASTX
+16 /
+17 LASTX
+18 +
+19 2
+20 *
+21 RCL 00
+22 *
+23 ST+ 02
+24 "OPENINGS ?"
+25 PROMPT
+26 -
+27 ST+ 03
+28 "N. WALL"
+29 XEQ 11
+30 RCL 04
+31 "CEIL."
+32 XEQ 11
+33 +
+34 "TOTAL"
+35 XEQ 11
+36 RCL 03
+37 "T.N. WALL"
+38 XEQ 11
+39 RCL 02
+40 "T.G. WALL"
+41 XEQ 11
+42 RCL 01
+43 "T. CEIL."
+44 LBL 11
+45 "⊢="
+46 ARCL X
+47 PROMPT
+48 RTN
+49 .END.

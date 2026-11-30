@@ -1,0 +1,43 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Control Systems, book page 13 (PDF page 19), example
+raw: 03 Frequency Response of a Third over a Fourth Order Transfer.txt
+xeq: SIZE
+keys: 012
+keys: XEQ ALPHA F R shift 2 ALPHA   => HZ OR RAD?
+keys: H Z R/S                  => dB?<Y,N>
+keys: Y R/S                    => MAG?<Y,N>
+keys: Y R/S                    => ??<Y,N>
+keys: Y R/S                    => N3?
+keys: 1 R/S                    => N2?
+keys: 0 R/S                    => N1?
+keys: 0 R/S                    => N0?
+keys: -.125 R/S                => D4?
+keys: 0 R/S                    => D3?
+keys: .375 R/S                 => D2?
+keys: 0 R/S                    => D1?
+keys: 0 R/S                    => D0?
+keys: 1 R/S                    => LOW FREQ?
+keys: .01 R/S                  => MULTIPLIER
+keys: 10 R/S                   => HIGH FREQ?
+keys: 1 R/S                    => FREQ=0.0100
+keys: R/S                      => dB=-18.0618
+keys: R/S                      => MAG=0.1250
+keys: R/S                      => ?=-179.8810
+keys: R/S                      => FREQ=0.1000
+keys: R/S                      => dB=-11.1638
+keys: R/S                      => MAG=0.2766
+keys: R/S                      => ?=-111.4306
+# KNOWN DIFFERENCE: the book prints FREQ=1.000 (page 14); every other FREQ line has four decimals and the
+# calculator shows 1.0000 in FIX 4, so the book's display line is a typographical slip.
+keys: R/S                      => FREQ=1.0000
+keys: R/S                      => dB=8.5189
+keys: R/S                      => MAG=2.6665
+keys: R/S                      => ?=-0.6448
+# second example (book page 14): response at 0 rad, 1E-40 for zero
+xeq: RG                        => LOW FREQ?
+keys: EEX CHS 40 R/S           => MULTIPLIER
+keys: 2 R/S                    => HIGH FREQ?
+keys: 0 R/S                    => EQ=1.0000E-40
+keys: R/S                      => dB=-18.0618
+keys: R/S                      => MAG=0.1250
+keys: R/S                      => ?=180.0000

@@ -1,0 +1,17 @@
+; model: 41cv
+; title: DESPEL Development Routine
+; source: HP-41C Standard Applications Handbook
+; source: https://literature.hpcalc.org/community/hp41-standard-en.pdf
+
+001 LBL "DESPEL"
+002 STO 07
+003 ASTO 00
+004 LBL 07
+005 " "
+006 ARCL 00
+007 ASTO 00
+008 ASHF
+009 ASTO IND 07
+010 DSE 07
+011 GTO 07
+012 RTN

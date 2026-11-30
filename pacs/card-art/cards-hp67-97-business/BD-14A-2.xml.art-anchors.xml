@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art-anchors version="1" card-file="BD-14A-2.xml" image-sha256="201f9004b05786b2ed96cf7901ad0c5e3856531604ca1d6362c2880bfd522a5b" card-sha256="4cab3cd4fd18d9efe28dd3ea8563af6622d341ec4f2c9fb8c52efe574d7fdff0" printed-id="BD1-14A">
+  <region key="A" row="normal" x="100" y="104" w="40" h="22" anchor-x2="240">
+    <ink x="102" y="106" w="36" h="18" />
+  </region>
+  <region key="B" row="normal" x="246" y="105" w="45" h="21" anchor-x2="537">
+    <ink x="248" y="107" w="41" h="17" />
+  </region>
+  <region key="C" row="normal" x="364" y="105" w="117" h="22" anchor-x2="845">
+    <ink x="366" y="107" w="113" h="18" />
+  </region>
+  <region key="D" row="normal" x="533" y="106" w="62" h="21" anchor-x2="1128">
+    <ink x="535" y="108" w="58" h="17" />
+  </region>
+  <region key="E" row="normal" blank="true" />
+</card-art-anchors>

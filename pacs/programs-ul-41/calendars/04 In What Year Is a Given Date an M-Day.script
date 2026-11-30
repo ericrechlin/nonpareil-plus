@@ -1,0 +1,17 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Calendars, book page 24 (PDF page 28), example 1 (the book's example ends with "..."); SIZE 002 as the instructions say
+raw: 04 In What Year Is a Given Date an M-Day.txt
+xeq: SIZE
+# The book's example keys SIZE 001, but the program stores into R01: its User Instructions (PDF page 29) and the
+# registers page give SIZE 002, which is what is keyed here (a printed error; see the book README).
+keys: 002
+# When starting in 1949, is May 11 a Sunday?
+# the hyphen of M-DAY is typed in ALPHA with SHIFT -
+keys: XEQ ALPHA M shift - D A Y ALPHA => MONTH ?
+keys: 5 R/S                    => DAY ?
+keys: 11 R/S                   => M-DAY ?
+keys: 0 R/S                    => START.YEAR ?
+keys: 1949 R/S                 => 1952
+keys: R/S                      => 1958
+keys: R/S                      => 1969
+keys: R/S                      => 1975

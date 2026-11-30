@@ -1,0 +1,20 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Civil Engineering, book pages 21-22 (PDF pages 25-26), examples 1 and 2
+raw: 04 Properties of Special Sections.txt
+keys: USER
+xeq: SIZE
+keys: 004
+# Example 1: rectangle 90 x 42.5 cm
+xeq: REC                       => a?
+keys: 90 R/S                   => b?
+keys: 42.5 R/S                 => IX?
+keys: R/S
+keys: C                        => IX=2.582E6
+keys: E                        => IY=575.7E3
+# Example 2: circle, diameter 56 cm
+xeq: CIR                       => a?
+keys: 56 R/S                   => b?
+keys: R/S                      => IX?
+keys: R/S
+keys: C                        => IX=482.7E3
+keys: D                        => A=2.463E3

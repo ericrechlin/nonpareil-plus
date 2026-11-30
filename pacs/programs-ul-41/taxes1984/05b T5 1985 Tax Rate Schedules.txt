@@ -1,0 +1,152 @@
+; model: 41cx
+; title: T5 1985 Tax Rate Schedules
+; source: HP-41 Users' Library Solutions: 1984 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1984-en.pdf
+
+; T5 - 1985 tax rate schedules, listing on book page 65 (PDF 69); 142 steps, 431 bytes as the description says.
+; Wrapped printed lines (texts, GTO IND 01, numbers over 12 characters) are written as one step, digits joined.
+; Step 03 wraps after the space: "85 TAX " / "RATE".
+; LOOK: step 31 prints .2192187 / 33; the 12th printed column is faint and its glyph shows only a top bar (a 7 or the top of a 3).
+;   The program reads the digits in groups of three (.239 115 104, .218 209 239, .552 551 552 ...), so 219 218 333 is meant; written .219218333.
+01 LBL "T5"
+02 SF 12
+03 "85 TAX RATE"
+04 CLX
+05 XEQ "U"
+06 CF 10
+07 XEQ "Z"
+08 21
+09 STO 00
+10 "TXABL"
+11 XEQ "Z"
+12 GTO 00
+13 LBL "R"
+14 SF 10
+15 LBL 00
+16 ENTER↑
+17 CLX
+18 STO 27
+19 RDN
+20 SF 09
+21 1 E1
+22 /
+23 GTO IND 01
+24 LBL 01
+25 .239115104
+26 ENTER↑
+27 1.112112233
+28 XEQ 11
+29 .218209239
+30 XEQ 12
+31 .219218333
+32 XEQ 12
+33 .552551552
+34 ENTER↑
+35 .444462
+36 XEQ 11
+37 770
+38 XEQ 09
+39 1436
+40 XEQ 09
+41 2758
+42 XEQ 09
+43 GTO 10
+44 LBL 03
+45 CF 09
+46 2
+47 *
+48 LBL 02
+49 LBL 05
+50 .354218219
+51 ENTER↑
+52 1.112224335
+53 XEQ 11
+54 .448426437
+55 XEQ 12
+56 .458552551
+57 XEQ 12
+58 1.104
+59 ENTER↑
+60 .54341
+61 XEQ 11
+62 1478
+63 XEQ 09
+64 2664
+65 XEQ 09
+66 2477
+67 XEQ 09
+68 5516
+69 XEQ 09
+70 GTO 10
+71 LBL 11
+72 STO 28
+73 RDN
+74 LBL 12
+75 RDN
+76 X<=0?
+77 RTN
+78 R↑
+79 1 E3
+80 *
+81 FRC
+82 X<>Y
+83 LASTX
+84 INT
+85 LBL 09
+86 -
+87 X>0?
+88 GTO 06
+89 RDN
+90 CLX
+91 RTN
+92 LBL 06
+93 10
+94 ST* 28
+95 CLX
+96 RCL 28
+97 FRC
+98 X<> 28
+99 INT
+100 %
+101 ST+ 27
+102 RDN
+103 X<>Y
+104 X>0?
+105 GTO 12
+106 X<>Y
+107 RTN
+108 LBL 04
+109 .239219213
+110 ENTER↑
+111 1.112312444
+112 XEQ 11
+113 .229323333
+114 XEQ 12
+115 .333552551
+116 XEQ 12
+117 .552
+118 ENTER↑
+119 .37332
+120 XEQ 11
+121 1103
+122 XEQ 09
+123 1655
+124 XEQ 09
+125 2206
+126 XEQ 09
+127 2759
+128 XEQ 09
+129 LBL 10
+130 RCL 27
+131 5
+132 FS?C 09
+133 ST+ X
+134 *
+135 "TX85"
+136 FS?C 10
+137 RTN
+138 "⊢ "
+139 XEQ "X"
+140 ADV
+141 ADV
+142 .END.

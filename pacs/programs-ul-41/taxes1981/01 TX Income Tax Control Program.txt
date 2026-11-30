@@ -1,0 +1,99 @@
+; model: 41cv
+; title: TX Income Tax Control Program
+; source: HP-41 Users' Library Solutions: 1981 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1981-en.pdf
+
+; TX - Control Program for the Income Tax Program Package, book pages 8-11 (PDF pages 12-15); listing on book page 10.
+01 LBL "TX"
+02 LBL 14
+03 " INCOME TAX"
+04 PROMPT
+05 SF 05
+06 GTO "FT"
+07 LBL "T1"
+08 SF 05
+09 SF 25
+10 GTO "ST"
+11 CF 25
+12 GTO 14
+13 LBL "ZB"
+14 17
+15 GTO IND 08
+16 LBL 05
+17 LBL 02
+18 11
+19 +
+20 LBL 04
+21 LBL 01
+22 6
+23 +
+24 LBL 03
+25 1 E2
+26 *
+27 RTN
+28 LBL "P"
+29 ADV
+30 SF 12
+31 FS? 21
+32 AVIEW
+33 STO 07
+34 RDN
+35 RTN
+36 LBL "S"
+37 7
+38 STO 07
+39 RDN
+40 "STATUS"
+41 LBL "X"
+42 ISG 07
+43 LBL 00
+44 RCL IND 07
+45 RND
+46 "⊢: "
+47 FS? 21
+48 AVIEW
+49 ARCL X
+50 CF 22
+51 FC? 03
+52 PROMPT
+53 FS? 21
+54 VIEW X
+55 CLD
+56 FC? 22
+57 RTN
+58 X<>Y
+59 RDN
+60 STO IND 07
+61 RND
+62 RTN
+63 LBL "V"
+64 SF 19
+65 LBL "Y"
+66 "⊢="
+67 RND
+68 FS? 21
+69 AVIEW
+70 FS? 21
+71 VIEW X
+72 CLD
+73 ARCL X
+74 FC?C 19
+75 FC? 04
+76 FS? 21
+77 RTN
+78 PROMPT
+79 RTN
+80 LBL "Z"
+81 "TOT PD"
+82 XEQ "X"
+83 -
+84 ENTER↑
+85 FC?C 08
+86 STO 05
+87 "BAL DUE"
+88 X<0?
+89 "RFND"
+90 ABS
+91 BEEP
+92 XEQ "V"
+93 END

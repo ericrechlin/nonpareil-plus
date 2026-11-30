@@ -1,0 +1,109 @@
+; model: 41cv
+; title: Transmission Line Impedance
+; source: HP-41 Users' Library Solutions: Electrical Engineering
+; source: https://literature.hpcalc.org/community/hp41-ul-electrical-en.pdf
+
+01 LBL "OP"
+02 STO 00
+03 RDN
+04 /
+05 2
+06 *
+07 LN
+08 120
+09 *
+10 RCL 00
+11 SQRT
+12 /
+13 GTO 05
+14 LBL "SW"
+15 STO 00
+16 RDN
+17 4
+18 *
+19 /
+20 1/X
+21 LOG
+22 138
+23 *
+24 RCL 00
+25 SQRT
+26 /
+27 GTO 05
+28 LBL B
+29 STO 00
+30 RDN
+31 STO 01
+32 RDN
+33 STO 02
+34 RDN
+35 STO 03
+36 RCL 01
+37 /
+38 2
+39 /
+40 X↑2
+41 1
+42 +
+43 SQRT
+44 1/X
+45 2
+46 *
+47 RCL 03
+48 *
+49 RCL 02
+50 /
+51 LOG
+52 276
+53 *
+54 RCL 00
+55 SQRT
+56 /
+57 GTO 05
+58 LBL "P"
+59 STO 00
+60 RDN
+61 STO 01
+62 RDN
+63 STO 02
+64 RDN
+65 STO 03
+66 RCL 01
+67 /
+68 1/X
+69 2
+70 *
+71 X↑2
+72 1
+73 +
+74 SQRT
+75 RCL 01
+76 *
+77 RCL 02
+78 /
+79 4
+80 *
+81 LOG
+82 69
+83 *
+84 RCL 00
+85 SQRT
+86 /
+87 GTO 05
+88 LBL C
+89 STO 00
+90 RDN
+91 /
+92 LN
+93 60
+94 *
+95 RCL 00
+96 SQRT
+97 /
+98 LBL 05
+99 FIX 2
+100 "Z0="
+101 ARCL X
+102 AVIEW
+103 STOP
+104 .END.

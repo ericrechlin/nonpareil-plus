@@ -1,0 +1,87 @@
+; model: 41cv
+; title: Spring Constant
+; source: HP-41 Users' Library Solutions: Mechanical Engineering
+; source: https://literature.hpcalc.org/community/hp41-ul-mechanical-en.pdf
+
+01 LBL "SP"
+02 FIX 2
+03 LBL A
+04 "X1?"
+05 PROMPT
+06 STO 00
+07 LBL B
+08 "F1?"
+09 PROMPT
+10 STO 01
+11 LBL C
+12 "X2?"
+13 PROMPT
+14 STO 02
+15 LBL D
+16 "F2?"
+17 PROMPT
+18 STO 03
+19 LBL E
+20 "K?"
+21 PROMPT
+22 STO 04
+23 STOP
+24 LBL "X1"
+25 XEQ 01
+26 RCL 02
+27 +
+28 STO 00
+29 "X1="
+30 GTO 05
+31 LBL "F1"
+32 XEQ 00
+33 RCL 03
+34 +
+35 STO 01
+36 "F1="
+37 GTO 05
+38 LBL "X2"
+39 XEQ 01
+40 CHS
+41 RCL 00
+42 +
+43 STO 02
+44 "X2="
+45 GTO 05
+46 LBL "F2"
+47 XEQ 00
+48 CHS
+49 RCL 01
+50 +
+51 STO 03
+52 "F2="
+53 GTO 05
+54 LBL "K"
+55 RCL 01
+56 RCL 03
+57 -
+58 RCL 02
+59 RCL 00
+60 -
+61 /
+62 STO 04
+63 "K="
+64 LBL 05
+65 ARCL X
+66 AVIEW
+67 STOP
+68 LBL 01
+69 RCL 03
+70 RCL 01
+71 -
+72 RCL 04
+73 /
+74 RTN
+75 LBL 00
+76 RCL 02
+77 RCL 00
+78 -
+79 RCL 04
+80 *
+81 RTN
+82 .END.

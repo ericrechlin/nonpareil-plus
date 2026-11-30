@@ -1,0 +1,20 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Optometry 2, book page 24 (PDF 30), example
+raw: 06 Toric Contact Lens Parameters.txt
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 008
+xeq: PARA                      => SPH? CYL? AX
+keys: 2 CHS ENTER
+keys: 3 CHS ENTER
+keys: 180 R/S                  => KFR ?
+keys: 44 R/S                   => KSR ?
+keys: 48 R/S                   => KFCL ?
+keys: 44.5 R/S                 => KSCL ?
+keys: 47.5 R/S                 => P=-2.50
+keys: R/S                      => R=7.58
+keys: R/S                      => AX=180.00
+keys: R/S                      => P=-4.50
+keys: R/S                      => R=7.11
+keys: R/S                      => AX=90.00

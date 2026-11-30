@@ -1,0 +1,71 @@
+; model: 41cx
+; title: TX Income Tax Control Program
+; source: HP-41 Users' Library Solutions: 1980 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1980-en.pdf
+
+; TX - Income Tax Control Program, book pages 11-13 (PDF pages 15-17); listing on book page 12.
+01 LBL "TX"
+02 SF 21
+03 SF 12
+04 " INCOME TAX"
+05 ADV
+06 AVIEW
+07 "FT"
+08 GTO "?"
+09 LBL "X"
+10 ISG 07
+11 CLD
+12 RCL IND 07
+13 RND
+14 "⊢: "
+15 ARCL X
+16 CF 22
+17 PROMPT
+18 FC? 22
+19 RTN
+20 X<>Y
+21 RDN
+22 STO IND 07
+23 RND
+24 RTN
+25 LBL "Y"
+26 SF 21
+27 RND
+28 "⊢="
+29 ARCL X
+30 AVIEW
+31 RTN
+32 LBL "?"
+33 ASTO L
+34 SF 25
+35 GTO IND L
+36 GTO 01
+37 LBL "="
+38 ASTO L
+39 SF 25
+40 XEQ IND L
+41 FS? 25
+42 RTN
+43 LBL 01
+44 "LOAD "
+45 ARCL L
+46 PROMPT
+47 LBL "Z"
+48 "WHLD"
+49 XEQ "X"
+50 "PYMTS"
+51 XEQ "X"
+52 +
+53 "TOT PD"
+54 XEQ "Y"
+55 -
+56 ENTER↑
+57 STO 05
+58 "BAL DUE="
+59 X<0?
+60 "RFND="
+61 ABS
+62 ARCL X
+63 BEEP
+64 AVIEW
+65 END

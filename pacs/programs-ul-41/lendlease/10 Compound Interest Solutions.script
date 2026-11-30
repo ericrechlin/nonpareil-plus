@@ -1,0 +1,28 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Lending and Leasing, book pages 69-70 (PDF pages 75-76), examples 1-4
+raw: 10 Compound Interest Solutions.txt
+xeq: FIX
+keys: 2
+keys: USER
+xeq: SIZE
+keys: 010
+# Example 1: mortgage payment
+xeq: MONEY                     => 0.00
+keys: 30 shift A               => N=360.00
+keys: 50000 C                  => PV=50,000.00
+keys: 10.5 shift B             => I=0.88
+keys: D                        => PMT=-457.37
+# Example 2: remaining balance after 6 years
+keys: 6 shift A                => N=72.00
+keys: E                        => FV=-48,018.77
+# Example 3: monthly deposit, BEGIN mode
+keys: shift E                  => 0.00
+keys: shift C                  => BEGIN
+keys: 4000 E                   => FV=4,000.00
+keys: 3 shift A                => N=36.00
+keys: 6 shift B                => I=0.50
+keys: D                        => PMT=-101.18
+# Example 4: interest rate
+keys: 4025.50 E                => FV=4,025.50
+keys: B                        => I=0.53
+keys: 12 *                     => 6.40

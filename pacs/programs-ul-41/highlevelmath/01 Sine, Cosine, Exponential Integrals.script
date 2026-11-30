@@ -1,0 +1,12 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: High-Level Math, book page 2 (PDF page 6), examples 1-6
+raw: 01 Sine, Cosine, Exponential Integrals.txt
+xeq: SIZE
+keys: 004
+xeq: SI
+keys: .69 A                    => SI(0.69)=0.67
+keys: 9.8 A                    => SI(9.80)=1.67
+keys: 1.38 B                   => CI(1.38)=0.46
+keys: 5 B                      => CI(5.00)=-0.19
+keys: 1.59 C                   => EI(1.59)=3.57
+keys: .61 C                    => EI(0.61)=0.80

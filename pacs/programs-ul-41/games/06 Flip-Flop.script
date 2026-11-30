@@ -1,0 +1,9 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Games, book page 41 (PDF page 45), example
+raw: 06 Flip-Flop.txt
+xeq: SIZE
+keys: 013
+xeq: FLIP                      => 0,000010000
+keys: 5                        => 5,000101000
+keys: 6                        => 6,000110100
+keys: 5                        => 5,000001100

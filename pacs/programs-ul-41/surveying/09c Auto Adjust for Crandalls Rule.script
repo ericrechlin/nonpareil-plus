@@ -1,0 +1,7 @@
+model: 41cx
+module: CARD-RDR.MOD
+source: HP-41 Users' Library Solutions: Surveying, book page 79 (PDF page 85), which says Crandall's Rule works similarly, example
+raw: 09c Auto Adjust for Crandalls Rule.txt
+# The program reads the data card written by TRVAA (RDTAX), which a script cannot feed; the example is run to
+# the card prompt only. The book shows LAST CARD (steps 4-7), then the card reader's own prompt.
+xeq: AACDL                      => CARD

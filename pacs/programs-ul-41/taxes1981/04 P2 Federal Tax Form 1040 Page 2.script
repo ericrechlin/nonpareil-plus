@@ -1,0 +1,32 @@
+model: 41cv
+source: HP-41 Users' Library Solutions, 1981 Taxes, Federal Tax (Form 1040, Page 2), page 27 (PDF page 31), example
+# "TX", "TR", "P2" and "TT" loaded; flags 01 and 19 clear (no "SA" or alternative tax program).
+# "TX" supplies the subroutines "P", "S", "X", "Y", "V", "Z".
+xeq: SIZE
+keys: 028
+raw: 01 TX Income Tax Control Program.txt
+raw: 02 TR Federal Tax Rate Schedules.txt
+raw: 04 P2 Federal Tax Form 1040 Page 2.txt
+raw: 05 TT Tax Table Adjustment Subroutine.txt
+xeq: FIX
+keys: 2
+# The example continues the page 1 example: the 7 exemptions are already in register 09 (not keyed in this example).
+keys: 7
+keys: STO 09
+keys: XEQ ALPHA P shift 2 ALPHA   => 1040 P2
+keys: R/S                      => STATUS: 0.00
+keys: 2 R/S                    => AGI: 0.00
+keys: 32903.06 R/S             => DEDS: 0.00
+keys: 2248.87 R/S              => L32c=30,654.19
+keys: R/S                      => EXMPS=7,000.00 # KNOWN DIFFERENCE: the book prints the label EXEMPS=, the listing (step 30) is "EXMPS"
+keys: R/S                      => XABL=23,654.19
+keys: R/S                      => TAX TABLE
+keys: R/S                      => TAX=4,193.00
+keys: R/S                      => CRDTS: 0.00
+keys: 312.5 R/S                => NET=3,880.50
+keys: R/S                      => MIN TX: 0.00
+keys: R/S                      => AMIN TX: 0.00
+keys: R/S                      => OTH TXS: 0.00
+keys: 561.95 R/S               => TOTL=4,442.45
+keys: R/S                      => TOT PD: 0.00
+keys: 4688.07 R/S              => RFND=245.62

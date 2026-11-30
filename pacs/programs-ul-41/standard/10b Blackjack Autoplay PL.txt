@@ -1,0 +1,39 @@
+; model: 41cv
+; title: Blackjack Autoplay PL
+; source: HP-41C Standard Applications Handbook
+; source: https://literature.hpcalc.org/community/hp41-standard-en.pdf
+
+001 LBL "PL"
+002 2
+003 SF 22
+004 LBL 02
+005 XEQ "DL"
+006 LBL 00
+007 RCL 24
+008 12
+009 ENTER↑
+010 10
+011 FS? 07
+012 CLX
+013 -
+014 X<=Y?
+015 GTO 01
+016 FC? 09
+017 GTO 01
+018 XEQ "HT"
+019 GTO 00
+020 LBL 01
+021 FS? 09
+022 XEQ "S"
+023 RCL 27
+024 RCL 21
+025 STO 27
+026 -
+027 X<0?
+028 GTO "PL"
+029 X=0?
+030 GTO 02
+031 2
+032 ST* 22
+033 GTO 02
+034 END

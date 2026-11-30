@@ -1,0 +1,22 @@
+model: 41cv
+raw: 05 Basic Statistics for Two Variables.txt
+source: HP-41 Users' Library Solutions, Business Stat/Marketing/Sales, Basic Statistics for Two Variables, page 34 (PDF page 38), example (grouped data)
+xeq: SIZE
+keys: 017
+keys: USER
+xeq: STAT                      => 0.0000
+keys: 4.8 ENTER 15.1 ENTER 1 B => 1.0000
+keys: 5.2 ENTER 11.5 ENTER 3 B => 4.0000
+keys: 4.1 ENTER 13.6 ENTER 2 B => 6.0000
+keys: 3.8 ENTER 14.3 ENTER 1 B => 7.0000
+keys: C                        => MEANX=4.6286
+keys: R/S                      => MEANY=13.0143
+keys: R/S                      => VX=13.2429
+keys: R/S                      => VY=11.5550
+keys: D                        => SX=0.6130
+keys: R/S                      => SY=1.5038
+keys: R/S                      => SX.=0.5675
+keys: R/S                      => SY.=1.3923
+keys: E                        => SXY=-0.6538
+keys: R/S                      => SXY.=-0.5604
+keys: R/S                      => VXY=-0.7093

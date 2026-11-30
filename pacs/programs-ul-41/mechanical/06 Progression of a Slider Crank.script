@@ -1,0 +1,34 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Mechanical Engineering, book page 41-42 (PDF pages 45 and 46), example 1
+raw: 06 Progression of a Slider Crank.txt
+keys: USER
+xeq: SIZE
+keys: 016
+xeq: PSC                       => N?
+keys: 4800 R/S                 => E?
+keys: 0 R/S                    => L?
+keys: 7 R/S                    => R?
+keys: 2 R/S                    => W=502.65
+keys: A                        => X=9.00
+keys: R/S                      => X=5.00
+keys: B
+keys: R/S
+keys: C
+keys: 0 R/S                    => X=9.00
+keys: R/S
+keys: D                        => V=0.00
+keys: R/S                      => d?=143.62
+keys: E                        => A=-649,701.96
+keys: R/S
+keys: C
+keys: 15 R/S                   => X=8.91
+keys: R/S
+keys: D                        => V=-332.20
+keys: R/S                      => d?=139.10
+keys: C
+keys: 225 R/S                  => X=5.44
+keys: R/S
+keys: D                        => V=564.22
+keys: R/S                      => d?=-103.69
+keys: E                        => A=354,181.29
+keys: R/S

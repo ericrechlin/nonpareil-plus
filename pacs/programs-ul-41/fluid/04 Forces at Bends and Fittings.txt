@@ -1,0 +1,55 @@
+; model: 41cv
+; title: Forces at Bends and Fittings
+; source: HP-41 Users' Library Solutions: Fluid Dynamics and Hydraulics
+; source: https://literature.hpcalc.org/community/hp41-ul-fluid-en.pdf
+
+01 LBL "FORCE"
+02 "W ?"
+03 PROMPT
+04 "Q ?"
+05 PROMPT
+06 *
+07 32.1739
+08 /
+09 STO 00
+10 STO 01
+11 "V,X1 ?"
+12 PROMPT
+13 "V,X2 ?"
+14 PROMPT
+15 -
+16 CHS
+17 ST* 00
+18 "V,Y1 ?"
+19 PROMPT
+20 "V,Y2 ?"
+21 PROMPT
+22 -
+23 CHS
+24 ST* 01
+25 0
+26 RCL 00
+27 "F,X"
+28 XEQ 08
+29 90
+30 RCL 01
+31 "F,Y"
+32 XEQ 08
+33 RCL 00
+34 R-P
+35 "F"
+36 XEQ 08
+37 RCL 01
+38 CHS
+39 RCL 00
+40 CHS
+41 R-P
+42 "R"
+43 LBL 08
+44 "⊢="
+45 ARCL X
+46 "⊢\x0D"   ; \x0D is the angle sign (82143A set 0x0D)
+47 ARCL Y
+48 PROMPT
+49 RTN
+50 .END.

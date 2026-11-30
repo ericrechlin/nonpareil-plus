@@ -1,0 +1,22 @@
+model: 41cx
+module: 82143a.mod
+source: HP-41 Users' Library Solutions: Optometry 2, book page 45 (PDF 51), example (K values)
+raw: 10 Brungart I and II.txt
+xeq: SIZE
+keys: 026
+xeq: BR                        => SRX D?D?DEG?
+keys: 2.5 CHS ENTER
+keys: .5 CHS ENTER
+keys: 120 R/S                  => OR D?D?DEG?
+keys: 0 ENTER
+keys: .5 CHS ENTER
+keys: 110 R/S                  => K ?
+keys: R/S                      => BC ?
+keys: 43 ENTER
+keys: ENTER ENTER R/S          => CL D?D?DEG?
+keys: 2.75 CHS ENTER
+keys: 0 ENTER R/S              => 160. DEG
+print: 42.84 DIOP
+print: 70. DEG
+print: 42.66 DIOP
+print: 160. DEG

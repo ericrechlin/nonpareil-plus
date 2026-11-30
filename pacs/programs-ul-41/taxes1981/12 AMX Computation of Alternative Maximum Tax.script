@@ -1,0 +1,54 @@
+model: 41cx
+source: HP-41 Users' Library Solutions, 1981 Taxes, Computation of Alternative Maximum Tax (and of Maximum Tax, whose example this is), page 86 (PDF page 90), example
+# "TX", "TR", "MAX" and "AMX" loaded; flags 03, 04, 06 and 21 clear. This is also the example for "MAX" (book page 77).
+# Flag 21 is clear (no printer), so "TR" does not stop at TXABLE: before the STATUS: prompt.
+xeq: SIZE
+keys: 055
+raw: 01 TX Income Tax Control Program.txt
+raw: 02 TR Federal Tax Rate Schedules.txt
+raw: 11 MAX Computation of Maximum Tax.txt
+raw: 12 AMX Computation of Alternative Maximum Tax.txt
+xeq: FIX
+keys: 0
+keys: 135615 STO 06
+keys: 2248 STO 44
+keys: 13500 STO 47
+keys: 22500 STO 50
+keys: 116809
+xeq: TR                        => STATUS: 0.
+keys: 2 R/S                    => TAX=51,632.
+xeq: MAX                       => MAX TAX
+keys: R/S                   => PSNI: 0.
+keys: 127960 R/S            => AGI=135,615.
+keys: R/S                   => PCT=94.36
+keys: R/S                   => L6=116,809.
+keys: R/S                   => L7=110,221.
+keys: R/S                   => AID=2,248.
+keys: R/S                   => OTH PRF: 0.
+keys: 6600 R/S              => L8=8,848.
+keys: R/S                   => PSTI=101,373.
+keys: R/S                   => 10=60,000.
+keys: R/S                   => 11=41,373.
+keys: R/S                   => 12=20,687.
+keys: R/S                   => 13=52,286.
+keys: R/S                   => 14=42,808.
+keys: R/S                   => 15=9,478.
+keys: R/S                   => 16=19,678.
+keys: R/S                   => 17=29,156.
+keys: R/S                   => 1.25%=364.
+keys: R/S                   => 19=28,792.
+keys: R/S                   => 20=49,479.
+keys: R/S                   => 21=107,809.
+keys: R/S                   => 22=101,373.
+keys: R/S                   => 24=41,373.
+keys: R/S                   => 25=20,687.
+keys: R/S                   => 26=46,605.
+keys: R/S                   => 27=42,808.
+keys: R/S                   => 28=3,797.
+keys: R/S                   => 29=23,475.
+keys: R/S                   => 1.25%=293.
+keys: R/S                   => 31=23,182.
+keys: R/S                   => 32=4,500.
+keys: R/S                   => 33=48,369.
+keys: R/S                   => MAX TX=48,369.
+keys: R/S                   => LO TX=48,369.

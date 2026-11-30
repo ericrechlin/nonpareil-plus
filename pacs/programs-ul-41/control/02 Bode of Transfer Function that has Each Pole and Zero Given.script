@@ -1,0 +1,16 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Control Systems, book page 7 (PDF page 13), example
+raw: 02 Bode of Transfer Function that has Each Pole and Zero Given.txt
+xeq: SIZE
+keys: 008
+keys: XEQ ALPHA B O D E shift 1 ALPHA   => FREQ.?
+keys: 3333 R/S                 => N?
+keys: 1 R/S                    => Z?
+keys: 62890 R/S                => ZP?
+keys: 0 R/S                    => M?
+keys: 1 R/S                    => P?
+keys: 5717 R/S                 => PP?
+keys: 0 R/S                    => K?
+keys: .09091 R/S               => dB=-11.1
+keys: R/S                      => MAG=2.7759E-1
+keys: R/S                      => ?=-56.3

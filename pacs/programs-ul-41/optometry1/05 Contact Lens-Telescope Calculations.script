@@ -1,0 +1,14 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Optometry 1, book page 28 (PDF 34), PCL = -45, PSP = 25
+raw: 05 Contact Lens-Telescope Calculations.txt
+# The program sets no display format; the book's example shows two decimals, so FIX 2 is set first.
+xeq: FIX
+keys: 2
+xeq: SIZE
+keys: 004
+xeq: CLENS                     => PCL ?
+keys: 45 CHS R/S               => PSP ?
+keys: 25 R/S                   => MTS ?
+keys: R/S                      => VDR ?
+keys: R/S                      => MTS=1.80
+keys: R/S                      => VDR=17.78

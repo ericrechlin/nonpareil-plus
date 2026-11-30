@@ -1,0 +1,9 @@
+model: 41cx
+raw: 07a SX Federal Tax Rate Schedule Single.txt
+source: HP-41 Users' Library Solutions, Taxes (1980), Federal Tax Rate Schedules (book pages 36-38, PDF pages 40-42); the value 38,000 -> 11,677.00 is the single-filer tax in the Schedule G example (book page 44, PDF page 48)
+xeq: SIZE
+keys: 004
+xeq: FIX
+keys: 2
+keys: 38000
+xeq: R                         => XTAX=11,677.00

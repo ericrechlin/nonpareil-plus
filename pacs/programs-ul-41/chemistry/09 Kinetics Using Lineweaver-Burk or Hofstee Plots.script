@@ -1,0 +1,35 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Chemistry, book pages 79-80 (PDF pages 83-84), enzyme kinetics with and without an inhibitor (Lineweaver-Burk)
+# Model 41cx: the program (398 bytes) does not fit the emulated 41cv's free program memory (tool limit).
+# The book prints "6 [ ] A" for the inhibitor concentration: the gold shift then A (label a).
+raw: 09 Kinetics Using Lineweaver-Burk or Hofstee Plots.txt
+xeq: SIZE
+keys: 026
+xeq: KIN                       => L-B OR H?
+keys: L R/S                    => EWEAVER-BURK
+keys: 40 A
+keys: 69 A
+keys: 88 A
+keys: 10 ENTER
+keys: 160 A
+keys: 15 ENTER
+keys: 185 A
+keys: C                        => R?2=0.9996
+keys: R/S                      => a=0.0042
+keys: R/S                      => b=0.0209
+keys: D                        => VMAX=240.8340
+keys: R/S                      => KM=5.0275
+keys: 6 shift A
+keys: 24 A
+keys: 44 A
+keys: 60 A
+keys: 10 ENTER
+keys: 126 A
+keys: 15 ENTER
+keys: 158 A
+keys: C                        => R?2=0.9999
+keys: R/S                      => a=0.0040
+keys: R/S                      => b=0.0377
+keys: D                        => VMAX=249.7286
+keys: R/S                      => KM=9.4028
+keys: E                        => KI=6.8943

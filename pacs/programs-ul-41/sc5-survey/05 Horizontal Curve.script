@@ -1,0 +1,57 @@
+model: 41cx
+module: 82143a.mod
+source: HP-41 Users' Library Solutions: Surveying, program 02417C pages 5-6 (PDF 71-72), sample problems 1-3
+# 293 steps: too long for a 41CV import, so a 41CX. The printer prints the results; the script checks the tape.
+# The tape prints ( ) as # (T #SP#=), which a script line cannot hold (# starts a comment), so problem 1 is run last and
+# its results are read back from the registers (FIX 2 shows each as the book's printed value).
+raw: 05 Horizontal Curve.txt
+xeq: SIZE
+keys: 018
+# problem 2 (page 6): Delta 30, Dc 5, no spiral
+xeq: HC                        => DELTA?
+keys: 30 R/S                   => DEGREE?
+keys: 5 R/S                    => L (SP)?
+keys: 0 R/S
+wait: 30
+print: DELTAc=30.0000
+print: Dc=5.0000
+print: Tc=307.05
+print: Lc=600.00
+print: Rc=1#145.92
+print: Ec=40.42
+# problem 3 (page 6): Delta 30, radius 150, no spiral
+xeq: HC                        => DELTA?
+keys: 30 R/S                   => DEGREE?
+keys: 0 R/S                    => RADIUS?
+keys: 150 R/S
+wait: 30
+print: DELTAc=30.0000
+print: Dc=38.1150
+print: Tc=40.19
+print: Lc=78.54
+print: Rc=150.00
+print: Ec=5.29
+# problem 1 (page 5): Delta 30, Dc 5, spiral 300, read back from the registers
+xeq: HC                        => DELTA?
+keys: 30 R/S                   => DEGREE?
+keys: 5 R/S                    => L (SP)?
+keys: 300 R/S
+wait: 30
+keys:                          => ST=100.16
+keys: RCL 00                   => 30.00
+keys: RCL 01                   => 457.84
+keys: RCL 02                   => 43.81
+keys: RCL 03                   => 15.00
+keys: RCL 06                   => 5.00
+keys: RCL 04                   => 150.86
+keys: RCL 07                   => 300.00
+keys: RCL 08                   => 1,145.92
+keys: RCL 05                   => 9.89
+keys: RCL 10                   => 3.27
+keys: RCL 11                   => 149.91
+keys: RCL 12                   => 299.49
+keys: RCL 13                   => 13.07
+keys: RCL 15                   => 7.30
+keys: RCL 14                   => 300.00
+keys: RCL 16                   => 200.18
+keys: RCL 17                   => 100.16

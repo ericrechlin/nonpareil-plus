@@ -1,0 +1,20 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Chemistry, book page 53 (PDF page 57), phosphate by the ascorbic acid method
+raw: 06 Beers Law and Absorptivity Calculations.txt
+xeq: SIZE
+keys: 010
+xeq: BEER                      => b=1.0?
+keys: 1.2 R/S                  => b=1.2
+keys: 31 shift B               => MW=31.0
+keys: 0 ENTER 97.9 C           => N=1.
+keys: .25 B                    => M=8.06E-6
+keys: 58 C                     => N=2.
+keys: .5 B                     => M=1.61E-5
+keys: 37.2 C                   => N=3.
+keys: .75 B                    => M=2.42E-5
+keys: 23.1 C                   => N=4.
+keys: 1 B                      => M=3.23E-5
+keys: 14.1 C                   => N=5.
+keys: 1.25 B                   => M=4.03E-5
+keys: 9 C                      => N=6.
+keys: R/S                      => R=0.9998

@@ -1,0 +1,18 @@
+model: 41cx
+source: HP-41 Users' Library Solutions: Games, book page 2 (PDF page 6), example
+raw: 01 Hunt the Wumpus.txt
+# The program runs through its AVIEWs without stopping (the book shows an R/S after each
+# warning), so only the final steady display of each move is checked. The caves lines carry
+# the spaces of the printed text steps 52/54/56 (book prints them "6-1,7,15").
+xeq: SIZE
+keys: 012
+xeq: WUMPUS                    => SEED?
+keys: .1232123 R/S             => 6- 1, 7, 15
+keys: 1 A                      => 3- 4, 2, 10
+keys: 10 A                     => 10- 3, 11, 9
+keys: 11 A                     => 11- 18, 12, 10
+keys: 12 B                     => 11- 18, 12, 10
+keys: 18 A                     => 18- 11, 19, 17
+keys: 19 B                     => 18- 11, 19, 17
+keys: 17 A                     => 17- 9, 18, 16
+keys: 9 A                      => YYIIIEEEE...

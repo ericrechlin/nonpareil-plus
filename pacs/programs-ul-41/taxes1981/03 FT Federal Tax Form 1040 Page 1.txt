@@ -1,0 +1,77 @@
+; model: 41cv
+; title: FT Federal Tax Form 1040 Page 1
+; source: HP-41 Users' Library Solutions: 1981 Taxes
+; source: https://literature.hpcalc.org/community/hp41-ul-taxes1981-en.pdf
+
+; FT - Federal Tax (Form 1040, Page 1), book pages 18-24 (PDF pages 22-28); listing on book page 23.
+01 LBL "FT"
+02 LBL 00
+03 "1040"
+04 CF 25
+05 FS? 05
+06 FC? 21
+07 PROMPT
+08 XEQ "P"
+09 XEQ "S"
+10 "EXMPS"
+11 XEQ "X"
+12 "WAGES"
+13 XEQ "X"
+14 "INT"
+15 XEQ "X"
+16 "DIVS"
+17 XEQ "X"
+18 +
+19 "I+D"
+20 XEQ "Y"
+21 "EXCLSN"
+22 XEQ "X"
+23 -
+24 X<0?
+25 CLX
+26 "NET I+D"
+27 XEQ "Y"
+28 +
+29 "S.T RF"
+30 XEQ "X"
+31 +
+32 "SCH C"
+33 XEQ "X"
+34 +
+35 STO 05
+36 SF 06
+37 SF 25
+38 GTO "SD"
+39 CF 06
+40 "SCH D"
+41 XEQ "X"
+42 LBL "FA"
+43 16
+44 STO 07
+45 RDN
+46 RCL 05
+47 +
+48 "SCH E"
+49 XEQ "X"
+50 +
+51 "OTH IN"
+52 XEQ "X"
+53 +
+54 "GRS IN"
+55 XEQ "Y"
+56 "EXPS"
+57 XEQ "X"
+58 "IRA"
+59 XEQ "X"
+60 +
+61 "TOT ADJ"
+62 XEQ "Y"
+63 -
+64 STO 06
+65 "AGI"
+66 XEQ "V"
+67 SF 25
+68 GTO "FF"
+69 CF 05
+70 GTO 00
+71 .END.

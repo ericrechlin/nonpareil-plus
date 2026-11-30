@@ -1,0 +1,25 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Antennas, book page 40 (PDF page 46), examples 1 to 4
+raw: 08 Antennas.txt
+xeq: SIZE
+keys: 009
+# 1. beamwidths of an 8.5 ft by 1.9 ft plate antenna at 6200 MHz
+xeq: BEAM                      => L?
+keys: 8.5 R/S                  => H?
+keys: 1.9 R/S                  => WAV. L?
+keys: 0.16 R/S                 => BWH=1.51
+keys: R/S                      => BWV=6.75
+# 2. dimensions for beamwidths of 6.5 and 2.5 degrees
+keys: XEQ ALPHA H shift - L ALPHA => BWV?
+keys: 6.5 R/S                  => BWH?
+keys: 2.5 R/S                  => WAV. L?
+keys: .16 R/S                  => H=1.97
+keys: R/S                      => L=5.13
+# 3. equivalent area of a 28 dB dish at 8500 MHz
+xeq: AREA                      => G?
+keys: 28 R/S                   => WAV. L?
+keys: .12 R/S                  => AREA=0.72
+# 4. gain of a 16.5 sq. ft antenna at 6500 MHz
+xeq: GAIN                      => Ae?
+keys: 16.5 R/S                 => WAV. L?
+keys: .15 R/S                  => G=39.65

@@ -1,0 +1,56 @@
+; model: 41cv
+; title: Overall Heat Transfer Coefficient
+; source: HP-41 Users' Library Solutions: Heating, Ventilating & Air Conditioning
+; source: https://literature.hpcalc.org/community/hp41-ul-hvac-en.pdf
+
+; HP-41 Users' Library Solutions: HVAC, program 1 (book pages 1-5, listing page 4, PDF 8)
+; No END is printed (the listing page ends at step 49 RTN); the compiler adds one.
+01 LBL "HEAT"
+02 LBL E
+03 ADV
+04 SF 27
+05 CLST
+06 LBL 01
+07 "H X↑K C R CL"
+08 PROMPT
+09 ADV
+10 "U="
+11 ARCL X
+12 SF 21
+13 AVIEW
+14 GTO 01
+15 LBL A
+16 "H"
+17 XEQ 00
+18 1/X
+19 GTO 02
+20 LBL B
+21 "X="
+22 ARCL Y
+23 FS? 55
+24 PRA
+25 "K"
+26 XEQ 00
+27 /
+28 GTO 02
+29 LBL C
+30 "C"
+31 XEQ 00
+32 1/X
+33 GTO 02
+34 LBL D
+35 "R"
+36 XEQ 00
+37 LBL 02
+38 RCL Y
+39 X≠0?
+40 1/X
+41 +
+42 1/X
+43 GTO 01
+44 LBL 00
+45 "⊢="
+46 ARCL X
+47 FS? 55
+48 PRA
+49 RTN

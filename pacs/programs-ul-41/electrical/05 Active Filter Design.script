@@ -1,0 +1,14 @@
+model: 41cv
+source: HP-41 Users' Library Solutions: Electrical Engineering, book page 33 (PDF page 39), high-pass example
+raw: 05 Active Filter Design.txt
+xeq: SIZE
+keys: 006
+xeq: AF                        => FO?
+keys: 10 R/S                   => A?
+keys: 10 R/S                   => PF?
+keys: 1 R/S                    => C?
+keys: 1 EEX 6 CHS R/S          => 1.000 -06
+xeq: HP                        => 1=C3=1.000E-6
+keys: R/S                      => C4=100.0E-9
+keys: R/S                      => R2=7.579E3
+keys: R/S                      => R5=334.2E3
