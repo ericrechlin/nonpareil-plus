@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tool_surface">#242424</color>
+    <color name="tool_text">#ebebeb</color>
+    <color name="tool_secondary">#b0bec5</color>
+    <color name="menu_section">#b0bec5</color>
+    <color name="menu_divider">#505558</color>
+    <color name="tool_rule">#566167</color>
+    <color name="module_card">#303438</color>
+    <color name="module_heading">#e4ebee</color>
+    <color name="module_detail">#d0d5d8</color>
+    <color name="register_muted">#b0b8bc</color>
+    <color name="register_heading">#353b40</color>
+    <color name="register_stripe">#2b3035</color>
+    <color name="register_change">#504623</color>
+    <color name="register_draft">#263f51</color>
+</resources>
