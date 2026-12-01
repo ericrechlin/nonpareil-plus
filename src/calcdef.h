@@ -37,6 +37,8 @@ int calcdef_get_platform (calcdef_t *calcdef);
 int calcdef_get_arch (calcdef_t *calcdef);
 int calcdef_get_arch_variant (calcdef_t *calcdef);
 
+/* End of the highest data RAM range declared by the calculator definition. */
+unsigned calcdef_data_limit (calcdef_t *calcdef);
 int calcdef_get_ram_size (calcdef_t *calcdef);
 
 double calcdef_get_clock_frequency (calcdef_t *calcdef);  // in Hz
@@ -44,7 +46,7 @@ double calcdef_get_clock_frequency (calcdef_t *calcdef);  // in Hz
 const segment_bitmap_t *calcdef_get_char_gen (calcdef_t *calcdef,
 					      char *chip_id);
 
-void calcdef_init_chips (calcdef_t *calcdef);
+bool calcdef_init_chips (calcdef_t *calcdef);
 
 
 bool calcdef_get_key_scanner_as_flags(calcdef_t *calcdef);
@@ -70,3 +72,6 @@ bool calcdef_get_lcd_segment(calcdef_t *calcdef,
 			     int segment,
 			     uint16_t *reg,
 			     uint8_t *bit);
+
+/* Last synchronous definition-load diagnostic; copied independently of the definition. */
+const char *calcdef_last_error(void);
