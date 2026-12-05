@@ -1,0 +1,10 @@
+face 1
+size 400 600
+overlay-scale 2.25
+font regular "NonpareilHeros-41c.ttf"
+display 10 10 100 40 #dddddd #111111
+digits 1 20 15 15 25
+tag panel
+rect 0 0 400 600 fill #222222
+tag none
+key 11 100 120 80 60
