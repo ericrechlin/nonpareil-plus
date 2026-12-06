@@ -1,0 +1,13 @@
+face 1
+size 100 100
+aspect free
+font regular "NonpareilHeros-41c.ttf"
+display 10 10 80 20 #000000 #ffffff
+digits 1 10 10 10 20
+key 11 10 80 20 10
+line 20 44 80 49 2 #ffffff anchors 10 40 90 40
+line 20 54 80 54 2 #ffffff anchors - - 90 -
+path #ffffff anchor 10 - M 20 60
+path+ anchor 90 65 L 80 60 Q 82 61 82 64
+path+ anchor - 65 C 80 69 78 69 75 69
+path+ L 20 69
