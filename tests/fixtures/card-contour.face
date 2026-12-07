@@ -1,0 +1,14 @@
+face 1
+size 400 600
+aspect free
+background #202020
+font regular "NonpareilHeros-65.ttf"
+display 45 40 310 65 #221111 #ff0000
+digits 5 60 55 30 20
+segment a 0 0 20 0 20 2 0 2
+key 11 60 200 40 28
+color window #241f2000
+color card_slot #241f2000
+rect 41 130 318 66 fill window
+color card_clip #241f2100
+path card_clip M 41 130 L 35 195 L 365 195 L 359 130
