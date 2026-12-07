@@ -34,7 +34,7 @@ typedef digit_t reg_t [WSIZE];
 
 #define PAGE_SIZE 1024
 #define MAX_PAGE 4
-#define MAX_BANK 2
+#define MAX_BANK 4   /* banks 0 and 1 as on the HP hardware; banks 2 and 3 only for AV_BANK2 */
 
 
 typedef uint16_t rom_addr_t;
@@ -54,6 +54,38 @@ typedef uint16_t rom_addr_t;
 
 #define AV_SPICE_14_DIGIT_DISP 0x04
 
+// HP-25C CMOS RAM does not implement the ACT bulk-clear command.
+#define AV_CMOS_RAM_NO_BULK_CLEAR 0x08
+
+/* HP-10 (KISS): printer opcodes 01120-01720 and print-mode readback via
+ * keys->a; see proc_woodstock_hp10.inc. Bits 0x04 and 0x08 belong to
+ * the Spice display and CMOS RAM variants. */
+#define AV_HP10               0x10
+
+/* HP-38E: the CPU (1820-2122, as in the 37E) has no bank select of its own;
+ * the bank select belongs to the banked ROM at @02000-@03777 and is back at
+ * bank 0 whenever code outside that ROM runs. The 38E firmware relies on it:
+ * bank-1 routines end by jumping or returning into CPU ROM code, and the next
+ * key's dispatch toggles from bank 0 (doc/native/upstream-notes/
+ * spice-38e-bank-select.md). The 34C and 38C (1820-2162) keep the bank
+ * outside it. */
+#define AV_BANK_SELECT_IN_ROM 0x20
+
+/* The reconstructed HP-95C (doc/native/hp95c-spec.md D28, D36): a third and a fourth ROM bank,
+ * not HP hardware. The ACT's only bank bit still toggles banks 0 and 1 as on
+ * the 67/97. Bank 2 is an overlay that the opcodes 01510 ("bank 2 on") and
+ * 01560 ("bank 2 off") switch, both unassigned on every Woodstock/Topcat chip
+ * and absent from the 67/97 and 95C ROM sources. While it is on, a page that
+ * has a bank 2 reads it, and any other page reads as it would with the overlay
+ * off. Models without this bit decode both opcodes as the illegal opcodes they
+ * always were. Bank 3 (D36) is a second overlay of the same kind, switched by 00200
+ * ("bank 3 on") and 00600 ("bank 3 off"); only one overlay is on at a time: turning
+ * one on turns the other off. */
+#define AV_BANK2 0x40
+
+/* Panamatik's Low Power board stands in for the ACT (native/panamatik.c): the
+ * definition's ROM and RAM stay as they are, the board runs them. */
+#define AV_LP 0x80
 
 typedef struct
 {
@@ -119,10 +151,19 @@ typedef struct
 
   void (* op_fcn [1024])(struct sim_t *sim, int opcode);
 
+#ifdef NP_NATIVE
+  // HP-10 printer (Tony Nixon firmware; see proc_woodstock_hp10.inc)
+  uint8_t hp10_buffer [20];   // 6-bit glyph codes, 0x3f = blank
+  int hp10_position;          // next write slot, right-to-left
+  unsigned hp10_lines;        // lines flushed since reset
+#endif
+
   // ROM:
   int bank_exists [MAX_PAGE];  // bitmap
   bool bank_using_s0;          // if true, use s0 as bank select rather than bank switch instruction (19C, 95C)
   bool bank;                       // only a single global bank bit
+  bool bank2;                      // AV_BANK2: the bank 2 overlay is on (D28)
+  bool bank3;                      // AV_BANK2: the bank 3 overlay is on (D36); never with bank2
   rom_word_t *rom;
   bool *rom_exists;
   bool *rom_breakpoint;
