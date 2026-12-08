@@ -17,7 +17,7 @@
 # Boston, MA 02111, USA.
 
 global
-	title "16C Computer Scientist Calculator"
+	title "16C Programmable Computer Scientist Calculator"
 	author "Eric Smith <eric@brouhaha.com>"
 	model "16c"
 	image "voyager-background.png"

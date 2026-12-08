@@ -17,7 +17,7 @@
 # Boston, MA 02111, USA.
 
 global
-	title "12C Financial Calculator"
+	title "12C Programmable Financial Calculator"
 	author "Eric Smith <eric@brouhaha.com> and John R. Hogerhuis"
 	model "12c"
 	image "voyager-background-gold.png"
@@ -182,3 +182,5 @@ scancode "KP_Multiply"  map 0 20 end  # *
 scancode "KP_Divide"    map 0 10 end  # /
 scancode "KP_Enter"     map 0 36 end  # ENTER
 
+
+scancode "BackSpace" map 0 35 end # CLx

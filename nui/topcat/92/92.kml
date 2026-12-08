@@ -17,7 +17,8 @@
 # Boston, MA 02111, USA.
 
 global
-	title "92 Printing Financial Calculator"
+	orientation "horizontal"
+	title "92 Financial Printing Calculator"
 	author "Eric Smith <spacewar@gmail.com>"
 	model "92"
 	image "topcat-background.png"
@@ -41,7 +42,7 @@ display
 	end
 
 	segments
-		image "led_segments.png" offset 2 2 size 126 188
+		image "led-digits.png" offset 0 0 size 126 188
 		segment 'a' color 255   0   0  end       # red
 		segment 'b' color   0 255   0  end       # green
 		segment 'c' color   0   0 255  end       # blue
@@ -139,3 +140,25 @@ button -55  image "key_-55.png"  offset 524 258  end  # add       LN
 button -61  image "key_-61.png"  offset 284 303  end  # zero      DATE+DAYS
 button -62  image "key_-62.png"  offset 404 303  end  # .         DeltaDAYS
 button -63  image "key_-63.png"  offset 464 303  end  # Sigma+    Sigma-
+
+# Native and GTK keyboard mappings for the numeric keyboard.
+scancode "0" map 0 -61 end
+scancode "1" map 0 -52 end
+scancode "2" map 0 -53 end
+scancode "3" map 0 -54 end
+scancode "4" map 0 -42 end
+scancode "5" map 0 -43 end
+scancode "6" map 0 -44 end
+scancode "7" map 0 -32 end
+scancode "8" map 0 -33 end
+scancode "9" map 0 -34 end
+scancode "Return" map 0 -21 end
+scancode "BackSpace" map 0 -51 end
+scancode "plus" map 0 -55 end
+scancode "minus" map 0 -45 end
+scancode "asterisk" map 0 -35 end
+scancode "slash" map 0 -24 end
+scancode "period" map 0 -62 end
+
+# Paper window in the unused upper-right printer area, clear of all controls.
+paper offset 358 6 size 222 48 end

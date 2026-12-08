@@ -18,10 +18,11 @@
 # Boston, MA 02111, USA.
 
 global
-	title "97 Magnetic Card Programmable Printing Scientific Calculator"
+	orientation "horizontal"
+	title "97 Magnetic Card Programmable Scientific Printing Calculator"
 	author "Eric Smith <eric@brouhaha.com>"
 	model "97"
-	image "topcat-background.png"
+	image "97-background.png"
 	overlay default image "97-overlay.png"
 	image credit "Eric Smith"
 	color 0 81 21 109	  # background color, used when transparency is off
@@ -42,7 +43,7 @@ display
 	end
 
 	segments
-		image "led_segments.png" offset 2 2 size 126 188
+		image "led-digits-97.png" offset 0 0 size 126 188
 		segment 'a' color 255   0   0  end       # red
 		segment 'b' color   0 255   0  end       # green
 		segment 'c' color   0   0 255  end       # blue
@@ -78,40 +79,40 @@ switch 2
   position 1  image "switch-on.png"   end  # run
 end
 
-button  11  image "key_11.png"   offset  15 169  end  # A
-button  12  image "key_12.png"   offset  54 169  end  # B
-button  13  image "key_13.png"   offset  93 169  end  # C
-button  14  image "key_14.png"   offset 132 169  end  # D
-button  15  image "key_15.png"   offset 171 169  end  # E
-button  16  image "key_16.png"   offset 210 169  end  # f
+button  11  image "key_11.png"   offset  23 169  end  # A
+button  12  image "key_12.png"   offset  62 169  end  # B
+button  13  image "key_13.png"   offset 101 169  end  # C
+button  14  image "key_14.png"   offset 140 169  end  # D
+button  15  image "key_15.png"   offset 179 169  end  # E
+button  16  image "key_16.png"   offset 218 169  end  # f
 
-button  21  image "key_21.png"   offset  15 205  end  # LBL
-button  22  image "key_22.png"   offset  54 205  end  # GTO
-button  23  image "key_23.png"   offset  93 205  end  # GSB
-button  24  image "key_24.png"   offset 132 205  end  # RTN
-button  25  image "key_25.png"   offset 171 205  end  # BST
-button  26  image "key_26.png"   offset 210 205  end  # SST
+button  21  image "key_21.png"   offset  23 205  end  # LBL
+button  22  image "key_22.png"   offset  62 205  end  # GTO
+button  23  image "key_23.png"   offset 101 205  end  # GSB
+button  24  image "key_24.png"   offset 140 205  end  # RTN
+button  25  image "key_25.png"   offset 179 205  end  # BST
+button  26  image "key_26.png"   offset 218 205  end  # SST
 
-button  31  image "key_31.png"   offset  15 241  end  # y^x
-button  32  image "key_32.png"   offset  54 241  end  # LN
-button  33  image "key_33.png"   offset  93 241  end  # e^x
-button  34  image "key_34.png"   offset 132 241  end  # ->P
-button  35  image "key_35.png"   offset 171 241  end  # STO
-button  36  image "key_36.png"   offset 210 241  end  # RCL
+button  31  image "key_31.png"   offset  23 241  end  # y^x
+button  32  image "key_32.png"   offset  62 241  end  # LN
+button  33  image "key_33.png"   offset 101 241  end  # e^x
+button  34  image "key_34.png"   offset 140 241  end  # ->P
+button  35  image "key_35.png"   offset 179 241  end  # STO
+button  36  image "key_36.png"   offset 218 241  end  # RCL
 
-button  41  image "key_41.png"   offset  15 277  end  # SIN
-button  42  image "key_42.png"   offset  54 277  end  # COS
-button  43  image "key_43.png"   offset  93 277  end  # TAN
-button  44  image "key_44.png"   offset 132 277  end  # ->R
-button  45  image "key_45.png"   offset 171 277  end  # (i)
-button  46  image "key_46.png"   offset 210 277  end  # I
+button  41  image "key_41.png"   offset  23 277  end  # SIN
+button  42  image "key_42.png"   offset  62 277  end  # COS
+button  43  image "key_43.png"   offset 101 277  end  # TAN
+button  44  image "key_44.png"   offset 140 277  end  # ->R
+button  45  image "key_45.png"   offset 179 277  end  # (i)
+button  46  image "key_46.png"   offset 218 277  end  # I
 
-button  51  image "key_51.png"   offset  15 313  end  # R/S
-button  52  image "key_52.png"   offset  54 313  end  # 1/x
-button  53  image "key_53.png"   offset  93 313  end  # x^2
-button  54  image "key_54.png"   offset 132 313  end  # sqrt(x)
-button  55  image "key_55.png"   offset 171 313  end  # %
-button  56  image "key_56.png"   offset 210 313  end  # Sigma+
+button  51  image "key_51.png"   offset  23 313  end  # R/S
+button  52  image "key_52.png"   offset  62 313  end  # 1/x
+button  53  image "key_53.png"   offset 101 313  end  # x^2
+button  54  image "key_54.png"   offset 140 313  end  # sqrt(x)
+button  55  image "key_55.png"   offset 179 313  end  # %
+button  56  image "key_56.png"   offset 218 313  end  # Sigma+
 
 button -11  image "key_-11.png"  offset 284  78  end  # FIX
 button -12  image "key_-12.png"  offset 344  78  end  # SCI
@@ -144,3 +145,25 @@ button -55  image "key_-55.png"  offset 524 258  end  # add (double-tall)
 button -61  image "key_-61.png"  offset 284 303  end  # zero (double-wide)
 button -62  image "key_-62.png"  offset 404 303  end  # .
 button -63  image "key_-63.png"  offset 464 303  end  # DSP
+
+# Native and GTK keyboard mappings for the numeric keyboard.
+scancode "0" map 0 -61 end
+scancode "1" map 0 -52 end
+scancode "2" map 0 -53 end
+scancode "3" map 0 -54 end
+scancode "4" map 0 -42 end
+scancode "5" map 0 -43 end
+scancode "6" map 0 -44 end
+scancode "7" map 0 -32 end
+scancode "8" map 0 -33 end
+scancode "9" map 0 -34 end
+scancode "Return" map 0 -21 end
+scancode "BackSpace" map 0 -51 end
+scancode "plus" map 0 -55 end
+scancode "minus" map 0 -45 end
+scancode "asterisk" map 0 -35 end
+scancode "slash" map 0 -24 end
+scancode "period" map 0 -62 end
+
+# Paper window in the unused upper-right printer area, clear of all controls.
+paper offset 358 6 size 222 48 end

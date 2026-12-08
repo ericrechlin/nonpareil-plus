@@ -17,7 +17,7 @@
 # Boston, MA 02111, USA.
 
 global
-	title "10C Scientific Calculator"
+	title "10C Programmable Scientific Calculator"
 	author "Eric Smith <spacewar@gmail.com>"
 	model "10c"
 	image "voyager-background.png"
