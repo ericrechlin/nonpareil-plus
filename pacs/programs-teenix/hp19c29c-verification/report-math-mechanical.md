@@ -1,0 +1,10 @@
+# HP-29C Mathematics (00029-90005) and Mechanical Engineering (00029-90013) Solutions books
+(Saved from the verification report.)
+
+Listings are 19C printer tapes (mnemonics only); our codes decoded to 19C mnemonics and compared step by step at 120-1200 dpi. Book page = PDF page - 4 in both books. Scripts key FIX n only where the tape shows a format without keying it; the books' own FIX 0 (math 07) and FIX 8 (math 08/09) are used.
+
+Mathematics: 01 Cubic 8/8; 02 Synthetic Division 8/8; 03 Inverse Hyperbolic 12/12; 04 Polynomial Evaluation 5/5 (wait 5 s after GSB 4); 05 Roots of f(x): example listings (book's f(x) at steps 66-81 and 66-75) 4/4 and 1/1, searches wait 300 s; 06 3x3 Matrix 10/10; 07 Base b 6/6; 08 Gaussian Quadrature: example listings (1/x; 1/(x (ln x)^3)) 2/2 and 1/1; 09 Gauss Quad a to infinity: example listings 1/1 and 1/1; 10 Bessel 4/4 (degraded tape read at 600-1200 dpi: -0.10052862, 0.26114055, matching mpmath); 11 Gamma 4/4; 12 Si/Ci/Ei 6/6. All listings identical (trailing R/S = cleared memory).
+
+Mechanical: 01 RPM/Torque 6/6; 02 Critical Shaft Speed 2/2; 03 Slider Crank 13/13; 04 Spur Gear 6/6 (text says pitch 9; tape keys 8 and the answers follow 8; script follows the tape); 05 Belt Length 4/4 (wait 20 after GSB 2); 06 Polytropic 7/7 (19C PRST stack reviewed with R-down on the 29C, as the book says); 07 Isentropic Flow: step 53 book GTO0 (13 00, slashed zero at 600 dpi), Teenix GTO 8 (13 08) and the program has no LBL 8: example 2 shows Error (book M = 2.11); with 13 00 all 11 checks pass; 08 Heat Transfer 5/5; 09 Blackbody 9/9 (wait 300 for integrations); 10 Conservation of Energy 9/9.
+
+Example-function codes (from the books' printed codes): 05 ex1 steps 66-81 23 00, 03, 14 64, 24 00, 15 63, 08, 61, 41, 05, 24 00, 61, 51, 01, 04, 51, 15 12; 05 ex2 66-75 14 63, 31, 31, 05, 14 64, 21, 02, 61, 41, 15 12; 08 ex1 66-67 15 74, 15 12; 08 ex2 66-72 31, 14 42, 03, 14 64, 61, 15 74, 15 12; 09 ex1 66-74 32, 15 42, 14 73, 32, 73, 08, 14 64, 61, 15 12; 09 ex2 66-76 15 63, 01, 51, 31, 31, 03, 51, 15 63, 61, 15 74, 15 12.
