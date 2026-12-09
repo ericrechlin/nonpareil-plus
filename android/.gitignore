@@ -1,0 +1,8 @@
+.gradle/
+.cxx/
+**/build/
+local.properties
+app/src/main/assets/calculators/
+app/src/main/assets/cards/
+app/src/main/assets/programs/
+app/src/main/assets/overlays/
