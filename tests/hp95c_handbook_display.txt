@@ -1,0 +1,373 @@
+# January 1977 Owner's Handbook, printed page numbers. A new case is a fresh
+# RUN/MAN machine. Keys are the physical sequences named in hp95c_oh.c.
+case 14-16 circle area by hand
+keys 3200 X2
+lcd 10240000.00
+keys PI
+lcd 3.14
+keys x
+lcd 32169908.78
+
+case 21-22 negative entry and clear
+keys 123.456 CHS
+lcd -123.456
+keys CHS
+lcd 123.456
+keys CLX
+lcd 0.00
+
+case 34 fixed rounding keeps hidden digits
+keys 123.4567 FIX 0
+lcd 123.
+keys FIX 4
+lcd 123.4567
+keys FIX 7
+lcd 123.4567000
+keys FIX 1
+lcd 123.5
+keys FIX 2
+lcd 123.46
+
+case 35 scientific mantissa and exponent columns
+keys 123.4567 SCI 2
+lcd 1.23        02
+keys SCI 4
+lcd 1.2346      02
+keys SCI 7
+lcd 1.2345670   02
+keys SCI 9
+lcd 1.234567000 02
+
+case 36-37 engineering rounding across powers of 1000
+keys .000012345 ENG 1
+lcd 12.        -06
+keys ENG 3
+lcd 12.35      -06
+keys ENG 9
+lcd 12.34500000-06
+keys ENG 0
+lcd 10.        -06
+keys ENG 2
+lcd 12.3       -06
+keys 10 x
+lcd 123.       -06
+keys 10 x
+lcd 1.23       -03
+
+case 39-42 automatic switch, exponent signs, overflow
+keys .05 ENT 3 YX
+lcd 1.250000000-04
+keys CLX
+lcd 0.00
+keys 1582000 ENT 1842 x
+lcd 2914044000.
+keys 10 x
+lcd 2.914044000 10
+keys 6.625 EEX CHS 27 ENT 50 x
+lcd 3.312500000-25
+keys EEX 49 ENT EEX 50 x
+lcd 1.000000000 99
+keys 100 x
+lcd 9.999999999 99
+keys CLX EEX 6 ENT 52 /
+lcd 19230.77
+
+case 46-49 stack order and wrap
+keys 1 ENT 2 ENT 3 ENT 4 RDN
+lcd 3.00
+keys RDN
+lcd 2.00
+keys RDN
+lcd 1.00
+keys RDN
+lcd 4.00
+keys RUP
+lcd 1.00
+keys XY
+lcd 4.00
+keys CLS
+lcd 0.00
+
+case 57-59 undo a mistaken divisor and constant in T
+keys 12 ENT 3.157 /
+lcd 3.80
+keys LSTX
+lcd 3.16
+keys x 2.157 /
+lcd 5.56
+keys 1.15 ENT ENT ENT 1000 x
+lcd 1150.00
+keys x
+lcd 1322.50
+keys x
+lcd 1520.88
+keys x
+lcd 1749.01
+keys x
+lcd 2011.36
+keys x
+lcd 2313.06
+
+case 62-67 storage overflow retains both operands for inspection
+keys 7.33E52 STO 1 EEX 50 STO x 1
+lcd 5EE 6
+keys CLX
+lcd 1.000000000 50
+keys RCL 1
+lcd 9.999999999 99
+
+case 71 factorial saturation
+keys 69 FACT
+lcd 1.711224524 98
+keys 70 FACT
+lcd 9.999999999 99
+
+case 89-91,100-101 statistics and polar vector subtraction
+keys CLSIG DEG 45 ENT 150 TOR
+lcd 106.07
+keys SIGMA+
+lcd 1.00
+keys 25 ENT 40 TOR
+lcd 36.25
+keys SIGMA-
+lcd 0.00
+keys RCL SIGMA+
+lcd 69.81
+keys TOP
+lcd 113.24
+keys XY
+lcd 51.94
+
+case 111-113 diameter program C
+keys PRGM CLC 2 / X2 PI x RUN 3 C
+lcd 7.07
+keys 6 C
+lcd 28.27
+keys 9 C
+lcd 63.62
+
+case 125-136 edit after current step, BST, delete, immutable marker
+keys PRGM CLC X2 PI x BST
+lcd C-002    62  0
+keys DEL
+lcd C-001       42
+keys SST
+lcd C-002       39
+keys GTO DOT C DEL BST
+lcd C-000   1b1  C
+keys RUN 3 ENT 3 C
+lcd 27.00
+
+case 125-126 RUN clear and delete cancel shift only
+keys PRGM CLB X2 RUN CLB DEL 4 B
+lcd 16.00
+
+case 157-158 R/S stops and resumes with replacement input
+keys PRGM CLA 2 x RS 3 + RUN 5 A
+lcd 10.00
+keys 7 RS
+lcd 10.00
+
+case 162 program error points to causing step
+keys PRGM CLA 4 CHS SQRT 9 RUN A
+lcd 5EE 5
+keys PRGM
+lcd A-003       41
+keys RUN
+lcd -4.00
+
+case 165-172 nested returns to next instruction
+keys PRGM CLA B 1 + CLB C 2 + CLC 3 RTN RUN A
+lcd 6.00
+
+case 175-180 indirect store, fractional and negative I
+keys 5 STOI 1.23 STOi 14 STOI 85083 STOi I
+lcd 14.00
+keys RCLi
+lcd 85083.00
+keys -5.9 STOI RCLi
+lcd 1.23
+keys -15.9 STOI 7 STOi RCL DOT 5
+lcd 7.00
+
+case 187-192 JUMP into another program preserves pending return
+keys PRGM CLA B 2 + CLB JUMP C 3 CLC 9 LBL 3 4 RTN RUN A
+lcd 6.00
+
+case 199 normal OFF/ON retains all four programs, I, format and angle mode
+keys PRGM CLA 1 CLB 2 CLC 3 CLD 4 RUN 8 STOI RAD SCI 3 OFF ON
+lcd 0.000       00
+keys PRGM
+lcd A-000   1b1  A
+keys RUN I
+lcd 8.000       00
+keys 1 SIN
+lcd 8.415      -01
+keys FIX 2 A ENT
+lcd 1.00
+keys B ENT
+lcd 2.00
+keys C ENT
+lcd 3.00
+keys D ENT
+lcd 4.00
+
+case 172 SST executes entire nested subroutine
+keys PRGM CLA GSB 1 9 RS LBL 1 2 GSB 2 3 + RTN LBL 2 X2 RTN RUN GTO A SST
+lcd 7.00
+keys SST
+lcd 9.
+
+case 192,210 GSB B records as b according to the program example
+keys PRGM CLA GSB B
+lcd A-001        b
+keys B
+lcd A-002        b
+
+case 166,172 single-step a user-key call with implicit and explicit returns
+keys PRGM CLA B 9 RS CLB C 2 + CLC 5 RTN RUN GTO A SST
+lcd 7.00
+keys SST
+lcd 9.
+
+case 157,172 programmed stop inside a single-stepped call
+keys PRGM CLA B 9 RS CLB 5 RS 2 + RTN RUN GTO A SST
+lcd 5.00
+keys RS
+lcd 9.00
+
+case 50,122 SPACE terminates entry and preserves lift after a computation
+keys 12 SPACE 3
+lcd 3.
+keys ENT 2 X2 SPACE 8 RDN
+lcd 4.00
+
+case 145,166,187,209-212 neutral branch, label and cross-program return
+keys PRGM CLA GSB 1 RS LBL 1 JUMP B 2 CLB LBL 2 RTN RUN 9 ENT 2 X2 A 8 RDN
+lcd 4.00
+keys 9 ENT 2 CLX A 8 RDN
+lcd 9.00
+
+case 171,207 fourth pending call consumes a key and restores X
+keys PRGM CLA B CLB C CLC D CLD A RUN 5 A
+lcd 5EE 3
+keys 9
+lcd 5.00
+
+case 141,207 a local search cannot see another program's label
+keys PRGM CLA GTO 3 CLB LBL 3 RUN 7 A
+lcd 5EE 4
+keys 9
+lcd 7.00
+
+case 88,207 overflowing sum of squares updates count and saturates R.2
+keys 9E99 SIGMA+
+lcd 5EE 6
+keys 9
+lcd 1.00
+keys RCL DOT 2
+lcd 9.999999999 99
+
+# Page 98 as printed (FIX 2), and as an owner's HP-95C shows it at FIX 4
+# (4031.8562; the exact line gives 4031.8512). L.R. and y-hat follow the
+# HP-91 ROM's order (spec D41). The FIX 9 digits (ŷ 4031.856163, L.R.
+# -118290.6322 and 61.16124419) are the 91's and were confirmed on the
+# owner's HP-95C.
+case 98 motor fuel estimate, printed and on an owner's calculator
+keys CLSIG 696 ENT 1945 SIGMA+ 994 ENT 1950 SIGMA+ 1330 ENT 1955 SIGMA+ 1512 ENT 1960 SIGMA+ 1750 ENT 1965 SIGMA+ 2162 ENT 1970 SIGMA+ 2243 ENT 1971 SIGMA+ 2382 ENT 1972 SIGMA+ 2484 ENT 1973 SIGMA+ LR
+lcd -118290.63
+keys XY
+lcd 61.16
+keys 1980 YHAT
+lcd 2808.63
+keys 2000 YHAT
+lcd 4031.86
+keys FIX 4
+lcd 4031.8562
+keys FIX 9
+lcd 4031.856163
+keys LR
+lcd -118290.6322
+keys XY
+lcd 61.16124419
+
+case 98 the same five sums stored directly (the owner check's shortcut)
+keys 9 STO DOT 0 17661 STO DOT 1 34657629 STO DOT 2 15553 STO DOT 3 30572769 STO DOT 5 2000 YHAT
+lcd 4031.86
+keys FIX 4
+lcd 4031.8562
+
+# An owner's HP-95C: SST after the last step goes to the marker and runs
+# nothing, so each result shows twice (OH p. 129: SST runs "the next step").
+case 129-130 SST past the end of a one-step program, as on an owner's calculator
+keys PRGM CLA X2 RUN GTO A 2 SST
+lcd 4.00
+keys SST
+lcd 4.00
+keys SST
+lcd 16.00
+keys SST
+lcd 16.00
+keys SST
+lcd 256.00
+keys SST
+lcd 256.00
+keys PRGM
+lcd A-000   1b1  A
+keys RUN SST PRGM
+lcd A-001       42
+keys RUN SST
+lcd 65536.00
+keys PRGM
+lcd A-000   1b1  A
+
+# Sum y = 0 (the HP-91's special case: no division by Sum y): 3.00 and
+# -2.00, confirmed on the owner's HP-95C (not SEE 5).
+case 96-98 L.R. with a zero sum of y, as on an owner's calculator
+keys CLSIG 1 ENT 1 SIGMA+ -1 ENT 2 SIGMA+ LR
+lcd 3.00
+keys XY
+lcd -2.00
+
+# An owner's HP-95C: R/S after a program has run off its end starts again
+# from the top (the next step is the marker, as for SST), so 1 + runs on 6.
+case 157-159 R/S after a program ends runs it again from the top, as on an owner's calculator
+keys PRGM CLA 1 + RUN GTO A 5 RS
+lcd 6.00
+keys RS
+lcd 7.00
+keys RS
+lcd 8.00
+keys PRGM
+lcd A-002       59
+keys RUN SST
+lcd 8.00
+keys RS
+lcd 9.00
+
+# Unchanged: an R/S step stops with the pointer on the next step, and R/S
+# goes on from there; only the end of the program goes back to the top.
+case 157-159 R/S step inside a program, then the end
+keys PRGM CLA 1 + RS 2 x RUN GTO A 5 RS
+lcd 6.00
+keys RS
+lcd 12.00
+keys RS
+lcd 13.00
+
+# Unchanged: a RTN as the last step already leaves the pointer at the marker.
+case 165-167 RTN as the last step, then R/S
+keys PRGM CLA 1 + RTN RUN GTO A 5 RS
+lcd 6.00
+keys RS
+lcd 7.00
+
+# Moving the pointer after the end: GTO A also runs from the top, and a
+# step chosen in PRGM other than the last runs from that step.
+case 126,157 R/S after the end with the pointer moved
+keys PRGM CLA 1 + 3 x RUN GTO A 5 RS
+lcd 18.00
+keys GTO A RS
+lcd 57.00
+keys PRGM GTO DOT A SST SST RUN RS
+lcd 171.00
