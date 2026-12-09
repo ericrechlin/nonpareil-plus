@@ -19,6 +19,10 @@ MA 02111, USA.
 */
 
 #include <ctype.h>
+#include <errno.h>
+#include <limits.h>
+#include <math.h>
+#include <stdarg.h>
 #include <inttypes.h>
 #include <stdbool.h>
 #include <stdint.h>
@@ -146,6 +150,9 @@ typedef struct calcdef_lcd_t
 struct calcdef_t
 {
   sim_t *sim;
+  bool failed;
+  unsigned parsed_chips;
+  size_t rom_words;
   char *ncd_copyright;
   char *ncd_license;
   char *model_name;
@@ -162,13 +169,32 @@ struct calcdef_t
 };
 
 
+/* Native loading is synchronous on the owning UI thread. The diagnostic is
+   copied before failed definitions are freed; no process-global fatal hook. */
+static char calcdef_error_text[512];
+const char *calcdef_last_error(void) { return calcdef_error_text; }
+static void calcdef_error(calcdef_t *calcdef, const char *format, ...) {
+  va_list ap;
+  va_start(ap, format);
+  if (!calcdef->failed) vsnprintf(calcdef_error_text, sizeof calcdef_error_text, format, ap);
+  va_end(ap);
+  calcdef->failed = true;
+}
+#ifdef NP_NATIVE
+#define NCD_FAIL(code, ...) do { calcdef_error(calcdef, __VA_ARGS__); return; } while (0)
+#else
+#define NCD_FAIL(code, ...) fatal(code, __VA_ARGS__)
+#endif
+
 #define MAX_FLAG_NAME_LEN 20
 
 static const calcdef_flag_info_t flag_info[] =
 {
   { ARCH_CLASSIC,   "ctc",  "f1",         EXT_FLAG_CTC_F1 },
   { ARCH_CLASSIC,   "ctc",  "f2",         EXT_FLAG_CTC_F2 },
+  { ARCH_CLASSIC,   "ctc",  "power_off",  EXT_FLAG_CTC_POWER_OFF },
 
+  { ARCH_WOODSTOCK, "act",  "power_off", EXT_FLAG_ACT_POWER_OFF },
   { ARCH_WOODSTOCK, "act",  "f1",         EXT_FLAG_ACT_F1 },
   { ARCH_WOODSTOCK, "act",  "f1-cond-s0", EXT_FLAG_ACT_F1_COND_S0 },
 
@@ -222,7 +248,7 @@ static const calcdef_flag_info_t *get_flag_by_name(arch_t arch, const char *chip
 }
 
 
-static bank_mask_t parse_bank_mask (const char *s)
+static bank_mask_t parse_bank_mask (calcdef_t *calcdef, const char *s)
 {
   bank_mask_t bank_mask = 0;
   while (*s)
@@ -236,34 +262,36 @@ static bank_mask_t parse_bank_mask (const char *s)
       else if ((c >= 'A') & (c <= 'F'))
 	bank = 10 + c - 'A';
       else
-	fatal (3, "invalid bank\n");
+	{ calcdef_error(calcdef, "invalid bank\n"); return 0; }
       bank_mask |= (1 << bank);
     }
   if (! bank_mask)
-    fatal (3, "memory must be in at least one bank\n");
+    calcdef_error(calcdef, "memory must be in at least one bank\n");
   return bank_mask;
 }
 
 
-static uint8_t parse_id (const char *s)
+static uint8_t parse_id (calcdef_t *calcdef, const char *s)
 {
   unsigned long id;
   char *endptr = NULL;
 
+  if (!*s) { calcdef_error(calcdef,"empty character id"); return 0; }
   if (s [0] == '\'')
     {
       if ((s [1] != '\0') && (s [2] == '\'') && (s [3] == '\0'))
 	id = s [1];
       else
-	fatal (3, "invalid character literal '%s' in id\n", s);
+	{ calcdef_error(calcdef, "invalid character literal in id\n"); return 0; }
     }
   else
     {
       id = strtoul (s, & endptr, 0);
       if (endptr && (*endptr != '\0'))
-	fatal (3, "invalid character '%c' in id\n", *endptr);
+	{ calcdef_error(calcdef, "invalid character in id\n"); return 0; }
     }
 
+  if (id > 255) { calcdef_error(calcdef, "char id exceeds 255\n"); return 0; }
   return (uint8_t) id;
 }
 
@@ -278,7 +306,7 @@ static void parse_segments (void *ref,
   while (len--)
     {
       char c = (char) *(ch++);
-      if (isspace (c))
+      if (isspace ((unsigned char)c))
 	continue;
       if ((c >= 'a') && (c <= 'z'))
 	{
@@ -290,10 +318,10 @@ static void parse_segments (void *ref,
 	  count++;
 	}
       else
-	fatal (3, "invalid character '%c' in segments\n", c);
+	NCD_FAIL (3, "invalid character '%c' in segments\n", c);
     }
   if (count != calcdef->chip->char_gen->count)
-    fatal (3, "char %02x incorrect segment count %d, should be %d\n", calcdef->chip->char_gen->id, count, calcdef->chip->char_gen->count);
+    NCD_FAIL (3, "char %02x incorrect segment count %d, should be %d\n", calcdef->chip->char_gen->id, count, calcdef->chip->char_gen->count);
   calcdef->chip->char_gen->char_gen [calcdef->chip->char_gen->id] = segment_bitmap;
 }
 
@@ -309,7 +337,7 @@ static void parse_bitmap (void *ref,
   while (len--)
     {
       char c = (char) *(ch++);
-      if (isspace (c))
+      if (isspace ((unsigned char)c))
 	continue;
       if (c == '.')
 	{
@@ -322,10 +350,10 @@ static void parse_bitmap (void *ref,
 	  count++;
 	}
       else
-	fatal (3, "invalid character '%c' in bitmap\n", c);
+	NCD_FAIL (3, "invalid character '%c' in bitmap\n", c);
     }
   if (count != calcdef->chip->char_gen->count)
-    fatal (3, "char %02x incorrect bitmap pixel count %d, should be %d\n", calcdef->chip->char_gen->id, count, calcdef->chip->char_gen->count);
+    NCD_FAIL (3, "char %02x incorrect bitmap pixel count %d, should be %d\n", calcdef->chip->char_gen->id, count, calcdef->chip->char_gen->count);
   calcdef->chip->char_gen->char_gen [calcdef->chip->char_gen->id] = bitmap;
 }
 
@@ -352,7 +380,7 @@ static void parse_calcdef (calcdef_t *calcdef,
 	{
 	  calcdef->arch = find_arch_by_name ((char *) attrs [i + 1]);
 	  if (calcdef->arch == ARCH_UNKNOWN)
-	    fatal (3, "Unknown architecture %s\n", attrs [i + 1]);
+	    NCD_FAIL (3, "Unknown architecture %s\n", attrs [i + 1]);
 	  got_arch = true;
 	}
       else if (strcmp ((char *) attrs [i], "arch_variant") == 0)
@@ -363,7 +391,7 @@ static void parse_calcdef (calcdef_t *calcdef,
 	{
 	  calcdef->platform = find_platform_by_name ((char *) attrs [i + 1]);
 	  if (calcdef->platform == PLATFORM_UNKNOWN)
-	    fatal (3, "Unknown platform %s\n", attrs [i + 1]);
+	    NCD_FAIL (3, "Unknown platform %s\n", attrs [i + 1]);
 	  got_platform = true;
 	}
       else if (strcmp ((char *) attrs [i], "model") == 0)
@@ -385,11 +413,11 @@ static void parse_calcdef (calcdef_t *calcdef,
   if (! got_version)
     warning ("calcdef element doesn't have version attribute\n");
   if (! got_arch)
-    warning ("calcdef element doesn't have arch attribute\n");
+    NCD_FAIL (3, "calcdef element doesn't have arch attribute\n");
   if (! got_platform)
-    warning ("calcdef element doesn't have platform attribute\n");
+    NCD_FAIL (3, "calcdef element doesn't have platform attribute\n");
   if (! got_model)
-    warning ("calcdef element doesn't have model attribute\n");
+    NCD_FAIL (3, "calcdef element doesn't have model attribute\n");
 }
 
 
@@ -406,7 +434,7 @@ static void parse_inst_clock (calcdef_t *calcdef,
 	{
 	  calcdef->clock_frequency = strtod ((char *) attrs [i + 1], & endptr);
 	  if (endptr && (*endptr != '\0'))
-	    fatal (3, "invalid character '%c' in freq\n", *endptr);
+	    NCD_FAIL (3, "invalid character '%c' in freq\n", *endptr);
 	  got_freq = true;
 	}
       else if (strcmp ((char *) attrs [i], "osc_type") == 0)
@@ -417,7 +445,7 @@ static void parse_inst_clock (calcdef_t *calcdef,
 	warning ("unknown attribute '%s' in 'inst_clock' element\n", attrs [i]);
     }
   if (! got_freq)
-    warning ("inst_clock element doesn't have freq attribute\n");
+    NCD_FAIL (3, "inst_clock element doesn't have freq attribute\n");
 }
 
 
@@ -433,7 +461,7 @@ static void parse_key_scanner(calcdef_t *calcdef,
 	{
 	  calcdef->key_scanner_as_flags = strtod ((char *) attrs [i + 1], & endptr);
 	  if (endptr && (*endptr != '\0'))
-	    fatal (3, "invalid character '%c' in as_flags\n", *endptr);
+	    NCD_FAIL (3, "invalid character '%c' in as_flags\n", *endptr);
 	}
       else
 	warning ("unknown attribute '%s' in 'key_scanner' element\n", attrs [i]);
@@ -445,7 +473,7 @@ static void parse_keyboard (calcdef_t *calcdef UNUSED,
 			    const xmlChar **attrs UNUSED)
 {
   if (calcdef->keyboard_map)
-    fatal (3, "only one keyboard element allowed per ncd file\n");
+    NCD_FAIL (3, "only one keyboard element allowed per ncd file\n");
 
   calcdef->keyboard_map = alloc (sizeof (calcdef_key_t *) *
 				 (2 * MAX_KEYCODE + 1));
@@ -493,7 +521,8 @@ static bool parse_key_attr_ret_line(calcdef_t *calcdef,
     }
     else
     {
-      fatal (3, "key element maximum of two ret_lines are supported\n");
+      calcdef_error(calcdef, "key element maximum of two ret_lines are supported\n");
+      return false;
     }
     if (! end)
       return true;
@@ -511,7 +540,8 @@ static void parse_key (calcdef_t *calcdef,
   bool got_hw_keycode = false;
   unsigned long hw_keycode;
 
-  calcdef_key_t *key = alloc (sizeof (calcdef_key_t));
+  calcdef_key_t pending_key = {0};
+  calcdef_key_t *key = &pending_key;
 
   for (int i = 0; attrs && attrs [i]; i += 2)
     {
@@ -520,9 +550,9 @@ static void parse_key (calcdef_t *calcdef,
 	  char *endptr;
 	  user_keycode = strtol ((char *) attrs [i + 1], & endptr, 0);
 	  if ((user_keycode < -MAX_KEYCODE) || (user_keycode > MAX_KEYCODE))
-	    fatal (3, "user keycode %d out of range\n");
+	    NCD_FAIL (3, "user keycode %ld out of range\n", user_keycode);
 	  if (endptr && (*endptr != '\0'))
-	    fatal (3, "invalid character '%c' in user_keycode\n", *endptr);
+	    NCD_FAIL (3, "invalid character '%c' in user_keycode\n", *endptr);
 	  got_user_keycode = true;
 	}
       else if (strcmp ((char *) attrs [i], "scan_line") == 0)
@@ -536,7 +566,7 @@ static void parse_key (calcdef_t *calcdef,
 					& key->ret_line,
 					& key->extra_ret_line))
 	  {
-	    fatal(3, "key has invalid ret_line attribute \"%s\"\n", attrs[i+1]);
+	    NCD_FAIL(3, "key has invalid ret_line attribute \"%s\"\n", attrs[i+1]);
 	  }
 	}
       else if (strcmp ((char *) attrs [i], "hw_keycode") == 0)
@@ -544,7 +574,7 @@ static void parse_key (calcdef_t *calcdef,
 	  char *endptr;
 	  hw_keycode = strtoul ((char *) attrs [i + 1], & endptr, 0);
 	  if (endptr && (*endptr != '\0'))
-	    fatal (3, "invalid character '%c' in hw_keycode\n", *endptr);
+	    NCD_FAIL (3, "invalid character '%c' in hw_keycode\n", *endptr);
 	  got_hw_keycode = true;
 	}
       else
@@ -552,16 +582,18 @@ static void parse_key (calcdef_t *calcdef,
     }
 
   if (! got_user_keycode)
-    warning ("key element doesn't have user_keycode attribute\n");
+    NCD_FAIL (3, "key element doesn't have user_keycode attribute\n");
   if (! got_hw_keycode)
-    warning ("key element doesn't have hw_keycode attribute\n");
+    NCD_FAIL (3, "key element doesn't have hw_keycode attribute\n");
 
   if (calcdef->keyboard_map [user_keycode])
     warning ("duplicate key element\n");
 
   key->hw_keycode = (hw_keycode_t) hw_keycode;
 
-  calcdef->keyboard_map [user_keycode] = key;
+  free(calcdef->keyboard_map[user_keycode]);
+  calcdef->keyboard_map[user_keycode] = alloc(sizeof *key);
+  *calcdef->keyboard_map[user_keycode] = *key;
 }
 
 
@@ -575,6 +607,7 @@ static void parse_flag (calcdef_t *calcdef,
 
   flag = alloc (sizeof (calcdef_flag_t));
   flag->next = calcdef->sw->position->flag;
+  calcdef->sw->position->flag = flag;
 
   for (i = 0; attrs && attrs [i]; i += 2)
     {
@@ -589,7 +622,7 @@ static void parse_flag (calcdef_t *calcdef,
 								  (const char *) attrs[i+1]);
 	  if (! flag_info)
 	    {
-	      fatal(3, "unrecognized flag %s\n", (const char *) attrs [i + 1]);
+	      NCD_FAIL(3, "unrecognized flag %s\n", (const char *) attrs [i + 1]);
 	    }
 	  flag->number = flag_info->number;
 	  got_number = true;
@@ -604,14 +637,14 @@ static void parse_flag (calcdef_t *calcdef,
     }
   if (! got_number)
     {
-      fatal (3, "flag element doesn't have number attribute\n");
+      NCD_FAIL (3, "flag element doesn't have number attribute\n");
     }
   if (! got_value)
     {
-      fatal (3, "flag element doesn't have value attribute\n");
+      NCD_FAIL (3, "flag element doesn't have value attribute\n");
     }
 
-  calcdef->sw->position->flag = flag;
+
 }
 
 
@@ -624,6 +657,7 @@ static void parse_switch_pos (calcdef_t *calcdef,
 
   pos = alloc (sizeof (calcdef_switch_position_t));
   pos->next = calcdef->sw->position;
+  calcdef->sw->position = pos;
 
   for (i = 0; attrs && attrs [i]; i += 2)
     {
@@ -637,11 +671,11 @@ static void parse_switch_pos (calcdef_t *calcdef,
     }
   if (! got_position)
     {
-      warning ("switch_pos element doesn't have position attribute\n");
+      NCD_FAIL (3, "switch_pos element doesn't have position attribute\n");
       return;
     }
 
-  calcdef->sw->position = pos;
+
 }
 
 
@@ -654,6 +688,7 @@ static void parse_switch (calcdef_t *calcdef UNUSED,
 
   sw = alloc (sizeof (calcdef_switch_t));
   sw->next = calcdef->sw;
+  calcdef->sw = sw;
 
   for (i = 0; attrs && attrs [i]; i += 2)
     {
@@ -667,11 +702,11 @@ static void parse_switch (calcdef_t *calcdef UNUSED,
     }
   if (! got_number)
     {
-      warning ("switch element doesn't have number attribute\n");
+      NCD_FAIL (3, "switch element doesn't have number attribute\n");
       return;
     }
 
-  calcdef->sw = sw;
+
 }
 
 
@@ -689,6 +724,7 @@ static void parse_chip (calcdef_t *calcdef,
 
   chip = alloc (sizeof (calcdef_chip_t));
   chip->next = calcdef->chip;
+  calcdef->chip = chip;
 
   for (i = 0; attrs && attrs [i]; i += 2)
     {
@@ -699,6 +735,8 @@ static void parse_chip (calcdef_t *calcdef,
       else if (strcmp ((char *) attrs [i], "type") == 0)
 	{
 	  chip->type = find_chip_type_by_name ((char *) attrs [i + 1]);
+          if (!strcmp((char *)attrs[i+1],"woodstock_rom") || !strcmp((char *)attrs[i+1],"woodstock_rom_anode_driver"))
+            chip->type = CHIP_WOODSTOCK_ROM_ANODE_DRIVER;
 	}
       else if (strcmp ((char *) attrs [i], "index") == 0)
 	{
@@ -712,7 +750,7 @@ static void parse_chip (calcdef_t *calcdef,
 	warning ("unknown attribute '%s' in 'chip' element\n", attrs [i]);
     }
 
-  calcdef->chip = chip;
+
 }
 
 
@@ -756,7 +794,10 @@ static void parse_memory (calcdef_t *calcdef,
 
   for (i = 0; attrs && attrs [i]; i += 2)
     {
-      if (strcmp ((char *) attrs [i], "copyright") == 0)
+      // build_ncd numbers additional ROM notices copyright2, copyright3, ...
+      if ((strncmp ((char *) attrs [i], "copyright", 9) == 0) &&
+          (strspn ((char *) attrs [i] + 9, "0123456789") ==
+           strlen ((char *) attrs [i] + 9)))
 	{
 	}
       else if (strcmp ((char *) attrs [i], "license") == 0)
@@ -768,7 +809,7 @@ static void parse_memory (calcdef_t *calcdef,
 	  got_addr_space = true;
 	}
       else if (strcmp ((char *) attrs [i], "banks") == 0)
-	mem->bank_mask = parse_bank_mask ((char *) attrs [i + 1]);
+	mem->bank_mask = parse_bank_mask (calcdef, (char *) attrs [i + 1]);
       else if (strcmp ((char *) attrs [i], "base_addr") == 0)
 	{
 	  mem->base_addr = str_to_uint32 ((char *) attrs [i + 1], NULL, 0);
@@ -783,11 +824,11 @@ static void parse_memory (calcdef_t *calcdef,
 	warning ("unknown attribute '%s' in 'memory' element\n", attrs [i]);
     }
   if (! got_addr_space)
-    warning ("memory element doesn't have version attribute\n");
+    NCD_FAIL (3, "memory element doesn't have version attribute\n");
   if (! got_base_addr)
-    warning ("memory element doesn't have base_addr attribute\n");
+    NCD_FAIL (3, "memory element doesn't have base_addr attribute\n");
   if (! got_size)
-    warning ("memory element doesn't have size attribute\n");
+    NCD_FAIL (3, "memory element doesn't have size attribute\n");
 }
 
 
@@ -817,14 +858,14 @@ static void parse_loc (calcdef_t *calcdef,
 	warning ("unknown attribute '%s' in 'loc' element\n", attrs [i]);
     }
   if (! got_addr)
-    fatal (3, "missing 'addr' attribute in 'loc' element\n");
+    NCD_FAIL (3, "missing 'addr' attribute in 'loc' element\n");
   if (! got_data)
-    fatal (3, "missing 'data' attribute in 'loc' element\n");
+    NCD_FAIL (3, "missing 'data' attribute in 'loc' element\n");
 
   // range check addr
   if ((addr < calcdef->chip->mem->base_addr) ||
       (addr >= (calcdef->chip->mem->base_addr + calcdef->chip->mem->size)))
-    fatal (3, "address %03x out of range\n", addr);
+    NCD_FAIL (3, "address %03x out of range\n", addr);
 
   offset = addr - calcdef->chip->mem->base_addr;
 
@@ -843,9 +884,9 @@ static void parse_chargen (calcdef_t *calcdef,
   bool got_count = false;
 
   if (! calcdef->chip)
-    fatal (3, "chargen element must be nested in chip element\n");
+    NCD_FAIL (3, "chargen element must be nested in chip element\n");
   if (calcdef->chip->char_gen)
-    fatal (3, "only one chargen element allowed per chip\n");
+    NCD_FAIL (3, "only one chargen element allowed per chip\n");
 
   calcdef->chip->char_gen = alloc (sizeof (calcdef_char_gen_t));
   calcdef->chip->char_gen->char_gen = alloc (sizeof (segment_bitmap_t) * 256);
@@ -865,7 +906,7 @@ static void parse_chargen (calcdef_t *calcdef,
 	      calcdef->chip->char_gen->bitmap = true;
 	    }
 	  else
-	    fatal (3, "unrecognized chargen type\n");
+	    NCD_FAIL (3, "unrecognized chargen type\n");
 	}
       else if (strcmp ((char *) attrs [i], "count") == 0)
 	{
@@ -876,7 +917,9 @@ static void parse_chargen (calcdef_t *calcdef,
 	warning ("unknown attribute '%s' in 'chargen' element\n", attrs [i]);
     }
   if (! got_type)
-    fatal (3, "chargen element doesn't have type attribute\n");
+    NCD_FAIL (3, "chargen element doesn't have type attribute\n");
+  if (!got_count || calcdef->chip->char_gen->count < 1 || calcdef->chip->char_gen->count > 64)
+    NCD_FAIL(3, "chargen count must be between 1 and 64\n");
 }
 
 
@@ -888,13 +931,13 @@ static void parse_char (calcdef_t *calcdef,
   bool got_id = false;
 
   if ((! calcdef->chip) || (! calcdef->chip->char_gen))
-    fatal (3, "char element must be nested in chargen element\n");
+    NCD_FAIL (3, "char element must be nested in chargen element\n");
 
   for (i = 0; attrs && attrs [i]; i += 2)
     {
       if (strcmp ((char *) attrs [i], "id") == 0)
 	{
-	  id = parse_id ((char *) attrs [i + 1]);
+	  id = parse_id (calcdef, (char *) attrs [i + 1]);
 	  got_id = true;
 	}
       else if (strcmp ((char *) attrs [i], "text") == 0)
@@ -909,7 +952,7 @@ static void parse_char (calcdef_t *calcdef,
 	warning ("unknown attribute '%s' in 'char' element\n", attrs [i]);
     }
   if (! got_id)
-    fatal (3, "char element doesn't have id attribute\n");
+    NCD_FAIL (3, "char element doesn't have id attribute\n");
   calcdef->chip->char_gen->id = id;
   if (calcdef->chip->char_gen->bitmap)
     sax_handler.characters = parse_bitmap;
@@ -942,14 +985,15 @@ static void parse_lcd (calcdef_t *calcdef UNUSED,
 	warning("unknown attribute '%s' in lcd element\n", attrs[i]);
     }
   if (! got_digits)
-    fatal(3, "lcd element doesn't have digits attribute\n");
+    NCD_FAIL(3, "lcd element doesn't have digits attribute\n");
   if ((digits < 0) || (digits > LCD_MAX_DIGITS))
-    fatal(3, "lcd element has invalid digits attribute %d\n", digits);
+    NCD_FAIL(3, "lcd element has invalid digits attribute %d\n", digits);
   if (! got_segments)
-    fatal(3, "lcd element doesn't have segments attribute\n");
+    NCD_FAIL(3, "lcd element doesn't have segments attribute\n");
   if ((segments < 0) || (segments > LCD_MAX_SEGMENTS))
-    fatal(3, "lcd element has invalid segments attribute %d\n", segments);
+    NCD_FAIL(3, "lcd element has invalid segments attribute %d\n", segments);
 
+  if (calcdef->lcd_map) NCD_FAIL(3, "duplicate LCD map\n");
   int size = digits * segments;
   calcdef->lcd_map = alloc(sizeof(calcdef_lcd_map_t) + size * sizeof(int16_t));
   calcdef->lcd_map->digits = digits;
@@ -967,7 +1011,7 @@ static void parse_digit (calcdef_t *calcdef,
   int digit;
 
   if (! calcdef->lcd_map)
-    fatal(3, "digit element without lcd element\n");
+    NCD_FAIL(3, "digit element without lcd element\n");
 
   for (int i = 0; attrs && attrs[i]; i += 2)
     {
@@ -978,9 +1022,9 @@ static void parse_digit (calcdef_t *calcdef,
 	}
     }
   if (! got_digit)
-    fatal(3, "digit element doesn't have digit attribute\n");
+    NCD_FAIL(3, "digit element doesn't have digit attribute\n");
   if ((digit < 0) || (digit >= calcdef->lcd_map->digits))
-    fatal(3, "digit element doesn't have invalid value %d\n", digit);
+    NCD_FAIL(3, "digit element doesn't have invalid value %d\n", digit);
   lcd_digit = digit;
 }
 
@@ -996,7 +1040,7 @@ static void parse_segment (calcdef_t *calcdef,
   int bit;
 
   if (! calcdef->lcd_map)
-    fatal(3, "segment element without lcd element\n");
+    NCD_FAIL(3, "segment element without lcd element\n");
 
   for (int i = 0; attrs && attrs[i]; i += 2)
     {
@@ -1017,17 +1061,17 @@ static void parse_segment (calcdef_t *calcdef,
 	}
     }
   if (! got_segment)
-    fatal(3, "segment element doesn't have segment attribute\n");
+    NCD_FAIL(3, "segment element doesn't have segment attribute\n");
   if (! got_reg)
-    fatal(3, "segment element doesn't have reg attribute\n");
+    NCD_FAIL(3, "segment element doesn't have reg attribute\n");
   if (! got_bit)
-    fatal(3, "segment element doesn't have bit attribute\n");
+    NCD_FAIL(3, "segment element doesn't have bit attribute\n");
   if ((segment < 0) || (segment >= calcdef->lcd_map->segments))
-    fatal(3, "segment element has invalid segment attribute %d\n", segment);
+    NCD_FAIL(3, "segment element has invalid segment attribute %d\n", segment);
   if ((reg != -1) && (reg != 9) && (reg != 10))
-    fatal(3, "segment element has invalid reg attribute %d\n", reg);
+    NCD_FAIL(3, "segment element has invalid reg attribute %d\n", reg);
   if ((bit < -1) || (bit >= 56))
-    fatal(3, "segment element has invalid bit attribute %d\n", bit);
+    NCD_FAIL(3, "segment element has invalid bit attribute %d\n", bit);
   int16_t value = -1;
   if ((reg != -1) && (bit != -1))
     value = (reg << 8) + bit;
@@ -1111,6 +1155,182 @@ static xmlSAXHandler sax_handler =
 };
 
 
+#ifdef NP_NATIVE
+/* Validate nesting and numeric conversions before invoking the legacy builders.
+   DOM input is bounded, external subsets are never loaded, and entities with
+   declarations are rejected rather than expanded. */
+static bool ncd_number(calcdef_t *c, const char *text, long long low, long long high) {
+  char *end; errno = 0;
+  long long value = strtoll(text, &end, 0);
+  if (!*text || *end || errno || value < low || value > high) {
+    calcdef_error(c, "invalid numeric attribute '%s'", text); return false;
+  }
+  return true;
+}
+static bool ncd_attributes(calcdef_t *c, const char *tag, const xmlChar **attrs) {
+  for (int i = 0; attrs && attrs[i]; i += 2) {
+    const char *key = (const char *)attrs[i], *v = (const char *)attrs[i+1];
+    long long low = 0, high = INT_MAX; bool numeric = false;
+    if (!strcmp(key,"freq")) {
+      char *end; errno = 0; double value = strtod(v,&end);
+      if (!*v || *end || errno || !isfinite(value) || value <= 0 || value > 100000000) {
+        calcdef_error(c,"clock frequency must be finite and between 0 and 100 MHz"); return false;
+      }
+    }
+    const char *names[] = {"arch_variant","index","flags","base_addr","size","addr","data","count","digits","segments","digit","reg","bit","value","position","scan_line","user_keycode","hw_keycode","as_flags"};
+    for (unsigned n=0;n<sizeof names/sizeof *names;n++) if (!strcmp(key,names[n])) numeric=true;
+    if (!strcmp(key,"number") && strcmp(tag,"flag")) numeric=true;
+    if (!strcmp(key,"user_keycode")) {low=-MAX_KEYCODE;high=MAX_KEYCODE;}
+    if (!strcmp(key,"reg") || !strcmp(key,"bit")) low=-1;
+    if (!strcmp(key,"data")) high=1023;
+    if (!strcmp(key,"hw_keycode")) high=255;
+    if (!strcmp(key,"scan_line")) high=15;
+    if (!strcmp(key,"as_flags") || !strcmp(key,"value")) high=1;
+    if (numeric && !ncd_number(c,v,low,high)) return false;
+  }
+  return true;
+}
+static bool ncd_parent(const char *name,const char *parent) {
+  if (!strcmp(name,"calcdef")) return !parent;
+  if (!parent) return false;
+  if (!strcmp(name,"chip")) return !strcmp(parent,"calcdef") || !strcmp(parent,"hybrid");
+  if (!strcmp(name,"hybrid") || !strcmp(name,"keyboard")) return !strcmp(parent,"calcdef");
+  if (!strcmp(name,"part_info")) return !strcmp(parent,"chip") || !strcmp(parent,"hybrid");
+  if (!strcmp(name,"vendor_name") || !strcmp(name,"part_number") || !strcmp(name,"date_code")) return !strcmp(parent,"part_info");
+  if (!strcmp(name,"memory") || !strcmp(name,"chargen") || !strcmp(name,"lcd") || !strcmp(name,"inst_clock") || !strcmp(name,"key_scanner")) return !strcmp(parent,"chip");
+  if (!strcmp(name,"loc")) return !strcmp(parent,"memory");
+  if (!strcmp(name,"char")) return !strcmp(parent,"chargen");
+  if (!strcmp(name,"key") || !strcmp(name,"switch")) return !strcmp(parent,"keyboard");
+  if (!strcmp(name,"switch_pos")) return !strcmp(parent,"switch");
+  if (!strcmp(name,"flag")) return !strcmp(parent,"switch_pos");
+  if (!strcmp(name,"digit")) return !strcmp(parent,"lcd");
+  if (!strcmp(name,"segment")) return !strcmp(parent,"digit");
+  return false;
+}
+static bool ncd_walk(calcdef_t *c,xmlNode *node,const char *parent,unsigned depth,unsigned *nodes) {
+  for (;node;node=node->next) {
+    if (node->type == XML_COMMENT_NODE || node->type == XML_TEXT_NODE) continue;
+    if (node->type != XML_ELEMENT_NODE || depth>16 || ++*nodes>262144 ||
+        !ncd_parent((const char *)node->name,parent)) {
+      calcdef_error(c,"unsupported or misplaced NCD element near line %ld",xmlGetLineNo(node));return false;
+    }
+    const char *tag=(const char *)node->name;
+    const xmlChar *attrs[65]={0}; unsigned count=0;
+    for (xmlAttr *a=node->properties;a;a=a->next) {
+      if (count==64) {calcdef_error(c,"too many element attributes");break;}
+      attrs[count++]=a->name;
+      attrs[count++]=xmlNodeListGetString(node->doc,a->children,1);
+      if (!attrs[count-1]) {calcdef_error(c,"invalid attribute value");break;}
+    }
+    if (!c->failed && ncd_attributes(c,tag,attrs)) {
+      for (int i=0;i<element_handler_count;i++) if (!strcmp(tag,element_handlers[i].name)) {
+        element_handlers[i].handler(c,attrs);break;
+      }
+    }
+    for (unsigned i=1;i<count;i+=2) xmlFree((void *)attrs[i]);
+    if (c->failed) return false;
+    if (!strcmp(tag,"calcdef")) {
+      bool compatible = (c->arch==ARCH_CLASSIC && c->platform==PLATFORM_CLASSIC) ||
+        (c->arch==ARCH_NUT && (c->platform==PLATFORM_COCONUT || c->platform==PLATFORM_VOYAGER)) ||
+        (c->arch==ARCH_WOODSTOCK && (c->platform==PLATFORM_WOODSTOCK || c->platform==PLATFORM_HAWKEYE || c->platform==PLATFORM_TOPCAT || c->platform==PLATFORM_CLYDE || c->platform==PLATFORM_SPICE || c->platform==PLATFORM_KISS)) ||
+        (c->arch==ARCH_CRICKET && c->platform==PLATFORM_CRICKET) ||
+        (c->arch==ARCH_CAPRICORN && c->platform==PLATFORM_KANGAROO);
+      if (!compatible || !c->model_name || !*c->model_name) {calcdef_error(c,"incompatible CPU architecture/platform or missing model");return false;}
+      if (!strcmp(c->model_name, "25c") &&
+          (c->arch != ARCH_WOODSTOCK || c->platform != PLATFORM_WOODSTOCK ||
+           !(c->arch_variant & AV_CMOS_RAM_NO_BULK_CLEAR))) {
+        calcdef_error(c, "HP-25C requires a Woodstock definition with the CMOS RAM flag (arch_variant mask 0x08). Use the bundled 25c.ncd.");
+        return false;
+      }
+    }
+    if (!strcmp(tag,"chip")) {
+      chip_type_t t=c->chip->type;
+      bool compatible=(c->arch==ARCH_CLASSIC && t>=CHIP_CLASSIC_CTC && t<=CHIP_CLASSIC_PROGRAM_MEMORY) ||
+        (c->arch==ARCH_WOODSTOCK && t>=CHIP_WOODSTOCK_ACT && t<=CHIP_SPICE_ACT &&
+         t!=CHIP_CRICKET_ACT && t!=CHIP_CRICKET_ROM) ||
+        (c->arch==ARCH_CRICKET && t>=CHIP_CRICKET_ACT && t<=CHIP_CRICKET_ROM) ||
+        (c->arch==ARCH_NUT && t>=CHIP_NUT_CPU && t<=CHIP_VOYAGER_R2D2) ||
+        (c->arch==ARCH_CAPRICORN && t==CHIP_CAPRICORN_CPU);
+      /* The LCD implementations share nut_reg->display_chip but have
+         incompatible storage. Never install the other platform's driver. */
+      if ((t==CHIP_COCONUT_LCD && c->platform!=PLATFORM_COCONUT) ||
+          (t==CHIP_VOYAGER_R2D2 && c->platform!=PLATFORM_VOYAGER)) compatible=false;
+      bool index_ok = t==CHIP_HEPAX ? c->chip->index>=1 && c->chip->index<=4 : c->chip->index<=1;
+      if (!compatible || !index_ok || ++c->parsed_chips>256) {calcdef_error(c,"unsupported chip type or index for architecture");return false;}
+      for(calcdef_chip_t *old=c->chip->next;old;old=old->next)
+        if (get_chip_type_info(t)->chip_install_fn && old->type==t && old->index==c->chip->index) {
+          calcdef_error(c,"duplicate chip id or installed chip index");return false;
+        }
+    }
+    if (!strcmp(tag,"memory")) {
+      calcdef_mem_t *m=c->chip->mem;
+      bool rom=m->addr_space && !strcmp(m->addr_space,"inst");
+      bool ram=m->addr_space && !strcmp(m->addr_space,"data");
+      unsigned limit=rom?(c->arch==ARCH_NUT?65536:4096):(c->arch==ARCH_NUT?1024:c->arch==ARCH_WOODSTOCK?256:(c->arch_variant&3)?100:10);
+      unsigned banks=c->arch==ARCH_NUT?5:c->arch==ARCH_WOODSTOCK?((c->arch_variant&0x40)?4:2):1;   /* 0x40 = AV_BANK2, the 95C's banks 2 and 3 */
+      if ((ram && c->arch==ARCH_CRICKET) || (!rom&&!ram) || !m->size || m->base_addr>=limit || m->size>limit-m->base_addr ||
+          !m->bank_mask || (m->bank_mask>>banks)) {calcdef_error(c,"memory address, size or banks exceed architecture bounds");return false;}
+      if (rom && c->arch==ARCH_WOODSTOCK && (m->bank_mask&0xc) && m->base_addr<02000) {calcdef_error(c,"ROM banks 2 and 3 cannot cover page 0 (the first 1K words)");return false;}
+      if (rom) {
+        if (c->rom_words + m->size > 1048576) {calcdef_error(c,"NCD total ROM storage exceeds one million words");return false;}
+        c->rom_words += m->size;
+        m->data=alloc(m->size*sizeof *m->data);
+      }
+    }
+    if (!strcmp(tag,"char")) {
+      xmlChar *text=xmlNodeGetContent(node);
+      if (!text) {calcdef_error(c,"missing character pattern");return false;}
+      if(c->chip->char_gen->bitmap) parse_bitmap(c,text,xmlStrlen(text));
+      else parse_segments(c,text,xmlStrlen(text));
+      xmlFree(text);
+      if(c->failed)return false;
+    }
+    if (!ncd_walk(c,node->children,tag,depth+1,nodes)) return false;
+  }
+  return true;
+}
+static bool ncd_load_native(calcdef_t *c,const char *path) {
+  if (!path || !*path) {calcdef_error(c,"missing NCD filename");return false;}
+  FILE *file=fopen(path,"rb");
+  if (!file) {calcdef_error(c,"cannot open NCD file: %s",path);return false;}
+  bool ok=false;char *text=NULL;xmlDoc *doc=NULL;
+  if(fseek(file,0,SEEK_END))goto done;
+  long size=ftell(file);
+  if(size<=0 || size>8*1024*1024)goto done;
+  rewind(file);text=malloc((size_t)size+1);if(!text)goto done;
+  if(fread(text,1,(size_t)size,file)!=(size_t)size || ferror(file))goto done;
+  text[size]=0;if(memchr(text,0,(size_t)size))goto done;
+  doc=xmlReadMemory(text,(int)size,path,NULL,XML_PARSE_NONET|XML_PARSE_NOERROR|XML_PARSE_NOWARNING);
+  if(!doc)goto done;
+  if((doc->intSubset && doc->intSubset->children) || doc->extSubset) {
+    calcdef_error(c,"NCD entity/DTD declarations are not supported");goto done;
+  }
+  unsigned nodes=0;
+  ok=ncd_walk(c,xmlDocGetRootElement(doc),NULL,0,&nodes);
+  if(ok && (!c->chip || !isfinite(c->clock_frequency) || c->clock_frequency<=0)) {
+    calcdef_error(c,"NCD requires a chip and a positive instruction clock");ok=false;
+  }
+  if (ok) {
+    const char *glyph = c->arch==ARCH_CLASSIC?"anode_driver":
+      c->arch==ARCH_WOODSTOCK?(c->platform==PLATFORM_SPICE?"act":"rom_0_anode_driver"):NULL;
+    if (glyph && !calcdef_get_char_gen(c,(char *)glyph)) {
+      calcdef_error(c,"required display character generator '%s' is missing",glyph);ok=false;
+    }
+    for (calcdef_chip_t *chip=c->chip;ok && chip;chip=chip->next) {
+      const char *required=chip->type==CHIP_COCONUT_LCD && chip->index==0?"coconut_lcd_0":
+                           chip->type==CHIP_WOODSTOCK_PICK?"pick":NULL;
+      if(required && !calcdef_get_char_gen(c,(char *)required)) {
+        calcdef_error(c,"required peripheral character generator '%s' is missing",required);ok=false;
+      }
+    }
+  }
+ done:
+  if(!ok && !c->failed)calcdef_error(c,"invalid XML or unreadable/oversized NCD (8 MiB limit): %s",path);
+  xmlFreeDoc(doc);free(text);fclose(file);sax_handler.characters=NULL;
+  return ok;
+}
+#endif
+
 calcdef_t *calcdef_load (sim_t *sim, char *ncd_fn)
 {
   calcdef_t *calcdef;
@@ -1118,11 +1338,16 @@ calcdef_t *calcdef_load (sim_t *sim, char *ncd_fn)
   calcdef = alloc (sizeof (calcdef_t));
 
   calcdef->sim = sim;
+  calcdef_error_text[0] = 0;
+#ifdef NP_NATIVE
+  if (!ncd_load_native(calcdef,ncd_fn)) { calcdef_free(calcdef); return NULL; }
+#else
+  if(xmlSAXUserParseFile (& sax_handler, calcdef, ncd_fn)!=0) {
+    calcdef_free(calcdef);
+    return NULL;
+  }
 
-  xmlSAXUserParseFile (& sax_handler,
-		       calcdef,
-		       ncd_fn);
-
+#endif
   return calcdef;
 }
 
@@ -1155,6 +1380,16 @@ int calcdef_get_arch (calcdef_t *calcdef)
 int calcdef_get_arch_variant (calcdef_t *calcdef)
 {
   return calcdef->arch_variant;
+}
+
+unsigned calcdef_data_limit (calcdef_t *calcdef)
+{
+  unsigned limit = 0;
+  for (calcdef_chip_t *chip = calcdef->chip; chip; chip = chip->next)
+    for (calcdef_mem_t *m = chip->mem; m; m = m->next)
+      if (!strcmp (m->addr_space, "data") && m->base_addr + m->size > limit)
+        limit = m->base_addr + m->size;
+  return limit;
 }
 
 int calcdef_get_ram_size (calcdef_t *calcdef)
@@ -1195,7 +1430,7 @@ const segment_bitmap_t *calcdef_get_char_gen (calcdef_t *calcdef,
   return chip->char_gen->char_gen;
 }
 
-static void calcdef_init_rom (calcdef_t *calcdef,
+static bool calcdef_init_rom (calcdef_t *calcdef,
 			      calcdef_mem_t *mem,
 			      int bank_group)
 {
@@ -1204,7 +1439,7 @@ static void calcdef_init_rom (calcdef_t *calcdef,
 
   for (bank = 0; bank < MAX_MAX_BANK; bank++)
     {
-      if (! ((1 << bank) & mem->bank_mask))
+      if (! (((bank_mask_t)1 << bank) & mem->bank_mask))
 	continue;
       for (offset = 0; offset < mem->size; offset++)
 	{
@@ -1214,7 +1449,8 @@ static void calcdef_init_rom (calcdef_t *calcdef,
 			       addr,
 			       & mem->data [offset]))
 	    {
-	      fatal (4, "can't init ROM bank %d addr %05o\n", bank, addr);
+	      calcdef_error(calcdef, "cannot initialize ROM bank %d address %05o\n", bank, addr);
+              return false;
 	    }
 	  if (bank_group && (addr & 0xfff) == 0)  // $$$ ugly, should get page size form proc
 	    {
@@ -1222,17 +1458,20 @@ static void calcdef_init_rom (calcdef_t *calcdef,
 					bank_group,
 					addr))
 		{
-		  fatal (4, "can't set bank group at addr 0x%04x\n", addr);
+		  calcdef_error(calcdef, "cannot set ROM bank group at %04x\n", addr);
+                  return false;
 		}
 	    }
 	}
     }
+  return true;
 }
 
-static void calcdef_init_ram (calcdef_t *calcdef, calcdef_mem_t *mem)
+static bool calcdef_init_ram (calcdef_t *calcdef, calcdef_mem_t *mem)
 {
   if (! sim_create_ram (calcdef->sim, mem->base_addr, mem->size))
-    fatal (4, "can't create RAM at addr %05o\n", mem->base_addr);
+    { calcdef_error(calcdef, "cannot create RAM at %05o\n", mem->base_addr); return false; }
+  return true;
 }
 
 
@@ -1255,7 +1494,7 @@ static bool is_banked_rom_chip (calcdef_chip_t *chip)
 }
 
 
-void calcdef_init_chips (calcdef_t *calcdef)
+bool calcdef_init_chips (calcdef_t *calcdef)
 {
   calcdef_chip_t *chip;
   calcdef_mem_t *mem;
@@ -1274,9 +1513,9 @@ void calcdef_init_chips (calcdef_t *calcdef)
       for (mem = chip->mem; mem; mem = mem->next)
 	{
 	  if (strcmp (mem->addr_space, "inst") == 0)
-	    calcdef_init_rom (calcdef, mem, bank_group);
+	    { if (!calcdef_init_rom(calcdef, mem, bank_group)) return false; }
 	  else if (strcmp (mem->addr_space, "data") == 0)
-	    calcdef_init_ram (calcdef, mem);
+	    { if (!calcdef_init_ram(calcdef, mem)) return false; }
 	  else
 	    warning ("unknown address space '%s'\n", mem->addr_space);
 	}
@@ -1296,6 +1535,7 @@ void calcdef_init_chips (calcdef_t *calcdef)
 				   NULL, // callback_fn
 				   NULL); // ref
     }
+  return true;
 }
 
 
@@ -1340,6 +1580,7 @@ bool calcdef_get_key (calcdef_t *calcdef,
   if ((user_keycode < -MAX_KEYCODE) || (user_keycode > MAX_KEYCODE))
     return false;
 
+  if (!calcdef->keyboard_map) return false;
   key = calcdef->keyboard_map [user_keycode];
   if (! key)
     return false;
@@ -1424,7 +1665,7 @@ bool calcdef_get_lcd_segment(calcdef_t *calcdef,
 			     uint8_t *bit)
 {
   if (! calcdef->lcd_map)
-    return -1;
+    return false;
   if ((digit < 0) ||
       (digit >= calcdef->lcd_map->digits) ||
       (segment < 0) ||
@@ -1438,4 +1679,31 @@ bool calcdef_get_lcd_segment(calcdef_t *calcdef,
   *reg = value >> 8;
   *bit = value & 0xff;
   return true;
+}
+
+
+void calcdef_free(calcdef_t *c)
+{
+  if (!c) return;
+  free(c->ncd_copyright); free(c->ncd_license); free(c->model_name);
+  if (c->keyboard_map) {
+    for (int i=-MAX_KEYCODE; i<=MAX_KEYCODE; i++) free(c->keyboard_map[i]);
+    free(c->keyboard_map-MAX_KEYCODE);
+  }
+  while (c->chip) {
+    calcdef_chip_t *chip=c->chip; c->chip=chip->next;
+    while (chip->mem) { calcdef_mem_t *m=chip->mem; chip->mem=m->next; free(m->addr_space); free(m->data); free(m); }
+    if(chip->char_gen) {free(chip->char_gen->char_gen);free(chip->char_gen);}
+    free(chip->id);free(chip);
+  }
+  while(c->sw) {
+    calcdef_switch_t *sw=c->sw;c->sw=sw->next;
+    while(sw->position) {
+      calcdef_switch_position_t *p=sw->position;sw->position=p->next;
+      while(p->flag) {calcdef_flag_t *f=p->flag;p->flag=f->next;free(f->chip_id);free(f);}
+      free(p);
+    }
+    free(sw);
+  }
+  free(c->lcd_map);free(c);
 }

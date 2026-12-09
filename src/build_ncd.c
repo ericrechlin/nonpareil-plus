@@ -18,11 +18,7 @@ Free Software Foundation, Inc., 59 Temple Place - Suite 330, Boston,
 MA 02111, USA.
 */
 
-/*
- * This program uses libxml2, but does not attempt to free allocated
- * memory.  Since this program exits after processing one XML template,
- * we don't need to worry about it.
- */
+/* Owned libxml values and detached nodes must be freed before shutdown. */
 
 
 #include <ctype.h>
@@ -45,7 +41,7 @@ int arch;
 
 char *obj_path = NULL;
 
-#define MAX_BANK 2
+#define MAX_BANK 4   // banks 2 and 3: the reconstructed 95C (D28, D36)
 #define MAX_ADDR 65536
 
 typedef uint8_t bank_t;
@@ -62,7 +58,7 @@ rom_word_t rom [MAX_BANK] [MAX_ADDR];
 typedef struct str_node_t
 {
   struct str_node_t *next;
-  const char *s;
+  char *s;
 } str_node_t;
 
 static str_node_t *copyright_list_head = NULL;
@@ -115,10 +111,25 @@ static void defer_unlink_element (xmlNode *element)
 
 static void handle_deferred_unlink_elements (void)
 {
-  struct element_info *p;
+  while (deferred_unlink_list)
+    {
+      struct element_info *p = deferred_unlink_list;
+      deferred_unlink_list = p->next;
+      xmlUnlinkNode (p->element);
+      xmlFreeNode (p->element);
+      free (p);
+    }
+}
 
-  for (p = deferred_unlink_list; p; p = p -> next)
-    xmlUnlinkNode (p->element);
+static void free_str_list (str_node_t **head)
+{
+  while (*head)
+    {
+      str_node_t *p = *head;
+      *head = p->next;
+      free (p->s);
+      free (p);
+    }
 }
 
 
@@ -156,6 +167,7 @@ long get_attr_num (xmlNode *element, char *attr, int default_base)
 
   attr_val = get_attr_str (element, attr);
   val = strtol ((char *) attr_val, & endptr, default_base);
+  xmlFree (attr_val);
 
   return val;
 }
@@ -314,7 +326,7 @@ static bool woodstock_parse_object_line (char        *buf,
       buf++;
     }
   else
-    *bank_mask = (1 << MAX_BANK) - 1;
+    *bank_mask = 3;  // banks 0 and 1; bank 2 only when a line names it
 
   if ((strlen (buf) < 9) || (strlen (buf) > 10))
     return (false);
@@ -373,7 +385,7 @@ static bool nut_parse_object_line (char        *buf,
       buf++;
     }
   else
-    *bank_mask = (1 << MAX_BANK) - 1;
+    *bank_mask = 3;  // banks 0 and 1, as before bank 2 existed
 
   if (strlen (buf) != 8)
     return (false);
@@ -470,6 +482,7 @@ void read_object_file (char *fn, uint8_t *expected_hash)
     }
 
   fclose (f);
+  free (fn2);
 }
 
 
@@ -493,14 +506,15 @@ void handle_obj_file_element (xmlNode *element)
   char *addr_space_str;
   char *expected_hash_str;
   char *obj_fn;
-  void *expected_hash = NULL;
+  uint8_t expected_hash_bytes[SIZE_OF_SHA_256_HASH];
+  uint8_t *expected_hash = NULL;
 
   addr_space_str = (char *) get_attr_str (element, "addr_space");
 
   expected_hash_str = (char *) xmlGetProp(element, (xmlChar *) "hash");    // optional
   if (expected_hash_str)
     {
-      expected_hash = alloc(SIZE_OF_SHA_256_HASH);
+      expected_hash = expected_hash_bytes;
       if (! parse_hex_buffer((char *) expected_hash_str,
 			     SIZE_OF_SHA_256_HASH,
 			     expected_hash))
@@ -519,6 +533,9 @@ void handle_obj_file_element (xmlNode *element)
     fatal (2, "only 'inst' address space is supported\n");
 
   read_object_file (obj_fn, expected_hash);
+  xmlFree (obj_fn);
+  xmlFree (addr_space_str);
+  xmlFree (expected_hash_str);
 
   defer_unlink_element (element);
 }
@@ -537,7 +554,11 @@ void handle_memory_element (xmlNode *element)
 
   // Don't care about data memory, only instructions
   if (strcmp ((char *) addr_space_str, "inst") != 0)
-    return;
+    {
+      xmlFree (addr_space_str);
+      return;
+    }
+  xmlFree (addr_space_str);
 
   banks_str = get_attr_str (element, "banks");
   base_addr = get_attr_num (element, "base_addr", 0);
@@ -547,6 +568,7 @@ void handle_memory_element (xmlNode *element)
   //	  addr_space_str, banks_str, base_addr, size);
 
   bank = banks_str [0] - '0';  // $$$ ugly hack
+  xmlFree (banks_str);
 
   for (addr = base_addr; addr < base_addr + size; addr++)
     {
@@ -587,9 +609,9 @@ void handle_memory_element (xmlNode *element)
 
     char tag_name[40];
     if (copyright_count == 1)
-      snprintf(tag_name, strlen(tag_name), "copyright");
+      snprintf(tag_name, sizeof tag_name, "copyright");
     else
-      snprintf(tag_name, strlen(tag_name), "copyright%d", copyright_count);
+      snprintf(tag_name, sizeof tag_name, "copyright%d", copyright_count);
       
     [[maybe_unused]] xmlAttr *copyright_attr = xmlNewProp (element, (xmlChar *) tag_name, (xmlChar *) c_node->s);
   }
@@ -685,11 +707,15 @@ int main (int argc, char *argv[])
     case ARCH_WOODSTOCK:
     case ARCH_NUT:
       break;
+    case ARCH_CAPRICORN:
+      /* The HP-75C's ROMs are separate files beside its NCD, never in it
+         (roms/hp75/README.md): its template has no obj_file. */
+      break;
     default:
       fatal (3, "unrecognized or unsupported architecture '%s'\n", arch_str);
     }
 
-  //printf ("arch '%s' = %d\n", arch_str, arch);
+  xmlFree (arch_str);
   
   iterate_named_elements (root_element,
 			  "obj_file",
@@ -710,6 +736,10 @@ int main (int argc, char *argv[])
 
   xmlFreeDoc (doc);
   xmlCleanupParser ();
+  free_str_list (&copyright_list_head);
+  free_str_list (&license_list_head);
+  free (progname);
+  progname = NULL;
 
   exit (0);
 }

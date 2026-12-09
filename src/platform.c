@@ -37,6 +37,7 @@ char *platform_name [PLATFORM_MAX] =
   [PLATFORM_SPICE]      = "spice",
   [PLATFORM_COCONUT]    = "coconut",
   [PLATFORM_VOYAGER]    = "voyager",
+  [PLATFORM_KANGAROO]   = "kangaroo",
 };
 
 int find_platform_by_name (char *s)
