@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+
+<!--
+HP-75C Portable Computer: the Capricorn processor (src/proc_capricorn.c),
+ported from J-F Garnier's Emu75. The ROMs are not in this file: they are
+files beside it (SYSROM_D.BIN, ALTROM1D.BIN, MELROM_D.BIN), from roms/hp75
+(roms/hp75/README.md).
+The keyboard is the HP-75's own matrix (keymap.md): the processor takes the
+faces' key codes as they are, so this file has no key table.
+-->
+
+<!DOCTYPE calcdef SYSTEM "http://nonpareil.brouhaha.com/dtd/calcdef-1.0.dtd">
+
+<calcdef version="1.0"
+         arch="Capricorn"
+         platform="Kangaroo"
+         model="75C"
+         copyright="Copyright 2010-2026 J-F Garnier"
+         license="GPL-2.0-or-later">
+
+  <chip id="cpu" type="capricorn_cpu">
+    <!-- one simulator cycle is one Capricorn instruction: 100,000 a second -->
+    <inst_clock osc_type="crystal" freq="800000"/>
+  </chip>
+
+</calcdef>

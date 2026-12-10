@@ -3,6 +3,8 @@
 *.output
 .sconsign.dblite
 build
+# Release evidence keeps its build records (doc/native/evidence/release-*/build/).
+!/doc/native/evidence/**/build/
 nonpareil.conf
 src/bin2c
 src/build_ncd
@@ -14,3 +16,14 @@ src/*_l.o
 src/*_y.c
 src/*_y.h
 src/*_y.o
+
+# Native release artifacts
+/dist/
+__pycache__/
+pacs/manuals-hp67-97/*.pdf
+pacs/manuals-hp65/*.pdf
+pacs/manuals-ul-6797/*.pdf
+pacs/manuals-ul-41/*.pdf
+pacs/manuals-voyager/*.pdf
+pacs/manuals-hp41-pacs/*.pdf
+
