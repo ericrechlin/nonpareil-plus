@@ -1,0 +1,39 @@
+# A face with one of every statement, for the tool's own tests.
+face 1
+size 200 120
+aspect 0.5 2
+font regular "Mini.ttf"
+font bold "Mini-Bold.ttf"
+color bg #101010
+color ink #f0f0f0
+color gold #d4a017
+color glass #a5af91
+color glass_ink #1c1d18
+color ghost #ffffff80
+color top #9b9b97
+color bottom #5d5d5a
+background bg
+rect 0 0 200 120 radius 8 fill bg
+rect 4 4 192 112 radius 6 gradient top bottom stroke gold 1.5
+ellipse 150 10 30 20 fill ghost stroke ink 1
+line 10 100 60 100 2 gold
+line 70 100 90 110 1.5 ink uniform 80 105
+path ink M 10 60 L 30 60 Q 40 50 50 60 C 55 70 65 70 70 60 L 70 80 L 10 80
+path+ M 20 65 L 20 75 L 30 75
+overlay-scale 1.5
+text 100 30 12 ink center "ENTER"
+text 20 40 8 gold left bold uniform 20 40 "f"
+text 180 40 8 ink right "x²"
+display 10 8 90 30 glass glass_ink
+digits 6 12 10 14 26
+segment a 1 1 11 1 9 3 3 3
+segment b 12 2 12 12 10 11 10 4
+annunciator 1 110 12 20 8 6 "USER"
+paper 140 60 50 40
+key 1 10 90 20 14
+key -14 40 90 20 14
+switch 0 120 90 30 12 3 1 area 116 86 40 20
+rect 122 92 26 8 radius 3 fill glass
+when 0 0 rect 122 92 10 8 radius 2 fill gold
+when 0 1 rect 132 92 10 8 radius 2 fill gold
+when 0 2 line 140 96 148 96 3 ink
