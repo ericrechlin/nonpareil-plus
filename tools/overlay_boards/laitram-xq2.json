@@ -1,0 +1,122 @@
+{
+ "id": "3rd-party/laitram-xq2",
+ "name": "Laitram XQ2",
+ "description": "The Laitram XQ2 keyboard: sixteen buttons over the whole keyboard",
+ "image": "laitram-xq2-overlay.png",
+ "sha256": "ed1c85e7295facb7152ade2eb116d9db1bf400a2be5ffd476204cd2ee0988441",
+ "art": "Eric Rechlin's 600 dpi scan of the overlay",
+ "origin": "hp41.org's \"Laitram XQ2 Module\" item",
+ "notes": [
+  "The overlay covers the whole keyboard and has sixteen buttons of its own, a 4 x 4 pad. Each presses",
+  "one HP-41 key through a bump on its back (page 3 of hp41.org's photographs, the back, mirrored), checked",
+  "against the XQ2 module, which takes those sixteen keys as the pad's digits, operators, SHIFT and XQ.",
+  "Positions and sizes are measured on the scan (1641 x 2514, turned 0.075 degrees clockwise square), in",
+  "board units of half a scan pixel from the plate's top left corner (scan pixel 16, 17); the words are",
+  "read by eye and set in the keyboard font, the colors matched to the overlay itself. The XQ logo is",
+  "traced from the scan's largest one (tools/trace_logo.py) and drawn at every size from that outline;",
+  "the other art is drawn, not traced."
+ ],
+ "board": [803, 1210],
+ "columns": [[34.25, 205.0], [224.5, 395.25], [413.25, 584.25], [602.5, 773.25]],
+ "rows": [
+  {"button": [51.4, 137.88], "panel": [144.62, 319.8]},
+  {"button": [336.5, 423.4], "panel": [431.05, 606.0]},
+  {"button": [621.88, 708.88], "panel": [717.3, 892.45]},
+  {"button": [906.8, 994.35], "panel": [1001.45, 1180.85]}
+ ],
+ "xq": {"legend": [908.75, 1066.75], "legend_first": 25.45, "button": [1074.5, 1151.95], "strip": [1159.45, 1181.25]},
+ "colours": {
+  "ink": "#101814", "plate": "#f7f7f2", "yellow": "#ecd25e", "green": "#2fd47c", "grey": "#c9cac4",
+  "cyan": "#93d6c8", "red": "#e3231b", "blue": "#2b4ea0", "white": "#ffffff"
+ },
+ "logo": {
+  "traced": {"box": [1262, 2172, 1480, 2316], "rotate": -0.075, "level": 110, "tolerance": 1.0, "smooth": 2.0},
+  "large": [631.12, 1082.0, 62.62],
+  "width": 1.477,
+  "contours": [
+   {"start": [1.2826, 0.8158], "segments": [
+    [1.3181, 0.8642, 1.445, 0.8586, 1.4715, 0.9027],
+    [1.4649, 0.9228, 1.3589, 0.9993, 1.3369, 0.9969],
+    [1.2717, 0.9898, 1.2188, 0.9132, 1.1514, 0.9111],
+    [1.0971, 0.9094, 1.0045, 0.9508, 0.9396, 0.9555],
+    [0.8434, 0.9626, 0.7581, 0.9324, 0.6643, 0.9286],
+    [0.6227, 0.9269, 0.5387, 0.9552, 0.503, 0.9341],
+    [0.463, 0.9104, 0.4002, 0.6704, 0.3413, 0.6493],
+    [0.2736, 0.6704, 0.2022, 0.9137, 0.1596, 0.938],
+    [0.1388, 0.9499, 0.1066, 0.9423, 0.0838, 0.9421],
+    [0.0631, 0.942, 0.033, 0.9477, 0.0163, 0.9348],
+    [0.0337, 0.8607, 0.28, 0.5838, 0.2773, 0.5236],
+    [0.2736, 0.4397, 0.0077, 0.0893, 0.0065, 0.0349],
+    [0.0311, 0.02, 0.0809, 0.0339, 0.1098, 0.0339],
+    [0.1484, 0.0339, 0.2346, 0.0075, 0.2674, 0.0281],
+    [0.3013, 0.0495, 0.3654, 0.2762, 0.4196, 0.299],
+    [0.4806, 0.2814, 0.5497, 0.0435, 0.5926, 0.0257],
+    [0.6405, 0.0058, 0.7183, 0.0215, 0.7705, 0.016],
+    [0.815, 0.0113, 0.8568, 0.0008, 0.9022, 0.0008],
+    [1.2035, 0.0008, 1.3863, 0.1792, 1.3962, 0.4782],
+    [1.4018, 0.6455, 1.2831, 0.785, 1.2826, 0.8158]
+   ]},
+   {"start": [1.0018, 0.8536], "segments": [
+    [0.9963, 0.834, 0.9754, 0.8323, 0.9661, 0.8156],
+    [0.9733, 0.7945, 1.042, 0.7364, 1.0645, 0.7306],
+    [1.0829, 0.7259, 1.1045, 0.7492, 1.1202, 0.7326],
+    [1.1919, 0.6566, 1.1691, 0.4143, 1.1484, 0.3206],
+    [1.0899, 0.0554, 0.7759, -0.0158, 0.6725, 0.2533],
+    [0.6194, 0.3915, 0.6243, 0.655, 0.715, 0.778],
+    [0.7786, 0.8641, 0.9624, 0.939, 1.0018, 0.8536]
+   ]}
+  ]
+ },
+ "pad": [
+  [
+   {"code": 11, "host": "-", "kind": "op", "number": "05", "letter": "T", "label": "A RUN", "label_cap": 13, "label_bold": false, "bars": [[47, 11, 0]]},
+   {"code": 12, "host": "7", "kind": "grid", "colour": "green", "digit": "7", "cells": [["1", "SVAS"], ["2", "GTAS"], ["3", "PRFL"], ["8", "PRMT"], ["9", "RNAM"], ["4", "a"], ["7", "VRFY"], ["6", "c"], ["5", "b"]]},
+   {"code": 14, "host": "8", "kind": "grid", "colour": "grey", "digit": "8", "cells": [["1", "INA"], ["2", "OUTA"], ["3", "ARCR"], ["8", "ACA"], ["9", "FMT"], ["4", "d"], ["7", "PRBF"], ["6", "GTRC"], ["5", "e"]]},
+   {"code": 15, "host": "9", "kind": "grid", "colour": "cyan", "digit": "9", "cells": [["1", "INSC"], ["2", "APPC"], ["3", "APRC"], ["8", "ARCL"], ["9", "AVEW"], ["4", "CASE"], ["7", "ASTO"], ["6", "INRC"], ["5", "WDTH"]]}
+  ],
+  [
+   {"code": 31, "host": "+", "kind": "op", "number": "04", "letter": "Z", "label": "APPEND", "label_cap": 14.5, "label_bold": true, "bars": [[48, 13, 0], [48, 13, 90]]},
+   {"code": 32, "host": "4", "kind": "letters", "colour": "green", "digit": "4", "cells": [["+", "A"], ["7", "B"], ["8", "C"], ["-", "J"], ["x", "K"], ["5", "L"], ["2", "S"], ["4", "T"], ["1", "U"]]},
+   {"code": 34, "host": "5", "kind": "letters", "colour": "grey", "digit": "5", "cells": [["8", "D"], ["5", "E"], ["3", "F"], ["7", "M"], ["6", "N"], ["4", "O"], ["2", "V"], ["1", "W"], ["9", "X"]]},
+   {"code": 35, "host": "6", "kind": "letters", "colour": "cyan", "digit": "6", "cells": [["9", "G"], ["5", "H"], ["6", "I"], ["8", "P"], ["1", "Q"], ["3", "R"], ["4", "Y"], ["0", "Z"], ["2", "–"]]}
+  ],
+  [
+   {"code": 51, "host": "*", "kind": "op", "number": "03", "letter": "Y", "label": "BST", "label_cap": 15, "label_bold": true, "bars": [[54, 13, 45], [54, 13, -45]]},
+   {"code": 52, "host": "1", "kind": "letters", "colour": "green", "digit": "1", "cells": [["1", ","], ["2", "?"], ["3", "!"], ["8", "#"], ["9", "CLFL"], ["4", "{quote}"], ["7", "$"], ["6", "GETP"], ["5", "SAVP"]]},
+   {"code": 53, "host": "2", "kind": "letters", "colour": "grey", "digit": "2", "cells": [["1", "<"], ["2", "•"], ["3", ">"], ["8", "≠"], ["9", "{wedge}"], ["4", "="], ["7", "GTSB"], ["6", "("], ["5", ")"]]},
+   {"code": 54, "host": "3", "kind": "letters", "colour": "cyan", "digit": "3", "cells": [["1", "ED"], ["2", ";"], ["3", ":"], ["8", "{angle}"], ["9", "FLSZ"], ["4", "&"], ["7", "Σ"], ["6", "%"], ["5", "@"]]}
+  ],
+  [
+   {"code": 71, "host": "/", "kind": "op", "number": "02", "letter": "X", "label": "SST", "label_cap": 15.5, "label_bold": true, "bars": [[55.6, 12, -46.5]]},
+   {"code": 72, "kind": "shift", "colour": "green", "number": "01", "letter": "L", "label": "SHIFT", "label_cap": 15.5, "label_bold": true},
+   {"code": 73, "host": "0", "kind": "space", "colour": "grey", "digit": "0", "label": "SPACE", "label_cap": 15.5, "label_bold": true},
+   {"code": 84, "kind": "xq"}
+  ]
+ ],
+ "panels": [
+  [
+   [["CHS", "PRBUF"], ["RND", "PRX"], ["PRA", "PRFLAGS"], ["PRP", "PRΣ"], ["PRPLOT", "PRPLOTP"], ["PRSTK", "PRREGX"], ["PRAXIS", "PRREG"], ["LIST"]],
+   [["ACA", "ACX"], ["FMT", "ATIME"], ["STKPLOT", "REGPLOT"], ["SKPCHR", "ACCOL"], ["ADATE", "ADV"], ["ATIME24", "BLDSPEC"], ["ACSPEC", "ACCHR"], ["SKPCOL"]],
+   [["RCLALM", "RCLSW"], ["CLRALMS", "RCLAF"], ["CLALMX", "CLALMA"], ["CORRECT", "XYZALM"], ["STOPSW", "RUNSW"], ["SETSW", "ALMNOW"], ["SETAF", "ALMCAT"], ["SETIME"]],
+   [["HMS−", "DDAYS"], ["HMS+", "DATE+"], ["CLKTD", "CLKT"], ["DMY", "T+X"], ["DATE", "TIME"], ["DOW", "CLOCK"], ["HR", "HMS"], ["MDY"]]
+  ],
+  [
+   [["Σ−", "ΣREG"], ["Σ+", "MEAN"], ["SDEV", "CLΣ"], ["FACT", "R-P"], ["MOD", "P-R"], ["ΣREG?", "SIGN"], ["DEC", "OCT"], ["ON"]],
+   [["GTO.", "10↑X"], ["GTO", "LBL"], ["GTO..", "XEQ"], ["BEEP", "PSE"], ["LN", "E↑X−1"], ["LOG", "LN1+X"], ["E↑X", "RTN"], ["TONE"]],
+   [["REGMOVE", "COPY"], ["DEL", "GTO-AON"], ["PCLPS", "CLKEYS"], ["SEEKR", "REGSWAP"], ["CLD", "CLRGX"], ["LBL-AON", "%"], ["CLP", "CLRG"], ["CAT"]],
+   [["READR", "READRX"], ["GETR", "WRTRX"], ["EMDIR", "SAVER"], ["DIR", "EMDIRX"], ["GETRX", "SAVEX"], ["%CH", "OWNER'S*"], ["SAVERX", "GETX"], ["WRTR"]]
+  ],
+  [
+   [["X>0?", "X>Y?"], ["X=0?", "X≠0?"], ["BST", "X<>"], ["X=Y?", "X≠Y?"], ["PACK", "OFF"], ["X<Y?", "X<>F"], ["X<0?", "X<=Y?"], ["X<=0?"]],
+   [["PROMPT", "END"], ["ABS", "SIZE?"], ["VIEW", "PI π"], ["AVIEW", "R{down}"], ["POSA", "DSE"], ["PSIZE", "ISG"], ["SQRT √x", "AROT"], ["SIZE"]],
+   [["R−D", "X>=NN?"], ["X≠NN?", "X<NN?"], ["X<=NN?", "X=NN?"], ["X>NN?", "DELCHR"], ["EMROOM", "RESZFL"], ["ASROOM", "DELREC"], ["X↑2", "1/X"], ["LASTX"]],
+   [["D−R", "ASIN"], ["RCLPT", "SIN"], ["SEEKPT", "SEEKPTA"], ["RCLPTA", "POSFL"], ["ACOS", "ATAN"], ["COS", "TAN"], ["Y↑X", "X<>Y"], ["F29TOG"]]
+  ],
+  [
+   [["GETKEY", "CLK12"], ["SETDATE", "RAD"], ["AON", "ANUM"], ["SST", "ASN"], ["GETKEYX", "CLK24"], ["GRAD", "CRFLAS"], ["DEG", "CRFLD"], ["AOFF"]],
+   [["FC?", "FS?C"], ["ALENG", "ARCL"], ["ATOX", "R↑"], ["OWNER'S*", "ENTER↑!"], ["FC?C", "XTOA"], ["ASHF", "FS?"], ["INT", "FRC"], ["RCL"]],
+   [["ST−", "ASTO"], ["ST+", "SF"], ["ST×", "ENG"], ["ST/", "CONST^"], ["CF", "RCLFLAG"], ["OWNER'S*", "STOFLAG"], ["FIX", "SCI"], ["STO"]],
+   [["−", "XQ LOK"], ["+", "CLST/ST"], ["×", "NULL{dot}"], ["/", "ALPHA^"], ["XEQ-AON", "EEX"], ["CLA/IND", "CLX"], ["USER", "PRGM^"]]
+  ]
+ ]
+}
