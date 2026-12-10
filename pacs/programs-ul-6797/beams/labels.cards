@@ -1,0 +1,75 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Beams and Columns
+# (pacs/manuals-ul-6797/hp6797-ul-beams.pdf; SHA-256 and pages in README.md). Transcribed from the card
+# drawn on each program's User Instructions page; format: pacs/programs-ul-6797/README.md, "The label card".
+# Programs 01 and 02 draw a small typeset card (the detector misses it: tools/ul_cards.py sheet shows NONE);
+# 05, 06, 08a, 08b and 09 are hand-lettered.
+
+[01]
+page: 9
+title: COMPRESSIVE BUCKLING
+f: ||||
+n: #FXD\\ENDS|▼\\P|▼\\E|▼\\I|▼\\ℓ
+# LOOK: a small black triangle is drawn above each of the last four labels.
+
+[02]
+page: 14
+title: ECCENTRICALLY LOADED COLUMNS
+n: I↑E↑ℓ|e↑P|→y_{max}|→M_{max}|c↑A→s_{max}
+
+[03]
+page: 21
+title: Reinforced Concrete Beams
+f: Met?|→a|→NA||→f_{y}
+n: →A_{s}|→b|→M|→d|→f_{c}
+# LOOK: the sign before each label is a small arrow with a diamond; read as →.
+
+[04]
+page: 26
+title: CONCRETE BEAM DEFLECTION
+n: →Δ_{TOT}||||
+
+[05]
+page: 31
+title: TORSION - CONCENTRATED LOAD — STEEL WIDE FLANGE BEAM
+f: ||||
+n: S_{x}↑I_{y}↑b|C_{w}↑J↑d↑w|CANTILEVER\\L↑P↑e|\stack{SIMPLE}{BEAM}\\L↑P↑e|\stack{CONTINUOUS}{BEAM}\\L↑P↑e
+# LOOK: hand lettering; the second label reads C_{w}↑J↑d↑w.
+
+[06]
+page: 36
+title: TORSION - UNIFORM LOAD - STEEL WIDE FLANGE BEAM
+f: ||||
+n: S_{x}↑I_{y}↑b|C_{w}↑J↑d↑w|CANTILEVER\\L↑W↑e|\stack{SIMPLE}{BEAM}\\L↑W↑e|\stack{CONTINUOUS}{BEAM}\\L↑W↑e
+# LOOK: hand lettering; the second label reads C_{w}↑J↑d↑w.
+
+[07]
+page: 41
+title: A. I. S. C. Steel Column Formula
+f: σ_{y}(N/m^{2})|σ_{y}(psi)|\stack{I}{or}||
+n: A|L|k|→P_{allow}|→P_{max}
+
+[08a]
+page: 50
+title: CONC. COLUMNS - U.S.D. CARD I
+f: Fy↑Fc'||||
+n: Col. data|→e_{b} M_{b} P_{b}|→ P_{u}|e_{u}→e M_{u} P_{u}|
+# LOOK: hand lettering.
+
+[08b]
+page: 51
+# The second card of the program: only its title is drawn.
+title: CONC. COLUMNS - U.S.D. CARD II
+
+[09]
+page: 58
+title: COLUMN STRENGTH
+f: \stack{E↑Fcr↑ L/ρ↑ n [a]}{b↑t [A]}|||| e → CLR
+n: ONE EDGE FREE|\stack{n = n_{o} Elem.}{b↑t [B]}\\NO EDGE FREE|\stack{RCL A → AREA}{RCL B → Fcc}|RCL B → Fcs|n, h  STI (Additional Elements)
+# LOOK: a dense hand-lettered card: the cells of the two edge-condition keys carry two or three lines, the
+# third and fourth keys carry the RCL lines across them, and the last carries the clear and additional-elements
+# notes; the cell layout is flattened here. [a], [A], [B], [h] and [STI] are boxed keys.
+
+[10]
+page: 63
+f: EI↑K↑P↑ℓ||||
+n: →Y|→θ|→M|→Q|a↑x

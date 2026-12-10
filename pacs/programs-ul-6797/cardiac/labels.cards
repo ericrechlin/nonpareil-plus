@@ -1,0 +1,72 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Cardiac
+# (pacs/manuals-ul-6797/hp6797-ul-cardiac.pdf; SHA-256 and pages in README.md). Transcribed from the card
+# drawn on each program's User Instructions page; format: pacs/programs-ul-6797/README.md, "The label card".
+
+[01]
+page: 11
+title: VIRTUAL PO_{2} AND O_{2} SATURATION AND CONTENT
+f: RCL PO_{2}|PO_{2}|PCO_{2}|pH|BT→VPO_{2}
+n: VPO_{2}, P_{A}O_{2}|SAT|Hgb→Cont|CaO_{2}|CvO_{2}
+
+[02]
+page: 16
+title: BODY SURFACE AREA for CARDIO PULMONARY
+f: ||||RCL CO
+n: Height|Weight|DuBois|Boyd|CO → CI
+
+[03]
+page: 22
+title: DYE CURVE CARDIAC OUTPUT
+n: Δt|DC → A|CAL|DOSE→CO|
+
+[04]
+page: 26
+title: FICK CARDIAC OUTPUT
+f: RCL C_{a}O_{2}||||
+n: C_{a}O_{2}|C_{v}O_{2}|VO_{2}→CO|BSA→CI|HR→SV
+
+[05]
+page: 30
+title: VALVE AREA
+f: SEP||||
+n: DEP|ΔP|\bar{→ΔP}|R-R|CO → A
+
+[06]
+page: 34
+title: ANATOMIC SHUNTS
+n: R-SYST|R-PUL|L-PUL|L-SYST|→SHUNTS
+
+[07]
+page: 39
+title: CONTRACTILITY
+f: ||||
+n: Δt|PN|MAX\\→ dP/dt|MAX\\→ dP/dt/P|→V_{MAX}
+# LOOK: the arrows of the third and fourth labels sit to the left of MAX and dP/dt; the last label is →V with MAX below.
+
+[08]
+page: 43
+title: STROKE WORK
+n: PSYS|→P|R-R|CO→SW|BSA→SWI
+
+[09]
+page: 47
+title: EJECTION FRACTION - EJECTED\\VOLUME-CARDIAC OUTPUT
+f: f ↑ Rate||||
+n: LED ↑ LES|AED ↑ AES|E F|E V|C O
+
+[10]
+page: 51
+title: LEFT VENTRICULAR FUNCTIONS
+f: ESV_{Bi}|EDV_{Bi}|RATE, CI|AVE.DIA.|INITIAL.
+n: ESV|EDV|V_{cf}|SV,SI|SEF%
+
+[11]
+page: 56
+title: IMP. CARD OUTPUT, SYS & PULM. RESIST.
+f: TOTAL RES.|VASC RES.||BSA|CO or CI
+n: dZ/dt ↑ T|L|Z_{0} → SV|RATE→ CO|
+
+[12]
+page: 60
+title: BASIC EKG DETERMINATIONS
+n: I±|III±|dev.|R-R|Q-Tc

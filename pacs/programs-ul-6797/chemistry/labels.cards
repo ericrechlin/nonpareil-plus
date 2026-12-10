@@ -1,0 +1,80 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Chemistry
+# (pacs/manuals-ul-6797/hp6797-ul-chemistry.pdf; SHA-256 and pages in README.md). Transcribed from the card
+# drawn on each program's User Instructions page; format: pacs/programs-ul-6797/README.md, "The label card".
+# Programs 01, 02, 06, 08, 10 and 11 are hand-lettered.
+
+[01]
+page: 7
+title: pH OF WEAK ACID/BASE SOLUTIONS
+f: pX→X|K↑|mg/l→M|C→pH|X→
+n: pX_{a}↔pX_{b}|→f(x)/f'(x)|MW↑|→pH|X_{a}↔X_{b}
+
+[02]
+page: 12
+title: Acid-Base Equilibrium (Diprotic)
+f: INIT|b→|≐?|pH|→[OH^{-}]
+n: K_{1}↑K_{2}→|Ca|C_{3,1}|C_{3,2}|→[H_{3}O^{+}]
+# LOOK: the third f label is a sign like ≐ followed by ?.
+
+[03]
+page: 19
+title: WEAK ACID/BASE TITRATION CURVE
+f: ||||Start
+n: (pH_{est}↑)V_{b/a}→pH||Base ?|V_{a/b}↑M_{a/b}↑N_{b/a}|K_{1};K_{2};K_{3};K_{4}
+# The "Start" cell is hatched: the drawing's note reads "hatched = yellow" (the f row).
+
+[04]
+page: 25
+title: EQUATIONS OF STATE
+f: Rd-Kw?|T_{c}|P_{c}||
+n: ◇P|◇V|◇n|◇R|◇T
+# LOOK: the sign before each n label is a small diamond drawn with crossing arrows; read as ◇.
+
+[05]
+page: 30
+title: VAN DER WAAL'S GAS LAW
+f: Initialize||||^{3}√-X
+n: P|V|n|T|\bar{V}c,Pc,Tc
+
+[06]
+page: 35
+title: BEER'S LAW/ABSORBTIVITY CALCULATIONS
+f: INITIALIZE|mg/l→M|C,%T↑; →a,i,r|C,A↑;|%T→A
+n: b↑|MW↑|CORRECT|CORRECT|A→%T
+# LOOK: hand lettering; the third f label runs across the third and fourth columns.
+
+[07]
+page: 40
+title: Activity Coefficients
+n: M↑V (+)|M↑V (-)|Start|→S.E.P.|M↑V→α
+
+[08]
+page: 45
+title: Crystallographic → Cartesian (Bond lengths + angles)
+f: α↑β↑γ|||12→D_{12} 13→D_{13} 23→D_{23}|
+n: a↑ b↑ c|a_{1}↑b_{1}↑c_{1}|a_{2}↑b_{2}↑c_{2}|a_{3}↑b_{3}↑c_{3}|θ_{1-2-3}
+# LOOK: the fourth f cell is three lines (12→D12, 13→D13, 23→D23).
+
+[09]
+page: 50
+f: Compet|Lineweaver|Hofstee|V→S|S→V
+n: S↑V (+)|S↑V (-)|r^{2},a,b|Vmax,Km|Ki
+
+[10]
+page: 55
+f: ||||
+n: M_{1}↑2↑3↑4|M\\1↑2↑3↑4|X\\1↑2↑3↑4|→M_{mix}|
+# LOOK: hand lettering in a small hand; the M and X sit above the second and third labels.
+
+[11]
+page: 60
+title: VAPOR PRESSURE , DEW POINT BUBBLE POINT
+f: [T]|[P_{T}]|[ΔΣ]|[ΔT]|[N]
+n: →A,B|→BUBBLE|→P_{v}|→DEW|
+# LOOK: the five upper labels are boxed; the third may read ΔΣ or ΔE.
+
+[12]
+page: 65
+title: SINGLE STAGE EQUILIBRIUM FLASH CALCULATION
+f: PAUSE?||(V/F)→f(V/F)||F→V,L
+n: n|z_{i}↑K_{i}|(V/F)_{o}→(V/F)|→x_{i},y_{i}|→(V/L)

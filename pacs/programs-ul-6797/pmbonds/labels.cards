@@ -1,0 +1,91 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Portfolio Management and Bonds
+# (pacs/manuals-ul-6797/hp6797-ul-pmbonds.pdf; SHA-256 and pages in README.md).
+# Each User Instructions page draws the card its program is labelled on: the title, the gold (f) row
+# above and the white row of A-E labels. Transcribed from those drawings (tools/ul_cards.py sheet);
+# format and conventions: pacs/programs-ul-6797/README.md, "The label card".
+# [NN] is the program's number in the book's table; "page" is the PDF page of the drawing.
+
+[01]
+page: 7
+# the book draws the card twice (PDF pages 7 and 8, the same labels); no title: the book's program title.
+# "(Price ↑ Dividends R/S)" is drawn on a line above the labels, starting in B
+title: Stock Portfolio Valuation
+f: |(Price ↑ Dividends R/S)|||
+n: Initial|Totals|||Print
+
+[02]
+page: 13
+# drawn twice (PDF pages 13 and 14, the same labels, different spacing); no title: the book's program title.
+# Each key's name is two lines of one size (NEW / PORTFOLIO), joined. "fE" is drawn before "Print/No Print".
+title: Portfolio Data Card
+f: (# Shares E↑ Price R/S)|||fE  Print/No Print|
+n: NEW PORTFOLIO|ADD STOCK|DELETE STOCK#?|DATE ASSEMBLED|CORRECT ENTRY#?
+
+[03]
+page: 19
+# handwritten; a box encloses the keys B to D; the names are two lines (CURRENT / PR/SHR), joined
+title: PORTFOLIO BETA ANALYSIS
+f: ||||
+n: INIT.|CURRENT PR/SHR|#SHRS|STOCK BETA|PORTFOLIO BETA
+
+[04]
+page: 27
+# the book draws a second, empty card (PDF page 28)
+title: DCF RATE
+f: ||||
+n: START|LUMP SUM|SERIES|CALC RATE|NEXT PASS
+# LOOK: "LUMP SUM" in B is printed with a smudge (the M of LUMP and of SUM are smudged; read as LUMP SUM)
+
+[05]
+page: 34
+title: CONVERTIBLE BOND PORTFOLIO PREMIUM EVALUATION
+f: (Initialize)||||
+n: Bond PR.|Stock PR.|→ AVG.PREM|REVIEW\\CONV. FACS|WRITE\\CONV. FACS
+
+[06]
+page: 39
+# "Margin" is drawn over "Rate" in C (one label, two lines)
+title: Yield on Call Option Sales
+f: # sh|Margin?|Margin Rate|→Brkevn|By&S1
+n: Sp↑D;C|E_{x}↑T;C|Prem;C|→Exer|→ Unexer
+
+[07]
+page: 47
+title: BOND PRICE AND YIELD
+f: ||||
+n: PER|CR|<>YLD|RV|<>PRICE
+
+[08]
+page: 53
+title: DAYS BETWEEN DATES
+f: ||||
+n: DT1|DT2|→ACTUAL|→360|
+
+[09]
+page: 58
+# each name is two lines of one size (Settlement / Date, MaturityDate↑ / Coupon), joined
+title: BOND YIELD TO MATURITY
+f: ||||
+n: Settlement Date|MaturityDate↑ Coupon|Price→YTM|→Curr.Yield|
+
+[10]
+page: 64
+# two-line title: INTEREST AT MATURITY/ DISCOUNTED SECURITIES
+title: INTEREST AT MATURITY/ DISCOUNTED SECURITIES
+f: DSM|DR||◇YLD|◇ PRICE
+n: DIM ↑ DSM|B|CR|◇ YLD|◇ PRICE
+# LOOK: the four ◇ are a small diamond with arrows (a double-arrow mark) before YLD and PRICE; the one in the E gold row is drawn open
+
+[11]
+page: 69
+# "Maturity" is drawn over "Date" in B (one label, two lines)
+title: Treasury Bill Valuation
+f: ||||
+n: Quote Date|Maturity Date|Bid/Ask|Face Amt.|
+
+[12]
+page: 73
+title: Convertible Security Analysis
+f: ||||
+n: Pb,1|Pc,D|C||Bond
+# LOOK: "Pb,1" in A: the last character is a 1 or an l in the drawing

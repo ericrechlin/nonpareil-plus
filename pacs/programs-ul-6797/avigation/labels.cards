@@ -1,0 +1,67 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Avigation
+# (pacs/manuals-ul-6797/hp6797-ul-avigation.pdf; SHA-256 and pages in README.md). Transcribed from the card
+# drawn on each program's User Instructions page; format: pacs/programs-ul-6797/README.md, "The label card".
+# Only Great Circle Navigation, Position Given Heading, Speed and Time and Azimuth of Sunrise and Sunset print
+# a title on their card; the others use the book's program title.
+
+[01]
+page: 7
+f: ||||
+n: LAT|LNG|LNG_{I}\\→LAT_{I}||
+
+[02]
+page: 12
+n: LAT|LNG|→DIST|→HDG|
+
+[03]
+page: 16
+title: GREAT CIRCLE NAVIGATION
+f: INT||||
+n: LAT|LNG|→ DIST|→ HDG|
+
+[04]
+page: 20
+title: Position Given Heading, Speed and Time
+f: ||||
+n: LAT_{S}\\LNG.|HDG|SPEED|Time\\→LNG_{D}→LAT_{D}|
+
+[05]
+page: 25
+f: INT||→ ALT|→ DIST|
+n: TER|XMTR|ALT|DIST|
+
+[06]
+page: 31
+f: INT||DIST||→HDG
+n: R_{1},R_{2}|DIST_{12}|HDG_{12}|HDG_{10}  DIST_{10}|→DIST
+# LOOK: HDG_{10} and DIST_{10} are drawn side by side across the fourth column.
+
+[07]
+page: 36
+f: INT||||
+n: Wind V|HDG TAS|t_{1}\\t_{2}|R_{1}\\R_{2}|→DIST
+
+[08]
+page: 40
+f: INT||||
+n: Course|Radial|DME SPD\\→ GS|DIST|Δ h\\→GS
+
+[09]
+page: 44
+f: \stack{INT}{Wind}||→ Ave.Wind||
+n: (DDD.KK)|DIST|(DDD.KK)||
+
+[10]
+page: 50
+f: \stack{INT}{DOC}|||H INI|→HDG
+n: (+L,-R)|T DIST|DTCP\\(-D FLN)|(-H FLN)|→DTG
+
+[11]
+page: 55
+f: ||||GMT S SET
+n: DAY|MONTH|LAT|LNG|GMT S RISE
+
+[12]
+page: 60
+title: Azimuth of Sunrise and Sunset
+n: DAY|MONTH|LAT|RISE|SET

@@ -1,0 +1,81 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Photography
+# (pacs/manuals-ul-6797/hp6797-ul-photo.pdf; SHA-256 and pages in README.md).
+# Each User Instructions page draws the card its program is labelled on: the title, the gold (f) row
+# above and the white row of A-E labels. Transcribed from those drawings (tools/ul_cards.py sheet);
+# format and conventions: pacs/programs-ul-6797/README.md, "The label card".
+# [NN] is the program's number in the book's table; "page" is the PDF page of the drawing.
+
+[01]
+page: 8
+# "Print/Disp." is drawn in A on a line above the title
+title: Macro-photography and Enlarging
+f: Print/Disp.||||
+n: a ↑ f|1|x^{1}|M|#
+
+[02]
+page: 12
+# no title drawn: the book's program title
+title: Time, F-Stop, Magnification, Paper Speed
+f: →SEC|→F:STOP|→M|→P_{I}|
+n: SEC→|F:STOP→|M→|P_{I}→|INIT
+
+[03]
+page: 16
+# the title is handwritten; LPD,↑ is drawn over LPD_{2}→F in E (two lines)
+title: COLOR PRINTING FACTORS
+f: |Y|M|C|LPD,↑ LPD_{2}→F
+# LOOK: a small diamond/delta-like symbol is drawn under the C, between the rows, over "Lens +/-" in D
+n: D_{1};F|D_{2};F|T_{1}→T_{2}|Lens +/-|M,↑M_{2}→F
+# LOOK: the last character of E is cut by the card edge ("F" or "E")
+
+[04]
+page: 21
+title: PRINTING FACTORS(CP) - NEW PAPER
+f: ||||
+n: New Box|Old Box|Old Print\\Pack|Exp. Date|Exp. Value
+
+[05]
+page: 25
+title: SUBTRACTIVE CP FILTER DENSITY
+f: ||||
+n: Yellow|Magenta|Cyan||FNIT
+
+[06]
+page: 29
+title: TRI-COLOR PRINT EXPOSURE
+f: ||||
+n: COLOR|DENSITY|STORE|PRINT|
+
+[07]
+page: 33
+# the title is two lines: COLOR PRINT PROCESSING IN DRUM / UNICOLOR B CHEM. CARD NO. 1
+title: COLOR PRINT PROCESSING IN DRUM UNICOLOR B CHEM. CARD NO. 1
+f: ||||
+n: Water Temp|Dev Temp|Dev Temp||
+
+[08]
+page: 37
+title: CIBACHROME RECIPROCITY
+f: ||||
+n: t_{1}|Δd_{j} t_{2}|Y_{CORR}|C_{CORR}|
+
+[09]
+page: 41
+# no title drawn: the book's program title; "VW OIST" as drawn
+title: Print Viewing Distance
+f: ||||
+n: LENS FL|X-ENLG|VW OIST|INLT.|MN → In/Fe
+
+[10]
+page: 45
+# the first two lines above the title are the f row: "SCALE (AUTO REVIEW 1)" starts in A, "IN./SCAN LINE" in D
+title: PHOTO / IMAGE DISPLAY PARAMETERS
+f: SCALE (AUTO REVIEW 1)|||IN./SCAN LINE|
+n: PIXEL|NUMBER|LN/PIX|DIST.|REVIEW
+
+[11]
+page: 49
+# STORE is drawn over FACTOR in E; the book's second drawing (PDF page 50) is an empty card
+title: IMAGE PROJECTION DATA
+f: MOTION|SMALL|LARGE|OVER|STORE FACTOR
+n: FEET|LENS|SCREEN|CAP|MM→IN

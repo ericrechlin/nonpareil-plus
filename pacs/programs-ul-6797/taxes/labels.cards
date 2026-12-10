@@ -1,0 +1,90 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Taxes
+# (pacs/manuals-ul-6797/hp6797-ul-taxes.pdf; SHA-256 and pages in README.md).
+# Each User Instructions page draws the card its program is labelled on: the title, the gold (f) row
+# above and the white row of A-E labels. Transcribed from those drawings (tools/ul_cards.py sheet);
+# format and conventions: pacs/programs-ul-6797/README.md, "The label card".
+# [NN] is the program's number in the book's table; "page" is the PDF page of the drawing.
+
+[01]
+page: 10
+# the book draws two cards: PDF page 10, this one, and page 11, the "TAX TABLE CARD 1 (or 2)" card (three lines of
+# dollar ranges, no labels). "(Form 1040) (Sched. D,G)" is drawn at the right of the title, in two lines
+title: INCOME TAX PLANNING - I
+f: |↓——— S T O R E ———↓|||
+n: START|OTI|C G|4 YR TI|RUN
+
+[02]
+page: 17
+# two-line title, joined
+title: FEDERAL INCOME TAX - SINGLE TAX TABLES - 1977 AND LATER
+f: ||||
+n: SINGLE|RATE|||
+
+[03]
+page: 22
+# two-line title, joined
+title: FEDERAL INCOME TAX - MARRIED TAX TABLES - 1977 AND LATER
+f: ||||
+n: JOINT|SEPARATE|RATE||
+
+[04]
+page: 28
+title: FEDERAL INCOME TAX - UNMARRIED 1977 AND LATER
+f: ||||
+n: TAX|RATE|||
+
+[05]
+page: 34
+# each name is three lines of one size (MARRIED / FILING / JOINTLY), joined
+title: FEDERAL INCOME TAX - 1977 AND LATER
+f: ||||
+n: MARRIED FILING JOINTLY|TRUST/ESTATE MARRIED FILING SEPARATELY|TOP BRACKET RATE||
+
+[06]
+page: 39
+title: SCHEDULE TC - FORM 1040 - PART 1
+f: FS||||
+n: EX|TTI|TAX||RUN
+
+[07]
+page: 45
+title: MEDICAL DEDUCTIONS
+f: ||||
+n: INS. PREM|M & D|A.G.I.|DR. HP.|
+
+[08]
+page: 54
+# "Print ?" is drawn over "(fb)"
+title: MAXIMUM TAX ON EARNED INCOME - 1977 and Later
+f: EST/TRUST (fa)|Print ? (fb)||Form 4726|
+n: MARRIED(A)|SINGLE(B)|HD of HSE|line entries|TAX CALC\\ROUTINE
+
+[09]
+page: 62
+# "WRITE DATA / SCHED G" is two lines above LINE ITEMS in D
+title: INCOME AVERAGING TAX
+f: |||WRITE DATA SCHED G|PRINT/NON PRINT
+n: JOINT|SEPARATE|SINGLE|LINE ITEMS|TAX CALC
+
+[10]
+page: 67
+# handwritten
+title: FEDERAL ESTATE/GIFT TAX - 1977 AND LATER
+f: ||||
+n: TAXABLE↑\\RUN|RATE|||
+
+[11]
+page: 72
+# handwritten
+title: FEDERAL ESTATE TAX-CREDIT FOR STATE DEATH TAX
+f: ||||
+n: CREDIT|RATE|||
+
+[12]
+page: 77
+# handwritten, every key boxed; "n↑" is written at the right of the title, above E. The book draws a second card
+# (PDF page 78, handwritten "Keystroke Sequence for Sample Problem", no labels). "1= Print / 0= Suppress",
+# "Correct / error", "N-initiate / (Fe)" and "Accumulated / Total (E)" are each two lines, joined
+title: ESTATE/GIFT TAX - PORTFOLIO VALUATION
+f: Price Quotes||||N-initiate (Fe)
+n: date 1|date 2|Print Mode\\1= Print 0= Suppress|Correct error|Accumulated Total (E)

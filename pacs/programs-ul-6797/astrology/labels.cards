@@ -1,0 +1,77 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Astrology
+# (pacs/manuals-ul-6797/hp6797-ul-astrology.pdf; SHA-256 and pages in README.md). Transcribed from the card
+# drawn on each program's User Instructions page; format: pacs/programs-ul-6797/README.md, "The label card".
+# These cards are hand-lettered and drawn as a grid: a title row, then one or two rows of cells, one cell
+# per key. A cell's first line is the f row and the rest are joined in the n row; a two-line f cell is a
+# \stack. The geometry of a multi-line cell is lost in this form (marked LOOK where it matters).
+
+[01]
+page: 7
+title: ASTRO. I
+f: ||||
+n: MM.DDYYYY\\→JD_{1900}|HH.MMSS\\→ε_{o}; R_{a}; T|||
+# LOOK: the second cell reads →ε_{o}; R_{a}; T in a small hand (the subscripts are the least clear).
+
+[02]
+page: 12
+title: MOON'S NODE , NUTATION OF OBLIQUITY, SVP
+f: ||||\stack{CORRECT ε}{FOR NUTATION}
+n: δΩ; S; D-S_{j}; SVP|||REDISPLAY δΩ; S; D-S_{j}; SVP|
+# LOOK: the lunar-node sign and the subscript j are small; each of the two cells is three lines in the drawing.
+
+[03]
+page: 17
+title: ASTRO 3
+f: TROPICAL||||SIDEREAL
+n: LONGITUDE (+EAST,-WEST) →LOC. SID. T|GEOCENTRIC\\LAT. [B]. [R/S] GEOCENT.|→λ_{MC};\\SIGN; DEG-IN-SIGN|→λ_{ASC};\\SIGN; DEG-IN-SIGN|
+# LOOK: the first four cells are three lines each; [B] and [R/S] are boxed keys.
+
+[04]
+page: 22
+title: MUNDOSCOPE, REGIOMONTANUS
+f: RAMC →|LAT →|\stack{BMC;}{D-INS↑SIGN →}|HOURS? →|DEGS? →
+n: δ↑α →|\stack{COUNTER}{CLOCKWISE}|β↑D-in-STS →|CLOCKWISE|β↑λ →
+# LOOK: the first letter of the third f cell (BMC, MC?) and the λ of the last cell.
+
+[05]
+page: 27
+title: MUNDOSCOPE, CAMPANUS
+f: RAMC →|LAT →|\stack{ZENITH:}{D-INS↑SIGN →}|HOURS? →|DEG? →
+n: δ↑α →|\stack{COUNTER}{CLOCKWISE}|β↑D-in-STS →|CLOCKWISE →|β↑λ →
+
+[06]
+page: 32
+title: PLACIDUS CUSPS - EXACT METHOD
+f: Tropical||||Sidereal
+n: Compute||||
+
+[07]
+page: 37
+title: REGIOMONTANUS CUSPS (STD, 8-FOLD, 12-FOLD & MEDIANS)
+f: \stack{TROPICAL}{ZODIAC}||||\stack{SIDEREAL}{ZODIAC}
+n: STANDARD;;|8-FOLD;;|12-FOLD;;||
+
+[08]
+page: 42
+title: CAMPANUS CUSPS (STD, 8-FOLD, 12-FOLD & MEDIANS)
+f: \stack{TROPICAL}{ZODIAC}||||\stack{SIDEREAL}{ZODIAC}
+n: STANDARD;;|8-FOLD;;|12-FOLD;;||
+
+[09]
+page: 47
+title: Topocentric Cusps (STD, 8-Fold, 12-Fold & Medians)
+f: \stack{Tropical}{Zodiac}||||\stack{Sidereal}{Zodiac}
+n: STANDARD|8-Fold|12-Fold||
+
+[10]
+page: 52
+title: KOCH CUSPS (STD, 8-FOLD, 12-FOLD & MEDIANS)
+f: \stack{TROPICAL}{ZODIAC}||||\stack{SIDEREAL}{ZODIAC}
+n: STANDARD;;|8-FOLD ;;|12-FOLD;;||
+
+[11]
+page: 59
+title: HOROSCOPE CONSTRUCTION  March 1,1900/Feb.28, 2100
+f: \stack{Sidereal Time}{Mid-Heaven}||||
+n: Ascendant|Vertex|| NOON\\EPHEMERIS|MIDNIGHT\\EPHEMERIS
+# LOOK: the date range is drawn at the right of the title row; "Sidereal Time", "Mid-Heaven" and "Ascendant" are three lines in the first cell.

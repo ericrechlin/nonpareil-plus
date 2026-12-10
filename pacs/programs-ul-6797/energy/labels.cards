@@ -1,0 +1,78 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Energy Conservation
+# (pacs/manuals-ul-6797/hp6797-ul-energy.pdf; SHA-256 and pages in README.md).
+# Each User Instructions page draws the card its program is labelled on: the title, the gold (f) row
+# above and the white row of A-E labels. Transcribed from those drawings (tools/ul_cards.py sheet);
+# format and conventions: pacs/programs-ul-6797/README.md, "The label card".
+# [NN] is the program's number in the book's table; "page" is the PDF page of the drawing.
+# A label drawn on two lines is written \stack{upper}{lower}.
+
+[01]
+page: 10
+title: Air Cooling System Design
+n: T_{i}|T_{2}|V|P_{IN}|------
+
+[02]
+page: 17
+title: Black Body Thermal Radiation
+f: Eng|SI|Exp σ||λ'→E_{b(λ-λ')}
+n: T → λ_{max}|λ→ T_{(λmax)}|→E_{b} (0-∞)|→E_{b}|→E_{b(0-λ)}
+# LOOK: the bottom of the second, third and fourth n labels is cut off by the card's lower edge in the drawing
+# (subscripts of T, E_b); transcribed as far as legible.
+
+[03]
+page: 22
+title: Economic Insulation Thickness
+f: ||||
+n: I in.|k↑\\Y hr/yr|ΔT°F|$/10^{6} BTU|$/Inch Ins
+
+[04]
+# The drawing is small, with no black tabs; the five labels are spaced evenly across the card.
+page: 27
+title: COMPOSITE CYLINDERS AND WALLS
+f: ||||
+n: RTN=START\\D↑h|D↑k|→U|h|x↑k
+
+[05]
+page: 31
+title: Steady State Conductive Heat Transfer, Heat Load and Log Mean Temperature Difference
+n: Q|U or W|Δ or C_{p}|Δt_{m} or Δt|Δt_{m} or Δt
+
+[06]
+page: 35
+title: Sun Altitude, Azimuth, Solar Pond Absorption
+n: LAT|DAYS|HRS||
+
+[07]
+page: 39
+title: Total Daily Solar Rad
+n: LAT|DEC|∫_{0}^{θ} sin Hdθ|R-7|0 → R7
+
+[08]
+# The drawing is small, with no black tabs; the five labels are spaced evenly across the card.
+page: 44
+title: SEMI-INFINITE SOLID
+f: ||||
+n: k↑ρ↑C_{p}\\(D↑1↑1)|T_{s}↑T_{o}\\(c_{s}↑c_{o})|t|x→T(C)|a→erf(a)
+
+[09]
+# The drawing prints "T(x,θ)" small above the first label and no other title; the book's program title
+# is used.
+page: 48
+title: Transient Temperature Distribution in a Semi-Infinite Solid
+f: ||||
+n: T(x,θ)\\A|B|C|D|
+
+[10a]
+# Card 1 of the two cards drawn side by side on PDF page 55 (card 1 left). Each of the labels B-E is a ▼
+# above the symbol above its unit; the ▼ is put in the f row, symbol and unit stacked in the n row.
+page: 55
+title: CONSERVATION OF ENERGY-ENGLISH
+f: ||||
+n: \stack{ρ(START)}{(lb/ft^{3})}|▼\\\stack{v}{(ft/sec)}|▼\\\stack{z}{(ft)}|▼\\\stack{P}{(psi)}|▼\\\stack{E}{(Btu)}
+
+[10b]
+# Card 2 (right) of PDF page 55.
+page: 55
+title: CONSERVATION OF ENERGY-SI
+f: ||||
+n: \stack{ρ(START)}{(kg/m^{3})}|▼\\\stack{v}{(m/s)}|▼\\\stack{z}{(m)}|▼\\\stack{P}{(N/m^{2})}|▼\\\stack{E}{(J/kg)}

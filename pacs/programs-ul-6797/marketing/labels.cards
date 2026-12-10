@@ -1,0 +1,77 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Marketing
+# (pacs/manuals-ul-6797/hp6797-ul-marketing.pdf; SHA-256 and pages in README.md).
+# Each User Instructions page draws the card its program is labelled on: the title, the gold (f) row
+# above and the white row of A-E labels. Transcribed from those drawings (tools/ul_cards.py sheet);
+# format and conventions: pacs/programs-ul-6797/README.md, "The label card".
+# [NN] is the program's number in the book's table; "page" is the PDF page of the drawing.
+# A label drawn on two lines is written \stack{upper}{lower}.
+
+[01]
+page: 12
+title: SINGLE EXPONENTIAL SMOOTHING W/ TREND & SEASONAL ADJUSTMENTS
+f: Initial.|SV_{i}↑|Print?||
+n: α↑Q_{i}↑X_{t-1}|X_{t} → D_{t}|→ D_{t+1}|→ MAD, TR|→ Σe_{i}^{2}, V
+# LOOK: the typewriter glyph of the first n label reads "∝" (α) and that of the last n label's first symbol reads "≤" (Σ); transcribed as α and Σ.
+
+[02]
+page: 17
+title: Financial Trend Analysis
+f: INIT|Σx↑y(-)|||
+n: ΣX ↑ Y(+)|→a,→b→r^{2}|x → \hat{y}|→trend→G.M.|→σ→σ_{E}
+
+[03]
+# The drawing prints no title; the book's program title is used.
+page: 22
+title: Seasonal Variation Factors (SEAVAR)
+n: inlt qts|add. qts|factors||
+
+[04]
+# The drawing prints no title; the book's program title is used.
+page: 26
+title: Price Elasticity of Demand
+f: ||||
+n: lst\\P↑Q|subsequent\\P↑Q→Ed|||
+
+[05]
+# C_1 is printed a little higher than the other labels; all are put in the n row.
+page: 30
+title: Learning Curve Pricing
+n: C_{1}|r|C_{n}|N|
+
+[06]
+# The S of "ANALYSIS" is drawn with a vertical stroke, like "$". The leading glyph of the five n labels is a
+# diamond with arrows, written ◇.
+page: 34
+title: BREAK EVEN ANALYSIS
+f: →OL||||
+n: ◇F|◇P|◇V|◇U|◇GP
+# LOOK: the glyph before F, P, V, U and GP is a diamond with small arrows; written as ◇.
+
+[07]
+# The drawing prints no title; the book's program title is used. PDF page 41 draws the program's second card:
+# blank (no title, no labels), so it is not a block of its own. The f labels are drawn on two lines
+# ("Price Sen" / "List ↑ Decr", "Income" / "Statement", "Net" / "Sale" / "($)", "Op Exp" / "($)"); the last n label
+# "Net Prft" has "(%)" under it.
+page: 40
+title: Income Statement (P & L) Analysis
+f: \stack{Price Sen}{List ↑ Decr}|\stack{Income}{Statement}|Net Sale ($)|\stack{Op Exp}{($)}|Net Prft ($)
+n: List ($)|Disc (%)|Mfg. ($)|Op Exp(%)|\stack{Net Prft}{(%)}
+
+[08]
+page: 48
+title: INTERNAL RATE OF RETURN
+n: INV|CF MAX|CF|-IRR|
+
+[09]
+# The five labels are printed in order from the left edge, the first four left of their keys' tabs; the
+# subscripts i are printed lowered.
+page: 53
+title: Sales Force Structure (Territorial)
+n: P|C_{i}|F_{i}|ΣC_{i}F_{i}|N
+
+[10]
+# The drawing prints no title; the book's program title is used.
+page: 57
+title: Cost and Price Computations
+f: List|Net|Disc 1|Disc 2|Disc 3
+n: Selling|Cost|Margin|Markup|

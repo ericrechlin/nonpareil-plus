@@ -1,0 +1,99 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Pulmonary
+# (pacs/manuals-ul-6797/hp6797-ul-pulmonary.pdf; SHA-256 and pages in README.md).
+# Each User Instructions page draws the card its program is labelled on: the title, the gold (f) row
+# above and the white row of A-E labels. Transcribed from those drawings (tools/ul_cards.py sheet);
+# format and conventions: pacs/programs-ul-6797/README.md, "The label card".
+# [NN] is the program's number in the book's table; "page" is the PDF page of the drawing.
+
+[01]
+page: 9
+# two lines of one size in each key: the upper line is put in the f row, the lower in the n row
+title: PULMONARY/MALE STANDARDS
+f: Age(yrs)|FEV_{1}|MVV|TLC|FEF→%
+n: Ht(cm,-in)|VC|MEFR|RV|FRC
+
+[02]
+page: 14
+title: PULMONARY/FEMALE STANDARDS
+f: |FEV.|MVV|TLC|FEF→%
+n: |VC|MEFR|RV|FRC
+
+[03]
+page: 21
+title: LUNG DIFFUSION
+f: F_{I}CO||||
+n: F_{I}CAR|F_{A}CAR|F_{A}CO|t_{BH}|VA→\\DLCO
+# LOOK: "t_{BH}" in D: the H is overstruck in the drawing
+
+[04]
+page: 26
+title: WATER VAPOR PRESSURE AND RESPIRATORY GAS CONVERSIONS
+f: TEMP→ P_{H2O}||||
+n: PBAR|ATPS|BTPS|STPD|→
+
+[05]
+page: 32
+# the book draws a second, empty card (PDF page 33); two lines of one size in each key (upper line in f)
+title: VENTILATOR SETUP AND CORRECTIONS (RADFORD)
+f: TEMP|ALT|ACTIVE|TRACH|MET ACID
+n: WT|SEX|RATE|→T_{VBAS}|DS_{V}→TV_{c}
+
+[06]
+page: 38
+title: ARTERIAL CO_{2} NORMALIZATION
+f: ||||
+n: WT|P_{a}CO_{2}|P_{E}CO_{2}|TV|DS_{p}→DS_{add}
+
+[07]
+page: 43
+title: BLOOD ACID-BASE STATUS
+f: RCL PCO_{2}|[HCO_{3}^{-}]|||
+n: PCO_{2}|pH|Hgb|→ TCO_{2}|→ BE
+
+[08]
+page: 49
+# two lines of one size in each key: upper line in f
+title: VIRTUAL PO_{2} AND O_{2} SATURATION AND CONTENT
+f: RCL PO_{2}|PO_{2}|PCO_{2}|pH|BT→VPO_{2}
+n: VPO_{2}, P_{A}O_{2}|SAT|Hgb→Cont|CaO_{2}|CvO_{2}
+
+[09]
+page: 54
+# each key is one name over two lines (→RCL / PCO_{2}, PCO_{2} / (37°)), joined; the "H" of "pH" in the title is raised
+title: ANAEROBIC PCO_{2} AND pH CHANGE
+f: ||||
+n: →RCL PCO_{2}|PCO_{2} (37°)|pH (37°)|BT→PCO_{2} (BT)|→pH (BT)
+
+[10]
+page: 58
+# one name over two lines, joined; SAT in B stands between the two lines
+title: ANAEROBIC PO_{2} CHANGE
+f: ||||
+n: →RCL SAT|SAT|PO_{2} (37°)|BT→PO_{2} (BT)|
+
+[11]
+page: 62
+# drawn twice (PDF pages 62 and 63, the same labels)
+title: DEAD SPACE FRACTION
+f: ||||
+n: \dot{V}CO_{2}|\dot{V}O_{2}|RQ|P_{a}CO_{2}→\dot{V}_{A}|\dot{V}_{E}→\frac{V_{D}}{V_{T}}
+
+[12]
+page: 67
+title: A-aO_{2} TENSION DIFFERENCE
+f: ||||
+n: P_{I}O_{2}|P_{a}O_{2}|P_{a}CO_{2}|RQ→A-a|→P_{A}O_{2}
+# LOOK: the subscript of the first P in A is an I, an l or a 1 in the drawing
+
+[13]
+page: 71
+title: PHYSIOLOGIC SHUNT AND FICK
+f: ||||
+n: C_{A}O_{2}|C_{a}O_{2}|C_{V}O_{2}|VO_{2}→CO|→ SHUNT
+
+[14]
+page: 75
+# the detector also lists PDF page 77: a program listing, not a drawing
+title: BODY SURFACE AREA for CARDIO PULMONARY
+f: ||||RCL CO
+n: Height|Weight|DuBois|Boyd|CO → CI

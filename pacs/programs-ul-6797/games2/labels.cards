@@ -1,0 +1,71 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Games of Chance
+# (pacs/manuals-ul-6797/hp6797-ul-games2.pdf; SHA-256 and pages in README.md).
+# Each User Instructions page draws the card its program is labelled on: the title, the gold (f) row
+# above and the white row of A-E labels. Transcribed from those drawings (tools/ul_cards.py sheet);
+# format and conventions: pacs/programs-ul-6797/README.md, "The label card".
+# [NN] is the program's number in the book's table; "page" is the PDF page of the drawing.
+
+[01]
+page: 7
+title: CRAPS
+f: |||CLEAR|P?
+n: ROLL|BET|$WON|POINT|INIT
+
+[02]
+page: 14
+title: TWENTY-SIX AND THIRTY-SIX
+f: |36|36|36|
+n: 26|MAN v. CAL|CAL v. MAN|WINNINGS|(Seed→S )
+
+[03]
+page: 19
+title: CHUCK-A-LUCK DICE GAME
+n: 1-6 ROLL|BET|WINNING|CLEAR|GEN SEED
+
+[04]
+page: 24
+title: PARAPAR
+n: YOUR BET||(SEED S→)||
+
+[05]
+page: 29
+# The drawing prints no title; the book's program title is used.
+title: PIG
+f: ||||# Of Players
+n: THROW|STAND|ROLL||SEED
+
+[06]
+page: 35
+title: BIG SIX
+f: ||||
+n: YOUR NUMBER?\\SPIN||||(SEED S→)
+
+[07]
+page: 40
+title: Roulette
+f: |||Deposit|
+n: Spin wheel|Bet|Check Bet|Total|Hi-Low
+
+[08a]
+page: 47
+title: DOG RACE # 1
+f: ODDS||||
+n: TIPS||||
+
+[08b]
+page: 47
+# The second card of the program is drawn at the foot of the same User Instructions page.
+title: DOG RACE #(2)
+f: ||||
+n: RUN\\RACE|PAYOFFS|D.D.|BIG Q|
+
+[09]
+page: 54
+title: HORSE RACE
+n: WPS|PS|S|START|Uo/nE
+# LOOK: the last label reads "Uo/nE" in the drawing.
+
+[10]
+page: 59
+# The drawing labels no key; only its title is drawn.
+title: EFFICIENCY OF SHUFFLE

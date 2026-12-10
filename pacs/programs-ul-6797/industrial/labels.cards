@@ -1,0 +1,97 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Industrial Engineering
+# (pacs/manuals-ul-6797/hp6797-ul-industrial.pdf; SHA-256 and pages in README.md).
+# Each User Instructions page draws the card its program is labelled on: the title, the gold (f) row
+# above and the white row of A-E labels. Transcribed from those drawings (tools/ul_cards.py sheet);
+# format and conventions: pacs/programs-ul-6797/README.md, "The label card".
+# [NN] is the program's number in the book's table; "page" is the PDF page of the drawing.
+# A label drawn on two lines is written \stack{upper}{lower}; \box{} is a label drawn in a box.
+
+[01]
+page: 9
+title: Discounted Cash Flow/Present Value Analysis
+f: |i?|PV?||Flash
+n: n; F_{j},...|k|F_{0}↑i↑n|F_{0}↑i↑PMT|\stack{Discounted}{Series}
+# LOOK: the first n label is "n; F" with a subscript j and some stray marks ",..." that are partly cut off by the card edge; transcribed as "n; F_{j},...".
+
+[02]
+# PDF page 21 draws the program's second card: blank (no title, no labels).
+page: 20
+title: DEPRECIATION SCHEDULES
+f: →S.L.|→SOYD|→D.B.|→CROSS|P?
+n: \box{SBV}|\box{SAL}|\box{LIFE}|\box{YR}|\box{FACT}
+
+[03]
+# Handwritten drawing; it prints no title, the book's program title is used.
+page: 27
+title: Invoicing and Inventory Control
+f: RESET|-units|CIR. S.T.|REV. INV.|-INV.
+n: CODE|units|S.T. U,$|G.T. U,$|+INV.
+
+[04]
+# Handwritten drawing; the title runs over two lines, "PRODUCTION" / "MONITOR # 1". The three right-hand
+# f labels are boxed off by vertical rules.
+page: 32
+title: PRODUCTION MONITOR # 1
+f: ||\stack{RCL WK Σ+}{; WK n; CLR}|\stack{RCL MTH Σ+}{; CLR}|RCL YR Σ+
+n: UNITS|HRS|DUP|DEL|
+
+[05]
+# Handwritten drawing.
+page: 37
+title: Learning Curve
+f: A?,b→α||||
+n: A?,α|n→y_{n}|n_{i}?,n_{f}→\bar{y}_{i-f}||clear
+
+[06]
+page: 43
+title: \bar{x} AND R CONTROL CHARTS
+f: →\bar{x}_{i}→R_{i}|→\bar{\bar{x}}→\bar{R}|A_{2}→L_{\bar{x}}→U_{\bar{x}}|D_{3}→L_{R}|D_{4}→U_{R}
+n: START|P?|xij(Σ+)|x_{jk}(Σ-)|→x_{max}→x_{min}
+# LOOK: the overbars on the f labels (the second has two bars, the third bars on the subscripts) are small and run together in the drawing.
+
+[07]
+page: 52
+title: SINGLE-AND MULTI-SERVER QUEUES
+f: m↑n|s↑a→ρ|→L→T|→Lq→Tq|→F
+n: μ↑λ↑n→ρ|→P_{o}→P_{b}|→Lq→L|→Tq→T|t→P(t)
+
+[08a]
+# Handwritten drawing of card 1, at the top of PDF page 57; the title runs over two lines, "TWO WAY ANALYSIS OF
+# VARIANCE WITH" / "REPLICATIONS", then "(CARD 1)".
+page: 57
+title: TWO WAY ANALYSIS OF VARIANCE WITH REPLICATIONS (CARD 1)
+f: ||||REMOVE
+n: r↑COL↑CELL|x_{ijk}→n_{i}|COMPUTE|PRT\\CELL ?|CELL ERROR
+# LOOK: the first n label is handwritten "r↑COL↑CELL"; the first letter could be r or γ.
+
+[08b]
+# Handwritten drawing of card 2, at the foot of PDF page 57: "TWO WAY ANALYSIS OF VARIANCE WITH" /
+# "REPLICATIONS" "(CARD 2)" / "AUTO - READ". No key is labelled.
+page: 57
+title: TWO WAY ANALYSIS OF VARIANCE WITH REPLICATIONS (CARD 2) AUTO - READ
+
+[09a]
+page: 65
+title: Multiple Linear Regression  Card 1
+f: |||→Σxy,...|→Σx^{2},...
+n: Start|Print?|x_{j}↑..→(Σ+)|x_{j}↑..→(Σ-)|→Σx_{j},...
+
+[09b]
+page: 66
+title: Multiple Linear Regression  Card 2
+f: ||→b,c,d||
+n: ||→a,b,c,d|→R^{2}|x↑y↑z →\hat{t}
+
+[10a]
+# The title is "6 EQUATIONS" and "CARD 1/2". Below the card's lower edge, outside the outline, the drawing also
+# prints "RCL" under the first key and "(for card 2/2)" after it.
+page: 74
+title: 6 EQUATIONS  CARD 1/2
+n: START||||
+# LOOK: "RCL (for card 2/2)", printed outside the card under the first two keys, is not transcribed into a cell.
+
+[10b]
+# No separate drawing: the book draws only the card 1/2 (PDF page 74). The book's program title is used and
+# no key is labelled.
+page: 74
+title: Simultaneous Equations in Six Unknowns (card 2)

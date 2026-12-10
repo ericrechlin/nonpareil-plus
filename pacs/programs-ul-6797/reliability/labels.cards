@@ -1,0 +1,71 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Reliability
+# (pacs/manuals-ul-6797/hp6797-ul-reliability.pdf; SHA-256 and pages in README.md).
+# Each User Instructions page draws the card its program is labelled on: the title, the gold (f) row
+# above and the white row of A-E labels. Transcribed from those drawings (tools/ul_cards.py sheet);
+# format and conventions: pacs/programs-ul-6797/README.md, "The label card".
+# [NN] is the program's number in the book's table; "page" is the PDF page of the drawing.
+
+[01]
+page: 7
+# a small card drawing on the User Instructions page (side 1 and the blank side 2 next to it); the detector misses it
+title: INTRA-CLASS CORRELATION
+f: ||||
+n: Σ+|Subj|r_{I}||
+
+[02]
+page: 11
+title: SPECIFICATION COMPLIANCE from LIMITS and REGRESSION ANALYSIS
+f: ||||
+n: Y_{i}|Z_{i}|Z_{u}|X_{i+1}|X,Y, Δ t, Z
+
+[03]
+page: 15
+title: PARAMETER ESTIMATION (EXPONENT DISTRIBUTION)
+f: ||||
+n: \hat{σ}|n,r,X°|X_{(j)}|σ*|Θ*
+
+[04]
+page: 19
+title: LOWER LIMITS of RELIABILITY - BINOMIAL DISTRIBUTION
+f: ||||
+n: Enter\\N ↑, j|R_{L.90}|R_{LX}||
+
+[05]
+page: 23
+# a small card drawing on the User Instructions page (the detector misses it); two-line title
+title: RELIABILITY AND PROBABILITY OF FAILURE OF SERIES AND PARALLEL SYSTEMS
+f: ||||
+n: t|n_{j}|λ_{ij}|Q_{s}(t)|
+
+[06]
+page: 27
+# a small card drawing on the User Instructions page (the detector misses it)
+title: MIL-STD-883 LEAK RATE
+f: ||||
+n: GO||||
+
+[07]
+page: 32
+title: MLE: \hat{θ} FROM HAZARD RATE
+f: ||||
+n: Δ t_{i}|MLE \hat{θ}|Z(t_{i})|λ|\hat{θ}_{Z(t)}
+
+[08]
+page: 40
+title: MLE:  \hat{θ} BY LEAST SQUARE METHOD
+f: ||||
+n: t_{i}^{2}|R(t_{i})|L_{N}R(t_{i})|t_{i}L_{N}R(t_{i})|\hat{θ}
+
+[09]
+page: 45
+# each of C, D, E holds two names side by side under a word ("Unit", "Series", "Parallel")
+title: SYSTEM RELIABILITY - SERIES OR PARALLEL SYSTEM WITH SAME λ
+f: ||||
+n: Init|Σλ_{i}j_{i}|Unit\\R_{s}(t)  Q_{s}(t)|Series\\R_{sys}  Q_{sys}|Parallel\\Q_{sy}  R_{sy}
+# LOOK: E: a small mark (a prime or flag) stands before the "sy" of both Q_{sy} and R_{sy}
+
+[10]
+page: 50
+title: SYSTEMS RELIABILITY IN SERIES AND PARALLEL DIFFERENT λ
+f: ||||
+n: t|R_{ss}|Q_{ss}|Q_{sp}|R_{sp}

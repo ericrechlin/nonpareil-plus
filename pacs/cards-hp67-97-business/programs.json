@@ -1,0 +1,607 @@
+{
+  "pac": "HP-67/97 Business Decisions",
+  "program_count": 22,
+  "verified_program_count": 22,
+  "programs": [
+    {
+      "program": 1,
+      "id": "BD01A",
+      "title": "Internal Rate of Return",
+      "status": "verified-executable",
+      "listing_pdf_pages": [
+        100,
+        101
+      ],
+      "steps": 166,
+      "card_files": [
+        "BD-01A.xml",
+        "BD-01A-2.xml"
+      ],
+      "examples": "BD01A.examples",
+      "card_origin": "manual-listing-ROM-written"
+    },
+    {
+      "program": 2,
+      "id": "BD02A",
+      "title": "Internal Rate of Return—Groups of Cash Flows",
+      "status": "verified-executable",
+      "listing_pdf_pages": [
+        102,
+        103
+      ],
+      "steps": 177,
+      "card_files": [
+        "BD-02A.xml",
+        "BD-02A-2.xml"
+      ],
+      "examples": "BD02A.examples",
+      "card_origin": "manual-listing-ROM-written"
+    },
+    {
+      "program": 3,
+      "id": "BD03A",
+      "title": "Discounted Cash Flow Analysis—Net Present Value",
+      "status": "verified-executable",
+      "listing_pdf_pages": [
+        104,
+        105
+      ],
+      "steps": 74,
+      "card_files": [
+        "BD-03A.xml"
+      ],
+      "examples": "BD03A.examples",
+      "card_origin": "manual-listing-ROM-written"
+    },
+    {
+      "program": 4,
+      "id": "BD04A",
+      "title": "Direct Reduction Loans—Sinking Fund",
+      "status": "verified-executable",
+      "listing_pdf_pages": [
+        106,
+        107
+      ],
+      "steps": 181,
+      "card_files": [
+        "BD-04A.xml",
+        "BD-04A-2.xml"
+      ],
+      "examples": "BD04A.examples",
+      "examples_pdf_pages": [
+        24,
+        25,
+        26,
+        45
+      ],
+      "key_labels": [
+        "n\nf: START",
+        "i",
+        "PMT",
+        "PV",
+        "FV (BAL)"
+      ],
+      "card_origin": "manual-listing-ROM-written"
+    },
+    {
+      "program": 5,
+      "id": "BD05A",
+      "title": "Accumulated Interest/Remaining Balance",
+      "status": "verified-executable",
+      "listing_pdf_pages": [
+        108,
+        109
+      ],
+      "steps": 133,
+      "card_files": [
+        "BD-05A.xml",
+        "BD-05A-2.xml"
+      ],
+      "examples": "BD05A.examples",
+      "examples_pdf_pages": [
+        30,
+        31
+      ],
+      "key_labels": [
+        "J, K\nf: SKD",
+        "i",
+        "PMT",
+        "PV",
+        "INT / RB\nf: Print?"
+      ],
+      "card_origin": "manual-listing-ROM-written"
+    },
+    {
+      "program": 6,
+      "id": "BD06A",
+      "title": "Wrap-Around Mortgage",
+      "status": "verified-executable",
+      "listing_pdf_pages": [
+        110,
+        111
+      ],
+      "steps": 135,
+      "card_files": [
+        "BD-06A.xml",
+        "BD-06A-2.xml"
+      ],
+      "examples": "BD06A.examples",
+      "examples_pdf_pages": [
+        33,
+        34
+      ],
+      "key_labels": [
+        "PV1 / PMT1 / n1\nf: n",
+        "f: i",
+        "PV2 / PMT2 / n2\nf: PMT",
+        "BAL\nf: PV",
+        "i"
+      ],
+      "card_origin": "manual-listing-ROM-written"
+    },
+    {
+      "program": 7,
+      "id": "BD07A",
+      "title": "Constant Payment to Principal Loan",
+      "status": "verified-executable",
+      "listing_pdf_pages": [
+        112,
+        113
+      ],
+      "steps": 108,
+      "card_files": [
+        "BD-07A.xml"
+      ],
+      "examples": "BD07A.examples",
+      "examples_pdf_pages": [
+        37,
+        38
+      ],
+      "key_labels": [
+        "K\nf: J / K",
+        "i",
+        "CPMT",
+        "PV",
+        "SKED\nf: Print?"
+      ],
+      "card_origin": "manual-listing-ROM-written"
+    },
+    {
+      "program": 8,
+      "id": "BD08A",
+      "title": "Add-On Rate Installment Loan/Rule of 78’s",
+      "status": "verified-executable",
+      "listing_pdf_pages": [
+        114,
+        115
+      ],
+      "steps": 165,
+      "card_files": [
+        "BD-08A.xml",
+        "BD-08A-2.xml"
+      ],
+      "examples": "BD08A.examples",
+      "examples_pdf_pages": [
+        41
+      ],
+      "key_labels": [
+        "N / ODD\nf: N",
+        "AIR\nf: K",
+        "AMT\nf: PMT",
+        "PMT / FC\nf: FC",
+        "APR\nf: REB / BAL"
+      ],
+      "card_origin": "manual-listing-ROM-written"
+    },
+    {
+      "program": 9,
+      "id": "BD09A",
+      "title": "Savings Plan—Leases",
+      "status": "verified-executable",
+      "listing_pdf_pages": [
+        116,
+        117
+      ],
+      "steps": 198,
+      "card_files": [
+        "BD-09A.xml",
+        "BD-09A-2.xml"
+      ],
+      "examples": "BD09A.examples",
+      "examples_pdf_pages": [
+        44,
+        45
+      ],
+      "key_labels": [
+        "n\nf: START",
+        "i",
+        "PMT",
+        "PV",
+        "FV (BAL)"
+      ],
+      "card_origin": "manual-listing-ROM-written"
+    },
+    {
+      "program": 10,
+      "id": "BD10A",
+      "title": "Advance Payments",
+      "status": "verified-executable",
+      "listing_pdf_pages": [
+        118,
+        119
+      ],
+      "steps": 135,
+      "card_files": [
+        "BD-10A.xml",
+        "BD-10A-2.xml"
+      ],
+      "examples": "BD10A.examples",
+      "examples_pdf_pages": [
+        47
+      ],
+      "key_labels": [
+        "n, A",
+        "f: i",
+        "f: PMT",
+        "PV",
+        "RESID"
+      ],
+      "card_origin": "manual-listing-ROM-written"
+    },
+    {
+      "program": 11,
+      "id": "BD11A",
+      "title": "Savings—Compounding Periods Different from Payment Periods",
+      "status": "verified-executable",
+      "listing_pdf_pages": [
+        120,
+        121
+      ],
+      "steps": 168,
+      "card_files": [
+        "BD-11A.xml",
+        "BD-11A-2.xml"
+      ],
+      "examples": "BD11A.examples",
+      "examples_pdf_pages": [
+        49
+      ],
+      "key_labels": [
+        "P/C\nf: #PAY",
+        "i/100",
+        "f: PMT",
+        "",
+        "f: FV"
+      ],
+      "card_origin": "manual-listing-ROM-written"
+    },
+    {
+      "program": 12,
+      "id": "BD12A",
+      "title": "Simple Interest/Interest Conversions",
+      "status": "verified-executable",
+      "listing_pdf_pages": [
+        122,
+        123
+      ],
+      "steps": 191,
+      "card_files": [
+        "BD-12A.xml",
+        "BD-12A-2.xml"
+      ],
+      "examples": "BD12A.examples",
+      "examples_pdf_pages": [
+        52,
+        53
+      ],
+      "key_labels": [
+        "DAYS\nf: C/YR",
+        "RATE\nf: NOM",
+        "BEG AMT\nf: EFF",
+        "INT 360\nf: NOM(cont)",
+        "INT 365\nf: EFF(cont)"
+      ],
+      "card_origin": "manual-listing-ROM-written"
+    },
+    {
+      "program": 13,
+      "id": "BD13A",
+      "title": "Depreciation Schedules",
+      "status": "verified-executable",
+      "listing_pdf_pages": [
+        124,
+        125
+      ],
+      "steps": 220,
+      "card_files": [
+        "BD-13A.xml",
+        "BD-13A-2.xml"
+      ],
+      "examples": "BD13A.examples",
+      "examples_pdf_pages": [
+        58,
+        59,
+        60
+      ],
+      "key_labels": [
+        "STO: SBV\nf: Straight line",
+        "STO: SAL\nf: SOYD",
+        "STO: LIFE\nf: Declining balance",
+        "STO: YR\nf: Crossover",
+        "STO: Factor\nf: Print"
+      ],
+      "card_origin": "manual-listing-ROM-written"
+    },
+    {
+      "program": 14,
+      "id": "BD14A",
+      "title": "Days Between Dates",
+      "status": "verified-executable",
+      "listing_pdf_pages": [
+        126,
+        127
+      ],
+      "steps": 149,
+      "card_files": [
+        "BD-14A.xml",
+        "BD-14A-2.xml"
+      ],
+      "examples": "BD14A.examples",
+      "examples_pdf_pages": [
+        63,
+        66,
+        67,
+        68
+      ],
+      "key_labels": [
+        "DT1",
+        "DT2",
+        "Actual days",
+        "30/360 days",
+        ""
+      ],
+      "card_origin": "teenix-hpp-lossless-conversion",
+      "source_members": [
+        "BD1-14A_1 Days Between Dates.hpp",
+        "BD1-14A_2 Days Between Dates.hpp"
+      ]
+    },
+    {
+      "program": 15,
+      "id": "BD15A",
+      "title": "Bond Price and Yield",
+      "status": "verified-executable",
+      "listing_pdf_pages": [
+        128,
+        129
+      ],
+      "steps": 191,
+      "card_files": [
+        "BD-15A.xml",
+        "BD-15A-2.xml"
+      ],
+      "examples": "BD15A.examples",
+      "examples_pdf_pages": [
+        66,
+        67,
+        68
+      ],
+      "key_labels": [
+        "PER",
+        "CR",
+        "YLD",
+        "RV",
+        "PRICE"
+      ],
+      "card_origin": "teenix-hpp-lossless-conversion",
+      "source_members": [
+        "BD1-15A_1 Bond Price And Yield.hpp",
+        "BD1-15A_2 Bond Price And Yield.hpp"
+      ]
+    },
+    {
+      "program": 16,
+      "id": "BD16A",
+      "title": "Interest at Maturity/Discounted Securities",
+      "status": "verified-executable",
+      "listing_pdf_pages": [
+        130,
+        131
+      ],
+      "steps": 164,
+      "card_files": [
+        "BD-16A.xml",
+        "BD-16A-2.xml"
+      ],
+      "examples": "BD16A.examples",
+      "examples_pdf_pages": [
+        71,
+        72
+      ],
+      "key_labels": [
+        "DIM, DSM\nf: DSM",
+        "Basis\nf: Discount rate",
+        "Coupon rate",
+        "Yield\nf: Yield",
+        "Price\nf: Price"
+      ],
+      "card_origin": "teenix-hpp-lossless-conversion",
+      "source_members": [
+        "BD1-16A_1 Interest At Maturity,Discounted Securities.hpp",
+        "BD1-16A_2 Interest At Maturity,Discounted Securities.hpp"
+      ]
+    },
+    {
+      "program": 17,
+      "id": "BD17A",
+      "title": "Linear Regression—Exponential Curve Fit",
+      "status": "verified-executable",
+      "listing_pdf_pages": [
+        132,
+        133
+      ],
+      "steps": 207,
+      "card_files": [
+        "BD-17A.xml",
+        "BD-17A-2.xml"
+      ],
+      "examples": "BD17A.examples",
+      "examples_pdf_pages": [
+        76,
+        77
+      ],
+      "key_labels": [
+        "START\nf: a,b,r2",
+        "x,y\nf: Delete pair",
+        "y\nf: Delete trend",
+        "x: Linear y",
+        "x: Exponential y\nf: Print"
+      ],
+      "card_origin": "teenix-hpp-lossless-conversion",
+      "source_members": [
+        "BD1-17A_1 Linear - Exponential.hpp",
+        "BD1-17A_2 Linear - Exponential.hpp"
+      ]
+    },
+    {
+      "program": 18,
+      "id": "BD18A",
+      "title": "Multiple Linear Regression",
+      "status": "verified-executable",
+      "listing_pdf_pages": [
+        134,
+        135
+      ],
+      "steps": 213,
+      "card_files": [
+        "BD-18A.xml",
+        "BD-18A-2.xml"
+      ],
+      "examples": "BD18A.examples",
+      "examples_pdf_pages": [
+        79,
+        80
+      ],
+      "key_labels": [
+        "START\nf: Delete",
+        "x,y,z",
+        "a,b,c",
+        "r2",
+        "x,y: z\nf: Print"
+      ],
+      "card_origin": "teenix-hpp-lossless-conversion",
+      "source_members": [
+        "BD1-18A_1 Multiple Linear Regression.hpp",
+        "BD1-18A_2 Multiple Linear Regression.hpp"
+      ]
+    },
+    {
+      "program": 19,
+      "id": "BD19A",
+      "title": "Break-Even Analysis",
+      "status": "verified-executable",
+      "listing_pdf_pages": [
+        136,
+        137
+      ],
+      "steps": 78,
+      "card_files": [
+        "BD-19A.xml"
+      ],
+      "examples": "BD19A.examples",
+      "card_origin": "manual-listing-ROM-written"
+    },
+    {
+      "program": 20,
+      "id": "BD20A",
+      "title": "Invoicing",
+      "status": "verified-executable",
+      "listing_pdf_pages": [
+        138,
+        139
+      ],
+      "steps": 108,
+      "card_files": [
+        "BD-20A.xml"
+      ],
+      "examples": "BD20A.examples",
+      "examples_pdf_pages": [
+        87,
+        88
+      ],
+      "key_labels": [
+        "START\nf: Subtotal",
+        "Discount\nf: Grand total",
+        "Units\nf: Percent",
+        "Price\nf: Delete",
+        "Net line total\nf: Print"
+      ],
+      "card_origin": "teenix-hpp-lossless-conversion",
+      "source_members": [
+        "BD1-20A_1 Invoicing.hpp"
+      ]
+    },
+    {
+      "program": 21,
+      "id": "BD21A",
+      "title": "Payroll",
+      "status": "verified-executable",
+      "listing_pdf_pages": [
+        140,
+        141
+      ],
+      "steps": 157,
+      "card_files": [
+        "BD-21A.xml",
+        "BD-21A-2.xml"
+      ],
+      "examples": "BD21A.examples",
+      "examples_pdf_pages": [
+        92,
+        93
+      ],
+      "key_labels": [
+        "START\nf: Net pay",
+        "Hours\nf: Totals",
+        "Overtime hours",
+        "Federal tax",
+        "State tax\nf: Print"
+      ],
+      "card_origin": "teenix-hpp-lossless-conversion",
+      "source_members": [
+        "BD1-21A_1 Payroll.hpp",
+        "BD1-21A_2 Payroll.hpp"
+      ]
+    },
+    {
+      "program": 22,
+      "id": "BD22A",
+      "title": "Inventory",
+      "status": "verified-executable",
+      "listing_pdf_pages": [
+        142,
+        143
+      ],
+      "steps": 97,
+      "card_files": [
+        "BD-22A.xml"
+      ],
+      "examples": "BD22A.examples",
+      "examples_pdf_pages": [
+        97,
+        98
+      ],
+      "key_labels": [
+        "START\nf: Minimum",
+        "Price\nf: Lead time/slack",
+        "Received\nf: List",
+        "Issued\nf: Update",
+        "Order\nf: Print"
+      ],
+      "card_origin": "teenix-hpp-lossless-conversion",
+      "source_members": [
+        "BD1-22A_1 Inventory.hpp"
+      ]
+    }
+  ]
+}

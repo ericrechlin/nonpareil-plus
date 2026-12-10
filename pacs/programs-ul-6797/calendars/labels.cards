@@ -1,0 +1,90 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Calendars
+# (pacs/manuals-ul-6797/hp6797-ul-calendars.pdf; SHA-256 and pages in README.md). Transcribed from the card
+# drawn on each program's User Instructions page; format: pacs/programs-ul-6797/README.md, "The label card".
+# "FAL-nn" at the right of a title row is drawn on the card; program 12 is hand-lettered.
+
+[01]
+page: 8
+title: CALENDAR DATE/JULIAN DATE CONVERSION
+f: ||||
+n: Y.MMDD\\→JD||||JD→ Y.MMDD\\
+
+[02]
+page: 14
+title: DAYS TO DATES AND DATES TO DAYS: DAY OF WEEK
+f: →DAYS|→DATE|||
+n: BASE|SECOND|D-O-WEEK||
+
+[03]
+page: 19
+title: DAY OF YEAR - DAY OF MONTH      FAL-12
+f: ||||\stack{Store}{Constants}
+n: →DOY|→DATE|→ Remain\\DOY|→DOW|P?
+# LOOK: "Store Constants" is underlined above P?; FAL-12 sits at the right of the title row.
+
+[04]
+page: 24
+title: WEEKDAYS BETWEEN TWO DATES
+f: ||||
+n: DATE|DAY-OF-\\WEEK|||
+
+[05]
+page: 28
+title: YEAR WHEN GIVEN DATE IS AN M-DAY
+n: MONTH|DAY|M-DAY|START|
+
+[06]
+page: 34
+title: NUMBER OF M-DAYS BETWEEN 2 DATES/NTH M-DAY OF A GIVEN\\MONTH
+f: MONTH|YEAR|M-DAY|N|
+n: M-DAY|DATE|||
+
+[07]
+page: 39
+title: HOLIDAYS
+f: \stack{WASH.}{BIRTHDAY}|LABOR|COLUMBUS|VETERANS|
+n: MOTHER|FATHER|ELECTION|THANKSGIVING|
+
+[08]
+page: 44
+title: EASTER - ASH WEDNESDAY - RELIGIOUS HOLIDAYS      FAL-10
+f: ||||
+n: EASTER|ASH\\WED|GOLDEN\\NUMBER|RELIGIOUS\\HOLIDAYS|P?
+
+[09a]
+page: 51
+title: MAYA CALENDAR -- 1
+f: a  LC_{10}→CR||||
+n: LC_{20}→CR|n_{20}→n_{10}|nth D of CR\\→CR|Dist. No.|(LC_{10} in R_{0})\\→LC_{20}
+
+[09b]
+page: 52
+title: MAYA CALENDAR -- 2
+f: ||||\stack{JDN→}{e Venus}
+n: CR→\\nth D of CR|Type CR|nth D of CR\\→LC_{10}|LC_{10}→Gn|Moon
+
+[10]
+page: 59
+title: MOHAMMEDAN(ISLAM) - GREGORIAN CALENDAR CONVERSION      FAL-11
+f: MOHAMMEDAN|||GREGORIAN|
+n: DATE →|→ DATE||DATE →|→ DATE
+# LOOK: MOHAMMEDAN and GREGORIAN are headings drawn in brackets over the first two and last two keys.
+
+[11]
+page: 65
+title: CHINESE YEARS TO/FROM GREGORIAN YEARS
+n: G--- C|G----C|+60|-60|INIT
+# LOOK: the first two labels are drawn with dashes (or arrow shafts): G--- C and G----C.
+
+[12]
+page: 69
+title: Biorhythm - Julian Day Number - Day of Week - Days between Dates
+f: \stack{Time on}{1^{st} date}|\stack{Time on}{2^{nd} date}|Days between dates|\stack{Increment 2^{nd}}{date by 1}|\stack{User defined}{cycle}
+n: 1^{st} date|2^{nd} date|\stack{23 day}{cycle}|\stack{28 day}{cycle}|\stack{33 day}{cycle}
+# LOOK: hand lettering.
+
+[13]
+page: 74
+title: NEW MOON AND FULL MOON DAY OF MONTH      FAL-50
+f: ||||
+n: New\\Moon|Full\\Moon|||P?

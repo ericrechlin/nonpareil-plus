@@ -1,0 +1,73 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Control Systems
+# (pacs/manuals-ul-6797/hp6797-ul-control.pdf; SHA-256 and pages in README.md). Transcribed from the card
+# drawn on each program's User Instructions page; format: pacs/programs-ul-6797/README.md, "The label card".
+# Program 06 is a hand-lettered grid card.
+
+[01]
+page: 7
+title: FREQUENCY RESPONSE
+n: Param.|ω|||
+
+[02]
+page: 11
+title: BODE, EACH POLE AND ZERO GIVEN
+n: hz/rps|z_{i}, z_{i}'|P_{i}, P_{i}'|DB/mag|angle
+
+[03]
+page: 16
+title: BODE OF (Gs^{2}+Hs+K)/(Ls^{3}+Ms^{2}+Ns+P)
+n: numer|denom||gain|phase
+# PDF page 15 draws a second card in this program's pages, titled BODE OF (Gs^{2}+Hs+K)/S^{N}(Ls^{2}+Ms+Ns+P),
+# with the same labels (Numer, denom, gain, phase).
+
+[04]
+page: 20
+title: BODE OF (GS^{2}+HS+k)/S^{N}(LS^{2}+MS+P)
+n: NUMER|DENOM||GAIN|PHASE
+# PDF page 21 draws the same card again, with the same labels.
+
+[05]
+page: 25
+title: POLE-ZERO TO GROUP DELAY
+f: ||||
+n: GD|TD_{0}|W.PRGM.\\σ_{p}↑Ω_{p}|σ_{z}↑Ω_{z}|
+
+[06]
+page: 29
+title: ROUTH TEST    POLYNOMIAL OPERATIONS
+f: ROUTH TEST|ABORT|S←S'+X|RESTORE|WRITE
+n: ||Z= \frac{s+1}{s-1}|SAVE|READ
+# LOOK: hand lettering; the third n label reads z = (s+1)/(s-1).
+
+[07]
+page: 34
+title: FREQUENCY RESPONSE CONVERSION
+f: ||||
+n: Open to\\Close|Closed to\\Open|Magn.|Log Magn.|DB
+
+[08]
+page: 38
+title: AID TO ROOT LOCUS PLOTS I
+f: ||||
+n: zeroes and\\poles|σ_{1}↑ω_{1}|→ ω_{2}||
+
+[09]
+page: 42
+title: AID TO ROOT LOCUS PLOTS II
+f: ||||
+n: zeroes\\and poles|σ ↑ ω|→ ω_{2}||
+
+[10]
+page: 47
+title: CLASSICAL CONTROL GAINS
+n: R,L|k_{u},P_{u}|P|PI|PID
+
+[11]
+page: 51
+title: FIRST ORDER REGULATOR
+n: a,b|q,r|c,s|a|τ
+
+[12]
+page: 55
+title: SECOND ORDER REGULATOR
+n: [A]|b|[Q], r|c_{1}, c_{2}|

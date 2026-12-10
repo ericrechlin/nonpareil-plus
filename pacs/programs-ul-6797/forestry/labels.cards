@@ -1,0 +1,64 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Forestry
+# (pacs/manuals-ul-6797/hp6797-ul-forestry.pdf; SHA-256 and pages in README.md).
+# Each User Instructions page draws the card its program is labelled on: the title, the gold (f) row
+# above and the white row of A-E labels. Transcribed from those drawings (tools/ul_cards.py sheet);
+# format and conventions: pacs/programs-ul-6797/README.md, "The label card".
+# [NN] is the program's number in the book's table; "page" is the PDF page of the drawing.
+
+[01]
+page: 7
+title: Log Volume in Cubic Feet, Cubic Meters, or Board Feet.
+n: t|d ↑ L|ft^{3}|Bd.ft.|m^{3}
+
+[02]
+page: 12
+title: LUMBER SCALE PROGRAM
+f: →RBF|→CBF|||
+n: ℓ|d_{s}|d_{L}|→SL|
+
+[03]
+page: 16
+title: LOGGING CALCULATIONS - DOYLE
+n: → n/acre|→ n/Ha|n|D↑ L|→ Vol
+
+[04]
+page: 20
+title: CRUISER'S STICK
+n: Reach|Diam|d↑ a →Ht|A B|a↑ bc →Ht
+
+[05]
+page: 25
+title: TRUE PRODUCTIVITY OF A CONIFEROUS FOREST
+n: Initial|BAF|DBH|# Plots|Prod.
+
+[06]
+page: 29
+title: MAI of D-fir Pine
+n: D-fir|Pine|||
+
+[07]
+page: 33
+title: MAI of Various Forests
+n: Hem.|Lodg.pine|W.W.pine|Alder|E.spruce
+
+[08]
+page: 38
+title: STANDING & RUNNING SKYLINE
+f: Sky?||||
+n: L ↑ h|d|y|ω_{3}, ω_{1}|T_{1}^{a} → W_{G}
+
+[09]
+# The detector's PDF page 40 is the Operating Limits box, not a card; the drawing is on page 43. The title
+# runs over two lines, "LATITUDE AND LONGITUDE FROM GEOL. SURVEY" / "MAP".
+page: 43
+title: LATITUDE AND LONGITUDE FROM GEOL. SURVEY MAP
+f: ||||Ref. L → Long.
+n: Ref φ|Scale|Inch|cm|→ Lat.
+
+[10]
+# The detector found no drawing: the page is printed sideways (landscape); the card is at the left of
+# PDF page 46, to be read with the page turned.
+page: 46
+title: TRAVERSE, INVERSE AND SIDESHOTS
+f: FA/BRG?|SS/TRA?|INVERSE|CLOSE|Δ↑R
+n: BEG  N↑R|ANG/BRG|DEF/AZ|SD ↑ ANG|HD → N,E

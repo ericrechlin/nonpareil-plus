@@ -1,0 +1,98 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Physics
+# (pacs/manuals-ul-6797/hp6797-ul-physics.pdf; SHA-256 and pages in README.md).
+# Each User Instructions page draws the card its program is labelled on: the title, the gold (f) row
+# above and the white row of A-E labels. Transcribed from those drawings (tools/ul_cards.py sheet);
+# format and conventions: pacs/programs-ul-6797/README.md, "The label card".
+# [NN] is the program's number in the book's table; "page" is the PDF page of the drawing.
+
+[01]
+page: 10
+title: Black Body Thermal Radiation
+f: Eng|SI|Exp σ||λ'→E_{b(λ-λ')}
+n: T → λmax|λ→ T_{(λmax)}|→E_{b (0-∞)}|→E_{bλ}|E_{b(0-λ)}
+
+[02]
+page: 15
+# handwritten
+title: BLACK HOLE CHARACTERISTICS
+f: ||||
+n: R_{s}|K|t_{L}|M|
+
+[03]
+page: 19
+title: SPECIAL RELATIVITY CONVERSIONS
+f: ||||
+n: RESET|VELOCITY|MASS|ENERGY|MOMENTUM
+
+[04]
+page: 23
+title: 3-Dimensional Special Relativity
+# the bars of |β| are written ∣ (U+2223): "|" separates the fields
+f: γ→∣β∣|||
+n: \vec{β}→γ|x'^{μ}|→x^{μ}|cΔτ|N
+
+[05]
+page: 29
+# as drawn (title spelt "Einstien"). Three text lines over the keys: the f row has the [f][C], [f][D], [f][E]
+# notes and "mtrs./sec."; the n row has each key's name followed by its key in brackets.
+title: Einstien Twin Paradox
+f: ||[f][C]→(T_{S})yrs|[f][D]→(T_{E})yrs|[f][E] space twins age
+n: INT [A]|mtrs./sec.\\speed of craft [B]|(T_{E})years [C]|(T_{S})years [D]|age of Earth twin [E]
+# "(T_E)years" and "(T_S)years" are drawn on the line between the two rows; "[f][D]→(T_E)yrs" has its "(" overstruck in the drawing
+
+[06]
+page: 33
+# handwritten; no title drawn: the book's program title
+title: Delta-V - Orbit Simulator
+f: R_{i}|V_{i}|||
+n: \hat{Θ}|ΔV|ε|Θ; R_{min}|Graph
+
+[07]
+page: 38
+# handwritten, boxed keys. Boxes above the nr row: "SOLVE n" over D and "RESET" over E (not f labels of the
+# row below; drawn as boxes at the top beside the title); the title is "PHYSICS (ANY THREE INPUT)"
+title: PHYSICS (ANY THREE INPUT)
+f: NR 1|nr 2|nr 3|nr 4|nr 5
+n: DISTANCE|TIME|V_{FINAL}|V_{INITIAL}|ACCELERATION
+
+[08]
+page: 44
+# two-line title: "Ballistics Trajectory Computations Prgm" and "f0=prints  f1=energy and rise"
+title: Ballistics Trajectory Computations Prgm
+f: ||||
+n: Run|||Clears|C_{B}
+
+[09]
+page: 49
+# handwritten
+title: ISOTOPE OVERLAP CORRECTIONS
+f: 2 LABELS ?|→ΣTx, ΣTy|1^{st} free. No.||
+# LOOK: "free." in C is small and could be "frac." or "free."
+n: CPM-A|CPM-B|→ Tx, Ty|B→A↑Bk_{A}|A→B↑Bk_{B}
+
+[10]
+page: 55
+# no title drawn: the book's program title
+title: Critical Reactor Code
+f: ||||K
+n: η|f|ρ|ε|P_{L}
+
+[11]
+page: 60
+title: Semi Empirical Nuclear Mass Formula
+f: →E_{vol}|→E_{surf}|→E_{coul}|→E_{symm}|→E_{pair}
+n: Z →|N →|→ B.E|→ Mass|→ M. Ex.
+
+[12]
+page: 65
+# START and "→3j" are drawn between the A=j_1 line and the a=m_1 line
+title: C. G. Coefficients and 3j Symbols
+f: A = j_{1}|B = j_{2}|C = J||
+n: a = m_{1}|b = m_{2}|c = -M|START|RCL E\\→ 3j
+
+[13]
+page: 70
+# handwritten
+title: ^{32}P REMAINING
+f: ||INITIAL CPM||
+n: DATE 1|DATE 2|Δ DAYS|INITIAL\\mCi|

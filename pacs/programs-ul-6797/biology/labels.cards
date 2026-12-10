@@ -1,0 +1,70 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Biology
+# (pacs/manuals-ul-6797/hp6797-ul-biology.pdf; SHA-256 and pages in README.md). Transcribed from the card
+# drawn on each program's User Instructions page; format: pacs/programs-ul-6797/README.md, "The label card".
+# Cards with a title in the middle of the card carry labels above it (the f row) and below it (the n row).
+
+[01]
+page: 8
+title: DEMOGRAPHY I:  ESTIMATE PARAMETERS/RATES OF INCREASE
+f: \hat{r} → r|λ|||
+n: \stack{l_{1}, m_{1}}{l_{2}, m_{2}}|\stack{l_{3}, m_{3}}{l_{4}, m_{4}}|\stack{l_{5}, m_{5}}{l_{6}, m_{6}}|l_{7}, m_{7}  k|\hat{T}, \hat{r}
+# LOOK: the first three keys carry two lines each (the f row of the drawing holds them in the key row and a
+# row below it); "k" sits at the edge of the fourth and fifth columns.
+
+[02]
+page: 13
+title: DEMOGRAPHY II:  E_{x} and v_{x}
+n: r|x↑l_{x}↑m_{x}|E_{x}, v_{x}|R_{o}, λ|\hat{T}
+
+[03]
+page: 17
+title: DIVERSITY AND EQUITABILITY INDEX
+n: Initial|data|correct|diver|equit
+
+[04]
+page: 23
+title: NICHE BREADTH and OVERLAP/SHANNON'S H and HORN'S R_{o}
+f: p↑q|H_{p}, J_{p}|H_{q}, J_{q}|R_{o}|Error
+n: p↑q|B_{p}, B_{q}|O|Chk.|Error
+
+[05]
+page: 28
+title: POPULATION SIZE ESTIMATE (JOLLY'S METHOD)
+n: n,m|s,r,z|N,SE|M|\hat{M}-m+s
+
+[06]
+page: 33
+title: CELL PHASE AND CYCLE TIMES
+f: T↑ Total|t,n_{o},n→T|||
+n: G1,S,G2,M|T_{1}|T_{2}|T_{3}|T_{4}
+
+[07]
+page: 38
+title: CROSSOVER:  LOCATIONS/PRODUCTS
+n: Pl↑.Fl|n|mult|single|g
+
+[08]
+page: 43
+title: CHROMOSOME CLEAVAGE
+f: Seed||||
+n: n|g_{1},g_{2}|BREAK|SEPAR.|Gene\\Sequence
+
+[09]
+page: 48
+title: RECESSIVE GENE FREQUENCY
+n: S - M||||S-M-I
+
+[10]
+page: 53
+title: SELECTION AND GENE FREQUENCY
+n: q_{n}|n|\hat{q}||Clear
+
+[11]
+page: 57
+title: GENETIC INFERENCE FROM TRUNCATE DATA
+n: Calc.|\hat{q}|χ^{2}|P|Clear
+
+[12]
+page: 61
+title: POSITIVE ASSORTATIVE MATING FOR A RECESSIVE PHENOTYPE
+n: calc.||||

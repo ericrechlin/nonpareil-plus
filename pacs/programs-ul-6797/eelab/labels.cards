@@ -1,0 +1,87 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Electrical Engineering Lab
+# (pacs/manuals-ul-6797/hp6797-ul-eelab.pdf; SHA-256 and pages in README.md).
+# Each User Instructions page draws the card its program is labelled on: the title, the gold (f) row
+# above and the white row of A-E labels. Transcribed from those drawings (tools/ul_cards.py sheet);
+# format and conventions: pacs/programs-ul-6797/README.md, "The label card".
+# [NN] is the program's number in the book's table; "page" is the PDF page of the drawing.
+
+[01]
+# The drawing prints no title; the book's program title is used.
+page: 7
+title: Wire Table
+f: →AWG|R_{max}|A_{xsect}/amp|I_{max}|START
+n: AWG|Ω/kft|A_{xsect}|DIA_{cm}|L_{ft}
+
+[02]
+# The drawing prints no title; the book's program title is used.
+page: 11
+title: Ohm's Law
+f: ||||
+n: START|P\\WATTS|I\\AMPS|E\\VOLTS|R\\OHMS
+
+[03]
+# The drawing prints no title; the book's program title is used.
+page: 15
+title: Reactance Chart (Nine Equations)
+f: Hz|kHz|Xc|X_{L}|INLZ
+n: μF|pF|H|mH|μH
+
+[04]
+# Handwritten drawing.
+page: 20
+title: COIL CALCULATIONS
+f: r, ℓ, L →N|r, ℓ, b, L →N|r, b, L →N||
+n: r, ℓ, N → L|r, ℓ, b, N → L|r, b, N → L|ℓ, d, f → L|
+
+[05]
+# The drawing prints no title; the book's program title is used.
+page: 25
+title: Complex Impedance Calculator - AC Circuit Calculator
+f: R↓|STO (0-6)|RCL (0-6)|1/Z_{X}|Z_{x} ⇄ Z_{y}
+n: E↑|+|−|X|÷
+
+[06]
+# Handwritten drawing; the fourth and fifth labels are pictures: an arrow and a triangle lettered a, b, c
+# (b on the top side, c on the right side, a on the left), and an arrow and a Y lettered 1, 2, 3.
+page: 30
+title: WYE•DELTA AND DELTA•WYE TRANSFORMATIONS
+n: jX↑R|jX↑R|jX↑R|→▽|→Y
+# LOOK: the fourth and fifth n labels are drawings (triangle a b c, Y 1 2 3), written here as →▽ and →Y.
+
+[07]
+# Handwritten drawing.
+page: 35
+title: RC TIMING
+f: V_{1}||||
+n: V_{2}|Vi|C|R|T
+
+[08]
+# Handwritten drawing; the title runs over two lines, "SERIES R-L-C CIRCUIT ANALYSIS" / "PROGRAM".
+page: 40
+title: SERIES R-L-C CIRCUIT ANALYSIS PROGRAM
+n: START|L(t)|||
+# LOOK: the second label is handwritten "L(t)"; the first letter could be I or ℓ.
+
+[09]
+# Handwritten drawing.
+page: 45
+title: Prototype and m-Derived Low & High Pass Filter Design
+f: Set "m"|Proto T-LP|m-Der T-LP|Proto T-HP|m-Der T-HP
+n: ↑f_{c}, R_{o}|Proto π-LP|m Der π-LP|Proto π-HP|m-Der π-HP
+
+[10]
+# The drawing prints no title; the book's program title is used.
+page: 50
+title: "L" Attenuator (Generator Impedance Greater than Load Impedance)
+f: Z gen|Z load|db|R ser|R par
+n: Match|Zero|Min db|"L" Zg ≥ Z_{L}|
+
+[11]
+# The drawing labels no key; only its two lines of text are drawn.
+page: 54
+title: 1% RESISTANCE VALUE SUBROUTINE. 28 STEPS-ONE LABEL __ . NO REGISTERS USED.
+
+[12]
+page: 58
+title: Wheatstone Bridge
+n: |real|polar|rect|

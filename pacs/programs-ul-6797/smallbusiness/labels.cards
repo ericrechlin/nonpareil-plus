@@ -1,0 +1,89 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Small Business
+# (pacs/manuals-ul-6797/hp6797-ul-smallbusiness.pdf; SHA-256 and pages in README.md).
+# Each User Instructions page draws the card its program is labelled on: the title, the gold (f) row
+# above and the white row of A-E labels. Transcribed from those drawings (tools/ul_cards.py sheet);
+# format and conventions: pacs/programs-ul-6797/README.md, "The label card".
+# [NN] is the program's number in the book's table; "page" is the PDF page of the drawing.
+
+[01]
+page: 10
+# the book draws two cards: PDF page 8, the Standard Weekly Employee Data Card (Married or Single), with no
+# labels; and page 10, this one, handwritten, for the program
+title: HOURLY PAYROLL
+f: ||||
+n: START|◇ DATE|||HRS\\R.T.↑O.T.↑D.T.
+# LOOK: B: the mark before DATE is a diamond with a 1 inside
+
+[02]
+page: 17
+title: INVOICING
+f: →ST|→G.T.|→%T|DEL|P?
+n: START|DISC|UNITS|PRICE|→NLT
+
+[03]
+page: 21
+# no title drawn: the book's program title; "START WITH R/S" is drawn above the labels
+title: Account Posting
+f: START WITH R/S||||
+n: REG # INPUT|PNT REG.|||AMT. INPUT
+
+[04]
+page: 25
+# handwritten; no title drawn: the book's program title; the keys are separated by drawn vertical bars
+title: Percentages and Proportions with Tabulation
+f: Print? (fa)||||
+n: #Rows (A)|Delete|→ Total|entry→proportions\\→ % Total|Val→%Total
+
+[05]
+page: 30
+# "RESET / INT" is one name over two lines, joined
+title: RETAIL INVENTORY MONITOR
+f: ||||
+n: RESET INT|PURCH|SALES|COMP.|
+
+[06]
+page: 35
+title: ESTIMATING INVENTORY
+f: I_{r1}↑P_{r}↑M_{u}|S↑M_{j}↑E↑W_{r}|→I_{r2}|I_{c1}↑P_{c}↑T|→I_{c2}
+n: ◇ I_{1}|◇ P|◇ S|◇ R|◇ I_{2}
+# LOOK: the mark before I_1, P, S, R and I_2 in the n row is a small diamond with arrows
+
+[07]
+page: 40
+# two-line title: "DEMAND AVERAGE W/ORDER POINT, ( EXP. SMOOTHED MAD" and "AND ORDER QUANT.)"
+title: DEMAND AVERAGE W/ORDER POINT, ( EXP. SMOOTHED MAD AND ORDER QUANT.)
+f: →ORD.QTY.|→ ORD. PT.|RCL \frac{MAD}{LT}|DEL|START
+n: HIST. X|→D AVG.|HIST. X|→ MAD \bar{X}|X→ \frac{MAD}{LT}
+# LOOK: E: "START" is overprinted by the MAD of MAD/LT; and in C the MAD/LT stands between the f and n lines (read as part of the f label)
+
+[08]
+page: 44
+title: ORDER POINT CALCULATION
+f: ||||START
+n: →NEW MAD|→ NEW OQ|→ NEW OP||
+
+[09]
+page: 54
+# the book draws a second, empty card (PDF page 55); the n labels are boxed
+title: DEPRECIATION SCHEDULES
+f: →S.L.|→SOYD|→D.B.|→CROSS|P?
+n: SBV|SAL|LIFE|YR|FACT
+
+[10]
+page: 60
+title: YEARLY AMORTIZATION SCHEDULE
+f: →Sched.||||P?
+n: Y1 ↑ Y2|i|PMT|PV|→INT:R.B.
+
+[11]
+page: 65
+title: 97-Federal Corporate Income Tax
+f: ||||
+n: 1974|1975 - 77|||
+
+[12]
+page: 71
+# "Cost / of Sale" is one name over two lines, joined
+title: WORKING CAPITAL NEEDS-BARDAHL FORMULA
+f: ||||
+n: Expense|Cost of Sale|Invent|A/C Rec|Sales

@@ -1,0 +1,97 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Higher Math
+# (pacs/manuals-ul-6797/hp6797-ul-highmath.pdf; SHA-256 and pages in README.md).
+# Each User Instructions page draws the card its program is labelled on: the title, the gold (f) row
+# above and the white row of A-E labels. Transcribed from those drawings (tools/ul_cards.py sheet);
+# format and conventions: pacs/programs-ul-6797/README.md, "The label card".
+# [NN] is the program's number in the book's table; "page" is the PDF page of the drawing.
+# A label drawn on two lines of one size is written \stack{upper}{lower}.
+
+[01]
+# The drawing prints no title; the book's program title is used.
+page: 7
+title: Eigenvalues for 3rd Order System
+n: →λ_{3}, λ_{1}, λ_{2}||||
+
+[02]
+# The drawing prints no title; the book's program title is used.
+page: 12
+title: Eigenvalues-Vectors of 3rd Order Systems
+n: →a_{ij}|→(λ_{j}, v^{i})|||
+
+[03]
+page: 17
+title: MATRIX ALGEBRA
+f: prt X|prt Y|X → Y|X-Y → X|aY → Y
+n: # col X|# col Y|X*Y → X|X+Y → X|aX → X
+
+[04a]
+# The title runs over two lines, "CHARACTERISTIC EQUATION OF A 4 x 4 MATRIX" / "CARD I".
+page: 22
+title: CHARACTERISTIC EQUATION OF A 4 x 4 MATRIX CARD I
+n: Load Data||||
+
+[04b]
+# No drawing: the book draws only card I (PDF page 22), for both cards of the program. The book's program
+# title is used and no key is labelled.
+page: 22
+title: Characteristic Equation of a 4 x 4 Matrix (card 2)
+
+[05]
+# Handwritten drawing.
+page: 28
+title: 5x5 Matrix Determinant, Inverse
+n: a_{i}|→det A|→A^{-1}||
+
+[06a]
+# The title is "6 EQUATIONS" and "CARD 1/2". Below the card's lower edge, outside the outline, the drawing also
+# prints "RCL" under the first key and "(for card 2/2)" after it; they are not placed in any cell.
+page: 34
+title: 6 EQUATIONS CARD 1/2
+n: START||||
+# LOOK: "RCL (for card 2/2)", printed outside the card under the first two keys, is not transcribed into a cell.
+
+[06b]
+# No separate drawing: the book draws only the card 1/2 (PDF page 34). The book's program title is used and
+# no key is labelled.
+page: 34
+title: Simultaneous Equations in Six Unknowns (card 2)
+
+[07]
+# Handwritten drawing.
+page: 45
+title: Roots of Polynomials
+n: f(z)|f'(z)|\stack{Find}{Zroot}|Reduce|
+
+[08]
+# Handwritten drawing.
+page: 51
+title: MISCELLANEOUS SPECIAL FUNCTIONS A
+f: C_{n}^{λ}(x)|U_{n}(x)|||
+n: Γ(x)|F(a,b;c;x)|P_{n}^{(α,β)}(x)|P_{n}(x)|T_{n}(x)
+
+[09]
+# Handwritten drawing.
+page: 56
+title: Miscellaneous Special Functions B
+f: P_{n}(x)|z_{o}, z_{1},|||
+n: C_{n}^{λ}(x)|L_{n}^{α}(x)|H_{n}(x)|T_{n}(x)|U_{n}(x)
+
+[10]
+# Handwritten drawing, the keys boxed in a grid; the third and fourth keys carry no label.
+page: 61
+title: Incomplete Gamma Function Γ(a,x)
+n: a|x|||Compute
+
+[11]
+# Handwritten drawing, the keys boxed in a grid; the fourth key carries no label.
+page: 65
+title: Incomplete Beta Function
+n: \stack{Store}{a}|\stack{Store}{b}|\stack{store}{x}||\stack{Compute}{B_{x}(a,b)}
+
+[12]
+# Handwritten drawing.
+page: 69
+title: Incomplete Elliptic Integrals
+f: ||||
+n: x↑k', F(α,k')|x↑k', B(x,k')|el2(x,k',a,b)\\x↑k'↑a↑b|x↑k', D(x,k')|x↑k', E(x,k')
+# LOOK: the first n label reads "F(α,k')" in the handwriting; the α could be an x.

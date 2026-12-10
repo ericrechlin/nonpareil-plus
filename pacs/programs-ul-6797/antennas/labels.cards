@@ -1,0 +1,83 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Antennas
+# (pacs/manuals-ul-6797/hp6797-ul-antennas.pdf; SHA-256 and pages in README.md). Transcribed from the card
+# drawn on each program's User Instructions page; format: pacs/programs-ul-6797/README.md, "The label card".
+# Programs 04, 05 and 10 are hand-lettered.
+
+[01]
+page: 7
+title: LOADED VERTICAL ANTENNAS
+n: A|B|C|a|Freq.
+
+[02]
+page: 11
+title: Loaded Dipole Antennas
+n: A|B|Freq.|D/A|Calc
+
+[03]
+page: 15
+title: GAIN OF A HORIZONTAL RHOMBIC ANTENNA AT ZERO AZIMUTH
+f: RUN|HEIGHT|LEG LENGTH|TILT ANGLE|FREQUENCY
+n: init. TOA|TOA step|larg. TOA|σ|ε_{R}
+
+[04]
+page: 20
+title: Azimuth Pattern of cylindrical Array of Antennas
+n: N↑θ_{f}↑R|γ↑δ|λ|θ→M(θ)|
+# LOOK: hand lettering; the first label reads N↑θ_{f}↑R.
+
+[05]
+page: 25
+title: COLINEAR ANTENNA GAIN, PATTERN
+f: |GAIN|°/STEP||
+n: INITIAL||ADVANCE|PATTERN|PLOT
+# LOOK: the third f label is a degree sign (or slashed zero) over /STEP.
+
+[06]
+page: 30
+title: BEAM PATTERN
+n: θ_{i}|θ_{s}|R(θ_{i})|R|
+
+[07]
+page: 34
+title: Radar Ant. BW and Gain
+n: Freq.|Uniform|Cosin|Hamming|
+
+[08]
+page: 39
+title: Antennas
+f: |||Initialize A|
+n: l,h|β_{h},β_{v}|λ,calc|A_{e}|G
+# LOOK: "Initialize A" starts in the fourth column and runs over the fifth.
+
+[09]
+page: 43
+title: Parabolic Antenna
+f: GHz|%|m or ft||
+n: Dia→Gain|Gain→Dia|Dia → 3dB|dB→width|Deg → dB
+
+[10]
+page: 47
+title: RF PATH LOSS , DB
+n: f|D|h_{1}↑h_{2}|H|→L_{1},L
+
+[11]
+page: 52
+title: Antenna Gain or Power For Transmitter
+f: INT||||
+n: G_{R}|R  f|P_{R}  T|Nm  Km|Sm  Km
+
+[12]
+page: 56
+title: Planar Phased Array Radar Beam Positions
+n: → Deg|→ Sin|||
+
+[13]
+page: 60
+f: F↔λ|PRF↔PRI|\stack{Light}{T/m}|\stack{Radar}{T/Nm}|Sm/Nm
+n: Deg/Rad|Deg/Milr|Nm/Km|Ft/m|Ft/Nm
+# LOOK: a small retouching mark sits over the arrow of the first label.
+
+[14]
+page: 64
+title: TV ANTENNA LENGTH
+n: TV #|M→IN|IN → M|FREQ|MHz
