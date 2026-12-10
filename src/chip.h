@@ -48,6 +48,10 @@ typedef enum
   CHIP_WOODSTOCK_PICK,  // Printer Interface Control and Keyboard in Topcat
   CHIP_WOODSTOCK_CRC,   // Card Reader Controller in 67/97
 
+  // cricket (HP-01)
+  CHIP_CRICKET_ACT,
+  CHIP_CRICKET_ROM,
+
   // spice
   CHIP_SPICE_ACT,
 
@@ -67,6 +71,11 @@ typedef enum
 
   // voyager (uses Nut CPU)
   CHIP_VOYAGER_R2D2,    // RAM/ROM/Display Driver
+
+  CHIP_PANAMATIK,     // Panamatik's Low Power board for the Woodstocks
+
+  // capricorn (HP-75C)
+  CHIP_CAPRICORN_CPU,
 
   MAX_CHIP_TYPE 	// must be last
 } chip_type_t;
