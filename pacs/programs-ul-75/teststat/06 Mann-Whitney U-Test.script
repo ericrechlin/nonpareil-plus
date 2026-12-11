@@ -1,0 +1,60 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Test Statistics, Mann-Whitney U-Test, sample problem (book pages 42-43; PDF pages 48-49)
+# Two training methods; the wrong entry 299 is deleted with C and re-entered as 2; the ranks are viewed.
+show: Mann-Whitney U-test statistic
+show: =change, 
+show: Sample 1 Item 1 ?
+type: 18
+show: Sample 1 Item 2 ?
+type: 15
+show: Sample 1 Item 3 ?
+type: 13
+show: Sample 1 Item 4 ?
+type: 21
+show: Sample 1 Item 5 ?
+type: 11
+show: Sample 1 Item 6 ?
+type: E
+show: Sample 2 Item 1 ?
+type: 13
+show: Sample 2 Item 2 ?
+type: 6
+show: Sample 2 Item 3 ?
+type: 299
+show: Sample 2 Item 4 ?
+type: C
+show: Item 3 deleted = 299
+show: Sample 2 Item 3 ?
+type: 2
+show: Sample 2 Item 4 ?
+type: 5
+show: Sample 2 Item 5 ?
+type: E
+show: View the ranks?
+type: Y
+show: Sample 1
+show: 1,1  S= 18 R= 8
+type:
+show: 1,2  S= 15 R= 7
+type:
+show: 1,3  S= 13 R= 5.5
+type:
+show: 1,4  S= 21 R= 9
+type:
+show: 1,5  S= 11 R= 4
+type:
+show: Sample 2
+show: 2,1  S= 13 R= 5.5
+type:
+show: 2,2  S= 6 R= 3
+type:
+show: 2,3  S= 2 R= 1
+type:
+show: 2,4  S= 5 R= 2
+type:
+show: U =  1.5
+type:
+show: Z=-2.08207
+type:
+show: iew again, or
+type: E

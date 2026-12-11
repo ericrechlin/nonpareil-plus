@@ -1,0 +1,107 @@
+model: 75c
+title: Mann-Whitney U-Test
+name: MANN
+source: HP-75 Users' Library Solutions: Test Statistics, program 6, by George and Richard Rankin (listing book pages 47-49; PDF pages 53-55)
+10 ! Mann-Whitney test statistic
+20 ! REV 11/01/82
+30 !
+40 DIM A(255),A$[255],T$[255],B$[255],A1(255),N(2)
+50 DELAY .5
+60 !
+70 ! Rank conversion
+80 !
+90 DEF FNC(X) = NUM(A$[X,X])
+100 !
+110 ! Error correction
+120 !
+130 DEF FNI(X) = INT(X*10^5+.5)/10^5
+140 DEF FNE
+150 DISP "Item";N(S);"deleted =";A(N(S)+N0)
+160 N=N-1 @ N(S)=N(S)-1 @ FNE=0
+170 END DEF
+180 !
+190 ! Delay routine
+200 !
+210 DEF FND
+220 K$=KEY$ @ IF K$<>CHR$(13) AND K$<>CHR$(8) THEN 220
+230 FND=K$=CHR$(8) @ END DEF
+240 !
+250 ! Initialize
+260 !
+270 DISP "Mann-Whitney U-test statistic"
+280 ON ERROR BEEP 440 @ DISP 'Enter numeric, ["E"], or ["C"]' @ GOTO 350
+290 L1,A(0)=-INF @ C0=1 @ N,N0,N(1),N(2),R,C1,C2=0
+300 !
+310 ! Input loop
+320 !
+330 FOR S=1 TO 2
+340 DISP "Sample ";S;"   ";CHR$(195);"=change, ";CHR$(197);"=end" @ WAIT 1
+350 B$="" @ DISP "Sample";S;"Item";N(S)+1; @ INPUT B$
+360 IF UPRC$(B$)="E" THEN 410
+370 IF UPRC$(B$)="C" AND N(S)>0 THEN U=FNE @ GOTO 350
+380 IF UPRC$(B$)="C" THEN DISP "Must have data to delete" @ BEEP 220 @ GOTO 350
+390 IF N>250 THEN BEEP @ DISP "WARNING- Can't accept n>254" @ WAIT 1.5
+400 X9=VAL(B$) @ N=N+1 @ N(S)=N(S)+1 @ A(N(S)+N0)=X9 @ GOTO 350
+410 IF N(S)<2 THEN BEEP 220 @ DISP "Must have more than one item" @ GOTO 350
+420 N0=N @ NEXT S
+430 OFF ERROR
+440 !
+450 ! Binary sort
+460 !
+470 A$=CHR$(1) @ A(N+1)=-INF
+480 FOR X=2 TO N
+490 L=1 @ U=X-1
+500 I=INT((L+U)/2)
+510 K1=A(NUM(A$[I,I]))
+520 IF A(X)=K1 THEN 550
+530 IF A(X)<K1 THEN U=I-1 ELSE L=I+1
+540 IF U>=L THEN 500
+550 IF I>1 THEN B$=A$[1,I-1] ELSE B$=""
+560 IF I<X-1 THEN T$=A$[I+1,LEN(A$)] ELSE T$=""
+570 IF A(X)<K1 THEN A$=B$&CHR$(X)&A$[I,LEN(A$)] ELSE A$=A$[1,I]&CHR$(X)&T$
+580 NEXT X
+590 A$=A$&CHR$(0)
+600 !
+610 ! Paired ranks
+620 !
+630 FOR X=1 TO N
+640 T=A(FNC(X)) @ IF T<>L1 AND C0=1 THEN L1=T @ A1(FNC(X))=X @ C1,C2=X @ GOTO 690
+650 IF T=L1 THEN C0=C0+1 @ C2=C2+X
+660 IF X<>N AND T=L1 THEN 690
+670 R=C2/C0 @ FOR Q=C1 TO C1+C0-1 @ A1(FNC(Q))=R @ NEXT Q
+680 C0=1 @ L1=T @ A1(FNC(X))=X @ C1,C2=X
+690 NEXT X
+700 !
+710 ! Compute U and Z
+720 !
+730 R1,R2=0 @ FOR X=1 TO N(1) @ R1=R1+A1(X) @ NEXT X
+740 FOR X=N(1)+1 TO N(1)+N(2) @ R2=R2+A1(X) @ NEXT X
+750 U2=N(1)*N(2)+N(2)*(N(2)+1)/2-R2
+760 U1=N(1)*N(2)+N(1)*(N(1)+1)/2-R1
+770 U=U1 @ IF U2<U1 THEN U=U2
+780 Z=(U-N(1)*N(2)/2)/SQR(N(1)*N(2)*(N(1)+N(2)+1)/12)
+790 !
+800 ! View ranks
+810 !
+820 DISP "View the ranks? (";CHR$(217);"/";CHR$(206);")";
+830 INPUT K$ @ K$=UPRC$(K$&" ")
+840 IF POS("NY",K$[1,1])=0 THEN 820
+850 IF K$="N " THEN 970
+860 X1,X=0 @ Y=1
+870 DISP "Sample";Y
+880 X=X+1 @ X1=X1+1 @ IF X>N THEN 970
+890 IF X1>N(Y) THEN Y=Y+1 @ X1=0 @ X=X-1 @ GOTO 870
+900 DISP STR$(Y);",";STR$(X1);"  S=";A(X);"R=";A1(X) @ V=FND
+910 IF V AND X1>1 THEN X=X-1 @ X1=X1-1 @ GOTO 900
+920 IF V AND Y>1 THEN Y=1 @ X1,X=N(1) @ GOTO 900
+930 GOTO 880
+940 !
+950 ! View U,V
+960 !
+970 DISP "U = ";FNI(U) @ V=FND
+980 IF V THEN X=N @ X1=N(2) @ Y=2 @ GOTO 900
+990 DISP "Z=";FNI(Z) @ V=FND @ IF V THEN 970
+1000 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);"nd";
+1010 INPUT B$ @ B$=UPRC$(B$&" ")
+1020 ON POS("RVE",B$[1,1])+1 GOTO 1000,280,820,1030
+1030 STOP

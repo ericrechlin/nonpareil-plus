@@ -1,0 +1,63 @@
+model: 75c
+title: Kendall's Coefficient of Concordance
+name: KENDALL
+source: HP-75 Users' Library Solutions: Test Statistics, program 2, by George and Richard Rankin (listing book pages 12-13; PDF pages 18-19)
+10 ! KENDALL - Kendall's
+20 ! Coefficient of
+30 ! Concordance
+40 ! Rev 11/01/82
+50 !
+60 !
+70 !
+80 DELAY .5
+90 DISP "Kendall's Coeff. of Concordance"
+100 DIM A(100),K$[100]
+110 !
+120 ! Delay routine
+130 !
+140 DEF FND
+150 K$=KEY$ @ IF K$<>CHR$(8) AND K$<>CHR$(13) THEN 150
+160 FND=K$=CHR$(8) @ END DEF
+170 !
+180 ! Error correction
+190 !
+200 DEF FNE
+210 IF J<2 THEN BEEP 220 @ DISP "Must have data to delete" @ GOTO 240
+220 DISP STR$(I);",";STR$(J-1);" deleted =";A(J-1) @ WAIT 1
+230 J=J-1 @ S0=S0-A(J)
+240 FNE=0 @ END DEF
+250 DEF FNI(X) = INT(X*10000+.5)/10000
+260 !
+270 ! Initialize
+280 !
+290 X0,X,S=0
+300 INPUT "How many observers (K) ?";K
+310 IF K<2 OR K>100 THEN BEEP 220 @ DISP "Please enter 1<k<100" @ GOTO 300
+320 INPUT "How many subjects (n) ?";N
+330 IF N<2 THEN BEEP 220 @ DISP "Please enter n>1" @ GOTO 320
+340 DISP "Type ";CHR$(195);" to delete error" @ WAIT 1
+350 ON ERROR BEEP 220 @ DISP 'Enter numeric data or ["C"]' @ WAIT 1 @ GOTO 400
+360 !
+370 ! Data input
+380 !
+390 FOR I=1 TO N @ S0=0 @ FOR J=1 TO K
+400 DISP "Subject";I;"Observer";J;
+410 INPUT K$ @ IF UPRC$(K$)="C" THEN U=FNE @ GOTO 400
+420 A(J)=VAL(K$) @ S0=S0+A(J)
+430 NEXT J @ S=S+S0^2 @ NEXT I
+440 !
+450 ! Calculate W,chi2,df
+460 !
+470 W=12*S/(K^2*N*(N^2-1))-3*(N+1)/(N-1)
+480 C2=K*(N-1)*W @ D=N-1
+490 !
+500 ! Output routine
+510 !
+520 DISP "W=";FNI(W) @ U=FND @ IF U THEN 520
+530 IF W>1 OR W<0 THEN DISP W;"is illegal. Check data." @ BEEP 440,1.5 @ V=FND
+540 DISP "Chi-square =";FNI(C2) @ U=FND @ IF U THEN 520
+550 DISP "Df=";D @ U=FND @ IF U THEN 540
+560 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);"nd";
+570 INPUT K$ @ K$=UPRC$(K$&" ")
+580 ON POS("RVE",K$[1,1])+1 GOTO 560,290,520,590
+590 STOP

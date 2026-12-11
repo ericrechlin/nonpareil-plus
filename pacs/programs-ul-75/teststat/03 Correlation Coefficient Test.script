@@ -1,0 +1,16 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Test Statistics, Correlation Coefficient Test, sample problem (book page 15; PDF page 21)
+# n = 31, r = .12, RHO-naught = 0.
+show: Correlation Coefficient Test
+show: Enter the sample size (n) ?
+type: 31
+show: Correlation coefficient (r) ?
+type: .12
+show: Enter RHO-naught ?
+type: 0
+show: t= .650923
+type:
+show: Z= .638055
+type:
+show: iew again, or
+type: E

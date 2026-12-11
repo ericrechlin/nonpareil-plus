@@ -1,0 +1,10 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Games I, Adventure, user instructions steps 2-3 (book page 2; PDF page 8)
+# The book prints no sample game for Adventure, only the displays of its user instructions.
+# VENTURE needs a memory module: on a 16K HP-75 with ADVFILE also in memory (610 bytes free),
+# RUN stops at once with ERROR: not enough memory. This example therefore runs VENTURE alone:
+# it shows its banner and "Waking up monsters !!!" (the book prints "Waking up monsters!!!"),
+# then stops with ERROR line 2210: no data, because line 2190's ASSIGN # 1 TO "ADVFILE" made
+# an empty data file. Nothing after step 3 (rooms, commands, scoring) is checked.
+show: ADVENTURE
+show: Waking up monsters !!!

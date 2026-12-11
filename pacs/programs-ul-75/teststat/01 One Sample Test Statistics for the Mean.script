@@ -1,0 +1,36 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Test Statistics, One Sample Test Statistics for the Mean, sample problem (book page 2; PDF page 8)
+# Five scores; the wrong entry 1 is deleted with C and re-entered as 113.
+show: One Sample Test for the Mean
+show: to correct
+show: Enter datum 1 ?
+type: 109
+show: Enter datum 2 ?
+type: 115
+show: Enter datum 3 ?
+type: 125
+show: Enter datum 4 ?
+type: 1
+show: Enter datum 5 ?
+type: C
+show: Datum 4 deleted = 1
+show: Enter datum 4 ?
+type: 113
+show: Enter datum 5 ?
+type: 103
+show: Enter datum 6 ?
+type: E
+show: o?
+type: 100
+show: Enter
+type: 15
+show: z= 1.9379
+type:
+show: T= 3.5781
+type:
+show: Mean = 113
+type:
+show: St.dev. = 8.124
+type:
+show: ontinue
+type: E

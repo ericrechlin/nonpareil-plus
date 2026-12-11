@@ -1,0 +1,56 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Games I, Word Scramble, user instructions steps 1-7b (book page 44; PDF page 50); the book prints no sample game
+# The book gives only the instructions (no sample game). Words 1-5 (easy) do not depend on
+# which word RND picks: each answer ZZZZZ is wrong, so the program shows the word number,
+# then the correct answer (step 4), and after five words asks to continue (step 7).
+show: WORD SCRAMBLE
+show: ard?
+type: E
+show:  1 : 
+type: ZZZZZ
+show: The correct answer is
+show:  2 : 
+type: ZZZZZ
+show: The correct answer is
+show:  3 : 
+type: ZZZZZ
+show: The correct answer is
+show:  4 : 
+type: ZZZZZ
+show: The correct answer is
+show:  5 : 
+type: ZZZZZ
+show: The correct answer is
+show: Do you wish to continue?
+type: Y
+show: ard?
+type: M
+# Word 6 (medium) is answered right. The words come from RND after RANDOMIZE: on this harness's
+# freshly started HP-75 (same clock every time) they repeat, run after run (words 1-10: WIDOW,
+# FLING, GROUT, FRUIT, MAPLE, ANSWER, DOMINO, BONBON, JIGSAW, STUDIO), and the answer is typed
+# a few emulated seconds after the prompt (steps 5-6). These displays check the
+# emulated HP-75's own draw and timing, not the book; on a real HP-75 the words differ.
+show:  6 : 
+type: answer
+# The solution time (TIME, whole seconds) and the score made from it depend on where a
+# second boundary falls while the answer is typed (3 or 4 seconds, run to run), so only
+# their wording is checked.
+show: Solution time
+show: *** Total =
+show:  7 : 
+type: ZZZZZZ
+show: The correct answer is
+show:  8 : 
+type: ZZZZZZ
+show: The correct answer is
+show:  9 : 
+type: ZZZZZZ
+show: The correct answer is
+show:  10 : 
+type: ZZZZZZ
+show: The correct answer is
+show: Do you wish to continue?
+type: N
+show: Start a new game?
+type: N
+show: END OF GAME

@@ -1,0 +1,118 @@
+model: 75c
+title: Kruskal-Wallis Statistic
+name: KRUSKA
+source: HP-75 Users' Library Solutions: Test Statistics, program 5, by George and Richard Rankin (listing book pages 38-40; PDF pages 44-46)
+10 ! KRUSKAL: Kruskal-
+20 ! Wallis statistic
+30 ! REV 11/01/82
+40 !
+50 DELAY .5
+60 DISP "   Kruskal-Wallis Statistic"
+70 DIM A(255),A$[255],T$[255],B$[255],A1(255),X$[20],N(20)
+80 DEF FNC(X) = NUM(A$[X,X])
+90 !
+100 ! Delay routine
+110 !
+120 DEF FND
+130 A$=KEY$ @ IF A$="" THEN 130
+140 FND=0 @ IF A$=CHR$(8) THEN FND=1
+150 END DEF
+160 !
+170 ! Correction
+180 !
+190 DEF FNE(C)
+200 IF N(C)<1 THEN BEEP @ DISP "Must have data to delete" @ GOTO 230
+210 DISP "(";C;",";N(C);") DELETED =";A(N) @ WAIT 1
+220 N(C)=N(C)-1 @ N=N-1 @ N0=N0-A(C)
+230 FNE=0 @ END DEF
+240 DEF FNI(X) = INT(X*10^5+.5)/10^5
+250 !
+260 ! Initialize
+270 !
+280 N1,R1,R2,N,N0=0
+290 !
+300 ! Enter data
+310 !
+320 INPUT "How many Treatments ?"; K @ IF K<2 OR K>20 THEN BEEP @ GOTO 320
+330 DISP CHR$(197);" to end treat., ";CHR$(195);" to correct" @ WAIT 1
+340 FOR J=1 TO K @ N(J)=0
+350 DISP 'Treat.';J;'Subject';N(J)+1; @ INPUT X$
+360 IF UPRC$(X$)="E" THEN 490
+370 IF UPRC$(X$)="C" THEN U=FNE(J) @ GOTO 350
+380 ON ERROR BEEP 220 @ DISP 'Enter numeric, ["E"], or ["C"]' @ WAIT 1 @ GOTO 350
+390 X=VAL(X$)
+400 !
+410 ! Loop counters
+420 !
+430 N(J)=N(J)+1 @ N=N+1 @ A(N)=X @ N0=N0+X
+440 IF N>=254 THEN BEEP @ DISP "Can't Enter any more" @ WAIT 1 @ GOTO 490
+450 GOTO 350
+460 !
+470 ! End of treatment
+480 !
+490 IF N(J)<2 THEN BEEP @ DISP "Must have more than one subject" @ GOTO 350
+500 NEXT J
+510 OFF ERROR
+520 !
+530 ! Rank data by
+540 ! "Binary" sort
+550 !
+560 L1,A(N+1),A(0)=-INF @ C0=1 @ C1,C2=0
+570 A$=CHR$(1)
+580 FOR X=2 TO N
+590 L=1 @ U=X-1
+600 I=INT((L+U)/2)
+610 K1=A(NUM(A$[I,I]))
+620 IF A(X)=K1 THEN 650
+630 IF A(X)<K1 THEN U=I-1 ELSE L=I+1
+640 IF U>=L THEN 600
+650 IF I>1 THEN B$=A$[1,I-1] ELSE B$=""
+660 IF I<X-1 THEN T$=A$[I+1,LEN(A$)] ELSE T$=""
+670 IF A(X)<K1 THEN A$=B$&CHR$(X)&A$[I,LEN(A$)] ELSE A$=A$[1,I]&CHR$(X)&T$
+680 NEXT X
+690 A$=A$&CHR$(0)
+700 !
+710 ! Compute & store
+720 ! ranks
+730 !
+740 FOR X=1 TO N
+750 T=A(FNC(X)) @ IF T<>L1 AND C0=1 THEN L1=T @ A1(FNC(X))=X @ C1,C2=X @ GOTO 800
+760 IF T=L1 THEN C0=C0+1 @ C2=C2+X
+770 IF X<>N AND T=L1 THEN 800
+780 R=C2/C0 @ FOR Q=C1 TO C1+C0-1 @ A1(FNC(Q))=R @ NEXT Q
+790 C0=1 @ L1=T @ A1(FNC(X))=X @ C1,C2=X
+800 NEXT X
+810 !
+820 ! Compute r2/n
+830 !
+840 FOR X=1 TO K
+850 R1=0 @ FOR Y=1 TO N(X)
+860 N1=N1+1 @ R1=R1+A1(N1) @ NEXT Y
+870 R2=R2+R1^2/N(X) @ NEXT X
+880 D=K-1
+890 H=12/(N*(N+1))*R2-3*(N+1)
+900 !
+910 ! Print-out
+920 !
+930 DISP "View the ranks? (";CHR$(217);"/";CHR$(206);")";
+940 INPUT A$ @ A$=UPRC$(A$&" ")
+950 IF POS("NY",A$[1,1])=0 THEN 930
+960 IF A$="N " THEN 1050
+970 X1,X=0 @ Y=1
+980 PRINT "Sample";Y
+990 X=X+1 @ X1=X1+1 @ IF X>N THEN 1050
+1000 IF X1>N(Y) THEN Y=Y+1 @ X1=0 @ X=X-1 @ GOTO 980
+1010 PRINT STR$(Y);",";STR$(X1);" S=";A(X);"R=";A1(X) @ V=FND
+1020 IF V AND X1>1 THEN X=X-1 @ X1=X1-1 @ GOTO 1010
+1030 IF V AND Y>1 THEN Y=Y-1 @ X1=N(Y) @ X=X-1 @ GOTO 1010
+1040 GOTO 990
+1050 PRINT "H =";FNI(H) @ U=FND @ IF U THEN X1=N(K) @ X=N @ Y=K @ GOTO 1010
+1060 PRINT "df=";D @ U=FND @ IF U THEN 1050
+1070 PRINT "Total n=";N @ U=FND @ IF U THEN 1060
+1080 !
+1090 ! Review routine
+1100 !
+1110 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);"nd ";
+1120 INPUT A$ @ A$=UPRC$(A$&" ")
+1130 ON POS("RVE",A$[1,1])+1 GOTO 1110,280,930,1140
+1140 STOP

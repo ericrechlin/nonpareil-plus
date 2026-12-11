@@ -1,0 +1,100 @@
+model: 75c
+title: Intraclass Correlation Coefficient
+name: INTRA
+source: HP-75 Users' Library Solutions: Test Statistics, program 4, by George and Richard Rankin (listing book pages 28-30; PDF pages 34-36)
+10 ! INTRAC-Intraclass
+20 ! Correlation Coeff.
+30 ! Rev 11/01/82
+40 !
+50 DELAY .5
+60 DISP "Intraclass Correlation Coeff."
+70 DIM T(20),X2(20),I0(20),V(20),M(20),S9(20),R(100)
+80 DIM X$[20]
+90 !
+100 ! Define variance
+110 !
+120 DEF FNS(S1,S2,N) = S2/N-(S1/N)^2
+130 !
+140 ! Delay routine
+150 !
+160 DEF FND
+170 A$=KEY$ @ IF A$="" THEN 170
+180 FND=0 @ IF A$=CHR$(8) THEN FND=1
+190 END DEF
+200 !
+210 ! Precision routine
+220 !
+230 DEF FNI(X) = INT(X*10^3+.5)/10^3
+240 DEF FNJ(X) = INT(X*10^6+.5)/10^6
+250 !
+260 ! Correction
+270 !
+280 DEF FNE(C)
+290 IF I=1 THEN BEEP @ DISP "Must have data to delete" @ WAIT 1 @ GOTO 330
+300 E1=R(I-1) @ DISP "(";C;",";I-1;") DELETED =";R(I-1) @ WAIT 1
+310 T(C)=T(C)-E1 @ T=T-E1 @ I=I-1 @ N=N-1
+320 X2=X2-E1^2 @ X2(C)=X2(C)-E1^2
+330 FNE=0 @ END DEF
+340 !
+350 ! Initialize
+360 !
+370 FOR Y=1 TO 20 @ T(Y)=0 @ X2(Y)=0 @ I0(Y)=0 @ V(Y)=0 @ M(Y)=0 @ NEXT Y
+380 N,T,X2,I0=0
+390 !
+400 ! Enter data
+410 !
+420 INPUT "How many sets ?"; K @ IF K<2 OR K>20 THEN BEEP @ GOTO 420
+430 INPUT "How many subjects? "; N0 @ IF N0<1 THEN BEEP @ GOTO 430
+440 ON ERROR BEEP @ DISP "Please enter numeric data" @ WAIT 1 @ GOTO 470
+450 DISP CHR$(195);" to correct error." @ BEEP 440 @ WAIT 1
+460 FOR J=1 TO K @ FOR I=1 TO N0
+470 DISP 'Set';J;'Subject';I; @ INPUT X$
+480 IF X$="" THEN 470
+490 IF POS("Cc",X$) THEN U=FNE(J) @ GOTO 470
+500 X=VAL(X$)
+510 !
+520 ! Loop counters
+530 !
+540 N=N+1 @ R(I)=X
+550 T(J)=T(J)+X @ T=T+X @ X2(J)=X2(J)+X^2 @ X2=X2+X^2
+560 NEXT I
+570 NEXT J
+580 OFF ERROR
+590 !
+600 ! CALCULATION
+610 ! Me,STD,Internal
+620 !
+630 FOR J=1 TO K
+640 I0(J)=T(J)^2/N0 @ I0=I0+I0(J)
+650 V(J)=FNS(T(J),X2(J),N0) @ S9(J)=SQR(V(J))
+660 M(J)=T(J)/N0
+670 DISP "Set";J;"Me=";FNI(M(J));"Std=";FNI(S9(J)) @ U=FND
+680 NEXT J @ V=FNS(T,X2,N) @ M=T/N @ S9=SQR(V)
+690 DISP "Total  Me=";FNI(M),"Std=";FNI(S9) @ U=FND
+700 !
+710 ! Int,SS,MS,DF
+720 !
+730 I1=T^2/N
+740 S1=I0-I1 @ S2=X2-I0 @ S3=X2-I1
+750 D1=K-1 @ D2=N-K @ D3=N-1
+760 M1=S1/D1 @ M2=S2/D2
+770 !
+780 ! F,R^2,O^2
+790 !
+800 F=M1/M2 @ R2=S1/S3 @ O2=(S1-(K-1)*M2)/(S3+M2)
+810 I1=(S1/(K-1)-S2/(K*(N0-1)))/(S1/(K-1)+S2/K)
+820 !
+830 ! Print Out
+840 !
+850 DISP "Treat  DF=";D1;"SS=";FNI(S1) @ U=FND
+860 DISP "Treat  MS=";FNI(M1) @ U=FND @ IF U THEN 850
+870 DISP "Error  DF=";D2;"SS=";FNI(S2) @ U=FND @ IF U THEN 860
+880 DISP "Error  MS=";FNI(M2) @ U=FND @ IF U THEN 870
+890 DISP "Total  DF=";D3;"SS=";FNI(S3) @ U=FND @ IF U THEN 880
+900 DISP "F=";FNJ(F) @ U=FND @ IF U THEN 890
+910 DISP "R squared=";FNJ(R2) @ U=FND @ IF U THEN 900
+920 DISP "Omega squared=";FNJ(O2) @ U=FND @ IF U THEN 910
+930 DISP "Intraclass r =";FNJ(I1) @ U=FND @ IF U THEN 920
+940 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);"nd";
+950 INPUT X$ @ ON POS("RVE",UPRC$(X$))+1 GOTO 940,370,690,960
+960 STOP

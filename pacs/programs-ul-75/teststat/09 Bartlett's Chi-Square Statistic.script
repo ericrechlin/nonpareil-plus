@@ -1,0 +1,28 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Test Statistics, Bartlett's Chi-Square Statistic, sample problem (book page 67; PDF page 73)
+# Four samples entered as variance, df; the wrong entry 12,3 is deleted with C,C and re-entered as 7.86, 14.
+show: Bartlett's Chi-square Statistic
+show: C,C to correct
+show: Sample 1 enter var., df?
+type: 12.2, 20
+show: Sample 2 enter var., df?
+type: 13.5, 12
+show: Sample 3 enter var., df?
+type: 12,3
+show: Sample 4 enter var., df?
+type: C,C
+show: Sample 3 deleted = 12 , 3
+show: Sample 3 enter var., df?
+type: 7.86, 14
+show: Sample 4 enter var., df?
+type: 10.89, 9
+show: Sample 5 enter var., df?
+type: E,E
+show: Chi-square = 1.04955
+type:
+show: Fmax = 1.71756
+type:
+show: df= 3
+type:
+show: iew again, or
+type: E

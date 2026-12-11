@@ -1,0 +1,61 @@
+model: 75c
+title: Differences Among Proportions
+name: DIFF
+source: HP-75 Users' Library Solutions: Test Statistics, program 10, by George and Richard Rankin (listing book pages 76-77; PDF pages 82-83)
+10 ! DIFF- Differences
+20 ! among proportions
+30 ! REV 11/01/82
+40 !
+50 DELAY .5
+60 DISP "Differences among proportions"
+70 DIM C1(300),C2(300),A$[50],B$[50]
+80 !
+90 ! Correction
+100 !
+110 DEF FNE
+120 IF N<1 THEN BEEP 220 @ DISP "Must have data to delete" @ WAIT 1 @ GOTO 150
+130 DISP "Sample";N;"deleted =";C1(N);",";C2(N) @ WAIT 1
+140 X1=X1-C1(N) @ N1=N1-C1(N)-C2(N) @ N=N-1
+150 FNE=0 @ END DEF
+160 !
+170 ! Delay routine
+180 !
+190 DEF FND
+200 A$=KEY$ @ IF A$<>CHR$(8) AND A$<>CHR$(13) THEN 200
+210 FND=A$=CHR$(8) @ END DEF
+220 DEF FNI(X) = INT(X*10^5+.5)/10^5
+230 !
+240 ! Input routine
+250 !
+260 X1,N1,N=0
+270 DISP CHR$(197);" to end input, ";CHR$(195);" to correct" @ WAIT 1
+280 ON ERROR BEEP 220 @ DISP 'Enter ["E"],["C"],or [C1,C2]' @ WAIT 1.5 @ GOTO 290
+290 DISP "Sample";N+1;" enter C1,C2 "; @ INPUT A$,B$
+300 IF UPRC$(A$)="E" THEN 340
+310 IF UPRC$(A$)="C" THEN U=FNE @ GOTO 290
+320 C1(N+1)=VAL(A$) @ C2(N+1)=VAL(B$) @ N=N+1
+330 X1=X1+C1(N) @ N1=N1+C1(N)+C2(N) @ GOTO 290
+340 IF N<2 THEN BEEP 220 @ DISP "Please enter more than 1 sample" @ WAIT 1 @ GOTO 290
+350 !
+360 ! Computation
+370 !
+380 T=X1/N1
+390 D=N-1
+400 C2=0
+410 FOR I=1 TO N
+420 N0=C1(I)+C2(I)
+430 C2=C2+(C1(I)-N0*T)^2/(N0*T*(1-T))
+440 NEXT I
+450 !
+460 ! Print out
+470 !
+480 PRINT "Chi-square =";FNI(C2) @ U=FND @ IF U THEN 480
+490 PRINT "df=";D @ U=FND @ IF U THEN 480
+500 PRINT "Theta=";FNI(T) @ U=FND @ IF U THEN 490
+510 !
+520 ! Review routine
+530 !
+540 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);"nd ";
+550 INPUT A$ @ A$=UPRC$(A$&" ")
+560 ON POS("RVE",A$[1,1])+1 GOSUB 540,260,480,570
+570 STOP

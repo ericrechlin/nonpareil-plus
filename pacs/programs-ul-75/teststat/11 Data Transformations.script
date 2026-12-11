@@ -1,0 +1,80 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Test Statistics, Data Transformations, sample problem 1) and 2) (book pages 79-80; PDF pages 85-86)
+# Eight times; the wrong entry 177 is deleted with C and re-entered as 17.
+show: Transformations
+show: to correct
+show: Item 1  Score?
+type: 27
+show: Item 2  Score?
+type: 15
+show: Item 3  Score?
+type: 26
+show: Item 4  Score?
+type: 177
+show: Item 5  Score?
+type: C
+show: Item 4 deleted = 177
+show: Item 4  Score?
+type: 17
+show: Item 5  Score?
+type: 12
+show: Item 6  Score?
+type: 9
+show: Item 7  Score?
+type: 8
+show: Item 8  Score?
+type: 27
+show: Item 9  Score?
+type: E
+show: Mean=  17.625 SD.=  7.51561
+type:
+# 1) standard scores
+show: andard, 
+type: ST
+show: Std.score   transformation
+type:
+show: Item 1 Raw= 27 Trn= 1.2474
+type:
+show: Item 2 Raw= 15 Trn=-.34927
+type:
+show: Item 3 Raw= 26 Trn= 1.11435
+type:
+show: Item 4 Raw= 17 Trn=-.08316
+type:
+show: Item 5 Raw= 12 Trn=-.74844
+type:
+show: Item 6 Raw= 9 Trn=-1.14761
+type:
+show: Item 7 Raw= 8 Trn=-1.28067
+type:
+show: Item 8 Raw= 27 Trn= 1.2474
+type:
+show: iew again, or
+# 2) T scores with mean 75 and standard deviation 12
+type: V
+show: Mean=  17.625 SD.=  7.51561
+type:
+show: andard, 
+type: T
+show: Enter 
+type: 75,12
+show: T-score     transformation
+type:
+show: Item 1 Raw= 27 Trn= 89.96885
+type:
+show: Item 2 Raw= 15 Trn= 70.80872
+type:
+show: Item 3 Raw= 26 Trn= 88.37217
+type:
+show: Item 4 Raw= 17 Trn= 74.00208
+type:
+show: Item 5 Raw= 12 Trn= 66.01869
+type:
+show: Item 6 Raw= 9 Trn= 61.22866
+type:
+show: Item 7 Raw= 8 Trn= 59.63198
+type:
+show: Item 8 Raw= 27 Trn= 89.96885
+type:
+show: iew again, or
+type: E

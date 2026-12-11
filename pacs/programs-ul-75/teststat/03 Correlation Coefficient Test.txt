@@ -1,0 +1,46 @@
+model: 75c
+title: Correlation Coefficient Test
+name: CORRTEST
+source: HP-75 Users' Library Solutions: Test Statistics, program 3, by George and Richard Rankin (listing book pages 18-19; PDF pages 24-25)
+10 ! CORRTEST - Test
+20 ! statistics for the
+30 ! Correlation Coeff.
+40 ! REV 11/01/82
+50 !
+60 DELAY .5
+70 DISP "Correlation Coefficient Test"
+80 DIM K$[100]
+90 !
+100 ! Delay function
+110 !
+120 DEF FND
+130 K$=KEY$ @ IF K$<>CHR$(8) AND K$<>CHR$(13) THEN 130
+140 FND=K$=CHR$(8) @ END DEF
+150 DEF FNI(X) = INT(X*10^6+.5)/10^6
+160 !
+170 ! Input
+180 !
+190 ON ERROR BEEP 220 @ DISP "Please enter numeric data" @ WAIT 1 @ GOTO 190
+200 INPUT "Enter the sample size (n) ?";N
+210 IF N<3 THEN BEEP 220 @ DISP "Data error - n<3" @ WAIT 1 @ GOTO 200
+220 INPUT "Correlation coefficient (r) ?";R
+230 IF ABS(R)>=1 THEN BEEP 220 @ DISP "Impossible correlation" @ GOTO 220
+240 INPUT "Enter RHO-naught ?";R0
+250 IF ABS(R0)>=1 THEN DISP "Data error. ";CHR$(12);"o illegal." @ GOTO 240
+260 !
+270 ! Computation
+280 !
+290 T=R*SQR(N-2)/SQR(1-R^2)
+300 Z=SQR(N-3)/2*LOG((1+R)*(1-R0)/((1-R)*(1+R0)))
+310 !
+320 ! Print-out
+330 !
+340 DISP "t=";FNI(T) @ U=FND @ IF U THEN 340
+350 DISP "Z=";FNI(Z) @ U=FND @ IF U THEN 340
+360 !
+370 ! Review routine
+380 !
+390 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);"nd";
+400 INPUT K$ @ K$=UPRC$(K$&" ")
+410 ON POS("RVE",K$[1,1])+1 GOTO 390,190,340,420
+420 END

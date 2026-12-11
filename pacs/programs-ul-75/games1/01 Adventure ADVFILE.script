@@ -1,0 +1,4 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Games I, Adventure, ADVFILE listing (book pages 14-15; PDF pages 20-21)
+# ADVFILE is VENTURE's data file (DATA lines only): the book gives it no example of its own.
+# Its check is the type-in and the PLIST read-back; RUN just ends.

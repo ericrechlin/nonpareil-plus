@@ -1,0 +1,85 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Test Statistics, Intraclass Correlation Coefficient, sample problem (book pages 22-24; PDF pages 28-30)
+# Eight sets of two subjects; the wrong entry 666 is deleted with C and re-entered as 65.
+show: Intraclass Correlation Coeff.
+show: How many sets ?
+type: 8
+show: How many subjects?
+type: 2
+show: to correct error.
+show: Set 1 Subject 1 ?
+type: 71
+show: Set 1 Subject 2 ?
+type: 71
+show: Set 2 Subject 1 ?
+type: 69
+show: Set 2 Subject 2 ?
+type: 72
+show: Set 3 Subject 1 ?
+type: 59
+show: Set 3 Subject 2 ?
+type: 65
+show: Set 4 Subject 1 ?
+type: 666
+show: Set 4 Subject 2 ?
+type: C
+show: ( 4 , 1 ) DELETED = 666
+show: Set 4 Subject 1 ?
+type: 65
+show: Set 4 Subject 2 ?
+type: 64
+show: Set 5 Subject 1 ?
+type: 66
+show: Set 5 Subject 2 ?
+type: 60
+show: Set 6 Subject 1 ?
+type: 73
+show: Set 6 Subject 2 ?
+type: 72
+show: Set 7 Subject 1 ?
+type: 68
+show: Set 7 Subject 2 ?
+type: 67
+show: Set 8 Subject 1 ?
+type: 70
+show: Set 8 Subject 2 ?
+type: 68
+show: Set 1 Me= 71 Std= 0
+type:
+show: Set 2 Me= 70.5 Std= 1.5
+type:
+show: Set 3 Me= 62 Std= 3
+type:
+show: Set 4 Me= 64.5 Std= .5
+type:
+show: Set 5 Me= 63 Std= 3
+type:
+show: Set 6 Me= 72.5 Std= .5
+type:
+show: Set 7 Me= 67.5 Std= .5
+type:
+show: Set 8 Me= 69 Std= 1
+type:
+show: Total  Me= 67.5
+show: Std= 4.031
+type:
+show: Treat  DF= 7 SS= 216
+type:
+show: Treat  MS= 30.857
+type:
+show: Error  DF= 8 SS= 44
+type:
+show: Error  MS= 5.5
+type:
+show: Total  DF= 15 SS= 260
+type:
+show: F= 5.61039
+type:
+show: R squared= .830769
+type:
+show: Omega squared= .66855
+type:
+show: Intraclass r = .697446
+type:
+show: iew again, or
+type: E

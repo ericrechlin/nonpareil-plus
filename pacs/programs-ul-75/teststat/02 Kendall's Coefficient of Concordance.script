@@ -1,0 +1,58 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Test Statistics, Kendall's Coefficient of Concordance, sample problem (book pages 8-9; PDF pages 14-15)
+# Three executives rank six applicants; the wrong entry 334 is deleted with C and re-entered as 3.
+show: Kendall's Coeff. of Concordance
+show: How many observers (K) ?
+type: 3
+show: How many subjects (n) ?
+type: 6
+show: Type
+show: Subject 1 Observer 1 ?
+type: 1
+show: Subject 1 Observer 2 ?
+type: 1
+show: Subject 1 Observer 3 ?
+type: 6
+show: Subject 2 Observer 1 ?
+type: 6
+show: Subject 2 Observer 2 ?
+type: 5
+show: Subject 2 Observer 3 ?
+type: 3
+show: Subject 3 Observer 1 ?
+type: 3
+show: Subject 3 Observer 2 ?
+type: 6
+show: Subject 3 Observer 3 ?
+type: 2
+show: Subject 4 Observer 1 ?
+type: 2
+show: Subject 4 Observer 2 ?
+type: 4
+show: Subject 4 Observer 3 ?
+type: 5
+show: Subject 5 Observer 1 ?
+type: 5
+show: Subject 5 Observer 2 ?
+type: 2
+show: Subject 5 Observer 3 ?
+type: 4
+show: Subject 6 Observer 1 ?
+type: 4
+show: Subject 6 Observer 2 ?
+type: 334
+show: Subject 6 Observer 3 ?
+type: C
+show: 6,2 deleted = 334
+show: Subject 6 Observer 2 ?
+type: 3
+show: Subject 6 Observer 3 ?
+type: 1
+show: W= .1619
+type:
+show: Chi-square = 2.4286
+type:
+show: Df= 5
+type:
+show: iew again, or
+type: E

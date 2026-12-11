@@ -1,0 +1,268 @@
+model: 75c
+title: Adventure
+name: VENTURE
+source: HP-75 Users' Library Solutions: Games I, program 1, by Dennis Corliss (listing book pages 5-13; PDF pages 11-19)
+# Note: Needs the HP 82700A 8K memory module and the data file ADVFILE (entry "Adventure: data file ADVFILE"), loaded fresh before each game: the program rewrites it. On a 16K HP-75 with both files in memory, RUN stops with ERROR: not enough memory.
+10 ! VENTURE - An
+20 ! adventure game.
+30 ! Revision 11/01/82
+40 DELAY 3 @ OPTION BASE 0 @ RANDOMIZE
+50 INTEGER L2,L1,C5,I,Z,T,N,C,S,K,M,A5,V5,F,D1,S5,Q,B1,V,M5,B(43,1),P(6),C1,U,E,L
+60 DIM O$[32],P$[32],M$[9],C$[32],N5$[342],V5$[10],A2$[15],A1$[20],D$[30],M1$[108],V$[20]
+70 DIM N$[10]
+80 S5,F,T,D1,C5,C1,U,K,M,A5,C,V,Z,E,B1,Q9,L,B(0,0),B(0,1)=0
+90 GOTO 2170
+100 ON ERROR GOTO 110
+110 INPUT 'Command:'; C$ @ C$=UPRC$(C$)
+120 IF LEN(C$)=0 THEN 110
+130 OFF ERROR
+140 L2=LEN(C$) @ V$='' @ N$='' @ V5=0 @ N=0 @ M$[1,1]='X'
+150 IF L2=1 THEN V$=C$ @ GOTO 190
+160 FOR Q=1 TO L2
+170 IF C$[Q,Q]#" " THEN V$=V$&C$[Q,Q] ELSE Q=L2
+180 NEXT Q
+190 L1=LEN(V$) @ V$=V$&'        ' @ V$=V$[1,9]
+200 RESTORE 2620
+210 FOR Q=1 TO 24 @ READ V5$[1,9]
+220 IF V$[1,9]=V5$[1,9] THEN V5=Q
+230 NEXT Q @ IF V$[1,4]='QUIT' THEN 2100
+240 IF V5=0 THEN DISP 'What??' @ GOTO 100
+250 IF L1+1>=L2 THEN N=0 @ GOTO 300
+260 N$[1,9]=C$[L1+2,L2]
+270 FOR Q=1 TO 38
+280 IF N$[1,9]=N5$[Q*9-8,Q*9] THEN N=Q @ Q=38
+290 NEXT Q
+300 IF S5=1 THEN C=C+1 ELSE 330
+310 IF C>11 THEN S5=0 @ C=0
+320 L=N
+330 GOSUB 2420
+340 IF C5=12 AND M$[1,1]#'X' AND V5>6 AND (V5#8 AND V5#23) THEN 350 ELSE 360
+350 DISP 'The dragon breathes and' @ DISP 'burns you to a cinder!!' @ GOTO 2100
+360 IF F=1 AND V5>6 AND V5#8 AND V5#23 THEN DISP 'The ';M$;' attacks,' ELSE 380
+370 DISP 'and kills you !!' @ GOTO 2100
+380 IF V5>10 THEN 400
+390 ON V5 GOTO 450,450,450,450,450,450,490,570,970,1020
+400 IF V5>20 THEN 420
+410 ON V5-10 GOTO 1020,1020,1140,1190,1190,1300,1480,1500,1600,1600
+420 ON V5-20 GOTO 1830,1960,1990,2070
+430 DISP "I don't understand ";V$
+440 GOTO 100
+450 IF P(V5)#0 THEN 480
+460 F=0
+470 DISP "Can't go in that direction." @ GOTO 100
+480 C5=P(V5) @ F=0 @ GOTO 1830
+490 IF C5=3 AND N=1 AND D1=1 THEN DISP "O.K." @ C5=4 @ GOTO 1830
+500 IF C5=3 AND N=1 THEN DISP 'The door is closed.' @ GOTO 100
+510 IF C5=27 AND N=1 AND U=1 THEN DISP 'O.K.' @ C5=29 @ GOTO 1830
+520 IF C5=27 AND N=1 THEN DISP 'The door is locked.' @ GOTO 100
+530 IF C5=14 AND N=10 AND O$[1,12]='an open gate' THEN DISP 'O.K.' @ C5=16 @ GOTO 1830
+540 IF C5=14 AND N=10 THEN DISP 'The gate is closed.' @ GOTO 100
+550 IF N=38 AND C5=24 THEN C5=1 @ GOTO 1830
+560 DISP "I don't understand." @ GOTO 100
+570 IF M$[1,1]='X' THEN DISP "I don't follow you." @ GOTO 100
+580 IF B(2,0)#-1 THEN DISP "You don't have any weapon!" ELSE 600
+590 DISP "The ";M$;" tears you apart!" @ DISP 'You are dead.' @ GOTO 2100
+600 IF N$[1,9]#M$[1,9] THEN DISP "It isn't here." @ GOTO 100
+610 IF C5=12 THEN 950
+620 IF C5#5 AND C5#9 AND C5#16 AND C5#20 THEN 750
+630 IF RND>.3 THEN K=1
+640 IF RND>.85 THEN M=1
+650 IF A5=1 THEN DISP 'again, ';
+660 DISP A1$;M$ @ IF K=1 THEN 670 ELSE 720
+670 IF C5=16 THEN DISP "and it disappears!" @ PRINT # 1,N+40 ; "X" @ GOTO 700
+680 DISP "and chop its head off!"
+690 PRINT # 1,N+40 ; "a dead "&M$
+700 F=0 @ M=0 @ A5=0
+710 K=0 @ M1$[M5*9-8,M5*9]="X" @ GOTO 100
+720 DISP 'and narrowly miss it.'
+730 DISP 'The ';M$;' ';A2$ @ IF M=1 THEN DISP 'and it kills you!' @ GOTO 2100
+740 DISP 'But it fortunately misses you.' @ A5=1 @ GOTO 630
+750 IF N#30 AND N#23 AND N#11 AND N#8 THEN 850
+760 IF RND>.4 THEN K=1
+770 IF RND>.8 THEN M=1
+780 IF A5=1 THEN DISP 'Again, ';
+790 DISP A1$;M$ @ IF K=1 THEN 800 ELSE 820
+800 DISP "and pierce its heart!" @ F=0 @ A5=0 @ M=0
+810 K=0 @ PRINT # 1,N+40 ; "a dead "&M$ @ M1$[M5*9-8,M5*9]="X" @ GOTO 100
+820 DISP 'But narrowly miss it.'
+830 DISP 'The ';M$;' ';A2$ @ IF M=1 THEN DISP 'and kills you!' @ GOTO 2100
+840 DISP 'But does not get you.' @ A5=1 @ GOTO 760
+850 IF RND>.25 THEN K=1
+860 IF RND>.7 THEN M=1
+870 IF A5=1 THEN DISP 'Again, ';
+880 DISP A1$;M$ @ IF K=1 THEN 890 ELSE 910
+890 DISP "and it disappears!" @ K=0 @ M=0 @ A5=0 @ F=0
+900 B(N,0)=0 @ M1$[M5*9-8,M5*9]="X" @ GOTO 100
+910 DISP 'But nothing happens to it.'
+920 DISP "The ";M$;" ";A2$ @ IF M=1 THEN 930 ELSE 940
+930 DISP "and its touch paralyzes you!" @ GOTO 2100
+940 DISP 'But you move out of its way.' @ A5=1 @ GOTO 850
+950 DISP 'The dragon is impervious to' @ DISP 'ordinary weapons.  He breathes'
+960 DISP 'and burns you to a cinder!' @ GOTO 2100
+970 S=0 @ FOR I=1 TO 37
+980 IF B(I,0)=1 THEN S=B(I,1)+S
+990 NEXT I @ DISP 'Out of a possible 350 points,' @ DISP 'you have ';S;'.'
+1000 IF S=350 THEN DISP "You're an Adventure Grandmaster!" @ GOTO 2150
+1010 GOTO 100
+1020 IF N#4 AND N#22 AND N#26 THEN 1030 ELSE 1040
+1030 DISP V$;" a ";N$;"?" @ GOTO 100
+1040 IF N=4 AND B(4,0)=-1 AND C=0 THEN 1050 ELSE 1080
+1050 DISP "You feel a slight tingling." @ S5=1 @ C=1
+1060 PRINT # 1,44 ; "an empty bottle"
+1070 N5$[28,36]='BOTTLE' @ GOTO 100
+1080 IF N=4 AND B(4,0)#-1 THEN DISP "You don't have it." @ GOTO 100
+1090 IF N=26 AND B(N,0)=-1 AND V=0 THEN DISP "O.K. Nothing happened." ELSE 1110
+1100 V=1 @ PRINT # 1,66 ; "an empty vial" @ GOTO 100
+1110 IF N=26 AND B(N,0)=-1 THEN DISP "The vial is empty." @ GOTO 100
+1120 IF N=26 THEN DISP "You don't have it." @ GOTO 100
+1130 DISP "I don't see it here." @ GOTO 100
+1140 DISP "You are currently carrying:" @ Z=0
+1150 FOR I=1 TO 37
+1160 IF B(I,0)=-1 THEN READ # 1,I+40 ; O$[1,25] @ DISP O$ @ Z=Z+1
+1170 NEXT I @ IF Z=0 THEN DISP "Nothing at all."
+1180 DISP @ GOTO 100
+1190 IF N=0 AND LEN(N$)=0 THEN DISP V$;' what?' @ GOTO 100
+1200 IF N=0 THEN DISP "I don't know ";N$ @ GOTO 100
+1210 IF N=25 AND C5=32 AND B(N,0)=0 THEN B(N,0)=-1 @ DISP "Taken." @ GOTO 100
+1220 IF N=3+(B(8,0)=C5) OR (B(8,0)=-1)+B(N,0)=0 THEN DISP 'Taken.' @ B(N,0)=-1 @ GOTO 100
+1230 IF B(N,0)=-1 THEN DISP 'You already have it!' @ GOTO 100
+1240 IF B(N,0)#C5 THEN DISP "I don't see it here." @ GOTO 100
+1250 IF N=22 THEN DISP 'It evaporates too quickly.' @ GOTO 100
+1260 IF N=1 OR N=10 OR N=29 THEN DISP "I can't." @ GOTO 100
+1270 IF N=17 THEN DISP "It's much too heavy." @ GOTO 100
+1280 IF T>=6 THEN DISP "You're carrying too much." @ GOTO 100
+1290 B(N,0)=-1 @ T=T+1 @ DISP 'Taken.' @ GOTO 100
+1300 IF N#1 AND N#7 AND N#10 THEN DISP 'Huh?' @ GOTO 100
+1310 IF D1=1 AND C5=3 AND N=1 THEN DISP "It's already open!" @ GOTO 100
+1320 IF N=1 AND C5=3 THEN DISP "It just won't budge." @ GOTO 100
+1330 IF N=7 AND B(7,0)=-1 AND C1=1 THEN DISP "It's already open." @ GOTO 100
+1340 IF N=7 AND B(7,0)=-1 THEN 1350 ELSE 1360
+1350 READ # 1,46 ; O$[1,14] @ DISP O$[1,14];' fall out!' @ B(6,0)=C5 @ C1=1 @ GOTO 100
+1360 IF N=7 THEN DISP "You don't have it." @ GOTO 100
+1370 IF N=10 AND C5=14 AND O$[1,12]="an open gate" THEN DISP "It's already open." @ GOTO 100
+1380 IF N=10 AND C5=14 AND S5=1 THEN 1390 ELSE 1410
+1390 DISP "After much struggling ..." @ DISP "...the gate is open."
+1400 PRINT # 1,50 ; "an open gate" @ GOTO 100
+1410 IF N=1 AND U=1 THEN DISP "It's already open." @ GOTO 100
+1420 IF N=1 AND C5=27 AND B(25,0)=-1 THEN 1430 ELSE 1450
+1430 DISP "After unlocking the door ..."
+1440 DISP "...it swings open." @ U=1 @ PRINT # 1,78 ; "an open door" @ GOTO 100
+1450 IF N=10 AND C5=14 THEN DISP "This is a heavy gate." @ GOTO 100
+1460 IF N=1 AND C5=27 THEN DISP "The door is securely locked." @ GOTO 100
+1470 DISP "I don't understand." @ GOTO 100
+1480 IF B(N,0)#-1 THEN DISP "You're not carrying it." @ GOTO 100
+1490 B(N,0)=C5 @ DISP "O.K." @ T=T-1 @ GOTO 100
+1500 IF C5#28 OR N#18 AND N#17 THEN DISP "What???" @ GOTO 100
+1510 ON ERROR GOTO 1520
+1520 DISP "To what time? e.g. 'TO 4'"
+1530 DISP '(Use two words.) '; @ INPUT A$
+1540 IF LEN(A$)=0 THEN 1530
+1550 IF LEN(A$)<=4 THEN A$=A$&' ' @ GOTO 1550
+1560 IF A$[4,5]#"12" OR E=1 THEN DISP "Nothing happened." @ GOTO 100
+1570 OFF ERROR
+1580 READ # 1,59 ; O$[1,15]
+1590 DISP "Out pops ";O$[1,15];"!!!" @ B(19,0)=28 @ E=1 @ GOTO 100
+1600 IF N=0 THEN 1820
+1610 IF N=1 AND C5=3 THEN DISP "It has no knob." @ GOTO 100
+1620 IF N=2 AND B(2,0)=-1 THEN DISP "It has a very sharp edge." @ GOTO 100
+1630 IF N=4 AND B(4,0)=-1 THEN 1640 ELSE 1650
+1640 DISP "The bottle has a faded tag." @ DISP "It says: ST....TH PO...." @ GOTO 100
+1650 IF N=7 AND B(N,0)=-1 AND C1=0 THEN DISP "Seems to be something inside." @ GOTO 100
+1660 IF N=7 AND B(N,0)=-1 THEN DISP "You see nothing special." @ GOTO 100
+1670 IF N=10 AND C5=14 THEN DISP "You see a room beyond." @ GOTO 100
+1680 IF N=17 AND C5=28 THEN DISP "There's an inscription on it." ELSE 1700
+1690 DISP "It says:HICKORY DICKORY DOCK..." @ GOTO 100
+1700 IF C5=28 AND N=18 THEN DISP "It's about 4:00." @ GOTO 100
+1710 IF N=26 AND B(N,0)=-1 THEN 1720 ELSE 1730
+1720 DISP "There's a label on it ..." @ DISP "it says: 'DRAGON DISINTEGRATOR'." @ GOTO 100
+1730 IF N=29 AND C5=32 AND B(25,0)=0 THEN 1740 ELSE 1750
+1740 DISP "It's a skeleton clutching a key!" @ GOTO 100
+1750 IF N=37 AND B(N,0)=-1 THEN 1760 ELSE 1770
+1760 DISP "There's something written on it." @ DISP "Maybe you should read it?" @ GOTO 100
+1770 IF N=8 AND B(3,0)=0 AND (B(8,0)=C5 OR B(8,0)=-1) THEN 1780 ELSE 1790
+1780 DISP "He's carrying a diamond purse!" @ GOTO 100
+1790 IF N=2 OR N=4 OR N=7 OR N=26 OR N=37 THEN 1800 ELSE 1810
+1800 DISP "You don't have it." @ GOTO 100
+1810 DISP "You see nothing special." @ GOTO 100
+1820 DISP "I don't know ";N$ @ GOTO 100
+1830 DISP CHR$(27);"E" @ B1=0
+1840 GOSUB 2440
+1850 DISP P$ @ DISP "You see ";
+1860 FOR I=1 TO 39 @ IF B(I,0)=C5 THEN READ # 1,I+40 ; O$[1,24] ELSE 1890
+1870 IF O$[1,1]='X' THEN 1890
+1880 DISP O$ @ B1=B1+1
+1890 NEXT I @ IF B1=0 THEN DISP "nothing."
+1900 DISP
+1910 DISP "You can go... ";
+1920 FOR I=1 TO 6
+1930 IF P(I)#0 THEN DISP D$[I*5-4,I*5];' ';
+1940 NEXT I @ DISP @ IF M$[1,1]#"X" THEN F=1
+1950 GOTO 100
+1960 IF C5=3 AND N=9 AND D1=0 THEN DISP "The door swings open." ELSE 1980
+1970 PRINT # 1,41 ; "an open door" @ D1=1 @ GOTO 100
+1980 DISP "O.K." @ DISP N$ @ GOTO 100
+1990 IF N#26 THEN DISP "I don't understand." @ GOTO 100
+2000 IF B(N,0)#-1 THEN DISP "You don't have it." @ GOTO 100
+2010 IF C5=12 AND V=0 THEN 2020 ELSE 2050
+2020 DISP "The vial hits the dragon ..." @ DISP "breaks into a thousand pieces..."
+2030 DISP "completely disintegrates him." @ PRINT # 1,71 ; "a pile of bones"
+2040 F=0 @ M1$[M5*9-8,M5*9]="X" @ B(26,0)=0 @ N5$[271,279]="bones" @ GOTO 100
+2050 DISP "The vial shatters and ..." @ DISP "liquid spills across the floor."
+2060 B(26,0)=0 @ GOTO 100
+2070 IF N=37 AND B(N,0)=-1 THEN DISP "It says 'DROWCIGAM' on it." @ GOTO 100
+2080 IF N=37 THEN DISP "You don't have it." @ GOTO 100
+2090 DISP "I don't understand." @ GOTO 100
+2100 S=0
+2110 FOR I=1 TO 37
+2120 IF B(I,0)=1 THEN S=S+B(I,1)
+2130 NEXT I
+2140 DISP "Out of a possible 350 points..." @ DISP "You had ";S
+2150 DELAY 1 @ ASSIGN # 1 TO *
+2160 DISP TAB(9);"END OF GAME" @ DISP @ STOP
+2170 DISP TAB(11);'ADVENTURE'
+2180 ASSIGN # 1 TO *
+2190 ASSIGN # 1 TO "ADVFILE"
+2200 DISP '      Waking up monsters !!!'
+2210 RESTORE # 1
+2220 RESTORE 2240
+2230 C5=24
+2240 DATA North,East,South,West,Up,Down
+2250 FOR I=1 TO 6 @ READ D$[I*5-4,I*5] @ NEXT I
+2260 M1$="GOBLIN   KOBOLD   DRAGON   GHOST    ARMOR    "
+2270 M1$=M1$&"THIEF    VAMPIRE  WEREWOLF OGRE     "
+2280 M1$=M1$&"LIZARDMANSPIDER   ZOMBIE   "
+2290 A1$="you rush at the "
+2300 A2$="rushes at you"
+2310 DATA DOOR,SWORD,DIAMONDS,POTION,VAMPIRE,GEMS,CHEST,OGRE,DROWCIGAM,GATE,LIZARDMAN,COINS
+2320 DATA WEREWOLF,GOLD,GOBLIN,PAINTING,CLOCK,TIME,OPAL,GHOST,IDOL,LIQUID,SPIDER,SAPPHIRE
+2330 DATA KEY,VIAL,THIEF,CHESS SET
+2340 DATA FORMATION,ARMOR,DRAGON,SKULL,STATUE,KOBOLD,ZOMBIE,CROWN,PAPER,STAIRWAY
+2350 FOR I=1 TO 38 @ READ N5$[I*9-8,I*9] @ NEXT I
+2360 DATA 3,0,1,0,0,30,4,0,23,0,0,20,18,0,31,0,0,0,14,0,33,0
+2370 DATA 19,20,26,0,36,20,5,0,26,20,28,0,0,0,0,30,16,0,16,30,0,0
+2380 DATA 36,0,4,30,0,0,29,0,20,0,6,20,0,0
+2390 DATA 17,0,12,0,38,30,23,20,9,0,38,0,12,80,25,0,27,0,24,0
+2400 FOR I=1 TO 39 @ READ B(I,0),B(I,1) @ NEXT I
+2410 GOTO 1830
+2420 IF L=0 THEN Q$='X' @ GOTO 2440
+2430 READ # 1,L+40 ; O$
+2440 RESTORE # 1
+2450 FOR I=1 TO C5 @ READ # 1 ; P$[1,32],P(1),P(2),P(3),P(4),P(5),P(6) @ NEXT I
+2460 M5=0
+2470 IF C5=5 THEN M5=1
+2480 IF C5=9 THEN M5=2
+2490 IF C5=12 THEN M5=3
+2500 IF C5=16 THEN M5=4
+2510 IF C5=17 THEN M5=5
+2520 IF C5=20 THEN M5=6
+2530 IF C5=23 THEN M5=7
+2540 IF C5=26 THEN M5=8
+2550 IF C5=31 THEN M5=9
+2560 IF C5=33 THEN M5=10
+2570 IF C5=36 THEN M5=11
+2580 IF C5=38 THEN M5=12
+2590 IF M5=0 THEN M$[1,1]="X" @ GOTO 2610
+2600 M$[1,9]=M1$[M5*9-8,M5*9]
+2610 RETURN
+2620 DATA N,E,S,W,U,D,GO,ATTACK,SCORE,SIP,DRINK,TASTE,INVENTORY,GET,TAKE,OPEN,DROP,SET
+2630 DATA EXAMINE,SEARCH,LOOK,SAY,THROW,READ

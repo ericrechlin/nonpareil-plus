@@ -1,0 +1,58 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Games I, Echo, user instructions (book page 25; PDF page 31); the book prints no sample play
+# The book has no worked example: this follows the user instructions, steps 1-5, through an easy,
+# a medium and a hard game. The prompts, banners and messages are checked; the bells (CHR$(7)) are not.
+# Deterministic, whatever the notes: the banner, the difficulty prompt (its E, M and H are CHR$(197),
+# CHR$(205), CHR$(200): matched after them), "You will be using n notes...", "Get ready ...",
+# "Now it's your turn ...".
+# Not deterministic on an HP-75: the notes (RND after RANDOMIZE, line 130) and so which key is right,
+# and the praise after a correct round (VERY GOOD!/EXCELLENT!/WELL DONE!!/GOOD JOB!!!, by RND, line
+# 740; not checked). On the test's freshly cold-started HP-75, whose clock is always set the same,
+# the notes come out the same on every run; the keys below rely on that: the first round's note is 2,
+# the second's 4 2, then 3 2, then medium 1, then hard 5. Pressing 2 and 4 are correct; each other
+# key is a wrong note, which gives OOPS.
+show: ECHO
+show: ard game?
+type: E
+show: You will be using 4 notes...
+show: Get ready ...
+show: Now it's your turn ...
+key: 50
+show: Get ready ...
+show: Now it's your turn ...
+key: 52
+key: 49
+show: O O P S  !!!
+show: Try another?
+type: Y
+show: Get ready ...
+show: Now it's your turn ...
+key: 49
+show: O O P S  !!!
+show: Try another?
+type: N
+show: Start a new game?
+type: Y
+show: ard game?
+type: M
+show: You will be using 6 notes...
+show: Get ready ...
+show: Now it's your turn ...
+key: 54
+show: O O P S  !!!
+show: Try another?
+type: N
+show: Start a new game?
+type: Y
+show: ard game?
+type: H
+show: You will be using 8 notes...
+show: Get ready ...
+show: Now it's your turn ...
+key: 56
+show: O O P S  !!!
+show: Try another?
+type: N
+show: Start a new game?
+type: N
+show: END OF GAME

@@ -1,0 +1,97 @@
+model: 75c
+title: 2-Factor Analysis of Variance
+name: AOV2F
+source: HP-75 Users' Library Solutions: Test Statistics, program 8, by George and Richard Rankin (listing book pages 63-65; PDF pages 69-71)
+10 ! ANOVA2F - 2-factor
+20 ! Analysis of variance
+30 ! (equal or unequal cell size)
+40 ! Unweighted (NON least-squares) method
+50 ! REV 11/01/82
+60 !
+70 DISP "2-Factor  Analysis of Variance" @ WAIT 1
+80 DIM A(20),B(20),X$[50],X(50),A$[20]
+90 !
+100 ! Precision
+110 !
+120 DEF FNI(X) = INT(X*10^5+.5)/10^5
+130 !
+140 ! Correction
+150 !
+160 DEF FNE
+170 IF N0<1 THEN BEEP 880 @ DISP "Must Have data to delete" @ GOTO 200
+180 DISP I;",";J;",";N0;"Deleted =";X(N0) @ WAIT 1
+190 X1=X1-X(N0) @ X2=X2-X(N0)^2 @ N0=N0-1 @ N1=N1-1
+200 FNE=0 @ END DEF
+210 !
+220 ! Delay
+230 !
+240 DEF FND
+250 X$=KEY$ @ IF X$<>CHR$(13) AND X$<>CHR$(8) THEN 250
+260 FND=X$=CHR$(8) @ END DEF
+270 !
+280 ! Initialize
+290 !
+300 INPUT "How many rows (p) ?";P
+310 INPUT "How many columns (q) ?";Q
+320 INPUT "Print the means (Y/N) ?"; X$ @ P1=POS(UPRC$(X$),"Y")
+330 FOR X=1 TO P @ A(X)=0 @ NEXT X
+340 FOR Y=1 TO Q @ B(Y)=0 @ NEXT Y
+350 N1,G1,S4,E5,A2,B2,M1,N1,H1=0
+360 DISP CHR$(195);" to correct, ";CHR$(197);" to end cell." @ WAIT 1
+370 !
+380 ! Error trapping
+390 !
+400 ON ERROR BEEP 880 @ DISP "Please enter [E],[C],or numeric" @ WAIT 1 @ GOTO 460
+410 !
+420 ! Input routine
+430 !
+440 FOR I=1 TO P @ FOR J=1 TO Q
+450 N0=0 @ X1=0 @ X2=0
+460 DISP "Row";I;"Clm.";J;"Item";N0+1;
+470 X$="" @ INPUT X$
+480 IF POS(UPRC$(X$),"C") THEN U=FNE @ GOTO 460
+490 IF POS(UPRC$(X$),"E") THEN 550
+500 X=VAL(X$) @ X1=X1+X @ X2=X2+X^2 @ N0=N0+1 @ X(N0)=X @ N1=N1+1
+510 GOTO 460
+520 !
+530 ! End cell
+540 !
+550 IF N0<2 THEN BEEP 880 @ DISP "Must have >1 datum per cell." @ WAIT 1 @ GOTO 460
+560 M=X1/N0 @ S4=S4+X2-X1^2/N0
+570 H1=H1+1/N0 @ A(I)=A(I)+M @ B(J)=B(J)+M
+580 E5=E5+M^2 @ G1=G1+M @ S0=SQR((X2-X1^2/N0)/N0)
+590 IF P1=0 THEN BEEP 440 @ GOTO 620
+600 DISP "[";I;",";J;"] Mean =";FNI(M);"N=";N0 @ U=FND @ IF U THEN 600
+610 DISP "[";I;",";J;"] Std.=";FNI(S0) @ U=FND @ IF U THEN 600
+620 NEXT J @ NEXT I
+630 H1=P*Q/H1
+640 FOR I=1 TO P @ A2=A2+A(I)^2 @ NEXT I
+650 FOR J=1 TO Q @ B2=B2+B(J)^2 @ NEXT J
+660 !
+670 ! Sub-equations
+680 !
+690 E1=G1^2/(P*Q)
+700 E3=A2/Q @ E4=B2/P
+710 !
+720 ! Compute SS,MS,df,F
+730 !
+740 D1=P-1 @ S1=H1*(E3-E1) @ M1=S1/D1
+750 D2=Q-1 @ S2=H1*(E4-E1) @ M2=S2/D2
+760 D3=(Q-1)*(P-1) @ S3=H1*(E5-E3-E4+E1) @ M3=S3/D3
+770 D4=N1-P*Q @ M4=S4/D4
+780 F1=M1/M4 @ F2=M2/M4 @ F3=M3/M4
+790 !
+800 ! Display the results
+810 !
+820 DISP "A  SS=";FNI(S1);"df=";D1 @ U=FND @ IF U THEN 820
+830 DISP "A  MS=";FNI(M1);"F=";FNI(F1) @ U=FND @ IF U THEN 820
+840 DISP "B  SS=";FNI(S2);"  df=";D2 @ U=FND @ IF U THEN 830
+850 DISP "B  MS=";FNI(M2);"  F=";FNI(F2) @ U=FND @ IF U THEN 840
+860 DISP "AB SS=";FNI(S3);"  df=";D3 @ U=FND @ IF U THEN 850
+870 DISP "AB MS=";FNI(M3);"  F=";FNI(F3) @ U=FND @ IF U THEN 860
+880 DISP "Within SS=";FNI(S4);"df=";D4 @ U=FND @ IF U THEN 870
+890 DISP "Within MS=";FNI(M4) @ U=FND @ IF U THEN 880
+900 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);"nd";
+910 INPUT A$ @ A$=UPRC$(A$&" ")
+920 ON POS("RVE",A$[1,1])+1 GOTO 900,300,820,930
+930 STOP

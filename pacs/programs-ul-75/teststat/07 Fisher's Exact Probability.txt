@@ -1,0 +1,61 @@
+model: 75c
+title: Fisher's Exact Probability
+name: FISHER
+source: HP-75 Users' Library Solutions: Test Statistics, program 7, by George and Richard Rankin (listing book pages 54-55; PDF pages 60-61)
+10 ! FISHER - Fisher's exact
+20 ! test for a 2*2 contingency
+30 ! table
+40 ! REV 11/01/82
+50 !
+60 DISP "  Fisher Exact Probability Test"
+70 DIM P(50),K$[20]
+80 !
+90 ! Delay routine
+100 !
+110 DEF FND
+120 K$=KEY$ @ IF K$<>CHR$(13) AND K$<>CHR$(8) THEN 120
+130 FND=K$=CHR$(8) @ END DEF
+140 !
+150 ! Calculate factorial
+160 !
+170 DEF FNF(N)
+180 F=1
+190 FOR X=2 TO N
+200 F=F*X
+210 NEXT X
+220 FNF=F
+230 END DEF
+240 !
+250 ! Limit output precision
+260 !
+270 DEF FNI(X) = INT(X*100000+.5)/100000
+280 INPUT "Enter Group I- (A) ?";A
+290 INPUT "Enter Group I+ (B) ?";B
+300 INPUT "Enter Group II- (C) ?";C
+310 INPUT "Enter group II+ (D) ?";D
+320 IF (A<B)+(A<C)+(A<D)=3 THEN 340
+330 BEEP 880 @ DISP "A must be the smallest freq." @ WAIT 1 @ GOTO 140
+340 N=A+B+C+D
+350 !
+360 ! Calculate prob.
+370 !
+380 FOR I=0 TO A
+390 P(I)=FNF(A+B)*FNF(C+D)*FNF(A+C)*FNF(B+D)
+400 P(I)=P(I)/(FNF(N)*FNF(A-I)*FNF(B+I)*FNF(C+1)*FNF(D-I))
+410 NEXT I
+420 !
+430 ! Printout
+440 !
+450 DISP "Exact probability =";FNI(P(0)) @ U=FND @ IF U THEN 450
+460 X=0
+470 X=X+1 @ IF X>A THEN 540
+480 DISP "Prob.(";X;") =";FNI(P(X)) @ U=FND
+490 IF U THEN X=X-(X>1) @ GOTO 480
+500 GOTO 470
+510 !
+520 ! Review routine
+530 !
+540 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);"nd ";
+550 INPUT K$ @ K$=UPRC$(K$&" ")
+560 ON POS("RVE",K$[1,1])+1 GOTO 540,280,450,570
+570 STOP

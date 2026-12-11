@@ -1,0 +1,99 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Test Statistics, Kruskal-Wallis Statistic, sample problem (book pages 32-34; PDF pages 38-40)
+# Four treatments (data from Conover, p. 258); the wrong entry 9333 is deleted with C and re-entered as 93.
+# Treatment 4, subject 1 is entered as 78, as in the problem's data table (the solution table types 93).
+show: Kruskal-Wallis Statistic
+show: How many Treatments ?
+type: 4
+show: to correct
+show: Treat. 1 Subject 1 ?
+type: 83
+show: Treat. 1 Subject 2 ?
+type: 91
+show: Treat. 1 Subject 3 ?
+type: 94
+show: Treat. 1 Subject 4 ?
+type: 89
+show: Treat. 1 Subject 5 ?
+type: 89
+show: Treat. 1 Subject 6 ?
+type: 96
+show: Treat. 1 Subject 7 ?
+type: 91
+show: Treat. 1 Subject 8 ?
+type: 92
+show: Treat. 1 Subject 9 ?
+type: 90
+show: Treat. 1 Subject 10 ?
+type: E
+show: Treat. 2 Subject 1 ?
+type: 91
+show: Treat. 2 Subject 2 ?
+type: 90
+show: Treat. 2 Subject 3 ?
+type: 81
+show: Treat. 2 Subject 4 ?
+type: 83
+show: Treat. 2 Subject 5 ?
+type: 84
+show: Treat. 2 Subject 6 ?
+type: 83
+show: Treat. 2 Subject 7 ?
+type: 88
+show: Treat. 2 Subject 8 ?
+type: 91
+show: Treat. 2 Subject 9 ?
+type: 89
+show: Treat. 2 Subject 10 ?
+type: 84
+show: Treat. 2 Subject 11 ?
+type: E
+show: Treat. 3 Subject 1 ?
+type: 101
+show: Treat. 3 Subject 2 ?
+type: 100
+show: Treat. 3 Subject 3 ?
+type: 91
+show: Treat. 3 Subject 4 ?
+type: 9333
+show: Treat. 3 Subject 5 ?
+type: C
+show: ( 3 , 4 ) DELETED = 9333
+show: Treat. 3 Subject 4 ?
+type: 93
+show: Treat. 3 Subject 5 ?
+type: 96
+show: Treat. 3 Subject 6 ?
+type: 95
+show: Treat. 3 Subject 7 ?
+type: 94
+show: Treat. 3 Subject 8 ?
+type: E
+show: Treat. 4 Subject 1 ?
+type: 78
+show: Treat. 4 Subject 2 ?
+type: 82
+show: Treat. 4 Subject 3 ?
+type: 81
+show: Treat. 4 Subject 4 ?
+type: 77
+show: Treat. 4 Subject 5 ?
+type: 79
+show: Treat. 4 Subject 6 ?
+type: 81
+show: Treat. 4 Subject 7 ?
+type: 80
+show: Treat. 4 Subject 8 ?
+type: 81
+show: Treat. 4 Subject 9 ?
+type: E
+show: View the ranks?
+type: N
+show: H = 25.46437
+type:
+show: df= 3
+type:
+show: Total n= 34
+type:
+show: iew again, or
+type: E

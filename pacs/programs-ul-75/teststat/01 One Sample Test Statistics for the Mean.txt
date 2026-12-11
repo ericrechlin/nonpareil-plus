@@ -1,0 +1,65 @@
+model: 75c
+title: One Sample Test Statistics for the Mean
+name: ONESAM
+source: HP-75 Users' Library Solutions: Test Statistics, program 1, by George and Richard Rankin (listing book pages 5-6; PDF pages 11-12)
+10 ! ONESAM - One sample
+20 ! Test statistics for
+30 ! the mean
+40 ! REV 11/01/82
+50 !
+60 DELAY .5
+70 DISP "One Sample Test for the Mean"
+80 DIM A(300),K$[100]
+90 DEF FNI(X) = INT(X*10000+.5)/10000
+100 !
+110 ! Delay routine
+120 !
+130 DEF FND
+140 K$=KEY$ @ IF K$<>CHR$(8) AND K$<>CHR$(13) THEN 140
+150 FND=K$=CHR$(8) @ END DEF
+160 !
+170 ! Error correction
+180 !
+190 DEF FNE
+200 IF N<1 THEN DISP "Must have data to delete" @ BEEP 440 @ GOTO 230
+210 DISP "Datum";N;"deleted =";A(N)
+220 S2=S2-A(N)^2 @ S1=S1-A(N) @ N=N-1
+230 FNE=0 @ END DEF
+240 !
+250 ! Initialize
+260 !
+270 N,S1,S2=0
+280 DISP CHR$(197);" to end input, ";CHR$(195);" to correct" @ WAIT 1
+290 !
+300 ! Input loop
+310 !
+320 DISP "Enter datum";N+1; @ INPUT K$
+330 IF UPRC$(K$)="E" AND N>1 THEN 410
+340 IF UPRC$(K$)="E" THEN BEEP 220 @ DISP "Must have more than 1 datum" @ WAIT 1 @ GOTO 320
+350 IF UPRC$(K$)="C" THEN U=FNE @ GOTO 320
+360 ON ERROR BEEP 220 @ DISP 'Enter numeric, ["E"], or ["C"]' @ WAIT 1 @ GOTO 320
+370 A(N+1)=VAL(K$) @ N=N+1 @ S1=S1+A(N) @ S2=S2+A(N)^2 @ GOTO 320
+380 !
+390 ! Enter sigma, mu0
+400 !
+410 ON ERROR BEEP 220 @ DISP "Please enter numeric data" @ GOTO 420
+420 DISP "Enter ";CHR$(12);"o"; @ INPUT U0
+430 DISP "Enter ";CHR$(9); @ INPUT S
+440 !
+450 ! Computation
+460 !
+470 OFF ERROR
+480 M=S1/N @ S3=SQR((S2-S1^2/N)/N*(N/(N-1)))
+490 Z=SQR(N)*(M-U0)/S
+500 T=SQR(N)*(M-U0)/S3
+510 PRINT "z=";FNI(Z) @ U=FND @ IF U THEN 510
+520 PRINT "T=";FNI(T) @ U=FND @ IF U THEN 510
+530 PRINT "Mean =";FNI(M) @ U=FND @ IF U THEN 520
+540 PRINT "St.dev. =";FNI(S3) @ U=FND @ IF U THEN 530
+550 !
+560 ! Review routine
+570 !
+580 DISP CHR$(210);"un, ";CHR$(214);"iew, ";CHR$(197);"nd, or ";CHR$(195);"ontinue ";
+590 INPUT K$ @ K$=UPRC$(K$&" ")
+600 ON POS("RVEC",K$[1,1])+1 GOTO 580,270,510,610,410
+610 STOP

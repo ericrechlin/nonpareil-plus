@@ -1,0 +1,228 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Games I, Rocket Lander, user instructions (book pages 17-18; PDF pages 23-24); the book prints no sample play
+# The book has no worked example: this follows the user instructions, steps 1-9, and checks the
+# displays they print (the labels and messages; the book gives no numbers). Every burn is typed, so
+# each game is fixed: planet 1 (Mercury) always starts at height 875, velocity -75, fuel 240.
+# The burns were chosen to reach each ending the instructions list: qualified astronaut, still in
+# one piece, new crater, out of fuel; zero burns end with 'Next of kin will be notified.'
+show: ROCKET LANDER
+show: Choose planet (1-9):
+type: 1
+show: MERCURY
+show: Initial height:
+show: Initial velocity:
+show: Total fuel:
+show: Maximum burn:
+show: Cancel gravity by:
+show: Time Height Velocity Fuel Burn
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 24
+show: :
+type: 45
+show: :
+type: 45
+show: :
+type: 45
+show: :
+type: 34
+show: :
+type: 6
+show: Time:
+show: Impact velocity:
+show: Fuel remaining:
+show: You are a qualified astronaut.
+show: Try same conditions again?
+type: Y
+show: Initial height:
+show: Initial velocity:
+show: Total fuel:
+show: Maximum burn:
+show: Cancel gravity by:
+show: Time Height Velocity Fuel Burn
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 24
+show: :
+type: 45
+show: :
+type: 45
+show: :
+type: 45
+show: :
+type: 33
+show: Time:
+show: Impact velocity:
+show: Fuel remaining:
+show: Well, you're still in one piece!
+show: Try same conditions again?
+type: Y
+show: Initial height:
+show: Initial velocity:
+show: Total fuel:
+show: Maximum burn:
+show: Cancel gravity by:
+show: Time Height Velocity Fuel Burn
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 23
+show: :
+type: 45
+show: :
+type: 45
+show: :
+type: 44
+show: :
+type: 44
+show: Time:
+show: Impact velocity:
+show: Fuel remaining:
+show: You made a new crater !!!
+show: Try same conditions again?
+type: Y
+show: Initial height:
+show: Initial velocity:
+show: Total fuel:
+show: Maximum burn:
+show: Cancel gravity by:
+show: Time Height Velocity Fuel Burn
+show: :
+type: 45
+show: :
+type: 45
+show: :
+type: 45
+show: :
+type: 45
+show: :
+type: 45
+show: :
+type: 15
+show: OUT OF FUEL !!!
+show: TIME  HEIGHT  VELOCITY
+show: Time:
+show: Impact velocity:
+show: Next of kin will be notified.
+show: Try same conditions again?
+type: N
+show: Try new conditions?
+type: N
+show: Try a different planet?
+type: Y
+show: Choose planet (1-9):
+type: 9
+show: JUPITER
+show: Initial height:
+show: Initial velocity:
+show: Total fuel:
+show: Maximum burn:
+show: Cancel gravity by:
+show: Time Height Velocity Fuel Burn
+# a burn over the maximum is refused
+show: :
+type: 999
+show: Maximum burn is:
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 0
+show: Time:
+show: Impact velocity:
+show: Fuel remaining:
+show: Next of kin will be notified.
+show: Try same conditions again?
+type: N
+show: Try new conditions?
+type: N
+show: Try a different planet?
+type: N
+show: END OF GAME
+# lines 1300-1330 still pause (DELAY) before STOP: three RTNs wait for the prompt, as a person would
+type:
+type:
+type:
+# New conditions (step 8) draw the height and velocity with RND: only the labels are checked, up
+# to the first burn prompt, since the number of seconds to impact depends on them.
+# (LANDER has no RANDOMIZE; on the test's freshly cold-started HP-75 RND repeats, giving 760, 0 and
+# 200 every run, but those numbers are not checked.)
+type: RUN
+show: ROCKET LANDER
+show: Choose planet (1-9):
+type: 1
+show: MERCURY
+show: Initial height:
+show: Initial velocity:
+show: Total fuel:
+show: Maximum burn:
+show: Cancel gravity by:
+show: Time Height Velocity Fuel Burn
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 0
+show: :
+type: 0
+show: Time:
+show: Impact velocity:
+show: Fuel remaining:
+show: Next of kin will be notified.
+show: Try same conditions again?
+type: N
+show: Try new conditions?
+type: Y
+show: Initial height:
+show: Initial velocity:
+show: Total fuel:
+show: Maximum burn:
+show: Cancel gravity by:
+show: Time Height Velocity Fuel Burn
+show: :

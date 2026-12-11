@@ -1,0 +1,51 @@
+model: 75c
+title: Bartlett's Chi-Square Statistic
+name: BARTLETT
+source: HP-75 Users' Library Solutions: Test Statistics, program 9, by George and Richard Rankin (listing book pages 70-71; PDF pages 76-77)
+10 ! BARTLETT - Bartlett's Chi-
+20 ! square statistic (test for
+30 ! homogeneity of variance)
+40 !
+50 ! REV 11/01/82
+60 DISP "Bartlett's Chi-square Statistic" @ WAIT 1
+70 DIM S2(50),F(50),A$[10],B$[10]
+80 !
+90 ! Correction routine
+100 !
+110 DEF FNE
+120 IF K<1 THEN BEEP 440 @ DISP "Must have data to delete" @ GOTO 150
+130 DISP "Sample";K;"deleted =";S2(K);",";F(K)
+140 S2=S2-S2(K)*F(K) @ F=F-F(K) @ S3=S3-F(K)*LOG10(S2(K)) @ S4=S4-1/F(K) @ K=K-1
+150 FNE=0 @ END DEF
+160 !
+170 ! Delay routine
+180 !
+190 DEF FND
+200 K$=KEY$ @ IF K$<>CHR$(8) AND K$<>CHR$(13) THEN 200
+210 FND=K$=CHR$(8) @ END DEF
+220 DEF FNI(X) = INT(X*10^5+.5)/10^5
+230 S2,S3,S4,F,K=0 @ A1=-INF @ M1=INF
+240 DISP "E,E to end, C,C to correct" @ WAIT 1
+250 ON ERROR BEEP 220 @ DISP "Enter [E][RTN],[C][RTN] or S2,F" @ WAIT 1 @ GOTO 260
+260 DISP "Sample";K+1;"enter var., df";
+270 INPUT A$,B$
+280 IF POS(UPRC$(A$[1,1]),"E") THEN 360
+290 IF POS(UPRC$(A$[1,1]),"C") THEN U=FNE @ GOTO 260
+300 S2(K+1)=VAL(A$) @ F(K+1)=VAL(B$)
+310 S3=S3+VAL(B$)*LOG10(VAL(A$)) @ S4=S4+1/VAL(B$)
+320 F=F+VAL(B$) @ S2=S2+VAL(A$)*VAL(B$) @ K=K+1 @ GOTO 250
+330 !
+340 ! End of data
+350 !
+360 S2=S2/F @ C0=(F*LOG10(S2)-S3)*2.3026/(1+1/(3*(K-1))*(S4-1/F))
+370 FOR I=1 TO K @ IF S2(I)>A1 THEN A1=S2(I)
+380 IF S2(I)<M1 THEN M1=S2(I)
+390 NEXT I
+400 M0=A1/M1 @ D=K-1
+410 PRINT "Chi-square =";FNI(C0) @ U=FND @ IF U THEN 410
+420 PRINT "Fmax =";FNI(M0) @ U=FND @ IF U THEN 410
+430 PRINT "df=";D @ U=FND @ IF U THEN 420
+440 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);"nd ";
+450 INPUT "?"; A$ @ A$=UPRC$(A$&" ")
+460 ON POS("RVE",A$[1,1])+1 GOTO 440,230,410,470
+470 STOP

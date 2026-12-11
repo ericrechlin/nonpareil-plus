@@ -1,0 +1,43 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Games I, Blackjack, user instructions steps 1-14 (book pages 31-33; PDF pages 37-39); the book prints no sample game
+# The book gives only the instructions (no sample game). The first game below does not depend
+# on the cards: one player, two bets the rules refuse ($15 is not a multiple of $10, $250 is
+# over $200: the bet is asked again), then a bet of 0 leaves the game with the $200 every
+# player starts with (step 2), and Y plays again (step 14).
+show: BLACKJACK
+show: Number of players?
+type: 1
+show: SHUFFLING ... Please wait.
+show: Place your bets !!!
+show: $
+type: 15
+show: $
+type: 250
+show: $
+type: 0
+show: Total $ 200
+show: Would you like to play again?
+type: Y
+# The second game plays one hand. The cards come from RND after RANDOMIZE: on this harness's
+# freshly started HP-75 (same clock every time) they repeat, run after run (dealer shows T,
+# the player holds 3 6, the hit is a 9; the dealer stands on T 9 = 19). These displays check
+# the emulated HP-75's own deal, not the book; on a real HP-75 the cards differ.
+show: Number of players?
+type: 1
+show: SHUFFLING ... Please wait.
+show: Place your bets !!!
+show: $
+type: 20
+show: 3 6 :
+type: H
+show: 3 6 9 :
+type: S
+show: T 9   = 19
+show: Player # 1 LOSES $ 20    $ 180
+show: Place your bets !!!
+show: $
+type: 0
+show: Total $ 180
+show: Would you like to play again?
+type: N
+show: END OF GAME

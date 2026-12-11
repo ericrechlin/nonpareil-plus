@@ -1,0 +1,105 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Test Statistics, 2-Factor Analysis of Variance, sample problem (book pages 58-60; PDF pages 64-66)
+# RPN vs standard calculators (rows) under three conditions (columns), cell means shown;
+# the wrong entry 95 in cell (2,3) is deleted with C and re-entered as 5.
+show: 2-Factor  Analysis of Variance
+show: How many rows (p) ?
+type: 2
+show: How many columns (q) ?
+type: 3
+show: Print the means (Y/N) ?
+type: Y
+show: to end cell.
+show: Row 1 Clm. 1 Item 1 ?
+type: 3
+show: Row 1 Clm. 1 Item 2 ?
+type: 3
+show: Row 1 Clm. 1 Item 3 ?
+type: 2
+show: Row 1 Clm. 1 Item 4 ?
+type: E
+show: [ 1 , 1 ] Mean = 2.66667 N= 3
+type:
+show: [ 1 , 1 ] Std.= .4714
+type:
+show: Row 1 Clm. 2 Item 1 ?
+type: 2
+show: Row 1 Clm. 2 Item 2 ?
+type: 2
+show: Row 1 Clm. 2 Item 3 ?
+type: 1
+show: Row 1 Clm. 2 Item 4 ?
+type: E
+show: [ 1 , 2 ] Mean = 1.66667 N= 3
+type:
+show: [ 1 , 2 ] Std.= .4714
+type:
+show: Row 1 Clm. 3 Item 1 ?
+type: 3
+show: Row 1 Clm. 3 Item 2 ?
+type: 1
+show: Row 1 Clm. 3 Item 3 ?
+type: 2
+show: Row 1 Clm. 3 Item 4 ?
+type: E
+show: [ 1 , 3 ] Mean = 2 N= 3
+type:
+show: [ 1 , 3 ] Std.= .8165
+type:
+show: Row 2 Clm. 1 Item 1 ?
+type: 9
+show: Row 2 Clm. 1 Item 2 ?
+type: 6
+show: Row 2 Clm. 1 Item 3 ?
+type: 7
+show: Row 2 Clm. 1 Item 4 ?
+type: E
+show: [ 2 , 1 ] Mean = 7.33333 N= 3
+type:
+show: [ 2 , 1 ] Std.= 1.24722
+type:
+show: Row 2 Clm. 2 Item 1 ?
+type: 8
+show: Row 2 Clm. 2 Item 2 ?
+type: 6
+show: Row 2 Clm. 2 Item 3 ?
+type: 6
+show: Row 2 Clm. 2 Item 4 ?
+type: E
+show: [ 2 , 2 ] Mean = 6.66667 N= 3
+type:
+show: [ 2 , 2 ] Std.= .94281
+type:
+show: Row 2 Clm. 3 Item 1 ?
+type: 9
+show: Row 2 Clm. 3 Item 2 ?
+type: 95
+show: Row 2 Clm. 3 Item 3 ?
+type: C
+show: 2 , 3 , 2 Deleted = 95
+show: Row 2 Clm. 3 Item 2 ?
+type: 5
+show: Row 2 Clm. 3 Item 3 ?
+type: E
+show: [ 2 , 3 ] Mean = 7 N= 2
+type:
+show: [ 2 , 3 ] Std.= 2
+type:
+show: A  SS= 99.28205 df= 1
+type:
+show: A  MS= 99.28205 F= 58.50549
+type:
+show: B  SS= 1.94872   df= 2
+type:
+show: B  MS= .97436   F= .57418
+type:
+show: AB SS= .10256   df= 2
+type:
+show: AB MS= .05128   F= .03022
+type:
+show: Within SS= 18.66667 df= 11
+type:
+show: Within MS= 1.69697
+type:
+show: iew again, or
+type: E

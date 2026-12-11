@@ -1,0 +1,28 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Test Statistics, Differences Among Proportions, sample problem (book page 73; PDF page 79)
+# Four conditions entered as failures, successes; the wrong entry 19,19 is deleted with C,C and re-entered as 9,90.
+show: Differences among proportions
+show: to correct
+show: Sample 1  enter C1,C2 ?
+type: 8,42
+show: Sample 2  enter C1,C2 ?
+type: 12,18
+show: Sample 3  enter C1,C2 ?
+type: 50,170
+show: Sample 4  enter C1,C2 ?
+type: 19,19
+show: Sample 5  enter C1,C2 ?
+type: C,C
+show: Sample 4 deleted = 19 , 19
+show: Sample 4  enter C1,C2 ?
+type: 9,90
+show: Sample 5  enter C1,C2 ?
+type: E,E
+show: Chi-square = 16.50082
+type:
+show: df= 3
+type:
+show: Theta= .19799
+type:
+show: iew again, or
+type: E

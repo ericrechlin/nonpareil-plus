@@ -1,0 +1,26 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Test Statistics, Fisher's Exact Probability, sample problem (book page 51; PDF page 57)
+# The table arranged with A the smallest frequency: A=5, B=8, C=10, D=7.
+show: Fisher Exact Probability Test
+show: Enter Group I- (A) ?
+type: 5
+show: Enter Group I+ (B) ?
+type: 8
+show: Enter Group II- (C) ?
+type: 10
+show: Enter group II+ (D) ?
+type: 7
+show: Exact probability = .01467
+type:
+show: Prob.( 1 ) = .05705
+type:
+show: Prob.( 2 ) = .13691
+type:
+show: Prob.( 3 ) = .1867
+type:
+show: Prob.( 4 ) = .12446
+type:
+show: Prob.( 5 ) = .02872
+type:
+show: iew again, or
+type: E

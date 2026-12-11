@@ -1,0 +1,68 @@
+model: 75c
+title: Data Transformations
+name: TRANS
+source: HP-75 Users' Library Solutions: Test Statistics, program 11, by George and Richard Rankin (listing book pages 83-84; PDF pages 89-90)
+10 ! TRANS - Data transformation
+20 ! Log base e, square root,
+30 ! standard score, & t score
+40 !
+50 ! REV 11/01/82
+60 !
+70 DISP "         Transformations" @ WAIT 1
+80 DIM A(500),A$[60]
+90 INTEGER T
+100 DEF FNI(X) = INT(X*10^5+.5)/10^5
+110 DEF FNE
+120 IF N<1 THEN BEEP 220 @ DISP "Must have data to delete" @ WAIT 1 @ GOTO 150
+130 DISP "Item";N;"deleted =";A(N)
+140 S1=S1-A(N) @ S2=S2-A(N)^2 @ N=N-1
+150 FNE=0 @ END DEF
+160 !
+170 ! Delay function
+180 !
+190 DEF FND
+200 K$=KEY$ @ IF K$<>CHR$(13) AND K$<>CHR$(8) THEN 200
+210 FND=K$=CHR$(8) @ END DEF
+220 N,S1,S2=0
+230 DISP CHR$(197);" to end input, ";CHR$(195);" to correct" @ WAIT 1
+240 ON ERROR BEEP 220 @ DISP "Enter [E][RTN],[C][RTN],or data" @ WAIT 1 @ GOTO 250
+250 DISP "Item";N+1;" Score"; @ INPUT A$
+260 IF POS(UPRC$(A$),"E") THEN 330
+270 IF POS(UPRC$(A$),"C") THEN U=FNE @ GOTO 250
+280 S1=S1+VAL(A$) @ S2=S2+VAL(A$)^2 @ N=N+1
+290 A(N)=VAL(A$) @ GOTO 250
+300 !
+310 ! End data input
+320 !
+330 IF N<2 THEN BEEP 220 @ DISP "Must have more than 1 item" @ WAIT 1 @ GOTO 250
+340 M=S1/N @ S=SQR(S2/N-(S1/N)^2)
+350 PRINT "Mean= ";FNI(M);"SD.= ";FNI(S)
+360 U=FND @ IF U THEN 350
+370 DISP "Enter type of transformation:"
+380 DISP CHR$(204);"og, ";CHR$(211);CHR$(212);"andard, ";CHR$(211);CHR$(209);"r, or ";
+390 DISP CHR$(212); @ INPUT A$
+400 A$=UPRC$(A$&"  ") @ A$=A$[1,2]
+410 IF POS("L LOSQSTT ",A$)=0 THEN 370
+420 T=POS("L LOSQSTT ",A$) @ IF T>1 THEN T=T-1
+430 IF T>1 THEN T=T/2
+440 IF T=4 THEN DISP "Enter ";CHR$(12);",";CHR$(9); @ INPUT M0,S0
+450 A$="Log(e)     Square-rootStd.score  T-score    "
+460 PRINT A$[T*11-10,T*11];" transformation"
+470 U=FND
+480 OFF ERROR
+490 X=0
+500 X=X+1 @ IF X>N THEN 610
+510 IF T=1 THEN D=LOG(A(X))
+520 IF T=2 THEN D=SQR(A(X))
+530 IF T=3 OR T=4 THEN D=(A(X)-M)/S
+540 IF T=4 THEN D=D*S0+M0
+550 PRINT "Item";X;"Raw=";A(X);"Trn=";FNI(D)
+560 U=FND @ IF U THEN X=X-1*(X>1) @ GOTO 510
+570 GOTO 500
+580 !
+590 ! Review routine
+600 !
+610 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);"nd";
+620 INPUT A$ @ A$=UPRC$(A$&" ")
+630 ON POS("RVE",A$[1,1])+1 GOTO 610,220,350,640
+640 STOP
