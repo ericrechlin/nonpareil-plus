@@ -1,0 +1,143 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Statistics, Simple Linear Regression, sample problems 1 and 2 (book pages 55-58; PDF pages 61-64)
+type: RUN
+# Sample problem 1: raw data, one wrong entry (80,811) deleted with D,D and re-entered.
+show: Linear Regression Prediction
+show: Enter raw data (Y/N) ?
+type: Y
+show: # 1  Enter X , Y ?
+type: 70,88
+show: # 2  Enter X , Y ?
+type: 75,70
+show: # 3  Enter X , Y ?
+type: 80,90
+show: # 4  Enter X , Y ?
+type: 80,811
+show: # 5  Enter X , Y ?
+type: D,D
+show: Deleted: X= 80 Y= 811
+show: # 4  Enter X , Y ?
+type: 80,81
+show: # 5  Enter X , Y ?
+type: 97,91
+show: # 6  Enter X , Y ?
+type: 99,95
+show: # 7  Enter X , Y ?
+type: 101,93
+show: # 8  Enter X , Y ?
+type:
+show: X Mean= 86 s= 11.7352
+type:
+show: Y Mean= 86.8571 s= 8.0255
+type:
+show: Correlation xy = .6477
+type:
+show: F= 3.6134
+type:
+show: St. Error = 6.1146
+type:
+show: Byx (Slope) = .4429
+type:
+show: Ayx (Intercept) = 48.7638
+type:
+show: to exit
+show: Enter the known X ?
+type: 70
+show: X= 70 Pred. Y= 79.77
+type:
+show: Range Y[
+type:
+show: Enter the known X ?
+type: 75
+show: X= 75 Pred. Y= 81.9847
+type:
+show: Range Y[
+type:
+show: Enter the known X ?
+type: 80
+show: X= 80 Pred. Y= 84.1995
+type:
+show: Range Y[
+type:
+show: Enter the known X ?
+type: 97
+show: X= 97 Pred. Y= 91.7295
+type:
+show: Range Y[
+type:
+show: Enter the known X ?
+type: 99
+show: X= 99 Pred. Y= 92.6154
+type:
+show: Range Y[
+type:
+show: Enter the known X ?
+type: 101
+show: X= 101 Pred. Y= 93.5013
+type:
+show: Range Y[
+type:
+show: Enter the known X ?
+type: 25
+show: X= 25 Pred. Y= 59.8374
+type:
+show: Range Y[
+type:
+show: Enter the known X ?
+type: 50
+show: X= 50 Pred. Y= 70.9111
+type:
+show: Range Y[
+type:
+show: Enter the known X ?
+type: 76
+show: X= 76 Pred. Y= 82.4277
+type:
+show: Range Y[
+type:
+show: Enter the known X ?
+type: E
+# Sample problem 2: the statistics entered directly. The solution table enters the mean of Y
+# as 86.8571, but every result it prints that depends on that mean (both ranges, to the last
+# digit) is what the program gives for 86.85, so that is entered here. The table's
+# "Ayx (Intercept)=48.562", "X=27 Pred.Y=60.74" and "X=150 Pred.Y=155.1989" are misprints of
+# 48.7562, 60.7159 and 115.1989 (each range is the prediction -/+ the standard error 6.1146).
+type: RUN
+show: Linear Regression Prediction
+show: Enter raw data (Y/N) ?
+type: N
+show: Enter Correlation Coeff. ?
+type: .6477
+show: Enter the mean of X ?
+type: 86
+show: Enter the S.D. of X ?
+type: 11.7352
+show: Enter the mean of Y ?
+type: 86.85
+show: Enter the S.D. of Y ?
+type: 8.0255
+show: Enter the sample size (N) ?
+type: 7
+show: F= 3.6135
+type:
+show: St. Error = 6.1146
+type:
+show: Byx (Slope) = .443
+type:
+show: Ayx (Intercept) = 48.7562
+type:
+show: to exit
+show: Enter the known X ?
+type: 27
+show: X= 27 Pred. Y= 60.7159
+type:
+show: Range Y[54.6013 - 66.8305]
+type:
+show: Enter the known X ?
+type: 150
+show: X= 150 Pred. Y= 115.1989
+type:
+show: Range Y[109.0843 - 121.3134]
+type:
+show: Enter the known X ?
+type: E

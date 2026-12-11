@@ -1,0 +1,75 @@
+model: 75c
+title: t Test for 2 Unequal Sized Samples
+name: INDPT
+source: HP-75 Users' Library Solutions: Statistics, program 5, by George and Richard Rankin (listing book pages 34-35; PDF pages 40-41)
+10 ! INDPT - Independent
+20 ! Sample t-test
+30 ! REV 11/01/82
+40 !
+50 DISP "  Independent Sample t test" @ WAIT 1
+60 !
+70 ! Initialize
+80 !
+90 DIM K$[100],A(100)
+100 K$=""
+110 DEF FNI(X) = INT(X*1000+.5)/1000
+120 !
+130 ! Delay routine
+140 !
+150 DEF FND
+160 BEEP 440
+170 K$=KEY$ @ IF K$<>CHR$(13) AND K$<>CHR$(8) THEN 170
+180 FND=K$=CHR$(8)
+190 END DEF
+200 !
+210 ! Correction
+220 !
+230 DEF FNE
+240 IF N<1 THEN BEEP @ DISP "Must have data to delete" @ WAIT 1 @ GOTO 280
+250 IF Y=1 THEN X0=X0-1 @ X1=X1-A(N) @ X2=X2-A(N)^2 ELSE Y0=Y0-1 @ Y1=Y1-A(N) @ Y2=Y2-A(N)^2
+260 DISP "Point";N;"Deleted = ";A(N)
+270 N=N-1 @ D=D-1
+280 FNE=0 @ END DEF
+290 !
+300 ! Enter data
+310 !
+320 DISP "RTN = Finish treat.  D=delete" @ WAIT 1
+330 N,D,X0,X1,X2,Y0,Y1,Y2=0
+340 ON ERROR BEEP @ DISP "Invalid data - please retype" @ GOTO 360
+350 FOR Y=1 TO 2
+360 DISP "Trt.";Y;"Point";N+1; @ INPUT K$
+370 IF K$="" THEN 450
+380 IF POS("DdEe",UPRC$(K$[1,1])) THEN U=FNE @ GOTO 360
+390 N=N+1 @ D=D+1 @ A(N)=VAL(K$)
+400 IF Y=1 THEN X0=X0+1 @ X1=X1+A(N) @ X2=X2+A(N)^2 ELSE Y0=Y0+1 @ Y1=Y1+A(N) @ Y2=Y2+A(N)^2
+410 GOTO 360
+420 !
+430 ! End treatment
+440 !
+450 IF N<2 THEN DISP "Must have more than 1 point" @ BEEP @ WAIT 1 @ GOTO 360
+460 N=0
+470 NEXT Y
+480 !
+490 ! Compute
+500 !
+510 L1=X0*X2-X1^2 @ L2=Y0*Y2-Y1^2
+520 S1=SQR(L1/(X0*(X0-1))) @ S2=SQR(L2/(Y0*(Y0-1)))
+530 M1=X1/X0 @ M2=Y1/Y0
+540 T=SQR((X0+Y0-2)*(Y0*X1-X0*Y1)^2/((X0+Y0)*(Y0*L1+X0*L2)))
+550 IF M1-M2<>0 THEN T=T*SGN(M1-M2)
+560 D=X0-1+(Y0-1)
+570 !
+580 ! Print-out
+590 !
+600 PRINT "NOTE: SD/n-1"
+610 PRINT "Mean 1 =";FNI(M1);"  s 1=";FNI(S1) @ U=FND @ IF U THEN 600
+620 PRINT "Mean 2 =";FNI(M2);"  s 2 =";FNI(S2) @ U=FND @ IF U THEN 610
+630 PRINT "t =";FNI(T) @ U=FND @ IF U THEN 620
+640 PRINT "DF =";D @ U=FND @ IF U THEN 630
+650 !
+660 ! End dialogue
+670 !
+680 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);"nd";
+690 INPUT X$ @ X$=UPRC$(X$&" ")
+700 ON POS("RVE",X$[1,1])+1 GOTO 680,320,600,710
+710 STOP

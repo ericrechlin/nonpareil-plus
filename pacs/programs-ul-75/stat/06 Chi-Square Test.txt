@@ -1,0 +1,75 @@
+model: 75c
+title: Chi-Square Test
+name: CHISQR
+source: HP-75 Users' Library Solutions: Statistics, program 6, by George and Richard Rankin (listing book pages 41-42; PDF pages 47-48)
+10 ! CHISQR - Chi
+20 ! Square test
+30 ! REV 11/01/82
+40 !
+50 DISP "    Chi-Square test" @ WAIT 1
+60 DIM A(15,15),R(15),C(15),E(15,15),C2(15,25),A$[100]
+70 T=0 @ C2=0
+80 !
+90 ! Short Prec
+100 !
+110 DEF FNI(K) = INT(K*10000+.5)/10000
+120 !
+130 ! Delay routine
+140 !
+150 DEF FND
+160 BEEP 440
+170 A$=KEY$ @ IF A$<>CHR$(13) AND A$<>CHR$(8) THEN 170
+180 FND=A$=CHR$(8)
+190 END DEF
+200 !
+210 ! Start dialogue
+220 !
+230 INPUT "How many rows ?";R
+240 INPUT "How many Columns ?";C
+250 IF R<1 OR C<1 THEN BEEP @ RUN
+260 !
+270 ! Input loop
+280 !
+290 FOR I=1 TO R @ R(I)=0
+300 FOR J=1 TO C @ C(J)=0
+310 DISP "Row";I;"Column";J;
+320 INPUT A(I,J) @ NEXT J @ NEXT I
+330 !
+340 ! Error correction
+350 !
+360 INPUT "Ok? (RTN=continue, N=change) ?"; A$ @ A$=A$&" "
+370 IF UPRC$(A$[1,1])<>"N" THEN 420
+380 INPUT "Enter Row# , Clm# ?";R1,C1
+390 IF R1<1 OR R1>R OR C1<1 OR C1>C THEN BEEP 880 @ DISP "Impossible datum" @ GOTO 360
+400 DISP "Old value:";A(R1,C1);"  New"; @ INPUT A(R1,C1)
+410 GOTO 360
+420 FOR I=1 TO R @ FOR J=1 TO C
+430 R(I)=R(I)+A(I,J)
+440 C(J)=C(J)+A(I,J)
+450 T=T+A(I,J)
+460 NEXT J @ NEXT I
+470 FOR I=1 TO R @ FOR J=1 TO C
+480 E(I,J)=R(I)*C(J)/T
+490 C2(I,J)=(A(I,J)-E(I,J))^2/E(I,J)
+500 C2=C2+C2(I,J)
+510 NEXT J @ NEXT I
+520 D=(C-1)*(R-1)
+530 C0=SQR(C2/(T+C2))
+540 !
+550 ! Print-out
+560 !
+570 FOR I=1 TO R @ FOR J=1 TO C
+580 A$=STR$(I)&","&STR$(J)
+590 PRINT A$;"  O=";A(I,J);"  E=";FNI(E(I,J))
+600 U=FND @ IF U AND J>1 THEN J=J-2
+610 IF U=1 AND J=1 AND I>1 THEN I=I-2 @ GOTO 630
+620 NEXT J
+630 NEXT I
+640 PRINT "Chi-Square =";FNI(C2) @ U=FND @ IF U THEN 570
+650 PRINT "Degrees of Freedom =";D @ U=FND @ IF U THEN 640
+660 PRINT "Contingency Coeff =";FNI(C0)
+670 U=FND @ IF U THEN 650
+680 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);
+690 INPUT "nd ?"; A$ @ A$=UPRC$(A$&" ")
+700 ON POS("RVE",A$[1,1])+1 GOTO 680,230,570,710
+710 END

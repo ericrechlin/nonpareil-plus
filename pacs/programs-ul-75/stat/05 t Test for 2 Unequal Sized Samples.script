@@ -1,0 +1,63 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Statistics, t Test for 2 Unequal Sized Samples, sample problem (book pages 30-31; PDF pages 36-37)
+# Eight X values, then ten Y values; the sixth Y is first entered wrong (888) and deleted with D, as in the book.
+# The book's table shows "Trt 1  Point 1 ?" and "Mean 2 = 92.50"; the program displays "Trt. 1 Point 1 ?" and "Mean 2 = 92.5".
+type: RUN
+show: Independent Sample t test
+show: Finish treat.
+show: Trt. 1 Point 1 ?
+type: 79
+show: Trt. 1 Point 2 ?
+type: 84
+show: Trt. 1 Point 3 ?
+type: 108
+show: Trt. 1 Point 4 ?
+type: 114
+show: Trt. 1 Point 5 ?
+type: 120
+show: Trt. 1 Point 6 ?
+type: 103
+show: Trt. 1 Point 7 ?
+type: 122
+show: Trt. 1 Point 8 ?
+type: 120
+show: Trt. 1 Point 9 ?
+type:
+show: Trt. 2 Point 1 ?
+type: 91
+show: Trt. 2 Point 2 ?
+type: 103
+show: Trt. 2 Point 3 ?
+type: 90
+show: Trt. 2 Point 4 ?
+type: 113
+show: Trt. 2 Point 5 ?
+type: 108
+show: Trt. 2 Point 6 ?
+type: 888
+show: Trt. 2 Point 7 ?
+type: D
+show: Point 6 Deleted =  888
+show: Trt. 2 Point 6 ?
+type: 87
+show: Trt. 2 Point 7 ?
+type: 100
+show: Trt. 2 Point 8 ?
+type: 80
+show: Trt. 2 Point 9 ?
+type: 99
+show: Trt. 2 Point 10 ?
+type: 54
+show: Trt. 2 Point 11 ?
+type:
+show: NOTE: SD/n-1
+show: Mean 1 = 106.25   s 1= 16.637
+type:
+show: Mean 2 = 92.5   s 2 = 16.821
+type:
+show: t = 1.732
+type:
+show: DF = 16
+type:
+show: iew again, or
+type: E

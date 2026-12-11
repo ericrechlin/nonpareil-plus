@@ -1,0 +1,74 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Statistics, Chi-Square Test, sample problem (book pages 37-38; PDF pages 43-44)
+# A 3 by 4 table; A(3,2) is entered as 887 by mistake and corrected to 87, as the book does.
+type: RUN
+show: Chi-Square test
+show: How many rows ?
+type: 3
+show: How many Columns ?
+type: 4
+show: Row 1 Column 1 ?
+type: 36
+show: Row 1 Column 2 ?
+type: 67
+show: Row 1 Column 3 ?
+type: 49
+show: Row 1 Column 4 ?
+type: 58
+show: Row 2 Column 1 ?
+type: 31
+show: Row 2 Column 2 ?
+type: 60
+show: Row 2 Column 3 ?
+type: 49
+show: Row 2 Column 4 ?
+type: 54
+show: Row 3 Column 1 ?
+type: 58
+show: Row 3 Column 2 ?
+type: 887
+show: Row 3 Column 3 ?
+type: 80
+show: Row 3 Column 4 ?
+type: 68
+show: N=change) ?
+type: N
+show: Enter Row# , Clm# ?
+type: 3,2
+show: Old value: 887   New?
+type: 87
+show: N=change) ?
+type:
+show: 1,1  O= 36   E= 37.6614
+type:
+show: 1,2  O= 67   E= 64.4763
+type:
+show: 1,3  O= 49   E= 53.6298
+type:
+show: 1,4  O= 58   E= 54.2324
+type:
+show: 2,1  O= 31   E= 34.792
+type:
+show: 2,2  O= 60   E= 59.5638
+type:
+show: 2,3  O= 49   E= 49.5438
+type:
+# The book's table prints E=50.1005 here; E(2,4) = 194*180/697 = 50.10043, which the program rounds to 50.1004.
+show: 2,4  O= 54   E= 50.1004
+type:
+show: 3,1  O= 58   E= 52.5466
+type:
+show: 3,2  O= 87   E= 89.9598
+type:
+show: 3,3  O= 80   E= 74.8264
+type:
+show: 3,4  O= 68   E= 75.6671
+type:
+show: Chi-Square = 3.3574
+type:
+show: Degrees of Freedom = 6
+type:
+show: Contingency Coeff = .0692
+type:
+show: iew again, or
+type: E

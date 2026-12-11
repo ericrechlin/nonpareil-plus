@@ -1,0 +1,47 @@
+model: 75c
+title: Probability of Normal, F, t, & Chi-Square Distributions
+name: DISTR
+source: HP-75 Users' Library Solutions: Statistics, program 3, by George and Richard Rankin (listing book page 22; PDF page 28)
+10 ! DISTR - Chi^2, F,
+20 ! & 2-way student's t
+30 ! distributions.
+40 ! REV 11/01/82
+50 !
+60 DISP "    Distribution Package" @ WAIT .7
+70 DIM A$[100],K$[100]
+80 DEF FNI(X) = INT(X*1000+.5)/1000
+90 !
+100 ! Delay
+110 !
+120 DEF FND
+130 BEEP 440
+140 K$=KEY$ @ IF K$="" THEN 140
+150 IF UPRC$(K$)="E" THEN STOP
+160 FND=0 @ END DEF
+170 !
+180 ! Type of dist
+190 !
+200 DISP CHR$(206);"ormal, ";CHR$(195);"hi^2, ";CHR$(198);", or ";CHR$(212);" ";
+210 INPUT A$ @ A$=UPRC$(A$[1,1])
+220 IF POS("NCFT",A$)=0 THEN 200
+230 DISP "Type ";CHR$(197);" at beep to escape" @ WAIT .7
+240 IF A$="N" THEN INPUT "Enter z ?"; Z @ Z=ABS(Z) @ R1=0 @ GOTO 350
+250 IF A$="T" THEN INPUT "Enter t, DF ?"; T,J @ F=T^2 @ I=1 @ GOTO 310
+260 IF A$="C" THEN INPUT "Enter Chi^2, Df ?"; C,I @ F=C/I @ J=9.E400 @ GOTO 310
+270 INPUT "Enter F, DFnum, DFden ?";F,I,J
+280 !
+290 ! Compute
+300 !
+310 R1=0 @ IF F<1 THEN U=I @ I=J @ J=U @ F=1/F @ R1=1
+320 Z=(1-2/9/J)*F^(1/3)-(1-2/9/I)
+330 Z=Z/(2/9/J*F^(2/3)+2/9/I)^.5
+340 IF J<3 THEN Z=Z*(1+.08*Z^4/J^3)
+350 P=.5/(1+.196854*Z+.115194*Z^2+.000344*Z^3+.019527*Z^4)^4
+360 IF R1=1 THEN P=1-P
+370 !
+380 ! Printout
+390 !
+400 PRINT "Probability =";FNI(P)
+410 U=FND
+420 GOTO 240
+430 STOP

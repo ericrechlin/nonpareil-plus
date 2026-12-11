@@ -1,0 +1,46 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Statistics, Probability of Normal, F, t, & Chi-Square Distributions, sample problem a to d (book pages 18-19; PDF pages 24-25)
+# a. Normal distribution, z=1.18 and z=2.28
+type: RUN
+show: Distribution Package
+show: ormal,
+type: N
+show: at beep to escape
+show: Enter z ?
+type: 1.18
+show: Probability = .119
+type:
+show: Enter z ?
+type: 2.28
+show: Probability = .011
+type: E
+# b. Chi-square distribution, Chi^2=31.41, DF=20
+type: RUN
+show: Distribution Package
+show: ormal,
+type: C
+show: at beep to escape
+show: Enter Chi^2, Df ?
+type: 31.41,20
+show: Probability = .05
+type: E
+# c. F distribution, F=4.21, DF 7 and 6
+type: RUN
+show: Distribution Package
+show: ormal,
+type: F
+show: at beep to escape
+show: Enter F, DFnum, DFden ?
+type: 4.21,7,6
+show: Probability = .051
+type: E
+# d. t distribution, t=2.201, DF=11
+type: RUN
+show: Distribution Package
+show: ormal,
+type: T
+show: at beep to escape
+show: Enter t, DF ?
+type: 2.201,11
+show: Probability = .048
+type: E

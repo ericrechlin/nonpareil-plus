@@ -1,0 +1,66 @@
+model: 75c
+title: Dependent (Paired) t-Test
+name: DEPNDT
+source: HP-75 Users' Library Solutions: Statistics, program 4, by George and Richard Rankin (listing book pages 27-28; PDF pages 33-34)
+10 ! DEPNDT - Dependent
+20 ! (paired) t value
+30 ! REV 11/01/82
+40 !
+50 DISP "            Paired T" @ WAIT 1
+60 DIM X(100),Y(100),X$[100],Y$[100]
+70 DEF FNS(S1,S2,N) = SQR(S2/(N-1)-S1^2/(N*(N-1)))
+80 DEF FNI(X) = INT(X*100000+.5)/100000
+90 !
+100 ! Delay Routine
+110 !
+120 DEF FND
+130 BEEP 440
+140 K$=KEY$ @ IF K$<>CHR$(8) AND K$<>CHR$(13) AND UPRC$(K$)<>"E" THEN 140
+150 IF UPRC$(K$)="E" THEN 620
+160 FND=K$=CHR$(8)
+170 END DEF
+180 !
+190 ! Error correction
+200 !
+210 DEF FNE
+220 FNE=1
+230 IF N<1 THEN BEEP 1760 @ DISP "Must have data to delete " @ GOTO 290
+240 DISP "Pt #";N;"deleted: X=";X(N);"Y=";Y(N) @ WAIT 1
+250 X1=X1-X(N) @ Y1=Y1-Y(N)
+260 D1=D1-Y(N)+X(N) @ D2=D2-(Y(N)-X(N))^2
+270 X2=X2-X(N)^2 @ Y2=Y2-Y(N)^2
+280 N=N-1
+290 END DEF
+300 !
+310 ! Enter Raw data
+320 !
+330 D1,D2,X1,X2,Y1,Y2,C,N=0
+340 DISP "RTN to end data  ";CHR$(196);" to delete"; @ WAIT 1 @ ON ERROR GOTO 380
+350 DISP "Point #";N+1;" Enter X , Y ";
+360 INPUT X$,Y$ @ IF X$="" THEN 460
+370 IF POS("DdEe",X$[1,1]) THEN U=FNE @ GOTO 350 ELSE GOTO 390
+380 IF ERRN=81 THEN 460 ELSE GOTO 350
+390 N=N+1 @ X(N)=VAL(X$) @ Y(N)=VAL(Y$)
+400 D1=D1+Y(N)-X(N) @ D2=D2+(Y(N)-X(N))^2
+410 X1=X1+X(N) @ X2=X2+X(N)^2 @ Y1=Y1+Y(N) @ Y2=Y2+Y(N)^2
+420 GOTO 350
+430 !
+440 ! Compute mean,std dev
+450 !
+460 IF N<2 THEN BEEP 1760 @ DISP "Must have more than one point" @ WAIT 1 @ GOTO 350
+470 OFF ERROR @ M1=X1/N @ M2=Y1/N @ S1=FNS(X1,X2,N) @ S2=FNS(Y1,Y2,N) @ D=N-1
+480 M3=D1/N @ S3=FNS(D1,D2,N)
+490 R=(S1^2+S2^2-S3^2)/(2*S1*S2)
+500 T=M3/SQR(S3^2/N) @ E=SQR(S3^2/N)
+510 PRINT "NOTE : SD.=n-1"
+520 PRINT "X mean=";FNI(M1);" s=";FNI(S1) @ U=FND @ IF U THEN 510
+530 PRINT "Y mean=";FNI(M2);" s=";FNI(S2)
+540 U=FND @ IF U THEN 520
+550 PRINT "Diff mean=";FNI(M3);" s=";FNI(S3) @ U=FND @ IF U THEN 530
+560 PRINT "Error of diff. =";FNI(E) @ U=FND @ IF U THEN 550
+570 PRINT "Correlation XY =";FNI(R) @ U=FND @ IF U THEN 560
+580 PRINT "t=";FNI(T);"  DF=";D @ U=FND @ IF U THEN 570
+590 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);"nd";
+600 INPUT X$ @ X$=UPRC$(X$&" ")
+610 ON POS("RVE",X$[1,1])+1 GOTO 590,330,510,620
+620 END

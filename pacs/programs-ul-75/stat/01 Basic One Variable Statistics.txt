@@ -1,0 +1,84 @@
+model: 75c
+title: Basic One Variable Statistics
+name: BASICS
+source: HP-75 Users' Library Solutions: Statistics, program 1, by George and Richard Rankin (listing book pages 6-8; PDF pages 12-14)
+10 ! BASICS - basic one
+20 ! variable stat.
+30 ! REV 11/01/82
+40 !
+50 DISP "Basic One-Variable Statistics" @ DELAY .5
+60 DIM A(300),N$[25],F(300),A$[25],B$[25]
+70 DEF FNI(X) = INT(X*100000)/100000
+80 DEF FNE
+90 IF N<1 THEN BEEP @ DISP 'Must have data to delete' @ FNE=1 @ GOTO 170
+100 DISP "Value";N;" (";A(N); @ IF F(N)>1 THEN DISP '*';F(N);
+110 DISP ') deleted' @ BEEP 440 @ WAIT 1
+120 N5=N5-F(N) @ X2=X2-A(N)^2*F(N) @ T=T-A(N)*F(N) @ N=N-1 @ FNE=0
+130 I=INF @ A=EPS @ FOR Q=1 TO N
+140 IF A(Q)>A THEN A=A(Q)
+150 IF A(Q)<I THEN I=A(Q)
+160 NEXT Q
+170 END DEF
+180 DEF FND
+190 BEEP 440
+200 K$=KEY$ @ IF K$="" THEN 200
+210 FND=K$=CHR$(8) @ IF K$<>CHR$(8) AND K$<>CHR$(13) THEN 200
+220 END DEF
+230 !
+240 ! initialize
+250 !
+260 DISP CHR$(199);"rouped or ";CHR$(213);"ngrouped data "; @ INPUT N$ @ N$=N$&" "
+270 G9=UPRC$(N$[1,1])="G"
+280 IF NOT G9 THEN DISP 'RTN to stop, D to correct' @ WAIT 1
+290 IF G9 THEN DISP 'RTN to stop, D,D to correct' @ WAIT 1
+300 ! Clear counters
+310 !
+320 T,X2,N,N5=0 @ I=INF @ A=EPS
+330 !
+340 ! Enter data
+350 !
+360 ON ERROR GOTO 430
+370 DISP "Enter value";N+1;
+380 G=1 @ IF G9 THEN 410
+390 INPUT A$ @ IF A$="" THEN 540
+400 B$="" @ GOTO 460
+410 DISP ", freq."; @ INPUT A$,B$
+420 GOTO 460
+430 IF G9 AND ERRN=81 THEN A$,B$="" @ GOTO 540
+440 BEEP 1680 @ DISP "Illegal data - please retype" @ GOTO 370
+450 INPUT A$,B$ @ IF A$="" THEN 540
+460 IF POS('EeDd',A$) THEN V=FNE @ GOTO 370
+470 IF B$<>"" AND G9=1 THEN G=ABS(INT(VAL(B$)))
+480 X=VAL(A$)
+490 N=N+1 @ N5=N5+G @ A(N)=X @ F(N)=G
+500 T=T+X*G @ X2=X2+X^2*G
+510 IF X<I THEN I=X
+520 IF X>A THEN A=X
+530 IF N<301 THEN 370
+540 IF N<2 THEN BEEP @ DISP 'Must have more than one subject' @ GOTO 370
+550 OFF ERROR
+560 !
+570 ! Compute Mean, s
+580 !
+590 V1=X2/N5-(T/N5)^2 @ S9=SQR(V1)
+600 V2=V1*(N5/(N5-1)) @ S8=SQR(V2)
+610 M=T/N5 @ E3=S9/SQR(N5-1)
+620 !
+630 ! Print-out
+640 !
+650 PRINT "N of values =";N5 @ U=FND
+660 PRINT "Mean =";FNI(M) @ U=FND @ IF U THEN 650
+670 PRINT "s (population) =";FNI(S9) @ U=FND @ IF U THEN 660
+680 PRINT "s (sample) =";FNI(S8) @ U=FND @ IF U THEN 670
+690 PRINT "Variance (pop) =";FNI(V1) @ U=FND @ IF U THEN 680
+700 PRINT "Variance (sample) =";FNI(V2) @ U=FND @ IF U THEN 690
+710 PRINT "St. Err. Mean =";FNI(E3) @ U=FND @ IF U THEN 700
+720 PRINT "Minimum value =";I @ U=FND @ IF U THEN 710
+730 PRINT "Maximum value =";A @ U=FND @ IF U THEN 720
+740 !
+750 ! End dialogue
+760 !
+770 DISP CHR$(210);"un, ";CHR$(214);"iew, ";CHR$(195);"ontinue, or ";CHR$(197);"nd";
+780 INPUT N$ @ N$=N$&" " @ N$=UPRC$(N$[1,1])
+790 ON POS("RVCE",N$)+1 GOTO 770,260,650,370,800
+800 STOP

@@ -1,0 +1,104 @@
+model: 75c
+title: One-Way Analysis of Variance
+name: ONEAOV
+source: HP-75 Users' Library Solutions: Statistics, program 7, by George and Richard Rankin (listing book pages 51-53; PDF pages 57-59)
+10 ! ONEAOV - One way
+20 ! Analysis of Variance
+30 ! Rev 11/01/82
+40 !
+50 DELAY .5
+60 DISP 'One Way Analysis of Variance'
+70 REAL N,T,X2,V,M,S1,S2,S3,M1,M2,M3,D1,D2,D3,S9,F,R2,O2
+80 REAL N(20),T(20),X2(20),I0(20),Q(20),V(20),M(20),S9(20),R(100)
+90 DIM X$[20]
+100 !
+110 ! Define variance
+120 !
+130 DEF FNS(S1,S2,N) = S2/N-(S1/N)^2
+140 !
+150 ! Delay routine
+160 !
+170 DEF FND
+180 BEEP 440,.1
+190 A$=KEY$ @ IF A$<>CHR$(13) AND A$<>CHR$(8) THEN 190
+200 FND=0 @ IF A$=CHR$(8) THEN FND=1
+210 END DEF
+220 !
+230 ! Integer routine
+240 !
+250 DEF FNI(X) = INT(X*1000+.5)/1000
+260 DEF FNJ(X) = INT(X*100000+.5)/100000
+270 !
+280 ! Correction
+290 !
+300 DEF FNE(C)
+310 IF N(C)<1 THEN BEEP @ DISP "Must have data to delete" @ GOTO 350
+320 E1=R(N(C)) @ DISP "(";C;",";N(C);") DELETED =";R(N(C)) @ WAIT 1
+330 T(C)=T(C)-E1 @ T=T-E1 @ N(C)=N(C)-1 @ N=N-1
+340 X2=X2-E1^2 @ X2(C)=X2(C)-E1^2
+350 FNE=0 @ END DEF
+360 !
+370 ! Initialize
+380 !
+390 FOR Y=1 TO 20 @ N(Y)=0 @ T(Y)=0 @ X2(Y)=0 @ I0(Y)=0 @ Q(Y)=0 @ V(Y)=0 @ M(Y)=0 @ NEXT Y
+400 N,T,X2,I0,Q=0
+410 !
+420 ! Enter data
+430 !
+440 INPUT "How many Treatments ?"; K @ IF K<2 OR K>20 THEN BEEP @ GOTO 440
+450 DISP "Depress RTN to end treatment" @ BEEP 220 @ WAIT .9
+460 FOR J=1 TO K
+470 DISP 'Treat.';J;'Subject';N(J)+1; @ INPUT X$
+480 IF X$="" THEN 610
+490 IF POS("DdEe",X$) THEN U=FNE(J) @ GOTO 470
+500 X=VAL(X$)
+510 !
+520 ! Loop counters
+530 !
+540 N(J)=N(J)+1 @ N=N+1 @ R(N(J))=X
+550 T(J)=T(J)+X @ T=T+X @ X2(J)=X2(J)+X^2 @ X2=X2+X^2
+560 IF N(J)>=100 THEN BEEP @ DISP "Can't Enter any more" @ WAIT 1 @ GOTO 610
+570 GOTO 470
+580 !
+590 ! End of treatment
+600 !
+610 BEEP 220 @ IF N(J)<2 THEN BEEP @ DISP "Must have more than one subject" @ GOTO 470
+620 NEXT J
+630 !
+640 ! CALCULATION
+650 ! Me,STD,Internal
+660 !
+670 FOR J=1 TO K
+680 I0(J)=T(J)^2/N(J) @ I0=I0+I0(J)
+690 Q(J)=X2(J)-I0(J) @ Q=Q+Q(J)
+700 V(J)=FNS(T(J),X2(J),N(J)) @ S9(J)=SQR(V(J))
+710 M(J)=T(J)/N(J)
+720 PRINT "Trt";J;"Mean=";FNI(M(J));" s=";FNI(S9(J)) @ U=FND
+730 NEXT J @ V=FNS(T,X2,N) @ M=T/N @ S9=SQR(V)
+740 PRINT "Total  Mean=";FNI(M);" s=";FNI(S9) @ U=FND
+750 !
+760 ! Int,SS,MS,DF
+770 !
+780 I1=T^2/N
+790 S1=I0-I1 @ S2=X2-I0 @ S3=X2-I1
+800 D1=K-1 @ D2=N-K @ D3=N-1
+810 M1=S1/D1 @ M2=S2/D2
+820 !
+830 ! F,R^2,O^2
+840 !
+850 F=M1/M2 @ R2=S1/S3 @ O2=(S1-(K-1)*M2)/(S3+M2)
+860 !
+870 ! Print Out
+880 !
+890 PRINT "Treat SS=";FNI(S1);"Df=";D1 @ U=FND @ IF U THEN 740
+900 PRINT "Treat  MS=";FNI(M1) @ U=FND @ IF U THEN 890
+910 PRINT "Error SS=";FNI(S2);"Df=";D2 @ U=FND @ IF U THEN 900
+920 PRINT "Error  MS=";FNI(M2) @ U=FND @ IF U THEN 910
+930 PRINT "Total SS=";FNI(S3);"Df=";D3 @ U=FND @ IF U THEN 920
+940 PRINT "F=";FNJ(F) @ U=FND @ IF U THEN 930
+950 PRINT "R squared=";FNJ(R2) @ U=FND @ IF U THEN 940
+960 PRINT "Omega squared=";FNJ(O2) @ U=FND @ IF U THEN 950
+970 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);"nd";
+980 INPUT X$ @ ON POS("RVE",UPRC$(X$))+1 GOTO 970,390,740,990
+990 DISP
+1000 STOP

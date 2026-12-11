@@ -1,0 +1,39 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Statistics, Dependent (Paired) t-Test, sample problem (book page 24; PDF page 30)
+# The book's table shows the results as "X mean = 16.28   s = 1.53851"; the program prints "X mean= 16.28  s= 1.53851".
+# Five pairs; the fourth is first entered wrong (175,2099) and deleted with D,D, as in the book.
+type: RUN
+show: Paired T
+show: to delete
+show: Point # 1  Enter X , Y ?
+type: 14,17
+show: Point # 2  Enter X , Y ?
+type: 17.5,20.7
+show: Point # 3  Enter X , Y ?
+type: 17,21.6
+show: Point # 4  Enter X , Y ?
+type: 175,2099
+show: Point # 5  Enter X , Y ?
+type: D,D
+show: deleted: X= 175 Y= 2099
+show: Point # 4  Enter X , Y ?
+type: 17.5,20.9
+show: Point # 5  Enter X , Y ?
+type: 15.4,17.2
+show: Point # 6  Enter X , Y ?
+type:
+show: NOTE : SD.=n-1
+show: X mean= 16.28  s= 1.53851
+type:
+show: Y mean= 19.48  s= 2.19932
+type:
+show: Diff mean= 3.2  s= 1
+type:
+show: Error of diff. = .44721
+type:
+show: Correlation XY = .91676
+type:
+show: t= 7.15542   DF= 4
+type:
+show: iew again, or
+type: E

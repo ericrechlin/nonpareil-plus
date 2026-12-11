@@ -1,0 +1,93 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Statistics, One-Way Analysis of Variance, sample problem (book pages 45-47; PDF pages 51-53)
+# Four schools (treatments); the wrong entry 496 is deleted with E and re-entered as 46.
+type: RUN
+show: One Way Analysis of Variance
+show: How many Treatments ?
+type: 4
+show: Depress RTN to end treatment
+show: Treat. 1 Subject 1 ?
+type: 88
+show: Treat. 1 Subject 2 ?
+type: 99
+show: Treat. 1 Subject 3 ?
+type: 96
+show: Treat. 1 Subject 4 ?
+type: 68
+show: Treat. 1 Subject 5 ?
+type: 85
+show: Treat. 1 Subject 6 ?
+type:
+show: Treat. 2 Subject 1 ?
+type: 78
+show: Treat. 2 Subject 2 ?
+type: 62
+show: Treat. 2 Subject 3 ?
+type: 98
+show: Treat. 2 Subject 4 ?
+type: 83
+show: Treat. 2 Subject 5 ?
+type: 61
+show: Treat. 2 Subject 6 ?
+type: 88
+show: Treat. 2 Subject 7 ?
+type:
+show: Treat. 3 Subject 1 ?
+type: 80
+show: Treat. 3 Subject 2 ?
+type: 61
+show: Treat. 3 Subject 3 ?
+type: 74
+show: Treat. 3 Subject 4 ?
+type: 92
+show: Treat. 3 Subject 5 ?
+type: 78
+show: Treat. 3 Subject 6 ?
+type: 54
+show: Treat. 3 Subject 7 ?
+type: 77
+show: Treat. 3 Subject 8 ?
+type:
+show: Treat. 4 Subject 1 ?
+type: 71
+show: Treat. 4 Subject 2 ?
+type: 65
+show: Treat. 4 Subject 3 ?
+type: 90
+show: Treat. 4 Subject 4 ?
+type: 496
+show: Treat. 4 Subject 5 ?
+type: E
+show: ( 4 , 4 ) DELETED = 496
+show: Treat. 4 Subject 4 ?
+type: 46
+show: Treat. 4 Subject 5 ?
+type:
+show: Trt 1 Mean= 87.2  s= 10.87
+type:
+show: Trt 2 Mean= 78.333  s= 13.35
+type:
+show: Trt 3 Mean= 73.714  s= 11.671
+type:
+show: Trt 4 Mean= 68  s= 15.7
+type:
+show: Total  Mean= 77  s= 14.35
+type:
+show: Treat SS= 930.438 Df= 3
+type:
+show: Treat  MS= 310.146
+type:
+show: Error SS= 3599.562 Df= 18
+type:
+show: Error  MS= 199.976
+type:
+show: Total SS= 4530 Df= 21
+type:
+show: F= 1.55092
+type:
+show: R squared= .20539
+type:
+show: Omega squared= .06988
+type:
+show: iew again, or
+type: E

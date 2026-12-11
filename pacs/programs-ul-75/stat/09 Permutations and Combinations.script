@@ -1,0 +1,26 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Statistics, Permutations and Combinations, sample problems 1) and 2) (book pages 65-66; PDF pages 71-72)
+# Sample problem 1: 10 guests in 10 chairs; step 4 answers R, which asks for the next problem.
+type: RUN
+show: Permutations and Combinations
+show: Enter the number of objects ?
+type: 10
+show: Enter the group size ?
+type: 10
+show: 10P10 = 3628800 Permutations
+type:
+show: 10C10 = 1 Combinations
+type:
+show: iew again, or
+type: R
+# Sample problem 2: 3 seats from 40 candidates. (The book's table prints the second result as "10C3 = 9880".)
+show: Enter the number of objects ?
+type: 40
+show: Enter the group size ?
+type: 3
+show: 40P3 = 59280 Permutations
+type:
+show: 40C3 = 9880 Combinations
+type:
+show: iew again, or
+type: E

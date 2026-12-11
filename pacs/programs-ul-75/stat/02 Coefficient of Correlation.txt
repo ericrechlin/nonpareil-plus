@@ -1,0 +1,89 @@
+model: 75c
+title: Coefficient of Correlation
+name: CORR
+source: HP-75 Users' Library Solutions: Statistics, program 2, by George and Richard Rankin (listing book pages 14-15; PDF pages 20-21)
+10 ! CORR - N variable
+20 ! Correlation Coeff.
+30 ! REV 11/01/82
+40 !
+50 DIM A(50,10),T(10),X2(10),M(10),C0(10,10),S9(10),A$[10],N$[10]
+60 DEF FNI(X) = INT(X*10000+.5)/10000
+70 X2=0 @ T=0
+80 !
+90 ! Delay Function
+100 DEF FND
+110 BEEP 440
+120 A$=KEY$ @ IF A$<>CHR$(13) AND A$<>CHR$(8) THEN 120
+130 FND=A$=CHR$(8)
+140 END DEF
+150 DISP "  Coefficient of Correlation"
+160 !
+170 ! Input dialogue
+180 !
+190 INPUT "How many Subjects ?"; R @ IF R<1 OR R>50 THEN BEEP @ RUN
+200 INPUT "How many Variables ?"; C @ IF C<1 OR C>20 THEN BEEP @ RUN
+210 FOR Y=1 TO C @ X2(Y)=0 @ T(Y)=0 @ FOR X=1 TO C @ C0(X,Y)=0 @ NEXT X @ NEXT Y
+220 !
+230 ! Enter Data
+240 !
+250 FOR X=1 TO R @ FOR Y=1 TO C
+260 DISP "Subject";X;"Item";Y; @ INPUT A(X,Y)
+270 NEXT Y @ BEEP 440 @ NEXT X
+280 !
+290 ! Edit Routine
+300 !
+310 BEEP 220,.1 @ INPUT "Ok? (N=Change, RTN=Continue) ?"; X$ @ X$=X$&" "
+320 IF UPRC$(X$[1,1])<>"N" THEN 420
+330 INPUT "Change Subject#, Item# ?";X,Y
+340 IF X<1 OR X>R OR Y<1 OR Y>C THEN DISP 'No Subject';X;'Item';Y @ WAIT 3 @ BEEP @ GOTO 310
+350 DISP 'Subject';X;'Item';Y;
+360 N$=STR$(A(X,Y)) @ INPUT "Value:",N$;N$
+370 A(X,Y)=VAL(N$)
+380 GOTO 310
+390 !
+400 ! Computation
+410 !
+420 FOR Y=1 TO C
+430 FOR X=1 TO R @ IF Y=C THEN 520
+440 !
+450 ! Cross Product
+460 !
+470 FOR Z=Y+1 TO C
+480 C0(Z,Y)=C0(Z,Y)+A(X,Y)*A(X,Z) @ NEXT Z
+490 !
+500 ! Me,Std,x,x^2
+510 !
+520 T(Y)=T(Y)+A(X,Y) @ X2(Y)=X2(Y)+A(X,Y)^2 @ T=T+A(X,Y) @ X2=X2+A(X,Y)
+530 NEXT X
+540 M(Y)=T(Y)/R @ S9(Y)=SQR(X2(Y)/R-(T(Y)/R)^2)
+550 NEXT Y
+560 !
+570 ! Compute r
+580 !
+590 FOR Y=1 TO C
+600 IF Y=C THEN 660
+610 FOR Z=Y+1 TO C
+620 C0(Y,Z)=R*C0(Z,Y)-T(Y)*T(Z)
+630 C0(Y,Z)=C0(Y,Z)/(SQR(R*X2(Y)-T(Y)^2)*SQR(R*X2(Z)-T(Z)^2))
+640 NEXT Z
+650 NEXT Y
+660 !
+670 ! Printout
+680 !
+690 X,Y,Z=0
+700 Y=Y+1 @ IF Y>C THEN 820
+710 PRINT "Clm";Y;"Me=";FNI(M(Y));"s=";FNI(S9(Y)) @ A=FND
+720 IF A=1 AND Y>1 THEN Y=Y-1 @ GOTO 710
+730 Z=Y+1 @ IF Y=C THEN 820
+740 PRINT "Corr.[";Y;":";Z;"] =";FNI(C0(Y,Z)) @ A=FND
+750 IF A AND Z>Y+1 THEN Z=Z-1 @ GOTO 740
+760 IF A AND Z=Y+1 THEN 710
+770 Z=Z+1 @ IF Z<=C THEN 740
+780 GOTO 700
+790 !
+800 ! Recycle
+810 !
+820 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);"nd";
+830 INPUT A$ @ A$=UPRC$(A$&" ")
+840 ON POS('RVE',A$[1,1])+1 GOTO 820,190,690,850
+850 STOP

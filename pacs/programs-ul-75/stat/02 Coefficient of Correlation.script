@@ -1,0 +1,71 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Statistics, Coefficient of Correlation, sample problem (book pages 10-11; PDF pages 16-17)
+type: RUN
+show: Coefficient of Correlation
+show: How many Subjects ?
+type: 6
+show: How many Variables ?
+type: 3
+show: Subject 1 Item 1 ?
+type: 82
+show: Subject 1 Item 2 ?
+type: 16
+show: Subject 1 Item 3 ?
+type: 18
+show: Subject 2 Item 1 ?
+type: 14
+show: Subject 2 Item 2 ?
+type: 12
+show: Subject 2 Item 3 ?
+type: 29
+show: Subject 3 Item 1 ?
+type: 5
+show: Subject 3 Item 2 ?
+type: 14
+show: Subject 3 Item 3 ?
+type: 56
+show: Subject 4 Item 1 ?
+type: 9
+show: Subject 4 Item 2 ?
+type: 18
+# The book's deliberate error: 110 for 11
+show: Subject 4 Item 3 ?
+type: 110
+show: Subject 5 Item 1 ?
+type: 18
+show: Subject 5 Item 2 ?
+type: 11
+show: Subject 5 Item 3 ?
+type: 17
+show: Subject 6 Item 1 ?
+type: 11
+show: Subject 6 Item 2 ?
+type: 17
+show: Subject 6 Item 3 ?
+type: 41
+show: Ok? (N=Change, RTN=Continue) ?
+type: N
+show: Change Subject#, Item# ?
+type: 4,3
+# Overstrike the shown 110 with 11 and delete the 0 (-CHAR, key code 138), as the book does
+show: Subject 4 Item 3 Value:110
+key: 49
+key: 49
+key: 138
+type:
+show: Ok? (N=Change, RTN=Continue) ?
+type:
+show: Clm 1 Me= 23.1667 s= 26.6171
+type:
+show: Corr.[ 1 : 2 ] = .1427
+type:
+show: Corr.[ 1 : 3 ] =-.3879
+type:
+show: Clm 2 Me= 14.6667 s= 2.5604
+type:
+show: Corr.[ 2 : 3 ] =-.0862
+type:
+show: Clm 3 Me= 28.6667 s= 15.6063
+type:
+show: iew again, or
+type: E

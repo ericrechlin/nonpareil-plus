@@ -1,0 +1,86 @@
+model: 75c
+title: Simple Linear Regression
+name: PREDICT
+source: HP-75 Users' Library Solutions: Statistics, program 8, by George and Richard Rankin (listing book pages 61-63; PDF pages 67-69)
+10 ! PREDICT - Linear
+20 ! prediction
+30 ! REV 11/01/82
+40 !
+50 DISP "Linear Regression Prediction"
+60 DIM X(100),Y(100),X$[100],Y$[100]
+70 X1,X2,Y1,Y2,C,N=0
+80 DEF FNI(X) = INT(X*10000+.5)/10000
+90 !
+100 ! Delay Routine
+110 !
+120 DEF FND
+130 BEEP 440
+140 K$=KEY$ @ IF POS(CHR$(13)&CHR$(8)&"E",UPRC$(K$))=0 THEN 140
+150 IF UPRC$(K$)="E" THEN 820
+160 FND=K$=CHR$(8)
+170 END DEF
+180 !
+190 ! Error correction
+200 !
+210 DEF FNE
+220 FNE=1
+230 IF N<1 THEN BEEP 1760 @ DISP "Must have data to delete " @ GOTO 280
+240 DISP "Point #";N;"Deleted: X=";X(N);"Y=";Y(N) @ WAIT 1
+250 X1=X1-X(N) @ Y1=Y1-Y(N)
+260 X2=X2-X(N)^2 @ Y2=Y2-Y(N)^2 @ C=C-X(N)*Y(N)
+270 N=N-1
+280 END DEF
+290 INPUT "Enter raw data (Y/N) ?";X$
+300 IF UPRC$(X$[1,1])="Y" THEN 420
+310 INPUT "Enter Correlation Coeff. ?";R
+320 IF ABS(R)>1 THEN BEEP @ GOTO 310
+330 INPUT "Enter the mean of X ?";M1
+340 INPUT "Enter the S.D. of X ?";S1
+350 INPUT "Enter the mean of Y ?";M2
+360 INPUT "Enter the S.D. of Y ?";S2
+370 INPUT "Enter the sample size (N) ?";N
+380 GOTO 620
+390 !
+400 ! Enter raw data
+410 !
+420 DISP "RTN to end data  ";CHR$(196);" to delete"; @ WAIT 1 @ ON ERROR GOTO 460
+430 DISP "Point #";N+1;" Enter X , Y ";
+440 INPUT X$,Y$ @ IF X$="" THEN 530
+450 IF POS("DdEe",X$[1,1]) THEN U=FNE @ GOTO 430 ELSE GOTO 470
+460 IF ERRN=81 THEN OFF ERROR @ GOTO 530 ELSE GOTO 430
+470 N=N+1 @ X(N)=VAL(X$) @ Y(N)=VAL(Y$)
+480 X1=X1+X(N) @ X2=X2+X(N)^2 @ Y1=Y1+Y(N) @ Y2=Y2+Y(N)^2
+490 C=C+X(N)*Y(N) @ GOTO 430
+500 !
+510 ! Compute mean,s
+520 !
+530 M1=X1/N @ M2=Y1/N @ S1=SQR(X2/N-(X1/N)^2) @ S2=SQR(Y2/N-(Y1/N)^2)
+540 R=(C-X1*Y1/N)/SQR((X2-X1^2/N)*(Y2-Y1^2/N))
+550 PRINT "X Mean=";FNI(M1);"s=";FNI(S1) @ U=FND
+560 PRINT "Y Mean=";FNI(M2);"s=";FNI(S2)
+570 U=FND @ IF U THEN 550
+580 PRINT "Correlation xy =";FNI(R) @ U=FND @ IF U THEN 560
+590 !
+600 ! F,St. error
+610 !
+620 F=R^2/((1-R^2)/(N-2))
+630 E=S2*SQR(1-R^2)
+640 B=R*(S2/S1) @ A=M2-B*M1
+650 PRINT "F=";FNI(F) @ U=FND @ IF U THEN 580
+660 PRINT "St. Error =";FNI(E) @ U=FND @ IF U THEN 650
+670 PRINT "Byx (Slope) =";FNI(B) @ U=FND @ IF U THEN 660
+680 PRINT "Ayx (Intercept) =";FNI(A) @ U=FND @ IF U THEN 670
+690 !
+700 ! Prediction routine
+710 !
+720 DISP "Prediction. Type ";CHR$(197);" to exit" @ WAIT 1
+730 ON ERROR BEEP 440 @ DISP "Please enter Numeric or 'E'" @ WAIT 1 @ GOTO 740
+740 INPUT "Enter the known X ?";X$
+750 IF UPRC$(X$[1,1])="E" THEN 820
+760 X=VAL(X$)
+770 Y=R*S2*((X-M1)/S1)+M2
+780 E1=Y-E @ E2=Y+E
+790 PRINT "X=";X;"Pred. Y=";FNI(Y) @ U=FND
+800 PRINT "Range Y[";STR$(FNI(E1));" - ";STR$(FNI(E2));"]" @ U=FND @ IF U THEN 790
+810 GOTO 740
+820 STOP

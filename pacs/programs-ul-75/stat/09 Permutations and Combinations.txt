@@ -1,0 +1,52 @@
+model: 75c
+title: Permutations and Combinations
+name: PERMUT
+source: HP-75 Users' Library Solutions: Statistics, program 9, by George and Richard Rankin (listing book pages 69-70; PDF pages 75-76)
+10 ! PERMUT - Factorial
+20 ! Permutations and
+30 ! Combinations
+40 ! REV 11/01/82
+50 !
+60 DISP " Permutations and Combinations"
+70 DIM K$[20]
+80 !
+90 ! Factorial
+100 !
+110 DEF FNF(N)
+120 V=1 @ FOR I=2 TO N
+130 V=V*I
+140 NEXT I @ FNF=V
+150 END DEF
+160 !
+170 ! Error display
+180 !
+190 ON ERROR BEEP 880 @ DISP "Overflow!" @ GOTO 230
+200 !
+210 ! Input dialogue
+220 !
+230 INPUT "Enter the number of objects ?";N
+240 INPUT "Enter the group size ?";R
+250 !
+260 ! Calculation
+270 !
+280 N=INT(ABS(N)) @ R=INT(ABS(R))
+290 IF N<R THEN BEEP @ GOTO 230
+300 P=FNF(N)/FNF(N-R)
+310 C=P/FNF(R)
+320 C=INT(C) @ P=INT(P)
+330 !
+340 ! Output
+350 !
+360 PRINT STR$(N);"P";STR$(R);" =";P;"Permutations"
+370 BEEP 440
+380 IF KEY$="" THEN 380
+390 PRINT STR$(N);"C";STR$(R);" =";C;"Combinations"
+400 BEEP 440
+410 IF KEY$="" THEN 410
+420 !
+430 ! Recycle
+440 !
+450 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);"nd";
+460 INPUT K$ @ K$=UPRC$(K$&" ")
+470 ON POS("RVE",K$[1,1])+1 GOTO 450,230,360,480
+480 STOP

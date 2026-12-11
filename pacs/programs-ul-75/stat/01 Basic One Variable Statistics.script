@@ -1,0 +1,85 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Statistics, Basic One Variable Statistics, sample problem (book pages 2-3; PDF pages 8-9)
+# Grouped data (value 5 3 6 2, frequency 1 4 7 11), with the book's error entry 76,77
+# deleted by D,D; then R and the ungrouped data 1 5 4 2 6 7 4 7.
+type: RUN
+show: Basic One-Variable Statistics
+show: ngrouped data
+type: G
+show: RTN to stop, D,D to correct
+show: Enter value 1
+type: 5,1
+show: Enter value 2
+type: 3,4
+show: Enter value 3
+type: 76,77
+show: Enter value 4
+type: D,D
+show: ) deleted
+show: Enter value 3
+type: 6,7
+show: Enter value 4
+type: 2,11
+show: Enter value 5
+type:
+show: N of values = 23
+type:
+show: Mean = 3.52173
+type:
+show: s (population) = 1.76609
+type:
+show: s (sample) = 1.80578
+type:
+show: Variance (pop) = 3.11909
+type:
+show: Variance (sample) = 3.26086
+type:
+show: St. Err. Mean = .37653
+type:
+show: Minimum value = 2
+type:
+show: Maximum value = 6
+type:
+show: ontinue, or
+type: R
+show: ngrouped data
+type: U
+show: RTN to stop, D to correct
+show: Enter value 1
+type: 1
+show: Enter value 2
+type: 5
+show: Enter value 3
+type: 4
+show: Enter value 4
+type: 2
+show: Enter value 5
+type: 6
+show: Enter value 6
+type: 7
+show: Enter value 7
+type: 4
+show: Enter value 8
+type: 7
+show: Enter value 9
+type:
+show: N of values = 8
+type:
+show: Mean = 4.5
+type:
+show: s (population) = 2.06155
+type:
+show: s (sample) = 2.20389
+type:
+show: Variance (pop) = 4.25
+type:
+show: Variance (sample) = 4.85714
+type:
+show: St. Err. Mean = .77919
+type:
+show: Minimum value = 1
+type:
+show: Maximum value = 7
+type:
+show: ontinue, or
+type: E
