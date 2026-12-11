@@ -1,0 +1,31 @@
+# The manual on literature.hpcalc.org of a row of hp41org-modules.tsv (the list of
+# hp41.org's module library), as its 2026-12-10 index lists it (items/N), and which
+# bundled module a row is when the row names no ROM file (file; every row names its
+# file now, so none is needed). Written by hand and read by
+# tools/hp41_module_browser.py. The note says which index entry was chosen.
+name	file	literature_item	manual_title	note
+CMT-200 ROM		1195	CMT-200 Data Acquisition and Control System Owner's Manual	marked in the list
+CMT-300 ROM		1196	CMT-300 Programmable Measurement System Owner's Manual	marked in the list
+Cv-PAK Module		1202	Cv-PAK User's Manual	not marked in the list
+Eramco MLDL OS X10		1220	Eramco ES 83120A MLDL Operating System Manual	not marked in the list; the manual of the MLDL's operating system, February 1984
+Eramco MLDL OS X11		1220	Eramco ES 83120A MLDL Operating System Manual	not marked in the list; as X10
+GASPROP Module		1230	Gasprop Properties of Technical Gases Module Instruction Manual	marked in the list
+GMAC II Module		1233	GMAC Financing Module Quick Reference	the index does not say which GMAC module (II or III)
+Handy Compact ROM		1242	Handy-Compact Module User Manual	marked in the list
+HP-67 Fun ROM		2668	HP-67 Fun ROM for the HP-41	not marked in the list
+HYDRACOMP Module		1283	Hydracomp P-28 Hydraulics Pac User Instruction Manual	not marked in the list; 1982, Paul-Munroe Hydraulics
+Laitram XQ2 Module		1297	Laitram XQ2 Owner's Manual	also items/1298, the quick reference guide
+LandNav		1299	LandNav User's Manual	also items/1300, the quick reference card
+NFCROM		1322	NFCROM Product Description	not marked in the list; 1982
+Oilwell Drilling Calculations Module		1325	Oilwell 1 Operating Instructions	May 1983 as the row's date; also items/1324, Drilling Calculations Manual (August 1984)
+PRIDE ROM		2208	Pride - Portable Process and Device Design	not marked in the list
+Profiset		1313	MBK-ProfiSET	not marked in the list; German, Mathematisches Büro Köln, 1984
+ProtoCoder2		1344	ProtoCODER2 Owner's Manual	marked in the list
+ProtoPARIO		1345	ProtoPARIO Owner's Manual	marked in the list
+SGS Gas Module		1357	SGS Redwood Gas Module Instruction Manual	marked in the list
+SIMPLEX ROM 2		1359	Simplex ROM	marked in the list
+Speed Machine II		1364	Speed Machine Owner's Manual	marked in the list
+SUP-R-ROM		1376	SUP-R-ROM Surveying Software	marked in the list
+TOMSROM 1		1413	TOMSROM 1 Surveying Module Manual	marked in the list
+VALPAC		2667	VALPAC: A Discounted Cash Flow Approach to Property Valuation	not marked in the list; 1982, J. J. Rose and E. M. Reeves
+Zeprom		1437	Zeprom Programmer User's Manual	also items/1436, the programmer's manual
