@@ -1,0 +1,32 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math III, Error Function, sample problem (book page 72; PDF page 78)
+# erf(.01), erf(1), erf(3) and erf(5), running again with R (the default) each time.
+show: ERROR FUNCTION
+show: Argument for Erf?
+type: .01
+show: Computing...
+show: Erf( .01 )= 1.12834155558E-2
+type:
+show: iew again or
+type:
+show: Argument for Erf?
+type: 1
+show: Computing...
+show: Erf( 1 )= .842700792944
+type:
+show: iew again or
+type:
+show: Argument for Erf?
+type: 3
+show: Computing...
+show: Erf( 3 )= .999977909523
+type:
+show: iew again or
+type:
+show: Argument for Erf?
+type: 5
+show: Computing...
+show: Erf( 5 )= .999999999999
+type:
+show: iew again or
+type: E

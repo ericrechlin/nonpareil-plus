@@ -1,0 +1,43 @@
+model: 75c
+title: Bessel Functions: Backward Recurrence
+name: BESBR
+source: HP-75 Users' Library Solutions: Math III, program 7, by Frank Flaherty (listing book page 64; PDF page 70)
+10 ! BESSEL FUNCTIONS
+20 ! Approximate Bessel functions
+30 ! using backward recurrence
+40 ! relations.
+50 ! Revision 11/01/1982
+60 DIM Y(65)
+70 DISP '  * * * BESSEL FUNCTIONS * * *'
+80 ! Define keyboard function
+90 DEF FNA
+100 A=NUM(KEY$) @ IF A#13 AND A#8 THEN 100
+110 FNA=A @ END DEF
+120 INPUT 'Argument of Bessel function?';Z
+130 INPUT 'Number of iterations?';K
+140 INPUT 'Order of Bessel function?';M
+150 IF M>K THEN BEEP @ DISP 'Invalid order/iterate relation!' @ GOTO 140
+160 IF M<0 OR FP(M)#0 THEN BEEP @ DISP 'Invalid order!' @ GOTO 140
+170 DISP 'Computing...'
+180 ! Initialize iterate array
+190 ! and proportionality constant.
+200 Y(K+1)=0 @ Y(K)=1 @ C=0
+210 ! Main loop
+220 FOR I=K TO 1 STEP -1
+230 Y(I-1)=2*I*Y(I)/Z-Y(I+1)
+240 IF I=1 THEN C=C+Y(0) @ GOTO 270
+250 IF MOD(I,2) THEN 270
+260 C=C+2*Y(I)
+270 NEXT I
+280 FOR I=0 TO M
+290 Y(I)=Y(I)/C
+300 NEXT I
+310 ! Display lower order values
+320 FOR I=0 TO M
+330 DISP USING "'J(',k,',',k,')=',k" ; I,Z,Y(I)
+340 IF FNA=8 THEN I=MAX(I-1,0) @ GOTO 330
+350 NEXT I
+360 DISP CHR$(210);'un again, ';CHR$(214);'iew again, or ';CHR$(197);
+370 INPUT 'nd?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+380 ON POS('RVE',Q$)+1 GOTO 360,120,320,390
+390 STOP

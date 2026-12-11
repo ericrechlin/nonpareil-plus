@@ -1,0 +1,30 @@
+model: 75c
+title: Error Function
+name: ERF
+source: HP-75 Users' Library Solutions: Math III, program 9, by Frank Flaherty (listing book page 75; PDF page 81)
+10 ! ERROR FUNCTION
+20 ! Compute the integral
+30 ! of 2/sqr(pi)*exp(-t^2)
+40 ! on the interval [0,y]
+50 ! Revision 11/01/1982
+60 DISP '   * * * ERROR FUNCTION * * *    '
+70 ! Define incomplete gamma function
+80 DEF FNG(B,Y)
+90 U0=1/B @ Z0=1/B @ Z1=Y/(B+B^2) @ U1=U0+Z1
+100 Z2=Y*Z1^2/(Z1+Y*Z0)
+110 U2=U1+Z2
+120 G=EXP(-Y)*Y^B*U2
+130 IF ABS(U1-U2)<EPS THEN 140 ELSE Z0=Z1 @ Z1=Z2 @ U1=U2 @ GOTO 100
+140 FNG=G @ END DEF
+150 ! Enter arg and compute Erf
+160 INPUT 'Argument for Erf?';Y
+170 DISP 'Computing...'
+180 F=1/SQR(PI)*FNG(.5,Y*Y)
+190 DISP 'Erf(';Y;')=';F
+200 ! Wait for return key to continue
+210 IF NUM(KEY$)#13 THEN 210 ELSE 230
+220 ! Run,view,or end
+230 DISP CHR$(210);'un again,';CHR$(214);'iew again or ';CHR$(197);
+240 INPUT 'nd?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+250 ON POS('RVE',Q$)+1 GOTO 230,160,190,260
+260 STOP

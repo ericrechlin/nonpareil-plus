@@ -1,0 +1,92 @@
+model: 75c
+title: Attenuated Fourier Series
+name: AFFS
+source: HP-75 Users' Library Solutions: Math III, program 3, by Frank Flaherty (listing book pages 32-34; PDF pages 38-40)
+10 ! ATTENUATED FOURIER SERIES
+20 ! Computes the Fourier series
+30 ! of a complex-valued function
+40 ! periodic on [0,2pi],using
+50 ! Cooley-Tukey and linear
+60 ! interpolation
+70 ! Revision 11/01/1982
+80 DIM A(512),B(512)
+90 DISP '*  ATTENUATED FOURIER SERIES  *'
+100 INPUT 'Number of data points?'; N @ M=IP(LOG(N)/LOG(2))
+110 IF FP(LOG(N)/LOG(2))#0 THEN BEEP @ DISP 'Incorrect number of data points!' @ GOTO 100
+120 ! Bit reversing function
+130 DEF FNR(X)
+140 U=0
+150 FOR P=0 TO M-1
+160 A=RMD(X,2)
+170 U=U+A*2^(M-1-P)
+180 X=IP(X/2)
+190 IF X<=1 THEN 210
+200 NEXT P
+210 U=U+X*2^(M-2-P)
+220 FNR=U @ END DEF
+230 ! Define answer function
+240 DEF FNA
+250 B=NUM(KEY$) @ IF B#13 AND B#8 THEN 250
+260 FNA=B @ END DEF
+270 ! Periodic function
+280 DISP 'Evaluating function...'
+290 DEF FNX(T) = T*(T-PI)*(T-2*PI)/12
+300 DEF FNY(T) = 0
+310 FOR I=0 TO N-1
+320 A(I)=FNX(2*PI*I/N)
+330 B(I)=FNY(2*PI*I/N)
+340 NEXT I
+350 DISP 'Computing...'
+360 ! Main loops
+370 FOR K=M-1 TO 0 STEP -1
+380 K1=2^K
+390 FOR L=0 TO N-1 STEP 2^(K+1)
+400 S=FNR(L/K1)
+410 X1=COS(2*PI*S/N) @ Y1=-SIN(2*PI*S/N)
+420 FOR J=0 TO K1-1
+430 X2=A(J+L+K1)*X1-B(J+L+K1)*Y1
+440 Y2=A(J+L+K1)*Y1+B(J+L+K1)*X1
+450 A(J+L)=A(J+L)+X2 @ B(J+L)=B(J+L)+Y2
+460 A(J+L+K1)=A(J+L)-X2-X2
+470 B(J+L+K1)=B(J+L)-Y2-Y2
+480 NEXT J
+490 NEXT L
+500 NEXT K
+510 ! Unscramble remainders
+520 FOR I=0 TO N-1
+530 IF FNR(I)<=I THEN 570
+540 X3=A(I) @ Y3=B(I)
+550 A(I)=A(FNR(I)) @ B(I)=B(FNR(I))
+560 A(FNR(I))=X3 @ B(FNR(I))=Y3
+570 NEXT I
+580 FOR I=0 TO N-1
+590 A(I)=A(I)/N @ B(I)=B(I)/N
+600 NEXT I
+610 ! Attenuate and view
+620 DISP 'Attn. series ';CHR$(210);'eal or ';CHR$(195);
+630 INPUT 'omplex?','R'; P$ @ P$=UPRC$(P$[1,1])
+640 ON POS('RC',P$)+1 GOTO 620,650,740
+650 DISP 'A(0)=';A(0) @ IF FNA=13 THEN 660 ELSE 650
+660 FOR I=1 TO N/2-1
+670 Q=(N/(PI*I)*SIN(PI*I/N))^2
+680 DISP USING 690 ; 'A',I,(A(I)+A(N-I))*Q @ IF FNA=8 THEN I=MAX(I-1,1)
+690 IMAGE a,'(',k,')=',k
+700 Q=(N/(PI*I)*SIN(PI*I/N))^2
+710 DISP USING 690 ; 'B',I,-(B(I)-B(N-I))*Q @ IF FNA=8 THEN 670
+720 NEXT I
+730 DISP USING 690 ; 'A',N/2,2*A(N/2)*(2/PI*SIN(PI/2))^2 @ IF FNA=8 THEN 650 ELSE 850
+740 FOR I=0 TO N-1
+750 IF I=0 THEN Q=1
+760 IF I>0 THEN Q=(N/(PI*I)*SIN(PI*I/N))^2
+770 DISP USING "'Real part c(',k,')=',k" ; I,A(I)*Q
+780 IF FNA=8 THEN I=MAX(I-1,0) @ GOTO 750
+790 IF I=0 THEN Q=1
+800 IF I>0 THEN Q=(N/(PI*I)*SIN(PI*I/N))^2
+810 DISP USING "'Imag part c(',k,')=',k" ; I,B(I)*Q
+820 IF FNA=8 THEN I=MAX(I-1,0) @ GOTO 790
+830 NEXT I
+840 ! Run,view, or end
+850 DISP CHR$(210);'un again,';CHR$(214);'iew again,or';CHR$(197);
+860 INPUT 'nd?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+870 ON POS('RVE',Q$)+1 GOTO 850,100,620,880
+880 STOP

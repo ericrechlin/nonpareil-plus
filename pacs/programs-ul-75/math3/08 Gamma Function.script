@@ -1,0 +1,27 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math III, Gamma Function, sample problems A and B (book pages 66-67; PDF pages 72-73)
+# Sample problem A: gamma(2), then the area of the unit sphere in 4-space from the keyboard
+# with the program's variable G, as the book's solution does after the program stops.
+# The display leads with CHR$(6) (gamma) and spaces the numbers; the book prints Gamma(2)=1.
+show: GAMMA FUNCTION
+show: Arg for gamma functn?
+type: 2
+show: ( 2 )= 1
+type:
+show: iew again or
+type: E
+type: 2*PI^2/G
+show: 19.7392088022
+# Sample problem B: gamma(2.5), then the volume of the unit ball in 3-space.
+type: RUN
+show: GAMMA FUNCTION
+show: Arg for gamma functn?
+type: 2.5
+# The book's table prints 1.32924038819, a typo: gamma(2.5)=1.32934038818..., and its final
+# answer 4.18879020475 needs 1.32934038819.
+show: ( 2.5 )= 1.32934038819
+type:
+show: iew again or
+type: E
+type: PI^(3/2)/G
+show: 4.18879020475

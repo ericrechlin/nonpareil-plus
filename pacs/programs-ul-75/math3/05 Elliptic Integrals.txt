@@ -1,0 +1,88 @@
+model: 75c
+title: Elliptic Integrals
+name: ELINT
+source: HP-75 Users' Library Solutions: Math III, program 5, by Frank Flaherty (listing book pages 52-54; PDF pages 58-60)
+10 ! ELLIPTIC INTEGRALS
+20 ! OF THE FIRST AND SECOND TYPE
+30 ! Computes complete and
+40 ! incomplete elliptic integrals
+50 ! of the first and second
+60 ! type by iteration
+70 ! Revision 11/01/1982
+80 DISP '* * *  ELLIPTIC INTEGRALS  * * *'
+90 ! Define answer function
+100 DEF FNA
+110 Z1=NUM(KEY$) @ IF Z1#13 AND Z1#8 THEN 110
+120 FNA=Z1 @ END DEF
+130 ! Test for compl/inc integral
+140 DISP CHR$(195);'omplete / ';CHR$(201);
+150 INPUT 'ncomplete integral?','C'; A$ @ A$=UPRC$(A$[1,1])
+160 ON POS('CI',A$)+1 GOTO 140,650,170
+170 ! Trig/general form for inc integral
+180 DISP CHR$(212);'rig or ';CHR$(199);
+190 INPUT 'eneral form?','T'; B$ @ B$=UPRC$(B$[1,1])
+200 ON POS('TG',B$)+1 GOTO 180,220,330
+210 ! Input for trig form
+220 INPUT 'Value of modulus?';K
+230 IF K>=1 OR K<0 THEN BEEP @ DISP 'Incorrect value for modulus!' @ GOTO 220
+240 INPUT 'Value of angle?'; F2 @ IF F2=0 THEN DISP 'E=0 and F=0' @ GOTO 800
+250 IF F2>=PI/2 OR F2<0 THEN BEEP @ DISP 'Incorrect angle!' @ GOTO 240
+260 X=TAN(F2) @ K1=SQR(1-K*K) @ A=1 @ B=1 @ Z=1
+270 ! Test for E or F
+280 DISP CHR$(197);' function or ';CHR$(198);
+290 INPUT ' function?','F'; C$ @ C$=UPRC$(C$[1,1])
+300 ON POS('FE',C$)+1 GOTO 280,390,310
+310 Z=0 @ B=K1*K1 @ GOTO 390
+320 ! Input paramters
+330 INPUT 'Complementary  modulus?';K1
+340 INPUT 'Parameter a?'; A @ A4=A
+350 INPUT 'Parameter b?'; B @ B3=B
+360 INPUT 'Upper limit of integral?'; X @ IF X=0 THEN E=0 @ Z=2 @ GOTO 590
+370 Z=2
+380 ! Initialize variables
+390 M=1 @ N=ABS(K1) @ X0=1/ABS(X) @ C=0 @ D=ABS(X)/(1+X*X) @ P=SQR((1+(K1*X)^2)/(1+X*X))
+400 I=0 @ T=1/2 @ S=0 @ H=A-B @ M2=1 @ N2=2
+410 ! Main iteration
+420 M1=N+M
+430 N1=2*SQR(N*M)
+440 A1=(B/M+A)/2
+450 B1=A*N+B
+460 X1=-M*N/X0+X0
+470 P1=M*N/P+P
+480 C1=(D/P+C)/2
+490 D1=M*N*C/P+D
+500 S=S+T*(1-SGN(X0))
+510 ! Test for completion
+520 IF ABS(1-N2/M2)<.000001 THEN 570
+530 ! Update variables
+540 N2=N @ M2=M
+550 N=N1 @ M=M1 @ A=A1 @ B=B1 @ X0=X1 @ P=P1 @ D=D1 @ C=C1 @ T=T/2 @ I=I+1 @ GOTO 420
+560 ! Final calculation
+570 F=ATN(M/X0)+(2^I*S+(1-SGN(X0))/2)*PI/2
+580 E=A1*F/M+H*C1
+590 IF Z=2 THEN DISP USING "'el2(',k,',',k,',',k,',',k,')='" ; X,K1,A4,B3 @ GOTO 620
+600 IF Z=1 THEN DISP 'F(';F2;',';K;')=' @ GOTO 620
+610 IF Z=0 THEN DISP 'E(';F2;',';K;')=' @ GOTO 620
+620 IF FNA=13 THEN 630 ELSE 620
+630 DISP E @ IF FNA=8 THEN 590 ELSE 800
+640 ! Complete elliptic integrals
+650 INPUT 'Value of modulus?'; K @ Z=3
+660 IF K>=1 OR K<0 THEN BEEP @ DISP 'Incorrect value for modulus!' @ GOTO 650
+670 A2=1 @ B2=SQR(1-K*K) @ F1=1 @ G=K*K
+680 A3=(A2+B2)/2 @ C2=A3-B2
+690 IF ABS(C2*C2)<1.E-13 THEN 750
+700 F1=2*F1
+710 G=G+F1*C2*C2
+720 B2=SQR(A2*B2)
+730 A2=A3
+740 GOTO 680
+750 I1=PI/(2*A2) @ DISP USING "'F(',k,')=',k" ; K,I1
+760 IF FNA=8 THEN 750
+770 I2=(1-G/2)*I1 @ DISP USING "'E(',k,')=',k" ; K,I2
+780 IF FNA=8 THEN 770 ELSE 800
+790 ! RVE module
+800 DISP CHR$(210);'un again,';CHR$(214);'iew again,or';CHR$(197);
+810 INPUT 'nd?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+820 ON POS('RVE',Q$)+1 GOTO 800,140,830,840
+830 ON Z+1 GOTO 610,600,590,750
+840 STOP

@@ -1,0 +1,64 @@
+model: 75c
+title: Spherical Harmonics
+name: SPHARM
+source: HP-75 Users' Library Solutions: Math III, program 4, by Frank Flaherty (listing book pages 41-42; PDF pages 47-48)
+10 ! SPHERICAL HARMONICS
+20 ! Compute the values of the
+30 ! spherical harmonics by
+40 ! recursion
+50 ! Revision 11/01/1982
+60 DISP '* * * SPHERICAL  HARMONICS * * *' @ OPTION ANGLE RADIANS
+70 ! Wait for return,back keys
+80 DEF FNA
+90 A=NUM(KEY$) @ IF A#13 AND A#8 THEN 90
+100 FNA=A @ END DEF
+110 INPUT 'Subscript of harmonic?';N
+120 IF FP(N)#0 OR N<0 THEN BEEP @ DISP 'Invalid subscript!' @ GOTO 110
+130 INPUT 'Superscript of harmonic?';M
+140 IF FP(M)#0 THEN BEEP @ DISP 'Invalid superscript!' @ GOTO 130
+150 IF M>N THEN BEEP @ DISP 'Superscript out of range!' @ GOTO 110
+160 IF M<0 THEN BEEP @ DISP 'Enter abs(m) and see comments!' @ GOTO 130
+170 ! Correct sub-superscript?
+180 DISP CHR$(210);'echeck sub/super or ';CHR$(195);
+190 INPUT 'ontinue?','R'; T$ @ T$=UPRC$(T$[1,1])
+200 ON POS('RC',T$)+1 GOTO 180,210,240
+210 DISP 'Subscript=';N @ IF FNA=8 THEN DISP 'New subscrip'; @ INPUT 't='; N @ GOTO 220
+220 DISP 'Superscript=';M @ IF FNA=8 THEN DISP 'New superscrip'; @ INPUT 't='; M @ GOTO 230
+230 IF ABS(M)>N THEN BEEP @ DISP 'Superscript out of range!' @ GOTO 110 ELSE GOTO 180
+240 INPUT 'First angular argument?';T
+250 IF T<0 OR T>PI THEN BEEP @ DISP 'Angle out of range!' @ GOTO 240
+260 INPUT 'Second angular argument?';F
+270 IF F<0 OR F>2*PI THEN BEEP @ DISP 'Angle out of range!' @ GOTO 260
+280 ! Compute Y(m,m)
+290 IF M=0 THEN W=1/(2*SQR(PI)) @ GOTO 360
+300 F1=2
+310 FOR I=1 TO M
+320 F1=2*I*F1/(2*I+1)
+330 NEXT I
+340 F1=(-1)^M/SQR(2*PI*F1)
+350 W=F1*SIN(T)^M
+360 U=W*COS(M*F) @ V=W*SIN(M*F)
+370 ! Compute harmonics by
+380 ! recursion relation
+390 ! Initalize
+400 IF N=M THEN 520
+410 U1=SQR(2*M+3)*COS(T)*U @ V1=SQR(2*M+3)*COS(T)*V
+420 IF N=M+1 THEN U=U1 @ V=V1 @ GOTO 520
+430 ! Main loop for spherical harmonics
+440 FOR I=1 TO N-M-1
+450 U2=COS(T)*U1-U*SQR(((M+I)^2-M^2)/(4*(M+I)^2-1))
+460 U2=SQR((2*(M+I)+1)*(2*(M+I)+3)/((I+M+M+1)*(I+M-M+1)))*U2
+470 V2=COS(T)*V1-V*SQR(((I+M)^2-M^2)/(4*(I+M)^2-1))
+480 V2=SQR((2*(I+M)+1)*(2*(I+M)+3)/((I+M+M+1)*(I+M-M+1)))*V2
+490 U=U1 @ U1=U2 @ V=V1 @ V1=V2
+500 NEXT I
+510 U=U2 @ V=V2
+520 DISP 'Re(Y(';M;',';N;',';T;',';F;'))=' @ IF FNA=13 THEN DISP U ELSE 520
+530 IF FNA=8 THEN 520
+540 DISP 'Im(Y(';M;',';N;',';T;',';F;'))=' @ IF FNA=13 THEN DISP V ELSE 540
+550 IF FNA=8 THEN 520
+560 ! Run,view,or end
+570 DISP CHR$(210);'un again,';CHR$(214);'iew again,or';CHR$(197);
+580 INPUT 'nd?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+590 ON POS('RVE',Q$)+1 GOTO 570,110,520,600
+600 STOP

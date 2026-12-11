@@ -1,0 +1,38 @@
+model: 75c
+title: Legendre Polynomials
+name: LEGEND
+source: HP-75 Users' Library Solutions: Math III, program 10, by Frank Flaherty (listing book page 81; PDF page 87)
+10 ! LEGENDRE POLYNOMIALS
+20 ! Compute the value of the
+30 ! n'th Legendre polnomial
+40 ! at the point x
+50 ! Revision 11/01/1982
+60 DISP '* * * LEGENDRE POLYNOMIALS * * *'
+70 ! Wait for return,back keys
+80 DEF FNA
+90 A=NUM(KEY$) @ IF A#13 AND A#8 THEN 90
+100 FNA=A @ END DEF
+110 INPUT 'Degree of polynomial?';N
+120 INPUT 'Point of evaluation?';X
+130 IF ABS(X)>1 THEN BEEP @ DISP 'Invalid argument!' @ GOTO 120
+140 ! Test for degree 0,1 polys
+150 IF N>1 THEN 190
+160 IF N=0 THEN P=1 @ GOTO 260
+170 P=X @ GOTO 260
+180 ! Initialize
+190 C=X @ B=1
+200 ! Main loop
+210 FOR K=1 TO N-1
+220 P=1/(K+1)*(2*K+1)*X*C-1/(K+1)*K*B
+230 B=C @ C=P
+240 NEXT K
+250 ! Answer display
+260 DISP 'P(';N;',';X;')=' @ IF FNA=13 THEN DISP P ELSE 260
+270 T=ACOS(X) @ IF FNA=13 THEN 280 ELSE 270
+280 DISP 'P(';N;',cos(';T;'))=' @ IF FNA=13 THEN DISP P
+290 IF FNA=13 THEN 310 ELSE 290
+300 ! RVE module
+310 DISP CHR$(210);'un again,';CHR$(214);'iew again, or';CHR$(197);
+320 INPUT 'nd?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+330 ON POS('RVE',Q$)+1 GOTO 310,110,260,340
+340 STOP

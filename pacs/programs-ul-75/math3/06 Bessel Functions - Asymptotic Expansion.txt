@@ -1,0 +1,46 @@
+model: 75c
+title: Bessel Functions: Asymptotic Expansion
+name: BESAE
+source: HP-75 Users' Library Solutions: Math III, program 6, by Frank Flaherty (listing book page 59; PDF page 65)
+10 ! BESSEL FUNCTIONS
+20 ! (Asymptotic expansion)
+30 ! Approximates the values of
+40 ! Bessel functions using an
+50 ! asymptotic expansion.
+60 ! Works best for large
+70 ! values of the argument.
+80 ! Revision 11/01/1982
+90 DISP '* * * * BESSEL FUNCTIONS * * * *' @ OPTION ANGLE RADIANS
+100 INPUT 'Order of Bessel function?';M
+110 INPUT 'Argument of Bessel function?';Z
+120 IF Z<=0 THEN BEEP @ DISP 'Invalid argument' @ GOTO 110
+130 DISP 'Computing...'
+140 ! Initialize
+150 B,N=0 @ A,C=1
+160 ! Define multiplier function
+170 DEF FNQ(W) = 1/(W*(2*Z))*(-1/2-M+W)*(-1/2+M+W)
+180 ! Define answer function
+190 DEF FNA
+200 D=NUM(KEY$) @ IF D#13 AND D#8 THEN 200
+210 FNA=D @ END DEF
+220 ! Main loop
+230 N=N+1
+240 C=FNQ(N)*C @ Q=FNQ(N)
+250 IF MOD(N,2)=0 THEN A=A+(-1)^(N/2)*C @ GOTO 270
+260 B=B+(-1)^IP((N+1)/2)*C
+270 IF FNQ(N)=0 THEN 300
+280 IF N<21 THEN 230
+290 ! Actual calculation of values
+300 U=Z-M*PI/2-PI/4 @ V=SQR(2/(PI*Z))
+310 R=V*(A*COS(U)-B*SIN(U))
+320 S=V*(B*COS(U)+A*SIN(U))
+330 DISP USING "'J(',k,',',k,')=',k" ; M,Z,R
+340 ! Wait for RTN key
+350 IF FNA#13 THEN 350
+360 DISP USING "'Y(',k,',',k,')=',k" ; M,Z,S
+370 IF FNA#13 THEN 350
+380 ! Program options
+390 DISP CHR$(210);'un again, ';CHR$(214);'iew again, or ';CHR$(197);
+400 INPUT 'nd?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+410 ON POS('RVE',Q$)+1 GOTO 390,100,330,420
+420 DISP @ STOP

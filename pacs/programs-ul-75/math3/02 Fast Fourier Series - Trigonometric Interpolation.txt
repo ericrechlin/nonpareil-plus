@@ -1,0 +1,117 @@
+model: 75c
+title: Fast Fourier Series/Trigonometric Interpolation
+name: FFSTIN
+source: HP-75 Users' Library Solutions: Math III, program 2, by Frank Flaherty (listing book pages 23-25; PDF pages 29-31)
+10 ! FAST FOURIER SERIES/TRIGON-
+20 ! OMETRIC INTERPOLATION
+30 ! Computes the finite Fourier
+40 ! series (trig interpolant)
+50 ! at points supplied by func-
+60 ! tions or input data,using
+70 ! Cooley-Tukey algorithm
+80 ! Revision 11/01/1982
+90 DIM A(512),B(512)
+100 DISP '* * * FAST FOURIER SERIES * * *'
+110 INPUT 'Number of data points?'; N @ M=IP(LOG(N)/LOG(2))
+120 IF FP(LOG(N)/LOG(2))#0 THEN BEEP @ DISP 'Incorrect number of data points!' @ GOTO 110
+130 ! Bit reversing function
+140 DEF FNR(X)
+150 U=0
+160 FOR P=0 TO M-1
+170 A=RMD(X,2)
+180 U=U+A*2^(M-1-P)
+190 X=IP(X/2)
+200 IF X<=1 THEN 220
+210 NEXT P
+220 U=U+X*2^(M-2-P)
+230 FNR=U @ END DEF
+240 ! Define answer function
+250 DEF FNA
+260 B=NUM(KEY$) @ IF B#13 AND B#8 THEN 260
+270 FNA=B @ END DEF
+280 ! Interpolate func or data
+290 DISP CHR$(198);'unction or ';CHR$(196);
+300 INPUT 'ata points?','F'; R$ @ R$=UPRC$(R$[1,1])
+310 ON POS('FD',R$)+1 GOTO 290,510,330
+320 ! Input data points
+330 FOR I=0 TO N-1
+340 DISP USING "'Real part of ',a,'(',k" ; CHR$(4),I;
+350 INPUT ')? ';A(I)
+360 DISP USING "'Imag part of ',a,'(',k" ; CHR$(4),I;
+370 INPUT ')? ';B(I)
+380 NEXT I
+390 ! Check data points
+400 DISP CHR$(210);'echeck data,or ';CHR$(195);
+410 INPUT 'ontinue?','R'; T$ @ T$=UPRC$(T$[1,1])
+420 ON POS('RC',T$)+1 GOTO 400,430,620
+430 FOR I=0 TO N-1
+440 DISP USING "'Real part ',a,'(',k,')=',k" ; CHR$(4),I,A(I)
+450 IF FNA=8 THEN DISP USING "'New real part of ',a,'(',k" ; CHR$(4),I; @ INPUT ')? ';A(I)
+460 DISP USING "'Imag part ',a,'(',k,')=',k" ; CHR$(4),I,B(I)
+470 IF FNA=8 THEN DISP USING "'New imag part of ',a,'(',k" ; CHR$(4),I; @ INPUT ')? ';B(I)
+480 NEXT I
+490 GOTO 400
+500 ! Function interpolates
+510 DISP 'Evaluating function...'
+520 DEF FNX(T)
+530 FNX=COS(17.5*SIN(T))
+540 END DEF
+550 DEF FNY(T)
+560 FNY=SIN(17.5*SIN(T))
+570 END DEF
+580 FOR I=0 TO N-1
+590 A(I)=FNX(2*PI*I/N)
+600 B(I)=FNY(2*PI*I/N)
+610 NEXT I
+620 DISP 'Computing...'
+630 ! Main loops
+640 FOR K=M-1 TO 0 STEP -1
+650 K1=2^K
+660 FOR L=0 TO N-1 STEP 2^(K+1)
+670 S=FNR(L/K1)
+680 X1=COS(2*PI*S/N) @ Y1=-SIN(2*PI*S/N)
+690 FOR J=0 TO K1-1
+700 X2=A(J+L+K1)*X1-B(J+L+K1)*Y1
+710 Y2=A(J+L+K1)*Y1+B(J+L+K1)*X1
+720 A(J+L)=A(J+L)+X2 @ B(J+L)=B(J+L)+Y2
+730 A(J+L+K1)=A(J+L)-X2-X2
+740 B(J+L+K1)=B(J+L)-Y2-Y2
+750 NEXT J
+760 NEXT L
+770 NEXT K
+780 ! Unscramble remainders
+790 FOR I=0 TO N-1
+800 IF FNR(I)<=I THEN 840
+810 X3=A(I) @ Y3=B(I)
+820 A(I)=A(FNR(I)) @ B(I)=B(FNR(I))
+830 A(FNR(I))=X3 @ B(FNR(I))=Y3
+840 NEXT I
+850 ! Last computation
+860 FOR I=0 TO N-1
+870 A(I)=A(I)/N @ B(I)=B(I)/N
+880 NEXT I
+890 ! Review the polynomial
+900 DISP 'Select series: ';CHR$(210);'eal or ';CHR$(195);
+910 INPUT 'omplex?','R'; P$ @ P$=UPRC$(P$[1,1])
+920 ON POS('RC',P$)+1 GOTO 900,940,1030
+930 ! Real case
+940 FOR I=0 TO N/2
+950 IF I=0 THEN DISP 'A(0)=';A(0) @ Z=FNA @ GOTO 1000
+960 DISP USING "'A(',k,')=',k" ; I,A(I)+A(N-I) @ IF FNA=8 THEN I=MAX(I-1,0)
+970 IF I=0 THEN 950
+980 IF 1=N/2 THEN 1000
+990 DISP USING "'B(',k,')='k" ; I,-(B(I)-B(N-I)) @ IF FNA=8 THEN 950
+1000 NEXT I
+1010 GOTO 1100
+1020 ! Complex case
+1030 FOR I=0 TO N-1
+1040 DISP USING "'Real part ',a,'(',k,')=',k" ; CHR$(5),I,A(I)
+1050 IF FNA=8 THEN I=MAX(I-1,0)
+1060 DISP USING "'Imag part ',a,'(',k,')=',k" ; CHR$(5),I,B(I)
+1070 IF FNA=8 THEN 1040
+1080 NEXT I
+1090 ! Run,view, or end
+1100 DISP CHR$(210);'un again,';CHR$(214);'iew again,or';CHR$(197);
+1110 INPUT 'nd?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+1120 ON POS('RVE',Q$)+1 GOTO 1100,110,900,1130
+1130 STOP

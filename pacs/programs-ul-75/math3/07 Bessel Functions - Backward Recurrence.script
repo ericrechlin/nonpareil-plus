@@ -1,0 +1,24 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math III, Bessel Functions: Backward Recurrence, sample problem (book page 61; PDF page 67)
+# J(m,1) for m=0 to 5, with 30 iterations.
+show: BESSEL FUNCTIONS
+show: Argument of Bessel function?
+type: 1
+show: Number of iterations?
+type: 30
+show: Order of Bessel function?
+type: 5
+show: J(0,1)=.765197686559
+type:
+show: J(1,1)=.440050585745
+type:
+show: J(2,1)=.114903484932
+type:
+show: J(3,1)=1.95633539827E-2
+type:
+show: J(4,1)=2.47663896411E-3
+type:
+show: J(5,1)=2.49757730211E-4
+type:
+show: iew again, or
+type: E

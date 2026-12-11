@@ -1,0 +1,54 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math III, Legendre Polynomials, sample problems A and B (book pages 77-78; PDF pages 83-84)
+# Sample problem A: P(5,.5), then in trig form.
+show: LEGENDRE POLYNOMIALS
+show: Degree of polynomial?
+type: 5
+show: Point of evaluation?
+type: .5
+show: P( 5 , .5 )=
+type:
+show: .08984375
+type:
+show: cos( 1.0471975512 ))=
+type:
+show: .08984375
+type:
+show: iew again, or
+type: E
+# Sample problem B: f(.5) = -.5*P(2,.5)+1.3*P(3,.5), keeping P from the keyboard in F2.
+type: RUN
+show: LEGENDRE POLYNOMIALS
+show: Degree of polynomial?
+type: 2
+show: Point of evaluation?
+type: .5
+show: P( 2 , .5 )=
+type:
+show: -.125
+type:
+show: cos( 1.0471975512 ))=
+type:
+show: -.125
+type:
+show: iew again, or
+type: E
+type: F2=-.5*P
+type: RUN
+show: LEGENDRE POLYNOMIALS
+show: Degree of polynomial?
+type: 3
+show: Point of evaluation?
+type: .5
+show: P( 3 , .5 )=
+type:
+show: -.4375
+type:
+show: cos( 1.0471975512 ))=
+type:
+show: -.4375
+type:
+show: iew again, or
+type: E
+type: F2+1.3*P
+show: -.50625

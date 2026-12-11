@@ -1,0 +1,129 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math III, Fast Fourier Series/Trigonometric Interpolation, sample problems A to C (book pages 16-19; PDF pages 22-25)
+# A: four data points a(i)=i+i*sqrt(-1); B: exp(it), two points; C: Bessel J0..J3(17.5) from 64 points
+# (B and C first put x(t) in line 530 and y(t) in line 560, as the book says). Every sample views the complex series.
+# The program labels the results "Real part"/"Imag part" and beta (CHR$(5)); the book's tables print "Real part of".
+# Each result is matched as its label, then the text after the letter.
+# Sample problem A
+show: FAST FOURIER SERIES
+show: Number of data points?
+type: 4
+show: ata points?
+type: D
+show: Real part of
+show: (0)?
+type: 0
+show: Imag part of
+show: (0)?
+type: 0
+show: Real part of
+show: (1)?
+type: 1
+show: Imag part of
+show: (1)?
+type: 1
+show: Real part of
+show: (2)?
+type: 2
+show: Imag part of
+show: (2)?
+type: 2
+show: Real part of
+show: (3)?
+type: 3
+show: Imag part of
+show: (3)?
+type: 3
+show: ontinue?
+type: C
+show: Computing...
+show: omplex?
+type: C
+show: Real part
+show: (0)=1.5
+type:
+show: Imag part
+show: (0)=1.5
+type:
+show: Real part
+show: (1)=-.999999999998
+type:
+show: Imag part
+show: (1)=2.5E-12
+type:
+show: Real part
+show: (2)=-.5
+type:
+show: Imag part
+show: (2)=-.5
+type:
+show: Real part
+show: (3)=-2.5E-12
+type:
+show: Imag part
+show: (3)=-1
+type:
+show: iew again,or
+type: E
+# Sample problem B
+type: 530 FNX=COS(T)
+type: 560 FNY=SIN(T)
+type: RUN
+show: FAST FOURIER SERIES
+show: Number of data points?
+type: 2
+show: ata points?
+type: F
+show: Evaluating function...
+show: Computing...
+show: omplex?
+type: C
+show: Real part
+show: (0)=0
+type:
+show: Imag part
+show: (0)=-1.04E-13
+type:
+show: Real part
+show: (1)=1
+type:
+show: Imag part
+show: (1)=1.04E-13
+type:
+show: iew again,or
+type: E
+# Sample problem C
+# The book reads off the real parts of beta(0) to beta(3) and then ends with ATTN; the example stops at beta(3).
+# beta(1)'s imaginary part runs past the display; the show checks the digits that are in view (book: -7.412512652E-12).
+type: 530 FNX=COS(17.5*SIN(T))
+type: 560 FNY=SIN(17.5*SIN(T))
+type: RUN
+show: FAST FOURIER SERIES
+show: Number of data points?
+type: 64
+show: ata points?
+type: F
+show: Evaluating function...
+show: Computing...
+show: omplex?
+type: C
+show: Real part
+show: (0)=-.103110398225
+type:
+show: Imag part
+show: (0)=5.755625E-12
+type:
+show: Real part
+show: (1)=-.163419969425
+type:
+show: Imag part
+show: (1)=-7.412512652
+type:
+show: Real part
+show: (2)=8.44338302963E-2
+type:
+show: Imag part
+show: (2)=8.411875E-12
+type:
+show: Real part
+show: (3)=.182719130625

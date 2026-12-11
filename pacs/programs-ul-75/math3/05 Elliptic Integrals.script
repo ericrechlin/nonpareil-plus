@@ -1,0 +1,113 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math III, Elliptic Integrals, sample problems A to C (book pages 45-48; PDF pages 51-54)
+# Sample problem A: complete F(k) and E(k) for k = 1/SQR(2), then el2(1E23,k',1,1) and el2(1E23,k',1,.5).
+show: ELLIPTIC INTEGRALS
+show: ncomplete integral?
+type:
+show: Value of modulus?
+type: .707106781188
+show: F(.707106781188)=1.85407467721
+type:
+show: E(.707106781188)=1.35064388098
+type:
+show: iew again,or
+type:
+show: ncomplete integral?
+type: I
+show: eneral form?
+type: G
+show: Complementary
+type: .707106781188
+show: Parameter a?
+type: 1
+show: Parameter b?
+type: 1
+show: Upper limit of integral?
+type: 1E23
+show: el2(1.E23,.707106781188,1,1)=
+type:
+show: 1.8540746773
+type:
+show: iew again,or
+type:
+show: ncomplete integral?
+type: I
+show: eneral form?
+type: G
+show: Complementary
+type: .707106781188
+show: Parameter a?
+type: 1
+show: Parameter b?
+type: .5
+show: Upper limit of integral?
+type: 1E23
+show: el2(1.E23,.707106781188,1,.5)=
+type:
+show: 1.35064388105
+type:
+show: iew again,or
+type: E
+# Sample problem B: el2(1E12,1E-11,1,1) and el2(1E9,1E-11,1,1).
+type: RUN
+show: ELLIPTIC INTEGRALS
+show: ncomplete integral?
+type: I
+show: eneral form?
+type: G
+show: Complementary
+type: 1E-11
+show: Parameter a?
+type: 1
+show: Parameter b?
+type: 1
+show: Upper limit of integral?
+type: 1E12
+show: el2(1.E12,.00000000001,1,1)=
+type:
+show: 26.614896305
+type:
+show: iew again,or
+type:
+show: ncomplete integral?
+type: I
+show: eneral form?
+type: G
+show: Complementary
+type: 1E-11
+show: Parameter a?
+type: 1
+show: Parameter b?
+type: 1
+show: Upper limit of integral?
+type: 1E9
+# The display holds 32 characters: the closing = of this one goes to a line of its own.
+show: el2(1000000000,.00000000001,1,1)
+type:
+show: 21.4163880183
+type:
+show: iew again,or
+type: E
+# Sample problem C: the length of the ellipse x^2/16+y^2/4=1 is 16*el2(1E23,.5,1,.25).
+type: RUN
+show: ELLIPTIC INTEGRALS
+show: ncomplete integral?
+type: I
+show: eneral form?
+type: G
+show: Complementary
+type: .5
+show: Parameter a?
+type: 1
+show: Parameter b?
+type: .25
+show: Upper limit of integral?
+type: 1E23
+show: el2(1.E23,.5,1,.25)=
+type:
+show: 1.21105602757
+type:
+show: iew again,or
+type: E
+type: E*16
+show: 19.3768964411

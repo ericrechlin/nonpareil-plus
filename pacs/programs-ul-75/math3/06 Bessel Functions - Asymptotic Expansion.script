@@ -1,0 +1,27 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math III, Bessel Functions: Asymptotic Expansion, sample problem (book page 56; PDF page 62)
+# J0(17) and Y0(17), then J(11/2)(6) and Y(11/2)(6). The book's table prints J(0,17) without its
+# minus sign (".169854252151") and Y(0,17) without its decimal point ("-926371984416E-2").
+show: BESSEL FUNCTIONS
+show: Order of Bessel function?
+type: 0
+show: Argument of Bessel function?
+type: 17
+show: Computing...
+show: J(0,17)=-.169854252151
+type:
+show: Y(0,17)=-9.26371984416E-2
+type:
+show: iew again, or
+type:
+show: Order of Bessel function?
+type: 5.5
+show: Argument of Bessel function?
+type: 6
+show: Computing...
+show: J(5.5,6)=.309778760825
+type:
+show: Y(5.5,6)=-.319846110638
+type:
+show: iew again, or
+type: E

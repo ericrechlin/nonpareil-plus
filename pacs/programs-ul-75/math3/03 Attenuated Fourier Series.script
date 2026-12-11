@@ -1,0 +1,94 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math III, Attenuated Fourier Series, sample problems A and B (book pages 28-29; PDF pages 34-35)
+# Each sample problem puts x(t) in line 290 and y(t) in line 300 first, as the book's steps say.
+# The real series alternates A(i) and B(i) for i=1 to 7, then A(8); the book prints only the
+# coefficients it calls significant (A(i) in problem A, B(i) in problem B).
+# Sample problem A: x(t)=(PI-t)^2/4
+type: 290 DEF FNX(T)=(PI-T)^2/4
+type: 300 DEF FNY(T)=0
+type: RUN
+show: ATTENUATED FOURIER SERIES
+show: Number of data points?
+type: 16
+show: omplex?
+type:
+show: A(0)= .828892557125
+type:
+show: A(1)=.999999999995
+type:
+show: B(1)=
+type:
+# The book prints A(2) and A(3) with 11 digits; the HP-75 shows .249999999998 and .111111111111.
+show: A(2)=.249999999998
+type:
+show: B(2)=
+type:
+show: A(3)=.111111111111
+type:
+show: B(3)=
+type:
+show: A(4)=6.25000000009E-2
+type:
+show: B(4)=
+type:
+# The book prints A(5)=4.00000000009E-2 (the digits of A(4)'s line); the HP-75 shows
+# A(5)=4.00000000002E-2 (its neighbors match the book to 12 digits), which is checked here.
+show: A(5)=4.00000000002E-2
+type:
+show: B(5)=
+type:
+show: A(6)=2.77777777768E-2
+type:
+show: B(6)=
+type:
+show: A(7)=2.04081632641E-2
+type:
+show: B(7)=
+type:
+show: A(8)=1.56250000004E-2
+type:
+show: iew again
+type: E
+# Sample problem B: x(t)=t(t-PI)(t-2PI)/12
+type: 290 DEF FNX(T)=T*(T-PI)*(T-2*PI)/12
+type: 300 DEF FNY(T)=0
+type: RUN
+show: ATTENUATED FOURIER SERIES
+show: Number of data points?
+type: 16
+show: omplex?
+type:
+show: A(0)=
+type:
+show: A(1)=
+type:
+show: B(1)=.987115800974
+type:
+show: A(2)=
+type:
+show: B(2)=.118507431121
+type:
+show: A(3)=
+type:
+show: B(3)=3.26508727055E-2
+type:
+show: A(4)=
+type:
+show: B(4)=1.22718463038E-2
+type:
+show: A(5)=
+type:
+show: B(5)=5.24786275016E-3
+type:
+show: A(6)=
+type:
+show: B(6)=2.25918452119E-3
+type:
+show: A(7)=
+type:
+show: B(7)=7.97068408518E-4
+type:
+show: A(8)=
+type:
+show: iew again
+type: E

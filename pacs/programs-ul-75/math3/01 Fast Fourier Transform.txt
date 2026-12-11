@@ -1,0 +1,112 @@
+model: 75c
+title: Fast Fourier Transform
+name: FFT
+source: HP-75 Users' Library Solutions: Math III, program 1, by Frank Flaherty (listing book pages 11-13; PDF pages 17-19)
+10 ! FAST FOURIER TRANSFORM
+20 ! Computes the direct or
+30 ! inverse Fourier transform
+40 ! of data points or functions
+50 ! using the Cooley-Tukey
+60 ! algorithm
+70 ! Revision 11/01/1982
+80 DIM A(512),B(512)
+90 DISP '* * *  FOURIER  TRANSFORM * * *' @ OPTION ANGLE RADIANS
+100 INPUT 'Number of data points?'; N @ M=IP(LOG(N)/LOG(2))
+110 IF FP(LOG(N)/LOG(2))#0 THEN BEEP @ DISP 'Incorrect number of points!' @ GOTO 100
+120 ! Bit reversing function
+130 DEF FNR(X)
+140 U=0
+150 FOR P=0 TO M-1
+160 A=RMD(X,2)
+170 U=U+A*2^(M-1-P)
+180 X=IP(X/2)
+190 IF X<=1 THEN 210
+200 NEXT P
+210 U=U+X*2^(M-2-P)
+220 FNR=U @ END DEF
+230 ! Define answer function
+240 DEF FNA
+250 B=NUM(KEY$) @ IF B#13 AND B#8 THEN 250
+260 FNA=B @ END DEF
+270 ! Transform data points or func?
+280 DISP CHR$(198);'unction or ';CHR$(196);
+290 INPUT 'ata points?','F'; S$ @ S$=UPRC$(S$[1,1])
+300 ON POS('FD',S$)+1 GOTO 280,500,320
+310 ! Input data points
+320 FOR I=0 TO N-1
+330 DISP USING "'Real part of ',a,'(',k" ; CHR$(4),I;
+340 INPUT ')? ';A(I)
+350 DISP USING "'Imag part of ',a,'(',k" ; CHR$(4),I;
+360 INPUT ')? ';B(I)
+370 NEXT I
+380 ! Check data points
+390 DISP CHR$(210);'echeck data,or ';CHR$(195);
+400 INPUT 'ontinue?','R'; T$ @ T$=UPRC$(T$[1,1])
+410 ON POS('RC',T$)+1 GOTO 390,420,590
+420 FOR I=0 TO N-1
+430 DISP USING "'Real part of ',a,'(',k,')=',k" ; CHR$(4),I,A(I)
+440 IF FNA=8 THEN DISP USING "'New real part of ',a,'(',k" ; CHR$(4),I; @ INPUT ')? ';A(I)
+450 DISP USING "'Imag part of ',a,'(',k,')=',k" ; CHR$(4),I,B(I)
+460 IF FNA=8 THEN DISP USING "'New imag part of ',a,'(',k" ; CHR$(4),I; @ INPUT ')? ';B(I)
+470 NEXT I
+480 GOTO 390
+490 ! Function to be transformed
+500 DISP 'Evaluating function...'
+510 DEF FNX(T) = T
+520 DEF FNY(T) = T
+530 FOR I=0 TO N-1
+540 A(I)=FNX(I) @ B(I)=FNY(I)
+550 NEXT I
+560 ! Direct/inverse transform
+570 ! from keyboard
+580 ! Set flag for inverse
+590 F=1
+600 DISP CHR$(196);'irect/';CHR$(201);
+610 INPUT 'nverse transform?','D'; R$ @ R$=UPRC$(R$[1,1])
+620 DISP 'Computing...'
+630 ON POS('DI',R$)+1 GOTO 600,650,670
+640 ! Set flag for direct
+650 F=-1
+660 ! Main loops
+670 FOR K=M-1 TO 0 STEP -1
+680 K1=2^K
+690 FOR L=0 TO N-1 STEP 2^(K+1)
+700 S=FNR(L/K1)
+710 ! With f=-1,computing direct
+720 ! Fourier transform
+730 X1=COS(2*PI*S/N) @ Y1=SIN(2*PI*S/N)*F
+740 FOR J=0 TO K1-1
+750 X2=A(J+L+K1)*X1-B(J+L+K1)*Y1
+760 Y2=A(J+L+K1)*Y1+B(J+L+K1)*X1
+770 A(J+L)=A(J+L)+X2 @ B(J+L)=B(J+L)+Y2
+780 A(J+L+K1)=A(J+L)-X2-X2
+790 B(J+L+K1)=B(J+L)-Y2-Y2
+800 NEXT J
+810 NEXT L
+820 NEXT K
+830 ! Unscramble remainders
+840 FOR I=0 TO N-1
+850 IF FNR(I)<=I THEN 890
+860 X3=A(I) @ Y3=B(I)
+870 A(I)=A(FNR(I)) @ B(I)=B(FNR(I))
+880 A(FNR(I))=X3 @ B(FNR(I))=Y3
+890 NEXT I
+900 ! Test for inverse transform
+910 ! which is the case f=1
+920 IF F=1 THEN 980
+930 ! Compute direct transform
+940 FOR I=0 TO N-1
+950 A(I)=A(I)/N @ B(I)=B(I)/N
+960 NEXT I
+970 ! View the transform
+980 FOR I=0 TO N-1
+990 DISP USING "'Real part of ',a,'(',k,')=',k" ; CHR$(5),I,A(I)
+1000 IF FNA=8 THEN I=MAX(I-1,0)
+1010 DISP USING "'Imag part of ',a,'(',k,')=',k" ; CHR$(5),I,B(I)
+1020 IF FNA=8 THEN I=MAX(I-1,0) @ GOTO 990
+1030 NEXT I
+1040 ! Run,view, or end
+1050 DISP CHR$(210);'un again,';CHR$(214);'iew again,or';CHR$(197);
+1060 INPUT 'nd?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+1070 ON POS('RVE',Q$)+1 GOTO 1050,100,980,1080
+1080 STOP

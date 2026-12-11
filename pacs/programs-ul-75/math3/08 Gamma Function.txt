@@ -1,0 +1,41 @@
+model: 75c
+title: Gamma Function
+name: GAMMA
+source: HP-75 Users' Library Solutions: Math III, program 8, by Frank Flaherty (listing book page 70; PDF page 76)
+10 ! GAMMA FUNCTION
+20 ! Approximate the generalized
+30 ! factorial function by an
+40 ! augmented Stirling formula
+50 ! N.B. Gammma(x+1)=x!
+60 ! Revision 11/01/82
+70 DISP ' * * * * GAMMA FUNCTION * * * *'
+80 ! Store first few Bernoulli nos
+90 B(1)=1/6 @ B(2)=-1/30 @ B(3)=1/42 @ B(4)=-1/30 @ B(5)=5/66
+100 INPUT 'Arg for gamma functn?';X
+110 IF FP(X)=0 AND X<=0 THEN BEEP @ DISP 'Gamma has a pole here,try again!' @ GOTO 100
+120 IF X=1 THEN G=1 @ GOTO 310
+130 IF FP(X)#0 THEN 220
+140 ! Compute integral gamma
+150 D=1
+160 FOR I=1 TO X-1
+170 D=I*D
+180 NEXT I
+190 G=D @ GOTO 310
+200 ! Use recursion to compute
+210 ! Gammma for small values
+220 Y=X @ P=1
+230 IF Y>=8 THEN 250 ELSE P=Y*P @ Y=Y+1 @ GOTO 230
+240 ! Stirling's formula
+250 G=SQR(2*PI/Y)*Y^Y*EXP(-Y) @ S=0
+260 ! Correction term
+270 FOR K=2 TO 10 STEP 2
+280 S=S+B(K/2)/((K-1)*K*Y^(K-1))
+290 NEXT K
+300 S=EXP(S) @ G=G*S/P
+310 DISP CHR$(6);'(';X;')=';G
+320 IF NUM(KEY$)#13 THEN 320 ELSE 340
+330 ! Run,view,or end
+340 DISP CHR$(210);'un again,';CHR$(214);'iew again or ';CHR$(197);
+350 INPUT 'nd?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+360 ON POS('RVE',Q$)+1 GOTO 340,100,310,370
+370 STOP
