@@ -1,0 +1,71 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Real Estate, Variable Payment Mortgage Amortization Tables, sample problem (book pages 60-61; PDF pages 66-67)
+# $5,000 at 17.53%: $350 a month from payment 1, $500 from payment 14; first payment June 10, 1983; no printout.
+show: Mortgage Amortization $
+show: Principal?
+type: 5000
+show: Annual interest rate (%)?
+type: 17.53
+show: Number of different payments?
+type: 2
+show: Payment #,payment $?
+type: 1,350
+show: Payment #,payment $?
+type: 14,500
+show: Beginning date (M,D,Y) ?
+type: 6,10,1983
+show: Do you wish a printout? (Y/N)
+type: N
+show: Amortization Table
+show: 6/10/1983 P=  276.96 I=  73.04
+type:
+show: 7/10/1983 P=  281 I=  69
+type:
+show: 8/10/1983 P=  285.11 I=  64.89
+type:
+show: 9/10/1983 P=  289.27 I=  60.73
+type:
+show: 10/10/1983 P=  293.5 I=  56.5
+type:
+show: 11/10/1983 P=  297.79 I=  52.21
+type:
+show: 12/10/1983 P=  302.14 I=  47.86
+type:
+show: 1983 end P= 2025.77 I= 424.23
+type:
+show: 1/10/1984 P=  306.55 I=  43.45
+type:
+show: 2/10/1984 P=  311.03 I=  38.97
+type:
+show: 3/10/1984 P=  315.57 I=  34.43
+type:
+show: 4/10/1984 P=  320.18 I=  29.82
+type:
+show: 5/10/1984 P=  324.86 I=  25.14
+type:
+show: 6/10/1984 P=  329.61 I=  20.39
+type:
+show: 7/10/1984 P=  484.42 I=  15.58
+type:
+show: 8/10/1984 P=  491.5 I=  8.5
+type:
+show: 9/10/1984 P=  90.5 I=  1.32
+type:
+show: 1984 end P= 2974.23 I= 217.6
+type:
+# Line 1060 cancels the printer with DISPLAY IS "*": an HP-75 whose HP-IL loop was never
+# assigned (ASSIGN IO) stops there; CONT 1340 goes on to the menu, as the book shows.
+show: ERROR line 1060: ASSIGN IO needed
+type: CONT 1340
+show: iew again, or
+type: V
+show: Principal is  5000
+type:
+show: Annual interest (%)  17.53
+type:
+show: Monthly Payment 1 = 350
+type:
+show: Monthly Payment 2 = 500
+type:
+show: iew again, or
+type: E

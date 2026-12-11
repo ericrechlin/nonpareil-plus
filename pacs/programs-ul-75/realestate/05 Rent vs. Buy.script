@@ -1,0 +1,49 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Real Estate, Rent vs. Buy, sample problem (book pages 50-51; PDF pages 56-57)
+# A $75,000 house at 15% for 25 years, $15,000 down, held 5 years, against renting at $4,200 a year.
+# The prompts are the program's 25-character labels followed by "?".
+show: $ Rent vs Buy $
+show: Home purchase cost
+type: 75000
+show: Down payment
+type: 15000
+show: Closing costs
+type: 1200
+show: Mortgage interest (%)
+type: 15
+show: Mortgage term
+type: 25
+show: Annual property tax
+type: 1100
+show: Annual expenses
+type: 800
+show: Annual appreciation (%)
+type: 10
+show: Annual change in exp (%)
+type: 10
+show: Marginal tax rate (%)
+type: 40
+show: Savings account rate (%)
+type: 8
+show: Sales commission (%)
+type: 6
+show: Annual rent
+type: 4200
+show: Annual rent expense
+type: 600
+show: Annual change in rent(%)
+type: 10
+show: Annual change in exp (%)
+type: 10
+show: Holding period (years)
+type: 5
+show: Total home cost:     41796.65
+type:
+show: Total rent cost:     29304.48
+type:
+show: Gain from sale:      38979.44
+type:
+show: Ownership advantage: 26487.27
+type:
+show: iew again, or
+type: E

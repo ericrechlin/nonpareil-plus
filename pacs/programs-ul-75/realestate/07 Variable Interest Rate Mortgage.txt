@@ -1,0 +1,146 @@
+model: 75c
+title: Variable Interest Rate Mortgage
+name: VARINT
+source: HP-75 Users' Library Solutions: Real Estate, program 7, by Tom Brundage/Bill Olsen; Real Estate Microcomputing Systems, Inc. (listing book pages 75-78; PDF pages 81-84)
+# Note: After the last payment, line 1090 (DISPLAY IS "*") stops with ASSIGN IO needed on an HP-75 whose HP-IL loop was never assigned; CONT 1370 goes on to the menu.
+# Note: The printed table (answer Y) needs an HP-IL printer (":pr"); it is not checked here.
+10 ! Amortize a mortgage, given
+20 ! principal, payment and
+30 ! the term and the variable
+40 ! interest.
+50 !
+60 ! revision 11/01/82 - twb -
+70 !
+80 !
+90 ! single upper-case key in
+100 !
+110 DEF FNK$
+120 K$=KEY$ @ IF K$="" THEN 120
+130 FNK$=UPRC$(K$)
+140 END DEF
+150 !
+160 ! Round F to J decimals
+170 !
+180 DEF FNR(F,J)
+190 F=INT(F*10^J+.5)/10^J
+200 FNR=F
+210 END DEF
+220 !
+230 DIM P(10,2)
+240 Y=0 @ M=0 @ P5=0 @ I1=0 @ P4=0
+250 E=0 @ Y9=0 @ M9=0 @ DELAY 2
+260 DISP " $ Variable Interest Mortgage $"
+270 !
+280 ! Ask for input data
+290 !
+300 DISP "Principal"; @ INPUT X$ @ ON ERROR GOTO 340
+310 IF X$="" THEN 300
+320 IF X$="Q" THEN 1400
+330 P1=VAL(X$) @ P9=P1 @ OFF ERROR @ GOTO 350
+340 DISP "Oops..."; @ GOTO 300
+350 IF P1<=0 THEN 340
+360 DISP "Monthly payment"; @ INPUT X$ @ ON ERROR GOTO 400
+370 IF X$="" THEN 360
+380 IF X$="Q" THEN 1400
+390 P2=VAL(X$) @ OFF ERROR @ GOTO 410
+400 DISP "Oops..."; @ GOTO 360
+410 IF P2<=0 THEN 400
+420 !
+430 DISP "Number of interest rates"; @ INPUT X$ @ ON ERROR GOTO 470
+440 IF X$="" THEN 430
+450 IF X$="Q" THEN 1400
+460 N0=VAL(X$) @ OFF ERROR @ GOTO 480
+470 DISP "Oops..."; @ GOTO 430
+480 IF N0<=1 OR N0>10 THEN 470
+490 FOR K=1 TO N0
+500 DISP "Payment #,interest rate"; @ INPUT X$,Y$
+510 IF X$="" OR Y$="" THEN 500
+520 IF X$="Q" THEN 1400
+530 ON ERROR GOTO 560
+540 P(K,1)=VAL(X$) @ P(K,2)=VAL(Y$) @ OFF ERROR
+550 IF P(K,2)>0 THEN 570
+560 DISP "Oops..."; @ GOTO 500
+570 NEXT K
+580 IF P(1,1)#1 THEN 490
+590 N1=P(2,1) @ R=P(1,2) @ N2=1
+600 R=R/100 @ M2=R/12
+610 DISP "Beginning date (M,D,Y) "; @ INPUT X$,Y$,Z$ @ ON ERROR GOTO 640
+620 IF X$="" OR Y$="" OR Z$="" THEN 610
+630 M1=VAL(X$) @ D=VAL(Y$) @ Y=VAL(Z$) @ OFF ERROR @ GOTO 650
+640 DISP "Oops..."; @ GOTO 610
+650 IF Y<0 OR D<0 OR M1<0 THEN 640
+660 IF D>31 OR M1>12 THEN 640
+670 INPUT "Do you wish a printout? (Y/N) "; X$ @ X$=UPRC$(X$)
+680 IF X$="Y" OR X$="N" THEN 690 ELSE 670
+690 IF X$="N" THEN 750
+700 OFF IO @ RESTORE IO
+710 DISPLAY IS ":pr"
+720 !
+730 ! Compute the table values
+740 !
+750 DISP TAB(5);"Amortization Table"
+760 !
+770 M9=M9+1
+780 IF N1#M9 THEN 820
+790 N2=N2+1 @ R=P(N2,2) @ R=R/100 @ M2=R/12
+800 IF N2>=N0 THEN 820
+810 N1=P(N2+1,1)
+820 I=P1*M2
+830 I1=I1+I
+840 P3=P2-I
+850 P5=P5+P3
+860 IF P1<P2 THEN P4=P4+P1 @ GOTO 880
+870 P4=P4+P3
+880 N=P1-P3
+890 IF N>.005 THEN 920
+900 P5=P5-P3+P1 @ P3=P1
+910 N=0
+920 IF X$="N" THEN 960 ELSE DISP
+930 DISP TAB(10);STR$(M1)&"/"&STR$(D)&"/"&STR$(Y)
+940 DISP "P= ";FNR(P3,2);" I= ";FNR(I,2)
+950 GOTO 980
+960 DISP STR$(M1)&"/"&STR$(D)&"/"&STR$(Y);" P= ";FNR(P3,2);"I= ";FNR(I,2)
+970 GOSUB 1310 @ IF NUM(Q$)=8 THEN 960
+980 IF N<.005 THEN 1140
+990 IF M1=12 THEN 1020
+1000 M1=M1+1
+1010 GOTO 1120
+1020 IF X$="N" THEN 1060
+1030 DISP @ DISP TAB(10);Y;" end:"
+1040 DISP " P= ";FNR(P5,2);" I= ";FNR(I1,2) @ DISP
+1050 GOTO 1080
+1060 DISP Y;"end P=";FNR(P5,2);"I= ";FNR(I1,2)
+1070 GOSUB 1310 @ IF NUM(Q$)=8 THEN 1020
+1080 P5=0 @ I1=0
+1090 IF E=1 THEN DISPLAY IS "*" @ GOTO 1370
+1100 M1=1
+1110 Y=Y+1
+1120 P1=FNR(N,2)
+1130 GOTO 770
+1140 IF M1#1 THEN E=1 @ GOTO 1020
+1150 !
+1160 ! View the data
+1170 !
+1180 DISP "Principal is ";FNR(P9,2)
+1190 GOSUB 1310 @ IF NUM(Q$)=8 THEN 1180
+1200 DISP "Monthly payment";FNR(P2,2)
+1210 GOSUB 1310 @ IF NUM(Q$)=8 THEN 1180
+1220 FOR K=1 TO N0
+1230 DISP "Annual Interest";K;"=";FNR(P(K,2),2)
+1240 GOSUB 1310 @ IF NUM(Q$)=13 THEN 1260
+1250 K=K-2 @ IF K<1 THEN K=0
+1260 NEXT K
+1270 GOTO 1370
+1280 !
+1290 ! keyboard input subroutine
+1300 !
+1310 Q$=FNK$ @ IF NUM(Q$)#13 AND NUM(Q$)#8 AND NUM(Q$)#142 THEN 1310
+1320 IF NUM(Q$)=142 THEN 1400
+1330 RETURN
+1340 !
+1350 ! Present options menu
+1360 !
+1370 DISP CHR$(210);"un again,";CHR$(214);"iew again, or ";CHR$(197); @ INPUT "nd?";Q$
+1380 Q$=UPRC$(Q$)
+1390 ON POS('RVE',Q$)+1 GOTO 1370,240,1180,1400
+1400 DELAY 1 @ DISP @ STOP

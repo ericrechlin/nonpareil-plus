@@ -1,0 +1,132 @@
+model: 75c
+title: Internal Rate of Return
+name: IRRPV
+source: HP-75 Users' Library Solutions: Real Estate, program 4, by Tom Brundage/Bill Olsen; Real Estate Microcomputing Systems, Inc. (listing book pages 46-48; PDF pages 52-54)
+10 ! Compute the Net Present Value
+20 ! or the Internal Rate of
+30 ! Return on an investment
+40 !
+50 ! revision 11/01/82 -- twb --
+60 !
+70 DELAY 2
+80 DISP TAB(10);"$ NPV and IRR $"
+90 !
+100 ! Round X to J decimals
+110 !
+120 DEF FNR(X,J) = INT(X*10^J+.5)/10^J
+130 !
+140 ! Single upper-case key in
+150 !
+160 DEF FNK$
+170 K$=KEY$ @ IF K$="" THEN 170
+180 FNK$=UPRC$(K$)
+190 END DEF
+200 DIM C(100)
+210 GOSUB 650
+220 DISP "PRESS ";CHR$(206);"pv OR ";CHR$(201);"rr "; @ INPUT "";K$
+230 IF UPRC$(K$)="N" THEN 250
+240 IF UPRC$(K$)="I" THEN 330 ELSE 220
+250 DISP TAB(10);"Net Present Value"
+260 P=-C0
+270 ! Add Present Values for each year based on rate of D
+280 FOR J=1 TO N
+290 P=P+FNR(C(J)/D^J,2)
+300 NEXT J
+310 DISP "Net Present Value = ";P @ GOSUB 1160 @ IF NUM(Q$)=8 THEN 310
+320 GOTO 1220
+330 DISP TAB(5);"Internal Rate of Return"
+340 L=-.999
+350 I=0
+360 H=10
+370 R0=0
+380 R=(L+H)/2
+390 I=I+1 @ IF I>50 THEN 600
+400 IF R=R0 THEN 520
+410 R0=R
+420 T=0
+430 FOR J=1 TO N
+440 T=T+C(J)/(R+1)^J
+450 NEXT J
+460 IF T=C0 THEN 520
+470 IF C0>T THEN 500
+480 L=R
+490 GOTO 380
+500 H=R
+510 GOTO 380
+520 R=FNR(R*100,3)
+530 DISP "Internal Rate of Return=";R @ GOSUB 1160 @ IF NUM(Q$)=8 THEN 530
+540 GOTO 1220
+550 !
+560 ! IRR not found after 30
+570 ! tries, so stop and notify
+580 ! User of failure
+590 !
+600 DISP "IRR is out of current range" @ GOSUB 1160 @ IF NUM(Q$)=8 THEN 600
+610 R=0 @ GOTO 1220
+620 !
+630 ! Get the data
+640 !
+650 C0=0 @ N=0 @ R=0 @ D=1 @ T=0 @ P=0
+660 FOR J=1 TO 100 @ C(J)=0 @ NEXT J
+670 DISP "Investment amount? ";
+680 INPUT ""; X$ @ IF X$="" THEN 670
+690 IF X$="Q" THEN 1280
+700 ON ERROR GOTO 720
+710 C0=VAL(X$) @ OFF ERROR @ GOTO 730
+720 DISP "Oops..."; @ GOTO 670
+730 IF C0<0 THEN 720
+740 C0=FNR(C0,2)
+750 DISP "Number of periods?";
+760 INPUT ""; X$ @ IF X$="" THEN 760
+770 IF X$="Q" THEN 1280
+780 ON ERROR GOTO 800
+790 N=VAL(X$) @ OFF ERROR @ GOTO 810
+800 DISP "Oops..."; @ GOTO 750
+810 IF N<0 THEN 800
+820 DISP "Discount rate (%)?";
+830 INPUT ""; X$ @ IF X$="" THEN 900
+840 IF X$="Q" THEN 1280
+850 ON ERROR GOTO 870
+860 D=VAL(X$) @ OFF ERROR @ GOTO 880
+870 DISP "Oops..."; @ GOTO 820
+880 IF D<0 THEN 870
+890 D=D/100+1
+900 FOR J=1 TO N
+910 DISP "Cash flow for period ";J;"? ";
+920 INPUT ""; X$ @ IF X$="" THEN 910
+930 IF X$="Q" THEN 1280
+940 ON ERROR GOTO 960
+950 C(J)=VAL(X$) @ OFF ERROR @ GOTO 970
+960 DISP "Oops..."; @ GOTO 910
+970 NEXT J
+980 RETURN
+990 !
+1000 ! View data
+1010 !
+1020 DISP "Number of periods ";N @ GOSUB 1160 @ IF NUM(Q$)=8 THEN 1020
+1030 DISP "Initial investment ";C0 @ GOSUB 1160 @ IF NUM(Q$)=8 THEN 1020
+1040 DISP "Discount rate ";(D-1)*100 @ GOSUB 1160 @ IF NUM(Q$)=8 THEN 1030
+1050 FOR J=1 TO N
+1060 DISP "Cash flow in period ";J;" ";C(J)
+1070 GOSUB 1160 @ IF NUM(Q$)=13 THEN 1090
+1080 J=J-2 @ IF J<0 THEN J=0
+1090 NEXT J
+1100 DISP "Net Present Value ";P @ GOSUB 1160 @ IF NUM(Q$)=8 THEN 1040
+1110 DISP "Internal Rate of Return ";R @ GOSUB 1160 @ IF NUM(Q$)=8 THEN 1100
+1120 GOTO 1220
+1130 !
+1140 ! Keyboard input routine
+1150 !
+1160 Q$=FNK$ @ IF NUM(Q$)#13 AND NUM(Q$)#8 AND NUM(Q$)#142 THEN 1160
+1170 IF NUM(Q$)=142 THEN 1280
+1180 RETURN
+1190 !
+1200 ! Present options menu
+1210 !
+1220 DISP CHR$(210);"un again, ";CHR$(214);"iew again or ";CHR$(197);
+1230 INPUT "nd?","R"; Q$ @ Q$=UPRC$(Q$)
+1240 ON POS('RVE',Q$)+1 GOTO 1220,210,1020,1260
+1250 !
+1260 ! End of program routine
+1270 !
+1280 DELAY 1 @ DISP @ STOP

@@ -1,0 +1,77 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Real Estate, Internal Rate of Return, sample problem (book pages 42-43; PDF pages 48-49)
+# $2,000 invested; cashflows 500, 500, 750, 900, 900, 900. First the IRR (no discount
+# rate), then View of the data, then Run again with a 22% discount rate for the NPV.
+show: $ NPV and IRR $
+show: Investment amount?
+type: 2000
+show: Number of periods?
+type: 6
+show: Discount rate (%)?
+type:
+show: Cash flow for period  1 ?
+type: 500
+show: Cash flow for period  2 ?
+type: 500
+show: Cash flow for period  3 ?
+type: 750
+show: Cash flow for period  4 ?
+type: 900
+show: Cash flow for period  5 ?
+type: 900
+show: Cash flow for period  6 ?
+type: 900
+show: pv OR
+type: I
+show: Internal Rate of Return= 25.066
+type:
+show: iew again or
+type: V
+show: Number of periods  6
+type:
+show: Initial investment  2000
+type:
+show: Discount rate  0
+type:
+show: Cash flow in period  1   500
+type:
+show: Cash flow in period  2   500
+type:
+show: Cash flow in period  3   750
+type:
+show: Cash flow in period  4   900
+type:
+show: Cash flow in period  5   900
+type:
+show: Cash flow in period  6   900
+type:
+show: Net Present Value  0
+type:
+show: Internal Rate of Return  25.066
+type:
+show: iew again or
+type: R
+show: Investment amount?
+type: 2000
+show: Number of periods?
+type: 6
+show: Discount rate (%)?
+type: 22
+show: Cash flow for period  1 ?
+type: 500
+show: Cash flow for period  2 ?
+type: 500
+show: Cash flow for period  3 ?
+type: 750
+show: Cash flow for period  4 ?
+type: 900
+show: Cash flow for period  5 ?
+type: 900
+show: Cash flow for period  6 ?
+type: 900
+show: pv OR
+type: N
+show: Net Present Value =  171.01
+type:
+show: iew again or
+type: E

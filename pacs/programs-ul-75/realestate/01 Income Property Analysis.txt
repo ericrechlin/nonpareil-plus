@@ -1,0 +1,321 @@
+model: 75c
+title: Income Property Analysis
+name: PTY
+source: HP-75 Users' Library Solutions: Real Estate, program 1, by Tom Brundage/Bill Olsen; Real Estate Microcomputing Systems, Inc. (listing book pages 10-18; PDF pages 16-24)
+10 ! Given the income and
+20 ! expenses data on a real
+30 ! estate investment,compute
+40 ! the income flows, and both
+50 ! before and after tax cash
+60 ! flows. Also compute the
+70 ! Internal Rate of Return on
+80 ! that investment.
+90 !
+100 !
+110 ! Revision 11/01/82 - twb-
+120 !
+130 DELAY 2 @ DIM M(27),C(30),A$[460]
+140 !
+150 ! Round X to J decimals
+160 !
+170 DEF FNR(X,J) = INT(X*10^J+.5)/10^J
+180 !
+190 ! Single upper-case key in
+200 !
+210 DEF FNK$
+220 K$=KEY$ @ IF K$="" THEN 220
+230 FNK$=UPRC$(K$)
+240 END DEF
+250 !
+260 ! Start the program
+270 !
+280 FOR I=1 TO 441 STEP 20
+290 READ A$[I,I+19] @ NEXT I
+300 DELAY 5 @ DISP "$ Investment Property Analysis $" @ DELAY 2
+310 X1=1
+320 I6=1
+330 Y2=0
+340 DISP "Years from purchase to sale"; @ INPUT X$
+350 IF X$="" THEN 340
+360 IF X$="Q" THEN 3050
+370 ON ERROR GOTO 390
+380 M(19)=VAL(X$) @ OFF ERROR @ GOTO 400
+390 DISP "Oops..."; @ GOTO 340
+400 IF M(19)>30 THEN 390
+410 DISP "Price of property"; @ INPUT X$
+420 IF X$="" THEN 410
+430 IF X$="Q" THEN 3050
+440 ON ERROR GOTO 460
+450 M(1)=VAL(X$) @ OFF ERROR @ GOTO 470
+460 DISP "Oops..."; @ GOTO 410
+470 IF M(1)<=0 THEN 460
+480 DISP "Percent as down payment"; @ INPUT X$
+490 IF X$="" THEN 480
+500 IF X$="Q" THEN 3050
+510 ON ERROR GOTO 530
+520 M(2)=VAL(X$) @ OFF ERROR @ GOTO 540
+530 DISP "Oops..."; @ GOTO 480
+540 IF M(2)<=0 THEN 530
+550 DISP "Interest rate"; @ INPUT X$
+560 IF X$="" THEN 550
+570 IF X$="Q" THEN 3050
+580 ON ERROR GOTO 600
+590 M(3)=VAL(X$) @ OFF ERROR @ GOTO 610
+600 DISP "Oops..."; @ GOTO 550
+610 IF M(3)<=0 THEN 600
+620 DISP "Tax deduct. closing costs"; @ INPUT X$
+630 IF X$="" THEN 620
+640 IF X$="Q" THEN 3050
+650 ON ERROR GOTO 670
+660 M(17)=VAL(X$) @ OFF ERROR @ GOTO 680
+670 DISP "Oops..."; @ GOTO 620
+680 IF M(17)<0 THEN 670
+690 DISP "Non-deduct. closing costs"; @ INPUT X$
+700 IF X$="" THEN 690
+710 IF X$="Q" THEN 3050
+720 ON ERROR GOTO 740
+730 M(18)=VAL(X$) @ GOTO 750
+740 DISP "Oops..."; @ GOTO 690
+750 IF M(18)<0 THEN 740
+760 DISP "Mortgage term in years"; @ INPUT X$
+770 IF X$="" THEN 760
+780 IF X$="Q" THEN 3050
+790 ON ERROR GOTO 810
+800 M(5)=VAL(X$) @ OFF ERROR @ GOTO 820
+810 DISP "Oops..."; @ GOTO 760
+820 IF M(5)<=0 THEN 810
+830 DISP "Value of the land"; @ INPUT X$
+840 IF X$="" THEN 830
+850 IF X$="Q" THEN 3050
+860 ON ERROR GOTO 880
+870 M(6)=VAL(X$) @ OFF ERROR @ GOTO 890
+880 DISP "Oops..."; @ GOTO 830
+890 IF M(6)<0 THEN 880
+900 DISP "Monthly rental income"; @ INPUT X$
+910 IF X$="" THEN 900
+920 IF X$="Q" THEN 3050
+930 ON ERROR GOTO 950
+940 M(7)=VAL(X$) @ OFF ERROR @ GOTO 960
+950 DISP "Oops..."; @ GOTO 900
+960 IF M(7)<0 THEN 950
+970 DISP "Estimated vacancy rate"; @ INPUT X$
+980 IF X$="" THEN 970
+990 IF X$="Q" THEN 3050
+1000 ON ERROR GOTO 1020
+1010 M(4)=VAL(X$) @ OFF ERROR @ GOTO 1030
+1020 DISP "Oops..."; @ GOTO 970
+1030 IF M(4)<0 THEN 1020
+1040 DISP "Annual utilities"; @ INPUT X$
+1050 IF X$="" THEN 1040
+1060 IF X$="Q" THEN 3050
+1070 ON ERROR GOTO 1090
+1080 M(8)=VAL(X$) @ OFF ERROR @ GOTO 1100
+1090 DISP "Oops..."; @ GOTO 1040
+1100 IF M(8)<0 THEN 1090
+1110 DISP "Annual property taxes"; @ INPUT X$
+1120 IF X$="" THEN 1110
+1130 IF X$="Q" THEN 3050
+1140 ON ERROR GOTO 1160
+1150 M(9)=VAL(X$) @ OFF ERROR @ GOTO 1170
+1160 DISP "Oops..."; @ GOTO 1110
+1170 IF M(9)<0 THEN 1160
+1180 DISP "Maint. as % of rental"; @ INPUT X$
+1190 IF X$="" THEN 1180
+1200 IF X$="Q" THEN 3050
+1210 ON ERROR GOTO 1230
+1220 M(10)=VAL(X$) @ OFF ERROR @ GOTO 1240
+1230 DISP "Oops..." @ GOTO 1180
+1240 IF M(10)<0 THEN 1230
+1250 DISP "Annual ins. costs"; @ INPUT X$
+1260 IF X$="" THEN 1250
+1270 IF X$="Q" THEN 3050
+1280 ON ERROR GOTO 1300
+1290 M(11)=VAL(X$) @ OFF ERROR @ GOTO 1310
+1300 DISP "Oops..."; @ GOTO 1250
+1310 IF M(11)<0 THEN 1300
+1320 DISP "Other annual expenses"; @ INPUT X$
+1330 IF X$="" THEN 1320
+1340 IF X$="Q" THEN 3050
+1350 ON ERROR GOTO 1370
+1360 M(12)=VAL(X$) @ OFF ERROR @ GOTO 1380
+1370 DISP "Oops..."; @ GOTO 1320
+1380 IF M(12)<0 THEN 1370
+1390 DISP "Depreciation rate (%/yr)"; @ INPUT X$
+1400 IF X$="" THEN 1390
+1410 IF X$="Q" THEN 3050
+1420 ON ERROR GOTO 1440
+1430 M(13)=VAL(X$) @ OFF ERROR @ GOTO 1450
+1440 DISP "Oops..."; @ GOTO 1390
+1450 IF M(13)<0 THEN 1440
+1460 DISP "Marginal income tax bracket"; @ INPUT X$
+1470 IF X$="" THEN 1460
+1480 IF X$="Q" THEN 3050
+1490 ON ERROR GOTO 1510
+1500 M(14)=VAL(X$) @ OFF ERROR @ GOTO 1520
+1510 DISP "Oops..."; @ GOTO 1460
+1520 IF M(14)<0 THEN 1510
+1530 DISP "Inflation factor"; @ INPUT X$
+1540 IF X$="" THEN 1530
+1550 IF X$="Q" THEN 3050
+1560 ON ERROR GOTO 1580
+1570 M(15)=VAL(X$) @ OFF ERROR @ GOTO 1590
+1580 DISP "Oops..."; @ GOTO 1530
+1590 IF M(15)<0 THEN 1580
+1600 DISP "Appreciation % per year"; @ INPUT X$
+1610 IF X$="" THEN 1600
+1620 IF X$="Q" THEN 3050
+1630 ON ERROR GOTO 1650
+1640 M(16)=VAL(X$) @ OFF ERROR @ GOTO 1660
+1650 DISP "Oops..."; @ GOTO 1600
+1660 IF M(16)<0 THEN 1650
+1670 DISP "Sales Commission %"; @ INPUT X$
+1680 IF X$="" THEN 1670
+1690 IF X$="Q" THEN 3050
+1700 ON ERROR GOTO 1720
+1710 M(20)=VAL(X$) @ OFF ERROR @ GOTO 1730
+1720 DISP "Oops..."; @ GOTO 1670
+1730 IF M(20)<0 THEN 1670
+1740 DISP "     Cashflow and income"
+1750 M(21)=M(1)-M(2)/100*M(1)
+1760 M(22)=M(1)-M(6) @ M(24)=M(22)
+1770 M(25)=M(21)
+1780 GOSUB 2120
+1790 !
+1800 ! Display the cashflow for each year
+1810 !
+1820 DELAY 1 @ DISP @ DELAY 2 @ Y2=Y2+1 @ DISP TAB(5);"Year ";Y2;" cashflows"
+1830 P1=1+(Y2-1)*12
+1840 P2=P1+11
+1850 GOSUB 2260
+1860 O1=12*M(7)*(100-M(4))/100*I6
+1870 I6=I6*(1+M(15)/100)
+1880 O3=M(24)*M(13)/100
+1890 O4=(M(8)+M(9)+M(11)+M(12))*I6+O1*M(10)/100
+1900 O5=O2+O3+O4
+1910 O6=O1-O5
+1920 O7=O6*(-M(14)/100)
+1930 O8=O1-M(23)-O4
+1940 O9=O8+O7
+1950 C(Y2)=O9
+1960 M(24)=M(24)-O3
+1970 M(25)=M(25)-M(23)+O2
+1980 !
+1990 DISP "Gross rental income";FNR(O1,2) @ GOSUB 2990 @ IF NUM(Q$)=8 THEN 1990
+2000 DISP "Interest expense";FNR(O2,2) @ GOSUB 2990 @ IF NUM(Q$)=8 THEN 1990
+2010 DISP "Depreciation";FNR(O3,2) @ GOSUB 2990 @ IF NUM(Q$)=8 THEN 2000
+2020 DISP "Other expenses";FNR(O4,2) @ GOSUB 2990 @ IF NUM(Q$)=8 THEN 2010
+2030 DISP "Total expenses";FNR(O5,2) @ GOSUB 2990 @ IF NUM(Q$)=8 THEN 2020
+2040 DISP "Net income";FNR(O6,2) @ GOSUB 2990 @ IF NUM(Q$)=8 THEN 2030
+2050 DISP "Cashflow";FNR(O8,2) @ GOSUB 2990 @ IF NUM(Q$)=8 THEN 2040
+2060 DISP "After tax cashflow";FNR(O9,2) @ GOSUB 2990 @ IF NUM(Q$)=8 THEN 2050
+2070 IF Y2<M(19) THEN 1820
+2080 GOTO 2320
+2090 !
+2100 ! Compute the payments
+2110 !
+2120 S3=M(21)
+2130 V1=M(21)
+2140 J8=M(3)/1200
+2150 N=M(5)*12
+2160 Z0=1+J8
+2170 R=Z0^(-N)
+2180 P=-V1/((1-R)/J8)
+2190 P=FNR(P,2)
+2200 M(23)=-12*P
+2210 RETURN
+2220 !
+2230 ! Compute the annual
+2240 ! interest expenses
+2250 !
+2260 O2=0
+2270 FOR I=P1 TO P2
+2280 S2=J8*S3 @ S2=FNR(S2,2) @ S3=S3+S2+P @ O2=O2+S2
+2290 NEXT I
+2300 RETURN
+2310 !
+2320 C(0)=-M(1)*M(2)/100-M(18)-M(17)*(100-M(14))/100
+2330 A2=C(M(19))
+2340 G1=M(1)*(1+M(16)/100)^M(19)
+2350 S=1-M(20)/100
+2360 T=(M(22)-M(24))*M(14)/100+(G1*S-M(1))*.4*M(14)/100
+2370 C(M(19))=A2+G1*.94-T-M(25)
+2380 !
+2390 ! Display summary data
+2400 !
+2410 DISP "Summary of after-tax cashflows" @ GOSUB 2990 @ IF NUM(Q$)=8 THEN 2410
+2420 FOR I=0 TO M(19)
+2430 C(I)=FNR(C(I),2)
+2440 DISP "Year";I;" Cashflow ";C(I) @ GOSUB 2990 @ IF NUM(Q$)=13 THEN 2460
+2450 I=I-2 @ IF I<1 THEN I=0
+2460 NEXT I
+2470 DISP "Final sale price";FNR(G1,2) @ GOSUB 2990 @ IF NUM(Q$)=8 THEN 2420
+2480 DISP "Proceeds in year";M(19);"=";FNR(G1*.94,2) @ GOSUB 2990 @ IF NUM(Q$)=8 THEN 2470
+2490 !
+2500 ! Compute the internal
+2510 ! rate of return.
+2520 !
+2530 DISP "   Internal Rate of Return"
+2540 !
+2550 Z1=-.999 @ Z2=10
+2560 Z3=0 @ J9=0
+2570 Z=(Z1+Z2)/2
+2580 J9=J9+1 @ IF J9>50 THEN 2790
+2590 IF Z=Z3 THEN 2710
+2600 Z3=Z
+2610 X9=0
+2620 FOR J=1 TO M(19)
+2630 X9=X9+C(J)/(Z+1)^J
+2640 NEXT J
+2650 IF X9=-C(0) THEN 2710
+2660 IF -C(0)>X9 THEN 2690
+2670 Z1=Z
+2680 GOTO 2570
+2690 Z2=Z
+2700 GOTO 2570
+2710 DISP "At appr.";M(16);"%; IRR is ";FNR(Z*100,2)
+2720 GOSUB 2990 @ IF NUM(Q$)=8 THEN 2710
+2730 GOTO 3050
+2740 !
+2750 ! IRR not found after 50
+2760 ! tries, so stop and notify
+2770 ! User of failure
+2780 !
+2790 Z=0 @ DISP " Unable to compute IRR" @ GOSUB 2990 @ IF NUM(Q$)=8 THEN 2790
+2800 GOTO 3050
+2810 !
+2820 ! View the data
+2830 !
+2840 FOR J=1 TO 23
+2850 DISP A$[J*20-19,J*20];" ";M(J) @ GOSUB 2990 @ IF NUM(Q$)=13 THEN 2870
+2860 J=J-2 @ IF J<1 THEN J=0
+2870 NEXT J
+2880 FOR J=0 TO M(19)
+2890 DISP "Year";J;" Cashflow";C(J) @ GOSUB 2990 @ IF NUM(Q$)=13 THEN 2910
+2900 J=J-2 @ IF J<1 THEN J=0
+2910 NEXT J
+2920 DISP "Final Sale Price";FNR(G1,2) @ GOSUB 2990 @ IF NUM(Q$)=8 THEN 2840
+2930 DISP "Proceeds in year";M(19);"=";FNR(G1*.94,0) @ GOSUB 2990 @ IF NUM(Q$)=8 THEN 2920
+2940 DISP "Internal Rate of Return";FNR(Z*100,3) @ GOSUB 2990 @ IF NUM(Q$)=8 THEN GOTO 2930
+2950 GOTO 3050
+2960 !
+2970 ! keyboard input routine
+2980 !
+2990 Q$=FNK$ @ IF NUM(Q$)#13 AND NUM(Q$)#8 AND NUM(Q$)#142 THEN 2990
+3000 IF NUM(Q$)=142 THEN 3050
+3010 RETURN
+3020 !
+3030 ! Present options menu
+3040 !
+3050 DISP CHR$(210);"un again,";CHR$(214);"iew again, or ";CHR$(197);
+3060 INPUT "nd?"; Q$ @ Q$=UPRC$(Q$)
+3070 ON POS('RVE',Q$)+1 GOTO 3050,300,2840,3110
+3080 !
+3090 ! end of program routine
+3100 !
+3110 DELAY 1 @ DISP @ STOP
+3120 DATA Price of property,Percent as down pmt,Interest rate,Vacancy rate
+3130 DATA Mortgage term in yrs,Value of land,Monthly rental,Annual utilities
+3140 DATA Annual property tax,Maint. as % of rent,Annual ins costs,Other expenses
+3150 DATA Depreciation rate %,Marginal tax rate,Inflation rate,Appreciation
+3160 DATA Tax deduct. closing,Non-deduct. closing,Life of investment,Sales commission %
+3170 DATA Down payment,Value of buildings,Annual payment

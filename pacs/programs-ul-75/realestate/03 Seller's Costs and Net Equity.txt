@@ -1,0 +1,101 @@
+model: 75c
+title: Seller's Costs and Net Equity
+name: SELLER
+source: HP-75 Users' Library Solutions: Real Estate, program 3, by Tom Brundage/Bill Olsen; Real Estate Microcomputing Systems, Inc. (listing book pages 38-40; PDF pages 44-46)
+10 ! estimate of seller's costs
+20 !
+30 ! computes an estimate of the
+40 ! seller's costs and net equity
+50 ! from a sale of real property
+60 !
+70 ! revision 11/01/82
+80 DIM V(23),A$[506]
+90 ! single upper-case key in
+100 !
+110 DEF FNK$
+120 K$=KEY$ @ IF K$="" THEN 120
+130 FNK$=UPRC$(K$)
+140 END DEF
+150 !
+160 ! round to J digits
+170 !
+180 DEF FNR(F,J)
+190 F=INT(F*10^J+.5)/10^J
+200 FNR=F
+210 END DEF
+220 !
+221 RESTORE 890
+222 FOR I=1 TO 23
+223 READ A$[I*22-21,I*22] @ NEXT I
+230 ! data entry loop
+240 !
+250 DELAY 2
+260 DISP " $ Estimate of seller's cost $ "
+270 FOR I=1 TO 23 @ V(I)=0 @ NEXT I @ C=0 @ R=0
+280 FOR I=1 TO 23
+290 DISP A$[I*22-21,I*22];
+300 IF V(I) THEN DISP V(I);
+310 INPUT X$ @ IF X$="" THEN 380
+320 IF X$="Q" THEN 880
+330 ON ERROR GOTO 350
+340 V(I)=VAL(X$) @ OFF ERROR @ GOTO 360
+350 DISP "Oops..."; @ GOTO 290
+360 IF V(I)<0 THEN 350
+370 V(I)=FNR(V(I),2)
+380 NEXT I
+390 FOR I=1 TO 5 @ R=R+V(I) @ NEXT I
+400 FOR I=6 TO 23 @ C=C+V(I) @ NEXT I
+410 R=FNR(R,2) @ C=FNR(C,2)
+420 E=R-C
+430 !
+440 ! output results
+450 !
+460 !
+470 DISP "Total Est. Receipts ";R
+480 GOSUB 820 @ IF NUM(Q$)=8 THEN 470
+490 DISP "Total Est. Costs ";C
+500 GOSUB 820 @ IF NUM(Q$)=8 THEN 490
+510 DISP "Approximate Net Equity";E
+520 GOSUB 820 @ IF NUM(Q$)=8 THEN 490
+530 GOTO 760
+540 !
+550 ! View the data
+560 !
+570 FOR I=1 TO 5 @ DISP A$[I*22-21,I*22];'=';V(I)
+580 GOSUB 820
+590 IF NUM(Q$)=13 THEN 610
+600 I=I-2 @ IF I<0 THEN I=0
+610 NEXT I
+620 DISP "  Total est. receipts ";R
+630 GOSUB 820 @ IF NUM(Q$)=8 THEN 570
+640 FOR I=6 TO 23 @ DISP A$[I*22-21,I*22];'=';V(I)
+650 GOSUB 820
+660 IF NUM(Q$)=13 THEN 680
+670 I=I-2 @ IF I<5 THEN I=5
+680 NEXT I
+690 DISP "  Total est. costs ";C
+700 GOSUB 820 @ IF NUM(Q$)=8 THEN 900
+710 DISP "Approximate net equity ";E
+720 GOSUB 820 @ IF NUM(Q$)=8 THEN 690
+730 !
+740 ! present menu
+750 !
+760 DISP CHR$(210);"un again,";CHR$(214);"iew again, or ";CHR$(197);
+770 INPUT "nd ","R"; Q$ @ Q$=UPRC$(Q$)
+780 ON POS('RVE',Q$)+1 GOTO 760,260,570,880
+790 !
+800 ! keyboard input subroutine
+810 !
+820 Q$=FNK$ @ IF NUM(Q$)#13 AND NUM(Q$)#8 AND NUM(Q$)#142 THEN 820
+830 IF NUM(Q$)=142 THEN 880
+840 RETURN
+850 !
+860 ! end of program routine
+870 !
+880 DELAY 1 @ DISP @ STOP
+890 DATA Sale price,Reserve account,Tax pro-rate 6/30,Insurance pro-rate
+900 DATA Other receipts,Title ins. policy,Escrow fee,Brokerage fee
+910 DATA First loan balance,Second loan balance,Interest to closing,Prepayment penalty
+920 DATA Tax pro-rate 7/1,Delinquent taxes,City or county liens,Recording costs
+930 DATA Document preparation,Attorney fees,Collect. escrow fee,Loan discount points
+940 DATA Required repairs,Judgements,Other costs

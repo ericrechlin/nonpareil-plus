@@ -1,0 +1,61 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Real Estate, Variable Interest Rate Mortgage, sample problem (book pages 70-71; PDF pages 76-77)
+# $1,000 at $100 a month: 15% from payment 1, 18% from payment 6; first payment August 10, 1983; no printout.
+show: $ Variable Interest Mortgage $
+show: Principal?
+type: 1000
+show: Monthly payment?
+type: 100
+show: Number of interest rates?
+type: 2
+show: Payment #,interest rate?
+type: 1,15
+show: Payment #,interest rate?
+type: 6,18
+show: Beginning date (M,D,Y) ?
+type: 8,10,1983
+show: Do you wish a printout? (Y/N)
+type: N
+show: Amortization Table
+show: 8/10/1983 P=  87.5 I=  12.5
+type:
+show: 9/10/1983 P=  88.59 I=  11.41
+type:
+show: 10/10/1983 P=  89.7 I=  10.3
+type:
+show: 11/10/1983 P=  90.82 I=  9.18
+type:
+show: 12/10/1983 P=  91.96 I=  8.04
+type:
+show: 1983 end P= 448.57 I=  51.43
+type:
+show: 1/10/1984 P=  91.73 I=  8.27
+type:
+show: 2/10/1984 P=  93.1 I=  6.9
+type:
+show: 3/10/1984 P=  94.5 I=  5.5
+type:
+show: 4/10/1984 P=  95.92 I=  4.08
+type:
+show: 5/10/1984 P=  97.36 I=  2.64
+type:
+show: 6/10/1984 P=  78.82 I=  1.18
+type:
+show: 1984 end P= 551.43 I=  28.57
+type:
+# Line 1090 cancels the printer with DISPLAY IS "*": an HP-75 whose HP-IL loop was never
+# assigned (ASSIGN IO) stops there; CONT 1370 goes on to the menu, as the book shows.
+show: ERROR line 1090: ASSIGN IO needed
+type: CONT 1370
+show: iew again, or
+type: V
+show: Principal is  1000
+type:
+show: Monthly payment 100
+type:
+show: Annual Interest 1 = 15
+type:
+show: Annual Interest 2 = 18
+type:
+show: iew again, or
+type: E

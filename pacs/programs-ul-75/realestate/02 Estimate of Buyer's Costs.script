@@ -1,0 +1,124 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Real Estate, Estimate of Buyer's Costs, sample problem (book pages 20-22; PDF pages 26-28)
+# Sale price 125000, loan 97000, survey 550, appraisal 723, title insurance 60, tax reserve 1425,
+# escrow 275, attorney 900, fire insurance policy 142.15; mortgage payment 1100, annual tax 2793,
+# annual insurance 201. Then the book's review of the data (V) and End.
+show: Estimate of buyer's cost
+show: Sale price
+type: 125000
+show: Loan balance
+type: 97000
+show: Loan fee
+type:
+show: Credit report
+type:
+show: Survey costs
+type: 550
+show: Appraisal costs
+type: 723
+show: Tax service fee
+type:
+show: Recording fee
+type:
+show: Interest on 1st pmt
+type:
+show: Mortgagee title ins
+type: 60
+show: Tax reserve
+type: 1425
+show: Fire ins. reserve
+type:
+show: Escrow fees
+type: 275
+show: Tax pro-rates
+type:
+show: Document preparation
+type:
+show: Attorney fees
+type: 900
+show: Coll. escrow fee
+type:
+show: Pest/dry rot inspec.
+type:
+show: Fire ins. policy
+type: 142.15
+show: Other
+type:
+show: Mortgage payment
+type: 1100
+show: Annual real est. tax
+type: 2793
+show: Annual ins. premium
+type: 201
+show: Down Payment         28000
+type:
+show: Total est. costs 4075.15
+type:
+show: Est. cash outlay 32075.15
+type:
+show: Mortgage payment     1100
+type:
+show: Monthly Taxes        232.75
+type:
+show: Monthly insurance    16.75
+type:
+show: Total Monthly Payment 1349.5
+type:
+show: iew again, or
+type: V
+show: Sale price           = 125000
+type:
+show: Loan balance         = 97000
+type:
+show: Down Payment         28000
+type:
+show: Loan fee             = 0
+type:
+show: Credit report        = 0
+type:
+show: Survey costs         = 550
+type:
+show: Appraisal costs      = 723
+type:
+show: Tax service fee      = 0
+type:
+show: Recording fee        = 0
+type:
+show: Interest on 1st pmt  = 0
+type:
+show: Mortgagee title ins  = 60
+type:
+show: Tax reserve          = 1425
+type:
+show: Fire ins. reserve    = 0
+type:
+show: Escrow fees          = 275
+type:
+show: Tax pro-rates        = 0
+type:
+show: Document preparation = 0
+type:
+show: Attorney fees        = 900
+type:
+show: Coll. escrow fee     = 0
+type:
+show: Pest/dry rot inspec. = 0
+type:
+show: Fire ins. policy     = 142.15
+type:
+show: Other                = 0
+type:
+show: Total est. costs 4075.15
+type:
+show: Est. cash outlay 32075.15
+type:
+show: Mortgage payment     1100
+type:
+show: Monthly Taxes        232.75
+type:
+show: Monthly insurance    16.75
+type:
+show: Total Monthly Payment 1349.5
+type:
+show: iew again, or
+type: E

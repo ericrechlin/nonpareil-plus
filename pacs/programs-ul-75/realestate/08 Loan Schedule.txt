@@ -1,0 +1,163 @@
+model: 75c
+title: Loan Schedule
+name: LOAN
+source: HP-75 Users' Library Solutions: Real Estate, program 8, by Tom Brundage/Bill Olsen; Real Estate Microcomputing Systems, Inc. (listing book pages 85-88; PDF pages 91-94)
+# Note: After the last year-end total, line 1270 (DISPLAY IS "*") stops with ASSIGN IO needed on an HP-75 whose HP-IL loop was never assigned; CONT 1540 goes on to the menu.
+# Note: The printed schedule (answer Y) needs an HP-IL printer (":PR"); it is not checked here.
+10 ! Amortize a mortgage, given
+20 ! principal, interest, and
+30 ! either the term or the
+40 ! payment, or both.
+50 !
+60 ! Revision 11/01/82 - twb -
+70 !
+80 ! Single upper-case key in
+90 !
+100 DEF FNK$
+110 K$=KEY$ @ IF K$="" THEN 110
+120 FNK$=UPRC$(K$)
+130 END DEF
+140 !
+150 ! Round F to J decimals
+160 !
+170 DEF FNR(F,J)
+180 F=INT(F*10^J+.5)/10^J
+190 FNR=F
+200 END DEF
+210 !
+220 Y=0 @ M=0 @ P5=0 @ I1=0 @ P4=0
+230 E=0 @ Y9=0 @ DELAY 2
+240 DISP "    $ Mortgage Amortization $"
+250 !
+260 ! Ask for input data
+270 !
+280 DISP "Principal"; @ INPUT X$ @ ON ERROR GOTO 320
+290 IF X$="" THEN 280
+300 IF X$="Q" THEN 1570
+310 P1=VAL(X$) @ P9=P1 @ OFF ERROR @ GOTO 330
+320 DISP "Oops..."; @ GOTO 280
+330 IF P1<=0 THEN 320
+340 DISP "Annual interest rate (%)"; @ INPUT X$ @ ON ERROR GOTO 380
+350 IF X$="" THEN 340
+360 IF X$="Q" THEN 1570
+370 R=VAL(X$) @ OFF ERROR @ GOTO 390
+380 DISP "Oops..."; @ GOTO 340
+390 IF R<=0 THEN 380
+400 R=R/100 @ M2=R/12
+410 DISP "Monthly Payment "; @ INPUT X$ @ ON ERROR GOTO 450
+420 IF X$="" THEN 410
+430 IF X$="Q" THEN 1570
+440 P2=VAL(X$) @ OFF ERROR @ GOTO 460
+450 DISP "Oops..."; @ GOTO 410
+460 IF P2<0 THEN 450
+470 DISP "Term in years,months "; @ INPUT X$,Y$ @ ON ERROR GOTO 510
+480 IF X$="" OR Y$="" THEN 470
+490 IF X$="Q" THEN 1570
+500 Y0=VAL(X$) @ M=VAL(Y$) @ OFF ERROR @ GOTO 520
+510 DISP "Oops..."; @ GOTO 470
+520 IF Y0<0 OR M<0 THEN 510
+530 M0=Y0*12+M
+540 IF P2=0 AND Y0=0 AND M=0 THEN 450
+550 IF P2=0 THEN 650
+560 IF Y0=0 AND M=0 THEN 750
+570 T1=Y0 @ T=M @ GOTO 840
+580 !
+590 ! The monthly payment is
+600 ! not known, so solve for
+610 ! it, using then following
+620 ! formula:
+630 ! p2=p1*(m2*(1+m2)^m0)/((1+m2)^m0-1)
+640 !
+650 P2=P1*(M2*(1+M2)^M0)/((1+M2)^M0-1)
+660 DISP "Monthly Payment is ";FNR(P2,2) @ GOSUB 1480 @ IF NUM(Q$)=8 THEN 660
+670 GOTO 840
+680 !
+690 ! Term is unknown, sosolve
+700 ! for it. Use the following
+710 ! formula:
+720 !
+730 ! y9=-(log(1-p1*r/12*p2)/(log(1-m2)*12)
+740 !
+750 S1=P1*R
+760 S2=12*P2
+770 S3=1+M2
+780 Y9=-LOG(1-S1/S2)/(LOG(S3)*12)
+790 T=INT(Y9*12+.5)
+800 T1=INT(T/12)
+810 T=T-T1*12
+820 DISP "Term is ";T1;"years";T;"months" @ GOSUB 1480 @ IF NUM(Q$)=8 THEN 820
+830 Y0=T1 @ M=T
+840 DISP "Beginning date (M,D,Y) "; @ INPUT X$,Y$,Z$ @ ON ERROR GOTO 870
+850 IF X$="" OR Y$="" OR Z$="" THEN 840
+860 M1=VAL(X$) @ D=VAL(Y$) @ Y=VAL(Z$) @ OFF ERROR @ GOTO 880
+870 DISP "Oops..."; @ GOTO 840
+880 IF Y<0 OR D<0 OR M1<0 THEN 870
+890 IF D>31 OR M1>12 THEN 870
+900 !
+910 ! Compute the table values
+920 !
+930 INPUT "Do you wish a printout? (Y/N)"; X$ @ X$=UPRC$(X$)
+940 IF X$='Y' OR X$='N' THEN 950 ELSE 930
+950 IF X$='N' THEN 970
+960 OFF IO @ RESTORE IO @ DISPLAY IS ":PR"
+970 DISP TAB(5);"Amortization Table"
+980 !
+990 I=P1*M2
+1000 I1=I1+I
+1010 P3=P2-I
+1020 P5=P5+P3
+1030 IF P1<P2 THEN P4=P4+P1 @ GOTO 1050
+1040 P4=P4+P3
+1050 N=P1-P3
+1060 IF N>.005 THEN 1100
+1070 P5=P5-P3+P1
+1080 P3=P1
+1090 N=0
+1100 IF X$='N' THEN 1140
+1110 DISP TAB(8);STR$(M1)&'/'&STR$(D)&'/'&STR$(Y)
+1120 DISP ' P= ';FNR(P3,2);' I= ';FNR(I,2) @ DISP
+1130 GOTO 1160
+1140 DISP STR$(M1)&"/"&STR$(D)&"/"&STR$(Y);" P= ";FNR(P3,2);"I= ";FNR(I,2)
+1150 GOSUB 1480 @ IF NUM(Q$)=8 THEN 1140
+1160 IF N<.005 THEN GOTO 1320
+1170 IF M1=12 THEN 1200
+1180 M1=M1+1
+1190 GOTO 1300
+1200 IF X$='N' THEN 1240
+1210 DISP @ DISP TAB(8);Y;' End:'
+1220 DISP ' P= ';FNR(P5,2);' I= ';FNR(I1,2) @ DISP @ DISP @ DISP
+1230 GOTO 1260
+1240 DISP Y;"end P=";FNR(P5,2);"I=";FNR(I1,2)
+1250 GOSUB 1480 @ IF NUM(Q$)=8 THEN 1240
+1260 P5=0 @ I1=0
+1270 IF E=1 THEN DISPLAY IS "*" @ GOTO 1540
+1280 M1=1
+1290 Y=Y+1
+1300 P1=N
+1310 GOTO 990
+1320 IF M1#1 THEN E=1 @ GOTO 1200
+1330 !
+1340 ! View the data
+1350 !
+1360 DISP "Principal is ";FNR(P9,2)
+1370 GOSUB 1480 @ IF NUM(Q$)=8 THEN 1360
+1380 DISP "Annual interest (%) ";FNR(R*100,2)
+1390 GOSUB 1480 @ IF NUM(Q$)=8 THEN 1360
+1400 DISP "Monthly Payment ";FNR(P2,2)
+1410 GOSUB 1480 @ IF NUM(Q$)=8 THEN 1380
+1420 DISP "Term is";Y0;"years";M;"months"
+1430 GOSUB 1480 @ IF NUM(Q$)=8 THEN 1400
+1440 GOTO 1540
+1450 !
+1460 ! Keyboard input subroutine
+1470 !
+1480 Q$=FNK$ @ IF NUM(Q$)#13 AND NUM(Q$)#8 AND NUM(Q$)#142 THEN 1480
+1490 IF NUM(Q$)=142 THEN 1570
+1500 RETURN
+1510 !
+1520 ! Present options menu
+1530 !
+1540 DISP CHR$(210);"un again,";CHR$(214);"iew again, or ";CHR$(197); @ INPUT "nd?";Q$
+1550 Q$=UPRC$(Q$)
+1560 ON POS('RVE',Q$)+1 GOTO 1540,220,1360,1570
+1570 DELAY 1 @ DISP @ STOP

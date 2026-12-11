@@ -1,0 +1,114 @@
+model: 75c
+title: Rent vs. Buy
+name: RENTBUY
+source: HP-75 Users' Library Solutions: Real Estate, program 5, by Tom Brundage/Bill Olsen; Real Estate Microcomputing Systems, Inc. (listing book pages 56-58; PDF pages 62-64)
+10 ! Compute the costs of
+20 ! buying a house, and the
+30 ! costs of renting a house,
+40 ! and compare the
+50 ! advantages of ownership or
+60 ! renting
+70 !
+80 ! Revision 11/01/82 - twb -
+90 !
+100 DELAY 2
+110 !
+120 ! Round X to P decimals
+130 !
+140 DEF FNR(X,P) = INT(X*10^P+.5)/10^P
+150 !
+160 ! Single upper-case key in
+170 !
+180 DEF FNK$
+190 K$=KEY$ @ IF K$="" THEN 190
+200 FNK$=UPRC$(K$)
+210 END DEF
+220 DIM A(17),B(4),C(11),B$[80],A$[425]
+221 FOR I=1 TO 17
+222 READ A$[I*25-24,I*25] @ NEXT I
+230 FOR I=1 TO 4
+240 READ B$[I*20-19,I*20] @ NEXT I
+250 !
+260 ! Input the data
+270 !
+280 DISP "       $ Rent vs Buy $"
+290 RESTORE 1030 @ FOR I=1 TO 17
+300 DISP A$[I*25-24,I*25]; @ INPUT X$ @ ON ERROR GOTO 340
+310 IF X$="" THEN 300
+320 IF X$="Q" THEN 960
+330 A(I)=VAL(X$) @ OFF ERROR @ GOTO 350
+340 DISP "Oops..."; @ GOTO 300
+350 NEXT I
+360 DISP
+370 FOR I=1 TO 11 @ C(I)=0 @ NEXT I
+380 T1=1/(1+A(4)/1200) @ T2=A(4)/1200 @ T3=A(1)-A(2)
+390 C(4)=T3*T2/(1-T1^(12*A(5)))
+400 C(3)=A(1)-A(2)
+410 FOR I=1 TO 12*A(17)
+420 I1=C(3)*A(4)/1200
+430 P1=C(4)-I1
+440 C(3)=C(3)-P1
+450 C(1)=C(1)+I1
+460 C(2)=C(2)+P1
+470 NEXT I
+480 FOR I=1 TO A(17)
+490 I9=I-1
+500 C(5)=C(5)+A(7)*(1+A(9)/100)^I9
+510 NEXT I
+520 FOR I=1 TO A(17)
+530 I9=I-1
+540 C(6)=C(6)+A(6)*(1+A(8)/100)^I9
+550 NEXT I
+560 T1=A(2)+A(3) @ T2=1+A(11)/100
+570 C(7)=T1*T2^A(17)-T1
+580 C(8)=(C(1)+C(6)+C(7))*A(10)/100
+590 FOR I=1 TO A(17)
+600 I9=I-1
+610 C(9)=C(9)+A(13)*(1+A(15)/100)^I9
+620 C(10)=C(10)+A(14)*(1+A(16)/100)^I9
+630 NEXT I
+640 B(1)=C(1)+C(2)+C(5)+C(6)+C(7)-C(8)
+650 B(2)=C(9)+C(10)
+660 C(11)=A(1)*(1+A(8)/100)^A(17)
+670 B(3)=C(11)-C(11)*A(12)/100-C(3)-A(2)-A(3)
+680 B(4)=B(2)+B(3)-B(1)
+690 !
+700 ! View the results
+710 !
+720 FOR I=1 TO 4
+730 DISP B$[I*20-19,I*20];FNR(B(I),2) @ GOSUB 900
+740 IF NUM(Q$)=13 THEN 760
+750 I=I-2 @ IF I<1 THEN I=0
+760 NEXT I
+770 GOTO 960
+780 !
+790 ! View the data
+800 !
+810 FOR I=1 TO 17
+820 DISP A$[I*25-24,I*25];FNR(A(I),2) @ GOSUB 900
+830 IF NUM(Q$)=13 THEN 850
+840 I=I-2 @ IF I<1 THEN I=0
+850 NEXT I
+860 GOTO 720
+870 !
+880 ! Keyboard input routine
+890 !
+900 Q$=FNK$ @ IF NUM(Q$)#13 AND NUM(Q$)#8 AND NUM(Q$)#142 THEN 900
+910 IF NUM(Q$)=142 THEN 960
+920 RETURN
+930 !
+940 ! Present options menu
+950 !
+960 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);
+970 INPUT "nd?"; Q$ @ Q$=UPRC$(Q$)
+980 ON POS('RVE',Q$)+1 GOTO 960,280,810,1020
+990 !
+1000 ! End of program routine
+1010 !
+1020 DELAY 1 @ DISP @ STOP
+1030 DATA Home purchase cost,Down payment,Closing costs,Mortgage interest (%)
+1040 DATA Mortgage term,Annual property tax,Annual expenses
+1050 DATA Annual appreciation (%),Annual change in exp (%),Marginal tax rate (%)
+1060 DATA Savings account rate (%),Sales commission (%),Annual rent,Annual rent expense
+1070 DATA Annual change in rent(%),Annual change in exp (%),Holding period (years)
+1080 DATA Total home cost:,Total rent cost:,Gain from sale:,Ownership advantage:

@@ -1,0 +1,119 @@
+model: 75c
+title: Estimate of Buyer's Costs
+name: BUYER
+source: HP-75 Users' Library Solutions: Real Estate, program 2, by Tom Brundage/Bill Olsen; Real Estate Microcomputing Systems, Inc. (listing book pages 27-29; PDF pages 33-35)
+10 ! estimate of buyer's costs
+20 !
+30 ! computes down payment,total
+40 ! estimated costs, and total
+50 ! estimated cash outlays for
+60 ! a real estate purchase
+70 !
+80 ! revision 11/01/82
+90 DIM V(23),A$[483]
+100 !
+110 ! single upper-case key in
+120 !
+130 DEF FNK$
+140 K$=KEY$ @ IF K$="" THEN 140
+150 FNK$=UPRC$(K$)
+160 END DEF
+170 !
+180 ! round to j digits
+190 !
+200 DEF FNR(F,J)
+210 F=INT(F*10^J+.5)/10^J
+220 FNR=F
+230 END DEF
+240 !
+250 ! data entry loop
+260 !
+270 DELAY 2
+280 DISP " $ Estimate of buyer's cost $ "
+281 FOR I=1 TO 23
+282 READ A$[I*21-20,I*21] @ NEXT I
+290 FOR I=1 TO 23 @ V(I)=0 @ NEXT I @ D=0 @ E=0 @ C=0
+300 FOR I=1 TO 23
+310 DISP A$[I*21-20,I*21];
+320 INPUT X$ @ IF X$="" THEN 390
+330 IF X$="Q" THEN 1080
+340 ON ERROR GOTO 360
+350 V(I)=VAL(X$) @ OFF ERROR @ GOTO 370
+360 DISP "Oops..."; @ GOTO 310
+370 IF V(I)<0 THEN GOTO 360
+380 V(I)=FNR(V(I),2)
+390 NEXT I
+400 D=V(1)-V(2)
+410 FOR I=3 TO 20 @ E=E+V(I) @ NEXT I
+420 C=D+E
+430 V(22)=FNR(V(22)/12,2)
+440 V(23)=FNR(V(23)/12,2)
+450 !
+460 ! Output results
+470 !
+480 !
+490 DISP "Down Payment        ";D
+500 GOSUB 1020 @ IF NUM(Q$)=8 THEN 490
+510 DISP "Total est. costs";E
+520 GOSUB 1020 @ IF NUM(Q$)=8 THEN 490
+530 DISP "Est. cash outlay";C
+540 GOSUB 1020 @ IF NUM(Q$)=8 THEN 510
+550 DISP "Mortgage payment    ";V(21)
+560 GOSUB 1020 @ IF NUM(Q$)=8 THEN 530
+570 DISP "Monthly Taxes       ";V(22)
+580 GOSUB 1020 @ IF NUM(Q$)=8 THEN 550
+590 DISP "Monthly insurance   ";V(23)
+600 GOSUB 1020 @ IF NUM(Q$)=8 THEN 570
+610 DISP "Total Monthly Payment";V(21)+V(22)+V(23)
+620 GOSUB 1020 @ IF NUM(Q$)=8 THEN 590
+630 GOTO 960
+640 !
+650 ! View data
+660 !
+670 FOR I=1 TO 2
+680 DISP A$[I*21-20,I*21];'=';V(I)
+690 GOSUB 1020
+700 IF NUM(Q$)=13 THEN 720
+710 I=I-2 @ IF I<0 THEN I=0
+720 NEXT I
+730 DISP "Down Payment        ";D
+740 GOSUB 1020 @ IF NUM(Q$)=8 THEN 670
+750 FOR I=3 TO 20
+760 DISP A$[I*21-20,I*21];'=';V(I)
+770 GOSUB 1020
+780 IF NUM(Q$)=13 THEN 800
+790 I=I-2 @ IF I<2 THEN I=2
+800 NEXT I
+810 DISP "Total est. costs";E
+820 GOSUB 1020 @ IF NUM(Q$)=8 THEN 740
+830 DISP "Est. cash outlay";C
+840 GOSUB 1020 @ IF NUM(Q$)=8 THEN 810
+850 DISP "Mortgage payment    ";V(21)
+860 GOSUB 1020 @ IF NUM(Q$)=8 THEN 830
+870 DISP "Monthly Taxes       ";V(22)
+880 GOSUB 1020 @ IF NUM(Q$)=8 THEN 850
+890 DISP "Monthly insurance   ";V(23)
+900 GOSUB 1020 @ IF NUM(Q$)=8 THEN 870
+910 DISP "Total Monthly Payment";V(21)+V(22)+V(23)
+920 GOSUB 1020 @ IF NUM(Q$)=8 THEN 890
+930 !
+940 ! present menu
+950 !
+960 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);
+970 INPUT "nd ","R"; Q$ @ Q$=UPRC$(Q$)
+980 ON POS('RVE',Q$)+1 GOTO 960,290,670,1080
+990 !
+1000 ! keyboard input subroutine
+1010 !
+1020 Q$=FNK$ @ IF NUM(Q$)#13 AND NUM(Q$)#8 AND NUM(Q$)#142 THEN 1020
+1030 IF NUM(Q$)=142 THEN 1080
+1040 RETURN
+1050 !
+1060 ! End of the program
+1070 !
+1080 DELAY 1 @ DISP @ STOP
+1090 DATA Sale price,Loan balance,Loan fee,Credit report,Survey costs
+1100 DATA Appraisal costs,Tax service fee,Recording fee,Interest on 1st pmt
+1110 DATA Mortgagee title ins,Tax reserve,Fire ins. reserve,Escrow fees,Tax pro-rates
+1120 DATA Document preparation,Attorney fees,Coll. escrow fee,Pest/dry rot inspec.
+1130 DATA Fire ins. policy,Other,Mortgage payment,Annual real est. tax,Annual ins. premium

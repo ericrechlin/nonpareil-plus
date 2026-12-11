@@ -1,0 +1,119 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Real Estate, Income Property Analysis, sample problem (book pages 2-4; PDF pages 8-10)
+# A $50,000 apartment complex held 3 years: 10% down, 17.63% for 35 years, closing costs
+# $2,000 (deductible) and $1,500, land $15,000, rent $2,000 a month, 5% vacancy, utilities $750,
+# taxes $1,800, maintenance 3% of rent, insurance $500, other $150, depreciation 10%,
+# tax bracket 50%, inflation 13%, appreciation 22%, sales commission 6%.
+show: Investment Property Analysis
+show: purchase to sale?
+type: 3
+show: Price of property?
+type: 50000
+show: down payment?
+type: 10
+show: Interest rate?
+type: 17.63
+show: closing costs?
+type: 2000
+show: Non-deduct. closing costs?
+type: 1500
+show: term in years?
+type: 35
+show: Value of the land?
+type: 15000
+show: Monthly rental income?
+type: 2000
+show: vacancy rate?
+type: 5
+show: Annual utilities?
+type: 750
+show: property taxes?
+type: 1800
+show: of rental?
+type: 3
+show: Annual ins. costs?
+type: 500
+show: Other annual expenses?
+type: 150
+show: (%/yr)?
+type: 10
+show: tax bracket?
+type: 50
+show: Inflation factor?
+type: 13
+show: per year?
+type: 22
+show: Commission %?
+type: 6
+show: Cashflow and income
+show: Year  1  cashflows
+show: Gross rental income 22800
+type:
+show: Interest expense 7932.03
+type:
+show: Depreciation 3500
+type:
+show: Other expenses 4300
+type:
+show: Total expenses 15732.03
+type:
+show: Net income 7067.97
+type:
+show: Cashflow 10549.16
+type:
+show: After tax cashflow 7015.18
+type:
+show: Year  2  cashflows
+show: Gross rental income 25764
+type:
+show: Interest expense 7928.44
+type:
+show: Depreciation 3150
+type:
+show: Other expenses 4859
+type:
+show: Total expenses 15937.44
+type:
+show: Net income 9826.56
+type:
+show: Cashflow 12954.16
+type:
+show: After tax cashflow 8040.88
+type:
+show: Year  3  cashflows
+show: Gross rental income 29113.32
+type:
+show: Interest expense 7924.15
+type:
+show: Depreciation 2835
+type:
+show: Other expenses 5490.67
+type:
+show: Total expenses 16249.82
+type:
+show: Net income 12863.5
+type:
+show: Cashflow 15671.81
+type:
+show: After tax cashflow 9240.06
+type:
+show: Summary of after-tax cashflows
+type:
+show: Year 0  Cashflow -7500
+type:
+show: Year 1  Cashflow  7015.18
+type:
+show: Year 2  Cashflow  8040.88
+type:
+show: Year 3  Cashflow  37841.34
+type:
+# the book prints the sale price as 90792.40
+show: Final sale price 90792.4
+type:
+show: Proceeds in year 3 = 85344.86
+type:
+show: Internal Rate of Return
+show: At appr. 22 %; IRR is  132.74
+type:
+show: iew again, or
+type: E

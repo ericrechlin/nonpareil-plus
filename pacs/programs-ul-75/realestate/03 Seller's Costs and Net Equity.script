@@ -1,0 +1,120 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Real Estate, Seller's Costs and Net Equity, sample problem (book pages 31-33; PDF pages 37-39)
+# Sale price 125000, reserve account 1196, insurance pro-rate 17.23, brokerage fee 7500,
+# first loan balance 39351.42, recording costs 50; every other item RTN. Then the book's
+# review of the data (V) and End.
+show: Estimate of seller's cost
+show: Sale price
+type: 125000
+show: Reserve account
+type: 1196
+show: Tax pro-rate 6/30
+type:
+show: Insurance pro-rate
+type: 17.23
+show: Other receipts
+type:
+show: Title ins. policy
+type:
+show: Escrow fee
+type:
+show: Brokerage fee
+type: 7500
+show: First loan balance
+type: 39351.42
+show: Second loan balance
+type:
+show: Interest to closing
+type:
+show: Prepayment penalty
+type:
+show: Tax pro-rate 7/1
+type:
+show: Delinquent taxes
+type:
+show: City or county liens
+type:
+show: Recording costs
+type: 50
+show: Document preparation
+type:
+show: Attorney fees
+type:
+show: Collect. escrow fee
+type:
+show: Loan discount points
+type:
+show: Required repairs
+type:
+show: Judgements
+type:
+show: Other costs
+type:
+show: Total Est. Receipts  126213.23
+type:
+show: Total Est. Costs  46901.42
+type:
+show: Approximate Net Equity 79311.81
+type:
+show: iew again, or
+type: V
+show: Sale price            = 125000
+type:
+show: Reserve account       = 1196
+type:
+show: Tax pro-rate 6/30     = 0
+type:
+show: Insurance pro-rate    = 17.23
+type:
+show: Other receipts        = 0
+type:
+# The line is 33 characters: the HP-75's 32-column display line shows the total on a line of its own.
+show: Total est. receipts
+show:  126213.23
+type:
+show: Title ins. policy     = 0
+type:
+show: Escrow fee            = 0
+type:
+show: Brokerage fee         = 7500
+type:
+# 23 + 9 characters: the balance shows on a line of its own
+show: First loan balance
+show:  39351.42
+type:
+show: Second loan balance   = 0
+type:
+show: Interest to closing   = 0
+type:
+show: Prepayment penalty    = 0
+type:
+show: Tax pro-rate 7/1      = 0
+type:
+show: Delinquent taxes      = 0
+type:
+show: City or county liens  = 0
+type:
+show: Recording costs       = 50
+type:
+show: Document preparation  = 0
+type:
+show: Attorney fees         = 0
+type:
+show: Collect. escrow fee   = 0
+type:
+show: Loan discount points  = 0
+type:
+show: Required repairs      = 0
+type:
+show: Judgements            = 0
+type:
+show: Other costs           = 0
+type:
+show: Total est. costs  46901.42
+type:
+# 23 + 9 characters: the equity shows on a line of its own
+show: Approximate net equity
+show:  79311.81
+type:
+show: iew again, or
+type: E
