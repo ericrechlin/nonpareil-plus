@@ -1,0 +1,46 @@
+model: 75c
+title: Prime Factorization
+name: FACTOR
+source: HP-75 Users' Library Solutions: Math I, program 9, by Robert Heckendorn (listing book pages 61-62; PDF pages 67-68)
+10 ! Factor - Determines the
+20 ! prime factorization of a
+30 ! number.
+40 !
+50 ! Revision 11/01/82
+60 DIM K(10),P(10)
+70 DELAY 1
+80 DEF FNA
+90 A=NUM(KEY$) @ IF A#8 AND A#13 THEN 90
+100 FNA=A @ END DEF
+110 DISP '   * * PRIME FACTORIZATION * *'
+120 INPUT 'Enter N?';N
+130 N=ABS(INT(N))
+140 IF N=0 OR N=1 THEN BEEP @ DISP 'Cannot factor';N @ GOTO 120
+150 F=0
+160 K=2 @ IF MOD(N,K)=0 THEN GOSUB 290
+170 K=3 @ IF MOD(N,K)=0 THEN GOSUB 290
+180 K=5 @ IF MOD(N,K)=0 THEN GOSUB 290
+190 S=SQR(N)
+200 K=K+2 @ IF K>S THEN 330
+210 IF MOD(N,K)=0 THEN GOSUB 290
+220 K=K+4 @ IF MOD(N,K)=0 THEN GOSUB 290
+230 K=K+2 @ IF MOD(N,K)=0 THEN GOSUB 290
+240 K=K+4 @ IF MOD(N,K)=0 THEN GOSUB 290
+250 K=K+2 @ IF MOD(N,K)=0 THEN GOSUB 290
+260 K=K+4 @ IF MOD(N,K)=0 THEN GOSUB 290
+270 K=K+6 @ IF MOD(N,K)=0 THEN GOSUB 290
+280 GOTO 200
+290 U=1
+300 N=N/K @ IF MOD(N,K)=0 THEN U=U+1 @ GOTO 300 ELSE 310
+310 F=F+1 @ K(F)=K @ P(F)=U @ S=SQR(N)
+320 RETURN
+330 IF N>1 THEN F=F+1 @ K(F)=N @ P(F)=1
+340 DISP 'No.       Factor    Power'
+350 FOR I=1 TO F
+360 DISP USING '2d,x,12d,5x,3d' ; I,K(I),P(I)
+370 A=FNA @ IF A=8 THEN I=MAX(I-1,1) @ GOTO 360
+380 NEXT I
+390 DISP CHR$(210);'un again, ';CHR$(214);'iew again, or ';CHR$(197);
+400 INPUT 'nd?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+410 ON POS('RVE',Q$)+1 GOTO 390,120,340,420
+420 DISP '          END OF PROGRAM' @ STOP

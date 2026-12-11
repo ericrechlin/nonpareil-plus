@@ -1,0 +1,20 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math I, Hyperbolic Functions, sample problem (book pages 46-47; PDF pages 52-53)
+# SINH(3.5) and ACOSH(45). (The book's table prints the first as "SIHN(3.5)".)
+show: Function (A)SCT?
+type: S
+show: X =
+type: 3.5
+show: SINH(3.5)=16.5426272877
+type:
+show: iew again, or
+type:
+show: Function (A)SCT?
+type: AC
+show: X =
+type: 45
+show: ACOSH(45)=4.49968619067
+type:
+show: iew again, or
+type: E
+show: END OF PROGRAM

@@ -1,0 +1,26 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math I, Complex Trigonometric Functions, sample problem (book pages 52-53; PDF pages 58-59)
+# 1) sin(3 - i);  2) cosh(-2 + 12i)
+show: Enter real coefficient?
+type: 3
+show: Enter imaginary coefficient?
+type: -1
+show: Function (H)SCT:
+type: S
+show: SINE
+show: .2178 + 1.1634i
+type:
+show: un again, or
+type:
+show: Enter real coefficient?
+type: -2
+show: Enter imaginary coefficient?
+type: 12
+show: Function (H)SCT:
+type: HC
+show: HYPERBOLIC COSINE
+show: 3.1747 + 1.9461i
+type:
+show: un again, or
+type: E
+show: END OF PROGRAM

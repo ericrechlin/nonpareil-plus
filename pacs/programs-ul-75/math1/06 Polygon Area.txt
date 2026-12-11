@@ -1,0 +1,45 @@
+model: 75c
+title: Polygon Area
+name: POLYGN
+source: HP-75 Users' Library Solutions: Math I, program 6, by Dennis Corliss (listing book pages 44; PDF pages 50)
+10 ! POLYGN - Finds area
+20 ! of a polygon.
+30 !
+40 ! Revision 11/01/82.
+50 !
+60 REAL A1,D1,D2,D3,D4,A
+70 INTEGER Z1,Z
+80 DIM Q$[3]
+90 DEF FND(X) = IP(X*100+.5)/100
+100 DISP '          POLYGON AREA' @ WAIT 2
+110 INPUT 'Number of points = ';Z
+120 IF Z<3 THEN 110
+130 A1=0
+140 !
+150 ! ENTER VERTICES OF POLYGON.
+160 !
+170 INPUT 'X,Y  # 1 =';X(1),Y(1)
+180 INPUT 'X,Y  # 2 =';X(2),Y(2)
+190 D1=X(2)-X(1)
+200 D2=Y(2)-Y(1)
+210 Z1=3
+220 DISP 'X,Y  #';Z1; @ INPUT ' =';X(Z1),Y(Z1)
+230 D3=X(Z1)-X(1)
+240 D4=Y(Z1)-Y(1)
+250 A=(D2*D3-D1*D4)/2
+260 A1=A1+A
+270 D1=D3
+280 D2=D4
+290 IF Z1=Z THEN 330
+300 Z1=Z1+1
+310 GOTO 220
+320 !
+330 ! OUTPUT AREA.
+340 !
+350 DISP 'The area is ';FND(ABS(A1))
+360 IF NUM(KEY$)#13 THEN 360
+370 DISP CHR$(210);'un again, ';CHR$(214);'iew again, or ';CHR$(197);
+380 INPUT 'nd?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+390 ON POS('RVE',Q$)+1 GOTO 370,110,330,400
+400 DISP '         END OF PROGRAM'
+410 STOP

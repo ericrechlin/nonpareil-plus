@@ -1,0 +1,42 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math I, Quadratic Equation, sample problem (book pages 10-11; PDF pages 16-17)
+# 1) x^2 + 16y^2 - 25 = 0, an ellipse;  2) x^2 + 4y^2 + 9 = 0, no real solution
+show: Enter A,B,C,D,E,F?
+type: 1,0,16,0,0,-25
+show: eccentricity .97
+type:
+show: Center = ( 0 , 0 )
+type:
+show: Angle = 0
+type:
+show: Focus = ( 4.84 , 0 )
+type:
+show: Focus = (-4.83 , 0 )
+type:
+show: Sum of radii = 10
+type:
+show: Major axis = 10
+type:
+show: Minor axis = 2.5
+type:
+show: Focal chord = .63
+type:
+show: Major   0.00x +   1.00y =   0.00
+type:
+show: Minor   1.00x +   0.00y =   0.00
+type:
+show: Dir   1.00x +   0.00y =   5.16
+type:
+show: Dir   1.00x +   0.00y =  -5.16
+type:
+show: Area = 19.63
+type:
+show: Run again?
+type:
+show: Enter A,B,C,D,E,F?
+type: 1,0,4,0,0,9
+show: No real solution
+type:
+show: Run again?
+type: N
+show: END OF PROGRAM

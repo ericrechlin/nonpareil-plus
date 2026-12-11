@@ -1,0 +1,56 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math I, Triangle Solutions, sample problem (book pages 32-34; PDF pages 38-40)
+# 1) sides 3, 4, 5 (SSS);  2) angle 45 degrees, side 10, angle 10 degrees (ASA)
+show: egree or
+type: D
+show: 1)SSS 2)ASA 3)SAA 4)SAS 5)SSA
+type: 1
+show: Side 1 =
+type: 3
+show: Side 2 =
+type: 4
+show: Side 3 =
+type: 5
+show: Side  1 =    3.00
+type:
+show: Angle 1 =   90.00
+type:
+show: Side  2 =    4.00
+type:
+show: Angle 2 =   36.87
+type:
+show: Side  3 =    5.00
+type:
+show: Angle 3 =   53.13
+type:
+show: Area =       6.00
+type:
+show: iew again, or
+type:
+show: egree or
+type: D
+show: 1)SSS 2)ASA 3)SAA 4)SAS 5)SSA
+type: 2
+show: Angle 1 =
+type: 45
+show: Side 1 =
+type: 10
+show: Angle 3 =
+type: 10
+show: Side  1 =   10.00
+type:
+show: Angle 1 =   45.00
+type:
+show: Side  2 =    2.12
+type:
+show: Angle 2 =  125.00
+type:
+show: Side  3 =    8.63
+type:
+show: Angle 3 =   10.00
+type:
+show: Area =       7.49
+type:
+show: iew again, or
+type: E
+show: END OF PROGRAM

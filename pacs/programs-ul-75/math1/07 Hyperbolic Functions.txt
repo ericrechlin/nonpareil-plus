@@ -1,0 +1,71 @@
+model: 75c
+title: Hyperbolic Functions
+name: HYPER
+source: HP-75 Users' Library Solutions: Math I, program 7, by Dennis Corliss (listing book pages 49-50; PDF pages 55-56)
+# Note: The printed listing keys the inverse functions with I ((I)SCT? and 'TISICIT' in
+# Note: lines 80 and 100); the book's instructions and worked example use A (AS, AC, AT), so
+# Note: those two lines are as the instructions need them.
+10 ! HYPER - Computes
+20 ! hyperbolic functions.
+30 ! Revision 11/01/82.
+40 DIM F$[5],F1$[5],Q$[4]
+50 REAL X,H
+60 DISP '     HYPERBOLIC FUNCTIONS'
+70 ON ERROR GOTO 80
+80 INPUT 'Function (A)SCT?',' '; F$ @ F$=UPRC$(F$)
+90 IF LEN(F$)=1 THEN F$=' '&F$
+100 ON POS(' S C TASACAT',F$)+1 GOTO 80,160,80,280,80,330,80,380,80,430,80,490,80
+110 ! ENTER PARAMETER.
+120 ON ERROR GOTO 130
+130 INPUT 'X =';X
+140 OFF ERROR
+150 RETURN
+160 ! SINH
+170 GOSUB 110
+180 IF X<0 THEN F=1 ELSE F=0
+190 IF X=0 THEN H=0 @ GOTO 260
+200 X=ABS(X)
+210 IF X>.5 THEN 240
+220 H=X*(EXP(X)-1)/LOG(EXP(X))*(EXP(-X)+1)/2
+230 GOTO 250
+240 H=(EXP(X)-EXP(-X))/2
+250 IF F=1 THEN H=-H @ X=-X
+260 F1$='SINH'
+270 GOTO 540
+280 ! COSH.
+290 GOSUB 110
+300 H=(EXP(X)+1/EXP(X))/2
+310 F1$='COSH'
+320 GOTO 540
+330 ! TANH.
+340 GOSUB 110
+350 H=1-2/(1+EXP(2*X))
+360 F1$='TANH'
+370 GOTO 540
+380 ! ASINH.
+390 GOSUB 110
+400 H=LOG(X+SQR(X*X+1))
+410 F1$='ASINH'
+420 GOTO 540
+430 ! ACOSH.
+440 GOSUB 110
+450 IF X<1 THEN GOSUB 640 @ GOTO 580
+460 H=LOG(X+SQR(X*X-1))
+470 F1$='ACOSH'
+480 GOTO 540
+490 ! ATANH.
+500 GOSUB 110
+510 IF X^2=1 THEN GOSUB 640 @ GOTO 580
+520 H=LOG((1+X)/(1-X))/2
+530 F1$='ATANH'
+540 ! OUTPUT.
+550 DISP USING 560 ; F1$,X,H
+560 IMAGE k,'(',k,')=',K
+570 IF NUM(KEY$)#13 THEN 570
+580 ON ERROR GOTO 590
+590 DISP CHR$(210);'un again, ';CHR$(214);'iew again, or ';CHR$(197);
+600 INPUT 'nd?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+610 ON POS('RVE',Q$)+1 GOTO 580,70,540,620
+620 OFF ERROR
+630 DISP '         END OF PROGRAM' @ STOP
+640 DISP 'Invalid parameter.' @ WAIT 2 @ RETURN

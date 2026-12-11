@@ -1,0 +1,31 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math I, Roots of Polynomials, sample problem (book pages 24-25; PDF pages 30-31)
+# 1) x^2 + x + 1, complex roots;  2) x^2 + 2x, roots 0 and -2
+show: Order of polynomial?
+type: 2
+show: Coefficient # 1 =
+type: 1
+show: Coefficient # 2 =
+type: 1
+show: Coefficient # 3 =
+type: 1
+show: Imag. root: -.5
+show: .87 * i
+type:
+show: un again, or
+type:
+show: Order of polynomial?
+type: 2
+show: Coefficient # 1 =
+type: 1
+show: Coefficient # 2 =
+type: 2
+show: Coefficient # 3 =
+type: 0
+show: Real root:  0
+type:
+show: Real root: -2
+type:
+show: un again, or
+type: E
+show: END OF PROGRAM

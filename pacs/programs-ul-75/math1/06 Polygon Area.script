@@ -1,0 +1,22 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math I, Polygon Area, sample problem (book pages 41-42; PDF pages 47-48)
+# The hexagon (0,3) (4,4) (6,2) (4,0) (5,-3) (0,-2)
+show: Number of points =
+type: 6
+show: X,Y  # 1 =
+type: 0,3
+show: X,Y  # 2 =
+type: 4,4
+show: X,Y  # 3  =
+type: 6,2
+show: X,Y  # 4  =
+type: 4,0
+show: X,Y  # 5  =
+type: 5,-3
+show: X,Y  # 6  =
+type: 0,-2
+show: The area is  29
+type:
+show: iew again, or
+type: E
+show: END OF PROGRAM

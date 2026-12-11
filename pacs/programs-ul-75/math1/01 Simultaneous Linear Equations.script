@@ -1,0 +1,57 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math I, Simultaneous Linear Equations, sample problem (book pages 2-3; PDF pages 8-9)
+# Two sets of three equations with the same coefficients:
+#   x1 + x2 + x3 = 12 and 16;  2x1 + 3x2 - 6x3 = -13 and 50;  -x1 + 4x2 + 7x3 = 43 and 26
+show: Number of sets?
+type: 2
+show: Number of coefficients?
+type: 3
+show: Equation# 1   X# 1
+type: 1
+show: Equation# 1   X# 2
+type: 1
+show: Equation# 1   X# 3
+type: 1
+show: Equation# 1   constant# 1
+type: 12
+show: Equation# 1   constant# 2
+type: 16
+show: Equation# 2   X# 1
+type: 2
+show: Equation# 2   X# 2
+type: 3
+show: Equation# 2   X# 3
+type: -6
+show: Equation# 2   constant# 1
+type: -13
+show: Equation# 2   constant# 2
+type: 50
+show: Equation# 3   X# 1
+type: -1
+show: Equation# 3   X# 2
+type: 4
+show: Equation# 3   X# 3
+type: 7
+show: Equation# 3   constant# 1
+type: 43
+show: Equation# 3   constant# 2
+type: 26
+show: Answer set # 1
+type:
+show: 4.00
+type:
+show: 3.00
+type:
+show: 5.00
+type:
+show: Answer set # 2
+type:
+show: 7.00
+type:
+show: 10.00
+type:
+show: -1.00
+type:
+show: iew again, or
+type: E
+show: END OF PROGRAM

@@ -1,0 +1,99 @@
+model: 75c
+title: Simultaneous Linear Equations
+name: CROUT
+source: HP-75 Users' Library Solutions: Math I, program 1, by Dennis Corliss (listing book pages 7-8; PDF pages 13-14)
+10 ! CROUT - Solves
+20 ! simultaneous linear
+30 ! equations using Crout
+40 ! algorithm.
+50 ! Revision 11/01/82.
+60 DIM Q$[4]
+70 SHORT A(10,10),B(10,10),T,S
+80 INTEGER I,J,K,M,N,Q,M1
+90 DEF FNQ$
+100 Z=NUM(KEY$) @ IF Z#13 AND Z#8 THEN 100 ELSE FNQ$=CHR$(Z)
+110 END DEF
+120 DISP ' SIMULTANEOUS LINEAR EQUATIONS' @ WAIT 2
+130 INPUT 'Number of sets?';M
+140 IF M<=0 THEN 130
+150 INPUT 'Number of coefficients?';N
+160 IF N<=0 THEN 150
+170 FOR I=1 TO N
+180 FOR J=1 TO N
+190 DISP 'Equation#';I;'  X#';J;
+200 INPUT '?';A(I,J)
+210 NEXT J
+220 FOR K=1 TO M
+230 DISP 'Equation#';I;'  constant#';K;
+240 INPUT '?';B(I,K)
+250 NEXT K
+260 NEXT I
+270 FOR I=1 TO N
+280 X=-1
+290 FOR J=I TO N
+300 IF ABS(A(J,I))<=X THEN 330
+310 Q=J
+320 X=ABS(A(J,I))
+330 NEXT J
+340 IF X>0 THEN 390
+350 DISP 'Matrix of coefficients singular' @ GOSUB 930
+360 DISP CHR$(210);'un again, or ';CHR$(197);
+370 INPUT 'nd?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+380 ON POS('RE',Q$)+1 GOTO 360,130,910
+390 IF I=Q THEN 500
+400 FOR J=1 TO N
+410 T=A(I,J)
+420 A(I,J)=A(Q,J)
+430 A(Q,J)=T
+440 NEXT J
+450 FOR J=1 TO M
+460 T=B(I,J)
+470 B(I,J)=B(Q,J)
+480 B(Q,J)=T
+490 NEXT J
+500 FOR J=1 TO N
+510 IF I<J THEN 540
+520 M1=J-1
+530 GOTO 550
+540 M1=I-1
+550 S=0
+560 FOR K=1 TO M1
+570 S=S+A(I,K)*A(K,J)
+580 NEXT K
+590 A(I,J)=A(I,J)+S
+600 IF I>=J THEN 620
+610 A(I,J)=-A(I,J)/A(I,I)
+620 NEXT J
+630 NEXT I
+640 FOR J=1 TO M
+650 FOR I=1 TO N
+660 S=0
+670 FOR K=1 TO I-1
+680 S=S+A(I,K)*B(K,J)
+690 NEXT K
+700 B(I,J)=-(B(I,J)+S)/A(I,I)
+710 NEXT I
+720 FOR I=N TO 1 STEP -1
+730 S=0
+740 FOR K=I+1 TO N
+750 S=S+A(I,K)*B(K,J)
+760 NEXT K
+770 B(I,J)=-B(I,J)+S
+780 NEXT I
+790 NEXT J
+800 ! OUTPUT.
+810 FOR J=1 TO M
+820 DISP 'Answer set #';J @ GOSUB 930
+830 FOR I=1 TO N
+840 DISP USING 'mdddd.dd' ; B(I,J)
+850 Q$=FNQ$ @ IF NUM(Q$)=8 THEN I=MAX(1,I-1) @ GOTO 840
+860 NEXT I
+870 NEXT J
+880 DISP CHR$(210);'un again, ';CHR$(214);'iew again, or ';CHR$(197);
+890 INPUT 'nd?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+900 ON POS('RVE',Q$)+1 GOTO 880,130,800,910
+910 DISP '         END OF PROGRAM'
+920 STOP
+930 !
+940 IF NUM(KEY$)#13 THEN 940
+950 RETURN

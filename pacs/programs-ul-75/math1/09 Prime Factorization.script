@@ -1,0 +1,32 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math I, Prime Factorization, sample problem (book pages 58-59; PDF pages 64-65)
+# 37559 = 23^2 x 71;  3212453 is prime;  9736142 = 2 x 13 x 439 x 853. (The problem statement
+# prints the third number as 976142; the solution table enters 9736142, whose factors it shows.)
+show: Enter N?
+type: 37559
+show: Factor    Power
+show:  1           23       2
+type:
+show:  2           71       1
+type:
+show: iew again, or
+type:
+show: Enter N?
+type: 3212453
+show:  1      3212453       1
+type:
+show: iew again, or
+type:
+show: Enter N?
+type: 9736142
+show:  1            2       1
+type:
+show:  2           13       1
+type:
+show:  3          439       1
+type:
+show:  4          853       1
+type:
+show: iew again, or
+type: E
+show: END OF PROGRAM
