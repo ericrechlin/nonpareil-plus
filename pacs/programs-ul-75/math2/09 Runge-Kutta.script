@@ -1,0 +1,89 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math II, Runge-Kutta, sample problems A to C (book pages 62-64; PDF pages 68-70)
+# Each sample problem puts its f(x,t) in line 90 first, as the book's instructions say.
+# Sample B prints DEF FNF(X)=..., a slip: the program calls FNF with x and t, so B types FNF(X,T).
+# Sample C's second x-value is printed with a repeat bar over 0099: the same .009900990099 (1/101).
+# Sample problem A
+type: 90 DEF FNF(X,T)=1+(X-T)^2
+type: RUN
+show: RUNGE-KUTTA METHOD
+show: Initial t-value?
+type: 0
+show: Initial x-value?
+type: .5
+show: Endpoint for solution?
+type: 1
+show: a to b?
+type: 20
+show: Approx solution= 1.9999999244
+type:
+show: iew again, or
+type:
+show: Initial t-value?
+type: 0
+show: Initial x-value?
+type: .5
+show: Endpoint for solution?
+type: 1
+show: a to b?
+type: 100
+show: Approx solution= 1.99999999991
+type:
+show: iew again, or
+type: E
+# Sample problem B
+type: 90 DEF FNF(X,T)=1/T^2-X/T-X^2
+type: RUN
+show: RUNGE-KUTTA METHOD
+show: Initial t-value?
+type: 1
+show: Initial x-value?
+type: -1
+show: Endpoint for solution?
+type: 2
+show: a to b?
+type: 32
+show: Approx solution=-.499999961648
+type:
+show: iew again, or
+type:
+show: Initial t-value?
+type: 1
+show: Initial x-value?
+type: -1
+show: Endpoint for solution?
+type: 2
+show: a to b?
+type: 128
+show: Approx solution=-.499999999852
+type:
+show: iew again, or
+type: E
+# Sample problem C
+type: 90 DEF FNF(X,T)=-200*T*X^2
+type: RUN
+show: RUNGE-KUTTA METHOD
+show: Initial t-value?
+type: -1
+show: Initial x-value?
+type: .009900990099
+show: Endpoint for solution?
+type: 0
+show: a to b?
+type: 100
+show: Approx solution= .999972322634
+type:
+show: iew again, or
+type:
+show: Initial t-value?
+type: -1
+show: Initial x-value?
+type: .009900990099
+show: Endpoint for solution?
+type: 0
+show: a to b?
+type: 1000
+show: Approx solution= .999999996471
+type:
+show: iew again, or
+type: E

@@ -1,0 +1,62 @@
+model: 75c
+title: Romberg Rule for Integration
+name: ROMBRG
+source: HP-75 Users' Library Solutions: Math II, program 3, by Frank Flaherty (listing book pages 23-24; PDF pages 29-30)
+10 ! ROMBERG
+20 ! approximates the value of
+30 ! the integral over a finite
+40 ! interval using extrap.
+50 ! to the limit
+60 ! of trapezoidal sums
+70 ! revision 11/01/1982
+80 DISP '  * * ROMBERG INTEGRATION * *'
+90 ! Define answer function
+100 DEF FNA
+110 A=NUM(KEY$) @ IF A#13 AND A#8 THEN 110
+120 FNA=A @ END DEF
+130 ! Define integrand
+140 DEF FNF(X) = 1/(1+EXP(X))
+150 ! Enter limits of integral
+160 INPUT 'Lower limit of integral?';A
+170 INPUT 'Upper limit of integral?';B
+180 IF A=B THEN BEEP @ DISP 'Invalid range for integration!' @ GOTO 160
+190 ! Arrays for summing and stopping
+200 DIM T(16)
+210 DIM U(16)
+220 ! Compute 0'th trap sum
+230 H=B-A @ T(0)=H/2*(FNF(A)+FNF(B))
+240 DISP 't( 0 , 0 )=';T(0)
+250 ! Set main loop and subloop for trap sums
+260 FOR K=1 TO 16
+270 S=0 @ H=H/2
+280 Q=1
+290 FOR X=A+H TO B-H STEP 2*H
+300 S=S+FNF(X)
+310 NEXT X
+320 T(K)=T(K-1)/2+S*H
+330 DISP 't( 0 ,';K;')=';T(K)
+340 ! Subloop for extrapolations
+350 FOR I=K-1 TO 0 STEP -1
+360 Q=4*Q
+370 ! Stopping criterion
+380 U(I)=T(I+1)*2-T(I)
+390 IF ABS(T(I)-U(I))<=.00000000001 THEN 450
+400 ! Computation of extrapolations
+410 T(I)=T(I+1)+1/(Q-1)*(T(I+1)-T(I))
+420 DISP 't(';K-I;',';K;')=';T(I)
+430 NEXT I
+440 NEXT K
+450 DISP 'Final approx=';T(I)
+460 ! Review last row of extrap
+470 IF FNA=8 THEN 480 ELSE 550
+480 FOR J=0 TO K-1
+490 DISP 't(';J;',';K;')=';T(K-J)
+500 IF FNA=8 THEN J=MAX(J-1,0) @ GOTO 490
+510 NEXT J
+520 IF FNA=8 THEN 480
+530 DISP 'Final approx=';T(I) @ IF FNA=8 THEN 480
+540 ! Run,view, or end
+550 DISP CHR$(210);'un again,';CHR$(214);'iew again,or ';CHR$(197);
+560 INPUT 'nd?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+570 ON POS('RVE',Q$)+1 GOTO 550,160,480,580
+580 STOP

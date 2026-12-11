@@ -1,0 +1,39 @@
+model: 75c
+title: Newton's Method
+name: NEWTON
+source: HP-75 Users' Library Solutions: Math II, program 7, by Frank Flaherty (listing book page 53; PDF page 59)
+10 ! NEWTON'S METHOD
+20 ! Finds the roots of a
+30 ! function by using the fun-
+40 ! ction and its derivative
+50 DISP '   * * * NEWTONS METHOD * * *'
+60 ! Revision 11/01/82
+70 ! Define function
+80 DEF FNF(X) = EXP(-X)-SIN(X)
+90 ! Define the derivative of
+100 ! the function
+110 DEF FNG(X) = -EXP(-X)-COS(X)
+120 ! Initialize counter and
+130 ! stopping-check array
+140 C=1 @ A(0)=0 @ A(1)=0 @ A(2)=0
+150 ! Initial guess
+160 INPUT 'Initial guess?';A
+170 IF FNG(A)=0 THEN BEEP @ DISP 'Invalid guess!' @ GOTO 160
+180 ! Iterate and step counter
+190 Y=A-FNF(A)/FNG(A)
+200 C=C+1
+210 DISP 'Current iterate=';Y
+220 ! Stopping criterion and
+230 ! check for oscillatory
+240 ! behavior of approximat'n
+250 IF ABS(A-Y)<EPS THEN 280
+260 A(MOD(C,3))=Y
+270 IF ABS(A(2)-A(0))<EPS THEN 280 ELSE A=Y @ GOTO 190
+280 DISP 'Root=';Y
+290 ! Wait for return key to continue
+300 IF NUM(KEY$)#13 THEN 300 ELSE 310
+310 ! Run,view,or end
+320 DISP CHR$(210);'un again,';CHR$(214);'iew again,or';CHR$(197);
+330 INPUT 'nd?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+340 ON POS('RVE',Q$)+1 GOTO 320,160,280,350
+350 STOP

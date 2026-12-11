@@ -1,0 +1,40 @@
+model: 75c
+title: Trapezoidal Rule for Ordinary Differential Equations
+name: TRAPDE
+source: HP-75 Users' Library Solutions: Math II, program 8, by Frank Flaherty (listing book page 60; PDF page 66)
+10 ! TRAPEZOIDAL RULE FOR ODE
+20 ! Approximate the value of
+30 ! a solution to a first
+40 ! order differential equat'n
+50 ! using trapezoidal sums
+60 ! Revision 11/01/1982
+70 DISP '* * TRAPEZOIDAL RULE FOR ODE * *'
+80 ! Define function to be integrated
+90 DEF FNF(X,T) = 3*T^2+1000*(T^3-X)
+100 ! Define trapezoidal approximation to f(x,t)
+110 DEF FNG(X,T,H) = (FNF(X,T)+FNF(X+H*FNF(X,T),T+H))/2
+120 ! Store initial value,endpoint
+130 INPUT 'Initial t-value?';A
+140 INPUT 'Initial x-value?';X0
+150 Z=X0
+160 INPUT 'Endpoint for solution?';B
+170 IF A=B THEN BEEP @ DISP 'Invalid interval for solution!' @ GOTO 130
+180 ! Store number of subinter-
+190 ! vals from a to b,compute
+200 ! step size
+210 INPUT 'Number of subintervals,a to b?';N
+220 DISP 'Computing...'
+230 H=(B-A)/N
+240 ! Main loop
+250 FOR I=0 TO N-1
+260 Y=X0+H*FNG(X0,A+I*H,H)
+270 X0=Y
+280 NEXT I
+290 DISP 'Approx solution=';Y
+300 ! Wait for return key to continue
+310 IF NUM(KEY$)#13 THEN 310 ELSE 330
+320 ! Run,view, or end
+330 DISP CHR$(210);'un again,';CHR$(214);'iew again, or ';CHR$(197);
+340 INPUT 'nd?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+350 ON POS('RVE',Q$)+1 GOTO 330,130,290,360
+360 STOP

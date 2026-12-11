@@ -1,0 +1,35 @@
+model: 75c
+title: Trapezoidal Rule for Integration
+name: TRAP
+source: HP-75 Users' Library Solutions: Math II, program 2, by Frank Flaherty (listing book page 14; PDF page 20)
+10 ! TRAPEZOIDAL RULE
+20 ! approximate the integral
+30 ! over a finite interval
+40 ! using the area of
+50 ! trapezoids
+60 ! Revision 11/01/82
+70 DISP '  * * * TRAPEZOIDAL RULE * * *'
+80 ! Define integrand
+90 DEF FNF(X) = SQR(SIN(X))
+100 ! Enter limits,# of subint
+110 INPUT 'Lower limit of integral?';A
+120 INPUT 'Upper limit of integral?';B
+130 IF A=B THEN BEEP @ DISP 'Invalid range for integration!' @ GOTO 110
+140 INPUT 'Number of subintervals?';N
+150 DISP 'Computing...'
+160 ! Compute increment,edpt contrib
+170 T=(FNF(A)+FNF(B))/2
+180 H=(B-A)/N
+190 ! Main loop
+200 FOR X=A+H TO B-H STEP H
+210 T=T+FNF(X)
+220 NEXT X
+230 T=T*H
+240 DISP 'Trap approx=';T
+250 ! Wait for return key to continue
+260 IF NUM(KEY$)#13 THEN 260 ELSE 280
+270 ! Run,view,or end
+280 DISP CHR$(210);'un again,';CHR$(214);'iew again,or ';CHR$(197);
+290 INPUT 'nd?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+300 ON POS('RVE',Q$)+1 GOTO 280,110,240,310
+310 STOP

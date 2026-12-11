@@ -1,0 +1,59 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math II, Simpson's Rule for Integration, sample problems A to C (book pages 26-28; PDF pages 32-34)
+# Each sample problem puts its integrand in line 130 first, as the book's instructions say.
+# Sample problem A
+type: 130 DEF FNF(X)=SIN(X^2)
+type: RUN
+show: SIMPSONS RULE
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Number of subintervals?
+type: 38
+show: Simpson approx= .310268263282
+type:
+show: Mdpt approx= .310143443667
+type:
+show: Trap approx= .310517902512
+type:
+show: iew again,or
+type: E
+# Sample problem B
+type: 130 DEF FNF(X)=EXP(X^2)
+type: RUN
+show: SIMPSONS RULE
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Number of subintervals?
+type: 128
+show: Simpson approx= 1.46265174704
+type:
+show: Mdpt approx= 1.46259644627
+type:
+show: Trap approx= 1.46276234858
+type:
+show: iew again,or
+type: E
+# Sample problem C
+type: 130 DEF FNF(X)=X^2+5*X+1
+type: RUN
+show: SIMPSONS RULE
+show: Lower limit of integral?
+type: 1
+show: Upper limit of integral?
+type: 2
+show: Number of subintervals?
+type: 8
+show: Simpson approx= 10.8333333333
+type:
+# The book prints 10.82825, a dropped digit: its own Simpson value, (T+2M)/3 = 10.8333333333
+# with T = 10.84375, needs M = 10.828125, the exact midpoint sum.
+show: Mdpt approx= 10.828125
+type:
+show: Trap approx= 10.84375
+type:
+show: iew again,or
+type: E

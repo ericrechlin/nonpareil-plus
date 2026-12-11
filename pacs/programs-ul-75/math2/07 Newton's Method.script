@@ -1,0 +1,59 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math II, Newton's Method, sample problems A to D (book pages 47-50; PDF pages 53-56)
+# Each sample problem puts f(x) in line 80 and f'(x) in line 110 first, as the book's instructions say.
+# Sample problem A
+type: 80 DEF FNF(X)=X^2-2
+type: 110 DEF FNG(X)=2*X
+type: RUN
+show: NEWTONS METHOD
+show: Initial guess?
+type: 1
+show: Root= 1.41421356237
+type:
+show: iew again,or
+type: E
+# Sample problem B
+type: 80 DEF FNF(X)=EXP(-X)-SIN(X)
+type: 110 DEF FNG(X)=-EXP(-X)-COS(X)
+type: RUN
+show: NEWTONS METHOD
+show: Initial guess?
+type: 1
+show: Root= .588532743982
+type:
+show: iew again,or
+type: E
+# Sample problem C
+type: 80 DEF FNF(X)=X-0.01672*SIN(X)-2.567126065
+type: 110 DEF FNG(X)=1-0.01672*COS(X)
+type: RUN
+show: NEWTONS METHOD
+show: Initial guess?
+type: 0
+show: Root= 2.57608537977
+type:
+show: iew again,or
+type: E
+# Sample problem D
+type: 80 DEF FNF(X)=X^3-6*X^2-2*X+12
+type: 110 DEF FNG(X)=3*X^2-12*X-2
+type: RUN
+show: NEWTONS METHOD
+show: Initial guess?
+type: 0
+show: Root= 6
+type:
+show: iew again,or
+type:
+show: Initial guess?
+type: 1
+show: Root= 1.41421356238
+type:
+show: iew again,or
+type:
+show: Initial guess?
+type: -1
+show: Root=-1.41421356237
+type:
+show: iew again,or
+type: E

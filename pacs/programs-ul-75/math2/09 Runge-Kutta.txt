@@ -1,0 +1,43 @@
+model: 75c
+title: Runge-Kutta
+name: RUNGE
+source: HP-75 Users' Library Solutions: Math II, program 9, by Frank Flaherty (listing book page 67; PDF page 73)
+10 ! RUNGE-KUTTA METHOD
+20 ! Approximate the value of a
+30 ! a solution to a first
+40 ! order differential equat'n
+50 ! using parabolic sums
+60 ! Revision 11/01/1982
+70 DISP ' * * * RUNGE-KUTTA METHOD * * *'
+80 ! Define function to be integrated
+90 DEF FNF(X,T) = -200*T*X^2
+100 ! Store initial value,endpoint
+110 INPUT 'Initial t-value?';A
+120 INPUT 'Initial x-value?';X0
+130 Z=X0
+140 INPUT 'Endpoint for solution?';B
+150 IF A=B THEN BEEP @ DISP 'Invalid interval for solution!' @ GOTO 110
+160 ! Store number of subinter-
+170 ! vals from a to b,compute
+180 ! step size
+190 INPUT 'Number of subintervals,a to b?';N
+200 DISP 'Computing...'
+210 H=(B-A)/N
+220 ! Main loop
+230 FOR I=0 TO N-1
+240 U=A+I*H
+250 K1=FNF(X0,U)
+260 K2=FNF(X0+H*K1/2,U+H/2)
+270 K3=FNF(X0+H*K2/2,U+H/2)
+280 K4=FNF(X0+H*K3,U+H)
+290 Y=X0+H*(K1+2*K2+2*K3+K4)/6
+300 X0=Y
+310 NEXT I
+320 DISP 'Approx solution=';Y
+330 ! Wait for return key to continue
+340 IF NUM(KEY$)#13 THEN 340 ELSE 360
+350 ! Run,view, or end
+360 DISP CHR$(210);'un again,';CHR$(214);'iew again, or ';CHR$(197);
+370 INPUT 'nd?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+380 ON POS('RVE',Q$)+1 GOTO 360,110,320,390
+390 STOP

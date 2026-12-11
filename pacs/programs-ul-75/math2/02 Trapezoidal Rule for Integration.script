@@ -1,0 +1,75 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math II, Trapezoidal Rule for Integration, sample problems A to C (book pages 9-11; PDF pages 15-17)
+# Each sample problem puts its integrand in line 90 first, as the book's instructions say.
+# Sample problem A
+type: 90 DEF FNF(X)=X^2
+type: RUN
+show: TRAPEZOIDAL RULE
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Number of subintervals?
+type: 37
+show: Trap approx= .333455076697
+type:
+show: iew again,or
+type:
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Number of subintervals?
+type: 64
+show: Trap approx= .333374023436
+type:
+show: iew again,or
+type: E
+# Sample problem B
+type: 90 DEF FNF(X)=2/(2+SIN(10*PI*X))
+type: RUN
+show: TRAPEZOIDAL RULE
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Number of subintervals?
+type: 45
+show: Trap approx= 1.15470053826
+type:
+show: iew again,or
+type:
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Number of subintervals?
+type: 64
+show: Trap approx= 1.15470053838
+type:
+show: iew again,or
+type: E
+# Sample problem C
+type: 90 DEF FNF(X)=SQR(SIN(X))
+type: RUN
+show: TRAPEZOIDAL RULE
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Number of subintervals?
+type: 100
+show: Trap approx= .642772202535
+type:
+show: iew again,or
+type:
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Number of subintervals?
+type: 1000
+show: Trap approx= .642971085268
+type:
+show: iew again,or
+type: E

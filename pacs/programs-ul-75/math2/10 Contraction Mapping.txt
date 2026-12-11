@@ -1,0 +1,34 @@
+model: 75c
+title: Contraction Mapping
+name: CONTRA
+source: HP-75 Users' Library Solutions: Math II, program 10, by Frank Flaherty (listing book page 75; PDF page 81)
+10 ! CONTRACTION MAPPING
+20 ! Finds the fixed point of a
+30 ! contractive mapping
+40 DISP '* * * CONTRACTION MAPPING * * *'
+50 ! Revision 11/01/1982
+60 ! Define function
+70 DEF FNF(X) = X+EXP(-X)-SIN(X)
+80 ! Initialize counter and
+90 ! stopping check
+100 C=1 @ A(0)=0 @ A(1)=0 @ A(2)=0
+110 ! Initial guess
+120 INPUT 'Initial guess?';X0
+130 ! Iterate and step counter
+140 X1=FNF(X0)
+150 C=C+1
+160 DISP 'Current iterate=';X1
+170 ! Stopping criterion and
+180 ! check for oscillatory
+190 ! behavior of approximation
+200 IF ABS(X1-X0)<EPS THEN 230
+210 A(MOD(C,3))=X1
+220 IF ABS(A(2)-A(0))<EPS THEN 230 ELSE X0=X1 @ GOTO 140
+230 DISP 'Fixed point=';X1
+240 ! Wait for return key to continue
+250 IF NUM(KEY$)#13 THEN 250 ELSE 260
+260 ! Run,view, or end
+270 DISP CHR$(210);'un again,';CHR$(214);'iew again,or ';CHR$(197);
+280 INPUT 'nd?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+290 ON POS('RVE',Q$)+1 GOTO 270,120,230,300
+300 STOP

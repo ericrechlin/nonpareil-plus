@@ -1,0 +1,39 @@
+model: 75c
+title: Euler's Method
+name: EULER
+source: HP-75 Users' Library Solutions: Math II, program 6, by Frank Flaherty (listing book page 45; PDF page 51)
+10 ! EULER'S METHOD
+20 ! approximate the value of a
+30 ! a solution to a differential
+40 ! equation of the first order
+50 ! using the first term
+60 ! of the Taylor expansion
+70 ! Revision 11/01/1982
+80 DISP '   * * * EULERS METHOD * * *'
+90 ! Define function to be integrated
+100 DEF FNF(X,T) = -X^2+T
+110 ! Store initial value,endpoint
+120 INPUT 'Initial t-value?';A
+130 INPUT 'Initial x-value?';X0
+140 Z=X0
+150 INPUT 'Endpoint for solution?';B
+160 IF A=B THEN BEEP @ DISP 'Invalid interval for solution!' @ GOTO 120
+170 ! Store number of subinter-
+180 ! vals from a to b, com-
+190 ! pute step size
+200 INPUT 'Number of subint,a to b?';N
+210 DISP 'Computing...'
+220 H=(B-A)/N
+230 ! Main loop
+240 FOR I=0 TO N-1
+250 Y=X0+H*FNF(X0,A+I*H)
+260 X0=Y
+270 NEXT I
+280 DISP 'Approx solution=';Y
+290 ! Wait for return key to continue
+300 IF NUM(KEY$)#13 THEN 300 ELSE 320
+310 ! Run,view,or end
+320 DISP CHR$(210);'un again,';CHR$(214);'iew again, or ';CHR$(197);
+330 INPUT 'nd ?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+340 ON POS('RVE',Q$)+1 GOTO 320,120,280,350
+350 STOP

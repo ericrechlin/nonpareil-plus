@@ -1,0 +1,87 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math II, Euler's Method, sample problems A to C (book pages 40-42; PDF pages 46-48)
+# Each sample problem puts its f(x,t) in line 100 first, as the book's instructions say.
+# Sample problem A
+type: 100 DEF FNF(X,T)=1+(X-T)^2
+type: RUN
+show: EULERS METHOD
+show: Initial t-value?
+type: 0
+show: Initial x-value?
+type: .5
+show: Endpoint for solution?
+type: 1
+show: Number of subint,a to b?
+type: 10
+show: Approx solution= 1.94220484185
+type:
+show: iew again, or
+type:
+show: Initial t-value?
+type: 0
+show: Initial x-value?
+type: .5
+show: Endpoint for solution?
+type: 1
+show: Number of subint,a to b?
+type: 40
+show: Approx solution= 1.98351090675
+type:
+show: iew again, or
+type: E
+# Sample problem B
+type: 100 DEF FNF(X,T)=1/(1+X^2+T^2)
+type: RUN
+show: EULERS METHOD
+show: Initial t-value?
+type: 0
+show: Initial x-value?
+type: 0
+show: Endpoint for solution?
+type: 1
+show: Number of subint,a to b?
+type: 10
+show: Approx solution= .730071796614
+type:
+show: iew again, or
+type:
+show: Initial t-value?
+type: 0
+show: Initial x-value?
+type: 0
+show: Endpoint for solution?
+type: 1
+show: Number of subint,a to b?
+type: 100
+show: Approx solution= .707070075028
+type:
+show: iew again, or
+type: E
+# Sample problem C
+type: 100 DEF FNF(X,T)=T-X^2
+type: RUN
+show: EULERS METHOD
+show: Initial t-value?
+type: 0
+show: Initial x-value?
+type: 0
+show: Endpoint for solution?
+type: 1
+show: Number of subint,a to b?
+type: 16
+show: Approx solution= .435594383877
+type:
+show: iew again, or
+type:
+show: Initial t-value?
+type: 0
+show: Initial x-value?
+type: 0
+show: Endpoint for solution?
+type: 1
+show: Number of subint,a to b?
+type: 32
+show: Approx solution= .445780315035
+type:
+show: iew again, or
+type: E

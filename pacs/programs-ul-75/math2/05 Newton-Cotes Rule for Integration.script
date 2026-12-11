@@ -1,0 +1,75 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math II, Newton-Cotes Rule for Integration, sample problems A to C (book pages 33-35; PDF pages 39-41)
+# Each sample problem puts its integrand in line 90 first, as the book's instructions say.
+# Sample problem A
+type: 90 DEF FNF(X)=EXP(-X^2)
+type: RUN
+show: NEWTON-COTES FORMULA
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Number of subintervals?
+type: 12
+show: N-C approx= .746824132814
+type:
+show: iew again, or
+type:
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Number of subintervals?
+type: 64
+show: N-C approx= .746824132818
+type:
+show: iew again, or
+type: E
+# Sample problem B
+type: 90 DEF FNF(X)=SQR(1-X^2)
+type: RUN
+show: NEWTON-COTES FORMULA
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Number of subintervals?
+type: 37
+show: N-C approx= .78537177313
+type:
+show: iew again, or
+type:
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Number of subintervals?
+type: 64
+show: N-C approx= .785386367651
+type:
+show: iew again, or
+type: E
+# Sample problem C
+type: 90 DEF FNF(X)=SIN(X^2)
+type: RUN
+show: NEWTON-COTES FORMULA
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Number of subintervals?
+type: 13
+show: N-C approx= .310268301724
+type:
+show: iew again, or
+type:
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Number of subintervals?
+type: 37
+show: N-C approx= .310268301725
+type:
+show: iew again, or
+type: E

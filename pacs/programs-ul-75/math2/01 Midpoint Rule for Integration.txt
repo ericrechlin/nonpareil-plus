@@ -1,0 +1,34 @@
+model: 75c
+title: Midpoint Rule for Integration
+name: MIDPT
+source: HP-75 Users' Library Solutions: Math II, program 1, by Frank Flaherty (listing book page 7; PDF page 13)
+10 ! MIDPOINT RULE
+20 ! Approximate an integral
+30 ! over a finite interval
+40 ! using the midpoint rule
+50 ! Revision 11/01/82
+60 DISP '   * * * MIDPOINT RULE * * *'
+70 ! Define integrand
+80 DEF FNF(X) = SIN(X^2)
+90 ! Enter limits, # of subint
+100 INPUT 'Lower limit of integral?';A
+110 INPUT 'Upper limit of integral?';B
+120 IF A=B THEN BEEP @ DISP 'Invalid range for integration!' @ GOTO 100
+130 INPUT 'Number of sub-intervals?';N
+140 DISP 'Computing...'
+150 ! Compute increment, sum=0
+160 H=(B-A)/N
+170 M=0
+180 ! Main loop
+190 FOR X=A+H/2 TO B-H/2 STEP H
+200 M=M+FNF(X)
+210 NEXT X
+220 M=M*H
+230 DISP 'Mdpt approx =';M
+240 ! Wait for return key
+250 IF NUM(KEY$)#13 THEN 250 ELSE 270
+260 ! Run,view, or end
+270 DISP CHR$(210);'un again, ';CHR$(214);'iew again, or ';CHR$(197);
+280 INPUT 'nd?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+290 ON POS('RVE',Q$)+1 GOTO 270,100,230,300
+300 STOP

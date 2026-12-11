@@ -1,0 +1,42 @@
+model: 75c
+title: Newton-Cotes Rule for Integration
+name: NEWTCO
+source: HP-75 Users' Library Solutions: Math II, program 5, by Frank Flaherty (listing book page 38; PDF page 44)
+10 ! NEWTON-COTES
+20 ! Approximates the value of
+30 ! the integral over a finite
+40 ! interval using the area
+50 ! under a higher order curve
+60 ! Revision 11/01/82
+70 DISP '  * * NEWTON-COTES FORMULA * *'
+80 ! Define integrand
+90 DEF FNF(X) = SIN(X^2)
+100 ! Store limits,number of sub-
+110 ! intervals
+120 INPUT 'Lower limit of integral?';A
+130 INPUT 'Upper limit of integral?';B
+140 IF A=B THEN BEEP @ DISP 'Invalid range for integration!' @ GOTO 120
+150 INPUT 'Number of subintervals?';N
+160 DISP 'Computing...'
+170 ! Store weights
+180 S(0)=41 @ S(1)=216 @ S(2)=27 @ S(3)=272 @ S(4)=27 @ S(5)=216 @ S(6)=41
+190 ! Compute length of interval
+200 ! and initialize
+210 H=B-A @ T=0
+220 ! Main loops
+230 FOR K=0 TO N
+240 C=0
+250 FOR I=0 TO 6
+260 C=C+S(I)*FNF(A+H*(6*K+I)/(6*(N+1)))
+270 NEXT I
+280 C=C*H/((N+1)*840)
+290 T=T+C
+300 NEXT K
+310 DISP 'N-C approx=';T
+320 ! Wait for return key to continue
+330 IF NUM(KEY$)#13 THEN 330 ELSE 350
+340 ! Run,view, or end
+350 DISP CHR$(210);'un again,';CHR$(214);'iew again, or ';CHR$(197);
+360 INPUT 'nd ?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+370 ON POS('RVE',Q$)+1 GOTO 350,120,310,380
+380 STOP

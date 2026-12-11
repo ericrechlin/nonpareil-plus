@@ -1,0 +1,89 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math II, Trapezoidal Rule for Ordinary Differential Equations, sample problems A to C (book pages 55-57; PDF pages 61-63)
+# Each sample problem puts its f(x,t) in line 90 first, as the book's instructions say.
+# The book leaves sample B at the Run again prompt; here E ends it, as in A and C.
+# Sample problem A
+type: 90 DEF FNF(X,T)=1-X/T
+type: RUN
+show: TRAPEZOIDAL RULE FOR ODE
+show: Initial t-value?
+type: 2
+show: Initial x-value?
+type: 2
+show: Endpoint for solution?
+type: 2.1
+show: a to b?
+type: 8
+show: Approx solution= 2.00238095239
+type:
+show: iew again, or
+type:
+show: Initial t-value?
+type: 2
+show: Initial x-value?
+type: 2
+show: Endpoint for solution?
+type: 2.1
+show: a to b?
+type: 64
+show: Approx solution= 2.00238095239
+type:
+show: iew again, or
+type: E
+# Sample problem B
+type: 90 DEF FNF(X,T)=X
+type: RUN
+show: TRAPEZOIDAL RULE FOR ODE
+show: Initial t-value?
+type: 0
+show: Initial x-value?
+type: 1
+show: Endpoint for solution?
+type: 1
+show: a to b?
+type: 32
+show: Approx solution= 2.71784967399
+type:
+show: iew again, or
+type:
+show: Initial t-value?
+type: 0
+show: Initial x-value?
+type: 1
+show: Endpoint for solution?
+type: -1
+show: a to b?
+type: 64
+show: Approx solution= .367894587051
+type:
+show: iew again, or
+type: E
+# Sample problem C
+type: 90 DEF FNF(X,T)=3*T^2+1000*(T^3-X)
+type: RUN
+show: TRAPEZOIDAL RULE FOR ODE
+show: Initial t-value?
+type: 0
+show: Initial x-value?
+type: 0
+show: Endpoint for solution?
+type: 1
+show: a to b?
+type: 100
+# 34 characters: the display shows the end of the line
+show:  2.78826181824E154
+type:
+show: iew again, or
+type:
+show: Initial t-value?
+type: 0
+show: Initial x-value?
+type: 0
+show: Endpoint for solution?
+type: 1
+show: a to b?
+type: 1000
+show: Approx solution= 1.000002996
+type:
+show: iew again, or
+type: E

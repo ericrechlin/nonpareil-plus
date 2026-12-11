@@ -1,0 +1,44 @@
+model: 75c
+title: Simpson's Rule for Integration
+name: SIMPSN
+source: HP-75 Users' Library Solutions: Math II, program 4, by Frank Flaherty (listing book page 31; PDF page 37)
+10 ! SIMPSON'S RULE
+20 ! Approximate the value of
+30 ! the integral over a finite
+40 ! interval using the area
+50 ! under a parabola
+60 ! Revision 11/01/82
+70 DISP '   * * * SIMPSONS RULE * * *'
+80 ! Wait for return key
+90 DEF FNA(X)
+100 A=NUM(KEY$) @ IF A#13 AND A#8 THEN 100
+110 FNA=A @ END DEF
+120 ! Define integrand
+130 DEF FNF(X) = X^2+5*X+1
+140 ! Enter limits,# of subint.
+150 INPUT 'Lower limit of integral?';A
+160 INPUT 'Upper limit of integral?';B
+170 IF A=B THEN BEEP @ DISP 'Invalid range for integration!' @ GOTO 150
+180 INPUT 'Number of subintervals?';N
+190 IF MOD(N,2)=1 THEN BEEP @ DISP 'Choose even number of subint.' @ GOTO 180
+200 DISP 'Computing...'
+210 ! Compute increment and initialize
+220 H=2/N*(B-A)
+230 M=0 @ T=0
+240 ! Main loop
+250 FOR X=A+H/2 TO B-H/2 STEP H
+260 M=M+FNF(X)
+270 T=T+1/2*(FNF(X-H/2)+FNF(X+H/2))
+280 NEXT X
+290 T=T*H @ M=M*H
+300 S=1/3*(T+2*M)
+310 ! Answer display
+320 DISP 'Simpson approx=';S
+330 A=FNA(0)
+340 DISP 'Mdpt approx=';M @ A=FNA(0) @ IF A=8 THEN 320
+350 DISP 'Trap approx=';T @ A=FNA(0) @ IF A=8 THEN 340
+360 ! Run,view,or end
+370 DISP CHR$(210);'un again, ';CHR$(214);'iew again,or ';CHR$(197);
+380 INPUT 'nd ?','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+390 ON POS('RVE',Q$)+1 GOTO 370,150,320,400
+400 STOP

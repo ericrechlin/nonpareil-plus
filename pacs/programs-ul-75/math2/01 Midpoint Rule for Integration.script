@@ -1,0 +1,75 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math II, Midpoint Rule for Integration, sample problems A to C (book pages 2-4; PDF pages 8-10)
+# Each sample problem puts its integrand in line 80 first, as the book's instructions say.
+# Sample problem A
+type: 80 DEF FNF(X)=SIN(X)/X
+type: RUN
+show: MIDPOINT RULE
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Number of sub-intervals?
+type: 100
+show: Mdpt approx = .946084325239
+type:
+show: iew again, or
+type:
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Number of sub-intervals?
+type: 1000
+show: Mdpt approx = .946083082905
+type:
+show: iew again, or
+type: E
+# Sample problem B
+type: 80 DEF FNF(X)=EXP(-X^2)
+type: RUN
+show: MIDPOINT RULE
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Number of sub-intervals?
+type: 16
+show: Mdpt approx = .746943912519
+type:
+show: iew again, or
+type:
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Number of sub-intervals?
+type: 100
+show: Mdpt approx = .746827198498
+type:
+show: iew again, or
+type: E
+# Sample problem C
+type: 80 DEF FNF(X)=SIN(X^2)
+type: RUN
+show: MIDPOINT RULE
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Number of sub-intervals?
+type: 100
+show: Mdpt approx = .310263799031
+type:
+show: iew again, or
+type:
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Number of sub-intervals?
+type: 1000
+show: Mdpt approx = .310268256706
+type:
+show: iew again, or
+type: E

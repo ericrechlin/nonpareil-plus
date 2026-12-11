@@ -1,0 +1,84 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Math II, Romberg Rule for Integration, sample problems A to D (book pages 17-20; PDF pages 23-26)
+# Each sample problem puts its integrand in line 140 first, as the book's instructions say.
+# In A and B, BACK at the answer shows the last row of the extrapolation, as the book does.
+# Sample problem A
+type: 140 DEF FNF(X)=SIN(X^2)
+type: RUN
+show: ROMBERG INTEGRATION
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Final approx= .310268301722
+key: BACK
+show: t( 0 , 6 )= .310290287875
+type:
+show: t( 1 , 6 )= .310268296948
+type:
+show: t( 2 , 6 )= .310268301727
+type:
+show: t( 3 , 6 )= .310268301724
+type:
+show: t( 4 , 6 )= .310268301724
+type:
+show: t( 5 , 6 )= .310268301722
+type:
+# line 520 waits for a key too (the book's table shows one RTN here)
+type:
+show: Final approx= .310268301722
+type:
+show: iew again,or
+type: E
+# Sample problem B
+type: 140 DEF FNF(X)=EXP(-X^2)
+type: RUN
+show: ROMBERG INTEGRATION
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Final approx= .746824132813
+key: BACK
+show: t( 0 , 6 )= .746809163638
+type:
+show: t( 1 , 6 )= .746824133299
+type:
+show: t( 2 , 6 )= .746824132812
+type:
+show: t( 3 , 6 )= .746824132812
+type:
+show: t( 4 , 6 )= .746824132813
+type:
+show: t( 5 , 6 )= .746824132814
+type:
+# line 520 waits for a key too (the book's table shows one RTN here)
+type:
+show: Final approx= .746824132813
+type:
+show: iew again,or
+type: E
+# Sample problem C
+type: 140 DEF FNF(X)=2/(2+SIN(10*PI*X))
+type: RUN
+show: ROMBERG INTEGRATION
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Final approx= 1.15470053838
+type:
+show: iew again,or
+type: E
+# Sample problem D
+type: 140 DEF FNF(X)=1/(1+EXP(X))
+type: RUN
+show: ROMBERG INTEGRATION
+show: Lower limit of integral?
+type: 0
+show: Upper limit of integral?
+type: 1
+show: Final approx= .379885493042
+type:
+show: iew again,or
+type: E
