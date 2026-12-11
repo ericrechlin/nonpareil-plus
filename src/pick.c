@@ -20,10 +20,12 @@ MA 02111, USA.
 */
 
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 
 #include "arch.h"
+#include "platform.h"
 #include "util.h"
 #include "display.h"
 #include "keyboard.h"
@@ -37,7 +39,7 @@ MA 02111, USA.
 #include "printer.h"
 
 
-#define PRINTER_COLUMNS 20
+#define PRINTER_COLUMNS 21
 
 
 typedef struct
@@ -50,6 +52,7 @@ typedef struct
 
 typedef struct
 {
+  int columns;
   int left_ptr;  // buffer fills from right
   uint8_t buffer [PRINTER_COLUMNS];
   int cr_seen_timer;  // non-zero and counts down when CR not yet seen
@@ -64,9 +67,48 @@ typedef struct
 } pick_reg_t;
 
 
+// Bound debugger writes as well as XML restores. Cross-field FIFO consistency
+// is checked only after all snapshot registers have been applied.
+static bool pick_set(sim_t *sim UNUSED, chip_t *chip, void *data, size_t size,
+                     uint64_t *value, int limit)
+{
+  pick_reg_t *p = get_chip_data(chip);
+  if (*value > (uint64_t)(limit < 0 ? p->printer.columns : limit))
+    return false;
+  return set_reg(sim, chip, data, size, value, 0);
+}
+#define PR(name, field, bits, count, limit) \
+  {{name,bits,count,16},offsetof(pick_reg_t,field), \
+   sizeof(((pick_reg_t *)0)->field),NULL,pick_set,limit}
+#define PRA(name, field, bits, count, limit) \
+  {{name,bits,count,16},offsetof(pick_reg_t,field), \
+   sizeof(((pick_reg_t *)0)->field[0]),NULL,pick_set,limit}
 static reg_detail_t pick_reg_detail [] =
 {
+  PR("key_count",key_buffer.count,3,1,PICK_KEY_BUFFER_SIZE),
+  PR("key_head",key_buffer.head,3,1,PICK_KEY_BUFFER_SIZE-1),
+  PR("key_tail",key_buffer.tail,3,1,PICK_KEY_BUFFER_SIZE-1),
+  PRA("keycode",key_buffer.keycode,8,PICK_KEY_BUFFER_SIZE,255),
+  PR("print_left",printer.left_ptr,5,1,-1),
+  PRA("print_buffer",printer.buffer,6,PRINTER_COLUMNS,63),
+  PR("cr_timer",printer.cr_seen_timer,11,1,PRINTER_COLUMNS*50),
+  PR("home_timer",printer.home_timer,12,1,PRINTER_COLUMNS*100)
 };
+#undef PR
+#undef PRA
+
+bool pick_state_valid(sim_t *sim UNUSED, chip_t *chip)
+{
+  pick_reg_t *p=get_chip_data(chip);
+  key_buffer_t *k=&p->key_buffer;
+  return k->head>=0 && k->head<PICK_KEY_BUFFER_SIZE &&
+         k->tail>=0 && k->tail<PICK_KEY_BUFFER_SIZE &&
+         k->count>=0 && k->count<=PICK_KEY_BUFFER_SIZE &&
+         k->tail==(k->head+k->count)%PICK_KEY_BUFFER_SIZE &&
+         p->printer.left_ptr>=0 && p->printer.left_ptr<=p->printer.columns &&
+         p->printer.cr_seen_timer>=0 && p->printer.cr_seen_timer<=p->printer.columns*50 &&
+         p->printer.home_timer>=0 && p->printer.home_timer<=p->printer.columns*100;
+}
 
 
 static chip_event_fn_t pick_event_fn;
@@ -288,11 +330,11 @@ static void pick_printer_print_line (sim_t *sim)
   int i;
 
   // init graphic output buffer
-  col_idx = PRINTER_COLUMNS * 7;
+  col_idx = printer->columns * 7;
   line = alloc (sizeof (printer_line_data_t) + col_idx * sizeof (uint8_t));
   line->col_count = col_idx;
 
-  for (i = PRINTER_COLUMNS - 1; i >= printer->left_ptr; i--)
+  for (i = printer->columns - 1; i >= printer->left_ptr; i--)
     {
       pick_line_add_char (line,
 			  & col_idx,
@@ -301,7 +343,7 @@ static void pick_printer_print_line (sim_t *sim)
 
   sim_send_chip_msg_to_gui (sim, act_reg->pick_chip, line);
 
-  pick_reg->printer.left_ptr = PRINTER_COLUMNS;
+  pick_reg->printer.left_ptr = printer->columns;
 }
 
 
@@ -339,7 +381,10 @@ static void pick_print_char (sim_t *sim, uint8_t ch)
 
   printer->buffer [--printer->left_ptr] = ch;
   printer->cr_seen_timer += PICK_DELAY_CR_SEEN;
-  printer->home_timer = printer->home_timer + PICK_DELAY_HOME;
+  /* The line prints when the HOME timer runs out, so it must outlast the
+     ROM formatting the rest of the line: on the HP-19C a shorter delay
+     split "10000000.00 ***" into two lines (the teenix 19C tapes). */
+  printer->home_timer += PICK_DELAY_HOME;
 }
 
 
@@ -359,9 +404,11 @@ static void pick_op_print_0123 (sim_t *sim,
 #ifdef PICK_PRINTER_DEBUG
   printf ("PICK print %d: ", top_bits);
 #endif
-  for (all_bits = reg_to_binary (act_reg->c, WSIZE);
-       (all_bits & 0xf) != 0xf;
-       all_bits >>= 4)
+  // The ACT serial register contains only 56 bits; absent terminators must
+  // not keep shifting zero forever.
+  all_bits = reg_to_binary (act_reg->c, WSIZE);
+  for (int count = 0; count < WSIZE && (all_bits & 0xf) != 0xf;
+       count++, all_bits >>= 4)
     {
       uint8_t ch = (top_bits << 4) | (all_bits & 0xf);
       pick_print_char (sim, ch);
@@ -389,9 +436,11 @@ static void pick_op_print6 (sim_t *sim,
 #ifdef PICK_PRINTER_DEBUG
   printf ("PICK print 6: ");
 #endif
-  for (all_bits = reg_to_binary (act_reg->c, WSIZE);
-       (all_bits & 0x3f) != 0x3f;
-       all_bits >>= 6)
+  // The ACT serial register contains only 56 bits; absent terminators must
+  // not keep shifting zero forever. Ignore an incomplete final 6-bit group.
+  all_bits = reg_to_binary (act_reg->c, WSIZE);
+  for (int count = 0; count < (WSIZE * 4) / 6 && (all_bits & 0x3f) != 0x3f;
+       count++, all_bits >>= 6)
     {
       uint8_t ch = ((all_bits & 0x03) << 4) | ((all_bits >> 2) & 0x0f);
       pick_print_char (sim, ch);
@@ -435,7 +484,10 @@ static void pick_printer_reset (sim_t *sim)
 
   printer->cr_seen_timer = 0;
   printer->home_timer = 0;
-  printer->left_ptr = PRINTER_COLUMNS;
+  // Clyde firmware sends 21 characters, including its left margin. See
+  // Inside the HP-19C (HP Collection 2022), pp26-27; Topcat has 20.
+  printer->columns = sim->platform == PLATFORM_CLYDE ? 21 : 20;
+  printer->left_ptr = printer->columns;
 }
 
 
@@ -460,8 +512,10 @@ static void pick_event_fn (sim_t      *sim,
     {
     case event_reset:
     case event_wake:
-    case event_restore_completed:
       pick_reset (sim);
+      break;
+    case event_restore_completed:
+      // Registers were restored into a fresh model-derived controller.
       break;
     case event_cycle:
       pick_cycle (sim);
@@ -530,6 +584,7 @@ chip_t *pick_install (sim_t           *sim,
 				     pick_reg);
 
   pick_init_ops (sim);
+  pick_reset (sim); // Valid defaults even for snapshot candidates before reset.
 
   pick_paper_advance_button (sim, false);  // paper advance not pressed!
 
