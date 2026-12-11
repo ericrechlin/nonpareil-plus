@@ -1,0 +1,256 @@
+# The HP-41 modules of hp41.org's module library, one row each, as
+# tools/hp41_module_browser.py --import-xlsx writes it from a spreadsheet listing
+# the library, sha256 36401d8cd503c3b5bf9353ef5712557652590636ede3802c6d9046d2dc6e7aad,
+# with the corrections listed in CORRECTIONS there: do not edit. Cells are trimmed;
+# a date cell is YYYY-MM-DD, YYYY-MM or YYYY as the cell shows it; row is the
+# spreadsheet row.
+name	version	part	date	author	transcriber	overlay	hp41org_manual	literature_manual	rom_file	description	row
+"XROM" ROM			2017-05-01	Various - See Manual	Ángel Martin		http://www.hp41.org/LibView.cfm?Command=View&ItemID=1308		XROM.MOD	Collection of useful functions from obscure modules	2
+41 SYSTEM DEMO ROM				Ángel Martin and Sylvain Cote					SYSDEMO.MOD	A compilation of various programs	3
+Abrasive Formulations Module	1.1			Abrafrac Ltd.					ABRAFRACT.MOD		4
+Action Games ROM			2016-06-14	Ángel Martin and others			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1301		ACTION_GMS.MOD	Compilation of action games, including Flying Goose by Donald R. Houchins, High Rollers by Randal C. Gibson, Lunar Lander by Mark Gessner, Nim by Bob Laughton, Star Raiders by George Ruppert, Submarine Hunt, Truck Routes, and more	5
+Adventure Games ROM Part 1: DUNGEON			2016-06-14	Ángel Martin and others			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1301		ADVT_1.MOD	Compilation of adventure games, including Antonio Lagana's Dungeon, Frits Ferwerda's Alpha Integer Part, JM Baillard Random Number, Bruce Bailey's Adventure, Tom Longland's Arena of Death, Legros and Maryssael's Black Castle, James Surber's Caves, Dejan Ristanovic's Hobbit Adventure, David Hayden's Catch the Wompus, and HP's Catch the Wumpus.	6
+Adventure Games ROM Part 2: ADVENTURE			2016-06-14	Ángel Martin and others			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1301		ADVT_2.MOD	Compilation of adventure games, including Layne K. Johnson's Terror Damm, Frank Wales's Dungeon of Death, Doug Hanson's Black Tower, Peter O. Johnson's Swords and Sorcery, Michael Heinz's Tower of Skelos, Philip T. Frohne's EFM/Caves, Ghost Town, and more.	7
+Advantage Applications ROM				Grapevine Publications, Inc					ADV-APP.MOD		8
+Advantage Math ROM - Extensions to the SandMatrix, part I			2020-01-29	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=952		ADVTGMTH.MOD		9
+Adventure ROM			2010-10-23	Ángel Martin and others	Ángel Martin				ADVENTURE.MOD	Compilation of adventure games, including Antonio Lagana's Dungeon, Frits Ferwerda's Alpha Integer Part, JM Baillard Random Number, Bruce Bailey's Adventure, Tom Longland's Arena of Death, Legros and Maryssael's Black Castle, James Surber's Caves, Dejan Ristanovic's Hobbit Adventure, David Hayden's Catch the Wompus, and HP's Catch the Wumpus, Layne K. Johnson's Terror Damm, Frank Wales's Dungeon of Death, and Doug Hanson's Black Tower.	10
+AECROM			1986	Redshift Software			X	X	AECROM.MOD		11
+AECROM-II			2011-06-03	Ángel Martin					AECROM-II.MOD	This upgrade uses 13-digit math routines as much as possible and adds CFX and SFX to the FAT	12
+Algebra ROM			2011-10-17	Ángel Martin					ALGEBRA.MOD	Related to SandMath IV	13
+Alpha #4			2013-01-29	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1099		ALPHA44.MOD	Library#4 Aware version	14
+Alpha ROM			2010-09-15	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=660		ALPHA.MOD		15
+AMASTRO ROM			2018-04-14	Geir Isene			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1345		AMASTRO.MOD	Amateur astronomy ROM: Telescope and observational utilities	16
+AMC_OS/X BS4 Module			2021-04-28	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1165		OSX_BS4X.MOD	Based on CCD ROM and includes HEPAX Disassembler and Hex Editor. Requires Library#4	17
+AMC_OS/X BS4 Module (Port 6)			2021-04-28	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1165		OSX_BS4X-P6.MOD	Based on CCD ROM and includes HEPAX Disassembler and Hex Editor. Requires Library#4	18
+AMC_OS/X BS4 Module (Port 7)			2021-04-28	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1165		OSX_BS4X-P7.MOD	Based on CCD ROM and includes HEPAX Disassembler and Hex Editor. Requires Library#4	19
+Anchorage Module			2019-04-29	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1363		ANCHORAGE.MOD	Calculates the water-level in Anchorage and Anchor Point Alaska	20
+Areas, Sums & Series ROM			2017-05-01	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1310		SERIES.MOD	With Fractional Integro-Differenciation	21
+Assembler 3			1983-04	PPC Melbourne			http://www.hp41.org/LibView.cfm?Command=View&ItemID=846		ASSEMBLER3.MOD		22
+Assembler 4									ASSEMBLER4.MOD		23
+ASTRO10000 Module			2018-03-22	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1322		ASTRO10000.MOD	The position of the Sun, the Moon and the major planets may be computed over a larger time-span: [ -8000 , +12000 ] for the Sun, Mercury, Venus and Mars and [ -4000 , +8000 ] for the other planets & the Moon	24
+ASTRO2010 ROM			2010-06-08	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=913		ASTRO2010.MOD	Astronomy: Ephemeris, Satellites, Comets, Transcoor, Refraction, and more	25
+Astrology									ASTROLOGY.MOD		26
+ASTROREFR Module			2018-06-25	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1349		ASTROREFR.MOD	Astronomical Refraction	27
+ASTROUI ROM			2010-11-22	Geir Isene					ASTROUI.MOD	This goes with ASTRO2010 and includes a huge star database written by JM Baillard	28
+AutoFinance Module									AUTOFINANCE.MOD		29
+Aviation PAC 1982 for P-3B/C Orion									APAC.MOD		30
+Basic & Word Processor Module				Ángel Martin					BASIC.MOD	Compiled from Users Library programs	31
+BCMW Module									BCMW.MOD		32
+Beechcraft Module									BEECHCRAFT.MOD		33
+Bessel Functions Module			2011-04-22	Ángel Martin and Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=945		BESSEL_8K.MOD		34
+BLDROM	1D		2008-01-01	William Doug Wilder			http://www.hp41.org/LibView.cfm?Command=View&ItemID=651		BLDROM.MOD		35
+Boeing-B52 Module									BOEING-B52.MOD		36
+Boost41	0B		2021-10-28	Håkan Thörngren			http://www.hp41.org/LibView.cfm?Command=View&ItemID=2132		BOOST.MOD	System extensions, also companion to OS4	37
+Bufferland ROM			2011-03-07	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=933		BUFFER.MOD	Buffer functions for 41Z Complex Number ROM	38
+CAB41 Module				Carl Schenck AG	Juergen Keller	X			CAB41.MOD	For balancing rotors - English and German	39
+CCD Advanced Pac			2011-11-17	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=990		CCDADV.MOD	Uses the CCD module as a foundation with added matrix functions	40
+CCD Module				W&W Software Products GmbH		X	X	X	CCD.MOD	Provides a tool for improving all applications of the HP-41, and to simplify programming.	41
+CCD OS/X				W&W Software Products GmbH					CCD-OSX.MOD	Single page (4K) version of the W&W CCD module OS extensions	42
+CH136 Chess Module			2020-01-29	Claude Roeltgen	Ángel Martin		http://www.hp41.org/LibView.cfm?Command=View&ItemID=923		CHESS.MOD	Includes MiniChess and other board games but Rubiks is now separate module	43
+Chaos ROM			2022-09-16	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=2146		CHAOS.MOD	First-level approximation to chaotic systems	44
+CIVUSER Module			2014-08-19	Ángel Martin					CIVUSER.MOD	Programs from the Civil Engineering Special Collection, plus Grapevine's "Static with Advantage Module" plus a UPLE program implementing the Cross method for structures	45
+CL Expanded Memory ROM			2016-02-16	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1209		CLXMEM.MOD	41CL Expanded Memory Utilities Module With Page Management and Stack Swap Functions	46
+CLUTILS ROM	2H		2012-01-23	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1002		CLUTILS.MOD	Extension Functions for the 41CL	47
+CMT-200 ROM				Corvallis Microtechnology, Inc.			X	X	CMT-200.MOD	Data acquisition and control system	48
+CMT-300 ROM				Corvallis Microtechnology, Inc.			X	X	CMT-300.MOD	Programmable measurement system	49
+COCKTAIL41			2022-04-29	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1466		COCKTAIL41.MOD	Ephemeris between 1700 & 2300 and miscellaneous other programs systems of equations, series, geodesy, integrals, differentiation, differential equations, primes, statistics, cosmology…	50
+Complex Matrix ROM			2020-11-02	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1449		CPXMTRX.MOD		51
+Countries ROM			2015-12-20	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1285		COUNTRIES.MOD	World Countries and Capital Cities	52
+CRYPTO41 Module			2015-11-29	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1271		CRYPTO41.MOD	Loosely grouped around the Cryptography subject. Requires Library#4	53
+Curve Fitting Module			2015-12-01	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=955		CURVEFIT.MOD	A collection of programs for curve fitting	54
+Cv-PAK Module							http://www.hp41.org/LibView.cfm?Command=View&ItemID=956		CVPAK.MOD	Petroleum Pipe and Valve Calculations	55
+CVLENG Module				Ángel Martin					CVLENG.MOD	Programs from the Civil Engineering Solution Book, plus Grapevine's "Static with Advantage Module"	56
+David Assembler		84081B-M004001	1984-07	David A. van Leeuwen		X	http://www.hp41.org/LibView.cfm?Command=View&ItemID=520		DAVID.MOD		57
+DERIVE41			2018-05-14	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1314		DERIVE41.MOD	Computes several differential operators	58
+DERIVE41+			2018-05-14	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1315		DERIVE41+.MOD	Combines DERIVE41 + DIFFGEOM with a few extra-functions.	59
+DERIVITGR module			2018-05-14	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1332		DERIVITGR.MOD	Many programs in this module are also in DERIVE41 module, but several have been improved, especially CDGL+	60
+Diamond Module									DIAMOND.MOD		61
+Differential Equations ROM			2012-05-15	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1025		DIFFEQTN.MOD	Runge-Kutta, Bulirsh-Stoer , and Nth Order	62
+DIFFGEOM Module			2016-11-13	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1311		DIFFGEO1.MOD	Differential geometry with several tensors in Riemannian geometry	63
+DIFFGEOM Module			2016-11-13	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1311		DIFFGEO2.MOD	Based on DIFFGEO1, DIFFGEO2 has a slower INIGC but many other programs run faster	64
+DIFFGEOM Module			2016-11-13	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1311		DIFFGEOM.MOD	Based on DIFFGEO1, DIFFGEOM also calculates a few tensors in non-Riemannian manifolds	65
+DIGITPAC ROM			2012-01-10	Ángel Martin					DIGITPAC.MOD	The DIGITPAC is exactly the upper page of the New_Devil, so it also includes the 16C emulator. Handy as a 4k ROM, dedicated to digital stuff.	66
+DISASM	4E		2024-01-24	William Doug Wilder			http://www.hp41.org/LibView.cfm?Command=View&ItemID=2156		DISASM4E.ROM	Disassembler program	67
+DIVINATION Module				Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1351		DIVINATION.MOD	Pseudo-Random Numbers, Futhark Runes, 13 Witches' Runes, Yi-King	68
+DSTAT ROM	1B		2018-04-14	Geir Isene			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1344		DSTAT.MOD	Comprehensive statistical analysis of data sets	69
+Dyerka Module									DYERKA.MOD		70
+EE Filters Module			2020-02-19	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1273		FILTERS.MOD	EE Filters and networks	71
+Ellipsoidal Refraction Module				Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1350		ELLIPSREF.MOD		72
+Elliptic Applications			2018-03-19	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1341		ELIPAPPS.MOD	Orbital mechanics	73
+Elliptic Module			2016-07-28	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1309		ELLIPTIC.MOD	Elliptic Functions and Orthogonal Polynomials	74
+EMS MOD9				TINKER AFB	Ángel Martin				TINKER_AFB.MOD		75
+English<>Spanish Dictionary Module			2016-01-04	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1281		DICTIONARY_V4.MOD	533 words	76
+Ephemerides Modules			2026-11-24	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1267		EPH2026DEC.MOD	Calculates accurate positions of the Sun, the Moon and the major planets. Updated monthly	77
+Epidemics Module			2020-09-09	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1453		EPIDEMICS.MOD	Deals with virus epidemics and some unrelated subjects	78
+Equation Solver ROM	3AB		2022-09-22	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1359		EVAL_EQNS.MOD	Requires Formula Evaluation ROM 1H and Library#4 R59 or higher	79
+Eramco ES-41 ROM				Eramco Systems			http://www.hp41.org/LibView.cfm?Command=View&ItemID=329		ES-41.MOD	Database oriented operating system for the Eramco System RAM Storage Unit	80
+Eramco MLDL OS X11				Eramco Systems			http://www.hp41.org/LibView.cfm?Command=View&ItemID=542		ES-MLDL-X11.MOD		81
+Eramco MLDL OS X10	7B			Eramco Systems					ES-MLDL-X10.MOD		82
+ETSII Engineering Programs Collection 3A/B	1.1.2		2016-12-31	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1321		ETSII_3AB.MOD	General Thermodynamics and Steam properties, Steam properties and Liquefaction Cycles	83
+ETSII Engineering Programs Collection 4A/B	1.1.2		2016-12-31	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1321		ETSII_4AB.MOD	Fluid Dynamics and Water Pumps, Dynamic Balancing, Mechanical methods and Heat Transfer	84
+ETSII Engineering Programs Collection 5A/B	1.1.2		2016-12-31	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1321		ETSII_5AB.MOD	Electrical Engineering (mostly power systems), Circuit and Ladder Analysis	85
+ETSII Engineering Programs Collection 6	1.1.2		2016-12-31	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1321		ETSII_6.MOD	Control Systems and Numerical Methods	86
+Extended IL ROM			1986	Skwid Ink			X	X	EXT-IL.MOD	HP-IL enhancement module	87
+Fairfield ROM									FAIRFIELD.MOD		88
+Focal Assembly/Disassembly Module				Ángel Martin					FOCAL_ASSY.MOD	A compilation from the 41 Swap Disk collection	89
+FORECAST Module 1		82500A-A16							FORECAST.MOD		90
+Formula Evaluation VF ROM VF++			2022-09-22	Greg McClure and Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1325		EVAL_VF.MOD	Allows you to evaluate formulas typed in the ALPHA registers directly – without the need for RPN programs	91
+Formula Evaluation VF ROM VF++ Applications			2022-09-22	Greg McClure and Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1325		EVAL_APPS.MOD	Pre-programmed applications for Formula Evaluation ROM	92
+FORTH 41+ ROM			2020-12-12	Serge Vaudenay		X	http://www.hp41.org/LibView.cfm?Command=View&ItemID=637		FORTH.MOD	This is the original FORTH ROM	93
+FORTH+ ROM			2020-12-12	Ángel Martin		X	http://www.hp41.org/LibView.cfm?Command=View&ItemID=1178		FORTH+.MOD	Improved version	94
+FUNSTUFF ROM			2010-09-30		Ángel Martin				FUNSTUFF.MOD	A set of modules with much of the games contributions ever published in PPC, DataFile, and a selection from the SwapDisks and other sources.	95
+GASPROP Module			1986-11	Michael Diemert			X	X	GASPROP_P.MOD	Properties of Technical Gases	96
+GEIR ROM GE1R			2018-04-19	Geir Isene			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1342		GEIR.MOD	Collection of most essential programs, utilities and tools	97
+Geometry-11 Module			2011-11-10	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=985		GEOMTR11.MOD	Solve a few problems of geometry	98
+GJM Module	2E		2024-11-21	Gregory J. McClure			http://www.hp41.org/LibView.cfm?Command=View&ItemID=2164		GJM_2E.MOD	Requires Library4 R59b or higher	99
+GMAC II Module							X	X	GMAC2.MOD	Automobile Financing	100
+GMAC III Module						X	http://www.hp41.org/LibView.cfm?Command=View&ItemID=858		GMAC3.MOD	Automobile Financing	101
+Gravitational n-body Module				Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1445		NBODYPB.MOD	The programs employ Newtonian & Einsteinian gravitation	102
+GRAVITIME Module			2015-10-19	Ángel Martin and Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1262		GRAVITIME.MOD	Gravity and Time	103
+Handy Compact ROM		820409	1982	Comsat General Integrated Systems, Inc.			X	X	HANDY.MOD	Steady-state analysis for structures which can be modeled as interconnected two-port networks	104
+Help System Module			2020-05-13	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1452		HELPSYS.MOD	Description of flags, as well as documentation for other modules by the author	105
+Hepax Module				VM Electronics		X	X	X	HEPAX.MOD	Advanced programming and memory registers	106
+HEPAX-4H			2021-04-05	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1179		HEPAX_4H.MOD	100% compatible with original Hepax but has some new features and improvements	107
+HP-16C Emulator Module			2015-09-07	Gregory J. McClure and Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1246		HP-16C_BS.MOD	Requires Library#4	108
+AOS ROM				Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=2151		HP41AOS.MOD	Algebraic Operation for the HP-41	109
+HP-67 Fun ROM	1.01		2016-12-13	Various					HP67_FUN.MOD	Collection of games by various authors, including Battleship, Chess, Golf, Moon Lander, Space War, Star Trek, Tic-Tac-Toe, and more	110
+HP41Z Complex Number ROM	9J		2011-10-25	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=670		41Z.MOD	Provides a significant number of functions that should address the vast majority of complex number problems, in a user-friendly context, and with full consistency	111
+HP41Z Complex Number ROM #4	4L		2013-11-29	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1096		41Z_44.MOD	Library#4 Aware version of 41Z	112
+HP41Z Deluxe+ Complex Number ROM			2024-09-08	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1293		41Z_BS_2X2.MOD	This is an extended version of the 41Z	113
+HYDRACOMP Module			1982	Paul-Munroe Hydraulics, Inc.		X	http://www.hp41.org/LibView.cfm?Command=View&ItemID=713		HYDRACOMP.MOD	An easy, reliable system for hydraulic computations	114
+HYPERCOMPLEX module				Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1244		HPRCPLX.MOD		115
+ICEBOX ROM	1H		2010-01-12	Geir Isene			http://www.hp41.org/LibView.cfm?Command=View&ItemID=884		ICEBOX.MOD	Modified TOOLBOX ROM to switch RAM blocks via a FOCAL program	116
+ICODE ROM							http://www.hp41.org/LibView.cfm?Command=View&ItemID=964		ICODE.MOD	101 functions that allow you to perform operations on 2 scratch registers	117
+IEC 287 Module		82500A-E03		Kabelwerke Brugg AG			http://www.hp41.org/LibView.cfm?Command=View&ItemID=2173		iec287.rom	Does electrical calculations of some sort	118
+IERF Module			2013-04-15	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1151		IERF.MOD	Calculates the Inverse Error function using different approaches	119
+IL BUFFER ROM				Ángel Martin					IL_BUFFER.MOD	A compendium of all the buffer functions from the HP-ILDEV page, plus some digital functions from the upper. So there's some overlap but it's a more independent structure.	120
+IMS System-4						X			IMS-SYS4.MOD		121
+Indoors Lighting Module				Ángel Martin					INDOORS.MOD	Related to Philips Indoor Lighting program	122
+INTDIFFEQ module				Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1330		INTDIFFEQ.MOD	This 8K-module contains a few programs to solve integral equations, differential equations + a Gauss-Kronrod integrator	123
+Integrator ROM			2012-04-24	Jean-Marc Baillard and Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1021		INTEGRATOR.MOD	Integration, including Gauss-Chebyshev, Gauss-Hermite, Gauss-Legendre, discrete integrals, elliptic integrals, Romberg integration, and more	124
+ISENE ROM IS	2B		2018-04-14	Geir Isene			http://www.hp41.org/LibView.cfm?Command=View&ItemID=968		ISENE.MOD	Useful time management, file management and utilities software	125
+Ellipsoid Module				Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1329		ELLIPSOID.MOD	A few programs that deal with ellipsoids, hyperellipsoids and elliptic or ellipsoidal functions.	126
+JIMROM	1H			Jim De Arras			http://www.hp41.org/LibView.cfm?Command=View&ItemID=2160		JIMROM.MOD	Originally provided with the HHP-16K ROM Emulator	127
+MELBROM	1A		2009-01-24	PPC Melbourne			http://www.hp41.org/LibView.cfm?Command=View&ItemID=2160		MELBOURNE.MOD	Developed by the members of the PPC Melbourne chapter based on the JIMROM 1H	128
+PPC ROM 2	2C			PPC Melbourne			http://www.hp41.org/LibView.cfm?Command=View&ItemID=2160		PPC-MELB.MOD	Developed by the members of the PPC Melbourne chapter based on the JIMROM 1H	129
+TOULROM	1D		2024-06-23	Didier Lachieze			http://www.hp41.org/LibView.cfm?Command=View&ItemID=2160		TR1D.MOD	Developed by the PPC-Toulouse members based on the PPC ROM 2C	130
+JMB Calendars Module			2015-10-26	Ángel Martin and Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1264		JMB_CAL.MOD	4k Module comprising a selection of Calendar-related programs using the routines available on Jean-Marc Baillard’s web pages	131
+JMB Math ROM			2010-05-02	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=909		JMB-MATH.MOD	Hyperbolics, elliptic integrals, polynomials, integration, and much much more	132
+JMB MATRIX ROM			2011-02-19	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=920		JMB-MATRIX.MOD	Matrix manipulation	133
+Knight's Tour Module			2016-04-24	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1297		KNIGHTTOUR.MOD	Returns a sequence of Knight's moves on a m x n chessboard so that each square of the board is visited exactly once	134
+Ladybug	1A		2020-05-21	Håkan Thörngren		X	http://www.hp41.org/LibView.cfm?Command=View&ItemID=1457		LADYBUG.MOD	Provides an integer mode with bitwise and logical operations, very much like the HP-16C. This version requires OS4 extension module.	135
+Laitram XQ2 Module		82500A-A29		Firmware Specialists, Inc.		X	X	X	LAITRAM-XQ2.MOD	Keyboard and programming system. Program with only two strokes per line	136
+LandNav			1987	Warren Furlow		X	X	X	LANDNAV.MOD	Orienteering Module	137
+Library#4	R59b		2022-04-22	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1027		LIBRARY4.MOD	This project is built around a library module designed to reside in Page 4 and the specially written modules that take advantage of it. Superceedes all previous versions	138
+MAHJONG Games ROM			2016-06-14	Ángel Martin and others			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1301		MAHJONG.MOD	Mahjong by Collin Leggate and Ángel Martin, and printer fun -- banner printer by Charles R. Ammerman, calendar printer by Roger Hill, and more	139
+Marks M-CODE Debugger	3A		1986	Mark Power			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1471		MARKS3A.MOD	See Datafile V36N1P22	140
+MCTEST ROM									MCTEST.MOD		141
+MDP ROM 1									MDP1.MOD		142
+MDP ROM 2									MDP2.MOD		143
+MIL-ENG Module			1982-09	US Army Corps of Engineers			http://www.hp41.org/LibView.cfm?Command=View&ItemID=862		MIL-ENG.MOD	Six combat engineering programs	144
+MINDEF MORTAR Module						X			MORTAR.ROM		145
+ML ROM				Frits Ferwerda			http://www.hp41.org/LibView.cfm?Command=View&ItemID=592		MLROM.MOD	Machine language tools	146
+MoNoPoLY Module			2011-12-10	Thomas West Rodke	Ángel Martin		http://www.hp41.org/LibView.cfm?Command=View&ItemID=988		MONOPOLY.MOD	Game of Monopoly (real dice required)	147
+Mücke Structural Module				Mücke Software			http://www.hp41.org/LibView.cfm?Command=View&ItemID=878		MUECKE.MOD		148
+Multi-Precision Library	1F			Peter Platzer					MPL2V1F.MOD	Extended precision floating point math, with up to about 1000 digits and exponents up to ±2048	149
+MW6KOELN				Unknown					MW6KOELN.MOD	Probably MW Software Köln 6	150
+NAVCOM II	1A			Applied Programming Systems		X	http://www.hp41.org/LibView.cfm?Command=View&ItemID=843		NAVCOM2.MOD	Celestial navigation	151
+NavPac II Module				Zengrange					NAVPAC2.MOD		152
+NEXT ROM	2B		2013-04-06	Sebastian Toelg			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1149		NEXT.MOD	(Nov-EXTension) - Extension ROM for NoV-64, HEPAX, XF/M and CCD module with many new and useful control functions and system extensions.	153
+NFCROM			1982	Nelson F. Crowle			http://www.hp41.org/LibView.cfm?Command=View&ItemID=619		NFCROM.MOD	Low-level programming	154
+Non-Linear Systems Module			2016-08-01	Ángel Martin and Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1202		NONLINR.MOD	A selection of programs with the “non-linear” common theme as selection criteria. There are basically three categories in the module: 1. Non-Linear Systems of equations, 2. Nth. Degree Differential Equations, 3. Laplace, Poisson and Diffusion Equations.	155
+NOV CHAP rom 1			2011-06-03	Geir Isene			http://www.hp41.org/LibView.cfm?Command=View&ItemID=941		NOVCHAP.ROM	A companion module image to the physical NoV modules produced by Diego Diaz - see http://www.clonix41.org. It greatly enhances the value of the NoV modules by adding several important features.	156
+Number Theory ROM			2012-01-10	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1005		NUMTHRY.MOD		157
+Oilwell Drilling Calculations Module		82500B-E22	1983	Jim Daly			X	X	OILWELL.MOD	Helps drilling personnel	158
+OS4	2A		2020-11	Håkan Thörngren			http://www.hp41.org/LibView.cfm?Command=View&ItemID=2131		OS4.MOD	This is a Page 4 extension module that removes several HP-41 operating system limitations. Used by Ladybug 1A and Boost41.	159
+OUTERPLANETS Module			2016-05-17	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1299		OUTERPLNTS.MOD	Calculates the heliocentric ecliptic coordinates of the outer planets 2016-2023.	160
+Paname ROM				Stéphane Barizien and Jean-Jacques Dhénin			X	X	PANAME.MOD	Includes a wide variety of functions written by members of the Paris PPC club	161
+PARDIFFEQ Module			2017-07-02	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1326		PARDIFFEQ.MOD	Solves several partial differential equations and a variational problem.	162
+Path-finding in Subway Networks: Common Engine			2018-02-14	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1324		MPATHS.MOD	Base module needed by other city maps (except NYC)	163
+Path-finding in Subway Networks: London			2018-02-14	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1324		MLONDON.MOD	City metro map for London. Requires MPATHS	164
+Path-finding in Subway Networks: Paris			2018-02-14	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1324		MPARIS.MOD	City metro map for Paris. Requires MPATHS	165
+Path-finding in Subway Networks: Madrid			2018-02-14	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1324		MMADRID.MOD	City metro map for Madrid. Requires MPATHS	166
+Path-finding in Subway Networks: New York City			2018-02-14	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1324		NYCSUB.MOD	City metro map for the New York City subway	167
+Path-finding in Subway Networks: Berlin			2018-02-14	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1324		U-BAHN.MOD	City metro map for the Berlin U-Bahn. Requires MPATHS	168
+PIE ROM			2022-04-21	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=2137		PIE_ROM.MOD	Provides a short collection of functions and routines dedicated to the two most-famous irrational numbers in math: number pi and number e.	169
+PK1A Alpha	1.08		2015-03-29	Poul Kaarup			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1239		PK1A_ALPHA.MOD	A collection of unique MCODE programs: Alpha, Pointer, Register.	170
+PK1A Alpha (Keyable)	1.08		2015-03-29	Poul Kaarup			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1239		PK1A_KEYABLE.MOD	A collection of unique MCODE programs: Alpha, Pointer, Register. Keyable version.	171
+PK1B Flag	1.08		2015-03-29	Poul Kaarup			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1239		PK1B_FLAG.MOD	A collection of unique MCODE programs: Flag, Stack, Tone.	172
+PK1B Flag (Keyable)	1.08		2015-03-29	Poul Kaarup			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1239		PK1B_KEYABLE.MOD	A collection of unique MCODE programs: Flag, Stack, Tone. Keyable version.	173
+PK2C+D Math and Physics	1.08		2015-03-29	Poul Kaarup			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1239		PK2CD_MATH_PHYS.MOD	A collection of unique MCODE programs: Math, Physics.	174
+PK2C+D Math and Physics (Keyable)	1.08		2015-03-29	Poul Kaarup			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1239		PK2CD_KEYABLE.MOD	A collection of unique MCODE programs: Math, Physics. Keyable version.	175
+PK3E Time	1.08		2015-03-29	Poul Kaarup			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1239		PK3E_TIME.MOD	A collection of unique MCODE programs: Time, Conversion, Utility.	176
+PK3E Time (Keyable)	1.08		2015-03-29	Poul Kaarup			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1239		PK3E_KEYABLE.MOD	A collection of unique MCODE programs: Time, Conversion, Utility. Keyable version.	177
+PK3F Programming	1.08		2015-03-29	Poul Kaarup			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1239		PK3F_PROG.MOD	A collection of unique MCODE programs: Programming.	178
+PK3F Programming (Keyable)	1.08		2015-03-29	Poul Kaarup			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1239		PK3F_KEYABLE.MOD	A collection of unique MCODE programs: Programming. Keyable version.	179
+Planets ROM			2016-05-10	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1282		PLANETS.MOD	Calculates position of planets - longer timespan than TRANSNEP but less accurate	180
+Plutoids ROM			2016-05-10	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1282		PLUTOIDS.MOD	Calculates position of plutoids - longer timespan than TRANSNEP but less accurate	181
+Play ROM	1C		1986	Mark Power			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1472		PLAY1C.ROM	A variety of FOCAL functions to play music on your calculator	182
+Poker ROM				Ángel Martin and Jean-Marc Baillard					POKER.MOD		183
+Polynomial Analysis Module			2011-04-22	Ángel Martin and Jean-Marc Baillard		X	http://www.hp41.org/LibView.cfm?Command=View&ItemID=946		POLYN_8K.MOD	Polynomial functions including roots, and complex polynomials	184
+POWER_CL 4 Module N			2014-12-21	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1031		POWER_CL.MOD	Extension functions for the 41CL. Requires Library #4	185
+Power_CL Extreme Module O2			2015-09-10	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1206		PWREXT.MOD	An update to the PowerCL using the YFNS Extreme	186
+PPC ROM			1981	PPC			X	X	PPC.MOD	An effort of over 100 people in the PPC club, containing a huge variety of useful programs	187
+Precession and Nutation Module			2018-02-14	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1340		PRECES_NUT.MOD	The precession-routines are valid 200 thousand years from J2000. The accuracy is the same as IAU2006 near J2000 but the errors can reach a few arcminutes 200000 years before or after J2000. For the nutation, the formulas are truncated at 0"00017. The precision is of the order of one milliarcsecond over the interval [1000,3000].	188
+PRIDE ROM									PRIDE.MOD		189
+Profiset								X	PROFISET.MOD		190
+ProtoCoder2			1983	Nelson F. Crowle			X	X	PROTOCODER2.MOD	Provides the user with 4K of memory and provides control to peripheral boards.	191
+ProtoPARIO				Nelson F. Crowle			X	X	PROTOPARIO.MOD	Universal 10-bit 5-volt I/O interface	192
+PS0F ROM									PS0F.MOD		193
+Quaternion ROM			2011-02-18	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=935		QUATERNION.MOD	Computes elementary functions of quaternions. Also generalizes several special functions to quaternionic variables, but the order and/or degrees must remain real.	194
+RAMPAGE #4	2F		2014-04-28	Ángel Martin and Håkan Thörngren			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1169		RAMPAGX4.MOD	Tools and utilities. Library#4 Aware version	195
+RAMPAGE-CX			2012-04-11	Ángel Martin and Håkan Thörngren			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1169		RAMPAGE_CX.MOD	Tools and utilities. Requires CX Calculator Version	196
+RANDOM ROM			2022-04-30	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=2138		RANDOM.MOD	Gathers a collection of routines and utilities about Random Numbers on the HP-41 platform. This includes a few MCODE pseudo-random number generators (p-RNG) from diverse sources like the (never released!) Toulouse Math ROM; Journal contributions (eventually coalescing into the the SandMath module); as well as a ported version of the Voyager implementation. As a second category, other MCODE and RPN-based p-RNGs are also included, both from the PPC/Datafile archives and Jean-Marc Baillard’s collection.	197
+Raw Games ROM			2016-06-14	Ángel Martin and others			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1301		RAW_GAMES.MOD	Compilation of miscellaneous games, including Biorythms by Philippe Beaugrand, Hangman by Bill Wickes, Lander by Alan Stein, Mazes by Erik Christensen, Sea Battle (for printer) by Mark Cracknell, Alien Invasion, and more, plus a variety of tunes for the buzzer	198
+Recursion Module			2021-05-26	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1467		RECURSE.MOD	Provides a short collection of functions and routines about Recursion, Modular Math, and Numeric arithmetic field.	199
+ROAM-OA ROM							http://www.hp41.org/LibView.cfm?Command=View&ItemID=962		ROAM-0A.MOD	A collection of microcode routines for the ProtoCODER and MLDL	200
+ROM SV 01				Serge Vaudenay					ROMSV01.MOD		201
+RUBIK's Module			2015-10-26	Julian Perry			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1266		RUBIKS.MOD	Solves Rubik's cubes, now on its own with improved data entry routines. Reference: PPC V9N1P30 and V9N2P23	202
+SAMLUNG German Games ROM			2016-06-14	Ángel Martin and others			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1301		SAMLUNG.MOD	Collection of German games, including Kaefer Jagt, Hamurabi, Black Jack, Moon Buggy, Zahlenumkehrung, Roulette, Slot Machine, and Navy War	203
+Sandbox ROM			2003-12-10	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=590		SANDBOX.MOD	Brings back to life many of the MCODE functions and routines published in old calculator user groups journals. Its name doesn’t only refer to the silicon content of the IC’s, but also to the character of experimental ground, employed by the author as a vehicle to learn MCODE while compiling a sensible collection of functions worth grouping together and thus adding a permanent value to the HP-41’s legacy.	204
+SandMath 44 4x4			2025-08-04	Ángel Martin		X2	http://www.hp41.org/LibView.cfm?Command=View&ItemID=1233		SMATH44_4X4.MOD	Huge 32 KB math module, with curve fitting, solve and integrate, and much more. Requires Library#4.	205
+SandMatrix 4 Y			2020-10-30	Ángel Martin		X	http://www.hp41.org/LibView.cfm?Command=View&ItemID=1162		SNDMATRX4_BS.MOD	Requires Library#4 and Sandmath 44.	206
+SGS Gas Module				SGS Redwood		X	X	X	SGS-GAS.MOD	Calculations for custody transfer of liquefied petroleum and chemical gases.	207
+SHOMWALVL			2019-06-11	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1364		SHOMWATLVL.MOD	8K Module calculates the water-level in five ports: Anchorage, Knik Arm, Bombay, Brest, Courseulles-sur-Mer, Hong-Kong	208
+SIM ROM									SIM.MOD		209
+SIMPLEX ROM 2				Phillippe J. Roussel			http://www.hp41.org/LibView.cfm?Command=View&ItemID=822	X	SIMPLEX.MOD	Solves linear maximization and minimization problems with a sligihtly modified Simplex method.	210
+Skwid Barcode ROM				Skwid Ink			X	X	SKWIDBC.MOD	Barcode generation ROM	211
+SLANTR Module SR1B			2016-06-02	Todd Deckard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1159		SLANTR-SR1B.MOD	Generation aviation navigation	212
+Solve/Integrate ROM			2017-02-13	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1019		SIROM.MOD	Routines from the Advantage Pac, the PPC and a few others	213
+Spectral Module			2011-05-07	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=949		SPECTRAL.MOD	Several programs to solve spectral analysis problems: Discrete Fourier Transform and Fast Fourier Transform	214
+Speed Machine II		82500B-A47		Alameda Management Corporation		X	X	X	SPEED-MACHINE2.MOD	Horse Racing - Password=55	215
+SUDOKU ROM			2011-12-14	Ángel Martin and Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1000		SUDOKU.MOD	Solves sudoku puzzles	216
+SUP-R-ROM				James W. Vick			X	X	SUP-R-ROM.MOD	Surveying software	217
+SWAP Disk-Vol2 ROM					Ángel Martin				SWAPDISK2.MOD		218
+Swap Games ROM			2016-06-14	Ángel Martin and others			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1301		SWPGAMES.MOD	Compilation of miscellaneous swapped games, including a French medical check, a French labrynth, an American football game, Submarine Hunt by James R. Merrill, Cybernetic Hexapawn by Marco de Vries, and 3 Ways by L. Stein	219
+SwapMath Module							http://www.hp41.org/LibView.cfm?Command=View&ItemID=1279		SWAPMTH.MOD	Based on the Swap Disks	220
+SWORDS ROM			2018-04-14	Geir Isene			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1343		SWORDS.MOD	A complete gladiator arena fighting game	221
+Tides ROM			2015-10-06	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1261		TIDES.MOD	Contains several programs to calculate the water level WL in a port with the harmonic constants given by NOAA	222
+Ports ROM			2015-10-06	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1261		PORTS.MOD	A small database of harmonic constituents to calculate tidal water levels in a selection of 27 US ports and maritime locations.	223
+Time Value of Money ROM	1E		2014-05-25	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1176		TVM_1E.MOD		224
+TOMSROM 1			1986	Thomas A. Bruns			X	X	TOMSROM1.MOD	A surveying module for the HP-41 with extended functions/memory	225
+Toolbox #4			2013-11-29	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1157		TBOX4_L4.MOD	Tools and utiltiies	226
+Toolbox-II ROM			2011-02-09	Ángel Martin					TOOLBOX-II.MOD		227
+Tooling Pac									TOOLING_PAC.MOD		228
+Total Rekall+ 2024			2024-11-05	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=901		TTLRKL.MOD	RCL Math and X-Mem Access plus Expanded Mem RCL for SY-41CL and MAXX users. Requires Library#4 R59 or higher and CX.	229
+Toulouse Math ROM			1982-1983	PPC-Toulouse					TOULROM1D.MOD		230
+TRANSNEP module			2015-11-29	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1269		TRANSNEP.MOD	Calculates the positions of 10 transneptunian planets between 2016/01/01 and 2026/01/08	231
+TREKKIES ROM			2010-09-30	Ángel Martin and others					TREKKIES.MOD	Star Trek games collection: Advanced Trek by John Rausch, 4 Trek by Cary E. Reinstein, Warp 2 by Rick Garner, Ultra Trek by Ted W. Beers, and Enterprise Printout by Tom Hooper	232
+Unit Convert ROM			2011-02-27	2010 Ángel Martin, Peter Platzer			http://www.hp41.org/LibView.cfm?Command=View&ItemID=905		UNITCONV.MOD	A modified version of the Thermal and Petroleum unit management system with electrical units added	233
+Updated HP-IL Development Module				Ángel Martin					NEW_DEVIL.MOD	This is a a superset of the official HP-IL Devlopment Module by HP. Includes all the new stuff in DIGITPAC plus Ed Keefe's 16C Emulator FOCAL program - using this ROM's functions instead of the Advantage Pac ones.	234
+User's Calendar Module			2015-10-26				http://www.hp41.org/LibView.cfm?Command=View&ItemID=1265		USER_CAL.MOD	Calendar-related programs from the PPCCJ, US-UPL and UPL; plus a set of TIME-Module based routines taken from Poul Kaarup’s collection.	235
+USPS Module									USPS.MOD		236
+VALPAC			1982	J.J. Rose and E.M. Reeves		X	http://www.hp41.org/LibView.cfm?Command=View&ItemID=2165		VALPAC.MOD	Property Valuation	237
+Vector Analysis ROM	1C		2011-12-15	Ángel Martin		X	http://www.hp41.org/LibView.cfm?Command=View&ItemID=992		VECTORS.MOD	This is a rather simple ROM in scope, mostly about handling 3D vector operations. The inspiration for the project was the Advantage Pac FOCAL programs VC and TR - which have now been re-written using the new functions for enhanced performance and accuracy.	238
+WARP_Core+ K15			2023-01-31	Ángel Martin		X3	http://www.hp41.org/LibView.cfm?Command=View&ItemID=2158		WARP_BS3.MOD	Requires Library#4 R58 or higher and CX	239
+X-MEM X-FUNCTIONS Module			2022-06-10	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=2149		XMEMXF.MOD	Tools and utilities for X-Memory	240
+XFMHEP ROM	1B		2013-04-26	Sebastian Toelg			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1153		XFMHEP.MOD	For 1:1 emulation of Extended Functions/Memory Module plus most CX functions by means of HEPAX ROM and RAM, e.g. using NoV-64 module for 41C or CV. Must not be used in CX of with real XFM module plugged in	241
+XFRAME Module			2015-11-29	Alois Kammerl					XFRAME.MOD	Direct Stiffness Method-1: Beams and Frame	242
+XMEM-TWIN Module	3A		2022-01-09	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=2148		XMTWIN.MOD	X-Register Management and Stack Swap Functions with Block & Sorting Applications	243
+X-PPC APPS			2022-01-09	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=2148		XMPPC.MOD	Companion to XMEM-TWIN. Includes all Block and Matrix routines from the PPC ROM, plus a few application programs published in the PPC ROM Manuals.	244
+X-MTRX APPS			2022-01-09	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=2148		XMMTRX.MOD	Companion to XMEM-TWIN. Includes a comprehensive set of Matrix programs from Jean-Marc Baillard.	245
+XMSTAT Module			2022-04-30	Ángel Martin			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1272		XMSTAT.MOD	A collection of statistical functions and applications	246
+XTRUSS Module			2015-11-29	Alois Kammerl	Ángel Martin				XTRUSS.MOD	Direct Stiffness Method-2: Trusses	247
+ZDERIVE41			2016-12-18	Jean-Marc Baillard			http://www.hp41.org/LibView.cfm?Command=View&ItemID=1319		ZDERIVE41.MOD	This 8K-module extends most of the programs in DERIVE41 to complex holomorphic functions and complex Riemannian manifolds.	248
+Zenrom		82500A-E36	1984	Zengrange		X2	X	X	ZENROM.MOD	Programmers module, with synthetic programming and machine language programming	249
+Zeprom				Zengrange			X	X	ZEPROM.MOD	The ZEPROM Programmer is a self-contained device that can handle every job from creating an Eprom image to actually programming a ZEPROM.	250

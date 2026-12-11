@@ -1,0 +1,20 @@
+# Modules of hp41.org's module library that Nonpareil+ does not bundle: most need
+# hardware Nonpareil+ does not emulate; a few hold the same ROM as a bundled module.
+# tools/hp41_module_browser.py lists them in the HP-41 Modules Browser as "Not
+# included" with the reason below; they cannot be selected there, and a file of one
+# can still be loaded with From file.
+file	reason
+CLUTILS.MOD	its functions drive the HP-41CL board (its memory manager, flash memory and serial port), which Nonpareil+ does not emulate.
+CLXMEM.MOD	it manages the HP-41CL board's expanded memory, which Nonpareil+ does not emulate.
+ES-41.MOD	it is the database system of Eramco's RAM Storage Unit, which Nonpareil+ does not emulate.
+ES-MLDL-X10.MOD	it is the operating system of Eramco's MLDL (a RAM box for MCODE), which Nonpareil+ does not emulate.
+ES-MLDL-X11.MOD	it is the operating system of Eramco's MLDL (a RAM box for MCODE), which Nonpareil+ does not emulate.
+MCTEST.MOD	it tests EPROM burning (BURNL, BURNU, GETEP) on hardware Nonpareil+ does not emulate.
+NOVCHAP.ROM	it is a companion to the NoV modules (Clonix hardware), which Nonpareil+ does not emulate.
+PROTOCODER2.MOD	it is the ROM of the ProtoCODER board (its RAM and peripheral boards), which Nonpareil+ does not emulate.
+PROTOPARIO.MOD	it is the ROM of the ProtoPARIO input/output board, which Nonpareil+ does not emulate.
+ROAM-0A.MOD	its MCODE routines work on ProtoCODER and MLDL RAM boards, which Nonpareil+ does not emulate.
+ZEPROM.MOD	it is the ROM of Zengrange's ZEPROM programmer, which Nonpareil+ does not emulate.
+PK1B_KEYABLE.MOD	its file holds the same ROM as PK1B Flag, which is bundled.
+PK3E_KEYABLE.MOD	its file holds the same ROM as PK3E Time, which is bundled.
+TOULROM1D.MOD	its file holds the same ROM as TOULROM, which is bundled.
