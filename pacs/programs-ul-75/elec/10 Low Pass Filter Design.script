@@ -1,0 +1,19 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Electronics, Low Pass Filter Design, sample problem (book page 62; PDF page 68)
+# 1 MHz cut-off, 50 ohms
+show: LOW PASS FILTER DESIGN
+show: Cut-off Frequency in Hz ?
+type: 1000000
+show: Impedance in Ohms?
+type: 50
+show: L= 8.49
+show: C1= 1.91 nfd
+type:
+show: L1= 12.73
+show: L2= 4.77
+type:
+# The book's table prints C=6.73nfd; 1/(PI*1E6*50) is 6.37 nfd (the digits are transposed).
+show: C= 6.37 nfd
+type:
+show: iew again, or
+type: E

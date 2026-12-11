@@ -1,0 +1,34 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Finance, Depreciation Calculator, sample problem (book page 36; PDF page 42)
+# 200% declining balance with switchover: cost 79500, life 8 years, bought in March; years 1, 2 and 3
+show: $ Depreciation Calculator $
+show: Select: SL, SOYD, DB, or ACRS?
+type: DB
+show: Switchover to SL (Y/N)
+type: Y
+show: Enter cost of investment?
+type: 79500
+show: Enter life expectancy?
+type: 8
+show: Month of purchase (April=4)?
+type: 3
+show: Depreciation factor?
+type: 200
+show: Print schedule (Y/N) ?
+type: N
+show: Enter year #?
+type: 1
+show: Depreciation = 16562.5
+type:
+show: Enter year #?
+type: 2
+show: Depreciation = 15734.38
+type:
+show: Enter year #?
+type: 3
+show: Depreciation = 11800.78
+type:
+show: Enter year #?
+type: 0
+show: nd?R
+type: E

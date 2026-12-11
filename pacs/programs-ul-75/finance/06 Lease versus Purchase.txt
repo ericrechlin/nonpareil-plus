@@ -1,0 +1,161 @@
+model: 75c
+title: Lease versus Purchase
+name: LEASE
+source: HP-75 Users' Library Solutions: Finance, program 6, by Tom Brundage and Bill Olsen (listing book pages 50-53; PDF pages 56-59)
+10 ! Given the principal, life,
+20 ! and interest rate of a loan;
+30 ! given the lease payments,
+40 ! discount rate, maintenance,
+50 ! tax credit, and buy-back,
+60 ! compute the net advantage of
+70 ! leasing capital equipment.
+80 !
+90 ! Revision 11/01/82
+100 !
+110 DIM D9(15),A1(15)
+120 !
+130 ! Round X to J decimal places
+140 !
+150 DEF FNR(X,J) = INT(X*10^J+.5)/10^J
+160 !
+170 ! Single upper-case key in
+180 !
+190 DEF FNK$
+200 K$=KEY$ @ IF K$="" THEN 200
+210 FNK$=UPRC$(K$)
+220 END DEF
+230 DISP "     $ Lease vs Purchase $"
+240 !
+250 ! Begin to gather the data
+260 !
+270 INPUT "Life of investment? "; X$ @ ON ERROR GOTO 310
+280 IF X$="" THEN 270
+290 IF X$="Q" THEN 1500
+300 N=VAL(X$) @ OFF ERROR @ GOTO 320
+310 DISP "Oops..."; @ GOTO 270
+320 IF N#3 AND N#5 AND N#10 AND N#15 THEN BEEP @ GOTO 310
+330 INPUT "Principal of Loan? "; X$ @ ON ERROR GOTO 370
+340 IF X$="" THEN GOTO 330
+350 IF X$="Q" THEN GOTO 1500
+360 P=VAL(X$) @ OFF ERROR @ GOTO 380
+370 DISP "Oops..."; @ GOTO 330
+380 INPUT "Loan interest rate? (%)"; X$ @ ON ERROR GOTO 420
+390 IF X$="" THEN GOTO 380
+400 IF X$="Q" THEN GOTO 1500
+410 I=VAL(X$) @ OFF ERROR @ I1=I/100 @ GOTO 430
+420 DISP "Oops..."; @ GOTO 380
+430 INPUT "Marginal tax rate? (%)"; X$ @ ON ERROR GOTO 470
+440 IF X$="" THEN GOTO 430
+450 IF X$="Q" THEN GOTO 1500
+460 T=VAL(X$) @ OFF ERROR @ T1=T/100 @ GOTO 480
+470 DISP "Oops..."; @ GOTO 430
+480 INPUT "Discount rate (%)? "; X$ @ ON ERROR GOTO 520
+490 IF X$="" THEN 480
+500 IF X$="Q" THEN 1500
+510 D=VAL(X$) @ OFF ERROR @ D2=D/100 @ GOTO 560
+520 DISP "Oops..."; @ GOTO 480
+530 !
+540 ! Select depr. schedule
+550 !
+560 IF N=3 THEN RESTORE 1540
+570 IF N=5 THEN RESTORE 1550
+580 IF N=10 THEN RESTORE 1560
+590 IF N=15 THEN RESTORE 1570
+600 !
+610 ! Compute annual depr.
+620 !
+630 FOR X=1 TO N @ READ A
+640 D9(X)=P*A/100 @ NEXT X
+650 !
+660 ! Compute the annual pmt
+670 !
+680 R1=I1*P/(1-(1+I1)^(-N))
+690 B=P @ T8=0
+700 INPUT "Initial year: lease amt? "; X$ @ ON ERROR GOTO 740
+710 IF X$="" THEN 700
+720 IF X$="Q" THEN 1500
+730 L=VAL(X$) @ OFF ERROR @ GOTO 750
+740 DISP "Oops..."; @ GOTO 700
+750 N2=(1-T1)*L
+760 DISP
+770 !
+780 ! Amortize loan
+790 !
+800 FOR Z=1 TO N @ A1(Z)=B*I1 @ A2=R1-A1(Z)
+810 T8=T8+A2 @ B=B-A2 @ NEXT Z
+820 !
+830 ! Display current year
+840 !
+850 FOR Z=1 TO N @ DISP "    Year: ";Z
+860 INPUT "Lease payment amount? "; X$ @ ON ERROR GOTO 900
+870 IF X$="" THEN GOTO 860
+880 IF X$="Q" THEN GOTO 1500
+890 L=VAL(X$) @ OFF ERROR @ GOTO 910
+900 DISP "Oops..."; @ GOTO 860
+910 INPUT "Maintenance expenses? "; X$ @ ON ERROR GOTO 950
+920 IF X$="" THEN 910
+930 IF X$="Q" THEN 1500
+940 M=VAL(X$) @ OFF ERROR @ GOTO 990
+950 DISP "Oops..."; @ GOTO 910
+960 !
+970 ! Compute:
+980 !
+990 C1=(1-T1)*L
+1000 C0=R1-T1*(A1(Z)+D9(Z))+(1-T1)*M
+1010 N2=N2+(C1-C0)/(1+D2)^Z
+1020 DISP "Net advantage is: ";FNR(N2,2) @ GOSUB 1440 @ IF NUM(Q$)=8 THEN 1020
+1030 DISP @ DISP
+1040 NEXT Z
+1050 !
+1060 ! Adjustments for tax
+1070 ! credits and buy-backs
+1080 !
+1090 INPUT "Amt and year of tax credit: "; X$,Y$ @ ON ERROR GOTO 1130
+1100 IF X$="" OR Y$="" THEN 1090
+1110 IF X$="Q" OR Y$="Q" THEN 1500
+1120 C=VAL(X$) @ Z1=VAL(Y$) @ OFF ERROR @ GOTO 1180
+1130 DISP "Oops..."; @ GOTO 1090
+1140 !
+1150 ! Compute the net present
+1160 ! value of the tax credit
+1170 !
+1180 C9=C/(1+D2)^Z1
+1190 N2=N2+C9
+1200 INPUT "Amount of buy-back: "; X$ @ ON ERROR GOTO 1240
+1210 IF X$="" THEN 1200
+1220 IF X$="Q" THEN 1500
+1230 B=VAL(X$) @ OFF ERROR @ GOTO 1290
+1240 DISP "Oops..."; @ GOTO 1200
+1250 !
+1260 ! Compute net present value
+1270 ! of the buy-back
+1280 !
+1290 B9=B*(1-T1)/(1+D2)^N
+1300 N2=N2+B9
+1310 DISP "Final net advantage: $";FNR(N2,2) @ GOSUB 1440 @ IF NUM(Q$)=8 THEN 1310 ELSE 1500
+1320 !
+1330 ! View data and results
+1340 !
+1350 DISP "Life of investment: ";N @ GOSUB 1440 @ IF NUM(Q$)=8 THEN 1350
+1360 DISP "Principal of loan: ";P @ GOSUB 1440 @ IF NUM(Q$)=8 THEN 1350
+1370 DISP "Loan interest rate ";I;"%" @ GOSUB 1440 @ IF NUM(Q$)=8 THEN GOTO 1360
+1380 DISP "Marginal tax rate ";T;"%" @ GOSUB 1440 @ IF NUM(Q$)=8 THEN GOTO 1370
+1390 DISP "Discount rate ";D;"%" @ GOSUB 1440 @ IF NUM(Q$)=8 THEN GOTO 1380
+1400 DISP "Final net advantage: $";FNR(N2,2) @ GOSUB 1440 @ IF NUM(Q$)=8 THEN 1390 ELSE 1500
+1410 !
+1420 ! Monitor the keyboard
+1430 !
+1440 Q$=FNK$ @ IF NUM(Q$)#8 AND NUM(Q$)#13 AND NUM(Q$)#142 THEN 1440
+1450 IF NUM(Q$)=142 THEN 1500
+1460 RETURN
+1470 !
+1480 ! Display options menu
+1490 !
+1500 DISP CHR$(210);"un again,";CHR$(214);"iew again, or ";CHR$(197); @ INPUT "nd ";Q$
+1510 Q$=UPRC$(Q$)
+1520 ON POS('RVE',Q$)+1 GOTO 1500,230,1350,1530
+1530 DISP "" @ STOP
+1540 DATA 25,38,37
+1550 DATA 15,22,21,21,21
+1560 DATA 8,14,12,10,10,10,9,9,9,9
+1570 DATA 5,10,9,8,7,7,6,6,6,6,6,6,6,6,6

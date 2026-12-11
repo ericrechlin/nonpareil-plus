@@ -1,0 +1,85 @@
+model: 75c
+title: Present Value of a Geometric Series
+name: GEOMET
+source: HP-75 Users' Library Solutions: Finance, program 7, by Tom Brundage and Bill Olsen (listing book pages 58-59; PDF pages 64-65)
+10 ! compute the present value
+20 ! of a geometric gradient
+30 ! series for a finite number
+40 ! of periods
+50 !
+60 ! Revision 11/01/82
+70 !
+80 DISP "    $ Geometric Gradient $"
+90 !
+100 ! round X to J decimal places
+110 !
+120 DEF FNR(X,J) = INT(X*10^J+.5)/10^J
+130 !
+140 ! monitor keyboard,returning
+150 ! key value
+160 !
+170 DEF FNK$
+180 K$=KEY$ @ IF K$="" THEN 180
+190 FNK$=UPRC$(K$)
+200 END DEF
+210 !
+220 ! get the input data
+230 !
+240 DISP "What is the payment"; @ INPUT X$ @ ON ERROR GOTO 280
+250 IF X$="" THEN 240
+260 IF X$="Q" THEN 780
+270 P=VAL(X$) @ OFF ERROR @ GOTO 290
+280 DISP "Oops..."; @ GOTO 240
+290 DISP "How many periods"; @ INPUT X$ @ ON ERROR GOTO 330
+300 IF X$="" THEN 290
+310 IF X$="Q" THEN 780
+320 N=VAL(X$) @ OFF ERROR @ GOTO 340
+330 DISP "Oops..."; @ GOTO 290
+340 DISP "Discount rate"; @ INPUT X$ @ ON ERROR GOTO 380
+350 IF X$="" THEN 340
+360 IF X$="Q" THEN 780
+370 I=VAL(X$) @ OFF ERROR @ I1=I/100 @ GOTO 390
+380 DISP "Oops..."; @ GOTO 340
+390 DISP "Growth rate"; @ INPUT X$ @ ON ERROR GOTO 430
+400 IF X$="" THEN 390
+410 IF X$="Q" THEN 780
+420 G=VAL(X$) @ OFF ERROR @ G1=G/100 @ GOTO 440
+430 DISP "Oops..."; @ GOTO 390
+440 IF I=G THEN V=P*N @ GOTO 510
+450 !
+460 K=(1+G1)/(1+I1)-1
+470 V=P*(1/(1+I1))*(((1+K)^N-1)/K)
+480 !
+490 ! display the present value
+500 !
+510 DISP "PV = ";FNR(V,2) @ GOSUB 720 @ IF NUM(Q$)=8 THEN GOTO 510
+520 GOTO 780
+530 !
+540 ! view input and results
+550 !
+560 DISP "Payment = ";P @ GOSUB 720
+570 IF NUM(Q$)=8 THEN GOTO 560
+580 DISP "Discount rate = ";I @ GOSUB 720
+590 IF NUM(Q$)=8 THEN GOTO 560
+600 DISP "Growth rate = ";G @ GOSUB 720
+610 IF NUM(Q$)=8 THEN 580
+620 DISP "Periods = ";N @ GOSUB 720
+630 IF NUM(Q$)=8 THEN GOTO 600
+640 DISP "Present value = ";FNR(V,2) @ GOSUB 720
+650 IF NUM(Q$)=8 THEN GOTO 620
+660 GOTO 780
+670 !
+680 ! monitor keyboard and
+690 ! accept only RTN, BACK,or
+700 ! TAB as valid keys
+710 !
+720 Q$=FNK$ @ IF NUM(Q$)#13 AND NUM(Q$)#8 AND NUM(Q$)#142 THEN 720
+730 IF NUM(Q$)=142 THEN 780
+740 RETURN
+750 !
+760 ! display options menu
+770 !
+780 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);
+790 INPUT "nd?"; Q$ @ Q$=UPRC$(Q$)
+800 ON POS("RVE",Q$)+1 GOTO 780,80,560,810
+810 DISP @ STOP

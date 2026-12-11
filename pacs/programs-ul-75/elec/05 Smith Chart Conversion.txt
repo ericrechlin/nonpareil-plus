@@ -1,0 +1,65 @@
+model: 75c
+title: Smith Chart Conversion
+name: SMITH
+source: HP-75 Users' Library Solutions: Electronics, program 5, by Gene Head (listing book pages 35-36; PDF pages 41-42)
+10 ! SMITH CHART CONVERSION
+20 ! VSWR, Rho and Return Loss
+30 ! are each related and given
+40 ! any one the other two will
+50 ! be computed.
+60 ! Revision 11/01/82
+70 !
+80 DELAY 2
+90 DIM P$[20]
+100 ! Define Functions
+110 !
+120 ! Single, upper case key in
+130 DEF FNK$
+140 K$=KEY$ @ IF K$="" THEN 140
+150 FNK$=UPRC$(K$)
+160 END DEF
+170 !
+180 ! Round 'F' to 'J' digits
+190 DEF FNR(F,J)
+200 F=INT(F*10^J+.5)/10^J
+210 FNR=F
+220 END DEF
+230 !
+240 ! Main program loop
+245 DISP "   * SMITH CHART CONVERSION *"
+250 R,V,L=0
+260 P$="Rho = " @ GOSUB 550
+270 IF A THEN 330
+280 P$="Return Loss = " @ GOSUB 550
+290 IF A THEN 380
+300 P$="VSWR = " @ GOSUB 550
+310 IF A THEN 430 ELSE 500
+320 ! Compute VSWR & R.L.
+330 R=A
+340 A=R+1 @ B=R-1 @ V=-A/B
+350 L=20*LOG10(1/R)
+360 GOTO 470
+370 ! Compute Rho & VSWR
+380 L=A
+390 R=10^(-L/20)
+400 A=R+1 @ B=R-1 @ V=-A/B
+410 GOTO 470
+420 ! Compute Rho
+430 V=A
+440 A=V-1 @ B=V+1 @ R=A/B
+450 GOTO 350
+460 ! Display results
+470 DISP "Rho=";FNR(R,2);" RL=";FNR(L,2);" VSWR=";FNR(V,1)
+480 K$=FNK$
+490 ! Continuation options
+500 DISP CHR$(210);"un again or ";CHR$(197);
+510 INPUT "nd  ","R"; Q$ @ Q$=UPRC$(Q$)
+520 IF Q$#"R" AND Q$#"E" THEN 500
+530 IF Q$="R" THEN 250 ELSE 600
+540 ! Non-error input
+550 DISP P$;
+560 INPUT ""; X$ @ IF X$="" THEN X$="0"
+570 ON ERROR GOTO 550
+580 A=VAL(X$) @ OFF ERROR
+590 RETURN
+600 DELAY 1 @ DISP @ STOP

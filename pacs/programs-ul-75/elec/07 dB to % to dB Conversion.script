@@ -1,0 +1,28 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Electronics, dB to % to dB Conversion, sample problems A and B (book pages 43-44; PDF pages 49-50)
+# Sample problem A: a dB increase of 4.8
+show: dB to % to dB Conversion
+show: B > %
+type: D
+show: Enter:  dB =
+type: 4.8
+show: Voltage =   + 73.78 %  -42.46 %
+type:
+show: Power =  + 202 %  -66.89 %
+type:
+show: iew again, or
+type: E
+# Sample problem B: a 45% change in voltage
+type: RUN
+show: dB to % to dB Conversion
+show: B > %
+type:
+show: Enter:  Percent =
+type: 45
+show: Voltage =  + 3.23 db   - 5.19 dB
+type:
+# The book prints -2.59dB; line 490 rounds the power decrease to three places.
+show: Power =   + 1.61 dB   - 2.596 dB
+type:
+show: iew again, or
+type: E

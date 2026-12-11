@@ -1,0 +1,34 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Electronics, Ohms Law with dBm Conversion, sample problems A and B (book pages 18-19; PDF pages 24-25)
+# Sample problem A: -13.5 dBm in watts
+show: =dBm
+type: D
+show: TO dBm CONVERSION
+show: WATT(s) =
+type:
+show: dBm =
+type: -13.5
+show: -13.5 dBm  IS  44.67
+show: WATTS
+type:
+show: iew again, or
+type: E
+# Sample problem B: 12 volts across 220 ohms
+type: RUN
+show: =dBm
+type: O
+show: OHMS LAW CALCULATOR
+show: VOLTS =
+type: 12
+show: OHMS  =
+type: 220
+show: 12   VOLTS
+type:
+show: 220   OHMS
+type:
+show: 54.55 m AMPS
+type:
+show: 654.55 m WATTS
+type:
+show: iew again, or
+type: E

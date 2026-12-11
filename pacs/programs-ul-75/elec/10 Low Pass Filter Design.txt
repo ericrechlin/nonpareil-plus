@@ -1,0 +1,65 @@
+model: 75c
+title: Low Pass Filter Design
+name: LPF
+source: HP-75 Users' Library Solutions: Electronics, program 10, by Gene Head (listing book pages 64-65; PDF pages 70-71)
+10 ! LOW PASS FILTER DESIGN
+20 ! Compute the inductor and
+30 ! capicator combinations,
+40 ! required to construct a
+50 ! a low pass filter.
+60 ! Revision 11/01/82
+70 DELAY 2
+80 ! Define Functions
+90 !
+100 ! Wait for a 'RTN'
+110 DEF FNK$
+120 K$=KEY$ @ IF K$="" THEN 120
+130 IF NUM(K$)#13 THEN 120
+140 FNK$=K$
+150 END DEF
+160 !
+170 ! Round 'F' to 'J' digits
+180 DEF FNR(F,J)
+190 F=INT(F*10^J+.5)/10^J
+200 FNR=F
+210 END DEF
+220 !
+230 ! Fix values to common units.
+240 DEF FNF(F)
+250 J=3 @ F$="MK m"&CHR$(12)&"np"
+260 IF F<1000 AND F>=1 THEN 310
+270 IF F>1000 THEN 290
+280 F=F*1000 @ J=J+1 @ GOTO 300
+290 F=F/1000 @ J=J-1
+300 IF J#1 AND J#7 THEN 260
+310 IF J=3 THEN F$="" ELSE F$=F$[J,J]
+320 FNF=F
+330 END DEF
+340 !
+350 ! Main program loop
+360 DISP "   *  LOW PASS FILTER DESIGN  *"
+370 L,L1,L2,C,C1,R=0
+380 DELAY 0
+390 INPUT "Cut-off Frequency in Hz ? ";F
+400 INPUT "Impedance in Ohms? ";R
+410 ! Compute values
+420 L0=R/(PI*F)
+430 C=1/(PI*F*R)
+440 L2=.6*L0/2
+450 L=.64*L0/1.2
+460 C1=.6*C/2
+470 L1=L0/2+L2
+480 ! Display values
+490 DISP "L=";FNR(FNF(L),2);F$&"H    C1=";FNR(FNF(C1),3);F$&"fd"
+500 K$=FNK$
+510 DISP "L1=";FNR(FNF(L1),2);F$&"H   L2=";FNR(FNF(L2),2);F$&"H"
+520 K$=FNK$
+530 DISP "C=";FNR(FNF(C),2);F$&"fd"
+540 ! Continuation options
+550 K$=FNK$
+560 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);
+570 INPUT "nd?","R"; Q$ @ Q$=UPRC$(Q$)
+580 IF Q$="R" THEN 390
+590 IF Q$="E" THEN 610
+600 IF Q$="V" THEN 490 ELSE 560
+610 DELAY 1 @ DISP @ STOP

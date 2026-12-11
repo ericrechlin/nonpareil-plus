@@ -1,0 +1,22 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Finance, Notes, sample problem (book page 21; PDF page 27)
+# A $150,000 note, discount rate 14.5%, 126 days to maturity
+show: $ Notes $
+show: Face (future) value?
+type: 150000
+show: Discount rate (%)?
+type: 14.5
+show: Days to maturity?
+type: 126
+show: Face (future) value $ 150000
+type:
+show: Discount rate 14.5 %
+type:
+show: 126 days to maturity
+type:
+show: Discount amount is $ 7612.5
+type:
+show: Net cost is $ 142387.5
+type:
+show: iew again, or
+type: E

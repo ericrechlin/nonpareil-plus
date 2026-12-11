@@ -1,0 +1,121 @@
+model: 75c
+title: Breakeven Analysis
+name: BREAK
+source: HP-75 Users' Library Solutions: Finance, program 1, by Tom Brundage and Bill Olsen (listing book pages 7-9; PDF pages 13-15)
+10 ! Breakeven analysis
+20 ! Computes units sold,
+30 ! variable costs,fixed costs,
+40 ! selling price, or profits
+50 ! given the other four.
+60 !
+70 !  Given fixed costs,
+80 ! sales price, variable
+90 ! costs, and the number of
+100 ! units sold, it will
+110 ! compute the operating
+120 ! leverage.
+130 !
+140 ! Revision 11/01/82
+150 !
+160 DELAY 2
+170 DISP "    $$ Breakeven analysis $$"
+180 DIM A$[96]
+190 IMAGE 16a,2x,7d.dd
+200 IMAGE 7d
+210 FOR X=1 TO 6 @ V(X)=0 @ NEXT X
+220 !
+230 ! Single, uppercase key in
+240 DEF FNK$
+250 K$=KEY$ @ IF K$="" THEN 250
+260 FNK$=UPRC$(K$)
+270 END DEF
+280 !
+290 ! Prompt and label strings
+300 A$[1,16]="Fixed Costs     "
+310 A$[17,32]="Sales Price     "
+320 A$[33,48]="Variable Costs  "
+330 A$[49,64]="Number of Units "
+340 A$[65,80]="Profits         "
+350 A$[81,96]="Leverage        "
+360 !
+370 ! Breakeven or Leverage
+380 DISP "PRESS ";CHR$(194);"reakeven OR ";CHR$(204);"everage ";
+390 INPUT "";K$
+400 IF UPRC$(K$)="B" THEN 630
+410 IF UPRC$(K$)#"L" THEN 380
+420 ! Fall into leverage routine
+430 INPUT "Number of units sold "; X$ @ IF X$="" THEN 430
+440 IF X$="Q" THEN 1170
+450 ON ERROR GOTO 470
+460 V(4)=VAL(X$) @ OFF ERROR @ GOTO 480
+470 DISP "Oops..."; @ GOTO 430
+480 IF V(4)*(V(2)-V(3))#V(1) THEN 510
+490 DISP "Leverage is infinite at ";V(4)
+500 GOTO 1110
+510 V(6)=V(4)*(V(2)-V(3))/(V(4)*(V(2)-V(3))-V(1))
+520 ! display leverage results
+530 FOR X=1 TO 6
+540 DISP USING 190 ; A$[X*16-15,X*16]&" = ";V(X)
+550 Q$=FNK$
+560 IF NUM(Q$)#8 AND NUM(Q$)#13 THEN 550
+570 IF NUM(Q$)#8 THEN 590
+580 X=X-2 @ IF X<0 THEN X=0
+590 NEXT X
+600 GOTO 1110
+610 ! Data entry loop
+620 ! Set C and clear variables
+630 C=4 @ FOR X=1 TO 5 @ V(X)=0 @ NEXT X
+640 ! Disp
+650 FOR X=1 TO 5
+660 DISP A$[X*16-15,X*16];" = ";
+670 IF V(X) THEN DISP USING 200 ; V(X)
+680 INPUT ""; X$ @ IF X$="" THEN 740
+690 IF X$="Q" THEN 1170
+700 ON ERROR GOTO 720
+710 V(X)=VAL(X$) @ C=C-1 @ OFF ERROR @ GOTO 730
+720 DISP "Oops...."; @ GOTO 660
+730 IF NOT C THEN X=5
+740 NEXT X
+750 IF C THEN 640
+760 ! Compute answers
+770 GOSUB 870
+780 ! display the results
+790 GOSUB 1030
+800 !
+810 ! Loop back for more inputs
+820 GOTO 610
+830 !
+840 ! Subroutines follow
+850 !
+860 ! Find proper formula
+870 N=0 @ FOR X=1 TO 5
+880 IF V(X)=0 THEN N=X @ GOTO 900
+890 NEXT X
+900 ON N GOSUB 930,950,970,990,1010
+910 RETURN
+920 !
+930 V(1)=V(4)*(V(2)-V(3))-V(5) @ RETURN
+940 !
+950 V(2)=V(3)+(V(5)+V(1))/V(4) @ RETURN
+960 !
+970 V(3)=V(2)-(V(5)+V(1))/V(4) @ RETURN
+980 !
+990 V(4)=V(5)+V(1)/(V(2)-V(3)) @ RETURN
+1000 !
+1010 V(5)=V(4)*(V(2)-V(3))-V(1) @ RETURN
+1020 !
+1030 ! disp results
+1040 FOR X=1 TO 5
+1050 DISP USING 190 ; A$[X*16-15,X*16]&" = ";V(X)
+1060 Q$=FNK$
+1070 IF NUM(Q$)#8 AND NUM(Q$)#13 THEN 1060
+1080 IF NUM(Q$)#8 THEN 1100
+1090 X=X-2 @ IF X<0 THEN X=0
+1100 NEXT X
+1110 GOSUB 1140
+1120 IF Q$="V" THEN 1040
+1130 IF Q$="R" THEN 380 ELSE 1170
+1140 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);
+1150 INPUT "nd ","R"; Q$ @ Q$=UPRC$(Q$)
+1160 IF Q$="V" OR Q$="R" OR Q$="E" THEN RETURN
+1170 DELAY 1 @ DISP @ STOP

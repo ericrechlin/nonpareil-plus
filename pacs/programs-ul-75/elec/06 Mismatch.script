@@ -1,0 +1,13 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Electronics, Mismatch, sample problem (book page 38; PDF page 44)
+show: M I S M A T C H
+show: Enter first VSWR ?
+type: 2.43
+show: Enter second VSWR ?
+type: 4.56
+show: Plus   2.055 dB
+type:
+show: Minus   2.697 dB
+type:
+show: iew again, or
+type: E

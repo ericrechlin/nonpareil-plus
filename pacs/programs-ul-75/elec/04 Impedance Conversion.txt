@@ -1,0 +1,64 @@
+model: 75c
+title: Impedance Conversion
+name: ZCON
+source: HP-75 Users' Library Solutions: Electronics, program 4, by Gene Head (listing book pages 29-30; PDF pages 35-36)
+10 ! IMPEDANCE CONVERSIONS
+20 !
+30 ! Convert Z and Theta to
+40 ! R & X,    R(n) & X(n),
+50 !  and  Rho & VSWR.
+60 ! Revision 11/01/82
+70 !
+80 OPTION ANGLE RADIANS
+90 ! Define Functions
+100 !
+110 ! Single, upper case key in
+120 DEF FNK$
+130 K$=KEY$ @ IF K$="" THEN 130
+140 FNK$=UPRC$(K$)
+150 END DEF
+160 !
+170 ! Round 'I' to 'J' digits
+180 DEF FNR(I,J)
+190 I=INT(I*10^J+.5)/10^J
+200 FNR=I
+210 END DEF
+220 !
+230 ! Formula constants
+240 K=.434294 @ L=57.2958 @ M=.017453
+250 ! Sign on message
+260 DISP "* * * IMPEDANCE CONVERSION * * *"
+270 INPUT "Enter Impedance Z=  ";V1
+280 INPUT "Enter angle =  ";V2
+290 V2=V2*M
+300 Y1=FNR(V1*COS(V2),3) @ Y2=FNR(V1*SIN(V2),3)
+310 DISP "R=";Y1;"   X=";Y2
+320 K$=FNK$
+330 INPUT "Characterastic Impedance = ";V3
+340 P1=Y1/V3 @ P2=Y2/V3
+350 DISP "R(n)=";FNR(P1,3);"    X(n)=";FNR(P2,3)
+360 P3=SQR((P1+1)^2+P2^2)
+370 IF P1+1>0 THEN P4=ATN(P2/(P1+1)) ELSE P4=ATN(P2/(P1+1))-PI
+380 P4=P4*L
+390 P5=SQR((P1-1)^2+P2^2)
+400 IF P1-1>0 THEN P6=ATN(P2/(P1-1)) ELSE P6=ATN(P2/(P1-1))-PI
+410 P6=P6*L
+420 V4=P5/P3 @ V5=P6-P4
+430 IF V5<=180 AND V5>=-180 THEN 450
+440 IF V5>180 THEN V5=V5-360 ELSE V5=V5+360
+450 Y1=FNR(V4,3) @ Y2=FNR(V5,3)
+460 Y3=FNR((V4+1)/(1-V4),3)
+470 Y4=FNR(-20*K*LOG(V4),3)
+480 K$=FNK$
+490 DISP "Ref Cof=";Y1;"  angle=";Y2
+500 K$=FNK$
+510 DISP "VSWR=";Y3;"   R.L.=";Y4
+520 K$=FNK$
+530 !
+540 ! Continuation options
+550 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);
+560 INPUT "nd?","R"; Q$ @ Q$=UPRC$(Q$)
+570 IF Q$#"V" AND Q$#"R" AND Q$#"E" THEN 550
+580 IF Q$="V" THEN 350
+590 IF Q$="R" THEN 270
+600 STOP

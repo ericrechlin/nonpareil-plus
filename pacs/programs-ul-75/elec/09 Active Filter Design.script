@@ -1,0 +1,26 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Electronics, Active Filter Design, sample problem (book page 56; PDF page 62)
+# High pass, 1 KHz cut-off, 48 dB per octave, C = .001 microfarad
+show: ACTIVE FILTER DESIGN
+show: Cut-off frequency in Hz?
+type: 1000
+show: ow pass ?
+type: H
+show: Attenuation (12, 24, 36, 48)?
+type: 48
+show: C in microfarads =
+type: .001
+show: S1: R1= 31.1 K
+show: R2= 816.2 K
+type:
+show: S2: R3= 88.5 K
+show: R4= 286.6 K
+type:
+show: S3: R5= 132.4 K
+show: R6= 191.5 K
+type:
+show: S4: R7= 156.2 K
+show: R8= 162.4 K
+type:
+show: iew again, or
+type: E

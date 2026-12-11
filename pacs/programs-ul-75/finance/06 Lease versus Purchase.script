@@ -1,0 +1,95 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Finance, Lease versus Purchase, sample problem (book pages 44-46; PDF pages 50-52)
+# Mixer: 10-year life, $10,000 loan at 12%, 48% tax rate, 5% discount rate, initial lease amount 3400
+show: $ Lease vs Purchase $
+show: Life of investment?
+type: 10
+show: Principal of Loan?
+type: 10000
+show: Loan interest rate? (%)
+type: 12
+show: Marginal tax rate? (%)
+type: 48
+show: Discount rate (%)?
+type: 5
+show: Initial year: lease amt?
+type: 3400
+show: Year:  1
+show: Lease payment amount?
+type: 1700
+show: Maintenance expenses?
+type: 200
+show: Net advantage is:  1739.58
+type:
+show: Year:  2
+show: Lease payment amount?
+type: 1700
+show: Maintenance expenses?
+type: 200
+show: Net advantage is:  1943.97
+type:
+show: Year:  3
+show: Lease payment amount?
+type: 1700
+show: Maintenance expenses?
+type: 200
+show: Net advantage is:  2023.93
+type:
+show: Year:  4
+show: Lease payment amount?
+type: 1700
+show: Maintenance expenses?
+type: 200
+show: Net advantage is:  1987.24
+type:
+show: Year:  5
+show: Lease payment amount?
+type: 1700
+show: Maintenance expenses?
+type: 1500
+show: Net advantage is:  1386.5
+type:
+show: Year:  6
+show: Lease payment amount?
+type: 1700
+show: Maintenance expenses?
+type: 300
+# The book's table prints 1028.12 for year 6 too (PDF page 51), the year-7 result; the program shows 1241.47
+show: Net advantage is:  1241.47
+type:
+show: Year:  7
+show: Lease payment amount?
+type: 1700
+show: Maintenance expenses?
+type: 300
+show: Net advantage is:  1028.12
+type:
+show: Year:  8
+show: Lease payment amount?
+type: 1700
+show: Maintenance expenses?
+type: 300
+show: Net advantage is:  781.08
+type:
+show: Year:  9
+show: Lease payment amount?
+type: 0
+show: Maintenance expenses?
+type: 300
+show: Net advantage is: -70.81
+type:
+show: Year:  10
+show: Lease payment amount?
+type: 0
+show: Maintenance expenses?
+type: 300
+show: Net advantage is: -932.02
+type:
+show: Amt and year of tax credit:
+type: 1000,2
+show: Amount of buy-back:
+type: 750
+show: Final net advantage: $ 214.44
+type:
+show: iew again, or
+type: E

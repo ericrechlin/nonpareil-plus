@@ -1,0 +1,55 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Finance, Securities Earnings, sample problem (book pages 11-12; PDF pages 17-18)
+# Share price 66, growth rate 4%, EPS 2.87, initial EPS growth 10%, 6 years of declining
+# growth, discount rate 12%, payout ratio 48%, final P/E ratio 12 (entered for the computed 7.5)
+show: $ Securities Earnings $
+show: Growth rate?
+type: .04
+show: Current share price?
+type: 66
+show: Earnings per share?
+type: 2.87
+show: Initial growth rate in EPS?
+type: .10
+show: Years of declining growth?
+type: 6
+show: Discount rate (decimal)?
+type: .12
+show: Current payout ratio?
+type: .48
+show: Your PE ratio is  7.5
+type:
+show: If this is not satisfactory,
+type:
+show: enter the new PE ratio.
+type:
+show: Otherwise, enter zero?
+type: 12
+show: Current share price  66
+type:
+show: Earnings per share  2.87
+type:
+show: Initial growth rate (EPS)  .1
+type:
+show: Final growth rate (EPS)  .04
+type:
+show: Yrs of declining growth  6
+type:
+show: Discount rate  .12
+type:
+show: Current payout ratio  .48
+type:
+show: Final P/E ratio  12
+type:
+show: Price  66  assumes  41  years
+type:
+show: Present value  59.18
+type:
+show: Intrinsic value for N1= 40  is
+type:
+show: 58.75
+type:
+show: Price in  46 years is  2337.91
+type:
+show: iew again, or
+type: E

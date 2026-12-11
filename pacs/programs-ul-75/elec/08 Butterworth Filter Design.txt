@@ -1,0 +1,100 @@
+model: 75c
+title: Butterworth Filter Design
+name: BWTF
+source: HP-75 Users' Library Solutions: Electronics, program 8, by Gene Head (listing book pages 53-54; PDF pages 59-60)
+10 ! PASSIVE BUTTERWORTH
+20 ! FILTER DESIGN
+30 ! Compute the inductor and
+40 ! capicator combinations,
+50 ! required to construct a
+60 ! passive butterworth filter.
+70 ! Revision 11/01/82
+80 DELAY 2
+90 ! Define Functions
+100 !
+110 ! Wait for a 'RTN'
+120 DEF FNK$
+130 K$=KEY$ @ IF K$="" THEN 130
+140 IF NUM(K$)#13 THEN 130
+150 FNK$=K$
+160 END DEF
+170 !
+180 ! Round 'F' to 'J' digits
+190 DEF FNR(F,J)
+200 F=INT(F*10^J+.5)/10^J
+210 FNR=F
+220 END DEF
+230 !
+240 ! Fix values to common units.
+250 DEF FNF(F)
+260 J=3 @ F$="MK m"&CHR$(12)&"np"
+270 IF F<1000 AND F>=1 THEN 320
+280 IF F>1000 THEN 300
+290 F=F*1000 @ J=J+1 @ GOTO 310
+300 F=F/1000 @ J=J-1
+310 IF J#1 AND J#7 THEN 270
+320 IF J=3 THEN F$="" ELSE F$=F$[J,J]
+330 FNF=F
+340 END DEF
+350 !
+360 DIM C(20),G(20),L(20)
+370 ! Main program loop
+380 DISP " *  BUTTERWORTH FILTER DESIGN  *"
+390 DELAY 0
+400 INPUT "Number of elements ( <=19 )?"; N @ N=ABS(N)
+410 IF N/2=INT(N/2) OR N>19 OR N<3 THEN 400
+420 FOR I=1 TO N
+430 G(I)=2*SIN((2*I-1)*PI/(2*N))
+440 NEXT I
+450 DISP CHR$(204);"ow pass or ";CHR$(200);"igh pass ";
+460 INPUT "?"; Q$ @ Q$=UPRC$(Q$)
+470 IF Q$#"H" AND Q$#"L" THEN 450
+480 IF Q$="L" THEN Z=1
+490 IF Q$="H" THEN Z=2
+500 INPUT "Cut-off frequency?";W
+510 W=2*PI*W
+520 INPUT "Terminating impedance?";R
+530 ON Z GOTO 550,610
+540 ! Low pass
+550 FOR I=1 TO N
+560 C(I)=G(I)/(R*W) @ L(I)=G(I)*R/W
+570 NEXT I
+580 M$="Low pass filter..."
+590 GOTO 660
+600 ! High pass
+610 FOR I=1 TO N
+620 C(I)=1/(G(I)*R*W) @ L(I)=R*(1/G(I)/W)
+630 NEXT I
+640 M$="High pass filter.."
+650 ! Display results
+660 DISP M$;
+670 INPUT "[RTN] to view";Q$
+680 FOR I=1 TO N-2 STEP 2
+690 Q=IP(I/2)+1
+700 DISP "C(in)";Q;
+710 DISP FNR(FNF(C(I)),2);F$&"fd  ";
+720 DISP FNR(FNF(L(I+1)),2);F$&"H"
+730 K$=KEY$ @ IF K$="" THEN 730
+740 IF NUM(K$)#8 AND NUM(K$)#13 THEN 730
+750 IF NUM(K$)=13 THEN 770
+760 I=I-4 @ IF I<0 THEN I=-1
+770 NEXT I
+780 DISP "C(in)";Q+1;"   ";FNR(FNF(C(N)),3);F$&"fd"
+790 K$=FNK$
+800 FOR I=1 TO N-2 STEP 2
+810 Q=IP(I/2)+1
+820 DISP "L(in)";Q;
+830 DISP FNR(FNF(L(I)),2);F$&"H  ";
+840 DISP FNR(FNF(C(I+1)),2);F$&"fd"
+850 K$=KEY$ @ IF K$="" THEN 850
+860 IF NUM(K$)#13 AND NUM(K$)#8 THEN 850
+870 IF NUM(K$)=13 THEN 890
+880 I=I-4 @ IF I<0 THEN I=-1
+890 NEXT I
+900 DISP "L(in)";Q+1;"   ";FNR(FNF(L(N)),3);F$&"H"
+910 K$=FNK$
+920 ! Continuation options
+930 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);
+940 INPUT "nd?","R"; Q$ @ Q$=UPRC$(Q$)
+950 ON POS('RVE',Q$)+1 GOTO 930,400,650,960
+960 DELAY 1 @ DISP @ STOP

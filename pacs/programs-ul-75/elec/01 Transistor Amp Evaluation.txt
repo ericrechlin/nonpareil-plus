@@ -1,0 +1,93 @@
+model: 75c
+title: Transistor Amp Evaluation
+name: TAMP
+source: HP-75 Users' Library Solutions: Electronics, program 1, by Gene Head (listing book pages 6-7; PDF pages 12-13)
+10 ! TRANSISTOR AMP EVALUATION
+20 ! Computes transistor amp
+30 ! operating parameters as a
+40 ! function of transistor
+50 ! Beta.
+60 ! Revision 11/01/82
+70 !
+80 DELAY 2
+90 DIM A$[28],B$[36]
+100 DIM R(5),A(7),B(7)
+110 ! DEFINE FUNCTIONS
+120 ! Fix answer to common unit
+130 DEF FNF(F)
+140 F$="MK m"&CHR$(12)&"np"
+150 J=3
+160 IF F<1000 AND F>=1 THEN 240
+170 IF F<1 THEN 210
+180 IF F=1 THEN 240
+190 F=F/1000 @ J=J-1
+200 GOTO 160
+210 IF J=7 THEN 240
+220 F=F*1000 @ J=J+1
+230 GOTO 160
+240 F$=F$[J,J]
+250 FNF=F
+260 END DEF
+270 !
+280 ! Single, upper case key in
+290 DEF FNK$
+300 K$=KEY$ @ IF K$="" THEN 300
+310 FNK$=UPRC$(K$)
+320 END DEF
+330 !
+340 ! Round 'F' to 'J' digits
+350 DEF FNR(F,J)
+360 F=INT(F*10^J+.5)/10^J
+370 FNR=F
+380 END DEF
+390 !
+400 ! Labels
+410 A$="  Ib  Vb  Ic  Vc  VeGAIN Rin"
+420 ! Units
+430 B$=" AMPSVOLTS AMPSVOLTSVOLTS     OHMS "
+440 DISP "  * TRANSISTOR AMP EVALUATION *"
+450 P$="Vcc = " @ GOSUB 820 @ V=A
+460 FOR X=1 TO 5
+470 P$="R"&STR$(X)&" = "
+480 GOSUB 830
+490 R(X)=A
+500 IF R(X) THEN 520
+510 IF X=4 OR X=5 THEN 520 ELSE 480
+520 NEXT X
+530 ! Loop here for new Beta
+540 P$="Beta = " @ GOSUB 820 @ B=A
+550 ! Compute results
+560 R=R(1)*R(2)/(R(1)+R(2))
+570 V0=V*(R(2)/(R(1)+R(2)))
+580 K=V0-.7
+590 A(1)=K/(B*(R(4)+R(5))+R)
+600 A(3)=B*A(1)
+610 A(5)=A(1)+A(3)*(R(4)+R(5))
+620 A(2)=V0-A(1)*R
+630 A(4)=V-A(3)*R(3)
+640 D=.026/A(3)+2
+650 A(6)=R(3)/(R(4)+D)
+660 T=B*(R(4)+D)
+670 A(7)=R*T/(R+T)
+680 ! Show results
+690 FOR X=1 TO 7
+700 B(X)=FNF(A(X))
+710 DISP A$[4*X-3,4*X]&"= ";FNR(B(X),2);F$&" "&B$[X*5-4,X*5]
+720 K$=FNK$
+730 IF NUM(K$)#13 AND NUM(K$)#8 THEN 720
+740 IF NUM(K$)=13 THEN 760
+750 X=X-2 @ IF X<0 THEN X=0
+760 NEXT X
+770 DISP "New ";CHR$(194);"eta, ";CHR$(210);"un again, or ";CHR$(197);
+780 INPUT "nd? ","B"; Q$ @ Q$=UPRC$(Q$)
+790 IF Q$="R" OR Q$="B" OR Q$="E" THEN 800 ELSE GOTO 770
+800 IF Q$="R" THEN 450
+810 IF Q$="B" THEN 540 ELSE 890
+820 ! Non-error input
+830 DISP P$;
+840 INPUT "";X$
+850 ON ERROR GOTO 830
+860 A=VAL(X$) @ OFF ERROR
+870 IF A<0 THEN 830
+880 RETURN
+890 DISP @ DELAY 1 @ STOP

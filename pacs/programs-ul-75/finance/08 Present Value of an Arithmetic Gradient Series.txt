@@ -1,0 +1,87 @@
+model: 75c
+title: Present Value of an Arithmetic Gradient Series
+name: ARITH
+source: HP-75 Users' Library Solutions: Finance, program 8, by Tom Brundage and Bill Olsen (listing book pages 64-65; PDF pages 70-71)
+10 ! Compute the present value
+20 ! of an arithmetic gradient
+30 ! series for a finite number
+40 ! of periods
+50 !
+60 !
+70 ! Revision 11/01/82
+80 !
+90 DISP "    $ Arithmetic Gradient $"
+100 !
+110 ! Round X to J decimal places
+120 !
+130 DEF FNR(X,J) = INT(X*10^J+.5)/10^J
+140 !
+150 ! Monitor keyboard, returning
+160 ! key value
+170 !
+180 DEF FNK$
+190 K$=KEY$ @ IF K$="" THEN 190
+200 FNK$=UPRC$(K$)
+210 END DEF
+220 !
+230 ! get the input data
+240 !
+250 DISP "What is the 1st cash flow"; @ INPUT X$ @ ON ERROR GOTO 290
+260 IF X$="" THEN 250
+270 IF X$='Q' THEN 800
+280 S=VAL(X$) @ OFF ERROR @ GOTO 300
+290 DISP 'Oops...' @ GOTO 250
+300 DISP "What is the payment"; @ INPUT X$ @ ON ERROR GOTO 340
+310 IF X$="" THEN 300
+320 IF X$="Q" THEN 800
+330 P=VAL(X$) @ OFF ERROR @ GOTO 350
+340 DISP "Oops..."; @ GOTO 300
+350 DISP "How many periods"; @ INPUT X$ @ ON ERROR GOTO 390
+360 IF X$="" THEN 350
+370 IF X$="Q" THEN 800
+380 N=VAL(X$) @ OFF ERROR @ GOTO 400
+390 DISP "Oops..."; @ GOTO 350
+400 DISP "Discount rate"; @ INPUT X$ @ ON ERROR GOTO 440
+410 IF X$="" THEN 400
+420 IF X$="Q" THEN 800
+430 I=VAL(X$) @ OFF ERROR @ I1=I/100 @ GOTO 470
+440 DISP "Oops..."; @ GOTO 400
+450 !
+460 ! compute the values...
+470 W=(1-1/(1+I1)^N)/I1
+480 V=W*P*(1/I1-N/(I1*W*(1+I1)^N))
+490 V=V+S*W
+500 !
+510 ! display the present value
+520 !
+530 DISP "PV = ";FNR(V,2) @ GOSUB 740 @ IF NUM(Q$)=8 THEN GOTO 530
+540 GOTO 800
+550 !
+560 ! view the data and results
+570 !
+580 DISP "1st cash flow = ";S @ GOSUB 740
+590 IF NUM(Q$)=8 THEN GOTO 580
+600 DISP "Payment = ";P @ GOSUB 740
+610 IF NUM(Q$)=8 THEN GOTO 580
+620 DISP "Discount rate = ";I @ GOSUB 740
+630 IF NUM(Q$)=8 THEN GOTO 600
+640 DISP "Periods = ";N @ GOSUB 740
+650 IF NUM(Q$)=8 THEN GOTO 620
+660 DISP "Present value = ";FNR(V,2) @ GOSUB 740
+670 IF NUM(Q$)=8 THEN GOTO 640
+680 GOTO 800
+690 !
+700 ! monitor keyboard and
+710 ! accept only RTN, BACK, or
+720 ! TAB as valid keys
+730 !
+740 Q$=FNK$ @ IF NUM(Q$)#13 AND NUM(Q$)#8 AND NUM(Q$)#142 THEN 740
+750 IF NUM(Q$)=142 THEN 800
+760 RETURN
+770 !
+780 ! display options menu
+790 !
+800 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);
+810 INPUT "nd?"; Q$ @ Q$=UPRC$(Q$)
+820 ON POS("RVE",Q$)+1 GOTO 800,90,580,830
+830 DISP @ STOP

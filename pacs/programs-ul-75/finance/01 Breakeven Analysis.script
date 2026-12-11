@@ -1,0 +1,47 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Finance, Breakeven Analysis, sample problem (book pages 3-4; PDF pages 9-10)
+# Breakeven volume: fixed costs 20000, sales price 15, variable costs 9.81, profits 0
+show: $$ Breakeven analysis $$
+show: everage
+type: B
+show: Fixed Costs
+type: 20000
+show: Sales Price
+type: 15
+show: Variable Costs
+type: 9.81
+show: Number of Units
+type:
+show: Profits
+type: 0
+show: Fixed Costs         20000.00
+type:
+show: Sales Price            15.00
+type:
+show: Variable Costs          9.81
+type:
+show: Number of Units      3853.56
+type:
+show: Profits                 0.00
+type:
+show: iew again, or
+type: R
+# Leverage at 4000 units
+show: everage
+type: L
+show: Number of units sold
+type: 4000
+show: Fixed Costs         20000.00
+type:
+show: Sales Price            15.00
+type:
+show: Variable Costs          9.81
+type:
+show: Number of Units      4000.00
+type:
+show: Profits                 0.00
+type:
+show: Leverage               27.32
+type:
+show: iew again, or
+type: E

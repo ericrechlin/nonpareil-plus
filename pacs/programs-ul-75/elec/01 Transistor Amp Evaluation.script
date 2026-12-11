@@ -1,0 +1,52 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Electronics, Transistor Amp Evaluation, sample problem (book pages 2-3; PDF pages 8-9)
+# Beta 30, then a new Beta of 300.
+show: TRANSISTOR AMP EVALUATION
+show: Vcc =
+type: 12
+show: R1 =
+type: 8200
+show: R2 =
+type: 3300
+show: R3 =
+type: 1000
+show: R4 =
+type: 47
+show: R5 =
+type: 270
+show: Beta =
+type: 30
+show: Ib=  231.26
+type:
+show: Vb=  2.9
+type:
+show: Ic=  6.94 m
+type:
+show: Vc=  5.06
+type:
+show: Ve=  2.2
+type:
+show: GAIN=  18.96
+type:
+show: Rin=  946.14
+type:
+show: un again, or
+type:
+show: Beta =
+type: 300
+show: Ib=  28.15
+type:
+show: Vb=  3.38
+type:
+show: Ic=  8.45 m
+type:
+show: Vc=  3.55
+type:
+show: Ve=  2.68
+type:
+show: GAIN=  19.2
+type:
+show: Rin=  2.05 K
+type:
+show: un again, or
+type: E

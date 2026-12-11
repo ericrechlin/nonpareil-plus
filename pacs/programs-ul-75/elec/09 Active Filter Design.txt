@@ -1,0 +1,92 @@
+model: 75c
+title: Active Filter Design
+name: ACT
+source: HP-75 Users' Library Solutions: Electronics, program 9, by Gene Head (listing book pages 59-60; PDF pages 65-66)
+10 ! ACTIVE FILTER DESIGN
+20 ! Computes resistor and
+30 ! capacitor combinations
+40 ! needed to design an
+50 ! active, OP AMP filter.
+60 ! Revision 11/01/82
+70 !
+80 DELAY 2
+90 DIM A(8),K(10),P$[20],L$[5],U$[2],Q$[1]
+100 FOR X=1 TO 10 @ READ K(X) @ NEXT X
+110 DATA .707,.3827,.9239,.2588,.7071,.9659,.1951,.5556,.8315,.9808
+120 ! Define Functions
+130 ! Fix answer to common unit
+140 DEF FNF(I)
+150 F$="MK m"&CHR$(12)&"np"
+160 J=3
+170 IF I<1000 AND I>=1 THEN 250
+180 IF I<1 THEN 220
+190 IF I=1 THEN 250
+200 I=I/1000 @ J=J-1
+210 GOTO 170
+220 IF J=7 THEN 250
+230 I=I*1000 @ J=J+1
+240 GOTO 170
+250 F$=F$[J,J]
+260 FNF=I
+270 END DEF
+280 !
+290 ! Single, upper case key in
+300 DEF FNK$
+310 K$=KEY$ @ IF K$="" THEN 310
+320 FNK$=UPRC$(K$)
+330 END DEF
+340 !
+350 ! Round 'F' to 'J' digits
+360 DEF FNR(I,J)
+370 I=INT(I*10^J+.5)/10^J
+380 FNR=I
+390 END DEF
+400 !
+410 ! Sign on message
+420 DISP "  * * ACTIVE FILTER DESIGN * *"
+430 INPUT "Cut-off frequency in Hz? ";F
+440 DISP CHR$(200);"igh pass or ";CHR$(204);
+450 INPUT "ow pass ?","L"; Q$ @ Q$=UPRC$(Q$)
+460 IF Q$#"H" AND Q$#"L" THEN 440
+470 ! Set Hi / Lo flag P
+480 IF Q$="L" THEN P=0 ELSE P=1
+490 ! Set prompt label P$
+500 IF P THEN P$="C in microfarads = " ELSE P$="R in ohms = "
+510 ! Set answer label L$
+520 IF P THEN L$="R" ELSE L$="C"
+530 ! Set answer units U$
+540 IF P THEN U$=CHR$(17) ELSE U$="fd"
+550 INPUT "Attenuation (12, 24, 36, 48)?","12";A
+560 IF A/12#IP(A/12) THEN 550 ELSE A=A/12
+570 IF A<1 OR A>4 THEN 550
+580 DISP P$; @ INPUT "";V
+590 IF P THEN V=V*.000001
+600 Z=0 @ FOR X=1 TO A @ Z=X+Z-1 @ NEXT X @ Z=Z+1
+610 FOR X=1 TO A*2 STEP 2
+620 IF P THEN 650
+630 A(X)=1/(V*(6.28*F)*K(Z))
+640 A(X+1)=K(Z)/(6.28*F*V) @ GOTO 670
+650 A(X)=K(Z)/(12.56*F*V)*2
+660 A(X+1)=1/(A(X)*V^2*(6.28*F)^2)
+670 Z=Z+1
+680 NEXT X
+690 ! Display the answers
+700 S=1
+710 FOR X=1 TO A*2 STEP 2
+720 DISP "S"&STR$(S)&": ";
+730 DISP L$&STR$(X)&"=";FNR(FNF(A(X)),1);F$&U$&"   ";
+740 DISP L$&STR$(X+1)&"=";FNR(FNF(A(X+1)),1);F$&U$
+750 K$=FNK$
+760 IF NUM(K$)#13 AND NUM(K$)#8 THEN 750
+770 IF NUM(K$)=13 THEN 810
+780 ! Step backwards
+790 X=X-4 @ IF X<0 THEN X=-1
+800 S=S-2 @ IF S<1 THEN S=0
+810 S=S+1 @ NEXT X
+820 ! Re-run option select
+830 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);
+840 INPUT "nd?","R"; Q$ @ Q$=UPRC$(Q$)
+850 IF Q$#"V" AND Q$#"R" AND Q$#"E" THEN 830
+860 IF Q$="V" THEN 700
+870 IF Q$="R" THEN 430
+880 DELAY 1 @ DISP @ STOP

@@ -1,0 +1,130 @@
+model: 75c
+title: Ohms Law with dBm Conversion
+name: OHMS
+source: HP-75 Users' Library Solutions: Electronics, program 3, by Gene Head (listing book pages 22-24; PDF pages 28-30)
+10 ! OHMS LAW & dBm CONVERSION
+20 ! Computes VOLTS, AMPS, OHMS &
+30 ! WATTS using Ohms Law and
+40 ! given any two known inputs
+50 ! dBm converts WATTS to dBM &
+60 ! dBm to WATTS.
+70 ! Revision 11/01/82
+80 !
+90 DELAY 2
+100 DIM A$[24]
+110 ! Define Functions
+120 ! Fix answer to common unit
+130 DEF FNF(F)
+140 F$="MK m"&CHR$(12)&"np"
+150 J=3
+160 IF F<1000 AND F>=1 THEN 240
+170 IF F<1 THEN 210
+180 IF F=1 THEN 240
+190 F=F/1000 @ J=J-1
+200 GOTO 160
+210 IF J=7 THEN 240
+220 F=F*1000 @ J=J+1
+230 GOTO 160
+240 F$=F$[J,J]
+250 FNF=F
+260 END DEF
+270 !
+280 ! Single, upper case key in
+290 DEF FNK$
+300 K$=KEY$ @ IF K$="" THEN 300
+310 FNK$=UPRC$(K$)
+320 END DEF
+330 !
+340 ! Round 'F' to 'J' digits
+350 DEF FNR(F,J)
+360 F=INT(F*10^J+.5)/10^J
+370 FNR=F
+380 END DEF
+390 !
+400 ! Prompt and label strings
+410 A$=" VOLTS OHMS  AMPS  WATTS"
+420 ! Selection Ohms or dBm
+430 DISP "Select: ";CHR$(207);"=Ohms law or ";CHR$(196);"=dBm ";
+440 INPUT "?"; K$ @ K$=UPRC$(K$[1,1])
+450 IF K$="O" THEN 670
+460 IF K$#"D" THEN 430
+470 ! Fall into dBm routine.
+480 DISP "dBm TO WATT(s) TO dBm CONVERSION"
+490 INPUT "WATT(s) = "; X$ @ IF X$="" THEN 540
+500 ON ERROR GOTO 490
+510 W=VAL(X$) @ OFF ERROR @ IF W<=0 THEN 490
+520 D=30+10*LOG10(W)
+530 GOTO 580
+540 INPUT "dBm = "; X$ @ X$=UPRC$(X$) @ IF X$="" THEN 1260
+550 ON ERROR GOTO 540
+560 D=VAL(X$) @ OFF ERROR
+570 W=10^((D-30)/10)
+580 D=FNR(D,2) @ W=FNR(FNF(W),2)
+590 DISP D;"dBm  IS ";W;F$&"WATT";
+600 IF W=1 THEN DISP ELSE DISP "S"
+610 K$=FNK$
+620 GOSUB 1230
+630 IF Q$="V" THEN 590
+640 IF Q$="R" THEN 490 ELSE 1260
+650 !
+660 ! Begin OHMS LAW routine.
+670 DISP "  * * OHMS LAW CALCULATOR * *"
+680 ! Data entry loop
+690 ! Set C and clear variables
+700 C=2 @ FOR X=1 TO 4 @ V(X)=0 @ NEXT X
+710 FOR X=1 TO 4
+720 DISP A$[X*6-5,X*6]&" = ";
+730 IF V(X) THEN DISP V(X);
+740 B=SGN(V(X))
+750 INPUT ""; X$ @ IF X$="" THEN 820
+760 IF X$="Q" THEN 1260
+770 ON ERROR GOTO 790
+780 V(X)=VAL(X$) @ OFF ERROR @ GOTO 800
+790 DISP "OOPS.. "; @ GOTO 720
+800 C=C+(B-SGN(V(X)))
+810 IF NOT C THEN X=4
+820 NEXT X
+830 IF C THEN 710
+840 ! Compute answers
+850 GOSUB 940
+860 ! Display the results
+870 GOSUB 1110
+880 ! Loop back for more inputs
+890 GOTO 680
+900 !
+910 ! Subroutines Follow
+920 !
+930 ! Find proper formulas
+940 N=0 @ FOR X=1 TO 4
+950 Z=2^(X-1) @ IF V(X) THEN N=N+Z
+960 NEXT X @ N=IP(N/2)
+970 ON N GOSUB 1000,1020,1040,1060,1080,1100
+980 RETURN
+990 ! Given E & R
+1000 V(3)=V(1)/V(2) @ V(4)=V(1)^2/V(2) @ RETURN
+1010 ! Given E & I
+1020 V(2)=V(1)/V(3) @ V(4)=V(1)*V(3) @ RETURN
+1030 ! Given R & I
+1040 V(1)=V(2)*V(3) @ V(4)=V(3)^2*V(2) @ RETURN
+1050 ! Given P & E
+1060 V(2)=V(1)^2/V(4) @ V(3)=V(4)/V(1) @ RETURN
+1070 ! Given P & R
+1080 V(1)=SQR(V(4)*V(2)) @ V(3)=SQR(V(4)/V(2)) @ RETURN
+1090 ! Given P & I
+1100 V(1)=V(4)/V(3) @ V(2)=V(4)/V(3)^2 @ RETURN
+1110 ! Display results
+1120 FOR X=1 TO 4
+1130 V=FNR(FNF(V(X)),2)
+1140 DISP V;F$&A$[X*6-5,X*6]
+1150 Q$=FNK$
+1160 IF NUM(Q$)#8 AND NUM(Q$)#13 THEN 1150
+1170 IF NUM(Q$)#8 THEN 1190
+1180 X=X-2 @ IF X<0 THEN X=0
+1190 NEXT X
+1200 GOSUB 1230
+1210 IF Q$="V" THEN 1120
+1220 IF Q$="R" THEN 700 ELSE 1260
+1230 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);
+1240 INPUT "nd?","R"; Q$ @ Q$=UPRC$(Q$)
+1250 IF Q$="V" OR Q$="R" OR Q$="E" THEN RETURN
+1260 DELAY 1 @ DISP @ STOP

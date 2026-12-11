@@ -1,0 +1,109 @@
+model: 75c
+title: Common Components for 555 & 567 IC's
+name: IC
+source: HP-75 Users' Library Solutions: Electronics, program 2, by Gene Head (listing book pages 14-16; PDF pages 20-22)
+10 ! 567 TONE DECODER
+20 ! and 555 OSCILATOR
+30 ! Find the common resistor
+40 ! and capicator combinations
+50 ! for either of the
+60 ! two circuits.
+70 ! Revision 11/01/82
+80 DELAY 2
+90 DIM A(25),R(77)
+100 ! Define Functions
+110 !
+120 ! Wait for 'RTN' key
+130 DEF FNK$
+140 K$=KEY$ @ IF K$="" THEN 140
+150 IF NUM(K$)#13 THEN 140
+160 FNK$=K$
+170 END DEF
+180 !
+190 ! Round 'N' to 'P' digits
+200 DEF FNR(N,P)
+210 N=INT(N*10^P+.5)/10^P
+220 FNR=N
+230 END DEF
+240 !
+250 ! Fix ohms to common units.
+260 DEF FNF(N)
+270 F$="MK "
+280 P=3
+290 IF N<1000 AND N>=1 THEN 320
+300 N=N/1000 @ P=P-1
+310 IF P#1 THEN 290
+320 IF P=3 THEN F$="" ELSE F$=F$[P,P]
+330 FNF=N
+340 END DEF
+350 !
+360 ! Which chip? 1=555   0=567
+370 INPUT "Select:   555  or  567 ?","555";Q$
+380 IF Q$#"555" AND Q$#"567" THEN 370
+390 IF Q$="567" THEN Q=0 ELSE Q=1
+400 ! Main program loop
+410 IF Q THEN DISP "  * * * 555 OSCILLATOR * * *" ELSE DISP "   * * * 567 TONE DECODER * * *"
+420 R1,C=0 @ IF Q THEN R2=0
+430 ! Set upper & lower tolerance
+440 U=1.05 @ L=.95
+450 ! Non-error input
+460 INPUT "Frequency in Hz = "; F$ @ IF F$="" THEN 460
+470 ON ERROR GOTO 460
+480 F=ABS(VAL(F$)) @ OFF ERROR
+490 DELAY 0
+500 DISP "Searching for first combination."
+510 ! Search for values
+520 FOR I=1 TO 13
+530 READ A(I)
+540 NEXT I
+550 ! Common values
+560 DATA 5,10,1,2.2,3.3,4.7,1.2,1.5,1.8,3.9,5.6,6.2,8.2
+570 ! Load resistor array
+580 A=1
+590 FOR J=2 TO 7
+600 FOR I=3 TO 13
+610 R(A)=A(I)*10^J
+620 A=A+1
+630 NEXT I
+640 NEXT J
+650 ! Possible combinations
+660 FOR A=1 TO 66
+670 IF NOT Q THEN 690
+680 FOR B=1 TO 66
+690 IF Q THEN C=1.443/((R(A)+R(B)+R(B))*F) ELSE C=1/(R(A)*F)
+700 IF C<10^(-9) THEN 840
+710 ! Range C
+720 FOR H=1 TO 9
+730 D=C/10^(-H)
+740 IF 1>D THEN 760
+750 IF D<10 THEN 780
+760 NEXT H
+770 ! Check tolerance
+780 FOR I=1 TO 6
+790 IF L*A(I)>D THEN 810
+800 IF D<U*A(I) THEN 870
+810 NEXT I
+820 IF NOT Q THEN 840
+830 NEXT B
+840 NEXT A
+850 GOTO 1050
+860 ! Display results
+870 DISP "R(A)=";FNF(R(A));F$&CHR$(17);"    ";
+880 IF Q THEN DISP "R(B)=";FNF(R(B));F$&CHR$(17)
+890 IF Q THEN K$=FNK$
+900 DISP "  C=";A(I)*10^(6-H);CHR$(12)&"fd   "
+910 K$=FNK$
+920 DISP "Frequency is ";
+930 IF NOT Q THEN Z=1/(R(A)*A(I)*10^(-H))
+940 IF Q THEN Z=1.443/((R(A)+R(B)+R(B))*A(I)*10^(-H))
+950 Z=FNR(FNF(Z),3) @ DISP Z;F$&"Hz"
+960 K$=FNK$
+970 ! Continuation options
+980 DISP CHR$(214);"iew again, ";CHR$(205);"ore, or ";CHR$(197);
+990 INPUT "nd? ","M"; Q$ @ Q$=UPRC$(Q$)
+1000 IF Q$="M" THEN 1030
+1010 IF Q$="V" THEN 870
+1020 IF Q$#"E" THEN 980 ELSE 1050
+1030 DISP "Searching for more combinations"
+1040 GOTO 840
+1050 DELAY 1 @ DISP @ STOP

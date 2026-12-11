@@ -1,0 +1,137 @@
+model: 75c
+title: Securities Earnings
+name: GROWTH
+source: HP-75 Users' Library Solutions: Finance, program 2, by Tom Brundage and Bill Olsen (listing book pages 16-19; PDF pages 22-25)
+10 ! Find the number of years
+20 ! of constant growth in the
+30 ! earning per share (EPS) to
+40 ! justify the current share
+50 ! price.
+60 !
+70 !
+80 ! revision 11/01/82
+90 !
+100 DELAY 2 @ DISP "     $ Securities Earnings $"
+110 DIM D(60),E(60),P(8)
+120 P9=.6 @ G3=.04
+130 !
+140 ! Round X9 to P9 decimal digits
+150 !
+160 DEF FNR(X9,Y9) = INT(X9*10^Y9+5/10^Y9)/10^Y9
+170 !
+180 INPUT "Growth rate?"; X$ @ ON ERROR GOTO 200
+190 G3=VAL(X$) @ OFF ERROR @ GOTO 210
+200 GOSUB 1170 @ GOTO 180
+210 P(4)=G3
+220 INPUT "Current share price?"; X$ @ ON ERROR GOTO 240
+230 P=VAL(X$) @ OFF ERROR @ GOTO 250
+240 GOSUB 1170 @ GOTO 220
+250 P(1)=P
+260 INPUT "Earnings per share?"; X$ @ ON ERROR GOTO 280
+270 E(1)=VAL(X$) @ OFF ERROR @ GOTO 290
+280 GOSUB 1170 @ GOTO 260
+290 P(2)=E(1)
+300 INPUT "Initial growth rate in EPS?"; X$ @ ON ERROR GOTO 320
+310 G1=VAL(X$) @ OFF ERROR @ GOTO 330
+320 GOSUB 1170 @ GOTO 300
+330 P(3)=G1
+340 INPUT "Years of declining growth?"; X$ @ ON ERROR GOTO 360
+350 N2=VAL(X$) @ OFF ERROR @ GOTO 370
+360 GOSUB 1170 @ GOTO 340
+370 P(5)=N2
+380 INPUT "Discount rate (decimal)?"; X$ @ ON ERROR GOTO 400
+390 K=VAL(X$) @ OFF ERROR @ GOTO 410
+400 GOSUB 1170 @ GOTO 380
+410 P(6)=K
+420 INPUT "Current payout ratio?"; X$ @ ON ERROR GOTO 440
+430 P0=VAL(X$) @ OFF ERROR @ GOTO 450
+440 GOSUB 1170 @ GOTO 420
+450 P(7)=P0
+460 E(1)=E(1)*(1+G1)
+470 D(1)=P0*E(1)
+480 DISP "Your PE ratio is ";P9/(K-G3) @ GOSUB 1220 @ IF NUM(Q$)=8 THEN 480
+490 DISP "If this is not satisfactory," @ GOSUB 1220 @ IF NUM(Q$)=8 THEN GOTO 480
+500 DISP "enter the new PE ratio." @ GOSUB 1220 @ IF NUM(Q$)=8 THEN GOTO 490
+510 INPUT "Otherwise, enter zero?"; X$ @ ON ERROR GOTO 530
+520 I3=VAL(X$) @ OFF ERROR @ GOTO 540
+530 GOSUB 1170 @ GOTO 510
+540 IF I3#0 THEN P(8)=I3 ELSE P(8)=P9/(K-G3)
+550 IF K>G3 THEN 580
+560 DISP "Discount must be > ";G3 @ GOSUB 1220 @ IF NUM(Q$)=8 THEN GOTO 560
+570 GOTO 1280
+580 S0=E(1)*P9/(K-G3)
+590 DISP "   >>>>>> Calculating <<<<<<"
+600 S=0
+610 FOR N1=1 TO 40
+620 S0=S
+630 Q0=P9-P0
+640 N=N1+N2
+650 IF N<=5 THEN 670
+660 Q0=(P9-P0)/(N-5)
+670 P1=P0
+680 IF N1=1 THEN 750
+690 FOR I=2 TO N1
+700 E(I)=E(I-1)*(1+G1)
+710 D(I)=E(I)*P1
+720 IF I<5 THEN 740
+730 P1=P1+Q0
+740 NEXT I
+750 G2=G1
+760 F2=(G1-G3)/(N2+1)
+770 FOR I=N1+1 TO N
+780 G2=G2-F2
+790 E(I)=E(I-1)*(1+G2)
+800 D(I)=E(I)*P1
+810 IF I<5 THEN 830
+820 P1=P1+Q0
+830 NEXT I
+840 D(N)=P9*E(N)
+850 P2=D(N)/(K-G3)
+860 IF I3=0 THEN 880
+870 P2=I3*E(N)
+880 P2=P2/(1+K)^N
+890 S=0
+900 F3=1
+910 FOR I=1 TO N
+920 F3=F3/(1+K)
+930 S=S+D(I)*F3
+940 NEXT I
+950 S=S+P2
+960 IF P<S THEN 980
+970 NEXT N1
+980 PRINT "Current share price ";FNR(P(1),2) @ GOSUB 1220 @ IF NUM(Q$)=8 THEN 980
+990 PRINT "Earnings per share ";FNR(P(2),2) @ GOSUB 1220 @ IF NUM(Q$)=8 THEN GOTO 980
+1000 PRINT "Initial growth rate (EPS) ";FNR(P(3),1) @ GOSUB 1220 @ IF NUM(Q$)=8 THEN GOTO 990
+1010 PRINT "Final growth rate (EPS) ";FNR(P(4),2) @ GOSUB 1220 @ IF NUM(Q$)=8 THEN GOTO 1000
+1020 PRINT "Yrs of declining growth ";FNR(P(5),1) @ GOSUB 1220 @ IF NUM(Q$)=8 THEN GOTO 1010
+1030 PRINT "Discount rate ";FNR(P(6),2) @ GOSUB 1220 @ IF NUM(Q$)=8 THEN 1020
+1040 PRINT "Current payout ratio ";FNR(P(7),2) @ GOSUB 1220 @ IF NUM(Q$)=8 THEN GOTO 1030
+1050 PRINT "Final P/E ratio ";FNR(P(8),2) @ GOSUB 1220 @ IF NUM(Q$)=8 THEN GOTO 1040
+1060 PRINT "Price ";FNR(P,2);" assumes ";N1;" years" @ GOSUB 1220 @ IF NUM(Q$)=8 THEN 1050
+1070 PRINT "Present value ";FNR(S,2) @ GOSUB 1220 @ IF NUM(Q$)=8 THEN 1060
+1080 PRINT "Intrinsic value for N1=";N1-1;" is " @ GOSUB 1220 @ IF NUM(Q$)=8 THEN GOTO 1070
+1090 PRINT FNR(S0,2) @ GOSUB 1220 @ IF NUM(Q$)=8 THEN GOTO 1080
+1100 PRINT "Price in ";N;"years is ";FNR(P2*(1+K)^N,2) @ GOSUB 1220
+1110 IF NUM(Q$)=8 THEN 1090
+1120 GOTO 1280
+1130 !
+1140 ! Prepend error message to
+1150 ! input prompt
+1160 !
+1170 DISP "Oops...";
+1180 RETURN
+1190 !
+1200 ! monitor the keyboard
+1210 !
+1220 Q$=KEY$ @ IF NUM(Q$)#8 AND NUM(Q$)#13 AND NUM(Q$)#142 THEN 1220
+1230 Q$=UPRC$(Q$)
+1240 RETURN
+1250 !
+1260 ! Options menu
+1270 !
+1280 DISP CHR$(210);"un again,";CHR$(214);"iew again, or ";CHR$(197); @ INPUT "nd ";Q$
+1290 Q$=UPRC$(Q$)
+1300 IF Q$#"E" AND Q$#"R" AND Q$#"V" THEN GOTO 1280
+1310 IF Q$="R" THEN 180
+1320 IF Q$="V" THEN 980
+1330 DELAY 1 @ DISP @ STOP

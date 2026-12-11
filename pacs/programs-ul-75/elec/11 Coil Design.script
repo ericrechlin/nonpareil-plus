@@ -1,0 +1,16 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Electronics, Coil Design, sample problem (book page 67; PDF page 73)
+# Inductance of a 3/4" diameter, 1 1/2" long coil of 48 turns
+show: C O I L   D E S I G N
+show: nductance ?
+type:
+show: Coil diameter in inches =
+type: .75
+show: Coil length in inches =
+type: 1.5
+show: Total turns =
+type: 48
+show: Inductance is  17.6
+type:
+show: un again or
+type: E

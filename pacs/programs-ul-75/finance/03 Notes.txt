@@ -1,0 +1,65 @@
+model: 75c
+title: Notes
+name: NOTES
+source: HP-75 Users' Library Solutions: Finance, program 3, by Tom Brundage and Bill Olsen (listing book pages 24-25; PDF pages 30-31)
+10 ! Notes:
+20 ! calculates the cost of
+30 ! a note, given face
+40 ! (future) value, the discount
+50 ! rate, and the number of
+60 ! days to maturity.
+70 !
+80 ! revision 11/01/82
+90 !
+100 DELAY 2 @ DISP "         $ Notes $"
+110 ! round X to P decimal digits
+120 !
+130 DEF FNR(X,P)
+140 FNR=INT(X*10^P+5/10^P)/10^P
+150 END DEF
+160 !
+170 ! single upper-case key in
+180 !
+190 DEF FNK$
+200 K$=KEY$ @ IF K$="" THEN 200
+210 FNK$=UPRC$(K$)
+220 END DEF
+230 ! begin data input
+240 !
+250 INPUT "Face (future) value?"; X$ @ ON ERROR GOTO 270
+260 F=VAL(X$) @ OFF ERROR @ IF F<=0 THEN 270 ELSE 280
+270 DISP "Oops..."; @ GOTO 250
+280 INPUT "Discount rate (%)?"; X$ @ ON ERROR GOTO 300
+290 I=VAL(X$) @ OFF ERROR @ IF I<=0 THEN 300 ELSE 310
+300 DISP "Oops..."; @ GOTO 280
+310 INPUT "Days to maturity?"; X$ @ ON ERROR GOTO 330
+320 N=VAL(X$) @ OFF ERROR @ IF N<=0 THEN 330 ELSE 370
+330 DISP "Oops..."; @ GOTO 310
+340 !
+350 ! Compute results
+360 !
+370 D=F*I/100*N/360
+380 !
+390 ! Output values
+400 !
+410 DISP "Face (future) value $";F @ GOSUB 500 @ IF NUM(Q$)=8 THEN 410
+420 DISP "Discount rate";I;"%" @ GOSUB 500 @ IF NUM(Q$)=8 THEN 410
+430 DISP N;"days to maturity" @ GOSUB 500 @ IF NUM(Q$)=8 THEN 420
+440 DISP "Discount amount is $";FNR(D,1) @ GOSUB 500 @ IF NUM(Q$)=8 THEN 430
+450 DISP "Net cost is $";FNR(F-D,1) @ GOSUB 500 @ IF NUM(Q$)=8 THEN 440
+460 GOTO 560
+470 !
+480 ! Monitor the keyboard
+490 !
+500 Q$=FNK$ @ IF NUM(Q$)#13 AND NUM(Q$)#8 AND NUM(Q$)#142 THEN 500
+510 IF NUM(Q$)=142 THEN 610
+520 RETURN
+530 !
+540 ! Present options menu
+550 !
+560 DISP CHR$(210);"un again,";CHR$(214);"iew again, or ";CHR$(197); @ INPUT "nd?";Q$
+570 Q$=UPRC$(Q$)
+580 IF Q$#"R" AND Q$#"E" AND Q$#"V" THEN 560
+590 IF Q$="R" THEN 100
+600 IF Q$="V" THEN 410
+610 DELAY 1 @ DISP @ STOP

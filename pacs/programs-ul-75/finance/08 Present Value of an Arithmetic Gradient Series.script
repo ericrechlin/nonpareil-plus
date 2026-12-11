@@ -1,0 +1,28 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Finance, Present Value of an Arithmetic Gradient Series, sample problem (book page 61; PDF page 67)
+# First cash flow 1200, increasing by 350 a year for 12 years, discounted at 12%
+show: $ Arithmetic Gradient $
+show: What is the 1st cash flow?
+type: 1200
+show: What is the payment?
+type: 350
+show: How many periods?
+type: 12
+show: Discount rate?
+type: 12
+show: PV =  16516.55
+type:
+show: iew again, or
+type: V
+show: 1st cash flow =  1200
+type:
+show: Payment =  350
+type:
+show: Discount rate =  12
+type:
+show: Periods =  12
+type:
+show: Present value =  16516.55
+type:
+show: iew again, or
+type: E

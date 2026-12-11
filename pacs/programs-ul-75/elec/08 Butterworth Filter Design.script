@@ -1,0 +1,28 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Electronics, Butterworth Filter Design, sample problem (book page 50; PDF page 56)
+# Five-element low pass filter, 10 MHz cut-off, 50 ohm terminating impedance
+show: BUTTERWORTH FILTER DESIGN
+show: Number of elements ( <=19 )?
+type: 5
+show: igh pass ?
+type: L
+show: Cut-off frequency?
+type: 10000000
+show: Terminating impedance?
+type: 50
+show: [RTN] to view
+type:
+show: 196.73
+type:
+show: 636.62
+type:
+show: 196.726
+type:
+show: 491.82
+type:
+show: 1.59
+type:
+show: 491.816
+type:
+show: iew again, or
+type: E

@@ -1,0 +1,34 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Electronics, Common Components for 555 & 567 IC's, sample problems A and B (book pages 9-10; PDF pages 15-16)
+# Sample problem A: 567 tone decoder, 1200 Hz
+show: 567 ?
+type: 567
+show: 567 TONE DECODER
+show: Frequency in Hz =
+type: 1200
+show: Searching for first combination
+show: R(A)= 180
+show: C= 4.7
+type:
+# The book's table prints 1.82KHz; R(A)=180 and C=4.7 ufd give 1.182 KHz.
+show: Frequency is  1.182 KHz
+type:
+show: ore, or
+type: E
+# Sample problem B: 555 oscillator, 3.3 KHz
+type: RUN
+show: 567 ?
+type:
+show: 555 OSCILLATOR
+show: Frequency in Hz =
+type: 3300
+show: Searching for first combination
+show: R(A)= 100
+show: R(B)= 180
+type:
+show: C= 1
+type:
+show: Frequency is  3.137 KHz
+type:
+show: ore, or
+type: E

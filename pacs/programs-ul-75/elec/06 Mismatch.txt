@@ -1,0 +1,47 @@
+model: 75c
+title: Mismatch
+name: MISMATCH
+source: HP-75 Users' Library Solutions: Electronics, program 6, by Gene Head (listing book page 41; PDF page 47)
+10 ! MISMATCH
+20 !
+30 ! Compute the mismatch
+40 ! uncertainty in dB based
+50 ! on two VSWR's.
+60 ! Revision 11/01/82
+70 !
+80 DELAY 2
+90 ! Define Functions
+100 !
+110 ! Single, upper case key in
+120 DEF FNK$
+130 K$=KEY$ @ IF K$="" THEN 130
+140 FNK$=UPRC$(K$)
+150 END DEF
+160 !
+170 ! Round 'I' to 'J' digits
+180 DEF FNR(I,J)
+190 I=INT(I*10^J+.5)/10^J
+200 FNR=I
+210 END DEF
+220 !
+230 ! Formula constant
+240 K=.434294
+250 ! Sign on message
+260 DISP "  * * *  M I S M A T C H  * * *"
+270 INPUT "Enter first VSWR ? ";V1
+280 P1=(V1-1)/(V1+1)
+290 INPUT "Enter second VSWR ? ";V2
+300 P2=(V2-1)/(V2+1)
+310 Y1=ABS(FNR(20*K*LOG(1+P1*P2),3))
+320 Y2=ABS(FNR(20*K*LOG(1-P1*P2),3))
+330 DISP "Plus  ";Y1;"dB"
+340 K$=FNK$
+350 DISP "Minus  ";Y2;"dB"
+360 K$=FNK$
+370 ! Re-run option select
+380 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);
+390 INPUT "nd?","R"; Q$ @ Q$=UPRC$(Q$)
+400 IF Q$#"V" AND Q$#"R" AND Q$#"E" THEN 380
+410 IF Q$="V" THEN 330
+420 IF Q$="R" THEN 270
+430 DELAY 1 @ DISP @ STOP

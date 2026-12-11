@@ -1,0 +1,113 @@
+model: 75c
+title: Bond Price and Yield
+name: BONDS
+source: HP-75 Users' Library Solutions: Finance, program 4, by Tom Brundage and Bill Olsen (listing book pages 31-33; PDF pages 37-39)
+10 ! Given the number of coupon
+20 ! periods between settlement
+30 ! date and redemption date,
+40 ! the annual coupon rate as
+50 ! a percent, the redemption
+60 ! value (if other than 100),
+70 ! and the annual yield as a
+80 ! percent, compute the 'flat'
+90 ! price.
+100 !
+110 ! revision 11/01/82
+120 !
+130 DELAY 2 @ DISP "   $ Bond Price and Yield $"
+140 !
+150 ! convert to 360-day calendar
+160 !
+170 DEF FNA(S1,S2,S3) = 360*S3+30*S1+S2
+180 !
+190 ! Compute price of bond
+200 !
+210 DEF FNB(A) = R/2*(1/(Y/2/((1+Y/2)^D3-1)+Y/2))+100*(1+Y/2)^(-D3)
+220 !
+230 ! Round Z to P decimal places
+240 !
+250 DEF FNR(Z,P) = INT(Z*10^P+5/10^P)/10^P
+260 !
+270 ! Single upper-case key in
+280 !
+290 DEF FNK$
+300 K$=KEY$ @ IF K$="" THEN 300
+310 FNK$=UPRC$(K$)
+320 END DEF
+330 !
+340 ! begin data input
+350 !
+360 INPUT "Settlement date(mm,dd,yyyy)?"; X$,Y$,Z$ @ ON ERROR GOTO 380
+370 M9=VAL(X$) @ D9=VAL(Y$) @ Y9=VAL(Z$) @ OFF ERROR @ D1=FNA(M9,D9,Y9) @ GOTO 390
+380 GOSUB 1060 @ GOTO 360
+390 INPUT "Redemption date (mm,dd,yyyy)?"; X$,Y$,Z$ @ ON ERROR GOTO 410
+400 M8=VAL(X$) @ D8=VAL(Y$) @ Y8=VAL(Z$) @ OFF ERROR @ D2=FNA(M8,D8,Y8) @ GOTO 420
+410 GOSUB 1010 @ GOTO 390
+420 C1=(D2-D1)/180
+430 INPUT "Annual coupon rate (%)?"; X$ @ ON ERROR GOTO 450
+440 R1=VAL(X$) @ R=R1 @ OFF ERROR @ GOTO 460
+450 GOSUB 1010 @ GOTO 430
+460 INPUT "Redemption value?"; X$ @ ON ERROR GOTO 490
+470 IF X$="" THEN V1=100 @ OFF ERROR @ GOTO 500
+480 V1=VAL(X$) @ OFF ERROR @ GOTO 500
+490 GOSUB 1010 @ GOTO 460
+500 INPUT "Annual yield (%)?"; X$ @ ON ERROR GOTO 530
+510 IF X$="" THEN Y=0 @ Y2=Y @ GOTO 550
+520 Y=VAL(X$) @ Y2=Y @ OFF ERROR @ GOTO 540
+530 GOSUB 1010 @ GOTO 500
+540 IF Y#0 THEN 740
+550 INPUT "Bond price?"; X$ @ ON ERROR GOTO 570
+560 B=VAL(X$) @ OFF ERROR @ GOTO 580
+570 GOSUB 1010 @ GOTO 550
+580 D3=(FNA(M8,D8,Y8)-FNA(M9,D9,Y9))/360
+590 I=R+(100-B)/D3 @ D3=2*D3
+600 C=(B+100)/2 @ Y=I/C
+610 IF Y<=0 THEN DISP "Yield is negative or zero" @ Y2=Y*100 @ GOTO 850
+620 IF FNB(Y)<B THEN Y1=Y/2 @ GOTO 650 ELSE Y=2*Y @ GOTO 620
+630 Y=Y-2*Y1
+640 Y=Y+Y1
+650 P=FNB(Y)
+660 IF ABS(P-B)<.001 THEN 690
+670 Y1=Y1/2
+680 IF P-B<0 THEN 630 ELSE 640
+690 Y2=Y*100
+700 GOTO 850
+710 !
+720 ! Compute bond price
+730 !
+740 ! IF Y1=0 THEN 360
+750 J=1-FP(C1)
+760 R=R/100 @ Y=Y/100
+770 IF C1<=1 THEN 800
+780 B=V1*(1+Y/2)^(-C1)+100*(R/Y)*((1+Y/2)^J-(1+Y/2)^(-C1))-100*(R/2)*J
+790 GOTO 850
+800 B=(V1+R/2)/(1+Y/2*C1)-R/2*J
+810 !
+820 !
+830 ! View the data
+840 !
+850 PRINT "Number of coupon periods ";FNR(C1,2) @ GOSUB 940 @ IF NUM(Q$)=8 THEN 850
+860 PRINT "Annual coupon rate (%) ";R1 @ GOSUB 940 @ IF NUM(Q$)=8 THEN 850
+870 PRINT "Redemption value ";V1 @ GOSUB 940 @ IF NUM(Q$)=8 THEN 860
+880 PRINT "Annual yield ";FNR(Y2,3) @ GOSUB 940 @ IF NUM(Q$)=8 THEN GOTO 870
+890 PRINT "Bond price ";FNR(B,2) @ GOSUB 940 @ IF NUM(Q$)=8 THEN 880
+900 GOTO 1060
+910 !
+920 ! Monitor the keyboard
+930 !
+940 Q$=FNK$ @ IF NUM(Q$)#8 AND NUM(Q$)#13 AND NUM(Q$)#142 THEN 940
+950 IF NUM(Q$)=142 THEN 1090
+960 RETURN
+970 !
+980 ! Prepend error message
+990 ! to input prompt
+1000 !
+1010 DISP "Oops...";
+1020 RETURN
+1030 !
+1040 ! Display options menu
+1050 !
+1060 DISP CHR$(210);"un again,";CHR$(214);"iew again, or ";CHR$(197); @ INPUT "nd?";Q$
+1070 Q$=UPRC$(Q$)
+1080 ON POS('RVE',Q$)+1 GOTO 1060,130,850,1090
+1090 DELAY 1 @ DISP "" @ STOP

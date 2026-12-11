@@ -1,0 +1,28 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Finance, Present Value of a Geometric Series, sample problem (book page 55; PDF page 61)
+# $550 a month for 60 months, discount rate .56% and growth (inflation) rate .67% a month
+show: $ Geometric Gradient $
+show: What is the payment?
+type: 550
+show: How many periods?
+type: 60
+show: Discount rate?
+type: .56
+show: Growth rate?
+type: .67
+show: PV =  33897.93
+type:
+show: iew again, or
+type: V
+show: Payment =  550
+type:
+show: Discount rate =  .56
+type:
+show: Growth rate =  .67
+type:
+show: Periods =  60
+type:
+show: Present value =  33897.93
+type:
+show: iew again, or
+type: E

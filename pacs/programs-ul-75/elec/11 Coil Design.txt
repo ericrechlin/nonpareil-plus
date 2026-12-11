@@ -1,0 +1,57 @@
+model: 75c
+title: Coil Design
+name: COIL
+source: HP-75 Users' Library Solutions: Electronics, program 11, by Gene Head (listing book pages 70-71; PDF pages 76-77)
+10 ! COIL DESIGN
+20 ! Compute the inductance of
+30 ! a coil given diameter,
+40 ! number of turns,
+50 ! and length OR compute the
+60 ! number of turns given the
+70 ! inductance, diameter and
+80 ! length of a coil.
+90 ! Revision 11/01/82
+100 !
+110 DELAY 2
+120 ! Define Functions
+130 !
+140 ! Single, upper case key in
+150 DEF FNK$
+160 K$=KEY$ @ IF K$="" THEN 160
+170 FNK$=UPRC$(K$)
+180 END DEF
+190 !
+200 ! Round 'I' to 'J' digits
+210 DEF FNR(I,J)
+220 I=INT(I*10^J+.5)/10^J
+230 FNR=I
+240 END DEF
+250 !
+260 ! Sign on message
+270 DISP "  * * C O I L   D E S I G N * *"
+280 DISP "Find:   ";CHR$(212);"urns or ";CHR$(201);"nductance ";
+290 INPUT "?","I"; Q$ @ Q$=UPRC$(Q$)
+300 IF Q$="I" THEN 410
+310 IF Q$#"T" THEN 280
+320 ! Compute number of turns
+330 Q=1 @ DISP "Inductance in ";CHR$(12);"H = ";
+340 INPUT "";L
+350 INPUT "Coil diameter in inches = "; A @ A=A/2
+360 INPUT "Coil length in inches = ";B
+370 N=FNR(SQR(L*(9*A+10*B)/A^2),1)
+380 DISP N;"turns" @ K$=FNK$
+390 GOTO 480
+400 ! Compute inductance
+410 Q=0 @ INPUT "Coil diameter in inches = "; A @ A=A/2
+420 INPUT "Coil length in inches = ";B
+430 INPUT "Total turns = ";N
+440 L=A^2*N^2/(9*A+10*B)
+450 DISP "Inductance is ";FNR(L,1);" "&CHR$(12)&"H"
+460 K$=FNK$
+470 ! Continue option select
+480 DISP CHR$(210);"un again or ";CHR$(197);
+490 INPUT "nd?","R"; Q$ @ Q$=UPRC$(Q$)
+500 IF Q$#"R" AND Q$#"E" THEN 480
+510 IF Q$#"R" THEN 530
+520 IF Q THEN 330 ELSE 410
+530 DELAY 1 @ DISP @ STOP

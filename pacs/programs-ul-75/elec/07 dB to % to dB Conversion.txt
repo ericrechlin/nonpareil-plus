@@ -1,0 +1,64 @@
+model: 75c
+title: dB to % to dB Conversion
+name: DB
+source: HP-75 Users' Library Solutions: Electronics, program 7, by Gene Head (listing book pages 47-48; PDF pages 53-54)
+10 ! dB to % to dB CONVERSION
+20 ! Convert a dB ratio to a
+30 ! % of voltage and current
+40 ! increase and decrease and
+50 ! visa-versa.
+60 ! Revision 11/01/82
+70 !
+80 DELAY 2
+90 ! Define Functions
+100 !
+110 ! Single, upper case key in
+120 DEF FNK$
+130 K$=KEY$ @ IF K$="" THEN 130
+140 FNK$=UPRC$(K$)
+150 END DEF
+160 !
+170 ! Round 'I' to 'J' digits
+180 DEF FNR(I,J)
+190 I=INT(I*10^J+.5)/10^J
+200 FNR=I
+210 END DEF
+220 !
+230 ! Sign on message
+240 DISP "* * dB to % to dB Conversion * *"
+250 DISP "Select:  ";CHR$(165);" > dB  or  ";CHR$(228);"B > % ";
+260 INPUT "?","%"; Q$ @ Q$=UPRC$(Q$)
+270 IF Q$#"%" AND Q$#"D" THEN 250
+280 IF Q$="%" THEN 450
+290 ! Convert dB to percent
+300 Q=0 @ INPUT "Enter:  dB = ";D
+310 D=ABS(D) @ IF D>30 THEN 300
+320 P2=10^(D/10)
+330 P1=SQR(P2)
+340 ! Convert + & - Voltages
+350 V7=P1 @ GOSUB 430
+360 Y1=FNR(V3,2) @ Y2=FNR(V4,2)
+370 ! Convert + & - Powers
+380 V7=P2 @ GOSUB 430
+390 Y3=FNR(V3,2) @ Y4=FNR(V4,2)
+400 DISP "Voltage =   +";Y1;"%  ";Y2;"%" @ K$=FNK$
+410 DISP "Power =  +";Y3;"%  ";Y4;"%" @ K$=FNK$
+420 GOTO 530
+430 V3=100*(V7-1) @ V4=-100*(V7-1)/V7 @ RETURN
+440 ! Convert percent to dB
+450 Q=1 @ INPUT "Enter:  Percent = ";P
+460 V1=ABS(20*LOG10(1/(1+P/100)))
+470 IF P>=100 THEN P=0
+480 V2=ABS(20*LOG10(1/(1-P/100)))
+490 V3=FNR(V1/2,2) @ V4=FNR(V2/2,3) @ V1=FNR(V1,2) @ V2=FNR(V2,2)
+500 DISP "Voltage =  +";V1;"db   -";V2;"dB" @ K$=FNK$
+510 DISP "Power =   +";V3;"dB   -";V4;"dB" @ K$=FNK$
+520 ! Continuation options
+530 DISP CHR$(210);"un again, ";CHR$(214);"iew again, or ";CHR$(197);
+540 INPUT "nd?","R"; Q$ @ Q$=UPRC$(Q$)
+550 IF Q$#"V" AND Q$#"R" AND Q$#"E" THEN 530
+560 IF Q$#"V" THEN 580
+570 IF Q THEN 500 ELSE 400
+580 IF Q$#"R" THEN 600
+590 IF Q THEN 450 ELSE 300
+600 DELAY 1 @ DISP @ STOP

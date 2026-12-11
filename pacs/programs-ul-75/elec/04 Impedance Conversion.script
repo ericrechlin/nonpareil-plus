@@ -1,0 +1,19 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Electronics, Impedance Conversion, sample problem (book page 26; PDF page 32)
+show: IMPEDANCE CONVERSION
+show: Enter Impedance Z=
+type: 50
+show: Enter angle =
+type: 36.9
+show: R= 39.985    X= 30.021
+type:
+show: Characterastic Impedance =
+type: 50
+show: R(n)= .8     X(n)= .6
+type:
+show: Ref Cof= .334   angle= 89.999
+type:
+show: VSWR= 2.001    R.L.= 9.535
+type:
+show: iew again, or
+type: E

@@ -1,0 +1,52 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Finance, Bond Price and Yield, sample problems (book pages 27-28; PDF pages 33-34)
+# Problem 1: price of a 5% coupon bond yielding 6.23%, settlement 7,7,1983, redemption 6,30,1985
+show: $ Bond Price and Yield $
+show: Settlement date(mm,dd,yyyy)?
+type: 7,7,1983
+show: Redemption date (mm,dd,yyyy)?
+type: 6,30,1985
+show: Annual coupon rate (%)?
+type: 5
+show: Redemption value?
+type:
+show: Annual yield (%)?
+type: 6.23
+show: Number of coupon periods  3.96
+type:
+show: Annual coupon rate (%)  5
+type:
+show: Redemption value  100
+type:
+show: Annual yield  6.23
+type:
+show: Bond price  97.74
+type:
+show: iew again, or
+type: R
+# Problem 2: yield of a 3.22% bond bought for 89.43, settlement 3,23,1982, maturity 5,25,1988
+show: $ Bond Price and Yield $
+show: Settlement date(mm,dd,yyyy)?
+type: 3,23,1982
+show: Redemption date (mm,dd,yyyy)?
+type: 5,25,1988
+show: Annual coupon rate (%)?
+type: 3.22
+show: Redemption value?
+type:
+show: Annual yield (%)?
+type:
+show: Bond price?
+type: 89.43
+show: Number of coupon periods  12.34
+type:
+show: Annual coupon rate (%)  3.22
+type:
+show: Redemption value  100
+type:
+show: Annual yield  5.246
+type:
+show: Bond price  89.43
+type:
+show: iew again, or
+type: E
