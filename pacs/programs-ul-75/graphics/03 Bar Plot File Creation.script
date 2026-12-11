@@ -1,0 +1,119 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Graphics, Bar Plot sample problem, BEDIT part (book pages 45-48; PDF pages 49-52)
+# A new file BARDATA: titles, scale 0 to 100 step 10, 4 bars in 3 levels.
+show: Bar Plot File Creation
+show: quit (n/o/q)? n
+type:
+show: New data file name? BARDATA
+type:
+show: Main title:
+type: Main Title
+show: Subtitle:
+type: Subtitle
+show: X axis title:
+type: X Axis
+show: Y axis title:
+type: Y Axis
+show: Y min,max,inc.: 0,0,0
+type: 0,100,10
+show: Number of bars, levels: 1,1
+type: 4,3
+show: Upper legend #1:
+type: Level 1
+show: Lower legend #1:
+type:
+show: Hatch type & pen #1: 1,1
+type: 2
+show: Upper legend #2:
+type: Level 2
+show: Lower legend #2:
+type: (second set)
+show: Hatch type & pen #2: 2,1
+type: 3,2
+show: Upper legend #3:
+type: Level 3
+show: Lower legend #3:
+type: (third set)
+show: Hatch type & pen #3: 3,1
+type: 4
+show: X label 1?
+type: Group 1
+show: X label 2?
+type: Group 2
+show: X label 3?
+type: Group 3
+show: X label 4?
+type: Group 4
+# The book prints these prompts as "Level 1, bar 1: 0"; the program displays "Level 1, bar 1? 0".
+show: Level 1, bar 1? 0
+type: 10
+show: Level 1, bar 2? 0
+type: 20
+show: Level 1, bar 3? 0
+type: 30
+show: Level 1, bar 4? 0
+type: 40
+show: Level 2, bar 1? 0
+type: 20
+show: Level 2, bar 2? 0
+type: 30
+show: Level 2, bar 3? 0
+type: 40
+show: Level 2, bar 4? 0
+type: 50
+show: Level 3, bar 1? 0
+type: 30
+show: Level 3, bar 2? 0
+type: 40
+show: Level 3, bar 3? 0
+type: 50
+show: Level 3, bar 4? 0
+type: 60
+# Back to the old file: a new main title and a lower legend for level 1.
+show: quit (n/o/q)? n
+type: o
+show: Old data file name? BARDATA
+type:
+show: Device specifier?
+type:
+show: BARDATA    B  370
+show: Edit titles & scale (y/n/q)? n
+type: y
+show: Main title: Main Title
+type: Fun and Games
+show: Subtitle: Subtitle
+type:
+show: X axis title: X Axis
+type:
+show: Y axis title: Y Axis
+type:
+show: Y min,max,inc.: 0,100,10
+type:
+show: Number of bars, levels: 4,3
+type:
+show: Edit legends (y/n/q)? n
+type: y
+show: Upper legend #1: Level 1
+type:
+show: Lower legend #1:
+type: (first set)
+show: Hatch type & pen #1: 2,1
+type:
+show: Upper legend #2: Level 2
+type:
+show: Lower legend #2: (second set)
+type:
+show: Hatch type & pen #2: 3,2
+type:
+show: Upper legend #3: Level 3
+type:
+show: Lower legend #3: (third set)
+type:
+show: Hatch type & pen #3: 4,1
+type:
+show: Edit x-axis labels (y/n/q)? n
+type:
+show: Edit bar data (y/n/q)? n
+type:
+show: quit (n/o/q)? n
+type: q

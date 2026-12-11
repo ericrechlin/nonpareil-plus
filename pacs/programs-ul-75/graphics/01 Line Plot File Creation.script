@@ -1,0 +1,98 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Graphics, Line Plot sample problem, LEDIT part (book pages 2-4; PDF pages 6-8)
+# A new file LINEDATA: titles, scales, two lines with their legends, types, pens and points.
+show: Line Plot File Creation
+show: quit (n/o/q)? n
+type:
+show: New data file name? LINEDATA
+type:
+show: Main title:
+type: Main Title
+show: Subtitle:
+type: Subtitle
+show: X axis title:
+type: X Axis
+show: Y axis title:
+type: Y Axis
+show: X min,max,inc.: 0,0,0
+type: 0,100,10
+show: Y min,max,inc.: 0,0,0
+type: 0,100,10
+show: Number of lines: 1
+type: 2
+show: Upper legend #1:
+type: Line 1
+show: Lower legend #1:
+type:
+show: Line type & pen #1: 1,1
+type: 2
+show: Upper legend #2:
+type: Line 2
+show: Lower legend #2:
+type: (second line)
+show: Line type & pen #2: 1,1
+type: 7,2
+show: Line 1, # of points? 2
+type: 4
+show: Line 1, point 1: 0,0
+type:
+show: Line 1, point 2: 0,0
+type: 25,32
+show: Line 1, point 3: 0,0
+type: 50,19
+show: Line 1, point 4: 0,0
+type: 75,86
+show: Line 2, # of points? 2
+type: 5
+show: Line 2, point 1: 0,0
+type:
+show: Line 2, point 2: 0,0
+type: 15,25
+show: Line 2, point 3: 0,0
+type: 30,45
+show: Line 2, point 4: 0,0
+type: 63,37
+show: Line 2, point 5: 0,0
+type: 92,78
+# Back to the same file, now old: its catalog line, then the titles and legends edited.
+show: quit (n/o/q)? n
+type: o
+show: Old data file name? LINEDATA
+type:
+show: Device specifier?
+type:
+show: LINEDATA   B 1021
+show: Edit titles & scale (y/n/q)? n
+type: y
+show: Main title: Main Title
+type: Fun and Games
+show: Subtitle: Subtitle
+type:
+show: X axis title: X Axis
+type:
+show: Y axis title: Y Axis
+type:
+show: X min,max,inc.: 0,100,10
+type:
+show: Y min,max,inc.: 0,100,10
+type:
+show: Number of lines: 2
+type:
+show: Edit legends (y/n/q)? n
+type: y
+show: Upper legend #1: Line 1
+type:
+show: Lower legend #1:
+type: (first line)
+show: Line type & pen #1: 2,1
+type:
+show: Upper legend #2: Line 2
+type:
+show: Lower legend #2: (second line)
+type:
+show: Line type & pen #2: 7,2
+type:
+show: Edit points (y/n/q)? n
+type:
+show: quit (n/o/q)? n
+type: q

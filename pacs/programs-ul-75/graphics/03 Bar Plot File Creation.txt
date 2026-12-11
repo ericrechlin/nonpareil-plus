@@ -1,0 +1,212 @@
+model: 75c
+title: Bar Plot File Creation
+name: BEDIT
+source: HP-75 Users' Library Solutions: Graphics, program 3, based on original code by Tom Menshik (listing book pages 78-83; PDF pages 82-87)
+# Note: The plot program BPLOT needs an HP 7470A plotter (or compatible) on HP-IL, set as the PRINTER IS device.
+10 !
+20 ! Bar plot file creation program
+30 ! HP-75C Graphics Solutions Book
+40 ! March 1983
+50 !
+60 DATA "Main title","Subtitle","X axis title","Y axis title"
+70 DISP CHR$(27)&"EBar Plot File Creation"
+80 WIDTH INF
+90 DIM A$[4],B$[50],C$[50],D$[3],E$[20],F$[8]
+100 INTEGER B,E,I,J,K,L,N,O,O1,P
+110 REAL Y,Y0,Y1,Y2
+120 F$="BARDATA" @ D$=""
+130 !
+140 ! File query
+150 !
+160 GOSUB 1970 @ GOSUB 1710 ! Clear display & set error trap
+170 INPUT "New, old file, quit (n/o/q)? ","n";A$
+180 ON POS("NOQ",UPRC$(A$[1,1]))+1 GOTO 150,190,190,2020
+190 !
+200 IF UPRC$(A$[1,1])="N" THEN N=1 ELSE N=0
+210 ON ERROR GOSUB 1780 @ GOTO 220
+220 IF N THEN DISP "New";ELSE DISP "Old";
+230 INPUT " data file name? ",F$;F$
+240 ON ERROR GOSUB 1780 @ GOTO 250
+250 IF NOT N THEN INPUT "Device specifier? ",D$;D$ ELSE 280
+260 IF D$="" THEN 340
+270 IF POS(D$,":")#1 THEN E=63 @ GOSUB 1800 @ GOTO 250
+280 E=0 @ ON ERROR E=ERRN
+290 IF N THEN CAT F$ ELSE COPY D$ TO F$
+300 IF N AND NOT E THEN GOSUB 1630 ! Duplicate file
+310 IF N THEN 360
+320 IF E#64 AND E THEN GOSUB 1800 @ GOTO 130 ! If not duplicate file error.
+330 IF E THEN GOSUB 1630 @ GOTO 280
+340 GOSUB 1710 ! Set error trap.
+350 CAT F$
+360 GOSUB 1710 ! Set error trap.
+370 ASSIGN # 1 TO F$,BASIC
+380 IF N THEN PRINT # 1 ; 'b' @ GOTO 430
+390 READ # 1 ; A$
+400 IF A$#'b' THEN E=98 @ GOSUB 1800 @ GOTO 150
+410 !
+420 ! Titles
+430 !
+440 IF N THEN 490
+450 ON ERROR GOSUB 1780 @ GOTO 460
+460 GOSUB 1970 ! Clear display
+470 INPUT "Edit titles & scale (y/n/q)? ","n";A$
+480 ON POS("YNQ",UPRC$(A$[1,1]))+1 GOTO 460,490,710,2020
+490 GOSUB 1970 @ RESTORE 60 ! Clear display, restore prompt data.
+500 FOR I=2 TO 5
+510 GOSUB 1710 ! Set error trap
+520 IF NOT N THEN READ # 1,I ; B$ ELSE B$=""
+530 READ C$
+540 ON ERROR GOSUB 1780 @ GOTO 550
+550 DISP C$; @ INPUT ": ",B$;B$
+560 GOSUB 1710 ! Set error trap.
+570 PRINT # 1,I ; B$
+580 NEXT I
+590 !
+600 ! Scaling
+610 !
+620 IF NOT N THEN READ # 1,6 ; Y0,Y1,Y2 ELSE Y0,Y1,Y2=0
+630 ON ERROR GOSUB 1780 @ GOTO 640
+640 INPUT "Y min,max,inc.: ",STR$(Y0)&","&STR$(Y1)&","&STR$(Y2);Y0,Y1,Y2
+650 IF SGN(Y2)#SGN(Y1-Y0) THEN E=99 @ GOSUB 1800 @ GOTO 640
+660 IF ABS(Y2)>ABS(Y1-Y0) OR Y0=Y1 OR NOT Y2 THEN E=99 @ GOSUB 1800 @ GOTO 640
+670 GOSUB 1710 ! Set error trap.
+680 PRINT # 1,6 ; Y0,Y1,Y2
+690 !
+700 ! # of bars & levels
+710 !
+720 GOSUB 1970 ! Clear display.
+730 IF NOT N THEN READ # 1,8 ; B,L ELSE B,L=1
+740 O=B @ O1=L
+750 ON ERROR GOSUB 1780 @ GOTO 720
+760 INPUT "Number of bars, levels: ",STR$(B)&","&STR$(L);B,L
+770 IF L<1 OR L>14 OR B<1 THEN E=99 @ GOSUB 1800 @ GOTO 720
+780 GOSUB 1710 ! Set error trap
+790 PRINT # 1,8 ; B,L
+800 !
+810 ! Clear old legends
+820 !
+830 GOSUB 2000 ! Set error trap.
+840 FOR I=L+1 TO O1
+850 PRINT # 1,I+8 ! Clear old legends
+860 NEXT I
+870 IF O>B THEN K=O ELSE K=B
+880 FOR I=L+1 TO O1 @ FOR J=1 TO K @ PRINT # 1,100*I+J @ NEXT J @ NEXT I
+890 IF O1>L THEN K=O1 ELSE K=L
+900 FOR I=B+1 TO O @ FOR J=1 TO K @ PRINT # 1,100*J+I @ NEXT J @ NEXT I
+910 !
+920 ! Legends, hatch type, pen
+930 !
+940 IF L>O1 OR N THEN 990
+950 ON ERROR GOSUB 1780 @ GOTO 960
+960 GOSUB 1970 ! Clear display.
+970 INPUT "Edit legends (y/n/q)? ","n";A$
+980 ON POS("YNQ",UPRC$(A$[1,1]))+1 GOTO 960,990,1130,2020
+990 FOR I=1 TO L
+1000 GOSUB 1970 @ GOSUB 1710 ! Clear display, set error trap.
+1010 IF NOT N AND I<=O1 THEN READ # 1,I+8 ; B$,C$,H,P ELSE B$,C$="" @ H=MOD(I-1,6)+1 @ P=1
+1020 ON ERROR GOSUB 1780 @ GOTO 1030
+1030 DISP "Upper legend #"&STR$(I); @ INPUT ": ",B$;B$
+1040 ON ERROR GOSUB 1780 @ GOTO 1050
+1050 DISP "Lower legend #"&STR$(I); @ INPUT ": ",C$;C$
+1060 ON ERROR GOSUB 1780 @ GOTO 1070
+1070 DISP "Hatch type & pen #"&STR$(I); @ INPUT ": ",STR$(H)&","&STR$(P);H,P
+1080 IF H<1 OR H>6 OR P<1 OR P>2 THEN E=99 @ GOSUB 1800 @ GOTO 1070
+1090 PRINT # 1,I+8 ; B$,C$,H,P
+1100 NEXT I
+1110 !
+1120 ! X-axis labels
+1130 !
+1140 IF B>O OR N THEN 1210
+1150 GOSUB 1970 ! Clear display
+1160 FOR I=B+1 TO O @ PRINT # 1,50+I @ NEXT I
+1170 ON ERROR GOSUB 1780 @ GOTO 1180
+1180 GOSUB 1970 ! Clear Display
+1190 INPUT "Edit x-axis labels (y/n/q)? ","n";A$
+1200 ON POS("YNQ",UPRC$(A$[1,1]))+1 GOTO 1180,1210,1310,2020
+1210 GOSUB 1970 ! Clear Display
+1220 GOSUB 1710
+1230 FOR I=1 TO B
+1240 IF NOT N AND I<=O THEN READ # 1,50+I ; B$ ELSE B$=""
+1250 ON ERROR GOSUB 1780 @ GOTO 1260
+1260 DISP "X label "&STR$(I);
+1270 INPUT "? ",B$;B$
+1280 GOSUB 1710
+1290 PRINT # 1,50+I ; B$
+1300 NEXT I
+1310 !
+1320 ! Bar data
+1330 !
+1340 IF L>O1 OR N OR B>O THEN 1390
+1350 ON ERROR GOSUB 1780 @ GOTO 1360
+1360 GOSUB 1970 ! Clear Display
+1370 INPUT "Edit bar data (y/n/q)? ","n";A$
+1380 ON POS("YNQ",UPRC$(A$[1,1]))+1 GOTO 1360,1390,1580,2020
+1390 GOSUB 1970 @ GOSUB 1710 ! Clear display & set error trap
+1400 READ # 1,6 ; Y0,Y1,Y2
+1410 FOR I=1 TO L
+1420 IF I>O1 OR L=1 OR N OR B>O THEN 1470
+1430 ON ERROR GOSUB 1780 @ GOTO 1440
+1440 GOSUB 1970 ! Clear display
+1450 DISP "Edit level "&STR$(I)&" (y/n/q) "; @ INPUT "? ","n";A$
+1460 ON POS("YNQ",UPRC$(A$[1,1]))+1 GOTO 1440,1470,1570,2020
+1470 GOSUB 1970 @ GOSUB 1710 ! Clear display & set error trap
+1480 FOR J=1 TO B
+1490 IF I<=O1 AND NOT N AND J<=O THEN READ # 1,100*I+J ; Y ELSE Y=0
+1500 ON ERROR GOSUB 1780 @ GOTO 1510
+1510 DISP "Level "&STR$(I)&", bar "&STR$(J); @ INPUT "? ",STR$(Y);Y
+1520 IF Y0>Y1 THEN 1540
+1530 IF Y<Y0 OR Y>Y1 THEN E=99 @ GOSUB 1800 @ GOTO 1500 ELSE 1550
+1540 IF Y>Y0 OR Y<Y1 THEN E=99 @ GOSUB 1800 @ GOTO 1500
+1550 GOSUB 1720 @ PRINT # 1,100*I+J ; Y
+1560 NEXT J
+1570 NEXT I
+1580 !
+1590 ASSIGN # 1 TO *
+1600 GOTO 150 ! Back to the beginning.
+1610 !
+1620 ! Purge duplicate file
+1630 !
+1640 IF NOT N THEN CAT F$
+1650 ON ERROR GOSUB 1770 @ GOTO 1660
+1660 DISP "'"&F$&"' exists in memory," @ DISP " purge (y/n)"; @ INPUT "? ","n";A$
+1670 ON POS("NY",UPRC$(A$[1,1]))+1 GOTO 1660,1700,1680
+1680 PURGE F$
+1690 RETURN
+1700 POP @ GOTO 130 ! Escape the subroutine.
+1710 !
+1720 ! Set error trap
+1730 !
+1740 ON ERROR GOSUB 1780 @ GOTO 150
+1750 RETURN
+1760 !
+1770 ! error detection
+1780 !
+1790 E=ERRN
+1800 !
+1810 E$="Unable to run"
+1820 IF E=16 THEN E$="Not enough memory."
+1830 IF E=33 THEN E$="Data type."
+1840 IF E=34 THEN E$="No data."
+1850 IF E=42 THEN E$="String too long."
+1860 IF E=43 THEN E$="Numeric input."
+1870 IF E=44 THEN E$="Too many inputs."
+1880 IF E=51 THEN E$="PRINT # to runfile."
+1890 IF E=57 OR E=58 THEN E$="I/O error."
+1900 IF E=62 THEN E$="File not found."
+1910 IF E>62 AND E<69 THEN E$="File error."
+1920 IF E>91 AND E<98 THEN E$="Mass storage error."
+1930 IF E=98 THEN E$="Not a plot file."
+1940 IF E=99 THEN E$="Invalid parameter."
+1950 BEEP 1000 @ DISP "Error "&STR$(E)&", "&E$ @ WAIT 2
+1960 RETURN
+1970 !
+1980 ! Clear display
+1990 !
+2000 DISP CHR$(27)&"%"&CHR$(0)&CHR$(2)&CHR$(27)&"J";
+2010 RETURN
+2020 !
+2030 ! End program
+2040 !
+2050 DISP CHR$(27)&"E"&CHR$(27)&"H";
+2060 ASSIGN # 1 TO *
+2070 END

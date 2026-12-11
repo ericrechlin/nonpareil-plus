@@ -1,0 +1,107 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Graphics, Pie Plot sample problem (book pages 90-92, plot page 93; PDF pages 94-97)
+# PEDIT (listing 05) is typed in too: the book's sample runs PEDIT, whose last answer (Plot Y/N? y) runs PPLOT.
+# The HP 7470A plotter is simulated by DOSLINK on the HP-IL loop, made the PRINTER IS device.
+load: 05
+type: ASSIGN IO
+show: Device(s) on loop
+show: Device # 1=
+type: DL
+type: PRINTER IS ':DL'
+type: RUN 'PEDIT'
+show: Create a NEW Plot File
+type: y
+show: Data File Name: PDATA
+type:
+show: Main Title:
+type: Main Title
+show: Subtitle:
+type: Subtitle
+show: Slice units: %
+type:
+show: Number of Slices:
+type: 6
+show: Slice 1 Label:
+type: Slice #1 -
+show: Slice 1 Value:  %
+type: 17
+show: Slice 1 Hatchtype:
+type: 1
+show: Explode slice 1
+type: n
+show: Slice 2 Label:
+type: Slice #2 -
+show: Slice 2 Value:  %
+type: 17
+show: Slice 2 Hatchtype:
+type: 2
+show: Explode slice 2
+type: y
+show: Slice 3 Label:
+type: Slice #3 -
+show: Slice 3 Value:  %
+type: 17
+show: Slice 3 Hatchtype:
+type: 3
+show: Explode slice 3
+type: n
+show: Slice 4 Label:
+type: Slice #4 -
+show: Slice 4 Value:  %
+type: 16
+show: Slice 4 Hatchtype:
+type: 4
+show: Explode slice 4
+type: y
+# The book types slice 5's label as Slice #7 -, to correct it below
+show: Slice 5 Label:
+type: Slice #7 -
+show: Slice 5 Value:  %
+type: 16
+show: Slice 5 Hatchtype:
+type: 1
+show: Explode slice 5
+type: n
+show: Slice 6 Label:
+type: Slice #6 -
+show: Slice 6 Value:  %
+type: 17
+show: Slice 6 Hatchtype:
+type: 6
+show: Explode slice 6
+type: y
+# We have made an error in slice 5 and wish to correct it.
+show: Edit File
+type: y
+show: Edit Titles
+type: n
+show: Edit Slices
+type: y
+show: Slice units: %
+type:
+show: hange,
+type: c
+show: Slice # to change:
+type: 5
+show: Slice 5 Label: Slice #7 -
+type: Slice #5 -
+show: Slice 5 Value: 16 %
+type:
+show: Slice 5 Hatchtype: 1
+type: 5
+show: Explode slice 5
+type: n
+show: hange,
+type: x
+show: Plot
+type: y
+# PEDIT runs PPLOT. CAT shows each file's catalog line first: the book's shows PPLOT as 5770 bytes, this listing is 5422.
+show: PPLOT      B
+show: Data Filename: PDATA
+type:
+show: PDATA      B  217
+show: Plot Rate (F,M,S):
+type: f
+# The program goes on to generate the plot, then ends at the prompt.
+show: >
+plot: 06 Pie Plot.hpgl

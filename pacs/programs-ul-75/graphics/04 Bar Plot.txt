@@ -1,0 +1,238 @@
+model: 75c
+title: Bar Plot
+name: BPLOT
+source: HP-75 Users' Library Solutions: Graphics, program 4, based on original code by Tom Menshik (listing book pages 84-88; PDF pages 88-92)
+# Note: Needs an HP 7470A plotter (or compatible) on HP-IL, set as the PRINTER IS device, and a bar plot data file made by BEDIT (BARDATA in the sample problem).
+10 !
+20 ! Bar plot program
+30 ! HP-75 Graphics Solutions Book
+40 ! Series 70 Users' Library
+50 ! March 1983
+60 !
+70 DISP CHR$(27)&"EBar Plot" ! Program identifier
+80 !
+90 OPTION BASE 1
+100 DIM A$[3],B$[50],C$[50],D$[3],E$[20],F$[8]
+110 INTEGER B,E,E1,F,G,H1,I,J,K,L,L1,L2,P,P1,R1,R2,S,T
+120 REAL F1,Y,Y0,Y1,Y2,Y(50)
+130 F$="BARDATA" ! Default file name
+140 D$="" ! Default device specifier
+150 !
+160 ! Function to generate labels
+170 !
+180 DEF FNL$(H,X,Y,P$,P,S$[50],R1,R2)
+190 P1=-LEN(S$) ! Left justified
+200 IF P$="R" THEN P1=-P1 ! Rignt justified
+210 IF P$="C" THEN P1=P1/2 ! Centered
+220 PRINT USING "K" ; "PU;SR";H*.24;",";H/2;";" ! Relative character size
+230 PRINT USING "K" ; "DI";R1;",";R2;";" ! Absolute direction
+240 PRINT FNM$(X,Y) ! Move
+250 PRINT USING "K" ; "CP";P1;",";P;";" ! Move characters relative to x,y
+260 PRINT "LB"&S$&CHR$(3)&"PU;" ! Plot label
+270 FNL$="" ! Dummy value
+280 END DEF
+290 !
+300 ! Function to hatch bars
+310 !
+320 DEF FNH$(L1,L2,R1,R2,H)
+330 ON H GOTO 460,340,350,360,370,380 ! Select hatch type
+340 F=200 @ G=0 @ GOTO 390 ! H=2: wide, single hatch
+350 F=100 @ G=0 @ GOTO 390 ! H=3: narrow, single hatch
+360 F=200 @ G=1 @ GOTO 390 ! H=4: wide, cross-hatch
+370 F=100 @ G=1 @ GOTO 390 ! H=5: narrow, cross-hatch
+380 F=20 @ G=0 ! H=6: fill
+390 PRINT USING "K" ; "IW";L1;",";L2;",";R1;",";R2;";" ! Plotting window is bar perimeter
+400 !
+410 FOR K=L2-(R1-L1) TO R2 STEP F ! Hatching loop
+420 PRINT USING "K" ; "PU";L1;",";K;";PD";R1;",";K+R1-L1;";"
+430 IF G THEN PRINT USING "K" ; "PU";R1;",";K;";PD";L1;",";K+R1-L1;";"
+440 NEXT K
+450 !
+460 PRINT "PU;IW;" ! Lift pen, restore plotting window
+470 FNH$="" ! Dummy value
+480 END DEF
+490 !
+500 ! Move function
+510 !
+520 DEF FNM$(X,Y) = "PU"&STR$(X)&","&STR$(Y)&";"
+530 !
+540 ! Function to generate bar
+550 !
+560 DEF FNB$(L1,L2,R1,R2)
+570 PRINT FNM$(L1,L2) ! Move to lower left corner
+580 PRINT USING "K" ; "PD";L1;",";R2;",";R1;",";R2;",";R1;",";L2;",";L1;",";L2;";PU;" ! Draw
+590 FNB$="" ! Dummy value
+600 END DEF
+610 !
+620 ! File query
+630 !
+640 PWIDTH INF ! Eliminate default line feeds to plotter
+650 WIDTH INF !  Eliminate default line feeds to display
+660 GOSUB 2230 ! Clear display
+670 GOSUB 2180 ! Set error trap
+680 INPUT "Data file name? ",F$;F$
+690 IF F$="" THEN 2280 ! Quit on no input
+700 !
+710 ON ERROR GOSUB 2040 @ GOTO 720
+720 INPUT "Device specifier? ",D$;D$
+730 IF D$#"" AND POS(D$,":")#1 THEN E=63 @ GOSUB 2060 @ GOTO 720
+740 !
+750 E=0 ! Initialize error variable
+760 ON ERROR E=ERRN
+770 IF D$="" THEN CAT F$ ELSE COPY D$ TO F$ ! Try to find the file
+780 IF D$="" AND E THEN GOSUB 2060 @ GOTO 640 ! File not found in memory
+790 IF D$="" OR NOT E THEN 900 ! No problems
+800 !
+810 IF E#64 THEN GOSUB 2060 @ GOTO 640 ! If not duplicate file
+820 CAT F$ ! Does file exist?
+830 ON ERROR GOSUB 2040 @ GOTO 840
+840 DISP "'"&F$&"' exists in memory,"
+850 INPUT " purge (y/n)? ","n";A$
+860 ON POS("NY",UPRC$(A$[1,1]))+1 GOTO 840,640,870
+870 PURGE F$
+880 GOTO 750 ! Retry copy
+890 !
+900 GOSUB 2180 ! Set error trap
+910 ASSIGN # 1 TO F$,BASIC
+920 READ # 1 ; A$ ! First record in file
+930 IF A$#"b" THEN E=98 @ GOSUB 2060 @ GOTO 640 ! Not a bar plot file
+940 !
+950 ! Stacked or grouped plot?
+960 !
+970 ON ERROR GOSUB 2040 @ GOTO 980
+980 GOSUB 2230 ! Clear display
+990 INPUT "Stacked or grouped plot (s/g)? ","g";A$
+1000 ON POS("SG",UPRC$(A$[1,1]))+1 GOTO 970,1010,1030
+1010 T=1 ! Stacked plot
+1020 GOTO 1040
+1030 T=0 ! Grouped plot
+1040 !
+1050 ! Plotter speed
+1060 !
+1070 ON ERROR GOSUB 2040 @ GOTO 1080
+1080 GOSUB 2230 ! Clear display
+1090 INPUT "Plot speed (f/m/s)? ","s";A$
+1100 IF NOT POS("FMS",UPRC$(A$[1,1])) THEN E=99 @ GOSUB 2060 @ GOTO 940
+1110 IF UPRC$(A$[1,1])="F" THEN S=38 @ GOTO 1140 ! Plot fast
+1120 IF UPRC$(A$[1,1])="M" THEN S=15 ELSE S=3 ! Plot medium, else slow
+1130 !
+1140 PRINT "IN,PA,VS"&STR$(S)&"SP1;" ! Initialize plotter, absolute units, select speed & pen
+1150 !
+1160 ! Plot titles, frame graph
+1170 !
+1180 GOSUB 2180 ! Set error trap.
+1190 READ # 1 ; B$ ! read main title
+1200 PRINT FNL$(4.7,5600,7479,"C",-.5,B$,1,0) ! Plot main title
+1210 READ # 1 ; B$ ! Read subtitle
+1220 PRINT FNL$(3.7,5600,7207,"C",-.5,B$,1,0) ! Plot subtitle
+1230 PRINT FNB$(1300,750,9900,6150) ! Frame plot
+1240 GOSUB 2180 ! Set error trap
+1250 READ # 1 ; B$ ! Read x axis title
+1260 PRINT FNL$(3,5600,279,"C",-.5,B$,1,0) ! Plot x axis title
+1270 READ # 1 ; B$ ! Read y axis title
+1280 PRINT FNL$(3,250,3450,"C",-.5,B$,0,1) ! Plot y axis title
+1290 READ # 1 ; Y0,Y1,Y2,B,L ! Read y min, y max, y inc, # bars, # levels
+1300 !
+1310 ! Plot X-labels
+1320 !
+1330 GOSUB 2180 ! Set error trap
+1340 !
+1350 FOR I=1 TO B ! For each bar
+1360 READ # 1,50+I ; B$ ! Read bar label
+1370 PRINT FNL$(3,1300+8600\(B+1)*I,750,"C",-1,B$,1,0) ! Plot bar label
+1380 NEXT I
+1390 !
+1400 ! Plot Y-tics & tic labels
+1410 !
+1420 GOSUB 2180 ! Set error trap
+1430 F1=5400/ABS(Y1-Y0) ! Y scale factor
+1440 J=0 ! Tic number
+1450 !
+1460 FOR I=750 TO 6150 STEP ABS(Y2*F1) ! Move along y axis
+1470 PRINT FNM$(1300,I) ! Move to tic location
+1480 PRINT "YT;" ! Place tic mark
+1490 PRINT FNL$(3,1200,I,"L",-.25,STR$(Y0+Y2*J),1,0) ! Label tic
+1500 J=J+1 ! Next tic
+1510 NEXT I
+1520 !
+1530 ! Plot legends & bars
+1540 !
+1550 E1=0 ! Initialize bar height error flag
+1560 IF NOT T THEN 1620 ! Grouped plot
+1570 !
+1580 FOR J=1 TO B ! Clear accumulator for each bar
+1590 Y(J)=0
+1600 NEXT J
+1610 !
+1620 FOR I=1 TO L ! For each level
+1630 GOSUB 2180 ! Set error trap
+1640 READ # 1,I+8 ; B$,C$,H1,P ! Upper legend, lower legend, hatch type, pen #
+1650 F1=1300+I*(8600\(L+1)) ! X location of legend
+1660 PRINT "SP1;LT;" ! Select pen 1, solid line
+1670 PRINT FNL$(2.6,F1,6800,"C",0,B$,1,0) ! Plot upper legend label
+1680 PRINT FNL$(2.6,F1,6800,"C",-1,C$,1,0) ! Plot lower legend label
+1690 PRINT USING "K" ; "SP";P;";" ! Select pen
+1700 PRINT FNB$(F1-300,6200,F1+300,6550) ! Plot legend bar
+1710 PRINT FNH$(F1-300,6200,F1+300,6550,H1) ! Hatch legend bar
+1720 !
+1730 FOR J=1 TO B
+1740 READ # 1,100*I+J ; Y ! Read bar height
+1750 IF T THEN 1810 ! Stacked plot
+1760 L1=INT(((L+1)*(2*J-1)+2*I-1)*8600/(2*(L+1)*(B+1))+1300) ! Lower left x coordinate
+1770 L2=750 ! Lower left y coordinate
+1780 R1=INT(((L+1)*(2*J-1)+2*I+1)*8600/(2*(L+1)*(B+1))+1300) ! Upper right x coordinate
+1790 R2=INT(750+Y*5400/ABS(Y1-Y0)) ! Upper right y coordinate
+1800 GOTO 1920
+1810 L1=INT((4*J-1)*2150/(B+1)+1300) ! Lower left x coordinate
+1820 R1=INT((4*J+1)*2150/(B+1)+1300) ! Upper right x coordinate
+1830 L2=INT(750+Y(J)*5400/ABS(Y1-Y0)) ! Lower left y coordinate
+1840 Y(J)=Y(J)+Y ! Accumulate stacked bar height
+1850 R2=INT(750+Y(J)*5400/ABS(Y1-Y0)) ! Upper right y coordinate
+1860 IF R2<=6150 THEN 1920 ! If stacked height is not out of range
+1870 IF L2>6150 THEN L2=6150 ! If the base of the bar > max heigt
+1880 R2=6150 ! New bar height
+1890 PRINT FNL$(2,1300+8600\(B+1)*J,750,"C",-.4,".",1,0) ! Identify the out of range bar
+1900 IF NOT E1 THEN PRINT FNL$(2,10250,7479,"L",-1,"(Range Error)",1,0) ! Plot error message
+1910 E1=1 ! Flag error so message is not replotted
+1920 PRINT FNB$(L1,L2,R1,R2) ! Plot bar
+1930 PRINT FNH$(L1,L2,R1,R2,H1) ! Hatch bar
+1940 NEXT J ! Next bar
+1950 !
+1960 NEXT I ! Next level
+1970 !
+1980 ! Put pen away & recycle program
+1990 !
+2000 PRINT "PU0,0;SP;" ! Move to 0,0 & replace pen
+2010 GOTO 610
+2020 !
+2030 ! Error detection
+2040 !
+2050 E=ERRN
+2060 !
+2070 E$="Unable to run."
+2080 IF E=33 THEN E$="Data type."
+2090 IF E=34 THEN E$="No data."
+2100 IF E=42 THEN E$="String too long."
+2110 IF E=44 THEN E$="Too many inputs."
+2120 IF E=62 THEN E$="File not found."
+2130 IF E=63 THEN E$="Invalid filespec."
+2140 BEEP 1000
+2150 DISP "Error "&STR$(E)&", "&E$
+2160 WAIT 2
+2170 RETURN
+2180 !
+2190 ! Set error trap
+2200 !
+2210 ON ERROR GOSUB 2040 @ GOTO 640
+2220 RETURN
+2230 !
+2240 ! Clear display
+2250 !
+2260 DISP CHR$(27)&"%"&CHR$(0)&CHR$(2)&CHR$(27)&"J";
+2270 RETURN
+2280 !
+2290 ! End program
+2300 !
+2310 DISP CHR$(27)&"E"&CHR$(27)&"H";
+2320 ASSIGN # 1 TO *
+2330 END
