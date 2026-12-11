@@ -1,0 +1,480 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Games II, Football, user instructions steps 1-14 (book pages 2-3; PDF pages 8-9)
+# The book prints no sample game, only the displays of its user instructions. This script plays
+# one whole game (team name RAMS) and checks every display the HP-75 shows on the way: the play
+# list (step 1), the coin toss, kickoffs, plays called by both sides, their results, penalties,
+# the two-minute warnings, HALFTIME and END OF GAME with the statistics (step 13), and
+# "Another game?" answered N (step 14).
+# Only the prompts and fixed messages come from the book. Every random outcome (the toss, yardage,
+# fumbles, penalties, the length of each half, the HP-75's play calls, the score 21-3) is the
+# emulator's: RANDOMIZE seeds RND from the clock, and the harness starts each example on a freshly
+# cold-started HP-75 with the same clock and types at fixed times, so the game repeats exactly.
+# The book's "Kick or Receive?" prompt (step 4) does not come up: the HP-75 wins this toss.
+# The player's choices: defenses 1,2,3,4,2,1,3 in turn; offense cycles through plays 5,9,1,13,2,
+# 10,6,11,3,12,7,14,4,8, and on 4th down punts (16) or kicks a field goal (15) inside the
+# HP-75 30-yard line.
+show: FOOTBALL
+show: Do you need a list of plays?
+type: Y
+show: Call plays as follows ...
+show: * * * RUNS * * *
+show: 1 = DIVE
+show: 2 = OFF TACKLE
+show: 3 = SCISSORS
+show: 4 = TRAP
+show: 5 = SWEEP
+show: 6 = OPTION
+show: 7 = REVERSE
+show: 8 = DRAW
+show: * * * PASSES * * *
+show: 9 = SIDELINE
+show: 10 = LOOK-IN
+show: 11 = ROLLOUT
+show: 12 = SCREEN
+show: 13 = 'FLY'
+show: 14 = 'POST'
+show: * * * KICKS * * *
+show: 15 = FIELD GOAL
+show: 16 = PUNT
+show: 17 = QUICK KICK
+show: Call defenses as follows ...
+show: 1 = 'PR' (4-3)
+show: 2 = 'OKIE' (5-2)
+show: 3 = 'SHORT YARDAGE'
+show: 4 = 'PREVENT'
+show: Name of your team?
+type: RAMS
+show: Your opponent is the HP-75
+show: I won the toss and will receive.
+show: Get ready for the kickoff !!
+show: 68 yard kickoff!
+show: * * * TOUCHBACK * * *
+show: Ball on HP-75 20 yd line
+show: 1st down HP-75  10 to go
+show: Enter defense (1-4):
+type: 1
+show: RAMS: PR
+show: HP-75: FLY
+show: 10 yard gain.
+show: Ball on HP-75 30 yd line
+show: 1st down HP-75  10 to go
+show: Enter defense (1-4):
+type: 2
+show: RAMS: OKIE
+show: HP-75: SWEEP
+show: 5 yard gain.
+show: Ball on HP-75 35 yd line
+show: 2nd down HP-75  5 to go
+show: Enter defense (1-4):
+type: 3
+show: RAMS: SHORT YARDAGE
+show: HP-75: DIVE
+show: No gain.
+show: Ball on HP-75 35 yd line
+show: 3rd down HP-75  5 to go
+show: Enter defense (1-4):
+type: 4
+show: RAMS: PREVENT
+show: HP-75: DIVE
+show: 1 yard loss.
+show: Ball on HP-75 34 yd line
+show: 4th down HP-75  6 to go
+show: Enter defense (1-4):
+type: 2
+show: RAMS: OKIE
+show: HP-75: PUNT
+show: 30 yard punt.
+show: 34 yard runback.
+show: Ball on HP-75 30 yd line
+show: 1st down RAMS  10 to go
+show: Your play (1-17):
+type: 5
+show: RAMS: SWEEP
+show: HP-75: OKIE
+show: 7 yard gain.
+show: Ball on HP-75 23 yd line
+show: 2nd down RAMS  3 to go
+show: Your play (1-17):
+type: 9
+show: RAMS: SIDELINE
+show: HP-75: PR
+show: Touchdown RAMS!
+show: Kicking extra point.
+show: Extra point is good !!!
+show: RAMS: 7    HP-75: 0
+show: Get ready for the kickoff !!
+show: 64 yard kickoff!
+show: * * * TOUCHBACK * * *
+show: Ball on HP-75 20 yd line
+show: 1st down HP-75  10 to go
+show: Enter defense (1-4):
+type: 1
+show: RAMS: PR
+show: HP-75: FLY
+show: 57 yard gain.
+show: Ball on RAMS 23 yd line
+show: 1st down HP-75  10 to go
+show: Enter defense (1-4):
+type: 3
+show: RAMS: SHORT YARDAGE
+show: HP-75: FLY
+show: 15 yard gain.
+show: Ball on RAMS 8 yd line
+show: 1st down HP-75  goal to go
+show: Enter defense (1-4):
+type: 1
+show: RAMS: PR
+show: HP-75: DIVE
+show: 2 yard gain.
+show: Ball on RAMS 6 yd line
+show: 2nd down HP-75  goal to go
+show: Enter defense (1-4):
+type: 2
+show: RAMS: OKIE
+show: HP-75: DIVE
+show: 2 yard gain.
+show: Ball on RAMS 4 yd line
+show: 3rd down HP-75  goal to go
+show: Enter defense (1-4):
+type: 3
+show: RAMS: SHORT YARDAGE
+show: HP-75: DIVE
+show: 2 yard gain.
+show: Ball on RAMS 2 yd line
+show: 4th down HP-75  goal to go
+show: Enter defense (1-4):
+type: 4
+show: RAMS: PREVENT
+show: HP-75: FIELD GOAL
+show: Field goal is good !!!
+show: RAMS: 7    HP-75: 3
+show: Get ready for the kickoff !!
+show: 54 yard kickoff!
+show: 36 yard runback.
+show: Ball on RAMS 42 yd line
+show: 1st down RAMS  10 to go
+show: Your play (1-17):
+type: 1
+show: RAMS: DIVE
+show: HP-75: OKIE
+show: 5 yard gain.
+show: Ball on RAMS 47 yd line
+show: 2nd down RAMS  5 to go
+show: Your play (1-17):
+type: 13
+show: RAMS: FLY
+show: HP-75: OKIE
+show: 3 yard gain.
+show: Ball on RAMS 50 yd line
+show: 3rd down RAMS  2 to go
+show: Your play (1-17):
+type: 2
+show: RAMS: OFF TACKLE
+show: HP-75: PR
+show: 7 yard gain.
+show: Ball on HP-75 43 yd line
+show: 1st down RAMS  10 to go
+show: Your play (1-17):
+type: 10
+show: RAMS: LOOK-IN
+show: HP-75: OKIE
+show: 10 yard gain.
+show: Ball on HP-75 33 yd line
+show: 1st down RAMS  10 to go
+show: Your play (1-17):
+type: 6
+show: RAMS: OPTION
+show: HP-75: PR
+show: 10 yard gain.
+show: Ball on HP-75 23 yd line
+show: 1st down RAMS  10 to go
+show: Your play (1-17):
+type: 11
+show: RAMS: ROLLOUT
+show: HP-75: OKIE
+show: Batted down.
+show: No gain.
+show: Ball on HP-75 23 yd line
+show: 2nd down RAMS  10 to go
+show: Your play (1-17):
+type: 3
+show: RAMS: SCISSORS
+show: HP-75: PREVENT
+show: Fumble after 2 yard gain.
+show: Fumble lost !
+show: Ball on HP-75 21 yd line
+show: 1st down HP-75  10 to go
+show: Enter defense (1-4):
+type: 2
+show: RAMS: OKIE
+show: HP-75: SWEEP
+show: 5 yard gain.
+show: Ball on HP-75 26 yd line
+show: 2nd down HP-75  5 to go
+show: Enter defense (1-4):
+type: 1
+show: RAMS: PR
+show: HP-75: DIVE
+show: No gain.
+show: Ball on HP-75 26 yd line
+show: 3rd down HP-75  5 to go
+show: Enter defense (1-4):
+type: 3
+show: RAMS: SHORT YARDAGE
+show: HP-75: DIVE
+show: No gain.
+show: Ball on HP-75 26 yd line
+show: 4th down HP-75  5 to go
+show: Enter defense (1-4):
+type: 1
+show: RAMS: PR
+show: HP-75: PUNT
+show: 44 yard punt.
+show: 23 yard runback.
+show: Ball on HP-75 47 yd line
+show: 1st down RAMS  10 to go
+show: Your play (1-17):
+type: 12
+show: RAMS: SCREEN
+show: HP-75: PR
+show: QB tackled for 8 yard loss.
+show: Ball on RAMS 45 yd line
+show: 2nd down RAMS  18 to go
+show: Your play (1-17):
+type: 7
+show: RAMS: REVERSE
+show: HP-75: PREVENT
+show: 2 yard gain.
+show: Ball on RAMS 47 yd line
+show: 3rd down RAMS  16 to go
+show: * * * HALFTIME * * *
+show: View statistics?
+type: Y
+show: STATISTICS FOR RAMS
+show: POINTS           7
+show: FIRST DOWNS      3
+show: YDS-RUSH        31
+show: YDS-PASS        29
+show: YDS-PENALTY      0
+show: STATISTICS FOR HP-75
+show: POINTS           3
+show: FIRST DOWNS      4
+show: YDS-RUSH        15
+show: YDS-PASS        82
+show: YDS-PENALTY      0
+show: RAMS: 7    HP-75: 3
+show: Get ready for the kickoff !!
+show: 30 yard kickoff!
+show: 15 yard runback.
+show: Ball on RAMS 45 yd line
+show: 1st down RAMS  10 to go
+show: Your play (1-17):
+type: 14
+show: RAMS: POST
+show: HP-75: OKIE
+show: Batted down.
+show: No gain.
+show: Ball on RAMS 45 yd line
+show: 2nd down RAMS  10 to go
+show: Your play (1-17):
+type: 4
+show: RAMS: TRAP
+show: HP-75: PREVENT
+show: 12 yard gain.
+show: Ball on HP-75 43 yd line
+show: 1st down RAMS  10 to go
+show: Your play (1-17):
+type: 8
+show: RAMS: DRAW
+show: HP-75: PR
+show: 1 yard gain.
+show: Ball on HP-75 42 yd line
+show: 2nd down RAMS  9 to go
+show: Your play (1-17):
+type: 5
+show: RAMS: SWEEP
+show: HP-75: PREVENT
+show: 9 yard gain.
+show: Ball on HP-75 33 yd line
+show: 1st down RAMS  10 to go
+show: Your play (1-17):
+type: 9
+show: RAMS: SIDELINE
+show: HP-75: PR
+show: 4 yard gain.
+show: Ball on HP-75 29 yd line
+show: 2nd down RAMS  6 to go
+show: Your play (1-17):
+type: 1
+show: RAMS: DIVE
+show: HP-75: PREVENT
+show: Touchdown RAMS!
+show: Kicking extra point.
+show: Extra point is good !!!
+show: RAMS: 14    HP-75: 3
+show: Get ready for the kickoff !!
+show: 37 yard kickoff!
+show: 7 yard runback.
+show: Ball on HP-75 30 yd line
+show: 1st down HP-75  10 to go
+show: Enter defense (1-4):
+type: 2
+show: RAMS: OKIE
+show: HP-75: SWEEP
+show: 1 yard gain.
+show: Ball on HP-75 31 yd line
+show: 2nd down HP-75  9 to go
+show: Enter defense (1-4):
+type: 3
+show: RAMS: SHORT YARDAGE
+show: HP-75: DIVE
+show: 1 yard gain.
+show: Ball on HP-75 32 yd line
+show: 3rd down HP-75  8 to go
+show: Enter defense (1-4):
+type: 4
+show: RAMS: PREVENT
+show: HP-75: OFF TACKLE
+show: No gain.
+show: Ball on HP-75 32 yd line
+show: 4th down HP-75  8 to go
+show: Enter defense (1-4):
+type: 2
+show: RAMS: OKIE
+show: HP-75: PUNT
+show: 49 yard punt.
+show: 34 yard runback.
+show: Ball on HP-75 47 yd line
+show: 1st down RAMS  10 to go
+show: Your play (1-17):
+type: 13
+show: RAMS: FLY
+show: HP-75: PR
+show: QB tackled for No gain.
+show: Ball on HP-75 47 yd line
+show: 2nd down RAMS  10 to go
+show: Your play (1-17):
+type: 2
+show: RAMS: OFF TACKLE
+show: HP-75: PREVENT
+show: 10 yard gain.
+show: Ball on HP-75 37 yd line
+show: 1st down RAMS  10 to go
+show: Your play (1-17):
+type: 10
+show: RAMS: LOOK-IN
+show: HP-75: OKIE
+show: 3 yard gain.
+show: Ball on HP-75 34 yd line
+show: 2nd down RAMS  7 to go
+show: Your play (1-17):
+type: 6
+show: RAMS: OPTION
+show: HP-75: PREVENT
+show: 13 yard gain.
+show: OFFSIDE
+show: Penalty on HP-75.
+show: Accept the penalty (Y/N)
+type: Y
+show: Penalty accepted:  5 yards.
+show: Ball on HP-75 29 yd line
+show: 2nd down RAMS  2 to go
+show: Your play (1-17):
+type: 11
+show: RAMS: ROLLOUT
+show: HP-75: OKIE
+show: 11 yard gain.
+show: Ball on HP-75 18 yd line
+show: 1st down RAMS  10 to go
+show: Your play (1-17):
+type: 3
+show: RAMS: SCISSORS
+show: HP-75: SHORT YARDAGE
+show: 11 yard gain.
+show: Ball on HP-75 7 yd line
+show: 1st down RAMS  goal to go
+show: Your play (1-17):
+type: 12
+show: RAMS: SCREEN
+show: HP-75: SHORT YARDAGE
+show: Touchdown RAMS!
+show: Kicking extra point.
+show: Extra point is good !!!
+show: RAMS: 21    HP-75: 3
+show: Get ready for the kickoff !!
+show: 63 yard kickoff!
+show: * * * TOUCHBACK * * *
+show: Ball on HP-75 20 yd line
+show: 1st down HP-75  10 to go
+show: Enter defense (1-4):
+type: 1
+show: RAMS: PR
+show: HP-75: SWEEP
+show: 3 yard gain.
+show: Ball on HP-75 23 yd line
+show: 2nd down HP-75  7 to go
+show: Enter defense (1-4):
+type: 3
+show: RAMS: SHORT YARDAGE
+show: HP-75: DIVE
+show: No gain.
+show: Ball on HP-75 23 yd line
+show: 3rd down HP-75  7 to go
+show: Enter defense (1-4):
+type: 1
+show: RAMS: PR
+show: HP-75: OFF TACKLE
+show: 7 yard gain.
+show: Ball on HP-75 30 yd line
+show: 1st down HP-75  10 to go
+show: Enter defense (1-4):
+type: 2
+show: RAMS: OKIE
+show: HP-75: SIDELINE
+show: QB tackled for No gain.
+show: Ball on HP-75 30 yd line
+show: 2nd down HP-75  10 to go
+show: Enter defense (1-4):
+type: 3
+show: RAMS: SHORT YARDAGE
+show: HP-75: SIDELINE
+show: QB tackled for 5 yard loss.
+show: Ball on HP-75 25 yd line
+show: 3rd down HP-75  15 to go
+show: Enter defense (1-4):
+type: 4
+show: RAMS: PREVENT
+show: HP-75: SWEEP
+show: 9 yard gain.
+show: OFFSIDE
+show: Penalty on HP-75.
+show: Accept the penalty (Y/N)
+type: Y
+show: Penalty accepted:  5 yards.
+show: Ball on HP-75 20 yd line
+show: 3rd down HP-75  20 to go
+show: Enter defense (1-4):
+type: 2
+show: RAMS: OKIE
+show: HP-75: SWEEP
+show: 6 yard gain.
+show: Ball on HP-75 26 yd line
+show: 4th down HP-75  14 to go
+show: * * * END OF GAME * * *
+show: View statistics?
+type: Y
+show: STATISTICS FOR RAMS
+show: POINTS          21
+show: FIRST DOWNS      8
+show: YDS-RUSH       104
+show: YDS-PASS        61
+show: YDS-PENALTY      5
+show: STATISTICS FOR HP-75
+show: POINTS           3
+show: FIRST DOWNS      5
+show: YDS-RUSH        33
+show: YDS-PASS        77
+show: YDS-PENALTY      5
+show: RAMS: 21    HP-75: 3
+show: Another game?
+type: N

@@ -1,0 +1,76 @@
+model: 75c
+title: Reverse
+name: REVERSE
+source: HP-75 Users' Library Solutions: Games II, program 4, by Dennis Corliss (listing book pages 37-38; PDF pages 43-44)
+10 ! REVERSE - game to reverse
+20 ! the order of a set of
+30 ! numbers.
+40 ! Revision  11/01/81
+50 OPTION BASE 1
+60 DELAY 1
+70 RANDOMIZE
+80 DIM R$[3],Q$[3],N$[3]
+90 INTEGER A(9),N,I,T,V,R,K,J
+100 DISP '      * * * REVERSE * * *' @ WAIT 2
+110 ON ERROR GOTO 120
+120 INPUT 'How many numbers to reverse? ','5'; N$ @ N=VAL(N$)
+130 IF N$[1,1]='0' THEN 590
+140 IF N<=2 OR N>9 THEN 120
+150 OFF ERROR
+160 FOR I=1 TO N
+170 A(I)=I
+180 NEXT I
+190 FOR I=N TO 2 STEP -1
+200 K=IP(I*RND+1)
+210 T=A(I)
+220 A(I)=A(K)
+230 A(K)=T
+240 NEXT I
+250 FOR I=1 TO N
+260 IF A(I)#I THEN 290
+270 NEXT I
+280 GOTO 190
+290 V=1
+300 GOSUB 670
+310 ON ERROR GOTO 300
+320 INPUT '#',CHR$(95); R$ @ IF R$[1,1]=CHR$(95) THEN 590
+330 R=VAL(R$)
+340 IF R<=1 OR R>N THEN 300
+350 OFF ERROR
+360 V=V+1
+370 FOR I=1 TO IP(R/2)
+380 T=A(I)
+390 A(I)=A(R-I+1)
+400 A(R-I+1)=T
+410 NEXT I
+420 FOR I=1 TO N
+430 IF A(I)#I THEN 300
+440 NEXT I
+450 DISP TAB(IP((32-N*3)/2));
+460 FOR I=1 TO N
+470 DISP A(I);
+480 NEXT I
+490 FOR J=1 TO 3
+500 FOR I=1 TO 5
+510 BEEP 502.857+I*(220/7),.02
+520 NEXT I
+530 NEXT J
+540 WAIT 1 @ DISP
+550 IF V-1<=N THEN 580
+560 IF V-2=N THEN DISP '   You won in';V-1;'moves !' ELSE DISP '   It took you';V-1;'moves.'
+570 GOTO 590
+580 DISP 'W O W !  You won in';V-1;'moves!'
+590 WAIT 2
+600 ON ERROR GOTO 610
+610 DISP CHR$(210);'un again, or ';CHR$(197);
+620 INPUT 'nd? ','R'; Q$ @ Q$=UPRC$(Q$[1,1])
+630 ON POS('RE',Q$)+1 GOTO 590,110,640
+640 DISP '          END OF GAME' @ WAIT 2 @ DISP
+650 OFF ERROR
+660 STOP
+670 ! DISPLAY NUMBERS.
+680 DISP TAB(IP((32-N*3)/2)-1);
+690 FOR I=1 TO N
+700 DISP A(I);
+710 NEXT I
+720 RETURN

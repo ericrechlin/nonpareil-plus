@@ -1,0 +1,63 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Games II, Golf, user instructions steps 1-9 (book pages 18-19; PDF pages 24-25)
+# The book prints no sample game, only the displays of its user instructions. This plays hole 1
+# and asks for the club list on hole 2.
+# Checked against the book: the opening displays and prompts (steps 1-4), hole 1's conditions
+# (step 3: "Distance 361 yards PAR 4", adjacent fairway on the right, rough on the left: these
+# come from the DATA lines, not from RND), the putt prompt (step 7), "You holed it!!!" and the
+# score line (step 8), hole 2's tee display, and the club list (the description's club table).
+# Not checked against the book: where each shot goes. The program starts with RANDOMIZE; on the
+# emulator every run starts from the same clock and the same keystroke timing, so RND gives the
+# same numbers each time, and the shot lengths, "You sliced", the 7-foot putt and the birdie below
+# are the emulator's outcomes, not the book's. (Step 5a's example, "Shot went 228 yards ... 133
+# yards from the hole ... Ball is 11 yards off line ... in adjacent fairway", is close but not the
+# same: here 134 yards and 16 yards off line.) A different clock or timing gives a different game.
+show: WELCOME TO THE GOLF COURSE.
+show: What is your handicap?
+type: 10
+show: Choose your worst difficulty...
+# the five capitals are high-bit characters (CHR$(200) etc.): match the text after them
+show: ook
+show: utt?
+type: H
+show: You are on tee of hole 1
+show: Distance 361 yards   PAR 4
+show: On right is adjacent fairway.
+show: On left is rough.
+show: What club do you want?
+# 1 = driver
+type: 1
+show: You sliced
+show: Shot went 228 yards...
+show:  134 yards from the hole.
+show: Ball is 16 yards off line...
+show:    ... in adjacent fairway.
+show: What club do you want?
+# 18 = 8 iron
+type: 18
+show: On green 7 feet from pin.
+show: Putt potency number?
+type: 1.7
+show: You holed it!!!
+show: Score on hole 1 was 3        3
+show: A Birdie.  Very good !!
+show: You are on tee of hole 2
+show: Distance 389 yards   PAR 4
+show: On right is trees.
+show: On left is trees.
+show: What club do you want?
+# a club number outside 1-29 offers the club list
+type: 0
+show: Need a list of clubs?
+type:
+show:    WOODS *** Full swing only
+show:    1)  DRIVER
+show:    2)  2 WOOD
+show:    3)  3 WOOD
+show:    IRONS *** Full swing only
+show:    12)  2 IRON
+show:    19)  9 IRON
+show:  IRONS *** Partial swing only
+show:    22)  2 iron
+show:    29)  9 iron
+show: What club do you want?

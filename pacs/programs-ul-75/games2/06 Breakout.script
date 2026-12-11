@@ -1,0 +1,9 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Games II, Breakout, program description (book page 45; PDF page 51); the book prints no sample game
+# Breakout plays on a monitor through the HP 82163A video interface, which this HP-75 does not
+# have. Every prompt and the playing field go to the video interface (PRINTER IS ":TV" in line
+# 160, then PRINT); the program shows nothing on the HP-75's own display before that line. So
+# this checks only what an HP-75 alone shows: the program stops at line 160 with
+# "ERROR line 160: ASSIGN IO needed", before the first prompt (Break-Out or Break-Thru). Nothing
+# of the game itself is checked.
+show: ERROR line 160: ASSIGN IO needed

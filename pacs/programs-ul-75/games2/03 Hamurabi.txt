@@ -1,0 +1,120 @@
+model: 75c
+title: Hamurabi
+name: HAMRBI
+source: HP-75 Users' Library Solutions: Games II, program 3, by Dennis Corliss (listing book pages 31-33; PDF pages 37-39)
+10 ! HAMURABI
+20 !
+30 ! Revision  11/01/82
+40 !
+50 INTEGER A1,A2,A3,B1,B2,B3,B4,C1,J,Z
+60 DELAY 5
+70 DISP TAB(12);'HAMURABI'
+80 A1=100 @ A2=5 @ A3=0
+90 B1=2800 @ B2=200 @ B3=3 @ B4=3000
+100 C1=1000 @ J=1 @ Z=0
+110 ! REPORT TO HAMURABI.
+120 IF Z=1 THEN 140
+130 IF A3>(A1+A3)*.45 THEN DISP "Things aren't looking too well!" @ GOSUB 1010
+140 BEEP 600,.15 @ BEEP 400,.1 @ BEEP 600,.15
+150 Z=Z+1
+160 IF Z/5=IP(Z/5) THEN GOSUB 1010
+170 DISP 'I beg to report that last year:'
+180 DISP A3;'people starved and ...'
+190 DISP A2;'people came to the city.'
+200 IF J>0 THEN 230
+210 A1=A1-IP(A1/2)
+220 DISP 'The plague killed 1/2 the people'
+230 DISP 'Population now';A1;'.'
+240 DISP 'We harvested';B4;'bushels...'
+250 DISP 'at';B3;'bushels per acre.'
+260 DISP 'Rats destroyed';B2;'bushels.'
+270 DISP B1;'bushels in storehouses.'
+280 DISP 'The city owns';C1;'acres...'
+290 C2=17+IP(6*RND)
+300 DISP 'worth';C2;'bushels/acre.'
+310 BEEP 600
+320 DISP 'Hamurabi ...'
+330 ! BUY LAND?
+340 ON ERROR GOTO 350
+350 INPUT 'Buy how many acres?',CHR$(95);I
+360 I=IP(ABS(I))
+370 OFF ERROR
+380 IF I=0 THEN 450
+390 J=I*C2
+400 IF J<=B1 THEN 430
+410 GOSUB 940
+420 GOTO 340
+430 B1=B1-J
+440 C1=C1+I
+450 ! SELL LAND?
+460 ON ERROR GOTO 470
+470 INPUT 'Sell how many acres?',CHR$(95);I
+480 I=IP(ABS(I))
+490 OFF ERROR
+500 IF I=0 THEN 570
+510 IF I<C1 THEN 550
+520 IF I=C1 THEN 1090
+530 GOSUB 940
+540 GOTO 460
+550 C1=C1-I
+560 B1=B1+C2*I
+570 ! BUY FOOD?
+580 ON ERROR GOTO 590
+590 INPUT 'How many bushels for food?',CHR$(95);I
+600 I=IP(ABS(I))
+610 OFF ERROR
+620 IF I<=B1 THEN 650
+630 GOSUB 940
+640 GOTO 580
+650 B1=B1-I
+660 A3=A1-IP(I/20)
+670 A2=0
+680 IF A3>=0 THEN 710
+690 A2=-A3/2
+700 A3=0
+710 ! PLANT ACRES?
+720 ON ERROR GOTO 730
+730 INPUT 'How many acres to plant?',CHR$(95);I
+740 I=IP(ABS(I))
+750 OFF ERROR
+760 IF I>C1 THEN 790
+770 J=IP(I/2)
+780 IF J<=B1 THEN 810
+790 GOSUB 940
+800 GOTO 720
+810 IF I>10*A1 THEN 790
+820 B1=B1-J
+830 ! HARVEST,RATS,POPULATION.
+840 B3=IP(5*RND)+1
+850 B4=B3*I
+860 B2=IP((B1+B4)*.07*RND)
+870 B1=B1-B2+B4
+880 J=IP(10*RND)
+890 A2=IP(A2+(5-B3)*B1/600+1)
+900 IF A2<=50 THEN 920
+910 A2=50
+920 A1=A1+A2-A3
+930 GOTO 110
+940 ! ERROR ROUTINE.
+950 BEEP 100,.2
+960 DISP 'Think again ... you only have:'
+970 DISP A1;'people ...'
+980 DISP C1;'acres and ...'
+990 DISP B1;'bushels in storehouses.'
+1000 RETURN
+1010 DISP 'You have ruled for';Z;'years.'
+1020 ON ERROR GOTO 1030
+1030 INPUT 'Do you want to continue?';Q$
+1040 Q$=UPRC$(Q$[1,1])
+1050 OFF ERROR
+1060 IF Q$='N' THEN POP @ GOTO 1090
+1070 IF Q$#'Y' THEN 1020
+1080 RETURN
+1090 ON ERROR GOTO 1100
+1100 INPUT 'Start over?'; Q$ @ Q$=UPRC$(Q$[1,1])
+1110 OFF ERROR
+1120 IF Q$='Y' THEN 80
+1130 IF Q$#'N' THEN 1090
+1140 DELAY 1
+1150 DISP TAB(10);'END OF GAME' @ DISP
+1160 STOP

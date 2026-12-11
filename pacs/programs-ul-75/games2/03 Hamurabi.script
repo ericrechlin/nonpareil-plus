@@ -1,0 +1,62 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Games II, Hamurabi, user instructions steps 1-5 (book pages 28-29; PDF pages 34-35); the book prints no sample game
+# The book shows no sample game, so this rules for three years through the user instructions:
+# the first year's report, a purchase the stores cannot pay for (the "Think again" statistics,
+# step 3), a year with no food (step 2's "Things aren't looking too well!" and the option to
+# continue, step 4), then selling all the land, which resigns (step 5: Start over? N).
+# Checked: the title, the prompts and messages these steps reach, and the first year's report, which comes from
+# the program's starting values (100 people, 3000 bushels harvested at 3 an acre, 200 eaten by
+# rats, 2800 stored, 1000 acres). Not checked: the land price and every later year's figures,
+# which come from RND (the program has no RANDOMIZE, so RND starts from the seed a cold-started
+# HP-75 has). The harness starts each example on a freshly cold-started HP-75, so they repeat
+# from run to run, but they are the emulator's numbers, not the book's (the book prints none),
+# so the script does not show them. The moves below do not depend on them.
+show: HAMURABI
+show: I beg to report that last year:
+show:  0 people starved and ...
+show:  5 people came to the city.
+show: Population now 100 .
+show: We harvested 3000 bushels...
+show: at 3 bushels per acre.
+show: Rats destroyed 200 bushels.
+show:  2800 bushels in storehouses.
+show: The city owns 1000 acres...
+show: bushels/acre.
+show: Hamurabi ...
+show: Buy how many acres?
+type: 1000
+show: Think again ... you only have:
+show:  100 people ...
+show:  1000 acres and ...
+show:  2800 bushels in storehouses.
+show: Buy how many acres?_
+type: 0
+show: Sell how many acres?
+type: 0
+show: How many bushels for food?
+type: 2000
+show: How many acres to plant?
+type: 1000
+show: I beg to report that last year:
+show: Hamurabi ...
+show: Buy how many acres?
+type: 0
+show: Sell how many acres?
+type: 0
+show: How many bushels for food?
+type: 0
+show: How many acres to plant?
+type: 0
+show: Things aren't looking too well!
+show: You have ruled for 2 years.
+show: Do you want to continue?
+type: Y
+show: I beg to report that last year:
+show: Hamurabi ...
+show: Buy how many acres?
+type: 0
+show: Sell how many acres?
+type: 1000
+show: Start over?
+type: N
+show: END OF GAME

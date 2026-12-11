@@ -1,0 +1,48 @@
+model: 75c
+source: HP-75 Users' Library Solutions: Games II, Slot Machine, user instructions steps 1-7 (book page 40; PDF page 46); the book prints no sample play
+# The book shows no sample play, so this follows the user instructions: the nickel machine
+# (step 2: "You'll be using the  .05 machine"), six pulls (RTN takes the default P at
+# "Pull or Stop?"), Stop, "Try another machine?" Y, the dollar machine and one pull, Stop, N,
+# the total (step 7) and END OF GAME.
+# Checked from the book: the prompts and messages. Each pull is awaited by the "$" of its result
+# line (LOSE or WIN and the cash in hand), whatever the symbols. Not from the book: the symbols,
+# wins and cash, which come from RND after RANDOMIZE (seeded from the clock). The harness starts
+# each example on a freshly cold-started HP-75 with the same clock and types at fixed times, so
+# they repeat on every run: here pull 6 is the only win (two oranges, 3 times the coin, .15) and
+# the total is "Total losses =  1.15". Those two shows are the emulator's results, not the
+# book's (the book prints none); they would change if the harness's clock or timing changed.
+show: SLOT MACHINE
+show: Choose slot machine (1-5):
+type: 1
+show: You'll be using the  .05 machine
+show: $
+show: top? P
+type:
+show: $
+show: top? P
+type:
+show: $
+show: top? P
+type:
+show: $
+show: top? P
+type:
+show: $
+show: top? P
+type:
+show: $
+show: WIN    .15
+show: top? P
+type: S
+show: Try another machine?Y
+type:
+show: Choose slot machine (1-5):
+type: 5
+show: You'll be using the 1.00 machine
+show: $
+show: top? P
+type: S
+show: Try another machine?Y
+type: N
+show: Total losses =  1.15
+show: END OF GAME
