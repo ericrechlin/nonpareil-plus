@@ -1,0 +1,21 @@
+# Setup for GM13.outputs: Games Pac I Racetrack example (PDF 88-91). Move 1 (PDF 88,
+# 110 ENTER 9 B) is keyed here without observing its printout (its published y 4.32 is a
+# misprint for 4.23; see GM13.move1.outputs); its published x 58.46 is checked.
+key DEG
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+# PDF 88: f C initializes (display -3.00, ignored by the manual).
+key c
+expect -3.00
+input 110
+key ENTER
+input 9
+key B
+expect 58.46
+# PDF 88: keys 90 ENTER 9 (the plan then presses the racer key).
+input 90
+key ENTER
+expect 90.00
+input 9

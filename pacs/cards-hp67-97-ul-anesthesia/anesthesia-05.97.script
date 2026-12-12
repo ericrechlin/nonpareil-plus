@@ -1,0 +1,14 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Anesthesia, page 22 (PDF page 26), sample problems 1-2
+# SET STATUS: FIX 2 (the power-on setting). A shows n in DSP 2 (the book's "7" is 7.00);
+# D sets DSP 5 for A, then DSP 3 for B and C; E sets DSP 2.
+# (1) Seven T, Pv pairs; Antoine constants A, B, C.
+keys: f A                                        => 0.00
+keys: 17.3 ENTER 151.2 A 28.3 ENTER 250.1 A 36.2 ENTER 349.4 A
+keys: 42.4 ENTER 449.5 A 47.8 ENTER 551.2 A 52.2 ENTER 649.3 A
+keys: 56.4 ENTER 752.9 A                         => 7.00
+keys: D                                          => 6.98840
+keys: R/S                                        => 1107.839
+keys: R/S                                        => 213.063
+# (2) Pv estimated at 17.3 C (the book labels it "T(C)"; it is Pv, mm Hg).
+keys: 17.3 E                                     => 151.11

@@ -1,0 +1,26 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Cardiac, page 55 (PDF page 59), sample problem, run in order
+# Hand-written for each model: no printer on the 67 (PRTX is f -x-, a pause of about 5 s),
+# so only the steady display is checked, after "wait:" lets the pauses end.
+# Lead I 3.0 / 1.0 mm: A shows the prompt "111" (III, page 56) in DSP 0; lead III 2.5 / 1.5:
+# lead II (DSP 1). C: axis deviation (DSP 0, so the book's "-8" shows "-8."), which stops;
+# R/S: axis magnitude. Rate 75: R-R interval; R-R 0.80: rate (DSP 0); E: Q-Tc.
+keys: 3 ENTER 1 A                        => 111.
+keys: 2.5 ENTER 1.5 B
+wait: 10
+keys:                                    => 3.0
+keys: C
+wait: 10
+keys:                                    => -8.
+keys: R/S
+wait: 10
+keys:                                    => 3.1
+keys: 75 D
+wait: 10
+keys:                                    => 0.80
+keys: .80 D
+wait: 10
+keys:                                    => 75.
+keys: E
+wait: 10
+keys:                                    => 0.35

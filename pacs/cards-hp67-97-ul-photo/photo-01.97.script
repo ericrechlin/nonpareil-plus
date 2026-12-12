@@ -1,0 +1,36 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Photo Dark Room, page 3 (PDF page 7), sample problems a-d (f = 50 mm, a = 5 mm)
+# The Solution(s) box prints the first line as "50 [ENTER] 50 [A]", but the sample
+# problem gives a = 5 mm and the User Instructions key a ENTER f A; with a = 50 none of
+# the printed answers come out (95 B would give M = 0.53 and # = 1.22, not 1 and 2); with a = 5 they
+# all do. Keyed here as a = 5.
+# The book shows the other results as "0 [C] -> 50 (x')" etc.; in this program C, B, E
+# store X as a new input (0 C divides by zero), so the results are read the way the
+# User Instructions give them: f a (step 5) leaves l, x', M, # in T, Z, Y, X
+# (PRINT STACK: printed on the 97, shown in turn on the 67), so the display shows #;
+# l and x' are recalled from their registers (R2 = l, R3 = x', R4 = M, R5 = #).
+# "wait: 10" lets the 67 finish showing the stack before the next key.
+keys: 5 ENTER 50 A
+# (a) l = 95 mm: M, x', #
+keys: 95 B                     => 1.00
+keys: f A                      => 2.00
+wait: 10
+keys: RCL 3                    => 50.00
+# (b) x' = 85 mm: M, l, #
+keys: 85 C                     => 1.70
+keys: f A                      => 2.87
+wait: 10
+keys: RCL 2                    => 74.41
+# (c) M = 5: l, x', #
+keys: 5 D                      => 5.00
+keys: f A                      => 5.17
+wait: 10
+keys: RCL 2                    => 55.00
+keys: RCL 3                    => 250.00
+# (d) # = 3 stops: M, l, x'
+keys: 3 E                      => 1.83
+keys: RCL 2                    => 72.35
+# The book prints x' = 91.72; fM = 50 (2^1.5 - 1) = 91.42, and the book's own
+# l = 72.35 = 2500/91.42 + 45 agrees with 91.42: a printed error. Settled by
+# that formula (a judgment call): the check is the formula's 91.42.
+keys: RCL 3                    => 91.42

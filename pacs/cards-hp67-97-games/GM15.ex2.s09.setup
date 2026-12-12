@@ -1,0 +1,6 @@
+# PDF 111: f P<>S, D.C.: 1 B -> 0.; 1 (optional 97-only ID print omitted)
+press 31,42/16,-51
+input 1
+key B
+expect 0.
+input 1

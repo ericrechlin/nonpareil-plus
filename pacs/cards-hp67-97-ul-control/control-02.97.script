@@ -1,0 +1,10 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Control Systems, page 6 (PDF page 10), sample problem
+# F(s) = 0.09091 (s + 62890)/(s + 5717) at 3333 Hz: gain in decibels and volts/volt, phase in degrees.
+keys: 3333 A                   => 0.
+keys: 62890 ENTER 0 B          => 1.
+keys: 5717 ENTER 0 C           => -1.
+keys: .09091 R/S               => -1.
+keys: D                        => -11.1
+keys: R/S                      => 2.77590 -01
+keys: E                        => -56.3

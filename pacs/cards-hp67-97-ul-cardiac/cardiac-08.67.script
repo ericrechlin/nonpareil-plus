@@ -1,0 +1,18 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Cardiac, page 38 (PDF page 42), sample problem
+# Hand-written for each model: no printer on the 67 (PRTX is f -x-, a pause of about 5 s),
+# so only the steady display is checked, after "wait:" lets the pauses end.
+# Psys 100, 110 mmHg: mean (the book's "105" and "119.0" show in FIX 2 as 105.00 and
+# 119.00); R-R 1 s (C shows the stored CO, none yet); CO 5: SW; BSA 2: SWI.
+keys: 100 A                              => 1.00
+keys: 110 A                              => 2.00
+keys: B
+wait: 10
+keys:                                    => 105.00
+keys: 1 C                                => 0.00
+keys: 5 D
+wait: 10
+keys:                                    => 119.00
+keys: 2 E
+wait: 10
+keys:                                    => 59.50

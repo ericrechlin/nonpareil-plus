@@ -1,0 +1,7 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Aircraft Operation, page 54 (PDF page 58), sample problems 1 (25,500 ft) and 2 (40,000 ft); CAS 350 knots, recovery coefficient 0.8, indicated air temperature 5 C
+# The text of problem 2 is struck through by hand on the page; its solution is printed and is checked.
+keys: 25500 A 350 B            => 0.84
+keys: .8 C 5 D                 => 515.76
+keys: 40000 A 350 B            => 1.10
+keys: .8 C 5 D                 => 657.42

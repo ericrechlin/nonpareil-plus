@@ -1,0 +1,17 @@
+model: 67
+# Hand-written for the 67 (SCI 2 is g DSP DSP 2; the 97 script also checks the printed DPM and CPM).
+source: HP-67/97 Users' Library Solutions: Physics, page 65 (PDF page 69), sample problems 1-2 (solutions), per the User Instructions (page 66)
+# 1. The problem text says Feb 2, 1977; the solution keys 2.071977 (Feb 7) and its 74 days are Feb 7 - Apr 22.
+keys: 2.071977 A               => 2443182.
+keys: 4.221977 B               => 2443256.
+keys: C                        => 74.
+# D pauses on the DPM (8.2220 x 10^6, -x-), then stops on the CPM in SCI 4: 2.4666 06, which the book writes 2.466 x 10^6 (its first four digits).
+keys: .135 D                   => 2.4666 06
+# 2.
+keys: 8.111976 A               => 2443002.
+keys: 4.221977 B               => 2443256.
+keys: C                        => 254.
+# f c pauses on the CPM (14., -x-), then stops on the mCi; FIX 0 (set by C) shows it as 2.180919758-08.
+# The book writes 2.18 x 10^-8: SCI 2 shows that.
+keys: 3.2 EEX 6 f C            => 2.180919758-08
+keys: g DSP DSP 2              => 2.18 -08

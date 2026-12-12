@@ -1,0 +1,38 @@
+# Setup for GM04.outputs: Games Pac I PDF 23-25 Example 1 (seed 58) through the fourth sonar move,
+# then keys the fifth-move coordinates 1 ENTER 0; the outputs plan presses A (PDF 25).
+clearflag 0
+clearflag 1
+clearflag 2
+# Example 1 (PDF 23-25): seed 58, regular game.
+input 58
+key E
+expect 0.
+# First move: 2 ENTER 1 B -> 1. (echo)
+input 2
+key ENTER
+input 1
+key B
+expect 1.
+# Second move: 1 ENTER 2 B -> 0. (no echo)
+input 1
+key ENTER
+input 2
+key B
+expect 0.
+# Third move: 3 ENTER 0 B -> 0. (no echo)
+input 3
+key ENTER
+input 0
+key B
+expect 0.
+# Fourth move: 1 ENTER 0 B -> 1. (echo)
+input 1
+key ENTER
+input 0
+key B
+expect 1.
+# Fifth move (PDF 25): key 1 ENTER 0; GM04.outputs then presses A.
+input 1
+key ENTER
+input 0
+expect 0.

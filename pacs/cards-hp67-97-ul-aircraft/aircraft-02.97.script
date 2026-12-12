@@ -1,0 +1,5 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Aircraft Operation, page 9 (PDF page 13), sample problem: 380 n.m. at 105 knots, 8 gal/hr
+# Keyed digits set flag 3, so B and C store an input; A and B then compute (flag 3 clear).
+keys: 380 B 105 C A            => 3.3709
+keys: 8 C B                    => 28.95

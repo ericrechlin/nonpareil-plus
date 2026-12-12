@@ -1,0 +1,11 @@
+# Setup for GM05.outputs (PDF 33, Example 3: 1000.0 f B f D, A, then 90 ENTER 30).
+input 1000.0
+key b
+key d
+expect 1000.0
+key A
+expect 90.
+input 90
+key ENTER
+input 30
+expect 30.

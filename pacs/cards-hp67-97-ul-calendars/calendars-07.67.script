@@ -1,0 +1,20 @@
+# copied by tools/ul_6797.py from ../97/07 Holidays.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Calendars, page 34 (PDF page 38), sample problems 1-16
+# Outputs are coded mm.ddyyyy (the program sets DSP 6).
+keys: 2199 A        => 5.122199
+keys: 2200 A        => 5.112200
+keys: 1974 B        => 6.161974
+keys: 1975 B        => 6.151975
+keys: 1976 C        => 11.021976
+keys: 1977 C        => 11.081977
+keys: 1621 D        => 11.251621
+keys: 1974 D        => 11.281974
+keys: 1776 f A      => 2.191776
+keys: 1974 f A      => 2.181974
+keys: 1935 f B      => 9.021935
+keys: 1984 f B      => 9.031984
+keys: 1492 f C      => 10.101492
+keys: 1992 f C      => 10.121992
+keys: 1918 f D      => 10.281918
+keys: 1978 f D      => 10.231978

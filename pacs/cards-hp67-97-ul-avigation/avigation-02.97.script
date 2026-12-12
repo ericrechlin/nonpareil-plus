@@ -1,0 +1,7 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Avigation, page 7 (PDF page 11), sample problem: St. Helena (15 55 S, 5 44 W) to the intermediate point (11 17 N, 35 17 W) to Bermuda (32 19 N, 64 51 W)
+keys: 15.55 CHS A 5.44 B 11.17 A
+keys: 35.17 B C                => 2396.39
+keys: D                        => 312.92
+keys: 32.19 A 64.51 B C        => 2065.29
+keys: D                        => 307.67

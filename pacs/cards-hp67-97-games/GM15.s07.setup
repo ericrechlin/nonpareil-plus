@@ -1,0 +1,4 @@
+# PDF 108: D -> 0.; .1
+key D
+expect 0.
+input .1

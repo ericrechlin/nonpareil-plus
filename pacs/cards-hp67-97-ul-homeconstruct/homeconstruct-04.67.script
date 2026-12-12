@@ -1,0 +1,94 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Home Construction Estimating, program 4, pages 15-16 (PDF pages 19-20), solution: thirteen lines of rough lumber at a labor rate of $13.21/hr, then the totals
+# Each line: B board feet, C material, D hours, R/S labor, E line total (the book's BF, Mat, HRS, Lab, Tot columns).
+# The book's "2 X ... 62 pieces" doubles A's result by hand; the scripts key the 2 × it shows.
+# f A ends with PRST (h STK on the 67: the stack is shown); the total is checked in X.
+# Hand-written for the 67: f CL REG is f EEX (the 97's f 2); no printer, so the print: checks of f A are left out.
+keys: f EEX 13.21 f B          => 13.21
+# Girder
+keys: 1440 B                   => 120.00
+keys: 283.29 C                 => 34.00
+keys: 20 D                     => 2.50
+keys: R/S                      => 33.00
+keys: E                        => 67.00
+# Sill
+keys: 1968 B                   => 164.00
+keys: 283.29 C                 => 46.00
+keys: 20 D                     => 3.50
+keys: R/S                      => 46.00
+keys: E                        => 92.00
+keys: 40 ENTER 16 A 2 ×        => 62.00
+# Floor joists
+keys: 15872 B                  => 1323.00
+keys: 312.8 C                  => 414.00
+keys: 22 D                     => 29.00
+keys: R/S                      => 383.00
+keys: E                        => 797.00
+# Joist header
+keys: 1280 B                   => 107.00
+keys: 312.8 C                  => 33.00
+keys: 20 D                     => 2.00
+keys: R/S                      => 26.00
+keys: E                        => 59.00
+# Bridging
+keys: 960 B                    => 80.00
+keys: 251.45 C                 => 20.00
+keys: 80 D                     => 6.50
+keys: R/S                      => 86.00
+keys: E                        => 106.00
+# Sole plate
+keys: 2904 B                   => 242.00
+keys: 279.3 C                  => 68.00
+keys: 20 D                     => 5.00
+keys: R/S                      => 66.00
+keys: E                        => 134.00
+# Studs: 84 and 44 pieces on the exterior walls, "plus 227 = 355 pieces" (the book's addition, keyed here).
+keys: 54 ENTER 16 A 2 ×        => 84.00
+keys: 28 ENTER 16 A 2 ×        => 44.00
+keys: + 227 +                  => 355.00
+keys: 22720 B                  => 1893.00
+keys: 279.3 C                  => 529.00
+keys: 25 D                     => 47.50
+keys: R/S                      => 627.00
+keys: E                        => 1156.00
+# Top plates
+keys: 5808 B                   => 484.00
+keys: 279.3 C                  => 135.00
+keys: 20 D                     => 9.50
+keys: R/S                      => 125.00
+keys: E                        => 260.00
+# Gable studs (not doubled)
+keys: 32 ENTER 16 A            => 25.00
+keys: 1600 B                   => 133.00
+keys: 279.3 C                  => 37.00
+keys: 25 D                     => 3.50
+keys: R/S                      => 46.00
+keys: E                        => 83.00
+# Ceiling joists
+keys: 40 ENTER 16 A 2 ×        => 62.00
+keys: 15872 B                  => 1323.00
+keys: 312.8 C                  => 414.00
+keys: 25 D                     => 33.00
+keys: R/S                      => 436.00
+keys: E                        => 850.00
+# Rafters
+keys: 54 ENTER 16 A 2 ×        => 84.00
+keys: 18144 B                  => 1512.00
+keys: 283.29 C                 => 428.00
+keys: 30 D                     => 45.50
+keys: R/S                      => 601.00
+keys: E                        => 1029.00
+# Ridge board
+keys: 864 B                    => 72.00
+keys: 312.8 C                  => 23.00
+keys: 30 D                     => 2.00
+keys: R/S                      => 26.00
+keys: E                        => 49.00
+# Collar beams
+keys: 3360 B                   => 280.00
+keys: 283.29 C                 => 79.00
+keys: 30 D                     => 8.50
+keys: R/S                      => 112.00
+keys: E                        => 191.00
+# Totals: BF 7733, Mat 2260, Lab 2613, Tot 4873
+keys: f A                      => 4873.00

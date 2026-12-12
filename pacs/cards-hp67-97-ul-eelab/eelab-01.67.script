@@ -1,0 +1,16 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: EE (Lab), page 2 (PDF page 6), sample problems (A)-(C)
+keys: f E                      => 0.00
+# (A) 22 AWG: area, diameter, ohms per 1000 ft.
+keys: 22 A                     => 22.
+keys: C                        => 642.8
+keys: D                        => 25.4
+keys: B                        => 16.4502
+# (B) 5000 ft run, 14.0 ohms max.
+keys: 5000 E                   => 5000.0
+keys: 14 f B                   => 14.0000
+keys: f A                      => 14.
+# (C) 850 c.m. per amp, 7.6 amps.
+keys: 850 f C                  => 850.00
+keys: 7.6 f D                  => 7.60
+keys: f A                      => 12.

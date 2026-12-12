@@ -1,0 +1,11 @@
+# Games Pac I PDF 39: Space War card 1 START with the published seed .63154897 -> 50.53.
+# SET STATUS (L06-02): flags 0-3 off, DEG, FIX 2.
+key DEG
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+input .63154897
+key A
+expect 50.53

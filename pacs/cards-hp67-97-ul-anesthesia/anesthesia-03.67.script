@@ -1,0 +1,24 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Anesthesia, page 12 (PDF page 16), sample problems 1-2
+# Hand-written for each model: FIX 0 is f DSP DSP 0 on the 67; no printer (PRTX is f -x-,
+# a pause of about 5 s), so only the steady display is checked, after "wait:" lets the
+# pauses end. FIX 0 shows a trailing point ("442.").
+keys: f DSP DSP 0
+# (1) Male, 101 F, sea level, 15/min, tracheostomy + 25 cc ventilator deadspace, 170 lb,
+# no added deadspace: f d pauses on TVvent 442, TVcorr 402, TVbas 377, TVA 292 and VA,
+# and stops on VA.
+keys: 0 A                              => 0.
+keys: 101 CHS B                        => 101.
+keys: 0 f B                            => 0.
+keys: 15 C                             => 15.
+keys: 25 CHS ENTER 170 CHS f C         => 25.
+keys: 0 D                              => 0.
+keys: f D
+wait: 30
+keys:                                  => 4377.
+# (2) PCO2 25, normal pulmonary function, TVvent 442: TVvent - DS, then the deadspace
+# (a pause on 142, then 332 in a pause, and 142 stays).
+keys: 442 CHS f D                      => 332.
+keys: 25 E
+wait: 15
+keys:                                  => 142.

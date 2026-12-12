@@ -1,0 +1,8 @@
+# copied by tools/ul_6797.py from ../97/06 Position and-or Navigation by Two VOR's.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Avigation, pages 25-26 (PDF pages 29-30), sample problems 1 (R1 170, R2 240, DIST12 27, HDG12 125) and 2 (R1 170, R2 250, DIST12 13, HDG12 145, HDG1D 255, DIST1D 20)
+# f a sets DSP 0 (step 002), so the book's 26, 289 and 23 show as "26." etc.
+keys: f A 170 A 240 A 27 B 125 C f C   => 26.
+keys: f A 170 A 250 A 13 B 145 C 255 D
+keys: 20 D E                   => 289.
+keys: E                        => 23.

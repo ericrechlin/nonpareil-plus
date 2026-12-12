@@ -1,0 +1,17 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Small Business, pages 3 and 5 (PDF pages 7 and 9), sample problems: make the employee data card, then run the payroll for the week ending 3-09-77
+# Hand-written for each model (print: lines on the 97 only).
+# Print mode MAN (switch 1 position 0), so the tape holds only the program's PRTX output.
+switch: 1 0
+# Make the employee data card (page 3, Solution): married, 2 deductions. The Standard Married
+# Data Card (registers of page 3, as printed: R4 16500.0585, R5 10000.007, R6 21.00001,
+# R9 4200.007, RA 6.85714, RD 100; secondary S2 48.17, S3 96.2000816, S4 173.1702356,
+# S5 264.2503903, S6 346.2805953, S7 433.3208389, S8 500.3610533, SA 6.85714, SD 100) is
+# keyed into the registers instead of being read.
+keys: 16500.0585 STO 4 10000.007 STO 5 21.00001 STO 6 4200.007 STO 9 6.85714 STO A 100 STO D
+keys: f CLx 48.17 STO 2 96.2000816 STO 3 173.1702356 STO 4 264.2503903 STO 5 346.2805953 STO 6
+keys: 433.3208389 STO 7 500.3610533 STO 8 6.85714 STO A 100 STO D f CLx
+keys: 534583061 STO D .2 STO C 3.37 STO E 13.80 STO B
+keys: f CLx 14.4 ENTER 2 × STO 9 f CLx 2929.08 STO 1
+# f WRITE DATA: both sides of the employee card.
+keys: f 0                              => Crd

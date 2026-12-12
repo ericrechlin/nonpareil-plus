@@ -1,0 +1,29 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Calendars, page 39 (PDF page 43), sample problem (religious holidays for 1976), print option on; registers from User Instructions step 2 (page 40)
+# MAN print mode (switch 1 position 0) so the tape holds only the program's PRTX output.
+switch: 1 0
+keys: 365.25 STO A 30.6001 STO B 122.1 STO C 241303.22 STO 0
+keys: 10281807.26 STO 1 15042312.01 STO 2 20092717.06 STO 3
+# E selects the print option: 1.00 = yes.
+keys: E                        => 1.00
+keys: 1976 A                   => 4.181976
+print: 4.181976 ***
+keys: B                        => 3.031976
+print: 3.031976 ***
+keys: C                        => 1.
+print: 1. ***
+# D pauses on (and on the 97 prints) each of the ten dates; the run takes longer than the
+# 30 s a check waits, so it is let run first.
+keys: 1976 D
+wait: 60
+keys:                          => 6.131976
+print: 3.031976 ***
+print: 3.071976 ***
+print: 4.041976 ***
+print: 4.111976 ***
+print: 4.161976 ***
+print: 4.181976 ***
+print: 5.231976 ***
+print: 5.271976 ***
+print: 6.061976 ***
+print: 6.131976 ***

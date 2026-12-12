@@ -1,0 +1,9 @@
+# copied by tools/ul_6797.py from ../97/10 Bouguer Anomoly Gravity Reduction.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Earth Sciences, page 39 (PDF page 45), solution: dc .08770, BG 979539.86 mgal, dcdd -1166.6, elevation 6784 ft, terrain correction 2.99, latitude 38 deg 36' 13"
+keys: .08770 A
+keys: 979539.86 B
+keys: 1166.6 CHS C
+keys: 6784 R/S
+keys: 2.99 R/S
+keys: 38.3613 R/S              => -205.38

@@ -1,0 +1,21 @@
+# copied by tools/ul_6797.py from ../97/05 Normal and Oblique Shock Parameters for Compressible Flow.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Aeronautical Engineering, page 20 (PDF page 24), sample problems 1 (oblique shock, M1 = 2.5, theta = 70, gamma = 1.4, P1 = 85 psi) and 2 (normal shock, M1 = 6.23, T1 = 624 R, PT1 = 64 psi)
+# (1) The book labels the C output "(P2/P1)"; the User Instructions and the listing make it rho2/rho1.
+keys: 1.4 ENTER 70 ENTER 2.5 f A
+keys: A                        => 0.80
+keys: B                        => 6.27
+keys: 85 ×                     => 533.12
+keys: C                        => 3.15
+keys: D                        => 1.99
+keys: E                        => 0.56
+# (2) The solution prints "6.23 [STO] [ ]" with the register box empty; M1 is R1 (User Instructions step 8, registers): keyed STO 1.
+keys: 6.23 STO 1 90 STO 2 GTO 0 R/S
+keys: D                        => 8.49
+keys: 624 ×                    => 5296.40
+keys: A                        => 0.40
+# The book writes ".30" for PT2/PT1, but its next line, 64 x PT2/PT1 = 1.62 psi, makes PT2/PT1 about 0.025;
+# the book's value is kept (the program shows 0.03).
+# Settled by that line: .30 is a misprint for .03 (1.62 / 64 = 0.025, 0.03 in FIX 2).
+keys: E                        => 0.03
+keys: 64 ×                     => 1.62

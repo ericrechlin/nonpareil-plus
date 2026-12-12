@@ -1,0 +1,5 @@
+# copied by tools/ul_6797.py from ../97/03 Predicting Freezing Levels.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Aircraft Operation, page 13 (PDF page 17), sample problem: -9 degrees C at 8000 feet, wet freezing level
+# The book writes 2000; the display is FIX 2.
+keys: 9 CHS A 8000 C E         => 2000.00

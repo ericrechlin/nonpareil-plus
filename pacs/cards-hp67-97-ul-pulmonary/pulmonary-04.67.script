@@ -1,0 +1,10 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Pulmonary, page 19 (PDF page 25), sample problems 1-2, run in order
+# Hand-written for each model: no printer on the 67 (PRTX is a pause), so only the steady display is checked.
+# (1) 4.3 l BTPS at 743 mmHg to STPD.
+keys: 743 A 4.3 C E
+keys: D                                  => 3.47
+# (2) Water vapor pressure at 83 F (keyed negative); 4.81 l ATPS at 765 mmHg to BTPS.
+keys: 83 CHS f A                         => 28.94
+keys: 765 A 4.81 B E
+keys: C                                  => 5.07

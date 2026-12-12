@@ -1,0 +1,41 @@
+# Games Pac I Wari example (PDF 75-79): every published printout of the deterministic
+# part of the game. Values marked *** are "Shown by PRINT on HP-97 and by PAUSE on HP-67"
+# (PDF 81). HP-67 lists name consecutive equal values once (equal back-to-back pause
+# displays form one sampled run). Move 26 onward depends on R/S timing (PDF 79) and is
+# not used; the plan ends while the calculator searches for a counter.
+setup GM12.setup
+# PDF 76: C -> starting board (six 4.04 rows), score 0.00.
+observe C 4.04,0.00 4.04***,4.04***,4.04***,4.04***,4.04***,4.04***
+final 0.00 0.00
+setup GM12.m01.setup
+# PDF 76: move 1, 2 A (flag 0 set: two-player mode) -> board after your 1st move, score.
+observe A 4.04,0.04,5.04,0.00 4.04***,0.04***,5.04***,5.04***,5.04***,5.04***
+final 0.00 0.00
+setup GM12.cal1.setup
+# PDF 76: f E -> Cal's 1st move 3.00, board after Cal's 1st move, score 0.00.
+observe e 3.00,5.05,1.05,5.00,5.04,0.00 3.00***,5.05***,1.05***,5.00***,5.04***,5.04***,5.04***
+final 0.00 0.00
+setup GM12.m02.setup
+# PDF 76-77: move 2, 5 A -> board after your 2nd move, Cal's 2nd move 4.00, board after
+# Cal's 2nd move, score 0.02.
+observe A 5.05,1.05,5.01,5.05,0.05,6.05,4.00,6.06,0.06,5.02,5.00,0.05,6.05,0.02 5.05***,1.05***,5.01***,5.05***,0.05***,6.05***,4.00***,6.06***,0.06***,5.02***,5.00***,0.05***,6.05***
+final 0.02 0.02
+setup GM12.m04.setup
+# PDF 77 publishes the board after Cal's move 4 (printed during move 4, together with the
+# unpublished board after your move 4). Step 16 (PDF 75): B reviews the position, which
+# reprints exactly that board; this is the documented review key, not a manual keystroke
+# of the example.
+observe B 8.09,0.09,5.05,0.01,1.02,1.00 8.09***,0.09***,5.05***,0.01***,1.02***,1.00***
+setup GM12.m05.setup
+# PDF 77-78: move 5, 1 A -> board after your 5th move, Cal's 5th move 6.00, board after
+# Cal's 5th move, score 8.04.
+observe A 0.09,1.09,6.05,1.00,2.00,2.01,6.00,0.09,1.09,6.05,1.00,2.01,2.00,8.04 0.09***,1.09***,6.05***,1.00***,2.00***,2.01***,6.00***,0.09***,1.09***,6.05***,1.00***,2.01***,2.00***
+final 8.04 8.04
+setup GM12.m25.setup
+# PDF 79: board after Cal's 25th move (score 31.04 checked in the setup), reprinted by the
+# B review key as above.
+observe B 1.00,2.00,1.00,5.00,4.00,0.00 1.00***,2.00***,1.00***,5.00***,4.00***,0.00***
+setup GM12.m26.setup
+# PDF 79: move 26, 3 A -> board; the calculator then searches endlessly for a counter on
+# its empty side (no further output; the manual stops it with R/S, timing dependent).
+observe A 1.00,2.00,0.00,6.00,4.00,0.00 1.00***,2.00***,0.00***,6.00***,4.00***,0.00***

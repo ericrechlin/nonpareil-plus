@@ -1,0 +1,29 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Games of Chance, pages 18-19 (PDF pages 22-23), sample problems 1 and 2 (played on; the total won carries over)
+# The rolls and the total are shown by PRTX (printed on the 97 in MAN mode, a pause
+# on the 67); the amount won this round by PSE; the steady display is the total won.
+switch: 1 0                    # print mode MAN: only PRTX prints
+keys: .3682715 C               => 0.37
+keys: 10 A
+wait: 120
+keys:                          => 10.00
+print: 22643. ***
+print: 1411. ***
+print: 214. ***
+print: 26. ***
+print: 2. ***
+print: 22.00 ***
+# 2) The point is 3 (shown by PSE in DSP 0); the five dice are printed negated.
+keys: .248250 C                => 0.25
+keys: 10 A
+wait: 120
+keys:                          => -30.00
+print: 45116. ***
+print: 355. ***
+print: 6. ***
+print: 27.00 ***
+print: -3. ***
+print: -1. ***
+print: -2. ***
+print: -4. ***
+print: -4. ***

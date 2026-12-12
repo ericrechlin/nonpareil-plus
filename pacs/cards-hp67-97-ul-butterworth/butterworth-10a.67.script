@@ -1,0 +1,16 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Butterworth and Chebyshev Filters, pages 92-93 (PDF pages 98-99), sample problem: 7th order, 1 dB ripple Chebychev lowpass, 1000 Hz cutoff (1 dB down), R = 10000 ohms
+# hand-written: the 67 has no printer (PRTX pauses), so the book's tape values are checked where
+# the program leaves them: the third resonator's wn in R2, and card 2's C1C and C2C, stored
+# normalized in S0 and S9 and printed divided by R3 (w) and R6 (R), which LBL 1 does. RAD,
+# ENG and P⇄S are keyed differently on the 67 (h CHS, h DSP, f CHS).
+# SET STATUS: RAD (keyed: h RAD, h CHS on the 67) and ENG 5 (keyed: h DSP DSP 5).
+keys: h CHS h DSP DSP 5        => 0.00000 00
+# Ripple 1 dB (A), order 7 (B), R = 10^4 ohms (C), 1000 Hz, 1 dB down (E).
+keys: 1 A 7 B 1 EEX 4 C 1000 E
+wait: 60
+# The order is odd: the program stops showing 1/9 ("display .111111111", steps 169-170),
+# which ENG 5 shows as 111.111-03: the operator reads card 2 and presses A.
+keys:                          => 111.111 -03
+# The third resonator's wn, printed 3.01626+03 on the book's tape.
+keys: RCL 2                    => 3.01626 03

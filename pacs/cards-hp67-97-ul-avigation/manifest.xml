@@ -1,0 +1,165 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-avigation" name="Users' Library Solutions: Avigation" />
+  <card kind="hp67-xml">
+    <pac>ul-avigation</pac>
+    <id>avigation-01-1</id>
+    <file>avigation-01-1.xml</file>
+    <title>01 Great Circle Plotting</title>
+    <steps>53</steps>
+    <provenance>UL Solutions: Avigation, PDF 5-8, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">LAT</label>
+    <label key="B">LNG</label>
+    <label key="C">LNGI →LATI</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-avigation</pac>
+    <id>avigation-02-1</id>
+    <file>avigation-02-1.xml</file>
+    <title>02 Rhumb Line Navigation</title>
+    <steps>87</steps>
+    <provenance>UL Solutions: Avigation, PDF 9-13, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">LAT</label>
+    <label key="B">LNG</label>
+    <label key="C">→DIST</label>
+    <label key="D">→HDG</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-avigation</pac>
+    <id>avigation-03-1</id>
+    <file>avigation-03-1.xml</file>
+    <title>03 Great Circle Navigation</title>
+    <steps>77</steps>
+    <provenance>UL Solutions: Avigation, PDF 14-17, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">LAT; f: INT</label>
+    <label key="B">LNG</label>
+    <label key="C">→ DIST</label>
+    <label key="D">→ HDG</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-avigation</pac>
+    <id>avigation-04-1</id>
+    <file>avigation-04-1.xml</file>
+    <title>04 Position Given Heading, Speed, and Time</title>
+    <steps>77</steps>
+    <provenance>UL Solutions: Avigation, PDF 18-21, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">LATS LNG.</label>
+    <label key="B">HDG</label>
+    <label key="C">SPEED</label>
+    <label key="D">Time →LNGD→LATD</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-avigation</pac>
+    <id>avigation-05-1</id>
+    <file>avigation-05-1.xml</file>
+    <title>05 Line of Sight Distance</title>
+    <steps>68</steps>
+    <provenance>UL Solutions: Avigation, PDF 22-26, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">TER; f: INT</label>
+    <label key="B">XMTR</label>
+    <label key="C">ALT; f: → ALT</label>
+    <label key="D">DIST; f: → DIST</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-avigation</pac>
+    <id>avigation-06-1</id>
+    <file>avigation-06-1.xml</file>
+    <title>06 Position and-or Navigation by Two VOR's</title>
+    <steps>95</steps>
+    <provenance>UL Solutions: Avigation, PDF 27-32, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">R1,R2; f: INT</label>
+    <label key="B">DIST12</label>
+    <label key="C">HDG12; f: DIST</label>
+    <label key="D">HDG10  DIST10</label>
+    <label key="E">→DIST; f: →HDG</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-avigation</pac>
+    <id>avigation-07-1</id>
+    <file>avigation-07-1.xml</file>
+    <title>07 Position by One VOR</title>
+    <steps>80</steps>
+    <provenance>UL Solutions: Avigation, PDF 33-37, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Wind V; f: INT</label>
+    <label key="B">HDG TAS</label>
+    <label key="C">t1 t2</label>
+    <label key="D">R1 R2</label>
+    <label key="E">→DIST</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-avigation</pac>
+    <id>avigation-08-1</id>
+    <file>avigation-08-1.xml</file>
+    <title>08 DME Speed Correction</title>
+    <steps>39</steps>
+    <provenance>UL Solutions: Avigation, PDF 38-41, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Course; f: INT</label>
+    <label key="B">Radial</label>
+    <label key="C">DME SPD → GS</label>
+    <label key="D">DIST</label>
+    <label key="E">Δ h →GS</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-avigation</pac>
+    <id>avigation-09-1</id>
+    <file>avigation-09-1.xml</file>
+    <title>09 Average Wind Vector</title>
+    <steps>56</steps>
+    <provenance>UL Solutions: Avigation, PDF 42-45, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">(DDD.KK); f: INT/Wind</label>
+    <label key="B">DIST</label>
+    <label key="C">(DDD.KK); f: → Ave.Wind</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-avigation</pac>
+    <id>avigation-10-1</id>
+    <file>avigation-10-1.xml</file>
+    <title>10 Course Correction</title>
+    <steps>83</steps>
+    <provenance>UL Solutions: Avigation, PDF 46-51, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">(+L,-R); f: INT/DOC</label>
+    <label key="B">T DIST</label>
+    <label key="C">DTCP (-D FLN)</label>
+    <label key="D">(-H FLN); f: H INI</label>
+    <label key="E">→DTG; f: →HDG</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-avigation</pac>
+    <id>avigation-11-1</id>
+    <file>avigation-11-1.xml</file>
+    <title>11 Time of Sunrise and-or Sunset (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Avigation, PDF 52-57, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">DAY</label>
+    <label key="B">MONTH</label>
+    <label key="C">LAT</label>
+    <label key="D">LNG</label>
+    <label key="E">GMT S RISE; f: GMT S SET</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-avigation</pac>
+    <id>avigation-11-2</id>
+    <file>avigation-11-2.xml</file>
+    <title>11 Time of Sunrise and-or Sunset (side 2/2)</title>
+    <steps>4</steps>
+    <provenance>UL Solutions: Avigation, PDF 52-57, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">DAY</label>
+    <label key="B">MONTH</label>
+    <label key="C">LAT</label>
+    <label key="D">LNG</label>
+    <label key="E">GMT S RISE; f: GMT S SET</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-avigation</pac>
+    <id>avigation-12-1</id>
+    <file>avigation-12-1.xml</file>
+    <title>12 Azimuth of Sunrise and Sunset</title>
+    <steps>75</steps>
+    <provenance>UL Solutions: Avigation, PDF 58-61, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">DAY</label>
+    <label key="B">MONTH</label>
+    <label key="C">LAT</label>
+    <label key="D">RISE</label>
+    <label key="E">SET</label>
+  </card>
+</library>

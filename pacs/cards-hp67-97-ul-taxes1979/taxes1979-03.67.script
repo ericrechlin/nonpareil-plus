@@ -1,0 +1,20 @@
+# copied by tools/ul_6797.py from ../97/03 Single Taxpayers Income Averaging, Tax Table A, Schedule X.script
+model: 67
+# (the 97 script without its printer switch and print: lines)
+source: HP-67/97 Users' Library Solutions: 1979 Taxes, pages 14-15 (PDF pages 18-19), example 1 (Schedule G) and example 2 (tax rate, top bracket rate)
+# The printer is set to MAN so the tape holds only the PRTX output.
+# Example 1: base period incomes 8000, 7000, 6000, 5000 (1978-1975), 1979 income 40000.
+# A runs the Schedule G lines (12, 13, ... 25 and 26, printed on the 97, a pause on the
+# 67) and stops after line 28.  The book's lines: 30400.00, 9120.00, 30880.00, 9120.00,
+# 6176.00, 15296.00, 15296.00, 2693.80, 2693.80, 1202.20, 1491.60, 5966.40, 12657.00, 8660.20.
+keys: 8000 STO A               => 8000.00
+keys: 7000 STO B               => 7000.00
+keys: 6000 STO C               => 6000.00
+keys: 5000 STO D               => 5000.00
+keys: 40000 A
+wait: 40
+keys:                          => 8660.20
+# Example 2: 3 exemptions, 1979 taxable income 20000: tax amount, then the top bracket rate.
+keys: 3 B
+keys: 20000 C                  => 3197.50
+keys: E                        => 30.00

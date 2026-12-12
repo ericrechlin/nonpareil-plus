@@ -1,0 +1,21 @@
+# Setup for GM15.ex2.outputs: Golf Example 2 (PDF 109), seed .385246, H1 = 0, H2 = 34.
+key DEG
+fix 0
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+press 31,43/16,-53
+press 31,42/16,-51
+press 31,43/16,-53
+input .385246
+store A
+expect 3.852460000-01
+input 0
+store 7
+press 31,42/16,-51
+expect 0.
+input 34
+store 7
+press 31,42/16,-51
+expect 34.

@@ -1,0 +1,29 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: High-Level Math, page 2 (PDF page 6), sample problems 1-3; FIX 4 from the SET STATUS
+# The book switches the printer to NORM; MAN (switch 1 position 0) is used here so the tape holds
+# only the program's own output (NORM would also print every keyed STO).
+switch: 1 0
+keys: FIX DSP 4
+keys: 1 STO 1 0 STO 2 0 STO 3 0 STO 4 0 STO 5 1 STO 6 0 STO 7 1 CHS STO 8 0.05 CHS STO 9
+keys: A  => -0.9997
+print: 1.0000 ***
+print: -0.0250 T
+print: 0.9997 Z
+print: -0.0250 Y
+print: -0.9997 X
+keys: 13 STO 1 0 STO 2 15 CHS STO 3 3 CHS STO 4 4 STO 5 9 STO 6 5 STO 7 0 STO 8 7 CHS STO 9
+keys: A  => 0.0000
+print: 8.0000 ***
+print: 4.0000 T
+print: 0.0000 Z
+print: -2.0000 Y
+print: 0.0000 X
+# (3): the constant term is zero, so LBL d prints the zero root first (0 ***), then the quadratic's roots:
+# the book's lambda3 = 1, lambda1 = lambda2 = 0 as a set.
+keys: 1 STO 1 0 STO 2 0 STO 3 0 STO 4 0 STO 5 0 STO 6 0 STO 7 0 STO 8 0 STO 9
+keys: A  => 0.0000
+print: 0.0000 ***
+print: 1.0000 T
+print: 0.0000 Z
+print: 0.0000 Y
+print: 0.0000 X

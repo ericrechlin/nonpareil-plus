@@ -1,0 +1,8 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Antennas, page 25 (PDF page 29), sample problem: 5 sensors, spacing 50 ft, wavelength 100 ft, steered to broadside (0 deg); theta i = 0 and 20 deg, then 5, 10, 15 deg
+# The book writes "0 db" for theta i = 0 (the program returns 0 through LBL 0).
+keys: 5 STO A 50 STO B 100 STO C 0 B 0 A
+keys: C                        => 0.00
+keys: 20 A C                   => -15.30
+# D shows each R with -x- (a pause on the 67, printed on the 97): -0.66, -2.77, -6.88; the last stays in the display.
+keys: 5 ENTER 3 ENTER 5 D      => -6.88

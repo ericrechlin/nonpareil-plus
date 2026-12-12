@@ -1,0 +1,24 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Energy Conservation, program 2, pages 9-10 (PDF pages 15-16), examples 1 and 2; user instructions page 11 (PDF page 17)
+# Hand-written for the 67: ENG 3 is h DSP DSP 3 (the 97's ENG DSP 3).
+# SET STATUS is ENG 3 (the loader starts in FIX 2); the book's "x 10^n" values are the ENG 3 display.
+# f e (and E) integrate numerically ("a minute or more"): the scripts wait before going on.
+keys: h DSP DSP 3
+# Example 1: a lamp filament at 2400 K and 2500 K, 0.4 to 0.7 microns (SI units).
+keys: f B                      => 5.669 -12
+keys: 2400 A .4 B .7 f E
+wait: 300
+keys: C ÷ 100 ×                => 2.641 00
+keys: 2500 A .7 f E
+wait: 300
+keys: C ÷ 100 ×                => 3.337 00
+# Example 2: the sun (English units), from the mean of the visible range.
+keys: f A                      => 1.713 -09
+keys: .4 ENTER .7 + 2 ÷        => 550.0 -03
+keys: B                        => 9.484 03
+keys: A .4 B .7 f E
+wait: 300
+keys: C ÷ 100 ×                => 33.70 00
+keys: E
+wait: 300
+keys: C ÷ 100 ×                => 8.433 00

@@ -1,0 +1,10 @@
+# PDF 123-124: from the observed 2 B (163.0810), DSP 6 (163.081010), then 1 C (148.091110,
+# published without a print marker; run here as setup, its paper is not asserted by this plan),
+# then key 1.8 for the observed A.
+expect 163.0810
+press 23,64/-63,-44
+expect 163.081010
+input 1
+key C
+expect 148.091110
+input 1.8

@@ -1,0 +1,302 @@
+{
+  "STD01": {
+    "manual": "97-standard.pdf",
+    "title": "Moving Average",
+    "listing_pdf_pages": [
+      98,
+      99
+    ],
+    "status_pdf_page": 99,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "card_ids": [
+      "STD01-1",
+      "STD01-2"
+    ]
+  },
+  "STD02": {
+    "manual": "97-standard.pdf",
+    "title": "Tabulator",
+    "listing_pdf_pages": [
+      102,
+      103
+    ],
+    "status_pdf_page": 103,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "card_ids": [
+      "STD02-1",
+      "STD02-2"
+    ]
+  },
+  "STD03": {
+    "manual": "97-standard.pdf",
+    "title": "Curve Fitting",
+    "listing_pdf_pages": [
+      106,
+      107
+    ],
+    "status_pdf_page": 107,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "card_ids": [
+      "STD03-1",
+      "STD03-2"
+    ]
+  },
+  "STD04": {
+    "manual": "97-standard.pdf",
+    "title": "Calendar Functions",
+    "listing_pdf_pages": [
+      110,
+      111
+    ],
+    "status_pdf_page": 111,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "card_ids": [
+      "STD04-1",
+      "STD04-2"
+    ]
+  },
+  "STD05": {
+    "manual": "97-standard.pdf",
+    "title": "Annuities and Compound Amounts",
+    "listing_pdf_pages": [
+      114,
+      115
+    ],
+    "status_pdf_page": 115,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "Optional, not a pre-run requirement: p36 'The calculator must be in FIX display mode to solve for i when payments are involved' and 'It is possible to obtain more significant figures by changing the display setting from DSP 2 to DSP 3, DSP 4, DSP 5, etc.'; p41 example: 'For more accuracy in calculation of the interest rate, change the display setting to five places'. Status box itself is FIX 2.",
+    "card_ids": [
+      "STD05-1",
+      "STD05-2"
+    ]
+  },
+  "STD06": {
+    "manual": "97-standard.pdf",
+    "title": "Follow Me",
+    "listing_pdf_pages": [
+      118,
+      119
+    ],
+    "status_pdf_page": 119,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "card_ids": [
+      "STD06-1",
+      "STD06-2"
+    ]
+  },
+  "STD07": {
+    "manual": "97-standard.pdf",
+    "title": "Triangle Solutions",
+    "listing_pdf_pages": [
+      122,
+      123
+    ],
+    "status_pdf_page": 123,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "card_ids": [
+      "STD07-1",
+      "STD07-2"
+    ]
+  },
+  "STD08": {
+    "manual": "97-standard.pdf",
+    "title": "Vector Operations",
+    "listing_pdf_pages": [
+      126,
+      127
+    ],
+    "status_pdf_page": 127,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "card_ids": [
+      "STD08-1",
+      "STD08-2"
+    ]
+  },
+  "STD09": {
+    "manual": "97-standard.pdf",
+    "title": "Polynomial Evaluation",
+    "listing_pdf_pages": [
+      130,
+      131
+    ],
+    "status_pdf_page": 131,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "card_ids": [
+      "STD09-1",
+      "STD09-2"
+    ]
+  },
+  "STD10": {
+    "manual": "97-standard.pdf",
+    "title": "Matrix Operations",
+    "listing_pdf_pages": [
+      134,
+      135
+    ],
+    "status_pdf_page": 135,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "card_ids": [
+      "STD10-1",
+      "STD10-2"
+    ]
+  },
+  "STD11": {
+    "manual": "97-standard.pdf",
+    "title": "Calculus and Roots of f(x)",
+    "listing_pdf_pages": [
+      138,
+      139
+    ],
+    "status_pdf_page": 139,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "p75 (11-04): 'The display is automatically set to fix mode during the root finder portion of the program'; root accuracy follows the calculator display setting. Example 2 (p77) uses radians, but the side-2 function itself executes RAD (listing p139 'RAD TAN'); no user instruction to set RAD before running.",
+    "card_ids": [
+      "STD11-1",
+      "STD11-2"
+    ]
+  },
+  "STD12": {
+    "manual": "97-standard.pdf",
+    "title": "English-SI Conversions",
+    "listing_pdf_pages": [
+      140,
+      141
+    ],
+    "status_pdf_page": 141,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "One SET STATUS box (p141) covers both independent sides (p140 is the side-1 listing with registers only).",
+    "card_ids": [
+      "STD12-1",
+      "STD12-2"
+    ],
+    "card_ids_independent": true
+  },
+  "STD13": {
+    "manual": "97-standard.pdf",
+    "title": "Arithmetic Teacher",
+    "listing_pdf_pages": [
+      144,
+      145
+    ],
+    "status_pdf_page": 145,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "card_ids": [
+      "STD13-1",
+      "STD13-2"
+    ]
+  },
+  "STD14": {
+    "manual": "97-standard.pdf",
+    "title": "Moon Rocket Lander",
+    "listing_pdf_pages": [
+      146,
+      147
+    ],
+    "status_pdf_page": 147,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": null,
+    "card_ids": [
+      "STD14-1"
+    ]
+  },
+  "STD15": {
+    "manual": "97-standard.pdf",
+    "title": "Diagnostic Program (HP-97 Rev C listing)",
+    "listing_pdf_pages": [
+      148,
+      149
+    ],
+    "status_pdf_page": 149,
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": [],
+    "blank": false,
+    "unclear": null,
+    "instruction_note": "HP-97 edition differs from HP-67 edition: HP-97 box is all flags OFF, DEG, FIX 2 (HP-67 Rev D p149 is flags 0,3 ON, RAD, FIX 1). HP-97 instructions p92 ('Simply insert the card and press A') give no separate mode/flag instruction.",
+    "card_ids": [
+      "STD15-1",
+      "STD15-2"
+    ]
+  }
+}

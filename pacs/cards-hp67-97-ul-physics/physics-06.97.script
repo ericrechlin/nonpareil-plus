@@ -1,0 +1,30 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Physics, page 28 (PDF page 32), Solution(s) steps 1-5 (low Earth orbit to geosynchronous); registers per the User Instructions (page 29) steps 2-3
+# Hand-written for each model (display keys and ->H.MS differ: FIX DSP n / SCI DSP n on the 97 are
+# f DSP DSP n / g DSP DSP n on the 67; ->H.MS is f #35 on the 97, g #74 on the 67).
+# SET STATUS: SCI 6 (keyed: SCI DSP 6). User Instructions step 2: 3600 STO 5, 360 STO D, 180 STO B.
+# G*M (step 3: 6.6732E-11 ENTER M ×, STO 4): the solution does not say which M. The footnote's
+# Earth G*M 3.98991E14 divided by the printed G 6.6732E-11 is M = 5.979E24, and keying
+# 6.6732E-11 ENTER 5.979E24 × gives every digit of the solution on both calculators. (Storing the
+# rounded 3.98991E14 itself instead gives 4.228682E7, 3.506708E-3, 4.213904E7, 23.90137 and
+# 23.54049 for the last five values.)
+keys: SCI DSP 6 3600 STO 5 360 STO D 180 STO B
+keys: 6.6732 EEX 11 CHS ENTER 5.979 EEX 24 × STO 4
+# Step 1: R = 7.10E6 at 0 degrees, V = 7.40E3 at 90 degrees.
+keys: 7.10 EEX 6 ENTER 0 f A 7.40 EEX 3 ENTER 90 f B
+# The book writes the angles to one decimal (180.0, 270.0, 90.0): checked in FIX 1 (the
+# program's own SCI 6 shows 1.800000 02, 2.700011 02, 1.800021 02, 9.000538 01), and 6.7462E6 in SCI 4.
+# Step 2: position the satellite at perigee (D: theta', after a pause showing e; A: R at theta').
+keys: FIX DSP 1 D              => 180.0
+keys: SCI DSP 4 A              => 6.7462 06
+# Step 3: accelerate by 2312 m/s along the velocity bearing (RCL 3).
+keys: FIX DSP 1 2312 RCL 3 B   => 270.0
+# Step 4: position the satellite at the new apogee.
+keys: D                        => 180.0
+keys: 180 + SCI DSP 6 A        => 4.228688 07
+# Step 5: circularize: 1455 m/s along the bearing; e, semimajor axis a, period T in hours, as H.MS.
+keys: FIX DSP 1 1455 RCL 3 B   => 90.0
+keys: SCI DSP 6 C              => 3.505809 -03
+keys: E                        => 4.213916 07
+keys: R/S                      => 2.390148 01
+keys: f #35                    => 2.354053 01

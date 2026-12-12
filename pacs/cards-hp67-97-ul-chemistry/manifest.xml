@@ -1,0 +1,286 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-chemistry" name="Users' Library Solutions: Chemistry" />
+  <card kind="hp67-xml">
+    <pac>ul-chemistry</pac>
+    <id>chemistry-01-1</id>
+    <file>chemistry-01-1.xml</file>
+    <title>01 pH of Weak Acid-Base Solutions</title>
+    <steps>111</steps>
+    <provenance>UL Solutions: Chemistry, PDF 5-9, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">pXa↔pXb; f: pX→X</label>
+    <label key="B">→f(x)/f'(x); f: K↑</label>
+    <label key="C">MW↑; f: mg/l→M</label>
+    <label key="D">→pH; f: C→pH</label>
+    <label key="E">Xa↔Xb; f: X→</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-chemistry</pac>
+    <id>chemistry-02-1</id>
+    <file>chemistry-02-1.xml</file>
+    <title>02 Acid-Base Equilibrium (Diprotic) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Chemistry, PDF 10-14, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">K1↑K2→; f: INIT</label>
+    <label key="B">Ca; f: b→</label>
+    <label key="C">C3,1; f: ≐?</label>
+    <label key="D">C3,2; f: pH</label>
+    <label key="E">→[H3O+]; f: →[OH-]</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-chemistry</pac>
+    <id>chemistry-02-2</id>
+    <file>chemistry-02-2.xml</file>
+    <title>02 Acid-Base Equilibrium (Diprotic) (side 2/2)</title>
+    <steps>99</steps>
+    <provenance>UL Solutions: Chemistry, PDF 10-14, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">K1↑K2→; f: INIT</label>
+    <label key="B">Ca; f: b→</label>
+    <label key="C">C3,1; f: ≐?</label>
+    <label key="D">C3,2; f: pH</label>
+    <label key="E">→[H3O+]; f: →[OH-]</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-chemistry</pac>
+    <id>chemistry-03-1</id>
+    <file>chemistry-03-1.xml</file>
+    <title>03 Weak Acid-Base Titration Curve (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Chemistry, PDF 15-21, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">(pHest↑)Vb/a→pH</label>
+    <label key="C">Base ?</label>
+    <label key="D">Va/b↑Ma/b↑Nb/a</label>
+    <label key="E">K1;K2;K3;K4; f: Start</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-chemistry</pac>
+    <id>chemistry-03-2</id>
+    <file>chemistry-03-2.xml</file>
+    <title>03 Weak Acid-Base Titration Curve (side 2/2)</title>
+    <steps>111</steps>
+    <provenance>UL Solutions: Chemistry, PDF 15-21, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">(pHest↑)Vb/a→pH</label>
+    <label key="C">Base ?</label>
+    <label key="D">Va/b↑Ma/b↑Nb/a</label>
+    <label key="E">K1;K2;K3;K4; f: Start</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-chemistry</pac>
+    <id>chemistry-04-1</id>
+    <file>chemistry-04-1.xml</file>
+    <title>04 Equations of State (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Chemistry, PDF 22-27, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">◇P; f: Rd-Kw?</label>
+    <label key="B">◇V; f: Tc</label>
+    <label key="C">◇n; f: Pc</label>
+    <label key="D">◇R</label>
+    <label key="E">◇T</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-chemistry</pac>
+    <id>chemistry-04-2</id>
+    <file>chemistry-04-2.xml</file>
+    <title>04 Equations of State (side 2/2)</title>
+    <steps>101</steps>
+    <provenance>UL Solutions: Chemistry, PDF 22-27, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">◇P; f: Rd-Kw?</label>
+    <label key="B">◇V; f: Tc</label>
+    <label key="C">◇n; f: Pc</label>
+    <label key="D">◇R</label>
+    <label key="E">◇T</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-chemistry</pac>
+    <id>chemistry-05-1</id>
+    <file>chemistry-05-1.xml</file>
+    <title>05 Van der Waals Gas Law (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Chemistry, PDF 28-32, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P; f: Initialize</label>
+    <label key="B">V</label>
+    <label key="C">n</label>
+    <label key="D">T</label>
+    <label key="E">Vc,Pc,Tc; f: 3√-X</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-chemistry</pac>
+    <id>chemistry-05-2</id>
+    <file>chemistry-05-2.xml</file>
+    <title>05 Van der Waals Gas Law (side 2/2)</title>
+    <steps>73</steps>
+    <provenance>UL Solutions: Chemistry, PDF 28-32, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P; f: Initialize</label>
+    <label key="B">V</label>
+    <label key="C">n</label>
+    <label key="D">T</label>
+    <label key="E">Vc,Pc,Tc; f: 3√-X</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-chemistry</pac>
+    <id>chemistry-06-1</id>
+    <file>chemistry-06-1.xml</file>
+    <title>06 Beer's Law and Absorbtivity Calculations</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Chemistry, PDF 33-37, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">b↑; f: INITIALIZE</label>
+    <label key="B">MW↑; f: mg/l→M</label>
+    <label key="C">CORRECT; f: C,%T↑; →a,i,r</label>
+    <label key="D">CORRECT; f: C,A↑;</label>
+    <label key="E">A→%T; f: %T→A</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-chemistry</pac>
+    <id>chemistry-07-1</id>
+    <file>chemistry-07-1.xml</file>
+    <title>07 Activity Coefficients from Potentiometric Data (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Chemistry, PDF 38-42, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">M↑V (+)</label>
+    <label key="B">M↑V (-)</label>
+    <label key="C">Start</label>
+    <label key="D">→S.E.P.</label>
+    <label key="E">M↑V→α</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-chemistry</pac>
+    <id>chemistry-07-2</id>
+    <file>chemistry-07-2.xml</file>
+    <title>07 Activity Coefficients from Potentiometric Data (side 2/2)</title>
+    <steps>26</steps>
+    <provenance>UL Solutions: Chemistry, PDF 38-42, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">M↑V (+)</label>
+    <label key="B">M↑V (-)</label>
+    <label key="C">Start</label>
+    <label key="D">→S.E.P.</label>
+    <label key="E">M↑V→α</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-chemistry</pac>
+    <id>chemistry-08-1</id>
+    <file>chemistry-08-1.xml</file>
+    <title>08 Crystallographic to Cartesian Coordinate Transformations (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Chemistry, PDF 43-47, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">a↑ b↑ c; f: α↑β↑γ</label>
+    <label key="B">a1↑b1↑c1</label>
+    <label key="C">a2↑b2↑c2</label>
+    <label key="D">a3↑b3↑c3; f: 12→D_{12...</label>
+    <label key="E">θ1-2-3</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-chemistry</pac>
+    <id>chemistry-08-2</id>
+    <file>chemistry-08-2.xml</file>
+    <title>08 Crystallographic to Cartesian Coordinate Transformations (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Chemistry, PDF 43-47, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">a↑ b↑ c; f: α↑β↑γ</label>
+    <label key="B">a1↑b1↑c1</label>
+    <label key="C">a2↑b2↑c2</label>
+    <label key="D">a3↑b3↑c3; f: 12→D_{12...</label>
+    <label key="E">θ1-2-3</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-chemistry</pac>
+    <id>chemistry-09-1</id>
+    <file>chemistry-09-1.xml</file>
+    <title>09 Kinetics Using Lineweaver-Burk or Hofstee Plots (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Chemistry, PDF 48-52, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">S↑V (+); f: Compet</label>
+    <label key="B">S↑V (-); f: Lineweaver</label>
+    <label key="C">r2,a,b; f: Hofstee</label>
+    <label key="D">Vmax,Km; f: V→S</label>
+    <label key="E">Ki; f: S→V</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-chemistry</pac>
+    <id>chemistry-09-2</id>
+    <file>chemistry-09-2.xml</file>
+    <title>09 Kinetics Using Lineweaver-Burk or Hofstee Plots (side 2/2)</title>
+    <steps>56</steps>
+    <provenance>UL Solutions: Chemistry, PDF 48-52, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">S↑V (+); f: Compet</label>
+    <label key="B">S↑V (-); f: Lineweaver</label>
+    <label key="C">r2,a,b; f: Hofstee</label>
+    <label key="D">Vmax,Km; f: V→S</label>
+    <label key="E">Ki; f: S→V</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-chemistry</pac>
+    <id>chemistry-10-1</id>
+    <file>chemistry-10-1.xml</file>
+    <title>10 Mixture Viscosities (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Chemistry, PDF 53-57, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">M1↑2↑3↑4</label>
+    <label key="B">M 1↑2↑3↑4</label>
+    <label key="C">X 1↑2↑3↑4</label>
+    <label key="D">→Mmix</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-chemistry</pac>
+    <id>chemistry-10-2</id>
+    <file>chemistry-10-2.xml</file>
+    <title>10 Mixture Viscosities (side 2/2)</title>
+    <steps>85</steps>
+    <provenance>UL Solutions: Chemistry, PDF 53-57, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">M1↑2↑3↑4</label>
+    <label key="B">M 1↑2↑3↑4</label>
+    <label key="C">X 1↑2↑3↑4</label>
+    <label key="D">→Mmix</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-chemistry</pac>
+    <id>chemistry-11-1</id>
+    <file>chemistry-11-1.xml</file>
+    <title>11 Vapor Pressure, Bubble and Dew Point Calculation (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Chemistry, PDF 58-62, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→A,B; f: [T]</label>
+    <label key="B">→BUBBLE; f: [PT]</label>
+    <label key="C">→Pv; f: [ΔΣ]</label>
+    <label key="D">→DEW; f: [ΔT]</label>
+    <label key="E">; f: [N]</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-chemistry</pac>
+    <id>chemistry-11-2</id>
+    <file>chemistry-11-2.xml</file>
+    <title>11 Vapor Pressure, Bubble and Dew Point Calculation (side 2/2)</title>
+    <steps>56</steps>
+    <provenance>UL Solutions: Chemistry, PDF 58-62, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→A,B; f: [T]</label>
+    <label key="B">→BUBBLE; f: [PT]</label>
+    <label key="C">→Pv; f: [ΔΣ]</label>
+    <label key="D">→DEW; f: [ΔT]</label>
+    <label key="E">; f: [N]</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-chemistry</pac>
+    <id>chemistry-12-1</id>
+    <file>chemistry-12-1.xml</file>
+    <title>12 Single-Stage Equilibrium Calculation (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Chemistry, PDF 63-67, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">n; f: PAUSE?</label>
+    <label key="B">zi↑Ki</label>
+    <label key="C">(V/F)o→(V/F); f: (V/F)→f(V/F)</label>
+    <label key="D">→xi,yi</label>
+    <label key="E">→(V/L); f: F→V,L</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-chemistry</pac>
+    <id>chemistry-12-2</id>
+    <file>chemistry-12-2.xml</file>
+    <title>12 Single-Stage Equilibrium Calculation (side 2/2)</title>
+    <steps>48</steps>
+    <provenance>UL Solutions: Chemistry, PDF 63-67, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">n; f: PAUSE?</label>
+    <label key="B">zi↑Ki</label>
+    <label key="C">(V/F)o→(V/F); f: (V/F)→f(V/F)</label>
+    <label key="D">→xi,yi</label>
+    <label key="E">→(V/L); f: F→V,L</label>
+  </card>
+</library>

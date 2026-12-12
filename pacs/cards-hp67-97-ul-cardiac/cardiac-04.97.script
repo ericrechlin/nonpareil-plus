@@ -1,0 +1,18 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Cardiac, page 21 (PDF page 25), sample problem
+# Hand-written for each model (print: lines on the 97 only).
+# Print mode MAN (switch 1 position 0), so the tape holds only the program's PRTX output.
+switch: 1 0
+# CaO2 18, CvO2 15 vol.%, VO2 250 ml/min: CO; BSA 2: CI; HR 60: SV; R/S: SI (negative,
+# to tell it from SV); R/S again shows SV.
+keys: 18 A 15 B
+keys: 250 C                              => 8.33
+print: 8.33 ***
+keys: 2 D                                => 4.17
+print: 4.17 ***
+keys: 60 E                               => 138.84
+print: 138.84 ***
+keys: R/S                                => -69.42
+print: -69.42 ***
+keys: R/S                                => 138.84
+print: 138.84 ***

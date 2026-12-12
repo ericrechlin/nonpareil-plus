@@ -1,0 +1,47 @@
+model: 67
+# Hand-written: the 97 script without the printer (the 67 shows each E value as a pause).
+source: HP-67/97 Users' Library Solutions: Biology, page 38 (PDF page 42), sample problem (seed .456, n = 10, pairs (1,6), (1,8), (6,9))
+keys: .456 f A                => 0.46
+keys: 10 A                    => 10.
+keys: 1 ENTER 6 B             => 1.
+# Pair (1,6): the book lists nine of the ten values (2, 0, 2, 2, 2, 0, 1, 2, 2,); the tenth is not checked (the wait lets that C finish before D).
+keys: C                       => 2.
+keys: C                       => 0.
+keys: C                       => 2.
+keys: C                       => 2.
+keys: C                       => 2.
+keys: C                       => 0.
+keys: C                       => 1.
+keys: C                       => 2.
+keys: C                       => 2.
+keys: C
+wait: 30
+keys: D                       => 0.
+keys: 1 ENTER 8 B             => 1.
+keys: C                       => 1.
+keys: C                       => 2.
+keys: C                       => 1.
+keys: C                       => 2.
+keys: C                       => 2.
+keys: C                       => 2.
+keys: C                       => 2.
+keys: C                       => 2.
+keys: C                       => 1.
+keys: C                       => 2.
+keys: D                       => -2.
+keys: 6 ENTER 9 B             => 6.
+keys: C                       => 1.
+keys: C                       => 0.
+keys: C                       => 1.
+keys: C                       => 1.
+keys: C                       => 1.
+keys: C                       => 1.
+keys: C                       => 1.
+keys: C                       => 0.
+keys: C                       => 0.
+keys: C                       => 0.
+keys: D                       => -6.
+# E: the true gene sequence, each shown by a pause (PRTX); ten pauses take more than 30 s, so the script waits before checking the last value.
+keys: E
+wait: 40
+keys:                         => 9.

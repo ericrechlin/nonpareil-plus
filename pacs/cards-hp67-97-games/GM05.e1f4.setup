@@ -1,0 +1,5 @@
+# Setup for GM05.outputs (PDF 32, Example 1 fourth shot: 196 ENTER 27).
+input 196
+key ENTER
+input 27
+expect 27.

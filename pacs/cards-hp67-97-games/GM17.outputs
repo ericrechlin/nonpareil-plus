@@ -1,0 +1,19 @@
+# Games Pac 17 Bowling Scorekeeper, PDF 122-124: published *** (PRINT on HP-97, PAUSE on HP-67) rows.
+setup GM17.setup
+observe A -0.0001 -0.0001***
+final -0.0001 -0.0001
+setup GM17.game.setup
+observe B 163.0810 163.0810***
+final 163.0810 163.0810
+setup GM17.tenth.setup
+observe A -148.091108 -148.091108***
+final -148.091108 -148.091108
+setup GM17.b10.setup
+observe B 168.100000 168.100000***
+final 168.100000 168.100000
+setup GM17.p2a.setup
+observe A -182.091009 -182.091009***
+final -182.091009 -182.091009
+setup GM17.p2b.setup
+observe A 191.100000 191.100000***
+final 191.100000 191.100000

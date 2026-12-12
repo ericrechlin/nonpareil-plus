@@ -1,0 +1,8 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Photo Dark Room, page 24 (PDF page 28), sample problem (25 s each through red, green, blue; 7 1/2 units too red-yellow, 1/2 stop too light)
+# The Solution(s) box gives the keys but no results ("[A] ->", "[B] ->"), so only what
+# the book states is checked: C stores the test times (User Instructions step 4 shows the
+# blue time). The A and B results are keyed but not checked.
+# "wait: 10" lets the 67 finish showing the stack (PRINT STACK) before the next key.
+# "25 [ENT↑] [ENT↑] [C] which was the red, green, and blue test print exposure times."
+keys: 25 ENTER ENTER C         => 25.00

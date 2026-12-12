@@ -1,0 +1,15 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Marketing/Sales, page 12 (PDF page 16), sample problem (EPS 1966-1975; x is the counter i+1, step 3's note)
+keys: f A                      => 1.00
+keys: .68 A .73 A .75 A .82 A .73 A 1.03 A 1.47 A 1.89 A 1.65 A 2.08 A => 11.00
+# B three times: a, b, r²
+keys: B                        => 0.51
+keys: B                        => 0.14
+keys: B                        => 0.88
+# D twice: annualized trend (%), geometric mean
+keys: D                        => 14.60
+keys: D                        => 1.08
+# E twice: stability about the mean, about the trend line
+keys: E                        => 0.44
+keys: E                        => 0.16
+keys: 11 C                     => 2.29

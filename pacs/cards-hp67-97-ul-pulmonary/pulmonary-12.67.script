@@ -1,0 +1,12 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Pulmonary, page 60 (PDF page 66), sample problem; and the Pulmonary Program Series example, page 12 (PDF page 18)
+# Hand-written for each model: no printer on the 67 (PRTX is a pause), so only the steady display is checked.
+# PIO2 150, PaO2 100, PaCO2 45, RQ .95: A-a difference; E: PAO2.
+keys: 150 A 100 B 45 C
+keys: .95 D                              => 3.10
+keys: E                                  => 103.10
+# Page 12 (series example): PIO2 200; the PaO2 102.19 and PaCO2 43.65 (page 11) and
+# the RQ 0.80 that the series leaves in memory are keyed here.
+keys: 200 A 102.19 B 43.65 C
+keys: .80 D                              => 46.12
+keys: E                                  => 148.31

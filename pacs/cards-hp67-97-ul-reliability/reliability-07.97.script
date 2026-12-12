@@ -1,0 +1,40 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Reliability/QA, pages 26-27 (PDF pages 30-31), sample problem: ten tires, failure times 6 ... 251 (complete keystrokes, page 27)
+# Hand-written for each model: the example starts with f REG (clear registers; f CL REG is f 2 on the HP-97, f EEX on the HP-67).
+# Lambda and theta (D, E) are given on page 26: lambda = .01151 (0.1151 / 10, written to five decimals; the program shows it in DSP 4) and theta = 86.8919.
+keys: RTN
+keys: f 2                      => 0.00
+keys: 251 A                    => 251.00
+keys: 190 R/S                  => 61.00
+keys: R/S                      => 190.00
+keys: 140 R/S                  => 50.00
+keys: R/S                      => 140.00
+keys: 114 R/S                  => 26.00
+keys: R/S                      => 114.00
+keys: 88 R/S                   => 26.00
+keys: R/S                      => 88.00
+keys: 62 R/S                   => 26.00
+keys: R/S                      => 62.00
+keys: 45 R/S                   => 17.00
+keys: R/S                      => 45.00
+keys: 30 R/S                   => 15.00
+keys: R/S                      => 30.00
+keys: 22 R/S                   => 8.00
+keys: R/S                      => 22.00
+keys: 6 R/S                    => 16.00
+keys: R/S                      => 6.00
+keys: 0 R/S                    => 6.00
+keys: R/S                      => 0.00
+keys: B                        => 94.80
+keys: 6 C                      => 0.0167
+keys: 16 R/S                   => 0.0069
+keys: 8 R/S                    => 0.0156
+keys: 15 R/S                   => 0.0095
+keys: 17 R/S                   => 0.0098
+keys: 26 R/S                   => 0.0077
+keys: 26 R/S                   => 0.0096
+keys: 26 R/S                   => 0.0128
+keys: 50 R/S                   => 0.0100
+keys: 61 R/S                   => 0.0164
+keys: D                        => 0.0115
+keys: E                        => 86.8919

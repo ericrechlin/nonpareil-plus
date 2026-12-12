@@ -1,0 +1,56 @@
+# copied by tools/ul_6797.py from ../97/11 Depreciation Schedules.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Real Estate Investment, pages 60-62 (PDF pages 64-66), examples 1 and 2, print mode off (each result stops for R/S)
+# Example 1: SBV 375,000, SAL 30,000, LIFE 40, YR 1. Straight line (page 60).
+keys: 375000 STO A 30000 STO B => 30000.00
+keys: 40 STO C 1 STO D         => 1.00
+keys: f A                      => 1.00
+keys: R/S                      => 8625.00
+keys: R/S                      => 336375.00
+keys: R/S                      => 366375.00
+keys: R/S                      => 8625.00
+keys: 15 STO D f A             => 15.00
+keys: R/S                      => 8625.00
+keys: R/S                      => 215625.00
+keys: R/S                      => 245625.00
+keys: R/S                      => 129375.00
+# SOYD (pages 60-61).
+keys: 1 STO D f B              => 1.00
+keys: R/S                      => 16829.27
+keys: R/S                      => 328170.73
+keys: R/S                      => 358170.73
+keys: R/S                      => 16829.27
+keys: 15 STO D f B             => 15.00
+keys: R/S                      => 10939.02
+keys: R/S                      => 136737.80
+keys: R/S                      => 166737.80
+keys: R/S                      => 208262.20
+# Declining balance, factor 1.5 (page 61).
+keys: 1 STO D 1.5 STO E f C    => 1.00
+keys: R/S                      => 14062.50
+keys: R/S                      => 330937.50
+keys: R/S                      => 360937.50
+keys: R/S                      => 14062.50
+keys: 15 STO D f C             => 15.00
+keys: R/S                      => 8235.18
+keys: R/S                      => 181369.51
+keys: R/S                      => 211369.51
+keys: R/S                      => 163630.49
+# Example 2 (page 62): crossover point, then the last declining balance year,
+# then straight line for the rest (YR 1 is the asset's 19th year).
+# f D runs about 30 s (18 passes of the crossover loop).
+keys: f D
+wait: 60
+keys:                          => 18.00
+keys: R/S                      => 22.00
+keys: R/S                      => 188471.01
+keys: 18 STO D f C             => 18.00
+keys: R/S                      => 7343.03
+keys: R/S                      => 158471.01
+keys: R/S                      => 188471.01
+keys: R/S                      => 186528.99
+keys: 188471.01 STO A 22 STO C => 22.00
+keys: 1 STO D f A              => 1.00
+keys: R/S                      => 7203.23
+keys: R/S                      => 151267.78
+keys: R/S                      => 181267.78

@@ -1,0 +1,18 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Thermal and Transport Sciences, page 53 (PDF page 57), sample problem: the head extracted by a turbine
+# Hand-written for each model (print: lines on the 97 only). The book's tape is in NORM mode; MAN (switch 1 position 0) keeps only the program's PRTX output.
+switch: 1 0
+# The terms: P1/W 0, Z1 400, V1^2/2g 0, Hp 0 (f e takes the 0.00 left in the display), P2/W 0 (A likewise), Z2 10,
+# V2^2/2g = (100/12.48)^2/(2 x 32.2), HL 25. Each input stops the program (flag 0 set, step 091 R/S).
+keys: f A                        => 0.00
+keys: 0 f B                      => 0.00
+keys: 400 f C                    => 400.00
+keys: 0 f D                      => 0.00
+keys: f E                        => 0.00
+keys: A                          => 0.00
+keys: 10 B                       => 10.00
+keys: 100 ENTER 12.48 ÷ x² 32.2 ÷ 2 ÷ C   => 1.00
+keys: 25 E                       => 25.00
+# 0 f CLF 0 clears flag 0 (f CF 0, codes 16 22 00); D then calculates the unknown HT.
+keys: 0 f #22 0 D                => 364.00
+print: 364.00 ***

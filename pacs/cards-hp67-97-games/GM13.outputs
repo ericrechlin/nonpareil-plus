@@ -1,0 +1,55 @@
+# Games Pac I Racetrack example, PDF 88-91: every printed value of moves 2-17.
+# HP-97 PRST prints the stack rows with T/Z/Y/X labels (the manual marks them *** for both
+# PRINT and PAUSE); the ID is PRTX (***). The HP-67 shows the same values as pause displays.
+# The PDF 91 crash also flashes 2.00 (PSE, display only, not printed on the HP-97).
+# HP-67 lists name consecutive equal values once (moves 4, 12, 14, 17): back-to-back equal
+# pause displays form one sampled display run, so the observer cannot count them twice.
+setup GM13.setup
+# PDF 88: move 2: 90 ENTER 9 C
+observe C 3.00,90.00,9.00,4.50,65.00 3.00***,90.00T,9.00Z,4.50Y,65.00X
+setup GM13.m03.setup
+# PDF 88: move 3: 110 ENTER 9 B
+observe B 2.00,110.00,18.00,16.91,53.84 2.00***,110.00T,18.00Z,16.91Y,53.84X
+setup GM13.m04.setup
+# PDF 88: move 4: 100 ENTER 9 C
+observe C 3.00,95.00,17.93,64.22 3.00***,95.00T,17.93Z,17.93Y,64.22X
+setup GM13.m05.setup
+# PDF 89: move 5: 100 ENTER 9 B
+observe B 2.00,106.67,26.91,38.26,46.91 2.00***,106.67T,26.91Z,38.26Y,46.91X
+setup GM13.m06.setup
+# PDF 89: move 6: 100 ENTER 9 C
+observe C 3.00,96.67,26.91,40.23,61.87 3.00***,96.67T,26.91Z,40.23Y,61.87X
+setup GM13.m07.setup
+# PDF 89: move 7: 225 ENTER 5 B
+observe B 2.00,116.84,24.93,62.27,37.42 2.00***,116.84T,24.93Z,62.27Y,37.42X
+setup GM13.m08.setup
+# PDF 89: move 8: 180 ENTER 9 C
+observe C 3.00,114.40,29.35,66.95,54.25 3.00***,114.40T,29.35Z,66.95Y,54.25X
+setup GM13.m09.setup
+# PDF 89: move 9: 250 ENTER 9 B
+observe B 2.00,136.12,19.89,80.28,24.63 2.00***,136.12T,19.89Z,80.28Y,24.63X
+setup GM13.m10.setup
+# PDF 89: move 10: 260 ENTER 9 C
+observe C 3.00,127.46,22.50,89.25,41.34 3.00***,127.46T,22.50Z,89.25Y,41.34X
+setup GM13.m11.setup
+# PDF 89: move 11: 250 ENTER 9 B
+observe B 2.00,162.99,18.21,89.84,8.75 2.00***,162.99T,18.21Z,89.84Y,8.75X
+setup GM13.m12.setup
+# PDF 90: move 12: 270 ENTER 9 C
+observe C 3.00,0.00,102.61,27.65 3.00***,0.00T,0.00Z,102.61Y,27.65X
+setup GM13.m13.setup
+# PDF 90: move 13: 220 ENTER 9 B
+observe B 2.00,-178.92,24.31,92.28,-12.11 2.00***,-178.92T,24.31Z,92.28Y,-12.11X
+setup GM13.m14.setup
+# PDF 90: move 14: 250 ENTER 9 C
+observe C 3.00,0.00,98.38,26.11 3.00***,0.00T,0.00Z,98.38Y,26.11X
+setup GM13.m15.setup
+# PDF 90: move 15: 180 ENTER 9 C
+observe C 3.00,180.00,9.00,98.38,21.61 3.00***,180.00T,9.00Z,98.38Y,21.61X
+setup GM13.m16.setup
+# PDF 90: move 16: 190 ENTER 9 C
+observe C 3.00,-175.00,17.93,97.60,8.18 3.00***,-175.00T,17.93Z,97.60Y,8.18X
+setup GM13.m17.setup
+# PDF 91: move 17: 250 ENTER 9 C
+observe C 3.00,2.00,0.00,91.81,-11.22 3.00***,0.00T,0.00Z,91.81Y,-11.22X
+final -11.22 -11.22

@@ -1,0 +1,51 @@
+# Games Pac I PDF pages 21 and 23-27 (manual 04-02, 04-04..04-08). All inputs are published
+# keystrokes with published seeds; the submarine position and moves come from the program's own
+# pseudo-random generator seeded by the input, so the run is deterministic. No timing involved.
+# Flags 0-2 are cleared explicitly (E also clears flag 0; A/B set/clear flag 1; F2? clears flag 2).
+clearflag 0
+clearflag 1
+clearflag 2
+# Example 1 (PDF 23-25): seed 58, regular game.
+input 58
+key E
+expect 0.
+# First move: 2 ENTER 1 B -> 1. (echo)
+input 2
+key ENTER
+input 1
+key B
+expect 1.
+# Second move: 1 ENTER 2 B -> 0. (no echo)
+input 1
+key ENTER
+input 2
+key B
+expect 0.
+# Third move: 3 ENTER 0 B -> 0. (no echo)
+input 3
+key ENTER
+input 0
+key B
+expect 0.
+# Fourth move: 1 ENTER 0 B -> 1. (echo)
+input 1
+key ENTER
+input 0
+key B
+expect 1.
+# Fifth move (PDF 25): 1 ENTER 0 A -> blinking 0.111 ... 0.111111111, A hit!
+# The four PSE displays are timed; only the display left at RTN is checked here.
+input 1
+key ENTER
+input 0
+key A
+expect 0.111111111
+# Status (PDF 21 step 8: XX.YY = depth charges fired . sonar readings): not published for this
+# example, so not checked.
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 2
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

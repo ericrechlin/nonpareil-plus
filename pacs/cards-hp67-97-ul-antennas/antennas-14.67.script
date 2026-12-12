@@ -1,0 +1,10 @@
+# copied by tools/ul_6797.py from ../97/14 (Television) Antenna Length and Channel Frequency.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Antennas, page 59 (PDF page 63), sample problems (1)-(4)
+keys: 27 A                     => 0.54
+keys: 30 E B                   => 393.44
+keys: 56 A D                   => 725.00
+keys: 37.5 E                   => 7.99
+keys: R/S                      => 4.00
+keys: R/S                      => 2.00
+keys: R/S                      => 1.00

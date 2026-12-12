@@ -1,0 +1,5 @@
+# PDF 106: 2 B -> 0., then 1 (R/S pressed by the plan).
+input 2
+key B
+expect 0.
+input 1

@@ -1,0 +1,11 @@
+# PDF 124 "1 C -> 148.091110": root-accepted manual erratum. The manual prints this strike result
+# without the *** marker, but the C path runs 058..117 GTO5, 132 *LBL5, 142 *LBL6 .. 183 PRTX, 184 RTN
+# (the same path as every other starred C result, e.g. "2 C -> 8.0103***"), so the ROM prints it.
+# The literal (unmarked) assertion is kept as GM17.c10-unmarked.negative.
+setup GM17.setup
+observe A -0.0001 -0.0001***
+setup GM17.game.setup
+observe B 163.0810 163.0810***
+setup GM17.c10.setup
+observe C 148.091110 148.091110***
+final 148.091110 148.091110

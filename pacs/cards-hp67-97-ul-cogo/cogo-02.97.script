@@ -1,0 +1,28 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: COGO-Surveying, page 14 (PDF page 18), solution: bearing-bearing intersection at B (bearing/quadrant inputs from A and B, terminal point C), then at C (azimuth inputs from B and C, terminal point A); the input 180 is from the User Instructions (page 15)
+# SET STATUS: FIX 4 (keyed: FIX DSP 4). The results are also printed (PRTX); the steady display is checked.
+# At each distance stop the program shows 10^-9 (the book writes 1.0000-09): too small for FIX 4, it shows in full, 1.000000000-09.
+# R/S there with no distance makes the zero-distance traverse, which stops (flag 2) with nothing printed; the book gives no display for it.
+# Page 13 rounds the sketch's point C to 1200.6548 / 1845.3508 and BC to 276.0300; the solution's own displays (1200.6554, 1845.3510, 276.0307) are checked.
+keys: FIX DSP 4                => 0.0000
+keys: 1100 ENTER 1200 A        => 180.0000
+keys: 73.5157 ENTER 2 f B      => 1.000000000-09
+keys: R/S
+wait: 3
+keys: 15.4757 ENTER 1 f B      => 1.000000000-09
+keys: R/S
+wait: 3
+keys: 1200.6548 ENTER 1845.3508 C => 935.0526
+keys: E                        => 1770.1971
+keys: E                        => 106.0803
+keys: E                        => 593.5759
+keys: 15.4757 B                => 1.000000000-09
+keys: R/S
+wait: 3
+keys: 98.5154 CHS B            => 1.000000000-09
+keys: R/S
+wait: 3
+keys: 1100 ENTER 1200 C        => 1200.6554
+keys: E                        => 1845.3510
+keys: E                        => 15.4757
+keys: E                        => 276.0307

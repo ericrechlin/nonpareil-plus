@@ -1,0 +1,25 @@
+# Games Pac I PDF 41: Space War card 2 state as left by card 1 (see GM06B.examples for the
+# source of every value; B=36.01 is the ROM-derived, unpublished third Alglog), KH at 5.62.
+# SET STATUS (L06-04): flags 0-3 off, DEG, FIX 2.
+key DEG
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+input 1000
+store 6
+input 3
+store 7
+store 9
+input 65.43
+store A
+input 36.01
+store B
+input 5.03
+store C
+input 15.69
+store D
+input 5.62
+store E
+expect 5.62

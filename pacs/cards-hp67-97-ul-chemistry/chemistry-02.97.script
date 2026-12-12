@@ -1,0 +1,12 @@
+# copied by tools/ul_6797.py from ../67/02 Acid-Base Equilibrium (Diprotic).script
+model: 97
+source: HP-67/97 Users' Library Solutions: Chemistry, page 7 (PDF page 11), sample problem, keystrokes 1-6
+# SET STATUS is SCI 2; f A (INIT) sets SCI 2 itself.
+keys: f A                                  => 0.00 00
+keys: 5.90 EEX CHS 2 ENTER 6.40 EEX CHS 5 A => 5.90 -02
+keys: .01 B                                => 1.00 -02
+keys: .05 C                                => 5.00 -02
+# E: (H3O+)
+keys: E                                    => 5.54 -03
+# f D: pH (PAUSE, then the same value stays)
+keys: f D                                  => 2.26

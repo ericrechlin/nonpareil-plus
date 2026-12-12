@@ -1,0 +1,6 @@
+# Inputs before move 4 of the Racetrack example (GM13.outputs).
+# PDF 88: keys 100 ENTER 9 (the plan then presses the racer key).
+input 100
+key ENTER
+expect 100.00
+input 9

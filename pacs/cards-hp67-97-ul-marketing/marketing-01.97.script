@@ -1,0 +1,25 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Marketing/Sales, page 6 (PDF page 10), sample problem 1-9 (deseasonalization done, alpha .2), non-print mode
+# Intermediate values shown in a PAUSE (B: B_i; C: D^t+1(D); E: B_i) are not
+# checked; the steady display is, and the two values the program prints in
+# non-print mode (MAD on D, sum e_i^2 on E: PRINTx).
+switch: 1 0                    # print mode MAN: only PRINTx prints
+keys: f A                      => 1.00
+keys: 1.15 ENTER .94 ENTER .89 ENTER 1.02 f B => 1.02
+keys: .2 ENTER 4 ENTER 100 A   => 102.00
+# Printed error (kept as printed, fails): the book's D1(D) 106.80 should be 106.68.
+# From page 2's equations with X0(D) = 102 (S0 = 102, T0 = 0) and X1(D) =
+# 100 x SV1 = 115: S1 = .2 x 115 + .8 x 102 = 104.6, T1 = .2 x 2.6 = .52,
+# D1 = 104.6 + (.8/.2) x .52 = 106.68; the book's own next output, D1(S) 92.77,
+# is 106.68 / 1.15 (106.80 / 1.15 would be 92.87). Both calculators show 106.68.
+# Settled: the book prints 106.80; page 2's equations give 106.68, and the book's next output 92.77 = 106.68 / 1.15.
+keys: 100 B                    => 106.68
+keys: R/S                      => 92.77
+keys: C                        => 114.04
+keys: 150 B                    => 119.37
+keys: R/S                      => 126.99
+keys: C                        => 136.22
+keys: D                        => 1.00
+print: 33.80 ***
+keys: E                        => 571.22
+print: 1142.44 ***

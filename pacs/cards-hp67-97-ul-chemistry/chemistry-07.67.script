@@ -1,0 +1,18 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Chemistry, page 35 (PDF page 39), sample problem
+# Hand-written for the 67: no printer; the PRTX steps are -x- pauses there (r^2; M), so each run is let
+# go on before the steady result (S.E.P.; the activity coefficient) is checked.
+# SET STATUS FIX 4 (keyed: DSP 4).
+# The fifth concentration: the data table prints 0.009138, the keystrokes ".0091384"; the keystrokes are
+# keyed, and give the book's r^2 .9334 (0.009138 gives 0.9338; S.E.P. and gamma are the same either way).
+keys: DSP 4                    => 0.0000
+keys: C 1 R/S 2 R/S 0 R/S 1 R/S  => 1.0000
+keys: .003215 ENTER .52053 A .004488 ENTER .50384 A  => 2.0000
+keys: .005619 ENTER .49257 A .007311 ENTER .47948 A  => 4.0000
+keys: .0091384 ENTER .46860 A .011195 ENTER .45861 A  => 6.0000
+keys: D
+wait: 15
+keys:                          => 0.2224
+keys: .007311 ENTER .47948 E
+wait: 20
+keys:                          => 0.9188

@@ -1,0 +1,402 @@
+{
+  "catalog_identity": "standard-hp97-revc",
+  "title": "HP-97 Standard Pac",
+  "revision": "C",
+  "date": "May 1977",
+  "manual_part_number_scan": "00097-90011",
+  "manual_url": "https://literature.hpcalc.org/community/hp97-pac-standard-en.pdf",
+  "manual_sha256": "eb5e8f80c6babe2d10206da355fd20841316157a5f3d1ba02d8cfda0e393bedb",
+  "official_inventory_count": 15,
+  "included_program_count": 15,
+  "included_side_count": 29,
+  "complete_pac": true,
+  "scope": "Complete manual derivatives: all 15 programs. Programs 03, 04, 10 and 13 each have one listing cell that no scan prints legibly; 04, 10 and 13 are settled by the manual's published examples; 03 (step 173, which no published example runs) is settled by the manual's printed formula on a constructed case, status settled-manual-formula, not verified (pacs/standard-identities/normalized/resolved-cells.json). Common programs have reviewed paired operation/operand equality and identical ROM-written payloads; this is not factory-card identity proof.",
+  "cards": [
+    {
+      "program": 1,
+      "side": 1,
+      "file": "STD-01-1.xml",
+      "sha256": "2b5ebb40876ca5c39ead489951d039f62121768a9a926327253d5fd3dc37d55c",
+      "source_pdf_pages": [
+        98,
+        99
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false
+    },
+    {
+      "program": 1,
+      "side": 2,
+      "file": "STD-01-2.xml",
+      "sha256": "8e793839d7be2afc2db0336c8005213781afef9e0a09d6bd50d041fb8de9618d",
+      "source_pdf_pages": [
+        98,
+        99
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false
+    },
+    {
+      "program": 2,
+      "side": 1,
+      "file": "STD-02-1.xml",
+      "sha256": "707599934c188d0b5b9a6719b45531f34d0bfcaabf7242fba3522f487f35270c",
+      "source_pdf_pages": [
+        102,
+        103
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false
+    },
+    {
+      "program": 2,
+      "side": 2,
+      "file": "STD-02-2.xml",
+      "sha256": "a85eb5adb4037272526b74c3020b92f2f00c5a5c63b9ac2fa88d570c58e7c6ce",
+      "source_pdf_pages": [
+        102,
+        103
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false
+    },
+    {
+      "program": 5,
+      "side": 1,
+      "file": "STD-05-1.xml",
+      "sha256": "76f12a6e05c37d503577ba29225854c405dd6a132685c4d6e05b96dbbf19f78e",
+      "source_pdf_pages": [
+        114,
+        115
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false
+    },
+    {
+      "program": 5,
+      "side": 2,
+      "file": "STD-05-2.xml",
+      "sha256": "f1c752d991aa9a719c71eb46c3399a27deef611c9b4fe356f7e69390ae473df2",
+      "source_pdf_pages": [
+        114,
+        115
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false
+    },
+    {
+      "program": 6,
+      "side": 1,
+      "file": "STD-06-1.xml",
+      "sha256": "badffb3df0a953b20d6fa570d0d9f31c7b29cc8e9ec01ae445071535203a03aa",
+      "source_pdf_pages": [
+        118,
+        119
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false
+    },
+    {
+      "program": 6,
+      "side": 2,
+      "file": "STD-06-2.xml",
+      "sha256": "98cb0d7e29be3831391aaacbedfac6884c1f268cd8a12dfb5be9f9714f8df296",
+      "source_pdf_pages": [
+        118,
+        119
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false
+    },
+    {
+      "program": 7,
+      "side": 1,
+      "file": "STD-07-1.xml",
+      "sha256": "4a1f278718386dec8212b6cda36ced8795cf0134923c5866cb93f34bb13c5613",
+      "source_pdf_pages": [
+        122,
+        123
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative"
+    },
+    {
+      "program": 7,
+      "side": 2,
+      "file": "STD-07-2.xml",
+      "sha256": "b34ea792b9991f16358b36e6a9b49c17684771bbd8757b3f95b37134d93e778f",
+      "source_pdf_pages": [
+        122,
+        123
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative"
+    },
+    {
+      "program": 8,
+      "side": 1,
+      "file": "STD-08-1.xml",
+      "sha256": "686cd31218fbecc7962545f4a91e84b404187085ef94b55328a10fcbdfb3f9cb",
+      "source_pdf_pages": [
+        126,
+        127
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false
+    },
+    {
+      "program": 8,
+      "side": 2,
+      "file": "STD-08-2.xml",
+      "sha256": "540f5ca04a741945dc6457f6fd6c60aced87cb65744f6fd8731a0d503f089259",
+      "source_pdf_pages": [
+        126,
+        127
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false
+    },
+    {
+      "program": 9,
+      "side": 1,
+      "file": "STD-09-1.xml",
+      "sha256": "e5683062ba6268b25da070a26bbaae737a062892b5e38368dabc2d291981d2fe",
+      "source_pdf_pages": [
+        130,
+        131
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false
+    },
+    {
+      "program": 9,
+      "side": 2,
+      "file": "STD-09-2.xml",
+      "sha256": "8e09383ee22da28c96816a0f55afeeb6195807151a23416e6986ac4922b47aa3",
+      "source_pdf_pages": [
+        130,
+        131
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false
+    },
+    {
+      "program": 11,
+      "side": 1,
+      "file": "STD-11-1.xml",
+      "sha256": "3e71ca79a623b89f2cc1fafde1a5847f3350da2d6183dbe65a2003c680b9b305",
+      "source_pdf_pages": [
+        138,
+        139
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false
+    },
+    {
+      "program": 11,
+      "side": 2,
+      "file": "STD-11-2.xml",
+      "sha256": "4d87fcb0000191a931e6013aa6eb8c8af33f44a7e3e9a19088205846c2622a19",
+      "source_pdf_pages": [
+        138,
+        139
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false
+    },
+    {
+      "program": 12,
+      "side": 1,
+      "file": "STD-12-1.xml",
+      "sha256": "3643a05c779bba479df5a464b3b2e3e4dde8d0ad75905512aac5653d6fa96be6",
+      "source_pdf_pages": [
+        140,
+        141
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": true
+    },
+    {
+      "program": 12,
+      "side": 2,
+      "file": "STD-12-2.xml",
+      "sha256": "fc87d90c39abcc9d97d049efdf134726431794b3528e1949bf423b85d807b42f",
+      "source_pdf_pages": [
+        140,
+        141
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": true
+    },
+    {
+      "program": 14,
+      "side": 1,
+      "file": "STD-14-1.xml",
+      "sha256": "3fa929bcfb1ce9a5ad26de46edff5a9634f98b561403f90016d0c9c75f3cd49a",
+      "source_pdf_pages": [
+        146,
+        147
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false
+    },
+    {
+      "program": 15,
+      "side": 1,
+      "file": "STD-15-1.xml",
+      "sha256": "d44ce640cb054adc92d12ffc449bbdc8b0e6b55dfd96997281a4655faba11055",
+      "source_pdf_pages": [
+        148,
+        149
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative"
+    },
+    {
+      "program": 15,
+      "side": 2,
+      "file": "STD-15-2.xml",
+      "sha256": "4affd1f962fac12f327c58d60c6397d7b088830e4aa14595ec2183b1d6b0e947",
+      "source_pdf_pages": [
+        148,
+        149
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative"
+    },
+    {
+      "program": 3,
+      "side": 1,
+      "file": "STD-03-1.xml",
+      "sha256": "b1c5fe870579b5a62541c66b236be2fb6af0b1b1eb97ed11c21e65dd9de6d233",
+      "source_pdf_pages": [
+        106,
+        107
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false,
+      "resolved_cells": "pacs/standard-identities/normalized/resolved-cells.json",
+      "status": "settled-manual-formula",
+      "note": "Step 173 is printed illegibly and no published example runs it: settled by the manual's formula (y = a e^(bx) inverted), proved on a constructed case; not verified by a published example. See pacs/standard-identities/normalized/resolved-cells.json."
+    },
+    {
+      "program": 3,
+      "side": 2,
+      "file": "STD-03-2.xml",
+      "sha256": "e19d5db49ceb4bcedd366dd196f41b36e30b0dd3bd3f6813d19e97a0b70d7ff8",
+      "source_pdf_pages": [
+        106,
+        107
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false,
+      "resolved_cells": "pacs/standard-identities/normalized/resolved-cells.json",
+      "status": "settled-manual-formula",
+      "note": "Step 173 is printed illegibly and no published example runs it: settled by the manual's formula (y = a e^(bx) inverted), proved on a constructed case; not verified by a published example. See pacs/standard-identities/normalized/resolved-cells.json."
+    },
+    {
+      "program": 4,
+      "side": 1,
+      "file": "STD-04-1.xml",
+      "sha256": "ff36401f235cf284074a5caebd0e451cf9afd9b8d49741023f61afdef374ac12",
+      "source_pdf_pages": [
+        110,
+        111
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false,
+      "resolved_cells": "pacs/standard-identities/normalized/resolved-cells.json"
+    },
+    {
+      "program": 4,
+      "side": 2,
+      "file": "STD-04-2.xml",
+      "sha256": "988f9464746f5a3ba74b64ee06d05c0a09d8290eb98c3ee5ae2239be12748c0e",
+      "source_pdf_pages": [
+        110,
+        111
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false,
+      "resolved_cells": "pacs/standard-identities/normalized/resolved-cells.json"
+    },
+    {
+      "program": 10,
+      "side": 1,
+      "file": "STD-10-1.xml",
+      "sha256": "4ecb682098ea0744b239c57827b088ece6aff5e151b29df6d384ba60b100a603",
+      "source_pdf_pages": [
+        134,
+        135
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false,
+      "resolved_cells": "pacs/standard-identities/normalized/resolved-cells.json"
+    },
+    {
+      "program": 10,
+      "side": 2,
+      "file": "STD-10-2.xml",
+      "sha256": "98fda92fd8e02846238decf7ace470045d67732763b28fe75f0f831a38a516c8",
+      "source_pdf_pages": [
+        134,
+        135
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false,
+      "resolved_cells": "pacs/standard-identities/normalized/resolved-cells.json"
+    },
+    {
+      "program": 13,
+      "side": 1,
+      "file": "STD-13-1.xml",
+      "sha256": "6e09133c1d4037d0e33f51d536614c66a2cdbab00a1741072fac99a884698ae0",
+      "source_pdf_pages": [
+        144,
+        145
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false,
+      "resolved_cells": "pacs/standard-identities/normalized/resolved-cells.json"
+    },
+    {
+      "program": 13,
+      "side": 2,
+      "file": "STD-13-2.xml",
+      "sha256": "f4648f7540fe93400cf3ec5a6d9e45a87a734979ca790c251bf773fdc72ec6f1",
+      "source_pdf_pages": [
+        144,
+        145
+      ],
+      "authoring_model": 97,
+      "kind": "manual-keyed ROM-written derivative",
+      "independent_program": false,
+      "resolved_cells": "pacs/standard-identities/normalized/resolved-cells.json"
+    }
+  ],
+  "manual_part_number_catalog": "00097-90010"
+}

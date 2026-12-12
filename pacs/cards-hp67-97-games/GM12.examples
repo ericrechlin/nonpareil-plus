@@ -1,0 +1,149 @@
+# Games Pac I, program 12 Wari: the published human-vs-calculator example,
+# PDF pages 75-78 (manual 12-04 .. 12-07), moves 1-25 (every published score).
+# Move 26 onward (PDF 79-80) depends on how long the calculator's endless random search
+# runs before R/S, so it is not used (timing dependent).
+# Manual SET STATUS (L12-02): flag 0 ON (P1 vs. P2), flags 1-3 OFF, DEG, FIX 2.
+# PDF 75: "To reproduce this example, completely clear all registers" (primary and
+# secondary; register E is the random-number seed).
+fix 2
+setflag 0
+clearflag 1
+press 31,43/16,-53
+press 31,42/16,-51
+press 31,43/16,-53
+press 31,42/16,-51
+# PDF 76: C -> starting board printed, score 0.00.
+key C
+wait 40000000
+expect 0.00
+# Move 1 (PDF 76): 2 A (two-player mode, flag 0 still set) -> board, score 0.00.
+input 2
+key A
+wait 40000000
+expect 0.00
+# PDF 76: make the calculator the opponent: CF 0, then f E -> Cal's 1st move 3.00,
+# board, score 0.00.
+clearflag 0
+key e
+wait 40000000
+expect 0.00
+# Move 2 (PDF 76-77): 5 A -> board, Cal's 2nd move 4.00, board, score 0.02.
+input 5
+key A
+wait 40000000
+expect 0.02
+# Moves 3-4 (PDF 77 table): 6 A (Cal 5, score 0-2), 4 A (Cal 6, score 3-4; PDF 77 "3.04 Score").
+input 6
+key A
+wait 40000000
+expect 0.02
+input 4
+key A
+wait 40000000
+expect 3.04
+# Move 5 (PDF 77-78): 1 A -> board, Cal's 5th move 6.00, board, score 8.04.
+input 1
+key A
+wait 40000000
+expect 8.04
+# Moves 6-25 (PDF 78 table): your move A -> score (Your-Cal shown as Your.Cal).
+# Move 6: your 6, Cal's 3, score 10-4
+input 6
+key A
+wait 40000000
+expect 10.04
+# Move 7: your 5, Cal's 2, score 12-4
+input 5
+key A
+wait 40000000
+expect 12.04
+# Move 8: your 6, Cal's 1, score 16-4
+input 6
+key A
+wait 40000000
+expect 16.04
+# Move 9: your 6, Cal's 4, score 18-4
+input 6
+key A
+wait 40000000
+expect 18.04
+# Move 10: your 3, Cal's 5, score 18-4
+input 3
+key A
+wait 40000000
+expect 18.04
+# Move 11: your 6, Cal's 3, score 20-4
+input 6
+key A
+wait 40000000
+expect 20.04
+# Move 12: your 4, Cal's 1, score 20-4
+input 4
+key A
+wait 40000000
+expect 20.04
+# Move 13: your 5, Cal's 2, score 27-4
+input 5
+key A
+wait 40000000
+expect 27.04
+# Move 14: your 1, Cal's 1, score 27-4
+input 1
+key A
+wait 40000000
+expect 27.04
+# Move 15: your 1, Cal's 6, score 27-4
+input 1
+key A
+wait 40000000
+expect 27.04
+# Move 16: your 3, Cal's 5, score 27-4
+input 3
+key A
+wait 40000000
+expect 27.04
+# Move 17: your 6, Cal's 6, score 29-4
+input 6
+key A
+wait 40000000
+expect 29.04
+# Move 18: your 2, Cal's 5, score 29-4
+input 2
+key A
+wait 40000000
+expect 29.04
+# Move 19: your 6, Cal's 2, score 31-4
+input 6
+key A
+wait 40000000
+expect 31.04
+# Move 20: your 1, Cal's 3, score 31-4
+input 1
+key A
+wait 40000000
+expect 31.04
+# Move 21: your 2, Cal's 1, score 31-4
+input 2
+key A
+wait 40000000
+expect 31.04
+# Move 22: your 3, Cal's 4, score 31-4
+input 3
+key A
+wait 40000000
+expect 31.04
+# Move 23: your 1, Cal's 3, score 31-4
+input 1
+key A
+wait 40000000
+expect 31.04
+# Move 24: your 2, Cal's 2, score 31-4
+input 2
+key A
+wait 40000000
+expect 31.04
+# Move 25: your 1, Cal's 1, score 31-4
+input 1
+key A
+wait 40000000
+expect 31.04

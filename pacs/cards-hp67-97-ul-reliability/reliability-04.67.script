@@ -1,0 +1,19 @@
+# copied by tools/ul_6797.py from ../97/04 Lower Limit of Reliability - Binomial Distribution.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Reliability/QA, page 14 (PDF page 18), sample problems A) 20 motors, 1 failure, 90%; B) 50 components, 1, 2, 3 failures, 95%; C) 1 failure in 15, 90%, alpha = .001
+keys: 20 ENTER 1 A
+keys: B                        => 0.82
+keys: 50 ENTER 1 A .95 C
+wait: 60
+keys:                         => 0.91
+keys: 50 ENTER 2 A .95 C
+wait: 60
+keys:                         => 0.88
+keys: 50 ENTER 3 A .95 C
+wait: 60
+keys:                         => 0.85
+# C) "calculated to four decimal places": the book shows 0.7645, so DSP 4 is keyed (the SET STATUS is FIX 2).
+keys: DSP 4
+keys: 15 ENTER 1 A .001 STO 7 B
+wait: 60
+keys:                         => 0.7645

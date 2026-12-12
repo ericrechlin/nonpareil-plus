@@ -1,0 +1,43 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: 1979 Taxes, page 41 (PDF page 45), example 1 (the table: estates and trusts tax, state death tax credit, tentative tax, each with its top bracket rate) and example 2 (765432.1 C)
+# Each row of the book's table: the amount keyed with A (tax of an estate or trust),
+# B (state death tax credit on an adjusted taxable estate) or C (tentative tax on a
+# tentative taxable amount), then E for the top bracket rate (the book's % column).
+# The book prints 11.20 for the 5,000,000 estate's rate (page 41, the table's 11.2%) and
+# 398320.00 for its credit; the 30,000 estate has credit $0 and top rate 0%.
+keys: 1000 A
+keys:                          => 140.00
+keys: E                        => 14.00
+keys: 10000 A
+keys:                          => 2084.50
+keys: E                        => 28.00
+keys: 30000 A
+keys:                          => 10757.00
+keys: E                        => 54.00
+keys: 106100 A
+keys:                          => 58822.00
+keys: E                        => 70.00
+keys: 30000 B
+keys:                          => 0.00
+keys: E                        => 0.00
+keys: 1000000 B
+keys:                          => 36560.00
+keys: E                        => 5.60
+keys: 5000000 B
+keys:                          => 398320.00
+keys: E                        => 11.20
+keys: 10040100 B
+keys:                          => 1082816.00
+keys: E                        => 16.00
+keys: 7654.32 C
+keys:                          => 1377.78
+keys: E                        => 18.00
+keys: 76543.21 C
+keys:                          => 17301.23
+keys: E                        => 26.00
+keys: 765432.1 C
+keys:                          => 254318.52
+keys: E                        => 39.00
+keys: 7654321 C
+keys:                          => 4408824.70
+keys: E                        => 70.00

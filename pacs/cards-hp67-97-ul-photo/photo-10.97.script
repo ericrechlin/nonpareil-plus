@@ -1,0 +1,22 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Photo Dark Room, page 40 (PDF page 44), sample problems 1-2
+# The book writes the results without the display's trailing zeros ("291648 (: 1)" is
+# 291648.00 in DSP 2; "291648" after E is 291648.0000 in DSP 4).
+# 1) 10 n.mi. over a 2.5-inch field, 50 ft resolution, 10.2-inch display, 1190 lines.
+keys: 10 ENTER 2.5 f A         => 291648.00
+keys: 50 A                     => 0.00206
+keys: 10.2 B                   => 4958.02
+keys: 1190 C                   => 0.24
+keys: R/S                      => 4.17
+keys: f D D                    => 29.47
+# Recall quantities.
+keys: E                        => 291648.0000
+keys: R/S                      => 0.0021
+keys: R/S                      => 4958.0160
+keys: R/S                      => 0.2400
+keys: R/S                      => 4.1664
+keys: R/S                      => 29.4672
+keys: R/S                      => 1190.0000
+keys: R/S                      => 10.2000
+# 2) Pixel dimensions for a 20 ft resolution element on a 100,000 : 1 scale.
+keys: 100000 ENTER 20 A        => 0.00240

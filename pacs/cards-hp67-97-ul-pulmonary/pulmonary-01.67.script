@@ -1,0 +1,17 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Pulmonary, page 2 (PDF page 8), sample problem
+# Hand-written for each model: no printer on the 67 (PRTX is a pause), so only the steady display is checked.
+# Height 72 in (keyed negative), age 28; measured VC 5.2: predicted VC and % predicted.
+keys: 72 CHS A 28 f A
+keys: 5.2 B                              => 91.76
+# Predicted FEV1, MEFR, MVV, RV, TLC, FRC.
+keys: f B                                => 4.43
+keys: C                                  => 8.62
+keys: f C                                => 149.31
+keys: D                                  => 2.16
+keys: f D                                => 7.60
+keys: E                                  => 4.28
+# FEF: predicted (printed), 25% VC; t25% .40 shows 75% VC; t75% 1.0: actual FEF and % predicted.
+keys: f E                                => 1.30
+keys: .40 R/S                            => 3.90
+keys: 1.0 R/S                            => 95.50

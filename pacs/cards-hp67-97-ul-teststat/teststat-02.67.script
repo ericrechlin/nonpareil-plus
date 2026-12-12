@@ -1,0 +1,5 @@
+# copied by tools/ul_6797.py from ../97/02 Test Statistics for the Correlation Coefficient.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Test Statistics, page 6 (PDF page 10), example: r = 0.12, n = 31, rho0 = 0
+keys: .12 A 31 B C             => 0.65
+keys: 0 D E                    => 0.64

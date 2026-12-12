@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-energy" name="Users' Library Solutions: Energy Conservation" />
+  <card kind="hp67-xml">
+    <pac>ul-energy</pac>
+    <id>energy-01-1</id>
+    <file>energy-01-1.xml</file>
+    <title>01 Air Cooling System Design</title>
+    <steps>91</steps>
+    <provenance>UL Solutions: Energy Conservation, PDF 7-11, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Ti</label>
+    <label key="B">T2</label>
+    <label key="C">V</label>
+    <label key="D">PIN</label>
+    <label key="E">------</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-energy</pac>
+    <id>energy-02-1</id>
+    <file>energy-02-1.xml</file>
+    <title>02 Black Body Thermal Radiation (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Energy Conservation, PDF 12-19, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">T → λmax; f: Eng</label>
+    <label key="B">λ→ T(λmax); f: SI</label>
+    <label key="C">→Eb (0-∞); f: Exp σ</label>
+    <label key="D">→Eb</label>
+    <label key="E">→Eb(0-λ); f: λ'→Eb(λ-λ')</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-energy</pac>
+    <id>energy-02-2</id>
+    <file>energy-02-2.xml</file>
+    <title>02 Black Body Thermal Radiation (side 2/2)</title>
+    <steps>84</steps>
+    <provenance>UL Solutions: Energy Conservation, PDF 12-19, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">T → λmax; f: Eng</label>
+    <label key="B">λ→ T(λmax); f: SI</label>
+    <label key="C">→Eb (0-∞); f: Exp σ</label>
+    <label key="D">→Eb</label>
+    <label key="E">→Eb(0-λ); f: λ'→Eb(λ-λ')</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-energy</pac>
+    <id>energy-03-1</id>
+    <file>energy-03-1.xml</file>
+    <title>03 Economic Insulation Thickness</title>
+    <steps>80</steps>
+    <provenance>UL Solutions: Energy Conservation, PDF 20-23, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">I in.</label>
+    <label key="B">k↑ Y hr/yr</label>
+    <label key="C">ΔT°F</label>
+    <label key="D">$/106 BTU</label>
+    <label key="E">$/Inch Ins</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-energy</pac>
+    <id>energy-04-1</id>
+    <file>energy-04-1.xml</file>
+    <title>04 Heat Transfer Through Composite Cylinders and Walls</title>
+    <steps>56</steps>
+    <provenance>UL Solutions: Energy Conservation, PDF 24-28, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">RTN=START D↑h</label>
+    <label key="B">D↑k</label>
+    <label key="C">→U</label>
+    <label key="D">h</label>
+    <label key="E">x↑k</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-energy</pac>
+    <id>energy-05-1</id>
+    <file>energy-05-1.xml</file>
+    <title>05 Steady State Conductive Heat Transfer, Heat Load and Logarithmic Mean Tem...</title>
+    <steps>86</steps>
+    <provenance>UL Solutions: Energy Conservation, PDF 29-32, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Q</label>
+    <label key="B">U or W</label>
+    <label key="C">Δ or Cp</label>
+    <label key="D">Δtm or Δt</label>
+    <label key="E">Δtm or Δt</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-energy</pac>
+    <id>energy-06-1</id>
+    <file>energy-06-1.xml</file>
+    <title>06 Sun Altitude, Azimuth, Solar Pond Absorption</title>
+    <steps>83</steps>
+    <provenance>UL Solutions: Energy Conservation, PDF 33-36, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">LAT</label>
+    <label key="B">DAYS</label>
+    <label key="C">HRS</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-energy</pac>
+    <id>energy-07-1</id>
+    <file>energy-07-1.xml</file>
+    <title>07 Total Daily Amount of Solar Radiation</title>
+    <steps>74</steps>
+    <provenance>UL Solutions: Energy Conservation, PDF 37-40, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">LAT</label>
+    <label key="B">DEC</label>
+    <label key="C">∫0θ sin Hdθ</label>
+    <label key="D">R-7</label>
+    <label key="E">0 → R7</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-energy</pac>
+    <id>energy-08-1</id>
+    <file>energy-08-1.xml</file>
+    <title>08 Temperature or Concentration Profile for a Semi-Infinite Solid</title>
+    <steps>73</steps>
+    <provenance>UL Solutions: Energy Conservation, PDF 41-45, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">k↑ρ↑Cp (D↑1↑1)</label>
+    <label key="B">Ts↑To (cs↑co)</label>
+    <label key="C">t</label>
+    <label key="D">x→T(C)</label>
+    <label key="E">a→erf(a)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-energy</pac>
+    <id>energy-09-1</id>
+    <file>energy-09-1.xml</file>
+    <title>09 Transient Temperature Distribution in a Semi-Infinite Solid with Convecti...</title>
+    <steps>79</steps>
+    <provenance>UL Solutions: Energy Conservation, PDF 46-49, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">T(x,θ) A</label>
+    <label key="B">B</label>
+    <label key="C">C</label>
+    <label key="D">D</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-energy</pac>
+    <id>energy-10a-1</id>
+    <file>energy-10a-1.xml</file>
+    <title>10a Conservation of Energy (card 1)</title>
+    <steps>85</steps>
+    <provenance>UL Solutions: Energy Conservation, PDF 50-56, program 10a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">ρ(START)/(lb/ft3)</label>
+    <label key="B">▼ v/(ft/sec)</label>
+    <label key="C">▼ z/(ft)</label>
+    <label key="D">▼ P/(psi)</label>
+    <label key="E">▼ E/(Btu)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-energy</pac>
+    <id>energy-10b-1</id>
+    <file>energy-10b-1.xml</file>
+    <title>10b Conservation of Energy (card 2)</title>
+    <steps>60</steps>
+    <provenance>UL Solutions: Energy Conservation, PDF 50-55, program 10b; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">ρ(START)/(kg/m3)</label>
+    <label key="B">▼ v/(m/s)</label>
+    <label key="C">▼ z/(m)</label>
+    <label key="D">▼ P/(N/m2)</label>
+    <label key="E">▼ E/(J/kg)</label>
+  </card>
+</library>

@@ -1,0 +1,5 @@
+# PDF 112: D.C.: 9 C -> 0.; 1 (optional 97-only ID print omitted)
+input 9
+key C
+expect 0.
+input 1

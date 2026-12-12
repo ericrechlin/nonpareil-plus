@@ -1,0 +1,16 @@
+# copied by tools/ul_6797.py from ../67/06 Celestial Position.script
+model: 97
+source: HP-67/97 Users' Library Solutions: Space Science, program 6, page 29 (PDF page 35), sample problem: Venus at 1800 PST 15 Jan 1977 (0200 GMT 16 Jan); user instructions page 30 (PDF page 36)
+# The book writes 1977 and 16 (the display shows the trailing point: 1977. and 16.).
+# Observer at 32d42' N, 117d05' W; Venus at declination -7d20'55.33", right ascension 22h56m47.42s.
+keys: 32.42 ENTER 117.05 f A              => 1977.
+keys: 1 ENTER 16 f B                      => 16.
+# The book prints "7." for the display after A; the calculator shows -7. (the declination, entered negative); kept as printed.
+# Settled: the book prints 7.; the declination is keyed negative; the book drops its sign.
+keys: 7.205533 CHS ENTER 22.564742 A      => -7.
+keys: 2 B                                 => 1.53157
+keys: C                                   => 234.5
+keys: D                                   => 32.0
+keys: f C                                 => 12.453
+keys: f D                                 => -10.437
+keys: E                                   => 2.03174

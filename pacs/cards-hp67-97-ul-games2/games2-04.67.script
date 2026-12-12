@@ -1,0 +1,12 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Games of Chance, pages 18-19 (PDF pages 22-23), sample problems 1 and 2 (played on; the total won carries over)
+# Hand-written for the 67 (no printer). The rolls and the total are shown by PRTX (printed on the 97 in MAN mode, a pause
+# on the 67); the amount won this round by PSE; the steady display is the total won.
+keys: .3682715 C               => 0.37
+keys: 10 A
+wait: 120
+keys:                          => 10.00
+keys: .248250 C                => 0.25
+keys: 10 A
+wait: 120
+keys:                          => -30.00

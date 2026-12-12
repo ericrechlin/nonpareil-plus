@@ -1,0 +1,15 @@
+# copied by tools/ul_6797.py from ../97/10 Interest at Maturity - Discounted Securities.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Portfolio Management/Bonds and Notes, page 59 (PDF page 63), examples 1-4
+# Example 1: DIM 220, DSM 117, basis 360, CR 5%, price 99.531250: the yield.
+keys: 220 ENTER 117 A 360 B 5 C
+keys: 99.531250 E D                     => 6.38
+# Example 2: the price for a yield of 7%.
+keys: 7 D E                             => 99.33
+# Example 3: discounted security, DSM 81, discount rate 5.60: price and yield.
+keys: 81 f A 5.6 f B
+keys: f E                               => 98.74
+keys: f D                               => 5.67
+# Example 4: DSM 307, price 96.27: the yield.
+keys: 307 f A 96.27 f E
+keys: f D                               => 4.54

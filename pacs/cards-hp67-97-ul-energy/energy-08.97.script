@@ -1,0 +1,11 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Energy Conservation, program 8, page 37 (PDF page 43), examples 1 and 2; user instructions page 38 (PDF page 44)
+# Example 1: carbon in steel, C0 = 0.10 %, Cs = 1.20 %, D = 1.6 x 10^-11 m^2/s, t = 54000 s, x = 1 mm.
+keys: 1.6 EEX CHS 11 ENTER 1 ENTER 1 A 1.2 ENTER .1 B 54000 C EEX CHS 3 D   => 0.59
+# Example 2: furnace wall, k = 0.67, rho = 150, c = 0.2, Ts = 2000, T0 = 55, x = 1.5 ft; guesses for t (hours).
+keys: .67 ENTER 150 ENTER .2 A 2000 ENTER 55 B 5 C 1.5 D   => 57.92
+keys: 4.0 C RCL 8 D            => 55.75
+keys: 4.2 C RCL 8 D            => 56.04
+keys: 4.18 C RCL 8 D           => 56.01
+# RCL 7 f ->H.MS (f #35 on the 97): the book's "approximately 4 hr. 10 min." (4.1048 in FIX 2).
+keys: RCL 7 f #35              => 4.10

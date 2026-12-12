@@ -1,0 +1,38 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Geometry, page 38 (PDF page 42), the example: theta1 = 0, H1 = 10, N1 = 3; theta2 = 90, H2 = 20, N2 = 2; X1 = Y1 = 10
+# Hand-written for each model: no printer on the 67 (PRTX is f -x-, a pause), so the auto
+# mode run is only waited out and stopped.
+# SET STATUS FIX 4: A-E set DSP 4 themselves.
+# Manual mode (page 39 step 7): E shows i, then R/S shows x_i, y_i, the next i ... as in the page 38 table.
+keys: 0 ENTER 10 A                               => 1.0000
+keys: 90 ENTER 20 B                              => 2.0000
+keys: 3 ENTER 2 C                                => 3.0000
+keys: 10 ENTER 10 D                              => 4.0000
+keys: E                                          => 1.0000
+keys: R/S                                        => 10.0000
+keys: R/S                                        => 10.0000
+keys: R/S                                        => 2.0000
+keys: R/S                                        => 20.0000
+keys: R/S                                        => 10.0000
+keys: R/S                                        => 3.0000
+keys: R/S                                        => 30.0000
+keys: R/S                                        => 10.0000
+keys: R/S                                        => 4.0000
+keys: R/S                                        => 30.0000
+keys: R/S                                        => 30.0000
+keys: R/S                                        => 5.0000
+keys: R/S                                        => 20.0000
+keys: R/S                                        => 30.0000
+keys: R/S                                        => 6.0000
+keys: R/S                                        => 10.0000
+keys: R/S                                        => 30.0000
+# Done: the display flashes zeros (DSP 9, a PSE loop) until R/S stops it.
+keys: R/S
+wait: 3
+stop: R/S
+# Auto mode, the book's keystrokes (page 38): ... D f a E pauses on i, x_i, y_i for the six points (printed on the 97).
+keys: 0 ENTER 10 A                               => 1.0000
+keys: 90 ENTER 20 B                              => 2.0000
+keys: 3 ENTER 2 C                                => 3.0000
+keys: 10 ENTER 10 D                              => 4.0000
+keys: f A                                        => 1.0000

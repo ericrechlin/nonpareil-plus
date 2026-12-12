@@ -1,0 +1,28 @@
+# copied by tools/ul_6797.py from ../97/07 Equations of Particle Motion.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Physics, page 33 (PDF page 37), Sample Problem(s): "test each eqtn." (the 97 tape), all 16 cases in order
+# The tape's GSBA ... GSBE, GSBd and GSBe are A ... E, f d and f e (the 97 prints a key's label
+# as GSB in NORM mode); each store shows 0.00. f e (reset) starts each case.
+# Solve for y (variable 1): formulas 1, 2 and 3.
+keys: f E                      => 0.00
+keys: 256 D 17 C 8.60 B 1 f D  => 1173.90
+keys: f E 159 D 4.80 B -9.80 E 1 f D  => 650.30
+keys: f E 12 C 19 D -9.80 E 1 f D     => 11.07
+# Solve for time (variable 2): formulas 4, 5 and 6. For formula 6 the program pauses on the
+# root 5.31 (the book's "Quad roots pause") and stops on the other, 0.14.
+keys: f E 29 D 0 C -32.30 E 2 f D     => 0.90
+keys: f E 47 A 28 D 7 C 2 f D         => 2.69
+keys: f E 88 D -32.30 E 12 A 2 f D    => 0.14
+# Solve for Vf (variable 3): formulas 7, 8 and 9.
+keys: f E 15 D -9.80 E 2.50 B 3 f D   => -9.50
+keys: f E 7 A 1.80 B 12 D 3 f D       => -4.22
+keys: f E -9.80 E 5 A 23 D 3 f D      => 20.76
+# Solve for Vyo (variable 4): formulas 10, 11, 12 and 13.
+keys: f E 19 C -9.80 E .38 B 4 f D    => 22.72
+keys: f E 14.80 A 2.71 B 0 C 4 f D    => 10.92
+keys: f E 118 A 4.965 B -32.30 E 4 f D  => 103.95
+keys: f E 33 C -32.30 E 15.70 A 4 f D   => 45.86
+# Solve for a (variable 5): formulas 14, 15 and 16.
+keys: f E 24.70 C 44.30 D 2 B 5 f D   => -9.80
+keys: f E 3 A 18 D 2.50 B 5 f D       => -13.44
+keys: f E 17 C 39 D 9 A 5 f D         => -68.44

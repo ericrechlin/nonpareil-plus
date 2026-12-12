@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art-anchors version="1" card-file="GM-06A-2.xml" image-sha256="a2edd7e12a6ffbc683e776fe158ab2e7347ab0113db1c8b8a2ac88c333b4ed3c" card-sha256="abd331a32818b2065a44eca8c7b192395644482eeb70e312a2c1c59b183b2460" printed-id="GA1-06A1">
+  <region key="A" row="normal" x="72" y="102" w="122" h="22" anchor-x2="266">
+    <ink x="74" y="104" w="118" h="18" />
+  </region>
+  <region key="B" row="normal" blank="true" />
+  <region key="C" row="normal" x="335" y="104" w="145" h="22" anchor-x2="815">
+    <ink x="337" y="106" w="141" h="18" />
+  </region>
+  <region key="D" row="normal" blank="true" />
+  <region key="E" row="normal" x="635" y="104" w="139" h="23" anchor-x2="1409">
+    <ink x="637" y="106" w="135" h="19" />
+  </region>
+  <region key="A" row="shifted" x="73" y="68" w="85" h="23" anchor-x2="231">
+    <ink x="75" y="70" w="81" h="19" />
+  </region>
+  <region key="B" row="shifted" blank="true" />
+  <region key="C" row="shifted" blank="true" />
+  <region key="D" row="shifted" blank="true" />
+  <region key="E" row="shifted" blank="true" />
+</card-art-anchors>

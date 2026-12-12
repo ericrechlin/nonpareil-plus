@@ -1,0 +1,28 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: COGO-Surveying, page 34 (PDF page 38), sample problem: inverse B to PT, curve of radius -186 (TAN, ARC, DELTA), zero-deflection traverse to C, inverses to A and B, area
+# SET STATUS: RAD (keyed: f RAD, f CHS on the 97) and FIX 4 (keyed: FIX DSP 4). The results are also printed (PRTX); the steady display is checked.
+# The book writes 1100 for N at A; the display is FIX 4 (1100.0000).
+# At the distance stop the program shows 10^-9 (the User Instructions write 1.0000-09): too small for FIX 4, it shows in full, 1.000000000-09.
+keys: f CHS FIX DSP 4          => 0.0000
+keys: 987.0428 ENTER 1590.4753 A => 180.0000
+keys: 1115.0754 ENTER 1821.1357 C => 1115.0754
+keys: E                        => 1821.1357
+keys: E                        => 60.5800
+keys: E                        => 263.8116
+keys: 186 CHS R/S              => 187.0907
+keys: E                        => 293.2557
+keys: E                        => -90.2006
+keys: 0 D                      => 1.000000000-09
+keys: 88.9393 R/S              => 1200.6547
+keys: E                        => 1845.3509
+keys: E                        => 15.4757
+keys: E                        => 88.9393
+keys: 1100 ENTER 1200 C        => 1100.0000
+keys: E                        => 1200.0000
+keys: E                        => -98.5154
+keys: E                        => 653.1532
+keys: 987.0428 ENTER 1590.4753 C => 987.0428
+keys: E                        => 1590.4753
+keys: E                        => 106.0803
+keys: E                        => 406.4853
+keys: f E                      => 74394.9005

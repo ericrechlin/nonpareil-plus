@@ -1,0 +1,26 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Small Business, page 12 (PDF page 16), Example 1: three bills, subtotals, grand total and the percent of each line
+# Print/pause mode is off
+# (flag 0 clear: the program stops with R/S for the percents, as the book's key list does).
+keys: A                                => 0.00
+keys: 2 B 25 C 2.75 D E                => 67.38
+keys: 60 C 1.50 D E                    => 88.20
+keys: 71 C E                           => 104.37
+keys: f A                              => 259.95
+keys: 12 C 10.50 D E                   => 123.48
+keys: 17 C 37.20 D E                   => 619.75
+keys: f A                              => 743.23
+keys: 3 B 155 C .28 D E                => 42.10
+keys: 38 C .92 D E                     => 33.91
+keys: 217 C .56 D E                    => 117.87
+keys: f A                              => 193.88
+keys: f B                              => 1197.06
+keys: f C                              => 5.63
+keys: R/S                              => 7.37
+keys: R/S                              => 8.72
+keys: R/S                              => 10.32
+keys: R/S                              => 51.77
+keys: R/S                              => 3.52
+keys: R/S                              => 2.83
+keys: R/S                              => 9.85
+keys: R/S                              => 100.00

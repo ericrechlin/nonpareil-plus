@@ -1,0 +1,31 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Home Construction Estimating, program 9, page 37 (PDF page 41), sample problem: roof 2075, exterior walls 1093 and subfloor 1120 sq. ft. of 32 sq. ft. plywood, labor rate $13.21
+# The book continues the series after the Drywall and Insulation Estimate ("the total cost from these programs is
+# $8,378"): R1-R3 hold that program's totals, 15475 BF/SF, $3484 material, $4894 labor (program 8, page 33), stored here.
+switch: 1 0
+keys: 15475 STO 1 3484 STO 2 4894 STO 3
+keys: 13.21 f B                => 13.21
+# roof
+keys: 2075 ENTER 32 A          => 2080.00
+keys: 320 B                    => 666.00
+keys: 14 C                     => 29.00
+keys: D                        => 383.00
+keys: E                        => 1049.00
+# walls
+keys: 1093 ENTER 32 A          => 1120.00
+keys: 200 B                    => 224.00
+keys: 13 C                     => 14.50
+keys: D                        => 192.00
+keys: E                        => 416.00
+# floor
+keys: 1120 ENTER 32 A          => 1120.00
+keys: 265 B                    => 297.00
+keys: 12 C                     => 13.50
+keys: D                        => 178.00
+keys: E                        => 475.00
+# grand totals: 19795 BF/SF, 4671 material, 5647 labor, 10318 total
+keys: f A                      => 10318.00
+print: 19795.00 T
+print: 4671.00 Z
+print: 5647.00 Y
+print: 10318.00 X

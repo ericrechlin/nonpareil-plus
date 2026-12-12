@@ -1,0 +1,35 @@
+# Games Pac I PDF pages 25-27 (manual 04-06..04-08), Example 2: seed 60, difficult game (C).
+# Published keystrokes and seed; the submarine moves after sonar echoes and depth-charge misses
+# using the program's own seeded pseudo-random generator, so the run is deterministic.
+clearflag 0
+clearflag 1
+clearflag 2
+input 60
+key E
+expect 0.
+key C
+expect 1.
+# First move: 7 ENTER 4 B -> 1. (echo)
+input 7
+key ENTER
+input 4
+key B
+expect 1.
+# Second move (PDF 26): 8 ENTER 4 B -> 0. (no echo)
+input 8
+key ENTER
+input 4
+key B
+expect 0.
+# Third move: 7 ENTER 5 B -> 1. (echo)
+input 7
+key ENTER
+input 5
+key B
+expect 1.
+# Fourth move (PDF 27): 7.5 ENTER 4.5 A -> 0.111 ... 0.111111111, A hit!
+input 7.5
+key ENTER
+input 4.5
+key A
+expect 0.111111111

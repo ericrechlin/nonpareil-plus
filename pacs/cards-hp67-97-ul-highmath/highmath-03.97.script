@@ -1,0 +1,19 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: High-Level Math, page 12 (PDF page 16), sample problem: P*Q
+# MAN (switch 1 position 0): the book gives no printer mode; MAN keeps the tape to the program's PRTX output.
+switch: 1 0
+keys: 3 A                                      => 0.00
+keys: 2 R/S 7 R/S 4 R/S 1 R/S 6 R/S 3 R/S      => 3.00
+keys: 2 B                                      => 0.00
+keys: 9 R/S 4 R/S 1 R/S 4 R/S 2 R/S 5 R/S      => 5.00
+keys: C                                        => 0.00
+keys: f A                                      => 0.00
+print: 33.00 ***
+print: 56.00 ***
+print: 0.00 ***
+print: 21.00 ***
+print: 43.00 ***
+print: 0.00 ***
+print: 0.00 ***
+print: 0.00 ***
+print: 0.00 ***

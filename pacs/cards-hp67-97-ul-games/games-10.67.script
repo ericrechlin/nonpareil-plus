@@ -1,0 +1,19 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Games, page 56 (PDF page 60), sample problem: a round of Chicago (four deals) with running totals
+# SET STATUS: FIX 0 (keyed: f DSP DSP 0; hand-written for each model).
+keys: f DSP DSP 0              => 0.
+# Hand 1 (no one vulnerable): you bid 2 hearts doubled and make 3.
+keys: 2 B D 3 f B              => 570.
+keys: f A                      => 570.
+# Hand 2 (they are vulnerable): they bid 6 diamonds and make 6.
+keys: 6 C E 6 f B              => 1370.
+keys: f E                      => 1370.
+# Hand 3 (you are vulnerable): you bid 3 notrump and go down 2.
+keys: 3 A E 2 f D              => 200.
+keys: f E                      => 1570.
+# Hand 4 (both vulnerable): they bid 5 clubs, doubled and redoubled, down 2.
+keys: 5 C D D E 2 f D          => 1000.
+keys: f A                      => 1570.
+# Their total: a tie. f c clears the scores.
+keys: 0 f E                    => 1570.
+keys: f C                      => 0.

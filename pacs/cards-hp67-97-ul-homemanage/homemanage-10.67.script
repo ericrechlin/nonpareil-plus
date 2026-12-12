@@ -1,0 +1,115 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Home Management, pages 58-59 (PDF pages 62-63), sample problems (1) investment portfolio and (2) cash flow
+# SET STATUS FIX 4. The book writes each result with its hidden digits in parentheses
+# (1.0425(965)): FIX 4 rounds it (1.0426), so each is checked in DSP 7 (1.0425965) and the
+# display set back to DSP 4. Each pass keys the same data in again; the scripts wait
+# after each entry and after D for the short calculation (and pass 3's pause) to end.
+keys: DSP 4                                    => 0.0000
+# "Press E until 1.0000 is displayed": from power-on (flags clear) E shows 2, 3, then 1.
+keys: E                                        => 2.0000
+keys: E                                        => 3.0000
+keys: E                                        => 1.0000
+# (1) Pass 1: the evaluation date 4.1976 and value 7000; lump sums, series; D: 1 + i/100.
+keys: 4.1976 ENTER 7000 A
+wait: 2
+keys: 3.1967 ENTER 2600 B
+wait: 2
+keys: 5.1970 ENTER 3600 B
+wait: 2
+keys: 2.1974 ENTER 12 ENTER 1 ENTER 100 C
+wait: 2
+keys: 4.1973 ENTER 2000 CHS B
+wait: 2
+keys: 11.1968 ENTER 5 ENTER 3 ENTER 60 CHS C
+wait: 2
+keys: D
+wait: 3
+keys: DSP 7                                    => 1.0425965
+keys: DSP 4
+keys: E                                        => 2.0000
+keys: 4.1976 ENTER 7000 A
+wait: 2
+keys: 3.1967 ENTER 2600 B
+wait: 2
+keys: 5.1970 ENTER 3600 B
+wait: 2
+keys: 2.1974 ENTER 12 ENTER 1 ENTER 100 C
+wait: 2
+keys: 4.1973 ENTER 2000 CHS B
+wait: 2
+keys: 11.1968 ENTER 5 ENTER 3 ENTER 60 CHS C
+wait: 2
+keys: D
+wait: 3
+keys: DSP 7                                    => 1.0420671
+keys: DSP 4
+keys: E                                        => 3.0000
+keys: 4.1976 ENTER 7000 A
+wait: 2
+keys: 3.1967 ENTER 2600 B
+wait: 2
+keys: 5.1970 ENTER 3600 B
+wait: 2
+keys: 2.1974 ENTER 12 ENTER 1 ENTER 100 C
+wait: 2
+keys: 4.1973 ENTER 2000 CHS B
+wait: 2
+keys: 11.1968 ENTER 5 ENTER 3 ENTER 60 CHS C
+wait: 2
+# D pauses with 1 + i2/100 (1.0420(730); printed on the 97), then shows the rate in percent.
+keys: D
+wait: 3
+keys: DSP 7                                    => 4.2072893
+keys: DSP 4
+# (2) Cash flow: years 0-8 (dates 0.000Y); the revenue of 9 a year received continuously in
+# years 7-8 is keyed as 200 series payments of .09, .12 months apart, from year 6.
+keys: E                                        => 1.0000
+keys: 0.0000 ENTER 5 A
+wait: 2
+keys: 0.0001 ENTER 3 B
+wait: 2
+keys: 0.0002 ENTER 5 ENTER 12 ENTER 4 C
+wait: 2
+keys: 0.0006 ENTER 200 ENTER .12 ENTER .09 C
+wait: 2
+keys: 0.0005 ENTER 7 CHS B
+wait: 2
+keys: 0.0002 ENTER 3 ENTER 12 ENTER 8 CHS C
+wait: 2
+keys: D
+wait: 3
+keys: DSP 7                                    => 1.0631700
+keys: DSP 4
+keys: E                                        => 2.0000
+keys: 0.0000 ENTER 5 A
+wait: 2
+keys: 0.0001 ENTER 3 B
+wait: 2
+keys: 0.0002 ENTER 5 ENTER 12 ENTER 4 C
+wait: 2
+keys: 0.0006 ENTER 200 ENTER .12 ENTER .09 C
+wait: 2
+keys: 0.0005 ENTER 7 CHS B
+wait: 2
+keys: 0.0002 ENTER 3 ENTER 12 ENTER 8 CHS C
+wait: 2
+keys: D
+wait: 3
+keys: DSP 7                                    => 1.0652102
+keys: DSP 4
+keys: E                                        => 3.0000
+keys: 0.0000 ENTER 5 A
+wait: 2
+keys: 0.0001 ENTER 3 B
+wait: 2
+keys: 0.0002 ENTER 5 ENTER 12 ENTER 4 C
+wait: 2
+keys: 0.0006 ENTER 200 ENTER .12 ENTER .09 C
+wait: 2
+keys: 0.0005 ENTER 7 CHS B
+wait: 2
+keys: 0.0002 ENTER 3 ENTER 12 ENTER 8 CHS C
+wait: 2
+keys: D
+wait: 3
+keys: DSP 7                                    => 6.5280152

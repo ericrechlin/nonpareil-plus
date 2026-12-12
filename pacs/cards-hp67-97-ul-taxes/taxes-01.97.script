@@ -1,0 +1,22 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Taxes, page 3 (PDF page 9), sample problem (joint return, 1977); tax table data card 2, married-joint, from page 5 (PDF page 11)
+# The harness has no data cards. 2 A asks for tax table card 2 (2.00 flashes in the
+# MERGE/PAUSE loop); the program is stopped there, the card's registers are keyed in as
+# the card would load them (R0-R9, then S0-S3 through P⇄S), and 2 R/S goes on: keying
+# the digit sets flag 3 as a card read does, and the loop finds INT(R0) = 2, the card
+# asked for. Every amount of the example (OTI 90,300 and up) is on card 2, so E asks for no
+# other card. The book works OTI out by hand (100,000 - 2 x 750 - 3,200 - 10,000/2 = 90,300) and
+# shows the three taxes left in the stack by E (3.00, regular, alternative, averaged).
+keys: 2 A
+wait: 3
+stop:
+keys: 2.0402 STO 0 40.0121448 STO 1 44.0140650 STO 2 52.0180653 STO 3 64.0244255 STO 4
+keys: 76.0310258 STO 5 88.0379860 STO 6 100.0451862 STO 7 120.0575864 STO 8 140.0703866 STO 9
+keys: f #-51 160.0835868 STO 0 180.0971869 STO 1 200.1109870 STO 2 52000 STO 3 f #-51
+keys: 2 R/S
+wait: 3
+keys: 90300 STO B 10000 STO C 160000 STO D E
+wait: 60
+keys:                                              => 40529.00
+keys: R↓                                      => 41860.00
+keys: R↓                                      => 42360.00

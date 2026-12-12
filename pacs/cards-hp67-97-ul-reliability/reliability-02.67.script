@@ -1,0 +1,24 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Reliability/QA, page 6 (PDF page 10), sample problem: A = 20, B = 1.5, S = 4.0, L = 50, U = 80, X from 15.0 in steps of 5.0; X at the limits; 90% limits
+# Hand-written for each model: SF 1 is h #51 1 and CF 1 is h #61 1 on the 67 (f #21 1, f #22 1 on the 97).
+# The book lists rows i = 0 and 1 of the table and "etc."; those two rows are checked.
+keys: 20 ENTER 1.5 ENTER 4.0 ENTER 15.0 f A
+keys: 50 ENTER 80 ENTER 5.0 R/S
+keys: A                        => 42.50
+keys: B                        => -1.88
+keys: C                        => 9.38
+keys: D                        => 20.00
+keys: A                        => 50.00
+keys: B                        => 0.00
+keys: C                        => 7.50
+keys: D                        => 25.00
+# X at the specification limits: L (flag 1 clear), then U (flag 1 set).
+keys: CLx E                    => 50.00
+keys: R/S                      => 20.00
+keys: h #51 1 CLx E            => 80.00
+keys: R/S                      => 40.00
+# 90% limits (GTO 1 R/S puts z = 1.2817 in X). The book prints Yu90 as "74.S7" (a smudged 8).
+keys: h #61 1 GTO 1 R/S E      => 55.13
+keys: R/S                      => 23.42
+keys: h #51 1 GTO 1 R/S E      => 74.87
+keys: R/S                      => 36.58

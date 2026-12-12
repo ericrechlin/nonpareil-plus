@@ -1,0 +1,57 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Chemistry, page 14 (PDF page 18), sample problem: H3PO4 titration, 15 volumes
+# Hand-written for the 67: SF 0 is h SF (h #51 0); the 67 has no printer: the PRTX steps are -x- pauses there,
+# so the volume flashes and the steady pH is checked.
+# SET STATUS: flag 0 on, FIX 3 (keyed: h SF 0, DSP 3).
+keys: h #51 0 DSP 3            => 0.000
+keys: f E                      => 0.000
+keys: C                        => 1.000
+keys: C                        => 0.000
+keys: 7.5 EEX CHS 3 E 6.2 EEX CHS 8 E EEX CHS 12 E
+keys: 50 ENTER .2 ENTER .5 D   => 3.000
+# Each A iterates (Newton-Raphson) for longer than the 30 s a check waits: the run is let go on first.
+keys: 0 A
+wait: 120
+keys:                        => 1.454
+keys: 10 A
+wait: 120
+keys:                        => 2.192
+keys: 15 A
+wait: 120
+keys:                        => 2.637
+keys: 19.4 A
+wait: 120
+keys:                        => 3.654
+keys: 20 A
+wait: 120
+keys:                        => 4.677
+keys: 20.4 A
+wait: 120
+keys:                        => 5.527
+keys: 21 A
+wait: 120
+keys:                        => 5.930
+keys: 25 A
+wait: 120
+keys:                        => 6.730
+keys: 35 A
+wait: 120
+keys:                        => 7.685
+keys: 39 A
+wait: 120
+keys:                        => 8.483
+keys: 39.8 A
+wait: 120
+keys:                        => 9.142
+keys: 40.1 A
+wait: 120
+keys:                        => 9.832
+keys: 40.8 A
+wait: 120
+keys:                        => 10.584
+keys: 45 A
+wait: 120
+keys:                        => 11.457
+keys: 75 A
+wait: 120
+keys:                        => 12.845

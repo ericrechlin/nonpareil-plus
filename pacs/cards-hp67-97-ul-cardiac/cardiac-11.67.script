@@ -1,0 +1,39 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Cardiac, page 51 (PDF page 55), sample problems 1-3, run in order
+# Hand-written for each model: no printer on the 67 (PRTX is f -x-, a pause of about 5 s),
+# so only the steady display is checked, after "wait:" lets the pauses end.
+# f E twice: 1.00, then 0.00 (resistances by CO).
+keys: f E                                => 1.00
+keys: f E                                => 0.00
+# (1) BSA 1.81; dZ/dt 0.81, T 0.23 (A shows the stored L, none yet); L 28.5; Z0 20.2: SV;
+# HR 103: CO (printed) and CI.
+keys: 1.81 f D                           => 1.81
+keys: .81 ENTER .23 A                    => 0.00
+keys: 28.5 B                             => 28.50
+keys: 20.2 C
+wait: 10
+keys:                                    => 50.06
+keys: 103 D
+wait: 15
+keys:                                    => 2.85
+# (2) Systemic BP 120/80: mean pressure and total resistance (units), which stops;
+# R/S: in dyne-sec-cm-5. Atrial (CVP) 15: vascular resistance; R/S: in dyne-sec-cm-5.
+keys: 120 ENTER 80 f A
+wait: 15
+keys:                                    => 18.10
+keys: R/S
+wait: 10
+keys:                                    => 1447.96
+keys: 15 f B
+wait: 10
+keys:                                    => 15.19
+keys: R/S
+wait: 10
+keys:                                    => 1215.25
+# (3) Pulmonary BP 44/24: mean pressure and total resistance; left atrial 13: vascular resistance.
+keys: 44 ENTER 24 f A
+wait: 15
+keys:                                    => 5.95
+keys: 13 f B
+wait: 10
+keys:                                    => 3.43

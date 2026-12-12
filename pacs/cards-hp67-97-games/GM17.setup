@@ -1,0 +1,12 @@
+# PDF 122 (manual 17-03): initialize; then key 1.8 for the observed A.
+# SET STATUS on L17-02: flags 0-3 off, DEG, FIX 4. Set explicitly here.
+fix 4
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+# PDF 122: f A -> 0.0000
+key a
+expect 0.0000
+input 1.8

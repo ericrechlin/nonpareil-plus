@@ -1,0 +1,7 @@
+# Games Pac I PDF 42-43: card 1 moved KH to 15.68; dock E -> 1000.3; card 1 moved KH to 65.68.
+input 15.68
+store E
+key E
+expect 1000.3
+input 65.68
+store E

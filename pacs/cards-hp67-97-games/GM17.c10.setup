@@ -1,0 +1,5 @@
+# PDF 123: from the observed 2 B (163.0810), DSP 6 -> 163.081010, then key 1 for the observed C (PDF 124).
+expect 163.0810
+press 23,64/-63,-44
+expect 163.081010
+input 1

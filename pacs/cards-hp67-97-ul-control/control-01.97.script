@@ -1,0 +1,31 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Control Systems, page 2 (PDF page 6), sample problem; user instructions page 3 (PDF page 7)
+# G(s) = .2(1.67s+1) / (s(s+1)(s²/36 + 2·.5·s/6 + 1)): K1 .2, τ2 1.67, N3 1, τ4 1, τ5 0, ζ6 .5, ω7 6.
+# A shows 1.00; each parameter and R/S shows the next register number; at 8.00 the frequency.
+keys: A                        => 1.00
+keys: .2 R/S                   => 2.00
+keys: 1.67 R/S                 => 3.00
+keys: 1 R/S                    => 4.00
+keys: 1 R/S                    => 5.00
+keys: 0 R/S                    => 6.00
+keys: .5 R/S                   => 7.00
+keys: 6 R/S                    => 8.00
+# ω = .01: angle (degrees), |G| (RCL 8), log|G| (RCL 9), dB (20 ×).
+keys: .01 R/S                  => -89.71
+keys: RCL 8                    => 20.00
+keys: RCL 9                    => 1.30
+keys: 20 ×                     => 26.02
+# The next frequencies: user instructions step 8-9 write "B (8.00), ω R/S", but B (step 014)
+# stores the X register as ω and computes at once (no stop); ω is keyed before B.
+keys: .1 B                     => -87.18
+keys: RCL 8                    => 2.02
+keys: RCL 9                    => 0.30
+keys: 20 ×                     => 6.10
+keys: 1 B                      => -85.64
+keys: RCL 8                    => 0.28
+keys: RCL 9                    => -0.55
+keys: 20 ×                     => -11.09
+keys: 10 B                     => -224.56
+keys: RCL 8                    => 0.01
+keys: RCL 9                    => -1.86
+keys: 20 ×                     => -37.29

@@ -1,0 +1,79 @@
+# Games Pac I, Golf, Example 1 (PDF 106-108, manual 15-11..15-13): one player, published
+# seed u0 = .637914 (STO A). The program's own pseudo-random generator (LBL b: u <- FRC(997u))
+# is fully determined by the keyed seed; no timing involved. Every shot is published.
+# SET STATUS (L15-02): DEG, FIX 0, flags off. Only values published by the manual are expected.
+# After a shot the display holds phi_h in DSP 0; for woods shots (Dh, phi_h printed DSP 6)
+# that rounded display is not published, so those shots are checked only by GM15.outputs.
+key DEG
+fix 0
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+# f CL REG, f P<>S, f CL REG
+press 31,43/16,-53
+press 31,42/16,-51
+press 31,43/16,-53
+input .637914
+store A
+expect 1.
+input 18
+store 7
+expect 18.
+# PDF 106: A -> 1, 241, 4, 20 (PRST; W = 20 stays in X)
+key A
+expect 20.
+# PDF 106: 2 B -> 0. ; 1 R/S -> 229, 10, -15, 40, 42.981363, -69.671474 (woods; display unpublished)
+input 2
+key B
+expect 0.
+input 1
+key RS
+# PDF 107: penalty stroke: 1 STO + 1, 229 CHS STO 2, 0 STO 3, 229 STO 4, 0 STO 5
+input 1
+press 33,61,72/35,-55,-52
+input 229
+key CHS
+store 2
+input 0
+store 3
+input 229
+store 4
+input 0
+store 5
+# PDF 107: 2 B -> 0. ; 1 R/S -> 211, -2, -19, -6, 19, 18
+input 2
+key B
+expect 0.
+input 1
+key RS
+expect 18.
+# PDF 107: 11 C -> 0. ; .2 R/S -> 4, -11, -15, -5, 16, 20
+input 11
+key C
+expect 0.
+input .2
+key RS
+expect 20.
+# PDF 108: 11 C -> 0. ; .2 R/S -> 20, 1, 4, 2, 5, -154
+input 11
+key C
+expect 0.
+input .2
+key RS
+expect -154.
+# PDF 108: D -> 0. ; .6 R/S -> 5, -3, -1.613743000-02, 2.725378030-01, 2.730151474-01, -87
+key D
+expect 0.
+input .6
+key RS
+expect -87.
+# PDF 108: D -> 0. ; .1 R/S -> 0.000000000 (holed), S = 2
+key D
+expect 0.
+input .1
+key RS
+expect 2.
+# PDF 108: A -> 2, 130, 3, 33
+key A
+expect 33.

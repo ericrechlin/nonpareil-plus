@@ -1,0 +1,19 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Biology, page 33 (PDF page 37), sample problems 1 a), 1 b), 2 a), 2 b)
+# B runs for about 30 s of emulated time on the 97 (longer than the 30 s a check waits),
+# so each B is followed by wait: 40 before the display is compared.
+# 1: crossover locations (7 regions). The Operating Limits say to read results in DSP 0,
+# so f DSP DSP 0 is keyed first; DSP 0 shows a trailing point (the book's 34507 is "34507.").
+keys: f DSP DSP 0
+keys: .10001100 ENTER .10011010 A
+keys: 7 B
+wait: 40
+keys:                                            => 34507.
+keys: .01110011 ENTER .00110011 A
+keys: 7 B
+wait: 40
+keys:                                            => 1200000.
+# 2: crossover products, 8 genes (E sets DSP 0 itself).
+keys: 8 E                                        => 8.
+keys: 10001100 ENTER 2 ENTER 3 ENTER 5 C         => 10101011.
+keys: 10001100 ENTER 1 ENTER 4 ENTER 6 C         => 11111111.

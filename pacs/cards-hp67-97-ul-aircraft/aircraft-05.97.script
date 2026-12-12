@@ -1,0 +1,7 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Aircraft Operation, page 21 (PDF page 25), sample problems 1-4
+# The book writes the keys d and c as "[f] [d]" and "[f] [C]".
+keys: 10 f D                   => 1.67
+keys: 40 f C                   => 151.40
+keys: 100 B                    => 86.90
+keys: 212 A                    => 100.00

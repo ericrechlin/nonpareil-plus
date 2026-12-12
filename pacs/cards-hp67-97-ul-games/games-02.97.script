@@ -1,0 +1,33 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Games, page 8 (PDF page 12), sample problem: husband and wife start with $1000, seed .1453826 in R0; first game (husband, bet 100: K, 8, A, Q, blackjack), second game (wife, bet 100, splits her 9s; the dealer busts)
+# SET STATUS: FIX 1 (keyed: FIX DSP 1).
+# 1000 f a starts the shuffle loop; R/S stops it ("ignore output"), and the
+# book's seed is then stored in R0. Cards are printed (PRTX: card.0 dealer,
+# card.1 first hand, card.2 second hand); the dealer's first card shows again
+# in a 1-second pause after E (not checked).
+switch: 1 0                    # print mode MAN: only PRTX prints
+keys: FIX DSP 1                => 0.0
+keys: 1000 f A
+wait: 5
+keys: R/S
+keys: .1453826 STO 0           => 0.1
+keys: 100 A                    => 1150.1
+print: 13.1 ***
+print: 8.0 ***
+print: 1.1 ***
+print: 12.0 ***
+keys: f C                      => 1000.2
+keys: 100 A                    => 0.0
+print: 9.1 ***
+print: 2.0 ***
+print: 9.1 ***
+keys: B                        => 0.0
+keys: C                        => 5.1
+print: 5.1 ***
+keys: D                        => 8.2
+print: 8.2 ***
+keys: E                        => 1200.2
+print: 2.0 ***
+print: 7.0 ***
+print: 5.0 ***
+print: 11.0 ***

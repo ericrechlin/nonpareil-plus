@@ -1,0 +1,22 @@
+# copied by tools/ul_6797.py from ../97/03 Aircraft Flyover Acoustic Tone Doppler Shift.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Aeronautical Engineering, page 10 (PDF page 14), sample problem: t = 77 F, alpha = -3 deg, fs = 687 Hz, V = 155 kts; theta = 45, 90, 135 deg
+# The solution keys theta = 45 and then says "etc."; 90 and 135 are keyed the same way, checked against the table.
+# The table gives f0 for 90 and 135 deg only to the hertz (695, 595), so those two lines are not compared.
+# The book writes the band number as 29 / 28; the display is FIX 2 (29.00); fm 7.9 x 10^2 is SCI 1.
+keys: 77 ENTER 3 CHS A 687 ENTER 155 B
+keys: 45 C                     => 1.21
+keys: R/S                      => 829.04
+keys: D                        => 1.04
+keys: R/S                      => 29.00
+keys: R/S                      => 7.9 02
+keys: 90 C                     => 1.01
+keys: R/S
+keys: D                        => 1.10
+keys: R/S                      => 28.00
+keys: R/S                      => 6.3 02
+keys: 135 C                    => 0.87
+keys: R/S
+keys: D                        => 0.94
+keys: R/S                      => 28.00
+keys: R/S                      => 6.3 02

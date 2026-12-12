@@ -1,0 +1,3 @@
+# PDF 77, move 5: key 1 (the plan then presses A).
+input 1
+expect 1.

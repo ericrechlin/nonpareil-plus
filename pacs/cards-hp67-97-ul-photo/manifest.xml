@@ -1,0 +1,168 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-photo" name="Users' Library Solutions: Photo Dark Room" />
+  <card kind="hp67-xml">
+    <pac>ul-photo</pac>
+    <id>photo-01-1</id>
+    <file>photo-01-1.xml</file>
+    <title>01 Macro-photography and Enlarging</title>
+    <steps>69</steps>
+    <provenance>UL Solutions: Photo Dark Room, PDF 5-9, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">a ↑ f; f: Print/Disp.</label>
+    <label key="B">1</label>
+    <label key="C">x1</label>
+    <label key="D">M</label>
+    <label key="E">#</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-photo</pac>
+    <id>photo-02-1</id>
+    <file>photo-02-1.xml</file>
+    <title>02 Time, F-Stop, Magnification, Paper Speed, Enlarging Factors</title>
+    <steps>71</steps>
+    <provenance>UL Solutions: Photo Dark Room, PDF 10-13, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">SEC→; f: →SEC</label>
+    <label key="B">F:STOP→; f: →F:STOP</label>
+    <label key="C">M→; f: →M</label>
+    <label key="D">PI→; f: →PI</label>
+    <label key="E">INIT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-photo</pac>
+    <id>photo-03-1</id>
+    <file>photo-03-1.xml</file>
+    <title>03 Color Printing Factors (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Photo Dark Room, PDF 14-18, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">D1;F</label>
+    <label key="B">D2;F; f: Y</label>
+    <label key="C">T1→T2; f: M</label>
+    <label key="D">Lens +/-; f: C</label>
+    <label key="E">M,↑M2→F; f: LPD,↑ LPD2→F</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-photo</pac>
+    <id>photo-03-2</id>
+    <file>photo-03-2.xml</file>
+    <title>03 Color Printing Factors (side 2/2)</title>
+    <steps>29</steps>
+    <provenance>UL Solutions: Photo Dark Room, PDF 14-18, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">D1;F</label>
+    <label key="B">D2;F; f: Y</label>
+    <label key="C">T1→T2; f: M</label>
+    <label key="D">Lens +/-; f: C</label>
+    <label key="E">M,↑M2→F; f: LPD,↑ LPD2→F</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-photo</pac>
+    <id>photo-04-1</id>
+    <file>photo-04-1.xml</file>
+    <title>04 Color Printing Factors, New Paper</title>
+    <steps>68</steps>
+    <provenance>UL Solutions: Photo Dark Room, PDF 19-22, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">New Box</label>
+    <label key="B">Old Box</label>
+    <label key="C">Old Print Pack</label>
+    <label key="D">Exp. Date</label>
+    <label key="E">Exp. Value</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-photo</pac>
+    <id>photo-05-1</id>
+    <file>photo-05-1.xml</file>
+    <title>05 Subtractive Color-Printing Filters, Density Correction</title>
+    <steps>89</steps>
+    <provenance>UL Solutions: Photo Dark Room, PDF 23-26, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Yellow</label>
+    <label key="B">Magenta</label>
+    <label key="C">Cyan</label>
+    <label key="E">FNIT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-photo</pac>
+    <id>photo-06-1</id>
+    <file>photo-06-1.xml</file>
+    <title>06 Tri-Color Print Exposure (Photo)</title>
+    <steps>70</steps>
+    <provenance>UL Solutions: Photo Dark Room, PDF 27-30, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">COLOR</label>
+    <label key="B">DENSITY</label>
+    <label key="C">STORE</label>
+    <label key="D">PRINT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-photo</pac>
+    <id>photo-07-1</id>
+    <file>photo-07-1.xml</file>
+    <title>07 Color Print Processing in Drum</title>
+    <steps>77</steps>
+    <provenance>UL Solutions: Photo Dark Room, PDF 31-34, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Water Temp</label>
+    <label key="B">Dev Temp</label>
+    <label key="C">Dev Temp</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-photo</pac>
+    <id>photo-08-1</id>
+    <file>photo-08-1.xml</file>
+    <title>08 Cibachrome Reciprocity Correction</title>
+    <steps>94</steps>
+    <provenance>UL Solutions: Photo Dark Room, PDF 35-38, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">t1</label>
+    <label key="B">Δdj t2</label>
+    <label key="C">YCORR</label>
+    <label key="D">CCORR</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-photo</pac>
+    <id>photo-09-1</id>
+    <file>photo-09-1.xml</file>
+    <title>09 Print Viewing Distance</title>
+    <steps>92</steps>
+    <provenance>UL Solutions: Photo Dark Room, PDF 39-42, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">LENS FL</label>
+    <label key="B">X-ENLG</label>
+    <label key="C">VW OIST</label>
+    <label key="D">INLT.</label>
+    <label key="E">MN → In/Fe</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-photo</pac>
+    <id>photo-10-1</id>
+    <file>photo-10-1.xml</file>
+    <title>10 Photo-Image Display Parameters</title>
+    <steps>91</steps>
+    <provenance>UL Solutions: Photo Dark Room, PDF 43-46, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">PIXEL; f: SCALE (AUTO REVIEW 1)</label>
+    <label key="B">NUMBER</label>
+    <label key="C">LN/PIX</label>
+    <label key="D">DIST.; f: IN./SCAN LINE</label>
+    <label key="E">REVIEW</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-photo</pac>
+    <id>photo-11-1</id>
+    <file>photo-11-1.xml</file>
+    <title>11 Image Projection Data (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Photo Dark Room, PDF 47-52, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">FEET; f: MOTION</label>
+    <label key="B">LENS; f: SMALL</label>
+    <label key="C">SCREEN; f: LARGE</label>
+    <label key="D">CAP; f: OVER</label>
+    <label key="E">MM→IN; f: STORE FACTOR</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-photo</pac>
+    <id>photo-11-2</id>
+    <file>photo-11-2.xml</file>
+    <title>11 Image Projection Data (side 2/2)</title>
+    <steps>79</steps>
+    <provenance>UL Solutions: Photo Dark Room, PDF 47-52, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">FEET; f: MOTION</label>
+    <label key="B">LENS; f: SMALL</label>
+    <label key="C">SCREEN; f: LARGE</label>
+    <label key="D">CAP; f: OVER</label>
+    <label key="E">MM→IN; f: STORE FACTOR</label>
+  </card>
+</library>

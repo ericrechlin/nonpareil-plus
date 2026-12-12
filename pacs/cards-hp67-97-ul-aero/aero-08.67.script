@@ -1,0 +1,8 @@
+# copied by tools/ul_6797.py from ../97/08 Take-Off Run vs Density Altitude.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Aeronautical Engineering, page 33 (PDF page 37), sample problem: 965 ft at 6,000 lbs; Laramie, 7300 ft, 35 C, 5750 lbs
+# The solution keys "965[ENT↑] 6000[÷][STD][0]": STD is STO (User Instructions step 2: ↑ ÷ STO 0).
+# The book writes 11094 and 3461; A sets DSP 0, so the display is 11094. and 3461.
+keys: 965 ENTER 6000 ÷ STO 0
+keys: 35 ENTER 7300 ENTER 5750 A => 11094.
+keys: B                        => 3461.

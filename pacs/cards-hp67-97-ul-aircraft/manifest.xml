@@ -1,0 +1,205 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-aircraft" name="Users' Library Solutions: Aircraft Operation" />
+  <card kind="hp67-xml">
+    <pac>ul-aircraft</pac>
+    <id>aircraft-01-1</id>
+    <file>aircraft-01-1.xml</file>
+    <title>01 Aircraft Flight Plan With Wind</title>
+    <steps>82</steps>
+    <provenance>UL Solutions: Aircraft Operation, PDF 5-11, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Fuel Tas</label>
+    <label key="B">Wind V</label>
+    <label key="C">C→HDG → 6S</label>
+    <label key="D">Leg→t → TTLt</label>
+    <label key="E">Fuel; f: → Leg</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-aircraft</pac>
+    <id>aircraft-02-1</id>
+    <file>aircraft-02-1.xml</file>
+    <title>02 Flight Management</title>
+    <steps>43</steps>
+    <provenance>UL Solutions: Aircraft Operation, PDF 12-15, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">TIME</label>
+    <label key="B">DST (FUEL)</label>
+    <label key="C">GS (FC)</label>
+    <label key="D">RCL ABC</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-aircraft</pac>
+    <id>aircraft-03-1</id>
+    <file>aircraft-03-1.xml</file>
+    <title>03 Predicting Freezing Levels</title>
+    <steps>66</steps>
+    <provenance>UL Solutions: Aircraft Operation, PDF 16-19, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">C°</label>
+    <label key="B">F°</label>
+    <label key="C">ALT</label>
+    <label key="D">→FLD</label>
+    <label key="E">→FLW</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-aircraft</pac>
+    <id>aircraft-04-1</id>
+    <file>aircraft-04-1.xml</file>
+    <title>04 General Aircraft Weight and Balance</title>
+    <steps>58</steps>
+    <provenance>UL Solutions: Aircraft Operation, PDF 20-23, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">WT; f: →WT</label>
+    <label key="B">ARM; f: →CG/→ARM</label>
+    <label key="C">MOM; f: →MOM</label>
+    <label key="E">Del Nxt Set; f: Initialize</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-aircraft</pac>
+    <id>aircraft-05-1</id>
+    <file>aircraft-05-1.xml</file>
+    <title>05 Pilot Unit Conversions</title>
+    <steps>62</steps>
+    <provenance>UL Solutions: Aircraft Operation, PDF 24-27, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→C°; f: →F°</label>
+    <label key="B">→N.M.; f: →Stat</label>
+    <label key="C">→Gal; f: →Lit</label>
+    <label key="D">→Lbs; f: →Gas</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-aircraft</pac>
+    <id>aircraft-06-1</id>
+    <file>aircraft-06-1.xml</file>
+    <title>06 Turn Performance</title>
+    <steps>50</steps>
+    <provenance>UL Solutions: Aircraft Operation, PDF 28-32, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">TAS; f: INITIALIZE</label>
+    <label key="B">STALL</label>
+    <label key="C">BANK</label>
+    <label key="D">→G; f: →Knots</label>
+    <label key="E">→n.m.; f: →M.SS*</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-aircraft</pac>
+    <id>aircraft-07-1</id>
+    <file>aircraft-07-1.xml</file>
+    <title>07 Rate of Climb and Descent</title>
+    <steps>65</steps>
+    <provenance>UL Solutions: Aircraft Operation, PDF 33-36, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">TAS</label>
+    <label key="B">Δ ALT</label>
+    <label key="C">DIST; f: →DIST</label>
+    <label key="D">ROC; f: →ROC</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-aircraft</pac>
+    <id>aircraft-08-1</id>
+    <file>aircraft-08-1.xml</file>
+    <title>08 Head Winds and Cross Winds</title>
+    <steps>35</steps>
+    <provenance>UL Solutions: Aircraft Operation, PDF 37-40, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">V</label>
+    <label key="B">H D G</label>
+    <label key="C">DDD.KK</label>
+    <label key="D">→Head (+↓,-↑)</label>
+    <label key="E">(+←,→-); f: \stack{Intl.}{→Rt...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-aircraft</pac>
+    <id>aircraft-09-1</id>
+    <file>aircraft-09-1.xml</file>
+    <title>09 Flight Planning and Flight Verification</title>
+    <steps>74</steps>
+    <provenance>UL Solutions: Aircraft Operation, PDF 41-46, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→LEG t; f: TO,ATA</label>
+    <label key="B">→GS</label>
+    <label key="C">GS</label>
+    <label key="D">DIST</label>
+    <label key="E">→ETA</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-aircraft</pac>
+    <id>aircraft-10-1</id>
+    <file>aircraft-10-1.xml</file>
+    <title>10 Determining In-Flight Winds</title>
+    <steps>74</steps>
+    <provenance>UL Solutions: Aircraft Operation, PDF 47-50, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">V (deg); f: INITIALIZE</label>
+    <label key="B">MC.TAS</label>
+    <label key="C">t1, t2</label>
+    <label key="D">DIST</label>
+    <label key="E">→D; f: STEER</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-aircraft</pac>
+    <id>aircraft-11-1</id>
+    <file>aircraft-11-1.xml</file>
+    <title>11 Standard Atmosphere (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Aircraft Operation, PDF 51-56, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Palt</label>
+    <label key="B">→ T</label>
+    <label key="C">→ a/a0</label>
+    <label key="D">→ P/P0</label>
+    <label key="E">→ ρ/ρ0</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-aircraft</pac>
+    <id>aircraft-11-2</id>
+    <file>aircraft-11-2.xml</file>
+    <title>11 Standard Atmosphere (side 2/2)</title>
+    <steps>37</steps>
+    <provenance>UL Solutions: Aircraft Operation, PDF 51-56, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Palt</label>
+    <label key="B">→ T</label>
+    <label key="C">→ a/a0</label>
+    <label key="D">→ P/P0</label>
+    <label key="E">→ ρ/ρ0</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-aircraft</pac>
+    <id>aircraft-12-1</id>
+    <file>aircraft-12-1.xml</file>
+    <title>12 Mach Number and True Air Speed (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Aircraft Operation, PDF 57-61, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">PALT</label>
+    <label key="B">CAS → M</label>
+    <label key="C">CT</label>
+    <label key="D">T (C°) →TAS</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-aircraft</pac>
+    <id>aircraft-12-2</id>
+    <file>aircraft-12-2.xml</file>
+    <title>12 Mach Number and True Air Speed (side 2/2)</title>
+    <steps>10</steps>
+    <provenance>UL Solutions: Aircraft Operation, PDF 57-61, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">PALT</label>
+    <label key="B">CAS → M</label>
+    <label key="C">CT</label>
+    <label key="D">T (C°) →TAS</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-aircraft</pac>
+    <id>aircraft-13-1</id>
+    <file>aircraft-13-1.xml</file>
+    <title>13 True Air Temperature and Density Altitude</title>
+    <steps>81</steps>
+    <provenance>UL Solutions: Aircraft Operation, PDF 62-65, program 13; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">M</label>
+    <label key="B">CT</label>
+    <label key="C">IT →T</label>
+    <label key="D">T</label>
+    <label key="E">PALT →DALT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-aircraft</pac>
+    <id>aircraft-14-1</id>
+    <file>aircraft-14-1.xml</file>
+    <title>14 Lowest Usable Flight Level</title>
+    <steps>39</steps>
+    <provenance>UL Solutions: Aircraft Operation, PDF 66-69, program 14; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">INITIALIZE</label>
+    <label key="B">ASET</label>
+    <label key="C">CALCULATE</label>
+    <label key="D">RECALL</label>
+  </card>
+</library>

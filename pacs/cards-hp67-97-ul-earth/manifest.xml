@@ -1,0 +1,240 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-earth" name="Users' Library Solutions: Earth Sciences" />
+  <card kind="hp67-xml">
+    <pac>ul-earth</pac>
+    <id>earth-01-1</id>
+    <file>earth-01-1.xml</file>
+    <title>01 Earthquake Magnitude - Energy Conversion</title>
+    <steps>92</steps>
+    <provenance>UL Solutions: Earth Sciences, PDF 7-10, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">RICHTER</label>
+    <label key="B">HODGSON</label>
+    <label key="C">GORDON</label>
+    <label key="D">MAGNITUDE</label>
+    <label key="E">CONVERT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-earth</pac>
+    <id>earth-02-1</id>
+    <file>earth-02-1.xml</file>
+    <title>02 P and S Seismic Wave Velocity Determination</title>
+    <steps>73</steps>
+    <provenance>UL Solutions: Earth Sciences, PDF 11-14, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">VP</label>
+    <label key="B">VS</label>
+    <label key="C">ENTER</label>
+    <label key="D">km/sec</label>
+    <label key="E">ft/sec</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-earth</pac>
+    <id>earth-03-1</id>
+    <file>earth-03-1.xml</file>
+    <title>03 Electromagnetic Seismograph Frequency Response</title>
+    <steps>86</steps>
+    <provenance>UL Solutions: Earth Sciences, PDF 15-18, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="C">2π/ x</label>
+    <label key="D">2π x</label>
+    <label key="E">db</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-earth</pac>
+    <id>earth-04-1</id>
+    <file>earth-04-1.xml</file>
+    <title>04 Earthquake Seismic Wave Radiation Pattern - Shear Fault</title>
+    <steps>85</steps>
+    <provenance>UL Solutions: Earth Sciences, PDF 19-22, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Poles P↑T</label>
+    <label key="B">êr P↑T</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-earth</pac>
+    <id>earth-05-1</id>
+    <file>earth-05-1.xml</file>
+    <title>05 Plate - Tectonic Velocities</title>
+    <steps>83</steps>
+    <provenance>UL Solutions: Earth Sciences, PDF 23-26, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Geog →/cart</label>
+    <label key="B">Cart→/geog</label>
+    <label key="C">CHS ω</label>
+    <label key="D">Σ ω</label>
+    <label key="E">V (L,λ)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-earth</pac>
+    <id>earth-06-1</id>
+    <file>earth-06-1.xml</file>
+    <title>06 Plunge and Rake of Faults</title>
+    <steps>72</steps>
+    <provenance>UL Solutions: Earth Sciences, PDF 27-30, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Stk./Brg Qd</label>
+    <label key="B">Plg./Brg Qd</label>
+    <label key="C">T Dip</label>
+    <label key="D">Plunge</label>
+    <label key="E">Rake</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-earth</pac>
+    <id>earth-07-1</id>
+    <file>earth-07-1.xml</file>
+    <title>07 Depth of Strata</title>
+    <steps>96</steps>
+    <provenance>UL Solutions: Earth Sciences, PDF 31-34, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">d1</label>
+    <label key="B">d2</label>
+    <label key="C">d3</label>
+    <label key="D">d4</label>
+    <label key="E">d5</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-earth</pac>
+    <id>earth-08-1</id>
+    <file>earth-08-1.xml</file>
+    <title>08 Strata Thickness</title>
+    <steps>110</steps>
+    <provenance>UL Solutions: Earth Sciences, PDF 35-39, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">t1</label>
+    <label key="B">t2</label>
+    <label key="C">t3</label>
+    <label key="D">t4</label>
+    <label key="E">t5</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-earth</pac>
+    <id>earth-09-1</id>
+    <file>earth-09-1.xml</file>
+    <title>09 True and Apparent Dips</title>
+    <steps>78</steps>
+    <provenance>UL Solutions: Earth Sciences, PDF 40-43, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">True Dip</label>
+    <label key="B">Apparent/Dip</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-earth</pac>
+    <id>earth-10-1</id>
+    <file>earth-10-1.xml</file>
+    <title>10 Bouguer Anomoly Gravity Reduction</title>
+    <steps>82</steps>
+    <provenance>UL Solutions: Earth Sciences, PDF 44-47, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">dc</label>
+    <label key="B">BG</label>
+    <label key="C">(ft) dcdd</label>
+    <label key="D">(m) dcdd</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-earth</pac>
+    <id>earth-11-1</id>
+    <file>earth-11-1.xml</file>
+    <title>11 Geocentric Distance - Azimuth - Back Azimuth</title>
+    <steps>100</steps>
+    <provenance>UL Solutions: Earth Sciences, PDF 48-51, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Lo ↑ λ</label>
+    <label key="B">L ↑ λ</label>
+    <label key="C">L → L'</label>
+    <label key="D">ELLIPTICAL</label>
+    <label key="E">SPHERICAL</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-earth</pac>
+    <id>earth-12-1</id>
+    <file>earth-12-1.xml</file>
+    <title>12 Heat Flow (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Earth Sciences, PDF 52-58, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Heat/Generated; f: Rad/Temp</label>
+    <label key="B">H.G.U.; f: Σ Zi/Ki</label>
+    <label key="C">Heat/Flow; f: Total Temp</label>
+    <label key="D">Initialize; f: Initialize</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-earth</pac>
+    <id>earth-12-2</id>
+    <file>earth-12-2.xml</file>
+    <title>12 Heat Flow (side 2/2)</title>
+    <steps>3</steps>
+    <provenance>UL Solutions: Earth Sciences, PDF 52-58, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Heat/Generated; f: Rad/Temp</label>
+    <label key="B">H.G.U.; f: Σ Zi/Ki</label>
+    <label key="C">Heat/Flow; f: Total Temp</label>
+    <label key="D">Initialize; f: Initialize</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-earth</pac>
+    <id>earth-13-1</id>
+    <file>earth-13-1.xml</file>
+    <title>13 Physical Properties of Seawater (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Earth Sciences, PDF 59-63, program 13; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">T°C; f: START</label>
+    <label key="B">S%oo; f: P?</label>
+    <label key="C">p (bars); f: K(T,P)Wcmdeg-1</label>
+    <label key="D">z (meters)</label>
+    <label key="E">Tf(S%oo,z)°C; f: E(T,S%oo)Nm-1</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-earth</pac>
+    <id>earth-13-2</id>
+    <file>earth-13-2.xml</file>
+    <title>13 Physical Properties of Seawater (side 2/2)</title>
+    <steps>82</steps>
+    <provenance>UL Solutions: Earth Sciences, PDF 59-63, program 13; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">T°C; f: START</label>
+    <label key="B">S%oo; f: P?</label>
+    <label key="C">p (bars); f: K(T,P)Wcmdeg-1</label>
+    <label key="D">z (meters)</label>
+    <label key="E">Tf(S%oo,z)°C; f: E(T,S%oo)Nm-1</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-earth</pac>
+    <id>earth-14-1</id>
+    <file>earth-14-1.xml</file>
+    <title>14 Sigma-T and AOU (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Earth Sciences, PDF 64-68, program 14; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">T°C; f: P?</label>
+    <label key="B">S%oo</label>
+    <label key="C">DO \frac{ml}{ℓ}→AOU; f: \frac{µ...</label>
+    <label key="D">σt; σg; ρ</label>
+    <label key="E">AOU \frac{µg·at}{ℓ}→DO; f: \fr...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-earth</pac>
+    <id>earth-14-2</id>
+    <file>earth-14-2.xml</file>
+    <title>14 Sigma-T and AOU (side 2/2)</title>
+    <steps>111</steps>
+    <provenance>UL Solutions: Earth Sciences, PDF 64-68, program 14; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">T°C; f: P?</label>
+    <label key="B">S%oo</label>
+    <label key="C">DO \frac{ml}{ℓ}→AOU; f: \frac{µ...</label>
+    <label key="D">σt; σg; ρ</label>
+    <label key="E">AOU \frac{µg·at}{ℓ}→DO; f: \fr...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-earth</pac>
+    <id>earth-15-1</id>
+    <file>earth-15-1.xml</file>
+    <title>15 Atmospheric Thermodynamics (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Earth Sciences, PDF 69-77, program 15; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→TLCL &amp; pLCL; f: U →Tw</label>
+    <label key="B">→Te; f: Tw →Td</label>
+    <label key="C">→Γm; f: Td →U</label>
+    <label key="D">T →θ; f: Set T, p: →es</label>
+    <label key="E">qs</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-earth</pac>
+    <id>earth-15-2</id>
+    <file>earth-15-2.xml</file>
+    <title>15 Atmospheric Thermodynamics (side 2/2)</title>
+    <steps>111</steps>
+    <provenance>UL Solutions: Earth Sciences, PDF 69-77, program 15; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→TLCL &amp; pLCL; f: U →Tw</label>
+    <label key="B">→Te; f: Tw →Td</label>
+    <label key="C">→Γm; f: Td →U</label>
+    <label key="D">T →θ; f: Set T, p: →es</label>
+    <label key="E">qs</label>
+  </card>
+</library>

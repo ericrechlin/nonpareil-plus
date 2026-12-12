@@ -1,0 +1,11 @@
+# copied by tools/ul_6797.py from ../97/08 Standing and Running Skyline Loadcarrying Capability.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Forestry, pages 32-33 (PDF pages 36-37), sample problems 1 (running skyline, haulback) and 2 (standing skyline, f a)
+# 1) The problem statement gives the haulback tension as "2000 pounds"; the Solution keys 20000 [E],
+# and 20000 gives the book's 10516.67 (the Solution's keystrokes are followed).
+keys: 2000 ENTER 1000 A 1400 B 850 C
+keys: 1.44 ENTER 1.04 D 20000 E   => 10516.67
+# 2) Standing skyline: f a sets flag 1 (shows 0.00).
+keys: f A                         => 0.00
+keys: 1000 ENTER 300 A 400 B 200 C
+keys: 25 ENTER 40 D 225000 E      => 43882.42

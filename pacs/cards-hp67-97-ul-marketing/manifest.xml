@@ -1,0 +1,191 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-marketing" name="Users' Library Solutions: Marketing/Sales" />
+  <card kind="hp67-xml">
+    <pac>ul-marketing</pac>
+    <id>marketing-01-1</id>
+    <file>marketing-01-1.xml</file>
+    <title>01 Forecasting Using Exponential Smoothing (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Marketing/Sales, PDF 5-14, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">α↑Qi↑Xt-1; f: Initial.</label>
+    <label key="B">Xt → Dt; f: SVi↑</label>
+    <label key="C">→ Dt+1; f: Print?</label>
+    <label key="D">→ MAD, TR</label>
+    <label key="E">→ Σei2, V</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-marketing</pac>
+    <id>marketing-01-2</id>
+    <file>marketing-01-2.xml</file>
+    <title>01 Forecasting Using Exponential Smoothing (side 2/2)</title>
+    <steps>95</steps>
+    <provenance>UL Solutions: Marketing/Sales, PDF 5-14, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">α↑Qi↑Xt-1; f: Initial.</label>
+    <label key="B">Xt → Dt; f: SVi↑</label>
+    <label key="C">→ Dt+1; f: Print?</label>
+    <label key="D">→ MAD, TR</label>
+    <label key="E">→ Σei2, V</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-marketing</pac>
+    <id>marketing-02-1</id>
+    <file>marketing-02-1.xml</file>
+    <title>02 Financial Trend Analysis (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Marketing/Sales, PDF 15-19, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">ΣX ↑ Y(+); f: INIT</label>
+    <label key="B">→a,→b→r2; f: Σx↑y(-)</label>
+    <label key="C">x → y</label>
+    <label key="D">→trend→G.M.</label>
+    <label key="E">→σ→σE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-marketing</pac>
+    <id>marketing-02-2</id>
+    <file>marketing-02-2.xml</file>
+    <title>02 Financial Trend Analysis (side 2/2)</title>
+    <steps>26</steps>
+    <provenance>UL Solutions: Marketing/Sales, PDF 15-19, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">ΣX ↑ Y(+); f: INIT</label>
+    <label key="B">→a,→b→r2; f: Σx↑y(-)</label>
+    <label key="C">x → y</label>
+    <label key="D">→trend→G.M.</label>
+    <label key="E">→σ→σE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-marketing</pac>
+    <id>marketing-03-1</id>
+    <file>marketing-03-1.xml</file>
+    <title>03 Seasonal Variation Factors (SEAVAR)</title>
+    <steps>83</steps>
+    <provenance>UL Solutions: Marketing/Sales, PDF 20-23, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">inlt qts</label>
+    <label key="B">add. qts</label>
+    <label key="C">factors</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-marketing</pac>
+    <id>marketing-04-1</id>
+    <file>marketing-04-1.xml</file>
+    <title>04 Price Elasticity of Demand</title>
+    <steps>36</steps>
+    <provenance>UL Solutions: Marketing/Sales, PDF 24-27, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">lst P↑Q</label>
+    <label key="B">subsequent P↑Q→Ed</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-marketing</pac>
+    <id>marketing-05-1</id>
+    <file>marketing-05-1.xml</file>
+    <title>05 Experience (Learning) Curve for Manufacturing Cost</title>
+    <steps>96</steps>
+    <provenance>UL Solutions: Marketing/Sales, PDF 28-31, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">C1</label>
+    <label key="B">r</label>
+    <label key="C">Cn</label>
+    <label key="D">N</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-marketing</pac>
+    <id>marketing-06-1</id>
+    <file>marketing-06-1.xml</file>
+    <title>06 Breakeven Analysis</title>
+    <steps>77</steps>
+    <provenance>UL Solutions: Marketing/Sales, PDF 32-35, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">◇F; f: →OL</label>
+    <label key="B">◇P</label>
+    <label key="C">◇V</label>
+    <label key="D">◇U</label>
+    <label key="E">◇GP</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-marketing</pac>
+    <id>marketing-07-1</id>
+    <file>marketing-07-1.xml</file>
+    <title>07 Income Statement (P &amp; L) Analysis (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Marketing/Sales, PDF 36-43, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">List ($); f: \stack{Price Sen}{List...</label>
+    <label key="B">Disc (%); f: Income/Statement</label>
+    <label key="C">Mfg. ($); f: Net Sale ($)</label>
+    <label key="D">Op Exp(%); f: Op Exp/($)</label>
+    <label key="E">Net Prft/(%); f: Net Prft ($)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-marketing</pac>
+    <id>marketing-07-2</id>
+    <file>marketing-07-2.xml</file>
+    <title>07 Income Statement (P &amp; L) Analysis (side 2/2)</title>
+    <steps>88</steps>
+    <provenance>UL Solutions: Marketing/Sales, PDF 36-43, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">List ($); f: \stack{Price Sen}{List...</label>
+    <label key="B">Disc (%); f: Income/Statement</label>
+    <label key="C">Mfg. ($); f: Net Sale ($)</label>
+    <label key="D">Op Exp(%); f: Op Exp/($)</label>
+    <label key="E">Net Prft/(%); f: Net Prft ($)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-marketing</pac>
+    <id>marketing-08-1</id>
+    <file>marketing-08-1.xml</file>
+    <title>08 Internal Rate of Return (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Marketing/Sales, PDF 44-50, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">INV</label>
+    <label key="B">CF MAX</label>
+    <label key="C">CF</label>
+    <label key="D">-IRR</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-marketing</pac>
+    <id>marketing-08-2</id>
+    <file>marketing-08-2.xml</file>
+    <title>08 Internal Rate of Return (side 2/2)</title>
+    <steps>54</steps>
+    <provenance>UL Solutions: Marketing/Sales, PDF 44-50, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">INV</label>
+    <label key="B">CF MAX</label>
+    <label key="C">CF</label>
+    <label key="D">-IRR</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-marketing</pac>
+    <id>marketing-09-1</id>
+    <file>marketing-09-1.xml</file>
+    <title>09 Sales Force Requirements</title>
+    <steps>51</steps>
+    <provenance>UL Solutions: Marketing/Sales, PDF 51-54, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P</label>
+    <label key="B">Ci</label>
+    <label key="C">Fi</label>
+    <label key="D">ΣCiFi</label>
+    <label key="E">N</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-marketing</pac>
+    <id>marketing-10-1</id>
+    <file>marketing-10-1.xml</file>
+    <title>10 Cost and Price Computations (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Marketing/Sales, PDF 55-59, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Selling; f: List</label>
+    <label key="B">Cost; f: Net</label>
+    <label key="C">Margin; f: Disc 1</label>
+    <label key="D">Markup; f: Disc 2</label>
+    <label key="E">; f: Disc 3</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-marketing</pac>
+    <id>marketing-10-2</id>
+    <file>marketing-10-2.xml</file>
+    <title>10 Cost and Price Computations (side 2/2)</title>
+    <steps>90</steps>
+    <provenance>UL Solutions: Marketing/Sales, PDF 55-59, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Selling; f: List</label>
+    <label key="B">Cost; f: Net</label>
+    <label key="C">Margin; f: Disc 1</label>
+    <label key="D">Markup; f: Disc 2</label>
+    <label key="E">; f: Disc 3</label>
+  </card>
+</library>

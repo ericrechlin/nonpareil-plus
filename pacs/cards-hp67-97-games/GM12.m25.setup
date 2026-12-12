@@ -1,0 +1,102 @@
+# PDF 78 table, moves 6-25 (printouts not published, only the scores; Your-Cal shown
+# as Your.Cal). Same keys and scores as GM12.examples.
+# Move 6: your 6, Cal's 3, score 10-4
+input 6
+key A
+wait 40000000
+expect 10.04
+# Move 7: your 5, Cal's 2, score 12-4
+input 5
+key A
+wait 40000000
+expect 12.04
+# Move 8: your 6, Cal's 1, score 16-4
+input 6
+key A
+wait 40000000
+expect 16.04
+# Move 9: your 6, Cal's 4, score 18-4
+input 6
+key A
+wait 40000000
+expect 18.04
+# Move 10: your 3, Cal's 5, score 18-4
+input 3
+key A
+wait 40000000
+expect 18.04
+# Move 11: your 6, Cal's 3, score 20-4
+input 6
+key A
+wait 40000000
+expect 20.04
+# Move 12: your 4, Cal's 1, score 20-4
+input 4
+key A
+wait 40000000
+expect 20.04
+# Move 13: your 5, Cal's 2, score 27-4
+input 5
+key A
+wait 40000000
+expect 27.04
+# Move 14: your 1, Cal's 1, score 27-4
+input 1
+key A
+wait 40000000
+expect 27.04
+# Move 15: your 1, Cal's 6, score 27-4
+input 1
+key A
+wait 40000000
+expect 27.04
+# Move 16: your 3, Cal's 5, score 27-4
+input 3
+key A
+wait 40000000
+expect 27.04
+# Move 17: your 6, Cal's 6, score 29-4
+input 6
+key A
+wait 40000000
+expect 29.04
+# Move 18: your 2, Cal's 5, score 29-4
+input 2
+key A
+wait 40000000
+expect 29.04
+# Move 19: your 6, Cal's 2, score 31-4
+input 6
+key A
+wait 40000000
+expect 31.04
+# Move 20: your 1, Cal's 3, score 31-4
+input 1
+key A
+wait 40000000
+expect 31.04
+# Move 21: your 2, Cal's 1, score 31-4
+input 2
+key A
+wait 40000000
+expect 31.04
+# Move 22: your 3, Cal's 4, score 31-4
+input 3
+key A
+wait 40000000
+expect 31.04
+# Move 23: your 1, Cal's 3, score 31-4
+input 1
+key A
+wait 40000000
+expect 31.04
+# Move 24: your 2, Cal's 2, score 31-4
+input 2
+key A
+wait 40000000
+expect 31.04
+# Move 25: your 1, Cal's 1, score 31-4
+input 1
+key A
+wait 40000000
+expect 31.04

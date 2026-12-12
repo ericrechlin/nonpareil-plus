@@ -1,0 +1,14 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Games, pages 46-48 (PDF pages 50-52), sample problem: one rubber of eight hands (hands 1-4 complete it, hands 5-8 leave it unfinished), the individual scores of players 1-4 and their review
+# Hand-written for the 67 (no printer: the -x- outputs, printed *** on the
+# 97, are 5-second pauses here; the 97 script checks them as printed).
+# The cards are changed between runs (load:, registers kept). Keying a
+# listing in (CLEAR PRGM) sets FIX 2 and clears the flags; a card read sets
+# the status recorded on the card (FIX 5, flags off), so FIX 5 is keyed
+# again after each load. After a hand
+# with a side vulnerable the display alternates in a PSE loop (not steady):
+# the script lets it run, and R/S stops it before the next hand.
+# SET STATUS: FIX 5 (keyed: f DSP DSP 5).
+keys: f DSP DSP 5              => 0.00000
+# Card 1: initialize (f a).
+keys: f A                      => 0.00000

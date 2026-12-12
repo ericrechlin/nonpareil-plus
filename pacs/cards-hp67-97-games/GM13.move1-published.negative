@@ -1,0 +1,6 @@
+# PDF 88 first move (110 ENTER 9 B) with the published values verbatim. The manual prints
+# y = 4.32, but the program (and arithmetic 9 sin110 / 2 = 4.23, consistent with the next
+# published y 16.91) gives 4.23: a transposition misprint. This plan is kept as negative
+# evidence and FAILS by design on both models (see GM13.notes.md).
+setup GM13.move1.setup
+observe B 2.00,110.00,9.00,4.32,58.46 2.00***,110.00T,9.00Z,4.32Y,58.46X

@@ -1,0 +1,18 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: 1978 Taxes, page 32 (PDF page 38), sample problem (single, then married filing separately); hand-written for the 67 (no printer): PRTX shows each line number and entry in a pause, so only the final line 11 is checked
+# Single: the book's solution lists 8760 [E]; the user instructions (page 33) enter the tax with C, then E runs: keyed 8760 C, E.
+keys: 1 f A       => 1.00
+keys: 1 A         => 1.00
+keys: 30000 B     => 30000.00
+keys: 8760 C      => 8760.00
+keys: E
+wait: 60
+keys:             => 8580.00
+# Married filing separately (filing status 3: lines 6 through 9 omitted)
+keys: 3 f A       => 3.00
+keys: 3 A         => 3.00
+keys: 33600 B     => 33600.00
+keys: 12210 C     => 12210.00
+keys: E
+wait: 60
+keys:             => 12105.00

@@ -1,0 +1,7 @@
+# copied by tools/ul_6797.py from ../67/08 Maxtax, Mintax, Alternative Tax - Joint Returns.script
+model: 97
+source: HP-67/97 Users' Library Solutions: 1978 Taxes, page 42 (PDF page 48), sample problem
+keys: 106412 STO 9 135615 STO 8 38607 STO 7 2716 STO 6 7 STO E 27200 STO B
+keys: 121300 A      => 50481.00
+keys: R/S           => 50236.00
+keys: R/S           => 49747.05

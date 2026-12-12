@@ -1,0 +1,38 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Cardiac, page 11 (PDF page 15), sample problems 1-2, run in order; and the Adult Cath Lab Example, page 1 (PDF page 5)
+# Hand-written for each model: no printer on the 67 (PRTX is f -x-, a pause of about 5 s),
+# so only the steady display is checked, after "wait:" lets the pauses end.
+# (1) 176 cm, 63.5 kg: BSA by DuBois and by Boyd.
+keys: 176 A 63.5 B
+keys: C
+wait: 10
+keys:                                    => 1.78
+keys: D
+wait: 10
+keys:                                    => 1.76
+# (2) 60 in, 100 lb (keyed negative): BSA by DuBois; CI for CO 5; BSA by Boyd;
+# f E recalls the stored CO; CI by the Boyd BSA.
+keys: 60 CHS A 100 CHS B
+keys: C
+wait: 10
+keys:                                    => 1.39
+keys: 5 E
+wait: 10
+keys:                                    => 3.59
+keys: D
+wait: 10
+keys:                                    => 1.40
+keys: f E                                => 5.00
+keys: E
+wait: 10
+keys:                                    => 3.57
+# (3) Page 1 (Adult Cath Lab Example): 72.1 in, 191 lb (keyed negative, shown converted to
+# cm and kg); BSA by DuBois; CI for the dye-curve CO 5.73.
+keys: 72.1 CHS A                         => 183.13
+keys: 191 CHS B                          => 86.82
+keys: C
+wait: 10
+keys:                                    => 2.09
+keys: 5.73 E
+wait: 10
+keys:                                    => 2.74

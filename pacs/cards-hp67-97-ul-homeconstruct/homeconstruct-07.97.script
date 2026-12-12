@@ -1,0 +1,25 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Home Construction Estimating, program 7, page 29 (PDF page 33), sample problem: ceiling (80 sq. ft.) and net walls (179 sq. ft.) of bedroom 2, 30 sq. ft. per roll, labor 3 rolls per hour at $11.83
+# The book continues the series: it gives the totals so far as 9808 BF/SF, $2789 material and $3160 labor (R1, R2, R3),
+# stored here. (Program 5's example ends with $2822 material; this page's own results, 2838 = 2789 + 10 + 39, use 2789.)
+switch: 1 0
+keys: 9808 STO 1 2789 STO 2 3160 STO 3
+keys: 11.83 f B                => 11.83
+# ceiling: rolls, paper cost, hours, labor, cost
+keys: 80 ENTER 30 A            => 3.00
+keys: 3.25 B                   => 10.00
+keys: 3 C                      => 1.00
+keys: D                        => 12.00
+keys: E                        => 22.00
+# walls
+keys: 179 ENTER 30 A           => 6.00
+keys: 6.5 B                    => 39.00
+keys: 3 C                      => 2.00
+keys: D                        => 24.00
+keys: E                        => 63.00
+# totals: 9808, 2838 material, 3196 labor, 6034 total
+keys: f A                      => 6034.00
+print: 9808.00 T
+print: 2838.00 Z
+print: 3196.00 Y
+print: 6034.00 X

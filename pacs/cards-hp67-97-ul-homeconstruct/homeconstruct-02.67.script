@@ -1,0 +1,16 @@
+# copied by tools/ul_6797.py from ../97/02 Linear to Board Feet Conversion and Costing.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Home Construction Estimating, program 2, page 6 (PDF page 10), solution(s) with the totals in the Reference(s) box
+# The book writes the DSP 0 results without the point (2713); the display shows 2713.
+# The book labels the second D result (856) "Board ft."; it is the cost of the 2x6 lumber.
+keys: f A 25 f B               => 1.25
+keys: 2 ENTER 4 A .265 B 3256 C => 2713.
+keys: D                        => 719.
+keys: 2 ENTER 6 A .257 B 2665 C => 3331.
+keys: D                        => 856.
+keys: 2 ENTER 12 A .27 B 339 C => 848.
+keys: D                        => 229.
+keys: 1 ENTER 5 A .46 B 850 C  => 443.
+keys: D                        => 204.
+keys: E                        => 7335.
+keys: R/S                      => 2008.

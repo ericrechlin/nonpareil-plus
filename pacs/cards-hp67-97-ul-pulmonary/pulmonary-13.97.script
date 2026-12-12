@@ -1,0 +1,18 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Pulmonary, page 64 (PDF page 70), sample problem; and the Pulmonary Program Series example, page 12 (PDF page 18), cardiac output only
+# Hand-written for each model (print: lines on the 97 only).
+# Print mode MAN (switch 1 position 0), so the tape holds only the program's PRTX output.
+switch: 1 0
+# CAO2 20, CaO2 18, CvO2 15 vol.%, VO2 250 ml/min: Fick CO; E: shunt.
+keys: 20 A 18 B 15 C
+keys: 250 D                              => 8.33
+print: 8.33 ***
+keys: E                                  => 40.00
+print: 40.00 ***
+# Page 12 (series example): the contents CAO2 20.34, CaO2 19.53, CvO2 13.48 vol.% that
+# the series leaves in memory are keyed as printed (page 11-12); VO2 300: CO 4.96.
+# The series' SHUNT 11.85% needs the unrounded contents (the printed ones give 11.81%),
+# so it is not checked here.
+keys: 20.34 A 19.53 B 13.48 C
+keys: 300 D                              => 4.96
+print: 4.96 ***

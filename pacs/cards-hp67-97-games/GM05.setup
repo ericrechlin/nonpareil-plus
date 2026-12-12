@@ -1,0 +1,11 @@
+# Setup for GM05.outputs (PDF 31, Example 1: f a, A, then 201 ENTER 33 before the first E).
+key DEG
+clearflag 0
+key a
+expect 10000.00
+key A
+expect 180.
+input 201
+key ENTER
+input 33
+expect 33.

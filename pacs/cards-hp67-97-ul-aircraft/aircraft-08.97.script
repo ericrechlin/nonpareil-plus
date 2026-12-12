@@ -1,0 +1,6 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Aircraft Operation, page 34 (PDF page 38), sample problems 1-2
+keys: f E 280 B 240.25 C D     => 19.15
+keys: E                        => -16.07
+keys: f E 270 B 160.40 C 15 A D   => -22.94
+keys: E                        => -32.77

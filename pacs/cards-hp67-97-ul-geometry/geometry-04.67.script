@@ -1,0 +1,31 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Geometry, pages 21-22 (PDF pages 25-26), samples 1-3 with their optional outputs, run in order
+# Hand-written for each model: FIX n is f DSP DSP n on the 67; no printer (PRTX is f -x-,
+# a pause of about 5 s), so only the steady display is checked, and "wait: 6" lets the
+# last pause end before the next keys (a key pressed during a pause is lost).
+# SET STATUS: FIX, n = 4 (keyed: f DSP DSP 4).
+keys: f DSP DSP 4
+# Page 21, sample 1 (arc, figure 1): a = 1.125, r = .750: x = .3000, y = .6874;
+# optional f b: b = 1.7185, theta = 23.5782.
+# A leaves the stack's old contents in X (checked so the next key waits for A to stop).
+keys: 1.125 ENTER .75 A                          => 0.0000
+wait: 6
+keys: B                                          => 0.6874
+wait: 6
+keys: f B                                        => 23.5782
+wait: 6
+# Sample 2 (circle, figure 2): b = 1.175, c = .930, r = .405: x1 = 1.3312, y1 = .5563;
+# optional f c: a = 1.0935, theta = 15.6803, alpha = 51.6388.
+keys: 1.175 ENTER .93 ENTER .405 A               => 23.5782
+wait: 6
+keys: C                                          => 0.5563
+wait: 6
+keys: f C                                        => 51.6388
+wait: 6
+# Page 22, sample 3 (two circles, figure 3): a = 1.950, b = .4375, r1 = .500, r2 = .880:
+# x1 = .2002, y1 = .4582, x2 = .3524, y2 = 1.2439; optional f d: c = 1.9985, theta = 12.6454, phi = 10.9612.
+keys: 1.95 ENTER .4375 ENTER .5 ENTER .88 A      => 1.9500
+wait: 6
+keys: D                                          => 1.2439
+wait: 6
+keys: f D                                        => 10.9612

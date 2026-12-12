@@ -1,0 +1,17 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: High-Level Math, page 12 (PDF page 16), sample problem: P*Q
+# Hand-written for the 67: no printer switch and no print: lines; f A shows the nine elements of X
+# with PRTX pauses (33, 56, 0 / 21, 43, 0 / 0, 0, 0) and ends with CLX, so it is given time to end.
+keys: 3 A                                      => 0.00
+keys: 2 R/S 7 R/S 4 R/S 1 R/S 6 R/S 3 R/S      => 3.00
+keys: 2 B                                      => 0.00
+keys: 9 R/S 4 R/S 1 R/S 4 R/S 2 R/S 5 R/S      => 5.00
+keys: C                                        => 0.00
+keys: f A
+wait: 120
+keys:                                          => 0.00
+# The product's elements, read back from X's registers (R1 X11, R2 X12, R4 X21, R5 X22).
+keys: RCL 1                                    => 33.00
+keys: RCL 2                                    => 56.00
+keys: RCL 4                                    => 21.00
+keys: RCL 5                                    => 43.00

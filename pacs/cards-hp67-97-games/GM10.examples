@@ -1,0 +1,30 @@
+# Games Pac I, program 10 Hexapawn: Examples 1 and 2, PDF pages 63-64 (manual 10-06, 10-07).
+# Manual SET STATUS (L10-02): flags 0-3 OFF, DEG, FIX 2. Flags are not tested by the program.
+fix 2
+# f c (human moves first), wait a few seconds, R/S stops the random number generator;
+# the manual says "Ignore display", so no expect here (the value depends on run time).
+key c
+wait 2000000
+key RS
+# PDF63: "If you store .70879 in register 6, the game will proceed as follows".
+input .70879
+store 6
+# Example 1: board position 1 -> calculator responds with move 1.
+input 1
+key A
+wait 2000000
+expect 1.00
+# Board position 13 -> calculator makes the only possible move, 1.
+input 13
+key A
+wait 2000000
+expect 1.00
+# Example 2 (PDF63-64): same opening (board position 1); calculator chooses move 2.
+# Per step 6a (same player first) this continues directly with step 3.
+input 1
+key A
+wait 2000000
+expect 2.00
+# PDF64: punish with B, "Ignore output." (no published value, nothing checked).
+key B
+wait 2000000

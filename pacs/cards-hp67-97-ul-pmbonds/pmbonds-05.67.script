@@ -1,0 +1,20 @@
+# copied by tools/ul_6797.py from ../97/05 Convertible Bond Portfolio Premium Evaluation.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Portfolio Management/Bonds and Notes, page 29 (PDF page 33), sample problem: four issues
+# Prepare: the conversion factors and weights (XXX.XXYY) are stored, then f a initializes.
+keys: 19.7405 STO 0 50.0015 STO 1 28.5601 STO 2 109.5925 STO 3
+keys: f A                              => 0.00
+# A: conversion value (DSP 2); B: premium, DSP 1, or DSP 0 at 100 and over (the book's 123).
+keys: 88 A                             => 44.58
+keys: 20 B                             => 123.
+keys: 80 A                             => 16.00
+keys: 10 B                             => 60.0
+keys: 70 A                             => 24.51
+keys: 20 B                             => 22.5
+keys: 88 A                             => 8.03
+keys: 6 B                              => 33.8
+keys: C                                => 51.8
+# E initializes again and writes the data card (Crd; one side: f a has cleared the
+# secondary registers). The book writes 0.00 after the card; C has left DSP 1, so the
+# display is 0.0.
+keys: E                                => Crd

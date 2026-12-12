@@ -1,0 +1,23 @@
+# copied by tools/ul_6797.py from ../97/10 Multiple Linear Regression.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Options/Technical Stock Analysis, page 47 (PDF page 51), Example 1 (lot depth, frontage and value of 5 lots); print/pause mode off
+# The book shows only the last entry's count; each B runs for a few seconds, so the script waits
+# for it to finish before keying the next point.
+keys: A                        => 0.00
+keys: 70 ENTER 70.8 ENTER 101000 B
+wait: 10
+keys: 90 ENTER 60 ENTER 82190 B
+wait: 10
+keys: 85 ENTER 90 ENTER 170000 B
+wait: 10
+keys: 40 ENTER 70 ENTER 100000 B
+wait: 10
+keys: 100 ENTER 60 ENTER 90000 B  => 5.00
+keys: C                        => -118499.03
+keys: R/S                      => 314.71
+keys: R/S                      => 2892.02
+keys: D                        => 0.98
+keys: 50 ENTER 70 E            => 99678.08
+keys: 75 ENTER 80 E            => 136466.08
+# "if your lot has a depth of 50 feet and a frontage of 10 feet a negative $ value results (-73843.26)"
+keys: 50 ENTER 10 E            => -73843.26

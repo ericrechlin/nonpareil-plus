@@ -1,0 +1,6 @@
+# copied by tools/ul_6797.py from ../97/05 Line of Sight Distance.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Avigation, page 20 (PDF page 24), sample problem: antenna 2000 ft, terrain 1000 ft, distance 100 n.m.
+# f A (initialize) shows 1.00, as the User Instructions (page 21) give.
+keys: f A                      => 1.00
+keys: 1000 A 2000 B 100 D f C  => 4887.18

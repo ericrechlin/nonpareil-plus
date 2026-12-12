@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card-art-anchors version="1" card-file="STD-02-1.xml" image-sha256="74b1f5528fd509e49a011c1c0eaf58c7d0104dd580eda2e8e88306c5f388c6b9" card-sha256="707599934c188d0b5b9a6719b45531f34d0bfcaabf7242fba3522f487f35270c" printed-id="SD-02A">
+  <region key="A" row="normal" x="98" y="104" w="48" h="22" anchor-x2="244">
+    <ink x="100" y="106" w="44" h="18" />
+  </region>
+  <region key="B" row="normal" x="246" y="103" w="47" h="22" anchor-x2="539">
+    <ink x="248" y="105" w="43" h="18" />
+  </region>
+  <region key="C" row="normal" x="380" y="102" w="76" h="23" anchor-x2="836">
+    <ink x="382" y="104" w="72" h="19" />
+  </region>
+  <region key="D" row="normal" x="507" y="102" w="95" h="23" anchor-x2="1109">
+    <ink x="509" y="104" w="91" h="19" />
+  </region>
+  <region key="E" row="normal" x="638" y="102" w="139" h="23" anchor-x2="1415">
+    <ink x="640" y="104" w="135" h="19" />
+  </region>
+  <region key="A" row="shifted" x="86" y="69" w="74" h="23" anchor-x2="246">
+    <ink x="88" y="71" w="70" h="19" />
+  </region>
+  <region key="B" row="shifted" x="253" y="67" w="31" h="23" anchor-x2="537">
+    <ink x="255" y="69" w="27" h="19" />
+  </region>
+  <region key="C" row="shifted" blank="true" />
+  <region key="D" row="shifted" blank="true" />
+  <region key="E" row="shifted" blank="true" />
+</card-art-anchors>

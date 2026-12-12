@@ -1,0 +1,49 @@
+# Golf Example 2, PDF 109-112: every program-printed value (the optional manual
+# 'n f SPACE PRINTx' ID prints are omitted). PRST rows carry T/Z/Y/X labels; PRTX rows ***.
+# HP-67 lists name consecutive equal values once.
+setup GM15.ex2.s01.setup
+# PDF 109: A -> 1, 571, 5, 24
+observe A 1.,571.,5.,24. 1.T,571.Z,5.Y,24.X
+setup GM15.ex2.s02.setup
+# PDF 109: Janet 1 R/S
+observe RS 246.,2.,-325.,11.,325.,-2. 246.T,2.Z,-325.Y,11.X,325.***,-2.***
+setup GM15.ex2.s03.setup
+# PDF 109: D.C. 1 R/S
+observe RS 204.,-8.,-369.,-29.,370.509734,4.455967 204.T,-8.Z,-369.Y,-29.X,370.509734***,4.455967***
+setup GM15.ex2.s04.setup
+# PDF 109: Janet 1 R/S
+observe RS 276.,1.,-49.,9.,50.,-10. 276.T,1.Z,-49.Y,9.X,50.***,-10.***
+setup GM15.ex2.s05.setup
+# PDF 110: D.C. 1 R/S
+observe RS 25.,-65.,-357.,-51.,360.811319,8.046678 25.T,-65.Z,-357.Y,-51.X,360.811319***,8.046678***
+setup GM15.ex2.s06.setup
+# PDF 110: Janet .5 R/S
+observe RS 48.,1.,-1.,1.,2.,-52. 48.T,1.Z,-1.Y,1.X,2.***,-52.***
+setup GM15.ex2.s07.setup
+# PDF 110: D.C. 1 R/S
+observe RS 30.,-53.,-337.,-72.,344.037744,12.002730 30.T,-53.Z,-337.Y,-72.X,344.037744***,12.002730***
+setup GM15.ex2.s08.setup
+# PDF 111: Janet .3 R/S
+observe RS 3.,-7.,1.,-1.,1.,114. 3.T,-7.Z,1.Y,-1.X,1.***,114.***
+setup GM15.ex2.s09.setup
+# PDF 111: D.C. 1 R/S
+observe RS 32.,100.,-348.,-42.,350.755487,6.898699 32.T,100.Z,-348.Y,-42.X,350.755487***,6.898699***
+setup GM15.ex2.s10.setup
+# PDF 111: Janet .2 R/S
+observe RS 0.000000000,0. 0.000000000***,0.***
+setup GM15.ex2.s11.setup
+# PDF 111: D.C. 1 R/S
+observe RS 246.,-1.803671685-01,-104.,-13.,105.,7. 246.T,-1.803671685-01Z,-104.Y,-13.X,105.***,7.***
+setup GM15.ex2.s12.setup
+# PDF 112: D.C. 1 R/S
+observe RS 98.,1.,-7.,1.,7.,-10. 98.T,1.Z,-7.Y,1.X,7.***,-10.***
+setup GM15.ex2.s13.setup
+# PDF 112: D.C. .8 R/S
+observe RS 8.,-12.,2.430006000-03,-2.,2.,90. 8.T,-12.Z,2.430006000-03Y,-2.X,2.***,90.***
+setup GM15.ex2.s14.setup
+# PDF 112: D.C. .3 R/S
+observe RS 0.000000000,1. 0.000000000***,1.***
+setup GM15.ex2.s15.setup
+# PDF 112: A -> hole 2: 2, 399, 4, 22
+observe A 2.,399.,4.,22. 2.T,399.Z,4.Y,22.X
+final 22. 22.

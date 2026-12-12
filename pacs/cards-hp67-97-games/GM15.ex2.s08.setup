@@ -1,0 +1,5 @@
+# PDF 111: f P<>S, Janet: D -> 0.; .3 (optional 97-only ID print omitted)
+press 31,42/16,-51
+key D
+expect 0.
+input .3

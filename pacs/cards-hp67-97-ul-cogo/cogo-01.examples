@@ -1,0 +1,9 @@
+script cogo-01
+# Restore the SET STATUS of the form before the ROM records it on the card.
+key CLX
+fix 4
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

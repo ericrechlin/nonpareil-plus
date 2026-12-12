@@ -1,0 +1,56 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Biology, page 38 (PDF page 42), sample problem (seed .456, n = 10, pairs (1,6), (1,8), (6,9))
+# The printer is set to MAN so the tape holds only E's PRTX output (power-on NORM also prints keys).
+switch: 1 0
+keys: .456 f A                => 0.46
+keys: 10 A                    => 10.
+keys: 1 ENTER 6 B             => 1.
+# Pair (1,6): the book lists nine of the ten values (2, 0, 2, 2, 2, 0, 1, 2, 2,); the tenth is not checked (the wait lets that C finish before D).
+keys: C                       => 2.
+keys: C                       => 0.
+keys: C                       => 2.
+keys: C                       => 2.
+keys: C                       => 2.
+keys: C                       => 0.
+keys: C                       => 1.
+keys: C                       => 2.
+keys: C                       => 2.
+keys: C
+wait: 30
+keys: D                       => 0.
+keys: 1 ENTER 8 B             => 1.
+keys: C                       => 1.
+keys: C                       => 2.
+keys: C                       => 1.
+keys: C                       => 2.
+keys: C                       => 2.
+keys: C                       => 2.
+keys: C                       => 2.
+keys: C                       => 2.
+keys: C                       => 1.
+keys: C                       => 2.
+keys: D                       => -2.
+keys: 6 ENTER 9 B             => 6.
+keys: C                       => 1.
+keys: C                       => 0.
+keys: C                       => 1.
+keys: C                       => 1.
+keys: C                       => 1.
+keys: C                       => 1.
+keys: C                       => 1.
+keys: C                       => 0.
+keys: C                       => 0.
+keys: C                       => 0.
+keys: D                       => -6.
+# E: the true gene sequence, printed (a pause on the 67); the last stays in the display.
+keys: E                       => 9.
+print: 7. ***
+print: 3. ***
+print: 6. ***
+print: 1. ***
+print: 2. ***
+print: 4. ***
+print: 8. ***
+print: 5. ***
+print: 10. ***
+print: 9. ***

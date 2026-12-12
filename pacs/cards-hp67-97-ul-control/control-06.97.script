@@ -1,0 +1,66 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Control Systems, page 24 (PDF page 28), sample problems 1)-3); user instructions page 25 (PDF page 29)
+# Hand-written for each model (print: lines on the 97 only).
+# Print mode MAN (switch 1 position 0): only the program's PRINTX prints.
+switch: 1 0
+# f e (READ) pauses in a loop (steps 193-197), showing the next coefficient number m; a
+# coefficient keyed during a pause sets flag 3 and steps 198-204 store it in R(m) and m in E.
+# On the emulated calculator the first key in a pause ends it, so only a one-key coefficient
+# can be keyed there: problem 1 (1, 2, 1, 4, 4) is keyed in the pauses ("wait: 1.5" lands
+# each key in the next one); for problems 2 and 3 (29, 41, .05 ...) the script stores the
+# coefficients where steps 198-204 put them (a0-a4 in R0-R4, n = 4 in E). The book ends the
+# entry with f d (SAVE) during a pause; the script stops the loop with R/S ("stop:"), then f d.
+# 1) s⁴ + 2s³ + s² + 4s + 4, continuous time: A pauses the first column of the Routh array
+# (1, 2, -1, 12, 4) and shows the number of right-half-plane roots, 2 (unstable).
+keys: f E
+wait: 0.5
+keys: 1
+wait: 1.5
+keys: 2
+wait: 1.5
+keys: 1
+wait: 1.5
+keys: 4
+wait: 1.5
+keys: 4
+wait: 1.5
+stop:
+keys: f D                      => 0.
+keys: A                        => 2.
+print: 2. ***
+# 2) p⁴ + 9p³ + 29p² + 41p + 20 shifted by d = -1.5 (C): the new polynomial, written by E, is
+# p⁴ + 3p³ + 2p² + 1.25p - 1.5625 (also checked in R0-R4).
+keys: 1 STO 0 9 STO 1 29 STO 2 41 STO 3 20 STO 4 4 STO E
+keys: f D                      => 0.
+keys: 1.5 CHS C                => 0.
+print: -1.5000+00 ***
+keys: E                        => 0.
+print: 1.00000+00 ***
+print: 3.00000+00 ***
+print: 2.00000+00 ***
+print: 1.25000+00 ***
+print: -1.56250+00 ***
+keys: DSP 4 RCL 0              => 1.0000
+keys: RCL 1                    => 3.0000
+keys: RCL 2                    => 2.0000
+keys: RCL 3                    => 1.2500
+keys: RCL 4                    => -1.5625
+# 3) z⁴ + .3z³ + .1z² + .05z + .001, discrete time: f c makes the z = (s+1)/(s-1) substitution,
+# 1.451s⁴ + 4.496s³ + 5.806s² + 3.496s + .751 (written by E; also checked in R0-R4); A pauses
+# 1.451, 4.496, 4.678, 2.774, 0.751 and stops with 0. (no RHP roots: stable).
+keys: 1 STO 0 .3 STO 1 .1 STO 2 .05 STO 3 .001 STO 4 4 STO E
+keys: f D                      => 0.
+keys: f C                      => 0.
+keys: E                        => 0.
+print: 1.45100+00 ***
+print: 4.49600+00 ***
+print: 5.80600+00 ***
+print: 3.49600+00 ***
+print: 7.51000-01 ***
+keys: DSP 3 RCL 0              => 1.451
+keys: RCL 1                    => 4.496
+keys: RCL 2                    => 5.806
+keys: RCL 3                    => 3.496
+keys: RCL 4                    => 0.751
+keys: A                        => 0.
+print: 0. ***

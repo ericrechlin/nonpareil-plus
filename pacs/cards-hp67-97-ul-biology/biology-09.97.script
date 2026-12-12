@@ -1,0 +1,23 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Biology, page 43 (PDF page 47), sample problems 1-3
+# Problem 1 (h = .1, t = .5, u = 1E-4, q0 = 1E-3): qe after about 10 minutes of running, then n.
+keys: 0 STO 8 .1 ENTER .5 ENTER EEX 4 CHS ENTER EEX 3 CHS A
+wait: 1200
+keys:                                          => 1.97 -03
+keys: RCL 7                                    => 1.50 02
+# Problem 2 (h = .5, t = 1, u = q0 = 1E-6): q2, then qe.
+keys: 2 STO 8 .5 ENTER 1 ENTER EEX 6 CHS ENTER A => 1.75 -06
+keys: 0 STO 8 R/S
+wait: 1200
+keys:                                          => 2.00 -06
+# Problem 3 (q0 = u = 1E-5, h = .1, F = .1, t = 1): q2, q10, qe (about 3 minutes), n = |RI| + 10.
+keys: EEX 5 CHS STO 1 STO 5 2 STO I 1 ENTER .1 ENTER .1 E => 2.47 -05
+# Eight generations take more than the 30 s a check waits, so the script lets the run go on first.
+keys: 8 STO I R/S
+wait: 300
+keys:                                          => 4.74 -05
+keys: 0 STO I R/S
+wait: 600
+keys:                                          => 5.26 -05
+# [I] [ABS]: RCL I, then ABS (f yˣ on the 97).
+keys: RCL I f yˣ 10 +                          => 4.70 01

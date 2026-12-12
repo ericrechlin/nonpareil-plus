@@ -1,0 +1,31 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Games, page 41 (PDF page 45), sample problem: start number 9 (f b), kick-off from team 1's 35 (status 35.01, f a), and the seven plays of the table (outcome -Gain- and status, and the resets)
+# Hand-written for the 67: P⇄S is f CHS, and the gains (PRTX, printed on the
+# 97) are 5-second pauses here.
+# The data card (page 44) is keyed in: R0-R9, then S0-S3 through P⇄S (f CHS on the 67).
+# Each play: the play number, E, then the defense (A-D; plays above 9 use
+# the stunt defense by themselves): the gain shows in a PRTX pause and the new
+# status shows (yd.DP: yard line, down, player); E for a play of 1-9
+# stops on 0.00 for the defense key.
+keys: .5284163 STO 0 2 STO 1 6.001 STO 2 9.002 STO 3 12.003 STO 4
+keys: 15.004 STO 5 17.105 STO 6 21.404 STO 7 24.503 STO 8 36.802 STO 9
+keys: f CHS 17.013 STO 0 13.006 STO 1 17.106 STO 2 25.002 STO 3 f CHS
+keys: 9 f B
+wait: 5
+keys: 35.01 f A                => 35.01
+keys: 10 E                     => 94.11
+keys: 6.02 f A                 => 6.02
+keys: 13 E                     => 36.12
+keys: 3 E                      => 0.00
+keys: B                        => 40.22
+keys: 6 E                      => 0.00
+keys: B                        => 39.32
+keys: 9 E                      => 0.00
+keys: D                        => 64.42
+keys: 64.12 f A                => 64.12
+keys: 5 E                      => 0.00
+keys: C                        => 92.22
+keys: 92.12 f A                => 92.12
+keys: 7 E                      => 0.00
+keys: B                        => 106.22
+keys: 97.12 f A                => 97.12

@@ -1,0 +1,5 @@
+# Setup for GM05.outputs (PDF 33, Example 3 second shot: 85 ENTER 20).
+input 85
+key ENTER
+input 20
+expect 20.

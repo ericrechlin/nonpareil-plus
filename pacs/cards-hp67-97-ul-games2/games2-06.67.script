@@ -1,0 +1,33 @@
+model: 67
+# Hand-written for the 67 (P⇄S is f CHS there).
+source: HP-67/97 Users' Library Solutions: Games of Chance, pages 29-30 (PDF pages 33-34), the wheel of page 29 and sample problems 1)-4)
+# The wheel is the book's data card (page 29), keyed in here instead: R50-R57 are
+# S0-S7 (stored through P⇄S, which is f CHS on the 67), R0-R9, and 10 in RD.
+keys: 446124223 STO 0
+keys: 255333466 STO 1
+keys: 256556334 STO 2
+keys: 112135336 STO 3
+keys: 1364444226 STO 4           # R54 has ten digits as printed (three 3-digit combinations expected); unused by the examples
+keys: 145166245 STO 5
+keys: 366235122 STO 6
+keys: 346555126 STO 7
+keys: f CHS
+keys: 114266133 STO 0
+keys: 246155146 STO 1
+keys: 666116123 STO 2
+keys: 244335134 STO 3
+keys: 445225111 STO 4
+keys: 566234355 STO 5
+keys: 455156113 STO 6
+keys: 356233144 STO 7
+keys: 222344345 STO 8
+keys: 115224236 STO 9
+keys: 10 STO D
+# A shows the winning combination by PSE (DSP 0), then stops on the total won.
+# Settled: the book shows the seed in SCI 9 (3.657891000-01); under the form's
+# SET STATUS (FIX 2) the same value shows as 0.37, which is checked.
+keys: .3657891 E               => 0.37
+keys: 246 A                    => -1.00
+keys: 14 A                     => -3.00
+keys: 235 A                    => -2.00
+keys: 36 A                     => -2.00

@@ -1,0 +1,9 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Games of Chance, page 42 (PDF page 46), sample race (seed .1236987), with the tables A-F and the race chart E
+# Hand-written for the 67 (no printer: the odds, tips and payoffs are shown by
+# -x- pauses; the 97 script checks them as printed). Card 1 ends on 0., card 2's
+# race on the finish order 8 2 7 4 1 6 5 3, and B on the finish order again.
+keys: .1236987 STO E
+keys: A
+wait: 300
+keys:                          => 0.

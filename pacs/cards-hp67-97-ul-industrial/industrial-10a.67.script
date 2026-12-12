@@ -1,0 +1,18 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Industrial Engineering, pages 68-70 (PDF pages 72-74): the sample system (page 68), entered per the User Instructions (page 70); the determinant example's values c1 ... c5 (page 69: shown after s2, t3, u4, v5 and w6; c4 is the A55 shown once card 2/2 is in); the solution r ... w (page 68); the inverse (page 69: one run per column of the identity matrix as k)
+# Hand-written for the 67: FIX n is f DSP DSP n, SCI n is g DSP DSP n.
+# Card 2/2: the book engages it right after v5 R/S, to be read in the PAUSE after g MERGE (steps
+# 053-054). A card: line there does not merge (tried: card: right after the v5 R/S, and after waits
+# of 0.2 to 2.4 s; the run goes on to step 055 and stops showing 17442.00, and the card then loads as a
+# new program and the run ends in Error), so the script takes the book's own way for a missed card
+# (User Instructions steps 9-11): g MERGE (g #41), read card 2/2 (card: has a second calculator
+# write it, both sides, and this one read it, its ROM doing the MERGE), R/S, which shows A55.
+# Display settings are the script's, chosen to show the book's digits: FIX 4 for c4, FIX 3 for
+# c5, SCI 9 for the ten-digit solutions, FIX 8 for the inverse.
+keys: 17 A
+keys: 34 R/S 170 R/S 748 R/S 3816.5 R/S 19669 R/S 1781.6 R/S
+keys: 34 R/S 170 R/S                     => 102.00
+keys: 748 R/S 3816.5 R/S 19669 R/S 105325.625 R/S 4864.65 R/S
+keys: 170 R/S 748 R/S 3816.5 R/S         => 484.50
+keys: 19669 R/S 105325.625 R/S 573286.75 R/S 22810.975 R/S
+keys: 748 R/S 3816.5 R/S 19669 R/S 105325.625 R/S => 2180.25

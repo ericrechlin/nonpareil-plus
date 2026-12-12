@@ -1,0 +1,30 @@
+# copied by tools/ul_6797.py from ../97/09 Bond Yield to Maturity.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Portfolio Management/Bonds and Notes, page 53 (PDF page 57), sample problems 1) and 2)
+# SET STATUS FIX 3 (A shows 100.000). D ends in DSP 2, so it shows the current yield as
+# 6.25; the book writes every result with three decimals (6.250), and the next entries
+# (B's accrued interest 20.660, A's 100.000) as in DSP 3. After each D the script checks
+# the current yield again in DSP 3 (the book's digits) and leaves DSP 3 set.
+keys: DSP 3                             => 0.000
+# 1) Settlement 2/10/1977: 5's due 6/1/1987 at 80, and 8.75's due 5/15/1989 at 108.
+keys: 2.1077 A                          => 100.000
+keys: 6.0187 ENTER 5 B                  => 9.583
+keys: 80 C                              => 7.866
+keys: D                                 => 6.25
+keys: DSP 3                             => 6.250
+keys: 5.1589 ENTER 8.75 B               => 20.660
+keys: 108 C                             => 7.726
+keys: D                                 => 8.10
+keys: DSP 3                             => 8.102
+# 2) Settlement 5/6/1977, the first bond at 75, 82, 87.024.
+keys: 3.0677 A                          => 100.000
+keys: 6.0187 ENTER 5 B                  => 13.194
+keys: 75 C                              => 8.744
+keys: D                                 => 6.67
+keys: DSP 3                             => 6.667
+keys: 82 C                              => 7.555
+keys: D                                 => 6.10
+keys: DSP 3                             => 6.098
+keys: 87.024 C                          => 6.777
+keys: D                                 => 5.75
+keys: DSP 3                             => 5.746

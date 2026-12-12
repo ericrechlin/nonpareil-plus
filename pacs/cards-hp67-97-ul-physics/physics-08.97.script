@@ -1,0 +1,37 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Physics, page 38 (PDF page 42), sample problem (30/06, 165 grain, C = 0.470, 2800 ft/s, 100 yd intervals to 200 yd); data card page 39
+switch: 1 0                    # print mode MAN: only PRTX prints
+# The data card (register printout, page 39) is keyed in: S0-S9 through P⇄S (f CLx on the 97), then B-E.
+keys: 4.064882535 EEX 3 CHS STO 0 1.55 STO 1 1.247951766 EEX 3 CHS STO 2 1.7 STO 3
+keys: 1.316 EEX 8 CHS STO 4 2 STO 5 9.56978763 EEX 3 CHS STO 6 3 STO 7 6.336817507 EEX 14 CHS STO 8 5 STO 9
+keys: f CLx
+keys: 1800 STO B 1370 STO C 1230 STO D 970 STO E
+# The book prints the muzzle velocity and bullet weight as 2800. and 165.: the calculator was in DSP 0
+# (the form's SET STATUS FIX, n written "2, 4, 0"; the program itself sets DSP 0 only after them).
+keys: DSP 0
+keys: .470 STO 6 300 STO 7 601 STO 8 165 STO 9 2800 STO A
+# Flags 0 (print) and 1 (energy and rise) set, as the Solution says.
+keys: f #21 0 f #21 1
+keys: A
+print: 2800. ***
+print: 165. ***
+print: 0.470 ***
+print: 100. ***
+print: 2588. ***
+print: 2454. ***
+print: 0.1114 ***
+print: 0.60 ***
+print: 2.33 ***
+print: 200. ***
+print: 2385. ***
+print: 2084. ***
+print: 0.2320 ***
+print: 2.60 ***
+print: 9.86 ***
+wait: 30
+# The printer's 0 and 8 look alike on the scan (2800. and 100. show the same glyph as the 8s): the velocity at
+# 100 yd is read 2588. and the time at 200 yd 0.2320, as the page's equations give them (V1 = sqrt(2800^2 -
+# (600/0.47) 4.064882535e-3 2800^1.55) = 2587.8; t = 600/(2800+2587.8) + 600/(2587.8+2384.7) = 0.2320).
+# The last velocity is left in R4 and the flight time in R5 (the values printed above).
+keys: DSP 0 RCL 4              => 2385.
+keys: DSP 4 RCL 5              => 0.2320

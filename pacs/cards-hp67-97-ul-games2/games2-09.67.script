@@ -1,0 +1,22 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Games of Chance, page 49 (PDF page 53), sample problem (seed .4209675813, seven entries) and its solution
+# Hand-written for the 67 (no printer: the payoffs are -x- pauses); the 97
+# script checks them as printed.
+# The prompts 1, 2, 1, 2, 3 ... are the User Instructions' "prompting digits" (page 50).
+keys: E                        => 1.
+keys: .4209675813 R/S          => 2.
+keys: 7 R/S                    => 1.
+keys: 19432 R/S                => 2.
+keys: 9220 R/S                 => 3.
+keys: 17629 R/S                => 4.
+keys: 15800 R/S                => 5.
+keys: 11690 R/S                => 6.
+keys: 12430 R/S                => 7.
+keys: 18680 R/S                => 0.
+# D runs the race ("90-120 seconds"): 6 won, 2 placed, 7 showed.
+keys: D
+wait: 400
+keys:                          => 627.
+keys: A                        => 0.
+keys: B                        => 0.
+keys: C                        => 0.

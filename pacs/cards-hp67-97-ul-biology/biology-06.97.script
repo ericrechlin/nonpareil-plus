@@ -1,0 +1,17 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Biology, pages 27-28 (PDF pages 31-32), sample problems 1, 2 and 3
+# 1: cell cycle time 24 hours, total 3500 cells; G1 1500, S 500, G2 1000, M 500.
+keys: 24 ENTER 3500 f A
+keys: 1500 ENTER 500 ENTER 1000 ENTER 500 A     => 3500.00
+keys: B                                         => 8.35
+keys: C                                         => 3.30
+keys: D                                         => 7.73
+keys: E                                         => 4.62
+# 2: prophase 350, metaphase 70, anaphase 50, telophase 30.
+keys: 350 ENTER 70 ENTER 50 ENTER 30 A           => 500.00
+keys: B                                         => 3.17
+keys: C                                         => 0.67
+keys: D                                         => 0.49
+keys: E                                         => 0.30
+# 3: t = 48 hours, n0 = 100,000, n = 500,000.
+keys: 48 ENTER 1 EEX 5 ENTER 5 EEX 5 f B          => 20.67

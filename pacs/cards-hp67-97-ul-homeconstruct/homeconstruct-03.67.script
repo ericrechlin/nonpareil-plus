@@ -1,0 +1,4 @@
+# copied by tools/ul_6797.py from ../97/03 Framing Board Feet.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Home Construction Estimating, program 3, page 10 (PDF page 14), solution: L1 47, L2 63, width 30, 200 ft of interior walls
+keys: 47 A 63 B 30 C 200 D     => 9289.34

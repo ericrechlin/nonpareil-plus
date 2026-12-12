@@ -1,0 +1,11 @@
+# copied by tools/ul_6797.py from ../67/05 Learning Curve.script
+model: 97
+source: HP-67/97 Users' Library Solutions: Industrial Engineering, page 32 (PDF page 36), sample problem
+# A (A ENTER alpha) stores A and b and shows alpha; B gives the unit value y(n);
+# C (ni ENTER nf) the average unit value; D (n ENTER yn ENTER A) the factor alpha.
+keys: 500 ENTER .90 A          => 0.90
+keys: 1000 B                   => 174.97
+keys: 1001 ENTER 1600 C        => 168.38
+keys: 2000 ENTER 150 ENTER 500 D  => 0.90
+# the book writes alpha to four places (.8960): DSP 4 shows them.
+keys: DSP 4                    => 0.8960

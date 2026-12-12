@@ -1,0 +1,8 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Antennas, page 55 (PDF page 59), sample problems 1-6, run in order
+keys: 90 A                     => 1.57
+keys: 1 R/S A                  => 57.30
+keys: 100 D                    => 30.48
+keys: 100 R/S D                => 328.08
+keys: 5 f E C                  => 8.04
+keys: 50 f B f D               => 1617.80

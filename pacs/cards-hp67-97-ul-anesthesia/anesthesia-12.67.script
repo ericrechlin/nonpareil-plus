@@ -1,0 +1,15 @@
+# copied by tools/ul_6797.py from ../97/12 Anesthesia Vapor Pressure of Cyclopropane.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Anesthesia, page 52 (PDF page 56), sample problems 1-4; data card from the register contents, page 54 (PDF page 58)
+# SET STATUS: FIX 2 (the power-on setting). The data card (side 1) is keyed in from the
+# register contents.
+keys: 6.64481 STO 0 723.3158 STO 1 225.699 STO 2 42.08 STO 3 1.45 STO 4
+# (1) Pv at -33 C in mm Hg, then in atm.
+keys: 33 CHS A                         => 778.41
+keys: R/S                              => 1.02
+# (2) Pv at -60 C in mm Hg, then in atm.
+keys: 60 CHS A                         => 190.36
+keys: R/S                              => 0.25
+# (3) 4500 ft; (4) 1000 m: atmospheric pressure.
+keys: 4500 CHS B                       => 641.84
+keys: 1000 B                           => 672.13

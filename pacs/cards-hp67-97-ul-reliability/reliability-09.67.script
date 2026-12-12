@@ -1,0 +1,20 @@
+# copied by tools/ul_6797.py from ../97/09 Systems Reliability - Series and Parallel with Same Failure Rate.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Reliability/QA, pages 39-40 (PDF pages 43-44), sample problem: 2 diodes 2.0E-6, 3 transistors 10.0E-6, 1 capacitor 1.0E-6, 2 resistors 2.0E-6 per hour; t = 1000 hours, n = 3 (complete keystrokes, page 40)
+# The keystroke page also shows the display while each lambda is keyed in; only the results are checked.
+# SCI 9 fills the display, so the book's "4.000000000  -06" shows as "4.000000000-06" (no gap before the exponent).
+keys: A                        => 0.00
+keys: 2 EEX 6 CHS ENTER 2 ×
+keys: B                        => 4.000000000-06
+keys: 10 EEX 6 CHS ENTER 3 ×
+keys: B                        => 3.400000000-05
+keys: EEX 6 CHS ENTER 1 ×      => 1.000000000-06
+keys: B                        => 3.500000000-05
+keys: 2 EEX 6 CHS ENTER 2 ×
+keys: B                        => 3.900000000-05
+keys: 1000 C                   => 0.961751
+keys: R/S                      => 0.038249
+keys: 3 D                      => 0.889585
+keys: R/S                      => 0.110415
+keys: 3 E                      => 0.000056
+keys: R/S                      => 0.999944

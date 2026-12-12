@@ -1,0 +1,10 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Games of Chance, page 7 (PDF page 11), sample problem "Twenty-six"
+# Hand-written for the 67: no printer (PRTX pauses), and the Thirty-six examples
+# (pages 8-9) are not scripted here: they need CHS/CLX pressed inside the PSE of a
+# running loop, and on the emulated 67 a press outside a narrow, drifting window
+# halts the program instead (the 97 script runs them).
+keys: .231659 E                => 0.23
+keys: 4 A
+wait: 450
+keys:                          => -0.25

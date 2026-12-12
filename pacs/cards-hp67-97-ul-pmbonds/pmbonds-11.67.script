@@ -1,0 +1,21 @@
+# copied by tools/ul_6797.py from ../97/11 U.S. Treasury Bill Valuation.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Portfolio Management/Bonds and Notes, page 64 (PDF page 68), sample problems a)-c)
+# A shows the quote date's day of the year, B the days between dates (the book's table also
+# gives the due date's day of the year, 135, 79, 15, which is not displayed). Total value
+# is shown without the book's "$" and comma.
+# a) 100,000 due 5/15, bid 5.75, ask 5.5, quoted 2/10.
+keys: 2.10 A                            => 41.00
+keys: 5.15 B                            => 94.00
+keys: 5.75 C 5.5 C                      => 98.53
+keys: 100000 D                          => 98531.25
+# b) 50,000 due 3/20, bid 5.5, ask 5.25, quoted 11/15.
+keys: 11.15 A                           => 319.00
+keys: 3.20 B                            => 125.00
+keys: 5.5 C 5.25 C                      => 98.13
+keys: 50000 D                           => 49066.84
+# c) 70,000 due 1/15, bid 5.25, ask 5.0, quoted 12/10.
+keys: 12.10 A                           => 344.00
+keys: 1.15 B                            => 36.00
+keys: 5.25 C 5.0 C                      => 99.49
+keys: 70000 D                           => 69641.25

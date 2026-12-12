@@ -1,0 +1,47 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Industrial Engineering, page 52 (PDF page 56), sample problem: a 2 x 4 fixed effects ANOVA, two levels of social reinforcement (A1, A2) and four of deprivation (B1-B4), 4 per cell
+# The printer is set to MAN so the tape holds only the program's PRTX output (flag 1 is not
+# set: the book's solution does not press D). Each B shows n_k, the count in the cell (User
+# Instructions step 6); the cell's last entry shows n_k (PAUSE) and then the cell number: the
+# book's "4.00/1.00" ... "4.00/8.00".
+switch: 1 0
+keys: 2 ENTER 4 ENTER 4 A      => 0.00
+keys: 3 B                      => 1.00
+keys: 6 B                      => 2.00
+keys: 3 B                      => 3.00
+keys: 3 B                      => 1.00
+keys: 4 B                      => 1.00
+keys: 5 B                      => 2.00
+keys: 4 B                      => 3.00
+keys: 3 B                      => 2.00
+keys: 7 B                      => 1.00
+keys: 8 B                      => 2.00
+keys: 7 B                      => 3.00
+keys: 6 B                      => 3.00
+keys: 7 B                      => 1.00
+keys: 8 B                      => 2.00
+keys: 9 B                      => 3.00
+keys: 8 B                      => 4.00
+keys: 1 B                      => 1.00
+keys: 2 B                      => 2.00
+keys: 2 B                      => 3.00
+keys: 2 B                      => 5.00
+keys: 2 B                      => 1.00
+keys: 3 B                      => 2.00
+keys: 4 B                      => 3.00
+keys: 3 B                      => 6.00
+keys: 5 B                      => 1.00
+keys: 6 B                      => 2.00
+keys: 5 B                      => 3.00
+keys: 6 B                      => 7.00
+keys: 10 B                     => 1.00
+keys: 10 B                     => 2.00
+keys: 9 B                      => 3.00
+keys: 11 B                     => 8.00
+# Card 1's C: SS total, SS row, SS col (printed within 3 s), then the PAUSE (step 224) in
+# which card 2 is read: it runs from its step 001.
+keys: C
+wait: 3
+print: 235.50 ***
+print: 3.13 ***
+print: 194.50 ***

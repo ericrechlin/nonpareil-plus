@@ -1,0 +1,19 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Medical Practitioner, pages 49-50 (PDF pages 55-56), examples 1 and 2; print mode off (flag 0 clear)
+# Example 1: $70,000 property, 13.75%, ten yearly cash flows.
+keys: 70000 A                  => 70000.00
+keys: 13.75 B                  => 13.75
+keys: 14000 D                  => -57692.31
+keys: 11000 D                  => -49190.92
+keys: 3 C 10000 D              => -31172.57
+keys: 9100 D                   => -26971.76
+keys: 2 C 9000 D               => -20108.39
+keys: E                        => 8.00
+keys: 4500 D                   => -18696.99
+keys: 71000 D                  => 879.93
+# Example 2: purchase vs lease at 15%; the net cash costs are entered as positive flows.
+keys: 0 A                      => 0.00
+keys: 15 B                     => 15.00
+keys: 533 D 948 D 1375 D 1815 D 2270 D => 4250.71
+keys: 0 A                      => 0.00
+keys: 5 C 1310 D               => 4391.32

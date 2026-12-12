@@ -1,0 +1,245 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-taxes1978" name="Users' Library Solutions: 1978 Taxes" />
+  <card kind="hp67-xml">
+    <pac>ul-taxes1978</pac>
+    <id>taxes1978-01-1</id>
+    <file>taxes1978-01-1.xml</file>
+    <title>01 Income Tax Planning - I (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: 1978 Taxes, PDF 7-14, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">START</label>
+    <label key="B">OTI; f: ↓——— S T O R E —...</label>
+    <label key="C">C G</label>
+    <label key="D">4 YR TI</label>
+    <label key="E">RUN</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1978</pac>
+    <id>taxes1978-01-2</id>
+    <file>taxes1978-01-2.xml</file>
+    <title>01 Income Tax Planning - I (side 2/2)</title>
+    <steps>93</steps>
+    <provenance>UL Solutions: 1978 Taxes, PDF 7-14, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">START</label>
+    <label key="B">OTI; f: ↓——— S T O R E —...</label>
+    <label key="C">C G</label>
+    <label key="D">4 YR TI</label>
+    <label key="E">RUN</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1978</pac>
+    <id>taxes1978-02-1</id>
+    <file>taxes1978-02-1.xml</file>
+    <title>02 Federal Income Tax - Single, Tax Table A (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: 1978 Taxes, PDF 15-19, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">SINGLE</label>
+    <label key="B">RATE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1978</pac>
+    <id>taxes1978-02-2</id>
+    <file>taxes1978-02-2.xml</file>
+    <title>02 Federal Income Tax - Single, Tax Table A (side 2/2)</title>
+    <steps>74</steps>
+    <provenance>UL Solutions: 1978 Taxes, PDF 15-19, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">SINGLE</label>
+    <label key="B">RATE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1978</pac>
+    <id>taxes1978-03-1</id>
+    <file>taxes1978-03-1.xml</file>
+    <title>03 Federal Income Tax - Joint or Separate, Tax Tables B and C (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: 1978 Taxes, PDF 20-24, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">JOINT</label>
+    <label key="B">SEPARATE</label>
+    <label key="C">RATE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1978</pac>
+    <id>taxes1978-03-2</id>
+    <file>taxes1978-03-2.xml</file>
+    <title>03 Federal Income Tax - Joint or Separate, Tax Tables B and C (side 2/2)</title>
+    <steps>103</steps>
+    <provenance>UL Solutions: 1978 Taxes, PDF 20-24, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">JOINT</label>
+    <label key="B">SEPARATE</label>
+    <label key="C">RATE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1978</pac>
+    <id>taxes1978-04-1</id>
+    <file>taxes1978-04-1.xml</file>
+    <title>04 Federal Income Tax - Single (Unmarried) Taxpayers (Schedule X) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: 1978 Taxes, PDF 25-30, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">TAX</label>
+    <label key="B">RATE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1978</pac>
+    <id>taxes1978-04-2</id>
+    <file>taxes1978-04-2.xml</file>
+    <title>04 Federal Income Tax - Single (Unmarried) Taxpayers (Schedule X) (side 2/2)</title>
+    <steps>106</steps>
+    <provenance>UL Solutions: 1978 Taxes, PDF 25-30, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">TAX</label>
+    <label key="B">RATE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1978</pac>
+    <id>taxes1978-05-1</id>
+    <file>taxes1978-05-1.xml</file>
+    <title>05 Federal Income Tax - Joint or Separate (Schedule Y) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: 1978 Taxes, PDF 31-36, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">MARRIED FILING JOINTLY</label>
+    <label key="B">TRUST/ESTATE MARRIED FILING SEPARATELY</label>
+    <label key="C">TOP BRACKET RATE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1978</pac>
+    <id>taxes1978-05-2</id>
+    <file>taxes1978-05-2.xml</file>
+    <title>05 Federal Income Tax - Joint or Separate (Schedule Y) (side 2/2)</title>
+    <steps>111</steps>
+    <provenance>UL Solutions: 1978 Taxes, PDF 31-36, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">MARRIED FILING JOINTLY</label>
+    <label key="B">TRUST/ESTATE MARRIED FILING SEPARATELY</label>
+    <label key="C">TOP BRACKET RATE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1978</pac>
+    <id>taxes1978-06-1</id>
+    <file>taxes1978-06-1.xml</file>
+    <title>06 Schedule TC Tax Computation Schedule Form 1040 (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: 1978 Taxes, PDF 37-41, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">EX; f: FS</label>
+    <label key="B">TTI</label>
+    <label key="C">TAX</label>
+    <label key="E">RUN</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1978</pac>
+    <id>taxes1978-06-2</id>
+    <file>taxes1978-06-2.xml</file>
+    <title>06 Schedule TC Tax Computation Schedule Form 1040 (side 2/2)</title>
+    <steps>28</steps>
+    <provenance>UL Solutions: 1978 Taxes, PDF 37-41, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">EX; f: FS</label>
+    <label key="B">TTI</label>
+    <label key="C">TAX</label>
+    <label key="E">RUN</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1978</pac>
+    <id>taxes1978-07-1</id>
+    <file>taxes1978-07-1.xml</file>
+    <title>07 Tax Deduction Schedule A Form 1040 Medical and Dental</title>
+    <steps>92</steps>
+    <provenance>UL Solutions: 1978 Taxes, PDF 42-46, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">INS. PREM</label>
+    <label key="B">M &amp; D</label>
+    <label key="C">A.G.I.</label>
+    <label key="D">DR. HP.</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1978</pac>
+    <id>taxes1978-08-1</id>
+    <file>taxes1978-08-1.xml</file>
+    <title>08 Maxtax, Mintax, Alternative Tax - Joint Returns (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: 1978 Taxes, PDF 47-51, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">A</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1978</pac>
+    <id>taxes1978-08-2</id>
+    <file>taxes1978-08-2.xml</file>
+    <title>08 Maxtax, Mintax, Alternative Tax - Joint Returns (side 2/2)</title>
+    <steps>107</steps>
+    <provenance>UL Solutions: 1978 Taxes, PDF 47-51, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">A</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1978</pac>
+    <id>taxes1978-09-1</id>
+    <file>taxes1978-09-1.xml</file>
+    <title>09 Income Averaging Schedule G - Married (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: 1978 Taxes, PDF 52-56, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Joint A</label>
+    <label key="B">Separate B</label>
+    <label key="C">Joint C</label>
+    <label key="D">Separate D</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1978</pac>
+    <id>taxes1978-09-2</id>
+    <file>taxes1978-09-2.xml</file>
+    <title>09 Income Averaging Schedule G - Married (side 2/2)</title>
+    <steps>53</steps>
+    <provenance>UL Solutions: 1978 Taxes, PDF 52-56, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Joint A</label>
+    <label key="B">Separate B</label>
+    <label key="C">Joint C</label>
+    <label key="D">Separate D</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1978</pac>
+    <id>taxes1978-10-1</id>
+    <file>taxes1978-10-1.xml</file>
+    <title>10 Federal Estate-Gift Tax - 1977 and Later (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: 1978 Taxes, PDF 57-61, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">TAXABLE↑ RUN</label>
+    <label key="B">RATE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1978</pac>
+    <id>taxes1978-10-2</id>
+    <file>taxes1978-10-2.xml</file>
+    <title>10 Federal Estate-Gift Tax - 1977 and Later (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: 1978 Taxes, PDF 57-61, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">TAXABLE↑ RUN</label>
+    <label key="B">RATE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1978</pac>
+    <id>taxes1978-11-1</id>
+    <file>taxes1978-11-1.xml</file>
+    <title>11 Federal Estate Tax Credit for State Taxes Paid (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: 1978 Taxes, PDF 62-66, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">CREDIT</label>
+    <label key="B">RATE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1978</pac>
+    <id>taxes1978-11-2</id>
+    <file>taxes1978-11-2.xml</file>
+    <title>11 Federal Estate Tax Credit for State Taxes Paid (side 2/2)</title>
+    <steps>47</steps>
+    <provenance>UL Solutions: 1978 Taxes, PDF 62-66, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">CREDIT</label>
+    <label key="B">RATE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1978</pac>
+    <id>taxes1978-12-1</id>
+    <file>taxes1978-12-1.xml</file>
+    <title>12 Estate-Gift Tax Portfolio Valuation</title>
+    <steps>110</steps>
+    <provenance>UL Solutions: 1978 Taxes, PDF 67-71, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Date 1; f: Price Quotes</label>
+    <label key="B">Date 2</label>
+    <label key="C">Print 0 or 1</label>
+    <label key="D">Correct Error</label>
+    <label key="E">Total; f: n↑N Accum.</label>
+  </card>
+</library>

@@ -1,0 +1,9 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: 1978 Taxes, page 3 (PDF page 9), sample problem (joint return, 1977); tax table data card 2, married-joint, recorded as page 5 (PDF page 11) says
+# Hand-written for the 67 (P⇄S is f P⇄S, W/DATA is f ENTER). Step 1 of the page 5 instructions:
+# card 2 of the married-joint tax table is recorded on a data card (two sides); every amount
+# of the example is on card 2.
+keys: 2.0402 STO 0 40.0121448 STO 1 44.0140650 STO 2 52.0180653 STO 3 64.0244255 STO 4
+keys: 76.0310258 STO 5 88.0379860 STO 6 100.0451862 STO 7 120.0575864 STO 8 140.0703866 STO 9
+keys: #31 #42 160.0835868 STO 0 180.0971869 STO 1 200.1109870 STO 2 52000 STO 3 #31 #42
+keys: f ENTER                          => Crd

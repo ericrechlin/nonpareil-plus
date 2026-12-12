@@ -1,0 +1,17 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Marketing/Sales, page 25 (PDF page 29), sample problem (C1 975, C100 643; N 10,000)
+keys: 975 A                    => 0.00
+keys: 643 C                    => 0.00
+keys: 100 D                    => 0.00
+# the book writes .94 (learning factor r); FIX 2 shows 0.94
+keys: B                        => 0.94
+keys: B                        => 0.00
+keys: 10000 D                  => 0.00
+keys: C                        => 424.05
+# E takes j from X and i from Y: pressed right after C, as the book does, j is
+# the displayed 424.05 and i is 0 (the stack C leaves), so E gives
+# C1 x j^k / (1 + k) with k = log r / log 2: 620.358 (both calculators show
+# 620.36; the book prints 620.34). Not the average of units 1-10,000 (466.13 by
+# page 24's formula with i = 1, j = 10,000). Kept as printed; fails.
+# Settled: the book prints 620.34; C1 x j^k / (1 + k) from the book's own inputs is 620.358 (worked separately); no rounding of r gives 620.34.
+keys: E                        => 620.36

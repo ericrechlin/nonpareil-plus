@@ -1,0 +1,18 @@
+# copied by tools/ul_6797.py from ../67/09 Kinetics Using Lineweaver-Burk or Hofstee Plots.script
+model: 97
+source: HP-67/97 Users' Library Solutions: Chemistry, page 45 (PDF page 49), sample problem (Lineweaver-Burk, without and with 6 mM inhibitor)
+# A shows n + 1, which is the next substrate concentration for S = 1, 2, 3: the book keys only V for those.
+# C pauses on r^2 and a and then shows b; D pauses on Vmax and then shows Km; the steady value is checked.
+keys: DSP 4 f B                => 1.0000
+keys: 40 A 69 A 88 A 10 ENTER 160 A 15 ENTER 185 A  => 6.0000
+# r^2 .9996, a .0042 (pauses)
+keys: C                        => 0.0209
+# Vmax 240.8340 (pause)
+keys: D                        => 5.0275
+keys: 6.00 f A                 => 1.0000
+keys: 24 A 44 A 60 A 10 ENTER 126 A 15 ENTER 158 A  => 6.0000
+# r^2 .9999, a .0040 (pauses)
+keys: C                        => 0.0377
+# Vmax' 249.7286 (pause)
+keys: D                        => 9.4028
+keys: E                        => 6.8943

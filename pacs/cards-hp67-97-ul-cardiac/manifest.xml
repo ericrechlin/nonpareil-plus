@@ -1,0 +1,198 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-cardiac" name="Users' Library Solutions: Cardiac" />
+  <card kind="hp67-xml">
+    <pac>ul-cardiac</pac>
+    <id>cardiac-01-1</id>
+    <file>cardiac-01-1.xml</file>
+    <title>01 Virtual PO2 and O2 Saturation and Content (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Cardiac, PDF 7-13, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">VPO2, PAO2; f: RCL PO2</label>
+    <label key="B">SAT; f: PO2</label>
+    <label key="C">Hgb→Cont; f: PCO2</label>
+    <label key="D">CaO2; f: pH</label>
+    <label key="E">CvO2; f: BT→VPO2</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cardiac</pac>
+    <id>cardiac-01-2</id>
+    <file>cardiac-01-2.xml</file>
+    <title>01 Virtual PO2 and O2 Saturation and Content (side 2/2)</title>
+    <steps>60</steps>
+    <provenance>UL Solutions: Cardiac, PDF 7-13, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">VPO2, PAO2; f: RCL PO2</label>
+    <label key="B">SAT; f: PO2</label>
+    <label key="C">Hgb→Cont; f: PCO2</label>
+    <label key="D">CaO2; f: pH</label>
+    <label key="E">CvO2; f: BT→VPO2</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cardiac</pac>
+    <id>cardiac-02-1</id>
+    <file>cardiac-02-1.xml</file>
+    <title>02 Body Surface Area for Cardio Pulmonary Programs (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Cardiac, PDF 14-18, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Height</label>
+    <label key="B">Weight</label>
+    <label key="C">DuBois</label>
+    <label key="D">Boyd</label>
+    <label key="E">CO → CI; f: RCL CO</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cardiac</pac>
+    <id>cardiac-02-2</id>
+    <file>cardiac-02-2.xml</file>
+    <title>02 Body Surface Area for Cardio Pulmonary Programs (side 2/2)</title>
+    <steps>6</steps>
+    <provenance>UL Solutions: Cardiac, PDF 14-18, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Height</label>
+    <label key="B">Weight</label>
+    <label key="C">DuBois</label>
+    <label key="D">Boyd</label>
+    <label key="E">CO → CI; f: RCL CO</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cardiac</pac>
+    <id>cardiac-03-1</id>
+    <file>cardiac-03-1.xml</file>
+    <title>03 Dye Curve Cardiac Output</title>
+    <steps>85</steps>
+    <provenance>UL Solutions: Cardiac, PDF 19-23, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Δt</label>
+    <label key="B">DC → A</label>
+    <label key="C">CAL</label>
+    <label key="D">DOSE→CO</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cardiac</pac>
+    <id>cardiac-04-1</id>
+    <file>cardiac-04-1.xml</file>
+    <title>04 Fick Cardiac Output</title>
+    <steps>85</steps>
+    <provenance>UL Solutions: Cardiac, PDF 24-27, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">CaO2; f: RCL CaO2</label>
+    <label key="B">CvO2</label>
+    <label key="C">VO2→CO</label>
+    <label key="D">BSA→CI</label>
+    <label key="E">HR→SV</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cardiac</pac>
+    <id>cardiac-05-1</id>
+    <file>cardiac-05-1.xml</file>
+    <title>05 Valve Area</title>
+    <steps>86</steps>
+    <provenance>UL Solutions: Cardiac, PDF 28-31, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">DEP; f: SEP</label>
+    <label key="B">ΔP</label>
+    <label key="C">→ΔP</label>
+    <label key="D">R-R</label>
+    <label key="E">CO → A</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cardiac</pac>
+    <id>cardiac-06-1</id>
+    <file>cardiac-06-1.xml</file>
+    <title>06 Anatomic Shunts</title>
+    <steps>63</steps>
+    <provenance>UL Solutions: Cardiac, PDF 32-35, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">R-SYST</label>
+    <label key="B">R-PUL</label>
+    <label key="C">L-PUL</label>
+    <label key="D">L-SYST</label>
+    <label key="E">→SHUNTS</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cardiac</pac>
+    <id>cardiac-07-1</id>
+    <file>cardiac-07-1.xml</file>
+    <title>07 Contractility</title>
+    <steps>80</steps>
+    <provenance>UL Solutions: Cardiac, PDF 36-40, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Δt</label>
+    <label key="B">PN</label>
+    <label key="C">MAX → dP/dt</label>
+    <label key="D">MAX → dP/dt/P</label>
+    <label key="E">→VMAX</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cardiac</pac>
+    <id>cardiac-08-1</id>
+    <file>cardiac-08-1.xml</file>
+    <title>08 Stroke Work</title>
+    <steps>81</steps>
+    <provenance>UL Solutions: Cardiac, PDF 41-44, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">PSYS</label>
+    <label key="B">→P</label>
+    <label key="C">R-R</label>
+    <label key="D">CO→SW</label>
+    <label key="E">BSA→SWI</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cardiac</pac>
+    <id>cardiac-09-1</id>
+    <file>cardiac-09-1.xml</file>
+    <title>09 Ejection Fraction, Ejected Volume, Cardiac Output</title>
+    <steps>75</steps>
+    <provenance>UL Solutions: Cardiac, PDF 45-48, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">LED ↑ LES; f: f ↑ Rate</label>
+    <label key="B">AED ↑ AES</label>
+    <label key="C">E F</label>
+    <label key="D">E V</label>
+    <label key="E">C O</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cardiac</pac>
+    <id>cardiac-10-1</id>
+    <file>cardiac-10-1.xml</file>
+    <title>10 Calculation of Left Ventricular Functions from Angiographs (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Cardiac, PDF 49-53, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">ESV; f: ESVBi</label>
+    <label key="B">EDV; f: EDVBi</label>
+    <label key="C">Vcf; f: RATE, CI</label>
+    <label key="D">SV,SI; f: AVE.DIA.</label>
+    <label key="E">SEF%; f: INITIAL.</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cardiac</pac>
+    <id>cardiac-10-2</id>
+    <file>cardiac-10-2.xml</file>
+    <title>10 Calculation of Left Ventricular Functions from Angiographs (side 2/2)</title>
+    <steps>99</steps>
+    <provenance>UL Solutions: Cardiac, PDF 49-53, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">ESV; f: ESVBi</label>
+    <label key="B">EDV; f: EDVBi</label>
+    <label key="C">Vcf; f: RATE, CI</label>
+    <label key="D">SV,SI; f: AVE.DIA.</label>
+    <label key="E">SEF%; f: INITIAL.</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cardiac</pac>
+    <id>cardiac-11-1</id>
+    <file>cardiac-11-1.xml</file>
+    <title>11 Impedance Cardiac Output, Systemic and Pulmonary Resistance</title>
+    <steps>82</steps>
+    <provenance>UL Solutions: Cardiac, PDF 54-57, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">dZ/dt ↑ T; f: TOTAL RES.</label>
+    <label key="B">L; f: VASC RES.</label>
+    <label key="C">Z0 → SV</label>
+    <label key="D">RATE→ CO; f: BSA</label>
+    <label key="E">; f: CO or CI</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cardiac</pac>
+    <id>cardiac-12-1</id>
+    <file>cardiac-12-1.xml</file>
+    <title>12 Basic EKG Determinations</title>
+    <steps>79</steps>
+    <provenance>UL Solutions: Cardiac, PDF 58-61, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">I±</label>
+    <label key="B">III±</label>
+    <label key="C">dev.</label>
+    <label key="D">R-R</label>
+    <label key="E">Q-Tc</label>
+  </card>
+</library>

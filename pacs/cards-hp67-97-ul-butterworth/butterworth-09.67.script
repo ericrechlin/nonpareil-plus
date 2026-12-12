@@ -1,0 +1,28 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Butterworth and Chebyshev Filters, pages 83-84 (PDF pages 89-90), sample problem (Ca = 1, Cm = 2, Cb = 3 uF, Y to delta) and the practical example (C1 = C2 = 200 pF, Ck = 1 pF, delta to Y)
+# hand-written: the 67 has no printer (PRTX pauses), so the transformed elements are checked in
+# the registers they are left in (A, B, C) and their sum in the display; FIX and ENG are keyed
+# differently on the 67.
+# SET STATUS: flag 0 on and FIX 5 (keyed: f DSP DSP 5); f a clears flag 0 for capacitors anyway.
+keys: f DSP DSP 5              => 0.00000
+# Page 83: 1E-6 A, 2E-6 B, 3E-6 C, capacitors (f a), Y to delta (D). The book's "C1 = 0.333 uF
+# (repeating), Ck = 0.5 uF, C2 = 1.00 uF, and sum C's = 1.833.. uF"; FIX 5 cannot show
+# microfarads, so they are shown in full scientific notation.
+keys: 1 EEX CHS 6 A 2 EEX CHS 6 B 3 EEX CHS 6 C f A D
+wait: 60
+keys:                          => 1.833333333-06
+keys: RCL B                    => 5.000000000-07
+keys: RCL A                    => 3.333333333-07
+keys: RCL C                    => 1.000000000-06
+# Page 84: ENG 3 (h DSP DSP 3); C1 = 200 pF (A), C2 = 200 pF (C, the same x), Ck = 1 pF (B),
+# capacitors (f a), delta to Y (E): Ca = 202.0-12, Cm = 40.40-09, Cb = 202.0-12, sum printed 40.60-09.
+keys: h DSP DSP 3              => 1.000 -06
+keys: 200 EEX CHS 12 A C 1 EEX CHS 12 B f A E
+wait: 60
+# Printed error kept: the tape prints the sum as 40.60-09, but Ca + Cm + Cb = 202.0-12 + 40.40-09
+# + 202.0-12 = 40.80-09 (the book's own three values), and the program shows 40.80-09. A 400 dpi
+# crop of PDF page 90 reads 40.60-09 plainly. Settled by that sum: 40.80-09 is checked.
+keys:                          => 40.80 -09
+keys: RCL A                    => 202.0 -12
+keys: RCL B                    => 40.40 -09
+keys: RCL C                    => 202.0 -12

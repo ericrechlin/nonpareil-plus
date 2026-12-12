@@ -1,0 +1,6 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Aeronautical Engineering, page 29 (PDF page 33), sample problem: PALT 25,500 ft, CAS 350 kts, recovery factor 0.8, IT 5 C
+# A shows P/P0, which the book does not give.
+keys: 25500 A
+keys: 350 B                    => 0.84
+keys: .8 C 5 D                 => 515.76

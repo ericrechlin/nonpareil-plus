@@ -1,0 +1,28 @@
+# Games Pac 19 Timer: only the deterministic initialization outputs are checked.
+# All timed outputs (5-second / minimum-interval displays, count-up/count-down, splits) are NOT checked.
+# SET STATUS on L19-02: flags 0-3 off, DEG, FIX 4. Set explicitly here.
+fix 4
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+# PDF 136 step 2 / PDF 138 examples 1-2: A -> 0.0000 (initialization; R/S would start the timer, not pressed).
+key A
+expect 0.0000
+# PDF 136 step 6: B -> 0.0000 (GSBA then R/S halt; timer not started).
+key B
+expect 0.0000
+# PDF 136 step 10 / PDF 139 example 3: C -> 0.0000.
+key C
+expect 0.0000
+# PDF 137 step 14: D -> 0.0000.
+key D
+expect 0.0000
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 4
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

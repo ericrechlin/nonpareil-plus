@@ -1,0 +1,24 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Cardiac, page 6 (PDF page 10), sample problems 1-2, run in order
+# Hand-written for each model: no printer on the 67 (PRTX is f -x-, a pause of about 5 s),
+# so only the steady display is checked, after "wait:" lets the pause end.
+# (1) PO2 75, PCO2 45, pH 7.35, BT 40 C: virtual PO2; estimated SAT; content with Hgb 16;
+# stored as venous (E shows the stored arterial content, none yet).
+keys: 75 f B 45 f C 7.35 f D
+keys: 40 f E
+wait: 10
+keys:                                  => 59.71
+keys: A
+wait: 10
+keys:                                  => 90.92
+keys: B 16 C
+wait: 10
+keys:                                  => 19.68
+keys: E                                => 0.00
+# (2) The same blood with an actual PO2 of 75 (f A recalls it).
+keys: f A A
+wait: 10
+keys:                                  => 95.08
+keys: B C
+wait: 10
+keys:                                  => 20.62

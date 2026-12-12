@@ -1,0 +1,16 @@
+# copied by tools/ul_6797.py from ../97/08 Cibachrome Reciprocity Correction.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Photo Dark Room, page 32 (PDF page 36), sample problems 1-2
+# The program sets DSP 0 (step 002), so the results show as whole numbers ("7.").
+# 1) 15 s, 1 stop (0.3 log units) under exposed.
+keys: 15 A                     => 7.
+keys: R/S                      => -8.
+keys: .3 B                     => 36.
+keys: C                        => 3.
+keys: D                        => -7.
+# 2) 300 s, lens opened 3 stops (.9 log units). (The book labels the first result
+# "Cyan filter"; A shows the yellow filter, User Instructions step 2.)
+keys: 300 A                    => 12.
+keys: .9 CHS B                 => 21.
+keys: C                        => -4.
+keys: D                        => 23.

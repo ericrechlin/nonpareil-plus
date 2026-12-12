@@ -1,0 +1,36 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Anesthesia, page 17 (PDF page 21), sample problem (enflurane)
+# Hand-written for each model: no printer on the 67 (PRTX is f -x-, a pause of about 5 s,
+# followed here by R/S, RTN or the end of the run), so only the steady display is checked,
+# after "wait:" lets each pause end (a key pressed during a pause is lost).
+# SET STATUS: FIX 2 (the power-on setting).
+keys: 6.9884 ENTER 1107.839 ENTER 213.063 A
+keys: 184.5 ENTER 1.52 f A
+keys: 4500 CHS B
+wait: 8
+keys:                                   => 641.84
+keys: 25 C
+wait: 8
+keys:                                   => 216.20
+keys: 3000 D 3 f D
+wait: 8
+keys:                                   => 267.19
+keys: R/S
+wait: 8
+keys:                                   => 2642.81
+keys: R/S
+wait: 8
+keys:                                   => 25.20
+keys: E
+wait: 8
+keys:                                   => 2.65
+keys: R/S
+wait: 8
+keys:                                   => 0.19
+keys: f E
+wait: 8
+keys:                                   => 216.20
+# The % change is too small for FIX 2: the display switches to scientific, as the book shows.
+keys: R/S
+wait: 8
+keys:                                   => 7.710629327-05

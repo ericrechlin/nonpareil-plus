@@ -1,0 +1,30 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: 1979 Taxes, pages 22-23 (PDF pages 26-27), example 1 (joint, Schedule G) and example 2 (top bracket rate)
+# The printer is set to MAN so the tape holds only the PRTX output.
+switch: 1 0
+# Example 1 (joint): base period incomes 8000, 7000, 9200, 8200 (1978-1975), 1979 income 40000.
+# The book's lines 12, 13, 14, 15, 16, 17 and 19, 20 and 21, 22, 23, 24, 28, 25 and 26.
+keys: 8000 STO A               => 8000.00
+keys: 7000 STO B               => 7000.00
+keys: 9200 STO C               => 9200.00
+keys: 8200 STO D               => 8200.00
+keys: 40000 A
+print: 32400.00 ***
+print: 9720.00 ***
+print: 30280.00 ***
+print: 9720.00 ***
+print: 6056.00 ***
+print: 15776.00 ***
+print: 2217.96 ***
+print: 1011.60 ***
+print: 1206.36 ***
+print: 4825.44 ***
+print: 7043.40 ***
+print: 10226.00 ***
+wait: 40
+keys:                          => 10226.00
+# Example 2 (joint): 9 exemptions, tax table income 40000, top bracket rate.
+keys: 9 STO E                  => 9.00
+keys: 40000 C
+wait: 10
+keys: E                        => 37.00

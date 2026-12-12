@@ -1,0 +1,15 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: COGO-Surveying, page 19 (PDF page 23), solution: sighting A-B at azimuth 104°08'03", radius point C, radius 276.03, choose d; the input 180 is from the User Instructions (page 20)
+# SET STATUS: FIX 4 (keyed: FIX DSP 4). The results are also printed (PRTX); the steady display is checked.
+# At the distance stop the program shows 10^-9 (the book writes 1.0000-09): too small for FIX 4, it shows in full, 1.000000000-09.
+# R↑ is f R↓ on the 97 (h R↑ on the 67).
+keys: FIX DSP 4                => 0.0000
+keys: 1100 ENTER 1200 A        => 180.0000
+keys: 104.0803 B               => 1.000000000-09
+keys: R/S                      => 1100.0000
+keys: 1200.6548 ENTER 1845.3508 C => 601.2346
+keys: 276.03 R/S               => 496.0369
+keys: E                        => 706.4322
+keys: f R↓                     => 496.0369
+keys: R/S                      => 978.8711
+keys: E                        => 1681.0202

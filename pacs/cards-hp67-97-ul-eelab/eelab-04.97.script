@@ -1,0 +1,24 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: EE (Lab), page 15 (PDF page 19), sample problems 1-7 (r = 0.5, l = 2.0, b = 0.8 in, N = 50, L = 100 uH, d = 0.0201 in)
+# The form's SET STATUS is FIX 4 (DSP 4 from power-on FIX 2). Each result is printed on the 97
+# (PRTX; on the 67 the -x- key pauses on it) and stays in the display. "wait: 5" lets the 67's
+# pause end before the next problem is keyed (a key pressed during it is lost).
+keys: DSP 4                    => 0.0000
+keys: .5 ENTER 2 ENTER 50 A    => 25.5102
+wait: 5
+keys: .5 ENTER 2 ENTER 100 f A => 98.9949
+wait: 5
+keys: .5 ENTER 2 ENTER .8 ENTER 50 B => 17.2414
+wait: 5
+keys: .5 ENTER 2 ENTER .8 ENTER 100 f B => 120.4123
+wait: 5
+keys: .5 ENTER .8 ENTER 50 C   => 48.8281
+wait: 5
+keys: .5 ENTER .8 ENTER 100 f C => 71.5542
+wait: 5
+# 7. Straight wire at 0 Hz, 100 MHz and 1 GHz.
+keys: 2 ENTER .0201 ENTER 0 D  => 0.0533
+wait: 5
+keys: 2 ENTER .0201 ENTER 100 EEX 6 D => 0.0508
+wait: 5
+keys: 2 ENTER .0201 ENTER EEX 9 D => 0.0508

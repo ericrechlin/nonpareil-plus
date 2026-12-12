@@ -1,0 +1,8 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Thermal and Transport Sciences, page 67 (PDF page 71), sample problem: forces of a water deck gun
+# Hand-written for the 67 (no printer): cos is #31 #63 and sin is #31 #62. D and E show the magnitude (the PRTX pause is about 5 s).
+keys: 2 ENTER 62.4 A
+keys: 0 ENTER 2 ENTER .016 ÷ 30 #31 #63 × B   => 419.91
+keys: 10 ENTER 2 ENTER .016 ÷ 30 #31 #62 × C   => 203.64
+keys: D                          => 466.68
+keys: E                          => 466.68

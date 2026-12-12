@@ -1,0 +1,16 @@
+# copied by tools/ul_6797.py from ../97/01b Alternate Minimum Tax - Joint Returns (addendum).script
+model: 67
+# (the 97 script without its printer switch and print: lines)
+source: HP-67/97 Users' Library Solutions: 1979 Taxes, addendum (PDF page 57), "Solution (Page 2)": the same example with the corrected program
+# Income tax 126.00, line 3 900.00 (where A stops), 42500 (B), total taxes 20350.00,
+# minimum tax 12750.00, alternate minimum tax 7474.00 (D stops there), top bracket 14.00.
+# Printed error kept in this comment: the addendum prints "90000 [B]" for the capital
+# gains deduction, but page 2 of the book keys 90000 [C] and the program takes the
+# capital gains deduction on C (B is the itemized deductions: keying 90000 B leaves the
+# minimum tax 0.00). The script keys C, which gives the addendum's printed values.
+# The printer is set to MAN so the tape holds only the PRTX output.
+keys: 4300 A                   => 900.00
+keys: 42500 B                  => 42500.00
+keys: 90000 C                  => 20350.00
+keys: 185000 D                 => 7474.00
+keys: E                        => 14.00

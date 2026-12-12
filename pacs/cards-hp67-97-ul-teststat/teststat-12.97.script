@@ -1,0 +1,17 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Test Statistics, page 51 (PDF page 55), example: n = 10 individuals ranked by k = 3 observers
+# The book starts with f CL REG (f CL REG is f 2 on the HP-97).
+keys: f 2
+keys: 6 A 7 A 3 A B
+keys: 1 A 4 A 2 A B
+keys: 9 A 3 A 5 A B
+keys: 2 A 6 A 1 A B
+keys: 10 A 8 A 9 A B
+keys: 3 A 2 A 6 A B
+keys: 5 A 9 A 8 A B
+keys: 4 A 1 A 4 A B
+keys: 8 A 10 A 10 A B
+keys: 7 A 5 A 7 A B
+keys: C                        => 0.69
+keys: D                        => 18.64
+keys: R/S                      => 9.00

@@ -1,0 +1,5 @@
+# Setup for GM05.outputs (PDF 32, Example 1 third shot: 199 ENTER 30 (fired with f E)).
+input 199
+key ENTER
+input 30
+expect 30.

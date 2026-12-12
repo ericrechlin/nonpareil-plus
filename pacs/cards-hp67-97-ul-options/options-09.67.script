@@ -1,0 +1,41 @@
+# copied by tools/ul_6797.py from ../97/09 Exponential Smoothing.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Options/Technical Stock Analysis, page 42 (PDF page 46), sample problem: n = 6, initial smoothed average 100, x for 1971-1976
+# The book writes .86, -.71 ...; the display shows 0.86, -0.71. E after the first value is "-" in the
+# book (no prior D: "e on the first iteration will be meaningless"), so it is not checked.
+keys: 6 ENTER 100 A            => 0.29
+# 103
+keys: 103 B                    => 101.47
+keys: C                        => 100.86
+keys: f C                      => 0.86
+keys: D                        => 0.24
+# 90
+keys: 90 B                     => 95.98
+keys: C                        => 97.76
+keys: f C                      => -3.10
+keys: D                        => -0.71
+keys: E                        => 11.47
+# 108
+keys: 108 B                    => 101.50
+keys: C                        => 100.68
+keys: f C                      => 2.93
+keys: D                        => 0.33
+keys: E                        => -12.02
+# 101
+keys: 101 B                    => 101.42
+keys: C                        => 100.77
+keys: f C                      => 0.09
+keys: D                        => 0.26
+keys: E                        => 0.50
+# 98
+keys: 98 B                     => 99.88
+keys: C                        => 99.98
+keys: f C                      => -0.79
+keys: D                        => -0.04
+keys: E                        => 3.42
+# 96
+keys: 96 B                     => 97.96
+keys: C                        => 98.84
+keys: f C                      => -1.14
+keys: D                        => -0.35
+keys: E                        => 3.88

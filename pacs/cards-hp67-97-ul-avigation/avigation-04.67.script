@@ -1,0 +1,5 @@
+# copied by tools/ul_6797.py from ../97/04 Position Given Heading, Speed, and Time.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Avigation, page 15 (PDF page 19), sample problem: from 30 N, 140 W at 500 knots, heading 237, for two hours
+keys: 30 A 140 A 237 B 500 C 2 D   => 155.30
+keys: D                        => 20.55

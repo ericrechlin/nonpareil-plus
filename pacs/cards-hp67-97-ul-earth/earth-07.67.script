@@ -1,0 +1,4 @@
+# copied by tools/ul_6797.py from ../97/07 Depth of Strata.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Earth Sciences, page 26 (PDF page 32), solution: conglomerate striking N50E, dipping 55 SE, no relief (sigma = 0), 500 feet 5 deg 24' (5.24) E of its outcrop
+keys: 500 ENTER 55 ENTER 0 ENTER 5.24 D => 67.20

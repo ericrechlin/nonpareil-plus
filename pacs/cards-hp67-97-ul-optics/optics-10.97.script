@@ -1,0 +1,24 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Optics, page 51 (PDF page 55), sample problems a) (one ray) and b) (scan of the mirror; the book gives the first three printed values, then "ETC")
+# Hand-written for each model: P⇄S is f CLx on the 97 (f CHS on the 67); the image
+# coordinates are printed (PRTX), so the 97 checks them with print: (print mode MAN,
+# switch 1 position 0). SET STATUS: DEG (the power-on mode), FIX 5 (DSP 5).
+switch: 1 0
+keys: DSP 5                    => 0.00000
+# a) P = 2 F.L. = 100, image plane 50, tilt -1 degree, thetax 0.5, thetay 2 (B shows
+# -cos thetax cos thetay; the book prints no value), mirror point Xm 5, Ym 6: Xi, Yi.
+keys: 100 STO A
+keys: 50 f D                   => 50.00000
+keys: 1 CHS f B                => -1.00000
+keys: .5 ENTER 2 B
+keys: 5 ENTER 6 D              => 0.42261
+print: -3.53977 ***
+print: 0.42261 ***
+# b) N = 4 points per Y scan, Xm from 5 (Xstop -7.5), Ym from -2, increments 5 (stored
+# in S0, S7, S8, S9, S3 through P⇄S), then A: Xm (printed in DSP 9), Xi, Yi, ETC.
+keys: f CLx 4 STO 0 5 STO 7 2 CHS STO 8 7.5 CHS STO 9 5 STO 3 f CLx
+keys: A
+wait: 120
+print: 5.000000000 ***
+print: -3.53848 ***   # the book's handwritten last digit is an 8 (the same open-topped 8 as in "STO 8" above it)
+print: 0.44899 ***

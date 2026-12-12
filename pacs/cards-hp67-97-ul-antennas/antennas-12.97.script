@@ -1,0 +1,21 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Antennas, page 51 (PDF page 55), sample problems 1 (boresight 45 deg, a-d) and 2 (boresight 30 deg, a-d)
+# The book writes values without leading zeros (.55) and 1d's elevation as -18.1; the FIX 2 display is 0.55, -18.10.
+keys: 45 f A
+keys: .7071 CHS ENTER .3 CHS A => -44.39
+keys: R/S                      => 15.36
+keys: .707 ENTER .3 A          => 68.56
+keys: R/S                      => 43.56
+keys: .32 ENTER .6 A           => 66.43
+keys: R/S                      => 73.78
+keys: .35 CHS ENTER .5 CHS A   => -18.10
+keys: R/S                      => 12.71
+keys: 30 f A
+keys: 50 ENTER 50 B            => 0.55
+keys: R/S                      => 0.46
+keys: 20 CHS ENTER 10 B        => -0.35
+keys: R/S                      => -0.31
+keys: 45 CHS ENTER 60 B        => -0.43
+keys: R/S                      => 0.57
+keys: 60 ENTER 25 B            => 0.79
+keys: R/S                      => 0.14

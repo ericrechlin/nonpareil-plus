@@ -1,0 +1,42 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Optics, pages 10-11 (PDF pages 14-15), sample problem (Conrady ch. 88 three-lens photovisual objective): traced in d light, then C light and F light (f c with the new indices)
+# Hand-written for each model: on the 67 FIX n is f DSP DSP n (the SET STATUS, FIX 4).
+# A traces the rays ("about 47 seconds ... for a three lens system"): the scripts wait for the trace to end.
+keys: f DSP DSP 4                     => 0.0000
+keys: f A                      => 0.0000
+keys: .25 R/S 1.5160 R/S 2.3844 R/S .07 R/S -.8923 R/S
+keys: .0325 R/S 1.5376 R/S -.8524 R/S .02 R/S .92 R/S
+keys: 0 R/S 1.5833 R/S .92 R/S .05 R/S 4.7104 R/S  => 15.0000
+keys: A
+wait: 90
+keys:                          => 8.6608
+keys: A                        => 8.6621
+keys: B                        => -0.0013
+keys: C                        => 0.0004
+keys: D                        => 9.0708
+keys: E                        => 0.1184
+keys: f E                      => 0.0004
+# C light (page 11).
+keys: f C                      => 1.0000
+keys: 1.51358 R/S 1.53447 R/S 1.57968 R/S  => 4.0000
+keys: A
+wait: 90
+keys:                          => 8.6643
+keys: A                        => 8.6656
+keys: B                        => -0.0013
+keys: C                        => 0.0004
+keys: D                        => 9.0729
+keys: E                        => 0.1185
+keys: f E                      => 0.0004
+# F light (page 11; the book's line "1.52167 R/S 1.54516 R/S 1.59219" omits the last R/S, which its 4.0000 needs).
+keys: f C                      => 1.0000
+keys: 1.52167 R/S 1.54516 R/S 1.59219 R/S  => 4.0000
+keys: A
+wait: 90
+keys:                          => 8.6643
+keys: A                        => 8.6662
+keys: B                        => -0.0019
+keys: C                        => 0.0005
+keys: D                        => 9.0778
+keys: E                        => 0.1186
+keys: f E                      => 0.0004

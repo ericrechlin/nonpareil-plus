@@ -1,0 +1,25 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Thermal and Transport Sciences, page 37 (PDF page 41), examples 1 and 2
+# SET STATUS is ENG 2 (the loader starts in FIX 2); the book's "x 10^n" values are the ENG 2 display.
+keys: ENG DSP 2
+# Example 1: nu = 9.3E-7 (f b), rho = 1E3 (f c), epsilon = 3E-4 (f d), L = 60, D = 2.54E-2, KT = 16: v = 3.05 gives the pressure drop, Re and f.
+keys: 9.3 EEX CHS 7 f B EEX 3 f C 3 EEX CHS 4 f D 60 A 2.54 EEX CHS 2 B 16 C
+keys: 3.05 D E                   => 522. 03
+keys: R↓                         => 83.3 03
+keys: R↓                         => 10.2 -03
+# Example 2: the pressure drop in psi from the height of water, 78 ft.
+keys: 78 ENTER 62.4 × 144 ÷
+keys: f E                        => 157. 03
+# nu = 1E-5, rho = 62.4, epsilon = 3.33E-6, L = 250, D = 3/12, KT = 2.25: the velocity (several minutes).
+keys: EEX CHS 5 f B 62.4 f C 3.33 EEX CHS 6 f D 250 A 3 ENTER 12 ÷ B 2.25 C
+keys: D
+wait: 600
+keys:                            => 17.8 00
+# Volume flow rate: v x pi x (1.5/12)^2.
+keys: 1.5 ENTER 12 ÷ ENTER × f ÷ × ×     => 873. -03
+# The height of water for v = 15 ft/s: the pressure drop in psi, then the height in ft.
+keys: 15 D
+keys: f E
+wait: 600
+keys:                            => 24.7 00
+keys: 144 × 62.4 ÷               => 57.0 00

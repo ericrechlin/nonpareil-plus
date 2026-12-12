@@ -1,0 +1,27 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Cardiac, page 25 (PDF page 29), sample problem (mitral); and the Adult Cath Lab Example, page 1 (PDF page 5), aortic and mitral
+# Hand-written for each model (print: lines on the 97 only).
+# Print mode MAN (switch 1 position 0), so the tape holds only the program's PRTX output.
+switch: 1 0
+# (1) Page 25, mitral valve: f A toggles to mitral (1.00); DFP 0.55 s; dP 10, 12, 8, 6, 2;
+# the count shows 5.00 (the book writes "5.0"); C: mean dP; R-R 0.94 s (D shows the stored
+# CO, none yet); CO 5.73: area. A mitral area is shown negative (page 26; page 1 gives this
+# example as "AREA = -1.90"); page 25 writes it unsigned, "1.90".
+keys: f A                                => 1.00
+keys: .55 A 10 B 12 B 8 B 6 B
+keys: 2 B                                => 5.00
+keys: C                                  => 7.60
+print: 7.60 ***
+keys: .94 D                              => 0.00
+keys: 5.73 E                             => -1.90
+print: -1.90 ***
+# (2) Page 1 (Adult Cath Lab Example), aortic valve: f A toggles back to regular (0.00);
+# SEP 0.2 s; dP 38, 45, 40, 31; R-R 0.92 s recalls the CO stored by (1); E: area.
+keys: f A                                => 0.00
+keys: .2 A 38 B 45 B 40 B
+keys: 31 B                               => 4.00
+keys: C                                  => 38.50
+print: 38.50 ***
+keys: .92 D                              => 5.73
+keys: E                                  => 1.59
+print: 1.59 ***

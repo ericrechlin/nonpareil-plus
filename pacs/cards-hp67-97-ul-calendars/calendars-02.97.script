@@ -1,0 +1,40 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Calendars, pages 8-9 (PDF pages 12-13), solutions 1-10, run in order from power-on
+# The book gives answers as "3219 days", "0=Sunday" ...; A, B and C leave the
+# display mode alone, so problems 1-4 show in the power-on FIX 2. f a sets DSP 0
+# (problems 5, 7, 8) and f b sets DSP 6 (problems 6, 9, 10).
+# 1. Born May 11, 1949: age in days on March 4, 1958, Aug 16, 1969, Feb 23, 1975; day of week.
+keys: 5.111949 A
+keys: 3.041958 B               => 3219.00
+keys: 8.161969 B               => 7402.00
+keys: 2.231975 B               => 9419.00
+keys: C                        => 0.00
+# 2. Jan 1, 1900 to Jan 1, 1901.
+keys: 1.011900 A
+keys: 1.011901 B               => 365.00
+# 3. Jan 1, 2000 to Jan 1, 2001.
+keys: 1.012000 A
+keys: 1.012001 B               => 366.00
+# 4. Day of week (0 = Sunday ... 6 = Saturday).
+keys: 11.111918 C              => 1.00
+keys: 12.071941 C              => 0.00
+keys: 7.041776 C               => 4.00
+keys: 11.221963 C              => 5.00
+# 5. Days from May 11, 1949 to Aug 16, 1969 (book: 7402).
+keys: 5.111949 f A
+keys: 8.161969 f A             => 7402.
+# 6. Date 9000 days from May 11, 1949.
+keys: 5.111949 f A
+keys: 9000 f B                 => 12.311973
+# 7. Feb 28, 1964 to March 1, 1964 (book: 2).
+keys: 2.281964 f A
+keys: 3.011964 f A             => 2.
+# 8. Feb 28, 1965 to March 1, 1965 (book: 1).
+keys: 2.281965 f A
+keys: 3.011965 f A             => 1.
+# 9. Date 2 days from Feb 28, 1976.
+keys: 2.281976 f A
+keys: 2 f B                    => 3.011976
+# 10. Date 1 day from Dec 31, 1959.
+keys: 12.311959 f A
+keys: 1 f B                    => 1.011960

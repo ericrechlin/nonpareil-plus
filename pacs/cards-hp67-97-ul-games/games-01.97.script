@@ -1,0 +1,19 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Games, page 2 (PDF page 6), sample problem "Win a standard game" (P = 2.5, R = 5), run from power-on (the random seed in E starts at 0)
+# The program stops at R/S with the human's base number B (FIX 0), or with
+# N.B x 10^SS (SCI 1: the book's 5.4 E09 is shown 5.4 09). CHS R/S ends the
+# play: the score GG.SS is printed (PRTX), the machine plays on its own (its
+# base number and draws show in 1-second pauses, not checked), its score is
+# printed, and the program stops with the human's next base number.
+switch: 1 0                    # print mode MAN: only PRTX prints
+keys: A                        => 4.
+keys: R/S                      => 5.4 09
+keys: R/S                      => 2.4 11
+keys: CHS R/S                  => 5.
+print: 11.11 ***
+print: 11.00 ***
+keys: R/S                      => 2.5 07
+keys: R/S                      => 3.5 10
+keys: CHS R/S                  => 3.
+print: 21.10 ***
+print: 21.00 ***

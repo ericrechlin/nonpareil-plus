@@ -1,0 +1,8 @@
+# copied by tools/ul_6797.py from ../97/03 Economic Insulation Thickness.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Energy Conservation, program 3, page 15 (PDF page 21), sample problems A and B; user instructions page 16 (PDF page 22)
+# A: k = 0.15, Y = 8760 hr/yr, delta T = 40 F, M = $1.00, b = $0.20. D and E stop (R/S) after storing;
+# A then stores the constant and stops with I; R/S calculates I.
+keys: .15 ENTER 8760 B 40 C 1 D .2 E A R/S   => 0.87
+# B: M = $2.50 per million BTU.
+keys: 2.5 D A R/S                            => 1.90

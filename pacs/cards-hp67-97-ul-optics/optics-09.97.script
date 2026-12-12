@@ -1,0 +1,15 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Optics, page 46 (PDF page 50), sample problems: samples 1 and 2 (A), then R = .5552, T = .1131 (B)
+# Hand-written for each model: on the 97 -x- is PRTX, so R (or sd) is printed, the book's
+# "***" values; print mode MAN (switch 1 position 0). SET STATUS FIX 4 (DSP 4).
+switch: 1 0
+keys: DSP 4                    => 0.0000
+# Sample 1: sd = 3, kd = 0: R .7500 (printed), T .2500.
+keys: 3 ENTER 0 A              => 0.2500
+print: 0.7500 ***
+# Sample 2: sd = 1, kd = .6: R .3254 (printed), T .2540.
+keys: 1 ENTER .6 A             => 0.2540
+print: 0.3254 ***
+# R = .5552, T = .1131: sd 2.9996 (printed), kd .4999.
+keys: .5552 ENTER .1131 B      => 0.4999
+print: 2.9996 ***

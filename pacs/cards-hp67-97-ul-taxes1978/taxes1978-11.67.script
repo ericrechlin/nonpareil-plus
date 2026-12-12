@@ -1,0 +1,17 @@
+# copied by tools/ul_6797.py from ../97/11 Federal Estate Tax Credit for State Taxes Paid.script
+model: 67
+source: HP-67/97 Users' Library Solutions: 1978 Taxes, page 57 (PDF page 63), sample problem (taxable estates a-g: A for the credit, B for the top rate; the book prints the rate as a percent)
+keys: 30000 A           => 0.00
+keys: B                 => 0.0
+keys: 70462 A           => 243.70
+keys: B                 => 0.8
+keys: 195586 A          => 2534.06
+keys: B                 => 2.4
+keys: 762391 A          => 23874.77
+keys: B                 => 4.8
+keys: 3246871 A         => 210659.62
+keys: B                 => 9.6
+keys: 8651783 A         => 874896.75
+keys: B                 => 14.4
+keys: 12146869 A        => 1419899.04
+keys: B                 => 16.0

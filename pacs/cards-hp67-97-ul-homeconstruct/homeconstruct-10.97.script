@@ -1,0 +1,26 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Home Construction Estimating, program 10, page 41 (PDF page 45), sample problem: two coats, exterior 2 x 1312 = 2624 sq. ft., interior 2 x 5070 = 10140 sq. ft., gross area method, labor rate $11.28
+# The book continues the series after the Sheathing and Subfloor Estimate ("the total cost from these programs is
+# $10,318"): R1-R3 hold that program's totals, 19795 BF/SF, $4671 material, $5647 labor (program 9, page 37), stored here.
+# f B ends with X<>Y (it shows the old Y); the book gives no value for it, nor for the exterior hours ("125[C]->(hours)").
+switch: 1 0
+keys: 19795 STO 1 4671 STO 2 5647 STO 3
+keys: 11.28 f B
+# exterior
+keys: 2624 ENTER 400 A         => 7.00
+keys: 10 B                     => 70.00
+keys: 125 C
+keys: D                        => 237.00
+keys: E                        => 307.00
+# interior
+keys: 10140 ENTER 450 A        => 23.00
+keys: 9.5 B                    => 219.00
+keys: 150 C                    => 67.50
+keys: D                        => 761.00
+keys: E                        => 980.00
+# totals: 19795 BF/SF, 4960 material, 6645 labor, 11605 total
+keys: f A                      => 11605.00
+print: 19795.00 T
+print: 4960.00 Z
+print: 6645.00 Y
+print: 11605.00 X

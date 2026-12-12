@@ -1,0 +1,15 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Thermal and Transport Sciences, page 67 (PDF page 71), sample problem: forces of a water deck gun
+# The book keys NORM; MAN (switch 1 position 0) keeps only the program's PRTX output on the tape.
+switch: 1 0
+keys: 2 ENTER 62.4 A
+keys: 0 ENTER 2 ENTER .016 ÷ 30 COS × B   => 419.91
+print: 419.91 ***
+keys: 10 ENTER 2 ENTER .016 ÷ 30 SIN × C   => 203.64
+print: 203.64 ***
+keys: D                          => 466.68
+print: 466.68 ***
+print: 25.87 ***
+keys: E                          => 466.68
+print: 466.68 ***
+print: -154.13 ***

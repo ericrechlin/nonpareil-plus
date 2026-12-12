@@ -1,0 +1,14 @@
+# copied by tools/ul_6797.py from ../67/02 Mortgage Pricing No. 1.script
+model: 97
+source: HP-67/97 Users' Library Solutions: Real Estate Investment, page 7 (PDF page 11), sample problem (24% yield, $12,000 at $80/month, $1,000 balloon each June, 10 months to the first)
+keys: f A                      => 0.00
+keys: 9 ENTER 12 ÷ STO B       => 0.75
+keys: 80 STO C                 => 80.00
+keys: 12000 STO D              => 12000.00
+keys: 24 STO E                 => 24.00
+keys: 1000 STO 0               => 1000.00
+keys: 10 STO 1                 => 10.00
+# about 1 minute 20 seconds
+keys: A
+wait: 120
+keys:                          => 7060.63

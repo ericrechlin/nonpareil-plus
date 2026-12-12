@@ -1,0 +1,13 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Optics, page 16 (PDF page 20), sample problem R = 5 ± .7, D = 7 ± 1.0
+keys: A                        => 0.000
+keys: 5 B                      => 5.000
+keys: .7 f B                   => 0.700
+keys: 7 C                      => 7.000
+keys: 1 f C                    => 1.000
+keys: D                        => 1.429
+keys: f D                      => 2.722
+keys: f D                      => 0.853
+keys: E                        => 44.2537
+keys: f E                      => 68.2816
+keys: f E                      => 31.4525

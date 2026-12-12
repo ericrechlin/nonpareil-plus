@@ -1,0 +1,6 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Biology, page 23 (PDF page 27), sample problem (n = 100, m = 64, s = 48, r = 28, z = 16)
+keys: 100 ENTER 64 A 48 ENTER 28 ENTER 16 B
+keys: C                               => 142.86
+keys: R/S                             => 10.47
+keys: D                               => 91.43

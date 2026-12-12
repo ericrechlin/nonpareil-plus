@@ -1,0 +1,22 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Cardiac, page 21 (PDF page 25), sample problem
+# Hand-written for each model: no printer on the 67 (PRTX is f -x-, a pause of about 5 s),
+# so only the steady display is checked, after "wait:" lets the pauses end.
+# CaO2 18, CvO2 15 vol.%, VO2 250 ml/min: CO; BSA 2: CI; HR 60: SV; R/S: SI (negative,
+# to tell it from SV); R/S again shows SV.
+keys: 18 A 15 B
+keys: 250 C
+wait: 10
+keys:                                    => 8.33
+keys: 2 D
+wait: 10
+keys:                                    => 4.17
+keys: 60 E
+wait: 10
+keys:                                    => 138.84
+keys: R/S
+wait: 10
+keys:                                    => -69.42
+keys: R/S
+wait: 10
+keys:                                    => 138.84

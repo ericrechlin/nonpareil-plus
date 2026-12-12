@@ -1,0 +1,7 @@
+# Games Pac I PDF 41: torpedo 80 CHS C -> 2.000000000; then card 1 moved KH to 15.62.
+input 80
+key CHS
+key C
+expect 2.000000000
+input 15.62
+store E

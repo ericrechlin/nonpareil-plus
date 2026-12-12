@@ -1,0 +1,25 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: COGO-Surveying, page 29 (PDF page 33), solution: bearing traverse A-B (S 73°51'57" E, 406.4853), curve delta -90°20'06", radius -186 to PT, tangent and arc, 0° deflection traverse 88.9393 to C; the input 180 is from the User Instructions (page 30)
+# SET STATUS: FIX 4 (keyed: FIX DSP 4). The results are also printed (PRTX); the steady display is checked.
+# At each distance or radius stop the program shows 10^-9 (the User Instructions write 1.0000-09): too small for FIX 4, it shows in full, 1.000000000-09.
+# The table on page 29 writes the bearing AB as S73°53'57"E; the solution keys 73.5157, which gives its azimuth 106.0803 and point B.
+# The book's last step (load COGO-01, inverse to A, area 74394.8968) uses another program and is not run here.
+keys: FIX DSP 4                => 0.0000
+keys: 1100 ENTER 1200 A        => 180.0000
+keys: 73.5157 ENTER 2 f B      => 1.000000000-09
+keys: 406.4853 R/S             => 987.0428
+keys: E                        => 1590.4753
+keys: E                        => 106.0803
+keys: E                        => 406.4853
+keys: 90.2006 CHS C            => 1.000000000-09
+keys: 186 CHS R/S              => 1115.0754
+keys: E                        => 1821.1357
+keys: E                        => 60.5800
+keys: E                        => 263.8116
+keys: R/S                      => 187.0907
+keys: E                        => 293.2556
+keys: 0 D                      => 1.000000000-09
+keys: 88.9393 R/S              => 1200.6548
+keys: E                        => 1845.3508
+keys: E                        => 15.4757
+keys: E                        => 88.9393

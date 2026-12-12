@@ -1,0 +1,16 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Test Statistics, page 34 (PDF page 38), example: 8 groups of 2 observations
+# The book starts with f REG (clear registers; f CL REG is f EEX on the HP-67; hand-written: the 97 script keys f 2). It shows T1, T2 and T8 only.
+keys: f EEX
+keys: 71 A 71 A B              => 142.00
+keys: 69 A 72 A B              => 141.00
+keys: 59 A 65 A B
+keys: 65 A 64 A B
+keys: 66 A 60 A B
+keys: 73 A 72 A B
+keys: 68 A 67 A B
+keys: 70 A 68 A B              => 138.00
+keys: C                        => 0.70
+keys: D                        => 5.61
+keys: E                        => 7.00
+keys: E                        => 8.00

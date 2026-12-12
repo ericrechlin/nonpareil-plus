@@ -1,0 +1,22 @@
+# copied by tools/ul_6797.py from ../97/05 Shingle Estimate.script
+model: 67
+# (the 97 script without its printer switch and print: lines)
+source: HP-67/97 Users' Library Solutions: Home Construction Estimating, program 5, page 20 (PDF page 24), sample problem: the roof of the Lumber Estimate's dwelling (ceiling 58' x 32' = 1856 sq. ft., pitch 1/4), labor rate $11.90/hr
+# The book continues from the Lumber Estimate (program 4), whose totals it gives on this page: 7733 BF, $2260 material,
+# $2613 labor, held in R1, R2 and R3. The script stores those three values where program 4 leaves them.
+keys: 7733 STO 1 2260 STO 2 2613 STO 3
+keys: 11.90 f B                => 11.90
+keys: 1856 ENTER 1 ENTER 4 A   => 2075.00
+# add 10% waste
+keys: 1.1 ×                    => 2282.50
+keys: B                        => 23.00
+keys: 24.45 C                  => 562.00
+keys: 2 D                      => 46.00
+keys: R/S                      => 547.00
+keys: E                        => 1109.00
+# Totals including the rough lumber: BF and sq. ft. 9808, MAT 2822, LAB 3160, total 5982.
+keys: f A                      => 5982.00
+# Rafter length: run 16 ft. The scripts first let f A's stack display end: on the emulated 67 (PRST is the
+# stack display there), keys pressed straight after it gave 7.00 instead of 18.00.
+wait: 10
+keys: 16 ENTER 1 ENTER 4 A     => 18.00

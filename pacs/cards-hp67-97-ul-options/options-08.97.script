@@ -1,0 +1,63 @@
+# copied by tools/ul_6797.py from ../67/08 Stock Price 30-Week Moving Average with Data Storage.script
+model: 97
+source: HP-67/97 Users' Library Solutions: Options/Technical Stock Analysis, page 37 (PDF page 41), sample problem: 30-week moving average of the 1976 DJIA, weeks 1-53
+# A new series (User Instructions 1a, 3a): the fresh calculator's registers are already clear, so f CL REG is
+# not keyed; f e (keyed f E) initializes. The book set DSP 0 for the example ("so that the output shown below was
+# rounded to the nearest integer"); FIX 0 shows the integer with a trailing point. Weeks 1-29 show 0.
+# The book prints the averages between the rows (each plotted at the centre of its 30-week span); the
+# first follows the 30th entry.
+keys: f E                      => 0.00
+keys: DSP 0                    => 0.
+keys: 859 A                    => 0.
+keys: 911 A                    => 0.
+keys: 930 A                    => 0.
+keys: 954 A                    => 0.
+keys: 975 A                    => 0.
+keys: 955 A                    => 0.
+keys: 958 A                    => 0.
+keys: 988 A                    => 0.
+keys: 973 A                    => 0.
+keys: 973 A                    => 0.
+keys: 988 A                    => 0.
+keys: 980 A                    => 0.
+keys: 1003 A                   => 0.
+keys: 992 A                    => 0.
+keys: 968 A                    => 0.
+keys: 980 A                    => 0.
+keys: 1001 A                   => 0.
+keys: 997 A                    => 0.
+keys: 996 A                    => 0.
+keys: 993 A                    => 0.
+keys: 991 A                    => 0.
+keys: 975 A                    => 0.
+keys: 964 A                    => 0.
+keys: 979 A                    => 0.
+keys: 1002 A                   => 0.
+keys: 1000 A                   => 0.
+keys: 1000 A                   => 0.
+keys: 1003 A                   => 0.
+keys: 993 A                    => 0.
+keys: 991 A                    => 976.
+keys: 985 A                    => 980.
+keys: 986 A                    => 982.
+keys: 990 A                    => 984.
+keys: 974 A                    => 985.
+keys: 964 A                    => 985.
+keys: 989 A                    => 986.
+keys: 988 A                    => 987.
+keys: 995 A                    => 987.
+keys: 1009 A                   => 988.
+keys: 980 A                    => 989.
+keys: 952 A                    => 987.
+keys: 937 A                    => 986.
+keys: 939 A                    => 984.
+keys: 965 A                    => 983.
+keys: 943 A                    => 982.
+keys: 928 A                    => 980.
+keys: 949 A                    => 979.
+keys: 957 A                    => 977.
+keys: 951 A                    => 976.
+keys: 973 A                    => 975.
+keys: 979 A                    => 975.
+keys: 986 A                    => 975.
+keys: 1005 A                   => 976.

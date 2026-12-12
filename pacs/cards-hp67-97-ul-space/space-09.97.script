@@ -1,0 +1,21 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Space Science, program 9, page 45 (PDF page 51), lunar satellite sample problem; user instructions page 46 (PDF page 52)
+# The book's h R↓ is R↓ (the 67's h R↓ key). The book's displays are FIX 3 (1.788, 81.918, 228.256) and FIX 2 (1881.76, 2752.31).
+# Moon: mu = 4.90098 x 10^3 (RA), T = 10800 s (RB), rp = 1789.29 km (RC), t at periapsis 16.5319 (RD), 3600 (RE).
+keys: FIX DSP 9
+keys: 4.90098 EEX 3 STO A 10800 STO B 1789.29 STO C 16.5319 STO D 3600 STO E
+keys: A                                 => 0.000581776
+keys: FIX DSP 4
+keys: 40 B                              => 17.0453
+keys: FIX DSP 3
+keys: D                                 => 1.788
+keys: FIX DSP 2
+keys: RCL 2                             => 1881.76
+keys: FIX DSP 3
+keys: R↓ E                           => 81.918
+# Part (e): new time 19.0026 in R9, dv = 20 in R4, stop difference 0.0001 in R7, trial v = 200.
+keys: 19.0026 STO 9 20 STO 4 .0001 STO 7
+keys: 200 C
+wait: 240
+keys:                                   => 228.256
+keys: FIX DSP 2 R↓ => 2752.31

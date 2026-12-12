@@ -1,0 +1,33 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: High-Level Math, page 23 (PDF page 27), sample problem (inverse of a tridiagonal 5x5 matrix): the determinant
+# Hand-written for the 67: no printer (PRTX pauses), so the inverse's elements, shown only as pauses, are not checked.
+# The data are keyed by columns (page 23: a1-a5 is the first column), 1 A then a2 ... a25 with R/S;
+# each shows the next subscript. B takes several minutes and each C about six on the real machine.
+keys: 1 A  => 1.00
+keys: 1 R/S  => 2.00
+keys: 0 R/S  => 3.00
+keys: 0 R/S  => 4.00
+keys: 0 R/S  => 5.00
+keys: 2 R/S  => 6.00
+keys: 4 R/S  => 7.00
+keys: 1 R/S  => 8.00
+keys: 0 R/S  => 9.00
+keys: 0 R/S  => 10.00
+keys: 0 R/S  => 11.00
+keys: 1 R/S  => 12.00
+keys: 4 R/S  => 13.00
+keys: 1 R/S  => 14.00
+keys: 0 R/S  => 15.00
+keys: 0 R/S  => 16.00
+keys: 0 R/S  => 17.00
+keys: 1 R/S  => 18.00
+keys: 4 R/S  => 19.00
+keys: 2 R/S  => 20.00
+keys: 0 R/S  => 21.00
+keys: 0 R/S  => 22.00
+keys: 0 R/S  => 23.00
+keys: 1 R/S  => 24.00
+keys: 1 R/S  => 25.00
+keys: B
+wait: 900
+keys:  => 12.00

@@ -1,0 +1,32 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Small Business, page 55 (PDF page 59), sample problem: a yearly amortization schedule for the first 3 years of a $30,000, 7% mortgage with monthly payments of $200; then the 4th year's interest and balance
+# Print mode MAN (switch 1 position 0), so the tape holds only the program's PRTX output.
+switch: 1 0
+# f e (the book's f E: the print mode, shown 1.00) then years 1 to 3, the monthly rate 7/12,
+# the payment 200 and the loan 30000; f a (f A) prints the schedule.
+keys: f E                              => 1.00
+keys: 1 ENTER 3 A                      => 3.00
+keys: 7 ENTER 12 ÷ B                   => 0.58
+keys: 200 C                            => 200.00
+keys: 30000 D                          => 30000.00
+keys: f A
+wait: 40
+print: 1.00 ***
+print: 2090.19 ***
+print: 309.81 ***
+print: 29690.19 ***
+print: 2090.19 ***
+print: 2.00 ***
+print: 2067.79 ***
+print: 332.21 ***
+print: 29357.97 ***
+print: 4157.97 ***
+print: 3.00 ***
+print: 2043.77 ***
+print: 356.23 ***
+print: 29001.75 ***
+print: 6201.75 ***
+# The schedule ends showing 4.00 (Y1 + 1 for the next year). The 4th year's interest and balance (the print mode stays on: E and R/S do not print).
+keys: 4 ENTER 4 A                      => 4.00
+keys: E                                => 2018.02
+keys: R/S                              => 28619.77

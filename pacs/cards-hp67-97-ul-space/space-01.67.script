@@ -1,0 +1,16 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Space Science, program 1, page 2 (PDF page 8), sample problems 1 and 2; user instructions page 3 (PDF page 9)
+# Set the display to FIX 4 first (the form's SET STATUS; the book: "display is initialized by DSP 4").
+# Problem 1: epsilon Octantis, 1900.0 -> 1950.0; alpha0 = 22h08m50s, delta0 = -80d56'15".
+keys: f DSP DSP 4
+keys: 1900 f A                          => 0.0000
+keys: 1950.0 f B                        => 0.5000
+keys: 22.0850 ENTER 80.5615 CHS E       => 22.1432
+keys: R/S                               => -80.4123
+# Problem 2: same star, 1 Nov 1975 (JD 2442716); T0 is still in register 0.
+# Printed error kept: the book prints T = 0.7563, but (2442716 - 2415020.313)/36524.22 = 0.75828, which the program shows (0.7583);
+# the book's own results that follow (22h17m23s, -80d33'37") agree with the program, so the 0.7563 is a misprint of 0.7583.
+# Settled: the book prints 0.7563; the formula gives T = 0.7583 for JD 2442716, and the book's later results agree.
+keys: 2442716 B                         => 0.7583
+keys: 22.0850 ENTER 80.5615 CHS E       => 22.1723
+keys: R/S                               => -80.3337

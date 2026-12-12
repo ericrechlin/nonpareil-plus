@@ -1,0 +1,22 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Physics, page 24 (PDF page 28), Solution(s): v = 2.999111111 x 10^8 m/s; 1 year on board, twin aged 30; then 25 years on Earth, twin aged 30
+# Hand-written for each model (FIX keys differ: the 97's FIX DSP n is the 67's f DSP DSP n). The program leaves SCI 9; the book writes its
+# results in fixed notation (the User Instructions: "can all be viewed in fixed mode by hitting fix
+# key"), so the script keys FIX DSP n after each result to show the book's digits.
+# Printed error kept as printed (fails): the solution shows -9.00 x 10^16 after A. A ends with
+# 3 EEX 8 x² (c² = 9 x 10^16, positive), and the User Instructions (page 25) give 9.000+16; both
+# calculators show 9.000000000 16.
+# Settled: A ends with 3 EEX 8 x² (positive), and page 25 gives 9.000+16: the book\'s minus sign is a misprint.
+keys: A                        => 9.000000000 16
+keys: 2.999111111 EEX 8 B
+keys: 1 D
+keys: f D
+keys: FIX DSP 2 => 41.08
+# The book writes 71 (71.08 in FIX 0).
+keys: 30 E
+keys: FIX DSP 0 => 71.
+keys: A
+keys: 2.999111111 EEX 8 B
+keys: 25 C f C
+keys: FIX DSP 4 => 0.6085
+keys: 30 f E                   => 30.6085

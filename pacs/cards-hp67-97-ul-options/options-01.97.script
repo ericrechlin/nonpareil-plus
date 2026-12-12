@@ -1,0 +1,25 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Options/Technical Stock Analysis, page 2 (PDF page 6), sample problems A-D
+# f C shows the price in points and sixteenths as INT + n/100 (the book's "1 2/16" is the display 1.02).
+keys: 65 A                     => 65.00
+keys: 63.25 B                  => 63.25
+keys: 91 C                     => 0.25
+keys: .125 D                   => 0.02
+keys: 4.65 E                   => 0.05
+# A: call
+keys: f A                      => 1.14
+keys: f C                      => 1.02
+# B: put
+keys: f E                      => 1.00
+keys: f A                      => 2.14
+# Printed error (kept): the book gives "3 1/16" for the put value 2.14 shown just above; 2.14 is
+# 2 + 0.14 x 16 = 2 2/16 (the same conversion as 1.14 -> 1 2/16 in A), and both calculators show 2.02.
+# Settled: 2.14 converts to 2 2/16 (2.02), as the call's 1.14 gives the book's 1 2/16; "3 1/16" is a misprint.
+keys: f C                      => 2.02
+# C: call, variance 0.175
+keys: .175 D                   => 0.03
+keys: f E                      => 0.00
+keys: f A                      => 1.76
+keys: f C                      => 1.12
+# D: hedge ratio
+keys: f B                      => 0.45

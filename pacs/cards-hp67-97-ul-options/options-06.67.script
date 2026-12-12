@@ -1,0 +1,24 @@
+# copied by tools/ul_6797.py from ../97/06 Bull Spread Option Strategy.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Options/Technical Stock Analysis, page 28 (PDF page 32), sample problems I (matched) and II (unmatched); stock at 28 3/4
+# I. Matched: buy 5 Oct. ITT 25's @ 6, sell 5 Oct. ITT 30's @ 2 7/8
+keys: 5 A 2.875 A 30 A 5 B 6 B 25 B 28.75 C
+keys: D                        => 28.13
+keys: D                        => -2.17
+# upside breakeven: R - 1 = 0, the book's "α" (Program Description I: "upside breakeven is infinite");
+# the calculator stops on Error, cleared with CLX as the book does
+keys: E                        => Error
+keys: CLx
+keys: E                        => -100.00
+# "If II had followed I directly, input only 10[A] 7[B] [D] [D] [E] [E]"
+keys: 10 A 7 B
+keys: D                        => 26.89
+keys: D                        => -6.46
+keys: E                        => 37.25
+keys: E                        => 29.57
+# II. Unmatched: buy 7 Oct. ITT 25's @ 6, sell 10 Oct. ITT 30's @ 2 7/8 (all inputs)
+keys: 10 A 2.875 A 30 A 7 B 6 B 25 B 28.75 C
+keys: D                        => 26.89
+keys: D                        => -6.46
+keys: E                        => 37.25
+keys: E                        => 29.57

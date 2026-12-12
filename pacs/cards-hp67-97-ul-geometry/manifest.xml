@@ -1,0 +1,236 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-geometry" name="Users' Library Solutions: Geometry" />
+  <card kind="hp67-xml">
+    <pac>ul-geometry</pac>
+    <id>geometry-01-1</id>
+    <file>geometry-01-1.xml</file>
+    <title>01 Sine Plate Solutions (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Geometry, PDF 5-11, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Start</label>
+    <label key="B">Point Coordinate</label>
+    <label key="C">loc &amp; ang hole</label>
+    <label key="D">k↑e↑α→; f: sine bar</label>
+    <label key="E">k↑α↑e→; f: sine bar</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-geometry</pac>
+    <id>geometry-01-2</id>
+    <file>geometry-01-2.xml</file>
+    <title>01 Sine Plate Solutions (side 2/2)</title>
+    <steps>4</steps>
+    <provenance>UL Solutions: Geometry, PDF 5-11, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Start</label>
+    <label key="B">Point Coordinate</label>
+    <label key="C">loc &amp; ang hole</label>
+    <label key="D">k↑e↑α→; f: sine bar</label>
+    <label key="E">k↑α↑e→; f: sine bar</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-geometry</pac>
+    <id>geometry-02-1</id>
+    <file>geometry-02-1.xml</file>
+    <title>02 V Notches and Long Radii (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Geometry, PDF 12-17, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">V Notch; f: INT</label>
+    <label key="B">Run</label>
+    <label key="C">INI Long Radii</label>
+    <label key="D">Convex Radii</label>
+    <label key="E">Concave Radii</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-geometry</pac>
+    <id>geometry-02-2</id>
+    <file>geometry-02-2.xml</file>
+    <title>02 V Notches and Long Radii (side 2/2)</title>
+    <steps>60</steps>
+    <provenance>UL Solutions: Geometry, PDF 12-17, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">V Notch; f: INT</label>
+    <label key="B">Run</label>
+    <label key="C">INI Long Radii</label>
+    <label key="D">Convex Radii</label>
+    <label key="E">Concave Radii</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-geometry</pac>
+    <id>geometry-03-1</id>
+    <file>geometry-03-1.xml</file>
+    <title>03 Internal and External Tapers (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Geometry, PDF 18-23, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Start</label>
+    <label key="B">EXT</label>
+    <label key="C">INT 1</label>
+    <label key="D">INT 2</label>
+    <label key="E">INT 3</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-geometry</pac>
+    <id>geometry-03-2</id>
+    <file>geometry-03-2.xml</file>
+    <title>03 Internal and External Tapers (side 2/2)</title>
+    <steps>37</steps>
+    <provenance>UL Solutions: Geometry, PDF 18-23, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Start</label>
+    <label key="B">EXT</label>
+    <label key="C">INT 1</label>
+    <label key="D">INT 2</label>
+    <label key="E">INT 3</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-geometry</pac>
+    <id>geometry-04-1</id>
+    <file>geometry-04-1.xml</file>
+    <title>04 Points of Tangency With Circles and Arcs (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Geometry, PDF 24-29, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Start</label>
+    <label key="B">Arc</label>
+    <label key="C">Circle</label>
+    <label key="D">2 Circles</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-geometry</pac>
+    <id>geometry-04-2</id>
+    <file>geometry-04-2.xml</file>
+    <title>04 Points of Tangency With Circles and Arcs (side 2/2)</title>
+    <steps>47</steps>
+    <provenance>UL Solutions: Geometry, PDF 24-29, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Start</label>
+    <label key="B">Arc</label>
+    <label key="C">Circle</label>
+    <label key="D">2 Circles</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-geometry</pac>
+    <id>geometry-05-1</id>
+    <file>geometry-05-1.xml</file>
+    <title>05 Line-Line Intersection-Grid Points (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Geometry, PDF 30-36, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">x↑x1↑y↑θ1; f: x1↑y...</label>
+    <label key="B">x2↑y2↑θ2; f: x2↑y...</label>
+    <label key="C">x0↑y0↑h1↑h2; f: x_...</label>
+    <label key="D">θ1↑θ2; f: x2↑y2↑slp</label>
+    <label key="E">i↑j→xij,yij; f: [x↑]x_{1...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-geometry</pac>
+    <id>geometry-05-2</id>
+    <file>geometry-05-2.xml</file>
+    <title>05 Line-Line Intersection-Grid Points (side 2/2)</title>
+    <steps>68</steps>
+    <provenance>UL Solutions: Geometry, PDF 30-36, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">x↑x1↑y↑θ1; f: x1↑y...</label>
+    <label key="B">x2↑y2↑θ2; f: x2↑y...</label>
+    <label key="C">x0↑y0↑h1↑h2; f: x_...</label>
+    <label key="D">θ1↑θ2; f: x2↑y2↑slp</label>
+    <label key="E">i↑j→xij,yij; f: [x↑]x_{1...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-geometry</pac>
+    <id>geometry-06-1</id>
+    <file>geometry-06-1.xml</file>
+    <title>06 Points on a Straight Line</title>
+    <steps>108</steps>
+    <provenance>UL Solutions: Geometry, PDF 37-40, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">X1, Y1,θ1</label>
+    <label key="B">H, N</label>
+    <label key="C">P1→Pn</label>
+    <label key="D">i - Pi</label>
+    <label key="E">AUTO?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-geometry</pac>
+    <id>geometry-07-1</id>
+    <file>geometry-07-1.xml</file>
+    <title>07 Grid of Points Calculates All Points (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Geometry, PDF 41-45, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">θ1, H1</label>
+    <label key="B">θ2, H2</label>
+    <label key="C">N1, N2</label>
+    <label key="D">X1, Y1</label>
+    <label key="E">P1→Pn</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-geometry</pac>
+    <id>geometry-07-2</id>
+    <file>geometry-07-2.xml</file>
+    <title>07 Grid of Points Calculates All Points (side 2/2)</title>
+    <steps>51</steps>
+    <provenance>UL Solutions: Geometry, PDF 41-45, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">θ1, H1</label>
+    <label key="B">θ2, H2</label>
+    <label key="C">N1, N2</label>
+    <label key="D">X1, Y1</label>
+    <label key="E">P1→Pn</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-geometry</pac>
+    <id>geometry-08-1</id>
+    <file>geometry-08-1.xml</file>
+    <title>08 Grid of Points Calculate Discrete Points</title>
+    <steps>77</steps>
+    <provenance>UL Solutions: Geometry, PDF 46-49, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">θ1, H1</label>
+    <label key="B">θ2, H2</label>
+    <label key="C">X1, Y1</label>
+    <label key="D">i, j→X,Y</label>
+    <label key="E">AUTO?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-geometry</pac>
+    <id>geometry-09-1</id>
+    <file>geometry-09-1.xml</file>
+    <title>09 Tangent Circle to Two Straight Lines With a Given Radius (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Geometry, PDF 50-55, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Rf; f: f X</label>
+    <label key="B">ABOVE; f: f Y</label>
+    <label key="C">BELOW</label>
+    <label key="D">LEFT</label>
+    <label key="E">RIGHT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-geometry</pac>
+    <id>geometry-09-2</id>
+    <file>geometry-09-2.xml</file>
+    <title>09 Tangent Circle to Two Straight Lines With a Given Radius (side 2/2)</title>
+    <steps>2</steps>
+    <provenance>UL Solutions: Geometry, PDF 50-55, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Rf; f: f X</label>
+    <label key="B">ABOVE; f: f Y</label>
+    <label key="C">BELOW</label>
+    <label key="D">LEFT</label>
+    <label key="E">RIGHT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-geometry</pac>
+    <id>geometry-10-1</id>
+    <file>geometry-10-1.xml</file>
+    <title>10 Distance Between Lines in Space (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Geometry, PDF 56-60, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">X1↑Y1↑Z1; f: LINE #1</label>
+    <label key="B">X1'↑Y1'↑Z1'</label>
+    <label key="C">X2↑Y2↑Z2; f: LINE #2</label>
+    <label key="D">X2'↑Y2'↑Z2'</label>
+    <label key="E">→DIST.</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-geometry</pac>
+    <id>geometry-10-2</id>
+    <file>geometry-10-2.xml</file>
+    <title>10 Distance Between Lines in Space (side 2/2)</title>
+    <steps>12</steps>
+    <provenance>UL Solutions: Geometry, PDF 56-60, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">X1↑Y1↑Z1; f: LINE #1</label>
+    <label key="B">X1'↑Y1'↑Z1'</label>
+    <label key="C">X2↑Y2↑Z2; f: LINE #2</label>
+    <label key="D">X2'↑Y2'↑Z2'</label>
+    <label key="E">→DIST.</label>
+  </card>
+</library>

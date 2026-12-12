@@ -1,0 +1,13 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Pulmonary, page 51 (PDF page 57), sample problem; and the Pulmonary Program Series example, page 11 (PDF page 17)
+# Hand-written for each model: no printer on the 67 (PRTX is a pause), so only the steady display is checked.
+# Sat 90%, PO2(37) 75 mmHg, BT 40 C: PO2 at body temperature.
+keys: 90 B 75 C
+keys: 40 D                               => 92.31
+# Page 11 (series example), with the saturations keyed as printed there (the series
+# leaves them in R8 from Virtual PO2): venous Sat 66.54%, PO2 40, BT 39; arterial
+# Sat 95.91%, PO2 90, BT 39.
+keys: 66.54 B 40 C
+keys: 39 D                               => 46.15
+keys: 95.91 B 90 C
+keys: 39 D                               => 102.19

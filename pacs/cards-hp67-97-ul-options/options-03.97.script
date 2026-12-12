@@ -1,0 +1,25 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Options/Technical Stock Analysis, page 13 (PDF page 17), sample problem, keystrokes 1)-10)
+# Hand-written for the 97 (the listing's twin): f c prints MYOI ("8.83%") with PRINTx and shows the
+# cash flow return; f b prints the high break-even and maximum profit points and the low one, and
+# shows the low one. The print switch is MAN, so the tape holds only the program's PRINTx lines.
+switch: 1 0
+keys: 120 ENTER 118.25 A       => 120.00
+keys: 35 ENTER 1.50 C          => 0.10
+keys: 6 B                      => 0.06
+keys: .28 D                    => 0.28
+keys: E                        => 3.60
+keys: f E                      => 0.48
+keys: f D                      => 200.
+keys: f C                      => 6.09
+print: 8.83 ***
+keys: f A                      => 63.47
+# f b prints the high break-even point (128.95), the maximum profit point (120) and then the low
+# break-even point (stock - premium = 118.25 - 7.20 = 111.05), which stays in the display, as its
+# label "H","M",L says; the book's example lists "$111.05","$120", $128.95, with 128.95 as the
+# display. The print: lines follow the program's order; the display is kept as printed (failing).
+# Settled: the program stops on the low break-even (it shows 128.95 and 120 first); the book lists them the other way round.
+keys: f B                      => 111.05
+print: 128.95 ***
+print: 120.00 ***
+print: 111.05 ***

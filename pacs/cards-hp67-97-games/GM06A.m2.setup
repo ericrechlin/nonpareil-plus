@@ -1,0 +1,28 @@
+# Games Pac I PDF 41-43: card-1 moves of the example (card-2 steps in between are skipped;
+# they do not affect these outputs, see GM06A.examples).
+# PDF 41: 45 CHS ENTER 2 sqrt(x) E -> 5.62
+input 45
+key CHS
+key ENTER
+input 2
+press 31,54/54
+key E
+expect 5.62
+# PDF 41: 90 ENTER 1 E -> 15.62
+input 90
+key ENTER
+input 1
+key E
+expect 15.62
+# PDF 42: 0 ENTER .6 E -> 15.68
+input 0
+key ENTER
+input .6
+key E
+expect 15.68
+# PDF 43: 90 ENTER 5 E -> 65.68
+input 90
+key ENTER
+input 5
+key E
+expect 65.68

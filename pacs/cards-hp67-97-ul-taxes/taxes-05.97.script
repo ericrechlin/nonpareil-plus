@@ -1,0 +1,26 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Taxes, page 27 (PDF page 33), sample problem (a)-(l), married filing jointly; user instructions page 28
+# A gives the joint tax (FIX 2), C the top bracket tax rate in percent (DSP 0). Case l) is below the zero bracket: no tax.
+keys: 6921 A  => 572.57
+keys: C  => 17.
+keys: 21093 A  => 3790.04
+keys: C  => 28.
+keys: 25661 A  => 5167.52
+keys: C  => 32.
+keys: 42946 A  => 12025.70
+keys: C  => 45.
+keys: 50495 A  => 15707.50
+keys: C  => 50.
+keys: 62616 A  => 21990.48
+keys: C  => 53.
+keys: 77029 A  => 29825.95
+keys: C  => 55.
+keys: 90741 A  => 37713.78
+keys: C  => 58.
+keys: 168493 A  => 87179.24
+keys: C  => 68.
+keys: 196675 A  => 106477.75
+keys: C  => 69.
+keys: 218067 A  => 121386.90
+keys: C  => 70.
+keys: 1234 A  => 0.00

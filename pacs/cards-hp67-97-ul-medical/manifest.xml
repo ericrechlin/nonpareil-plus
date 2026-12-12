@@ -1,0 +1,275 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-medical" name="Users' Library Solutions: Medical Practitioner" />
+  <card kind="hp67-xml">
+    <pac>ul-medical</pac>
+    <id>medical-01-1</id>
+    <file>medical-01-1.xml</file>
+    <title>01 Blood Pressure Averages and Mean Arterial Pressure</title>
+    <steps>55</steps>
+    <provenance>UL Solutions: Medical Practitioner, PDF 7-10, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Psyst; f: INT</label>
+    <label key="B">Pdiast</label>
+    <label key="C">Pmap</label>
+    <label key="D">pES</label>
+    <label key="E">PED</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-medical</pac>
+    <id>medical-02-1</id>
+    <file>medical-02-1.xml</file>
+    <title>02 Pacemaker Rate and Interval Averager</title>
+    <steps>79</steps>
+    <provenance>UL Solutions: Medical Practitioner, PDF 11-14, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">BASE RATE/ENTRY</label>
+    <label key="B">RATE/Solution</label>
+    <label key="C">INTERVAL/Solution</label>
+    <label key="D">ERROR/(Tenths)</label>
+    <label key="E">ENTRY/(Tenths)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-medical</pac>
+    <id>medical-03-1</id>
+    <file>medical-03-1.xml</file>
+    <title>03 Blood Alcohol</title>
+    <steps>73</steps>
+    <provenance>UL Solutions: Medical Practitioner, PDF 15-18, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">WT</label>
+    <label key="B">OZ</label>
+    <label key="C">ALC</label>
+    <label key="D">HRS</label>
+    <label key="E">%</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-medical</pac>
+    <id>medical-04-1</id>
+    <file>medical-04-1.xml</file>
+    <title>04 Human Post-Trauma Epilepsy Seizure Prediction (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Medical Practitioner, PDF 19-23, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">θi → Ri; f: START</label>
+    <label key="B">RI; f: PRINT ?</label>
+    <label key="C">P0; f: ENTER, RECALL OR COMPUTE:</label>
+    <label key="D">n</label>
+    <label key="E">Pn</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-medical</pac>
+    <id>medical-04-2</id>
+    <file>medical-04-2.xml</file>
+    <title>04 Human Post-Trauma Epilepsy Seizure Prediction (side 2/2)</title>
+    <steps>1</steps>
+    <provenance>UL Solutions: Medical Practitioner, PDF 19-23, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">θi → Ri; f: START</label>
+    <label key="B">RI; f: PRINT ?</label>
+    <label key="C">P0; f: ENTER, RECALL OR COMPUTE:</label>
+    <label key="D">n</label>
+    <label key="E">Pn</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-medical</pac>
+    <id>medical-05-1</id>
+    <file>medical-05-1.xml</file>
+    <title>05 Bedside Blood-Gas Interpreter (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Medical Practitioner, PDF 24-28, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">H ↑ W ↑ A; f: a:English</label>
+    <label key="B">PO2↑PCO2↑F</label>
+    <label key="C">→Qs/Qt %</label>
+    <label key="D">A ↑ F → O</label>
+    <label key="E">HCO3↑pH→BE; f: e:pH↑CO2c...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-medical</pac>
+    <id>medical-05-2</id>
+    <file>medical-05-2.xml</file>
+    <title>05 Bedside Blood-Gas Interpreter (side 2/2)</title>
+    <steps>41</steps>
+    <provenance>UL Solutions: Medical Practitioner, PDF 24-28, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">H ↑ W ↑ A; f: a:English</label>
+    <label key="B">PO2↑PCO2↑F</label>
+    <label key="C">→Qs/Qt %</label>
+    <label key="D">A ↑ F → O</label>
+    <label key="E">HCO3↑pH→BE; f: e:pH↑CO2c...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-medical</pac>
+    <id>medical-06-1</id>
+    <file>medical-06-1.xml</file>
+    <title>06 Body Density, Fat and Lean Mass from Skinfolds (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Medical Practitioner, PDF 29-33, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Body Dens.; f: Male 0/Female 1</label>
+    <label key="B">% Fat; f: Triceps</label>
+    <label key="C">Fat Wt.; f: Scapular</label>
+    <label key="D">Lean Mass; f: Iliac</label>
+    <label key="E">; f: Body Wt.</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-medical</pac>
+    <id>medical-06-2</id>
+    <file>medical-06-2.xml</file>
+    <title>06 Body Density, Fat and Lean Mass from Skinfolds (side 2/2)</title>
+    <steps>27</steps>
+    <provenance>UL Solutions: Medical Practitioner, PDF 29-33, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Body Dens.; f: Male 0/Female 1</label>
+    <label key="B">% Fat; f: Triceps</label>
+    <label key="C">Fat Wt.; f: Scapular</label>
+    <label key="D">Lean Mass; f: Iliac</label>
+    <label key="E">; f: Body Wt.</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-medical</pac>
+    <id>medical-07-1</id>
+    <file>medical-07-1.xml</file>
+    <title>07 Estimating Obesity, Body Fat Surface Area &amp; Total Body Water (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Medical Practitioner, PDF 34-38, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">MAN/HEIGHT</label>
+    <label key="B">WOMAN/WEIGHT</label>
+    <label key="C">MEDIUM/I</label>
+    <label key="D">LARGE/% FAT</label>
+    <label key="E">T.B.W./B.S.A.</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-medical</pac>
+    <id>medical-07-2</id>
+    <file>medical-07-2.xml</file>
+    <title>07 Estimating Obesity, Body Fat Surface Area &amp; Total Body Water (side 2/2)</title>
+    <steps>88</steps>
+    <provenance>UL Solutions: Medical Practitioner, PDF 34-38, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">MAN/HEIGHT</label>
+    <label key="B">WOMAN/WEIGHT</label>
+    <label key="C">MEDIUM/I</label>
+    <label key="D">LARGE/% FAT</label>
+    <label key="E">T.B.W./B.S.A.</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-medical</pac>
+    <id>medical-08-1</id>
+    <file>medical-08-1.xml</file>
+    <title>08 Fluid &amp; Electrolytes-Body Burn Area</title>
+    <steps>98</steps>
+    <provenance>UL Solutions: Medical Practitioner, PDF 39-42, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">CLR TOTAL; f: AGE</label>
+    <label key="C">C=RCL TOTAL</label>
+    <label key="D">EACH SIDE OF THORAX</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-medical</pac>
+    <id>medical-09-1</id>
+    <file>medical-09-1.xml</file>
+    <title>09 Fluid &amp; Electrolytes-Potassium Balance (Scribner) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Medical Practitioner, PDF 43-47, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Normal/♀; f: ♂</label>
+    <label key="B">Mod.Wasting/♀; f: ♂</label>
+    <label key="C">Marked Wast./♀; f: ♂</label>
+    <label key="D">↔ K(1.5-9); f: ↔pH(7-7.7)</label>
+    <label key="E">% K→Sto; f: →%ΔK,ΔK</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-medical</pac>
+    <id>medical-09-2</id>
+    <file>medical-09-2.xml</file>
+    <title>09 Fluid &amp; Electrolytes-Potassium Balance (Scribner) (side 2/2)</title>
+    <steps>55</steps>
+    <provenance>UL Solutions: Medical Practitioner, PDF 43-47, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Normal/♀; f: ♂</label>
+    <label key="B">Mod.Wasting/♀; f: ♂</label>
+    <label key="C">Marked Wast./♀; f: ♂</label>
+    <label key="D">↔ K(1.5-9); f: ↔pH(7-7.7)</label>
+    <label key="E">% K→Sto; f: →%ΔK,ΔK</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-medical</pac>
+    <id>medical-10-1</id>
+    <file>medical-10-1.xml</file>
+    <title>10 Anesthesiology Parameters (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Medical Practitioner, PDF 48-52, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">H↑W↑A; f: a: English</label>
+    <label key="B">Time→ T→R/s; f: b: gH/ml</label>
+    <label key="C">MAP</label>
+    <label key="D">Hct↑→ABL; f: d: Hct↑EBV</label>
+    <label key="E">FD↑Fv↑→%; f: e: Fo↑Fv↑Pv</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-medical</pac>
+    <id>medical-10-2</id>
+    <file>medical-10-2.xml</file>
+    <title>10 Anesthesiology Parameters (side 2/2)</title>
+    <steps>91</steps>
+    <provenance>UL Solutions: Medical Practitioner, PDF 48-52, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">H↑W↑A; f: a: English</label>
+    <label key="B">Time→ T→R/s; f: b: gH/ml</label>
+    <label key="C">MAP</label>
+    <label key="D">Hct↑→ABL; f: d: Hct↑EBV</label>
+    <label key="E">FD↑Fv↑→%; f: e: Fo↑Fv↑Pv</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-medical</pac>
+    <id>medical-11-1</id>
+    <file>medical-11-1.xml</file>
+    <title>11 Discounted Cash Flow Analysis - Net Present Value</title>
+    <steps>74</steps>
+    <provenance>UL Solutions: Medical Practitioner, PDF 53-58, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">INV</label>
+    <label key="B">i (%)</label>
+    <label key="C">#</label>
+    <label key="D">CF→NPV</label>
+    <label key="E">→n</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-medical</pac>
+    <id>medical-12-1</id>
+    <file>medical-12-1.xml</file>
+    <title>12 Income Property Analysis (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Medical Practitioner, PDF 59-63, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">CAP RATE; f: f start</label>
+    <label key="B">TAXABLE INCOME</label>
+    <label key="C">SPENDABLE INCOME</label>
+    <label key="D">EQUITY INCOME</label>
+    <label key="E">NEXT YEAR</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-medical</pac>
+    <id>medical-12-2</id>
+    <file>medical-12-2.xml</file>
+    <title>12 Income Property Analysis (side 2/2)</title>
+    <steps>41</steps>
+    <provenance>UL Solutions: Medical Practitioner, PDF 59-63, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">CAP RATE; f: f start</label>
+    <label key="B">TAXABLE INCOME</label>
+    <label key="C">SPENDABLE INCOME</label>
+    <label key="D">EQUITY INCOME</label>
+    <label key="E">NEXT YEAR</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-medical</pac>
+    <id>medical-13-1</id>
+    <file>medical-13-1.xml</file>
+    <title>13 Income Tax Planning - I (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Medical Practitioner, PDF 64-70, program 13; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">START</label>
+    <label key="B">OTI</label>
+    <label key="C">C G</label>
+    <label key="D">4 YR TI</label>
+    <label key="E">RUN</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-medical</pac>
+    <id>medical-13-2</id>
+    <file>medical-13-2.xml</file>
+    <title>13 Income Tax Planning - I (side 2/2)</title>
+    <steps>93</steps>
+    <provenance>UL Solutions: Medical Practitioner, PDF 64-70, program 13; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">START</label>
+    <label key="B">OTI</label>
+    <label key="C">C G</label>
+    <label key="D">4 YR TI</label>
+    <label key="E">RUN</label>
+  </card>
+</library>

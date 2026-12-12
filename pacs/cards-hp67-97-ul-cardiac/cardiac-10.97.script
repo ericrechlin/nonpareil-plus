@@ -1,0 +1,44 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Cardiac, page 46 (PDF page 50), sample problem, run in order
+# Hand-written for each model (print: lines on the 97 only).
+# Print mode MAN (switch 1 position 0), so the tape holds only the program's PRTX output.
+switch: 1 0
+# Single plane: BSA 1.75, 19 frames, systolic area 35.4 and length 9.1 (RAO): f E stores
+# them and stops; CF 1.39 (RAO), 43 frames/beat, diastolic area 52.1 and length 10.5 (RAO): R/S.
+keys: 1.75 ENTER 19 ENTER 35.4 ENTER 9.1 f E
+keys: 1.39 ENTER 43 ENTER 52.1 ENTER 10.5 R/S
+keys: A                                  => 89.75
+print: 157.06 ***
+print: 89.75 ***
+keys: B                                  => 167.53
+print: 293.18 ***
+print: 167.53 ***
+keys: C                                  => 0.68
+print: 0.68 ***
+keys: D                                  => 77.78
+print: 136.12 ***
+print: 77.78 ***
+keys: E                                  => 46.43
+print: 46.43 ***
+keys: f C                                => 6.51
+print: 83.72 ***
+print: 6.51 ***
+# Biplane: CF 0.83 (LAO), systolic area 32.4 and length 7.7 (LAO): f A stores them and
+# stops; diastolic area 54.7 and length 10 (LAO): R/S gives ESV and ESV/m2.
+keys: .83 ENTER 32.4 ENTER 7.7 f A
+keys: 54.7 ENTER 10 R/S                  => 50.62
+print: 88.59 ***
+print: 50.62 ***
+keys: f B                                => 112.38
+print: 196.66 ***
+print: 112.38 ***
+keys: f D                                => 6.90
+print: 5.36 ***
+print: 6.90 ***
+keys: D                                  => 61.76
+print: 108.07 ***
+print: 61.76 ***
+keys: E                                  => 54.95
+print: 54.95 ***
+keys: C                                  => 0.70
+print: 0.70 ***

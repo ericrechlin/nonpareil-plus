@@ -1,0 +1,27 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Cardiac, page 34 (PDF page 38), sample problem; and the Adult Cath Lab Example, page 1 (PDF page 5)
+# Hand-written for each model: no printer on the 67 (PRTX is f -x-, a pause of about 5 s),
+# so only the steady display is checked, after "wait:" lets the pauses end.
+# (1) Page 34: dt 0.005 s; PN 10, 20, 40, 60, 80 mmHg; C: max dP/dt (in DSP 0, so the
+# book's "4000" shows "4000."); D: max dP/dt/P (DSP 1); E: VMAX (DSP 2).
+keys: .005 A 10 B 20 B 40 B 60 B 80 B
+keys: C
+wait: 10
+keys:                                    => 4000.
+keys: D
+wait: 10
+keys:                                    => 133.3
+keys: E
+wait: 10
+keys:                                    => 5.14
+# (2) Page 1 (Adult Cath Lab Example): dt 0.01 s; PN 14.8, 28.5, 51.7, 81.8, 105.6.
+keys: .01 A 14.8 B 28.5 B 51.7 B 81.8 B 105.6 B
+keys: C
+wait: 10
+keys:                                    => 3010.
+keys: D
+wait: 10
+keys:                                    => 63.3
+keys: E
+wait: 10
+keys:                                    => 2.49

@@ -1,0 +1,10 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Home Management, page 9 (PDF page 13), sample problem: $50,000 policy, premium $1,010, dividend $165, cash value $3,302 -> $4,104
+# The book shows no output for the entries.
+keys: f A 50000 A
+keys: 165 ENTER 1010 B
+keys: 3302 ENTER 4104 C
+wait: 1
+# True cost per $1,000 at a 6% savings rate; rate of return at $3.00 per $1,000.
+keys: 6 D                          => 6.57
+keys: 3 E                          => 2.20

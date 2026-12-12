@@ -1,0 +1,9 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Beams and Columns, page 24 (PDF page 30), sample problem (simple span, W14 x 48)
+# The book's h x≷y is keyed h 7 and its f D⇄R (radians to degrees: R→D, 31 73) f 2.
+# The book writes the first output as "70.2"; FIX 2 shows 70.20.
+keys: 70.2 ENTER 51.3 ENTER 8.031 A                  => 70.20
+keys: 2240 ENTER 1.44 ENTER 13.217 ENTER .048 B      => 63.46
+keys: 30 ENTER 10 ENTER 2 D                          => 21.21
+keys: h 7                                            => 0.15
+keys: f 2                                            => 8.31

@@ -1,0 +1,12 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Small Business, page 66 (PDF page 70), sample problem: annual operating expenses 105234, depreciation 9641, taxes 4215, cost of goods sold 57241, sales 247321, inventory 15123 to 18765, receivables 25123 to 29678
+# Hand-written for the 67 (h 7 is x≷y). f A (the book's [F][A]) resets; each repeat of A, C, D takes the next label of that name.
+keys: f A                              => 0.00
+keys: 105234 A 9641 A 4215 A
+keys: 57241 B 247321 E
+keys: 15123 C 18765 C
+keys: 25123 D 29678 D
+keys: f E                              => 37172.65
+keys: h 7                                => 0.41
+keys: RCL 9                            => 108.04
+keys: RCL 8                            => 40.44

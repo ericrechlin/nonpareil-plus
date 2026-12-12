@@ -1,0 +1,58 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Reliability/QA, pages 33-35 (PDF pages 37-39), sample problem: ten tires, failure times 6 ... 251 (complete keystrokes, pages 33-34)
+# Hand-written for each model: the example starts with f REG (clear registers; f CL REG is f 2 on the HP-97, f EEX on the HP-67).
+keys: RTN
+keys: f 2                      => 0.00
+keys: 6 A                      => 36.00
+keys: 22 A                     => 484.00
+keys: 30 A                     => 900.00
+keys: 45 A                     => 2025.00
+keys: 62 A                     => 3844.00
+keys: 88 A                     => 7744.00
+keys: 114 A                    => 12996.00
+keys: 140 A                    => 19600.00
+keys: 190 A                    => 36100.00
+keys: 251 A                    => 63001.00
+keys: B                        => 0.9000
+keys: B                        => 0.8000
+keys: B                        => 0.7000
+keys: B                        => 0.6000
+keys: B                        => 0.5000
+keys: B                        => 0.4000
+keys: B                        => 0.3000
+keys: B                        => 0.2000
+keys: B                        => 0.1000
+keys: B                        => 0.0000
+keys: .9 C                     => -0.1054
+keys: .8 C                     => -0.2231
+keys: .7 C                     => -0.3567
+keys: .6 C                     => -0.5108
+keys: .5 C                     => -0.6931
+keys: .4 C                     => -0.9163
+keys: .3 C                     => -1.2040
+keys: .2 C                     => -1.6094
+keys: .1 C                     => -2.3026
+# The book's ln R(t) values are keyed as printed (four decimals), as the solution does.
+# FAILING, printed error: the book shows 6.00 for t1; B (step 021) has set DSP 4, so the display is 6.0000, as the book itself shows for t2-t10 (22.0000 ...). The book's value is kept.
+# Settled: the same value as the display shows it: B has already set DSP 4 (step 021), as the book's later 22.0000 ... show.
+keys: 6 D                      => 6.0000
+keys: .1054 CHS R/S            => -0.6324
+keys: 22 D                     => 22.0000
+keys: .2231 CHS R/S            => -4.9082
+keys: 30 D                     => 30.0000
+keys: .3567 CHS R/S            => -10.7010
+keys: 45 D                     => 45.0000
+keys: .5108 CHS R/S            => -22.9860
+keys: 62 D                     => 62.0000
+keys: .6931 CHS R/S            => -42.9722
+keys: 88 D                     => 88.0000
+keys: .9163 CHS R/S            => -80.6344
+keys: 114 D                    => 114.0000
+keys: 1.2040 CHS R/S           => -137.2560
+keys: 140 D                    => 140.0000
+keys: 1.6094 CHS R/S           => -225.3160
+keys: 190 D                    => 190.0000
+keys: 2.3026 CHS R/S           => -437.4940
+# t10: ln R(t10) = ln 0 is not possible; the book keys 251 D and then deletes "this one only" (no R/S), so E follows.
+keys: 251 D                    => 251.0000
+keys: E                        => 152.3834

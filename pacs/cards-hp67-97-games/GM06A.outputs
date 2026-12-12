@@ -1,0 +1,14 @@
+# Games Pac I Space War card 1, PDF 39-44: every published long-scan line (*** = PRINT on
+# HP-97, PAUSE on HP-67). SPC blank feeds are not numeric rows.
+setup GM06A.setup
+# PDF 39: C at KH 50.53
+observe C 60.00400400,50.00400400,40.00400400 60.00400400***,50.00400400***,40.00400400***
+final 40.00400400 40.00400400
+setup GM06A.m1.setup
+# PDF 40: C at KH 14.62
+observe C 24.00400400,14.00400401,4.00400410 24.00400400***,14.00400401***,4.00400410***
+final 4.00400410 4.00400410
+setup GM06A.m2.setup
+# PDF 44: C at KH 65.68
+observe C 75.00400400,65.00410400,55.00400400 75.00400400***,65.00410400***,55.00400400***
+final 55.00400400 55.00400400

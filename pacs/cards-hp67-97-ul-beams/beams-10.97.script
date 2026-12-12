@@ -1,0 +1,13 @@
+# copied by tools/ul_6797.py from ../67/10 Beam on Elastic Foundation with Point Load-Any Location.script
+model: 97
+source: HP-67/97 Users' Library Solutions: Beams and Columns, page 56 (PDF page 62), sample problem (wood beam, l = 72 in, P = 1000 lb at 33 in)
+# The program sets DSP 6 itself (step 003).
+keys: 86.4 EEX 6 ENTER 600 ENTER 1000 ENTER 72 f A    => 45.808229
+# 1. x = 0
+keys: 33 ENTER 0 E                                    => 0.000000
+keys: A                                               => 0.013873
+keys: B                                               => 0.000787
+# 2. x = 30
+keys: 33 ENTER 30 E                                   => 1.465591
+keys: C                                               => 5798.344130
+keys: D                                               => 447.240565

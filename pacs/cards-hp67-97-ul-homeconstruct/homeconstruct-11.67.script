@@ -1,0 +1,31 @@
+# copied by tools/ul_6797.py from ../97/11 Wood Floor Estimate.script
+model: 67
+# (the 97 script without its printer switch and print: lines)
+source: HP-67/97 Users' Library Solutions: Home Construction Estimating, program 11, page 45 (PDF page 49), sample problem: 1x3 flooring (gross 1493 sq. ft. for a net 1120), sanding, filler, seal and finish (2 x 1120 = 2240 sq. ft.), labor rate $13.34
+# The book continues the series after the Painting Estimate ("the total cost from these programs is $11,605"):
+# R1-R3 hold that program's totals, 19795 BF/SF, $4960 material, $6645 labor (program 10, page 41), stored here.
+# The sanding line is not totalled with E (User Instructions: "For sanding, skip 15").
+keys: 19795 STO 1 4960 STO 2 6645 STO 3
+keys: 13.34 f B                => 13.34
+# flooring
+keys: 1493 A 1120 B            => 1672.00
+keys: 32 C                     => 48.00
+keys: D                        => 640.00
+keys: E                        => 2312.00
+# sanding
+keys: 1120 f C 100 C           => 11.00
+keys: D                        => 147.00
+# filler
+keys: 500 f D                  => 3.00
+keys: 7.5 f E                  => 23.00
+keys: 180 C                    => 6.00
+keys: D                        => 80.00
+keys: E                        => 103.00
+# seal and finish
+keys: 2240 f C 400 f D         => 6.00
+keys: 11 f E                   => 66.00
+keys: 450 C                    => 5.00
+keys: D                        => 67.00
+keys: E                        => 133.00
+# totals: 21288 BF/SF, 6721 material, 7579 labor, 14300 total
+keys: f A                      => 14300.00

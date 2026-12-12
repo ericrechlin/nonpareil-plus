@@ -1,0 +1,23 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Games of Chance, page 35 (PDF page 39), sample problems 1) and 2), seed .3148216
+# Hand-written for the 67 (no printer; the twin 97 script has the print lines).
+# The form's SET STATUS is FIX 0 (DSP 0 from power-on FIX 2).
+# C pauses the number spun, flashes/prints the win or loss, then pauses it twice
+# (PSE PSE); the account number is keyed during those pauses (the book's
+# "IMPORTANT" note). "wait: 5" puts the key in that window on the 67.
+keys: DSP 0
+keys: .3148216 f A
+wait: 1
+keys: 150 ENTER 1 f D          => 150.
+# 1) 24 comes up: -20.
+keys: 20 ENTER 1.12 B          => 0.
+keys: C
+wait: 5
+keys: 1
+keys:                          => 130.
+# 2) 15 comes up: 30.
+keys: 15 ENTER 13.24 B         => 0.
+keys: C
+wait: 5
+keys: 1
+keys:                          => 160.

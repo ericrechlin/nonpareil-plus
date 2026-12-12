@@ -1,0 +1,14 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Small Business, page 20 (PDF page 24), sample problem Proportions: five values, the percent of the grand total of each and the proportion of 72000.00
+# Hand-written for each model (the 67 has no printer, so no print: lines: it shows each PRTX
+# output in a pause, and the steady display after the run is the grand total).
+keys: 5 A
+keys: 526 R/S
+keys: 3748 R/S
+keys: 129.63 R/S
+keys: 4972.48 R/S
+keys: 1736.37 R/S
+# D: the percent of the grand total of each row, ending with the total 100.000.
+keys: D                                => 100.000
+# 72000 D: the proportion of 72000.00 for each row, ending with the total.
+keys: 72000 D                          => 72000.00

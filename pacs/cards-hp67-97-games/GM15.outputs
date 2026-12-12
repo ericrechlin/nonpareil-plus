@@ -1,0 +1,26 @@
+# Golf Example 1, PDF 106-108: every printed value. HP-97 PRST rows carry T/Z/Y/X labels
+# (the manual marks them ***); PRTX rows carry ***. HP-67 lists name consecutive equal values once.
+setup GM15.setup
+# PDF 106: A -> h 1, Yh 241, par 4, W 20 (PRST)
+observe A 1.,241.,4.,20. 1.T,241.Z,4.Y,20.X
+setup GM15.s02.setup
+# PDF 106: 1 R/S -> Yc, theta_c, y, x (PRST), Dh, phi_h (woods, DSP 6)
+observe RS 229.,10.,-15.,40.,42.981363,-69.671474 229.T,10.Z,-15.Y,40.X,42.981363***,-69.671474***
+setup GM15.s03.setup
+# PDF 107: 1 R/S
+observe RS 211.,-2.,-19.,-6.,19.,18. 211.T,-2.Z,-19.Y,-6.X,19.***,18.***
+setup GM15.s04.setup
+# PDF 107: .2 R/S
+observe RS 4.,-11.,-15.,-5.,16.,20. 4.T,-11.Z,-15.Y,-5.X,16.***,20.***
+setup GM15.s05.setup
+# PDF 108: .2 R/S
+observe RS 20.,1.,4.,2.,5.,-154. 20.T,1.Z,4.Y,2.X,5.***,-154.***
+setup GM15.s06.setup
+# PDF 108: .6 R/S (DSP 0 shows |x| < .5 in scientific notation)
+observe RS 5.,-3.,-1.613743000-02,2.725378030-01,2.730151474-01,-87. 5.T,-3.Z,-1.613743000-02Y,2.725378030-01X,2.730151474-01***,-87.***
+setup GM15.s07.setup
+# PDF 108: .1 R/S -> holed 0.000000000, S = 2
+observe RS 0.000000000,2. 0.000000000***,2.***
+# PDF 108: A -> hole 2: 2, 130, 3, 33
+observe A 2.,130.,3.,33. 2.T,130.Z,3.Y,33.X
+final 33. 33.

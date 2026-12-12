@@ -1,0 +1,26 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Optics, page 41 (PDF page 45), sample problems 1-2: 10.6 micron light on a 250 micron sphere (x = 74.094166)
+# Hand-written for the 97 (SCI DSP 7; the printer set to MAN so the tape holds only the PRTX lines: theta, then i_F).
+# The program never stops by itself before 180 deg: each problem is stopped with R/S (stop:) once its
+# values have printed; x (a PSE) and J1 (a PSE) are not checked.
+switch: 1 0
+# SET STATUS: SCI 7.
+keys: SCI DSP 7                => 0.0000000 00
+# Problem 1: theta = 10^-3 deg, delta theta = 0 (the same angle again and again).
+keys: EEX 3 CHS ENTER 0 ENTER 250 ENTER 10.6 A
+print: 1.0000000-03 ***
+print: 7.5348722+06 ***
+stop: R/S
+# Problem 2: theta = 2, 4, 6, 8, 10 deg; the long runs between angles (Bessel series) take minutes.
+keys: 2 ENTER 2 ENTER 250 ENTER 10.6 A
+wait: 600
+print: 2.0000000+00 ***
+print: 1.0157965+06 ***
+print: 4.0000000+00 ***
+print: 1.3170225+05 ***
+print: 6.0000000+00 ***
+print: 1.8250979+04 ***
+print: 8.0000000+00 ***
+print: 3.3208465+02 ***
+print: 1.0000000+01 ***
+print: 1.7535760+03 ***

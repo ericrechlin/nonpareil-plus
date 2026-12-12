@@ -1,0 +1,146 @@
+# Games Pac I, Space War (program 6): full published two-card session, PDF 39-44.
+# Verification only (card swaps; registers are kept across loads, as on the real machine).
+# Card 1 = GM06A/GM06A-2 (SPACE WAR 1, GA1-06A1, L06-01/02 PDF 152-153);
+# card 2 = GM06B/GM06B-2 (SPACE WAR 2, GA1-06A2, L06-03/04 PDF 154-155).
+# Manual SET STATUS for both cards (L06-02, L06-04): flags 0-3 OFF, DEG, FIX 2; re-applied
+# after every card load. Deterministic: published seed .63154897; no timing involved.
+# All card-2 state (Alglogs A-C incl. the unpublished B, Base D, KH E, R6/R7/R9) comes from
+# card 1 itself here; this supersedes the stored registers in GM06B.examples.
+# Printed (***) values left in X are asserted as the display; the other printed rows are
+# checked by GM06A.outputs / GM06B.outputs.
+key DEG
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+# PDF 39: (card 1 loaded) .63154897 A -> 50.53
+input .63154897
+key A
+expect 50.53
+# PDF 39: C -> 60.00400400 50.00400400 40.00400400 (***)
+key C
+expect 40.00400400
+# PDF 40: 45 CHS ENTER 5.5 E -> 14.62
+input 45
+key CHS
+key ENTER
+input 5.5
+key E
+expect 14.62
+# PDF 40: C -> 24.00400400 14.00400401 4.00400410 (***)
+key C
+expect 4.00400410
+# PDF 41: 45 CHS ENTER 2 sqrt(x) E -> 5.62
+input 45
+key CHS
+key ENTER
+input 2
+press 31,54/54
+key E
+expect 5.62
+# PDF 41: load side 1 and side 2 of Space War 2.
+card GM-06B.xml
+card GM-06B-2.xml
+key DEG
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+# PDF 41: A -> rows 9..0, last 0.004000000*** (Alglog in S03)
+key A
+expect 0.004000000
+# PDF 41: 80 CHS C -> 2.000000000 (2 Alglogs left)
+input 80
+key CHS
+key C
+expect 2.000000000
+# PDF 41: load side 1 and side 2 of SW1.
+card GM-06A.xml
+card GM-06A-2.xml
+key DEG
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+# PDF 41: 90 ENTER 1 E -> 15.62
+input 90
+key ENTER
+input 1
+key E
+expect 15.62
+# PDF 42: load side 1 and side 2 of SW2.
+card GM-06B.xml
+card GM-06B-2.xml
+key DEG
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+# PDF 42: A -> rows (0.030000007*** KH S62, Base S69), last 0.000000000***
+key A
+expect 0.000000000
+# PDF 42: move to S68. Load side 1 and side 2 of SW1.
+card GM-06A.xml
+card GM-06A-2.xml
+key DEG
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+# PDF 42: 0 ENTER .6 E -> 15.68
+input 0
+key ENTER
+input .6
+key E
+expect 15.68
+# PDF 43: dock. Load side 1 and side 2 of SW2.
+card GM-06B.xml
+card GM-06B-2.xml
+key DEG
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+# PDF 43: E -> 1000.3 (energy, torpedoes replenished)
+key E
+expect 1000.3
+# PDF 43: load side 1 and side 2 of SW1.
+card GM-06A.xml
+card GM-06A-2.xml
+key DEG
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+# PDF 43: 90 ENTER 5 E -> 65.68
+input 90
+key ENTER
+input 5
+key E
+expect 65.68
+# PDF 44: C -> 75.00400400 65.00410400 55.00400400 (***)
+key C
+expect 55.00400400
+# PDF 44: load side 1 and side 2 of SW2.
+card GM-06B.xml
+card GM-06B-2.xml
+key DEG
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+# PDF 44: A -> rows (0.000000030*** KH S68, 0.004000000*** Alglog S43), last 0.000000000***
+key A
+expect 0.000000000
+# PDF 44: 200 D -> 1.000000000 (1 Alglog left)
+input 200
+key D
+expect 1.000000000

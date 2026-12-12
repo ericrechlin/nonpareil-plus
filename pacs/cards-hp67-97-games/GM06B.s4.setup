@@ -1,0 +1,4 @@
+# Games Pac I PDF 44: phasers 200 D -> 1.000000000.
+input 200
+key D
+expect 1.000000000

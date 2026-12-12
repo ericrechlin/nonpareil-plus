@@ -1,0 +1,8 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Photo Dark Room, page 28 (PDF page 32), sample problem (Unicolor AR, presoak 110 F, developer 80 F)
+# "Enter 2[D] for Unicolor AR Chemistry. Key in 110 ... [A]. Key in 80 ... [B].
+# Press key [C] for the answer = 2.85 minutes developing time."
+keys: 2 D
+keys: 110 A
+keys: 80 B
+keys: C                        => 2.85

@@ -1,0 +1,89 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Calendars, page 54 (PDF page 58), sample problems and additional dates; data registers keyed per User Instructions step 2 (page 55), SET STATUS FIX 6 (page 57)
+# The data card is replaced by keying the registers (the book's "or"). P⇄S is f CHS on the 97.
+# PRTX is a pause on the 67 and a key pressed during it is taken as data: each run is
+# given time ("wait:") to end before the next keys.
+keys: DSP 6
+keys: 365.25 STO 0 30.6001 STO 1 122.1 STO 2 1720982 STO 3
+keys: 694097 STO 4 767146 STO 5 30 STO A 0.5 STO B 355 STO C 12.3 STO E
+keys: f CHS 354.3659 STO 0 29.5001 STO 1 10631 STO 2 1948440 STO 3 f CHS
+# Safar 2, 1391 -> Julian Day Number -> Gregorian date
+keys: 2.021391 A               => 2441041.000
+wait: 6
+# book prints "2441041." (Display only); the program leaves FIX 6, so 2441041.000 shows
+keys: E                        => 3.301971
+wait: 6
+# July 4, 1976 -> Julian Day Number -> Mohammedan date (Rajab 7, 1396)
+keys: 7.041976 D               => 2442964.000
+wait: 6
+# book prints "2442964." (Display only); FIX 6 as above
+keys: B                        => 7.071396
+wait: 6
+# Additional corresponding dates (page 54, Solution(s)), both directions
+# The book's "(11.101389)" for Zu'lkadah 1, 1389 is a misprint (mm.ddyyyy reads day 10);
+# the named date Zu'lkadah 1, 1389 = 11.011389 is keyed and expected.
+keys: 11.011389 A
+wait: 10
+keys: E                        => 1.091970
+wait: 6
+keys: 1.091970 D
+wait: 10
+keys: B                        => 11.011389
+wait: 6
+keys: 1.011390 A
+wait: 10
+keys: E                        => 3.091970
+wait: 6
+keys: 3.091970 D
+wait: 10
+keys: B                        => 1.011390
+wait: 6
+keys: 3.011390 A
+wait: 10
+keys: E                        => 5.071970
+wait: 6
+keys: 5.071970 D
+wait: 10
+keys: B                        => 3.011390
+wait: 6
+keys: 6.011390 A
+wait: 10
+keys: E                        => 8.041970
+wait: 6
+keys: 8.041970 D
+wait: 10
+keys: B                        => 6.011390
+wait: 6
+keys: 2.011391 A
+wait: 10
+keys: E                        => 3.291971
+wait: 6
+keys: 3.291971 D
+wait: 10
+keys: B                        => 2.011391
+wait: 6
+keys: 8.011391 A
+wait: 10
+keys: E                        => 9.221971
+wait: 6
+keys: 9.221971 D
+wait: 10
+keys: B                        => 8.011391
+wait: 6
+keys: 10.011391 A
+wait: 10
+keys: E                        => 11.201971
+wait: 6
+keys: 11.201971 D
+wait: 10
+keys: B                        => 10.011391
+wait: 6
+# The book's "(12.111977)" for December 12, 1977 is a misprint (reads December 11);
+# the named date December 12, 1977 = 12.121977 is keyed and expected.
+keys: 1.011398 A
+wait: 10
+keys: E                        => 12.121977
+wait: 6
+keys: 12.121977 D
+wait: 10
+keys: B                        => 1.011398

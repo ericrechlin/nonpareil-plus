@@ -1,0 +1,16 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Real Estate Investment, page 22 (PDF page 26), sample problems (1) and (2)
+# E and f E print (PRTX) the equity and stop on it.
+switch: 1 0                    # print mode MAN: only PRTX prints
+# (1) Pp 45000, D$ 4500, i 7.5% annual, n 72, PMT 283.18, Ns 63900.
+keys: 72 A 7.5 ENTER 12 ÷ B 283.18 C 45000 D 4500 f A 63900 f D
+keys: E                        => 7222.35
+print: 7222.35 ***
+keys: f E                      => 26122.35
+print: 26122.35 ***
+# (2) PMT 251.72, D% 20.
+keys: 72 A 7.5 ENTER 12 ÷ B 251.72 C 45000 D 20 f B 63900 f D
+keys: E                        => 11420.27
+print: 11420.27 ***
+keys: f E                      => 30320.27
+print: 30320.27 ***

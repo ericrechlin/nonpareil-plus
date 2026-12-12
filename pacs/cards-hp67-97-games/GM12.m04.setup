@@ -1,0 +1,10 @@
+# PDF 77 table, moves 3-4 (printouts not published, only the scores):
+# move 3: 6 A, Cal 5, score 0-2; move 4: 4 A, Cal 6, score 3-4 (PDF 77 "3.04 Score").
+input 6
+key A
+wait 40000000
+expect 0.02
+input 4
+key A
+wait 40000000
+expect 3.04

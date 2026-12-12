@@ -1,0 +1,12 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Forestry, page 15 (PDF page 19), sample problems (a) and (b) (the book writes 13", 4.5 logs, 49 cm and 4 logs; FIX 2 shows 13.00, 4.50, 49.00 and 4.00)
+# (a) Biltmore stick (reach 25, apparent diameter 10), Merritt hypsometer (66 ft away,
+# apparent height 30), height in 16-ft logs.
+keys: 25 A 10 B                 => 13.00
+keys: 66 ENTER 30 C             => 79.20
+keys: 16 R/S                    => 4.50
+# (b) reach 60 cm, apparent diameter 35 cm; Chapman hypsometer (reference 1.85 m seen
+# as 6 cm, tree 75 cm); 5 m logs after clearing flag 1 (CF 1: f GTO 1 on the 97).
+keys: 60 A 35 B                 => 49.00
+keys: 1.85 D 6 ENTER 75 E       => 23.13
+keys: f GTO 1 5 R/S             => 4.00

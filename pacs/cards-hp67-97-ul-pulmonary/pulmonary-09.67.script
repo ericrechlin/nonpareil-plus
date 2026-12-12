@@ -1,0 +1,16 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Pulmonary, page 47 (PDF page 53), sample problem; and the Pulmonary Program Series example, page 11 (PDF page 17), venous and arterial blood
+# Hand-written for each model: no printer on the 67 (PRTX is a pause), so only the steady display is checked.
+# (1) Page 47: PCO2 45, pH 7.35 (at 37 C), BT 40 C: PCO2 and pH at body temperature.
+keys: 45 B 7.35 C
+keys: 40 D                               => 51.31
+keys: E                                  => 7.31
+# (2) Page 11, venous blood: PCO2 44, pH 7.375, BT 39 (in the series stored by the earlier
+# programs; keyed here). The page prints the PCO2 as "48 02" with a hand-set point: 48.02.
+keys: 44 B 7.375 C
+keys: 39 D                               => 48.02
+keys: E                                  => 7.35
+# (3) Page 11, arterial blood: PCO2 40, pH 7.4, BT 39.
+keys: 40 B 7.4 C
+keys: 39 D                               => 43.65
+keys: E                                  => 7.37

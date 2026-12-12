@@ -1,0 +1,44 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: COGO-Surveying, page 65 (PDF page 69), sample problem: slope-shot traverse A-B (azimuth), B-C (deflection), C-A (bearing/quadrant), area
+# SET STATUS: FIX 4 (keyed: FIX DSP 4). The results are printed (PRTX): R/S prints the Northing and the Easting
+# (the Easting stays in the display), E and f E print what they show; print: checks the tape.
+# At the slope-distance stop the program shows 10^-9 (the User Instructions write 1.0000-09): too small for FIX 4, it shows in full, 1.000000000-09.
+# At the vertical-angle stop it shows 0 (0.0000).
+switch: 1 0                    # print mode MAN: only PRTX prints
+keys: FIX DSP 4                => 0.0000
+keys: 1100 ENTER 1200 A        => 180.0000
+keys: 75.1452 B                => 1.000000000-09
+keys: 116.1812 R/S             => 0.0000
+keys: 7.1423 R/S               => 1311.4557
+print: 1129.3485 ***
+print: 1311.4557 ***
+keys: E                        => 75.1452
+print: 75.1452 ***
+keys: E                        => 115.2550
+print: 115.2550 ***
+keys: E                        => 14.6413
+print: 14.6413 ***
+keys: 27.15 D                  => 1.000000000-09
+keys: 114.6091 R/S             => 0.0000
+keys: 5.5417 CHS R/S           => 1422.7554
+print: 1104.6784 ***
+print: 1422.7554 ***
+keys: E                        => 102.2952
+print: 102.2952 ***
+keys: E                        => 114.0010
+print: 114.0010 ***
+keys: E                        => -11.7904
+print: -11.7904 ***
+keys: 88.4749 ENTER 3 f B      => 1.000000000-09
+keys: 222.8228 R/S             => 0.0000
+keys: .4359 CHS R/S            => 1199.9999
+print: 1100.0005 ***
+print: 1199.9999 ***
+keys: E                        => -91.1211
+print: -91.1211 ***
+keys: E                        => 222.8046
+print: 222.8046 ***
+keys: E                        => -2.8508
+print: -2.8508 ***
+keys: f E                      => 3007.3999
+print: 3007.3999 ***

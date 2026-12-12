@@ -1,0 +1,11 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Optics, page 46 (PDF page 50), sample problems: samples 1 and 2 (A), then R = .5552, T = .1131 (B)
+# Hand-written for each model: no printer on the 67 (-x- is a pause of about 5 s showing
+# R, or sd), so only the steady display (T, or kd) is checked. SET STATUS FIX 4 (DSP 4).
+keys: DSP 4                    => 0.0000
+# Sample 1: sd = 3, kd = 0: R .7500 (paused), T .2500.
+keys: 3 ENTER 0 A              => 0.2500
+# Sample 2: sd = 1, kd = .6: R .3254 (paused), T .2540.
+keys: 1 ENTER .6 A             => 0.2540
+# R = .5552, T = .1131: sd 2.9996 (paused), kd .4999.
+keys: .5552 ENTER .1131 B      => 0.4999

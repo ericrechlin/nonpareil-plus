@@ -1,0 +1,35 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Real Estate Investment, page 2 (PDF page 6), sample problem and solution (chart at 24-month intervals)
+# Hand-written for the 67 (no printer; the 97 script has the print lines). E shows the
+# balloon and the accumulated payments in -x- pauses and stops on the total cash.
+keys: f A                      => 0.00
+keys: 8.5 ENTER 12 ÷ STO B     => 0.71
+keys: 140 STO C                => 140.00
+keys: 11125 STO D              => 11125.00
+keys: 7200 STO 0               => 7200.00
+keys: A                        => 117.24
+keys: B                        => 19.96
+# Printed error, kept as printed: the book gives the accumulated payments as 10,628.00 and the
+# total as 15,628.00, but they are R1 (the months, 75.92 as the book shows them) x 140:
+# 75.92 x 140 = 10628.80 (any value displayed 75.92 gives 10628.1-10629.5), total 15628.80.
+# Both calculators show 15628.80.
+keys: 5000 D                   => 75.92
+keys: C                        => 20.98
+# Settled: any value that shows 75.92 gives payments 10628.1-10629.5, so the book's 10,628.00 / 15,628.00 cannot be; both calculators show 15628.80.
+keys: E                        => 15628.80
+# Solution: initialize and reload data, then the chart.
+keys: f A                      => 0.00
+keys: 8.5 ENTER 12 ÷ STO B     => 0.71
+keys: 140 STO C                => 140.00
+keys: 11125 STO D              => 11125.00
+keys: 7200 STO 0               => 7200.00
+keys: 24 C                     => 34.76
+keys: E                        => 12890.16
+keys: 48 R/S                   => 24.25
+keys: E                        => 14360.91
+keys: 72 R/S                   => 21.24
+keys: E                        => 15482.92
+keys: 96 R/S                   => 20.18
+keys: E                        => 16191.81
+keys: 117.24 R/S               => 19.96
+keys: E                        => 16413.73

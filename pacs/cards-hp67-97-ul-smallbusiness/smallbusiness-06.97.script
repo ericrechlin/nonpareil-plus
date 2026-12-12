@@ -1,0 +1,12 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Small Business, page 30 (PDF page 34), sample problems 1 (gross profit method) and 2 (retail method)
+# 1. Gross profit method: I1 200000, P 55000, S 175000, R 35 (percent); E calculates I2.
+keys: 200000 A 55000 B 175000 C 35 D E => 141250.00
+# 2. Retail method: Irl 100000, Pr 50000, Mu = 7500 - 2500 (ENTER, ENTER, f A gives R1);
+# S 85000, Mj = 8000 - 3000, E 2500, Wr 1000 (f B gives R2, f C the retail inventory Ir2);
+# then Icl 80000, Pc 45000, T 2000 (f D gives R3) and f E the ending inventory at cost.
+keys: 100000 ENTER 50000 ENTER 7500 ENTER 2500 - f A
+keys: 85000 ENTER 8000 ENTER 3000 - 2500 ENTER 1000 f B
+keys: f C                               => 61500.00
+keys: 80000 ENTER 45000 ENTER 2000 f D
+keys: f E                               => 50390.32

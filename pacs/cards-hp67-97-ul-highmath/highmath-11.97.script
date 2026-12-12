@@ -1,0 +1,14 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: High-Level Math, page 60 (PDF page 64), "Examples:" below the accuracy table; SCI 9 to show the book's 10-digit values
+keys: SCI DSP 9
+# Each run takes about 4.2 s per iteration (page 60), longer than a check's 30 s for some cases: wait, then check.
+keys: 3 A 1 B .9 C E  => 2.430000000-01
+keys: 10 A 1 B .9 C E  => 3.486784401-02
+# The handwritten third digit reads 4 or 8: 1.485928621-03, settled by the analytic value the page gives,
+# B.5(3,10) = (2!9!)/12! - B.5(10,3) = 0.00148592862.
+keys: 3 A 10 B .5 C E
+wait: 120
+keys:  => 1.485928621-03
+keys: .5 A .5 B .5 C E
+wait: 120
+keys:  => 1.570796325 00

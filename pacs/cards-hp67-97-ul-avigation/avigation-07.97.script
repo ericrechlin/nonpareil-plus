@@ -1,0 +1,4 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Avigation, page 31 (PDF page 35), sample problem: heading 35, TAS 150 knots, wind 240 at 19 knots, variation 15 W, radial 330 at 3:22:10 and 240 at 3:34:30
+keys: f A 240.19 A 15 CHS A 35 B 150 B
+keys: 3.2210 C 330 D 3.3430 C 240 D E   => 31.72

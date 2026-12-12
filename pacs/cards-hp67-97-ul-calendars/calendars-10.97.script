@@ -1,0 +1,42 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Calendars, page 54 (PDF page 58), sample problems and additional dates; data registers keyed per User Instructions step 2 (page 55), SET STATUS FIX 6 (page 57)
+# The data card is replaced by keying the registers (the book's "or"). P⇄S is f CLx on the 97.
+# MAN print mode (switch 1 position 0) so the tape holds only the program's PRTX output.
+switch: 1 0
+keys: DSP 6
+keys: 365.25 STO 0 30.6001 STO 1 122.1 STO 2 1720982 STO 3
+keys: 694097 STO 4 767146 STO 5 30 STO A 0.5 STO B 355 STO C 12.3 STO E
+keys: f CLx 354.3659 STO 0 29.5001 STO 1 10631 STO 2 1948440 STO 3 f CLx
+# Safar 2, 1391 -> Julian Day Number -> Gregorian date
+keys: 2.021391 A               => 2441041.000
+# book prints "2441041." (Display only); the program leaves FIX 6, so 2441041.000 shows
+print: 2.021391 ***
+keys: E                        => 3.301971
+print: 3.301971 ***
+# July 4, 1976 -> Julian Day Number -> Mohammedan date (Rajab 7, 1396)
+keys: 7.041976 D               => 2442964.000
+# book prints "2442964." (Display only); FIX 6 as above
+print: 7.041976 ***
+keys: B                        => 7.071396
+print: 7.071396 ***
+# Additional corresponding dates (page 54, Solution(s)), both directions
+# The book's "(11.101389)" for Zu'lkadah 1, 1389 is a misprint (mm.ddyyyy reads day 10);
+# the named date Zu'lkadah 1, 1389 = 11.011389 is keyed and expected.
+keys: 11.011389 A E            => 1.091970
+keys: 1.091970 D B             => 11.011389
+keys: 1.011390 A E             => 3.091970
+keys: 3.091970 D B             => 1.011390
+keys: 3.011390 A E             => 5.071970
+keys: 5.071970 D B             => 3.011390
+keys: 6.011390 A E             => 8.041970
+keys: 8.041970 D B             => 6.011390
+keys: 2.011391 A E             => 3.291971
+keys: 3.291971 D B             => 2.011391
+keys: 8.011391 A E             => 9.221971
+keys: 9.221971 D B             => 8.011391
+keys: 10.011391 A E            => 11.201971
+keys: 11.201971 D B            => 10.011391
+# The book's "(12.111977)" for December 12, 1977 is a misprint (reads December 11);
+# the named date December 12, 1977 = 12.121977 is keyed and expected.
+keys: 1.011398 A E             => 12.121977
+keys: 12.121977 D B            => 1.011398

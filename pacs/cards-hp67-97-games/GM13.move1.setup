@@ -1,0 +1,14 @@
+# Setup for GM13.move1.outputs: Games Pac I Racetrack example, PDF 88 first move.
+key DEG
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+# PDF 88: f C initializes (display -3.00, ignored by the manual).
+key c
+expect -3.00
+# PDF 88: keys 110 ENTER 9 (the plan then presses the racer key).
+input 110
+key ENTER
+expect 110.00
+input 9

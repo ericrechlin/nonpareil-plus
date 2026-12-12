@@ -1,0 +1,17 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Taxes, page 65 (PDF page 71), sample problem a)-g) (handwritten solutions)
+# A gives the credit (FIX 2), B the top bracket rate in percent (DSP 1).
+keys: 30000 A  => 0.00
+keys: B  => 0.0
+keys: 70462 A  => 243.70
+keys: B  => 0.8
+keys: 195586 A  => 2534.06
+keys: B  => 2.4
+keys: 762391 A  => 23874.77
+keys: B  => 4.8
+keys: 3246871 A  => 210659.62
+keys: B  => 9.6
+keys: 8651783 A  => 874896.75
+keys: B  => 14.4
+keys: 12146869 A  => 1419899.04
+keys: B  => 16.0

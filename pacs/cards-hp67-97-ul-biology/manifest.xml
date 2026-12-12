@@ -1,0 +1,201 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-biology" name="Users' Library Solutions: Biology" />
+  <card kind="hp67-xml">
+    <pac>ul-biology</pac>
+    <id>biology-01-1</id>
+    <file>biology-01-1.xml</file>
+    <title>01 Demography I Estimates of Parameters-Rates of Increase (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Biology, PDF 5-10, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">\stack{l1, m1}{l2, m2};...</label>
+    <label key="B">\stack{l3, m3}{l4, m4};...</label>
+    <label key="C">\stack{l5, m5}{l6, m6}</label>
+    <label key="D">l7, m7  k</label>
+    <label key="E">T, r</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-biology</pac>
+    <id>biology-01-2</id>
+    <file>biology-01-2.xml</file>
+    <title>01 Demography I Estimates of Parameters-Rates of Increase (side 2/2)</title>
+    <steps>55</steps>
+    <provenance>UL Solutions: Biology, PDF 5-10, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">\stack{l1, m1}{l2, m2};...</label>
+    <label key="B">\stack{l3, m3}{l4, m4};...</label>
+    <label key="C">\stack{l5, m5}{l6, m6}</label>
+    <label key="D">l7, m7  k</label>
+    <label key="E">T, r</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-biology</pac>
+    <id>biology-02-1</id>
+    <file>biology-02-1.xml</file>
+    <title>02 Demography II Expectation of Life and Reproductive Value</title>
+    <steps>71</steps>
+    <provenance>UL Solutions: Biology, PDF 11-14, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">r</label>
+    <label key="B">x↑lx↑mx</label>
+    <label key="C">Ex, vx</label>
+    <label key="D">Ro, λ</label>
+    <label key="E">T</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-biology</pac>
+    <id>biology-03-1</id>
+    <file>biology-03-1.xml</file>
+    <title>03 Diversity and Equitability Indices</title>
+    <steps>54</steps>
+    <provenance>UL Solutions: Biology, PDF 15-18, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Initial</label>
+    <label key="B">data</label>
+    <label key="C">correct</label>
+    <label key="D">diver</label>
+    <label key="E">equit</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-biology</pac>
+    <id>biology-04-1</id>
+    <file>biology-04-1.xml</file>
+    <title>04 Niche Breadth and Overlap-Shannon's H and Horn's R0 (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Biology, PDF 19-25, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">p↑q; f: p↑q</label>
+    <label key="B">Bp, Bq; f: Hp, Jp</label>
+    <label key="C">O; f: Hq, Jq</label>
+    <label key="D">Chk.; f: Ro</label>
+    <label key="E">Error; f: Error</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-biology</pac>
+    <id>biology-04-2</id>
+    <file>biology-04-2.xml</file>
+    <title>04 Niche Breadth and Overlap-Shannon's H and Horn's R0 (side 2/2)</title>
+    <steps>66</steps>
+    <provenance>UL Solutions: Biology, PDF 19-25, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">p↑q; f: p↑q</label>
+    <label key="B">Bp, Bq; f: Hp, Jp</label>
+    <label key="C">O; f: Hq, Jq</label>
+    <label key="D">Chk.; f: Ro</label>
+    <label key="E">Error; f: Error</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-biology</pac>
+    <id>biology-05-1</id>
+    <file>biology-05-1.xml</file>
+    <title>05 Population Size Estimate (Jolly's Estimate)</title>
+    <steps>64</steps>
+    <provenance>UL Solutions: Biology, PDF 26-29, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">n,m</label>
+    <label key="B">s,r,z</label>
+    <label key="C">N,SE</label>
+    <label key="D">M</label>
+    <label key="E">M-m+s</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-biology</pac>
+    <id>biology-06-1</id>
+    <file>biology-06-1.xml</file>
+    <title>06 Cell Phase and Cycle Times</title>
+    <steps>73</steps>
+    <provenance>UL Solutions: Biology, PDF 30-34, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">G1,S,G2,M; f: T↑ Total</label>
+    <label key="B">T1; f: t,no,n→T</label>
+    <label key="C">T2</label>
+    <label key="D">T3</label>
+    <label key="E">T4</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-biology</pac>
+    <id>biology-07-1</id>
+    <file>biology-07-1.xml</file>
+    <title>07 Crossover Location-Products (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Biology, PDF 35-40, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Pl↑.Fl</label>
+    <label key="B">n</label>
+    <label key="C">mult</label>
+    <label key="D">single</label>
+    <label key="E">g</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-biology</pac>
+    <id>biology-07-2</id>
+    <file>biology-07-2.xml</file>
+    <title>07 Crossover Location-Products (side 2/2)</title>
+    <steps>48</steps>
+    <provenance>UL Solutions: Biology, PDF 35-40, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Pl↑.Fl</label>
+    <label key="B">n</label>
+    <label key="C">mult</label>
+    <label key="D">single</label>
+    <label key="E">g</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-biology</pac>
+    <id>biology-08-1</id>
+    <file>biology-08-1.xml</file>
+    <title>08 Chromosome Cleavage</title>
+    <steps>108</steps>
+    <provenance>UL Solutions: Biology, PDF 41-44, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">n; f: Seed</label>
+    <label key="B">g1,g2</label>
+    <label key="C">BREAK</label>
+    <label key="D">SEPAR.</label>
+    <label key="E">Gene Sequence</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-biology</pac>
+    <id>biology-09-1</id>
+    <file>biology-09-1.xml</file>
+    <title>09 Recessive Gene Frequency After Selection, Mutation, and Inbreeding (side...</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Biology, PDF 45-50, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">S - M</label>
+    <label key="E">S-M-I</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-biology</pac>
+    <id>biology-09-2</id>
+    <file>biology-09-2.xml</file>
+    <title>09 Recessive Gene Frequency After Selection, Mutation, and Inbreeding (side...</title>
+    <steps>77</steps>
+    <provenance>UL Solutions: Biology, PDF 45-50, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">S - M</label>
+    <label key="E">S-M-I</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-biology</pac>
+    <id>biology-10-1</id>
+    <file>biology-10-1.xml</file>
+    <title>10 Selection and Gene Frequency</title>
+    <steps>85</steps>
+    <provenance>UL Solutions: Biology, PDF 51-54, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">qn</label>
+    <label key="B">n</label>
+    <label key="C">q</label>
+    <label key="E">Clear</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-biology</pac>
+    <id>biology-11-1</id>
+    <file>biology-11-1.xml</file>
+    <title>11 Genetic Inference from Truncate Data</title>
+    <steps>79</steps>
+    <provenance>UL Solutions: Biology, PDF 55-58, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Calc.</label>
+    <label key="B">q</label>
+    <label key="C">χ2</label>
+    <label key="D">P</label>
+    <label key="E">Clear</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-biology</pac>
+    <id>biology-12-1</id>
+    <file>biology-12-1.xml</file>
+    <title>12 Positive Assortative Mating for a Recessive Phenotype</title>
+    <steps>68</steps>
+    <provenance>UL Solutions: Biology, PDF 59-62, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">calc.</label>
+  </card>
+</library>

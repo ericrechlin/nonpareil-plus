@@ -1,0 +1,14 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Aeronautical Engineering, page 6 (PDF page 10), sample problems 1 (30,000 feet) and 2 (11,000 meters, metric)
+# hand-written: RTN is h GTO (h RTN) on the HP-67; the 97 script keys RTN.
+# The User Instructions (page 7) say GTO 1 and GTO 2; the listing's labels are f a (U.S. standard values) and f b (lbs/in^2), which the solution keys.
+# (1) The solution keys "[f] [b] 3000[D]"; the problem is 30,000 feet, and 4.364107 psi is the value at 30,000 feet: keyed 30000.
+keys: h GTO f A 30000 D               => 8.885413
+keys: E                        => -47.984800
+keys: RCL 6                    => 411.703200
+keys: f B 30000 D              => 4.364107
+# (2) The solution writes -56.5000 and 216.6600; the display is in DSP 6 (the sample problem gives -56.500000 and 216.660000).
+keys: 1013.25 A 288.16 B .0065 C 273.16 STO 7
+keys: 11000 D                  => 226.319813
+keys: E                        => -56.500000
+keys: RCL 6                    => 216.660000

@@ -1,0 +1,5 @@
+# copied by tools/ul_6797.py from ../97/08 Corporate Tax Rate Schedule.script
+model: 67
+source: HP-67/97 Users' Library Solutions: 1979 Taxes, page 47 (PDF page 51), example: taxable income $100,100, income tax and top bracket rate
+keys: 100100 A                 => 26796.00
+keys: B                        => 46.00

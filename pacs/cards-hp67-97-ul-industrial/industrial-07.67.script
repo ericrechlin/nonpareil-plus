@@ -1,0 +1,22 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Industrial Engineering, pages 46-47 (PDF pages 50-51), examples 1 (bank, infinite customers) and 2 (laundromat, finite customers)
+# Hand-written for each model (print: lines on the 97 only).
+# The book's printed (***) values show in PRTX pauses on the 67; the steady
+# display (the last value) is checked.
+# Example 1 (page 46): mu = .5, lambda = 1.2 customers per minute, 3 tellers.
+keys: .5 ENTER 1.2 ENTER 3 A   => 2.40   # rho
+keys: B                        => 0.06   # P0
+keys: B                        => 0.65   # Pb
+keys: C                        => 2.59   # Lq
+keys: C                        => 4.99   # L
+keys: D                        => 2.16   # Tq
+keys: D                        => 4.16   # T
+keys: 2 E                      => 0.36   # t, P(t)
+# Example 2 (page 47): 12 washers (m), one service person (n), s = 4, a = 60 hours.
+keys: 12 ENTER 1 f A           => 12.00   # m, n
+keys: 4 ENTER 60 f B           => 0.07   # s, a, rho
+keys: f C                      => 1.64   # L
+keys: f C                      => 98.66   # T
+keys: f D                      => 0.95   # Lq
+keys: f D                      => 57.24   # Tq
+keys: f E                      => 0.92   # F

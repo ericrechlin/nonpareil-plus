@@ -1,0 +1,20 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Calendars, pages 28-29 (PDF pages 32-33), sample problems 1-7
+# 1. Tuesdays (2) between pairs of dates; the first B output is ignored (User Instructions step 3).
+keys: 2 A 5.101949 B 4.021974 B          => 1299.0
+keys: 5.111949 B 4.021974 B              => 1298.5
+keys: 5.111949 B 4.031974 B              => 1299.0
+# 2. Fridays (5).
+keys: 5 A 7.041776 B 4.151984 B          => 10842.0
+keys: 2.141870 B 3.041958 B              => 4594.0
+keys: 3.231974 B 3.281974 B              => 0.0
+# 3. Second Wednesday of May 1949: first one by f C, then + adds a week.
+keys: 5 f A 1949 f B 3 f C +             => 5.111949
+# 4. Fifth Friday of March 1974.
+keys: 3 f A 1974 f B 5 f C 5 f D         => 3.291974
+# 5. First Sunday of January 2000.
+keys: 1 f A 2000 f B 0 f C               => 1.022000
+# 6. Second Monday of June 1811.
+keys: 6 f A 1811 f B 1 f C +             => 6.101811
+# 7. Third Tuesday of August 2525.
+keys: 8 f A 2525 f B 2 f C 3 f D         => 8.212525

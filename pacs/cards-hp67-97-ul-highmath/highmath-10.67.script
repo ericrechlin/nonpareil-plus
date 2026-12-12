@@ -1,0 +1,8 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: High-Level Math, page 56 (PDF page 60), the four values below the accuracy table; SCI 9 to show the book's 10-digit values
+# Hand-written for the 67: g DSP DSP 9 for SCI 9.
+keys: g DSP DSP 9
+keys: .5 A 5 B E  => 2.774603258-03
+keys: 0 A 20 B E  => 9.835525289-11
+keys: 10 A 200 B E  => 7.417614092-67
+keys: 3 A .0001 B E  => 2.000000000 00

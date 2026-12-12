@@ -1,0 +1,13 @@
+# copied by tools/ul_6797.py from ../97/01 Air Cooling System Design.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Energy Conservation, program 1, page 3 (PDF page 9), sample problem (Solution(s)); user instructions page 4 (PDF page 10)
+# Each key stores the value keyed; with 0 in X (left by the previous key) it computes that unknown.
+keys: DSP 4                    => 0.0000   # SET STATUS FIX 4
+# Printed error kept as printed: the Outputs column gives 0.9882; the Sample Problem text above it
+# gives P1N = 0.9982 kW, and the formula P = V (T2-T1) / (k T2) with T2 = 85 + 460 = 545 gives
+# 250 x 13 / (5.974 x 545) = 0.99820; the calculators show 0.9982.
+# Settled: the output column's 0.9882 is a misprint: the same page's text gives 0.9982 kW, and 250 x 13 / (5.974 x 545) = 0.9982.
+keys: 72 A 85 B 250 C D        => 0.9982
+keys: D 68 A C                 => 191.1765
+keys: 200 C 1 D A              => 68.7209
+keys: 65 A B                   => 81.1646

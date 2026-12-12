@@ -1,0 +1,261 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-realestate" name="Users' Library Solutions: Real Estate Investment" />
+  <card kind="hp67-xml">
+    <pac>ul-realestate</pac>
+    <id>realestate-01-1</id>
+    <file>realestate-01-1.xml</file>
+    <title>01 Mortgage Yield (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Real Estate Investment, PDF 5-9, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">n; f: f START</label>
+    <label key="B">FT YIELD</label>
+    <label key="C">PREPAYMENT YIELD</label>
+    <label key="D">PREPAYMENT PERIOD</label>
+    <label key="E">SUMMATION</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-realestate</pac>
+    <id>realestate-01-2</id>
+    <file>realestate-01-2.xml</file>
+    <title>01 Mortgage Yield (side 2/2)</title>
+    <steps>89</steps>
+    <provenance>UL Solutions: Real Estate Investment, PDF 5-9, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">n; f: f START</label>
+    <label key="B">FT YIELD</label>
+    <label key="C">PREPAYMENT YIELD</label>
+    <label key="D">PREPAYMENT PERIOD</label>
+    <label key="E">SUMMATION</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-realestate</pac>
+    <id>realestate-02-1</id>
+    <file>realestate-02-1.xml</file>
+    <title>02 Mortgage Pricing No. 1 (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Real Estate Investment, PDF 10-14, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">COMPUTE; f: f START</label>
+    <label key="B">(i)</label>
+    <label key="C">(PMT)</label>
+    <label key="D">(PV)</label>
+    <label key="E">(Y)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-realestate</pac>
+    <id>realestate-02-2</id>
+    <file>realestate-02-2.xml</file>
+    <title>02 Mortgage Pricing No. 1 (side 2/2)</title>
+    <steps>88</steps>
+    <provenance>UL Solutions: Real Estate Investment, PDF 10-14, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">COMPUTE; f: f START</label>
+    <label key="B">(i)</label>
+    <label key="C">(PMT)</label>
+    <label key="D">(PV)</label>
+    <label key="E">(Y)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-realestate</pac>
+    <id>realestate-03-1</id>
+    <file>realestate-03-1.xml</file>
+    <title>03 Mortgage Pricing No. 2 (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Real Estate Investment, PDF 15-19, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">; f: f START</label>
+    <label key="B">; f: i1 (STO)</label>
+    <label key="C">CALCULATE; f: pmt1 (STO)</label>
+    <label key="D">; f: pvi (STO)</label>
+    <label key="E">i2 ↑ pmt2 ↑ pv2; f: Yie...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-realestate</pac>
+    <id>realestate-03-2</id>
+    <file>realestate-03-2.xml</file>
+    <title>03 Mortgage Pricing No. 2 (side 2/2)</title>
+    <steps>3</steps>
+    <provenance>UL Solutions: Real Estate Investment, PDF 15-19, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">; f: f START</label>
+    <label key="B">; f: i1 (STO)</label>
+    <label key="C">CALCULATE; f: pmt1 (STO)</label>
+    <label key="D">; f: pvi (STO)</label>
+    <label key="E">i2 ↑ pmt2 ↑ pv2; f: Yie...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-realestate</pac>
+    <id>realestate-04-1</id>
+    <file>realestate-04-1.xml</file>
+    <title>04 Yearly Amortization Schedule (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Real Estate Investment, PDF 20-24, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Y1 ↑ Y2; f: →Sched.</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D">PV</label>
+    <label key="E">→INT:R.B.; f: P?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-realestate</pac>
+    <id>realestate-04-2</id>
+    <file>realestate-04-2.xml</file>
+    <title>04 Yearly Amortization Schedule (side 2/2)</title>
+    <steps>50</steps>
+    <provenance>UL Solutions: Real Estate Investment, PDF 20-24, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Y1 ↑ Y2; f: →Sched.</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D">PV</label>
+    <label key="E">→INT:R.B.; f: P?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-realestate</pac>
+    <id>realestate-05-1</id>
+    <file>realestate-05-1.xml</file>
+    <title>05 Amount of Equity at Any Time</title>
+    <steps>88</steps>
+    <provenance>UL Solutions: Real Estate Investment, PDF 25-28, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">N made; f: D$</label>
+    <label key="B">i; f: D%</label>
+    <label key="C">PMT</label>
+    <label key="D">Pp; f: Ns</label>
+    <label key="E">Epp; f: Es</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-realestate</pac>
+    <id>realestate-06-1</id>
+    <file>realestate-06-1.xml</file>
+    <title>06 Ellwood Income Valuation for Income Property Appraisal</title>
+    <steps>95</steps>
+    <provenance>UL Solutions: Real Estate Investment, PDF 29-32, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">δ i1  n1</label>
+    <label key="B">α  n2</label>
+    <label key="C">i2</label>
+    <label key="E">(i + x)y</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-realestate</pac>
+    <id>realestate-07-1</id>
+    <file>realestate-07-1.xml</file>
+    <title>07 Income Property Analysis (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Real Estate Investment, PDF 33-37, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">CAP RATE; f: f start</label>
+    <label key="B">TAXABLE INCOME</label>
+    <label key="C">SPENDABLE INCOME</label>
+    <label key="D">EQUITY INCOME</label>
+    <label key="E">NEXT YEAR</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-realestate</pac>
+    <id>realestate-07-2</id>
+    <file>realestate-07-2.xml</file>
+    <title>07 Income Property Analysis (side 2/2)</title>
+    <steps>41</steps>
+    <provenance>UL Solutions: Real Estate Investment, PDF 33-37, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">CAP RATE; f: f start</label>
+    <label key="B">TAXABLE INCOME</label>
+    <label key="C">SPENDABLE INCOME</label>
+    <label key="D">EQUITY INCOME</label>
+    <label key="E">NEXT YEAR</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-realestate</pac>
+    <id>realestate-08-1</id>
+    <file>realestate-08-1.xml</file>
+    <title>08 Return on Equity Rental Property (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Real Estate Investment, PDF 38-42, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">PY; f: START</label>
+    <label key="B">1ST MORT; f: INC/WEEK</label>
+    <label key="C">1ST i; f: NEW INC/WEEK</label>
+    <label key="D">2ND MORT; f: → INC, EQ,%</label>
+    <label key="E">2ND i; f: P?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-realestate</pac>
+    <id>realestate-08-2</id>
+    <file>realestate-08-2.xml</file>
+    <title>08 Return on Equity Rental Property (side 2/2)</title>
+    <steps>12</steps>
+    <provenance>UL Solutions: Real Estate Investment, PDF 38-42, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">PY; f: START</label>
+    <label key="B">1ST MORT; f: INC/WEEK</label>
+    <label key="C">1ST i; f: NEW INC/WEEK</label>
+    <label key="D">2ND MORT; f: → INC, EQ,%</label>
+    <label key="E">2ND i; f: P?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-realestate</pac>
+    <id>realestate-09-1</id>
+    <file>realestate-09-1.xml</file>
+    <title>09 Real Estate Investment Analysis (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Real Estate Investment, PDF 43-51, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">first mortgage PV↑ n↑ %/yr; f: d...</label>
+    <label key="B">second mort. PV↑ %/yr; f: Value bl...</label>
+    <label key="C">net income; f: Straight line depr. a...</label>
+    <label key="D">Compute full analysis. enter yr #</label>
+    <label key="E">compute abbr. analysis enter yr #; f...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-realestate</pac>
+    <id>realestate-09-2</id>
+    <file>realestate-09-2.xml</file>
+    <title>09 Real Estate Investment Analysis (side 2/2)</title>
+    <steps>110</steps>
+    <provenance>UL Solutions: Real Estate Investment, PDF 43-51, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">first mortgage PV↑ n↑ %/yr; f: d...</label>
+    <label key="B">second mort. PV↑ %/yr; f: Value bl...</label>
+    <label key="C">net income; f: Straight line depr. a...</label>
+    <label key="D">Compute full analysis. enter yr #</label>
+    <label key="E">compute abbr. analysis enter yr #; f...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-realestate</pac>
+    <id>realestate-10-1</id>
+    <file>realestate-10-1.xml</file>
+    <title>10 Internal Rate of Return (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Real Estate Investment, PDF 52-58, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">INV</label>
+    <label key="B">CF MAX</label>
+    <label key="C">CF</label>
+    <label key="D">-IRR</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-realestate</pac>
+    <id>realestate-10-2</id>
+    <file>realestate-10-2.xml</file>
+    <title>10 Internal Rate of Return (side 2/2)</title>
+    <steps>54</steps>
+    <provenance>UL Solutions: Real Estate Investment, PDF 52-58, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">INV</label>
+    <label key="B">CF MAX</label>
+    <label key="C">CF</label>
+    <label key="D">-IRR</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-realestate</pac>
+    <id>realestate-11-1</id>
+    <file>realestate-11-1.xml</file>
+    <title>11 Depreciation Schedules (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Real Estate Investment, PDF 59-70, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">SBV; f: →S.L.</label>
+    <label key="B">SAL; f: →SOYD</label>
+    <label key="C">LIFE; f: →D.B.</label>
+    <label key="D">YR; f: →CROSS</label>
+    <label key="E">FACT; f: P?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-realestate</pac>
+    <id>realestate-11-2</id>
+    <file>realestate-11-2.xml</file>
+    <title>11 Depreciation Schedules (side 2/2)</title>
+    <steps>108</steps>
+    <provenance>UL Solutions: Real Estate Investment, PDF 59-70, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">SBV; f: →S.L.</label>
+    <label key="B">SAL; f: →SOYD</label>
+    <label key="C">LIFE; f: →D.B.</label>
+    <label key="D">YR; f: →CROSS</label>
+    <label key="E">FACT; f: P?</label>
+  </card>
+</library>

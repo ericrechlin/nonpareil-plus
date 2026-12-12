@@ -1,0 +1,18 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Physics, page 55 (PDF page 59), sample problem: the mass-25 isobars Z = 10 to 14
+# Hand-written for each model (SF and display keys differ). SET STATUS flags 0 and 1 on (f SF 0, f SF 1,
+# keyed by code: f #21 n). The form's SCI 4 would show 1.0000 01 for 10; the book writes 10, 25 and -180.69,
+# so the script shows them in FIX 2 (keyed: FIX DSP 2).
+keys: f #21 0 f #21 1 FIX DSP 2
+keys: 10 A             => 10.00
+keys: 15 B             => 25.00
+keys: C                => -180.69
+keys: 11 A             => 26.00
+keys: 14 B             => 25.00
+keys: C                => -193.53
+keys: 12 A 13 B        => 25.00
+keys: C                => -196.88
+keys: 13 A 12 B        => 25.00
+keys: C                => -190.75
+keys: 14 A 11 B        => 25.00
+keys: C                => -175.14

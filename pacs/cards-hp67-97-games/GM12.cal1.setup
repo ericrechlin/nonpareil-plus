@@ -1,0 +1,4 @@
+# PDF 76: make the calculator the opponent: CF 0 (the plan then presses f E).
+# The move-1 score 0.00 (PDF 76) is still displayed.
+clearflag 0
+expect 0.00

@@ -1,0 +1,11 @@
+# NEGATIVE / diagnostic plan (expected to FAIL on HP-97): PDF 124 "1 C -> 148.091110" is printed in the
+# manual WITHOUT the *** marker. This plan asserts the manual's literal row (no marker) on the HP-97 paper.
+# Per the GM17 transcription the C path runs 058..117 GTO5, 132 *LBL5, 142 *LBL6 .. 183 PRTX, 184 RTN,
+# so the HP-97 prints the value; see GM17.notes.md for the observed failure.
+setup GM17.setup
+observe A -0.0001 -0.0001***
+setup GM17.game.setup
+observe B 163.0810 163.0810***
+setup GM17.c10.setup
+observe C 148.091110 148.091110
+final 148.091110 148.091110

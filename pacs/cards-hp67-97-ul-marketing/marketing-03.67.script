@@ -1,0 +1,12 @@
+# copied by tools/ul_6797.py from ../97/03 Seasonal Variation Factors (SEAVAR).script
+model: 67
+source: HP-67/97 Users' Library Solutions: Marketing/Sales, page 17 (PDF page 21), example 1 (sales in hundreds of units, 8 quarters)
+# The solution's first line reads "5 [↑] 6[↑] 7[↑] 6[A]  R/S  4.00"; A stops at its
+# own R/S with 4.00 (the User Instructions: A -> 4), and a further R/S would run on
+# into B with 4 as the 5th quarter, so the R/S is not keyed.
+keys: 5 ENTER 6 ENTER 7 ENTER 6 A => 4.00
+keys: 6 B 7 R/S 9 R/S 5 R/S    => 8.00
+keys: C                        => 0.89
+keys: R/S                      => 1.02
+keys: R/S                      => 1.15
+keys: R/S                      => 0.94

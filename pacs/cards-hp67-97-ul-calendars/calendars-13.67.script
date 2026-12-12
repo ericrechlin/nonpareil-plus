@@ -1,0 +1,46 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Calendars, program 13, page 69 (PDF page 73), sample problems (1) and (2); data registers from the User Instructions, page 70 (PDF page 74)
+# Hand-written for each model (FIX and P⇄S keys differ).
+# SET STATUS: FIX 4.
+keys: f DSP DSP 4                     => 0.0000
+# Step 2, "Load Data Tape (or)": tables R and M in R0-R6, table L in S0-S9.
+keys: .0925102612 STO 0
+keys: .2813291501 STO 1
+keys: .1703190420 STO 2
+keys: .06220723 STO 3
+keys: .11130002 STO 4
+keys: .02040406 STO 5
+keys: .07080910 STO 6
+# f P⇄S (f CHS)
+keys: f CHS
+keys: .301020 STO 0
+keys: .112101 STO 1
+keys: .220212 STO 2
+keys: .031323 STO 3
+keys: .142404 STO 4
+keys: .250515 STO 5
+keys: .061626 STO 6
+keys: .172707 STO 7
+keys: .280818 STO 8
+keys: .091929 STO 9
+keys: f CHS
+# On the 67, PRINTX (steps 006, 205) is f -x-, a pause of about 5 s; "wait: 6" lets the final pause end
+# before the next input is keyed (a key pressed in a pause is taken as data).
+# The book's solution is a printed tape (input and date, each "***"), so print mode is on: E.
+keys: E                        => 1.0000
+# (1) New Moon. July 1974: "Date is correct."
+keys: 7.1974 A                 => 7.191974
+wait: 6
+# February 1963: the book notes "Correct date is February 24."
+keys: 2.1963 A                 => 2.231963
+wait: 6
+keys: 5.1970 A                 => 5.051970
+wait: 6
+# (2) Full Moon. July 1974, March 1963: "Date is correct."
+keys: 7.1974 B                 => 7.041974
+wait: 6
+keys: 3.1963 B                 => 3.101963
+wait: 6
+# The problem statement says "November 1966"; the solution keys 11.1969 and
+# answers 11.241969 ("Correct date is November 23."): keyed as the solution.
+keys: 11.1969 B                => 11.241969

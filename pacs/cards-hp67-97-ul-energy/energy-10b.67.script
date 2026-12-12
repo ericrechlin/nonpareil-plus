@@ -1,0 +1,10 @@
+# copied by tools/ul_6797.py from ../97/10b Conservation of Energy (card 2).script
+model: 67
+source: HP-67/97 Users' Library Solutions: Energy Conservation, program 10, pages 47-48 (PDF pages 53-54), examples 2 and 3 ("Using card 2"); user instructions page 49 (PDF page 55)
+# Example 2: rho = 735 kg/m3, 3 m/s at point 1, 15 m/s at point 2, 3.7 m between them: the static pressure difference.
+keys: 735 A 3 B 3.7 C 15 CHS B D   => -52710.82
+# Example 3: a reservoir 25 m above the discharge pond, rho = 1000, 85 % efficiency, 20 m3/s.
+keys: 1000 A 25 C E            => 245.17
+keys: .85 ×                    => 208.39
+keys: 20 ENTER 1000 ×          => 20000.00
+keys: ×                        => 4167826.25

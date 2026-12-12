@@ -1,0 +1,158 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-teststat" name="Users' Library Solutions: Test Statistics" />
+  <card kind="hp67-xml">
+    <pac>ul-teststat</pac>
+    <id>teststat-01-1</id>
+    <file>teststat-01-1.xml</file>
+    <title>01 One Sample Test Statistics for the Mean</title>
+    <steps>80</steps>
+    <provenance>UL Solutions: Test Statistics, PDF 5-8, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">xi→i; f: INT</label>
+    <label key="B">→x→s; f: xk→k-1</label>
+    <label key="C">μo</label>
+    <label key="D">σ→z</label>
+    <label key="E">→t</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-teststat</pac>
+    <id>teststat-02-1</id>
+    <file>teststat-02-1.xml</file>
+    <title>02 Test Statistics for the Correlation Coefficient</title>
+    <steps>58</steps>
+    <provenance>UL Solutions: Test Statistics, PDF 9-12, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">r</label>
+    <label key="B">n</label>
+    <label key="C">→t</label>
+    <label key="D">ρo</label>
+    <label key="E">→z</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-teststat</pac>
+    <id>teststat-03-1</id>
+    <file>teststat-03-1.xml</file>
+    <title>03 Differences Among Proportions</title>
+    <steps>56</steps>
+    <provenance>UL Solutions: Test Statistics, PDF 13-16, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">INIT</label>
+    <label key="B">ni↑xi→i</label>
+    <label key="C">→x2</label>
+    <label key="D">→df</label>
+    <label key="E">→θ</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-teststat</pac>
+    <id>teststat-04-1</id>
+    <file>teststat-04-1.xml</file>
+    <title>04 Behrens-Fisher Statistic</title>
+    <steps>89</steps>
+    <provenance>UL Solutions: Test Statistics, PDF 17-20, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Σ+; f: INT</label>
+    <label key="B">→s12/n1; f: Σ-</label>
+    <label key="C">D</label>
+    <label key="D">→d</label>
+    <label key="E">→θ</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-teststat</pac>
+    <id>teststat-05-1</id>
+    <file>teststat-05-1.xml</file>
+    <title>05 Kruskal-Wallis Statistic</title>
+    <steps>55</steps>
+    <provenance>UL Solutions: Test Statistics, PDF 21-26, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">INT</label>
+    <label key="B">Rij→j; f: Rih→h-1</label>
+    <label key="C">→i</label>
+    <label key="D">→H</label>
+    <label key="E">→df</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-teststat</pac>
+    <id>teststat-06-1</id>
+    <file>teststat-06-1.xml</file>
+    <title>06 Mean-Square Successive Difference</title>
+    <steps>55</steps>
+    <provenance>UL Solutions: Test Statistics, PDF 27-30, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">INIT</label>
+    <label key="B">x1</label>
+    <label key="C">xi→i</label>
+    <label key="D">→η</label>
+    <label key="E">→z</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-teststat</pac>
+    <id>teststat-07-1</id>
+    <file>teststat-07-1.xml</file>
+    <title>07 The Run Test for Randomness</title>
+    <steps>49</steps>
+    <provenance>UL Solutions: Test Statistics, PDF 31-35, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">n1↑n2</label>
+    <label key="B">u</label>
+    <label key="C">→μ</label>
+    <label key="D">→σ</label>
+    <label key="E">→z</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-teststat</pac>
+    <id>teststat-08-1</id>
+    <file>teststat-08-1.xml</file>
+    <title>08 Intraclass Correlation Coefficient</title>
+    <steps>77</steps>
+    <provenance>UL Solutions: Test Statistics, PDF 36-40, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">xij→j</label>
+    <label key="B">→Ti</label>
+    <label key="C">→rI</label>
+    <label key="D">→F</label>
+    <label key="E">→df1→df2</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-teststat</pac>
+    <id>teststat-09-1</id>
+    <file>teststat-09-1.xml</file>
+    <title>09 Fisher's Exact Test for a 2 x 2 Contingency Table</title>
+    <steps>75</steps>
+    <provenance>UL Solutions: Test Statistics, PDF 41-45, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">a↑b↑ c↑d→po</label>
+    <label key="B">→pi</label>
+    <label key="C">→Si</label>
+    <label key="D">→S</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-teststat</pac>
+    <id>teststat-10-1</id>
+    <file>teststat-10-1.xml</file>
+    <title>10 Bartlett's Chi-Square Statistic</title>
+    <steps>72</steps>
+    <provenance>UL Solutions: Test Statistics, PDF 46-49, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">INT</label>
+    <label key="B">Σ+</label>
+    <label key="C">χ2</label>
+    <label key="D">Σ-</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-teststat</pac>
+    <id>teststat-11-1</id>
+    <file>teststat-11-1.xml</file>
+    <title>11 Mann-Whitney Statistic</title>
+    <steps>54</steps>
+    <provenance>UL Solutions: Test Statistics, PDF 50-53, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">n2</label>
+    <label key="B">Σ +</label>
+    <label key="C">U</label>
+    <label key="D">z</label>
+    <label key="E">Σ -</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-teststat</pac>
+    <id>teststat-12-1</id>
+    <file>teststat-12-1.xml</file>
+    <title>12 Kendall's Coefficient of Concordance</title>
+    <steps>67</steps>
+    <provenance>UL Solutions: Test Statistics, PDF 54-57, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Σ+</label>
+    <label key="B">ΣΣ +</label>
+    <label key="C">W</label>
+    <label key="D">χ2 ,df</label>
+    <label key="E">Σ -</label>
+  </card>
+</library>

@@ -1,0 +1,14 @@
+# copied by tools/ul_6797.py from ../97/03 Diversity and Equitability Indices.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Biology, page 12 (PDF page 16), sample problem {740; 11,000; 920; 180; 180; 740; 180}
+# B shows the group count i (User Instructions); the solution gives only D and E.
+keys: A
+keys: 740 B                    => 1.00
+keys: 11000 B                  => 2.00
+keys: 920 B                    => 3.00
+keys: 180 B                    => 4.00
+keys: 180 B                    => 5.00
+keys: 740 B                    => 6.00
+keys: 180 B                    => 7.00
+keys: D                        => 1.22
+keys: E                        => 0.09

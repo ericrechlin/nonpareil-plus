@@ -1,0 +1,20 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Taxes, page 10 (PDF page 16), sample problem (a)-(f); user instructions page 11
+# A shows 750 (DSP 0: the book writes 750.00; one exemption's deduction); R/S gives the tax, B the top bracket rate
+# (in percent). Case f) is over $20,000: the book says "out of limits"; the display is all 9s (9.999999999 99; user instructions page 11).
+keys: 4702 A                => 750.
+keys: 1 R/S                 => 236.00
+keys: B                     => 17.
+keys: 8021 A                => 750.
+keys: 2 R/S                 => 672.00
+keys: B                     => 21.
+keys: 11588 A               => 750.
+keys: 3 R/S                 => 1238.00
+keys: B                     => 24.
+keys: 17569 A               => 750.
+keys: 2 R/S                 => 2994.00
+keys: B                     => 29.
+keys: 19328 A               => 750.
+keys: 1 R/S                 => 3778.00
+keys: B                     => 34.
+keys: 21465 A                => 9.999999999 99

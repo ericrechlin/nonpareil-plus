@@ -1,0 +1,44 @@
+# copied by tools/ul_6797.py from ../97/03 Electromagnetic Seismograph Frequency Response.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Earth Sciences, page 10 (PDF page 16), solution: WWSSN long-period instrument at magnification 6000 (ws = 2 pi/15 s, wg = 2 pi/100 s, ls = 0.93, lg = 1.00, sigma^2 = 0.805)
+# The book shows only the three results; each key that runs the program is followed by a
+# wait, so that the run ends before the next key.
+keys: 15 C
+wait: 2
+keys: STO 1 100 C
+wait: 2
+keys: STO 2 .93 STO 3 1 STO 4 .805 STO 5
+# A(300 s)/A(15 s) in db
+keys: 15 C
+wait: 2
+keys: A
+wait: 3
+keys: 300 C
+wait: 2
+keys: A
+wait: 3
+keys: RCL 8 ÷ E                => -41.12
+# phi(300 s) - phi(15 s), degrees
+keys: 15 C
+wait: 2
+keys: A
+wait: 3
+keys: R/S
+wait: 2
+keys: 300 C
+wait: 2
+keys: A
+wait: 3
+keys: R/S
+wait: 2
+keys: RCL 8 −                  => -133.95
+# A(5 Hz)/A(15 s) in db (printed "- 32.29")
+keys: 15 C
+wait: 2
+keys: A
+wait: 3
+keys: 5 D
+wait: 2
+keys: A
+wait: 3
+keys: RCL 8 ÷ E                => -32.29

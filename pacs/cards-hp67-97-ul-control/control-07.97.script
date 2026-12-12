@@ -1,0 +1,16 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Control Systems, page 29 (PDF page 33), sample problem; user instructions page 30 (PDF page 34)
+# G(jω) = 4/(jω(1 + .25jω)(1 + .0625jω)): open loop phase and magnitude at ω = .1, 1 and 10 rad/sec
+# converted to the closed loop: C shows |C/R(jω)|, RCL 2 the phase in degrees.
+keys: A                        => 0.00
+keys: 91.79 CHS R/S            => 1.00
+keys: 39.99 C                  => 1.00
+keys: RCL 2                    => -1.43
+keys: A                        => 0.00
+keys: 107.61 CHS R/S           => 1.00
+keys: 3.87 C                   => 1.05
+keys: RCL 2                    => -14.96
+keys: A                        => 0.00
+keys: 190.20 CHS R/S           => 1.00
+keys: .13 C                    => 0.15
+keys: RCL 2                    => -191.71

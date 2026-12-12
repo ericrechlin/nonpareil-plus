@@ -1,0 +1,122 @@
+# Games Pac I, Racetrack example (PDF 88-91, manual 13-07..13-10): published keystrokes only,
+# no random numbers or timing. Each move is: angle ENTER 9 <racer key>; the program prints
+# ID and the stack (PRST) and leaves the x-position in X (checked here). The other printed
+# values (ID, direction, speed, y) are checked by GM13.outputs.
+# SET STATUS (L13-02): DEG, FIX 2, flags off.
+key DEG
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+# PDF 88: f C initializes; display -3.00 (manual: ignore this display).
+key c
+expect -3.00
+# PDF 88: 110 ENTER 9 B -> x 58.46
+input 110
+key ENTER
+input 9
+key B
+expect 58.46
+# PDF 88: 90 ENTER 9 C -> x 65.00
+input 90
+key ENTER
+input 9
+key C
+expect 65.00
+# PDF 88: 110 ENTER 9 B -> x 53.84
+input 110
+key ENTER
+input 9
+key B
+expect 53.84
+# PDF 88: 100 ENTER 9 C -> x 64.22
+input 100
+key ENTER
+input 9
+key C
+expect 64.22
+# PDF 89: 100 ENTER 9 B -> x 46.91
+input 100
+key ENTER
+input 9
+key B
+expect 46.91
+# PDF 89: 100 ENTER 9 C -> x 61.87
+input 100
+key ENTER
+input 9
+key C
+expect 61.87
+# PDF 89: 225 ENTER 5 B -> x 37.42
+input 225
+key ENTER
+input 5
+key B
+expect 37.42
+# PDF 89: 180 ENTER 9 C -> x 54.25
+input 180
+key ENTER
+input 9
+key C
+expect 54.25
+# PDF 89: 250 ENTER 9 B -> x 24.63
+input 250
+key ENTER
+input 9
+key B
+expect 24.63
+# PDF 89: 260 ENTER 9 C -> x 41.34
+input 260
+key ENTER
+input 9
+key C
+expect 41.34
+# PDF 89: 250 ENTER 9 B -> x 8.75
+input 250
+key ENTER
+input 9
+key B
+expect 8.75
+# PDF 90: 270 ENTER 9 C -> x 27.65
+input 270
+key ENTER
+input 9
+key C
+expect 27.65
+# PDF 90: 220 ENTER 9 B -> x -12.11
+input 220
+key ENTER
+input 9
+key B
+expect -12.11
+# PDF 90: 250 ENTER 9 C -> x 26.11
+input 250
+key ENTER
+input 9
+key C
+expect 26.11
+# PDF 90: 180 ENTER 9 C -> x 21.61
+input 180
+key ENTER
+input 9
+key C
+expect 21.61
+# PDF 90: 190 ENTER 9 C -> x 8.18
+input 190
+key ENTER
+input 9
+key C
+expect 8.18
+# PDF 91: 250 ENTER 9 C -> x -11.22
+input 250
+key ENTER
+input 9
+key C
+expect -11.22
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 2
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

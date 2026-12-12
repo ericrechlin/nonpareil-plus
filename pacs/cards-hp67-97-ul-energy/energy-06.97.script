@@ -1,0 +1,6 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Energy Conservation, program 6, page 28 (PDF page 34), sample problem: n = 1.33, latitude 46.00, 68 days after the spring equinox, 4 hours before solar noon; user instructions page 29 (PDF page 35)
+keys: 23.45 STO 1 .9856 STO 2 1.33 STO 3
+keys: 46 A 68 B 4 C            => 35.99
+keys: R/S                      => 84.41
+keys: R/S                      => 0.96

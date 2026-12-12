@@ -1,0 +1,20 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: EE (Lab), page 40 (PDF page 44), sample problems (1) and (2)
+# Hand-written for the 67 (no printer; the 97 script checks the paused values printed).
+# ENG 3 (the form's SET STATUS) is h DSP DSP 3. Each routine pauses its first values
+# (PRINT x) and stops on the last; the stops are checked here.
+keys: h DSP DSP 3
+# (1) fc = 10 kHz, R0 = 100 ohm, "T" low pass, m = 0.5 (f a: m mode). The book writes the
+# zero f a leaves as 0.00.
+keys: f A                      => 0.000 00
+keys: 10 EEX 3 ENTER 100 A     => 10.00 03
+# f B: Ck 318.3 -09 (pause), 1/2 Lk.
+keys: f B                      => 1.592 -03
+# 0.5 f C: Lb 1.194 -03, Cb 159.2 -09 (pauses), 1/2 La.
+keys: .5 f C                   => 795.8 -06
+# (2) fc = 75 Hz, R0 = 50 ohm, "pi" high pass, f-infinity = 65 Hz.
+keys: 75 ENTER 50 A            => 75.00 00
+# D: 2Lk 106.1 -03 (pause), Ck.
+keys: D                        => 21.22 -06
+# 65 E: 2Lb 212.7 -03, Ca 42.54 -06 (pauses), La.
+keys: 65 E                     => 140.9 -03

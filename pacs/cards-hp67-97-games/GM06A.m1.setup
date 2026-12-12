@@ -1,0 +1,7 @@
+# Games Pac I PDF 40: move in direction -45: 45 CHS ENTER 5.5 E -> 14.62.
+input 45
+key CHS
+key ENTER
+input 5.5
+key E
+expect 14.62

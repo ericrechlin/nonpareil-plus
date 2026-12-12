@@ -1,0 +1,18 @@
+# copied by tools/ul_6797.py from ../97/02 Time, F-Stop, Magnification, Paper Speed, Enlarging Factors.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Photo Dark Room, page 7 (PDF page 11), sample problems 1-2 (K = 31.25, keyed in the listing at steps 002-006)
+# 1) New print: M = 10, P(I) = 2000, f-5.6: "[E]5.6 [B]10 [C]2000 [D][F][A]  49 seconds"
+# (A-D echo their input: User Instructions step 4, outputs sec., f-stop, M, P(I).)
+keys: E
+keys: 5.6 B                    => 5.60
+keys: 10 C                     => 10.00
+keys: 2000 D                   => 2000.00
+keys: f A                      => 49.00
+# 2) f:5.6, M = 50, P(I) = 3200: "5.6[B] 50[C] 3200[D][F][A]  765 seconds". The book
+# gives whole seconds; the program's 31.25 x 50^2 x 5.6^2 / 3200 = 765.625 shows as
+# 765.63 in FIX 2: the book prints the time rounded to whole seconds ("765
+# seconds"); the check is the display, the book's value to the cent.
+keys: 5.6 B                    => 5.60
+keys: 50 C                     => 50.00
+keys: 3200 D                   => 3200.00
+keys: f A                      => 765.63

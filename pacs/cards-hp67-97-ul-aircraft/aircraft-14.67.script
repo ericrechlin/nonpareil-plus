@@ -1,0 +1,8 @@
+# copied by tools/ul_6797.py from ../97/14 Lowest Usable Flight Level.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Aircraft Operation, page 63 (PDF page 67), sample problem: altimeter settings 29.92, 29.55, 28.45 (initialize with A: 0.00, User Instructions page 64)
+# The book writes the flight levels without decimals (18000); FIX 2 shows 18000.00.
+keys: A                        => 0.00
+keys: 29.92 B C                => 18000.00
+keys: 29.55 B C                => 18500.00
+keys: 28.45 B C                => 19500.00

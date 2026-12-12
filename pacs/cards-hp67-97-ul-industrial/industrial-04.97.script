@@ -1,0 +1,87 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Industrial Engineering, page 27 (PDF page 31), sample problem (two weeks of electro-mask pattern generator data)
+# Hand-written for each model (->H.MS is g #74 on the 67, f #35 on the 97; print: lines on the 97 only).
+# Step 005 (H←) is in the listing, so each hour value is entered in h.ms: the
+# book's decimal hours are converted with ->H.MS first (page 26).
+# A stops showing the units; R/S pauses on the efficiency n (flashes per second)
+# and stops on it. The recall labels c, d, e show their values with -x- (PRINTx) and
+# stop on the total; R/S shows the week counter (1.00), R/S again clears and
+# stops at W/DATA (Crd: no card is fed).
+switch: 1 0                    # print mode MAN: only PRINTx (-x-) prints
+keys: 500 A                    => 500.00
+keys: .02 f #35 R/S            => 6.94
+keys: 1000 A                   => 1000.00
+keys: .14 f #35 R/S            => 1.98
+keys: 2500 A                   => 2500.00
+keys: .18 f #35 R/S            => 3.86
+keys: 10000 A                  => 10000.00
+keys: .56 f #35 R/S            => 4.96
+# f c: FL 14000.00, HR 0.90, x FPS 4.32, x job hrs 0.23, x job FL 3500.00,
+# high 6.94, low 1.98, n<2 FPS 1.00 (printed), then total jobs 4.00.
+keys: f C                      => 4.00
+print: 14000.00 ***
+print: 0.90 ***
+print: 4.32 ***
+print: 0.23 ***
+print: 3500.00 ***
+print: 6.94 ***
+print: 1.98 ***
+print: 1.00 ***
+keys: R/S                      => 1.00
+keys: R/S                      => Crd
+# The first key only clears the Crd prompt (no card is fed).
+keys: CLx                      => 0.00
+keys: 9567 A                   => 9567.00
+keys: .48 f #35 R/S            => 5.54
+keys: 10260 A                  => 10260.00
+keys: .98 f #35 R/S            => 2.91
+keys: 675 A                    => 675.00
+keys: .08 f #35 R/S            => 2.34
+keys: 15001 A                  => 15001.00
+keys: 1.32 f #35 R/S           => 3.16
+# f c: FL 35503.00, HR 2.86, x FPS 3.45, x job hrs 0.72, x job FL 8875.75,
+# high 5.54, low 2.34, n<2 FPS 0.00 (printed), then total jobs 4.00.
+keys: f C                      => 4.00
+print: 35503.00 ***
+print: 2.86 ***
+print: 3.45 ***
+print: 0.72 ***
+print: 8875.75 ***
+print: 5.54 ***
+print: 2.34 ***
+print: 0.00 ***
+keys: R/S                      => 1.00
+keys: R/S                      => Crd
+keys: CLx                      => 0.00
+# f d (month): FL 49503.00, x wk FL 24751.50, hours 3.76, x wk hrs 1.88,
+# x FPS 3.66, x job hrs .47, x job FL 6187.88, n<2 FPS 1, x wk n<2 0.50,
+# weeks 2.00, total jobs 8.00 (printed), then x wk total jobs 4.00 (printed, and shown).
+keys: f D                      => 4.00
+print: 49503.00 ***
+print: 24751.50 ***
+print: 3.76 ***
+print: 1.88 ***
+print: 3.66 ***
+print: 0.47 ***
+print: 6187.88 ***
+print: 1.00 ***
+print: 0.50 ***
+print: 2.00 ***
+print: 8.00 ***
+print: 4.00 ***
+keys: R/S                      => Crd
+keys: CLx                      => 0.00
+# f e (year): the same as the month for this run.
+keys: f E                      => 4.00
+print: 49503.00 ***
+print: 24751.50 ***
+print: 3.76 ***
+print: 1.88 ***
+print: 3.66 ***
+print: 0.47 ***
+print: 6187.88 ***
+print: 1.00 ***
+print: 0.50 ***
+print: 2.00 ***
+print: 8.00 ***
+print: 4.00 ***

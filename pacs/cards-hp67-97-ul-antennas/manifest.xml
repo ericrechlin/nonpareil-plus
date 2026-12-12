@@ -1,0 +1,219 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-antennas" name="Users' Library Solutions: Antennas" />
+  <card kind="hp67-xml">
+    <pac>ul-antennas</pac>
+    <id>antennas-01-1</id>
+    <file>antennas-01-1.xml</file>
+    <title>01 Loaded Vertical Antennas</title>
+    <steps>84</steps>
+    <provenance>UL Solutions: Antennas, PDF 5-8, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">A</label>
+    <label key="B">B</label>
+    <label key="C">C</label>
+    <label key="D">a</label>
+    <label key="E">Freq.</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-antennas</pac>
+    <id>antennas-02-1</id>
+    <file>antennas-02-1.xml</file>
+    <title>02 Loaded Dipole Antennas</title>
+    <steps>81</steps>
+    <provenance>UL Solutions: Antennas, PDF 9-12, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">A</label>
+    <label key="B">B</label>
+    <label key="C">Freq.</label>
+    <label key="D">D/A</label>
+    <label key="E">Calc</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-antennas</pac>
+    <id>antennas-03-1</id>
+    <file>antennas-03-1.xml</file>
+    <title>03 Gain of a Horizontal Rhombic Antenna at Zero Azimuth (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Antennas, PDF 13-17, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">init. TOA; f: RUN</label>
+    <label key="B">TOA step; f: HEIGHT</label>
+    <label key="C">larg. TOA; f: LEG LENGTH</label>
+    <label key="D">σ; f: TILT ANGLE</label>
+    <label key="E">εR; f: FREQUENCY</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-antennas</pac>
+    <id>antennas-03-2</id>
+    <file>antennas-03-2.xml</file>
+    <title>03 Gain of a Horizontal Rhombic Antenna at Zero Azimuth (side 2/2)</title>
+    <steps>86</steps>
+    <provenance>UL Solutions: Antennas, PDF 13-17, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">init. TOA; f: RUN</label>
+    <label key="B">TOA step; f: HEIGHT</label>
+    <label key="C">larg. TOA; f: LEG LENGTH</label>
+    <label key="D">σ; f: TILT ANGLE</label>
+    <label key="E">εR; f: FREQUENCY</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-antennas</pac>
+    <id>antennas-04-1</id>
+    <file>antennas-04-1.xml</file>
+    <title>04 Azimuth Pattern of Cylindrical Array of Antennas</title>
+    <steps>100</steps>
+    <provenance>UL Solutions: Antennas, PDF 18-22, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">N↑θf↑R</label>
+    <label key="B">γ↑δ</label>
+    <label key="C">λ</label>
+    <label key="D">θ→M(θ)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-antennas</pac>
+    <id>antennas-05-1</id>
+    <file>antennas-05-1.xml</file>
+    <title>05 Colinear Antenna Gain and Pattern (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Antennas, PDF 23-27, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">INITIAL</label>
+    <label key="B">; f: GAIN</label>
+    <label key="C">ADVANCE; f: °/STEP</label>
+    <label key="D">PATTERN</label>
+    <label key="E">PLOT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-antennas</pac>
+    <id>antennas-05-2</id>
+    <file>antennas-05-2.xml</file>
+    <title>05 Colinear Antenna Gain and Pattern (side 2/2)</title>
+    <steps>108</steps>
+    <provenance>UL Solutions: Antennas, PDF 23-27, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">INITIAL</label>
+    <label key="B">; f: GAIN</label>
+    <label key="C">ADVANCE; f: °/STEP</label>
+    <label key="D">PATTERN</label>
+    <label key="E">PLOT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-antennas</pac>
+    <id>antennas-06-1</id>
+    <file>antennas-06-1.xml</file>
+    <title>06 Beam Pattern for Uniform Array</title>
+    <steps>66</steps>
+    <provenance>UL Solutions: Antennas, PDF 28-31, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">θi</label>
+    <label key="B">θs</label>
+    <label key="C">R(θi)</label>
+    <label key="D">R</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-antennas</pac>
+    <id>antennas-07-1</id>
+    <file>antennas-07-1.xml</file>
+    <title>07 Radar Antenna Beamwidth and Gain</title>
+    <steps>84</steps>
+    <provenance>UL Solutions: Antennas, PDF 32-35, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Freq.</label>
+    <label key="B">Uniform</label>
+    <label key="C">Cosin</label>
+    <label key="D">Hamming</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-antennas</pac>
+    <id>antennas-08-1</id>
+    <file>antennas-08-1.xml</file>
+    <title>08 Antennas</title>
+    <steps>98</steps>
+    <provenance>UL Solutions: Antennas, PDF 36-40, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">l,h</label>
+    <label key="B">βh,βv</label>
+    <label key="C">λ,calc</label>
+    <label key="D">Ae; f: Initialize A</label>
+    <label key="E">G</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-antennas</pac>
+    <id>antennas-09-1</id>
+    <file>antennas-09-1.xml</file>
+    <title>09 Parabolic Antenna Calculations</title>
+    <steps>95</steps>
+    <provenance>UL Solutions: Antennas, PDF 41-44, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Dia→Gain; f: GHz</label>
+    <label key="B">Gain→Dia; f: %</label>
+    <label key="C">Dia → 3dB; f: m or ft</label>
+    <label key="D">dB→width</label>
+    <label key="E">Deg → dB</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-antennas</pac>
+    <id>antennas-10-1</id>
+    <file>antennas-10-1.xml</file>
+    <title>10 RF Path Loss, DB (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Antennas, PDF 45-49, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">f</label>
+    <label key="B">D</label>
+    <label key="C">h1↑h2</label>
+    <label key="D">H</label>
+    <label key="E">→L1,L</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-antennas</pac>
+    <id>antennas-10-2</id>
+    <file>antennas-10-2.xml</file>
+    <title>10 RF Path Loss, DB (side 2/2)</title>
+    <steps>12</steps>
+    <provenance>UL Solutions: Antennas, PDF 45-49, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">f</label>
+    <label key="B">D</label>
+    <label key="C">h1↑h2</label>
+    <label key="D">H</label>
+    <label key="E">→L1,L</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-antennas</pac>
+    <id>antennas-11-1</id>
+    <file>antennas-11-1.xml</file>
+    <title>11 Antenna Gain or Power of a Remote Transmitter</title>
+    <steps>58</steps>
+    <provenance>UL Solutions: Antennas, PDF 50-53, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">GR; f: INT</label>
+    <label key="B">R  f</label>
+    <label key="C">PR  T</label>
+    <label key="D">Nm  Km</label>
+    <label key="E">Sm  Km</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-antennas</pac>
+    <id>antennas-12-1</id>
+    <file>antennas-12-1.xml</file>
+    <title>12 Planar Phased Array Radar Beam Positions</title>
+    <steps>84</steps>
+    <provenance>UL Solutions: Antennas, PDF 54-57, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→ Deg</label>
+    <label key="B">→ Sin</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-antennas</pac>
+    <id>antennas-13-1</id>
+    <file>antennas-13-1.xml</file>
+    <title>13 Radar Parameter Unit Conversions</title>
+    <steps>82</steps>
+    <provenance>UL Solutions: Antennas, PDF 58-61, program 13; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Deg/Rad; f: F↔λ</label>
+    <label key="B">Deg/Milr; f: PRF↔PRI</label>
+    <label key="C">Nm/Km; f: Light/T/m</label>
+    <label key="D">Ft/m; f: Radar/T/Nm</label>
+    <label key="E">Ft/Nm; f: Sm/Nm</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-antennas</pac>
+    <id>antennas-14-1</id>
+    <file>antennas-14-1.xml</file>
+    <title>14 (Television) Antenna Length and Channel Frequency</title>
+    <steps>84</steps>
+    <provenance>UL Solutions: Antennas, PDF 62-65, program 14; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">TV #</label>
+    <label key="B">M→IN</label>
+    <label key="C">IN → M</label>
+    <label key="D">FREQ</label>
+    <label key="E">MHz</label>
+  </card>
+</library>

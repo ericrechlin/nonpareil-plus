@@ -1,0 +1,9 @@
+# copied by tools/ul_6797.py from ../97/11 Antenna Gain or Power of a Remote Transmitter.script
+model: 67
+source: HP-67/97 Users' Library Solutions: Antennas, page 47 (PDF page 51), sample problems (1) and (2)
+# (1) G_R = 150 dB, 45 nautical miles, 9050 MHz, P_R = .02 W, T' = 50,000 W: transmit antenna gain.
+keys: f A                      => 0.00
+keys: 150 A 45 D 9050 B 0.02 ENTER 50000 C => 2668929.71
+# (2) G_R = 15 dB, 750 statute miles, 120 MHz, P_R = 15 x 10^-6 W, gain 300 dB: transmitted power.
+keys: f A                      => 0.00
+keys: 15 A 750 E 120 B 15 EEX CHS 6 ENTER 300 C => 122868.76

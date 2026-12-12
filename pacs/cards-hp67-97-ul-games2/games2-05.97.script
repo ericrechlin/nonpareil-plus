@@ -1,0 +1,32 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Games of Chance, page 24 (PDF page 28), sample problem (3 players, seed 5)
+# The book marks printed values "***" and the display "*". Each throw prints the
+# die, the total of previous turns and the big total; the display is the player.
+switch: 1 0                    # print mode MAN: only PRTX prints
+keys: 3 f E                    => 1.
+keys: 5 E                      => 1.
+keys: C                        => 5.
+keys: C                        => 2.
+keys: C                        => 6.
+# C's die is also printed (PRTX), though the book marks it * (displayed).
+print: 5. ***
+print: 2. ***
+print: 6. ***
+keys: 1 A                      => 1.
+print: 3. ***
+print: 0. ***
+print: 3. ***
+keys: A                        => 1.
+print: 3. ***
+print: 0. ***
+print: 6. ***
+keys: A                        => 1.
+print: 5. ***
+print: 0. ***
+print: 11. ***
+keys: A                        => 1.
+print: 2. ***
+print: 0. ***
+print: 13. ***
+keys: B                        => 2.
+print: 13.01 ***

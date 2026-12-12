@@ -1,0 +1,23 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Physics, pages 4-5 (PDF pages 8-9): examples 1 and 2
+# SET STATUS ENG 3 first. Eb(0-λ) is a numerical series ("a minute or more"): the
+# scripts let it run (wait:) before going on.
+keys: ENG DSP 3
+# Example 1 (page 4): visible output of a 2400 K and a 2500 K lamp, SI units.
+keys: f B                      => 5.669 -12
+keys: 2400 A .4 B .7 f E
+wait: 120
+keys: C ÷ 100 ×                => 2.641 00
+keys: 2500 A .7 f E
+wait: 120
+keys: C ÷ 100 ×                => 3.337 00
+# Example 2 (pages 4-5): the sun, English units.
+keys: f A                      => 1.713 -09
+keys: .4 + .7 + 2 ÷            => 550.0 -03
+keys: B                        => 9.484 03
+keys: A .4 B .7 f E
+wait: 120
+keys: C ÷ 100 ×                => 33.70 00
+keys: E
+wait: 120
+keys: C ÷ 100 ×                => 8.433 00

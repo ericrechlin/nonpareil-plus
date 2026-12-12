@@ -1,0 +1,27 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: Taxes, pages 70 and 72 (PDF pages 76 and 78), sample problem: 100 sh ABC, 300 sh DEF, 500 sh GHT valued for 8/14/76 from the quotes of 8/13/76 and 8/16/76 (n = 1, N = 3)
+# The price shows for a one-second pause and the number of shares must be keyed during it (page 69). The harness keys too slowly (the
+# first digit ends the pause), so the pause is stopped (stop:), the shares keyed (the first digit sets flag 3, as keying during the pause does)
+# and R/S resumes: the program then goes on as in the book. The quote entries
+# (A early, B later) show the quote. The last B of each security shows the interpolated price in FIX 5. Print mode (C) is left off.
+keys: 1 ENTER 3  f E                     => 0.00
+keys: 3 A                               => 3.00
+keys: 5 A                               => 5.00
+keys: 9 B                               => 9.00
+keys: 11 B
+stop:
+keys: 100 R/S                               => 600.00
+keys: 7 A                               => 7.00
+keys: 8 A                               => 8.00
+keys: 6 B                               => 6.00
+keys: 6.5 B
+stop:
+keys: 300 R/S                               => 2125.00
+keys: 13 A                              => 13.00
+keys: 13.25 A                           => 13.25
+keys: 14.125 B                          => 14.13
+keys: 15 B
+stop:
+keys: 500 R/S                               => 6802.08
+keys: E                                 => 9527.08
+keys: D                                 => 3.00

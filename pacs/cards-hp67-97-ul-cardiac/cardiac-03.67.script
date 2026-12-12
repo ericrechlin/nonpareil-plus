@@ -1,0 +1,27 @@
+model: 67
+source: HP-67/97 Users' Library Solutions: Cardiac, page 17 (PDF page 21), sample problem; and the Adult Cath Lab Example, page 1 (PDF page 5)
+# Hand-written for each model: no printer on the 67 (PRTX is f -x-, a pause of about 5 s),
+# so only the steady display is checked, after "wait:" lets the pauses end.
+# (1) Page 17: dt 1 s; DC 5, 20, 45, 60, 50, 38, 28, 20 div (the Solution keys 20 as the
+# second value; the Sample Problem lists it as "2"); the eighth value, below 45 % of the
+# peak, gives the area. CAL 0.2, DOSE 3 mg: CO.
+keys: 1 A                                => 1.00
+keys: 5 B 20 B 45 B 60 B 50 B 38 B 28 B
+keys: 20 B
+wait: 10
+keys:                                    => 318.32
+keys: .2 C
+keys: 3 D
+wait: 10
+keys:                                    => 2.82
+# (2) Page 1 (Adult Cath Lab Example): dt 1 s; DC 38, 67, 80, 73, 61, 48, 36, 29 div;
+# CAL 0.11, DOSE 5.6 mg: area, CAL x AREA, CO.
+keys: 1 A                                => 1.00
+keys: 38 B 67 B 80 B 73 B 61 B 48 B 36 B
+keys: 29 B
+wait: 10
+keys:                                    => 532.60
+keys: .11 C                              => 58.59
+keys: 5.6 D
+wait: 10
+keys:                                    => 5.73
