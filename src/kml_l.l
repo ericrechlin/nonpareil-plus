@@ -24,8 +24,15 @@ MA 02111, USA.
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#include <errno.h>
+#include <limits.h>
 
+#ifndef NP_NATIVE
 #include <gsf/gsf-infile.h>
+#else
+typedef void GsfInfile;
+typedef void GsfInput;
+#endif
 
 #include "display.h"
 #include "util.h"
@@ -34,6 +41,14 @@ MA 02111, USA.
 
 
 int octal_escape (char *p);
+static int kml_integer(const char *text, int base) {
+  char *end; errno=0;
+  long value=strtol(text,&end,base);
+  if(errno==ERANGE || *end || value<INT_MIN || value>INT_MAX) {
+    yyerror("integer out of range"); return 0;
+  }
+  return (int)value;
+}
 
 #define MAX_STR_CONST 300
 
@@ -57,28 +72,57 @@ alpha		[a-zA-Z]
 
 %%
 
-\-?[1-9]{digit}*	{ yylval.integer = atoi (yytext); return INTEGER; }
-0{octaldig}*	{ sscanf (yytext, "%o", &yylval.integer); return INTEGER; }
-@{octaldig}+	{ sscanf (yytext+1, "%o", &yylval.integer); return INTEGER; }
-0x{hexdig}+	{ sscanf (yytext, "%x", &yylval.integer); return INTEGER; }
+\-?[1-9]{digit}*	{ yylval.integer = kml_integer(yytext,10); return kml_errors ? 0 : INTEGER; }
+0{octaldig}*	{ yylval.integer=kml_integer(yytext,8); return kml_errors ? 0 : INTEGER; }
+@{octaldig}+	{ yylval.integer=kml_integer(yytext+1,8); return kml_errors ? 0 : INTEGER; }
+0x{hexdig}+	{ yylval.integer=kml_integer(yytext,16); return kml_errors ? 0 : INTEGER; }
 '.'		{ yylval.integer = yytext [1]; return CHAR; }
 
-\"[^\"\n]*\"	{ yylval.string = newstrn (yytext + 1, strlen (yytext + 1) - 1);
+\"[^\"\n]*\"	{ if(memchr(yytext+1,0,(size_t)yyleng-2)) {
+                    yyerror("NUL byte in KML string"); return 0;
+                  }
+                  yylval.string = newstrn (yytext + 1, yyleng - 2);
                   return STRING; }
 
 [ \t\n]+	;		/* whitespace */
 
-\n.*		{ strncpy (kml_linebuf, yytext + 1, sizeof (kml_linebuf));
+\n.*		{ snprintf(kml_linebuf, sizeof kml_linebuf, "%s", yytext + 1);
 		  kml_lineno++;
 		  yyless (1);  /* give back all but the \n to rescan */
 		}
 
-#.*		;		/* comment */
+#.*		{ /* Older versions read these directives as comments. */
+                  static const struct { const char *name; int token; } markers[] = {
+                    { "#@switchlabel", SWITCHLABEL }, { "#@cardscale", CARDSCALE }
+                  };
+                  for (size_t i = 0; i < sizeof markers / sizeof markers[0]; ++i) {
+                    size_t len = strlen(markers[i].name);
+                    if (strncmp(yytext, markers[i].name, len) == 0 &&
+                        (yytext[len] == ' ' || yytext[len] == '\t')) {
+                      yyless(len);
+                      return markers[i].token;
+                    }
+                  }
+                }
 
 annunciator	return (ANNUNCIATOR);
 annunciators	return (ANNUNCIATORS);
 author		return (AUTHOR);
+label		return (LABEL);
+character	return (CHARACTER);
+hardware	return (HARDWARE);
+keycode		return (KEYCODE);
+line		return (LINE);
+listing		return (LISTING);
+rect		return (RECT);
+rom		return (ROM);
+scaled		return (SCALED);
 background	return (BACKGROUND);
+orientation	return (ORIENTATION);
+paper		return (PAPER);
+paperbutton	return (PAPERBUTTON);
+card		return (CARD);
+cardclip	return (CARDCLIP);
 bitmap		return (BITMAP);
 button		return (BUTTON);
 color		return (COLOR);
@@ -86,10 +130,14 @@ credit		return (CREDIT);
 debug		return (DEBUG);
 default		return (DEFAULT);
 digits		return (DIGITS);
+sign		return (SIGN);
 display		return (DISPLAY);
+matrix		return (MATRIX);
 down		return (DOWN);
 else		return (ELSE);
 end		return (END);
+face		return (FACE);
+dmstyle		return (DMSTYLE);
 flag		return (FLAG);
 global		return (GLOBAL);
 ifflag		return (IFFLAG);
@@ -113,18 +161,21 @@ resetflag	return (RESETFLAG);
 scancode	return (SCANCODE);
 segment		return (SEGMENT);
 segments	return (SEGMENTS);
+alpha		return (ALPHA);
 setflag		return (SETFLAG);
 size		return (SIZE);
 switch		return (SWITCH);
+terminal	return (TERMINAL);
 title		return (TITLE);
 transparency	return (TRANSPARENCY);
+transparent	return (TRANSPARENT);
 type		return (TYPE);
 virtual		return (VIRTUAL);
 zoom		return (ZOOM);
 
-[a-z]+		yyerror ("unknown keyword");
+[a-z]+		{ yyerror ("unknown keyword"); return 0; }
 
-.		yyerror ("invalid character");
+.		{ yyerror ("invalid character"); return 0; }
 
 <<EOF>>		{
 #if 0
