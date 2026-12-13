@@ -1,0 +1,241 @@
+{
+ "books": {
+  "anesthesia": {
+   "pac": "ul-anesthesia",
+   "title": "Users' Library Solutions: Anesthesia",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-anesthesia.pdf",
+   "manual_sha256": "4f53a6251b76d0fdc42913e70093814628cf1e5596766434a9360ebb07d76bd7",
+   "programs": {
+    "01": {
+     "listing_sha256": "be1c4bc19603e1c588bb51b8c04aa0e2d94db8e4476c39c806112edb80e104ca",
+     "steps": 203,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 0,
+      "flags_on": []
+     },
+     "cards": {
+      "anesthesia-01-1.xml": "2239a8d2cf441c856d835ac585caff45483bd8ccac63b39cb9e6915d5538c6de",
+      "anesthesia-01-2.xml": "25a532ea01f8ecf47f9ccfbf2e0677d7066c8cd1a224e681cf6157b934b68c81"
+     },
+     "labels": "the card drawn on PDF page 7 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "3de2bc3810731024194326be1c6ae6ce0d2641bed3c77dc637f05bf026e14e03",
+     "steps": 112,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 1,
+      "flags_on": []
+     },
+     "cards": {
+      "anesthesia-02-1.xml": "16eff468ddc63a2ea2e8a506181bbb57670bdeed0d3c07dc55b816ad008fcfb9"
+     },
+     "labels": "the card drawn on PDF page 12 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "c10146eee54daecfd23711cea6497e43c5dfbe92716f453abb5cb9be0da3240f",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 0,
+      "flags_on": []
+     },
+     "cards": {
+      "anesthesia-03-1.xml": "f13772e91a751207288da3d3b1b818b89c65e688014e1322a9b761c872c4c1e7",
+      "anesthesia-03-2.xml": "1cd34a205c9a7a795f9a9d5667233453a5c8f928b568df711e10ca0a34d33e09"
+     },
+     "labels": "the card drawn on PDF page 17 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "0ec6b0512cb1e0e2bc598e3594e3214a7f9fa5b060172d02290a462c7b0e479e",
+     "steps": 186,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "anesthesia-04-1.xml": "c96c0285bac8ee297bcfea2c008bf00465d7512406979b745bf9fc318ec047ba",
+      "anesthesia-04-2.xml": "b0ad313aa463b8fe8d1db538c792ddd6e307e49c684f891821a7c8691a99aa25"
+     },
+     "labels": "the card drawn on PDF page 22 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "892e7f3f732a994eac486fc96d9fb1a4056e14e08d268a09f5b86af2df358138",
+     "steps": 183,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "anesthesia-05-1.xml": "0a9b356cf09216ef40db994fc779ebd826d1afe4c89387774c9bc7595faca5a9",
+      "anesthesia-05-2.xml": "c87304e4696f5fdc8ff6903131b4981c45512463c986d4f519c96cccb1600deb"
+     },
+     "labels": "the card drawn on PDF page 27 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "801cdca7f3f443f03623464cd8d923c38779cac66c7ff80e91b4c5c3ed2b6e95",
+     "steps": 92,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "anesthesia-06-1.xml": "3c970b865e2f65acdfda76eb3b283bdd692e7a46a107aa5ddb6866a6f575c1a3"
+     },
+     "labels": "the card drawn on PDF page 33 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "cf6f4acdab72e6c23708c9043bbd1adcbfa75d495aa602988bb1d2a61fdbd687",
+     "steps": 92,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "anesthesia-07-1.xml": "3c970b865e2f65acdfda76eb3b283bdd692e7a46a107aa5ddb6866a6f575c1a3"
+     },
+     "labels": "the card drawn on PDF page 37 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "991786ecfdd9fbf10f7342a28267b62bce597f102acf4fbb689ae577d9f45e24",
+     "steps": 92,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "anesthesia-08-1.xml": "3c970b865e2f65acdfda76eb3b283bdd692e7a46a107aa5ddb6866a6f575c1a3"
+     },
+     "labels": "the card drawn on PDF page 41 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "9378c95f087ca58a11d30935faa10f0d20a7d5ac5cf8ff18321ee116fa042233",
+     "steps": 92,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "anesthesia-09-1.xml": "3c970b865e2f65acdfda76eb3b283bdd692e7a46a107aa5ddb6866a6f575c1a3"
+     },
+     "labels": "the card drawn on PDF page 45 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "990fadd3315e757e10882ddf105fa3e3b6ab275d2b186725123cf8a1fd3ef98b",
+     "steps": 92,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "anesthesia-10-1.xml": "3c970b865e2f65acdfda76eb3b283bdd692e7a46a107aa5ddb6866a6f575c1a3"
+     },
+     "labels": "the card drawn on PDF page 49 (User Instructions)"
+    },
+    "11": {
+     "listing_sha256": "54b37ff830611bfbdd40d70175f7bbee253f16d600b3176929693b774ba2cbbf",
+     "steps": 92,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "anesthesia-11-1.xml": "3c970b865e2f65acdfda76eb3b283bdd692e7a46a107aa5ddb6866a6f575c1a3"
+     },
+     "labels": "the card drawn on PDF page 53 (User Instructions)"
+    },
+    "12": {
+     "listing_sha256": "47af2332caf0722673a6a801dbadcb7e13873c98a0b0056656c9b9697b7e6674",
+     "steps": 51,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "anesthesia-12-1.xml": "c52ca740662fe1d01d7757800b86d1b8190da5c051b01c5813b9228d4b870dca"
+     },
+     "labels": "the card drawn on PDF page 57 (User Instructions)"
+    },
+    "13": {
+     "listing_sha256": "b17bd40876fea6b788896193ba3cc9a7f2f489a6ea0266d2857f09337d43ebc6",
+     "steps": 92,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "anesthesia-13-1.xml": "3c970b865e2f65acdfda76eb3b283bdd692e7a46a107aa5ddb6866a6f575c1a3"
+     },
+     "labels": "the card drawn on PDF page 61 (User Instructions)"
+    },
+    "14": {
+     "listing_sha256": "b4bbe729afa99f09f808585907586b532734f02d4501123ccaa8196606a9b7a2",
+     "steps": 92,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "anesthesia-14-1.xml": "3c970b865e2f65acdfda76eb3b283bdd692e7a46a107aa5ddb6866a6f575c1a3"
+     },
+     "labels": "the card drawn on PDF page 65 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

@@ -1,0 +1,233 @@
+{
+ "books": {
+  "cogo": {
+   "pac": "ul-cogo",
+   "title": "Users' Library Solutions: COGO-Surveying",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-cogo.pdf",
+   "manual_sha256": "16ebc23397155233c5f85a344bd912879dc5ade401892f2599022447a96a049f",
+   "programs": {
+    "01": {
+     "listing_sha256": "fe426d95d15892212cbd9ca1bcc72b431f6476d76aed0276f3bf4781559f9aeb",
+     "steps": 147,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "cogo-01-1.xml": "48a151abe795ec031af91a825242a1ebd133b2818387dc6bc9f4cd149a416b08",
+      "cogo-01-2.xml": "3f966d4ecf0838c2b02b3a234fc17ffde097c0bd289ae94470dcfba41d4b779a"
+     },
+     "labels": "the card drawn on PDF page 13 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "5917133d3802139ed8aebeddf92c59b2cde2e531d2e0d9860bbf8773f7627757",
+     "steps": 141,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "cogo-02-1.xml": "af5eb2119ba10a890eec7d84e780a2e12e3cd9f4822b4497e4c6ba21ad63bcb5",
+      "cogo-02-2.xml": "c35b3c51dbbbf1b721c7c22b478bbc1936b33ddb6bf9ffa3e7882a735116b61f"
+     },
+     "labels": "the card drawn on PDF page 19 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "d5f3c583a865dfb9d9577de9ed7cce6ead4ca0ecbbaf7bc6d48c7e06bc005c72",
+     "steps": 143,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "cogo-03-1.xml": "a3111f9ba755676438dc886d7164b7feaeee34ce8f7a9cc7c4cba21f8bba26cb",
+      "cogo-03-2.xml": "70108abf6d11a13d088b8e817b66596698efaa7145115e0329b8e9e0350ee307"
+     },
+     "labels": "the card drawn on PDF page 24 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "f67fae0cb701467f9d9364cba2962d12391d6d873a4fef556b60af021625f12b",
+     "steps": 140,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "cogo-04-1.xml": "b56df4c0aa9f9b6a42851f3c43dc463d7a9a44f6745f176e802f6045b438ea8a",
+      "cogo-04-2.xml": "82f4b29cbb0722f56c5dad63e4acf2c2dffc58adfbec1d31a04d5348d9ce0980"
+     },
+     "labels": "the card drawn on PDF page 29 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "00f5d30c0baef129d8faf4920e334806bc4c85b0692f82ca5996fc513d2b8562",
+     "steps": 158,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "ENG",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "cogo-05-1.xml": "dc46c2b184db98831b86ffdd36f2ceeb478196fa69bc5c694e72ae3174d879e0",
+      "cogo-05-2.xml": "94f27b7684ce66b03829560e6030035f26fc1eb7c8fd758e049a8546d1e3696d"
+     },
+     "labels": "the card drawn on PDF page 34 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "f7d954bb0e7d4df5bf9b827c795cd557b67e34f2a92ecaa21800b1a7a89d7bc6",
+     "steps": 158,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "RAD",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "cogo-06-1.xml": "209cc290a6f74898f113f73c0d3c871401c62f6e5b82711f2f2c11f0379dcc63",
+      "cogo-06-2.xml": "9f2fe45809e856930e7f0f8485ae433521e4f82b15d5c34fb5541ad19d3c09dc"
+     },
+     "labels": "the card drawn on PDF page 39 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "11ef1c888f8f3581a856b878e64a014644a37067606be576724125b587e62578",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "cogo-07-1.xml": "ba0728d6690ec88f4f1ae2c054a4c0da636d98181194c15d0a0ef0ec502e968d",
+      "cogo-07-2.xml": "5073f1793dbdc702df7b4a57d74281201664f3b43e15856112b028b1888a9c60"
+     },
+     "labels": "the card drawn on PDF page 44 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "8958e3dfcacbee71fa9d2e692756af369839f6ea70d0a86d67b5e0440b66c62a",
+     "steps": 131,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "cogo-08-1.xml": "d77793f71467c66c07ee6b14e4d2c9292eafb0e7b7e312bff3012aeccf649069",
+      "cogo-08-2.xml": "c75f978123dc4424c95d8528ad595ba30d07fc7531d4afd48e7f313a662b1232"
+     },
+     "labels": "the card drawn on PDF page 49 (User Instructions)"
+    },
+    "09a": {
+     "listing_sha256": "9b21b8b9580efb1365b9e23dcc9eb47d6ea910636b907c9fc74c225bc04e675d",
+     "steps": 212,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "cogo-09a-1.xml": "1ecd476f3e16d9c3179ca075a6156c6a7b076dca82a95bb0ed5cda1a5747f752",
+      "cogo-09a-2.xml": "7d386b69ac49eac4881ad7cbef062d93df5d0424f17db23f5435852a81861a93"
+     },
+     "labels": "the card drawn on PDF page 54 (User Instructions)"
+    },
+    "09b": {
+     "listing_sha256": "0538cde55b5d22bdae3c7772e053ed868edc8eccda609737892677631a8c2b5f",
+     "steps": 103,
+     "sides": 1,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "cogo-09b-1.xml": "886e9024554b25dd7ada9aed6dc4e9d3ee5d91a216cca8630f66f4225c92d195"
+     },
+     "labels": "the card drawn on PDF page 54 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "0525028e4a3f4afa0f158c88f735c7688b74fd6f3a98e7a6b2fd40419961d9ef",
+     "steps": 220,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "cogo-10-1.xml": "b01f7b7fc5034fea6a6fdd0ea4956bcc2617b56e16410d546bf27b5b0debf7d0",
+      "cogo-10-2.xml": "fc2766ee40bd7b8faa0a25af029449a8957e87f1796abb9c3e66236ac9ccdfc6"
+     },
+     "labels": "the card drawn on PDF page 60 (User Instructions)"
+    },
+    "11": {
+     "listing_sha256": "84c7e860a821afc5fad3bea3b0dbe172cb6e8063f475f87d445689098fbd3431",
+     "steps": 154,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "cogo-11-1.xml": "9313606299f7259f37e0f9b6a044ec84bb8aa35a81ddac38d8713a8c14677a44",
+      "cogo-11-2.xml": "0f0a19d3eb28d8bf3f799a5c65461bad8a4ecdb96f743bf424cd2e5e9c8e706f"
+     },
+     "labels": "the card drawn on PDF page 65 (User Instructions)"
+    },
+    "12": {
+     "listing_sha256": "d27d93a273ecc316a6c04aace2accc6ec956e999bc0870bff769b641caf3227c",
+     "steps": 144,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "cogo-12-1.xml": "1cb371689dfe803202f1aa3ce484c7a15442ff995640feccfab9b22e96095bb2",
+      "cogo-12-2.xml": "a49b6cde820707cb837ce6f8083dcd8911c6cf548986c2b76556e59cb0d504b1"
+     },
+     "labels": "the card drawn on PDF page 70 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

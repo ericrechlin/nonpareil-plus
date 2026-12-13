@@ -1,0 +1,164 @@
+{
+ "books": {
+  "taxes1979": {
+   "pac": "ul-taxes1979",
+   "title": "Users' Library Solutions: 1979 Taxes",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-taxes1979.pdf",
+   "manual_sha256": "e4b4abe85b0e03eadbfa716a6c34f8667cf6ec639f72ebeb14a45ba5549c797a",
+   "programs": {
+    "01": {
+     "listing_sha256": "7f364d1b2864f225eac6d44fd89e652a81d4b4681fd68c2c01cc7b0edcbe5b56",
+     "steps": 181,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "taxes1979-01-1.xml": "bef31171bbe14ae77b16162c791f1f7442543572ac6637e5edf170066a9c71d8",
+      "taxes1979-01-2.xml": "f9d2924052cc1ce59c364d44a4187f2a82524efd2cf6883518a67443f51dc28e"
+     },
+     "labels": "the User Instructions (PDF page 7: steps 2-6) and the listing; the book prints no card drawing"
+    },
+    "01b": {
+     "listing_sha256": "61f6b1bcb28a0832bf72ec15f6adaaf4d72aef2a64856dbb2eb19a2d7a71820c",
+     "steps": 188,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "taxes1979-01b-1.xml": "e52ba339e715c7fdc0de0f9a54fafc4d6813f98f9e579d01fdcab84f53d18a0a",
+      "taxes1979-01b-2.xml": "7cb9c40baff3c09e83ff6c0da2c7053c2ddb29a91a77d5f4b107235d221235e1"
+     },
+     "labels": "program 01's User Instructions (PDF page 7: steps 2-6; the addendum, PDF page 57, keeps them) and the listing; the book prints no card drawing"
+    },
+    "02": {
+     "listing_sha256": "3b867832858c076f14ccaf387cb8bb3359590ef3e9bd12cbc3fd27dc02568da9",
+     "steps": 187,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "taxes1979-02-1.xml": "4e50e61821b8d44a53f0f5f697fc34022985dc20cc9f893f3b154da4e857d2b2",
+      "taxes1979-02-2.xml": "7feb3af92b7c56fcc06540a31c55e69baa58cbef339688b12c64ca776303ba29"
+     },
+     "labels": "the User Instructions (PDF page 13: steps 3-7; the capital gains deduction is stored with STO E) and the listing; the book prints no card drawing"
+    },
+    "03": {
+     "listing_sha256": "10f6620c1b91f086e33dd0dff680f1016cf3fd7d1dd01effc726b01386a043b3",
+     "steps": 221,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "taxes1979-03-1.xml": "50282aa159bb8142befddb87b05b9ae76db6a816b14c6a3bd4e859b9e4972a88",
+      "taxes1979-03-2.xml": "ced3898c70c2a06b454a87808bc3e5d002a80b3200ef13bb0a7f7cd5b22a0d8e"
+     },
+     "labels": "the User Instructions (PDF page 20: steps 6-9; 1975-1978 taxable incomes are stored with STO A-D) and the listing; the book prints no card drawing"
+    },
+    "04": {
+     "listing_sha256": "151298ec2ff3603d9efb98342ed2d51fec16442ee0a0b4c0f6e7a10e597d8009",
+     "steps": 220,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "taxes1979-04-1.xml": "283bb00ba043a92729c2cef7dc83197ef437f2ecafd3c18dceca8c01b4f864c5",
+      "taxes1979-04-2.xml": "286aca37fbf65748e863a55343321762d63cc65244ee2781ca90bbb85327fd0b"
+     },
+     "labels": "the User Instructions (PDF page 28: steps 6-9; 1975-1978 base period incomes are stored with STO A-D, the exemptions with STO E) and the listing; the book prints no card drawing"
+    },
+    "05": {
+     "listing_sha256": "66f7e6c92a0295dada091edaead9f3f111d4637f509b3c9754df6d31ff8a0663",
+     "steps": 212,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "taxes1979-05-1.xml": "c39fa297708b11bcb87702cb729b0e2c4e835a671c3bff215a10192b206e927e",
+      "taxes1979-05-2.xml": "958d7c50ad91682ac4a24930f4ce9c0e252dc53f7b62bd1905896aea0aa9af99"
+     },
+     "labels": "the User Instructions (PDF page 35: steps 6-9; 1975-1978 taxable incomes are stored with STO A-D) and the listing; the book prints no card drawing"
+    },
+    "06": {
+     "listing_sha256": "4951dc35590c0285423c7e82eb79d7880bbf9597f4111fe9d44b3a15d419676a",
+     "steps": 32,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "taxes1979-06-1.xml": "193376152c270245a65540cecc505a91fedfe5e2067998382275e8059b08df6c"
+     },
+     "labels": "the User Instructions (PDF page 41: steps 2-4) and the listing; the book prints no card drawing"
+    },
+    "07": {
+     "listing_sha256": "e2beddf2a964dd8a0659ade796a3d5602e91ec70da60c6b946faac0ea46a156c",
+     "steps": 213,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "taxes1979-07-1.xml": "c45aeed753b62ed8b8144b72bb5098bdafb01618e8fe24c506fde52c8d02a0c1",
+      "taxes1979-07-2.xml": "d0350145cecdea66c1d37f5bf63742e3d9aed307c21769991fb2bbef669dcbc0"
+     },
+     "labels": "the User Instructions (PDF page 46: steps 3-8) and the listing; the book prints no card drawing"
+    },
+    "08": {
+     "listing_sha256": "2546bd869849b01a737184068d4bcd731330b1257409f895cca7ad2679f14f72",
+     "steps": 47,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "taxes1979-08-1.xml": "cf367b12db3a614d9f781af335f18ca96a6c00b07ac518f3fde243697b512467"
+     },
+     "labels": "the User Instructions (PDF page 52: steps 2-3) and the listing; the book prints no card drawing"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

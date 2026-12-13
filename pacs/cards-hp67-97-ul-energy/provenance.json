@@ -1,0 +1,190 @@
+{
+ "books": {
+  "energy": {
+   "pac": "ul-energy",
+   "title": "Users' Library Solutions: Energy Conservation",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-energy.pdf",
+   "manual_sha256": "92b4e123d9922ee1962cc97c0402088707b90f1b817561e2a564321f6f147044",
+   "programs": {
+    "01": {
+     "listing_sha256": "6349c0c0a7e12a36ea243fd497c745a4764e3f9ee737cc16713ae31b9d232fd7",
+     "steps": 91,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "energy-01-1.xml": "211c02d33286df6dc2c46d13880c9e74c2076929ae874335f93f57ff08d8ffcd"
+     },
+     "labels": "the card drawn on PDF page 10 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "b245d65feef88c921fef3979633b0bdc345296006065f55ac5a6e167ecb4a42d",
+     "steps": 196,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "ENG",
+      "digits": 3,
+      "flags_on": []
+     },
+     "cards": {
+      "energy-02-1.xml": "b80ce7f84469ac62e5ab2303116c5e5f837999d00a00e131c5f439c2b9920034",
+      "energy-02-2.xml": "7fb08c034bef7f3ecebc89981694b3d7a27a2e9bd79c1ac706fd552848d8cb9e"
+     },
+     "labels": "the card drawn on PDF page 17 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "ed9e3efdc4cfa41a2c209bfcbc32e8da72d5b092c8e9763520b298465860fb60",
+     "steps": 80,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "energy-03-1.xml": "e3f2c39d1271c3edbdc173855a65f1830efbecd21af273dee62ca15dab905bb5"
+     },
+     "labels": "the card drawn on PDF page 22 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "a2147e3a8c9bafa34ef26a6c56528d908a82e3ecdd2b491ca53000e399b88879",
+     "steps": 56,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "energy-04-1.xml": "fdf5303a451873301edfb44248e3a4260a264b54773562d573a340728b8f753f"
+     },
+     "labels": "the card drawn on PDF page 27 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "a46c1b0aec3f82e8bf89452030bd47f7c2adb6a1c9bff237ab908af12d527be9",
+     "steps": 86,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "energy-05-1.xml": "bc2394b9c56b567fae73558689cd0ae82129195681bac2f1e9b618f55ff20c08"
+     },
+     "labels": "the card drawn on PDF page 31 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "97f6813cb54bff385309a8903e56f959dee94a4d3c7e18a0349612f03baf5a00",
+     "steps": 83,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "energy-06-1.xml": "9c303b8d6ff337d5e4c261d8ce8b480d45e32f5ea31a8ced5c562949bbee9ef1"
+     },
+     "labels": "the card drawn on PDF page 35 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "9cb86f940c3d1e623ee5416e2e0f27f90a88bf511663d1b9f31023e7b9ef5714",
+     "steps": 74,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "energy-07-1.xml": "660ff6ed5709446f2ec21991b62ebb00a524cd2918873f79f634844a270de8b5"
+     },
+     "labels": "the card drawn on PDF page 39 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "c04cb4fbb0cf90529b2f04f0b8fdab581bb7fdc29a0d937ef8655c54757be889",
+     "steps": 73,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "energy-08-1.xml": "e6a98bf4cf61d3055318fbe965c9e83b9da113b1d40143db52960f399df91f8c"
+     },
+     "labels": "the card drawn on PDF page 44 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "94429d5cdb3b3f8b3aecf6ed8fd788283b67a440804fe2dba22c02e9ab39d564",
+     "steps": 79,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "energy-09-1.xml": "c9258fe8be9eb3cdee4adc863886fef70b2721de06524a7f24a31845d6db8b6a"
+     },
+     "labels": "the card drawn on PDF page 48 (User Instructions)"
+    },
+    "10a": {
+     "listing_sha256": "ebcf4df33854d154c5bde3de233f7a56470831c1ca1b391ded7e47031c18925e",
+     "steps": 85,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "energy-10a-1.xml": "60c57a881e4daf9471bbbca9a2c5624887ff16c39ebbed5a2b282483c4175d99"
+     },
+     "labels": "the card drawn on PDF page 55 (User Instructions)"
+    },
+    "10b": {
+     "listing_sha256": "1503aaece86b636edf9f8b820985967733d1fb5af12119a112a530a699586fe0",
+     "steps": 60,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "energy-10b-1.xml": "0028cb665a237151ed49b60d488929f8694d22534c740fed881ad985b3b8dfa0"
+     },
+     "labels": "the card drawn on PDF page 55 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

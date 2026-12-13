@@ -1,0 +1,208 @@
+{
+ "books": {
+  "cardiac": {
+   "pac": "ul-cardiac",
+   "title": "Users' Library Solutions: Cardiac",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-cardiac.pdf",
+   "manual_sha256": "26386ea48311e2af864c6592458ad0a1cee6e8c36079d121c21599f18f022be4",
+   "programs": {
+    "01": {
+     "listing_sha256": "05d79b6639ea16125729c109274f50f7f83047e329f8150e25671c6d5886859f",
+     "steps": 172,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "cardiac-01-1.xml": "c971f453140d97d53c41dd6c3a34dd9694212b9e38494a0caa626fa19a28cfa2",
+      "cardiac-01-2.xml": "fad1b89410c7698e1578c29e8f5e7878a1a1857202802c5f6fb20faa899a0bf3"
+     },
+     "labels": "the card drawn on PDF page 11 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "03ccd6bde6171fcfb28e4da238f2b9879a6c164cef5257dd4beaaeb002ebfa36",
+     "steps": 118,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "cardiac-02-1.xml": "b69d4bbfde873e7a21c44761ab720c7cbf12ef2268e33d25e72e62dc9f812cc4",
+      "cardiac-02-2.xml": "95512886615b639506a91d104ca10ce6e463fecb049dd3d438ccde652fb3159e"
+     },
+     "labels": "the card drawn on PDF page 16 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "75c4b7ef76cf1d3bd86dc34646ae37ea4e9a09abf12bcfbd030f5e8a13378c39",
+     "steps": 85,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "cardiac-03-1.xml": "20f71bb27a07885e9b827b8548e674b78dc1b8913d36efe69fcf02b44591c8fe"
+     },
+     "labels": "the card drawn on PDF page 22 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "f794de6977366b03ad7cedfdccb5213816b85c5ee17403ab0aeb4e159bf19164",
+     "steps": 85,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "cardiac-04-1.xml": "47a25202fa305992109490c475144c004e9d390e7786be3555dec39ba33b68c1"
+     },
+     "labels": "the card drawn on PDF page 26 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "c8b4f870b58292a71b0a18f11f5c6b93880b8c7a532333290e4d32b30aa174c2",
+     "steps": 86,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "cardiac-05-1.xml": "16a2387e08da16070d15bbec2775cc4c7ad5385d2f3c6264d495c94aab6927d0"
+     },
+     "labels": "the card drawn on PDF page 30 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "a3ba5ade46ded7ef8ffc44944237a75aad97499266e48b212e490b0b9fa17a7c",
+     "steps": 63,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "cardiac-06-1.xml": "53328ef22eb1a44304a15fea56a4aa734662993bb6de4bf526c1083a37e90cc0"
+     },
+     "labels": "the card drawn on PDF page 34 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "b432756d59701419f0f0f4504d842887e60e05c37c809405db789e629c8d73ab",
+     "steps": 80,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "cardiac-07-1.xml": "6a59ea0ee2ae0fb70930d5a14696cd79c11819026664b01a05e193522a1c5112"
+     },
+     "labels": "the card drawn on PDF page 39 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "f1ae088f72eb1809d579aee780d3278594af6f8da02f396adcf669b70deb8964",
+     "steps": 81,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "cardiac-08-1.xml": "0b7849c6511887a0012bf63a06915986953331c9546c10360dba49935e68e534"
+     },
+     "labels": "the card drawn on PDF page 43 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "2295a00aa4d750cd530dfe799596a705c4a82eac3bb18a50ccaaf82ccece979f",
+     "steps": 75,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "cardiac-09-1.xml": "a9b3e2f9853c81dd2516fb45ae36962722db8db73a60137a18a94e2fc9be992c"
+     },
+     "labels": "the card drawn on PDF page 47 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "0b7807ae2f6e9e6e8ed90afe65d233e21e269e96bd303e57874db6baa70714df",
+     "steps": 211,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "cardiac-10-1.xml": "28d5b7e6d992ed3d75b256de618eff0c1924ac1079e0cc3def30bc25e9776197",
+      "cardiac-10-2.xml": "6ec9b8d7b3378fd4ede3edbac024c69448290b32b4b5b06874381b5f919ad155"
+     },
+     "labels": "the card drawn on PDF page 51 (User Instructions)"
+    },
+    "11": {
+     "listing_sha256": "d24450c21133ec2c8d2ab6f3fa86922b15803a5acae3a1d0e2e130e7b736cd25",
+     "steps": 82,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "cardiac-11-1.xml": "f95702d971585c9460483abe627a427267e25e5c6a51e1f14b81c548ddd93394"
+     },
+     "labels": "the card drawn on PDF page 56 (User Instructions)"
+    },
+    "12": {
+     "listing_sha256": "2380985eda6bdbb569e22ab6f31b8513752187706f2e69452bcfac03de023529",
+     "steps": 79,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "cardiac-12-1.xml": "cb218ab2b7d61802fc6fd0b639d366f4b7425ab2e993eb622ec4246d2fd25c8c"
+     },
+     "labels": "the card drawn on PDF page 60 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

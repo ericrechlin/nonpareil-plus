@@ -1,0 +1,243 @@
+{
+ "books": {
+  "pulmonary": {
+   "pac": "ul-pulmonary",
+   "title": "Users' Library Solutions: Pulmonary",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-pulmonary.pdf",
+   "manual_sha256": "ab13fc3e286a4a96cc095fea27748a7499a457bf926cf216323575297655a3fd",
+   "programs": {
+    "01": {
+     "listing_sha256": "d3070adef8c99846f2cd75f360af2e5172abb0473652163e99ab028217de5bf3",
+     "steps": 203,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pulmonary-01-1.xml": "554af05c83fa34fa193f72d56248b979f4aceec796669f1cfc64854455e72d09",
+      "pulmonary-01-2.xml": "acc99e2148379b621d8fe07f60713182f8b7c6bf384da9070e82ba2133e02c9a"
+     },
+     "labels": "the card drawn on PDF page 9 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "57e6a06b7dd254aa88a0c5ed23ce50976d9059cfdcc3a578a2c0ff8055ce7bd6",
+     "steps": 219,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pulmonary-02-1.xml": "35d0101dbc8c64e19fb3d4c8ac0f86fcde0c23acc187180e113ed4e8eb856e88",
+      "pulmonary-02-2.xml": "f73d97740fa43ac7fc777faca337090fb9f898ce0ddbecaaab9892a7409a290d"
+     },
+     "labels": "the card drawn on PDF page 14 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "4aeda3ae3d1d0a5bbec850cc02b4f597e72458618ce7bde87529685122de61b9",
+     "steps": 51,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pulmonary-03-1.xml": "09250b8b5608d4cec5c8e220971e55dd5bfeabf430946269bb926f1fe49daf33"
+     },
+     "labels": "the card drawn on PDF page 21 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "6ee9425345a0504198f4a589f83c388a3a9e1e59fbc951bc1efdea1140f418f2",
+     "steps": 145,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pulmonary-04-1.xml": "3704a4d51af5d359b3df4caccb1b8eea6ddaaaeafed7704086b62cdd1464e32d",
+      "pulmonary-04-2.xml": "af827bc4374bfe14fc36d501e527bce193c41006840842c08a88a72999a962e4"
+     },
+     "labels": "the card drawn on PDF page 26 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "cbe691a8d27cbe0509b27ca2e09f676e6409b580badc578ba97c06908605426f",
+     "steps": 176,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pulmonary-05-1.xml": "308506e8a765a84c41c40c11157260e39f1fbba16b8fa62a2ed5534001a71919",
+      "pulmonary-05-2.xml": "9fc58308fefae22ef405fdde5f347f6d5b84246f1dde96410b3cc361f9e64491"
+     },
+     "labels": "the card drawn on PDF page 32 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "d844fbb85b4e337bbdd157344b8a7d0260cc17682563c29322605ddd6f44deb8",
+     "steps": 51,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pulmonary-06-1.xml": "0c6bc64294479b58678720b5280333190eb599b7945c2fe707a73f33ec8c30d1"
+     },
+     "labels": "the card drawn on PDF page 38 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "c042414c6ce51cd345e935a4985a6370ed8b5e27b61a874bc200bd43819853cd",
+     "steps": 94,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pulmonary-07-1.xml": "0c516eb463e0dc51f41c005e1fdc255bf73fa7d93ff0a50912d41f2422a2157a"
+     },
+     "labels": "the card drawn on PDF page 43 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "4b16fcf17a4ef52b28fc70cf91773849c8fa4c85382eb5f2535bad4b02a1394c",
+     "steps": 172,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pulmonary-08-1.xml": "c971f453140d97d53c41dd6c3a34dd9694212b9e38494a0caa626fa19a28cfa2",
+      "pulmonary-08-2.xml": "fad1b89410c7698e1578c29e8f5e7878a1a1857202802c5f6fb20faa899a0bf3"
+     },
+     "labels": "the card drawn on PDF page 49 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "a0b9ee07f729134a7fc5178a46ad9334a60c92c7d7e4d8783f0340bc658641d6",
+     "steps": 82,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pulmonary-09-1.xml": "4e2abd6beba6e1c2c46a436b8a4d53cac9672ca8ea74510c402380a462622b8c"
+     },
+     "labels": "the card drawn on PDF page 54 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "51ba7585566b373016005cc13e52a5d61d3d224264b99b64bbce105df96d09e9",
+     "steps": 91,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pulmonary-10-1.xml": "a1345b76829aab1ccd8c833b56e11eda7a4aa7989bbbff8d8937965a81a4ffce"
+     },
+     "labels": "the card drawn on PDF page 58 (User Instructions)"
+    },
+    "11": {
+     "listing_sha256": "5f94e542e9fc4a83262d690b1ee748097a722742d6e93d51434b5ed6722d2b05",
+     "steps": 89,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pulmonary-11-1.xml": "0ebe4f845ab912a778eb743bca99efb98a266f20d2a14165272f067b0c270bf9"
+     },
+     "labels": "the card drawn on PDF page 62 (User Instructions)"
+    },
+    "12": {
+     "listing_sha256": "5654aa74ed1d3b003169da503049df3be5075d0d918b38e4bc833b24c30482bb",
+     "steps": 82,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pulmonary-12-1.xml": "a73c23d50d743a1f2d47bb3ea543848708c66d3b4c695f7b133b9267f6bd876c"
+     },
+     "labels": "the card drawn on PDF page 67 (User Instructions)"
+    },
+    "13": {
+     "listing_sha256": "dad56e7b242f409e1ca80e58ff3025e8a2bb17ef467dc2619406b644c66f54ed",
+     "steps": 51,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pulmonary-13-1.xml": "7133d3f6f866ad802664abfa61843f9580490375dead00c656d9cea270822451"
+     },
+     "labels": "the card drawn on PDF page 71 (User Instructions)"
+    },
+    "14": {
+     "listing_sha256": "49ad457a619243f08f8ade93f29657615e10ece5aa71aaf596f3e09a54fd8d9a",
+     "steps": 118,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pulmonary-14-1.xml": "b69d4bbfde873e7a21c44761ab720c7cbf12ef2268e33d25e72e62dc9f812cc4",
+      "pulmonary-14-2.xml": "95512886615b639506a91d104ca10ce6e463fecb049dd3d438ccde652fb3159e"
+     },
+     "labels": "the card drawn on PDF page 75 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

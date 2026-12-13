@@ -1,0 +1,202 @@
+{
+ "books": {
+  "butterworth": {
+   "pac": "ul-butterworth",
+   "title": "Users' Library Solutions: Butterworth and Chebyshev Filters",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-butterworth.pdf",
+   "manual_sha256": "0b8bcfe2efc5e40647a907e944513e1a8e5ee9bf7191af1690c74d92de172af7",
+   "programs": {
+    "01": {
+     "listing_sha256": "9e363f6fdbc613c04284d4693ddea44e7b371cbfd7f8ab66291823ee4cf08140",
+     "steps": 139,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "RAD",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "butterworth-01-1.xml": "8ca05d81194c5172a20450af13cc9e2483169854d24f43dcaf5176d8bb1ba2da",
+      "butterworth-01-2.xml": "1dd7c9b8be94512c8a14bfa8c1e18e249d58cc37e93adb1cebd4d33bae4a6c27"
+     },
+     "labels": "the card drawn on PDF page 9 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "f9a3e31fd6ce0bf53dfd89538ce5568279622350ffdf07b672e1a36fcb4498df",
+     "steps": 191,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "butterworth-02-1.xml": "a0ceaefa9df4fcefb850848f583b6b743b20de871cc1c4f7b695d8e9eb0712e0",
+      "butterworth-02-2.xml": "9d844df74b60a9acc7f8f132896473b1b2c17d015b1c464c482cae58d81837a1"
+     },
+     "labels": "the card drawn on PDF page 18 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "71a10d4594b6930822c14eac591abdf627465acc3d96e286f49578b38fc3dd74",
+     "steps": 206,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "ENG",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "butterworth-03-1.xml": "649f6457a0c9492250442eb2bc679d07b5800f9612a3ae0041e709bb7735142e",
+      "butterworth-03-2.xml": "f550720d08b9b4954a3d44e02a278d531950fb833bc2edae08c3f96d4af450a4"
+     },
+     "labels": "the card drawn on PDF page 25 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "5adba5bc50149540686c4b36292d0dd8f69ed08234fa84b208695aef76b8f071",
+     "steps": 102,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": [
+       1
+      ]
+     },
+     "cards": {
+      "butterworth-04-1.xml": "b157b3ad24f1815804cf4a94020a4c2c4fc3cc06e106d4df76936c4578d011d7"
+     },
+     "labels": "the card drawn on PDF page 33 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "685a975c3da911c095a2bbf5fcae995eecac4ae523628982d94ef2c0353c4efb",
+     "steps": 205,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "RAD",
+      "format": "FIX",
+      "digits": 6,
+      "flags_on": []
+     },
+     "cards": {
+      "butterworth-05-1.xml": "a38c62c2c930517faa119313eeadaf169beb6bb52d5abfd505926efabcf52e83",
+      "butterworth-05-2.xml": "e369b5a5c605e052e04cdb6e2f4402b10d2f5570ed8b50c139fbac725fe27818"
+     },
+     "labels": "the card drawn on PDF page 42 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "294a9ea8c9c518868ae097958721780a26a7d69071f8aac993db7e56d94fd2e5",
+     "steps": 204,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "RAD",
+      "format": "ENG",
+      "digits": 3,
+      "flags_on": []
+     },
+     "cards": {
+      "butterworth-06-1.xml": "7d2ecba57ec82fe31afd45e8b1d1412aac3e85b7b0c92bea020cf4df687b6546",
+      "butterworth-06-2.xml": "561488682c24ad829fe02ee36b442bb879439660ee98fe14a0aa61001ac8c099"
+     },
+     "labels": "the card drawn on PDF page 53 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "90b4dfd86d88007d744fa42f3a68e36723a2c8485295d3d4e50b969e3923fff0",
+     "steps": 199,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "GRAD",
+      "format": "SCI",
+      "digits": 3,
+      "flags_on": []
+     },
+     "cards": {
+      "butterworth-07-1.xml": "269e350e576e677030bd593a1de73dbf3a30337a7fc4b45e63baf302246c274c",
+      "butterworth-07-2.xml": "df81d649a95a10b9a99221ebcc46889dd5b41ce153ceb662a273343d7df694de"
+     },
+     "labels": "the card drawn on PDF page 66 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "bbcc6de51494a148e797ca5ad9e28a7aec4d75c1e83decfd6c59cb098ffa9bbd",
+     "steps": 178,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "ENG",
+      "digits": 3,
+      "flags_on": []
+     },
+     "cards": {
+      "butterworth-08-1.xml": "be6bc44b5e12dcc702a78336e3d467942d44ab54eaa98d62e293f7c21d1c8b79",
+      "butterworth-08-2.xml": "81b89f905a6b8541297035898dd2a955a4c94fd2e77dffaedb43a947a1ebf85e"
+     },
+     "labels": "the card drawn on PDF page 84 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "8e944906ec8dac6d187034f54bfbfa03609ad4f7867232e703abe5f02b30ce4a",
+     "steps": 94,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 5,
+      "flags_on": [
+       0
+      ]
+     },
+     "cards": {
+      "butterworth-09-1.xml": "5f0547b7e8d4d60328669844db553c067129370a6a4d3d3142047b93b36550da"
+     },
+     "labels": "the card drawn on PDF page 91 (User Instructions)"
+    },
+    "10a": {
+     "listing_sha256": "7a9b4dca48adb2f153943568017d7f56a765b099645d3e92434dafd92f6c27da",
+     "steps": 171,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "RAD",
+      "format": "ENG",
+      "digits": 5,
+      "flags_on": []
+     },
+     "cards": {
+      "butterworth-10a-1.xml": "baea0f52b1f2c0213d696e23eee289c17bcb788ef072dcb7fa300a9d6afb5244",
+      "butterworth-10a-2.xml": "652dc275aa8953c7900e56c5fe76ce1b1290bb31eab4891c11b0b74f682ab6b3"
+     },
+     "labels": "the card drawn on PDF page 100 (User Instructions)"
+    },
+    "10b": {
+     "listing_sha256": "fa4edbd5db044977dcdd40954a97391b771670ad909508a91899aba7b9bbae31",
+     "steps": 160,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "RAD",
+      "format": "ENG",
+      "digits": 5,
+      "flags_on": []
+     },
+     "cards": {
+      "butterworth-10b-1.xml": "2b38ce4bd1e7673ee0522c7d40a3c40f23bbd550ce696f6854e7230e24e176e3",
+      "butterworth-10b-2.xml": "a983dfffca823e839ac4fb6b7e512e9d2df7ecabb33923107506078504fcaf27"
+     },
+     "labels": "the card drawn on PDF page 101 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

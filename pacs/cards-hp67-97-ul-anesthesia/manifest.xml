@@ -1,0 +1,219 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-anesthesia" name="Users' Library Solutions: Anesthesia" />
+  <card kind="hp67-xml">
+    <pac>ul-anesthesia</pac>
+    <id>anesthesia-01-1</id>
+    <file>anesthesia-01-1.xml</file>
+    <title>01 Anesthesia Parameters I (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Anesthesia, PDF 5-9, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">H↑ W↑ A; f: a: English</label>
+    <label key="B">Time→ T→ R/s; f: b: gH/ml</label>
+    <label key="C">MAP</label>
+    <label key="D">Hct↑→ABL; f: d: Hct↑ EBV</label>
+    <label key="E">FD↑ Fv↑→%; f: e: FD...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-anesthesia</pac>
+    <id>anesthesia-01-2</id>
+    <file>anesthesia-01-2.xml</file>
+    <title>01 Anesthesia Parameters I (side 2/2)</title>
+    <steps>91</steps>
+    <provenance>UL Solutions: Anesthesia, PDF 5-9, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">H↑ W↑ A; f: a: English</label>
+    <label key="B">Time→ T→ R/s; f: b: gH/ml</label>
+    <label key="C">MAP</label>
+    <label key="D">Hct↑→ABL; f: d: Hct↑ EBV</label>
+    <label key="E">FD↑ Fv↑→%; f: e: FD...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-anesthesia</pac>
+    <id>anesthesia-02-1</id>
+    <file>anesthesia-02-1.xml</file>
+    <title>02 Anesthesia Parameters II</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Anesthesia, PDF 10-13, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">°C; f: a: °F</label>
+    <label key="B">n→ Pv; f: b: n↑Δt</label>
+    <label key="C">FD↑ Fv→ %c; f: c: FD↑...</label>
+    <label key="D">Fv → Cv/Fo</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-anesthesia</pac>
+    <id>anesthesia-03-1</id>
+    <file>anesthesia-03-1.xml</file>
+    <title>03 Pulmonary Medicine Respiratory Set Up and Deadspace Adjustments (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Anesthesia, PDF 14-19, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">0:MALE1:FEMALE; f: \stack{0,  ACTIV....</label>
+    <label key="B">TEMP.; f: ALT.</label>
+    <label key="C">RES. RATE; f: WT.</label>
+    <label key="D">MECH. D.S.; f: TVvent</label>
+    <label key="E">NORM.; f: ABNORM.</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-anesthesia</pac>
+    <id>anesthesia-03-2</id>
+    <file>anesthesia-03-2.xml</file>
+    <title>03 Pulmonary Medicine Respiratory Set Up and Deadspace Adjustments (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Anesthesia, PDF 14-19, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">0:MALE1:FEMALE; f: \stack{0,  ACTIV....</label>
+    <label key="B">TEMP.; f: ALT.</label>
+    <label key="C">RES. RATE; f: WT.</label>
+    <label key="D">MECH. D.S.; f: TVvent</label>
+    <label key="E">NORM.; f: ABNORM.</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-anesthesia</pac>
+    <id>anesthesia-04-1</id>
+    <file>anesthesia-04-1.xml</file>
+    <title>04 Copper Kettle Anesthetic Regulation (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Anesthesia, PDF 20-24, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">A ↑ B ↑ C; f: M.W. ↑ SP.Gr.</label>
+    <label key="B">ALT; f: PA</label>
+    <label key="C">T(°C); f: PV</label>
+    <label key="D">FT; f: A% → FV, FR</label>
+    <label key="E">→USE RATE; f: PVcorr Δ%</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-anesthesia</pac>
+    <id>anesthesia-04-2</id>
+    <file>anesthesia-04-2.xml</file>
+    <title>04 Copper Kettle Anesthetic Regulation (side 2/2)</title>
+    <steps>74</steps>
+    <provenance>UL Solutions: Anesthesia, PDF 20-24, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">A ↑ B ↑ C; f: M.W. ↑ SP.Gr.</label>
+    <label key="B">ALT; f: PA</label>
+    <label key="C">T(°C); f: PV</label>
+    <label key="D">FT; f: A% → FV, FR</label>
+    <label key="E">→USE RATE; f: PVcorr Δ%</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-anesthesia</pac>
+    <id>anesthesia-05-1</id>
+    <file>anesthesia-05-1.xml</file>
+    <title>05 Anesthesia Antoine Values from Experimental Data (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Anesthesia, PDF 25-29, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Σ+; f: INT./T(°C)↑PV</label>
+    <label key="B">T(°C)↑PV Σ-</label>
+    <label key="C">LAST Σ-</label>
+    <label key="D">A,B,C</label>
+    <label key="E">T(°C)↑PV(st.)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-anesthesia</pac>
+    <id>anesthesia-05-2</id>
+    <file>anesthesia-05-2.xml</file>
+    <title>05 Anesthesia Antoine Values from Experimental Data (side 2/2)</title>
+    <steps>71</steps>
+    <provenance>UL Solutions: Anesthesia, PDF 25-29, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Σ+; f: INT./T(°C)↑PV</label>
+    <label key="B">T(°C)↑PV Σ-</label>
+    <label key="C">LAST Σ-</label>
+    <label key="D">A,B,C</label>
+    <label key="E">T(°C)↑PV(st.)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-anesthesia</pac>
+    <id>anesthesia-06-1</id>
+    <file>anesthesia-06-1.xml</file>
+    <title>06 Anesthesia Vapor Pressure of Water</title>
+    <steps>92</steps>
+    <provenance>UL Solutions: Anesthesia, PDF 31-34, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">T → PV</label>
+    <label key="B">ALT → PA; f: ENTER PA</label>
+    <label key="C">PVCORR.%</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-anesthesia</pac>
+    <id>anesthesia-07-1</id>
+    <file>anesthesia-07-1.xml</file>
+    <title>07 Anesthesia Vapor Pressure of Halothane</title>
+    <steps>92</steps>
+    <provenance>UL Solutions: Anesthesia, PDF 35-38, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">T → PV</label>
+    <label key="B">ALT → PA; f: ENTER PA</label>
+    <label key="C">PV corr.%</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-anesthesia</pac>
+    <id>anesthesia-08-1</id>
+    <file>anesthesia-08-1.xml</file>
+    <title>08 Anesthesia Vapor Pressure of Diethyl Ether</title>
+    <steps>92</steps>
+    <provenance>UL Solutions: Anesthesia, PDF 39-42, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">T → PV</label>
+    <label key="B">ALT → PA; f: ENTER PA</label>
+    <label key="C">PV corr.%</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-anesthesia</pac>
+    <id>anesthesia-09-1</id>
+    <file>anesthesia-09-1.xml</file>
+    <title>09 Anesthesia Vapor Pressure of Methoxyflurane</title>
+    <steps>92</steps>
+    <provenance>UL Solutions: Anesthesia, PDF 43-46, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">T → PV</label>
+    <label key="B">ALT → PA; f: ENTER PA</label>
+    <label key="C">PV corr.%</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-anesthesia</pac>
+    <id>anesthesia-10-1</id>
+    <file>anesthesia-10-1.xml</file>
+    <title>10 Anesthesia Vapor Pressure of Enflurane</title>
+    <steps>92</steps>
+    <provenance>UL Solutions: Anesthesia, PDF 47-50, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">T → PV</label>
+    <label key="B">ALT → PA; f: ENTER PA</label>
+    <label key="C">PVcorr. %</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-anesthesia</pac>
+    <id>anesthesia-11-1</id>
+    <file>anesthesia-11-1.xml</file>
+    <title>11 Anesthesia Vapor Pressure of Fluroxene</title>
+    <steps>92</steps>
+    <provenance>UL Solutions: Anesthesia, PDF 51-54, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">T → PV</label>
+    <label key="B">ALT → PA; f: Enter PA</label>
+    <label key="C">PV corr.%</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-anesthesia</pac>
+    <id>anesthesia-12-1</id>
+    <file>anesthesia-12-1.xml</file>
+    <title>12 Anesthesia Vapor Pressure of Cyclopropane</title>
+    <steps>51</steps>
+    <provenance>UL Solutions: Anesthesia, PDF 55-58, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">T → PV</label>
+    <label key="B">ALT → PA; f: ENTER PA</label>
+    <label key="C">PVcorr. %</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-anesthesia</pac>
+    <id>anesthesia-13-1</id>
+    <file>anesthesia-13-1.xml</file>
+    <title>13 Anesthesia Vapor Pressure of Trichlorethylene</title>
+    <steps>92</steps>
+    <provenance>UL Solutions: Anesthesia, PDF 59-62, program 13; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">T   PV</label>
+    <label key="B">Alt   PA; f: Enter PA</label>
+    <label key="C">PV corr%</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-anesthesia</pac>
+    <id>anesthesia-14-1</id>
+    <file>anesthesia-14-1.xml</file>
+    <title>14 Anesthesia Vapor Pressure of Ethyl Chloride</title>
+    <steps>92</steps>
+    <provenance>UL Solutions: Anesthesia, PDF 63-66, program 14; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">T → PV</label>
+    <label key="B">ALT → PA; f: ENTER PA</label>
+    <label key="C">PV corr.%</label>
+  </card>
+</library>

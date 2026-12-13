@@ -1,0 +1,230 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-space" name="Users' Library Solutions: Space Science" />
+  <card kind="hp67-xml">
+    <pac>ul-space</pac>
+    <id>space-01-1</id>
+    <file>space-01-1.xml</file>
+    <title>01 Precession of Right Ascension and Declination (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Space Science, PDF 7-11, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Initial JD#; f: Inital Epoch YYYY.FF</label>
+    <label key="B">Final JD#; f: Final Epoch YYYY.FF</label>
+    <label key="D">α0↑δ0 [E] α [R/S] δ</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-space</pac>
+    <id>space-01-2</id>
+    <file>space-01-2.xml</file>
+    <title>01 Precession of Right Ascension and Declination (side 2/2)</title>
+    <steps>65</steps>
+    <provenance>UL Solutions: Space Science, PDF 7-11, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Initial JD#; f: Inital Epoch YYYY.FF</label>
+    <label key="B">Final JD#; f: Final Epoch YYYY.FF</label>
+    <label key="D">α0↑δ0 [E] α [R/S] δ</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-space</pac>
+    <id>space-02-1</id>
+    <file>space-02-1.xml</file>
+    <title>02 Local Sidereal Time and Obliquity from Local Standard Time (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Space Science, PDF 12-16, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Date MM.DDYYYY</label>
+    <label key="B">Longitude DDD.MMSS + West  - East</label>
+    <label key="C">Time Zone + West  - East</label>
+    <label key="E">Local Std Time HH.MMSS Compute Loca...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-space</pac>
+    <id>space-02-2</id>
+    <file>space-02-2.xml</file>
+    <title>02 Local Sidereal Time and Obliquity from Local Standard Time (side 2/2)</title>
+    <steps>77</steps>
+    <provenance>UL Solutions: Space Science, PDF 12-16, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Date MM.DDYYYY</label>
+    <label key="B">Longitude DDD.MMSS + West  - East</label>
+    <label key="C">Time Zone + West  - East</label>
+    <label key="E">Local Std Time HH.MMSS Compute Loca...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-space</pac>
+    <id>space-03-1</id>
+    <file>space-03-1.xml</file>
+    <title>03 Horizon Distance and Great Circle Distance</title>
+    <steps>94</steps>
+    <provenance>UL Solutions: Space Science, PDF 17-21, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">L km; f: S larger km</label>
+    <label key="B">Ø total</label>
+    <label key="C">θ central</label>
+    <label key="D">S km</label>
+    <label key="E">θ smaller</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-space</pac>
+    <id>space-04-1</id>
+    <file>space-04-1.xml</file>
+    <title>04 Vis Viva and Path Angle Relations</title>
+    <steps>100</steps>
+    <provenance>UL Solutions: Space Science, PDF 22-26, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Vis Viva Vo; f: Path Ø</label>
+    <label key="B">Circular Vc; f: rmax [R/S] r_{...</label>
+    <label key="C">Escape Ve</label>
+    <label key="D">Period T</label>
+    <label key="E">Semi-maj. a</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-space</pac>
+    <id>space-05-1</id>
+    <file>space-05-1.xml</file>
+    <title>05 Ballistic Missile Range (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Space Science, PDF 27-32, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Range S km; f: h</label>
+    <label key="B">hmax km; f: V1</label>
+    <label key="C">ts sec; f: Ø</label>
+    <label key="D">Ø max; f: ht</label>
+    <label key="E">S, hmax n.m.; f: n</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-space</pac>
+    <id>space-05-2</id>
+    <file>space-05-2.xml</file>
+    <title>05 Ballistic Missile Range (side 2/2)</title>
+    <steps>89</steps>
+    <provenance>UL Solutions: Space Science, PDF 27-32, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Range S km; f: h</label>
+    <label key="B">hmax km; f: V1</label>
+    <label key="C">ts sec; f: Ø</label>
+    <label key="D">Ø max; f: ht</label>
+    <label key="E">S, hmax n.m.; f: n</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-space</pac>
+    <id>space-06-1</id>
+    <file>space-06-1.xml</file>
+    <title>06 Celestial Position (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Space Science, PDF 33-38, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">DEC ↑ RA; f: LAT ↑ LONG</label>
+    <label key="B">GMT→LST; f: MO ↑ DAY</label>
+    <label key="C">Az; f: Δ Az</label>
+    <label key="D">ALT; f: Δ ALT</label>
+    <label key="E">LST</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-space</pac>
+    <id>space-06-2</id>
+    <file>space-06-2.xml</file>
+    <title>06 Celestial Position (side 2/2)</title>
+    <steps>95</steps>
+    <provenance>UL Solutions: Space Science, PDF 33-38, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">DEC ↑ RA; f: LAT ↑ LONG</label>
+    <label key="B">GMT→LST; f: MO ↑ DAY</label>
+    <label key="C">Az; f: Δ Az</label>
+    <label key="D">ALT; f: Δ ALT</label>
+    <label key="E">LST</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-space</pac>
+    <id>space-07-1</id>
+    <file>space-07-1.xml</file>
+    <title>07 Binary Star Ephemeris (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Space Science, PDF 39-43, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Date → ρ, Θ</label>
+    <label key="B">LOAD DATA</label>
+    <label key="C">LOAD Nth</label>
+    <label key="D">2nd Star</label>
+    <label key="E">x ⇄ y</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-space</pac>
+    <id>space-07-2</id>
+    <file>space-07-2.xml</file>
+    <title>07 Binary Star Ephemeris (side 2/2)</title>
+    <steps>28</steps>
+    <provenance>UL Solutions: Space Science, PDF 39-43, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Date → ρ, Θ</label>
+    <label key="B">LOAD DATA</label>
+    <label key="C">LOAD Nth</label>
+    <label key="D">2nd Star</label>
+    <label key="E">x ⇄ y</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-space</pac>
+    <id>space-08-1</id>
+    <file>space-08-1.xml</file>
+    <title>08 Precession and Galactic Coordinates (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Space Science, PDF 44-48, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">IE; f: NO ROUND?</label>
+    <label key="B">FE; f: PRECESS?</label>
+    <label key="C">δ0↑α0→δ,α; f: IE ⇄ FE</label>
+    <label key="D">δ↑α→b,l; f: IE→y, FE→x</label>
+    <label key="E">b↑l→δ,α</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-space</pac>
+    <id>space-08-2</id>
+    <file>space-08-2.xml</file>
+    <title>08 Precession and Galactic Coordinates (side 2/2)</title>
+    <steps>92</steps>
+    <provenance>UL Solutions: Space Science, PDF 44-48, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">IE; f: NO ROUND?</label>
+    <label key="B">FE; f: PRECESS?</label>
+    <label key="C">δ0↑α0→δ,α; f: IE ⇄ FE</label>
+    <label key="D">δ↑α→b,l; f: IE→y, FE→x</label>
+    <label key="E">b↑l→δ,α</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-space</pac>
+    <id>space-09-1</id>
+    <file>space-09-1.xml</file>
+    <title>09 Kepler's Equation (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Space Science, PDF 49-55, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Initialize</label>
+    <label key="B">Δt sec t hms</label>
+    <label key="C">Succ. Δt's</label>
+    <label key="D">v</label>
+    <label key="E">β</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-space</pac>
+    <id>space-09-2</id>
+    <file>space-09-2.xml</file>
+    <title>09 Kepler's Equation (side 2/2)</title>
+    <steps>45</steps>
+    <provenance>UL Solutions: Space Science, PDF 49-55, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Initialize</label>
+    <label key="B">Δt sec t hms</label>
+    <label key="C">Succ. Δt's</label>
+    <label key="D">v</label>
+    <label key="E">β</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-space</pac>
+    <id>space-10-1</id>
+    <file>space-10-1.xml</file>
+    <title>10 Orbit Determination by the Method of Gauss (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Space Science, PDF 56-60, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">μ↑k</label>
+    <label key="B">t1↑z1↑ γ1↑κ1</label>
+    <label key="C">t2↑z2↑ γ2↑κ2</label>
+    <label key="E">Compute</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-space</pac>
+    <id>space-10-2</id>
+    <file>space-10-2.xml</file>
+    <title>10 Orbit Determination by the Method of Gauss (side 2/2)</title>
+    <steps>105</steps>
+    <provenance>UL Solutions: Space Science, PDF 56-60, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">μ↑k</label>
+    <label key="B">t1↑z1↑ γ1↑κ1</label>
+    <label key="C">t2↑z2↑ γ2↑κ2</label>
+    <label key="E">Compute</label>
+  </card>
+</library>

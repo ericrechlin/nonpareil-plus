@@ -1,0 +1,201 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-taxes1979" name="Users' Library Solutions: 1979 Taxes" />
+  <card kind="hp67-xml">
+    <pac>ul-taxes1979</pac>
+    <id>taxes1979-01-1</id>
+    <file>taxes1979-01-1.xml</file>
+    <title>01 Alternate Minimum Tax - Joint Returns (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: 1979 Taxes, PDF 5-10, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Taxable Income</label>
+    <label key="B">Itemized Deduct.</label>
+    <label key="C">Cap. Gains Deduct.</label>
+    <label key="D">Tax Pref. Items</label>
+    <label key="E">Top Bracket %</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1979</pac>
+    <id>taxes1979-01-2</id>
+    <file>taxes1979-01-2.xml</file>
+    <title>01 Alternate Minimum Tax - Joint Returns (side 2/2)</title>
+    <steps>69</steps>
+    <provenance>UL Solutions: 1979 Taxes, PDF 5-10, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Taxable Income</label>
+    <label key="B">Itemized Deduct.</label>
+    <label key="C">Cap. Gains Deduct.</label>
+    <label key="D">Tax Pref. Items</label>
+    <label key="E">Top Bracket %</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1979</pac>
+    <id>taxes1979-01b-1</id>
+    <file>taxes1979-01b-1.xml</file>
+    <title>01b Alternate Minimum Tax - Joint Returns (addendum) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: 1979 Taxes, PDF 57-57, program 01b; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Taxable Income</label>
+    <label key="B">Itemized Deduct.</label>
+    <label key="C">Cap. Gains Deduct.</label>
+    <label key="D">Tax Pref. Items</label>
+    <label key="E">Top Bracket %</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1979</pac>
+    <id>taxes1979-01b-2</id>
+    <file>taxes1979-01b-2.xml</file>
+    <title>01b Alternate Minimum Tax - Joint Returns (addendum) (side 2/2)</title>
+    <steps>76</steps>
+    <provenance>UL Solutions: 1979 Taxes, PDF 57-57, program 01b; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Taxable Income</label>
+    <label key="B">Itemized Deduct.</label>
+    <label key="C">Cap. Gains Deduct.</label>
+    <label key="D">Tax Pref. Items</label>
+    <label key="E">Top Bracket %</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1979</pac>
+    <id>taxes1979-02-1</id>
+    <file>taxes1979-02-1.xml</file>
+    <title>02 Maximum Tax - Joint Returns (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: 1979 Taxes, PDF 11-16, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Pers. Serv. Net Income</label>
+    <label key="B">Adj. Gross Income</label>
+    <label key="C">Number of Exemptions</label>
+    <label key="D">Tax Table Income</label>
+    <label key="E">Tax Pref. Items</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1979</pac>
+    <id>taxes1979-02-2</id>
+    <file>taxes1979-02-2.xml</file>
+    <title>02 Maximum Tax - Joint Returns (side 2/2)</title>
+    <steps>75</steps>
+    <provenance>UL Solutions: 1979 Taxes, PDF 11-16, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Pers. Serv. Net Income</label>
+    <label key="B">Adj. Gross Income</label>
+    <label key="C">Number of Exemptions</label>
+    <label key="D">Tax Table Income</label>
+    <label key="E">Tax Pref. Items</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1979</pac>
+    <id>taxes1979-03-1</id>
+    <file>taxes1979-03-1.xml</file>
+    <title>03 Single Taxpayers Income Averaging, Tax Table A, Schedule X (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: 1979 Taxes, PDF 17-24, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">1979 TI Sched. G</label>
+    <label key="B">Number of Exemptions</label>
+    <label key="C">1979 TI Tax</label>
+    <label key="E">Top Bracket %</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1979</pac>
+    <id>taxes1979-03-2</id>
+    <file>taxes1979-03-2.xml</file>
+    <title>03 Single Taxpayers Income Averaging, Tax Table A, Schedule X (side 2/2)</title>
+    <steps>109</steps>
+    <provenance>UL Solutions: 1979 Taxes, PDF 17-24, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">1979 TI Sched. G</label>
+    <label key="B">Number of Exemptions</label>
+    <label key="C">1979 TI Tax</label>
+    <label key="E">Top Bracket %</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1979</pac>
+    <id>taxes1979-04-1</id>
+    <file>taxes1979-04-1.xml</file>
+    <title>04 Married Individuals Income Averaging, Tax Tables B and C, Schedule Y (sid...</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: 1979 Taxes, PDF 25-32, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Joint TI Sched. G</label>
+    <label key="B">Sep. TI Sched. G</label>
+    <label key="C">Joint TTI Tax</label>
+    <label key="D">Sep. TTI Tax</label>
+    <label key="E">Top Bracket %</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1979</pac>
+    <id>taxes1979-04-2</id>
+    <file>taxes1979-04-2.xml</file>
+    <title>04 Married Individuals Income Averaging, Tax Tables B and C, Schedule Y (sid...</title>
+    <steps>108</steps>
+    <provenance>UL Solutions: 1979 Taxes, PDF 25-32, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Joint TI Sched. G</label>
+    <label key="B">Sep. TI Sched. G</label>
+    <label key="C">Joint TTI Tax</label>
+    <label key="D">Sep. TTI Tax</label>
+    <label key="E">Top Bracket %</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1979</pac>
+    <id>taxes1979-05-1</id>
+    <file>taxes1979-05-1.xml</file>
+    <title>05 Head of Household Income Averaging, Tax Table D, Schedule Z (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: 1979 Taxes, PDF 33-39, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">1979 TI Sched. G</label>
+    <label key="B">Number of Exemptions</label>
+    <label key="C">1979 TI Tax</label>
+    <label key="E">Top Bracket %</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1979</pac>
+    <id>taxes1979-05-2</id>
+    <file>taxes1979-05-2.xml</file>
+    <title>05 Head of Household Income Averaging, Tax Table D, Schedule Z (side 2/2)</title>
+    <steps>100</steps>
+    <provenance>UL Solutions: 1979 Taxes, PDF 33-39, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">1979 TI Sched. G</label>
+    <label key="B">Number of Exemptions</label>
+    <label key="C">1979 TI Tax</label>
+    <label key="E">Top Bracket %</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1979</pac>
+    <id>taxes1979-06-1</id>
+    <file>taxes1979-06-1.xml</file>
+    <title>06 New Jobs Credit</title>
+    <steps>32</steps>
+    <provenance>UL Solutions: 1979 Taxes, PDF 40-43, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">1st Year Wages</label>
+    <label key="B">1979 FUTA Wages</label>
+    <label key="C">2nd Year Wages</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1979</pac>
+    <id>taxes1979-07-1</id>
+    <file>taxes1979-07-1.xml</file>
+    <title>07 Estates and Trusts Tax Rate Schedule, State Death Taxes Credit, Estate an...</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: 1979 Taxes, PDF 44-50, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">1979 TI Tax</label>
+    <label key="B">ATE Credit</label>
+    <label key="C">TTA Tent. Tax</label>
+    <label key="E">Top Bracket %</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1979</pac>
+    <id>taxes1979-07-2</id>
+    <file>taxes1979-07-2.xml</file>
+    <title>07 Estates and Trusts Tax Rate Schedule, State Death Taxes Credit, Estate an...</title>
+    <steps>101</steps>
+    <provenance>UL Solutions: 1979 Taxes, PDF 44-50, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">1979 TI Tax</label>
+    <label key="B">ATE Credit</label>
+    <label key="C">TTA Tent. Tax</label>
+    <label key="E">Top Bracket %</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-taxes1979</pac>
+    <id>taxes1979-08-1</id>
+    <file>taxes1979-08-1.xml</file>
+    <title>08 Corporate Tax Rate Schedule</title>
+    <steps>47</steps>
+    <provenance>UL Solutions: 1979 Taxes, PDF 51-54, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Taxable Income</label>
+    <label key="B">Top Bracket %</label>
+  </card>
+</library>

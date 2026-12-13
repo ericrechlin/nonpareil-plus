@@ -1,0 +1,173 @@
+{
+ "books": {
+  "reliability": {
+   "pac": "ul-reliability",
+   "title": "Users' Library Solutions: Reliability/QA",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-reliability.pdf",
+   "manual_sha256": "532b6cbbcd1b68219c1418d845d8630991579884a4243fc7e7c992da2f9ddec4",
+   "programs": {
+    "01": {
+     "listing_sha256": "ae05b2ba71fad08271c0d7ec824e024d27866b2f84aa5e66885b21d32f87582c",
+     "steps": 73,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "reliability-01-1.xml": "d33b56e1a41f98265e47036b5fd59ac87398844f0db7eeda1052ef2a0e71303f"
+     },
+     "labels": "the card drawn on PDF page 7 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "5dc0793045e715d34493d82537f0a27f8fa2e7f375f7edcb39a7558f84cc6190",
+     "steps": 90,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "reliability-02-1.xml": "ee8ba128c39aa45a1fcb0f13a18a24043a1b7b3babd421650c1163811fdb885c"
+     },
+     "labels": "the card drawn on PDF page 11 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "57b74c9548891063559f8cbf4ca27f899e11a1194cd127103d91d917b436ae6a",
+     "steps": 89,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "reliability-03-1.xml": "d2997f8d846590bebbc0032b2546251476df055c9bca4550a63b7656f361eb77"
+     },
+     "labels": "the card drawn on PDF page 15 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "9048a49c052461d6da63a7a83b37cc0fd0a65c9f18c99896ff727c8f11473602",
+     "steps": 88,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "reliability-04-1.xml": "238235bb4fc5c50b7285bf1475348115b8ed4d77df6061d1ce1c2d5909e6bb6a"
+     },
+     "labels": "the card drawn on PDF page 19 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "abdc8735c0b5168607cb57e1bf9e8589c8ce7b3bae3706a408f2b2015b6d5c52",
+     "steps": 62,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 8,
+      "flags_on": []
+     },
+     "cards": {
+      "reliability-05-1.xml": "116108fb32108e3163bf3d8661f1375cc6baa67dbc093b1d3df4d52065b12705"
+     },
+     "labels": "the card drawn on PDF page 23 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "b07cc540ced94efd1567476aeae3cfd8668de4cfb351a57408009d46709276f1",
+     "steps": 66,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 3,
+      "flags_on": []
+     },
+     "cards": {
+      "reliability-06-1.xml": "c2dc65c037191635b350647c4fb526ab3a5fb94d9dba71ab69e85c35cb064144"
+     },
+     "labels": "the card drawn on PDF page 27 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "23a1ab1a22b6e83481a2a9fbb01eaf2cb4631b4a2fa289bc3f24c329b4c58a0c",
+     "steps": 52,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "reliability-07-1.xml": "d8114a3e4b8454d4e4784fa7c3937ca2c0e5ce2caa0a290b99d63771cf5c85d0"
+     },
+     "labels": "the card drawn on PDF page 32 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "d2ff84b7dd0607d4db32e11fc4320aa4c2f08588be476c59fcc10bc26055e274",
+     "steps": 38,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "reliability-08-1.xml": "f790d294be3d934943ec196d7739e396ba7546d921569bd4a68470637aadd861"
+     },
+     "labels": "the card drawn on PDF page 40 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "4bb452e1e9f2892e43380287e804aa5af5be06d71e7506eb6407caf05fdc9762",
+     "steps": 45,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "reliability-09-1.xml": "dbe92abb3cbd1a066ba9c3c417f3f3dc93beda7bf8daaeaef1e4807ba469d147"
+     },
+     "labels": "the card drawn on PDF page 45 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "80dbf308259ac00ac11513b23bf032dae035e29b38937e32797d8f587379f802",
+     "steps": 37,
+     "sides": 1,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 6,
+      "flags_on": []
+     },
+     "cards": {
+      "reliability-10-1.xml": "5f7b40a68508f9baf078db2865cd14a562409d5f966c1ad53bb9021b0ed8e207"
+     },
+     "labels": "the card drawn on PDF page 50 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

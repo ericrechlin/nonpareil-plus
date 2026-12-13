@@ -1,0 +1,80 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Options
+# (pacs/manuals-ul-6797/hp6797-ul-options.pdf; SHA-256 and pages in README.md).
+# Each User Instructions page draws the card its program is labelled on: the title, the gold (f) row
+# above and the white row of A-E labels. Transcribed from those drawings (tools/ul_cards.py sheet);
+# format and conventions: pacs/programs-ul-6797/README.md, "The label card".
+# [NN] is the program's number in the book's table; "page" is the PDF page of the drawing.
+
+[01]
+page: 7
+title: ---FAIR OPTION VALUE---
+f: → VALUE|→ HEDGE|→ 1/16ths|H↑L→V^{2}|PUT?
+n: STRIKE|STOCK|# DAYS|VARIANCE|INT. RATE
+
+[02]
+page: 12
+# the title is handwritten: BLACK-SCHOLES, then "1 = OPTION #, 2 = i, 3 = t, 4 = STRIKE $, 5 = STOCK $, 6 = VOLITILITY" (spelt so)
+title: BLACK-SCHOLES
+f: ||||
+n: ||func|f'(B)|VOL
+
+[03]
+page: 18
+title: Routines For Option Writers
+f: → AN%|→"H","M",L|→"MYOI",C/F|→ # to Write|→Hedge R
+n: Str↑Cost|i|Time↑ Div|Vol'ty|→ Value
+
+[04]
+page: 23
+# no title drawn: the book's program title
+title: Empirical CBOE Call Pricing
+f: ||||
+n: Div pd?\\Hi, Lo|Div; Ps|T;P excer||Brockers^{rate}
+
+[05]
+page: 28
+source: the User Instructions (PDF page 28: steps 1-5, keys and outputs) and the listing; the drawing is an empty card
+# the drawing is an empty card (no title, no labels): the book's program title
+title: Warrant & Option Hedging
+f: ||||
+n: Days↑Div.|Rate, Prices\\Return, B.E.|i + 1\\B.E.|Exp. Price\\Return|
+
+[06]
+page: 33
+source: the User Instructions (PDF page 33: steps 1-11) and the listing; the drawing prints only the title
+title: Call Option Bull Spreads
+f: ||||
+n: Short\\#, Price, Ex.|Long\\#, Price, Ex.|Stock\\Price|Downside\\B.E., %|Upside\\B.E., %
+
+[07]
+page: 38
+source: the User Instructions (PDF page 38: steps 1-11) and the listing; the drawing prints only the title
+# B is not used by the instructions (a subroutine of the program).
+title: Butterfly Options
+f: ||||
+n: Enter\\Prices||B.E.\\High|Max Loss\\B.E. Low|New\\Case
+
+[08]
+page: 42
+# "Initialize" is drawn above "Reset" in E, both the same size
+title: Stock Price 30-Week Moving Average with Data Storage
+f: ||||Initialize
+n: Integers|Quarters|Eighths|Display|Reset
+
+[09]
+page: 47
+title: EXPONENTIAL SMOOTHING
+f: α|DEL|→ C_{t+i}|T_{t+i-1}|→ i
+n: n,S_{t+i-1}|x, → D|→ S_{t+i}(x)|→ T_{t+i}|→ e_{t+i}
+
+[10]
+page: 52
+title: Multiple Linear Regression
+f: Σ-||||P?
+n: Start|Σ +|→a;b;c|→r^{2}|x↑y→\hat{z}
+
+[11]
+page: 57
+title: CURVE FITTING, FUNCTION SELECTION
+f: ||||
+n: y_{i}↑x_{i}|SELECT|||x→\hat{y}

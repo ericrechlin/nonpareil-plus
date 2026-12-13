@@ -1,0 +1,120 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Thermal and Fluids
+# (pacs/manuals-ul-6797/hp6797-ul-thermal.pdf; SHA-256 and pages in README.md).
+# Each User Instructions page draws the card its program is labelled on: the title, the gold (f) row
+# above and the white row of A-E labels. Transcribed from those drawings (tools/ul_cards.py sheet);
+# format and conventions: pacs/programs-ul-6797/README.md, "The label card".
+# [NN] is the program's number in the book's table; "page" is the PDF page of the drawing.
+
+[01]
+page: 10
+# the book draws a second card (PDF page 13, handwritten "PSYCHROMETRIC PROPERTIES / DATA CARD ENGLISH (or SI) UNITS", no labels)
+title: PSYCHROMETRIC PROPERTIES
+f: ||||
+n: P_{total}|t_{db}↑t_{wb}|t_{db}↑φ|t_{db}↑P_{v}|t→P_{sat}
+
+[02]
+page: 17
+# handwritten; the detector also lists PDF page 19: a program listing, not a drawing
+title: PSYCHROMETRIC CALCULATIONS FOR WATER IN AIR
+f: INITIALIZE|ENG/MET|BAROMETER||
+n: CALC|VAP PRES|ABS. HUM.|REL HUM|DEW PNT
+
+[03]
+page: 23
+title: EQUATIONS OF STATE
+f: Rd-Kw?|T_{c}|P_{c}||
+n: ◇ P|◇ V|◇ n|◇ R|◇ T
+# LOOK: the mark before P, V, n, R and T is a small diamond with arrows (entered as ◇)
+
+[04]
+page: 29
+# The book prints HP's own card here, pasted in white on black: Mechanical Engineering Pac ME1-21A, whose white
+# squares on the page decode to 223 = 40 x 5 + 23. Its double-headed sign is set ⇔, as on ME1-21A.
+pac: 5
+card: 23
+title: ISENTROPIC FLOW
+f: ||||
+n: ⇔M|⇔T/T_{0}|⇔P/P_{0}|⇔ρ/ρ_{0}|⇔A/A^{*}_{sub}
+# LOOK: in E the star of A* and the "sub" are very small
+
+[05]
+page: 35
+# handwritten; "CARD ONE" is written above the outline and "DATA CARD REQD." (underlined) under the title.
+# The same page draws "CARD TWO" at its bottom: "SATURATED STEAM PROPERTIES DATA CARD", no labels
+title: SATURATED STEAM PROPERTIES
+f: °F→P||||
+n: P|→°F|→H_{L}|→H_{v}|→SL;SV
+
+[06]
+page: 42
+# The book prints HP's own card here, pasted in white on black: Mechanical Engineering Pac ME1-22A, whose white
+# squares on the page decode to 224 = 40 x 5 + 24. The detector also lists PDF page 44, a program listing.
+pac: 5
+card: 24
+title: CONDUIT FLOW
+f: ||||
+n: L|D|K_{T}|⇔v|⇔ΔP
+
+[07a]
+page: 51
+printed: 50
+source: the two printed cards pasted into PDF page 50, HP's own Mechanical Engineering Pac cards ME1-23A1 and ME1-23A2 (the drawing on PDF page 51 is one empty card for 07a-07c)
+# Card 1 is ME1-23A1: its white squares on page 50 decode to 225 = 40 x 5 + 25.
+# The italic E (effectiveness) is set as an upright E; the card's lettering has no italic.
+pac: 5
+card: 25
+title: PARALLEL & COUNTER-FLOW\\HEAT EXCHANGERS
+f: ||||
+n: E→AU|AU→q|q→T_{co}|T_{co}→T_{ho}|T_{ho}→E
+
+[07b]
+page: 51
+printed: 50
+source: the second printed card pasted into PDF page 50, ME1-23A2 (no key labels: side 1's legend at the top, side 2's turned along the bottom edge)
+# Card 2 is ME1-23A2: its white squares on page 50 decode to 226 = 40 x 5 + 26.
+pac: 5
+card: 26
+title: ←PARALLEL-COUNTER-FLOW\\(EVEN # TUBE PASSES)
+f: ||||
+n: ||||
+turned: ←CROSS-FLOW (BOTH FLUIDS UNMIXED)
+
+[07c]
+page: 51
+printed: 50
+source: the second printed card pasted into PDF page 50, ME1-23A2, turned: side 2's legend reading upright
+pac: 5
+card: 26
+title: ←PARALLEL-COUNTER-FLOW\\(EVEN # TUBE PASSES)
+f: ||||
+n: ||||
+turned: ←CROSS-FLOW (BOTH FLUIDS UNMIXED)
+rotate: 180
+
+[08]
+page: 58
+# no title drawn: the book's program title
+title: Energy Equation for Steady Flow
+f: START|P_{1}/W|Z_{1}|V_{1}^{2}/2g|H_{p}
+n: P_{2}/ W|Z_{2}|V_{2}^{2}/2g|H_{T}|H_{L}
+
+[09]
+page: 62
+# no title drawn: the book's program title
+title: Flow with a Free Surface
+f: S|N|D|K|Q
+n: s|n|r|a|Q
+
+[10]
+page: 67
+title: PIPE SLIDE-RULE
+f: ||||→ V
+n: n|◇ Q|◇ S|◇ D|◇ D/d
+# LOOK: the mark before Q, S, D and D/d is a small diamond with arrows (entered as ◇)
+
+[11]
+page: 72
+# no title drawn: the book's program title
+title: Force at Bends and Fittings
+f: ||||
+n: Q ↑ W|V_{1x}↑V_{2x}→F_{x}|V_{1y}↑V_{2y}→F_{y}|→F|→R

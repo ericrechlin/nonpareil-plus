@@ -1,0 +1,225 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-options" name="Users' Library Solutions: Options/Technical Stock Analysis" />
+  <card kind="hp67-xml">
+    <pac>ul-options</pac>
+    <id>options-01-1</id>
+    <file>options-01-1.xml</file>
+    <title>01 Put &amp; Call Option Fair Values (Black-Scholes) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Options/Technical Stock Analysis, PDF 5-9, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">STRIKE; f: → VALUE</label>
+    <label key="B">STOCK; f: → HEDGE</label>
+    <label key="C"># DAYS; f: → 1/16ths</label>
+    <label key="D">VARIANCE; f: H↑L→V2</label>
+    <label key="E">INT. RATE; f: PUT?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-options</pac>
+    <id>options-01-2</id>
+    <file>options-01-2.xml</file>
+    <title>01 Put &amp; Call Option Fair Values (Black-Scholes) (side 2/2)</title>
+    <steps>73</steps>
+    <provenance>UL Solutions: Options/Technical Stock Analysis, PDF 5-9, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">STRIKE; f: → VALUE</label>
+    <label key="B">STOCK; f: → HEDGE</label>
+    <label key="C"># DAYS; f: → 1/16ths</label>
+    <label key="D">VARIANCE; f: H↑L→V2</label>
+    <label key="E">INT. RATE; f: PUT?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-options</pac>
+    <id>options-02-1</id>
+    <file>options-02-1.xml</file>
+    <title>02 Call Option Evaluation (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Options/Technical Stock Analysis, PDF 10-14, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="C">func</label>
+    <label key="D">f'(B)</label>
+    <label key="E">VOL</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-options</pac>
+    <id>options-02-2</id>
+    <file>options-02-2.xml</file>
+    <title>02 Call Option Evaluation (side 2/2)</title>
+    <steps>94</steps>
+    <provenance>UL Solutions: Options/Technical Stock Analysis, PDF 10-14, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="C">func</label>
+    <label key="D">f'(B)</label>
+    <label key="E">VOL</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-options</pac>
+    <id>options-03-1</id>
+    <file>options-03-1.xml</file>
+    <title>03 Routines for Option Writers (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Options/Technical Stock Analysis, PDF 15-20, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Str↑Cost; f: → AN%</label>
+    <label key="B">i; f: →"H","M",L</label>
+    <label key="C">Time↑ Div; f: →"MYOI",C/F</label>
+    <label key="D">Vol'ty; f: → # to Write</label>
+    <label key="E">→ Value; f: →Hedge R</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-options</pac>
+    <id>options-03-2</id>
+    <file>options-03-2.xml</file>
+    <title>03 Routines for Option Writers (side 2/2)</title>
+    <steps>102</steps>
+    <provenance>UL Solutions: Options/Technical Stock Analysis, PDF 15-20, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Str↑Cost; f: → AN%</label>
+    <label key="B">i; f: →"H","M",L</label>
+    <label key="C">Time↑ Div; f: →"MYOI",C/F</label>
+    <label key="D">Vol'ty; f: → # to Write</label>
+    <label key="E">→ Value; f: →Hedge R</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-options</pac>
+    <id>options-04-1</id>
+    <file>options-04-1.xml</file>
+    <title>04 Empirical CBOE Call Pricing (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Options/Technical Stock Analysis, PDF 21-25, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Div pd? Hi, Lo</label>
+    <label key="B">Div; Ps</label>
+    <label key="C">T;P excer</label>
+    <label key="E">Brockersrate</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-options</pac>
+    <id>options-04-2</id>
+    <file>options-04-2.xml</file>
+    <title>04 Empirical CBOE Call Pricing (side 2/2)</title>
+    <steps>4</steps>
+    <provenance>UL Solutions: Options/Technical Stock Analysis, PDF 21-25, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Div pd? Hi, Lo</label>
+    <label key="B">Div; Ps</label>
+    <label key="C">T;P excer</label>
+    <label key="E">Brockersrate</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-options</pac>
+    <id>options-05-1</id>
+    <file>options-05-1.xml</file>
+    <title>05 Warrant &amp; Option Hedging (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Options/Technical Stock Analysis, PDF 26-30, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Days↑Div.</label>
+    <label key="B">Rate, Prices Return, B.E.</label>
+    <label key="C">i + 1 B.E.</label>
+    <label key="D">Exp. Price Return</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-options</pac>
+    <id>options-05-2</id>
+    <file>options-05-2.xml</file>
+    <title>05 Warrant &amp; Option Hedging (side 2/2)</title>
+    <steps>39</steps>
+    <provenance>UL Solutions: Options/Technical Stock Analysis, PDF 26-30, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Days↑Div.</label>
+    <label key="B">Rate, Prices Return, B.E.</label>
+    <label key="C">i + 1 B.E.</label>
+    <label key="D">Exp. Price Return</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-options</pac>
+    <id>options-06-1</id>
+    <file>options-06-1.xml</file>
+    <title>06 Bull Spread Option Strategy</title>
+    <steps>69</steps>
+    <provenance>UL Solutions: Options/Technical Stock Analysis, PDF 31-35, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Short #, Price, Ex.</label>
+    <label key="B">Long #, Price, Ex.</label>
+    <label key="C">Stock Price</label>
+    <label key="D">Downside B.E., %</label>
+    <label key="E">Upside B.E., %</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-options</pac>
+    <id>options-07-1</id>
+    <file>options-07-1.xml</file>
+    <title>07 Butterfly Options</title>
+    <steps>98</steps>
+    <provenance>UL Solutions: Options/Technical Stock Analysis, PDF 36-39, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Enter Prices</label>
+    <label key="C">B.E. High</label>
+    <label key="D">Max Loss B.E. Low</label>
+    <label key="E">New Case</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-options</pac>
+    <id>options-08-1</id>
+    <file>options-08-1.xml</file>
+    <title>08 Stock Price 30-Week Moving Average with Data Storage</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Options/Technical Stock Analysis, PDF 40-44, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Integers</label>
+    <label key="B">Quarters</label>
+    <label key="C">Eighths</label>
+    <label key="D">Display</label>
+    <label key="E">Reset; f: Initialize</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-options</pac>
+    <id>options-09-1</id>
+    <file>options-09-1.xml</file>
+    <title>09 Exponential Smoothing</title>
+    <steps>85</steps>
+    <provenance>UL Solutions: Options/Technical Stock Analysis, PDF 45-48, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">n,St+i-1; f: α</label>
+    <label key="B">x, → D; f: DEL</label>
+    <label key="C">→ St+i(x); f: → Ct+i</label>
+    <label key="D">→ Tt+i; f: Tt+i-1</label>
+    <label key="E">→ et+i; f: → i</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-options</pac>
+    <id>options-10-1</id>
+    <file>options-10-1.xml</file>
+    <title>10 Multiple Linear Regression (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Options/Technical Stock Analysis, PDF 49-54, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Start; f: Σ-</label>
+    <label key="B">Σ +</label>
+    <label key="C">→a;b;c</label>
+    <label key="D">→r2</label>
+    <label key="E">x↑y→z; f: P?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-options</pac>
+    <id>options-10-2</id>
+    <file>options-10-2.xml</file>
+    <title>10 Multiple Linear Regression (side 2/2)</title>
+    <steps>101</steps>
+    <provenance>UL Solutions: Options/Technical Stock Analysis, PDF 49-54, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Start; f: Σ-</label>
+    <label key="B">Σ +</label>
+    <label key="C">→a;b;c</label>
+    <label key="D">→r2</label>
+    <label key="E">x↑y→z; f: P?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-options</pac>
+    <id>options-11-1</id>
+    <file>options-11-1.xml</file>
+    <title>11 Curve Fitting, Selecting Best Function (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Options/Technical Stock Analysis, PDF 55-59, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">yi↑xi</label>
+    <label key="B">SELECT</label>
+    <label key="E">x→y</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-options</pac>
+    <id>options-11-2</id>
+    <file>options-11-2.xml</file>
+    <title>11 Curve Fitting, Selecting Best Function (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Options/Technical Stock Analysis, PDF 55-59, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">yi↑xi</label>
+    <label key="B">SELECT</label>
+    <label key="E">x→y</label>
+  </card>
+</library>

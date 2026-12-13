@@ -1,0 +1,97 @@
+# Hand-label cards of the HP-67/97 Users' Library Solutions: Anesthesia
+# (pacs/manuals-ul-6797/hp6797-ul-anesthesia.pdf; SHA-256 and pages in README.md). Transcribed from the card
+# drawn on each program's User Instructions page; format: pacs/programs-ul-6797/README.md, "The label card".
+# The upper line of lower-case labels (a: ..., b: ...) is the f row; programs 01-02 are hand-lettered.
+
+[01]
+page: 7
+title: ANESTHESIA PARAMETERS
+f: a: English|b: gH/ml||d: Hct↑ EBV|e: F_{D}↑ F_{v}↑ P_{v}
+n: H↑ W↑ A|Time→ T→ ^{R}/s|MAP|Hct↑→ABL|F_{D}↑ F_{v}↑→%
+# LOOK: the second label may read T→ R/S (the R is a small raised letter over "/s"); a stray mark sits
+# between the second F_{v} and the arrow of the last label; "gH/ml" may be "gH/ml" with another first letter.
+
+[02]
+page: 12
+title: ANESTHESIA PARAMETERS II
+f: a: °F|b: n↑Δt|c: F_{D}↑ F_{v}↑ ΔF_{v}||
+n: °C|n→ P_{v}|F_{D}↑ F_{v}→ %c|F_{v} → C_{v}/F_{o}|
+# LOOK: hand lettering: the subscript of F_{D} and the "%c" are the least clear.
+
+[03]
+page: 17
+title: PULM, MEDICINE:  VENTILATOR SETUP & DEADSPACE ADJUSTMENT
+f: \stack{0,  ACTIV.}{1, MET-ACID}|ALT.|WT.|TV_{vent}|ABNORM.
+n: 0:MALE1:FEMALE|TEMP.|RES. RATE|MECH. D.S.|NORM.
+
+[04]
+page: 22
+title: COPPER KETTLE ANESTHETIC REGULATION CARD 1/1
+f: M.W. ↑ SP.Gr.|PA|PV|A% → FV, FR|P_{Vcorr} Δ%
+n: A ↑ B ↑ C|ALT|T(°C)|F_{T}|→USE RATE
+
+[05]
+page: 27
+title: ANTOINE   VALUES
+f: \stack{INT.}{T(°C)↑P_{V}}||||
+n: Σ+|T(°C)↑P_{V}\\Σ-|LAST\\Σ-|A,B,C|T(°C)↑P_{V}(st.)
+# LOOK: three lines are drawn over the first key (INT., T(°C)↑P_{V}, Σ+).
+
+[06]
+page: 33
+title: VAPOR PRESSURE OF WATER
+f: |ENTER P_{A}|||
+n: T → P_{V}|ALT → P_{A}|P_{V}CORR.%||
+# LOOK: the title is typed "VAPOR PRESS ORE OF WATER" (a gap inside PRESSURE).
+
+[07]
+page: 37
+title: VAPOR PRESSURE OF HALOTHANE
+f: |ENTER P_{A}|||
+n: T → P_{V}|ALT → P_{A}|P_{V} corr.%||
+
+[08]
+page: 41
+title: VAPOR PRESSURE OF DIETHYL ETHER
+f: |ENTER P_{A}|||
+n: T → P_{V}|ALT → P_{A}|P_{V} corr.%||
+
+[09]
+page: 45
+title: VAPOR PRESSURE OF METHOXYFLURANE
+f: |ENTER P_{A}|||
+n: T → P_{V}|ALT → P_{A}|P_{V} corr.%||
+
+[10]
+page: 49
+title: VAPOR PRESSURE OF ENFLURANE
+f: |ENTER P_{A}|||
+n: T → P_{V}|ALT → P_{A}|P_{Vcorr}. %||
+
+[11]
+page: 53
+title: VAPOR PRESSURE OF FLUROXENE
+f: |Enter P_{A}|||
+n: T → P_{V}|ALT → P_{A}|P_{V} corr.%||
+
+[12]
+page: 57
+title: VAPOR PRESSURE OF CYCLOPROPANE
+f: |ENTER P_{A}|||
+n: T → P_{V}|ALT → P_{A}|P_{Vcorr}. %||
+# LOOK: the P of PROPANE in the title is drawn raised.
+# ENTER P_{A} is drawn over ALT → P_{A} in one ink; step 3' B of the instructions keys it as f B (the
+# barometer's P_{A}), so it is the gold label, although the program as printed (51 steps) has no LBL b.
+
+[13]
+page: 61
+title: VAPOR PRESSURE OF TRICHLOROETHYLENE
+f: |Enter P_{A}|||
+n: T   P_{V}|Alt   P_{A}|P_{V} corr%||
+# The drawing prints no arrows on this card.
+
+[14]
+page: 65
+title: VAPOR PRESSURE OF ETHYL CHLORIDE
+f: |ENTER P_{A}|||
+n: T → P_{V}|ALT → P_{A}|P_{V} corr.%||

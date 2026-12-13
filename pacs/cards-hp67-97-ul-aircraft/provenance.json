@@ -1,0 +1,241 @@
+{
+ "books": {
+  "aircraft": {
+   "pac": "ul-aircraft",
+   "title": "Users' Library Solutions: Aircraft Operation",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-aircraft.pdf",
+   "manual_sha256": "5815e31e0b1a1ac2c01253ce0909c69f74f31f149a2547b0705aadd196ba7830",
+   "programs": {
+    "01": {
+     "listing_sha256": "358df7fa0131411fd499ddd96bef103e98f31e63a748f39cb25a70e659228c6d",
+     "steps": 82,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 1,
+      "flags_on": []
+     },
+     "cards": {
+      "aircraft-01-1.xml": "ae16f3e6ea7331337f22c121fa65ac6d6ecbf5c3b681348c8974a11c6f4671e8"
+     },
+     "labels": "the card drawn on PDF page 10 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "1126fd195ccf4c7180105157275fcf244e3f2105b20dba73f819b0a6a57ed051",
+     "steps": 43,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "aircraft-02-1.xml": "7d0603c5da32c344cb8c43cf9edfecff875ce65ca5615dfd6cc92d89f2a5ba63"
+     },
+     "labels": "the card drawn on PDF page 14 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "857250ba31056a2b6829ee6fcbb1772c3956a0e2319fa0c3afe36118f0806f1d",
+     "steps": 66,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "aircraft-03-1.xml": "3497175393cbd8879f6f1e067d4ae7c6436d0f82d518038dd3640284b268a164"
+     },
+     "labels": "the card drawn on PDF page 18 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "011da08a9c4790fa3e66d7533f252370ec971b208f77adde2db3ee9641cf269d",
+     "steps": 58,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "aircraft-04-1.xml": "f5a46b57861bbeb1f84464cf8ecd80c335363e8072e80e4435088b3b824132e3"
+     },
+     "labels": "the card drawn on PDF page 22 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "9650c911417adafebef0afba6eb1e8a91f12b0e066c8d8a10af09b14b96f33ec",
+     "steps": 62,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "aircraft-05-1.xml": "bb0e878356ae204eb824743189d856ae05e4ce74e274c52f6a0a51c93f7cbf8f"
+     },
+     "labels": "the card drawn on PDF page 26 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "92534441c571fc0e0114063f5050b4dedb71f0e12f8b0e403a8659998936d15c",
+     "steps": 50,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "aircraft-06-1.xml": "747690d7c134d8489ff8296058bd90fca5ce39be4239cfcb00fd44c903b86b1d"
+     },
+     "labels": "the card drawn on PDF page 31 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "bc5c9985778761e9b46bbce0950f6caca0897bc5dc87c061d2f9604351ae81d9",
+     "steps": 65,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "aircraft-07-1.xml": "175dbd5addfad7e6f65bcf52a7b9083bc953fe3f23b6c88a619441856f2d2a7c"
+     },
+     "labels": "the card drawn on PDF page 35 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "193b279de3053492a52aa63300d15baced6672fb34102376a45ad41aecacd1ef",
+     "steps": 35,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "aircraft-08-1.xml": "b843e0c4fcac66fa32288c7ef392cac8a3f9ec93cf4001d53241569c6a9c579d"
+     },
+     "labels": "the card drawn on PDF page 39 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "9bbf2d7caf197bf914e4d7685ef1c3931a34542fc9d542c931396f5789f46715",
+     "steps": 74,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "aircraft-09-1.xml": "1607c6678f745fe557517adce0f1f3c5edda8a56834de45df3b57cd6ced16725"
+     },
+     "labels": "the card drawn on PDF page 45 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "945edd5af4be0b8bcd6585e19d994d94b26248ef7918dfb66fd5d704fa413e10",
+     "steps": 74,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": [
+       1
+      ]
+     },
+     "cards": {
+      "aircraft-10-1.xml": "a5abde49c6ed05eaa9e47d39270fc3d4eb759a7ba78889718f361a40570676a0"
+     },
+     "labels": "the card drawn on PDF page 49 (User Instructions)"
+    },
+    "11": {
+     "listing_sha256": "e9ade1cc8e1cb434f612d71c1cb6fb4c234580d14285a0e3efa73e930f706458",
+     "steps": 149,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "aircraft-11-1.xml": "5d7f72d551f6ccf65d23795daf1e49e899b840c1f31aa89aa18d59c9d3d82fd7",
+      "aircraft-11-2.xml": "57520c221e204e107338530a2e2fe4d95a828ff9f14dac41837a0368b8c6d674"
+     },
+     "labels": "the card drawn on PDF page 54 (User Instructions)"
+    },
+    "12": {
+     "listing_sha256": "c748f64af516110b3d72201db12c9a1fe2a88e465f1b47598f253a61018b7c0f",
+     "steps": 122,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "aircraft-12-1.xml": "e035fcd68682d698149fec93567d1a60a9346d28a03c45124273f8966963188c",
+      "aircraft-12-2.xml": "a418c119ee5a86a7d9c7c8c0bd02974a480101455a01840f5638c3c680fa55ae"
+     },
+     "labels": "the card drawn on PDF page 59 (User Instructions)"
+    },
+    "13": {
+     "listing_sha256": "f5e8552c41b991e75e9bea9db5fc32be739b79376b6d75cecc00b6c854e99d04",
+     "steps": 81,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "aircraft-13-1.xml": "4dca5e4d09ca25b3051126e1c7abaac989a858b50d34b60d974687d2c0e6bed4"
+     },
+     "labels": "the card drawn on PDF page 64 (User Instructions)"
+    },
+    "14": {
+     "listing_sha256": "9c48b61b4260dccedadaf82db477562dfeaa4752b1cabf97b4a51dd305f97ca6",
+     "steps": 39,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "aircraft-14-1.xml": "e8a9621f6e9378feff8850e6b489870cc8a8761cbca2dd076d539a46a2943068"
+     },
+     "labels": "the card drawn on PDF page 68 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

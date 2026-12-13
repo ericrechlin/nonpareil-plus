@@ -1,0 +1,189 @@
+{
+ "books": {
+  "homeconstruct": {
+   "pac": "ul-homeconstruct",
+   "title": "Users' Library Solutions: Home Construction Estimating",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-homeconstruct.pdf",
+   "manual_sha256": "a8cfc263074ee903c70d27db5edb1ce3ec070fc6829831116b88cc2e97142b69",
+   "programs": {
+    "01": {
+     "listing_sha256": "024ca9fcd14eff1e7a48eb2dce0d4700b72e836d82a5446ec2a36be596479e09",
+     "steps": 57,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "homeconstruct-01-1.xml": "1ffd9ddc040ec2c999d274e862ec250058c866a21646ec4776a4001ed851a42e"
+     },
+     "labels": "the User Instructions (PDF page 7: steps 2-6, keys and outputs) and the listing (LBL a); the drawing is a blank card"
+    },
+    "02": {
+     "listing_sha256": "720012311eb97edcd035fa9e61c7ddc9528e0018c89bdcd6f9e6f5116cc5dd14",
+     "steps": 47,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "homeconstruct-02-1.xml": "c5410dc68cf8a4b7ba574ab394a48b4cf4ac9692359131505692cea8614f2db3"
+     },
+     "labels": "the card drawn on PDF page 11 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "5c6f0939778a35ecf5bd5ca891040147da670efc641d0b56cbb195ef14eb1366",
+     "steps": 95,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "homeconstruct-03-1.xml": "904efc808557809ebb3a9bd432198862e25f64e7f3365ed4846a69e9bd03836c"
+     },
+     "labels": "the card drawn on PDF page 15 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "803a1b0f5b58c05fa27a2842d9c407bcf2ad2cee5f5705bc28a1ccd92d870b22",
+     "steps": 77,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "homeconstruct-04-1.xml": "ec6c2ddea306dbe54f6939b9ddf039a1d42927fb3f646125c6d863be42c6644b"
+     },
+     "labels": "the card drawn on PDF page 21 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "28c8c69fc9ba37709a9c99b742c365846842b5e2e06bf57a1c8f561d1b6c04f5",
+     "steps": 79,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "homeconstruct-05-1.xml": "0f5f0c18c3cde89869e6b742ca3ebc964cafe9f351be60caeaa25607a522ad75"
+     },
+     "labels": "the card drawn on PDF page 25 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "7561e6dc3fdad4ad638aa9ca469db19a5b9790620050ebb7dfc13c552f07ed90",
+     "steps": 64,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "homeconstruct-06-1.xml": "f0db9cf56e6b89f119409e00deb7bcecf4bbd0231179511a1d4fecc28d4e3ca7"
+     },
+     "labels": "the card drawn on PDF page 30 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "4ecc8c27ecc05e5d820c257fffd2b2bf738091d5d6871b721c2d0560bd70bcb3",
+     "steps": 62,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "homeconstruct-07-1.xml": "ae81105a99d5fce69ad1299241e580f6da06f6b6805830c5bbc739ffe58cd6bd"
+     },
+     "labels": "the card drawn on PDF page 34 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "16db9bb0e6fea201257e3511463bada4d289f98244731f7454fa860c1da9568c",
+     "steps": 65,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "homeconstruct-08-1.xml": "5860a94df3f0687ee73c11fb1c8723f1164620cf61b9840263c135b38ab1cc94"
+     },
+     "labels": "the card drawn on PDF page 38 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "1baa0500cd3844d6619dd57f25df369790864c40df1ce766156c16986badf49c",
+     "steps": 71,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "homeconstruct-09-1.xml": "fbcdf8cbef0daac89315750954dacc78506cb0004cbace69d2acae6444fc6d97"
+     },
+     "labels": "the card drawn on PDF page 42 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "34312e9aa3e08be16e5d3d3774dc3703b8fd19106802b5c5d975ee71d16b917b",
+     "steps": 64,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "homeconstruct-10-1.xml": "bc1c33af871493d6ffbc50bdecc3398fdf49b675987ddd6df174f4ef01e9c373"
+     },
+     "labels": "the card drawn on PDF page 46 (User Instructions)"
+    },
+    "11": {
+     "listing_sha256": "34a10dc1780ed0d364c5de7d9a85e4055177ae2373e748ce360184c9ff69b75c",
+     "steps": 94,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "homeconstruct-11-1.xml": "e34a5fd6b7fb9a738b7f809271061088b7f2b769e6b7e494744f1bad6e861658"
+     },
+     "labels": "the card drawn on PDF page 50 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

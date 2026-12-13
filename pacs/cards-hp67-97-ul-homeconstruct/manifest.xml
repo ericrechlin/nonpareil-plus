@@ -1,0 +1,146 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-homeconstruct" name="Users' Library Solutions: Home Construction Estimating" />
+  <card kind="hp67-xml">
+    <pac>ul-homeconstruct</pac>
+    <id>homeconstruct-01-1</id>
+    <file>homeconstruct-01-1.xml</file>
+    <title>01 Concrete Volume</title>
+    <steps>57</steps>
+    <provenance>UL Solutions: Home Construction Estimating, PDF 5-8, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Depth; f: Reinitialize</label>
+    <label key="B">Width</label>
+    <label key="C">Length</label>
+    <label key="D">Σ cu. yds.</label>
+    <label key="E">Calculate</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homeconstruct</pac>
+    <id>homeconstruct-02-1</id>
+    <file>homeconstruct-02-1.xml</file>
+    <title>02 Linear to Board Feet Conversion and Costing</title>
+    <steps>47</steps>
+    <provenance>UL Solutions: Home Construction Estimating, PDF 9-12, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">a ↑ b →</label>
+    <label key="B">COST →</label>
+    <label key="C">LF →</label>
+    <label key="D">COMPUTE/COST</label>
+    <label key="E">COMPUTE/TOTALS</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homeconstruct</pac>
+    <id>homeconstruct-03-1</id>
+    <file>homeconstruct-03-1.xml</file>
+    <title>03 Framing Board Feet</title>
+    <steps>95</steps>
+    <provenance>UL Solutions: Home Construction Estimating, PDF 13-16, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">L1</label>
+    <label key="B">L2</label>
+    <label key="C">Width</label>
+    <label key="D">Int.</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homeconstruct</pac>
+    <id>homeconstruct-04-1</id>
+    <file>homeconstruct-04-1.xml</file>
+    <title>04 Lumber Estimate</title>
+    <steps>77</steps>
+    <provenance>UL Solutions: Home Construction Estimating, PDF 17-22, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">PCS</label>
+    <label key="B">BF; f: TOTALS  LABOR  RATE</label>
+    <label key="C">MAT</label>
+    <label key="D">LAB</label>
+    <label key="E">LINE/TOTAL</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homeconstruct</pac>
+    <id>homeconstruct-05-1</id>
+    <file>homeconstruct-05-1.xml</file>
+    <title>05 Shingle Estimate</title>
+    <steps>79</steps>
+    <provenance>UL Solutions: Home Construction Estimating, PDF 23-26, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">AREA</label>
+    <label key="B">SQU; f: TOTALS LABOR RATE</label>
+    <label key="C">MAT</label>
+    <label key="D">LABOR</label>
+    <label key="E">LINE/TOTAL</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homeconstruct</pac>
+    <id>homeconstruct-06-1</id>
+    <file>homeconstruct-06-1.xml</file>
+    <title>06 Wall &amp; Ceiling Areas Estimate</title>
+    <steps>64</steps>
+    <provenance>UL Solutions: Home Construction Estimating, PDF 27-31, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">HT.; f: TOTALS</label>
+    <label key="B">CEILING</label>
+    <label key="C">WALL</label>
+    <label key="D">OPEN</label>
+    <label key="E">TOTAL; f: INIT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homeconstruct</pac>
+    <id>homeconstruct-07-1</id>
+    <file>homeconstruct-07-1.xml</file>
+    <title>07 Wallpaper Estimate</title>
+    <steps>62</steps>
+    <provenance>UL Solutions: Home Construction Estimating, PDF 32-35, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">ROLLS; f: TOTALS</label>
+    <label key="B">MAT.; f: LABOR RATE</label>
+    <label key="C">LABOR HR.</label>
+    <label key="D">LABOR COST</label>
+    <label key="E">TOTAL</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homeconstruct</pac>
+    <id>homeconstruct-08-1</id>
+    <file>homeconstruct-08-1.xml</file>
+    <title>08 Drywall and Insulation Estimate</title>
+    <steps>65</steps>
+    <provenance>UL Solutions: Home Construction Estimating, PDF 36-39, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">AREA; f: TOTALS</label>
+    <label key="B">MAT.; f: LABOR RATES</label>
+    <label key="C">LABOR HR.</label>
+    <label key="D">INSTALL.; f: PAINT</label>
+    <label key="E">TOTAL</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homeconstruct</pac>
+    <id>homeconstruct-09-1</id>
+    <file>homeconstruct-09-1.xml</file>
+    <title>09 Sheathing and Subfloor Estimate</title>
+    <steps>71</steps>
+    <provenance>UL Solutions: Home Construction Estimating, PDF 40-43, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">AREA; f: Totals</label>
+    <label key="B">MAT; f: Labor Rate</label>
+    <label key="C">Labor/Fact.</label>
+    <label key="D">Labor/Cost</label>
+    <label key="E">Total</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homeconstruct</pac>
+    <id>homeconstruct-10-1</id>
+    <file>homeconstruct-10-1.xml</file>
+    <title>10 Painting Estimate</title>
+    <steps>64</steps>
+    <provenance>UL Solutions: Home Construction Estimating, PDF 44-47, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">GAL.; f: TOTALS</label>
+    <label key="B">MAT.; f: LABOR RATE</label>
+    <label key="C">LAB. HR.</label>
+    <label key="D">LAB COST</label>
+    <label key="E">TOTAL</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homeconstruct</pac>
+    <id>homeconstruct-11-1</id>
+    <file>homeconstruct-11-1.xml</file>
+    <title>11 Wood Floor Estimate</title>
+    <steps>94</steps>
+    <provenance>UL Solutions: Home Construction Estimating, PDF 48-51, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">AREA B.F.; f: TOTALS</label>
+    <label key="B">MAT. B.F.; f: LABOR RATE</label>
+    <label key="C">LABOR HR.; f: AREA</label>
+    <label key="D">LABOR COST; f: GAL.</label>
+    <label key="E">TOTAL; f: MAT. FINISH</label>
+  </card>
+</library>

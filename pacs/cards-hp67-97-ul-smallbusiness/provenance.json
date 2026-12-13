@@ -1,0 +1,210 @@
+{
+ "books": {
+  "smallbusiness": {
+   "pac": "ul-smallbusiness",
+   "title": "Users' Library Solutions: Small Business",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-smallbusiness.pdf",
+   "manual_sha256": "83a96ae44804ab7e6429b505f9a95bfefaab1456da1131011fe0b86d738a2eba",
+   "programs": {
+    "01": {
+     "listing_sha256": "6a3da3144eb235494a66606c33cb4c18c6038cf18e9cad2e36915723ecba7ecc",
+     "steps": 165,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 5,
+      "flags_on": []
+     },
+     "cards": {
+      "smallbusiness-01-1.xml": "df905be92804208ef3ae3101e45331940949ca1992f8abef44c466d9e33ed67e",
+      "smallbusiness-01-2.xml": "6b0f3081f42eeb0495db70cdff13b5b61bee77c51ae663ea96bc3d5d754cf060"
+     },
+     "labels": "the card drawn on PDF page 10 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "795fa1c9239cae6534a171fad80ea757905ff198bd58036586564871807513a3",
+     "steps": 108,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "smallbusiness-02-1.xml": "cde36b1ff8e870a411329cff3769e8cd74a52e2f0ce8414bda12973fc71b7633"
+     },
+     "labels": "the card drawn on PDF page 17 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "8fdf1fce16c8ed46aba31004fccd91226d8a8075efd0941cb0ae676f6994228c",
+     "steps": 93,
+     "sides": 1,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "smallbusiness-03-1.xml": "87768be91d5e3c21ce6e13a6e17dab109e05162ecf2d02c6460e843a77a7af33"
+     },
+     "labels": "the card drawn on PDF page 21 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "b2cbc961b56ca6180a6508ba5651d1511f4ee0873e9ac98f88f80ded68332964",
+     "steps": 174,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "smallbusiness-04-1.xml": "a8b7ccf8688e2fd4553c7b388d0f109f862b63515c322e26abb68af3d653dd20",
+      "smallbusiness-04-2.xml": "fca6683bdc713da7920198e34159e55c00445bd6c874bf02718fe12ed21ed1c9"
+     },
+     "labels": "the card drawn on PDF page 25 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "212f1c68ae04991c3752b7120b1ce5091ec4716162457dce8826e3de8ab3c3cf",
+     "steps": 65,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "smallbusiness-05-1.xml": "e45767bcd48d922a56b909907963934946519af72e3db482ba753cd042b38f9b"
+     },
+     "labels": "the card drawn on PDF page 30 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "f1f465b4530a8baf6cd64d7177abc505690960bbfb96c61a68df96dde7834ec2",
+     "steps": 139,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "smallbusiness-06-1.xml": "553cb41d9d9c1fc391919eb1a5d0ccc15cedbd15a81e8cc1e4617e13380afff7",
+      "smallbusiness-06-2.xml": "fcda06ed23a68190ca697613634074854a10b9fe136e5c97026dfaf87897a18d"
+     },
+     "labels": "the card drawn on PDF page 35 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "50b922a7909ba08cc0e21d88086e1287f90609bcc33cd1a707deef2e6b970453",
+     "steps": 83,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "smallbusiness-07-1.xml": "f4170bd4e627ed21ab3cc7e43fb7ecb7069e1d8173f5c2661e22deb0091ead97"
+     },
+     "labels": "the card drawn on PDF page 40 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "122eae2d98c0ec9f9b4a65205add15e5c40075cd758113b0e51899c7b5101da6",
+     "steps": 49,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "smallbusiness-08-1.xml": "04d882a0e75ea8d7a65173efd11d76304aa48d0066f5d6e91763b25a0c565c47"
+     },
+     "labels": "the card drawn on PDF page 44 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "a5f22212b65f05e4f520666efcae39549ca53600b6a933c871872f9ffa1348d1",
+     "steps": 220,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "smallbusiness-09-1.xml": "45b84ac3cdb29fc6c19d4758a3c8b4e6486e1da5e0d3f0307a4773a125b9dd1d",
+      "smallbusiness-09-2.xml": "8e7c3fda710eed76183f880d75955e74cebf46303d48f7b77d093a1d372bf3f1"
+     },
+     "labels": "the card drawn on PDF page 54 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "395987fd2bf0b186b0bca7456aed53cd140c9144820d7cf7dec62625c35437f0",
+     "steps": 162,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "smallbusiness-10-1.xml": "a31bbb18ba4baf959741d67a954a77982f495437a0fd185b764868d3a65d0a19",
+      "smallbusiness-10-2.xml": "9fd94b787da348ab037a20d141b456dae577b22704fcd0fb40ff232b0d9f4a53"
+     },
+     "labels": "the card drawn on PDF page 60 (User Instructions)"
+    },
+    "11": {
+     "listing_sha256": "c9f8aa16f2be099af8d16513d6e3ecf0dd0da80fa541d659af2d3c5025d07b6b",
+     "steps": 87,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "smallbusiness-11-1.xml": "16d33da9b3e0c45f999e81065f026b84ec4ee3084f20b0c7874fc4ff7a326b1a"
+     },
+     "labels": "the card drawn on PDF page 65 (User Instructions)"
+    },
+    "12": {
+     "listing_sha256": "d6669f50b02710d771db52bed43866099b6c3a14c881517b3802469d67db492a",
+     "steps": 81,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "smallbusiness-12-1.xml": "a93da454389645ddb84d184b059f04cca4d60a80af805e41e1f73167d900cdcd"
+     },
+     "labels": "the card drawn on PDF page 71 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

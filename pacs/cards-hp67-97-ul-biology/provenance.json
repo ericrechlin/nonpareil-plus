@@ -1,0 +1,209 @@
+{
+ "books": {
+  "biology": {
+   "pac": "ul-biology",
+   "title": "Users' Library Solutions: Biology",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-biology.pdf",
+   "manual_sha256": "51472d27799153cde8e41211d8e2affe6ba5c777ddb02ca8d82f355fc26ecaa4",
+   "programs": {
+    "01": {
+     "listing_sha256": "045b415264518444505cbdfe44d61359f59af3879fdc227cc984b4cecb45e650",
+     "steps": 167,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "biology-01-1.xml": "cd04cd676e2e478f2f174f614a6378278abc2d06460b9163c1791dc511c4de17",
+      "biology-01-2.xml": "c1ce2b755fac679ffe1a422ee782f31a65f62a34dcfb46585e6db1e050b3684a"
+     },
+     "labels": "the card drawn on PDF page 8 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "41ba521111650226146bee102074554733f346f1fb285c16860c6eec4eb74abc",
+     "steps": 71,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "biology-02-1.xml": "b746eecb9ba397b230b136afb9d6c7f55932fb2739e29b734b17ddb682bf7676"
+     },
+     "labels": "the card drawn on PDF page 13 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "f0ee11eafcaff8fa9fc7bc5305272ec902434c3852df29283741f55d74a26c3d",
+     "steps": 54,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "biology-03-1.xml": "29cb95e700b2cb68c6c84cebaace95840c23c8ba681b80747f8ff04ad4ea23e3"
+     },
+     "labels": "the card drawn on PDF page 17 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "a3d4a8509a6d8129af59deb4634712cc7de527e57de0f8e1e9e672ea1b3690bf",
+     "steps": 178,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "biology-04-1.xml": "feedc863c8dc71869072665e83a32efcffdaaac6f17519755f474893dfd0e80a",
+      "biology-04-2.xml": "21bbabf60d913004d28686bc321bb6f50216f7e49bffe61b4b9b811ce5d6a2e6"
+     },
+     "labels": "the card drawn on PDF page 23 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "688df4ef53375ab86b981e6c98a6f621bd93b21a2ee4ce193c3b095f8e3f61e1",
+     "steps": 64,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "biology-05-1.xml": "7c236d7e6ae0b185cb8d8dc153f5b6325c6feb71fa520ebc4f9cdde473468ac3"
+     },
+     "labels": "the card drawn on PDF page 28 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "3cec607e510f90f30df734d44b8151add61e9de76bb98bb4c1f0ba3395e62c83",
+     "steps": 73,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "biology-06-1.xml": "704753ed8ed82f45f1eaf28ecbb0e240b4fb2ebc0e91a79faa3b46260e1fdf5b"
+     },
+     "labels": "the card drawn on PDF page 33 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "598ff9f2f2eb8ee44a1cb5aeb3154314045297a56b3ea366da3ff063d435a54e",
+     "steps": 160,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "biology-07-1.xml": "4fbde5ff9efa75f0d61a0d484ec41364fd253f3521a34086c34891a3c98934b3",
+      "biology-07-2.xml": "4f5f9ffefdaa27b9915e4dc419ca46b39d1c44651112782f72cea209202007b2"
+     },
+     "labels": "the card drawn on PDF page 38 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "697869eca44cd4aacbcc6f4ea16a1b35e6f5211eaf4ecd0dda2d0eab1ecc0a0a",
+     "steps": 108,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "biology-08-1.xml": "99d22edfcf228730ed8b11e7644053ed59a24863cbf9bbfd431df67ec8add597"
+     },
+     "labels": "the card drawn on PDF page 43 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "4d9da0a0734a3757870b6547a27dc2ed16f038b28d812cb4e6fb6f813ee4cb33",
+     "steps": 189,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "biology-09-1.xml": "2dd11a28b7ae8ae09ed4b9e27eeaea745042894772469d58483d3cc8db8c0b7d",
+      "biology-09-2.xml": "a58b7e4b18f649e66346c4f85b23f11599c5722d70eb49a0ca1cafec48924e33"
+     },
+     "labels": "the card drawn on PDF page 48 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "0fb764a12e00322e34ecd1a1f3b262b2756995b721fbe7126db47bd631c2ad6a",
+     "steps": 85,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "biology-10-1.xml": "9748819a587d992eecfe94e241d45e995eea4d0f1c1635138171a373b03d357b"
+     },
+     "labels": "the card drawn on PDF page 53 (User Instructions)"
+    },
+    "11": {
+     "listing_sha256": "bbb5f7944bfba0f8bd60909e846688115f1edcce94b0006c866a059cc6ee0f37",
+     "steps": 79,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "biology-11-1.xml": "e212487208d07c3339855b0cc0ce8e2634b76537a041fac37821e79fbba10621"
+     },
+     "labels": "the card drawn on PDF page 57 (User Instructions)"
+    },
+    "12": {
+     "listing_sha256": "a738395a221ec9f85c1c07fa0704b3fcdf1af3938fea3664e2759a3b470f5ab3",
+     "steps": 68,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "biology-12-1.xml": "da4972f01b439e4b6c12c41619182844fade31a13cc2cce067b7b20357a73419"
+     },
+     "labels": "the card drawn on PDF page 61 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

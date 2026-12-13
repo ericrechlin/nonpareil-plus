@@ -1,0 +1,178 @@
+{
+ "books": {
+  "forestry": {
+   "pac": "ul-forestry",
+   "title": "Users' Library Solutions: Forestry",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-forestry.pdf",
+   "manual_sha256": "ce14ad8d51635eb3203bea9d2b37650c1ace3364c94e765d8e6477cd92648f72",
+   "programs": {
+    "01": {
+     "listing_sha256": "23c5cbffe439bfd6701db5b93f539fedccadf339c0aa3acd28a9773d587b9585",
+     "steps": 85,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "forestry-01-1.xml": "74cf6c2c8dabde411694bad69d9519ba79bbfcece1f9d0b8b6ec6c3caefbaed6"
+     },
+     "labels": "the card drawn on PDF page 7 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "20812b3defefc5b0888e3565872d3bfc4faa8bb4b4485d9bc651f193ac0521ae",
+     "steps": 112,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 3,
+      "flags_on": []
+     },
+     "cards": {
+      "forestry-02-1.xml": "a6f26916677ba24d2e511df0fec57aae1d29e10f14f34eae8a27a07897ee0562"
+     },
+     "labels": "the card drawn on PDF page 12 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "eddf3552f0be2ffa54ea1fd592d39649b035cff4e000604e52dbdbcbee8f0e9d",
+     "steps": 58,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "forestry-03-1.xml": "a8f2aba9735279915bed839869676af47d63841981527b55c6c4612882d54302"
+     },
+     "labels": "the card drawn on PDF page 16 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "00cea7a378ce1b077b585de7533525b4143748293bc56984e257fe4647afdcd1",
+     "steps": 63,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "forestry-04-1.xml": "39af9bf46578668747ae40d53c141c204b830a1dda4ab46030bbc305a7ec866d"
+     },
+     "labels": "the card drawn on PDF page 20 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "33a10bc69a20181caa2ef1fdb02af85658632b6e494009811f4b58e7cce5468e",
+     "steps": 70,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "forestry-05-1.xml": "b2dba2dbd64cac61156b1c11975597a6f612b5c35ec828e0ceabd0a379dd43fd"
+     },
+     "labels": "the card drawn on PDF page 25 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "91ae47bc638b4687d7af99ad7314402445cb5149e3a5bf99bec0795ea7740f1c",
+     "steps": 91,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "forestry-06-1.xml": "8b896b1c60a653a8c9f942462821fa2b373f7c92ab1644c637976da16988d3ae"
+     },
+     "labels": "the card drawn on PDF page 29 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "622f6b840335ccdc47dd3324fbf3fa96f1e5b7b27721fbb87927c112ae3073bd",
+     "steps": 95,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "forestry-07-1.xml": "e73b3af18dd8de05196aac88a3522a56844436aaa5265ed99a56be1bdbf5968b"
+     },
+     "labels": "the card drawn on PDF page 33 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "3046f5a45b21ee2965e3c6de585f35355db656a53246ba24ecf9c50e838c9436",
+     "steps": 98,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "forestry-08-1.xml": "f4da203c259e6c89f8049cc69b23edbee4545bf60584e5db2a310de61f6edbdd"
+     },
+     "labels": "the card drawn on PDF page 38 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "7ffe6729a7fb785fdf0adc958e30a90928b37d600637ff927f4e518b625296cc",
+     "steps": 119,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "forestry-09-1.xml": "278164a85d15a4cc66112c1da17f7199a0e50c3d581f7d2a83201007fcadbc87",
+      "forestry-09-2.xml": "b6637ed195821bf44a69a4e97175fc48c5803d7f928704cad0dde6930b28bd2d"
+     },
+     "labels": "the card drawn on PDF page 43 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "5a4ade7e4fa74f7a12d03e16c95078a13abbfcb3298c096c0af7aae040fd195e",
+     "steps": 221,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": [
+       0,
+       1
+      ]
+     },
+     "cards": {
+      "forestry-10-1.xml": "079013f4ebf07d386991e7bb101740a33bfc63346b02b0a0213a4e618fb4b468",
+      "forestry-10-2.xml": "c21a9f2aa709296c0171ee880b76fbe9598e8be90d859eb25bd8c8c568f6eeba"
+     },
+     "labels": "the card drawn on PDF page 46 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}
