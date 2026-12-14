@@ -1,0 +1,451 @@
+{
+ "pac_id": "games67",
+ "pac_name": "HP-67/97 Games Pac I",
+ "manual": "pacs/manuals-hp67-97/67-games.pdf",
+ "manual_short": "Games Pac I manual",
+ "manual_url": "https://literature.hpcalc.org/community/hp6797-pac-games-en.pdf",
+ "total_programs": 19,
+ "other_cards": "GA-",
+ "scope_note": "Programs not covered by the archive, with the Bowling transcription kept for verification.",
+ "programs": [
+  {
+   "number": 4,
+   "id": "GM04",
+   "card_id": "GA1-04A",
+   "title": "Submarine Hunt",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    148,
+    149
+   ],
+   "examples_pdf_pages": [
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "instruction_count": 165,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "GM-04.xml",
+    "GM-04-2.xml"
+   ],
+   "labels": {
+    "A": "CHARGE",
+    "B": "SONAR",
+    "C": "OPTION",
+    "D": "DIST?",
+    "E": "SEED",
+    "e": "→STATUS"
+   },
+   "examples": [
+    "Examples 1-2 from published seeds 58 and 60; PSE blink displays (no paper)"
+   ],
+   "no_timing_or_randomness_claim": true,
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 5,
+   "id": "GM05",
+   "card_id": "GA1-05A",
+   "title": "Artillery",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    150,
+    151
+   ],
+   "examples_pdf_pages": [
+    30,
+    31,
+    32,
+    33
+   ],
+   "instruction_count": 210,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 4,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "GM-05.xml",
+    "GM-05-2.xml"
+   ],
+   "labels": {
+    "A": "START",
+    "C": "(→TARGET)",
+    "E": "BRG↑EL→",
+    "a": "INIT",
+    "b": "(SPEED)",
+    "c": "(SPOTR)",
+    "d": "(KILL)",
+    "e": "BRG↑EL→"
+   },
+   "examples": [
+    "three-example session: 18 displays, 39 printed rows incl. PRST"
+   ],
+   "no_timing_or_randomness_claim": true,
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 6,
+   "id": "GM06A",
+   "card_id": "GA1-06A1",
+   "title": "Space War 1",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    152,
+    153
+   ],
+   "examples_pdf_pages": [
+    39,
+    40,
+    41,
+    42,
+    43,
+    44
+   ],
+   "instruction_count": 224,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "GM-06A.xml",
+    "GM-06A-2.xml"
+   ],
+   "labels": {
+    "A": "START",
+    "C": "LONG SCAN",
+    "E": "MOVE",
+    "a": "→DAYS"
+   },
+   "examples": [
+    "published seed .63154897: card-1 steps, long-scan printed rows"
+   ],
+   "no_timing_or_randomness_claim": true,
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 6,
+   "id": "GM06B",
+   "card_id": "GA1-06A2",
+   "title": "Space War 2",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    154,
+    155
+   ],
+   "examples_pdf_pages": [
+    41,
+    42,
+    43,
+    44
+   ],
+   "instruction_count": 224,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "GM-06B.xml",
+    "GM-06B-2.xml"
+   ],
+   "labels": {
+    "A": "SHORT SCN",
+    "C": "TORP",
+    "D": "PHASR",
+    "E": "DOCK",
+    "a": "→EN.TORP"
+   },
+   "examples": [
+    "card-2 steps with card-1 registers stored (real chain pending); 30 short-scan rows"
+   ],
+   "no_timing_or_randomness_claim": true,
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 10,
+   "id": "GM10",
+   "card_id": "GA1-10A",
+   "title": "Hexapawn",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    162,
+    163
+   ],
+   "examples_pdf_pages": [
+    63,
+    64
+   ],
+   "instruction_count": 125,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "GM-10.xml",
+    "GM-10-2.xml"
+   ],
+   "labels": {
+    "A": "BOARD→MOVE",
+    "B": "PUNISH",
+    "C": "CALC FIRST",
+    "c": "HUMAN FIRST"
+   },
+   "examples": [
+    "published seed .70879 game"
+   ],
+   "no_timing_or_randomness_claim": true,
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 12,
+   "id": "GM12",
+   "card_id": "GA1-12A",
+   "title": "Wari",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    166,
+    167
+   ],
+   "examples_pdf_pages": [
+    75,
+    76,
+    77,
+    78,
+    79
+   ],
+   "instruction_count": 220,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": [
+     0
+    ]
+   },
+   "card_files": [
+    "GM-12.xml",
+    "GM-12-2.xml"
+   ],
+   "labels": {
+    "A": "PLAYER 1",
+    "B": "(→BOARD)",
+    "C": "START",
+    "D": "(→SCORE)",
+    "E": "PLAYER 2",
+    "e": "MACHINE"
+   },
+   "examples": [
+    "moves 1-25 with all published scores and 63 printed rows; moves 26+ timing-dependent, excluded"
+   ],
+   "no_timing_or_randomness_claim": true,
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 13,
+   "id": "GM13",
+   "card_id": "GA1-13A",
+   "title": "Racetrack",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    168,
+    169
+   ],
+   "examples_pdf_pages": [
+    88,
+    89,
+    90,
+    91
+   ],
+   "instruction_count": 221,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "GM-13.xml",
+    "GM-13-2.xml"
+   ],
+   "labels": {
+    "A": "Racer 1",
+    "B": "Racer 2",
+    "C": "Racer 3",
+    "D": "Racer 4",
+    "E": "Racer 5",
+    "a": "ID→y,x",
+    "c": "START"
+   },
+   "examples": [
+    "whole published race: 18 displays, 80 printed rows; PDF88 move-1 y misprint 4.32 vs 4.23 kept as GM13.move1-published.negative"
+   ],
+   "no_timing_or_randomness_claim": true,
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 15,
+   "id": "GM15",
+   "card_id": "GA1-15A",
+   "title": "Golf",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    172,
+    173
+   ],
+   "examples_pdf_pages": [
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112
+   ],
+   "instruction_count": 224,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 0,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "GM-15.xml",
+    "GM-15-2.xml"
+   ],
+   "labels": {
+    "A": "→HOLE",
+    "B": "WOOD #→",
+    "C": "IRON #→",
+    "D": "PUTTER"
+   },
+   "examples": [
+    "Examples 1-2 from published seeds .637914 and .385246; 118 printed rows"
+   ],
+   "no_timing_or_randomness_claim": true,
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 17,
+   "id": "GM17",
+   "verification_manifest": "bowling-verification.xml",
+   "card_id": "GA1-17A",
+   "title": "Bowling Scorekeeper",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    176,
+    177
+   ],
+   "examples_pdf_pages": [
+    122,
+    123,
+    124
+   ],
+   "instruction_count": 224,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 4,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "GM-17.xml",
+    "GM-17-2.xml"
+   ],
+   "labels": {
+    "A": "ID.P→SCR",
+    "B": "ID→spare",
+    "C": "ID→strike",
+    "D": "ID→SCORE",
+    "a": "START"
+   },
+   "examples": [
+    "complete two-player game (35 values); PDF124 1 C erratum: 148.091110*** asserted (GM17.c10.outputs)"
+   ],
+   "no_timing_or_randomness_claim": true,
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 19,
+   "id": "GM19",
+   "card_id": "GA1-19A",
+   "title": "Timer",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    180,
+    181
+   ],
+   "examples_pdf_pages": [
+    134
+   ],
+   "instruction_count": 224,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 4,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "GM-19.xml",
+    "GM-19-2.xml"
+   ],
+   "labels": {
+    "A": "5 SEC",
+    "B": "MIN INT",
+    "C": "COUNT-UP",
+    "D": "COUNT-DN",
+    "E": "SPLITS",
+    "a": "5 SEC CAL"
+   },
+   "examples": [
+    "deterministic initialization results only; no timing claim"
+   ],
+   "no_timing_or_randomness_claim": true,
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  }
+ ]
+}
