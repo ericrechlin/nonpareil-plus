@@ -1,0 +1,460 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="aviation" name="HP-65 Aviation Pac 1" manual="../manuals-hp65/65-aviation.pdf" />
+  <source>https://www.teenix.org/HP65.zip</source>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-01A</id><name>AV 1-01A</name>
+    <title>Aircraft Flight Plan with Wind</title>
+    <file>AV1-01A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved.</provenance>
+    <steps>100</steps>
+    <label key="A">* FUEL
+TAS</label>
+    <label key="B">WIND
+v</label>
+    <label key="C">C → HDG
+→ GS</label>
+    <label key="D">LEG → t
+→ TTLt</label>
+    <label key="E">→ LEG
+FUEL</label>
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-02A</id><name>AV 1-02A</name>
+    <title>Flight Management</title>
+    <file>AV1-02A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* ↓
+TIME</label>
+    <label key="B">↓
+DST (FUL)</label>
+    <label key="C">↓
+GS (FC)</label>
+    <label key="D">RCL
+A,B,C</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-03A</id><name>AV 1-03A</name>
+    <title>Predicting Freezing Levels</title>
+    <file>AV1-03A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* °C</label>
+    <label key="B">°F</label>
+    <label key="C">ALT</label>
+    <label key="D">→ FLD</label>
+    <label key="E">→ FLW</label>
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-04A</id><name>AV 1-04A</name>
+    <title>General Aircraft Weight and Balance</title>
+    <file>AV1-04A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* ↓
+WT</label>
+    <label key="B">↓
+ARM</label>
+    <label key="C">↓
+MOM</label>
+    <label key="D">CALC</label>
+    <label key="E">DEL NXT
+SET</label>
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-06A</id><name>AV 1-06A</name>
+    <title>Turn Performance</title>
+    <file>AV1-06A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* TAS</label>
+    <label key="B">STALL</label>
+    <label key="C">BANK</label>
+    <label key="D">→ G
+→ STALL</label>
+    <label key="E">→ DIA
+→ TIME</label>
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-07A</id><name>AV 1-07A</name>
+    <title>Rate of Climb and Descent</title>
+    <file>AV1-07A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* TAS</label>
+    <label key="B">Δ ALT</label>
+    <label key="C">↓
+DIST</label>
+    <label key="D">↓
+ROC</label>
+    <label key="E">CALC</label>
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-08A</id><name>AV 1-08A</name>
+    <title>Head Winds and Cross Winds</title>
+    <file>AV1-08A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* V</label>
+    <label key="B">HDG</label>
+    <label key="C">DDD.KK</label>
+    <label key="D">→ HEAD
+(+↓,−↑)</label>
+    <label key="E">→ RT CRS
+(+←,−→)</label>
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-09A</id><name>AV 1-09A</name>
+    <title>Flight Planning and Flight Verification</title>
+    <file>AV1-09A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* TO, ATA
+→ LEG t</label>
+    <label key="B">→ GS</label>
+    <label key="C">GS</label>
+    <label key="D">DIST</label>
+    <label key="E">→ ETA</label>
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-10A</id><name>AV 1-10A</name>
+    <title>Determining In-Flight Winds</title>
+    <file>AV1-10A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* V</label>
+    <label key="B">MC.TAS</label>
+    <label key="C">t₁,t₂</label>
+    <label key="D">DIST</label>
+    <label key="E">STEER
+→ DDD.KKK</label>
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-11A1</id><name>AV 1-11A1</name>
+    <title>Standard Atmosphere (0–36089 feet)</title>
+    <file>AV1-11A1.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* PALT</label>
+    <label key="B">→ T(°C)</label>
+    <label key="C">→ a/a₀</label>
+    <label key="D">→ P/P₀</label>
+    <label key="E">→ ρ/ρ₀</label>
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-11A2</id><name>AV 1-11A2</name>
+    <title>Standard Atmosphere (36089–82000 feet)</title>
+    <file>AV1-11A2.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* PALT</label>
+    <label key="B">→ T(°C)</label>
+    <label key="C">→ a/a₀</label>
+    <label key="D">→ P/P₀</label>
+    <label key="E">→ ρ/ρ₀</label>
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-12A</id><name>AV 1-12A</name>
+    <title>Mach Number and True Airspeed</title>
+    <file>AV1-12A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">PALT
+→ P/P₀</label>
+    <label key="B">CAS
+→ M</label>
+    <label key="C">Cₜ</label>
+    <label key="D">T(°C)
+→ TAS</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-13A</id><name>AV 1-13A</name>
+    <title>True Air Temperature and Density Altitude</title>
+    <file>AV1-13A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* M</label>
+    <label key="B">Cₜ</label>
+    <label key="C">IT
+→ T</label>
+    <label key="D">T</label>
+    <label key="E">PALT
+→ DALT</label>
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-14A</id><name>AV 1-14A</name>
+    <title>Lowest Usable Flight Level</title>
+    <file>AV1-14A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* ASET</label>
+    <label key="B">RCL
+ASET</label>
+    <label key="C">→ LUFL</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-15A</id><name>AV 1-15A</name>
+    <title>Great Circle Plotting</title>
+    <file>AV1-15A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">LAT</label>
+    <label key="B">LNG</label>
+    <label key="C">LNGᵢ
+→ LATᵢ</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-16A</id><name>AV 1-16A</name>
+    <title>Rhumbline Navigation</title>
+    <file>AV1-16A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">LAT</label>
+    <label key="B">LNG</label>
+    <label key="C">→ DIST</label>
+    <label key="D">→ HDG</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-17A</id><name>AV 1-17A</name>
+    <title>Great Circle Navigation</title>
+    <file>AV1-17A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* LAT</label>
+    <label key="B">LNG</label>
+    <label key="C">→ DIST</label>
+    <label key="D">→ HDG</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-18A</id><name>AV 1-18A</name>
+    <title>Position Given Heading, Speed, and Time</title>
+    <file>AV1-18A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">LATₛ
+LNGₛ</label>
+    <label key="B">HDG</label>
+    <label key="C">SPEED</label>
+    <label key="D">TIME
+→ LATᴅ → LNGᴅ</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-19A</id><name>AV 1-19A</name>
+    <title>Line of Sight Distance</title>
+    <file>AV1-19A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* TER</label>
+    <label key="B">XMTR</label>
+    <label key="C">↓
+ALT</label>
+    <label key="D">↓
+DIST</label>
+    <label key="E">CALC</label>
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-20A</id><name>AV 1-20A</name>
+    <title>Position by Two VORs</title>
+    <file>AV1-20A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* R₁</label>
+    <label key="B">R₂</label>
+    <label key="C">DIST₁₂</label>
+    <label key="D">HDG₁₂</label>
+    <label key="E">→ DIST</label>
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-21A</id><name>AV 1-21A</name>
+    <title>Navigation by Two VORs</title>
+    <file>AV1-21A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* R₁,R₂</label>
+    <label key="B">DIST₁₂</label>
+    <label key="C">HDG₁₂</label>
+    <label key="D">HDG₁ᴅ
+DIST₁ᴅ</label>
+    <label key="E">→ HDG
+→ DIST</label>
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-22A</id><name>AV 1-22A</name>
+    <title>Position by One VOR</title>
+    <file>AV1-22A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* WIND
+V</label>
+    <label key="B">HDG
+TAS</label>
+    <label key="C">t₁
+t₂</label>
+    <label key="D">R₁
+R₂</label>
+    <label key="E">→ DIST₂</label>
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-23A</id><name>AV 1-23A</name>
+    <title>DME Speed Correction</title>
+    <file>AV1-23A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* COURSE</label>
+    <label key="B">TO
+RADIAL</label>
+    <label key="C">DME SPD
+→ GS</label>
+    <label key="D">DIST</label>
+    <label key="E">Δ h
+→ GS</label>
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-24A</id><name>AV 1-24A</name>
+    <title>Average Wind Vector</title>
+    <file>AV1-24A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* WIND
+(DDD.KK)</label>
+    <label key="B">LEG
+DIST</label>
+    <label key="C">→ AVE WIND
+(DDD.KK)</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-25A</id><name>AV 1-25A</name>
+    <title>Course Correction</title>
+    <file>AV1-25A.prog</file>
+    <provenance>Converted from Teenix HP65.zip and corrected against the printed manual.</provenance>
+    <steps>100</steps>
+    <label key="A">* DOC
+(+L,−R)</label>
+    <label key="B">T DIST</label>
+    <label key="C">DTCP
+(−D FLN)</label>
+    <label key="D">H INI
+(−H FLN)</label>
+    <label key="E">→ HDG
+→ DTG</label>
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-27A</id><name>AV 1-27A</name>
+    <title>Azimuth of Sunrise and Sunset</title>
+    <file>AV1-27A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* DAY</label>
+    <label key="B">MON</label>
+    <label key="C">LAT</label>
+    <label key="D">RISE</label>
+    <label key="E">SET</label>
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-28A</id><name>AV 1-28A</name>
+    <title>Pilot Unit Conversions</title>
+    <file>AV1-28A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* °F → °C</label>
+    <label key="B">STAT
+→ n.m.</label>
+    <label key="C">LIT →
+GAL</label>
+    <label key="D">GAS →
+LBS</label>
+    <label key="E">←</label>
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-26A1</id><name>AV 1-26A1</name>
+    <title>Time of Sunrise</title>
+    <file>AV1-26A1.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* DAY</label>
+    <label key="B">MO</label>
+    <label key="C">LAT</label>
+    <label key="D">LNG</label>
+    <label key="E">→ GMT</label>
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-26A2</id><name>AV 1-26A2</name>
+    <title>Time of Sunset</title>
+    <file>AV1-26A2.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. The printed sunset equations were calculated independently and checked on the HP-65 ROM. The manual gives no numerical sunset example.</provenance>
+    <steps>100</steps>
+    <label key="A">* DAY</label>
+    <label key="B">MO</label>
+    <label key="C">LAT</label>
+    <label key="D">LNG</label>
+    <label key="E">→ GMT</label>
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-29A</id><name>AV 1-29A</name>
+    <title>Customized Unit Conversions</title>
+    <file>AV1-29A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>aviation</pac>
+    <id>AV1-05A</id><name>AV 1-05A</name>
+    <title>Customized Weight and Balance</title>
+    <file>AV1-05A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">* FRONT</label>
+    <label key="B">REAR</label>
+    <label key="C">BAG</label>
+    <label key="D">FUEL
+(gal)</label>
+    <label key="E">→ W,M,CG</label>
+  </card>
+</library>

@@ -1,0 +1,499 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="navigation-manual" name="HP-67/97 Navigation Pac I" />
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV01</id><name>NAV-01A</name>
+    <file>NAV-01.xml</file>
+    <title>Estimated Time of Arrival (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 195 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 98, 99). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">ZDa; f: ZDd</label>
+    <label key="B">Dist; f: (λ→ZD)</label>
+    <label key="C">Speed</label>
+    <label key="D">departure D.HHMM</label>
+    <label key="E">arrival D.HHMM</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV01-2</id><name>NAV-01A-2</name>
+    <file>NAV-01-2.xml</file>
+    <title>Estimated Time of Arrival (side 2/2)</title>
+    <steps>83</steps>
+    <provenance>Transcribed 195 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 98, 99). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">ZDa; f: ZDd</label>
+    <label key="B">Dist; f: (λ→ZD)</label>
+    <label key="C">Speed</label>
+    <label key="D">departure D.HHMM</label>
+    <label key="E">arrival D.HHMM</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV02</id><name>NAV-02A</name>
+    <file>NAV-02.xml</file>
+    <title>Great Circle and Rhumb Line Navigation (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 100, 101). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">L2↑λ2; f: L1↑λ1</label>
+    <label key="B">→D,Hi</label>
+    <label key="C">Δλ</label>
+    <label key="D">→LIST</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV02-2</id><name>NAV-02A-2</name>
+    <file>NAV-02-2.xml</file>
+    <title>Great Circle and Rhumb Line Navigation (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 100, 101). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">L2↑λ2; f: L1↑λ1</label>
+    <label key="B">→D,Hi</label>
+    <label key="C">Δλ</label>
+    <label key="D">→LIST</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV03</id><name>NAV-03A</name>
+    <file>NAV-03.xml</file>
+    <title>Dead Reckoning (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 167 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 102, 103). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">L↑λ</label>
+    <label key="B">Cc; f: Var↑Dev</label>
+    <label key="C">Speed; f: Print?</label>
+    <label key="D">t0</label>
+    <label key="E">t→t,L,λ,Cc,S; f: Δt→LIST...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV03-2</id><name>NAV-03A-2</name>
+    <file>NAV-03-2.xml</file>
+    <title>Dead Reckoning (side 2/2)</title>
+    <steps>55</steps>
+    <provenance>Transcribed 167 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 102, 103). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">L↑λ</label>
+    <label key="B">Cc; f: Var↑Dev</label>
+    <label key="C">Speed; f: Print?</label>
+    <label key="D">t0</label>
+    <label key="E">t→t,L,λ,Cc,S; f: Δt→LIST...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV04</id><name>NAV-04A</name>
+    <file>NAV-04.xml</file>
+    <title>Velocity Triangle and Course to Steer (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 173 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 104, 105). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">⇔Cc:Speed; f: Var↑Dev</label>
+    <label key="B">⇔Set:Drift</label>
+    <label key="C">⇔CMG:SMG</label>
+    <label key="D">L2↑λ2; f: L1↑λ1</label>
+    <label key="E">S→Cc:Δt:SMG; f: →Dist;CMG</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV04-2</id><name>NAV-04A-2</name>
+    <file>NAV-04-2.xml</file>
+    <title>Velocity Triangle and Course to Steer (side 2/2)</title>
+    <steps>61</steps>
+    <provenance>Transcribed 173 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 104, 105). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">⇔Cc:Speed; f: Var↑Dev</label>
+    <label key="B">⇔Set:Drift</label>
+    <label key="C">⇔CMG:SMG</label>
+    <label key="D">L2↑λ2; f: L1↑λ1</label>
+    <label key="E">S→Cc:Δt:SMG; f: →Dist;CMG</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV05</id><name>NAV-05A1</name>
+    <file>NAV-05.xml</file>
+    <title>Star Sight Planner (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 106, 107). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">L↑λ; f: Print?</label>
+    <label key="B">Y↑M↑D</label>
+    <label key="C">GMT→LIST</label>
+    <label key="D">Dawn Y↑M↑D→t.LIST</label>
+    <label key="E">Dusk Y↑M↑D→t.LIST</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV05-2</id><name>NAV-05A1-2</name>
+    <file>NAV-05-2.xml</file>
+    <title>Star Sight Planner (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 106, 107). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">L↑λ; f: Print?</label>
+    <label key="B">Y↑M↑D</label>
+    <label key="C">GMT→LIST</label>
+    <label key="D">Dawn Y↑M↑D→t.LIST</label>
+    <label key="E">Dusk Y↑M↑D→t.LIST</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV06</id><name>NAV-06A</name>
+    <file>NAV-06.xml</file>
+    <title>Almanac Interpolator (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 189 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 108, 109). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">GMT; f: L↑λ</label>
+    <label key="B">α1↑α2:(SHA); f: HE</label>
+    <label key="C">δ1↑δ2; f: MOON?</label>
+    <label key="D">hs→Zn,a; f: SD</label>
+    <label key="E">→hs,Zn; f: new GMT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV06-2</id><name>NAV-06A-2</name>
+    <file>NAV-06-2.xml</file>
+    <title>Almanac Interpolator (side 2/2)</title>
+    <steps>77</steps>
+    <provenance>Transcribed 189 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 108, 109). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">GMT; f: L↑λ</label>
+    <label key="B">α1↑α2:(SHA); f: HE</label>
+    <label key="C">δ1↑δ2; f: MOON?</label>
+    <label key="D">hs→Zn,a; f: SD</label>
+    <label key="E">→hs,Zn; f: new GMT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV07</id><name>NAV-07A</name>
+    <file>NAV-07.xml</file>
+    <title>Sun Line of Position (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 220 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 110, 111). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Y↑M↑D; f: L↑λ</label>
+    <label key="B">GMT→Zn,Hc; f: HE</label>
+    <label key="D">lower limb hs→a</label>
+    <label key="E">upper limb hs→a</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV07-2</id><name>NAV-07A-2</name>
+    <file>NAV-07-2.xml</file>
+    <title>Sun Line of Position (side 2/2)</title>
+    <steps>108</steps>
+    <provenance>Transcribed 220 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 110, 111). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Y↑M↑D; f: L↑λ</label>
+    <label key="B">GMT→Zn,Hc; f: HE</label>
+    <label key="D">lower limb hs→a</label>
+    <label key="E">upper limb hs→a</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV08</id><name>NAV-08A1</name>
+    <file>NAV-08.xml</file>
+    <title>Star Line of Position (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 219 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 112, 113). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Y↑M↑D; f: L↑λ</label>
+    <label key="B">GMT→Zn,Hc; f: HE</label>
+    <label key="C">hs→a</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV08-2</id><name>NAV-08A1-2</name>
+    <file>NAV-08-2.xml</file>
+    <title>Star Line of Position (side 2/2)</title>
+    <steps>107</steps>
+    <provenance>Transcribed 219 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 112, 113). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Y↑M↑D; f: L↑λ</label>
+    <label key="B">GMT→Zn,Hc; f: HE</label>
+    <label key="C">hs→a</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV08-SD1</id><name>NAV-08A2</name>
+    <file>NAV-08-SD1.xml</file>
+    <title>Star Data 1 (for Star Line of Position) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 182 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 114, 115). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Alioth; f: Acamar</label>
+    <label key="B">Alkaid; f: Achernar</label>
+    <label key="C">Al Na'ir; f: Acrux</label>
+    <label key="D">Alnilam; f: Adhara</label>
+    <label key="E">Alphard; f: Aldebaran</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV08-SD1-2</id><name>NAV-08A2-2</name>
+    <file>NAV-08-SD1-2.xml</file>
+    <title>Star Data 1 (for Star Line of Position) (side 2/2)</title>
+    <steps>70</steps>
+    <provenance>Transcribed 182 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 114, 115). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Alioth; f: Acamar</label>
+    <label key="B">Alkaid; f: Achernar</label>
+    <label key="C">Al Na'ir; f: Acrux</label>
+    <label key="D">Alnilam; f: Adhara</label>
+    <label key="E">Alphard; f: Aldebaran</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV08-SD2</id><name>NAV-08A3</name>
+    <file>NAV-08-SD2.xml</file>
+    <title>Star Data 2 (for Star Line of Position) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 189 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 116, 117). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Arcturus; f: Alphecca</label>
+    <label key="B">Atria; f: Alpheratz</label>
+    <label key="C">Avior; f: Altair</label>
+    <label key="D">Bellatrix; f: Ankaa</label>
+    <label key="E">Betelgeuse; f: Antares</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV08-SD2-2</id><name>NAV-08A3-2</name>
+    <file>NAV-08-SD2-2.xml</file>
+    <title>Star Data 2 (for Star Line of Position) (side 2/2)</title>
+    <steps>77</steps>
+    <provenance>Transcribed 189 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 116, 117). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Arcturus; f: Alphecca</label>
+    <label key="B">Atria; f: Alpheratz</label>
+    <label key="C">Avior; f: Altair</label>
+    <label key="D">Bellatrix; f: Ankaa</label>
+    <label key="E">Betelgeuse; f: Antares</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV08-SD3</id><name>NAV-08A4</name>
+    <file>NAV-08-SD3.xml</file>
+    <title>Star Data 3 (for Star Line of Position) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 179 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 118, 119). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Dubhe; f: Canopus</label>
+    <label key="B">Elnath; f: Capella</label>
+    <label key="C">Eltanin; f: Deneb</label>
+    <label key="D">Enif; f: Denebola</label>
+    <label key="E">Fomalhaut; f: Diphda</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV08-SD3-2</id><name>NAV-08A4-2</name>
+    <file>NAV-08-SD3-2.xml</file>
+    <title>Star Data 3 (for Star Line of Position) (side 2/2)</title>
+    <steps>67</steps>
+    <provenance>Transcribed 179 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 118, 119). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Dubhe; f: Canopus</label>
+    <label key="B">Elnath; f: Capella</label>
+    <label key="C">Eltanin; f: Deneb</label>
+    <label key="D">Enif; f: Denebola</label>
+    <label key="E">Fomalhaut; f: Diphda</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV08-SD4</id><name>NAV-08A5</name>
+    <file>NAV-08-SD4.xml</file>
+    <title>Star Data 4 (for Star Line of Position) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 180 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 120, 121). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Kochab; f: Gacrux</label>
+    <label key="B">Markab; f: Gienah</label>
+    <label key="C">Menkar; f: Hadar</label>
+    <label key="D">Menkent; f: Hamal</label>
+    <label key="E">Miaplacidus; f: Kaus Australis</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV08-SD4-2</id><name>NAV-08A5-2</name>
+    <file>NAV-08-SD4-2.xml</file>
+    <title>Star Data 4 (for Star Line of Position) (side 2/2)</title>
+    <steps>68</steps>
+    <provenance>Transcribed 180 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 120, 121). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Kochab; f: Gacrux</label>
+    <label key="B">Markab; f: Gienah</label>
+    <label key="C">Menkar; f: Hadar</label>
+    <label key="D">Menkent; f: Hamal</label>
+    <label key="E">Miaplacidus; f: Kaus Australis</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV08-SD5</id><name>NAV-08A6</name>
+    <file>NAV-08-SD5.xml</file>
+    <title>Star Data 5 (for Star Line of Position) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 187 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 122, 123). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Procyon; f: Mirfak</label>
+    <label key="B">Rasalhague; f: Nunki</label>
+    <label key="C">Regulus; f: Peacock</label>
+    <label key="D">Rigel; f: Polaris</label>
+    <label key="E">Rigil Kent; f: Pollux</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV08-SD5-2</id><name>NAV-08A6-2</name>
+    <file>NAV-08-SD5-2.xml</file>
+    <title>Star Data 5 (for Star Line of Position) (side 2/2)</title>
+    <steps>75</steps>
+    <provenance>Transcribed 187 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 122, 123). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Procyon; f: Mirfak</label>
+    <label key="B">Rasalhague; f: Nunki</label>
+    <label key="C">Regulus; f: Peacock</label>
+    <label key="D">Rigel; f: Polaris</label>
+    <label key="E">Rigil Kent; f: Pollux</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV08-SD6</id><name>NAV-08A7</name>
+    <file>NAV-08-SD6.xml</file>
+    <title>Star Data 6 (for Star Line of Position) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 146 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 124, 125). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Suhail; f: Sabik</label>
+    <label key="B">Vega; f: Schedar</label>
+    <label key="C">Zubenelgenubi; f: Shaula</label>
+    <label key="D">; f: Sirius</label>
+    <label key="E">; f: Spica</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV08-SD6-2</id><name>NAV-08A7-2</name>
+    <file>NAV-08-SD6-2.xml</file>
+    <title>Star Data 6 (for Star Line of Position) (side 2/2)</title>
+    <steps>34</steps>
+    <provenance>Transcribed 146 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 124, 125). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Suhail; f: Sabik</label>
+    <label key="B">Vega; f: Schedar</label>
+    <label key="C">Zubenelgenubi; f: Shaula</label>
+    <label key="D">; f: Sirius</label>
+    <label key="E">; f: Spica</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV09</id><name>NAV-09A</name>
+    <file>NAV-09.xml</file>
+    <title>Bearing Line of Position (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 169 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 126, 127). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">L1↑λ1:Z1</label>
+    <label key="B">L2↑λ2:Z2</label>
+    <label key="C">C↑S↑T→L,λ</label>
+    <label key="D">→L,λ</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV09-2</id><name>NAV-09A-2</name>
+    <file>NAV-09-2.xml</file>
+    <title>Bearing Line of Position (side 2/2)</title>
+    <steps>57</steps>
+    <provenance>Transcribed 169 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 126, 127). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">L1↑λ1:Z1</label>
+    <label key="B">L2↑λ2:Z2</label>
+    <label key="C">C↑S↑T→L,λ</label>
+    <label key="D">→L,λ</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV10</id><name>NAV-10A</name>
+    <file>NAV-10.xml</file>
+    <title>Two-Angle Line of Position (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 206 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 128, 129). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">LA↑λA</label>
+    <label key="B">∠ZAC→L,λ</label>
+    <label key="C">LC↑λC:ZC→Z</label>
+    <label key="D">∠ZCE→L,λ</label>
+    <label key="E">LE↑λE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV10-2</id><name>NAV-10A-2</name>
+    <file>NAV-10-2.xml</file>
+    <title>Two-Angle Line of Position (side 2/2)</title>
+    <steps>94</steps>
+    <provenance>Transcribed 206 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 128, 129). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">LA↑λA</label>
+    <label key="B">∠ZAC→L,λ</label>
+    <label key="C">LC↑λC:ZC→Z</label>
+    <label key="D">∠ZCE→L,λ</label>
+    <label key="E">LE↑λE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV11</id><name>NAV-11A</name>
+    <file>NAV-11.xml</file>
+    <title>Fix from Two Lines of Position (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 220 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 130, 131). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">C↑S↑T→L,λ</label>
+    <label key="C">ΔD;Z_D</label>
+    <label key="D">→ΔD′;Z_D′</label>
+    <label key="E">; f: →L,λ</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV11-2</id><name>NAV-11A-2</name>
+    <file>NAV-11-2.xml</file>
+    <title>Fix from Two Lines of Position (side 2/2)</title>
+    <steps>108</steps>
+    <provenance>Transcribed 220 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 130, 131). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">C↑S↑T→L,λ</label>
+    <label key="C">ΔD;Z_D</label>
+    <label key="D">→ΔD′;Z_D′</label>
+    <label key="E">; f: →L,λ</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV12</id><name>NAV-12A</name>
+    <file>NAV-12.xml</file>
+    <title>Radar Plotting Closest Point of Approach (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 212 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 132, 133). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">t2↑B2↑R2→CPA;B; f: t1↑B1↑R1</label>
+    <label key="B">(←His C); f: C↑S</label>
+    <label key="C">(←His S); f: MISS DIST.</label>
+    <label key="D">tCPA; f: TARGET?</label>
+    <label key="E">RIGHT TURN; f: LEFT TURN</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV12-2</id><name>NAV-12A-2</name>
+    <file>NAV-12-2.xml</file>
+    <title>Radar Plotting Closest Point of Approach (side 2/2)</title>
+    <steps>100</steps>
+    <provenance>Transcribed 212 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 132, 133). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">t2↑B2↑R2→CPA;B; f: t1↑B1↑R1</label>
+    <label key="B">(←His C); f: C↑S</label>
+    <label key="C">(←His S); f: MISS DIST.</label>
+    <label key="D">tCPA; f: TARGET?</label>
+    <label key="E">RIGHT TURN; f: LEFT TURN</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV13</id><name>NAV-13A</name>
+    <file>NAV-13.xml</file>
+    <title>Distance by Horizon Angle</title>
+    <steps>108</steps>
+    <provenance>Transcribed 108 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 134, 135). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">HE; f: →Dhor</label>
+    <label key="B">H; f: →Dvis</label>
+    <label key="C">beyond hs→D</label>
+    <label key="D">short hs→D</label>
+    <label key="E">D↑hs→H; f: H↑hs→D</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV14</id><name>NAV-14A</name>
+    <file>NAV-14.xml</file>
+    <title>Beating to Windward (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 223 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 136, 137). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Sa↑S↑Wa↑i</label>
+    <label key="B">PORT Cc↑V↑D→Wm</label>
+    <label key="C">STBD Cc↑V↑D→Wm</label>
+    <label key="D">St↑Dr</label>
+    <label key="E">Cm↑D; f: Δt→Cm,D</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>navigation-manual</pac>
+    <id>NAV14-2</id><name>NAV-14A-2</name>
+    <file>NAV-14-2.xml</file>
+    <title>Beating to Windward (side 2/2)</title>
+    <steps>111</steps>
+    <provenance>Transcribed 223 instructions from the HP-97 listing in the Navigation Pac I manual (PDF pages 136, 137). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Sa↑S↑Wa↑i</label>
+    <label key="B">PORT Cc↑V↑D→Wm</label>
+    <label key="C">STBD Cc↑V↑D→Wm</label>
+    <label key="D">St↑Dr</label>
+    <label key="E">Cm↑D; f: Δt→Cm,D</label>
+  </card>
+</library>

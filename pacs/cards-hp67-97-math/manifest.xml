@@ -1,0 +1,568 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="math67" name="HP-67/97 Math Pac I" manual="../manuals-hp67-97/67-math.pdf" />
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA01A</id><name>MA1-01A</name>
+    <title>Factors and Primes (side 1/2)</title>
+    <file>MA-01A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L01a.hpp. See the HP Math I manual, PDF pages 9, 10.</provenance>
+    <label key="A">n -&gt; factors</label>
+    <label key="B">From</label>
+    <label key="C">To</label>
+    <label key="D">Primes</label>
+    <label key="E">AUTO?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA01A-2</id><name>MA1-01A-2</name>
+    <title>Factors and Primes (side 2/2)</title>
+    <file>MA-01A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L01b.hpp. See the HP Math I manual, PDF pages 9, 10.</provenance>
+    <label key="A">n -&gt; factors</label>
+    <label key="B">From</label>
+    <label key="C">To</label>
+    <label key="D">Primes</label>
+    <label key="E">AUTO?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA02A</id><name>MA1-02A</name>
+    <title>GCD, LCM, Dec2Frac (side 1/2)</title>
+    <file>MA-02A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L02a.hpp. See the HP Math I manual, PDF pages 15, 16.</provenance>
+    <label key="A">a,b -&gt; GCD</label>
+    <label key="B">a,b -&gt; LCM</label>
+    <label key="C">Decimal -&gt; fraction</label>
+    <label key="D">Last fraction</label>
+    <label key="E">AUTO?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA02A-2</id><name>MA1-02A-2</name>
+    <title>GCD, LCM, Dec2Frac (side 2/2)</title>
+    <file>MA-02A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L02b.hpp. See the HP Math I manual, PDF pages 15, 16.</provenance>
+    <label key="A">a,b -&gt; GCD</label>
+    <label key="B">a,b -&gt; LCM</label>
+    <label key="C">Decimal -&gt; fraction</label>
+    <label key="D">Last fraction</label>
+    <label key="E">AUTO?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA03A</id><name>MA1-03A</name>
+    <title>Base Conversions (side 1/2)</title>
+    <file>MA-03A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L03a.hpp. See the HP Math I manual, PDF page 20.</provenance>
+    <label key="A">x in base b</label>
+    <label key="B">Input base b</label>
+    <label key="C">Output base B</label>
+    <label key="D">Convert</label>
+    <label key="E">x -&gt; convert</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA03A-2</id><name>MA1-03A-2</name>
+    <title>Base Conversions (side 2/2)</title>
+    <file>MA-03A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L03b.hpp. See the HP Math I manual, PDF page 20.</provenance>
+    <label key="A">x in base b</label>
+    <label key="B">Input base b</label>
+    <label key="C">Output base B</label>
+    <label key="D">Convert</label>
+    <label key="E">x -&gt; convert</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA04A</id><name>MA1-04A</name>
+    <title>Optimal Scale, Plot (side 1/2)</title>
+    <file>MA-04A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L04a.hpp. See the HP Math I manual, PDF page 26.</provenance>
+    <label key="A">Minimum</label>
+    <label key="B">Maximum</label>
+    <label key="C">Ticks -&gt; scale</label>
+    <label key="D" />
+    <label key="E">AUTO?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA04A-2</id><name>MA1-04A-2</name>
+    <title>Optimal Scale, Plot (side 2/2)</title>
+    <file>MA-04A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L04b.hpp. See the HP Math I manual, PDF page 26.</provenance>
+    <label key="A">Minimum</label>
+    <label key="B">Maximum</label>
+    <label key="C">Ticks -&gt; scale</label>
+    <label key="D" />
+    <label key="E">AUTO?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA05A</id><name>MA1-05A</name>
+    <title>Complex Operations (side 1/2)</title>
+    <file>MA-05A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L05a.hpp. See the HP Math I manual, PDF pages 31, 32.</provenance>
+    <label key="A">a,b
+f: abs(z)</label>
+    <label key="B">+
+f: 1/z</label>
+    <label key="C">-
+f: z^n</label>
+    <label key="D">multiply
+f: nth root</label>
+    <label key="E">divide
+f: exp(z)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA05A-2</id><name>MA1-05A-2</name>
+    <title>Complex Operations (side 2/2)</title>
+    <file>MA-05A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L05b.hpp. See the HP Math I manual, PDF pages 31, 32.</provenance>
+    <label key="A">a,b
+f: abs(z)</label>
+    <label key="B">+
+f: 1/z</label>
+    <label key="C">-
+f: z^n</label>
+    <label key="D">multiply
+f: nth root</label>
+    <label key="E">divide
+f: exp(z)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA06A</id><name>MA1-06A</name>
+    <title>Polynomial Solutions (side 1/2)</title>
+    <file>MA-06A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L06a.hpp. See the HP Math I manual, PDF pages 36, 37.</provenance>
+    <label key="A">5th degree</label>
+    <label key="B">4th degree</label>
+    <label key="C">3rd degree</label>
+    <label key="D">2nd degree</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA06A-2</id><name>MA1-06A-2</name>
+    <title>Polynomial Solutions (side 2/2)</title>
+    <file>MA-06A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L06b.hpp. See the HP Math I manual, PDF pages 36, 37.</provenance>
+    <label key="A">5th degree</label>
+    <label key="B">4th degree</label>
+    <label key="C">3rd degree</label>
+    <label key="D">2nd degree</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA12A</id><name>MA1-12A</name>
+    <title>Interpolations (side 1/2)</title>
+    <file>MA-12A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L12a.hpp. See the HP Math I manual, PDF page 65.</provenance>
+    <label key="A">x0,y0
+f: x3</label>
+    <label key="B">x1,y1
+f: h</label>
+    <label key="C">x2,y2
+f: y1..y4</label>
+    <label key="D">x -&gt; y
+f: x -&gt; y</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA12A-2</id><name>MA1-12A-2</name>
+    <title>Interpolations (side 2/2)</title>
+    <file>MA-12A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L12b.hpp. See the HP Math I manual, PDF page 65.</provenance>
+    <label key="A">x0,y0
+f: x3</label>
+    <label key="B">x1,y1
+f: h</label>
+    <label key="C">x2,y2
+f: y1..y4</label>
+    <label key="D">x -&gt; y
+f: x -&gt; y</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA17A</id><name>MA1-17A</name>
+    <title>Gamma Function (side 1/2)</title>
+    <file>MA-17A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L17a.hpp. See the HP Math I manual, PDF page 95.</provenance>
+    <label key="A">Start</label>
+    <label key="B">x -&gt; Gamma(x)</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA17A-2</id><name>MA1-17A-2</name>
+    <title>Gamma Function (side 2/2)</title>
+    <file>MA-17A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L17b.hpp. See the HP Math I manual, PDF page 95.</provenance>
+    <label key="A">Start</label>
+    <label key="B">x -&gt; Gamma(x)</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA18A</id><name>MA1-18A</name>
+    <title>Bessel Functions (side 1/2)</title>
+    <file>MA-18A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L18a.hpp. See the HP Math I manual, PDF pages 99, 100.</provenance>
+    <label key="A">Order n</label>
+    <label key="B">Jn(x)</label>
+    <label key="C">J0; J1</label>
+    <label key="D">In(x)</label>
+    <label key="E">erf; erfc</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA18A-2</id><name>MA1-18A-2</name>
+    <title>Bessel Functions (side 2/2)</title>
+    <file>MA-18A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L18b.hpp. See the HP Math I manual, PDF pages 99, 100.</provenance>
+    <label key="A">Order n</label>
+    <label key="B">Jn(x)</label>
+    <label key="C">J0; J1</label>
+    <label key="D">In(x)</label>
+    <label key="E">erf; erfc</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA19A</id><name>MA1-19A</name>
+    <title>Hyperbolics (side 1/2)</title>
+    <file>MA-19A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L19a.hpp. See the HP Math I manual, PDF page 104.</provenance>
+    <label key="A">Inverse</label>
+    <label key="B">sinh
+f: csch</label>
+    <label key="C">cosh
+f: sech</label>
+    <label key="D">tanh
+f: coth</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA19A-2</id><name>MA1-19A-2</name>
+    <title>Hyperbolics (side 2/2)</title>
+    <file>MA-19A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L19b.hpp. See the HP Math I manual, PDF page 104.</provenance>
+    <label key="A">Inverse</label>
+    <label key="B">sinh
+f: csch</label>
+    <label key="C">cosh
+f: sech</label>
+    <label key="D">tanh
+f: coth</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA08A</id><name>MA1-08A</name>
+    <title>Solution to f(x) (side 1/2)</title>
+    <file>MA-08A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L08a.hpp. See the HP Math I manual, PDF pages 47, 48.</provenance>
+    <label key="A">b -&gt; f(b)</label>
+    <label key="B">c -&gt; f(c)</label>
+    <label key="C">TOL</label>
+    <label key="D">root</label>
+    <label key="E">x -&gt; f(x)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA08A-2</id><name>MA1-08A-2</name>
+    <title>Solution to f(x) (side 2/2)</title>
+    <file>MA-08A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L08b.hpp. See the HP Math I manual, PDF pages 47, 48.</provenance>
+    <label key="A">b -&gt; f(b)</label>
+    <label key="B">c -&gt; f(c)</label>
+    <label key="C">TOL</label>
+    <label key="D">root</label>
+    <label key="E">x -&gt; f(x)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA09A</id><name>MA1-09A</name>
+    <title>Numerical Integratio (side 1/1)</title>
+    <file>MA-09A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L09a.hpp. See the HP Math I manual, PDF page 53.</provenance>
+    <label key="A">h
+f: a,b</label>
+    <label key="B">f(x)
+f: n</label>
+    <label key="C">Trapezoid
+f: integrate</label>
+    <label key="D">Simpson</label>
+    <label key="E">f: function i</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA10A</id><name>MA1-10A</name>
+    <title>Gaussian Quadrature (side 1/2)</title>
+    <file>MA-10A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L10a.hpp. See the HP Math I manual, PDF pages 55, 56.</provenance>
+    <label key="A">START</label>
+    <label key="B">a,b -&gt; integral</label>
+    <label key="C">a -&gt; infinite integral</label>
+    <label key="D" />
+    <label key="E">f(x)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA10A-2</id><name>MA1-10A-2</name>
+    <title>Gaussian Quadrature (side 2/2)</title>
+    <file>MA-10A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L10b.hpp. See the HP Math I manual, PDF pages 55, 56.</provenance>
+    <label key="A">START</label>
+    <label key="B">a,b -&gt; integral</label>
+    <label key="C">a -&gt; infinite integral</label>
+    <label key="D" />
+    <label key="E">f(x)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA13A</id><name>MA1-13A</name>
+    <title>Coord. Transforms (side 1/2)</title>
+    <file>MA-13A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L13a.hpp. See the HP Math I manual, PDF pages 70, 71.</provenance>
+    <label key="A">x0,y0,theta
+f: x0,y0,z0</label>
+    <label key="B">f: a,b,c,theta</label>
+    <label key="C">x,y -&gt; new
+f: x,y,z -&gt; new</label>
+    <label key="D" />
+    <label key="E">x,y -&gt; original
+f: x,y,z -&gt; original</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA13A-2</id><name>MA1-13A-2</name>
+    <title>Coord. Transforms (side 2/2)</title>
+    <file>MA-13A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L13b.hpp. See the HP Math I manual, PDF pages 70, 71.</provenance>
+    <label key="A">x0,y0,theta
+f: x0,y0,z0</label>
+    <label key="B">f: a,b,c,theta</label>
+    <label key="C">x,y -&gt; new
+f: x,y,z -&gt; new</label>
+    <label key="D" />
+    <label key="E">x,y -&gt; original
+f: x,y,z -&gt; original</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA14A</id><name>MA1-14A</name>
+    <title>Intersections (side 1/2)</title>
+    <file>MA-14A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L14a.hpp. See the HP Math I manual, PDF pages 77, 78.</provenance>
+    <label key="A">x,y,theta line1
+f: two points line1</label>
+    <label key="B">x,y,theta line2
+f: two points line2</label>
+    <label key="C" />
+    <label key="D">x,y,r circle1
+f: intersection1</label>
+    <label key="E">x,y,r circle2
+f: intersection2</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA14A-2</id><name>MA1-14A-2</name>
+    <title>Intersections (side 2/2)</title>
+    <file>MA-14A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L14b.hpp. See the HP Math I manual, PDF pages 77, 78.</provenance>
+    <label key="A">x,y,theta line1
+f: two points line1</label>
+    <label key="B">x,y,theta line2
+f: two points line2</label>
+    <label key="C" />
+    <label key="D">x,y,r circle1
+f: intersection1</label>
+    <label key="E">x,y,r circle2
+f: intersection2</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA15A</id><name>MA1-15A</name>
+    <title>Circles (side 1/2)</title>
+    <file>MA-15A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L15a.hpp. See the HP Math I manual, PDF pages 85, 86, 87.</provenance>
+    <label key="A">x,y,r
+f: point1</label>
+    <label key="B">theta -&gt; x,y
+f: point2</label>
+    <label key="C">theta,increment
+f: point3</label>
+    <label key="D">theta,n
+f: center,radius</label>
+    <label key="E">Next point
+f: AUTO?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA15A-2</id><name>MA1-15A-2</name>
+    <title>Circles (side 2/2)</title>
+    <file>MA-15A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L15b.hpp. See the HP Math I manual, PDF pages 85, 86, 87.</provenance>
+    <label key="A">x,y,r
+f: point1</label>
+    <label key="B">theta -&gt; x,y
+f: point2</label>
+    <label key="C">theta,increment
+f: point3</label>
+    <label key="D">theta,n
+f: center,radius</label>
+    <label key="E">Next point
+f: AUTO?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA16A</id><name>MA1-16A</name>
+    <title>Spherical Triangles (side 1/2)</title>
+    <file>MA-16A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L16a.hpp. See the HP Math I manual, PDF pages 91, 92, 93.</provenance>
+    <label key="A">SSS
+f: AAS</label>
+    <label key="B">SAS</label>
+    <label key="C">SSA</label>
+    <label key="D">AAA</label>
+    <label key="E">ASA
+f: AUTO?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA16A-2</id><name>MA1-16A-2</name>
+    <title>Spherical Triangles (side 2/2)</title>
+    <file>MA-16A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L16b.hpp. See the HP Math I manual, PDF pages 91, 92, 93.</provenance>
+    <label key="A">SSS
+f: AAS</label>
+    <label key="B">SAS</label>
+    <label key="C">SSA</label>
+    <label key="D">AAA</label>
+    <label key="E">ASA
+f: AUTO?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA11A</id><name>MA1-11A</name>
+    <title>Differential Equatio (side 1/2)</title>
+    <file>MA-11A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L11a.hpp. See the HP Math I manual, PDF pages 60, 61.</provenance>
+    <label key="A">h</label>
+    <label key="B">x0,y0</label>
+    <label key="C">y0 prime</label>
+    <label key="D">Next x,y</label>
+    <label key="E">f(x,y,y prime)
+f: AUTO?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA11A-2</id><name>MA1-11A-2</name>
+    <title>Differential Equatio (side 2/2)</title>
+    <file>MA-11A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L11b.hpp. See the HP Math I manual, PDF pages 60, 61.</provenance>
+    <label key="A">h</label>
+    <label key="B">x0,y0</label>
+    <label key="C">y0 prime</label>
+    <label key="D">Next x,y</label>
+    <label key="E">f(x,y,y prime)
+f: AUTO?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA07A</id><name>MA1-07A1</name>
+    <title>4x4 Matrix Setup (side 1/2)</title>
+    <file>MA-07A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L07a.hpp. See the HP Math I manual, PDF pages 43-45.</provenance>
+    <label key="A">START</label>
+    <label key="B">GO</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA07A-2</id><name>MA1-07A1-2</name>
+    <title>4x4 Matrix Setup (side 2/2)</title>
+    <file>MA-07A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L07b.hpp. See the HP Math I manual, PDF pages 43-45.</provenance>
+    <label key="A">START</label>
+    <label key="B">GO</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA07A-3</id><name>MA1-07A2</name>
+    <title>4x4 Matrix Solutions (side 1/2)</title>
+    <file>MA-07A-3.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L07c.hpp. See the HP Math I manual, PDF pages 43-45.</provenance>
+    <label key="A">Determinant</label>
+    <label key="B">b -&gt; x</label>
+    <label key="C">Inverse</label>
+    <label key="D" />
+    <label key="E">AUTO?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>math67</pac>
+    <id>MA07A-4</id><name>MA1-07A2-2</name>
+    <title>4x4 Matrix Solutions (side 2/2)</title>
+    <file>MA-07A-4.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix HP-67 Math Pac I/67-Math L07d.hpp. See the HP Math I manual, PDF pages 43-45.</provenance>
+    <label key="A">Determinant</label>
+    <label key="B">b -&gt; x</label>
+    <label key="C">Inverse</label>
+    <label key="D" />
+    <label key="E">AUTO?</label>
+  </card>
+</library>

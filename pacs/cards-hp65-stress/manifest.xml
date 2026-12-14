@@ -1,0 +1,511 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="stress" name="HP-65 Stress Analysis Pac 1" manual="../manuals-hp65/65-stress.pdf" />
+  <card>
+    <pac>stress</pac>
+    <id>SA1-01A</id><name>SA1-1A</name>
+    <title>Two Dimensional Vector Operations</title>
+    <file>SA1-01A.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 128, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>67</steps>
+    <label key="A">r1↑θ1</label>
+    <label key="B">r2↑θ2</label>
+    <label key="C">→r, θ</label>
+    <label key="D">→v1×v2</label>
+    <label key="E">→v1·v2</label>
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-02A</id><name>SA1-2A</name>
+    <title>Static Equilibrium of a Point</title>
+    <file>SA1-02A.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 129, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>84</steps>
+    <label key="A">F↑θ</label>
+    <label key="B">φ1↑φ2</label>
+    <label key="C">y1↑x1↑y2↑x2</label>
+    <label key="D">→R1</label>
+    <label key="E">→R2</label>
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-03A</id><name>SA1-3A</name>
+    <title>Static Equilibrium of a Rigid Body</title>
+    <file>SA1-03A.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 130, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>86</steps>
+    <label key="A">Init</label>
+    <label key="B">y↑x↑θF↑F</label>
+    <label key="C">M</label>
+    <label key="D">y↑x→FT, θT, MT</label>
+    <label key="E">θr↑r (polar)</label>
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-04A</id><name>SA1-4A</name>
+    <title>Properties of Rectangular Sections</title>
+    <file>SA1-04A.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 131, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>77</steps>
+    <label key="A">I</label>
+    <label key="B">b</label>
+    <label key="C">h</label>
+    <label key="D">→J</label>
+    <label key="E">→A</label>
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-05A</id><name>SA1-5A</name>
+    <title>Properties of Circular Sections</title>
+    <file>SA1-05A.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 132, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">I</label>
+    <label key="B">d</label>
+    <label key="C">r</label>
+    <label key="D">J</label>
+    <label key="E">A</label>
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-06A</id><name>SA1-6A</name>
+    <title>Properties of Annular Sections</title>
+    <file>SA1-06A.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 133, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>93</steps>
+    <label key="A">I</label>
+    <label key="B">do</label>
+    <label key="C">di</label>
+    <label key="D">→J</label>
+    <label key="E">→A</label>
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-07A1</id><name>SA1-7A1</name>
+    <title>Composite Section Properties (Card 1)</title>
+    <file>SA1-07A1.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 134, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">yoi↑xoi</label>
+    <label key="B">Δyi↑Δxi</label>
+    <label key="C">Asi</label>
+    <label key="D">→A, ȳ, x̄</label>
+    <label key="E">→Iy, Ix, J</label>
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-07A2</id><name>SA1-7A2</name>
+    <title>Composite Section Properties (Card 2)</title>
+    <file>SA1-07A2.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 135, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>98</steps>
+    <label key="A">→Iȳ, Ix̄</label>
+    <label key="B">→φ</label>
+    <label key="C">→Iȳφ, Ix̄φ</label>
+    <label key="D">→Jφ</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-08A</id><name>SA1-8A</name>
+    <title>Bending Stress in Beams or Torsional Shear Stress in Circular Shafts</title>
+    <file>SA1-08A.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 136, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>54</steps>
+    <label key="A">s (ss)</label>
+    <label key="B">M (T)</label>
+    <label key="C">v (r)</label>
+    <label key="D">I (J)</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-09A</id><name>SA1-9A</name>
+    <title>Linear or Angular Deformation of a Shaft</title>
+    <file>SA1-09A.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 137, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>78</steps>
+    <label key="A">Δℓ (θ)</label>
+    <label key="B">P (T)</label>
+    <label key="C">ℓ</label>
+    <label key="D">A (J)</label>
+    <label key="E">E (G)</label>
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-10A</id><name>SA1-10A</name>
+    <title>Thin-Walled Pressure Vessels</title>
+    <file>SA1-10A.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 138, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>68</steps>
+    <label key="A">D</label>
+    <label key="B">sc</label>
+    <label key="C">sL, ssphere</label>
+    <label key="D">P</label>
+    <label key="E">t</label>
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-11A</id><name>SA1-11A</name>
+    <title>Stress in Thick-Walled Cylinders</title>
+    <file>SA1-11A.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 139, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>68</steps>
+    <label key="A">ri↑Pi</label>
+    <label key="B">ro↑Po</label>
+    <label key="C">r→sr</label>
+    <label key="D">→st</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-12A1</id><name>SA1-12A1</name>
+    <title>Interference Fits (Card 1)</title>
+    <file>SA1-12A1.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 140, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>76</steps>
+    <label key="A">di↑dc↑do</label>
+    <label key="B">μo↑Eo↑μi↑Ei</label>
+    <label key="C">δ→Pc</label>
+    <label key="D">Pc→δ</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-12A2</id><name>SA1-12A2</name>
+    <title>Interference Fits (Card 2)</title>
+    <file>SA1-12A2.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 141, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>92</steps>
+    <label key="A">→sto, stco</label>
+    <label key="B">→stci, sti</label>
+    <label key="C">→s′to, s′tco</label>
+    <label key="D">→s′tci, s′ti</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-13A</id><name>SA1-13A</name>
+    <title>Mohr Circle for Stress</title>
+    <file>SA1-13A.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 142, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>75</steps>
+    <label key="A">sx</label>
+    <label key="B">sy</label>
+    <label key="C">sxy</label>
+    <label key="D">→s1, s2, θ</label>
+    <label key="E">→ssmax, θs</label>
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-14A</id><name>SA1-14A</name>
+    <title>Soderberg's Equation for Fatigue</title>
+    <file>SA1-14A.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 143, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>95</steps>
+    <label key="A">syp↑se↑K↑FS</label>
+    <label key="B">Pmax</label>
+    <label key="C">Pmin</label>
+    <label key="D">A</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-15A</id><name>SA1-15A</name>
+    <title>Circular Plates with Simply Supported Edges</title>
+    <file>SA1-15A.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 144, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A">E↑h↑μ↑r</label>
+    <label key="B">P→ymax</label>
+    <label key="C">→smax</label>
+    <label key="D">W→ymax</label>
+    <label key="E">→smax</label>
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-16A</id><name>SA1-16A</name>
+    <title>Circular Plates with Fixed Edges</title>
+    <file>SA1-16A.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 145, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>93</steps>
+    <label key="A">E↑h↑μ↑r</label>
+    <label key="B">P→ymax</label>
+    <label key="C">→smax</label>
+    <label key="D">W→ymax</label>
+    <label key="E">→smax</label>
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-17A1</id><name>SA1-17A1</name>
+    <title>Rectangular Plates (Card 1)</title>
+    <file>SA1-17A1.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 146, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>81</steps>
+    <label key="A">E↑h</label>
+    <label key="B">b↑a</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-17A2</id><name>SA1-17A2</name>
+    <title>Rectangular Plates (Card 2)</title>
+    <file>SA1-17A2.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 147, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>98</steps>
+    <label key="A">P→ymax</label>
+    <label key="B">r0↑μ→smax</label>
+    <label key="C">W→ymax</label>
+    <label key="D">→smax</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-17A3</id><name>SA1-17A3</name>
+    <title>Rectangular Plates (Card 3)</title>
+    <file>SA1-17A3.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 148, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>72</steps>
+    <label key="A">P→ymax</label>
+    <label key="B">→smax</label>
+    <label key="C">W→ymax</label>
+    <label key="D">→smax</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-18A1</id><name>SA1-18A1</name>
+    <title>Cantilever Beams (Card 1)</title>
+    <file>SA1-18A1.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 149, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>59</steps>
+    <label key="A">I↑E↑ℓ</label>
+    <label key="B">x</label>
+    <label key="C">P</label>
+    <label key="D">→y, θ, Mx, V</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-18A2</id><name>SA1-18A2</name>
+    <title>Cantilever Beams (Card 2)</title>
+    <file>SA1-18A2.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 150, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A">I↑E↑ℓ</label>
+    <label key="B">x</label>
+    <label key="C">W↑M</label>
+    <label key="D">→y, θ, Mx, V</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-18A3</id><name>SA1-18A3</name>
+    <title>Cantilever Beams (Card 3)</title>
+    <file>SA1-18A3.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 151, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">I↑E↑ℓ</label>
+    <label key="B">x</label>
+    <label key="C">Wo</label>
+    <label key="D">→y, θ, Mx, V</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-19A1</id><name>SA1-19A1</name>
+    <title>Simply Supported Beams (Card 1)</title>
+    <file>SA1-19A1.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 152, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>96</steps>
+    <label key="A">I↑E↑ℓ</label>
+    <label key="B">x</label>
+    <label key="C">a↑P</label>
+    <label key="D">→y, θ, Mx, V</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-19A2</id><name>SA1-19A2</name>
+    <title>Simply Supported Beams (Card 2)</title>
+    <file>SA1-19A2.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 153, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">I↑E↑ℓ</label>
+    <label key="B">x</label>
+    <label key="C">M↑W</label>
+    <label key="D">→y, θ, Mx, V</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-19A3</id><name>SA1-19A3</name>
+    <title>Simply Supported Beams (Card 3)</title>
+    <file>SA1-19A3.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 154, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>89</steps>
+    <label key="A">I↑E↑ℓ</label>
+    <label key="B">x</label>
+    <label key="C">a↑M</label>
+    <label key="D">→y, θ, Mx, V</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-20A1</id><name>SA1-20A1</name>
+    <title>Beams Fixed at Both Ends (Card 1)</title>
+    <file>SA1-20A1.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 155, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>93</steps>
+    <label key="A">I↑E↑ℓ</label>
+    <label key="B">x</label>
+    <label key="C">a↑P</label>
+    <label key="D">→y, θ, Mx, V</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-20A2</id><name>SA1-20A2</name>
+    <title>Beams Fixed at Both Ends (Card 2)</title>
+    <file>SA1-20A2.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 156, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>95</steps>
+    <label key="A">I↑E↑ℓ</label>
+    <label key="B">x</label>
+    <label key="C">W</label>
+    <label key="D">→y, θ, Mx, V</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-20A3</id><name>SA1-20A3</name>
+    <title>Beams Fixed at Both Ends (Card 3)</title>
+    <file>SA1-20A3.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 157, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>91</steps>
+    <label key="A">I↑E↑ℓ</label>
+    <label key="B">x</label>
+    <label key="C">a↑M</label>
+    <label key="D">→y, θ, Mx, V</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-21A1</id><name>SA1-21A1</name>
+    <title>Beams Fixed at One End and Simply Supported at the Other (Card 1)</title>
+    <file>SA1-21A1.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 158, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">I↑E↑ℓ</label>
+    <label key="B">x</label>
+    <label key="C">a↑P</label>
+    <label key="D">→y, θ, Mx, V</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-21A2</id><name>SA1-21A2</name>
+    <title>Beams Fixed at One End and Simply Supported at the Other (Card 2)</title>
+    <file>SA1-21A2.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 159, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>96</steps>
+    <label key="A">I↑E↑ℓ</label>
+    <label key="B">x</label>
+    <label key="C">a↑P</label>
+    <label key="D">→y, θ, Mx, V</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-21A3</id><name>SA1-21A3</name>
+    <title>Beams Fixed at One End and Simply Supported at the Other (Card 3)</title>
+    <file>SA1-21A3.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 160, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>96</steps>
+    <label key="A">I↑E↑ℓ</label>
+    <label key="B">x</label>
+    <label key="C">W</label>
+    <label key="D">→y, θ, Mx, V</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-21A4</id><name>SA1-21A4</name>
+    <title>Beams Fixed at One End and Simply Supported at the Other (Card 4)</title>
+    <file>SA1-21A4.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 161, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">I↑E↑ℓ</label>
+    <label key="B">x</label>
+    <label key="C">a↑M</label>
+    <label key="D">→y, θ, Mx, V</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-21A5</id><name>SA1-21A5</name>
+    <title>Beams Fixed at One End and Simply Supported at the Other (Card 5)</title>
+    <file>SA1-21A5.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 162, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">I↑E↑ℓ</label>
+    <label key="B">x</label>
+    <label key="C">a↑M</label>
+    <label key="D">→y, θ, Mx, V</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-22A</id><name>SA1-22A</name>
+    <title>Compressive Buckling</title>
+    <file>SA1-22A.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 163, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>96</steps>
+    <label key="A">#fxd ends</label>
+    <label key="B">P</label>
+    <label key="C">E</label>
+    <label key="D">I</label>
+    <label key="E">ℓ</label>
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-23A</id><name>SA1-23A</name>
+    <title>Eccentrically Loaded Columns</title>
+    <file>SA1-23A.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 164, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>85</steps>
+    <label key="A">I↑E↑ℓ</label>
+    <label key="B">e↑P</label>
+    <label key="C">→ymax</label>
+    <label key="D">→Mmax</label>
+    <label key="E">c↑A→smax</label>
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-24A</id><name>SA1-24A</name>
+    <title>Rectangular, Reinforced Concrete Sections</title>
+    <file>SA1-24A.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 165, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>80</steps>
+    <label key="A">n↑fs↑fc</label>
+    <label key="B">→p, k</label>
+    <label key="C">M</label>
+    <label key="D">d→b</label>
+    <label key="E">b→d</label>
+  </card>
+  <card>
+    <pac>stress</pac>
+    <id>SA1-25A</id><name>SA1-25A</name>
+    <title>Bolt Torque</title>
+    <file>SA1-25A.prog</file>
+    <provenance>Transcribed from the HP-65 Stress Analysis Pac 1 manual, page 166, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">α↑θ↑ft</label>
+    <label key="B">Dm↑Dc↑fc</label>
+    <label key="C">W</label>
+    <label key="D">T</label>
+    <label key="E">Dr→τmax</label>
+  </card>
+</library>

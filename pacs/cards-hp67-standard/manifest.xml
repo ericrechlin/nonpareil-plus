@@ -1,0 +1,381 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="standard-hp67-revd" name="HP-67 Standard Pac" />
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD07-1</id><name>SD-07</name>
+    <title>Triangle Solutions (manual Rev D, side 1/2)</title>
+    <file>STD-07-1.xml</file>
+    <steps>112</steps>
+    <provenance>HP-67 Standard Rev D, L07-03/04; manual-keyed ROM derivative on HP-97; not factory-card bytes.</provenance>
+    <label key="A">S1,S2,S3</label>
+    <label key="B">A3,S1,A1</label>
+    <label key="C">S1,A1,A2</label>
+    <label key="D">S1,A1,S2</label>
+    <label key="E">S1,S2,A2</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD07-2</id><name>SD-07-2</name>
+    <title>Triangle Solutions (manual Rev D, side 2/2)</title>
+    <file>STD-07-2.xml</file>
+    <steps>65</steps>
+    <provenance>HP-67 Standard Rev D, L07-03/04; manual-keyed ROM derivative on HP-97; not factory-card bytes.</provenance>
+    <label key="A">S1,S2,S3</label>
+    <label key="B">A3,S1,A1</label>
+    <label key="C">S1,A1,A2</label>
+    <label key="D">S1,A1,S2</label>
+    <label key="E">S1,S2,A2</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD15-1</id><name>SD-15</name>
+    <title>Diagnostic Program (manual Rev D, side 1/2)</title>
+    <file>STD-15-1.xml</file>
+    <steps>112</steps>
+    <provenance>HP-67 Standard Rev D, L15-01/02; manual-keyed ROM derivative on HP-67; not factory-card bytes.</provenance>
+    <label key="A">Start</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD15-2</id><name>SD-15-2</name>
+    <title>Diagnostic Program (manual Rev D, side 2/2)</title>
+    <file>STD-15-2.xml</file>
+    <steps>112</steps>
+    <provenance>HP-67 Standard Rev D, L15-01/02; manual-keyed ROM derivative on HP-67; not factory-card bytes.</provenance>
+    <label key="A">Start</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD01-1</id><name>SD-01</name>
+    <title>Moving Average (manual Rev D, side 1/2)</title>
+    <file>STD-01-1.xml</file>
+    <steps>112</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; physically keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">x -&gt; K AVG</label>
+    <label key="B">Write data</label>
+    <label key="C">Values</label>
+    <label key="D">Average</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD01-2</id><name>SD-01-2</name>
+    <title>Moving Average (manual Rev D, side 2/2)</title>
+    <file>STD-01-2.xml</file>
+    <steps>3</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; physically keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">x -&gt; K AVG</label>
+    <label key="B">Write data</label>
+    <label key="C">Values</label>
+    <label key="D">Average</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD02-1</id><name>SD-02</name>
+    <title>Tabulator (manual Rev D, side 1/2)</title>
+    <file>STD-02-1.xml</file>
+    <steps>112</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; physically keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">Value</label>
+    <label key="B">Delete</label>
+    <label key="C">Total</label>
+    <label key="D">% total</label>
+    <label key="E">Value/% total</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD02-2</id><name>SD-02-2</name>
+    <title>Tabulator (manual Rev D, side 2/2)</title>
+    <file>STD-02-2.xml</file>
+    <steps>34</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; physically keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">Value</label>
+    <label key="B">Delete</label>
+    <label key="C">Total</label>
+    <label key="D">% total</label>
+    <label key="E">Value/% total</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD05-1</id><name>SD-05</name>
+    <title>Annuities and Compound Amounts (manual Rev D, side 1/2)</title>
+    <file>STD-05-1.xml</file>
+    <steps>112</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; physically keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">n</label>
+    <label key="B">i</label>
+    <label key="C">Payment</label>
+    <label key="D">PV</label>
+    <label key="E">FV</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD05-2</id><name>SD-05-2</name>
+    <title>Annuities and Compound Amounts (manual Rev D, side 2/2)</title>
+    <file>STD-05-2.xml</file>
+    <steps>104</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; physically keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">n</label>
+    <label key="B">i</label>
+    <label key="C">Payment</label>
+    <label key="D">PV</label>
+    <label key="E">FV</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD06-1</id><name>SD-06</name>
+    <title>Follow Me (manual Rev D, side 1/2)</title>
+    <file>STD-06-1.xml</file>
+    <steps>112</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; physically keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">Start</label>
+    <label key="B">I/O</label>
+    <label key="C">Constant</label>
+    <label key="D">End</label>
+    <label key="E">Follow</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD06-2</id><name>SD-06-2</name>
+    <title>Follow Me (manual Rev D, side 2/2)</title>
+    <file>STD-06-2.xml</file>
+    <steps>22</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; physically keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">Start</label>
+    <label key="B">I/O</label>
+    <label key="C">Constant</label>
+    <label key="D">End</label>
+    <label key="E">Follow</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD08-1</id><name>SD-08</name>
+    <title>Vector Operations (manual Rev D, side 1/2)</title>
+    <file>STD-08-1.xml</file>
+    <steps>112</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; physically keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">V1+V2</label>
+    <label key="B">V1 x V2</label>
+    <label key="C">V1 dot V2</label>
+    <label key="D">phi1,theta1,r1</label>
+    <label key="E">phi2,theta2,r2</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD08-2</id><name>SD-08-2</name>
+    <title>Vector Operations (manual Rev D, side 2/2)</title>
+    <file>STD-08-2.xml</file>
+    <steps>87</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; physically keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">V1+V2</label>
+    <label key="B">V1 x V2</label>
+    <label key="C">V1 dot V2</label>
+    <label key="D">phi1,theta1,r1</label>
+    <label key="E">phi2,theta2,r2</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD09-1</id><name>SD-09</name>
+    <title>Polynomial Evaluation (manual Rev D, side 1/2)</title>
+    <file>STD-09-1.xml</file>
+    <steps>112</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; physically keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">x -&gt; f(x)</label>
+    <label key="B">a0</label>
+    <label key="C">a1</label>
+    <label key="D">a2</label>
+    <label key="E">a3</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD09-2</id><name>SD-09-2</name>
+    <title>Polynomial Evaluation (manual Rev D, side 2/2)</title>
+    <file>STD-09-2.xml</file>
+    <steps>87</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; physically keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">x -&gt; f(x)</label>
+    <label key="B">a0</label>
+    <label key="C">a1</label>
+    <label key="D">a2</label>
+    <label key="E">a3</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD11-1</id><name>SD-11</name>
+    <title>Calculus and Roots of f(x) (manual Rev D, side 1/2)</title>
+    <file>STD-11-1.xml</file>
+    <steps>112</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; physically keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">Function1-5</label>
+    <label key="B">Derivative</label>
+    <label key="C">f(x)</label>
+    <label key="D">n,a,b -&gt; integral</label>
+    <label key="E">x0 -&gt; root</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD11-2</id><name>SD-11-2</name>
+    <title>Calculus and Roots of f(x) (manual Rev D, side 2/2)</title>
+    <file>STD-11-2.xml</file>
+    <steps>25</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; physically keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">Function1-5</label>
+    <label key="B">Derivative</label>
+    <label key="C">f(x)</label>
+    <label key="D">n,a,b -&gt; integral</label>
+    <label key="E">x0 -&gt; root</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD12-1</id><name>SD-12</name>
+    <title>English-SI Conversions (manual Rev D, independent program 1)</title>
+    <file>STD-12-1.xml</file>
+    <steps>81</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; physically keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">in -&gt; mm</label>
+    <label key="B">ft -&gt; m</label>
+    <label key="C">gal -&gt; l</label>
+    <label key="D">lbf -&gt; N</label>
+    <label key="E">lbm -&gt; kg</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD12-2</id><name>SD-12-2</name>
+    <title>English-SI Conversions (manual Rev D, independent program 2)</title>
+    <file>STD-12-2.xml</file>
+    <steps>90</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; physically keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">F -&gt; C</label>
+    <label key="B">Btu -&gt; J</label>
+    <label key="C">psi -&gt; N/m2</label>
+    <label key="D">lb/ft3 -&gt; kg/m3</label>
+    <label key="E">hp -&gt; W</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD14-1</id><name>SD-14</name>
+    <title>Moon Rocket Lander (manual Rev D, side 1/1)</title>
+    <file>STD-14-1.xml</file>
+    <steps>95</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; physically keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">Start</label>
+    <label key="B">Restart engine</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD03-1</id><name>SD-03</name>
+    <title>Curve Fitting (manual Rev D, side 1/2)</title>
+    <file>STD-03-1.xml</file>
+    <steps>112</steps>
+    <provenance>HP-67 Standard Rev D; SETTLED BY THE MANUAL'S FORMULA, not verified: no published example runs step 173; keyed/written on HP-97 ROM.</provenance>
+    <label key="A">x,y +</label>
+    <label key="B">x,y -</label>
+    <label key="C">r2,a,b</label>
+    <label key="D">y -&gt; x</label>
+    <label key="E">x -&gt; y</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD03-2</id><name>SD-03-2</name>
+    <title>Curve Fitting (manual Rev D, side 2/2)</title>
+    <file>STD-03-2.xml</file>
+    <steps>71</steps>
+    <provenance>HP-67 Standard Rev D; SETTLED BY THE MANUAL'S FORMULA, not verified: no published example runs step 173; keyed/written on HP-97 ROM.</provenance>
+    <label key="A">x,y +</label>
+    <label key="B">x,y -</label>
+    <label key="C">r2,a,b</label>
+    <label key="D">y -&gt; x</label>
+    <label key="E">x -&gt; y</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD04-1</id><name>SD-04</name>
+    <title>Calendar Functions (manual Rev D, side 1/2)</title>
+    <file>STD-04-1.xml</file>
+    <steps>112</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; one illegible cell settled by the manual's example or formula; keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">Date1</label>
+    <label key="B">Date2</label>
+    <label key="C">Days</label>
+    <label key="D">Weeks.days</label>
+    <label key="E">Date -&gt; weekday</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD04-2</id><name>SD-04-2</name>
+    <title>Calendar Functions (manual Rev D, side 2/2)</title>
+    <file>STD-04-2.xml</file>
+    <steps>79</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; one illegible cell settled by the manual's example or formula; keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">Date1</label>
+    <label key="B">Date2</label>
+    <label key="C">Days</label>
+    <label key="D">Weeks.days</label>
+    <label key="E">Date -&gt; weekday</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD10-1</id><name>SD-10</name>
+    <title>Matrix Operations (manual Rev D, side 1/2)</title>
+    <file>STD-10-1.xml</file>
+    <steps>112</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; one illegible cell settled by the manual's example or formula; keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">a1,a2,a3</label>
+    <label key="B">b1,b2,b3</label>
+    <label key="C">c1,c2,c3</label>
+    <label key="D">d1,d2,d3</label>
+    <label key="E">Matrix print</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD10-2</id><name>SD-10-2</name>
+    <title>Matrix Operations (manual Rev D, side 2/2)</title>
+    <file>STD-10-2.xml</file>
+    <steps>94</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; one illegible cell settled by the manual's example or formula; keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">a1,a2,a3</label>
+    <label key="B">b1,b2,b3</label>
+    <label key="C">c1,c2,c3</label>
+    <label key="D">d1,d2,d3</label>
+    <label key="E">Matrix print</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD13-1</id><name>SD-13</name>
+    <title>Arithmetic Teacher (manual Rev D, side 1/2)</title>
+    <file>STD-13-1.xml</file>
+    <steps>112</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; one illegible cell settled by the manual's example or formula; keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">Add lesson</label>
+    <label key="B">Subtract lesson</label>
+    <label key="C">Multiply lesson</label>
+    <label key="D">Divide lesson</label>
+    <label key="E">Answer</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard-hp67-revd</pac>
+    <id>STD13-2</id><name>SD-13-2</name>
+    <title>Arithmetic Teacher (manual Rev D, side 2/2)</title>
+    <file>STD-13-2.xml</file>
+    <steps>84</steps>
+    <provenance>HP-67 Standard Rev D; paired manual operations reviewed; one illegible cell settled by the manual's example or formula; keyed/written on HP-97 ROM, executed on HP-67; not factory-card bytes.</provenance>
+    <label key="A">Add lesson</label>
+    <label key="B">Subtract lesson</label>
+    <label key="C">Multiply lesson</label>
+    <label key="D">Divide lesson</label>
+    <label key="E">Answer</label>
+  </card>
+</library>

@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<library version="1">
+  <pac id="business" name="HP-67/97 Business Decisions Pac" manual="../manuals-hp67-97/67-business.pdf"/>
+  <source>https://literature.hpcalc.org/community/hp6797-pac-business-en.pdf</source>
+  <card kind="hp67-xml">
+    <pac>business</pac>
+    <id>BD19A</id><name>BD1-19A</name>
+    <title>Break-Even Analysis</title>
+    <file>BD-19A.xml</file>
+    <provenance>HP Business Decisions Pac: listing L19-01 (PDF p136), labels 19-01 (p82), examples 19-03 (p84); HP-97 ROM-written from BD19A.listing; see README.md</provenance>
+    <steps>78</steps>
+    <label key="A">F
+f: OL</label>
+    <label key="B">P</label>
+    <label key="C">V</label>
+    <label key="D">U</label>
+    <label key="E">GP</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD01A</id><name>BD1-01A</name>
+    <title>Internal Rate of Return (side 1/2)</title>
+    <file>BD-01A.xml</file><steps>112</steps>
+    <provenance>HP Business Decisions L01-01..02 (PDF 100..101); examples 01-03 (PDF 12); labels listing status table; ROM-written; see BD01A.listing and README.md</provenance>
+    <label key="A">INV</label>
+    <label key="B">CF MAX</label>
+    <label key="C">CF</label>
+    <label key="D">IRR</label>
+    <label key="E"></label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD01A-2</id><name>BD1-01A-2</name>
+    <title>Internal Rate of Return (side 2/2)</title>
+    <file>BD-01A-2.xml</file><steps>54</steps>
+    <provenance>HP Business Decisions L01-01..02 (PDF 100..101); examples 01-03 (PDF 12); labels listing status table; ROM-written; see BD01A.listing and README.md</provenance>
+    <label key="A">INV</label>
+    <label key="B">CF MAX</label>
+    <label key="C">CF</label>
+    <label key="D">IRR</label>
+    <label key="E"></label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD02A</id><name>BD1-02A</name>
+    <title>Internal Rate of Return—Groups of Cash Flows (side 1/2)</title>
+    <file>BD-02A.xml</file><steps>112</steps>
+    <provenance>HP Business Decisions L02-01..02 (PDF 102..103); examples 02-03 (PDF 16); labels listing status table; ROM-written; see BD02A.listing and README.md</provenance>
+    <label key="A">INV</label>
+    <label key="B">LRG CF</label>
+    <label key="C">CF / #</label>
+    <label key="D">IRR
+f: recalc</label>
+    <label key="E"></label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD02A-2</id><name>BD1-02A-2</name>
+    <title>Internal Rate of Return—Groups of Cash Flows (side 2/2)</title>
+    <file>BD-02A-2.xml</file><steps>65</steps>
+    <provenance>HP Business Decisions L02-01..02 (PDF 102..103); examples 02-03 (PDF 16); labels listing status table; ROM-written; see BD02A.listing and README.md</provenance>
+    <label key="A">INV</label>
+    <label key="B">LRG CF</label>
+    <label key="C">CF / #</label>
+    <label key="D">IRR
+f: recalc</label>
+    <label key="E"></label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD03A</id><name>BD1-03A</name>
+    <title>Discounted Cash Flow Analysis—Net Present Value</title>
+    <file>BD-03A.xml</file><steps>74</steps>
+    <provenance>HP Business Decisions L03-01..02 (PDF 104..105); examples 03-02..04 (PDF 19..21); labels listing status table; ROM-written; see BD03A.listing and README.md</provenance>
+    <label key="A">INV</label>
+    <label key="B">i (%)</label>
+    <label key="C">#</label>
+    <label key="D">NPV</label>
+    <label key="E">Σn
+f: Print?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD04A</id><name>BD1-04A</name>
+    <title>Direct Reduction Loans—Sinking Fund (side 1/2)</title>
+    <file>BD-04A.xml</file><steps>112</steps>
+    <provenance>HP Business Decisions L04-01..02 (PDF [106, 107]); examples PDF [24, 25, 26, 45]; labels listing status table; ROM-written; see BD04A.listing</provenance>
+    <label key="A">n
+f: START</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D">PV</label>
+    <label key="E">FV (BAL)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD04A-2</id><name>BD1-04A-2</name>
+    <title>Direct Reduction Loans—Sinking Fund (side 2/2)</title>
+    <file>BD-04A-2.xml</file><steps>69</steps>
+    <provenance>HP Business Decisions L04-01..02 (PDF [106, 107]); examples PDF [24, 25, 26, 45]; labels listing status table; ROM-written; see BD04A.listing</provenance>
+    <label key="A">n
+f: START</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D">PV</label>
+    <label key="E">FV (BAL)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD05A</id><name>BD1-05A</name>
+    <title>Accumulated Interest/Remaining Balance (side 1/2)</title>
+    <file>BD-05A.xml</file><steps>112</steps>
+    <provenance>HP Business Decisions L05-01..02 (PDF [108, 109]); examples PDF [30, 31]; labels listing status table; ROM-written; see BD05A.listing</provenance>
+    <label key="A">J, K
+f: SKD</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D">PV</label>
+    <label key="E">INT / RB
+f: Print?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD05A-2</id><name>BD1-05A-2</name>
+    <title>Accumulated Interest/Remaining Balance (side 2/2)</title>
+    <file>BD-05A-2.xml</file><steps>21</steps>
+    <provenance>HP Business Decisions L05-01..02 (PDF [108, 109]); examples PDF [30, 31]; labels listing status table; ROM-written; see BD05A.listing</provenance>
+    <label key="A">J, K
+f: SKD</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D">PV</label>
+    <label key="E">INT / RB
+f: Print?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD06A</id><name>BD1-06A</name>
+    <title>Wrap-Around Mortgage (side 1/2)</title>
+    <file>BD-06A.xml</file><steps>112</steps>
+    <provenance>HP Business Decisions L06-01..02 (PDF [110, 111]); examples PDF [33, 34]; labels listing status table; ROM-written; see BD06A.listing</provenance>
+    <label key="A">PV1 / PMT1 / n1
+f: n</label>
+    <label key="B">f: i</label>
+    <label key="C">PV2 / PMT2 / n2
+f: PMT</label>
+    <label key="D">BAL
+f: PV</label>
+    <label key="E">i</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD06A-2</id><name>BD1-06A-2</name>
+    <title>Wrap-Around Mortgage (side 2/2)</title>
+    <file>BD-06A-2.xml</file><steps>23</steps>
+    <provenance>HP Business Decisions L06-01..02 (PDF [110, 111]); examples PDF [33, 34]; labels listing status table; ROM-written; see BD06A.listing</provenance>
+    <label key="A">PV1 / PMT1 / n1
+f: n</label>
+    <label key="B">f: i</label>
+    <label key="C">PV2 / PMT2 / n2
+f: PMT</label>
+    <label key="D">BAL
+f: PV</label>
+    <label key="E">i</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD07A</id><name>BD1-07A</name>
+    <title>Constant Payment to Principal Loan</title>
+    <file>BD-07A.xml</file><steps>108</steps>
+    <provenance>HP Business Decisions L07-01..02 (PDF [112, 113]); examples PDF [37, 38]; labels listing status table; ROM-written; see BD07A.listing</provenance>
+    <label key="A">K
+f: J / K</label>
+    <label key="B">i</label>
+    <label key="C">CPMT</label>
+    <label key="D">PV</label>
+    <label key="E">SKED
+f: Print?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD08A</id><name>BD1-08A</name>
+    <title>Add-On Rate Installment Loan/Rule of 78’s (side 1/2)</title>
+    <file>BD-08A.xml</file><steps>112</steps>
+    <provenance>HP Business Decisions L08-01..02 (PDF [114, 115]); examples PDF [41]; labels listing status table; ROM-written; see BD08A.listing</provenance>
+    <label key="A">N / ODD
+f: N</label>
+    <label key="B">AIR
+f: K</label>
+    <label key="C">AMT
+f: PMT</label>
+    <label key="D">PMT / FC
+f: FC</label>
+    <label key="E">APR
+f: REB / BAL</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD08A-2</id><name>BD1-08A-2</name>
+    <title>Add-On Rate Installment Loan/Rule of 78’s (side 2/2)</title>
+    <file>BD-08A-2.xml</file><steps>53</steps>
+    <provenance>HP Business Decisions L08-01..02 (PDF [114, 115]); examples PDF [41]; labels listing status table; ROM-written; see BD08A.listing</provenance>
+    <label key="A">N / ODD
+f: N</label>
+    <label key="B">AIR
+f: K</label>
+    <label key="C">AMT
+f: PMT</label>
+    <label key="D">PMT / FC
+f: FC</label>
+    <label key="E">APR
+f: REB / BAL</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD09A</id><name>BD1-09A</name>
+    <title>Savings Plan—Leases (side 1/2)</title>
+    <file>BD-09A.xml</file><steps>112</steps>
+    <provenance>HP Business Decisions L09-01..02 (PDF [116, 117]); examples PDF [44, 45]; labels listing status table; ROM-written; see BD09A.listing</provenance>
+    <label key="A">n
+f: START</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D">PV</label>
+    <label key="E">FV (BAL)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD09A-2</id><name>BD1-09A-2</name>
+    <title>Savings Plan—Leases (side 2/2)</title>
+    <file>BD-09A-2.xml</file><steps>86</steps>
+    <provenance>HP Business Decisions L09-01..02 (PDF [116, 117]); examples PDF [44, 45]; labels listing status table; ROM-written; see BD09A.listing</provenance>
+    <label key="A">n
+f: START</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D">PV</label>
+    <label key="E">FV (BAL)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD10A</id><name>BD1-10A</name>
+    <title>Advance Payments (side 1/2)</title>
+    <file>BD-10A.xml</file><steps>112</steps>
+    <provenance>HP Business Decisions L10-01..02 (PDF [118, 119]); examples PDF [47]; labels listing status table; ROM-written; see BD10A.listing</provenance>
+    <label key="A">n, A</label>
+    <label key="B">f: i</label>
+    <label key="C">f: PMT</label>
+    <label key="D">PV</label>
+    <label key="E">RESID</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD10A-2</id><name>BD1-10A-2</name>
+    <title>Advance Payments (side 2/2)</title>
+    <file>BD-10A-2.xml</file><steps>23</steps>
+    <provenance>HP Business Decisions L10-01..02 (PDF [118, 119]); examples PDF [47]; labels listing status table; ROM-written; see BD10A.listing</provenance>
+    <label key="A">n, A</label>
+    <label key="B">f: i</label>
+    <label key="C">f: PMT</label>
+    <label key="D">PV</label>
+    <label key="E">RESID</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD11A</id><name>BD1-11A</name>
+    <title>Savings—Different Compounding and Payment Periods (side 1/2)</title>
+    <file>BD-11A.xml</file><steps>112</steps>
+    <provenance>HP Business Decisions L11-01..02 (PDF [120, 121]); examples PDF [49]; labels listing status table; ROM-written; see BD11A.listing</provenance>
+    <label key="A">P/C
+f: #PAY</label>
+    <label key="B">i/100</label>
+    <label key="C">f: PMT</label>
+    <label key="D"></label>
+    <label key="E">f: FV</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD11A-2</id><name>BD1-11A-2</name>
+    <title>Savings—Different Compounding and Payment Periods (side 2/2)</title>
+    <file>BD-11A-2.xml</file><steps>56</steps>
+    <provenance>HP Business Decisions L11-01..02 (PDF [120, 121]); examples PDF [49]; labels listing status table; ROM-written; see BD11A.listing</provenance>
+    <label key="A">P/C
+f: #PAY</label>
+    <label key="B">i/100</label>
+    <label key="C">f: PMT</label>
+    <label key="D"></label>
+    <label key="E">f: FV</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD12A</id><name>BD1-12A</name>
+    <title>Simple Interest/Interest Conversions (side 1/2)</title>
+    <file>BD-12A.xml</file><steps>112</steps>
+    <provenance>HP Business Decisions L12-01..02 (PDF [122, 123]); examples PDF [52, 53]; labels listing status table; ROM-written; see BD12A.listing</provenance>
+    <label key="A">DAYS
+f: C/YR</label>
+    <label key="B">RATE
+f: NOM</label>
+    <label key="C">BEG AMT
+f: EFF</label>
+    <label key="D">INT 360
+f: NOM(cont)</label>
+    <label key="E">INT 365
+f: EFF(cont)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD12A-2</id><name>BD1-12A-2</name>
+    <title>Simple Interest/Interest Conversions (side 2/2)</title>
+    <file>BD-12A-2.xml</file><steps>79</steps>
+    <provenance>HP Business Decisions L12-01..02 (PDF [122, 123]); examples PDF [52, 53]; labels listing status table; ROM-written; see BD12A.listing</provenance>
+    <label key="A">DAYS
+f: C/YR</label>
+    <label key="B">RATE
+f: NOM</label>
+    <label key="C">BEG AMT
+f: EFF</label>
+    <label key="D">INT 360
+f: NOM(cont)</label>
+    <label key="E">INT 365
+f: EFF(cont)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD13A</id><name>BD1-13A</name>
+    <title>Depreciation Schedules (side 1/2)</title>
+    <file>BD-13A.xml</file><steps>112</steps>
+    <provenance>HP Business Decisions L13-01..02 (PDF [124, 125]); examples PDF [58, 59, 60]; labels listing status table; ROM-written; see BD13A.listing</provenance>
+    <label key="A">STO: SBV
+f: Straight line</label>
+    <label key="B">STO: SAL
+f: SOYD</label>
+    <label key="C">STO: LIFE
+f: Declining balance</label>
+    <label key="D">STO: YR
+f: Crossover</label>
+    <label key="E">STO: Factor
+f: Print</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD13A-2</id><name>BD1-13A-2</name>
+    <title>Depreciation Schedules (side 2/2)</title>
+    <file>BD-13A-2.xml</file><steps>108</steps>
+    <provenance>HP Business Decisions L13-01..02 (PDF [124, 125]); examples PDF [58, 59, 60]; labels listing status table; ROM-written; see BD13A.listing</provenance>
+    <label key="A">STO: SBV
+f: Straight line</label>
+    <label key="B">STO: SAL
+f: SOYD</label>
+    <label key="C">STO: LIFE
+f: Declining balance</label>
+    <label key="D">STO: YR
+f: Crossover</label>
+    <label key="E">STO: Factor
+f: Print</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD14A</id><name>BD1-14A</name>
+    <title>Days Between Dates (side 1/2)</title>
+    <file>BD-14A.xml</file><steps>112</steps>
+    <provenance>Converted from the Teenix Business Decisions archive with all card words, headers and checksums preserved. Published examples were checked on the HP-67 and HP-97.</provenance>
+    <label key="A">DT1</label>
+    <label key="B">DT2</label>
+    <label key="C">Actual days</label>
+    <label key="D">30/360 days</label>
+    <label key="E"></label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD14A-2</id><name>BD1-14A-2</name>
+    <title>Days Between Dates (side 2/2)</title>
+    <file>BD-14A-2.xml</file><steps>37</steps>
+    <provenance>Converted from the Teenix Business Decisions archive with all card words, headers and checksums preserved. Published examples were checked on the HP-67 and HP-97.</provenance>
+    <label key="A">DT1</label>
+    <label key="B">DT2</label>
+    <label key="C">Actual days</label>
+    <label key="D">30/360 days</label>
+    <label key="E"></label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD15A</id><name>BD1-15A</name>
+    <title>Bond Price and Yield (side 1/2)</title>
+    <file>BD-15A.xml</file><steps>112</steps>
+    <provenance>Converted from the Teenix Business Decisions archive with all card words, headers and checksums preserved. Published examples were checked on the HP-67 and HP-97.</provenance>
+    <label key="A">PER</label>
+    <label key="B">CR</label>
+    <label key="C">YLD</label>
+    <label key="D">RV</label>
+    <label key="E">PRICE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD15A-2</id><name>BD1-15A-2</name>
+    <title>Bond Price and Yield (side 2/2)</title>
+    <file>BD-15A-2.xml</file><steps>79</steps>
+    <provenance>Converted from the Teenix Business Decisions archive with all card words, headers and checksums preserved. Published examples were checked on the HP-67 and HP-97.</provenance>
+    <label key="A">PER</label>
+    <label key="B">CR</label>
+    <label key="C">YLD</label>
+    <label key="D">RV</label>
+    <label key="E">PRICE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD16A</id><name>BD1-16A</name>
+    <title>Interest at Maturity/Discounted Securities (side 1/2)</title>
+    <file>BD-16A.xml</file><steps>112</steps>
+    <provenance>Converted from the Teenix Business Decisions archive with all card words, headers and checksums preserved. Published examples were checked on the HP-67 and HP-97.</provenance>
+    <label key="A">DIM, DSM
+f: DSM</label>
+    <label key="B">Basis
+f: Discount rate</label>
+    <label key="C">Coupon rate</label>
+    <label key="D">Yield
+f: Yield</label>
+    <label key="E">Price
+f: Price</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD16A-2</id><name>BD1-16A-2</name>
+    <title>Interest at Maturity/Discounted Securities (side 2/2)</title>
+    <file>BD-16A-2.xml</file><steps>52</steps>
+    <provenance>Converted from the Teenix Business Decisions archive with all card words, headers and checksums preserved. Published examples were checked on the HP-67 and HP-97.</provenance>
+    <label key="A">DIM, DSM
+f: DSM</label>
+    <label key="B">Basis
+f: Discount rate</label>
+    <label key="C">Coupon rate</label>
+    <label key="D">Yield
+f: Yield</label>
+    <label key="E">Price
+f: Price</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD17A</id><name>BD1-17A</name>
+    <title>Linear Regression—Exponential Curve Fit (side 1/2)</title>
+    <file>BD-17A.xml</file><steps>112</steps>
+    <provenance>Converted from the Teenix Business Decisions archive with all card words, headers and checksums preserved. Published examples were checked on the HP-67 and HP-97.</provenance>
+    <label key="A">START
+f: a,b,r2</label>
+    <label key="B">x,y
+f: Delete pair</label>
+    <label key="C">y
+f: Delete trend</label>
+    <label key="D">x: Linear y</label>
+    <label key="E">x: Exponential y
+f: Print</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD17A-2</id><name>BD1-17A-2</name>
+    <title>Linear Regression—Exponential Curve Fit (side 2/2)</title>
+    <file>BD-17A-2.xml</file><steps>95</steps>
+    <provenance>Converted from the Teenix Business Decisions archive with all card words, headers and checksums preserved. Published examples were checked on the HP-67 and HP-97.</provenance>
+    <label key="A">START
+f: a,b,r2</label>
+    <label key="B">x,y
+f: Delete pair</label>
+    <label key="C">y
+f: Delete trend</label>
+    <label key="D">x: Linear y</label>
+    <label key="E">x: Exponential y
+f: Print</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD18A</id><name>BD1-18A</name>
+    <title>Multiple Linear Regression (side 1/2)</title>
+    <file>BD-18A.xml</file><steps>112</steps>
+    <provenance>Converted from the Teenix Business Decisions archive with all card words, headers and checksums preserved. Published examples were checked on the HP-67 and HP-97.</provenance>
+    <label key="A">START
+f: Delete</label>
+    <label key="B">x,y,z</label>
+    <label key="C">a,b,c</label>
+    <label key="D">r2</label>
+    <label key="E">x,y: z
+f: Print</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD18A-2</id><name>BD1-18A-2</name>
+    <title>Multiple Linear Regression (side 2/2)</title>
+    <file>BD-18A-2.xml</file><steps>101</steps>
+    <provenance>Converted from the Teenix Business Decisions archive with all card words, headers and checksums preserved. Published examples were checked on the HP-67 and HP-97.</provenance>
+    <label key="A">START
+f: Delete</label>
+    <label key="B">x,y,z</label>
+    <label key="C">a,b,c</label>
+    <label key="D">r2</label>
+    <label key="E">x,y: z
+f: Print</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD20A</id><name>BD1-20A</name>
+    <title>Invoicing</title>
+    <file>BD-20A.xml</file><steps>108</steps>
+    <provenance>Converted from the Teenix Business Decisions archive with all card words, headers and checksums preserved. Published examples were checked on the HP-67 and HP-97.</provenance>
+    <label key="A">START
+f: Subtotal</label>
+    <label key="B">Discount
+f: Grand total</label>
+    <label key="C">Units
+f: Percent</label>
+    <label key="D">Price
+f: Delete</label>
+    <label key="E">Net line total
+f: Print</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD21A</id><name>BD1-21A</name>
+    <title>Payroll (side 1/2)</title>
+    <file>BD-21A.xml</file><steps>112</steps>
+    <provenance>Converted from the Teenix Business Decisions archive with all card words, headers and checksums preserved. Published examples were checked on the HP-67 and HP-97.</provenance>
+    <label key="A">START
+f: Net pay</label>
+    <label key="B">Hours
+f: Totals</label>
+    <label key="C">Overtime hours</label>
+    <label key="D">Federal tax</label>
+    <label key="E">State tax
+f: Print</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD21A-2</id><name>BD1-21A-2</name>
+    <title>Payroll (side 2/2)</title>
+    <file>BD-21A-2.xml</file><steps>45</steps>
+    <provenance>Converted from the Teenix Business Decisions archive with all card words, headers and checksums preserved. Published examples were checked on the HP-67 and HP-97.</provenance>
+    <label key="A">START
+f: Net pay</label>
+    <label key="B">Hours
+f: Totals</label>
+    <label key="C">Overtime hours</label>
+    <label key="D">Federal tax</label>
+    <label key="E">State tax
+f: Print</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>business</pac><id>BD22A</id><name>BD1-22A</name>
+    <title>Inventory</title>
+    <file>BD-22A.xml</file><steps>97</steps>
+    <provenance>Converted from the Teenix Business Decisions archive with all card words, headers and checksums preserved. Published examples were checked on the HP-67 and HP-97.</provenance>
+    <label key="A">START
+f: Minimum</label>
+    <label key="B">Price
+f: Lead time/slack</label>
+    <label key="C">Received
+f: List</label>
+    <label key="D">Issued
+f: Update</label>
+    <label key="E">Order
+f: Print</label>
+  </card>
+</library>

@@ -1,0 +1,524 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="math2" name="HP-65 Math Pac 2" manual="../manuals-hp65/65-math2.pdf" />
+  <card>
+    <pac>math2</pac>
+    <id>Math2-01A</id><name>MATH 2-01A</name>
+    <title>Octal Arithmetic</title>
+    <file>Math2-01A.prog</file>
+    <provenance>Primary HP65 Math Pac 2 p70 listing independently transcribed and keyed through ROM; virtual card write/fresh reload passes all four p7 examples. Serializer omits 19 trailing NOPs.</provenance>
+    <steps>81</steps>
+    <label key="A">+</label>
+    <label key="B">−</label>
+    <label key="C">×</label>
+    <label key="D">÷</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-02A</id><name>MATH 2-02A</name>
+    <title>Integer Base Conversion</title>
+    <file>Math2-02A.prog</file>
+    <provenance>Primary HP65 Math Pac 2 p71 listing independently transcribed and keyed through ROM; virtual card write/fresh reload passes all 2 p8 examples. Serializer omits 15 trailing NOPs.</provenance>
+    <steps>85</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-03A</id><name>MATH 2-03A</name>
+    <title>Base Conversion</title>
+    <file>Math2-03A.prog</file>
+    <provenance>Primary HP65 Math Pac 2 p72 listing independently transcribed and keyed through ROM; virtual card write/fresh reload passes all 4 p10 examples. Serializer omits 7 trailing NOPs.</provenance>
+    <steps>93</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-04A</id><name>MATH 2-04A</name>
+    <title>Complex Arithmetic</title>
+    <file>Math2-04A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 73. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>58</steps>
+    <label key="A">+</label>
+    <label key="B">−</label>
+    <label key="C">×</label>
+    <label key="D">÷</label>
+    <label key="E">x↔y</label>
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-05A</id><name>MATH 2-05A</name>
+    <title>Complex Functions: modulus, square, square root, reciprocal</title>
+    <file>Math2-05A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 74. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>90</steps>
+    <label key="A">|z|</label>
+    <label key="B">z²</label>
+    <label key="C">√z</label>
+    <label key="D">1/z</label>
+    <label key="E">x↔y</label>
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-06A</id><name>MATH 2-06A</name>
+    <title>Complex Functions: integer powers and roots</title>
+    <file>Math2-06A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 75. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>53</steps>
+    <label key="A">zⁿ</label>
+    <label key="B">ⁿ√z</label>
+    <label key="C">x↔y</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-07A</id><name>MATH 2-07A</name>
+    <title>Complex Functions: exponential and logarithms</title>
+    <file>Math2-07A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 76. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>60</steps>
+    <label key="A">eᶻ</label>
+    <label key="B">ln z</label>
+    <label key="C">aᶻ</label>
+    <label key="D">logₐ z</label>
+    <label key="E">x↔y</label>
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-08A</id><name>MATH 2-08A</name>
+    <title>Complex Functions: complex powers, roots and logarithms</title>
+    <file>Math2-08A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 77. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>85</steps>
+    <label key="A">zʷ</label>
+    <label key="B">z^(1/w)</label>
+    <label key="C">log_z w</label>
+    <label key="D">x↔y</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-09A</id><name>MATH 2-09A</name>
+    <title>Complex Trigonometric and Hyperbolic Functions: sine</title>
+    <file>Math2-09A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 78. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>83</steps>
+    <label key="A">sin z</label>
+    <label key="B">sinh z</label>
+    <label key="C">csc z</label>
+    <label key="D">csch z</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-10A</id><name>MATH 2-10A</name>
+    <title>Complex Trigonometric and Hyperbolic Functions: cosine</title>
+    <file>Math2-10A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 79. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>80</steps>
+    <label key="A">cos z</label>
+    <label key="B">cosh z</label>
+    <label key="C">sec z</label>
+    <label key="D">sech z</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-11A</id><name>MATH 2-11A</name>
+    <title>Complex Trigonometric and Hyperbolic Functions: tangent</title>
+    <file>Math2-11A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 80. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>84</steps>
+    <label key="A">tan z</label>
+    <label key="B">tanh z</label>
+    <label key="C">cot z</label>
+    <label key="D">coth z</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-12A</id><name>MATH 2-12A</name>
+    <title>Complex Inverse Trigonometric and Hyperbolic Functions: sine</title>
+    <file>Math2-12A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 81. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A">asin z</label>
+    <label key="B">asinh z</label>
+    <label key="C">acsc z</label>
+    <label key="D">acsch z</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-13A</id><name>MATH 2-13A</name>
+    <title>Complex Inverse Trigonometric and Hyperbolic Functions: cosine</title>
+    <file>Math2-13A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 82. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">acos z</label>
+    <label key="B">acosh z</label>
+    <label key="C">asec z</label>
+    <label key="D">asech z</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-14A</id><name>MATH 2-14A</name>
+    <title>Complex Inverse Trigonometric and Hyperbolic Functions: tangent</title>
+    <file>Math2-14A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 83. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>72</steps>
+    <label key="A">atan z</label>
+    <label key="B">atanh z</label>
+    <label key="C">acot z</label>
+    <label key="D">acoth z</label>
+    <label key="E">x↔y</label>
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-15A</id><name>MATH 2-15A</name>
+    <title>Polynomial Evaluation (Complex)</title>
+    <file>Math2-15A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 84. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>47</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-16A1</id><name>MATH 2-16A1</name>
+    <title>Intersections of a Line and a Conic Section (Card 1)</title>
+    <file>Math2-16A1.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 85. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>97</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-16A2</id><name>MATH 2-16A2</name>
+    <title>Intersections of a Line and a Conic Section (Card 2)</title>
+    <file>Math2-16A2.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 86. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>98</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-17A</id><name>MATH 2-17A</name>
+    <title>Vector Products and Angle Between Vectors</title>
+    <file>Math2-17A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 87. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>96</steps>
+    <label key="A">x1,x2,x3</label>
+    <label key="B">y1,y2,y3</label>
+    <label key="C">x·y</label>
+    <label key="D">x×y</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-18A</id><name>MATH 2-18A</name>
+    <title>Partial Sum and Partial Product</title>
+    <file>Math2-18A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 88. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>57</steps>
+    <label key="A">Σ</label>
+    <label key="B">Π</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-19A1</id><name>MATH 2-19A1</name>
+    <title>Gaussian Quadrature on a Finite Interval (Card 1)</title>
+    <file>Math2-19A1.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 89, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>74</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-19A2</id><name>MATH 2-19A2</name>
+    <title>Gaussian Quadrature on a Finite Interval (Card 2)</title>
+    <file>Math2-19A2.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 90, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>82</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-20A</id><name>MATH 2-20A</name>
+    <title>Gaussian Quadrature on an Infinite Interval</title>
+    <file>Math2-20A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 91, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>76</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-21A</id><name>MATH 2-21A</name>
+    <title>Bessel Function Jₙ(x)</title>
+    <file>Math2-21A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 92, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A">Jn(x)</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-22A</id><name>MATH 2-22A</name>
+    <title>Kelvin Functions</title>
+    <file>Math2-22A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 93, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>62</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-23A</id><name>MATH 2-23A</name>
+    <title>Euler Phi Function</title>
+    <file>Math2-23A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 94, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>57</steps>
+    <label key="A">Φ(n)</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-24A1</id><name>MATH 2-24A1</name>
+    <title>Gamma Function (Card 1)</title>
+    <file>Math2-24A1.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 95, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>95</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-24A2</id><name>MATH 2-24A2</name>
+    <title>Gamma Function (Card 2)</title>
+    <file>Math2-24A2.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 96, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>69</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-25A</id><name>MATH 2-25A</name>
+    <title>Incomplete Gamma Function</title>
+    <file>Math2-25A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 97, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>30</steps>
+    <label key="A">γ(a,x)</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-26A</id><name>MATH 2-26A</name>
+    <title>Error Function and Complementary Error Function</title>
+    <file>Math2-26A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 98, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>44</steps>
+    <label key="A">erf x</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-27A</id><name>MATH 2-27A</name>
+    <title>Confluent Hypergeometric Function</title>
+    <file>Math2-27A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 99, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>35</steps>
+    <label key="A">M</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-28A</id><name>MATH 2-28A</name>
+    <title>Gaussian Hypergeometric Function</title>
+    <file>Math2-28A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 100, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>50</steps>
+    <label key="A">F</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-29A</id><name>MATH 2-29A</name>
+    <title>Chebyshev Polynomial</title>
+    <file>Math2-29A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 101, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>39</steps>
+    <label key="A">Tn(x)</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-30A</id><name>MATH 2-30A</name>
+    <title>Legendre Polynomial</title>
+    <file>Math2-30A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 102, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>46</steps>
+    <label key="A">Pn(x)</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-31A</id><name>MATH 2-31A</name>
+    <title>Hermite Polynomial</title>
+    <file>Math2-31A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 103, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>43</steps>
+    <label key="A">Hn(x)</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-32A</id><name>MATH 2-32A</name>
+    <title>Laguerre Polynomial</title>
+    <file>Math2-32A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 104, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>52</steps>
+    <label key="A">Ln(x)</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-33A</id><name>MATH 2-33A</name>
+    <title>Sine Integral</title>
+    <file>Math2-33A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 105, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>32</steps>
+    <label key="A">Si(x)</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-34A</id><name>MATH 2-34A</name>
+    <title>Cosine Integral</title>
+    <file>Math2-34A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 106, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>47</steps>
+    <label key="A">Ci(x)</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-35A</id><name>MATH 2-35A</name>
+    <title>Exponential Integral</title>
+    <file>Math2-35A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 107, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>40</steps>
+    <label key="A">Ei(x)</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-36A</id><name>MATH 2-36A</name>
+    <title>Fresnel Integrals</title>
+    <file>Math2-36A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 108, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>69</steps>
+    <label key="A">C(x)</label>
+    <label key="B">S(x)</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math2</pac>
+    <id>Math2-37A</id><name>MATH 2-37A</name>
+    <title>Complete Elliptic Integrals</title>
+    <file>Math2-37A.prog</file>
+    <provenance>Transcribed from the HP65 Math2 manual, page 109, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>93</steps>
+    <label key="A">CEI</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+</library>

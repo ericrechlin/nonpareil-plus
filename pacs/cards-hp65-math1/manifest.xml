@@ -1,0 +1,525 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="math1" name="HP-65 Math Pac 1" manual="../manuals-hp65/65-math1.pdf" />
+  <source>https://www.teenix.org/HP65.zip</source>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-01A</id><name>MATH 1-01A</name>
+    <title>Factors of an Integer</title>
+    <file>Math1-01A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved.</provenance>
+    <steps>100</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-02A</id><name>MATH 1-02A</name>
+    <title>Greatest Common Divisor, Least Common Multiple</title>
+    <file>Math1-02A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">GCD</label>
+    <label key="B">LCM</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-03A</id><name>MATH 1-03A</name>
+    <title>Arithmetic and Harmonic Progressions</title>
+    <file>Math1-03A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">aᵢ</label>
+    <label key="B">aₙ</label>
+    <label key="C">Sₙ(d)</label>
+    <label key="D">Sₙ(aₙ)</label>
+    <label key="E">hᵢ</label>
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-04A</id><name>MATH 1-04A</name>
+    <title>Geometric Progression</title>
+    <file>Math1-04A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">gᵢ</label>
+    <label key="B">gₙ</label>
+    <label key="C">Sₙ</label>
+    <label key="D">S</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-05A</id><name>MATH 1-05A</name>
+    <title>Functions of x and y</title>
+    <file>Math1-05A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">yˣ</label>
+    <label key="B">logₓ y</label>
+    <label key="C">y (mod x)</label>
+    <label key="D">ᵧPₓ</label>
+    <label key="E">ᵧCₓ</label>
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-06B</id><name>MATH 1-06B</name>
+    <title>Quadratic Equation</title>
+    <file>Math1-06B.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">a,b,c</label>
+    <label key="B">D ≥ 0</label>
+    <label key="C">D &lt; 0</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-07A</id><name>MATH 1-07A</name>
+    <title>Cubic Equation</title>
+    <file>Math1-07A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-08A</id><name>MATH 1-08A</name>
+    <title>Fourth Degree Polynomial Equation</title>
+    <file>Math1-08A.prog</file>
+    <provenance>Converted from Teenix HP65.zip and corrected against the printed manual.</provenance>
+    <steps>100</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-09A</id><name>MATH 1-09A</name>
+    <title>Fifth Degree Polynomial Equation</title>
+    <file>Math1-09A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-10A</id><name>MATH 1-10A</name>
+    <title>Simultaneous Equations in Two Unknowns</title>
+    <file>Math1-10A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-11A</id><name>MATH 1-11A</name>
+    <title>Simultaneous Equations in Three Unknowns</title>
+    <file>Math1-11A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-12A</id><name>MATH 1-12A</name>
+    <title>Synthetic Division</title>
+    <file>Math1-12A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-13A</id><name>MATH 1-13A</name>
+    <title>Rectangular, Spherical Conversions</title>
+    <file>Math1-13A.prog</file>
+    <provenance>Converted from Teenix HP65.zip and corrected against the printed manual.</provenance>
+    <steps>100</steps>
+    <label key="A">R → S</label>
+    <label key="B">S → R</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-14A</id><name>MATH 1-14A</name>
+    <title>Translation and/or Rotation of Coordinate Axes</title>
+    <file>Math1-14A.prog</file>
+    <provenance>Converted from Teenix HP65.zip and corrected against the printed manual.</provenance>
+    <steps>100</steps>
+    <label key="A">x₀,y₀</label>
+    <label key="B">T</label>
+    <label key="C">θ</label>
+    <label key="D">R</label>
+    <label key="E">T &amp; R</label>
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-15A</id><name>MATH 1-15A</name>
+    <title>Angle Conversions</title>
+    <file>Math1-15A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">DEG</label>
+    <label key="B">RAD</label>
+    <label key="C">GRD</label>
+    <label key="D">MIL</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-16A</id><name>MATH 1-16A</name>
+    <title>Secondary Values of Inverse Trigonometric Functions</title>
+    <file>Math1-16A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">SIN⁻¹</label>
+    <label key="B">COS⁻¹</label>
+    <label key="C">TAN⁻¹</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-17A</id><name>MATH 1-17A</name>
+    <title>Trigonometric Functions</title>
+    <file>Math1-17A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">COT</label>
+    <label key="B">SEC</label>
+    <label key="C">CSC</label>
+    <label key="D">ARC</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-18A</id><name>MATH 1-18A</name>
+    <title>Hyperbolic Functions</title>
+    <file>Math1-18A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">SINH</label>
+    <label key="B">COSH</label>
+    <label key="C">TANH</label>
+    <label key="D">1/x</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-19A</id><name>MATH 1-19A</name>
+    <title>Inverse Hyperbolic Functions</title>
+    <file>Math1-19A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">SINH⁻¹</label>
+    <label key="B">COSH⁻¹</label>
+    <label key="C">TANH⁻¹</label>
+    <label key="D">1/x</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-20A</id><name>MATH 1-20A</name>
+    <title>Solution of a Triangle (a,b,c or a,b,C)</title>
+    <file>Math1-20A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">a,b,c</label>
+    <label key="B">a,b,C</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-21A</id><name>MATH 1-21A</name>
+    <title>Solution of a Triangle (a,A,C or a,B,C)</title>
+    <file>Math1-21A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">a,A,C</label>
+    <label key="B">a,B,C</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-22A</id><name>MATH 1-22A</name>
+    <title>Solution of a Triangle (B,b,c)</title>
+    <file>Math1-22A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-23B</id><name>MATH 1-23B</name>
+    <title>Spherical Triangles</title>
+    <file>Math1-23B.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">A,b,c</label>
+    <label key="B">a,b,c</label>
+    <label key="C">ANGLES</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-24A</id><name>MATH 1-24A</name>
+    <title>Area of a Triangle</title>
+    <file>Math1-24A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">a,b,c</label>
+    <label key="B">a,b,C</label>
+    <label key="C">a,B,C</label>
+    <label key="D">x₁,x₂,x₃</label>
+    <label key="E">y₁,y₂,y₃</label>
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-25A</id><name>MATH 1-25A</name>
+    <title>Area of a Polygon</title>
+    <file>Math1-25A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-26A</id><name>MATH 1-26A</name>
+    <title>Circle Determined by Three Points</title>
+    <file>Math1-26A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">x₁,y₁</label>
+    <label key="B">x₂,y₂</label>
+    <label key="C">x₃,y₃</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-27A</id><name>MATH 1-27A</name>
+    <title>Equally Spaced Points on a Circle</title>
+    <file>Math1-27A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-28A</id><name>MATH 1-28A</name>
+    <title>Polygons Inscribed in and Circumscribed About a Circle</title>
+    <file>Math1-28A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">r,n</label>
+    <label key="B">s₁</label>
+    <label key="C">A₁</label>
+    <label key="D">s₂</label>
+    <label key="E">A₂</label>
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-29A</id><name>MATH 1-29A</name>
+    <title>Unit Conversions: Temperature, Length, Mass</title>
+    <file>Math1-29A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">C → F</label>
+    <label key="B">ft,in → cm</label>
+    <label key="C">lb → kg</label>
+    <label key="D">INV</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-30A</id><name>MATH 1-30A</name>
+    <title>Unit Conversions: Distance, Volume, Area</title>
+    <file>Math1-30A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">mi → km</label>
+    <label key="B">gal → ltr</label>
+    <label key="C">yd → m</label>
+    <label key="D">ac → ft²</label>
+    <label key="E">INV</label>
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-31A</id><name>MATH 1-31A</name>
+    <title>Polynomial Evaluation (Real)</title>
+    <file>Math1-31A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-32A</id><name>MATH 1-32A</name>
+    <title>Linear and Lagrangian Interpolations</title>
+    <file>Math1-32A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-34A</id><name>MATH 1-34A</name>
+    <title>Numerical Integration (Discrete Case)</title>
+    <file>Math1-34A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">h,f₀</label>
+    <label key="B">fᵢ</label>
+    <label key="C">I₁</label>
+    <label key="D">fᵢ,fᵢ₊₁</label>
+    <label key="E">I₂</label>
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-38A</id><name>MATH 1-38A</name>
+    <title>Determinant and Characteristic Equation of a 3 x 3 Matrix</title>
+    <file>Math1-38A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-39A</id><name>MATH 1-39A</name>
+    <title>2 x 2 Matrix Operations</title>
+    <file>Math1-39A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">A</label>
+    <label key="B">B</label>
+    <label key="C">+</label>
+    <label key="D">−</label>
+    <label key="E">×</label>
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-33A</id><name>MATH 1-33A</name>
+    <title>Finite Difference Interpolation</title>
+    <file>Math1-33A.prog</file>
+    <provenance>Converted from Teenix HP65.zip and corrected against the printed manual.</provenance>
+    <steps>100</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-40A</id><name>MATH 1-40A</name>
+    <title>3 x 3 Matrix Inversion</title>
+    <file>Math1-40A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-35A</id><name>MATH 1-35A</name>
+    <title>Simpson’s Rule for Numerical Integration</title>
+    <file>Math1-35A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-36A</id><name>MATH 1-36A</name>
+    <title>First Order Differential Equation</title>
+    <file>Math1-36A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>math1</pac>
+    <id>Math1-37A</id><name>MATH 1-37A</name>
+    <title>Roots of f(x)=0 in an Interval</title>
+    <file>Math1-37A.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. Published examples were checked on the HP-65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+</library>

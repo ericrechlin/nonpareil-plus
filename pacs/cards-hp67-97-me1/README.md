@@ -1,0 +1,24 @@
+# Mechanical Engineering Pac I — published-example execution corpus
+
+All 23 programs have selected published-example execution coverage: 50 accepted sides (48 exact archive sides and 2 primary-manual ROM-written replacements). Official model-specific edition identity is not established; execution on both models does not establish official pack equivalence.
+
+Primary manual `../manuals-hp67-97/67-me.pdf` supplies the independent numerical oracles. Coverage:04 both fatigue-example results;05 cantilever example2 at50 and90 inches;06 simply supported example1 at24 and60 inches;07 fixed beam example1 at114 inches;08 propped cantilever example2 at90 inches. All four beam outputs are checked at those points.15 checks tangential force and the final displayed axial force for helical and spiral-pinion examples including reversed rotation; intermediate printed forces and worm example are not claimed.16 checks tooth thickness, involute, flank angle and pin measurements; the intermediate printed pitch diameter is not checked. Printed output itself is not verified.
+
+Each included source is loaded into fresh HP67/97 ROM simulations. For 19 archive programs, the HP97 ROM SST listing is separately keyed, run, ROM-written and reloaded on both models. Program12 uses the primary listing for its equivalent twentieth stamping workflow. Programs02/10/23 instead have full multi-card source workflows. No source words were repaired or invented. Source integrity checks are separate from numerical execution. Archive paths/sizes were inspected before conversion; no archive code was executed.
+
+Expanded selected coverage:03 stress-example final rotation and rotated shear only;18 underdamped frequency, critical damping and acceleration samples0..1 seconds;19 resonant frequency, phase and acceleration samples6..10 seconds (intermediate printed positions/velocities not claimed);20 ideal-gas example1 and Redlich-Kwong examples3/4;21 both examples;22 heat-exchanger pressure loss only (Reynolds number/friction outputs not checked). Source flag0 is normalized by physical CF0 before choosing ideal-gas mode; vibration scenarios explicitly select radians as required by the primary manual and archived card status. These setup operations do not alter source instructions.
+
+Next coverage:01 vector direction, cross product and projection;02 full four-side rectangular-section workflow (final product/principal/centroid inertia);09 spring example final design outputs;10 full three-side function-generation workflow;11 output-link and connector examples;13 first four harmonic cam positions;14 first two harmonic and cycloidal positions;17 all three published belt lengths. Printed intermediate quantities not explicitly asserted are not claimed.
+
+02/10 are direct fresh HP67/97 source workflows only, with no ROM-stamp/reload claim.10 uses the manual-required user-supplied square-root function: physical replacement of the empty function RTN with GTO0 and LBL0/sqrt/RTN in unused padding106–108; source XML remains exact and unchanged.09 normalizes flag0 then selects ferrous mode;11 normalizes flag0 for output-link mode. These physical setup operations are recorded in the scenarios.
+
+At the21-program checkpoint,12 and23 were excluded pending investigation.
+
+Final ME checkpoint:23/23 programs have selected published numerical execution coverage on fresh HP67 and HP97. This is not exhaustive coverage of every program branch, automatic printed table, or model-specific official edition equivalence.20 programs have ROM key-entry/write/reload workflows;02/10/23 have multi-card source execution only. The generic stamping description above applies to those20 workflows.
+
+12 uses two separately identified ROM-written sides from the complete192-instruction primary listing (PDF200–201, printed L12-01/02). Both original archive sides remain unchanged under manual-slider-source/, excluded from the library. Their second-side mismatch fails the published angular velocity (0.08 versus143.62) on both models; this is retained as an intended numerical negative control. The primary replacement passes the selected angle, velocity and acceleration examples on both models after ROM write/reload.
+
+23 runs the full four-side heat-exchanger workflow: counterflow, physically infeasible parallel/parallel-counterflow, crossflow AU39383.22 and area1575.33, then counterflow example2. The primary page170 stores effectiveness in I, not0; the earlier research scenario was wrong. Physical CLX clears the published Error/Crd states; expected -0.23/-0.06 preserved values are asserted. Source flag1 is normalized and flow mode selected with physical keys. No source byte changes were needed. HP97 displays Error. while HP67 displays Error, so the otherwise identical scenarios differ only in error spelling.
+
+The final run covered 67 focused tests. The 50 accepted sides include 48
+archived sides and two replacements transcribed from the manual.

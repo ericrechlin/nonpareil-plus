@@ -1,0 +1,527 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="finance" name="HP-65 Finance Pac 1" manual="../manuals-hp65/65-finance.pdf" />
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-01A</id><name>FIN 1-01A</name>
+    <title>Compound Amount</title>
+    <file>Fin1-01A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 131, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>84</steps>
+    <label key="A">n</label>
+    <label key="B">i</label>
+    <label key="C" />
+    <label key="D">PV</label>
+    <label key="E">FV</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-02A</id><name>FIN 1-02A</name>
+    <title>Direct Reduction Loan; Solve for n, PMT or PV</title>
+    <file>Fin1-02A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 132, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>82</steps>
+    <label key="A">n</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D">PV</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-03A</id><name>FIN 1-03A</name>
+    <title>Direct Reduction Loan; Solve for i</title>
+    <file>Fin1-03A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 133, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>80</steps>
+    <label key="A">n</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D">PV</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-04A</id><name>FIN 1-04A</name>
+    <title>Direct Reduction Loan with Balloon Payment; Solve for n, PMT, PV or BAL</title>
+    <file>Fin1-04A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 134, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">n</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D">PV</label>
+    <label key="E">BAL</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-05A</id><name>FIN 1-05A</name>
+    <title>Direct Reduction Loan with Balloon Payment; Solve for i</title>
+    <file>Fin1-05A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 135, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>92</steps>
+    <label key="A">n</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D">PV</label>
+    <label key="E">BAL</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-06A</id><name>FIN 1-06A</name>
+    <title>Sinking Fund; Solve for n, PMT or FV</title>
+    <file>Fin1-06A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 136, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>79</steps>
+    <label key="A">n</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D" />
+    <label key="E">FV</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-07A</id><name>FIN 1-07A</name>
+    <title>Sinking Fund; Solve for i</title>
+    <file>Fin1-07A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 137, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>93</steps>
+    <label key="A">n</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D" />
+    <label key="E">FV</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-08A</id><name>FIN 1-08A</name>
+    <title>Periodic Savings, Annuity Due; Solve for n, PMT or FV</title>
+    <file>Fin1-08A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 138, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>90</steps>
+    <label key="A">n</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D" />
+    <label key="E">FV</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-09A</id><name>FIN 1-09A</name>
+    <title>Periodic Savings, Annuity Due; Solve for i</title>
+    <file>Fin1-09A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 139, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>94</steps>
+    <label key="A">n</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D" />
+    <label key="E">FV</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-10A</id><name>FIN 1-10A</name>
+    <title>Present Value, Annuity Due; Solve for n, PMT or PV</title>
+    <file>Fin1-10A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 140, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>92</steps>
+    <label key="A">n</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D">PV</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-11A</id><name>FIN 1-11A</name>
+    <title>Present Value, Annuity Due; Solve for i</title>
+    <file>Fin1-11A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 141, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>85</steps>
+    <label key="A">n</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D">PV</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-12A</id><name>FIN 1-12A</name>
+    <title>Present Value, Annuity Due with Balloon; Solve for n, PMT, PV or BAL</title>
+    <file>Fin1-12A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 142, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">n</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D">PV</label>
+    <label key="E">BAL</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-13A</id><name>FIN 1-13A</name>
+    <title>Present Value, Annuity Due with Balloon; Solve for i</title>
+    <file>Fin1-13A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 143, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>97</steps>
+    <label key="A">n</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D">PV</label>
+    <label key="E">BAL</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-14A</id><name>FIN 1-14A</name>
+    <title>Savings - Compounding Periods Different from Payment Periods</title>
+    <file>Fin1-14A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 144, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">#PAY,P/C</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D" />
+    <label key="E">FV</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-15A</id><name>FIN 1-15A</name>
+    <title>Nominal to Effective / Effective to Nominal Rate Conversion</title>
+    <file>Fin1-15A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 145, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>95</steps>
+    <label key="A">C/YR</label>
+    <label key="B">NOM</label>
+    <label key="C">EFF</label>
+    <label key="D">NOM(cont)</label>
+    <label key="E">EFF(cont)</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-16A</id><name>FIN 1-16A</name>
+    <title>Direct Reduction Loan; Accumulated Interest / Remaining Balance</title>
+    <file>Fin1-16A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 146, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>89</steps>
+    <label key="A">J,K</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D">PV</label>
+    <label key="E">INT,BAL</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-17A</id><name>FIN 1-17A</name>
+    <title>Direct Reduction Loan; Amortization Schedule</title>
+    <file>Fin1-17A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 147, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>95</steps>
+    <label key="A">K</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D">PV</label>
+    <label key="E">SKED</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-18A1</id><name>FIN 1-18A1</name>
+    <title>Add-On Rate Installment Loan (Card 1)</title>
+    <file>Fin1-18A1.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 148, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>51</steps>
+    <label key="A">N</label>
+    <label key="B">ODD</label>
+    <label key="C">AIR</label>
+    <label key="D">AMT</label>
+    <label key="E">PMT,FC</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-18A2</id><name>FIN 1-18A2</name>
+    <title>Add-On Rate Installment Loan (Card 2)</title>
+    <file>Fin1-18A2.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 149, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>96</steps>
+    <label key="A">APR</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-19A</id><name>FIN 1-19A</name>
+    <title>Constant Payment to Principal Loan Amortization Schedule</title>
+    <file>Fin1-19A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 150, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>79</steps>
+    <label key="A">K</label>
+    <label key="B">i</label>
+    <label key="C">CPP</label>
+    <label key="D">PV</label>
+    <label key="E">SKED</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-20A</id><name>FIN 1-20A</name>
+    <title>Interest Rebate - Rule of 78's</title>
+    <file>Fin1-20A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 151, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>47</steps>
+    <label key="A">N</label>
+    <label key="B">K</label>
+    <label key="C">PMT</label>
+    <label key="D">FC</label>
+    <label key="E">REB
+BAL</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-21A1</id><name>FIN 1-21A1</name>
+    <title>Internal Rate of Return; up to 12 Cash Flows (Card 1)</title>
+    <file>Fin1-21A1.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 152, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">CF
+MAX</label>
+    <label key="B">CF</label>
+    <label key="C">INV</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-21A2</id><name>FIN 1-21A2</name>
+    <title>Internal Rate of Return; up to 12 Cash Flows (Card 2)</title>
+    <file>Fin1-21A2.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 153, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>97</steps>
+    <label key="A">IRR</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-22A</id><name>FIN 1-22A</name>
+    <title>Internal Rate of Return; up to 7 Cash Flows</title>
+    <file>Fin1-22A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 154, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A">CF</label>
+    <label key="B">INV</label>
+    <label key="C">IRR</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-23A</id><name>FIN 1-23A</name>
+    <title>Discounted Cash Flow Analysis - Net Present Value</title>
+    <file>Fin1-23A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 155, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>63</steps>
+    <label key="A">INV</label>
+    <label key="B">i</label>
+    <label key="C">#</label>
+    <label key="D">CF→NPV</label>
+    <label key="E">n</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-24A</id><name>FIN 1-24A</name>
+    <title>Straight Line Depreciation Schedule</title>
+    <file>Fin1-24A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 156, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>81</steps>
+    <label key="A">SBV</label>
+    <label key="B">SAL</label>
+    <label key="C">LIFE</label>
+    <label key="D">YR</label>
+    <label key="E">SKED</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-25A</id><name>FIN 1-25A</name>
+    <title>Sum-of-the-Years' Digits Depreciation Schedule</title>
+    <file>Fin1-25A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 157, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">SBV</label>
+    <label key="B">SAL</label>
+    <label key="C">LIFE</label>
+    <label key="D">YR</label>
+    <label key="E">SKED</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-26A</id><name>FIN 1-26A</name>
+    <title>Variable Rate Declining Balance Depreciation Schedule</title>
+    <file>Fin1-26A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 158, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">SBV
+SAL</label>
+    <label key="B">LIFE</label>
+    <label key="C">FACT</label>
+    <label key="D">YR</label>
+    <label key="E">SKED</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-27A</id><name>FIN 1-27A</name>
+    <title>Crossover Point - Declining Balance to Straight Line</title>
+    <file>Fin1-27A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 159, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>98</steps>
+    <label key="A">SBV</label>
+    <label key="B">SAL</label>
+    <label key="C">LIFE</label>
+    <label key="D">FACT</label>
+    <label key="E">CROSS</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-28A</id><name>FIN 1-28A</name>
+    <title>Days Between Dates (Actual)</title>
+    <file>Fin1-28A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 160, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A">DT1</label>
+    <label key="B">DT2</label>
+    <label key="C">DAYS</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-29A</id><name>FIN 1-29A</name>
+    <title>Days Between Dates (30/360 Basis)</title>
+    <file>Fin1-29A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 161, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>88</steps>
+    <label key="A">DT 1</label>
+    <label key="B">DT 2</label>
+    <label key="C">DAYS</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-30A</id><name>FIN 1-30A</name>
+    <title>Bond Price</title>
+    <file>Fin1-30A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 162, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>97</steps>
+    <label key="A">PER</label>
+    <label key="B">CR</label>
+    <label key="C">YLD</label>
+    <label key="D">RV</label>
+    <label key="E">PRICE</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-31A</id><name>FIN 1-31A</name>
+    <title>Bond Yield (One or More Remaining Coupon Periods)</title>
+    <file>Fin1-31A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 163, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>96</steps>
+    <label key="A">PER</label>
+    <label key="B">CR</label>
+    <label key="C">PRICE</label>
+    <label key="D">RV</label>
+    <label key="E">YLD</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-32B</id><name>FIN 1-32B</name>
+    <title>Bond Yield (Less than One Remaining Coupon Period)</title>
+    <file>Fin1-32B.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 164, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>55</steps>
+    <label key="A">PER</label>
+    <label key="B">CR</label>
+    <label key="C">PRICE</label>
+    <label key="D">RV</label>
+    <label key="E">YLD</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-33A</id><name>FIN 1-33A</name>
+    <title>Accrued Simple Interest</title>
+    <file>Fin1-33A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 165, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>44</steps>
+    <label key="A">DAYS</label>
+    <label key="B">RATE</label>
+    <label key="C">BEG AMT</label>
+    <label key="D">INT 360</label>
+    <label key="E">INT 365</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-34A</id><name>FIN 1-34A</name>
+    <title>Linear Regression (Trend Line)</title>
+    <file>Fin1-34A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 166, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>94</steps>
+    <label key="A">START</label>
+    <label key="B">x</label>
+    <label key="C">y</label>
+    <label key="D">b,m,r²</label>
+    <label key="E">x→y</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-35A</id><name>FIN 1-35A</name>
+    <title>Exponential Curve Fit (Growth Curve)</title>
+    <file>Fin1-35A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 167, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A">START</label>
+    <label key="B">x</label>
+    <label key="C">y</label>
+    <label key="D">b,m,r²</label>
+    <label key="E">x→y</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-36A</id><name>FIN 1-36A</name>
+    <title>Total, Average, and Percent of Total</title>
+    <file>Fin1-36A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 168, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>98</steps>
+    <label key="A">START</label>
+    <label key="B">x</label>
+    <label key="C">TOT</label>
+    <label key="D">AVG</label>
+    <label key="E">%</label>
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-37A</id><name>FIN 1-37A</name>
+    <title>Moving Averages</title>
+    <file>Fin1-37A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 169, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>94</steps>
+    <label key="A">#</label>
+    <label key="B">x</label>
+    <label key="C">AVG</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>finance</pac>
+    <id>Fin1-38A</id><name>FIN 1-38A</name>
+    <title>Invoicing</title>
+    <file>Fin1-38A.prog</file>
+    <provenance>Transcribed from the HP-65 Finance Pac 1 manual, page 170, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>54</steps>
+    <label key="A">START</label>
+    <label key="B">DISC</label>
+    <label key="C">#</label>
+    <label key="D">PRICE</label>
+    <label key="E">N,S,CS,G</label>
+  </card>
+</library>

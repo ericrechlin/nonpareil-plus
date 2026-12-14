@@ -1,0 +1,446 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="surveying" name="HP-65 Surveying Pac 1" manual="../manuals-hp65/65-surveying.pdf" />
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-01A</id><name>SURV 1-01A</name>
+    <title>Field Angle Traverse</title>
+    <file>Surv1-01A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 102, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>87</steps>
+    <label key="A">BEG N-E</label>
+    <label key="B">ANGLE</label>
+    <label key="C">DEFL</label>
+    <label key="D">DIST</label>
+    <label key="E">N-E</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-02A</id><name>SURV 1-02A</name>
+    <title>Bearing Traverse</title>
+    <file>Surv1-02A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 103, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A">BEG N-E</label>
+    <label key="B">BRG</label>
+    <label key="C">QUAD</label>
+    <label key="D">DIST</label>
+    <label key="E">N-E</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-03A</id><name>SURV 1-03A</name>
+    <title>Closure for Field Angle and Bearing Traverses</title>
+    <file>Surv1-03A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 104, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>79</steps>
+    <label key="A">CLOSING N-E</label>
+    <label key="B">AREA</label>
+    <label key="C">DIST-BRG</label>
+    <label key="D">TOT DIST</label>
+    <label key="E">PRCSN</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-04A</id><name>SURV 1-04A</name>
+    <title>Inverse from Coordinates</title>
+    <file>Surv1-04A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 105, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">BEG N-E</label>
+    <label key="B">NEXT N-E</label>
+    <label key="C">DIST</label>
+    <label key="D">BRG-QUAD</label>
+    <label key="E">AREA-TOT DIST</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-05A</id><name>SURV 1-05A</name>
+    <title>Sideshots</title>
+    <file>Surv1-05A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 106, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>89</steps>
+    <label key="A">REF BRG-OCC N-E</label>
+    <label key="B">ANGLE</label>
+    <label key="C">DEFL</label>
+    <label key="D">DIST</label>
+    <label key="E">SIDESHOT N-E</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-06A</id><name>SURV 1-06A</name>
+    <title>Coordinate Transformation</title>
+    <file>Surv1-06A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 107, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>71</steps>
+    <label key="A">OLD N-E NEW N-E</label>
+    <label key="B">ROTATION ANGLE</label>
+    <label key="C">SCALE FACTOR</label>
+    <label key="D">NEXT N-E</label>
+    <label key="E">TRNSFRMD N-E</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-07A</id><name>SURV 1-07A</name>
+    <title>Compass Rule Adjustment</title>
+    <file>Surv1-07A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 108, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>72</steps>
+    <label key="A">UNADJ N</label>
+    <label key="B">UNADJ E</label>
+    <label key="C">ADJ N</label>
+    <label key="D">ADJ E</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-08A</id><name>SURV 1-08A</name>
+    <title>Transit Rule Adjustment</title>
+    <file>Surv1-08A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 109, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>95</steps>
+    <label key="A">START</label>
+    <label key="B">UNADJ N</label>
+    <label key="C">UNADJ E</label>
+    <label key="D">PRE-ADJUST</label>
+    <label key="E">ADJ N-E</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-09A</id><name>SURV 1-09A</name>
+    <title>Two Instrument Radial Survey</title>
+    <file>Surv1-09A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 110, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>98</steps>
+    <label key="A">POINT 1 N-E</label>
+    <label key="B">POINT 2 N-E</label>
+    <label key="C">POINT 1 BRG-DIST</label>
+    <label key="D">POINT 2 BRG-DIST</label>
+    <label key="E">N-E</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-10A</id><name>SURV 1-10A</name>
+    <title>Curve Solution—Given Δ &amp; R or Δ &amp; T</title>
+    <file>Surv1-10A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 111, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>85</steps>
+    <label key="A">CENTRAL ANGLE</label>
+    <label key="B">RADIUS</label>
+    <label key="C">TANGENT</label>
+    <label key="D">AREA</label>
+    <label key="E">CURVE</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-11A</id><name>SURV 1-11A</name>
+    <title>Curve Solution—Given R &amp; T or R &amp; L</title>
+    <file>Surv1-11A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 112, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>91</steps>
+    <label key="A">RADIUS</label>
+    <label key="B">TANGENT</label>
+    <label key="C">ARC LENGTH</label>
+    <label key="D">AREA</label>
+    <label key="E">CURVE</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-12A</id><name>SURV 1-12A</name>
+    <title>Curve Solution—Given Δ &amp; C or R &amp; C</title>
+    <file>Surv1-12A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 113, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>92</steps>
+    <label key="A">CHORD</label>
+    <label key="B">CENTRAL ANGLE</label>
+    <label key="C">RADIUS</label>
+    <label key="D">AREA</label>
+    <label key="E">CURVE</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-13A</id><name>SURV 1-13A</name>
+    <title>Elevations Along a Vertical Curve</title>
+    <file>Surv1-13A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 114, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>74</steps>
+    <label key="A">BEG-END GRADE (%)</label>
+    <label key="B">BEG STA-ELEV &amp; L</label>
+    <label key="C">NEXT STATION</label>
+    <label key="D">MAX-MIN</label>
+    <label key="E">ELEV-STA</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-14A</id><name>SURV 1-14A</name>
+    <title>Horizontal Curve Layout</title>
+    <file>Surv1-14A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 115, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>43</steps>
+    <label key="A">RADIUS</label>
+    <label key="B">PC STA</label>
+    <label key="C">NEXT STATION</label>
+    <label key="D">DEFL ANG</label>
+    <label key="E">CHORD</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-15A</id><name>SURV 1-15A</name>
+    <title>Triangle Solution—Given SSS or SAS</title>
+    <file>Surv1-15A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 116, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>94</steps>
+    <label key="A">SIDE</label>
+    <label key="B">ANGLE</label>
+    <label key="C">SSS</label>
+    <label key="D">SAS</label>
+    <label key="E">AREA</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-16A</id><name>SURV 1-16A</name>
+    <title>Triangle Solution—Given SSA</title>
+    <file>Surv1-16A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 117, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>98</steps>
+    <label key="A">SIDE</label>
+    <label key="B">ANGLE</label>
+    <label key="C">SOLN A</label>
+    <label key="D">SOLN B</label>
+    <label key="E">AREA</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-17A</id><name>SURV 1-17A</name>
+    <title>Triangle Solution—Given ASA or AAS</title>
+    <file>Surv1-17A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 118, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>83</steps>
+    <label key="A">SIDE</label>
+    <label key="B">ANGLE</label>
+    <label key="C">ASA</label>
+    <label key="D">AAS</label>
+    <label key="E">AREA</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-18A</id><name>SURV 1-18A</name>
+    <title>Bearing-Bearing Intersect</title>
+    <file>Surv1-18A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 119, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>94</steps>
+    <label key="A">POINT 1 N-E</label>
+    <label key="B">POINT 2 N-E</label>
+    <label key="C">LINE 1 BRG-QUAD</label>
+    <label key="D">LINE 2 BRG-QUAD</label>
+    <label key="E">N-E SOLN</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-19A</id><name>SURV 1-19A</name>
+    <title>Bearing-Distance Intersect</title>
+    <file>Surv1-19A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 120, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>95</steps>
+    <label key="A">POINT 1 N-E</label>
+    <label key="B">POINT 2 N-E</label>
+    <label key="C">LINE 1 BRG-QUAD</label>
+    <label key="D">LINE 2 DIST</label>
+    <label key="E">N-E SOLN</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-20A</id><name>SURV 1-20A</name>
+    <title>Distance-Distance Intersect</title>
+    <file>Surv1-20A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 121, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>64</steps>
+    <label key="A">POINT 1 N-E</label>
+    <label key="B">POINT 2 N-E</label>
+    <label key="C">LINE 1 DIST</label>
+    <label key="D">LINE 2 DIST</label>
+    <label key="E">N-E SOLN</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-21A</id><name>SURV 1-21A</name>
+    <title>Distance From a Point to a Line</title>
+    <file>Surv1-21A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 122, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>92</steps>
+    <label key="A">BASE N-E</label>
+    <label key="B">LINE BRG-QUAD</label>
+    <label key="C">OFFSET N-E</label>
+    <label key="D">N-E SOLN</label>
+    <label key="E">DIST SOLN</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-22A</id><name>SURV 1-22A</name>
+    <title>Taping Corrections</title>
+    <file>Surv1-22A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 123, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>91</steps>
+    <label key="A">LBS PULL</label>
+    <label key="B">TEMP</label>
+    <label key="C">SLOPE DIST</label>
+    <label key="D">ZNTH ANG SOLN</label>
+    <label key="E">ΔELEV SOLN</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-23A</id><name>SURV 1-23A</name>
+    <title>EDM Slope Reduction—Given Zenith Angle</title>
+    <file>Surv1-23A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 124, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A">S DIST</label>
+    <label key="B">ZNTH ANG</label>
+    <label key="C">HI DM-HT RFT</label>
+    <label key="D">HI INST-HT TGT</label>
+    <label key="E">H DIST-ΔEL SOLN</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-24A</id><name>SURV 1-24A</name>
+    <title>EDM Slope Reduction—Given Δ Elevation</title>
+    <file>Surv1-24A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 125, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>75</steps>
+    <label key="A">S DIST</label>
+    <label key="B">HI DM</label>
+    <label key="C">HT RFT</label>
+    <label key="D">ΔELEV</label>
+    <label key="E">H DIST SOLN</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-25A</id><name>SURV 1-25A</name>
+    <title>Field Angle Check</title>
+    <file>Surv1-25A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 126, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A">REF AZ</label>
+    <label key="B">ANGLE LT-RT</label>
+    <label key="C">DEFL LT-RT</label>
+    <label key="D">BEARING SOLN</label>
+    <label key="E">ANG COR SOLN</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-26A</id><name>SURV 1-26A</name>
+    <title>Stadia Reductions</title>
+    <file>Surv1-26A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 127, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>62</steps>
+    <label key="A">STATION ELEV-HI</label>
+    <label key="B">ZENITH ANGLE</label>
+    <label key="C">ROD INTERVAL</label>
+    <label key="D">ROD READING</label>
+    <label key="E">DIST-ELEV SOLN</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-27A</id><name>SURV 1-27A</name>
+    <title>Three Wire Leveling</title>
+    <file>Surv1-27A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 128, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>91</steps>
+    <label key="A">STARTING ELEV-K</label>
+    <label key="B">BACK SIGHT</label>
+    <label key="C">FORE SIGHT</label>
+    <label key="D">U,C,L READING</label>
+    <label key="E">SOLN</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-28A</id><name>SURV 1-28A</name>
+    <title>Slope Staking—Given Centerline Terrain Elevation</title>
+    <file>Surv1-28A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 129, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>80</steps>
+    <label key="A">HG DIST-SLOPE</label>
+    <label key="B">CL T ELEV-HG ELEV</label>
+    <label key="C">S DIST-VERT ANG</label>
+    <label key="D">H DIST-Δh</label>
+    <label key="E">SOLN</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-29A</id><name>SURV 1-29A</name>
+    <title>Slope Staking—Given Centerline Cut/Fill</title>
+    <file>Surv1-29A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 130, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>80</steps>
+    <label key="A">HG DIST-SLOPE</label>
+    <label key="B">CL C OR F-V DROP</label>
+    <label key="C">S DIST-VERT ANG</label>
+    <label key="D">H DIST-Δh</label>
+    <label key="E">SOLN</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-30A</id><name>SURV 1-30A</name>
+    <title>Azimuth of the Sun</title>
+    <file>Surv1-30A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 131, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>84</steps>
+    <label key="A">TIME-T ZONE</label>
+    <label key="B">DECLIN-HR DIFF</label>
+    <label key="C">LATITUDE</label>
+    <label key="D">VERT ANG TO SUN</label>
+    <label key="E">AZIMUTH SOLN</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-31A</id><name>SURV 1-31A</name>
+    <title>Predetermined Area—Line Through a Point</title>
+    <file>Surv1-31A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 132, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">REQUIRED AREA</label>
+    <label key="B">POINT 1 N-E</label>
+    <label key="C">POINT 2 N-E</label>
+    <label key="D">BRG-QUAD</label>
+    <label key="E">N-E SOLN</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-32A</id><name>SURV 1-32A</name>
+    <title>Predetermined Area—Two Sides Parallel</title>
+    <file>Surv1-32A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 133, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">REQUIRED AREA</label>
+    <label key="B">BASE 1 LENGTH</label>
+    <label key="C">ANGLE TO SIDE 1</label>
+    <label key="D">ANGLE TO SIDE 2</label>
+    <label key="E">SOLN</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-33A</id><name>SURV 1-33A</name>
+    <title>Volume By Average End Area</title>
+    <file>Surv1-33A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 134, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>87</steps>
+    <label key="A">ELEV FROM CL</label>
+    <label key="B">DIST FROM CL</label>
+    <label key="C">STA AREA SOLN</label>
+    <label key="D">STATION INTERVAL</label>
+    <label key="E">VOLUME SOLN</label>
+  </card>
+  <card>
+    <pac>surveying</pac>
+    <id>Surv1-34A</id><name>SURV 1-34A</name>
+    <title>Volume of Borrow Pit</title>
+    <file>Surv1-34A.prog</file>
+    <provenance>Transcribed from the HP65 Surv 1 manual, page 135, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>48</steps>
+    <label key="A">△ BASE-HT</label>
+    <label key="B">□ W-L</label>
+    <label key="C">ELEV</label>
+    <label key="D">GRID SEC VOL SOLN</label>
+    <label key="E">ACC VOL SOLN</label>
+  </card>
+</library>

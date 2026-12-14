@@ -1,0 +1,473 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="games67" name="HP-67/97 Games Pac I" />
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GA01A-1</id><name>GA1-01A</name>
+    <title>Game of 21 (Blackjack) (side 1/2)</title>
+    <file>GA-01A-1.xml</file>
+    <steps>0</steps>
+    <provenance>Exact Teenix GA1-01A_1 Game of 21 (Blackjack).hpp card words; HP Games RevA PDF12-13 seeded two-game example verified on 67/97; shuffle timing unqualified.</provenance>
+    <label key="A">Bet</label>
+    <label key="B">Hit</label>
+    <label key="C">Stand</label>
+    <label key="D">Ace = 11</label>
+    <label key="E">Ace = 1</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GA01A-2</id><name>GA1-01A-2</name>
+    <title>Game of 21 (Blackjack) (side 2/2)</title>
+    <file>GA-01A-2.xml</file>
+    <steps>0</steps>
+    <provenance>Exact Teenix GA1-01A_2 Game of 21 (Blackjack).hpp card words; HP Games RevA PDF12-13 seeded two-game example verified on 67/97; shuffle timing unqualified.</provenance>
+    <label key="A">Bet</label>
+    <label key="B">Hit</label>
+    <label key="C">Stand</label>
+    <label key="D">Ace = 11</label>
+    <label key="E">Ace = 1</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GA02A-1</id><name>GA1-02A</name>
+    <title>Dice (side 1/1)</title>
+    <file>GA-02A-1.xml</file>
+    <steps>0</steps>
+    <provenance>Exact Teenix GA1-02A_1 Dice.hpp card words; HP Games RevA published examples PDF16,17 verified on 67/97; partial coverage.</provenance>
+    <label key="A">Seed</label>
+    <label key="B">Bet</label>
+    <label key="C">Reset</label>
+    <label key="D">Roll</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GA03A-1</id><name>GA1-03A</name>
+    <title>Slot Machine (side 1/1)</title>
+    <file>GA-03A-1.xml</file>
+    <steps>0</steps>
+    <provenance>Exact Teenix GA1-03A_1 Slot Machine.hpp card words; HP Games RevA published examples PDF19 verified on 67/97; partial coverage.</provenance>
+    <label key="A">Play</label>
+    <label key="B">Winnings</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E">Seed</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GM04</id><name>GA1-04A</name>
+    <file>GM-04.xml</file>
+    <title>Submarine Hunt (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 165 instructions from the HP-97 listing in the Games Pac I manual (PDF pages 148, 149). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">CHARGE</label>
+    <label key="B">SONAR</label>
+    <label key="C">OPTION</label>
+    <label key="D">DIST?</label>
+    <label key="E">SEED; f: →STATUS</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GM04-2</id><name>GA1-04A-2</name>
+    <file>GM-04-2.xml</file>
+    <title>Submarine Hunt (side 2/2)</title>
+    <steps>53</steps>
+    <provenance>Transcribed 165 instructions from the HP-97 listing in the Games Pac I manual (PDF pages 148, 149). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">CHARGE</label>
+    <label key="B">SONAR</label>
+    <label key="C">OPTION</label>
+    <label key="D">DIST?</label>
+    <label key="E">SEED; f: →STATUS</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GM05</id><name>GA1-05A</name>
+    <file>GM-05.xml</file>
+    <title>Artillery (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 210 instructions from the HP-97 listing in the Games Pac I manual (PDF pages 150, 151). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">START; f: INIT</label>
+    <label key="B">; f: (SPEED)</label>
+    <label key="C">(→TARGET); f: (SPOTR)</label>
+    <label key="D">; f: (KILL)</label>
+    <label key="E">BRG↑EL→; f: BRG↑EL→</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GM05-2</id><name>GA1-05A-2</name>
+    <file>GM-05-2.xml</file>
+    <title>Artillery (side 2/2)</title>
+    <steps>98</steps>
+    <provenance>Transcribed 210 instructions from the HP-97 listing in the Games Pac I manual (PDF pages 150, 151). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">START; f: INIT</label>
+    <label key="B">; f: (SPEED)</label>
+    <label key="C">(→TARGET); f: (SPOTR)</label>
+    <label key="D">; f: (KILL)</label>
+    <label key="E">BRG↑EL→; f: BRG↑EL→</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GM06A</id><name>GA1-06A1</name>
+    <file>GM-06A.xml</file>
+    <title>Space War 1 (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Games Pac I manual (PDF pages 152, 153). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">START; f: →DAYS</label>
+    <label key="C">LONG SCAN</label>
+    <label key="E">MOVE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GM06A-2</id><name>GA1-06A1-2</name>
+    <file>GM-06A-2.xml</file>
+    <title>Space War 1 (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Games Pac I manual (PDF pages 152, 153). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">START; f: →DAYS</label>
+    <label key="C">LONG SCAN</label>
+    <label key="E">MOVE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GM06B</id><name>GA1-06A2</name>
+    <file>GM-06B.xml</file>
+    <title>Space War 2 (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Games Pac I manual (PDF pages 154, 155). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">SHORT SCN; f: →EN.TORP</label>
+    <label key="C">TORP</label>
+    <label key="D">PHASR</label>
+    <label key="E">DOCK</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GM06B-2</id><name>GA1-06A2-2</name>
+    <file>GM-06B-2.xml</file>
+    <title>Space War 2 (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Games Pac I manual (PDF pages 154, 155). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">SHORT SCN; f: →EN.TORP</label>
+    <label key="C">TORP</label>
+    <label key="D">PHASR</label>
+    <label key="E">DOCK</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GA07A-1</id><name>GA1-07A</name>
+    <title>Super Bagels (side 1/2)</title>
+    <file>GA-07A-1.xml</file>
+    <steps>0</steps>
+    <provenance>Exact Teenix GA1-07A_1 Super Bagels.hpp card words; HP Games RevA published examples PDF48 verified on 67/97; partial coverage.</provenance>
+    <label key="A">Initialize</label>
+    <label key="B">Digits</label>
+    <label key="C">Max digit</label>
+    <label key="D" />
+    <label key="E">Guess</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GA07A-2</id><name>GA1-07A-2</name>
+    <title>Super Bagels (side 2/2)</title>
+    <file>GA-07A-2.xml</file>
+    <steps>0</steps>
+    <provenance>Exact Teenix GA1-07A_2 Super Bagels.hpp card words; HP Games RevA published examples PDF48 verified on 67/97; partial coverage.</provenance>
+    <label key="A">Initialize</label>
+    <label key="B">Digits</label>
+    <label key="C">Max digit</label>
+    <label key="D" />
+    <label key="E">Guess</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GA08A-1</id><name>GA1-08A</name>
+    <title>NIM (side 1/2)</title>
+    <file>GA-08A-1.xml</file>
+    <steps>0</steps>
+    <provenance>Exact Teenix GA1-08A_1 NIM.hpp card words; HP Games RevA selected examples PDF52,53,54 verified on 67/97; partial coverage.</provenance>
+    <label key="A">L mode</label>
+    <label key="B" />
+    <label key="C">W mode</label>
+    <label key="D">Move</label>
+    <label key="E">Initialize</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GA08A-2</id><name>GA1-08A-2</name>
+    <title>NIM (side 2/2)</title>
+    <file>GA-08A-2.xml</file>
+    <steps>0</steps>
+    <provenance>Exact Teenix GA1-08A_2 NIM.hpp card words; HP Games RevA selected examples PDF52,53,54 verified on 67/97; partial coverage.</provenance>
+    <label key="A">L mode</label>
+    <label key="B" />
+    <label key="C">W mode</label>
+    <label key="D">Move</label>
+    <label key="E">Initialize</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GA09A-1</id><name>GA1-09A</name>
+    <title>Queen Board (side 1/1)</title>
+    <file>GA-09A-1.xml</file>
+    <steps>0</steps>
+    <provenance>Exact Teenix GA1-09A_1 Queen Board.hpp card words; HP Games RevA published examples PDF57 verified on 67/97; partial coverage.</provenance>
+    <label key="A">Move</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GM10</id><name>GA1-10A</name>
+    <file>GM-10.xml</file>
+    <title>Hexapawn (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 125 instructions from the HP-97 listing in the Games Pac I manual (PDF pages 162, 163). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">BOARD→MOVE</label>
+    <label key="B">PUNISH</label>
+    <label key="C">CALC FIRST; f: HUMAN FIRST</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GM10-2</id><name>GA1-10A-2</name>
+    <file>GM-10-2.xml</file>
+    <title>Hexapawn (side 2/2)</title>
+    <steps>13</steps>
+    <provenance>Transcribed 125 instructions from the HP-97 listing in the Games Pac I manual (PDF pages 162, 163). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">BOARD→MOVE</label>
+    <label key="B">PUNISH</label>
+    <label key="C">CALC FIRST; f: HUMAN FIRST</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GA11A-1</id><name>GA1-11A</name>
+    <title>Tic-Tac-Toe (side 1/2)</title>
+    <file>GA-11A-1.xml</file>
+    <steps>0</steps>
+    <provenance>Exact Teenix GA1-11A_1 Tic-Tac-Toe.hpp card words; HP Games RevA published examples PDF67,68,69,70 verified on 67/97; partial coverage.</provenance>
+    <label key="A">Start</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GA11A-2</id><name>GA1-11A-2</name>
+    <title>Tic-Tac-Toe (side 2/2)</title>
+    <file>GA-11A-2.xml</file>
+    <steps>0</steps>
+    <provenance>Exact Teenix GA1-11A_2 Tic-Tac-Toe.hpp card words; HP Games RevA published examples PDF67,68,69,70 verified on 67/97; partial coverage.</provenance>
+    <label key="A">Start</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GM12</id><name>GA1-12A</name>
+    <file>GM-12.xml</file>
+    <title>Wari (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 220 instructions from the HP-97 listing in the Games Pac I manual (PDF pages 166, 167). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">PLAYER 1</label>
+    <label key="B">(→BOARD)</label>
+    <label key="C">START</label>
+    <label key="D">(→SCORE)</label>
+    <label key="E">PLAYER 2; f: MACHINE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GM12-2</id><name>GA1-12A-2</name>
+    <file>GM-12-2.xml</file>
+    <title>Wari (side 2/2)</title>
+    <steps>108</steps>
+    <provenance>Transcribed 220 instructions from the HP-97 listing in the Games Pac I manual (PDF pages 166, 167). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">PLAYER 1</label>
+    <label key="B">(→BOARD)</label>
+    <label key="C">START</label>
+    <label key="D">(→SCORE)</label>
+    <label key="E">PLAYER 2; f: MACHINE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GM13</id><name>GA1-13A</name>
+    <file>GM-13.xml</file>
+    <title>Racetrack (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 221 instructions from the HP-97 listing in the Games Pac I manual (PDF pages 168, 169). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Racer 1; f: ID→y,x</label>
+    <label key="B">Racer 2</label>
+    <label key="C">Racer 3; f: START</label>
+    <label key="D">Racer 4</label>
+    <label key="E">Racer 5</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GM13-2</id><name>GA1-13A-2</name>
+    <file>GM-13-2.xml</file>
+    <title>Racetrack (side 2/2)</title>
+    <steps>109</steps>
+    <provenance>Transcribed 221 instructions from the HP-97 listing in the Games Pac I manual (PDF pages 168, 169). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Racer 1; f: ID→y,x</label>
+    <label key="B">Racer 2</label>
+    <label key="C">Racer 3; f: START</label>
+    <label key="D">Racer 4</label>
+    <label key="E">Racer 5</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GA14A-1</id><name>GA1-14A</name>
+    <title>Teaser (side 1/2)</title>
+    <file>GA-14A-1.xml</file>
+    <steps>0</steps>
+    <provenance>Exact Teenix GA1-14A_1 Teaser.hpp card words; HP Games RevA published examples PDF93,94 verified on 67/97; partial coverage.</provenance>
+    <label key="A">Move</label>
+    <label key="B" />
+    <label key="C">Initialize</label>
+    <label key="D" />
+    <label key="E">Print?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GA14A-2</id><name>GA1-14A-2</name>
+    <title>Teaser (side 2/2)</title>
+    <file>GA-14A-2.xml</file>
+    <steps>0</steps>
+    <provenance>Exact Teenix GA1-14A_2 Teaser.hpp card words; HP Games RevA published examples PDF93,94 verified on 67/97; partial coverage.</provenance>
+    <label key="A">Move</label>
+    <label key="B" />
+    <label key="C">Initialize</label>
+    <label key="D" />
+    <label key="E">Print?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GM15</id><name>GA1-15A</name>
+    <file>GM-15.xml</file>
+    <title>Golf (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Games Pac I manual (PDF pages 172, 173). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">→HOLE</label>
+    <label key="B">WOOD #→</label>
+    <label key="C">IRON #→</label>
+    <label key="D">PUTTER</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GM15-2</id><name>GA1-15A-2</name>
+    <file>GM-15-2.xml</file>
+    <title>Golf (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Games Pac I manual (PDF pages 172, 173). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">→HOLE</label>
+    <label key="B">WOOD #→</label>
+    <label key="C">IRON #→</label>
+    <label key="D">PUTTER</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GA16A-1</id><name>GA1-16A</name>
+    <title>The Dealer (side 1/2)</title>
+    <file>GA-16A-1.xml</file>
+    <steps>0</steps>
+    <provenance>Exact Teenix GA1-16A_1 The Dealer.hpp card words; HP Games RevA selected examples PDF115,116,117,118 verified on 67/97; partial coverage.</provenance>
+    <label key="A">One deal</label>
+    <label key="B" />
+    <label key="C">Batch</label>
+    <label key="D" />
+    <label key="E">Review</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GA16A-2</id><name>GA1-16A-2</name>
+    <title>The Dealer (side 2/2)</title>
+    <file>GA-16A-2.xml</file>
+    <steps>0</steps>
+    <provenance>Exact Teenix GA1-16A_2 The Dealer.hpp card words; HP Games RevA selected examples PDF115,116,117,118 verified on 67/97; partial coverage.</provenance>
+    <label key="A">One deal</label>
+    <label key="B" />
+    <label key="C">Batch</label>
+    <label key="D" />
+    <label key="E">Review</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GA17A-1</id><name>GA1-17A</name>
+    <title>Bowling Scorekeeper (side 1/2)</title>
+    <file>GA-17A-1.xml</file>
+    <steps>0</steps>
+    <provenance>Exact Teenix GA1-17A_1 Bowling Scorekeeper.hpp card words; equals the print-back-verified manual listing (GM17); HP Games RevA PDF122-124 full game verified on 67/97 with PDF124 erratum.</provenance>
+    <label key="A">ID.P→SCR; f: START</label>
+    <label key="B">ID→spare</label>
+    <label key="C">ID→strike</label>
+    <label key="D">ID→SCORE</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GA17A-2</id><name>GA1-17A-2</name>
+    <title>Bowling Scorekeeper (side 2/2)</title>
+    <file>GA-17A-2.xml</file>
+    <steps>0</steps>
+    <provenance>Exact Teenix GA1-17A_2 Bowling Scorekeeper.hpp card words; equals the print-back-verified manual listing (GM17); HP Games RevA PDF122-124 full game verified on 67/97 with PDF124 erratum.</provenance>
+    <label key="A">ID.P→SCR; f: START</label>
+    <label key="B">ID→spare</label>
+    <label key="C">ID→strike</label>
+    <label key="D">ID→SCORE</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GA18A-1</id><name>GA1-18A</name>
+    <title>Biorhythms (side 1/2)</title>
+    <file>GA-18A-1.xml</file>
+    <steps>0</steps>
+    <provenance>Exact Teenix GA1-18A_1 BioRhythms.hpp card words; HP Games RevA PDF128-130 selected non-continuous routines verified on 67/97.</provenance>
+    <label key="A">Birthdate</label>
+    <label key="B">Biodate</label>
+    <label key="C">Next days</label>
+    <label key="D">Minima</label>
+    <label key="E">Critical</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GA18A-2</id><name>GA1-18A-2</name>
+    <title>Biorhythms (side 2/2)</title>
+    <file>GA-18A-2.xml</file>
+    <steps>0</steps>
+    <provenance>Exact Teenix GA1-18A_2 BioRhythms.hpp card words; HP Games RevA PDF128-130 selected non-continuous routines verified on 67/97.</provenance>
+    <label key="A">Birthdate</label>
+    <label key="B">Biodate</label>
+    <label key="C">Next days</label>
+    <label key="D">Minima</label>
+    <label key="E">Critical</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GM19</id><name>GA1-19A</name>
+    <file>GM-19.xml</file>
+    <title>Timer (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Games Pac I manual (PDF pages 180, 181). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">5 SEC; f: 5 SEC CAL</label>
+    <label key="B">MIN INT</label>
+    <label key="C">COUNT-UP</label>
+    <label key="D">COUNT-DN</label>
+    <label key="E">SPLITS</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GM19-2</id><name>GA1-19A-2</name>
+    <file>GM-19-2.xml</file>
+    <title>Timer (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Games Pac I manual (PDF pages 180, 181). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">5 SEC; f: 5 SEC CAL</label>
+    <label key="B">MIN INT</label>
+    <label key="C">COUNT-UP</label>
+    <label key="D">COUNT-DN</label>
+    <label key="E">SPLITS</label>
+  </card>
+</library>
