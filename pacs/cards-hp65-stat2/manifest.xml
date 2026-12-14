@@ -1,0 +1,524 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="stat2" name="HP-65 Stat Pac 2" manual="../manuals-hp65/65-stat2.pdf" />
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-01A</id><name>STAT 2-01A</name>
+    <title>Partial and Multiple Correlation Coefficients</title>
+    <file>Stat2-01A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 124, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>78</steps>
+    <label key="A">r12</label>
+    <label key="B">r13</label>
+    <label key="C">r23</label>
+    <label key="D">r12.3,r13.2,r23.1</label>
+    <label key="E">R1.23,R2.13,R3.12</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-02A</id><name>STAT 2-02A</name>
+    <title>Moving Averages (Order 2 to 8)</title>
+    <file>Stat2-02A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 125, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>73</steps>
+    <label key="A">INIT</label>
+    <label key="B">x̄n</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-03A</id><name>STAT 2-03A</name>
+    <title>Histogram (12 Intervals)</title>
+    <file>Stat2-03A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 126, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>81</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-04A1</id><name>STAT 2-04A1</name>
+    <title>F Distribution with Odd Degrees of Freedom (Card 1)</title>
+    <file>Stat2-04A1.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 127, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>93</steps>
+    <label key="A">ν1</label>
+    <label key="B">ν2</label>
+    <label key="C">x→A(ν2)</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-04A2</id><name>STAT 2-04A2</name>
+    <title>F Distribution with Odd Degrees of Freedom (Card 2)</title>
+    <file>Stat2-04A2.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 128, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A">Q(x)</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-05A</id><name>STAT 2-05A</name>
+    <title>Erlang Distribution (Gamma Distribution)</title>
+    <file>Stat2-05A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 129, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">n</label>
+    <label key="B">λ</label>
+    <label key="C">m,σ²,M</label>
+    <label key="D">f(x)</label>
+    <label key="E">P(x)</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-06A</id><name>STAT 2-06A</name>
+    <title>Geometric Curve Fit</title>
+    <file>Stat2-06A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 130, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">INIT</label>
+    <label key="B">xi,yi</label>
+    <label key="C">a,b</label>
+    <label key="D">r²</label>
+    <label key="E">ŷ</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-07A</id><name>STAT 2-07A</name>
+    <title>Gompertz Curve Fit</title>
+    <file>Stat2-07A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 131, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A">yi,yn+i,y2n+i</label>
+    <label key="B">a</label>
+    <label key="C">b</label>
+    <label key="D">c</label>
+    <label key="E">ŷ</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-08A</id><name>STAT 2-08A</name>
+    <title>Weibull Distribution Parameter Calculation</title>
+    <file>Stat2-08A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 132, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">n</label>
+    <label key="B">xi</label>
+    <label key="C">a</label>
+    <label key="D">b</label>
+    <label key="E">r²</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-09A</id><name>STAT 2-09A</name>
+    <title>Weighted Regression (Special Case)</title>
+    <file>Stat2-09A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 133, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>98</steps>
+    <label key="A">INIT</label>
+    <label key="B">yij</label>
+    <label key="C">xi→Sumi</label>
+    <label key="D">a0,a1</label>
+    <label key="E">ŷ</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-10A1</id><name>STAT 2-10A1</name>
+    <title>Polynomial Approximation (Card 1)</title>
+    <file>Stat2-10A1.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 134, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>97</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-10A2</id><name>STAT 2-10A2</name>
+    <title>Polynomial Approximation (Card 2)</title>
+    <file>Stat2-10A2.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 135, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-10A3</id><name>STAT 2-10A3</name>
+    <title>Polynomial Approximation (Card 3)</title>
+    <file>Stat2-10A3.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 136, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-10A4</id><name>STAT 2-10A4</name>
+    <title>Polynomial Approximation (Card 4)</title>
+    <file>Stat2-10A4.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 137, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>97</steps>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-11A</id><name>STAT 2-11A</name>
+    <title>Two Way Analysis of Variance (No Replications)</title>
+    <file>Stat2-11A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 138, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A">xij→xij²</label>
+    <label key="B">RSi</label>
+    <label key="C">CSj</label>
+    <label key="D">F1,df1</label>
+    <label key="E">F2,df2</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-12A1</id><name>STAT 2-12A1</name>
+    <title>Two Way Analysis of Variance (With Replications) (Card 1)</title>
+    <file>Stat2-12A1.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 139, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>94</steps>
+    <label key="A">xijk→k</label>
+    <label key="B">Cij</label>
+    <label key="C">RSi</label>
+    <label key="D">Cij→i</label>
+    <label key="E">CSj</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-12A2</id><name>STAT 2-12A2</name>
+    <title>Two Way Analysis of Variance (With Replications) (Card 2)</title>
+    <file>Stat2-12A2.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 140, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>88</steps>
+    <label key="A">TSS</label>
+    <label key="B">RSS</label>
+    <label key="C">CSS</label>
+    <label key="D">ISS</label>
+    <label key="E">ESS</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-12A3</id><name>STAT 2-12A3</name>
+    <title>Two Way Analysis of Variance (With Replications) (Card 3)</title>
+    <file>Stat2-12A3.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 141, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>78</steps>
+    <label key="A">RMS,F1</label>
+    <label key="B">F1′</label>
+    <label key="C">CMS,F2</label>
+    <label key="D">IMS,F3</label>
+    <label key="E">EMS,df4</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-13A1</id><name>STAT 2-13A1</name>
+    <title>Latin Square (Card 1)</title>
+    <file>Stat2-13A1.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 142, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A">xij</label>
+    <label key="B">Sum</label>
+    <label key="C">SS</label>
+    <label key="D">CSS</label>
+    <label key="E">TrSS</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-13A2</id><name>STAT 2-13A2</name>
+    <title>Latin Square (Card 2)</title>
+    <file>Stat2-13A2.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 143, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>60</steps>
+    <label key="A">RMS,F1</label>
+    <label key="B">CMS,F2</label>
+    <label key="C">TrMS,F3</label>
+    <label key="D">ReMS</label>
+    <label key="E">df1,df2</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-14A1</id><name>STAT 2-14A1</name>
+    <title>Analysis of Covariance (One Way) (Card 1)</title>
+    <file>Stat2-14A1.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 144, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A">xij</label>
+    <label key="B">Sxi</label>
+    <label key="C">SS</label>
+    <label key="D">df,Fx</label>
+    <label key="E">Σ-</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-14A2</id><name>STAT 2-14A2</name>
+    <title>Analysis of Covariance (One Way) (Card 2)</title>
+    <file>Stat2-14A2.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 145, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>95</steps>
+    <label key="A">xij,yij</label>
+    <label key="B">i</label>
+    <label key="C">SP</label>
+    <label key="D" />
+    <label key="E">Σ-</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-14A3</id><name>STAT 2-14A3</name>
+    <title>Analysis of Covariance (One Way) (Card 3)</title>
+    <file>Stat2-14A3.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 146, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>63</steps>
+    <label key="A">SSŷ</label>
+    <label key="B">MSŷ</label>
+    <label key="C">F</label>
+    <label key="D">df3,df4</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-15A</id><name>STAT 2-15A</name>
+    <title>One Sample Test Statistics for the Mean</title>
+    <file>Stat2-15A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 147, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>96</steps>
+    <label key="A">xi→i</label>
+    <label key="B">x̄,s</label>
+    <label key="C">μ0</label>
+    <label key="D">σ→z</label>
+    <label key="E">t</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-16A</id><name>STAT 2-16A</name>
+    <title>Test Statistics for the Correlation Coefficient</title>
+    <file>Stat2-16A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 148, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>72</steps>
+    <label key="A">r</label>
+    <label key="B">n</label>
+    <label key="C">t</label>
+    <label key="D">ρ0</label>
+    <label key="E">z</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-17A</id><name>STAT 2-17A</name>
+    <title>Differences Among Proportions</title>
+    <file>Stat2-17A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 149, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>73</steps>
+    <label key="A">INIT</label>
+    <label key="B">ni,xi</label>
+    <label key="C">χ²</label>
+    <label key="D">df</label>
+    <label key="E">θ̂</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-18A</id><name>STAT 2-18A</name>
+    <title>Behrens-Fisher Statistic</title>
+    <file>Stat2-18A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 150, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A">Σ+</label>
+    <label key="B">s1²/n1</label>
+    <label key="C">D</label>
+    <label key="D">d</label>
+    <label key="E">θ</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-19A</id><name>STAT 2-19A</name>
+    <title>Kruskal-Wallis Statistic</title>
+    <file>Stat2-19A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 151, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>74</steps>
+    <label key="A">INIT</label>
+    <label key="B">Rij</label>
+    <label key="C">i</label>
+    <label key="D">H</label>
+    <label key="E">df</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-20A</id><name>STAT 2-20A</name>
+    <title>Mean-Square Successive Difference</title>
+    <file>Stat2-20A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 152, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>71</steps>
+    <label key="A">INIT</label>
+    <label key="B">x1</label>
+    <label key="C">xi</label>
+    <label key="D">η</label>
+    <label key="E">z</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-21A</id><name>STAT 2-21A</name>
+    <title>3 x K Contingency Table</title>
+    <file>Stat2-21A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 153, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">INIT</label>
+    <label key="B">x1j,x2j,x3j</label>
+    <label key="C">χ²</label>
+    <label key="D">C</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-22A</id><name>STAT 2-22A</name>
+    <title>The Run Test for Randomness</title>
+    <file>Stat2-22A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 154, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>55</steps>
+    <label key="A">n1,n2</label>
+    <label key="B">u</label>
+    <label key="C">μ</label>
+    <label key="D">σ</label>
+    <label key="E">z</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-23A</id><name>STAT 2-23A</name>
+    <title>Intraclass Correlation Coefficient</title>
+    <file>Stat2-23A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 155, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>92</steps>
+    <label key="A">xij→j</label>
+    <label key="B">Ti</label>
+    <label key="C">rI</label>
+    <label key="D">F</label>
+    <label key="E">df1,df2</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-24A</id><name>STAT 2-24A</name>
+    <title>Fisher's Exact Test for a 2 x 2 Contingency Table</title>
+    <file>Stat2-24A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 156, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>98</steps>
+    <label key="A">a,b,c,d→p0</label>
+    <label key="B">pi</label>
+    <label key="C">Si</label>
+    <label key="D">S</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-25A</id><name>STAT 2-25A</name>
+    <title>Probability of No Repetitions in a Sample (Birthday Problem)</title>
+    <file>Stat2-25A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 157, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>60</steps>
+    <label key="A">m</label>
+    <label key="B">n</label>
+    <label key="C">P</label>
+    <label key="D">Q</label>
+    <label key="E" />
+  </card>
+  <card start="resume">
+    <pac>stat2</pac>
+    <id>Stat2-26A</id><name>STAT 2-26A</name>
+    <title>X-bar and R Control Charts</title>
+    <file>Stat2-26A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 158, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A">xij→j</label>
+    <label key="B">x̄i,Ri</label>
+    <label key="C">x̿,R̄</label>
+    <label key="D">A2→Lx,Ux</label>
+    <label key="E">D3→LR,D4→UR</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-27A</id><name>STAT 2-27A</name>
+    <title>p and c Control Charts</title>
+    <file>Stat2-27A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 159, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>85</steps>
+    <label key="A">pi or ci→i</label>
+    <label key="B">pi,ni→i</label>
+    <label key="C">p̄ or c̄</label>
+    <label key="D">n→Lp,Up</label>
+    <label key="E">Lc,Uc</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-28A</id><name>STAT 2-28A</name>
+    <title>Operating Characteristic Curve (Type A)</title>
+    <file>Stat2-28A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 160, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A">p→Pa</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-29A</id><name>STAT 2-29A</name>
+    <title>Operating Characteristic Curve (Type B)</title>
+    <file>Stat2-29A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 161, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>68</steps>
+    <label key="A">n</label>
+    <label key="B">c</label>
+    <label key="C">p→Pa</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-30A</id><name>STAT 2-30A</name>
+    <title>Single- and Multi-Server Queues (Infinite Customers)</title>
+    <file>Stat2-30A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 162, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>95</steps>
+    <label key="A">μ,λ,n→ρ</label>
+    <label key="B">P0,Pb</label>
+    <label key="C">Lq,L</label>
+    <label key="D">Tq,T</label>
+    <label key="E">t→P(t)</label>
+  </card>
+  <card>
+    <pac>stat2</pac>
+    <id>Stat2-31A</id><name>STAT 2-31A</name>
+    <title>Single- and Multi-Server Queues (Finite Customers)</title>
+    <file>Stat2-31A.prog</file>
+    <provenance>Transcribed from the HP-65 Stat Pac 2 manual, page 163, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A">m,n</label>
+    <label key="B">s,a→ρ</label>
+    <label key="C">L,T</label>
+    <label key="D">Lq,Tq</label>
+    <label key="E">F</label>
+  </card>
+</library>
