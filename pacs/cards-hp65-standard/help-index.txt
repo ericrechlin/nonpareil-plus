@@ -1,0 +1,20 @@
+STD-01A.txt|Personal Investment
+STD-01B.txt|Day of the Week
+STD-02A.txt|Mean, Standard Deviation, Standard Error
+STD-03A.txt|Great Circle Navigation
+STD-04B.txt|Integer Base Conversion
+STD-05A.txt|Body Surface Area
+STD-06A.txt|Pi Network Impedance Matching
+STD-07B.txt|EDM Slope Reduction
+STD-08A.txt|Temperature Conversion
+STD-09A.txt|Weight-Mass Conversion
+STD-10A.txt|Volume Conversions
+STD-11A.txt|Compound Interest
+STD-12A.txt|Loan Repayment
+STD-13A.txt|Reconcile Checking Account
+STD-14A.txt|STD 14B – Iterative Solution of f(x)=0
+STD-15A.txt|STD 15B – Quadratic Equation
+STD-16A.txt|Areas and Solution of Right Triangles
+STD-17A.txt|The Game of Nimb
+STD-18A.txt|User Diagnostic Program 1
+STD-19A.txt|User Diagnostic Program 2

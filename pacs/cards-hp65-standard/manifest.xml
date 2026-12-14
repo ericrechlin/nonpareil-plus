@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<library version="1">
+  <pac id="standard" name="HP-65 Standard Pac" manual="../manuals-hp65/65-standard.pdf"/>
+  <source>Hewlett-Packard HP-65 programs, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/</source>
+  <card>
+    <pac>standard</pac>
+    <id>STD01A</id><name>STD 01A</name>
+    <title>Personal Investment</title>
+    <file>STD-01A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/STD01A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">date</label>
+    <label key="B">pmt</label>
+    <label key="C">%</label>
+    <label key="D">+yr</label>
+    <label key="E">GO</label>
+  </card>
+  <card>
+    <pac>standard</pac>
+    <id>STD01B</id><name>STD 01B</name>
+    <title>Day of the Week</title>
+    <file>STD-01B.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/STD01B.txt</provenance>
+    <steps>100</steps>
+    <label key="A">M</label>
+    <label key="B">D</label>
+    <label key="C">Y</label>
+    <label key="D">DAY</label>
+    <label key="E"></label>
+  </card>
+  <card>
+    <pac>standard</pac>
+    <id>STD02A</id><name>STD 02A</name>
+    <title>Mean, Standard Deviation, Standard Error</title>
+    <file>STD-02A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/STD02A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">Σ+</label>
+    <label key="B">x_m</label>
+    <label key="C">sx</label>
+    <label key="D">sx_m</label>
+    <label key="E">Σ-</label>
+  </card>
+  <card>
+    <pac>standard</pac>
+    <id>STD03A</id><name>STD 03A</name>
+    <title>Great Circle Navigation</title>
+    <file>STD-03A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/STD03A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">LAT</label>
+    <label key="B">LNG</label>
+    <label key="C">calc dist</label>
+    <label key="D">calc hdg</label>
+    <label key="E"></label>
+  </card>
+  <card>
+    <pac>standard</pac>
+    <id>STD04B</id><name>STD 04B</name>
+    <title>Integer Base Conversion</title>
+    <file>STD-04B.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/STD04B.txt</provenance>
+    <steps>100</steps>
+    <label key="A">B1</label>
+    <label key="B">B2</label>
+    <label key="C">n</label>
+    <label key="D"></label>
+    <label key="E"></label>
+  </card>
+  <card>
+    <pac>standard</pac>
+    <id>STD05A</id><name>STD 05A</name>
+    <title>Body Surface Area</title>
+    <file>STD-05A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/STD05A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">Height</label>
+    <label key="B">Weight</label>
+    <label key="C">BSA</label>
+    <label key="D">CO</label>
+    <label key="E">CI</label>
+  </card>
+  <card>
+    <pac>standard</pac>
+    <id>STD06A</id><name>STD 06A</name>
+    <title>Pi Network Impedance Matching</title>
+    <file>STD-06A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/STD06A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">R_1
+R_2</label>
+    <label key="B">f
+Q</label>
+    <label key="C">C_1
+C2</label>
+    <label key="D">L_1</label>
+    <label key="E">↑</label>
+  </card>
+  <card>
+    <pac>standard</pac>
+    <id>STD07B</id><name>STD 07B</name>
+    <title>EDM Slope Reduction</title>
+    <file>STD-07B.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/STD07B.txt</provenance>
+    <steps>100</steps>
+    <label key="A">DI</label>
+    <label key="B"></label>
+    <label key="C">HT</label>
+    <label key="D">EL</label>
+    <label key="E">HDI</label>
+  </card>
+  <card>
+    <pac>standard</pac>
+    <id>STD08A</id><name>STD 08A</name>
+    <title>Temperature Conversion</title>
+    <file>STD-08A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/STD08A.txt</provenance>
+    <steps>100</steps>
+    <!-- HP-65 Standard Pac printed p.26; E has no function label. -->
+    <label key="A">°K</label>
+    <label key="B">°R</label>
+    <label key="C">°F</label>
+    <label key="D">°C</label>
+    <label key="E"></label>
+  </card>
+  <card>
+    <pac>standard</pac>
+    <id>STD09A</id><name>STD 09A</name>
+    <title>Weight-Mass Conversion</title>
+    <file>STD-09A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/STD09A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">lbs</label>
+    <label key="B">oz</label>
+    <label key="C">kg</label>
+    <label key="D">g</label>
+    <label key="E">slugs</label>
+  </card>
+  <card>
+    <pac>standard</pac>
+    <id>STD10A</id><name>STD 10A</name>
+    <title>Volume Conversions</title>
+    <file>STD-10A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/STD10A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">US gal</label>
+    <label key="B">IMP gal</label>
+    <label key="C">liters</label>
+    <label key="D">cc</label>
+    <label key="E">cu in</label>
+  </card>
+  <card>
+    <pac>standard</pac>
+    <id>STD11A</id><name>STD 11A</name>
+    <title>Compound Interest</title>
+    <file>STD-11A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/STD11A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">n</label>
+    <label key="B">i</label>
+    <label key="C">PV</label>
+    <label key="D">FV</label>
+    <label key="E">Compute</label>
+  </card>
+  <card>
+    <pac>standard</pac>
+    <id>STD12A</id><name>STD 12A</name>
+    <title>Loan Repayment</title>
+    <file>STD-12A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/STD12A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">y,per/yr</label>
+    <label key="B">i%</label>
+    <label key="C">PV</label>
+    <label key="D">PMT</label>
+    <label key="E">Calc(P)</label>
+  </card>
+  <card>
+    <pac>standard</pac>
+    <id>STD13A</id><name>STD 13A</name>
+    <title>Reconcile Checking Account</title>
+    <file>STD-13A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/STD13A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">F Bal</label>
+    <label key="B">SumChk</label>
+    <label key="C">SumDep</label>
+    <label key="D">Clear</label>
+    <label key="E">Compute</label>
+  </card>
+  <card>
+    <pac>standard</pac>
+    <id>STD14A</id><name>STD 14B</name>
+    <title>Iterative Solution of f(x)=0</title>
+    <file>STD-14A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/STD14A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">δ</label>
+    <label key="B">x_1</label>
+    <label key="C">x_2</label>
+    <label key="D">Soln x_0</label>
+    <label key="E">f(x)</label>
+  </card>
+  <card>
+    <pac>standard</pac>
+    <id>STD15A</id><name>STD 15B</name>
+    <title>Quadratic Equation</title>
+    <file>STD-15A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/STD15A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">a,b,c</label>
+    <label key="B">D≥0</label>
+    <label key="C">D&lt;0</label>
+    <label key="D"></label>
+    <label key="E"></label>
+  </card>
+  <card>
+    <pac>standard</pac>
+    <id>STD16A</id><name>STD 16A</name>
+    <title>Areas and Solution of Right Triangles</title>
+    <file>STD-16A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/STD16A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">Circle</label>
+    <label key="B">Ellipse</label>
+    <label key="C">Rectangle</label>
+    <label key="D">Triangle</label>
+    <label key="E">TriaSide</label>
+  </card>
+  <card>
+    <pac>standard</pac>
+    <id>STD17A</id><name>STD 17A</name>
+    <title>The Game of Nimb</title>
+    <file>STD-17A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/STD17A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">START</label>
+    <label key="B">IF- YOU</label>
+    <label key="C">IF+ ME</label>
+    <label key="D"></label>
+    <label key="E"></label>
+  </card>
+  <card>
+    <pac>standard</pac>
+    <id>STD18A</id><name>STD 18A</name>
+    <title>User Diagnostic Program 1</title>
+    <file>STD-18A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/STD18A.txt</provenance>
+    <steps>100</steps>
+    <label key="A"></label>
+    <label key="B"></label>
+    <label key="C"></label>
+    <label key="D"></label>
+    <label key="E"></label>
+  </card>
+  <card>
+    <pac>standard</pac>
+    <id>STD19A</id><name>STD 19A</name>
+    <title>User Diagnostic Program 2</title>
+    <file>STD-19A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/STD19A.txt</provenance>
+    <steps>100</steps>
+    <label key="A"></label>
+    <label key="B"></label>
+    <label key="C"></label>
+    <label key="D"></label>
+    <label key="E"></label>
+  </card>
+</library>
