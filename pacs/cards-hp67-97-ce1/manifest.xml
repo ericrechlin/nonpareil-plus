@@ -1,0 +1,459 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ce-teenix" name="Civil Engineering Pac I" />
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-01A</id><name>CE1-01A</name>
+    <file>CE1-01A.xml</file>
+    <title>Vector Statics (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip CE1-01A_1 Vector Statics.hpp. See the Civil I primary manual, PDF pages 11, 13.</provenance>
+    <label key="A">Vector 1 polar; f: rectangular</label>
+    <label key="B">Vector 2 polar; f: rectangular</label>
+    <label key="C">Vector sum</label>
+    <label key="D">Cross product</label>
+    <label key="E">Dot product</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-01A-2</id><name>CE1-01A-2</name>
+    <file>CE1-01A-2.xml</file>
+    <title>Vector Statics (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip CE1-01A_2 Vector Statics.hpp. See the Civil I primary manual, PDF pages 11, 13.</provenance>
+    <label key="A">Vector 1 polar; f: rectangular</label>
+    <label key="B">Vector 2 polar; f: rectangular</label>
+    <label key="C">Vector sum</label>
+    <label key="D">Cross product</label>
+    <label key="E">Dot product</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-02A1</id><name>CE1-02A1</name>
+    <file>CE1-02A1.xml</file>
+    <title>Section Properties (side 1/4)</title>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip CE1-02A1_1 Section Properties - Input.hpp. See the Civil I primary manual, PDF pages 21, 22.</provenance>
+    <label key="A">Next point; f: initialize</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-02A1-2</id><name>CE1-02A1-2</name>
+    <file>CE1-02A1-2.xml</file>
+    <title>Section Properties (side 2/4)</title>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip CE1-02A1_2 Section Properties - Input.hpp. See the Civil I primary manual, PDF pages 21, 22.</provenance>
+    <label key="A">Next point; f: initialize</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-02B2</id><name>CE1-02B2</name>
+    <file>CE1-02B2.xml</file>
+    <title>Section Properties (side 3/4)</title>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip CE1-02B2_1 Section Properties - Output.hpp. See the Civil I primary manual, PDF pages 21, 22.</provenance>
+    <label key="A">Centroid and area</label>
+    <label key="B">Original-axis inertia</label>
+    <label key="C">Centroid-axis inertia</label>
+    <label key="D">Principal-axis inertia</label>
+    <label key="E">Arbitrary-axis inertia</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-02B2-2</id><name>CE1-02B2-2</name>
+    <file>CE1-02B2-2.xml</file>
+    <title>Section Properties (side 4/4)</title>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip CE1-02B2_2 Section Properties - Output.hpp. See the Civil I primary manual, PDF pages 21, 22.</provenance>
+    <label key="A">Centroid and area</label>
+    <label key="B">Original-axis inertia</label>
+    <label key="C">Centroid-axis inertia</label>
+    <label key="D">Principal-axis inertia</label>
+    <label key="E">Arbitrary-axis inertia</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-05A</id><name>CE1-05A</name>
+    <file>CE1-05A.xml</file>
+    <title>Bending or Torsional Stress (side 1/1)</title>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip CE1-05A_1 Bending or Torsional Stress.hpp. See the Civil I primary manual, PDF pages 37, 38.</provenance>
+    <label key="A">Stress</label>
+    <label key="B">Moment or torque</label>
+    <label key="C">Distance or radius</label>
+    <label key="D">Moment of inertia</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-06A</id><name>CE1-06A</name>
+    <file>CE1-06A.xml</file>
+    <title>Linear or Angular Deformation (side 1/1)</title>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip CE1-06A_1 Linear or Angular Deformation.hpp. See the Civil I primary manual, PDF page 41.</provenance>
+    <label key="A">Area or polar moment</label>
+    <label key="B">Deflection</label>
+    <label key="C">Member length</label>
+    <label key="D">Load or torque</label>
+    <label key="E">Elastic modulus</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-07A</id><name>CE1-07A</name>
+    <file>CE1-07A.xml</file>
+    <title>Cantilever Beams (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip CE1-07A_1 Cantilever Beams.hpp. See the Civil I primary manual, PDF page 48.</provenance>
+    <label key="A">Deflection; f: initialize</label>
+    <label key="B">Slope; f: I,E,length</label>
+    <label key="C">Moment; f: point load</label>
+    <label key="D">Shear; f: distributed load</label>
+    <label key="E">f: applied moment</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-07A-2</id><name>CE1-07A-2</name>
+    <file>CE1-07A-2.xml</file>
+    <title>Cantilever Beams (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip CE1-07A_2 Cantilever Beams.hpp. See the Civil I primary manual, PDF page 48.</provenance>
+    <label key="A">Deflection; f: initialize</label>
+    <label key="B">Slope; f: I,E,length</label>
+    <label key="C">Moment; f: point load</label>
+    <label key="D">Shear; f: distributed load</label>
+    <label key="E">f: applied moment</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-09A</id><name>CE1-09A</name>
+    <file>CE1-09A.xml</file>
+    <title>Simply Supported Beams (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip CE1-09A_1 Simply Supported Beams.hpp. See the Civil I primary manual, PDF page 57.</provenance>
+    <label key="A">Deflection; f: initialize</label>
+    <label key="B">Slope; f: I,E,length</label>
+    <label key="C">Moment; f: point load</label>
+    <label key="D">Shear; f: distributed load</label>
+    <label key="E">f: applied moment</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-09A-2</id><name>CE1-09A-2</name>
+    <file>CE1-09A-2.xml</file>
+    <title>Simply Supported Beams (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip CE1-09A_2 Simply Supported Beams.hpp. See the Civil I primary manual, PDF page 57.</provenance>
+    <label key="A">Deflection; f: initialize</label>
+    <label key="B">Slope; f: I,E,length</label>
+    <label key="C">Moment; f: point load</label>
+    <label key="D">Shear; f: distributed load</label>
+    <label key="E">f: applied moment</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-11A</id><name>CE1-11A</name>
+    <file>CE1-11A.xml</file>
+    <title>Beams Fixed at Both Ends (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip CE1-11A_1 Beams Fixed at Both Ends.hpp. See the Civil I primary manual, PDF page 67.</provenance>
+    <label key="A">Deflection</label>
+    <label key="B">Slope; f: I,E,length</label>
+    <label key="C">Moment; f: point load</label>
+    <label key="D">Shear; f: distributed load</label>
+    <label key="E">f: applied moment</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-11A-2</id><name>CE1-11A-2</name>
+    <file>CE1-11A-2.xml</file>
+    <title>Beams Fixed at Both Ends (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip CE1-11A_2 Beams Fixed at Both Ends.hpp. See the Civil I primary manual, PDF page 67.</provenance>
+    <label key="A">Deflection</label>
+    <label key="B">Slope; f: I,E,length</label>
+    <label key="C">Moment; f: point load</label>
+    <label key="D">Shear; f: distributed load</label>
+    <label key="E">f: applied moment</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-13A</id><name>CE1-13A</name>
+    <file>CE1-13A.xml</file>
+    <title>Propped Cantilever Beams (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip CE1-13A_1 Propped Cantilever Beams.hpp. See the Civil I primary manual, PDF page 78.</provenance>
+    <label key="A">Deflection; f: initialize</label>
+    <label key="B">Slope; f: I,E,length</label>
+    <label key="C">Moment; f: point load</label>
+    <label key="D">Shear; f: distributed load</label>
+    <label key="E">f: applied moment</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-13A-2</id><name>CE1-13A-2</name>
+    <file>CE1-13A-2.xml</file>
+    <title>Propped Cantilever Beams (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip CE1-13A_2 Propped Cantilever Beams.hpp. See the Civil I primary manual, PDF page 78.</provenance>
+    <label key="A">Deflection; f: initialize</label>
+    <label key="B">Slope; f: I,E,length</label>
+    <label key="C">Moment; f: point load</label>
+    <label key="D">Shear; f: distributed load</label>
+    <label key="E">f: applied moment</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-03A</id><name>CE1-03A</name>
+    <title>Properties of Special Sections (side 1/2)</title>
+    <file>CE1-03A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip. See the Civil primary manual, PDF page 28.</provenance>
+    <label key="A">Height; f: rectangle</label>
+    <label key="B">Width</label>
+    <label key="C">X-axis inertia; f: ellipse</label>
+    <label key="D">Area</label>
+    <label key="E">Y-axis inertia</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-03A-2</id><name>CE1-03A-2</name>
+    <title>Properties of Special Sections (side 2/2)</title>
+    <file>CE1-03A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip. See the Civil primary manual, PDF page 28.</provenance>
+    <label key="A">Height; f: rectangle</label>
+    <label key="B">Width</label>
+    <label key="C">X-axis inertia; f: ellipse</label>
+    <label key="D">Area</label>
+    <label key="E">Y-axis inertia</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-04B</id><name>CE1-04B</name>
+    <title>Stress on an Element (side 1/2)</title>
+    <file>CE1-04B.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip. See the Civil primary manual, PDF pages 33, 34.</provenance>
+    <label key="A">Input strains; f: rectangular</label>
+    <label key="B">Principal strains; f: delta</label>
+    <label key="C">Input stresses</label>
+    <label key="D">Principal stress; f: E,Poisson</label>
+    <label key="E">Rotate stress</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-04B-2</id><name>CE1-04B-2</name>
+    <title>Stress on an Element (side 2/2)</title>
+    <file>CE1-04B-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip. See the Civil primary manual, PDF pages 33, 34.</provenance>
+    <label key="A">Input strains; f: rectangular</label>
+    <label key="B">Principal strains; f: delta</label>
+    <label key="C">Input stresses</label>
+    <label key="D">Principal stress; f: E,Poisson</label>
+    <label key="E">Rotate stress</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-08A</id><name>CE1-08A</name>
+    <title>Cantilever Beams - Trapezoidal Load (side 1/2)</title>
+    <file>CE1-08A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip. See the Civil primary manual, PDF page 52.</provenance>
+    <label key="A">Deflection</label>
+    <label key="B">Slope; f: section properties</label>
+    <label key="C">Moment; f: trapezoidal load</label>
+    <label key="D">Shear</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-08A-2</id><name>CE1-08A-2</name>
+    <title>Cantilever Beams - Trapezoidal Load (side 2/2)</title>
+    <file>CE1-08A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip. See the Civil primary manual, PDF page 52.</provenance>
+    <label key="A">Deflection</label>
+    <label key="B">Slope; f: section properties</label>
+    <label key="C">Moment; f: trapezoidal load</label>
+    <label key="D">Shear</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-10A</id><name>CE1-10A</name>
+    <title>Simply Supported Beams - Trapezoidal Load (side 1/2)</title>
+    <file>CE1-10A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip. See the Civil primary manual, PDF page 62.</provenance>
+    <label key="A">Deflection</label>
+    <label key="B">Slope; f: section properties</label>
+    <label key="C">Moment; f: trapezoidal load</label>
+    <label key="D">Shear</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-10A-2</id><name>CE1-10A-2</name>
+    <title>Simply Supported Beams - Trapezoidal Load (side 2/2)</title>
+    <file>CE1-10A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip. See the Civil primary manual, PDF page 62.</provenance>
+    <label key="A">Deflection</label>
+    <label key="B">Slope; f: section properties</label>
+    <label key="C">Moment; f: trapezoidal load</label>
+    <label key="D">Shear</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-12A</id><name>CE1-12A</name>
+    <title>Beams Fixed at Both Ends - Trapezoidal Load (side 1/2)</title>
+    <file>CE1-12A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip. See the Civil primary manual, PDF page 72.</provenance>
+    <label key="A">Deflection</label>
+    <label key="B">Slope; f: section properties</label>
+    <label key="C">Moment; f: trapezoidal load</label>
+    <label key="D">Shear</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-12A-2</id><name>CE1-12A-2</name>
+    <title>Beams Fixed at Both Ends - Trapezoidal Load (side 2/2)</title>
+    <file>CE1-12A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip. See the Civil primary manual, PDF page 72.</provenance>
+    <label key="A">Deflection</label>
+    <label key="B">Slope; f: section properties</label>
+    <label key="C">Moment; f: trapezoidal load</label>
+    <label key="D">Shear</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-14A</id><name>CE1-14A</name>
+    <title>Propped Cantilever Beams - Trapezoidal Load (side 1/2)</title>
+    <file>CE1-14A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip. See the Civil primary manual, PDF page 82.</provenance>
+    <label key="A">Deflection</label>
+    <label key="B">Slope; f: section properties</label>
+    <label key="C">Moment; f: trapezoidal load</label>
+    <label key="D">Shear</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-14A-2</id><name>CE1-14A-2</name>
+    <title>Propped Cantilever Beams - Trapezoidal Load (side 2/2)</title>
+    <file>CE1-14A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip. See the Civil primary manual, PDF page 82.</provenance>
+    <label key="A">Deflection</label>
+    <label key="B">Slope; f: section properties</label>
+    <label key="C">Moment; f: trapezoidal load</label>
+    <label key="D">Shear</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-15A</id><name>CE1-15A</name>
+    <title>Six-span Continuous Beams (side 1/2)</title>
+    <file>CE1-15A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip. See the Civil primary manual, PDF pages 88, 89.</provenance>
+    <label key="A">First moment; f: span count</label>
+    <label key="B">Slopes; f: duplicate all</label>
+    <label key="C">Section; f: duplicate properties</label>
+    <label key="D">Last moment; f: select span</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-15A-2</id><name>CE1-15A-2</name>
+    <title>Six-span Continuous Beams (side 2/2)</title>
+    <file>CE1-15A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip. See the Civil primary manual, PDF pages 88, 89.</provenance>
+    <label key="A">First moment; f: span count</label>
+    <label key="B">Slopes; f: duplicate all</label>
+    <label key="C">Section; f: duplicate properties</label>
+    <label key="D">Last moment; f: select span</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-16A</id><name>CE1-16A</name>
+    <title>Steel Column Formula (side 1/2)</title>
+    <file>CE1-16A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip. See the Civil primary manual, PDF page 92.</provenance>
+    <label key="A">Area; f: metric yield stress</label>
+    <label key="B">Length; f: English yield stress</label>
+    <label key="C">Gyration radius; f: inertia</label>
+    <label key="D">Allowable load</label>
+    <label key="E">Maximum load</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-16A-2</id><name>CE1-16A-2</name>
+    <title>Steel Column Formula (side 2/2)</title>
+    <file>CE1-16A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip. See the Civil primary manual, PDF page 92.</provenance>
+    <label key="A">Area; f: metric yield stress</label>
+    <label key="B">Length; f: English yield stress</label>
+    <label key="C">Gyration radius; f: inertia</label>
+    <label key="D">Allowable load</label>
+    <label key="E">Maximum load</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-17-manual</id><name>CE1-17</name>
+    <title>Reinforced Concrete Beams (side 1/2)</title>
+    <file>CE1-17-manual.xml</file>
+    <steps>112</steps>
+    <provenance>Primary manual PDF138-139 L17-01/02;223 instructions; HP97 ROM-written card.</provenance>
+    <label key="A">Steel area; f: units</label>
+    <label key="B">Width; f: stress-block depth</label>
+    <label key="C">Moment; f: neutral axis</label>
+    <label key="D">Depth</label>
+    <label key="E">Concrete strength; f: steel yield</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-17-manual-2</id><name>CE1-17-2</name>
+    <title>Reinforced Concrete Beams (side 2/2)</title>
+    <file>CE1-17-manual-2.xml</file>
+    <steps>112</steps>
+    <provenance>Primary manual PDF138-139 L17-01/02;223 instructions; HP97 ROM-written card.</provenance>
+    <label key="A">Steel area; f: units</label>
+    <label key="B">Width; f: stress-block depth</label>
+    <label key="C">Moment; f: neutral axis</label>
+    <label key="D">Depth</label>
+    <label key="E">Concrete strength; f: steel yield</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ce-teenix</pac>
+    <id>CE1-18A</id><name>CE1-18A</name>
+    <title>Bolt Torque (side 1/1)</title>
+    <file>CE1-18A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ce.zip. See the Civil primary manual, PDF pages 101, 102.</provenance>
+    <label key="A">Thread parameters</label>
+    <label key="B">Shoulder parameters</label>
+    <label key="C">Bolt load</label>
+    <label key="D">Torque</label>
+    <label key="E">Root diameter to shear stress</label>
+  </card>
+</library>

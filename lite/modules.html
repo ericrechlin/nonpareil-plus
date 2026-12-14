@@ -1,0 +1,19 @@
+<aside id="modules" aria-labelledby="modules-title" hidden>
+  <div class="title"><h2 id="modules-title">Modules</h2><button type="button" id="modules-close">Close</button></div>
+  <ol id="ports"></ol>
+  <div class="fields">
+    <label>Port <select id="port"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+    <label>Module <select id="module-choice"><option value="file">From a .MOD file…</option></select></label>
+    <div><button type="button" id="plug">Plug In</button></div>
+  </div>
+  <p id="modules-status" class="a11y-message" role="status"></p>
+  <input id="module-file" type="file" accept=".mod" hidden>
+</aside>
+<dialog id="missing" aria-labelledby="missing-title">
+  <h2 id="missing-title">Module Needed</h2>
+  <p id="missing-text"></p>
+  <form method="dialog" class="actions">
+    <button value="cancel">Cancel</button>
+    <button value="choose">Choose .MOD File</button>
+  </form>
+</dialog>

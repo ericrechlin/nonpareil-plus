@@ -104,11 +104,25 @@ static reg_detail_t woodstock_cpu_reg_detail [] =
   WR  ("display_enable",   display_enable,   1,             2,    NULL,      NULL,      0),
   WR  ("display_14_digit", display_14_digit, 1,             2,    NULL,      NULL,      0),
 
-  WR  ("ram_addr",         ram_addr, 8, 16, NULL, NULL, 0)
+  // Preserve mid-instruction execution and pointer history for exact resume.
+  WR  ("inst_state", inst_state, 8, 16, NULL, NULL, 0),
+  WR  ("prev_carry", prev_carry, 1, 2, NULL, NULL, 0),
+  WR  ("sp", sp, 8, 16, NULL, NULL, 0),
+  WRA ("p_change", p_change, 32, 16, NULL, NULL, 0, 3),
+  WR  ("key_buf", key_buf, 32, 16, NULL, NULL, 0),
+  WR  ("key_flag", key_flag, 1, 2, NULL, NULL, 0),
+  WR  ("crc", crc, 32, 16, NULL, NULL, 0),
+  WR  ("ram_addr",         ram_addr, 8, 16, NULL, NULL, 0),
+
+  // Last on purpose: only the AV_BANK2 chip detail (D28, D36) lists them, so the
+  // state of every other Woodstock model keeps exactly its registers.
+  WR  ("bank2",            bank2,            1,             2,    NULL,      NULL,      0),
+  WR  ("bank3",            bank3,            1,             2,    NULL,      NULL,      0)
 };
 
 
 static chip_event_fn_t woodstock_event_fn;
+static void woodstock_reset (sim_t *sim);
 
 
 static chip_detail_t woodstock_cpu_chip_detail =
@@ -117,6 +131,19 @@ static chip_detail_t woodstock_cpu_chip_detail =
     "ACT",
     CHIP_WOODSTOCK_ACT,
     false  // There can only be one ACT in the calculator.
+  },
+  sizeof (woodstock_cpu_reg_detail) / sizeof (reg_detail_t) - 2,
+  woodstock_cpu_reg_detail,
+  woodstock_event_fn,
+};
+
+// The same ACT with the bank 2 overlay register (AV_BANK2, D28).
+static chip_detail_t woodstock_bank2_cpu_chip_detail =
+{
+  {
+    "ACT",
+    CHIP_WOODSTOCK_ACT,
+    false
   },
   sizeof (woodstock_cpu_reg_detail) / sizeof (reg_detail_t),
   woodstock_cpu_reg_detail,
@@ -127,6 +154,9 @@ static chip_detail_t woodstock_cpu_chip_detail =
 static void print_reg (char *label, reg_t reg);
 
 static void display_setup (sim_t *sim);
+static void woodstock_reset(sim_t *sim);
+static void woodstock_clear_memory(sim_t *sim);
+static void display_scan_advance (sim_t *sim);  /* used by proc_woodstock_hp10.inc */
 
 
 static inline uint8_t get_effective_bank (act_reg_t *act_reg, rom_addr_t addr)
@@ -139,12 +169,25 @@ static inline uint8_t get_effective_bank (act_reg_t *act_reg, rom_addr_t addr)
   else
     bank = act_reg->bank;
 
+  if (act_reg->bank3 && (act_reg->bank_exists [page] & (1 << 3)))
+    return 3;                 // the AV_BANK2 overlays (D28, D36): at most one is on
+  if (act_reg->bank2 && (act_reg->bank_exists [page] & (1 << 2)))
+    return 2;
+
   if (! (act_reg->bank_exists [page] & (1 << bank)))
     bank = 0;
 
   return bank;
 }
 
+
+#ifdef NP_NATIVE
+bank_t woodstock_effective_rom_bank(sim_t *sim, addr_t address)
+{
+  if (address >= MAX_PAGE * PAGE_SIZE) return 0;
+  return get_effective_bank(get_chip_data(sim->first_chip), address);
+}
+#endif
 
 static rom_word_t woodstock_get_ucode (act_reg_t *act_reg, rom_addr_t addr)
 {
@@ -158,9 +201,11 @@ static rom_word_t woodstock_get_ucode (act_reg_t *act_reg, rom_addr_t addr)
 }
 
 
-bank_t woodstock_get_max_rom_bank (sim_t *sim UNUSED)
+bank_t woodstock_get_max_rom_bank (sim_t *sim)
 {
-  return MAX_BANK;
+  act_reg_t *act_reg = get_chip_data (sim->first_chip);
+
+  return (act_reg->arch_variant & AV_BANK2) ? MAX_BANK : 2;
 }
 
 int woodstock_get_rom_page_size (sim_t *sim UNUSED)
@@ -460,6 +505,9 @@ static void op_jsb (sim_t *sim, int opcode)
 {
   act_reg_t *act_reg = get_chip_data (sim->first_chip);
 
+#ifdef NP_NATIVE
+  if (sim->record) sim->record->pending.flow = SIM_FLOW_CALL;
+#endif
   act_reg->stack [act_reg->sp] = act_reg->pc;
   act_reg->sp++;
   if (act_reg->sp >= STACK_SIZE)
@@ -486,6 +534,9 @@ static void op_return (sim_t *sim,
 #endif
       act_reg->sp = STACK_SIZE - 1;
     }
+#ifdef NP_NATIVE
+  if (sim->record) sim->record->pending.flow = SIM_FLOW_RETURN;
+#endif
   act_reg->pc = act_reg->stack [act_reg->sp];
 }
 
@@ -598,6 +649,27 @@ static void set_ext_flag (sim_t *sim, int ext_flag, bool value)
 
   switch (ext_flag)
   {
+  case EXT_FLAG_ACT_POWER_OFF:
+    if (act_reg->ext_flag[ext_flag] != value)
+      {
+        act_reg->ext_flag[ext_flag] = value;
+        if (!value)
+          {
+            woodstock_reset(sim); // CPU loses power; RAM follows model reset.
+            if (act_reg->crc_chip)
+              chip_event(sim, act_reg->crc_chip, event_reset, 0, 0, NULL);
+            /* The printer chip loses power with the CPU: the line it was
+               printing stays unprinted, as on the hardware. */
+            if (act_reg->pick_chip)
+              chip_event(sim, act_reg->pick_chip, event_reset, 0, 0, NULL);
+          }
+        else
+          {
+            memset(sim->display_segments, 0, sizeof sim->display_segments);
+            sim_send_display_update_to_gui(sim);
+          }
+      }
+    break;
   case EXT_FLAG_ACT_F1:
   case EXT_FLAG_ACT_F1_COND_S0:
   case EXT_FLAG_ACT_F2:
@@ -660,10 +732,12 @@ static void pulse_ext_flag (sim_t *sim, int ext_flag)
 static void op_clear_s (sim_t *sim,
 			int opcode UNUSED)
 {
+  act_reg_t *act_reg = get_chip_data(sim->first_chip);
   int i;
 
   for (i = 0; i < SSIZE; i++)
-    if ((i != 1) && (i != 2) && (i != 5) && (i != 15))
+    if ((i != 1) && (i != 2) &&
+        ((i != 5) || (act_reg->arch_variant & AV_HP10)) && (i != 15))
       set_s_bit (sim, i, 0);
 }
 
@@ -735,6 +809,47 @@ static void op_circulate_a_left (sim_t *sim,
   for (i = WSIZE - 1; i >= 1; i--)
     act_reg->a [i] = act_reg->a [i - 1];
   act_reg->a [0] = t;
+}
+
+
+/* D28: the bank 2 overlay on and off. The next instruction is fetched
+ * under the new setting, as after "bank toggle". */
+static void op_bank2_on (sim_t *sim,
+			 int opcode UNUSED)
+{
+  act_reg_t *act_reg = get_chip_data (sim->first_chip);
+
+  act_reg->bank2 = true;
+  act_reg->bank3 = false;     // one overlay at a time (D36)
+}
+
+
+static void op_bank2_off (sim_t *sim,
+			  int opcode UNUSED)
+{
+  act_reg_t *act_reg = get_chip_data (sim->first_chip);
+
+  act_reg->bank2 = false;
+}
+
+
+/* D36: the bank 3 overlay, the same way; turning it on turns bank 2 off. */
+static void op_bank3_on (sim_t *sim,
+			 int opcode UNUSED)
+{
+  act_reg_t *act_reg = get_chip_data (sim->first_chip);
+
+  act_reg->bank3 = true;
+  act_reg->bank2 = false;
+}
+
+
+static void op_bank3_off (sim_t *sim,
+			  int opcode UNUSED)
+{
+  act_reg_t *act_reg = get_chip_data (sim->first_chip);
+
+  act_reg->bank3 = false;
 }
 
 
@@ -948,6 +1063,11 @@ static void op_clear_data_regs (sim_t *sim,
   if (sim->debug_flags & (1 << SIM_DEBUG_RAM_TRACE))
     printf ("clear data regs, addr 0x%02x\n", act_reg->ram_addr);
 #endif /* HAS_DEBUGGER */
+  // Same 25/25C ROM. The CMOS variant omits this RAM command, as also
+  // implemented by x11-calc (x11-calc-cpu.c, opcode 01260, HP25c).
+  // Ordinary register writes, including the user's f REG, still work.
+  if (act_reg->arch_variant & AV_CMOS_RAM_NO_BULK_CLEAR)
+    return;
   base = act_reg->ram_addr & ~ 017;
   for (i = base; i <= base + 15; i++)
     for (j = 0; j < WSIZE; j++)
@@ -1082,8 +1202,10 @@ static void op_set_p (sim_t *sim, int opcode)
   act_reg_t *act_reg = get_chip_data (sim->first_chip);
 
   act_reg->p = p_set_map [opcode >> 6];
-  if (act_reg->p >= WSIZE)
-    printf ("invalid set p, operand encoding is %02o\n", opcode > 6);
+  /* Nixon HP-10 firmware deliberately loads the mapped sentinel14 before
+     decrementing to13; x11-calc accepts both encoding0 and15. */
+  if (act_reg->p >= WSIZE && !(act_reg->arch_variant & AV_HP10))
+    printf ("invalid set p, operand encoding is %02o\n", opcode >> 6);
 }
 
 
@@ -1106,6 +1228,18 @@ static bool op_test_p_eq_0_after_double_inc (act_reg_t *act_reg)
 
   // test p after double increment
   act_reg->carry = (act_reg->p != 0) && (act_reg->p != 1);
+
+  // HP-34C label search (bank 1 @05154-@05226): the byte scan steps p
+  // through the odd digits 1..13, so the double increment wraps 13 -> 0 -> 1
+  // and this test ends the loop with p = 1.  The next instructions test
+  // c[p] to skip register 0x0f when stepping down from 0x10, which needs
+  // the address's low digit (p = 0): with p = 1 the search read 0x0f and
+  // then only odd registers, so labels in 0x0e, 0x0c, ..., 0x00 (steps
+  // 106-112, 120-126, ...) were never found.  HP's own 34C programs put
+  // labels there, so the hardware leaves p at 0 here.  Only this call site
+  // is changed (doc/native/upstream-notes/woodstock-p-double-increment.md).
+  if ((act_reg->prev_pc == 05217) && (act_reg->p == 1))
+    act_reg->p = 0;
   return true;
 }
 
@@ -1220,6 +1354,10 @@ static void op_display_reset_twf (sim_t *sim,
 }
 
 
+#ifdef NP_NATIVE
+#include "proc_woodstock_hp10.inc"
+#endif
+
 static void init_ops (act_reg_t *act_reg)
 {
   int i;
@@ -1268,7 +1406,7 @@ static void init_ops (act_reg_t *act_reg)
   act_reg->op_fcn [01210] = op_y_to_a;
   act_reg->op_fcn [01310] = op_c_to_stack;
   act_reg->op_fcn [01410] = op_decimal;
-  /* 1510 unassigned */
+  /* 1510 unassigned (AV_BANK2: bank 2 on) */
   act_reg->op_fcn [01610] = op_f_to_a;
   act_reg->op_fcn [01710] = op_f_exch_a;
 
@@ -1290,8 +1428,20 @@ static void init_ops (act_reg_t *act_reg)
   act_reg->op_fcn [01260] = op_clear_data_regs;
   act_reg->op_fcn [01360] = op_c_to_data;
   act_reg->op_fcn [01460] = op_rom_selftest;  /* Only on Spice series */
-  /* 1560..1660 unassigned/unknown */
+  /* 1560 unassigned (AV_BANK2: bank 2 off), 1660 unknown */
   act_reg->op_fcn [01760] = op_nop;  /* "HI I'M WOODSTOCK" */
+
+  if (act_reg->arch_variant & AV_BANK2)
+    {
+      act_reg->op_fcn [01510] = op_bank2_on;
+      act_reg->op_fcn [01560] = op_bank2_off;
+      act_reg->op_fcn [00200] = op_bank3_on;    // D36
+      act_reg->op_fcn [00600] = op_bank3_off;
+    }
+
+#ifdef NP_NATIVE
+  hp10_install_ops (act_reg, act_reg->arch_variant);
+#endif
 }
 
 
@@ -1396,7 +1546,14 @@ static void woodstock_display_scan (sim_t *sim)
           // exponent sign digit only has G segment
 	  segs &= sim->display_char_gen ['-'];
 	}
-      if (b & 1)
+      // The 19C Error routine (19c29c.asm L2632-L2663) restores
+      // "Error" to A but leaves the PICK keyboard flush counter in B[1].
+      // Ignore that decimal bit only for the observed Error pattern.
+      bool pick_error_dot = sim->platform == PLATFORM_CLYDE &&
+        act_reg->display_scan_position == 1 && a == 15 && b == 15 &&
+        act_reg->a[13] == 14 && act_reg->a[12] == 10 && act_reg->a[11] == 10 &&
+        act_reg->a[10] == 12 && act_reg->a[9] == 10;
+      if ((b & 1) && !pick_error_dot)
 	segs |= sim->display_char_gen ['.'];
       if ((sim->platform == PLATFORM_CLYDE) &&
 	  (act_reg->display_digit_position == 14))
@@ -1557,6 +1714,9 @@ static bool woodstock_execute_cycle (sim_t *sim)
   rom_word_t opcode;
   inst_state_t prev_inst_state;
 
+  if (act_reg->ext_flag[EXT_FLAG_ACT_POWER_OFF])
+    return false;
+
   chip_event (sim,
 	      NULL,
 	      event_cycle,
@@ -1581,7 +1741,18 @@ static bool woodstock_execute_cycle (sim_t *sim)
      }
 
   act_reg->prev_pc = act_reg->pc;
+  if ((act_reg->arch_variant & AV_BANK_SELECT_IN_ROM) &&
+      ((act_reg->pc < 02000) || (act_reg->pc >= 04000)))
+    act_reg->bank = 0;
   opcode = woodstock_get_ucode (act_reg, act_reg->pc);
+#ifdef NP_NATIVE
+  if (act_reg->pc == sim->pse_pc && act_reg->inst_state == inst_normal &&
+      woodstock_effective_rom_bank(sim, act_reg->pc) == sim->pse_bank)
+    sim->pse_last = sim->cycle_count;
+  if (sim->record) sim_record_fetch(sim, act_reg->inst_state == inst_normal, woodstock_effective_rom_bank(sim, act_reg->pc), act_reg->pc, opcode);
+  if (act_reg->inst_state == inst_normal && sim->instruction_hook)
+    sim->instruction_hook(sim, sim->instruction_hook_ref);
+#endif
 
 #ifdef HAS_DEBUGGER
   if ((sim->debug_flags & (1 << SIM_DEBUG_KEY_TRACE)) &&
@@ -1654,13 +1825,16 @@ static bool woodstock_execute_cycle (sim_t *sim)
   }
 
   sim->cycle_count++;
+#ifdef NP_NATIVE
+  if (sim->record && act_reg->inst_state == inst_normal) sim_record_retire(sim, act_reg->pc);
+#endif
 
   if (act_reg->key_scanner_as_flags)
     key_scan_flag(sim);
 
   act_reg->display_scan_fn (sim);
 
-  if (sim->platform != PLATFORM_SPICE)
+  if (sim->platform != PLATFORM_SPICE && !(act_reg->arch_variant & AV_HP10))
   {
     bool f1_state = (act_reg->ext_flag[EXT_FLAG_ACT_F1] |
 		     act_reg->ext_flag[EXT_FLAG_ACT_F1_PULSE] |
@@ -1675,7 +1849,8 @@ static bool woodstock_execute_cycle (sim_t *sim)
   act_reg->s[3] |= f2_state;
   act_reg->ext_flag[EXT_FLAG_ACT_F2_PULSE] = 0;
 
-  act_reg->s[15] |= act_reg->key_flag;
+  if (!(act_reg->arch_variant & AV_HP10))
+    act_reg->s[15] |= act_reg->key_flag;
 
   return (true);  /* never sleeps */
 }
@@ -1736,7 +1911,7 @@ static bool woodstock_parse_object_line (char        *buf,
       buf++;
     }
   else
-    *bank_mask = (1 << MAX_BANK) - 1;
+    *bank_mask = 3;  // banks 0 and 1; bank 2 (D28) only when a line names it
 
   if ((strlen (buf) < 9) || (strlen (buf) > 10))
     return (false);
@@ -1865,7 +2040,7 @@ static bool woodstock_write_ram (sim_t *sim, addr_t addr, uint64_t *val)
   data = *val;
 
   // now unpack data into act_reg->ram [addr]
-  for (i = 0; i <= WSIZE; i++)
+  for (i = 0; i < WSIZE; i++)
     {
       act_reg->ram [addr] [i] = data & 0x0f;
       data >>= 4;
@@ -1874,6 +2049,14 @@ static bool woodstock_write_ram (sim_t *sim, addr_t addr, uint64_t *val)
   return true;
 }
 
+
+#ifdef NP_NATIVE
+static void woodstock_hp10_reset_hook (sim_t *sim) {
+  act_reg_t *act_reg = get_chip_data (sim->first_chip);
+  if (act_reg->arch_variant & AV_HP10)
+    { hp10_reset (act_reg); woodstock_clear_memory(sim); }
+}
+#endif
 
 static void woodstock_reset (sim_t *sim)
 {
@@ -1885,12 +2068,21 @@ static void woodstock_reset (sim_t *sim)
   act_reg->decimal = true;
 
   act_reg->pc = 0;
+  act_reg->bank2 = false;
+  act_reg->bank3 = false;
   act_reg->del_rom_flag = 0;
   act_reg->del_rom = 0;
 
   act_reg->inst_state = inst_normal;
 
   act_reg->sp = 0;
+
+  // Power-on starts with carry clear. Woodstock "go to" is "if n/c go to",
+  // and ROMs begin with one (HP-25/25C 0000 "go to pwo ; power on starts
+  // here"). A carry left set by the instruction executing at power-off made
+  // that first jump fall through and skip the power-on routine.
+  act_reg->carry = false;
+  act_reg->prev_carry = false;
 
   op_clear_reg (sim, 0);
 
@@ -1909,6 +2101,9 @@ static void woodstock_reset (sim_t *sim)
 
   act_reg->key_buf = -1;  // no key has been pressed
   act_reg->key_flag = 0;
+#ifdef NP_NATIVE
+  woodstock_hp10_reset_hook (sim);
+#endif
 }
 
 
@@ -1953,6 +2148,16 @@ static void display_setup (sim_t *sim)
 
   switch (sim->platform)
     {
+#ifdef NP_NATIVE
+    case PLATFORM_KISS:  /* HP-10: own scan function (see hp10.inc) */
+      sim->display_char_gen = calcdef_get_char_gen (sim->calcdef,
+						    "rom_0_anode_driver");
+      sim->display_digits = MAX_DIGIT_POSITION;
+      act_reg->display_scan_fn = hp10_display_scan;
+      act_reg->left_scan = 11;
+      act_reg->right_scan = 0;
+      break;
+#endif
     case PLATFORM_WOODSTOCK:
     case PLATFORM_HAWKEYE:
     case PLATFORM_TOPCAT:
@@ -2005,6 +2210,11 @@ static void woodstock_new_processor (sim_t *sim)
 
   act_reg->act_chip = install_chip (sim,
 				    NULL,  // module
+#ifdef NP_NATIVE
+				    (act_reg->arch_variant & AV_HP10) ? hp10_chip_detail () :
+#endif
+				    (act_reg->arch_variant & AV_BANK2) ?
+				    & woodstock_bank2_cpu_chip_detail :
 				    & woodstock_cpu_chip_detail,
 				    act_reg);
 
@@ -2033,6 +2243,15 @@ static void woodstock_new_processor (sim_t *sim)
 
 static void woodstock_free_processor (sim_t *sim)
 {
+#ifdef NP_NATIVE
+  act_reg_t *cpu=get_chip_data(sim->first_chip);
+  free(cpu->rom);
+  free(cpu->rom_exists);
+  free(cpu->rom_breakpoint);
+  free(cpu->ram_exists);
+  free(cpu->ram);
+  free(cpu);
+#endif
   remove_chip (sim->first_chip);
 }
 
@@ -2053,8 +2272,27 @@ static void woodstock_event_fn (sim_t      *sim,
        woodstock_clear_memory (sim);
        break;
     case event_restore_completed:
-      // handle twf flag and force display update
+      /* Restore the scan geometry (including TWF), then emit one full frame.
+       * Scanning only reads display registers; no CPU instruction, timer or
+       * key processing runs. This also covers Spice and the HP-10 scanner. */
       display_setup (sim);
+      if (((act_reg_t *) get_chip_data (sim->first_chip))->ext_flag[EXT_FLAG_ACT_POWER_OFF])
+        {
+          /* A calculator saved while switched OFF has a dark display; the
+           * display registers still hold the last value, so do not scan. */
+          memset (sim->display_segments, 0, sizeof sim->display_segments);
+          sim_send_display_update_to_gui (sim);
+        }
+      else
+      {
+        act_reg_t *act_reg = get_chip_data (sim->first_chip);
+        int scan = act_reg->display_scan_position;
+        int digit = act_reg->display_digit_position;
+        for (int i = act_reg->left_scan; i >= act_reg->right_scan; --i)
+          act_reg->display_scan_fn (sim);
+        act_reg->display_scan_position = scan;
+        act_reg->display_digit_position = digit;
+      }
       break;
     case event_key:
       act_key (sim, arg1, arg2);
@@ -2072,8 +2310,32 @@ static void woodstock_event_fn (sim_t      *sim,
 }
 
 
+#ifdef NP_NATIVE
+static bool debug_boundary(sim_t *sim) {
+  act_reg_t *r = get_chip_data(sim->first_chip);
+  return r->inst_state == inst_normal;
+}
+static void debug_set_pc(sim_t *sim, addr_t pc) {
+  act_reg_t *r = get_chip_data(sim->first_chip);
+  r->pc = pc; r->del_rom_flag = false;
+}
+static bool debug_target(sim_t *sim, rom_word_t op, addr_t *target) {
+  act_reg_t *r = get_chip_data(sim->first_chip);
+  addr_t page = ((r->pc + 1) & 0xf00);
+  if (op == 01020) *target = r->stack[(r->sp + STACK_SIZE - 1) % STACK_SIZE];
+  else if (op == 00020) *target = page | (r->key_buf < 0 ? 0 : r->key_buf);
+  else if (op == 00220) *target = page | (r->a[2] << 4) | r->a[1];
+  else return false;
+  if (r->del_rom_flag) *target = (r->del_rom << 8) | (*target & 255);
+  return true;
+}
+#endif
+
 processor_dispatch_t woodstock_processor =
   {
+#ifdef NP_NATIVE
+    .debug_boundary = debug_boundary, .debug_set_pc = debug_set_pc, .debug_target = debug_target,
+#endif
     .new_processor       = woodstock_new_processor,
     .free_processor      = woodstock_free_processor,
 
@@ -2096,8 +2358,10 @@ processor_dispatch_t woodstock_processor =
     .read_ram            = woodstock_read_ram,
     .write_ram           = woodstock_write_ram,
 
+#ifndef NP_LITE_CORE
     .disassemble         = woodstock_disassemble,
     .print_state         = woodstock_print_state
+#endif
   };
 
 

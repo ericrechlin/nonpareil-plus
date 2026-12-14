@@ -1,0 +1,555 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ee-teenix" name="E.E. Pac I" manual="../manuals-hp67-97/67-ee.pdf" />
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-02A</id><name>EE1-02A</name>
+    <title>Reactive L-Network Impedance Matching (side 1/1)</title>
+    <file>EE1-02A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-02A_1 Reactive L-Network Impedance Matching.hpp. See the HP EE I manual, PDF page 18.</provenance>
+    <label key="A">XL,RL</label>
+    <label key="B">XS,RS</label>
+    <label key="C">Network1
+f: alternate1</label>
+    <label key="D">Network2
+f: alternate2</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-04A</id><name>EE1-04A</name>
+    <title>Transistor Amplifier Performance (side 1/2)</title>
+    <file>EE1-04A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-04A_1 Transistor Amplifier Performance.hpp. See the HP EE I manual, PDF page 28.</provenance>
+    <label key="A">angle,h,ij</label>
+    <label key="B">load impedance
+f: source impedance</label>
+    <label key="C">Voltage gain
+f: current gain</label>
+    <label key="D">Gain with source resistor</label>
+    <label key="E">Output impedance
+f: input impedance</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-04A-2</id><name>EE1-04A-2</name>
+    <title>Transistor Amplifier Performance (side 2/2)</title>
+    <file>EE1-04A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-04A_2 Transistor Amplifier Performance.hpp. See the HP EE I manual, PDF page 28.</provenance>
+    <label key="A">angle,h,ij</label>
+    <label key="B">load impedance
+f: source impedance</label>
+    <label key="C">Voltage gain
+f: current gain</label>
+    <label key="D">Gain with source resistor</label>
+    <label key="E">Output impedance
+f: input impedance</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-05A</id><name>EE1-05A</name>
+    <title>Transistor Configuration Conversion (side 1/2)</title>
+    <file>EE1-05A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-05A_1 Transistor Configuration Conversion.hpp. See the HP EE I manual, PDF page 32.</provenance>
+    <label key="A">angle,h,ij</label>
+    <label key="B">CE -&gt; CB
+f: CB -&gt; CE</label>
+    <label key="C">CC -&gt; CB
+f: CB -&gt; CC</label>
+    <label key="D">CC -&gt; CE
+f: CE -&gt; CC</label>
+    <label key="E">Print h</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-05A-2</id><name>EE1-05A-2</name>
+    <title>Transistor Configuration Conversion (side 2/2)</title>
+    <file>EE1-05A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-05A_2 Transistor Configuration Conversion.hpp. See the HP EE I manual, PDF page 32.</provenance>
+    <label key="A">angle,h,ij</label>
+    <label key="B">CE -&gt; CB
+f: CB -&gt; CE</label>
+    <label key="C">CC -&gt; CB
+f: CB -&gt; CC</label>
+    <label key="D">CC -&gt; CE
+f: CE -&gt; CC</label>
+    <label key="E">Print h</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-06A</id><name>EE1-06A</name>
+    <title>Parameter Conversion (side 1/2)</title>
+    <file>EE1-06A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-06A_1 Parameter Conversion.hpp. See the HP EE I manual, PDF page 36.</provenance>
+    <label key="A">ij -&gt; angle,M
+f: angle,M,ij</label>
+    <label key="B">S -&gt; Y; Z0
+f: Y -&gt; S; Z0</label>
+    <label key="C">S -&gt; Z; Z0
+f: Z -&gt; S; Z0</label>
+    <label key="D">S -&gt; G; Z0
+f: G -&gt; S; Z0</label>
+    <label key="E">S -&gt; H; Z0
+f: H -&gt; S; Z0</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-06A-2</id><name>EE1-06A-2</name>
+    <title>Parameter Conversion (side 2/2)</title>
+    <file>EE1-06A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-06A_2 Parameter Conversion.hpp. See the HP EE I manual, PDF page 36.</provenance>
+    <label key="A">ij -&gt; angle,M
+f: angle,M,ij</label>
+    <label key="B">S -&gt; Y; Z0
+f: Y -&gt; S; Z0</label>
+    <label key="C">S -&gt; Z; Z0
+f: Z -&gt; S; Z0</label>
+    <label key="D">S -&gt; G; Z0
+f: G -&gt; S; Z0</label>
+    <label key="E">S -&gt; H; Z0
+f: H -&gt; S; Z0</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-07B</id><name>EE1-07B</name>
+    <title>Fourier Series (side 1/2)</title>
+    <file>EE1-07B.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-07B_1 Fourier Series.hpp. See the HP EE I manual, PDF pages 40, 41.</provenance>
+    <label key="A">N,frequency count
+f: START</label>
+    <label key="B">j</label>
+    <label key="C">Sample value</label>
+    <label key="D">Rectangular
+f: polar</label>
+    <label key="E">t -&gt; f(t)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-07B-2</id><name>EE1-07B-2</name>
+    <title>Fourier Series (side 2/2)</title>
+    <file>EE1-07B-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-07B_2 Fourier Series.hpp. See the HP EE I manual, PDF pages 40, 41.</provenance>
+    <label key="A">N,frequency count
+f: START</label>
+    <label key="B">j</label>
+    <label key="C">Sample value</label>
+    <label key="D">Rectangular
+f: polar</label>
+    <label key="E">t -&gt; f(t)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-08A</id><name>EE1-08A</name>
+    <title>Active Filter Design (side 1/2)</title>
+    <file>EE1-08A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-08A_1 Active Filter Design.hpp. See the HP EE I manual, PDF page 45.</provenance>
+    <label key="A">Gain
+f: frequency</label>
+    <label key="B">Capacitance
+f: peaking factor</label>
+    <label key="C">Low pass</label>
+    <label key="D">High pass</label>
+    <label key="E">Band pass</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-08A-2</id><name>EE1-08A-2</name>
+    <title>Active Filter Design (side 2/2)</title>
+    <file>EE1-08A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-08A_2 Active Filter Design.hpp. See the HP EE I manual, PDF page 45.</provenance>
+    <label key="A">Gain
+f: frequency</label>
+    <label key="B">Capacitance
+f: peaking factor</label>
+    <label key="C">Low pass</label>
+    <label key="D">High pass</label>
+    <label key="E">Band pass</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-11A</id><name>EE1-11A</name>
+    <title>Resistive Attenuator Design (side 1/2)</title>
+    <file>EE1-11A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-11A_1 Resistive Attenuator Design.hpp. See the HP EE I manual, PDF page 60.</provenance>
+    <label key="A">Rin</label>
+    <label key="B">Rout</label>
+    <label key="C">Minimum loss</label>
+    <label key="D">T: loss -&gt; resistors</label>
+    <label key="E">Pi: loss -&gt; resistors</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-11A-2</id><name>EE1-11A-2</name>
+    <title>Resistive Attenuator Design (side 2/2)</title>
+    <file>EE1-11A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-11A_2 Resistive Attenuator Design.hpp. See the HP EE I manual, PDF page 60.</provenance>
+    <label key="A">Rin</label>
+    <label key="B">Rout</label>
+    <label key="C">Minimum loss</label>
+    <label key="D">T: loss -&gt; resistors</label>
+    <label key="E">Pi: loss -&gt; resistors</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-12A</id><name>EE1-12A</name>
+    <title>Smith Chart Conversions (side 1/1)</title>
+    <file>EE1-12A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-12A_1 Smith Chart Conversions.hpp. See the HP EE I manual, PDF page 64.</provenance>
+    <label key="A">SWR -&gt; sigma
+f: sigma -&gt; SWR</label>
+    <label key="B">rho -&gt; sigma
+f: sigma -&gt; rho</label>
+    <label key="C">Return loss -&gt; rho
+f: rho -&gt; loss</label>
+    <label key="D">Gamma -&gt; Z
+f: Z0</label>
+    <label key="E">Z -&gt; Gamma</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-13A</id><name>EE1-13A</name>
+    <title>Transmission Line Impedance (side 1/1)</title>
+    <file>EE1-13A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-13A_1 Transmission Line Impedance.hpp. See the HP EE I manual, PDF page 68.</provenance>
+    <label key="A">D,d,er: two wires</label>
+    <label key="B">d,h,er: wire over plane</label>
+    <label key="C">D,d,h,er: shield1</label>
+    <label key="D">D,d,h,er: shield2</label>
+    <label key="E">D,d,er: coax</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-14A</id><name>EE1-14A</name>
+    <title>Microstrip Calculations (side 1/2)</title>
+    <file>EE1-14A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-14A_1 Microstrip Calculations.hpp. See the HP EE I manual, PDF pages 72, 73.</provenance>
+    <label key="A">width,height</label>
+    <label key="B">er -&gt; velocity,impedance</label>
+    <label key="C">Conductor thickness</label>
+    <label key="D">Resistivity</label>
+    <label key="E">Frequency -&gt; loss,R,Q</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-14A-2</id><name>EE1-14A-2</name>
+    <title>Microstrip Calculations (side 2/2)</title>
+    <file>EE1-14A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-14A_2 Microstrip Calculations.hpp. See the HP EE I manual, PDF pages 72, 73.</provenance>
+    <label key="A">width,height</label>
+    <label key="B">er -&gt; velocity,impedance</label>
+    <label key="C">Conductor thickness</label>
+    <label key="D">Resistivity</label>
+    <label key="E">Frequency -&gt; loss,R,Q</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-15A</id><name>EE1-15A</name>
+    <title>Transmission Line Calculations (side 1/2)</title>
+    <file>EE1-15A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-15A_1 Transmission Line Calculations.hpp. See the HP EE I manual, PDF page 78.</provenance>
+    <label key="A">velocity,R0
+f: frequency</label>
+    <label key="B">Length</label>
+    <label key="C">G,R</label>
+    <label key="D">dielectric,copper loss</label>
+    <label key="E">Zload -&gt; Zinput</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-15A-2</id><name>EE1-15A-2</name>
+    <title>Transmission Line Calculations (side 2/2)</title>
+    <file>EE1-15A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-15A_2 Transmission Line Calculations.hpp. See the HP EE I manual, PDF page 78.</provenance>
+    <label key="A">velocity,R0
+f: frequency</label>
+    <label key="B">Length</label>
+    <label key="C">G,R</label>
+    <label key="D">dielectric,copper loss</label>
+    <label key="E">Zload -&gt; Zinput</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-16A</id><name>EE1-16A</name>
+    <title>Unilateral Design: Figure of Merit and Gain Circles (side 1/2)</title>
+    <file>EE1-16A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-16A_1 Unilateral Design- Figure of Merit, Maximum Unilateral Gain, Gain Circles.hpp. See the HP EE I manual, PDF pages 82, 83.</provenance>
+    <label key="A">Sij,ij</label>
+    <label key="B">Compute</label>
+    <label key="C">Input gain circle
+f: output circle</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-16A-2</id><name>EE1-16A-2</name>
+    <title>Unilateral Design: Figure of Merit and Gain Circles (side 2/2)</title>
+    <file>EE1-16A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-16A_2 Unilateral Design- Figure of Merit, Maximum Unilateral Gain, Gain Circles.hpp. See the HP EE I manual, PDF pages 82, 83.</provenance>
+    <label key="A">Sij,ij</label>
+    <label key="B">Compute</label>
+    <label key="C">Input gain circle
+f: output circle</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-17A</id><name>EE1-17A</name>
+    <title>Bilateral Design: Stability, Maximum Gain, Matching (side 1/2)</title>
+    <file>EE1-17A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-17A_1 Unilateral Design- Stability Factor, Maximum Gain, Optimum Matching.hpp. See the HP EE I manual, PDF page 86.</provenance>
+    <label key="A">angle,Sij,ij</label>
+    <label key="B">K,maximum gain</label>
+    <label key="C">Load reflection
+f: source reflection</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-17A-2</id><name>EE1-17A-2</name>
+    <title>Bilateral Design: Stability, Maximum Gain, Matching (side 2/2)</title>
+    <file>EE1-17A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-17A_2 Unilateral Design- Stability Factor, Maximum Gain, Optimum Matching.hpp. See the HP EE I manual, PDF page 86.</provenance>
+    <label key="A">angle,Sij,ij</label>
+    <label key="B">K,maximum gain</label>
+    <label key="C">Load reflection
+f: source reflection</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-01A1</id><name>EE1-01A1</name>
+    <title>Network Transfer Functions - Input (side 1/2)</title>
+    <file>EE1-01A1.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-01A1_1 Network Transfer Functions - Input.hpp. See the HP EE I manual, PDF page 13.</provenance>
+    <label key="A">frequency / initialize</label>
+    <label key="B">Series R
+f: shunt R</label>
+    <label key="C">Series L
+f: shunt L</label>
+    <label key="D">Series C
+f: shunt C</label>
+    <label key="E">Series tank
+f: shunt LC</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-01A1-2</id><name>EE1-01A1-2</name>
+    <title>Network Transfer Functions - Input (side 2/2)</title>
+    <file>EE1-01A1-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-01A1_2 Network Transfer Functions - Input.hpp. See the HP EE I manual, PDF page 13.</provenance>
+    <label key="A">frequency / initialize</label>
+    <label key="B">Series R
+f: shunt R</label>
+    <label key="C">Series L
+f: shunt L</label>
+    <label key="D">Series C
+f: shunt C</label>
+    <label key="E">Series tank
+f: shunt LC</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-01-output-manual</id><name>EE1-01A2</name>
+    <title>Network Transfer Functions - Output (manual) (side 1/2)</title>
+    <file>EE1-01-output-manual.xml</file>
+    <steps>112</steps>
+    <provenance>ROM-written from independently transcribed HP EE I PDF96-97, 160 instructions; published PDF13 example; see manual-output-source/</provenance>
+    <label key="A">Load angle,magnitude</label>
+    <label key="B">Input impedance</label>
+    <label key="C">Voltage gain
+f: transfer admittance</label>
+    <label key="D">Current gain
+f: transfer impedance</label>
+    <label key="E">Power gain</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-01-output-manual-2</id><name>EE1-01A2-2</name>
+    <title>Network Transfer Functions - Output (manual) (side 2/2)</title>
+    <file>EE1-01-output-manual-2.xml</file>
+    <steps>112</steps>
+    <provenance>ROM-written from independently transcribed HP EE I PDF96-97, 160 instructions; published PDF13 example; see manual-output-source/</provenance>
+    <label key="A">Load angle,magnitude</label>
+    <label key="B">Input impedance</label>
+    <label key="C">Voltage gain
+f: transfer admittance</label>
+    <label key="D">Current gain
+f: transfer impedance</label>
+    <label key="E">Power gain</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-03A</id><name>EE1-03A</name>
+    <title>Class A Transistor Amplifier Bias Optimization (side 1/2)</title>
+    <file>EE1-03A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-03A_1 Class A Transistor Amplifier Bias Optimization.hpp. See the HP EE I manual, PDF pages 24, 25.</provenance>
+    <label key="A">Compute from registers</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-03A-2</id><name>EE1-03A-2</name>
+    <title>Class A Transistor Amplifier Bias Optimization (side 2/2)</title>
+    <file>EE1-03A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-03A_2 Class A Transistor Amplifier Bias Optimization.hpp. See the HP EE I manual, PDF pages 24, 25.</provenance>
+    <label key="A">Compute from registers</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-09A1</id><name>EE1-09A1</name>
+    <title>Butterworth or Chebyshev Filter Design (side 1/2)</title>
+    <file>EE1-09A1.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-09A1_1 Butterworth or Chebyshev Filter Design.hpp. See the HP EE I manual, PDF page 51.</provenance>
+    <label key="A">Termination R</label>
+    <label key="B">Low pass f0
+f: high pass f0</label>
+    <label key="C">BE: BW,f0
+f: BP: BW,f0</label>
+    <label key="D">Chebyshev order
+f: ripple</label>
+    <label key="E">Butterworth order</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-09A1-2</id><name>EE1-09A1-2</name>
+    <title>Butterworth or Chebyshev Filter Design (side 2/2)</title>
+    <file>EE1-09A1-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-09A1_2 Butterworth or Chebyshev Filter Design.hpp. See the HP EE I manual, PDF page 51.</provenance>
+    <label key="A">Termination R</label>
+    <label key="B">Low pass f0
+f: high pass f0</label>
+    <label key="C">BE: BW,f0
+f: BP: BW,f0</label>
+    <label key="D">Chebyshev order
+f: ripple</label>
+    <label key="E">Butterworth order</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-09A2</id><name>EE1-09A2</name>
+    <title>Butterworth or Chebyshev Filter Design (side 1/2)</title>
+    <file>EE1-09A2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-09A2_1 Butterworth or Chebyshev Filter Design.hpp. See the HP EE I manual, PDF page 51.</provenance>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D">Chebyshev components</label>
+    <label key="E">Butterworth components</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-09A2-2</id><name>EE1-09A2-2</name>
+    <title>Butterworth or Chebyshev Filter Design (side 2/2)</title>
+    <file>EE1-09A2-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-09A2_2 Butterworth or Chebyshev Filter Design.hpp. See the HP EE I manual, PDF page 51.</provenance>
+    <label key="A" />
+    <label key="B" />
+    <label key="C" />
+    <label key="D">Chebyshev components</label>
+    <label key="E">Butterworth components</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-10A</id><name>EE1-10A</name>
+    <title>Bode Plot of Butterworth and Chebyshev Filters (side 1/2)</title>
+    <file>EE1-10A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-10A_1 Bode Plot of Butterworth &amp; Chebyshev Filters.hpp. See the HP EE I manual, PDF pages 55, 56, 57.</provenance>
+    <label key="A">Butterworth n
+f: Chebyshev n,ripple</label>
+    <label key="B">LP f0
+f: HP f0</label>
+    <label key="C">BE BW,f0
+f: BP BW,f0</label>
+    <label key="D">start,end,step
+f: linear/log</label>
+    <label key="E">Compute sweep</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-10A-2</id><name>EE1-10A-2</name>
+    <title>Bode Plot of Butterworth and Chebyshev Filters (side 2/2)</title>
+    <file>EE1-10A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-10A_2 Bode Plot of Butterworth &amp; Chebyshev Filters.hpp. See the HP EE I manual, PDF pages 55, 56, 57.</provenance>
+    <label key="A">Butterworth n
+f: Chebyshev n,ripple</label>
+    <label key="B">LP f0
+f: HP f0</label>
+    <label key="C">BE BW,f0
+f: BP BW,f0</label>
+    <label key="D">start,end,step
+f: linear/log</label>
+    <label key="E">Compute sweep</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-18A</id><name>EE1-18A</name>
+    <title>Bilateral Design: Gain and Stability Circles (side 1/2)</title>
+    <file>EE1-18A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-18A_1 Bilateral Design- Gain and Stability Circles.hpp. See the HP EE I manual, PDF page 91.</provenance>
+    <label key="A">Gain circle</label>
+    <label key="B">Load -&gt; source
+f: source -&gt; load</label>
+    <label key="C">Stability circles</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>ee-teenix</pac>
+    <id>EE1-18A-2</id><name>EE1-18A-2</name>
+    <title>Bilateral Design: Gain and Stability Circles (side 2/2)</title>
+    <file>EE1-18A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix ee.zip EE1-18A_2 Bilateral Design- Gain and Stability Circles.hpp. See the HP EE I manual, PDF page 91.</provenance>
+    <label key="A">Gain circle</label>
+    <label key="B">Load -&gt; source
+f: source -&gt; load</label>
+    <label key="C">Stability circles</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+</library>
