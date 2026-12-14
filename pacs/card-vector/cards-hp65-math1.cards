@@ -1,0 +1,545 @@
+# HP-65 card artwork. The codes and layout adjustments come from photos of the
+# matching printed revisions. The A–E labels use \\ for a second line.
+# Markup: _{sub} ^{sup} \bar{x} \vec{V} \hat{V}.
+
+[Math1-01A]
+template: hp65
+code: 1
+id: MATH 1-01A
+title: FACTORS OF AN INTEGER
+edge: 
+n: ||||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+badge: right
+title-center: 3469
+id-right: 9251
+
+[Math1-02A]
+template: hp65
+code: 2
+id: MATH 1-02A
+title: GREATEST COMMON DIVISOR\\LEAST COMMON MULTIPLE
+edge: 
+n: GCD|LCM|||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+label-shift: 850
+badge: right
+title-center: 3444
+id-right: 9293
+
+[Math1-03A]
+template: hp65
+code: 3
+id: MATH 1-03A
+title: ARITHMETIC AND\\HARMONIC PROGRESSIONS
+edge: 
+n: a_{i}|a_{n}|S_{n}(d)|S_{n}(a_{n})|h_{i}
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+label-shift: 850
+badge: right
+title-center: 3462
+id-right: 9355
+
+[Math1-04A]
+template: hp65
+code: 4
+id: MATH 1-04A
+title: GEOMETRIC PROGRESSION
+edge: 
+n: g_{i}|g_{n}|S_{n}|S|
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+label-shift: 850
+badge: right
+title-center: 3431
+id-right: 9288
+
+[Math1-05A]
+template: hp65
+code: 5
+id: MATH 1-05A
+title: FUNCTIONS OF \var{x} AND \var{y}
+edge: 
+n: \var{y}^{\var{x}}|log_{\var{x}}\var{y}|\var{y} (mod \var{x})|\var{y}^{P}\var{x}|\var{y}^{C}\var{x}
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+label-shift: 850
+badge: right
+title-center: 3549
+id-right: 9329
+
+[Math1-06B]
+template: hp65
+code: 409
+id: MATH 1-06B
+title: QUADRATIC EQUATION
+edge: 
+n: a,b,c|D⩾0|D<0||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+label-shift: 850
+badge: right
+title-center: 3464
+id-right: 9316
+
+[Math1-07A]
+template: hp65
+code: 7
+id: MATH 1-07A
+title: CUBIC EQUATION
+edge: 
+n: ||||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+badge: right
+title-center: 3445
+id-right: 9248
+
+[Math1-08A]
+template: hp65
+code: 8
+id: MATH 1-08A
+title: FOURTH DEGREE\\POLYNOMIAL EQUATION
+edge: 
+n: ||||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+badge: right
+title-center: 3446
+id-right: 9304
+
+[Math1-09A]
+template: hp65
+code: 9
+id: MATH 1-09A
+title: FIFTH DEGREE\\POLYNOMIAL EQUATION
+edge: 
+n: ||||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+badge: right
+title-center: 3480
+id-right: 9331
+
+[Math1-10A]
+template: hp65
+code: 10
+id: MATH 1-10A
+title: SIMULTANEOUS EQUATIONS\\IN TWO UNKNOWNS
+edge: 
+n: ||||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+badge: right
+title-center: 3485
+id-right: 9174
+
+[Math1-11A]
+template: hp65
+code: 11
+id: MATH 1-11A
+title: SIMULTANEOUS EQUATIONS\\IN THREE UNKNOWNS
+edge: 
+n: ||||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+badge: right
+title-center: 3503
+id-right: 9114
+
+[Math1-12A]
+template: hp65
+code: 12
+id: MATH 1-12A
+title: SYNTHETIC DIVISION
+edge: 
+n: ||||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+badge: right
+title-center: 3503
+id-right: 9194
+
+[Math1-13A]
+template: hp65
+code: 13
+id: MATH 1-13A
+title: RECTANGULAR,\\SPHERICAL CONVERSIONS
+edge: 
+n: R→S|S→R|||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+label-shift: 850
+badge: right
+title-center: 3461
+id-right: 9182
+
+[Math1-14A]
+template: hp65
+code: 14
+id: MATH 1-14A
+title: TRANSLATION AND/OR ROTATION\\OF COORDINATE AXES
+edge: 
+n: \var{x}_{0},\var{y}_{0}|T|θ|R|T & R
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+label-shift: 850
+badge: right
+title-center: 3493
+id-right: 9224
+
+[Math1-15A]
+template: hp65
+code: 15
+id: MATH 1-15A
+title: ANGLE CONVERSIONS
+edge: 
+n: DEG|RAD|GRD|MIL|
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+label-shift: 850
+badge: right
+title-center: 3451
+id-right: 9206
+
+[Math1-16A]
+template: hp65
+code: 16
+id: MATH 1-16A
+title: SECONDARY VALUES\\OF SIN\raise{-1}, COS\raise{-1}, TAN\raise{-1}
+edge: 
+n: SIN^{-1}|COS^{-1}|TAN^{-1}||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+label-shift: 850
+badge: right
+title-center: 3498
+id-right: 9230
+
+[Math1-17A]
+template: hp65
+code: 17
+id: MATH 1-17A
+title: TRIGONOMETRIC FUNCTIONS
+edge: 
+n: COT|SEC|CSC|ARC|
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+label-shift: 850
+badge: right
+title-center: 3462
+id-right: 9115
+
+[Math1-18A]
+template: hp65
+code: 18
+id: MATH 1-18A
+title: HYPERBOLIC FUNCTIONS
+edge: 
+n: SINH|COSH|TANH|^{1}/\var{x}|
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+label-shift: 850
+badge: right
+title-center: 3493
+id-right: 9195
+
+[Math1-19A]
+template: hp65
+code: 19
+id: MATH 1-19A
+title: INVERSE HYPERBOLIC FUNCTIONS
+edge: 
+n: SINH^{-1}|COSH^{-1}|TANH^{-1}|^{1}/\var{x}|
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+label-shift: 850
+badge: right
+title-center: 3507
+id-right: 9228
+
+[Math1-20A]
+template: hp65
+code: 20
+id: MATH 1-20A
+title: SOLUTION OF A TRIANGLE\\(GIVEN a, b, c, OR a, b, C)
+edge: 
+n: a,b,c|a,b,C|||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+label-shift: 850
+badge: right
+title-center: 3436
+id-right: 9258
+
+[Math1-21A]
+template: hp65
+code: 21
+id: MATH 1-21A
+title: SOLUTION OF A TRIANGLE\\(GIVEN a, A, C, OR a, B, C)
+edge: 
+n: a,A,C|a,B,C|||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+label-shift: 850
+badge: right
+title-center: 3480
+id-right: 9229
+
+[Math1-22A]
+template: hp65
+code: 22
+id: MATH 1-22A
+title: SOLUTION OF A TRIANGLE\\(GIVEN B, b, c)
+edge: 
+n: ||||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+badge: right
+title-center: 3482
+id-right: 9288
+
+[Math1-23B]
+template: hp65
+code: 410
+id: MATH 1-23B
+title: SPHERICAL TRIANGLES
+edge: 
+n: A,b,c|a,b,c|ANGLES||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+label-shift: 850
+badge: right
+title-center: 3414
+id-right: 9301
+
+[Math1-24A]
+template: hp65
+code: 24
+id: MATH 1-24A
+title: AREA OF A TRIANGLE
+edge: 
+n: a,b,c|a,b,C|a,B,C|\var{x}_{1},\var{x}_{2},\var{x}_{3}|\var{y}_{1},\var{y}_{2},\var{y}_{3}
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+label-shift: 850
+badge: right
+title-center: 3443
+id-right: 9211
+
+[Math1-25A]
+template: hp65
+code: 25
+id: MATH 1-25A
+title: AREA OF A POLYGON
+edge: 
+n: ||||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+badge: right
+title-center: 3420
+id-right: 9194
+
+[Math1-26A]
+template: hp65
+code: 26
+id: MATH 1-26A
+title: CIRCLE DETERMINED\\BY THREE POINTS
+edge: 
+n: \var{x}_{1}, \var{y}_{1}|\var{x}_{2}, \var{y}_{2}|\var{x}_{3}, \var{y}_{3}||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+label-shift: 850
+badge: right
+title-center: 3447
+id-right: 9245
+
+[Math1-27A]
+template: hp65
+code: 27
+id: MATH 1-27A
+title: EQUALLY SPACED POINTS\\ON A CIRCLE
+edge: 
+n: ||||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+badge: right
+title-center: 3485
+id-right: 9207
+
+[Math1-28A]
+template: hp65
+code: 28
+id: MATH 1-28A
+title: POLYGONS INSCRIBED IN AND\\CIRCUMSCRIBED ABOUT A CIRCLE
+edge: 
+n: r,n|s_{1}|A_{1}|s_{2}|A_{2}
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+label-shift: 850
+badge: right
+title-center: 3506
+id-right: 9253
+
+[Math1-29A]
+template: hp65
+code: 29
+id: MATH 1-29A
+title: UNIT CONVERSIONS
+edge: 
+n: C→F|ft, in→cm|lb→kg|INV|
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+label-shift: 850
+badge: right
+title-center: 3502
+id-right: 9281
+
+[Math1-30A]
+template: hp65
+code: 30
+id: MATH 1-30A
+title: UNIT CONVERSIONS
+edge: 
+n: mi→km|gal→ltr|yd→m|ac→ft^{2}|INV
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+label-shift: 850
+badge: right
+title-center: 3473
+id-right: 9281
+
+[Math1-31A]
+template: hp65
+code: 31
+id: MATH 1-31A
+title: POLYNOMIAL EVALUATION (REAL)
+edge: 
+n: ||||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+badge: right
+title-center: 3434
+id-right: 9177
+
+[Math1-32A]
+template: hp65
+code: 32
+id: MATH 1-32A
+title: LINEAR AND LAGRANGIAN\\INTERPOLATIONS
+edge: 
+n: ||||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+badge: right
+title-center: 3441
+id-right: 9282
+
+[Math1-34A]
+template: hp65
+code: 34
+id: MATH 1-34A
+title: NUMERICAL INTEGRATION\\(DISCRETE CASE)
+edge: 
+n: h,f_{0}|f_{i}|I_{1}|f_{i},f_{i+1}|I_{2}
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+label-shift: 850
+badge: right
+title-center: 3456
+id-right: 9275
+
+[Math1-38A]
+template: hp65
+code: 38
+id: MATH 1-38A
+title: DETERMINANT AND CHARACTERISTIC\\EQUATION OF A 3 x 3 MATRIX
+edge: 
+n: ||||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+badge: right
+title-center: 3423
+id-right: 9229
+
+[Math1-39A]
+template: hp65
+code: 39
+id: MATH 1-39A
+title: 2 x 2 MATRIX OPERATIONS
+edge: 
+n: A|B|+|−|×
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+label-shift: 850
+badge: right
+title-center: 3485
+id-right: 9241
+
+[Math1-33A]
+template: hp65
+code: 33
+id: MATH 1-33A
+title: FINITE DIFFERENCE INTERPOLATION
+edge: 
+n: ||||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+badge: right
+title-center: 3453
+id-right: 9269
+
+[Math1-40A]
+template: hp65
+code: 40
+id: MATH 1-40A
+title: 3 x 3 MATRIX INVERSION
+edge: 
+n: ||||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+badge: right
+title-center: 3464
+id-right: 9276
+
+[Math1-35A]
+template: hp65
+code: 35
+id: MATH 1-35A
+title: SIMPSON’S RULE FOR\\NUMERICAL INTEGRATION
+edge: 
+n: ||||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+badge: right
+title-center: 3450
+id-right: 9252
+
+[Math1-36A]
+template: hp65
+code: 36
+id: MATH 1-36A
+title: FIRST ORDER\\DIFFERENTIAL EQUATION
+edge: 
+n: ||||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+badge: right
+title-center: 3467
+id-right: 9275
+
+[Math1-37A]
+template: hp65
+code: 37
+id: MATH 1-37A
+title: ROOTS OF f(\var{x}) = 0 IN AN INTERVAL
+edge: 
+n: ||||
+id-shift: 800 # by hand
+title-shift: 800 # by hand
+badge: right
+title-center: 3496
+id-right: 9150

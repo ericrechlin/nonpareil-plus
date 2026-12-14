@@ -1,0 +1,471 @@
+# HP-65 card artwork. The codes and layout adjustments come from photos of the
+# matching printed revisions. The A–E labels use \\ for a second line.
+# Markup: _{sub} ^{sup} \bar{x} \vec{V} \hat{V}.
+
+[Surv1-01A]
+template: hp65
+id: SURV 1-01A
+title: FIELD ANGLE TRAVERSE
+edge: 
+n: BEG N-E\\-REF AZ|ANGLE\\LT-RT|DEFL\\LT-RT|DIST-\\ZNTH ANG|N-E-AREA\\SOLN
+badge: right
+title-center: 3609
+id-right: 9274
+
+[Surv1-02A]
+template: hp65
+code: 170
+id: SURV 1-02A
+title: BEARING TRAVERSE
+edge: 
+n: BEG N-E|BRG|QUAD|DIST-\\ZNTH ANG|N-E-AREA\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3609
+id-right: 9366
+
+[Surv1-03A]
+template: hp65
+code: 171
+id: SURV 1-03A
+title: CLOSURE FOR FIELD ANGLE\\AND BEARING TRAVERSES
+edge: 
+n: CLOSING\\N-E|AREA\\SOLN|DIST-BRG\\SOLN|TOT DIST\\SOLN|PRCSN\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3616
+id-right: 9418
+
+[Surv1-04A]
+template: hp65
+code: 172
+id: SURV 1-04A
+title: INVERSE FROM COORDINATES
+edge: 
+n: BEG N-E|NEXT\\N-E|DIST\\SOLN|BRG-QUAD\\SOLN|AREA-TOT\\DIST-SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3607
+id-right: 9412
+
+[Surv1-05A]
+template: hp65
+id: SURV 1-05A
+title: SIDE SHOTS
+edge: 
+n: REF BRG-\\OCC N-E|ANGLE\\LT-RT|DEFL\\LT-RT|DIST-\\ZNTH ANG|SIDESHOT\\N-E SOLN
+badge: right
+title-center: 3609
+id-right: 9338
+
+[Surv1-06A]
+template: hp65
+code: 174
+id: SURV 1-06A
+title: COORDINATE TRANSFORMATION
+edge: 
+n: OLD N-E\\NEW N-E|ROTATION\\ANGLE|SCALE\\FACTOR|NEXT\\N-E|TRNSFRMD\\N-E SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3686
+id-right: 9371
+
+[Surv1-07A]
+template: hp65
+code: 175
+id: SURV 1-07A
+title: COMPASS RULE ADJUSTMENT
+edge: 
+n: UNADJ\\N|UNADJ\\E|ADJ N\\SOLN|ADJ E\\SOLN|
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3601
+id-right: 9273
+
+[Surv1-08A]
+template: hp65
+code: 176
+id: SURV 1-08A
+title: TRANSIT RULE ADJUSTMENT
+edge: 
+n: START|UNADJ N|UNADJ E|PRE-\\ADJUST|ADJ N-E\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3599
+id-right: 9350
+
+[Surv1-09A]
+template: hp65
+code: 177
+id: SURV 1-09A
+title: TWO INSTRUMENT RADIAL SURVEY
+edge: 
+n: POINT 1\\N-E|POINT 2\\N-E|POINT 1\\BRG-DIST|POINT 2\\BRG-DIST|N-E\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3630
+id-right: 9412
+
+[Surv1-10A]
+template: hp65
+code: 178
+id: SURV 1-10A
+title: CURVE SOLUTION-GIVEN\\▵ & R OR ▵ & T
+edge: 
+n: CENTRAL\\ANGLE|RADIUS|TANGENT|AREA\\SOLN|CURVE\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3594
+id-right: 9221
+
+[Surv1-11A]
+template: hp65
+code: 179
+id: SURV 1-11A
+title: CURVE SOLUTION-GIVEN\\R&T OR R&L
+edge: 
+n: RADIUS|TANGENT|ARC\\LENGTH|AREA\\SOLN|CURVE\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3601
+id-right: 9152
+
+[Surv1-12A]
+template: hp65
+code: 180
+id: SURV 1-12A
+title: CURVE SOLUTION-GIVEN\\▵&C OR R&C
+edge: 
+n: CHORD|CENTRAL\\ANGLE|RADIUS|AREA\\SOLN|CURVE\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3599
+id-right: 9285
+
+[Surv1-13A]
+template: hp65
+code: 181
+id: SURV 1-13A
+title: ELEVATIONS ALONG\\A VERTICAL CURVE
+edge: 
+n: BEG-END\\GRADE (%)|BEG STA-\\ELEV & L|NEXT\\STATION|MAX-MIN\\SOLN|ELEV-STA\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3578
+id-right: 9170
+
+[Surv1-14A]
+template: hp65
+code: 182
+id: SURV 1-14A
+title: HORIZONTAL CURVE LAYOUT
+edge: 
+n: RADIUS|PC STA|NEXT\\STATION|DEFL ANG\\SOLN|CHORD\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3609
+id-right: 9257
+
+[Surv1-15A]
+template: hp65
+code: 183
+id: SURV 1-15A
+title: TRIANGLE SOLUTION-GIVEN\\SSS OR SAS
+edge: 
+n: SIDE|ANGLE|SSS\\SOLN|SAS\\SOLN|AREA\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3606
+id-right: 9194
+
+[Surv1-16A]
+template: hp65
+code: 184
+id: SURV 1-16A
+title: TRIANGLE SOLUTION-GIVEN SSA
+edge: 
+n: SIDE|ANGLE|SOLN A|SOLN B|AREA\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3612
+id-right: 9222
+
+[Surv1-17A]
+template: hp65
+code: 185
+id: SURV 1-17A
+title: TRIANGLE SOLUTION-GIVEN\\ASA OR AAS
+edge: 
+n: SIDE|ANGLE|ASA\\SOLN|AAS\\SOLN|AREA\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3596
+id-right: 9194
+
+[Surv1-18A]
+template: hp65
+code: 186
+id: SURV 1-18A
+title: BEARING-BEARING INTERSECT
+edge: 
+n: POINT 1\\N-E|POINT 2\\N-E|LINE 1\\BRG-QUAD|LINE 2\\BRG-QUAD|N-E\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3613
+id-right: 9258
+
+[Surv1-19A]
+template: hp65
+code: 187
+id: SURV 1-19A
+title: BEARING-DISTANCE INTERSECT
+edge: 
+n: POINT 1\\N-E|POINT 2\\N-E|LINE 1\\BRG-QUAD|LINE 2\\DIST|N-E\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3603
+id-right: 9211
+
+[Surv1-20A]
+template: hp65
+code: 188
+id: SURV 1-20A
+title: DISTANCE-DISTANCE INTERSECT
+edge: 
+n: POINT 1\\N-E|POINT 2\\N-E|LINE 1\\DIST|LINE 2\\DIST|N-E\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3615
+id-right: 9407
+
+[Surv1-21A]
+template: hp65
+code: 189
+id: SURV 1-21A
+title: DISTANCE FROM A POINT TO A LINE
+edge: 
+n: BASE\\N-E|LINE\\BRG-QUAD|OFFSET\\N-E|N-E\\SOLN|DIST\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3566
+id-right: 9245
+
+[Surv1-22A]
+template: hp65
+code: 190
+id: SURV 1-22A
+title: TAPING CORRECTIONS
+edge: 
+n: LBS PULL|TEMP|SLOPE\\DIST|ZNTH ANG\\SOLN|\large{▵}ELEV\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3533
+id-right: 9353
+
+[Surv1-23A]
+template: hp65
+code: 191
+id: SURV 1-23A
+title: EDM SLOPE REDUCTION-GIVEN\\ZENITH ANGLE
+edge: 
+n: S DIST|ZNTH ANG|HI DM-\\HT RFT|HI INST-\\HT TGT|H DIST-\\▵EL SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3593
+id-right: 9348
+
+[Surv1-24A]
+template: hp65
+code: 192
+id: SURV 1-24A
+title: EDM SLOPE REDUCTION-\\GIVEN ▵ ELEVATION
+edge: 
+n: S DIST|HI DM|HT RFT|\large{▵}ELEV|H DIST\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3610
+id-right: 9360
+
+[Surv1-25A]
+template: hp65
+code: 193
+id: SURV 1-25A
+title: FIELD ANGLE CHECK
+edge: 
+n: REF AZ|ANGLE\\LT-RT|DEFL\\LT-RT|BEARING\\SOLN|ANG COR\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3597
+id-right: 9355
+
+[Surv1-26A]
+template: hp65
+code: 194
+id: SURV 1-26A
+title: STADIA REDUCTIONS
+edge: 
+n: STATION\\ELEV-HI|ZENITH\\ANGLE|ROD\\INTERVAL|ROD\\READING|DIST-ELEV\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3612
+id-right: 9303
+
+[Surv1-27A]
+template: hp65
+code: 195
+id: SURV 1-27A
+title: THREE WIRE LEVELING
+edge: 
+n: STARTING\\ELEV-K|BACK\\SIGHT|FORE\\SIGHT|U,C,L\\READING|SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3632
+id-right: 9286
+
+[Surv1-28A]
+template: hp65
+code: 196
+id: SURV 1-28A
+title: SLOPE STAKING-GIVEN\\CENTERLINE TERRAIN ELEVATION
+edge: 
+n: HG DIST-\\SLOPE|℄ T ELEV\\HG ELEV|S DIST\\VERT ANG|H DIST\\▵h|SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3552
+id-right: 9377
+
+[Surv1-29A]
+template: hp65
+code: 197
+id: SURV 1-29A
+title: SLOPE STAKING-GIVEN\\CENTERLINE CUT/FILL
+edge: 
+n: HG DIST-\\SLOPE|℄ C OR F\\V DROP|S DIST\\VERT ANG|H DIST\\▵h|SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3638
+id-right: 9355
+
+[Surv1-30A]
+template: hp65
+code: 198
+id: SURV 1-30A
+title: AZIMUTH OF THE SUN
+edge: 
+n: TIME-\\T ZONE|DECLIN-\\HR DIFF|LATITUDE|VERT ANG\\TO SUN|AZIMUTH\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3616
+id-right: 9377
+
+[Surv1-31A]
+template: hp65
+code: 199
+id: SURV 1-31A
+title: PREDETERMINED AREA\\LINE THRU A POINT
+edge: 
+n: REQUIRED\\AREA|POINT 1\\N-E|POINT 2\\N-E|BRG-QUAD|N-E\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3527
+id-right: 9233
+
+[Surv1-32A]
+template: hp65
+code: 200
+id: SURV 1-32A
+title: PREDETERMINED AREA\\TWO SIDES PARALLEL
+edge: 
+n: REQUIRED\\AREA|BASE 1\\LENGTH|ANGLE TO\\SIDE 1|ANGLE TO\\SIDE 2|SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3626
+id-right: 9434
+
+[Surv1-33A]
+template: hp65
+code: 201
+id: SURV 1-33A
+title: VOLUME BY AVERAGE END AREA
+edge: 
+n: ELEV\\FROM ℄|DIST\\FROM ℄|STA AREA\\SOLN|STATION\\INTERVAL|VOLUME\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3610
+id-right: 9394
+
+[Surv1-34A]
+template: hp65
+code: 202
+id: SURV 1-34A
+title: VOLUME OF BORROW PIT
+edge: 
+n: ▵\\BASE-HT|□\\W-L|ELEV|GRID SEC\\VOL SOLN|ACC VOL\\SOLN
+id-shift: 550 # by hand
+title-shift: 500 # by hand
+label-shift: 450
+badge: right
+title-center: 3613
+id-right: 9413
