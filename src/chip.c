@@ -34,6 +34,11 @@ chip_install_fn_t pick_install;
 
 chip_install_fn_t coconut_lcd_install;
 chip_install_fn_t helios_install;
+#ifdef NP_NATIVE
+chip_install_fn_t grapenuts_install;
+chip_install_fn_t blinky_install;
+chip_install_fn_t hyster_install;
+#endif
 chip_install_fn_t phineas_install;
 chip_install_fn_t hepax_install;
 
@@ -41,6 +46,7 @@ chip_install_fn_t voyager_r2d2_install;
 
 static chip_type_info_t chip_type_info [] =
 {
+  [CHIP_PANAMATIK]                   = { "panamatik_lp", NULL, NULL },
   [CHIP_UNKNOWN]                     = { "unknown", NULL, NULL },
 
   // classic
@@ -50,6 +56,8 @@ static chip_type_info_t chip_type_info [] =
   [CHIP_CLASSIC_CATHODE_DRIVER]      = { "classic_cathode_driver", NULL, NULL },
   [CHIP_CLASSIC_ANODE_DRIVER]        = { "classic_anode_driver", NULL, NULL },
   [CHIP_CLASSIC_ROM]                 = { "classic_rom", NULL, NULL },
+  [CHIP_CRICKET_ACT]                 = { "cricket_act", NULL, NULL },
+  [CHIP_CRICKET_ROM]                 = { "cricket_rom", NULL, NULL },
   [CHIP_CLASSIC_RAM]                 = { "classic_ram", NULL, NULL },
   [CHIP_CLASSIC_PROGRAM_MEMORY]      = { "classic_program_memory", NULL, NULL },
 
@@ -73,14 +81,27 @@ static chip_type_info_t chip_type_info [] =
   [CHIP_COCONUT_LCD]                 = { "coconut_lcd", NULL, coconut_lcd_install },
   [CHIP_PHINEAS]                     = { "nut_phineas", NULL, phineas_install },
   [CHIP_HELIOS]                      = { "nut_helios", NULL, helios_install },
+#ifdef NP_NATIVE
+  [CHIP_HYSTER]                      = { "nut_hyster", NULL, hyster_install },
+#else
   [CHIP_HYSTER]                      = { "nut_hyster", NULL, NULL },
+#endif
   [CHIP_CHESHIRE]                    = { "nut_cheshire", NULL, NULL },
+#ifdef NP_NATIVE
+  [CHIP_GRAPENUTS]                   = { "nut_grapenuts", NULL, grapenuts_install },
+#else
   [CHIP_GRAPENUTS]                   = { "nut_grapenuts", NULL, NULL },
+#endif
+#if defined(NP_NATIVE) && !defined(NP_LITE_CORE)
+  [CHIP_BLINKY]                      = { "nut_blinky", NULL, blinky_install },
+#else
   [CHIP_BLINKY]                      = { "nut_blinky", NULL, NULL },
+#endif
   [CHIP_HEPAX]                       = { "nut_hepax", NULL, hepax_install },
 
   // voyager (uses NUT CPU)
   [CHIP_VOYAGER_R2D2]                = { "voyager_r2d2", NULL, voyager_r2d2_install },
+  [CHIP_CAPRICORN_CPU]               = { "capricorn_cpu", NULL, NULL },
 };
 
 
