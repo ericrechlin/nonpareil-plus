@@ -3,10 +3,11 @@
 <!-- $Id$ -->
 <!-- Copyright 2005, 2006, 2008 Eric Smith <eric@brouhaha.com> -->
 
-<!ELEMENT state (kmlpath*, ui*, chip*, memory*, module*)>
+<!ELEMENT state (kmlpath*, ui*, card-slot?, chip*, memory*, module*, breakpoints?)>
 <!ATTLIST state 
           version  CDATA #REQUIRED
-          ncd      CDATA #REQUIRED>
+          ncd      CDATA #REQUIRED
+          hp41_xmem CDATA #IMPLIED>
 
 <!ELEMENT kmlpath EMPTY>
 <!ATTLIST kmlpath
@@ -46,3 +47,35 @@
 <!ATTLIST loc
           addr CDATA #REQUIRED
           data CDATA #REQUIRED>
+
+<!-- Native debugger state; banks are -1 (any) or 0 through 3. -->
+<!ELEMENT breakpoints (bp*)>
+<!ATTLIST breakpoints enabled (0|1) #REQUIRED>
+<!ELEMENT bp EMPTY>
+<!ATTLIST bp addr CDATA #REQUIRED
+             bank CDATA #REQUIRED
+             enabled (0|1) #REQUIRED>
+
+<!-- Lettering and physical write-protect perforations of an inserted card. -->
+<!ELEMENT card-slot EMPTY>
+<!ATTLIST card-slot
+          model    (65|67|97) #REQUIRED
+          source-model (65) #IMPLIED
+          pac      CDATA #REQUIRED
+          id       CDATA #REQUIRED
+          file     CDATA #REQUIRED
+          name     CDATA #REQUIRED
+          side     (1|2) #REQUIRED
+          clipped  (0|1|2|3) #REQUIRED
+          labelled (0|1) #REQUIRED
+          title    CDATA #REQUIRED
+          A        CDATA #REQUIRED
+          B        CDATA #REQUIRED
+          C        CDATA #REQUIRED
+          D        CDATA #REQUIRED
+          E        CDATA #REQUIRED>
+<!ATTLIST card-slot
+          prog     CDATA #IMPLIED
+          words    CDATA #IMPLIED
+          dirty    (0|1) #IMPLIED
+          blocked  (0|1) #IMPLIED>
