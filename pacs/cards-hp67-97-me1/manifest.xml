@@ -1,0 +1,656 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="me-teenix" name="M.E. Pac I" manual="../manuals-hp67-97/67-me.pdf" />
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-04A</id><name>ME1-04A</name>
+    <title>Soderberg's Equation for Fatigue (side 1/2)</title>
+    <file>ME1-04A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-04A_1 Soderberg's Equation For Fatigue.hpp. See the ME I manual, PDF pages 35, 36.</provenance>
+    <label key="A">Area; f: yield stress</label>
+    <label key="B">Stress concentration; f: endurance</label>
+    <label key="C">Maximum load; f: output values</label>
+    <label key="D">Minimum load</label>
+    <label key="E">Safety factor</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-04A-2</id><name>ME1-04A-2</name>
+    <title>Soderberg's Equation for Fatigue (side 2/2)</title>
+    <file>ME1-04A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-04A_2 Soderberg's Equation For Fatigue.hpp. See the ME I manual, PDF pages 35, 36.</provenance>
+    <label key="A">Area; f: yield stress</label>
+    <label key="B">Stress concentration; f: endurance</label>
+    <label key="C">Maximum load; f: output values</label>
+    <label key="D">Minimum load</label>
+    <label key="E">Safety factor</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-05A</id><name>ME1-05A</name>
+    <title>Cantilever Beams (side 1/2)</title>
+    <file>ME1-05A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-05A_1 Cantilever Beams.hpp. See the ME I manual, PDF pages 40, 41, 42.</provenance>
+    <label key="A">Deflection; f: initialize</label>
+    <label key="B">Slope; f: I,E,length</label>
+    <label key="C">Moment; f: point load</label>
+    <label key="D">Shear; f: distributed load</label>
+    <label key="E">f: applied moment</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-05A-2</id><name>ME1-05A-2</name>
+    <title>Cantilever Beams (side 2/2)</title>
+    <file>ME1-05A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-05A_2 Cantilever Beams.hpp. See the ME I manual, PDF pages 40, 41, 42.</provenance>
+    <label key="A">Deflection; f: initialize</label>
+    <label key="B">Slope; f: I,E,length</label>
+    <label key="C">Moment; f: point load</label>
+    <label key="D">Shear; f: distributed load</label>
+    <label key="E">f: applied moment</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-06A</id><name>ME1-06A</name>
+    <title>Simply Supported Beams (side 1/2)</title>
+    <file>ME1-06A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-06A_1 Simply Supported Beams.hpp. See the ME I manual, PDF pages 46, 47.</provenance>
+    <label key="A">Deflection; f: initialize</label>
+    <label key="B">Slope; f: I,E,length</label>
+    <label key="C">Moment; f: point load</label>
+    <label key="D">Shear; f: distributed load</label>
+    <label key="E">f: applied moment</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-06A-2</id><name>ME1-06A-2</name>
+    <title>Simply Supported Beams (side 2/2)</title>
+    <file>ME1-06A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-06A_2 Simply Supported Beams.hpp. See the ME I manual, PDF pages 46, 47.</provenance>
+    <label key="A">Deflection; f: initialize</label>
+    <label key="B">Slope; f: I,E,length</label>
+    <label key="C">Moment; f: point load</label>
+    <label key="D">Shear; f: distributed load</label>
+    <label key="E">f: applied moment</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-07A</id><name>ME1-07A</name>
+    <title>Beams Fixed at Both Ends (side 1/2)</title>
+    <file>ME1-07A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-07A_1 Beams Fixed At Both Ends.hpp. See the ME I manual, PDF pages 52, 53.</provenance>
+    <label key="A">Deflection</label>
+    <label key="B">Slope; f: I,E,length</label>
+    <label key="C">Moment; f: point load</label>
+    <label key="D">Shear; f: distributed load</label>
+    <label key="E">f: applied moment</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-07A-2</id><name>ME1-07A-2</name>
+    <title>Beams Fixed at Both Ends (side 2/2)</title>
+    <file>ME1-07A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-07A_2 Beams Fixed At Both Ends.hpp. See the ME I manual, PDF pages 52, 53.</provenance>
+    <label key="A">Deflection</label>
+    <label key="B">Slope; f: I,E,length</label>
+    <label key="C">Moment; f: point load</label>
+    <label key="D">Shear; f: distributed load</label>
+    <label key="E">f: applied moment</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-08A</id><name>ME1-08A</name>
+    <title>Propped Cantilever Beams (side 1/2)</title>
+    <file>ME1-08A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-08A_1 Propped Cantilever Beams.hpp. See the ME I manual, PDF pages 58, 59, 60.</provenance>
+    <label key="A">Deflection; f: initialize</label>
+    <label key="B">Slope; f: I,E,length</label>
+    <label key="C">Moment; f: point load</label>
+    <label key="D">Shear; f: distributed load</label>
+    <label key="E">f: applied moment</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-08A-2</id><name>ME1-08A-2</name>
+    <title>Propped Cantilever Beams (side 2/2)</title>
+    <file>ME1-08A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-08A_2 Propped Cantilever Beams.hpp. See the ME I manual, PDF pages 58, 59, 60.</provenance>
+    <label key="A">Deflection; f: initialize</label>
+    <label key="B">Slope; f: I,E,length</label>
+    <label key="C">Moment; f: point load</label>
+    <label key="D">Shear; f: distributed load</label>
+    <label key="E">f: applied moment</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-15A</id><name>ME1-15A</name>
+    <title>Gear Forces (side 1/1)</title>
+    <file>ME1-15A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-15A_1 Gear Forces.hpp. See the ME I manual, PDF pages 119, 120, 121.</provenance>
+    <label key="A">Torque,radius; f: cone angle</label>
+    <label key="B">Helix angle; f: pinion forces</label>
+    <label key="C">Normal pressure angle</label>
+    <label key="D">Pressure angle; f: friction</label>
+    <label key="E">Helical forces; f: worm forces</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-16A</id><name>ME1-16A</name>
+    <title>Standard External Involute Spur Gears (side 1/2)</title>
+    <file>ME1-16A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-16A_1 Standard External Involute Spur Gears.hpp. See the ME I manual, PDF pages 124, 125.</provenance>
+    <label key="A">Pitch,teeth; f: tooth thinning</label>
+    <label key="B">Pressure,pin dia; f: pin radius</label>
+    <label key="C">Involute; f: one-pin measurement</label>
+    <label key="D">Flank angle</label>
+    <label key="E">Measurement over pins</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-16A-2</id><name>ME1-16A-2</name>
+    <title>Standard External Involute Spur Gears (side 2/2)</title>
+    <file>ME1-16A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-16A_2 Standard External Involute Spur Gears.hpp. See the ME I manual, PDF pages 124, 125.</provenance>
+    <label key="A">Pitch,teeth; f: tooth thinning</label>
+    <label key="B">Pressure,pin dia; f: pin radius</label>
+    <label key="C">Involute; f: one-pin measurement</label>
+    <label key="D">Flank angle</label>
+    <label key="E">Measurement over pins</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-03A</id><name>ME1-03A</name>
+    <title>Stress on an Element (side 1/2)</title>
+    <file>ME1-03A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-03A_1 Stress On An Element.hpp. See the ME I manual, PDF pages 31, 32.</provenance>
+    <label key="A">Input strains; f: rectangular</label>
+    <label key="B">Principal strains; f: delta</label>
+    <label key="C">Input stresses</label>
+    <label key="D">Principal stresses; f: E,Poisson</label>
+    <label key="E">Rotate stress</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-03A-2</id><name>ME1-03A-2</name>
+    <title>Stress on an Element (side 2/2)</title>
+    <file>ME1-03A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-03A_2 Stress On An Element.hpp. See the ME I manual, PDF pages 31, 32.</provenance>
+    <label key="A">Input strains; f: rectangular</label>
+    <label key="B">Principal strains; f: delta</label>
+    <label key="C">Input stresses</label>
+    <label key="D">Principal stresses; f: E,Poisson</label>
+    <label key="E">Rotate stress</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-18A</id><name>ME1-18A</name>
+    <title>Free Vibrations (side 1/2)</title>
+    <file>ME1-18A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-18A_1 Free Vibrations.hpp. See the ME I manual, PDF pages 134, 135, 136.</provenance>
+    <label key="A">Mass,damping,spring</label>
+    <label key="B">Critical damping</label>
+    <label key="C">Initial position,velocity</label>
+    <label key="D">Time response</label>
+    <label key="E">Automatic time range</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-18A-2</id><name>ME1-18A-2</name>
+    <title>Free Vibrations (side 2/2)</title>
+    <file>ME1-18A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-18A_2 Free Vibrations.hpp. See the ME I manual, PDF pages 134, 135, 136.</provenance>
+    <label key="A">Mass,damping,spring</label>
+    <label key="B">Critical damping</label>
+    <label key="C">Initial position,velocity</label>
+    <label key="D">Time response</label>
+    <label key="E">Automatic time range</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-19B</id><name>ME1-19B</name>
+    <title>Vibrations Forced by F₀ cos ωt (side 1/2)</title>
+    <file>ME1-19B.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-19B_1 Vibrations Forced By F0COSwt.hpp. See the ME I manual, PDF pages 146, 147, 148.</provenance>
+    <label key="A">Mass,damping,spring</label>
+    <label key="B">Resonant frequency</label>
+    <label key="C">Frequency,driving force</label>
+    <label key="D">Time response</label>
+    <label key="E">Automatic time range</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-19B-2</id><name>ME1-19B-2</name>
+    <title>Vibrations Forced by F₀ cos ωt (side 2/2)</title>
+    <file>ME1-19B-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-19B_2 Vibrations Forced By F0COSwt.hpp. See the ME I manual, PDF pages 146, 147, 148.</provenance>
+    <label key="A">Mass,damping,spring</label>
+    <label key="B">Resonant frequency</label>
+    <label key="C">Frequency,driving force</label>
+    <label key="D">Time response</label>
+    <label key="E">Automatic time range</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-20A</id><name>ME1-20A</name>
+    <title>Equations of State (side 1/2)</title>
+    <file>ME1-20A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-20A_1 Equations Of State.hpp. See the ME I manual, PDF pages 152, 153.</provenance>
+    <label key="A">Pressure; f: model toggle</label>
+    <label key="B">Volume; f: critical temperature</label>
+    <label key="C">Moles; f: critical pressure</label>
+    <label key="D">Gas constant</label>
+    <label key="E">Temperature</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-20A-2</id><name>ME1-20A-2</name>
+    <title>Equations of State (side 2/2)</title>
+    <file>ME1-20A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-20A_2 Equations Of State.hpp. See the ME I manual, PDF pages 152, 153.</provenance>
+    <label key="A">Pressure; f: model toggle</label>
+    <label key="B">Volume; f: critical temperature</label>
+    <label key="C">Moles; f: critical pressure</label>
+    <label key="D">Gas constant</label>
+    <label key="E">Temperature</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-21A</id><name>ME1-21A</name>
+    <title>Isentropic Flow for Ideal Gases (side 1/2)</title>
+    <file>ME1-21A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-21A_1 Isentropic Flow For Ideal Gases.hpp. See the ME I manual, PDF pages 155, 156.</provenance>
+    <label key="A">Mach; f: heat ratio</label>
+    <label key="B">Temperature ratio; f: output all</label>
+    <label key="C">Pressure ratio</label>
+    <label key="D">Density ratio</label>
+    <label key="E">Area ratio; f: supersonic input</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-21A-2</id><name>ME1-21A-2</name>
+    <title>Isentropic Flow for Ideal Gases (side 2/2)</title>
+    <file>ME1-21A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-21A_2 Isentropic Flow For Ideal Gases.hpp. See the ME I manual, PDF pages 155, 156.</provenance>
+    <label key="A">Mach; f: heat ratio</label>
+    <label key="B">Temperature ratio; f: output all</label>
+    <label key="C">Pressure ratio</label>
+    <label key="D">Density ratio</label>
+    <label key="E">Area ratio; f: supersonic input</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-22A</id><name>ME1-22A</name>
+    <title>Conduit Flow (side 1/2)</title>
+    <file>ME1-22A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-22A_1 Conduit Flow.hpp. See the ME I manual, PDF pages 160, 161.</provenance>
+    <label key="A">Conduit length; f: viscosity</label>
+    <label key="B">Diameter; f: kinematic viscosity</label>
+    <label key="C">Fitting coefficient; f: density</label>
+    <label key="D">Velocity; f: roughness</label>
+    <label key="E">Pressure drop; f: psi units</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-22A-2</id><name>ME1-22A-2</name>
+    <title>Conduit Flow (side 2/2)</title>
+    <file>ME1-22A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-22A_2 Conduit Flow.hpp. See the ME I manual, PDF pages 160, 161.</provenance>
+    <label key="A">Conduit length; f: viscosity</label>
+    <label key="B">Diameter; f: kinematic viscosity</label>
+    <label key="C">Fitting coefficient; f: density</label>
+    <label key="D">Velocity; f: roughness</label>
+    <label key="E">Pressure drop; f: psi units</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-01A1</id><name>ME1-01A1</name>
+    <title>Vector Statics (side 1/2)</title>
+    <file>ME1-01A1.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-01A1_1 Vector Statics.hpp. See the ME I manual, PDF pages 13, 15.</provenance>
+    <label key="A">Vector 1 polar; f: rectangular</label>
+    <label key="B">Vector 2 polar; f: rectangular</label>
+    <label key="C">Vector sum</label>
+    <label key="D">Cross product</label>
+    <label key="E">Dot product</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-01A1-2</id><name>ME1-01A1-2</name>
+    <title>Vector Statics (side 2/2)</title>
+    <file>ME1-01A1-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-01A1_2 Vector Statics.hpp. See the ME I manual, PDF pages 13, 15.</provenance>
+    <label key="A">Vector 1 polar; f: rectangular</label>
+    <label key="B">Vector 2 polar; f: rectangular</label>
+    <label key="C">Vector sum</label>
+    <label key="D">Cross product</label>
+    <label key="E">Dot product</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-02A1</id><name>ME1-02A1</name>
+    <title>Section Properties (side 1/4)</title>
+    <file>ME1-02A1.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-02A1_1 Section Properties - Input.hpp. See the ME I manual, PDF pages 21, 22, 23, 24.</provenance>
+    <label key="A">Next point; f: initialize</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-02A1-2</id><name>ME1-02A1-2</name>
+    <title>Section Properties (side 2/4)</title>
+    <file>ME1-02A1-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-02A1_2 Section Properties - Input.hpp. See the ME I manual, PDF pages 21, 22, 23, 24.</provenance>
+    <label key="A">Next point; f: initialize</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-02A2</id><name>ME1-02A2</name>
+    <title>Section Properties (side 3/4)</title>
+    <file>ME1-02A2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-02A2_1 Section Properties - Output.hpp. See the ME I manual, PDF pages 21, 22, 23, 24.</provenance>
+    <label key="A">Centroid and area</label>
+    <label key="B">Original-axis inertia</label>
+    <label key="C">Centroid-axis inertia</label>
+    <label key="D">Principal-axis inertia</label>
+    <label key="E">Arbitrary-axis inertia</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-02A2-2</id><name>ME1-02A2-2</name>
+    <title>Section Properties (side 4/4)</title>
+    <file>ME1-02A2-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-02A2_2 Section Properties - Output.hpp. See the ME I manual, PDF pages 21, 22, 23, 24.</provenance>
+    <label key="A">Centroid and area</label>
+    <label key="B">Original-axis inertia</label>
+    <label key="C">Centroid-axis inertia</label>
+    <label key="D">Principal-axis inertia</label>
+    <label key="E">Arbitrary-axis inertia</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-09A</id><name>ME1-09A</name>
+    <title>Helical Spring Design (side 1/2)</title>
+    <file>ME1-09A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-09A_1 Helical Spring Design.hpp. See the ME I manual, PDF pages 70, 71.</provenance>
+    <label key="A">Coils; f: material mode</label>
+    <label key="B">Stress; f: material constants</label>
+    <label key="C">Design code; f: load point</label>
+    <label key="D">Design; f: load point</label>
+    <label key="E">Dimensions; f: wire input</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-09A-2</id><name>ME1-09A-2</name>
+    <title>Helical Spring Design (side 2/2)</title>
+    <file>ME1-09A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-09A_2 Helical Spring Design.hpp. See the ME I manual, PDF pages 70, 71.</provenance>
+    <label key="A">Coils; f: material mode</label>
+    <label key="B">Stress; f: material constants</label>
+    <label key="C">Design code; f: load point</label>
+    <label key="D">Design; f: load point</label>
+    <label key="E">Dimensions; f: wire input</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-10A1</id><name>ME1-10A1</name>
+    <title>Four Bar Function Generator (side 1/3)</title>
+    <file>ME1-10A1.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-10A1_1 Four Bar Function Generator.hpp. See the ME I manual, PDF pages 77, 78.</provenance>
+    <label key="A">Angles; f: output range</label>
+    <label key="B">f: link ratios</label>
+    <label key="C">User function; f: scaled links</label>
+    <label key="D">Input range</label>
+    <label key="E">Angle range</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-10A2</id><name>ME1-10A2</name>
+    <title>Four Bar Function Generator (side 2/3)</title>
+    <file>ME1-10A2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-10A2_1 Four Bar Function Generator.hpp. See the ME I manual, PDF pages 77, 78.</provenance>
+    <label key="A">Angles; f: output range</label>
+    <label key="B">f: link ratios</label>
+    <label key="C">User function; f: scaled links</label>
+    <label key="D">Input range</label>
+    <label key="E">Angle range</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-10A2-2</id><name>ME1-10A2-2</name>
+    <title>Four Bar Function Generator (side 3/3)</title>
+    <file>ME1-10A2-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-10A2_2 Four Bar Function Generator.hpp. See the ME I manual, PDF pages 77, 78.</provenance>
+    <label key="A">Angles; f: output range</label>
+    <label key="B">f: link ratios</label>
+    <label key="C">User function; f: scaled links</label>
+    <label key="D">Input range</label>
+    <label key="E">Angle range</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-11A</id><name>ME1-11A</name>
+    <title>Progression of Four Bar Linkage (side 1/2)</title>
+    <file>ME1-11A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-11A_1 Progression of Four-Bar System.hpp. See the ME I manual, PDF pages 84, 85.</provenance>
+    <label key="A">Position; f: geometry</label>
+    <label key="B" />
+    <label key="C">Velocity; f: output-link mode</label>
+    <label key="D" />
+    <label key="E">Acceleration; f: automatic</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-11A-2</id><name>ME1-11A-2</name>
+    <title>Progression of Four Bar Linkage (side 2/2)</title>
+    <file>ME1-11A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-11A_2 Progression of Four-Bar System.hpp. See the ME I manual, PDF pages 84, 85.</provenance>
+    <label key="A">Position; f: geometry</label>
+    <label key="B" />
+    <label key="C">Velocity; f: output-link mode</label>
+    <label key="D" />
+    <label key="E">Acceleration; f: automatic</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-13A</id><name>ME1-13A</name>
+    <title>Circular Cams (side 1/2)</title>
+    <file>ME1-13A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-13A_1 Circular Cams.hpp. See the ME I manual, PDF pages 100, 101.</provenance>
+    <label key="A">Automatic table</label>
+    <label key="B">Lift; f: motion law</label>
+    <label key="C">Acceleration; f: angle range</label>
+    <label key="D">Pressure; f: lift</label>
+    <label key="E">Grinder angle; f: geometry</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-13A-2</id><name>ME1-13A-2</name>
+    <title>Circular Cams (side 2/2)</title>
+    <file>ME1-13A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-13A_2 Circular Cams.hpp. See the ME I manual, PDF pages 100, 101.</provenance>
+    <label key="A">Automatic table</label>
+    <label key="B">Lift; f: motion law</label>
+    <label key="C">Acceleration; f: angle range</label>
+    <label key="D">Pressure; f: lift</label>
+    <label key="E">Grinder angle; f: geometry</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-14A</id><name>ME1-14A</name>
+    <title>Linear Cams (side 1/2)</title>
+    <file>ME1-14A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-14A_1 Linear Cams.hpp. See the ME I manual, PDF pages 110, 111, 112.</provenance>
+    <label key="A">Automatic; f: motion law</label>
+    <label key="B">Displacement; f: range</label>
+    <label key="C">Acceleration; f: lift</label>
+    <label key="D">Pressure angle; f: offset</label>
+    <label key="E">Grinder ordinate; f: geometry</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-14A-2</id><name>ME1-14A-2</name>
+    <title>Linear Cams (side 2/2)</title>
+    <file>ME1-14A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-14A_2 Linear Cams.hpp. See the ME I manual, PDF pages 110, 111, 112.</provenance>
+    <label key="A">Automatic; f: motion law</label>
+    <label key="B">Displacement; f: range</label>
+    <label key="C">Acceleration; f: lift</label>
+    <label key="D">Pressure angle; f: offset</label>
+    <label key="E">Grinder ordinate; f: geometry</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-17A</id><name>ME1-17A</name>
+    <title>Belt Length (side 1/2)</title>
+    <file>ME1-17A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-17A_1 Belt Length.hpp. See the ME I manual, PDF pages 130, 131.</provenance>
+    <label key="A">First pulley; f: tangent toggle</label>
+    <label key="B">Next pulley</label>
+    <label key="C">Belt length</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-17A-2</id><name>ME1-17A-2</name>
+    <title>Belt Length (side 2/2)</title>
+    <file>ME1-17A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix me.zip ME1-17A_2 Belt Length.hpp. See the ME I manual, PDF pages 130, 131.</provenance>
+    <label key="A">First pulley; f: tangent toggle</label>
+    <label key="B">Next pulley</label>
+    <label key="C">Belt length</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-12-manual</id><name>ME1-12</name>
+    <title>Progression of Slider Crank (side 1/2)</title>
+    <file>ME1-12-manual.xml</file>
+    <steps>112</steps>
+    <provenance>Primary manual PDF200-201 L12-01/02;192 instructions; HP97 ROM-written card.</provenance>
+    <label key="A">RPM,offset,links; f: x extremes</label>
+    <label key="B">Position; f: angle extremes</label>
+    <label key="C">Velocity</label>
+    <label key="D">Acceleration</label>
+    <label key="E">Automatic progression</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-12-manual-2</id><name>ME1-12-2</name>
+    <title>Progression of Slider Crank (side 2/2)</title>
+    <file>ME1-12-manual-2.xml</file>
+    <steps>112</steps>
+    <provenance>Primary manual PDF200-201 L12-01/02;192 instructions; HP97 ROM-written card.</provenance>
+    <label key="A">RPM,offset,links; f: x extremes</label>
+    <label key="B">Position; f: angle extremes</label>
+    <label key="C">Velocity</label>
+    <label key="D">Acceleration</label>
+    <label key="E">Automatic progression</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-23A1</id><name>ME1-23A1</name>
+    <title>Heat Exchangers (side 1/4)</title>
+    <file>ME1-23A1.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix me.zip exact source 34 words; primary manual PDF170-171 full four-side workflow.</provenance>
+    <label key="A">AU; f: cold inlet temperature</label>
+    <label key="B">Heat transfer; f: cold capacity</label>
+    <label key="C">Cold outlet; f: hot inlet</label>
+    <label key="D">Hot outlet; f: hot capacity</label>
+    <label key="E">Effectiveness; f: flow mode</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-23A1-2</id><name>ME1-23A1-2</name>
+    <title>Heat Exchangers (side 2/4)</title>
+    <file>ME1-23A1-2.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix me.zip exact source 34 words; primary manual PDF170-171 full four-side workflow.</provenance>
+    <label key="A">AU; f: cold inlet temperature</label>
+    <label key="B">Heat transfer; f: cold capacity</label>
+    <label key="C">Cold outlet; f: hot inlet</label>
+    <label key="D">Hot outlet; f: hot capacity</label>
+    <label key="E">Effectiveness; f: flow mode</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-23A2</id><name>ME1-23A2</name>
+    <first-track>ME1-23A1</first-track>
+    <title>Heat Exchangers (side 3/4)</title>
+    <file>ME1-23A2.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix me.zip exact source 34 words; primary manual PDF170-171 full four-side workflow.</provenance>
+    <label key="A">AU; f: cold inlet temperature</label>
+    <label key="B">Heat transfer; f: cold capacity</label>
+    <label key="C">Cold outlet; f: hot inlet</label>
+    <label key="D">Hot outlet; f: hot capacity</label>
+    <label key="E">Effectiveness; f: flow mode</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>me-teenix</pac>
+    <id>ME1-23A2-2</id><name>ME1-23A2-2</name>
+    <first-track>ME1-23A1</first-track>
+    <title>Heat Exchangers (side 4/4)</title>
+    <file>ME1-23A2-2.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix me.zip exact source 34 words; primary manual PDF170-171 full four-side workflow.</provenance>
+    <label key="A">AU; f: cold inlet temperature</label>
+    <label key="B">Heat transfer; f: cold capacity</label>
+    <label key="C">Cold outlet; f: hot inlet</label>
+    <label key="D">Hot outlet; f: hot capacity</label>
+    <label key="E">Effectiveness; f: flow mode</label>
+  </card>
+</library>

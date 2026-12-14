@@ -1,0 +1,602 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="stat-teenix" name="Stat Pac I" manual="../manuals-hp67-97/67-stat.pdf" />
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST02A</id><name>ST1-02A</name>
+    <title>Factorial, Permutations/Combinations (side 1/2)</title>
+    <file>ST-02A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L02a.hpp. See the Statistics I manual, PDF pages 15, 16.</provenance>
+    <label key="A">Initialize</label>
+    <label key="B">Print mode</label>
+    <label key="C">n!</label>
+    <label key="D">m ENTER n: permutations</label>
+    <label key="E">m ENTER n: combinations</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST02A-2</id><name>ST1-02A-2</name>
+    <title>Factorial, Permutations/Combinations (side 2/2)</title>
+    <file>ST-02A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L02b.hpp. See the Statistics I manual, PDF pages 15, 16.</provenance>
+    <label key="A">Initialize</label>
+    <label key="B">Print mode</label>
+    <label key="C">n!</label>
+    <label key="D">m ENTER n: permutations</label>
+    <label key="E">m ENTER n: combinations</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST10A</id><name>ST1-10A</name>
+    <title>Chi-Square Distribution (side 1/2)</title>
+    <file>ST-10A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L10a.hpp. See the Statistics I manual, PDF pages 61, 62.</provenance>
+    <label key="A">Initialize</label>
+    <label key="B">Print mode</label>
+    <label key="C">Degrees of freedom</label>
+    <label key="D">Density f(x)</label>
+    <label key="E">Cumulative P(x)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST10A-2</id><name>ST1-10A-2</name>
+    <title>Chi-Square Distribution (side 2/2)</title>
+    <file>ST-10A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L10b.hpp. See the Statistics I manual, PDF pages 61, 62.</provenance>
+    <label key="A">Initialize</label>
+    <label key="B">Print mode</label>
+    <label key="C">Degrees of freedom</label>
+    <label key="D">Density f(x)</label>
+    <label key="E">Cumulative P(x)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST11A</id><name>ST1-11A</name>
+    <title>t Distribution (side 1/2)</title>
+    <file>ST-11A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L11a.hpp. See the Statistics I manual, PDF pages 66, 67.</provenance>
+    <label key="A">Initialize</label>
+    <label key="B">Print mode</label>
+    <label key="C">Degrees of freedom</label>
+    <label key="D">Density f(x)</label>
+    <label key="E">Cumulative P(x)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST11A-2</id><name>ST1-11A-2</name>
+    <title>t Distribution (side 2/2)</title>
+    <file>ST-11A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L11b.hpp. See the Statistics I manual, PDF pages 66, 67.</provenance>
+    <label key="A">Initialize</label>
+    <label key="B">Print mode</label>
+    <label key="C">Degrees of freedom</label>
+    <label key="D">Density f(x)</label>
+    <label key="E">Cumulative P(x)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST12A</id><name>ST1-12A</name>
+    <title>F Distribution (side 1/2)</title>
+    <file>ST-12A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L12a.hpp. See the Statistics I manual, PDF page 69.</provenance>
+    <label key="A">Initialize</label>
+    <label key="B">Print mode</label>
+    <label key="C">Numerator degrees of freedom</label>
+    <label key="D">Denominator degrees of freedom</label>
+    <label key="E">Upper-tail P(x)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST12A-2</id><name>ST1-12A-2</name>
+    <title>F Distribution (side 2/2)</title>
+    <file>ST-12A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L12b.hpp. See the Statistics I manual, PDF page 69.</provenance>
+    <label key="A">Initialize</label>
+    <label key="B">Print mode</label>
+    <label key="C">Numerator degrees of freedom</label>
+    <label key="D">Denominator degrees of freedom</label>
+    <label key="E">Upper-tail P(x)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST18A</id><name>ST1-18A</name>
+    <title>Spearman's Rank Correlation Coefficient (side 1/1)</title>
+    <file>ST-18A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L18a.hpp. See the Statistics I manual, PDF pages 99, 100, 101, 102.</provenance>
+    <label key="A">Initialize</label>
+    <label key="B">Print mode</label>
+    <label key="C">R ENTER S: add pair</label>
+    <label key="D">R ENTER S: remove pair</label>
+    <label key="E">Correlation; R/S: z</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST03A</id><name>ST1-03A</name>
+    <title>Moments, Skewness, Kurtosis (side 1/2)</title>
+    <file>ST-03A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L03a.hpp. See the Statistics I manual, PDF pages 19, 20, 21.</provenance>
+    <label key="A">Initialize; f: print mode</label>
+    <label key="B">Add x; f: mean</label>
+    <label key="C">Remove x; f: moments</label>
+    <label key="D">y,f: add; f: skewness,kurtosis</label>
+    <label key="E">y,f: remove</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST03A-2</id><name>ST1-03A-2</name>
+    <title>Moments, Skewness, Kurtosis (side 2/2)</title>
+    <file>ST-03A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L03b.hpp. See the Statistics I manual, PDF pages 19, 20, 21.</provenance>
+    <label key="A">Initialize; f: print mode</label>
+    <label key="B">Add x; f: mean</label>
+    <label key="C">Remove x; f: moments</label>
+    <label key="D">y,f: add; f: skewness,kurtosis</label>
+    <label key="E">y,f: remove</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST06A</id><name>ST1-06A</name>
+    <title>Analysis of Variance, One Way (side 1/2)</title>
+    <file>ST-06A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L06a.hpp. See the Statistics I manual, PDF pages 38, 39, 40, 41.</provenance>
+    <label key="A">Initialize; f: sums of squares</label>
+    <label key="B">Print mode; f: degrees of freedom</label>
+    <label key="C">Add x; f: mean squares,F</label>
+    <label key="D">Remove x</label>
+    <label key="E">Group mean,SD,sum (R/S)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST06A-2</id><name>ST1-06A-2</name>
+    <title>Analysis of Variance, One Way (side 2/2)</title>
+    <file>ST-06A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L06b.hpp. See the Statistics I manual, PDF pages 38, 39, 40, 41.</provenance>
+    <label key="A">Initialize; f: sums of squares</label>
+    <label key="B">Print mode; f: degrees of freedom</label>
+    <label key="C">Add x; f: mean squares,F</label>
+    <label key="D">Remove x</label>
+    <label key="E">Group mean,SD,sum (R/S)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST16A</id><name>ST1-16A</name>
+    <title>Chi-Square Evaluation (side 1/2)</title>
+    <file>ST-16A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L16a.hpp. See the Statistics I manual, PDF pages 87, 88, 89.</provenance>
+    <label key="A">Initialize; f: add O (equal E)</label>
+    <label key="B">Print mode; f: remove O</label>
+    <label key="C">O ENTER E: add; f: equal-E chi2</label>
+    <label key="D">O ENTER E: remove; f: equal E</label>
+    <label key="E">Chi-square</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST16A-2</id><name>ST1-16A-2</name>
+    <title>Chi-Square Evaluation (side 2/2)</title>
+    <file>ST-16A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L16b.hpp. See the Statistics I manual, PDF pages 87, 88, 89.</provenance>
+    <label key="A">Initialize; f: add O (equal E)</label>
+    <label key="B">Print mode; f: remove O</label>
+    <label key="C">O ENTER E: add; f: equal-E chi2</label>
+    <label key="D">O ENTER E: remove; f: equal E</label>
+    <label key="E">Chi-square</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST01A</id><name>ST1-01A</name>
+    <title>Basic Statistics for Two Variables (side 1/2)</title>
+    <file>ST-01A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L01a.hpp. See the Statistics I manual, PDF pages 9, 10, 11, 12.</provenance>
+    <label key="A">Initialize; f: print mode</label>
+    <label key="B">Add pair; f: means,variation</label>
+    <label key="C">Remove pair; f: standard deviations</label>
+    <label key="D">Add grouped; f: covariance,correlation</label>
+    <label key="E">Remove grouped; f: sums,squares</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST01A-2</id><name>ST1-01A-2</name>
+    <title>Basic Statistics for Two Variables (side 2/2)</title>
+    <file>ST-01A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L01b.hpp. See the Statistics I manual, PDF pages 9, 10, 11, 12.</provenance>
+    <label key="A">Initialize; f: print mode</label>
+    <label key="B">Add pair; f: means,variation</label>
+    <label key="C">Remove pair; f: standard deviations</label>
+    <label key="D">Add grouped; f: covariance,correlation</label>
+    <label key="E">Remove grouped; f: sums,squares</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST17A</id><name>ST1-17A</name>
+    <title>Contingency Table (side 1/2)</title>
+    <file>ST-17A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L17a.hpp. See the Statistics I manual, PDF pages 92, 93, 94, 95, 96, 97.</provenance>
+    <label key="A">Initialize; f: print mode</label>
+    <label key="B">Add two rows; f: add three rows</label>
+    <label key="C">Remove two rows; f: remove three</label>
+    <label key="D">Chi2,contingency; f: three rows</label>
+    <label key="E">Row totals; f: three rows</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST17A-2</id><name>ST1-17A-2</name>
+    <title>Contingency Table (side 2/2)</title>
+    <file>ST-17A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L17b.hpp. See the Statistics I manual, PDF pages 92, 93, 94, 95, 96, 97.</provenance>
+    <label key="A">Initialize; f: print mode</label>
+    <label key="B">Add two rows; f: add three rows</label>
+    <label key="C">Remove two rows; f: remove three</label>
+    <label key="D">Chi2,contingency; f: three rows</label>
+    <label key="E">Row totals; f: three rows</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST04A</id><name>ST1-04A</name>
+    <title>Random Number Generators (side 1/2)</title>
+    <file>ST-04A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L04a.hpp. See the Statistics I manual, PDF pages 26, 27, 28.</provenance>
+    <label key="A">Uniform; f: interval a,b</label>
+    <label key="B">Integer; f: maximum k</label>
+    <label key="C">Normal; f: mean,SD</label>
+    <label key="D">Exponential; f: mean</label>
+    <label key="E">Mean,SD,count (R/S)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST04A-2</id><name>ST1-04A-2</name>
+    <title>Random Number Generators (side 2/2)</title>
+    <file>ST-04A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L04b.hpp. See the Statistics I manual, PDF pages 26, 27, 28.</provenance>
+    <label key="A">Uniform; f: interval a,b</label>
+    <label key="B">Integer; f: maximum k</label>
+    <label key="C">Normal; f: mean,SD</label>
+    <label key="D">Exponential; f: mean</label>
+    <label key="E">Mean,SD,count (R/S)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST05A</id><name>ST1-05A</name>
+    <title>Histogram (side 1/2)</title>
+    <file>ST-05A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L05a.hpp. See the Statistics I manual, PDF pages 31, 32, 33.</provenance>
+    <label key="A">Initialize; f: list histogram</label>
+    <label key="B">Print mode; f: count,mean,SD</label>
+    <label key="C">Minimum ENTER maximum</label>
+    <label key="D">Add x</label>
+    <label key="E">Remove x</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST05A-2</id><name>ST1-05A-2</name>
+    <title>Histogram (side 2/2)</title>
+    <file>ST-05A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L05b.hpp. See the Statistics I manual, PDF pages 31, 32, 33.</provenance>
+    <label key="A">Initialize; f: list histogram</label>
+    <label key="B">Print mode; f: count,mean,SD</label>
+    <label key="C">Minimum ENTER maximum</label>
+    <label key="D">Add x</label>
+    <label key="E">Remove x</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST15A</id><name>ST1-15A</name>
+    <title>t Statistics (side 1/2)</title>
+    <file>ST-15A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L15a.hpp. See the Statistics I manual, PDF pages 82, 83, 84, 85.</provenance>
+    <label key="A">Initialize; f: add independent x/y</label>
+    <label key="B">Print mode; f: remove x/y</label>
+    <label key="C">Add pair; f: null difference</label>
+    <label key="D">Remove pair; f: independent t,df</label>
+    <label key="E">Paired mean,SD,t,df (R/S)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST15A-2</id><name>ST1-15A-2</name>
+    <title>t Statistics (side 2/2)</title>
+    <file>ST-15A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L15b.hpp. See the Statistics I manual, PDF pages 82, 83, 84, 85.</provenance>
+    <label key="A">Initialize; f: add independent x/y</label>
+    <label key="B">Print mode; f: remove x/y</label>
+    <label key="C">Add pair; f: null difference</label>
+    <label key="D">Remove pair; f: independent t,df</label>
+    <label key="E">Paired mean,SD,t,df (R/S)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST21A</id><name>ST1-21A</name>
+    <title>Server Queues (side 1/2)</title>
+    <file>ST-21A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L21a.hpp. See the Statistics I manual, PDF pages 119, 120, 121.</provenance>
+    <label key="A">Rates,servers; f: customers,servers</label>
+    <label key="B">P0,Pbusy; f: service,arrival time</label>
+    <label key="C">Queue/system length; f: finite L,T</label>
+    <label key="D">Queue/system time; f: finite Lq,Tq</label>
+    <label key="E">Wait probability; f: efficiency</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST21A-2</id><name>ST1-21A-2</name>
+    <title>Server Queues (side 2/2)</title>
+    <file>ST-21A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L21b.hpp. See the Statistics I manual, PDF pages 119, 120, 121.</provenance>
+    <label key="A">Rates,servers; f: customers,servers</label>
+    <label key="B">P0,Pbusy; f: service,arrival time</label>
+    <label key="C">Queue/system length; f: finite L,T</label>
+    <label key="D">Queue/system time; f: finite Lq,Tq</label>
+    <label key="E">Wait probability; f: efficiency</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST07A</id><name>ST1-07A</name>
+    <title>Analysis of Variance, Two Way (side 1/2)</title>
+    <file>ST-07A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L07a.hpp. See the Statistics I manual, PDF pages 43, 44, 45, 46.</provenance>
+    <label key="A">Initialize; f: row sum</label>
+    <label key="B">Print mode; f: column reset</label>
+    <label key="C">Rows,columns; f: column sum</label>
+    <label key="D">Add x; f: F ratios</label>
+    <label key="E">Remove x; f: degrees of freedom</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST07A-2</id><name>ST1-07A-2</name>
+    <title>Analysis of Variance, Two Way (side 2/2)</title>
+    <file>ST-07A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L07b.hpp. See the Statistics I manual, PDF pages 43, 44, 45, 46.</provenance>
+    <label key="A">Initialize; f: row sum</label>
+    <label key="B">Print mode; f: column reset</label>
+    <label key="C">Rows,columns; f: column sum</label>
+    <label key="D">Add x; f: F ratios</label>
+    <label key="E">Remove x; f: degrees of freedom</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST08A1</id><name>ST1-08A1</name>
+    <title>Analysis of Covariance, One Way (side 1/3)</title>
+    <file>ST-08A1.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L08A1a.hpp. See the Statistics I manual, PDF pages 51, 52, 53, 54, 55.</provenance>
+    <label key="A">Initialize; f: sums of squares</label>
+    <label key="B">New group; f: F ratios,df</label>
+    <label key="C">Add pair; f: products (card2)</label>
+    <label key="D">Remove pair; f: adjusted SS (card2)</label>
+    <label key="E">Group sums; f: print or residuals</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST08A1-2</id><name>ST1-08A1-2</name>
+    <title>Analysis of Covariance, One Way (side 2/3)</title>
+    <file>ST-08A1-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L08A1b.hpp. See the Statistics I manual, PDF pages 51, 52, 53, 54, 55.</provenance>
+    <label key="A">Initialize; f: sums of squares</label>
+    <label key="B">New group; f: F ratios,df</label>
+    <label key="C">Add pair; f: products (card2)</label>
+    <label key="D">Remove pair; f: adjusted SS (card2)</label>
+    <label key="E">Group sums; f: print or residuals</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST08A2</id><name>ST1-08A2</name>
+    <title>Analysis of Covariance, One Way (side 3/3)</title>
+    <file>ST-08A2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L08A2a.hpp. See the Statistics I manual, PDF pages 51, 52, 53, 54, 55.</provenance>
+    <label key="A">Initialize; f: sums of squares</label>
+    <label key="B">New group; f: F ratios,df</label>
+    <label key="C">Add pair; f: products (card2)</label>
+    <label key="D">Remove pair; f: adjusted SS (card2)</label>
+    <label key="E">Group sums; f: print or residuals</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST09A1</id><name>ST1-09A1</name>
+    <title>Normal Distribution (side 1/4)</title>
+    <file>ST-09A1.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L09A1a.hpp. See the Statistics I manual, PDF pages 58, 59.</provenance>
+    <label key="A">Initialize (card1)</label>
+    <label key="B">Print mode (card2)</label>
+    <label key="C">Density (card2)</label>
+    <label key="D">Upper-tail probability (card2)</label>
+    <label key="E">Inverse upper-tail (card2)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST09A1-2</id><name>ST1-09A1-2</name>
+    <title>Normal Distribution (side 2/4)</title>
+    <file>ST-09A1-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L09A1b.hpp. See the Statistics I manual, PDF pages 58, 59.</provenance>
+    <label key="A">Initialize (card1)</label>
+    <label key="B">Print mode (card2)</label>
+    <label key="C">Density (card2)</label>
+    <label key="D">Upper-tail probability (card2)</label>
+    <label key="E">Inverse upper-tail (card2)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST09A2</id><name>ST1-09A2</name>
+    <title>Normal Distribution (side 3/4)</title>
+    <file>ST-09A2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L09A2a.hpp. See the Statistics I manual, PDF pages 58, 59.</provenance>
+    <label key="A">Initialize (card1)</label>
+    <label key="B">Print mode (card2)</label>
+    <label key="C">Density (card2)</label>
+    <label key="D">Upper-tail probability (card2)</label>
+    <label key="E">Inverse upper-tail (card2)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST09A2-2</id><name>ST1-09A2-2</name>
+    <title>Normal Distribution (side 4/4)</title>
+    <file>ST-09A2-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L09A2b.hpp. See the Statistics I manual, PDF pages 58, 59.</provenance>
+    <label key="A">Initialize (card1)</label>
+    <label key="B">Print mode (card2)</label>
+    <label key="C">Density (card2)</label>
+    <label key="D">Upper-tail probability (card2)</label>
+    <label key="E">Inverse upper-tail (card2)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST13A</id><name>ST1-13A</name>
+    <title>Multiple Linear Regression (side 1/2)</title>
+    <file>ST-13A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L13a.hpp. See the Statistics I manual, PDF pages 71, 72, 73.</provenance>
+    <label key="A">Initialize; f: R squared</label>
+    <label key="B">Print mode; f: estimate z</label>
+    <label key="C">Add triple; f: sums</label>
+    <label key="D">Remove triple; f: sums of squares</label>
+    <label key="E">Coefficients; f: cross products</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST13A-2</id><name>ST1-13A-2</name>
+    <title>Multiple Linear Regression (side 2/2)</title>
+    <file>ST-13A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L13b.hpp. See the Statistics I manual, PDF pages 71, 72, 73.</provenance>
+    <label key="A">Initialize; f: R squared</label>
+    <label key="B">Print mode; f: estimate z</label>
+    <label key="C">Add triple; f: sums</label>
+    <label key="D">Remove triple; f: sums of squares</label>
+    <label key="E">Coefficients; f: cross products</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST14A1</id><name>ST1-14A1</name>
+    <title>Polynomial Approximation (side 1/4)</title>
+    <file>ST-14A1.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L14A1a.hpp. See the Statistics I manual, PDF pages 76, 77, 78.</provenance>
+    <label key="A">Initialize; f: continue (card2)</label>
+    <label key="B">Print mode; f: range (card2)</label>
+    <label key="C">N; f: coefficients (card2)</label>
+    <label key="D">Add y; f: evaluate (card2)</label>
+    <label key="E">Degree of fit</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST14A1-2</id><name>ST1-14A1-2</name>
+    <title>Polynomial Approximation (side 2/4)</title>
+    <file>ST-14A1-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L14A1b.hpp. See the Statistics I manual, PDF pages 76, 77, 78.</provenance>
+    <label key="A">Initialize; f: continue (card2)</label>
+    <label key="B">Print mode; f: range (card2)</label>
+    <label key="C">N; f: coefficients (card2)</label>
+    <label key="D">Add y; f: evaluate (card2)</label>
+    <label key="E">Degree of fit</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST14A2</id><name>ST1-14A2</name>
+    <title>Polynomial Approximation (side 3/4)</title>
+    <file>ST-14A2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L14A2a.hpp. See the Statistics I manual, PDF pages 76, 77, 78.</provenance>
+    <label key="A">Initialize; f: continue (card2)</label>
+    <label key="B">Print mode; f: range (card2)</label>
+    <label key="C">N; f: coefficients (card2)</label>
+    <label key="D">Add y; f: evaluate (card2)</label>
+    <label key="E">Degree of fit</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST14A2-2</id><name>ST1-14A2-2</name>
+    <title>Polynomial Approximation (side 4/4)</title>
+    <file>ST-14A2-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L14A2b.hpp. See the Statistics I manual, PDF pages 76, 77, 78.</provenance>
+    <label key="A">Initialize; f: continue (card2)</label>
+    <label key="B">Print mode; f: range (card2)</label>
+    <label key="C">N; f: coefficients (card2)</label>
+    <label key="D">Add y; f: evaluate (card2)</label>
+    <label key="E">Degree of fit</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST19A</id><name>ST1-19A</name>
+    <title>x and R Control Charts (side 1/2)</title>
+    <file>ST-19A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L19a.hpp. See the Statistics I manual, PDF pages 106, 107, 108.</provenance>
+    <label key="A">Initialize; f: group mean,range</label>
+    <label key="B">Print mode; f: grand mean,range</label>
+    <label key="C">Add x; f: mean limits</label>
+    <label key="D">Remove x; f: lower range limit</label>
+    <label key="E">Extrema; f: upper range limit</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST19A-2</id><name>ST1-19A-2</name>
+    <title>x and R Control Charts (side 2/2)</title>
+    <file>ST-19A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L19b.hpp. See the Statistics I manual, PDF pages 106, 107, 108.</provenance>
+    <label key="A">Initialize; f: group mean,range</label>
+    <label key="B">Print mode; f: grand mean,range</label>
+    <label key="C">Add x; f: mean limits</label>
+    <label key="D">Remove x; f: lower range limit</label>
+    <label key="E">Extrema; f: upper range limit</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST20A</id><name>ST1-20A</name>
+    <title>Operating Characteristic Curves (side 1/2)</title>
+    <file>ST-20A.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L20a.hpp. See the Statistics I manual, PDF pages 112, 113, 114, 115.</provenance>
+    <label key="A">Initialize</label>
+    <label key="B">Print mode</label>
+    <label key="C">Lot size</label>
+    <label key="D">Sample n,c; f: infinite lot</label>
+    <label key="E">Acceptance probability; f: infinite</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>stat-teenix</pac>
+    <id>ST20A-2</id><name>ST1-20A-2</name>
+    <title>Operating Characteristic Curves (side 2/2)</title>
+    <file>ST-20A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Copied all 34 card words from Teenix stat.zip HP-67 Stat Pac I/67-Stat L20b.hpp. See the Statistics I manual, PDF pages 112, 113, 114, 115.</provenance>
+    <label key="A">Initialize</label>
+    <label key="B">Print mode</label>
+    <label key="C">Lot size</label>
+    <label key="D">Sample n,c; f: infinite lot</label>
+    <label key="E">Acceptance probability; f: infinite</label>
+  </card>
+</library>

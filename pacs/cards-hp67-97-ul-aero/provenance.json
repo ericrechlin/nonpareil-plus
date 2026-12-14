@@ -1,0 +1,176 @@
+{
+ "books": {
+  "aero": {
+   "pac": "ul-aero",
+   "title": "Users' Library Solutions: Aeronautical Engineering",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-aero.pdf",
+   "manual_sha256": "db7ab3744538dcfccc2b623f195323e745544f2eb11edb97d5081fb917e38738",
+   "programs": {
+    "01": {
+     "listing_sha256": "cc03fcf00d048d2ed8b6ba84b21f786ecfc2f23320d42347841ba4da3dd99ed5",
+     "steps": 95,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "aero-01-1.xml": "1b11211a8fb6efe3f07d9f4e07d887842a7c9a62f38856ef7647ae93b1c37bee"
+     },
+     "labels": "the card drawn on PDF page 7 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "94fa999d3ca59ba116734fe7cf47507648607bedbfc66d2e5437547f0d5edf59",
+     "steps": 88,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "aero-02-1.xml": "00d53a740d93f3b07a0be239e591c4df918194369a7581bd393cf8746d8c015d"
+     },
+     "labels": "the card drawn on PDF page 11 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "7f262aeeb642a1d154753bd126bd12e8b886e73b94af4ff8a24c43efa2201415",
+     "steps": 85,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "aero-03-1.xml": "8c2cc31bb4c7853cd2ebf690092d0446c041e676db4533ee48b26373b64ae3c3"
+     },
+     "labels": "the card drawn on PDF page 15 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "9d63e56033007edc2bef83c791e791caf39d1179d508ef9c8d16610e72d99b08",
+     "steps": 159,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 3,
+      "flags_on": []
+     },
+     "cards": {
+      "aero-04-1.xml": "bdbdec9e6cd4c81146595baa0ad7f547d6b6035ca4f2e4743bff46a676b75ef0",
+      "aero-04-2.xml": "a1613101bf0c4a179491cf12bbfef2d107e1822ff8a23bf6d0052150f13c500a"
+     },
+     "labels": "the card drawn on PDF page 20 (User Instructions)",
+     "card_code": "ME1-21A of HP's M.E. Pac I: the book prints that card (PDF page 20), so the card draws its white code squares, N = 40 x 5 + 23 = 223, read off the page"
+    },
+    "05": {
+     "listing_sha256": "19b3070319527b4590854c0935ea80e85d04c8eb3414fb6c24f51706680ade02",
+     "steps": 89,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "aero-05-1.xml": "6163fee2e9acb8162fa72cb8a86bd577fbcbedf903eac569c8e138e67e580446"
+     },
+     "labels": "the card drawn on PDF page 25 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "ed3220f16a067d1f463655431cc8981e8bc864d08faecb5cf42258f9d25d2f2a",
+     "steps": 175,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "aero-06-1.xml": "2d9de91244ba1c15d4fe107266fc62462764e25cf5028956ca2415c9c41b46e0",
+      "aero-06-2.xml": "76e14bba5a17245cdcc486deafa88e66c1fe0fdbc27e98b22b22c738eaa7def3"
+     },
+     "labels": "the card drawn on PDF page 29 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "cf54ac529881c66cb5d1788d03f13ca643ecb106f3b9a5a212a6342a41cb2828",
+     "steps": 92,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "aero-07-1.xml": "2e3872ac0b4cd6a593b7e7d8fbb733ab958b6479ddc291af0d95cca1db998ab9"
+     },
+     "labels": "the card drawn on PDF page 34 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "66096174ae528eb82b007c7c6ad759599ccb5b8ea0488e69acf0d785cce47926",
+     "steps": 86,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 0,
+      "flags_on": []
+     },
+     "cards": {
+      "aero-08-1.xml": "5f880563d0cb354dc2852e57a2db6ecfe14343734452c4b6f92226bb08172d3a"
+     },
+     "labels": "the card drawn on PDF page 38 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "62a4a1ba003065ae352dcef1c187c1a57aee60ff9d986325b355ccbfa9843fe9",
+     "steps": 87,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "aero-09-1.xml": "52740339716405c470c182c5924232d44577be1c17ecb72e118e6484cb8f41ee"
+     },
+     "labels": "the card drawn on PDF page 42 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "3fc752b38c7e3a4b25f361710da6f2bedf5c455ab7f5500febc782af0c46f693",
+     "steps": 83,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "aero-10-1.xml": "78fffc16d9106c0aa801b83ab2df2ffd03febd41ee889999e55ad092a3d92db5"
+     },
+     "labels": "the card drawn on PDF page 47 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

@@ -1,0 +1,993 @@
+{
+ "pac_id": "surveying-manual",
+ "pac_name": "HP-67/97 Surveying Pac I",
+ "manual": "pacs/manuals-hp67-97/67-surveying.pdf",
+ "manual_short": "Surveying Pac manual",
+ "manual_url": "https://literature.hpcalc.org/community/hp6797-pac-surveying-en.pdf",
+ "total_programs": 19,
+ "programs": [
+  {
+   "number": 1,
+   "id": "SU01",
+   "card_id": "SU1-01A",
+   "title": "Traverse, Inverse and Sideshots",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    128,
+    129
+   ],
+   "examples_pdf_pages": [
+    8,
+    26
+   ],
+   "instruction_count": 220,
+   "status_at_load": {
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": [
+     0,
+     1
+    ]
+   },
+   "card_files": [
+    "SU-01.xml",
+    "SU-01-2.xml"
+   ],
+   "labels": {
+    "A": "BEG N↑E",
+    "B": "ANG/BRG",
+    "C": "DEF/AZ",
+    "D": "SD↑ANG",
+    "E": "HD→N,E",
+    "a": "FA/BRG?",
+    "b": "SS/TRA?",
+    "c": "INVERSE",
+    "d": "CLOSE",
+    "e": "Δ↑R"
+   },
+   "examples": [
+    "PDF8-26 every routine: 66 display checks; 159 printed rows on HP-97 paper and HP-67 pauses (SU01.outputs)"
+   ],
+   "not_covered": "curve PRST chord/arc/Δ printed only; keyboard-only acre divisions",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 2,
+   "id": "SU02",
+   "card_id": "SU1-02A",
+   "title": "Traverse Adjustment",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    130,
+    131
+   ],
+   "examples_pdf_pages": [
+    28,
+    29,
+    30
+   ],
+   "instruction_count": 224,
+   "status_at_load": {
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": []
+   },
+   "card_files": [
+    "SU-02.xml",
+    "SU-02-2.xml"
+   ],
+   "labels": {
+    "A": "N↑E",
+    "B": "L↑D",
+    "C": "BEG N↑E",
+    "D": "ER L↑D",
+    "E": "COMPUTE",
+    "a": "COMPASS",
+    "b": "CRANDALL",
+    "c": "P?"
+   },
+   "examples": [
+    "PDF28-29 compass rule",
+    "PDF30 Crandall rule (SU02.crandall.examples)",
+    "printed rows (SU02.outputs)"
+   ],
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 3,
+   "id": "SU03",
+   "card_id": "SU1-03B",
+   "title": "Intersections",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    132,
+    133
+   ],
+   "examples_pdf_pages": [
+    35
+   ],
+   "instruction_count": 200,
+   "status_at_load": {
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": []
+   },
+   "card_files": [
+    "SU-03.xml",
+    "SU-03-2.xml"
+   ],
+   "labels": {
+    "A": "N1↑E1",
+    "B": "N2↑E2",
+    "C": "BRG↑QD",
+    "D": "AZ",
+    "E": "D",
+    "a": "B-B",
+    "b": "B-D",
+    "c": "D-D",
+    "d": "OFFSET"
+   },
+   "examples": [
+    "PDF35 bearing-bearing (display and printed rows)"
+   ],
+   "not_covered": "bearing-distance, distance-distance and offset have no worked example",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 4,
+   "id": "SU04",
+   "card_id": "SU1-04A",
+   "title": "Curve Solutions",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    134,
+    135
+   ],
+   "examples_pdf_pages": [
+    39,
+    40,
+    49
+   ],
+   "instruction_count": 178,
+   "status_at_load": {
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": []
+   },
+   "card_files": [
+    "SU-04.xml",
+    "SU-04-2.xml"
+   ],
+   "labels": {
+    "A": "R(-D)",
+    "B": "Δ",
+    "C": "L",
+    "D": "C",
+    "E": "T",
+    "a": "M",
+    "b": "E",
+    "c": "→R,D,Δ,L",
+    "d": "→T,C,M,E",
+    "e": "→fillet/segment/sector"
+   },
+   "examples": [
+    "PDF39-40 two examples (display and printed rows)",
+    "PDF49 chained example with SU05 values keyed (SU04.chain.examples)"
+   ],
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 5,
+   "id": "SU05",
+   "card_id": "SU1-05A",
+   "title": "Horizontal Curve Layout",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    136,
+    137
+   ],
+   "examples_pdf_pages": [
+    47,
+    48
+   ],
+   "instruction_count": 210,
+   "status_at_load": {
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": []
+   },
+   "card_files": [
+    "SU-05.xml",
+    "SU-05-2.xml"
+   ],
+   "labels": {
+    "A": "PC",
+    "B": "→PC DEF",
+    "C": "→PI DEF",
+    "D": "→TN OFF",
+    "E": "→CD OFF",
+    "a": "PI",
+    "b": "R(-D)",
+    "c": "Δ",
+    "d": "AUTO-P",
+    "e": "AUTO-H"
+   },
+   "examples": [
+    "PDF47-48 two examples (display and printed rows)"
+   ],
+   "not_covered": "PI deflections (C) and chord offsets (E) have no example; manual prints 12.30000 where FIX 4 shows 12.3000",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 6,
+   "id": "SU06",
+   "card_id": "SU1-06A",
+   "title": "Spiral Curve Layout",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    138,
+    139
+   ],
+   "examples_pdf_pages": [
+    51,
+    52
+   ],
+   "instruction_count": 224,
+   "status_at_load": {
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": []
+   },
+   "card_files": [
+    "SU-06.xml",
+    "SU-06-2.xml"
+   ],
+   "labels": {
+    "A": "PS",
+    "B": "R(-D)",
+    "C": "→PS DEF",
+    "D": "→TN OFF",
+    "E": "EXIT SP",
+    "a": "PI↑TΔ",
+    "b": "L",
+    "c": "AUTO-P",
+    "d": "AUTO-H"
+   },
+   "examples": [
+    "PDF51-52 spiral example: displays and 44 printed rows"
+   ],
+   "chain_note": "spiral constants (published register map PDF138) are stored and moved to S1-S9 with P⇄S; the manual loads them by running SU05 f E R/S (real chain pending)",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 7,
+   "id": "SU07",
+   "card_id": "SU1-07A",
+   "title": "Vertical Curves and Grades",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    140,
+    141
+   ],
+   "examples_pdf_pages": [
+    58,
+    59
+   ],
+   "instruction_count": 223,
+   "status_at_load": {
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": []
+   },
+   "card_files": [
+    "SU-07.xml",
+    "SU-07-2.xml"
+   ],
+   "labels": {
+    "A": "GRADE",
+    "B": "CURVE",
+    "C": "L",
+    "D": "EL→STA",
+    "E": "STA→EL",
+    "a": "H/L EL0",
+    "b": "STA↑EL",
+    "c": "→STA0,EL0",
+    "d": "AUTO-P",
+    "e": "AUTO-H"
+   },
+   "examples": [
+    "PDF58-59 vertical curve: display, printed rows and B stack print"
+   ],
+   "reviewed_judgements": "step 004 printed FRST, transcribed PRST (only fitting instruction; A path has no example)",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 8,
+   "id": "SU08",
+   "card_id": "SU1-08B",
+   "title": "Resection",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    142,
+    143
+   ],
+   "examples_pdf_pages": [
+    65,
+    66
+   ],
+   "instruction_count": 211,
+   "status_at_load": {
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": []
+   },
+   "card_files": [
+    "SU-08.xml",
+    "SU-08-2.xml"
+   ],
+   "labels": {
+    "A": "N1↑E1",
+    "B": "N2↑E2",
+    "C": "N3↑E3",
+    "D": "A↑B",
+    "E": "COMPUTE",
+    "a": "L1↑L2",
+    "b": "C",
+    "d": "→L1-L5",
+    "e": "→NP, EP"
+   },
+   "examples": [
+    "published resection example: displays and printed rows"
+   ],
+   "not_covered": "lengths/angle-C inputs (f a, f b) have no example",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 9,
+   "id": "SU09",
+   "card_id": "SU1-09A",
+   "title": "Two Instrument Radial Survey",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    144,
+    145
+   ],
+   "examples_pdf_pages": [
+    69,
+    70
+   ],
+   "instruction_count": 189,
+   "status_at_load": {
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": []
+   },
+   "card_files": [
+    "SU-09.xml",
+    "SU-09-2.xml"
+   ],
+   "labels": {
+    "A": "AR",
+    "B": "SD↑ANG",
+    "C": "HIP",
+    "D": "COMPUTE",
+    "E": "P?",
+    "a": "NT↑ET",
+    "b": "ELT",
+    "c": "HIT",
+    "d": "REF AZ",
+    "e": "BRG↑QD"
+   },
+   "examples": [
+    "published radial survey example: 12 display checks and printed HD/AZ/NP/EP/ELP"
+   ],
+   "reviewed_judgements": "steps 003/009 read as label 6 (open top-right glyph); label table lists only 0; behaviour identical either way",
+   "not_covered": "bearing/quadrant input (f E)",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 10,
+   "id": "SU10",
+   "card_id": "SU1-10A",
+   "title": "EDM Slope Reduction",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    146,
+    147
+   ],
+   "examples_pdf_pages": [
+    73,
+    74
+   ],
+   "instruction_count": 185,
+   "status_at_load": {
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": [
+     1
+    ]
+   },
+   "card_files": [
+    "SU-10.xml",
+    "SU-10-2.xml"
+   ],
+   "labels": {
+    "A": "SD",
+    "B": "EI",
+    "C": "H DM",
+    "D": "H RFT",
+    "E": "E TGT→",
+    "a": "P?",
+    "c": "H TH",
+    "d": "H TGT",
+    "e": "VA/ZA→"
+   },
+   "examples": [
+    "published EDM examples: 10 display checks and both stack printouts"
+   ],
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 11,
+   "id": "SU11",
+   "card_id": "SU1-11A",
+   "title": "Stadia Reduction/3-Wire Leveling",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    148,
+    149
+   ],
+   "examples_pdf_pages": [
+    76,
+    77,
+    78,
+    79,
+    80
+   ],
+   "instruction_count": 145,
+   "status_at_load": {
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": []
+   },
+   "card_files": [
+    "SU-11.xml",
+    "SU-11-2.xml"
+   ],
+   "labels": {
+    "A": "START",
+    "B": "EL↑HI",
+    "C": "ROD",
+    "D": "ANG",
+    "E": "INT",
+    "b": "EL",
+    "c": "BS",
+    "d": "FS",
+    "e": "→DIST"
+   },
+   "examples": [
+    "stadia example (SU11.examples, SU11.outputs)",
+    "3-wire level example (SU11.level.examples, SU11.level.outputs)"
+   ],
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 12,
+   "id": "SU12",
+   "card_id": "SU1-12A",
+   "title": "Taping Reduction/Field Angle Check",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    150,
+    151
+   ],
+   "examples_pdf_pages": [
+    82,
+    83,
+    84
+   ],
+   "instruction_count": 213,
+   "status_at_load": {
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": [
+     0
+    ]
+   },
+   "card_files": [
+    "SU-12.xml",
+    "SU-12-2.xml"
+   ],
+   "labels": {
+    "A": "TAPE",
+    "B": "T↑P",
+    "C": "HD",
+    "D": "SD↑ΔEL",
+    "E": "SD↑ANG",
+    "a": "FAC",
+    "b": "B:D↑R",
+    "c": "F:D↑R",
+    "d": "→AVE"
+   },
+   "examples": [
+    "taping reduction (SU12.examples, SU12.outputs)",
+    "field angle check (SU12.angle.examples, SU12.angle.outputs)"
+   ],
+   "source_conflict": "step 008 is clearly 6 in the scan (area constant .069) while the PDF83 instruction table says .009 in²; transcribed as printed; no published example uses it",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 13,
+   "id": "SU13",
+   "card_id": "SU1-13A",
+   "title": "Azimuth of the Sun",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    152,
+    153
+   ],
+   "examples_pdf_pages": [
+    86,
+    87,
+    88
+   ],
+   "instruction_count": 204,
+   "source_conflict": "step 168 has a printed step number but no mnemonic (no ink at 400 ppi). Settled as \"-\": the comment column reads Sin(DEC) - ( ), the azimuth formula needs the subtraction, and of all 250 HP-97 one-step instructions only \"-\" reproduces the published example (evidence/SU13-step168/README.md)",
+   "status_at_load": {
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": []
+   },
+   "card_files": [
+    "SU-13.xml",
+    "SU-13-2.xml"
+   ],
+   "labels": {
+    "A": "DEC↑DIF",
+    "B": "D:HA",
+    "C": "R:HA",
+    "D": "TIME",
+    "E": "VA(-ZA)",
+    "a": "LAT",
+    "b": "TZ↑COR",
+    "c": "T↑P",
+    "d": "CLEAR",
+    "e": "→AV.AZ's"
+   },
+   "examples": [
+    "azimuth of the sun, four sights (SU13.examples, SU13.outputs)"
+   ],
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 14,
+   "id": "SU14",
+   "card_id": "SU1-14C",
+   "title": "Predetermined Area",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    154,
+    155
+   ],
+   "examples_pdf_pages": [
+    90,
+    91,
+    92,
+    93,
+    94,
+    95
+   ],
+   "instruction_count": 224,
+   "status_at_load": {
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": []
+   },
+   "card_files": [
+    "SU-14.xml",
+    "SU-14-2.xml"
+   ],
+   "labels": {
+    "A": "N1↑E1",
+    "B": "N2↑E2",
+    "C": "BRG↑QD",
+    "D": "AZ",
+    "E": "Hinged-triangle area",
+    "a": "ANG 1",
+    "b": "ANG 2",
+    "c": "HD",
+    "e": "Trapezoid area"
+   },
+   "examples": [
+    "triangle and two trapezoid examples: 10 displays, 46 printed rows incl. PRST"
+   ],
+   "not_covered": "triangle case with known angle and distance",
+   "execution_models": [
+    "67",
+    "97"
+   ],
+   "label_note": "card picture shows icons for E (hinged triangle: area by a line through a point) and f e (trapezoid: two sides parallel)"
+  },
+  {
+   "number": 15,
+   "id": "SU15",
+   "card_id": "SU1-15B",
+   "title": "Earthwork",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    156,
+    157
+   ],
+   "examples_pdf_pages": [
+    96,
+    97,
+    98,
+    99,
+    100
+   ],
+   "instruction_count": 135,
+   "status_at_load": {
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 2,
+    "flags_on": []
+   },
+   "card_files": [
+    "SU-15.xml",
+    "SU-15-2.xml"
+   ],
+   "labels": {
+    "A": "EL↑D",
+    "B": "INT→",
+    "C": "START",
+    "D": "W↑L",
+    "E": "EL",
+    "a": "P?",
+    "b": "CU.YDS.?",
+    "d": "B↑H",
+    "e": "→OUTPUT"
+   },
+   "examples": [
+    "Example 1 average end area (SU15.examples, PRST rows)",
+    "Example 2 borrow pit (SU15.pit.examples, printed rows)"
+   ],
+   "not_covered": "other borrow-pit sections behind the 10,457.88 total",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 16,
+   "id": "SU16",
+   "card_id": "SU1-16A",
+   "title": "Coordinate Transformation",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    158,
+    159
+   ],
+   "examples_pdf_pages": [
+    102,
+    103
+   ],
+   "instruction_count": 224,
+   "status_at_load": {
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": []
+   },
+   "card_files": [
+    "SU-16.xml",
+    "SU-16-2.xml"
+   ],
+   "labels": {
+    "A": "N↑E",
+    "B": "COMPUTE",
+    "C": "S↑φ",
+    "D": "TN↑TE",
+    "E": "P?",
+    "a": "2→1",
+    "e": "START"
+   },
+   "examples": [
+    "PDF102-103 transformation example: 9 displays, 8 printed rows"
+   ],
+   "manual_deviation": "listing SET STATUS is FIX 4 but the published values have 3 decimals; scenarios press fix 3 before comparing",
+   "not_covered": "C/D entry of known transformation values",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 17,
+   "id": "SU17A",
+   "card_id": "SU1-17A1",
+   "title": "Geographic to Lambert",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    160,
+    161
+   ],
+   "examples_pdf_pages": [
+    107
+   ],
+   "instruction_count": 140,
+   "status_at_load": {
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": []
+   },
+   "card_files": [
+    "SU-17A.xml",
+    "SU-17A-2.xml"
+   ],
+   "labels": {
+    "A": "φ",
+    "B": "λ",
+    "C": "→x,y",
+    "D": "→k,θ"
+   },
+   "examples": [
+    "PDF107 example from the Alaska zone 10 data card (SU1-17A3, published registers L17-05 stored, written with WDTA and read back): displays and 6 printed values"
+   ],
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 17,
+   "id": "SU17B",
+   "card_id": "SU1-17A2",
+   "title": "Lambert to Geographic",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    162,
+    163
+   ],
+   "examples_pdf_pages": [
+    108
+   ],
+   "instruction_count": 154,
+   "status_at_load": {
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": []
+   },
+   "card_files": [
+    "SU-17B.xml",
+    "SU-17B-2.xml"
+   ],
+   "labels": {
+    "A": "x",
+    "B": "y",
+    "C": "→φ,λ",
+    "D": "→k,θ"
+   },
+   "examples": [
+    "PDF108 example with the same data card: displays and 6 printed values"
+   ],
+   "not_covered": "east (negative) longitude input",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 18,
+   "id": "SU18A",
+   "card_id": "SU1-18A1",
+   "title": "Geographic to Transverse Mercator",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    166,
+    167
+   ],
+   "examples_pdf_pages": [
+    117,
+    118
+   ],
+   "instruction_count": 224,
+   "card_files": [
+    "SU-18A.xml",
+    "SU-18A-2.xml"
+   ],
+   "labels": {
+    "A": "φ",
+    "B": "λ",
+    "C": "→x,y",
+    "D": "→Δα,k"
+   },
+   "status_at_load": {
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": []
+   },
+   "examples": [
+    "PDF117 with the Mercator data card SU1-18A3 (published L18-05 registers stored, written and read back): x, y, Δα, k"
+   ],
+   "accepted_discrepancy": "PDF117 y published 2357247.284; both ROMs and an independent 10-digit model give 2357247.278 (10th significant digit). Root accepted (same class as NAV06); the ROM value is asserted; program and data unchanged",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 18,
+   "id": "SU18B",
+   "card_id": "SU1-18B2",
+   "title": "Transverse Mercator to Geographic",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    168,
+    169
+   ],
+   "examples_pdf_pages": [
+    117,
+    118
+   ],
+   "instruction_count": 210,
+   "status_at_load": {
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": []
+   },
+   "card_files": [
+    "SU-18B.xml",
+    "SU-18B-2.xml"
+   ],
+   "labels": {
+    "A": "x",
+    "B": "y",
+    "C": "→φ,λ"
+   },
+   "examples": [
+    "PDF117-118 with the Mercator data card SU1-18A3 (published L18-05 registers stored, written with WDTA and read back)"
+   ],
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 19,
+   "id": "SU19A",
+   "card_id": "SU1-19A1",
+   "title": "Geographic to Alaska 2-9",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    172,
+    173
+   ],
+   "examples_pdf_pages": [
+    125
+   ],
+   "instruction_count": 224,
+   "status_at_load": {
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": []
+   },
+   "card_files": [
+    "SU-19A.xml",
+    "SU-19A-2.xml"
+   ],
+   "labels": {
+    "A": "Z",
+    "B": "φ",
+    "C": "λ",
+    "D": "→x,y",
+    "E": "→Δα,k"
+   },
+   "examples": [
+    "PDF125 with data card SU1-19A2 (published L19-03 registers stored, written and read back)"
+   ],
+   "reviewed_judgements": "data card S9 digit read as 8 (image; only 8 reproduces published y); R1 23.6047 rests on the image alone",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 19,
+   "id": "SU19B",
+   "card_id": "SU1-19A3",
+   "title": "Alaska 2-9 to Geographic",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    176,
+    177
+   ],
+   "examples_pdf_pages": [
+    125
+   ],
+   "instruction_count": 217,
+   "status_at_load": {
+    "angle": "DEG",
+    "format": "FIX",
+    "digits": 4,
+    "flags_on": []
+   },
+   "card_files": [
+    "SU-19B.xml",
+    "SU-19B-2.xml"
+   ],
+   "labels": {
+    "A": "Z",
+    "B": "x",
+    "C": "y",
+    "D": "→φ,λ"
+   },
+   "examples": [
+    "PDF125 with data card SU1-19A4"
+   ],
+   "source_note": "label A tests RCLC against 9 and 7 without storing Z in C (SU19A does); transcribed as printed; zone 6 example unaffected; zones 7/9 would differ",
+   "reviewed_judgements": "step 002 blotted glyph read as 4",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  }
+ ]
+}

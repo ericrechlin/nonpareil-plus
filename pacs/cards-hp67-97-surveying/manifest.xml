@@ -1,0 +1,564 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="surveying-manual" name="HP-67/97 Surveying Pac I" />
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU01</id><name>SU1-01A</name>
+    <file>SU-01.xml</file>
+    <title>Traverse, Inverse and Sideshots (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 220 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 128, 129). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">BEG N↑E; f: FA/BRG?</label>
+    <label key="B">ANG/BRG; f: SS/TRA?</label>
+    <label key="C">DEF/AZ; f: INVERSE</label>
+    <label key="D">SD↑ANG; f: CLOSE</label>
+    <label key="E">HD→N,E; f: Δ↑R</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU01-2</id><name>SU1-01A-2</name>
+    <file>SU-01-2.xml</file>
+    <title>Traverse, Inverse and Sideshots (side 2/2)</title>
+    <steps>108</steps>
+    <provenance>Transcribed 220 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 128, 129). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">BEG N↑E; f: FA/BRG?</label>
+    <label key="B">ANG/BRG; f: SS/TRA?</label>
+    <label key="C">DEF/AZ; f: INVERSE</label>
+    <label key="D">SD↑ANG; f: CLOSE</label>
+    <label key="E">HD→N,E; f: Δ↑R</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU02</id><name>SU1-02A</name>
+    <file>SU-02.xml</file>
+    <title>Traverse Adjustment (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 130, 131). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">N↑E; f: COMPASS</label>
+    <label key="B">L↑D; f: CRANDALL</label>
+    <label key="C">BEG N↑E; f: P?</label>
+    <label key="D">ER L↑D</label>
+    <label key="E">COMPUTE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU02-2</id><name>SU1-02A-2</name>
+    <file>SU-02-2.xml</file>
+    <title>Traverse Adjustment (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 130, 131). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">N↑E; f: COMPASS</label>
+    <label key="B">L↑D; f: CRANDALL</label>
+    <label key="C">BEG N↑E; f: P?</label>
+    <label key="D">ER L↑D</label>
+    <label key="E">COMPUTE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU03</id><name>SU1-03B</name>
+    <file>SU-03.xml</file>
+    <title>Intersections (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 200 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 132, 133). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">N1↑E1; f: B-B</label>
+    <label key="B">N2↑E2; f: B-D</label>
+    <label key="C">BRG↑QD; f: D-D</label>
+    <label key="D">AZ; f: OFFSET</label>
+    <label key="E">D</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU03-2</id><name>SU1-03B-2</name>
+    <file>SU-03-2.xml</file>
+    <title>Intersections (side 2/2)</title>
+    <steps>88</steps>
+    <provenance>Transcribed 200 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 132, 133). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">N1↑E1; f: B-B</label>
+    <label key="B">N2↑E2; f: B-D</label>
+    <label key="C">BRG↑QD; f: D-D</label>
+    <label key="D">AZ; f: OFFSET</label>
+    <label key="E">D</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU04</id><name>SU1-04A</name>
+    <file>SU-04.xml</file>
+    <title>Curve Solutions (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 178 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 134, 135). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">R(-D); f: M</label>
+    <label key="B">Δ; f: E</label>
+    <label key="C">L; f: →R,D,Δ,L</label>
+    <label key="D">C; f: →T,C,M,E</label>
+    <label key="E">T; f: →fillet/segment/sector</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU04-2</id><name>SU1-04A-2</name>
+    <file>SU-04-2.xml</file>
+    <title>Curve Solutions (side 2/2)</title>
+    <steps>66</steps>
+    <provenance>Transcribed 178 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 134, 135). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">R(-D); f: M</label>
+    <label key="B">Δ; f: E</label>
+    <label key="C">L; f: →R,D,Δ,L</label>
+    <label key="D">C; f: →T,C,M,E</label>
+    <label key="E">T; f: →fillet/segment/sector</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU05</id><name>SU1-05A</name>
+    <file>SU-05.xml</file>
+    <title>Horizontal Curve Layout (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 210 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 136, 137). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">PC; f: PI</label>
+    <label key="B">→PC DEF; f: R(-D)</label>
+    <label key="C">→PI DEF; f: Δ</label>
+    <label key="D">→TN OFF; f: AUTO-P</label>
+    <label key="E">→CD OFF; f: AUTO-H</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU05-2</id><name>SU1-05A-2</name>
+    <file>SU-05-2.xml</file>
+    <title>Horizontal Curve Layout (side 2/2)</title>
+    <steps>98</steps>
+    <provenance>Transcribed 210 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 136, 137). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">PC; f: PI</label>
+    <label key="B">→PC DEF; f: R(-D)</label>
+    <label key="C">→PI DEF; f: Δ</label>
+    <label key="D">→TN OFF; f: AUTO-P</label>
+    <label key="E">→CD OFF; f: AUTO-H</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU06</id><name>SU1-06A</name>
+    <file>SU-06.xml</file>
+    <title>Spiral Curve Layout (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 138, 139). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">PS; f: PI↑TΔ</label>
+    <label key="B">R(-D); f: L</label>
+    <label key="C">→PS DEF; f: AUTO-P</label>
+    <label key="D">→TN OFF; f: AUTO-H</label>
+    <label key="E">EXIT SP</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU06-2</id><name>SU1-06A-2</name>
+    <file>SU-06-2.xml</file>
+    <title>Spiral Curve Layout (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 138, 139). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">PS; f: PI↑TΔ</label>
+    <label key="B">R(-D); f: L</label>
+    <label key="C">→PS DEF; f: AUTO-P</label>
+    <label key="D">→TN OFF; f: AUTO-H</label>
+    <label key="E">EXIT SP</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU07</id><name>SU1-07A</name>
+    <file>SU-07.xml</file>
+    <title>Vertical Curves and Grades (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 223 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 140, 141). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">GRADE; f: H/L EL0</label>
+    <label key="B">CURVE; f: STA↑EL</label>
+    <label key="C">L; f: →STA0,EL0</label>
+    <label key="D">EL→STA; f: AUTO-P</label>
+    <label key="E">STA→EL; f: AUTO-H</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU07-2</id><name>SU1-07A-2</name>
+    <file>SU-07-2.xml</file>
+    <title>Vertical Curves and Grades (side 2/2)</title>
+    <steps>111</steps>
+    <provenance>Transcribed 223 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 140, 141). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">GRADE; f: H/L EL0</label>
+    <label key="B">CURVE; f: STA↑EL</label>
+    <label key="C">L; f: →STA0,EL0</label>
+    <label key="D">EL→STA; f: AUTO-P</label>
+    <label key="E">STA→EL; f: AUTO-H</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU08</id><name>SU1-08B</name>
+    <file>SU-08.xml</file>
+    <title>Resection (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 211 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 142, 143). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">N1↑E1; f: L1↑L2</label>
+    <label key="B">N2↑E2; f: C</label>
+    <label key="C">N3↑E3</label>
+    <label key="D">A↑B; f: →L1-L5</label>
+    <label key="E">COMPUTE; f: →NP, EP</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU08-2</id><name>SU1-08B-2</name>
+    <file>SU-08-2.xml</file>
+    <title>Resection (side 2/2)</title>
+    <steps>99</steps>
+    <provenance>Transcribed 211 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 142, 143). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">N1↑E1; f: L1↑L2</label>
+    <label key="B">N2↑E2; f: C</label>
+    <label key="C">N3↑E3</label>
+    <label key="D">A↑B; f: →L1-L5</label>
+    <label key="E">COMPUTE; f: →NP, EP</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU09</id><name>SU1-09A</name>
+    <file>SU-09.xml</file>
+    <title>Two Instrument Radial Survey (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 189 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 144, 145). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">AR; f: NT↑ET</label>
+    <label key="B">SD↑ANG; f: ELT</label>
+    <label key="C">HIP; f: HIT</label>
+    <label key="D">COMPUTE; f: REF AZ</label>
+    <label key="E">P?; f: BRG↑QD</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU09-2</id><name>SU1-09A-2</name>
+    <file>SU-09-2.xml</file>
+    <title>Two Instrument Radial Survey (side 2/2)</title>
+    <steps>77</steps>
+    <provenance>Transcribed 189 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 144, 145). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">AR; f: NT↑ET</label>
+    <label key="B">SD↑ANG; f: ELT</label>
+    <label key="C">HIP; f: HIT</label>
+    <label key="D">COMPUTE; f: REF AZ</label>
+    <label key="E">P?; f: BRG↑QD</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU10</id><name>SU1-10A</name>
+    <file>SU-10.xml</file>
+    <title>EDM Slope Reduction (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 185 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 146, 147). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">SD; f: P?</label>
+    <label key="B">EI</label>
+    <label key="C">H DM; f: H TH</label>
+    <label key="D">H RFT; f: H TGT</label>
+    <label key="E">E TGT→; f: VA/ZA→</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU10-2</id><name>SU1-10A-2</name>
+    <file>SU-10-2.xml</file>
+    <title>EDM Slope Reduction (side 2/2)</title>
+    <steps>73</steps>
+    <provenance>Transcribed 185 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 146, 147). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">SD; f: P?</label>
+    <label key="B">EI</label>
+    <label key="C">H DM; f: H TH</label>
+    <label key="D">H RFT; f: H TGT</label>
+    <label key="E">E TGT→; f: VA/ZA→</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU11</id><name>SU1-11A</name>
+    <file>SU-11.xml</file>
+    <title>Stadia Reduction/3-Wire Leveling (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 145 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 148, 149). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">START</label>
+    <label key="B">EL↑HI; f: EL</label>
+    <label key="C">ROD; f: BS</label>
+    <label key="D">ANG; f: FS</label>
+    <label key="E">INT; f: →DIST</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU11-2</id><name>SU1-11A-2</name>
+    <file>SU-11-2.xml</file>
+    <title>Stadia Reduction/3-Wire Leveling (side 2/2)</title>
+    <steps>33</steps>
+    <provenance>Transcribed 145 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 148, 149). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">START</label>
+    <label key="B">EL↑HI; f: EL</label>
+    <label key="C">ROD; f: BS</label>
+    <label key="D">ANG; f: FS</label>
+    <label key="E">INT; f: →DIST</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU12</id><name>SU1-12A</name>
+    <file>SU-12.xml</file>
+    <title>Taping Reduction/Field Angle Check (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 213 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 150, 151). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">TAPE; f: FAC</label>
+    <label key="B">T↑P; f: B:D↑R</label>
+    <label key="C">HD; f: F:D↑R</label>
+    <label key="D">SD↑ΔEL; f: →AVE</label>
+    <label key="E">SD↑ANG</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU12-2</id><name>SU1-12A-2</name>
+    <file>SU-12-2.xml</file>
+    <title>Taping Reduction/Field Angle Check (side 2/2)</title>
+    <steps>101</steps>
+    <provenance>Transcribed 213 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 150, 151). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">TAPE; f: FAC</label>
+    <label key="B">T↑P; f: B:D↑R</label>
+    <label key="C">HD; f: F:D↑R</label>
+    <label key="D">SD↑ΔEL; f: →AVE</label>
+    <label key="E">SD↑ANG</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU13</id><name>SU1-13A</name>
+    <file>SU-13.xml</file>
+    <title>Azimuth of the Sun (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 204 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 152, 153). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">DEC↑DIF; f: LAT</label>
+    <label key="B">D:HA; f: TZ↑COR</label>
+    <label key="C">R:HA; f: T↑P</label>
+    <label key="D">TIME; f: CLEAR</label>
+    <label key="E">VA(-ZA); f: →AV.AZ's</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU13-2</id><name>SU1-13A-2</name>
+    <file>SU-13-2.xml</file>
+    <title>Azimuth of the Sun (side 2/2)</title>
+    <steps>92</steps>
+    <provenance>Transcribed 204 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 152, 153). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">DEC↑DIF; f: LAT</label>
+    <label key="B">D:HA; f: TZ↑COR</label>
+    <label key="C">R:HA; f: T↑P</label>
+    <label key="D">TIME; f: CLEAR</label>
+    <label key="E">VA(-ZA); f: →AV.AZ's</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU14</id><name>SU1-14C</name>
+    <file>SU-14.xml</file>
+    <title>Predetermined Area (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 154, 155). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">N1↑E1; f: ANG 1</label>
+    <label key="B">N2↑E2; f: ANG 2</label>
+    <label key="C">BRG↑QD; f: HD</label>
+    <label key="D">AZ</label>
+    <label key="E">Hinged-triangle area; f: Trapezoid area</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU14-2</id><name>SU1-14C-2</name>
+    <file>SU-14-2.xml</file>
+    <title>Predetermined Area (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 154, 155). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">N1↑E1; f: ANG 1</label>
+    <label key="B">N2↑E2; f: ANG 2</label>
+    <label key="C">BRG↑QD; f: HD</label>
+    <label key="D">AZ</label>
+    <label key="E">Hinged-triangle area; f: Trapezoid area</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU15</id><name>SU1-15B</name>
+    <file>SU-15.xml</file>
+    <title>Earthwork (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 135 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 156, 157). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">EL↑D; f: P?</label>
+    <label key="B">INT→; f: CU.YDS.?</label>
+    <label key="C">START</label>
+    <label key="D">W↑L; f: B↑H</label>
+    <label key="E">EL; f: →OUTPUT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU15-2</id><name>SU1-15B-2</name>
+    <file>SU-15-2.xml</file>
+    <title>Earthwork (side 2/2)</title>
+    <steps>23</steps>
+    <provenance>Transcribed 135 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 156, 157). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">EL↑D; f: P?</label>
+    <label key="B">INT→; f: CU.YDS.?</label>
+    <label key="C">START</label>
+    <label key="D">W↑L; f: B↑H</label>
+    <label key="E">EL; f: →OUTPUT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU16</id><name>SU1-16A</name>
+    <file>SU-16.xml</file>
+    <title>Coordinate Transformation (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 158, 159). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">N↑E; f: 2→1</label>
+    <label key="B">COMPUTE</label>
+    <label key="C">S↑φ</label>
+    <label key="D">TN↑TE</label>
+    <label key="E">P?; f: START</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU16-2</id><name>SU1-16A-2</name>
+    <file>SU-16-2.xml</file>
+    <title>Coordinate Transformation (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 158, 159). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">N↑E; f: 2→1</label>
+    <label key="B">COMPUTE</label>
+    <label key="C">S↑φ</label>
+    <label key="D">TN↑TE</label>
+    <label key="E">P?; f: START</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU17A</id><name>SU1-17A1</name>
+    <file>SU-17A.xml</file>
+    <title>Geographic to Lambert (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 140 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 160, 161). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">φ</label>
+    <label key="B">λ</label>
+    <label key="C">→x,y</label>
+    <label key="D">→k,θ</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU17A-2</id><name>SU1-17A1-2</name>
+    <file>SU-17A-2.xml</file>
+    <title>Geographic to Lambert (side 2/2)</title>
+    <steps>28</steps>
+    <provenance>Transcribed 140 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 160, 161). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">φ</label>
+    <label key="B">λ</label>
+    <label key="C">→x,y</label>
+    <label key="D">→k,θ</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU17B</id><name>SU1-17A2</name>
+    <file>SU-17B.xml</file>
+    <title>Lambert to Geographic (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 154 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 162, 163). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">x</label>
+    <label key="B">y</label>
+    <label key="C">→φ,λ</label>
+    <label key="D">→k,θ</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU17B-2</id><name>SU1-17A2-2</name>
+    <file>SU-17B-2.xml</file>
+    <title>Lambert to Geographic (side 2/2)</title>
+    <steps>42</steps>
+    <provenance>Transcribed 154 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 162, 163). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">x</label>
+    <label key="B">y</label>
+    <label key="C">→φ,λ</label>
+    <label key="D">→k,θ</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU18A</id><name>SU1-18A1</name>
+    <file>SU-18A.xml</file>
+    <title>Geographic to Transverse Mercator (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 166, 167). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">φ</label>
+    <label key="B">λ</label>
+    <label key="C">→x,y</label>
+    <label key="D">→Δα,k</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU18A-2</id><name>SU1-18A1-2</name>
+    <file>SU-18A-2.xml</file>
+    <title>Geographic to Transverse Mercator (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 166, 167). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">φ</label>
+    <label key="B">λ</label>
+    <label key="C">→x,y</label>
+    <label key="D">→Δα,k</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU18B</id><name>SU1-18B2</name>
+    <file>SU-18B.xml</file>
+    <title>Transverse Mercator to Geographic (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 210 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 168, 169). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">x</label>
+    <label key="B">y</label>
+    <label key="C">→φ,λ</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU18B-2</id><name>SU1-18B2-2</name>
+    <file>SU-18B-2.xml</file>
+    <title>Transverse Mercator to Geographic (side 2/2)</title>
+    <steps>98</steps>
+    <provenance>Transcribed 210 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 168, 169). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">x</label>
+    <label key="B">y</label>
+    <label key="C">→φ,λ</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU19A</id><name>SU1-19A1</name>
+    <file>SU-19A.xml</file>
+    <title>Geographic to Alaska 2-9 (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 172, 173). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Z</label>
+    <label key="B">φ</label>
+    <label key="C">λ</label>
+    <label key="D">→x,y</label>
+    <label key="E">→Δα,k</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU19A-2</id><name>SU1-19A1-2</name>
+    <file>SU-19A-2.xml</file>
+    <title>Geographic to Alaska 2-9 (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 224 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 172, 173). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Z</label>
+    <label key="B">φ</label>
+    <label key="C">λ</label>
+    <label key="D">→x,y</label>
+    <label key="E">→Δα,k</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU19B</id><name>SU1-19A3</name>
+    <file>SU-19B.xml</file>
+    <title>Alaska 2-9 to Geographic (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Transcribed 217 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 176, 177). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Z</label>
+    <label key="B">x</label>
+    <label key="C">y</label>
+    <label key="D">→φ,λ</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>surveying-manual</pac>
+    <id>SU19B-2</id><name>SU1-19A3-2</name>
+    <file>SU-19B-2.xml</file>
+    <title>Alaska 2-9 to Geographic (side 2/2)</title>
+    <steps>105</steps>
+    <provenance>Transcribed 217 instructions from the HP-97 listing in the Surveying Pac manual (PDF pages 176, 177). Keyed, printed back and written to a card using the HP-97 ROM.</provenance>
+    <label key="A">Z</label>
+    <label key="B">x</label>
+    <label key="C">y</label>
+    <label key="D">→φ,λ</label>
+  </card>
+</library>

@@ -1,0 +1,591 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<library version="1">
+  <pac id="ee1" name="HP-65 E.E. Pac 1" manual="../manuals-hp65/65-ee1.pdf"/>
+  <source>Hewlett-Packard HP-65 programs, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/</source>
+  <card>
+    <pac>ee1</pac>
+    <id>EE101A</id><name>EE 1-01A</name>
+    <title>Reactance Chart</title>
+    <file>EE1-01A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE101A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">f</label>
+    <label key="B">C</label>
+    <label key="C">L</label>
+    <label key="D">X_C
+X_L</label>
+    <label key="E">↑</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE102A</id><name>EE 1-02A</name>
+    <title>Series Resonant Circuit</title>
+    <file>EE1-02A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE102A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">R_s
+R_p</label>
+    <label key="B">C
+L</label>
+    <label key="C">f_r
+f</label>
+    <label key="D">ANG[Z]
+MAG[Z]</label>
+    <label key="E">↑</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE103B</id><name>EE 1-03B</name>
+    <title>Parallel Resonant Circuit</title>
+    <file>EE1-03B.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE103B.txt</provenance>
+    <steps>100</steps>
+    <label key="A">R</label>
+    <label key="B">C
+L</label>
+    <label key="C">f_r
+f</label>
+    <label key="D">ANG[Z]
+MAG[Z]</label>
+    <label key="E">↑</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE104A</id><name>EE 1-04A</name>
+    <title>Impedance of Ladder Network</title>
+    <file>EE1-04A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE104A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">R_s
+R_p</label>
+    <label key="B">C_s
+L_p</label>
+    <label key="C">L_s
+C_p</label>
+    <label key="D">f
+x&lt;&gt;y</label>
+    <label key="E">↑</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE105A</id><name>EE 1-05A</name>
+    <title>T Attenuator</title>
+    <file>EE1-05A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE105A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">Z_1
+Z_2</label>
+    <label key="B">LOSS</label>
+    <label key="C">R_1
+R_2</label>
+    <label key="D">R_3</label>
+    <label key="E">↑</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE106A</id><name>EE 1-06A</name>
+    <title>Pi Attenuator</title>
+    <file>EE1-06A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE106A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">Z_1
+Z_2</label>
+    <label key="B">LOSS</label>
+    <label key="C">R_1
+R_2</label>
+    <label key="D">R_3</label>
+    <label key="E">↑</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE107A1</id><name>EE 1-07A1</name>
+    <title>Wye-Delta or Delta-Wye Transformation</title>
+    <file>EE1-07A1.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE107A1.txt</provenance>
+    <steps>100</steps>
+    <label key="A">R_a,b,c</label>
+    <label key="B">X_a,b,c</label>
+    <label key="C"></label>
+    <label key="D">R_1,2,3</label>
+    <label key="E">X_1,2,3</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE107A2</id><name>EE 1-07A2</name>
+    <title>Wye-Delta or Delta-Wye Transformation</title>
+    <file>EE1-07A2.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE107A2.txt</provenance>
+    <steps>100</steps>
+    <label key="A">R</label>
+    <label key="B">X</label>
+    <label key="C"></label>
+    <label key="D">Δ→y</label>
+    <label key="E">Y→Δ</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE108B</id><name>EE 1-08B</name>
+    <title>Minimum-Loss Pad Matching</title>
+    <file>EE1-08B.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE108B.txt</provenance>
+    <steps>100</steps>
+    <label key="A">Z_1</label>
+    <label key="B">Z_2</label>
+    <label key="C">R_1</label>
+    <label key="D">R_2</label>
+    <label key="E">LOSS</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE109A</id><name>EE 1-09A</name>
+    <title>Pi Network Impedance Matching</title>
+    <file>EE1-09A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE109A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">R_1
+R_2</label>
+    <label key="B">f
+Q</label>
+    <label key="C">C_1
+C_2</label>
+    <label key="D">L</label>
+    <label key="E">↑</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE110A1</id><name>EE 1-10A1</name>
+    <title>Band Pass Filter Design</title>
+    <file>EE1-10A1.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE110A1.txt</provenance>
+    <steps>100</steps>
+    <label key="A">f_1,f_L
+f_2,f_u</label>
+    <label key="B">R, Δf
+CALC</label>
+    <label key="C">C_a
+C_b</label>
+    <label key="D">L_a
+L_b</label>
+    <label key="E"></label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE110A2</id><name>EE 1-10A2</name>
+    <title>Band Pass Filter Design</title>
+    <file>EE1-10A2.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE110A2.txt</provenance>
+    <steps>100</steps>
+    <label key="A">f</label>
+    <label key="B">A, db</label>
+    <label key="C"></label>
+    <label key="D"></label>
+    <label key="E"></label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE111A</id><name>EE 1-11A</name>
+    <title>Active Filter - Low Pass</title>
+    <file>EE1-11A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE111A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">f_0
+G</label>
+    <label key="B">α
+C</label>
+    <label key="C">R_1
+R_3</label>
+    <label key="D">C_2
+R_4</label>
+    <label key="E">↑</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE112A</id><name>EE 1-12A</name>
+    <title>Active Filter - High Pass</title>
+    <file>EE1-12A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE112A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">f_0
+G</label>
+    <label key="B">α
+C</label>
+    <label key="C">R_2
+R_5</label>
+    <label key="D">C_4</label>
+    <label key="E">↑</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE113A</id><name>EE 1-13A</name>
+    <title>Butterworth Filter</title>
+    <file>EE1-13A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE113A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">n</label>
+    <label key="B">R</label>
+    <label key="C">t_c</label>
+    <label key="D">i,C_i</label>
+    <label key="E">i,L_i</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE114A1</id><name>EE 1-14A1</name>
+    <title>Chebyshev Filter</title>
+    <file>EE1-14A1.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE114A1.txt</provenance>
+    <steps>100</steps>
+    <label key="A">n</label>
+    <label key="B">R</label>
+    <label key="C">f_c</label>
+    <label key="D">ε,dB</label>
+    <label key="E">CALC</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE114A2</id><name>EE 1-14A2</name>
+    <title>Chebyshev Filter</title>
+    <file>EE1-14A2.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE114A2.txt</provenance>
+    <steps>100</steps>
+    <label key="A">i</label>
+    <label key="B">C_i(i.odd)
+L_i(i.even)</label>
+    <label key="C"></label>
+    <label key="D"></label>
+    <label key="E"></label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE115A</id><name>EE 1-15A</name>
+    <title>Capacitance of Parallel Plates</title>
+    <file>EE1-15A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE115A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">ε_r</label>
+    <label key="B">d</label>
+    <label key="C">L</label>
+    <label key="D">W</label>
+    <label key="E">C</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE116A</id><name>EE 1-16A</name>
+    <title>Self Inductance of Straight Round Wire</title>
+    <file>EE1-16A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE116A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">d</label>
+    <label key="B">I</label>
+    <label key="C">μ_r</label>
+    <label key="D">L_0</label>
+    <label key="E">L</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE117A</id><name>EE 1-17A</name>
+    <title>Inductance of a Single-Layer Close-Wound Coil</title>
+    <file>EE1-17A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE117A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">R</label>
+    <label key="B">D</label>
+    <label key="C">N</label>
+    <label key="D">L</label>
+    <label key="E">CALC</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE118A</id><name>EE 1-18A</name>
+    <title>Skin Effect and Coil Q</title>
+    <file>EE1-18A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE118A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">d
+D</label>
+    <label key="B">l
+f</label>
+    <label key="C">δ
+Q</label>
+    <label key="D">R_s
+R</label>
+    <label key="E">↑</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE119A</id><name>EE 1-19A</name>
+    <title>Transformer Design</title>
+    <file>EE1-19A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE119A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">N_p</label>
+    <label key="B">f</label>
+    <label key="C">A_c</label>
+    <label key="D">B_m</label>
+    <label key="E">E_p</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE121A</id><name>EE 1-21A</name>
+    <title>Impedance of Transmission Line</title>
+    <file>EE1-21A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE121A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">ε_r
+D</label>
+    <label key="B">d</label>
+    <label key="C"></label>
+    <label key="D">Z··</label>
+    <label key="E">↑</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE122A</id><name>EE 1-22A</name>
+    <title>Transmission Line Impedance Transformation</title>
+    <file>EE1-22A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE122A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">f
+Z_o</label>
+    <label key="B">L
+V</label>
+    <label key="C">CALCθ
+INPUTθ</label>
+    <label key="D">ANG[Z_t]
+MAG[Z_t]</label>
+    <label key="E">CALC Z_in
+↑</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE123A</id><name>EE 1-23A</name>
+    <title>Microstrip Transmission Line</title>
+    <file>EE1-23A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE123A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">W
+t</label>
+    <label key="B">h
+ε_r</label>
+    <label key="C">Z_o</label>
+    <label key="D">t_pdns/m
+t_pdns/ft</label>
+    <label key="E">↑</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE124A1</id><name>EE 1-24A1</name>
+    <title>S⇄Y Parameter Conversion</title>
+    <file>EE1-24A1.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE124A1.txt</provenance>
+    <steps>100</steps>
+    <label key="A">r</label>
+    <label key="B">θ</label>
+    <label key="C">CALC</label>
+    <label key="D"></label>
+    <label key="E"></label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE124A2</id><name>EE 1-24A2</name>
+    <title>S⇄Y Parameter Conversion</title>
+    <file>EE1-24A2.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE124A2.txt</provenance>
+    <steps>100</steps>
+    <label key="A"></label>
+    <label key="B"></label>
+    <label key="C">CALC</label>
+    <label key="D"></label>
+    <label key="E"></label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE125A</id><name>EE 1-25A</name>
+    <title>Power Supply Rectifier Circuits</title>
+    <file>EE1-25A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE125A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">V_i
+C</label>
+    <label key="B">f
+R</label>
+    <label key="C">TYPE</label>
+    <label key="D">E
+ΔE</label>
+    <label key="E">↑</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE126A</id><name>EE 1-26A</name>
+    <title>Controlled Rectifier Circuits</title>
+    <file>EE1-26A.prog</file>
+    <provenance>HP program, transcribed by Greendyk: https://archived.hpcalc.org/greendyk/hp65-cards/EE126A.txt</provenance>
+    <steps>100</steps>
+    <label key="A">E_P</label>
+    <label key="B">α</label>
+    <label key="C">V_AVE</label>
+    <label key="D"></label>
+    <label key="E">CALC</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE120A-1</id><name>EE 1-20A1</name>
+    <title>Reed Relay Design (card 1)</title>
+    <file>EE1-20A-1.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. The program matches the original Greendyk Reed Relay listing after normalization.</provenance>
+    <steps>100</steps>
+    <label key="A">MAX SENS
+L</label>
+    <label key="B">MIN SENS
+OD</label>
+    <label key="C">V
+ID</label>
+    <label key="D">CALC</label>
+    <label key="E">↑</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE120A-2</id><name>EE 1-20A2</name>
+    <title>Reed Relay Design (card 2)</title>
+    <file>EE1-20A-2.prog</file>
+    <provenance>Converted from Teenix HP65.zip with the original program steps preserved. The program matches the original Greendyk Reed Relay listing after normalization.</provenance>
+    <steps>100</steps>
+    <label key="A">CALC</label>
+    <label key="B" />
+    <label key="C">WIRE SIZE
+# TURNS</label>
+    <label key="D">COIL R
+POWER</label>
+    <label key="E">PULL-IN
+DROP-OUT</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE1-27A</id><name>EE 1-27A</name>
+    <title>Integrated Circuit Current Source</title>
+    <file>EE1-27A.prog</file>
+    <provenance>Exact pinned Teenix HP65.zip conversion; selected published examples verified on HP65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">T</label>
+    <label key="B">I</label>
+    <label key="C">R₁</label>
+    <label key="D">V</label>
+    <label key="E">R₂</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE1-28A</id><name>EE 1-28A</name>
+    <title>Transistor Bias</title>
+    <file>EE1-28A.prog</file>
+    <provenance>Exact pinned Teenix HP65.zip conversion; selected published examples verified on HP65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">R₁ / R₂</label>
+    <label key="B">R₃ / V</label>
+    <label key="C">β / I꜀</label>
+    <label key="D">Sᵥ / Sₕ</label>
+    <label key="E">↑</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE1-29A</id><name>EE 1-29A</name>
+    <title>JFET Bias and Transconductance</title>
+    <file>EE1-29A.prog</file>
+    <provenance>Exact pinned Teenix HP65.zip conversion; selected published examples verified on HP65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">Vₚ / Iᴅss</label>
+    <label key="B">Iᴅ / Aᵥ</label>
+    <label key="C">Vɢs / gₘ</label>
+    <label key="D">Rₛ / Rᴅ</label>
+    <label key="E">↑</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE1-30A</id><name>EE 1-30A</name>
+    <title>Phase-Locked Loop</title>
+    <file>EE1-30A.prog</file>
+    <provenance>Exact pinned Teenix HP65.zip conversion; selected published examples verified on HP65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">G / R₁</label>
+    <label key="B">R₂ / C</label>
+    <label key="C">ωₙ / ζ passive</label>
+    <label key="D">ωₙ / ζ active</label>
+    <label key="E">B / ↑</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE1-31A</id><name>EE 1-31A</name>
+    <title>Fourier Series</title>
+    <file>EE1-31A.prog</file>
+    <provenance>Exact pinned Teenix HP65.zip conversion; selected published examples verified on HP65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">N</label>
+    <label key="B">J</label>
+    <label key="C">yₖ</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE1-32A</id><name>EE 1-32A</name>
+    <title>Decibel Conversion</title>
+    <file>EE1-32A.prog</file>
+    <provenance>Exact pinned Teenix HP65.zip conversion; selected published examples verified on HP65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">V₁ / P₁</label>
+    <label key="B">V₂ / P₂</label>
+    <label key="C">20log / 10log</label>
+    <label key="D">dB → ratio</label>
+    <label key="E">↑</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE1-33A</id><name>EE 1-33A</name>
+    <title>Voltage to dBm</title>
+    <file>EE1-33A.prog</file>
+    <provenance>Exact pinned Teenix HP65.zip conversion; selected published examples verified on HP65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">Z</label>
+    <label key="B">V</label>
+    <label key="C">dBm</label>
+    <label key="D" />
+    <label key="E">CALC</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE1-34A</id><name>EE 1-34A</name>
+    <title>Wire Tables Al and Annealed Cu</title>
+    <file>EE1-34A.prog</file>
+    <provenance>Exact pinned Teenix HP65.zip conversion; selected published examples verified on HP65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">Cu GAUGE</label>
+    <label key="B">Al GAUGE</label>
+    <label key="C">DIA MILS</label>
+    <label key="D">OHMS/1000ft</label>
+    <label key="E">LB/1000ft</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE1-35A</id><name>EE 1-35A</name>
+    <title>Heat Sinks</title>
+    <file>EE1-35A.prog</file>
+    <provenance>Exact pinned Teenix HP65.zip conversion; selected published examples verified on HP65 ROM.</provenance>
+    <steps>100</steps>
+    <label key="A">θᴊᴄ / θᴄs</label>
+    <label key="B">Pᴅ / Tᴀ</label>
+    <label key="C">l / h</label>
+    <label key="D">Tᴊ °F / °C</label>
+    <label key="E">↑</label>
+  </card>
+  <card>
+    <pac>ee1</pac>
+    <id>EE1-18A-corrected</id><name>EE 1-18A</name>
+    <title>Skin Effect and Coil Q — Manual-corrected</title>
+    <file>EE1-18A-corrected.prog</file>
+    <provenance>Manual-corrected EE1 p128, steps 67-71: 25.59 replaces .0256. Original EE1-18A.prog preserved in cards-hp65-ee1.</provenance>
+    <steps>100</steps>
+    <label key="A">d / D</label>
+    <label key="B">l / f</label>
+    <label key="C">δ / Q</label>
+    <label key="D">Rₛ / R</label>
+    <label key="E">↑</label>
+  </card>
+</library>
