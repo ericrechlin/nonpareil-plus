@@ -1,0 +1,61 @@
+# Text Formatter keyboard card for the HP-75.
+overlay 1
+name "Text Formatter"
+family hp75
+source "HP 00075-15019 Text Formatter overlay. Vector redrawing from the supplied reference."
+color shift #9e753c
+color control #4a9fb3
+plate #9fa195 edge #9fa195
+
+# Inset rule anchored at both ends of the keyboard.
+path #1e1b1f M 112 -0.1429 -0.3976 L 39 1.0526 -2.4146 Q 39 1.1579 -2.4146 39 1.1579 -2.2195
+path+ L 11 1.1447 1.2169 Q 11 1.1447 1.4096 11 1.0395 1.4096
+path+ L 72 -0.0909 3.4390 Q 72 -0.1948 3.4390 72 -0.1948 3.2439
+path+ L 112 -0.2857 -0.2048 Q 112 -0.2857 -0.3976 112 -0.1429 -0.3976 Z
+path+ M 112 -0.1429 -0.3253 Q 112 -0.2321 -0.3253 112 -0.2321 -0.2048 L 72 -0.1558 3.2439
+path+ Q 72 -0.1558 3.3659 72 -0.0909 3.3659 L 11 1.0395 1.3373
+path+ Q 11 1.1053 1.3373 11 1.1053 1.2169 L 39 1.1184 -2.2195
+path+ Q 39 1.1184 -2.3415 39 1.0526 -2.3415 Z
+
+# Number row and Back
+text 104 0.5 -0.43 19 shift center bold "!"
+line 99 0.46 -0.51 99 0.46 -0.32 3 shift
+line 99 0.54 -0.51 99 0.54 -0.32 3 shift
+text 107 0.5 -0.43 15.5 shift center bold "#"
+text 103 0.5 -0.43 19 shift center bold "$"
+text 111 0.5 -0.43 19 shift center bold "%"
+text 97 0.5 -0.43 19 shift center bold "&"
+text 105 0.5 -0.43 19 shift center bold "'"
+text 101 0.5 -0.43 19 shift center bold "("
+text 109 0.5 -0.43 19 shift center bold ")"
+text 41 0.5 -0.43 19 shift center bold "["
+text 33 0.5 -0.43 19 shift center bold "]"
+text 47 0.5 -0.43 17.5 shift center bold "@"
+text 39 0.5 -0.43 19 control center bold "ESC"
+
+# Q through Tab
+text 88 0.5 -0.39 19 control center bold "^DL"
+text 83 0.5 -0.39 19 control center bold "^PN"
+text 91 0.5 -0.39 19 control center bold "^PL"
+text 87 0.5 -0.39 19 control center bold "^SP"
+text 95 0.5 -0.39 19 control center bold "^MA"
+text 81 0.5 -0.39 19 control center bold "^SK"
+text 89 0.5 -0.39 19 control center bold "^CO"
+text 85 0.5 -0.39 19 control center bold "^CE"
+text 93 0.5 -0.39 19 control center bold "^FI"
+text 40 0.5 -0.39 19 control center bold "^PA"
+text 35 0.5 -0.39 19 shift center bold "^"
+text 43 0.5 -0.39 19 control center bold "^TA"
+
+# Home row
+text 67 0.5 -0.4 19 control center bold "^ME"
+text 75 0.5 -0.4 19 control center bold "^SL"
+text 65 0.5 -0.4 19 control center bold "^AD"
+text 77 0.5 -0.4 19 control center bold "^JU"
+text 19 0.5 -0.4 19 shift center bold ":"
+
+# Bottom row
+text 61 0.5 -0.41 19 shift center bold "<"
+text 8 0.5 -0.41 19 shift center bold ">"
+text 3 0.5 -0.41 19 shift center bold "?"
+text 11 0.3947 -0.41 18.3 control center bold "FORMAT 75"
