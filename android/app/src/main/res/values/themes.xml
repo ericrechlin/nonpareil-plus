@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="chrome">#ff1e1e1e</color>
+    <color name="calculator_surround">#fff0f0f0</color>
+    <style name="NonpareilMaterial" parent="@android:style/Theme.Material.Light.NoActionBar"/>
+    <style name="Nonpareil" parent="@style/NonpareilMaterial">
+        <item name="android:windowBackground">@color/calculator_surround</item>
+        <item name="android:statusBarColor">@color/chrome</item>
+        <item name="android:navigationBarColor">@color/chrome</item>
+    </style>
+</resources>

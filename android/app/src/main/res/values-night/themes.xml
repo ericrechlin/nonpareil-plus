@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="calculator_surround">#ff262626</color>
+    <style name="NonpareilMaterial" parent="@android:style/Theme.Material.NoActionBar"/>
+</resources>
