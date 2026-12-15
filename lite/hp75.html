@@ -1,0 +1,55 @@
+<aside id="hp75" aria-labelledby="hp75-title" hidden>
+  <div class="title"><h2 id="hp75-title">Files and Ports</h2><button id="hp75-close">Close</button></div>
+  <div id="hp75-status" role="status"></div>
+  <details open>
+    <summary>Calculator memory</summary>
+    <div class="actions"><button id="hp75-import">Import…</button><button id="hp75-library-open">Program Library</button></div>
+    <input type="file" id="hp75-file" hidden>
+    <fieldset id="hp75-checklist" hidden>
+      <legend id="hp75-import-source">Import files</legend>
+      <div id="hp75-import-choices"></div>
+      <div class="actions"><button id="hp75-load">Load selected</button><button id="hp75-import-cancel">Cancel</button></div>
+    </fieldset>
+    <fieldset id="hp75-library" hidden>
+      <legend>Program Library</legend>
+      <label>Book <select id="hp75-books"></select></label>
+      <label>File <select id="hp75-programs"></select></label>
+      <div><a id="hp75-book-source" target="_blank" rel="noreferrer"></a></div>
+      <p id="hp75-book-credit"></p>
+      <div class="actions"><button id="hp75-library-load">Load</button><button id="hp75-library-close">Back</button></div>
+    </fieldset>
+    <label>File in memory <select id="hp75-resident"></select></label>
+    <div class="actions"><button id="hp75-refresh">Refresh</button><button id="hp75-export">Export .75</button></div>
+  </details>
+  <details>
+    <summary>HDRIVE</summary>
+    <p>Mount a LIF image or create a blank volume. Use ASSIGN IO to name HDRIVE1, HDRIVE2 and DOSLINK in that order. For example, name the first drive D1 and enter CAT ':D1'.</p>
+    <template id="hp75-drive-template">
+      <fieldset>
+        <legend></legend>
+        <p data-media>No image mounted</p>
+        <input type="file" accept=".lif,.dat,.img,.bin" hidden>
+        <div class="actions"><button data-mount>Mount…</button><button data-save>Download</button><button data-eject>Eject</button></div>
+        <label>New volume <select data-size></select></label>
+        <div class="actions"><button data-new>Create</button><label><input type="checkbox" data-lock> Read only</label></div>
+      </fieldset>
+    </template>
+    <div id="hp75-drives"></div>
+  </details>
+  <details>
+    <summary>DOSLINK</summary>
+    <p>Choose an input file or download the raw bytes sent by the HP-75. Use ASSIGN IO to give DOSLINK a two-character name.</p>
+    <p id="hp75-input-name">No input file</p>
+    <input type="file" id="hp75-dos-file" hidden>
+    <div class="actions">
+      <button id="hp75-dos-input">Choose input…</button><button id="hp75-dos-remove">Remove input</button>
+      <button id="hp75-dos-output">Download output</button><button id="hp75-dos-rewind">Reset pointers</button>
+    </div>
+  </details>
+  <details>
+    <summary>ROM and memory ports</summary>
+    <div id="hp75-rom-ports"></div>
+    <label>RAM module <select id="hp75-ram"><option value="0">16 KB (base)</option><option value="1">24 KB</option></select></label>
+    <label>Expansion Pod <select id="hp75-pod"><option value="0">None</option><option value="32">32 KB</option><option value="64">64 KB</option></select></label>
+  </details>
+</aside>

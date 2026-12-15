@@ -1,0 +1,11 @@
+  #hp75 { overflow: auto }
+  #hp75 details { border-top: 1px solid var(--border); padding-top: .55rem; margin-top: .65rem }
+  #hp75 summary { font-weight: 600; margin-bottom: .55rem }
+  #hp75 fieldset { min-width: 0; border: 1px solid var(--border); margin: .55rem 0; padding: .5rem }
+  #hp75 label:not(.actions label) { display: grid; gap: .25rem; margin-block: .45rem }
+  #hp75 select { min-width: 0; max-width: 100% }
+  #hp75 p { margin: .4rem 0; overflow-wrap: anywhere }
+  #hp75 .actions { margin-bottom: .35rem }
+  #hp75-import-choices { max-height: 14rem; overflow: auto }
+  #hp75-import-choices label { grid-template-columns: auto 1fr }
+  #hp75-status:empty { display: none }
