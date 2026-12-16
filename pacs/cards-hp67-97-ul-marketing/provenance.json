@@ -1,0 +1,178 @@
+{
+ "books": {
+  "marketing": {
+   "pac": "ul-marketing",
+   "title": "Users' Library Solutions: Marketing/Sales",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-marketing.pdf",
+   "manual_sha256": "bb852f7934767d894e8c713cdf8a4391f48e0ca7ba7bca9ff0d80ae64ffc7ee1",
+   "programs": {
+    "01": {
+     "listing_sha256": "fbab2a59942fcf6760ca0402734eccc315d8f6e48b7054000a154c743eaf223d",
+     "steps": 207,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "marketing-01-1.xml": "ec1bc9b472be0edacdaf8efb3183b15877cb37be3dc378089618a962c08d9a61",
+      "marketing-01-2.xml": "c5d3a11f910e629185493520978fd25987be7b75885ca6d331b8ce04bd36d74a"
+     },
+     "labels": "the card drawn on PDF page 12 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "03e18e882d71018e1df6c3ca03b23725608cce29e19517cbefbf0bf5336963b1",
+     "steps": 138,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "marketing-02-1.xml": "0f46b47b8357ecd74e13333c5c79443377dca638ce3fb76e472d893c37d1261a",
+      "marketing-02-2.xml": "148024fa6811be72b58b397d0a3c77e8c4ffeb82d03239031150c0eac3c975e2"
+     },
+     "labels": "the card drawn on PDF page 17 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "3f0952d6297f34f2bf8306006187308a83726c57bdc7a5f336e62f8fb97bd706",
+     "steps": 83,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "marketing-03-1.xml": "37d4f4d116d0246969011d1e5782bc6b8cafaa5155e81dc4919c1a488171369e"
+     },
+     "labels": "the card drawn on PDF page 22 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "de3129995e650d2c25497f3ba716de3d227aa7cd5129db0950b766ac69a4f689",
+     "steps": 36,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "marketing-04-1.xml": "ce98be1106e51a96e11017c606846cd12bb8f09623730b902aac14104fd6a3cd"
+     },
+     "labels": "the card drawn on PDF page 26 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "21838fe9d10a0fd08f0604d6810f7cb1141414584db00c4939467625483dccec",
+     "steps": 96,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "marketing-05-1.xml": "276ffa8849faa23a569fe0525adc4f5c201812b092984f8b32e84575f977f03e"
+     },
+     "labels": "the card drawn on PDF page 30 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "a780c924b65890ffe707f1f814e5747eca2edc2d5f9ce51bea130a968c0947d0",
+     "steps": 77,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "marketing-06-1.xml": "1c47f630830767f51c0d862ae8086e46e6139678776f6be57a069720c7e15da5"
+     },
+     "labels": "the card drawn on PDF page 34 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "b60159f88288de8a32b13d733e948467baa5235b9f699705322a37aa3df05459",
+     "steps": 200,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "marketing-07-1.xml": "6562f95d6085ff84304066452d2be4a38d12f801d19962e854e7ef3d9a765ee8",
+      "marketing-07-2.xml": "addd1b63c45e3c8df796a8917cb05ce07d0c7a2a61b3d61ccaddd915408d1e6f"
+     },
+     "labels": "the card drawn on PDF page 40 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "7074db44d66cec90da3cd45bebb6767a18ce03611f54c26371c90082f23419f1",
+     "steps": 166,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "marketing-08-1.xml": "7d0676306cd669784a0b9eb7e536c2cb87b5556a1b75e53b6edf3ec1525bd9dd",
+      "marketing-08-2.xml": "b8b00cbd85568f71fc2b2ebc34ceded940a4414c1610cd7aa36ffb0a70d36df6"
+     },
+     "labels": "the card drawn on PDF page 48 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "8f719ddb86bea08f5bbbb0a7c02cdd234ac03b84cb777b327946c0744c550eb7",
+     "steps": 51,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "marketing-09-1.xml": "c08c24574e68cf4a724cdfae855092d7e921f91cd9a4bfcaaef80f0c529d4975"
+     },
+     "labels": "the card drawn on PDF page 53 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "fa65ea896e2fe00b30c7d549e235003c35d03bb160a31d2cbdf2cb7908b4c1b4",
+     "steps": 202,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "marketing-10-1.xml": "2fa2248206b372859ba212f0ed3209cc84714aaaed89d2fc023ec171b73b61cf",
+      "marketing-10-2.xml": "875bce49edb4b203e935a57ff61c5a1cc2f06c8683aacadb3c29d721f96dc788"
+     },
+     "labels": "the card drawn on PDF page 57 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

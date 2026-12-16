@@ -1,0 +1,230 @@
+{
+ "books": {
+  "medical": {
+   "pac": "ul-medical",
+   "title": "Users' Library Solutions: Medical Practitioner",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-medical.pdf",
+   "manual_sha256": "bd9588eee55eec8895733364d5a3ec2d7e201f016ae35926273a517927acb0c3",
+   "programs": {
+    "01": {
+     "listing_sha256": "d6c3da38b98f3abe4c1486120c98e7626c8c4e0dbb6ff31277d10c38b03d1794",
+     "steps": 55,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "medical-01-1.xml": "3f97739a362bb731b5ff91d4a27a05a12c77bbd53e0ff2f6729262fa923171ea"
+     },
+     "labels": "the card drawn on PDF page 9 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "8ac558552906010d653d16ad432d9cec78554d1b1c00965bf2b8876189457e13",
+     "steps": 79,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "medical-02-1.xml": "1082c03b70d7e8c6d94a8bf1ded275eeaeffba24c4430b0b112644bda9f85427"
+     },
+     "labels": "the card drawn on PDF page 13 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "83239589633f6ed1638109bf7c372e3a4c0450f573b93f37aa6d75aea429b108",
+     "steps": 73,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 3,
+      "flags_on": []
+     },
+     "cards": {
+      "medical-03-1.xml": "bc18d30296f545c067d97ecee9ab52a7e2be82c60c9bc23394630b0416a70368"
+     },
+     "labels": "the card drawn on PDF page 17 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "14e1e1fe0fad69c91c96b82c21a46a67d50eba5409018d250315f8f69be3bec5",
+     "steps": 113,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 3,
+      "flags_on": []
+     },
+     "cards": {
+      "medical-04-1.xml": "73d6640140d12fe78216475291277bfe668c81ff1f45ab5fcf8ac6cfb4845d8b",
+      "medical-04-2.xml": "73d6640140d12fe78216475291277bfe668c81ff1f45ab5fcf8ac6cfb4845d8b"
+     },
+     "labels": "the card drawn on PDF page 21 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "c2413ca7ac96f725ac7bbd3672d4da42dc54bb28603fbff7fa241bef536f6111",
+     "steps": 153,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 0,
+      "flags_on": []
+     },
+     "cards": {
+      "medical-05-1.xml": "ff82688eb2578327d945e64235436df80b87b0acbe686b1e3c58d916423373d1",
+      "medical-05-2.xml": "d5a0b08db800ec3a2293e2f4c681292864938d0e9197dcfd58db862c78d4a50a"
+     },
+     "labels": "the card drawn on PDF page 26 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "fa0055fc7acdfc18b09ba800556a65330f325fa93d6b59a8fc1bc959371e232e",
+     "steps": 139,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "medical-06-1.xml": "4f0c9a61aacba075acde1478c489ec19d85651388afddf52ff77f9cc8df09a91",
+      "medical-06-2.xml": "7fbf326ad0ba893203bb23cbfa7205b75ab5feb0b8c9694fb66c1e230bc04cea"
+     },
+     "labels": "the card drawn on PDF page 31 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "715f79fc42162674b40732da661f3d744848be0f24a7950a5fc7237bb0fb90a0",
+     "steps": 200,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "medical-07-1.xml": "1c86ad080f6f27289d0f9ff389cd21be6264717b2c36ca634bac5a7fda6b9ca5",
+      "medical-07-2.xml": "d1a5fea3f5aa0258310bd9dc6ddf1de06cdfac9859c7457c9393a2a72925b444"
+     },
+     "labels": "the card drawn on PDF page 36 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "f017b6a93b5355d521aa99a5d14e497d7cb73db2879e9dc61c4af5702f4e0be0",
+     "steps": 98,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 0,
+      "flags_on": []
+     },
+     "cards": {
+      "medical-08-1.xml": "b20f63d3a93ab9ce3b6ba2d1ec8b842533931a111fecd8a0dd75c9c909f35692"
+     },
+     "labels": "the card drawn on PDF page 41 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "1975470ef3a751d30a9cc18d9d2932015f0cef72bea4f9eff88ad6dd9ffa7bbe",
+     "steps": 167,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "medical-09-1.xml": "61909fcd15329854e0c69e68188b52ffc41576079eb5321026597ca0907191e3",
+      "medical-09-2.xml": "15a394a0b6c14bac8294b73b167e6da15ae212695c565e12cdc9131a1a98d92f"
+     },
+     "labels": "the card drawn on PDF page 45 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "c181dce3f8af0bef82ddb69088addc44044e596eff491899c291bc22370d548d",
+     "steps": 203,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 0,
+      "flags_on": []
+     },
+     "cards": {
+      "medical-10-1.xml": "2239a8d2cf441c856d835ac585caff45483bd8ccac63b39cb9e6915d5538c6de",
+      "medical-10-2.xml": "25a532ea01f8ecf47f9ccfbf2e0677d7066c8cd1a224e681cf6157b934b68c81"
+     },
+     "labels": "the card drawn on PDF page 50 (User Instructions)"
+    },
+    "11": {
+     "listing_sha256": "beb42ff8631e14f6e9562c32d69b075ccf775996e5557d5272bb663491f9aae5",
+     "steps": 74,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "medical-11-1.xml": "85e6c8d93c83cfb556bdf95794a21216eb41982881c1889fb17fad262bfc47d0"
+     },
+     "labels": "the card drawn on PDF page 57 (User Instructions)",
+     "card_code": "BD1-03A of HP's Business Decisions Pac: the book prints that card (PDF page 57), so the card draws its white code squares, N = 40 x 4 + 3 = 163, read off the page"
+    },
+    "12": {
+     "listing_sha256": "e59b457e05f1870f2e3bf160b5e9fa453f9c48d3f07c1577a00b3aa53e7ca8c3",
+     "steps": 153,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "medical-12-1.xml": "abd182eb7b5aaad2b015236c9799404b63cfbd12d42fb0021661aa0954af4e6e",
+      "medical-12-2.xml": "14523e06cc25b3b622f6eb3d70049b3c1f4a4af4b234135479efaffcfdd8a1c6"
+     },
+     "labels": "the card drawn on PDF page 61 (User Instructions)"
+    },
+    "13": {
+     "listing_sha256": "f408ed5d3e796a8bd2dd9bfade6b5b85a8930c05e3adb9d36df612fa3daed805",
+     "steps": 205,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "medical-13-1.xml": "c448a3a33fd8947ce6dc1495cc406134adf478e5e17509cd263b37acc09a407b",
+      "medical-13-2.xml": "6babe8b594fd17db76d50804258973a43ad5dfcc742c9c3bb801a7ac3f7a1756"
+     },
+     "labels": "the card drawn on PDF page 67 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

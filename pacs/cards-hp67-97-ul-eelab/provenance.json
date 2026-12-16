@@ -1,0 +1,216 @@
+{
+ "books": {
+  "eelab": {
+   "pac": "ul-eelab",
+   "title": "Users' Library Solutions: EE (Lab)",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-eelab.pdf",
+   "manual_sha256": "eda137f837b7c1e24fa51d8d9bcc23a5e9c64697cfba551247ac176e52da1b63",
+   "programs": {
+    "01": {
+     "listing_sha256": "141734dd24b5caf1966954a7d4d93c6b37f9f2af2a4a27c2551ad3c82e302bb0",
+     "steps": 104,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "eelab-01-1.xml": "5a0c22a0a5b9e94d899c6864326c86125a0957d51e0bc5402ce05c5659416028"
+     },
+     "labels": "the card drawn on PDF page 7 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "bbbe5675d10821476f743dafc3fbfa914db54453a309bf6eb37ef9ecf0b03fc7",
+     "steps": 108,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "eelab-02-1.xml": "9ea55ade3d333f642bd3ae5a0b36d3899e58028fc679e886d978c91621205a6d"
+     },
+     "labels": "the card drawn on PDF page 11 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "40644b6d1167e40cc99703a89623360a9f710287dcb7bc98633c3433276b4e20",
+     "steps": 206,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": [
+       2,
+       3
+      ]
+     },
+     "cards": {
+      "eelab-03-1.xml": "cc7a2023ebe51bc9382b89f0791b8d9aa8c14a69e755704e700f894a472953d0",
+      "eelab-03-2.xml": "fd1f083a241d3207802b0407e3e272176929810d0653b9d613aa1f6f8df7bf93"
+     },
+     "labels": "the card drawn on PDF page 15 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "46b63344f42a6ecb016f8e0ad6d75e534a5b5e97f546ab63440c8eafab46ab07",
+     "steps": 217,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "eelab-04-1.xml": "a6ac46e3570b8c6c7967dc1e1e31a84c9b60db7a01bb8f006d4f2dcfa2ea91c2",
+      "eelab-04-2.xml": "2534bc51493e2ca680022bdaed1fcf9725876099cc198ff23fe9047d7f63639a"
+     },
+     "labels": "the card drawn on PDF page 20 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "6a1ebb0e153e597fd760639bc1ea5bb8cd7d39c9c155110c9b84e15cae221bed",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": [
+       0
+      ]
+     },
+     "cards": {
+      "eelab-05-1.xml": "23d77615d4fe8559ff6eb0a9d035088bdc9cfae6d22b2b321ef60ea2cda72519",
+      "eelab-05-2.xml": "b13e11a9ecd7ef4ab8093baed6e151f14603421701b3f14662585d14fec72d20"
+     },
+     "labels": "the card drawn on PDF page 25 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "55170f7fa82e5ed25c68986c26701376a2d4fecd4dc73f0335c7623ff0411f4e",
+     "steps": 128,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "eelab-06-1.xml": "70e72563d98efe2eb068aa70bc7b64744ed535a2722ea58cb24b0cb38dd27899",
+      "eelab-06-2.xml": "6d0689655ccc5ab5d850f73d23a9125de7f9cf70a0596d26c342a061cca2970e"
+     },
+     "labels": "the card drawn on PDF page 30 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "a133b59c8f5e6c85da668792d9ac49cb5aab63a66970f904704a44887898baf8",
+     "steps": 112,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "ENG",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "eelab-07-1.xml": "233a6f4cffa9fe8d74e5c64531fcbe7783d411dea48140f20e6f7e7fd22aeac8"
+     },
+     "labels": "the card drawn on PDF page 35 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "6166b74c21367e237b631e501bece55683ead055a486408e3d2301d638847e46",
+     "steps": 222,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "RAD",
+      "format": "ENG",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "eelab-08-1.xml": "80baec480cb853f14583fdf2a53292fed4df9bfbe6d2d2561f894a28db91b3fe",
+      "eelab-08-2.xml": "ee2c143c86cd986d2519789486b63ccff594d54ff21ccc98bb121b9c2e539d59"
+     },
+     "labels": "the card drawn on PDF page 40 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "9fcdadd037bac4bc23579408afe5601e08d1896a3d113033e0bb63634a6a0cc0",
+     "steps": 189,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "ENG",
+      "digits": 3,
+      "flags_on": []
+     },
+     "cards": {
+      "eelab-09-1.xml": "ffeb496a28e6a2143317b0330e541aa0521a0ea8f07b196a3f79e9b6c5017aaf",
+      "eelab-09-2.xml": "6eac0fb157b6373c687a735a46d6675bc84580c60b7c26488d318e5b0486e198"
+     },
+     "labels": "the card drawn on PDF page 45 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "478bcdc167c5f5e07333efd554733dca419ad676f5058ae2aeaf5f62fb8facd1",
+     "steps": 77,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "eelab-10-1.xml": "7c9bd220843878589aa7ce452c08b1d52114d8050c0bac7419e297f253051559"
+     },
+     "labels": "the card drawn on PDF page 50 (User Instructions)"
+    },
+    "11": {
+     "listing_sha256": "617bcfd0c1705328c9022157a981f0375340abb9b521c7ae19a5635f453657a0",
+     "steps": 28,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "eelab-11-1.xml": "6d88e6b8381badeb12241ca7db6caf542ae626c79054255bc71d24558fd8ab59"
+     },
+     "labels": "the card drawn on PDF page 54 (User Instructions)"
+    },
+    "12": {
+     "listing_sha256": "c04e767bd1dfc08fcd507f5e60804d7bab37858b846068a6e0eb31a8f721f69c",
+     "steps": 86,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "ENG",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "eelab-12-1.xml": "635b4290a7c4f7a4f2bea2222c234d48f9b462a6f834554a6c0884cdc0aada92"
+     },
+     "labels": "the card drawn on PDF page 58 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

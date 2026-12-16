@@ -1,0 +1,222 @@
+{
+ "books": {
+  "astrology": {
+   "pac": "ul-astrology",
+   "title": "Users' Library Solutions: Astrology",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-astrology.pdf",
+   "manual_sha256": "91bcdf7c168d286430e9ebcb963b21f7a09044c4fde8be6986840599c2472b0a",
+   "programs": {
+    "01": {
+     "listing_sha256": "3bc669791666ef754d1162fcf1e6ba98880291f2216e0c234a5a8b78b52bcf09",
+     "steps": 203,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "astrology-01-1.xml": "ace17482b9b1c05d8b2e08646c06d9fd1f323cb8094590c5856284d74165cfe8",
+      "astrology-01-2.xml": "e538faf9c256f5efb92dc8a926968722a2ab96d001608b2bd9c575d3052ecf71"
+     },
+     "labels": "the card drawn on PDF page 7 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "0ed205f3d18a2c12fff5dd034c653be76e99a2276b889ee5bd9416a021c94544",
+     "steps": 178,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": [
+       2
+      ]
+     },
+     "cards": {
+      "astrology-02-1.xml": "b709fdf642dcb1bd0290cba12618db6ec6a6d9b135db6d99b5ceb9bf35635e9d",
+      "astrology-02-2.xml": "7caf8162832d1d834eee27465eb6b133a450afa897d1f159f54682d5b09ae5af"
+     },
+     "labels": "the card drawn on PDF page 12 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "0e1126d29879b82c96154b757352d5d1750cfad7b8080adaf4bec02824a6ec2a",
+     "steps": 113,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": [
+       0,
+       2
+      ]
+     },
+     "cards": {
+      "astrology-03-1.xml": "11a596eff15aa60361e9f1eb8df74bbfc3faaf216245e13325ec57ccc9761852",
+      "astrology-03-2.xml": "11a596eff15aa60361e9f1eb8df74bbfc3faaf216245e13325ec57ccc9761852"
+     },
+     "labels": "the card drawn on PDF page 17 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "ee392e9c244c09d4f5dddba8c1c59f177b446a5065532555945cf273a99ebc9a",
+     "steps": 137,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": [
+       0,
+       1
+      ]
+     },
+     "cards": {
+      "astrology-04-1.xml": "7520c6ae540800d4d7797c1317f5ed6198525cd568271d228dab01952967d7b8",
+      "astrology-04-2.xml": "7066211b9f024a2b0c0387921aa3846e48d716ce417cd31915d866432172672b"
+     },
+     "labels": "the card drawn on PDF page 22 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "00672276665c6b1595826278189521eb863d476f45c29510043a467a55a51a7a",
+     "steps": 140,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": [
+       0,
+       1
+      ]
+     },
+     "cards": {
+      "astrology-05-1.xml": "a5a56052095999bc1e22a9bf9ac29eae54801ddaa116be819351eceb8b269978",
+      "astrology-05-2.xml": "19bc04f564fb594f7a1dd288982385a619c8561c404b9bcee4b20a9ddc60e15d"
+     },
+     "labels": "the card drawn on PDF page 27 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "e81969340449b79b539b95604704dd5cdcead1f5961d76c715fb6b7ca1c3ae93",
+     "steps": 159,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 0,
+      "flags_on": [
+       0,
+       2
+      ]
+     },
+     "cards": {
+      "astrology-06-1.xml": "ad1732fd99e52b15e7006f77c7bda6251c6db8214cd128fd486bfd9994bfc057",
+      "astrology-06-2.xml": "d810829a9da4c4702ea9249897f123446b5e14847b4132b5a2ff7c708a065a3b"
+     },
+     "labels": "the card drawn on PDF page 32 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "5ec7f62e7e651c623a7687e993cbb46dc4718bc72747e4109da0c37143fd738a",
+     "steps": 176,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 0,
+      "flags_on": [
+       0
+      ]
+     },
+     "cards": {
+      "astrology-07-1.xml": "ec17d47963b03e5a45f40a6c8fdcd31b64910746f0d151e9167a9569e8d3bc9d",
+      "astrology-07-2.xml": "d885c740ed38da2a17e22a44197a638df6cae099ea2af0c42fdabd58453d8ca5"
+     },
+     "labels": "the card drawn on PDF page 37 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "763ff87d34bc98bf37931161cd0697415d6556c3d692edc606f71574fe368440",
+     "steps": 183,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 0,
+      "flags_on": [
+       0
+      ]
+     },
+     "cards": {
+      "astrology-08-1.xml": "ec17d47963b03e5a45f40a6c8fdcd31b64910746f0d151e9167a9569e8d3bc9d",
+      "astrology-08-2.xml": "4f8f61128a16650d09778cd696c5868133979c06adfe8cbeed23cccddcd3239c"
+     },
+     "labels": "the card drawn on PDF page 42 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "436ca6ddad3c2ef61b364c30b7e496317a5bec1b3f2fecf4553f3f5d04e79ed3",
+     "steps": 191,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 0,
+      "flags_on": [
+       0
+      ]
+     },
+     "cards": {
+      "astrology-09-1.xml": "ec17d47963b03e5a45f40a6c8fdcd31b64910746f0d151e9167a9569e8d3bc9d",
+      "astrology-09-2.xml": "76c265fb7e80ad4fed550800a2f852fa27ec6d1ab429222b7b8ce9a4351e3dfe"
+     },
+     "labels": "the card drawn on PDF page 47 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "75ae6683e923fdc2ce429f0d4d9b582e4d461e7ff1d896934ab9e76cc8670cb5",
+     "steps": 209,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": [
+       0
+      ]
+     },
+     "cards": {
+      "astrology-10-1.xml": "dc3ea290d62098d84d1cae9f78e2dfed6ca21abbd229877a93ba8debe2838358",
+      "astrology-10-2.xml": "7d46a1a4c09480c1ff0b886275d25b7a9d589c4484808dcaa4ddabd71cafe2d9"
+     },
+     "labels": "the card drawn on PDF page 52 (User Instructions)"
+    },
+    "11": {
+     "listing_sha256": "7c26d46289fd5fbcf694572013c2bcadb30fad0a0549517f17728fe182ff2286",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "astrology-11-1.xml": "4bf5dbe85ad239f8e50242550960ba36dab1189fd73bc5fddd5d74659ed3c406",
+      "astrology-11-2.xml": "56e11334aab633aefaaa4d83f6d90bf6aa320ad51af88b454c854caf8a98f136"
+     },
+     "labels": "the card drawn on PDF page 59 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

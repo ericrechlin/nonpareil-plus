@@ -1,0 +1,247 @@
+{
+ "books": {
+  "physics": {
+   "pac": "ul-physics",
+   "title": "Users' Library Solutions: Physics",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-physics.pdf",
+   "manual_sha256": "025f825d80f15fe0054c59f23cb0289b185d84fb427962e6766d247f1979a2ea",
+   "programs": {
+    "01": {
+     "listing_sha256": "6246baeefb21a363cca225c74bc9c092e91da2f82d1dce45ebd479c66244e22c",
+     "steps": 196,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "ENG",
+      "digits": 3,
+      "flags_on": []
+     },
+     "cards": {
+      "physics-01-1.xml": "b80ce7f84469ac62e5ab2303116c5e5f837999d00a00e131c5f439c2b9920034",
+      "physics-01-2.xml": "7fb08c034bef7f3ecebc89981694b3d7a27a2e9bd79c1ac706fd552848d8cb9e"
+     },
+     "labels": "the card drawn on PDF page 10 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "997fd6e8deb568a1c4a4bf3b645ae799c85df718980bdd58f0d284f3dd53e01f",
+     "steps": 97,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "SCI",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "physics-02-1.xml": "7ee307c9f4970f7bd3c3e7210e90dc38ea9a21a69c2144186dfc4aa099a63976"
+     },
+     "labels": "the card drawn on PDF page 15 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "0f05c663a90a186115212102a7172b9f03bda823b039855bb8c7a97bc7478b06",
+     "steps": 112,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "physics-03-1.xml": "a19ec9a7bb3d4d9a155e81cda520a6d58fb1de60383215b1c55a8377ef1d60f4"
+     },
+     "labels": "the card drawn on PDF page 19 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "adf02ea35f7b05f0af91c7414f80de37bba491f8db7b6c1e6a9184fb69b623d7",
+     "steps": 162,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "physics-04-1.xml": "29d8dc914685178f812bfbc2c0a82112fb347c8941f5b1560f6b692f3676d446",
+      "physics-04-2.xml": "d3f1bba3bbdaf8faf78a4273f106786bf87f414e7c527fafe8a643b80e708f6a"
+     },
+     "labels": "the card drawn on PDF page 23 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "409e530e97a58d39c871fc86293a7fc16ebe2b04e290e548a1b42d14d23498a6",
+     "steps": 102,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "SCI",
+      "digits": 9,
+      "flags_on": []
+     },
+     "cards": {
+      "physics-05-1.xml": "a16a5089898dfc384f7f8363908f15cf9d814b2104a05e083c6bb68f069f4b40"
+     },
+     "labels": "the card drawn on PDF page 29 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "0e5b27c90ac67a3bfc4d6f6e0195f7897deb3ecf544f430707b351566a460bb9",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "SCI",
+      "digits": 6,
+      "flags_on": []
+     },
+     "cards": {
+      "physics-06-1.xml": "8b577903c66098c2b0867f44fd7c606877d27c55e855139d95b7e8e2e5261ce5",
+      "physics-06-2.xml": "996c3ad41be7aee62184875addb2b2e05389e18c338a625a290f5bdadc07830e"
+     },
+     "labels": "the card drawn on PDF page 33 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "79d732148f1e709dd5ed96aa697bc63fc0d960de02803e21db31709b6a851758",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": [
+       0,
+       1,
+       2
+      ]
+     },
+     "cards": {
+      "physics-07-1.xml": "0c74f1a4c7fdcb71500390d262baf1a1df3b7faa13f1a81dc113f29304e3f8c5",
+      "physics-07-2.xml": "6ceeadffe05b0a9a9924fbb2757fbfe443902aaeb107b1efc6d2d9379a40ab1f"
+     },
+     "labels": "the card drawn on PDF page 38 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "a7b675e73a652ccb9ec6b0f9eec48dcc4625e5a33456f565a33e6536f58328a3",
+     "steps": 211,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": [
+       0,
+       1
+      ]
+     },
+     "cards": {
+      "physics-08-1.xml": "3d2a14c643e6eeff3a15524a8b3773f2e3b2dcba26edef4b825981e1a1e2ee88",
+      "physics-08-2.xml": "3484f58f9ae00b1ad055bc5ff982142a497871b9dc84896a3019707151a455b5"
+     },
+     "labels": "the card drawn on PDF page 44 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "18db7fc50e36e1cc8b6b77beaa3ef2baaedb2dac66e77a8d767afc0b71011dc3",
+     "steps": 82,
+     "sides": 1,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 0,
+      "flags_on": [
+       0
+      ]
+     },
+     "cards": {
+      "physics-09-1.xml": "858b263fb8fb7137f59bc92a5e771111fc4411c1d9bf593e8a88c425af119b88"
+     },
+     "labels": "the card drawn on PDF page 49 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "85a9d35448d96bbec45ac88cae4a1a670b27fa7aaf5a1374af6eb2d45c37e1d7",
+     "steps": 223,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 5,
+      "flags_on": [
+       1,
+       3
+      ]
+     },
+     "cards": {
+      "physics-10-1.xml": "7815c93cffc07c8841f0cc499dc58433e0ecdf43ac9db294e9127e55de72ef93",
+      "physics-10-2.xml": "cf0837138f7c910c28019f8cbb3b7000479b96a0960317519eade11a2bb9b1e9"
+     },
+     "labels": "the card drawn on PDF page 55 (User Instructions)"
+    },
+    "11": {
+     "listing_sha256": "a0ccc8e5dcd81eed1d1c40ece6578afd5196fd5996449763332e22d06cdf270a",
+     "steps": 204,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "SCI",
+      "digits": 4,
+      "flags_on": [
+       0,
+       1
+      ]
+     },
+     "cards": {
+      "physics-11-1.xml": "3e3c0fb3307c37ac3bb9fb81c1f5520db3bd55865d7406f69b23349c4f632c6e",
+      "physics-11-2.xml": "0578c0f9eacecffabffe7d2b2b9b11e6397ad438fe77536fbbc195a6d1fd95da"
+     },
+     "labels": "the card drawn on PDF page 60 (User Instructions)"
+    },
+    "12": {
+     "listing_sha256": "74f92dca390214fea67dc458aa27735ea64c9a081ea4649bb4533106c90b1767",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "SCI",
+      "digits": 9,
+      "flags_on": [
+       0
+      ]
+     },
+     "cards": {
+      "physics-12-1.xml": "af0ba244d55d10f3fdedcd10b7bed71c4d410b0d2a759d0c5562e9f95e165928",
+      "physics-12-2.xml": "30c7af994874e5fcf6927ed9a166e5e85d288d2515a3cea44adbbd9175b95b7b"
+     },
+     "labels": "the card drawn on PDF page 65 (User Instructions)"
+    },
+    "13": {
+     "listing_sha256": "c7e202071fa7b3a00e4f15b25198f16b18fe7caf97b8c1c36373f180d3f2347b",
+     "steps": 203,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "SCI",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "physics-13-1.xml": "2d848a7f9c186f027f57cd31040a8a11881472be00a6fffb721e59a5d3181906",
+      "physics-13-2.xml": "9be067d53a964f88c9d57c9bd86d7bda01f9598bd3387ef85296c80dc066e1c3"
+     },
+     "labels": "the card drawn on PDF page 70 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

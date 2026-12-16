@@ -1,0 +1,234 @@
+{
+ "books": {
+  "optics": {
+   "pac": "ul-optics",
+   "title": "Users' Library Solutions: Optics",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-optics.pdf",
+   "manual_sha256": "e47371beae013348fe803e460c1625e0dd9b39e079384fdd75d6a5399205dc50",
+   "programs": {
+    "01a": {
+     "listing_sha256": "da39d009cf363daa66489398502251d6a6207176509e1cd7bbc22fde6f17df34",
+     "steps": 149,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 0,
+      "flags_on": []
+     },
+     "cards": {
+      "optics-01a-1.xml": "7b886a49cc0725834a586461e04e91f815f4fd453e18e70a47733437782a94bd",
+      "optics-01a-2.xml": "cb2eb64ca7fb71ebb2a97b296682218dcd4750e2573d7bc33017f9c2c3893fb2"
+     },
+     "labels": "the card drawn on PDF page 7 (User Instructions)"
+    },
+    "01b": {
+     "listing_sha256": "215116d9cab0fcd9733886391b56afef9b46cbf1f0d542420249a17ab87cf4b1",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 3,
+      "flags_on": []
+     },
+     "cards": {
+      "optics-01b-1.xml": "6f1896b51c0a4d7c145ab1d9f92fa3e92bea121ac86b8e39460cd82b4903c78e",
+      "optics-01b-2.xml": "3f1a5a0c34cc486ec931111302a9585b68e98fbe46a8e7406bfff83c5fe67a69"
+     },
+     "labels": "the card drawn on PDF page 10 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "1aab5385cd5f14adf31227f2692930175530c6f9451384dbeaf4f5e697125b8b",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "optics-02-1.xml": "2514ad5d8159901da7579dd8846dfac41cb913be9f5293b667bd797132db99a6",
+      "optics-02-2.xml": "a3ee74e222f7919c25c881b02c668cb1eb6c82d280e5b26be9335f235542158f"
+     },
+     "labels": "the card drawn on PDF page 16 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "4f2ee39c51a65718475bf2d58d3ec93897a9ab17c19e38475918f6b667e322e0",
+     "steps": 222,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 3,
+      "flags_on": []
+     },
+     "cards": {
+      "optics-03-1.xml": "22c2b27da5e71936f5955620995c093aca3a16ba99c8e2164af2e179f6597f44",
+      "optics-03-2.xml": "251a27c3636a672198c134ca4218e05239a68a1ddad7b2d25b1a670d2086f54d"
+     },
+     "labels": "the card drawn on PDF page 21 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "6eaf792656de13c94cdf9371057fa311a1ff67d2f27384d847c4965f5b4f147f",
+     "steps": 217,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 5,
+      "flags_on": []
+     },
+     "cards": {
+      "optics-04-1.xml": "7d42994098c34045142c7b8fe0cc34305ea820565bcc714caaa40a0bd259e989",
+      "optics-04-2.xml": "605c56b664715bc8d793988b040c3a60fd2b779d5bd34062e6c63e0b1419bf41"
+     },
+     "labels": "the card drawn on PDF page 26 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "29399e7dc85498bc979cab05e4b97ce802c246e32e1feb88c36fe61ac4d21944",
+     "steps": 194,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 6,
+      "flags_on": []
+     },
+     "cards": {
+      "optics-05-1.xml": "e3ffe6e7d46f3bc801652d71cdfb05f1e6ea20c47a917cfe0db05429c4216a7d",
+      "optics-05-2.xml": "7166135ed4ffd7640b25271d1300cabd1232bf584ea322e042d8e6deef5b58f1"
+     },
+     "labels": "the card drawn on PDF page 31 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "64b1babbece0605013332d8e33cf838c19edd906abf541bf46676a39f4be947a",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 8,
+      "flags_on": []
+     },
+     "cards": {
+      "optics-06-1.xml": "05beb24a766d957b368f405fe5ee68fc2e7f29b92efa446f465d42544889c002",
+      "optics-06-2.xml": "e1ecc819f96f6540f9a9884765b9c6b24f3ece8e56233c001d7b8d0327815676"
+     },
+     "labels": "the card drawn on PDF page 36 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "4b2c52e5a9fa78d814bdbe4cec57325d34d49c284b14a2e0e3ced9a7a3658f81",
+     "steps": 221,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 3,
+      "flags_on": []
+     },
+     "cards": {
+      "optics-07-1.xml": "c799a6d24987929ef03da1d5aa7e03306fd24ab82ed4e78450caf04921f22623",
+      "optics-07-2.xml": "f10682ca668a95d9d26d4891b1a9f03cffbbed62e5256613e5a4448aabc5d954"
+     },
+     "labels": "the card drawn on PDF page 41 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "4435dbd660a567d4919493285d9a2824c69248241895ebbb05c950799a95e921",
+     "steps": 217,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "SCI",
+      "digits": 7,
+      "flags_on": []
+     },
+     "cards": {
+      "optics-08-1.xml": "32dc0d019ec663bc204becd50bd135319f4a115186f6ca7b37e6c0995a914dc9",
+      "optics-08-2.xml": "569ad92a9135f06f195ebae428cee8d10434417617c16eacd18978a0347281ad"
+     },
+     "labels": "the card drawn on PDF page 46 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "5ea3c5e53837a2603f3bedede54b42f51a031110f4cbcb2c411b3213278478fb",
+     "steps": 207,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "optics-09-1.xml": "d242af90879de653a9492b0f318c4fcb9e190e1f41a61a2f983cbbbe7ee0056c",
+      "optics-09-2.xml": "a9cd67d525a3b947838efa7ef76aa5440483f6a62084fe96d384f374dfc95304"
+     },
+     "labels": "the card drawn on PDF page 51 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "e4ef73295b83efbdf5033cd2eaa300a0f19c375392c24c02a2aead14ff9e0891",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 5,
+      "flags_on": []
+     },
+     "cards": {
+      "optics-10-1.xml": "be149b44b11a94f997f7e0e5b38011b149025b7cacc351c819d716d64045e0b2",
+      "optics-10-2.xml": "bd3be5d6d2825c1ce7cb21a45abb9eb7c074f9fff9e3c8dde7713184af1c5db3"
+     },
+     "labels": "the card drawn on PDF page 56 (User Instructions)"
+    },
+    "11": {
+     "listing_sha256": "78457f7a14d441f7f036ef1d3f8456fe8a5ec0dc8a6f0befa3e9f82a1369b844",
+     "steps": 206,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "optics-11-1.xml": "9fc34ddb65a2b5e688f6749f402d0894d31c4c77d1d37866eebc0db37c024a50",
+      "optics-11-2.xml": "6a0dfb6f791fd3dd2b3fca86da0b07ca178b0c603bb704e598372191405df1a0"
+     },
+     "labels": "the card drawn on PDF page 63 (User Instructions)"
+    },
+    "12": {
+     "listing_sha256": "3f3ab935dca91bbc4d341747f2c6a414d55da56a879e6789fbef6bbbcf467ad2",
+     "steps": 128,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "optics-12-1.xml": "ffc3cd685e6f06d6e8631bdea2c226eb43de4c296880efcfde9c3bbb066ead88",
+      "optics-12-2.xml": "0db06e031c7c7f1035bf188d702719205bdd060b823e0e68911ba35c6a0e13e5"
+     },
+     "labels": "the card drawn on PDF page 68 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

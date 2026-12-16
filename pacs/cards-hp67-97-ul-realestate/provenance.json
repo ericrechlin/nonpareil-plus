@@ -1,0 +1,198 @@
+{
+ "books": {
+  "realestate": {
+   "pac": "ul-realestate",
+   "title": "Users' Library Solutions: Real Estate Investment",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-realestate.pdf",
+   "manual_sha256": "858b8708e6ff14b5c5cce5ff3f3d9974f666fc919fd0563336c3e7199f0116f4",
+   "programs": {
+    "01": {
+     "listing_sha256": "3fb8228ac7851e092c3d89a5dd3a062ef2a5792962176b5fc546811b0fb32878",
+     "steps": 201,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "realestate-01-1.xml": "dd654de3955e318e79cbfd6fec4bd318b6465d91c4275a9ca150778a235efe66",
+      "realestate-01-2.xml": "09f5e4f7aa977f6d34fae62625b9f4f0d04d8c966c566959f7182a40ce1fe443"
+     },
+     "labels": "the card drawn on PDF page 7 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "da6741921a024a4332955dc52182d5584272f5262386d229f01498bc1c0c2e5b",
+     "steps": 200,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "realestate-02-1.xml": "33a4188c9a8eb0502322764c9276a282846c4825a239721bda2ad60bf5ebd09f",
+      "realestate-02-2.xml": "25a983cda12c08275a3e1ae97bf1005b389fbbfe785ce437d734ff611b40a4ed"
+     },
+     "labels": "the card drawn on PDF page 12 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "45d41ab016afdd83bdbbb1676fa8df86679ccbb6aa2deedb36b4e9454412c32a",
+     "steps": 115,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "realestate-03-1.xml": "0e5431024b8d84bff2b6cd1b24b4ceaa9386888bb52be8e371b1f5527411fd65",
+      "realestate-03-2.xml": "43c64acb31034c80aeb587d9f9e35eab376232c002c2434fb1fa637e9a5cac7b"
+     },
+     "labels": "the card drawn on PDF page 17 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "56d1150678b548434851be390f9014b790fbb6b09a5184e7f5489735077cd235",
+     "steps": 162,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "realestate-04-1.xml": "a31bbb18ba4baf959741d67a954a77982f495437a0fd185b764868d3a65d0a19",
+      "realestate-04-2.xml": "9fd94b787da348ab037a20d141b456dae577b22704fcd0fb40ff232b0d9f4a53"
+     },
+     "labels": "the card drawn on PDF page 22 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "f377043dbd387246b2401a22decba646888d97f1ca2d0b5856bb24390499f2c0",
+     "steps": 88,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "realestate-05-1.xml": "bd796b9dafced8b52692983312cffae39b619984c8b855de259eb65120955e6c"
+     },
+     "labels": "the card drawn on PDF page 27 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "5dc0a7b390775c36ca67e64542e0e0f6f7e40c29702b06b9e575e15ed2176a78",
+     "steps": 95,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "realestate-06-1.xml": "7c49f4d56dcd46a06953b1267f6cc03ef6261a9997e4d8d2d5d51eb90a9af5e2"
+     },
+     "labels": "the card drawn on PDF page 31 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "dd66777e2eb39d3095ed314e6c7f671c4697bd82124143c172b043c0d3631555",
+     "steps": 153,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "realestate-07-1.xml": "abd182eb7b5aaad2b015236c9799404b63cfbd12d42fb0021661aa0954af4e6e",
+      "realestate-07-2.xml": "14523e06cc25b3b622f6eb3d70049b3c1f4a4af4b234135479efaffcfdd8a1c6"
+     },
+     "labels": "the card drawn on PDF page 35 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "312e91289aef48e06a225b5ce34bc009718fc4e61b8dbf7e7b3e80dbf892f07b",
+     "steps": 124,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "realestate-08-1.xml": "b983ae21fcca8fa71cd28645d81ae059fffa3ac7d0de1a60c1efe48aefbb400a",
+      "realestate-08-2.xml": "5a1b2d40ffcdc591c47685961658ee45d30d196c2a6a30fed1357803e2ca35a4"
+     },
+     "labels": "the card drawn on PDF page 40 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "b51fe440f077302425cc03ab33c91520a70db5afbc6ab2b9e779c7c26d557f5f",
+     "steps": 222,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "realestate-09-1.xml": "b4cd7b157e871cd132a838a64e80dd3448101664911879b36b7c403b29f463a5",
+      "realestate-09-2.xml": "006fd425b1e47820c40e1ecbd753c87da6a3842b32c899870496ca74484b574f"
+     },
+     "labels": "the card drawn on PDF page 49 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "652b31535b957ed3c1fef4be159174da438125009ccdb6e7ddfb4b3d662ba102",
+     "steps": 166,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "realestate-10-1.xml": "7d0676306cd669784a0b9eb7e536c2cb87b5556a1b75e53b6edf3ec1525bd9dd",
+      "realestate-10-2.xml": "b8b00cbd85568f71fc2b2ebc34ceded940a4414c1610cd7aa36ffb0a70d36df6"
+     },
+     "labels": "the card drawn on PDF page 56 (User Instructions)"
+    },
+    "11": {
+     "listing_sha256": "6af4f628cd38442b0f5af4379a768ea3f63485c584896e1c326ced2a5050993f",
+     "steps": 220,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "realestate-11-1.xml": "45b84ac3cdb29fc6c19d4758a3c8b4e6486e1da5e0d3f0307a4773a125b9dd1d",
+      "realestate-11-2.xml": "8e7c3fda710eed76183f880d75955e74cebf46303d48f7b77d093a1d372bf3f1"
+     },
+     "labels": "the card drawn on PDF page 67 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

@@ -1,0 +1,181 @@
+{
+ "books": {
+  "geometry": {
+   "pac": "ul-geometry",
+   "title": "Users' Library Solutions: Geometry",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-geometry.pdf",
+   "manual_sha256": "a7bd10699a2b59aaae09e83246f4c3084c7796f9b0102ea1150079005404131d",
+   "programs": {
+    "01": {
+     "listing_sha256": "78575fcd70e97b6eabdb3e5dbd9f1d69476bdd14b87afcc228c28f74912c5a62",
+     "steps": 116,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "geometry-01-1.xml": "bbf8e28d57b8b11d5340a1866910aec80384d126cc3c483ae498feb9351c751a",
+      "geometry-01-2.xml": "9b8710f26efcebf62266949f47f9d593a4180d9b35af8c255fe319d3b5b4c615"
+     },
+     "labels": "the card drawn on PDF page 9 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "356b2504dc764fe1493f5d1be98968117cb3725366a5163ebf5d009bddc6aa03",
+     "steps": 172,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 3,
+      "flags_on": []
+     },
+     "cards": {
+      "geometry-02-1.xml": "63e9c6ae7d7f0e380641f2ca5544b7153b044370bf0f3819918f9decc5182d4d",
+      "geometry-02-2.xml": "957715da7fdd62d4538ba3271fae4a622a15bfd2984a349ffc2df75637e443bf"
+     },
+     "labels": "the card drawn on PDF page 15 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "83c905ff56b99c9f53d62d53caf87405029359deebf56fc9673724273f7535a1",
+     "steps": 149,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "geometry-03-1.xml": "90f9bded8b31cc27857c6310eddd8696bd7301456a0c5b000790b3b22b81c772",
+      "geometry-03-2.xml": "d9c9a17488069b45b4b8fcd6c1263502f6f645122be23c96ec5a8bef614ffef5"
+     },
+     "labels": "the card drawn on PDF page 21 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "c734dcc4a11c127256a565d0681c47c20a7473cfcdff1c573cc266bd3dafef0d",
+     "steps": 159,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "geometry-04-1.xml": "c020ac69af733f6ab62dd94030a872ab578c5d0ed083031bffd30fe7440a5463",
+      "geometry-04-2.xml": "abc1daee76581c1e9902421218116e68aea92cf8336eda17d124f057444d2153"
+     },
+     "labels": "the card drawn on PDF page 27 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "60c7136a612bb0088bbbdd40bf2f2c150d63bd9d24a99a26db1b1c742d3e88e7",
+     "steps": 180,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "geometry-05-1.xml": "6c83bfaeea9c2d587194d4dbd6fb4feb80aaadb565a04c4df62caf526353f882",
+      "geometry-05-2.xml": "b61a78271d277f880e80fae124391b29d935bc68057f7d6144c37dc22453053c"
+     },
+     "labels": "the card drawn on PDF page 33 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "d935f389ffbd095bd457d2c9191b4298a47b7e1fda9fdd95ccf194299314d3e5",
+     "steps": 108,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "geometry-06-1.xml": "4a16ce32d22314c147135707a1fb42b85791fef7c7cf6ea42dcf4e3f05dfd611"
+     },
+     "labels": "the card drawn on PDF page 39 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "7e848c77e2976ef7fe2d73460a495629ad2f5ac06eddc79933c69a97c04c636f",
+     "steps": 163,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "geometry-07-1.xml": "d695adedaca63a6f3899c89ec77b2e069091aef0f9c1692cbeff0e715958b569",
+      "geometry-07-2.xml": "1fc3bab8ebae820317bd0f2129674dbc588b7e6dcd2fa5eb7044d3c66a759e44"
+     },
+     "labels": "the card drawn on PDF page 43 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "5a67b1b8186343ab79a2b5229dcd96566d5d29500fcd13da0afefb7c6f63ec01",
+     "steps": 77,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "geometry-08-1.xml": "e3e7d006785432b90d2f55819bebb45b906d63f2d53138fc763e60442132a05b"
+     },
+     "labels": "the card drawn on PDF page 48 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "6a5666d28109ca3703baedc4ab79ba16a25fee306512af0a9e32bbb7f439a085",
+     "steps": 114,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "geometry-09-1.xml": "4d585c8f424d60984a9f8cf788cd53e287fbf36806fae6c69b0b34b733eef17c",
+      "geometry-09-2.xml": "4f044924eccf366ace3809fbae7b31e9f917d4ee531ee2388888f9621a4353d5"
+     },
+     "labels": "the card drawn on PDF page 53 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "22be9ad37cdca01c461f6c39a42f335b3ba747ea32c941a83b5d7b35f7613974",
+     "steps": 124,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "geometry-10-1.xml": "3d9bb6d325f0ea7291a04a10fcb23f3f640219ba7fea9be27523008e879f092b",
+      "geometry-10-2.xml": "4de217e20f28f3e58af7ec2591c0d4fb2caa8ff1e0a77c00b564662a7748b1fc"
+     },
+     "labels": "the card drawn on PDF page 58 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

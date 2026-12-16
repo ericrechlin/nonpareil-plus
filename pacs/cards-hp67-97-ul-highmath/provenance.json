@@ -1,0 +1,250 @@
+{
+ "books": {
+  "highmath": {
+   "pac": "ul-highmath",
+   "title": "Users' Library Solutions: High-Level Math",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-highmath.pdf",
+   "manual_sha256": "eece0670a67f62778b3bffdf92b73b392ac3b6129d02e73448722e2d9fd49d9a",
+   "programs": {
+    "01": {
+     "listing_sha256": "9f559e1c4ac8f973b1e9a7736df0e5e87e19d1e14b27bc5a650d4db15d76028d",
+     "steps": 217,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "highmath-01-1.xml": "db5f87ce0893d5a7dcb6dd6485b4604adde0aa440a095d009e48372845ad2d61",
+      "highmath-01-2.xml": "30cfaad0ab4574d6cd4eebdd82eb6f69ac393f2b15041fe947ba07991b66b153"
+     },
+     "labels": "the card drawn on PDF page 7 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "d2f9fc357414259599bad3d9b518e8b24a6d3a01f1d2e02838cfe1eec6a776ed",
+     "steps": 221,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "highmath-02-1.xml": "3d3b91b64015c98693f98fdc4d97d74dacdd8618dfe6b979825ccd41f0631924",
+      "highmath-02-2.xml": "a108d53ca888fcf79fcf980cd1f8a89391cfcde29bd4b61282255754ce8d38d9"
+     },
+     "labels": "the card drawn on PDF page 12 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "dbf769d428d9527199a5f079cd00ca2b02ed604c5a40fe58a8e31d8d203da6ef",
+     "steps": 191,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "highmath-03-1.xml": "da8331eb4680c8c94c232c8c49b0f21187e5f1b89131b0a62b3ac4e9a39d2755",
+      "highmath-03-2.xml": "ff4ba8e686b1235ab414a41e07316f5d69158c2714803cbc91d83288fa105157"
+     },
+     "labels": "the card drawn on PDF page 17 (User Instructions)"
+    },
+    "04a": {
+     "listing_sha256": "d5d1cfb728c0fd8db22d496c6a9416ab2faab9512de2e77b0ba584deeed4cd0b",
+     "steps": 187,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "highmath-04a-1.xml": "60f95209de5d994bdc9bafa1dc83712dbbdd3a4339d59696c58a0c665caeff5f",
+      "highmath-04a-2.xml": "06431673e5004efd3208b814ac0ba439bbe1a7669976e960818e9c1fd70c1a81"
+     },
+     "labels": "the card drawn on PDF page 22 (User Instructions)"
+    },
+    "04b": {
+     "listing_sha256": "787ed90f4490a0ccb9a77bef6cb0ec2efacfe336956d90e4314d41508b104b52",
+     "steps": 47,
+     "sides": 1,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "highmath-04b-1.xml": "803087cc97896a4d26bae6f0f7b5b9ca9ddcfa785bfc6ac3464f991a175c165b"
+     },
+     "labels": "the card drawn on PDF page 22 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "72caa78229f407dc6e985b669c1d8e38a69235601527445e0f472cd195c894a9",
+     "steps": 216,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "highmath-05-1.xml": "e3edf1ca9fe87c6d392628b720d571fb8852c4feba8eaf88bff52834270f4a59",
+      "highmath-05-2.xml": "4e393f1571a03e86bac1d4af0e537543678ee3cf2bcdc722ac11b555e541e195"
+     },
+     "labels": "the card drawn on PDF page 28 (User Instructions)"
+    },
+    "06a": {
+     "listing_sha256": "480881f86e84e3d561968d7bfff156bf0e6b7da42d690e7b139d4befaecddc00",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "highmath-06a-1.xml": "3e8812d1bb8d90e809ef3b71594a1065fe58fc89eb5c4584f25a5fa5cab9a70c",
+      "highmath-06a-2.xml": "91badc656a435278ca22f305b5405bc1836d2bdf42ae5cb9d5ca5a4846c9a197"
+     },
+     "labels": "the card drawn on PDF page 34 (User Instructions)"
+    },
+    "06b": {
+     "listing_sha256": "c8efe1d6f90455bd09e494bf7411c482002956ff6478fc98f8fb1c1f5a7a0677",
+     "steps": 166,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "highmath-06b-1.xml": "7dc6c37d94243bdda5f82068445cc2f9bf39d0bb08a537f02a1fedabbba708b6",
+      "highmath-06b-2.xml": "36957ab997a654ebf5c781c76c872691d4fc07caae1f4c0fe6934a6c8dcbaf42"
+     },
+     "labels": "the card drawn on PDF page 34 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "0c5ff7be29425fd9a1a51df7639e82851dd7be22e1afbccea2b9771708bfaad0",
+     "steps": 208,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "highmath-07-1.xml": "9ad0ddd5e550350ee2ef08a2383403faee0c8d9f4535088d605f038c12888065",
+      "highmath-07-2.xml": "2e18a3fe5bd8059b12feea194dc79d8adbfa8e9de78665f3b7ae613dcdc05c49"
+     },
+     "labels": "the card drawn on PDF page 45 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "68d28dcf2f302f851804bbb483f7f7132348131ee90c2afd3d187d4aef954a02",
+     "steps": 220,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "highmath-08-1.xml": "5a3bc8fc858dd8409b9a2e840459713674a46dad5d30dd66c57a2b1090e30142",
+      "highmath-08-2.xml": "cc4dca0ff7808d1a8681eb2de2b925e359aebeac1fb903c3386975a3468647d4"
+     },
+     "labels": "the card drawn on PDF page 51 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "b0022508282194d375e399e80014ed08cd8151556a4369289570a93980b0b1ce",
+     "steps": 223,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": [
+       1
+      ]
+     },
+     "cards": {
+      "highmath-09-1.xml": "92f62e205b587ae4657782f9f3356c3224f68fab638aa60100f06b490bc779aa",
+      "highmath-09-2.xml": "ab9f2e7d67148b47739c63f017ea9c9373427633db6ec90d85c3adababad65c1"
+     },
+     "labels": "the card drawn on PDF page 56 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "07868e20ea0ae187bb73b4f8342e943e77ba053dceebac7a3c2e73af6e278b38",
+     "steps": 79,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "highmath-10-1.xml": "97a24022fd165efc2faf89d4c37729fb0ace9407bf5c2f2484d641f2c46053de"
+     },
+     "labels": "the card drawn on PDF page 61 (User Instructions)"
+    },
+    "11": {
+     "listing_sha256": "81ee2e1970fc79a6b82d796ca07b069a89fe4408391638b51d965a4b033d6b00",
+     "steps": 105,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "highmath-11-1.xml": "856829f31aadc3d5cc49e685cf426bbe33d2b353d69edf9592cee93ede8fc4a4"
+     },
+     "labels": "the card drawn on PDF page 65 (User Instructions)"
+    },
+    "12": {
+     "listing_sha256": "0af7483e4652506794a629aacd729890157e80a10ee3a142dc28c5232e74b553",
+     "steps": 155,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "RAD",
+      "format": "SCI",
+      "digits": 9,
+      "flags_on": []
+     },
+     "cards": {
+      "highmath-12-1.xml": "badcf49e529e9ded8dc52be7cf78eff52259f1bbd90533344ca24c3402a1a7dc",
+      "highmath-12-2.xml": "9e3453a1c24e859481428913012e19ab3993042a9ecade92878d9267a24c6ce7"
+     },
+     "labels": "the card drawn on PDF page 69 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

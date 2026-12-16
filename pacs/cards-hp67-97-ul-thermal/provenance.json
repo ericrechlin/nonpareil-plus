@@ -1,0 +1,237 @@
+{
+ "books": {
+  "thermal": {
+   "pac": "ul-thermal",
+   "title": "Users' Library Solutions: Thermal and Transport Sciences",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-thermal.pdf",
+   "manual_sha256": "3c61cefa806faa27206bd94af94546cb1de082a78519886840b4cfc47b90c7db",
+   "programs": {
+    "01": {
+     "listing_sha256": "f56ce3b2244559b4702ea31124e483a80c4f4ca042b8222e032059b520c052b8",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 1,
+      "flags_on": []
+     },
+     "cards": {
+      "thermal-01-1.xml": "cf002b8aca1d24370962b01cfdbdd9c2dc2cb48e83781bbcab174fc6c9afe871",
+      "thermal-01-2.xml": "07d03aa45e9b42057a4c1ddae8dffa5097b17ab44564afb5cfd4fbeaf5a5b776"
+     },
+     "labels": "the card drawn on PDF page 10 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "f8544fce1b360d3f9f4e0bacd6046e63909394f0f2b64ac5b65c8703b9a0262a",
+     "steps": 222,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "thermal-02-1.xml": "0ab52512f85b11876065c8c31d5d593a39c8b05aa83da053fdea399f825b1250",
+      "thermal-02-2.xml": "d56690c6ae105bb7401a46bd9c001a07f61ed33b2977e2fddaa45f7f1dd621e4"
+     },
+     "labels": "the card drawn on PDF page 17 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "ebede672114132f815ec7f5e5a89faa8e2205df578960aeb51b1c155f041e6ac",
+     "steps": 213,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "thermal-03-1.xml": "8eabf1ab36104120dff338d6e1dc421be9a7647c1ce03564a420724e9a5ce643",
+      "thermal-03-2.xml": "ece5b45de40ca47a8395c733841f359e1c035d6d2cc2280897abdd44f7d0aff3"
+     },
+     "labels": "the card drawn on PDF page 23 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "9cead9be88b2f1563547496a449a7255054fca6a0c47f97e206dcbc0708700b0",
+     "steps": 159,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 3,
+      "flags_on": []
+     },
+     "cards": {
+      "thermal-04-1.xml": "bdbdec9e6cd4c81146595baa0ad7f547d6b6035ca4f2e4743bff46a676b75ef0",
+      "thermal-04-2.xml": "a1613101bf0c4a179491cf12bbfef2d107e1822ff8a23bf6d0052150f13c500a"
+     },
+     "labels": "the card drawn on PDF page 29 (User Instructions)",
+     "card_code": "ME1-21A of HP's M.E. Pac I: the book prints that card (PDF page 29), so the card draws its white code squares, N = 40 x 5 + 23 = 223, read off the page"
+    },
+    "05": {
+     "listing_sha256": "f1ab36746f5e655fd21225e65a2ff438f39213fe1a781e4c18e779520e9338f9",
+     "steps": 219,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "thermal-05-1.xml": "8e1f49564126b527eb3b1e85dce9d80398ff234f41a069d2d034b58c5750ca55",
+      "thermal-05-2.xml": "d1c60561060c2197bb6aad8f91c2b3012343ae0657cee6e5d4ea2e5b4ca59dd7"
+     },
+     "labels": "the card drawn on PDF page 35 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "33969d49fd4f428329a792bb837a78e543f6bd2e4b8640ea7a948b173b9d6e6c",
+     "steps": 193,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "ENG",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "thermal-06-1.xml": "46fa89b9cf450d8272ff0b5c3e1d25fa6fbd364fe48781d4892039a3fefb6a34",
+      "thermal-06-2.xml": "e72299cc1e694392e463053fb056e9d9c45b67b6cc495685e47ca058b71f46e9"
+     },
+     "labels": "the card drawn on PDF page 42 (User Instructions)",
+     "card_code": "ME1-22A of HP's M.E. Pac I: the book prints that card (PDF page 42), so the card draws its white code squares, N = 40 x 5 + 24 = 224, read off the page"
+    },
+    "07a": {
+     "listing_sha256": "28add6b1775596148f56dcd0a9b69292ffb764d1a6f7892d163dcc41caa8a1b0",
+     "steps": 209,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "thermal-07a-1.xml": "43d946fbe33247de0447ea09f23eb3b9dabfebeed85fa2c7df2d9d0a45c30ba0",
+      "thermal-07a-2.xml": "001eb8c4664c27844aeddae2e264116e79f8930611b5708318f6955355f6a410"
+     },
+     "labels": "the two printed cards pasted into PDF page 50, HP's own Mechanical Engineering Pac cards ME1-23A1 and ME1-23A2 (the drawing on PDF page 51 is one empty card for 07a-07c)",
+     "card_code": "ME1-23A1 of HP's M.E. Pac I: the book prints that card (PDF page 50), so the card draws its white code squares, N = 40 x 5 + 25 = 225, read off the page"
+    },
+    "07b": {
+     "listing_sha256": "2d4aad20b2154d81d8f50330c74b8fb80442523f950cae8794d94019b62f244f",
+     "steps": 174,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "thermal-07b-1.xml": "43d946fbe33247de0447ea09f23eb3b9dabfebeed85fa2c7df2d9d0a45c30ba0",
+      "thermal-07b-2.xml": "0b6b77980bad166aa5d7ea06c03130314b91a221058f24047aeda571a0e5e45e"
+     },
+     "labels": "the second printed card pasted into PDF page 50, ME1-23A2 (no key labels: side 1's legend at the top, side 2's turned along the bottom edge)",
+     "card_code": "ME1-23A2 of HP's M.E. Pac I: the book prints that card (PDF page 50), so the card draws its white code squares, N = 40 x 5 + 26 = 226, read off the page"
+    },
+    "07c": {
+     "listing_sha256": "fffb1dc12a5a925f741d1eb588241c2468709ace75e58dbefd05faf97a2c6d44",
+     "steps": 173,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "thermal-07c-1.xml": "43d946fbe33247de0447ea09f23eb3b9dabfebeed85fa2c7df2d9d0a45c30ba0",
+      "thermal-07c-2.xml": "4e062ba3b48d12f5f120c4b9ea3242530b158d6a80c94f3de8664cb40524c06e"
+     },
+     "labels": "the second printed card pasted into PDF page 50, ME1-23A2, turned: side 2's legend reading upright",
+     "card_code": "ME1-23A2 of HP's M.E. Pac I: the book prints that card (PDF page 50), so the card draws its white code squares, N = 40 x 5 + 26 = 226, read off the page"
+    },
+    "08": {
+     "listing_sha256": "6e9956990a1d605ef35746be2d05ced66aff1d1d4a4fad004c88c89122c3a1c6",
+     "steps": 92,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "thermal-08-1.xml": "65c7418dad34fa7e4677fdedaa664a29dd33d8766a441f702dc1688faade652f"
+     },
+     "labels": "the card drawn on PDF page 58 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "235f54df85a75e0f5792cc0cf612902d4ce3e72e4b60d4a9f009d457bb33f591",
+     "steps": 193,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "SCI",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "thermal-09-1.xml": "18d83047c1d89751887b89de13c3cd704b0e795d70335b6364ca765dce3eda14",
+      "thermal-09-2.xml": "7d23a0de7ff59f80af46ce3687e32535d13255d71d049d1e2100d6e343457dac"
+     },
+     "labels": "the card drawn on PDF page 62 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "b25829f7125cebc0c62309a9be1e7e893f7c3871552f5a48777163b660a482d1",
+     "steps": 223,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "RAD",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "thermal-10-1.xml": "289d368a0b68dfe6b550efd7d10ee9033f67474a2c340959faf19f5ba35873dc",
+      "thermal-10-2.xml": "07194f96259013a0c5f996015918f927a269af6d0bd872c9a576e8597731efd6"
+     },
+     "labels": "the card drawn on PDF page 67 (User Instructions)"
+    },
+    "11": {
+     "listing_sha256": "c7ffa8dded96c776ff4d0b19d3ff8b00a16516d44b5cc06cafee37b57191fb81",
+     "steps": 59,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "thermal-11-1.xml": "4b451940be2820f286be01039754ec3c318a4cd776dd580eea3a3a4959d86ceb"
+     },
+     "labels": "the card drawn on PDF page 72 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

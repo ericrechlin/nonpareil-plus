@@ -1,0 +1,191 @@
+{
+ "books": {
+  "photo": {
+   "pac": "ul-photo",
+   "title": "Users' Library Solutions: Photo Dark Room",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-photo.pdf",
+   "manual_sha256": "fb985801112a9e073c1552159e56e171d95188ac5db17aec88c4cedd1d8b7f01",
+   "programs": {
+    "01": {
+     "listing_sha256": "3267d9aad2db474fb86304097da743e8ba74dc61d11fe42f2de992bcf3d61b35",
+     "steps": 69,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "photo-01-1.xml": "3fdc7d6cb57d369bb94f8e5f1857f368c53dcb709d86f49acf826abf8755f4ca"
+     },
+     "labels": "the card drawn on PDF page 8 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "ce7ccea55f99d817e5a51a163cbb9c1bd652d67696b76e064ae75ccd13bf6d9f",
+     "steps": 71,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "photo-02-1.xml": "9b0f5f3e8637d4ea88cfdd7d9beeb31178f0878d4b74e38b86e49f0e0c9d02de"
+     },
+     "labels": "the card drawn on PDF page 12 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "aab67353bfe8ad3b68a4bd4876e5045c01366f48f65b4d6972dc2edf84f32298",
+     "steps": 141,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "photo-03-1.xml": "c3e00e45e4bc2d14091863d16bd0d1e70196561880e9fcfe7090529ead3c0e5f",
+      "photo-03-2.xml": "4a82e8c76b546152301cd6fbb90a531e31de5b9912c16a92add9bdc334dcfa24"
+     },
+     "labels": "the card drawn on PDF page 16 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "14a4b591bbfbfb4ace6ce4b56899bd8fb2b4aa9242156d6bd03df8d30bef885b",
+     "steps": 68,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "photo-04-1.xml": "1e6fddaa29fd18149b79561d158f3b97f0e93320976ee73415e8d167bd72df02"
+     },
+     "labels": "the card drawn on PDF page 21 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "2451addcd037c3f771ff61b79f83d431696a2459b214cdc29bd87d80d74547c8",
+     "steps": 89,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "photo-05-1.xml": "173f48c4bbd051f10530f3e969f22a7b21e5dc3a8165add05558752a7a280d79"
+     },
+     "labels": "the card drawn on PDF page 25 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "0212dc4b9ece7c69e11b554e9799ddf2c28a4531b3e47bf158ddd51310fa4322",
+     "steps": 70,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "photo-06-1.xml": "e2f9887477bfc9f80d7870036bc91538ada3af9a0e8abb1e1e25994f038cedec"
+     },
+     "labels": "the card drawn on PDF page 29 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "040b712899a9c0a3c3fecf1814ceb9800dac6b83a4429ab361e4e3651275fdd6",
+     "steps": 77,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "photo-07-1.xml": "29f440fa365dcf98dbe44e9b841ece4aafd435d073c34760513828233bdf0823"
+     },
+     "labels": "the card drawn on PDF page 33 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "f526718b3b8c3be1db31a1ca2955536b17283681fae7bf8eb9a40abf3a0fa975",
+     "steps": 94,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "photo-08-1.xml": "949b88c5ec1a6a47cd868368cd61add11fabceccfef96195fcbcc2a2cec22f3a"
+     },
+     "labels": "the card drawn on PDF page 37 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "6278f39de70f522dde573b3261e4963780b55da6f02321fcefc41815b1c63d07",
+     "steps": 92,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "photo-09-1.xml": "05688650a846841c515a5602499f91d992ffe30ac8ee6e8274db0f53ad4eec18"
+     },
+     "labels": "the card drawn on PDF page 41 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "35e5fef8d898bbfa411e564c187d04242f07f21334b2fd16be9eda04e057b690",
+     "steps": 91,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "photo-10-1.xml": "5ec5c2f97010405ac2ab49d29784f21045a5fcaac914a458763a01217038aa3d"
+     },
+     "labels": "the card drawn on PDF page 45 (User Instructions)"
+    },
+    "11": {
+     "listing_sha256": "27d7c7d530b62be5c2da4cb1c0a9c656b66b895ceee4eeae0364ac9b8a410c21",
+     "steps": 191,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "photo-11-1.xml": "1567227ddd25350650d6b2f1076d0097938fb8012343bb3e9b90134822325154",
+      "photo-11-2.xml": "6f66a2751677c29a531ba05dd856cfa5481e4bc6acf84e527f7c35213d2b0694"
+     },
+     "labels": "the card drawn on PDF page 49 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

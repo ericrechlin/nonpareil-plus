@@ -1,0 +1,217 @@
+{
+ "books": {
+  "chemistry": {
+   "pac": "ul-chemistry",
+   "title": "Users' Library Solutions: Chemistry",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-chemistry.pdf",
+   "manual_sha256": "89e0df71290d74562604c65af123254e552447cb188df3539c4b625add11682c",
+   "programs": {
+    "01": {
+     "listing_sha256": "c4a7d9743b111915479202eeb95ced0b647c1beb1950ca78d2b6701778344e08",
+     "steps": 111,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "chemistry-01-1.xml": "b091f50b367e19d60b4be707fdf8ef8b27d1e774a043aea6b398e121d498c927"
+     },
+     "labels": "the card drawn on PDF page 7 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "4675c0dec0e0177858c7bc0528c8560c9eaeb73227121b2cfab535f3d468ec03",
+     "steps": 211,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "SCI",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "chemistry-02-1.xml": "e2edc0cea8d958338ae6d90578915acdf7e51e2201138229570f6cd4932ec7b7",
+      "chemistry-02-2.xml": "0d9725d5e707011ec09fe8c11bca7ea17c864b5be2ecfa148809ecc882dc2ffc"
+     },
+     "labels": "the card drawn on PDF page 12 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "5a017e9a9311100f0396549e2644d854fb03921928745246db4fae73618094bc",
+     "steps": 223,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 3,
+      "flags_on": [
+       0
+      ]
+     },
+     "cards": {
+      "chemistry-03-1.xml": "3673267fb93f7af83305af86c5feb0eb75dbf4d55ee5d73549a53ce0247230f3",
+      "chemistry-03-2.xml": "0db6aec3ee1391f88e172db42e1e992f1a095cccc32fdabcb88220be8bfa2b2e"
+     },
+     "labels": "the card drawn on PDF page 19 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "787341d389565bc69313c244469f5bf63ef8c70bc50bc63aae5011d7be066d68",
+     "steps": 213,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "chemistry-04-1.xml": "8eabf1ab36104120dff338d6e1dc421be9a7647c1ce03564a420724e9a5ce643",
+      "chemistry-04-2.xml": "ece5b45de40ca47a8395c733841f359e1c035d6d2cc2280897abdd44f7d0aff3"
+     },
+     "labels": "the card drawn on PDF page 25 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "513ef7444440638a8e0a04e703fb62b9dfae7604b23894bfdaa0f1be16308407",
+     "steps": 185,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "chemistry-05-1.xml": "78a245f8b3c03758de3dadcaf280cfcf84800bc476c8d051829f612713223da7",
+      "chemistry-05-2.xml": "dba282d7124f25dcc32e729c95c6a78a966af312fbbfa26d368fa00e77a379e5"
+     },
+     "labels": "the card drawn on PDF page 30 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "e3b98659da034c7d819c1ecfe93506d8bd4449d34b3f9ddab174ff951135dff8",
+     "steps": 112,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "chemistry-06-1.xml": "66e5c946de822da8f0389003c4f39771b9dae50c536d0ca09bdb935cfe1a61eb"
+     },
+     "labels": "the card drawn on PDF page 35 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "10d62be439444a7e3913fc9d51ae928c483784d20d6288935abc335ed4d9572a",
+     "steps": 138,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "chemistry-07-1.xml": "77b96ce27669eb628803f6e3596e84444180b6171275b69f23bc7ca1ff055cc7",
+      "chemistry-07-2.xml": "0b41bd3f72f50cc590c3d187fb95341567a553bd1102d13592399727b149596c"
+     },
+     "labels": "the card drawn on PDF page 40 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "104bde30d03a909c0c90475c63aceff5653c87054e4cf10637cbb479e4d7c348",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 3,
+      "flags_on": []
+     },
+     "cards": {
+      "chemistry-08-1.xml": "3cbddfda4f11aa9893e4afe1ca837265ec42b31bd32f23fd011e2a01b59a99e1",
+      "chemistry-08-2.xml": "8ea17ada7077ee9a7cec7a90b26a4cc74e7c10d45b9b72fb669ab82e440bdb8e"
+     },
+     "labels": "the card drawn on PDF page 45 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "08cf6010b683bf96807fbb4c6a1a36d58c32fbe3a101590562b686f7d0634ea9",
+     "steps": 168,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "chemistry-09-1.xml": "c14f03c7f7df10d7a7203e267541e6b73cf3bd72811f341c65765b6a2f932db2",
+      "chemistry-09-2.xml": "92b8196be86bc98509c9dbc4a915ab299046e56d551c27bd83584a478763cbfa"
+     },
+     "labels": "the card drawn on PDF page 50 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "a41bec43af950e4bd75430ea5f0dea4a3c62c319b09a4b2b2b8458c99fbcbc40",
+     "steps": 197,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 5,
+      "flags_on": []
+     },
+     "cards": {
+      "chemistry-10-1.xml": "8698d727ace86e3bdb8590f60d9fb8b07eb2ae15a9c89e6b45813c6931ceb6b3",
+      "chemistry-10-2.xml": "900f23bc2739bf38d6b199054f7c09357353155cf6ef4b1519a9b1860e4ba25f"
+     },
+     "labels": "the card drawn on PDF page 55 (User Instructions)"
+    },
+    "11": {
+     "listing_sha256": "1beaf672362ffca55361d42f1bf5279a750242d8d7d421965fd8632ad8244618",
+     "steps": 168,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "chemistry-11-1.xml": "4af24d1a8d07a63b324773471f6d468c16fba356b19a7c3654707249dfb1df8a",
+      "chemistry-11-2.xml": "2f4df37075fb7663023755ce699efa4e644326e62157322f4e8dcd6f5f8dbb8a"
+     },
+     "labels": "the card drawn on PDF page 60 (User Instructions)"
+    },
+    "12": {
+     "listing_sha256": "cd54fafcf68cd9f903cb06db25b156e2ac292b00f7e72a19a13a01d0ef21d28b",
+     "steps": 160,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 5,
+      "flags_on": []
+     },
+     "cards": {
+      "chemistry-12-1.xml": "89dbedb565b7ffe2bdc9e474733c2b951ffbbf51a32b4f9bcb288f00fccc4dd7",
+      "chemistry-12-2.xml": "719bd4bf2736d9851cb9d4334bede7f70acb716d83e58567a4a58301b824b69f"
+     },
+     "labels": "the card drawn on PDF page 65 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

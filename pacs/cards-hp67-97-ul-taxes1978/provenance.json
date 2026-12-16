@@ -1,0 +1,215 @@
+{
+ "books": {
+  "taxes1978": {
+   "pac": "ul-taxes1978",
+   "title": "Users' Library Solutions: 1978 Taxes",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-taxes1978.pdf",
+   "manual_sha256": "10b32222bc0fc6889d3108c9b69743490e7c55de00e3f77299ae652552a7728e",
+   "programs": {
+    "01": {
+     "listing_sha256": "8560a2b308d0cf1b9976191f201a81d3a53c3dffea2c6a7a5d08446b448032e3",
+     "steps": 205,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "taxes1978-01-1.xml": "c448a3a33fd8947ce6dc1495cc406134adf478e5e17509cd263b37acc09a407b",
+      "taxes1978-01-2.xml": "6babe8b594fd17db76d50804258973a43ad5dfcc742c9c3bb801a7ac3f7a1756"
+     },
+     "labels": "the card drawn on PDF page 10 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "2671162b0330267fed75bb029fd008cdcb473e9e69668bc8c2aa0de8343ef770",
+     "steps": 186,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "taxes1978-02-1.xml": "712631202b8a4eefbc898dbf4fda15e67d485c1a90f12cd2f7ce77f1eff1068d",
+      "taxes1978-02-2.xml": "08050dad0177ffcb1856f7806e3ec08c8c25b58106c0b95b984f3d5ff1e4c5d1"
+     },
+     "labels": "the card drawn on PDF page 17 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "1a4022834b681e02d5dfe1c85ebf009050e514c3afe59cb444c0467787b3a3ce",
+     "steps": 215,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "taxes1978-03-1.xml": "5c8c74eb6afe5e8e29835e57857f0e3c41663940db75db151b019f3b0891d471",
+      "taxes1978-03-2.xml": "47fdd678ae8ea6c45669e3ffac1843f5e91dea97fb6f320b593855696a29de0e"
+     },
+     "labels": "the card drawn on PDF page 22 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "786c01c5e5d19e7cebda9d144e63ff0aa2bea1543963d19b9a5443dfe2b6da8d",
+     "steps": 218,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "taxes1978-04-1.xml": "cb992af3eb1169ad907db00a91a7927738b1349d8a378340c3080d9e5a95d031",
+      "taxes1978-04-2.xml": "cc1f70f8fcc406c8ba9fec8932623f3327adaa1787fa2544c6bb4e43bb642b19"
+     },
+     "labels": "the card drawn on PDF page 28 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "2a3f0acc6e784eaf938ddd89e16221d1412e074eb3d1cee1e6147b2e0fdfc9f8",
+     "steps": 223,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "taxes1978-05-1.xml": "5379c50352e3ee905352a20d6134453e840e28bf8ceab65778d75d3c23be5ba2",
+      "taxes1978-05-2.xml": "3b2c1f5a6e8179225be6c9d59cca240c5a4774c03253afd69230d4d0453b4617"
+     },
+     "labels": "the card drawn on PDF page 34 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "b511b470dff86b81a7cf01b4cb3ec34771a6c618619f3453c3c782f6a59a320c",
+     "steps": 140,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "taxes1978-06-1.xml": "dada7979d9b82494c7835c026aa280b8654d51dd18fc8ff6910845be0bcf8a1f",
+      "taxes1978-06-2.xml": "a5ab67e2b49a2dccad236d25d20ba512fc16e0d024d123a3d2fb22b8c3202630"
+     },
+     "labels": "the card drawn on PDF page 39 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "01cc41a976096f1da4e8f640e192d5863bb8bb103f3e5c166bb2a93b4276d7ff",
+     "steps": 92,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "taxes1978-07-1.xml": "a11020fad841c077e88530b3633d73a3f8c8dab4097ebe5ee8b269d76d91f6aa"
+     },
+     "labels": "the card drawn on PDF page 45 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "807d9cf52d1cad131e9a167a7127438e52687f614782352b25b711fde92bcdbf",
+     "steps": 219,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "taxes1978-08-1.xml": "b71a20bed12273389efefecdec604c32d33cb4b3b07b59c6f265d50f86b0db91",
+      "taxes1978-08-2.xml": "b9dfc24fa9a52b037fe5b1c8cbadb85f617777512fe192ca522b2e3a237228ba"
+     },
+     "labels": "the card drawn on PDF page 49 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "61045863ef326f63f90a60ef9b7456cf152d367b692b458dfb3a59879d675dd8",
+     "steps": 165,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "taxes1978-09-1.xml": "de8b25b14a0e62cc76e0be5e00bbb49c0ade555145f93013662b39790dacab67",
+      "taxes1978-09-2.xml": "9cdc570525b87756a0a6aecd1380908a8aecdcc58cbe10a0e6cd6574ca32f1a5"
+     },
+     "labels": "the card drawn on PDF page 54 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "34843513c5dde94e78d878a504cc76d8efa1092ac1649b8802286384c0284320",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "taxes1978-10-1.xml": "ba0273d971bc8a5ab7f33f237c424b4eaa955da3d7ae08b922d3b5ef03afd6b0",
+      "taxes1978-10-2.xml": "4fbb149203a0e47989af5fb23203ed44a825db0d6064854c27d6b74fb4014637"
+     },
+     "labels": "the card drawn on PDF page 59 (User Instructions)"
+    },
+    "11": {
+     "listing_sha256": "c1f2ff8e44e8b4260c4df31bb533c121f2822774d18459f2218f096bbbcc1f1e",
+     "steps": 159,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "taxes1978-11-1.xml": "aa169f8d5037bcd68380560518947a37103ff34aee97f1a441e830dd488228e9",
+      "taxes1978-11-2.xml": "d7bd2d6e54f25a99c47f2e56b7541221a6f2d09dfc9cc0a48b7e09d3afa18f19"
+     },
+     "labels": "the card drawn on PDF page 64 (User Instructions)"
+    },
+    "12": {
+     "listing_sha256": "425a9344544629c6e4d6fafa8ba9d23eec3a03a3e88019aef95541eff694e06c",
+     "steps": 110,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "taxes1978-12-1.xml": "5eb7d11eede9a9424c48c77ac6b0551661f6ea24b4922fb7c3c8759dd705cdf9"
+     },
+     "labels": "the card drawn on PDF page 70 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

@@ -1,0 +1,221 @@
+{
+ "books": {
+  "pmbonds": {
+   "pac": "ul-pmbonds",
+   "title": "Users' Library Solutions: Portfolio Management/Bonds and Notes",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-pmbonds.pdf",
+   "manual_sha256": "829fa2e8106fa76226dbef7103498725d425546e4d053453fa92a8b08f318f92",
+   "programs": {
+    "01": {
+     "listing_sha256": "26077f756caa2758ae05008d3be7b8bbd8a1e5f16f93ecdd64e731defcc1dabe",
+     "steps": 135,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": [
+       0,
+       1,
+       2,
+       3
+      ]
+     },
+     "cards": {
+      "pmbonds-01-1.xml": "4660b9f26b775cb179c2a02970584998b7691cf5813d4ccf6f119ed1d147f906",
+      "pmbonds-01-2.xml": "4d21c599786a837a8463238c3e147fc214ca114e82c00811f49f30cc3085bdff"
+     },
+     "labels": "the card drawn on PDF page 7 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "68c8af7f2c140813797e5a3c17699d6a7733d40518ff7e4fcb48253fc7d07065",
+     "steps": 131,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pmbonds-02-1.xml": "84c20be4afd53f93d8f2efebb90dfc838ee491b573d12e16c1506e676ee955b6",
+      "pmbonds-02-2.xml": "650e8e623d6bcb403a4cdbc369aea7c39cdf5d426e2c33be11355909580aad37"
+     },
+     "labels": "the card drawn on PDF page 13 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "8bb1392000d137b24af4eae76f3412daf0403284441a6655e6d0e75794ca70ec",
+     "steps": 66,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pmbonds-03-1.xml": "9b592dc955091e6abbcfc329d323ba13bb92ded5a6a91ae7e27109c49ca9a438"
+     },
+     "labels": "the card drawn on PDF page 19 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "5942017de3585fb5528e871e4e62aaa5dff9b6565862a444ab864f38a128a754",
+     "steps": 199,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": [
+       0,
+       1
+      ]
+     },
+     "cards": {
+      "pmbonds-04-1.xml": "bde3b903921f6b4df1f7e02b954af0e46c66f5e83c05483d3adc85602a988e80",
+      "pmbonds-04-2.xml": "86d4fab9330377358d391a94b6ad09cf0ef43c3b920f3aa8cf1d1a4e2a9d5a07"
+     },
+     "labels": "the card drawn on PDF page 27 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "41ea50f887c5fd43c20e9602e5466919c06cad482be2b0f8bd990e93b2858f49",
+     "steps": 101,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pmbonds-05-1.xml": "eddfd4a0144b727b2141aa8872d6242c1efd60712afbe4ef30bace00fa5e4643"
+     },
+     "labels": "the card drawn on PDF page 34 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "85fdc0ca883b650a999fc6359abe9c6fdf2eb2af6abdbca917fb894bf6a8650c",
+     "steps": 156,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pmbonds-06-1.xml": "f2b3637b08d99232b190f41d28aac30ceadbf13b6194727afee88aa73e5b24cb",
+      "pmbonds-06-2.xml": "7d782005a94f85f6d8275fda46fc9e66614c8e45bd8be61915d92433b152a2a2"
+     },
+     "labels": "the card drawn on PDF page 39 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "6af9313f09abf3d3d803e8b02c9d3c625d69f17fd31a9808a537f504795f0878",
+     "steps": 190,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pmbonds-07-1.xml": "6d7594dd31775d8f21dd593d3b0540a94b0a9d2e89fe82b9312c71c503950494",
+      "pmbonds-07-2.xml": "53cca6e4fb3dc6c4c1150ad059ceff4a0a944aaab7e431be7c24b73d31e7ee9a"
+     },
+     "labels": "the card drawn on PDF page 47 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "26c2223689c5edd8db3c86887b46b4eeeacb01787d5b647ff73367fa02ba8033",
+     "steps": 149,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pmbonds-08-1.xml": "a44f1db85b0f81a7ecd0a8156a88568d78f49056cc8cc1d351b1bfca1d191a9d",
+      "pmbonds-08-2.xml": "1ca225952608fcd51256712a721a261fc3f55e95717eafcacd70fa624b6b613f"
+     },
+     "labels": "the card drawn on PDF page 53 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "a3ca9516aa7554093767c8a11cc63e7f121d6457d7190ffb8f201da31666c720",
+     "steps": 217,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 3,
+      "flags_on": []
+     },
+     "cards": {
+      "pmbonds-09-1.xml": "3d687ea2a4dc31bca9fb1183afe19aadae1276d54e73239de052ce4aec4ae711",
+      "pmbonds-09-2.xml": "5003a5464e0ab08c9eaa72dfc04b11989a72b67b8e3c9936949639f9b5b9b8e5"
+     },
+     "labels": "the card drawn on PDF page 58 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "2b3fdf43e2b4ef37d5b1ff38df457857546cf7e02e66f9bfc2de2befb9ac2655",
+     "steps": 164,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pmbonds-10-1.xml": "6bf71998205291165d77ba1ca4b0742a53361586f090a57f03528cccf11c9f47",
+      "pmbonds-10-2.xml": "2b58fc36533490f2e709581b6f319d30d3d736d428b112bd4286e7c66c68e385"
+     },
+     "labels": "the card drawn on PDF page 64 (User Instructions)"
+    },
+    "11": {
+     "listing_sha256": "22371cb67dd11b0cd58d6d99fad3c1b67d75798b030ca5f5cb8fe14386f6cafd",
+     "steps": 83,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pmbonds-11-1.xml": "3879ca6138ab5add2a31d37ad821f724e57e60a0632ca9c770621f2e7409850d"
+     },
+     "labels": "the card drawn on PDF page 69 (User Instructions)"
+    },
+    "12": {
+     "listing_sha256": "2a254f49b0b7844b1ed0f5bf5ca505efc16a22c3e7f1069d5e94c136952b6697",
+     "steps": 95,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "pmbonds-12-1.xml": "0c471f56ff2a171c0a1a31459c9bfdd5190f08240166298b5e01b39bcb63b32c"
+     },
+     "labels": "the card drawn on PDF page 73 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

@@ -1,0 +1,215 @@
+{
+ "books": {
+  "games": {
+   "pac": "ul-games",
+   "title": "Users' Library Solutions: Games",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-games.pdf",
+   "manual_sha256": "312dfd0753023785b4714531c188c4940bcd0308f6d577460579e19a420bd800",
+   "programs": {
+    "01": {
+     "listing_sha256": "d11cb5d327a85ba00032f7bc5d4803ae227da465336f9a062447d65e083404aa",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 0,
+      "flags_on": [
+       1
+      ]
+     },
+     "cards": {
+      "games-01-1.xml": "f57aac01414925c4b98c49c7d04a1541cf88d11bccac413e123b8003215c0256",
+      "games-01-2.xml": "c6ba301645ccd4f9a485e999dc28ba94ea014cc7686486dd0d39cb7b1fb6bdab"
+     },
+     "labels": "the card drawn on PDF page 7 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "3217cc97b5816ff866700b4487914e19d4416cfa3e5f4c10c42d15c305a26dc4",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 1,
+      "flags_on": []
+     },
+     "cards": {
+      "games-02-1.xml": "88332d73d8eb80df653e61c13bea942d76fd952161d9291ad216f3bed1504e53",
+      "games-02-2.xml": "ed72846fac1d5af526331c884739cfc43b759e03b4214b5a73727cafcbb44841"
+     },
+     "labels": "the card drawn on PDF page 13 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "c2f472a075d2c82b0b7b2bb0d359b6e955fb45842cdb5301381b57ab9fd5f6c4",
+     "steps": 112,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "games-03-1.xml": "493647c1a3b4ff9ec19090a3ee73bd18e1c09a3226663a0c9ccad3b6d4601b84"
+     },
+     "labels": "the card drawn on PDF page 21 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "3aa1e79d287982b6d6146b4f3b4bad1f8f76d38fe1843dc9253e5722a1b1617f",
+     "steps": 184,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 0,
+      "flags_on": []
+     },
+     "cards": {
+      "games-04-1.xml": "ddf3d1de7861c53f97952d4385491c7cd933d6a2757e216656e9b143fbf5bcce",
+      "games-04-2.xml": "a0542f05f92fe4984eff9d6d4c06f38d3c5331ce99e605eeb01f1ecbadab43ad"
+     },
+     "labels": "the card drawn on PDF page 25 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "866f6a09a41c48fa06b118f6b2c6e2920408bd1f27cf4fdb4189faeea01e31a7",
+     "steps": 137,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 0,
+      "flags_on": []
+     },
+     "cards": {
+      "games-05-1.xml": "79d4fdff46f76c820a5e40268cbbc0f192d2893d039e07b0d3fb983f5e395447",
+      "games-05-2.xml": "01a755fd7d31b618d30b9dc558e3a161dc008e040d652294d568d08c6b4a245e"
+     },
+     "labels": "the card drawn on PDF page 30 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "c09856bfb18e513cec04887b021138c59cb4269729d00824b9f1910d6ccce1bc",
+     "steps": 90,
+     "sides": 1,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "games-06-1.xml": "fd572333f74ea7e9a709cb33cc3b0c981084c1626a42bbdf64b695b104d70e0a"
+     },
+     "labels": "the card drawn on PDF page 37 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "fa1624ac184594395ef1067996272d30a8e828f4600766cd301eec627c077c48",
+     "steps": 87,
+     "sides": 1,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "games-07-1.xml": "af931dab4a506f19a924e301975523575140bc9ffafc14cf5bb71ab52bf8ca12"
+     },
+     "labels": "the card drawn on PDF page 41 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "ce6b606ff496f5f5a58100367c1a2cf16975b7d8adc843a9f77fed515d1c89c7",
+     "steps": 138,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "games-08-1.xml": "b64f59cacbe577ff297f13303b2a767deb9d802f795acfc0e7ed83911a11c468",
+      "games-08-2.xml": "685c6370fdcb92cd5cae80450b861a774ebc53060672b97618a8a45e0c2f3942"
+     },
+     "labels": "the card drawn on PDF page 46 (User Instructions)"
+    },
+    "09a": {
+     "listing_sha256": "daa41f5d534561b3af07f2664d966fe5b728b14668a8db8a690aee17a04c2bdb",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 5,
+      "flags_on": []
+     },
+     "cards": {
+      "games-09a-1.xml": "8c1d67f561cf7d4e77fdfac9ec54202c29ba1404e38f1686ab32bae21334ffc7",
+      "games-09a-2.xml": "cc3b9a5ff25abd6e4805aa86ff3f64ebb0f90a7d4f6b68d9fb1208819387a801"
+     },
+     "labels": "the card drawn on PDF page 53 (User Instructions)"
+    },
+    "09b": {
+     "listing_sha256": "162a9214fe0ef45eadcfe9bd928ca80d6b2aedc3b160452c8b3e1ce1d223c147",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 5,
+      "flags_on": []
+     },
+     "cards": {
+      "games-09b-1.xml": "dc55124755cfb4248f23b6195c56ac4dcc072799801239906b4f9728a6759b27",
+      "games-09b-2.xml": "168b7252f228aef4faaec6cc7662f8d392421357297dddb2caa013b0d0ee1e48"
+     },
+     "labels": "the card drawn on PDF page 54 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "0709c3da5646a7a7c3614121a4bb02f789911486677d9ef9d5db9b88a78a9d17",
+     "steps": 136,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 0,
+      "flags_on": []
+     },
+     "cards": {
+      "games-10-1.xml": "ab7bd1573e8b15ab25dceea093f385572156964167f8cb5efbc6ff0d2c5f2fa2",
+      "games-10-2.xml": "ead308a28d543e8775d6e75ba1252579c532b727c5e9b96cd23df70cf3897eda"
+     },
+     "labels": "the card drawn on PDF page 61 (User Instructions)"
+    },
+    "11": {
+     "listing_sha256": "c6b2250d6c880d6b3ecea2c04dd5a398755893823da1b87ca5c92cbef0fd0f96",
+     "steps": 112,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "games-11-1.xml": "3142e2c674922d6c72d47dbb67f7e67a7b050d276b479e80be3b58d363e5fb1b"
+     },
+     "labels": "the card drawn on PDF page 66 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

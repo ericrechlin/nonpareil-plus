@@ -1,0 +1,198 @@
+{
+ "books": {
+  "beams": {
+   "pac": "ul-beams",
+   "title": "Users' Library Solutions: Beams and Columns",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-beams.pdf",
+   "manual_sha256": "a8883a6af4edebb1a4f3ac3e1ee39ae2e4fb166b38490e997f639ba98353fc5c",
+   "programs": {
+    "01": {
+     "listing_sha256": "7b4f10f418e638fd94b4ccceb5f1551b6cdab22de55ba4e13bb418e6c1ca8a4a",
+     "steps": 81,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "ENG",
+      "digits": 3,
+      "flags_on": []
+     },
+     "cards": {
+      "beams-01-1.xml": "7d0f2f0db1d49daeb043e87626930b0c44894595e8fa27bd653f1d002ef07f5a"
+     },
+     "labels": "the card drawn on PDF page 9 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "78a7ab47dc0347ec5c4d9b0458bc3598f5f13ac1fc9252b8a3be6644b2045068",
+     "steps": 72,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "beams-02-1.xml": "b4ed580afcbb8893950178051dc95daaa286ab1f9c522b220d3d0f67dfb60809"
+     },
+     "labels": "the card drawn on PDF page 14 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "1c637ad530337cab6189b00a90e3697889d3816a07c9f52cdaa6a819fe6fe840",
+     "steps": 223,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "ENG",
+      "digits": 3,
+      "flags_on": []
+     },
+     "cards": {
+      "beams-03-1.xml": "0dabbb8aff518358527061f9e75b6b07eee8d7e889b88d852c6fe0ebcd81de2e",
+      "beams-03-2.xml": "496bb0c08c124e12f3a7325f31b9e5e2e4b7c0e5472ebee91138bcc0b1abe5e6"
+     },
+     "labels": "the card drawn on PDF page 21 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "164214c227ef0fbe5d74d7509e503acf0b0703831e3eec6603ba0eb5c8d12e6b",
+     "steps": 134,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "beams-04-1.xml": "023b5f31035855cb4df8ce86471b9e2c23c4a5a921eddf29bb5a3e68797e618c",
+      "beams-04-2.xml": "9ac9c0f6c0fe3d38f164a66bd26b174cee19a3dcb9aa0b8932fb0be30d247cb1"
+     },
+     "labels": "the card drawn on PDF page 26 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "75035ddfd367df017f2abab1d64ab87268c4efece5a6fac4398a419208358ac5",
+     "steps": 185,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "beams-05-1.xml": "59776a636a9e650c1fe7a0aaf7e11012fd59e931438d70741c8e8feaab428347",
+      "beams-05-2.xml": "1b1b592c2aa3777bb113c40d39a348efeba6fed63de36d3740b65c89ab04fb28"
+     },
+     "labels": "the card drawn on PDF page 31 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "17fd73aaca9ae74178b0d7475cbca0e30eb76591a7645bd1876f3b2b588bd6f6",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "beams-06-1.xml": "b534054798d72bab4559b493f581bf89db920ae57c3d47e1c54b27a0adf6cdca",
+      "beams-06-2.xml": "c48f03fd767949221c4cf3d97c72da894cbedf39219f13084f75a870f1138d66"
+     },
+     "labels": "the card drawn on PDF page 36 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "ab45b914e47bbda9f13d0d94737fd8c6d0297c9c8229e56a9ef9532ee17243ed",
+     "steps": 137,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "ENG",
+      "digits": 3,
+      "flags_on": []
+     },
+     "cards": {
+      "beams-07-1.xml": "85e9e157b0c26ced311c054cd2a6e4e897bb81eaf7eab16bfb9be28189441a87",
+      "beams-07-2.xml": "62dcf2e6e50b15e04fec38d615c34f0956fe71300d670c94bb041349c739cbe5"
+     },
+     "labels": "the card drawn on PDF page 41 (User Instructions)"
+    },
+    "08a": {
+     "listing_sha256": "6c0ea3e230cbc2cdb8a657db2e0860d631b610f026e3c6ce2084f7a68d758868",
+     "steps": 213,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "beams-08a-1.xml": "2326cebbe177ae06f6229043a0ecd7f770b6aba49fc68bce3cbd37a1cab7fbd5",
+      "beams-08a-2.xml": "39424c0713b6054d8c381d0b4d35b3787934cdace7a19ed6b94b423e88fd4c49"
+     },
+     "labels": "the card drawn on PDF page 50 (User Instructions)"
+    },
+    "08b": {
+     "listing_sha256": "7ce7b4a433c0e6ae93fe34f804dba44c2530e44f81f5a8d39673f59184c0a5fd",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "beams-08b-1.xml": "049df05b5c77c62e2ff18953430d3343fe57131877ebfda3823940f73ea48eea",
+      "beams-08b-2.xml": "6f877c49787c81fac44f8f68a71bcc604d6f5b6e715f6e072facb85eb079501a"
+     },
+     "labels": "the card drawn on PDF page 51 (User Instructions)"
+    },
+    "09": {
+     "listing_sha256": "4c4c422b5c80e5545b428b0af0ca0f0986886fddb6d9a4ca9d8b76b6f1254d1f",
+     "steps": 146,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "beams-09-1.xml": "ad93c0a7d5a5a0feaefa9c940528a99e6a783d83dbcc165722270e4c431977c2",
+      "beams-09-2.xml": "16692cef59c23f1935f094a448ae3c0357baf4d14e64192f22922f4e11f92923"
+     },
+     "labels": "the card drawn on PDF page 58 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "0a3c9225dad3cab026176facfe3787437dced0268ea70dae8469e63b7abae4bd",
+     "steps": 222,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "beams-10-1.xml": "00c8e6528d1dbad330c578df6929e430b083482649a7f358a837dba78b1331cc",
+      "beams-10-2.xml": "4e0a414ffb40c225b53e377f5fabe0fe851f487d36d5bc817347fe49c9ac39be"
+     },
+     "labels": "the card drawn on PDF page 63 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}
