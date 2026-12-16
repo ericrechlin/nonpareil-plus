@@ -1,0 +1,395 @@
+{
+  "pac_id": "chemical",
+  "pac_name": "HP-65 Chemical Engineering Pac 1",
+  "catalog_name": "HP-65 Chemical Engr. Pac 1",
+  "short_name": "HP65 ChmE1",
+  "side_prefix": "ChmE1",
+  "manual_url": "https://literature.hpcalc.org/community/hp65-pac-chemical-en.pdf",
+  "manual_sha256": "acfcde1ff57b7a8ef86dd45ae6345b3dbc1434661b0f2bcc5ff20883e0533d67",
+  "manual_bytes": 49315275,
+  "pdf_page_offset": 2,
+  "column_lengths": [
+    35,
+    35,
+    30
+  ],
+  "listing_layout": "keys-first",
+  "program_count": 18,
+  "listing_side_count": 40,
+  "listing_note": "Listings printed pp96-135 (PDF = printed + 2; the 'Program Listings' divider is p95), one page per card side headed 'Chm E1-NNA[k]' (side IDs ChmE1-NNA[k]); every page prints KEYS | CODE (orange box rules; the shared --page OCR runs with --keys-first) in 35/35/30 rows. TOC (p1) lists programs 1-18 with instruction pages 8-88.",
+  "source_search": "No archived HP-65 Chemical Engineering Pac 1 program bytes known to this check (Teenix HP65.zip: AV, Math1, EE1, Standard, Demo; hp65-cards.zip: Standard/EE1). Primary manual listings are the only source.",
+  "catalog_only_sides": {
+    "ChmE1-06A5": {}
+  },
+  "programs": [
+    {
+      "number": 1,
+      "title": "Ideal Gas Equation of State",
+      "manual_instruction_page": 8,
+      "side_ids": [
+        "ChmE1-01A"
+      ],
+      "manual_listing_pages": [
+        96
+      ],
+      "side_titles": [
+        "Ideal Gas Equation of State"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 2,
+      "title": "Redlich-Kwong Equation of State",
+      "manual_instruction_page": 10,
+      "side_ids": [
+        "ChmE1-02A1",
+        "ChmE1-02A2",
+        "ChmE1-02A3"
+      ],
+      "manual_listing_pages": [
+        97,
+        98,
+        99
+      ],
+      "side_titles": [
+        "Redlich-Kwong, Pressure",
+        "Redlich-Kwong, Temperature",
+        "Redlich-Kwong, Volume"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 3,
+      "title": "Reversible Polytropic Process for an Ideal Gas",
+      "manual_instruction_page": 14,
+      "side_ids": [
+        "ChmE1-03A"
+      ],
+      "manual_listing_pages": [
+        100
+      ],
+      "side_titles": [
+        "Polytropic Process"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 4,
+      "title": "Isentropic Flow for Ideal Gases",
+      "manual_instruction_page": 16,
+      "side_ids": [
+        "ChmE1-04A1",
+        "ChmE1-04A2"
+      ],
+      "manual_listing_pages": [
+        101,
+        102
+      ],
+      "side_titles": [
+        "Isentropic Flow I",
+        "Isentropic Flow II"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 5,
+      "title": "One Dimensional Normal Shocks for Ideal Gases",
+      "manual_instruction_page": 20,
+      "side_ids": [
+        "ChmE1-05A"
+      ],
+      "manual_listing_pages": [
+        103
+      ],
+      "side_titles": [
+        "One Dimensional Normal Shocks"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 6,
+      "title": "Fluid Transport Numbers",
+      "manual_instruction_page": 24,
+      "side_ids": [
+        "ChmE1-06A1",
+        "ChmE1-06A2",
+        "ChmE1-06A3",
+        "ChmE1-06A4",
+        "ChmE1-06A5"
+      ],
+      "manual_listing_pages": [
+        104,
+        105,
+        106,
+        107,
+        108
+      ],
+      "side_titles": [
+        "Reynolds Number",
+        "Nusselt and Biot Numbers",
+        "Stanton and Lewis Numbers",
+        "Prandtl Number",
+        "Schmidt Number"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples",
+      "keys_partial": [
+        {
+          "side": "ChmE1-06A3",
+          "printed_page": 106,
+          "step": 37,
+          "code": "35 21",
+          "visible_keys": "g ≠ y",
+          "consistent_with": "g x≠y",
+          "crop": "pacs/verification-hp65-chemical/review/ChmE1-06A3-col2-rows1-4.png",
+          "crop_sha256": "52e19347d46fcda27b90f31643a7fc0837d9c9029e4c8bdcbed08cd85530452e"
+        }
+      ],
+      "unshipped_sides": {
+        "ChmE1-06A5": "no published example loads it (p30 examples: 06A1, 06A4, 06A2; p44 program 9 example: 06A3)"
+      }
+    },
+    {
+      "number": 7,
+      "title": "Fanning Friction Factor and Conduit Flow",
+      "manual_instruction_page": 32,
+      "side_ids": [
+        "ChmE1-07A1",
+        "ChmE1-07A2"
+      ],
+      "manual_listing_pages": [
+        109,
+        110
+      ],
+      "side_titles": [
+        "Fanning Friction Factor",
+        "Conduit Flow"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 8,
+      "title": "Conservation of Energy",
+      "manual_instruction_page": 38,
+      "side_ids": [
+        "ChmE1-08A1",
+        "ChmE1-08A2"
+      ],
+      "manual_listing_pages": [
+        111,
+        112
+      ],
+      "side_titles": [
+        "Conservation of Energy-English",
+        "Conservation of Energy-SI"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 9,
+      "title": "von Kármán Analogy for Heat and Mass Transfer",
+      "manual_instruction_page": 42,
+      "side_ids": [
+        "ChmE1-09A"
+      ],
+      "manual_listing_pages": [
+        113
+      ],
+      "side_titles": [
+        "von Kármán Analogy"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 10,
+      "title": "Heat Exchanger Analysis",
+      "manual_instruction_page": 46,
+      "side_ids": [
+        "ChmE1-10A1",
+        "ChmE1-10A2",
+        "ChmE1-10A3",
+        "ChmE1-10A4",
+        "ChmE1-10A5",
+        "ChmE1-10A6"
+      ],
+      "manual_listing_pages": [
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "side_titles": [
+        "Heat Exchanger Effectiveness",
+        "Heat Exchanger Heat Transfer",
+        "Counter-Flow Heat Exchanger",
+        "Parallel-Flow Heat Exchanger",
+        "Parallel-Counter-Flow, (Shell Mixed, Even Number)",
+        "Cross-Flow with Fluids Unmixed"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 11,
+      "title": "Heat Transfer Through Composite Cylinders and Walls",
+      "manual_instruction_page": 54,
+      "side_ids": [
+        "ChmE1-11A"
+      ],
+      "manual_listing_pages": [
+        120
+      ],
+      "side_titles": [
+        "Composite Cylinders and Walls"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 12,
+      "title": "Straight Fin Efficiency",
+      "manual_instruction_page": 58,
+      "side_ids": [
+        "ChmE1-12A"
+      ],
+      "manual_listing_pages": [
+        121
+      ],
+      "side_titles": [
+        "Straight Fin Efficiency"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 13,
+      "title": "Natural Convection",
+      "manual_instruction_page": 62,
+      "side_ids": [
+        "ChmE1-13A1",
+        "ChmE1-13A2",
+        "ChmE1-13A3"
+      ],
+      "manual_listing_pages": [
+        122,
+        123,
+        124
+      ],
+      "side_titles": [
+        "Grashof Number",
+        "Vertical Walls, Cylinders, Horizontal Cylinders",
+        "Horizontal Plates"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 14,
+      "title": "Black Body Thermal Radiation",
+      "manual_instruction_page": 68,
+      "side_ids": [
+        "ChmE1-14A1",
+        "ChmE1-14A2",
+        "ChmE1-14A3"
+      ],
+      "manual_listing_pages": [
+        125,
+        126,
+        127
+      ],
+      "side_titles": [
+        "Thermal Radiation Constants",
+        "Black Body Radiation",
+        "Black Body Radiation for Spectrum Intervals"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 15,
+      "title": "Temperature or Concentration Profile for a Semi-infinite Solid",
+      "manual_instruction_page": 74,
+      "side_ids": [
+        "ChmE1-15A"
+      ],
+      "manual_listing_pages": [
+        128
+      ],
+      "side_titles": [
+        "Semi-infinite Solid"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 16,
+      "title": "Hydrocarbon Combustion",
+      "manual_instruction_page": 78,
+      "side_ids": [
+        "ChmE1-16A1",
+        "ChmE1-16A2"
+      ],
+      "manual_listing_pages": [
+        129,
+        130
+      ],
+      "side_titles": [
+        "Hydrocarbon Combustion I",
+        "Hydrocarbon Combustion II"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 17,
+      "title": "Curve Fitting",
+      "manual_instruction_page": 82,
+      "side_ids": [
+        "ChmE1-17A1",
+        "ChmE1-17A2",
+        "ChmE1-17A3"
+      ],
+      "manual_listing_pages": [
+        131,
+        132,
+        133
+      ],
+      "side_titles": [
+        "Linear Regression; y = a + bx",
+        "Exponential Curve Fit; y = ae^bx",
+        "Power Curve Fit; y = ax^b"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 18,
+      "title": "Unit Conversions",
+      "manual_instruction_page": 88,
+      "side_ids": [
+        "ChmE1-18A1",
+        "ChmE1-18A2"
+      ],
+      "manual_listing_pages": [
+        134,
+        135
+      ],
+      "side_titles": [
+        "Energy Conversion",
+        "Pressure Conversion"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    }
+  ]
+}

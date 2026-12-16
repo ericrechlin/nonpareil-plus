@@ -1,0 +1,23 @@
+# Independent ROM cases from HP's Schmidt formula, printed p. 25.
+# Sc = dynamic viscosity / (density * mass diffusivity).
+# Inputs and results use internally consistent units. Procedure on printed p. 29.
+# 0.01 / (1 * 0.00002) = 500. A, B and C store the inputs. 0 D solves for Sc.
+card pacs/cards-hp65-chemical/ChmE1-06A5.prog
+keys 21 83 63
+keys 83 82 72 11 72 12 83 82 82 82 82 73 13 82 14
+expect 500.00000
+# Given density, diffusivity and Sc, solve for viscosity with 0 A.
+keys 82 11
+expect 0.01000
+# 0.018 / (0.9 * 0.01) = 2. Then recover density using 0 B.
+card pacs/cards-hp65-chemical/ChmE1-06A5.prog
+keys 83 82 72 53 11 83 54 12 83 82 72 13 82 14
+expect 2.00000
+keys 82 12
+expect 0.90000
+# 0.04 / (0.8 * 0.0025) = 20. Then recover mass diffusivity using 0 C.
+card pacs/cards-hp65-chemical/ChmE1-06A5.prog
+keys 83 82 62 11 83 53 12 83 82 82 73 63 13 82 14
+expect 20.00000
+keys 82 13
+expect 0.00250

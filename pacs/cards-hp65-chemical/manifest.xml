@@ -1,0 +1,524 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="chemical" name="HP-65 Chemical Engr. Pac 1" manual="../manuals-hp65/65-chemical.pdf" />
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-01A</id><name>CHM E1-01A</name>
+    <title>Ideal Gas Equation of State</title>
+    <file>ChmE1-01A.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 96, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 413.</provenance>
+    <steps>80</steps>
+    <label key="A">P</label>
+    <label key="B">V</label>
+    <label key="C">n</label>
+    <label key="D">R</label>
+    <label key="E">T</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-02A1</id><name>CHM E1-02A1</name>
+    <title>Redlich-Kwong Equation of State (Card 1)</title>
+    <file>ChmE1-02A1.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 97, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 414.</provenance>
+    <steps>62</steps>
+    <label key="A">Pc↑Tc↑R</label>
+    <label key="B">T</label>
+    <label key="C">v</label>
+    <label key="D">→P</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-02A2</id><name>CHM E1-02A2</name>
+    <title>Redlich-Kwong Equation of State (Card 2)</title>
+    <file>ChmE1-02A2.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 98, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 415.</provenance>
+    <steps>94</steps>
+    <label key="A">Pc↑Tc↑R</label>
+    <label key="B">v</label>
+    <label key="C">P</label>
+    <label key="D">→T</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-02A3</id><name>CHM E1-02A3</name>
+    <title>Redlich-Kwong Equation of State (Card 3)</title>
+    <file>ChmE1-02A3.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 99, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 416.</provenance>
+    <steps>100</steps>
+    <label key="A">Pc↑Tc↑R</label>
+    <label key="B">P↑T</label>
+    <label key="C">→v</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-03A</id><name>CHM E1-03A</name>
+    <title>Reversible Polytropic Process for an Ideal Gas</title>
+    <file>ChmE1-03A.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 100, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 417.</provenance>
+    <steps>91</steps>
+    <label key="A">n</label>
+    <label key="B">P2/P1</label>
+    <label key="C">V2/V1</label>
+    <label key="D">T2/T1</label>
+    <label key="E">ρ2/ρ1</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-04A1</id><name>CHM E1-04A1</name>
+    <title>Isentropic Flow for Ideal Gases (Card 1)</title>
+    <file>ChmE1-04A1.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 101, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 418.</provenance>
+    <steps>96</steps>
+    <label key="A">k</label>
+    <label key="B">M</label>
+    <label key="C">T/To</label>
+    <label key="D">P/Po</label>
+    <label key="E">ρ/ρo</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-04A2</id><name>CHM E1-04A2</name>
+    <title>Isentropic Flow for Ideal Gases (Card 2)</title>
+    <file>ChmE1-04A2.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 102, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 419.</provenance>
+    <steps>99</steps>
+    <label key="A">k</label>
+    <label key="B">A/A*sub</label>
+    <label key="C">A/A*sup</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-05A</id><name>CHM E1-05A</name>
+    <title>One Dimensional Normal Shocks for Ideal Gases</title>
+    <file>ChmE1-05A.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 103, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 420.</provenance>
+    <steps>100</steps>
+    <label key="A">k</label>
+    <label key="B">Mx</label>
+    <label key="C">My</label>
+    <label key="D">→Ty/Tx→ρy/ρx</label>
+    <label key="E">Py/Px→Poy/Pox</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-06A1</id><name>CHM E1-06A1</name>
+    <title>Fluid Transport Numbers (Card 1)</title>
+    <file>ChmE1-06A1.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 104, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 421.</provenance>
+    <steps>80</steps>
+    <label key="A">x</label>
+    <label key="B">v</label>
+    <label key="C">ρ</label>
+    <label key="D">μ</label>
+    <label key="E">Re</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-06A2</id><name>CHM E1-06A2</name>
+    <title>Fluid Transport Numbers (Card 2)</title>
+    <file>ChmE1-06A2.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 105, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 422.</provenance>
+    <steps>56</steps>
+    <label key="A">h (kc)</label>
+    <label key="B">x</label>
+    <label key="C">k(Dab)</label>
+    <label key="D">Nu (Bi)</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-06A3</id><name>CHM E1-06A3</name>
+    <title>Fluid Transport Numbers (Card 3)</title>
+    <file>ChmE1-06A3.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 106, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 423.</provenance>
+    <steps>80</steps>
+    <label key="A">h(k)</label>
+    <label key="B">ρ</label>
+    <label key="C">v(Dab)</label>
+    <label key="D">cp</label>
+    <label key="E">St (Le)</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-06A4</id><name>CHM E1-06A4</name>
+    <title>Fluid Transport Numbers (Card 4)</title>
+    <file>ChmE1-06A4.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 107, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 424.</provenance>
+    <steps>56</steps>
+    <label key="A">μ</label>
+    <label key="B">cp</label>
+    <label key="C">k</label>
+    <label key="D">Pr</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-06A5</id><name>CHM E1-06A5</name>
+    <title>Schmidt Number</title>
+    <file>ChmE1-06A5.prog</file>
+    <provenance>HP manual p. 108. HP gives no worked example. Checked Sc = viscosity / (density × diffusivity) and the inverse calculations on the HP-65 ROM. Physical card photo confirms the label and edge code 425.</provenance>
+    <steps>56</steps>
+    <label key="A">▼μ</label>
+    <label key="B">▼ρ</label>
+    <label key="C">▼Dab</label>
+    <label key="D">▼Sc</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-07A1</id><name>CHM E1-07A1</name>
+    <title>Fanning Friction Factor and Conduit Flow (Card 1)</title>
+    <file>ChmE1-07A1.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 109, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 426.</provenance>
+    <steps>100</steps>
+    <label key="A">Re</label>
+    <label key="B">Deq/ε</label>
+    <label key="C">→f</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-07A2</id><name>CHM E1-07A2</name>
+    <title>Fanning Friction Factor and Conduit Flow (Card 2)</title>
+    <file>ChmE1-07A2.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 110, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 427.</provenance>
+    <steps>97</steps>
+    <label key="A">KT</label>
+    <label key="B">ΔP/ρ</label>
+    <label key="C">L/Deq</label>
+    <label key="D">f</label>
+    <label key="E">v</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-08A1</id><name>CHM E1-08A1</name>
+    <title>Conservation of Energy (Card 1)</title>
+    <file>ChmE1-08A1.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 111, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 428.</provenance>
+    <steps>97</steps>
+    <label key="A">ρ (start)</label>
+    <label key="B">v</label>
+    <label key="C">z</label>
+    <label key="D">P</label>
+    <label key="E">E</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-08A2</id><name>CHM E1-08A2</name>
+    <title>Conservation of Energy (Card 2)</title>
+    <file>ChmE1-08A2.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 112, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 429.</provenance>
+    <steps>73</steps>
+    <label key="A">ρ (start)</label>
+    <label key="B">v</label>
+    <label key="C">z</label>
+    <label key="D">P</label>
+    <label key="E">E</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-09A</id><name>CHM E1-09A</name>
+    <title>von Kármán Analogy for Heat and Mass Transfer</title>
+    <file>ChmE1-09A.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 113, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 430.</provenance>
+    <steps>97</steps>
+    <label key="A">Pr (Sc)</label>
+    <label key="B">St (kc/v)</label>
+    <label key="C">f</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-10A1</id><name>CHM E1-10A1</name>
+    <title>Heat Exchanger Analysis (Card 1)</title>
+    <file>ChmE1-10A1.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 114, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 431.</provenance>
+    <steps>58</steps>
+    <label key="A">Tcin↑ ṁc↑cpc</label>
+    <label key="B">Thin↑ ṁh↑cph</label>
+    <label key="C">Tco→E</label>
+    <label key="D">Tho→E</label>
+    <label key="E">q→E</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-10A2</id><name>CHM E1-10A2</name>
+    <title>Heat Exchanger Analysis (Card 2)</title>
+    <file>ChmE1-10A2.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 115, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 432.</provenance>
+    <steps>58</steps>
+    <label key="A">Tcin↑Thin</label>
+    <label key="B">ṁc↑cpc↑ṁh↑cph</label>
+    <label key="C">E</label>
+    <label key="D">→q</label>
+    <label key="E">→Tco→Tho</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-10A3</id><name>CHM E1-10A3</name>
+    <title>Heat Exchanger Analysis (Card 3)</title>
+    <file>ChmE1-10A3.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 116, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 433.</provenance>
+    <steps>99</steps>
+    <label key="A">ṁc↑cpc↑ṁh↑cph</label>
+    <label key="B">AU→E</label>
+    <label key="C">E→AU</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-10A4</id><name>CHM E1-10A4</name>
+    <title>Heat Exchanger Analysis (Card 4)</title>
+    <file>ChmE1-10A4.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 117, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 434.</provenance>
+    <steps>69</steps>
+    <label key="A">ṁc↑cpc↑ṁh↑cph</label>
+    <label key="B">AU→E</label>
+    <label key="C">E→AU</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-10A5</id><name>CHM E1-10A5</name>
+    <title>Heat Exchanger Analysis (Card 5)</title>
+    <file>ChmE1-10A5.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 118, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 435.</provenance>
+    <steps>92</steps>
+    <label key="A">ṁc↑cpc↑ṁh↑cph</label>
+    <label key="B">AU→E</label>
+    <label key="C">E→AU</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-10A6</id><name>CHM E1-10A6</name>
+    <title>Heat Exchanger Analysis (Card 6)</title>
+    <file>ChmE1-10A6.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 119, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 436.</provenance>
+    <steps>100</steps>
+    <label key="A">Cc↑Ch</label>
+    <label key="B">AU→E</label>
+    <label key="C">E→AU</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-11A</id><name>CHM E1-11A</name>
+    <title>Heat Transfer Through Composite Cylinders and Walls</title>
+    <file>ChmE1-11A.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 120, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 437.</provenance>
+    <steps>83</steps>
+    <label key="A">D↑h</label>
+    <label key="B">D↑k</label>
+    <label key="C">→U</label>
+    <label key="D">h</label>
+    <label key="E">x↑k</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-12A</id><name>CHM E1-12A</name>
+    <title>Straight Fin Efficiency</title>
+    <file>ChmE1-12A.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 121, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 438.</provenance>
+    <steps>86</steps>
+    <label key="A">h↑k</label>
+    <label key="B">t↑L</label>
+    <label key="C">→ηf</label>
+    <label key="D">Nave</label>
+    <label key="E">ΔT→q</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-13A1</id><name>CHM E1-13A1</name>
+    <title>Natural Convection (Card 1)</title>
+    <file>ChmE1-13A1.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 122, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 439.</provenance>
+    <steps>77</steps>
+    <label key="A">▼Gr</label>
+    <label key="B">▼x</label>
+    <label key="C">▼ΔT</label>
+    <label key="D">▼gβρ²/μ²</label>
+    <label key="E">k</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-13A2</id><name>CHM E1-13A2</name>
+    <title>Natural Convection (Card 2)</title>
+    <file>ChmE1-13A2.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 123, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 440.</provenance>
+    <steps>81</steps>
+    <label key="A">Gr</label>
+    <label key="B">Pr</label>
+    <label key="C">→NuL</label>
+    <label key="D">→NuD</label>
+    <label key="E">→h</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-13A3</id><name>CHM E1-13A3</name>
+    <title>Natural Convection (Card 3)</title>
+    <file>ChmE1-13A3.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 124, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 441.</provenance>
+    <steps>96</steps>
+    <label key="A">Gr</label>
+    <label key="B">Pr</label>
+    <label key="C">→NuL(up)</label>
+    <label key="D">→NuL(dn)</label>
+    <label key="E">→h</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-14A1</id><name>CHM E1-14A1</name>
+    <title>Black Body Thermal Radiation (Card 1)</title>
+    <file>ChmE1-14A1.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 125, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 442.</provenance>
+    <steps>84</steps>
+    <label key="A">Eng</label>
+    <label key="B">SI</label>
+    <label key="C">exp σ</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-14A2</id><name>CHM E1-14A2</name>
+    <title>Black Body Thermal Radiation (Card 2)</title>
+    <file>ChmE1-14A2.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 126, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>48</steps>
+    <label key="A">T→λmax</label>
+    <label key="B">λmax→T</label>
+    <label key="C">→Eb(0-∞)</label>
+    <label key="D">→Ebλ</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-14A3</id><name>CHM E1-14A3</name>
+    <title>Black Body Thermal Radiation (Card 3)</title>
+    <file>ChmE1-14A3.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 127, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 444.</provenance>
+    <steps>100</steps>
+    <label key="A">λ1</label>
+    <label key="B">T</label>
+    <label key="C">→Eb(0-λ)</label>
+    <label key="D">λ2→Eb(λ1-λ2)</label>
+    <label key="E">→Eb(0-∞)</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-15A</id><name>CHM E1-15A</name>
+    <title>Temperature or Concentration Profile for a Semi-infinite Solid</title>
+    <file>ChmE1-15A.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 128, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 445.</provenance>
+    <steps>82</steps>
+    <label key="A">k↑ρ↑cp (D↑1↑1)</label>
+    <label key="B">Ts↑To (Cs↑Co)</label>
+    <label key="C">t</label>
+    <label key="D">x→T(C)</label>
+    <label key="E">a→erf(a)</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-16A1</id><name>CHM E1-16A1</name>
+    <title>Hydrocarbon Combustion (Card 1)</title>
+    <file>ChmE1-16A1.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 129, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 446.</provenance>
+    <steps>75</steps>
+    <label key="A">C</label>
+    <label key="B">H</label>
+    <label key="C">O</label>
+    <label key="D">S N</label>
+    <label key="E">%EX</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-16A2</id><name>CHM E1-16A2</name>
+    <title>Hydrocarbon Combustion (Card 2)</title>
+    <file>ChmE1-16A2.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 130, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 447.</provenance>
+    <steps>98</steps>
+    <label key="A">AF(ms) AF(ml)</label>
+    <label key="B">PRO(ml) %SO2</label>
+    <label key="C">%CO2 %H2O</label>
+    <label key="D">%O2 %N2</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-17A1</id><name>CHM E1-17A1</name>
+    <title>Curve Fitting (Card 1)</title>
+    <file>ChmE1-17A1.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 131, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 448.</provenance>
+    <steps>94</steps>
+    <label key="A">START</label>
+    <label key="B">xi</label>
+    <label key="C">yi</label>
+    <label key="D">→a→b→r²</label>
+    <label key="E">x→y</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-17A2</id><name>CHM E1-17A2</name>
+    <title>Curve Fitting (Card 2)</title>
+    <file>ChmE1-17A2.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 132, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 449.</provenance>
+    <steps>100</steps>
+    <label key="A">START</label>
+    <label key="B">xi</label>
+    <label key="C">yi</label>
+    <label key="D">→a→b→r²</label>
+    <label key="E">x→y</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-17A3</id><name>CHM E1-17A3</name>
+    <title>Curve Fitting (Card 3)</title>
+    <file>ChmE1-17A3.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 133, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 450.</provenance>
+    <steps>99</steps>
+    <label key="A">START</label>
+    <label key="B">xi</label>
+    <label key="C">yi</label>
+    <label key="D">→a→b→r²</label>
+    <label key="E">x→y</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-18A1</id><name>CHM E1-18A1</name>
+    <title>Unit Conversions (Card 1)</title>
+    <file>ChmE1-18A1.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 134, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 451.</provenance>
+    <steps>81</steps>
+    <label key="A">▼Joules</label>
+    <label key="B">▼cal</label>
+    <label key="C">▼watt-hr</label>
+    <label key="D">▼Btu</label>
+    <label key="E">▼ft-lb</label>
+  </card>
+  <card>
+    <pac>chemical</pac>
+    <id>ChmE1-18A2</id><name>CHM E1-18A2</name>
+    <title>Unit Conversions (Card 2)</title>
+    <file>ChmE1-18A2.prog</file>
+    <provenance>Transcribed from the HP-65 Chemical Engineering Pac 1 manual, page 135, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 452.</provenance>
+    <steps>82</steps>
+    <label key="A">▼N/m² (PASCAL)</label>
+    <label key="B">▼dyne/cm² (barye)</label>
+    <label key="C">▼atm</label>
+    <label key="D">▼psi</label>
+    <label key="E">▼psf</label>
+  </card>
+</library>
