@@ -1,0 +1,13 @@
+# Published EE2 printed page [40]; scan-checked keystrokes: SW 3 MHz/cm A, lobewidth 2 cm B -> tau 0.33 us;
+# linespacing .3 cm C -> T 1.11 us; R/S -> duty cycle 0.30; displayed .5 V D -> 1.67 V RMS (resolved lines).
+# It never runs LBL E (unresolved lines; program step 46, KEYS RCL 3 / CODE STO 4): that step is settled
+# by the manual's formula on the constructed case EE2-10A.checks.
+card pacs/cards-hp65-ee2/EE2-10A.prog
+keys 74 11 73 12
+expect 0.33
+keys 83 74 13
+expect 1.11
+keys 84
+expect 0.30
+keys 83 63 14
+expect 1.67

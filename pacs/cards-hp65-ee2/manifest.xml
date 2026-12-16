@@ -1,0 +1,528 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ee2" name="HP-65 E.E. Pac 2" manual="../manuals-hp65/65-ee2.pdf" />
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-01A</id><name>EE 2-01A</name>
+    <title>Mismatch Error Limits</title>
+    <file>EE2-01A.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 102, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>58</steps>
+    <label key="A">σ1</label>
+    <label key="B">σ2</label>
+    <label key="C">+ΔdB</label>
+    <label key="D">−ΔdB</label>
+    <label key="E">θ</label>
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-02A</id><name>EE 2-02A</name>
+    <title>Multiple Mismatch Error Limits</title>
+    <file>EE2-02A.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 103, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>91</steps>
+    <label key="A">σS↑σL</label>
+    <label key="B">σ1↑σ2</label>
+    <label key="C">L,dB</label>
+    <label key="D">+Δ,−Δ</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-03A</id><name>EE 2-03A</name>
+    <title>Smith Chart: Radially Scaled Parameters</title>
+    <file>EE2-03A.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 105, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>94</steps>
+    <label key="A">σ↔SWR</label>
+    <label key="B">σ↔ρ</label>
+    <label key="C">ρ↔R.L.</label>
+    <label key="D">ρ↔M.L.</label>
+    <label key="E">↑</label>
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-04A</id><name>EE 2-04A</name>
+    <title>Smith Chart: Impedance to Reflection Coefficient</title>
+    <file>EE2-04A.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 104, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A">Z0</label>
+    <label key="B">θ↑Z</label>
+    <label key="C">φ↑ρ</label>
+    <label key="D">X↑R</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-05A1</id><name>EE 2-05A1</name>
+    <title>Microstrip Calculations (Card 1)</title>
+    <file>EE2-05A1.prog</file>
+    <provenance>HP manual p. 106. Example 2 gives 1.06E-3 with cards 1, 2 and 3. To get HP’s printed 1.64E-3, try the uniform-current instructions and skip card 2.</provenance>
+    <steps>99</steps>
+    <label key="A">w(cm)</label>
+    <label key="B">h(cm)</label>
+    <label key="C">εr</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-05A2</id><name>EE 2-05A2</name>
+    <title>Microstrip Calculations (Card 2)</title>
+    <file>EE2-05A2.prog</file>
+    <provenance>HP manual p. 107. Card 2 selects nonuniform current. To reproduce the printed answer in example 2, skip this card and follow the uniform-current instructions.</provenance>
+    <steps>99</steps>
+    <label key="A">t(cm)</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-05A3</id><name>EE 2-05A3</name>
+    <title>Microstrip Calculations (Card 3)</title>
+    <file>EE2-05A3.prog</file>
+    <provenance>HP manual p. 108. Card 3 uses the flag set by the earlier cards. In example 2, try coming straight from card 1 for the uniform-current path and HP’s printed result.</provenance>
+    <steps>97</steps>
+    <label key="A">ρ(Ω-cm)</label>
+    <label key="B">f(Hz)</label>
+    <label key="C">→αC</label>
+    <label key="D">→R</label>
+    <label key="E">→Q</label>
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-06A1</id><name>EE 2-06A1</name>
+    <title>Transmission Line Calculations (Card 1)</title>
+    <file>EE2-06A1.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 109, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>85</steps>
+    <label key="A">f</label>
+    <label key="B">vr↑R0</label>
+    <label key="C">l</label>
+    <label key="D">R</label>
+    <label key="E">G</label>
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-06A2</id><name>EE 2-06A2</name>
+    <title>Transmission Line Calculations (Card 2)</title>
+    <file>EE2-06A2.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 110, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>92</steps>
+    <label key="A">f</label>
+    <label key="B">vr↑R0</label>
+    <label key="C">l</label>
+    <label key="D">αC</label>
+    <label key="E">αD</label>
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-06A3</id><name>EE 2-06A3</name>
+    <title>Transmission Line Calculations (Card 3)</title>
+    <file>EE2-06A3.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 111, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>87</steps>
+    <label key="A">ZL→Zin</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-07A</id><name>EE 2-07A</name>
+    <title>Cutoff Frequency in Coax</title>
+    <file>EE2-07A.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 112, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>86</steps>
+    <label key="A">f,→λ</label>
+    <label key="B">a</label>
+    <label key="C">b</label>
+    <label key="D">εr</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-08A</id><name>EE 2-08A</name>
+    <title>Rectangular Waveguide Calculations</title>
+    <file>EE2-08A.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 113, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A">a↑b↑εr</label>
+    <label key="B">m↑n↑fc</label>
+    <label key="C">f&gt;fc→λg f&lt;fc→α</label>
+    <label key="D">→vg</label>
+    <label key="E">→vp</label>
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-09A</id><name>EE 2-09A</name>
+    <title>Frequency Conversions</title>
+    <file>EE2-09A.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 114, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>97</steps>
+    <label key="A">f</label>
+    <label key="B">T</label>
+    <label key="C">ω</label>
+    <label key="D">λ</label>
+    <label key="E">v</label>
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-10A</id><name>EE 2-10A</name>
+    <title>Line and Pulse Spectrum Analysis</title>
+    <file>EE2-10A.prog</file>
+    <provenance>HP manual p. 115 misprints the code at step 46 as 33 04 (STO 4). RCL 3 retrieves the pulse width for the following multiplications.</provenance>
+    <steps>54</steps>
+    <label key="A">SW</label>
+    <label key="B">L→τ</label>
+    <label key="C">I→T</label>
+    <label key="D">Vd→VRMS</label>
+    <label key="E">BW⬆Vd→VRMS</label>
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-11A</id><name>EE 2-11A</name>
+    <title>Spurious Responses</title>
+    <file>EE2-11A.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 116, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>100</steps>
+    <label key="A">fmin↑fmax</label>
+    <label key="B">Mmax↑Nmax</label>
+    <label key="C">f1↑f2</label>
+    <label key="D">SPURS</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-12A</id><name>EE 2-12A</name>
+    <title>FM Sideband Levels</title>
+    <file>EE2-12A.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 117, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>81</steps>
+    <label key="A">m↑n→LVL</label>
+    <label key="B">m↑n→RLVL</label>
+    <label key="C">Δφ→m</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-13A</id><name>EE 2-13A</name>
+    <title>Modulation Index for Specified Carrier Suppression</title>
+    <file>EE2-13A.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 118, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>98</steps>
+    <label key="A">dB→m</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-14A</id><name>EE 2-14A</name>
+    <title>Constant-Excess Noise Measurement</title>
+    <file>EE2-14A.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 119, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>62</steps>
+    <label key="A">Tc</label>
+    <label key="B">Th</label>
+    <label key="C">Y→F</label>
+    <label key="D">F→T</label>
+    <label key="E">T→F</label>
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-15A</id><name>EE 2-15A</name>
+    <title>Noise Figure of Cascaded Networks</title>
+    <file>EE2-15A.prog</file>
+    <provenance>HP manual p. 120. HP’s example omits initialization. Key 1 STO 8 before pressing A. This lets B process the first stage and gives the two printed answers.</provenance>
+    <steps>61</steps>
+    <label key="A">START</label>
+    <label key="B">Fi⬆Gi→F</label>
+    <label key="C">F→T</label>
+    <label key="D" />
+    <label key="E">F→NF</label>
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-16A</id><name>EE 2-16A</name>
+    <title>Impedance Matching</title>
+    <file>EE2-16A.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 121, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>93</steps>
+    <label key="A">XL↑RL</label>
+    <label key="B">XS↑RS</label>
+    <label key="C">X1,X2</label>
+    <label key="D">X1,X2</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-17A</id><name>EE 2-17A</name>
+    <title>Unilateral Design: Figure of Merit, Maximum Unilateral Gain</title>
+    <file>EE2-17A.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 122, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>95</steps>
+    <label key="A">|sij|↑ij</label>
+    <label key="B">u</label>
+    <label key="C">Gu</label>
+    <label key="D">Gmin,Gmax</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-18A</id><name>EE 2-18A</name>
+    <title>Unilateral Design: Gain Circles</title>
+    <file>EE2-18A.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 123, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>87</steps>
+    <label key="A">→G0,G1,G2,Gmax</label>
+    <label key="B">G1→r01,ρ01</label>
+    <label key="C">G2→r02,ρ02</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-19A</id><name>EE 2-19A</name>
+    <title>Unilateral Design: Noise Figure Circles</title>
+    <file>EE2-19A.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 124, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>89</steps>
+    <label key="A">F0↑θ0↑Γ0</label>
+    <label key="B">FS↑θS↑ΓS</label>
+    <label key="C">Fi→r,ρ</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-20A1</id><name>EE 2-20A1</name>
+    <title>Bilateral Design: S-Parameter Input and Delta</title>
+    <file>EE2-20A1.prog</file>
+    <provenance>HP-65 Electrical Engineering Pac 2 manual, page 125. This input card is used by programs 20–23. Its output was checked independently. See the note on card 20A2 for program 20’s next step.</provenance>
+    <steps>99</steps>
+    <label key="A">θij↑sij↑ij</label>
+    <label key="B">→Δ</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-20A2</id><name>EE 2-20A2</name>
+    <title>Bilateral Design: Stability Factor, Maximum Gain</title>
+    <file>EE2-20A2.prog</file>
+    <provenance>HP manual p. 126. Before pressing A, put |Δ|^2 in X. Square the magnitude from card 1 and use it in place of the displayed angle. This gives HP’s printed K and maximum gain.</provenance>
+    <steps>89</steps>
+    <label key="A">→K</label>
+    <label key="B">→Gmax</label>
+    <label key="C">Gp→G</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-20A3</id><name>EE 2-20A3</name>
+    <title>Bilateral Design: Optimum Matching</title>
+    <file>EE2-20A3.prog</file>
+    <provenance>HP manual p. 127. Use the results from card 2 after putting |Δ|^2 in X there, as described in its note. With those results, card 3 gives the printed matching values.</provenance>
+    <steps>98</steps>
+    <label key="A">→Γms,θms</label>
+    <label key="B">→Γml,θml</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-21A</id><name>EE 2-21A</name>
+    <title>Bilateral Design: Gain Circles</title>
+    <file>EE2-21A.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 128, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>98</steps>
+    <label key="A">Gp→r,θ</label>
+    <label key="B">→ρ0</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-22A</id><name>EE 2-22A</name>
+    <title>Bilateral Design: Stability Circles</title>
+    <file>EE2-22A.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 129, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>82</steps>
+    <label key="A">→rs1,∠s1</label>
+    <label key="B">→ρs1</label>
+    <label key="C">→rs2,∠s2</label>
+    <label key="D">→ρs2</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-23A</id><name>EE 2-23A</name>
+    <title>Load and Source Mapping</title>
+    <file>EE2-23A.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 130, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>95</steps>
+    <label key="A">ΓL→Γ'11</label>
+    <label key="B">ΓS→Γ'22</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-24A</id><name>EE 2-24A</name>
+    <title>Linear and Lagrangian Interpolation</title>
+    <file>EE2-24A.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 131, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">x1↑y1↑x2↑y2</label>
+    <label key="B">x0→ŷ</label>
+    <label key="C">x0↑x1↑x2</label>
+    <label key="D">y0↑y1↑y2</label>
+    <label key="E">x→ŷ</label>
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-25A1</id><name>EE 2-25A1</name>
+    <title>S to Y, Z, G, H: Input and Precondition</title>
+    <file>EE2-25A1.prog</file>
+    <provenance>HP manual p. 132 misprints step 38 as CODE 34. The block ends with R/S before the next label, just like the three parallel blocks.</provenance>
+    <steps>75</steps>
+    <label key="A">θij⬆sij⬆ij</label>
+    <label key="B">S to Y</label>
+    <label key="C">S to Z</label>
+    <label key="D">S to G</label>
+    <label key="E">S to H</label>
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-25A2</id><name>EE 2-25A2</name>
+    <title>Y, Z, G, H to S: Input and Precondition</title>
+    <file>EE2-25A2.prog</file>
+    <provenance>HP manual p. 133 misprints step 75 as + in KEYS. The correct operation is division (CODE 81), as in HP’s T22 formula. HP gives no worked example for the conversion to S.</provenance>
+    <steps>77</steps>
+    <label key="A">θij⬆Mij⬆ij</label>
+    <label key="B">Y to S
+Zo</label>
+    <label key="C">Z to S
+Zo</label>
+    <label key="D">G to S
+Zo</label>
+    <label key="E">H to S
+Zo</label>
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-25A3</id><name>EE 2-25A3</name>
+    <title>Compute T′ (Card 1)</title>
+    <file>EE2-25A3.prog</file>
+    <provenance>HP manual p. 134. A photo of the physical card confirms edge code 611 and the printed layout. For HP’s S to H example, start with card 1 and use cards 3, 4 and 5.</provenance>
+    <steps>89</steps>
+    <label key="A">START</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-25A4</id><name>EE 2-25A4</name>
+    <title>Compute T′ (Card 2)</title>
+    <file>EE2-25A4.prog</file>
+    <provenance>HP manual p. 135. Continue from card 3 in HP’s S to H example.</provenance>
+    <steps>100</steps>
+    <label key="A">START</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-25A5</id><name>EE 2-25A5</name>
+    <title>S to Y, Z, G, H: Postcondition</title>
+    <file>EE2-25A5.prog</file>
+    <provenance>HP manual p. 136. HP’s S to H example uses cards 1, 3, 4 and 5.</provenance>
+    <steps>98</steps>
+    <label key="A">Zo</label>
+    <label key="B">ij→yij</label>
+    <label key="C">ij→zij</label>
+    <label key="D">ij→gij</label>
+    <label key="E">ij→hij</label>
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-25A6</id><name>EE 2-25A6</name>
+    <title>Y, Z, G, H to S: Postcondition</title>
+    <file>EE2-25A6.prog</file>
+    <provenance>HP manual p. 137. HP gives no worked example for this direction. Try the Y, Z, G or H to S instructions using cards 2, 3, 4 and 6. See card 2 for the correction to HP’s T22 calculation.</provenance>
+    <steps>79</steps>
+    <label key="A">Y to S</label>
+    <label key="B">Z to S</label>
+    <label key="C">G to S</label>
+    <label key="D">H to S</label>
+    <label key="E">ij→sij</label>
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-26A1</id><name>EE 2-26A1</name>
+    <title>S to T Parameter Conversion (card 1; T to S card not shipped)</title>
+    <file>EE2-26A1.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 138, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>91</steps>
+    <label key="A">START</label>
+    <label key="B">t11,t12</label>
+    <label key="C">t21,t22</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-26A2</id><name>EE 2-26A2</name>
+    <title>T to S Parameter Conversion</title>
+    <file>EE2-26A2.prog</file>
+    <provenance>HP manual p. 139. HP gives examples only for S to T. To check this side, use card 1 to convert a known S matrix to T, then try converting back with this card.</provenance>
+    <steps>91</steps>
+    <label key="A">START</label>
+    <label key="B">s11,s12</label>
+    <label key="C">s21,s22</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-27A1</id><name>EE 2-27A1</name>
+    <title>Complex Matrix Operations (Card 1)</title>
+    <file>EE2-27A1.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 140, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>99</steps>
+    <label key="A">PACK</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E">UNPACK</label>
+  </card>
+  <card>
+    <pac>ee2</pac>
+    <id>EE2-27A2</id><name>EE 2-27A2</name>
+    <title>Complex Matrix Operations (Card 2)</title>
+    <file>EE2-27A2.prog</file>
+    <provenance>Transcribed from the HP-65 Electrical Engineering Pac 2 manual, page 141, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples.</provenance>
+    <steps>86</steps>
+    <label key="A">START</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+</library>

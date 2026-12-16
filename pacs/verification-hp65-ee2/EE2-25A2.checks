@@ -1,0 +1,8 @@
+# Isolate the manual's T22 = g22 / Z0 on the G-to-S path.
+card pacs/cards-hp65-ee2/EE2-25A2.prog
+# Place g22 = 7 in R4. Place g11 = 3 in R1, then enter Z0 = 2 with D.
+keys 52 33 62 74 33 72 73 14
+keys 34 62
+expect 3.50
+keys 34 72
+expect 6.00

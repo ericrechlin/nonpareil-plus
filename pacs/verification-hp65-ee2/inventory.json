@@ -1,0 +1,509 @@
+{
+  "pac_id": "ee2",
+  "pac_name": "HP-65 Electrical Engineering Pac 2",
+  "catalog_name": "HP-65 E.E. Pac 2",
+  "short_name": "HP65 EE2",
+  "side_prefix": "EE2",
+  "manual_url": "https://literature.hpcalc.org/community/hp65-pac-ee2-en.pdf",
+  "manual_sha256": "2a2e7db1535233338d7dde9abe88db3b38ff90949a98618c883cd5772cd5e8f1",
+  "manual_bytes": 47037224,
+  "pdf_page_offset": 2,
+  "column_lengths": [
+    35,
+    35,
+    30
+  ],
+  "program_count": 27,
+  "listing_side_count": 40,
+  "source_search": "No archived HP-65 EE Pac 2 program bytes known to this check (Teenix HP65.zip: AV, Math1, EE1, Standard, Demo; hp65-cards.zip: Standard/EE1). Primary manual listings are the only source.",
+  "catalog_only_sides": {
+    "EE2-05A1": {},
+    "EE2-05A2": {},
+    "EE2-05A3": {},
+    "EE2-10A": {
+      "46": "34 03"
+    },
+    "EE2-15A": {},
+    "EE2-20A2": {},
+    "EE2-20A3": {},
+    "EE2-25A1": {
+      "38": "84"
+    },
+    "EE2-25A2": {
+      "75": "81"
+    },
+    "EE2-25A3": {},
+    "EE2-25A4": {},
+    "EE2-25A5": {},
+    "EE2-25A6": {},
+    "EE2-26A2": {}
+  },
+  "programs": [
+    {
+      "number": 1,
+      "title": "Mismatch Error Limits",
+      "manual_instruction_page": 6,
+      "side_ids": [
+        "EE2-01A"
+      ],
+      "manual_listing_pages": [
+        102
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 2,
+      "title": "Multiple Mismatch Error Limits",
+      "manual_instruction_page": 8,
+      "side_ids": [
+        "EE2-02A"
+      ],
+      "manual_listing_pages": [
+        103
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 3,
+      "title": "Smith Chart: Radially Scaled Parameters",
+      "manual_instruction_page": 10,
+      "side_ids": [
+        "EE2-03A"
+      ],
+      "manual_listing_pages": [
+        105
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples",
+      "listing_page_note": "Printed p105 is headed \"EE2-04A Smith Chart: Radially Scaled Parameters\"; its content matches program 03A (instruction pp10-12, card EE 2-03A)."
+    },
+    {
+      "number": 4,
+      "title": "Smith Chart: Impedance to Reflection Coefficient",
+      "manual_instruction_page": 14,
+      "side_ids": [
+        "EE2-04A"
+      ],
+      "manual_listing_pages": [
+        104
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples",
+      "listing_page_note": "Printed p104 is headed \"EE2-03A Smith Chart: Impedance<->Reflection Coefficient\"; its content matches program 04A (instruction pp14-16, card EE 2-04A)."
+    },
+    {
+      "number": 5,
+      "title": "Microstrip Calculations",
+      "manual_instruction_page": 18,
+      "side_ids": [
+        "EE2-05A1",
+        "EE2-05A2",
+        "EE2-05A3"
+      ],
+      "manual_listing_pages": [
+        106,
+        107,
+        108
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "excluded-rom-does-not-reproduce-published-example",
+      "exclusion": {
+        "reason": "All three listings cross-check (0 CODE/KEYS mismatches, 0 OCR disagreements); example 1 (Zc 125.31) passes. Example 2 (p22) as printed - cards 1, 2, 3, non-uniform current - gives card 2 A 0.65 then alpha_c 1.06e-3 on the ROM; printed 1.64e-3. The same inputs on the uniform path (p21 step 5, card 2 skipped) give exactly 1.64e-3. Card 2 clears flag 2 (f-1 SF2) and card 3 tests it (f-1 TF2), so the printed value matches the uniform branch. Unresolved: manual answer computed without card 2, or a hardware flag-state-on-card-read difference. Not fitted to the answer. Cards 1 and 3 reproduce every printed value of the EE2-06 p29 chain (uniform path), see the chain probe log.",
+        "sha256": {
+          "pacs/verification-hp65-ee2/logs/EE2-05A-example2-probe.log": "d7c53b01499038d6dd94edf346537cc6359ae31e426f883050cea04426f91b5b",
+          "pacs/verification-hp65-ee2/EE2-05A.examples": "ac4663f5558c4f49eeafa45b169e2c5d9e6cc2f692b6199dccc917ae31b27567",
+          "pacs/verification-hp65-ee2/transcriptions/EE2-05A1.transcription.txt": "e8a771612445e6d26d85bec3419d74d9c216988aa3d98548c26640878b99c8ee",
+          "pacs/verification-hp65-ee2/transcriptions/EE2-05A2.transcription.txt": "7edb01ba2cd4d5d3eee0615d32e3e8052f7d5598cf62a3391ee190b4830f3bec",
+          "pacs/verification-hp65-ee2/transcriptions/EE2-05A3.transcription.txt": "d04da73ba1224ec5e805c0939d879062e598e473cc2ee8d2574b9c99347a3440",
+          "pacs/verification-hp65-ee2/logs/EE2-06A-example2-chain-probe.log": "c0b2e425098a87b4a6d108c5aa7e2ec1476fb3b878740498fd299a68aa75f166"
+        }
+      }
+    },
+    {
+      "number": 6,
+      "title": "Transmission Line Calculations",
+      "manual_instruction_page": 24,
+      "side_ids": [
+        "EE2-06A1",
+        "EE2-06A2",
+        "EE2-06A3"
+      ],
+      "manual_listing_pages": [
+        109,
+        110,
+        111
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 7,
+      "title": "Cutoff Frequency in Coax",
+      "manual_instruction_page": 30,
+      "side_ids": [
+        "EE2-07A"
+      ],
+      "manual_listing_pages": [
+        112
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 8,
+      "title": "Rectangular Waveguide Calculations",
+      "manual_instruction_page": 32,
+      "side_ids": [
+        "EE2-08A"
+      ],
+      "manual_listing_pages": [
+        113
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 9,
+      "title": "Frequency Conversions",
+      "manual_instruction_page": 36,
+      "side_ids": [
+        "EE2-09A"
+      ],
+      "manual_listing_pages": [
+        114
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 10,
+      "title": "Line and Pulse Spectrum Analysis",
+      "manual_instruction_page": 38,
+      "side_ids": [
+        "EE2-10A"
+      ],
+      "manual_listing_pages": [
+        115
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "excluded-printed-listing-conflict",
+      "exclusion": {
+        "reason": "Step 46 uses RCL 3 for the pulse width in HP’s formula. The transcription’s line 48 is program step 46. The literal 1.5 at program steps 48–50 remains intact. The published example does not exercise the disputed step.",
+        "sha256": {
+          "pacs/verification-hp65-ee2/logs/EE2-10A-col2-row11-conflict.png": "de5240f48fa5e04b23ff3ec840f06da2435b1e2e4b760ee68dfee37467e01ec9",
+          "pacs/verification-hp65-ee2/transcriptions/EE2-10A.transcription.txt": "ca8cfb583d062cf38f1824259e4330b7ee99686f577599c084bcd2ede1b48070"
+        },
+        "listing_conflicts": {
+          "EE2-10A": [
+            "line 48: CODE 33 04 = 'STO 4' but KEYS read 'RCL 3' ('RCL 3')"
+          ]
+        }
+      }
+    },
+    {
+      "number": 11,
+      "title": "Spurious Responses",
+      "manual_instruction_page": 42,
+      "side_ids": [
+        "EE2-11A"
+      ],
+      "manual_listing_pages": [
+        116
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 12,
+      "title": "FM Sideband Levels",
+      "manual_instruction_page": 46,
+      "side_ids": [
+        "EE2-12A"
+      ],
+      "manual_listing_pages": [
+        117
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 13,
+      "title": "Modulation Index for Specified Carrier Suppression",
+      "manual_instruction_page": 48,
+      "side_ids": [
+        "EE2-13A"
+      ],
+      "manual_listing_pages": [
+        118
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 14,
+      "title": "Constant-Excess Noise Measurement",
+      "manual_instruction_page": 50,
+      "side_ids": [
+        "EE2-14A"
+      ],
+      "manual_listing_pages": [
+        119
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 15,
+      "title": "Noise Figure of Cascaded Networks",
+      "manual_instruction_page": 52,
+      "side_ids": [
+        "EE2-15A"
+      ],
+      "manual_listing_pages": [
+        120
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "excluded-rom-does-not-reproduce-published-example",
+      "exclusion": {
+        "reason": "Listing p120 cross-checks (0 CODE/KEYS mismatches, 0 OCR disagreements), but on a fresh ROM the printed p53 keystrokes error at stage 1 (flashing display, then 0.00). B starts with g DSZ / GTO 1; the ROM decrements R8 and skips the GTO only when R8 reaches zero, so the single-stage path needs R8 = 1 before the first stage, and neither the listing (A = 1 STO 1 R/S) nor the printed procedure sets R8. Diagnostic only: with 1 STO 8 keyed before A, both printed answers (2.58, 2.05) come out exactly. That step is not in the manual, so the program is not admitted. Follow-up check (root request): the p53 user-instructions table has no STO 8 or set-up row (only 'Initialize A -> 1.00' and the footnote that the last stage's gain may be anything); the p98 register allocation chart lists NET-F as R1 prod Gi, R2 Gi, R3 NF only; neither the 'Using EE Pac 2' text nor the procedure loads or runs another card first. No documented chain or step sets R8 = 1, so the exclusion stands.",
+        "sha256": {
+          "pacs/verification-hp65-ee2/logs/EE2-15A-dsz-probe.log": "d4654e51f7cfd9658103a71aac491c3be234426be469771dc4000f3afc063d74",
+          "pacs/verification-hp65-ee2/EE2-15A.examples": "d5e95735e6127d37d6cebb12c15eeb106be7be93c41ebf096d1562b5fdca75a3",
+          "pacs/verification-hp65-ee2/transcriptions/EE2-15A.transcription.txt": "fa16f104c1677ef34ae77dddcc7dd5c8a9a8e74f6218fb352b99f02711ca1462"
+        }
+      }
+    },
+    {
+      "number": 16,
+      "title": "Impedance Matching",
+      "manual_instruction_page": 54,
+      "side_ids": [
+        "EE2-16A"
+      ],
+      "manual_listing_pages": [
+        121
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 17,
+      "title": "Unilateral Design: Figure of Merit, Maximum Unilateral Gain",
+      "manual_instruction_page": 58,
+      "side_ids": [
+        "EE2-17A"
+      ],
+      "manual_listing_pages": [
+        122
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 18,
+      "title": "Unilateral Design: Gain Circles",
+      "manual_instruction_page": 60,
+      "side_ids": [
+        "EE2-18A"
+      ],
+      "manual_listing_pages": [
+        123
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 19,
+      "title": "Unilateral Design: Noise Figure Circles",
+      "manual_instruction_page": 64,
+      "side_ids": [
+        "EE2-19A"
+      ],
+      "manual_listing_pages": [
+        124
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 20,
+      "title": "Bilateral Design: Stability Factor, Maximum Gain, Optimum Matching",
+      "manual_instruction_page": 68,
+      "side_ids": [
+        "EE2-20A1",
+        "EE2-20A2",
+        "EE2-20A3"
+      ],
+      "manual_listing_pages": [
+        125,
+        126,
+        127
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "excluded-rom-does-not-reproduce-published-example",
+      "exclusion": {
+        "reason": "All three listings cross-check (20A2 OCR row dropouts settled by a kept crop). Card 1 reproduces the printed (-64.83). On card 2, A begins RCL 6, x^2, ENTER, ENTER, 1, -; the subtraction drops the stack, so the later g R-up fetches the X value present when A was pressed (the -64.83 display), not |Delta|^2. The printed p71 procedure then gives K -215.78 (printed 1.03) and B 45.49 (printed 12.81). Diagnostic only: with |Delta|^2 placed in X before A/B, card 2 gives exactly 1.03 and 12.81 and card 3 the printed 0.73, 135.44, 0.95, 33.85. |Delta|^2 is never computed on card 1, so no card-read side effect can supply it; the printed listing/procedure is defective. Not repaired.",
+        "sha256": {
+          "pacs/verification-hp65-ee2/logs/EE2-20A-stack-probe.log": "87e487a0c794054b6db42fd93daf56bf213eab1a4da33cdcdd619863a36d8493",
+          "pacs/verification-hp65-ee2/logs/EE2-20A2-col1-review.png": "0ebedd79a991adad8316d0ad869037f9eeaaa4d9a8ea76a0dc6785d22029eaf3",
+          "pacs/verification-hp65-ee2/EE2-20A.examples": "bc826908053d9c857f7d16f3af64c50eb0cdd40f38bf3a9faf8f1b7735797a55",
+          "pacs/verification-hp65-ee2/transcriptions/EE2-20A1.transcription.txt": "cae73bf0294edb196bf0e57891d443624da3ca0cb937d801a3716e48e3ec7118",
+          "pacs/verification-hp65-ee2/transcriptions/EE2-20A2.transcription.txt": "be7f2acb5fcf0b706eb3c14d6eb8eba2bf9da8852901fdac1564c9726c7fb8dd",
+          "pacs/verification-hp65-ee2/transcriptions/EE2-20A3.transcription.txt": "db573d8bdb7d627f2ff6559b949a1bff3a3f9feb61c83a7c9782e74190564cf6"
+        }
+      },
+      "shipped_input_cards": {
+        "EE2-20A1": 21
+      }
+    },
+    {
+      "number": 21,
+      "title": "Bilateral Design: Gain Circles",
+      "manual_instruction_page": 72,
+      "side_ids": [
+        "EE2-21A"
+      ],
+      "manual_listing_pages": [
+        128
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples",
+      "resolved_listing_conflicts": {
+        "EE2-21A": [
+          "line 40: CODE 09 = '9' but KEYS read '0' ('0')"
+        ]
+      },
+      "listing_conflict_resolution": "Supporting notes only (root rule: the two-run example evidence decides). Printed p128 column 2 row 3 (step 38, after STO at step 37) reads KEYS '0' but CODE '09'. Resolved to the CODE column on evidence independent of any published answer: (1) the register table on p128 and the p98 register allocation chart both give R9 = G; (2) the program later recalls RCL 9 (steps 60-61 and 91-92) to use G; (3) the HP-65 ROM has no register 0 - 'STO 0' stores nothing (logs/HP65-STO0-probe.log). OCR also reads the CODE as 09. Crop: logs/EE2-21A-col2-row3-conflict.png.",
+      "listing_conflict_resolutions": {
+        "EE2-21A": [
+          {
+            "line": 40,
+            "step": 38,
+            "printed_code": "09",
+            "printed_keys_code": "00",
+            "use": "code"
+          }
+        ]
+      }
+    },
+    {
+      "number": 22,
+      "title": "Bilateral Design: Stability Circles",
+      "manual_instruction_page": 76,
+      "side_ids": [
+        "EE2-22A"
+      ],
+      "manual_listing_pages": [
+        129
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 23,
+      "title": "Load and Source Mapping",
+      "manual_instruction_page": 80,
+      "side_ids": [
+        "EE2-23A"
+      ],
+      "manual_listing_pages": [
+        130
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 24,
+      "title": "Linear and Lagrangian Interpolation",
+      "manual_instruction_page": 82,
+      "side_ids": [
+        "EE2-24A"
+      ],
+      "manual_listing_pages": [
+        131
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 25,
+      "title": "Parameter Conversion: S to Y, Z, G, H",
+      "manual_instruction_page": 84,
+      "side_ids": [
+        "EE2-25A1",
+        "EE2-25A2",
+        "EE2-25A3",
+        "EE2-25A4",
+        "EE2-25A5",
+        "EE2-25A6"
+      ],
+      "manual_listing_pages": [
+        132,
+        133,
+        134,
+        135,
+        136,
+        137
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "excluded-printed-listing-conflict",
+      "exclusion": {
+        "reason": "Step 38 on 25A1 uses R/S, the terminal instruction in each parallel block. Step 75 on 25A2 uses division as required by the T22 formula. The published S to H example passes. The reverse direction has no published worked example.",
+        "sha256": {
+          "pacs/verification-hp65-ee2/logs/EE2-25A-step38-two-run.log": "79388e52de08406ab28dba1fb29c64386d44f0a63a5de78be08fd45fdad3370a",
+          "pacs/verification-hp65-ee2/logs/EE2-25A-conflict-probe.log": "e3b98aa63cc0d316ae4ab309085445f5613c220142de55b756b7bc891f4d6b56",
+          "pacs/verification-hp65-ee2/EE2-25A.examples": "b83c442bd31aa620c33cd1b64adc24d75ae76347ee90e2c5025ff3994290f798",
+          "pacs/verification-hp65-ee2/transcriptions/EE2-25A1.transcription.txt": "e8b083e75e720ddd2a82ab2c0b06f3434d44452c9f1132321bffa08903e9c9c4",
+          "pacs/verification-hp65-ee2/transcriptions/EE2-25A2.transcription.txt": "fe0fac2d973e1e41e880f729d2a9f3951c1eceba470ad51c11d55c316f8b1f6b",
+          "pacs/verification-hp65-ee2/transcriptions/EE2-25A3.transcription.txt": "674b801c85e2e46fd6f944f90e2c87b8b6a6c8c6faf7ffc30d068ce5870b929e",
+          "pacs/verification-hp65-ee2/transcriptions/EE2-25A4.transcription.txt": "76e9b2c08b5e605e3a8c691571a316a7117bc25b86e8cdc63cdb52fba85e5e7d",
+          "pacs/verification-hp65-ee2/transcriptions/EE2-25A5.transcription.txt": "d57489a12009241a86c46bc4e5940af322a69584482c61c76ac70fd3273279fe",
+          "pacs/verification-hp65-ee2/transcriptions/EE2-25A6.transcription.txt": "77484109600663194485c6c86b9f8caa848e7e12850633d4fd09507a55931201"
+        },
+        "listing_conflicts": {
+          "EE2-25A1": [
+            "line 40: CODE 34 = 'RCL' but KEYS read 'R/S' ('R/S')"
+          ],
+          "EE2-25A2": [
+            "line 78: CODE 81 = '÷' but KEYS read '+' ('+')"
+          ]
+        }
+      }
+    },
+    {
+      "number": 26,
+      "title": "Parameter Conversion: S to T",
+      "manual_instruction_page": 90,
+      "side_ids": [
+        "EE2-26A1",
+        "EE2-26A2"
+      ],
+      "manual_listing_pages": [
+        138,
+        139
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples",
+      "unshipped_sides": {
+        "EE2-26A2": "no published example (T->S direction is never exercised in the manual)"
+      }
+    },
+    {
+      "number": 27,
+      "title": "Complex Matrix Operations",
+      "manual_instruction_page": 94,
+      "side_ids": [
+        "EE2-27A1",
+        "EE2-27A2"
+      ],
+      "manual_listing_pages": [
+        140,
+        141
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    }
+  ]
+}
