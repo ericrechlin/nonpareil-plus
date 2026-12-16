@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<link rel="icon" href="data:,">
+<title>@TITLE@</title>
+<style>
+  :root {
+    color-scheme: light dark; font: 15px system-ui, sans-serif;
+    --control: light-dark(#e9e0d2, #353535); --border: light-dark(#817263, #777);
+    background: light-dark(#eee9df, #151515); color: light-dark(#28231d, #eee);
+    scrollbar-color: var(--border) var(--control);
+  }
+  @supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar { background: var(--control) }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: .35rem }
+  }
+  body { margin: 0 }
+  header { background: light-dark(#f6f1e8, #222); border-bottom: 1px solid light-dark(#817263, #383838) }
+  h1 { max-width: 58rem; margin: auto; padding: 1rem; font-size: 1.25rem }
+  main { max-width: 58rem; margin: auto; padding: 1rem; display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem }
+  section { border: 1px solid light-dark(#817263, #484848); border-radius: .4rem; padding: .8rem; background: light-dark(#f6f1e8, #222) }
+  h2 { font-size: 1rem; margin: 0 0 .65rem }
+  ul { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 0; list-style: none }
+  a { display: block; padding: .45rem .55rem; color: light-dark(#145181, #d7e9fb); text-decoration: none;
+    border: 1px solid light-dark(#817263, #484848); border-radius: .35rem }
+  a:hover { color: light-dark(#28231d, #fff); background: light-dark(#e1d5c5, #343434) }
+  a:focus-visible { outline: 2px solid light-dark(#145181, #a9d1ff); outline-offset: 1px }
+</style>
+</head>
+<body>
+<header><h1>@TITLE@</h1></header>
+<main>
+@MODELS@
+</main>
+</body>
+</html>

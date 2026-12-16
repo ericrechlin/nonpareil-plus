@@ -1,0 +1,12 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+  #cards select { width: 100%; min-height: 3rem; margin: .2rem 0 .45rem }
+  #card-pacs { flex: 2 1 0 }
+  #card-list { flex: 3 1 0 }
+  #card-preview { width: 100%; height: auto; margin: .4rem 0 }
+  #card-title { overflow-wrap: anywhere }
+  #card-edit-actions { flex-wrap: nowrap; gap: .25rem }
+  #card-edit-actions button { flex: 1; font-size: .82rem; padding-inline: .2rem; min-height: 2rem; white-space: nowrap }
+  .card-load-actions { justify-content: flex-end; margin-top: .4rem }
+  #card-status { margin-bottom: 0 }
+  .card-label-key { width: 100%; box-sizing: border-box; resize: vertical }
+  #card-label-title { flex: 1; min-width: 0 }

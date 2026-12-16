@@ -1,0 +1,35 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<aside id="cards" aria-labelledby="cards-title" hidden>
+  <div class="title"><h2 id="cards-title">Card Library</h2><button type="button" id="cards-close">Close</button></div>
+  <label for="card-pacs">Pacs</label>
+  <select id="card-pacs" size="4"></select>
+  <label for="card-list">Cards</label>
+  <select id="card-list" size="5"></select>
+  <small id="card-title"></small>
+  <canvas id="card-preview" width="640" height="99" aria-label="Card preview"></canvas>
+  <div class="actions" id="card-edit-actions">
+    <button type="button" id="card-record">New Card</button>
+    <button type="button" id="card-label">Label...</button>
+    <button type="button" id="card-open">Import...</button>
+    <button type="button" id="card-save">Export...</button>
+  </div>
+  <div class="actions card-load-actions">
+    <button type="button" id="card-show">Show Card</button>
+    <button type="button" id="card-load">Load Card</button>
+  </div>
+  <p id="card-status" class="a11y-message" role="status"></p>
+  <input id="card-file" type="file" hidden>
+</aside>
+<dialog id="card-label-dialog" aria-labelledby="card-label-heading">
+  <div class="title"><h2 id="card-label-heading">Label Card</h2></div>
+  <form id="card-label-form">
+    <div class="fields" id="card-label-fields">
+      <label>Title <input id="card-label-title" maxlength="79"></label>
+    </div>
+    <p id="card-label-status" class="a11y-message" role="status"></p>
+    <div class="actions">
+      <button type="button" id="card-label-cancel">Cancel</button>
+      <button>OK</button>
+    </div>
+  </form>
+</dialog>
