@@ -1,0 +1,498 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="medical" name="HP-65 Medical Pac 1" manual="../manuals-hp65/65-medical.pdf" />
+  <card>
+    <pac>medical</pac>
+    <id>Med1-01A1</id><name>MED 1-01A1</name>
+    <title>Weight Conversions (Card 1)</title>
+    <file>Med1-01A1.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 84, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 81.</provenance>
+    <steps>70</steps>
+    <label key="A">LB avdp</label>
+    <label key="B">OZ avdp</label>
+    <label key="C">kg</label>
+    <label key="D">gm</label>
+    <label key="E">→</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-01A2</id><name>MED 1-01A2</name>
+    <title>Weight Conversions (Card 2)</title>
+    <file>Med1-01A2.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 85, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 82.</provenance>
+    <steps>74</steps>
+    <label key="A">GRAIN</label>
+    <label key="B">DR avdp</label>
+    <label key="C">mg</label>
+    <label key="D">µg</label>
+    <label key="E">→</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-01A3</id><name>MED 1-01A3</name>
+    <title>Weight Conversions (Card 3)</title>
+    <file>Med1-01A3.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 86, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 83.</provenance>
+    <steps>86</steps>
+    <label key="A">LB troy</label>
+    <label key="B">OZ troy</label>
+    <label key="C">DR troy</label>
+    <label key="D">S apoth</label>
+    <label key="E">→</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-02A1</id><name>MED 1-02A1</name>
+    <title>Length Conversions (Card 1)</title>
+    <file>Med1-02A1.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 87, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 84.</provenance>
+    <steps>62</steps>
+    <label key="A">m</label>
+    <label key="B">YD</label>
+    <label key="C">FT</label>
+    <label key="D">KM</label>
+    <label key="E">→</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-02A2</id><name>MED 1-02A2</name>
+    <title>Length Conversions (Card 2)</title>
+    <file>Med1-02A2.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 88, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 85.</provenance>
+    <steps>59</steps>
+    <label key="A">IN</label>
+    <label key="B">MM</label>
+    <label key="C">MICRON</label>
+    <label key="D">cm</label>
+    <label key="E">→</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-03A1</id><name>MED 1-03A1</name>
+    <title>Volume Conversions (Card 1)</title>
+    <file>Med1-03A1.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 89, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 86.</provenance>
+    <steps>81</steps>
+    <label key="A">CU IN</label>
+    <label key="B">US LIQ PT</label>
+    <label key="C">LITER</label>
+    <label key="D">US DRY PT</label>
+    <label key="E">→</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-03A2</id><name>MED 1-03A2</name>
+    <title>Volume Conversions (Card 2)</title>
+    <file>Med1-03A2.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 90, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 87.</provenance>
+    <steps>84</steps>
+    <label key="A">US MINIM</label>
+    <label key="B">US FL DR</label>
+    <label key="C">US FL OZ</label>
+    <label key="D">cc</label>
+    <label key="E">→</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-03A3</id><name>MED 1-03A3</name>
+    <title>Volume Conversions (Card 3)</title>
+    <file>Med1-03A3.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 91, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 88.</provenance>
+    <steps>81</steps>
+    <label key="A">BR QT</label>
+    <label key="B">BR PT</label>
+    <label key="C">BR FL OZ</label>
+    <label key="D">BR MINIM</label>
+    <label key="E">→</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-04A</id><name>MED 1-04A</name>
+    <title>English-Metric Conversions</title>
+    <file>Med1-04A.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 92, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 89.</provenance>
+    <steps>54</steps>
+    <label key="A">LENGTH</label>
+    <label key="B">WT</label>
+    <label key="C">TEMP</label>
+    <label key="D">ENG→MET</label>
+    <label key="E">MET→ENG</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-05A</id><name>MED 1-05A</name>
+    <title>Master Patient Identification</title>
+    <file>Med1-05A.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 93, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 90.</provenance>
+    <steps>84</steps>
+    <label key="A">ENTER</label>
+    <label key="B">→HT</label>
+    <label key="C">→WT</label>
+    <label key="D">→AGE</label>
+    <label key="E">→SEX</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-06A1</id><name>MED 1-06A1</name>
+    <title>Male Vital Capacity (Card 1)</title>
+    <file>Med1-06A1.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 94, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 91.</provenance>
+    <steps>97</steps>
+    <label key="A">HT</label>
+    <label key="B">AGE</label>
+    <label key="C">VC→%</label>
+    <label key="D">FEV1→%</label>
+    <label key="E">MEFR→%</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-06A2</id><name>MED 1-06A2</name>
+    <title>Male Vital Capacity (Card 2)</title>
+    <file>Med1-06A2.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 95, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 92.</provenance>
+    <steps>84</steps>
+    <label key="A">MVV→%</label>
+    <label key="B">RV→%</label>
+    <label key="C">TLC→%</label>
+    <label key="D">FRC→%</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-06A3</id><name>MED 1-06A3</name>
+    <title>Male Vital Capacity (Card 3)</title>
+    <file>Med1-06A3.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 96, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 93.</provenance>
+    <steps>59</steps>
+    <label key="A">VC→25% VC</label>
+    <label key="B">t(25%)→75% VC</label>
+    <label key="C">t(75%)</label>
+    <label key="D">→FEF</label>
+    <label key="E">FEF→%</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-07A1</id><name>MED 1-07A1</name>
+    <title>Female Vital Capacity (Card 1)</title>
+    <file>Med1-07A1.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 97, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 94.</provenance>
+    <steps>99</steps>
+    <label key="A">HT</label>
+    <label key="B">AGE</label>
+    <label key="C">VC→%</label>
+    <label key="D">FEV1→%</label>
+    <label key="E">MEFR→%</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-07A2</id><name>MED 1-07A2</name>
+    <title>Female Vital Capacity (Card 2)</title>
+    <file>Med1-07A2.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 98, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 95.</provenance>
+    <steps>95</steps>
+    <label key="A">MVV→%</label>
+    <label key="B">RV→%</label>
+    <label key="C">TLC→%</label>
+    <label key="D">FRC→%</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-07A3</id><name>MED 1-07A3</name>
+    <title>Female Vital Capacity (Card 3)</title>
+    <file>Med1-07A3.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 99, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 96.</provenance>
+    <steps>70</steps>
+    <label key="A">VC→25% VC</label>
+    <label key="B">t(25%)→75% VC</label>
+    <label key="C">t(75%)</label>
+    <label key="D">→FEF</label>
+    <label key="E">FEF→%</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-08A</id><name>MED 1-08A</name>
+    <title>Lung Diffusion</title>
+    <file>Med1-08A.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 100, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 97.</provenance>
+    <steps>41</steps>
+    <label key="A">FICAR</label>
+    <label key="B">FACAR</label>
+    <label key="C">FACO</label>
+    <label key="D">tBH</label>
+    <label key="E">VA→DLCO</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-09A1</id><name>MED 1-09A1</name>
+    <title>Respiratory Gas Conversions (Card 1)</title>
+    <file>Med1-09A1.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 101, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 98.</provenance>
+    <steps>79</steps>
+    <label key="A">TEMP</label>
+    <label key="B">→PH2O</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-09A2</id><name>MED 1-09A2</name>
+    <title>Respiratory Gas Conversions (Card 2)</title>
+    <file>Med1-09A2.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 102, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 99.</provenance>
+    <steps>89</steps>
+    <label key="A">PBAR</label>
+    <label key="B">ATPS</label>
+    <label key="C">BTPS</label>
+    <label key="D">STPD</label>
+    <label key="E">→</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-10A1</id><name>MED 1-10A1</name>
+    <title>Ventilator Setup (Card 1)</title>
+    <file>Med1-10A1.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 103, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 100.</provenance>
+    <steps>99</steps>
+    <label key="A">WT</label>
+    <label key="B">SEX</label>
+    <label key="C">RATE</label>
+    <label key="D">→TVbas</label>
+    <label key="E">DSv→TVc</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-10A2</id><name>MED 1-10A2</name>
+    <title>Ventilator Setup (Card 2)</title>
+    <file>Med1-10A2.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 104, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 101.</provenance>
+    <steps>96</steps>
+    <label key="A">TEMP</label>
+    <label key="B">ALT</label>
+    <label key="C">ACTIVE</label>
+    <label key="D">TRACH</label>
+    <label key="E">MET ACID</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-11A</id><name>MED 1-11A</name>
+    <title>PaCO₂ Normalization (Suwa)</title>
+    <file>Med1-11A.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 105, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 102.</provenance>
+    <steps>55</steps>
+    <label key="A">WT</label>
+    <label key="B">PaCO2</label>
+    <label key="C">PĒCO2</label>
+    <label key="D">TV</label>
+    <label key="E">DSp→DSadd</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-12A</id><name>MED 1-12A</name>
+    <title>Blood Acid-Base Status</title>
+    <file>Med1-12A.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 106, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 103.</provenance>
+    <steps>100</steps>
+    <label key="A">PCO2</label>
+    <label key="B">pH</label>
+    <label key="C">HGB</label>
+    <label key="D">→TCO2</label>
+    <label key="E">→BE</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-13A</id><name>MED 1-13A</name>
+    <title>Virtual PO₂</title>
+    <file>Med1-13A.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 107, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 104.</provenance>
+    <steps>93</steps>
+    <label key="A">→RCL PO2</label>
+    <label key="B">PO2</label>
+    <label key="C">PCO2</label>
+    <label key="D">pH</label>
+    <label key="E">BT→VPO2</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-14A</id><name>MED 1-14A</name>
+    <title>O₂ Saturation and Content</title>
+    <file>Med1-14A.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 108, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 105.</provenance>
+    <steps>93</steps>
+    <label key="A">PO2</label>
+    <label key="B">SAT</label>
+    <label key="C">HGB→CONT</label>
+    <label key="D">CaO2</label>
+    <label key="E">CvO2</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-15A</id><name>MED 1-15A</name>
+    <title>Anaerobic PCO₂ and pH Change</title>
+    <file>Med1-15A.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 109, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 106.</provenance>
+    <steps>92</steps>
+    <label key="A">→RCL PCO2</label>
+    <label key="B">PCO2 (37°)</label>
+    <label key="C">pH (37°)</label>
+    <label key="D">BT→PCO2 (BT)</label>
+    <label key="E">→pH (BT)</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-16A</id><name>MED 1-16A</name>
+    <title>Anaerobic PO₂ Change</title>
+    <file>Med1-16A.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 110, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 107.</provenance>
+    <steps>100</steps>
+    <label key="A">→RCL SAT</label>
+    <label key="B">SAT</label>
+    <label key="C">PO2 (37°)</label>
+    <label key="D">BT→PO2 (BT)</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-17A</id><name>MED 1-17A</name>
+    <title>Dead Space Fraction</title>
+    <file>Med1-17A.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 111, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 108.</provenance>
+    <steps>100</steps>
+    <label key="A">VCO2</label>
+    <label key="B">VO2</label>
+    <label key="C">RQ</label>
+    <label key="D">PaCO2→VA</label>
+    <label key="E">VE→VD/VT</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-18A</id><name>MED 1-18A</name>
+    <title>A-a O₂ Difference</title>
+    <file>Med1-18A.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 112, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 109.</provenance>
+    <steps>96</steps>
+    <label key="A">PIO2</label>
+    <label key="B">PaO2</label>
+    <label key="C">PaCO2</label>
+    <label key="D">RQ→A-a</label>
+    <label key="E">→PAO2</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-19A</id><name>MED 1-19A</name>
+    <title>Physiologic Shunt and Fick</title>
+    <file>Med1-19A.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 113, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 110.</provenance>
+    <steps>57</steps>
+    <label key="A">CAO2</label>
+    <label key="B">CaO2</label>
+    <label key="C">CvO2</label>
+    <label key="D">VO2→CO</label>
+    <label key="E">→SHUNT</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-20A</id><name>MED 1-20A</name>
+    <title>Dubois Body Surface Area</title>
+    <file>Med1-20A.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 114, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 111.</provenance>
+    <steps>88</steps>
+    <label key="A">HT</label>
+    <label key="B">WT</label>
+    <label key="C">→BSA</label>
+    <label key="D">→RCL CO</label>
+    <label key="E">CO→CI</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-21A</id><name>MED 1-21A</name>
+    <title>Boyd Body Surface Area</title>
+    <file>Med1-21A.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 115, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 112.</provenance>
+    <steps>99</steps>
+    <label key="A">HT</label>
+    <label key="B">WT</label>
+    <label key="C">→BSA</label>
+    <label key="D">→RCL CO</label>
+    <label key="E">CO→CI</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-22A</id><name>MED 1-22A</name>
+    <title>Dye Curve Cardiac Output</title>
+    <file>Med1-22A.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 116, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 113.</provenance>
+    <steps>100</steps>
+    <label key="A">Δt</label>
+    <label key="B">DC→A</label>
+    <label key="C">CAL</label>
+    <label key="D">DOSE→CO</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-23A</id><name>MED 1-23A</name>
+    <title>Fick Cardiac Output</title>
+    <file>Med1-23A.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 117, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 114.</provenance>
+    <steps>93</steps>
+    <label key="A">CaO2</label>
+    <label key="B">CvO2</label>
+    <label key="C">VO2→CO</label>
+    <label key="D">BSA→CI</label>
+    <label key="E">HR→SV</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-24A</id><name>MED 1-24A</name>
+    <title>Valve Area</title>
+    <file>Med1-24A.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 118, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 115.</provenance>
+    <steps>98</steps>
+    <label key="A">SEP DFP</label>
+    <label key="B">ΔP</label>
+    <label key="C">→mean ΔP</label>
+    <label key="D">R-R</label>
+    <label key="E">CO→A</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-25A</id><name>MED 1-25A</name>
+    <title>Anatomic Shunts</title>
+    <file>Med1-25A.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 119, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 116.</provenance>
+    <steps>66</steps>
+    <label key="A">R-SYST</label>
+    <label key="B">R-PUL</label>
+    <label key="C">L-PUL</label>
+    <label key="D">L-SYST</label>
+    <label key="E">→SHUNTS</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-26A</id><name>MED 1-26A</name>
+    <title>Contractility</title>
+    <file>Med1-26A.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 120, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 117.</provenance>
+    <steps>94</steps>
+    <label key="A">Δt</label>
+    <label key="B">PN</label>
+    <label key="C">→MAX dP/dt</label>
+    <label key="D">→MAX dP/dt/P</label>
+    <label key="E">→VMAX</label>
+  </card>
+  <card>
+    <pac>medical</pac>
+    <id>Med1-27A</id><name>MED 1-27A</name>
+    <title>Stroke Work</title>
+    <file>Med1-27A.prog</file>
+    <provenance>Transcribed from the HP-65 Medical Pac 1 manual, page 121, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 118.</provenance>
+    <steps>97</steps>
+    <label key="A">PSYS</label>
+    <label key="B">→mean P</label>
+    <label key="C">R-R</label>
+    <label key="D">CO→SW</label>
+    <label key="E">BSA→SWI</label>
+  </card>
+</library>
