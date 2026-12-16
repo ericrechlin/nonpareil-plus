@@ -36,6 +36,7 @@ MA 02111, USA.
 #include "proc_int.h"
 #include "proc_nut.h"
 #include "phineas.h"
+#include "lite_features.h"
 
 
 // Every PHINEAS_UPDATE_CYCLES, we service the Phineas.
@@ -98,6 +99,9 @@ static const reg_t TIME_MODULE_ALMB_WARMSTART_CONSTANT =
 
 typedef struct
 {
+#ifdef NP_NATIVE
+  sim_t *sim;
+#endif
   bool timer_sel;
   bool hold;
 
@@ -112,6 +116,9 @@ typedef struct
   bool selected;       // True if a PERIPH SLCT for PFADDR_PHINEAS has been
                        // seen, but cleared if a RAM SLCT is seen.
   int update_counter;  // counts down from PHINEAS_UPDATE_CYCLES
+#ifdef NP_NATIVE
+  bool real_time;      // the host advances the oscillator (phineas_set_real_time); not saved
+#endif
 } phineas_reg_t;
 
 
@@ -146,8 +153,12 @@ typedef struct
 static const reg_detail_t phineas_reg_detail [] =
 {
   //    name               field            bits radix  get   set   arg
+  PR   ("selected",        selected,        1,   2,     NULL, NULL, 0),
   PR   ("timer_sel",       timer_sel,       1,   2,     NULL, NULL, 0),
   PR   ("hold",            hold,            1,   2,     NULL, NULL, 0),
+#ifdef NP_NATIVE
+  PR   ("update_counter", update_counter, 32, 10, NULL, NULL, 0),
+#endif
 
   //    name               field            digits          array
   PRAD ("clock",           clock,           WSIZE,          TIMER_MAX),
@@ -198,6 +209,12 @@ static void phineas_set_status_bit (phineas_reg_t *phineas, int bit, bool val)
   printf ("setting Phineas status %s (%d) to %d\n", ps_bit_name [bit], bit, val);
 #endif
 
+#ifdef NP_NATIVE
+  if (val && phineas->sim && phineas->sim->record) {
+    if (bit == PS_DTZIT) sim_debug_event(phineas->sim, SIM_TIMER_INTERVAL);
+    if (bit == PS_ALMA || bit == PS_ALMB) sim_debug_event(phineas->sim, SIM_TIMER_ALARM);
+  }
+#endif
   if (val)
     phineas->status [dig] |= mask;
   else
@@ -217,13 +234,29 @@ static void phineas_update_ext_flags (nut_reg_t *nut_reg,
 	   phineas_get_status_bit (phineas, PS_DTZB) ||
 	   phineas_get_status_bit (phineas, PS_DTZIT)));
 
+  // The FI lines are levels that follow the status bits, as in V41 R9O
+  // (HP41Timer.cpp clears flags 12 and 13 once status bits 0-5 are written
+  // to zero). Previously both flags were only ever set, so after the first
+  // alarm the OS saw a permanent service request. Flag 13 (service request)
+  // has no other driver here. Flag 12 is shared with the 82242A infrared
+  // printer, so the timer drives it only while selected (V41 R9N); see
+  // phineas_select for its release on deselection.
+  nut_reg->ext_flag [EF_SERVICE_REQUEST] = flag;
   if (flag)
-    {
-      nut_reg->ext_flag [EF_SERVICE_REQUEST] = true;
-      nut_reg->awake = true;  // wake up CPU if asleep
-      if (phineas->selected)
-	nut_reg->ext_flag [EF_TIMER] = true;
-    }
+    nut_reg->awake = true;  // wake up CPU if asleep
+  if (phineas->selected)
+    nut_reg->ext_flag [EF_TIMER] = flag;
+}
+
+/* Peripheral/RAM selection: release flag 12 when the timer stops being the
+   selected peripheral, as native/infrared.c does for its shared flags. */
+static void phineas_select (nut_reg_t *nut_reg, phineas_reg_t *phineas,
+			    bool selected)
+{
+  if (phineas->selected && ! selected)
+    nut_reg->ext_flag [EF_TIMER] = false;
+  phineas->selected = selected;
+  phineas_update_ext_flags (nut_reg, phineas);
 }
 
 
@@ -492,9 +525,106 @@ static void phineas_update (nut_reg_t *nut_reg, phineas_reg_t *phineas)
 }
 
 
+#ifdef NP_NATIVE
+void phineas_advance_cycles (sim_t *sim, uint64_t cycles)
+{
+  chip_t *chip = sim_find_chip (sim, "Phineas clock", 0);
+  if (!chip || !cycles)
+    return;
+  phineas_reg_t *p = get_chip_data (chip);
+  nut_reg_t *nut = get_chip_data (sim->first_chip);
+  /* Match the persisted oscillator phase, with the same old-state fallback as
+     event_restore_completed. Subtraction before division avoids uint64 wrap. */
+  unsigned phase = p->update_counter;
+  if (phase < 1 || phase > PHINEAS_UPDATE_CYCLES)
+    phase = PHINEAS_UPDATE_CYCLES;
+  if (cycles < phase)
+    {
+      p->update_counter = phase - cycles;
+      return;
+    }
+  cycles -= phase;
+  uint64_t ticks = 1 + cycles / PHINEAS_UPDATE_CYCLES;
+  p->update_counter = PHINEAS_UPDATE_CYCLES - cycles % PHINEAS_UPDATE_CYCLES;
+  /* Raw register editing and legacy snapshots allow hexadecimal A-F digits.
+     One ordinary tick preserves their initial overflow/alarm comparisons and
+     normalizes each enabled value exactly as the cycle path does. Disabled
+     values are deliberately left untouched. Remaining work is still O(1). */
+  phineas_update (nut, p);
+  if (--ticks == 0)
+    return;
+  const uint64_t modulus = 100000000000000ull;
+  for (int sel = TIMER_A; sel <= TIMER_B; sel++)
+    if (phineas_get_status_bit (p, PS_CKAEN + sel))
+      {
+        uint64_t old = bcd_reg_to_binary (p->clock[sel], WSIZE);
+        uint64_t next = (old + ticks % modulus) % modulus;
+        bool wrapped = ticks >= modulus - old;
+        binary_to_bcd_reg (next, p->clock[sel], WSIZE);
+        if (wrapped)
+          phineas_set_status_bit (p, PS_DTZA + 2 * sel, true);
+        if (phineas_get_status_bit (p, PS_ALAEN + sel))
+          {
+            uint64_t alarm = bcd_reg_to_binary (p->alarm[sel], WSIZE);
+            /* Equal old/alarm is next reached after one complete revolution. */
+            uint64_t distance = alarm > old ? alarm - old : modulus - old + alarm;
+            /* Raw alarms beyond the clock width are unreachable once the
+               clock has normalized; the first tick above handled any initial
+               invalid-clock overflow comparison. */
+            if (alarm < modulus && ticks >= distance)
+              phineas_set_status_bit (p, PS_ALMA + 2 * sel, true);
+          }
+      }
+  if (phineas_get_status_bit (p, PS_ITEN))
+    {
+      uint64_t value = bcd_reg_to_binary (p->interval_timer, INTERVAL_WIDTH);
+      uint64_t terminal = bcd_reg_to_binary (p->it_terminal_count, INTERVAL_WIDTH);
+      /* Even a terminal count of zero (or an edited value >= terminal) resets
+         on the next tick in the single-cycle implementation. */
+      uint64_t first = terminal > value ? terminal - value : 1;
+      if (terminal > 100000)
+        /* Numeric conversion truncates to five decimal digits every tick.
+           A raw terminal >100000 is therefore never reached after the first
+           normalization. Exactly 100000 IS reached before that truncation. */
+        value = (value + ticks) % 100000;
+      else if (ticks >= first)
+        {
+          phineas_set_status_bit (p, PS_DTZIT, true);
+          value = terminal ? (ticks - first) % terminal : 0;
+        }
+      else
+        value += ticks;
+      binary_to_bcd_reg (value, p->interval_timer, INTERVAL_WIDTH);
+    }
+  phineas_update_ext_flags (nut, p);
+}
+
+
+void phineas_set_real_time (sim_t *sim, bool on)
+{
+  chip_t *chip = sim_find_chip (sim, "Phineas clock", 0);
+  if (chip)
+    ((phineas_reg_t *) get_chip_data (chip))->real_time = on;
+}
+
+bool phineas_one_centisecond_interval (sim_t *sim)
+{
+  nut_reg_t *nut = get_chip_data (sim->first_chip);
+  if (!nut->phineas_chip)
+    return false;
+  phineas_reg_t *p = get_chip_data (nut->phineas_chip);
+  return phineas_get_status_bit (p, PS_ITEN) &&
+         bcd_reg_to_binary (p->it_terminal_count, INTERVAL_WIDTH) == 1;
+}
+#endif
+
+
 static void phineas_reset (phineas_reg_t *phineas)
 {
   phineas_set_status_bit (phineas, PS_PUS, true);  // initial power-up
+#ifdef NP_NATIVE
+  phineas->update_counter = PHINEAS_UPDATE_CYCLES;
+#endif
 }
 
 
@@ -514,6 +644,10 @@ static void phineas_event_fn (sim_t      *sim,
       phineas_reset (phineas);
       break;
     case event_cycle:
+#ifdef NP_NATIVE
+      if (phineas->real_time)
+        break;
+#endif
       if ((--phineas->update_counter) == 0)
 	{
 	  phineas_update (nut_reg, phineas);
@@ -521,20 +655,30 @@ static void phineas_event_fn (sim_t      *sim,
 	}
       break;
     case event_sleep:
+#ifndef NP_NATIVE
       phineas->update_counter = PHINEAS_UPDATE_CYCLES;
+#endif
       break;
     case event_wake:
     case event_restore_completed:
+#ifdef NP_NATIVE
+      /* The native scheduler delivers event_cycle even while the CPU sleeps.
+         Waking or restoring must not add an extra centisecond or reset its
+         fractional phase. Older snapshots have no saved counter. */
+      if (phineas->update_counter < 1 ||
+          phineas->update_counter > PHINEAS_UPDATE_CYCLES)
+        phineas->update_counter = PHINEAS_UPDATE_CYCLES;
+      phineas_update_ext_flags (nut_reg, phineas);
+#else
       phineas_update (nut_reg, phineas);
       phineas->update_counter = PHINEAS_UPDATE_CYCLES;
+#endif
       break;
     case event_ram_select:
-      phineas->selected = false;
-      phineas_update_ext_flags (nut_reg, phineas); 
+      phineas_select (nut_reg, phineas, false);
       break;
     case event_periph_select:
-      phineas->selected = nut_reg->pf_addr == PFADDR_PHINEAS;
-      phineas_update_ext_flags (nut_reg, phineas);
+      phineas_select (nut_reg, phineas, nut_reg->pf_addr == PFADDR_PHINEAS);
       break;
     default:
       // warning ("phineas: unknown event %d\n", event);
@@ -557,6 +701,8 @@ chip_t *phineas_install (sim_t           *sim,
   nut_reg_t *nut_reg;
   phineas_reg_t *clock;
 
+  if (!NP_HAS_HP41) return NULL;
+
   if (sim->arch != ARCH_NUT)
     {
       fprintf (stderr, "Helios only supports Nut architecture\n");
@@ -565,6 +711,12 @@ chip_t *phineas_install (sim_t           *sim,
 
   nut_reg = get_chip_data (sim->first_chip);
   clock = alloc (sizeof (phineas_reg_t));
+#ifdef NP_NATIVE
+  /* A plug-in Time module can be installed after the simulator's reset.
+     Start its fractional phase and power-up status before any cycle/save. */
+  clock->sim = sim;
+  phineas_reset (clock);
+#endif
 
   nut_reg->pf_exists [PFADDR_PHINEAS] = 1;
   nut_reg->rd_n_fcn  [PFADDR_PHINEAS] = & phineas_rd_n;

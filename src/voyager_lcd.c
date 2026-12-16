@@ -35,6 +35,7 @@ MA 02111, USA.
 #include "voyager_lcd.h"
 #include "proc_int.h"
 #include "proc_nut.h"
+#include "lite_features.h"
 
 
 #define VOYAGER_LCD_DIGITS 11
@@ -47,12 +48,20 @@ MA 02111, USA.
 
 typedef struct
 {
+  bool valid;
+  uint16_t reg;
+  uint8_t bit;
+} voyager_segment_info_t;
+
+typedef struct
+{
   bool enable;
   int count;
 
   bool blink;
   bool blink_state;
   int blink_count;
+  voyager_segment_info_t map[VOYAGER_LCD_DIGITS][VOYAGER_LCD_SEGMENTS];
 } voyager_display_reg_t;
 
 
@@ -67,7 +76,10 @@ static reg_detail_t voyager_display_reg_detail [] =
 {
   //    name      field   bits radix get   set   arg
   VLR  ("enable", enable, 1,   2,    NULL, NULL, 0),
-  VLR  ("blink",  blink,  1,   2,    NULL, NULL, 0)
+  VLR  ("blink",  blink,  1,   2,    NULL, NULL, 0),
+  VLR  ("blink_state", blink_state, 1, 2, NULL, NULL, 0),
+  VLR  ("blink_count", blink_count, 8, 10, NULL, NULL, 0),
+  VLR  ("count", count, 4, 10, NULL, NULL, 0)
 };
 
 
@@ -167,16 +179,7 @@ static void voyager_display_reset (sim_t *sim)
 }
 
 
-typedef struct
-{
-  bool valid;
-  uint16_t reg;
-  uint8_t bit;
-} voyager_segment_info_t;
-
-static voyager_segment_info_t voyager_display_map[VOYAGER_LCD_DIGITS][VOYAGER_LCD_SEGMENTS];
-
-static void voyager_display_update (sim_t *sim, voyager_display_reg_t *display)
+static void voyager_display_draw (sim_t *sim, voyager_display_reg_t *display)
 {
   nut_reg_t *nut_reg = get_chip_data (sim->first_chip);
 
@@ -191,11 +194,11 @@ static void voyager_display_update (sim_t *sim, voyager_display_reg_t *display)
 	{
 	  for (segment = 0; segment <= 9; segment++)
 	    {
-	      if (! voyager_display_map[digit][segment].valid)
+	      if (! display->map[digit][segment].valid)
 		continue;
-	      int vreg = voyager_display_map [digit][segment].reg;
-	      int vdig = voyager_display_map [digit][segment].bit / 4;
-	      int vbit = 1 << (voyager_display_map [digit][segment].bit & 0x03);
+	      int vreg = display->map[digit][segment].reg;
+	      int vdig = display->map[digit][segment].bit / 4;
+	      int vbit = 1 << (display->map[digit][segment].bit & 0x03);
 	      if (nut_reg->ram[vreg][vdig] & vbit)
 		{
 		  if (segment == VOYAGER_LCD_SEGMENT_ANN)
@@ -206,16 +209,20 @@ static void voyager_display_update (sim_t *sim, voyager_display_reg_t *display)
 	    }
 	}
     }
+}
 
-  if (display->blink)
+static void voyager_display_update (sim_t *sim, voyager_display_reg_t *display)
+{
+  /* blink_state describes the phase currently on the glass, including the
+     last refresh of that phase. Change it only when drawing the next one. */
+  if (display->blink && !display->blink_count)
     {
-      display->blink_count--;
-      if (! display->blink_count)
-	{
-	  display->blink_state ^= 1;
-	  display->blink_count = VOYAGER_LCD_BLINK_DIVISOR;
-	}
+      display->blink_state ^= 1;
+      display->blink_count = VOYAGER_LCD_BLINK_DIVISOR;
     }
+  voyager_display_draw(sim, display);
+  if (display->blink)
+    display->blink_count--;
 }
 
 
@@ -264,8 +271,17 @@ static void voyager_display_event_fn (sim_t  *   sim,
 	/* going to deep sleep */
 	nut_reg->carry = 1;
       break;
-    case event_wake:
+    case event_restore_starting:
+      /* Defaults for older snapshots that recorded just the blink-enable bit. */
+      display->blink_state = true;
+      display->blink_count = VOYAGER_LCD_BLINK_DIVISOR;
+      break;
     case event_restore_completed:
+      voyager_set_display_state(sim, display->enable);
+      voyager_display_draw(sim, display);
+      sim_send_display_update_to_gui(sim);
+      break;
+    case event_wake:
       // force display update
       voyager_set_display_state (sim, display->enable);
       voyager_display_update (sim, display);
@@ -304,13 +320,55 @@ static void voyager_display_bitmap_read (nut_reg_t *nut_reg UNUSED,
 }
 
 
-static void voyager_display_init_lcd_map(sim_t *sim)
+// Display registers 9 and A of an R2D2 whose LCD driver is not bonded out
+// (the HP-15C's second chip, addresses 0x19-0x1a).  The ROM uses them as
+// scratch RAM, so bits 7 and up must read back as stored, and the low six
+// bits (which don't exist) read as a copy of bit 6.
+//
+// Two ROM facts pin this down:
+//  * The 15C self-test (ON/x) RAM-walks this chip with the patterns 0x55 and
+//    0xaa and corrects the expected value by +0x2a / -0x2a, i.e. 0x55 reads
+//    back as 0x7f and 0xaa as 0x80.  A bit-6 copy gives that.  (So does the
+//    older "complement of bit 7" model, because both test patterns have
+//    bit 6 = not bit 7 -- the patterns cannot tell the two apart.)
+//  * Register 0x1a bit 7 is the "keep imaginary X" flag of Complex mode:
+//    CLx and <- set it (ROM 06072), every other function leaves it clear, and
+//    RCL / digit entry with stack lift disabled (ROM 02216) test the whole
+//    nibble 1 for nonzero to decide whether to zero the imaginary X register
+//    (ROM 02203).  That needs nibble 1 to read 0 when bits 7 and 6 are 0, which
+//    "complement of bit 7" (nibble 1 never 0) does not give: with it,
+//    ENTER RCL n kept the old imaginary part (HP-15C Owner's Handbook sec. 11,
+//    "Stack Lift in Complex Mode": only CLx and <- keep it; AFH program 06).
+// The chip with the LCD keeps voyager_display_bitmap_read (low bits read as
+// zero), which the ON/divide display test relies on.
+static void voyager_unbonded_lcd_read (nut_reg_t *nut_reg,
+				       int addr,
+				       reg_t *reg)
+{
+  int i;
+  for (i = 0; i < WSIZE; i++)
+    (*reg) [i] = nut_reg->ram [addr] [i];
+
+  if ((*reg) [1] & 0x4)
+    {
+      (*reg) [1] = ((*reg) [1] & 0xc) | 0x3;
+      (*reg) [0] = 0xf;
+    }
+  else
+    {
+      (*reg) [1] &= 0xc;
+      (*reg) [0] = 0x0;
+    }
+}
+
+
+static void voyager_display_init_lcd_map(sim_t *sim, voyager_display_reg_t *display)
 {
   calcdef_t *calcdef = sim->calcdef;
   for (int digit = 0; digit < VOYAGER_LCD_DIGITS; digit++)
     for (int segment = 0; segment < VOYAGER_LCD_SEGMENTS; segment++)
       {
-	voyager_segment_info_t *info = & voyager_display_map[digit][segment];
+	voyager_segment_info_t *info = & display->map[digit][segment];
 	info->valid = calcdef_get_lcd_segment(calcdef,
 					      digit,
 					      segment,
@@ -331,15 +389,16 @@ chip_t *voyager_r2d2_install (sim_t           *sim,
 
   voyager_display_reg_t *display;
 
+  if (!NP_HAS_VOYAGER) return NULL;
+
   // Extra R2D2 chips, e.g., second chip in 15C, only provide memory,
   // so other than the memory, we don't "install" them.
   if (index == 0)
     {
-      voyager_display_init_lcd_map(sim);
-
       voyager_display_init_ops (sim);
 
       display = alloc (sizeof (voyager_display_reg_t));
+      voyager_display_init_lcd_map(sim, display);
 
       chip = install_chip (sim,
 			   module,
@@ -354,8 +413,10 @@ chip_t *voyager_r2d2_install (sim_t           *sim,
   sim->proc->create_ram (sim, io_base, 3);
   nut_reg->ram_read_fn  [io_base    ] = nut_ram_read_zero;
   nut_reg->ram_write_fn [io_base    ] = nut_ram_write_ignore;
-  nut_reg->ram_read_fn  [io_base + 1] = voyager_display_bitmap_read;
-  nut_reg->ram_read_fn  [io_base + 2] = voyager_display_bitmap_read;
+  nut_reg->ram_read_fn  [io_base + 1] = index ? voyager_unbonded_lcd_read
+                                              : voyager_display_bitmap_read;
+  nut_reg->ram_read_fn  [io_base + 2] = index ? voyager_unbonded_lcd_read
+                                              : voyager_display_bitmap_read;
 
   return chip;
 }
