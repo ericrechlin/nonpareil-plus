@@ -1,0 +1,97 @@
+# copied by tools/ul_6797.py from ../97/06 Wall & Ceiling Areas Estimate.script
+model: 67
+# (the 97 script without its printer switch and print: lines)
+source: HP-67/97 Users' Library Solutions: Home Construction Estimating, program 6, pages 24-25 (PDF pages 28-29), sample problem: the rooms of the dwelling (interior heights 7 and 6 ft), then the exterior walls (8 ft)
+# Each room: length ENTER width B ceiling, C wall, E gross, openings D net wall, E net area. R/S after B (closets, the
+# exterior) subtracts that ceiling from the ceiling total: the book's "(24)" and "(1512)" columns.
+# f A prints ceiling, wall, gross, openings, net wall and net totals (PRTX); the 97 checks the tape, both the last display
+# (after a wait: on the 67 each PRTX is an f -x- pause of a few seconds; with a 10 s wait the next key was lost there).
+keys: f E
+keys: 7 A                      => 7.00
+keys: 12 ENTER 14 B            => 168.00
+keys: C                        => 364.00
+keys: E                        => 532.00
+keys: 86 D                     => 278.00
+keys: E                        => 446.00
+keys: 8 ENTER 3 B              => 24.00
+keys: R/S                      => 24.00
+keys: C                        => 154.00
+keys: E                        => 178.00
+keys: 40 D                     => 114.00
+keys: E                        => 138.00
+keys: 8 ENTER 10 B             => 80.00
+keys: C                        => 252.00
+keys: E                        => 332.00
+keys: 73 D                     => 179.00
+keys: E                        => 259.00
+keys: 3 ENTER 7 B              => 21.00
+keys: C                        => 140.00
+keys: E                        => 161.00
+keys: 40 D                     => 100.00
+keys: E                        => 121.00
+keys: 3 ENTER 3 B              => 9.00
+keys: C                        => 84.00
+keys: E                        => 93.00
+keys: 20 D                     => 64.00
+keys: E                        => 73.00
+keys: 6 A                      => 6.00
+keys: 5 ENTER 10 B             => 50.00
+keys: C                        => 180.00
+keys: E                        => 230.00
+keys: 27 D                     => 153.00
+keys: E                        => 203.00
+keys: 7 A                      => 7.00
+keys: 12 ENTER 14 B            => 168.00
+keys: C                        => 364.00
+keys: E                        => 532.00
+keys: 86 D                     => 278.00
+keys: E                        => 446.00
+keys: 8 ENTER 3 B              => 24.00
+keys: R/S                      => 24.00
+keys: C                        => 154.00
+keys: E                        => 178.00
+keys: 40 D                     => 114.00
+keys: E                        => 138.00
+keys: 16 ENTER 14 B            => 224.00
+keys: C                        => 420.00
+keys: E                        => 644.00
+keys: 99 D                     => 321.00
+keys: E                        => 545.00
+keys: 4 ENTER 10 B             => 40.00
+keys: C                        => 196.00
+keys: E                        => 236.00
+keys: 20 D                     => 176.00
+keys: E                        => 216.00
+keys: 4 ENTER 4 B              => 16.00
+keys: C                        => 112.00
+keys: E                        => 128.00
+keys: 20 D                     => 92.00
+keys: E                        => 108.00
+keys: 16 ENTER 4 B             => 64.00
+keys: C                        => 280.00
+keys: E                        => 344.00
+keys: 204 D                    => 76.00
+keys: E                        => 140.00
+keys: 20 ENTER 14 B            => 280.00
+keys: C                        => 476.00
+keys: E                        => 756.00
+keys: 102 D                    => 374.00
+keys: E                        => 654.00
+keys: 14 ENTER 28 B            => 392.00
+keys: C                        => 588.00
+keys: E                        => 980.00
+keys: 103 D                    => 485.00
+keys: E                        => 877.00
+keys: f A
+wait: 40
+keys:                         => 4316.00  # display resumes 65 5
+keys: 8 A                      => 8.00
+keys: 54 ENTER 28 B            => 1512.00
+keys: R/S                      => 1512.00
+keys: C                        => 1312.00
+keys: E                        => 2824.00
+keys: 219 D                    => 1093.00
+keys: E                        => 2605.00
+keys: f A
+wait: 40
+keys:                         => 5409.00  # display resumes 65 5

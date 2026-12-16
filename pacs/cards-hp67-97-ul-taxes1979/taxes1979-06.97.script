@@ -1,0 +1,17 @@
+model: 97
+source: HP-67/97 Users' Library Solutions: 1979 Taxes, page 36 (PDF page 40), example: qualified 1st year wages 25,000, 1979 FUTA wages 100,000, qualified 2nd year wages 20,000
+# The printer is set to MAN so the tape holds only the PRTX output.
+switch: 1 0
+keys: 25000 A                  => 25000.00
+keys: 100000 B                 => 100000.00
+# C prints Form 5884 lines 2c, 3, 4, 6c, 7, 8, 9 and stops with line 9 shown.
+keys: 20000 C
+print: 25000.00 ***
+print: 30000.00 ***
+print: 25000.00 ***
+print: 20000.00 ***
+print: 12500.00 ***
+print: 5000.00 ***
+print: 17500.00 ***
+wait: 20
+keys:                          => 17500.00  # display resumes 55 7
