@@ -1,0 +1,280 @@
+{
+  "status": "PREPARED_NOT_EXECUTED_NO_GUI_ALLOCATION",
+  "mode": "adaptive",
+  "models": 5,
+  "scales": [
+    100,
+    75
+  ],
+  "scenarios": 32,
+  "expected": {
+    "000-65-portrait-100-STD01B.prog": "drawn",
+    "000-65-portrait-75-STD01B.prog": "drawn",
+    "001-65-landscape-100-STD01B.prog": "drawn",
+    "001-65-landscape-75-STD01B.prog": "drawn",
+    "002-67-portrait-100-CL01.xml": "drawn",
+    "002-67-portrait-75-CL01.xml": "drawn",
+    "003-67-landscape-100-CL01.xml": "drawn",
+    "003-67-landscape-75-CL01.xml": "drawn",
+    "004-97-adaptive-100-CL01.xml": "drawn",
+    "004-97-adaptive-75-CL01.xml": "drawn",
+    "005-67-portrait-100-taxes1979-01-1.xml": "text-only",
+    "005-67-portrait-75-taxes1979-01-1.xml": "text-only",
+    "006-67-landscape-100-taxes1979-01-1.xml": "text-only",
+    "006-67-landscape-75-taxes1979-01-1.xml": "text-only",
+    "007-97-adaptive-100-taxes1979-01-1.xml": "text-only",
+    "007-97-adaptive-75-taxes1979-01-1.xml": "text-only",
+    "008-67-portrait-100-SD12A.xml": "drawn",
+    "008-67-portrait-75-SD12A.xml": "drawn",
+    "009-67-landscape-100-SD12A.xml": "drawn",
+    "009-67-landscape-75-SD12A.xml": "drawn",
+    "010-97-adaptive-100-SD12A.xml": "drawn",
+    "010-97-adaptive-75-SD12A.xml": "drawn",
+    "011-67-portrait-100-SD12A-2.xml": "drawn",
+    "011-67-portrait-75-SD12A-2.xml": "drawn",
+    "012-67-landscape-100-SD12A-2.xml": "drawn",
+    "012-67-landscape-75-SD12A-2.xml": "drawn",
+    "013-97-adaptive-100-SD12A-2.xml": "drawn",
+    "013-97-adaptive-75-SD12A-2.xml": "drawn",
+    "014-65-portrait-100-Fin1-16A.prog": "drawn",
+    "014-65-portrait-75-Fin1-16A.prog": "drawn",
+    "015-65-landscape-100-Fin1-16A.prog": "drawn",
+    "015-65-landscape-75-Fin1-16A.prog": "drawn"
+  },
+  "expected_drawn_cases": [
+    "000-65-portrait-100-STD01B.prog",
+    "000-65-portrait-75-STD01B.prog",
+    "001-65-landscape-100-STD01B.prog",
+    "001-65-landscape-75-STD01B.prog",
+    "002-67-portrait-100-CL01.xml",
+    "002-67-portrait-75-CL01.xml",
+    "003-67-landscape-100-CL01.xml",
+    "003-67-landscape-75-CL01.xml",
+    "004-97-adaptive-100-CL01.xml",
+    "004-97-adaptive-75-CL01.xml",
+    "008-67-portrait-100-SD12A.xml",
+    "008-67-portrait-75-SD12A.xml",
+    "009-67-landscape-100-SD12A.xml",
+    "009-67-landscape-75-SD12A.xml",
+    "010-97-adaptive-100-SD12A.xml",
+    "010-97-adaptive-75-SD12A.xml",
+    "011-67-portrait-100-SD12A-2.xml",
+    "011-67-portrait-75-SD12A-2.xml",
+    "012-67-landscape-100-SD12A-2.xml",
+    "012-67-landscape-75-SD12A-2.xml",
+    "013-97-adaptive-100-SD12A-2.xml",
+    "013-97-adaptive-75-SD12A-2.xml",
+    "014-65-portrait-100-Fin1-16A.prog",
+    "014-65-portrait-75-Fin1-16A.prog",
+    "015-65-landscape-100-Fin1-16A.prog",
+    "015-65-landscape-75-Fin1-16A.prog"
+  ],
+  "expected_text_only_cases": [
+    "005-67-portrait-100-taxes1979-01-1.xml",
+    "005-67-portrait-75-taxes1979-01-1.xml",
+    "006-67-landscape-100-taxes1979-01-1.xml",
+    "006-67-landscape-75-taxes1979-01-1.xml",
+    "007-97-adaptive-100-taxes1979-01-1.xml",
+    "007-97-adaptive-75-taxes1979-01-1.xml"
+  ],
+  "skins": [
+    {
+      "model": "65",
+      "orientation": "portrait",
+      "kml": "models/65-adaptive/65.kml",
+      "face_size": [
+        344,
+        645
+      ]
+    },
+    {
+      "model": "65",
+      "orientation": "landscape",
+      "kml": "models/65-adaptive/65.kml",
+      "face_size": [
+        581,
+        350
+      ]
+    },
+    {
+      "model": "67",
+      "orientation": "portrait",
+      "kml": "models/67-adaptive/67.kml",
+      "face_size": [
+        344,
+        645
+      ]
+    },
+    {
+      "model": "67",
+      "orientation": "landscape",
+      "kml": "models/67-adaptive/67.kml",
+      "face_size": [
+        581,
+        350
+      ]
+    },
+    {
+      "model": "97",
+      "orientation": "adaptive",
+      "kml": "models/97-adaptive/97.kml",
+      "face_size": [
+        916,
+        810
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "collection": "cards-hp65-greendyk",
+      "card": "STD01B.prog",
+      "id": "STD01B",
+      "title": "Day of the Week",
+      "drawing": true,
+      "path": "cards/cards-hp65-greendyk--STD01B.prog/STD01B.prog"
+    },
+    {
+      "collection": "cards-hp67-97-clinical",
+      "card": "CL01.xml",
+      "id": "CL01",
+      "title": "Beer's Law (side 1/2)",
+      "drawing": true,
+      "path": "cards/cards-hp67-97-clinical--CL01.xml/CL01.xml"
+    },
+    {
+      "collection": "cards-ul-6797-2",
+      "card": "taxes1979-01-1.xml",
+      "id": "taxes1979-01-1",
+      "title": "01 Alternate Minimum Tax - Joint Returns (side 1/2)",
+      "drawing": false,
+      "path": "cards/cards-ul-6797-2--taxes1979-01-1.xml/taxes1979-01-1.xml"
+    },
+    {
+      "collection": "cards-hp67-97-standard",
+      "card": "SD12A.xml",
+      "id": "SD12A",
+      "title": "English-SI Conversions (independent side 1/2)",
+      "drawing": true,
+      "path": "cards/cards-hp67-97-standard--SD12A.xml/SD12A.xml"
+    },
+    {
+      "collection": "cards-hp67-97-standard",
+      "card": "SD12A-2.xml",
+      "id": "SD12A-2",
+      "title": "English-SI Conversions (independent side 2/2)",
+      "drawing": true,
+      "path": "cards/cards-hp67-97-standard--SD12A-2.xml/SD12A-2.xml"
+    },
+    {
+      "collection": "cards-hp65-finance",
+      "card": "Fin1-16A.prog",
+      "id": "Fin1-16A",
+      "title": "Direct Reduction Loan; Accumulated Interest / Remaining Balance",
+      "drawing": true,
+      "path": "cards/cards-hp65-finance--Fin1-16A.prog/Fin1-16A.prog"
+    }
+  ],
+  "checks": [
+    "text band identical outside the band",
+    "a click with no drawing is ignored",
+    "the drawing paints the band",
+    "a click switches drawing <-> text (identical pixels each way)",
+    "setting OFF (2107) -> text, a click shows the drawing",
+    "setting ON -> the drawing",
+    "eject restores the skin"
+  ],
+  "captures_per_scenario": [
+    "text.bmp (band)",
+    "drawn.bmp (band)",
+    "click-text.bmp (band)",
+    "setting-off.bmp (band)",
+    "drawn-surface.bmp (full backing surface)",
+    "long-title.bmp (band)"
+  ],
+  "windows_root": "C:\\Users\\user\\AppData\\Local\\Temp\\np-card-visual-20261118-drawn2",
+  "shell_commit": "a82c2d075662f0ef63aa7f5335b3f63a6fb52f39",
+  "runtime_commit": "a82c2d075662f0ef63aa7f5335b3f63a6fb52f39",
+  "shell_source_sha256": "7bf38a0bd9cd397e6ec862d76f2d33658e4e7e577e70d2038625c56744b19ac7",
+  "shell_base_setup": "legacy HALFTONE",
+  "build_id": "859562a6a44dc997695b40e9928fff8b5d404f659789f818e70476a5adb5d527",
+  "build_sources_sha256": {
+    "tests/win32_card_visual.c": "f189574fb11f38f3e5e9616a92ba0bfe118297b7c408ff88899b14baaa4a085d",
+    "native/win32_cards.h": "13732772cf8bb2bfd4d33bc23e3682c1d118f30f362e78d4fe8803a69377df19",
+    "native/card_presentation.c": "6857f5c803a1f52d4d6dff1bda2f82f8c4fe8d02e5c2d3c53eb5ce22e4ea8958",
+    "native/card_presentation.h": "4dea9450df8ff3a56d3aaf44b6ab444ef37d66e4330c039be1bc9cd6b75312d0",
+    "native/card_text.c": "a1a19d22ad27b18f61967263d60da1452fcb0a21c63d6fca9b2cbd2096581c1b",
+    "native/card_text.h": "21e7108866ccd8d171f527e3fc47c42d2e35e2a5ce84135541b0d4d5e3b956bf",
+    "native/win32_card_text.h": "e18c160bb69df6fa7dcad5a0f3f70d90fcd18ddfd49f0148eb08310c51ee0899",
+    "native/card_vector.c": "bdedbc84ebbc74de484f80e78646c7d67aa8ebe14988f4119f507f14d14f3d91",
+    "native/card_vector.h": "0110aabea1e25547788eb953346f24d3a2650b192f8900f44338486a5526f427"
+  },
+  "executable_sha256": "9131fc1b1e1f389a120a09fc3b6adbc68f0a1e76f77e4edd52755792460c0c97",
+  "asset_suffix_allowlist": [
+    ".kml",
+    ".mod",
+    ".ncd",
+    ".obj",
+    ".png",
+    ".raw"
+  ],
+  "approved_model_files": 17,
+  "input_bytes": 3756592,
+  "internal_seconds": 180,
+  "outer_seconds": 190,
+  "artifact_cap_bytes": 536870912,
+  "sha256": {
+    "cards/cards-hp65-finance--Fin1-16A.prog/Fin1-16A.prog": "972c383514b97b8d92728361051f82ea3ffb143391e7f75202d0a4404a4efb0d",
+    "cards/cards-hp65-finance--Fin1-16A.prog/Fin1-16A.prog.vector": "4dbadab49bf8b7a549fadb841c4e9293164b84149f66f7834d1e5fcb2774d9ea",
+    "cards/cards-hp65-finance--Fin1-16A.prog/manifest.xml": "69de48fd5bb87faea6cfa57946dab9a968fe182974095b7df5e9525a55dab981",
+    "cards/cards-hp65-greendyk--STD01B.prog/STD01B.prog": "082c10c66755a29f05bb1c345717c102267690869a166b9e64a868637e2486cd",
+    "cards/cards-hp65-greendyk--STD01B.prog/STD01B.prog.vector": "4a782172912799f1a9dc39e2594943a42f6bcf63771fc087f7bacfe9773d968a",
+    "cards/cards-hp65-greendyk--STD01B.prog/manifest.xml": "88d305ef30a587bd9aa45d9dd3b0ce441f73538dc1d32bb15419a6e529f05424",
+    "cards/cards-hp67-97-clinical--CL01.xml/CL01.xml": "c28d1ecb2dc3db3a4a5caada109fa47e5dfb92dc402383508da5411a72349192",
+    "cards/cards-hp67-97-clinical--CL01.xml/CL01.xml.vector": "d11b91bb5634a06619787d16da371212bb40d256c5a36b3a5b51e717d7e934cc",
+    "cards/cards-hp67-97-clinical--CL01.xml/manifest.xml": "75ccd953b7fb6fb34706b488096c799aa909ee106b0eb9317a65b1ec03aa1bda",
+    "cards/cards-hp67-97-standard--SD12A-2.xml/SD12A-2.xml": "a46e3361d3c43adc7fa3d13136bad31d76709ed6db0b180d1dba3f60be57abf4",
+    "cards/cards-hp67-97-standard--SD12A-2.xml/SD12A-2.xml.vector": "e203403d73055e9d66d8ae1ec104551dd4ab31945b4adeb3d19a02385867a5f1",
+    "cards/cards-hp67-97-standard--SD12A-2.xml/manifest.xml": "f687f77896da51004859d2ece96b8aa847d2043c093d47304e13091285e72ead",
+    "cards/cards-hp67-97-standard--SD12A.xml/SD12A.xml": "3a42c99f2d1fe460d38857d136df05a49f44a8a17ea5dcba6759d5de56f8defa",
+    "cards/cards-hp67-97-standard--SD12A.xml/SD12A.xml.vector": "9ebd5cff1b83d6faabe5f0d558f1dcc379a95a9dea01393e779111e90d4ecee5",
+    "cards/cards-hp67-97-standard--SD12A.xml/manifest.xml": "ba235ff9e2d72bd6606637d8ac1b7388ea06e99508b701212953e00d2ae29307",
+    "cards/cards-ul-6797-2--taxes1979-01-1.xml/manifest.xml": "62a4966af4978f91512e5e69a9154048fd661085e5f224765d78dd1c7462a6ef",
+    "cards/cards-ul-6797-2--taxes1979-01-1.xml/taxes1979-01-1.xml": "bef31171bbe14ae77b16162c791f1f7442543572ac6637e5edf170066a9c71d8",
+    "cases.tsv": "8bbc984fe29f6172c791c019703ef03d3d05425f863a81381d2b5b00adacda9f",
+    "models/65-adaptive/65-landscape.face": "6c22c5ee611509b8786bbdd6ed8217f646cfa85f9bdf170b239b4f80105ef625",
+    "models/65-adaptive/65.face": "3f18a843efbc862ccdeeb2776fe07ad2e5608b39364bac1c86c363485876ed85",
+    "models/65-adaptive/65.kml": "6f045f7e20f52d82fa82baae97935e7c3fa3328f5fd3cb5187d318a521348c6b",
+    "models/65-adaptive/65.ncd": "f0025cc443c2d524780e350ee3e131c63ca4163a6f3f96e72635b41ea7f497b3",
+    "models/65-adaptive/NonpareilHeros-65.ttf": "5066c14925abc047b42fad5e06478c56342cda9d86298f1740f5b1584c32aef3",
+    "models/65-adaptive/NonpareilHeros-Bold-65.ttf": "7a7cea8847950997bf483e47be3801fd21333e7faf3bf808ff4339a8ee30be28",
+    "models/67-adaptive/67-landscape.face": "7164c34e9182ff8cd2411f4b24f711414583a59ee5e08ae90675b1a0dfe84015",
+    "models/67-adaptive/67.face": "6e72ce86f0a32cf55ed4459111b69ce0fb591aa67ecaabc694964a070ca31405",
+    "models/67-adaptive/67.kml": "b982d032b21f82c0f23db993617ac1bb0c36dcfbdfd3dcedf83cc11a94250281",
+    "models/67-adaptive/67.ncd": "97467126d1e73fdcbfff1f4f62331cf3fa9867a399c7aa7e0dc6c128cb2f8955",
+    "models/67-adaptive/NonpareilHeros-67.ttf": "a2bf924ed436d7b6e3856c005a793e00033195793a30f55aa2ecb8919dd9b5a8",
+    "models/67-adaptive/NonpareilHeros-Bold-67.ttf": "dc3cafd559b3413a0f53ad7be3063c3d955bbb15a1e59080b5561d651bd8c488",
+    "models/97-adaptive/97.face": "efff4fd08038f4f38d9abd73830955b4523633dfd152d34460857ef028645814",
+    "models/97-adaptive/97.kml": "504be55dba54d14833705ba2055a8e60de5e12e214ab51b28ff0bfef196078e2",
+    "models/97-adaptive/97.ncd": "8c7dc3474c32371aff4d35243d1eff1723c541ad35b18ebe1a4e9d6c3068d507",
+    "models/97-adaptive/NonpareilHeros-97.ttf": "7b9c70fcec95fda8e0a203afd9105f73c3a5a2fb33fb46372dac34de6285c3a4",
+    "models/97-adaptive/NonpareilHeros-Bold-97.ttf": "df91b2f272b27764e161be441d5ec8b1a604212b77790da6a84532f07813b926",
+    "np-win32-card-visual-test.exe": "9131fc1b1e1f389a120a09fc3b6adbc68f0a1e76f77e4edd52755792460c0c97",
+    "registry_guard.ps1": "8d18b71b86e1be0d4858e19fa1d810896e06fe086d5957ce39fd3e4a202f7d60",
+    "run_card_visual.ps1": "0b9d6c96b55a76027aca453cc1b8a6d036024fa97e5b6651736add912273307f",
+    "shell-reference.c": "7bf38a0bd9cd397e6ec862d76f2d33658e4e7e577e70d2038625c56744b19ac7",
+    "source-reference/cards-hp65-finance-manifest.xml": "4e97ec53f2246d21a5632d836d0c4e784c84d2895e3771327382bb16067fe2eb",
+    "source-reference/cards-hp65-greendyk-manifest.xml": "ffe7ed9679566e9145da7899c71b22ae1f3eaed9bbf4bd1f2305baf9398d29fc",
+    "source-reference/cards-hp67-97-clinical-manifest.xml": "e32e4dcd10b295310301bd061d59d7113053c6709482d689a838ab1bff49a7d6",
+    "source-reference/cards-hp67-97-standard-manifest.xml": "56389adcc56e24912bfb5274901f3379807021636f51f22bbf6d3608a8306f6a",
+    "source-reference/cards-ul-6797-2-manifest.xml": "795f1bcb3737cfaee45191409aced1565dcc03cec4e103c69c2ec93fdb33834f",
+    "source-reference/native/card_presentation.c": "6857f5c803a1f52d4d6dff1bda2f82f8c4fe8d02e5c2d3c53eb5ce22e4ea8958",
+    "source-reference/native/card_presentation.h": "4dea9450df8ff3a56d3aaf44b6ab444ef37d66e4330c039be1bc9cd6b75312d0",
+    "source-reference/native/card_text.c": "a1a19d22ad27b18f61967263d60da1452fcb0a21c63d6fca9b2cbd2096581c1b",
+    "source-reference/native/card_text.h": "21e7108866ccd8d171f527e3fc47c42d2e35e2a5ce84135541b0d4d5e3b956bf",
+    "source-reference/native/card_vector.c": "bdedbc84ebbc74de484f80e78646c7d67aa8ebe14988f4119f507f14d14f3d91",
+    "source-reference/native/card_vector.h": "0110aabea1e25547788eb953346f24d3a2650b192f8900f44338486a5526f427",
+    "source-reference/native/win32_card_text.h": "e18c160bb69df6fa7dcad5a0f3f70d90fcd18ddfd49f0148eb08310c51ee0899",
+    "source-reference/native/win32_cards.h": "13732772cf8bb2bfd4d33bc23e3682c1d118f30f362e78d4fe8803a69377df19",
+    "source-reference/tests/win32_card_visual.c": "f189574fb11f38f3e5e9616a92ba0bfe118297b7c408ff88899b14baaa4a085d"
+  }
+}

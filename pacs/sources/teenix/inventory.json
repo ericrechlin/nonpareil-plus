@@ -1,0 +1,2918 @@
+[
+  {
+    "url": "https://www.teenix.org/HP-67%20Math%20Pac%20I.zip",
+    "sha256": "9d747f06e9ef13875879ddeebede54b3267c7fe73adef7459292910686c3437c",
+    "bytes": 240716,
+    "members": [
+      {
+        "name": "HP-67 Math Pac I/67-Math Card List.txt",
+        "bytes": 1613
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L01a.hpp",
+        "bytes": 924
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L01b.hpp",
+        "bytes": 916
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L02a.hpp",
+        "bytes": 925
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L02b.hpp",
+        "bytes": 904
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L03a.hpp",
+        "bytes": 927
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L03b.hpp",
+        "bytes": 886
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L04a.hpp",
+        "bytes": 940
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L04b.hpp",
+        "bytes": 867
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L05a.hpp",
+        "bytes": 923
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L05b.hpp",
+        "bytes": 868
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L06a.hpp",
+        "bytes": 907
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L06b.hpp",
+        "bytes": 906
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L07a.hpp",
+        "bytes": 924
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L07b.hpp",
+        "bytes": 927
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L07c.hpp",
+        "bytes": 908
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L07d.hpp",
+        "bytes": 909
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L08a.hpp",
+        "bytes": 920
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L08b.hpp",
+        "bytes": 863
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L09a.hpp",
+        "bytes": 951
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L10a.hpp",
+        "bytes": 892
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L10b.hpp",
+        "bytes": 911
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L11a.hpp",
+        "bytes": 939
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L11b.hpp",
+        "bytes": 890
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L12a.hpp",
+        "bytes": 908
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L12b.hpp",
+        "bytes": 868
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L13a.hpp",
+        "bytes": 913
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L13b.hpp",
+        "bytes": 914
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L14a.hpp",
+        "bytes": 909
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L14b.hpp",
+        "bytes": 891
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L15a.hpp",
+        "bytes": 873
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L15b.hpp",
+        "bytes": 903
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L16a.hpp",
+        "bytes": 951
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L16b.hpp",
+        "bytes": 899
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L17a.hpp",
+        "bytes": 874
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L17b.hpp",
+        "bytes": 862
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L18a.hpp",
+        "bytes": 930
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L18b.hpp",
+        "bytes": 901
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L19a.hpp",
+        "bytes": 901
+      },
+      {
+        "name": "HP-67 Math Pac I/67-Math L19b.hpp",
+        "bytes": 864
+      },
+      {
+        "name": "HP-67 Math Pac I/Blank.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L01.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L01.txt",
+        "bytes": 6298
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L02.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L02.txt",
+        "bytes": 6265
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L03.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L03.txt",
+        "bytes": 6173
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L04.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L04.txt",
+        "bytes": 6063
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L05.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L05.txt",
+        "bytes": 6091
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L06.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L06.txt",
+        "bytes": 6273
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L07A1.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L07A1.txt",
+        "bytes": 6309
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L07A2.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L07A2.txt",
+        "bytes": 6268
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L08.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L08.txt",
+        "bytes": 6016
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L09.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L09.txt",
+        "bytes": 6115
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L10.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L10.txt",
+        "bytes": 5972
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L11.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L11.txt",
+        "bytes": 6122
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L12.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L12.txt",
+        "bytes": 6033
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L13.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L13.txt",
+        "bytes": 6405
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L14.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L14.txt",
+        "bytes": 6233
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L15.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L15.txt",
+        "bytes": 6230
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L16.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L16.txt",
+        "bytes": 6194
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L17.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L17.txt",
+        "bytes": 5808
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L18.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L18.txt",
+        "bytes": 6210
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L19.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Math Pac I/Math L19.txt",
+        "bytes": 6042
+      },
+      {
+        "name": "HP-67 Math Pac I A4.pdf",
+        "bytes": 92548
+      },
+      {
+        "name": "HP-67 Math Pac I US Letter.pdf",
+        "bytes": 90803
+      },
+      {
+        "name": "keycodes67.py",
+        "bytes": 7857
+      }
+    ],
+    "archive_name": "HP-67 Math Pac I.zip"
+  },
+  {
+    "url": "https://www.teenix.org/HP-67%20Standard%20Pac.zip",
+    "sha256": "bc25f2170cbd794ff1a102ff9fa0e940bfe907c5b4cc22e2a5f990b4823c0462",
+    "bytes": 137668,
+    "members": [
+      {
+        "name": "HP-67 Standard Pac.pdf",
+        "bytes": 88753
+      },
+      {
+        "name": "SD1-01A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "SD1-01A.txt",
+        "bytes": 7443
+      },
+      {
+        "name": "SD1-01A_1 Moving Average.hpp",
+        "bytes": 916
+      },
+      {
+        "name": "SD1-01A_2 Moving Average.hpp",
+        "bytes": 848
+      },
+      {
+        "name": "SD1-02A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "SD1-02A.txt",
+        "bytes": 7438
+      },
+      {
+        "name": "SD1-02A_1 Tabulator.hpp",
+        "bytes": 911
+      },
+      {
+        "name": "SD1-02A_2 Tabulator.hpp",
+        "bytes": 876
+      },
+      {
+        "name": "SD1-03A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "SD1-03A.txt",
+        "bytes": 7442
+      },
+      {
+        "name": "SD1-03A_1 Curve Fitting.hpp",
+        "bytes": 923
+      },
+      {
+        "name": "SD1-03A_2 Curve Fitting.hpp",
+        "bytes": 896
+      },
+      {
+        "name": "SD1-04A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "SD1-04A.txt",
+        "bytes": 7447
+      },
+      {
+        "name": "SD1-04A_1 Calendar Functions.hpp",
+        "bytes": 893
+      },
+      {
+        "name": "SD1-04A_2 Calendar Functions.hpp",
+        "bytes": 887
+      },
+      {
+        "name": "SD1-05A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "SD1-05A.txt",
+        "bytes": 7459
+      },
+      {
+        "name": "SD1-05A_1 Annuities and Compound Amounts.hpp",
+        "bytes": 917
+      },
+      {
+        "name": "SD1-05A_2 Annuities and Compound Amounts.hpp",
+        "bytes": 905
+      },
+      {
+        "name": "SD1-06A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "SD1-06A.txt",
+        "bytes": 7438
+      },
+      {
+        "name": "SD1-06A_1 Follow Me.hpp",
+        "bytes": 929
+      },
+      {
+        "name": "SD1-06A_2 Follow Me.hpp",
+        "bytes": 864
+      },
+      {
+        "name": "SD1-07A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "SD1-07A.txt",
+        "bytes": 7447
+      },
+      {
+        "name": "SD1-07A_1 Triangle Solutions.hpp",
+        "bytes": 914
+      },
+      {
+        "name": "SD1-07A_2 Triangle Solutions.hpp",
+        "bytes": 887
+      },
+      {
+        "name": "SD1-08A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "SD1-08A.txt",
+        "bytes": 7445
+      },
+      {
+        "name": "SD1-08A_1 Vector Operations.hpp",
+        "bytes": 913
+      },
+      {
+        "name": "SD1-08A_2 Vector Operations.hpp",
+        "bytes": 892
+      },
+      {
+        "name": "SD1-09A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "SD1-09A.txt",
+        "bytes": 7450
+      },
+      {
+        "name": "SD1-09A_1 Polynomial Evaluation.hpp",
+        "bytes": 912
+      },
+      {
+        "name": "SD1-09A_2 Polynomial Evaluation.hpp",
+        "bytes": 905
+      },
+      {
+        "name": "SD1-10A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "SD1-10A.txt",
+        "bytes": 7446
+      },
+      {
+        "name": "SD1-10A_1 Matrix Operations.hpp",
+        "bytes": 898
+      },
+      {
+        "name": "SD1-10A_2 Matrix Operations.hpp",
+        "bytes": 908
+      },
+      {
+        "name": "SD1-11B.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "SD1-11B.txt",
+        "bytes": 7454
+      },
+      {
+        "name": "SD1-11B_1 Calculus and Roots of f(x).hpp",
+        "bytes": 934
+      },
+      {
+        "name": "SD1-12A_1 English-SI Conversions.hpp",
+        "bytes": 893
+      },
+      {
+        "name": "SD1-12A_1.txt",
+        "bytes": 7459
+      },
+      {
+        "name": "SD1-12A_2 English-SI Conversions.hpp",
+        "bytes": 888
+      },
+      {
+        "name": "SD1-12A_2.txt",
+        "bytes": 7459
+      },
+      {
+        "name": "SD1-12A1.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "SD1-12A2.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "SD1-13A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "SD1-13A.txt",
+        "bytes": 7447
+      },
+      {
+        "name": "SD1-13A_1 Arithmetic Teacher.hpp",
+        "bytes": 908
+      },
+      {
+        "name": "SD1-13A_2 Arithmetic Teacher.hpp",
+        "bytes": 892
+      },
+      {
+        "name": "SD1-14A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "SD1-14A.txt",
+        "bytes": 7447
+      },
+      {
+        "name": "SD1-14A_1 Moon Rocket Lander.hpp",
+        "bytes": 875
+      },
+      {
+        "name": "SD1-15A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "SD1-15A.txt",
+        "bytes": 7447
+      },
+      {
+        "name": "SD1-15A_1 Diagnostic Program.hpp",
+        "bytes": 918
+      },
+      {
+        "name": "SD1-15A_2 Diagnostic Program.hpp",
+        "bytes": 923
+      }
+    ],
+    "archive_name": "HP-67 Standard Pac.zip"
+  },
+  {
+    "url": "https://www.teenix.org/Business%20Decisions%20Pac.zip",
+    "sha256": "43e924b46029f92672db6e214cd653c32d5ba4ed585156137de363bca062a155",
+    "bytes": 69534,
+    "members": [
+      {
+        "name": "BD1-01B_1 Internal Rate Of Return.hpp",
+        "bytes": 931
+      },
+      {
+        "name": "BD1-01B_2 Internal Rate Of Return.hpp",
+        "bytes": 885
+      },
+      {
+        "name": "BD1-02B.txt",
+        "bytes": 7199
+      },
+      {
+        "name": "BD1-02B_1 IRR--Groups.hpp",
+        "bytes": 914
+      },
+      {
+        "name": "BD1-02B_2 IRR--Groups.hpp",
+        "bytes": 878
+      },
+      {
+        "name": "BD1-03A.txt",
+        "bytes": 7195
+      },
+      {
+        "name": "BD1-03A_1 DCF-NPV.hpp",
+        "bytes": 888
+      },
+      {
+        "name": "BD1-04A.txt",
+        "bytes": 7225
+      },
+      {
+        "name": "BD1-04A_1 Direct Reduction Loans,Sinking Fund.hpp",
+        "bytes": 938
+      },
+      {
+        "name": "BD1-04A_2 Direct Reduction Loans,Sinking Fund.hpp",
+        "bytes": 900
+      },
+      {
+        "name": "BD1-05A.txt",
+        "bytes": 7219
+      },
+      {
+        "name": "BD1-05A_1 Accumulated Int,Remaining Bal.hpp",
+        "bytes": 896
+      },
+      {
+        "name": "BD1-05A_2 Accumulated Int,Remaining Bal.hpp",
+        "bytes": 872
+      },
+      {
+        "name": "BD1-06A.txt",
+        "bytes": 7208
+      },
+      {
+        "name": "BD1-06A_1 Wrap-Around Mortgage.hpp",
+        "bytes": 892
+      },
+      {
+        "name": "BD1-06A_2 Wrap-Around Mortgage.hpp",
+        "bytes": 866
+      },
+      {
+        "name": "BD1-07A.txt",
+        "bytes": 7210
+      },
+      {
+        "name": "BD1-07A_1 Const Pmt To Principal.hpp",
+        "bytes": 924
+      },
+      {
+        "name": "BD1-08A.txt",
+        "bytes": 7209
+      },
+      {
+        "name": "BD1-08A_1 Add-On,Rule Of 78's.hpp",
+        "bytes": 883
+      },
+      {
+        "name": "BD1-08A_2 Add-On,Rule Of 78's.hpp",
+        "bytes": 870
+      },
+      {
+        "name": "BD1-09A.txt",
+        "bytes": 7209
+      },
+      {
+        "name": "BD1-09A_1 Savings Plan - Leases.hpp",
+        "bytes": 926
+      },
+      {
+        "name": "BD1-09A_2 Savings Plan - Leases.hpp",
+        "bytes": 898
+      },
+      {
+        "name": "BD1-10A.txt",
+        "bytes": 7204
+      },
+      {
+        "name": "BD1-10A_1 Advance Payments.hpp",
+        "bytes": 876
+      },
+      {
+        "name": "BD1-10A_2 Advance Payments.hpp",
+        "bytes": 852
+      },
+      {
+        "name": "BD1-11A.txt",
+        "bytes": 7208
+      },
+      {
+        "name": "BD1-11A_1 Savings, Diff Per-Yr.hpp",
+        "bytes": 911
+      },
+      {
+        "name": "BD1-11A_2 Savings, Diff Per-Yr.hpp",
+        "bytes": 878
+      },
+      {
+        "name": "BD1-12A.txt",
+        "bytes": 7207
+      },
+      {
+        "name": "BD1-12A_1 Simple Int,Int Conv.hpp",
+        "bytes": 937
+      },
+      {
+        "name": "BD1-12A_2 Simple Int,Int Conv.hpp",
+        "bytes": 898
+      },
+      {
+        "name": "BD1-13A.txt",
+        "bytes": 7210
+      },
+      {
+        "name": "BD1-13A_1 Depreciation Schedules.hpp",
+        "bytes": 921
+      },
+      {
+        "name": "BD1-13A_2 Depreciation Schedules.hpp",
+        "bytes": 914
+      },
+      {
+        "name": "BD1-14A.txt",
+        "bytes": 7206
+      },
+      {
+        "name": "BD1-14A_1 Days Between Dates.hpp",
+        "bytes": 886
+      },
+      {
+        "name": "BD1-14A_2 Days Between Dates.hpp",
+        "bytes": 859
+      },
+      {
+        "name": "BD1-15A.txt",
+        "bytes": 7208
+      },
+      {
+        "name": "BD1-15A_1 Bond Price And Yield.hpp",
+        "bytes": 894
+      },
+      {
+        "name": "BD1-15A_2 Bond Price And Yield.hpp",
+        "bytes": 873
+      },
+      {
+        "name": "BD1-16A.txt",
+        "bytes": 7230
+      },
+      {
+        "name": "BD1-16A_1 Interest At Maturity,Discounted Securities.hpp",
+        "bytes": 947
+      },
+      {
+        "name": "BD1-16A_2 Interest At Maturity,Discounted Securities.hpp",
+        "bytes": 911
+      },
+      {
+        "name": "BD1-17A.txt",
+        "bytes": 7208
+      },
+      {
+        "name": "BD1-17A_1 Linear - Exponential.hpp",
+        "bytes": 898
+      },
+      {
+        "name": "BD1-17A_2 Linear - Exponential.hpp",
+        "bytes": 908
+      },
+      {
+        "name": "BD1-18A.txt",
+        "bytes": 7214
+      },
+      {
+        "name": "BD1-18A_1 Multiple Linear Regression.hpp",
+        "bytes": 920
+      },
+      {
+        "name": "BD1-18A_2 Multiple Linear Regression.hpp",
+        "bytes": 918
+      },
+      {
+        "name": "BD1-19A.txt",
+        "bytes": 7207
+      },
+      {
+        "name": "BD1-19A_1 Break-Even Analysis.hpp",
+        "bytes": 918
+      },
+      {
+        "name": "BD1-20A.txt",
+        "bytes": 7197
+      },
+      {
+        "name": "BD1-20A_1 Invoicing.hpp",
+        "bytes": 924
+      },
+      {
+        "name": "BD1-21A.txt",
+        "bytes": 7225
+      },
+      {
+        "name": "BD1-21A_1 Payroll.hpp",
+        "bytes": 918
+      },
+      {
+        "name": "BD1-21A_2 Payroll.hpp",
+        "bytes": 866
+      },
+      {
+        "name": "BD1-22A.txt",
+        "bytes": 7197
+      },
+      {
+        "name": "BD1-22A_1 Inventory.hpp",
+        "bytes": 909
+      },
+      {
+        "name": "BDP2201.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "BDP0101.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "BDP0201.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "BDP0301.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "BDP0401.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "BDP0501.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "BDP0601.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "BDP0701.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "BDP0801.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "BDP0901.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "BDP1001.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "BDP1101.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "BDP1201.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "BDP1301.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "BDP1401.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "BDP1501.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "BDP1601.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "BDP1701.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "BDP1801.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "BDP1901.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "BDP2001.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "BDP2101.bmp",
+        "bytes": 22734
+      }
+    ],
+    "archive_name": "Business Decisions Pac.zip"
+  },
+  {
+    "url": "https://www.teenix.org/HP-67%20ME%20Pac.zip",
+    "sha256": "69f3b9cc851402af6751d143f79424e2bf9a7910c99746ed95e1032400cbffd4",
+    "bytes": 188935,
+    "members": [
+      {
+        "name": "Blank.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 ME Pac.pdf",
+        "bytes": 94369
+      },
+      {
+        "name": "ME1-01A1.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-01A1.txt",
+        "bytes": 7454
+      },
+      {
+        "name": "ME1-01A1_1 Vector Statics.hpp",
+        "bytes": 909
+      },
+      {
+        "name": "ME1-01A1_2 Vector Statics.hpp",
+        "bytes": 856
+      },
+      {
+        "name": "ME1-02A1.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-02A1.txt",
+        "bytes": 7467
+      },
+      {
+        "name": "ME1-02A1_1 Section Properties - Input.hpp",
+        "bytes": 906
+      },
+      {
+        "name": "ME1-02A1_2 Section Properties - Input.hpp",
+        "bytes": 878
+      },
+      {
+        "name": "ME1-02A2.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-02A2.txt",
+        "bytes": 7468
+      },
+      {
+        "name": "ME1-02A2_1 Section Properties - Output.hpp",
+        "bytes": 911
+      },
+      {
+        "name": "ME1-02A2_2 Section Properties - Output.hpp",
+        "bytes": 877
+      },
+      {
+        "name": "ME1-03A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-03A.txt",
+        "bytes": 7460
+      },
+      {
+        "name": "ME1-03A_1 Stress On An Element.hpp",
+        "bytes": 919
+      },
+      {
+        "name": "ME1-03A_2 Stress On An Element.hpp",
+        "bytes": 874
+      },
+      {
+        "name": "ME1-04A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-04A.txt",
+        "bytes": 7472
+      },
+      {
+        "name": "ME1-04A_1 Soderberg's Equation For Fatigue.hpp",
+        "bytes": 925
+      },
+      {
+        "name": "ME1-04A_2 Soderberg's Equation For Fatigue.hpp",
+        "bytes": 895
+      },
+      {
+        "name": "ME1-05A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-05A.txt",
+        "bytes": 7456
+      },
+      {
+        "name": "ME1-05A_1 Cantilever Beams.hpp",
+        "bytes": 899
+      },
+      {
+        "name": "ME1-05A_2 Cantilever Beams.hpp",
+        "bytes": 890
+      },
+      {
+        "name": "ME1-06A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-06A.txt",
+        "bytes": 7462
+      },
+      {
+        "name": "ME1-06A_1 Simply Supported Beams.hpp",
+        "bytes": 893
+      },
+      {
+        "name": "ME1-06A_2 Simply Supported Beams.hpp",
+        "bytes": 890
+      },
+      {
+        "name": "ME1-07A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-07A.txt",
+        "bytes": 7464
+      },
+      {
+        "name": "ME1-07A_1 Beams Fixed At Both Ends.hpp",
+        "bytes": 902
+      },
+      {
+        "name": "ME1-07A_2 Beams Fixed At Both Ends.hpp",
+        "bytes": 899
+      },
+      {
+        "name": "ME1-08A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-08A.txt",
+        "bytes": 7464
+      },
+      {
+        "name": "ME1-08A_1 Propped Cantilever Beams.hpp",
+        "bytes": 895
+      },
+      {
+        "name": "ME1-08A_2 Propped Cantilever Beams.hpp",
+        "bytes": 909
+      },
+      {
+        "name": "ME1-09A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-09A.txt",
+        "bytes": 7461
+      },
+      {
+        "name": "ME1-09A_1 Helical Spring Design.hpp",
+        "bytes": 889
+      },
+      {
+        "name": "ME1-09A_2 Helical Spring Design.hpp",
+        "bytes": 908
+      },
+      {
+        "name": "ME1-10A1.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-10A1.txt",
+        "bytes": 7468
+      },
+      {
+        "name": "ME1-10A1_1 Four Bar Function Generator.hpp",
+        "bytes": 905
+      },
+      {
+        "name": "ME1-10A2.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-10A2.txt",
+        "bytes": 7468
+      },
+      {
+        "name": "ME1-10A2_1 Four Bar Function Generator.hpp",
+        "bytes": 903
+      },
+      {
+        "name": "ME1-10A2_2 Four Bar Function Generator.hpp",
+        "bytes": 873
+      },
+      {
+        "name": "ME1-11A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-11A.txt",
+        "bytes": 7470
+      },
+      {
+        "name": "ME1-11A_1 Progression of Four-Bar System.hpp",
+        "bytes": 912
+      },
+      {
+        "name": "ME1-11A_2 Progression of Four-Bar System.hpp",
+        "bytes": 867
+      },
+      {
+        "name": "ME1-12A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-12A.txt",
+        "bytes": 7467
+      },
+      {
+        "name": "ME1-12A_1 Progression Of Slider Crank.hpp",
+        "bytes": 913
+      },
+      {
+        "name": "ME1-12A_2 Progression Of Slider Crank.hpp",
+        "bytes": 948
+      },
+      {
+        "name": "ME1-13A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-13A.txt",
+        "bytes": 7453
+      },
+      {
+        "name": "ME1-13A_1 Circular Cams.hpp",
+        "bytes": 925
+      },
+      {
+        "name": "ME1-13A_2 Circular Cams.hpp",
+        "bytes": 893
+      },
+      {
+        "name": "ME1-14A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-14A.txt",
+        "bytes": 7451
+      },
+      {
+        "name": "ME1-14A_1 Linear Cams.hpp",
+        "bytes": 923
+      },
+      {
+        "name": "ME1-14A_2 Linear Cams.hpp",
+        "bytes": 875
+      },
+      {
+        "name": "ME1-15A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-15A.txt",
+        "bytes": 7451
+      },
+      {
+        "name": "ME1-15A_1 Gear Forces.hpp",
+        "bytes": 916
+      },
+      {
+        "name": "ME1-16A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-16A.txt",
+        "bytes": 7477
+      },
+      {
+        "name": "ME1-16A_1 Standard External Involute Spur Gears.hpp",
+        "bytes": 900
+      },
+      {
+        "name": "ME1-16A_2 Standard External Involute Spur Gears.hpp",
+        "bytes": 879
+      },
+      {
+        "name": "ME1-17A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-17A.txt",
+        "bytes": 7451
+      },
+      {
+        "name": "ME1-17A_1 Belt Length.hpp",
+        "bytes": 901
+      },
+      {
+        "name": "ME1-17A_2 Belt Length.hpp",
+        "bytes": 872
+      },
+      {
+        "name": "ME1-18A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-18A.txt",
+        "bytes": 7455
+      },
+      {
+        "name": "ME1-18A_1 Free Vibrations.hpp",
+        "bytes": 907
+      },
+      {
+        "name": "ME1-18A_2 Free Vibrations.hpp",
+        "bytes": 894
+      },
+      {
+        "name": "ME1-19B.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-19B.txt",
+        "bytes": 7468
+      },
+      {
+        "name": "ME1-19B_1 Vibrations Forced By F0COSwt.hpp",
+        "bytes": 899
+      },
+      {
+        "name": "ME1-19B_2 Vibrations Forced By F0COSwt.hpp",
+        "bytes": 880
+      },
+      {
+        "name": "ME1-20A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-20A.txt",
+        "bytes": 7458
+      },
+      {
+        "name": "ME1-20A_1 Equations Of State.hpp",
+        "bytes": 935
+      },
+      {
+        "name": "ME1-20A_2 Equations Of State.hpp",
+        "bytes": 892
+      },
+      {
+        "name": "ME1-21A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-21A.txt",
+        "bytes": 7471
+      },
+      {
+        "name": "ME1-21A_1 Isentropic Flow For Ideal Gases.hpp",
+        "bytes": 916
+      },
+      {
+        "name": "ME1-21A_2 Isentropic Flow For Ideal Gases.hpp",
+        "bytes": 872
+      },
+      {
+        "name": "ME1-22A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-22A.txt",
+        "bytes": 7452
+      },
+      {
+        "name": "ME1-22A_1 Conduit Flow.hpp",
+        "bytes": 922
+      },
+      {
+        "name": "ME1-22A_2 Conduit Flow.hpp",
+        "bytes": 880
+      },
+      {
+        "name": "ME1-23A1.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-23A1.txt",
+        "bytes": 7488
+      },
+      {
+        "name": "ME1-23A1_1 Heat Exchangers, Parallel-Flow and Counter-Flow.hpp",
+        "bytes": 913
+      },
+      {
+        "name": "ME1-23A1_2 Heat Exchangers, Parallel-Flow and Counter-Flow.hpp",
+        "bytes": 883
+      },
+      {
+        "name": "ME1-23A2.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "ME1-23A2_1 Parallel Counter-Flow.hpp",
+        "bytes": 874
+      },
+      {
+        "name": "ME1-23A2_2 Cross-Flow.hpp",
+        "bytes": 882
+      },
+      {
+        "name": "ME1-23A2a.txt",
+        "bytes": 3767
+      },
+      {
+        "name": "ME1-23A2b.txt",
+        "bytes": 3756
+      }
+    ],
+    "archive_name": "HP-67 ME Pac.zip"
+  },
+  {
+    "url": "https://www.teenix.org/HP-67%20Games%20Pac%201.zip",
+    "sha256": "12515129d3db872c198d7d8c7e609f816fc1cc99abbecf6ed689dfbc2c32f8ee",
+    "bytes": 151743,
+    "members": [
+      {
+        "name": "GA1-01A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "GA1-01A.txt",
+        "bytes": 7442
+      },
+      {
+        "name": "GA1-01A_1 Game of 21 (Blackjack).hpp",
+        "bytes": 913
+      },
+      {
+        "name": "GA1-01A_2 Game of 21 (Blackjack).hpp",
+        "bytes": 920
+      },
+      {
+        "name": "GA1-02A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "GA1-02A.txt",
+        "bytes": 7424
+      },
+      {
+        "name": "GA1-02A_1 Dice.hpp",
+        "bytes": 888
+      },
+      {
+        "name": "GA1-03A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "GA1-03A.txt",
+        "bytes": 7432
+      },
+      {
+        "name": "GA1-03A_1 Slot Machine.hpp",
+        "bytes": 893
+      },
+      {
+        "name": "GA1-04A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "GA1-04A.txt",
+        "bytes": 7434
+      },
+      {
+        "name": "GA1-04A_1 Submarine Hunt.hpp",
+        "bytes": 918
+      },
+      {
+        "name": "GA1-04A_2 Submarine Hunt.hpp",
+        "bytes": 872
+      },
+      {
+        "name": "GA1-05A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "GA1-05A.txt",
+        "bytes": 7429
+      },
+      {
+        "name": "GA1-05A_1 Artillery.hpp",
+        "bytes": 903
+      },
+      {
+        "name": "GA1-05A_2 Artillery.hpp",
+        "bytes": 885
+      },
+      {
+        "name": "GA1-06A1.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "GA1-06A1.txt",
+        "bytes": 7431
+      },
+      {
+        "name": "GA1-06A1_1 Space War 1.hpp",
+        "bytes": 906
+      },
+      {
+        "name": "GA1-06A1_2 Space War 1.hpp",
+        "bytes": 915
+      },
+      {
+        "name": "GA1-06A2.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "GA1-06A2.txt",
+        "bytes": 7431
+      },
+      {
+        "name": "GA1-06A2_1 Space War 2.hpp",
+        "bytes": 921
+      },
+      {
+        "name": "GA1-06A2_2 Space War 2.hpp",
+        "bytes": 910
+      },
+      {
+        "name": "GA1-07A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "GA1-07A.txt",
+        "bytes": 7432
+      },
+      {
+        "name": "GA1-07A_1 Super Bagels.hpp",
+        "bytes": 929
+      },
+      {
+        "name": "GA1-07A_2 Super Bagels.hpp",
+        "bytes": 913
+      },
+      {
+        "name": "GA1-08A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "GA1-08A.txt",
+        "bytes": 7422
+      },
+      {
+        "name": "GA1-08A_1 NIM.hpp",
+        "bytes": 905
+      },
+      {
+        "name": "GA1-08A_2 NIM.hpp",
+        "bytes": 925
+      },
+      {
+        "name": "GA1-09A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "GA1-09A.txt",
+        "bytes": 7431
+      },
+      {
+        "name": "GA1-09A_1 Queen Board.hpp",
+        "bytes": 895
+      },
+      {
+        "name": "GA1-10A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "GA1-10A.txt",
+        "bytes": 7428
+      },
+      {
+        "name": "GA1-10A_1 Hexapawn.hpp",
+        "bytes": 871
+      },
+      {
+        "name": "GA1-10A_2 Hexapawn.hpp",
+        "bytes": 858
+      },
+      {
+        "name": "GA1-11A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "GA1-11A.txt",
+        "bytes": 7431
+      },
+      {
+        "name": "GA1-11A_1 Tic-Tac-Toe.hpp",
+        "bytes": 948
+      },
+      {
+        "name": "GA1-11A_2 Tic-Tac-Toe.hpp",
+        "bytes": 858
+      },
+      {
+        "name": "GA1-12A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "GA1-12A.txt",
+        "bytes": 7424
+      },
+      {
+        "name": "GA1-12A_1 Wari.hpp",
+        "bytes": 918
+      },
+      {
+        "name": "GA1-12A_2 Wari.hpp",
+        "bytes": 911
+      },
+      {
+        "name": "GA1-13A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "GA1-13A.txt",
+        "bytes": 7429
+      },
+      {
+        "name": "GA1-13A_1 Racetrack.hpp",
+        "bytes": 919
+      },
+      {
+        "name": "GA1-13A_2 Racetrack.hpp",
+        "bytes": 905
+      },
+      {
+        "name": "GA1-14A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "GA1-14A.txt",
+        "bytes": 7426
+      },
+      {
+        "name": "GA1-14A_1 Teaser.hpp",
+        "bytes": 933
+      },
+      {
+        "name": "GA1-14A_2 Teaser.hpp",
+        "bytes": 871
+      },
+      {
+        "name": "GA1-15A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "GA1-15A.txt",
+        "bytes": 7424
+      },
+      {
+        "name": "GA1-15A_1 Golf.hpp",
+        "bytes": 896
+      },
+      {
+        "name": "GA1-15A_2 Golf.hpp",
+        "bytes": 881
+      },
+      {
+        "name": "GA1-16A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "GA1-16A.txt",
+        "bytes": 7430
+      },
+      {
+        "name": "GA1-16A_1 The Dealer.hpp",
+        "bytes": 905
+      },
+      {
+        "name": "GA1-16A_2 The Dealer.hpp",
+        "bytes": 903
+      },
+      {
+        "name": "GA1-17A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "GA1-17A.txt",
+        "bytes": 7439
+      },
+      {
+        "name": "GA1-17A_1 Bowling Scorekeeper.hpp",
+        "bytes": 931
+      },
+      {
+        "name": "GA1-17A_2 Bowling Scorekeeper.hpp",
+        "bytes": 917
+      },
+      {
+        "name": "GA1-18A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "GA1-18A.txt",
+        "bytes": 7430
+      },
+      {
+        "name": "GA1-18A_1 BioRhythms.hpp",
+        "bytes": 899
+      },
+      {
+        "name": "GA1-18A_2 BioRhythms.hpp",
+        "bytes": 923
+      },
+      {
+        "name": "GA1-19A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "GA1-19A.txt",
+        "bytes": 7425
+      },
+      {
+        "name": "GA1-19A_1 Timer.hpp",
+        "bytes": 900
+      },
+      {
+        "name": "GA1-19A_2 Timer.hpp",
+        "bytes": 900
+      },
+      {
+        "name": "HP-67 Games Pac I.pdf",
+        "bytes": 89690
+      }
+    ],
+    "archive_name": "HP-67 Games Pac 1.zip"
+  },
+  {
+    "url": "https://www.teenix.org/HP-67%20Stat%20Pac%20I.zip",
+    "sha256": "6f0ff18599552216d70d03d1ff215c22194fba5836973da77114e082da2277be",
+    "bytes": 258642,
+    "members": [
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L01a.hpp",
+        "bytes": 932
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L01b.hpp",
+        "bytes": 910
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L02a.hpp",
+        "bytes": 925
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L02b.hpp",
+        "bytes": 881
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L03a.hpp",
+        "bytes": 922
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L03b.hpp",
+        "bytes": 882
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L04a.hpp",
+        "bytes": 922
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L04b.hpp",
+        "bytes": 887
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L05a.hpp",
+        "bytes": 914
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L05b.hpp",
+        "bytes": 890
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L06a.hpp",
+        "bytes": 931
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L06b.hpp",
+        "bytes": 878
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L07a.hpp",
+        "bytes": 905
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L07b.hpp",
+        "bytes": 887
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L08A1a.hpp",
+        "bytes": 926
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L08A1b.hpp",
+        "bytes": 922
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L08A2a.hpp",
+        "bytes": 903
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L09A1a.hpp",
+        "bytes": 868
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L09A1b.hpp",
+        "bytes": 865
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L09A2a.hpp",
+        "bytes": 900
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L09A2b.hpp",
+        "bytes": 899
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L10a.hpp",
+        "bytes": 903
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L10b.hpp",
+        "bytes": 848
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L11a.hpp",
+        "bytes": 906
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L11b.hpp",
+        "bytes": 914
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L12a.hpp",
+        "bytes": 902
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L12b.hpp",
+        "bytes": 863
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L13a.hpp",
+        "bytes": 910
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L13b.hpp",
+        "bytes": 930
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L14A1a.hpp",
+        "bytes": 897
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L14A1b.hpp",
+        "bytes": 884
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L14A2a.hpp",
+        "bytes": 884
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L14A2b.hpp",
+        "bytes": 896
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L15a.hpp",
+        "bytes": 898
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L15b.hpp",
+        "bytes": 867
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L16a.hpp",
+        "bytes": 924
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L16b.hpp",
+        "bytes": 848
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L17a.hpp",
+        "bytes": 920
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L17b.hpp",
+        "bytes": 909
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L18a.hpp",
+        "bytes": 892
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L19a.hpp",
+        "bytes": 917
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L19b.hpp",
+        "bytes": 888
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L20a.hpp",
+        "bytes": 895
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L20b.hpp",
+        "bytes": 888
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L21a.hpp",
+        "bytes": 880
+      },
+      {
+        "name": "HP-67 Stat Pac I/67-Stat L21b.hpp",
+        "bytes": 876
+      },
+      {
+        "name": "HP-67 Stat Pac I/Blank.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L01.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L01.txt",
+        "bytes": 6775
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L02.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L02.txt",
+        "bytes": 6536
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L03.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L03.txt",
+        "bytes": 6567
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L04.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L04.txt",
+        "bytes": 6410
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L05.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L05.txt",
+        "bytes": 6573
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L06.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L06.txt",
+        "bytes": 6492
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L07.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L07.txt",
+        "bytes": 6517
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L08A1.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L08A1.txt",
+        "bytes": 6668
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L08A2.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L08A2.txt",
+        "bytes": 6287
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L09A1.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L09A1.txt",
+        "bytes": 6083
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L09A2.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L09A2.txt",
+        "bytes": 6509
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L10.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L10.txt",
+        "bytes": 6341
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L11.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L11.txt",
+        "bytes": 6581
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L12.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L12.txt",
+        "bytes": 6365
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L13.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L13.txt",
+        "bytes": 6653
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L14A1.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L14A1.txt",
+        "bytes": 6522
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L14A2.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L14A2.txt",
+        "bytes": 6462
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L15.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L15.txt",
+        "bytes": 6522
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L16.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L16.txt",
+        "bytes": 6417
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L17.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L17.txt",
+        "bytes": 6626
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L18.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L18.txt",
+        "bytes": 6243
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L19.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L19.txt",
+        "bytes": 6535
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L20.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L20.txt",
+        "bytes": 6607
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L21.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "HP-67 Stat Pac I/Stat L21.txt",
+        "bytes": 6514
+      },
+      {
+        "name": "HP-67 Stat Pac I A4.pdf",
+        "bytes": 95623
+      },
+      {
+        "name": "HP-67 Stat Pac I US Letter.pdf",
+        "bytes": 93842
+      },
+      {
+        "name": "keycodes67.py",
+        "bytes": 7857
+      }
+    ],
+    "archive_name": "HP-67 Stat Pac I.zip"
+  },
+  {
+    "url": "https://www.teenix.org/HP-67%20EE%20Pac%20I.zip",
+    "sha256": "c28845575ac1e33f6b53dc5da0f2c7d4fa7b0cb1d842affe4790bc28766cc21f",
+    "bytes": 163411,
+    "members": [
+      {
+        "name": "EE101A1.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "EE1-01A1.txt",
+        "bytes": 7459
+      },
+      {
+        "name": "EE1-01A1_1 Network Transfer Functions - Input.hpp",
+        "bytes": 910
+      },
+      {
+        "name": "EE1-01A1_2 Network Transfer Functions - Input.hpp",
+        "bytes": 865
+      },
+      {
+        "name": "EE101B2.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "EE1-01B2.txt",
+        "bytes": 7460
+      },
+      {
+        "name": "EE1-01B2_1 Network Transfer Functions - Output.hpp",
+        "bytes": 914
+      },
+      {
+        "name": "EE1-01B2_2 Network Transfer Functions - Output.hpp",
+        "bytes": 865
+      },
+      {
+        "name": "EE102A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "EE1-02A.txt",
+        "bytes": 7462
+      },
+      {
+        "name": "EE1-02A_1 Reactive L-Network Impedance Matching.hpp",
+        "bytes": 900
+      },
+      {
+        "name": "EE103A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "EE1-03A.txt",
+        "bytes": 7471
+      },
+      {
+        "name": "EE1-03A_1 Class A Transistor Amplifier Bias Optimization.hpp",
+        "bytes": 898
+      },
+      {
+        "name": "EE1-03A_2 Class A Transistor Amplifier Bias Optimization.hpp",
+        "bytes": 886
+      },
+      {
+        "name": "EE104A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "EE1-04A.txt",
+        "bytes": 7457
+      },
+      {
+        "name": "EE1-04A_1 Transistor Amplifier Performance.hpp",
+        "bytes": 916
+      },
+      {
+        "name": "EE1-04A_2 Transistor Amplifier Performance.hpp",
+        "bytes": 888
+      },
+      {
+        "name": "EE105A.bmp",
+        "bytes": 22874
+      },
+      {
+        "name": "EE1-05A.txt",
+        "bytes": 7460
+      },
+      {
+        "name": "EE1-05A_1 Transistor Configuration Conversion.hpp",
+        "bytes": 920
+      },
+      {
+        "name": "EE1-05A_2 Transistor Configuration Conversion.hpp",
+        "bytes": 899
+      },
+      {
+        "name": "EE106A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "EE1-06A.txt",
+        "bytes": 7445
+      },
+      {
+        "name": "EE1-06A_1 Parameter Conversion.hpp",
+        "bytes": 929
+      },
+      {
+        "name": "EE1-06A_2 Parameter Conversion.hpp",
+        "bytes": 904
+      },
+      {
+        "name": "EE107B.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "EE1-07B.txt",
+        "bytes": 7439
+      },
+      {
+        "name": "EE1-07B_1 Fourier Series.hpp",
+        "bytes": 926
+      },
+      {
+        "name": "EE1-07B_2 Fourier Series.hpp",
+        "bytes": 886
+      },
+      {
+        "name": "EE108A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "EE1-08A.txt",
+        "bytes": 7445
+      },
+      {
+        "name": "EE1-08A_1 Active Filter Design.hpp",
+        "bytes": 893
+      },
+      {
+        "name": "EE1-08A_2 Active Filter Design.hpp",
+        "bytes": 857
+      },
+      {
+        "name": "EE109A1.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "EE1-09A1.txt",
+        "bytes": 7463
+      },
+      {
+        "name": "EE1-09A1_1 Butterworth or Chebyshev Filter Design.hpp",
+        "bytes": 904
+      },
+      {
+        "name": "EE1-09A1_2 Butterworth or Chebyshev Filter Design.hpp",
+        "bytes": 893
+      },
+      {
+        "name": "EE109A2.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "EE1-09A2.txt",
+        "bytes": 7463
+      },
+      {
+        "name": "EE1-09A2_1 Butterworth or Chebyshev Filter Design.hpp",
+        "bytes": 911
+      },
+      {
+        "name": "EE1-09A2_2 Butterworth or Chebyshev Filter Design.hpp",
+        "bytes": 889
+      },
+      {
+        "name": "EE110A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "EE1-10A.txt",
+        "bytes": 7471
+      },
+      {
+        "name": "EE1-10A_1 Bode Plot of Butterworth & Chebyshev Filters.hpp",
+        "bytes": 919
+      },
+      {
+        "name": "EE1-10A_2 Bode Plot of Butterworth & Chebyshev Filters.hpp",
+        "bytes": 907
+      },
+      {
+        "name": "EE111A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "EE1-11A.txt",
+        "bytes": 7452
+      },
+      {
+        "name": "EE1-11A_1 Resistive Attenuator Design.hpp",
+        "bytes": 878
+      },
+      {
+        "name": "EE1-11A_2 Resistive Attenuator Design.hpp",
+        "bytes": 858
+      },
+      {
+        "name": "EE112A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "EE1-12A.txt",
+        "bytes": 7448
+      },
+      {
+        "name": "EE1-12A_1 Smith Chart Conversions.hpp",
+        "bytes": 889
+      },
+      {
+        "name": "EE113A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "EE1-13A.txt",
+        "bytes": 7452
+      },
+      {
+        "name": "EE1-13A_1 Transmission Line Impedance.hpp",
+        "bytes": 882
+      },
+      {
+        "name": "EE114A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "EE1-14A.txt",
+        "bytes": 7466
+      },
+      {
+        "name": "EE1-14A_1 Microstrip Calculations.hpp",
+        "bytes": 886
+      },
+      {
+        "name": "EE1-14A_2 Microstrip Calculations.hpp",
+        "bytes": 883
+      },
+      {
+        "name": "EE115A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "EE1-15A.txt",
+        "bytes": 7455
+      },
+      {
+        "name": "EE1-15A_1 Transmission Line Calculations.hpp",
+        "bytes": 884
+      },
+      {
+        "name": "EE1-15A_2 Transmission Line Calculations.hpp",
+        "bytes": 880
+      },
+      {
+        "name": "EE116A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "EE1-16A.txt",
+        "bytes": 7502
+      },
+      {
+        "name": "EE1-16A_1 Unilateral Design- Figure of Merit, Maximum Unilateral Gain, Gain Circles.hpp",
+        "bytes": 904
+      },
+      {
+        "name": "EE1-16A_2 Unilateral Design- Figure of Merit, Maximum Unilateral Gain, Gain Circles.hpp",
+        "bytes": 858
+      },
+      {
+        "name": "EE117A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "EE1-17A.txt",
+        "bytes": 7495
+      },
+      {
+        "name": "EE1-17A_1 Unilateral Design- Stability Factor, Maximum Gain, Optimum Matching.hpp",
+        "bytes": 890
+      },
+      {
+        "name": "EE1-17A_2 Unilateral Design- Stability Factor, Maximum Gain, Optimum Matching.hpp",
+        "bytes": 886
+      },
+      {
+        "name": "EE118A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "EE1-18A.txt",
+        "bytes": 7496
+      },
+      {
+        "name": "EE1-18A_1 Bilateral Design- Gain and Stability Circles.hpp",
+        "bytes": 912
+      },
+      {
+        "name": "EE1-18A_2 Bilateral Design- Gain and Stability Circles.hpp",
+        "bytes": 888
+      },
+      {
+        "name": "HP-67 EE Pac I.pdf",
+        "bytes": 90072
+      }
+    ],
+    "archive_name": "HP-67 EE Pac I.zip"
+  },
+  {
+    "url": "https://www.teenix.org/HP-67CE.zip",
+    "sha256": "3590b6d422f307ff55827801ca36a849b9df69f9ba4bb90c2820cb98b7341ad5",
+    "bytes": 71802,
+    "members": [
+      {
+        "name": "Blank.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "CE1-01A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "CE1-01A.txt",
+        "bytes": 7175
+      },
+      {
+        "name": "CE1-01A_1 Vector Statics.hpp",
+        "bytes": 912
+      },
+      {
+        "name": "CE1-01A_2 Vector Statics.hpp",
+        "bytes": 857
+      },
+      {
+        "name": "CE1-02A1.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "CE1-02A1.txt",
+        "bytes": 7175
+      },
+      {
+        "name": "CE1-02A1_1 Section Properties - Input.hpp",
+        "bytes": 921
+      },
+      {
+        "name": "CE1-02A1_2 Section Properties - Input.hpp",
+        "bytes": 893
+      },
+      {
+        "name": "CE1-02B2.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "CE1-02B2.txt",
+        "bytes": 7175
+      },
+      {
+        "name": "CE1-02B2_1 Section Properties - Output.hpp",
+        "bytes": 928
+      },
+      {
+        "name": "CE1-02B2_2 Section Properties - Output.hpp",
+        "bytes": 905
+      },
+      {
+        "name": "CE1-03A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "CE1-03A.txt",
+        "bytes": 7175
+      },
+      {
+        "name": "CE1-03A_1 Properties of Special Sections.hpp",
+        "bytes": 951
+      },
+      {
+        "name": "CE1-03A_2 Properties of Special Sections.hpp",
+        "bytes": 927
+      },
+      {
+        "name": "CE1-04B.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "CE1-04B.txt",
+        "bytes": 7175
+      },
+      {
+        "name": "CE1-04B_1 Stress on an Element.hpp",
+        "bytes": 927
+      },
+      {
+        "name": "CE1-04B_2 Stress on an Element.hpp",
+        "bytes": 882
+      },
+      {
+        "name": "CE1-05A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "CE1-05A.txt",
+        "bytes": 7175
+      },
+      {
+        "name": "CE1-05A_1 Bending or Torsional Stress.hpp",
+        "bytes": 892
+      },
+      {
+        "name": "CE1-06A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "CE1-06A.txt",
+        "bytes": 7175
+      },
+      {
+        "name": "CE1-06A_1 Linear or Angular Deformation.hpp",
+        "bytes": 897
+      },
+      {
+        "name": "CE1-07A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "CE1-07A.txt",
+        "bytes": 7175
+      },
+      {
+        "name": "CE1-07A_1 Cantilever Beams.hpp",
+        "bytes": 905
+      },
+      {
+        "name": "CE1-07A_2 Cantilever Beams.hpp",
+        "bytes": 894
+      },
+      {
+        "name": "CE1-08A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "CE1-08A.txt",
+        "bytes": 7175
+      },
+      {
+        "name": "CE1-08A_1 Cantilever Beams - Trapezoidal Load.hpp",
+        "bytes": 942
+      },
+      {
+        "name": "CE1-08A_2 Cantilever Beams - Trapezoidal Load.hpp",
+        "bytes": 897
+      },
+      {
+        "name": "CE1-09A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "CE1-09A.txt",
+        "bytes": 7175
+      },
+      {
+        "name": "CE1-09A_1 Simply Supported Beams.hpp",
+        "bytes": 903
+      },
+      {
+        "name": "CE1-09A_2 Simply Supported Beams.hpp",
+        "bytes": 900
+      },
+      {
+        "name": "CE1-10A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "CE1-10A.txt",
+        "bytes": 7175
+      },
+      {
+        "name": "CE1-10A_1 Simply Supported Beams - Trapezoidal Load.hpp",
+        "bytes": 942
+      },
+      {
+        "name": "CE1-10A_2 Simply Supported Beams - Trapezoidal Load.hpp",
+        "bytes": 909
+      },
+      {
+        "name": "CE1-11A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "CE1-11A.txt",
+        "bytes": 7175
+      },
+      {
+        "name": "CE1-11A_1 Beams Fixed at Both Ends.hpp",
+        "bytes": 914
+      },
+      {
+        "name": "CE1-11A_2 Beams Fixed at Both Ends.hpp",
+        "bytes": 911
+      },
+      {
+        "name": "CE1-12A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "CE1-12A.txt",
+        "bytes": 7175
+      },
+      {
+        "name": "CE1-12A_1 Beams Fixed at Both Ends - Trapezoidal Loads.hpp",
+        "bytes": 943
+      },
+      {
+        "name": "CE1-12A_2 Beams Fixed at Both Ends - Trapezoidal Loads.hpp",
+        "bytes": 922
+      },
+      {
+        "name": "CE1-13A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "CE1-13A.txt",
+        "bytes": 7175
+      },
+      {
+        "name": "CE1-13A_1 Propped Cantilever Beams.hpp",
+        "bytes": 907
+      },
+      {
+        "name": "CE1-13A_2 Propped Cantilever Beams.hpp",
+        "bytes": 921
+      },
+      {
+        "name": "CE1-14A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "CE1-14A.txt",
+        "bytes": 7175
+      },
+      {
+        "name": "CE1-14A_1 Propped Cantilever Beams - Trapezoidal Load.hpp",
+        "bytes": 945
+      },
+      {
+        "name": "CE1-14A_2 Propped Cantilever Beams - Trapezoidal Load.hpp",
+        "bytes": 922
+      },
+      {
+        "name": "CE1-15A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "CE1-15A.txt",
+        "bytes": 7175
+      },
+      {
+        "name": "CE1-15A_1 Six-span Continuous Beams.hpp",
+        "bytes": 949
+      },
+      {
+        "name": "CE1-15A_2 Six-span Continuous Beams.hpp",
+        "bytes": 933
+      },
+      {
+        "name": "CE1-16A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "CE1-16A.txt",
+        "bytes": 7175
+      },
+      {
+        "name": "CE1-16A_1 Steel Column Formula.hpp",
+        "bytes": 913
+      },
+      {
+        "name": "CE1-16A_2 Steel Column Formula.hpp",
+        "bytes": 883
+      },
+      {
+        "name": "CE1-17B.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "CE1-17B.txt",
+        "bytes": 7175
+      },
+      {
+        "name": "CE1-17B_1 Reinforced Concrete Beams.hpp",
+        "bytes": 913
+      },
+      {
+        "name": "CE1-17B_2 Reinforced Concrete Beams.hpp",
+        "bytes": 911
+      },
+      {
+        "name": "CE1-18A.bmp",
+        "bytes": 22734
+      },
+      {
+        "name": "CE1-18A.txt",
+        "bytes": 7175
+      },
+      {
+        "name": "CE1-18A_1 Bolt Torque.hpp",
+        "bytes": 885
+      }
+    ],
+    "archive_name": "HP-67CE.zip"
+  },
+  {
+    "source": "/mnt/c/Users/user/Downloads/Telegram Desktop/hp65-cards.zip",
+    "sha256": "97d0c51919c1ddb4dbef88f389db4af041fb6b4cb5d408047193b7f3e9b2bdcf",
+    "bytes": 36902,
+    "members": [
+      {
+        "name": "EE101A.txt",
+        "bytes": 1393
+      },
+      {
+        "name": "EE102A.txt",
+        "bytes": 1287
+      },
+      {
+        "name": "EE103B.txt",
+        "bytes": 1348
+      },
+      {
+        "name": "EE104A.txt",
+        "bytes": 1257
+      },
+      {
+        "name": "EE105A.txt",
+        "bytes": 1303
+      },
+      {
+        "name": "EE106A.txt",
+        "bytes": 1299
+      },
+      {
+        "name": "EE107A1.txt",
+        "bytes": 1300
+      },
+      {
+        "name": "EE107A2.txt",
+        "bytes": 1103
+      },
+      {
+        "name": "EE108B.txt",
+        "bytes": 1298
+      },
+      {
+        "name": "EE109A.txt",
+        "bytes": 1432
+      },
+      {
+        "name": "EE110A1.txt",
+        "bytes": 1414
+      },
+      {
+        "name": "EE110A2.txt",
+        "bytes": 988
+      },
+      {
+        "name": "EE111A.txt",
+        "bytes": 1379
+      },
+      {
+        "name": "EE112A.txt",
+        "bytes": 1449
+      },
+      {
+        "name": "EE113A.txt",
+        "bytes": 1252
+      },
+      {
+        "name": "EE114A1.txt",
+        "bytes": 1266
+      },
+      {
+        "name": "EE114A2.txt",
+        "bytes": 1056
+      },
+      {
+        "name": "EE115A.txt",
+        "bytes": 1152
+      },
+      {
+        "name": "EE116A.txt",
+        "bytes": 1250
+      },
+      {
+        "name": "EE117A.txt",
+        "bytes": 1152
+      },
+      {
+        "name": "EE118A.txt",
+        "bytes": 1279
+      },
+      {
+        "name": "EE119A.txt",
+        "bytes": 1192
+      },
+      {
+        "name": "EE120A-1.txt",
+        "bytes": 1356
+      },
+      {
+        "name": "EE120A-2.txt",
+        "bytes": 1031
+      },
+      {
+        "name": "EE121A.txt",
+        "bytes": 1276
+      },
+      {
+        "name": "EE122A.txt",
+        "bytes": 1515
+      },
+      {
+        "name": "EE123A.txt",
+        "bytes": 1280
+      },
+      {
+        "name": "EE124A1.txt",
+        "bytes": 1243
+      },
+      {
+        "name": "EE124A2.txt",
+        "bytes": 1121
+      },
+      {
+        "name": "EE125A.txt",
+        "bytes": 1299
+      },
+      {
+        "name": "EE126A.txt",
+        "bytes": 1463
+      },
+      {
+        "name": "STD01A.txt",
+        "bytes": 1281
+      },
+      {
+        "name": "STD01B.txt",
+        "bytes": 1203
+      },
+      {
+        "name": "STD02A.txt",
+        "bytes": 1257
+      },
+      {
+        "name": "STD03A.txt",
+        "bytes": 2131
+      },
+      {
+        "name": "STD04B.txt",
+        "bytes": 1432
+      },
+      {
+        "name": "STD05A.txt",
+        "bytes": 1577
+      },
+      {
+        "name": "STD06A.txt",
+        "bytes": 1451
+      },
+      {
+        "name": "STD07B.txt",
+        "bytes": 1547
+      },
+      {
+        "name": "STD08A.txt",
+        "bytes": 1056
+      },
+      {
+        "name": "STD09A.txt",
+        "bytes": 1110
+      },
+      {
+        "name": "STD10A.txt",
+        "bytes": 1139
+      },
+      {
+        "name": "STD11A.txt",
+        "bytes": 1088
+      },
+      {
+        "name": "STD12A.txt",
+        "bytes": 1399
+      },
+      {
+        "name": "STD13A.txt",
+        "bytes": 1553
+      },
+      {
+        "name": "STD14A.txt",
+        "bytes": 1458
+      },
+      {
+        "name": "STD15A.txt",
+        "bytes": 1185
+      },
+      {
+        "name": "STD16A.txt",
+        "bytes": 1683
+      },
+      {
+        "name": "STD17A.txt",
+        "bytes": 1939
+      },
+      {
+        "name": "STD18A.txt",
+        "bytes": 1207
+      },
+      {
+        "name": "STD19A.txt",
+        "bytes": 1220
+      }
+    ],
+    "archive_name": "hp65-cards.zip"
+  }
+]
