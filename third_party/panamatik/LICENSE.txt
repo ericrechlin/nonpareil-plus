@@ -1,0 +1,13 @@
+Panamatik software license grant
+================================
+
+Bernhard Emese (panamatik.de), the author of the Panamatik Low Power board
+firmware, the HP25LP and HP25E software and the flash images, stated about his
+software:
+
+    "The license of all my software is: feel totally free to use it for your
+    purpose."
+
+This grant covers the files in this directory, which are kept exactly as the
+author published them (see README.md for their sources and SHA-256 hashes).
+The rest of Nonpareil+ keeps its own license (COPYING).

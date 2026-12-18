@@ -31,9 +31,10 @@ typedef digit_t reg_t [WSIZE];
 
 
 #define SSIZE 12
+#define CLASSIC_FRAME_MAX (2 * WSIZE)  /* a digit and a decimal point for every position */
 
 
-#define EXT_FLAG_SIZE 2
+#define EXT_FLAG_SIZE 3
 
 
 #define MAX_GROUP ARCH_CLASSIC_MAX_GROUP
@@ -89,7 +90,20 @@ typedef struct
 
   // keyboard
   bool key_flag;      /* true if a key is down */
-  int key_buf;        /* most recently pressed key */
+  int key_buf;        /* the ROM address the keyboard presents (see below) */
+  /* The classic keyboard diode-ORs the ROM address lines, so the keys held
+     together present the OR of their addresses: key chords reach addresses
+     no single key has. The HP-45's hidden stopwatch enters at 0o077, the OR
+     of CHS with 7+8, 4+5 or 1+2. The scan presents an
+     address only once the keys have been stable for a few words (as the
+     hardware scan does), so fingers landing a word or two apart still form
+     the chord, and a key pressed while another is held is not seen until
+     the keyboard is stable again - HP's two-key rollover. */
+  uint16_t key_held [16];        /* hardware keycodes down, committed */
+  uint8_t key_held_count;
+  uint16_t key_pending [16];     /* the held set being debounced */
+  uint8_t key_pending_count;
+  int32_t key_debounce;          /* words of stability left; <0 = none */
 
   // display
   bool display_enable;
@@ -97,11 +111,22 @@ typedef struct
   int left_scan;
   int right_scan;
   int display_scan_position;   /* word index, left_scan down to right_scan */
-  int display_digit_position;  /* character index, 0 to MAX_DIGIT_POSITION-1 */
+  int display_digit_position;  /* character index in the frame being scanned */
+  /* The frame as scanned: every digit position is a cell and each decimal
+     point another (the HP-55's timer lights two), so a frame can be longer
+     than the display. */
+  segment_bitmap_t display_frame [CLASSIC_FRAME_MAX];
 
   void (* display_scan_fn) (sim_t *sim);
 
   void (* op_fcn [1024])(struct sim_t *sim, int opcode);
+
+#ifdef NP_NATIVE
+  // HP-65 program-storage controller (Classic architecture variant 2).
+  bool hp65_flags[8];
+  uint8_t hp65_program[103];
+  uint8_t hp65_length, hp65_buffer, hp65_offset, hp65_busy, hp65_end;
+#endif
 
   // ROM:
   rom_word_t *ucode;  // name "rom" was already taken
@@ -117,8 +142,6 @@ typedef struct
 } classic_cpu_reg_t;
 
 
-#define FAKE_CLASSIC_DISASSEMBLER
-#ifndef FAKE_CLASSIC_DISASSEMBLER
 // defined in dis_classic.c:
 bool classic_disassemble (sim_t        *sim,
 			  uint32_t     flags,
@@ -135,6 +158,5 @@ bool classic_disassemble (sim_t        *sim,
 			  addr_t       *target_addr,
 			  char         *buf,
 			  int          len);
-#endif
 
 #endif // PROC_CLASSIC_H

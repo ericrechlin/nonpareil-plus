@@ -24,5 +24,8 @@ MA 02111, USA.
 // External flag inputs
 #define EXT_FLAG_CTC_F1 0
 #define EXT_FLAG_CTC_F2 1
+// Simulator power supply, like the Woodstock ACT's power_off: set while the
+// OFF/ON switch is OFF. Not a claimed CTC pin.
+#define EXT_FLAG_CTC_POWER_OFF 2
 
 #endif // PROC_CLASSIC_EXT_FLAGS_H
