@@ -1,0 +1,291 @@
+# HP-65 card artwork. The codes and layout adjustments come from photos of the
+# matching printed revisions. The A–E labels use \\ for a second line.
+# Markup: _{sub} ^{sup} \bar{x} \vec{V} \hat{V}.
+
+[STD01A]
+template: hp65
+code: 160
+id: STD 01A
+title: PERSONAL INVESTMENT
+edge:
+n: date|pmt|%|+yr|GO
+id-shift: 850 # by hand
+title-shift: 700 # by hand
+label-shift: 850
+badge: right
+title-center: 3629
+id-right: 8567
+
+[STD01B]
+template: hp65
+code: 367
+id: STD 01B
+title: DAY OF THE WEEK
+edge:
+n: M|D|Y|DAY\\(0=SUN)|
+id-shift: 850 # by hand
+title-shift: 700 # by hand
+label-shift: 850
+badge: right
+title-center: 3665
+id-right: 8428
+
+[STD02A]
+template: hp65
+code: 161
+id: STD 02A
+title: MEAN, STANDARD DEVIATION,\\STANDARD ERROR
+edge:
+n: Σ+|\bar{\var{x}}|s_{\var{x}}|s_{\bar{\var{x}}}|Σ−
+id-shift: 850 # by hand
+title-shift: 700 # by hand
+label-shift: 850
+badge: right
+title-center: 3619
+id-right: 8602
+
+[STD03A]
+template: hp65
+code: 162
+id: STD 03A
+title: GREAT CIRCLE NAVIGATION
+edge:
+n: LAT|LNG|calc dist|calc hdg|
+id-shift: 850 # by hand
+title-shift: 700 # by hand
+label-shift: 850
+badge: right
+title-center: 3604
+id-right: 8604
+
+[STD04B]
+template: hp65
+code: 291
+id: STD 04B
+title: INTEGER BASE CONVERSION
+edge:
+n: B_{1}|B_{2}|n||
+id-shift: 850 # by hand
+title-shift: 700 # by hand
+label-shift: 850
+badge: right
+title-center: 3638
+id-right: 8664
+
+[STD05A]
+template: hp65
+code: 164
+id: STD 05A
+title: BODY SURFACE AREA (Boyd)
+edge:
+n: HEIGHT\\(cm, -in)|WEIGHT\\(kg, -lb)|BSA\\(m^{2})|CO\\(l/min)|CI\\(l/min/m^{2})
+id-shift: 850 # by hand
+title-shift: 700 # by hand
+label-shift: 850
+badge: right
+title-center: 3662
+id-right: 8688
+
+[STD06A]
+template: hp65
+code: 165
+id: STD 06A
+title: PI NETWORK\\IMPEDANCE MATCHING
+edge:
+n: R_{1}①\\R_{2}②|f③\\Q④|C_{1}\\C_{2}|L_{1}|\large{↑}
+id-shift: 850 # by hand
+title-shift: 700 # by hand
+label-shift: 850
+badge: right
+title-center: 3595
+id-right: 8655
+
+[STD07B]
+template: hp65
+code: 292
+id: STD 07B
+title: EDM SLOPE REDUCTION\\GIVEN ▵ ELEVATION
+edge:
+n: \small{S DIST (ft)}|\small{S DIST (m)}|HI DM-\\HT RFT|\large{▵}ELEV|H DIST\\SOLN
+id-shift: 850 # by hand
+title-shift: 700 # by hand
+label-shift: 850
+badge: right
+title-center: 3627
+id-right: 8587
+
+[STD08A]
+template: hp65
+code: 167
+id: STD 08A
+title: TEMPERATURE CONVERSION
+edge:
+n: °K|°R|°F|°C|
+id-shift: 850 # by hand
+title-shift: 700 # by hand
+label-shift: 850
+badge: right
+title-center: 3615
+id-right: 8641
+
+[STD09A]
+template: hp65
+code: 168
+id: STD 09A
+title: WEIGHT-MASS CONVERSION
+edge:
+n: lbs|oz|kg|gm|slugs
+id-shift: 850 # by hand
+title-shift: 700 # by hand
+label-shift: 850
+badge: right
+title-center: 3612
+id-right: 8621
+
+[STD10A]
+template: hp65
+code: 203
+id: STD 10A
+title: VOLUME CONVERSIONS
+edge:
+n: US gal|IMP gal|liters|cc|cu in
+id-shift: 850 # by hand
+title-shift: 150 # by hand
+label-shift: 850
+badge: right
+title-center: 3540
+id-right: 8534
+
+[STD11A]
+template: hp65
+code: 204
+id: STD 11A
+title: COMPOUND  INTEREST
+edge:
+n: n|i|PV|FV|COMPUTE
+id-shift: 850 # by hand
+title-shift: 150 # by hand
+label-shift: 850
+badge: right
+title-center: 3560
+id-right: 8528
+
+[STD12A]
+template: hp65
+code: 205
+id: STD 12A
+title: LOAN REPAYMENT
+edge:
+n: yrs\large{↑}\\per/yr|i%|PV|PMT|CALC(P)
+id-shift: 850 # by hand
+title-shift: 150 # by hand
+label-shift: 850
+badge: right
+title-center: 3593
+id-right: 8587
+
+[STD13A]
+template: hp65
+code: 206
+id: STD 13A
+title: RECONCILE  CHECKING  ACCOUNT
+edge:
+n: F BAL\\STATE BAL|SUM\\OUT CHK|SUM\\OUT DEP|CLEAR|COMPUTE
+id-shift: 850 # by hand
+title-shift: 700 # by hand
+label-shift: 850
+badge: right
+title-center: 3638
+id-right: 8615
+
+[STD14A]
+template: hp65
+code: 293
+id: STD 14B
+title: ITERATIVE SOLUTION OF f(x)=0
+edge:
+n: δ|x_{1}|x_{2}|SOLN x_{0}|f(x)
+label-shift: 950
+badge: right # by hand
+id-shift: 900 # by hand
+title-shift: 1150 # by hand
+title-center: 3590 # by hand
+id-right: 8610 # by hand
+
+[STD15A]
+template: hp65
+code: 294
+id: STD 15B
+title: QUADRATIC EQUATION
+edge:
+n: a,b,c|D⩾0|D<0||
+label-shift: 950
+badge: right # by hand
+id-shift: 900 # by hand
+title-shift: -100 # by hand
+title-center: 3620 # by hand
+id-right: 8640 # by hand
+
+[STD16A]
+template: hp65
+code: 209
+id: STD 16A
+title: AREAS AND SOLUTION\\OF RT TRIANGLE
+edge:
+n: ||||
+id-shift: 850 # by hand
+title-shift: 700 # by hand
+diagram: STD16A
+badge: right
+title-center: 3652
+id-right: 8623
+graphic: n A white winding M 1810 1115 L 1807 1148 1797 1180 1781 1210 1760 1235 1734 1256 1705 1272 1673 1282 1640 1285 1607 1282 1575 1272 1546 1256 1520 1235 1499 1210 1483 1180 1473 1148 1470 1115 1473 1082 1483 1050 1499 1021 1520 995 1546 974 1575 958 1607 948 1640 945 1673 948 1705 958 1734 974 1760 995 1781 1021 1797 1050 1807 1082 Z M 1777 1088 L 1769 1062 1756 1037 1739 1016 1718 999 1694 986 1667 978 1640 975 1613 978 1586 986 1562 999 1541 1016 1524 1037 1511 1062 1503 1088 1500 1115 1503 1142 1511 1169 1524 1193 1541 1214 1562 1232 1586 1244 1613 1252 1640 1255 1667 1252 1694 1244 1718 1232 1739 1214 1756 1193 1769 1169 1777 1142 1780 1115 Z
+legend: graphic white 1210 1195 200 A
+graphic: n B white winding M 3570 1115 L 3566 1135 3552 1153 3531 1171 3503 1186 3468 1198 3428 1208 3385 1213 3340 1215 3295 1213 3252 1208 3212 1198 3177 1186 3149 1171 3128 1153 3114 1135 3110 1115 3114 1096 3128 1077 3149 1060 3177 1044 3212 1032 3252 1023 3295 1017 3340 1015 3385 1017 3428 1023 3468 1032 3503 1044 3531 1060 3552 1077 3566 1096 Z M 3537 1101 L 3526 1088 3507 1076 3482 1065 3452 1056 3417 1050 3379 1045 3340 1044 3301 1045 3263 1050 3228 1056 3198 1065 3173 1076 3154 1088 3143 1101 3139 1115 3143 1129 3154 1142 3173 1155 3198 1165 3228 1174 3263 1181 3301 1185 3340 1186 3379 1185 3417 1181 3452 1174 3482 1165 3507 1155 3526 1142 3537 1129 3541 1115 Z
+legend: graphic white 2850 1195 200 A
+graphic: n C white winding M 4780 1011 L 5220 1011 5220 1039 4780 1039 Z M 5234 1025 L 5234 1205 5206 1205 5206 1025 Z M 5220 1219 L 4780 1219 4780 1191 5220 1191 Z M 4766 1205 L 4766 1025 4794 1025 4794 1205 Z M 4780 1025 L 4794 1025 4780 1039 Z M 4780 1025 L 4766 1025 4780 1011 Z M 5220 1025 L 5220 1039 5206 1025 Z M 5220 1025 L 5220 1011 5234 1025 Z M 5220 1205 L 5206 1205 5220 1191 Z M 5220 1205 L 5234 1205 5220 1219 Z M 4780 1205 L 4780 1191 4794 1205 Z M 4780 1205 L 4780 1219 4766 1205 Z
+legend: graphic white 4540 1195 200 A
+graphic: n D white winding M 6382 1154 L 6702 934 6718 956 6398 1176 Z M 6722 938 L 6892 1238 6868 1252 6698 952 Z M 6878 1258 L 6388 1178 6392 1152 6882 1232 Z M 6390 1165 L 6392 1152 6398 1176 Z M 6390 1165 L 6388 1178 6382 1154 Z M 6710 945 L 6718 956 6698 952 Z M 6710 945 L 6702 934 6722 938 Z M 6880 1245 L 6868 1252 6882 1232 Z M 6880 1245 L 6892 1238 6878 1258 Z
+legend: graphic white 6140 1195 200 A
+graphic: n E white winding M 8246 1235 L 8246 975 8274 975 8274 1235 Z M 8267 963 L 8717 1223 8703 1247 8253 987 Z M 8710 1249 L 8260 1249 8260 1222 8710 1222 Z M 8260 1235 L 8260 1222 8274 1235 Z M 8260 1235 L 8260 1249 8246 1235 Z M 8260 975 L 8274 975 8253 987 Z M 8260 975 L 8246 975 8267 963 Z M 8710 1235 L 8703 1247 8710 1222 Z M 8710 1235 L 8717 1223 8710 1249 Z
+legend: graphic white 8010 1195 200 S
+
+[STD17A]
+template: hp65
+code: 210
+id: STD 17A
+title: NIMB
+edge:
+n: START|IF−\\YOU|IF+\\ME||
+id-shift: 850 # by hand
+title-shift: 700 # by hand
+label-shift: 850
+badge: right
+title-center: 3605
+id-right: 8574
+
+[STD18A]
+template: hp65
+code: 211
+id: STD 18A
+title: USER DIAGNOSTIC PROGRAM I
+edge:
+n: ||||
+id-shift: 850 # by hand
+title-shift: 700 # by hand
+badge: right
+title-center: 3567
+id-right: 8595
+
+[STD19A]
+template: hp65
+code: 212
+id: STD 19A
+title: USER DIAGNOSTIC PROGRAM II
+edge:
+n: ||||
+id-shift: 850 # by hand
+title-shift: 700 # by hand
+badge: right
+title-center: 3645
+id-right: 8614

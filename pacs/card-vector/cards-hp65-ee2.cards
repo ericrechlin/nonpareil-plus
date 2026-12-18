@@ -1,0 +1,591 @@
+# HP-65 Electrical Engineering Pac 2 cards drawn as vector art.
+# Printed codes and layout checked against a photo of the original cards.
+# See README.md for the drawing format.
+
+[EE2-01A]
+template: hp65
+id: EE 2-01A
+code: 579
+title: MISMATCH ERROR LIMITS
+edge: MEL
+n: σ_{1}|σ_{2}|→+▵dB|→−▵dB|θ
+lettering: ee2
+badge: left # by hand
+title-center: 3550 # by hand
+id-right: 8720 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 700
+
+[EE2-02A]
+template: hp65
+id: EE 2-02A
+code: 580
+title: MULTIPLE MISMATCH ERROR LIMITS
+edge: MMEL
+n: σ_{S}↑σ_{L}|σ_{1}↑σ_{2}|L,dB|→+▵,−▵|
+lettering: ee2
+badge: left # by hand
+title-center: 3490 # by hand
+id-right: 8850 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 700
+
+[EE2-03A]
+template: hp65
+id: EE 2-03A
+code: 581
+title: SMITH CHART:\\RADIALLY SCALED PARAMETERS
+edge: σ⇄ρ
+n: σ→SWR\\SWR→σ|σ→ρ\\ρ→σ|ρ→R.L.\\R.L.→ρ|ρ→M.L.\\M.L.→ρ|↑
+lettering: ee2
+badge: left # by hand
+title-center: 3570 # by hand
+id-right: 8840 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 850
+
+[EE2-04A]
+template: hp65
+id: EE 2-04A
+code: 582
+title: SMITH CHART:\\IMPEDANCE⇄REFLECTION COEFFICIENT
+edge: Z⇄Γ
+n: Z_{o}|θ↑Z|ϕ↑ρ|X↑R|
+diagram: EE2-04A
+lettering: ee2
+badge: left # by hand
+title-center: 3750 # by hand
+id-right: 9280 # by hand
+id-shift: 600 # by hand
+title-shift: 450 # by hand
+label-shift: 1150
+graphic: title white winding M 3260 915 L 3440 915 3350 1075 Z M 4990 915 L 5170 915 5080 1075 Z
+
+[EE2-05A1]
+template: hp65
+id: EE 2-05A1
+code: 583
+title: MICROSTRIP CALCULATIONS - 1
+edge: MS - 1
+n: w(cm)|h(cm)|ε_{r}||
+lettering: ee2
+label-shift: 700
+badge: left
+title-center: 3602
+id-right: 9095
+
+[EE2-05A2]
+template: hp65
+id: EE 2-05A2
+code: 584
+title: MICROSTRIP CALCULATIONS - 2
+edge: MS - 2
+n: t(cm)||||
+lettering: ee2
+label-shift: 700
+badge: left
+title-center: 3628
+id-right: 9248
+
+[EE2-05A3]
+template: hp65
+id: EE 2-05A3
+code: 585
+title: MICROSTRIP CALCULATIONS - 3
+edge: MS - 3
+n: ρ(Ω-cm)|f(Hz)|→α_{C}|→R|→Q
+lettering: ee2
+label-shift: 700
+badge: left
+title-center: 3655
+id-right: 9266
+
+[EE2-06A1]
+template: hp65
+id: EE 2-06A1
+code: 586
+title: TRANSMISSION\\LINE CALCULATIONS - 1
+edge: TLC - 1
+n: f|v_{r}↑R_{o}|l|R|G
+lettering: ee2
+badge: left # by hand
+title-center: 3550 # by hand
+id-right: 9040 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 700
+
+[EE2-06A2]
+template: hp65
+id: EE 2-06A2
+code: 587
+title: TRANSMISSION\\LINE CALCULATIONS - 2
+edge: TLC - 2
+n: f|v_{r}↑R_{o}|l|α_{C}|α_{D}
+lettering: ee2
+badge: left # by hand
+title-center: 3550 # by hand
+id-right: 9120 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 700
+
+[EE2-06A3]
+template: hp65
+id: EE 2-06A3
+code: 588
+title: TRANSMISSION\\LINE CALCULATIONS - 3
+edge: TLC - 3
+n: Z_{L}→Z_{in}||||
+lettering: ee2
+badge: left # by hand
+title-center: 3590 # by hand
+id-right: 9160 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 700
+
+[EE2-07A]
+template: hp65
+id: EE 2-07A
+code: 589
+title: CUTOFF FREQUENCY IN COAX
+edge: CUTOFF
+n: f,→λ|a|b|c|
+lettering: ee2
+badge: left # by hand
+title-center: 3600 # by hand
+id-right: 8870 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 700
+
+[EE2-08A]
+template: hp65
+id: EE 2-08A
+code: 590
+title: RECTANGULAR\\WAVEGUIDE CALCULATIONS
+edge: GUIDE
+n: a↑b↑ε_{r}|m↑n↑f_{C}|f>f_{C}→λ_{g}\\f<f_{C}→α|→v_{g}|→v_{p}
+lettering: ee2
+badge: left # by hand
+title-center: 3510 # by hand
+id-right: 8810 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 850
+
+[EE2-09A]
+template: hp65
+id: EE 2-09A
+code: 591
+title: FREQUENCY CONVERSIONS
+edge: FREQ
+n: f|T|ω|λ|v
+lettering: ee2
+badge: left # by hand
+title-center: 3470 # by hand
+id-right: 8750 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 700
+
+[EE2-10A]
+template: hp65
+id: EE 2-10A
+code: 592
+title: LINE AND PULSE\\SPECTRUM ANALYSIS
+edge: SPECT
+n: SW|L→τ|I→T|V_{d}→V_{RMS}|BW⬆V_{d}→V_{RMS}
+lettering: ee2
+label-shift: 700
+badge: left
+title-center: 3495
+id-right: 8737
+
+[EE2-11A]
+template: hp65
+id: EE 2-11A
+code: 593
+title: SPURIOUS RESPONSES
+edge: SPURS
+n: f_{min}↑f_{max}|M_{max}↑N_{max}|f_{1}↑f_{2}|SPURS|
+lettering: ee2
+badge: left # by hand
+title-center: 3450 # by hand
+id-right: 8530 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 700
+
+[EE2-12A]
+template: hp65
+id: EE 2-12A
+code: 594
+title: FM SIDEBAND LEVELS
+edge: FM LVL
+n: m↑n▸LVL|m↑n▸RLVL|▵ϕ▸m||
+lettering: ee2
+badge: left # by hand
+title-center: 3570 # by hand
+id-right: 8790 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 700
+
+[EE2-13A]
+template: hp65
+id: EE 2-13A
+code: 595
+title: MODULATION INDEX FOR\\SPECIFIED CARRIER SUPPRESSION
+edge: INDEX
+n: dB→M||||
+lettering: ee2
+badge: left # by hand
+title-center: 3550 # by hand
+id-right: 8730 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 700
+
+[EE2-14A]
+template: hp65
+id: EE 2-14A
+code: 596
+title: CONSTANT-EXCESS\\NOISE MEASUREMENT
+edge: Y-FACT
+n: T_{c}|T_{h}|Y→F|F→T|T→F
+lettering: ee2
+badge: left # by hand
+title-center: 3520 # by hand
+id-right: 8750 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 700
+
+[EE2-15A]
+template: hp65
+id: EE 2-15A
+code: 597
+title: NOISE FIGURE OF\\CASCADED NETWORKS
+edge: NET F
+n: START|F_{i}⬆G_{i}→F|F→T||F→NF
+lettering: ee2
+label-shift: 700
+badge: left
+title-center: 3672
+id-right: 8925
+
+[EE2-16A]
+template: hp65
+id: EE 2-16A
+code: 598
+title: IMPEDANCE MATCHING
+edge: MATCH
+n: X_{L}⬆R_{L}|X_{S}⬆R_{S}|||
+diagram: EE2-16A
+lettering: ee2
+badge: left # by hand
+title-center: 3560 # by hand
+id-right: 8810 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 700
+graphic: n C black winding M 4595 839 L 4885 839 4885 861 4595 861 Z M 4896 850 L 4896 1120 4874 1120 4874 850 Z M 4885 1131 L 4595 1131 4595 1109 4885 1109 Z M 4584 1120 L 4584 850 4606 850 4606 1120 Z M 4595 850 L 4606 850 4595 861 Z M 4595 850 L 4584 850 4595 839 Z M 4885 850 L 4885 861 4874 850 Z M 4885 850 L 4885 839 4896 850 Z M 4885 1120 L 4874 1120 4885 1109 Z M 4885 1120 L 4896 1120 4885 1131 Z M 4595 1120 L 4595 1109 4606 1120 Z M 4595 1120 L 4595 1131 4584 1120 Z M 4945 1159 L 5235 1159 5235 1181 4945 1181 Z M 5246 1170 L 5246 1440 5224 1440 5224 1170 Z M 5235 1451 L 4945 1451 4945 1429 5235 1429 Z M 4934 1440 L 4934 1170 4956 1170 4956 1440 Z M 4945 1170 L 4956 1170 4945 1181 Z M 4945 1170 L 4934 1170 4945 1159 Z M 5235 1170 L 5235 1181 5224 1170 Z M 5235 1170 L 5235 1159 5246 1170 Z M 5235 1440 L 5224 1440 5235 1429 Z M 5235 1440 L 5246 1440 5235 1451 Z M 4945 1440 L 4945 1429 4956 1440 Z M 4945 1440 L 4945 1451 4934 1440 Z M 4416 985 L 4415 992 4413 999 4410 1005 4405 1011 4400 1015 4394 1018 4387 1020 4380 1021 4373 1020 4366 1018 4360 1015 4355 1011 4350 1005 4347 999 4345 992 4344 985 4345 978 4347 971 4350 965 4355 960 4360 955 4366 952 4373 950 4380 949 4387 950 4394 952 4400 955 4405 960 4410 965 4413 971 4415 978 Z M 4401 981 L 4400 977 4398 973 4395 970 4392 967 4388 965 4384 964 4380 964 4376 964 4372 965 4368 967 4365 970 4362 973 4360 977 4359 981 4358 985 4359 989 4360 993 4362 997 4365 1000 4368 1003 4372 1005 4376 1006 4380 1007 4384 1006 4388 1005 4392 1003 4395 1000 4398 997 4400 993 4401 989 4402 985 Z M 5416 985 L 5415 992 5413 999 5410 1005 5405 1011 5400 1015 5394 1018 5387 1020 5380 1021 5373 1020 5366 1018 5360 1015 5355 1011 5350 1005 5347 999 5345 992 5344 985 5345 978 5347 971 5350 965 5355 960 5360 955 5366 952 5373 950 5380 949 5387 950 5394 952 5400 955 5405 960 5410 965 5413 971 5415 978 Z M 5401 981 L 5400 977 5398 973 5395 970 5392 967 5388 965 5384 964 5380 964 5376 964 5372 965 5368 967 5365 970 5362 973 5360 977 5359 981 5358 985 5359 989 5360 993 5362 997 5365 1000 5368 1003 5372 1005 5376 1006 5380 1007 5384 1006 5388 1005 5392 1003 5395 1000 5398 997 5400 993 5401 989 5402 985 Z M 4409 976 L 4595 976 4595 994 4409 994 Z M 4885 976 L 5351 976 5351 994 4885 994 Z M 4416 1495 L 4415 1502 4413 1509 4410 1515 4405 1521 4400 1525 4394 1528 4387 1530 4380 1531 4373 1530 4366 1528 4360 1525 4355 1521 4350 1515 4347 1509 4345 1502 4344 1495 4345 1488 4347 1481 4350 1475 4355 1470 4360 1465 4366 1462 4373 1460 4380 1459 4387 1460 4394 1462 4400 1465 4405 1470 4410 1475 4413 1481 4415 1488 Z M 4401 1491 L 4400 1487 4398 1483 4395 1480 4392 1477 4388 1475 4384 1474 4380 1474 4376 1474 4372 1475 4368 1477 4365 1480 4362 1483 4360 1487 4359 1491 4358 1495 4359 1499 4360 1503 4362 1507 4365 1510 4368 1513 4372 1515 4376 1516 4380 1517 4384 1516 4388 1515 4392 1513 4395 1510 4398 1507 4400 1503 4401 1499 4402 1495 Z M 5416 1495 L 5415 1502 5413 1509 5410 1515 5405 1521 5400 1525 5394 1528 5387 1530 5380 1531 5373 1530 5366 1528 5360 1525 5355 1521 5350 1515 5347 1509 5345 1502 5344 1495 5345 1488 5347 1481 5350 1475 5355 1470 5360 1465 5366 1462 5373 1460 5380 1459 5387 1460 5394 1462 5400 1465 5405 1470 5410 1475 5413 1481 5415 1488 Z M 5401 1491 L 5400 1487 5398 1483 5395 1480 5392 1477 5388 1475 5384 1474 5380 1474 5376 1474 5372 1475 5368 1477 5365 1480 5362 1483 5360 1487 5359 1491 5358 1495 5359 1499 5360 1503 5362 1507 5365 1510 5368 1513 5372 1515 5376 1516 5380 1517 5384 1516 5388 1515 5392 1513 5395 1510 5398 1507 5400 1503 5401 1499 5402 1495 Z M 4409 1486 L 5351 1486 5351 1504 4409 1504 Z M 5099 985 L 5099 1170 5081 1170 5081 985 Z M 5099 1440 L 5099 1495 5081 1495 5081 1440 Z
+legend: graphic black 4650 1025 106 X_{2}
+legend: graphic black 5000 1345 106 X_{1}
+legend: graphic black 4480 1305 100 S
+legend: graphic black 5310 1305 100 L
+graphic: n D black winding M 6675 839 L 6965 839 6965 861 6675 861 Z M 6976 850 L 6976 1120 6954 1120 6954 850 Z M 6965 1131 L 6675 1131 6675 1109 6965 1109 Z M 6664 1120 L 6664 850 6686 850 6686 1120 Z M 6675 850 L 6686 850 6675 861 Z M 6675 850 L 6664 850 6675 839 Z M 6965 850 L 6965 861 6954 850 Z M 6965 850 L 6965 839 6976 850 Z M 6965 1120 L 6954 1120 6965 1109 Z M 6965 1120 L 6976 1120 6965 1131 Z M 6675 1120 L 6675 1109 6686 1120 Z M 6675 1120 L 6675 1131 6664 1120 Z M 6225 1159 L 6515 1159 6515 1181 6225 1181 Z M 6526 1170 L 6526 1440 6504 1440 6504 1170 Z M 6515 1451 L 6225 1451 6225 1429 6515 1429 Z M 6214 1440 L 6214 1170 6236 1170 6236 1440 Z M 6225 1170 L 6236 1170 6225 1181 Z M 6225 1170 L 6214 1170 6225 1159 Z M 6515 1170 L 6515 1181 6504 1170 Z M 6515 1170 L 6515 1159 6526 1170 Z M 6515 1440 L 6504 1440 6515 1429 Z M 6515 1440 L 6526 1440 6515 1451 Z M 6225 1440 L 6225 1429 6236 1440 Z M 6225 1440 L 6225 1451 6214 1440 Z M 6166 985 L 6165 992 6163 999 6160 1005 6155 1011 6150 1015 6144 1018 6137 1020 6130 1021 6123 1020 6116 1018 6110 1015 6105 1011 6100 1005 6097 999 6095 992 6094 985 6095 978 6097 971 6100 965 6105 960 6110 955 6116 952 6123 950 6130 949 6137 950 6144 952 6150 955 6155 960 6160 965 6163 971 6165 978 Z M 6151 981 L 6150 977 6148 973 6145 970 6142 967 6138 965 6134 964 6130 964 6126 964 6122 965 6118 967 6115 970 6112 973 6110 977 6109 981 6108 985 6109 989 6110 993 6112 997 6115 1000 6118 1003 6122 1005 6126 1006 6130 1007 6134 1006 6138 1005 6142 1003 6145 1000 6148 997 6150 993 6151 989 6152 985 Z M 7166 985 L 7165 992 7163 999 7160 1005 7155 1011 7150 1015 7144 1018 7137 1020 7130 1021 7123 1020 7116 1018 7110 1015 7105 1011 7100 1005 7097 999 7095 992 7094 985 7095 978 7097 971 7100 965 7105 960 7110 955 7116 952 7123 950 7130 949 7137 950 7144 952 7150 955 7155 960 7160 965 7163 971 7165 978 Z M 7151 981 L 7150 977 7148 973 7145 970 7142 967 7138 965 7134 964 7130 964 7126 964 7122 965 7118 967 7115 970 7112 973 7110 977 7109 981 7108 985 7109 989 7110 993 7112 997 7115 1000 7118 1003 7122 1005 7126 1006 7130 1007 7134 1006 7138 1005 7142 1003 7145 1000 7148 997 7150 993 7151 989 7152 985 Z M 6159 976 L 6675 976 6675 994 6159 994 Z M 6965 976 L 7101 976 7101 994 6965 994 Z M 6166 1495 L 6165 1502 6163 1509 6160 1515 6155 1521 6150 1525 6144 1528 6137 1530 6130 1531 6123 1530 6116 1528 6110 1525 6105 1521 6100 1515 6097 1509 6095 1502 6094 1495 6095 1488 6097 1481 6100 1475 6105 1470 6110 1465 6116 1462 6123 1460 6130 1459 6137 1460 6144 1462 6150 1465 6155 1470 6160 1475 6163 1481 6165 1488 Z M 6151 1491 L 6150 1487 6148 1483 6145 1480 6142 1477 6138 1475 6134 1474 6130 1474 6126 1474 6122 1475 6118 1477 6115 1480 6112 1483 6110 1487 6109 1491 6108 1495 6109 1499 6110 1503 6112 1507 6115 1510 6118 1513 6122 1515 6126 1516 6130 1517 6134 1516 6138 1515 6142 1513 6145 1510 6148 1507 6150 1503 6151 1499 6152 1495 Z M 7166 1495 L 7165 1502 7163 1509 7160 1515 7155 1521 7150 1525 7144 1528 7137 1530 7130 1531 7123 1530 7116 1528 7110 1525 7105 1521 7100 1515 7097 1509 7095 1502 7094 1495 7095 1488 7097 1481 7100 1475 7105 1470 7110 1465 7116 1462 7123 1460 7130 1459 7137 1460 7144 1462 7150 1465 7155 1470 7160 1475 7163 1481 7165 1488 Z M 7151 1491 L 7150 1487 7148 1483 7145 1480 7142 1477 7138 1475 7134 1474 7130 1474 7126 1474 7122 1475 7118 1477 7115 1480 7112 1483 7110 1487 7109 1491 7108 1495 7109 1499 7110 1503 7112 1507 7115 1510 7118 1513 7122 1515 7126 1516 7130 1517 7134 1516 7138 1515 7142 1513 7145 1510 7148 1507 7150 1503 7151 1499 7152 1495 Z M 6159 1486 L 7101 1486 7101 1504 6159 1504 Z M 6379 985 L 6379 1170 6361 1170 6361 985 Z M 6379 1440 L 6379 1495 6361 1495 6361 1440 Z
+legend: graphic black 6730 1025 106 X_{2}
+legend: graphic black 6280 1345 106 X_{1}
+legend: graphic black 6070 1305 100 S
+legend: graphic black 7070 1305 100 L
+
+[EE2-17A]
+template: hp65
+id: EE 2-17A
+code: 599
+title: UNILATERAL DESIGN: FIGURE OF\\MERIT, MAXIMUM UNILATERAL  GAIN
+edge: u,Gu
+n: ∣s_{ij}∣↑ij|u|G_{u}|G_{min},G_{max}|
+lettering: ee2
+badge: left # by hand
+title-center: 3550 # by hand
+id-right: 8740 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 700
+
+[EE2-18A]
+template: hp65
+id: EE 2-18A
+code: 600
+title: UNILATERAL DESIGN:\\GAIN CIRCLES
+edge: G-CIRC
+n: →G_{o},G_{1},\\G_{2},G_{max}|G_{1}→r_{01},\\ρ_{01}|G_{2}→r_{02},\\ρ_{02}||
+lettering: ee2
+badge: left # by hand
+title-center: 3580 # by hand
+id-right: 8730 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 850
+
+[EE2-19A]
+template: hp65
+id: EE 2-19A
+code: 601
+title: UNILATERAL DESIGN:\\NOISE FIGURE CIRCLES
+edge: F-CIRC
+n: F_{o}↑θ_{o}↑Γ_{o}|F_{s}↑θ_{s}↑Γ_{s}|F_{i}→r,ρ||
+lettering: ee2
+badge: left # by hand
+title-center: 3660 # by hand
+id-right: 8880 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 700
+
+[EE2-20A1]
+template: hp65
+id: EE 2-20A1
+code: 602
+title: BILATERAL DESIGN:  INPUT\\S-PARAMETERS AND COMPUTE ▵
+edge: S→▵
+n: θ_{ij}↑s_{ij}↑ij|COMPUTE|||
+lettering: ee2
+badge: left # by hand
+title-center: 3530 # by hand
+id-right: 9050 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 700
+
+[EE2-20A2]
+template: hp65
+id: EE2-20A2
+code: 603
+title: BILATERAL DESIGN:\\STABILITY FACTOR, MAXIMUM GAIN
+edge: K,GMAX
+n: →K|→G_{max}|G_{p}→G||
+lettering: ee2
+label-shift: 700
+badge: left
+title-center: 3528
+id-right: 9237
+
+[EE2-20A3]
+template: hp65
+id: EE 2-20A3
+code: 604
+title: BILATERAL DESIGN:\\OPTIMUM MATCHING
+edge: OPTMCH
+n: →Γ_{ms},θ_{ms}|→Γ_{ml},θ_{ml}|||
+lettering: ee2
+label-shift: 700
+badge: left
+title-center: 3637
+id-right: 9265
+
+[EE2-21A]
+template: hp65
+id: EE 2-21A
+code: 605
+title: BILATERAL DESIGN:\\GAIN CIRCLES
+edge: B: G-CIR
+n: G_{p}→r,θ|→ρ_{o}|||
+lettering: ee2
+badge: left # by hand
+title-center: 3460 # by hand
+id-right: 8660 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 700
+
+[EE2-22A]
+template: hp65
+id: EE 2-22A
+code: 606
+title: BILATERAL DESIGN:\\STABILITY CIRCLES
+edge: STAB
+n: →r_{i},∠i|→ρ_{i}|→r_{o},∠o|→ρ_{o}|
+lettering: ee2
+badge: left # by hand
+title-center: 3490 # by hand
+id-right: 8750 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 700
+
+[EE2-23A]
+template: hp65
+id: EE 2-23A
+code: 607
+title: LOAD AND SOURCE MAPPING
+edge: MAP
+n: Γ_{L}→s′_{11}|Γ_{s}→s′_{22}|||
+lettering: ee2
+badge: left # by hand
+title-center: 3490 # by hand
+id-right: 8780 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 700
+
+[EE2-24A]
+template: hp65
+id: EE 2-24A
+code: 608
+title: INTERPOLATION
+edge: INTERP
+n: x_{1}↑y_{1}↑\\x_{2}↑y_{2}|x_{o}→\hat{y}|x_{o}↑x_{1}↑x_{2}|y_{o}↑y_{1}↑y_{2}|x→\hat{y}
+diagram: EE2-24A
+lettering: ee2
+badge: left # by hand
+title-center: 3420 # by hand
+id-right: 8770 # by hand
+id-shift: 600 # by hand
+title-shift: 200 # by hand
+label-shift: 850
+legend: white 1940 865 220 LINEAR
+legend: white 4540 865 220 LAGRANGIAN
+
+[EE2-25A1]
+template: hp65
+id: EE 2-25A1
+code: 609
+title: S to Y,Z,G,H: INPUT\\S-PARAMETERS AND PRECONDITION
+edge: S→(IN)
+n: θ_{ij}⬆s_{ij}⬆ij|S to Y|S to Z|S to G|S to H
+lettering: ee2
+label-shift: 830
+badge: left
+title-center: 3573
+id-right: 9129
+
+[EE2-25A2]
+template: hp65
+id: EE 2-25A2
+code: 610
+title: Y,Z,G,H to S: INPUT\\Y,Z,G, OR H AND PRECONDITION
+edge: →S (IN)
+n: θ_{ij}⬆M_{ij}⬆ij|Y to S\\Z_{o}|Z to S\\Z_{o}|G to S\\Z_{o}|H to S\\Z_{o}
+lettering: ee2
+label-shift: 850
+badge: left
+title-center: 3677
+id-right: 9238
+
+[EE2-25A3]
+template: hp65
+id: EE 2-25A3
+code: 611
+title: COMPUTE T′ - CARD 1
+edge: T′ -1
+n: START||||
+lettering: ee2
+label-shift: 1100
+badge: left
+title-center: 3625
+id-right: 9203
+
+[EE2-25A4]
+template: hp65
+id: EE 2-25A4
+code: 612
+title: COMPUTE T′ - CARD 2
+edge: T′ - 2
+n: START||||
+lettering: ee2
+label-shift: 700
+badge: left
+title-center: 3626
+id-right: 9242
+
+[EE2-25A5]
+template: hp65
+id: EE 2-25A5
+code: 613
+title: S to Y, Z, G, H\\POST CONDITION
+edge: S→(OUT)
+n: Z_{o}|ij→y_{ij}|ij→z_{ij}|ij→g_{ij}|ij→h_{ij}
+lettering: ee2
+label-shift: 700
+badge: left
+title-center: 3599
+id-right: 9226
+
+[EE2-25A6]
+template: hp65
+id: EE 2-25A6
+code: 614
+title: Y, Z, G, H to S\\POSTCONDITION
+edge: →S(OUT)
+n: Y to S|Z to S|G to S|H to S|ij→s_{ij}
+lettering: ee2
+label-shift: 700
+badge: left
+title-center: 3650
+id-right: 9226
+
+[EE2-26A1]
+template: hp65
+id: EE 2-26A1
+code: 615
+title: S to T PARAMETER CONVERSION
+edge: S→T
+n: START|t_{11},t_{12}|t_{21},t_{22}||
+lettering: ee2
+badge: left # by hand
+title-center: 3500 # by hand
+id-right: 9020 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 700
+
+[EE2-26A2]
+template: hp65
+id: EE 2-26A2
+code: 616
+title: T to S PARAMETER CONVERSION
+edge: T→S
+n: START|s_{11},s_{12}|s_{21},s_{22}||
+lettering: ee2
+label-shift: 700
+badge: left
+title-center: 3475
+id-right: 9236
+
+[EE2-27A1]
+template: hp65
+id: EE 2-27A1
+code: 617
+title: COMPLEX MATRIX OPERATIONS\\CARD 1
+edge: CMO - 1
+n: PACK||||UNPACK
+lettering: ee2
+badge: left # by hand
+title-center: 3500 # by hand
+id-right: 9020 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 700
+
+[EE2-27A2]
+template: hp65
+id: EE 2-27A2
+code: 618
+title: COMPLEX MATRIX OPERATIONS\\CARD 2
+edge: CMO - 2
+n: START||||
+lettering: ee2
+badge: left # by hand
+title-center: 3500 # by hand
+id-right: 9120 # by hand
+id-shift: 600 # by hand
+title-shift: 600 # by hand
+label-shift: 700
