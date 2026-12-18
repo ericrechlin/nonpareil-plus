@@ -1,0 +1,29 @@
+# NAV 1-16B (Sunrise, Sunset, and Twilight), the B printing. The manual prints only the A listing, whose
+# example answer is 6.3058. The supplied B listing converts the declination and the equation of time
+# before use and gives 6.3114 for the same inputs. Independent check, standard formula in double
+# precision (L 19 30 N, W 155, d -23 24 19.001, Eq.T 0h00m08s, H -0 50):
+# rising LMT 6h31m14.43s, GMT 16h51m14.43s; setting LMT 17h28m29.57s, GMT 27h48m29.57s.
+# The A card gives 6.3058 / 16.5058 / 17.2845 / 27.4845 (16 s early on rising, 15 s late on setting).
+# Keys after the cards: 1930 ENTER 15500 A; then -50 C, R/S (GMT); -50 D, R/S (GMT).
+card pacs/cards-hp65-navigation/NAV1-14A1.prog
+keys 73 63 11 72 73 12 72 54 52 62 13 15
+expect 74.98
+card pacs/cards-hp65-navigation/NAV1-14A2.prog
+keys 52 11 12
+expect 19824.8
+card pacs/cards-hp65-navigation/NAV1-15A1.prog
+keys 11
+card pacs/cards-hp65-navigation/NAV1-15A2.prog
+keys 11
+expect 0.0008
+card pacs/cards-hp65-navigation/NAV1-16B.prog
+keys 72 54 74 82 41 72 63 63 82 82 11
+expect 19.5000
+keys 63 82 42 13
+expect 6.3114
+keys 84
+expect 16.5114
+keys 63 82 42 14
+expect 17.2830
+keys 84
+expect 27.4830
