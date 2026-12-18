@@ -1,0 +1,59 @@
+face 1
+size 400 300
+aspect free
+color ink #101010
+color paper #e0e0e0
+
+# a comment between header lines
+font regular "regular.ttf"
+font bold "bold.ttf"
+font medium "medium.ttf"
+font book "book.ttf"
+stretch-rounding exact
+background #00000000
+stretch-controls
+   # an indented comment
+stretch-anchor 20 30
+stretch-anchor 20 30 compact-x 40
+stretch-anchor 20 30 compact 40 50
+rect 0 0 400 300 radius 0 gradient ink paper horizontal
+rect 0 0 400 20 gradient ink paper vertical texture brushed 30 6 1 4202 phase item
+rect 5 5 40 20 fill paper texture grain 12 6 5917 adaptive stroke ink 1 uniform 10 10
+ellipse 60 5 20 20 fill ink uniform 70 15
+rect 90 5 40 20 fill #67809780 texture sheen 26 1 4919 signed 174 fade-height 2000 light-grid 2 2 708888a0 phase shared
+stretch-anchor none
+path ink texture sheen 12 1 7 uniform 150 40 M 140 30 L 160 30 L 160 50
+path+ Q 150 55 140 50 C 139 49 138 40 140 30
+path paper anchor 170 - M 170 30 L 190 30 L 190 50
+path+ L 170 50
+path+ anchor - 60 M 170 55 L 190 55 L 190 65
+line 10 60 100 60 2 ink anchors 10 - 10 -
+line 10 65 100 65 2 ink uniform 50 65
+text 200 30 12 ink center book yscale 1.25 uniform 200 30 "BOOK"
+text 250 30 12 #ff0000 left medium "a | b -- c"
+display 20 80 264 32 paper ink
+matrix 132 8
+annunciator 1 20 115 30 10 9 bold yscale 1.1 "USER"
+annunciator 2 60 115 30 10 9 medium "G"
+key 101 20 150 40 30 cover 18 148 44 36 travel 3 1
+key 102 70 150 40 30 cover 68 148 44 36 travel -4
+key 4101 120 150 40 30
+when key 101 0 rect 20 150 40 30 radius 3 gradient ink paper horizontal
+when key 101 1 ellipse 24 154 20 20 fill paper uniform 40 165
+when key 101 1 line 22 160 50 160 1 ink
+when key 101 1 text 40 165 10 paper center bold "ON"
+when key 101 1 path paper texture grain 12 6 1 M 20 150 L 60 150 L 60 170
+path+ L 20 170
+tag overlay-down
+rect 200 150 40 20 fill ink
+tag none
+switch 0 300 150 40 20 2 0 area 295 145 50 30
+when 0 1 rect 300 150 20 20 fill ink
+switchlabel 0 1 300 172 20 10
+paper 20 90 100 60 after-print
+stretch-anchor 30 205
+printhead 30 205 20 200 40 10 50 205
+rect 22 202 36 6 fill ink
+printhead end
+stretch-anchor none
+paperbutton key 4101
