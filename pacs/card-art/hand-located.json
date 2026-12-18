@@ -1,0 +1,1201 @@
+{
+ "version": 1,
+ "note": "Card images and sides that the detection of tools/card_art_corpus.py cannot find, located by hand from the manual pages. `generate` applies this file, so a regeneration reproduces pacs/card-art/inventory.json exactly (tools/test_card_art_corpus.py checks it). manuals.<m>.card_images: records added (or replacing one of the same name); drop_detection_failures: pages whose detection failure is cleared; sides: fields set on a catalog side.",
+ "manuals": {
+  "65-chemical": {
+   "card_images": [
+    {
+     "name": "p022-0",
+     "page": 22,
+     "render_scale": 2700,
+     "crop": [
+      0,
+      0,
+      878,
+      146
+     ],
+     "deskew_millidegrees": 174,
+     "printed": "CHM E1-05A",
+     "id_ocr": "oR Flare",
+     "title_ocr": "ONE DIMENSIONAL NORMAL SHOCKS",
+     "use": "shipped",
+     "title_strip": [
+      96,
+      14,
+      526,
+      44
+     ],
+     "problems": [],
+     "scan": {
+      "sha256": "f0d86759fd332597df2c1185908da4fff781c2f3928e645bf67cd45e80eb8a2b",
+      "pixels": [
+       1661,
+       279
+      ],
+      "by": "Eric Rechlin, 600 dpi, 2026-11-17",
+      "box": [
+       3,
+       3,
+       1658,
+       278
+      ]
+     }
+    }
+   ]
+  },
+  "65-ee1": {
+   "card_images": [
+    {
+     "name": "p028-0",
+     "page": 28,
+     "render_scale": 4050,
+     "crop": [
+      0,
+      0,
+      878,
+      149
+     ],
+     "deskew_millidegrees": -432,
+     "printed": "EE 1-07A1",
+     "id_ocr": "EE 1-07A1",
+     "title_ocr": "WYE-DELTA OR DELTA-WYE TRANSFORMATION",
+     "use": "shipped",
+     "title_strip": [
+      96,
+      15,
+      526,
+      46
+     ],
+     "problems": [],
+     "scan": {
+      "sha256": "f59ac1714f778e6726c0082276408ae41fae39cf4d4be0c3a61b3b5c5556aaca",
+      "pixels": [
+       1150,
+       204
+      ],
+      "by": "Eric Rechlin, 600 dpi, 2026-11-17",
+      "box": [
+       27,
+       8,
+       1134,
+       196
+      ]
+     }
+    },
+    {
+     "name": "p028-1",
+     "page": 28,
+     "render_scale": 4050,
+     "crop": [
+      0,
+      0,
+      878,
+      147
+     ],
+     "deskew_millidegrees": -261,
+     "printed": "EE 1-07A2",
+     "id_ocr": "EE 1-07A2",
+     "title_ocr": "WYE-DELTA OR DELTA-WYE TRANSFORMATION",
+     "use": "shipped",
+     "title_strip": [
+      96,
+      15,
+      526,
+      46
+     ],
+     "problems": [],
+     "scan": {
+      "sha256": "3574f553fa18a48e5c8a886187b3710c41f0e7837a913d1f82d7511f3bd96575",
+      "pixels": [
+       1124,
+       198
+      ],
+      "by": "Eric Rechlin, 600 dpi, 2026-11-17",
+      "box": [
+       6,
+       8,
+       1116,
+       194
+      ]
+     }
+    },
+    {
+     "name": "p034-0",
+     "page": 34,
+     "render_scale": 4050,
+     "crop": [
+      0,
+      0,
+      878,
+      149
+     ],
+     "deskew_millidegrees": 419,
+     "printed": "EE 1-10A1",
+     "id_ocr": "EE 1-10A1",
+     "title_ocr": "BAND PASS FILTER",
+     "use": "shipped",
+     "title_strip": [
+      96,
+      15,
+      526,
+      46
+     ],
+     "problems": [],
+     "scan": {
+      "sha256": "27081fc736614395dd77315d27d2f11fee41788a3e0c1242f9469b6f8f338c9c",
+      "pixels": [
+       1121,
+       196
+      ],
+      "by": "Eric Rechlin, 600 dpi, 2026-11-17",
+      "box": [
+       7,
+       4,
+       1116,
+       192
+      ]
+     }
+    },
+    {
+     "name": "p034-1",
+     "page": 34,
+     "render_scale": 4050,
+     "crop": [
+      0,
+      0,
+      878,
+      146
+     ],
+     "deskew_millidegrees": 236,
+     "printed": "EE 1-10A2",
+     "id_ocr": "EE 1-10A2",
+     "title_ocr": "BAND PASS FILTER DESIGN",
+     "use": "shipped",
+     "title_strip": [
+      96,
+      14,
+      526,
+      44
+     ],
+     "problems": [],
+     "scan": {
+      "sha256": "844427479eceaf72e0b3cc60494746b128b374e69f48351804e30e36332302ce",
+      "pixels": [
+       1124,
+       190
+      ],
+      "by": "Eric Rechlin, 600 dpi, 2026-11-17",
+      "box": [
+       7,
+       2,
+       1118,
+       187
+      ]
+     }
+    },
+    {
+     "name": "p050-0",
+     "page": 50,
+     "render_scale": 2700,
+     "crop": [
+      0,
+      0,
+      878,
+      152
+     ],
+     "deskew_millidegrees": 600,
+     "printed": "EE 1-15A",
+     "id_ocr": "EE 1-15A",
+     "title_ocr": "CAPACITANCE OF PARALLEL PLATES",
+     "use": "shipped",
+     "title_strip": [
+      96,
+      16,
+      526,
+      48
+     ],
+     "problems": [],
+     "scan": {
+      "sha256": "eb352a487da2c8864946d9d0cd7b4e6f130b663f3b445bffbdc046f152960f6a",
+      "pixels": [
+       1696,
+       312
+      ],
+      "by": "Eric Rechlin, 600 dpi, 2026-11-17",
+      "box": [
+       19,
+       14,
+       1676,
+       300
+      ]
+     }
+    },
+    {
+     "name": "p100-0",
+     "page": 100,
+     "render_scale": 2700,
+     "crop": [
+      0,
+      0,
+      878,
+      151
+     ],
+     "deskew_millidegrees": -538,
+     "printed": "EE 1-33A",
+     "id_ocr": "EE 1-33A",
+     "title_ocr": "VOLTAGE TO dBm",
+     "use": "shipped",
+     "title_strip": [
+      96,
+      16,
+      526,
+      48
+     ],
+     "problems": [],
+     "scan": {
+      "sha256": "f12b61c0fa4e6fd588a5106c8cabdf6c382fe7bc43e28519f300ef7ebcd8d430",
+      "pixels": [
+       1709,
+       318
+      ],
+      "by": "Eric Rechlin, 600 dpi, 2026-11-17",
+      "box": [
+       25,
+       20,
+       1684,
+       305
+      ]
+     }
+    }
+   ],
+   "drop_detection_failures": [
+    100
+   ]
+  },
+  "65-finance": {
+   "card_images": [
+    {
+     "name": "p042-0",
+     "page": 42,
+     "render_scale": 2700,
+     "crop": [
+      0,
+      0,
+      878,
+      144
+     ],
+     "deskew_millidegrees": 117,
+     "printed": "FIN 1-16A",
+     "id_ocr": "Ed",
+     "title_ocr": "ACCUM INTEREST/REM BAL FIN",
+     "use": "shipped",
+     "title_strip": [
+      96,
+      14,
+      526,
+      44
+     ],
+     "problems": [],
+     "scan": {
+      "sha256": "d9afb6856b050847e4e75c7cbef8f404295d13a1d735aea5bc47d7fb4e1ce32b",
+      "pixels": [
+       1672,
+       280
+      ],
+      "by": "Eric Rechlin, 600 dpi, 2026-11-17",
+      "box": [
+       6,
+       1,
+       1666,
+       274
+      ]
+     }
+    },
+    {
+     "name": "p054-0",
+     "page": 54,
+     "render_scale": 2700,
+     "crop": [
+      0,
+      0,
+      878,
+      144
+     ],
+     "deskew_millidegrees": -24,
+     "printed": "FIN 1-20A",
+     "id_ocr": "Eza",
+     "title_ocr": "REBATE - RULE OF 78'S FIN",
+     "use": "shipped",
+     "title_strip": [
+      96,
+      15,
+      526,
+      45
+     ],
+     "problems": [],
+     "scan": {
+      "sha256": "4136d8ebbc887b13438c5e41fe9122ba5888c7126ba7290f93af48d66e55e15d",
+      "pixels": [
+       1681,
+       288
+      ],
+      "by": "Eric Rechlin, 600 dpi, 2026-11-17",
+      "box": [
+       7,
+       7,
+       1667,
+       280
+      ]
+     }
+    },
+    {
+     "name": "p070-0",
+     "page": 70,
+     "render_scale": 2700,
+     "crop": [
+      0,
+      0,
+      878,
+      145
+     ],
+     "deskew_millidegrees": -16,
+     "printed": "FIN 1-25A",
+     "id_ocr": "Sxep",
+     "title_ocr": "SOYD DEPRECIATION FIN",
+     "use": "shipped",
+     "title_strip": [
+      96,
+      15,
+      526,
+      45
+     ],
+     "problems": [],
+     "scan": {
+      "sha256": "739df963a56b04e6efc20779e97e7fbae3430d3111b4570113c3a51fc92e304f",
+      "pixels": [
+       1677,
+       292
+      ],
+      "by": "Eric Rechlin, 600 dpi, 2026-11-17",
+      "box": [
+       9,
+       12,
+       1669,
+       287
+      ]
+     }
+    },
+    {
+     "name": "p108-0",
+     "page": 108,
+     "render_scale": 2700,
+     "crop": [
+      0,
+      0,
+      878,
+      147
+     ],
+     "deskew_millidegrees": -177,
+     "printed": "FIN 1-38A",
+     "id_ocr": "S",
+     "title_ocr": "INVOICING FIN",
+     "use": "shipped",
+     "title_strip": [
+      96,
+      15,
+      526,
+      45
+     ],
+     "problems": [],
+     "scan": {
+      "sha256": "5582e9f442c8bb6f0ba9010e54e7f1e29c4343a206a1faec0b6b1807b0193e44",
+      "pixels": [
+       1666,
+       288
+      ],
+      "by": "Eric Rechlin, 600 dpi, 2026-11-17",
+      "box": [
+       4,
+       7,
+       1663,
+       284
+      ]
+     }
+    }
+   ]
+  },
+  "65-math1": {
+   "card_images": [
+    {
+     "name": "p052-0",
+     "page": 52,
+     "render_scale": 2700,
+     "crop": [
+      0,
+      0,
+      878,
+      143
+     ],
+     "deskew_millidegrees": -84,
+     "printed": "MATH 1-22A",
+     "id_ocr": "MATH 1-224",
+     "title_ocr": "SOLUTION OF A TRIANGLE (GIVEN B, b, c)",
+     "use": "shipped",
+     "title_strip": [
+      96,
+      16,
+      526,
+      48
+     ],
+     "problems": [],
+     "scan": {
+      "sha256": "0d61628d3f22ee110dc9a41cb69622779cf9791a890d1f0f2c355f515197e4ba",
+      "pixels": [
+       1681,
+       308
+      ],
+      "by": "Eric Rechlin, 600 dpi, 2026-11-17",
+      "box": [
+       9,
+       19,
+       1662,
+       289
+      ]
+     }
+    }
+   ]
+  },
+  "65-math2": {
+   "card_images": [
+    {
+     "name": "p036-0",
+     "page": 36,
+     "render_scale": 2700,
+     "crop": [
+      0,
+      0,
+      878,
+      145
+     ],
+     "deskew_millidegrees": 95,
+     "printed": "MATH 2-15A",
+     "id_ocr": "MATH 2-154",
+     "title_ocr": "POLYNOMIAL EVALUATION (COMPLEX)",
+     "use": "shipped",
+     "title_strip": [
+      96,
+      16,
+      526,
+      48
+     ],
+     "problems": [],
+     "scan": {
+      "sha256": "57ea54effbd2745940b45fb709056dd0141050d8eeae5fc16cb175f118e2c8b3",
+      "pixels": [
+       1699,
+       309
+      ],
+      "by": "Eric Rechlin, 600 dpi, 2026-11-17",
+      "box": [
+       11,
+       17,
+       1678,
+       293
+      ]
+     }
+    },
+    {
+     "name": "p044-0",
+     "page": 44,
+     "render_scale": 2700,
+     "crop": [
+      0,
+      0,
+      878,
+      148
+     ],
+     "deskew_millidegrees": -243,
+     "printed": "MATH 2-19A1",
+     "id_ocr": "MATH 2-19A1",
+     "title_ocr": "b GAUSSIAN QUADRATURE ron/ f(x)dx a",
+     "use": "shipped",
+     "title_strip": [
+      96,
+      15,
+      526,
+      47
+     ],
+     "problems": [],
+     "scan": {
+      "sha256": "fc775cbc9b3b197e3a8ed5b76167db659d6e858cf0116ca138917c3628cd2604",
+      "pixels": [
+       1696,
+       306
+      ],
+      "by": "Eric Rechlin, 600 dpi, 2026-11-17",
+      "box": [
+       14,
+       16,
+       1674,
+       295
+      ]
+     }
+    }
+   ]
+  },
+  "65-standard-rev674": {
+   "card_images": [
+    {
+     "name": "p010-0",
+     "page": 10,
+     "render_scale": 2700,
+     "crop": [
+      0,
+      0,
+      878,
+      146
+     ],
+     "deskew_millidegrees": -192,
+     "printed": "STD 01B",
+     "id_ocr": "STD 01B",
+     "title_ocr": "DAY OF THE WEEK",
+     "use": "shipped",
+     "title_strip": [
+      96,
+      16,
+      526,
+      48
+     ],
+     "problems": [],
+     "scan": {
+      "sha256": "4517436f03f84ad29bc03b87a86c188344c93e4f8b3101fb3788e98fd1da78aa",
+      "pixels": [
+       1696,
+       312
+      ],
+      "by": "Eric Rechlin, 600 dpi, 2026-11-17",
+      "box": [
+       13,
+       22,
+       1676,
+       299
+      ]
+     }
+    }
+   ],
+   "new": true
+  },
+  "65-stat2": {
+   "card_images": [
+    {
+     "name": "p048-2",
+     "page": 48,
+     "render_scale": 2700,
+     "crop": [
+      0,
+      0,
+      878,
+      144
+     ],
+     "deskew_millidegrees": -24,
+     "printed": "STAT 2-12A3",
+     "id_ocr": "STAT 2-12A3",
+     "title_ocr": "TWO WAY ANALYSIS OF VARIANCE (WITH REPLICATIONS)",
+     "use": "shipped",
+     "title_strip": [
+      96,
+      15,
+      526,
+      45
+     ],
+     "problems": [],
+     "scan": {
+      "sha256": "1ca78f26f234a2579fd90722ea01e900f3a2b19185451b2c283d5376e0baee71",
+      "pixels": [
+       1685,
+       293
+      ],
+      "by": "Eric Rechlin, 600 dpi, 2026-11-17",
+      "box": [
+       16,
+       14,
+       1673,
+       285
+      ]
+     }
+    }
+   ]
+  },
+  "67-ee": {
+   "card_images": [
+    {
+     "name": "p088-0",
+     "page": 88,
+     "render_scale": 2700,
+     "crop": [
+      0,
+      0,
+      878,
+      153
+     ],
+     "deskew_millidegrees": 0,
+     "printed": "EE1-18A",
+     "id_ocr": "EE1-18A",
+     "title_ocr": "BILATERAL DESIGN: GAIN AND STABILITY CIRCLES",
+     "use": "shipped",
+     "title_strip": [
+      98,
+      15,
+      537,
+      46
+     ],
+     "problems": [],
+     "scan": {
+      "sha256": "ad267650ba5e4a0a1acd35e5694531ecf9e4082812451df17622e5ff99ac7714",
+      "pixels": [
+       1728,
+       321
+      ],
+      "by": "Eric Rechlin, 600 dpi, 2026-11-17",
+      "box": [
+       14,
+       17,
+       1705,
+       311
+      ]
+     }
+    }
+   ]
+  },
+  "67-standard": {
+   "card_images": [
+    {
+     "name": "p082-0",
+     "page": 82,
+     "render_scale": 2700,
+     "crop": [
+      365,
+      294,
+      890,
+      153
+     ],
+     "deskew_millidegrees": 0,
+     "printed": "SD-12B",
+     "id_ocr": "SD-12B",
+     "title_ocr": "ENGLISH-SI CONVERSIONS",
+     "use": "shipped",
+     "title_strip": [
+      205,
+      60,
+      325,
+      26
+     ],
+     "problems": [],
+     "hand_located": "2026-11-17: SD-12B is on page 12-01 (PDF 82) of hp67-pac-standard-en.pdf; one card whose second side is read turned upside down"
+    }
+   ]
+  }
+ },
+ "sides": [
+  {
+   "collection": "cards-hp65-chemical",
+   "id": "ChmE1-05A",
+   "manual": "65-chemical",
+   "status": "image-supplied",
+   "reason": "readable picture: 600 dpi scan, 2026-11-17",
+   "image": "p022-0",
+   "page": 22,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "CHM E1-05A"
+  },
+  {
+   "collection": "cards-hp65-ee1",
+   "id": "EE1-33A",
+   "manual": "65-ee1",
+   "status": "image-supplied",
+   "reason": "readable picture: 600 dpi scan, 2026-11-17",
+   "image": "p100-0",
+   "page": 100,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "EE 1-33A"
+  },
+  {
+   "collection": "cards-hp65-finance",
+   "id": "Fin1-16A",
+   "manual": "65-finance",
+   "status": "image-supplied",
+   "reason": "readable picture: 600 dpi scan, 2026-11-17",
+   "image": "p042-0",
+   "page": 42,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "FIN 1-16A"
+  },
+  {
+   "collection": "cards-hp65-finance",
+   "id": "Fin1-20A",
+   "manual": "65-finance",
+   "status": "image-supplied",
+   "reason": "readable picture: 600 dpi scan, 2026-11-17",
+   "image": "p054-0",
+   "page": 54,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "FIN 1-20A"
+  },
+  {
+   "collection": "cards-hp65-finance",
+   "id": "Fin1-25A",
+   "manual": "65-finance",
+   "status": "image-supplied",
+   "reason": "readable picture: 600 dpi scan, 2026-11-17",
+   "image": "p070-0",
+   "page": 70,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "FIN 1-25A"
+  },
+  {
+   "collection": "cards-hp65-finance",
+   "id": "Fin1-38A",
+   "manual": "65-finance",
+   "status": "image-supplied",
+   "reason": "readable picture: 600 dpi scan, 2026-11-17",
+   "image": "p108-0",
+   "page": 108,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "FIN 1-38A"
+  },
+  {
+   "collection": "cards-hp65-ee1",
+   "id": "EE107A1",
+   "manual": "65-ee1",
+   "status": "image-supplied",
+   "reason": "readable picture: 600 dpi scan, 2026-11-17",
+   "image": "p028-0",
+   "page": 28,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "EE 1-07A1"
+  },
+  {
+   "collection": "cards-hp65-ee1",
+   "id": "EE107A2",
+   "manual": "65-ee1",
+   "status": "image-supplied",
+   "reason": "readable picture: 600 dpi scan, 2026-11-17",
+   "image": "p028-1",
+   "page": 28,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "EE 1-07A2"
+  },
+  {
+   "collection": "cards-hp65-ee1",
+   "id": "EE110A1",
+   "manual": "65-ee1",
+   "status": "image-supplied",
+   "reason": "readable picture: 600 dpi scan, 2026-11-17",
+   "image": "p034-0",
+   "page": 34,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "EE 1-10A1"
+  },
+  {
+   "collection": "cards-hp65-ee1",
+   "id": "EE110A2",
+   "manual": "65-ee1",
+   "status": "image-supplied",
+   "reason": "readable picture: 600 dpi scan, 2026-11-17",
+   "image": "p034-1",
+   "page": 34,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "EE 1-10A2"
+  },
+  {
+   "collection": "cards-hp65-ee1",
+   "id": "EE115A",
+   "manual": "65-ee1",
+   "status": "image-supplied",
+   "reason": "readable picture: 600 dpi scan, 2026-11-17",
+   "image": "p050-0",
+   "page": 50,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "EE 1-15A"
+  },
+  {
+   "collection": "cards-hp65-standard",
+   "id": "STD01B",
+   "manual": "65-standard-rev674",
+   "status": "image-supplied",
+   "image": "p010-0",
+   "page": 10,
+   "printed_id": "STD 01B",
+   "title_similarity": 1.0,
+   "notes": [],
+   "reason": "readable picture: 600 dpi scan, 2026-11-17"
+  },
+  {
+   "collection": "cards-hp65-math1",
+   "id": "Math1-22A",
+   "manual": "65-math1",
+   "status": "image-supplied",
+   "reason": "readable picture: 600 dpi scan, 2026-11-17",
+   "image": "p052-0",
+   "page": 52,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "MATH 1-22A"
+  },
+  {
+   "collection": "cards-hp65-math2",
+   "id": "Math2-15A",
+   "manual": "65-math2",
+   "status": "image-supplied",
+   "reason": "readable picture: 600 dpi scan, 2026-11-17",
+   "image": "p036-0",
+   "page": 36,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "MATH 2-15A"
+  },
+  {
+   "collection": "cards-hp65-math2",
+   "id": "Math2-19A1",
+   "manual": "65-math2",
+   "status": "image-supplied",
+   "reason": "readable picture: 600 dpi scan, 2026-11-17",
+   "image": "p044-0",
+   "page": 44,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "MATH 2-19A1"
+  },
+  {
+   "collection": "cards-hp65-stat2",
+   "id": "Stat2-12A3",
+   "manual": "65-stat2",
+   "status": "image-supplied",
+   "reason": "readable picture: 600 dpi scan, 2026-11-17",
+   "image": "p048-2",
+   "page": 48,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "STAT 2-12A3"
+  },
+  {
+   "collection": "cards-hp67-97-standard",
+   "id": "SD12A",
+   "manual": "67-standard",
+   "status": "image-located",
+   "reason": "drawn from the scan; located by hand (2026-11-17: SD-12B is on page 12-01, PDF 82, of his HP-67 Standard Pac manual; the card is turned upside down for its second side)",
+   "image": "p082-0",
+   "page": 82,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "SD-12B"
+  },
+  {
+   "collection": "cards-hp67-97-standard",
+   "id": "SD12A-2",
+   "manual": "67-standard",
+   "status": "image-located",
+   "reason": "drawn from the scan; located by hand (2026-11-17: SD-12B is on page 12-01, PDF 82, of his HP-67 Standard Pac manual; the card is turned upside down for its second side)",
+   "image": "p082-0",
+   "page": 82,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "SD-12B"
+  },
+  {
+   "collection": "cards-hp67-standard",
+   "id": "STD12-1",
+   "manual": "67-standard",
+   "status": "image-located",
+   "reason": "drawn from the scan; located by hand (2026-11-17: SD-12B is on page 12-01, PDF 82, of his HP-67 Standard Pac manual; the card is turned upside down for its second side)",
+   "image": "p082-0",
+   "page": 82,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "SD-12B"
+  },
+  {
+   "collection": "cards-hp67-standard",
+   "id": "STD12-2",
+   "manual": "67-standard",
+   "status": "image-located",
+   "reason": "drawn from the scan; located by hand (2026-11-17: SD-12B is on page 12-01, PDF 82, of his HP-67 Standard Pac manual; the card is turned upside down for its second side)",
+   "image": "p082-0",
+   "page": 82,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "SD-12B"
+  },
+  {
+   "collection": "cards-hp97-standard",
+   "id": "STD12-1",
+   "manual": "67-standard",
+   "status": "image-located",
+   "reason": "drawn from the scan; located by hand (2026-11-17: SD-12B is on page 12-01, PDF 82, of his HP-67 Standard Pac manual; the card is turned upside down for its second side)",
+   "image": "p082-0",
+   "page": 82,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "SD-12B"
+  },
+  {
+   "collection": "cards-hp97-standard",
+   "id": "STD12-2",
+   "manual": "67-standard",
+   "status": "image-located",
+   "reason": "drawn from the scan; located by hand (2026-11-17: SD-12B is on page 12-01, PDF 82, of his HP-67 Standard Pac manual; the card is turned upside down for its second side)",
+   "image": "p082-0",
+   "page": 82,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "SD-12B"
+  },
+  {
+   "collection": "cards-hp67-97-ee1",
+   "id": "EE1-18A",
+   "manual": "67-ee",
+   "status": "image-supplied",
+   "reason": "readable picture: 600 dpi scan, 2026-11-17",
+   "image": "p088-0",
+   "page": 88,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "EE1-18A"
+  },
+  {
+   "collection": "cards-hp67-97-ee1",
+   "id": "EE1-18A-2",
+   "manual": "67-ee",
+   "status": "image-supplied",
+   "reason": "readable picture: 600 dpi scan, 2026-11-17",
+   "image": "p088-0",
+   "page": 88,
+   "title_similarity": 1.0,
+   "notes": [],
+   "printed_id": "EE1-18A"
+  },
+  {
+   "collection": "cards-hp65-ee2",
+   "id": "EE2-05A1",
+   "manual": "65-ee2",
+   "status": "image-supplied",
+   "reason": "Card Library drawing follows the photograph of the original card.",
+   "image": "p020-0",
+   "page": 20,
+   "printed_id": "EE 2-05A1",
+   "title_similarity": 0.98,
+   "notes": []
+  },
+  {
+   "collection": "cards-hp65-ee2",
+   "id": "EE2-05A2",
+   "manual": "65-ee2",
+   "status": "image-supplied",
+   "reason": "Card Library drawing follows the photograph of the original card.",
+   "image": "p020-1",
+   "page": 20,
+   "printed_id": "EE 2-05A2",
+   "title_similarity": 0.98,
+   "notes": []
+  },
+  {
+   "collection": "cards-hp65-ee2",
+   "id": "EE2-05A3",
+   "manual": "65-ee2",
+   "status": "image-supplied",
+   "reason": "Card Library drawing follows the photograph of the original card.",
+   "image": "p020-2",
+   "page": 20,
+   "printed_id": "EE 2-05A3",
+   "title_similarity": 0.98,
+   "notes": []
+  },
+  {
+   "collection": "cards-hp65-ee2",
+   "id": "EE2-10A",
+   "manual": "65-ee2",
+   "status": "image-supplied",
+   "reason": "Card Library drawing follows the photograph of the original card.",
+   "image": "p040-0",
+   "page": 40,
+   "printed_id": "EE 2-10A",
+   "title_similarity": 1.0,
+   "notes": []
+  },
+  {
+   "collection": "cards-hp65-ee2",
+   "id": "EE2-15A",
+   "manual": "65-ee2",
+   "status": "image-supplied",
+   "reason": "Card Library drawing follows the photograph of the original card.",
+   "image": "p054-0",
+   "page": 54,
+   "printed_id": "EE 2-15A",
+   "title_similarity": 1.0,
+   "notes": []
+  },
+  {
+   "collection": "cards-hp65-ee2",
+   "id": "EE2-20A2",
+   "manual": "65-ee2",
+   "status": "image-supplied",
+   "reason": "Card Library drawing follows the photograph of the original card.",
+   "image": "p070-1",
+   "page": 70,
+   "printed_id": "EE 2-20A2",
+   "title_similarity": 1.0,
+   "notes": []
+  },
+  {
+   "collection": "cards-hp65-ee2",
+   "id": "EE2-20A3",
+   "manual": "65-ee2",
+   "status": "image-supplied",
+   "reason": "Card Library drawing follows the photograph of the original card.",
+   "image": "p070-2",
+   "page": 70,
+   "printed_id": "EE 2-20A3",
+   "title_similarity": 1.0,
+   "notes": []
+  },
+  {
+   "collection": "cards-hp65-ee2",
+   "id": "EE2-25A1",
+   "manual": "65-ee2",
+   "status": "image-supplied",
+   "reason": "Card Library drawing follows the photograph of the original card.",
+   "image": "p086-0",
+   "page": 86,
+   "printed_id": "EE 2-25A1",
+   "title_similarity": 0.83,
+   "notes": []
+  },
+  {
+   "collection": "cards-hp65-ee2",
+   "id": "EE2-25A2",
+   "manual": "65-ee2",
+   "status": "image-supplied",
+   "reason": "Card Library drawing follows the photograph of the original card.",
+   "image": "p086-1",
+   "page": 86,
+   "printed_id": "EE 2-25A2",
+   "title_similarity": 0.9,
+   "notes": []
+  },
+  {
+   "collection": "cards-hp65-ee2",
+   "id": "EE2-25A3",
+   "manual": "65-ee2",
+   "status": "image-located",
+   "reason": "Card Library drawing checked against a photo of the physical card, which confirms edge code 611.",
+   "image": "p086-2",
+   "page": 86,
+   "printed_id": "EE 2-25A3",
+   "title_similarity": 0.9,
+   "notes": []
+  },
+  {
+   "collection": "cards-hp65-ee2",
+   "id": "EE2-25A4",
+   "manual": "65-ee2",
+   "status": "image-supplied",
+   "reason": "Card Library drawing follows the photograph of the original card.",
+   "image": "p086-3",
+   "page": 86,
+   "printed_id": "EE 2-25A4",
+   "title_similarity": 0.9,
+   "notes": []
+  },
+  {
+   "collection": "cards-hp65-ee2",
+   "id": "EE2-25A5",
+   "manual": "65-ee2",
+   "status": "image-supplied",
+   "reason": "Card Library drawing follows the photograph of the original card.",
+   "image": "p086-4",
+   "page": 86,
+   "printed_id": "EE 2-25A5",
+   "title_similarity": 1.0,
+   "notes": []
+  },
+  {
+   "collection": "cards-hp65-ee2",
+   "id": "EE2-25A6",
+   "manual": "65-ee2",
+   "status": "image-supplied",
+   "reason": "Card Library drawing follows the photograph of the original card.",
+   "image": "p086-5",
+   "page": 86,
+   "printed_id": "EE 2-25A6",
+   "title_similarity": 1.0,
+   "notes": []
+  },
+  {
+   "collection": "cards-hp65-ee2",
+   "id": "EE2-26A2",
+   "manual": "65-ee2",
+   "status": "image-supplied",
+   "reason": "Card Library drawing follows the photograph of the original card.",
+   "image": "p092-1",
+   "page": 92,
+   "printed_id": "EE 2-26A2",
+   "title_similarity": 1.0,
+   "notes": []
+  },
+  {
+   "collection": "cards-hp65-chemical",
+   "id": "ChmE1-06A5",
+   "manual": "65-chemical",
+   "status": "image-supplied",
+   "reason": "Drawing follows the physical card photo, which confirms edge code 425.",
+   "image": "p026-4",
+   "page": 26,
+   "printed_id": "CHM E1-06A5",
+   "notes": []
+  },
+  {
+   "collection": "cards-hp65-machine",
+   "id": "MD1-03A",
+   "manual": "65-machinedesign",
+   "status": "image-supplied",
+   "reason": "Drawing follows the physical card photo, which confirms edge code 499.",
+   "image": "p016-0",
+   "page": 16,
+   "printed_id": "MD1-03A",
+   "notes": []
+  },
+  {
+   "collection": "cards-hp65-machine",
+   "id": "MD1-04A1",
+   "manual": "65-machinedesign",
+   "status": "image-supplied",
+   "reason": "Drawing follows the physical card photo, which confirms edge code 500.",
+   "image": "p018-0",
+   "page": 18,
+   "printed_id": "MD1-04A1",
+   "notes": []
+  },
+  {
+   "collection": "cards-hp65-machine",
+   "id": "MD1-04A2",
+   "manual": "65-machinedesign",
+   "status": "image-supplied",
+   "reason": "Drawing follows the physical card photo, which confirms edge code 501.",
+   "image": "p018-1",
+   "page": 18,
+   "printed_id": "MD1-04A2",
+   "notes": []
+  }
+ ]
+}

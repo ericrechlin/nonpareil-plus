@@ -184,7 +184,7 @@ Copyright 2007, 2008, 2022 Eric Smith <spacewar@gmail.com>
     </memory>
   </chip>
 
-  <chip type="ram-expansion">
+  <chip type="nut_ram">
     <memory addr_space="data" base_addr="0x40" size="0x80">
     </memory>
   </chip>
@@ -237,12 +237,22 @@ Copyright 2007, 2008, 2022 Eric Smith <spacewar@gmail.com>
 
   <obj_file addr_space="inst"
             copyright="Copyright 2004, 2005, 2008 Eric Smith &lt;eric@brouhaha.com&gt;"
-            license="CC-BY-NC-ND-3.0">
+            license="Public domain">
     15c.rom
   </obj_file>
 
   <obj_file addr_space="inst">
     15c-192.patch
+  </obj_file>
+
+  <!-- HP's 15.2-mode GTO CHS limit; see the file's comments. -->
+  <obj_file addr_space="inst">
+    15c-192-steps.patch
+  </obj_file>
+
+  <!-- ROM checksum words, so the self-test passes; see the file's comments. -->
+  <obj_file addr_space="inst">
+    15c-192-checksum.patch
   </obj_file>
 
 </calcdef>

@@ -1,0 +1,44 @@
+Back labels: sources and provenance
+===================================
+
+Every back label is drawn by the core (native/back_diagram.c) and looks the
+same on Windows, the web and Android.
+
+HP-10C, HP-11C, HP-15C (and 15C-192), HP-16C (and 16C-EXTENDED)
+  Drawings by Eric Rechlin: third_party/back-labels/
+  ("10C Back.svg", "11C Back.svg", "15C Back.svg", "16C Back.svg"),
+  provided November 15, 2026. SHA-256 in third_party/back-labels/SHA256SUMS.
+  The core paints the drawings unchanged, reduced to filled paths by
+  tools/back_art.py (native/back_art.c), in the label's own print colour on
+  black. The 15C-192 and 16C-EXTENDED show the original HP-15C and HP-16C
+  labels; those variants differ only in memory size.
+  The 16C's carry/out-of-range table and its SL, SR, ASR, RL, RR, RLC and RRC
+  diagrams agree with the HP-16C Owner's Handbook (00016-90001, Appendix A
+  p. 98 and pp. 46-49) and with the emulated ROM (tests/hp16c_back_label.c).
+
+HP-12C
+  Drawn in the pattern of the drawings by tools/make_12c_back.py
+  (native/back_labels/12C Back.svg), transcribed from the HP-12C back label
+  photograph on Wikimedia Commons (not kept here):
+    Photographer: Pittigrilli, 2024.
+    License: CC0 1.0 Universal Public Domain Dedication.
+    Source: https://commons.wikimedia.org/wiki/File:Backside_of_Financial_Calculator_Hewlett-Packard_HP-12C_built_from_1981,_this_item_produced_1988.jpg
+    SHA-256 of the 1280-pixel rendition used:
+    8329979535508157fb6eeac746bd688b12357470c560abc23d7c1c2837e52076
+  Lettering: TeX Gyre Heros Bold (third_party/tex-gyre-heros), the project's
+  Helvetica approximation. Every keystroke example on the label gives its
+  answer on the emulated HP-12C (tests/hp12c_back_label.c).
+
+HP-41C/CV/CX ALPHA keyboard labels
+  The layouts are drawn from Eric Rechlin's photographs of the HP-41C
+  and HP-41CX. The HP-41C and HP-41CV share the same layout. The renderer (native/back_diagram.c)
+  uses TeX Gyre Heros Regular and Bold from native/back_fonts.c. Letters
+  and digits keep their natural proportions. The HP-41CX append sign (⊢) uses
+  the keycap artwork in tools/keycap_glyphs.py. The font license is in
+  LICENSES/GUST-FONT-LICENSE.txt.
+
+HP-19C, HP-35 (including the early ROM variant), HP-45, HP-55, HP-65,
+HP-67, HP-70 and HP-80
+  Drawn from Eric Rechlin's scans and photos. Sources are the SVGs in
+  native/back_labels/ and the tools/make_*_back.py scripts. These are compiled
+  into native/back_art.c alongside the Voyager artwork.
