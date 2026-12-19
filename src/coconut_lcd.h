@@ -34,3 +34,6 @@ chip_t *coconut_lcd_install (sim_t           *sim,
 			     chip_type_t     chip_type,
 			     int32_t         index,
 			     int32_t         flags);
+
+/* The HP-41's display holds character codes; its segments are drawn from them. */
+int coconut_lcd_code (sim_t *sim, int position);
