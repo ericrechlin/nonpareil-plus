@@ -1,0 +1,153 @@
+# MD1-10B1 (Progression of Four Bar System, card 1), the B printing. The manual prints only the A1 listing; the
+# supplied B listing is a different, shorter program (92 steps). It gives every card-1 answer of the manual's
+# worked example, printed pages 60-62: links 6, .5, 7, 3 ft; theta-dot = -60 RPM, theta-double-dot = 0;
+# theta = 0, -30 ... -330 (the keystrokes follow the printed sequence and the p61 solution table).
+# The card-2 answers (acceleration) belong to MD1-10A2 and are checked in MD1-10A.examples.
+card pacs/cards-hp65-machine/MD1-10B1.prog
+# 6 ENTER .5 ENTER 7 ENTER 3 A
+keys 64 41 83 63 41 52 41 74 11
+expect 6.00
+# 0 B
+keys 82 12
+expect 86.69
+# 60 CHS C
+keys 64 82 42 13
+expect -4.62
+# 0 D
+keys 82 14
+expect 154.67
+# 60 CHS E
+keys 64 82 42 15
+expect -4.62
+# 30 CHS B
+keys 74 82 42 12
+expect 85.63
+# 60 CHS C
+keys 64 82 42 13
+expect 0.46
+# 30 CHS D
+keys 74 82 42 14
+expect 152.42
+# 60 CHS E
+keys 64 82 42 15
+expect -4.20
+# 60 CHS B
+keys 64 82 42 12
+expect 87.18
+# 60 CHS C
+keys 64 82 42 13
+expect 5.70
+# 60 CHS D
+keys 64 82 42 14
+expect 150.67
+# 60 CHS E
+keys 64 82 42 15
+expect -2.60
+# 90 CHS B
+keys 54 82 42 12
+expect 91.19
+# 60 CHS C
+keys 64 82 42 13
+expect 10.12
+# 90 CHS D
+keys 54 82 42 14
+expect 150.01
+# 60 CHS E
+keys 64 82 42 15
+expect 0.10
+# 120 CHS B
+keys 72 73 82 42 12
+expect 96.94
+# 60 CHS C
+keys 64 82 42 13
+expect 12.38
+# 120 CHS D
+keys 72 73 82 42 14
+expect 150.84
+# 60 CHS E
+keys 64 82 42 15
+expect 3.19
+# 150 CHS B
+keys 72 63 82 42 12
+expect 102.95
+# 60 CHS C
+keys 64 82 42 13
+expect 10.93
+# 150 CHS D
+keys 72 63 82 42 14
+expect 153.04
+# 60 CHS E
+keys 64 82 42 15
+expect 5.34
+# 180 CHS B
+keys 72 53 82 42 12
+expect 107.18
+# 60 CHS C
+keys 64 82 42 13
+expect 5.45
+# 180 CHS D
+keys 72 53 82 42 14
+expect 155.83
+# 60 CHS E
+keys 64 82 42 15
+expect 5.45
+# 210 CHS B
+keys 73 72 82 42 12
+expect 108.09
+# 60 CHS C
+keys 64 82 42 13
+expect -1.86
+# 210 CHS D
+keys 73 72 82 42 14
+expect 158.18
+# 60 CHS E
+keys 64 82 42 15
+expect 3.73
+# 240 CHS B
+keys 73 62 82 42 12
+expect 105.56
+# 60 CHS C
+keys 64 82 42 13
+expect -7.86
+# 240 CHS D
+keys 73 62 82 42 14
+expect 159.45
+# 60 CHS E
+keys 64 82 42 15
+expect 1.32
+# 270 CHS B
+keys 73 52 82 42 12
+expect 100.72
+# 60 CHS C
+keys 64 82 42 13
+expect -10.95
+# 270 CHS D
+keys 73 52 82 42 14
+expect 159.53
+# 60 CHS E
+keys 64 82 42 15
+expect -0.93
+# 300 CHS B
+keys 74 82 82 42 12
+expect 95.11
+# 60 CHS C
+keys 64 82 42 13
+expect -11.05
+# 300 CHS D
+keys 74 82 82 42 14
+expect 158.59
+# 60 CHS E
+keys 64 82 42 15
+expect -2.75
+# 330 CHS B
+keys 74 74 82 42 12
+expect 90.08
+# 60 CHS C
+keys 64 82 42 13
+expect -8.70
+# 330 CHS D
+keys 74 74 82 42 14
+expect 156.87
+# 60 CHS E
+keys 64 82 42 15
+expect -4.04

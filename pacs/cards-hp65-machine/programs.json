@@ -1,0 +1,315 @@
+{
+  "program_count": 35,
+  "official_side_count": 40,
+  "verified_program_count": 33,
+  "verified_side_count": 37,
+  "remaining_programs": [],
+  "excluded_programs": [
+    3,
+    4
+  ],
+  "programs": [
+    {
+      "id": "MD1-01A",
+      "number": 1,
+      "title": "Constant Acceleration—Time",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-01A.prog"
+      ]
+    },
+    {
+      "id": "MD1-02A",
+      "number": 2,
+      "title": "Constant Acceleration—Velocity",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-02A.prog"
+      ]
+    },
+    {
+      "id": "MD1-05A",
+      "number": 5,
+      "title": "Vibration Forced by F₀ cos ωt",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-05A.prog"
+      ]
+    },
+    {
+      "id": "MD1-06A",
+      "number": 6,
+      "title": "Forced Oscillator with Arbitrary Function",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-06A.prog"
+      ]
+    },
+    {
+      "id": "MD1-07A",
+      "number": 7,
+      "title": "Fourier Series",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-07A.prog"
+      ]
+    },
+    {
+      "id": "MD1-08A",
+      "number": 8,
+      "title": "Critical Shaft Speed",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-08A.prog"
+      ]
+    },
+    {
+      "id": "MD1-09A",
+      "number": 9,
+      "title": "Four Bar Function Generator",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-09A1.prog",
+        "MD1-09A2.prog",
+        "MD1-09A3.prog"
+      ]
+    },
+    {
+      "id": "MD1-10A",
+      "number": 10,
+      "title": "Progression of Four Bar System",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-10A1.prog",
+        "MD1-10B1.prog",
+        "MD1-10A2.prog"
+      ]
+    },
+    {
+      "id": "MD1-11A",
+      "number": 11,
+      "title": "Linear Progression of Slider Crank",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-11A.prog"
+      ]
+    },
+    {
+      "id": "MD1-12A",
+      "number": 12,
+      "title": "Angular Progression of Slider Crank",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-12A.prog"
+      ]
+    },
+    {
+      "id": "MD1-13A",
+      "number": 13,
+      "title": "Cam Data Storage",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-13A.prog"
+      ]
+    },
+    {
+      "id": "MD1-14A",
+      "number": 14,
+      "title": "Harmonic Cam Design—Radial Roller Follower",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-14A.prog"
+      ]
+    },
+    {
+      "id": "MD1-15A",
+      "number": 15,
+      "title": "Harmonic Cam Design—Flat Faced Follower",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-15A.prog"
+      ]
+    },
+    {
+      "id": "MD1-16A",
+      "number": 16,
+      "title": "Roller Follower Cam Function Generator",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-16A.prog"
+      ]
+    },
+    {
+      "id": "MD1-17A",
+      "number": 17,
+      "title": "Flat Faced Follower Cam Function Generator",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-17A.prog"
+      ]
+    },
+    {
+      "id": "MD1-18A",
+      "number": 18,
+      "title": "Linear Cam Function Generator",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-18A.prog"
+      ]
+    },
+    {
+      "id": "MD1-19A",
+      "number": 19,
+      "title": "Spur Gear Reduction Drive",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-19A.prog"
+      ]
+    },
+    {
+      "id": "MD1-20A",
+      "number": 20,
+      "title": "Standard External Involute Spur Gears",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-20A1.prog",
+        "MD1-20A2.prog"
+      ]
+    },
+    {
+      "id": "MD1-21A",
+      "number": 21,
+      "title": "Spur/Helical Gear Forces",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-21A.prog"
+      ]
+    },
+    {
+      "id": "MD1-22A",
+      "number": 22,
+      "title": "Bevel Gear Forces",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-22A.prog"
+      ]
+    },
+    {
+      "id": "MD1-23A",
+      "number": 23,
+      "title": "Worm Gear Forces",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-23A.prog"
+      ]
+    },
+    {
+      "id": "MD1-24A",
+      "number": 24,
+      "title": "Spring Constant",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-24A.prog"
+      ]
+    },
+    {
+      "id": "MD1-25A",
+      "number": 25,
+      "title": "Helical Spring Design",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-25A.prog"
+      ]
+    },
+    {
+      "id": "MD1-26A",
+      "number": 26,
+      "title": "Torsion Spring Design",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-26A.prog"
+      ]
+    },
+    {
+      "id": "MD1-27A",
+      "number": 27,
+      "title": "Flat Spring Design",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-27A.prog"
+      ]
+    },
+    {
+      "id": "MD1-28A",
+      "number": 28,
+      "title": "Cone and Plate Clutches",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-28A.prog"
+      ]
+    },
+    {
+      "id": "MD1-29A",
+      "number": 29,
+      "title": "Power Screws",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-29A.prog"
+      ]
+    },
+    {
+      "id": "MD1-30A",
+      "number": 30,
+      "title": "RPM/Torque/Power",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-30A.prog"
+      ]
+    },
+    {
+      "id": "MD1-31A",
+      "number": 31,
+      "title": "Line—Line Intersection/Grid Points",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-31A.prog"
+      ]
+    },
+    {
+      "id": "MD1-32A",
+      "number": 32,
+      "title": "Circle—Line Intersection",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-32A.prog"
+      ]
+    },
+    {
+      "id": "MD1-33A",
+      "number": 33,
+      "title": "Circle—Circle Intersection",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-33A.prog"
+      ]
+    },
+    {
+      "id": "MD1-34A",
+      "number": 34,
+      "title": "Points on a Circle",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-34A.prog"
+      ]
+    },
+    {
+      "id": "MD1-35A",
+      "number": 35,
+      "title": "Belt Length",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "MD1-35A.prog"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,647 @@
+{
+  "pac_id": "machine",
+  "pac_name": "HP-65 Machine Design Pac 1",
+  "short_name": "HP65 MD1",
+  "side_prefix": "MD1",
+  "manual_url": "https://literature.hpcalc.org/community/hp65-pac-machine-en.pdf",
+  "manual_sha256": "250983d13cfa8a27e843740d81eacc945f6ffebc5887b7e880a9c40d9f45d67f",
+  "manual_bytes": 70827047,
+  "pdf_page_offset": 2,
+  "column_lengths": [
+    35,
+    35,
+    30
+  ],
+  "listing_layout": "keys-first",
+  "program_count": 35,
+  "listing_side_count": 40,
+  "listing_note": "Program descriptions/instructions printed pp8-177 (contents p2-3), register allocation p178, listing index p181, listings printed pp182-221 (PDF = printed + 2), one page per card side headed 'MD1-NNA[k]' (card names as on the printed cards, e.g. MD1-33A); KEYS | CODE order (transcriptions stored CODE | KEYS, OCR with --keys-first); every page 35/35/30 rows in orange boxes. 04 and 10 and 20 have two cards, 09 three. The PDF text layer garbles some headers (p211 reads 'MD1-26A'; the scan shows MD1-25A).",
+  "source_search": "No archived HP-65 Machine Design Pac 1 program bytes known to this check (Teenix HP65.zip: AV, Math1, EE1, Standard, Demo; hp65-cards.zip: Standard/EE1; pacs/CATALOG.md lists Machine Design Pac 1 as manual-only). Primary manual listings are the only source.",
+  "catalog_only_sides": {
+    "MD1-03A": {
+      "76": "35 01"
+    },
+    "MD1-04A1": {
+      "34": "35 08"
+    },
+    "MD1-04A2": {}
+  },
+  "supplied_sides": {
+    "MD1-10B1": {
+      "number": 10,
+      "source": "Listing supplied for the MD1-10B1 printing, 100 rows (92 steps and 8 NOP); not printed in the manual.",
+      "transcription": "pacs/verification-hp65-machine/transcriptions/MD1-10B1.transcription.txt",
+      "listing": "pacs/verification-hp65-machine/MD1-10B1.listing.json",
+      "card_file": "pacs/cards-hp65-machine/MD1-10B1.prog",
+      "scenario": "pacs/verification-hp65-machine/MD1-10B1.examples",
+      "listed_steps": 100,
+      "exported_step_count": 92
+    }
+  },
+  "programs": [
+    {
+      "number": 1,
+      "title": "Constant Acceleration—Time",
+      "manual_instruction_page": 8,
+      "side_ids": [
+        "MD1-01A"
+      ],
+      "manual_listing_pages": [
+        182
+      ],
+      "side_titles": [
+        "Constant Acceleration—Time"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 2,
+      "title": "Constant Acceleration—Velocity",
+      "manual_instruction_page": 12,
+      "side_ids": [
+        "MD1-02A"
+      ],
+      "manual_listing_pages": [
+        183
+      ],
+      "side_titles": [
+        "Constant Acceleration—Velocity"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 3,
+      "title": "Kinetic Energy",
+      "manual_instruction_page": 14,
+      "side_ids": [
+        "MD1-03A"
+      ],
+      "manual_listing_pages": [
+        184
+      ],
+      "side_titles": [
+        "Kinetic Energy"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "excluded-printed-listing-conflict",
+      "exclusion": {
+        "reason": "Step 76 is g NOP according to KEYS and the surrounding padding. CODE 34 01 is a one-digit misprint. The published examples stop before the padding, and both readings replay the three printed displays.",
+        "sha256": {
+          "pacs/verification-hp65-machine/logs/MD1-03A-conflict-probe.log": "9ad9366abd9d84dcc93a94ae135926424053e6ee82577abfab86bed2ad039da6",
+          "pacs/verification-hp65-machine/logs/MD1-03A-col3-row6-conflict.png": "995b1335b8c7e7be19f50ff0f70db33981ceec8ac141733356131f954f45b6d8",
+          "pacs/verification-hp65-machine/MD1-03A.examples": "665924ac3af1231c0b3c04a70dbdecc85e90c891a77eab463bf92586afea3ac8",
+          "pacs/verification-hp65-machine/transcriptions/MD1-03A.transcription.txt": "1067755d8fcf10b15acac131698811f62dfafec87946aa857e0fbbb8cf3ccafa"
+        },
+        "listing_conflicts": {
+          "MD1-03A": [
+            "line 79: CODE 34 01 = 'RCL 1' but KEYS read 'g NOP' ('g NOP')"
+          ]
+        }
+      }
+    },
+    {
+      "number": 4,
+      "title": "Free Vibrations",
+      "manual_instruction_page": 16,
+      "side_ids": [
+        "MD1-04A1",
+        "MD1-04A2"
+      ],
+      "manual_listing_pages": [
+        185,
+        186
+      ],
+      "side_titles": [
+        "Free Vibrations Set-Up",
+        "Free Vibrations Solution"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "excluded-printed-listing-conflict",
+      "exclusion": {
+        "reason": "Step 34 on 04A1 uses printed CODE 35 08 (g R↓). Y, Z and T hold the same critical-damping value there, so either rotation gives the same solution. Both readings reproduce the 106 printed displays.",
+        "sha256": {
+          "pacs/verification-hp65-machine/logs/MD1-04A1-conflict-probe.log": "430a4a0de6b0b6d0509e5e2ad25d4efb87aca78874bc645d92bbf5ddb3006194",
+          "pacs/verification-hp65-machine/logs/MD1-04A1-col1-row34-conflict.png": "db8f0f7a17afe602afe413296c343c0494020da3ce8519cf5c0d3663dcbc9db8",
+          "pacs/verification-hp65-machine/MD1-04A.examples": "6e4106c116972a29bc88fcd09fd6de3916cf0ce68def42c6c34b1bc8d6ad76d2",
+          "pacs/verification-hp65-machine/transcriptions/MD1-04A1.transcription.txt": "dc81a7ed5ddf244eb380d7a6c2f012a76a63ced3752df401a5400f2762863a72",
+          "pacs/verification-hp65-machine/transcriptions/MD1-04A2.transcription.txt": "6341c337590ad5339fe97ce694bf5cd54ced2df2892c6cf46b1d99320d922f67"
+        },
+        "listing_conflicts": {
+          "MD1-04A1": [
+            "line 35: CODE 35 08 = 'g RDN' but KEYS read 'g R↑' ('g RUP')"
+          ]
+        }
+      }
+    },
+    {
+      "number": 5,
+      "title": "Vibration Forced by F₀ cos ωt",
+      "manual_instruction_page": 26,
+      "side_ids": [
+        "MD1-05A"
+      ],
+      "manual_listing_pages": [
+        187
+      ],
+      "side_titles": [
+        "Vibration Forced by F₀ cos ωt"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 6,
+      "title": "Forced Oscillator with Arbitrary Function",
+      "manual_instruction_page": 30,
+      "side_ids": [
+        "MD1-06A"
+      ],
+      "manual_listing_pages": [
+        188
+      ],
+      "side_titles": [
+        "Forced Oscillator with Arbitrary Function"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 7,
+      "title": "Fourier Series",
+      "manual_instruction_page": 38,
+      "side_ids": [
+        "MD1-07A"
+      ],
+      "manual_listing_pages": [
+        189
+      ],
+      "side_titles": [
+        "Fourier Series"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 8,
+      "title": "Critical Shaft Speed",
+      "manual_instruction_page": 44,
+      "side_ids": [
+        "MD1-08A"
+      ],
+      "manual_listing_pages": [
+        190
+      ],
+      "side_titles": [
+        "Critical Shaft Speed"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 9,
+      "title": "Four Bar Function Generator",
+      "manual_instruction_page": 48,
+      "side_ids": [
+        "MD1-09A1",
+        "MD1-09A2",
+        "MD1-09A3"
+      ],
+      "manual_listing_pages": [
+        191,
+        192,
+        193
+      ],
+      "side_titles": [
+        "Freudenstein's Equations",
+        "3 x 3 Simultaneous Equations",
+        "Link Lengths and Ratios"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 10,
+      "title": "Progression of Four Bar System",
+      "manual_instruction_page": 56,
+      "side_ids": [
+        "MD1-10A1",
+        "MD1-10A2"
+      ],
+      "manual_listing_pages": [
+        194,
+        195
+      ],
+      "side_titles": [
+        "Position and Velocity of Four Bar System",
+        "Acceleration of Four Bar System"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 11,
+      "title": "Linear Progression of Slider Crank",
+      "manual_instruction_page": 64,
+      "side_ids": [
+        "MD1-11A"
+      ],
+      "manual_listing_pages": [
+        196
+      ],
+      "side_titles": [
+        "Linear Progression of Slider Crank"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 12,
+      "title": "Angular Progression of Slider Crank",
+      "manual_instruction_page": 70,
+      "side_ids": [
+        "MD1-12A"
+      ],
+      "manual_listing_pages": [
+        197
+      ],
+      "side_titles": [
+        "Angular Progression of Slider Crank"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 13,
+      "title": "Cam Data Storage",
+      "manual_instruction_page": 76,
+      "side_ids": [
+        "MD1-13A"
+      ],
+      "manual_listing_pages": [
+        198
+      ],
+      "side_titles": [
+        "Cam Data Storage"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 14,
+      "title": "Harmonic Cam Design—Radial Roller Follower",
+      "manual_instruction_page": 78,
+      "side_ids": [
+        "MD1-14A"
+      ],
+      "manual_listing_pages": [
+        199
+      ],
+      "side_titles": [
+        "Harmonic Cam Design—Radial Roller Follower"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 15,
+      "title": "Harmonic Cam Design—Flat Faced Follower",
+      "manual_instruction_page": 84,
+      "side_ids": [
+        "MD1-15A"
+      ],
+      "manual_listing_pages": [
+        200
+      ],
+      "side_titles": [
+        "Harmonic Cam Design—Flat Faced Follower"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 16,
+      "title": "Roller Follower Cam Function Generator",
+      "manual_instruction_page": 90,
+      "side_ids": [
+        "MD1-16A"
+      ],
+      "manual_listing_pages": [
+        201
+      ],
+      "side_titles": [
+        "Roller Follower Cam Function Generator"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 17,
+      "title": "Flat Faced Follower Cam Function Generator",
+      "manual_instruction_page": 96,
+      "side_ids": [
+        "MD1-17A"
+      ],
+      "manual_listing_pages": [
+        202
+      ],
+      "side_titles": [
+        "Flat Faced Follower Cam Function Generator"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 18,
+      "title": "Linear Cam Function Generator",
+      "manual_instruction_page": 102,
+      "side_ids": [
+        "MD1-18A"
+      ],
+      "manual_listing_pages": [
+        203
+      ],
+      "side_titles": [
+        "Linear Cam Function Generator"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 19,
+      "title": "Spur Gear Reduction Drive",
+      "manual_instruction_page": 108,
+      "side_ids": [
+        "MD1-19A"
+      ],
+      "manual_listing_pages": [
+        204
+      ],
+      "side_titles": [
+        "Spur Gear Reduction Drive"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 20,
+      "title": "Standard External Involute Spur Gears",
+      "manual_instruction_page": 112,
+      "side_ids": [
+        "MD1-20A1",
+        "MD1-20A2"
+      ],
+      "manual_listing_pages": [
+        205,
+        206
+      ],
+      "side_titles": [
+        "Standard External Involute Spur Gears 1",
+        "Standard External Involute Spur Gears 2"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 21,
+      "title": "Spur/Helical Gear Forces",
+      "manual_instruction_page": 116,
+      "side_ids": [
+        "MD1-21A"
+      ],
+      "manual_listing_pages": [
+        207
+      ],
+      "side_titles": [
+        "Spur/Helical Gear Forces"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 22,
+      "title": "Bevel Gear Forces",
+      "manual_instruction_page": 120,
+      "side_ids": [
+        "MD1-22A"
+      ],
+      "manual_listing_pages": [
+        208
+      ],
+      "side_titles": [
+        "Bevel Gear Forces"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 23,
+      "title": "Worm Gear Forces",
+      "manual_instruction_page": 124,
+      "side_ids": [
+        "MD1-23A"
+      ],
+      "manual_listing_pages": [
+        209
+      ],
+      "side_titles": [
+        "Worm Gear Forces"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 24,
+      "title": "Spring Constant",
+      "manual_instruction_page": 128,
+      "side_ids": [
+        "MD1-24A"
+      ],
+      "manual_listing_pages": [
+        210
+      ],
+      "side_titles": [
+        "Spring Constant"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 25,
+      "title": "Helical Spring Design",
+      "manual_instruction_page": 130,
+      "side_ids": [
+        "MD1-25A"
+      ],
+      "manual_listing_pages": [
+        211
+      ],
+      "side_titles": [
+        "Helical Spring Design"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 26,
+      "title": "Torsion Spring Design",
+      "manual_instruction_page": 134,
+      "side_ids": [
+        "MD1-26A"
+      ],
+      "manual_listing_pages": [
+        212
+      ],
+      "side_titles": [
+        "Torsion Spring Design"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 27,
+      "title": "Flat Spring Design",
+      "manual_instruction_page": 138,
+      "side_ids": [
+        "MD1-27A"
+      ],
+      "manual_listing_pages": [
+        213
+      ],
+      "side_titles": [
+        "Flat Spring Design"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 28,
+      "title": "Cone and Plate Clutches",
+      "manual_instruction_page": 142,
+      "side_ids": [
+        "MD1-28A"
+      ],
+      "manual_listing_pages": [
+        214
+      ],
+      "side_titles": [
+        "Cone and Plate Clutches"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 29,
+      "title": "Power Screws",
+      "manual_instruction_page": 146,
+      "side_ids": [
+        "MD1-29A"
+      ],
+      "manual_listing_pages": [
+        215
+      ],
+      "side_titles": [
+        "Power Screws"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 30,
+      "title": "RPM/Torque/Power",
+      "manual_instruction_page": 152,
+      "side_ids": [
+        "MD1-30A"
+      ],
+      "manual_listing_pages": [
+        216
+      ],
+      "side_titles": [
+        "RPM/Torque/Power"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 31,
+      "title": "Line—Line Intersection/Grid Points",
+      "manual_instruction_page": 154,
+      "side_ids": [
+        "MD1-31A"
+      ],
+      "manual_listing_pages": [
+        217
+      ],
+      "side_titles": [
+        "Line—Line Intersection/Grid Points"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 32,
+      "title": "Circle—Line Intersection",
+      "manual_instruction_page": 160,
+      "side_ids": [
+        "MD1-32A"
+      ],
+      "manual_listing_pages": [
+        218
+      ],
+      "side_titles": [
+        "Circle—Line Intersection"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 33,
+      "title": "Circle—Circle Intersection",
+      "manual_instruction_page": 164,
+      "side_ids": [
+        "MD1-33A"
+      ],
+      "manual_listing_pages": [
+        219
+      ],
+      "side_titles": [
+        "Circle—Circle Intersection"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 34,
+      "title": "Points on a Circle",
+      "manual_instruction_page": 168,
+      "side_ids": [
+        "MD1-34A"
+      ],
+      "manual_listing_pages": [
+        220
+      ],
+      "side_titles": [
+        "Points on a Circle"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 35,
+      "title": "Belt Length",
+      "manual_instruction_page": 172,
+      "side_ids": [
+        "MD1-35A"
+      ],
+      "manual_listing_pages": [
+        221
+      ],
+      "side_titles": [
+        "Belt Length"
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    }
+  ]
+}

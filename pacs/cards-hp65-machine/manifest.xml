@@ -1,0 +1,537 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="machine" name="HP-65 Machine Design Pac 1" manual="../manuals-hp65/65-machinedesign.pdf" />
+  <card>
+    <pac>machine</pac>
+    <id>MD1-01A</id><name>MD1-01A</name>
+    <title>Constant Acceleration—Time</title>
+    <file>MD1-01A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 182, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 497.</provenance>
+    <steps>71</steps>
+    <label key="A">x(θ)</label>
+    <label key="B">v₀(ω₀)</label>
+    <label key="C">t</label>
+    <label key="D">a(α)</label>
+    <label key="E">v(ω)</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-02A</id><name>MD1-02A</name>
+    <title>Constant Acceleration—Velocity</title>
+    <file>MD1-02A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 183, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 498.</provenance>
+    <steps>85</steps>
+    <label key="A">x(θ)</label>
+    <label key="B">v₀(ω₀)</label>
+    <label key="C">v(ω)</label>
+    <label key="D">a(α)</label>
+    <label key="E">t</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-03A</id><name>MD1-03A</name>
+    <title>Kinetic Energy</title>
+    <file>MD1-03A.prog</file>
+    <provenance>HP manual p. 184 misprints the code at step 76 as 34 01 (RCL 1). The step is g NOP (35 01), as in KEYS and the surrounding padding. Physical card photo confirms the label and edge code 499.</provenance>
+    <steps>62</steps>
+    <label key="A">SI</label>
+    <label key="B">ENG</label>
+    <label key="C">▼K.E.</label>
+    <label key="D">▼W(m)</label>
+    <label key="E">▼v</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-04A1</id><name>MD1-04A1</name>
+    <title>Free Vibrations (Card 1)</title>
+    <file>MD1-04A1.prog</file>
+    <provenance>HP manual p. 185. Step 34 uses CODE 35 08 (g roll down). KEYS shows g roll up. Y, Z and T hold the same value there, so either roll gives the same solution. Physical card photo confirms the label and edge code 500.</provenance>
+    <steps>99</steps>
+    <label key="A">x0↑ẋ0</label>
+    <label key="B">m↑c↑k →1,2,3</label>
+    <label key="C">→c(crit)</label>
+    <label key="D">→ω</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-04A2</id><name>MD1-04A2</name>
+    <title>Free Vibrations (Card 2)</title>
+    <file>MD1-04A2.prog</file>
+    <provenance>HP manual p. 186. Run MD1-04A1 before loading this solution card. Both cards reproduce HP’s printed solution tables. Physical card photo confirms the label and edge code 501.</provenance>
+    <steps>100</steps>
+    <label key="A">(1)UNDER t→x,ẋ,ẍ</label>
+    <label key="B">(2)CRIT t→x,ẋ,ẍ</label>
+    <label key="C">(3)OVER t→x,ẋ,ẍ</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-05A</id><name>MD1-05A</name>
+    <title>Vibration Forced by F₀ cos ωt</title>
+    <file>MD1-05A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 187, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 502.</provenance>
+    <steps>99</steps>
+    <label key="A">m↑c↑k ω_res</label>
+    <label key="B">ω↑F₀</label>
+    <label key="C">F₀/Δ, δ</label>
+    <label key="D">t→x,ẋ,ẍ</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-06A</id><name>MD1-06A</name>
+    <title>Forced Oscillator with Arbitrary Function</title>
+    <file>MD1-06A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 188, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 503.</provenance>
+    <steps>76</steps>
+    <label key="A">t,x,ẋ,ẍ</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E">f(t)</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-07A</id><name>MD1-07A</name>
+    <title>Fourier Series</title>
+    <file>MD1-07A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 189, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 504.</provenance>
+    <steps>98</steps>
+    <label key="A">N</label>
+    <label key="B">J</label>
+    <label key="C">y_k</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-08A</id><name>MD1-08A</name>
+    <title>Critical Shaft Speed</title>
+    <file>MD1-08A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 190, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 505.</provenance>
+    <steps>91</steps>
+    <label key="A">ℓ (6EIℓ)</label>
+    <label key="B">Wᵢ↑xᵢ</label>
+    <label key="C">Wⱼ↑xⱼ</label>
+    <label key="D">Wᵢyᵢ²</label>
+    <label key="E">g→f</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-09A1</id><name>MD1-09A1</name>
+    <title>Freudenstein's Equations (Four Bar Function Generator, card 1)</title>
+    <file>MD1-09A1.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 191, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 506.</provenance>
+    <steps>78</steps>
+    <label key="A">b₃</label>
+    <label key="B">f(x)</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-09A2</id><name>MD1-09A2</name>
+    <title>3×3 Simultaneous Equations (Four Bar Function Generator, card 2)</title>
+    <file>MD1-09A2.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 192, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 507.</provenance>
+    <steps>99</steps>
+    <label key="A">R₁</label>
+    <label key="B">R₂</label>
+    <label key="C">R₃</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-09A3</id><name>MD1-09A3</name>
+    <title>Link Lengths and Ratios (Four Bar Function Generator, card 3)</title>
+    <file>MD1-09A3.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 193, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 508.</provenance>
+    <steps>84</steps>
+    <label key="A">a↑b↑c↑d</label>
+    <label key="B">R₁,R₂,R₃</label>
+    <label key="C">R₁↑R₂↑R₃</label>
+    <label key="D">a→b,c,d</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-10A1</id><name>MD1-10A1</name>
+    <title>Progression of Four Bar System (Card 1)</title>
+    <file>MD1-10A1.prog</file>
+    <provenance>HP manual p. 194. Physical card photo shows the B printing (MD1-10B1, edge code 623). This card loads the manual’s A1 listing, which was keyed with the HP-65 ROM and checked against HP’s examples.</provenance>
+    <steps>100</steps>
+    <label key="A">a↑b↑c↑d</label>
+    <label key="B">θ→φ</label>
+    <label key="C">θ̇→φ̇</label>
+    <label key="D">θ→α</label>
+    <label key="E">θ̇→α̇</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-10B1</id><name>MD1-10B1</name>
+    <title>Progression of Four Bar System (Card 1)</title>
+    <file>MD1-10B1.prog</file>
+    <provenance>Listing supplied for the B printing; physical card photo, edge code 623. The manual prints only A1. Keyed with the HP-65 ROM; the 49 card-1 answers of the manual example (pp. 60-62) reproduce exactly.</provenance>
+    <steps>92</steps>
+    <label key="A">a↑b↑c↑d</label>
+    <label key="B">θ→φ</label>
+    <label key="C">θ̇→φ̇</label>
+    <label key="D">θ→α</label>
+    <label key="E">θ̇→α̇</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-10A2</id><name>MD1-10A2</name>
+    <title>Progression of Four Bar System (Card 2)</title>
+    <file>MD1-10A2.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 195, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 510.</provenance>
+    <steps>78</steps>
+    <label key="A">θ̈→φ̈</label>
+    <label key="B">θ̈→α̈</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-11A</id><name>MD1-11A</name>
+    <title>Linear Progression of Slider Crank</title>
+    <file>MD1-11A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 196, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 511.</provenance>
+    <steps>99</steps>
+    <label key="A">N↑E↑L↑R</label>
+    <label key="B">θ→x</label>
+    <label key="C">v</label>
+    <label key="D">a</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-12A</id><name>MD1-12A</name>
+    <title>Angular Progression of Slider Crank</title>
+    <file>MD1-12A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 197, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 512.</provenance>
+    <steps>91</steps>
+    <label key="A">N↑E↑L↑R</label>
+    <label key="B">θ→φ</label>
+    <label key="C">φ̇</label>
+    <label key="D">φ̈</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-13A</id><name>MD1-13A</name>
+    <title>Cam Data Storage</title>
+    <file>MD1-13A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 198, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 513.</provenance>
+    <steps>40</steps>
+    <label key="A">β</label>
+    <label key="B">Inc</label>
+    <label key="C">h</label>
+    <label key="D">Rb,Rg (Rr)</label>
+    <label key="E">NEXT →Rb′</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-14A</id><name>MD1-14A</name>
+    <title>Harmonic Cam Design—Radial Roller Follower</title>
+    <file>MD1-14A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 199, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 514.</provenance>
+    <steps>99</steps>
+    <label key="A">θ</label>
+    <label key="B">y</label>
+    <label key="C">dy/dθ, d²y/dθ²</label>
+    <label key="D">α</label>
+    <label key="E">rg, η</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-15A</id><name>MD1-15A</name>
+    <title>Harmonic Cam Design—Flat Faced Follower</title>
+    <file>MD1-15A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 200, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 515.</provenance>
+    <steps>96</steps>
+    <label key="A">θ</label>
+    <label key="B">y</label>
+    <label key="C">dy/dθ, d²y/dθ²</label>
+    <label key="D">α</label>
+    <label key="E">rg, η</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-16A</id><name>MD1-16A</name>
+    <title>Roller Follower Cam Function Generator</title>
+    <file>MD1-16A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 201, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 516.</provenance>
+    <steps>61</steps>
+    <label key="A">θ</label>
+    <label key="B">y</label>
+    <label key="C">rg, η</label>
+    <label key="D">f</label>
+    <label key="E">f′</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-17A</id><name>MD1-17A</name>
+    <title>Flat Faced Follower Cam Function Generator</title>
+    <file>MD1-17A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 202, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 517.</provenance>
+    <steps>67</steps>
+    <label key="A">θ</label>
+    <label key="B">y</label>
+    <label key="C">rg, η</label>
+    <label key="D">f</label>
+    <label key="E">f′</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-18A</id><name>MD1-18A</name>
+    <title>Linear Cam Function Generator</title>
+    <file>MD1-18A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 203, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 518.</provenance>
+    <steps>68</steps>
+    <label key="A">→x,y</label>
+    <label key="B">→xc,yc</label>
+    <label key="C">→xg,yg</label>
+    <label key="D">f(x)</label>
+    <label key="E">f′(x)</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-19A</id><name>MD1-19A</name>
+    <title>Spur Gear Reduction Drive</title>
+    <file>MD1-19A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 204, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 519.</provenance>
+    <steps>90</steps>
+    <label key="A">f</label>
+    <label key="B">C.D.</label>
+    <label key="C">P</label>
+    <label key="D">Np</label>
+    <label key="E">→Dp,Ng,Dg</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-20A1</id><name>MD1-20A1</name>
+    <title>Standard External Involute Spur Gears (Card 1)</title>
+    <file>MD1-20A1.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 205, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 520.</provenance>
+    <steps>100</steps>
+    <label key="A">P↑N →D,t</label>
+    <label key="B">φ↑dw</label>
+    <label key="C">→inv φw</label>
+    <label key="D">→φw</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-20A2</id><name>MD1-20A2</name>
+    <title>Standard External Involute Spur Gears (Card 2)</title>
+    <file>MD1-20A2.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 206, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 521.</provenance>
+    <steps>72</steps>
+    <label key="A">→M</label>
+    <label key="B">Δt→Mt</label>
+    <label key="C">→q</label>
+    <label key="D">→Rw</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-21A</id><name>MD1-21A</name>
+    <title>Spur/Helical Gear Forces</title>
+    <file>MD1-21A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 207, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 522.</provenance>
+    <steps>57</steps>
+    <label key="A">(α↑)T↑r</label>
+    <label key="B">φ</label>
+    <label key="C">(φn→φ)</label>
+    <label key="D">→Ft,Fr</label>
+    <label key="E">(→Fa)</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-22A</id><name>MD1-22A</name>
+    <title>Bevel Gear Forces</title>
+    <file>MD1-22A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 208, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 523.</provenance>
+    <steps>72</steps>
+    <label key="A">T↑r→Ft</label>
+    <label key="B">φn</label>
+    <label key="C">α↑β</label>
+    <label key="D">RC,LCC→Fp,Fg</label>
+    <label key="E">LC,RCC→Fp,Fg</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-23A</id><name>MD1-23A</name>
+    <title>Worm Gear Forces</title>
+    <file>MD1-23A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 209, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 524.</provenance>
+    <steps>72</steps>
+    <label key="A">T↑rw</label>
+    <label key="B">f↑φn</label>
+    <label key="C">L→λ</label>
+    <label key="D">→Fwt,Fgt</label>
+    <label key="E">→Fr</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-24A</id><name>MD1-24A</name>
+    <title>Spring Constant</title>
+    <file>MD1-24A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 210, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 525.</provenance>
+    <steps>63</steps>
+    <label key="A">X1</label>
+    <label key="B">F1</label>
+    <label key="C">X2</label>
+    <label key="D">F2</label>
+    <label key="E">k</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-25A</id><name>MD1-25A</name>
+    <title>Helical Spring Design</title>
+    <file>MD1-25A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 211, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 526.</provenance>
+    <steps>83</steps>
+    <label key="A">d↑D→G</label>
+    <label key="B">→K</label>
+    <label key="C">f→s</label>
+    <label key="D">s→P</label>
+    <label key="E">P→f</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-26A</id><name>MD1-26A</name>
+    <title>Torsion Spring Design</title>
+    <file>MD1-26A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 212, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 527.</provenance>
+    <steps>94</steps>
+    <label key="A">d↑D↑N↑R→E</label>
+    <label key="B">b↑h↑L↑R→E</label>
+    <label key="C">t→s</label>
+    <label key="D">s→P</label>
+    <label key="E">P→t</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-27A</id><name>MD1-27A</name>
+    <title>Flat Spring Design</title>
+    <file>MD1-27A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 213, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 528.</provenance>
+    <steps>98</steps>
+    <label key="A">CODE→C</label>
+    <label key="B">f</label>
+    <label key="C">→P</label>
+    <label key="D">→s</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-28A</id><name>MD1-28A</name>
+    <title>Cone and Plate Clutches</title>
+    <file>MD1-28A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 214, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 529.</provenance>
+    <steps>73</steps>
+    <label key="A">F (N)</label>
+    <label key="B">f</label>
+    <label key="C">Ro↑Ri</label>
+    <label key="D">n→T</label>
+    <label key="E">α→T</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-29A</id><name>MD1-29A</name>
+    <title>Power Screws</title>
+    <file>MD1-29A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 215, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 530.</provenance>
+    <steps>99</steps>
+    <label key="A">rc↑fc</label>
+    <label key="B">rt↑ft</label>
+    <label key="C">θ↑α→e</label>
+    <label key="D">T→F</label>
+    <label key="E">F→T</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-30A</id><name>MD1-30A</name>
+    <title>RPM/Torque/Power</title>
+    <file>MD1-30A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 216, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 531.</provenance>
+    <steps>76</steps>
+    <label key="A">SI</label>
+    <label key="B">ENG</label>
+    <label key="C">RPM</label>
+    <label key="D">Torque</label>
+    <label key="E">Power</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-31A</id><name>MD1-31A</name>
+    <title>Line—Line Intersection/Grid Points</title>
+    <file>MD1-31A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 217, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 532.</provenance>
+    <steps>98</steps>
+    <label key="A">(x↑)x1↑y1↑θ1(→y)</label>
+    <label key="B">x2↑y2↑θ2→x,y</label>
+    <label key="C">x0↑y0↑h1↑h2</label>
+    <label key="D">θ1↑θ2</label>
+    <label key="E">i↑j→xij,yij</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-32A</id><name>MD1-32A</name>
+    <title>Circle—Line Intersection</title>
+    <file>MD1-32A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 218, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 533.</provenance>
+    <steps>100</steps>
+    <label key="A">x1↑y1↑x2↑y2</label>
+    <label key="B">x1↑y1↑θ</label>
+    <label key="C">xc↑yc↑R</label>
+    <label key="D">→xp1,yp1</label>
+    <label key="E">→xp2,yp2</label>
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-33A</id><name>MD1-33A</name>
+    <title>Circle—Circle Intersection</title>
+    <file>MD1-33A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 219, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 534.</provenance>
+    <steps>73</steps>
+    <label key="A">x1↑y1↑R1</label>
+    <label key="B">x2↑y2↑R2</label>
+    <label key="C">→xp1,yp1</label>
+    <label key="D">→xp2,yp2</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>machine</pac>
+    <id>MD1-34A</id><name>MD1-34A</name>
+    <title>Points on a Circle</title>
+    <file>MD1-34A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 220, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 535.</provenance>
+    <steps>57</steps>
+    <label key="A">xc↑yc↑R</label>
+    <label key="B">θ0↑Δθ</label>
+    <label key="C">θ0↑n</label>
+    <label key="D">→xi,yi,i,θi</label>
+    <label key="E">j→xj,yj,j,θj</label>
+  </card>
+  <card angle="rad">
+    <pac>machine</pac>
+    <id>MD1-35A</id><name>MD1-35A</name>
+    <title>Belt Length</title>
+    <file>MD1-35A.prog</file>
+    <provenance>Transcribed from the HP-65 Machine Design Pac 1 manual, page 221, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 536.</provenance>
+    <steps>100</steps>
+    <label key="A">R0</label>
+    <label key="B">xi↑yi↑Ri</label>
+    <label key="C">→L</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+</library>
