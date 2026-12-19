@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The keyboard overlays View > Overlay offers, a family per keyboard, in menu order
+     (README.md here). To add one, put its .nov file in its family's folder (or a
+     subfolder) and list it below; the menu shows the name statement of the file. -->
+<overlays version="2">
+  <family name="41">
+    <overlay file="41/alpha.nov"/>   <!-- Alpha -->
+    <overlay file="41/alarm-catalog.nov"/>   <!-- Alarm Catalog -->
+    <overlay file="41/stopwatch.nov"/>   <!-- Stopwatch -->
+    <group name="Application Pacs">
+      <overlay file="41/application-pacs/advantage-tvm.nov"/>   <!-- Advantage Pac - TVM -->
+      <overlay file="41/application-pacs/circuit-gnap.nov"/>   <!-- Circuit Analysis Pac - GNAP -->
+      <overlay file="41/application-pacs/circuit-lnap.nov"/>   <!-- Circuit Analysis Pac - LNAP -->
+      <overlay file="41/application-pacs/clinical-lab-bstat-chi-tstat.nov"/>   <!-- Clinical Lab Pac - BSTAT CHI TSTAT -->
+      <overlay file="41/application-pacs/financial-bond.nov"/>   <!-- Financial Pac - BOND -->
+      <overlay file="41/application-pacs/financial-money.nov"/>   <!-- Financial Pac - MONEY -->
+      <overlay file="41/application-pacs/games-craps.nov"/>   <!-- Games Pac - CRAPS -->
+      <overlay file="41/application-pacs/games-pinball.nov"/>   <!-- Games Pac - PINBALL -->
+      <overlay file="41/application-pacs/games-subhunt.nov"/>   <!-- Games Pac - SUBHUNT -->
+      <overlay file="41/application-pacs/games-swar.nov"/>   <!-- Games Pac - SWAR -->
+      <overlay file="41/application-pacs/home-mgt-budget.nov"/>   <!-- Home Mgt Pac - BUDGET -->
+      <overlay file="41/application-pacs/home-mgt-finance.nov"/>   <!-- Home Mgt Pac - FINANCE -->
+      <overlay file="41/application-pacs/home-mgt-stocks.nov"/>   <!-- Home Mgt Pac - STOCKS -->
+      <overlay file="41/application-pacs/home-mgt-travel.nov"/>   <!-- Home Mgt Pac - TRAVEL -->
+      <overlay file="41/application-pacs/math-intg.nov"/>   <!-- Math Pac - INTG -->
+      <overlay file="41/application-pacs/math-trans.nov"/>   <!-- Math Pac - TRANS -->
+      <overlay file="41/application-pacs/real-estate.nov"/>   <!-- Real Estate Pac -->
+      <overlay file="41/application-pacs/securities-bonds.nov"/>   <!-- Securities Pac - BONDS -->
+      <overlay file="41/application-pacs/securities-call.nov"/>   <!-- Securities Pac - CALL -->
+      <overlay file="41/application-pacs/securities-stock.nov"/>   <!-- Securities Pac - STOCK -->
+      <overlay file="41/application-pacs/stress-column.nov"/>   <!-- Stress Analysis Pac - COLUMN -->
+      <overlay file="41/application-pacs/stress-soder.nov"/>   <!-- Stress Analysis Pac - SODER -->
+      <overlay file="41/application-pacs/structural-colsi.nov"/>   <!-- Structural Pac - COLSI -->
+      <overlay file="41/application-pacs/structural-stress-section.nov"/>   <!-- Structural-Stress Pac - SECTION -->
+      <overlay file="41/application-pacs/structural-stress-simple.nov"/>   <!-- Structural-Stress Pac - SIMPLE -->
+      <overlay file="41/application-pacs/structural-stress-vector.nov"/>   <!-- Structural-Stress Pac - VECTOR -->
+      <overlay file="41/application-pacs/survey-curve.nov"/>   <!-- Survey Pac - CURVE -->
+      <overlay file="41/application-pacs/survey-trav.nov"/>   <!-- Survey Pac - TRAV -->
+    </group>
+    <group name="Other HP Modules">
+      <overlay file="41/other-hp-modules/diagnostic-module.nov"/>   <!-- Diagnostic Module -->
+      <overlay file="41/other-hp-modules/plotter-module.nov"/>   <!-- Plotter Module -->
+    </group>
+    <group name="3rd Party">
+      <overlay file="41/3rd-party/3d-vector-calculator.nov"/>   <!-- 3D-VECTOR Calculator -->
+      <overlay file="41/3rd-party/aecrom-program-generator.nov"/>   <!-- AECROM Program Generator -->
+      <overlay file="41/3rd-party/assembler-keyboard.nov"/>   <!-- Assembler Keyboard -->
+      <overlay file="41/3rd-party/auto-complete-xeq.nov"/>   <!-- Auto-Complete XEQ+ -->
+      <overlay file="41/3rd-party/cab-41.nov"/>   <!-- Balancing Module CAB 41 -->
+      <overlay file="41/3rd-party/ccd-module.nov"/>   <!-- CCD Module -->
+      <overlay file="41/3rd-party/complex-arithmetic.nov"/>   <!-- Complex Arithmetic -->
+      <overlay file="41/3rd-party/dare2compare.nov"/>   <!-- Dare2Compare -->
+      <overlay file="41/3rd-party/david-assembler.nov"/>   <!-- David Assembler -->
+      <overlay file="41/3rd-party/ed-keyboard.nov"/>   <!-- ED Keyboard -->
+      <overlay file="41/3rd-party/formula-eval.nov"/>   <!-- hp-41 Formula Eval -->
+      <overlay file="41/3rd-party/forth.nov"/>   <!-- Forth -->
+      <overlay file="41/3rd-party/gmac-financing-program.nov"/>   <!-- GMAC Financing Program -->
+      <overlay file="41/3rd-party/hepax-classic.nov"/>   <!-- HEPAX - Classic -->
+      <overlay file="41/3rd-party/hepax-hexedit.nov"/>   <!-- HEPAX - HEXEDIT -->
+      <overlay file="41/3rd-party/hepax-ramed.nov"/>   <!-- HEPAX - RAMED -->
+      <overlay file="41/3rd-party/hp-16c-emulator-classic.nov"/>   <!-- HP-16C Emulator (Classic) -->
+      <overlay file="41/3rd-party/hp-16c-emulator-martin-mcclure.nov"/>   <!-- HP-16C Emulator (Martin-McClure) -->
+      <overlay file="41/3rd-party/hp-41-z-keys.nov"/>   <!-- HP-41Z Keys -->
+      <overlay file="41/3rd-party/hydracomp.nov"/>   <!-- HYDRACOMP -->
+      <overlay file="41/3rd-party/ims-system-4.nov"/>   <!-- IMS System-4 -->
+      <overlay file="41/3rd-party/ladybug.nov"/>   <!-- Ladybug -->
+      <overlay file="41/3rd-party/laitram-xq2.nov"/>   <!-- Laitram XQ2 -->
+      <overlay file="41/3rd-party/landnav.nov"/>   <!-- LandNav -->
+      <overlay file="41/3rd-party/mindef-mortar.nov"/>   <!-- MINDEF MORTAR -->
+      <overlay file="41/3rd-party/navcom.nov"/>   <!-- NAVCOM -->
+      <overlay file="41/3rd-party/polynomial-calculator.nov"/>   <!-- Polynomial Calculator -->
+      <overlay file="41/3rd-party/polynrom.nov"/>   <!-- PolynROM -->
+      <overlay file="41/3rd-party/powercl-launcher.nov"/>   <!-- POWERCL - Launcher -->
+      <overlay file="41/3rd-party/romed.nov"/>   <!-- ROMED - Rom Editor -->
+      <overlay file="41/3rd-party/sandmath-2.nov"/>   <!-- HP-41 SandMath-2 -->
+      <overlay file="41/3rd-party/sandmath-iv.nov"/>   <!-- SandMath-IV -->
+      <overlay file="41/3rd-party/sandmath.nov"/>   <!-- HP-41 SandMath -->
+      <overlay file="41/3rd-party/sandmatrix.nov"/>   <!-- SandMatrix -->
+      <overlay file="41/3rd-party/sgs-redwood-gas-calc.nov"/>   <!-- SGS Redwood Gas Calc -->
+      <overlay file="41/3rd-party/speed-machine.nov"/>   <!-- Speed Machine II -->
+      <overlay file="41/3rd-party/valpac.nov"/>   <!-- VALPAC -->
+      <overlay file="41/3rd-party/vector-analysis.nov"/>   <!-- Vector Analysis -->
+      <overlay file="41/3rd-party/warp-core.nov"/>   <!-- hp-41 WARP Core -->
+      <overlay file="41/3rd-party/zenrom-mced.nov"/>   <!-- ZENROM - MCED -->
+      <overlay file="41/3rd-party/zenrom-user-alpha-keyboard.nov"/>   <!-- ZENROM - USER Alpha Keyboard -->
+    </group>
+  </family>
+  <family name="voyager">
+    <overlay file="voyager/aviation-pac.nov" models="15c 15c-192"/>   <!-- Aviation Pac -->
+    <overlay file="voyager/finance-pac.nov" models="15c 15c-192"/>   <!-- Finance Pac -->
+  </family>
+  <family name="hp75">
+    <overlay file="75/data-comm.nov"/>   <!-- Data Comm -->
+    <overlay file="75/diagnostic.nov"/>   <!-- Diagnostic ROM -->
+    <overlay file="75/text-formatter.nov"/>   <!-- Text Formatter -->
+    <overlay file="75/visicalc.nov"/>   <!-- VisiCalc -->
+  </family>
+</overlays>

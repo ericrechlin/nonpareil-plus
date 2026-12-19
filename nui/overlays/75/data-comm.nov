@@ -1,0 +1,49 @@
+# Data Comm keyboard card for the HP-75.
+overlay 1
+name "Data Comm"
+family hp75
+source "HP 00075-15035 Data Comm overlay. Vector redrawing from a scan of the card."
+color shift #b9974c
+color control #39b2cf
+color plain #0f1511
+plate #bac6ae edge #bac6ae
+
+text 117 0.4423 -0.3277 18.2 plain center bold xscale 0.8985 "SCROLL"
+line 117 1.0895 -0.1452 117 1.2429 -0.3548 2.6 plain
+text 117 1.1994 0.1129 16 plain center bold "L"
+text 117 1.1994 0.3817 16 plain center bold "I"
+text 117 1.1994 0.6505 16 plain center bold "N"
+text 117 1.1994 0.9194 16 plain center bold "E"
+text 125 0.4545 -0.3115 18.2 plain center bold xscale 0.8872 "BUFF"
+line 125 1 -0.1613 125 1.1504 -0.3387 2.6 plain
+text 125 1.2064 0.1129 16 plain center bold "C"
+text 125 1.2064 0.3978 16 plain center bold "O"
+text 125 1.2064 0.6828 16 plain center bold "N"
+text 125 1.2064 0.9677 16 plain center bold "T"
+text 37 0.461 -0.299 18.5 plain center bold xscale 0.8635 "MENU"
+text 33 1.15 -1.4145 48.2 plain center bold xscale 0.842 "DATACOMM"
+text 104 0.4554 -0.3768 18.1 shift center bold "!"
+line 115 0.1859 1.2097 99 0.4307 -0.2787 2.2 shift
+line 115 0.2628 1.2097 99 0.4901 -0.2787 2.2 shift
+text 107 0.4608 -0.3817 18.3 shift center bold "#"
+text 103 0.4559 -0.3817 18.3 shift center bold "$"
+text 111 0.4461 -0.3768 18.1 shift center bold "%"
+text 97 0.4657 -0.3768 18.2 shift center bold "&"
+text 105 0.466 -0.3768 18.1 shift center bold "'"
+text 101 0.4706 -0.3768 18.1 shift center bold "("
+text 109 0.4653 -0.3768 18.1 shift center bold ")"
+text 41 0.451 -0.3768 18.1 shift center bold "["
+text 33 0.46 -0.3817 18.3 shift center bold "]"
+text 47 0.4851 -0.3768 18.1 shift center bold "@"
+text 39 0.46 -0.2962 18.1 control center bold xscale 0.8986 "ESC"
+text 88 0.4657 -0.3189 18.4 control center bold xscale 0.8728 "XON"
+text 35 0.4554 -0.2785 18.4 shift center bold "^"
+text 43 0.4901 -0.2982 18.7 control center bold xscale 0.8475 "BREAK"
+text 75 0.4505 -0.3701 18.7 control center bold xscale 0.8701 "XOFF"
+text 73 0.4653 -0.3123 18.1 control center bold "BS"
+text 69 0.4608 -0.2848 17.8 control center bold "LF"
+text 19 0.4752 -0.3284 18.1 shift center bold ":"
+text 53 0.4265 -0.284 17.9 control center bold "CR"
+text 61 0.451 -0.284 17.9 shift center bold "<"
+text 8 0.4653 -0.2808 17.7 shift center bold ">"
+text 3 0.4703 -0.3357 18.2 shift center bold "?"
