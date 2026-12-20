@@ -1,0 +1,9 @@
+{
+  "source": "x11-calc src/x11-calc-10.c, revision 070834b50b38",
+  "source_sha256": "7ba8c08a318d41b6e585b51ef6802cf1f776824536bbf095f8606b6e78ed3277",
+  "words": 1792,
+  "output": "ncd/10/10.rom",
+  "output_sha256": "c500760e18fc9f55d6765cfea24e062e220b4e9d1afd97dfc23c5525a6624f02",
+  "firmware": "Tony Nixon HP-10 reimplementation (original HP-10 microcode unavailable), as transcribed by x11-calc",
+  "modified": "2026-12-18 and 2026-12-20, tools/hp10_patches.py: G CM prints CM alone; + after G divide; + and - after M+ and M-; chain results in full; paper advance and G S in DSP; G T prints 15 crosshatches; the key that clears an Error prints nothing"
+}
