@@ -12,19 +12,6 @@ the HP-45 and HP-55 source code, and provided the HP-35 code based on
 an *optical* ROM dump:
         http://www.pmonta.com/calculators/hp-35/
 
-Images of the HP-21, HP-22, HP-25, HP-27, HP-29C, HP-32E, HP-33C,
-HP-34C, HP-35, HP-37E, HP-38C, HP-45, HP-55, and HP-80 are copyrighted
-by David Hicks of the Museum of HP Calculators and have been included
-in this package by his permission:
-        http://www.hpmuseum.org/
-
-The 11C, 12C, 15C, 16C, and 41C images are provided by Maciej Bartosiak.
-
-The 67 image is provided by Xavier Théry.
-
-Thomas Olesen improved the 41CV KML file for a more realistic display
-"font" and alpha keyboard mapping.
-
 Allen Kossow provided a HP 16500B logic analyzer when mine broke, and
 some deep memory acquisition cards for it.
 
@@ -67,6 +54,18 @@ Warren Furlow developed the .mod file format, and provided public domain
 code to work with mod files, as part of his V41 source code:
         http://www.hp41.org/Emulation.cfm
 
+The HP-41 Modules Browser names each third-party module's authors as the
+module's header and roms/MODULES-provenance.md give them, and links manuals
+in the HP Calculator Literature archive (literature.hpcalc.org, Eric
+Rechlin).  hp41.org, Warren Furlow's HP-41 archive, keeps the reference
+library of HP-41 modules and their manuals: the bundled third-party modules
+come from that library, and so do the browser's list of the modules not
+available yet and the dates, authors and descriptions it gives for some
+bundled ones (roms/41-modules/hp41org-modules.tsv).  More modules, and newer
+revisions of four, are converted from the HP-41CL's ROM images that Systemyde
+International publishes (https://www.systemyde.com/hp41/files.html); each
+module's authors are named as above.
+
 Chris Roccati and Christophe Gottheimer each independently added proper
 bank switching to my older NSIM 41C simulator.  Chris Roccati implemented
 the Phineas (timer) chip, and Thomas Olesen ported his changes to Nonpareil.
@@ -88,5 +87,101 @@ table.
 
 Additional bug reports and fixes were provided by Florian Engelhardt.
 
+Nonpareil+ testing and validation:
+  Bob Prosperi provided application pac photos and validated the HP-95C.
+  David Ramsey provided application pac photos and validated the HP-10.
+  Chuck McCord tested Nonpareil+ extensively.
+
+Application pac programs:
+  The HP-65 and HP-67/97 application pac programs and their card labels are
+  Hewlett-Packard's, from HP's pac manuals. Many were transcribed by Teenix
+  (https://www.teenix.org/) and by Greendyk
+  (https://archived.hpcalc.org/greendyk/hp65-cards/); they are credited as
+  transcribers, not as the programs' authors or copyright holders.
+
+Default faces:
+  The vector faces take their scale and geometry from Eric Rechlin's Real Calcs
+  photographs, and their legends, wordmarks and badges from the bundled nui
+  faces. Their text is set in Nonpareil Heros, derived from TeX Gyre Heros by
+  GUST with Eric Rechlin's keycap glyphs (GUST Font License, LPPL). The HP-01's
+  single-story a is from Nonpareil Jost, a subset of Jost by Owen Earl
+  (indestructible type*), under the SIL Open Font License 1.1
+  (LICENSES/OFL-1.1.txt). Sources: pacs/adaptive/README.md.
+
+Back labels:
+  The HP-10C, HP-11C, HP-15C and HP-16C back labels are drawings by Eric
+  Rechlin (third_party/back-labels). The HP-12C back label is drawn
+  in their pattern from a CC0 photograph of the label by Pittigrilli
+  (native/back_labels). The HP-41C/CV and HP-41CX ALPHA labels are drawn
+  from Eric Rechlin's photographs of the HP-41C and HP-41CX. They use
+  TeX Gyre Heros.
+  Sources: doc/native/back-labels-sources.txt.
+
 If I've omitted anyone who should be listed here, I apologize, and
 please let me know so I can remedy the omission.
+
+Parts of the HP-41 support are adapted from V41 by Warren Furlow,
+Christoph Gießelink and contributors.
+  Program decoding and relocation (native/hp41_program.c) adapt
+  HP41File.cpp by Warren Furlow (1989-2002), including DecodeUCByte by
+  Leo Duran (2000). The RAM editor (native/memory_edit.c) adapts V41's
+  RAM Viewer. Module reports (native/module_info.c) adapt V41's MODFile
+  and Page View code. The Blinky interface (native/infrared.c) adapts
+  HP41Infrared.cpp by Thomas Fänge and Christoph Gießelink (2023-2024).
+  The HP-IL controller credits below identify its source and authors.
+  GPL version 2 or later.
+  Source: https://hp.giesselink.com/V41/V41R9O-Source.zip
+
+HP-75C (Capricorn CPU, the HP-75 hardware, its keyboard and its HP-IL
+interface): src/hp75/ is ported from Emu75/DOS 1.34, copyright 2010-2026
+J-F Garnier, GPL version 2 or later; src/proc_capricorn.c adapts it to the
+Nonpareil+ simulator. Its HP-IL printer interface (src/hp75/hp75_ildev.c)
+is his HP-IL device emulation from the same source (ilcentro.c), copyright
+1986-2026.
+Source: https://www.jeffcalc.hp41.eu/emu75/
+Its HP-IL drives HDRIVE1 and HDRIVE2 and its DOSLINK (src/hp75/hp75_ilper.c)
+are a C port of the disc drive and DOSLINK devices of ILPer 2.43 (IldevBase,
+Ildrive, DosLinkDev), copyright 2008-2020 J-F Garnier and Christoph
+Giesselink, GPL version 2 or later.
+Source: https://hp.giesselink.com/HPIL/ilper2.43.zip
+The LIF volume layer that checks and makes the drives' images
+(third_party/emu71plus-lif/) is Emu71+'s LIF.C and LIF.H, GPL version 2 or
+later; see third_party/emu71plus-lif/README.md.
+The HP-75 ROM images in roms/hp75 come from J-F Garnier's Emu75 site
+(https://www.jeffcalc.hp41.eu/emu75/files/rom75.zip); see
+roms/hp75/README.md.
+The HP-75 LEX files in the Program Library (pacs/programs-hp75-lex:
+HPILCMDS of the I/O Utilities, MCOPY and INSTALL of Mass Media
+Duplication/Privacy) are Hewlett-Packard's, as the HPCC library's disc
+copies hold them, from J-F Garnier's Emu75 page
+(https://www.jeffcalc.hp41.eu/emu75/); see pacs/programs-hp75-lex/README.md.
+
+HP-75C Large Screen (the HP-92198 80-column video interface on HP-IL):
+src/ilvideo/ is a C version of Emu71+'s ILVideo80 device and display memory,
+from ILVideo80 1.31 by Christoph Giesselink and J-F Garnier, and of the
+HP-IL device engine of ILPer 2.43, copyright 2008-2020 J-F Garnier and
+Christoph Giesselink; GPL version 2 or later. Its 8x16 font is Spleen 2.3.0,
+copyright 2018-2026 Frederic Cambus, BSD 2-Clause license
+(LICENSES/Spleen-BSD-2-Clause.txt). Its Roman-8 characters
+(src/ilvideo/roman8_glyphs.h) are glyphs of Terminus Font 4.49, copyright
+2020 Dimitar Toshkov Zhekov, SIL Open Font License 1.1
+(LICENSES/Terminus-OFL-1.1.txt), for the Roman-8 code points of ILVideo80
+1.31, as Emu71+ draws them.
+
+HP-75C LCD characters (src/hp75/hp75_lcd_font.c): read from the character
+table of the HP-75 Owner's Manual (HP part 00075-90001, Appendix D).
+
+Native HP-IL controller register and frame logic is adapted from V41 R9O
+HP41Hpil.cpp, copyright 2009 Jean-Francois Garnier and 2018 Christoph Giesselink,
+GPL version 2 or later. The synchronous chip/transport integration is new.
+
+The test-only Virtual HP-IL device peers (tests/hpil_ildev.c: the interface
+state machine, the HP-82163A video terminal and the DOSLINK file device)
+are ports of CIldevBase, CVid32Dev and CDosLinkDev from ILPer 2.43,
+ILVideo 1.41 and ILDoslink 1.06, copyright 2008-2020 Jean-Francois Garnier
+and 2010-2020 Christoph Giesselink, GPL version 2 or later.
+Source: https://hp.giesselink.com/hpil.htm
+
+Bernhard Emese (panamatik.de) designed the Panamatik LP boards (Woodstock and
+Spice) and wrote their firmware (third_party/panamatik). He allows free use of all his software.
+Nonpareil+ runs that firmware, unmodified, on an emulated PIC16F1519.
