@@ -1,0 +1,73 @@
+# Diagnostic ROM keyboard card for the HP-75.
+# The service manual lists, for each test, a primary key and an alternate key that works if a whole row of primary keys does not.
+# White legends: the primary key. Light blue: the alternate key. Orange: with SHIFT.
+# MULTI, AUTO, ROM, KEYBD: the multiple, auto, ROM and keyboard tests. CLOCK: real time clock, global disable and comparator test. MAR: MAR test.
+# DEEP SLP: deep sleep test. BATT: battery level detect. LCD DRV and LCD CTL: LCD driver and controller tests. HP-IL: HP-IL test.
+# CARD TOG, SLEEP TOG, BEEP TOG: card reader, light sleep and beep toggles. BEEP TST: beep test. CPU, RAM: CPU and non-destructive RAM tests.
+# MULTI RPT, AUTO RPT: multiple and auto test reports. RETURN: return test. REV: Diagnostic ROM revision. SKIP: skip auto test.
+# The space bar (pause test and display) stands below the keyboard, outside the card.
+overlay 1
+name "Diagnostic ROM"
+family hp75
+source "Drawn from the key table of the Diagnostic ROM's service manual (Table 4-1, Key Reassignments); not a scan of a card."
+color primary #e4e0d4
+color alternate #62b2cc
+color shift #d0802c
+plate #2f2d2b edge #2f2d2b
+
+# Top row: ATTN turns the unit on, SHIFT-ATTN off; CLR resets.
+text 112 0.27 -0.36 13 primary center bold "ON"
+text 112 0.76 -0.36 13 shift center bold "OFF"
+text 37 0.5 -0.36 13 primary center bold "RESET"
+# Number row: the alternate keys of the tests on the Q row; BACK is the alternate reset.
+text 39 0.5 -0.4 15.5 alternate center bold "RESET"
+text 104 0.5 -0.4 15.5 alternate center bold "MULTI"
+text 99 0.5 -0.4 15.5 alternate center bold "AUTO"
+text 107 0.5 -0.4 15.5 alternate center bold "ROM"
+text 103 0.5 -0.4 15.5 alternate center bold "KEYBD"
+text 111 0.5 -0.4 15.5 alternate center bold "CLOCK"
+text 97 0.5 -0.4 15.5 alternate center bold "MAR"
+text 105 0.5 -0.4 15.5 alternate center bold "DEEP SLP"
+text 101 0.5 -0.4 15.5 alternate center bold "BATT"
+text 109 0.5 -0.4 15.5 alternate center bold "LCD DRV"
+text 41 0.5 -0.4 15.5 alternate center bold "LCD CTL"
+# Q row: the primary keys of the tests. The * key is also the alternate for the HP−IL test.
+text 83 0.5 -0.4 15.5 primary center bold "MULTI"
+text 91 0.5 -0.4 15.5 primary center bold "AUTO"
+text 87 0.5 -0.4 15.5 primary center bold "ROM"
+text 95 0.5 -0.4 15.5 primary center bold "KEYBD"
+text 81 0.5 -0.4 15.5 primary center bold "CLOCK"
+text 89 0.5 -0.4 15.5 primary center bold "MAR"
+text 85 0.5 -0.4 15.5 primary center bold "DEEP SLP"
+text 93 0.5 -0.4 15.5 primary center bold "BATT"
+text 40 0.5 -0.4 15.5 primary center bold "LCD DRV"
+text 43 0.5 -0.4 15.5 primary center bold "HP−IL"
+# The * key: LCD controller test, and the alternate for the HP−IL test.
+text 35 0.5 -0.64 11.5 primary center bold "LCD CTL"
+text 35 0.5 -0.28 11.5 alternate center bold "HP−IL"
+# Home row: the alternate keys of the tests on the bottom row. ; is the alternate to skip the auto test, and SHIFT-= reads and writes the card reader.
+text 72 0.5 -0.4 15.5 alternate center bold "CARD TOG"
+text 67 0.5 -0.4 15.5 alternate center bold "SLEEP TOG"
+text 75 0.5 -0.4 15.5 alternate center bold "BEEP TOG"
+text 71 0.5 -0.4 15.5 alternate center bold "BEEP TST"
+text 79 0.5 -0.4 15.5 alternate center bold "CPU"
+text 65 0.5 -0.4 15.5 alternate center bold "RAM"
+text 73 0.5 -0.4 15.5 alternate center bold "MULTI RPT"
+text 69 0.5 -0.4 15.5 alternate center bold "AUTO RPT"
+text 77 0.5 -0.4 15.5 alternate center bold "RETURN"
+text 24 0.5 -0.4 15.5 alternate center bold "REV"
+text 19 0.5 -0.4 15.5 alternate center bold "SKIP"
+text 27 0.5 -0.4 15.5 shift center bold "CARD R/W"
+# Bottom row: the primary keys of the toggles and reports; RUN skips the auto test.
+text 51 0.5 -0.4 15.5 primary center bold "CARD TOG"
+text 59 0.5 -0.4 15.5 primary center bold "SLEEP TOG"
+text 55 0.5 -0.4 15.5 primary center bold "BEEP TOG"
+text 63 0.5 -0.4 15.5 primary center bold "BEEP TST"
+text 49 0.5 -0.4 15.5 primary center bold "CPU"
+text 57 0.5 -0.4 15.5 primary center bold "RAM"
+text 53 0.5 -0.4 15.5 primary center bold "MULTI RPT"
+text 61 0.5 -0.4 15.5 primary center bold "AUTO RPT"
+text 3 0.5 -0.4 15.5 primary center bold "REV"
+text 11 0.5 -0.4 15.5 primary center bold "SKIP"
+# The name of the card, in the upper-right corner, so it is plain what the card is for: this one is a re-creation, drawn from the manual.
+text 39 1 -1.55 30 primary right bold "Diagnostic ROM"

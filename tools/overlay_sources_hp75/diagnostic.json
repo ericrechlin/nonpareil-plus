@@ -1,0 +1,323 @@
+{
+ "name": "Diagnostic ROM",
+ "file": "diagnostic",
+ "source": "Drawn from the key table of the Diagnostic ROM's service manual (Table 4-1, Key Reassignments); not a scan of a card.",
+ "comments": [
+  "The service manual lists, for each test, a primary key and an alternate key that works if a whole row of primary keys does not.",
+  "White legends: the primary key. Light blue: the alternate key. Orange: with SHIFT.",
+  "MULTI, AUTO, ROM, KEYBD: the multiple, auto, ROM and keyboard tests. CLOCK: real time clock, global disable and comparator test. MAR: MAR test.",
+  "DEEP SLP: deep sleep test. BATT: battery level detect. LCD DRV and LCD CTL: LCD driver and controller tests. HP-IL: HP-IL test.",
+  "CARD TOG, SLEEP TOG, BEEP TOG: card reader, light sleep and beep toggles. BEEP TST: beep test. CPU, RAM: CPU and non-destructive RAM tests.",
+  "MULTI RPT, AUTO RPT: multiple and auto test reports. RETURN: return test. REV: Diagnostic ROM revision. SKIP: skip auto test.",
+  "The space bar (pause test and display) stands below the keyboard, outside the card."
+ ],
+ "colors": {
+  "plate": "#2f2d2b",
+  "primary": "#e4e0d4",
+  "alternate": "#62b2cc",
+  "shift": "#d0802c"
+ },
+ "weight": "bold",
+ "legends": [
+  {
+   "comment": "Top row: ATTN turns the unit on, SHIFT-ATTN off; CLR resets.",
+   "dy": -0.36,
+   "size": 13,
+   "items": [
+    {
+     "key": "ATTN",
+     "text": "ON",
+     "ink": "primary",
+     "dx": 0.27
+    },
+    {
+     "key": "ATTN",
+     "text": "OFF",
+     "ink": "shift",
+     "dx": 0.76
+    },
+    {
+     "key": "CLR",
+     "text": "RESET",
+     "ink": "primary"
+    }
+   ]
+  },
+  {
+   "comment": "Number row: the alternate keys of the tests on the Q row; BACK is the alternate reset.",
+   "dy": -0.4,
+   "size": 15.5,
+   "items": [
+    {
+     "key": "BACK",
+     "text": "RESET",
+     "ink": "alternate"
+    },
+    {
+     "key": "1",
+     "text": "MULTI",
+     "ink": "alternate"
+    },
+    {
+     "key": "2",
+     "text": "AUTO",
+     "ink": "alternate"
+    },
+    {
+     "key": "3",
+     "text": "ROM",
+     "ink": "alternate"
+    },
+    {
+     "key": "4",
+     "text": "KEYBD",
+     "ink": "alternate"
+    },
+    {
+     "key": "5",
+     "text": "CLOCK",
+     "ink": "alternate"
+    },
+    {
+     "key": "6",
+     "text": "MAR",
+     "ink": "alternate"
+    },
+    {
+     "key": "7",
+     "text": "DEEP SLP",
+     "ink": "alternate"
+    },
+    {
+     "key": "8",
+     "text": "BATT",
+     "ink": "alternate"
+    },
+    {
+     "key": "9",
+     "text": "LCD DRV",
+     "ink": "alternate"
+    },
+    {
+     "key": "0",
+     "text": "LCD CTL",
+     "ink": "alternate"
+    }
+   ]
+  },
+  {
+   "comment": "Q row: the primary keys of the tests. The * key is also the alternate for the HP−IL test.",
+   "dy": -0.4,
+   "size": 15.5,
+   "items": [
+    {
+     "key": "W",
+     "text": "MULTI",
+     "ink": "primary"
+    },
+    {
+     "key": "E",
+     "text": "AUTO",
+     "ink": "primary"
+    },
+    {
+     "key": "R",
+     "text": "ROM",
+     "ink": "primary"
+    },
+    {
+     "key": "T",
+     "text": "KEYBD",
+     "ink": "primary"
+    },
+    {
+     "key": "Y",
+     "text": "CLOCK",
+     "ink": "primary"
+    },
+    {
+     "key": "U",
+     "text": "MAR",
+     "ink": "primary"
+    },
+    {
+     "key": "I",
+     "text": "DEEP SLP",
+     "ink": "primary"
+    },
+    {
+     "key": "O",
+     "text": "BATT",
+     "ink": "primary"
+    },
+    {
+     "key": "P",
+     "text": "LCD DRV",
+     "ink": "primary"
+    },
+    {
+     "key": "TAB",
+     "text": "HP−IL",
+     "ink": "primary"
+    }
+   ]
+  },
+  {
+   "comment": "The * key: LCD controller test, and the alternate for the HP−IL test.",
+   "dy": -0.42,
+   "size": 11.5,
+   "items": [
+    {
+     "key": "*",
+     "text": "LCD CTL",
+     "ink": "primary",
+     "dy": -0.64
+    },
+    {
+     "key": "*",
+     "text": "HP−IL",
+     "ink": "alternate",
+     "dy": -0.28
+    }
+   ]
+  },
+  {
+   "comment": "Home row: the alternate keys of the tests on the bottom row. ; is the alternate to skip the auto test, and SHIFT-= reads and writes the card reader.",
+   "dy": -0.4,
+   "size": 15.5,
+   "items": [
+    {
+     "key": "LOCK",
+     "text": "CARD TOG",
+     "ink": "alternate"
+    },
+    {
+     "key": "A",
+     "text": "SLEEP TOG",
+     "ink": "alternate"
+    },
+    {
+     "key": "S",
+     "text": "BEEP TOG",
+     "ink": "alternate"
+    },
+    {
+     "key": "D",
+     "text": "BEEP TST",
+     "ink": "alternate"
+    },
+    {
+     "key": "F",
+     "text": "CPU",
+     "ink": "alternate"
+    },
+    {
+     "key": "G",
+     "text": "RAM",
+     "ink": "alternate"
+    },
+    {
+     "key": "H",
+     "text": "MULTI RPT",
+     "ink": "alternate"
+    },
+    {
+     "key": "J",
+     "text": "AUTO RPT",
+     "ink": "alternate"
+    },
+    {
+     "key": "K",
+     "text": "RETURN",
+     "ink": "alternate"
+    },
+    {
+     "key": "L",
+     "text": "REV",
+     "ink": "alternate"
+    },
+    {
+     "key": ";",
+     "text": "SKIP",
+     "ink": "alternate"
+    },
+    {
+     "key": "=",
+     "text": "CARD R/W",
+     "ink": "shift"
+    }
+   ]
+  },
+  {
+   "comment": "Bottom row: the primary keys of the toggles and reports; RUN skips the auto test.",
+   "dy": -0.4,
+   "size": 15.5,
+   "items": [
+    {
+     "key": "Z",
+     "text": "CARD TOG",
+     "ink": "primary"
+    },
+    {
+     "key": "X",
+     "text": "SLEEP TOG",
+     "ink": "primary"
+    },
+    {
+     "key": "C",
+     "text": "BEEP TOG",
+     "ink": "primary"
+    },
+    {
+     "key": "V",
+     "text": "BEEP TST",
+     "ink": "primary"
+    },
+    {
+     "key": "B",
+     "text": "CPU",
+     "ink": "primary"
+    },
+    {
+     "key": "N",
+     "text": "RAM",
+     "ink": "primary"
+    },
+    {
+     "key": "M",
+     "text": "MULTI RPT",
+     "ink": "primary"
+    },
+    {
+     "key": ",",
+     "text": "AUTO RPT",
+     "ink": "primary"
+    },
+    {
+     "key": "/",
+     "text": "REV",
+     "ink": "primary"
+    },
+    {
+     "key": "RUN",
+     "text": "SKIP",
+     "ink": "primary"
+    }
+   ]
+  },
+  {
+   "comment": "The name of the card, in the upper-right corner, so it is plain what the card is for: this one is a re-creation, drawn from the manual.",
+   "dy": -1.55,
+   "size": 30,
+   "items": [
+    {
+     "key": "BACK",
+     "text": "Diagnostic ROM",
+     "ink": "primary",
+     "dx": 1.0,
+     "align": "right"
+    }
+   ]
+  }
+ ]
+}
