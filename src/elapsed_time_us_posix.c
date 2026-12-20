@@ -65,10 +65,7 @@ uint64_t get_elapsed_time_us(void)
 bool elapsed_time_us_init(void)
 {
   if (time_initialized)
-  {
-    warning("interval_init() called more than once\n");
-    return true;
-  }
+    return true;                        /* each new simulator asks */
 
 #if 0
   struct timespec clock_res;
