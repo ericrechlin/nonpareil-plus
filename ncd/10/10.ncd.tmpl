@@ -1,0 +1,180 @@
+<?xml version="1.0"?>
+<!--
+HP-10 definition. The firmware is Tony Nixon's reimplementation of the
+HP-10 replacement firmware (not original HP microcode), as transcribed
+by x11-calc; see ncd/10/README.md for provenance and licensing notes.
+Modified 2026-12-18 and 2026-12-20 (tools/hp10_patches.py) to print and show
+what the HP-10 Owner's Handbook and a real HP-10 do; ncd/10/README.md lists the changes.
+-->
+
+<!DOCTYPE calcdef SYSTEM "http://nonpareil.brouhaha.com/dtd/calcdef-1.0.dtd">
+
+<calcdef version="1.0"
+         arch="Woodstock"
+         arch_variant="16"
+         platform="Kiss"
+         model="10"
+         copyright="Tony Nixon (firmware); Mike Turner (transcription)"
+         license="GPL-3.0">
+
+  <chip id="act" type="woodstock_act">
+    <part_info>
+      <vendor_name>HP</vendor_name>
+      <part_number>1820-1345</part_number>
+    </part_info>
+    <inst_clock osc_type="LC" freq="185000"/>
+  </chip>
+
+  <chip id="cathode_driver" type="woodstock_cathode_driver_12">
+    <part_info>
+      <vendor_name>HP</vendor_name>
+      <part_number>1820-1382</part_number>
+    </part_info>
+  </chip>
+
+  <chip id="rom_0_anode_driver" type="woodstock_rom_anode_driver">
+    <part_info>
+      <vendor_name>HP</vendor_name>
+      <part_number>1818-0129</part_number>
+    </part_info>
+    <memory addr_space="inst" banks="0" base_addr="00000" size="03400">
+    </memory>
+    <chargen type="segment" count="8">
+      <char id="0x00">abcdef..</char>
+      <char id="0x01">.bc.....</char>
+      <char id="0x02">ab.de.g.</char>
+      <char id="0x03">abcd..g.</char>
+      <char id="0x04">.bc..fg.</char>
+      <char id="0x05">a.cd.fg.</char>
+      <char id="0x06">a.cdefg.</char>
+      <char id="0x07">abc.....</char>
+      <char id="0x08">abcdefg.</char>
+      <char id="0x09">abcd.fg.</char>
+      <char id="0x0a">....e.g.</char>  <!-- r -->
+      <char id="0x0b">.......h</char>  <!-- decimal point cell -->
+      <char id="0x0c">..cde.g.</char>  <!-- o -->
+      <char id="0x0d">......g.</char>  <!-- minus -->
+      <char id="0x0e">a..defg.</char>  <!-- E -->
+      <char id="0x0f">........</char>  <!-- blank -->
+      <char id="0x10">b.cdef..</char>
+      <char id="0x11">......g.</char>  <!-- minus -->
+      <char id="0x12">abc...fg</char>  <!-- plus via dp -->
+      <char id="0x13">.b..d.g.</char>
+      <char id="0x14">......f.</char>
+      <char id="0x15">a.bc.efg</char>  <!-- M via dp -->
+      <char id="0x16">.bc.de..</char>
+      <char id="0x17">..c....g</char>
+      <char id="0x18">.bc.d...</char>
+      <char id="0x19">..cd....</char>
+      <char id="0x1a">a..de.g.</char>
+      <char id="0x1b">.b..d...</char>
+      <char id="0x1c">ab.de...</char>
+      <char id="0x1d">b...dg..</char>
+      <char id="0x1e">.b.cdg..</char>
+      <char id="0x1f">a.bcd...</char>
+      <char id="0x20">ef......</char>  <!-- quotient -->
+      <char id="0x21">.b...dg.</char>  <!-- multiply -->
+      <char id="0x22">fg......</char>  <!-- x swap -->
+      <char id="0x23">.b.c..g.</char>
+      <char id="0x24">a..defg.</char>
+      <char id="0x25">...b....</char>
+      <char id="0x26">..cde...</char>
+      <char id="0x27">b..def..</char>
+      <char id="0x28">..cd.f..</char>
+      <char id="0x29">a...e.g.</char>
+      <char id="0x2a">......e.</char>
+      <char id="0x2b">.b...d..</char>
+      <char id="0x2c">.bc..f..</char>
+      <char id="0x2d">a...e...</char>
+      <char id="0x2e">........</char>
+      <char id="0x2f">a.bcd.fg</char>
+      <char id="0x30">abcdefg.</char>
+      <char id="0x31">abcd.f..</char>
+      <char id="0x32">.bcd....</char>
+      <char id="0x33">abc..f..</char>
+      <char id="0x34">.b..d.g.</char>
+      <char id="0x35">...de.g.</char>
+      <char id="0x36">a..d....</char>
+      <char id="0x37">a..de...</char>
+      <char id="0x38">..c.f...</char>
+      <char id="0x39">..cdefg.</char>
+      <char id="0x3a">.bc.ef..</char>
+      <char id="0x3b">b..defg.</char>
+      <char id="0x3c">a..def..</char>
+      <char id="0x3d">a.bce...</char>
+      <char id="0x3e">a.bcd...</char>
+      <char id="0x3f">abcdefg.</char>
+    </chargen>
+  </chip>
+
+  <chip id="ram_0" type="woodstock_ram">
+    <part_info>
+      <vendor_name>HP</vendor_name>
+      <part_number>1820-1564</part_number>
+    </part_info>
+    <memory addr_space="data" base_addr="000" size="003">
+    </memory>
+  </chip>
+
+  <keyboard>
+
+    <switch number="1">  <!-- power -->
+      <switch_pos position="0">  <!-- OFF -->
+        <flag chip_id="act" number="power_off" value="1"/>
+      </switch_pos>
+      <switch_pos position="1">  <!-- ON -->
+        <flag chip_id="act" number="power_off" value="0"/>
+      </switch_pos>
+    </switch>
+
+    <switch number="2">  <!-- print mode -->
+      <switch_pos position="0">  <!-- DSP -->
+        <flag chip_id="act" number="ka-cond-s0" value="0"/>
+        <flag chip_id="act" number="kc-cond-s0" value="0"/>
+      </switch_pos>
+      <switch_pos position="1">  <!-- ALL -->
+        <flag chip_id="act" number="ka-cond-s0" value="1"/>
+        <flag chip_id="act" number="kc-cond-s0" value="0"/>
+      </switch_pos>
+      <switch_pos position="2">  <!-- PRT -->
+        <flag chip_id="act" number="ka-cond-s0" value="0"/>
+        <flag chip_id="act" number="kc-cond-s0" value="1"/>
+      </switch_pos>
+    </switch>
+
+    <key user_keycode="11" hw_keycode="0065"/>  <!-- arrow / error clear -->
+    <key user_keycode="12" hw_keycode="0046"/>  <!-- M+ -->
+    <key user_keycode="13" hw_keycode="0047"/>  <!-- M- -->
+    <key user_keycode="14" hw_keycode="0044"/>  <!-- MR (gold: CM) -->
+    <key user_keycode="15" hw_keycode="0040"/>  <!-- CE (gold: C) -->
+
+    <key user_keycode="21" hw_keycode="0042"/>  <!-- f -->
+    <key user_keycode="22" hw_keycode="0062"/>  <!-- % -->
+    <key user_keycode="23" hw_keycode="0050"/>  <!-- divide -->
+    <key user_keycode="24" hw_keycode="0060"/>  <!-- multiply -->
+    <key user_keycode="25" hw_keycode="0063"/>  <!-- S (gold: #) -->
+
+    <key user_keycode="31" hw_keycode="0005"/>  <!-- 7 -->
+    <key user_keycode="32" hw_keycode="0004"/>  <!-- 8 -->
+    <key user_keycode="33" hw_keycode="0003"/>  <!-- 9 -->
+    <key user_keycode="34" hw_keycode="0064"/>  <!-- T total -->
+
+    <key user_keycode="41" hw_keycode="0010"/>  <!-- 4 -->
+    <key user_keycode="42" hw_keycode="0007"/>  <!-- 5 -->
+    <key user_keycode="43" hw_keycode="0006"/>  <!-- 6 -->
+    <key user_keycode="44" hw_keycode="0045"/>  <!-- minus -->
+
+    <key user_keycode="51" hw_keycode="0021"/>  <!-- 1 -->
+    <key user_keycode="52" hw_keycode="0020"/>  <!-- 2 -->
+    <key user_keycode="53" hw_keycode="0011"/>  <!-- 3 -->
+    <key user_keycode="54" hw_keycode="0041"/>  <!-- + = -->
+
+    <key user_keycode="61" hw_keycode="0022"/>  <!-- 0 -->
+    <key user_keycode="62" hw_keycode="0024"/>  <!-- . -->
+  </keyboard>
+
+  <obj_file addr_space="inst"
+            provenance="10.json"
+            license="GPL-3.0">10.rom</obj_file>
+
+</calcdef>
