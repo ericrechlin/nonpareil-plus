@@ -1,0 +1,85 @@
+model: 15c-192
+source: Geoff Quickfall, HP-15C Aviation Pac update of December 13, 2026; the worked examples of the earlier guide, keyed as this version takes them
+keys: 49.1141 ENTER 123.1102 CHS ENTER 51.2839 ENTER 0.2741 CHS GSB A
+wait: 30
+keys:  => 49.1947
+keys: GSB B
+wait: 60
+keys:  => 4,088.034
+keys: 480 ENTER 20 R/S
+wait: 30
+keys:  => 8.5313
+keys: R/S
+wait: 30
+keys:  => 0.0000
+keys: 41.4801 ENTER 12.142 R/S
+wait: 60
+keys:  => 779.133
+keys: 49.1141 ENTER 123.1102 CHS ENTER 51.2839 ENTER 0.2741 CHS GSB A
+wait: 30
+keys: 60 CHS GSB C
+wait: 60
+keys:  => 68.2101
+keys: 25 CHS ENTER 14 ENTER 8000 GSB D
+wait: 30
+keys:  => 9,329.
+keys: 3000 R/S
+wait: 30
+keys:  => 3,487.
+keys: 1470 R/S
+wait: 30
+keys:  => 1,706.
+keys: 214 R/S
+wait: 30
+keys:  => 246.
+keys: 2300 R/S
+wait: 30
+keys:  => 2,672.
+keys: 10 ENTER 110 ENTER 125000 ENTER .79 GSB E
+wait: 20
+keys:  => 1.27
+keys: 10 ENTER 110 ENTER 121000 ENTER .77 GSB E
+wait: 20
+keys:  => 7.33
+keys: 6.27 ENTER 15.07 GSB 0
+wait: 20
+keys:  => 15.2000
+keys: 26 ENTER 320.015 GSB 9
+wait: 20
+keys:  => 13.
+keys: R/S
+wait: 20
+keys:  => 8.
+keys: 26 ENTER 140.005 GSB 9
+wait: 20
+keys:  => -4.
+keys: R/S
+wait: 20
+keys:  => -3.
+keys: 30.16 ENTER 1230 GSB . 4
+wait: 20
+keys:  => 990.
+keys: 33 R/S
+wait: 20
+keys:  => 3,361.
+keys: 29.12 ENTER 4300 GSB . 4
+wait: 20
+keys:  => 5,100.
+keys: 25 R/S
+wait: 20
+keys:  => 7,488.
+keys: 30000 ENTER 46 CHS GSB . 5
+wait: 20
+keys:  => -2.
+keys: 41000 ENTER 52 CHS GSB . 5
+wait: 20
+keys:  => 4.
+keys: 34000 ENTER 52 CHS ENTER 285 GSB . 6
+wait: 20
+keys:  => 501.
+keys: .85 ENTER 52 CHS GSB . 7
+wait: 20
+keys:  => 493.
+keys: 492 ENTER 52 CHS GSB . 8
+wait: 20
+keys:  => 0.85
