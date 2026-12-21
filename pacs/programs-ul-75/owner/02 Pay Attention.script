@@ -1,0 +1,16 @@
+model: 75c
+source: HP-75 Owner's Manual: the PAYATTN program, one player, easy level (book pages 170-171; PDF pages 172-173)
+# The hidden characters are random: the check is the prompts, the greeting and the starting score.
+show: person or
+type: 1
+show: Choose -
+type: e
+show: What are your two initials?
+type: ab
+show: Here we go, AB
+show: Start
+show: AB:100
+# The right arrow moves the bracket to the second character
+show: [#]# # #
+key: 135
+show: #[#]# #

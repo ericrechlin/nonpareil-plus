@@ -1,0 +1,30 @@
+model: 75c
+source: HP-75 Owner's Manual: the NAMELIST program, a telephone directory (book pages 213-216; PDF pages 215-218)
+# Three entries in the new file D: William Tell, John (first name only) and Helen Tell
+show: Enter filename:
+type: d
+show: Name List
+key: 43
+show: Last Name:
+type: Tell
+show: First Name:
+type: William
+show: Note:
+type: (111) 555-3400 x2205
+show: Tell, William  (111) 555-3400 x2
+key: 43
+show: Last Name:
+type:
+show: First Name:
+type: John
+show: Note:
+type: x3634
+show: John  x3634
+key: 43
+show: Last Name:
+type: Tell
+show: First Name:
+type: Helen
+show: Note:
+type: 555-2000
+show: Tell, Helen  555-2000

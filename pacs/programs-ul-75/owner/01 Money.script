@@ -1,0 +1,15 @@
+model: 75c
+source: HP-75 Owner's Manual: the MONEY program, savings example (book pages 22-24; PDF pages 24-26)
+# Save money: initial amount $2000, 9 periods, 17%/12 per period, deposit $30 each period: $2559.80
+show: ave money:
+type: s
+show: Save money ...
+show: Initial amount: $
+type: 2000
+show: Number of periods:
+type: 9
+show: Int.rate/period:
+type: 17/12
+show: Periodic deposit: $
+type: 30
+show: Future amount: $2559.80
