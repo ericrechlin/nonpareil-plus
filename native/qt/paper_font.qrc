@@ -1,0 +1,8 @@
+<RCC>
+  <qresource prefix="/hpprinter">
+    <file alias="HPprinter.ttf">../../third_party/hpprinter/HPprinter.ttf</file>
+  </qresource>
+  <qresource prefix="/dejavu">
+    <file alias="DejaVuSansMono.ttf">../../third_party/dejavu/DejaVuSansMono.ttf</file>
+  </qresource>
+</RCC>
