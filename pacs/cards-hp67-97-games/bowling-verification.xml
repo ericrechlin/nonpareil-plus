@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="games67" name="HP-67/97 Games Pac I" />
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GM17</id><name>GA1-17A</name>
+    <file>GM-17.xml</file>
+    <title>Bowling Scorekeeper, manual listing (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>Games Pac I manual PDF[176, 177]; 224 instructions transcribed from the printed HP-97 listing; ROM print-back, key entry and card write</provenance>
+    <label key="A">ID.P→SCR; f: START</label>
+    <label key="B">ID→spare</label>
+    <label key="C">ID→strike</label>
+    <label key="D">ID→SCORE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>games67</pac>
+    <id>GM17-2</id><name>GA1-17A-2</name>
+    <file>GM-17-2.xml</file>
+    <title>Bowling Scorekeeper, manual listing (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>Games Pac I manual PDF[176, 177]; 224 instructions transcribed from the printed HP-97 listing; ROM print-back, key entry and card write</provenance>
+    <label key="A">ID.P→SCR; f: START</label>
+    <label key="B">ID→spare</label>
+    <label key="C">ID→strike</label>
+    <label key="D">ID→SCORE</label>
+  </card>
+</library>

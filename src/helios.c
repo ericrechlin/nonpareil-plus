@@ -39,6 +39,7 @@ see <https://www.gnu.org/licenses/>.
 #include "proc_nut.h"
 #include "helios.h"
 #include "printer.h"
+#include "lite_features.h"
 
 
 // NPIC flags:
@@ -114,7 +115,7 @@ static char *hs_bit_name [HS_COUNT] =
 #define HM_DOUBLE_WIDE 4
 
 
-#define HELIOS_BUF_MAX 43
+#define HELIOS_BUF_MAX HELIOS_PRINTER_BUFFER_SIZE
 
 
 typedef struct
@@ -125,8 +126,33 @@ typedef struct
   uint8_t  mode;     // print mode in effect at start of buffer
   uint8_t  count;   // count of bytes in buffer
   uint8_t  buffer [HELIOS_BUF_MAX];
+#ifdef NP_NATIVE
+  helios_send_fn send;
+  void *send_ref;
+#endif
 
 } helios_reg_t;
+
+#ifdef NP_NATIVE
+bool helios_transport_owned (chip_t *chip, helios_send_fn send, void *ref)
+{
+  if (!chip || sim_get_chip_info (NULL, chip)->type != CHIP_HELIOS)
+    return false;
+  helios_reg_t *helios = get_chip_data (chip);
+  return helios->send == send && helios->send_ref == ref;
+}
+bool helios_transport (chip_t *chip, helios_send_fn send, void *ref)
+{
+  if (!chip || sim_get_chip_info (NULL, chip)->type != CHIP_HELIOS)
+    return false;
+  helios_reg_t *helios = get_chip_data (chip);
+  if (send && helios->send)
+    return false;
+  helios->send = send;
+  helios->send_ref = send ? ref : NULL;
+  return true;
+}
+#endif
 
 
 #define PR(name, field, bits, radix, get, set, arg)        \
@@ -309,16 +335,16 @@ static void helios_event_fn (sim_t      *sim,
 }
 
 
-static bool helios_add_column (helios_reg_t *helios,
-			       printer_line_data_t *line,
+static bool helios_add_column (printer_line_data_t *line,
 			       int *col_idx,
-			       uint8_t col)
+			       uint8_t col, uint8_t mode)
 {
-  if (((*col_idx) + 1) > HELIOS_PRINTER_WIDTH_PIXELS)
+  int width = (mode & HM_DOUBLE_WIDE) ? 2 : 1;
+  if (((*col_idx) + width) > HELIOS_PRINTER_WIDTH_PIXELS)
     return false;
 
   line->columns [(*col_idx)++] = col;
-  if (helios_get_status_bit (helios, HS_DOUBLE_WIDE))
+  if (mode & HM_DOUBLE_WIDE)
     line->columns [(*col_idx)++] = col;
 
   return true;
@@ -364,10 +390,19 @@ static void helios_eol (sim_t *sim, bool right_justify)
 {
   nut_reg_t *nut_reg = get_chip_data (sim->first_chip);
   helios_reg_t *helios = get_chip_data (nut_reg->helios_chip);
-  int old_mode, mode;
+  int mode;
   int buf_idx;  // index into printer buffer
   int col_idx;  // index into graphic line buffer
   printer_line_data_t *line;  // graphic line buffer
+
+  /* Defensive bound for direct core callers, in addition to snapshot and
+     debugger validation. A corrupt count must not index or move past RAM. */
+  if (helios->count > HELIOS_BUF_MAX)
+    {
+      helios->count = 0;
+      helios_set_status_bit (helios, HS_BUF_EMPTY, true);
+      return;
+    }
 
   // init graphic output buffer
   line = alloc (sizeof (printer_line_data_t) + 
@@ -376,7 +411,6 @@ static void helios_eol (sim_t *sim, bool right_justify)
   col_idx = 0;
 
   // get saved mode from start of buffer
-  old_mode = 0;
   mode = helios->mode;
 
   buf_idx = 0;
@@ -388,7 +422,7 @@ static void helios_eol (sim_t *sim, bool right_justify)
 	{
 	  if (mode & HM_GRAPHICS)
 	    {
-	      if (! helios_add_column (helios, line, & col_idx, byte))
+	      if (! helios_add_column (line, & col_idx, byte, mode))
 		break;  // not room for another column
 	      buf_idx++;
 	    }
@@ -412,14 +446,13 @@ static void helios_eol (sim_t *sim, bool right_justify)
 	}
       else if ((byte > 0xb8) && (byte <= 0xbf))
 	{
-	  if (! helios_add_column (helios, line, & col_idx, 0x00))
+	  if (! helios_add_column (line, & col_idx, 0x00, mode))
 	    break;
 	  helios->buffer [buf_idx]--;
 	}
       else
 	{
 	  // mode change
-	  old_mode = mode;
 	  mode = byte & 7;
 	  buf_idx++;
 	}
@@ -445,6 +478,7 @@ static void helios_eol (sim_t *sim, bool right_justify)
     }
 
   helios->count -= buf_idx;
+  helios->mode = mode; /* mode in force at the remaining buffer prefix */
   if (! helios->count)
     helios_set_status_bit (helios, HS_BUF_EMPTY, true);
 }
@@ -491,6 +525,11 @@ static void helios_npic_write (sim_t *sim)
 
   byte = (nut_reg->c [1] << 4) + nut_reg->c [0];
 
+#ifdef NP_NATIVE
+  if (helios->send)
+    helios->send (helios->send_ref, byte);
+#endif
+
 #ifdef HELIOS_DEBUG
   printf ("helios output byte %02x\n", byte);
 #endif
@@ -512,6 +551,14 @@ static void helios_npic_write (sim_t *sim)
 	  helios->mode = helios_get_mode (helios);
 	  helios_set_status_bit (helios, HS_BUF_EMPTY, false);
 	}
+      /* A repeated-space command can fill a paper line without consuming
+         its buffer byte. Drain remaining full-buffer data before appending;
+         never let the next byte overwrite fields beyond the buffer. */
+      for (unsigned lines = 0; helios->count >= HELIOS_BUF_MAX && lines < 4;
+           lines++)
+        helios_eol (sim, helios_get_status_bit (helios, HS_RIGHT_JUST));
+      if (helios->count >= HELIOS_BUF_MAX)
+        return; /* malformed state that could not make bounded progress */
       helios->buffer [helios->count++] = byte;
 
       if (byte >= 0xd0)
@@ -583,9 +630,9 @@ static bool helios_pertct_op (sim_t *sim, rom_word_t opcode)
     helios_npic_read (sim);
   else if (opcode == 0x005)
     ;  // just a return 
-  else
-    fatal (2, "Helios unrecognized instruction %04x at addr %04x\n",
-	   opcode, nut_reg->prev_pc);
+  // Any other instruction is one the NPIC does not have: nothing happens.
+  // User microcode or a damaged state can send one; it must not end the
+  // program the simulator runs in.
 
   return false;
 }
@@ -607,6 +654,8 @@ chip_t *helios_install (sim_t           *sim,
 {
   nut_reg_t *nut_reg;
   helios_reg_t *helios;
+
+  if (!NP_HAS_HP41) return NULL;
 
   if (sim->arch != ARCH_NUT)
     {
