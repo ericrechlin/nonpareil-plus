@@ -1,0 +1,1083 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+"use strict";
+
+const payload = JSON.parse(document.querySelector("#payload").textContent);
+const context = canvas.getContext("2d");
+const status = document.querySelector("#status");
+const compact = document.querySelector("#compact");
+const keyboard = document.querySelector("#keyboard");
+const theme = $("theme");
+const singleSidebar = matchMedia("(max-width: 1039px)");
+const overlaySidebar = matchMedia("(max-width: 719px)");
+const sidebars = $("sidebars");
+const openSidebars = [];
+let sidebarPending = false;
+const settings = $("settings"), programs = $("programs"), about = $("about"), stack = $("stack");
+const is41 = Boolean(payload.modules);
+const {printer, programs: programmable, watch, card, programSlots, hp75} = payload.features;
+const kml = "/" + payload.model + ".kml";
+const firmware = (payload.firmware || payload.model) + ".ncd";
+const speeds = ["1", "2", "4", "8", "16", "0"];
+const themes = ["auto", "light", "dark"];
+const defaults = {compact: false, magnify: false, collapsed: false, labels: false, speed: "1", mapping: "0", allowBeep: true, color: "blue", theme: "auto"};
+const preferences = {...defaults};
+const decoder = new TextDecoder();
+const encoder = new TextEncoder();
+const keys = new Map();
+const pointers = new Map();
+let engine, frame, dirty = false, lastEdit = 0, lastTick;
+let ready = false, sessionUsed = false, storageWarned = false;
+let moduleFiles = new Map(), lastPaper = 0, stackAt = 0, stackText = "", stackRows = [];
+let audio, audioNode, aboutLoaded = false;
+let cards;
+
+function call(name, result, ...args) {
+  return engine.ccall("lite_" + name, result, args.map(value => typeof value === "string" ? "string" : "number"), args);
+}
+function drawArgbPixels(target, pointer, width, height) {
+  const ctx = target.getContext("2d");
+  const frame = ctx.createImageData(width, height);
+  const colors = new Uint32Array(engine.HEAPU8.buffer, pointer, width * height);
+  const rgba = new Uint32Array(frame.data.buffer);
+  for (let i = 0; i < colors.length; i++) {
+    const value = colors[i];
+    rgba[i] = (value & 0xff00ff00) | ((value >>> 16) & 0xff) | ((value & 0xff) << 16);
+  }
+  ctx.putImageData(frame, 0, 0);
+}
+
+function message() { return engine.UTF8ToString(engine._lite_error()); }
+/* A message leaves by itself after a while, as on the other Lite pages (they show errors for 15 seconds).
+   One that the user must act on to keep their work stays: pass 0. */
+let noticeTimer = 0;
+function notice(text, milliseconds = 15000) {
+  clearTimeout(noticeTimer);
+  status.textContent = text;
+  if (text && milliseconds)
+    noticeTimer = setTimeout(() => { if (status.textContent === text) status.textContent = ""; }, milliseconds);
+}
+/* A paste that works takes down a paste's message, not anyone else's. */
+let pasteMessage = "";
+function pasteNotice(text) {
+  if (text || status.textContent === pasteMessage) notice(text);
+  pasteMessage = text;
+}
+function settingsMessage(text) { $("settings-status").textContent = text; }
+
+function bytes(text) {
+  return typeof Uint8Array.fromBase64 === "function" ? Uint8Array.fromBase64(text) :
+    Uint8Array.from(atob(text), char => char.charCodeAt(0));
+}
+
+function base64(data) {
+  if (typeof data.toBase64 === "function") return data.toBase64();
+  let binary = "";
+  for (let offset = 0; offset < data.length; offset += 8192)
+    binary += String.fromCharCode(...data.subarray(offset, offset + 8192));
+  return btoa(binary);
+}
+
+function base85Bytes(text) {
+  const alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+-;:=>?@^_`{|}~";
+  const digits = new Uint8Array(128);
+  for (let i = 0; i < alphabet.length; i++) digits[alphabet.charCodeAt(i)] = i;
+  const result = new Uint8Array(Math.floor(text.length * 4 / 5));
+  for (let start = 0, out = 0; start < text.length; start += 5) {
+    let value = 0;
+    for (let i = 0; i < 5; i++)
+      value = value * 85 + (start + i < text.length ? digits[text.charCodeAt(start + i)] : 84);
+    for (let shift = 24; shift >= 0 && out < result.length; shift -= 8)
+      result[out++] = value >>> shift;
+  }
+  return result;
+}
+
+async function gunzip(data) {
+  const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+function unpack(text) { return gunzip(bytes(text)); }
+
+function withRom(definition, rom, runs) {
+  let offset = 0;
+  const locations = runs.map(([start, length]) => {
+    let bits = 0, count = 0;
+    const tags = [];
+    for (let i = 0; i < length; i++) {
+      while (count < 10) {
+        if (offset >= rom.length) throw new Error("Truncated firmware");
+        bits |= rom[offset++] << count;
+        count += 8;
+      }
+      tags.push(`<loc addr="0x${(start + i).toString(16)}" data="0x${(bits & 1023).toString(16)}"/>`);
+      bits >>>= 10;
+      count -= 10;
+    }
+    return tags.join("");
+  });
+  if (offset !== rom.length) throw new Error("Unexpected firmware length");
+  return encoder.encode(decoder.decode(definition).replace(/<!--LITE-ROM-(\d+)-->/g, (_, index) => locations[index]));
+}
+
+function draw(force = false) {
+  const rendered = engine._lite_render();
+  const width = engine._lite_width(), height = engine._lite_height();
+  const cardChanged = cards?.updateBand(width, height);
+  if (!rendered && !force && !cardChanged) return;
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width;
+    canvas.height = height;
+    frame = context.createImageData(width, height);
+  }
+  const start = engine._lite_pixels();
+  frame ??= context.createImageData(width, height);
+  // The core emits straight ARGB. ImageData takes RGBA bytes.
+  const pixels = new Uint32Array(engine.HEAPU8.buffer, start, width * height);
+  const target = new Uint32Array(frame.data.buffer);
+  for (let i = 0; i < pixels.length; i++) {
+    const value = pixels[i];
+    target[i] = (value & 0xff00ff00) | ((value >>> 16) & 0xff) | ((value & 0xff) << 16);
+  }
+  context.putImageData(frame, 0, 0);
+  cards?.drawBand(context);
+}
+
+// The tab icon is the face as drawn now, in 16, 32 and 64 pixel squares: a wide face whole, a tall one
+// cropped to its top square (body edge, display, first keys). No icon is stored.
+function setIcon() {
+  const link = document.querySelector('link[rel="icon"]'), {width, height} = canvas;
+  const side = Math.min(width, height), wide = width > height;
+  for (const size of [64, 32, 16]) {
+    const icon = document.createElement("canvas"), paint = icon.getContext("2d");
+    const scale = size / (wide ? width : side), shown = height * scale;
+    icon.width = icon.height = size;
+    paint.imageSmoothingQuality = "high";
+    if (wide) paint.drawImage(canvas, 0, (size - shown) / 2, size, shown);
+    else paint.drawImage(canvas, 0, 0, side, side, 0, 0, size, size);
+    const next = link.cloneNode();
+    next.href = icon.toDataURL();
+    next.setAttribute("sizes", `${size}x${size}`);
+    link.before(next);
+  }
+  link.remove();
+}
+
+function sizeFace(width, height, scale) {
+  const [cssWidth, cssHeight] = sizeFaceBox(width, height, scale);
+  const pixels = Math.min(devicePixelRatio, 4096 / Math.max(cssWidth, cssHeight));
+  engine._lite_resize(Math.max(1, Math.round(cssWidth * pixels)), Math.max(1, Math.round(cssHeight * pixels)));
+}
+
+function placeHeaderControl() {
+  const face = canvas.getBoundingClientRect(), area = viewport.getBoundingClientRect();
+  const scaleX = engine._lite_width() / face.width, scaleY = engine._lite_height() / face.height;
+  for (const size of [40, 32, 24]) {
+    for (const [x, y] of [[area.left, area.top], [area.right - size, area.top],
+                          [area.left, area.bottom - size], [area.right - size, area.bottom - size]]) {
+      const left = Math.floor((x - face.left) * scaleX);
+      const top = Math.floor((y - face.top) * scaleY);
+      const right = Math.ceil((x + size - face.left) * scaleX);
+      const bottom = Math.ceil((y + size - face.top) * scaleY);
+      if (!engine._lite_corner_clear(left, top, right - left, bottom - top)) continue;
+      expandHeader.style.left = x + "px";
+      expandHeader.style.top = y + "px";
+      expandHeader.style.setProperty("--expand-size", size + "px");
+      return true;
+    }
+  }
+  return false;
+}
+
+function cacheFaceShadow() {
+  const shadow = $("face-shadow");
+  const width = canvas.clientWidth, height = canvas.clientHeight;
+  const margin = 8;
+  const bitmap = document.createElement("canvas");
+  bitmap.width = width + 2 * margin;
+  bitmap.height = height + 2 * margin;
+  const paint = bitmap.getContext("2d");
+  paint.shadowColor = "#241c1960";
+  paint.shadowBlur = 6;
+  paint.shadowOffsetY = 2;
+  // Draw the face offscreen, so the cached image contains just its shadow.
+  paint.shadowOffsetX = bitmap.width;
+  paint.drawImage(canvas, margin - bitmap.width, margin, width, height);
+  shadow.src = bitmap.toDataURL();
+  shadow.hidden = false;
+}
+
+function fit() {
+  if (!ready) return;
+  const width = engine._lite_design_width(), height = engine._lite_design_height();
+  const {availableWidth, scale} = faceFit(width, height, preferences.collapsed);
+  sizeFace(width, height, scale);
+  if (preferences.collapsed && !placeHeaderControl()) {
+    // Leave room at the corner of a tight fit whose controls reach all four corners.
+    sizeFace(width, height, Math.min(scale, Math.max(1, availableWidth - 50) / width));
+    placeHeaderControl();
+  }
+  draw(true);
+  cacheFaceShadow();
+}
+
+function changed() {
+  dirty = true;
+  sessionUsed = true;
+  lastEdit = performance.now();
+}
+
+function storageFailure() {
+  if (storageWarned) return;
+  storageWarned = true;
+  const text = "The browser could not save this session. Use Settings → Save State As to keep a copy.";
+  if (settings.open) settingsMessage(text);
+  else notice(text, 0);
+}
+
+function snapshot() {
+  if (!engine._lite_save()) throw new Error("Could not save the calculator state.");
+  return engine.FS.readFile("/session.nst");
+}
+
+function currentModules(state) {
+  const doc = new DOMParser().parseFromString(decoder.decode(state), "application/xml");
+  const paths = new Set(Array.from(doc.querySelectorAll("state > module"), module => module.getAttribute("path")));
+  return [...moduleFiles.values()].filter(file => paths.has(file.path) && !file.builtIn);
+}
+
+function save() {
+  if (!ready || !dirty || cards?.pending) return;
+  dirty = false;
+  try {
+    const state = snapshot();
+    const modules = currentModules(state).map(file => ({name: file.name, data: base64(file.data)}));
+    let paper;
+    if (printer && engine._lite_paper(1) && engine.FS.analyzePath("/paper").exists)
+      paper = base64(engine.FS.readFile("/paper"));
+    const value = JSON.stringify({state: base64(state), ...preferences, modules, paper});
+    if (localStorage.getItem(stateKey) !== storageBase) {
+      if (!storageWarned) {
+        storageWarned = true;
+        const text = "Another window saved this file. Use Settings → Save State As to keep this session.";
+        if (settings.open) settingsMessage(text);
+        else notice(text, 0);
+      }
+      return;
+    }
+    localStorage.setItem(stateKey, value);
+    storageBase = value;
+  } catch {
+    storageFailure();
+  }
+}
+
+function advanceTo(now) {
+  if (lastTick !== undefined) {
+    if (now <= lastTick) return;
+    engine._lite_tick((now - lastTick) / 1000);
+  }
+  lastTick = now;
+}
+
+// A hidden page gets no animation frames and slowed timers. A worker's timer
+// keeps a running program or an alarm going; nothing is drawn.
+let hiddenClock;
+function hiddenTick() {
+  const now = performance.now();
+  // The core runs at most 0.1 s per tick: make up a late one in slices.
+  for (let n = 0; n < 50 && now - lastTick > 100; n++) advanceTo(lastTick + 50);
+  advanceTo(now);
+}
+function syncHiddenClock() {
+  hiddenClock?.terminate();
+  hiddenClock = undefined;
+  if (!document.hidden) return;
+  try {
+    const url = URL.createObjectURL(new Blob(["setInterval(() => postMessage(0), 50)"]));
+    hiddenClock = new Worker(url);
+    hiddenClock.onmessage = hiddenTick;
+    URL.revokeObjectURL(url);
+  } catch {}
+}
+
+function animate(now) {
+  advanceTo(now);
+  draw();
+  cards?.tick();
+  if (printer && engine._lite_paper_revision() !== lastPaper) {
+    lastPaper = engine._lite_paper_revision();
+    changed();
+  }
+  if (!stack.hidden && now >= stackAt) {
+    refreshStack();
+    stackAt = now + 150;
+  }
+  if (dirty && !keys.size && !pointers.size && now - lastEdit > 250) save();
+  requestAnimationFrame(animate);
+}
+
+function point(event) {
+  const box = canvas.getBoundingClientRect();
+  return [Math.floor((event.clientX - box.left) * canvas.width / box.width),
+    Math.floor((event.clientY - box.top) * canvas.height / box.height)];
+}
+
+function releasePointer(event) {
+  const pointer = pointers.get(event.pointerId);
+  if (!pointer) return;
+  pointers.delete(event.pointerId);
+  if (pointer.paper) {
+    if (event.type === "pointerup" && engine._lite_printed_paper_at(...point(event))) {
+      // Let the click finish before opening a dialog that supports light dismissal.
+      setTimeout(tearPaper, 0);
+    }
+    return;
+  }
+  engine._lite_pointer(pointer.source, 0, 0, 0);
+  changed();
+}
+
+async function tearPaper() {
+  if ($("confirm").open || !engine._lite_paper_lines()) return;
+  if (!await confirmChoice("Tear Off Paper", "Tear off the printed paper?", "Tear Off")) return;
+  engine._lite_paper_clear();
+  lastPaper = engine._lite_paper_revision();
+  draw(true);
+  changed();
+  save();
+}
+
+function focusCalculator() {
+  canvas.focus({preventScroll: true});
+}
+
+canvas.addEventListener("pointerdown", event => {
+  if (!ready || event.button !== 0) return;
+  const used = new Set(Array.from(pointers.values(), pointer => pointer.source));
+  let source = 0;
+  while (used.has(source)) source++;
+  if (source >= 32) return;
+  const [x, y] = point(event);
+  const paper = printer && engine._lite_printed_paper_at(x, y);
+  pointers.set(event.pointerId, {source, paper, slide: !paper && engine._lite_power_switch(x, y)});
+  canvas.classList.add("pointer-focus");
+  focusCalculator();
+  canvas.setPointerCapture(event.pointerId);
+  event.preventDefault();
+  if (paper) return;
+  engine._lite_pointer(source, x, y, 1);
+  changed();
+});
+
+canvas.addEventListener("pointermove", event => {
+  if (!ready) return;
+  const position = point(event);
+  if (event.pointerType !== "touch")
+    canvas.style.cursor = (engine._lite_hover(...position) ||
+      (printer && engine._lite_printed_paper_at(...position))) ? "pointer" : "";
+  const pointer = pointers.get(event.pointerId);
+  if (pointer?.slide) engine._lite_move(pointer.source, ...position);
+});
+canvas.addEventListener("pointerleave", () => { canvas.style.cursor = ""; });
+for (const event of ["pointerup", "pointercancel", "lostpointercapture"])
+  canvas.addEventListener(event, releasePointer);
+canvas.addEventListener("blur", () => canvas.classList.remove("pointer-focus"));
+
+const namedKeys = {Backspace: 8, Tab: 9, Enter: 13, Escape: 27, Delete: 127, PageDown: 0x1100};
+function scancode(event) {
+  if (event.code === "Backquote") return 96;
+  if (event.key === "Tab" && event.shiftKey) return 0x1101;
+  if (event.key.length === 1) return event.key.toLowerCase().charCodeAt(0);
+  if (/^F([1-9]|1[0-2])$/.test(event.key)) return 0x1000 + Number(event.key.slice(1));
+  return namedKeys[event.key];
+}
+
+document.addEventListener("keydown", event => {
+  if (!ready || document.querySelector("dialog[open]") || event.defaultPrevented || event.metaKey ||
+      event.target.isContentEditable || event.target.closest?.("button, input, a, select, textarea, aside") ||
+      (!hp75 && (event.ctrlKey || event.altKey) && !event.getModifierState("AltGraph"))) return;
+  if (event.target === canvas) canvas.classList.remove("pointer-focus");
+  if (event.key === "Tab" && document.activeElement !== canvas) return;
+  if (event.key === "Escape" && (!hp75 || event.shiftKey) && document.activeElement === canvas) {
+    (preferences.collapsed ? expandHeader : $(hp75 ? "hp75-link" : "stack-link")).focus();
+    event.preventDefault();
+    return;
+  }
+  const code = hp75 ? hp75Scancode(event) : scancode(event);
+  if (code === undefined || !engine._lite_mapped(code)) return;
+  event.preventDefault();
+  if (keys.has(event.code) || event.repeat) return;
+  const used = new Set(Array.from(keys.values(), key => key.source));
+  let source = 1;
+  while (used.has(source)) source++;
+  keys.set(event.code, {source, code});
+  engine._lite_key(source, code, 1);
+  changed();
+});
+
+document.addEventListener("keyup", event => {
+  const key = keys.get(event.code);
+  if (!key) return;
+  keys.delete(event.code);
+  event.preventDefault();
+  engine._lite_key(key.source, key.code, 0);
+  changed();
+});
+
+function releaseInputs() {
+  for (const [pointerId] of pointers) releasePointer({pointerId});
+  for (const {source, code} of keys.values()) engine._lite_key(source, code, 0);
+  if (keys.size) changed();
+  keys.clear();
+}
+
+function checkpoint() {
+  releaseInputs();
+  if (ready && sessionUsed) {
+    advanceTo(performance.now());
+    dirty = true;
+    save();
+  }
+}
+
+window.addEventListener("blur", releaseInputs);
+document.addEventListener("paste", event => {
+  if (!ready || event.target?.isContentEditable ||
+      event.target?.closest?.("input, textarea, select, dialog")) return;
+  const clipboard = event.clipboardData?.getData("text/plain");
+  const text = hp75 ? clipboard : clipboard?.trim();
+  if (!text || text.includes("\0")) {
+    pasteNotice("Copy plain text before pasting.");
+    return;
+  }
+  if (text.length > 4096) {
+    pasteNotice("Copy a shorter number or line of text before pasting.");
+    return;
+  }
+  event.preventDefault();
+  advanceTo(performance.now());
+  const error = call("paste_number", "string", text);
+  changed();
+  pasteNotice(error);
+  draw();
+});
+
+window.addEventListener("pagehide", checkpoint);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) checkpoint();
+  if (ready) syncHiddenClock();
+});
+canvas.addEventListener("blur", releaseInputs);
+
+// HP-15C matrices: an M row names the columns and title, and the E rows that
+// follow are its elements, row by row. Rows stay in report order.
+function matrixGrids(rows, panel) {
+  let body, columns, filled, matrix = 0;
+  for (const [kind, name, value] of rows) {
+    if (kind === "M") {
+      if (!body) panel.append(Object.assign(document.createElement("h3"), {textContent: "Matrices"}));
+      const title = document.createElement("h4"), scroll = document.createElement("div");
+      title.dataset.row = kind + matrix++; // two matrices may have the same width
+      title.textContent = value;
+      const table = document.createElement("table");
+      body = table.createTBody();
+      columns = Number(name);
+      filled = 0;
+      const head = body.insertRow();
+      for (let column = 0; column <= columns; column++)
+        head.append(Object.assign(document.createElement("th"), {textContent: column || ""}));
+      scroll.className = "matrix";
+      scroll.append(table);
+      panel.append(title, scroll);
+      stackRows.push(title);
+    } else if (kind === "E") {
+      if (filled % columns === 0)
+        body.insertRow().append(Object.assign(document.createElement("th"), {textContent: filled / columns + 1}));
+      filled++;
+      const cell = body.rows[body.rows.length - 1].insertCell();
+      cell.dataset.row = kind + name;
+      cell.title = name;
+      stackRows.push(cell);
+    }
+  }
+}
+
+function refreshStack() {
+  const report = call("registers", "string");
+  if (report === stackText) return;
+  const parse = text => text.split("\n").filter(Boolean).map(line => line.split("\t"))
+    .filter(([, , value]) => !value?.startsWith("Unavailable"));
+  const rows = parse(report);
+  const signature = rows.map(([kind, label]) => kind + label).join("\n");
+  if (signature !== parse(stackText).map(([kind, label]) => kind + label).join("\n")) {
+    const panel = $("stack-values");
+    panel.replaceChildren();
+    stackRows = [];
+    const groups = [["S", "Stack"], ["F", "Flags"], ["M", "Matrices"], ["R", "Registers"]];
+    for (const [kind, title] of groups) {
+      if (kind === "M") {
+        matrixGrids(rows, panel);
+        continue;
+      }
+      const items = rows.filter(row => row[0] === kind);
+      if (!items.length) continue;
+      const heading = document.createElement("h3");
+      heading.textContent = title;
+      const list = document.createElement("dl");
+      if (kind === "F") list.className = "flags";
+      for (const [, name] of items) {
+        const label = document.createElement("dt"), value = document.createElement("dd");
+        label.textContent = name;
+        value.dataset.row = kind + name;
+        if (kind === "F") {
+          const flag = document.createElement("div");
+          flag.append(label, " ", value);
+          list.append(flag);
+        } else {
+          list.append(label, value);
+        }
+        stackRows.push(value);
+      }
+      if (kind !== "S" || $("stack-title").textContent !== "Stack") panel.append(heading);
+      panel.append(list);
+    }
+    for (const [, label, value] of rows.filter(row => row[0] === "N")) {
+      const note = document.createElement("p");
+      note.textContent = value || label;
+      panel.append(note);
+    }
+  }
+  let matrix = 0;
+  const values = new Map(rows.map(([kind, name, value]) => [kind + (kind === "M" ? matrix++ : name), value]));
+  for (const row of stackRows) {
+    const value = values.get(row.dataset.row) ?? "";
+    if (row.textContent !== value) row.textContent = value;
+    if (row.dataset.row.startsWith("F"))
+      row.toggleAttribute("data-set", value === "1");
+  }
+  stackText = report;
+}
+
+function applyTheme() {
+  const choice = preferences.theme;
+  if (choice === "auto") delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = choice;
+  const label = "Theme: " + choice[0].toUpperCase() + choice.slice(1);
+  theme.setAttribute("aria-label", label);
+  theme.title = label;
+}
+
+function applyPreferences() {
+  applyTheme();
+  compact.checked = preferences.compact;
+  $("magnify").checked = preferences.magnify;
+  toolbar.hidden = preferences.collapsed;
+  expandHeader.hidden = !preferences.collapsed;
+  keyboard.setAttribute("aria-pressed", String(preferences.labels));
+  const label = preferences.speed === "0" ? "Maximum" : preferences.speed + "×";
+  $("speed").value = String(speeds.indexOf(preferences.speed));
+  $("speed").setAttribute("aria-valuetext", label);
+  $("speed-value").value = label;
+  $("mapping").value = preferences.mapping;
+  $("allow-beep").checked = preferences.allowBeep;
+  $("print-color").value = preferences.color;
+  engine._lite_compact(+preferences.compact);
+  if (!hp75) engine._lite_magnify(+preferences.magnify);
+  engine._lite_labels(+preferences.labels);
+  engine._lite_speed(Number(preferences.speed));
+  engine._lite_mapping(Number(preferences.mapping));
+  engine._lite_allow_beep(+preferences.allowBeep);
+  if (printer) engine._lite_print_color(+(preferences.color === "blue"));
+}
+
+function bindPreference(id, key) {
+  $(id).addEventListener("change", event => {
+    if (!ready) return;
+    const input = $(id);
+    preferences[key] = input.type === "checkbox" ? input.checked : input.value;
+    applyPreferences();
+    if (id === "compact" || id === "magnify") fit();
+    if (id === "allow-beep") setUpAudio(event);
+    changed();
+  });
+}
+for (const [id, key] of [["compact", "compact"], ["magnify", "magnify"], ["mapping", "mapping"],
+                         ["allow-beep", "allowBeep"], ["print-color", "color"]]) bindPreference(id, key);
+
+$("speed").addEventListener("input", event => {
+  if (!ready) return;
+  preferences.speed = speeds[Number(event.target.value)];
+  applyPreferences();
+  changed();
+});
+
+function collapseHeader(collapsed) {
+  if (!ready) return;
+  preferences.collapsed = collapsed;
+  applyPreferences();
+  fit();
+  (collapsed ? expandHeader : $("collapse-header")).focus({preventScroll: true});
+  changed();
+}
+$("collapse-header").addEventListener("click", () => collapseHeader(true));
+expandHeader.addEventListener("click", () => collapseHeader(false));
+
+keyboard.addEventListener("click", event => {
+  if (!ready) return;
+  preferences.labels = !preferences.labels;
+  applyPreferences();
+  if (event.detail) focusCalculator();
+  changed();
+});
+theme.addEventListener("click", event => {
+  if (!ready) return;
+  preferences.theme = themes[(themes.indexOf(preferences.theme) + 1) % themes.length];
+  applyTheme();
+  if (event.detail) focusCalculator();
+  changed();
+});
+
+// An AudioWorklet plays blocks the page renders for it, three ahead. A page
+// without AudioWorklet (plain HTTP is not a secure context) uses a
+// ScriptProcessorNode.
+const soundProcessor = `registerProcessor('nonpareil-audio', class extends AudioWorkletProcessor {
+  constructor() {
+    super();
+    this.blocks = []; this.at = 0; this.asked = 0; this.live = true;
+    this.port.onmessage = ({data}) => {
+      if (data) { this.blocks.push(data); this.asked--; } else this.live = false;
+    };
+  }
+  process(inputs, [[out]]) {
+    for (let i = 0; i < out.length && this.blocks.length;) {
+      const block = this.blocks[0], n = Math.min(out.length - i, block.length - this.at);
+      out.set(block.subarray(this.at, this.at + n), i);
+      i += n;
+      this.at += n;
+      if (this.at === block.length) { this.blocks.shift(); this.at = 0; }
+    }
+    while (this.blocks.length + this.asked < 3) { this.asked++; this.port.postMessage(0); }
+    return this.live;
+  }
+});`;
+function startSound(context) {
+  const render = () => {
+    const start = engine._lite_audio(Math.round(context.sampleRate));
+    return Float32Array.from(new Int16Array(engine.HEAPU8.buffer, start, 1024), v => v / 32768);
+  };
+  const connect = node => {
+    audioNode = node;
+    node.connect(context.destination);
+  };
+  const useScript = () => {
+    const node = context.createScriptProcessor(1024, 0, 1);
+    node.onaudioprocess = event => event.outputBuffer.getChannelData(0).set(render());
+    connect(node);
+  };
+  if (!context.audioWorklet) return useScript();
+  context.audioWorklet.addModule("data:text/javascript," + encodeURIComponent(soundProcessor)).then(() => {
+    const node = new AudioWorkletNode(context, "nonpareil-audio", {numberOfInputs: 0, outputChannelCount: [1]});
+    node.port.onmessage = () => {
+      const block = render();
+      node.port.postMessage(block, [block.buffer]);
+    };
+    connect(node);
+  }, useScript);
+}
+
+function setUpAudio(event) {
+  if (!ready || !(watch || engine._lite_beep_supported()) || !preferences.allowBeep || !event.isTrusted) return;
+  try {
+    if (!audio) {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return;
+      audio = new Audio();
+      startSound(audio);
+    }
+    if (audio.state === "suspended") audio.resume().catch(() => {});
+  } catch {
+    // The calculator still works when the browser does not provide audio.
+  }
+}
+document.addEventListener("pointerdown", setUpAudio);
+document.addEventListener("click", setUpAudio);
+document.addEventListener("keydown", setUpAudio);
+
+function link(id, action) {
+  $(id + "-link").addEventListener("click", event => {
+    event.preventDefault();
+    if (ready || id === "about") action(event);
+  });
+}
+function setSidebar(id, open) {
+  const panel = $(id);
+  panel.hidden = !open;
+  $(id + "-link").setAttribute("aria-expanded", String(open));
+  if (open) {
+    openSidebars.push(id);
+    sidebars.append(panel);
+  } else {
+    openSidebars.splice(openSidebars.indexOf(id), 1);
+  }
+}
+
+function closeSidebar(id, focus = true) {
+  if ($(id).hidden) return;
+  setSidebar(id, false);
+  fit();
+  if (focus) focusCalculator();
+}
+
+function sidebar(id, opened, focusId = id + "-close") {
+  const panel = $(id);
+  async function close() {
+    if (sidebarPending || panel.hidden) return;
+    sidebarPending = true;
+    try {
+      if (id !== "programs" || await allowDiscard()) closeSidebar(id);
+    } finally {
+      sidebarPending = false;
+    }
+  }
+  link(id, async event => {
+    if (!panel.hidden) return close();
+    if (sidebarPending) return;
+    sidebarPending = true;
+    try {
+      const oldest = openSidebars.length >= (singleSidebar.matches ? 1 : 2) && openSidebars[0];
+      if (oldest === "programs" && !await allowDiscard()) return;
+      if (oldest) setSidebar(oldest, false);
+      setSidebar(id, true);
+      fit();
+      if (focusId) $(focusId).focus();
+      else if (event.detail) focusCalculator();
+      opened?.();
+    } finally {
+      sidebarPending = false;
+    }
+  });
+  panel.querySelector(".title button").addEventListener("click", close);
+  panel.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      close();
+    }
+  });
+}
+
+singleSidebar.addEventListener("change", event => {
+  if (event.matches && openSidebars.length > 1) {
+    const oldest = openSidebars[0];
+    // Resizing cannot discard a draft. Keep its editor visible until the user closes it.
+    const id = oldest === "programs" && programHasDraft() ? openSidebars[1] : oldest;
+    closeSidebar(id, $(id).contains(document.activeElement));
+  }
+});
+
+sidebar("stack", refreshStack, null);
+link("settings", () => settings.showModal());
+link("about", async () => {
+  about.showModal();
+  if (!aboutLoaded) {
+    $("notices").innerHTML = decoder.decode(await gunzip(base85Bytes(payload.notices)));
+    aboutLoaded = true;
+  }
+});
+
+function chooseFile(input) {
+  input.value = "";
+  return new Promise(resolve => {
+    function done() {
+      input.removeEventListener("change", done);
+      input.removeEventListener("cancel", done);
+      resolve(input.files[0]);
+    }
+    input.addEventListener("change", done);
+    input.addEventListener("cancel", done);
+    input.click();
+  });
+}
+
+function download(name, data, type = "application/xml") {
+  const url = URL.createObjectURL(new Blob([data], {type}));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+$("state-save").addEventListener("click", () => {
+  try {
+    download(payload.model + ".nst", snapshot());
+    settingsMessage("State saved.");
+  } catch (error) {
+    settingsMessage(error.message);
+  }
+});
+
+function openCore(restore) {
+  const opened = call("open", "number", kml, +restore);
+  if (opened) cards?.reset();
+  return opened;
+}
+
+function paperFontCoverage(first, lines, samples, columns, output) {
+  const scale = 3;
+  const width = columns * samples, height = lines * 10 * samples;
+  const mask = document.createElement("canvas");
+  mask.width = width * scale;
+  mask.height = height * scale;
+  const ink = mask.getContext("2d", {willReadFrequently: true});
+  const pitch = samples * scale;
+  const sx = pitch / 107, sy = pitch / 86;
+  ink.setTransform(sx / sy, 0, 0, 1, 0, 0);
+  ink.font = `${1024 * sy}px HPprinter`;
+  for (let line = 0; line < lines; line++) {
+    const pointer = engine._lite_paper_cells(first + line);
+    const count = new Int32Array(engine.HEAPU8.buffer, pointer, 1)[0];
+    if (count <= 0) continue;
+    const cells = new Int32Array(engine.HEAPU8.buffer, pointer + 4, count * 2);
+    for (let i = 0; i < cells.length; i += 2) {
+      const column = cells[i], glyph = cells[i + 1];
+      if (!glyph || glyph === 32) continue;
+      const x = ((column + 0.5) * pitch - 53 * sx) * sy / sx;
+      const baseline = (line * 10 + 8.5) * pitch + 37 * sy;
+      ink.fillText(String.fromCodePoint(glyph), x, baseline);
+    }
+  }
+  const pixels = ink.getImageData(0, 0, mask.width, mask.height).data;
+  const coverage = engine.HEAPU8.subarray(output, output + width * height);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      let alpha = 0;
+      for (let dy = 0; dy < scale; dy++)
+        for (let dx = 0; dx < scale; dx++)
+          alpha += pixels[4 * ((y * scale + dy) * mask.width + x * scale + dx) + 3];
+      coverage[y * width + x] = Math.round(alpha / (scale * scale));
+    }
+  }
+  return 1;
+}
+
+async function confirmChoice(title, text, action) {
+  const dialog = $("confirm");
+  $("confirm-title").textContent = title;
+  $("confirm-text").textContent = text;
+  $("confirm-action").textContent = action;
+  dialog.returnValue = "";
+  dialog.showModal();
+  await new Promise(resolve => dialog.addEventListener("close", resolve, {once: true}));
+  return dialog.returnValue === "accept";
+}
+
+async function resetSession() {
+  if (!await confirmChoice("New Calculator", "This clears this file’s state, programs, modules and settings.", "Start Fresh")) return;
+  if (!openCore(false)) {
+    settingsMessage(message() || "Could not start a new calculator.");
+    return;
+  }
+  for (const file of moduleFiles.values()) if (!file.builtIn) engine.FS.unlink(file.path);
+  moduleFiles.clear();
+  Object.assign(preferences, defaults);
+  applyPreferences();
+  try {
+    localStorage.removeItem(stateKey);
+    storageBase = null;
+    storageWarned = false;
+    notice("");
+    settingsMessage("New calculator started.");
+  } catch {
+    storageFailure();
+  }
+  sessionUsed = dirty = false;
+  lastPaper = 0;
+  if (is41) refreshPorts();
+  fit();
+}
+$("reset").addEventListener("click", resetSession);
+
+function fileName(path) {
+  return path.split(/[\\/]/).pop();
+}
+
+async function restoreState(data, supplied = [], interactive = false) {
+  const doc = new DOMParser().parseFromString(decoder.decode(data), "application/xml");
+  const root = doc.documentElement;
+  if (root.localName !== "state" || doc.querySelector("parsererror"))
+    throw new Error("Choose a valid .nst state file.");
+  const rom = fileName(root.getAttribute("ncd") || "").toLowerCase();
+  if (rom !== firmware)
+    throw new Error("Choose a state for this calculator and its firmware.");
+  root.removeAttribute("overlay");
+  root.removeAttribute("overlay_text");
+  const modules = [];
+  for (const child of [...root.children]) {
+    if (child.localName === "breakpoints" ||
+        (!card && child.localName === "card-slot")) child.remove();
+    if (child.localName === "module") modules.push(child);
+  }
+  if (modules.length > (is41 ? 4 : 0))
+    throw new Error("This state has modules the calculator cannot use.");
+  const available = [...supplied, ...moduleFiles.values()];
+  const restored = new Map();
+  for (const entry of modules) {
+    const path = entry.getAttribute("path") || "";
+    const name = fileName(path);
+    const digest = entry.getAttribute("sha256")?.toLowerCase();
+    const title = entry.getAttribute("name");
+    const matches = file => digest ? file.digest === digest : !title || file.title === title;
+    let file = available.find(file => matches(file) && (digest || file.name.toLowerCase() === name.toLowerCase()));
+    const bundled = digest ? modulesByDigest.get(digest) :
+      Object.keys(payload.modules || {}).find(candidate => candidate.toLowerCase() === name.toLowerCase());
+    if (bundled && !file) {
+      const builtIn = await builtin(bundled);
+      if (matches(builtIn)) file = builtIn;
+    }
+    if (!file) {
+      if (!interactive) throw new Error("The saved session needs " + (name || "a module") + ".");
+      file = await askForModule(name || entry.getAttribute("name") || "a module");
+      if (!file) return false;
+      if (!matches(file))
+        throw new Error("That file does not match " + (name || "the required module") + ".");
+      available.push(file);
+    }
+    entry.setAttribute("path", file.path);
+    entry.setAttribute("sha256", file.digest);
+    restored.set(file.path, file);
+  }
+  engine.FS.writeFile("/session.nst", encoder.encode(new XMLSerializer().serializeToString(doc)));
+  const hadPaper = interactive && printer && engine._lite_paper_lines() > 0 && engine._lite_paper(1);
+  if (!openCore(true)) throw new Error(message() || "This state could not be opened.");
+  if (hadPaper) engine._lite_paper(0);
+  for (const file of moduleFiles.values())
+    if (!file.builtIn && !restored.has(file.path)) engine.FS.unlink(file.path);
+  moduleFiles = restored;
+  return true;
+}
+
+$("state-open").addEventListener("click", async () => {
+  const button = $("state-open");
+  button.disabled = true;
+  try {
+    const file = await chooseFile($("state-file"));
+    if (!file) return;
+    if (file.size > 8 * 1024 * 1024) throw new Error("This state file is too large.");
+    if (!await restoreState(new Uint8Array(await file.arrayBuffer()), [], true)) return;
+    applyPreferences();
+    if (is41) refreshPorts();
+    fit();
+    changed();
+    settingsMessage("State opened.");
+  } catch (error) {
+    settingsMessage(error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+const observer = new ResizeObserver(() => {
+  document.body.style.setProperty("--header-height", document.querySelector("header").offsetHeight + "px");
+  fit();
+});
+observer.observe(viewport);
+observer.observe(document.querySelector("header"));
+
+for (const dialog of document.querySelectorAll("dialog")) {
+  dialog.addEventListener("close", () => {
+    if (!document.querySelector("dialog[open]")) focusCalculator();
+  });
+  if ("closedBy" in dialog) {
+    dialog.closedBy = "any";
+  } else {
+    // Older browsers send backdrop pointer events to the dialog itself.
+    function onBackdrop(event) {
+      const bounds = dialog.getBoundingClientRect();
+      return event.target === dialog && (event.clientX < bounds.left || event.clientX >= bounds.right ||
+        event.clientY < bounds.top || event.clientY >= bounds.bottom);
+    }
+    let startedOutside = false;
+    dialog.addEventListener("pointerdown", event => { startedOutside = onBackdrop(event); });
+    dialog.addEventListener("click", event => {
+      if (startedOutside && onBackdrop(event)) dialog.close();
+      startedOutside = false;
+    });
+  }
+}
+
+async function start() {
+  const stackLink = $("stack-link");
+  if (programmable) $("program-picker").hidden = !is41 && !programSlots;
+  if (is41) populateModules();
+  $("print-row").hidden = !printer;
+  const assets = Promise.all(Object.entries(payload.files).map(async ([name, data]) => [name, await unpack(data)]));
+  const wasm = await gunzip(base85Bytes(payload.wasm));
+  engine = await new Promise((resolve, reject) => {
+    LiteEngine({paperFontCoverage, printErr(message) {
+      if (message.startsWith("warning:")) console.warn(message);
+      else console.error(message);
+    }, instantiateWasm(imports, receive) {
+      WebAssembly.instantiate(wasm, imports).then(({instance, module}) => receive(instance, module)).catch(reject);
+      return {};
+    }}).then(resolve, reject);
+  });
+  const files = new Map(await assets);
+  if (printer) {
+    const font = new FontFace("HPprinter", files.get("/HPprinter.ttf"));
+    document.fonts.add(await font.load());
+    engine._lite_enable_printer_font();
+    files.delete("/HPprinter.ttf");
+  }
+  engine.FS.writeFile("/" + firmware,
+    withRom(files.get("/firmware.xml"), files.get("/rom"), payload.romRuns));
+  for (const [path, data] of files) {
+    if (path === "/firmware.xml" || path === "/rom") continue;
+    engine.FS.mkdirTree(path.slice(0, path.lastIndexOf("/")) || "/");
+    engine.FS.writeFile(path, data);
+  }
+
+  notice("");
+  if (storageBlocked) storageFailure();
+  if (hp75) await restoreHp75Media();
+  if (saved?.state) {
+    try {
+      const modules = is41 ? (saved.modules || []).map(file => stageModule(bytes(file.data), file.name)) : [];
+      sessionUsed = await restoreState(bytes(saved.state), modules);
+      if (printer && saved.paper) {
+        engine.FS.writeFile("/paper", bytes(saved.paper));
+        if (!engine._lite_paper(0)) notice("Could not restore the saved paper roll.");
+      }
+    } catch (error) {
+      notice(error.message);
+    }
+  }
+  if (!sessionUsed && !openCore(false)) throw new Error(message() || "Could not open calculator.");
+  if (saved) {
+    for (const [key, value] of Object.entries(defaults))
+      if (typeof saved[key] === typeof value) preferences[key] = saved[key];
+  }
+  if (!speeds.includes(preferences.speed)) preferences.speed = defaults.speed;
+  if (!["0", "1"].includes(preferences.mapping)) preferences.mapping = defaults.mapping;
+  if (!["blue", "black"].includes(preferences.color)) preferences.color = defaults.color;
+  if (!themes.includes(preferences.theme)) preferences.theme = defaults.theme;
+  if (!stackLink.hidden && !/^R\t/m.test(call("registers", "string"))) {
+    stackLink.setAttribute("aria-label", "Stack");
+    stackLink.title = "Stack";
+    $("stack-title").textContent = "Stack";
+  }
+  $("compact-row").hidden = !engine._lite_has_compact();
+  $("magnify-row").hidden = hp75;
+  $("beep-row").hidden = !(watch || engine._lite_beep_supported());
+  applyPreferences();
+  lastPaper = engine._lite_paper_revision();
+  if (hp75) setupHp75();
+  ready = true;
+  fit();
+  setIcon();
+  finishLoading();
+  canvas.inert = false;
+  document.body.dataset.ready = "true";
+  requestAnimationFrame(animate);
+  syncHiddenClock();
+}
