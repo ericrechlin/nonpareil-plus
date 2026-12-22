@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Copy and verify the .face engine of a committed Nonpareil tree, unchanged."""
+
+import argparse
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+
+NATIVE = ("face.h", "face.c", "face_raster.c", "face_raster.h", "face_font_validate.h",
+          "strict_assert.h", "face_compat.h")
+# An emulator has a FACE.C of its own, and Visual C++ 6 names an object after its source, whatever the folder.
+EMU_NAMES = {"face.c": "np_face.c", "face_raster.c": "np_face_raster.c"}
+# Second, SSE2 compilations for a Win32 emulator (NP_FACE_WIN32_DISPATCH).
+WIN32 = ("face_sse2.c", "face_raster_sse2.c")
+STB = Path("third_party/stb")
+LAYOUTS = {"emu": "face", "editor": "vendor/np"}
+
+
+def blob(repo, commit, path):
+    return subprocess.check_output(["git", "-C", repo, "cat-file", "blob", f"{commit}:{path}"])
+
+
+def generate(repo, commit, root, layout, scratch):
+    target = Path(LAYOUTS[layout])
+    names = EMU_NAMES if layout == "emu" else {}
+    result = {target / names.get(name, name): blob(repo, commit, "native/" + name) for name in NATIVE}
+    if layout == "emu":
+        for name in WIN32:
+            result[target / name] = blob(repo, commit, "tools/face-sync-win32/" + name)
+
+    prefix = Path("vendor") if layout == "editor" else Path()
+    stb_files = ("stb_truetype.h",) if layout == "editor" else ("stb_truetype.h", "README.md")
+    for name in stb_files:
+        result[prefix / STB / name] = blob(repo, commit, STB / name)
+    return result
+
+
+def sync(args):
+    root = args.consumer.resolve()
+    pin = Path("face/nonpareil-revision")
+    if args.mode == "check" and (root / pin).read_text().strip() != args.commit:
+        raise ValueError(f"{pin} must contain the full pinned commit")
+    with tempfile.TemporaryDirectory(prefix="face-sync-") as tmp:
+        scratch = Path(tmp)
+        files = generate(args.repo, args.commit, root, args.layout, scratch)
+        # face/ also contains the emulator's wrapper, documentation and patches.
+        # All files in the editor engine directories and stb directory are exports.
+        for directory in {p.parent for p in files}:
+            if not (root / directory).exists():
+                continue
+            for path in (root / directory).iterdir():
+                if directory == Path("face") and path.suffix not in (".c", ".h"):
+                    continue
+                if path.relative_to(root) not in files:
+                    raise ValueError(f"unexpected vendored file: {path.relative_to(root)}")
+        files[pin] = (args.commit + "\n").encode()
+        differences = []
+        for rel, data in files.items():
+            path = root / rel
+            if not path.resolve().is_relative_to(root) or path.is_symlink() or (path.exists() and not path.is_file()):
+                raise ValueError(f"expected regular file: {rel}")
+            if not path.exists() or path.read_bytes() != data:
+                differences.append(rel)
+        for rel in differences:
+            path = root / rel
+            data = files[rel]
+            if args.mode == "check":
+                expected = scratch / "expected"
+                expected.write_bytes(data)
+                subprocess.run(["diff", "-u", "--label", f"generated/{rel}", "--label",
+                                str(rel) if path.exists() else f"{rel} (missing)",
+                                expected, path if path.exists() else os.devnull])
+            else:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as staged:
+                    staged.write(data)
+                try:
+                    os.chmod(staged.name, 0o644)
+                    os.replace(staged.name, path)
+                finally:
+                    Path(staged.name).unlink(missing_ok=True)
+        if differences and args.mode == "check":
+            return 1
+    print(f"face-sync: {args.commit} ({len(files) - 1} vendored files verified)")
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=("update", "check"))
+    parser.add_argument("layout", choices=LAYOUTS)
+    parser.add_argument("consumer", type=Path)
+    parser.add_argument("repo", type=Path)
+    parser.add_argument("commit", help="full Nonpareil commit ID")
+    args = parser.parse_args()
+    if not re.fullmatch(r"[0-9a-f]{40}", args.commit):
+        parser.error("expected a full Nonpareil commit ID")
+    try:
+        return sync(args)
+    except (ValueError, OSError, subprocess.CalledProcessError) as exc:
+        print(f"face-sync: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
