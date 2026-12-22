@@ -36,6 +36,7 @@ MA 02111, USA.
 #include "coconut_lcd.h"
 #include "proc_int.h"
 #include "proc_nut.h"
+#include "lite_features.h"
 
 
 typedef struct
@@ -283,7 +284,7 @@ static bool coconut_lcd_wr_n (sim_t *sim, int n)
     case 0x9:  coconut_lcd_wr_reg (nut_reg, display, C,    1, LEFT);  break;
     case 0xa:  coconut_lcd_wr_reg (nut_reg, display, A,    1, RIGHT); break;
     case 0xb:  coconut_lcd_wr_reg (nut_reg, display, B,    1, RIGHT); break;
-    case 0xc:  coconut_lcd_wr_reg (nut_reg, display, C,    1, RIGHT); break;
+    case 0xc:  coconut_lcd_wr_reg (nut_reg, display, AB,   1, LEFT);  break;   // WRAB1L, not WRC1R as the ZENROM manual has it
     case 0xd:  coconut_lcd_wr_reg (nut_reg, display, AB,   1, RIGHT); break;
     case 0xe:  coconut_lcd_wr_reg (nut_reg, display, ABC,  1, LEFT);  break;
     case 0xf:  coconut_lcd_wr_reg (nut_reg, display, ABC,  1, RIGHT); break;
@@ -364,6 +365,26 @@ static void coconut_display_reset (sim_t *sim)
 }
 
 
+/* The C register has one bit per character. A state, a V41 file or the
+   debugger can hold more, which would index past the character generator. */
+static int coconut_char (const coconut_display_reg_t *display, int i)
+{
+  return ((display->c [i] & 1) << 6) + ((display->b [i] & 3) << 4) +
+    display->a [i];
+}
+
+/* The character code at a position, counted as display_segments is. */
+int coconut_lcd_code (sim_t *sim, int position)
+{
+  nut_reg_t *nut_reg = get_chip_data (sim->first_chip);
+  coconut_display_reg_t *display = get_chip_data (nut_reg->display_chip);
+  int i = LEFT - position;
+
+  if (position < 0 || position >= COCONUT_DISPLAY_DIGITS)
+    return -1;
+  return coconut_char (display, i);
+}
+
 static void coconut_display_update (sim_t *sim,
 				    coconut_display_reg_t *display)
 {
@@ -376,10 +397,7 @@ static void coconut_display_update (sim_t *sim,
       if (display->enable)
 	{
 	  int b = display->b [i];
-	  int c = ((display->c [i] << 6) +
-		   ((b & 3) << 4) +
-		   display->a [i]);
-	  segments = sim->display_char_gen [c];
+	  segments = sim->display_char_gen [coconut_char (display, i)];
 	  switch (b >> 2)
 	    {
 	    case 0:  break;  /* no punctuation */
@@ -462,6 +480,8 @@ chip_t *coconut_lcd_install (sim_t           *sim,
 {
   nut_reg_t *nut_reg = get_chip_data (sim->first_chip);
   coconut_display_reg_t *display;
+
+  if (!NP_HAS_HP41) return NULL;
 
   // The second driver chip is modelled as part of first, so we
   // won't install it.
