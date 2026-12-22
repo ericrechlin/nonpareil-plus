@@ -1,0 +1,63 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later
+ * When the page keeps its session: app.js's own sessionTimer, without a DOM. */
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const source = fs.readFileSync(process.argv[2] || 'web/app.js', 'utf8');
+const a = source.indexOf('const SESSION_QUIET_MS'), b = source.indexOf("window.addEventListener('pagehide', checkpointSession)");
+assert(a >= 0 && b > a, 'the page keeps its session only when it is hidden or closed');
+const t = vm.createContext({
+  clock: 5000, saves: [], idle: 1, stored: null, notes: 0,
+  performance: { now: () => t.clock }, document: { addEventListener() {} },
+  pointers: new Map(), keyboardOwners: new Map(), SESSION_KEY: 'session.',
+  readPreference: () => t.stored, sessionBase: () => null, sessionNotKept: () => { t.notes++; },
+  cStr: (s, f) => f(s), stagedResult: (name, produce) => produce(name) ? 'state' : null,
+  stateWithCardLibrary: s => s, keepSession: id => t.saves.push(id + '@' + t.clock),
+  /* the core's rule: with a key down, ten seconds from the first time it is asked (tests/held_key_state.c) */
+  cCall: (name, now) => {
+    if (name !== 'state_save_free') return 1;
+    if (t.idle) { t.heldFrom = 0; return 1; }
+    t.heldFrom ||= now;
+    return now - t.heldFrom >= 10000;
+  },
+});
+vm.runInContext("let currentModel = '15c'; const blockedSessions = new Set();" + source.slice(a, b), t);
+const run = code => vm.runInContext(code, t);
+/* The page's 200 ms timer, for some seconds; show gives the display at each time. */
+function pass(seconds, show = () => 'x') {
+  const before = t.saves.length;
+  for (let n = 0; n < seconds * 5; n++) { t.clock += 200; t.shown = show(t.clock); run('sessionTimer(shown)'); }
+  return t.saves.length - before;
+}
+const key = () => run('sessionInput({isTrusted: true})');
+
+assert.equal(pass(60, String), 0, 'nothing is kept for a calculator nobody touched');
+pass(1); key();
+assert.equal(pass(0.8), 0, 'not in the middle of an entry');
+assert.equal(pass(1), 1, 'kept after a quiet second');
+assert.equal(pass(60), 0, 'and only once');
+key(); t.idle = 0;
+assert.equal(pass(5), 0, 'not while a key is down, is latched or waits to be typed');
+t.idle = 1;
+assert.equal(pass(1), 1);
+key(); t.idle = 0;
+assert.equal(pass(10), 0);
+assert.equal(pass(2), 1, 'a key whose release was lost: kept after ten seconds all the same');
+assert.equal(pass(60), 0, 'and only once');
+t.idle = 1;
+let n = 0;
+for (let i = 0; i < 40; i++) { key(); n += pass(0.4); }
+assert.equal(n, 1, 'steady typing is kept every ten seconds');
+pass(3); key();
+assert.equal(pass(120, String), 1, 'a running program: once for its R/S, then nothing');
+assert.equal(pass(2, () => 'result'), 1, 'its result');
+key(); pass(1.2, () => 'result');
+n = pass(300, now => String(Math.floor(now / 3000)));
+assert(n >= 2 && n <= 11, 'a program that pauses to show numbers: twice a minute at most, not ' + n);
+pass(40, () => 'end'); key(); t.stored = 'another tab wrote';
+assert.equal(pass(3, () => 'end'), 0); assert.equal(t.notes, 1, 'another tab keeps this calculator');
+t.stored = null; run("blockedSessions.add('15c')"); key();
+assert.equal(pass(3, () => 'end'), 0, 'a stored session that did not open is left alone');
+key(); run("currentModel = '41cx'");
+assert.equal(pass(3, () => 'end'), 0, "a key pressed on another calculator is not this one's");
+console.log('web session timer: ok');
