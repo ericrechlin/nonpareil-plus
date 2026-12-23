@@ -1,0 +1,481 @@
+# HP-65 cards drawn as vector art (README.md): white printing on a black card. Title,
+# printed ID, the short name down the right edge (edge:) and the A-E labels as printed on the
+# card, transcribed from the manual scans. A label's second line follows \\; \box{x} is a boxed
+# label. Markup: _{sub} ^{sup} \bar{x} \vec{V} \hat{V}. badge:, title-center: and id-right: are
+# measured on the scan by tools/card_vector.py. Blocks with code: were checked against
+# photographs of physical cards.
+
+[ChmE1-01A]
+template: hp65
+code: 413
+id: CHM E1-01A
+title: IDEAL GAS EQUATION OF STATE
+edge: IDEAL
+edge-center: yes
+n: ▼\\P|▼\\V|▼\\n|▼\\R|▼\\T
+badge: left
+title-center: 3617
+id-right: 8945
+
+[ChmE1-02A1]
+template: hp65
+code: 414
+id: CHM E1-02A1
+title: REDLICH-KWONG,PRESSURE
+edge: KWNG-P
+edge-center: yes
+n: P_{c}↑T_{c}↑R|T|v|→P|
+badge: left
+title-center: 3617
+id-right: 9183
+
+[ChmE1-02A2]
+template: hp65
+code: 415
+id: CHM E1-02A2
+title: REDLICH-KWONG,TEMPERATURE
+edge: KWNG-T
+edge-center: yes
+n: P_{c}↑T_{c}↑R|v|P|→T|
+badge: left
+title-center: 3629
+id-right: 9303
+
+[ChmE1-02A3]
+template: hp65
+code: 416
+id: CHM E1-02A3
+title: REDLICH-KWONG,VOLUME
+edge: KWNG-V
+edge-center: yes
+n: P_{c}↑T_{c}↑R|P↑T|→v||
+badge: left
+title-center: 3617
+id-right: 9310
+
+[ChmE1-03A]
+template: hp65
+code: 417
+id: CHM E1-03A
+title: POLYTROPIC PROCESS
+edge: POLY
+edge-center: yes
+n: n|▼\\P_{2}/P_{1}|▼\\V_{2}/V_{1}|▼\\T_{2}/T_{1}|▼\\ρ_{2}/ρ_{1}
+badge: left
+title-center: 3657
+id-right: 9076
+
+[ChmE1-04A1]
+template: hp65
+code: 418
+id: CHM E1-04A1
+title: ISENTROPIC FLOW I
+edge: FLOW I
+edge-center: yes
+n: k|▼\\M|▼\\T/T_{0}|▼\\P/P_{0}|▼\\ρ/ρ_{0}
+badge: left
+title-center: 3629
+id-right: 9189
+
+[ChmE1-04A2]
+template: hp65
+code: 419
+id: CHM E1-04A2
+title: ISENTROPIC FLOW II
+edge: FLOW II
+edge-center: yes
+n: k|▼\\A/A^{*}_{SUB}|▼\\A/A^{*}_{SUP}||
+badge: left
+title-center: 3617
+id-right: 9320
+
+[ChmE1-05A]
+template: hp65
+code: 420
+id: CHM E1-05A
+title: ONE DIMENSIONAL\\NORMAL SHOCKS
+edge: SHOCK
+edge-center: yes
+n: k|▼\\M_{x}|▼\\M_{y}||
+trace: label n 516 662 6
+trace: label n 672 816 6
+badge: left
+title-center: 3628
+id-right: 9066
+graphic: title black M 7201 1418 L 7181 1419 7170 1416 7149 1390 7141 1387 7113 1420 7101 1423 7081 1418 7079 1412 7081 1407 7112 1355 7114 1344 7082 1293 7084 1284 7096 1279 7113 1281 7136 1310 7141 1312 7170 1279 7187 1278 7195 1281 7194 1293 7175 1327 7169 1344 7176 1361 7205 1407 7206 1412 Z M 6540 1418 L 6532 1421 6503 1415 6481 1385 6475 1386 6446 1420 6429 1421 6421 1418 6417 1412 6418 1407 6449 1355 6451 1344 6421 1293 6424 1280 6441 1277 6452 1280 6470 1304 6481 1309 6503 1281 6509 1277 6526 1277 6532 1281 6534 1287 6529 1298 6508 1333 6506 1344 6512 1361 6542 1407 6543 1412 Z M 6898 1395 L 6891 1399 6879 1398 6868 1384 6865 1247 6872 1196 6884 1173 6913 1148 6953 1139 6999 1147 7010 1154 7027 1173 7040 1202 7042 1247 7034 1276 7029 1287 7014 1304 6982 1322 6959 1325 6913 1321 6907 1327 6905 1384 Z M 6395 1361 L 6384 1366 6361 1364 6351 1355 6347 1190 6338 1184 6304 1182 6287 1175 6284 1156 6293 1143 6441 1141 6452 1142 6462 1150 6464 1167 6458 1181 6412 1184 6401 1196 6398 1350 Z M 6953 1293 L 6976 1288 6992 1276 7000 1259 7003 1241 7000 1207 6993 1191 6982 1178 6965 1172 6948 1172 6925 1184 6912 1202 6907 1224 6911 1259 6919 1276 6936 1290 Z M 6711 1179 L 6697 1183 6689 1179 6686 1173 6680 1133 6674 1127 6600 1125 6592 1122 6588 1105 6589 1071 6594 1059 6600 1056 6663 1053 6674 1049 6683 1008 6691 1000 6697 998 6708 1002 6834 1070 6845 1078 6850 1088 6845 1096 6822 1112 Z M 6099 1179 L 6088 1181 6079 1173 6075 1139 6065 1125 5991 1121 5982 1110 5980 1093 5985 1058 5997 1053 6065 1051 6073 1042 6077 1008 6088 999 6093 998 6224 1070 6239 1082 6241 1088 6230 1102 Z M 7033 1110 L 6902 1113 6891 1111 6883 1105 6885 1099 6896 1093 7113 1089 7128 1093 7131 1099 7124 1107 Z M 6545 1110 L 6310 1114 6287 1114 6278 1105 6281 1098 6298 1094 6515 1091 6551 1093 6556 1099 6555 1105 Z M 7036 1071 L 7027 1074 7005 1074 6995 1065 6994 1048 7020 1031 7024 1019 6986 911 6981 888 6987 880 6993 878 7010 880 7016 883 7024 894 7044 947 7052 940 7070 888 7079 881 7101 881 7108 888 7109 900 7069 1025 7052 1059 Z M 6477 1071 L 6452 1074 6441 1071 6434 1065 6434 1054 6441 1042 6458 1036 6466 1025 6454 979 6433 923 6427 900 6428 888 6435 883 6446 881 6463 888 6472 905 6484 945 6492 951 6517 888 6526 882 6549 884 6554 894 6551 911 6531 962 6511 1025 6498 1054 Z M 6393 997 L 6372 997 6361 994 6355 985 6352 974 6353 826 6350 818 6344 816 6304 815 6293 809 6289 803 6288 786 6298 774 6435 773 6458 775 6468 786 6469 803 6464 813 6412 819 6405 831 6403 979 6400 991 Z M 6933 962 L 6925 965 6908 963 6899 951 6896 774 6905 735 6911 723 6925 709 7050 709 7064 729 7071 752 7072 786 7065 820 7045 849 7016 867 6993 875 6953 867 6942 868 6939 877 6937 951 Z M 7005 834 L 7016 827 7029 809 7034 780 7029 746 7023 735 7010 722 6993 716 6976 717 6954 729 6941 752 6938 774 6941 803 6950 820 6965 832 6987 837 Z
+graphic: title black M 7984 1424 L 7973 1427 7956 1425 7944 1416 7927 1394 7921 1392 7893 1424 7876 1426 7863 1424 7859 1412 7888 1367 7895 1350 7866 1298 7864 1286 7876 1281 7893 1282 7907 1293 7921 1313 7927 1313 7950 1285 7967 1281 7979 1287 7978 1298 7953 1338 7951 1350 7954 1361 7987 1412 Z M 8804 1418 L 8776 1419 8747 1385 8741 1386 8713 1420 8696 1422 8685 1417 8682 1407 8710 1361 8715 1344 8689 1298 8685 1287 8687 1281 8696 1278 8713 1278 8741 1309 8747 1308 8770 1279 8787 1275 8797 1281 8794 1298 8780 1321 8771 1344 8808 1407 Z M 8608 1418 L 8593 1422 8571 1422 8536 1411 8514 1388 8501 1355 8497 1315 8507 1270 8531 1238 8559 1223 8588 1222 8610 1228 8628 1238 8647 1259 8660 1293 8662 1338 8657 1367 8636 1401 Z M 8588 1384 L 8601 1378 8613 1361 8618 1315 8613 1287 8605 1272 8593 1262 8576 1258 8565 1262 8552 1276 8544 1298 8542 1321 8546 1355 8551 1367 8571 1384 Z M 8363 1367 L 8331 1367 8326 1364 8322 1355 8320 1156 8326 1147 8337 1142 8411 1142 8445 1148 8473 1167 8485 1185 8491 1213 8487 1241 8479 1259 8457 1279 8440 1285 8388 1289 8377 1294 8373 1304 8373 1355 Z M 7743 1367 L 7733 1370 7711 1369 7705 1365 7701 1355 7700 1156 7705 1147 7728 1143 7790 1142 7819 1147 7842 1160 7858 1179 7866 1202 7865 1236 7855 1259 7830 1282 7808 1289 7755 1293 7750 1304 7749 1355 Z M 8417 1247 L 8428 1241 8436 1230 8438 1213 8432 1196 8423 1188 8411 1184 8388 1184 8377 1187 8371 1202 8375 1241 8388 1249 Z M 7790 1248 L 7805 1241 7814 1230 7817 1213 7813 1202 7803 1190 7796 1187 7768 1184 7756 1186 7749 1196 7751 1243 7762 1249 Z M 8127 1179 L 8115 1183 8104 1177 8097 1162 8095 1139 8087 1130 8018 1128 7995 1108 7973 1114 7756 1116 7705 1114 7699 1113 7695 1105 7697 1099 7705 1094 7762 1092 7973 1090 7995 1097 8001 1092 8005 1065 8013 1058 8087 1055 8092 1052 8097 1042 8099 1008 8104 1001 8115 999 8144 1011 8252 1076 8266 1088 8266 1093 8246 1110 Z M 8721 1116 L 8326 1115 8314 1109 8311 1099 8320 1090 8337 1087 8610 1090 8719 1086 8804 1087 8822 1093 8824 1105 8815 1113 Z M 8719 1071 L 8696 1066 8690 1054 8696 1039 8715 1031 8722 1019 8709 968 8688 905 8684 888 8686 883 8702 876 8722 883 8747 946 8755 940 8771 894 8779 883 8793 879 8810 882 8813 888 8812 900 8771 1019 8760 1042 8747 1059 8736 1067 Z M 7899 1071 L 7870 1072 7860 1065 7858 1059 7859 1047 7884 1031 7889 1019 7846 888 7853 881 7870 879 7882 882 7888 888 7910 945 7916 946 7937 888 7950 879 7967 879 7973 883 7976 894 7935 1025 7921 1052 Z M 8605 1048 L 8571 1052 8554 1050 8536 1043 8511 1019 8500 997 8494 974 8493 945 8500 905 8511 883 8531 863 8542 857 8576 851 8605 857 8634 877 8651 905 8658 945 8652 997 8641 1019 8628 1034 Z M 8582 1015 L 8593 1009 8607 991 8612 968 8611 940 8607 917 8599 901 8588 891 8571 887 8551 900 8541 917 8537 940 8538 968 8541 985 8551 1002 8565 1013 Z M 7755 934 L 7745 937 7722 935 7713 923 7708 752 7711 723 7716 713 7728 711 7808 710 7830 714 7859 732 7876 757 7879 780 7876 803 7861 831 7842 849 7830 854 7773 858 7763 866 7762 923 Z M 8365 928 L 8354 933 8337 933 8326 931 8320 923 8317 718 8323 712 8331 709 8417 710 8440 713 8462 726 8480 746 8488 769 8485 802 8474 826 8451 846 8440 850 8383 856 8374 860 8370 871 8369 917 Z M 7796 815 L 7819 806 7826 797 7825 769 7819 760 7808 754 7768 753 7761 763 7764 809 7773 815 Z M 8417 810 L 8428 801 8436 786 8436 774 8430 763 8423 756 8405 750 8377 751 8369 763 8371 806 8383 813 Z
+
+[ChmE1-06A1]
+template: hp65
+code: 421
+id: CHM E1-06A1
+title: REYNOLDS NUMBER
+edge: Re
+edge-center: yes
+n: ▼\\x|▼\\v|▼\\ρ|▼\\μ|▼\\Re
+badge: left
+title-center: 3251
+id-right: 9167
+
+[ChmE1-06A2]
+template: hp65
+code: 422
+id: CHM E1-06A2
+title: NUSSELT AND BIOT NUMBERS
+edge: Nu, Bi
+edge-center: yes
+n: ▼\\h (k_{c})|▼\\x|▼\\k(D_{ab})|▼\\Nu (Bi)|
+badge: left
+title-center: 3580
+id-right: 9286
+
+[ChmE1-06A3]
+template: hp65
+code: 423
+id: CHM E1-06A3
+title: STANTON AND LEWIS NUMBERS
+edge: St, Le
+edge-center: yes
+n: ▼\\h(k)|▼\\ρ|▼\\v(D_{ab})|▼\\c_{p}|▼\\St (Le)
+badge: left
+title-center: 3713
+id-right: 9292
+
+[ChmE1-06A4]
+template: hp65
+code: 424
+id: CHM E1-06A4
+title: PRANDTL NUMBER
+edge: Pr
+edge-center: yes
+n: ▼\\μ|▼\\c_{p}|▼\\k|▼\\Pr|
+badge: left
+title-center: 3211
+id-right: 9326
+
+[ChmE1-06A5]
+template: hp65
+code: 425
+id: CHM E1-06A5
+title: SCHMIDT NUMBER
+edge: Sc
+edge-center: yes
+n: ▼\\μ|▼\\ρ|▼\\D_{ab}|▼\\Sc|
+label-shift: 350
+badge: left
+title-center: 3211
+id-right: 9309
+
+[ChmE1-07A1]
+template: hp65
+code: 426
+id: CHM E1-07A1
+title: FANNING FRICTION FACTOR
+edge: FAN
+edge-center: yes
+n: Re|D_{eq}/ε|→f||
+badge: left
+title-center: 3680
+id-right: 9259
+
+[ChmE1-07A2]
+template: hp65
+code: 427
+id: CHM E1-07A2
+title: CONDUIT FLOW
+edge: COND
+edge-center: yes
+n: K_{T}|▼\\Δ P/ρ|▼\\L/D_{eq}|▼\\f|▼\\v
+badge: left
+title-center: 3751
+id-right: 9339
+
+[ChmE1-08A1]
+template: hp65
+code: 428
+id: CHM E1-08A1
+title: CONSERVATION OF ENERGY-ENGLISH
+edge: ENG-E
+edge-center: yes
+n: ρ(START)\\(lb/ft^{3})|▼\\v\\(ft/sec)|▼\\z\\(ft)|▼\\P\\(psi)|▼\\E\\(Btu)
+badge: left
+id-right: 9229
+
+[ChmE1-08A2]
+template: hp65
+code: 429
+id: CHM E1-08A2
+title: CONSERVATION OF ENERGY-SI
+edge: ENG-SI
+edge-center: yes
+n: ρ(START)\\(kg/m^{3})|▼\\v\\(m/s)|▼\\z\\(m)|▼\\P\\(N/m^{2})|▼\\E\\(J/kg)
+badge: left
+title-center: 3393
+id-right: 9264
+
+[ChmE1-09A]
+template: hp65
+code: 430
+id: CHM E1-09A
+title: von KÁRMÁN ANALOGY
+edge: von
+edge-center: yes
+n: Pr (Sc)|▼\\St (k_{c}/v)|▼\\f||
+badge: left
+title-center: 3643
+id-right: 9091
+
+[ChmE1-10A1]
+template: hp65
+code: 431
+id: CHM E1-10A1
+title: HEAT EXCHANGER EFFECTIVENESS
+edge: HE-\var{E}
+edge-center: yes
+n: T_{cin}↑\\ṁ_{c} ↑c_{pc}|T_{hin}↑\\ṁ_{h}↑c_{ph}|T_{co}→\var{E}|T_{ho}→\var{E}|q→\var{E}
+badge: left
+id-right: 9087
+
+[ChmE1-10A2]
+template: hp65
+code: 432
+id: CHM E1-10A2
+title: HEAT EXCHANGER HEAT TRANSFER
+edge: HE-q
+edge-center: yes
+n: T_{cin}↑T_{hin}|ṁ_{c}↑c_{pc}↑\\ṁ_{h}↑c_{ph}|\var{E}|→q|→T_{co}→T_{ho}
+badge: left
+id-right: 9184
+
+[ChmE1-10A3]
+template: hp65
+code: 433
+id: CHM E1-10A3
+title: COUNTER-FLOW HEAT EXCHANGER
+edge: HE CNT
+edge-center: yes
+n: ṁ_{c}↑c_{pc}↑\\ṁ_{h}↑c_{ph}|AU→\var{E}|\var{E}→AU||
+badge: left
+id-right: 9190
+
+[ChmE1-10A4]
+template: hp65
+code: 434
+id: CHM E1-10A4
+title: PARALLEL-FLOW HEAT EXCHANGER
+edge: HE PAR
+edge-center: yes
+n: ṁ_{c}↑c_{pc}↑\\ṁ_{h}↑c_{ph}|AU→\var{E}|\var{E}→AU||
+badge: left
+id-right: 9180
+
+[ChmE1-10A5]
+template: hp65
+code: 435
+id: CHM E1-10A5
+title: PARALLEL-COUNTER-FLOW,\\(SHELL MIXED, EVEN NUMBER)
+edge: HE P-C
+edge-center: yes
+n: ṁ_{c}↑c_{pc}↑\\ṁ_{h}↑c_{ph}|AU→\var{E}|\var{E}→AU||
+badge: left
+title-center: 3400
+id-right: 9178
+
+[ChmE1-10A6]
+template: hp65
+code: 436
+id: CHM E1-10A6
+title: CROSS-FLOW WITH FLUIDS UNMIXED
+edge: HE CRS
+edge-center: yes
+n: C_{c}↑C_{h}|AU→\var{E}|\var{E}→AU||
+badge: left
+id-right: 9202
+
+[ChmE1-11A]
+template: hp65
+code: 437
+id: CHM E1-11A
+title: COMPOSITE CYLINDERS AND WALLS
+edge: CYL&WL
+edge-center: yes
+n: RTN=START\\D↑h|D↑k|→U|h|x↑k
+badge: left
+id-right: 8870
+
+[ChmE1-12A]
+template: hp65
+code: 438
+id: CHM E1-12A
+title: STRAIGHT FIN EFFICIENCY
+edge: FIN
+edge-center: yes
+n: h↑k|t↑L|→η_{f}|N_{ave}|ΔT→q
+badge: left
+title-center: 3650
+id-right: 9001
+
+[ChmE1-13A1]
+template: hp65
+code: 439
+id: CHM E1-13A1
+title: GRASHOF NUMBER
+edge: Gr
+edge-center: yes
+n: ▼\\Gr|▼\\x|▼\\ΔT|▼\\(gβρ^{2}/μ^{2})|k
+badge: left
+title-center: 3243
+id-right: 9117
+
+[ChmE1-13A2]
+template: hp65
+code: 440
+id: CHM E1-13A2
+title: VERTICAL WALLS, CYLINDERS,\\HORIZONTAL CYLINDERS
+edge: PLATE V
+edge-center: yes
+n: Gr|Pr|→Nu_{L}|→Nu_{D}|→h
+badge: left
+title-center: 3596
+id-right: 9197
+
+[ChmE1-13A3]
+template: hp65
+code: 441
+id: CHM E1-13A3
+title: HORIZONTAL PLATES
+edge: PLATE H
+edge-center: yes
+n: Gr|Pr|→Nu_{L(up)}|→Nu_{L(dn)}|→h
+badge: left
+title-center: 3548
+id-right: 9191
+
+[ChmE1-14A1]
+template: hp65
+code: 442
+id: CHM E1-14A1
+title: THERMAL RADIATION CONSTANTS
+edge: Rad Cn
+edge-center: yes
+n: Eng|SI|exp σ||
+badge: left
+title-center: 3567
+id-right: 9081
+
+[ChmE1-14A2]
+template: hp65
+id: CHM E1-14A2
+title: BLACK BODY RADIATION
+edge: B B Rad
+n: T→λ_{max}|λ_{max}→T|→E_{b(0-∞)}|→E_{bλ}|
+badge: left
+title-center: 3575
+id-right: 9187
+
+[ChmE1-14A3]
+template: hp65
+code: 444
+id: CHM E1-14A3
+title: BLACK BODY RADIATION\\FOR SPECTRUM INTERVALS
+edge: Spec
+edge-center: yes
+n: λ_{1}|T|▸E_{b(0-λ)}|λ_{2}▸E_{b(λ_{1}-λ_{2})}|▸E_{b(0-∞)}
+badge: left
+title-center: 3554
+id-right: 9178
+
+[ChmE1-15A]
+template: hp65
+code: 445
+id: CHM E1-15A
+title: SEMI-INFINITE SOLID
+edge: WALL
+edge-center: yes
+n: k↑ρ↑C_{p}\\(D↑1↑1)|T_{s}↑T_{o}\\(c_{s}↑c_{o})|t|x→T(C)|a→erf(a)
+badge: left
+title-center: 3073
+id-right: 8978
+
+[ChmE1-16A1]
+template: hp65
+code: 446
+id: CHM E1-16A1
+title: HYDROCARBON COMBUSTION I
+edge: HYD I
+edge-center: yes
+n: C|H|O|S\\N|%EX
+badge: left
+title-center: 3625
+id-right: 9129
+
+[ChmE1-16A2]
+template: hp65
+code: 447
+id: CHM E1-16A2
+title: HYDROCARBON COMBUSTION II
+edge: HYD II
+edge-center: yes
+n: AF(ms)\\AF(ml)|PRO(ml)\\%SO_{2}|%CO_{2}\\%H_{2}O|%O_{2}\\%N_{2}|
+badge: left
+id-right: 9220
+
+[ChmE1-17A1]
+template: hp65
+code: 448
+id: CHM E1-17A1
+title: LINEAR REGRESSION: y=a + bx
+edge: y=a+bx
+edge-center: yes
+n: START|x_{i}|y_{i}|→a→b→r^{2}|x→y
+badge: left
+title-center: 3646
+id-right: 9156
+
+[ChmE1-17A2]
+template: hp65
+code: 449
+id: CHM E1-17A2
+title: EXPONENTIAL CURVE FIT; y=ae^{bx}
+edge: y=ae^{bx}
+edge-center: yes
+n: START|x_{i}|y_{i}|→a→b→r^{2}|x→y
+badge: left
+title-center: 3506
+id-right: 9316
+
+[ChmE1-17A3]
+template: hp65
+code: 450
+id: CHM E1-17A3
+title: POWER CURVE FIT; y=ax^{b}
+edge: y=ax^{b}
+edge-center: yes
+n: START|x_{i}|y_{i}|→a→b→r^{2}|x→y
+badge: left
+title-center: 3717
+id-right: 9333
+
+[ChmE1-18A1]
+template: hp65
+code: 451
+id: CHM E1-18A1
+title: ENERGY CONVERSION
+edge: ENERGY
+edge-center: yes
+n: ▼\\Joules|▼\\cal|▼\\watt-hr|▼\\Btu|▼\\ft-lb
+badge: left
+title-center: 3308
+id-right: 9056
+
+[ChmE1-18A2]
+template: hp65
+code: 452
+id: CHM E1-18A2
+title: PRESSURE CONVERSION
+edge: PRES
+edge-center: yes
+n: ▼\\N/m^{2}|▼\\dyne/cm^{2}|▼\\atm|▼\\psi|▼\\psf
+badge: left
+title-center: 3388
+id-right: 9169

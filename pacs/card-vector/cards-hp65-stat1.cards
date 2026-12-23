@@ -1,0 +1,445 @@
+# HP-65 cards drawn as vector art (README.md): white printing on a black card. Title,
+# printed ID, the short name down the right edge (edge:) and the A-E labels as printed on the
+# card, transcribed from the manual scans. A label's second line follows \\; \box{x} is a boxed
+# label. Markup: _{sub} ^{sup} \bar{x} \vec{V} \hat{V}. badge:, title-center: and id-right: are
+# measured on the scan by tools/card_vector.py.
+
+[Stat1-01A]
+template: hp65
+id: STAT 1-01A
+code: 120
+title: MEAN, STANDARD DEVIATION,\\STANDARD ERROR
+edge: 
+n: Σ+|\bar{\var{x}}|s_{\var{x}}|s_{\bar{\var{x}}}|Σ−
+badge: right
+title-center: 3593
+id-right: 9134
+
+[Stat1-02A]
+template: hp65
+id: STAT 1-02A
+code: 121
+title: MEAN, STANDARD DEVIATION,\\STANDARD ERROR (GROUPED DATA)
+edge: 
+n: Σ+|\bar{\var{x}}|s_{\var{x}}|s_{\bar{\var{x}}}|Σ−
+badge: right
+title-center: 3572
+id-right: 9096
+
+[Stat1-03A]
+template: hp65
+id: STAT 1-03A
+code: 122
+title: PERMUTATION AND COMBINATION
+edge: 
+n: _{m}P_{n}|_{m}C_{n}|||
+badge: right
+title-center: 3597
+id-right: 9108
+
+[Stat1-04A]
+template: hp65
+id: STAT 1-04A
+code: 123
+title: ARITHMETIC, GEOMETRIC,\\HARMONIC AND GENERALIZED MEANS
+edge: 
+n: a_{k}|A|G|H|M(t)
+badge: right
+title-center: 3584
+id-right: 9118
+
+[Stat1-05A]
+template: hp65
+id: STAT 1-05A
+code: 124
+title: SUMS FOR TWO VARIABLES
+edge: 
+n: Σ+|Σ−|Sums||
+badge: right
+title-center: 3564
+id-right: 9115
+
+[Stat1-06A]
+template: hp65
+id: STAT 1-06A
+code: 125
+title: BASIC STATISTICS (TWO VARIABLES)
+edge: 
+n: \bar{\var{x}},\bar{\var{y}}|s_{\var{x}},s_{\var{y}}|s_{\var{x}\var{y}}|r_{\var{x}\var{y}}|
+badge: right
+title-center: 3575
+id-right: 9130
+
+[Stat1-07A1]
+template: hp65
+id: STAT 1-07A1
+code: 126
+title: MOMENTS, SKEWNESS AND KURTOSIS
+edge: 
+n: Σ+|Σ−|Σ+(f_{i})|Σ−(f_{i})|
+badge: right
+title-center: 3555
+id-right: 9196
+
+[Stat1-07A2]
+template: hp65
+id: STAT 1-07A2
+code: 127
+title: MOMENTS, SKEWNESS AND KURTOSIS
+edge: 
+n: \bar{\var{x}}|m_{2}|m_{3}|m_{4}|γ_{1},γ_{2}
+badge: right
+title-center: 3582
+id-right: 9356
+
+[Stat1-08A]
+template: hp65
+id: STAT 1-08A
+code: 128
+title: RANDOM NUMBER GENERATOR
+edge: 
+n: INIT|u_{i}|m,σ|u_{a},u_{b}|n_{i}
+badge: right
+title-center: 3545
+id-right: 9098
+
+[Stat1-09A]
+template: hp65
+id: STAT 1-09A
+code: 129
+title: ANALYSIS OF VARIANCE (ONE WAY)
+edge: 
+n: Σ+|Sum_{i}|F|Σ−|
+badge: right
+title-center: 3605
+id-right: 9100
+
+[Stat1-10A1]
+template: hp65
+id: STAT 1-10A1
+code: 130
+title: NORMAL DISTRIBUTION
+edge: 
+n: ||||
+badge: right
+title-center: 3585
+id-right: 9108
+
+[Stat1-10A2]
+template: hp65
+id: STAT 1-10A2
+code: 131
+title: NORMAL DISTRIBUTION
+edge: 
+n: f(\var{x})|Q(\var{x})|||
+badge: right
+title-center: 3566
+id-right: 9247
+
+[Stat1-11A]
+template: hp65
+id: STAT 1-11A
+code: 132
+title: INVERSE NORMAL INTEGRAL
+edge: 
+n: INIT|\var{x}|||
+badge: right
+title-center: 3584
+id-right: 8845
+
+[Stat1-12A]
+template: hp65
+id: STAT 1-12A
+code: 133
+title: CHI-SQUARE DISTRIBUTION
+edge: 
+n: Γ(ν/2)|f(\var{x})|P(\var{x})||
+badge: right
+title-center: 3564
+id-right: 8879
+
+[Stat1-13A]
+template: hp65
+id: STAT 1-13A
+code: 134
+title: t DISTRIBUTION
+edge: 
+n: I(\var{x},ν)||||
+badge: right
+title-center: 3586
+id-right: 8874
+
+[Stat1-14A]
+template: hp65
+id: STAT 1-14A
+code: 135
+title: F DISTRIBUTION
+edge: 
+n: ν_{1}|ν_{2}|\var{x}|ν_{1}even|ν_{2}even
+badge: right
+title-center: 3565
+id-right: 8878
+
+[Stat1-15A]
+template: hp65
+id: STAT 1-15A
+code: 136
+title: BIVARIATE NORMAL DISTRIBUTION
+edge: 
+n: μ_{1},σ_{1}|μ_{2},σ_{2}|ρ|f(\var{x},\var{y})|
+badge: right
+title-center: 3539
+id-right: 8890
+
+[Stat1-16A]
+template: hp65
+id: STAT 1-16A
+code: 137
+title: LOGARITHMIC NORMAL DISTRIBUTION
+edge: 
+n: median|mode|mean|var|f(\var{x})
+badge: right
+title-center: 3576
+id-right: 8935
+
+[Stat1-17A]
+template: hp65
+id: STAT 1-17A
+code: 138
+title: WEIBULL DISTRIBUTION
+edge: 
+n: a,b|f(\var{x})|Q(\var{x})|\var{x}|
+badge: right
+title-center: 3576
+id-right: 8804
+
+[Stat1-18A]
+template: hp65
+id: STAT 1-18A
+code: 139
+title: BINOMIAL DISTRIBUTION
+edge: 
+n: p,n|f(\var{x})|P(\var{x})||
+badge: right
+title-center: 3696
+id-right: 8912
+
+[Stat1-19A]
+template: hp65
+id: STAT 1-19A
+code: 140
+title: NEGATIVE BINOMIAL DISTRIBUTION
+edge: 
+n: p,r|m|σ²|f(\var{x})|P(\var{x})
+badge: right
+title-center: 3561
+id-right: 8857
+
+[Stat1-20A]
+template: hp65
+id: STAT 1-20A
+code: 141
+title: HYPERGEOMETRIC DISTRIBUTION
+edge: 
+n: a,b|n|f(\var{x})|P(\var{x})|m,σ²
+badge: right
+title-center: 3586
+id-right: 9048
+
+[Stat1-21A]
+template: hp65
+id: STAT 1-21A
+code: 142
+title: POISSON DISTRIBUTION
+edge: 
+n: λ|f(\var{x})|P(\var{x})||
+badge: right
+title-center: 3535
+id-right: 8968
+
+[Stat1-22A]
+template: hp65
+id: STAT 1-22A
+code: 143
+title: LINEAR REGRESSION
+edge: 
+n: a_{0},a_{1}|r²|\hat{\var{y}}|s_{\var{y}·\var{x}}|s_{0},s_{1}
+badge: right
+title-center: 3566
+id-right: 9071
+
+[Stat1-23A]
+template: hp65
+id: STAT 1-23A
+code: 144
+title: EXPONENTIAL CURVE FIT
+edge: 
+n: Σ+|a,b|r²|\hat{\var{y}}|
+badge: right
+title-center: 3619
+id-right: 9058
+
+[Stat1-24A]
+template: hp65
+id: STAT 1-24A
+code: 145
+title: POWER CURVE FIT
+edge: 
+n: Σ+|a,b|r²|\hat{\var{y}}|
+badge: right
+title-center: 3596
+id-right: 9072
+
+[Stat1-25A]
+template: hp65
+id: STAT 1-25A
+code: 146
+title: LOGARITHMIC CURVE FIT
+edge: 
+n: Σ+|a,b|r²|\hat{\var{y}}|
+badge: right
+title-center: 3608
+id-right: 9060
+
+[Stat1-26A]
+template: hp65
+id: STAT 1-26A
+code: 147
+title: LEAST SQUARES\\REGRESSION OF y=cx^{a}+dx^{b}
+edge: 
+n: a,b|Σ+|c,d|\hat{\var{y}}|
+badge: right
+title-center: 3568
+id-right: 9066
+
+[Stat1-27A1]
+template: hp65
+id: STAT 1-27A1
+code: 148
+title: MULTIPLE LINEAR REGRESSION
+edge: 
+n: Σ+|Σ−|||
+badge: right
+title-center: 3602
+id-right: 9134
+
+[Stat1-27A2]
+template: hp65
+id: STAT 1-27A2
+code: 149
+title: MULTIPLE LINEAR REGRESSION
+edge: 
+n: a_{0}|a_{1}|a_{2}|\hat{\var{z}}|
+badge: right
+title-center: 3602
+id-right: 9265
+
+[Stat1-28A]
+template: hp65
+id: STAT 1-28A
+code: 150
+title: PARABOLIC CURVE FIT
+edge: 
+n: Σ+|Σ−|\hat{\var{y}}||
+badge: right
+title-center: 3592
+id-right: 9022
+
+[Stat1-29A]
+template: hp65
+id: STAT 1-29A
+code: 151
+title: PAIRED t STATISTIC
+edge: 
+n: INIT|Σ+|\bar{D},s_{D}|t,df|Σ−
+badge: right
+title-center: 3592
+id-right: 9027
+
+[Stat1-30A]
+template: hp65
+id: STAT 1-30A
+code: 152
+title: t STATISTIC FOR TWO MEANS
+edge: 
+n: INIT|Σ+|D|t,df|Σ−
+badge: right
+title-center: 3589
+id-right: 9139
+
+[Stat1-31A]
+template: hp65
+id: STAT 1-31A
+code: 153
+title: CHI-SQUARE EVALUATION
+edge: 
+n: O_{i},E_{i}|Σ−|O_{i}|Σ−(O_{i})|χ²
+badge: right
+title-center: 3573
+id-right: 9032
+
+[Stat1-32A]
+template: hp65
+id: STAT 1-32A
+code: 154
+title: 2xK CONTINGENCY TABLE
+edge: 
+n: INIT|a_{i},b_{i}|χ²|df|C
+badge: right
+title-center: 3559
+id-right: 9081
+
+[Stat1-33A]
+template: hp65
+id: STAT 1-33A
+code: 155
+title: BARTLETT'S CHI-SQUARE STATISTIC
+edge: 
+n: INIT|Σ+|χ²|Σ−|
+badge: right
+title-center: 3582
+id-right: 9083
+
+[Stat1-34A]
+template: hp65
+id: STAT 1-34A
+code: 156
+title: SPEARMAN'S RANK\\CORRELATION COEFFICIENT
+edge: 
+n: INIT|Σ+|r_{s}|\var{z}|Σ−
+badge: right
+title-center: 3530
+id-right: 9081
+
+[Stat1-35A]
+template: hp65
+id: STAT 1-35A
+code: 157
+title: MANN-WHITNEY STATISTIC
+edge: 
+n: n_{2}|Σ+|U|\var{z}|Σ−
+badge: right
+title-center: 3597
+id-right: 9122
+
+[Stat1-36A]
+template: hp65
+id: STAT 1-36A
+code: 158
+title: KENDALL'S COEFFICIENT\\OF CONCORDANCE
+edge: 
+n: Σ+|ΣΣ+|W|χ²,df|Σ−
+badge: right
+title-center: 3576
+id-right: 9117
+
+[Stat1-37A]
+template: hp65
+id: STAT 1-37A
+code: 159
+title: BISERIAL CORRELATION COEFFICIENT
+edge: 
+n: INIT|\var{x}_{i}=1|\var{x}_{i}=0|r_{b}|
+badge: right
+title-center: 3615
+id-right: 9031

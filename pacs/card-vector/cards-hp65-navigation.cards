@@ -1,0 +1,505 @@
+# HP-65 cards drawn as vector art (README.md): white printing on a black card. Title,
+# printed ID, the short name down the right edge (edge:) and the A-E labels as printed on the
+# card, transcribed from the manual scans. A label's second line follows \\; \box{x} is a boxed
+# label. Markup: _{sub} ^{sup} \bar{x} \vec{V} \hat{V}. badge:, title-center: and id-right: are
+# measured on the scan by tools/card_vector.py. Blocks with code: were checked against
+# photographs of physical cards.
+
+[NAV1-01A]
+template: hp65
+code: 369
+id: NAV 1-01A
+title: LENGTH CONVERSIONS
+edge: LENGTH
+edge-center: yes
+n: m|ft.|fth.|nautical\\mi.|statute\\mi.
+badge: left
+title-center: 3552
+id-right: 8632
+
+[NAV1-02A]
+template: hp65
+code: 370
+id: NAV 1-02A
+title: SPEED,TIME, AND DISTANCE
+edge: STD
+edge-center: yes
+n: SPEED|TIME\\H.MS|TIME\\H.h|DISTANCE|
+badge: left
+title-center: 3663
+id-right: 8814
+
+[NAV1-03A]
+template: hp65
+code: 371
+id: NAV 1-03A
+title: TIME - ARC CONVERSION
+edge: TIME - ARC
+edge-center: yes
+n: ARC\\DDMM.M|HOURS|MINS|SECS|TIME\\H.MS
+badge: left
+title-center: 3580
+id-right: 8740
+
+[NAV1-04A]
+template: hp65
+code: 372
+id: NAV 1-04A
+title: PROPELLER SLIP
+edge: SLIP
+edge-center: yes
+n: RPM|PITCH\\F.I|SLIP|SPEED|
+badge: left
+title-center: 3566
+id-right: 8740
+
+[NAV1-05A]
+template: hp65
+code: 373
+id: NAV 1-05A
+title: FUEL CONSUMPTION
+edge: FUEL
+edge-center: yes
+n: FUEL|SPEED|DISTANCE||
+badge: left
+title-center: 3603
+id-right: 8769
+
+[NAV1-06A]
+template: hp65
+code: 374
+id: NAV 1-06A
+title: DISTANCE TO OR BEYOND HORIZON
+edge: D_{hor} +
+edge-center: yes
+n: IC|HE|H|hs→D|D_{hor} \small{R/S} D_{vis}
+badge: left
+title-center: 3623
+id-right: 8734
+
+[NAV1-07A]
+template: hp65
+code: 375
+id: NAV 1-07A
+title: DISTANCE BY HORIZON ANGLE\\DISTANCE SHORT OF HORIZON
+edge: D_{hor} −
+edge-center: yes
+n: IC|HE|hs→D|H↑\\hs→D|D↑\\hs→H
+badge: left
+title-center: 3543
+id-right: 8734
+
+[NAV1-08A]
+template: hp65
+code: 376
+id: NAV 1-08A
+title: DEAD RECKONING
+edge: DR
+edge-center: yes
+n: L_{1}↑λ_{1}\\D.MS|\small{▵}t↑C↑S|L \small{R/S} λ||
+badge: left
+title-center: 2900
+id-right: 8784
+
+[NAV1-09A]
+template: hp65
+code: 377
+id: NAV 1-09A
+title: RHUMBLINE NAVIGATION
+edge: RHUMB
+edge-center: yes
+n: L_{1},L_{2}\\D.MS|λ_{1},λ_{2}|DISTANCE|COURSE|
+badge: left
+title-center: 3639
+id-right: 8702
+
+[NAV1-10A]
+template: hp65
+code: 378
+id: NAV 1-10A
+title: GREAT CIRCLE NAVIGATION
+edge: GC NAV
+edge-center: yes
+n: L_{1},L_{2}|λ_{1},λ_{2}|DISTANCE|COURSE|
+badge: left
+title-center: 3603
+id-right: 8723
+
+[NAV1-11A]
+template: hp65
+code: 379
+id: NAV 1-11A
+title: GREAT CIRCLE COMPUTATION
+edge: GC COMP
+edge-center: yes
+n: L_{1},L_{2}|λ_{1},λ_{2}|λ_{i}→L_{i}|λ_{v}|
+badge: left
+title-center: 3630
+id-right: 8645
+
+[NAV1-12B]
+template: hp65
+code: 456
+id: NAV 1-12B
+title: COMPOSITE SAILING
+edge: COMP SAIL
+edge-center: yes
+n: L_{1},L_{2}|λ_{1},λ_{2}|Lmax|λ_{v1}^{R/S}λ_{v2}|
+badge: left
+title-center: 3523
+id-right: 8637
+
+[NAV1-13A1]
+template: hp65
+code: 381
+id: NAV 1-13A1
+title: SEXTANT ALTITUDE CORRECTIONS
+edge: SAC 1
+edge-center: yes
+n: IC|HE|hs→Ho||
+badge: left
+title-center: 3630
+id-right: 8813
+
+[NAV1-13A2]
+template: hp65
+code: 382
+id: NAV 1-13A2
+title: SECONDARY SEXTANT ALTITUDE\\CORRECTIONS
+edge: SAC 2
+edge-center: yes
+n: T_{A}↑T_{S}|P|Ho||
+badge: left
+title-center: 3603
+id-right: 8928
+
+[NAV1-13A3]
+template: hp65
+code: 383
+id: NAV 1-13A3
+title: SEXTANT CORRECTIONS FOR\\SUN AND MOON
+edge: SAC 3
+edge-center: yes
+n: \frac{☉}{}\\SD→Ho|\bar{☉}\\SD→Ho|\frac{☾}{}\\SD↑\\HP→Ho|\bar{☾}\\SD↑\\HP→Ho|
+badge: left
+title-center: 3649
+id-right: 8974
+
+[NAV1-14A1]
+template: hp65
+code: 384
+id: NAV 1-14A1
+title: YEARS FROM 1900.0
+edge: YEARS
+edge-center: yes
+n: D|M|Y||YEARS
+badge: left
+title-center: 3603
+id-right: 8848
+
+[NAV1-14A2]
+template: hp65
+code: 385
+id: NAV 1-14A2
+title: GREENWICH HOUR ANGLE OF ARIES
+edge: GHA♈
+edge-center: yes
+n: TIME\\H.MS|GHA♈|||
+badge: left
+title-center: 3554
+id-right: 8861
+
+[NAV1-15A1]
+template: hp65
+code: 386
+id: NAV 1-15A1
+title: SUN ALMANAC DATA
+edge: ☉1
+edge-center: yes
+n: START||||
+badge: left
+title-center: 3612
+id-right: 8826
+
+[NAV1-15A2]
+template: hp65
+code: 387
+id: NAV 1-15A2
+title: SUN ALMANAC DATA
+edge: ☉2
+edge-center: yes
+n: Eq.T.||||
+badge: left
+title-center: 3567
+id-right: 8916
+
+[NAV1-16A]
+template: hp65
+code: 578
+id: NAV 1-16B
+title: SUNRISE, SUNSET, AND TWILIGHT
+edge: SST
+edge-center: yes
+n: L↑λ|d↑Eq.T.|RISE\\H→LMT\\R/S GMT|SET\\H→LMT\\R/S GMT|
+badge: left
+title-center: 3522
+id-right: 8639
+
+[NAV1-16B]
+template: hp65
+code: 578
+id: NAV 1-16B
+title: SUNRISE, SUNSET, AND TWILIGHT
+edge: SST
+edge-center: yes
+n: L↑λ|d↑Eq.T.|RISE\\H→LMT\\R/S GMT|SET\\H→LMT\\R/S GMT|
+badge: left
+title-center: 3522
+id-right: 8639
+
+[NAV1-17A1]
+template: hp65
+code: 389
+id: NAV 1-17A1
+title: STAR ALMANAC DATA
+edge: ☆1
+edge-center: yes
+n: ACHERNAR\\α Eri||ACRUX\\α Cru||ALDEBARAN\\α Tau
+label-room: 2850
+badge: left
+title-center: 3583
+id-right: 8808
+
+[NAV1-17A2]
+template: hp65
+code: 390
+id: NAV 1-17A2
+title: STAR ALMANAC DATA
+edge: ☆2
+edge-center: yes
+n: ALPHERATZ\\α And||ALTAIR\\α Aql||ANTARES\\α Sco
+label-room: 2850
+badge: left
+title-center: 3586
+id-right: 8922
+
+[NAV1-17A3]
+template: hp65
+code: 391
+id: NAV 1-17A3
+title: STAR ALMANAC DATA
+edge: ☆3
+edge-center: yes
+n: ARCTURUS\\α Boo||BETELGEUSE\\α Ori||CANOPUS\\α Car
+label-room: 2850
+badge: left
+title-center: 3637
+id-right: 8940
+
+[NAV1-17A4]
+template: hp65
+code: 392
+id: NAV 1-17A4
+title: STAR ALMANAC DATA
+edge: ☆4
+edge-center: yes
+n: CAPELLA\\α Aur||DENEB\\α Cyg||DENEBOLA\\β Leo
+label-room: 2850
+badge: left
+title-center: 3612
+id-right: 8951
+
+[NAV1-17A5]
+template: hp65
+code: 393
+id: NAV 1-17A5
+title: STAR ALMANAC DATA
+edge: ☆5
+edge-center: yes
+n: DUBHE\\α UMa||FOMALHAUT\\α PsA||PEACOCK\\α Pav
+label-room: 2850
+badge: left
+title-center: 3602
+id-right: 8944
+
+[NAV1-17A6]
+template: hp65
+code: 394
+id: NAV 1-17A6
+title: STAR ALMANAC DATA
+edge: ☆6
+edge-center: yes
+n: POLLUX\\β Gem||PROCYON\\α CMi||REGULUS\\α Leo
+label-room: 2850
+badge: left
+title-center: 3624
+id-right: 8938
+
+[NAV1-17A7]
+template: hp65
+code: 395
+id: NAV 1-17A7
+title: STAR ALMANAC DATA
+edge: ☆7
+edge-center: yes
+n: RIGEL\\β Ori||RIGIL KENTAURUS\\α Cen||SCHEDAR\\α Cas
+label-room: 2850
+badge: left
+title-center: 3600
+id-right: 8968
+
+[NAV1-17A8]
+template: hp65
+code: 396
+id: NAV 1-17A8
+title: STAR ALMANAC DATA
+edge: ☆8
+edge-center: yes
+n: SIRIUS\\α CMa||SPICA\\α Vir||VEGA\\α Lyr
+label-room: 2850
+badge: left
+title-center: 3627
+id-right: 8984
+
+[NAV1-18A1]
+template: hp65
+code: 397
+id: NAV 1-18A1
+title: POSITION OF SUN AND STARS
+edge: SHA
+edge-center: yes
+n: SHA|GHA|DEC|HA→RA|
+badge: left
+title-center: 3639
+id-right: 8853
+
+[NAV1-18A2]
+template: hp65
+code: 398
+id: NAV 1-18A2
+title: RELATIVE POSITION OF SUN AND STARS
+edge: LHA
+edge-center: yes
+n: L|λ|LHA|DEC|
+badge: left
+title-center: 3582
+id-right: 8969
+
+[NAV1-19A]
+template: hp65
+code: 399
+id: NAV 1-19A
+title: SIGHT REDUCTION TABLE
+edge: SRT
+edge-center: yes
+n: t|L|d|Hc \small{R/S} Zn|
+badge: left
+title-center: 3616
+id-right: 8759
+
+[NAV1-20A]
+template: hp65
+code: 400
+id: NAV 1-20A
+title: MOST PROBABLE POSITION
+edge: MPP
+edge-center: yes
+n: aL↑aλ|Hc↑Zn|Ho→a|L \small{R/S} λ|
+badge: left
+title-center: 3569
+id-right: 8780
+
+[NAV1-21A]
+template: hp65
+code: 401
+id: NAV 1-21A
+title: FIX BY TWO OBSERVATIONS
+edge: 2 FIX
+edge-center: yes
+n: aL↑aλ|a_{1}↑Zn_{1}|a_{2}↑Zn_{2}|L \small{R/S} λ|
+badge: left
+title-center: 3629
+id-right: 8729
+
+[NAV1-22A]
+template: hp65
+code: 402
+id: NAV 1-22A
+title: FIX BY THREE OBSERVATIONS
+edge: 3 FIX
+edge-center: yes
+n: L_{1}↑λ_{1}|L_{2}↑λ_{2}|L_{3}↑λ_{3}|L \small{R/S} λ|
+badge: left
+title-center: 3653
+id-right: 8784
+
+[NAV1-23A]
+template: hp65
+code: 403
+id: NAV 1-23A
+title: DISTANCE OFF AN OBJECT\\BY TWO BEARINGS
+edge: DIST
+edge-center: yes
+n: RB_{1}↑RB_{2}|D_{run}|S↑t|D_{a}|D_{1} \small{R/S} D_{2}
+badge: left
+title-center: 3637
+id-right: 8751
+
+[NAV1-24A]
+template: hp65
+code: 404
+id: NAV 1-24A
+title: VECTOR ADDITION
+edge: VECTOR
+edge-center: yes
+n: B_{1}↑r_{1}|B_{2}↑r_{2}|\vec{r}_{1}+\vec{r}_{2}|\vec{r}_{1}−\vec{r}_{2}|\vec{r}_{2}−\vec{r}_{1}
+badge: left
+title-center: 3539
+id-right: 8744
+
+[NAV1-25A]
+template: hp65
+code: 405
+id: NAV  1-25A
+title: VELOCITY TO CHANGE RELATIVE POSITION
+edge: REL POS
+edge-center: yes
+n: g\\COURSE\\SPEED|M 1\\BEARING↑\\DISTANCE|M 2\\BEARING↑\\DISTANCE|\small{▵}t\\H.MS|COURSE\\R/S\\SPEED
+badge: left
+id-right: 8871
+
+[NAV1-26A1]
+template: hp65
+code: 406
+id: NAV 1-26A1
+title: CLOSEST POINT OF APPROACH
+edge: CPA
+edge-center: yes
+n: t\\H.MS|RADAR\\BEARING↑\\RANGE|CPA\\RANGE\stack{▸}{◂}\\BEARING|s_{r}\stack{▸}{◂}h_{r}|
+badge: left
+title-center: 3646
+id-right: 8902
+
+[NAV1-26A2]
+template: hp65
+code: 407
+id: NAV 1-26A2
+title: COLLISION AVOIDANCE-SET UP
+edge: CA-SU
+edge-center: yes
+n: g\\COURSE↑\\SPEED|t_{3}→r_{3}\stack{▸}{◂}h_{3}|d_{m}→m\stack{▸}{◂}h||
+badge: left
+title-center: 3534
+id-right: 8964
+
+[NAV1-26A3]
+template: hp65
+code: 408
+id: NAV 1-26A3
+title: COLLISION AVOIDANCE-COURSE CHANGES
+edge: CA-CC
+edge-center: yes
+n: PASS\\ASTERN|PASS\\AHEAD|INTERCEPT||
+badge: left
+title-center: 3589
+id-right: 8993

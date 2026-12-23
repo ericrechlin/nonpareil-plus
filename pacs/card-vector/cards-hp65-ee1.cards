@@ -1,0 +1,456 @@
+# HP-65 cards drawn as vector art (README.md): white printing on a black card. Title,
+# printed ID, the short name down the right edge (edge:) and the A-E labels as printed on the
+# card, transcribed from the manual scans. A label's second line follows \\; \box{x} is a boxed
+# label. Markup: _{sub} ^{sup} \bar{x} \vec{V} \hat{V}. badge:, title-center: and id-right: are
+# measured on the scan by tools/card_vector.py.
+
+[EE101A]
+template: hp65
+id: EE 1-01A
+code: 213
+title: REACTANCE CHART
+edge:
+n: f①|C②|L③|CALC \stack{X_{C}}{X_{L}}|↑
+badge: right
+title-center: 3486
+id-right: 8586
+
+[EE102A]
+template: hp65
+id: EE 1-02A
+code: 214
+title: SERIES  RESONANT  CIRCUIT
+edge:
+n: R_{s}①\\R_{p}②|C③\\L④|f_{r}\\f⑤|ANG [Z]\\MAG [Z]|↑
+badge: right
+title-center: 3296
+id-right: 8682
+
+[EE103B]
+template: hp65
+id: EE 1-03B
+title: PARALLEL RESONANT CIRCUIT
+edge:
+n: R①|C③\\L④|f_{r}\\f⑤|ANG [Z]\\MAG [Z]|↑
+badge: right
+title-center: 3570
+id-right: 8682
+
+[EE104A]
+template: hp65
+id: EE 1-04A
+code: 216
+title: IMPEDANCE OF LADDER NETWORK
+edge:
+n: R_{s}\\R_{p}|C_{s}\\L_{p}|L_{s}\\C_{p}|f\\\var{x}≷\var{y}|↑
+badge: right
+title-center: 3495
+id-right: 8620
+
+[EE105A]
+template: hp65
+id: EE 1-05A
+code: 217
+title: T ATTENUATOR
+edge:
+n: Z_{1}①\\Z_{2}②|LOSS (db)|R_{1}③\\R_{2}④|R_{3}⑤|↑
+badge: right
+title-center: 3071
+id-right: 8642
+
+[EE106A]
+template: hp65
+id: EE 1-06A
+code: 218
+title: PI ATTENUATOR
+edge:
+n: Z_{1}①\\Z_{2}②|LOSS (db)|R_{1}③\\R_{2}④|R_{3}⑤|↑
+badge: right
+title-center: 3156
+id-right: 8483
+
+[EE107A1]
+template: hp65
+id: EE 1-07A1
+code: 219
+title: WYE · DELTA OR DELTA · WYE\\TRANSFORMATION
+edge:
+n: \\R_{a.b.c}|\mid{▵→Y}\\X_{a.b.c}||\\R_{1.2.3}|\mid{Y→▵}\\X_{1.2.3}
+badge: right
+title-center: 3545
+id-right: 8815
+
+[EE107A2]
+template: hp65
+id: EE 1-07A2
+code: 220
+title: WYE · DELTA OR DELTA · WYE\\TRANSFORMATION
+edge:
+n: R|X||▵→Y|Y→▵
+badge: right
+title-center: 3562
+id-right: 8964
+
+[EE108B]
+template: hp65
+id: EE 1-08B
+code: 295
+title: MINIMUM - LOSS PAD MATCHING
+edge:
+n: Z_{1}①|Z_{2}②|R_{1}|R_{2}|LOSS
+badge: right
+title-center: 3469
+id-right: 8597
+
+[EE109A]
+template: hp65
+id: EE 1-09A
+code: 222
+title: PI NETWORK\\IMPEDANCE MATCHING
+edge:
+n: R_{1}①\\R_{2}②|f③\\Q④|C_{1}\\C_{2}|L|↑
+badge: right
+title-center: 3116
+id-right: 8717
+
+[EE110A1]
+template: hp65
+id: EE 1-10A1
+code: 223
+title: BAND PASS FILTER
+edge:
+n: f_{1}.f_{L}①\\f_{2}.f_{u}②|R,▵f③\\CALC|C_{a}\\C_{b}|L_{a}\\L_{b}|↑
+badge: right
+title-center: 4075
+id-right: 8776
+
+[EE110A2]
+template: hp65
+id: EE 1-10A2
+code: 224
+title: BAND PASS FILTER DESIGN
+edge:
+n: f|A,dB|||
+badge: right
+title-center: 3568
+id-right: 8844
+
+[EE111A]
+template: hp65
+id: EE 1-11A
+code: 225
+title: ACTIVE FILTER - LOW PASS
+edge:
+n: f_{o}①\\G②|α③\\C④|R_{1}\\R_{3}|C_{2}\\R_{4}|↑
+badge: right
+title-center: 3324
+id-right: 8592
+
+[EE112A]
+template: hp65
+id: EE 1-12A
+code: 226
+title: ACTIVE FILTER - HIGH PASS
+edge:
+n: f_{o}①\\G②|α③\\C④|R_{2}\\R_{5}|C_{4}|↑
+badge: right
+title-center: 3199
+id-right: 8533
+
+[EE113A]
+template: hp65
+id: EE 1-13A
+code: 227
+title: BUTTERWORTH FILTER
+edge:
+n: n①|R②|f_{c}③|i,C_{i}|i,L_{i}
+badge: right
+title-center: 3550
+id-right: 8624
+
+[EE114A1]
+template: hp65
+id: EE 1-14A1
+code: 228
+title: CHEBYSHEV FILTER
+edge:
+n: n①|R②|f_{c}③|ε,dB|CALC
+badge: right
+title-center: 3509
+id-right: 8777
+
+[EE114A2]
+template: hp65
+id: EE 1-14A2
+code: 229
+title: CHEBYSHEV FILTER
+edge:
+n: i|C_{i}(i.odd)\\L_{i}(i.even)|||
+badge: right
+title-center: 3466
+id-right: 8833
+
+[EE115A]
+template: hp65
+id: EE 1-15A
+code: 230
+title: CAPACITANCE OF PARALLEL PLATES
+edge:
+n: ε_{r}①|d②|L③|W④|C
+badge: right
+title-center: 3565
+id-right: 8616
+
+[EE116A]
+template: hp65
+id: EE 1-16A
+code: 231
+title: SELF INDUCTANCE\\OF STRAIGHT ROUND WIRE
+edge:
+n: d①|l②|μ_{r}③|L_{o}|L
+badge: right
+title-center: 3532
+id-right: 8620
+
+[EE117A]
+template: hp65
+id: EE 1-17A
+code: 232
+title: INDUCTANCE OF SINGLE - LAYER\\CLOSE - WOUND COIL
+edge:
+n: R①|D②|N③|L④|CALC
+badge: right
+title-center: 3539
+id-right: 8588
+
+[EE118A]
+template: hp65
+id: EE 1-18A
+code: 233
+title: SKIN EFFECT AND COIL Q
+edge:
+n: d①\\D②|l③\\f④|δ\\Q|R_{s}\\R|↑
+badge: right
+title-center: 3227
+id-right: 8603
+
+[EE119A]
+template: hp65
+id: EE 1-19A
+code: 234
+title: TRANSFORMER DESIGN
+edge:
+n: N_{p}①|f②|A_{c}③|B_{m}④|E_{p}⑤
+badge: right
+title-center: 3539
+id-right: 8628
+
+[EE121A]
+template: hp65
+id: EE 1-21A
+code: 237
+title: IMPEDANCE OF TRANSMISSION LINE
+edge:
+n: ε_{r}①\\D②|d③||Z••|↑
+trace: n C
+badge: right
+title-center: 3509
+id-right: 8620
+graphic: n C black M 4974 1391 L 4932 1393 4897 1387 4867 1374 4838 1357 4818 1339 4800 1314 4783 1276 4778 1254 4776 1220 4780 1180 4789 1155 4803 1129 4820 1106 4857 1076 4914 1054 4943 1051 4984 1055 5051 1087 5068 1102 5099 1146 5115 1203 5113 1254 5103 1287 5083 1323 5068 1341 5029 1371 4994 1386 Z M 4977 1357 L 5016 1340 5046 1316 5065 1288 5076 1260 5082 1231 5077 1186 5068 1162 5046 1129 5011 1104 4983 1092 4966 1088 4937 1087 4914 1090 4869 1112 4845 1135 4825 1163 4816 1186 4811 1214 4816 1266 4835 1304 4870 1340 4909 1356 4926 1360 Z M 4664 1328 L 4527 1333 4504 1330 4492 1323 4488 1311 4491 1288 4578 1178 4587 1157 4584 1150 4572 1145 4532 1144 4504 1140 4497 1135 4494 1123 4502 1106 4515 1102 4647 1101 4664 1105 4669 1110 4673 1123 4669 1144 4600 1231 4584 1254 4578 1271 4585 1283 4665 1288 4677 1306 4676 1317 Z M 4958 1266 L 4926 1265 4909 1252 4904 1243 4899 1226 4902 1214 4909 1200 4926 1189 4954 1189 4971 1199 4979 1209 4985 1226 4984 1237 4977 1250 Z M 4645 1003 L 4515 1003 4493 992 4490 969 4496 952 4582 849 4593 827 4590 821 4578 816 4510 811 4500 798 4500 787 4504 779 4527 773 4641 773 4673 781 4677 798 4670 821 4587 924 4579 941 4582 952 4590 956 4658 959 4671 964 4680 981 4677 992 4669 1001 Z M 5033 935 L 4954 939 4852 936 4840 933 4831 924 4828 906 4840 891 4852 890 5029 891 5042 901 5046 912 5045 924 Z M 4961 844 L 4949 849 4932 849 4914 840 4903 828 4899 815 4899 798 4904 787 4914 776 4932 770 4954 773 4977 793 4981 804 4980 821 4973 832 Z
+
+[EE122A]
+template: hp65
+id: EE 1-22A
+code: 238
+title: TRANSMISSION LINE\\IMPEDANCE TRANSFORMATION
+edge:
+n: f①\\Z_{o}②|l③\\v④|CALC θ\\INPUT θ⑤|ANG [Z_{t}]⑥\\MAG [Z_{t}]⑦|CALC Z_{in}\\↑
+badge: right
+id-right: 8650
+
+[EE123A]
+template: hp65
+id: EE 1-23A
+code: 239
+title: MICROSTRIP TRANSMISSION LINE
+edge:
+n: w①\\t②|h③\\ε_{r}④|Z_{o}|t_{pd} \stack{ns/m}{ns/ft}|↑
+badge: right
+title-center: 3415
+id-right: 8660
+
+[EE124A1]
+template: hp65
+id: EE 1-24A1
+code: 240
+title: S ↔ Y PARAMETER CONVERSION
+edge:
+n: r|θ|CALC||
+badge: right
+title-center: 3547
+id-right: 8857
+
+[EE124A2]
+template: hp65
+id: EE 1-24A2
+code: 241
+title: S ↔ Y PARAMETER CONVERSION
+edge:
+n: ||CALC||
+badge: right
+title-center: 3541
+id-right: 8908
+
+[EE125A]
+template: hp65
+id: EE 1-25A
+code: 242
+title: POWER SUPPLY RECTIFIER CIRCUITS
+edge:
+n: v_{i}①\\C②|f③\\R④|TYPE⑤|E\\\large{▵}E|↑
+title-center: 3500  # by hand
+id-right: 8600  # by hand
+badge: right
+
+[EE126A]
+template: hp65
+id: EE 1-26A
+code: 243
+title: CONTROLLED RECTIFIER CIRCUITS
+edge:
+n: E_{p}①|α②|V_{AVE}③||CALC
+badge: right
+title-center: 3523
+id-right: 8626
+
+[EE120A-1]
+template: hp65
+id: EE 1-20A1
+code: 235
+title: REED RELAY DESIGN
+edge:
+n: MAX SENS④\\L ①|MIN SENS ⑤\\OD②|V ⑥\\ID ③|CALC|↑
+badge: right  # by hand
+title-center: 2922
+id-right: 8818
+
+[EE120A-2]
+template: hp65
+id: EE 1-20A2
+code: 236
+title: REED RELAY DESIGN
+edge:
+n: CALC||WIRE SIZE\\# TURNS|COIL R\\POWER|PULL-IN\\DROP-OUT
+badge: right
+title-center: 3549
+id-right: 8962
+
+[EE1-27A]
+template: hp65
+id: EE 1-27A
+code: 244
+title: INTEGRATED CIRCUIT\\CURRENT SOURCE
+edge:
+n: T ①|I ②|R_{1}③|V_{C} ④|CALC\\R_{2}
+badge: right
+title-center: 3509
+id-right: 8655
+
+[EE1-28A]
+template: hp65
+id: EE 1-28A
+code: 245
+title: TRANSISTOR BIAS
+edge:
+n: R_{1}①\\R_{2}②|R_{3}③\\V_{c}④|β⑤\\Ic|S_{v}\\S_{h}|↑
+badge: right
+title-center: 3753
+id-right: 8605
+
+[EE1-29A]
+template: hp65
+id: EE 1-29A
+code: 246
+title: JFET BIAS & TRANSCONDUCTANCE
+edge:
+n: V_{P}①\\I_{DSS}②|I_{D}③\\A_{V}④|V_{GS}\\g_{m}|R_{s}\\R_{d}|↑
+badge: right
+title-center: 3756
+id-right: 8639
+
+[EE1-30A]
+template: hp65
+id: EE 1-30A
+code: 247
+title: PHASE - LOCKED LOOP
+edge:
+n: G ①\\R_{1}②|R_{2}③\\C④|(p) \stack{ω_{n}}{ζ}|(a) \stack{ω_{n}}{ζ}|B_{L}\\↑
+badge: right
+title-center: 3192
+id-right: 8633
+
+[EE1-31A]
+template: hp65
+id: EE 1-31A
+code: 248
+title: FOURIER SERIES
+edge:
+n: N|J|y_{k}||
+badge: right
+title-center: 3472
+id-right: 8558
+
+[EE1-32A]
+template: hp65
+id: EE 1-32A
+code: 249
+title: DECIBEL CONVERSION
+edge:
+n: V_{1}①\\P_{1}②|V_{2}③\\P_{2}④|20 log v_{2}/v_{1}\\10 log p_{2}/p_{1}|db→v_{2}/v_{1}\\db→P_{2}/P_{1}|↑
+badge: right
+title-center: 3569
+id-right: 8694
+
+[EE1-33A]
+template: hp65
+id: EE 1-33A
+code: 250
+title: VOLTAGE TO dBm
+edge:
+n: Z①|V②|dBm③||CALC
+badge: right
+title-center: 3494
+id-right: 8593
+
+[EE1-34A]
+template: hp65
+id: EE 1-34A
+code: 251
+title: WIRE TABLES\\Al & ANNEALED Cu
+edge:
+n: Cu\\GAUGE|Al\\GAUGE|DIA\\MILS|OHMS\\\bar{1000 FT}|LB\\\bar{1000 FT}
+badge: right
+title-center: 3460
+id-right: 8585
+
+[EE1-35A]
+template: hp65
+id: EE 1-35A
+code: 252
+title: HEAT SINKS
+edge:
+n: θ_{JC}①\\θ_{CS}②|P_{d}③\\T_{A}④|l⑤\\h⑥|°C→°F\\T_{J}|↑
+badge: right
+title-center: 4761
+id-right: 9687
+
+[EE1-18A-corrected]
+template: hp65
+id: EE 1-18A
+code: 233
+title: SKIN EFFECT AND COIL Q
+edge:
+n: d①\\D②|l③\\f ④|δ\\Q|R_{S}\\R|↑
+badge: right
+title-center: 3227
+id-right: 8603

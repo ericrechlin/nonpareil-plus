@@ -1,0 +1,564 @@
+# HP-65 cards drawn as vector art (README.md): white printing on a black card. Title,
+# printed ID, the short name down the right edge (edge:) and the A-E labels as printed on the
+# card, transcribed from the manual scans. A label's second line follows \\; \box{x} is a boxed
+# label. Markup: _{sub} ^{sup} \bar{x} \vec{V} \hat{V}. badge:, title-center: and id-right: are
+# measured on the scan by tools/card_vector.py. Blocks with code: were checked against
+# photographs of physical cards.
+
+[Fin1-01A]
+template: hp65
+code: 327
+id: FIN 1-01A
+title: COMPOUND AMOUNT
+edge: COMP
+edge-center: yes
+n: \box{n}|\box{i}||\box{PV}|\box{FV}
+title-shift: -740  # by hand
+id-shift: -1145  # by hand
+badge: left
+title-center: 3740
+id-right: 8504
+
+[Fin1-02A]
+template: hp65
+code: 328
+id: FIN 1-02A
+title: DIRECT REDUCTION LOAN
+edge: DRL
+edge-center: yes
+n: \box{n}|i|\box{PMT}|\box{PV}|
+title-shift: -740  # by hand
+id-shift: -1145  # by hand
+badge: left
+title-center: 3368
+id-right: 8622
+
+[Fin1-03A]
+template: hp65
+code: 329
+id: FIN 1-03A
+title: DIRECT REDUCTION LOAN
+edge: DRL i
+edge-center: yes
+n: n|\box{i}|PMT|PV|
+title-shift: -740  # by hand
+id-shift: -1145  # by hand
+badge: left
+title-center: 3563
+id-right: 8575
+
+[Fin1-04A]
+template: hp65
+code: 330
+id: FIN 1-04A
+title: DIR RED LOAN, BALLOON
+edge: DRLB
+edge-center: yes
+n: \box{n}|i|\box{PMT}|\box{PV}|\box{BAL}
+badge: left
+title-center: 3262
+id-right: 8578
+id-shift: -1378
+title-shift: -818
+
+[Fin1-05A]
+template: hp65
+code: 331
+id: FIN 1-05A
+title: DIR RED LOAN, BALLOON
+edge: DRLB i
+edge-center: yes
+n: n|\box{i}|PMT|PV|BAL
+badge: left
+title-center: 3575
+id-right: 8567
+id-shift: -1133
+title-shift: -538
+
+[Fin1-06A]
+template: hp65
+code: 332
+id: FIN 1-06A
+title: SINKING FUND
+edge: SINK
+edge-center: yes
+n: \box{n}|i|\box{PMT}||\box{FV}
+badge: left
+title-center: 2847
+id-right: 8582
+id-shift: -1238
+title-shift: -818
+
+[Fin1-07A]
+template: hp65
+code: 333
+id: FIN 1-07A
+title: SINKING FUND
+edge: SINK i
+edge-center: yes
+n: n|\box{i}|PMT||FV
+title-shift: -740  # by hand
+id-shift: -1145  # by hand
+badge: left
+title-center: 3559
+id-right: 8582
+
+[Fin1-08A]
+template: hp65
+code: 334
+id: FIN 1-08A
+title: PERIODIC SAVINGS
+edge: SAV
+edge-center: yes
+n: \box{n}|i|\box{PMT}||\box{FV}
+title-shift: -740  # by hand
+id-shift: -1145  # by hand
+badge: left
+title-center: 3052
+id-right: 8601
+
+[Fin1-09A]
+template: hp65
+code: 335
+id: FIN 1-09A
+title: PERIODIC SAVINGS
+edge: SAV i
+edge-center: yes
+n: n|\box{i}|PMT||FV
+badge: left
+title-center: 3605
+id-right: 8639
+id-shift: -1203
+title-shift: -818
+
+[Fin1-10A]
+template: hp65
+code: 336
+id: FIN 1-10A
+title: PV, ANNUITY DUE
+edge: DUE
+edge-center: yes
+n: \box{n}|i|\box{PMT}|\box{PV}|
+badge: left
+title-center: 3009
+id-right: 8515
+id-shift: -1483
+title-shift: -888
+
+[Fin1-11A]
+template: hp65
+code: 337
+id: FIN 1-11A
+title: PV, ANNUITY DUE
+edge: DUE i
+edge-center: yes
+n: n|\box{i}|PMT|PV|
+title-shift: -740  # by hand
+id-shift: -1145  # by hand
+badge: left
+title-center: 3559
+id-right: 8394
+
+[Fin1-12A]
+template: hp65
+code: 338
+id: FIN 1-12A
+title: PV, ANNUITY DUE, BALLOON
+edge: DUEB
+edge-center: yes
+n: \box{n}|i|\box{PMT}|\box{PV}|\box{BAL}
+badge: left
+title-center: 3576
+id-right: 8451
+id-shift: -1133
+title-shift: -433
+
+[Fin1-13A]
+template: hp65
+code: 339
+id: FIN 1-13A
+title: PV, ANNUITY DUE, BALLOON
+edge: DUEB i
+edge-center: yes
+n: n|\box{i}|PMT|PV|BAL
+badge: left
+title-center: 3565
+id-right: 8474
+id-shift: -923
+title-shift: -433
+
+[Fin1-14A]
+template: hp65
+code: 340
+id: FIN 1-14A
+title: SAVINGS, DIFF PERIODS/YR
+edge: DIFF
+edge-center: yes
+n: # PAY\\P/C|i|\box{PMT}||\box{FV}
+badge: left
+title-center: 3573
+id-right: 8485
+id-shift: -1098
+title-shift: -503
+
+[Fin1-15A]
+template: hp65
+code: 341
+id: FIN 1-15A
+title: RATE CONVERSION
+edge: RATES
+edge-center: yes
+n: C/YR|\box{NOM}|\box{EFF}|\box{NOM}|\box{EFF}
+label-shift: 500
+diagram: Fin1-15A
+title-shift: -740  # by hand
+id-shift: -1145  # by hand
+badge: left
+title-center: 3521
+id-right: 8424
+graphic: title white winding M 6622 825 L 6622 548 8218 548 8218 825 8202 825 8202 563 6638 563 6638 825 Z
+legend: graphic white 6990 795 190 CONT
+
+[Fin1-16A]
+template: hp65
+code: 342
+id: FIN 1-16A
+title: ACCUM INTEREST/REM BAL
+edge: INT/BAL
+edge-center: yes
+n: J,K|i|PMT|PV|\boxall{INT\\BAL}
+badge: left
+title-center: 3414
+id-right: 8639
+id-shift: -1118
+title-shift: -733
+
+[Fin1-17A]
+template: hp65
+code: 343
+id: FIN 1-17A
+title: DRL AMORTIZATION SCHEDULE
+edge: DRL SKD
+edge-center: yes
+n: K|i|PMT|PV|\box{SKED}
+badge: left
+title-center: 3542
+id-right: 8366
+id-shift: -748
+title-shift: -503
+
+[Fin1-18A1]
+template: hp65
+code: 344
+id: FIN1-18A1
+title: ADD-ON RATE LOAN
+edge: ADD-ON 1
+edge-center: yes
+n: N|ODD|AIR|AMT|\boxall{PMT\\FC}
+badge: left
+title-center: 3586
+id-right: 8764
+id-shift: -950
+title-shift: -565
+
+[Fin1-18A2]
+template: hp65
+code: 345
+id: FIN 1-18A2
+title: ADD-ON RATE LOAN
+edge: ADD-ON 2
+edge-center: yes
+n: \box{APR}||||
+badge: left
+title-center: 3561
+id-right: 8709
+id-shift: -1378
+title-shift: -853
+
+[Fin1-19A]
+template: hp65
+code: 346
+id: FIN 1-19A
+title: CPP AMORTIZATION SCHEDULE
+edge: CPP SKD
+edge-center: yes
+n: K|i|CPP|PV|\box{SKED}
+badge: left
+title-center: 3544
+id-right: 8441
+id-shift: -528
+
+[Fin1-20A]
+template: hp65
+code: 347
+id: FIN 1-20A
+title: REBATE - RULE OF 78’S
+edge: REBATE
+edge-center: yes
+n: N|K|PMT|FC|\boxall{REB\\BAL}
+badge: left
+title-center: 3645
+id-right: 8736
+id-shift: -597
+
+[Fin1-21A1]
+template: hp65
+code: 348
+id: FIN 1-21A1
+title: IRR 12 CASH FLOWS
+edge: IRR 12
+edge-center: yes
+n: CF\\MAX|CF|INV||
+badge: left
+title-center: 3554
+id-right: 8685
+id-shift: -1098
+title-shift: -608
+
+[Fin1-21A2]
+template: hp65
+code: 349
+id: FIN 1-21A2
+title: IRR 12 CASH FLOWS
+edge: IRR 12
+edge-center: yes
+n: \box{IRR}||||
+badge: left
+title-center: 3354
+id-right: 8622
+id-shift: -1063
+title-shift: -853
+
+[Fin1-22A]
+template: hp65
+code: 350
+id: FIN 1-22A
+title: IRR 7 CASH FLOWS
+edge: IRR 7
+edge-center: yes
+n: CF|INV|\box{IRR}||
+badge: left
+title-center: 3556
+id-right: 8588
+id-shift: -1063
+title-shift: -608
+
+[Fin1-23A]
+template: hp65
+code: 351
+id: FIN 1-23A
+title: DCF - NET PRESENT VALUE
+edge: NPV
+edge-center: yes
+n: INV|i|#|CF→\box{NPV}|\box{n}
+badge: left
+title-center: 3591
+id-right: 8872
+id-shift: -1153
+title-shift: -594
+
+[Fin1-24A]
+template: hp65
+code: 352
+id: FIN 1-24A
+title: STRAIGHT LINE DEPRECIATION
+edge: STRAIGHT
+edge-center: yes
+n: SBV|SAL|LIFE|YR|\box{SKED}
+badge: left
+title-center: 3554
+id-right: 8519
+id-shift: -944
+title-shift: -699
+
+[Fin1-25A]
+template: hp65
+code: 353
+id: FIN 1-25A
+title: SOYD DEPRECIATION
+edge: SOYD
+edge-center: yes
+n: SBV|SAL|LIFE|YR|\box{SKED}
+badge: left
+title-center: 3582
+id-right: 8964
+id-shift: -1172
+title-shift: -753
+
+[Fin1-26A]
+template: hp65
+code: 354
+id: FIN 1-26A
+title: DECLINING BALANCE DEPR
+edge: DECLIN
+edge-center: yes
+n: SBV\\SAL|LIFE|FACT|YR|\box{SKED}
+id-right: 8650  # by hand
+title-shift: -740  # by hand
+id-shift: -1145  # by hand
+badge: left
+
+[Fin1-27A]
+template: hp65
+code: 355
+id: FIN 1-27A
+title: CROSSOVER POINT
+edge: CROSS
+edge-center: yes
+n: SBV|SAL|LIFE|FACT|\box{CROSS}
+badge: left
+title-center: 3591
+id-right: 8565
+id-shift: -761
+title-shift: -481
+
+[Fin1-28A]
+template: hp65
+code: 356
+id: FIN  1-28A
+title: ACTUAL DAYS BETWEEN DATES
+edge: ACTUAL
+edge-center: yes
+n: DT1|DT2|\box{DAYS}||
+badge: left
+title-center: 3543
+id-right: 8694
+id-shift: -701
+
+[Fin1-29A]
+template: hp65
+code: 357
+id: FIN 1-29A
+title: DAYS BETWEEN DATES 30/360
+edge: 30/360
+edge-center: yes
+n: DT 1|DT 2|\box{DAYS}||
+badge: left
+title-center: 3558
+id-right: 8563
+id-shift: -1203
+title-shift: -748
+
+[Fin1-30A]
+template: hp65
+code: 358
+id: FIN 1-30A
+title: BOND PRICE
+edge: PRICE
+edge-center: yes
+n: PER|CR|YLD|RV|\box{PRICE}
+badge: left
+title-center: 3622
+id-right: 8610
+id-shift: -1042
+title-shift: -868
+
+[Fin1-31A]
+template: hp65
+code: 359
+id: FIN 1-31A
+title: BOND YIELD PER ≥ 1
+edge: YIELD 1
+edge-center: yes
+n: PER|CR|PRICE|RV|\box{YLD}
+badge: left
+title-center: 3649
+id-right: 8483
+id-shift: -888
+title-shift: -573
+
+[Fin1-32B]
+template: hp65
+code: 360
+id: FIN 1-32A
+title: BOND YIELD PER <1
+edge: YIELD 2
+edge-center: yes
+n: PER|CR|PRICE|RV|\box{YLD}
+badge: left
+title-center: 3512
+id-right: 8512
+id-shift: -958
+title-shift: -713
+
+[Fin1-33A]
+template: hp65
+code: 361
+id: FIN 1-33A
+title: ACCRUED SIMPLE INTEREST
+edge: SIMP
+edge-center: yes
+n: DAYS|RATE|BEG\\AMT|\boxall{INT\\360}|\boxall{INT\\365}
+badge: left
+title-center: 3548
+id-right: 8667
+id-shift: -1343
+title-shift: -783
+
+[Fin1-34A]
+template: hp65
+code: 362
+id: FIN 1-34A
+title: LINEAR REGRESSION
+edge: LINEAR
+edge-center: yes
+n: START|x|y|\box{b,m,r^{2}}|x→\box{y}
+badge: left
+title-center: 3569
+id-right: 8552
+id-shift: -1028
+title-shift: -608
+
+[Fin1-35A]
+template: hp65
+code: 363
+id: FIN 1-35A
+title: EXPONENTIAL CURVE FIT
+edge: CURVE
+edge-center: yes
+n: START|x|y|\box{b,m,r^{2}}|x→\box{y}
+badge: left
+title-center: 3586
+id-right: 8615
+id-shift: -972
+title-shift: -657
+
+[Fin1-36A]
+template: hp65
+code: 364
+id: FIN 1-36A
+title: PERCENT OF TOTAL
+edge: % OF TOT
+edge-center: yes
+n: START|x|\box{TOT}|\box{AVG}|\box{%}
+badge: left
+title-center: 3616
+id-right: 8588
+id-shift: -853
+title-shift: -643
+
+[Fin1-37A]
+template: hp65
+code: 365
+id: FIN 1-37A
+title: MOVING AVERAGE
+edge: MOV AVG
+edge-center: yes
+n: #|x|\box{AVG}||
+badge: left
+title-center: 3525
+id-right: 8514
+id-shift: -434
+
+[Fin1-38A]
+template: hp65
+code: 366
+id: FIN 1-38A
+title: INVOICING
+edge: INVOICE
+edge-center: yes
+n: START|DISC|#|PRICE|\boxall{N,S\\CS,G}
+badge: left
+title-center: 3573
+id-right: 8793
+id-shift: -565

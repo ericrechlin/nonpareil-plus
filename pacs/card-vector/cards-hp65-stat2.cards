@@ -1,0 +1,487 @@
+# HP-65 cards drawn as vector art (README.md): white printing on a black card. Title,
+# printed ID, the short name down the right edge (edge:) and the A-E labels as printed on the
+# card, transcribed from the manual scans. A label's second line follows \\; \box{x} is a boxed
+# label. Markup: _{sub} ^{sup} \bar{x} \vec{V} \hat{V}. badge:, title-center: and id-right: are
+# measured on the scan by tools/card_vector.py. Blocks with code: were checked against
+# photographs of physical cards.
+
+[Stat2-01A]
+template: hp65
+code: 538
+id: STAT 2-01A
+title: PARTIAL AND MULTIPLE\\CORRELATION COEFFICIENTS
+edge: CORREL
+edge-center: yes
+n: r_{12}|r_{13}|r_{23}|▸r_{.3}▸r_{.2}▸r_{.1}|▸R_{1.}▸R_{2.}▸R_{3.}
+badge: left
+title-center: 3439
+id-right: 8995
+
+[Stat2-02A]
+template: hp65
+code: 539
+id: STAT 2-02A
+title: •MOVING AVERAGES\\(ORDER 2 TO 8)
+edge: MOVING
+edge-center: yes
+n: INIT|▸\bar{x}_{n}|||
+badge: left
+title-center: 3397
+id-right: 9095
+
+[Stat2-03A]
+template: hp65
+code: 540
+id: STAT 2-03A
+title: •HISTOGRAM (12 INTERVALS)
+edge: HISTOG
+edge-center: yes
+n: ||||
+badge: left
+title-center: 3319
+id-right: 9033
+
+[Stat2-04A1]
+template: hp65
+code: 541
+id: STAT 2-04A1
+title: F DISTRIBUTION WITH ODD\\DEGREES OF FREEDOM
+edge: F-1
+edge-center: yes
+n: ν_{1}|ν_{2}|x▸A(ν_{2})||
+badge: left
+title-center: 3354
+id-right: 9191
+
+[Stat2-04A2]
+template: hp65
+code: 542
+id: STAT 2-04A2
+title: F DISTRIBUTION WITH ODD\\DEGREES OF FREEDOM
+edge: F-2
+edge-center: yes
+n: ▸Q(x)||||
+badge: left
+title-center: 3404
+id-right: 9293
+
+[Stat2-05A]
+template: hp65
+code: 543
+id: STAT 2-05A
+title: ERLANG DISTRIBUTION\\(GAMMA DISTRIBUTION)
+edge: ERLANG
+edge-center: yes
+n: n|λ|▸m▸σ^{2}▸M|x▸f(x)|x▸P(x)
+badge: left
+title-center: 3401
+id-right: 9036
+
+[Stat2-06A]
+template: hp65
+code: 544
+id: STAT 2-06A
+title: GEOMETRIC CURVE FIT
+edge: GEOM
+edge-center: yes
+n: INIT|x_{i}↑y_{i}▸i|▸a▸b|▸r^{2}|x▸\hat{y}
+badge: left
+title-center: 3388
+id-right: 9026
+
+[Stat2-07A]
+template: hp65
+code: 545
+id: STAT 2-07A
+title: •GOMPERTZ CURVE FIT
+edge: GOMP
+edge-center: yes
+n: y_{i}↑y_{n+i}↑\\y_{2n+i}▸i|▸a|▸b|▸c|x▸\hat{y}
+badge: left
+title-center: 2990
+id-right: 9088
+
+[Stat2-08A]
+template: hp65
+code: 546
+id: STAT 2-08A
+title: WEIBULL DISTRIBUTION\\PARAMETER CALCULATION
+edge: WEIBUL
+edge-center: yes
+n: n|x_{i}▸i|▸a|▸b|▸r^{2}
+badge: left
+title-center: 3485
+id-right: 9134
+
+[Stat2-09A]
+template: hp65
+code: 547
+id: STAT 2-09A
+title: WEIGHTED REGRESSION\\(SPECIAL CASE)
+edge: WEIGHT
+edge-center: yes
+n: INIT|y_{ij}▸j|x_{i}▸Sum_{i}|▸a_{o}▸a_{1}|x▸\hat{y}
+badge: left
+title-center: 3461
+id-right: 9105
+
+[Stat2-10A1]
+template: hp65
+code: 548
+id: STAT 2-10A1
+title: •POLYNOMIAL APPROXIMATION
+edge: POLY-1
+edge-center: yes
+n: ||||
+badge: left
+title-center: 3393
+id-right: 9192
+
+[Stat2-10A2]
+template: hp65
+code: 549
+id: STAT 2-10A2
+title: •POLYNOMIAL APPROXIMATION
+edge: POLY-2
+edge-center: yes
+n: ||||
+badge: left
+title-center: 3383
+id-right: 9305
+
+[Stat2-10A3]
+template: hp65
+code: 550
+id: STAT 2-10A3
+title: •POLYNOMIAL APPROXIMATION
+edge: POLY-3
+edge-center: yes
+n: ||||
+badge: left
+title-center: 3354
+id-right: 9300
+
+[Stat2-10A4]
+template: hp65
+code: 551
+id: STAT 2-10A4
+title: •POLYNOMIAL APPROXIMATION
+edge: POLY-4
+edge-center: yes
+n: ||||
+badge: left
+title-center: 3307
+id-right: 9247
+
+[Stat2-11A]
+template: hp65
+code: 552
+id: STAT 2-11A
+title: •TWO WAY ANALYSIS OF\\VARIANCE(NO REPLICATIONS)
+edge: AOV
+edge-center: yes
+n: x_{ij}▸x_{ij}^{2}|▸RS_{i}|▸CS_{j}|▸F_{1}\\\key{SST}df_{1}|▸F_{2}\\\key{SST}df_{2}
+badge: left
+title-center: 3691
+id-right: 9137
+
+[Stat2-12A1]
+template: hp65
+code: 553
+id: STAT 2-12A1
+title: •TWO WAY ANALYSIS OF\\VARIANCE (WITH REPLICATIONS)
+edge: AOV-1
+edge-center: yes
+n: x_{ijk}▸k|▸C_{ij}|▸RS_{i}|C_{ij}▸i|▸CS_{j}
+badge: left
+title-center: 3436
+id-right: 9150
+
+[Stat2-12A2]
+template: hp65
+code: 554
+id: STAT 2-12A2
+title: •TWO WAY ANALYSIS OF\\VARIANCE(WITH REPLICATIONS)
+edge: AOV-2
+edge-center: yes
+n: ▸TSS|▸RSS|▸CSS|▸ISS|▸ESS
+badge: left
+title-center: 3462
+id-right: 9264
+
+[Stat2-12A3]
+template: hp65
+code: 555
+id: STAT 2-12A3
+title: TWO WAY ANALYSIS OF\\VARIANCE (WITH REPLICATIONS)
+edge: AOV-3
+edge-center: yes
+n: ▸RMS\key{R/S}F_{1}\\\key{R/S}df_{1}\key{R/S}df_{4}|▸F_{1}′\key{R/S}\\df_{1}\key{R/S}df_{3}|▸CMS\key{R/S}F_{2}\\\key{R/S}df_{2}\key{R/S}df_{4}|▸IMS\key{R/S}F_{3}\\\key{R/S}df_{3}\key{R/S}df_{4}|▸EMS\key{R/S}df_{4}
+badge: left
+id-right: 9374
+
+[Stat2-13A1]
+template: hp65
+code: 556
+id: STAT 2-13A1
+title: •LATIN SQUARE
+edge: LAT-1
+edge-center: yes
+n: x_{ij}|▸Sum|▸SS|▸CSS|▸TrSS
+badge: left
+title-center: 3225
+id-right: 9138
+
+[Stat2-13A2]
+template: hp65
+code: 557
+id: STAT 2-13A2
+title: LATIN SQUARE
+edge: LAT-2
+edge-center: yes
+n: ▸RMS▸F_{1}|▸CMS▸F_{2}|▸TrMS▸F_{3}|▸ReMS|▸df_{1}▸df_{2}
+badge: left
+title-center: 3444
+id-right: 9287
+
+[Stat2-14A1]
+template: hp65
+code: 558
+id: STAT 2-14A1
+title: •ANALYSIS OF COVARIANCE\\(ONE WAY)
+edge: AOC-1
+edge-center: yes
+n: Σ+|▸SUM|▸SS|▸df|Σ−
+badge: left
+title-center: 3462
+id-right: 9083
+
+[Stat2-14A2]
+template: hp65
+code: 559
+id: STAT 2-14A2
+title: •ANALYSIS OF COVARIANCE\\(ONE WAY)
+edge: AOC-2
+edge-center: yes
+n: Σ+|▸i|▸TSP▸ASP▸WSP||Σ−
+label-room: 2850
+badge: left
+title-center: 3522
+id-right: 9247
+
+[Stat2-14A3]
+template: hp65
+code: 560
+id: STAT 2-14A3
+title: •ANALYSIS OF COVARIANCE\\(ONE WAY)
+edge: AOC-3
+edge-center: yes
+n: ▸SS\hat{y}|▸AMS\hat{y}▸WMS\hat{y}|▸F|▸df_{3}▸df_{4}|
+label-room: 2850
+badge: left
+title-center: 3473
+id-right: 9187
+
+[Stat2-15A]
+template: hp65
+code: 561
+id: STAT 2-15A
+title: •ONE SAMPLE TEST STATISTICS\\FOR THE MEAN
+edge: MEAN
+edge-center: yes
+n: x_{i}▸i|▸\bar{x}▸s|μ_{o}|σ▸z|▸t
+badge: left
+title-center: 3299
+id-right: 8990
+
+[Stat2-16A]
+template: hp65
+code: 562
+id: STAT 2-16A
+title: TEST STATISTICS FOR THE\\CORRELATION COEFFICIENT
+edge: COR CO
+edge-center: yes
+n: r|n|▸t|ρ_{o}|▸z
+badge: left
+title-center: 3360
+id-right: 8918
+
+[Stat2-17A]
+template: hp65
+code: 563
+id: STAT 2-17A
+title: DIFFERENCES\\AMONG PROPORTIONS
+edge: DIFFER
+edge-center: yes
+n: INIT|n_{i}↑x_{i}▸i|▸χ^{2}|▸df|▸\hat{θ}
+badge: left
+title-center: 3419
+id-right: 8967
+
+[Stat2-18A]
+template: hp65
+code: 564
+id: STAT 2-18A
+title: •BEHRENS-FISHER STATISTIC
+edge: BEHREN
+edge-center: yes
+n: Σ+|▸s_{1}^{2}/n_{1}|D|▸d|▸θ
+badge: left
+title-center: 3341
+id-right: 8957
+
+[Stat2-19A]
+template: hp65
+code: 565
+id: STAT 2-19A
+title: •KRUSKAL-WALLIS STATISTIC
+edge: KRUSK
+edge-center: yes
+n: INIT|R_{ij}▸j|▸i|▸H|▸df
+badge: left
+title-center: 3317
+id-right: 8918
+
+[Stat2-20A]
+template: hp65
+code: 566
+id: STAT 2-20A
+title: MEAN-SQUARE\\SUCCESSIVE DIFFERENCE
+edge: MEAN-S
+edge-center: yes
+n: INIT|x_{1}|x_{i}▸i|▸η|▸z
+badge: left
+title-center: 3405
+id-right: 9070
+
+[Stat2-21A]
+template: hp65
+code: 567
+id: STAT 2-21A
+title: •3×K CONTINGENCY TABLE
+edge: 3 × K
+edge-center: yes
+n: INIT|x_{1j}↑x_{2j}↑\\x_{3j}▸C_{j}|▸χ^{2}|▸C|
+badge: left
+title-center: 3351
+id-right: 8918
+
+[Stat2-22A]
+template: hp65
+code: 568
+id: STAT 2-22A
+title: THE RUN TEST FOR RANDOMNESS
+edge: RUN
+edge-center: yes
+n: n_{1}↑n_{2}|u|▸μ|▸σ|▸z
+badge: left
+title-center: 3359
+id-right: 9118
+
+[Stat2-23A]
+template: hp65
+code: 569
+id: STAT 2-23A
+title: •INTRACLASS\\CORRELATION COEFFICIENT
+edge: INTRA
+edge-center: yes
+n: x_{ij}▸j|▸T_{i}|▸r_{I}|▸F|▸df_{1}▸df_{2}
+badge: left
+title-center: 3461
+id-right: 9099
+
+[Stat2-24A]
+template: hp65
+code: 570
+id: STAT 2-24A
+title: FISHER’S EXACT TEST FOR A\\2 × 2 CONTINGENCY TABLE
+edge: FISHER
+edge-center: yes
+n: a↑b↑\\c↑d▸p_{o}|▸p_{i}|▸S_{i}|▸S|
+badge: left
+title-center: 3405
+id-right: 9055
+
+[Stat2-25A]
+template: hp65
+code: 571
+id: STAT 2-25A
+title: PROBABILITY OF NO REPETITIONS\\IN A SAMPLE (BIRTHDAY PROBLEM)
+edge: PROB
+edge-center: yes
+n: m|n|▸P|▸Q|
+badge: left
+title-center: 3486
+id-right: 9286
+
+[Stat2-26A]
+template: hp65
+code: 572
+id: STAT 2-26A
+title: •\bar{x} AND R CONTROL CHARTS
+edge: \bar{x}&R
+edge-center: yes
+n: x_{ij}▸j|▸\bar{x}_{i}▸R_{i}|▸\bar{\bar{x}}▸\bar{R}|A_{2}▸L_{\bar{x}}▸U_{\bar{x}}|D_{3}▸L_{R}\\D_{4}▸U_{R}
+badge: left
+title-center: 3429
+id-right: 9091
+
+[Stat2-27A]
+template: hp65
+code: 573
+id: STAT 2-27A
+title: •p AND c CONTROL CHARTS
+edge: p&c
+edge-center: yes
+n: p_{i} or c_{i}▸i|p_{i}↑n_{i}▸i|▸\bar{p} or \bar{c}|n▸L_{p}▸U_{p} or\\n_{i}▸L_{p}(i)▸U_{p}(i)|▸L_{c}▸U_{c}
+badge: left
+title-center: 3629
+id-right: 9154
+
+[Stat2-28A]
+template: hp65
+code: 574
+id: STAT 2-28A
+title: •OPERATING CHARACTERISTIC\\CURVE (TYPE A)
+edge: OC (A)
+edge-center: yes
+n: p▸P_{a}||||
+badge: left
+title-center: 3426
+id-right: 9074
+
+[Stat2-29A]
+template: hp65
+code: 575
+id: STAT 2-29A
+title: OPERATING CHARACTERISTIC\\CURVE (TYPE B)
+edge: OC (B)
+edge-center: yes
+n: n|c|p▸P_{a}||
+badge: left
+title-center: 3348
+id-right: 8995
+
+[Stat2-30A]
+template: hp65
+code: 576
+id: STAT 2-30A
+title: SINGLE- AND MULTI-SERVER\\QUEUES (INFINITE CUSTOMERS)
+edge: Q (INF)
+edge-center: yes
+n: μ↑λ↑n▸ρ|▸P_{o}▸P_{b}|▸L_{q}▸L|▸T_{q}▸T|t▸P(t)
+badge: left
+title-center: 3669
+id-right: 9314
+
+[Stat2-31A]
+template: hp65
+code: 577
+id: STAT 2-31A
+title: SINGLE- AND MULTI-SERVER\\QUEUES (FINITE CUSTOMERS)
+edge: Q (FIN)
+edge-center: yes
+n: m↑n|s↑a▸ρ|▸L▸T|▸L_{q}▸T_{q}|▸F
+badge: left
+title-center: 3354
+id-right: 8931

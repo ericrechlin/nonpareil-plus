@@ -1,0 +1,462 @@
+# HP-65 cards drawn as vector art (README.md): white printing on a black card. Title,
+# printed ID, the short name down the right edge (edge:) and the A-E labels as printed on the
+# card, transcribed from the manual scans. A label's second line follows \\; \box{x} is a boxed
+# label. Markup: _{sub} ^{sup} \bar{x} \vec{V} \hat{V}. badge:, title-center: and id-right: are
+# measured on the scan by tools/card_vector.py. Blocks with code: were checked against
+# photographs of physical cards.
+
+[Med1-01A1]
+template: hp65
+code: 81
+id: MED 1-01A1
+title: WEIGHT CONVERSIONS (1)
+edge: WT 1
+edge-center: yes
+n: LB_{avdp}|OZ_{avdp}|kg|gm|→
+badge: left
+title-center: 3580
+id-right: 9155
+
+[Med1-01A2]
+template: hp65
+code: 82
+id: MED 1-01A2
+title: WEIGHT CONVERSIONS (2)
+edge: WT 2
+edge-center: yes
+n: GRAIN|DR_{avdp}|mg|µg|→
+badge: left
+title-center: 3620
+id-right: 9232
+
+[Med1-01A3]
+template: hp65
+code: 83
+id: MED 1-01A3
+title: WEIGHT CONVERSIONS (3)
+edge: WT 3
+edge-center: yes
+n: LB_{troy}|OZ_{troy}|DR_{troy}|S_{apoth}|→
+badge: left
+title-center: 3621
+id-right: 9266
+
+[Med1-02A1]
+template: hp65
+code: 84
+id: MED 1-02A1
+title: LENGTH CONVERSIONS (1)
+edge: LEN 1
+edge-center: yes
+n: M|YD|FT|KM|→
+badge: left
+title-center: 3645
+id-right: 9245
+
+[Med1-02A2]
+template: hp65
+code: 85
+id: MED 1-02A2
+title: LENGTH CONVERSIONS (2)
+edge: LEN 2
+edge-center: yes
+n: IN|MM|MICRON|CM|→
+badge: left
+title-center: 3633
+id-right: 9338
+
+[Med1-03A1]
+template: hp65
+code: 86
+id: MED 1-03A1
+title: VOLUME CONVERSIONS (1)
+edge: VOL 1
+edge-center: yes
+n: CU IN|US LIQ PT|LITER|US DRY PT|→
+badge: left
+title-center: 3567
+id-right: 9256
+
+[Med1-03A2]
+template: hp65
+code: 87
+id: MED 1-03A2
+title: VOLUME CONVERSIONS (2)
+edge: VOL 2
+edge-center: yes
+n: US MINIM|US FL DR|US FL OZ|CC|→
+badge: left
+title-center: 3597
+id-right: 9308
+
+[Med1-03A3]
+template: hp65
+code: 88
+id: MED 1-03A3
+title: VOLUME CONVERSIONS (3)
+edge: VOL 3
+edge-center: yes
+n: BR QT|BR PT|BR FL OZ|BR MINIM|→
+badge: left
+title-center: 3583
+id-right: 9325
+
+[Med1-04A]
+template: hp65
+code: 89
+id: MED 1-04A
+title: ENGLISH↔METRIC CONVERSIONS
+edge: MET
+edge-center: yes
+n: LENGTH|WT|TEMP|ENG→\\MET|MET→\\ENG
+badge: left
+title-center: 3586
+id-right: 9049
+
+[Med1-05A]
+template: hp65
+code: 90
+id: MED 1-05A
+title: MASTER PATIENT IDENTIFICATION
+edge: ID
+edge-center: yes
+n: ENTER|→HT|→WT|→AGE|→SEX
+badge: left
+title-center: 3571
+id-right: 9061
+
+[Med1-06A1]
+template: hp65
+code: 91
+id: MED 1-06A1
+title: MALE VC, FEV1, MEFR
+edge: ♂PF1
+edge-center: yes
+n: HT|AGE|VC→%|FEV1→%|MEFR→%
+badge: left
+title-center: 3615
+id-right: 9233
+
+[Med1-06A2]
+template: hp65
+code: 92
+id: MED 1-06A2
+title: MALE MVV, RV, TLC, FRC
+edge: ♂PF2
+edge-center: yes
+n: MVV→%|RV→%|TLC→%|FRC→%|
+badge: left
+title-center: 3643
+id-right: 9373
+
+[Med1-06A3]
+template: hp65
+code: 93
+id: MED 1-06A3
+title: MALE FEF (25%-75%)
+edge: ♂PF3
+edge-center: yes
+n: VC→\\25% VC|t(25%)→\\75% VC|t(75%)|→FEF|FEF→%
+badge: left
+title-center: 3643
+id-right: 9349
+
+[Med1-07A1]
+template: hp65
+code: 94
+id: MED 1-07A1
+title: FEMALE VC, FEV1, MEFR
+edge: ♀PF1
+edge-center: yes
+n: HT|AGE|VC→%|FEV1→%|MEFR→%
+badge: left
+title-center: 3607
+id-right: 9198
+
+[Med1-07A2]
+template: hp65
+code: 95
+id: MED 1-07A2
+title: FEMALE MVV, RV, TLC, FRC
+edge: ♀PF2
+edge-center: yes
+n: MVV→%|RV→%|TLC→%|FRC→%|
+badge: left
+title-center: 3595
+id-right: 9315
+
+[Med1-07A3]
+template: hp65
+code: 96
+id: MED 1-07A3
+title: FEMALE FEF (25%-75%)
+edge: ♀PF3
+edge-center: yes
+n: VC→\\25% VC|t(25%)→\\75% VC|t(75%)|→FEF|FEF→%
+badge: left
+title-center: 3563
+id-right: 9292
+
+[Med1-08A]
+template: hp65
+code: 97
+id: MED 1-08A
+title: LUNG DIFFUSION  (FɪCO=.3%)
+edge: DLCO
+edge-center: yes
+n: FɪCAR|FACAR|FACO|t_{BH}|VA→\\DLCO
+badge: left
+title-center: 3586
+id-right: 9040
+
+[Med1-09A1]
+template: hp65
+code: 98
+id: MED 1-09A1
+title: WATER VAPOR PRESSURE
+edge: GAS 1
+edge-center: yes
+n: TEMP|→PH_{2}O|||
+badge: left
+title-center: 3571
+id-right: 9192
+
+[Med1-09A2]
+template: hp65
+code: 99
+id: MED 1-09A2
+title: RESPIRATORY GAS CONVERSIONS
+edge: GAS 2
+edge-center: yes
+n: Pʙᴀʀ|ATPS|BTPS|STPD|→
+badge: left
+title-center: 3583
+id-right: 9274
+
+[Med1-10A1]
+template: hp65
+code: 100
+id: MED 1-10A1
+title: VENTILATOR SETUP (RADFORD)
+edge: RAD 1
+edge-center: yes
+n: WT|SEX|RATE|→TVbas|DSv→TVc
+badge: left
+title-center: 3601
+id-right: 9133
+
+[Med1-10A2]
+template: hp65
+code: 101
+id: MED 1-10A2
+title: VENTILATOR SETUP CORRECTIONS
+edge: RAD 2
+edge-center: yes
+n: TEMP|ALT|ACTIVE|TRACH|MET ACID
+badge: left
+title-center: 3620
+id-right: 9257
+
+[Med1-11A]
+template: hp65
+code: 102
+id: MED 1-11A
+title: PaCO_{2} NORMALIZATION (SUWA)
+edge: SUWA
+edge-center: yes
+n: WT|PaCO_{2}|P\bar{E}CO_{2}|TV|DSp→DSadd
+badge: left
+title-center: 3603
+id-right: 8939
+
+[Med1-12A]
+template: hp65
+code: 103
+id: MED 1-12A
+title: BLOOD ACID-BASE STATUS
+edge: ACID
+edge-center: yes
+n: PCO_{2}|pH|HGB|→TCO_{2}|→BE
+badge: left
+title-center: 3589
+id-right: 8970
+
+[Med1-13A]
+template: hp65
+code: 104
+id: MED 1-13A
+title: VIRTUAL PO_{2}
+edge: VPO_{2}
+edge-center: yes
+n: →RCL\\PO_{2}|PO_{2}|PCO_{2}|pH|BT→VPO_{2}
+badge: left
+title-center: 3608
+id-right: 8957
+
+[Med1-14A]
+template: hp65
+code: 105
+id: MED 1-14A
+title: O_{2} SATURATION AND CONTENT
+edge: SAT
+edge-center: yes
+n: PO_{2}|SAT|HGB→CONT|CaO_{2}|CvO_{2}
+badge: left
+title-center: 3595
+id-right: 8987
+
+[Med1-15A]
+template: hp65
+code: 106
+id: MED 1-15A
+title: ANAEROBIC PCO_{2} AND pH CHANGE
+edge: ΔpH
+edge-center: yes
+n: →RCL\\PCO_{2}|PCO_{2}\\(37°)|pH\\(37°)|BT→PCO_{2}\\(BT)|→pH\\(BT)
+badge: left
+title-center: 3540
+id-right: 8966
+
+[Med1-16A]
+template: hp65
+code: 107
+id: MED 1-16A
+title: ANAEROBIC PO_{2} CHANGE
+edge: ΔPO_{2}
+edge-center: yes
+n: →RCL\\SAT|SAT|PO2\\(37°)|BT→PO_{2}\\(BT)|
+badge: left
+title-center: 3588
+id-right: 8976
+
+[Med1-17A]
+template: hp65
+code: 108
+id: MED 1-17A
+title: DEAD SPACE FRACTION
+edge: Vᴅ/Vᴛ
+edge-center: yes
+n: \dot{V}CO_{2}|\dot{V}O_{2}|RQ|PaCO_{2}→\dot{V}ᴀ|\dot{V}ᴇ→\frac{Vᴅ}{Vᴛ}
+badge: left
+title-center: 3609
+id-right: 9002
+
+[Med1-18A]
+template: hp65
+code: 109
+id: MED 1-18A
+title: A-aO_{2} DIFFERENCE
+edge: A-a
+edge-center: yes
+n: PɪO_{2}|PaO_{2}|PaCO_{2}|RQ→A-a|→PᴀO_{2}
+badge: left
+title-center: 3516
+id-right: 8995
+
+[Med1-19A]
+template: hp65
+code: 110
+id: MED 1-19A
+title: PHYSIOLOGIC SHUNT AND FICK
+edge: PHYS
+edge-center: yes
+n: CᴀO_{2}|CaO_{2}|CvO_{2}|\dot{V}O_{2}→CO|→SHUNT
+badge: left
+title-center: 3580
+id-right: 9046
+
+[Med1-20A]
+template: hp65
+code: 111
+id: MED 1-20A
+title: DUBOIS BODY SURFACE AREA
+edge: BSA
+edge-center: yes
+n: HT|WT|→BSA|→RCL\\CO|CO→CI
+badge: left
+title-center: 3575
+id-right: 9047
+
+[Med1-21A]
+template: hp65
+code: 112
+id: MED 1-21A
+title: BOYD BODY SURFACE AREA
+edge: BOYD
+edge-center: yes
+n: HT|WT|→BSA|→RCL\\CO|CO→CI
+badge: left
+title-center: 3580
+id-right: 8982
+
+[Med1-22A]
+template: hp65
+code: 113
+id: MED 1-22A
+title: DYE CURVE CARDIAC OUTPUT
+edge: DYE
+edge-center: yes
+n: \large{▵}t|DC→A|CAL|DOSE→CO|
+badge: left
+title-center: 3563
+id-right: 9084
+
+[Med1-23A]
+template: hp65
+code: 114
+id: MED 1-23A
+title: FICK CARDIAC OUTPUT
+edge: FICK
+edge-center: yes
+n: CaO_{2}|CvO_{2}|\dot{V}O_{2}→CO|BSA→CI|HR→SV
+badge: left
+title-center: 3601
+id-right: 9134
+
+[Med1-24A]
+template: hp65
+code: 115
+id: MED 1-24A
+title: VALVE AREA
+edge: VALVE
+edge-center: yes
+n: SEP\\DFP|\large{▵}P|→\large{\bar{▵\small{P}}}|R-R|CO→A
+badge: left
+title-center: 3574
+id-right: 9049
+
+[Med1-25A]
+template: hp65
+code: 116
+id: MED 1-25A
+title: ANATOMIC SHUNTS
+edge: ANA
+edge-center: yes
+n: R-SYST|R-PUL|L-PUL|L-SYST|→SHUNTS
+badge: left
+title-center: 3633
+id-right: 9061
+
+[Med1-26A]
+template: hp65
+code: 117
+id: MED 1-26A
+title: CONTRACTILITY
+edge: Vᴍᴀx
+edge-center: yes
+n: \large{▵}t|Pɴ|→\stack{MAX}{dP/dt}|→\stack{MAX}{dP/dt/P}|→Vᴍᴀx
+badge: left
+title-center: 3621
+id-right: 9073
+
+[Med1-27A]
+template: hp65
+code: 118
+id: MED 1-27A
+title: STROKE WORK
+edge: WORK
+edge-center: yes
+n: Pꜱʏꜱ|→\bar{P}|R-R|CO→SW|BSA→SWI
+badge: left
+title-center: 3611
+id-right: 9050

@@ -1,0 +1,275 @@
+# HP-67/97 cards drawn as vector art (README.md). Titles, printed IDs and labels as
+# printed on the card, transcribed from the manual scans (pacs/card-art sidecars name each scan).
+# Two spaces where the card prints a wide gap; ➔ where it prints the large arrow. Markup: _{sub} ^{sup} \bar{x} \vec{V}; "|" separates keys A-E; f: is the gold (shifted) row,
+# n: the white row. pac: and card: give the code the white squares print (README.md); graphic lines are
+# measured on the scan by tools/card_vector.py.
+
+[CL17]
+id: CL1-17A
+pac: 6
+card: 17
+title: CHI-SQUARE  TEST  AND  DISTRIBUTION
+f: PRINT?|O_{k}(Σ−)|O_{k}↑E_{k}(Σ−)|x→f(x)|x→P(x)
+n: START|O_{i}(Σ+)|O_{i}↑E_{i}(Σ+)|→χ^{2}; E|ν→Γ(ν/2)
+
+[CL16]
+id: CL1-16A
+pac: 6
+card: 16
+title: BASIC  STATISTICS
+f: PRINT?|x_{k}(Σ−)|f_{k}↑x_{k}(Σ−)||
+n: START|x_{i}(Σ+)|f_{i}↑x_{i}(Σ+)|→\bar{x},s|→s_{\bar{x}},CV
+
+[CL01]
+id: CL1-01A
+pac: 6
+card: 1
+title: BEER’S  LAW
+f: CLEAR||PTNT  #|P  OFF?|REPRINT
+n: A→%T|%T→A|+%T_{S}(−A_{S})|+%T_{u}(−A_{u})|c_{S}→c_{u}
+
+[CL01-2]
+id: CL1-01A
+pac: 6
+card: 1
+title: BEER’S  LAW
+f: CLEAR||PTNT  #|P  OFF?|REPRINT
+n: A→%T|%T→A|+%T_{S}(−A_{S})|+%T_{u}(−A_{u})|c_{S}→c_{u}
+
+[CL02]
+id: CL1-02A
+pac: 6
+card: 2
+title: PROTEIN  ELECTROPHORESIS
+f: ||PTNT #|P OFF?|REPRINT
+n: START|FRAC|→%|TOT P→g|→A/G
+
+[CL02-2]
+id: CL1-02A
+pac: 6
+card: 2
+title: PROTEIN  ELECTROPHORESIS
+f: ||PTNT #|P OFF?|REPRINT
+n: START|FRAC|→%|TOT P→g|→A/G
+
+[CL03]
+id: CL1-03A
+pac: 6
+card: 3
+title: LDH  ISOENZYMES
+f: ||PTNT #|P OFF?|REPRINT
+n: START|LDH|→%||
+
+[CL03-2]
+id: CL1-03A
+pac: 6
+card: 3
+title: LDH  ISOENZYMES
+f: ||PTNT #|P OFF?|REPRINT
+n: START|LDH|→%||
+
+[CL04]
+id: CL1-04A
+pac: 6
+card: 4
+title: BODY  SURFACE  AREA
+f: CLEAR||PTNT #|P OFF?|REPRINT
+n: HT (+cm)|WT (+kg)|→DUBOIS|→BOYD|
+
+[CL04-2]
+id: CL1-04A
+pac: 6
+card: 4
+title: BODY  SURFACE  AREA
+f: CLEAR||PTNT #|P OFF?|REPRINT
+n: HT (+cm)|WT (+kg)|→DUBOIS|→BOYD|
+
+[CL05]
+id: CL1-05A
+pac: 6
+card: 5
+title: UREA  CLEARANCE
+f: CLEAR|COR BSA?|PTNT #|P OFF?|REPRINT
+n: V↑t||U_{urea}|B_{urea}→C|→% mn
+trace: n B
+graphic: n B white M 3118 1508 L 3108 1510 3097 1505 3077 1467 3035 1345 3033 1327 3038 1314 3056 1315 3065 1327 3093 1414 3108 1446 3120 1438 3151 1333 3161 1319 3166 1316 3178 1316 3184 1322 3184 1345 3147 1461 3137 1485 3126 1502 Z M 3115 1298 L 3102 1300 3089 1286 3093 1269 3108 1259 3120 1265 3127 1281 3123 1292 Z
+
+[CL05-2]
+id: CL1-05A
+pac: 6
+card: 5
+title: UREA  CLEARANCE
+f: CLEAR|COR BSA?|PTNT #|P OFF?|REPRINT
+n: V↑t||U_{urea}|B_{urea}→C|→% mn
+trace: n B
+graphic: n B white M 3118 1508 L 3108 1510 3097 1505 3077 1467 3035 1345 3033 1327 3038 1314 3056 1315 3065 1327 3093 1414 3108 1446 3120 1438 3151 1333 3161 1319 3166 1316 3178 1316 3184 1322 3184 1345 3147 1461 3137 1485 3126 1502 Z M 3115 1298 L 3102 1300 3089 1286 3093 1269 3108 1259 3120 1265 3127 1281 3123 1292 Z
+
+[CL06]
+id: CL1-06A
+pac: 6
+card: 6
+title: CREATININE  CLEARANCE
+f: CLEAR|COR BSA?|PTNT #|P  OFF?|REPRINT
+n: V↑t||U_{creat}|P_{creat}→C|
+trace: n B
+graphic: n B white M 3104 1443 L 3094 1447 3082 1447 3071 1439 3066 1431 3018 1275 3017 1263 3024 1257 3036 1256 3047 1263 3076 1356 3088 1382 3100 1377 3140 1263 3158 1258 3165 1263 3165 1280 3152 1327 3117 1424 Z M 3106 1234 L 3100 1238 3088 1239 3077 1228 3076 1217 3084 1205 3094 1202 3107 1211 3111 1222 Z
+
+[CL07]
+id: CL1-07A
+pac: 6
+card: 7
+title: AMNIOTIC  FLUID  ASSAY
+f: CLEAR||PTNT #|P OFF?|REPRINT
+n: A_{365}|A_{550}|A_{450}→Δ|Wk → b|Zone
+
+[CL07-2]
+id: CL1-07A
+pac: 6
+card: 7
+title: AMNIOTIC  FLUID  ASSAY
+f: CLEAR||PTNT #|P OFF?|REPRINT
+n: A_{365}|A_{550}|A_{450}→Δ|Wk → b|Zone
+
+[CL08]
+id: CL1-08A
+pac: 6
+card: 8
+title: BLOOD  ACID-BASE  STATUS
+f: CLEAR||PTNT #|P OFF?|REPRINT
+n: BT|PCO_{2}|pH|→TCO_{2}|Hgb→BE;...
+
+[CL08-2]
+id: CL1-08A
+pac: 6
+card: 8
+title: BLOOD  ACID-BASE  STATUS
+f: CLEAR||PTNT #|P OFF?|REPRINT
+n: BT|PCO_{2}|pH|→TCO_{2}|Hgb→BE;...
+
+[CL09]
+id: CL1-09A
+pac: 6
+card: 9
+title: OXYGEN  SATURATION  AND  CONTENT
+f: CLEAR|→RCL  BT|PTNT  #|P OFF?|REPRINT
+n: BT|PCO_{2}|pH|PO_{2}→Sat|Hgb → Cont
+
+[CL09-2]
+id: CL1-09A
+pac: 6
+card: 9
+title: OXYGEN  SATURATION  AND  CONTENT
+f: CLEAR|→RCL  BT|PTNT  #|P OFF?|REPRINT
+n: BT|PCO_{2}|pH|PO_{2}→Sat|Hgb → Cont
+
+[CL10]
+id: CL1-10A
+pac: 6
+card: 10
+title: RED  CELL  INDICES
+f: CLEAR||PTNT  #|P OFF?|REPRINT
+n: COUNT|HCT (%)|Hgb→MCV|→MCH|→MCHC
+
+[CL11]
+id: CL1-11A
+pac: 6
+card: 11
+title: TOTAL  BLOOD  VOLUME
+f: CLEAR||PTNT  #|P OFF?|REPRINT
+n: BCK|V  INJ|STD  DIL|STD CPM|CPM→TBV
+
+[CL12]
+id: CL1-12A
+pac: 6
+card: 12
+title: SCHILLING  TEST
+f: CLEAR||PTNT  #|P  OFF?|REPRINT
+n: BCK|STD  DIL|STD  CPM|U  VOL|U CPM→%
+
+[CL13]
+id: CL1-13A
+pac: 6
+card: 13
+title: THYROID  UPTAKE
+f: RAD C↑BK|PRE  SD↑D|PTNT #|P OFF?|REPRINT
+n: STD CPM|STD BCK|PT CPM|PT  BCK|→% UP
+
+[CL13-2]
+id: CL1-13A
+pac: 6
+card: 13
+title: THYROID  UPTAKE
+f: RAD C↑BK|PRE  SD↑D|PTNT #|P OFF?|REPRINT
+n: STD CPM|STD BCK|PT CPM|PT  BCK|→% UP
+
+[CL14]
+id: CL1-14A
+pac: 6
+card: 14
+title: RADIOACTIVE  DECAY
+f: ^{51}Cr|^{57}Co|^{99m}Tc|^{125}I|^{131}I
+n: ⇔A_{0}|⇔t (DD.HH)|⇔A|# (1-9)|^{137}Cs
+
+[CL14-2]
+id: CL1-14A
+pac: 6
+card: 14
+title: RADIOACTIVE  DECAY
+f: ^{51}Cr|^{57}Co|^{99m}Tc|^{125}I|^{131}I
+n: ⇔A_{0}|⇔t (DD.HH)|⇔A|# (1-9)|^{137}Cs
+
+[CL15]
+id: CL1-15A
+pac: 6
+card: 15
+title: RADIOMMUNOASSAY
+f: →r,m,b|UNKN  B|→Conc.|PRINT?|PLOT?
+n: START|NSB;→\bar{NSB}|B_{0};→\bar{B}_{0}|STD  B|Conc.
+
+[CL15-2]
+id: CL1-15A
+pac: 6
+card: 15
+title: RADIOMMUNOASSAY
+f: →r,m,b|UNKN  B|→Conc.|PRINT?|PLOT?
+n: START|NSB;→\bar{NSB}|B_{0};→\bar{B}_{0}|STD  B|Conc.
+
+[CL17-2]
+id: CL1-17A
+pac: 6
+card: 17
+title: CHI-SQUARE  TEST  AND  DISTRIBUTION
+f: PRINT?|O_{k}(Σ−)|O_{k}↑E_{k}(Σ−)|x→f(x)|x→P(x)
+n: START|O_{i}(Σ+)|O_{i}↑E_{i}(Σ+)|→χ^{2}; E|ν→Γ(ν/2)
+
+[CL18]
+id: CL1-18A
+pac: 6
+card: 18
+title: t  STATISTICS
+f: PRINT?|x_{k}↑y_{k}(Σ−)||x_{k},y_{k}(Σ−)|d
+n: START|x_{i}↑y_{i}(Σ+)|→t:df,\bar{D},S_{D}|x_{i},y_{i}(Σ+)|→t: df
+
+[CL18-2]
+id: CL1-18A
+pac: 6
+card: 18
+title: t  STATISTICS
+f: PRINT?|x_{k}↑y_{k}(Σ−)||x_{k},y_{k}(Σ−)|d
+n: START|x_{i}↑y_{i}(Σ+)|→t:df,\bar{D},S_{D}|x_{i},y_{i}(Σ+)|→t: df
+
+[CL19]
+id: CL1-19A
+pac: 6
+card: 19
+title: t  DISTRIBUTION
+f: ||||
+n: ν|x→f(x)|x→P(x)|x→I(x)|PRINT?
+
+[CL19-2]
+id: CL1-19A
+pac: 6
+card: 19
+title: t  DISTRIBUTION
+f: ||||
+n: ν|x→f(x)|x→P(x)|x→I(x)|PRINT?

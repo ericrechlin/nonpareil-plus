@@ -1,0 +1,466 @@
+# HP-65 cards drawn as vector art (README.md): white printing on a black card. Title,
+# printed ID, the short name down the right edge (edge:) and the A-E labels as printed on the
+# card, transcribed from the manual scans. A label's second line follows \\; \box{x} is a boxed
+# label. Markup: _{sub} ^{sup} \bar{x} \vec{V} \hat{V}. badge:, title-center: and id-right: are
+# measured on the scan by tools/card_vector.py. Blocks with code: were checked against
+# photographs of physical cards.
+
+[Math2-01A]
+template: hp65
+code: 41
+id: MATH 2-01A
+title: OCTAL ARITHMETIC
+edge: 
+n: +|−|×|÷|
+badge: right
+title-center: 3596
+id-right: 9275
+
+[Math2-02A]
+template: hp65
+code: 42
+id: MATH 2-02A
+title: INTEGER BASE CONVERSION
+edge: 
+n: ||||
+badge: right
+title-center: 3627
+id-right: 9387
+
+[Math2-03A]
+template: hp65
+code: 43
+id: MATH 2-03A
+title: BASE CONVERSION
+edge: 
+n: ||||
+badge: right
+title-center: 3632
+id-right: 9421
+
+[Math2-04A]
+template: hp65
+code: 44
+id: MATH 2-04A
+title: COMPLEX ARITHMETIC
+edge: 
+n: +|−|×|÷|\var{x}≷\var{y}
+badge: right
+title-center: 3655
+id-right: 9443
+
+[Math2-05A]
+template: hp65
+code: 45
+id: MATH 2-05A
+title: COMPLEX FUNCTIONS
+edge: 
+n: ∣\var{z}∣|\var{z}^{2}|√\var{z}|^{1}/\var{z}|\var{x}≷\var{y}
+diagram: Math2-05A
+badge: right
+title-center: 3601
+id-right: 9386
+graphic: n C white winding M 4832 846 L 5130 846 5130 910 5110 910 5110 865 4832 865 Z
+
+[Math2-06A]
+template: hp65
+code: 46
+id: MATH 2-06A
+title: COMPLEX FUNCTIONS
+edge: 
+n: \var{z}^{n}|\var{z}^{\frac{1}{n}}|\var{x}≷\var{y}||
+badge: right
+title-center: 3615
+id-right: 9420
+
+[Math2-07A]
+template: hp65
+code: 47
+id: MATH 2-07A
+title: COMPLEX FUNCTIONS
+edge: 
+n: e^{\var{z}}|LN \var{z}|a^{\var{z}}|LOG_{a}\var{z}|\var{x}≷\var{y}
+badge: right
+title-center: 3604
+id-right: 9387
+
+[Math2-08A]
+template: hp65
+code: 48
+id: MATH 2-08A
+title: COMPLEX FUNCTIONS
+edge: 
+n: \var{z}^{w}|\var{z}^{\frac{1}{w}}|LOG_{\var{z}} w|\var{x}≷\var{y}|
+badge: right
+title-center: 3604
+id-right: 9370
+
+[Math2-09A]
+template: hp65
+code: 49
+id: MATH 2-09A
+title: COMPLEX TRIGONOMETRIC\\AND HYPERBOLIC FUNCTIONS
+edge: 
+n: SIN \var{z}|SINH \var{z}|CSC \var{z}|CSCH \var{z}|
+badge: right
+title-center: 3602
+id-right: 9392
+
+[Math2-10A]
+template: hp65
+code: 50
+id: MATH 2-10A
+title: COMPLEX TRIGONOMETRIC\\AND HYPERBOLIC FUNCTIONS
+edge: 
+n: COS \var{z}|COSH \var{z}|SEC \var{z}|SECH \var{z}|
+badge: right
+title-center: 3573
+id-right: 9274
+
+[Math2-11A]
+template: hp65
+code: 51
+id: MATH 2-11A
+title: COMPLEX TRIGONOMETRIC\\AND HYPERBOLIC FUNCTIONS
+edge: 
+n: TAN \var{z}|TANH \var{z}|COT \var{z}|COTH \var{z}|
+badge: right
+title-center: 3599
+id-right: 9226
+
+[Math2-12A]
+template: hp65
+code: 52
+id: MATH 2-12A
+title: COMPLEX INVERSE TRIGONOMETRIC\\AND HYPERBOLIC FUNCTIONS
+edge: 
+n: SIN^{-1}\var{z}|SINH^{-1}\var{z}|CSC^{-1}\var{z}|CSCH^{-1}\var{z}|
+badge: right
+title-center: 3602
+id-right: 9317
+
+[Math2-13A]
+template: hp65
+code: 53
+id: MATH 2-13A
+title: COMPLEX INVERSE TRIGONOMETRIC\\AND HYPERBOLIC FUNCTIONS
+edge: 
+n: COS^{-1}\var{z}|COSH^{-1}\var{z}|SEC^{-1}\var{z}|SECH^{-1}\var{z}|
+badge: right
+title-center: 3646
+id-right: 9329
+
+[Math2-14A]
+template: hp65
+code: 54
+id: MATH 2-14A
+title: COMPLEX INVERSE TRIGONOMETRIC\\AND HYPERBOLIC FUNCTIONS
+edge: 
+n: TAN^{-1}\var{z}|TANH^{-1}\var{z}|COT^{-1}\var{z}|COTH^{-1}\var{z}|\var{x}≷\var{y}
+badge: right
+title-center: 3618
+id-right: 9289
+
+[Math2-15A]
+template: hp65
+code: 55
+id: MATH 2-15A
+title: POLYNOMIAL EVALUATION\\(COMPLEX)
+edge: 
+n: ||||
+badge: right
+title-center: 3616
+id-right: 9300
+
+[Math2-16A1]
+template: hp65
+code: 56
+id: MATH 2-16A1
+title: INTERSECTIONS OF A LINE\\AND A CONIC SECTION
+edge: 
+n: ||||
+badge: right
+title-center: 3603
+id-right: 9444
+
+[Math2-16A2]
+template: hp65
+code: 57
+id: MATH 2-16A2
+title: INTERSECTIONS OF A LINE\\AND A CONIC SECTION
+edge: 
+n: ||||
+badge: right
+title-center: 3599
+id-right: 9530
+
+[Math2-17A]
+template: hp65
+code: 58
+id: MATH 2-17A
+title: VECTOR PRODUCTS AND\\ANGLE BETWEEN VECTORS
+edge: 
+n: \var{x}_{1},\var{x}_{2},\var{x}_{3}|\var{y}_{1},\var{y}_{2},\var{y}_{3}|\vec{\var{x}}·\vec{\var{y}}|\vec{\var{x}}×\vec{\var{y}}|
+badge: right
+title-center: 3636
+id-right: 9267
+
+[Math2-18A]
+template: hp65
+code: 59
+id: MATH 2-18A
+title: PARTIAL SUM AND\\PARTIAL PRODUCT
+edge: 
+n: Σ|Π|||
+badge: right
+title-center: 3654
+id-right: 9325
+
+[Math2-19A1]
+template: hp65
+code: 60
+id: MATH 2-19A1
+title: 
+edge: 
+n: ||||
+diagram: Math2-19A1
+badge: right
+title-center: 3394
+id-right: 9465
+graphic: title white winding M 4614 1032 L 4619 1035 4626 1038 4632 1041 4637 1041 4641 1039 4646 1034 4652 1028 4658 1019 4663 1009 4668 997 4673 983 4679 964 4686 941 4694 913 4701 882 4709 850 4716 816 4724 778 4732 739 4740 700 4748 661 4757 621 4766 580 4776 540 4786 499 4796 457 4807 416 4817 380 4828 349 4838 321 4848 298 4858 277 4869 260 4880 248 4890 238 4901 231 4911 226 4922 223 4933 222 4943 224 4952 229 4959 237 4965 244 4968 248 4956 258 4952 254 4947 248 4942 243 4937 240 4932 240 4925 240 4918 243 4911 247 4905 254 4898 263 4891 274 4884 289 4877 309 4870 332 4862 359 4855 390 4846 426 4838 466 4829 509 4820 550 4811 590 4802 631 4793 671 4784 710 4775 749 4766 788 4757 825 4747 860 4737 893 4727 923 4716 951 4707 974 4698 993 4690 1008 4682 1020 4674 1031 4666 1040 4658 1048 4649 1054 4639 1057 4629 1057 4619 1053 4611 1049 4606 1046 Z M 4629 1039 L 4629 1043 4628 1046 4626 1050 4623 1053 4621 1055 4617 1057 4614 1058 4610 1058 4606 1058 4603 1057 4599 1055 4597 1053 4594 1050 4592 1046 4591 1043 4591 1039 4591 1035 4592 1032 4594 1029 4597 1026 4599 1023 4603 1022 4606 1020 4610 1020 4614 1020 4617 1022 4621 1023 4623 1026 4626 1029 4628 1032 4629 1035 Z M 4981 253 L 4981 257 4980 260 4978 264 4975 267 4973 269 4969 271 4966 272 4962 272 4958 272 4955 271 4951 269 4949 267 4946 264 4944 260 4943 257 4943 253 4943 249 4944 246 4946 243 4949 240 4951 237 4955 236 4958 234 4962 234 4966 234 4969 236 4973 237 4975 240 4978 243 4980 246 4981 249 Z
+legend: graphic white 645 786 194 GAUSSIAN QUADRATURE FOR
+legend: graphic white 4735 1100 230 a
+legend: graphic white 4995 525 220 b
+legend: graphic white 5190 786 238 f(x)dx
+
+[Math2-19A2]
+template: hp65
+code: 61
+id: MATH 2-19A2
+title: 
+edge: 
+n: ||||
+diagram: Math2-19A2
+badge: right
+title-center: 3376
+id-right: 9573
+graphic: title white winding M 4614 1032 L 4619 1035 4626 1038 4632 1041 4637 1041 4641 1039 4646 1034 4652 1028 4658 1019 4663 1009 4668 997 4673 983 4679 964 4686 941 4694 913 4701 882 4709 850 4716 816 4724 778 4732 739 4740 700 4748 661 4757 621 4766 580 4776 540 4786 499 4796 457 4807 416 4817 380 4828 349 4838 321 4848 298 4858 277 4869 260 4880 248 4890 238 4901 231 4911 226 4922 223 4933 222 4943 224 4952 229 4959 237 4965 244 4968 248 4956 258 4952 254 4947 248 4942 243 4937 240 4932 240 4925 240 4918 243 4911 247 4905 254 4898 263 4891 274 4884 289 4877 309 4870 332 4862 359 4855 390 4846 426 4838 466 4829 509 4820 550 4811 590 4802 631 4793 671 4784 710 4775 749 4766 788 4757 825 4747 860 4737 893 4727 923 4716 951 4707 974 4698 993 4690 1008 4682 1020 4674 1031 4666 1040 4658 1048 4649 1054 4639 1057 4629 1057 4619 1053 4611 1049 4606 1046 Z M 4629 1039 L 4629 1043 4628 1046 4626 1050 4623 1053 4621 1055 4617 1057 4614 1058 4610 1058 4606 1058 4603 1057 4599 1055 4597 1053 4594 1050 4592 1046 4591 1043 4591 1039 4591 1035 4592 1032 4594 1029 4597 1026 4599 1023 4603 1022 4606 1020 4610 1020 4614 1020 4617 1022 4621 1023 4623 1026 4626 1029 4628 1032 4629 1035 Z M 4981 253 L 4981 257 4980 260 4978 264 4975 267 4973 269 4969 271 4966 272 4962 272 4958 272 4955 271 4951 269 4949 267 4946 264 4944 260 4943 257 4943 253 4943 249 4944 246 4946 243 4949 240 4951 237 4955 236 4958 234 4962 234 4966 234 4969 236 4973 237 4975 240 4978 243 4980 246 4981 249 Z
+legend: graphic white 645 786 194 GAUSSIAN QUADRATURE FOR
+legend: graphic white 4735 1100 230 a
+legend: graphic white 4995 525 220 b
+legend: graphic white 5190 786 238 f(x)dx
+
+[Math2-20A]
+template: hp65
+code: 62
+id: MATH 2-20A
+title: 
+edge: 
+n: ||||
+diagram: Math2-20A
+badge: right
+title-center: 3440
+id-right: 9403
+graphic: title white winding M 4614 1032 L 4619 1035 4626 1038 4632 1041 4637 1041 4641 1039 4646 1034 4652 1028 4658 1019 4663 1009 4668 997 4673 983 4679 964 4686 941 4694 913 4701 882 4709 850 4716 816 4724 778 4732 739 4740 700 4748 661 4757 621 4766 580 4776 540 4786 499 4796 457 4807 416 4817 380 4828 349 4838 321 4848 298 4858 277 4869 260 4880 248 4890 238 4901 231 4911 226 4922 223 4933 222 4943 224 4952 229 4959 237 4965 244 4968 248 4956 258 4952 254 4947 248 4942 243 4937 240 4932 240 4925 240 4918 243 4911 247 4905 254 4898 263 4891 274 4884 289 4877 309 4870 332 4862 359 4855 390 4846 426 4838 466 4829 509 4820 550 4811 590 4802 631 4793 671 4784 710 4775 749 4766 788 4757 825 4747 860 4737 893 4727 923 4716 951 4707 974 4698 993 4690 1008 4682 1020 4674 1031 4666 1040 4658 1048 4649 1054 4639 1057 4629 1057 4619 1053 4611 1049 4606 1046 Z M 4629 1039 L 4629 1043 4628 1046 4626 1050 4623 1053 4621 1055 4617 1057 4614 1058 4610 1058 4606 1058 4603 1057 4599 1055 4597 1053 4594 1050 4592 1046 4591 1043 4591 1039 4591 1035 4592 1032 4594 1029 4597 1026 4599 1023 4603 1022 4606 1020 4610 1020 4614 1020 4617 1022 4621 1023 4623 1026 4626 1029 4628 1032 4629 1035 Z M 4981 253 L 4981 257 4980 260 4978 264 4975 267 4973 269 4969 271 4966 272 4962 272 4958 272 4955 271 4951 269 4949 267 4946 264 4944 260 4943 257 4943 253 4943 249 4944 246 4946 243 4949 240 4951 237 4955 236 4958 234 4962 234 4966 234 4969 236 4973 237 4975 240 4978 243 4980 246 4981 249 Z
+legend: graphic white 645 786 194 GAUSSIAN QUADRATURE FOR
+legend: graphic white 4735 1100 230 a
+legend: graphic white 5010 530 340 ∞
+legend: graphic white 5280 786 238 f(x)dx
+
+[Math2-21A]
+template: hp65
+code: 63
+id: MATH 2-21A
+title: BESSEL FUNCTION  J_{n}(x)
+edge: 
+n: J_{n}(x)||||
+badge: right
+title-center: 3555
+id-right: 9317
+
+[Math2-22A]
+template: hp65
+code: 64
+id: MATH 2-22A
+title: KELVIN FUNCTIONS
+edge: 
+n: ||||
+badge: right
+title-center: 3602
+id-right: 9392
+
+[Math2-23A]
+template: hp65
+code: 65
+id: MATH 2-23A
+title: EULER ϕ FUNCTION
+edge: 
+n: ϕ(n)||||
+badge: right
+title-center: 3658
+id-right: 9398
+
+[Math2-24A1]
+template: hp65
+code: 66
+id: MATH 2-24A1
+title: GAMMA FUNCTION
+edge: 
+n: ||||
+badge: right
+title-center: 3608
+id-right: 9540
+
+[Math2-24A2]
+template: hp65
+code: 67
+id: MATH 2-24A2
+title: GAMMA FUNCTION
+edge: 
+n: ||||
+badge: right
+title-center: 3605
+id-right: 9653
+
+[Math2-25A]
+template: hp65
+code: 68
+id: MATH 2-25A
+title: INCOMPLETE GAMMA FUNCTION
+edge: 
+n: γ(a,\var{x})||||
+badge: right
+title-center: 3611
+id-right: 9376
+
+[Math2-26A]
+template: hp65
+code: 69
+id: MATH 2-26A
+title: ERROR FUNCTION AND\\COMPLEMENTARY ERROR FUNCTION
+edge: 
+n: erf \var{x}||||
+badge: right
+title-center: 3638
+id-right: 9415
+
+[Math2-27A]
+template: hp65
+code: 70
+id: MATH 2-27A
+title: CONFLUENT\\HYPERGEOMETRIC FUNCTION
+edge: 
+n: M||||
+badge: right
+title-center: 3629
+id-right: 9398
+
+[Math2-28A]
+template: hp65
+code: 71
+id: MATH 2-28A
+title: GAUSSIAN\\HYPERGEOMETRIC FUNCTION
+edge: 
+n: F||||
+badge: right
+title-center: 3669
+id-right: 9432
+
+[Math2-29A]
+template: hp65
+code: 72
+id: MATH 2-29A
+title: CHEBYSHEV POLYNOMIAL
+edge: 
+n: T_{n}(\var{x})||||
+badge: right
+title-center: 3668
+id-right: 9415
+
+[Math2-30A]
+template: hp65
+code: 73
+id: MATH 2-30A
+title: LEGENDRE POLYNOMIAL
+edge: 
+n: P_{n}(\var{x})||||
+badge: right
+title-center: 3611
+id-right: 9415
+
+[Math2-31A]
+template: hp65
+code: 74
+id: MATH 2-31A
+title: HERMITE POLYNOMIAL
+edge: 
+n: H_{n}(\var{x})||||
+badge: right
+title-center: 3554
+id-right: 9311
+
+[Math2-32A]
+template: hp65
+code: 75
+id: MATH 2-32A
+title: LAGUERRE POLYNOMIAL
+edge: 
+n: L_{n}(\var{x})||||
+badge: right
+title-center: 3635
+id-right: 9381
+
+[Math2-33A]
+template: hp65
+code: 76
+id: MATH 2-33A
+title: SINE INTEGRAL
+edge: 
+n: Si(\var{x})||||
+badge: right
+title-center: 3660
+id-right: 9386
+
+[Math2-34A]
+template: hp65
+code: 77
+id: MATH 2-34A
+title: COSINE INTEGRAL
+edge: 
+n: Ci (\var{x})||||
+badge: right
+title-center: 3660
+id-right: 9425
+
+[Math2-35A]
+template: hp65
+code: 78
+id: MATH 2-35A
+title: EXPONENTIAL INTEGRAL
+edge: 
+n: Ei (\var{x})||||
+badge: right
+title-center: 3630
+id-right: 9391
+
+[Math2-36A]
+template: hp65
+code: 79
+id: MATH 2-36A
+title: FRESNEL INTEGRALS
+edge: 
+n: C (\var{x})|S (\var{x})|||
+badge: right
+title-center: 3613
+id-right: 9413
+
+[Math2-37A]
+template: hp65
+code: 80
+id: MATH 2-37A
+title: COMPLETE ELLIPTIC INTEGRALS
+edge: 
+n: CEI||||
+badge: right
+title-center: 3620
+id-right: 9365

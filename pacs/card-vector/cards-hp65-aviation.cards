@@ -1,0 +1,403 @@
+# HP-65 cards drawn as vector art (README.md): white printing on a black card. Title,
+# printed ID, the short name down the right edge (edge:) and the A-E labels as printed on the
+# card, transcribed from the manual scans. A label's second line follows \\; \box{x} is a boxed
+# label. Markup: _{sub} ^{sup} \bar{x} \vec{V} \hat{V}. badge:, title-center: and id-right: are
+# measured on the scan by tools/card_vector.py. Blocks with code: were checked against
+# photographs of physical cards.
+
+[AV1-01A]
+template: hp65
+code: 455
+star: yes
+id: AV 1-01B
+title: AIRCRAFT FLIGHT PLAN WITH WIND
+edge: FLT PLN
+edge-center: yes
+n: FUEL\\TAS|WIND\\V|C→HDG\\→GS|LEG→t\\→TTL t|→LEG\\FUEL
+badge: left
+title-center: 3397
+id-right: 8479
+
+[AV1-02A]
+template: hp65
+code: 297
+star: yes
+id: AV 1-02A
+title: FLIGHT MANAGEMENT
+edge: FLT MNG
+edge-center: yes
+n: ↓\\TIME|↓\\DST (FUL)|↓\\GS (FC)|RCL\\A,B,C|
+badge: left
+title-center: 3595
+id-right: 8493
+
+[AV1-03A]
+template: hp65
+code: 298
+star: yes
+id: AV 1-03A
+title: PREDICTING FREEZING LEVELS
+edge: PFL
+edge-center: yes
+n: °C|°F|ALT|→FLD|→FLW
+badge: left
+title-center: 3317
+id-right: 8536
+
+[AV1-04A]
+template: hp65
+code: 299
+star: yes
+id: AV 1-04A
+title: GENERAL AIRCRAFT WEIGHT\\AND BALANCE
+edge: G-WB
+edge-center: yes
+n: ↓\\WT|↓\\ARM|↓\\MOM|CALC|DEL NXT\\SET
+badge: left
+title-center: 3206
+id-right: 8479
+
+[AV1-06A]
+template: hp65
+code: 301
+star: yes
+id: AV 1-06A
+title: TURN PERFORMANCE
+edge: TURN
+edge-center: yes
+n: TAS|STALL|BANK|→G\\→STALL|→DIA\\→TIME
+badge: left
+title-center: 2952
+id-right: 8612
+
+[AV1-07A]
+template: hp65
+code: 302
+star: yes
+id: AV 1-07A
+title: RATE OF CLIMB AND DESCENT
+edge: ROC
+edge-center: yes
+n: TAS|\large{▵} ALT|↓\\DIST|↓\\ROC|CALC
+badge: left
+title-center: 3262
+id-right: 8453
+
+[AV1-08A]
+template: hp65
+code: 303
+star: yes
+id: AV 1-08A
+title: HEAD WINDS AND CROSS WINDS
+edge: HD/CR
+edge-center: yes
+n: V|HDG|DDD.KK|→HEAD\\(+↓,−↑)|→RT CRS\\(+←,→−)
+badge: left
+title-center: 3428
+id-right: 8559
+
+[AV1-09A]
+template: hp65
+code: 304
+star: yes
+id: AV 1-09A
+title: FLIGHT PLANNING AND\\FLIGHT VERIFICATION
+edge: FLT PLN
+edge-center: yes
+n: TO,ATA\\→LEG t|→GS|GS|DIST|→ETA
+badge: left
+title-center: 3542
+id-right: 8440
+
+[AV1-10A]
+template: hp65
+code: 305
+star: yes
+id: AV 1-10A
+title: DETERMINING IN-FLIGHT WINDS
+edge: FLT WIND
+edge-center: yes
+n: V|MC.TAS|t_{1},t_{2}|DIST|STEER\\→DDD.KKK
+badge: left
+title-center: 3296
+id-right: 8367
+
+[AV1-11A1]
+template: hp65
+code: 306
+star: yes
+id: AV 1-11A1
+title: STANDARD ATMOSPHERE (0-36089)
+edge: ATM 1
+edge-center: yes
+n: PALT|→T(°C)|→a/a_{0}|→P/P_{0}|→ρ/ρ_{0}
+badge: left
+title-center: 3388
+id-right: 8495
+
+[AV1-11A2]
+template: hp65
+code: 307
+star: yes
+id: AV 1-11A2
+title: STANDARD ATMOSPHERE\\(36089-82000)
+edge: ATM 2
+edge-center: yes
+n: PALT|→T(°C)|→a/a_{o}|→P/P_{o}|→ρ/ρ_{0}
+badge: left
+title-center: 3077
+id-right: 8697
+
+[AV1-12A]
+template: hp65
+code: 308
+id: AV 1-12A
+title: MACH NUMBER AND TRUE AIRSPEED
+edge: TAS
+edge-center: yes
+n: PALT\\→P/P_{0}|CAS\\→M|C_{T}|T(°C)\\→TAS|
+badge: left
+title-center: 3593
+id-right: 8457
+
+[AV1-13A]
+template: hp65
+code: 309
+star: yes
+id: AV 1-13A
+title: TRUE AIR TEMPERATURE &\\DENSITY ALTITUDE
+edge: DALT
+edge-center: yes
+n: M|C_{T}|IT\\→T|T|PALT\\→DALT
+badge: left
+title-center: 3222
+id-right: 8493
+
+[AV1-14A]
+template: hp65
+code: 310
+star: yes
+id: AV 1 -14A
+title: LOWEST USABLE FLIGHT LEVEL
+edge: LUFL
+edge-center: yes
+n: ASET|RCL\\ASET|→LUFL||
+badge: left
+title-center: 3325
+id-right: 8549
+
+[AV1-15A]
+template: hp65
+code: 311
+id: AV 1-15A
+title: GREAT CIRCLE PLOTTING
+edge: GCP
+edge-center: yes
+n: LAT|LNG|LNG_{I}\\→LAT_{I}||
+badge: left
+title-center: 3605
+id-right: 8468
+
+[AV1-16A]
+template: hp65
+code: 312
+id: AV 1-16A
+title: RHUMBLINE NAVIGATION
+edge: RHUM
+edge-center: yes
+n: LAT|LNG|→DIST|→HDG|
+badge: left
+title-center: 3569
+id-right: 8385
+
+[AV1-17A]
+template: hp65
+code: 313
+star: yes
+id: AV 1-17A
+title: GREAT CIRCLE NAVIGATION
+edge: GCN
+edge-center: yes
+n: LAT|LNG|→DIST|→HDG|
+badge: left
+title-center: 3134
+id-right: 8402
+
+[AV1-18A]
+template: hp65
+code: 454
+id: AV 1-18C
+title: POSITION GIVEN HEADING,\\SPEED, AND TIME
+edge: POS
+edge-center: yes
+n: LAT_{S}\\LNG_{S}|HDG|SPEED|TIME\\→LNG_{D}→LAT_{D}|
+badge: left
+title-center: 3606
+id-right: 8407
+
+[AV1-19A]
+template: hp65
+code: 315
+star: yes
+id: AV 1-19A
+title: LINE OF SIGHT DISTANCE
+edge: L OF S
+edge-center: yes
+n: TER|XMTR|↓\\ALT|↓\\DIST|CALC
+badge: left
+title-center: 2986
+id-right: 8345
+
+[AV1-20A]
+template: hp65
+code: 316
+star: yes
+id: AV 1-20A
+title: POSITION BY TWO VORS
+edge: 2 VOR
+edge-center: yes
+n: R_{1}|R_{2}|DIST_{12}|HDG_{12}|→DIST
+badge: left
+title-center: 3575
+id-right: 8470
+
+[AV1-21A]
+template: hp65
+code: 317
+star: yes
+id: AV 1-21A
+title: NAVIGATION BY TWO VORS
+edge: 2 VOR NV
+edge-center: yes
+n: R_{1},R_{2}|DIST_{12}|HDG_{12}|HDG_{1D}\\DIST_{1D}|→HDG\\→DIST
+badge: left
+title-center: 3015
+id-right: 8413
+
+[AV1-22A]
+template: hp65
+code: 318
+star: yes
+id: AV 1-22A
+title: POSITION BY ONE VOR
+edge: 1 VOR
+edge-center: yes
+n: WIND\\V|HDG\\TAS|t_{1}\\t_{2}|R_{1}\\R_{2}|→DIST_{2}
+badge: left
+title-center: 2941
+id-right: 8464
+
+[AV1-23A]
+template: hp65
+code: 319
+star: yes
+id: AV 1-23A
+title: DME SPEED CORRECTION
+edge: DME
+edge-center: yes
+n: COURSE|TO\\RADIAL|DME SPD\\→GS|DIST|▵h\\→GS
+badge: left
+title-center: 3018
+id-right: 8481
+
+[AV1-24A]
+template: hp65
+code: 320
+star: yes
+id: AV 1-24A
+title: AVERAGE WIND VECTOR
+edge: AV WIND
+edge-center: yes
+n: WIND\\(DDD.KK)|LEG\\DIST|→AVE WIND\\(DDD.KK)||
+badge: left
+title-center: 2932
+id-right: 8436
+
+[AV1-25A]
+template: hp65
+code: 321
+star: yes
+id: AV 1-25A
+title: COURSE CORRECTION
+edge: C COR
+edge-center: yes
+n: DOC\\(+L,−R)|T DIST|DTCP\\(−D FLN)|H INI\\(−H FLN)|→HDG\\→DTG
+badge: left
+title-center: 2847
+id-right: 8453
+
+[AV1-27A]
+template: hp65
+code: 324
+star: yes
+id: AV 1-27A
+title: AZIMUTH OF SUNRISE\\AND SUNSET
+edge: AZ
+edge-center: yes
+n: DAY|MON|LAT|RISE|SET
+badge: left
+title-center: 2878
+id-right: 8447
+
+[AV1-28A]
+template: hp65
+code: 325
+star: yes
+id: AV 1-28A
+title: PILOT UNIT CONVERSIONS
+edge: UNITS
+edge-center: yes
+n: °F→°C|STAT\\→n.m.|LIT→\\GAL|GAS→\\LBS|\big{←}
+badge: left
+title-center: 3051
+id-right: 8472
+
+[AV1-26A1]
+template: hp65
+code: 322
+star: yes
+id: AV 1-26A1
+title: TIME OF SUNRISE
+edge: RISE
+edge-center: yes
+n: DAY|MO|LAT|LNG|→GMT
+badge: left
+title-center: 2716
+id-right: 8545
+
+[AV1-26A2]
+template: hp65
+code: 323
+star: yes
+id: AV 1-26A2
+title: TIME OF SUNSET
+edge: SET
+edge-center: yes
+n: DAY|MO|LAT|LNG|→GMT
+badge: left
+title-center: 2724
+id-right: 8693
+
+[AV1-29A]
+template: hp65
+code: 326
+id: AV 1-29A
+title: CUSTOMIZED UNIT CONVERSIONS
+edge: CST UNT
+edge-center: yes
+n: ||||
+badge: left
+title-center: 3539
+id-right: 8476
+
+[AV1-05A]
+template: hp65
+code: 300
+star: yes
+id: AV 1-05A
+title: CUSTOMIZED WEIGHT AND BALANCE
+edge: C-WB
+edge-center: yes
+n: FRONT|REAR|BAG|FUEL\\(gal)|→W,M,CG
+badge: left
+id-right: 8510
