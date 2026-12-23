@@ -1,0 +1,244 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' data:; worker-src blob:; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<link rel="icon" href="data:,">
+<title>@TITLE@</title>
+<style>
+  :root {
+    color-scheme: light dark; font: 15px system-ui, sans-serif;
+    --page: light-dark(#eee9df, #151515); --panel: light-dark(#f6f1e8, #222);
+    --text: light-dark(#28231d, #eee); --muted: light-dark(#544b40, #ccc);
+    --border: light-dark(#817263, #777); --control: light-dark(#e9e0d2, #353535);
+    --hover: light-dark(#e1d5c5, #454545); --focus: light-dark(#145181, #a9d1ff);
+    --selected: light-dark(#d8e6ed, #354453); --disabled: light-dark(#60574d, #aaa);
+    background: var(--page); color: var(--text);
+    scrollbar-color: var(--border) var(--control);
+  }
+  :root[data-theme="light"] { color-scheme: light }
+  :root[data-theme="dark"] { color-scheme: dark }
+  body { margin: 0; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr) auto }
+  header, .actions { display: flex; align-items: center; gap: .5rem }
+  header { grid-column: 1 / -1; padding: .35rem .55rem; background: var(--panel); white-space: nowrap }
+  header strong { font-size: .95rem; margin-right: .2rem; min-width: 0; white-space: normal; line-height: 1.15 }
+  .actions { flex-wrap: wrap }
+  .toolbar { display: flex; align-items: center; gap: .15rem; margin-left: auto }
+  .toolbar-button, #collapse-header, #expand-header {
+    display: inline-grid; place-items: center; color: var(--muted); background: transparent;
+    border: 1px solid transparent; border-radius: .35rem; min-height: 2rem }
+  .toolbar-button, #collapse-header { width: 2rem; padding: 0 }
+  .toolbar-button svg { width: 18px; height: 18px; fill: none; stroke: currentColor;
+    stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round }
+  header button:hover { background: var(--hover); color: var(--text) }
+  header button:is([aria-pressed="true"], [aria-expanded="true"]) {
+    color: var(--text); background: var(--selected); border-color: var(--border) }
+  :is(button, a, input, select, textarea, summary):focus-visible { outline: 2px solid var(--focus); outline-offset: 1px }
+  #collapse-header::before, #expand-header::before {
+    content: ""; width: 0; height: 0; border-inline: 4px solid transparent;
+    border-bottom: 5px solid currentColor }
+  #expand-header { position: fixed; z-index: 3; padding: 0; min-height: 0; color: #dedede;
+    width: var(--expand-size, 36px); height: var(--expand-size, 36px) }
+  #expand-header::before { transform: rotate(180deg); filter: drop-shadow(0 1px 1px #000) }
+  .toolbar #theme svg { display: none }
+  .toolbar #theme svg[data-icon="auto"],
+  :root[data-theme="light"] .toolbar #theme svg[data-icon="light"],
+  :root[data-theme="dark"] .toolbar #theme svg[data-icon="dark"] { display: block }
+  :root[data-theme] .toolbar #theme svg[data-icon="auto"] { display: none }
+  button:enabled, a, summary, select:enabled, input:is([type=checkbox], [type=range]):enabled { cursor: pointer }
+  @media (max-width: 515px) {
+    header { gap: .25rem; padding-inline: .35rem }
+    .toolbar { gap: .08rem }
+    .toolbar-button, #collapse-header { width: 1.75rem }
+    header strong { margin: 0 }
+  }
+  button, select, input, textarea { font: inherit }
+  button { padding: .2rem .5rem }
+  select, option, optgroup { color: var(--text); background: var(--control) }
+  select { border: 1px solid var(--border); border-radius: .25rem }
+  option:checked { color: var(--text); background: var(--selected) }
+  @supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar { background: var(--control) }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: .35rem }
+  }
+  a { color: var(--focus) }
+  main { grid-area: 2 / 1; display: grid; place-items: center; overflow: hidden; min-width: 0; position: relative }
+  canvas { display: block; touch-action: none; outline: none }
+  #face-frame { position: relative }
+@LOADINGSTYLE@
+  #face-shadow { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none }
+  :root[data-theme="dark"] #face-shadow { display: none }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) #face-shadow { display: none }
+  }
+  canvas:focus-visible:not(.pointer-focus) { outline: 2px solid var(--focus); outline-offset: -2px }
+  dialog { width: min(34rem, calc(100vw - 3rem)); max-height: 83dvh; overflow: auto; border: 1px solid var(--border);
+    border-radius: .4rem; background: var(--panel); color: inherit; padding: 1rem }
+  dialog::backdrop { background: #0009 }
+  dialog button, aside button { color: var(--text); background: var(--control); border: 1px solid var(--border);
+    border-radius: .3rem; padding: .3rem .6rem }
+  :is(dialog, aside) button:enabled:hover { background: var(--hover) }
+  :is(dialog, aside) :disabled { color: var(--disabled); background: var(--page); cursor: default }
+  h2 { font-size: 1.2rem; margin: 0 0 .9rem }
+  h3 { font-size: 1rem; margin: 1rem 0 .5rem }
+  fieldset { min-inline-size: 0; margin: 0 0 .85rem; border: 1px solid var(--border) }
+  .fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem }
+  .fields label { display: flex; align-items: center; justify-content: space-between; gap: .75rem }
+  .a11y-message { min-height: 1.4em; margin: .4em 0 }
+  .title { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .9rem }
+  .title h2 { margin: 0 }
+  #status { position: fixed; z-index: 1; bottom: .35rem; left: .5rem; right: .5rem; width: fit-content; max-width: calc(100% - 2rem);
+    background: var(--panel); padding: .45rem .65rem; border: 1px solid var(--border); border-radius: .25rem }
+  [hidden], #status:empty { display: none !important }
+  #sidebars { grid-area: 2 / 2; display: flex; min-height: 0 }
+  aside { overflow: auto; box-sizing: border-box; padding: .8rem;
+    width: clamp(20rem, 30vw, 27rem); background: var(--panel); border-left: 1px solid var(--border) }
+  #stack { width: 18rem }
+  #programs, #cards, #rear { display: flex; flex-direction: column }
+  #rear[data-wide] { width: clamp(20rem, 36vw, 38rem) }
+  #rear-view { flex: 1; min-height: 0; display: grid; place-items: center; contain: size }
+  #rear-picture { max-width: 100%; max-height: 100%; object-fit: contain }
+  #rear-status:empty { display: none }
+  #program-editor, #program-library { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: .5rem }
+  #program-changes { flex-wrap: nowrap }
+  #program-delete { margin-inline-start: auto }
+  #program-library select { min-height: 3.5rem }
+  #library-books { height: clamp(4.5rem, 28dvh, 15rem) }
+  #library-entries { flex: 1 }
+  #library-program-title { overflow-wrap: anywhere }
+  #library-source { align-self: start }
+  @media (max-width: 719px) {
+    #sidebars { position: fixed; z-index: 2; right: 0; top: var(--header-height, 3rem); bottom: 0 }
+    #sidebars aside, #rear[data-wide] { width: min(24rem, 95vw) }
+  }
+  #stack dl { display: grid; grid-template-columns: minmax(3.5rem, max-content) 1fr; align-items: baseline; gap: .25rem 1rem; margin: 0 }
+  #stack dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; font: .9rem/1.35 ui-monospace, monospace }
+  #stack h4 { margin: .5rem 0 .25rem; font-size: .9rem }
+  #stack .matrix { overflow: auto; max-height: 15rem }
+  #stack .matrix table { border-collapse: separate; border-spacing: 0; font: .9rem/1.35 ui-monospace, monospace }
+  #stack .matrix th { position: sticky; top: 0; font-weight: normal; color: var(--muted); background: var(--panel); padding: .1rem .4rem }
+  #stack .matrix th:first-child { left: 0 }
+  #stack .matrix tr + tr th { top: auto }
+  #stack .matrix td { padding: .1rem .5rem; white-space: pre }
+  #stack .flags { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .25rem }
+  #stack .flags > div { min-width: 0; text-align: center; background: var(--control); padding: .2em 0; border-radius: .15rem }
+  #stack .flags dt, #stack .flags dd { display: inline; font: clamp(9px, 2.7vw, 11px) ui-monospace, monospace }
+  #stack .flags dt { color: var(--muted) }
+  #stack .flags dd[data-set] { color: var(--focus); font-weight: bold }
+  .speed-control { display: flex; align-items: center; gap: .6rem }
+  .speed-control input { width: clamp(5rem, 30vw, 11rem); accent-color: var(--focus) }
+  .speed-control output { min-width: 4.4rem; text-align: right; font-variant-numeric: tabular-nums }
+  #ports { list-style: none; padding: 0; margin: .35rem 0 .75rem }
+  #ports li { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .3rem }
+  #module-choice { max-width: 76%; min-width: 0 }
+  #program-text { width: 100%; box-sizing: border-box; min-height: 3rem; flex: 1;
+    resize: none; font: .95rem ui-monospace, monospace; color: var(--text);
+    background: var(--page); border: 1px solid var(--border); border-radius: .25rem; padding: .45rem }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere }
+  details { margin: .35rem 0 }@CARDSTYLE@@HPSTYLE@
+</style>
+</head>
+<body>
+<header id="toolbar">
+  <button type="button" id="collapse-header" aria-label="Collapse header" title="Collapse header"></button>
+  <strong>@TITLE@</strong>
+  <div class="toolbar">
+    <button type="button" class="toolbar-button" id="stack-link" aria-label="Stack and Registers" title="Stack and Registers" aria-controls="stack" aria-expanded="false"@STACKHIDDEN@>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="4" rx="1"/><rect x="4" y="10" width="16" height="4" rx="1"/><rect x="2" y="17" width="20" height="4" rx="1"/></svg>
+    </button>
+@PROGRAMBUTTON@
+@CARDBUTTON@
+@MODULEBUTTON@
+@REARBUTTON@
+@HPBUTTON@
+    <button type="button" class="toolbar-button" id="theme" aria-label="Theme: Auto" title="Theme: Auto">
+      <svg viewBox="0 0 24 24" data-icon="auto" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      <svg viewBox="0 0 24 24" data-icon="light" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      <svg viewBox="0 0 24 24" data-icon="dark" aria-hidden="true"><path d="M20.8 15A9 9 0 0 1 9 3.2 9 9 0 1 0 20.8 15z"/></svg>
+    </button>
+    <button type="button" class="toolbar-button" id="keyboard" aria-pressed="false" aria-label="Keyboard labels" title="Keyboard labels">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/>
+        <path d="M6.5 9.5h1m4 0h1m4 0h1m-11 4h1m3.5 0h6.5"/></svg>
+    </button>
+    <button type="button" class="toolbar-button" id="settings-link" aria-label="Settings" title="Settings" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4l.6 2.5 1.7 1 2.5-.8 2 3.5-1.9 1.7v2.1l1.9 1.8-2 3.5-2.5-.8-1.7 1-.6 2.5h-4l-.6-2.5-1.7-1-2.5.8-2-3.5 1.9-1.8v-2.1L3.2 9.2l2-3.5 2.5.8 1.7-1z"/>
+        <circle cx="12" cy="12" r="3"/></svg>
+    </button>
+    <button type="button" class="toolbar-button" id="about-link" aria-label="About" title="About" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/>
+        <path d="M12 11v5m0-8v.1"/></svg>
+    </button>
+  </div>
+</header>
+<button type="button" id="expand-header" aria-label="Restore header" aria-controls="toolbar" title="Restore header" hidden></button>
+<main>
+  <img id="face-shadow" alt="" hidden>
+  <div id="face-frame" data-loading>
+    <canvas id="face" aria-label="@TITLE@ calculator" tabindex="0" inert></canvas>
+@LOADINGFRAME@
+  </div>
+</main>
+<script>const faceSetup = @FACESETUP@;
+@LOADING@</script>
+<div id="status" role="status"></div>
+<dialog id="settings" aria-labelledby="settings-title">
+  <div class="title"><h2 id="settings-title">Settings</h2><form method="dialog"><button>Close</button></form></div>
+  <fieldset class="fields">
+    <legend>Calculator</legend>
+    <label for="speed">Speed <span class="speed-control"><input type="range" id="speed" min="0" max="5" value="0"><output for="speed" id="speed-value">1×</output></span></label>
+    <label id="compact-row">Compact <input type="checkbox" id="compact"></label>
+    <label id="magnify-row">Magnify display <input type="checkbox" id="magnify"></label>
+    <label>Keyboard mapping <select id="mapping"><option value="1">Alphabetic</option><option value="0">Semantic</option></select></label>
+    <label id="beep-row" hidden>Allow Beep <input type="checkbox" id="allow-beep"></label>
+    <label id="print-row" hidden>Print color <select id="print-color"><option value="blue">Blue</option><option value="black">Black</option></select></label>
+  </fieldset>
+  <p id="settings-status" class="a11y-message" role="status"></p>
+  <div class="actions">
+    <button type="button" id="state-save">Save State As</button>
+    <button type="button" id="state-open">Open State</button>
+    <button type="button" id="reset">New Calculator</button>
+  </div>
+  <input id="state-file" type="file" accept=".nst,.xml" hidden>
+</dialog>
+<div id="sidebars">
+<aside id="stack" aria-labelledby="stack-title" hidden>
+  <div class="title"><h2 id="stack-title">Stack and Registers</h2><button type="button" id="stack-close">Close</button></div>
+  <div id="stack-values" tabindex="-1"></div>
+</aside>
+@MODULEPANEL@
+@CARDPANEL@
+@PROGRAMPANEL@
+@REARPANEL@
+@HPPANEL@
+</div>
+@CARDDIALOG@
+@MODULEDIALOG@
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <h2 id="confirm-title"></h2>
+  <p id="confirm-text"></p>
+  <form method="dialog" class="actions">
+    <button value="cancel" autofocus>Cancel</button>
+    <button value="accept" id="confirm-action"></button>
+  </form>
+</dialog>
+
+<dialog id="about" aria-labelledby="about-title">
+  <div class="title"><h2 id="about-title">About Nonpareil-Lite</h2><form method="dialog"><button>Close</button></form></div>
+  <p>Based on Nonpareil by Eric Smith and Nonpareil+ by Eric Rechlin.</p>
+  <p>This emulator is a single self-contained file. Save it to a .html file and use it anywhere, offline or online, and it will remember the calculator's state as long as you always access it from the same path.</p>
+  <div id="notices"></div>
+</dialog>
+<script id="payload" type="application/json">@PAYLOAD@</script>
+<script>@ENGINE@</script>
+<script>@PAGE@
+start().catch(error => {
+  finishLoading();
+  faceFailed("The calculator could not be started. " + error.message);
+  console.error(error);
+});
+</script>
+<template id="page-end"></template>
+</body>
+</html>
