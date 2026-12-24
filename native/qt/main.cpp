@@ -1,0 +1,145 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Nonpareil+ for Linux: the Qt 6 front end. Usage: nonpareil-plus [calculator | calculator.kml | state.nst | configuration.lod]
+#include "instance.h"
+#include "main_window.h"
+#include <QApplication>
+#include <QCommandLineParser>
+#include <QDir>
+#include <QFileInfo>
+#include <QSettings>
+#include <QSocketNotifier>
+#include <QTimer>
+#include <cstdio>
+#include <cstring>
+#include <csignal>
+#include <unistd.h>
+#include "qt_bridge.h"
+
+// Where the faceplates are: next to the program, in the install's share folder, or the build tree's.
+static QString findFaces() {
+  const QString exe = QCoreApplication::applicationDirPath();
+  const QStringList roots = {exe + "/faceplates", exe + "/all-calculators", exe + "/../share/nonpareil-plus/faceplates",
+                             exe + "/../faceplates", exe + "/../all-calculators"};
+  for (const QString &r : roots)
+    if (QFileInfo(r).isDir()) return QDir::cleanPath(r);
+  return QString();
+}
+
+// The end of the session (logout, shutdown) and kill reach the program as a signal. The handler only writes a byte to a pipe; the event
+// loop reads it and closes the window as File > Exit does, so the state, the paper and the window's place are kept.
+static int endPipe[2] = {-1, -1};
+static void endSignal(int) {
+  const char byte = 1;
+  if (write(endPipe[1], &byte, 1) < 0) _exit(1);
+}
+
+int main(int argc, char **argv) {
+  // In a Wayland session run as a Wayland client, not through XWayland: a translucent window and its resizing behave
+  // properly only there. Without the Wayland plugin Qt falls back to X11 (the list names the second choice).
+  if (qEnvironmentVariableIsEmpty("QT_QPA_PLATFORM") && !qEnvironmentVariableIsEmpty("WAYLAND_DISPLAY"))
+    qputenv("QT_QPA_PLATFORM", "wayland;xcb");
+  QApplication app(argc, argv);
+  QApplication::setApplicationName("Nonpareil+");
+  QApplication::setOrganizationName("nonpareil-plus");
+  // The catalog is read first so the help can name the calculators, and a name on the command line can be told from a file.
+  QString facesFolder;
+  for (int i = 1; i + 1 < argc; i++)
+    if (!std::strcmp(argv[i], "-f") || !std::strcmp(argv[i], "--faceplates")) facesFolder = QString::fromLocal8Bit(argv[i + 1]);
+  if (facesFolder.isEmpty()) facesFolder = findFaces();
+  char names[8192] = "";
+  if (!facesFolder.isEmpty()) {
+    npq_catalog_scan(facesFolder.toUtf8().constData());
+    npq_catalog_names(names, sizeof names);
+  }
+  QCommandLineParser parser;
+  parser.setApplicationDescription(QString("An emulator for pre-Saturn HP calculators.\n\nA calculator is named by its model or folder (41cx, 97, 15c-adaptive) "
+                                           "or given as a skin (.kml), a saved state (.nst) or a V41 configuration (.lod).\nCalculators: %1").arg(QString::fromUtf8(names)));
+  parser.addHelpOption();
+  parser.addPositionalArgument("calculator", "A calculator name, a skin (.kml), a saved state (.nst) or a V41 configuration (.lod) to open.");
+  QCommandLineOption model({"m", "model"}, "Open this calculator by name.", "name");
+  parser.addOption(model);
+  QCommandLineOption console("console", "Start paused with the Internal Debugger open (the HP-41CV when no calculator is named).");
+  QCommandLineOption debugPacs("debug-pacs", "Show in About which faceplate packs were found, and where.");
+  parser.addOption(console);
+  parser.addOption(debugPacs);
+  QCommandLineOption faces({"f", "faceplates"}, "The folder with the calculators.", "folder");
+  QCommandLineOption quiet("no-sound", "Do not open the sound device.");
+  QCommandLineOption shot("screenshot", "Save the window as a PNG after a moment and quit (for tests).", "png");
+  QCommandLineOption shotAfter("screenshot-after", "Milliseconds to wait before the screenshot (default 600).", "ms", "600");
+  parser.addOption(shot);
+  parser.addOption(shotAfter);
+  parser.addOption(faces);
+  parser.addOption(quiet);
+  parser.process(app);
+  const QString root = parser.isSet(faces) ? parser.value(faces) : findFaces();
+  // Single Instance, or Single Instance per Calculator (Settings): hand this launch to a window that is running, as on Windows.
+  QSettings prefs(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+  const bool single = prefs.value(QString("options/%1").arg(NPQ_OPT_SINGLE), false).toBool();
+  const bool perModel = prefs.value(QString("options/%1").arg(NPQ_OPT_SINGLE_MODEL), false).toBool();
+  QString target;
+  QStringList wanted = parser.positionalArguments();
+  if (parser.isSet(model)) wanted.prepend(parser.value(model));
+  if (!wanted.isEmpty()) {
+    target = wanted.first();
+    const bool isPath = QFileInfo::exists(target) || target.contains('/') || target.contains('.');
+    if (!isPath || parser.isSet(model)) {
+      char found[4096];
+      if (npq_catalog_resolve(target.toUtf8().constData(), found, sizeof found)) target = QString::fromUtf8(found);
+    }
+    if (QFileInfo::exists(target)) target = QFileInfo(target).absoluteFilePath();
+  }
+  if (single || perModel) {
+    char id[64] = "";
+    if (target.endsWith(".kml", Qt::CaseInsensitive)) npq_kml_model(target.toUtf8().constData(), id, sizeof id);
+    if (npq::handOverLaunch(single, perModel, target, QString::fromUtf8(id))) return 0;
+  }
+  npq::MainWindow window(root);
+  window.setSoundEnabled(!parser.isSet(quiet) && QSettings(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").value("sound", true).toBool());
+  QStringList args = parser.positionalArguments();
+  if (parser.isSet(model)) args.prepend(parser.value(model));
+  if (!args.isEmpty()) {
+    QString target = args.first();
+    // A path (a file that exists, or anything with a folder or an extension) is a document; anything else is a calculator's name.
+    const bool path = QFileInfo::exists(target) || target.contains('/') || target.contains('.');
+    if (!path || parser.isSet(model)) {
+      char found[4096];
+      if (!npq_catalog_resolve(target.toUtf8().constData(), found, sizeof found)) {
+        std::fprintf(stderr, "nonpareil-plus: no calculator is named \"%s\".\nCalculators: %s\n", qPrintable(target), names);
+        return 2;
+      }
+      target = QString::fromUtf8(found);
+    }
+    window.openDocument(target);
+  } else if (parser.isSet(console)) {
+    char found[4096];   // as on Windows, /console alone is the prepared HP-41CV
+    if (npq_catalog_resolve("41cv", found, sizeof found)) window.openDocument(QString::fromUtf8(found));
+    else window.openLastOrDefault();
+  } else {
+    window.openLastOrDefault();
+  }
+  window.setDebugPacs(parser.isSet(debugPacs));
+  window.show();
+  if (parser.isSet(console)) window.startInDebugger();
+  if (pipe(endPipe) == 0) {
+    auto *ended = new QSocketNotifier(endPipe[0], QSocketNotifier::Read, &app);
+    QObject::connect(ended, &QSocketNotifier::activated, &window, [&window, ended] {
+      ended->setEnabled(false);
+      window.endNow();
+      QApplication::quit();
+    });
+    struct sigaction action {};
+    action.sa_handler = endSignal;
+    sigemptyset(&action.sa_mask);
+    action.sa_flags = SA_RESTART;
+    for (int number : {SIGTERM, SIGHUP, SIGINT}) sigaction(number, &action, nullptr);
+  }
+  // A session manager asks before it ends the session: what Exit would keep is kept then, should the program be stopped without a signal.
+  QObject::connect(&app, &QGuiApplication::commitDataRequest, &window, [&window] { window.sessionEnds(); });
+  npq::InstanceServer instances(&window);   // other launches ask this window (Single Instance)
+  instances.listen();
+  if (parser.isSet(shot)) {
+    const QString png = parser.value(shot);
+    QTimer::singleShot(parser.value(shotAfter).toInt(), [&window, png, &app] { window.grab().save(png); app.quit(); });
+  }
+  return app.exec();
+}

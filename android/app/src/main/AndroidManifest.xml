@@ -1,0 +1,21 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <!-- Optional haptic feedback on key presses, off by default. -->
+ <uses-permission android:name="android.permission.VIBRATE"/>
+ <queries><intent><action android:name="org.nonpareil.plus.FACEPLATE_PAC"/></intent></queries>
+ <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:theme="@style/Nonpareil" android:allowBackup="false">
+  <!-- Rotation and window resizes are handled in place (onConfigurationChanged):
+       the live calculator, dialogs, drafts and paper stay as they are.
+       singleTask: one copy of the app. A shortcut's intent is not the icon's,
+       so Android put a second copy over the first; each kept its own
+       calculator, and the one left last overwrote the other's. -->
+  <activity android:name=".MainActivity" android:exported="true" android:label="@string/app_name"
+   android:launchMode="singleTask"
+   android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity>
+  <!-- Copy display as image (Ctrl+Alt+C): the PNG on the clipboard. -->
+  <provider android:name=".ClipboardImageProvider" android:authorities="org.nonpareil.plus.clipboard"
+   android:exported="false" android:grantUriPermissions="true"/>
+ </application>
+</manifest>

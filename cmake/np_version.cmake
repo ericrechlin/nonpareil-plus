@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# The release version from ./VERSION (the one place a version commit changes):
+#   NP_VERSION_NAME     the version string, e.g. 0.18-preview
+#   NP_VERSION_CODE     Android's versionCode, e.g. 18
+#   NP_VERSION_DOTTED   Windows' four numbers, e.g. 0.18.0.0 (the leading numbers of the name)
+#   NP_VERSION_COMMAS   the same with commas, for VERSIONINFO, e.g. 0,18,0,0
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/VERSION")
+file(STRINGS "${CMAKE_SOURCE_DIR}/VERSION" np_version_lines REGEX "^[a-z]+=")
+foreach(line IN LISTS np_version_lines)
+  string(REGEX MATCH "^([a-z]+)=(.*)$" _ "${line}")
+  string(STRIP "${CMAKE_MATCH_2}" value)
+  if(CMAKE_MATCH_1 STREQUAL "name")
+    set(NP_VERSION_NAME "${value}")
+  elseif(CMAKE_MATCH_1 STREQUAL "code")
+    set(NP_VERSION_CODE "${value}")
+  endif()
+endforeach()
+if(NOT NP_VERSION_NAME MATCHES "^([0-9]+)(\\.([0-9]+))?(\\.([0-9]+))?(\\.([0-9]+))?([^0-9.].*)?$")
+  message(FATAL_ERROR "VERSION: name '${NP_VERSION_NAME}' does not start with a version number")
+endif()
+set(np_parts)
+foreach(i IN ITEMS 1 3 5 7)
+  if("${CMAKE_MATCH_${i}}" STREQUAL "")   # quoted: an unmatched group is undefined, not empty
+    list(APPEND np_parts 0)
+  else()
+    list(APPEND np_parts ${CMAKE_MATCH_${i}})
+  endif()
+endforeach()
+if(NOT NP_VERSION_CODE MATCHES "^[1-9][0-9]*$")
+  message(FATAL_ERROR "VERSION: code '${NP_VERSION_CODE}' is not a positive integer")
+endif()
+list(JOIN np_parts "." NP_VERSION_DOTTED)
+list(JOIN np_parts "," NP_VERSION_COMMAS)
+# Each faceplate pac's version name (tools/data/faceplate-pac-versions.txt), for the page: a pac
+# ZIP extracted into a folder of its own name is found there (web/app.js).
+set(np_pac_versions "${CMAKE_SOURCE_DIR}/tools/data/faceplate-pac-versions.txt")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${np_pac_versions}")
+file(STRINGS "${np_pac_versions}" np_pac_lines REGEX "^[a-z0-9]+ name=")
+set(np_pac_entries)
+foreach(line IN LISTS np_pac_lines)
+  if(NOT line MATCHES "^([a-z0-9]+) name=([0-9]+(\\.[0-9]+)+) code=[1-9][0-9]*$")
+    message(FATAL_ERROR "faceplate-pac-versions.txt: bad line '${line}'")
+  endif()
+  list(APPEND np_pac_entries "${CMAKE_MATCH_1}: '${CMAKE_MATCH_2}'")
+endforeach()
+list(JOIN np_pac_entries ", " NP_PAC_VERSIONS)
+# Generated files: the C header (VERSIONINFO, the app), the Windows manifest, the page's version.js.
+set(NP_VERSION_DIR "${CMAKE_BINARY_DIR}/np_version")
+configure_file("${CMAKE_SOURCE_DIR}/native/np_version.h.in" "${NP_VERSION_DIR}/np_version.h" @ONLY)
+configure_file("${CMAKE_SOURCE_DIR}/native/win32.manifest.in" "${NP_VERSION_DIR}/win32.manifest" @ONLY)
+configure_file("${CMAKE_SOURCE_DIR}/cmake/version.js.in" "${NP_VERSION_DIR}/version.js" @ONLY)

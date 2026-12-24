@@ -1,0 +1,1189 @@
+# Nonpareil-native keyboard map source (design in doc/native/keyboard-mapping.md).
+#
+# One block per keyboard layout.  "model" names every KML `model` string that
+# shares the layout.  Each key line is
+#
+#   <user keycode> <primary legend> [label=<letter>] [shift=1|2|3] [keys=<k,...>]
+#
+# The legend is the text printed on the key cap (not the shifted functions).
+# label= is a letter printed beside the key (A-E on the 11C/15C/65/67/97/34C,
+# A-F on the 16C) and binds that letter in both schemes.  shift= marks a
+# prefix key (1 = Tab, 2 = backtick, 3 = Shift+Tab).  keys= adds explicit host
+# keys in both schemes.  "alpha-only" layouts (HP-41, HP-01) use their printed
+# letters as the whole map, so Semantic and Alphabetic are identical.
+#
+# tools/keymap.py turns this file into native/keymap_table.h and checks it
+# against every KML: every button must appear here exactly once.
+
+layout classic-35
+model 35 35-early
+11 xʸ
+12 LOG
+13 LN
+14 eˣ
+15 CLR
+21 √x
+22 ARC
+23 SIN
+24 COS
+25 TAN
+31 1/x
+32 x≷y
+33 R↓
+34 STO
+35 RCL
+41 ENTER↑
+42 CHS
+43 EEX
+44 CLx
+51 −
+52 7
+53 8
+54 9
+61 +
+62 4
+63 5
+64 6
+71 ×
+72 1
+73 2
+74 3
+81 ÷
+82 0
+83 .
+84 π
+
+layout classic-45
+model 45 45-early
+11 1/x
+12 LN
+13 eˣ
+14 FIX
+15 f shift=1
+21 x²
+22 →P
+23 SIN
+24 COS
+25 TAN
+31 x≷y
+32 R↓
+33 STO
+34 RCL
+35 %
+41 ENTER↑
+42 CHS
+43 EEX
+44 CLx
+51 −
+52 7
+53 8
+54 9
+61 +
+62 4
+63 5
+64 6
+71 ×
+72 1
+73 2
+74 3
+81 ÷
+82 0
+83 .
+84 Σ+
+
+layout classic-55
+model 55
+11 Σ+
+12 yˣ
+13 1/x
+14 %
+15 BST
+21 ŷ
+22 x≷y
+23 R↓
+24 FIX
+25 SST
+31 f shift=1
+32 g shift=2
+33 STO
+34 RCL
+35 GTO
+41 ENTER↑
+42 CHS
+43 EEX
+44 CLx
+51 −
+52 7
+53 8
+54 9
+61 +
+62 4
+63 5
+64 6
+71 ×
+72 1
+73 2
+74 3
+81 ÷
+82 0
+83 .
+84 R/S
+
+layout classic-65
+model 65
+11 A label=A
+12 B label=B
+13 C label=C
+14 D label=D
+15 E label=E
+21 DSP
+22 GTO
+23 LBL
+24 RTN
+25 SST
+31 f shift=1
+32 f⁻¹ shift=3
+33 STO
+34 RCL
+35 g shift=2
+41 ENTER↑
+42 CHS
+43 EEX
+44 CLx
+51 −
+52 7
+53 8
+54 9
+61 +
+62 4
+63 5
+64 6
+71 ×
+72 1
+73 2
+74 3
+81 ÷
+82 0
+83 .
+84 R/S
+
+layout classic-67
+model 67
+11 A label=A
+12 B label=B
+13 C label=C
+14 D label=D
+15 E label=E
+21 Σ+
+22 GTO
+23 DSP
+24 (i)
+25 SST
+31 f shift=1
+32 g shift=2
+33 STO
+34 RCL
+35 h shift=3
+41 ENTER↑
+42 CHS
+43 EEX
+44 CLx
+51 −
+52 7
+53 8
+54 9
+61 +
+62 4
+63 5
+64 6
+71 ×
+72 1
+73 2
+74 3
+81 ÷
+82 0
+83 .
+84 R/S
+
+layout classic-70
+model 70
+11 n
+12 i
+13 PMT
+14 PV
+15 FV
+21 INT
+22 %
+23 Δ%
+24 yˣ
+25 CLR
+31 x≷y
+32 R↓
+33 STO
+34 K
+35 DSP
+41 ENTER↑
+42 CHS
+43 M
+44 M+
+51 −
+52 7
+53 8
+54 9
+61 +
+62 4
+63 5
+64 6
+71 ×
+72 1
+73 2
+74 3
+81 ÷
+82 0
+83 .
+84 CLx
+
+layout classic-80
+model 80
+11 n
+12 i
+13 PMT
+14 PV
+15 FV
+21 f shift=1
+22 %
+23 TL
+24 SOD
+25 DAY
+31 x≷y
+32 R↓
+33 STO
+34 yˣ
+35 x̄
+41 SAVE↑
+42 RCL
+43 CHS
+44 CLx
+51 −
+52 7
+53 8
+54 9
+61 +
+62 4
+63 5
+64 6
+71 ×
+72 1
+73 2
+74 3
+81 ÷
+82 0
+83 .
+84 Σ+
+
+layout kiss-10
+model 10
+11 ↑ keys=^
+12 M+
+13 M−
+14 MR
+15 CE
+21 f shift=1
+22 %
+23 ÷
+24 ×
+25 S
+31 7
+32 8
+33 9
+34 T
+41 4
+42 5
+43 6
+44 −
+51 1
+52 2
+53 3
+54 +=
+61 0
+62 .
+
+layout hp01
+model 01
+alpha-only
+62 R label=R
+15 0
+14 1
+12 2
+11 3
+9 4
+60 S label=S
+54 •
+7 5
+6 6
+4 7
+3 8
+1 9
+57 C label=C
+55 : keys=:
+31 +
+30 −
+28 ×
+27 ÷
+25 = keys==,Enter
+59 p label=P
+52 D label=D
+39 / keys=\
+38 A label=A
+36 ▲ keys=^
+35 M label=M
+33 % keys=%
+51 T label=T
+
+layout coconut-41
+model 41c 41cv 41cx
+alpha-only
+1 ON keys=F2
+2 USER keys=F3
+3 PRGM keys=F4
+4 ALPHA keys=F5
+11 Σ+ label=A
+12 1/x label=B
+13 √x label=C
+14 LOG label=D
+15 LN label=E
+21 x≷y label=F
+22 R↓ label=G
+23 SIN label=H
+24 COS label=I
+25 TAN label=J
+31 shift shift=1
+32 XEQ label=K
+33 STO label=L
+34 RCL label=M
+35 SST keys=F6
+41 ENTER↑ label=N
+42 CHS label=O
+43 EEX label=P
+44 ←
+51 − label=Q
+52 7 label=R
+53 8 label=S
+54 9 label=T
+61 + label=U
+62 4 label=V
+63 5 label=W
+64 6 label=X
+71 × label=Y keys=',"
+72 1 label=Z
+73 2 keys==
+74 3 keys=?
+81 ÷ keys=:
+82 0 keys=Space
+83 . keys=<,>
+84 R/S keys=F7
+
+layout spice-31e
+model 31e
+11 √x
+12 1/x
+13 yˣ
+14 eˣ
+15 LN
+21 x≷y
+22 R↓
+23 STO
+24 RCL
+25 f shift=1
+31 ENTER↑
+32 CHS
+33 EEX
+34 CLx
+41 −
+42 7
+43 8
+44 9
+51 +
+52 4
+53 5
+54 6
+61 ×
+62 1
+63 2
+64 3
+71 ÷
+72 0
+73 .
+74 %
+
+layout spice-32e
+model 32e
+11 √x
+12 1/x
+13 yˣ
+14 f shift=1
+15 g shift=2
+21 x≷y
+22 R↓
+23 STO
+24 RCL
+25 Σ+
+31 ENTER↑
+32 CHS
+33 EEX
+34 CLx
+41 −
+42 7
+43 8
+44 9
+51 +
+52 4
+53 5
+54 6
+61 ×
+62 1
+63 2
+64 3
+71 ÷
+72 0
+73 .
+74 %
+
+layout spice-33
+model 33c 33e
+11 SST
+12 GSB
+13 GTO
+14 f shift=1
+15 g shift=2
+21 x≷y
+22 R↓
+23 STO
+24 RCL
+25 Σ+
+31 ENTER↑
+32 CHS
+33 EEX
+34 CLx
+41 −
+42 7
+43 8
+44 9
+51 +
+52 4
+53 5
+54 6
+61 ×
+62 1
+63 2
+64 3
+71 ÷
+72 0
+73 .
+74 R/S
+
+layout spice-34c
+model 34c
+11 A label=A
+12 B label=B
+13 GSB
+14 f shift=1
+15 g shift=2
+21 x≷y
+22 GTO
+23 STO
+24 RCL
+25 h shift=3
+31 ENTER↑
+32 CHS
+33 EEX
+34 CLx
+41 −
+42 7
+43 8
+44 9
+51 +
+52 4
+53 5
+54 6
+61 ×
+62 1
+63 2
+64 3
+71 ÷
+72 0
+73 .
+74 R/S
+
+layout spice-37e
+model 37e
+11 n
+12 i
+13 PV
+14 PMT
+15 FV
+21 STO
+22 RCL
+23 %
+24 %T
+25 f shift=1
+31 ENTER↑
+32 CHS
+33 x≷y
+34 CLx
+41 −
+42 7
+43 8
+44 9
+51 +
+52 4
+53 5
+54 6
+61 ×
+62 1
+63 2
+64 3
+71 ÷
+72 0
+73 .
+74 Σ+
+
+layout spice-38
+model 38c 38e
+11 n
+12 i
+13 PV
+14 PMT
+15 FV
+21 STO
+22 RCL
+23 %
+24 f shift=1
+25 g shift=2
+31 ENTER↑
+32 CHS
+33 x≷y
+34 CLx
+41 −
+42 7
+43 8
+44 9
+51 +
+52 4
+53 5
+54 6
+61 ×
+62 1
+63 2
+64 3
+71 ÷
+72 0
+73 .
+74 R/S
+
+layout sting-19c
+model 19c
+11 x≷y
+12 R↓
+13 GSB
+14 GTO
+15 SST
+16 f shift=1
+21 ENTER↑
+22 CHS
+23 EEX
+24 CLx
+25 g shift=2
+31 −
+32 7
+33 8
+34 9
+35 Σ+
+41 +
+42 4
+43 5
+44 6
+45 STO
+51 ×
+52 1
+53 2
+54 3
+55 RCL
+61 ÷
+62 0
+63 .
+64 R/S
+65 PRTx
+
+layout woodstock-21
+model 21
+11 1/x
+12 SIN
+13 COS
+14 TAN
+15 g shift=1
+21 x≷y
+22 R↓
+23 eˣ
+24 STO
+25 RCL
+31 ENTER↑
+32 CHS
+33 EEX
+34 CLx
+41 −
+42 7
+43 8
+44 9
+51 +
+52 4
+53 5
+54 6
+61 ×
+62 1
+63 2
+64 3
+71 ÷
+72 0
+73 .
+74 DSP
+
+layout woodstock-22
+model 22
+11 n
+12 i
+13 PMT
+14 PV
+15 FV
+21 x≷y
+22 R↓
+23 STO
+24 RCL
+25 f shift=1
+31 ENTER↑
+32 CHS
+33 %
+34 CLx
+41 −
+42 7
+43 8
+44 9
+51 +
+52 4
+53 5
+54 6
+61 ×
+62 1
+63 2
+64 3
+71 ÷
+72 0
+73 .
+74 Σ+
+
+layout woodstock-25
+model 25 25c
+11 SST
+12 BST
+13 GTO
+14 f shift=1
+15 g shift=2
+21 x≷y
+22 R↓
+23 STO
+24 RCL
+25 Σ+
+31 ENTER↑
+32 CHS
+33 EEX
+34 CLx
+41 −
+42 7
+43 8
+44 9
+51 +
+52 4
+53 5
+54 6
+61 ×
+62 1
+63 2
+64 3
+71 ÷
+72 0
+73 .
+74 R/S
+
+layout woodstock-29c
+model 29c
+11 SST
+12 GSB
+13 GTO
+14 f shift=1
+15 g shift=2
+21 x≷y
+22 R↓
+23 STO
+24 RCL
+25 Σ+
+31 ENTER↑
+32 CHS
+33 EEX
+34 CLx
+41 −
+42 7
+43 8
+44 9
+51 +
+52 4
+53 5
+54 6
+61 ×
+62 1
+63 2
+64 3
+71 ÷
+72 0
+73 .
+74 R/S
+
+layout woodstock-27
+model 27
+11 ŷ
+12 x̄
+13 %
+14 f shift=1
+15 g shift=2
+21 x≷y
+22 R↓
+23 STO
+24 RCL
+25 yˣ
+31 ENTER↑
+32 CHS
+33 EEX
+34 CLx
+41 −
+42 7
+43 8
+44 9
+51 +
+52 4
+53 5
+54 6
+61 ×
+62 1
+63 2
+64 3
+71 ÷
+72 0
+73 .
+74 Σ+
+
+layout topcat-91
+model 91
+255 Paper-Advance keys=PageDown
+11 √x
+12 x²
+13 yˣ
+14 1/x
+21 SIN
+22 COS
+23 TAN
+24 P→R
+31 %
+32 %Σ
+33 ŷ
+34 R→P
+41 eˣ
+42 LN
+43 Σ+
+44 f shift=1
+-11 x≷y
+-12 R↓
+-13 R↑
+-14 PRINTx
+-21 ENTER↑
+-22 CHS
+-23 EEX
+-24 ÷
+-31 STO
+-32 7
+-33 8
+-34 9
+-35 ×
+-41 RCL
+-42 4
+-43 5
+-44 6
+-45 −
+-51 CLx
+-52 1
+-53 2
+-54 3
+-55 +
+-61 0
+-62 .
+-63 FIX
+
+layout topcat-92
+model 92
+255 Paper-Advance keys=PageDown
+11 n
+12 i
+13 PV
+14 FV
+21 PMT
+22 AMORT
+23 PRICE
+24 YIELD
+31 CLFIN
+32 SL
+33 SOYD
+34 DB
+41 f shift=1
+42 g shift=2
+43 ŷ
+44 %Σ
+-11 x≷y
+-12 R↓
+-13 R↑
+-14 PRINTx
+-21 ENTER↑
+-22 CHS
+-23 %
+-24 ÷
+-31 STO
+-32 7
+-33 8
+-34 9
+-35 ×
+-41 RCL
+-42 4
+-43 5
+-44 6
+-45 −
+-51 CLx
+-52 1
+-53 2
+-54 3
+-55 +
+-61 0
+-62 .
+-63 Σ+
+
+layout topcat-97
+model 97
+255 Paper-Advance keys=PageDown
+11 A label=A
+12 B label=B
+13 C label=C
+14 D label=D
+15 E label=E
+16 f shift=1
+21 LBL
+22 GTO
+23 GSB
+24 RTN
+25 BST
+26 SST
+31 yˣ
+32 LN
+33 eˣ
+34 →P
+35 STO
+36 RCL
+41 SIN
+42 COS
+43 TAN
+44 →R
+45 (i)
+46 I
+51 R/S
+52 1/x
+53 x²
+54 √x
+55 %
+56 Σ+
+-11 FIX
+-12 SCI
+-13 ENG
+-14 PRINTx
+-21 ENTER↑
+-22 CHS
+-23 EEX
+-24 ÷
+-31 R↓
+-32 7
+-33 8
+-34 9
+-35 ×
+-41 x≷y
+-42 4
+-43 5
+-44 6
+-45 −
+-51 CLx
+-52 1
+-53 2
+-54 3
+-55 +
+-61 0
+-62 .
+-63 DSP
+
+layout topcat-95c
+model 95c
+255 Paper-Advance keys=PageDown
+31 A label=A
+32 B label=B
+33 C label=C
+34 D label=D
+41 √x
+42 x²
+43 yˣ
+44 1/x
+51 %
+52 I
+53 GSB
+54 SST
+61 f shift=1
+62 g shift=2
+63 GTO
+64 R/S
+11 x≷y
+12 R↓
+13 R↑
+14 PRINTx
+21 ENTER↑
+22 CHS
+23 EEX
+24 ÷
+35 STO
+36 7
+37 8
+38 9
+39 ×
+45 RCL
+46 4
+47 5
+48 6
+49 −
+55 CLx
+56 1
+57 2
+58 3
+59 +
+65 0
+66 .
+67 Σ+
+
+layout voyager-10c
+model 10c
+11 √x
+12 eˣ
+13 10ˣ
+14 yˣ
+15 1/x
+16 CHS
+17 7
+18 8
+19 9
+10 ÷
+21 %
+22 GTO
+23 SIN
+24 COS
+25 TAN
+26 EEX
+27 4
+28 5
+29 6
+20 ×
+31 R/S
+32 SST
+33 R↓
+34 x≷y
+35 CLx
+36 ENTER
+37 1
+38 2
+39 3
+30 −
+41 ON
+42 f shift=1
+43 P/R
+44 STO
+45 RCL
+47 0
+48 .
+49 Σ+
+40 +
+
+layout voyager-11c
+model 11c
+11 √x label=A
+12 eˣ label=B
+13 10ˣ label=C
+14 yˣ label=D
+15 1/x label=E
+16 CHS
+17 7
+18 8
+19 9
+10 ÷
+21 SST
+22 GTO
+23 SIN
+24 COS
+25 TAN
+26 EEX
+27 4
+28 5
+29 6
+20 ×
+31 R/S
+32 GSB
+33 R↓
+34 x≷y
+35 ←
+36 ENTER
+37 1
+38 2
+39 3
+30 −
+41 ON
+42 f shift=1
+43 g shift=2
+44 STO
+45 RCL
+47 0
+48 .
+49 Σ+
+40 +
+
+layout voyager-12c
+model 12c
+11 n
+12 i
+13 PV
+14 PMT
+15 FV
+16 CHS
+17 7
+18 8
+19 9
+10 ÷
+21 yˣ
+22 1/x
+23 %T
+24 Δ%
+25 %
+26 EEX
+27 4
+28 5
+29 6
+20 ×
+31 R/S
+32 SST
+33 R↓
+34 x≷y
+35 CLx
+36 ENTER
+37 1
+38 2
+39 3
+30 −
+41 ON
+42 f shift=1
+43 g shift=2
+44 STO
+45 RCL
+47 0
+48 .
+49 Σ+
+40 +
+
+layout voyager-15c
+model 15c 15c-192
+11 √x label=A
+12 eˣ label=B
+13 10ˣ label=C
+14 yˣ label=D
+15 1/x label=E
+16 CHS
+17 7
+18 8
+19 9
+10 ÷
+21 SST
+22 GTO
+23 SIN
+24 COS
+25 TAN
+26 EEX
+27 4
+28 5
+29 6
+20 ×
+31 R/S
+32 GSB
+33 R↓
+34 x≷y
+35 ←
+36 ENTER
+37 1
+38 2
+39 3
+30 −
+41 ON
+42 f shift=1
+43 g shift=2
+44 STO
+45 RCL
+47 0
+48 .
+49 Σ+
+40 +
+
+layout voyager-16c
+model 16c 16c-extended
+11 A label=A
+12 B label=B
+13 C label=C
+14 D label=D
+15 E label=E
+16 F label=F
+17 7
+18 8
+19 9
+10 ÷
+21 GSB
+22 GTO
+23 HEX
+24 DEC
+25 OCT
+26 BIN
+27 4
+28 5
+29 6
+20 ×
+31 R/S
+32 SST
+33 R↓
+34 x≷y
+35 BSP
+36 ENTER
+37 1
+38 2
+39 3
+30 −
+41 ON
+42 f shift=1
+43 g shift=2
+44 STO
+45 RCL
+47 0
+48 .
+49 CHS
+40 +

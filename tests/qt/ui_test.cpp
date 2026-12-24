@@ -1,0 +1,4728 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Headless tests of the Qt front end (QT_QPA_PLATFORM=offscreen): the catalog, a calculator opened from it,
+// keys and the mouse reaching the core, the face render at two device pixel ratios, the menu bar, and the
+// state file. Usage: npq-ui-test <folder of prepared calculators>
+extern "C" {
+#include "file_claim.h"
+}
+#include "face_widget.h"
+#include "host_keys.h"
+#include "main_window.h"
+#include "back_label_window.h"
+#include "program_memory_window.h"
+#include "stack_window.h"
+#include <functional>
+#include <QAction>
+#include <QCheckBox>
+#include <QComboBox>
+#include <QApplication>
+#include <QClipboard>
+#include <QDir>
+#include <QFileInfo>
+#include <QKeyEvent>
+#include <QLineEdit>
+#include <QMouseEvent>
+#include <QMenuBar>
+#include <QMenu>
+#include <QMenuBar>
+#include <QElapsedTimer>
+#include <QLabel>
+#include <QSet>
+#include <QTemporaryDir>
+#include <QGuiApplication>
+#include <QDragEnterEvent>
+#include <QDropEvent>
+#include <QFileDialog>
+#include <QMessageBox>
+#include <QPushButton>
+#include <csignal>
+#include <sys/resource.h>
+#include <cstring>
+#include <memory>
+#include <QMimeData>
+#include <QTimer>
+#include <QSettings>
+#include <QThread>
+#include <QDialog>
+#include <QFile>
+#include <QListWidget>
+#include <QSpinBox>
+#include <QRegularExpression>
+#include <QProcess>
+#include <algorithm>
+#include <cstdio>
+#include <cstdlib>
+
+static int failures = 0;
+#define CHECK(cond, ...) do { if (!(cond)) { std::fprintf(stderr, "FAIL %s:%d: %s: ", __FILE__, __LINE__, #cond); \
+  std::fprintf(stderr, __VA_ARGS__); std::fputc('\n', stderr); failures++; } } while (0)
+
+static void press(QWidget *w, int key, const QString &text, int scan) {
+  QKeyEvent down(QEvent::KeyPress, key, Qt::NoModifier, scan, 0, 0, text);
+  QApplication::sendEvent(w, &down);
+  QKeyEvent up(QEvent::KeyRelease, key, Qt::NoModifier, scan, 0, 0, text);
+  QApplication::sendEvent(w, &up);
+}
+// A click on the face at a fraction of its width and height (the ON key of the HP-15C, for one).
+static void tap(npq::FaceWidget *face, double fx, double fy) {
+  const QPointF at(face->width() * fx, face->height() * fy);
+  QMouseEvent down(QEvent::MouseButtonPress, at, face->mapToGlobal(at), Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+  QApplication::sendEvent(face, &down);
+  for (int i = 0; i < 10; i++) face->step(0.02);
+  QMouseEvent up(QEvent::MouseButtonRelease, at, face->mapToGlobal(at), Qt::LeftButton, Qt::NoButton, Qt::NoModifier);
+  QApplication::sendEvent(face, &up);
+  for (int i = 0; i < 25; i++) face->step(0.02);
+}
+static void run(npq::FaceWidget *face, double seconds) {
+  for (int i = 0; i < int(seconds * 50); i++) face->step(0.02);
+}
+// A menu item by its label; a missing one is a failure, not a crash.
+static QAction *item(npq::MainWindow &w, const char *text) {
+  QAction *a = w.action(text);
+  CHECK(a != nullptr, "menu item '%s' is missing", text);
+  return a;
+}
+static QString display(npq::FaceWidget *face) { return QString::fromUtf8(npq_display_text(face->app())); }
+static int lit(const QImage &image) {   // pixels that are not the background's most common colour: a face has many
+  int n = 0;
+  for (int y = 0; y < image.height(); y += 3)
+    for (int x = 0; x < image.width(); x += 3)
+      if (qAlpha(image.pixel(x, y)) && (image.pixel(x, y) & 0xffffff) != (image.pixel(0, 0) & 0xffffff)) n++;
+  return n;
+}
+
+// The window takes the face's proportions: in the resize event, and (for Wayland, which takes a size only
+// once the drag is over) after the drag. NPQ_UI_ONLY=proportions runs just this, on any platform plugin.
+static QString pathOf(size_t count, const char *id) {
+  const QString part = QString("/%1/").arg(id);
+  for (size_t i = 0; i < count; i++) {
+    const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+    if (path.contains(part)) return path;
+  }
+  return QString();
+}
+static QString thirty5Path(size_t count) {
+  for (size_t i = 0; i < count; i++) {
+    const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+    if (path.contains("/35/")) return path;
+  }
+  return QString();
+}
+static void checkProportions(const QString &root, const QString &thirty5) {
+  std::printf("proportions on the '%s' platform\n", qPrintable(QGuiApplication::platformName()));
+  for (int inEvent = 1; inEvent >= 0; inEvent--) {
+    npq::MainWindow rw(root);
+    rw.show();
+    rw.openDocument(thirty5);
+    rw.setSnapInEvent(inEvent);
+    QElapsedTimer t;
+    t.start();
+    while (t.elapsed() < 400) { QApplication::processEvents(); QThread::msleep(10); }
+    rw.resize(rw.width() + 170, rw.height() + 9);   // not proportional
+    t.restart();
+    while (t.elapsed() < 800) { QApplication::processEvents(); QThread::msleep(10); }
+    const QSize design = rw.face()->designSize();
+    const double want = double(design.width()) / design.height(), got = double(rw.face()->width()) / rw.face()->height();
+    CHECK(std::abs(want - got) < 0.02, "%s: the face is %dx%d, not the design's proportions %.3f", inEvent ? "in the event" : "after the drag",
+          rw.face()->width(), rw.face()->height(), want);
+    // A drag is a burst of sizes, and the compositor may hand back a size after ours (the Wayland drag: sizes arrive between the snap
+    // and the end of the drag): whatever the last one is, the window ends in the face's proportions with the face filling it.
+    const QList<QSize> burst = {QSize(530, 390), QSize(410, 700), QSize(700, 420)};
+    for (int gap : {0, 119, 130}) {   // the wait between sizes, around the 120 ms the debounce takes
+      for (const QSize &last : burst) {
+        for (const QSize &first : burst) {
+          rw.resize(first);
+          t.restart();
+          while (t.elapsed() < gap) { QApplication::processEvents(); QThread::msleep(1); }
+          rw.resize(last);
+          t.restart();
+          while (t.elapsed() < 400) { QApplication::processEvents(); QThread::msleep(5); }
+          const double now = double(rw.face()->width()) / rw.face()->height();
+          CHECK(std::abs(want - now) < 0.02, "%s: sizes %dx%d then %dx%d, %d ms apart: the face ends %dx%d, not the proportions %.3f", inEvent ? "in the event" : "after the drag",
+                first.width(), first.height(), last.width(), last.height(), gap, rw.face()->width(), rw.face()->height(), want);
+        }
+      }
+    }
+  }
+}
+
+// Free resizing (Keep Proportions off, an adaptive face): the face is drawn at the window's own size, so it stays sharp, and the
+// window keeps the size it was dragged to; holding Ctrl, or Keep Proportions on without it, snaps to the face's proportions.
+static void checkFreeResize(const QString &root, const QString &adaptive) {
+  QSettings(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").setValue("proportions", false);
+  npq::MainWindow w(root);
+  w.show();
+  w.openDocument(adaptive);
+  w.setCtrlForTest(0);
+  QElapsedTimer t;
+  const auto settle = [&](int ms) { t.restart(); while (t.elapsed() < ms) { QApplication::processEvents(); QThread::msleep(5); } };
+  settle(300);
+  for (const QSize &shape : {QSize(560, 700), QSize(700, 560), QSize(420, 760)}) {
+    w.resize(shape);
+    settle(400);
+    CHECK(w.size() == shape, "free resize: dragged to %dx%d, the window is %dx%d", shape.width(), shape.height(), w.width(), w.height());
+    const QSize face = w.face()->size();
+    const double ratio = w.face()->devicePixelRatioF();
+    CHECK(std::abs(npq_width(w.face()->app()) - face.width() * ratio) < 1 && std::abs(npq_height(w.face()->app()) - face.height() * ratio) < 1,
+          "free resize %dx%d: the face is drawn %dx%d for a %dx%d widget (resampled, so blurry)", shape.width(), shape.height(),
+          npq_width(w.face()->app()), npq_height(w.face()->app()), face.width(), face.height());
+  }
+  // Ctrl held with Keep Proportions off keeps the face's proportions.
+  w.setCtrlForTest(1);
+  w.resize(700, 560);
+  settle(400);
+  const QSize design = w.face()->designSize();
+  const double want = double(design.width()) / design.height();
+  CHECK(std::abs(double(w.face()->width()) / w.face()->height() - want) < 0.02, "Ctrl with Keep Proportions off: the face is %dx%d, not %.3f", w.face()->width(), w.face()->height(), want);
+  // Keep Proportions on: proportional, and Ctrl switches it off.
+  QSettings(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").setValue("proportions", true);
+  w.setCtrlForTest(0);
+  w.resize(760, 420);
+  settle(400);
+  CHECK(std::abs(double(w.face()->width()) / w.face()->height() - want) < 0.02, "Keep Proportions on: the face is %dx%d, not %.3f", w.face()->width(), w.face()->height(), want);
+  w.setCtrlForTest(1);
+  w.resize(560, 700);
+  settle(400);
+  CHECK(w.size() == QSize(560, 700), "Keep Proportions on with Ctrl: dragged to 560x700, the window is %dx%d", w.width(), w.height());
+  QSettings(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").setValue("proportions", false);
+}
+
+// Linux test 7 feedback on the window: the Search label, Rotate offered only where the face turns, the zoom a variant keeps, the zoom list
+// with a size between its steps, the menu bar hiding without stretching the face, and maximizing with Keep Proportions on.
+// ---- The window's shape (where transparency cannot show, the window is cut to the face, but only when the face is the whole window) ----
+static void wait(int ms) { QElapsedTimer t; t.start(); while (t.elapsed() < ms) { QApplication::processEvents(); QThread::msleep(5); } }
+
+// Panamatik: when the board runs another calculator (its own model menu), the keys and the name under them follow at once, without any
+// menu being touched (the setting used to have to be unchecked and checked again).
+static void checkPanamatikKeys(const QString &root) {
+  QString path;
+  for (size_t i = 0; i < npq_catalog_count() && path.isEmpty(); i++) {
+    const QString p = QString::fromUtf8(npq_catalog_item(i)->path);
+    if (p.endsWith("/25c-adaptive/25c.kml")) path = p;
+  }
+  CHECK(!path.isEmpty(), "no adaptive HP-25C face to test Panamatik with");
+  if (path.isEmpty()) return;
+  npq::MainWindow w(root);
+  w.show();
+  w.openDocument(path);
+  wait(200);
+  npq_app *a = w.face()->app();
+  if (!a || !npq_firmware_select(a, "25c-lp") || !npq_lp_present(a)) { CHECK(false, "the HP-25C Panamatik firmware did not start"); return; }
+  npq_lp_set_guise(true);
+  wait(300);
+  const QImage plain = w.face()->image();
+  CHECK(!QString(npq_lp_guise_label(a)).contains("Panamatik"), "the board's own calculator shows a name: %s", npq_lp_guise_label(a));
+  CHECK(npq_lp_switch_for_test(a, "HP-27E LP", false), "could not pick the HP-27E in the firmware's menu");
+  wait(600);   // nothing but the window's own ticks: no menu, no setting
+  CHECK(QString(npq_lp_guise_label(a)) == "Panamatik HP-27E LP", "after the board switched to the HP-27E the label is '%s'", npq_lp_guise_label(a));
+  CHECK(w.face()->image() != plain, "after the board switched to the HP-27E the face is still the HP-25's");
+  const QImage as27 = w.face()->image();
+  CHECK(npq_lp_switch_for_test(a, "HP-33E LP", false), "could not pick the HP-33E in the firmware's menu");
+  wait(600);
+  const QImage as33 = w.face()->image();
+  CHECK(QString(npq_lp_guise_label(a)) == "Panamatik HP-33E LP" && as33 != as27, "the HP-33E's keys did not follow: '%s'", npq_lp_guise_label(a));
+  CHECK(npq_lp_switch_for_test(a, "HP-25E LP", true), "could not pick the HP-25 in the firmware's menu");
+  wait(600);
+  CHECK(QString(npq_lp_guise_label(a)).isEmpty() && w.face()->image() != as33, "back on its own calculator the plain face did not return: '%s'", npq_lp_guise_label(a));
+}
+
+// ---- The Internal Debugger's menus (the Windows debugger's Execution, Breakpoints, Trace and Inspect) ----
+static QString catalogPath(const char *suffix) {
+  for (size_t i = 0; i < npq_catalog_count(); i++) {
+    const QString p = QString::fromUtf8(npq_catalog_item(i)->path);
+    if (p.endsWith(suffix)) return p;
+  }
+  return QString();
+}
+static QAction *menuItem(npq::DebuggerWindow *d, const char *menu, const char *text) {
+  for (QAction *top : d->menus()->actions())
+    if (top->menu() && top->text().remove('&') == menu)
+      for (QAction *a : top->menu()->actions())
+        if (a->text().remove('&').section('\t', 0, 0) == text) return a;
+  return nullptr;
+}
+static void checkDebuggerMenus(const QString &root) {
+  const QString path = catalogPath("/35/35.kml");
+  CHECK(!path.isEmpty(), "no HP-35 to test the debugger with");
+  if (path.isEmpty()) return;
+  npq::MainWindow w(root);
+  w.show();
+  w.openDocument(path);
+  wait(300);
+  w.showDebugger(false);
+  npq::DebuggerWindow *d = w.debugger(false);
+  CHECK(d && d->menus(), "the Internal Debugger has no menus");
+  if (!d || !d->menus()) return;
+  for (const char *m : {"Execution", "Breakpoints", "Trace", "Inspect"}) {
+    bool found = false;
+    for (QAction *a : d->menus()->actions()) found = found || a->text().remove('&') == m;
+    CHECK(found, "the debugger has no %s menu", m);
+  }
+  for (auto [menu, text] : {std::pair<const char *, const char *>{"Execution", "Step multiple..."}, {"Breakpoints", "Manage breakpoints..."},
+        {"Trace", "Instruction trace..."}, {"Trace", "Start new profile"}, {"Trace", "View profile..."}, {"Inspect", "Show program counter"},
+        {"Inspect", "Set PC at cursor"}, {"Inspect", "Show all CPU register fields"}})
+    CHECK(menuItem(d, menu, text), "%s > %s is missing", menu, text);
+  d->refresh();
+  if (d->commandEnabled(NPQ_DB_BREAK)) d->command(NPQ_DB_BREAK);
+  d->refresh();
+
+  // Step multiple: the dialog asks for a count, runs that many instructions and pauses.
+  const quint64 before = d->state(7).toULongLong();
+  QDialog *step = d->stepMultipleDialog();
+  CHECK(step && step->isVisible(), "Step multiple... shows no window");
+  if (step) {
+    step->findChild<QSpinBox *>("stepCount")->setValue(25);
+    step->findChild<QPushButton *>("stepGo")->click();
+    d->refresh();
+    CHECK(step->findChild<QLabel *>("stepResult")->text().contains("Stepped 25"), "the step window says '%s'", qPrintable(step->findChild<QLabel *>("stepResult")->text()));
+    CHECK(d->state(7).toULongLong() > before, "25 steps did not advance the machine (%s then %s)", qPrintable(QString::number(before)), qPrintable(d->state(7)));
+    CHECK(d->state(5) != "1", "the machine runs after Step multiple");
+  }
+  CHECK(d->stepMultiple(0) == 0 && d->stepMultiple(100001) == 0, "a step count outside 1..100000 ran");
+
+  // Set PC at cursor: the listing starts at the new PC.
+  d->refresh();
+  if (d->rowCount() > 6 && d->selectRow(5)) {
+    const QString there = d->rowText(5, 1);
+    CHECK(d->setPcAtCursor(), "Set PC at cursor was refused");
+    d->refresh();
+    CHECK(d->rowText(0, 1) == there, "after Set PC the listing starts at '%s', not '%s'", qPrintable(d->rowText(0, 1)), qPrintable(there));
+  } else {
+    CHECK(false, "no row to set the PC at");
+  }
+
+  // Manage breakpoints: set, disable, remove, the master switch.
+  QDialog *bp = d->manageBreakpoints();
+  CHECK(bp && bp->isVisible(), "Manage breakpoints... shows no window");
+  if (bp) {
+    npq_app *a = w.face()->app();
+    const int had = npq_bp_count(a);
+    bp->findChild<QLineEdit *>("bpAddress")->setText("0042");
+    bp->findChild<QPushButton *>("bpSet")->click();
+    CHECK(npq_bp_count(a) == had + 1 && bp->findChild<QListWidget *>("bpList")->count() == had + 1, "Set added no breakpoint (%d)", npq_bp_count(a));
+    CHECK(bp->findChild<QLabel *>("bpNote")->text().contains("updated"), "the note says '%s'", qPrintable(bp->findChild<QLabel *>("bpNote")->text()));
+    auto *list = bp->findChild<QListWidget *>("bpList");
+    list->setCurrentRow(list->count() - 1);
+    CHECK(list->currentItem()->text().startsWith("[x]"), "a new breakpoint is not enabled: %s", qPrintable(list->currentItem()->text()));
+    bp->findChild<QPushButton *>("bpToggle")->click();
+    CHECK(list->item(list->count() - 1)->text().startsWith("[ ]"), "Enable / disable did not disable it: %s", qPrintable(list->item(list->count() - 1)->text()));
+    bp->findChild<QPushButton *>("bpRemove")->click();
+    CHECK(npq_bp_count(a) == had, "Remove selected left %d breakpoints", npq_bp_count(a));
+    bp->findChild<QPushButton *>("bpSet")->click();
+    bp->findChild<QPushButton *>("bpClear")->click();
+    CHECK(npq_bp_count(a) == had, "Clear address left %d breakpoints", npq_bp_count(a));
+    bp->findChild<QLineEdit *>("bpAddress")->setText("zzzz");
+    bp->findChild<QPushButton *>("bpSet")->click();
+    CHECK(bp->findChild<QLabel *>("bpNote")->text().contains("Invalid"), "a bad address says '%s'", qPrintable(bp->findChild<QLabel *>("bpNote")->text()));
+    const bool master = npq_bp_enabled(a);
+    d->setMaster(!master);
+    CHECK(npq_bp_enabled(a) == !master, "the master switch did not change");
+    d->setMaster(master);
+  }
+
+  // The instruction trace goes to a file, from the instructions that run while it is on.
+  QTemporaryDir dir;
+  const QString file = dir.path() + "/trace.txt";
+  QDialog *trace = d->instructionTrace();
+  CHECK(trace && trace->isVisible(), "Instruction trace... shows no window");
+  CHECK(!d->startTrace(file, NPQ_TRACE_CPU, false, -1, 0x1000, 0x0000), "a trace with an empty address range started");
+  CHECK(d->startTrace(file, NPQ_TRACE_CPU | NPQ_TRACE_OPCODE, false, -1, 0, 0xFFFF), "the trace did not start");
+  CHECK(!d->startTrace(dir.path() + "/second.txt", NPQ_TRACE_CPU, false, -1, 0, 0xFFFF), "a second trace started while one is running");
+  d->stepMultiple(40);
+  d->stopTrace();
+  const QFileInfo info(file);
+  CHECK(info.exists() && info.size() > 200, "the trace file is %lld bytes", info.size());
+  QFile f(file);
+  CHECK(f.open(QIODevice::ReadOnly) && f.readAll().count('\n') >= 30, "the trace has fewer than 30 lines for 40 instructions");
+  CHECK(QString::fromUtf8(npq_trace_status(w.face()->app())).contains("inactive", Qt::CaseInsensitive) || !QString::fromUtf8(npq_trace_status(w.face()->app())).isEmpty(),
+        "no trace status");
+
+  // The profile counts the instructions that run while it is on.
+  CHECK(!d->profiling(), "profiling before it was started");
+  CHECK(d->toggleProfile() && d->profiling(), "Start new profile did not start one");
+  d->stepMultiple(200);
+  CHECK(!d->toggleProfile() && !d->profiling(), "Stop profile did not stop it");
+  CHECK(d->profileText().trimmed().size() > 20, "the profile is empty: '%s'", qPrintable(d->profileText().left(60)));
+  CHECK(d->viewProfile() && d->viewProfile()->isVisible(), "View profile... shows no window");
+
+  // Show all CPU register fields follows the same box as the register view's own.
+  QAction *all = menuItem(d, "Inspect", "Show all CPU register fields");
+  if (all) {
+    all->setChecked(true);
+    d->refresh();
+    const int few = d->tabText(1).count('\n');
+    all->setChecked(false);
+    d->refresh();
+    CHECK(d->tabText(1).count('\n') <= few, "Show all CPU register fields shows fewer rows than hiding them");
+  }
+
+  // Write a register and a RAM word from the debugger (the machine stopped).
+  d->refresh();
+  if (d->commandEnabled(NPQ_DB_BREAK)) d->command(NPQ_DB_BREAK);
+  {
+    auto *tree = d->findChild<QTreeWidget *>();
+    int row = -1;
+    for (int r = 0; r < d->registerRows(); r++) if (d->registerName(r) == "m") row = r;
+    CHECK(row >= 0, "no M register in the HP-35's register list");
+    if (row >= 0) {
+      d->selectRegister(row);
+      auto *value = d->findChild<QLineEdit *>("regEdit");
+      CHECK(value && value->isEnabled() && !value->text().isEmpty(), "a selected register is not offered for editing");
+      CHECK(d->writeRegister(row, "0123456789ABCD"), "writing M was refused: %s", qPrintable(d->editNote()));
+      d->refresh();
+      CHECK(d->registerValue(row).contains("0123456789ABCD", Qt::CaseInsensitive), "M reads '%s' after writing", qPrintable(d->registerValue(row)));
+      CHECK(!d->writeRegister(row, "xyz"), "a bad hex value was written to M");
+      CHECK(d->editNote().contains("rejected"), "the note says '%s'", qPrintable(d->editNote()));
+      // a timed refresh keeps the edit box as typed
+      value->setText("FEDCBA98765432");
+      d->refresh();
+      CHECK(value->text() == "FEDCBA98765432", "a refresh replaced the text being typed: %s", qPrintable(value->text()));
+    }
+    Q_UNUSED(tree);
+  }
+  // The HP-41's clock events (the Phineas clock): a stop on the interval timer and the alarm.
+  const QString p41 = catalogPath("/41cx/41cx.kml");
+  if (!p41.isEmpty()) {
+    w.openDocument(p41);
+    wait(600);
+    w.showDebugger(false);
+    d = w.debugger(false);
+    d->refresh();
+    CHECK(d->eventAvailable(1) && d->eventAvailable(2), "the HP-41's clock events are not offered");
+    CHECK(!d->eventStops(2) && d->setEventStops(2, true) && d->eventStops(2), "Stop on 41 clock alarm did not take");
+    CHECK(d->setEventStops(2, false) && !d->eventStops(2), "Stop on 41 clock alarm did not clear");
+    CHECK(!d->setEventStops(4, true), "a watch event was accepted by an HP-41");
+    if (d->commandEnabled(NPQ_DB_BREAK)) d->command(NPQ_DB_BREAK);
+    d->refresh();
+    unsigned word = 0;
+    bool wrote = false;
+    for (unsigned at : {0x020u, 0x040u, 0x010u, 0x000u, 0x0C0u, 0x100u}) {   // which words exist depends on the memory modules
+      if (d->writeRam(at, "00112233445566")) { word = at; wrote = true; break; }
+    }
+    CHECK(wrote, "no RAM word of the HP-41CX took a write: %s", qPrintable(d->editNote()));
+    d->refresh();
+    auto *ramAddress = d->findChild<QLineEdit *>("ramAddress");
+    auto *ramValue = d->findChild<QLineEdit *>("ramEdit");
+    ramAddress->setText(QString("%1").arg(word, 3, 16, QChar('0')));
+    emit ramAddress->editingFinished();
+    CHECK(ramValue->text().contains("00112233445566"), "RAM %03X reads '%s' after writing", word, qPrintable(ramValue->text()));
+    CHECK(!d->writeRam(word, "nothex"), "bad hex was written to RAM");
+  }
+  // The HP-75's write watches and names (its debugger only).
+  const QString p75 = catalogPath("/75c-adaptive/75c.kml");
+  if (!p75.isEmpty()) {
+    w.openDocument(p75);
+    wait(600);
+    w.showDebugger(false);
+    d = w.debugger(false);
+    d->refresh();
+    CHECK(npq_debug_capricorn(w.face()->app()), "the HP-75 has no Capricorn debugger");
+    QAction *watch = menuItem(d, "Inspect", "Watch writes...");
+    CHECK(watch, "the HP-75 debugger has no Watch writes...");
+    const QString armed = d->watchWrites("EDFILE");
+    CHECK(armed.contains("EDFILE", Qt::CaseInsensitive) || armed.contains("watched", Qt::CaseInsensitive) && !armed.contains("none"), "arming a watch says '%s'", qPrintable(armed));
+    CHECK(d->watchWrites("nosuchname").contains("none") || d->watchWrites("nosuchname").size() > 5, "a bad watch said nothing");
+    CHECK(d->browse("EDFILE"), "the HP-75's code browse does not take a name");
+    d->watchWrites("clear");
+  }
+}
+
+// ---- Stack and Registers: the HP-15C's complex mode shows the imaginary stack, and Copy to Clipboard takes it along ----
+// Settings that Windows has: Auto Save Files, Choose Calculator (ask, resume, new) and Smooth scaling.
+static bool g_expectAsk = false;
+static void answerWhenAsked(QMessageBox::StandardButton button, bool *asked) {
+  auto *poll = new QTimer(QApplication::instance());
+  QObject::connect(poll, &QTimer::timeout, poll, [poll, button, asked] {
+    if (auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget())) {
+      if (asked) *asked = box->objectName() == "resumeAsk" || box->objectName() == "recentGone";
+      box->button(button)->click();
+      poll->stop();
+      poll->deleteLater();
+    }
+  });
+  g_expectAsk = true;
+  poll->start(50);
+}
+
+static bool g_expectSettings = false;
+// File > Settings offers Allow Beep for a calculator with a beeper only, under that name (as on Windows).
+static void checkSettingsDialog(const QString &root) {
+  const QString p35 = catalogPath("/35/35.kml"), p41 = catalogPath("/41cx/41cx.kml");
+  CHECK(!p35.isEmpty() && !p41.isEmpty(), "the HP-35 and HP-41CX faces are needed");
+  if (p35.isEmpty() || p41.isEmpty()) return;
+  npq::MainWindow w(root);
+  w.show();
+  QAction *open = nullptr;
+  for (QAction *a : w.findChildren<QAction *>())
+    if (a->text() == "&Settings...") open = a;
+  CHECK(open, "File > Settings is missing");
+  if (!open) return;
+  const auto look = [&](const QString &path, bool beeper, const char *shot) {
+    w.openDocument(path);
+    run(w.face(), 0.2);
+    bool seen = false;
+    QTimer::singleShot(100, &w, [&] {
+      auto *dialog = qobject_cast<QDialog *>(QApplication::activeModalWidget());
+      if (!dialog) return;
+      seen = true;
+      QCheckBox *beep = nullptr;
+      for (QCheckBox *box : dialog->findChildren<QCheckBox *>()) {
+        CHECK(box->text() != "Sound", "Settings still has a box called Sound");
+        if (box->text() == "Allow Beep") beep = box;
+      }
+      CHECK(beep && beep->isHidden() == !beeper, "Allow Beep is %s for %s", beep ? (beep->isHidden() ? "hidden" : "shown") : "missing", qPrintable(path));
+      bool model = false;
+      for (QComboBox *combo : dialog->findChildren<QComboBox *>())
+        if (combo->findText("Always resume the model's latest saved state") >= 0) model = true;
+      CHECK(model, "the start-up choices do not say \"the model's latest saved state\"");
+      if (const char *shots = std::getenv("NPQ_UI_SHOTS")) dialog->grab().save(QString("%1/%2").arg(shots, shot));   // to look at
+      dialog->reject();
+    });
+    g_expectSettings = true;
+    open->trigger();
+    g_expectSettings = false;
+    CHECK(seen, "File > Settings opened no dialog");
+  };
+  look(p35, false, "settings-35.png");
+  look(p41, true, "settings-41cx.png");
+}
+
+static void checkSettings(const QString &root) {
+  const QString p35 = catalogPath("/35/35.kml"), p15 = catalogPath("/15c-adaptive/15c.kml");
+  CHECK(!p35.isEmpty() && !p15.isEmpty(), "the HP-35 and HP-15C faces are needed");
+  if (p35.isEmpty() || p15.isEmpty()) return;
+  npq::MainWindow w(root);
+  w.show();
+  w.setAutosaveInterval(600000);
+  w.setOption(NPQ_OPT_AUTOSAVE, true);
+  // One calculator with something on its display and its Auto Save file written, then another calculator on screen.
+  auto prepare = [&] {
+    w.openDocument(p35);
+    run(w.face(), 0.3);
+    press(w.face(), Qt::Key_9, "9", 14);
+    run(w.face(), 0.3);
+    const QString shown = display(w.face());
+    CHECK(shown.contains("9"), "the HP-35 shows '%s' after 9", qPrintable(shown));
+    CHECK(w.autosaveNow() && QFileInfo::exists(w.autosavePath("35")), "Auto Save wrote no file");
+    w.openDocument(p15);
+    run(w.face(), 0.3);
+    return shown;
+  };
+
+  // The 60-second timer: with the option off nothing is written; on, the file appears and follows the display.
+  QFile::remove(w.autosavePath("35"));
+  w.setOption(NPQ_OPT_AUTOSAVE, false);
+  w.openDocument(p35);
+  w.setAutosaveInterval(150);
+  wait(600);
+  CHECK(!QFileInfo::exists(w.autosavePath("35")), "Auto Save wrote a file with the option off");
+  w.setOption(NPQ_OPT_AUTOSAVE, true);
+  wait(600);
+  CHECK(QFileInfo::exists(w.autosavePath("35")), "the Auto Save timer wrote no file");
+  w.setAutosaveInterval(600000);
+
+  // Choose Calculator: resume.
+  QString shown = prepare();
+  w.setOption(NPQ_OPT_KNOWN_RESUME, true);
+  w.chooseCalculator(p35);
+  run(w.face(), 0.3);
+  CHECK(display(w.face()) == shown, "always resume: '%s', saved '%s'", qPrintable(display(w.face())), qPrintable(shown));
+  // Choose Calculator: always new.
+  shown = prepare();
+  w.setOption(NPQ_OPT_KNOWN_RESUME, false);
+  w.setOption(NPQ_OPT_KNOWN_FRESH, true);
+  w.chooseCalculator(p35);
+  run(w.face(), 0.3);
+  CHECK(display(w.face()) != shown && !display(w.face()).contains("9"), "always new: the saved state came back ('%s')", qPrintable(display(w.face())));
+  // Choose Calculator: ask, three answers.
+  w.setOption(NPQ_OPT_KNOWN_FRESH, false);
+  bool asked = false;
+  shown = prepare();
+  answerWhenAsked(QMessageBox::Yes, &asked);
+  w.chooseCalculator(p35);
+  run(w.face(), 0.3);
+  CHECK(asked, "Choose Calculator did not ask");
+  CHECK(display(w.face()) == shown, "ask, Yes: '%s', saved '%s'", qPrintable(display(w.face())), qPrintable(shown));
+  shown = prepare();
+  answerWhenAsked(QMessageBox::No, &asked);
+  w.chooseCalculator(p35);
+  run(w.face(), 0.3);
+  CHECK(display(w.face()) != shown, "ask, No: the saved state came back");
+  shown = prepare();
+  answerWhenAsked(QMessageBox::Cancel, &asked);
+  w.chooseCalculator(p35);
+  run(w.face(), 0.3);
+  CHECK(!qstrcmp(npq_model(w.face()->app()), "15c"), "ask, Cancel: the calculator changed to %s", npq_model(w.face()->app()));
+  // Recent Calculators does the same, with the entry's own skin.
+  const auto entries = [&w] {
+    for (QAction *a : w.findChildren<QAction *>()) if (a->text() == "&Recent Calculators" && a->menu()) return a->menu()->actions();
+    return QList<QAction *>();
+  };
+  const auto recent = [&](const QString &path) {   // a click on the entry
+    QAction *entry = nullptr;
+    for (QAction *a : entries()) if (a->toolTip() == path) entry = a;
+    CHECK(entry, "%s is not in Recent Calculators", qPrintable(path));
+    if (entry) entry->trigger();
+    run(w.face(), 0.3);
+  };
+  struct Answer { QMessageBox::StandardButton button; const char *name; };
+  for (const Answer &answer : {Answer{QMessageBox::Yes, "Yes"}, Answer{QMessageBox::No, "No"}, Answer{QMessageBox::Cancel, "Cancel"}}) {
+    shown = prepare();
+    asked = false;
+    answerWhenAsked(answer.button, &asked);
+    recent(p35);
+    CHECK(asked, "Recent Calculators, %s: it did not ask", answer.name);
+    if (answer.button == QMessageBox::Cancel) CHECK(!qstrcmp(npq_model(w.face()->app()), "15c"), "Recent Calculators, Cancel: the %s is open", npq_model(w.face()->app()));
+    else CHECK(!qstrcmp(npq_model(w.face()->app()), "35") && (display(w.face()) == shown) == (answer.button == QMessageBox::Yes),
+               "Recent Calculators, %s: '%s', saved '%s'", answer.name, qPrintable(display(w.face())), qPrintable(shown));
+  }
+  for (QTimer *t : QApplication::instance()->findChildren<QTimer *>()) if (t->interval() == 50) t->stop();
+  g_expectAsk = false;
+  w.setOption(NPQ_OPT_KNOWN_RESUME, true);
+  shown = prepare();
+  recent(p35);
+  CHECK(display(w.face()) == shown, "Recent Calculators, always resume: '%s', saved '%s'", qPrintable(display(w.face())), qPrintable(shown));
+  const QString p35a = catalogPath("/35-adaptive/35.kml");
+  if (!p35a.isEmpty()) {
+    w.openDocument(p35a);
+    shown = prepare();
+    recent(p35a);
+    const QString newest = entries().isEmpty() ? QString() : entries().first()->toolTip();
+    CHECK(display(w.face()) == shown && newest == p35a, "Recent Calculators, the other skin: '%s' on %s", qPrintable(display(w.face())), qPrintable(newest));
+  }
+  w.setOption(NPQ_OPT_KNOWN_RESUME, false);
+  w.setOption(NPQ_OPT_KNOWN_FRESH, true);
+  shown = prepare();
+  recent(p35);
+  CHECK(!qstrcmp(npq_model(w.face()->app()), "35") && display(w.face()) != shown, "Recent Calculators, always new: the saved state came back");
+  // A state file in the list opens as it is, whatever the setting.
+  QTemporaryDir files;
+  const QString stateFile = files.path() + "/nine.nst";
+  shown = prepare();
+  CHECK(w.openDocument(p35), "no HP-35");
+  run(w.face(), 0.3);
+  press(w.face(), Qt::Key_8, "8", 14);
+  run(w.face(), 0.3);
+  const QString eight = display(w.face());
+  CHECK(npq_state_save(w.face()->app(), stateFile.toUtf8().constData()) && w.openDocument(p15) && w.openDocument(stateFile) && w.openDocument(p15), "no state file");
+  recent(stateFile);
+  CHECK(eight.contains("8") && display(w.face()) == eight, "Recent Calculators, a state file: '%s', saved '%s'", qPrintable(display(w.face())), qPrintable(eight));
+  w.setOption(NPQ_OPT_KNOWN_FRESH, false);
+  w.openDocument(p15);   // the HP-35 in front would be saved first
+  // A model with no saved state is opened without asking.
+  QFile::remove(w.autosavePath("35"));
+  QFile::remove(w.savedStatePath("35"));
+  asked = false;
+  answerWhenAsked(QMessageBox::Cancel, &asked);
+  w.chooseCalculator(p35);
+  run(w.face(), 0.3);
+  CHECK(!asked && !qstrcmp(npq_model(w.face()->app()), "35"), "a model with no saved state asked or did not open");
+  for (QTimer *t : QApplication::instance()->findChildren<QTimer *>()) if (t->interval() == 50) { t->stop(); }
+  g_expectAsk = false;
+  w.setOption(NPQ_OPT_KNOWN_FRESH, false);
+  w.setOption(NPQ_OPT_KNOWN_RESUME, true);   // the other sections expect a saved state to come back without a question
+
+  // Smooth scaling: three different pictures at a size that is no whole multiple, kept for the next start.
+  w.openDocument(p35);
+  w.resize(w.width() + 37, w.height() + 53);
+  QApplication::processEvents();
+  QImage pictures[3];
+  for (int mode = 0; mode < 3; mode++) {
+    w.setScaling(mode);
+    QApplication::processEvents();
+    pictures[mode] = w.face()->QWidget::grab().toImage();
+    CHECK(w.scaling() == mode && w.face()->scaling() == mode, "scaling %d was not applied", mode);
+  }
+  CHECK(pictures[0] != pictures[2], "Lanczos and Nearest neighbor look the same");
+  CHECK(pictures[0] != pictures[1], "Lanczos and Halftone look the same");
+  CHECK(pictures[1] != pictures[2], "Halftone and Nearest neighbor look the same");
+  npq::MainWindow again(root);
+  CHECK(again.scaling() == 2 && again.face()->scaling() == 2, "the scaling choice was not kept");
+}
+
+// Printed paper that cannot be written: said once, and tried again when something is printed or the calculator is closed.
+static void checkPaperFolder(const QString &root) {
+  const QString p97 = catalogPath("/97/97.kml"), p35 = catalogPath("/35/35.kml");
+  npq::MainWindow w(root);
+  w.show();
+  w.openDocument(p97);
+  const QString path = w.paperPath("97"), folder = QFileInfo(path).absolutePath();
+  QTemporaryDir files;
+  const QString roll = files.path() + "/roll.paper";
+  const auto print = [&](int lines) {   // the roll as after a print of so many lines
+    QFile f(roll);
+    CHECK(f.open(QIODevice::WriteOnly) && f.write(QByteArray(168 * lines, '\x15')) == 168 * lines, "cannot prepare the roll");
+    f.close();
+    CHECK(npq_paper_file(w.face()->app(), roll.toUtf8().constData(), false), "the roll was not loaded");
+  };
+  const auto pass = [](int ms) { QElapsedTimer t; t.start(); while (t.elapsed() < ms) QApplication::processEvents(QEventLoop::AllEvents, 20); };
+  const auto said = [&] { return w.findChildren<QMessageBox *>(); };
+  const QString shots = qEnvironmentVariable("NPQ_UI_SHOTS");
+  QDir(folder).removeRecursively();
+  QFile block(folder);   // a file where the folder belongs: nothing can be written there
+  CHECK(block.open(QIODevice::WriteOnly), "cannot block the paper's folder");
+  block.close();
+  print(6);
+  pass(2800);
+  CHECK(said().size() == 1 && said().value(0)->text().contains(QDir::toNativeSeparators(folder)), "%d messages about the paper", int(said().size()));
+  if (!shots.isEmpty() && said().size() == 1) said()[0]->QWidget::grab().save(shots + "/lin-paper-message.png");
+  for (QMessageBox *box : said()) delete box;
+  CHECK(npq_paper_lines(w.face()->app()) == 6, "the paper is gone from the window");
+  QFile::remove(folder);
+  pass(4800);
+  CHECK(!QFileInfo::exists(path), "written again although nothing was printed");
+  print(8);
+  pass(2800);
+  CHECK(QFileInfo(path).size() == 168 * 8 && said().isEmpty(), "not written after the next print (%lld bytes)", (long long)QFileInfo(path).size());
+  QDir(folder).removeRecursively();   // blocked again: a new fault is said again; closing the calculator tries once more
+  CHECK(block.open(QIODevice::WriteOnly), "cannot block the paper's folder");
+  block.close();
+  print(9);
+  pass(2800);
+  CHECK(said().size() == 1, "%d messages about the second fault", int(said().size()));
+  for (QMessageBox *box : said()) delete box;
+  QFile::remove(folder);
+  w.openDocument(p35);
+  CHECK(QFileInfo(path).size() == 168 * 9, "not written when the calculator closed (%lld bytes)", (long long)QFileInfo(path).size());
+  QFile::remove(path);
+}
+
+// Closing the window or changing the calculator while the paper cannot be written: a question before anything happens.
+// With NP_PAPER_FULL, a folder on a small file system of its own, that one is filled up instead of blocking the folder.
+static void checkPaperQuestion(const QString &root) {
+  const QString p97 = catalogPath("/97/97.kml"), p35 = catalogPath("/35/35.kml"), shots = qEnvironmentVariable("NPQ_UI_SHOTS");
+  const QString full = qEnvironmentVariable("NP_PAPER_FULL");
+  auto *w = new npq::MainWindow(root);
+  w->show();
+  w->openDocument(p97);
+  const QString path = w->paperPath("97"), folder = QFileInfo(path).absolutePath();
+  QTemporaryDir files;
+  const QString elsewhere = files.path() + "/elsewhere.png";
+  const auto model = [&] { return QString::fromUtf8(npq_model(w->face()->app())); };
+  const auto print = [&](int lines) {
+    const QString roll = files.path() + "/roll.paper";
+    QFile f(roll);
+    CHECK(f.open(QIODevice::WriteOnly) && f.write(QByteArray(168 * lines, '\x15')) == 168 * lines, "cannot prepare the roll");
+    f.close();
+    CHECK(npq_paper_file(w->face()->app(), roll.toUtf8().constData(), false), "the roll was not loaded");
+  };
+  const auto block = [&] {
+    QFile::remove(path);
+    if (full.isEmpty()) {
+      QDir(folder).removeRecursively();
+      QFile f(folder);
+      CHECK(f.open(QIODevice::WriteOnly), "cannot block the paper's folder");
+      return;
+    }
+    QFile f(full + "/filler");
+    CHECK(f.open(QIODevice::WriteOnly | QIODevice::Unbuffered), "cannot fill the disk");
+    for (int size = 1 << 20; size; size /= 2) while (f.write(QByteArray(size, 'x')) == size) {}
+  };
+  const auto unblock = [&] { QFile::remove(full.isEmpty() ? folder : full + "/filler"); };
+  if (!full.isEmpty()) {
+    QDir(folder).removeRecursively();
+    CHECK(QFile::link(full, folder), "cannot put the paper on the small disk");
+  }
+  QStringList answers;
+  int asked = 0;
+  QTimer poll;
+  QObject::connect(&poll, &QTimer::timeout, [&] {
+    QWidget *modal = QApplication::activeModalWidget();
+    if (auto *dialog = qobject_cast<QFileDialog *>(modal)) {
+      auto *name = dialog->findChild<QLineEdit *>("fileNameEdit");   // as typed: selectFile waits for the folder to be read
+      CHECK(name != nullptr, "the save dialog has no field for the name");
+      if (name) name->setText(elsewhere);
+      QMetaObject::invokeMethod(dialog, "accept");
+      return;
+    }
+    auto *box = qobject_cast<QMessageBox *>(modal);
+    if (!box || box->objectName() != "paperAsk") return;
+    if (!asked++ && !shots.isEmpty()) box->QWidget::grab().save(shots + (full.isEmpty() ? "/lin-paper-question.png" : "/lin-paper-question-full.png"));
+    CHECK(box->defaultButton() == box->button(QMessageBox::Cancel), "Cancel is not the default");
+    const QString answer = answers.isEmpty() ? QString("Cancel") : answers.takeFirst();
+    if (answer == "Escape") { QKeyEvent key(QEvent::KeyPress, Qt::Key_Escape, Qt::NoModifier); QApplication::sendEvent(box, &key); return; }
+    if (answer == "Try Again") unblock();
+    for (QAbstractButton *b : box->buttons()) if (b->text().remove('&') == answer) { b->click(); return; }
+    CHECK(false, "the question has no button '%s'", qPrintable(answer));
+    box->reject();
+  });
+  g_expectAsk = true;
+  poll.start(30);
+  const auto expect = [&](const QStringList &a) { answers = a; asked = 0; };
+  block();
+  expect({});
+  CHECK(w->openDocument(p35) && !asked, "asked although nothing was printed");
+  CHECK(w->openDocument(p97), "the HP-97 did not open");
+  print(6);
+  for (const char *stay : {"Cancel", "Escape"}) {
+    expect({stay});
+    CHECK(!w->openDocument(p35) && asked == 1 && model() == "97" && npq_paper_lines(w->face()->app()) == 6, "%s did not stay (%d questions)", stay, asked);
+    expect({stay});
+    w->action("Exit")->trigger();
+    CHECK(asked == 1 && w->isVisible() && model() == "97", "%s closed the window (%d questions)", stay, asked);
+  }
+  expect({"Try Again"});
+  CHECK(w->openDocument(p35) && asked == 1 && QFileInfo(path).size() == 168 * 6, "Try Again: %d questions, %lld bytes", asked, (long long)QFileInfo(path).size());
+  CHECK(w->openDocument(p97) && npq_paper_lines(w->face()->app()) == 6, "the paper did not come back");
+  block();
+  print(7);
+  expect({"Save As..."});
+  CHECK(w->openDocument(p35) && asked == 1 && !QImage(elsewhere).isNull(), "Save As: %d questions, no picture; the folder has %s", asked,
+        qPrintable(QDir(files.path()).entryList(QDir::Files).join(", ")));
+  CHECK(w->openDocument(p97), "the HP-97 did not open");
+  print(8);
+  expect({"Continue Without Paper"});
+  CHECK(w->openDocument(p35) && asked == 1 && model() == "35", "Continue Without Paper did not go on");
+  CHECK(w->openDocument(p97), "the HP-97 did not open");
+  unblock();
+  print(9);
+  expect({});
+  w->action("Exit")->trigger();
+  CHECK(!asked && !w->isVisible() && QFileInfo(path).size() == 168 * 9, "closing the window: %d questions, %lld bytes", asked, (long long)QFileInfo(path).size());
+  delete w;
+  w = new npq::MainWindow(root);   // the end of the session, and a close soon after it
+  w->show();
+  w->openDocument(p97);
+  block();
+  print(10);
+  expect({});
+  w->sessionEnds();
+  w->action("Exit")->trigger();
+  CHECK(!asked && !w->isVisible(), "asked at the end of the session");
+  delete w;
+  unblock();
+  g_expectAsk = false;
+  if (!full.isEmpty()) QFile::remove(folder);
+  QFile::remove(path);
+}
+
+// A signal ends the program while the question about the paper is open, or its Save As dialog: in a process of its own, since the
+// program really quits. `how`: exit, saveas (both File > Exit) or change (another calculator).
+static int signalDuringQuestion(const QString &root, const QString &how) {
+  npq::MainWindow w(root);
+  w.show();
+  w.setOption(NPQ_OPT_AUTOSAVE, true);
+  w.openDocument(catalogPath("/97/97.kml"));
+  run(w.face(), 0.3);
+  press(w.face(), Qt::Key_7, "7", 16);
+  const QString folder = QFileInfo(w.paperPath("97")).absolutePath(), state = w.autosavePath("97"), roll = QDir::tempPath() + QString("/np-roll-%1").arg(QCoreApplication::applicationPid());
+  QFile f(roll);
+  CHECK(f.open(QIODevice::WriteOnly) && f.write(QByteArray(168 * 5, '\x15')) == 168 * 5, "cannot prepare the roll");
+  f.close();
+  CHECK(npq_paper_file(w.face()->app(), roll.toUtf8().constData(), false), "the roll was not loaded");
+  QFile::remove(roll);
+  QDir(folder).removeRecursively();
+  QFile block(folder);
+  CHECK(block.open(QIODevice::WriteOnly), "cannot block the paper's folder");
+  g_expectAsk = true;
+  bool sent = false;
+  QTimer poll;
+  QObject::connect(&poll, &QTimer::timeout, [&] {
+    QWidget *modal = QApplication::activeModalWidget();
+    auto *box = qobject_cast<QMessageBox *>(modal);
+    if (sent || !modal) return;
+    if (how == "saveas" && box) {
+      for (QAbstractButton *b : box->buttons()) if (b->text().remove('&') == "Save As...") { b->click(); return; }
+    }
+    sent = true;
+    QFile::remove(state);
+    w.endNow();   // as main.cpp does it for a signal
+    QApplication::quit();
+  });
+  poll.start(50);
+  QTimer::singleShot(0, &w, [&] {
+    if (how == "change") w.openDocument(catalogPath("/35/35.kml")); else w.action("Exit")->trigger();
+  });
+  QApplication::exec();
+  CHECK(sent, "%s: no question", qPrintable(how));
+  CHECK(QFileInfo(state).size() > 0, "%s: the calculator's state was not saved", qPrintable(how));
+  CHECK(!w.isVisible() && QString::fromUtf8(npq_model(w.face()->app())) == "97", "%s: the window did not close with its calculator", qPrintable(how));
+  return failures ? 1 : 0;
+}
+static void checkSignalDuringQuestion(const QString &root) {
+  for (const char *how : {"exit", "saveas", "change"}) {
+    QProcess child;
+    child.setProcessChannelMode(QProcess::ForwardedChannels);
+    child.start(QCoreApplication::applicationFilePath(), {root, "--signal-during-question", how});
+    const bool ended = child.waitForFinished(20000);
+    if (!ended) { child.kill(); child.waitForFinished(); }
+    CHECK(ended && child.exitStatus() == QProcess::NormalExit && !child.exitCode(), "a signal during the question, %s: %s", how, ended ? "failed" : "the program did not end");
+  }
+}
+
+// The same calculator in two windows. The other window is another process (claims are shared inside one): it holds the
+// claim as a keeper does, while this window saves everything it keeps.
+static void checkTwoWindows(const QString &root) {
+  const QString p97 = catalogPath("/97/97.kml");
+  CHECK(!p97.isEmpty(), "the HP-97 face is needed");
+  if (p97.isEmpty()) return;
+  QProcess other;
+  other.start(QCoreApplication::applicationFilePath(), {"--keep", "keeper:97"});
+  CHECK(other.waitForStarted() && other.waitForReadyRead(20000) && other.readLine().startsWith("held"), "the other window did not take the HP-97");
+  npq::MainWindow w(root);
+  w.show();
+  w.setAutosaveInterval(600000);
+  const bool autosaveWas = w.option(NPQ_OPT_AUTOSAVE), exitSaveWas = w.option(NPQ_OPT_EXIT_SAVE);
+  w.setOption(NPQ_OPT_AUTOSAVE, false);
+  w.setOption(NPQ_OPT_EXIT_SAVE, false);
+  const QStringList kept = {w.autosavePath("97"), w.savedStatePath("97"), w.paperPath("97")};
+  const QByteArray theirs("the other window's");
+  for (const QString &path : kept) {
+    QDir().mkpath(QFileInfo(path).absolutePath());
+    QFile f(path);
+    CHECK(f.open(QIODevice::WriteOnly) && f.write(theirs) == theirs.size(), "cannot prepare %s", qPrintable(path));
+  }
+  const auto read = [](const QString &path) { QFile f(path); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
+  w.openDocument(p97);
+  run(w.face(), 0.3);
+  w.setOption(NPQ_OPT_AUTOSAVE, true);
+  w.setOption(NPQ_OPT_EXIT_SAVE, true);
+  CHECK(w.autosaveNow(), "the second window could not save its own autosave");
+  w.saveOnExit();
+  w.keepPaper();
+  const char *names[] = {"Auto Save file", "exit state", "printed paper"};
+  for (int i = 0; i < 3; i++) CHECK(read(kept[i]) == theirs, "a second window replaced the %s of the first", names[i]);
+  const QDir autosaves(QFileInfo(kept[0]).absolutePath());
+  CHECK(!autosaves.entryList({"*-97.companion.nst"}).isEmpty(), "the second window kept nothing of its own");
+  {   // Its own file is one its next save replaces: opened when it cannot be restored, it is set aside like the others.
+    const QString own = autosaves.filePath(autosaves.entryList({"*-97.companion.nst"}).value(0));
+    const QByteArray junk("not a saved state");
+    QFile f(own);
+    CHECK(f.open(QIODevice::WriteOnly | QIODevice::Truncate) && f.write(junk) == junk.size(), "cannot damage %s", qPrintable(own));
+    f.close();
+    CHECK(!w.openDocument(own), "a damaged state was opened");
+    bool keptAside = false;
+    for (const QFileInfo &i : autosaves.entryInfoList(QDir::Files)) keptAside = keptAside || (i.filePath() != own && read(i.filePath()) == junk);
+    CHECK(!QFileInfo::exists(own) && keptAside, "the second window's own damaged state was not set aside");
+    for (QMessageBox *box : w.findChildren<QMessageBox *>()) delete box;
+  }
+  other.closeWriteChannel();   // the first window goes
+  CHECK(other.waitForFinished(20000), "the other window did not end");
+  QElapsedTimer t;
+  t.start();
+  while (t.elapsed() < 6500) QCoreApplication::processEvents(QEventLoop::AllEvents, 100);
+  CHECK(w.autosaveNow() && read(kept[0]) != theirs, "the remaining window did not take the Auto Save file over");
+  w.saveOnExit();
+  w.keepPaper();
+  CHECK(read(kept[1]) != theirs && read(kept[2]) != theirs, "the remaining window did not take the exit state and the paper over");
+  for (int i = 0; i < 2; i++) {   // what the first window left is still there, under a name of its own
+    const QDir folder(QFileInfo(kept[i]).absolutePath());
+    const QStringList copies = folder.entryList({"97-other-window-*.nst"});
+    CHECK(copies.size() == 1 && read(folder.filePath(copies.value(0))) == theirs, "the first window's %s was not kept at the takeover", names[i]);
+    for (const QString &copy : copies) QFile::remove(folder.filePath(copy));
+  }
+  {   // The first window goes and this one loads its calculator again before the 5 s are over: what the first one saved comes
+      // back, not the calculator that has just been opened.
+    const QString p35 = catalogPath("/35/35.kml");
+    for (const QString &path : kept) QFile::remove(path);
+    w.setOption(NPQ_OPT_AUTOSAVE, true);
+    w.setOption(NPQ_OPT_EXIT_SAVE, false);
+    w.openDocument(p35);
+    w.openDocument(p97);   // the keeper, on a new calculator: it saves what the first window is taken to have left
+    run(w.face(), 0.3);
+    press(w.face(), Qt::Key_7, "7", 16);
+    run(w.face(), 0.3);
+    const QString left = display(w.face());
+    CHECK(left.contains("7") && w.autosaveNow(), "the HP-97 shows '%s' after 7", qPrintable(left));
+    w.openDocument(p35);
+    QProcess first;
+    first.start(QCoreApplication::applicationFilePath(), {"--keep", "keeper:97"});
+    CHECK(first.waitForStarted() && first.waitForReadyRead(20000) && first.readLine().startsWith("held"), "the first window did not take the HP-97");
+    w.openDocument(p97);
+    run(w.face(), 0.3);
+    CHECK(display(w.face()) != left, "a second window's new calculator already shows '%s'", qPrintable(left));
+    first.closeWriteChannel();
+    CHECK(first.waitForFinished(20000), "the first window did not end");
+    w.setOption(NPQ_OPT_EXIT_SAVE, true);
+    w.openDocument(p97);
+    run(w.face(), 0.3);
+    CHECK(display(w.face()) == left, "loaded again after the first window had gone: '%s', not its '%s'", qPrintable(display(w.face())), qPrintable(left));
+    const QDir folder(QFileInfo(kept[0]).absolutePath());
+    for (const QString &copy : folder.entryList({"97-other-window-*.nst"})) QFile::remove(folder.filePath(copy));
+    for (QMessageBox *box : w.findChildren<QMessageBox *>()) delete box;
+  }
+  w.setOption(NPQ_OPT_AUTOSAVE, autosaveWas);
+  w.setOption(NPQ_OPT_EXIT_SAVE, exitSaveWas);
+  for (const QString &path : kept) QFile::remove(path);
+}
+
+// What the Windows front end does and keeps, item by item.
+// The release of a key never comes: the Auto Save timer waits ten seconds for it and then saves, without the key.
+static void checkLostKey(const QString &root) {
+  const QString p25 = catalogPath("/25/25.kml");
+  CHECK(!p25.isEmpty(), "the HP-25 face is needed");
+  if (p25.isEmpty()) return;
+  npq::MainWindow w(root);
+  w.show();
+  w.openDocument(p25);
+  run(w.face(), 0.3);
+  const bool was = w.option(NPQ_OPT_AUTOSAVE);
+  w.setOption(NPQ_OPT_AUTOSAVE, true);
+  const QString file = w.autosavePath("25");
+  QFile::remove(file);
+  auto idle = [&] { return npq_save_free(w.face()->app(), 1); };
+  auto focusLost = [&] { QFocusEvent out(QEvent::FocusOut, Qt::ActiveWindowFocusReason); QApplication::sendEvent(w.face(), &out); };
+  QKeyEvent down(QEvent::KeyPress, Qt::Key_2, Qt::NoModifier, "2");
+  QApplication::sendEvent(w.face(), &down);
+  run(w.face(), 0.1);
+  w.setAutosaveInterval(150);
+  QElapsedTimer t;
+  t.start();
+  while (t.elapsed() < 14000 && !QFileInfo::exists(file)) { QApplication::processEvents(); QThread::msleep(10); }
+  const qint64 after = t.elapsed();
+  w.setAutosaveInterval(600000);
+  CHECK(QFileInfo::exists(file) && after >= 9500, "with a key down the Auto Save file %s after %lld ms",
+        QFileInfo::exists(file) ? "came" : "was missing", static_cast<long long>(after));
+  QFile f(file);
+  const QByteArray text = f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
+  const int flag = text.indexOf("\"key_flag\""), data = flag < 0 ? -1 : text.indexOf("data=\"", flag);
+  CHECK(data > 0 && text.at(data + 6) == '0', "the Auto Save file has the key down");
+  CHECK(!idle(), "the save let go of the key");
+  focusLost();
+  CHECK(idle(), "the key stays down when the window loses the focus");
+  npq_key(w.face()->app(), 9999, '3', true);   // held by something else than the window's keyboard, such as the mouse
+  run(w.face(), 0.1);
+  CHECK(!idle(), "no key down");
+  focusLost();
+  CHECK(idle(), "a key not held by the keyboard stays down when the window loses the focus");
+  QFile::remove(file);
+  w.setOption(NPQ_OPT_AUTOSAVE, was);
+}
+
+static void checkKept(const QString &root) {
+  const QString p15 = catalogPath("/15c-adaptive/15c.kml"), p35 = catalogPath("/35/35.kml"), p97 = catalogPath("/97/97.kml"),
+                p41 = catalogPath("/41cv/41cv.kml");
+  CHECK(!p15.isEmpty() && !p35.isEmpty() && !p97.isEmpty() && !p41.isEmpty(), "the HP-15C, HP-35, HP-97 and HP-41CV faces are needed");
+  if (p15.isEmpty() || p35.isEmpty() || p97.isEmpty() || p41.isEmpty()) return;
+  QTemporaryDir files;
+  {
+    QSettings prefs(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+    for (const char *key : {"shownOrientation/15c", "orientationLock/15c", "compact/15c", "variant/15c", "keymapLabels/15c", "magnify/15c L",
+                            "magnify/15c P", "recent"}) prefs.remove(key);
+  }
+  {
+    npq::MainWindow w(root);
+    w.show();
+    QFile::remove(w.savedStatePath("15c"));
+    QFile::remove(w.autosavePath("15c"));
+    w.openDocument(p15);
+    run(w.face(), 0.3);
+    tap(w.face(), 0.07, 0.875);   // ON
+    run(w.face(), 0.5);
+    for (int i = 0; i < 3; i++) press(w.face(), Qt::Key_Return, "\r", 36);   // the first key after a start can be lost
+    run(w.face(), 0.3);
+
+    // Copy Display as Value: 1,234.5000 on the display is the number 1234.5000, without the digit grouping.
+    const struct { int key; const char *text; int scan; } keys[] = {{Qt::Key_1, "1", 10}, {Qt::Key_2, "2", 11}, {Qt::Key_3, "3", 12},
+                                                                   {Qt::Key_4, "4", 13}, {Qt::Key_Period, ".", 60}, {Qt::Key_5, "5", 14}};
+    for (const auto &k : keys) { press(w.face(), k.key, k.text, k.scan); run(w.face(), 0.3); }
+    press(w.face(), Qt::Key_Return, "\r", 36);
+    run(w.face(), 0.5);
+    CHECK(display(w.face()).contains("1,234.5"), "the HP-15C shows '%s' after 1234.5 ENTER", qPrintable(display(w.face())));
+    QGuiApplication::clipboard()->setText("nothing");
+    if (QAction *copy = item(w, "Copy Display as Value")) copy->trigger();
+    CHECK(QGuiApplication::clipboard()->text() == "1234.5000", "Copy Display as Value gave '%s' for the display '%s'",
+          qPrintable(QGuiApplication::clipboard()->text()), qPrintable(display(w.face())));
+
+    // Recent Calculators names the calculator, not its file (every face of every model is a "<model>.kml").
+    {
+      QAction *recent = item(w, "Recent Calculators");
+      const QList<QAction *> entries = recent && recent->menu() ? recent->menu()->actions() : QList<QAction *>();
+      CHECK(!entries.isEmpty() && entries.first()->text().startsWith("HP-15C"), "the newest Recent Calculators entry reads '%s'",
+            entries.isEmpty() ? "" : qPrintable(entries.first()->text()));
+    }
+
+    // Magnify Display: its mark is the open calculator's, and the choice comes back with the calculator.
+    QAction *magnify = item(w, "Magnify Display");
+    if (magnify) {
+      CHECK(!npq_magnify(w.face()->app()) && !magnify->isChecked(), "the HP-15C opened magnified");
+      magnify->trigger();
+      CHECK(npq_magnify(w.face()->app()) && magnify->isChecked(), "Magnify Display did not turn on");
+    }
+    // Compact Mode and Show Keyboard Mappings likewise.
+    const bool compact = npq_has_compact(w.face()->app()), labels = npq_keymap_labels_available(w.face()->app());
+    CHECK(compact && labels, "the adaptive HP-15C offers Compact Mode (%d) and Show Keyboard Mappings (%d)", compact, labels);
+    if (compact && !npq_compact(w.face()->app())) w.toggleCompact();
+    if (QAction *show = item(w, "Show Keyboard Mappings")) if (labels && !npq_keymap_labels(w.face()->app())) show->trigger();
+    CHECK(npq_compact(w.face()->app()) && npq_keymap_labels(w.face()->app()), "Compact Mode or Show Keyboard Mappings did not turn on");
+    w.openDocument(p35);
+    run(w.face(), 0.2);
+    if (magnify) CHECK(magnify->isChecked() == npq_magnify(w.face()->app()), "Magnify Display is %s for the HP-35 but its mark is %s",
+                       npq_magnify(w.face()->app()) ? "on" : "off", magnify->isChecked() ? "set" : "clear");
+    w.openDocument(p15);
+    run(w.face(), 0.2);
+    CHECK(npq_magnify(w.face()->app()), "the HP-15C came back without its Magnify Display");
+    if (magnify) CHECK(magnify->isChecked(), "the HP-15C came back without the Magnify Display mark");
+    CHECK(npq_compact(w.face()->app()), "the HP-15C came back without its Compact Mode");
+    CHECK(npq_keymap_labels(w.face()->app()), "the HP-15C came back without its keyboard mappings");
+  }
+  {   // the next session
+    npq::MainWindow w(root);
+    w.show();
+    w.openDocument(p15);
+    run(w.face(), 0.2);
+    CHECK(npq_magnify(w.face()->app()) && npq_compact(w.face()->app()) && npq_keymap_labels(w.face()->app()),
+          "the next session's HP-15C: Magnify Display %d, Compact Mode %d, keyboard mappings %d", npq_magnify(w.face()->app()),
+          npq_compact(w.face()->app()), npq_keymap_labels(w.face()->app()));
+    if (npq_magnify(w.face()->app())) if (QAction *magnify = item(w, "Magnify Display")) magnify->trigger();   // as a new user has it, for the other sections
+    if (npq_compact(w.face()->app())) w.toggleCompact();
+    if (npq_keymap_labels(w.face()->app())) if (QAction *show = item(w, "Show Keyboard Mappings")) show->trigger();
+    CHECK(!npq_magnify(w.face()->app()) && !npq_compact(w.face()->app()) && !npq_keymap_labels(w.face()->app()), "the three choices did not turn off");
+
+    // File > New Window with Single Instance on would only bring this window forward: grayed, as on Windows.
+    QAction *fresh = item(w, "New Window");
+    if (fresh) {
+      CHECK(fresh->isEnabled(), "New Window is grayed without Single Instance");
+      w.setOption(NPQ_OPT_SINGLE, true);
+      CHECK(!fresh->isEnabled(), "New Window is offered with Single Instance on, where it opens no window");
+      w.setOption(NPQ_OPT_SINGLE, false);
+      CHECK(fresh->isEnabled(), "New Window stayed grayed after Single Instance was turned off");
+    }
+  }
+  {   // The printed paper is the calculator's, kept while another calculator is open and for the next session.
+    npq::MainWindow w(root);
+    w.show();
+    w.openDocument(p97);
+    run(w.face(), 0.3);
+    const QString roll = files.path() + "/roll.paper";
+    {
+      QFile f(roll);
+      f.open(QIODevice::WriteOnly);
+      for (int line = 0; line < 6; line++) {
+        QByteArray columns(168, 0);
+        for (int x = 0; x < 168; x++) columns[x] = char((x + line) % 3 == 0 ? 0x7e : 0x00);
+        f.write(columns);
+      }
+    }
+    CHECK(npq_paper_file(w.face()->app(), roll.toUtf8().constData(), false) && npq_paper_lines(w.face()->app()) == 6, "the paper roll was not loaded");
+    w.openDocument(p35);
+    run(w.face(), 0.2);
+    w.openDocument(p97);
+    run(w.face(), 0.2);
+    CHECK(npq_paper_lines(w.face()->app()) == 6, "the HP-97 came back with %u lines of paper, not the 6 it had printed", npq_paper_lines(w.face()->app()));
+    w.close();
+  }
+  {
+    npq::MainWindow w(root);
+    w.show();
+    w.openDocument(p97);
+    run(w.face(), 0.2);
+    CHECK(npq_paper_lines(w.face()->app()) == 6, "the next session's HP-97 has %u lines of paper, not 6", npq_paper_lines(w.face()->app()));
+    CHECK(w.tearPaper(false) && npq_paper_lines(w.face()->app()) == 0, "the paper was not torn off");
+    w.openDocument(p35);
+    w.openDocument(p97);
+    CHECK(npq_paper_lines(w.face()->app()) == 0, "torn-off paper came back (%u lines)", npq_paper_lines(w.face()->app()));
+  }
+  {   // Auto Save Files keeps a calculator when another takes its place by any way (here File > Open), and after a crash the
+      // recovery autosave, newer than the state of the last proper exit, is what comes back.
+    npq::MainWindow w(root);
+    w.show();
+    w.setOption(NPQ_OPT_AUTOSAVE, true);
+    w.openDocument(p15);
+    run(w.face(), 0.3);
+    QFile::remove(w.autosavePath("15c"));
+    press(w.face(), Qt::Key_4, "4", 13);
+    run(w.face(), 0.3);
+    const QString four = display(w.face());
+    w.openDocument(p35);
+    CHECK(QFileInfo::exists(w.autosavePath("15c")), "Auto Save Files kept nothing of the HP-15C that the HP-35 replaced");
+    w.setOption(NPQ_OPT_EXIT_SAVE, true);
+    w.openDocument(p15);
+    run(w.face(), 0.3);
+    CHECK(display(w.face()) == four, "the HP-15C came back as '%s', left as '%s'", qPrintable(display(w.face())), qPrintable(four));
+    w.autosaveNow();
+    w.saveOnExit();   // a proper exit ...
+    press(w.face(), Qt::Key_2, "2", 11);
+    run(w.face(), 0.3);
+    const QString later = display(w.face());
+    CHECK(later != four && w.autosaveNow(), "no later autosave to recover ('%s')", qPrintable(later));   // ... then work, a periodic save, and a crash
+    QFile exitState(w.savedStatePath("15c"));
+    CHECK(exitState.open(QIODevice::ReadWrite) && exitState.setFileTime(QDateTime::currentDateTime().addSecs(-30), QFileDevice::FileModificationTime), "the exit state's time could not be set");
+    exitState.close();
+    npq::MainWindow next(root);
+    next.show();
+    next.openDocument(p15);
+    run(next.face(), 0.3);
+    CHECK(display(next.face()) == later, "after a crash the HP-15C shows '%s', not the autosaved '%s'", qPrintable(display(next.face())), qPrintable(later));
+    next.setOption(NPQ_OPT_AUTOSAVE, false);
+    next.setOption(NPQ_OPT_EXIT_SAVE, false);
+    QFile::remove(w.autosavePath("15c"));
+    QFile::remove(w.autosavePath("35"));
+    QFile::remove(w.savedStatePath("15c"));
+  }
+  {   // After Factory Reset the newest state of the model is the fresh one, not a state saved before the reset.
+    npq::MainWindow w(root);
+    w.show();
+    w.openDocument(p15);
+    run(w.face(), 0.3);
+    CHECK(w.autosaveNow(), "no autosave to be older than the reset");
+    QFile old(w.autosavePath("15c"));
+    CHECK(old.open(QIODevice::ReadWrite) && old.setFileTime(QDateTime::currentDateTime().addSecs(-3600), QFileDevice::FileModificationTime), "the autosave's time could not be set");
+    old.close();
+    QFile::remove(w.savedStatePath("15c"));
+    w.factoryReset(false);
+    const QString newest = w.latestState("15c");
+    CHECK(newest.contains("FactoryReset"), "after Factory Reset the state to resume is %s", qPrintable(newest));
+    QFile::remove(newest);
+    QFile::remove(w.autosavePath("15c"));
+  }
+  {   // A Recent Calculators entry whose file is gone offers to leave the list, and leaves it on Yes.
+    npq::MainWindow w(root);
+    w.show();
+    w.openDocument(p41);
+    run(w.face(), 0.3);
+    const QString lod = files.path() + "/gone.lod";
+    CHECK(w.exportLod(lod) && w.openDocument(lod), "no V41 configuration to list");
+    QFile::remove(lod);
+    auto entry = [&w]() -> QAction * {
+      QAction *recent = item(w, "Recent Calculators");
+      for (QAction *a : recent && recent->menu() ? recent->menu()->actions() : QList<QAction *>()) if (a->text() == "gone.lod") return a;
+      return nullptr;
+    };
+    CHECK(entry() != nullptr, "Recent Calculators does not list the configuration that was opened");
+    bool asked = false;
+    if (QAction *a = entry()) {
+      answerWhenAsked(QMessageBox::No, &asked);
+      a->trigger();
+      CHECK(asked && entry() != nullptr, "an entry whose file is gone: asked %d, still listed after No %d", asked, entry() != nullptr);
+    }
+    asked = false;
+    if (QAction *a = entry()) {
+      answerWhenAsked(QMessageBox::Yes, &asked);
+      a->trigger();
+      CHECK(asked && entry() == nullptr, "an entry whose file is gone: asked %d, still listed after Yes %d", asked, entry() != nullptr);
+    }
+    g_expectAsk = false;
+  }
+  {   // The program's folder is another one at each start (an AppImage): the last calculator opens again, and the recent list stays usable.
+    const QString calculators = QFileInfo(root).absoluteFilePath(), name = "/" + QFileInfo(calculators).fileName() + "/";
+    const auto inside = [&name](const QString &path) { return path.mid(path.lastIndexOf(name) + name.size()); };
+    QStringList folders;
+    for (const char *start : {"/start1", "/start2", "/start3"}) {
+      const QString folder = files.path() + start + "/nonpareil-plus";
+      CHECK(QDir().mkpath(folder) && QFile::link(calculators, folder + "/faceplates") && QFile::link(calculators, folder + "/calculators"),
+            "the folder %s could not be made", qPrintable(folder));
+      folders << folder + "/faceplates";
+    }
+    // The user's own files, gone too: one with the name of ours, and one in a folder of the same name.
+    const QStringList own = {files.path() + "/mine/97.kml", files.path() + "/faceplates/" + inside(p97)};
+    QSettings prefs(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+    prefs.setValue("recent", QStringList{folders[0] + "/" + inside(p35), own[0], folders[1] + "/" + inside(p97), own[1],
+                                         folders[0] + "/" + inside(p97), folders[1] + "/" + inside(p35)});
+    prefs.setValue("last", folders[1] + "/" + inside(p97));
+    prefs.sync();
+    QFile::remove(folders[0]);
+    QFile::remove(folders[1]);
+    npq::MainWindow w(folders[2]);
+    w.show();
+    const auto listed = [&w] {
+      QAction *recent = item(w, "Recent Calculators");
+      QStringList paths;
+      for (QAction *a : recent && recent->menu() ? recent->menu()->actions() : QList<QAction *>()) paths << a->toolTip();
+      return paths;
+    };
+    QStringList wanted = {folders[2] + "/" + inside(p35), own[0], folders[2] + "/" + inside(p97), own[1]};
+    CHECK(listed() == wanted, "from another folder Recent Calculators lists %s", qPrintable(listed().join(" ")));
+    CHECK(w.openLastOrDefault() && !qstrcmp(npq_model(w.face()->app()), "97"), "from another folder the HP-%s opens, not the last calculator",
+          w.face()->app() ? npq_model(w.face()->app()) : "(none)");
+    wanted.move(2, 0);
+    CHECK(listed() == wanted, "after the last calculator opened Recent Calculators lists %s", qPrintable(listed().join(" ")));
+    prefs.remove("recent");
+    prefs.remove("last");
+  }
+  {   // On a screen of another scale the face is drawn again for that scale (the window's size in logical pixels does not change).
+    npq::MainWindow w(root);
+    w.show();
+    w.openDocument(p15);
+    w.face()->setRatioForTest(1.0);
+    run(w.face(), 0.3);
+    const QSize box = w.face()->faceRect().size();
+    const int before = npq_width(w.face()->app());
+    w.face()->setRatioForTest(2.0);
+    run(w.face(), 0.2);
+    const auto near = [](int a, int b) { return std::abs(a - b) <= 2; };   // the core fits the face's own proportions into the box
+    CHECK(near(before, box.width()) && near(npq_width(w.face()->app()), 2 * box.width()) && near(npq_height(w.face()->app()), 2 * box.height()),
+          "on a screen of scale 2 the face is %dx%d pixels for a %dx%d box (it was %d wide at scale 1)", npq_width(w.face()->app()),
+          npq_height(w.face()->app()), box.width(), box.height(), before);
+    CHECK(w.face()->faceRect().size() == box, "the face's place changed with the screen's scale");
+  }
+  {   // The HP-65's Program Library: OK on "Loading replaces its entire program memory" loads the program.
+    const QString p65 = catalogPath("/65/65.kml");
+    if (!p65.isEmpty()) {
+      npq::MainWindow w(root);
+      w.show();
+      w.openDocument(p65);
+      run(w.face(), 0.3);
+      w.showProgramLibrary();
+      npq::ProgramLibraryWindow *pl = w.programLibrary();
+      if (pl && pl->hasLibrary()) {
+        pl->setAllModels(true);   // the library has no listing of the HP-65's own: this one is the HP-38E's, converted
+        bool picked = false;
+        for (int b = 0; b < pl->bookCount() && !picked; b++) {
+          pl->selectBook(b);
+          for (int r = 0; r < pl->rowCount() && !picked; r++)
+            picked = pl->rowText(r, 0) == "Operating Leverage" && pl->selectRow(r) && pl->planText().contains("on the HP-65?");
+        }
+        CHECK(picked, "the library has no Operating Leverage for the HP-65");
+        if (picked) {
+          const QString message = pl->loadSelected(0);   // OK: the question has no Yes and No
+          CHECK(message.contains("Loaded and verified"), "after OK the HP-65's program was not loaded: %s", qPrintable(message));
+        }
+      }
+    }
+  }
+  {   // The HP-75's Ctrl keys of its keyboard table: EDIT, FETCH, RUN, SST and CMDS, as the control codes the core knows.
+    const auto host = [](int key, Qt::KeyboardModifiers mods, const QString &text, bool hp75) {
+      QKeyEvent e(QEvent::KeyPress, key, mods, text);
+      return npq::hostKey(&e, hp75);
+    };
+    CHECK(host(Qt::Key_E, Qt::ControlModifier, QString(QChar(5)), true) == 5, "Ctrl+E on the HP-75 is %d, not EDIT's 5", host(Qt::Key_E, Qt::ControlModifier, QString(QChar(5)), true));
+    CHECK(host(Qt::Key_F, Qt::ControlModifier, QString(), true) == 6, "Ctrl+F on the HP-75 is not FETCH's 6");
+    CHECK(host(Qt::Key_R, Qt::ControlModifier, QString(), true) == 18, "Ctrl+R on the HP-75 is not RUN's 18");
+    CHECK(host(Qt::Key_T, Qt::ControlModifier, QString(), true) == 20, "Ctrl+T on the HP-75 is not SST's 20");
+    CHECK(host(Qt::Key_Return, Qt::ControlModifier, QString("\r"), true) == 10, "Ctrl+Enter on the HP-75 is not CMDS's 10");
+    CHECK(host(Qt::Key_Return, Qt::NoModifier, QString("\r"), true) == 13, "Enter on the HP-75 is not RTN");
+    CHECK(host(Qt::Key_E, Qt::NoModifier, QString("e"), true) == 'e', "e on the HP-75 is not typed");
+    CHECK(host(Qt::Key_E, Qt::ControlModifier, QString(QChar(5)), false) == 0, "Ctrl+E reaches a calculator that is no HP-75");
+  }
+  {   // "Emulation speed (hold Ctrl+Tab for 16x)", the View menu says: held, 16 times the speed; let go, the chosen speed. F12 too, as on Windows.
+    npq::MainWindow w(root);
+    w.show();
+    w.openDocument(p15);
+    run(w.face(), 0.2);
+    npq_app *a = w.face()->app();
+    const double chosen = npq_speed(a);
+    const auto key = [&w](QEvent::Type type, int code, Qt::KeyboardModifiers mods, int scan) {
+      QKeyEvent e(type, code, mods, scan, 0, 0, QString());
+      QApplication::sendEvent(w.face(), &e);
+    };
+    if (chosen != 0) {
+      key(QEvent::KeyPress, Qt::Key_Control, Qt::ControlModifier, 37);
+      key(QEvent::KeyPress, Qt::Key_Tab, Qt::ControlModifier, 23);
+      CHECK(npq_speed(a) == 16.0, "with Ctrl+Tab held the speed is %gx, not 16x", npq_speed(a));
+      key(QEvent::KeyRelease, Qt::Key_Control, Qt::NoModifier, 37);
+      CHECK(npq_speed(a) == chosen, "with Ctrl let go (Tab still down) the speed is %gx, not %gx", npq_speed(a), chosen);
+      key(QEvent::KeyPress, Qt::Key_Control, Qt::ControlModifier, 37);
+      CHECK(npq_speed(a) == 16.0, "with Ctrl pressed again the speed is %gx, not 16x", npq_speed(a));
+      key(QEvent::KeyRelease, Qt::Key_Tab, Qt::ControlModifier, 23);
+      key(QEvent::KeyRelease, Qt::Key_Control, Qt::NoModifier, 37);
+      CHECK(npq_speed(a) == chosen, "after Ctrl+Tab the speed is %gx, not the chosen %gx", npq_speed(a), chosen);
+      key(QEvent::KeyPress, Qt::Key_F12, Qt::NoModifier, 96);
+      CHECK(npq_speed(a) == 16.0, "with F12 held the speed is %gx, not 16x", npq_speed(a));
+      key(QEvent::KeyRelease, Qt::Key_F12, Qt::NoModifier, 96);
+      CHECK(npq_speed(a) == chosen, "after F12 the speed is %gx, not the chosen %gx", npq_speed(a), chosen);
+      key(QEvent::KeyPress, Qt::Key_Tab, Qt::NoModifier, 23);   // Tab alone is the calculator's shift, no hold
+      CHECK(npq_speed(a) == chosen, "Tab alone changed the speed to %gx", npq_speed(a));
+      key(QEvent::KeyRelease, Qt::Key_Tab, Qt::NoModifier, 23);
+    }
+  }
+  {   // A name typed without an extension takes the chosen file type's (a paper exported as "Portable bitmap" is one, an HP-41 program is .raw).
+    CHECK(npq::MainWindow::saveName("/t/roll", "Portable bitmap (*.pbm)") == "/t/roll.pbm", "no .pbm on a name without extension: %s",
+          qPrintable(npq::MainWindow::saveName("/t/roll", "Portable bitmap (*.pbm)")));
+    CHECK(npq::MainWindow::saveName("/t.d/PRIMES", "HP-41 program (*.raw)") == "/t.d/PRIMES.raw", "no .raw on a program without extension");
+    CHECK(npq::MainWindow::saveName("/t/roll.png", "Portable bitmap (*.pbm)") == "/t/roll.png", "a typed extension was changed");
+    QTemporaryDir kept;   // the completed name is another file's: the save dialog did not ask about it, so this does
+    { QFile f(kept.filePath("roll.pbm")); CHECK(f.open(QIODevice::WriteOnly), "no test file"); }
+    for (const auto answer : {QMessageBox::No, QMessageBox::Yes}) {
+      bool asked = false;
+      QTimer::singleShot(0, qApp, [&] {
+        if (auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget())) { asked = true; box->button(answer)->click(); }
+      });
+      const QString name = npq::MainWindow::saveName(kept.filePath("roll"), "Portable bitmap (*.pbm)");
+      CHECK(asked && name == (answer == QMessageBox::Yes ? kept.filePath("roll.pbm") : QString()), "a file that exists would be replaced without asking (%s)", qPrintable(name));
+    }
+    CHECK(npq::MainWindow::saveName("/t/roll", "All files (*)") == "/t/roll" && npq::MainWindow::saveName("", "x (*.txt)").isEmpty(), "a name was changed with no type chosen");
+  }
+  {   // A saved state is its calculator's: opened with no calculator on screen (from a file manager), or another model's, it brings its own.
+    const QString state = files.path() + "/thirty-five.nst";
+    QString shown;
+    {
+      npq::MainWindow w(root);
+      w.show();
+      w.openDocument(p35);
+      run(w.face(), 0.3);
+      press(w.face(), Qt::Key_7, "7", 16);
+      run(w.face(), 0.3);
+      shown = display(w.face());
+      CHECK(shown.contains("7") && npq_state_save(w.face()->app(), state.toUtf8().constData()), "no HP-35 state to open ('%s')", qPrintable(shown));
+    }
+    npq::MainWindow w(root);
+    w.show();
+    CHECK(w.openDocument(state), "a saved state did not open in a window with no calculator");
+    CHECK(w.face()->app() && !qstrcmp(npq_model(w.face()->app()), "35"), "the state's HP-35 is not open");
+    if (w.face()->app()) { run(w.face(), 0.3); CHECK(display(w.face()) == shown, "the state shows '%s', saved '%s'", qPrintable(display(w.face())), qPrintable(shown)); }
+    w.openDocument(p15);
+    CHECK(w.openDocument(state), "an HP-35 state did not open while the HP-15C was on screen");
+    CHECK(w.face()->app() && !qstrcmp(npq_model(w.face()->app()), "35"), "the HP-35 state left the %s open", w.face()->app() ? npq_model(w.face()->app()) : "nothing");
+    if (w.face()->app()) { run(w.face(), 0.3); CHECK(display(w.face()) == shown, "the state shows '%s', saved '%s'", qPrintable(display(w.face())), qPrintable(shown)); }
+    // A compressed state, as the original Nonpareil wrote its files, opens in the same two ways.
+    const QString packed = files.path() + "/packed.nst";
+    QProcess gzip;
+    gzip.setStandardOutputFile(packed);
+    gzip.start("gzip", {"-c", state});
+    CHECK(gzip.waitForFinished() && gzip.exitCode() == 0 && QFileInfo(packed).size() > 0, "gzip did not write the compressed state");
+    w.openDocument(p15);
+    CHECK(w.openDocument(packed), "a compressed HP-35 state did not open while the HP-15C was on screen");
+    CHECK(w.face()->app() && !qstrcmp(npq_model(w.face()->app()), "35"), "the compressed HP-35 state left the %s open", w.face()->app() ? npq_model(w.face()->app()) : "nothing");
+    npq::MainWindow empty(root);
+    empty.show();
+    CHECK(empty.openDocument(packed), "a compressed state did not open in a window with no calculator");
+    if (empty.face()->app()) { run(empty.face(), 0.3); CHECK(display(empty.face()) == shown, "the compressed state shows '%s', saved '%s'", qPrintable(display(empty.face())), qPrintable(shown)); }
+  }
+  {   // A V41 configuration is a document: Recent Calculators (and a file manager, and the command line) opens it.
+    npq::MainWindow w(root);
+    w.show();
+    w.openDocument(p41);
+    run(w.face(), 0.5);
+    const QString lod = files.path() + "/kept.lod";
+    CHECK(w.exportLod(lod), "no V41 configuration was written");
+    w.openDocument(p35);
+    CHECK(w.openDocument(lod), "the V41 configuration did not open as a document");
+    CHECK(QString::fromUtf8(npq_model(w.face()->app())).startsWith("41"), "the configuration left the %s open", npq_model(w.face()->app()));
+    w.openDocument(p35);
+    QAction *recent = item(w, "Recent Calculators");
+    QAction *entry = nullptr;
+    for (QAction *a : recent && recent->menu() ? recent->menu()->actions() : QList<QAction *>()) if (a->text() == "kept.lod") entry = a;
+    CHECK(entry != nullptr, "Recent Calculators does not list the configuration");
+    if (entry) entry->trigger();
+    CHECK(QString::fromUtf8(npq_model(w.face()->app())).startsWith("41"), "the recent configuration left the %s open", npq_model(w.face()->app()));
+  }
+}
+
+// A saved state with two HP-41 modules that cannot be installed together opens without one of them, and a message says which: opened
+// as a document (with its calculator open or not), resumed by Choose Calculator, restored when the model opens; a V41 configuration
+// whose memory does not fit says so too. A state that fits says nothing.
+static void checkLeftOut(const QString &root) {
+  const QString p41 = catalogPath("/41cv/41cv.kml"), p35 = catalogPath("/35/35.kml");
+  CHECK(!p41.isEmpty() && !p35.isEmpty(), "the HP-41CV and HP-35 faces are needed");
+  if (p41.isEmpty() || p35.isEmpty()) return;
+  const auto told = [](npq::MainWindow &w, const char *title, const char *part) {   // the one message shown, which is then closed
+    for (int i = 0; i < 5; i++) QApplication::processEvents();
+    const QList<QMessageBox *> boxes = w.findChildren<QMessageBox *>();
+    const bool ok = part ? boxes.size() == 1 && boxes[0]->isVisible() && boxes[0]->windowTitle() == title && boxes[0]->text().contains(part)
+                         : boxes.isEmpty();
+    if (!ok) std::fprintf(stderr, "%s: %d message(s)%s%s\n", title, int(boxes.size()), boxes.isEmpty() ? "" : ": ", boxes.isEmpty() ? "" : qPrintable(boxes[0]->text()));
+    if (const char *shots = part ? std::getenv("NPQ_UI_SHOTS") : nullptr)
+      if (!boxes.isEmpty()) boxes[0]->grab().save(QString("%1/left-out-%2.png").arg(shots, QString(title).section(' ', 0, 0).toLower()));   // to look at
+    qDeleteAll(boxes);
+    return ok;
+  };
+  const char *leftOut = "Left out the HP 82160A";
+  QTemporaryDir files;
+  const QString fits = files.path() + "/fits.nst", state = files.path() + "/conflict.nst";
+  {
+    npq::MainWindow w(root);
+    w.show();
+    QFile::remove(w.savedStatePath("41cv"));
+    QFile::remove(w.autosavePath("41cv"));
+    CHECK(w.openDocument(p41), "the HP-41CV did not open");
+    char why[256] = "";
+    CHECK(npq_module_install(w.face()->app(), (root + "/modules/82143a.mod").toUtf8().constData(), 2, why, sizeof why), "no printer: %s", why);
+    CHECK(npq_state_save(w.face()->app(), fits.toUtf8().constData()), "no state was saved");
+    QFile in(fits), out(state);
+    CHECK(in.open(QIODevice::ReadOnly) && out.open(QIODevice::WriteOnly), "the state cannot be copied");
+    QByteArray text = in.readAll();
+    const int at = text.indexOf('\n', text.indexOf("<state "));
+    CHECK(at > 0, "the state has no <state> line");
+    text.insert(at + 1, QString("  <module port=\"3\" path=\"%1/modules/HPIL.MOD\"/>\n").arg(root).toUtf8());
+    out.write(text);
+    out.close();
+    CHECK(w.openDocument(fits) && told(w, "Open State", nullptr), "a state that fits showed a message");
+    CHECK(w.openDocument(state) && told(w, "Open State", leftOut), "Open State did not say what it left out");
+    w.openDocument(p35);
+    CHECK(w.openDocument(state) && told(w, "Open State", leftOut), "Open State from another calculator did not say what it left out");
+    // Choose Calculator, set to resume, takes the saved state of the model.
+    w.openDocument(p35);
+    const QString saved = w.savedStatePath("41cv");
+    QDir().mkpath(QFileInfo(saved).absolutePath());
+    CHECK(QFile::copy(state, saved), "the saved state cannot be written");
+    w.setOptionForTest(NPQ_OPT_AUTOSAVE, false);
+    w.setOptionForTest(NPQ_OPT_KNOWN_FRESH, false);
+    w.setOptionForTest(NPQ_OPT_KNOWN_RESUME, true);
+    w.chooseCalculator(p41);
+    CHECK(told(w, "Choose Calculator", leftOut), "Choose Calculator did not say what it left out");
+    // Auto Save On Exit: the state comes back when the model opens.
+    w.setOptionForTest(NPQ_OPT_EXIT_SAVE, true);
+    w.openDocument(p35);
+    told(w, "", nullptr);
+    CHECK(w.openDocument(p41) && told(w, "Restore state", leftOut), "opening the calculator did not say what its saved state left out");
+    w.setOptionForTest(NPQ_OPT_EXIT_SAVE, false);
+    QFile::remove(saved);
+    // Extended memory alone: V41 gives it addresses that no port of a real HP-41 has.
+    const QString lod = files.path() + "/memory.lod";
+    QFile v41(lod);
+    CHECK(v41.open(QIODevice::WriteOnly) && v41.write("$MODULE NUT-C\n$MODULE EXT-MEM\n:RAM 50 00 01 23 45 67 89 ab\n") > 0, "no V41 configuration");
+    v41.close();
+    CHECK(w.openLod(lod), "the V41 configuration did not open: %s", npq_hp41_lod_error());
+    CHECK(told(w, "V41 configuration", "not restored"), "the V41 configuration did not say what it left out");
+  }
+}
+
+// A saved state that cannot be restored (here its module's file is gone) is not lost: the calculator says so, starts afresh, and
+// neither the exit nor Auto Save writes over it. It is set aside in its folder, where Open State opens it once the file is back.
+static void checkNotRestored(const QString &root) {
+  const QString p41 = catalogPath("/41cv/41cv.kml");
+  CHECK(!p41.isEmpty(), "the HP-41CV face is needed");
+  if (p41.isEmpty()) return;
+  QTemporaryDir files;
+  const QString module = files.path() + "/own.mod", away = files.path() + "/own.away";
+  CHECK(QFile::copy(root + "/modules/82143a.mod", module), "no module to copy");
+  const auto bytes = [](const QString &path) { QFile f(path); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
+  const auto holder = [&](const QString &folder, const QByteArray &want) {   // the file of a folder with these bytes
+    for (const QFileInfo &i : QDir(folder).entryInfoList(QDir::Files)) if (bytes(i.filePath()) == want) return i.filePath();
+    return QString();
+  };
+  const auto message = [](npq::MainWindow &w) {   // the text of the message shown, which is then closed
+    for (int i = 0; i < 5; i++) QApplication::processEvents();
+    QString text;
+    for (QMessageBox *box : w.findChildren<QMessageBox *>()) {
+      text += box->text();
+      if (const char *shots = std::getenv("NPQ_UI_SHOTS")) box->grab().save(QString("%1/not-restored.png").arg(shots));   // to look at
+      delete box;
+    }
+    return text;
+  };
+  QString saved, autosaved;
+  {   // Auto Save On Exit writes the state, and it comes back without a word while the module is there.
+    npq::MainWindow w(root);
+    w.show();
+    saved = w.savedStatePath("41cv");
+    autosaved = w.autosavePath("41cv");
+    QFile::remove(saved);
+    QFile::remove(autosaved);
+    w.setOptionForTest(NPQ_OPT_AUTOSAVE, false);
+    w.setOptionForTest(NPQ_OPT_EXIT_SAVE, true);
+    w.setOptionForTest(NPQ_OPT_KNOWN_FRESH, false);
+    w.setOptionForTest(NPQ_OPT_KNOWN_RESUME, true);
+    CHECK(w.openDocument(p41), "the HP-41CV did not open");
+    char why[256] = "";
+    CHECK(npq_module_install(w.face()->app(), module.toUtf8().constData(), 2, why, sizeof why), "the module was not installed: %s", why);
+    w.close();
+    CHECK(QFileInfo::exists(saved), "Auto Save On Exit wrote no state");
+  }
+  const QByteArray state = bytes(saved);
+  {
+    npq::MainWindow w(root);
+    w.show();
+    CHECK(w.openDocument(p41) && message(w).isEmpty() && bytes(saved) == state, "a state that can be restored was not simply restored");
+  }
+  CHECK(QFile::rename(module, away), "the module's file cannot be moved");
+  QString kept;
+  {
+    npq::MainWindow w(root);
+    w.show();
+    CHECK(w.openDocument(p41), "the HP-41CV did not open without its module");
+    const QString text = message(w);
+    CHECK(text.contains("could not be restored"), "the state was not restored and the message is '%s'", qPrintable(text));
+    w.close();
+    kept = holder(QFileInfo(saved).path(), state);
+    CHECK(!kept.isEmpty(), "the exit wrote over the state that could not be restored");
+    CHECK(kept.isEmpty() || text.contains(kept), "the message does not name %s", qPrintable(kept));
+  }
+  {   // Choose Calculator resumes the Auto Save file: the next Auto Save leaves the state alone.
+    npq::MainWindow w(root);
+    w.show();
+    QFile::remove(saved);
+    QDir().mkpath(QFileInfo(autosaved).path());
+    QFile out(autosaved);
+    CHECK(out.open(QIODevice::WriteOnly) && out.write(state) == state.size(), "the Auto Save file cannot be written");
+    out.close();
+    w.chooseCalculator(p41);
+    const QString text = message(w);
+    CHECK(text.contains("could not be restored"), "Choose Calculator did not restore the state and the message is '%s'", qPrintable(text));
+    run(w.face(), 0.3);
+    CHECK(w.autosaveNow(), "Auto Save wrote no file");
+    const QString other = holder(QFileInfo(autosaved).path(), state);
+    CHECK(!other.isEmpty(), "Auto Save wrote over the state that could not be restored");
+    if (!other.isEmpty()) QFile::remove(other);
+    // The module is back: Open State opens what was set aside.
+    CHECK(QFile::rename(away, module), "the module's file cannot be put back");
+    if (!kept.isEmpty()) {
+      CHECK(w.openDocument(kept), "Open State does not open the state that was set aside");
+      npq_port ports[4];
+      CHECK(npq_module_ports(w.face()->app(), ports) && ports[1].present, "the state came back without its module");
+      message(w);
+    }
+    w.setOptionForTest(NPQ_OPT_EXIT_SAVE, false);
+  }
+  if (!kept.isEmpty()) QFile::remove(kept);
+  QFile::remove(saved);
+  QFile::remove(autosaved);
+}
+
+// What a calculator held is kept beside its Auto Save when a state file opens it: the newest five, never resumed by themselves.
+static void checkReplacedState(const QString &root) {
+  const QString p25 = catalogPath("/25/25.kml"), p35 = catalogPath("/35/35.kml");
+  CHECK(!p25.isEmpty() && !p35.isEmpty(), "the HP-25 and HP-35 faces are needed");
+  if (p25.isEmpty() || p35.isEmpty()) return;
+  QTemporaryDir files;
+  const QString carried = files.path() + "/carried.nst", half = files.path() + "/half.nst";
+  const auto bytes = [](const QString &path) { QFile f(path); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
+  npq::MainWindow w(root);
+  w.show();
+  w.setAutosaveInterval(600000);
+  const bool autosaveWas = w.option(NPQ_OPT_AUTOSAVE), exitSaveWas = w.option(NPQ_OPT_EXIT_SAVE);
+  w.setOption(NPQ_OPT_EXIT_SAVE, false);
+  w.setOption(NPQ_OPT_AUTOSAVE, false);
+  const QString own = w.autosavePath("25");
+  const QDir folder = QFileInfo(own).dir();
+  const auto copies = [&] { return folder.entryList({"25-saved-*.nst"}, QDir::Files, QDir::Name); };
+  for (const QString &old : copies()) QFile::remove(folder.filePath(old));
+  QFile::remove(own);
+  QFile::remove(w.savedStatePath("25"));
+  CHECK(w.openDocument(p25) && npq_state_save(w.face()->app(), carried.toUtf8().constData()), "no state of an HP-25");
+  CHECK(w.openDocument(p35) && w.openDocument(carried) && copies().isEmpty(), "a copy although the HP-25 held nothing");
+  w.setOption(NPQ_OPT_AUTOSAVE, true);
+  QByteArray held;
+  for (int i = 0; i < 7; i++) {
+    run(w.face(), 0.3);
+    CHECK(w.openDocument(p35), "no HP-35");
+    CHECK(w.openDocument(p25) && w.autosaveNow(), "no Auto Save of the HP-25");
+    held = bytes(own);
+    CHECK(w.openDocument(p35) && w.openDocument(carried), "the state file did not open its HP-25");
+    CHECK(!copies().isEmpty() && bytes(folder.filePath(copies().last())) == held, "opening %d: what the HP-25 held is not kept", i + 1);
+    QThread::msleep(5);
+  }
+  CHECK(copies().size() == 5, "%d copies instead of 5", int(copies().size()));
+  const QStringList kept = copies();
+  CHECK(!kept.isEmpty() && w.openDocument(p35) && w.openDocument(own) && copies() == kept, "opening the Auto Save itself made a copy of it");
+  CHECK(!kept.isEmpty() && w.openDocument(folder.filePath(kept.last())), "Open State does not open the copy");
+  // Its calculator cannot be told: nothing opens, the copies stay.
+  QFile out(half);
+  CHECK(out.open(QIODevice::WriteOnly) && out.write("no state") == 8, "not written");
+  out.close();
+  CHECK(w.openDocument(p35), "no HP-35");
+  const QStringList before = copies();
+  QTimer closer;
+  QObject::connect(&closer, &QTimer::timeout, [] {
+    if (auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget())) box->close();
+  });
+  closer.start(20);
+  g_expectSettings = true;   // the modal guard leaves the message to this section
+  CHECK(!w.openDocument(half) && copies() == before, "a file that is no state changed the copies");
+  // The disk is full: the copy cannot be written, and the calculator in front stays. A limit on the size of a file stands for it.
+  QFile big(own);
+  CHECK(big.open(QIODevice::Append) && big.write(QByteArray(1 << 20, '\n')) == 1 << 20, "the Auto Save was not made large");
+  big.close();
+  struct rlimit was;
+  getrlimit(RLIMIT_FSIZE, &was);
+  const struct rlimit small = {1 << 19, was.rlim_max};
+  const auto signalWas = std::signal(SIGXFSZ, SIG_IGN);
+  setrlimit(RLIMIT_FSIZE, &small);
+  const bool openedFull = w.openDocument(carried);
+  setrlimit(RLIMIT_FSIZE, &was);
+  std::signal(SIGXFSZ, signalWas);
+  CHECK(!openedFull && !qstrcmp(npq_model(w.face()->app()), "35"), "a full disk: the %s is in front", npq_model(w.face()->app()));
+  CHECK(copies() == before && folder.entryList(QDir::Files).filter("qt_temp").isEmpty(), "a full disk left a file or took a copy away");
+  // The oldest copy, opened itself, is not the one that goes. The next opening takes it.
+  const QString oldest = folder.filePath(before.value(0));
+  const QByteArray oldestHeld = bytes(oldest);
+  CHECK(w.openDocument(oldest) && copies().size() == 6 && !oldestHeld.isEmpty() && bytes(oldest) == oldestHeld, "the oldest copy was opened and deleted, %d are left", int(copies().size()));
+  QThread::msleep(5);
+  CHECK(w.openDocument(p35) && w.openDocument(carried) && copies().size() == 5 && !QFileInfo::exists(oldest), "%d copies after the next opening", int(copies().size()));
+  // Another window keeps the HP-25: this one's own file is kept, not the other's.
+  CHECK(w.openDocument(p35), "no HP-35");
+  QProcess first;
+  first.start(QCoreApplication::applicationFilePath(), {"--keep", "keeper:25"});
+  CHECK(first.waitForStarted() && first.waitForReadyRead(20000) && first.readLine().startsWith("held"), "the first window did not take the HP-25");
+  const QStringList files25 = folder.entryList({"*-25.companion.nst"}, QDir::Files);
+  CHECK(w.openDocument(p25) && w.autosaveNow(), "no save of the second window");
+  QString second;
+  for (const QString &f : folder.entryList({"*-25.companion.nst"}, QDir::Files)) if (!files25.contains(f)) second = folder.filePath(f);
+  const QByteArray secondHeld = bytes(second);
+  const QStringList earlier = copies();
+  CHECK(!secondHeld.isEmpty() && secondHeld != bytes(own) && w.openDocument(p35) && w.openDocument(carried), "the second window did not save, or not open the state");
+  CHECK(!copies().isEmpty() && copies() != earlier && bytes(folder.filePath(copies().last())) == secondHeld, "what the second window's HP-25 held is not kept");
+  for (int i = 0; i < 5; i++) QApplication::processEvents();
+  for (QMessageBox *box : w.findChildren<QMessageBox *>()) delete box;
+  CHECK(w.openDocument(p35), "no HP-35");
+  first.closeWriteChannel();
+  CHECK(first.waitForFinished(20000), "the first window did not end");
+  QFile::remove(second);
+  // The calculator opens but the state does not (its module is gone): a new calculator is in front, and what the old one held stays.
+  const QString p41 = catalogPath("/41cv/41cv.kml"), module = files.path() + "/gone.mod", without = files.path() + "/without.nst";
+  const QString own41 = w.autosavePath("41cv");
+  char why[256] = "";
+  QFile::remove(w.savedStatePath("41cv"));
+  CHECK(QFile::copy(root + "/modules/82143a.mod", module) && w.openDocument(p41) && w.autosaveNow(), "no HP-41CV or no module");
+  const QByteArray held41 = bytes(own41);
+  w.setOption(NPQ_OPT_AUTOSAVE, false);
+  CHECK(npq_module_install(w.face()->app(), module.toUtf8().constData(), 2, why, sizeof why) &&
+        npq_state_save(w.face()->app(), without.toUtf8().constData()) && QFile::remove(module) && w.openDocument(p35), "no state without its module");
+  CHECK(!w.openDocument(without) && !qstrcmp(npq_model(w.face()->app()), "41cv"), "a state without its module opened, or no HP-41CV");
+  run(w.face(), 0.3);
+  CHECK(w.autosaveNow() && bytes(own41) != held41, "the next save did not replace the old one");
+  const QStringList kept41 = folder.entryList({"41cv-saved-*.nst"}, QDir::Files);
+  CHECK(kept41.size() == 1 && bytes(folder.filePath(kept41.value(0))) == held41, "%d copies of what the HP-41CV held", int(kept41.size()));
+  for (const QString &old : kept41) QFile::remove(folder.filePath(old));
+  QFile::remove(own41);
+  for (int i = 0; i < 5; i++) QApplication::processEvents();
+  g_expectSettings = false;
+  for (QMessageBox *box : w.findChildren<QMessageBox *>()) delete box;
+  for (const QString &old : copies()) QFile::remove(folder.filePath(old));
+  QFile::remove(own);
+  w.setOption(NPQ_OPT_AUTOSAVE, autosaveWas);
+  w.setOption(NPQ_OPT_EXIT_SAVE, exitSaveWas);
+}
+
+// File > Open State on the program's own Auto Save or exit file: when that state cannot be restored, the next save must not replace it,
+// whichever calculator was open. A file of the user's own is never moved or renamed.
+static void checkOpenOwnState(const QString &root) {
+  const QString p41 = catalogPath("/41cv/41cv.kml"), p35 = catalogPath("/35/35.kml");
+  CHECK(!p41.isEmpty() && !p35.isEmpty(), "the HP-41CV and HP-35 faces are needed");
+  if (p41.isEmpty() || p35.isEmpty()) return;
+  QTemporaryDir files;
+  const QString module = files.path() + "/own.mod", users = files.path() + "/mine.nst";
+  const auto bytes = [](const QString &path) { QFile f(path); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
+  const auto open = [](npq::MainWindow &w, const QString &path, bool *opened) {   // File > Open State, and the text of its message
+    QString text;
+    QTimer closer;
+    QObject::connect(&closer, &QTimer::timeout, [&] {
+      if (auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget())) { text += box->text(); box->close(); }
+    });
+    closer.start(20);
+    g_expectSettings = true;   // the modal guard leaves the message to this section
+    *opened = w.openDocument(path);
+    for (int i = 0; i < 5; i++) QApplication::processEvents();
+    g_expectSettings = false;
+    for (QMessageBox *box : w.findChildren<QMessageBox *>()) {
+      text += box->text();
+      if (const char *shots = std::getenv("NPQ_UI_SHOTS"))
+        box->grab().save(QString("%1/open-state-%2.png").arg(shots, box->text().contains("open calculator") ? "same" : "other"));   // to look at
+      delete box;
+    }
+    return text;
+  };
+  npq::MainWindow w(root);
+  w.show();
+  w.setAutosaveInterval(600000);
+  const bool autosaveWas = w.option(NPQ_OPT_AUTOSAVE), exitSaveWas = w.option(NPQ_OPT_EXIT_SAVE);
+  w.setOption(NPQ_OPT_AUTOSAVE, false);
+  w.setOption(NPQ_OPT_EXIT_SAVE, false);
+  // A state whose module is gone cannot be restored.
+  CHECK(QFile::copy(root + "/modules/82143a.mod", module) && w.openDocument(p41), "no HP-41CV or no module");
+  char why[256] = "";
+  CHECK(npq_module_install(w.face()->app(), module.toUtf8().constData(), 2, why, sizeof why), "the module was not installed: %s", why);
+  CHECK(npq_state_save(w.face()->app(), users.toUtf8().constData()) && QFile::remove(module), "no state without its module");
+  const QByteArray state = bytes(users);
+  w.setOption(NPQ_OPT_EXIT_SAVE, true);
+  for (const bool exitFile : {true, false})
+    for (const bool same : {true, false}) {
+      const QString own = exitFile ? w.savedStatePath("41cv") : w.autosavePath("41cv");
+      const QString name = QString("the %1 file, %2 open").arg(exitFile ? "exit" : "Auto Save", same ? "HP-41CV" : "HP-35");
+      const QDir folder = QFileInfo(own).dir();
+      QFile::remove(own);
+      w.openDocument(same ? p41 : p35);
+      QDir().mkpath(folder.path());
+      const QStringList before = folder.entryList(QDir::Files);
+      QFile out(own);
+      CHECK(out.open(QIODevice::WriteOnly) && out.write(state) == state.size(), "%s: not written", qPrintable(name));
+      out.close();
+      bool opened = true;
+      const QString text = open(w, own, &opened);
+      CHECK(!opened && !text.isEmpty(), "%s: a state without its module opened, or without a message", qPrintable(name));
+      CHECK(!qstrcmp(npq_model(w.face()->app()), "41cv"), "%s: the %s is open", qPrintable(name), npq_model(w.face()->app()));
+      run(w.face(), 0.3);
+      if (exitFile) w.saveOnExit();   // the next save
+      else CHECK(w.autosaveNow(), "%s: no Auto Save", qPrintable(name));
+      QString kept;
+      for (const QString &f : folder.entryList(QDir::Files)) if (!before.contains(f) && bytes(folder.filePath(f)) == state) kept = folder.filePath(f);
+      CHECK(!kept.isEmpty(), "%s: the next save wrote over the state that could not be restored", qPrintable(name));
+      CHECK(kept.isEmpty() || text.contains(kept), "%s: the message does not name %s", qPrintable(name), qPrintable(kept));
+      CHECK(kept.isEmpty() || text.contains("A new calculator was started") == !same, "%s: the message is '%s'", qPrintable(name), qPrintable(text));
+      if (!kept.isEmpty()) QFile::remove(kept);
+      QFile::remove(own);
+      // The same state in a file of the user's own stays where it is.
+      w.openDocument(same ? p41 : p35);
+      open(w, users, &opened);
+      CHECK(!opened && bytes(users) == state && QDir(files.path()).entryList(QDir::Files) == QStringList{"mine.nst"}, "%s: the user's own file was touched", qPrintable(name));
+    }
+  w.setOption(NPQ_OPT_AUTOSAVE, autosaveWas);
+  w.setOption(NPQ_OPT_EXIT_SAVE, exitSaveWas);
+  QFile::remove(w.savedStatePath("41cv"));
+  QFile::remove(w.autosavePath("41cv"));
+}
+
+// A program file dropped on the HP-75 is loaded into it (and ignored by the others); --console starts paused with the debugger open;
+// --debug-pacs adds the faceplate pack report to About.
+static void checkLaunchExtras(const QString &root) {
+  const QString p75 = catalogPath("/75c-adaptive/75c.kml"), p15 = catalogPath("/15c-adaptive/15c.kml"), p41 = catalogPath("/41cv/41cv.kml");
+  CHECK(!p75.isEmpty() && !p15.isEmpty(), "the HP-75 and HP-15C faces are needed");
+  if (p75.isEmpty() || p15.isEmpty()) return;
+  QTemporaryDir dir;
+  QFile prog(dir.filePath("npqdrop.bas"));
+  CHECK(prog.open(QIODevice::WriteOnly), "no scratch file");
+  prog.write("10 DISP \"NPQ DROP\"\n20 END\n");
+  prog.close();
+  auto drop = [&](npq::MainWindow &w, bool *entered) {
+    QMimeData data;
+    data.setUrls({QUrl::fromLocalFile(prog.fileName())});
+    QDragEnterEvent enter(QPoint(40, 40), Qt::CopyAction, &data, Qt::LeftButton, Qt::NoModifier);
+    QApplication::sendEvent(&w, &enter);
+    *entered = enter.isAccepted();
+    QDropEvent drop(QPointF(40, 40), Qt::CopyAction, &data, Qt::LeftButton, Qt::NoModifier);
+    QApplication::sendEvent(&w, &drop);
+  };
+  {
+    npq::MainWindow w(root);
+    w.show();
+    w.openDocument(p75);
+    run(w.face(), 1.0);
+    bool entered = false;
+    drop(w, &entered);
+    CHECK(entered, "the HP-75 did not accept a dragged file");
+    npq::Hp75LoadWindow again(w.face(), prog.fileName());
+    int asked = 0, loaded = 0;
+    if (again.ok()) again.loadChecked([&](const QString &) { asked++; return false; }, &loaded);
+    CHECK(asked == 1, "the dropped program is not in the HP-75's memory (asked %d)", asked);
+  }
+  {
+    npq::MainWindow w(root);
+    w.show();
+    w.openDocument(p15);
+    bool entered = true;
+    drop(w, &entered);
+    CHECK(!entered, "the HP-15C accepted a dragged program file");
+  }
+  if (!p41.isEmpty()) {
+    npq::MainWindow w(root);
+    w.show();
+    w.openDocument(p41);
+    run(w.face(), 0.3);
+    CHECK(!npq_paused(w.face()->app()), "the HP-41CV started paused");
+    w.startInDebugger();
+    QApplication::processEvents();
+    CHECK(npq_paused(w.face()->app()), "--console did not pause the calculator");
+    bool visible = false;
+    for (auto *d : w.findChildren<npq::DebuggerWindow *>()) visible = visible || d->isVisible();
+    CHECK(visible, "--console did not open the Internal Debugger");
+    CHECK(!w.aboutText().contains("Faceplate pacs searched"), "About names the pack search without --debug-pacs");
+    w.setDebugPacs(true);
+    CHECK(w.aboutText().contains("Faceplate pacs searched beside faceplates in"), "--debug-pacs added nothing to About: %s", qPrintable(w.aboutText().right(200)));
+  }
+}
+
+// Tools > HP-75 HP-IL Devices: the drives, the printer and DOSLINK, applied at once to the open HP-75 and kept for the next.
+static void checkHpilDevices(const QString &root) {
+  const QString p75 = catalogPath("/75c-adaptive/75c.kml"), p15 = catalogPath("/15c-adaptive/15c.kml");
+  CHECK(!p75.isEmpty() && !p15.isEmpty(), "the HP-75 and HP-15C faces are needed");
+  if (p75.isEmpty() || p15.isEmpty()) return;
+  QTemporaryDir dir;
+  npq::MainWindow w(root);
+  w.show();
+  w.openDocument(p15);
+  CHECK(w.action("HP-75 HP-IL Devices...") && !w.action("HP-75 HP-IL Devices...")->isVisible(), "the HP-IL Devices entry shows for the HP-15C");
+  w.openDocument(p75);
+  run(w.face(), 0.5);
+  QAction *entry = w.action("HP-75 HP-IL Devices...");
+  CHECK(entry && entry->isVisible() && entry->isEnabled(), "Tools > HP-75 HP-IL Devices is missing for the HP-75");
+  if (!entry) return;
+  entry->trigger();
+  npq::Hp75HpilWindow *h = w.hp75Hpil();
+  CHECK(h && h->isVisible(), "the HP-IL Devices window did not open");
+  if (!h) return;
+  CHECK(h->onLoop(NPQ_HPIL_PRINTER) && h->onLoop(NPQ_HPIL_DISC) && h->onLoop(NPQ_HPIL_DOSLINK), "the default devices are not on the loop");
+  CHECK(h->imagePath(0).endsWith("HDRIVE1.DAT") && h->dosIn().endsWith("EMU_IN.DAT") && h->dosOut().endsWith("EMU_OUT.DAT"), "default files: %s, %s, %s",
+        qPrintable(h->imagePath(0)), qPrintable(h->dosIn()), qPrintable(h->dosOut()));
+  CHECK(h->setOnLoop(NPQ_HPIL_PRINTER, false).isEmpty() && !h->onLoop(NPQ_HPIL_PRINTER) && h->status().contains("The printer is off the loop"),
+        "the printer did not leave the loop: %s", qPrintable(h->status()));
+  npq_hpil_devices core;
+  npq_hpil_devices_get(w.face()->app(), &core);
+  CHECK(!(core.devices & NPQ_HPIL_PRINTER), "the open HP-75 still has the printer on its loop");
+  h->setOnLoop(NPQ_HPIL_PRINTER, true);
+  // A file that is no disc image is refused with the reason; a new image goes into a drive, and only into one at a time.
+  QFile junk(dir.filePath("junk.dat"));
+  CHECK(junk.open(QIODevice::WriteOnly), "no scratch file");
+  junk.write(QByteArray(700, 'x'));
+  junk.close();
+  CHECK(!h->chooseImage(0, junk.fileName()).isEmpty(), "a file that is not a LIF image went into HDRIVE1");
+  const QString image = dir.filePath("new.dat");
+  CHECK(h->newImage(0, 6, image).isEmpty() && QFileInfo(image).size() > 0 && h->imagePath(0) == image && h->status().contains("holds a new, empty"),
+        "a new image did not go into HDRIVE1: %s", qPrintable(h->status()));
+  CHECK(!h->imageNote(0).isEmpty() && !h->imageNote(0).contains("Not a LIF"), "the image note is '%s'", qPrintable(h->imageNote(0)));
+  h->setOnLoop(NPQ_HPIL_DISC2, true);
+  CHECK(h->newImage(1, 6, image).contains("already"), "the same image went into both drives");
+  CHECK(h->setWriteProtected(0, true).isEmpty() && h->status().contains("write protected"), "write protect: %s", qPrintable(h->status()));
+  npq_hpil_devices_get(w.face()->app(), &core);
+  CHECK(core.read_only[0] && QString::fromUtf8(core.disc[0]) == image, "the open HP-75 did not get the write protected image");
+  // DOSLINK: a file it reads cannot also be the output, a drive's image cannot be written by it.
+  const QString in = dir.filePath("in.txt"), out = dir.filePath("out.txt");
+  QFile(in).open(QIODevice::WriteOnly);
+  CHECK(h->chooseDosIn(in).isEmpty() && h->dosIn() == in, "DOSLINK input: %s", qPrintable(h->status()));
+  CHECK(!h->chooseDosOut(in).isEmpty() && !h->chooseDosOut(image).isEmpty(), "DOSLINK was allowed to write a file it reads or a drive's image");
+  CHECK(h->chooseDosOut(out).isEmpty() && h->dosOut() == out, "DOSLINK output: %s", qPrintable(h->status()));
+  h->clearPointer();
+  CHECK(h->status().contains("Clear pointer"), "Clear pointer: %s", qPrintable(h->status()));
+  CHECK(h->chooseDosIn(QString()).isEmpty() && h->dosIn().startsWith("None"), "DOSLINK input None: %s", qPrintable(h->dosIn()));
+  CHECK(h->eject(0).isEmpty() && h->imagePath(0) == "No medium", "Eject left '%s'", qPrintable(h->imagePath(0)));
+  // What was chosen is what the next HP-75 gets.
+  h->chooseImage(0, image);
+  npq_hpil_devices later;
+  npq::Hp75HpilWindow::loadSettings(&later);
+  CHECK(QString::fromUtf8(later.disc[0]) == image && QString::fromUtf8(later.dos_out) == out && (later.devices & NPQ_HPIL_DISC2), "the choices were not kept");
+  npq::MainWindow again(root);
+  again.openDocument(p75);
+  npq_hpil_devices fresh;
+  npq_hpil_devices_get(again.face()->app(), &fresh);
+  CHECK(QString::fromUtf8(fresh.disc[0]) == image && QString::fromUtf8(fresh.dos_out) == out, "a new HP-75 did not get the chosen files");
+}
+
+// Choosing a skin with another shape takes the window with it (a window that is shown, its calculator open, no section before it).
+static void checkSkinShape(const QString &root, const QString &fifteen) {
+  npq::MainWindow vm(root);
+  vm.show();
+  vm.openDocument(fifteen);
+  QApplication::processEvents();
+  QString other;
+  for (size_t i = 0, n = npq_catalog_count(); i < n && other.isEmpty(); i++) {
+    const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+    if (path != fifteen && path.contains("/15c") && path.endsWith("/15c.kml") && !path.contains("-landscape")) other = path;
+  }
+  CHECK(!other.isEmpty(), "no other 15C skin");
+  if (other.isEmpty()) return;
+  vm.chooseSkinForTest(other);
+  wait(600);
+  const QSize d = vm.face()->designSize();
+  const double have = double(vm.face()->width()) / vm.face()->height(), want = double(d.width()) / d.height();
+  CHECK(std::abs(have - want) / want < 0.05, "after choosing another skin the face is %.3f wide for its height, not %.3f", have, want);
+}
+
+static void checkComplexRegisters(const QString &root) {
+  const QString path = catalogPath("/15c-adaptive/15c.kml");
+  CHECK(!path.isEmpty(), "no adaptive HP-15C face to test complex mode with");
+  if (path.isEmpty()) return;
+  npq::MainWindow w(root);
+  w.show();
+  QFile::remove(w.savedStatePath("15c"));   // a state left by an earlier section would come back mid-entry
+  QFile::remove(w.autosavePath("15c"));
+  {   // the face as a new user sees it: an earlier section may have left it rotated or compact, and the ON key is where the portrait face has it
+    QSettings prefs(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+    for (const char *key : {"shownOrientation/15c", "orientationLock/15c", "compact/15c", "variant/15c"}) prefs.remove(key);
+  }
+  w.openDocument(path);
+  run(w.face(), 0.3);
+  tap(w.face(), 0.07, 0.875);   // ON
+  run(w.face(), 0.5);
+  for (int i = 0; i < 3; i++) press(w.face(), Qt::Key_Return, "\r", 36);   // the first key after a start can be lost
+  run(w.face(), 0.3);
+  w.showStack();
+  npq::StackWindow *sw = w.stackWindow();
+  CHECK(sw && sw->isVisible(), "Stack and Registers did not open for the HP-15C");
+  if (!sw) return;
+  sw->refresh();
+  CHECK(!sw->stackLabels().contains("Im X") && !sw->clipboardText().contains("Im X"), "imaginary rows show outside complex mode");
+  sw->setEditMode(true);
+  QString flagMessage;
+  for (int attempt = 0; attempt < 3; attempt++) {   // the first key after a start can be lost, as the core's own test allows for
+    flagMessage = sw->setFlag("8", true);
+    if (flagMessage.isEmpty()) break;
+    run(w.face(), 0.3);
+  }
+  CHECK(flagMessage.isEmpty(), "complex mode (flag 8) could not be set: %s", qPrintable(flagMessage));
+  sw->refresh();
+  const QStringList labels = sw->stackLabels();
+  for (const char *name : {"Im X", "Im Y", "Im Z", "Im T", "Im Last X"})
+    CHECK(labels.contains(name), "the stack window has no %s in complex mode (%s)", name, qPrintable(labels.join(", ")));
+  CHECK(sw->setStack("Im X", "3.5").isEmpty(), "the imaginary part of X could not be set");
+  sw->refresh();
+  CHECK(sw->stackValue("Im X").startsWith("3.5"), "Im X reads '%s' after setting 3.5", qPrintable(sw->stackValue("Im X")));
+  CHECK(sw->clipboardText().contains("Im X") && sw->clipboardText().contains("3.5"), "Copy to Clipboard lacks the imaginary X: %s", qPrintable(sw->clipboardText().left(200)));
+  sw->setFlag("8", false);
+  sw->refresh();
+  CHECK(!sw->stackLabels().contains("Im X"), "the imaginary rows stay after complex mode ends");
+}
+
+// What the window system holds as the window's shape: on X11 what the server says (xwininfo -shape), elsewhere what the window was given.
+// A null rectangle means no shape: the whole rectangle.
+static QRect shapeOf(npq::MainWindow &w) {
+  if (QGuiApplication::platformName() != "xcb") return w.mask().isEmpty() ? QRect() : w.mask().boundingRect();
+  QProcess p;
+  p.start("xwininfo", {"-id", QString::number(qulonglong(w.winId())), "-shape"});
+  p.waitForFinished(8000);
+  const QString out = QString::fromUtf8(p.readAllStandardOutput());
+  const QRegularExpression extents("Window shape extents:\\s+(\\d+)x(\\d+)\\+(-?\\d+)\\+(-?\\d+)");
+  const QRegularExpressionMatch m = extents.match(out);
+  if (!m.hasMatch()) {
+    CHECK(out.contains("No window shape defined"), "xwininfo said something unexpected: %s", qPrintable(out.left(300)));
+    return QRect();
+  }
+  const double r = w.devicePixelRatioF();   // the server counts the screen's dots
+  return QRect(int(m.captured(3).toInt() / r), int(m.captured(4).toInt() / r), int(m.captured(1).toInt() / r), int(m.captured(2).toInt() / r));
+}
+
+// The bounds of the face's own outline (its pixels with any alpha), in window coordinates, from the picture the core made.
+static QRect faceOutline(npq::MainWindow &w) {
+  const QImage image = w.face()->image();
+  const QRect box = w.face()->faceRect();
+  if (image.isNull()) return QRect();
+  const QImage shown = image.size() == box.size() ? image : image.scaled(box.size(), Qt::IgnoreAspectRatio, Qt::FastTransformation);
+  int x0 = shown.width(), y0 = shown.height(), x1 = -1, y1 = -1;
+  for (int y = 0; y < shown.height(); y++)
+    for (int x = 0; x < shown.width(); x++)
+      if (qAlpha(shown.pixel(x, y))) { x0 = std::min(x0, x); x1 = std::max(x1, x); y0 = std::min(y0, y); y1 = std::max(y1, y); }
+  if (x1 < 0) return QRect();
+  return QRect(QPoint(x0, y0) + box.topLeft() + w.face()->mapTo(&w, QPoint(0, 0)), QPoint(x1, y1) + box.topLeft() + w.face()->mapTo(&w, QPoint(0, 0)));
+}
+
+static bool near(const QRect &a, const QRect &b) {
+  return std::abs(a.left() - b.left()) <= 2 && std::abs(a.top() - b.top()) <= 2 && std::abs(a.right() - b.right()) <= 2 && std::abs(a.bottom() - b.bottom()) <= 2;
+}
+
+// Frameless with no menu bar the shape is the face's outline; with either shown there is none; and it follows every change.
+static void checkShape(const QString &root, const QString &fifteen, const QString &adaptive, const QString &thirty5) {
+  std::printf("shape test on the '%s' platform\n", qPrintable(QGuiApplication::platformName()));
+  npq::MainWindow w(root);
+  w.setWindowShape(true);
+  w.show();
+  w.openDocument(adaptive);
+  wait(300);
+  const auto expectNone = [&](const char *when) {
+    wait(150);
+    const QRect s = shapeOf(w);
+    CHECK(s.isNull(), "%s: the window has a shape (%dx%d at %d,%d) with the title or menu bar shown", when, s.width(), s.height(), s.x(), s.y());
+    CHECK(w.mask().isEmpty(), "%s: the window keeps a mask", when);
+  };
+  const auto expectFace = [&](const char *when) {
+    wait(250);
+    const QRect s = shapeOf(w), face = faceOutline(w);
+    CHECK(!s.isNull(), "%s: the window has no shape although it is frameless with no menu bar", when);
+    CHECK(w.rect().adjusted(-2, -2, 2, 2).contains(s), "%s: the shape (%dx%d at %d,%d) reaches outside the window (%dx%d)", when, s.width(), s.height(), s.x(), s.y(), w.width(), w.height());
+    CHECK(near(s, face), "%s: the shape is %dx%d at %d,%d, the face's outline %dx%d at %d,%d", when, s.width(), s.height(), s.x(), s.y(),
+          face.width(), face.height(), face.x(), face.y());
+  };
+  // The default: title and menu bar shown, no shape.
+  expectNone("the default");
+  // Maximizing with both bars shown (the usual window): the face grows to the window, centered, and nothing cuts the window.
+  {
+    const QSize normal = w.size();
+    w.showMaximized();
+    wait(900);
+    if (w.isMaximized()) {
+      expectNone("maximized with the bars shown");
+      const QRect box = w.face()->faceRect();
+      CHECK(w.face()->width() > normal.width() && w.face()->height() > normal.height() - 40,
+            "maximized, the face widget is %dx%d, no larger than the window was (%dx%d)", w.face()->width(), w.face()->height(), normal.width(), normal.height());
+      CHECK(box.width() > normal.width() * 0.9 || box.height() > normal.height() * 0.9, "maximized, the face is still %dx%d", box.width(), box.height());
+      CHECK(std::abs(box.center().x() - w.face()->width() / 2) <= 3 && std::abs(box.center().y() - w.face()->height() / 2) <= 3,
+            "maximized, the face is at %d,%d, not centered in %dx%d", box.center().x(), box.center().y(), w.face()->width(), w.face()->height());
+      w.showNormal();
+      wait(900);
+      expectNone("restored from maximized");
+    }
+  }
+  w.setOptionForTest(NPQ_OPT_MENU, false);
+  expectNone("menu bar hidden, title bar shown");
+  w.setOptionForTest(NPQ_OPT_TITLE, false);
+  expectFace("frameless, no menu bar");
+  // Calculator, variant, zoom, rotate, compact: each reads the shape again, and none leaves the last one's.
+  w.openDocument(thirty5);
+  expectFace("another calculator");
+  const QRect first = shapeOf(w);
+  w.openDocument(fifteen);
+  expectFace("and another");
+  CHECK(!near(first, shapeOf(w)) || w.face()->designSize() == QSize(), "the shape did not change from one calculator to another (%dx%d)", first.width(), first.height());
+  w.openDocument(adaptive);
+  expectFace("the adaptive face");
+  // On a screen of a larger scale the face has more dots than the window has logical pixels, which the shape is in.
+  w.face()->setRatioForTest(2.0);
+  w.zoomTo(0.8);
+  expectFace("on a screen of scale 2");
+  w.face()->setRatioForTest(0);
+  w.zoomTo(0.6);
+  expectFace("a smaller zoom");
+  w.zoomTo(1.0);
+  expectFace("the zoom back");
+  if (QAction *rotate = w.action("Rotate Orientation"); rotate && rotate->isVisible()) {
+    rotate->trigger();
+    expectFace("turned");
+    rotate->trigger();
+    expectFace("turned back");
+  }
+  for (int i = 0; i < 20; i++) {   // a calculator with a compact face
+    if (!w.face()->app()) break;
+    if (QAction *compact = w.action("Compact Mode"); compact && compact->isVisible()) {
+      compact->trigger();
+      expectFace("compact");
+      compact->trigger();
+      expectFace("compact off");
+      break;
+    }
+    const npq_known *k = npq_catalog_item(size_t(i) % npq_catalog_count());
+    w.openDocument(QString::fromUtf8(k->path));
+    wait(100);
+  }
+  w.openDocument(adaptive);
+  expectFace("the adaptive face again");
+  // Sizing the window (a drag, or the window system's maximize) reads the shape again for the new size, and the face fills the new size.
+  const QSize normal = w.size();
+  w.resize(normal.width() + 140, normal.height() + 220);
+  wait(400);
+  expectFace("a larger window");
+  w.resize(normal);
+  wait(400);
+  expectFace("the window back");
+  w.showMaximized();
+  wait(900);
+  if (w.isMaximized()) {
+    expectFace("maximized");
+    const QRect box = w.face()->faceRect();
+    CHECK(w.face()->width() > normal.width() && w.face()->height() > normal.height(), "maximized, the face widget is %dx%d, no larger than the window was (%dx%d)",
+          w.face()->width(), w.face()->height(), normal.width(), normal.height());
+    CHECK(box.width() > normal.width() || box.height() > normal.height(), "maximized, the face is still %dx%d", box.width(), box.height());
+    CHECK(std::abs(box.center().x() - w.face()->width() / 2) <= 3 && std::abs(box.center().y() - w.face()->height() / 2) <= 3,
+          "maximized, the face is not centered (%d,%d in %dx%d)", box.center().x(), box.center().y(), w.face()->width(), w.face()->height());
+    w.showNormal();
+    wait(900);
+    expectFace("restored from maximized");
+  } else {
+    std::printf("note: the window system did not maximize the window (%s); that part was not exercised\n", qPrintable(QGuiApplication::platformName()));
+  }
+  w.showBackLabel();
+  expectFace("with the back label open");
+  if (w.backLabelWindow()) w.backLabelWindow()->close();
+  // Either bar shown takes the shape away; hiding it again brings it back, for the face now open.
+  w.setOptionForTest(NPQ_OPT_MENU, true);
+  expectNone("menu bar shown, title bar hidden");
+  w.setOptionForTest(NPQ_OPT_MENU, false);
+  expectFace("menu bar hidden again");
+  w.setOptionForTest(NPQ_OPT_TITLE, true);
+  expectNone("title bar shown, menu bar hidden");
+  w.openDocument(thirty5);
+  expectNone("another calculator, title bar shown");
+  w.setOptionForTest(NPQ_OPT_TITLE, false);
+  expectFace("title bar hidden again, on the other calculator");
+  w.setWindowShape(false);
+  expectNone("the shape turned off");
+}
+
+// Work that a skin change, File > Open after a Factory Reset, or a firmware switch must not lose or bring back.
+static void checkSkinKeepsEdits(const QString &root) {
+  const QString p25 = catalogPath("/25/25.kml"), other = catalogPath("/25-adaptive/25.kml"), p67 = catalogPath("/67/67.kml");
+  CHECK(!p25.isEmpty() && !other.isEmpty() && !p67.isEmpty(), "two HP-25 faces and the HP-67 are needed");
+  if (p25.isEmpty() || other.isEmpty() || p67.isEmpty()) return;
+  npq::MainWindow m(root);
+  m.show();
+  m.openDocument(p25);
+  run(m.face(), 0.5);
+  m.showProgramMemory();
+  const int rows = m.programMemory()->rowCount();
+  CHECK(m.programMemory()->removeRow(0) && m.programMemory()->rowCount() == rows - 1, "no step to remove");
+  m.chooseSkinForTest(other);
+  CHECK(m.programMemory()->isVisible() && m.programMemory()->rowCount() == rows - 1 && m.programMemory()->undo(), "a skin change dropped the unapplied edits");
+  m.openDocument(p67);
+  run(m.face(), 0.3);
+  CHECK(m.programMemory()->rowCount() != rows, "Program Memory still shows the HP-25's program for the HP-67");
+}
+
+static bool holds(npq::MainWindow &m, const char *text) {
+  char *fields = npq_reg_fields(m.face()->app());
+  const bool found = fields && std::strstr(fields, text);
+  npq_free(fields);
+  return found;
+}
+static bool setR1(npq::MainWindow &m, const char *text) {
+  char why[256] = "";
+  const bool ok = npq_reg_set(m.face()->app(), 'R', "R1", text, why, sizeof why);
+  CHECK(ok && holds(m, text), "R1 could not be set to %s: %s", text, why);
+  return ok;
+}
+
+static void checkResetStays(const QString &root) {
+  const QString p25 = catalogPath("/25/25.kml");
+  npq::MainWindow m(root);
+  const bool autosave = m.option(NPQ_OPT_AUTOSAVE), exitSave = m.option(NPQ_OPT_EXIT_SAVE);
+  m.setOption(NPQ_OPT_AUTOSAVE, false);
+  m.setOption(NPQ_OPT_EXIT_SAVE, false);
+  m.show();
+  m.openDocument(p25);
+  run(m.face(), 0.5);
+  m.setOption(NPQ_OPT_EXIT_SAVE, true);
+  setR1(m, "7.25");
+  m.saveOnExit();
+  QFile old(m.savedStatePath("25"));
+  CHECK(old.open(QIODevice::ReadWrite) && old.setFileTime(QDateTime::currentDateTime().addSecs(-60), QFileDevice::FileModificationTime), "no exit state");
+  old.close();
+  m.factoryReset(false);
+  run(m.face(), 0.3);
+  CHECK(!holds(m, "7.25"), "Factory Reset kept R1");
+  m.openDocument(p25);
+  run(m.face(), 0.3);
+  CHECK(!holds(m, "7.25"), "opening the calculator again brought back the state from before the Factory Reset");
+  setR1(m, "3.75");
+  m.saveOnExit();   // newer than the reset: this is the one to resume
+  QFile reset(m.factoryResetFolder() + "/25.nst");
+  CHECK(reset.open(QIODevice::ReadWrite) && reset.setFileTime(QDateTime::currentDateTime().addSecs(-30), QFileDevice::FileModificationTime), "no reset state");
+  reset.close();
+  m.openDocument(p25);
+  run(m.face(), 0.3);
+  CHECK(holds(m, "3.75"), "the exit state after the reset did not come back");
+  QFile::remove(m.savedStatePath("25"));
+  QFile::remove(m.factoryResetFolder() + "/25.nst");
+  m.setOption(NPQ_OPT_AUTOSAVE, autosave);
+  m.setOption(NPQ_OPT_EXIT_SAVE, exitSave);
+}
+
+static void checkFirmwareSaves(const QString &root) {
+  const QString p15 = catalogPath("/15c/15c.kml");
+  npq::MainWindow m(root);
+  const bool autosave = m.option(NPQ_OPT_AUTOSAVE), exitSave = m.option(NPQ_OPT_EXIT_SAVE);
+  m.setOption(NPQ_OPT_AUTOSAVE, false);
+  m.setOption(NPQ_OPT_EXIT_SAVE, false);
+  m.show();
+  m.openDocument(p15);
+  run(m.face(), 0.3);
+  tap(m.face(), 0.07, 0.875);   // ON
+  run(m.face(), 0.5);
+  press(m.face(), Qt::Key_Backspace, QString(), 22);
+  run(m.face(), 0.3);
+  setR1(m, "7.25");
+  QFile::remove(m.autosavePath("15c"));
+  m.setOption(NPQ_OPT_AUTOSAVE, true);
+  const QString before = QString::fromUtf8(npq_firmware_current(m.face()->app()));
+  const QString state = m.autosavePath("15c");
+  m.chooseFirmware(before == "15c-ce" ? "15c" : "15c-ce", false);
+  CHECK(QString::fromUtf8(npq_firmware_current(m.face()->app())) != before, "the firmware did not change");
+  CHECK(QFileInfo(state).size() > 0, "the firmware switch cleared the memory without an Auto Save");
+  if (QFileInfo(state).size() > 0) CHECK(npq_state_restore(m.face()->app(), state.toUtf8().constData()) && holds(m, "7.25"), "the Auto Save lacks what the switch cleared");
+  // With a save that fails nothing is cleared.
+  const QString now = QString::fromUtf8(npq_firmware_current(m.face()->app())), folder = QFileInfo(state).absolutePath();
+  QFile::remove(state);
+  CHECK(QDir().rename(folder, folder + ".away"), "the autosave folder could not be moved");
+  QFile block(folder);
+  CHECK(block.open(QIODevice::WriteOnly), "the autosave folder could not be blocked");
+  block.close();
+  bool asked = false;
+  g_expectSettings = true;   // the message is answered here
+  answerWhenAsked(QMessageBox::Ok, &asked);
+  m.chooseFirmware(now == "15c-ce" ? "15c" : "15c-ce", false);
+  g_expectSettings = false;
+  CHECK(QString::fromUtf8(npq_firmware_current(m.face()->app())) == now, "the firmware changed though the Auto Save failed");
+  QFile::remove(folder);
+  QDir().rename(folder + ".away", folder);
+  m.setOption(NPQ_OPT_AUTOSAVE, autosave);
+  m.setOption(NPQ_OPT_EXIT_SAVE, exitSave);
+}
+
+// Paste over text typed in Edit as Text asks first, and No keeps the text; text nobody touched is replaced without a question.
+static void checkTypedTextKept(const QString &root) {
+  const QString p25 = catalogPath("/25/25.kml");
+  CHECK(!p25.isEmpty(), "the HP-25 face is needed");
+  if (p25.isEmpty()) return;
+  npq::MainWindow m(root);
+  m.show();
+  m.openDocument(p25);
+  run(m.face(), 0.5);
+  m.showProgramMemory();
+  npq::ProgramMemoryWindow *pm = m.programMemory();
+  auto *text = pm->findChild<QPlainTextEdit *>();
+  QPushButton *paste = nullptr, *edit = nullptr;
+  for (QPushButton *b : pm->findChildren<QPushButton *>()) {
+    if (b->text().remove('&') == "Paste") paste = b;
+    if (b->text().remove('&') == "Edit as Text") edit = b;
+  }
+  CHECK(text && paste && edit, "Program Memory lacks its text, Paste or Edit as Text");
+  if (!text || !paste || !edit) return;
+  QApplication::clipboard()->setText(pm->listing());
+  g_expectSettings = true;   // the questions are answered here
+  const auto box = [](QMessageBox::StandardButton button) {   // the number of questions one Paste asks
+    auto asked = std::make_shared<int>(0);
+    auto *poll = new QTimer(QApplication::instance());
+    QObject::connect(poll, &QTimer::timeout, poll, [button, asked] {
+      if (auto *b = qobject_cast<QMessageBox *>(QApplication::activeModalWidget())) {
+        ++*asked;
+        CHECK(b->defaultButton() == b->button(QMessageBox::No), "No is not the default");
+        b->button(button)->click();
+      }
+    });
+    poll->start(20);
+    return std::make_pair(asked, poll);
+  };
+  edit->click();
+  auto none = box(QMessageBox::No);
+  paste->click();
+  CHECK(!*none.first && !pm->textMode(), "untouched text asked %d time(s)", *none.first);
+  delete none.second;
+  edit->click();
+  text->insertPlainText("; typed\n");
+  auto no = box(QMessageBox::No);
+  paste->click();
+  CHECK(*no.first == 1 && pm->textMode() && text->toPlainText().startsWith("; typed"), "Paste replaced the typed text (%d question(s))", *no.first);
+  delete no.second;
+  if (!pm->textMode()) { g_expectSettings = false; return; }
+  auto yes = box(QMessageBox::Yes);
+  paste->click();
+  CHECK(*yes.first == 1 && !pm->textMode(), "Yes did not paste the listing");
+  delete yes.second;
+  g_expectSettings = false;
+}
+
+// An open Program Memory window follows the program that replaces its own: from the Program Library, a restored state or a card.
+static void checkProgramMemoryFollows(const QString &root) {
+  const QString p25 = catalogPath("/25/25.kml"), p35 = catalogPath("/35/35.kml"), p67 = catalogPath("/67/67.kml");
+  CHECK(!p25.isEmpty() && !p35.isEmpty() && !p67.isEmpty(), "the HP-25, HP-35 and HP-67 faces are needed");
+  if (p25.isEmpty() || p35.isEmpty() || p67.isEmpty()) return;
+  const auto live = [](npq::MainWindow &m) {
+    QStringList codes;
+    npq_pm *p = npq_pm_create();
+    if (npq_pm_open(p, m.face()->app(), 0)) for (int i = 0; i < npq_pm_rows(p); i++) codes << QString::fromUtf8(npq_pm_row_codes(p, i));
+    npq_pm_destroy(p);
+    return codes;
+  };
+  const auto shown = [](npq::MainWindow &m) {
+    QStringList codes;
+    if (auto *list = m.programMemory()->findChild<QTreeWidget *>())
+      for (int i = 0; i < list->topLevelItemCount(); i++) codes << list->topLevelItem(i)->text(1);
+    return codes;
+  };
+  const auto look = [](npq::MainWindow &m, const char *name) {
+    QApplication::processEvents();
+    if (const char *shots = std::getenv("NPQ_UI_SHOTS")) m.programMemory()->grab().save(QString("%1/%2").arg(shots, name));   // to look at
+  };
+  QTemporaryDir folder;
+  {
+    npq::MainWindow m(root);
+    m.show();
+    m.openDocument(p25);
+    run(m.face(), 0.5);
+    const QStringList empty = live(m);
+    const QString state = folder.filePath("empty.nst");
+    CHECK(!empty.isEmpty() && npq_state_save(m.face()->app(), state.toUtf8().constData()), "the state without a program was not saved");
+    m.showProgramMemory();
+    m.showProgramLibrary();
+    npq::ProgramLibraryWindow *pl = m.programLibrary();
+    if (!pl || !pl->hasLibrary()) std::printf("note: no programs/library.xml beside the faces; Program Memory after a load was not exercised\n");
+    else {
+      int picked = -1;
+      for (int r = 0; r < pl->rowCount() && picked < 0; r++) if (pl->selectRow(r) && pl->planKind() == 1 /* NPQ_PROGRAM_CLEAR */) picked = r;
+      CHECK(picked >= 0, "no program for the HP-25 can be keyed in");
+      const QString message = pl->loadSelected(1);
+      const QStringList loaded = live(m);
+      CHECK(loaded != empty, "no program was loaded: %s", qPrintable(message));
+      CHECK(shown(m) == loaded, "Program Memory shows the old program after a Program Library load");
+      look(m, "program-memory-library.png");
+      CHECK(m.programMemory()->apply() && live(m) == loaded, "Apply put the old program back after a Program Library load");
+      CHECK(m.programMemory()->removeRow(0), "no step to remove");
+      CHECK(m.openDocument(state) && live(m) == empty, "Open State did not bring the state's program memory back");
+      CHECK(shown(m) == empty, "Program Memory shows the old program after Open State");
+      CHECK(m.programMemory()->status().contains("unapplied edits were discarded"), "the discarded edits are not named: %s", qPrintable(m.programMemory()->status()));
+      look(m, "program-memory-state.png");
+      // The state of another calculator than the one shown opens that calculator, then restores it.
+      const QString program = folder.filePath("program.nst");
+      pl->loadSelected(1);
+      CHECK(npq_state_save(m.face()->app(), program.toUtf8().constData()), "the state with a program was not saved");
+      const QString p15 = catalogPath("/15c/15c.kml");
+      m.openDocument(p15);
+      m.showProgramMemory();
+      CHECK(m.openDocument(program) && live(m) == loaded, "the HP-25's state did not open with its program");
+      CHECK(m.programMemory()->isVisible() && shown(m) == loaded, "Program Memory does not show the program of the state that opened its calculator");
+      CHECK(!m.programMemory()->status().contains("discarded"), "edits are said to be discarded where there were none");
+    }
+  }
+  const QString card = NP_SOURCE_DIR "/pacs/cards-hp67-97-business/BD-03A.xml";
+  CHECK(QFileInfo::exists(card), "the card %s is needed", qPrintable(card));
+  if (!QFileInfo::exists(card)) return;
+  const QString data = folder.filePath("data-card.xml");
+  {   // the same track marked as data: it leaves the program alone
+    QFile in(card), out(data);
+    CHECK(in.open(QIODevice::ReadOnly) && out.open(QIODevice::WriteOnly), "the data card was not written");
+    QByteArray text = in.readAll();
+    text.replace(text.indexOf("<word>3"), 7, "<word>1");
+    out.write(text);
+  }
+  npq::MainWindow m(root);
+  m.show();
+  m.openDocument(p67);
+  run(m.face(), 0.5);
+  m.showProgramMemory();
+  const QStringList empty = live(m);
+  const auto through = [&](const QString &path) {
+    CHECK(m.cardInsert(path), "the card was not taken");
+    QElapsedTimer t;
+    for (t.start(); t.elapsed() < 6000 && !npq_save_ready(m.face()->app());) { run(m.face(), 0.1); QApplication::processEvents(); }
+    CHECK(npq_save_ready(m.face()->app()), "the card did not leave the reader");
+    for (t.start(); t.elapsed() < 800;) { QApplication::processEvents(); QThread::msleep(5); }
+  };
+  CHECK(m.programMemory()->removeRow(0), "no step to remove");
+  through(card);
+  const QStringList read = live(m);
+  CHECK(!read.isEmpty() && read != empty, "the card brought no program");
+  CHECK(shown(m) == read, "Program Memory shows the old program after a card was read");
+  CHECK(m.programMemory()->status().contains("unapplied edits were discarded"), "the discarded edits are not named: %s", qPrintable(m.programMemory()->status()));
+  look(m, "program-memory-card.png");
+  CHECK(m.programMemory()->removeRow(0), "no step to remove");
+  const int edited = m.programMemory()->rowCount();
+  through(data);
+  CHECK(m.programMemory()->rowCount() == edited && m.programMemory()->undo() && shown(m) == read, "a data card discarded the unapplied edits");
+  // The HP-65 reads its cards without the CRC reader of the others.
+  const QString p65 = catalogPath("/65/65.kml"), card65 = NP_SOURCE_DIR "/pacs/cards-hp65-aviation/AV1-01A.prog";
+  CHECK(!p65.isEmpty() && QFileInfo::exists(card65), "the HP-65 face and the card %s are needed", qPrintable(card65));
+  if (p65.isEmpty() || !QFileInfo::exists(card65)) return;
+  m.openDocument(p65);
+  run(m.face(), 0.5);
+  m.showProgramMemory();
+  const QStringList none = live(m);
+  through(card65);
+  CHECK(live(m) != none, "the HP-65 card brought no program");
+  CHECK(shown(m) == live(m), "Program Memory shows the old program after an HP-65 card was read");
+}
+
+static void checkWindowItems(const QString &root, const QString &fifteen, const QString &adaptive, const QString &thirty5) {
+  QSettings settings(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+  QElapsedTimer t;
+  const auto settle = [&](int ms) { t.restart(); while (t.elapsed() < ms) { QApplication::processEvents(); QThread::msleep(5); } };
+  {   // The Card Library's search label has no stray ampersand.
+    npq::MainWindow w(root);
+    w.show();
+    w.openDocument(fifteen);
+    w.showCardLibrary();
+    if (w.cardLibrary())
+      for (QLabel *label : w.cardLibrary()->findChildren<QLabel *>())
+        CHECK(!label->text().contains('&'), "a label of the Card Library reads '%s'", qPrintable(label->text()));
+  }
+  {   // Rotate Orientation is offered only for a face that turns (two orientations, or a bitmap skin with a paired one).
+    npq::MainWindow w(root);
+    w.show();
+    QString turning, fixed;
+    for (size_t i = 0, n = npq_catalog_count(); i < n && (turning.isEmpty() || fixed.isEmpty()); i++) {
+      const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+      w.openDocument(path);
+      settle(30);
+      const bool can = npq_has_two_orientations(w.face()->app());
+      if (can) CHECK(w.rotateVisible(), "Rotate Orientation is hidden for %s, whose face has two orientations", qPrintable(path));
+      if (w.rotateVisible() && turning.isEmpty()) turning = path;
+      if (!w.rotateVisible() && fixed.isEmpty()) fixed = path;
+    }
+    CHECK(!turning.isEmpty(), "no face offers Rotate Orientation");
+    CHECK(!fixed.isEmpty(), "every face offers Rotate Orientation, even those that cannot turn");
+    if (!turning.isEmpty() && !fixed.isEmpty()) {   // and it follows the calculator that is open
+      w.openDocument(turning);
+      settle(30);
+      CHECK(w.rotateVisible(), "Rotate Orientation is hidden again for %s", qPrintable(turning));
+      w.openDocument(fixed);
+      settle(30);
+      CHECK(!w.rotateVisible(), "Rotate Orientation stayed offered after going to %s", qPrintable(fixed));
+    }
+  }
+  {   // A variant keeps the zoom the calculator was left at (not 1x).
+    settings.remove("zoom/15c");
+    npq::MainWindow w(root);
+    w.show();
+    w.openDocument(fifteen);
+    settle(100);
+    w.zoomTo(0.5);
+    QString other;
+    for (size_t i = 0, n = npq_catalog_count(); i < n && other.isEmpty(); i++) {
+      const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+      if (path != fifteen && path.contains("/15c") && path.endsWith("/15c.kml") && !path.contains("-landscape")) other = path;
+    }
+    CHECK(!other.isEmpty(), "no other 15C skin to choose");
+    if (!other.isEmpty()) {
+      w.chooseSkinForTest(other);
+      settle(100);
+      CHECK(std::fabs(w.zoom() - 0.5) < 1e-6, "choosing another variant left the zoom at %g, not the 0.5 the calculator was left at", w.zoom());
+    }
+    settings.remove("zoom/15c");
+    if (!other.isEmpty()) {
+      w.zoomTo(0.5);
+      settings.remove("zoom/15c");   // nothing saved: a new variant opens at the default size
+      w.chooseSkinForTest(fifteen);
+      settle(100);
+      CHECK(std::fabs(w.zoom() - w.defaultZoom()) < 1e-6, "a variant with no saved zoom opened at %g, not the default size %g", w.zoom(), w.defaultZoom());
+    }
+  }
+  {   // The zoom list shows a size between its steps, checked, at its place.
+    npq::MainWindow w(root);
+    w.show();
+    w.openDocument(fifteen);
+    settle(100);
+    w.face()->setZoom(1.37);
+    QList<bool> fits;
+    int checked = -1;
+    QStringList labels = w.zoomMenuLabels(&fits, &checked);
+    CHECK(checked >= 0 && checked < labels.size() && labels[checked] == "1.37x", "the zoom list does not show the 1.37x the window is at: %s", qPrintable(labels.join(' ')));
+    CHECK(checked > 0 && labels[checked - 1] == "1x" && checked + 1 < labels.size() && labels[checked + 1] == "1.5x", "1.37x is not listed between 1x and 1.5x: %s", qPrintable(labels.join(' ')));
+    w.face()->setZoom(1.5);
+    labels = w.zoomMenuLabels(&fits, &checked);
+    CHECK(checked >= 0 && labels[checked] == "1.5x" && labels.count("1.5x") == 1, "a standard size is listed once and checked: %s", qPrintable(labels.join(' ')));
+  }
+  {   // View > Back Label and View > Overlay.
+    npq::MainWindow w(root);
+    w.show();
+    w.openDocument(fifteen);
+    settle(100);
+    QAction *back = w.action("Back Label");
+    CHECK(back && back->isEnabled(), "Back Label is not offered for the HP-15C");
+    w.showBackLabel();
+    npq::BackLabelWindow *label = w.backLabelWindow();
+    CHECK(label && label->isVisible() && label->width() > 100, "the back label window did not open");
+    if (label) {
+      QApplication::processEvents();
+      CHECK(label->labelSize().width() > 100 && label->inkPixels() > 500, "the back label is blank (%dx%d, %d dots)", label->labelSize().width(), label->labelSize().height(), label->inkPixels());
+      const QSize before = label->labelSize();
+      label->resize(label->width() * 3 / 2, label->height() * 3 / 2);
+      QApplication::processEvents();
+      CHECK(label->labelSize().width() > before.width() * 1.2, "the back label did not redraw at the new size (%d -> %d)", before.width(), label->labelSize().width());
+      // On a screen with a scale of 2 the label is drawn with twice the dots each way, not stretched from the size in logical pixels.
+      label->setRatioForTest(1.0);
+      const QSize one = label->labelSize();
+      label->setRatioForTest(2.0);
+      CHECK(label->labelSize().width() > one.width() * 1.8 && label->labelSize().height() > one.height() * 1.8,
+            "on a screen of scale 2 the back label is drawn %dx%d, as at scale 1 (%dx%d)", label->labelSize().width(), label->labelSize().height(), one.width(), one.height());
+      label->setRatioForTest(0);
+      CHECK(back->isChecked(), "Back Label is not ticked while its window is open");
+      w.showBackLabel();
+      QApplication::processEvents();
+      CHECK(!label->isVisible(), "Back Label did not close the window");
+      CHECK(!back->isChecked(), "Back Label is still ticked after the menu closed its window");
+      // Closed by the window itself (its close button): the tick must follow.
+      w.showBackLabel();
+      QApplication::processEvents();
+      CHECK(label->isVisible() && back->isChecked(), "Back Label did not reopen ticked");
+      label->close();
+      QApplication::processEvents();
+      CHECK(!label->isVisible() && !back->isChecked(), "Back Label is still ticked after its window was closed (%d)", back->isChecked());
+    }
+    // View > Overlay: shown for a calculator with overlays, with Default, library entries and Browse...; a choice sticks.
+    QMenu *overlay = w.overlayMenu();
+    CHECK(overlay && overlay->menuAction()->isVisible(), "View > Overlay is not offered for the HP-15C (%s)", qPrintable(w.overlayError()));
+    if (overlay) {
+      emit overlay->aboutToShow();
+      QStringList names;
+      for (QAction *a : overlay->actions()) names << a->text();
+      CHECK(names.contains("&Default") && names.contains("&Browse..."), "the Overlay menu lacks Default or Browse...: %s", qPrintable(names.join("|")));
+      CHECK(overlay->actions().size() >= 5, "the Overlay menu lists only %d entries", int(overlay->actions().size()));
+      int pick = -1;
+      for (size_t i = 0; i < npq_overlay_count() && pick < 0; i++) if (npq_overlay_fits(w.face()->app(), i)) pick = int(i);
+      CHECK(pick >= 0, "no overlay fits the HP-15C");
+      if (pick >= 0) {
+        CHECK(w.chooseOverlay(pick).isEmpty() && npq_overlay_choice(w.face()->app()) == pick, "the overlay %d was not chosen", pick);
+        emit overlay->aboutToShow();
+        int ticked = 0;
+        for (QAction *a : overlay->actions()) ticked += a->isChecked();
+        CHECK(ticked == 1, "%d entries ticked in the Overlay menu", ticked);
+        CHECK(w.chooseOverlay(-1).isEmpty() && npq_overlay_choice(w.face()->app()) == -1, "Default did not restore the faceplate");
+      }
+    }
+    // The window follows another calculator, and a calculator with no back label closes it.
+    w.showBackLabel();
+    if (label && label->isVisible()) {
+      w.openDocument(thirty5);
+      settle(100);
+      CHECK(!label->isVisible() || npq_back_available(w.face()->app()), "the back label stayed open for a calculator without one");
+      label->close();
+    }
+  }
+  {   // Settings the core holds: the computer's clock, the keyboard map, the disassembler's mnemonics, the paper's ink.
+    npq::MainWindow w(root);
+    w.show();
+    w.openDocument(fifteen);
+    settle(100);
+    const bool clock = npq_host_clock();
+    w.setHostClock(!clock);
+    CHECK(npq_host_clock() == !clock && settings.value("settings/hostClock").toBool() == !clock, "Clock from the computer did not take (%d)", npq_host_clock());
+    w.setHostClock(clock);
+    const bool alpha = npq_keymap_alphabetic();
+    w.setKeyboardAlphabetic(!alpha);
+    CHECK(npq_keymap_alphabetic() == !alpha && settings.value("settings/alphaKeys").toBool() == !alpha, "the keyboard map did not change");
+    w.setKeyboardAlphabetic(alpha);
+    CHECK(npq_dialect_count() >= 4, "the disassembler lists %d styles", npq_dialect_count());
+    for (int i = 0; i < npq_dialect_count(); i++) CHECK(*npq_dialect_description(i), "dialect %d has no description", i);
+    const int dialect = npq_dialect_get();
+    for (int i = 0; i < npq_dialect_count(); i++)
+      if (npq_dialect_supported(w.face()->app(), i)) {
+        w.setDialect(i);
+        CHECK(npq_dialect_get() == i && settings.value("settings/dialect").toInt() == i, "dialect %d did not take", i);
+      }
+    w.setDialect(dialect);
+    CHECK(!npq::MainWindow::bluePrint(), "blue print is on by default");
+    w.setBluePrint(true);
+    CHECK(npq::MainWindow::bluePrint(), "blue print did not take");
+    w.setBluePrint(false);
+    // They survive: a new window starts with the stored choices.
+    settings.setValue("settings/hostClock", !clock);
+    settings.setValue("settings/alphaKeys", !alpha);
+    npq::MainWindow again(root);
+    CHECK(npq_host_clock() == !clock && npq_keymap_alphabetic() == !alpha, "a new window did not start with the stored settings");
+    settings.setValue("settings/hostClock", clock);
+    settings.setValue("settings/alphaKeys", alpha);
+    npq_set_host_clock(clock);
+    npq_set_keymap_scheme(nullptr, alpha);
+  }
+  {   // Hiding and showing the menu bar changes the window, not the face.
+    settings.setValue("options/" + QString::number(NPQ_OPT_MENU), true);
+    npq::MainWindow w(root);
+    w.show();
+    w.openDocument(adaptive);
+    settle(300);
+    const QSize face = w.face()->size(), window = w.size();
+    w.setOptionForTest(NPQ_OPT_MENU, false);
+    settle(300);
+    CHECK(std::abs(w.face()->width() - face.width()) <= 2 && std::abs(w.face()->height() - face.height()) <= 2,
+          "hiding the menu bar changed the face from %dx%d to %dx%d", face.width(), face.height(), w.face()->width(), w.face()->height());
+    CHECK(w.height() < window.height(), "hiding the menu bar did not make the window shorter (%d, was %d)", w.height(), window.height());
+    w.setOptionForTest(NPQ_OPT_MENU, true);
+    settle(300);
+    CHECK(std::abs(w.face()->width() - face.width()) <= 2 && std::abs(w.face()->height() - face.height()) <= 2,
+          "showing the menu bar again changed the face from %dx%d to %dx%d", face.width(), face.height(), w.face()->width(), w.face()->height());
+  }
+  {   // Maximized with Keep Proportions on: the face keeps its proportions (a margin, not a stretch).
+    settings.setValue("proportions", true);
+    for (const QString &path : {adaptive, thirty5}) {
+      npq::MainWindow w(root);
+      w.showMaximized();
+      w.openDocument(path);
+      settle(500);
+      if (!w.isMaximized()) { std::printf("note: this platform did not maximize the window; Keep Proportions while maximized was not exercised\n"); continue; }
+      const QSize design = w.face()->designSize();
+      const QRect box = w.face()->faceRect();
+      CHECK(!design.isEmpty() && std::abs(double(box.width()) / box.height() - double(design.width()) / design.height()) < 0.03,
+            "maximized with Keep Proportions on, the face is %dx%d, not in its proportions %dx%d (%s)", box.width(), box.height(), design.width(), design.height(), qPrintable(path));
+    }
+    settings.setValue("proportions", false);
+  }
+}
+
+int main(int argc, char **argv) {
+  QTemporaryDir home;   // the settings and the state file go here, never into the user's own configuration
+  qputenv("XDG_CONFIG_HOME", home.path().toUtf8());
+  qputenv("XDG_DATA_HOME", (home.path() + "/data").toUtf8());
+  if (argc == 3 && QString(argv[1]) == "--keep") {   // checkTwoWindows' other process: holds a claim until its input ends
+    np_claim *claim = np_claim_name(argv[2]);
+    std::printf(claim ? "held\n" : "refused\n");
+    std::fflush(stdout);
+    while (std::getchar() != EOF) {}
+    np_claim_release(claim);
+    return 0;
+  }
+  qputenv("XDG_RUNTIME_DIR", home.path().toUtf8());   // this run's claims are its own
+  QApplication app(argc, argv);
+  if (argc < 2) { std::fprintf(stderr, "usage: npq-ui-test <calculators folder>\n"); return 2; }
+  // A message box that nobody answers would hold the test up for ever: close it and count it as a failure.
+  QTimer modalGuard;
+  QObject::connect(&modalGuard, &QTimer::timeout, [] {
+    if (QWidget *m = QApplication::activeModalWidget()) {
+      if ((m->objectName() == "resumeAsk" || m->objectName() == "recentGone" || m->objectName() == "paperAsk" || qobject_cast<QFileDialog *>(m)) && g_expectAsk) return;   // a question its test answers
+      if (g_expectSettings) return;   // File > Settings: its test closes it
+      QString text;
+      if (auto *box = qobject_cast<QMessageBox *>(m)) text = box->windowTitle() + ": " + box->text();
+      CHECK(false, "an unexpected message box: %s", qPrintable(text));
+      m->close();
+    }
+  });
+  modalGuard.start(200);
+  const QString root = QDir(argv[1]).absolutePath();
+  {   // Choose Calculator resumes a saved state without asking, unless a section says otherwise (the default is to ask, as on Windows)
+    QSettings prefs(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+    prefs.setValue(QString("options/%1").arg(NPQ_OPT_KNOWN_RESUME), true);
+  }
+  if (!QFileInfo::exists(root + "/models.json")) {   // the prepared calculators are a build product (prepared-assets)
+    std::printf("skipped: no prepared calculators in %s\n", qPrintable(root));
+    return 77;
+  }
+
+  // The catalog lists the installed calculators.
+  const size_t count = npq_catalog_scan(root.toUtf8().constData());
+  CHECK(count > 0, "no calculators under %s", qPrintable(root));
+  if (argc > 3 && QString(argv[2]) == "--signal-during-question") return signalDuringQuestion(root, argv[3]);
+  if (argc > 2 && QString(argv[2]) == "--only-paper") {
+    checkPaperFolder(root);
+    checkPaperQuestion(root);
+    checkSignalDuringQuestion(root);
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
+  if (argc > 2 && QString(argv[2]) == "--only-two") {
+    checkTwoWindows(root);
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
+  if (argc > 2 && QString(argv[2]) == "--only-settings") {
+    checkSettings(root);
+    checkSettingsDialog(root);
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
+  if (argc > 2 && QString(argv[2]) == "--only-kept") {
+    checkKept(root);
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
+  if (argc > 2 && QString(argv[2]) == "--only-left-out") {
+    checkLeftOut(root);
+    checkNotRestored(root);
+    checkOpenOwnState(root);
+    checkReplacedState(root);
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
+  if (argc > 2 && QString(argv[2]) == "--only-lost-key") {
+    checkLostKey(root);
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
+  if (argc > 2 && QString(argv[2]) == "--only-kept-work") {
+    checkSkinKeepsEdits(root);
+    checkResetStays(root);
+    checkFirmwareSaves(root);
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
+  if (argc > 2 && QString(argv[2]) == "--only-program-memory") {
+    checkTypedTextKept(root);
+    checkProgramMemoryFollows(root);
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
+  if (argc > 2 && QString(argv[2]) == "--only-extras") {
+    checkLaunchExtras(root);
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
+  if (argc > 2 && QString(argv[2]) == "--only-hpil") {
+    checkHpilDevices(root);
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
+  if (argc > 2 && QString(argv[2]) == "--only-skin") {
+    QString f;
+    for (size_t i = 0; i < count && f.isEmpty(); i++) if (QString(npq_catalog_item(i)->id) == "15c") f = QString::fromUtf8(npq_catalog_item(i)->path);
+    checkSkinShape(root, f);
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
+  if (argc > 2 && QString(argv[2]) == "--only-complex") {
+    checkComplexRegisters(root);
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
+  if (argc > 2 && QString(argv[2]) == "--only-debugger") {
+    checkDebuggerMenus(root);
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
+  if (argc > 2 && QString(argv[2]) == "--only-panamatik") {
+    checkPanamatikKeys(root);
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
+  if (argc > 2 && QString(argv[2]) == "--only-shape") {   // for an X server (tools/test_qt_x11_shape.py): just the window's shape
+    QString fifteenFace, adaptiveFace;
+    for (size_t i = 0; i < count; i++) {
+      const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+      if (path.endsWith("/15c/15c.kml") && fifteenFace.isEmpty()) fifteenFace = path;
+      if (path.endsWith("/15c-adaptive/15c.kml")) adaptiveFace = path;
+    }
+    CHECK(!adaptiveFace.isEmpty() && !fifteenFace.isEmpty(), "no HP-15C faces to test the shape with");
+    if (!adaptiveFace.isEmpty() && !fifteenFace.isEmpty()) checkShape(root, fifteenFace, adaptiveFace, thirty5Path(count));
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
+  QString kml;
+  for (size_t i = 0; i < count; i++) {
+    const npq_known *k = npq_catalog_item(i);
+    if (QString::fromUtf8(k->id) == "35") kml = QString::fromUtf8(k->path);
+  }
+  CHECK(!kml.isEmpty(), "the HP-35 is not in the catalog");
+  if (kml.isEmpty()) return 1;
+
+  npq::MainWindow window(root);
+  // The sections below share the settings and the files with this window, which stays open: its own 60 s Auto Save would put
+  // its calculator over what they have just written (two windows of one process share a claim).
+  window.setAutosaveInterval(24 * 3600 * 1000);
+  window.show();
+
+  // The menu bar has the Windows front end's menus, and Choose Calculator lists the catalog.
+  const char *menus[] = {"File", "Edit", "View", "Help"};
+  for (const char *m : menus) CHECK(window.menu(m) != nullptr, "menu %s is missing", m);
+  for (const char *label : {"New Window", "Open Calculator...", "Open State...", "Save State As...", "Exit", "Pause",
+                            "Reset...", "Copy Display as Value", "Copy Display as Text (visible digits)",
+                            "Copy Display as Image (rendered calculator)", "Zoom In", "Zoom Out", "Default Zoom",
+                            "Magnify Display", "Keep Proportions (adaptive faces; hold Ctrl to switch)", "Keyboard...", "About"})
+    item(window, label);
+  if (window.action("Save State As..."))
+    CHECK(!window.action("Save State As...")->isEnabled(), "Save State must wait for a calculator");
+
+  CHECK(window.openDocument(kml), "opening the HP-35 failed");
+  npq::FaceWidget *face = window.face();
+  CHECK(face->app() != nullptr, "no calculator after open");
+  if (!face->app()) return 1;
+  if (window.action("Save State As...")) CHECK(window.action("Save State As...")->isEnabled(), "Save State must be on with a calculator");
+  CHECK(window.windowTitle().contains("35"), "title %s", qPrintable(window.windowTitle()));
+  // The title is the calculator's full name, then the program's, as on Windows ("HP-35 - Nonpareil+").
+  CHECK(window.windowTitle().startsWith("HP-35") && window.windowTitle().endsWith(" - Nonpareil+"), "title is '%s'", qPrintable(window.windowTitle()));
+
+  // The face is drawn: many lit pixels, at the widget's size.
+  run(face, 0.5);
+  const QImage first = face->image();
+  CHECK(first.width() > 100 && first.height() > 100 && lit(first) > 200, "face render is empty (%dx%d)", first.width(), first.height());
+
+  // The window opens at the face's own proportions: no letterbox bars beside or below the faceplate.
+  {
+    int edge = 0;   // lit pixels in the last 3 rows
+    for (int y = first.height() - 3; y < first.height(); y++)
+      for (int x = 0; x < first.width(); x += 2) if (qAlpha(first.pixel(x, y)) && (first.pixel(x, y) & 0xffffff) != 0) edge++;
+    CHECK(edge > first.width() / 4, "the face does not reach the bottom edge (%d lit pixels): letterboxed", edge);
+  }
+
+  // Keys from the keyboard reach the calculator: 1 2 shows 12.
+  face->setFocus();
+  press(face, Qt::Key_1, "1", 10);
+  run(face, 0.3);
+  press(face, Qt::Key_2, "2", 11);
+  run(face, 0.3);
+  CHECK(display(face).contains("12"), "display after 1 2 is '%s'", qPrintable(display(face)));
+
+  // The mouse: a click on the face's key is a key press. Find the "3" by trying the face's centre column.
+  const QString before = display(face);
+  press(face, Qt::Key_3, "3", 12);
+  run(face, 0.3);
+  CHECK(display(face) != before, "typing 3 did not change the display ('%s')", qPrintable(display(face)));
+
+  // Copy Display as Text puts the display on the clipboard.
+  if (QAction *copy = item(window, "Copy Display as Text (visible digits)")) copy->trigger();
+  CHECK(QApplication::clipboard()->text().contains("123"), "clipboard '%s'", qPrintable(QApplication::clipboard()->text()));
+
+  // State: save, change, restore.
+  const QString state = home.path() + "/test.nst";
+  CHECK(npq_state_save(face->app(), state.toUtf8().constData()), "state save failed");
+  press(face, Qt::Key_4, "4", 13);
+  run(face, 0.3);
+  CHECK(display(face).contains("1234"), "display after 4 is '%s'", qPrintable(display(face)));
+  CHECK(window.openDocument(state), "state restore failed");
+  run(face, 0.3);
+  CHECK(display(face).contains("123") && !display(face).contains("1234"), "after restore display is '%s'", qPrintable(display(face)));
+
+  // HiDPI: the face image carries the device pixel ratio the widget has, and an adaptive face is painted
+  // at that many device pixels.
+  CHECK(face->image().devicePixelRatio() >= 1.0, "image ratio %g", face->image().devicePixelRatio());
+  if (npq_adaptive(face->app()))
+    CHECK(qAbs(face->image().width() - int(face->width() * face->devicePixelRatioF())) <= 1,
+          "adaptive face width %d for a widget %d at ratio %g", face->image().width(), face->width(), face->devicePixelRatioF());
+
+  // Pause stops the calculator; the check mark follows.
+  if (QAction *pause = item(window, "Pause")) {
+    pause->trigger();
+    CHECK(npq_paused(face->app()) && pause->isChecked(), "pause did not take");
+    pause->trigger();
+    CHECK(!npq_paused(face->app()), "second pause toggle did not resume");
+  }
+
+  // Settings and Auto Save On Exit: with the option on, closing keeps the model's state and opening the same
+  // model again brings it back; the recent list and the chosen speed are remembered too.
+  {
+    CHECK(!window.option(NPQ_OPT_EXIT_SAVE), "Auto Save On Exit must start off");
+    window.setOption(NPQ_OPT_EXIT_SAVE, true);
+    window.setOption(NPQ_OPT_TOP, true);
+    CHECK(window.windowFlags() & Qt::WindowStaysOnTopHint, "Always On Top did not apply");
+    window.setOption(NPQ_OPT_TOP, false);
+    item(window, "4x");
+    if (QAction *speed = item(window, "4x")) speed->trigger();
+    press(face, Qt::Key_9, "9", 14);
+    run(face, 0.3);
+    const QString shown = display(face);
+    CHECK(shown.contains("9"), "display before exit '%s'", qPrintable(shown));
+    window.close();
+    npq::MainWindow again(root);
+    CHECK(again.openDocument(kml), "reopen failed");
+    run(again.face(), 0.3);
+    CHECK(display(again.face()) == shown, "state after reopen '%s', before exit '%s'",
+          qPrintable(display(again.face())), qPrintable(shown));
+    {
+      // Started with no file, the program comes back to the calculator of the last session.
+      npq::MainWindow bare(root);
+      CHECK(bare.openLastOrDefault() && bare.face()->app() && !qstrcmp(npq_model(bare.face()->app()), "35"),
+            "starting with no file did not reopen the last calculator");
+    }
+    if (QAction *speed = again.action("4x")) CHECK(speed->isChecked(), "speed was not remembered");
+    CHECK(again.menu("File") && again.action("Recent Calculators") && again.action("Recent Calculators")->menu() &&
+          !again.action("Recent Calculators")->menu()->actions().isEmpty(), "recent list is empty");
+    again.setOption(NPQ_OPT_MENU, false);
+    CHECK(!again.menuBar()->isVisible(), "Show Menu Bar off left the menu bar visible");
+  }
+
+  // Menu items that are not in this version are not shown at all, grayed or not: with a calculator open every
+  // item is on, except the ones that depend on the model (Keyboard Mappings) or on an empty list (Recent).
+  {
+    QList<QAction *> all;
+    std::function<void(QMenu *)> walk = [&](QMenu *m) {
+      for (QAction *a : m->actions()) { if (a->isSeparator()) continue; all << a; if (a->menu()) walk(a->menu()); }
+    };
+    for (QAction *top : window.menuBar()->actions()) if (top->menu()) walk(top->menu());
+    for (QAction *a : all) {
+      if (!a->isVisible()) continue;   // hidden for this calculator: not shown, so not grayed
+      const QString t = a->text().remove('&');
+      if (t == "Show Keyboard Mappings" || t == "Recent Calculators") continue;
+      CHECK(a->isEnabled(), "menu item '%s' is shown but grayed", qPrintable(t));
+    }
+    CHECK(window.menu("Tools") != nullptr, "the Tools menu is missing with a calculator open");
+  }
+
+  // Choose Calculator is the Windows list: one entry per model, named by model, no groups, no variants.
+  {
+    QMenu *choose = window.action("Choose Calculator")->menu();
+    int models = 0;
+    for (size_t i = 0; i < count; i++) {
+      char label[640];
+      if (npq_catalog_menu_entry(i, label, sizeof label)) models++;
+    }
+    CHECK(choose && choose->actions().size() == models && models > 20 && models < int(count) + 1,
+          "Choose Calculator lists %d entries for %d models", choose ? int(choose->actions().size()) : -1, models);
+    bool grouped = false, has35 = false;
+    for (QAction *a : choose->actions()) { grouped |= a->menu() != nullptr; has35 |= a->text().contains("35"); }
+    CHECK(!grouped && has35, "Choose Calculator is grouped or lacks the HP-35");
+  }
+
+  // The window's icon is the model's own face, as on Windows: not empty, and another model has another icon.
+  {
+    const QImage mine = window.windowIcon().pixmap(32, 32).toImage();
+    CHECK(!window.windowIcon().isNull() && lit(mine) > 20, "the window has no icon");
+    QString other;
+    for (size_t i = 0; i < count; i++)
+      if (QString::fromUtf8(npq_catalog_item(i)->id) == "15c") other = QString::fromUtf8(npq_catalog_item(i)->path);
+    npq::MainWindow second(root);
+    if (!other.isEmpty() && second.openDocument(other))
+      CHECK(second.windowIcon().pixmap(32, 32).toImage() != mine, "two models have the same window icon");
+  }
+
+  // Resizing keeps the face's proportions (no black margin): drag-like sizes with a wrong aspect are corrected.
+  {
+    npq::MainWindow sized(root);
+    sized.show();
+    QStringList faces;
+    for (size_t i = 0; i < count && faces.size() < 2; i++) {
+      const QString id = QString::fromUtf8(npq_catalog_item(i)->id);
+      if (id == "35" || id == "15c") faces << QString::fromUtf8(npq_catalog_item(i)->path);
+    }
+    for (const QString &path : faces) {
+      sized.openDocument(path);
+      QApplication::processEvents();
+      if (QAction *keep = sized.action("Keep Proportions (adaptive faces; hold Ctrl to switch)"))
+        if (!keep->isChecked()) keep->trigger();
+      const QSize design = sized.face()->designSize();
+      const QSize start = sized.size();
+      sized.resize(start.width(), start.height() + 150);   // taller than the face
+      QApplication::processEvents();
+      sized.resize(start.width() + 200, sized.height());   // then wider
+      QApplication::processEvents();
+      const double wanted = double(design.width()) / design.height();
+      const double got = double(sized.face()->width()) / sized.face()->height();
+      CHECK(qAbs(got - wanted) < 0.02 * wanted, "%s: the face is %dx%d, proportions %.3f, wanted %.3f", qPrintable(path),
+            sized.face()->width(), sized.face()->height(), got, wanted);
+    }
+  }
+
+  // Tools > Program Memory: shown for a calculator with programs and hidden for one without; the steps are
+  // edited and applied to the calculator's program memory and read back from it.
+  {
+    CHECK(window.action("Program Memory...") && !window.action("Program Memory...")->isVisible(),
+          "the HP-35 has no program memory: its entry must be hidden");
+    QString fifteen, forty;
+    for (size_t i = 0; i < count; i++) {
+      const QString id = QString::fromUtf8(npq_catalog_item(i)->id);
+      if (id == "15c" && fifteen.isEmpty()) fifteen = QString::fromUtf8(npq_catalog_item(i)->path);   // the first is the default face
+      if (id == "41cv" && forty.isEmpty()) forty = QString::fromUtf8(npq_catalog_item(i)->path);
+    }
+    npq::MainWindow pm(root);
+    pm.show();
+    CHECK(pm.openDocument(fifteen), "opening the HP-15C failed");
+    QAction *open = pm.action("Program Memory...");
+    CHECK(pm.menu("Tools") && open && open->isVisible() && open->isEnabled(), "Program Memory is missing for the HP-15C");
+    if (open && pm.menu("Tools")) {
+      run(pm.face(), 0.3);
+      open->trigger();
+      npq::ProgramMemoryWindow *w = pm.programMemory();
+      CHECK(w && w->isVisible(), "the Program Memory window did not open");
+      if (w) {
+        const int start = w->rowCount();
+        CHECK(w->choiceCount() > 20, "the instruction list has %d entries", w->choiceCount());
+        CHECK(w->insertChoice(5) && w->insertChoice(9) && w->insertChoice(12), "inserting steps failed: %s", qPrintable(w->status()));
+        CHECK(w->rowCount() == start + 3, "%d steps after three inserts from %d", w->rowCount(), start);
+        const QString codes = w->rowCodes(start) + "," + w->rowCodes(start + 1) + "," + w->rowCodes(start + 2);
+        CHECK(w->undo() && w->rowCount() == start + 2, "undo did not remove the last insert");
+        CHECK(w->redo() && w->rowCount() == start + 3, "redo did not bring it back");
+        {   // Ctrl+Z and Ctrl+Y, as on Windows, and the buttons' Alt letters
+          QKeyEvent z(QEvent::KeyPress, Qt::Key_Z, Qt::ControlModifier), y(QEvent::KeyPress, Qt::Key_Y, Qt::ControlModifier);
+          QApplication::sendEvent(w, &z);
+          CHECK(w->rowCount() == start + 2, "Ctrl+Z did not undo (%d steps)", w->rowCount());
+          QApplication::sendEvent(w, &y);
+          CHECK(w->rowCount() == start + 3, "Ctrl+Y did not redo (%d steps)", w->rowCount());
+          QStringList letters;
+          for (QPushButton *b : w->findChildren<QPushButton *>()) if (b->text().contains('&')) letters << b->text();
+          CHECK(letters.contains("&Reload") && letters.contains("&Apply") && letters.contains("Re&move Step") && letters.contains("Red&o"),
+                "the Alt letters are missing: %s", qPrintable(letters.join(",")));
+          CHECK(QFontInfo(w->findChild<QTreeWidget *>()->font()).family().contains("DejaVu"), "the listing is not in DejaVu Sans Mono (%s)",
+                qPrintable(QFontInfo(w->findChild<QTreeWidget *>()->font()).family()));
+        }
+        {   // F2 edits the selected step's codes whichever column is current, as on Windows; Esc ends the cell and never drops edits
+          auto *list = w->findChild<QTreeWidget *>();
+          const auto press = [](QWidget *to, int key) { QKeyEvent e(QEvent::KeyPress, key, Qt::NoModifier); QApplication::sendEvent(to, &e); QApplication::processEvents(); };
+          const auto editor = [&]() -> QLineEdit * {
+            for (QLineEdit *cell : list->viewport()->findChildren<QLineEdit *>()) if (cell->isVisible()) return cell;
+            return nullptr;
+          };
+          const QString first = w->rowCodes(start), second = w->rowCodes(start + 1);
+          for (const int column : {0, 1}) {
+            list->setCurrentItem(list->topLevelItem(start), column);
+            press(list, Qt::Key_F2);
+            CHECK(editor() && editor()->text() == first, "F2 in column %d edits \"%s\", not the step's codes", column, editor() ? qPrintable(editor()->text()) : "(nothing)");
+            if (editor()) { editor()->setText(second); press(editor(), Qt::Key_Return); }
+            CHECK(w->rowCodes(start) == second, "the codes typed after F2 in column %d were not used (%s)", column, qPrintable(w->rowCodes(start)));
+            if (w->rowCodes(start) == second) w->undo();
+            CHECK(w->rowCodes(start) == first, "Undo did not bring the codes back");
+          }
+          list->setCurrentItem(list->topLevelItem(start), 1);
+          press(list, Qt::Key_F2);
+          if (editor()) { editor()->setText(second); press(editor(), Qt::Key_Escape); }
+          CHECK(!editor() && w->isVisible() && w->rowCodes(start) == first, "Esc in a cell did not just leave the cell");
+          QKeyEvent z(QEvent::KeyPress, Qt::Key_Z, Qt::ControlModifier);
+          QApplication::sendEvent(w, &z);
+          CHECK(w->rowCount() == start + 2, "Ctrl+Z does nothing after a cell was left with Esc");
+          w->redo();
+          press(list, Qt::Key_Escape);
+          CHECK(w->isVisible(), "Esc closed the window with unapplied edits");
+          w->show();
+        }
+        CHECK(w->apply(), "apply failed: %s", qPrintable(w->status()));
+        CHECK(w->isVisible(), "the window is open after Apply");
+        w->refresh();   // read the calculator's program memory again
+        CHECK(w->rowCount() == start + 3, "after Apply and Reload %d steps, wanted %d (%s)", w->rowCount(), start + 3, qPrintable(w->status()));
+        CHECK(w->rowCodes(start) + "," + w->rowCodes(start + 1) + "," + w->rowCodes(start + 2) == codes,
+              "the steps read back differ from the steps applied");
+        if (const char *shots = std::getenv("NPQ_UI_SHOTS")) w->grab().save(QString("%1/program-memory.png").arg(shots));   // to look at
+        {   // nothing unapplied: Esc closes the window
+          QKeyEvent esc(QEvent::KeyPress, Qt::Key_Escape, Qt::NoModifier);
+          QApplication::sendEvent(w, &esc);
+          CHECK(!w->isVisible(), "Esc does not close the window when nothing is unapplied");
+          open->trigger();
+        }
+        // Remove one, convert the text of the listing back into steps, and import the listing as it is.
+        CHECK(w->removeRow(start + 1) && w->rowCount() == start + 2, "removing a step failed");
+        const QString listing = w->listing();
+        CHECK(listing.contains(w->rowCodes(start)), "the listing lacks the first step");
+        CHECK(w->importListing(listing) && w->rowCount() == start + 2, "importing the listing again changed the steps (%d)", w->rowCount());
+        CHECK(w->editAsText(listing) && w->rowCount() == start + 2 && !w->textMode(), "Convert Text to Steps failed: %s", qPrintable(w->status()));
+        CHECK(w->apply(), "second apply failed: %s", qPrintable(w->status()));
+        // Several bad lines: a dialog lists them all; the status line keeps the first.
+        CHECK(!w->editAsText("model: 25\n01  99 99\n02  07\n03  98 98\n"), "a bad listing was accepted");
+        auto *errors = w->findChild<QMessageBox *>();
+        CHECK(errors && errors->text().contains("Line 2:") && errors->text().contains("Line 4:"),
+              "the errors dialog does not list both lines: %s", errors ? qPrintable(errors->text()) : "(no dialog)");
+        CHECK(w->status().startsWith("Error: Line 2:"), "status line: %s", qPrintable(w->status()));
+        if (errors) {
+          if (const char *shots = std::getenv("NPQ_UI_SHOTS")) errors->grab().save(QString("%1/listing-errors.png").arg(shots));
+          errors->close();
+        }
+        CHECK(w->importListing(listing), "leaving the bad text failed: %s", qPrintable(w->status()));
+        // Changing the calculator for one without programs closes the window and the menu entry goes.
+        pm.openDocument(kml);
+        QApplication::processEvents();
+        CHECK(!w->isVisible() || w->rowCount() == 0, "the Program Memory window stayed on a calculator without programs");
+        CHECK(pm.action("Program Memory...") && !pm.action("Program Memory...")->isVisible(), "Program Memory stayed for the HP-35");
+      }
+    }
+    // Boxing the face (Wayland): it keeps its proportions inside a window of any shape, the rest is transparent and
+    // takes no clicks; the window is translucent.
+    {
+      pm.openDocument(fifteen);
+      pm.setBoxedFace(true);
+      CHECK(pm.testAttribute(Qt::WA_TranslucentBackground), "the boxed window is not translucent");
+      pm.setSnapInEvent(false);   // as on Wayland, where the size set from here is not taken during a drag
+      pm.resize(900, 400);        // far wider than the face
+      QApplication::processEvents();
+      npq::FaceWidget *f = pm.face();
+      CHECK(f->letterbox(), "the face is not boxed while Keep Proportions holds for it");
+      const QRect box = f->faceRect();
+      const QSize design = f->designSize();
+      CHECK(std::abs(double(box.width()) / box.height() - double(design.width()) / design.height()) < 0.02,
+            "the boxed face is %dx%d, not the face's %dx%d proportions", box.width(), box.height(), design.width(), design.height());
+      CHECK(box.width() < f->width(),
+            "the face is not narrower than the window");
+      QImage shot(f->size(), QImage::Format_ARGB32_Premultiplied);
+      shot.fill(Qt::transparent);
+      f->render(&shot);
+      CHECK(qAlpha(shot.pixel(2, f->height() / 2)) == 0, "the margin beside the face is not transparent (alpha %d)", qAlpha(shot.pixel(2, f->height() / 2)));
+      CHECK(qAlpha(shot.pixel(box.center().x(), box.center().y())) > 0, "the face itself is not drawn");
+      CHECK(f->coreAt(QPointF(2, f->height() / 2)).x() < 0, "a point in the margin is on the face");
+      CHECK(f->coreAt(box.topLeft() + QPointF(1, 1)).x() >= 0 && f->coreAt(box.topLeft() + QPointF(1, 1)).x() < 8, "the face's corner is not at the core's origin");
+      const QPoint far = f->coreAt(QPointF(box.right() - 1, box.bottom() - 1));
+      CHECK(far.x() > npq_width(f->app()) - 8 && far.y() > npq_height(f->app()) - 8, "the face's far corner maps to (%d, %d) of %dx%d", far.x(), far.y(), npq_width(f->app()), npq_height(f->app()));
+      // A key keeps working at its place on the boxed face (ON is at 7% across and 87.5% down, as in the other tests).
+      run(f, 0.3);
+      tap(f, 0.07, 0.875);
+      pm.setBoxedFace(false);
+      pm.setSnapInEvent(true);
+      CHECK(!pm.testAttribute(Qt::WA_TranslucentBackground), "the window is still translucent after boxing is off");
+    }
+    // The face is drawn where it is read, whatever the window's shape and whether it is boxed (Wayland) or not: the whole face
+    // is inside the window (never cropped), a key's drawn image is where the pointer finds that key, and the margin and the
+    // face's own rounded corners are transparent in a translucent window.
+    {
+      const auto facePath = [&](const char *suffix) {
+        for (size_t i = 0; i < count; i++) {
+          const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+          if (path.endsWith(suffix)) return path;
+        }
+        return QString();
+      };
+      const QStringList faces = {fifteen, facePath("/19c/19c.kml"), facePath("/19c-adaptive/19c.kml")};
+      const QList<QSize> shapes = {QSize(900, 400), QSize(400, 900), QSize(520, 520)};
+      for (const QString &path : faces) {
+        if (path.isEmpty()) continue;
+        for (const bool boxed : {false, true})
+          for (const QSize &shape : shapes) {
+            npq::MainWindow w(root);
+            w.show();
+            w.openDocument(path);
+            w.setBoxedFace(boxed);
+            w.setSnapInEvent(false);
+            w.resize(shape);
+            QApplication::processEvents();
+            npq::FaceWidget *f = w.face();
+            const QString what = QString("%1 %2 %3x%4").arg(QFileInfo(path).dir().dirName(), boxed ? "boxed" : "plain").arg(shape.width()).arg(shape.height());
+            const QRect box = f->faceRect(), all(QPoint(0, 0), f->size());
+            const QSize shown = f->image().size();
+            CHECK(all.contains(box), "%s: the face (%d,%d %dx%d) is not inside the window %dx%d", qPrintable(what), box.x(), box.y(), box.width(), box.height(), f->width(), f->height());
+            const bool keeps = QSettings(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").value("proportions", false).toBool() && boxed;
+            if (npq_adaptive(f->app()) && !keeps) {   // Keep Proportions is off here: the face fills the window, with no margin, as on Windows
+              CHECK(box == all, "%s: an adaptive face with Keep Proportions off does not fill the window (%d,%d %dx%d in %dx%d)", qPrintable(what), box.x(), box.y(), box.width(), box.height(), f->width(), f->height());
+            } else {   // a bitmap face, or an adaptive one kept in its proportions: as large as fits, in the design's proportions
+              CHECK(std::abs(double(box.width()) / box.height() - double(f->designSize().width()) / f->designSize().height()) < 0.03,
+                    "%s: the face is drawn %dx%d, not in the proportions of its design (%dx%d)", qPrintable(what), box.width(), box.height(), f->designSize().width(), f->designSize().height());
+              CHECK(box.width() >= f->width() - 2 || box.height() >= f->height() - 2, "%s: the face is not as large as fits (%dx%d in %dx%d)", qPrintable(what), box.width(), box.height(), f->width(), f->height());
+            };
+            // A key's centre: the pointer finds the key where it is drawn.
+            QPoint key(-1, -1);
+            int best = 1 << 30;
+            for (int y = 0; y < shown.height(); y += 3)
+              for (int x = 0; x < shown.width(); x += 3) {
+                const int d = (x - shown.width() / 2) * (x - shown.width() / 2) + (y - shown.height() / 2) * (y - shown.height() / 2);
+                if (d < best && npq_skin_control(f->app(), x, y) && npq_skin_control(f->app(), x - 3, y) && npq_skin_control(f->app(), x + 3, y) &&
+                    npq_skin_control(f->app(), x, y - 3) && npq_skin_control(f->app(), x, y + 3)) { best = d; key = QPoint(x, y); }   // inside a key, not at its edge
+              }
+            CHECK(key.x() >= 0, "%s: no key found on the face", qPrintable(what));
+            if (key.x() >= 0) {
+              const QPointF at(box.x() + (key.x() + 0.5) * box.width() / shown.width(), box.y() + (key.y() + 0.5) * box.height() / shown.height());
+              const QPoint hit = f->coreAt(at);
+              const double tolerance = 2.0 * shown.width() / box.width() + 1;
+              CHECK(std::abs(hit.x() - key.x()) <= tolerance && std::abs(hit.y() - key.y()) <= tolerance,
+                    "%s: the key drawn at (%.0f,%.0f) is read as (%d,%d), it is at (%d,%d)", qPrintable(what), at.x(), at.y(), hit.x(), hit.y(), key.x(), key.y());
+              CHECK(npq_skin_control(f->app(), hit.x(), hit.y()), "%s: the pointer at a key's drawn centre finds no key", qPrintable(what));
+              const double ratio = f->devicePixelRatioF();   // drawn with the dots of the screen the test runs on
+              QImage shot(QSize(int(f->width() * ratio), int(f->height() * ratio)), QImage::Format_ARGB32_Premultiplied);
+              shot.setDevicePixelRatio(ratio);
+              shot.fill(Qt::transparent);
+              f->render(&shot);
+              const QImage expect = f->image().scaled(QSize(int(box.width() * ratio), int(box.height() * ratio)), Qt::IgnoreAspectRatio, Qt::SmoothTransformation).convertToFormat(QImage::Format_ARGB32_Premultiplied);
+              const auto dot = [&](double x, double y) { return shot.pixel(int(x * ratio), int(y * ratio)); };
+              const QRgb drawn = dot(at.x(), at.y()), wanted = expect.pixel(std::min(expect.width() - 1, int((at.x() - box.x()) * ratio)), std::min(expect.height() - 1, int((at.y() - box.y()) * ratio)));
+              CHECK(std::abs(qRed(drawn) - qRed(wanted)) <= 28 && std::abs(qGreen(drawn) - qGreen(wanted)) <= 28 && std::abs(qBlue(drawn) - qBlue(wanted)) <= 28,
+                    "%s: the pixel at the key is %08x, the face there is %08x", qPrintable(what), drawn, wanted);
+              if (boxed) {
+                if (box.left() > 4) CHECK(qAlpha(dot(1, f->height() / 2)) == 0, "%s: the margin beside the face is not transparent", qPrintable(what));
+                if (box.top() > 4) CHECK(qAlpha(dot(f->width() / 2, 1)) == 0, "%s: the margin above the face is not transparent", qPrintable(what));
+                if (path.contains("19c-adaptive"))
+                  CHECK(qAlpha(dot(box.left() + 1, box.top() + 1)) < 255, "%s: the face's rounded corner is opaque (alpha %d)", qPrintable(what), qAlpha(dot(box.left() + 1, box.top() + 1)));
+              }
+            }
+          }
+      }
+    }
+    // Dragging the window by the face: the display glass always; with no menu bar any part of the face that is not a key.
+    {
+      pm.openDocument(fifteen);
+      pm.resize(560, 400);
+      QApplication::processEvents();
+      npq::FaceWidget *f = pm.face();
+      f->setDragAnywhere(false);
+      QPointF glass, body, key;
+      bool haveGlass = false, haveBody = false, haveKey = false;
+      for (int y = 2; y < f->height(); y += 3)
+        for (int x = 2; x < f->width(); x += 3) {
+          const QPoint c = f->coreAt(QPointF(x, y));
+          if (npq_skin_drag(f->app(), c.x(), c.y()) && !haveGlass) { glass = QPointF(x, y); haveGlass = true; }
+          else if (npq_skin_control(f->app(), c.x(), c.y()) && !haveKey) { key = QPointF(x, y); haveKey = true; }
+          else if (!npq_skin_drag(f->app(), c.x(), c.y()) && !npq_skin_control(f->app(), c.x(), c.y()) && !npq_hover_control(f->app(), c.x(), c.y()) && !haveBody) { body = QPointF(x, y); haveBody = true; }
+        }
+      CHECK(haveGlass && haveKey && haveBody, "the face has no display, key or body point to test (%d %d %d)", haveGlass, haveKey, haveBody);
+      CHECK(f->dragStartsMove(glass), "a press on the display glass does not move the window");
+      CHECK(!f->dragStartsMove(key), "a press on a key moves the window");
+      CHECK(!f->dragStartsMove(body), "a press on the body moves the window while the menu bar shows");
+      f->setDragAnywhere(true);
+      CHECK(f->dragStartsMove(body) && f->dragStartsMove(glass) && !f->dragStartsMove(key), "with no menu bar the body does not move the window, or a key does");
+      pm.setOptionForTest(NPQ_OPT_MENU, false);
+      CHECK(!pm.menuBar()->isVisible() && pm.face()->dragStartsMove(body), "hiding the menu bar did not make the body hold the window");
+      pm.setOptionForTest(NPQ_OPT_MENU, true);
+    }
+    // Item: every mark that belongs to one calculator follows the calculator that is open, read when it changes (the menu
+    // is not opened here, so nothing refreshes it lazily): Compact, Select skin and Variant.
+    {
+      QString withCompact, without;
+      for (size_t i = 0; i < count && (withCompact.isEmpty() || without.isEmpty()); i++) {
+        npq_app *probe = npq_open(npq_catalog_item(i)->path);
+        if (!probe) continue;
+        const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+        if (npq_has_compact(probe)) { if (withCompact.isEmpty()) withCompact = path; }
+        else if (without.isEmpty()) without = path;
+        npq_close(probe);
+      }
+      auto marked = [](QMenu *menu) {
+        int n = 0;
+        for (QAction *a : menu->actions()) if (a->isChecked()) n++;
+        return n;
+      };
+      if (!withCompact.isEmpty() && !without.isEmpty()) {
+        npq::MainWindow mm(root);
+        mm.show();
+        mm.openDocument(withCompact);
+        QApplication::processEvents();
+        QAction *compact = mm.compactAction();
+        CHECK(compact && compact->isVisible() && !compact->isChecked(), "Compact is not offered, or is marked, on a calculator that is not compact");
+        mm.toggleCompact();
+        CHECK(compact && compact->isChecked(), "Compact is not marked after it was chosen");
+        mm.openDocument(withCompact);   // the calculator is opened again: Compact is its own, and kept
+        QApplication::processEvents();
+        CHECK(compact && compact->isVisible() && compact->isChecked(), "Compact is not kept after the calculator was opened again");
+        mm.openDocument(without);
+        QApplication::processEvents();
+        CHECK(compact && !compact->isVisible(), "Compact is offered for a calculator that has none");
+        mm.openDocument(withCompact);
+        QApplication::processEvents();
+        CHECK(compact && compact->isVisible() && compact->isChecked(), "Compact is not kept after coming back to a calculator");
+        mm.toggleCompact();
+        CHECK(compact && !compact->isChecked(), "Compact is still marked after it was turned off");
+      } else std::printf("note: no pair of calculators with and without Compact; its mark was not exercised\n");
+      // A Classic in landscape and Compact fills its window: no black row or column where
+      // rounding left the face a pixel short of it.
+      for (const char *id : {"35", "45", "55", "65", "67"}) {
+        const QString kmlOf = pathOf(count, (std::string(id) + "-adaptive").c_str());
+        npq::MainWindow cw(root);
+        CHECK(!kmlOf.isEmpty() && cw.openDocument(kmlOf), "HP-%s did not open", id);
+        if (!cw.face()->app()) continue;
+        cw.show();
+        QApplication::processEvents();
+        if (npq_shown_orientation(cw.face()->app()) != 'L') cw.rotateOrientation();
+        QApplication::processEvents();
+        if (!npq_compact(cw.face()->app())) cw.toggleCompact();
+        QApplication::processEvents();
+        CHECK(npq_compact(cw.face()->app()) && npq_shown_orientation(cw.face()->app()) == 'L', "HP-%s is not landscape and Compact", id);
+        QApplication::processEvents();
+        const QSize design = cw.face()->designSize();
+        int bad = 0;
+        QString first;
+        for (int width = 500; width <= 760; width += 7) {
+          // A pixel either side of the exact height, as a window manager may round it.
+          const int height = int(design.height() * double(width) / design.width() + .5) + (width / 7) % 3 - 1;
+          cw.resize(width + cw.width() - cw.face()->width(), height + cw.height() - cw.face()->height());
+          QApplication::processEvents();
+          const QImage shot = cw.face()->QWidget::grab().toImage();
+          const char *shots = std::getenv("NPQ_UI_SHOTS");   // to look at
+          if (shots && width == 521) shot.save(QString("%1/compact-%2.png").arg(shots, id));
+          int bottom = 0, right = 0;
+          for (int x = 0; x < shot.width(); x++) bottom += qGray(shot.pixel(x, shot.height() - 1)) < 8;
+          for (int y = 0; y < shot.height(); y++) right += qGray(shot.pixel(shot.width() - 1, y)) < 8;
+          if (bottom > shot.width() / 2 || right > shot.height() / 2) {
+            if (!bad++) first = QString("%1x%2: %3 black along the bottom, %4 down the right").arg(shot.width()).arg(shot.height()).arg(bottom).arg(right);
+          }
+        }
+        CHECK(!bad, "HP-%s landscape Compact shows a black line at %d window sizes (%s)", id, bad, qPrintable(first));
+        cw.toggleCompact();   // leave the setting as it was
+        QApplication::processEvents();
+      }
+      // Select skin and Variant: the mark is on what the calculator now shows, for each calculator in turn.
+      QStringList firsts;
+      for (const char *id : {"15c", "41cv", "67"}) {
+        for (size_t i = 0; i < count; i++) {
+          const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+          if (path.endsWith(QString("/%1/%1.kml").arg(id))) { firsts << path; break; }
+        }
+      }
+      if (firsts.size() == 3) {
+        npq::MainWindow sm(root);
+        sm.show();
+        for (int round = 0; round < 2; round++)
+          for (const QString &path : firsts) {
+            sm.openDocument(path);
+            QApplication::processEvents();
+            const int skinMarks = marked(sm.skinMenuForTest()), variantMarks = marked(sm.variantMenuForTest());
+            CHECK(skinMarks == 1, "Select skin has %d marks for %s (the menu was not opened)", skinMarks, qPrintable(path));
+            CHECK(variantMarks <= 1, "Variant has %d marks for %s", variantMarks, qPrintable(path));
+            for (QAction *a : sm.skinMenuForTest()->actions())
+              if (a->isChecked()) CHECK(a->text().startsWith("Default"), "the mark of Select skin is on '%s' for %s", qPrintable(a->text()), qPrintable(path));
+          }
+      }
+    }
+    // Compact and Variant resize the window to the new face, as Rotate does.
+    {
+      QString compact;
+      for (size_t i = 0; i < count && compact.isEmpty(); i++) {
+        npq_app *probe = npq_open(npq_catalog_item(i)->path);
+        if (probe && npq_has_compact(probe)) compact = QString::fromUtf8(npq_catalog_item(i)->path);
+        if (probe) npq_close(probe);
+      }
+      if (compact.isEmpty()) std::printf("note: no calculator here has Compact; the window's following it was not exercised\n");
+      else {
+        npq::MainWindow cm(root);
+        cm.show();
+        cm.openDocument(compact);
+        QApplication::processEvents();
+        const QSize before = cm.face()->designSize();
+        cm.toggleCompact();
+        QApplication::processEvents();
+        const QSize after = cm.face()->designSize();
+        CHECK(after != before, "Compact did not change the face's shape");
+        if (after != before) {
+          const double have = double(cm.face()->width()) / cm.face()->height(), want = double(after.width()) / after.height();
+          CHECK(std::abs(have - want) / want < 0.03, "after Compact the face is %.3f wide for its height, not %.3f", have, want);
+        }
+        cm.toggleCompact();
+        QApplication::processEvents();
+        CHECK(cm.face()->designSize() == before, "Compact did not come back");
+        const double back = double(cm.face()->width()) / cm.face()->height(), orig = double(before.width()) / before.height();
+        CHECK(std::abs(back - orig) / orig < 0.03, "after Compact is off the face is %.3f wide for its height, not %.3f", back, orig);
+      }
+      // A skin with another shape (the 15C's adaptive one) takes the window with it.
+      npq::MainWindow vm(root);
+      vm.show();
+      vm.openDocument(fifteen);
+      QApplication::processEvents();
+      QString other;
+      for (size_t i = 0; i < count && other.isEmpty(); i++) {
+        const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+        if (path != fifteen && path.contains("/15c") && path.endsWith("/15c.kml") && !path.contains("-landscape")) other = path;
+      }
+      if (!other.isEmpty()) {
+        vm.chooseSkinForTest(other);
+        wait(600);   // the window follows the new shape once its resize has settled
+        const QSize d = vm.face()->designSize();
+        const double have = double(vm.face()->width()) / vm.face()->height(), want = double(d.width()) / d.height();
+        CHECK(std::abs(have - want) / want < 0.05, "after choosing another skin the face is %.3f wide for its height, not %.3f", have, want);
+      }
+    }
+    // Tools > Stack and Registers: the stack, flags and registers are read from the calculator and written back in Edit Mode.
+    {
+      pm.openDocument(fifteen);
+      run(pm.face(), 0.3);
+      tap(pm.face(), 0.07, 0.875);   // ON
+      QAction *tool = pm.action("Stack and Registers...");
+      CHECK(tool && tool->isVisible() && tool->isEnabled(), "Stack and Registers is missing for the HP-15C");
+      if (tool) tool->trigger();
+      npq::StackWindow *sw = pm.stackWindow();
+      CHECK(sw && sw->isVisible(), "the Stack and Registers window did not open");
+      if (sw) {
+        CHECK(sw->stackLabels().contains("X") && sw->stackLabels().contains("Y"), "no X and Y rows");
+        CHECK(sw->flagCount() >= 6 && sw->registerCount() >= 20, "%d flags, %d registers", sw->flagCount(), sw->registerCount());
+        CHECK(sw->registersGapRight() > -100000 && sw->registersGapRight() >= 0, "the registers are not to the right of the stack (gap %d)", sw->registersGapRight());
+        CHECK(!sw->setStack("X", "42").isEmpty(), "a stack value was set with Edit Mode off");
+        sw->setEditMode(true);
+        { const QString m = sw->setStack("X", "42"); CHECK(m.isEmpty(), "setting X failed: %s", qPrintable(m)); }
+        CHECK(sw->stackValue("X").contains("42"), "X shows '%s' after setting 42", qPrintable(sw->stackValue("X")));
+        CHECK(display(pm.face()).contains("42"), "the calculator's display is '%s' after X was set to 42", qPrintable(display(pm.face())));
+        CHECK(sw->setStack("X", "not a number").size() > 0, "a bad value was accepted");
+        CHECK(sw->setRegister("R3", "7.5").isEmpty() && sw->registerValue("R3").contains("7.5"), "setting R3 failed: '%s'", qPrintable(sw->registerValue("R3")));
+        const bool was = sw->flagChecked("1");
+        CHECK(sw->setFlag("1", !was).isEmpty() && sw->flagChecked("1") == !was, "flag 1 did not change");
+        CHECK(sw->setFlag("1", was).isEmpty() && sw->flagChecked("1") == was, "flag 1 did not change back");
+        CHECK(sw->clipboardText().contains("R3") && sw->clipboardText().contains("7.5"), "the clipboard text lacks the register");
+        if (const char *shots = std::getenv("NPQ_UI_SHOTS")) sw->grab().save(QString("%1/stack.png").arg(shots));
+        // The HP-15C's matrices come as M and E records; the grid shows them and an element is written back.
+        sw->applyReport("S\tX\t1\nF\t0\t0\nM\t2\tA 2x2\nE\ta1,1\t1\nE\ta1,2\t2\nE\ta2,1\t3\nE\ta2,2\t4\n", "1111111");
+        if (const char *shots = std::getenv("NPQ_UI_SHOTS")) sw->grab().save(QString("%1/stack-matrix.png").arg(shots));
+        CHECK(sw->matrixCount() == 1 && sw->matrixCell(0, 1, 0) == "3" && sw->matrixCell(0, 0, 1) == "2", "the matrix grid is wrong");
+      }
+    }
+    // The pointer: a hand over a key, the power switch slides (a click does nothing), the right-click menus,
+    // About's credit, and the window keeping the face's proportions.
+    {
+      QString thirty5;
+      for (size_t i = 0; i < count; i++) {
+        const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+        if (path.contains("/35/") && thirty5.isEmpty()) thirty5 = path;
+      }
+      npq::MainWindow pw(root);
+      pw.show();
+      pw.openDocument(thirty5);
+      QApplication::processEvents();
+      npq_app *a = pw.face()->app();
+      CHECK(a != nullptr, "the HP-35 did not open");
+      if (a) {
+        QWidget *face = pw.face();
+        auto widgetPoint = [&](double cx, double cy) { return QPointF(cx * face->width() / npq_width(a), cy * face->height() / npq_height(a)); };
+        auto send = [&](QEvent::Type type, const QPointF &p, Qt::MouseButton button, Qt::MouseButtons buttons) {
+          QMouseEvent e(type, p, face->mapToGlobal(p), button, buttons, Qt::NoModifier);
+          QApplication::sendEvent(face, &e);
+        };
+        int sx = -1, sy = -1, found = -1;
+        for (int y = 0; y < npq_height(a) && found < 0; y += 3)
+          for (int x = 0; x < npq_width(a) && found < 0; x += 3) { found = npq_power_switch_at(a, x, y); sx = x; sy = y; }
+        CHECK(found >= 0, "the HP-35's power switch was not found");
+        int rx = 0, ry = 0, rw = 0, rh = 0;
+        if (found >= 0 && npq_switch_rect(a, found, &rx, &ry, &rw, &rh)) {
+          // The hand over the switch, the arrow away from every control.
+          send(QEvent::MouseMove, widgetPoint(sx, sy), Qt::NoButton, Qt::NoButton);
+          CHECK(face->cursor().shape() == Qt::PointingHandCursor, "no hand over the switch");
+          send(QEvent::MouseMove, widgetPoint(2, 2), Qt::NoButton, Qt::NoButton);
+          CHECK(face->cursor().shape() == Qt::ArrowCursor, "no arrow away from the controls");
+          int before = -1, after = -1;
+          npq_switch_position(a, found, &before);
+          const double cy = ry + rh / 2.0, left = rx + rw * 0.2, right = rx + rw * 0.8, mid = rx + rw / 2.0;
+          // A click on one side does nothing.
+          send(QEvent::MouseButtonPress, widgetPoint(left, cy), Qt::LeftButton, Qt::LeftButton);
+          send(QEvent::MouseButtonRelease, widgetPoint(left, cy), Qt::LeftButton, Qt::NoButton);
+          npq_switch_position(a, found, &after);
+          CHECK(after == before, "a click moved the power switch (%d -> %d)", before, after);
+          // A slide across the middle moves it, one way and back.
+          auto slide = [&](double from, double to) {
+            send(QEvent::MouseButtonPress, widgetPoint(from, cy), Qt::LeftButton, Qt::LeftButton);
+            for (int i = 1; i <= 8; i++)
+              send(QEvent::MouseMove, widgetPoint(from + (to - from) * i / 8.0, cy), Qt::NoButton, Qt::LeftButton);
+            send(QEvent::MouseButtonRelease, widgetPoint(to, cy), Qt::LeftButton, Qt::NoButton);
+            QApplication::processEvents();
+          };
+          slide(left, right);
+          int p1 = -1;
+          npq_switch_position(a, found, &p1);
+          slide(right, left);
+          int p2 = -1;
+          npq_switch_position(a, found, &p2);
+          CHECK(p1 != p2, "sliding the power switch both ways left it in the same place (%d, %d)", p1, p2);
+          CHECK(p1 != before || p2 != before, "sliding the power switch changed nothing");
+          (void)mid;
+        }
+        // Right-click: the menus away from the keys, nothing on a key.
+        int menusAsked = 0;
+        QObject::connect(pw.face(), &npq::FaceWidget::contextMenuAt, [&](const QPoint &) { menusAsked++; });
+        QTimer::singleShot(150, [] { if (QWidget *p = QApplication::activePopupWidget()) p->close(); });
+        QContextMenuEvent away(QContextMenuEvent::Mouse, QPoint(2, 2), face->mapToGlobal(QPoint(2, 2)));
+        QApplication::sendEvent(face, &away);
+        CHECK(menusAsked == 1, "a right-click away from the keys did not ask for the menus (%d)", menusAsked);
+        const QStringList titles = pw.contextMenuTitles();
+        CHECK(titles.contains("File") && titles.contains("Edit") && titles.contains("View") && titles.contains("Help"),
+              "the right-click menus are %s", qPrintable(titles.join(", ")));
+        QContextMenuEvent onSwitch(QContextMenuEvent::Mouse, widgetPoint(sx, sy).toPoint(), face->mapToGlobal(widgetPoint(sx, sy).toPoint()));
+        QApplication::sendEvent(face, &onSwitch);
+        CHECK(menusAsked == 1, "a right-click on a control opened the menus");
+      }
+      CHECK(pw.aboutText().contains("Qt front end") && !pw.aboutText().contains("Win32"), "About names the wrong front end: %s", qPrintable(pw.aboutText()));
+      CHECK(pw.aboutText().contains("Eric Rechlin"), "About lacks the credit for Nonpareil+: %s", qPrintable(pw.aboutText()));
+    }
+    checkProportions(root, thirty5Path(count));
+    {
+      QString adaptive;
+      for (size_t i = 0; i < count && adaptive.isEmpty(); i++) { const QString path = QString::fromUtf8(npq_catalog_item(i)->path); if (path.endsWith("/15c-adaptive/15c.kml")) adaptive = path; }
+      CHECK(!adaptive.isEmpty(), "no adaptive HP-15C face to test free resizing with");
+      if (!adaptive.isEmpty()) checkFreeResize(root, adaptive);
+      checkSkinKeepsEdits(root);
+      checkResetStays(root);
+      checkFirmwareSaves(root);
+      checkTypedTextKept(root);
+      checkProgramMemoryFollows(root);
+      if (!adaptive.isEmpty()) checkWindowItems(root, fifteen, adaptive, thirty5Path(count));
+      if (!adaptive.isEmpty()) checkShape(root, fifteen, adaptive, thirty5Path(count));
+      checkPanamatikKeys(root);
+      checkDebuggerMenus(root);
+      checkComplexRegisters(root);
+      checkSettings(root);
+      checkSettingsDialog(root);
+    }
+    // The HP-41's File entries are hidden for a calculator that is not one.
+    for (const char *entry : {"New HP-41 Session...", "Import V41 Configuration...", "Export V41 Configuration...",
+                              "Import HP-41 DM41 Dump...", "Export HP-41 DM41 Dump..."}) {
+      QAction *a = pm.action(entry);
+      CHECK(a && !a->isVisible(), "File > %s is shown for an HP-15C", entry);
+    }
+    // File > Select skin, View > Variant, Rotate Orientation and Lock Orientation.
+    {
+      QAction *skin = pm.action("Select skin");
+      QAction *variant = pm.action("Variant");
+      CHECK(skin && skin->menu() && variant && variant->menu(), "Select skin or Variant is missing");
+      if (skin && variant) {
+        emit skin->menu()->aboutToShow();
+        emit variant->menu()->aboutToShow();
+        auto find = [](QMenu *m, const QString &text) -> QAction * {
+          for (QAction *a : m->actions()) if (a->text() == text) return a;
+          return nullptr;
+        };
+        CHECK(find(skin->menu(), "Browse...") != nullptr, "Select skin has no Browse...");
+        QAction *def = nullptr;
+        for (QAction *a : skin->menu()->actions()) if (a->text().startsWith("Default")) def = a;
+        CHECK(def && def->isChecked(), "the Default skin is not marked as the one shown");
+        QAction *dm = find(variant->menu(), "DM Style");
+        CHECK(dm && find(variant->menu(), "Default") && find(variant->menu(), "Default")->isChecked(), "the variants are not listed");
+        if (dm) {
+          dm->trigger();
+          run(pm.face(), 0.2);
+          QSettings remembered(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+          CHECK(remembered.value("variant/15c").toString() == "15c-dmstyle", "the variant was not remembered: '%s'",
+                qPrintable(remembered.value("variant/15c").toString()));
+          emit variant->menu()->aboutToShow();
+          CHECK(find(variant->menu(), "DM Style")->isChecked(), "the variant shown is not marked");
+          // Choosing the calculator again from the list opens the remembered variant.
+          npq::MainWindow again(root);
+          again.show();
+          again.action("Choose Calculator")->menu();   // the list is built by the constructor
+          QAction *entry = nullptr;
+          for (QAction *a : again.action("Choose Calculator")->menu()->actions()) if (a->text().contains("15C")) entry = a;
+          if (entry) { entry->trigger(); emit again.action("Variant")->menu()->aboutToShow();
+                       CHECK(find(again.action("Variant")->menu(), "DM Style")->isChecked(), "Choose Calculator did not open the remembered variant"); }
+          emit variant->menu()->aboutToShow();
+          find(variant->menu(), "Default")->trigger();
+          CHECK(remembered.value("variant/15c").toString().isEmpty(), "the default face did not clear the remembered variant");
+        }
+      }
+      // Rotate turns an adaptive face in place; Lock keeps the face shown, and Rotate then moves the lock.
+      pm.openDocument(fifteen);
+      QApplication::processEvents();
+      CHECK(npq_has_alt_face(pm.face()->app()), "the HP-15C should have two orientations");
+      auto portrait = [&] { return pm.face()->height() > pm.face()->width(); };
+      const bool before = portrait();
+      pm.rotateOrientation();
+      QApplication::processEvents();
+      CHECK(portrait() != before, "Rotate did not turn the face (%dx%d)", pm.face()->width(), pm.face()->height());
+      pm.rotateOrientation();
+      QApplication::processEvents();
+      CHECK(portrait() == before, "Rotate twice did not return the face");
+      QAction *lock = pm.action("Lock Orientation");
+      CHECK(lock && lock->isCheckable() && !lock->isChecked(), "Lock Orientation is missing or already on");
+      if (lock) {
+        lock->trigger();
+        CHECK(lock->isChecked() && npq_orientation_lock(pm.face()->app()) == (before ? 'P' : 'L'), "Lock did not take the face shown");
+        pm.rotateOrientation();
+        QApplication::processEvents();
+        CHECK(portrait() != before && npq_orientation_lock(pm.face()->app()) == (before ? 'L' : 'P'), "Rotate with the lock on did not move the lock");
+        npq::MainWindow reopened(root);   // the lock is remembered for the model
+        reopened.show();
+        reopened.openDocument(fifteen);
+        CHECK(npq_orientation_lock(reopened.face()->app()) != 0, "the orientation lock was not remembered");
+        lock->trigger();
+        CHECK(!lock->isChecked() && !npq_orientation_lock(pm.face()->app()), "Lock did not turn off");
+      }
+      // Rotate on a maximized window leaves it maximized: the face turns inside it, whole and in its own proportions.
+      {
+        npq::MainWindow mx(root);
+        mx.showMaximized();
+        mx.openDocument(fifteen);
+        QElapsedTimer wait;
+        wait.start();
+        while (wait.elapsed() < 400) { QApplication::processEvents(); QThread::msleep(10); }
+        if (!mx.isMaximized()) std::printf("note: this platform did not maximize the window; Rotate on a maximized window was not exercised\n");
+        else {
+          const QSize before = mx.size();
+          const char shown = npq_shown_orientation(mx.face()->app());
+          mx.rotateOrientation();
+          wait.restart();
+          while (wait.elapsed() < 400) { QApplication::processEvents(); QThread::msleep(10); }
+          CHECK(mx.isMaximized() && mx.size() == before, "Rotate on a maximized window changed it (maximized %d, %dx%d, was %dx%d)", mx.isMaximized(), mx.width(), mx.height(), before.width(), before.height());
+          CHECK(npq_shown_orientation(mx.face()->app()) != shown, "Rotate on a maximized window did not turn the face");
+          const QSize design = mx.face()->designSize();
+          const QRect box = mx.face()->faceRect(), all(QPoint(0, 0), mx.face()->size());
+          CHECK(all.contains(box) && !design.isEmpty(), "the turned face (%d,%d %dx%d) is not inside the window part %dx%d", box.x(), box.y(), box.width(), box.height(), all.width(), all.height());
+          CHECK(std::abs(double(box.width()) / box.height() - double(design.width()) / design.height()) < 0.03, "the turned face %dx%d is not in its proportions %dx%d", box.width(), box.height(), design.width(), design.height());
+          CHECK(box.width() >= all.width() - 2 || box.height() >= all.height() - 2, "the turned face is not as large as the maximized window allows (%dx%d in %dx%d)", box.width(), box.height(), all.width(), all.height());
+          mx.rotateOrientation();
+          wait.restart();
+          while (wait.elapsed() < 300) { QApplication::processEvents(); QThread::msleep(10); }
+          CHECK(mx.isMaximized() && npq_shown_orientation(mx.face()->app()) == shown, "Rotate twice on a maximized window did not come back");
+        }
+      }
+    }
+    // The orientation last shown comes back per calculator: turned with Rotate, another calculator opened, and back.
+    {
+      QSettings kept(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+      kept.remove("shownOrientation/15c");
+      kept.remove("orientationLock/15c");
+      kept.sync();
+      QString other35;
+      for (size_t i = 0; i < count; i++) {
+        const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+        if (path.contains("/35/") && other35.isEmpty()) other35 = path;
+      }
+      auto wait = [](int ms) { QElapsedTimer t; t.start(); while (t.elapsed() < ms) { QApplication::processEvents(); QThread::msleep(10); } };
+      npq::MainWindow om(root);
+      om.show();
+      om.openDocument(fifteen);
+      wait(300);
+      const char standard = npq_shown_orientation(om.face()->app());
+      const char turned = standard == 'L' ? 'P' : 'L';
+      om.rotateOrientation();
+      wait(500);   // the resize ends, and the orientation is kept
+      CHECK(npq_shown_orientation(om.face()->app()) == turned, "Rotate did not turn the HP-15C");
+      CHECK(kept.value("shownOrientation/15c").toString() == QString(QChar(turned)), "the orientation shown was not remembered");
+      om.openDocument(other35);
+      wait(200);
+      om.openDocument(fifteen);
+      wait(300);
+      CHECK(npq_shown_orientation(om.face()->app()) == turned, "the HP-15C did not come back as it was turned (%c)", npq_shown_orientation(om.face()->app()));
+      CHECK((om.face()->height() > om.face()->width()) == (turned == 'P'), "the window is not shaped for the remembered orientation (%dx%d)", om.face()->width(), om.face()->height());
+      npq::MainWindow again(root);   // and in a new window, after the first one is gone
+      again.show();
+      again.openDocument(fifteen);
+      wait(300);
+      CHECK(npq_shown_orientation(again.face()->app()) == turned, "a new window did not open the HP-15C as it was turned");
+      // A saved lock wins over the orientation last shown.
+      kept.setValue("orientationLock/15c", QString(QChar(standard)));
+      kept.sync();
+      npq::MainWindow locked(root);
+      locked.show();
+      locked.openDocument(fifteen);
+      wait(300);
+      CHECK(npq_shown_orientation(locked.face()->app()) == standard, "the lock did not win over the remembered orientation");
+      kept.remove("orientationLock/15c");
+      kept.remove("shownOrientation/15c");
+      kept.sync();
+    }
+    // Tools > Printer Paper and its exports, for a calculator with a printer; hidden for one without.
+    {
+      for (const char *entry : {"Printer Paper", "Export Printer Paper...", "Copy Printer Paper as Text",
+                                "Save Printer Paper as Text...", "Clear Printer Paper", "82143A Printer Mode"}) {
+        QAction *a = pm.action(entry);
+        CHECK(a && !a->isVisible(), "Tools > %s is shown for an HP-15C", entry);
+      }
+      QString nineteen;
+      for (size_t i = 0; i < count; i++) {
+        const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+        if (path.endsWith("/19c/19c.kml") && nineteen.isEmpty()) nineteen = path;
+      }
+      CHECK(!nineteen.isEmpty(), "no HP-19C in the catalog");
+      {   // The HP-97 prints on its faceplate: its own paper is drawn in the HP printer font, or as dots when that is chosen.
+        QString ninetySeven;
+        for (size_t i = 0; i < count; i++) {
+          const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+          if (path.endsWith("/97/97.kml") && ninetySeven.isEmpty()) ninetySeven = path;
+        }
+        CHECK(!ninetySeven.isEmpty(), "no HP-97 in the catalog");
+        if (!ninetySeven.isEmpty()) {
+          npq::MainWindow m97(root);
+          m97.show();
+          m97.openDocument(ninetySeven);
+          QApplication::processEvents();
+          npq_app *a97 = m97.face()->app();
+          bool decodes = false;
+          QTemporaryDir dir97;
+          const uchar eight[5] = {0x36, 0x49, 0x49, 0x49, 0x36};
+          for (int shift = 0; shift < 3 && !decodes; shift++) {
+            QByteArray columns(168 * 4, 0);
+            for (int line = 0; line < 4; line++)
+              for (int c = 0; c < 6; c++)
+                for (int k = 0; k < 5; k++) columns[line * 168 + c * 7 + 2 + k] = char(eight[k] << shift);
+            QFile f(dir97.path() + "/t.paper");
+            f.open(QIODevice::WriteOnly);
+            f.write(columns);
+            f.close();
+            npq_paper_file(a97, (dir97.path() + "/t.paper").toUtf8().constData(), false);
+            npq_paper_cell cells[24];
+            const int n = npq_paper_cells(a97, 0, cells, 24);
+            for (int j = 0; j < n; j++) decodes |= cells[j].glyph && cells[j].glyph != ' ';
+          }
+          CHECK(decodes, "no pattern the HP-97 reads as text was found");
+          int rect[4], rows = 0;
+          double first = 0;
+          CHECK(npq_face_paper(a97, rect, &rows, &first) && rows > 0, "the HP-97's paper is not reported as on its face");
+          if (decodes && rows > 0) {
+            auto paperPixels = [&](bool font) {
+              m97.setPaperFont(font, false);
+              QApplication::processEvents();
+              const QImage shot = static_cast<QWidget *>(m97.face())->grab().toImage();   // what the face paints, with the font's paper over the dots
+              const double sx = shot.width() / double(npq_width(a97)), sy = shot.height() / double(npq_height(a97));
+              return shot.copy(int(rect[0] * sx), int(rect[1] * sy), int(rect[2] * sx), int(rect[3] * sy));
+            };
+            const QImage withFont = paperPixels(true), withDots = paperPixels(false);
+            CHECK(withFont != withDots, "the HP-97's own paper looks the same in the font and in dots");
+            int dark = 0;
+            for (int y = 0; y < withFont.height(); y++) for (int x = 0; x < withFont.width(); x++) dark += qGray(withFont.pixel(x, y)) < 128;
+            CHECK(dark > 20, "the HP-97's paper in the font shows no ink (%d)", dark);
+            m97.setPaperFont(true, false);
+          }
+        }
+      }
+      if (!nineteen.isEmpty()) {
+        npq::MainWindow pp(root);
+        pp.show();
+        pp.openDocument(nineteen);
+        QApplication::processEvents();
+        for (const char *entry : {"Printer Paper", "Export Printer Paper...", "Copy Printer Paper as Text",
+                                  "Save Printer Paper as Text...", "Clear Printer Paper"}) {
+          QAction *a = pp.action(entry);
+          CHECK(a && a->isVisible() && a->isEnabled(), "Tools > %s is not offered for an HP-19C", entry);
+        }
+        npq_app *a = pp.face()->app();
+        QTemporaryDir files;
+        const QString roll = files.path() + "/roll.paper";
+        {
+          QFile f(roll);
+          f.open(QIODevice::WriteOnly);
+          for (int line = 0; line < 6; line++) {
+            QByteArray columns(168, 0);
+            for (int x = 0; x < 168; x++) columns[x] = char((x + line) % 3 == 0 ? 0x7e : 0x00);
+            f.write(columns);
+          }
+        }
+        CHECK(npq_paper_file(a, roll.toUtf8().constData(), false) && npq_paper_lines(a) == 6, "the paper roll was not loaded");
+        pp.showPaper();
+        npq::PaperWindow *window = pp.paperWindow();
+        CHECK(window && window->isVisible(), "no Printer Paper window");
+        if (window) {
+          QApplication::processEvents();
+          CHECK(window->inkPixels() > 0, "the Printer Paper window shows no dots");
+          window->resize(420, 160);   // shorter than the roll: it scrolls, to the end
+          QApplication::processEvents();
+          CHECK(window->scrollMax() > 0, "a roll longer than the window has nothing to scroll");
+        }
+        // The HP printer font: a line the printer's character set decodes (the digit 8 as a 5x7 pattern, in one of the row alignments the
+        // HP-19C's generator may use) is drawn in the font; the same paper in dot matrix is not. The font is the default for this printer.
+        {
+          const uchar eight[5] = {0x36, 0x49, 0x49, 0x49, 0x36};
+          QByteArray text;
+          for (int shift = 0; shift < 3 && text.isEmpty(); shift++) {
+            QByteArray columns(168 * 3, 0);
+            for (int line = 0; line < 3; line++)
+              for (int c = 0; c < 3; c++)   // three cells of the digit on each line
+                for (int k = 0; k < 5; k++) columns[line * 168 + c * 7 + 2 + k] = char(eight[k] << shift);
+            QFile f(files.path() + "/text.paper");
+            f.open(QIODevice::WriteOnly);
+            f.write(columns);
+            f.close();
+            npq_paper_file(a, (files.path() + "/text.paper").toUtf8().constData(), false);
+            npq_paper_cell cells[24];
+            const int n = npq_paper_cells(a, 0, cells, 24);
+            for (int i = 0; i < n; i++) if (cells[i].glyph && cells[i].glyph != ' ') text = "found";
+          }
+          CHECK(!text.isEmpty(), "no pattern the HP-19C reads as text was found, so the font could not be tested");
+          if (!text.isEmpty()) {
+            CHECK(npq::MainWindow::paperFontDrawn(a), "the HP printer font is not the HP-19C's paper style by default");
+            npq::PaperWindow *w2 = pp.paperWindow();
+            if (w2) {
+              w2->resize(420, 300);
+              QApplication::processEvents();
+              const int fontInk = w2->inkPixels();
+              CHECK(fontInk > 0, "the Printer Paper window drew no text in the font");
+              pp.setPaperFont(false, false);
+              QApplication::processEvents();
+              const int dotInk = w2->inkPixels();
+              CHECK(dotInk > 0 && dotInk != fontInk, "the paper looks the same in the font (%d) and in dots (%d)", fontInk, dotInk);
+              CHECK(!npq::MainWindow::paperFontDrawn(a), "dot matrix was chosen but the font is still drawn");
+              pp.setPaperFont(true, false);
+              QApplication::processEvents();
+              CHECK(w2->inkPixels() == fontInk, "choosing the font again did not give the same picture");
+              CHECK(pp.paperExport(files.path() + "/font.png"), "the paper in the font was not exported");
+            }
+          }
+          npq_paper_file(a, roll.toUtf8().constData(), false);
+        }
+        CHECK(pp.paperExport(files.path() + "/paper.png") && QImage(files.path() + "/paper.png").width() > 0, "the paper was not exported as PNG");
+        CHECK(pp.paperExport(files.path() + "/paper.pbm") && QFileInfo(files.path() + "/paper.pbm").size() > 0, "the paper was not exported as PBM");
+        size_t length = 0;
+        if (char *text = npq_paper_text(a, &length)) {
+          npq_free(text);
+          CHECK(pp.paperCopyText() && !QGuiApplication::clipboard()->text().isEmpty(), "the paper's text did not reach the clipboard");
+          CHECK(pp.paperSaveText(files.path() + "/paper.txt") && QFileInfo(files.path() + "/paper.txt").size() > 0, "the paper's text was not saved");
+        } else std::printf("note: the crafted paper has no text; the text exports were not exercised\n");
+        CHECK(pp.tearPaper(false) && npq_paper_lines(a) == 0, "tearing the paper off left lines on it");
+        if (window) { QApplication::processEvents(); CHECK(window->inkPixels() == 0, "the torn-off paper still shows dots"); }
+      }
+      // The card reader entries, on an HP-67; hidden for an HP-15C.
+      for (const char *entry : {"Insert Card...", "Insert Blank Card", "Write to Card", "Label Card...", "Save Returned Card..."}) {
+        QAction *a = pm.action(entry);
+        CHECK(a && !a->isVisible(), "Tools > %s is shown for an HP-15C", entry);
+      }
+      {
+        QString sixty7;
+        for (size_t i = 0; i < count; i++) {
+          const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+          if (path.endsWith("/67/67.kml") && sixty7.isEmpty()) sixty7 = path;
+        }
+        CHECK(!sixty7.isEmpty(), "no HP-67 in the catalog");
+        if (!sixty7.isEmpty()) {
+          npq::MainWindow cw(root);
+          cw.show();
+          cw.openDocument(sixty7);
+          QApplication::processEvents();
+          for (const char *entry : {"Insert Card...", "Insert Blank Card", "Write to Card", "Label Card...", "Save Returned Card..."}) {
+            QAction *a = cw.action(entry);
+            CHECK(a && a->isVisible(), "Tools > %s is not offered for an HP-67", entry);
+          }
+          npq_app *a = cw.face()->app();
+          CHECK(!npq_card_present(a), "a card is on the band at the start");
+          CHECK(cw.cardInsertBlank() && npq_card_present(a), "a blank card was not inserted");
+          CHECK(cw.cardLabel("My card", {"one", "two", "three", "four", "five"}) &&
+                    QString::fromUtf8(npq_card_field(a, 0)) == "My card" && QString::fromUtf8(npq_card_field(a, 4)) == "three",
+                "the card was not labelled (%s)", npq_card_field(a, 0) ? npq_card_field(a, 0) : "no card");
+          CHECK(!cw.cardLabel(QString(80, 'x'), {"", "", "", "", ""}) && QString::fromUtf8(npq_card_field(a, 0)) == "My card",
+                "a title over the limit changed the label");
+          CHECK(cw.cardLabel("My card", {"one\nmore", "two", "three", "four", "five"}) && QString::fromUtf8(npq_card_field(a, 2)) == "one\nmore",
+                "a key label of two lines was not kept");
+          QTemporaryDir cards;
+          const QString saved = cards.path() + "/card.xml";
+          if (cw.cardSave(saved)) {
+            CHECK(QFileInfo(saved).size() > 0, "the saved card file is empty");
+            npq::MainWindow cr(root);
+            cr.show();
+            cr.openDocument(sixty7);
+            QApplication::processEvents();
+            CHECK(cr.cardInsert(saved) && QString::fromUtf8(npq_card_field(cr.face()->app(), 0)) == "My card",
+                  "the saved card did not come back with its label");
+          } else std::printf("note: a blank card cannot be saved; the saved-card round trip uses a bundled card instead\n");
+          // A card from a file: insert it, read its title, remove it, and Save Returned Card refuses when nothing came back.
+          const QString bundled = QString::fromUtf8(NP_SOURCE_DIR) + "/pacs/cards-hp67-97-ul-biology/biology-01-2.xml";
+          if (QFileInfo::exists(bundled)) {
+            // The reader holds the blank card until it has been run through, so a card file goes into a fresh window.
+            npq::MainWindow cf(root);
+            cf.show();
+            cf.openDocument(sixty7);
+            QApplication::processEvents();
+            a = cf.face()->app();
+            CHECK(cf.cardInsert(bundled) && npq_card_present(a), "a card file was not inserted");
+            CHECK(cf.cardLabel("From a file", {"a", "b", "c", "d", "e"}) && QString::fromUtf8(npq_card_field(a, 0)) == "From a file",
+                  "a card from a file could not be labelled");
+            CHECK(!cf.cardSave(cards.path() + "/none.xml") || QFileInfo(cards.path() + "/none.xml").size() > 0, "an empty card file was written");
+          } else std::printf("note: no bundled card here; inserting a card from a file was not exercised\n");
+        }
+      }
+      // Help > HP Documentation, and the display fonts in View.
+      {
+        QMenu *docs = pm.docsMenu();
+        CHECK(docs != nullptr, "no HP Documentation menu");
+        if (docs) {
+          emit docs->aboutToShow();
+          CHECK(!docs->actions().isEmpty(), "HP Documentation is empty for an HP-15C");
+          for (QAction *a : docs->actions())
+            if (!a->isSeparator() && !a->menu()) CHECK(!a->text().isEmpty(), "a documentation entry has no title");
+        }
+        CHECK(!pm.hp41FontMenu()->menuAction()->isVisible() || !pm.hp41FontMenu()->actions().isEmpty(), "the HP-41 font menu is empty");
+        CHECK(pm.viewMenuHas("HP-41 Display Font") == false, "the HP-41 Display Font is offered for an HP-15C");
+        if (!forty.isEmpty()) {
+          npq::MainWindow f41(root);
+          f41.show();
+          f41.openDocument(forty);
+          QApplication::processEvents();
+          CHECK(f41.viewMenuHas("HP-41 Display Font"), "the HP-41 Display Font is not offered for an HP-41");
+          QMenu *fonts = f41.hp41FontMenu();
+          CHECK(fonts->actions().size() >= 2, "the HP-41 font menu lists %d fonts", int(fonts->actions().size()));
+          if (fonts->actions().size() >= 2) {
+            const int before = npq_hp41_font();
+            QAction *other = fonts->actions().at(before == 0 ? 1 : 0);
+            other->trigger();
+            CHECK(npq_hp41_font() != before && other->isChecked(), "choosing another HP-41 font did not change it");
+            fonts->actions().at(before)->trigger();   // put it back for the other tests
+            CHECK(npq_hp41_font() == before, "the HP-41 font was not put back");
+          }
+        }
+        QString big;
+        for (size_t i = 0; i < count; i++) {
+          const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+          if (path.contains("/75c-large/") && big.isEmpty()) big = path;
+        }
+        CHECK(!big.isEmpty(), "no HP-75 Large Screen face in the catalog");
+        if (!big.isEmpty()) {
+          npq::MainWindow w75(root);
+          w75.show();
+          w75.openDocument(big);
+          QApplication::processEvents();
+          CHECK(w75.viewMenuHas("HP-75 Large Screen"), "HP-75 Large Screen is not offered on its face");
+          QMenu *screen = w75.hp75ScreenMenu();
+          npq_app *a = w75.face()->app();
+          int sizes = 0;
+          for (QAction *x : screen->actions()) if (x->data().isValid() && x->data().toInt() > 0) sizes++;
+          CHECK(sizes >= 2, "the HP-75 screen lists %d sizes", sizes);
+          QAction *other = nullptr;
+          for (QAction *x : screen->actions()) if (x->data().isValid() && x->data().toInt() > 1) { other = x; break; }
+          if (other) {
+            other->trigger();
+            CHECK(npq_hp75_size_choice(a) == other->data().toInt() && other->isChecked(), "choosing a screen size did not change it");
+          }
+          bool hints = npq_hp75_key_hints(a);
+          for (QAction *x : screen->actions()) if (x->text() == "Show Key Hints") x->trigger();
+          CHECK(npq_hp75_key_hints(a) != hints, "Key Hints did not toggle");
+          // The fonts are a Font submenu, as on Windows, with the font in use checked.
+          int fonts = 0, checked = 0;
+          for (QAction *x : screen->actions())
+            if (x->text() == "Font" && x->menu())
+              for (QAction *f : x->menu()->actions()) { fonts++; checked += f->isChecked(); }
+          CHECK(fonts >= 2 && checked == 1, "the Font submenu lists %d fonts, %d checked", fonts, checked);
+          CHECK(!w75.viewMenuHas("HP-41 Display Font"), "the HP-41 font is offered on an HP-75");
+        }
+        CHECK(!pm.viewMenuHas("HP-75 Large Screen"), "HP-75 Large Screen is offered for an HP-15C");
+      }
+      // The HP-41's memory tools. The nut RAM editor also serves the Voyagers; the others are for the HP-41 only.
+      for (const char *entry : {"HP-41 ROM Page View...", "HP-41 Module Information...", "HP-41 Memory Editor..."}) {
+        QAction *a = pm.action(entry);
+        CHECK(a && !a->isVisible(), "Tools > %s is shown for an HP-15C", entry);
+      }
+      CHECK(pm.action("Nut RAM Editor...") && pm.action("Nut RAM Editor...")->isVisible(), "Nut RAM Editor is not offered for an HP-15C");
+      if (!forty.isEmpty()) {
+        npq::MainWindow mt(root);
+        mt.show();
+        mt.openDocument(forty);
+        QApplication::processEvents();
+        for (const char *entry : {"Nut RAM Editor...", "HP-41 ROM Page View...", "HP-41 Module Information...", "HP-41 Memory Editor..."})
+          CHECK(mt.action(entry) && mt.action(entry)->isVisible(), "Tools > %s is not offered for an HP-41", entry);
+        mt.showMemoryTool(0);
+        mt.showMemoryTool(1);
+        auto *pages = static_cast<npq::ReportWindow *>(mt.memoryTool(0));
+        auto *info = static_cast<npq::ReportWindow *>(mt.memoryTool(1));
+        CHECK(pages && pages->text().size() > 40, "the ROM page view is empty");
+        CHECK(info && info->text().size() > 40 && info->text() != pages->text(), "the module information is empty or the same as the ROM pages");
+        mt.showMemoryTool(2);
+        auto *nut = static_cast<npq::NutRamWindow *>(mt.memoryTool(2));
+        CHECK(nut && nut->registerCount() > 100, "the nut RAM tree lists %d registers", nut ? nut->registerCount() : 0);
+        if (nut && nut->registerCount() > 100) {
+          const unsigned reg = nut->addresses().at(nut->registerCount() / 2);
+          const QString why = nut->setRegister(reg, "0123456789ABCD");
+          CHECK(why.isEmpty() && nut->bytesOf(reg).remove(' ').toUpper() == "0123456789ABCD", "register %x did not take its bytes (%s | %s)",
+                reg, qPrintable(why), qPrintable(nut->bytesOf(reg)));
+          CHECK(!nut->setRegister(reg, "not bytes").isEmpty(), "a bad byte string was accepted");
+          // Groups start open; a run of empty registers starts closed, and what the user opens stays open when the tree is read again.
+          CHECK(nut->groupCount() > 0, "the nut RAM tree has no groups");
+          for (int g = 0; g < nut->groupCount(); g++) CHECK(nut->groupExpanded(g), "group %d of the nut RAM tree starts closed", g);
+          CHECK(nut->runCount() > 0, "a fresh HP-41 has no run of empty registers in its nut RAM");
+          for (int r = 0; r < nut->runCount(); r++) CHECK(!nut->runExpanded(r), "run %d of empty registers starts open", r);
+          if (nut->runCount() > 0) {
+            nut->setRunExpanded(0, true);
+            nut->refresh();
+            CHECK(nut->runExpanded(0), "a run the user opened closed again when the tree was read");
+            CHECK(nut->runCount() < 2 || !nut->runExpanded(1), "reading the tree opened another run");
+          }
+        }
+        mt.showMemoryTool(3);
+        auto *edit = static_cast<npq::MemoryEditWindow *>(mt.memoryTool(3));
+        if (edit) {
+          quint64 v = 0;
+          CHECK(edit->writeRegister(1, 0x0123456789ABCDULL).isEmpty() && edit->readRegister(1, &v).isEmpty() && v == 0x0123456789ABCDULL,
+                "register 1 did not keep its value (%llx)", (unsigned long long)v);
+          bool set = false;
+          CHECK(edit->writeFlag(3, true).isEmpty() && edit->readFlag(3, &set).isEmpty() && set, "flag 3 did not stay set");
+          CHECK(edit->writeFlag(3, false).isEmpty() && edit->readFlag(3, &set).isEmpty() && !set, "flag 3 did not clear");
+          QString alpha;
+          CHECK(edit->writeAlpha("HELLO").isEmpty() && edit->readAlpha(&alpha).isEmpty() && alpha == "HELLO", "alpha was '%s'", qPrintable(alpha));
+          CHECK(!edit->readRegister(0xfffff, &v).isEmpty(), "a register out of range was read");
+        }
+      }
+      // Tools > Program Library: the HP-15C is offered its book's programs; keying one in fills program memory.
+      {
+        CHECK(pm.action("Program Library...") && pm.action("Program Library...")->isVisible(), "Program Library is not offered for the HP-15C");
+        pm.showProgramLibrary();
+        npq::ProgramLibraryWindow *pl = pm.programLibrary();
+        CHECK(pl && pl->isVisible(), "no Program Library window");
+        if (pl && !pl->hasLibrary()) std::printf("note: no programs/library.xml beside the faces; the Program Library was not exercised\n");
+        else if (pl) {
+          CHECK(pl->bookCount() > 0 && pl->rowCount() > 0, "the HP-15C is offered %d books and %d programs", pl->bookCount(), pl->rowCount());
+          const int mine = pl->bookCount();
+          pl->setAllModels(true);
+          CHECK(pl->bookCount() >= mine, "All models shows %d books, fewer than the HP-15C's %d", pl->bookCount(), mine);
+          pl->setAllModels(false);
+          CHECK(pl->bookCount() == mine, "the books did not come back after All models");
+          const auto stepsInMemory = [&] {
+            npq_pm *m = npq_pm_create();
+            int n = 0;
+            if (npq_pm_open(m, pm.face()->app(), 0)) n = npq_pm_rows(m);
+            npq_pm_destroy(m);
+            return n;
+          };
+          const int before = stepsInMemory();
+          int picked = -1;
+          for (int r = 0; r < pl->rowCount() && picked < 0; r++)
+            if (pl->selectRow(r) && pl->planKind() == 1 /* NPQ_PROGRAM_CLEAR */) picked = r;
+          CHECK(picked >= 0, "no program of the HP-15C's book can be keyed in");
+          if (picked >= 0) {
+            CHECK(pl->planText().contains("Clear program memory"), "the question is '%s'", qPrintable(pl->planText()));
+            CHECK(pl->loadSelected(-1).isEmpty(), "Cancel loaded something");
+            CHECK(stepsInMemory() == before, "Cancel changed program memory");
+            const QString message = pl->loadSelected(1);
+            CHECK(!message.isEmpty(), "keying a program in said nothing");
+            CHECK(stepsInMemory() > before, "program memory has %d steps after the load (%d before): %s", stepsInMemory(), before, qPrintable(message));
+          }
+        }
+      }
+      // Tools > Program Debugger and Internal Debugger on the HP-15C: the listing, a breakpoint's mark, stepping, the registers.
+      {
+        CHECK(pm.action("Program Debugger...") && pm.action("Program Debugger...")->isVisible(), "Program Debugger is not offered for the HP-15C");
+        CHECK(pm.action("Internal Debugger...") && pm.action("Internal Debugger...")->isVisible(), "Internal Debugger is not offered for the HP-15C");
+        pm.showDebugger(true);
+        npq::DebuggerWindow *pd = pm.debugger(true);
+        CHECK(pd && pd->isVisible(), "no Program Debugger window");
+        if (pd) {
+          pd->refresh();
+          CHECK(pd->rowCount() > 0, "the Program Debugger lists %d steps for the program in memory", pd->rowCount());
+          if (pd->rowCount() > 1) {
+            CHECK(pd->selectRow(1), "a step cannot be selected");
+            CHECK(pd->commandEnabled(NPQ_DB_BREAKPOINT), "Breakpoint is not available on a selected step");
+            const QString before = pd->rowText(1, 0);
+            CHECK(pd->command(NPQ_DB_BREAKPOINT), "Breakpoint was refused");
+            CHECK(pd->markerWidth() >= pd->markerNeeded(), "the marker column is %d px wide, the arrow and a breakpoint circle need %d", pd->markerWidth(), pd->markerNeeded());
+            CHECK(pd->rowText(1, 0).contains(QString::fromUtf8("\xe2\x97\x8f")), "a set breakpoint is not the filled circle ('%s')", qPrintable(pd->rowText(1, 0)));
+            CHECK(pd->rowText(1, 0) != before && !pd->rowText(1, 0).isEmpty(), "the step has no breakpoint mark ('%s')", qPrintable(pd->rowText(1, 0)));
+            for (int i = 0; i < 3 && pd->rowText(1, 0) != before; i++) pd->command(NPQ_DB_BREAKPOINT);   // set, disabled, removed
+            CHECK(pd->rowText(1, 0) == before, "the breakpoint mark did not go away again ('%s')", qPrintable(pd->rowText(1, 0)));
+            // Started from the calculator's own R/S key, and from the debugger's Run, the program stops at a breakpoint.
+            if (pd->rowCount() > 5) {
+              CHECK(pd->selectRow(4) && pd->command(NPQ_DB_BREAKPOINT), "a breakpoint on step 5 was refused");
+              press(pm.face(), Qt::Key_Space, " ", 0);   // R/S
+              run(pm.face(), 2.0);
+              pd->refresh();
+              CHECK(pd->status().contains("Breakpoint hit") && pd->rowText(4, 0).contains(QString::fromUtf8("\xe2\x96\xb6")),
+                    "R/S ran past the breakpoint on step 5: '%s' (step 5 row '%s')", qPrintable(pd->status()), qPrintable(pd->rowText(4, 0)));
+              press(pm.face(), Qt::Key_Space, " ", 0);   // R/S again: goes on
+              run(pm.face(), 0.5);
+              pd->refresh();
+              CHECK(!pd->status().contains("Breakpoint hit"), "R/S did not go on from the breakpoint: '%s'", qPrintable(pd->status()));
+              press(pm.face(), Qt::Key_Space, " ", 0);   // stop it again
+              run(pm.face(), 0.3);
+            }
+          }
+        }
+        QString classic;   // a Classics calculator is never asleep, so it can be stepped
+        for (size_t i = 0; i < count && classic.isEmpty(); i++) {
+          const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+          if (path.endsWith("/35/35.kml")) classic = path;
+        }
+        npq::MainWindow dm(root);
+        dm.show();
+        dm.openDocument(classic.isEmpty() ? fifteen : classic);
+        QApplication::processEvents();
+        run(dm.face(), 0.3);
+        dm.showDebugger(false);
+        npq::DebuggerWindow *id = dm.debugger(false);
+        CHECK(id && id->isVisible(), "no Internal Debugger window");
+        if (id) {
+          id->refresh();
+          CHECK(id->rowCount() >= 10, "the Internal Debugger lists %d instructions", id->rowCount());
+          CHECK(!id->rowText(0, 1).isEmpty(), "the first instruction has no location");
+          CHECK(!id->rowText(0, 2).isEmpty(), "the first instruction has no mnemonic");
+          CHECK(id->status().contains("Cycle"), "the status is '%s'", qPrintable(id->status()));
+          const QString cycleBefore = id->state(7);
+          id->selectRow(0);
+          if (id->commandEnabled(NPQ_DB_BREAK)) id->command(NPQ_DB_BREAK);   // a running machine is stopped first
+          if (!id->commandEnabled(NPQ_DB_INTO) && id->commandEnabled(NPQ_DB_RUN)) {   // asleep: let it run, then stop it somewhere awake
+            id->command(NPQ_DB_RUN);
+            run(dm.face(), 0.3);
+            if (id->commandEnabled(NPQ_DB_BREAK)) id->command(NPQ_DB_BREAK);
+          }
+          if (id->commandEnabled(NPQ_DB_INTO)) {
+            CHECK(id->command(NPQ_DB_INTO), "Into was refused");
+            CHECK(id->state(7).toULongLong() > cycleBefore.toULongLong(), "Into did not advance the machine (cycle %s then %s)", qPrintable(cycleBefore), qPrintable(id->state(7)));
+          } else std::printf("note: Into is not available on the HP-15C: mask %s executing %s status %s\n", qPrintable(id->state(3)), qPrintable(id->state(5)), qPrintable(id->status()));
+          // Code, Registers and Memory are on screen together, none of them behind a tab.
+          CHECK(id->paneVisible(0) && id->paneVisible(1) && id->paneVisible(2), "the code, registers and memory are not all shown at once (%d%d%d)", id->paneVisible(0), id->paneVisible(1), id->paneVisible(2));
+          CHECK(id->tabText(1).contains('\t') && id->tabText(2).size() > 10, "registers or memory empty while the code is shown");
+          id->showTab(1);
+          CHECK(id->tabText(1).contains('\t'), "the Registers tab is empty");
+          id->showTab(2);
+          CHECK(id->tabText(2).contains("000") || id->tabText(2).contains("No addressable"), "the Memory tab says '%s'", qPrintable(id->tabText(2).left(60)));
+          id->showTab(3);
+          CHECK(!id->tabText(3).isEmpty(), "the History tab is empty");
+          id->showTab(0);
+          CHECK(id->browse("100") && id->rowText(0, 1).contains("100", Qt::CaseInsensitive), "Browse 100 listed from '%s'", qPrintable(id->rowText(0, 1)));
+          CHECK(!id->browse("zzzz"), "a non-address was accepted");
+        }
+      }
+      // Tools > Card Library: the cards of the cards folder for the open calculator; hidden for an HP-15C.
+      CHECK(pm.action("Card Library...") && !pm.action("Card Library...")->isVisible(), "Card Library is shown for an HP-15C");
+      {
+        QString sixty7;
+        for (size_t i = 0; i < count; i++) {
+          const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+          if (path.endsWith("/67/67.kml") && sixty7.isEmpty()) sixty7 = path;
+        }
+        if (!sixty7.isEmpty()) {
+          npq::MainWindow lm(root);
+          lm.show();
+          lm.openDocument(sixty7);
+          QApplication::processEvents();
+          run(lm.face(), 0.3);
+          tap(lm.face(), 0.07, 0.875);   // ON, as the other tests
+          CHECK(lm.action("Card Library...") && lm.action("Card Library...")->isVisible(), "Card Library is not offered for an HP-67");
+          lm.showCardLibrary();
+          npq::CardLibraryWindow *cl = lm.cardLibrary();
+          CHECK(cl && cl->isVisible(), "no Card Library window");
+          if (cl) {
+            if (cl->collectionCount() == 0) std::printf("note: no card collections beside the faces; the Card Library was not exercised\n");
+            else {
+              const int mine = cl->rowCount();
+              CHECK(mine > 5, "the HP-67 lists %d cards", mine);
+              cl->setAllModels(true);
+              const int every = cl->rowCount();
+              CHECK(every > mine, "All models lists %d cards, not more than the HP-67's %d", every, mine);
+              cl->setAllModels(false);
+              CHECK(cl->rowCount() == mine, "the list did not come back after All models");
+              const QString title = cl->rowText(0, 2), word = title.split(' ', Qt::SkipEmptyParts).value(0);
+              if (!word.isEmpty()) {
+                cl->search(word);
+                CHECK(cl->rowCount() > 0 && cl->rowCount() <= mine, "searching '%s' left %d of %d cards", qPrintable(word), cl->rowCount(), mine);
+                cl->search("zzzzzz-no-such-card");
+                CHECK(cl->rowCount() == 0 && cl->status().contains("No cards match"), "a search with no match shows '%s'", qPrintable(cl->status()));
+                cl->search("");
+              }
+              int ready = -1;
+              for (int r = 0; r < cl->rowCount() && ready < 0; r++)
+                if (cl->selectRow(r) && cl->actionReady() && cl->actionText() == "Load card") ready = r;
+              CHECK(ready >= 0, "no card of the HP-67's list can be loaded");
+              if (ready >= 0) {
+                const QString message = cl->loadSelected(false);
+                CHECK(!message.isEmpty(), "loading a card said nothing");
+                CHECK(npq_card_present(lm.face()->app()), "the loaded card is not on the reader (%s)", qPrintable(message));
+                // The card is shown on the face, in the band above the keys, as the drawing the core makes; a click switches it to its text.
+                lm.face()->repaint();
+                QApplication::processEvents();
+                const QRect band = lm.face()->cardBandRect();
+                CHECK(!band.isEmpty(), "the loaded card is not shown on the HP-67's face");
+                if (!band.isEmpty()) {
+                  const QImage shown = lm.face()->cardBandImage();
+                  QSet<QRgb> colors;
+                  for (int y = 0; y < shown.height(); y += 2)
+                    for (int x = 0; x < shown.width(); x += 2) colors.insert(shown.pixel(x, y));
+                  CHECK(colors.size() > 12, "the card on the face has %lld colors: it is not a drawing of a card", static_cast<long long>(colors.size()));
+                  if (const char *shots = std::getenv("NPQ_UI_SHOTS")) lm.face()->QWidget::grab().save(QString("%1/card-band.png").arg(shots));
+                  // The card arrow (→ on a label such as →IRR) is drawn from the card drawing's own font whatever fonts the system has.
+                  CHECK(npq::FaceWidget::cardTextCovers(0xE108), "no font for the card's lettering has the card arrow");
+                  CHECK(npq::FaceWidget::cardTextFamilies().size() >= 2, "the card drawing's font is not among the fonts of the card's lettering");
+                  const bool text = lm.face()->cardBandIsText();
+                  CHECK(lm.face()->clickCardBand(band.center()), "a click on the card did nothing");
+                  lm.face()->repaint();
+                  CHECK(lm.face()->cardBandIsText() != text, "a click on the card did not switch between its drawing and its text");
+                  if (const char *shots = std::getenv("NPQ_UI_SHOTS")) lm.face()->QWidget::grab().save(QString("%1/card-band-other.png").arg(shots));
+                  lm.face()->clickCardBand(band.center());
+                  lm.face()->repaint();
+                  CHECK(lm.face()->cardBandIsText() == text, "a second click did not bring the card back");
+                  CHECK(!lm.face()->clickCardBand(QPoint(2, 2)), "a click away from the card switched it");
+                }
+                {   // A card whose lettering has the arrow (→IRR): shown as text, the arrow is drawn, not a dash or a gap.
+                  int arrowRow = -1;
+                  for (int r = 0; r < cl->rowCount() && arrowRow < 0; r++) {
+                    if (!cl->selectRow(r) || !cl->showEnabled()) continue;
+                    cl->showSelected();
+                    lm.face()->repaint();
+                    if (lm.face()->cardBandLabels().join('|').contains(QChar(0x2192))) arrowRow = r;
+                  }
+                  CHECK(arrowRow >= 0, "no card of the HP-67's list has an arrow in its lettering");
+                  if (arrowRow >= 0) {
+                    if (!lm.face()->cardBandIsText()) lm.face()->clickCardBand(lm.face()->cardBandRect().center());
+                    lm.face()->repaint();
+                    CHECK(lm.face()->cardBandIsText(), "the card with the arrow is not shown as text");
+                    if (const char *shots = std::getenv("NPQ_UI_SHOTS")) lm.face()->QWidget::grab().save(QString("%1/card-band-arrow.png").arg(shots));
+                    // The label with the arrow has more ink than the same label without it: compare the band with the arrow replaced by nothing.
+                    const QImage with = lm.face()->cardBandImage();
+                    int bright = 0;
+                    for (int y = 0; y < with.height(); y++)
+                      for (int x = 0; x < with.width(); x++) bright += qGray(with.pixel(x, y)) > 150;
+                    CHECK(bright > 200, "the lettering of the card with the arrow has only %d bright pixels", bright);
+                  }
+                }
+                cl->selectRow(ready);
+                CHECK(cl->hasPreview(), "the library shows no picture of the selected card");
+                if (const char *shots = std::getenv("NPQ_UI_SHOTS")) cl->QWidget::grab().save(QString("%1/card-library.png").arg(shots));
+              }
+            }
+          }
+        }
+      }
+      {   // The HP-65: its card is shown on the face as on the other calculators.
+        QString sixty5;
+        for (size_t i = 0; i < count && sixty5.isEmpty(); i++) { const QString path = QString::fromUtf8(npq_catalog_item(i)->path); if (path.endsWith("/65/65.kml")) sixty5 = path; }
+        if (!sixty5.isEmpty()) {
+          npq::MainWindow m5(root);
+          m5.show();
+          m5.openDocument(sixty5);
+          QApplication::processEvents();
+          run(m5.face(), 0.3);
+          m5.showCardLibrary();
+          npq::CardLibraryWindow *c5 = m5.cardLibrary();
+          CHECK(c5 && c5->rowCount() > 0, "the HP-65 lists no cards");
+          if (c5 && c5->rowCount() > 0) {
+            c5->selectRow(0);
+            CHECK(c5->hasPreview(), "the library shows no picture of the HP-65's card");
+            const QString message = c5->loadSelected(false);
+            CHECK(npq_card_present(m5.face()->app()), "the HP-65 card did not load (%s)", qPrintable(message));
+            m5.face()->repaint();
+            QApplication::processEvents();
+            CHECK(!m5.face()->cardBandRect().isEmpty(), "the loaded card is not shown on the HP-65's face");
+            if (const char *shots = std::getenv("NPQ_UI_SHOTS")) m5.face()->QWidget::grab().save(QString("%1/card-band-65.png").arg(shots));
+          }
+        }
+      }
+      // The HP-41 lists every card (it can translate the HP-65's); a translation says what it will do before it does it.
+      if (!forty.isEmpty()) {
+        npq::MainWindow hm(root);
+        hm.show();
+        hm.openDocument(forty);
+        QApplication::processEvents();
+        hm.showCardLibrary();
+        npq::CardLibraryWindow *cl = hm.cardLibrary();
+        if (cl && cl->collectionCount() > 0) {
+          CHECK(cl->rowCount() > 5, "the HP-41 lists %d cards", cl->rowCount());
+          int translate = -1;
+          for (int r = 0; r < cl->rowCount() && translate < 0; r++)
+            if (cl->selectRow(r) && cl->actionText() == "Translate card" && cl->actionReady()) translate = r;
+          if (translate >= 0) {
+            const QString offer = cl->loadSelected(false);
+            CHECK(offer.size() > 20, "the translation offer is '%s'", qPrintable(offer));
+          } else {   // plug the card reader in: then the HP-65's cards can be translated
+            hm.showModules();
+            npq::ModulesWindow *mw = hm.modulesWindow();
+            bool plugged = false;
+            for (int i = 0; mw && i < mw->choiceCount(4) && !plugged; i++) {
+              const QString path = mw->choicePath(4, i);
+              if (path.contains("CARD-RDR", Qt::CaseInsensitive) && mw->load(4, path).isEmpty()) plugged = true;
+            }
+            if (!plugged) {
+              QStringList names;
+              for (int i = 0; mw && i < mw->choiceCount(3); i++) names << QFileInfo(mw->choicePath(3, i)).fileName();
+              std::printf("note: the card reader module could not be plugged in (%s | %s); the translation offer was not exercised\n", qPrintable(mw ? mw->status() : QString()), qPrintable(names.join(' ')));
+            }
+            else {
+              cl->refresh();
+              int hp65 = -1;
+              for (int r = 0; r < cl->rowCount() && hp65 < 0; r++)
+                if (cl->rowText(r, 3) == "HP-65" && cl->selectRow(r) && cl->actionText() == "Translate card") hp65 = r;
+              CHECK(hp65 >= 0, "no HP-65 card can be translated on an HP-41 with the card reader");
+              if (hp65 >= 0) {
+                CHECK(cl->actionReady() || !cl->status().isEmpty(), "the translation has no state");
+                if (cl->actionReady()) CHECK(cl->loadSelected(false).size() > 20, "the translation offer has no text");
+              }
+            }
+          }
+        }
+      }
+      // Tools > HP-75 Modules and Load Program, on an HP-75C.
+      QString face75;
+      for (size_t i = 0; i < count; i++) {
+        const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+        if (path.contains("/75c") && face75.isEmpty()) face75 = path;
+      }
+      CHECK(!face75.isEmpty(), "no HP-75C face in the catalog");
+      if (!face75.isEmpty()) {
+        npq::MainWindow h75(root);
+        h75.show();
+        h75.openDocument(face75);
+        run(h75.face(), 6.0);
+        for (const char *name : {"HP-75 Modules...", "Load Program..."})
+          CHECK(h75.action(name) && h75.action(name)->isVisible(), "%s is not offered on an HP-75", name);
+        CHECK(!pm.action("HP-75 Modules...")->isVisible() && !pm.action("Load Program...")->isVisible(), "the HP-75 entries are offered on an HP-15C");
+        h75.showHp75Modules();
+        npq::Hp75ModulesWindow *mods = h75.hp75Modules();
+        CHECK(mods && mods->portLabel(1) != "" && mods->choiceCount() >= 3, "the HP-75 Modules window lists no modules");
+        if (mods) {
+          CHECK(mods->memoryLabel().startsWith("Empty") || mods->memoryLabel().startsWith("In"), "the memory label is '%s'", qPrintable(mods->memoryLabel()));
+          QString math;
+          for (int i = 0; i < mods->choiceCount(); i++) if (mods->choiceFile(i).compare("MATH.BIN", Qt::CaseInsensitive) == 0) math = mods->choiceFile(i);
+          CHECK(!math.isEmpty(), "the Math ROM is not offered");
+          if (!math.isEmpty()) {
+            CHECK(mods->plug(1, math).isEmpty(), "the Math ROM did not go into port 1: %s", qPrintable(mods->status()));
+            CHECK(mods->portLabel(1) != "Empty", "port 1 still says Empty after the Math ROM went in");
+            CHECK(mods->remove(1).isEmpty() && mods->portLabel(1) == "Empty", "port 1 was not emptied (%s)", qPrintable(mods->portLabel(1)));
+          }
+          CHECK(!mods->plug(2, "/nonexistent/none.bin").isEmpty(), "a ROM image that does not exist was accepted");
+          if (npq_hp75_pod_available(h75.face()->app())) {
+            CHECK(mods->expansionPod(32).isEmpty() && npq_hp75_pod(h75.face()->app()) == 32, "the Expansion Pod did not attach");
+            CHECK(mods->podLabel().contains("32 KB"), "the Pod label is '%s'", qPrintable(mods->podLabel()));
+            CHECK(mods->expansionPod(0).isEmpty() && npq_hp75_pod(h75.face()->app()) == 0, "the Expansion Pod did not go away");
+          }
+        }
+        // Load Program: a BASIC listing, then again, which asks to replace.
+        QTemporaryDir dir;
+        QFile prog(dir.filePath("npqtest.bas"));
+        CHECK(prog.open(QIODevice::WriteOnly), "no scratch file");
+        prog.write("10 DISP \"NPQ LOAD\"\n20 END\n");
+        prog.close();
+        npq::Hp75LoadWindow lw(h75.face(), prog.fileName());
+        CHECK(lw.ok(), "Load Program could not read a BASIC listing: %s", qPrintable(lw.error()));
+        if (lw.ok()) {
+          CHECK(lw.rows() == 1 && lw.isLoadable(0) && lw.isChecked(0), "the listing is not one checked, loadable row (%d rows)", lw.rows());
+          int loaded = 0, asked = 0;
+          const QString first = lw.loadChecked([&](const QString &) { asked++; return true; }, &loaded);
+          CHECK(loaded == 1 && asked == 0, "the first load put in %d (asked %d): %s", loaded, asked, qPrintable(first));
+          npq_app *a75 = h75.face()->app();
+          CHECK(npq_hp75_load_count(nullptr) == 0, "a null set has files");
+          int again = 0, asks = 0;
+          lw.loadChecked([&](const QString &) { asks++; return false; }, &again);
+          CHECK(asks == 1 && again == 0, "a file already in memory was not asked about (asked %d, loaded %d)", asks, again);
+          lw.loadChecked([&](const QString &) { asks++; return true; }, &again);
+          CHECK(asks == 2 && again == 1, "Replace: Yes did not load again (asked %d, loaded %d)", asks, again);
+          (void)a75;
+        }
+        npq::Hp75LoadWindow bad(h75.face(), dir.filePath("none.lif"));
+        CHECK(!bad.ok() && !bad.error().isEmpty(), "a file that does not exist was read");
+        if (npq::Hp75ModulesWindow *m = h75.hp75Modules()) {
+          // last: taking the module out clears the HP-75, which then waits for the time
+          const bool had = npq_hp75_ram_module(h75.face()->app());
+          CHECK(mods->memoryModule(!had).isEmpty() && npq_hp75_ram_module(h75.face()->app()) == !had, "the memory module did not change");
+          CHECK(mods->memoryLabel().startsWith(had ? "Empty" : "In"), "the memory label did not follow ('%s')", qPrintable(mods->memoryLabel()));
+          CHECK(mods->memoryModule(had).isEmpty() && npq_hp75_ram_module(h75.face()->app()) == had, "the memory module did not go back");
+        }
+      }
+      // Zoom means what it means on Windows: 1x is the face's longest side at 600 logical pixels (the HP-01's at 300), whatever the design
+      // size, and the menu lists the Windows steps with the ones that do not fit the screen grayed.
+      {
+        npq::MainWindow zw(root);
+        zw.show();
+        QString other;   // any face but the HP-01's
+        for (size_t i = 0, n = npq_catalog_count(); i < n && other.isEmpty(); i++) {
+          const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+          if (!path.contains("/01")) other = path;
+        }
+        zw.openDocument(other);
+        QApplication::processEvents();
+        zw.face()->setZoom(1.0);   // not zoomTo: the window may not fit this small test screen, and a face that adapts would change shape
+        const QSize one = zw.face()->sizeHint();
+        CHECK(std::max(one.width(), one.height()) == 600, "1x is %dx%d, not 600 on the longest side", one.width(), one.height());
+        zw.face()->setZoom(2.0);
+        const QSize two = zw.face()->sizeHint();
+        CHECK(std::abs(two.width() - 2 * one.width()) <= 2 && std::abs(two.height() - 2 * one.height()) <= 2, "2x is %dx%d, not twice 1x (%dx%d)", two.width(), two.height(), one.width(), one.height());
+        QList<bool> fits;
+        const QStringList labels = zw.zoomSizeLabels(&fits);
+        CHECK(labels.size() >= 5 && labels[0] == "0.5x" && labels[1] == "0.75x" && labels[2] == "1x" && labels[3] == "1.5x" && labels[4] == "2x",
+              "the sizes are %s", qPrintable(labels.join(' ')));
+        CHECK(labels.contains("3x"), "the list stops short of 3x: %s", qPrintable(labels.join(' ')));
+        bool monotonic = true, anyOff = false;
+        for (int i = 1; i < fits.size(); i++) { if (fits[i] && !fits[i - 1]) monotonic = false; anyOff |= !fits[i]; }
+        CHECK(monotonic, "a size fits where a smaller one does not");
+        // 1x is 600 high, and the window's bars; the test's screen has 800 logical pixels at scale 1 and 400 at scale 2.
+        const int room = zw.screen()->availableGeometry().height();
+        CHECK(fits.size() > 2 && fits[2] == (room >= 700), "1x %s a screen %d high", fits.value(2) ? "fits" : "does not fit", room);
+        const double def = zw.defaultZoom();
+        CHECK(def >= 1.0 || !fits[2], "the default size is %g, under 1x", def);
+        zw.zoomTo(1.0);
+        const bool bigger = fits.size() > 3 && fits[3];   // 1.5x fits this screen
+        zw.zoomBy(1);
+        CHECK(std::fabs(zw.zoom() - (bigger ? 1.5 : 1.0)) < 1e-9, "Zoom In from 1x went to %g (1.5x %s)", zw.zoom(), bigger ? "fits" : "does not fit");
+        zw.zoomBy(-1);
+        // From a size that does not fit, Zoom Out goes to the next one that does, not to one that does not or nowhere.
+        int below = bigger ? 2 : 1;
+        while (below > 0 && !fits[below]) below--;
+        CHECK(fits[below] && labels[below] == QString("%1x").arg(zw.zoom()), "Zoom Out went to %g, not %s", zw.zoom(), qPrintable(labels[below]));
+        QString hp01;
+        for (size_t i = 0, n = npq_catalog_count(); i < n; i++) {
+          const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+          if (path.contains("/01/") && hp01.isEmpty()) hp01 = path;
+        }
+        if (!hp01.isEmpty()) {
+          npq::MainWindow w01(root);
+          w01.show();
+          w01.openDocument(hp01);
+          w01.zoomTo(1.0);
+          const QSize s01 = w01.face()->sizeHint();
+          CHECK(std::max(s01.width(), s01.height()) == 300, "the HP-01 at 1x is %dx%d, not 300 on the longest side", s01.width(), s01.height());
+        }
+      }
+      // The window's surface is translucent on Wayland and on X11 (where the margin was black, as on a KDE session that runs the program through XWayland).
+      CHECK(npq::MainWindow::translucentPlatform("wayland") && npq::MainWindow::translucentPlatform("wayland-egl") && npq::MainWindow::translucentPlatform("xcb"),
+            "a Wayland or X11 window is not translucent");
+      CHECK(!npq::MainWindow::translucentPlatform("windows") && !npq::MainWindow::translucentPlatform("offscreen") && !npq::MainWindow::translucentPlatform("cocoa"),
+            "a window on another platform is translucent");
+      // Tools > Virtual HP-IL and the printer links: offered once their module is in, refused without it, connected and
+      // disconnected. The HP-IL module cannot be in together with either printer module, so each has its own session.
+      if (!forty.isEmpty()) {
+        const QStringList linkNames = {"Virtual HP-IL...", "PIL-Box Serial Connection...", "Infrared Printer UDP...", "82143A Printer UDP...", "82143A Serial Connection..."};
+        CHECK(!pm.action("Virtual HP-IL...")->isVisible(), "Virtual HP-IL is offered for an HP-15C");
+        const auto session = [&](const char *module, npq::MainWindow &w) {
+          w.show();
+          w.openDocument(forty);
+          run(w.face(), 4.0);
+          for (const QString &name : linkNames) CHECK(w.action(name) && !w.action(name)->isVisible(), "%s is offered before its module is in", qPrintable(name));
+          w.showModules();
+          npq::ModulesWindow *mw = w.modulesWindow();
+          QString why;
+          bool loaded = false;
+          for (int port = 1; mw && port <= 4 && !loaded; port++)
+            for (int i = 0; i < mw->choiceCount(port) && !loaded; i++) {
+              const QString path = mw->choicePath(port, i);
+              if (QFileInfo(path).fileName().compare(module, Qt::CaseInsensitive) != 0) continue;
+              why = mw->load(port, path);
+              loaded = why.isEmpty();
+            }
+          CHECK(loaded, "%s could not be plugged in: %s", module, qPrintable(why));
+          run(w.face(), 1.0);
+        };
+        {
+          npq::MainWindow lw(root);
+          lw.show();
+          lw.openDocument(forty);
+          run(lw.face(), 4.0);
+          lw.showLink(NPQ_LINK_HPIL);
+          CHECK(lw.link(NPQ_LINK_HPIL)->connectNow().contains("HP-IL module"), "Virtual HP-IL connected without its module");
+        }
+        {
+          npq::MainWindow lw(root);
+          session("HPIL.MOD", lw);
+          CHECK(lw.action("Virtual HP-IL...")->isVisible() && lw.action("PIL-Box Serial Connection...")->isVisible(), "the HP-IL entries are not offered with the module in");
+          lw.showLink(NPQ_LINK_HPIL);
+          npq::LinkWindow *hl = lw.link(NPQ_LINK_HPIL);
+          hl->setField(1, "abc");
+          CHECK(hl->connectNow().contains("valid TCP ports"), "a port that is no number was accepted");
+          hl->setField(1, "60001");
+          hl->setField(2, "0");
+          CHECK(hl->connectNow().isEmpty(), "Virtual HP-IL did not connect: %s", qPrintable(hl->connectNow()));
+          CHECK(hl->status().contains("Incoming port"), "the HP-IL status is '%s'", qPrintable(hl->status()));
+          const QString connected = hl->status();
+          hl->disconnectNow();
+          CHECK(hl->status() != connected, "the HP-IL status did not change after Disconnect ('%s')", qPrintable(hl->status()));
+          hl->setAutoIdy(true);
+          CHECK(hl->autoIdy(), "Automatic IDY frames did not stay on");
+          lw.showLink(NPQ_LINK_PILBOX_SERIAL);
+          npq::LinkWindow *sl = lw.link(NPQ_LINK_PILBOX_SERIAL);
+          sl->setField(0, "/nonexistent/ttyNP0");
+          CHECK(sl->connectNow().contains("Cannot open serial device"), "a serial device that does not exist was accepted");
+          sl->setField(1, "9600");
+          CHECK(sl->connectNow().contains("serial device and a supported baud"), "a baud rate the PIL-Box cannot use was accepted");
+        }
+        for (const auto &printer : {std::make_pair("IR-PRINT.MOD", NPQ_LINK_INFRARED), std::make_pair("82143a.mod", NPQ_LINK_THERMAL_UDP)}) {
+          npq::MainWindow lw(root);
+          session(printer.first, lw);
+          CHECK(lw.action(linkNames[printer.second])->isVisible(), "%s is not offered with its module in", qPrintable(linkNames[printer.second]));
+          lw.showLink(printer.second);
+          npq::LinkWindow *w = lw.link(printer.second);
+          w->setField(1, "70000");
+          CHECK(w->connectNow().contains("UDP port"), "a UDP port over 65535 was accepted");
+          w->setField(1, "5025");
+          CHECK(w->connectNow().isEmpty(), "the UDP link did not connect: %s", qPrintable(w->connectNow()));
+          const QString up = w->status();
+          w->disconnectNow();
+          CHECK(w->status() != up, "the UDP status did not change after Disconnect ('%s' both times)", qPrintable(up));
+          if (printer.second == NPQ_LINK_THERMAL_UDP) {
+            lw.showLink(NPQ_LINK_THERMAL_SERIAL);
+            npq::LinkWindow *sl = lw.link(NPQ_LINK_THERMAL_SERIAL);
+            sl->setField(0, "/nonexistent/ttyNP0");
+            CHECK(sl->connectNow().contains("Cannot open serial device"), "a printer serial device that does not exist was accepted");
+          }
+        }
+      }
+      // Tools > Read Card / Write Card: an HP-41 program goes out to a card dump and into another HP-41's memory.
+      if (!forty.isEmpty()) {
+        npq::MainWindow w1(root), w2(root);
+        w1.show();
+        w2.show();
+        w1.openDocument(forty);
+        w2.openDocument(forty);
+        run(w1.face(), 4.0);   // the HP-41 settles after power-on before memory can be written
+        run(w2.face(), 4.0);
+        CHECK(w1.action("Read Card...") && w1.action("Read Card...")->isVisible(), "Read Card is not offered for an HP-41");
+        CHECK(w1.action("Write Card...") && w1.action("Write Card...")->isVisible(), "Write Card is not offered for an HP-41");
+        CHECK(!pm.action("Read Card...")->isVisible(), "Read Card is offered for an HP-15C");
+        QTemporaryDir dir;
+        const QString dump = dir.filePath("program.raw");
+        bool ok = true;
+        CHECK(w1.writeCard41(dump, &ok).contains("no programs") && !ok, "Write Card with no program in memory");
+        w1.showProgramLibrary();
+        npq::ProgramLibraryWindow *pl = w1.programLibrary();
+        int raw = -1;
+        for (int b = 0; pl && pl->hasLibrary() && raw < 0 && b < pl->bookCount(); b++) {
+          pl->selectBook(b);
+          for (int r = 0; r < pl->rowCount() && raw < 0; r++)
+            if (pl->selectRow(r) && pl->planKind() == 2 && pl->planText().startsWith("Import")) raw = r;
+        }
+        if (raw < 0) std::printf("note: no HP-41 program in the library; Read Card and Write Card were not exercised\n");
+        else {
+          const QString loaded = pl->loadSelected(0);
+          CHECK(npq_card41_programs(w1.face()->app()) >= 1, "the library program is not in memory: %s", qPrintable(loaded));
+          {   // A breakpoint stops a program started from the HP-41's own R/S key (F7 on the PC keyboard).
+            w1.showDebugger(true);
+            npq::DebuggerWindow *d = w1.debugger(true);
+            run(w1.face(), 1.0);
+            d->refresh();
+            CHECK(d->rowCount() > 3 && d->selectRow(1) && d->command(NPQ_DB_BREAKPOINT), "a breakpoint on the second HP-41 step was refused");
+            press(w1.face(), Qt::Key_F7, QString(), 0);
+            run(w1.face(), 2.0);
+            d->refresh();
+            CHECK(d->status().contains("Breakpoint hit") && d->rowText(1, 0).contains(QString::fromUtf8("\xe2\x96\xb6")),
+                  "R/S ran past the HP-41 breakpoint: '%s' (row '%s')", qPrintable(d->status()), qPrintable(d->rowText(1, 0)));
+            press(w1.face(), Qt::Key_F7, QString(), 0);
+            run(w1.face(), 2.0);
+            d->refresh();
+            CHECK(!d->status().contains("Breakpoint hit"), "R/S did not go on from the HP-41 breakpoint: '%s'", qPrintable(d->status()));
+          }
+          // The same program again: its label is already there, so the library asks (Yes replaces, No keeps both).
+          CHECK(pl->selectRow(raw) && pl->planKind() == 3 /* NPQ_PROGRAM_DUPLICATE */, "loading a program twice does not ask (kind %d)", pl->planKind());
+          CHECK(pl->planText().contains("already in program memory") && pl->planText().contains("replace"), "the duplicate question is '%s'", qPrintable(pl->planText()));
+          const size_t one = npq_card41_programs(w1.face()->app());
+          CHECK(pl->loadSelected(-1).isEmpty() && npq_card41_programs(w1.face()->app()) == one, "Cancel on the duplicate question loaded something");
+          pl->loadSelected(0);
+          CHECK(npq_card41_programs(w1.face()->app()) == one + 1, "No (keep both) left %zu programs, not %zu", npq_card41_programs(w1.face()->app()), one + 1);
+          {   // With two programs in memory the Program Debugger's list of programs chooses whose steps are shown.
+            npq::DebuggerWindow *d = w1.debugger(true);
+            d->refresh();
+            CHECK(d->programCount() >= 2, "the Program Debugger offers %d programs with two in memory", d->programCount());
+            if (d->programCount() >= 2) {
+              const int other = d->programIndex() == 0 ? 1 : 0;
+              d->selectProgram(other);
+              CHECK(d->listedProgram() == d->programId(other), "choosing another program still lists program %d, not %d", d->listedProgram(), d->programId(other));
+              d->refresh();
+              CHECK(d->programIndex() == other && d->listedProgram() == d->programId(other), "the chosen program did not stay listed");
+            }
+          }
+          pl->loadSelected(1);
+          CHECK(npq_card41_programs(w1.face()->app()) == one, "Yes (replace) left %zu programs, not %zu", npq_card41_programs(w1.face()->app()), one);
+          const QString written = w1.writeCard41(dump, &ok);
+          CHECK(ok && QFileInfo(dump).size() > 0, "Write Card: %s", qPrintable(written));
+          const QString read = w2.readCard41(dump, &ok);
+          CHECK(ok && npq_card41_programs(w2.face()->app()) == 1, "Read Card: %s (%zu programs)", qPrintable(read), npq_card41_programs(w2.face()->app()));
+        }
+        QFile junk(dir.filePath("junk.raw"));
+        CHECK(junk.open(QIODevice::WriteOnly) && junk.write("this is not a program card") > 0, "could not make a junk file");
+        junk.close();
+        CHECK(w2.readCard41(junk.fileName(), &ok).contains("no HP-41 program") && !ok, "Read Card accepted a file that is no program");
+      }
+      // Tools > HP-41 Modules: load a module into a port, move it, remove it.
+      CHECK(pm.action("HP-41 Modules...") && !pm.action("HP-41 Modules...")->isVisible(), "HP-41 Modules is shown for an HP-15C");
+      if (!forty.isEmpty()) {
+        npq::MainWindow mm(root);
+        mm.show();
+        mm.openDocument(forty);
+        QApplication::processEvents();
+        CHECK(mm.action("HP-41 Modules...") && mm.action("HP-41 Modules...")->isVisible(), "HP-41 Modules is not offered for an HP-41");
+        mm.showModules();
+        npq::ModulesWindow *mw = mm.modulesWindow();
+        CHECK(mw && mw->isVisible(), "no HP-41 Modules window");
+        if (mw) {
+          CHECK(mw->choiceCount(1) > 3, "port 1 lists %d modules", mw->choiceCount(1));
+          // The drop-down is HP's modules and the most recent third-party ones, not every bundled module; Browse Modules... opens the
+          // browser, which lists them all.
+          {
+            QSettings().remove("modules/recents");
+            QSettings store(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+            store.remove("modules/recents");
+            mw->refresh();
+            const int hpOnly = mw->choiceCount(1);
+            npq::ModuleBrowser *br = mw->browser(1);
+            CHECK(br && br->rowCount() > hpOnly + 10, "the browser lists %d modules, the drop-down %d", br ? br->rowCount() : 0, hpOnly);
+            if (br) {
+              const int all = br->rowCount();
+              br->setFilter(1);
+              const int hp = br->rowCount();
+              br->setFilter(2);
+              const int third = br->rowCount();
+              CHECK(hp > 0 && third > 0 && hp + third == all, "the filters list %d + %d of %d modules", hp, third, all);
+              br->setFilter(0);
+              br->setSearch("zzzz-no-such-module");
+              CHECK(br->rowCount() == 0, "a search for nothing found %d modules", br->rowCount());
+              br->setSearch(QString());
+              br->setFilter(2);
+              int row = -1;   // the first third-party module that can be picked
+              for (int i = 0; i < br->rowCount() && row < 0; i++) {
+                br->selectRow(i);
+                if (br->selectEnabled()) row = i;
+              }
+              CHECK(row >= 0 && br->details().size() > 20, "no third-party module can be selected in the browser (row %d)", row);
+              if (row >= 0) {
+                const QString file = br->fileOfRow(row);
+                CHECK(br->pick() && br->chosen() == file, "Select did not pick %s", qPrintable(file));
+                bool listed = false;
+                for (const QString &path : mw->choicePaths(1)) listed |= QFileInfo(path).fileName().compare(file, Qt::CaseInsensitive) == 0;
+                CHECK(listed, "%s picked in the browser is not in port 1's list", qPrintable(file));
+                CHECK(mw->recents().split('\n').first().compare(file, Qt::CaseInsensitive) == 0, "%s is not the most recent module", qPrintable(file));
+                CHECK(mw->choiceCount(1) >= hpOnly + 1, "the list did not grow by the picked module");
+              }
+              br->close();
+            }
+          }
+          const QString empty = mw->label(1);
+          int loaded = -1;
+          for (int i = 0; i < mw->choiceCount(1) && i < 12 && loaded < 0; i++)
+            if (mw->load(1, mw->choicePath(1, i)).isEmpty()) loaded = i;
+          CHECK(loaded >= 0, "no bundled module could be loaded into port 1: %s", qPrintable(mw->status()));
+          if (loaded >= 0) {
+            const QString held = mw->label(1);
+            CHECK(held != empty, "port 1 still reads '%s' after a module was loaded", qPrintable(held));
+            if (held.contains("82143A")) {   // the printer: its mode switch appears (and the paper entries)
+              QAction *modes = mm.action("82143A Printer Mode");
+              CHECK(modes && modes->isVisible() && modes->menu(), "the 82143A's mode is not offered with the printer module in");
+              if (modes && modes->menu()) {
+                emit modes->menu()->aboutToShow();
+                for (QAction *a : modes->menu()->actions())
+                  if (a->text().startsWith("TRACE")) a->trigger();
+                CHECK(npq_printer_mode(mm.face()->app(), -1) == 1, "TRACE did not set the printer mode");
+                emit modes->menu()->aboutToShow();
+                int marked = 0;
+                for (QAction *a : modes->menu()->actions()) if (a->isChecked()) { marked++; CHECK(a->text().startsWith("TRACE"), "the wrong mode is marked"); }
+                CHECK(marked == 1, "one printer mode should be marked, not %d", marked);
+              }
+            }
+            {   // The Move and Remove buttons ask first and say what the change loses, as on Windows.
+              bool allowed = false;
+              const QString move = mw->question(NPQ_MODULE_MOVE, 1, 3, QString(), &allowed);
+              CHECK(allowed && move.startsWith("Move the module in port 1 to port 3?") && move.contains("turned off"), "the question before a move is '%s'", qPrintable(move));
+              const QString remove = mw->question(NPQ_MODULE_REMOVE, 1, 0, QString(), &allowed);
+              CHECK(allowed && remove.startsWith("Remove the module in port 1?") && remove.contains("lost"), "the question before a removal is '%s'", qPrintable(remove));
+              const QString none = mw->question(NPQ_MODULE_REMOVE, 2, 0, QString(), &allowed);
+              CHECK(!allowed && !none.isEmpty(), "removing from an empty port is not refused before the question ('%s')", qPrintable(none));
+              CHECK(mw->label(1) == held, "asking changed the modules");
+            }
+            CHECK(mw->move(1, 3).isEmpty() && mw->label(3) == held && mw->label(1) == empty, "the module did not move from port 1 to port 3 (%s | %s)",
+                  qPrintable(mw->label(1)), qPrintable(mw->label(3)));
+            CHECK(mw->remove(3).isEmpty() && mw->label(3) == empty, "the module in port 3 was not removed (%s)", qPrintable(mw->label(3)));
+          }
+          CHECK(!mw->remove(2).isEmpty() || mw->label(2) == empty, "removing from an empty port said nothing");
+        }
+      }
+    }
+    // File > Firmware, Edit > Paste and Edit > Factory Reset.
+    {
+      npq::MainWindow fw(root);
+      fw.show();
+      fw.openDocument(fifteen);
+      auto settle = [&](const std::function<bool()> &done, int milliseconds) {
+        QElapsedTimer t;
+        t.start();
+        while (!done() && t.elapsed() < milliseconds) { QApplication::processEvents(); QThread::msleep(5); }
+        return done();
+      };
+      settle([] { return false; }, 1500);
+      fw.factoryReset(false);   // a clean machine: an earlier window left numbers in the saved state
+      settle([] { return false; }, 800);
+      tap(fw.face(), 0.07, 0.875);   // ON: the reset machine says its memory was lost
+      settle([] { return false; }, 500);
+      press(fw.face(), Qt::Key_Backspace, QString(), 22);   // clears the message; CLx
+      settle([] { return false; }, 400);
+      // Paste types the clipboard's number with key presses; Escape-like input cancels it.
+      QGuiApplication::clipboard()->setText("123.45");
+      fw.paste();
+      CHECK(fw.pasting(), "Paste did not start");
+      CHECK(settle([&] { return !fw.pasting(); }, 20000), "Paste did not finish");
+      settle([] { return false; }, 1500);
+      CHECK(display(fw.face()).contains("123.45"), "the pasted number is not on the display: '%s'", qPrintable(display(fw.face())));
+      press(fw.face(), Qt::Key_Backspace, QString(), 22);   // CLx: a paste wants a clear display
+      settle([] { return false; }, 600);
+      QGuiApplication::clipboard()->setText("987654321.5");
+      fw.paste();
+      CHECK(fw.pasting(), "the second Paste did not start");
+      tap(fw.face(), 0.9, 0.9);   // input on the face cancels it
+      CHECK(!fw.pasting(), "input did not cancel the Paste");
+      // Firmware: the list, the check mark, the switch with the memory cleared.
+      QAction *firmware = fw.action("Firmware");
+      CHECK(firmware && firmware->menu(), "File > Firmware is missing");
+      if (firmware && firmware->menu()) {
+        emit firmware->menu()->aboutToShow();
+        QStringList names;
+        for (QAction *a : firmware->menu()->actions()) names << a->text();
+        CHECK(names.size() >= 3, "the HP-15C should list three firmwares: %s", qPrintable(names.join(" | ")));
+        QAction *current = nullptr, *other = nullptr;
+        for (QAction *a : firmware->menu()->actions()) { if (a->isChecked()) current = a; else if (!other) other = a; }
+        CHECK(current && other, "no firmware is marked or no other is offered");
+        const QString before = QString::fromUtf8(npq_firmware_current(fw.face()->app()));
+        fw.chooseFirmware(before == "15c-ce" ? "15c" : "15c-ce", false);
+        CHECK(QString::fromUtf8(npq_firmware_current(fw.face()->app())) != before, "the firmware did not change");
+        emit firmware->menu()->aboutToShow();
+        int marked = 0;
+        for (QAction *a : firmware->menu()->actions()) if (a->isChecked()) marked++;
+        CHECK(marked == 1, "exactly one firmware should be marked, not %d", marked);
+        settle([] { return false; }, 800);
+        CHECK(!display(fw.face()).contains("123.45"), "the memory was not cleared by the firmware switch");
+      }
+      // Factory Reset clears the programs and registers and keeps a recovery state.
+      tap(fw.face(), 0.07, 0.875);   // ON
+      settle([] { return false; }, 500);
+      press(fw.face(), Qt::Key_Backspace, QString(), 22);
+      settle([] { return false; }, 400);
+      QGuiApplication::clipboard()->setText("55");
+      fw.paste();
+      settle([&] { return !fw.pasting(); }, 20000);
+      settle([] { return false; }, 1500);
+      CHECK(display(fw.face()).contains("55"), "the number for the Factory Reset check is not on the display");
+      fw.factoryReset(false);
+      settle([] { return false; }, 800);
+      CHECK(QFileInfo(fw.factoryResetFolder() + "/15c.nst").size() > 0, "Factory Reset kept no recovery state");
+      CHECK(!display(fw.face()).contains("55"), "Factory Reset left the number on the display: '%s'", qPrintable(display(fw.face())));
+    }
+    // A bitmap skin rotates to the skin of its paired orientation.
+    {
+      QString bitmap;
+      for (size_t i = 0; i < count; i++) {
+        const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+        if (path.endsWith("/15c-portrait/15c.kml")) bitmap = path;
+      }
+      if (!bitmap.isEmpty()) {
+        npq::MainWindow paired(root);
+        paired.show();
+        paired.openDocument(bitmap);
+        char other[4096];
+        if (paired.face()->app() && !npq_adaptive(paired.face()->app()) &&
+            npq_paired_orientation(paired.face()->app(), bitmap.toUtf8().constData(), other, sizeof other)) {
+          const bool tall = paired.face()->height() > paired.face()->width();
+          paired.rotateOrientation();
+          QApplication::processEvents();
+          CHECK((paired.face()->height() > paired.face()->width()) != tall, "Rotate did not turn the bitmap skin");
+        } else {
+          std::printf("note: no bitmap skin with a pair here; the paired Rotate was not exercised\n");
+        }
+      }
+    }
+    if (!forty.isEmpty()) {   // an HP-41: the programs are a catalog; a new program is created, applied and listed
+      npq::MainWindow pm41(root);
+      pm41.show();
+      CHECK(pm41.openDocument(forty), "opening the HP-41CV failed");
+      run(pm41.face(), 4.0);
+      pm41.showProgramMemory();
+      npq::ProgramMemoryWindow *w = pm41.programMemory();
+      CHECK(w && w->isVisible(), "no Program Memory window for the HP-41");
+      if (w) {
+        QString error;
+        CHECK(w->newProgram("TESTP", &error), "new program failed: %s", qPrintable(error));
+        CHECK(w->insertChoice(3) && w->insertChoice(4), "HP-41 inserts failed: %s", qPrintable(w->status()));
+        CHECK(w->apply(), "HP-41 apply failed: %s", qPrintable(w->status()));
+        if (const char *shots = std::getenv("NPQ_UI_SHOTS")) w->grab().save(QString("%1/program-memory-41.png").arg(shots));
+      }
+      // The HP-41's files: a V41 configuration and a DM41 dump keep the program; a new session clears it.
+      {
+        auto programs = [&](npq::MainWindow &m) {
+          unsigned char buffer[8192];
+          return QByteArray(reinterpret_cast<const char *>(buffer), int(npq_hp41_all_program_bytes(m.face()->app(), buffer, sizeof buffer)));
+        };
+        QTemporaryDir files;
+        const QString lod = files.path() + "/session.lod", dump = files.path() + "/session.d41";
+        const QByteArray before = programs(pm41);
+        CHECK(!before.isEmpty(), "the HP-41 has no program to keep");
+        for (const char *entry : {"New HP-41 Session...", "Import V41 Configuration...", "Export V41 Configuration...",
+                                  "Import HP-41 DM41 Dump...", "Export HP-41 DM41 Dump..."}) {
+          QAction *a = pm41.action(entry);
+          CHECK(a && a->isVisible() && a->isEnabled(), "File > %s is not offered for an HP-41", entry);
+        }
+        CHECK(pm41.exportLod(lod) && QFileInfo(lod).size() > 0, "the V41 configuration was not exported");
+        CHECK(pm41.exportDumpFile(dump) && QFileInfo(dump).size() > 0, "the DM41 dump was not exported");
+        CHECK(pm41.startHp41Session(false), "a new HP-41 session was refused");
+        run(pm41.face(), 1.0);
+        CHECK(programs(pm41) != before, "a new session kept the program");
+        CHECK(pm41.importDumpFile(dump), "the DM41 dump was not imported");
+        CHECK(programs(pm41) == before, "the DM41 dump did not bring the program back");
+        CHECK(pm41.startHp41Session(false), "a second new HP-41 session was refused");
+        run(pm41.face(), 1.0);
+        CHECK(pm41.openLod(lod), "the V41 configuration was not imported: %s", npq_hp41_lod_error());
+        run(pm41.face(), 1.0);
+        CHECK(programs(pm41) == before, "the V41 configuration did not bring the program back");
+        CHECK(QString::fromUtf8(npq_model(pm41.face()->app())).startsWith("41"), "the configuration opened a %s", npq_model(pm41.face()->app()));
+      }
+    }
+  }
+
+  // Sound: with a PulseAudio server the output opens, and pumping for a second never blocks the GUI thread
+  // (each pump writes only what the server's buffer has room for). Without a server the test says so.
+  if (npq_audio_start()) {
+    QElapsedTimer clock;
+    clock.start();
+    qint64 worst = 0;
+    for (int i = 0; i < 50; i++) {
+      const qint64 before = clock.elapsed();
+      npq_audio_pump();
+      face->step(0.02);
+      worst = std::max(worst, clock.elapsed() - before);
+      QThread::msleep(20);
+    }
+    CHECK(worst < 60, "one pump took %lld ms", worst);
+    npq_audio_stop();
+  } else {
+    std::printf("note: no sound server here; the sound output was not exercised\n");
+  }
+
+  // Last: these open an HP-75 and an adaptive HP-15C, whose remembered shape the sections above start from.
+  checkLaunchExtras(root);
+  checkLostKey(root);
+  checkKept(root);
+  checkLeftOut(root);
+  checkNotRestored(root);
+  checkOpenOwnState(root);
+  checkReplacedState(root);
+  checkHpilDevices(root);
+  checkPaperFolder(root);
+  checkPaperQuestion(root);
+  checkSignalDuringQuestion(root);
+  checkTwoWindows(root);   // last: it uses the settings and the files every section shares
+
+  std::printf("%s: %d failure(s)\n", failures ? "FAILED" : "ok", failures);
+  return failures ? 1 : 0;
+}

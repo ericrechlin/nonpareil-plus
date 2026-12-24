@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Check HP-41 program selection and complete editable rows against the running ROM."""
+import base64
+import sys
+from pathlib import Path
+
+from web_test_support import (Checks, arguments, chromium, new_page,
+                              open_model, served)
+
+check = Checks()
+HERE = Path(__file__).resolve().parent
+FIXTURES = HERE.parent / 'tests' / 'fixtures' / 'hp41pm'
+def import_raws(page, **files):
+    encoded = [[name, base64.b64encode(data).decode('ascii')] for name, data in files.items()]
+    return page.evaluate("""files => {
+      const m = window.nonpareilTest.module();
+      return files.map(([name, data]) => {
+        const path = '/' + name + '.raw';
+        m.FS.writeFile(path, Uint8Array.from(atob(data), c => c.charCodeAt(0)));
+        const pointer = m._malloc(m.lengthBytesUTF8(path) + 1);
+        m.stringToUTF8(path, pointer, m.lengthBytesUTF8(path) + 1);
+        try { return m.UTF8ToString(m._npw_raw_import(pointer)); }
+        finally { m._free(pointer); }
+      });
+    }""", encoded)
+
+
+def rows_text(page):
+    return page.evaluate("""() => [...document.querySelectorAll('#progmem-rows tr')]
+      .map(tr => [Number(tr.cells[0].textContent), tr.cells[2].textContent].join('\\t')).join('\\n')""")
+
+
+def main():
+    args = arguments(__doc__)
+    with served(args.url) as base, chromium() as browser:
+        page = new_page(browser, base)
+        open_model(page, '41cx')
+        page.click('#tabs button[data-tab="programs"]')
+        page.wait_for_timeout(300)
+
+        # Empty memory: the tab is there, read-only, with no programs.
+        state = page.evaluate("""() => ({
+          editRow: document.getElementById('progmem-edit-row').hidden,
+          apply: document.getElementById('progmem-apply').getBoundingClientRect().height > 0,
+          selector: document.getElementById('hp41-programs').options.length,
+          status: document.getElementById('progmem-status').textContent})""")
+        check('empty-memory-editor',
+              not state['editRow'] and state['apply'] and state['selector'] == 0
+              and 'No programs' in state['status'], state)
+
+        # Import two RAWs through the page's own import path (the same
+        # npw_raw_import the Files tab drives), from embedded fixture bytes.
+        page.wait_for_timeout(1500)            # let the boot settle first
+        imported = import_raws(page, unnamed=(FIXTURES / 'unnamed.raw').read_bytes(),
+                               named=(FIXTURES / 'two-programs.raw').read_bytes())
+        check('raw-imports', all('mported' in message for message in imported),
+              imported)
+        page.click('#tabs button[data-tab="programs"]')
+        page.wait_for_timeout(300)
+        options = page.evaluate(
+            """() => [...document.getElementById('hp41-programs').options]
+                   .map(o => o.textContent)""")
+        check('catalog-lists-every-program',
+              len(options) == 3 and options[0].startswith('(unnamed) #1')
+              and options[1].startswith('AA') and options[2].startswith('BB'),
+              options)
+
+        # The selected program's steps, in the ROM's display forms.
+        state_before = page.evaluate("""() => ({
+          display: window.nonpareilTest.module().UTF8ToString(
+            window.nonpareilTest.module()._npw_display_text()),
+          rows: document.getElementById('progmem-rows').children.length})""")
+        page.select_option('#hp41-programs', '1')       # AA
+        page.wait_for_timeout(200)
+        listing = rows_text(page)
+        want = '1\tLBL "AA"\n2\t1.5 E-3\n3\tSTO 05\n4\tGTO 03\n5\tEND'
+        check('AA-listing', listing == want, listing)
+        page.select_option('#hp41-programs', '2')       # BB
+        page.wait_for_timeout(200)
+        listing = rows_text(page)
+        check('BB-listing-text-step',
+              '2\t"MSG"' in listing and '3\tRCL IND T' in listing
+              and '4\tFIX 4' in listing, listing)
+
+        # Reading is a view: the calculator display and step count did not
+        # move (the AA read before BB left state_before's display intact).
+        state_after = page.evaluate("""() => window.nonpareilTest.module()
+          .UTF8ToString(window.nonpareilTest.module()._npw_display_text())""")
+        check('reading-preserves-the-calculator',
+              state_after == state_before['display'],
+              (state_before['display'], state_after))
+
+        page.click('#progmem-new')
+        page.locator('#progmem-new-dialog').get_by_role('button', name='Create').click()
+        check('blank-name-starts-with-END', rows_text(page) == '1\tEND', rows_text(page))
+        page.click('#progmem-apply')
+        check('unnamed-draft-stays-selectable-after-apply',
+              page.locator('#hp41-programs option:checked').text_content().startswith('(unnamed) #4')
+              and rows_text(page) == '1\tEND', rows_text(page))
+
+        # Keyboard access to the new controls.
+        page.click('.panel:not([hidden]) .panel-close')
+        page.keyboard.press('Tab')
+        focused = page.evaluate(
+            '() => document.activeElement.id || document.activeElement.tagName')
+        check('program-selector-reaches-focus', focused != 'BODY', focused)
+        page.screenshot(path=str(args.output / 'hp41-program-memory-41cx.png'))
+
+        # A non-41 model keeps the editable viewer.
+        open_model(page, '15c')
+        page.click('#tabs button[data-tab="programs"]')
+        page.wait_for_timeout(300)
+        state = page.evaluate("""() => ({
+          editRow: !document.getElementById('progmem-edit-row').hidden,
+          selector: document.getElementById('hp41-programs').options.length,
+          header: document.querySelector('#tab-programs thead').textContent})""")
+        check('other-models-keep-the-editor',
+              state['editRow'] and 'Key code' in state['header'], state)
+
+        # Each stress case starts with empty firmware memory.
+        page = new_page(browser, base)
+        open_model(page, '41cx')
+        page.wait_for_timeout(1500)
+        header, end = bytes.fromhex('C0 00 F4 00'), bytes.fromhex('C0 00 0D')
+        catalog = b''.join(header + f'P{i:02}'.encode('ascii') + b'\x25' + end
+                           for i in range(1, 71))
+        imported = import_raws(page, catalog=catalog)
+        check('catalog-import', all('mported' in message for message in imported), imported)
+        page.click('#tabs button[data-tab="programs"]')
+        select = page.locator('#hp41-programs')
+        check('catalog-beyond-64-programs', select.locator('option').count() == 70,
+              select.locator('option').count())
+        if select.locator('option').count() == 70:
+            select.select_option('69')
+            check('last-program-selectable', rows_text(page).startswith('1\tLBL "P70"'))
+
+        page = new_page(browser, base)
+        open_model(page, '41cx')
+        page.wait_for_timeout(1500)
+        imported = import_raws(page, long=header + b'BIG' + bytes.fromhex('A7 43') * 750 + end)
+        check('long-program-import', all('mported' in message for message in imported), imported)
+        page.click('#tabs button[data-tab="programs"]')
+        rows = rows_text(page)
+        check('complete-long-program', len(rows) > 6144 and len(rows.splitlines()) == 752 and
+              rows.startswith('1\tLBL "BIG"') and rows.endswith('752\tEND'),
+              (len(rows), len(rows.splitlines()), rows[-40:]))
+        check('no-page-errors', not page.errors, page.errors)
+    return check.finish()
+
+
+if __name__ == '__main__':
+    sys.exit(main())

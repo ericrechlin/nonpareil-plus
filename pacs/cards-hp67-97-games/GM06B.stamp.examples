@@ -1,0 +1,88 @@
+# Games Pac I, Space War card 2 (SPACE WAR 2, GA1-06A2), listing L06-03/04 (PDF 154-155).
+# Example "From the log of the NPR Kittyhawk", PDF 39-44 (manual 06-06..06-11), card-2 steps.
+# SET STATUS (L06-04): flags 0-3 off, DEG, FIX 2.
+#
+# CARD RELATIONSHIP. Card 1 (GM06A) holds START (A), LONG SCAN (C), MOVE (E), ->DAYS (a);
+# card 2 (GM06B) holds SHORT SCN (A), TORP (C), PHASR (D), DOCK (E), ->EN.TORP (a). Both are
+# two-sided 224-step cards; the player reloads them alternately and all state lives in the
+# data registers, which a program-card load does not clear:
+#   A,B,C Alglog positions QQ.SS (-1 once destroyed, card 2 steps 100/160)
+#   D Base QQ.SS, E Kittyhawk QQ.SS (written by card 1 START and MOVE step 198)
+#   R4 = 10 (card 1 only), R6 energy, R7 torpedoes, R9 Alglogs left (set by card 1 START,
+#   changed by card 2), R8 stardays (card 1 only); R0-R3, R5 are per-routine scratch;
+#   card 2 short scan uses S0-S9 (via P<->S) for the ten rows.
+# Card 2 therefore needs A-E, R6, R7, R9 from card 1. This single-card scenario recreates that
+# state by keying it into the registers (store), instead of loading card 1:
+#   R6=1000, R7=3, R9=3: initial values stated on PDF 35-37 and set by card 1 steps 024-029.
+#   E (KH): the published card-1 outputs 5.62 (PDF 41), 15.62 (PDF 41), 15.68 (PDF 42),
+#     65.68 (PDF 43), re-keyed before each card-2 step that follows a card-1 move.
+#   C=5.03 (Alglog in Q05 S03, PDF 41), D=15.69 (Base Q15 S69, PDF 42), A=65.43 (Alglog Q65
+#     S43, PDF 44) are published. B=36.01 is NOT published: it is the third Alglog position
+#     produced by GM06A START with the published seed .63154897 on the HP-97 ROM (recalled
+#     after "key A" in a scratch probe; A/C/D/E there were 65.43/5.03/15.69/50.53, matching the
+#     manual). Q36 lies outside every scanned quadrant in the example, so it cannot change any
+#     published output; it is recorded here only so the state equals the real card chain.
+# These stores should be replaced with the real chain (see the CARD CHAIN comment block
+# at the end of GM06A.examples): card 1 load, A/C/E..., card 2 load, A/C, card 1, E, card 2, A, ...
+key DEG
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+input 1000
+store 6
+input 3
+store 7
+store 9
+input 65.43
+store A
+input 36.01
+store B
+input 5.03
+store C
+input 15.69
+store D
+# After card 1 "45 CHS ENTER 2 sqrt(x) E -> 5.62" (PDF 41).
+input 5.62
+store E
+# PDF 41: load SW2, A -> ten rows; row 6 0.030000000*** (KH in S62), last row
+# 0.004000000*** (Alglog in S03) stays in X (DSP9).
+key A
+expect 0.004000000
+# PDF 41: fire a torpedo in direction -80: 80 CHS C -> 2.000000000 (2 Alglogs left).
+input 80
+key CHS
+key C
+expect 2.000000000
+# After card 1 "90 ENTER 1 E -> 15.62" (PDF 41).
+input 15.62
+store E
+# PDF 42: load SW2, A -> ten rows; row 6 0.030000007*** (KH in S62, Base in S69),
+# last row 0.000000000***.
+key A
+expect 0.000000000
+# After card 1 "0 ENTER .6 E -> 15.68" (PDF 42).
+input 15.68
+store E
+# PDF 43: dock. Load SW2, E -> 1000.3 (energy, torpedoes replenished).
+key E
+expect 1000.3
+# After card 1 "90 ENTER 5 E -> 65.68" (PDF 43) and C long scan (PDF 44).
+input 65.68
+store E
+# PDF 44: load SW2, A -> ten rows; 0.000000030*** (KH in S68), 0.004000000*** (Alglog in S43),
+# last row 0.000000000***.
+key A
+expect 0.000000000
+# PDF 44: use phasers, 200 D -> 1.000000000 (1 Alglog left).
+input 200
+key D
+expect 1.000000000
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 2
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

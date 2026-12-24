@@ -1,0 +1,90 @@
+# Games Pac I, Space War card 1 (SPACE WAR 1, GA1-06A1), listing L06-01/02 (PDF 152-153).
+# Example "From the log of the NPR Kittyhawk", PDF 39-44 (manual 06-06..06-11).
+# Deterministic: published seed .63154897; positions come from the program's own generator.
+# This file runs only the card-1 steps of the example, in order, on card 1 alone. The card-2
+# steps in between (short scans, torpedo, dock; see GM06B.examples and the chain comment below)
+# do not touch R4, R8 or E, and the only card-1 register they change (the destroyed Alglog
+# register set to -1 by the torpedo, card 2 step 100) is in Q05, outside every later card-1
+# move target and long scan, so the published card-1 outputs do not depend on them.
+# SET STATUS (L06-02): flags 0-3 off, DEG, FIX 2.
+key DEG
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+# PDF 39: .63154897 A -> 50.53 (KH position).
+input .63154897
+key A
+expect 50.53
+# PDF 39: C -> 60.00400400***, 50.00400400***, 40.00400400*** (long scan); the last printed
+# line stays in X (DSP8).
+key C
+expect 40.00400400
+# PDF 40: move in direction -45: 45 CHS ENTER 5.5 E -> 14.62 (new position).
+input 45
+key CHS
+key ENTER
+input 5.5
+key E
+expect 14.62
+# PDF 40: C -> 24.00400400***, 14.00400401***, 4.00400410***.
+key C
+expect 4.00400410
+# PDF 41: move to Q05: 45 CHS ENTER 2 sqrt(x) E -> 5.62.
+input 45
+key CHS
+key ENTER
+input 2
+press 31,54/54
+key E
+expect 5.62
+# [card 2 on PDF 41: A short scan; 80 CHS C -> 2.000000000 (torpedo)]
+# PDF 41: load SW1: 90 ENTER 1 E -> 15.62.
+input 90
+key ENTER
+input 1
+key E
+expect 15.62
+# [card 2 on PDF 42: A short scan]
+# PDF 42: load SW1: 0 ENTER .6 E -> 15.68.
+input 0
+key ENTER
+input .6
+key E
+expect 15.68
+# [card 2 on PDF 43: E dock -> 1000.3]
+# PDF 43: load SW1: 90 ENTER 5 E -> 65.68.
+input 90
+key ENTER
+input 5
+key E
+expect 65.68
+# PDF 44: C -> 75.00400400***, 65.00410400***, 55.00400400***.
+key C
+expect 55.00400400
+# [card 2 on PDF 44: A short scan; 200 D -> 1.000000000]
+#
+# ===== CARD CHAIN (comments only, not run here) =====
+# Full PDF 39-44 example with the real card loads. Card 1 = GM06A (SPACE WAR 1, GA1-06A1),
+# card 2 = GM06B (SPACE WAR 2, GA1-06A2); each is two-sided ("Load side 1 and side 2").
+# Registers carry over between loads (see GM06B.examples header for the register map).
+# Both cards' SET STATUS: flags 0-3 off, DEG, FIX 2 (each routine sets its own DSP n).
+#  1 PDF 39  load card 1 (sides 1+2)
+#  2 PDF 39  .63154897 A                -> 50.53
+#  3 PDF 39  C                          -> prints 60.00400400 50.00400400 40.00400400
+#  4 PDF 40  45 CHS ENTER 5.5 E         -> 14.62
+#  5 PDF 40  C                          -> prints 24.00400400 14.00400401 4.00400410
+#  6 PDF 41  45 CHS ENTER 2 sqrt(x) E   -> 5.62
+#  7 PDF 41  load card 2; A             -> prints rows 9..0: 0 0 0 0.030000000 0 0 0 0 0
+#                                          0.004000000 (each 0 = 0.000000000)
+#  8 PDF 41  80 CHS C                   -> 2.000000000
+#  9 PDF 41  load card 1; 90 ENTER 1 E  -> 15.62
+# 10 PDF 42  load card 2; A             -> prints 0 0 0 0.030000007 0 0 0 0 0 0
+# 11 PDF 42  load card 1; 0 ENTER .6 E  -> 15.68
+# 12 PDF 43  load card 2; E             -> 1000.3
+# 13 PDF 43  load card 1; 90 ENTER 5 E  -> 65.68
+# 14 PDF 44  C                          -> prints 75.00400400 65.00410400 55.00400400
+# 15 PDF 44  load card 2; A             -> prints 0 0 0 0.000000030 0 0.004000000 0 0 0 0
+# 16 PDF 44  200 D                      -> 1.000000000
+# HP-67 shows the printed values as PAUSE displays (PDF 44 footnote).

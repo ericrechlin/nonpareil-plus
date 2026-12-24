@@ -1,0 +1,96 @@
+# Surveying Pac, program 18A: Geographic to Transverse Mercator (card SU1-18A1).
+# Example, PDF page 117 (manual 18-02): triangulation station Indian 1947, Idaho West zone.
+# Data card SU1-18A3 (Mercator Data, Idaho West): register contents from the PREG printouts on
+# L18-05 (PDF p.170), see SU18.data.txt. The secondary bank (C1-C10) is keyed via P⇄S; the
+# primary T1-T6 are keyed (T5 as the 10-digit Table 2 value .9999333333, PDF p.120, which the
+# FIX 9 printout shows rounded as 0.999933333; keyed without the leading 0 because "0." counts
+# toward the 10-digit entry limit), written to a data card side through the ROM
+# (WDTA + data write), cleared and read back.
+# Explicit state: flags 0-3 clear, FIX 4, DEG (manual SET STATUS L18-02).
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+fix 4
+key DEG
+press 31,42/16,-51
+input 3917.4
+store 0
+input 30.92241724
+store 1
+input 0.006768658
+store 2
+input 4.483344
+store 3
+input 25.52381
+store 4
+input 101.2794065
+store 5
+input 1052.893882
+store 6
+input 0.006814785
+store 7
+input 881.749162
+store 8
+input 3.28083333
+store 9
+press 31,42/16,-51
+input 500000
+store 0
+input 416700
+store 1
+input 2491
+store 2
+input 18.35156
+store 3
+input .9999333333
+store 4
+input 0.3806227
+store 5
+key WRITE
+data write
+expect Crd
+key CLX
+press 31,43/16,-53
+recall 0
+expect 0.0000
+data read
+expect Crd
+key CLX
+recall 0
+expect 500000.0000
+recall 1
+expect 416700.0000
+# Example (PDF 117): 48.0750941 A -> prints 48.0751 (phi D.MS); 116.2202592 B -> prints
+# 116.2203 (lambda D.MS). Both are printed only (PRTX 003/008); the display then holds the
+# HMS-> decimal value, which the manual does not publish (see SU18A.outputs).
+input 48.0750941
+key A
+input 116.2202592
+key B
+# C -> 349231.2941 *** x (printed, PRTX 067; stored in R8 per register map), 2357247.284 *** y
+# (PRTX 119, left in the display at R/S 120).
+# Root-accepted difference (same class as NAV06): published y 2357247.284; both ROMs and an
+# independent 10-digit model of the transcription give 2357247.278 (10th significant digit).
+# The ROM value is asserted; program and data are unchanged. x is checked from R8.
+key C
+wait 30000000
+expect 2357247.278
+recall 8
+expect 349231.2941
+# D -> -0.2735 *** delta-alpha (D.MS, printed only, PRTX 197; see SU18A.outputs),
+# 1.0000 *** k (left in the display at R/S 224).
+key D
+wait 30000000
+expect 1.0000
+# Not reproducible here: PDF 118 second run (after Mercator to Geographic, card SU1-18B2,
+# computed phi/lambda left in R6/R7): load Geographic to Mercator, C -> 349231.2940 *** x,
+# 2357247.272 *** y; D -> -0.2735 *** delta-alpha, 1.0000 *** k. Needs the card chain
+# SU18B -> SU18A.
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 4
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

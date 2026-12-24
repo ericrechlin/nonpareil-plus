@@ -1,0 +1,254 @@
+# Files under another license than GPL-2.0-or-later, the license of new work, and all that name Eric Smith as the author:
+# the license each declares, the file, and why it stands here (LICENSING.md, tests/test_license_inventory.py). "none": the
+# file declares no license itself.
+GPL-2.0	COPYING	original, by Eric Smith
+none	CREDITS	original, by Eric Smith
+none	DEBUGGING	original, by Eric Smith
+GPL-3.0-only	android/app/src/main/java/org/nonpareil/plus/V41Bundle.java	follows V41's files
+GPL-2.0	doc/README-upstream.txt	Eric Smith's README
+none	dtd/calcdef-1.0.dtd	original, by Eric Smith
+none	dtd/magcard-1.0.dtd	original, by Eric Smith
+none	dtd/state-1.0.dtd	original, by Eric Smith
+GPL-3.0-only	native/hp41_dump.c	follows V41's text format
+GPL-3.0-only	native/hp41_lod.c	follows V41's LOD format
+GPL-3.0-only	native/hp41_rom.c	follows V41's module format
+GPL-3.0-only	native/hp41_rom.h	follows V41's module format
+GPL-3.0-only	native/hp65_card.c	follows a reference implementation of the HP-65 card
+GPL-3.0-only	native/hp65_card.h	follows a reference implementation of the HP-65 card
+OFL-1.1	native/hp75_screen_font_data.c	fonts
+GPL-3.0-only	native/hpil_serial.c	follows the PIL-Box protocol of ILCtrl
+GPL-3.0-only	native/hpil_serial.h	follows the PIL-Box protocol of ILCtrl
+GPL-3.0-only	native/infrared_udp.c	follows V41's printer transport
+GPL-3.0-only	native/infrared_udp.h	follows V41's printer transport
+GPL-2.0-only	native/paper_text.c	character tables of Eric Smith's src/pick.c
+GPL-3.0-only	native/thermal_serial.c	follows V41's printer output
+GPL-3.0-only	native/trace.h	follows V41's trace
+GPL-3.0-only	native/v41_format.c	follows V41's debugger formats
+GPL-3.0-only	native/v41_format.h	follows V41's debugger formats
+none	ncd/01/patent/01.asm	original, by Eric Smith
+none	ncd/01/patent/01.def	original, by Eric Smith
+none	ncd/10c/10c.ncd.tmpl	original, by Eric Smith
+none	ncd/11c/11c.ncd.tmpl	original, by Eric Smith
+none	ncd/12c/12c-improved.ncd.tmpl	from Eric Smith's ncd/12c/12c.ncd.tmpl
+none	ncd/12c/12c.ncd.tmpl	original, by Eric Smith
+none	ncd/15c/15c-192.ncd.tmpl	original, by Eric Smith
+none	ncd/15c/15c-ce.ncd.tmpl	from Eric Smith's ncd/15c/15c.ncd.tmpl
+none	ncd/15c/15c.ncd.tmpl	original, by Eric Smith
+none	ncd/16c-extended/16c-extended.ncd.tmpl	from Eric Smith's ncd/16c/16c.ncd.tmpl
+none	ncd/16c/16c-plus.ncd.tmpl	from Eric Smith's ncd/16c/16c.ncd.tmpl
+none	ncd/16c/16c.ncd.tmpl	original, by Eric Smith
+none	ncd/19c-29c/19c-old.obj	original, by Eric Smith
+none	ncd/19c-29c/19c.asm	original, by Eric Smith
+none	ncd/19c-29c/19c.ncd.tmpl	original, by Eric Smith
+none	ncd/19c-29c/19c29c.asm	original, by Eric Smith
+none	ncd/19c-29c/19c29cq3.asm	original, by Eric Smith
+none	ncd/19c-29c/19cb1.asm	original, by Eric Smith
+none	ncd/19c-29c/29c.asm	original, by Eric Smith
+none	ncd/19c-29c/29c.ncd.tmpl	original, by Eric Smith
+none	ncd/21/21.asm	original, by Eric Smith
+none	ncd/21/21.ncd.tmpl	original, by Eric Smith
+none	ncd/22/22.asm	original, by Eric Smith
+none	ncd/22/22.ncd.tmpl	original, by Eric Smith
+none	ncd/25-25c/25-old.obj	original, by Eric Smith
+none	ncd/25-25c/25.asm	original, by Eric Smith
+none	ncd/25-25c/25.ncd.tmpl	original, by Eric Smith
+none	ncd/25-25c/25c.ncd.tmpl	from Eric Smith's ncd/25-25c/25.ncd.tmpl
+none	ncd/27/27.asm	original, by Eric Smith
+none	ncd/27/27.ncd.tmpl	original, by Eric Smith
+none	ncd/35/35-early.asm	original, by Eric Smith
+none	ncd/35/35-early.ncd.tmpl	original, by Eric Smith
+none	ncd/35/35.asm	original, by Eric Smith
+none	ncd/35/35.ncd.tmpl	original, by Eric Smith
+none	ncd/41c/41-gff.rom	original, by Eric Smith
+none	ncd/41c/41-nfldcc.rom	original, by Eric Smith
+none	ncd/41c/41c.ncd.tmpl	original, by Eric Smith
+none	ncd/41c/41cv.ncd.tmpl	original, by Eric Smith
+none	ncd/41c/41cx.ncd.tmpl	original, by Eric Smith
+none	ncd/45/45-early.ncd.tmpl	original, by Eric Smith
+none	ncd/45/45.ncd.tmpl	original, by Eric Smith
+none	ncd/55/55.asm	original, by Eric Smith
+none	ncd/55/55.ncd.tmpl	original, by Eric Smith
+none	ncd/65/65-patent.asm	original, by Eric Smith
+GPL-3.0-only	ncd/65/65.asm	original, by Eric Smith
+none	ncd/65/65.ncd.tmpl	original, by Eric Smith
+none	ncd/67-97/67.asm	original, by Eric Smith
+none	ncd/67-97/67.ncd.tmpl	original, by Eric Smith
+none	ncd/67-97/6797.asm	original, by Eric Smith
+none	ncd/67-97/6797cr.asm	original, by Eric Smith
+none	ncd/67-97/67b1.asm	original, by Eric Smith
+none	ncd/67-97/97-old.obj	original, by Eric Smith
+none	ncd/67-97/97.asm	original, by Eric Smith
+none	ncd/67-97/97.ncd.tmpl	original, by Eric Smith
+none	ncd/67-97/97b1.asm	original, by Eric Smith
+none	ncd/70/70.ncd.tmpl	original, by Eric Smith
+none	ncd/80/80.asm	original, by Eric Smith
+none	ncd/80/80.ncd.tmpl	original, by Eric Smith
+none	ncd/91/91.asm	original, by Eric Smith
+none	ncd/91/91.ncd.tmpl	original, by Eric Smith
+none	ncd/92/92.asm	original, by Eric Smith
+none	ncd/92/92.ncd.tmpl	original, by Eric Smith
+none	ncd/95c/95c-clr.asm	passages of Eric Smith's ncd/67-97/6797.asm
+none	ncd/95c/95c-dsp.asm	passages of Eric Smith's ncd/67-97/97.asm
+none	ncd/95c/95c-prt.asm	passages of Eric Smith's ncd/67-97/97.asm
+none	ncd/95c/95c-stat.asm	passages of Eric Smith's ncd/67-97/6797.asm
+none	ncd/95c/95c.asm	from Eric Smith's HP-97 sources in ncd/67-97
+none	ncd/95c/95c.ncd.tmpl	from Eric Smith's ncd/67-97/97.ncd.tmpl
+GPL-3.0-only	ncd/spice/1820-2105.asm	original, by Eric Smith
+none	ncd/spice/1820-2105.inc	original, by Eric Smith
+GPL-3.0-only	ncd/spice/1820-2122.asm	original, by Eric Smith
+none	ncd/spice/1820-2122.inc	original, by Eric Smith
+GPL-3.0-only	ncd/spice/1820-2162.asm	original, by Eric Smith
+none	ncd/spice/1820-2162.inc	original, by Eric Smith
+GPL-3.0-only	ncd/spice/31e.asm	original, by Eric Smith
+GPL-3.0-only	ncd/spice/31e.ncd.tmpl	original, by Eric Smith
+GPL-3.0-only	ncd/spice/32e.asm	original, by Eric Smith
+GPL-3.0-only	ncd/spice/32e.ncd.tmpl	original, by Eric Smith
+GPL-3.0-only	ncd/spice/33c.asm	original, by Eric Smith
+GPL-3.0-only	ncd/spice/33c.ncd.tmpl	original, by Eric Smith
+GPL-3.0-only	ncd/spice/33e.asm	original, by Eric Smith
+GPL-3.0-only	ncd/spice/33e.ncd.tmpl	original, by Eric Smith
+GPL-3.0-only	ncd/spice/34c.asm	original, by Eric Smith
+GPL-3.0-only	ncd/spice/34c.ncd.tmpl	original, by Eric Smith
+GPL-3.0-only	ncd/spice/37e.asm	original, by Eric Smith
+GPL-3.0-only	ncd/spice/37e.ncd.tmpl	original, by Eric Smith
+GPL-3.0-only	ncd/spice/38c.asm	original, by Eric Smith
+GPL-3.0-only	ncd/spice/38c.ncd.tmpl	original, by Eric Smith
+GPL-3.0-only	ncd/spice/38e.asm	original, by Eric Smith
+GPL-3.0-only	ncd/spice/38e.ncd.tmpl	original, by Eric Smith
+GPL-2.0-only	nui/classic/35/35-early.kml	original, by Eric Smith
+GPL-2.0-only	nui/classic/35/35-later.kml.in	segments and scancodes of Eric Smith's skin
+GPL-2.0-only	nui/classic/35/35.kml	original, by Eric Smith
+GPL-2.0-only	nui/classic/45/45-early.kml	original, by Eric Smith
+GPL-2.0-only	nui/classic/45/45.kml	original, by Eric Smith
+GPL-2.0-only	nui/classic/55/55.kml	original, by Eric Smith
+GPL-2.0-only	nui/classic/65/65.kml	segments and scancodes of Eric Smith's skins
+GPL-2.0-only	nui/classic/67/67.kml	original, by Eric Smith
+GPL-2.0-only	nui/classic/70/70.kml	original, by Eric Smith
+GPL-2.0-only	nui/classic/80/80.kml	original, by Eric Smith
+GPL-2.0-only	nui/nut/41c/41c.kml	original, by Eric Smith
+GPL-2.0-only	nui/nut/41c/41cv.kml	original, by Eric Smith
+GPL-2.0-only	nui/nut/41c/41cx.kml	original, by Eric Smith
+GPL-2.0-only	nui/spice/31e/31e.kml	original, by Eric Smith
+GPL-2.0-only	nui/spice/32e/32e.kml	original, by Eric Smith
+GPL-2.0-only	nui/spice/33/33c.kml	original, by Eric Smith
+GPL-2.0-only	nui/spice/33/33e.kml	original, by Eric Smith
+GPL-2.0-only	nui/spice/34c/34c.kml	original, by Eric Smith
+GPL-2.0-only	nui/spice/37e/37e.kml	original, by Eric Smith
+GPL-2.0-only	nui/spice/38/38c.kml	original, by Eric Smith
+GPL-2.0-only	nui/spice/38/38e.kml	original, by Eric Smith
+GPL-2.0-only	nui/sting/19c/19c.kml	original, by Eric Smith
+GPL-2.0-only	nui/topcat/91/91.kml	original, by Eric Smith
+GPL-2.0-only	nui/topcat/92/92.kml	original, by Eric Smith
+GPL-2.0-only	nui/topcat/97/97.kml	original, by Eric Smith
+GPL-2.0-only	nui/voyager/10c/10c.kml	original, by Eric Smith
+GPL-2.0-only	nui/voyager/11c/11c.kml	original, by Eric Smith
+GPL-2.0-only	nui/voyager/12c/12c.kml	original, by Eric Smith
+GPL-2.0-only	nui/voyager/15c-192/15c-192.kml	original, by Eric Smith
+GPL-2.0-only	nui/voyager/15c/15c.kml	original, by Eric Smith
+GPL-2.0-only	nui/voyager/16c/16c-extended.kml	from Eric Smith's nui/voyager/16c/16c.kml
+GPL-2.0-only	nui/voyager/16c/16c.kml	original, by Eric Smith
+GPL-2.0-only	nui/woodstock/21/21.kml	original, by Eric Smith
+GPL-2.0-only	nui/woodstock/22/22.kml	original, by Eric Smith
+GPL-2.0-only	nui/woodstock/25/25.kml	original, by Eric Smith
+GPL-2.0-only	nui/woodstock/25/25c.kml	segments and scancodes of Eric Smith's skin
+GPL-2.0-only	nui/woodstock/27/27.kml	original, by Eric Smith
+GPL-2.0-only	nui/woodstock/29c/29c.kml	original, by Eric Smith
+none	other/tests/woodstock/flagout/flagout.asm	original, by Eric Smith
+none	other/tests/woodstock/keyscan/keyscan-pik.asm	original, by Eric Smith
+none	other/tests/woodstock/keyscan/keyscan.asm	original, by Eric Smith
+none	other/util/spice-crc/Makefile	original, by Eric Smith
+none	other/util/spice-crc/crc.c	original, by Eric Smith
+none	other/util/spice-crc/gencrc.c	original, by Eric Smith
+GPL-2.0-only	src/arch.c	original, by Eric Smith
+GPL-3.0-only	src/arch.h	original, by Eric Smith
+GPL-3.0-only	src/asm.c	original, by Eric Smith
+GPL-3.0-only	src/asm.h	original, by Eric Smith
+GPL-3.0-only	src/asm_cond.c	original, by Eric Smith
+GPL-2.0-only	src/asm_cond_l.l	original, by Eric Smith
+GPL-2.0-only	src/asm_cond_y.y	original, by Eric Smith
+GPL-2.0-only	src/asm_l.l	original, by Eric Smith
+GPL-3.0-only	src/asm_y.y	original, by Eric Smith
+GPL-2.0-only	src/build_ncd.c	original, by Eric Smith
+GPL-2.0-only	src/calcdef.c	original, by Eric Smith
+GPL-2.0-only	src/calcdef.h	original, by Eric Smith
+GPL-2.0-only	src/casm_l.l	original, by Eric Smith
+GPL-3.0-only	src/casm_y.y	original, by Eric Smith
+GPL-2.0-only	src/chip.c	original, by Eric Smith
+GPL-2.0-only	src/chip.h	original, by Eric Smith
+GPL-2.0-only	src/coconut_lcd.c	original, by Eric Smith
+GPL-2.0-only	src/coconut_lcd.h	original, by Eric Smith
+GPL-2.0-only	src/crc.c	original, by Eric Smith
+GPL-2.0-only	src/crc.h	original, by Eric Smith
+GPL-2.0-only	src/digit_ops.c	original, by Eric Smith
+GPL-2.0-only	src/digit_ops.h	original, by Eric Smith
+GPL-2.0-only	src/dis_classic.c	passages of Eric Smith's src/dis_woodstock.c
+GPL-2.0-only	src/dis_cricket.c	passages of Eric Smith's src/dis_woodstock.c
+GPL-3.0-only	src/dis_nut.c	original, by Eric Smith
+GPL-2.0-only	src/dis_woodstock.c	original, by Eric Smith
+GPL-2.0-only	src/display.h	original, by Eric Smith
+GPL-2.0-only	src/elapsed_time_us.h	original, by Eric Smith
+GPL-2.0-only	src/elapsed_time_us_posix.c	original, by Eric Smith
+none	src/endian.c	original, by Eric Smith
+GPL-2.0-only	src/glib_async_queue_source.h	original, by Eric Smith
+GPL-3.0-only	src/helios.c	original, by Eric Smith
+GPL-2.0-only	src/helios.h	original, by Eric Smith
+GPL-2.0-only	src/helios_chargen.c	original, by Eric Smith
+GPL-2.0-only	src/hepax.c	original, by Eric Smith
+GPL-2.0-only	src/hepax.h	original, by Eric Smith
+OFL-1.1	src/ilvideo/roman8_glyphs.h	font
+BSD-2-Clause	src/ilvideo/spleen_extra.h	font
+BSD-2-Clause	src/ilvideo/termfont.h	font
+OFL-1.1	src/ilvideo/terminus_font.h	font
+GPL-2.0-only	src/keyboard.h	original, by Eric Smith
+GPL-2.0-only	src/kml.c	original, by Eric Smith
+GPL-2.0-only	src/kml.h	original, by Eric Smith
+GPL-2.0-only	src/kml_l.l	original, by Eric Smith
+GPL-2.0-only	src/kml_y.y	original, by Eric Smith
+GPL-2.0-only	src/mod1_file.c	original, by Eric Smith
+GPL-2.0-only	src/mod1_file.h	original, by Eric Smith
+GPL-2.0-only	src/modutil.c	original, by Eric Smith
+GPL-3.0-only	src/nasm_l.l	original, by Eric Smith
+GPL-3.0-only	src/nasm_y.y	original, by Eric Smith
+none	src/np_endian.h	Eric Smith's src/endian.h under another name
+GPL-2.0-only	src/phineas.c	original, by Eric Smith
+GPL-2.0-only	src/phineas.h	original, by Eric Smith
+GPL-2.0-only	src/pick.c	original, by Eric Smith
+GPL-2.0-only	src/pick.h	original, by Eric Smith
+GPL-2.0-only	src/platform.c	original, by Eric Smith
+GPL-2.0-only	src/platform.h	original, by Eric Smith
+GPL-2.0-only	src/printer.h	original, by Eric Smith
+GPL-2.0-only	src/proc.c	original, by Eric Smith
+GPL-3.0-only	src/proc.h	original, by Eric Smith
+GPL-2.0-only	src/proc_classic.c	original, by Eric Smith
+GPL-2.0-only	src/proc_classic.h	original, by Eric Smith
+GPL-2.0-only	src/proc_classic_ext_flags.h	original, by Eric Smith
+GPL-2.0-only	src/proc_classic_hp65.inc	worked out with Jacques Laporte's HP-65 simulator
+GPL-2.0-only	src/proc_cricket.c	passages of Eric Smith's src/proc_woodstock.c and src/proc_tmc1500.c
+GPL-2.0-only	src/proc_cricket.h	passages of Eric Smith's src/proc_woodstock.h
+GPL-2.0-only	src/proc_int.h	original, by Eric Smith
+GPL-3.0-only	src/proc_nut.c	original, by Eric Smith
+GPL-3.0-only	src/proc_nut.h	original, by Eric Smith
+GPL-2.0-only	src/proc_woodstock.c	original, by Eric Smith
+GPL-2.0-only	src/proc_woodstock.h	original, by Eric Smith
+GPL-2.0-only	src/proc_woodstock_ext_flags.h	original, by Eric Smith
+GPL-3.0-only	src/proc_woodstock_hp10.inc	follows x11-calc by Mike Turner
+GPL-2.0-only	src/release.c	original, by Eric Smith
+GPL-2.0-only	src/scancode.h	original, by Eric Smith
+Unlicense OR 0BSD	src/sha-256.c	SHA-2 implementation from github.com/amosnier/sha-2
+Unlicense OR 0BSD	src/sha-256.h	SHA-2 implementation from github.com/amosnier/sha-2
+GPL-2.0-only	src/sound.h	original, by Eric Smith
+GPL-2.0-only	src/state_io.h	original, by Eric Smith
+GPL-2.0-only	src/state_read.c	original, by Eric Smith
+GPL-2.0-only	src/state_write.c	original, by Eric Smith
+GPL-2.0-only	src/symtab.c	original, by Eric Smith
+GPL-3.0-only	src/symtab.h	original, by Eric Smith
+GPL-2.0-only	src/util.c	original, by Eric Smith
+GPL-2.0-only	src/util.h	original, by Eric Smith
+GPL-2.0-only	src/voyager_lcd.c	original, by Eric Smith
+GPL-2.0-only	src/voyager_lcd.h	original, by Eric Smith
+GPL-3.0-only	src/wasm.c	original, by Eric Smith
+GPL-2.0-only	src/wasm_l.l	original, by Eric Smith
+GPL-3.0-only	src/wasm_y.y	original, by Eric Smith
+GPL-2.0-only	src/xmlutil.c	original, by Eric Smith
+GPL-2.0-only	src/xmlutil.h	original, by Eric Smith
+GPL-2.0-only	tests/hp95c_paper.h	character table and dot conversion of Eric Smith's src/pick.c

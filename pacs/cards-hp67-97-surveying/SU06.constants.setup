@@ -1,0 +1,62 @@
+# Spiral constants hand-off, stand-in for the real SU05 -> SU06 card chain.
+#
+# Real manual sequence (for the card chain):
+#   PDF 51 (06-02) and PDF 54 (06-05, user instructions step 1):
+#     load side 1 and side 2 of Horizontal Curve Layout (SU05, card SU1-05A);
+#     press f E, then R/S  -> display 6894720.00 ("Spiral constants have now been
+#     loaded into the secondary registers").
+#   In SU05 (listing PDF 136-137): f E = 151 *LBLe, SF0, GTO7 -> 156 *LBL7 ... 160 R/S;
+#   R/S then runs 161 P⇄S, stores 3,-10,-42,216,1320,-9360,-75600,685440,6894720 in
+#   R1-R9, 209 P⇄S (so they land in S1-S9), 210 R/S.
+#   PDF 51 / 54 step 2: then load side 1 and side 2 of Spiral Curve Layout (SU06).
+#   (SU05's card status is FIX 4, which would show 6894720.000 on a 10-digit display;
+#   the manual prints 6894720.00.)
+#
+# Stand-in: the same constants (also in SU06's register map, PDF 138) are stored in
+# R1-R9 and moved to S1-S9 with a keyboard P⇄S. The program is not modified.
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+input 3
+store 1
+input 10
+key CHS
+store 2
+input 42
+key CHS
+store 3
+input 216
+store 4
+input 1320
+store 5
+input 9360
+key CHS
+store 6
+input 75600
+key CHS
+store 7
+input 685440
+store 8
+input 6894720
+store 9
+# P⇄S
+press 31,42/16,-51
+# The display the manual publishes after the constants load (PDF 51), in its FIX 2 form.
+fix 2
+expect 6894720.00
+# Primary R9 is now the old (cleared) secondary S9; S9 holds 6894720.
+recall 9
+expect 0.00
+fix 4
+# PDF 51: 35290.48 ENTER 40 f A -> 35290.4800 (PI); 6 CHS B -> 954.9297 (R)
+input 35290.48
+key ENTER
+input 40
+key a
+expect 35290.4800
+input 6
+key CHS
+key B
+expect 954.9297
+input 300

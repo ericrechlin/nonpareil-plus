@@ -1,0 +1,13 @@
+# Program sources without a license declaration of their own: font, glyph and table data, and three small files
+# of the original. LICENSING.md says what applies.
+native/back_art.c
+native/back_fonts.c
+native/card_fonts.c
+native/dm_font.c
+native/dm_font.h
+native/hp41_display_table.h
+native/hp41_keyboard_fonts.c
+native/hp41_listing_tables.inc
+src/asm_cond.h
+src/endian.c
+src/np_endian.h

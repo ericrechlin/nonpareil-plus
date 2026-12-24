@@ -1,0 +1,45 @@
+# Clinical Pac CL1-13A, Example 1 with prior-radioactivity correction (PDF 72).
+# Chained input: the manual runs Radioactive Decay Corrections (CL1-14A) first (PDF 72: f E 193.20, 1 A,
+# 0.24 B, C 0.92) and the decay factor stays in register A when Thyroid Uptake is loaded (L13-01 register
+# map A = Decay factor; L14-01 RA = decay factor A/A0). The published display 0.92 is rounded (keying 0.92
+# gives 15.69, not 15.70), so register A is filled here by evaluating CL1-14A's equation (PDF 74)
+# D = (1/2)^(t/T1/2) with the published t = 24 h and T1/2(131I) = 193.2 h on the calculator.
+# CL14.i131.examples checks the 0.92 on the CL1-14A card itself. The card chain replaces this.
+fix 2
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+input .5
+key ENTER
+input 24
+key ENTER
+input 193.2
+key DIV
+press 35,63/31
+expect 0.92
+store A
+key d
+expect 1.00
+input 10183
+key c
+expect 10183.13
+input 1500
+key A
+expect 1500.00
+input 200
+key B
+expect 1300.00
+input 350
+key C
+expect 350.00
+input 100
+key D
+expect 250.00
+key E
+expect 19.23
+input 75
+key ENTER
+input 25
+key a
+expect 15.70

@@ -1,0 +1,87 @@
+# NAV11 (card NAV-11A) Fix from Two Lines of Position -- CHAINED EXAMPLES, NOT RUNNABLE STANDALONE.
+# This program takes no keyed LOP data: it reads both LOPs from the registers written by the
+# LOP programs (primary 1 lam, 2 GHA, 3 L, 4 dec, 7 Zn, 8 Hc, 9 a = second LOP; S1-S9 = first
+# LOP, moved there by a manual P<>S keystroke). Those register values (GHA, declination,
+# full-precision Hc/Zn/a) are not published in the manual, and the harness has no P<>S key.
+# Each scenario below therefore needs the listed card chain put before it
+# (shown as comments); run alone, the expects fail. Only the NAV11 keystrokes are live.
+# NAV11's own card status (flags 0-3 clear, DEG, FIX 4) must be in effect when it is loaded:
+# flag 0 is set by the program on every fix, so each example must start with flag 0 clear.
+
+# Example 1, PDF pages 63-64 (manual 11-02..11-03): Tasman Sea, Dec 30 1974, two stars.
+# Chain (outputs from other programs, printed in the manual, not checked here):
+#   Star Data 5 card, A (Rigil Kentaurus)
+#   Star LOP (TOC item 8): 40.12 CHS ENTER 159.57 CHS f A 35 f B 1974 ENTER 12 ENTER 30
+#     A 9.4021 B -> 178.0 (Zn), 10.59 (Hc); 11.24 C -> -14.6 (a)
+#   P<>S
+#   Star Data 5 card, A (Procyon)
+#   Star LOP: 40.12 CHS ENTER 159.57 CHS f A 35 f B 1974 ENTER 12 ENTER 30 A 9.4059
+#     B -> 73.4, 10.5643; 11.2142 C -> -14.6
+#   Load NAV11 (flags clear)
+clearflag 0
+input 0
+key A
+wait 3000000
+expect -40.2551
+key RS
+wait 1000000
+expect -160.2228
+
+# Example 2, PDF page 66 (manual 11-05): Feb 10 1977 0700 DR 35.3949 N 141.2221 E,
+# Sun LOP crossed with the 056 course line.
+# Chain:
+#   Sun LOP (TOC item 7): 35.3949 ENTER 141.2221 CHS f A 65 f B 1977 ENTER 2 ENTER 10
+#     A 7 B -> 241.92 (Zn), 12.25 (Hc); 12 D -> 21.68 (a)
+#   P<>S
+#   Two Bearing Fix / Bearing LOP (TOC item 9): 35.3949 ENTER 141.2221 CHS A 56 R/S (ignore output)
+#   Load NAV11 (flags clear)
+# NOTE: the manual prints the longitude as "141.4425 / lambda 141 44'25" W", but the DR was keyed
+# east (CHS) and the 11-06 plot shows the fix east of 141 30'E; the display is probably
+# -141.4425 (sign misprint). Published value kept below; to be confirmed.
+clearflag 0
+input 0
+key A
+wait 3000000
+expect 35.5151
+key RS
+wait 1000000
+expect 141.4425
+
+# Example 3, PDF page 68 (manual 11-07): running fix, course 248, 10 kn, Apr 14-15 1977.
+# Chain:
+#   Sun LOP: 27.1114 ENTER 139.2845 f A 35 f B 1977 ENTER 4 ENTER 14 A 22.50 B
+#     -> 235.4 (Zn), 62.0640 (Hc); 62 D -> -3.1 (a)
+#   P<>S
+#   Star Data 3 card, f B (Capella)
+#   Star LOP: 27.1114 ENTER 139.2845 f A 35 f B 1977 ENTER 4 ENTER 15 A 3.55 B
+#     -> 310.5, 50.4958; 51.3 C -> -33.5
+#   Load NAV11 (flags clear)
+clearflag 0
+input 248
+key ENTER
+input 10
+key ENTER
+input 5.05
+key A
+wait 3000000
+expect 26.5823
+key RS
+wait 1000000
+expect 140.3053
+
+# Example 4, PDF page 70 (manual 11-09): two Sun sights, June 4 1977, DR 23 N 150 W.
+# Chain:
+#   Sun LOP: 23 ENTER 150 f A 0 f B 1977 ENTER 6 ENTER 4 A 21.45 B -> 98.7, 86.5325;
+#     86.07 D -> 30.7
+#   P<>S
+#   Sun LOP: 23 ENTER 150 f A 0 f B 1977 ENTER 6 ENTER 4 A 22 B -> 217.8, 89.2154;
+#     89 D -> 6.1
+#   Load NAV11 (flags clear)
+clearflag 0
+input 0
+key A
+wait 3000000
+expect 23.1345
+key RS
+wait 1000000
+expect 150.3116

@@ -1,0 +1,46 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */ // Linux host tests use a built core and the prepared Web payload.
+plugins { id 'com.android.library' version '8.9.1' }
+
+def repo = file('../../..')
+def core = file(findProperty('npCoreDir') ?: new File(repo, 'build/audit/host'))
+def jniHeaders = new File(System.getProperty('java.home'), 'include')
+def ndkHeaders = new File(android.sdkDirectory,
+    'ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include')
+layout.buildDirectory.set(new File(repo, 'build/android-lifecycle'))
+def hostLib = layout.buildDirectory.file('jni/libnonpareil_android.so')
+def jni = tasks.register('buildHostJni', Exec) {
+    inputs.files 'host_devices.c', new File(repo, 'native/android.c'),
+        fileTree(new File(repo, 'native')) { include '*.h' }, new File(core, 'libnonpareil_core.a')
+    outputs.file hostLib
+    doFirst { hostLib.get().asFile.parentFile.mkdirs() }
+    commandLine 'cc', '-shared', '-fPIC', '-Wl,-z,defs', '-DNP_NATIVE', '-DHAS_DEBUGGER',
+        "-I${jniHeaders}", "-I${jniHeaders}/linux", "-I${repo}/src", "-I${repo}/native",
+        "-I${core}", '-I/usr/include/libxml2', '-idirafter', ndkHeaders,
+        new File(repo, 'native/android.c'), 'host_devices.c', new File(core, 'libnonpareil_core.a'),
+        '-lxml2', '-lm', '-o', hostLib.get().asFile
+}
+
+android {
+    namespace 'org.nonpareil.plus'
+    compileSdk 35
+    defaultConfig { minSdk 26 }
+    sourceSets.main.java.srcDirs = [new File(repo, 'android/app/src/main/java')]
+    sourceSets.main.res.srcDirs = [new File(repo, 'android/app/src/main/res')]
+    sourceSets.main.manifest.srcFile 'AndroidManifest.xml'
+    // The CTest android-api-level: no call that the oldest Android of the app (minSdk, as in android/app) lacks.
+    // The tests here cannot see one: they run on the host's Java, which has more.
+    lint { checkOnly 'NewApi'; abortOnError = true; textReport = true; htmlReport = false; checkTestSources = false }
+    testOptions.unitTests.includeAndroidResources = true
+    testOptions.unitTests.all {
+        dependsOn jni
+        systemProperty 'java.library.path', hostLib.get().asFile.parent
+        systemProperty 'np.test.payload', new File(repo, 'build/runtime').absolutePath
+        systemProperty 'np.test.faceplateApk', project.findProperty('npFaceplateApk') ?: ''
+        systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
+        testLogging { events 'failed'; exceptionFormat 'full' }
+    }
+}
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+}

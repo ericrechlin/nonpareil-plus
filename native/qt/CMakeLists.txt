@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# The Qt 6 front end (Linux first). Included by the top CMakeLists.txt only with -DNP_QT=ON. Everything
+# that is Qt is in this folder; the core is reached through qt_bridge.h alone.
+enable_language(CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)   # paper_font.qrc: the HP printer font, embedded
+find_package(Qt6 REQUIRED COMPONENTS Widgets Network)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(PULSE_SIMPLE REQUIRED IMPORTED_TARGET libpulse-simple)
+
+# The face is drawn with its own transparency: a face's declared background and the parts outside its silhouette keep their
+# alpha (the web and Android front ends build the face this way), so a translucent window shows the desktop through them.
+# Only these two files differ from the core's; their objects come first in the link, so the core's own are not used.
+add_library(npq_face_alpha OBJECT ${CMAKE_SOURCE_DIR}/native/face.c ${CMAKE_SOURCE_DIR}/native/face_raster.c)
+target_compile_definitions(npq_face_alpha PRIVATE $<TARGET_PROPERTY:nonpareil_core,COMPILE_DEFINITIONS> NP_FACE_TRANSLUCENT_WINDOW NP_FACE_BACKGROUND_ALPHA)
+target_include_directories(npq_face_alpha PRIVATE $<TARGET_PROPERTY:nonpareil_core,INCLUDE_DIRECTORIES>)
+target_compile_options(npq_face_alpha PRIVATE $<TARGET_PROPERTY:nonpareil_core,COMPILE_OPTIONS>)
+add_dependencies(npq_face_alpha nonpareil_core)
+
+add_library(npq_bridge STATIC qt_bridge.c audio_pulse.c $<TARGET_OBJECTS:npq_face_alpha>)
+target_link_libraries(npq_bridge PUBLIC nonpareil_core PkgConfig::PULSE_SIMPLE)
+target_include_directories(npq_bridge PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_library(npq_ui STATIC instance.cpp face_widget.cpp host_keys.cpp main_window.cpp program_memory_window.cpp stack_window.cpp paper_window.cpp modules_window.cpp memory_windows.cpp card_library_window.cpp program_library_window.cpp debugger_window.cpp link_window.cpp hp75_windows.cpp back_label_window.cpp paper_font.cpp paper_font.qrc)
+target_link_libraries(npq_ui PUBLIC npq_bridge Qt6::Widgets Qt6::Network)
+target_include_directories(npq_ui PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(nonpareil-plus main.cpp)
+target_link_libraries(nonpareil-plus PRIVATE npq_ui)
+# A packaged program finds Qt through the system's (or the AppImage's) library path, never one named by the
+# build machine: no run path in the executable.
+set_target_properties(nonpareil-plus PROPERTIES SKIP_BUILD_RPATH ON)
+
+# Headless tests (QT_QPA_PLATFORM=offscreen): they open a calculator, press keys and look at the display
+# and at a face render.
+add_executable(npq-ui-test ${CMAKE_SOURCE_DIR}/tests/qt/ui_test.cpp)
+target_link_libraries(npq-ui-test PRIVATE npq_ui)
+target_compile_definitions(npq-ui-test PRIVATE NP_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+add_test(NAME qt-ui COMMAND npq-ui-test ${NP_QT_FACES})
+set_tests_properties(qt-ui PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" LABELS "qt" SKIP_RETURN_CODE 77)
+add_test(NAME qt-cli COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_SOURCE_DIR}/tests/qt/cli_test.py $<TARGET_FILE:nonpareil-plus> ${NP_QT_FACES})
+set_tests_properties(qt-cli PROPERTIES LABELS "qt" SKIP_RETURN_CODE 77)
+add_test(NAME qt-instance COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_SOURCE_DIR}/tests/qt/instance_test.py $<TARGET_FILE:nonpareil-plus> ${NP_QT_FACES})
+set_tests_properties(qt-instance PROPERTIES LABELS "qt" SKIP_RETURN_CODE 77)

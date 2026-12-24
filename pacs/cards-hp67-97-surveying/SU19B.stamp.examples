@@ -1,0 +1,102 @@
+# Surveying Pac, program 19B: Alaska 2-9 to Geographic (card SU1-19A3).
+# Example, PDF page 125 (manual 19-02): zone 6, the state plane coordinates computed on PDF 124.
+# Data card SU1-19A4 (Alaska 2-9 to Geo): register contents from the PREG printouts on L19-07
+# (PDF p.178), see SU19B.data.txt. S0-S9 keyed via P⇄S, R0-R9 keyed (values below 1 without the
+# leading 0 so all digits fit the entry limit), C = 0 as printed (program A tests RCLC without
+# storing Z first), written to a data card side (WDTA + data write), cleared (CLRG), read back.
+# Explicit state: flags 0-3 clear, FIX 4, DEG (manual SET STATUS L19-06).
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+fix 4
+key DEG
+press 31,42/16,-51
+input .009874663
+store 0
+input 193900.0544
+store 1
+input .050699
+store 2
+input 6.193011
+store 3
+input 1047.54669
+store 4
+input .081359
+store 5
+input 1.9591113
+store 6
+input .000189056
+key CHS
+store 7
+input .006814785
+store 8
+input 233.973645
+key CHS
+store 9
+press 31,42/16,-51
+input .0136
+key CHS
+store 0
+input 1.054
+store 1
+input .000000043
+store 2
+input .006814785
+key CHS
+store 3
+input .000378112
+key CHS
+store 4
+input 9824.513072
+key CHS
+store 5
+input .003683
+store 6
+input .02044
+store 7
+input 7.83481
+store 8
+input 881.572821
+store 9
+key WRITE
+data write
+expect Crd
+key CLX
+press 31,43/16,-53
+recall 5
+expect 0.0000
+data read
+expect Crd
+key CLX
+recall 5
+expect -9824.5131
+input 0
+store C
+# Example (PDF 125): 6 A (zone), 857636.1683 B -> 857636.1683 *** x (PRTX 028, display),
+# 6224356.322 C -> 6224356.322 *** y (PRTX 032, display).
+input 6
+key A
+input 857636.1683
+key B
+expect 857636.1683
+input 6224356.322
+key C
+expect 6224356.322
+# D -> 71.0000 *** phi (D.MS, PRTX 132), 155.0000 *** lambda (D.MS, PRTX 202); both printed
+# only (see SU19B.outputs). The program stops at R/S 217 showing cos² phi (not published).
+# phi is kept in A in decimal degrees (register map "w'', phi"; STOA 129); 71°00'00" = 71.0000.
+key D
+wait 30000000
+recall A
+expect 71.0000
+# Not reproducible here: PDF 125 then reloads Geographic to Alaska 2-9 (SU19A) and presses
+# E -> 2.5013 *** delta-alpha, 1.0000 *** k, using A, D, E left by this program (chain SU19B ->
+# SU19A).
+# Restore the manual SET STATUS before the ROM records it on the card.
+fix 4
+key DEG
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3

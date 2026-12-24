@@ -1,0 +1,12 @@
+# CL05 Urea Clearance, Example 2 printed outputs (PDF page 37), up to Uurea.
+# D (21.00, Cm 82.53) and E (109.76) are NOT in this plan: with the keyed rounded
+# BSA 2.15 the ROM gives 82.56 / 109.80; the published values need the unrounded
+# CL04 BSA (real card chain). See CL05.notes.md.
+setup CL05.ex2.setup
+observe c 10142.05 10142.05***
+setup CL05.ex2.b.setup
+observe B 2.70,2.17 2.70***,2.17***
+final 2.17 2.17
+setup CL05.ex2.c.setup
+observe C 798.00 798.00***
+final 798.00 798.00

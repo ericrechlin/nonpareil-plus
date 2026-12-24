@@ -1,0 +1,103 @@
+# Surveying Pac, program 19A: Geographic to Alaska 2-9 (card SU1-19A1).
+# Example, PDF page 124 (manual 19-01): zone 6, phi 71°00'00", lambda 155°00'00".
+# Data card SU1-19A2 (Geo to Alaska 2-9): register contents from the PREG printouts on L19-03
+# (PDF p.174), see SU19A.data.txt (R1 and S9 resolved by glyph zoom, see SU19A.notes.md).
+# S0-S9 keyed via P⇄S, R0-R9 keyed (values below 1 without the leading 0 so all digits fit the
+# entry limit), written to a data card side through the ROM (WDTA + data write), cleared (CLRG)
+# and read back. A-E and I of the printout are working registers (not keyed).
+# Explicit state: flags 0-3 clear, FIX 4, DEG (manual SET STATUS L19-02).
+clearflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+fix 4
+key DEG
+press 31,42/16,-51
+input .00018577
+key CHS
+store 0
+input .006133306
+key CHS
+store 1
+input .00019587
+key CHS
+store 2
+input .006814785
+store 3
+input 24673.6748
+store 4
+input .023559
+key CHS
+store 5
+input 4.483386
+store 6
+input 1053.893943
+key CHS
+store 7
+input 193900.0544
+store 8
+input 101.2692785
+store 9
+press 31,42/16,-51
+input .4907
+store 0
+input 23.6047
+store 1
+input .000000046
+store 2
+input .006814785
+key CHS
+store 3
+input .000391741
+key CHS
+store 4
+input 1017862.15
+store 5
+input .003683
+store 6
+input .02044
+store 7
+input 7.83481
+store 8
+input 881.572821
+store 9
+key WRITE
+data write
+expect Crd
+key CLX
+press 31,43/16,-53
+recall 5
+expect 0.0000
+data read
+expect Crd
+key CLX
+recall 5
+expect 1017862.150
+recall 1
+expect 23.6047
+# Example (PDF 124): 6 A (zone; A leaves the false easting 500000 in C, not published),
+# 71 B -> 71.0000 *** phi (PRTX 028; HMS-> of 71 is 71, left in the display),
+# 155 C -> 155.0000 *** lambda (PRTX 033, display).
+input 6
+key A
+input 71
+key B
+expect 71.0000
+input 155
+key C
+expect 155.0000
+# D -> 857636.1683 *** x (PRTX 089, kept in I per register map), 6224356.322 *** y
+# (PRTX 140, left in the display at R/S 142).
+key D
+wait 30000000
+expect 6224356.322
+recall I
+expect 857636.1683
+# E -> 2.5013 *** delta-alpha (D.MS, printed only, PRTX 186; see SU19A.outputs),
+# 1.0000 *** k (PRTX 211, left in the display at R/S 212).
+key E
+wait 30000000
+expect 1.0000
+# Not reproducible here: PDF 125, after Alaska 2-9 to Geographic (card SU1-19A3) has computed
+# phi/lambda, reload Geographic to Alaska 2-9 and press E -> 2.5013 *** delta-alpha, 1.0000 *** k.
+# Needs the card chain SU19B -> SU19A.

@@ -1,0 +1,75 @@
+# Primary RevA PDF122-124, full two-player game.
+observe a 0.0000 - -
+input 1.8
+observe A -0.0001 -0.0001 -0.0001***
+input 1
+observe B 0.0002 0.0002 0.0002***
+input 2.7
+observe A -0.0001 -0.0001 -0.0001***
+input 2.1
+observe A 8.0102 8.0102 8.0102***
+input 1.7
+observe A -17.0102 -17.0102 -17.0102***
+input 1.2
+observe A 26.0203 26.0203 26.0203***
+input 2
+observe C 8.0103 8.0103 8.0103***
+input 1
+observe C 26.0204 26.0204 26.0204***
+input 2
+observe C 8.0104 8.0104 8.0104***
+input 1
+observe C 26.0205 26.0205 26.0205***
+input 2
+observe C 38.0205 38.0205 38.0205***
+input 1.8
+observe A -54.0305 -54.0305 -54.0305***
+input 1.1
+observe A 82.0506 82.0506 82.0506***
+input 2
+observe C 68.0306 68.0306 68.0306***
+input 1
+observe C 82.0507 82.0507 82.0507***
+input 2.9
+observe A -97.0406 -97.0406 -97.0406***
+input 2
+observe B 117.0507 117.0507 117.0507***
+input 1
+observe D 82.0507 - -
+input 1.8
+observe A -82.0507 -82.0507 -82.0507***
+input 1
+observe B 102.0608 102.0608 102.0608***
+input 2
+observe C 137.0608 137.0608 137.0608***
+input 1
+observe C 122.0709 122.0709 122.0709***
+input 2.6
+observe A -137.0608 -137.0608 -137.0608***
+input 2.2
+observe A 163.0809 163.0809 163.0809***
+input 1.7
+observe A -122.0709 -122.0709 -122.0709***
+input 1.1
+observe A 148.0910 148.0910 148.0910***
+input 2.8
+observe A -163.0809 -163.0809 -163.0809***
+input 2
+observe B 163.0810 163.0810 163.0810***
+dsp 6 163.081010
+input 1
+# Root-accepted manual erratum (PDF124 omits the marker): the C path executes step 183
+# PRTX (LBLC->LBL0->114->STOB GTO5->LBL5->LBL6->183), like every other starred C result.
+# Original assertion kept in evidence/negative/bowling-paper-mismatch/GA17-original.plan.
+observe C 148.091110 148.091110 148.091110***
+input 1.8
+# The original plan also asserted no paper here, but it was never reached (the
+# run stopped at the 1 C row). PDF124 publishes -148.091108 with the *** marker, as the
+# independent GM17 plan asserts; the ROM prints it.
+observe A -148.091108 -148.091108 -148.091108***
+input 1
+observe B 168.100000 168.100000 168.100000***
+input 2.9
+observe A -182.091009 -182.091009 -182.091009***
+input 2.0
+observe A 191.100000 191.100000 191.100000***

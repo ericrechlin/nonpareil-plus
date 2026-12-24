@@ -1,0 +1,37 @@
+# CL05 Urea Clearance, Example 2 (PDF page 37, manual 05-04): patient 10142,
+# corrected for BSA, 2.7 ml/min, Uurea 798, Burea 21.
+# CHAINED: the manual first runs Body Surface Area (CL1-04A), which leaves the Dubois
+# BSA (displayed 2.15) in register A. Here the published 2.15 is keyed into A through
+# the documented instruction step 6 (BSA, STO A; PDF page 36). A card-chain test should
+# also run the real CL04 -> CL05 card chain.
+# EXPECTED TO FAIL with the keyed rounded BSA: ROM shows 82.56 (not 82.53) after D and
+# 109.80 (not 109.76) after E on both models. The unrounded Dubois BSA 2.150709 gives
+# 82.53 / 109.76, so the chained card input should make it pass.
+setflag 0
+clearflag 1
+clearflag 2
+clearflag 3
+key DEG
+fix 2
+key a
+expect 0.00
+input 10142
+key c
+expect 10142.05
+input 2.15
+store A
+key b
+expect 2.15
+input 2.7
+key B
+# Prints V 2.70 and Vcorr 2.17.
+expect 2.17
+input 798
+key C
+expect 798.00
+input 21
+key D
+# Published Cm (needs unrounded BSA from CL04).
+expect 82.53
+key E
+expect 109.76

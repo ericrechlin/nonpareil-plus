@@ -1,0 +1,7 @@
+# Games Pac I PDF 25, Example 1 fifth move: 1 ENTER 0 A -> 0.111, 0.11111, 0.1111111, 0.111111111
+# (PSE "blink" displays, then RTN leaves 0.111111111). PSE never prints, so the HP-97 paper
+# oracle is "-": np-pac-outputs asserts that no row is inked (replaced the original
+# placeholder 'none', which could not be expressed and failed by design on the HP-97).
+setup GM04.setup
+observe A 0.111,0.11111,0.1111111,0.111111111 -
+final 0.111111111 0.111111111

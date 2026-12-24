@@ -1,0 +1,895 @@
+{
+ "pac_id": "navigation-manual",
+ "pac_name": "HP-67/97 Navigation Pac I",
+ "manual": "pacs/manuals-hp67-97/67-navigation.pdf",
+ "manual_short": "Navigation Pac I manual",
+ "manual_url": "https://literature.hpcalc.org/community/hp6797-pac-navigation-en.pdf",
+ "total_programs": 14,
+ "programs": [
+  {
+   "number": 1,
+   "id": "NAV01",
+   "card_id": "NAV-01A",
+   "title": "Estimated Time of Arrival",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    98,
+    99
+   ],
+   "examples_pdf_pages": [
+    11
+   ],
+   "instruction_count": 195,
+   "card_files": [
+    "NAV-01.xml",
+    "NAV-01-2.xml"
+   ],
+   "labels": {
+    "A": "ZDa",
+    "B": "Dist",
+    "C": "Speed",
+    "D": "departure D.HHMM",
+    "E": "arrival D.HHMM",
+    "a": "ZDd",
+    "b": "(λ→ZD)"
+   },
+   "examples": [
+    "PDF11 Example 2 (597 mi, 50 MPH, depart .1440 -> 1.0236)",
+    "PDF11 Example 1 (17 kn, arrive 25.12 -> depart 20.0901; NAV02 distance 2124.6341 keyed via B)"
+   ],
+   "execution_models": [
+    "67",
+    "97"
+   ],
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 4,
+    "format": "FIX",
+    "flags_on": []
+   }
+  },
+  {
+   "number": 2,
+   "id": "NAV02",
+   "card_id": "NAV-02A",
+   "title": "Great Circle and Rhumb Line Navigation",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    100,
+    101
+   ],
+   "examples_pdf_pages": [
+    11,
+    13,
+    15,
+    16,
+    18,
+    20
+   ],
+   "instruction_count": 224,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 4,
+    "format": "FIX",
+    "flags_on": [
+     0
+    ]
+   },
+   "card_files": [
+    "NAV-02.xml",
+    "NAV-02-2.xml"
+   ],
+   "labels": {
+    "A": "L2↑λ2",
+    "B": "→D,Hi",
+    "C": "Δλ",
+    "D": "→LIST",
+    "a": "L1↑λ1"
+   },
+   "examples": [
+    "PDF13/15-16/18/20 four great-circle examples: 104 published values (NAV02.examples)",
+    "PDF20 Atico single rhumb line with exact RCL E →HMS C D keystrokes (NAV02.rhumb.examples)",
+    "PDF11 NAV01 Example 1 inputs: 2124.6341, 259.3521 (NAV02.nav01.examples)"
+   ],
+   "not_covered": "print path (PRTX/SPC with flag 0 set) not exercised: scenarios clear flag 0 and check R/S stops",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 3,
+   "id": "NAV03",
+   "card_id": "NAV-03A",
+   "title": "Dead Reckoning",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    102,
+    103
+   ],
+   "examples_pdf_pages": [
+    23,
+    24,
+    26
+   ],
+   "instruction_count": 167,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 4,
+    "format": "FIX",
+    "flags_on": [
+     0
+    ]
+   },
+   "card_files": [
+    "NAV-03.xml",
+    "NAV-03-2.xml"
+   ],
+   "labels": {
+    "A": "L↑λ",
+    "B": "Cc",
+    "C": "Speed",
+    "D": "t0",
+    "E": "t→t,L,λ,Cc,S",
+    "b": "Var↑Dev",
+    "c": "Print?",
+    "e": "Δt→LIST..."
+   },
+   "label_note": "card picture shows Print? over a and Var↑Dev over b; the listing and instructions use b = Var+Dev and c = Print?; labels follow the keyed program",
+   "examples": [
+    "PDF23-26 Examples 1-3: course/speed recalls and →HMS-converted time/lat/long (NAV03.examples)",
+    "Examples 1 and 3 printed rows: HP-97 paper and HP-67 pause displays (NAV03.outputs)"
+   ],
+   "not_covered": "Example 2 continuous list printed rows (loops until R/S; observer requires the full paper stream)",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 4,
+   "id": "NAV04",
+   "card_id": "NAV-04A",
+   "title": "Velocity Triangle and Course to Steer",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    104,
+    105
+   ],
+   "examples_pdf_pages": [
+    30,
+    31
+   ],
+   "instruction_count": 173,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "NAV-04.xml",
+    "NAV-04-2.xml"
+   ],
+   "labels": {
+    "A": "⇔Cc:Speed",
+    "B": "⇔Set:Drift",
+    "C": "⇔CMG:SMG",
+    "D": "L2↑λ2",
+    "E": "S→Cc:Δt:SMG",
+    "a": "Var↑Dev",
+    "d": "L1↑λ1",
+    "e": "→Dist;CMG"
+   },
+   "examples": [
+    "PDF30-31 course to steer: 29.20, 133.23, 125.93, 4.00, 7.30"
+   ],
+   "not_covered": "velocity-triangle keys A/B/C have no worked example",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 5,
+   "id": "NAV05",
+   "card_id": "NAV-05A1",
+   "title": "Star Sight Planner",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    106,
+    107
+   ],
+   "examples_pdf_pages": [
+    37,
+    38,
+    39,
+    40,
+    88,
+    106
+   ],
+   "instruction_count": 224,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 1,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "NAV-05.xml",
+    "NAV-05-2.xml"
+   ],
+   "labels": {
+    "A": "L↑λ",
+    "B": "Y↑M↑D",
+    "C": "GMT→LIST",
+    "D": "Dawn Y↑M↑D→t.LIST",
+    "E": "Dusk Y↑M↑D→t.LIST",
+    "a": "Print?"
+   },
+   "examples": [
+    "PDF38-40 Example 1 full dusk list: 20 stars, 60 values (58 published + 2 errata computed values asserted)",
+    "printed GMT at dusk 22.03 (NAV05.outputs)"
+   ],
+   "data_card": "NAV-05A2 Star Data Card register values (typeset map PDF106, dump PDF88) in NAV05.stardata.txt; the scenario stores them (S0-S9 via P⇄S), writes primary registers with WDTA (side 1) and reads them back; side 2 cannot be written by the harness",
+   "errata": "PDF39 Alioth Hc published 66.57, computed 68.57; Gienah Zn published 206.2, computed 208.2 (root-accepted; README.md)",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 6,
+   "id": "NAV06",
+   "card_id": "NAV-06A",
+   "title": "Almanac Interpolator",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    108,
+    109
+   ],
+   "examples_pdf_pages": [
+    44
+   ],
+   "instruction_count": 189,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 1,
+    "format": "FIX",
+    "flags_on": [
+     1
+    ]
+   },
+   "card_files": [
+    "NAV-06.xml",
+    "NAV-06-2.xml"
+   ],
+   "labels": {
+    "A": "GMT",
+    "B": "α1↑α2:(SHA)",
+    "C": "δ1↑δ2",
+    "D": "hs→Zn,a",
+    "E": "→hs,Zn",
+    "a": "L↑λ",
+    "b": "HE",
+    "c": "MOON?",
+    "d": "SD",
+    "e": "new GMT"
+   },
+   "examples": [
+    "PDF44 Example 1 azimuth 142.5104; Example 2 69.2243 and 156.9574"
+   ],
+   "accepted_discrepancy": "Example 1 sextant altitude: published 66.5327, ROM 66.5326 on HP-97 and HP-67; listing print-back identical; root accepted as unexplained rounding or ROM-revision difference; not asserted",
+   "not_covered": "Moon path; D (hs→Zn, a)",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 7,
+   "id": "NAV07",
+   "card_id": "NAV-07A",
+   "title": "Sun Line of Position",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    110,
+    111
+   ],
+   "examples_pdf_pages": [
+    46,
+    47
+   ],
+   "instruction_count": 220,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 1,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "NAV-07.xml",
+    "NAV-07-2.xml"
+   ],
+   "labels": {
+    "A": "Y↑M↑D",
+    "B": "GMT→Zn,Hc",
+    "D": "lower limb hs→a",
+    "E": "upper limb hs→a",
+    "a": "L↑λ",
+    "b": "HE"
+   },
+   "examples": [
+    "PDF46-47 June 19 1975 sun sight: 360.0, Hc 57.5007, a -28.0, Zn 252.9 (printed; checked via recall 7)"
+   ],
+   "not_covered": "upper-limb E has no example",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 8,
+   "id": "NAV08",
+   "card_id": "NAV-08A1",
+   "title": "Star Line of Position",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    112,
+    113
+   ],
+   "examples_pdf_pages": [
+    52
+   ],
+   "instruction_count": 219,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 1,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "NAV-08.xml",
+    "NAV-08-2.xml"
+   ],
+   "labels": {
+    "A": "Y↑M↑D",
+    "B": "GMT→Zn,Hc",
+    "C": "hs→a",
+    "a": "L↑λ",
+    "b": "HE"
+   },
+   "examples": [
+    "PDF52 Deneb sight with star data keyed (NAV08.examples): 360.0, Hc 20.1843, a 4.1, Zn 311.8 (printed; recall 7)",
+    "real chain STAR DATA 3 (f c, Deneb) -> NAV-08A1 (NAV08-SD3.chain-nav08.examples)"
+   ],
+   "reviewed_judgements": "step 135 faint glyph read as 0 (full top bar and zero slash at 400 ppi, inspected again; sidereal rate 15.04107)",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 8,
+   "id": "NAV08-SD1",
+   "card_id": "NAV-08A2",
+   "title": "Star Data 1 (for Star Line of Position)",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    114,
+    115
+   ],
+   "examples_pdf_pages": [
+    85
+   ],
+   "instruction_count": 182,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "status_note": "listing SET STATUS blank; power-on default recorded (the chain expects Deneb 45.17 in FIX 2)",
+   "card_files": [
+    "NAV-08-SD1.xml",
+    "NAV-08-SD1-2.xml"
+   ],
+   "labels": {
+    "a": "Acamar",
+    "b": "Achernar",
+    "c": "Acrux",
+    "d": "Adhara",
+    "e": "Aldebaran",
+    "A": "Alioth",
+    "B": "Alkaid",
+    "C": "Al Na'ir",
+    "D": "Alnilam",
+    "E": "Alphard"
+   },
+   "examples": [
+    "every star key: D display and E recall against Appendix 1 (PDF85)"
+   ],
+   "execution_models": [
+    "67",
+    "97"
+   ],
+   "source_conflict": "Achernar D: listing -57.3939 vs Appendix 1 -57.3959 (SD1 step 035); transcribed as printed (listings are HP-97 printouts of the cards; Appendix 1 is typeset); these stars have no published sight example and are not asserted"
+  },
+  {
+   "number": 8,
+   "id": "NAV08-SD2",
+   "card_id": "NAV-08A3",
+   "title": "Star Data 2 (for Star Line of Position)",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    116,
+    117
+   ],
+   "examples_pdf_pages": [
+    85
+   ],
+   "instruction_count": 189,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "status_note": "listing SET STATUS blank; power-on default recorded (the chain expects Deneb 45.17 in FIX 2)",
+   "card_files": [
+    "NAV-08-SD2.xml",
+    "NAV-08-SD2-2.xml"
+   ],
+   "labels": {
+    "a": "Alphecca",
+    "b": "Alpheratz",
+    "c": "Altair",
+    "d": "Ankaa",
+    "e": "Antares",
+    "A": "Arcturus",
+    "B": "Atria",
+    "C": "Avior",
+    "D": "Bellatrix",
+    "E": "Betelgeuse"
+   },
+   "examples": [
+    "every star key: D display and E recall against Appendix 1 (PDF85)"
+   ],
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 8,
+   "id": "NAV08-SD3",
+   "card_id": "NAV-08A4",
+   "title": "Star Data 3 (for Star Line of Position)",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    118,
+    119
+   ],
+   "examples_pdf_pages": [
+    85
+   ],
+   "instruction_count": 179,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "status_note": "listing SET STATUS blank; power-on default recorded (the chain expects Deneb 45.17 in FIX 2)",
+   "card_files": [
+    "NAV-08-SD3.xml",
+    "NAV-08-SD3-2.xml"
+   ],
+   "labels": {
+    "a": "Canopus",
+    "b": "Capella",
+    "c": "Deneb",
+    "d": "Denebola",
+    "e": "Diphda",
+    "A": "Dubhe",
+    "B": "Elnath",
+    "C": "Eltanin",
+    "D": "Enif",
+    "E": "Fomalhaut"
+   },
+   "examples": [
+    "every star key: D display and E recall against Appendix 1 (PDF85)"
+   ],
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 8,
+   "id": "NAV08-SD4",
+   "card_id": "NAV-08A5",
+   "title": "Star Data 4 (for Star Line of Position)",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    120,
+    121
+   ],
+   "examples_pdf_pages": [
+    85
+   ],
+   "instruction_count": 180,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "status_note": "listing SET STATUS blank; power-on default recorded (the chain expects Deneb 45.17 in FIX 2)",
+   "card_files": [
+    "NAV-08-SD4.xml",
+    "NAV-08-SD4-2.xml"
+   ],
+   "labels": {
+    "a": "Gacrux",
+    "b": "Gienah",
+    "c": "Hadar",
+    "d": "Hamal",
+    "e": "Kaus Australis",
+    "A": "Kochab",
+    "B": "Markab",
+    "C": "Menkar",
+    "D": "Menkent",
+    "E": "Miaplacidus"
+   },
+   "examples": [
+    "every star key: D display and E recall against Appendix 1 (PDF85)"
+   ],
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 8,
+   "id": "NAV08-SD5",
+   "card_id": "NAV-08A6",
+   "title": "Star Data 5 (for Star Line of Position)",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    122,
+    123
+   ],
+   "examples_pdf_pages": [
+    85
+   ],
+   "instruction_count": 187,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "status_note": "listing SET STATUS blank; power-on default recorded (the chain expects Deneb 45.17 in FIX 2)",
+   "card_files": [
+    "NAV-08-SD5.xml",
+    "NAV-08-SD5-2.xml"
+   ],
+   "labels": {
+    "a": "Mirfak",
+    "b": "Nunki",
+    "c": "Peacock",
+    "d": "Polaris",
+    "e": "Pollux",
+    "A": "Procyon",
+    "B": "Rasalhague",
+    "C": "Regulus",
+    "D": "Rigel",
+    "E": "Rigil Kent"
+   },
+   "examples": [
+    "every star key: D display and E recall against Appendix 1 (PDF85)"
+   ],
+   "execution_models": [
+    "67",
+    "97"
+   ],
+   "source_conflict": "Nunki D: listing -26.3369 vs Appendix 1 -26.3969 (step 033); Regulus E: listing 208.3192 vs 208.3142 (step 136); Mirfak entry contains printed STO3 CLRG; transcribed as printed (listings are HP-97 printouts of the cards; Appendix 1 is typeset); these stars have no published sight example and are not asserted"
+  },
+  {
+   "number": 8,
+   "id": "NAV08-SD6",
+   "card_id": "NAV-08A7",
+   "title": "Star Data 6 (for Star Line of Position)",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    124,
+    125
+   ],
+   "examples_pdf_pages": [
+    85
+   ],
+   "instruction_count": 146,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "status_note": "listing SET STATUS blank; power-on default recorded (the chain expects Deneb 45.17 in FIX 2)",
+   "card_files": [
+    "NAV-08-SD6.xml",
+    "NAV-08-SD6-2.xml"
+   ],
+   "labels": {
+    "a": "Sabik",
+    "b": "Schedar",
+    "c": "Shaula",
+    "d": "Sirius",
+    "e": "Spica",
+    "A": "Suhail",
+    "B": "Vega",
+    "C": "Zubenelgenubi"
+   },
+   "examples": [
+    "every star key: D display and E recall against Appendix 1 (PDF85)"
+   ],
+   "execution_models": [
+    "67",
+    "97"
+   ],
+   "source_conflict": "Shaula E: listing keys 9 7 . CHS 1 2 4 6 = -97.1246 vs Appendix 1 97.1246 (steps 039-047); transcribed as printed (listings are HP-97 printouts of the cards; Appendix 1 is typeset); these stars have no published sight example and are not asserted"
+  },
+  {
+   "number": 9,
+   "id": "NAV09",
+   "card_id": "NAV-09A",
+   "title": "Bearing Line of Position",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    126,
+    127
+   ],
+   "examples_pdf_pages": [
+    55
+   ],
+   "instruction_count": 169,
+   "card_files": [
+    "NAV-09.xml",
+    "NAV-09-2.xml"
+   ],
+   "labels": {
+    "A": "L1↑λ1:Z1",
+    "B": "L2↑λ2:Z2",
+    "C": "C↑S↑T→L,λ",
+    "D": "→L,λ"
+   },
+   "examples": [
+    "PDF55 Example 1 San Luis Obispo: 35.0758, 120.4157"
+   ],
+   "not_covered": "Example 2 outputs come from NAV11 (card chain); running fix (C) has no published example",
+   "execution_models": [
+    "67",
+    "97"
+   ],
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 4,
+    "format": "FIX",
+    "flags_on": []
+   }
+  },
+  {
+   "number": 10,
+   "id": "NAV10",
+   "card_id": "NAV-10A",
+   "title": "Two-Angle Line of Position",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    128,
+    129
+   ],
+   "examples_pdf_pages": [
+    60
+   ],
+   "instruction_count": 206,
+   "card_files": [
+    "NAV-10.xml",
+    "NAV-10-2.xml"
+   ],
+   "labels": {
+    "A": "LA↑λA",
+    "B": "∠ZAC→L,λ",
+    "C": "LC↑λC:ZC→Z",
+    "D": "∠ZCE→L,λ",
+    "E": "LE↑λE"
+   },
+   "examples": [
+    "PDF60 Bowditch p.282: 40.2954, 164.2628, 40.1732, 164.2920"
+   ],
+   "not_covered": "final fix 40.3132/164.2727 comes from NAV11 (card chain)",
+   "reviewed_judgements": "step 121 faint glyph read as RCL6 (lower-right stroke; register E never stored), inspected again",
+   "execution_models": [
+    "67",
+    "97"
+   ],
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 4,
+    "format": "FIX",
+    "flags_on": []
+   }
+  },
+  {
+   "number": 11,
+   "id": "NAV11",
+   "card_id": "NAV-11A",
+   "title": "Fix from Two Lines of Position",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    130,
+    131
+   ],
+   "examples_pdf_pages": [
+    70
+   ],
+   "instruction_count": 220,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 4,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "NAV-11.xml",
+    "NAV-11-2.xml"
+   ],
+   "labels": {
+    "A": "C↑S↑T→L,λ",
+    "C": "ΔD;Z_D",
+    "D": "→ΔD′;Z_D′",
+    "e": "→L,λ"
+   },
+   "examples": [
+    "PDF70 Example 4 via real chain NAV07 x2 -> P⇄S -> NAV11 (NAV07.chain-nav11-ex4.examples)"
+   ],
+   "not_covered": "standalone scenario is a smoke check only; Examples 1-3 need NAV08/star data chains",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 12,
+   "id": "NAV12",
+   "card_id": "NAV-12A",
+   "title": "Radar Plotting Closest Point of Approach",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    132,
+    133
+   ],
+   "examples_pdf_pages": [
+    77,
+    78
+   ],
+   "instruction_count": 212,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 0,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "NAV-12.xml",
+    "NAV-12-2.xml"
+   ],
+   "labels": {
+    "A": "t2↑B2↑R2→CPA;B",
+    "B": "(←His C)",
+    "C": "(←His S)",
+    "D": "tCPA",
+    "E": "RIGHT TURN",
+    "a": "t1↑B1↑R1",
+    "b": "C↑S",
+    "c": "MISS DIST.",
+    "d": "TARGET?",
+    "e": "LEFT TURN"
+   },
+   "examples": [
+    "PDF77 Example 1, PDF78 Examples 2-3: 18 published values"
+   ],
+   "manual_deviation": "Examples 1-2 keystrokes omit the optional step-7 B; E/e read his course/speed from R D/E (steps 167 RCLD, 171 RCLE, inspected again, clear), which only B stores. Scenarios press B before E; literal keystrokes give 33. and 36. instead of 2 and 320 (negative evidence in NAV12.notes.md).",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 13,
+   "id": "NAV13",
+   "card_id": "NAV-13A",
+   "title": "Distance by Horizon Angle",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    134,
+    135
+   ],
+   "examples_pdf_pages": [
+    74,
+    75
+   ],
+   "instruction_count": 108,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "NAV-13.xml"
+   ],
+   "labels": {
+    "A": "HE",
+    "B": "H",
+    "C": "beyond hs→D",
+    "D": "short hs→D",
+    "E": "D↑hs→H",
+    "a": "→Dhor",
+    "b": "→Dvis",
+    "e": "H↑hs→D"
+   },
+   "examples": [
+    "PDF74-75 Examples 1-3 and Example 4 as printed: 7 published values"
+   ],
+   "not_covered": "D (short of horizon) has no example; Example 4 publishes a feet input to a nautical-mile program (unit-converted run kept as NAV13.ex4-converted.research, not counted)",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  },
+  {
+   "number": 14,
+   "id": "NAV14",
+   "card_id": "NAV-14A",
+   "title": "Beating to Windward",
+   "status": "verified-selected-published-examples",
+   "listing_pdf_pages": [
+    136,
+    137
+   ],
+   "examples_pdf_pages": [
+    82,
+    83
+   ],
+   "instruction_count": 223,
+   "status_at_load": {
+    "angle": "DEG",
+    "digits": 2,
+    "format": "FIX",
+    "flags_on": []
+   },
+   "card_files": [
+    "NAV-14.xml",
+    "NAV-14-2.xml"
+   ],
+   "labels": {
+    "A": "Sa↑S↑Wa↑i",
+    "B": "PORT Cc↑V↑D→Wm",
+    "C": "STBD Cc↑V↑D→Wm",
+    "D": "St↑Dr",
+    "E": "Cm↑D",
+    "e": "Δt→Cm,D"
+   },
+   "examples": [
+    "PDF83 first-column keystrokes (5 values)",
+    "PDF82 worked table columns 2-4 keyed the same way (15 values)"
+   ],
+   "not_covered": "10 printed-only values; table column 0956:22 (47.1 vs 47.9 inconsistency); deviation-entry pauses driven by fixed deterministic tick waits",
+   "execution_models": [
+    "67",
+    "97"
+   ]
+  }
+ ]
+}
