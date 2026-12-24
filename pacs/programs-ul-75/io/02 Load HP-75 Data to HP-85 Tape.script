@@ -1,0 +1,11 @@
+model: 75c
+source: HP-75 I/O Utilities, LOAD: instructions (book page 27; PDF page 33)
+# DOSLINK is on the loop in the HP-85's place; it can only show what the HP-75 sends.
+type: ASSIGN IO ':8X'
+type: EDIT 'NOTES',TEXT
+type: 10 FIRST LINE,
+type: 20 SECOND LINE
+type: RUN 'LOAD'
+show: DATAFILE :
+type: NOTES
+plot: 02 LOAD.sent

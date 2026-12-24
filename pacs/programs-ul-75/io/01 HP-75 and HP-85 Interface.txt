@@ -1,0 +1,27 @@
+model: 75c
+title: HP-75 and HP-85 Interface
+name: TALK
+source: HP-75 I/O Utilities, TALK (listing book page 25; PDF page 31)
+# Note: Load HPILCMDS first (the I/O Utilities (SENDIO, ENTIO$) entry of this library): without
+# Note: it the HP-75 refuses the lines with SENDIO and ENTIO$. Not tried with a real HP-85: we
+# Note: checked only that the HP-75 takes every line and sends the messages. It needs an HP-85
+# Note: with the HP-IL ROM, in non-controller mode, which ASSIGN IO names 8X. A message that
+# Note: begins with * swaps the sender and the receiver. To stop, begin a message with \, as the
+# Note: program tests; the book's instructions say /. The HP-85 runs its own program at the same
+# Note: time, as printed: 10 DIM A$[256] | 20 ENTER 9;A$ | 30 DISP USING 130 ;A$ | 40 IF
+# Note: A$[1,1]="*" THEN 70 | 50 IF A$[1,1]="\" THEN END | 60 GOTO 20 | 70 DISP "Message : "; |
+# Note: 80 INPUT A$ | 90 OUTPUT 9;A$ | 100 IF A$[1,1]="*" THEN 20 | 110 IF A$[1,1]="\" THEN END
+# Note: | 120 GOTO 70 | 130 IMAGE "HP-75-->HP-85 :",K | 140 END
+10 DIM A$[256]
+20 INPUT 'Message : ';A$
+30 SENDIO ':8X','LAD#',A$&CHR$(10)
+40 IF A$[1,1]='*' THEN 70
+50 IF A$[1,1]='\' THEN END
+60 GOTO 20
+70 A$=ENTIO$(':8X','TAD#,SDA')
+80 IF A$='' THEN 70
+90 DISP USING 130 ; A$
+100 IF A$[1,1]='*' THEN 20
+110 IF A$[1,1]='\' THEN END
+120 GOTO 70
+130 IMAGE 'HP-85-->HP-75 :',K

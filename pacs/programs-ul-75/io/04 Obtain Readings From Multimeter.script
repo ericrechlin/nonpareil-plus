@@ -1,0 +1,20 @@
+model: 75c
+source: HP-75 I/O Utilities, VMETER: instructions (book page 35; PDF page 41)
+# DOSLINK is on the loop in the multimeter's place; it can only show what the HP-75 sends.
+type: ASSIGN IO ':VM'
+type: RUN
+show: FUNCTION CODE:
+type: 1
+show: RANGE CODE:
+type: 2
+show: AUTOZERO
+type: 1
+show: TIME INTERVAL
+type: 1
+show: NUMBER OF READINGS
+type: 2
+show: STORE AS
+type: 0
+show: FILENAME
+type: READINGS
+plot: 04 VMETER.sent

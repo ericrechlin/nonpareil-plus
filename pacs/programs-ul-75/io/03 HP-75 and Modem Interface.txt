@@ -1,0 +1,19 @@
+model: 75c
+title: HP-75 and Modem Interface
+name: MODEM
+source: HP-75 I/O Utilities, MODEM (listing book page 33; PDF page 39)
+# Note: Load HPILCMDS first (the I/O Utilities (SENDIO, ENTIO$) entry of this library): without
+# Note: it the HP-75 refuses the lines with SENDIO and ENTIO$. Not tried with a real modem: we
+# Note: checked only that the HP-75 takes every line and what it sends when it starts. It needs
+# Note: an HP-IL modem, which ASSIGN IO names MO. In line 30 the book leaves out the quote after
+# Note: D; at the end of a printed line; we put it in ('D;'). The program runs until you press
+# Note: ATTN.
+10 WIDTH 256
+20 CLEAR ':mo'
+30 SENDIO ':mo','unl,ren,lad#','D;' @ SENDIO ':mo','nre',''
+40 K$=KEY$ @ IF K$#'' THEN GOSUB 80
+50 E$=ENTIO$(':mo','unl,TAD#,sda')
+60 DISP E$;
+70 GOTO 40
+80 SENDIO ':mo','unl,lad#',K$
+90 RETURN

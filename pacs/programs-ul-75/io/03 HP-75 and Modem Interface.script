@@ -1,0 +1,8 @@
+model: 75c
+source: HP-75 I/O Utilities, MODEM: instructions (book page 31; PDF page 37)
+# DOSLINK is on the loop in the modem's place; it can only show what the HP-75 sends.
+type: ASSIGN IO ':MO'
+type: RUN
+key: 65
+key: 66
+plot: 03 MODEM.sent

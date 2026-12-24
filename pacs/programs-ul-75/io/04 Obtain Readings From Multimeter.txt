@@ -1,0 +1,28 @@
+model: 75c
+title: Obtain Readings From Multimeter
+name: VMETER
+source: HP-75 I/O Utilities, VMETER (listing book page 37; PDF page 43)
+# Note: Load HPILCMDS first (the I/O Utilities (SENDIO, ENTIO$) entry of this library): without
+# Note: it the HP-75 refuses the lines with SENDIO and ENTIO$. Not tried with a real multimeter:
+# Note: we checked only that the HP-75 takes every line and what it sends. It needs an HP 3468A
+# Note: multimeter, which ASSIGN IO names VM; its Owner's Manual explains the function, range
+# Note: and autozero codes. In line 30 the book prints a comma before R$; the HP-75 takes only a
+# Note: semicolon there, as in the other INPUT lines.
+10 SENDIO ':vm','unl,ren,lad#','T2'
+20 INPUT 'FUNCTION CODE: ';F$
+30 INPUT 'RANGE CODE: ';R$
+40 INPUT 'AUTOZERO: 0-OFF, 1-ON :';Z$
+50 INPUT 'TIME INTERVAL : ';T
+60 INPUT 'NUMBER OF READINGS : ';N
+70 INPUT 'STORE AS: 0-STRING, 1-NUMERIC';A
+80 INPUT 'FILENAME : ';C$
+90 ASSIGN # 1 TO C$
+100 SENDIO ':vm','unl,lad#','F'&F$&'R'&R$&'Z'&Z$
+110 FOR I=1 TO N
+120 A$=ENTIO$(':vm','unl,TAD#,sda')
+130 IF A=1 THEN X=VAL(A$) @ PRINT # 1,I ; X @ GOTO 150
+140 PRINT # 1,I ; A$
+150 SENDIO ':vm','unl,lad#','T2'
+160 WAIT T
+170 NEXT I
+180 SENDIO ':vm','unl,lad#,sdc',''

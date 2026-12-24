@@ -1,0 +1,21 @@
+model: 75c
+title: Load HP-75 Data to HP-85 Tape
+name: LOAD
+source: HP-75 I/O Utilities, LOAD (listing book page 29; PDF page 35)
+# Note: Load HPILCMDS first (the I/O Utilities (SENDIO, ENTIO$) entry of this library): without
+# Note: it the HP-75 refuses the lines with SENDIO and ENTIO$. Not tried with a real HP-85: we
+# Note: checked only that the HP-75 takes every line and sends the file. It needs an HP-85 with
+# Note: the HP-IL ROM, in non-controller mode, which ASSIGN IO names 8X. The device name in line
+# Note: 90 is printed unclearly, perhaps as ';8X'; ':8X' is what the instructions say. The HP-85
+# Note: runs its own program at the same time, as printed: 10 DIM A$[512] | 20 CREATE "FILE",2 |
+# Note: 30 ASSIGN #1 TO "FILE" | 40 ENTER 9;A$ | 50 PRINT #1;A$ | 60 ASSIGN #1 TO * | 70 END
+10 DIM A$[512],B$[256]
+20 ON ERROR GOTO 90
+30 INPUT 'DATAFILE : ';C$
+40 ASSIGN # 1 TO C$,TEXT
+50 A$=''
+60 READ # 1 ; B$
+70 A$=A$&B$
+80 GOTO 60
+90 SENDIO ':8X','LAD#',A$&CHR$(10)
+100 ASSIGN # 1 TO *

@@ -1,0 +1,10 @@
+model: 75c
+source: HP-75 I/O Utilities, TALK: instructions (book page 23; PDF page 29)
+# DOSLINK is on the loop in the HP-85's place; it can only show what the HP-75 sends.
+type: ASSIGN IO ':8X'
+type: RUN
+show: Message :
+type: HELLO FROM THE HP-75
+show: Message :
+type: \END
+plot: 01 TALK.sent
