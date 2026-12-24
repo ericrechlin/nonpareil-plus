@@ -1,0 +1,32 @@
+# Lettering of the HP-41 overlays whose drawn box covers a key, other lettering or the overlay's name:
+# face, overlay, lettering (text, key, place), what it covers, by how much (design pixels, across x down).
+# Checked by tests/test_overlay_boxes.py, which writes this file with --write.
+41cx-adaptive	41/3rd-party/hp-16c-emulator-classic	turned word 23 1.157 0.615	KEY 23	1.25 x 24.00
+41cx-adaptive	41/3rd-party/hp-16c-emulator-classic	turned word 24 1.161 0.625	KEY 24	0.75 x 25.50
+41cx-adaptive	41/3rd-party/hp-16c-emulator-martin-mcclure	LSTF 83 -0.003 -0.211	<E107>16<E103> 83 0.491 -0.211	3.00 x 15.00
+41cx-adaptive	41/3rd-party/hp-16c-emulator-martin-mcclure	turned word 84 1.139 0.759	KEY 84	1.25 x 55.75
+41cx-adaptive	41/3rd-party/sandmath	<E103>=<E104> 51 0.035 -0.258	r 51 0.655 -0.171	1.75 x 9.50
+41cx-adaptive	41/3rd-party/sandmath-iv	<E103>=<E104> 51 0.093 -0.290	r 51 0.658 -0.205	1.75 x 8.00
+41cx-adaptive	41/application-pacs/advantage-tvm	turned word 21 -0.275 0.259	turned word 21 -0.275 0.259	12.75 x 35.00
+41cx-adaptive	41/application-pacs/home-mgt-finance	turned word 11 -0.277 2.176	KEY 11	1.50 x 79.00
+41cx-adaptive	41/application-pacs/home-mgt-finance	turned word 11 -0.277 2.176	KEY 21	1.50 x 46.50
+41cx-landscape-adaptive	41/3rd-party/hp-16c-emulator-classic	turned word 23 1.157 0.615	KEY 23	0.75 x 24.75
+41cx-landscape-adaptive	41/3rd-party/hp-16c-emulator-martin-mcclure	<E109> 53 1.184 0.500	8 53 1.284 0.500	0.75 x 11.50
+41cx-landscape-adaptive	41/3rd-party/hp-16c-emulator-martin-mcclure	<E109> 62 1.184 0.500	4 62 1.284 0.500	0.75 x 12.75
+41cx-landscape-adaptive	41/3rd-party/hp-16c-emulator-martin-mcclure	<E109> 63 1.185 0.500	5 63 1.284 0.500	0.75 x 11.75
+41cx-landscape-adaptive	41/3rd-party/hp-16c-emulator-martin-mcclure	<E109> 73 1.186 0.500	2 73 1.284 0.500	0.75 x 12.00
+41cx-landscape-adaptive	41/3rd-party/hp-16c-emulator-martin-mcclure	<E109> 82 1.185 0.500	0 82 1.284 0.500	0.75 x 13.00
+41cx-landscape-adaptive	41/3rd-party/hp-16c-emulator-martin-mcclure	LSTF 83 -0.003 -0.211	<E107>16<E103> 83 0.491 -0.211	8.50 x 14.75
+41cx-landscape-adaptive	41/3rd-party/hp-16c-emulator-martin-mcclure	turned word 84 1.139 0.759	KEY 84	1.25 x 57.50
+41cx-landscape-adaptive	41/3rd-party/ladybug	LASTX 83 0.494 -0.192	WIN 83 0.179 -0.192	0.75 x 12.50
+41cx-landscape-adaptive	41/3rd-party/sandmath	<E103>=<E104> 51 0.035 -0.258	r 51 0.655 -0.171	3.00 x 9.00
+41cx-landscape-adaptive	41/3rd-party/sandmath	CAT 41 0.215 -0.267	f(<E103>)=0 41 0.554 -0.267	23.00 x 18.00
+41cx-landscape-adaptive	41/3rd-party/sandmath	K 32 1.220 0.322	w 35 -0.191 0.480	14.25 x 2.00
+41cx-landscape-adaptive	41/3rd-party/sandmath	M 44 -0.232 0.486	<E104> 35 1.100 0.500	7.25 x 7.00
+41cx-landscape-adaptive	41/3rd-party/sandmath-iv	<E103>=<E104> 51 0.093 -0.290	r 51 0.658 -0.205	2.75 x 8.00
+41cx-landscape-adaptive	41/3rd-party/sandmatrix	PMTM<E109> 41 0.003 -0.226	MATDIM 41 0.995 -0.226	71.75 x 15.75
+41cx-landscape-adaptive	41/3rd-party/zenrom-user-alpha-keyboard	@ 42 0.582 -0.187	KEY 42	9.25 x 1.25
+41cx-landscape-adaptive	41/application-pacs/advantage-tvm	turned word 21 -0.275 0.259	turned word 21 -0.275 0.259	12.25 x 36.00
+41cx-landscape-adaptive	41/application-pacs/home-mgt-finance	turned word 11 -0.277 2.176	KEY 11	1.00 x 80.00
+41cx-landscape-adaptive	41/application-pacs/home-mgt-finance	turned word 11 -0.277 2.176	KEY 21	1.00 x 47.00
+41cx-landscape-adaptive	41/stopwatch	SHIFT 31 0.497 1.294	NAME STOP WATCH	12.50 x 6.75

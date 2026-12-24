@@ -1,0 +1,7 @@
+# Each faceplate pac's version, read by tools/faceplate_pac.py and by CMake (the web page's version.js).
+# name: shown in the pac's file names (nonpareil-faceplates-photo-0.1.zip and .apk) and as the
+#   companion APK's versionName.
+# code: the companion APK's Android versionCode. Android installs an update only when it is higher,
+#   so raise it with every published build of the pac.
+classic name=1.0 code=1000
+photo name=1.0 code=1000
