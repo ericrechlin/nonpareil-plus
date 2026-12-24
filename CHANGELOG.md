@@ -1,0 +1,24 @@
+# Nonpareil+ changelog
+
+## 1.0
+
+Nonpareil+ is a set of emulators for HP's calculators from before the Saturn processor. It is based on Nonpareil by Eric Smith, which runs the calculators' own firmware, and continues it with new programs, more calculators and many more features.
+
+New since the original Nonpareil:
+
+- **Four platforms.** Native programs for Windows (32-bit and 64-bit), Linux (with Qt) and Android 8.0 or later, and a version for web browsers. A saved calculator can be opened on all of them. Nonpareil-Lite is one self-contained HTML file per calculator, which also works offline.
+- **Every model.** All 37 models, from the HP-35 to the HP-41CX and the HP-75C. The HP-01 watch, HP-10, HP-25C, HP-65, HP-75C and HP-95C are new. The HP-10 runs Tony Nixon's replacement firmware, and the HP-95C a reconstructed firmware modeled on the other printing desktops, because the original firmware of these two is not available.
+- **HP-41 with the features of V41.** More than 400 plug-in modules are included, and you can load your own as .mod or .rom files. Programs (.raw) and V41's saved configurations (.lod) can be imported and exported. On Windows, Linux and Android, a virtual HP-IL loop connects to other programs, such as ILVideo and ILDoslink. The 82143A printer prints on virtual paper.
+- **HP-75C.** Based on J-F Garnier's Emu75, with an HP-IL drive and printer, plug-in modules, and an optional 80-column screen.
+- **Dynamic faces.** Every calculator is drawn with vector graphics, so it is sharp at any size. Most have a portrait and a landscape version, and a compact mode leaves out the case. Variants include the four versions of the HP-35, the HP-41 Blanknut, silver and gold HP-01 watches, and early and late Woodstock displays. The display can be magnified. Printing models print on the face, and the complete printout has its own window.
+- **Photo faceplates.** A separate faceplate pac shows all 37 calculators as high-resolution photographs. Another one has the faces of the original Nonpareil.
+- **Overlays.** Keyboard overlays for the HP-41, HP-15C and HP-75C, including HP's own, and a text format to make more. Every calculator with a useful label on its back can show it.
+- **Card Library.** The application pacs for the HP-65 and HP-67/97, and the Users' Library Solutions for the HP-67/97, as magnetic cards with their artwork. You can add your own cards.
+- **Program Library.** The programs of HP's applications books and of the Users' Library Solutions for the HP-41 and HP-75. Many programs can be translated and loaded into other models.
+- **Program editor and debugger.** Program Memory lists every step by keycode and name, and lets you edit, import and export programs. Stack and Registers shows and changes the calculator's values, including the HP-15C's matrices. The Program Debugger steps through a program and stops at breakpoints.
+- **Internal debugger.** Disassembly, registers, breakpoints and instruction traces for the firmware of every model, and a memory editor for the HP-41 and the Voyagers.
+- **Firmware choices.** The early HP-35 and HP-45, the patent version of the HP-01, HP-12C Improved, HP-15C CE and its 15.2 mode, HP-16C with extended memory, and 16C+ with words of up to 128 bits. The Woodstock and Spice models can also run Bernhard Emese's Panamatik LP firmware.
+- **DM styles.** The Voyagers with a two-line dot matrix display like SwissMicros' calculators, and the HP-41CX with a four-line display and a choice of fonts.
+- **Speed.** From a quarter of the original speed up to 8 times, or as fast as possible. Pauses, tones and held keys keep their normal timing.
+- **Keyboard.** Every model can be used from the computer keyboard. Most have two maps, by meaning and by letter, and the letters can be shown on the keys.
+- **Android tools.** On a large screen, the program, the debugger, the printout and other tools can stay open next to the calculator.

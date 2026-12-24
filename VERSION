@@ -1,0 +1,8 @@
+# Nonpareil+'s release version: the one file a release's version commit changes.
+# Read by android/app/build.gradle (versionName, versionCode), and by CMake for the Windows
+# manifest and VERSIONINFO resource (cmake/np_version.cmake) and the web build's version.js.
+# name: the version string shown everywhere; its leading numbers give Windows' a.b.c.d.
+# code: Android's versionCode, one more for each release. Previews count too: a new build's code must
+# be higher, and its name different, than those of every published tag (tools/check_version.py).
+name=1.0
+code=129
