@@ -1060,6 +1060,7 @@ typedef struct { unsigned char *coverage; np_face_box box; } fit_ink;   /* box.w
 
 typedef struct {
   int kind, key;                         /* NP_FACE_* kind; key: the anchor of a text or rect, else 0 */
+  int line;                              /* its statement's line */
   double dx, dy, size, baseline;
   uint32_t color;
   char text[80];
@@ -1069,6 +1070,7 @@ typedef struct {
   double offset;                         /* a legend's ink center off its key's center, in key widths */
   bool centered, stacked, filled;         /* a centered legend; one stacked up the gutter beside its key; a filled rectangle */
   bool smallest;                         /* a legend the app made as small as it makes one (FIT_SMALLEST) */
+  double want;                           /* lettering's ink center across where its statement puts it, at its full size */
   bool lettering;                        /* a text, or a path of letters (three outlines or more) */
   bool aside;                            /* marked "# off-center:": set off its key's center on purpose */
 } fit_item;
@@ -1091,6 +1093,10 @@ static bool fit_strict;                  /* --strict: a legend a drawn line cros
 static bool fit_boxes;                   /* --boxes: list the boxes that cover each other, check nothing else */
 static bool fit_landscape;               /* a landscape layout: the app fits the overlay as best it can */
 static bool fit_quiet;                   /* the self-test's expected off-center failures go unreported */
+static int fit_astray_line, fit_astray_dx, fit_astray_dy;   /* self-test: this line's item, moved by so many keys */
+static int fit_astray_back;              /* and one it moves the other way, */
+static double fit_astray_gutter;         /* by this many gutters, instead of whole keys */
+static long fit_astray;                  /* lettering that stands with another key than its own */
 static long fit_off_center;              /* legends found off center, counted as failures */
 
 static bool fit_keep_ring(size_t i, const np_face_draw *d) {
@@ -1261,6 +1267,7 @@ typedef struct {
   enum { FIT_PLATE, FIT_KEYS, FIT_FALLBACK, FIT_REPLACED } layer;
   bool relabel[100], tagged[100];
   bool aside;                            /* the line before was "# off-center: WHY" (it marks the next statement) */
+  int line;                              /* the number of the line read last */
 } fit_layers;
 
 /* The next statement that draws on the plate. The key layer's (after "layer keys") is drawn on
@@ -1273,6 +1280,7 @@ static bool fit_statement(const char **text, fit_item *it, fit_layers *ls) {
     const char *line = *text;
     if (!*line)
       return false;
+    ls->line++;
     const char *eol = strchr(line, '\n');
     size_t n = eol ? (size_t)(eol - line) : strlen(line);
     *text = eol ? eol + 1 : line + n;
@@ -1360,26 +1368,45 @@ static bool fit_statement(const char **text, fit_item *it, fit_layers *ls) {
   }
 }
 
-/* Does the statement describe the item the overlay drew (the same legend at the same place)? */
+static bool fit_letters(const np_face_draw *d) {
+  int outlines = 0;
+  for (int k = 0; d->kind == NP_FACE_PATH && k < d->path_count; k++)
+    outlines += d->path[k].type == NP_FACE_PATH_MOVE;
+  return d->kind == NP_FACE_TEXT || outlines >= 3;
+}
+
+/* Does the statement describe the item the overlay drew (the same legend at the same place)? Where
+   the app may move lettering on the face, fit_places checks that it still stands with its key. */
 static bool fit_describes(const np_face_layout *L, const fit_item *it, const np_face_draw *d) {
   double x, y;
-  if (d->kind != it->kind)
+  if (d->kind != it->kind || d->source_line != it->line)
     return false;
   /* A legend the app made smaller to fit the face (native/overlay.c) is smaller, and one that
      shrank away from a key moved by less than its size (and across, to keep its key's
-     legends centered); a label beside its key may have moved to the middle of its gutter. */
+     legends centered); a label beside its key may have moved to the middle of its gutter, and the parts of a
+     legend set from their ends a little apart. On a landscape face two functions can also stand on two
+     lines, and a legend beside its key. */
   if (it->kind == NP_FACE_TEXT)
     return !strcmp(d->text, it->text) && d->size <= it->size * L->overlay_scale + 1e-9 &&
-           fit_place(L, it->key, it->dx, it->dy, &x, &y) &&
-           fabs(d->x - x) <= (d->size < it->size * L->overlay_scale - 1e-9 || fabs(it->dx - 0.5) > 0.4
-                                  ? fit_key_box(L, it->key)->w / 2 : 1e-9) &&
-           fabs(d->y - y) <= it->size * L->overlay_scale + 1e-9;
-  if (it->kind == NP_FACE_RECT)
-    return fit_place(L, it->key, it->dx, it->dy, &x, &y) && fabs(d->x + d->w / 2 - x - d->w / 2) < 1e-9 &&
-           fabs(d->y + d->h / 2 - y - d->h / 2) < 1e-9;
-  if (it->kind == NP_FACE_PATH && it->key)      /* not one of the face's own paths: it starts where the statement does */
+           (fit_landscape || fit_astray_line ||
+            (fit_place(L, it->key, it->dx, it->dy, &x, &y) &&
+             fabs(d->x - x) <= (d->size < it->size * L->overlay_scale - 1e-9 || fabs(it->dx - 0.5) > 0.4
+                                    ? fit_key_box(L, it->key)->w / 2 : d->align == NP_FACE_ALIGN_CENTER ? 1e-9 : 4 * L->s) &&
+             fabs(d->y - y) <= it->size * L->overlay_scale + 1e-9));
+  if (it->kind == NP_FACE_RECT) {
+    const np_face_box *b = fit_key_box(L, it->key);
+    if (!fit_place(L, it->key, it->dx, it->dy, &x, &y))
+      return false;
+    if (fit_landscape && it->filled && it->dx > 1 && b->h > 1.5 * b->w)   /* a patch beside the narrow ENTER: in the wide one's measure */
+      x = b->x + b->w + (it->dx - 1) * b->w * (91.6 / 37.6);
+    return fabs(d->x - x) < 1e-9 && fabs(d->y - y) < 1e-9;
+  }
+  if (it->kind == NP_FACE_PATH && it->key) {    /* not one of the face's own paths: it starts where the statement does */
+    bool word = fit_letters(d) && fabs(it->dx - 0.5) > 0.5;     /* or beside it: moved to the middle of the gutter */
     return d->path_count && d->path[0].type == NP_FACE_PATH_MOVE && fit_place(L, it->key, it->dx, it->dy, &x, &y) &&
-           fabs(d->px + d->path[0].x * d->psx - x) < 1e-6 && fabs(d->py + d->path[0].y * d->psy - y) < 1e-6;
+           fabs(d->px + d->path[0].x * d->psx - x) < (word ? fit_key_box(L, it->key)->w / 2.0 : 1e-6) &&
+           fabs(d->py + d->path[0].y * d->psy - y) < 1e-6;
+  }
   return true;
 }
 
@@ -1431,6 +1458,7 @@ static void frame_tests(int nfaces, char **faces) {
           size_t next = 0;
           while (ok && fit_statement(&text, &item, &layers)) {
             if (item.kind != NP_FACE_RECT || item.filled) continue;
+            item.line = layers.line;
             for (; next < L.draw_count; next++)
               if (L.draw[next].stroke && fit_describes(&L, &item, &L.draw[next])) break;
             CHECK(next < L.draw_count, "%s on %s: no outline at key %d", entry->id, name, item.key);
@@ -1506,13 +1534,6 @@ static const char *fit_kind(int kind) {
   return kind == NP_FACE_TEXT ? "text" : kind == NP_FACE_RECT ? "rect" : kind == NP_FACE_LINE ? "line" : "path";
 }
 
-static bool fit_letters(const np_face_draw *d) {
-  int outlines = 0;
-  for (int k = 0; d->kind == NP_FACE_PATH && k < d->path_count; k++)
-    outlines += d->path[k].type == NP_FACE_PATH_MOVE;
-  return d->kind == NP_FACE_TEXT || outlines >= 3;
-}
-
 static void fit_box_line(const fit_face_ctx *F, const ov_file *b, const fit_item *it, const char *other,
                          long x0, long y0, long x1, long y1) {
   long w = FIT_MIN(it->x1, x1) - FIT_MAX(it->x0, x0) + 1, h = FIT_MIN(it->y1, y1) - FIT_MAX(it->y0, y0) + 1;
@@ -1575,6 +1596,96 @@ static void fit_box_report(const fit_face_ctx *F, const ov_file *b, const np_fac
     free(name.ink.coverage);
 }
 
+/* How far a point is from a key's sides, across (0: over or under it). */
+static double fit_beside(const np_face_box *k, double x) {
+  return fmax(0, fmax(k->x - x, x - (k->x + k->w)));
+}
+
+static bool fit_level(const np_face_box *a, const np_face_box *b) {
+  return a->y < b->y + b->h && b->y < a->y + a->h;
+}
+
+static void fit_place_line(const fit_face_ctx *F, const ov_file *b, const fit_item *it, const char *what) {
+  fit_astray++;
+  if (fit_boxes)
+    printf("place\t%s\t%s\t%s %d %.3f %.3f\t%s\n", F->name, b->id, it->kind == NP_FACE_TEXT ? it->text : "turned word",
+           it->key, it->dx, it->dy, what);
+}
+
+/* The app moves and shrinks lettering on every face but the bundled portrait one. Wherever it puts it, it
+   must stand with its own key, by the middle of its ink:
+   - no other key of that row is nearer across, but for 1 design px past the middle of a gutter; on a
+     portrait face, for which the statements are made, as far past it as the statement itself puts it
+     (cards print some labels nearer to the next key). All labels of a key in one gutter count as one there;
+   - it is on the side of the key its statement names, with no key between, and a label's own middle is not
+     on another key of that row, whatever the other labels of its gutter do; a legend below its key may
+     stand right of it instead, at its height (landscape);
+   - two texts of one key and side keep their order from left to right, or the left one stands above
+     (letters set one below the other beside a key have none).
+   --boxes lists what does not; tests/fixtures/overlay-places.txt has the exceptions and why. */
+static void fit_places(const fit_face_ctx *F, const ov_file *b, const np_face_layout *L, const fit_item *items, size_t m) {
+  char what[160];
+  double s = L->s;
+  for (size_t i = 0; i < m; i++) {
+    const fit_item *it = &items[i];
+    const np_face_box *own = fit_key_box(L, it->key);
+    if (!it->lettering || !it->pixels || !own)
+      continue;
+    double x = (it->x0 + it->x1 + 1) / 2.0, y = (it->y0 + it->y1 + 1) / 2.0;
+    int side = it->dy < 0 ? -1 : it->dy > 1 ? 1 : 0, nearer = 0, between = 0;
+    if (it->kind != NP_FACE_TEXT)                    /* a word's statement names its first point, not its middle */
+      side = 0;
+    bool aside = side > 0 && fit_landscape && y <= own->y + own->h && x > own->x + own->w;
+    double at, x0 = it->x0, x1 = it->x1;           /* labels of one gutter are one: a letter and its subscript */
+    for (size_t j = 0; j < m && fit_landscape && it->kind == NP_FACE_TEXT && fabs(it->dx - 0.5) > 0.5; j++) {
+      const fit_item *c = &items[j];
+      if (c->kind != NP_FACE_TEXT || !c->pixels || c->key != it->key || (c->dx > 0.5) != (it->dx > 0.5) ||
+          fabs(c->dx - 0.5) <= 0.4 || fit_is_legend(c) != fit_is_legend(it) || c->centered != it->centered)
+        continue;
+      x0 = fmin(x0, c->x0);
+      x1 = fmax(x1, c->x1);
+    }
+    at = (x0 + x1 + 1) / 2;
+    double past = fit_beside(own, at), most;                       /* twice the distance past the middle */
+    for (int k = 0; k < L->key_count; k++) {
+      const np_face_box *o = &L->key[k];
+      if (o == own)
+        continue;
+      if (fit_level(o, own)) {
+        most = fit_landscape ? 2 * s : fmax(2 * s, fit_beside(own, it->want) - fit_beside(o, it->want) + s / 2);
+        if (past - fit_beside(o, at) > most)
+          nearer = L->key_code[k];
+      }
+      if (fit_beside(o, x) == 0 && (side < 0   ? o->y + o->h / 2.0 > y && o->y < own->y
+                                    : side > 0 ? !aside && o->y + o->h / 2.0 < y && o->y > own->y
+                                               : it->kind == NP_FACE_TEXT && fit_level(o, own)))
+        between = L->key_code[k];
+    }
+    if (nearer) {
+      snprintf(what, sizeof what, "nearer to key %d", nearer);
+      fit_place_line(F, b, it, what);
+    }
+    if (between) {
+      snprintf(what, sizeof what, "past key %d", between);
+      fit_place_line(F, b, it, what);
+    }
+    if (side < 0 ? y >= own->y : side > 0 ? !aside && y <= own->y + own->h
+                                          : it->kind == NP_FACE_TEXT && (y < own->y || y > own->y + own->h))
+      fit_place_line(F, b, it, side < 0 ? "not above its key" : side > 0 ? "not below its key" : "not at its key's height");
+    if (!side && fabs(it->dx - 0.5) > 0.5 && (x < own->x + own->w / 2.0) != (it->dx < 0.5))
+      fit_place_line(F, b, it, "on the other side of its key");
+    for (size_t j = 0; j < m; j++) {
+      const fit_item *c = &items[j];
+      if (it->kind != NP_FACE_TEXT || c->kind != NP_FACE_TEXT || c->key != it->key || !c->pixels ||
+          (side ? side < 0 ? c->dy >= 0 : c->dy <= 1 : c->dy < 0 || c->dy > 1) ||
+          (!side && (it->y1 < c->y0 || c->y1 < it->y0)) || it->want + s >= c->want || x <= (c->x0 + c->x1 + 1) / 2.0 + 0.5 * s || it->y1 <= c->y0 + s)
+        continue;
+      snprintf(what, sizeof what, "right of %s", c->text);
+      fit_place_line(F, b, it, what);
+    }
+  }
+}
+
 static int fit_overlay(const fit_face_ctx *F, const ov_file *b, bool csv) {
   char error[256];
   np_overlay *o = np_overlay_parse(b->text, strlen(b->text), error, sizeof error);
@@ -1596,6 +1707,16 @@ static int fit_overlay(const fit_face_ctx *F, const ov_file *b, bool csv) {
   size_t n = ok ? L.draw_count : 0;               /* room for an item per draw item */
   fit_item *items = calloc(n ? n : 1, sizeof *items);
   bool *done = calloc(n ? n : 1, 1);
+  for (size_t i = 0; i < n && fit_astray_line; i++)
+    if (fit_astray_gutter && (L.draw[i].source_line == fit_astray_line || L.draw[i].source_line == fit_astray_back)) {
+      const np_face_box *k5 = fit_key_box(&L, 63);
+      double by = fit_astray_gutter * (fit_key_box(&L, 64)->x - k5->x - k5->w);
+      L.draw[i].x += L.draw[i].source_line == fit_astray_line ? by : -by;
+    } else if (L.draw[i].source_line == fit_astray_line) {   /* the self-test's fault, as if the core had made it */
+      const np_face_box *k5 = fit_key_box(&L, 63);
+      L.draw[i].x += fit_astray_dx * (fit_key_box(&L, 64)->x - k5->x);
+      L.draw[i].y += fit_astray_dy * (fit_key_box(&L, 73)->y - k5->y);
+    }
   const char *text = b->text;
   size_t m = 0, next = 0;                         /* each statement's item is looked for from where the last one was:
                                                     * the overlay does not leave the face's own items where they were */
@@ -1604,6 +1725,7 @@ static int fit_overlay(const fit_face_ctx *F, const ov_file *b, bool csv) {
     fit_item it;
     if (!fit_statement(&text, &it, &ls))               /* the next statement that draws something: none left, all is measured */
       break;
+    it.line = ls.line;
     bool found = false;
     for (; next < L.draw_count; next++)           /* the item it draws */
       if ((found = fit_describes(&L, &it, &L.draw[next])))
@@ -1626,6 +1748,11 @@ static int fit_overlay(const fit_face_ctx *F, const ov_file *b, bool csv) {
     it.baseline = L.draw[next].y + 0.729 / 2 * L.draw[next].size;
     it.lettering = fit_letters(&L.draw[next]);
     fit_scan(&it, F->ring, F->cover, F->w, F->h);
+    double at_x, at_y;
+    if (it.kind == NP_FACE_TEXT && fit_place(&L, it.key, it.dx, it.dy, &at_x, &at_y))
+      it.want = at_x + ((it.x0 + it.x1 + 1) / 2.0 - L.draw[next].x) * it.size * L.overlay_scale / L.draw[next].size;
+    else if (it.kind == NP_FACE_PATH && it.lettering && fit_place(&L, it.key, it.dx, it.dy, &at_x, &at_y))
+      it.want = at_x + (it.x0 + it.x1 + 1) / 2.0 - (L.draw[next].px + L.draw[next].path[0].x * L.draw[next].psx);
     items[m++] = it;
     next++;
   }
@@ -1639,6 +1766,8 @@ static int fit_overlay(const fit_face_ctx *F, const ov_file *b, bool csv) {
       it->stacked = j != i && items[j].kind == NP_FACE_TEXT && items[j].key == it->key &&
                     fabs(items[j].dx - it->dx) <= 0.06 && items[j].dy >= 0 && items[j].dy <= 1;
   }
+  if (measured)
+    fit_places(F, b, &L, items, m);
   if (measured && fit_boxes) {
     fit_box_report(F, b, &L, items, m);
     measured = false;                              /* and none of the checks below */
@@ -1696,7 +1825,8 @@ static int fit_overlay(const fit_face_ctx *F, const ov_file *b, bool csv) {
       bool note = (it->smallest || fit_landscape) && !fit_strict;
       failures += !note;
       covered += !note;
-      fprintf(stderr, "%s %s: %s: \"%s\" sits over %s: %ld ink px\n", note ? "NOTE" : "FAIL", F->name, b->id,
+      if (!fit_quiet)
+        fprintf(stderr, "%s %s: %s: \"%s\" sits over %s: %ld ink px\n", note ? "NOTE" : "FAIL", F->name, b->id,
               it->text, *keys ? keys : "the retainer", it->covered);
     }
     if (csv && (it->kind == NP_FACE_TEXT || it->outside)) {
@@ -1797,6 +1927,80 @@ static void fit_aside_test(const fit_face_ctx *F) {
         F->name, off[2], failed[2]);
 }
 
+/* fit_places finds a legend and a label that stand with another key: on every face, each
+ * text of a small overlay passes where the app puts it, and is reported once moved by one key. */
+static void fit_astray_test(const fit_face_ctx *F) {
+  static char text[] = "overlay 1\nname \"place self-test\"\nfamily 41\ncolor blue #a2c7e3 face blue\n"
+                       "color gold #d9a441 face gold\n"
+                       "text 63 0.5 -0.25 8 blue center bold \"AB\"\n"       /* line 6: above its key */
+                       "text 63 1.2 0.5 8 blue center bold \"C\"\n"          /* beside it */
+                       "text 74 0.5 -0.25 8 blue center bold \"D\"\n";
+  static const int by[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+  ov_file b = {"place-self-test", "test", "test", "41", text};
+  int before = failures;
+  long was = fit_astray, right;
+  bool listing = fit_boxes;
+  fit_boxes = false;                             /* its reports are counted, not listed */
+  fit_overlay(F, &b, false);
+  right = fit_astray - was;
+  CHECK(right == 0 && failures == before, "%s: the place self-test's overlay passes (%ld astray)", F->name, right);
+  for (fit_astray_line = 6; fit_astray_line <= 8; fit_astray_line++)
+    for (int k = 0; k < 4; k++) {
+      if (fit_astray_line == 8 && by[k][0] > 0)
+        continue;                                 /* 74 is the last key of its row */
+      fit_astray_dx = by[k][0];
+      fit_astray_dy = by[k][1];
+      before = failures;
+      was = fit_astray;
+      fit_quiet = true;
+      fit_overlay(F, &b, false);
+      fit_quiet = false;
+      failures = before;                         /* what else that breaks is not the question */
+      CHECK(fit_astray > was, "%s: line %d moved by (%d, %d) keys is reported", F->name, fit_astray_line,
+            by[k][0], by[k][1]);
+    }
+  /* Two labels of one key in a gutter: one moved alone by a third of the gutter, and by six tenths with the
+     other moved back as far, so that the two together still stand in the middle. */
+  static char two[] = "overlay 1\nname \"place self-test\"\nfamily 41\ncolor blue #a2c7e3 face blue\n"
+                      "text 63 1.2 0.3 8 blue center bold \"C\"\n"        /* line 5 */
+                      "text 63 1.2 0.7 8 blue center bold \"n\"\n";
+  b.text = two;
+  fit_astray_line = 0;
+  before = failures;
+  was = fit_astray;
+  fit_overlay(F, &b, false);
+  right = fit_astray - was;
+  CHECK(right == 0 && failures == before, "%s: two labels in a gutter pass (%ld astray)", F->name, right);
+  for (int k = 0; k < 4; k++) {
+    fit_astray_line = 5 + k % 2;
+    fit_astray_back = k < 2 ? 0 : 6 - k % 2;
+    fit_astray_gutter = k < 2 ? 1 / 3.0 : 0.6;
+    before = failures;
+    was = fit_astray;
+    fit_quiet = true;
+    fit_overlay(F, &b, false);
+    fit_quiet = false;
+    failures = before;
+    CHECK(fit_astray > was, "%s: line %d of two labels moved by %.2f gutters is reported", F->name, fit_astray_line,
+          fit_astray_gutter);
+  }
+  fit_astray_gutter = 0;
+  fit_astray_back = 0;
+  for (fit_astray_line = 5; fit_astray_line <= 6; fit_astray_line++) {      /* and by a whole key */
+    fit_astray_dx = 1;
+    fit_astray_dy = 0;
+    before = failures;
+    was = fit_astray;
+    fit_quiet = true;
+    fit_overlay(F, &b, false);
+    fit_quiet = false;
+    failures = before;
+    CHECK(fit_astray > was, "%s: line %d of two labels moved by a key is reported", F->name, fit_astray_line);
+  }
+  fit_astray_line = 0;
+  fit_boxes = listing;
+}
+
 static int fit_tests(int nfaces, char **faces) {
   /* --size WxH sets the viewport before supersampling.
    * --strict fails a legend that a drawn line or frame crosses, and what does not fit a landscape
@@ -1891,6 +2095,8 @@ static int fit_tests(int nfaces, char **faces) {
         tested = true;
         fit_aside_test(&F);
       }
+      if (fit_boxes)
+        fit_astray_test(&F);
       for (size_t b = 0; b < ov_file_count; b++)
         fit_overlay(&F, &ov_files[b], csv);
     }

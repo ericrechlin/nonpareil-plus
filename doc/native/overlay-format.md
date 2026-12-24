@@ -75,6 +75,28 @@ of a row that would run into that key moves to the middle between the key and th
 ring's line under the bottom row that would run into its key's well first moves down, clear of it, where the
 ring leaves room, and is made smaller only if it still must. The portrait face is never changed by this.
 
+On a face with narrower keys or gutters, or with the keys in another order, the core also keeps lettering apart
+that covers each other or a key there:
+
+* Texts of one key set from their left or right ends (a name and its subscript, LSTF/16x) move apart.
+  Two functions with no room side by side over the narrow landscape ENTER stand on two lines, the left one above
+  (SandMatrix's PMTM and MATDIM).
+* The label right of one key and the label left of the next, in one gutter, each take their key's half of it. Where
+  the overlay's own line runs up the gutter through a label, the label stands on its key's side of the line. A label on a
+  filled `rect` of its own stays on the line.
+* A word drawn as outlines beside a key (turned to read up the gutter) moves to the middle of the gutter if it runs into a key.
+* On a landscape face, whose keys are all of one width, the labels in a gutter move together to its middle where they would
+  run into a key or stand nearer to the next key than to their own (in portrait the number keys are wider and further
+  apart). They stay where the overlay draws a line up the gutter or a sign, as an integral, beside them.
+* A legend below its key that would stand on the legends over the next key goes beside its key, at its foot.
+* Beside the landscape ENTER, one key wide, `DX` past 1 counts in the width ENTER has on the portrait face, so a
+  word or mark there keeps its size. Lines and frames do not.
+* The overlay's name is made up to 30% smaller where a legend under the bottom row stands at its end.
+
+A line that turns a corner between two rows can name the lower row's key for its lower point: in portrait
+both points lie on one vertical line, and on a landscape face, where that key is in another column, the line runs along the
+gap between the rows instead of across the keys (SandMath's and SandMath-IV's blue line).
+
 A legend that the card prints off its key's center on purpose is marked by a comment line
 `# off-center: WHY` just before its statement. The
 core ignores it like any comment; the fit check (`np-overlay-test fit`) leaves only the marked legend out of

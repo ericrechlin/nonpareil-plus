@@ -1,0 +1,13 @@
+# Lettering of the HP-41 overlays that stands with another key than the one its statement names, on purpose:
+# face, overlay, lettering (text, key, place), where it stands, why. Checked by tests/test_overlay_boxes.py.
+41cx-landscape-adaptive	41/3rd-party/assembler-keyboard	XS 64 -0.410 1.229	nearer to key 63	below the gutter it belongs to, clear of the frame
+41cx-landscape-adaptive	41/3rd-party/cab-41	CORRECTION 63 0.211 -0.267	nearer to key 64	a heading over two keys
+41cx-landscape-adaptive	41/3rd-party/formula-eval	[*] 71 1.412 0.566	nearer to key 72	in the middle between the frame round its key and the next key
+41cx-landscape-adaptive	41/3rd-party/formula-eval	[<E107>] 81 1.414 0.917	nearer to key 82	in the middle between the frame round its key and the next key
+41cx-landscape-adaptive	41/3rd-party/hp-16c-emulator-martin-mcclure	2 73 1.284 0.500	nearer to key 74	in the middle between the frame round its key and the next key
+41cx-landscape-adaptive	41/3rd-party/hp-16c-emulator-martin-mcclure	<E109> 73 1.186 0.500	nearer to key 74	in the middle between the frame round its key and the next key
+41cx-landscape-adaptive	41/3rd-party/hp-41-z-keys	1<E107><E103> 43 1.287 0.350	nearer to key 61	Z and its raised 1/x fill the gutter
+41cx-landscape-adaptive	41/3rd-party/hp-41-z-keys	Z 43 1.063 0.572	nearer to key 61	Z and its raised 1/x fill the gutter
+41cx-landscape-adaptive	41/3rd-party/mindef-mortar	MORTAR 82 0.794 1.120	nearer to key 83	the overlay's name, between two legends of the bottom line
+41cx-landscape-adaptive	41/3rd-party/polynomial-calculator	0 53 1.336 0.756	nearer to key 54	a limit of the integral sign beside it
+41cx-landscape-adaptive	41/3rd-party/polynomial-calculator	<E103> 53 1.369 0.274	nearer to key 54	a limit of the integral sign beside it

@@ -768,7 +768,18 @@ static const np_face_draw *face_legend(const np_face_layout *L, int key) {
 /* Where the points that are not a key's stand: mark, the face's wordmark's ink box (x0, y0, x1, y1),
    or NULL when it has none; a board's top left (x, y) and its pixels per unit across and down, kx
    and ky (0: no board; they differ when the board is stretched to fill the ring, apply_board). */
-typedef struct { const double *mark; double x, y, kx, ky; } ov_where;
+typedef struct { const double *mark; double x, y, kx, ky; bool fit; } ov_where;
+
+/* ENTER is this much wider than the keys beside it on the portrait face, for which DX is given. Right
+   of a key much taller than wide (the landscape ENTER, one key wide), DX past 1 counts in that width:
+   a word or a mark beside it keeps its size and its distance. Not for lines and frames, whose other
+   points lie at other keys, nor for the editor, which shows a point where it is given. */
+#define OV_WIDE_KEY (91.6 / 37.6)
+#define OV_WORD 3            /* a path of this many outlines is a word, one of fewer a line, a frame or a sign */
+
+static double beside(const ov_where *w, const np_face_box *b, double dx) {
+  return w->fit && dx > 1 && key_h(b) < b->h ? OV_WIDE_KEY : 1;
+}
 
 static bool place(const np_face_layout *L, const ov_where *w, const ov_point *p, double *x, double *y) {
   const double *mark = w->mark;
@@ -789,7 +800,8 @@ static bool place(const np_face_layout *L, const ov_where *w, const ov_point *p,
   const np_face_box *b = key_box(L, p->key);
   if (!b)
     return false;
-  *x = b->x + p->dx * b->w;
+  double wide = beside(w, b, p->dx);
+  *x = wide > 1 ? b->x + b->w + (p->dx - 1) * b->w * wide : b->x + p->dx * b->w;
   if (p->legend) {
     const np_face_draw *legend = face_legend(L, p->key);
     if (!legend)
@@ -905,6 +917,13 @@ static bool element_draw(const ov_element *e, const np_face_layout *L, const ov_
   np_face_draw d;
   memset(&d, 0, sizeof d);
   double x, y, x1, y1;
+  int outlines = 0;
+  for (int k = 0; e->kind == OV_PATH && k < e->path_count; k++)
+    outlines += e->path[k].type == 'M';
+  ov_where plain = *w;                /* a line or a frame, not a word or a mark: beside() */
+  plain.fit = false;
+  if (e->kind == OV_LINE || (e->kind == OV_PATH && outlines < OV_WORD) || (e->kind == OV_RECT && e->b.key))
+    w = &plain;
   /* A board's sizes: down by ky, across by kx; a corner or a frame by their mean. */
   double scale = e->a.board ? sqrt(w->kx * w->ky) : L->overlay_scale;
   if (e->kind != OV_PATH && !place(L, w, &e->a, &x, &y))
@@ -927,7 +946,7 @@ static bool element_draw(const ov_element *e, const np_face_layout *L, const ov_
       d.w = e->w * w->kx; d.h = e->h * w->ky;
     } else {
       const np_face_box *b = key_box(L, e->a.key);
-      d.w = e->w * b->w; d.h = e->h * key_h(b);
+      d.w = e->w * b->w * beside(w, b, e->a.dx); d.h = e->h * key_h(b);
     }
     if (d.w < 0) { d.x += d.w; d.w = -d.w; }
     if (d.h < 0) { d.y += d.h; d.h = -d.h; }
@@ -981,6 +1000,9 @@ static bool element_draw(const ov_element *e, const np_face_layout *L, const ov_
 #define FIT_BASELINE 2.0     /* face design px: two legends this close are on one line */
 #define FIT_TOUCH 0.3        /* face design px two inks may overlap, or the ring be crossed by */
 #define FIT_CORNER 2.0       /* face design px of a key's round corner a legend's ink box may reach into */
+#define FIT_OVER 0.5         /* face design px two ink boxes may share, across and down (tests/overlay.c) */
+#define FIT_LINE 2.0         /* face design px between two lines of one key's legend */
+#define FIT_LEAST_NAME 0.7   /* the overlay's name is made no smaller than this for a legend beside it */
 #define FIT_SMALLEST 4.5     /* design px: no legend is made smaller than this */
 
 typedef struct {
@@ -993,6 +1015,7 @@ typedef struct {
   double least;              /* the smallest factor: FIT_SMALLEST design px, or 1 for one that small already */
   bool legend;               /* centered over its key's column, above or below it */
   double shift;              /* across, to keep its group's middle */
+  bool set;                  /* already placed for this face: beside another label, or a line higher */
 } fit_text;
 
 /* The baseline of t at factor s (tests/overlay.c: the cap height is 0.729 of the size). */
@@ -1137,6 +1160,479 @@ static size_t covers(const np_face_layout *L, size_t at, double (*box)[4]) {
   return n;
 }
 
+/* Whether two ink boxes cover each other by more than a touch. */
+static bool over(const double a[4], const double b[4], double s) {
+  return fmin(a[2], b[2]) - fmax(a[0], b[0]) > FIT_OVER * s && fmin(a[3], b[3]) - fmax(a[1], b[1]) > FIT_OVER * s;
+}
+
+/* The overlay's own straight lines, up (or across), that pass through a box (x0, y0, x1, y1): where each
+   begins and ends across (or down). frames: the sides of its rectangles too. */
+static size_t fit_strokes(const np_face_layout *L, bool up, bool frames, const double box[4], double (*found)[2],
+                          size_t most) {
+  size_t n = 0;
+  int c = up ? 0 : 1;                                 /* the direction it is narrow in */
+  for (size_t i = 0; i < L->draw_count; i++) {
+    const np_face_draw *d = &L->draw[i];
+    if (!d->source_line || (d->kind == NP_FACE_RECT && !(frames && d->stroke)))
+      continue;
+    int sides = d->kind == NP_FACE_LINE ? 1 : d->kind == NP_FACE_RECT ? 4 : d->kind == NP_FACE_PATH ? d->path_count : 0;
+    int outlines = 0;
+    for (int k = 0; d->kind == NP_FACE_PATH && k < sides; k++)
+      outlines += d->path[k].type == NP_FACE_PATH_MOVE;
+    if (outlines >= OV_WORD)
+      continue;
+    for (int k = 0; k < sides && n < most; k++) {
+      double a[2], b[2], half = d->kind == NP_FACE_PATH && !d->stroke ? 0 : d->width / 2;
+      if (d->kind == NP_FACE_PATH) {
+        if (!k || d->path[k].type != NP_FACE_PATH_LINE)
+          continue;
+        a[0] = d->px + d->path[k - 1].x * d->psx; a[1] = d->py + d->path[k - 1].y * d->psy;
+        b[0] = d->px + d->path[k].x * d->psx;     b[1] = d->py + d->path[k].y * d->psy;
+      } else if (d->kind == NP_FACE_LINE) {
+        a[0] = d->x; a[1] = d->y; b[0] = d->x + d->w; b[1] = d->y + d->h;
+      } else {                                        /* left, right, top, foot */
+        a[0] = d->x + (k == 1 ? d->w : 0); b[0] = d->x + (k == 0 ? 0 : d->w);
+        a[1] = d->y + (k == 3 ? d->h : 0); b[1] = d->y + (k == 2 ? 0 : d->h);
+      }
+      if (fabs(a[c] - b[c]) > L->s || fabs(a[!c] - b[!c]) < 4 * L->s || fmax(a[c], b[c]) + half <= box[c] ||
+          fmin(a[c], b[c]) - half >= box[c + 2] || fmax(a[!c], b[!c]) <= box[!c] || fmin(a[!c], b[!c]) >= box[!c + 2])
+        continue;
+      found[n][0] = fmin(a[c], b[c]) - half;
+      found[n++][1] = fmax(a[c], b[c]) + half;
+    }
+  }
+  return n;
+}
+
+/* Where a text stands by its key: above it (-1), below it (1), left (-2) or right (2) of it, 0 on it. */
+static int fit_side(const ov_element *e) {
+  return e->a.dy < 0 ? -1 : e->a.dy > 1 ? 1 : e->a.dx > 0.9 ? 2 : e->a.dx < 0.1 ? -2 : 0;
+}
+
+/* Whether two texts of one key are two functions: over it, each in its color, and no slash that joins them. */
+static bool fit_functions(const fit_text *a, const fit_text *b, const np_face_draw *da, const np_face_draw *db) {
+  return a->e->a.dy < 0 && da->fill != db->fill && a->e->a.dx != b->e->a.dx &&
+         strncmp(a->e->text, "\xee\x84\x87", 3) && strncmp(b->e->text, "\xee\x84\x87", 3);
+}
+
+/* The texts on one side of a key that are set from their left or right ends (a name's letters and its
+   subscript, two functions side by side) stand further apart on the portrait face's keys than on a
+   narrower one, where they can run into each other. They move apart there as far as it takes, about their
+   middle. Two functions with no room side by side (over ENTER, much narrower on the landscape
+   faces) stand on two lines, the left one above, each in the middle of the key. */
+static void fit_parts(np_face_layout *L, fit_text *t, size_t n, size_t first, double (*cover)[4], size_t covered) {
+  enum { MOST = 16 };
+  size_t part[MOST], count = 0;
+  int side = fit_side(t[first].e);
+  bool ends = false;
+  for (size_t i = 0; i < n; i++) {
+    if (t[i].e->a.key != t[first].e->a.key || fit_side(t[i].e) != side)
+      continue;
+    if (i < first || count == MOST)
+      return;                                         /* seen with its first one */
+    ends = ends || t[i].e->align != NP_FACE_ALIGN_CENTER;
+    size_t at = count++;                              /* from the left: by the place, then by the end set there */
+    for (; at > 0; at--) {
+      const ov_element *e = t[i].e, *p = t[part[at - 1]].e;
+      if (p->a.dx < e->a.dx || (p->a.dx == e->a.dx && (p->align == NP_FACE_ALIGN_RIGHT || e->align != NP_FACE_ALIGN_RIGHT)))
+        break;
+      part[at] = part[at - 1];
+    }
+    part[at] = i;
+  }
+  const np_face_box *key = key_box(L, t[first].e->a.key);
+  if (!ends || count < 2 || !side || !key)
+    return;
+  double s = L->s, ink[MOST][4], shift[MOST] = {0}, worst = 0, x0 = 1e9, x1 = -1e9, was0 = 1e9, was1 = -1e9;
+  size_t split = 0;
+  bool hit = false;
+  for (size_t k = 0; k < count; k++) {
+    fit_ink(&t[part[k]], &L->draw[t[part[k]].draw], 1, ink[k]);
+    shift[k] = k ? shift[k - 1] : 0;
+    for (size_t j = 0; j < k; j++) {
+      if (!over(ink[j], ink[k], s))
+        continue;
+      const np_face_draw *dj = &L->draw[t[part[j]].draw], *dk = &L->draw[t[part[k]].draw];
+      bool two = fit_functions(&t[part[j]], &t[part[k]], dj, dk);
+      double shared = ink[j][2] - ink[k][0];
+      hit = true;
+      shift[k] = fmax(shift[k], shift[j] + shared + (two ? FIT_GAP : FIT_OVER) * s);
+      if (two && shared > worst) {
+        worst = shared;
+        split = k;
+      }
+    }
+    x0 = fmin(x0, ink[k][0] + shift[k]);
+    x1 = fmax(x1, ink[k][2] + shift[k]);
+    was0 = fmin(was0, ink[k][0]);
+    was1 = fmax(was1, ink[k][2]);
+  }
+  if (!hit)
+    return;
+  double center = key->x + key->w / 2.0;
+  if (split && x1 - x0 > key->w + 9 * s) {
+    double line[2][4] = {{1e9, 1e9, -1e9, -1e9}, {1e9, 1e9, -1e9, -1e9}};
+    for (size_t k = 0; k < count; k++) {
+      double *l = line[k >= split];
+      l[0] = fmin(l[0], ink[k][0]); l[1] = fmin(l[1], ink[k][1]);
+      l[2] = fmax(l[2], ink[k][2]); l[3] = fmax(l[3], ink[k][3]);
+    }
+    double up = line[0][3] - line[1][1] + FIT_LINE * s, foot = line[1][3], ceiling = -1e9;
+    for (size_t k = 0; k < covered; k++) {            /* between the key above and this one */
+      if (cover[k][2] <= fmin(line[0][0], line[1][0]) || cover[k][0] >= fmax(line[0][2], line[1][2]))
+        continue;
+      if (cover[k][1] > line[1][1])
+        foot = fmin(foot, cover[k][1] - 1.01);
+      else if (cover[k][3] < foot)
+        ceiling = fmax(ceiling, cover[k][3] + 1.01);
+    }
+    double rows[4] = {fmin(line[0][0], line[1][0]), line[1][1], fmax(line[0][2], line[1][2]), line[1][3]}, rule[8][2];
+    for (size_t k = fit_strokes(L, false, true, rows, rule, 8); k-- > 0;)     /* and over a line that runs along it */
+      if (rule[k][0] > (rows[1] + rows[3]) / 2)
+        foot = fmin(foot, rule[k][0]);
+    double lift = line[1][3] - foot, top = line[0][1] - up - lift;
+    double f = top < ceiling ? (foot - ceiling) / (foot - top) : 1;
+    for (size_t k = 0; k < count; k++)
+      f = fmax(f, t[part[k]].least);
+    for (size_t k = 0; k < count; k++) {
+      fit_text *a = &t[part[k]];
+      np_face_draw *d = &L->draw[a->draw];
+      const double *l = line[k >= split];
+      d->x = center + (d->x - (l[0] + l[2]) / 2) * f;
+      d->y -= lift + (k < split ? up : 0);
+      a->pin = 1; a->pin_y = foot; a->scale = f; a->set = true;
+    }
+    return;
+  }
+  for (size_t k = 0; k < count; k++) {
+    L->draw[t[part[k]].draw].x += shift[k] + (was0 + was1 - x0 - x1) / 2;
+    t[part[k]].set = true;
+  }
+}
+
+/* Whether a text is one of the letters beside key's side (2 right, -2 left): one column up a gutter. */
+static bool fit_column(const fit_text *t, int key, int side) {
+  return t->e->a.key == key && !t->legend && t->e->align == NP_FACE_ALIGN_CENTER && fit_side(t->e) == side;
+}
+
+/* Whether the overlay's line up the gutter runs through a label where it stands, or, if it runs into a key
+   there, in the middle of the gutter, where fit_plate would move it. Not the side of a frame, and not a label
+   on a patch of its own: that stands on the line on purpose. */
+static bool fit_crossed(const np_face_layout *L, const fit_text *t, double middle, double (*cover)[4],
+                        size_t covered) {
+  double ink[4], rule[1][2], x, y;
+  fit_ink(t, &L->draw[t->draw], 1, ink);
+  x = (ink[0] + ink[2]) / 2;
+  y = (ink[1] + ink[3]) / 2;
+  for (size_t i = 0; i < L->draw_count; i++) {
+    const np_face_draw *d = &L->draw[i];
+    if (d->source_line && d->kind == NP_FACE_RECT && !d->stroke && d->x < x && x < d->x + d->w && d->y < y &&
+        y < d->y + d->h)
+      return false;
+  }
+  for (size_t k = 0; k < covered; k++)
+    if (meets(ink, cover[k])) {
+      ink[0] += middle - x;
+      ink[2] += middle - x;
+      break;
+    }
+  return fit_strokes(L, true, false, ink, rule, 1) > 0;
+}
+
+/* The label right of one key and the label left of the next share a gutter on a face whose keys stand in
+   another order. Where they cover each other, each takes its key's half, as much smaller as that
+   needs. Where the overlay's line up the gutter runs through a label, there also alone, it stands on its
+   key's side of the line. t[i] is a label on either side. */
+static void fit_columns(np_face_layout *L, fit_text *t, size_t n, size_t i, double (*cover)[4], size_t covered) {
+  const np_face_box *own = key_box(L, t[i].e->a.key), *a = own, *b = own;
+  double s = L->s, ink[4], other[4], wide[2] = {0, 0}, least[2] = {0, 0};
+  int side = fit_side(t[i].e), key[2] = {t[i].e->a.key, t[i].e->a.key}, next = -1;
+  if (!own || t[i].set || abs(side) != 2 || !fit_column(&t[i], key[0], side))
+    return;
+  fit_ink(&t[i], &L->draw[t[i].draw], 1, ink);
+  for (int k = 0; k < L->key_count; k++) {            /* the key across the gutter from the label */
+    const np_face_box *o = &L->key[k];
+    double gap = side > 0 ? o->x - (own->x + own->w) : own->x - (o->x + o->w);
+    if (gap <= 0 || gap > own->w || o->y >= ink[3] || o->y + o->h <= ink[1])
+      continue;
+    if (next < 0 || (side > 0 ? o->x < L->key[next].x : o->x > L->key[next].x))
+      next = k;
+  }
+  if (next < 0)
+    return;
+  *(side > 0 ? &b : &a) = &L->key[next];
+  key[side > 0] = L->key_code[next];
+  bool hit = false;
+  double left = a->x + a->w, right = b->x, middle = (left + right) / 2, line0 = 0, line1 = 0;
+  double gutter[4] = {left, 1e9, right, -1e9}, rule[8][2];
+  for (size_t k = 0; k < n; k++)
+    for (int c = 0; c < 2; c++)
+      if (fit_column(&t[k], key[c], c ? -2 : 2)) {
+        if (t[k].set)
+          return;
+        wide[c] = fmax(wide[c], t[k].box[2] - t[k].box[0]);
+        least[c] = fmax(least[c], t[k].least);
+        fit_ink(&t[k], &L->draw[t[k].draw], 1, ink);
+        gutter[1] = fmin(gutter[1], ink[1]);
+        gutter[3] = fmax(gutter[3], ink[3]);
+        hit = hit || fit_crossed(L, &t[k], middle, cover, covered);
+        for (size_t m = 0; m < n && !c && !hit; m++)
+          if (fit_column(&t[m], key[1], -2)) {
+            fit_ink(&t[m], &L->draw[t[m].draw], 1, other);
+            hit = over(ink, other, s);
+          }
+      }
+  if (!hit)
+    return;
+  for (size_t k = 0; k < covered; k++) {
+    const double *c = cover[k];
+    if (c[3] <= gutter[1] || c[1] >= gutter[3] || c[2] < a->x || c[0] > b->x + b->w)
+      continue;
+    if (c[2] - c[0] < 3 * s && c[0] > left && c[2] < right) {
+      line0 = c[0];
+      line1 = c[2];
+    } else if ((c[0] + c[2]) / 2 < middle)
+      left = fmax(left, c[2]);
+    else
+      right = fmin(right, c[0]);
+  }
+  for (size_t k = fit_strokes(L, true, true, gutter, rule, 8); k-- > 0;) {
+    double x0 = rule[k][0], x1 = rule[k][1];
+    if (x0 - gutter[0] < 4 * s)                          /* the side of a frame round the key */
+      left = fmax(left, x1);
+    else if (gutter[2] - x1 < 4 * s)
+      right = fmin(right, x0);
+    else {
+      line0 = line1 > line0 ? fmin(line0, x0) : x0;
+      line1 = fmax(line1, x1);
+    }
+  }
+  if (line1 <= line0 && (wide[0] <= 0 || wide[1] <= 0))
+    return;                                           /* alone, and only touched by a frame */
+  double off = 1 + FIT_TOUCH * s, f = 1, half[2], at[2];     /* clear of the keys as the passes below ask for it */
+  left += off;
+  right -= off;
+  if (line1 > line0) {
+    line0 -= off / 2;
+    line1 += off / 2;
+    if (wide[0] > 0)
+      f = fmin(f, (line0 - left) / wide[0]);
+    if (wide[1] > 0)
+      f = fmin(f, (right - line1) / wide[1]);
+  } else
+    f = fmin(f, (right - left - 1.5 * s) / (wide[0] + wide[1]));
+  for (int c = 0; c < 2; c++)
+    half[c] = fmax(least[c], f);
+  double space = (right - left - wide[0] * half[0] - wide[1] * half[1]) / 3;
+  at[0] = left + space + wide[0] * half[0] / 2;
+  at[1] = right - space - wide[1] * half[1] / 2;
+  if (line1 > line0) {                                /* at the smallest size rather nearer to the key than on the line */
+    at[0] = fmin((left + line0) / 2, line0 - wide[0] * half[0] / 2);
+    at[1] = fmax((line1 + right) / 2, line1 + wide[1] * half[1] / 2);
+  }
+  for (size_t k = 0; k < n; k++)
+    for (int c = 0; c < 2; c++)
+      if (fit_column(&t[k], key[c], c ? -2 : 2)) {
+        L->draw[t[k].draw].x = at[c] - (t[k].box[0] + t[k].box[2]) / 2 * half[c];
+        t[k].scale = half[c];
+        t[k].set = true;
+      }
+}
+
+static void vertex_at(const np_face_draw *d, int k, double *x, double *y) {
+  *x = d->px + d->path[k].x * d->psx;
+  *y = d->py + d->path[k].y * d->psy;
+}
+
+static void path_box(const np_face_draw *d, double box[4]) {
+  box[0] = box[1] = INFINITY;
+  box[2] = box[3] = -INFINITY;
+  for (int k = 0; k < d->path_count; k++) {
+    double x, y;
+    vertex_at(d, k, &x, &y);
+    box[0] = fmin(box[0], x); box[2] = fmax(box[2], x); box[1] = fmin(box[1], y); box[3] = fmax(box[3], y);
+  }
+}
+
+/* A landscape face: its keys are all of one width, and ENTER is taller than wide. */
+static bool fit_narrow(const np_face_layout *L) {
+  const np_face_box *enter = key_box(L, 41);
+  return enter && key_h(enter) < enter->h;
+}
+
+/* The labels between two keys stand in the middle of a gutter on the portrait face, whose number keys are wider
+   and further apart. At the same share of a landscape face's key they stand against the next key and read as its
+   own, or run into it. There all labels on that side of a key move together to the middle, nearer to each other
+   where they need to. A legend above or below its key that stands over a gutter moves likewise. Not where
+   the overlay draws a line up that gutter, or a sign beside them (an integral with its limits). */
+static void fit_middle(np_face_layout *L, fit_text *t, size_t n, size_t first, double (*cover)[4], size_t covered) {
+  const np_face_box *own = key_box(L, t[first].e->a.key), *next = NULL;
+  const ov_element *e = t[first].e;
+  double s = L->s, ink[4], box[4] = {1e9, 1e9, -1e9, -1e9}, rule[8][2], wide = 0;
+  int right = e->a.dx > 0.5;
+  bool legend = t[first].legend;
+  bool centered = e->align == NP_FACE_ALIGN_CENTER;   /* those set from an end: a sign and its digit; a mark below */
+  if (!fit_narrow(L) || !own || t[first].set || fabs(e->a.dx - 0.5) <= 0.5 ||
+      (!centered && (e->a.dy < 0 || (e->a.dy > 1 && e->a.key / 10 == 8))))
+    return;
+  for (int k = 0; k < L->key_count; k++) {            /* the key across the gutter */
+    const np_face_box *o = &L->key[k];
+    double gap = right ? o->x - (own->x + own->w) : own->x - (o->x + o->w);
+    if (gap > 0 && gap < own->w && o->y < own->y + own->h && o->y + o->h > own->y && (!next || o->y < next->y))
+      next = o;
+  }
+  if (!next)
+    return;
+  double edge[2] = {right ? own->x + own->w : next->x + next->w, right ? next->x : own->x};
+  double gutter[4] = {edge[0], own->y, edge[1], own->y + own->h};
+  for (size_t k = 0; k < covered && !legend; k++) {   /* the keys' wells */
+    const double *c = cover[k];
+    if (c[1] < gutter[3] && c[3] > gutter[1] && c[0] < gutter[0] && c[2] > gutter[0] && c[2] < gutter[2])
+      edge[0] = fmax(edge[0], c[2]);
+    if (c[1] < gutter[3] && c[3] > gutter[1] && c[2] > gutter[2] && c[0] < gutter[2] && c[0] > gutter[0])
+      edge[1] = fmin(edge[1], c[0]);
+  }
+  for (size_t i = 0; i < L->draw_count && !legend; i++) {
+    const np_face_draw *d = &L->draw[i];
+    double sign[4];
+    if (d->kind != NP_FACE_PATH || !d->source_line)
+      continue;
+    path_box(d, sign);
+    if (sign[0] > gutter[0] - 3 * s && sign[2] < gutter[2] + 3 * s && sign[1] < gutter[3] && sign[3] > gutter[1] &&
+        sign[2] - sign[0] > 2 * s)
+      return;
+  }
+  for (int pass = 0; pass < 2; pass++) {
+    double middle = (edge[0] + edge[1]) / 2, center = (box[0] + box[2]) / 2, room = edge[1] - edge[0] - wide;
+    double spread = box[2] - box[0] - wide, share = spread > 0 ? fmin(1, fmax(0, room / spread)) : 1;
+    for (size_t i = 0; i < n; i++) {
+      const ov_element *o = t[i].e;
+      bool same = o->a.key == e->a.key && (o->align == NP_FACE_ALIGN_CENTER) == centered && t[i].legend == legend &&
+                  (o->a.dx > 0.5) == right && fabs(o->a.dx - 0.5) > (legend ? 0.5 : 0.4) &&
+                  (!legend || (o->a.dy < 0) == (e->a.dy < 0)) && (centered || (o->a.dy > 1) == (e->a.dy > 1));
+      np_face_draw *d = &L->draw[t[i].draw];
+      fit_ink(&t[i], d, 1, ink);
+      if (pass && same) {
+        double x = (ink[0] + ink[2]) / 2;
+        d->x += middle + (x - center) * share - x;
+        t[i].set = true;
+      } else if (!pass && same) {
+        if (i < first || t[i].set)
+          return;                                     /* done with its first one */
+        wide = fmax(wide, ink[2] - ink[0]);
+        box[0] = fmin(box[0], ink[0]); box[1] = fmin(box[1], ink[1]);
+        box[2] = fmax(box[2], ink[2]); box[3] = fmax(box[3], ink[3]);
+      }
+    }
+    if (pass)
+      break;
+    if (legend) {
+      gutter[1] = box[1];
+      gutter[3] = box[3];
+    }
+    center = (box[0] + box[2]) / 2;
+    bool hit = right ? center > middle + s : center < middle - s;
+    for (size_t k = 0; k < covered; k++)
+      hit = hit || (box[2] - box[0] < 3 * (edge[1] - edge[0]) && meets(box, cover[k]));
+    for (size_t i = 0; i < n; i++)                    /* the next key's own labels there */
+      if (key_box(L, t[i].e->a.key) == next && t[i].legend == legend && (t[i].e->a.dx > 0.5) != right &&
+          fabs(t[i].e->a.dx - 0.5) > 0.5 && (legend || (t[i].e->a.dy >= 0 && t[i].e->a.dy <= 1)))
+        hit = false;
+    if (!hit)
+      return;
+    for (size_t k = fit_strokes(L, true, !legend, gutter, rule, 8); k-- > 0;)
+      if (rule[k][0] - gutter[0] < 4 * s)             /* the side of a frame round a key */
+        edge[0] = fmax(edge[0], rule[k][1]);
+      else if (gutter[2] - rule[k][1] < 4 * s)
+        edge[1] = fmin(edge[1], rule[k][0]);
+      else
+        return;
+    double off = legend ? 0 : 1 + FIT_TOUCH * s;
+    if (edge[1] - edge[0] > 2 * off + wide) {
+      edge[0] += off;
+      edge[1] -= off;
+    }
+  }
+}
+
+/* What still overlaps once the legends are fitted. A legend below its key that stands on the legends over
+   the next key down (on a face where that key has some) goes beside its key, at its foot. A legend whose foot is
+   still a little in its key, at the smallest size, moves up off it. */
+static void fit_rest(np_face_layout *L, fit_text *t, size_t n, const double outer[4], double (*cover)[4],
+                     size_t covered) {
+  double s = L->s, ink[4], other[4];
+  for (size_t i = 0; i < n; i++) {
+    fit_text *a = &t[i];
+    np_face_draw *d = &L->draw[a->draw];
+    const np_face_box *key = key_box(L, a->e->a.key);
+    if (!a->legend || a->set || !key)
+      continue;
+    fit_ink(a, d, a->scale, ink);
+    bool alone = true, hit = false;
+    double depth = 0;
+    for (size_t j = 0; j < n; j++) {
+      if (j == i)
+        continue;
+      alone = alone && !fit_together(a, &t[j]);
+      fit_ink(&t[j], &L->draw[t[j].draw], t[j].scale, other);
+      hit = hit || (t[j].e->a.key != a->e->a.key && t[j].e->a.dy < 0 && over(ink, other, s));
+    }
+    if (a->e->a.dy > 1 && alone && hit) {
+      double left = key->x + key->w + 1, right = 1e9, y = key->y + 0.9 * key_h(key);
+      for (int k = 0; k < L->key_count; k++)
+        if (L->key[k].x > left && L->key[k].y < key->y + key->h && L->key[k].y + L->key[k].h > key->y)
+          right = fmin(right, L->key[k].x - 1);
+      double foot[4] = {left, y + a->box[1], right, y + a->box[3]}, rule[8][2], share = 0.8;
+      for (size_t k = right < 1e9 ? fit_strokes(L, true, true, foot, rule, 8) : 0; k-- > 0; share = 0.95)
+        if (rule[k][0] + rule[k][1] < foot[0] + foot[2])     /* between the frames round the two keys */
+          left = fmax(left, rule[k][1]);
+        else
+          right = fmin(right, rule[k][0]);
+      double width = a->box[2] - a->box[0], f = fmin(a->scale, share * (right - left) / width);
+      double middle = (a->box[0] + a->box[2]) / 2, box[4] = {(left + right - width * f) / 2, y + a->box[1] * f,
+                                                             (left + right + width * f) / 2, y + a->box[3] * f};
+      bool room = right < 1e9 && f >= a->least;
+      for (size_t j = 0; room && j < n; j++)
+        if (j != i) {
+          fit_ink(&t[j], &L->draw[t[j].draw], t[j].scale, other);
+          room = !meets(box, other);
+        }
+      if (room) {
+        d->x = (left + right) / 2 - middle * f;
+        d->y = y;
+        a->pin = 0; a->scale = f; a->legend = false; a->set = true;
+      }
+      continue;
+    }
+    if (a->e->a.dy >= 0 || a->scale == 1)
+      continue;
+    for (size_t j = 0; j < n; j++) {                  /* with all of its key's legends on that side */
+      if (!fit_together(a, &t[j]))
+        continue;
+      fit_ink(&t[j], &L->draw[t[j].draw], t[j].scale, other);
+      for (size_t k = 0; k < covered; k++)
+        if (cover[k][1] > other[1] && cover[k][1] < other[3] && cover[k][0] < other[2] && cover[k][2] > other[0])
+          depth = fmax(depth, other[3] - cover[k][1]);
+    }
+    if (depth <= FIT_OVER * s || depth > 3 * s)
+      continue;
+    bool room = true;
+    for (size_t j = 0; room && j < n; j++)
+      if (fit_together(a, &t[j])) {
+        fit_ink(&t[j], &L->draw[t[j].draw], t[j].scale, other);
+        other[1] -= depth; other[3] -= depth;
+        room = other[1] >= outer[1];
+        for (size_t k = 0; room && k < covered; k++)
+          room = cover[k][1] > other[1] || !meets(other, cover[k]);
+      }
+    for (size_t j = 0; room && j < n; j++)
+      if (fit_together(a, &t[j])) {
+        L->draw[t[j].draw].y -= depth;
+        t[j].pin_y -= depth;
+      }
+  }
+}
+
 static void fit_plate(const np_face *face, np_face_layout *L, fit_text *t, size_t n, const np_face_draw *ring,
                       const double frame[4], double (*cover)[4], size_t covered) {
   if (!face || !n)
@@ -1170,12 +1666,18 @@ static void fit_plate(const np_face *face, np_face_layout *L, fit_text *t, size_
       outer[1] = fmin(outer[1], y); outer[3] = fmax(outer[3], y);
     }
   }
+  for (size_t i = 0; i < n; i++)
+    fit_columns(L, t, n, i, cover, covered);
+  for (size_t i = 0; i < n; i++)
+    fit_middle(L, t, n, i, cover, covered);
+  for (size_t i = 0; i < n; i++)
+    fit_parts(L, t, n, i, cover, covered);
   /* A label beside its key (up the gutter between two keys) that runs into a key moves to the
      middle of the gutter: one face's gutters are narrower than another's. */
   for (size_t i = 0; i < n; i++) {
     fit_text *a = &t[i];
     np_face_draw *d = &L->draw[a->draw];
-    if (a->legend || fabs(a->e->a.dx - 0.5) <= 0.4 || a->e->align != NP_FACE_ALIGN_CENTER)
+    if (a->set || a->legend || fabs(a->e->a.dx - 0.5) <= 0.4 || a->e->align != NP_FACE_ALIGN_CENTER)
       continue;                                       /* a legend, text on its key's column, a name */
     double ink[4], mid;
     fit_ink(a, d, 1, ink);
@@ -1318,18 +1820,23 @@ static void fit_plate(const np_face *face, np_face_layout *L, fit_text *t, size_
     if (!changed)
       break;
   }
+  fit_rest(L, t, n, outer, cover, covered);
   for (size_t i = 0; i < n; i++) {             /* a key's legends on one side keep their middle */
     if (!t[i].legend || t[i].scale == 1)
       continue;
-    double before[2] = {1e9, -1e9}, after[2] = {1e9, -1e9}, ink[4];
+    bool one = true;                            /* and those of one color, one legend, their proportions */
+    double most = 0, before[2] = {1e9, -1e9}, after[2] = {1e9, -1e9}, ink[4];
     for (size_t j = 0; j < n; j++)
       if (fit_together(&t[i], &t[j])) {
         fit_ink(&t[j], &L->draw[t[j].draw], 1, ink);
         before[0] = fmin(before[0], ink[0]); before[1] = fmax(before[1], ink[2]);
         fit_ink(&t[j], &L->draw[t[j].draw], t[j].scale, ink);
         after[0] = fmin(after[0], ink[0]); after[1] = fmax(after[1], ink[2]);
+        one = one && L->draw[t[j].draw].fill == L->draw[t[i].draw].fill;
+        most = fmax(most, t[j].scale);
       }
-    t[i].shift = (before[0] + before[1] - after[0] - after[1]) / 2;
+    t[i].shift = one ? (L->draw[t[i].draw].x - (before[0] + before[1]) / 2) * (most - 1)
+                     : (before[0] + before[1] - after[0] - after[1]) / 2;
   }
   for (size_t i = 0; i < n; i++) {
     np_face_draw *d = &L->draw[t[i].draw];
@@ -1749,21 +2256,6 @@ static bool ring_ink(const np_face *face, const np_face_draw *d, double *left, d
   return true;
 }
 
-static void vertex_at(const np_face_draw *d, int k, double *x, double *y) {
-  *x = d->px + d->path[k].x * d->psx;
-  *y = d->py + d->path[k].y * d->psy;
-}
-
-static void path_box(const np_face_draw *d, double box[4]) {
-  box[0] = box[1] = INFINITY;
-  box[2] = box[3] = -INFINITY;
-  for (int k = 0; k < d->path_count; k++) {
-    double x, y;
-    vertex_at(d, k, &x, &y);
-    box[0] = fmin(box[0], x); box[2] = fmax(box[2], x); box[1] = fmin(box[1], y); box[3] = fmax(box[3], y);
-  }
-}
-
 static int by_double(const void *a, const void *b) {
   double x = *(const double *)a, y = *(const double *)b;
   return x < y ? -1 : x > y;
@@ -2051,6 +2543,56 @@ static void ring_layout(const np_overlay *o, const np_face *face, const np_face_
   b->fill = o->has_plate ? o->plate : panel->fill;
 }
 
+/* A word drawn as outlines beside a key (one turned to read up the gutter) that runs into a key, or on a
+   landscape face stands nearer to the next one, moves to the middle of the gutter, as a label does. */
+static void fit_word(np_face_layout *L, np_face_draw *d, const ov_element *e, const np_face_draw *ring,
+                     double (*cover)[4], size_t covered) {
+  int outlines = 0;
+  for (int k = 0; k < d->path_count; k++)
+    outlines += d->path[k].type == NP_FACE_PATH_MOVE;
+  if (outlines < OV_WORD || !e->path_count || fabs(e->path[0].p[0].dx - 0.5) <= 0.5)
+    return;                                           /* a sign, a frame; not beside its key */
+  double b[4], left = -1e9, right = 1e9, l0, r0, l1, r1;
+  bool hit = false;
+  path_box(d, b);
+  for (size_t k = 0; k < covered; k++) {
+    if (cover[k][3] <= b[1] || cover[k][1] >= b[3])
+      continue;
+    hit = hit || over(b, cover[k], L->s);
+    if ((cover[k][0] + cover[k][2]) / 2 < (b[0] + b[2]) / 2)
+      left = fmax(left, cover[k][2]);
+    else
+      right = fmin(right, cover[k][0]);
+  }
+  if (!hit && fit_narrow(L) && left > -1e9 && right < 1e9) {
+    double past = (b[0] + b[2] - left - right) / 2;
+    hit = e->path[0].p[0].dx > 0.5 ? past > L->s : past < -L->s;
+  }
+  if (hit && ring_span(ring, b[1], &l0, &r0) && ring_span(ring, b[3], &l1, &r1)) {
+    left = fmax(left, fmax(l0, l1));
+    right = fmin(right, fmin(r0, r1));
+  }
+  if (hit && left > -1e9 && right < 1e9 && right - left >= b[2] - b[0])
+    d->px += (left + right - b[0] - b[2]) / 2;
+}
+
+/* The overlay's name in the ring's line is made smaller where a legend below the bottom row stands at its end. */
+static void fit_name(const np_face *face, np_face_layout *L, np_face_draw *name, const fit_text *t, size_t n) {
+  double ink[4], legend[4];
+  const np_face_draw *d = name;
+  if (name->kind != NP_FACE_TEXT || name->align != NP_FACE_ALIGN_LEFT || !np_face_text_inks(face, &d, 1, ink))
+    return;
+  double end = ink[2];
+  for (size_t i = 0; i < n; i++) {
+    d = &L->draw[t[i].draw];
+    if (np_face_text_inks(face, &d, 1, legend) && over(ink, legend, L->s))
+      end = fmin(end, legend[0] - 3 * L->s);
+  }
+  double f = (end - name->x) / (ink[2] - name->x);
+  if (f < 1 && f >= FIT_LEAST_NAME)
+    name->size *= f;
+}
+
 /* The line after the name also breaks for the overlay's printing that crosses it (a legend under
    the bottom row that stood in the wordmark's gap), as far as it broke for the wordmark at most:
    the edge moves past such a legend's ink by the name's gap. After fitting, where the texts lie. */
@@ -2091,7 +2633,7 @@ static bool apply_overlay(const np_overlay *o, const np_face *face, np_face_layo
   for (size_t i = 0; i < L->draw_count; i++)
     L->draw[i].source_line = 0;
   double mark_box[4];
-  ov_where where = {wordmark_box(face, L, mark_box) ? mark_box : NULL, 0, 0, 0, 0};
+  ov_where where = {wordmark_box(face, L, mark_box) ? mark_box : NULL, 0, 0, 0, 0, fit && !strcmp(o->family, "41")};
   if (where.mark)
     memcpy(L->editor_overlay_wordmark, where.mark, sizeof L->editor_overlay_wordmark);
   for (int i = 0; i < L->key_count; i++) {
@@ -2138,7 +2680,7 @@ static bool apply_overlay(const np_overlay *o, const np_face *face, np_face_layo
     return false;
   }
   size_t covered = covers(L, at, cover);
-  size_t out = 0, used = 0, fitted = 0;
+  size_t out = 0, used = 0, fitted = 0, words = 0;   /* the texts from the front of texts, the outlines from its end */
   if (name->name_path >= 0) {          /* the name's outline and the moved ring, in the layout's memory */
     memcpy(memory + used, name->v, name->nv * sizeof *memory);
     name->item[name->name_path].path = memory + used;
@@ -2154,6 +2696,7 @@ static bool apply_overlay(const np_overlay *o, const np_face *face, np_face_layo
     used += n;
   }
   long ring = -1, seg_out = -1;
+  size_t name_at = 0;
   double frame[4] = {0, 0, 0, 0};
   for (size_t i = 0; i <= L->draw_count; i++) {
     if (i == at)                      /* the plate's layer, over the plate and under the keys */
@@ -2164,11 +2707,16 @@ static bool apply_overlay(const np_overlay *o, const np_face *face, np_face_layo
         if (e->kind == OV_TEXT)
           texts[fitted++] = (fit_text){.draw = out, .e = e,
               .legend = e->align == NP_FACE_ALIGN_CENTER && (e->a.dy < 0 || e->a.dy > 1) && !stacked(o, e)};
+        else if (e->kind == OV_PATH)
+          texts[o->count - ++words] = (fit_text){.draw = out, .e = e};
         out++;
       }
     if (i == at)                      /* the name in the ring, over the ring and the plate's layer */
-      for (int k = 0; k < name->count; k++)
+      for (int k = 0; k < name->count; k++) {
+        if (!k)
+          name_at = out;
         draw[out++] = name->item[k];
+      }
     if (i == L->draw_count)
       break;
     np_face_draw d = L->draw[i];
@@ -2223,8 +2771,14 @@ static bool apply_overlay(const np_overlay *o, const np_face *face, np_face_layo
     if (d->kind == NP_FACE_TEXT && !d->font)
       d->font = text_font(o, face, d->bold, d->text, &covered);
   }
-  if (fit && !strcmp(o->family, "41"))   /* drawn for the bundled portrait 41: fitted to the other 41 faces */
-    fit_plate(face, L, texts, fitted, ring >= 0 ? &L->draw[ring] : NULL, frame, cover, covered);
+  if (where.fit) {                         /* drawn for the bundled portrait 41: fitted to the other 41 faces */
+    const np_face_draw *outline = ring >= 0 ? &L->draw[ring] : NULL;
+    fit_plate(face, L, texts, fitted, outline, frame, cover, covered);
+    for (size_t k = o->count - words; k < o->count; k++)
+      fit_word(L, &L->draw[texts[k].draw], texts[k].e, outline, cover, covered);
+    for (int k = 0; k < name->count; k++)
+      fit_name(face, L, &L->draw[name_at + (size_t)k], texts, fitted);
+  }
   if (seg_out >= 0 || ring_v)
     ring_clear(face, L, texts, fitted, name, seg_out, ring_v, ring_n);
   free(texts);
