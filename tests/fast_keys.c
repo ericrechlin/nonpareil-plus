@@ -15,6 +15,7 @@
    0.2 s frame after each event (a slow device) on the 35, 25 and 41CX.
    Usage: np-fast-keys-test DIR (DIR holds MODEL/MODEL.kml). */
 #include "app.h"
+#include "keymap.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -76,6 +77,30 @@ int main(int argc, char **argv) {
     check(slow[m], "typing rollover with 0.2 s frames shows 123", shows_123(b), b);
     np_close(b);
   }
+
+  /* Steady typing, 60 ms a key and a 0.1 s pause, at a quarter of the speed: the calculator sees 25 ms of the
+     pause, too short for its scan. Every digit of ten must be there, whatever the scan's phase. */
+  static const char *const quarter[] = {"35", "45", "55", "25", "67", "41cx"};
+  for (unsigned m = 0; m < sizeof quarter / sizeof quarter[0]; m++)
+    for (int speed = 0; speed < 2; speed++) {
+      np_app *b = open_model(argv[1], quarter[m]);
+      if (!b) continue;
+      np_set_speed(b, speed ? 0.5 : 0.25);
+      int right = 0;
+      char what[80];
+      for (int n = 0; n < 10; n++) {
+        tap(b, NP_HOST_ENTER); settle(b, 1.0 + 0.007 * n);
+        for (const char *k = "11223344"; *k; k++) { key(b, *k, true); np_tick(b, 0.06); key(b, *k, false); np_tick(b, 0.1); }
+        settle(b, 2.0);
+        char digits[64]; size_t d = 0;
+        for (const char *t = np_display_text(b); *t && d + 1 < sizeof digits; t++) if (*t >= '0' && *t <= '9') digits[d++] = *t;
+        digits[d] = 0;
+        right += !strncmp(digits, "11223344", 8);
+      }
+      snprintf(what, sizeof what, "eight digits typed quickly at %s speed: all there %d of 10 times", speed ? "half" : "a quarter of the", right);
+      check(quarter[m], what, right == 10, b);
+      np_close(b);
+    }
 
   /* A held key: the next press is a chord at once (two keys down). */
   np_app *a = open_model(argv[1], "41cx");

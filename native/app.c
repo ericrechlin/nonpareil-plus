@@ -1086,13 +1086,16 @@ static void drop_source(np_app *a, int source) {
    cycles: a sleeping HP-41 counts none between keys, and a gap made of
    cycles put the Time module's clock ahead of the computer's
    (hp41-host-clock). The gap's cycles are run only when the user's own gap
-   (input_clock) was shorter than the minimum hold. The rollover rule counts
+   (input_clock) was shorter than the minimum hold, as the calculator had it:
+   at a quarter of the speed it sees a quarter of the gap (the clocks keep
+   real time there). The rollover rule counts
    each np_tick as 0.05 s at most (rollover_clock): keys typed during a long
    frame (a slow device, a busy UI thread) are delivered together after it,
    so its length says nothing of how long the first was held before the next.
    At 60 frames a second the two clocks are the same. */
 static void rollover_gap(np_app *a) {
-  if (a->held_input_count || !a->has_released || a->input_clock - a->key_released_at >= 0.05) return;
+  double speed = a->speed_ratio > 0 && a->speed_ratio < 1 ? a->speed_ratio : 1;
+  if (a->held_input_count || !a->has_released || (a->input_clock - a->key_released_at) * speed >= 0.05) return;
   uint64_t now=sim_get_cycle_count(a->sim), elapsed=now>=a->key_released?now-a->key_released:0;
   unsigned minimum=minimum_key_cycles(a);
   if (elapsed<minimum) advance_for_key(a,minimum-(unsigned)elapsed);
