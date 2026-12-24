@@ -1,0 +1,223 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-games2" name="Users' Library Solutions: Games of Chance" />
+  <card kind="hp67-xml">
+    <pac>ul-games2</pac>
+    <id>games2-01-1</id>
+    <file>games2-01-1.xml</file>
+    <title>01 Craps (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games of Chance, PDF 5-9, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">ROLL</label>
+    <label key="B">BET</label>
+    <label key="C">$WON</label>
+    <label key="D">POINT; f: CLEAR</label>
+    <label key="E">INIT; f: P?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games2</pac>
+    <id>games2-01-2</id>
+    <file>games2-01-2.xml</file>
+    <title>01 Craps (side 2/2)</title>
+    <steps>16</steps>
+    <provenance>UL Solutions: Games of Chance, PDF 5-9, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">ROLL</label>
+    <label key="B">BET</label>
+    <label key="C">$WON</label>
+    <label key="D">POINT; f: CLEAR</label>
+    <label key="E">INIT; f: P?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games2</pac>
+    <id>games2-02-1</id>
+    <file>games2-02-1.xml</file>
+    <title>02 Twenty-six and Thirty-six (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games of Chance, PDF 10-16, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">26</label>
+    <label key="B">MAN v. CAL; f: 36</label>
+    <label key="C">CAL v. MAN; f: 36</label>
+    <label key="D">WINNINGS; f: 36</label>
+    <label key="E">(Seed→S )</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games2</pac>
+    <id>games2-02-2</id>
+    <file>games2-02-2.xml</file>
+    <title>02 Twenty-six and Thirty-six (side 2/2)</title>
+    <steps>81</steps>
+    <provenance>UL Solutions: Games of Chance, PDF 10-16, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">26</label>
+    <label key="B">MAN v. CAL; f: 36</label>
+    <label key="C">CAL v. MAN; f: 36</label>
+    <label key="D">WINNINGS; f: 36</label>
+    <label key="E">(Seed→S )</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games2</pac>
+    <id>games2-03-1</id>
+    <file>games2-03-1.xml</file>
+    <title>03 Chuck-a-Luck Dice Game</title>
+    <steps>77</steps>
+    <provenance>UL Solutions: Games of Chance, PDF 17-20, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">1-6 ROLL</label>
+    <label key="B">BET</label>
+    <label key="C">WINNING</label>
+    <label key="D">CLEAR</label>
+    <label key="E">GEN SEED</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games2</pac>
+    <id>games2-04-1</id>
+    <file>games2-04-1.xml</file>
+    <title>04 Parapar (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games of Chance, PDF 21-26, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">YOUR BET</label>
+    <label key="C">(SEED S→)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games2</pac>
+    <id>games2-04-2</id>
+    <file>games2-04-2.xml</file>
+    <title>04 Parapar (side 2/2)</title>
+    <steps>60</steps>
+    <provenance>UL Solutions: Games of Chance, PDF 21-26, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">YOUR BET</label>
+    <label key="C">(SEED S→)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games2</pac>
+    <id>games2-05-1</id>
+    <file>games2-05-1.xml</file>
+    <title>05 Pig</title>
+    <steps>99</steps>
+    <provenance>UL Solutions: Games of Chance, PDF 27-31, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">THROW</label>
+    <label key="B">STAND</label>
+    <label key="C">ROLL</label>
+    <label key="E">SEED; f: # Of Players</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games2</pac>
+    <id>games2-06-1</id>
+    <file>games2-06-1.xml</file>
+    <title>06 Big Six (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games of Chance, PDF 32-37, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">YOUR NUMBER? SPIN</label>
+    <label key="E">(SEED S→)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games2</pac>
+    <id>games2-06-2</id>
+    <file>games2-06-2.xml</file>
+    <title>06 Big Six (side 2/2)</title>
+    <steps>1</steps>
+    <provenance>UL Solutions: Games of Chance, PDF 32-37, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">YOUR NUMBER? SPIN</label>
+    <label key="E">(SEED S→)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games2</pac>
+    <id>games2-07-1</id>
+    <file>games2-07-1.xml</file>
+    <title>07 Roulette Game (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games of Chance, PDF 38-42, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Spin wheel</label>
+    <label key="B">Bet</label>
+    <label key="C">Check Bet</label>
+    <label key="D">Total; f: Deposit</label>
+    <label key="E">Hi-Low</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games2</pac>
+    <id>games2-07-2</id>
+    <file>games2-07-2.xml</file>
+    <title>07 Roulette Game (side 2/2)</title>
+    <steps>91</steps>
+    <provenance>UL Solutions: Games of Chance, PDF 38-42, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Spin wheel</label>
+    <label key="B">Bet</label>
+    <label key="C">Check Bet</label>
+    <label key="D">Total; f: Deposit</label>
+    <label key="E">Hi-Low</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games2</pac>
+    <id>games2-08a-1</id>
+    <file>games2-08a-1.xml</file>
+    <title>08a Dog Races (card 1) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games of Chance, PDF 43-49, program 08a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">TIPS; f: ODDS</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games2</pac>
+    <id>games2-08a-2</id>
+    <file>games2-08a-2.xml</file>
+    <title>08a Dog Races (card 1) (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games of Chance, PDF 43-49, program 08a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">TIPS; f: ODDS</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games2</pac>
+    <id>games2-08b-1</id>
+    <file>games2-08b-1.xml</file>
+    <title>08b Dog Races (card 2) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games of Chance, PDF 43-51, program 08b; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">RUN RACE</label>
+    <label key="B">PAYOFFS</label>
+    <label key="C">D.D.</label>
+    <label key="D">BIG Q</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games2</pac>
+    <id>games2-08b-2</id>
+    <file>games2-08b-2.xml</file>
+    <title>08b Dog Races (card 2) (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games of Chance, PDF 43-51, program 08b; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">RUN RACE</label>
+    <label key="B">PAYOFFS</label>
+    <label key="C">D.D.</label>
+    <label key="D">BIG Q</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games2</pac>
+    <id>games2-09-1</id>
+    <file>games2-09-1.xml</file>
+    <title>09 Horse Race (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games of Chance, PDF 52-56, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">WPS</label>
+    <label key="B">PS</label>
+    <label key="C">S</label>
+    <label key="D">START</label>
+    <label key="E">Uo/nE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games2</pac>
+    <id>games2-09-2</id>
+    <file>games2-09-2.xml</file>
+    <title>09 Horse Race (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games of Chance, PDF 52-56, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">WPS</label>
+    <label key="B">PS</label>
+    <label key="C">S</label>
+    <label key="D">START</label>
+    <label key="E">Uo/nE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games2</pac>
+    <id>games2-10-1</id>
+    <file>games2-10-1.xml</file>
+    <title>10 Blackjack Betting</title>
+    <steps>49</steps>
+    <provenance>UL Solutions: Games of Chance, PDF 57-60, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+  </card>
+</library>

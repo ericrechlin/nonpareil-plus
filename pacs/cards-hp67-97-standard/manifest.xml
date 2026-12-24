@@ -1,0 +1,381 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="standard67" name="HP-67/97 Standard Pac" manual="../manuals-hp67-97/67-standard.pdf" />
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD01A</id><name>SD-01A</name>
+    <title>Moving Average (side 1/2)</title>
+    <file>SD-01A.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-01A_1 Moving Average.hpp; exact source words; HP Standard manual PDF page 16.</provenance>
+    <label key="A">x -&gt; K AVG</label>
+    <label key="B">Write data</label>
+    <label key="C">Values</label>
+    <label key="D">Average</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD01A-2</id><name>SD-01A-2</name>
+    <title>Moving Average (side 2/2)</title>
+    <file>SD-01A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-01A_2 Moving Average.hpp; exact source words; HP Standard manual PDF page 16.</provenance>
+    <label key="A">x -&gt; K AVG</label>
+    <label key="B">Write data</label>
+    <label key="C">Values</label>
+    <label key="D">Average</label>
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD02A</id><name>SD-02A</name>
+    <title>Tabulator (side 1/2)</title>
+    <file>SD-02A.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-02A_1 Tabulator.hpp; exact source words; HP Standard manual PDF pages 20, 21.</provenance>
+    <label key="A">Value</label>
+    <label key="B">Delete</label>
+    <label key="C">Total</label>
+    <label key="D">% total</label>
+    <label key="E">Value/% total</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD02A-2</id><name>SD-02A-2</name>
+    <title>Tabulator (side 2/2)</title>
+    <file>SD-02A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-02A_2 Tabulator.hpp; exact source words; HP Standard manual PDF pages 20, 21.</provenance>
+    <label key="A">Value</label>
+    <label key="B">Delete</label>
+    <label key="C">Total</label>
+    <label key="D">% total</label>
+    <label key="E">Value/% total</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD03A</id><name>SD-03A</name>
+    <title>Curve Fitting (side 1/2)</title>
+    <file>SD-03A.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-03A_1 Curve Fitting.hpp; exact source words; HP Standard manual PDF pages 27, 28, 29.</provenance>
+    <label key="A">x,y +</label>
+    <label key="B">x,y -</label>
+    <label key="C">r2,a,b</label>
+    <label key="D">y -&gt; x</label>
+    <label key="E">x -&gt; y</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD03A-2</id><name>SD-03A-2</name>
+    <title>Curve Fitting (side 2/2)</title>
+    <file>SD-03A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-03A_2 Curve Fitting.hpp; exact source words; HP Standard manual PDF pages 27, 28, 29.</provenance>
+    <label key="A">x,y +</label>
+    <label key="B">x,y -</label>
+    <label key="C">r2,a,b</label>
+    <label key="D">y -&gt; x</label>
+    <label key="E">x -&gt; y</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD04A</id><name>SD-04A</name>
+    <title>Calendar Functions (side 1/2)</title>
+    <file>SD-04A.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-04A_1 Calendar Functions.hpp; exact source words; HP Standard manual PDF pages 32, 33.</provenance>
+    <label key="A">Date1</label>
+    <label key="B">Date2</label>
+    <label key="C">Days</label>
+    <label key="D">Weeks.days</label>
+    <label key="E">Date -&gt; weekday</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD04A-2</id><name>SD-04A-2</name>
+    <title>Calendar Functions (side 2/2)</title>
+    <file>SD-04A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-04A_2 Calendar Functions.hpp; exact source words; HP Standard manual PDF pages 32, 33.</provenance>
+    <label key="A">Date1</label>
+    <label key="B">Date2</label>
+    <label key="C">Days</label>
+    <label key="D">Weeks.days</label>
+    <label key="E">Date -&gt; weekday</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD05A</id><name>SD-05A</name>
+    <title>Annuities and Compound Amounts (side 1/2)</title>
+    <file>SD-05A.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-05A_1 Annuities and Compound Amounts.hpp; exact source words; HP Standard manual PDF pages 37, 38, 39, 40.</provenance>
+    <label key="A">n</label>
+    <label key="B">i</label>
+    <label key="C">Payment</label>
+    <label key="D">PV</label>
+    <label key="E">FV</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD05A-2</id><name>SD-05A-2</name>
+    <title>Annuities and Compound Amounts (side 2/2)</title>
+    <file>SD-05A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-05A_2 Annuities and Compound Amounts.hpp; exact source words; HP Standard manual PDF pages 37, 38, 39, 40.</provenance>
+    <label key="A">n</label>
+    <label key="B">i</label>
+    <label key="C">Payment</label>
+    <label key="D">PV</label>
+    <label key="E">FV</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD06A</id><name>SD-06A</name>
+    <title>Follow Me (side 1/2)</title>
+    <file>SD-06A.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-06A_1 Follow Me.hpp; exact source words; HP Standard manual PDF pages 44, 45.</provenance>
+    <label key="A">Start</label>
+    <label key="B">I/O</label>
+    <label key="C">Constant</label>
+    <label key="D">End</label>
+    <label key="E">Follow</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD06A-2</id><name>SD-06A-2</name>
+    <title>Follow Me (side 2/2)</title>
+    <file>SD-06A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-06A_2 Follow Me.hpp; exact source words; HP Standard manual PDF pages 44, 45.</provenance>
+    <label key="A">Start</label>
+    <label key="B">I/O</label>
+    <label key="C">Constant</label>
+    <label key="D">End</label>
+    <label key="E">Follow</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD07A</id><name>SD-07A</name>
+    <title>Triangle Solutions (side 1/2)</title>
+    <file>SD-07A.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-07A_1 Triangle Solutions.hpp; exact source words; HP Standard manual PDF pages 52, 53.</provenance>
+    <label key="A">S1,S2,S3</label>
+    <label key="B">A3,S1,A1</label>
+    <label key="C">S1,A1,A2</label>
+    <label key="D">S1,A1,S2</label>
+    <label key="E">S1,S2,A2</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD07A-2</id><name>SD-07A-2</name>
+    <title>Triangle Solutions (side 2/2)</title>
+    <file>SD-07A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-07A_2 Triangle Solutions.hpp; exact source words; HP Standard manual PDF pages 52, 53.</provenance>
+    <label key="A">S1,S2,S3</label>
+    <label key="B">A3,S1,A1</label>
+    <label key="C">S1,A1,A2</label>
+    <label key="D">S1,A1,S2</label>
+    <label key="E">S1,S2,A2</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD08A</id><name>SD-08A</name>
+    <title>Vector Operations (side 1/2)</title>
+    <file>SD-08A.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-08A_1 Vector Operations.hpp; exact source words; HP Standard manual PDF pages 57, 58, 59.</provenance>
+    <label key="A">V1+V2</label>
+    <label key="B">V1 x V2</label>
+    <label key="C">V1 dot V2</label>
+    <label key="D">phi1,theta1,r1</label>
+    <label key="E">phi2,theta2,r2</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD08A-2</id><name>SD-08A-2</name>
+    <title>Vector Operations (side 2/2)</title>
+    <file>SD-08A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-08A_2 Vector Operations.hpp; exact source words; HP Standard manual PDF pages 57, 58, 59.</provenance>
+    <label key="A">V1+V2</label>
+    <label key="B">V1 x V2</label>
+    <label key="C">V1 dot V2</label>
+    <label key="D">phi1,theta1,r1</label>
+    <label key="E">phi2,theta2,r2</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD09A</id><name>SD-09A</name>
+    <title>Polynomial Evaluation (side 1/2)</title>
+    <file>SD-09A.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-09A_1 Polynomial Evaluation.hpp; exact source words; HP Standard manual PDF pages 62, 63.</provenance>
+    <label key="A">x -&gt; f(x)</label>
+    <label key="B">a0</label>
+    <label key="C">a1</label>
+    <label key="D">a2</label>
+    <label key="E">a3</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD09A-2</id><name>SD-09A-2</name>
+    <title>Polynomial Evaluation (side 2/2)</title>
+    <file>SD-09A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-09A_2 Polynomial Evaluation.hpp; exact source words; HP Standard manual PDF pages 62, 63.</provenance>
+    <label key="A">x -&gt; f(x)</label>
+    <label key="B">a0</label>
+    <label key="C">a1</label>
+    <label key="D">a2</label>
+    <label key="E">a3</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD10A</id><name>SD-10A</name>
+    <title>Matrix Operations (side 1/2)</title>
+    <file>SD-10A.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-10A_1 Matrix Operations.hpp; exact source words; HP Standard manual.</provenance>
+    <label key="A">a1,a2,a3</label>
+    <label key="B">b1,b2,b3</label>
+    <label key="C">c1,c2,c3</label>
+    <label key="D">d1,d2,d3</label>
+    <label key="E">Matrix print</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD10A-2</id><name>SD-10A-2</name>
+    <title>Matrix Operations (side 2/2)</title>
+    <file>SD-10A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-10A_2 Matrix Operations.hpp; exact source words; HP Standard manual.</provenance>
+    <label key="A">a1,a2,a3</label>
+    <label key="B">b1,b2,b3</label>
+    <label key="C">c1,c2,c3</label>
+    <label key="D">d1,d2,d3</label>
+    <label key="E">Matrix print</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD11B</id><name>SD-11B</name>
+    <title>Calculus and Roots of f(x) (side 1/2)</title>
+    <file>SD-11B.xml</file>
+    <steps>112</steps>
+    <provenance>ROM-written: source algorithm SST slots 1–112 plus HP manual 11-08..09 example 4 function 113–121; not exact archive card words</provenance>
+    <label key="A">Function1-5</label>
+    <label key="B">Derivative</label>
+    <label key="C">f(x)</label>
+    <label key="D">n,a,b -&gt; integral</label>
+    <label key="E">x0 -&gt; root</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD11B-2</id><name>SD-11B-2</name>
+    <title>Calculus and Roots of f(x) (side 2/2)</title>
+    <file>SD-11B-2.xml</file>
+    <steps>9</steps>
+    <provenance>ROM-written: source algorithm SST slots 1–112 plus HP manual 11-08..09 example 4 function 113–121; not exact archive card words</provenance>
+    <label key="A">Function1-5</label>
+    <label key="B">Derivative</label>
+    <label key="C">f(x)</label>
+    <label key="D">n,a,b -&gt; integral</label>
+    <label key="E">x0 -&gt; root</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD12A</id><name>SD-12A</name>
+    <title>English-SI Conversions (independent side 1/2)</title>
+    <file>SD-12A.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-12A_1 English-SI Conversions.hpp; exact source words; HP Standard manual.</provenance>
+    <label key="A">in -&gt; mm</label>
+    <label key="B">ft -&gt; m</label>
+    <label key="C">gal -&gt; l</label>
+    <label key="D">lbf -&gt; N</label>
+    <label key="E">lbm -&gt; kg</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD12A-2</id><name>SD-12A-2</name>
+    <title>English-SI Conversions (independent side 2/2)</title>
+    <file>SD-12A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-12A_2 English-SI Conversions.hpp; exact source words; HP Standard manual.</provenance>
+    <label key="A">F -&gt; C</label>
+    <label key="B">Btu -&gt; J</label>
+    <label key="C">psi -&gt; N/m2</label>
+    <label key="D">lb/ft3 -&gt; kg/m3</label>
+    <label key="E">hp -&gt; W</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD13A</id><name>SD-13A</name>
+    <title>Arithmetic Teacher (side 1/2)</title>
+    <file>SD-13A.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-13A_1 Arithmetic Teacher.hpp; exact source words; HP Standard manual.</provenance>
+    <label key="A">Add lesson</label>
+    <label key="B">Subtract lesson</label>
+    <label key="C">Multiply lesson</label>
+    <label key="D">Divide lesson</label>
+    <label key="E">Answer</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD13A-2</id><name>SD-13A-2</name>
+    <title>Arithmetic Teacher (side 2/2)</title>
+    <file>SD-13A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-13A_2 Arithmetic Teacher.hpp; exact source words; HP Standard manual.</provenance>
+    <label key="A">Add lesson</label>
+    <label key="B">Subtract lesson</label>
+    <label key="C">Multiply lesson</label>
+    <label key="D">Divide lesson</label>
+    <label key="E">Answer</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD14A</id><name>SD-14A</name>
+    <title>Moon Rocket Lander</title>
+    <file>SD-14A.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-14A_1 Moon Rocket Lander.hpp; exact source words, the same card as in the HP-67 Rev. D and HP-97 Rev. C editions. Not verified: no game has been played through against the book.</provenance>
+    <label key="A">Start</label>
+    <label key="B">Restart engine</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD15A</id><name>SD-15A</name>
+    <title>Diagnostic Program (side 1/2)</title>
+    <file>SD-15A.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-15A_1 Diagnostic Program.hpp. Not verified: this is the HP-97 book’s listing without its two RCL I steps, 155 and 163. It ends with 10000000.00, as the HP-97 book prints. For an HP-67, use the HP-67 Rev. D edition.</provenance>
+    <label key="A">Start</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card kind="hp67-xml">
+    <pac>standard67</pac>
+    <id>SD15A-2</id><name>SD-15A-2</name>
+    <title>Diagnostic Program (side 2/2)</title>
+    <file>SD-15A-2.xml</file>
+    <steps>112</steps>
+    <provenance>Teenix SD1-15A_2 Diagnostic Program.hpp. Not verified: this is the HP-97 book’s listing without its two RCL I steps, 155 and 163. It ends with 10000000.00, as the HP-97 book prints. For an HP-67, use the HP-67 Rev. D edition.</provenance>
+    <label key="A">Start</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+</library>

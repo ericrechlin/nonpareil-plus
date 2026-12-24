@@ -1,0 +1,168 @@
+{
+  "archive": "standard.zip",
+  "sha256": "bc25f2170cbd794ff1a102ff9fa0e940bfe907c5b4cc22e2a5f990b4823c0462",
+  "sides": [
+    {
+      "member": "SD1-01A_1 Moving Average.hpp",
+      "member_sha256": "9bc8dd4148360f5e2ee458f86b85bfa090f33ff267c1f124b8890fcc41f829a2",
+      "file": "SD-01A.xml",
+      "xml_sha256": "f3e981157081deba3dc3fe510762474bbb630d587d95a33ea1dad2445fdcee4b"
+    },
+    {
+      "member": "SD1-01A_2 Moving Average.hpp",
+      "member_sha256": "34096d3e7371733e7b84ebcac0a44840ac88a6b7add5bbb2d182efb765ac4551",
+      "file": "SD-01A-2.xml",
+      "xml_sha256": "ad85a4db0744a1e1c325255259046ade21f1c3bdd78495919fce7c47cd65e09e"
+    },
+    {
+      "member": "SD1-02A_1 Tabulator.hpp",
+      "member_sha256": "d3de043dab64bfa2c59ea9d66ef54372e9fd4f102f05c9c6ab0bf060eb0f60ba",
+      "file": "SD-02A.xml",
+      "xml_sha256": "258a379784d606d25cc04d3ef16110e6f14c650d3e7338ac0b53556cc9dd0301"
+    },
+    {
+      "member": "SD1-02A_2 Tabulator.hpp",
+      "member_sha256": "6e2d02178073bd87c6f20c0f0bac1adcecd58a7a7f8a2a1ce073bb88ef2bc6f7",
+      "file": "SD-02A-2.xml",
+      "xml_sha256": "442c0c59436d1fc24b9b331932aa960a4fd334d0aa81af522d9baad8cb9a3536"
+    },
+    {
+      "member": "SD1-03A_1 Curve Fitting.hpp",
+      "member_sha256": "828457f8e18474cc8b13600d0b6a6a57e688feb1fa5408e8cad4c81bab6f39d5",
+      "file": "SD-03A.xml",
+      "xml_sha256": "5f68802959128a61a5aa274e1b09ca4efd2c9211ba86d5d8265c768b607b3df9"
+    },
+    {
+      "member": "SD1-03A_2 Curve Fitting.hpp",
+      "member_sha256": "0faa1bc9f803cd45f64fe8b374dd714db255587a86e485bb6999944671c81447",
+      "file": "SD-03A-2.xml",
+      "xml_sha256": "472503a4eae18aaa428dfe5ddc9bde15449be4fa11e0f4e1a5832e5a6c0ec052"
+    },
+    {
+      "member": "SD1-04A_1 Calendar Functions.hpp",
+      "member_sha256": "43f54f14acdf39904df2fd6cb9af95b91811c9d4730cff6a35bcdca2119bca84",
+      "file": "SD-04A.xml",
+      "xml_sha256": "7c33f8fdc227c61313a9dba05d392c3aa8cf3d0cdea44ec86e41ef6550e28214"
+    },
+    {
+      "member": "SD1-04A_2 Calendar Functions.hpp",
+      "member_sha256": "eed26284b936ab474aff08c4d5d3c94f6f6bb9473016924fca2e518b98caf2fb",
+      "file": "SD-04A-2.xml",
+      "xml_sha256": "b00f5f6686451e473f1baf7846a8fbb47adc6457fdcb84e31683abc5c7031d03"
+    },
+    {
+      "member": "SD1-05A_1 Annuities and Compound Amounts.hpp",
+      "member_sha256": "474c3b277e585d6d24a5fca61f08152000a18adcc72d34beabb592b5d4d2407e",
+      "file": "SD-05A.xml",
+      "xml_sha256": "c944b62663c16b425feab9be36f2ffc43f79de02da2a5a1c21f6ff0f0d3ca052"
+    },
+    {
+      "member": "SD1-05A_2 Annuities and Compound Amounts.hpp",
+      "member_sha256": "e73e6bc1875f4edeaa285b245996bd141b037b9aedb5bb8eced50aaa9f69c28f",
+      "file": "SD-05A-2.xml",
+      "xml_sha256": "ded0ac819b069ccafc24994e4a19c75e7d216fa556e365fa2d5fe42887f1dafb"
+    },
+    {
+      "member": "SD1-06A_1 Follow Me.hpp",
+      "member_sha256": "1316d31f683cd0ff5cf7ffed75aca5662a16adfb3b49d3750e653050f90da1aa",
+      "file": "SD-06A.xml",
+      "xml_sha256": "ddba4291bcaf34c7582e59ae98c86ce3a984fa5d51867cb50a09bb9859445ba8"
+    },
+    {
+      "member": "SD1-06A_2 Follow Me.hpp",
+      "member_sha256": "8081ab934f562f61fa778f3ec8558976e298f53fca1cb9ea4a03cbf2b57cee88",
+      "file": "SD-06A-2.xml",
+      "xml_sha256": "c98489b8590064c31ccd2551dac98af8eced5bd3545b70730f6c1051d1d2c885"
+    },
+    {
+      "member": "SD1-07A_1 Triangle Solutions.hpp",
+      "member_sha256": "16d6821345b5e5a5b3aa2625a79d5cf7d4a804affb624c8c751740b9001554fe",
+      "file": "SD-07A.xml",
+      "xml_sha256": "6cdf426c12df9560d574e3143535e59e5b513ce5a0b32a3a95f517ef8d3f3e30"
+    },
+    {
+      "member": "SD1-07A_2 Triangle Solutions.hpp",
+      "member_sha256": "60e63cff607d2dca62b2d8698166039247050a34163bf7e4443779634055e1c1",
+      "file": "SD-07A-2.xml",
+      "xml_sha256": "7b1fec41e947440d577506fd263a76f29f20f1c68491d9646db62e0618624b0c"
+    },
+    {
+      "member": "SD1-08A_1 Vector Operations.hpp",
+      "member_sha256": "22605ff271ceee5e6db15048828b0798dd3098d46ae084606879a84b3d4ef278",
+      "file": "SD-08A.xml",
+      "xml_sha256": "522123421cbcc33ca7927219054cc054efd72383f4bbcc104753277cc163b61f"
+    },
+    {
+      "member": "SD1-08A_2 Vector Operations.hpp",
+      "member_sha256": "9dbf9a12e2c6e2a70389b851fdedcc1d4eb88265516e377e75e738c39f3f3fa9",
+      "file": "SD-08A-2.xml",
+      "xml_sha256": "7b8ca47bd18e515f35161551244877c1c557e618a5025fa82b75d9f756e410f4"
+    },
+    {
+      "member": "SD1-09A_1 Polynomial Evaluation.hpp",
+      "member_sha256": "d096a1d4ad4fd5ab8f862b77d552d2c008c556e2a10b637bb50039e64594f4c4",
+      "file": "SD-09A.xml",
+      "xml_sha256": "5ff3155a9ce15cf173fd7b6824ad7e7c72e57593d8812d57a9b1c78594da81f3"
+    },
+    {
+      "member": "SD1-09A_2 Polynomial Evaluation.hpp",
+      "member_sha256": "01d71e0b459e43f6e90ed105537682fb85c8433753715401ebd87bbd1bf5eed3",
+      "file": "SD-09A-2.xml",
+      "xml_sha256": "60117eb32c15a11984974e4973a7e907bc8f6bf111cd0dcdef4efe40bc1d6173"
+    },
+    {
+      "member": "SD1-10A_1 Matrix Operations.hpp",
+      "member_sha256": "c8d72ecc4839c4fba6c0a9cba2b8ae8759581315285ddb2a39f460bb75a7cf85",
+      "file": "SD-10A.xml",
+      "xml_sha256": "eb8dd87178eba36979e82978261b4e596c86b3e289e728eeb74b9ef668eac163"
+    },
+    {
+      "member": "SD1-10A_2 Matrix Operations.hpp",
+      "member_sha256": "18a13161f60b936e7e68fb8d5454c97aa64de3e1972c0aae65b007a6fddacaaf",
+      "file": "SD-10A-2.xml",
+      "xml_sha256": "409777bf7ef16680f2c4b9586feecdf3b10d794a98c604fe24e901134ae5bd93"
+    },
+    {
+      "member": "SD1-12A_1 English-SI Conversions.hpp",
+      "member_sha256": "f1efb6106682131547fa91db502b0c2a7cbaf7f9ef11f6cb1448b565781a583f",
+      "file": "SD-12A.xml",
+      "xml_sha256": "3a42c99f2d1fe460d38857d136df05a49f44a8a17ea5dcba6759d5de56f8defa"
+    },
+    {
+      "member": "SD1-12A_2 English-SI Conversions.hpp",
+      "member_sha256": "a12c9c48710156e8c671185858055c191381d81594e4c88bd03d3f9fa9af4192",
+      "file": "SD-12A-2.xml",
+      "xml_sha256": "a46e3361d3c43adc7fa3d13136bad31d76709ed6db0b180d1dba3f60be57abf4"
+    },
+    {
+      "member": "SD1-13A_1 Arithmetic Teacher.hpp",
+      "member_sha256": "199a51f4689d78398fdb5f49ec53c7ea472f4b232c73104cf162a18b5777f580",
+      "file": "SD-13A.xml",
+      "xml_sha256": "a198b8a1001be44234e91224cd2944af6efe37501757bac103ef95783b674940"
+    },
+    {
+      "member": "SD1-13A_2 Arithmetic Teacher.hpp",
+      "member_sha256": "4e77fe328fd611ad10301be9e7f26df7ee9f7ee3d558a644304469a12e0b0e83",
+      "file": "SD-13A-2.xml",
+      "xml_sha256": "a17bb6fccf98654b2981a944f57d17b8a28ea48aae84e0c6c9142a0b5de44a1e"
+    },
+    {
+      "member": "SD1-14A_1 Moon Rocket Lander.hpp",
+      "member_sha256": "a65ccf03ba79fb032d3ed3b2188041ba7fe21a348b79284d89eded56d2998504",
+      "file": "SD-14A.xml",
+      "xml_sha256": "70ba1e8aa164ef777ecd9326b4acad9209aac4b976887a5e2d95f6638380951c"
+    },
+    {
+      "member": "SD1-15A_1 Diagnostic Program.hpp",
+      "member_sha256": "7e9a8852d18125a42390e5ca14dfe0d64e0453d997fefefc1192ff2fd8526bb5",
+      "file": "SD-15A.xml",
+      "xml_sha256": "fca242f4b8daaa02594f19642bd476ea1d2554f7f971bbae18324708eb7b0db3"
+    },
+    {
+      "member": "SD1-15A_2 Diagnostic Program.hpp",
+      "member_sha256": "742513606b521297383ede18832479dd987d04160265ab68674658651994e41f",
+      "file": "SD-15A-2.xml",
+      "xml_sha256": "5343048670410d4b57a14a2ac6c452007fd15fbed9451450bc8b7002729de7f8"
+    }
+  ]
+}

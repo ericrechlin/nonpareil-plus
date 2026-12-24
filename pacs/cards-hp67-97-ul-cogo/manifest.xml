@@ -1,0 +1,329 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-cogo" name="Users' Library Solutions: COGO-Surveying" />
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-01-1</id>
+    <file>cogo-01-1.xml</file>
+    <title>01 Basic Traverse, Inverse and Sideshots (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 11-15, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B.; f: AZ→</label>
+    <label key="B">BRG  TRAV; f: BRG/QD INPUT</label>
+    <label key="C">INVERSE; f: SUPP. ∠</label>
+    <label key="D">DEFLEC.TRAV; f: MODE</label>
+    <label key="E">R; f: AREA↓</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-01-2</id>
+    <file>cogo-01-2.xml</file>
+    <title>01 Basic Traverse, Inverse and Sideshots (side 2/2)</title>
+    <steps>35</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 11-15, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B.; f: AZ→</label>
+    <label key="B">BRG  TRAV; f: BRG/QD INPUT</label>
+    <label key="C">INVERSE; f: SUPP. ∠</label>
+    <label key="D">DEFLEC.TRAV; f: MODE</label>
+    <label key="E">R; f: AREA↓</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-02-1</id>
+    <file>cogo-02-1.xml</file>
+    <title>02 Bearing-Bearing Intersection &amp; Traverse (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 16-21, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B.; f: AZ→BRG</label>
+    <label key="B">BRG. TRAV.; f: BRG/QD INPUT</label>
+    <label key="C">N3E3/N2E2; f: SUPP. ∠</label>
+    <label key="D">DEFLEC.TRAV</label>
+    <label key="E">R↓PRINT; f: AREA</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-02-2</id>
+    <file>cogo-02-2.xml</file>
+    <title>02 Bearing-Bearing Intersection &amp; Traverse (side 2/2)</title>
+    <steps>29</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 16-21, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B.; f: AZ→BRG</label>
+    <label key="B">BRG. TRAV.; f: BRG/QD INPUT</label>
+    <label key="C">N3E3/N2E2; f: SUPP. ∠</label>
+    <label key="D">DEFLEC.TRAV</label>
+    <label key="E">R↓PRINT; f: AREA</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-03-1</id>
+    <file>cogo-03-1.xml</file>
+    <title>03 Bearing-Distance Intersection and Traverse (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 22-26, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B.; f: AZ→BRG.</label>
+    <label key="B">BRG. TRAV.; f: BRG/QD INPUT</label>
+    <label key="C">N3E3, R; f: SUPP. ∠</label>
+    <label key="D">DEF. TRAV</label>
+    <label key="E">R↓,PRINT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-03-2</id>
+    <file>cogo-03-2.xml</file>
+    <title>03 Bearing-Distance Intersection and Traverse (side 2/2)</title>
+    <steps>31</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 22-26, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B.; f: AZ→BRG.</label>
+    <label key="B">BRG. TRAV.; f: BRG/QD INPUT</label>
+    <label key="C">N3E3, R; f: SUPP. ∠</label>
+    <label key="D">DEF. TRAV</label>
+    <label key="E">R↓,PRINT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-04-1</id>
+    <file>cogo-04-1.xml</file>
+    <title>04 Distance-Distance Intersection and Traverse (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 27-31, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B.; f: AZ→BRG.</label>
+    <label key="B">BRG.TRAV.; f: BRG/QD INPUT</label>
+    <label key="C">INVRS/DIST; f: SUPP. ∠</label>
+    <label key="D">DEF.TRAV.</label>
+    <label key="E">R↓PRINT; f: AREA</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-04-2</id>
+    <file>cogo-04-2.xml</file>
+    <title>04 Distance-Distance Intersection and Traverse (side 2/2)</title>
+    <steps>28</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 27-31, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B.; f: AZ→BRG.</label>
+    <label key="B">BRG.TRAV.; f: BRG/QD INPUT</label>
+    <label key="C">INVRS/DIST; f: SUPP. ∠</label>
+    <label key="D">DEF.TRAV.</label>
+    <label key="E">R↓PRINT; f: AREA</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-05-1</id>
+    <file>cogo-05-1.xml</file>
+    <title>05 Traverse of Curve (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 32-36, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B.; f: AZ→BRG</label>
+    <label key="B">BRG.TRAV.; f: BRG/QD INPUT</label>
+    <label key="C">±Δ,±R; f: SUPP. ∠</label>
+    <label key="D">DEF.TRAV.</label>
+    <label key="E">R↓ PRINT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-05-2</id>
+    <file>cogo-05-2.xml</file>
+    <title>05 Traverse of Curve (side 2/2)</title>
+    <steps>46</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 32-36, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B.; f: AZ→BRG</label>
+    <label key="B">BRG.TRAV.; f: BRG/QD INPUT</label>
+    <label key="C">±Δ,±R; f: SUPP. ∠</label>
+    <label key="D">DEF.TRAV.</label>
+    <label key="E">R↓ PRINT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-06-1</id>
+    <file>cogo-06-1.xml</file>
+    <title>06 Curve Inverse and Traverse (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 37-41, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B.; f: AZ→BRG</label>
+    <label key="B">BRG.TRAV.; f: BRG/QD INPUT</label>
+    <label key="C">INVERSE,R.; f: SUPP. ∠</label>
+    <label key="D">DEFLEC.TRAV.</label>
+    <label key="E">R ↓ PRINT; f: AREA</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-06-2</id>
+    <file>cogo-06-2.xml</file>
+    <title>06 Curve Inverse and Traverse (side 2/2)</title>
+    <steps>46</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 37-41, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B.; f: AZ→BRG</label>
+    <label key="B">BRG.TRAV.; f: BRG/QD INPUT</label>
+    <label key="C">INVERSE,R.; f: SUPP. ∠</label>
+    <label key="D">DEFLEC.TRAV.</label>
+    <label key="E">R ↓ PRINT; f: AREA</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-07-1</id>
+    <file>cogo-07-1.xml</file>
+    <title>07 Compass Rule Adjustment (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 42-46, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B.,INIT</label>
+    <label key="B">BEARING TRAV.; f: BRQ/QD INPUT</label>
+    <label key="C">INVERSE; f: SUPP. ∠</label>
+    <label key="D">DEF TRAV/P/R; f: PART NO.</label>
+    <label key="E">R↓,PRINT; f: AREA</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-07-2</id>
+    <file>cogo-07-2.xml</file>
+    <title>07 Compass Rule Adjustment (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 42-46, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B.,INIT</label>
+    <label key="B">BEARING TRAV.; f: BRQ/QD INPUT</label>
+    <label key="C">INVERSE; f: SUPP. ∠</label>
+    <label key="D">DEF TRAV/P/R; f: PART NO.</label>
+    <label key="E">R↓,PRINT; f: AREA</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-08-1</id>
+    <file>cogo-08-1.xml</file>
+    <title>08 Rotation of Axes (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 47-51, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B.&amp;INIT.; f: AZ→BRG</label>
+    <label key="B">BRG.TRAV.; f: BRG/QD INPUT</label>
+    <label key="C">INVERSE; f: SUPP. ∠</label>
+    <label key="D">DEFLEC.TRAV</label>
+    <label key="E">R↓ PRINT; f: AREA</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-08-2</id>
+    <file>cogo-08-2.xml</file>
+    <title>08 Rotation of Axes (side 2/2)</title>
+    <steps>19</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 47-51, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B.&amp;INIT.; f: AZ→BRG</label>
+    <label key="B">BRG.TRAV.; f: BRG/QD INPUT</label>
+    <label key="C">INVERSE; f: SUPP. ∠</label>
+    <label key="D">DEFLEC.TRAV</label>
+    <label key="E">R↓ PRINT; f: AREA</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-09a-1</id>
+    <file>cogo-09a-1.xml</file>
+    <title>09a Crandall's Rule Adjustment (card 1) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 52-56, program 09a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B,init; f: AZ→BRG</label>
+    <label key="B">BRG TRAV; f: BRG/QD input</label>
+    <label key="C">INVERSE; f: SUPP. ∠</label>
+    <label key="D">DEF.TRAV/P/R; f: PART NO.</label>
+    <label key="E">R↓PRINT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-09a-2</id>
+    <file>cogo-09a-2.xml</file>
+    <title>09a Crandall's Rule Adjustment (card 1) (side 2/2)</title>
+    <steps>100</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 52-56, program 09a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B,init; f: AZ→BRG</label>
+    <label key="B">BRG TRAV; f: BRG/QD input</label>
+    <label key="C">INVERSE; f: SUPP. ∠</label>
+    <label key="D">DEF.TRAV/P/R; f: PART NO.</label>
+    <label key="E">R↓PRINT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-09b-1</id>
+    <file>cogo-09b-1.xml</file>
+    <title>09b Crandall's Rule Adjustment (card 2)</title>
+    <steps>103</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 52-54, program 09b; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">Initialize</label>
+    <label key="B">BRG.Trav; f: BRG/QD INPUT</label>
+    <label key="C">Inverse</label>
+    <label key="D">Def. Trav.</label>
+    <label key="E">R↓Print; f: AREA</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-10-1</id>
+    <file>cogo-10-1.xml</file>
+    <title>10 Transit Rule Adjustment (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 58-62, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B.INIT</label>
+    <label key="B">BEARING TRAV; f: BRQ/QD INPUT</label>
+    <label key="C">INVERSE</label>
+    <label key="D">DEF TRAV/P/R; f: PART NO.</label>
+    <label key="E">R↓,PRINT; f: AREA</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-10-2</id>
+    <file>cogo-10-2.xml</file>
+    <title>10 Transit Rule Adjustment (side 2/2)</title>
+    <steps>108</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 58-62, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B.INIT</label>
+    <label key="B">BEARING TRAV; f: BRQ/QD INPUT</label>
+    <label key="C">INVERSE</label>
+    <label key="D">DEF TRAV/P/R; f: PART NO.</label>
+    <label key="E">R↓,PRINT; f: AREA</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-11-1</id>
+    <file>cogo-11-1.xml</file>
+    <title>11 To Inscribe Curve (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 63-67, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B.,INIT; f: AZ→BRG</label>
+    <label key="B">AZ TRAV; f: BRG/QD INPUT</label>
+    <label key="C">RAD↑; f: SUPP. ∠</label>
+    <label key="D">DEFLEC.TRAV</label>
+    <label key="E">R↓PRINT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-11-2</id>
+    <file>cogo-11-2.xml</file>
+    <title>11 To Inscribe Curve (side 2/2)</title>
+    <steps>42</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 63-67, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B.,INIT; f: AZ→BRG</label>
+    <label key="B">AZ TRAV; f: BRG/QD INPUT</label>
+    <label key="C">RAD↑; f: SUPP. ∠</label>
+    <label key="D">DEFLEC.TRAV</label>
+    <label key="E">R↓PRINT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-12-1</id>
+    <file>cogo-12-1.xml</file>
+    <title>12 Slope Shot Traverse (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 68-72, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B init.; f: AZ → BRG</label>
+    <label key="B">AZIMUTH INP; f: BRG/QD INPUT</label>
+    <label key="C">INVERSE; f: SUPP. ∠</label>
+    <label key="D">DEFLEC. ∠</label>
+    <label key="E">R↓PRINT; f: AREA</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-cogo</pac>
+    <id>cogo-12-2</id>
+    <file>cogo-12-2.xml</file>
+    <title>12 Slope Shot Traverse (side 2/2)</title>
+    <steps>32</steps>
+    <provenance>UL Solutions: COGO-Surveying, PDF 68-72, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P.O.B init.; f: AZ → BRG</label>
+    <label key="B">AZIMUTH INP; f: BRG/QD INPUT</label>
+    <label key="C">INVERSE; f: SUPP. ∠</label>
+    <label key="D">DEFLEC. ∠</label>
+    <label key="E">R↓PRINT; f: AREA</label>
+  </card>
+</library>

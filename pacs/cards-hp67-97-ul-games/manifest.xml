@@ -1,0 +1,235 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-games" name="Users' Library Solutions: Games" />
+  <card kind="hp67-xml">
+    <pac>ul-games</pac>
+    <id>games-01-1</id>
+    <file>games-01-1.xml</file>
+    <title>01 Risk (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games, PDF 5-9, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">(P,R): Go</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games</pac>
+    <id>games-01-2</id>
+    <file>games-01-2.xml</file>
+    <title>01 Risk (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games, PDF 5-9, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">(P,R): Go</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games</pac>
+    <id>games-02-1</id>
+    <file>games-02-1.xml</file>
+    <title>02 Blackjack with a Permanent Bank (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games, PDF 10-16, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">BET; f: CHIPS</label>
+    <label key="B">SPLIT PAIR</label>
+    <label key="C">HIT (1); f: NEW PLAYER</label>
+    <label key="D">HIT (2)</label>
+    <label key="E">STAND; f: SHUFFLE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games</pac>
+    <id>games-02-2</id>
+    <file>games-02-2.xml</file>
+    <title>02 Blackjack with a Permanent Bank (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games, PDF 10-16, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">BET; f: CHIPS</label>
+    <label key="B">SPLIT PAIR</label>
+    <label key="C">HIT (1); f: NEW PLAYER</label>
+    <label key="D">HIT (2)</label>
+    <label key="E">STAND; f: SHUFFLE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games</pac>
+    <id>games-03-1</id>
+    <file>games-03-1.xml</file>
+    <title>03 Bell-Fruit (Mills Standard)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games, PDF 17-22, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">10¢</label>
+    <label key="B">RCL POT</label>
+    <label key="E">(SEED)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games</pac>
+    <id>games-04-1</id>
+    <file>games-04-1.xml</file>
+    <title>04 Turn the Die (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games, PDF 23-27, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">USER'S/CHOICE</label>
+    <label key="B">HP-97 MOVE FIRST</label>
+    <label key="D">Digital/Root</label>
+    <label key="E">RESET/POINT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games</pac>
+    <id>games-04-2</id>
+    <file>games-04-2.xml</file>
+    <title>04 Turn the Die (side 2/2)</title>
+    <steps>72</steps>
+    <provenance>UL Solutions: Games, PDF 23-27, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">USER'S/CHOICE</label>
+    <label key="B">HP-97 MOVE FIRST</label>
+    <label key="D">Digital/Root</label>
+    <label key="E">RESET/POINT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games</pac>
+    <id>games-05-1</id>
+    <file>games-05-1.xml</file>
+    <title>05 Word Encoder (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games, PDF 28-33, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">#LETTERS; f: Write</label>
+    <label key="B">LEFT</label>
+    <label key="C">CENTER</label>
+    <label key="D">RIGHT</label>
+    <label key="E">Reset; f: Initialize</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games</pac>
+    <id>games-05-2</id>
+    <file>games-05-2.xml</file>
+    <title>05 Word Encoder (side 2/2)</title>
+    <steps>25</steps>
+    <provenance>UL Solutions: Games, PDF 28-33, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">#LETTERS; f: Write</label>
+    <label key="B">LEFT</label>
+    <label key="C">CENTER</label>
+    <label key="D">RIGHT</label>
+    <label key="E">Reset; f: Initialize</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games</pac>
+    <id>games-06-1</id>
+    <file>games-06-1.xml</file>
+    <title>06 Word Game Subroutine</title>
+    <steps>90</steps>
+    <provenance>UL Solutions: Games, PDF 34-38, program 06; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games</pac>
+    <id>games-07-1</id>
+    <file>games-07-1.xml</file>
+    <title>07 Hangman Word Game</title>
+    <steps>87</steps>
+    <provenance>UL Solutions: Games, PDF 39-43, program 07; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">NEXTWORD</label>
+    <label key="B">LEFT</label>
+    <label key="C">CENTER</label>
+    <label key="D">RIGHT</label>
+    <label key="E">RESET; f: INITIALIZE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games</pac>
+    <id>games-08-1</id>
+    <file>games-08-1.xml</file>
+    <title>08 Pro Football Simulation (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games, PDF 44-48, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">STUNT; f: Reset</label>
+    <label key="B">PRO; f: Start</label>
+    <label key="C">BLITZ; f: Status</label>
+    <label key="D">NICKEL</label>
+    <label key="E">PLAY</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games</pac>
+    <id>games-08-2</id>
+    <file>games-08-2.xml</file>
+    <title>08 Pro Football Simulation (side 2/2)</title>
+    <steps>26</steps>
+    <provenance>UL Solutions: Games, PDF 44-48, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">STUNT; f: Reset</label>
+    <label key="B">PRO; f: Start</label>
+    <label key="C">BLITZ; f: Status</label>
+    <label key="D">NICKEL</label>
+    <label key="E">PLAY</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games</pac>
+    <id>games-09a-1</id>
+    <file>games-09a-1.xml</file>
+    <title>09a Electronic Contract Bridge Score Pad (card 1) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games, PDF 55-56, program 09a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→RUBBER; f: NEW RUBBER</label>
+    <label key="B">(→INDIVID.)</label>
+    <label key="E">(W#↑ N#↑/E#↑ S#)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games</pac>
+    <id>games-09a-2</id>
+    <file>games-09a-2.xml</file>
+    <title>09a Electronic Contract Bridge Score Pad (card 1) (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games, PDF 55-56, program 09a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→RUBBER; f: NEW RUBBER</label>
+    <label key="B">(→INDIVID.)</label>
+    <label key="E">(W#↑ N#↑/E#↑ S#)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games</pac>
+    <id>games-09b-1</id>
+    <file>games-09b-1.xml</file>
+    <title>09b Electronic Contract Bridge Score Pad (card 2) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games, PDF 57-58, program 09b; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">#, C?, D?</label>
+    <label key="B">#, H?, S?</label>
+    <label key="C">#, NT?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games</pac>
+    <id>games-09b-2</id>
+    <file>games-09b-2.xml</file>
+    <title>09b Electronic Contract Bridge Score Pad (card 2) (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games, PDF 57-58, program 09b; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">#, C?, D?</label>
+    <label key="B">#, H?, S?</label>
+    <label key="C">#, NT?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games</pac>
+    <id>games-10-1</id>
+    <file>games-10-1.xml</file>
+    <title>10 Duplicate Bridge Score with Running Totals (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games, PDF 59-63, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">NT; f: WE +</label>
+    <label key="B">MAJOR; f: made?</label>
+    <label key="C">MINOR; f: reset</label>
+    <label key="D">DBL; f: down?</label>
+    <label key="E">VUL; f: they +</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games</pac>
+    <id>games-10-2</id>
+    <file>games-10-2.xml</file>
+    <title>10 Duplicate Bridge Score with Running Totals (side 2/2)</title>
+    <steps>24</steps>
+    <provenance>UL Solutions: Games, PDF 59-63, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">NT; f: WE +</label>
+    <label key="B">MAJOR; f: made?</label>
+    <label key="C">MINOR; f: reset</label>
+    <label key="D">DBL; f: down?</label>
+    <label key="E">VUL; f: they +</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-games</pac>
+    <id>games-11-1</id>
+    <file>games-11-1.xml</file>
+    <title>11 Battleship</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Games, PDF 64-67, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Seed 10&lt;X&lt;100</label>
+  </card>
+</library>

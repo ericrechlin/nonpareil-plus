@@ -1,0 +1,283 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-physics" name="Users' Library Solutions: Physics" />
+  <card kind="hp67-xml">
+    <pac>ul-physics</pac>
+    <id>physics-01-1</id>
+    <file>physics-01-1.xml</file>
+    <title>01 Black Body Thermal Radiation (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Physics, PDF 5-12, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">T → λmax; f: Eng</label>
+    <label key="B">λ→ T(λmax); f: SI</label>
+    <label key="C">→Eb (0-∞); f: Exp σ</label>
+    <label key="D">→Ebλ</label>
+    <label key="E">Eb(0-λ); f: λ'→Eb(λ-λ')</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-physics</pac>
+    <id>physics-01-2</id>
+    <file>physics-01-2.xml</file>
+    <title>01 Black Body Thermal Radiation (side 2/2)</title>
+    <steps>84</steps>
+    <provenance>UL Solutions: Physics, PDF 5-12, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">T → λmax; f: Eng</label>
+    <label key="B">λ→ T(λmax); f: SI</label>
+    <label key="C">→Eb (0-∞); f: Exp σ</label>
+    <label key="D">→Ebλ</label>
+    <label key="E">Eb(0-λ); f: λ'→Eb(λ-λ')</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-physics</pac>
+    <id>physics-02-1</id>
+    <file>physics-02-1.xml</file>
+    <title>02 Black Hole Characteristics</title>
+    <steps>97</steps>
+    <provenance>UL Solutions: Physics, PDF 13-16, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Rs</label>
+    <label key="B">K</label>
+    <label key="C">tL</label>
+    <label key="D">M</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-physics</pac>
+    <id>physics-03-1</id>
+    <file>physics-03-1.xml</file>
+    <title>03 Special Relativity Conversions</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Physics, PDF 17-20, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">RESET</label>
+    <label key="B">VELOCITY</label>
+    <label key="C">MASS</label>
+    <label key="D">ENERGY</label>
+    <label key="E">MOMENTUM</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-physics</pac>
+    <id>physics-04-1</id>
+    <file>physics-04-1.xml</file>
+    <title>04 Three Dimensional Special Relativity (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Physics, PDF 21-25, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">\vec{β}→γ; f: γ→∣β∣</label>
+    <label key="B">x'μ</label>
+    <label key="C">→xμ</label>
+    <label key="D">cΔτ</label>
+    <label key="E">N</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-physics</pac>
+    <id>physics-04-2</id>
+    <file>physics-04-2.xml</file>
+    <title>04 Three Dimensional Special Relativity (side 2/2)</title>
+    <steps>50</steps>
+    <provenance>UL Solutions: Physics, PDF 21-25, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">\vec{β}→γ; f: γ→∣β∣</label>
+    <label key="B">x'μ</label>
+    <label key="C">→xμ</label>
+    <label key="D">cΔτ</label>
+    <label key="E">N</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-physics</pac>
+    <id>physics-05-1</id>
+    <file>physics-05-1.xml</file>
+    <title>05 Einsteins Twin Paradox</title>
+    <steps>102</steps>
+    <provenance>UL Solutions: Physics, PDF 26-30, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">INT [A]</label>
+    <label key="B">mtrs./sec. speed of craft [B]</label>
+    <label key="C">(TE)years [C]; f: [f][C]→(TS...</label>
+    <label key="D">(TS)years [D]; f: [f][D]→(TE...</label>
+    <label key="E">age of Earth twin [E]; f: [f][E] spa...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-physics</pac>
+    <id>physics-06-1</id>
+    <file>physics-06-1.xml</file>
+    <title>06 Delta-V - Orbit Simulator (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Physics, PDF 31-35, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Θ; f: Ri</label>
+    <label key="B">ΔV; f: Vi</label>
+    <label key="C">ε</label>
+    <label key="D">Θ; Rmin</label>
+    <label key="E">Graph</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-physics</pac>
+    <id>physics-06-2</id>
+    <file>physics-06-2.xml</file>
+    <title>06 Delta-V - Orbit Simulator (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Physics, PDF 31-35, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Θ; f: Ri</label>
+    <label key="B">ΔV; f: Vi</label>
+    <label key="C">ε</label>
+    <label key="D">Θ; Rmin</label>
+    <label key="E">Graph</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-physics</pac>
+    <id>physics-07-1</id>
+    <file>physics-07-1.xml</file>
+    <title>07 Equations of Particle Motion (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Physics, PDF 36-40, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">DISTANCE; f: NR 1</label>
+    <label key="B">TIME; f: nr 2</label>
+    <label key="C">VFINAL; f: nr 3</label>
+    <label key="D">VINITIAL; f: nr 4</label>
+    <label key="E">ACCELERATION; f: nr 5</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-physics</pac>
+    <id>physics-07-2</id>
+    <file>physics-07-2.xml</file>
+    <title>07 Equations of Particle Motion (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Physics, PDF 36-40, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">DISTANCE; f: NR 1</label>
+    <label key="B">TIME; f: nr 2</label>
+    <label key="C">VFINAL; f: nr 3</label>
+    <label key="D">VINITIAL; f: nr 4</label>
+    <label key="E">ACCELERATION; f: nr 5</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-physics</pac>
+    <id>physics-08-1</id>
+    <file>physics-08-1.xml</file>
+    <title>08 Ballistics Trajectory Computations (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Physics, PDF 41-46, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Run</label>
+    <label key="D">Clears</label>
+    <label key="E">CB</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-physics</pac>
+    <id>physics-08-2</id>
+    <file>physics-08-2.xml</file>
+    <title>08 Ballistics Trajectory Computations (side 2/2)</title>
+    <steps>99</steps>
+    <provenance>UL Solutions: Physics, PDF 41-46, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Run</label>
+    <label key="D">Clears</label>
+    <label key="E">CB</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-physics</pac>
+    <id>physics-09-1</id>
+    <file>physics-09-1.xml</file>
+    <title>09 Isotope Overlap Corrections</title>
+    <steps>82</steps>
+    <provenance>UL Solutions: Physics, PDF 47-50, program 09; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">CPM-A; f: 2 LABELS ?</label>
+    <label key="B">CPM-B; f: →ΣTx, ΣTy</label>
+    <label key="C">→ Tx, Ty; f: 1st free. No.</label>
+    <label key="D">B→A↑BkA</label>
+    <label key="E">A→B↑BkB</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-physics</pac>
+    <id>physics-10-1</id>
+    <file>physics-10-1.xml</file>
+    <title>10 Critical Reactor Code (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Physics, PDF 51-57, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">η</label>
+    <label key="B">f</label>
+    <label key="C">ρ</label>
+    <label key="D">ε</label>
+    <label key="E">PL; f: K</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-physics</pac>
+    <id>physics-10-2</id>
+    <file>physics-10-2.xml</file>
+    <title>10 Critical Reactor Code (side 2/2)</title>
+    <steps>111</steps>
+    <provenance>UL Solutions: Physics, PDF 51-57, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">η</label>
+    <label key="B">f</label>
+    <label key="C">ρ</label>
+    <label key="D">ε</label>
+    <label key="E">PL; f: K</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-physics</pac>
+    <id>physics-11-1</id>
+    <file>physics-11-1.xml</file>
+    <title>11 Semi-Empirical Nuclear Mass Formula (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Physics, PDF 58-62, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Z →; f: →Evol</label>
+    <label key="B">N →; f: →Esurf</label>
+    <label key="C">→ B.E; f: →Ecoul</label>
+    <label key="D">→ Mass; f: →Esymm</label>
+    <label key="E">→ M. Ex.; f: →Epair</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-physics</pac>
+    <id>physics-11-2</id>
+    <file>physics-11-2.xml</file>
+    <title>11 Semi-Empirical Nuclear Mass Formula (side 2/2)</title>
+    <steps>92</steps>
+    <provenance>UL Solutions: Physics, PDF 58-62, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Z →; f: →Evol</label>
+    <label key="B">N →; f: →Esurf</label>
+    <label key="C">→ B.E; f: →Ecoul</label>
+    <label key="D">→ Mass; f: →Esymm</label>
+    <label key="E">→ M. Ex.; f: →Epair</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-physics</pac>
+    <id>physics-12-1</id>
+    <file>physics-12-1.xml</file>
+    <title>12 Clebsch-Gordon Coefficients and 3j Symbols Evaluation (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Physics, PDF 63-67, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">a = m1; f: A = j1</label>
+    <label key="B">b = m2; f: B = j2</label>
+    <label key="C">c = -M; f: C = J</label>
+    <label key="D">START</label>
+    <label key="E">RCL E → 3j</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-physics</pac>
+    <id>physics-12-2</id>
+    <file>physics-12-2.xml</file>
+    <title>12 Clebsch-Gordon Coefficients and 3j Symbols Evaluation (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Physics, PDF 63-67, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">a = m1; f: A = j1</label>
+    <label key="B">b = m2; f: B = j2</label>
+    <label key="C">c = -M; f: C = J</label>
+    <label key="D">START</label>
+    <label key="E">RCL E → 3j</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-physics</pac>
+    <id>physics-13-1</id>
+    <file>physics-13-1.xml</file>
+    <title>13 32-P Remaining on MM.DDYYYY Given MCI on Earlier MM.DDYYYY (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Physics, PDF 68-72, program 13; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">DATE 1</label>
+    <label key="B">DATE 2</label>
+    <label key="C">Δ DAYS; f: INITIAL CPM</label>
+    <label key="D">INITIAL mCi</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-physics</pac>
+    <id>physics-13-2</id>
+    <file>physics-13-2.xml</file>
+    <title>13 32-P Remaining on MM.DDYYYY Given MCI on Earlier MM.DDYYYY (side 2/2)</title>
+    <steps>91</steps>
+    <provenance>UL Solutions: Physics, PDF 68-72, program 13; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">DATE 1</label>
+    <label key="B">DATE 2</label>
+    <label key="C">Δ DAYS; f: INITIAL CPM</label>
+    <label key="D">INITIAL mCi</label>
+  </card>
+</library>

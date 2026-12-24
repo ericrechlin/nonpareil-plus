@@ -1,0 +1,244 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-beams" name="Users' Library Solutions: Beams and Columns" />
+  <card kind="hp67-xml">
+    <pac>ul-beams</pac>
+    <id>beams-01-1</id>
+    <file>beams-01-1.xml</file>
+    <title>01 Compressive Buckling</title>
+    <steps>81</steps>
+    <provenance>UL Solutions: Beams and Columns, PDF 7-10, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">#FXD ENDS</label>
+    <label key="B">▼ P</label>
+    <label key="C">▼ E</label>
+    <label key="D">▼ I</label>
+    <label key="E">▼ ℓ</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-beams</pac>
+    <id>beams-02-1</id>
+    <file>beams-02-1.xml</file>
+    <title>02 Eccentrically Loaded Columns</title>
+    <steps>72</steps>
+    <provenance>UL Solutions: Beams and Columns, PDF 11-15, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">I↑E↑ℓ</label>
+    <label key="B">e↑P</label>
+    <label key="C">→ymax</label>
+    <label key="D">→Mmax</label>
+    <label key="E">c↑A→smax</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-beams</pac>
+    <id>beams-03-1</id>
+    <file>beams-03-1.xml</file>
+    <title>03 Reinforced Concrete Beams (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Beams and Columns, PDF 16-23, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→As; f: Met?</label>
+    <label key="B">→b; f: →a</label>
+    <label key="C">→M; f: →NA</label>
+    <label key="D">→d</label>
+    <label key="E">→fc; f: →fy</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-beams</pac>
+    <id>beams-03-2</id>
+    <file>beams-03-2.xml</file>
+    <title>03 Reinforced Concrete Beams (side 2/2)</title>
+    <steps>111</steps>
+    <provenance>UL Solutions: Beams and Columns, PDF 16-23, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→As; f: Met?</label>
+    <label key="B">→b; f: →a</label>
+    <label key="C">→M; f: →NA</label>
+    <label key="D">→d</label>
+    <label key="E">→fc; f: →fy</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-beams</pac>
+    <id>beams-04-1</id>
+    <file>beams-04-1.xml</file>
+    <title>04 Concrete Beam Deflection (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Beams and Columns, PDF 24-28, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→ΔTOT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-beams</pac>
+    <id>beams-04-2</id>
+    <file>beams-04-2.xml</file>
+    <title>04 Concrete Beam Deflection (side 2/2)</title>
+    <steps>22</steps>
+    <provenance>UL Solutions: Beams and Columns, PDF 24-28, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→ΔTOT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-beams</pac>
+    <id>beams-05-1</id>
+    <file>beams-05-1.xml</file>
+    <title>05 Torsion-Concentrated Load-Steel Beams (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Beams and Columns, PDF 29-33, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Sx↑Iy↑b</label>
+    <label key="B">Cw↑J↑d↑w</label>
+    <label key="C">CANTILEVER L↑P↑e</label>
+    <label key="D">SIMPLE/BEAM L↑P↑e</label>
+    <label key="E">CONTINUOUS/BEAM L↑P↑e</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-beams</pac>
+    <id>beams-05-2</id>
+    <file>beams-05-2.xml</file>
+    <title>05 Torsion-Concentrated Load-Steel Beams (side 2/2)</title>
+    <steps>73</steps>
+    <provenance>UL Solutions: Beams and Columns, PDF 29-33, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Sx↑Iy↑b</label>
+    <label key="B">Cw↑J↑d↑w</label>
+    <label key="C">CANTILEVER L↑P↑e</label>
+    <label key="D">SIMPLE/BEAM L↑P↑e</label>
+    <label key="E">CONTINUOUS/BEAM L↑P↑e</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-beams</pac>
+    <id>beams-06-1</id>
+    <file>beams-06-1.xml</file>
+    <title>06 Torsion-Uniform Load-Steel Beams (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Beams and Columns, PDF 34-38, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Sx↑Iy↑b</label>
+    <label key="B">Cw↑J↑d↑w</label>
+    <label key="C">CANTILEVER L↑W↑e</label>
+    <label key="D">SIMPLE/BEAM L↑W↑e</label>
+    <label key="E">CONTINUOUS/BEAM L↑W↑e</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-beams</pac>
+    <id>beams-06-2</id>
+    <file>beams-06-2.xml</file>
+    <title>06 Torsion-Uniform Load-Steel Beams (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Beams and Columns, PDF 34-38, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Sx↑Iy↑b</label>
+    <label key="B">Cw↑J↑d↑w</label>
+    <label key="C">CANTILEVER L↑W↑e</label>
+    <label key="D">SIMPLE/BEAM L↑W↑e</label>
+    <label key="E">CONTINUOUS/BEAM L↑W↑e</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-beams</pac>
+    <id>beams-07-1</id>
+    <file>beams-07-1.xml</file>
+    <title>07 A.I.S.C. Steel Column Formula (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Beams and Columns, PDF 39-45, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">A; f: σy(N/m2)</label>
+    <label key="B">L; f: σy(psi)</label>
+    <label key="C">k; f: I/or</label>
+    <label key="D">→Pallow</label>
+    <label key="E">→Pmax</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-beams</pac>
+    <id>beams-07-2</id>
+    <file>beams-07-2.xml</file>
+    <title>07 A.I.S.C. Steel Column Formula (side 2/2)</title>
+    <steps>25</steps>
+    <provenance>UL Solutions: Beams and Columns, PDF 39-45, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">A; f: σy(N/m2)</label>
+    <label key="B">L; f: σy(psi)</label>
+    <label key="C">k; f: I/or</label>
+    <label key="D">→Pallow</label>
+    <label key="E">→Pmax</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-beams</pac>
+    <id>beams-08a-1</id>
+    <file>beams-08a-1.xml</file>
+    <title>08a Concrete Columns Ultimate Strength Design (card 1) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Beams and Columns, PDF 46-53, program 08a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Col. data; f: Fy↑Fc'</label>
+    <label key="B">→eb Mb Pb</label>
+    <label key="C">→ Pu</label>
+    <label key="D">eu→e Mu Pu</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-beams</pac>
+    <id>beams-08a-2</id>
+    <file>beams-08a-2.xml</file>
+    <title>08a Concrete Columns Ultimate Strength Design (card 1) (side 2/2)</title>
+    <steps>101</steps>
+    <provenance>UL Solutions: Beams and Columns, PDF 46-53, program 08a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Col. data; f: Fy↑Fc'</label>
+    <label key="B">→eb Mb Pb</label>
+    <label key="C">→ Pu</label>
+    <label key="D">eu→e Mu Pu</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-beams</pac>
+    <id>beams-08b-1</id>
+    <file>beams-08b-1.xml</file>
+    <title>08b Concrete Columns Ultimate Strength Design (card 2) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Beams and Columns, PDF 46-51, program 08b; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-beams</pac>
+    <id>beams-08b-2</id>
+    <file>beams-08b-2.xml</file>
+    <title>08b Concrete Columns Ultimate Strength Design (card 2) (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Beams and Columns, PDF 46-51, program 08b; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-beams</pac>
+    <id>beams-09-1</id>
+    <file>beams-09-1.xml</file>
+    <title>09 Column Strength (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Beams and Columns, PDF 56-60, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">ONE EDGE FREE; f: \stack{E↑Fcr↑...</label>
+    <label key="B">\stack{n = no Elem.}{b↑t [B]} ...</label>
+    <label key="C">RCL A → AREA/RCL B → Fcc</label>
+    <label key="D">RCL B → Fcs</label>
+    <label key="E">n, h  STI (Additional Elements); f:...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-beams</pac>
+    <id>beams-09-2</id>
+    <file>beams-09-2.xml</file>
+    <title>09 Column Strength (side 2/2)</title>
+    <steps>34</steps>
+    <provenance>UL Solutions: Beams and Columns, PDF 56-60, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">ONE EDGE FREE; f: \stack{E↑Fcr↑...</label>
+    <label key="B">\stack{n = no Elem.}{b↑t [B]} ...</label>
+    <label key="C">RCL A → AREA/RCL B → Fcc</label>
+    <label key="D">RCL B → Fcs</label>
+    <label key="E">n, h  STI (Additional Elements); f:...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-beams</pac>
+    <id>beams-10-1</id>
+    <file>beams-10-1.xml</file>
+    <title>10 Beam on Elastic Foundation with Point Load-Any Location (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Beams and Columns, PDF 61-65, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→Y; f: EI↑K↑P↑ℓ</label>
+    <label key="B">→θ</label>
+    <label key="C">→M</label>
+    <label key="D">→Q</label>
+    <label key="E">a↑x</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-beams</pac>
+    <id>beams-10-2</id>
+    <file>beams-10-2.xml</file>
+    <title>10 Beam on Elastic Foundation with Point Load-Any Location (side 2/2)</title>
+    <steps>110</steps>
+    <provenance>UL Solutions: Beams and Columns, PDF 61-65, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→Y; f: EI↑K↑P↑ℓ</label>
+    <label key="B">→θ</label>
+    <label key="C">→M</label>
+    <label key="D">→Q</label>
+    <label key="E">a↑x</label>
+  </card>
+</library>

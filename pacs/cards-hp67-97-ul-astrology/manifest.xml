@@ -1,0 +1,264 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-astrology" name="Users' Library Solutions: Astrology" />
+  <card kind="hp67-xml">
+    <pac>ul-astrology</pac>
+    <id>astrology-01-1</id>
+    <file>astrology-01-1.xml</file>
+    <title>01 Astro 1 - Mean Obliquity of the Ecliptic and Greenwich Sidereal Time (sid...</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Astrology, PDF 5-9, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">MM.DDYYYY →JD1900</label>
+    <label key="B">HH.MMSS →εo; Ra; T</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-astrology</pac>
+    <id>astrology-01-2</id>
+    <file>astrology-01-2.xml</file>
+    <title>01 Astro 1 - Mean Obliquity of the Ecliptic and Greenwich Sidereal Time (sid...</title>
+    <steps>91</steps>
+    <provenance>UL Solutions: Astrology, PDF 5-9, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">MM.DDYYYY →JD1900</label>
+    <label key="B">HH.MMSS →εo; Ra; T</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-astrology</pac>
+    <id>astrology-02-1</id>
+    <file>astrology-02-1.xml</file>
+    <title>02 Astro 2 - Moon's Ascending Node, Nutation, and SVP (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Astrology, PDF 10-14, program 02; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">δΩ; S; D-Sj; SVP</label>
+    <label key="D">REDISPLAY δΩ; S; D-Sj; SVP</label>
+    <label key="E">; f: CORRECT ε/FOR NUTATION</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-astrology</pac>
+    <id>astrology-02-2</id>
+    <file>astrology-02-2.xml</file>
+    <title>02 Astro 2 - Moon's Ascending Node, Nutation, and SVP (side 2/2)</title>
+    <steps>66</steps>
+    <provenance>UL Solutions: Astrology, PDF 10-14, program 02; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">δΩ; S; D-Sj; SVP</label>
+    <label key="D">REDISPLAY δΩ; S; D-Sj; SVP</label>
+    <label key="E">; f: CORRECT ε/FOR NUTATION</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-astrology</pac>
+    <id>astrology-03-1</id>
+    <file>astrology-03-1.xml</file>
+    <title>03 Astro 3 - Local Sidereal Time, Geocentric Latitude, MC and Ascendant (sid...</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Astrology, PDF 15-19, program 03; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">LONGITUDE (+EAST,-WEST) →LOC. SID....</label>
+    <label key="B">GEOCENTRIC LAT. [B]. [R/S] GEOCENT.</label>
+    <label key="C">→λMC; SIGN; DEG-IN-SIGN</label>
+    <label key="D">→λASC; SIGN; DEG-IN-SIGN</label>
+    <label key="E">; f: SIDEREAL</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-astrology</pac>
+    <id>astrology-03-2</id>
+    <file>astrology-03-2.xml</file>
+    <title>03 Astro 3 - Local Sidereal Time, Geocentric Latitude, MC and Ascendant (sid...</title>
+    <steps>1</steps>
+    <provenance>UL Solutions: Astrology, PDF 15-19, program 03; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">LONGITUDE (+EAST,-WEST) →LOC. SID....</label>
+    <label key="B">GEOCENTRIC LAT. [B]. [R/S] GEOCENT.</label>
+    <label key="C">→λMC; SIGN; DEG-IN-SIGN</label>
+    <label key="D">→λASC; SIGN; DEG-IN-SIGN</label>
+    <label key="E">; f: SIDEREAL</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-astrology</pac>
+    <id>astrology-04-1</id>
+    <file>astrology-04-1.xml</file>
+    <title>04 Mundoscope, Regiomontanus (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Astrology, PDF 20-24, program 04; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">δ↑α →; f: RAMC →</label>
+    <label key="B">COUNTER/CLOCKWISE; f: LAT →</label>
+    <label key="C">β↑D-in-STS →; f: \stack{BMC;}{D...</label>
+    <label key="D">CLOCKWISE; f: HOURS? →</label>
+    <label key="E">β↑λ →; f: DEGS? →</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-astrology</pac>
+    <id>astrology-04-2</id>
+    <file>astrology-04-2.xml</file>
+    <title>04 Mundoscope, Regiomontanus (side 2/2)</title>
+    <steps>25</steps>
+    <provenance>UL Solutions: Astrology, PDF 20-24, program 04; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">δ↑α →; f: RAMC →</label>
+    <label key="B">COUNTER/CLOCKWISE; f: LAT →</label>
+    <label key="C">β↑D-in-STS →; f: \stack{BMC;}{D...</label>
+    <label key="D">CLOCKWISE; f: HOURS? →</label>
+    <label key="E">β↑λ →; f: DEGS? →</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-astrology</pac>
+    <id>astrology-05-1</id>
+    <file>astrology-05-1.xml</file>
+    <title>05 Mundoscope, Campanus (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Astrology, PDF 25-29, program 05; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">δ↑α →; f: RAMC →</label>
+    <label key="B">COUNTER/CLOCKWISE; f: LAT →</label>
+    <label key="C">β↑D-in-STS →; f: \stack{ZENITH:...</label>
+    <label key="D">CLOCKWISE →; f: HOURS? →</label>
+    <label key="E">β↑λ →; f: DEG? →</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-astrology</pac>
+    <id>astrology-05-2</id>
+    <file>astrology-05-2.xml</file>
+    <title>05 Mundoscope, Campanus (side 2/2)</title>
+    <steps>28</steps>
+    <provenance>UL Solutions: Astrology, PDF 25-29, program 05; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">δ↑α →; f: RAMC →</label>
+    <label key="B">COUNTER/CLOCKWISE; f: LAT →</label>
+    <label key="C">β↑D-in-STS →; f: \stack{ZENITH:...</label>
+    <label key="D">CLOCKWISE →; f: HOURS? →</label>
+    <label key="E">β↑λ →; f: DEG? →</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-astrology</pac>
+    <id>astrology-06-1</id>
+    <file>astrology-06-1.xml</file>
+    <title>06 House Cusps - Placidus Method (Exact) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Astrology, PDF 30-34, program 06; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">Compute; f: Tropical</label>
+    <label key="E">; f: Sidereal</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-astrology</pac>
+    <id>astrology-06-2</id>
+    <file>astrology-06-2.xml</file>
+    <title>06 House Cusps - Placidus Method (Exact) (side 2/2)</title>
+    <steps>47</steps>
+    <provenance>UL Solutions: Astrology, PDF 30-34, program 06; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">Compute; f: Tropical</label>
+    <label key="E">; f: Sidereal</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-astrology</pac>
+    <id>astrology-07-1</id>
+    <file>astrology-07-1.xml</file>
+    <title>07 House Cusps - Regiomontanus Method (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Astrology, PDF 35-39, program 07; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">STANDARD;;; f: TROPICAL/ZODIAC</label>
+    <label key="B">8-FOLD;;</label>
+    <label key="C">12-FOLD;;</label>
+    <label key="E">; f: SIDEREAL/ZODIAC</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-astrology</pac>
+    <id>astrology-07-2</id>
+    <file>astrology-07-2.xml</file>
+    <title>07 House Cusps - Regiomontanus Method (side 2/2)</title>
+    <steps>64</steps>
+    <provenance>UL Solutions: Astrology, PDF 35-39, program 07; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">STANDARD;;; f: TROPICAL/ZODIAC</label>
+    <label key="B">8-FOLD;;</label>
+    <label key="C">12-FOLD;;</label>
+    <label key="E">; f: SIDEREAL/ZODIAC</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-astrology</pac>
+    <id>astrology-08-1</id>
+    <file>astrology-08-1.xml</file>
+    <title>08 House Cusps - Campanus Method (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Astrology, PDF 40-44, program 08; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">STANDARD;;; f: TROPICAL/ZODIAC</label>
+    <label key="B">8-FOLD;;</label>
+    <label key="C">12-FOLD;;</label>
+    <label key="E">; f: SIDEREAL/ZODIAC</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-astrology</pac>
+    <id>astrology-08-2</id>
+    <file>astrology-08-2.xml</file>
+    <title>08 House Cusps - Campanus Method (side 2/2)</title>
+    <steps>71</steps>
+    <provenance>UL Solutions: Astrology, PDF 40-44, program 08; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">STANDARD;;; f: TROPICAL/ZODIAC</label>
+    <label key="B">8-FOLD;;</label>
+    <label key="C">12-FOLD;;</label>
+    <label key="E">; f: SIDEREAL/ZODIAC</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-astrology</pac>
+    <id>astrology-09-1</id>
+    <file>astrology-09-1.xml</file>
+    <title>09 House Cusps - Topocentric Method (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Astrology, PDF 45-49, program 09; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">STANDARD; f: Tropical/Zodiac</label>
+    <label key="B">8-Fold</label>
+    <label key="C">12-Fold</label>
+    <label key="E">; f: Sidereal/Zodiac</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-astrology</pac>
+    <id>astrology-09-2</id>
+    <file>astrology-09-2.xml</file>
+    <title>09 House Cusps - Topocentric Method (side 2/2)</title>
+    <steps>79</steps>
+    <provenance>UL Solutions: Astrology, PDF 45-49, program 09; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">STANDARD; f: Tropical/Zodiac</label>
+    <label key="B">8-Fold</label>
+    <label key="C">12-Fold</label>
+    <label key="E">; f: Sidereal/Zodiac</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-astrology</pac>
+    <id>astrology-10-1</id>
+    <file>astrology-10-1.xml</file>
+    <title>10 House Cusps - Koch (GOH) Method (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Astrology, PDF 50-54, program 10; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">STANDARD;;; f: TROPICAL/ZODIAC</label>
+    <label key="B">8-FOLD ;;</label>
+    <label key="C">12-FOLD;;</label>
+    <label key="E">; f: SIDEREAL/ZODIAC</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-astrology</pac>
+    <id>astrology-10-2</id>
+    <file>astrology-10-2.xml</file>
+    <title>10 House Cusps - Koch (GOH) Method (side 2/2)</title>
+    <steps>97</steps>
+    <provenance>UL Solutions: Astrology, PDF 50-54, program 10; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">STANDARD;;; f: TROPICAL/ZODIAC</label>
+    <label key="B">8-FOLD ;;</label>
+    <label key="C">12-FOLD;;</label>
+    <label key="E">; f: SIDEREAL/ZODIAC</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-astrology</pac>
+    <id>astrology-11-1</id>
+    <file>astrology-11-1.xml</file>
+    <title>11 Astrological Horoscope Construction (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Astrology, PDF 55-61, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Ascendant; f: \stack{Sidereal Time}{...</label>
+    <label key="B">Vertex</label>
+    <label key="D">NOON EPHEMERIS</label>
+    <label key="E">MIDNIGHT EPHEMERIS</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-astrology</pac>
+    <id>astrology-11-2</id>
+    <file>astrology-11-2.xml</file>
+    <title>11 Astrological Horoscope Construction (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Astrology, PDF 55-61, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Ascendant; f: \stack{Sidereal Time}{...</label>
+    <label key="B">Vertex</label>
+    <label key="D">NOON EPHEMERIS</label>
+    <label key="E">MIDNIGHT EPHEMERIS</label>
+  </card>
+</library>

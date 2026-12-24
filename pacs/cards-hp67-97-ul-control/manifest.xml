@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-control" name="Users' Library Solutions: Control Systems" />
+  <card kind="hp67-xml">
+    <pac>ul-control</pac>
+    <id>control-01-1</id>
+    <file>control-01-1.xml</file>
+    <title>01 Frequency Response of a Transfer Function</title>
+    <steps>80</steps>
+    <provenance>UL Solutions: Control Systems, PDF 5-8, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Param.</label>
+    <label key="B">ω</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-control</pac>
+    <id>control-02-1</id>
+    <file>control-02-1.xml</file>
+    <title>02 Bode of Transfer Function That Has Each Pole and Zero Given</title>
+    <steps>77</steps>
+    <provenance>UL Solutions: Control Systems, PDF 9-12, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">hz/rps</label>
+    <label key="B">zi, zi'</label>
+    <label key="C">Pi, Pi'</label>
+    <label key="D">DB/mag</label>
+    <label key="E">angle</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-control</pac>
+    <id>control-03-1</id>
+    <file>control-03-1.xml</file>
+    <title>03 Bode of Second-Order over Third-Order Transfer Function</title>
+    <steps>82</steps>
+    <provenance>UL Solutions: Control Systems, PDF 13-17, program 03; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">numer</label>
+    <label key="B">denom</label>
+    <label key="D">gain</label>
+    <label key="E">phase</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-control</pac>
+    <id>control-04-1</id>
+    <file>control-04-1.xml</file>
+    <title>04 Bode of Second-Order over Second-Order Times S^N Transfer Function</title>
+    <steps>81</steps>
+    <provenance>UL Solutions: Control Systems, PDF 18-22, program 04; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">NUMER</label>
+    <label key="B">DENOM</label>
+    <label key="D">GAIN</label>
+    <label key="E">PHASE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-control</pac>
+    <id>control-05-1</id>
+    <file>control-05-1.xml</file>
+    <title>05 Pole-Zero to Group Delay</title>
+    <steps>44</steps>
+    <provenance>UL Solutions: Control Systems, PDF 23-26, program 05; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">GD</label>
+    <label key="B">TD0</label>
+    <label key="C">W.PRGM. σp↑Ωp</label>
+    <label key="D">σz↑Ωz</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-control</pac>
+    <id>control-06-1</id>
+    <file>control-06-1.xml</file>
+    <title>06 Routh Test for Continuous and Discrete Time System Stability (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Control Systems, PDF 27-31, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">; f: ROUTH TEST</label>
+    <label key="B">; f: ABORT</label>
+    <label key="C">Z= \frac{s+1}{s-1}; f: S←S'+X</label>
+    <label key="D">SAVE; f: RESTORE</label>
+    <label key="E">READ; f: WRITE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-control</pac>
+    <id>control-06-2</id>
+    <file>control-06-2.xml</file>
+    <title>06 Routh Test for Continuous and Discrete Time System Stability (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Control Systems, PDF 27-31, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">; f: ROUTH TEST</label>
+    <label key="B">; f: ABORT</label>
+    <label key="C">Z= \frac{s+1}{s-1}; f: S←S'+X</label>
+    <label key="D">SAVE; f: RESTORE</label>
+    <label key="E">READ; f: WRITE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-control</pac>
+    <id>control-07-1</id>
+    <file>control-07-1.xml</file>
+    <title>07 Convert Frequency Response, Open Loop, Closed Loop</title>
+    <steps>64</steps>
+    <provenance>UL Solutions: Control Systems, PDF 32-35, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Open to Close</label>
+    <label key="B">Closed to Open</label>
+    <label key="C">Magn.</label>
+    <label key="D">Log Magn.</label>
+    <label key="E">DB</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-control</pac>
+    <id>control-08-1</id>
+    <file>control-08-1.xml</file>
+    <title>08 Aid to Root Locus Plots I - Real Poles</title>
+    <steps>74</steps>
+    <provenance>UL Solutions: Control Systems, PDF 36-39, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">zeroes and poles</label>
+    <label key="B">σ1↑ω1</label>
+    <label key="C">→ ω2</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-control</pac>
+    <id>control-09-1</id>
+    <file>control-09-1.xml</file>
+    <title>09 Aid to Root Locus Plots II - Complex Poles</title>
+    <steps>87</steps>
+    <provenance>UL Solutions: Control Systems, PDF 40-43, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">zeroes and poles</label>
+    <label key="B">σ ↑ ω</label>
+    <label key="C">→ ω2</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-control</pac>
+    <id>control-10-1</id>
+    <file>control-10-1.xml</file>
+    <title>10 Classical Control Gains</title>
+    <steps>79</steps>
+    <provenance>UL Solutions: Control Systems, PDF 44-48, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">R,L</label>
+    <label key="B">ku,Pu</label>
+    <label key="C">P</label>
+    <label key="D">PI</label>
+    <label key="E">PID</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-control</pac>
+    <id>control-11-1</id>
+    <file>control-11-1.xml</file>
+    <title>11 First Order Regulator</title>
+    <steps>51</steps>
+    <provenance>UL Solutions: Control Systems, PDF 49-52, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">a,b</label>
+    <label key="B">q,r</label>
+    <label key="C">c,s</label>
+    <label key="D">a</label>
+    <label key="E">τ</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-control</pac>
+    <id>control-12-1</id>
+    <file>control-12-1.xml</file>
+    <title>12 Second Order Regulator</title>
+    <steps>95</steps>
+    <provenance>UL Solutions: Control Systems, PDF 53-56, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">[A]</label>
+    <label key="B">b</label>
+    <label key="C">[Q], r</label>
+    <label key="D">c1, c2</label>
+  </card>
+</library>

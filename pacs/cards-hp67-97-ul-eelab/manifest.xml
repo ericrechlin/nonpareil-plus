@@ -1,0 +1,223 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-eelab" name="Users' Library Solutions: EE (Lab)" />
+  <card kind="hp67-xml">
+    <pac>ul-eelab</pac>
+    <id>eelab-01-1</id>
+    <file>eelab-01-1.xml</file>
+    <title>01 Wire Table</title>
+    <steps>104</steps>
+    <provenance>UL Solutions: EE (Lab), PDF 5-8, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">AWG; f: →AWG</label>
+    <label key="B">Ω/kft; f: Rmax</label>
+    <label key="C">Axsect; f: Axsect/amp</label>
+    <label key="D">DIAcm; f: Imax</label>
+    <label key="E">Lft; f: START</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-eelab</pac>
+    <id>eelab-02-1</id>
+    <file>eelab-02-1.xml</file>
+    <title>02 Ohms Law</title>
+    <steps>108</steps>
+    <provenance>UL Solutions: EE (Lab), PDF 9-12, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">START</label>
+    <label key="B">P WATTS</label>
+    <label key="C">I AMPS</label>
+    <label key="D">E VOLTS</label>
+    <label key="E">R OHMS</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-eelab</pac>
+    <id>eelab-03-1</id>
+    <file>eelab-03-1.xml</file>
+    <title>03 Reactance Chart (Nine Equations) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: EE (Lab), PDF 13-17, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">μF; f: Hz</label>
+    <label key="B">pF; f: kHz</label>
+    <label key="C">H; f: Xc</label>
+    <label key="D">mH; f: XL</label>
+    <label key="E">μH; f: INLZ</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-eelab</pac>
+    <id>eelab-03-2</id>
+    <file>eelab-03-2.xml</file>
+    <title>03 Reactance Chart (Nine Equations) (side 2/2)</title>
+    <steps>94</steps>
+    <provenance>UL Solutions: EE (Lab), PDF 13-17, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">μF; f: Hz</label>
+    <label key="B">pF; f: kHz</label>
+    <label key="C">H; f: Xc</label>
+    <label key="D">mH; f: XL</label>
+    <label key="E">μH; f: INLZ</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-eelab</pac>
+    <id>eelab-04-1</id>
+    <file>eelab-04-1.xml</file>
+    <title>04 Coil Calculations (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: EE (Lab), PDF 18-22, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">r, ℓ, N → L; f: r, ℓ, L →N</label>
+    <label key="B">r, ℓ, b, N → L; f: r, ℓ, b, L...</label>
+    <label key="C">r, b, N → L; f: r, b, L →N</label>
+    <label key="D">ℓ, d, f → L</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-eelab</pac>
+    <id>eelab-04-2</id>
+    <file>eelab-04-2.xml</file>
+    <title>04 Coil Calculations (side 2/2)</title>
+    <steps>105</steps>
+    <provenance>UL Solutions: EE (Lab), PDF 18-22, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">r, ℓ, N → L; f: r, ℓ, L →N</label>
+    <label key="B">r, ℓ, b, N → L; f: r, ℓ, b, L...</label>
+    <label key="C">r, b, N → L; f: r, b, L →N</label>
+    <label key="D">ℓ, d, f → L</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-eelab</pac>
+    <id>eelab-05-1</id>
+    <file>eelab-05-1.xml</file>
+    <title>05 Complex Impedance Calculator - AC Circuit Calculator (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: EE (Lab), PDF 23-27, program 05; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">E↑; f: R↓</label>
+    <label key="B">+; f: STO (0-6)</label>
+    <label key="C">−; f: RCL (0-6)</label>
+    <label key="D">X; f: 1/ZX</label>
+    <label key="E">÷; f: Zx ⇄ Zy</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-eelab</pac>
+    <id>eelab-05-2</id>
+    <file>eelab-05-2.xml</file>
+    <title>05 Complex Impedance Calculator - AC Circuit Calculator (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: EE (Lab), PDF 23-27, program 05; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">E↑; f: R↓</label>
+    <label key="B">+; f: STO (0-6)</label>
+    <label key="C">−; f: RCL (0-6)</label>
+    <label key="D">X; f: 1/ZX</label>
+    <label key="E">÷; f: Zx ⇄ Zy</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-eelab</pac>
+    <id>eelab-06-1</id>
+    <file>eelab-06-1.xml</file>
+    <title>06 Wye-Delta Transformations (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: EE (Lab), PDF 28-32, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">jX↑R</label>
+    <label key="B">jX↑R</label>
+    <label key="C">jX↑R</label>
+    <label key="D">→▽</label>
+    <label key="E">→Y</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-eelab</pac>
+    <id>eelab-06-2</id>
+    <file>eelab-06-2.xml</file>
+    <title>06 Wye-Delta Transformations (side 2/2)</title>
+    <steps>16</steps>
+    <provenance>UL Solutions: EE (Lab), PDF 28-32, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">jX↑R</label>
+    <label key="B">jX↑R</label>
+    <label key="C">jX↑R</label>
+    <label key="D">→▽</label>
+    <label key="E">→Y</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-eelab</pac>
+    <id>eelab-07-1</id>
+    <file>eelab-07-1.xml</file>
+    <title>07 RC Timing</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: EE (Lab), PDF 33-37, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">V2; f: V1</label>
+    <label key="B">Vi</label>
+    <label key="C">C</label>
+    <label key="D">R</label>
+    <label key="E">T</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-eelab</pac>
+    <id>eelab-08-1</id>
+    <file>eelab-08-1.xml</file>
+    <title>08 Series R-L-C Circuit Analysis Program (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: EE (Lab), PDF 38-42, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">START</label>
+    <label key="B">L(t)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-eelab</pac>
+    <id>eelab-08-2</id>
+    <file>eelab-08-2.xml</file>
+    <title>08 Series R-L-C Circuit Analysis Program (side 2/2)</title>
+    <steps>110</steps>
+    <provenance>UL Solutions: EE (Lab), PDF 38-42, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">START</label>
+    <label key="B">L(t)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-eelab</pac>
+    <id>eelab-09-1</id>
+    <file>eelab-09-1.xml</file>
+    <title>09 Passive High and Low Pass Composite Filter Design (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: EE (Lab), PDF 43-47, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">↑fc, Ro; f: Set "m"</label>
+    <label key="B">Proto π-LP; f: Proto T-LP</label>
+    <label key="C">m Der π-LP; f: m-Der T-LP</label>
+    <label key="D">Proto π-HP; f: Proto T-HP</label>
+    <label key="E">m-Der π-HP; f: m-Der T-HP</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-eelab</pac>
+    <id>eelab-09-2</id>
+    <file>eelab-09-2.xml</file>
+    <title>09 Passive High and Low Pass Composite Filter Design (side 2/2)</title>
+    <steps>77</steps>
+    <provenance>UL Solutions: EE (Lab), PDF 43-47, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">↑fc, Ro; f: Set "m"</label>
+    <label key="B">Proto π-LP; f: Proto T-LP</label>
+    <label key="C">m Der π-LP; f: m-Der T-LP</label>
+    <label key="D">Proto π-HP; f: Proto T-HP</label>
+    <label key="E">m-Der π-HP; f: m-Der T-HP</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-eelab</pac>
+    <id>eelab-10-1</id>
+    <file>eelab-10-1.xml</file>
+    <title>10 L Attenuator (Generator Impedance Greater than Load Impedance)</title>
+    <steps>77</steps>
+    <provenance>UL Solutions: EE (Lab), PDF 48-51, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Match; f: Z gen</label>
+    <label key="B">Zero; f: Z load</label>
+    <label key="C">Min db; f: db</label>
+    <label key="D">"L" Zg ≥ ZL; f: R ser</label>
+    <label key="E">; f: R par</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-eelab</pac>
+    <id>eelab-11-1</id>
+    <file>eelab-11-1.xml</file>
+    <title>11 1% Resistance Value Subroutine</title>
+    <steps>28</steps>
+    <provenance>UL Solutions: EE (Lab), PDF 52-55, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-eelab</pac>
+    <id>eelab-12-1</id>
+    <file>eelab-12-1.xml</file>
+    <title>12 Wheatstone Bridge</title>
+    <steps>86</steps>
+    <provenance>UL Solutions: EE (Lab), PDF 56-59, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="B">real</label>
+    <label key="C">polar</label>
+    <label key="D">rect</label>
+  </card>
+</library>

@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-homemanage" name="Users' Library Solutions: Home Management" />
+  <card kind="hp67-xml">
+    <pac>ul-homemanage</pac>
+    <id>homemanage-01-1</id>
+    <file>homemanage-01-1.xml</file>
+    <title>01 Income Tax Planning - I (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Home Management, PDF 5-11, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">START</label>
+    <label key="B">OTI</label>
+    <label key="C">CG</label>
+    <label key="D">AyrTI</label>
+    <label key="E">RUN</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homemanage</pac>
+    <id>homemanage-01-2</id>
+    <file>homemanage-01-2.xml</file>
+    <title>01 Income Tax Planning - I (side 2/2)</title>
+    <steps>88</steps>
+    <provenance>UL Solutions: Home Management, PDF 5-11, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">START</label>
+    <label key="B">OTI</label>
+    <label key="C">CG</label>
+    <label key="D">AyrTI</label>
+    <label key="E">RUN</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homemanage</pac>
+    <id>homemanage-02-1</id>
+    <file>homemanage-02-1.xml</file>
+    <title>02 True Cost of Insurance Policy</title>
+    <steps>70</steps>
+    <provenance>UL Solutions: Home Management, PDF 12-15, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Face/Amount; f: Init</label>
+    <label key="B">Dividend/Premiums</label>
+    <label key="C">C.V.Beg./C.V.End</label>
+    <label key="D">Int. Rate/Cost/Thou.</label>
+    <label key="E">Cost/Thou./Int. Rate</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homemanage</pac>
+    <id>homemanage-03-1</id>
+    <file>homemanage-03-1.xml</file>
+    <title>03 Automobile Cost - Tire Cost Comparison (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Home Management, PDF 16-22, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Auto 1; f: Tire 1</label>
+    <label key="B">Auto 2; f: Tire 2</label>
+    <label key="C">Use; f: Tire 3</label>
+    <label key="D">Years; f: Best Buy</label>
+    <label key="E">Cost; f: Display</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homemanage</pac>
+    <id>homemanage-03-2</id>
+    <file>homemanage-03-2.xml</file>
+    <title>03 Automobile Cost - Tire Cost Comparison (side 2/2)</title>
+    <steps>73</steps>
+    <provenance>UL Solutions: Home Management, PDF 16-22, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Auto 1; f: Tire 1</label>
+    <label key="B">Auto 2; f: Tire 2</label>
+    <label key="C">Use; f: Tire 3</label>
+    <label key="D">Years; f: Best Buy</label>
+    <label key="E">Cost; f: Display</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homemanage</pac>
+    <id>homemanage-04-1</id>
+    <file>homemanage-04-1.xml</file>
+    <title>04 Comparison Shopping</title>
+    <steps>53</steps>
+    <provenance>UL Solutions: Home Management, PDF 23-26, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">New Data</label>
+    <label key="B">Price ↑/Amt.</label>
+    <label key="C">Cheapest</label>
+    <label key="D">Correct/Error</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homemanage</pac>
+    <id>homemanage-05-1</id>
+    <file>homemanage-05-1.xml</file>
+    <title>05 Time &amp; Charges Running Total</title>
+    <steps>79</steps>
+    <provenance>UL Solutions: Home Management, PDF 27-30, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">CHG1</label>
+    <label key="B">CHG2</label>
+    <label key="C">RUN</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homemanage</pac>
+    <id>homemanage-06-1</id>
+    <file>homemanage-06-1.xml</file>
+    <title>06 Reconcile Checking Account</title>
+    <steps>62</steps>
+    <provenance>UL Solutions: Home Management, PDF 31-34, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Balance</label>
+    <label key="B">Out Chks; f: Clear/Out Chks</label>
+    <label key="C">Out Dep; f: Clear/Out Dep</label>
+    <label key="D">Clear</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homemanage</pac>
+    <id>homemanage-07-1</id>
+    <file>homemanage-07-1.xml</file>
+    <title>07 Savings Account Compounded Daily</title>
+    <steps>88</steps>
+    <provenance>UL Solutions: Home Management, PDF 35-38, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Year</label>
+    <label key="B">i</label>
+    <label key="C">Date</label>
+    <label key="D">Deposit</label>
+    <label key="E">Withdraw</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homemanage</pac>
+    <id>homemanage-08-1</id>
+    <file>homemanage-08-1.xml</file>
+    <title>08 Accumulated Interest - Remaining Balance (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Home Management, PDF 39-45, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">J,K; f: →SCHED</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D">PV</label>
+    <label key="E">→INT;RB; f: P?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homemanage</pac>
+    <id>homemanage-08-2</id>
+    <file>homemanage-08-2.xml</file>
+    <title>08 Accumulated Interest - Remaining Balance (side 2/2)</title>
+    <steps>20</steps>
+    <provenance>UL Solutions: Home Management, PDF 39-45, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">J,K; f: →SCHED</label>
+    <label key="B">i</label>
+    <label key="C">PMT</label>
+    <label key="D">PV</label>
+    <label key="E">→INT;RB; f: P?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homemanage</pac>
+    <id>homemanage-09a-1</id>
+    <file>homemanage-09a-1.xml</file>
+    <title>09a Portfolio Data Card (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Home Management, PDF 52-57, program 09a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">NEW/PORTFOLIO</label>
+    <label key="B">ADD/STOCK</label>
+    <label key="C">DELETE/STOCK#?</label>
+    <label key="D">DATE/ASSEMBLED</label>
+    <label key="E">CORRECT/ENTRY#?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homemanage</pac>
+    <id>homemanage-09a-2</id>
+    <file>homemanage-09a-2.xml</file>
+    <title>09a Portfolio Data Card (side 2/2)</title>
+    <steps>19</steps>
+    <provenance>UL Solutions: Home Management, PDF 52-57, program 09a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">NEW/PORTFOLIO</label>
+    <label key="B">ADD/STOCK</label>
+    <label key="C">DELETE/STOCK#?</label>
+    <label key="D">DATE/ASSEMBLED</label>
+    <label key="E">CORRECT/ENTRY#?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homemanage</pac>
+    <id>homemanage-09b-1</id>
+    <file>homemanage-09b-1.xml</file>
+    <title>09b Stock Portfolio Valuation (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Home Management, PDF 46-51, program 09b; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">Initial</label>
+    <label key="B">Totals</label>
+    <label key="E">Print</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homemanage</pac>
+    <id>homemanage-09b-2</id>
+    <file>homemanage-09b-2.xml</file>
+    <title>09b Stock Portfolio Valuation (side 2/2)</title>
+    <steps>23</steps>
+    <provenance>UL Solutions: Home Management, PDF 46-51, program 09b; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">Initial</label>
+    <label key="B">Totals</label>
+    <label key="E">Print</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homemanage</pac>
+    <id>homemanage-10-1</id>
+    <file>homemanage-10-1.xml</file>
+    <title>10 True Annual Growth Rate of an Investment Portfolio (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Home Management, PDF 58-68, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">START</label>
+    <label key="B">LUMP/SUM</label>
+    <label key="C">SERIES</label>
+    <label key="D">CALC/RATE</label>
+    <label key="E">NEXT/PASS</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homemanage</pac>
+    <id>homemanage-10-2</id>
+    <file>homemanage-10-2.xml</file>
+    <title>10 True Annual Growth Rate of an Investment Portfolio (side 2/2)</title>
+    <steps>87</steps>
+    <provenance>UL Solutions: Home Management, PDF 58-68, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">START</label>
+    <label key="B">LUMP/SUM</label>
+    <label key="C">SERIES</label>
+    <label key="D">CALC/RATE</label>
+    <label key="E">NEXT/PASS</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homemanage</pac>
+    <id>homemanage-11-1</id>
+    <file>homemanage-11-1.xml</file>
+    <title>11 Diet Planning (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Home Management, PDF 69-74, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Basal Met; f: Male</label>
+    <label key="B">; f: Female</label>
+    <label key="C">Cal/Day; f: Metric</label>
+    <label key="D">Diet; f: English</label>
+    <label key="E">Init</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-homemanage</pac>
+    <id>homemanage-11-2</id>
+    <file>homemanage-11-2.xml</file>
+    <title>11 Diet Planning (side 2/2)</title>
+    <steps>79</steps>
+    <provenance>UL Solutions: Home Management, PDF 69-74, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Basal Met; f: Male</label>
+    <label key="B">; f: Female</label>
+    <label key="C">Cal/Day; f: Metric</label>
+    <label key="D">Diet; f: English</label>
+    <label key="E">Init</label>
+  </card>
+</library>

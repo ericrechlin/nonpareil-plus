@@ -1,0 +1,305 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-calendars" name="Users' Library Solutions: Calendars" />
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-01-1</id>
+    <file>calendars-01-1.xml</file>
+    <title>01 Calendar Date-Julian Date Conversion (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Calendars, PDF 5-10, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Y.MMDD →JD</label>
+    <label key="E">JD→ Y.MMDD </label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-01-2</id>
+    <file>calendars-01-2.xml</file>
+    <title>01 Calendar Date-Julian Date Conversion (side 2/2)</title>
+    <steps>110</steps>
+    <provenance>UL Solutions: Calendars, PDF 5-10, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Y.MMDD →JD</label>
+    <label key="E">JD→ Y.MMDD </label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-02-1</id>
+    <file>calendars-02-1.xml</file>
+    <title>02 Days to Dates and Dates to Days (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Calendars, PDF 11-16, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">BASE; f: →DAYS</label>
+    <label key="B">SECOND; f: →DATE</label>
+    <label key="C">D-O-WEEK</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-02-2</id>
+    <file>calendars-02-2.xml</file>
+    <title>02 Days to Dates and Dates to Days (side 2/2)</title>
+    <steps>95</steps>
+    <provenance>UL Solutions: Calendars, PDF 11-16, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">BASE; f: →DAYS</label>
+    <label key="B">SECOND; f: →DATE</label>
+    <label key="C">D-O-WEEK</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-03-1</id>
+    <file>calendars-03-1.xml</file>
+    <title>03 Day of Year - Day of Week (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Calendars, PDF 17-21, program 03; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">→DOY</label>
+    <label key="B">→DATE</label>
+    <label key="C">→ Remain DOY</label>
+    <label key="D">→DOW</label>
+    <label key="E">P?; f: Store/Constants</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-03-2</id>
+    <file>calendars-03-2.xml</file>
+    <title>03 Day of Year - Day of Week (side 2/2)</title>
+    <steps>99</steps>
+    <provenance>UL Solutions: Calendars, PDF 17-21, program 03; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">→DOY</label>
+    <label key="B">→DATE</label>
+    <label key="C">→ Remain DOY</label>
+    <label key="D">→DOW</label>
+    <label key="E">P?; f: Store/Constants</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-04-1</id>
+    <file>calendars-04-1.xml</file>
+    <title>04 Number of Weekdays Between Two Dates</title>
+    <steps>92</steps>
+    <provenance>UL Solutions: Calendars, PDF 22-25, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">DATE</label>
+    <label key="B">DAY-OF- WEEK</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-05-1</id>
+    <file>calendars-05-1.xml</file>
+    <title>05 In What Year Is a Given Date an M-Day</title>
+    <steps>95</steps>
+    <provenance>UL Solutions: Calendars, PDF 26-29, program 05. Not verified: for months after February it gives other years than the book. The book's examples 1, 3 and 5 do not come out; 2 and 4 do. HP's listing is kept as printed</provenance>
+    <label key="A">MONTH</label>
+    <label key="B">DAY</label>
+    <label key="C">M-DAY</label>
+    <label key="D">START</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-06-1</id>
+    <file>calendars-06-1.xml</file>
+    <title>06 Number of M-Days Between Two Dates and N-th M-Day (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Calendars, PDF 30-36, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">M-DAY; f: MONTH</label>
+    <label key="B">DATE; f: YEAR</label>
+    <label key="C">; f: M-DAY</label>
+    <label key="D">; f: N</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-06-2</id>
+    <file>calendars-06-2.xml</file>
+    <title>06 Number of M-Days Between Two Dates and N-th M-Day (side 2/2)</title>
+    <steps>60</steps>
+    <provenance>UL Solutions: Calendars, PDF 30-36, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">M-DAY; f: MONTH</label>
+    <label key="B">DATE; f: YEAR</label>
+    <label key="C">; f: M-DAY</label>
+    <label key="D">; f: N</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-07-1</id>
+    <file>calendars-07-1.xml</file>
+    <title>07 Holidays (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Calendars, PDF 37-41, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">MOTHER; f: WASH./BIRTHDAY</label>
+    <label key="B">FATHER; f: LABOR</label>
+    <label key="C">ELECTION; f: COLUMBUS</label>
+    <label key="D">THANKSGIVING; f: VETERANS</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-07-2</id>
+    <file>calendars-07-2.xml</file>
+    <title>07 Holidays (side 2/2)</title>
+    <steps>11</steps>
+    <provenance>UL Solutions: Calendars, PDF 37-41, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">MOTHER; f: WASH./BIRTHDAY</label>
+    <label key="B">FATHER; f: LABOR</label>
+    <label key="C">ELECTION; f: COLUMBUS</label>
+    <label key="D">THANKSGIVING; f: VETERANS</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-08-1</id>
+    <file>calendars-08-1.xml</file>
+    <title>08 Easter - Ash Wednesday - Religious Holidays (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Calendars, PDF 42-46, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">EASTER</label>
+    <label key="B">ASH WED</label>
+    <label key="C">GOLDEN NUMBER</label>
+    <label key="D">RELIGIOUS HOLIDAYS</label>
+    <label key="E">P?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-08-2</id>
+    <file>calendars-08-2.xml</file>
+    <title>08 Easter - Ash Wednesday - Religious Holidays (side 2/2)</title>
+    <steps>96</steps>
+    <provenance>UL Solutions: Calendars, PDF 42-46, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">EASTER</label>
+    <label key="B">ASH WED</label>
+    <label key="C">GOLDEN NUMBER</label>
+    <label key="D">RELIGIOUS HOLIDAYS</label>
+    <label key="E">P?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-09a-1</id>
+    <file>calendars-09a-1.xml</file>
+    <title>09a Complete Maya Calendar (card 1) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Calendars, PDF 47-56, program 09a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">LC20→CR; f: a  LC10→CR</label>
+    <label key="B">n20→n10</label>
+    <label key="C">nth D of CR →CR</label>
+    <label key="D">Dist. No.</label>
+    <label key="E">(LC10 in R0) →LC20</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-09a-2</id>
+    <file>calendars-09a-2.xml</file>
+    <title>09a Complete Maya Calendar (card 1) (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Calendars, PDF 47-56, program 09a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">LC20→CR; f: a  LC10→CR</label>
+    <label key="B">n20→n10</label>
+    <label key="C">nth D of CR →CR</label>
+    <label key="D">Dist. No.</label>
+    <label key="E">(LC10 in R0) →LC20</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-09b-1</id>
+    <file>calendars-09b-1.xml</file>
+    <title>09b Complete Maya Calendar (card 2) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Calendars, PDF 47-56, program 09b; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">CR→ nth D of CR</label>
+    <label key="B">Type CR</label>
+    <label key="C">nth D of CR →LC10</label>
+    <label key="D">LC10→Gn</label>
+    <label key="E">Moon; f: JDN→/e Venus</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-09b-2</id>
+    <file>calendars-09b-2.xml</file>
+    <title>09b Complete Maya Calendar (card 2) (side 2/2)</title>
+    <steps>91</steps>
+    <provenance>UL Solutions: Calendars, PDF 47-56, program 09b; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">CR→ nth D of CR</label>
+    <label key="B">Type CR</label>
+    <label key="C">nth D of CR →LC10</label>
+    <label key="D">LC10→Gn</label>
+    <label key="E">Moon; f: JDN→/e Venus</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-10-1</id>
+    <file>calendars-10-1.xml</file>
+    <title>10 Mohammedan Islam - Gregorian Calendar Conversion (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Calendars, PDF 57-61, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">DATE →; f: MOHAMMEDAN</label>
+    <label key="B">→ DATE</label>
+    <label key="D">DATE →; f: GREGORIAN</label>
+    <label key="E">→ DATE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-10-2</id>
+    <file>calendars-10-2.xml</file>
+    <title>10 Mohammedan Islam - Gregorian Calendar Conversion (side 2/2)</title>
+    <steps>110</steps>
+    <provenance>UL Solutions: Calendars, PDF 57-61, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">DATE →; f: MOHAMMEDAN</label>
+    <label key="B">→ DATE</label>
+    <label key="D">DATE →; f: GREGORIAN</label>
+    <label key="E">→ DATE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-11-1</id>
+    <file>calendars-11-1.xml</file>
+    <title>11 Chinese Years To-From Gregorian Years</title>
+    <steps>95</steps>
+    <provenance>UL Solutions: Calendars, PDF 62-66, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">G--- C</label>
+    <label key="B">G----C</label>
+    <label key="C">+60</label>
+    <label key="D">-60</label>
+    <label key="E">INIT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-12-1</id>
+    <file>calendars-12-1.xml</file>
+    <title>12 Biorhythm - Biological Cycles (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Calendars, PDF 67-71, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">1st date; f: \stack{Time on}{1^{s...</label>
+    <label key="B">2nd date; f: \stack{Time on}{2^{n...</label>
+    <label key="C">23 day/cycle; f: Days betwe...</label>
+    <label key="D">28 day/cycle; f: \stack{Inc...</label>
+    <label key="E">33 day/cycle; f: \stack{Use...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-12-2</id>
+    <file>calendars-12-2.xml</file>
+    <title>12 Biorhythm - Biological Cycles (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Calendars, PDF 67-71, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">1st date; f: \stack{Time on}{1^{s...</label>
+    <label key="B">2nd date; f: \stack{Time on}{2^{n...</label>
+    <label key="C">23 day/cycle; f: Days betwe...</label>
+    <label key="D">28 day/cycle; f: \stack{Inc...</label>
+    <label key="E">33 day/cycle; f: \stack{Use...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-13-1</id>
+    <file>calendars-13-1.xml</file>
+    <title>13 New Moon and Full Moon Day of Month (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Calendars, PDF 72-76, program 13; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">New Moon</label>
+    <label key="B">Full Moon</label>
+    <label key="E">P?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-calendars</pac>
+    <id>calendars-13-2</id>
+    <file>calendars-13-2.xml</file>
+    <title>13 New Moon and Full Moon Day of Month (side 2/2)</title>
+    <steps>109</steps>
+    <provenance>UL Solutions: Calendars, PDF 72-76, program 13; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">New Moon</label>
+    <label key="B">Full Moon</label>
+    <label key="E">P?</label>
+  </card>
+</library>

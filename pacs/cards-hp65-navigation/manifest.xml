@@ -1,0 +1,550 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="navigation" name="HP-65 Navigation Pac 1" manual="../manuals-hp65/65-navigation.pdf" />
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-01A</id><name>NAV 1-01A</name>
+    <title>Length Conversions</title>
+    <file>NAV1-01A.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 106, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 369.</provenance>
+    <steps>84</steps>
+    <label key="A">m</label>
+    <label key="B">ft.</label>
+    <label key="C">fth.</label>
+    <label key="D">nautical mi.</label>
+    <label key="E">statute mi.</label>
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-02A</id><name>NAV 1-02A</name>
+    <title>Speed, Time, and Distance</title>
+    <file>NAV1-02A.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 107, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 370.</provenance>
+    <steps>56</steps>
+    <label key="A">SPEED</label>
+    <label key="B">TIME H.MS</label>
+    <label key="C">TIME H.h</label>
+    <label key="D">DISTANCE</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-03A</id><name>NAV 1-03A</name>
+    <title>Time-Arc Conversion</title>
+    <file>NAV1-03A.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 108, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 371.</provenance>
+    <steps>95</steps>
+    <label key="A">ARC DDMM.m</label>
+    <label key="B">HOURS</label>
+    <label key="C">MINS</label>
+    <label key="D">SECS</label>
+    <label key="E">TIME H.MS</label>
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-04A</id><name>NAV 1-04A</name>
+    <title>Propeller Slip</title>
+    <file>NAV1-04A.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 109. The printed formula resolves a conflicting instruction. This step was not verified because no published example runs it. Physical card photo confirms the label and edge code 372.</provenance>
+    <steps>99</steps>
+    <label key="A">RPM</label>
+    <label key="B">PITCH F.I</label>
+    <label key="C">SLIP</label>
+    <label key="D">SPEED</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-05A</id><name>NAV 1-05A</name>
+    <title>Fuel Consumption</title>
+    <file>NAV1-05A.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 110, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 373.</provenance>
+    <steps>64</steps>
+    <label key="A">FUEL</label>
+    <label key="B">SPEED</label>
+    <label key="C">DISTANCE</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-06A</id><name>NAV 1-06A</name>
+    <title>Distance to or Beyond Horizon</title>
+    <file>NAV1-06A.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 111, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 374.</provenance>
+    <steps>91</steps>
+    <label key="A">IC</label>
+    <label key="B">HE</label>
+    <label key="C">H</label>
+    <label key="D">hs→D</label>
+    <label key="E">Dhor R/S Dvis</label>
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-07A</id><name>NAV 1-07A</name>
+    <title>Distance by Horizon Angle and Distance Short of Horizon</title>
+    <file>NAV1-07A.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 112, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 375.</provenance>
+    <steps>81</steps>
+    <label key="A">IC</label>
+    <label key="B">HE</label>
+    <label key="C">hs→D</label>
+    <label key="D">H↑ hs→D</label>
+    <label key="E">D↑ hs→H</label>
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-08A</id><name>NAV 1-08A</name>
+    <title>Dead Reckoning</title>
+    <file>NAV1-08A.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 113, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 376.</provenance>
+    <steps>100</steps>
+    <label key="A">L1↑λ1 D.MS</label>
+    <label key="B">Δt↑C↑S</label>
+    <label key="C">L R/S λ</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-09A</id><name>NAV 1-09A</name>
+    <title>Rhumbline Navigation</title>
+    <file>NAV1-09A.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 114, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 377.</provenance>
+    <steps>100</steps>
+    <label key="A">L1,L2 D.MS</label>
+    <label key="B">λ1,λ2</label>
+    <label key="C">DISTANCE</label>
+    <label key="D">COURSE</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-10A</id><name>NAV 1-10A</name>
+    <title>Great Circle Navigation</title>
+    <file>NAV1-10A.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 115, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 378.</provenance>
+    <steps>98</steps>
+    <label key="A">L1,L2</label>
+    <label key="B">λ1,λ2</label>
+    <label key="C">DISTANCE</label>
+    <label key="D">COURSE</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-11A</id><name>NAV 1-11A</name>
+    <title>Great Circle Computation</title>
+    <file>NAV1-11A.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 116, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 379.</provenance>
+    <steps>96</steps>
+    <label key="A">L1,L2</label>
+    <label key="B">λ1,λ2</label>
+    <label key="C">λi→Li</label>
+    <label key="D">λv</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-12B</id><name>NAV 1-12B</name>
+    <title>Composite Sailing</title>
+    <file>NAV1-12B.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 117, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 456.</provenance>
+    <steps>92</steps>
+    <label key="A">L1,L2</label>
+    <label key="B">λ1,λ2</label>
+    <label key="C">Lmax</label>
+    <label key="D">λv1 R/S λv2</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-13A1</id><name>NAV 1-13A1</name>
+    <title>Sextant Altitude Corrections (Card 1)</title>
+    <file>NAV1-13A1.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 118, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 381.</provenance>
+    <steps>96</steps>
+    <label key="A">IC</label>
+    <label key="B">HE</label>
+    <label key="C">hs→Ho</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-13A2</id><name>NAV 1-13A2</name>
+    <title>Sextant Altitude Corrections (Card 2)</title>
+    <file>NAV1-13A2.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 119, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 382.</provenance>
+    <steps>95</steps>
+    <label key="A">TA↑TS</label>
+    <label key="B">P</label>
+    <label key="C">Ho</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-13A3</id><name>NAV 1-13A3</name>
+    <title>Sextant Altitude Corrections (Card 3)</title>
+    <file>NAV1-13A3.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 120, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 383.</provenance>
+    <steps>68</steps>
+    <label key="A">☉ SD→Ho</label>
+    <label key="B">☉̄ SD→Ho</label>
+    <label key="C">☾ SD↑HP→Ho</label>
+    <label key="D">☾̄ SD↑HP→Ho</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-14A1</id><name>NAV 1-14A1</name>
+    <title>Long-Term Aries Almanac (Card 1)</title>
+    <file>NAV1-14A1.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 121, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 384.</provenance>
+    <steps>91</steps>
+    <label key="A">D</label>
+    <label key="B">M</label>
+    <label key="C">Y</label>
+    <label key="D" />
+    <label key="E">YEARS</label>
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-14A2</id><name>NAV 1-14A2</name>
+    <title>Long-Term Aries Almanac (Card 2)</title>
+    <file>NAV1-14A2.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 122, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 385.</provenance>
+    <steps>100</steps>
+    <label key="A">TIME H.MS</label>
+    <label key="B">GHA♈</label>
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-15A1</id><name>NAV 1-15A1</name>
+    <title>1974-1975 Sun Almanac (Card 1)</title>
+    <file>NAV1-15A1.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 123, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 386.</provenance>
+    <steps>98</steps>
+    <label key="A">START</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-15A2</id><name>NAV 1-15A2</name>
+    <title>1974-1975 Sun Almanac (Card 2)</title>
+    <file>NAV1-15A2.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 124, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 387.</provenance>
+    <steps>97</steps>
+    <label key="A">Eq.T.</label>
+    <label key="B" />
+    <label key="C" />
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-16A</id><name>NAV 1-16A</name>
+    <title>Sunrise, Sunset, and Twilight</title>
+    <file>NAV1-16A.prog</file>
+    <provenance>HP manual p. 125. Physical card photo shows the B printing (NAV 1-16B, edge code 578). This card loads the manual’s A listing, which was keyed with the HP-65 ROM and checked against HP’s examples.</provenance>
+    <steps>96</steps>
+    <label key="A">L↑λ</label>
+    <label key="B">d↑Eq.T.</label>
+    <label key="C">RISE H→LMT R/S GMT</label>
+    <label key="D">SET H→LMT R/S GMT</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-16B</id><name>NAV 1-16B</name>
+    <title>Sunrise, Sunset, and Twilight</title>
+    <file>NAV1-16B.prog</file>
+    <provenance>Listing supplied for the B printing; physical card photo, edge code 578. The manual prints only A. Keyed with the HP-65 ROM. The manual example gives 6.3114 here, 6.3058 on card A; the formula gives 6h31m14s.</provenance>
+    <steps>98</steps>
+    <label key="A">L↑λ</label>
+    <label key="B">d↑Eq.T.</label>
+    <label key="C">RISE H→LMT R/S GMT</label>
+    <label key="D">SET H→LMT R/S GMT</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-17A1</id><name>NAV 1-17A1</name>
+    <title>Long-Term Star Almanac (Card 1)</title>
+    <file>NAV1-17A1.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 126, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 389.</provenance>
+    <steps>86</steps>
+    <label key="A">ACHERNAR</label>
+    <label key="B" />
+    <label key="C">ACRUX</label>
+    <label key="D" />
+    <label key="E">ALDEBARAN</label>
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-17A2</id><name>NAV 1-17A2</name>
+    <title>Long-Term Star Almanac (Card 2)</title>
+    <file>NAV1-17A2.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 127, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 390.</provenance>
+    <steps>85</steps>
+    <label key="A">ALPHERATZ</label>
+    <label key="B" />
+    <label key="C">ALTAIR</label>
+    <label key="D" />
+    <label key="E">ANTARES</label>
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-17A3</id><name>NAV 1-17A3</name>
+    <title>Long-Term Star Almanac (Card 3)</title>
+    <file>NAV1-17A3.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 128, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 391.</provenance>
+    <steps>87</steps>
+    <label key="A">ARCTURUS</label>
+    <label key="B" />
+    <label key="C">BETELGEUSE</label>
+    <label key="D" />
+    <label key="E">CANOPUS</label>
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-17A4</id><name>NAV 1-17A4</name>
+    <title>Long-Term Star Almanac (Card 4)</title>
+    <file>NAV1-17A4.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 129, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 392.</provenance>
+    <steps>86</steps>
+    <label key="A">CAPELLA</label>
+    <label key="B" />
+    <label key="C">DENEB</label>
+    <label key="D" />
+    <label key="E">DENEBOLA</label>
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-17A5</id><name>NAV 1-17A5</name>
+    <title>Long-Term Star Almanac (Card 5)</title>
+    <file>NAV1-17A5.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 130, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 393.</provenance>
+    <steps>86</steps>
+    <label key="A">DUBHE</label>
+    <label key="B" />
+    <label key="C">FOMALHAUT</label>
+    <label key="D" />
+    <label key="E">PEACOCK</label>
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-17A6</id><name>NAV 1-17A6</name>
+    <title>Long-Term Star Almanac (Card 6)</title>
+    <file>NAV1-17A6.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 131, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 394.</provenance>
+    <steps>86</steps>
+    <label key="A">POLLUX</label>
+    <label key="B" />
+    <label key="C">PROCYON</label>
+    <label key="D" />
+    <label key="E">REGULUS</label>
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-17A7</id><name>NAV 1-17A7</name>
+    <title>Long-Term Star Almanac (Card 7)</title>
+    <file>NAV1-17A7.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 132, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 395.</provenance>
+    <steps>88</steps>
+    <label key="A">RIGEL</label>
+    <label key="B" />
+    <label key="C">RIGIL KENTAURUS</label>
+    <label key="D" />
+    <label key="E">SCHEDAR</label>
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-17A8</id><name>NAV 1-17A8</name>
+    <title>Long-Term Star Almanac (Card 8)</title>
+    <file>NAV1-17A8.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 133, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 396.</provenance>
+    <steps>88</steps>
+    <label key="A">SIRIUS</label>
+    <label key="B" />
+    <label key="C">SPICA</label>
+    <label key="D" />
+    <label key="E">VEGA</label>
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-18A1</id><name>NAV 1-18A1</name>
+    <title>Almanac Positions (Card 1)</title>
+    <file>NAV1-18A1.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 134, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 397.</provenance>
+    <steps>94</steps>
+    <label key="A">SHA</label>
+    <label key="B">GHA</label>
+    <label key="C">DEC</label>
+    <label key="D">HA→RA</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-18A2</id><name>NAV 1-18A2</name>
+    <title>Almanac Positions (Card 2)</title>
+    <file>NAV1-18A2.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 135, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 398.</provenance>
+    <steps>95</steps>
+    <label key="A">L</label>
+    <label key="B">λ</label>
+    <label key="C">LHA</label>
+    <label key="D">DEC</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-19A</id><name>NAV 1-19A</name>
+    <title>Sight Reduction Table</title>
+    <file>NAV1-19A.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 136, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 399.</provenance>
+    <steps>100</steps>
+    <label key="A">t</label>
+    <label key="B">L</label>
+    <label key="C">d</label>
+    <label key="D">Hc R/S Zn</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-20A</id><name>NAV 1-20A</name>
+    <title>Most Probable Position</title>
+    <file>NAV1-20A.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 137, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 400.</provenance>
+    <steps>80</steps>
+    <label key="A">aL↑aλ</label>
+    <label key="B">Hc↑Zn</label>
+    <label key="C">Ho→a</label>
+    <label key="D">L R/S λ</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-21A</id><name>NAV 1-21A</name>
+    <title>Fix by Two Observations</title>
+    <file>NAV1-21A.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 138, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 401.</provenance>
+    <steps>100</steps>
+    <label key="A">aL↑aλ</label>
+    <label key="B">a₁↑Zn₁</label>
+    <label key="C">a₂↑Zn₂</label>
+    <label key="D">L R/S λ</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-22A</id><name>NAV 1-22A</name>
+    <title>Fix by Three Observations</title>
+    <file>NAV1-22A.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 139, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 402.</provenance>
+    <steps>66</steps>
+    <label key="A">L₁↑λ₁</label>
+    <label key="B">L₂↑λ₂</label>
+    <label key="C">L₃↑λ₃</label>
+    <label key="D">L R/S λ</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-23A</id><name>NAV 1-23A</name>
+    <title>Distance Off an Object by Two Bearings</title>
+    <file>NAV1-23A.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 140, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 403.</provenance>
+    <steps>57</steps>
+    <label key="A">RB₁↑RB₂</label>
+    <label key="B">Drun</label>
+    <label key="C">S↑t</label>
+    <label key="D">Da</label>
+    <label key="E">D₁ R/S D₂</label>
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-24A</id><name>NAV 1-24A</name>
+    <title>Vector Addition</title>
+    <file>NAV1-24A.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 141, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 404.</provenance>
+    <steps>70</steps>
+    <label key="A">B₁↑r₁</label>
+    <label key="B">B₂↑r₂</label>
+    <label key="C">r₁+r₂</label>
+    <label key="D">r₁−r₂</label>
+    <label key="E">r₂−r₁</label>
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-25A</id><name>NAV 1-25A</name>
+    <title>Velocity to Change Relative Position</title>
+    <file>NAV1-25A.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 142, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 405.</provenance>
+    <steps>100</steps>
+    <label key="A">g COURSE↑SPEED</label>
+    <label key="B">M1 BEARING↑DISTANCE</label>
+    <label key="C">M2 BEARING↑DISTANCE</label>
+    <label key="D">Δt H.MS</label>
+    <label key="E">COURSE R/S SPEED</label>
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-26A1</id><name>NAV 1-26A1</name>
+    <title>Maneuvering Relative to Another Vessel (Card 1)</title>
+    <file>NAV1-26A1.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 143, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 406.</provenance>
+    <steps>100</steps>
+    <label key="A">t H.MS</label>
+    <label key="B">RADAR BEARING↑RANGE</label>
+    <label key="C">CPA RANGE⇄BEARING</label>
+    <label key="D">sᵣ⇄hᵣ</label>
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-26A2</id><name>NAV 1-26A2</name>
+    <title>Maneuvering Relative to Another Vessel (Card 2)</title>
+    <file>NAV1-26A2.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 144, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 407.</provenance>
+    <steps>90</steps>
+    <label key="A">g COURSE↑SPEED</label>
+    <label key="B">t₃→r₃⇄h₃</label>
+    <label key="C">dₘ→m⇄h</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-26A3</id><name>NAV 1-26A3</name>
+    <title>Maneuvering Relative to Another Vessel (Card 3)</title>
+    <file>NAV1-26A3.prog</file>
+    <provenance>Transcribed from the HP-65 Navigation Pac 1 manual, page 145, checking CODE against KEYS. Keyed and written with the HP-65 ROM, then reloaded to check the published examples. Physical card photo confirms the label and edge code 408.</provenance>
+    <steps>99</steps>
+    <label key="A">PASS ASTERN</label>
+    <label key="B">PASS AHEAD</label>
+    <label key="C">INTERCEPT</label>
+    <label key="D" />
+    <label key="E" />
+  </card>
+  <card>
+    <pac>navigation</pac>
+    <id>NAV1-27A</id><name>NAV 1-27A</name>
+    <title>Star Almanac Cards (skeleton program, no data)</title>
+    <file>NAV1-27A.prog</file>
+    <steps>21</steps>
+    <provenance>HP manual p. 94 prints only this skeleton, without star data. Insert a star’s SHA before STO 3, its change before STO 4, the declination before STO 5 and its change before STO 6 (table on p. 95). Cards 17A1–17A8 have HP’s data.</provenance>
+    <label key="A">Star 1</label>
+    <label key="B" />
+    <label key="C">Star 2</label>
+    <label key="D" />
+    <label key="E">Star 3</label>
+  </card>
+</library>

@@ -1,0 +1,254 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-pmbonds" name="Users' Library Solutions: Portfolio Management/Bonds and Notes" />
+  <card kind="hp67-xml">
+    <pac>ul-pmbonds</pac>
+    <id>pmbonds-01-1</id>
+    <file>pmbonds-01-1.xml</file>
+    <title>01 Stock Portfolio Valuation (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Portfolio Management/Bonds and Notes, PDF 5-10, program 01; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">Initial</label>
+    <label key="B">Totals; f: (Price ↑ Dividends R/S)</label>
+    <label key="E">Print</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pmbonds</pac>
+    <id>pmbonds-01-2</id>
+    <file>pmbonds-01-2.xml</file>
+    <title>01 Stock Portfolio Valuation (side 2/2)</title>
+    <steps>23</steps>
+    <provenance>UL Solutions: Portfolio Management/Bonds and Notes, PDF 5-10, program 01; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">Initial</label>
+    <label key="B">Totals; f: (Price ↑ Dividends R/S)</label>
+    <label key="E">Print</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pmbonds</pac>
+    <id>pmbonds-02-1</id>
+    <file>pmbonds-02-1.xml</file>
+    <title>02 Portfolio Data Card (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Portfolio Management/Bonds and Notes, PDF 11-16, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">NEW PORTFOLIO; f: (# Shares E↑ Pri...</label>
+    <label key="B">ADD STOCK</label>
+    <label key="C">DELETE STOCK#?</label>
+    <label key="D">DATE ASSEMBLED; f: fE  Print/No Print</label>
+    <label key="E">CORRECT ENTRY#?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pmbonds</pac>
+    <id>pmbonds-02-2</id>
+    <file>pmbonds-02-2.xml</file>
+    <title>02 Portfolio Data Card (side 2/2)</title>
+    <steps>19</steps>
+    <provenance>UL Solutions: Portfolio Management/Bonds and Notes, PDF 11-16, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">NEW PORTFOLIO; f: (# Shares E↑ Pri...</label>
+    <label key="B">ADD STOCK</label>
+    <label key="C">DELETE STOCK#?</label>
+    <label key="D">DATE ASSEMBLED; f: fE  Print/No Print</label>
+    <label key="E">CORRECT ENTRY#?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pmbonds</pac>
+    <id>pmbonds-03-1</id>
+    <file>pmbonds-03-1.xml</file>
+    <title>03 Stock Portfolio Beta Coefficient Analysis</title>
+    <steps>66</steps>
+    <provenance>UL Solutions: Portfolio Management/Bonds and Notes, PDF 17-20, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">INIT.</label>
+    <label key="B">CURRENT PR/SHR</label>
+    <label key="C">#SHRS</label>
+    <label key="D">STOCK BETA</label>
+    <label key="E">PORTFOLIO BETA</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pmbonds</pac>
+    <id>pmbonds-04-1</id>
+    <file>pmbonds-04-1.xml</file>
+    <title>04 True Annual Growth Rate (DCF) of Investment Portfolio (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Portfolio Management/Bonds and Notes, PDF 21-31, program 04; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">START</label>
+    <label key="B">LUMP SUM</label>
+    <label key="C">SERIES</label>
+    <label key="D">CALC RATE</label>
+    <label key="E">NEXT PASS</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pmbonds</pac>
+    <id>pmbonds-04-2</id>
+    <file>pmbonds-04-2.xml</file>
+    <title>04 True Annual Growth Rate (DCF) of Investment Portfolio (side 2/2)</title>
+    <steps>87</steps>
+    <provenance>UL Solutions: Portfolio Management/Bonds and Notes, PDF 21-31, program 04; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">START</label>
+    <label key="B">LUMP SUM</label>
+    <label key="C">SERIES</label>
+    <label key="D">CALC RATE</label>
+    <label key="E">NEXT PASS</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pmbonds</pac>
+    <id>pmbonds-05-1</id>
+    <file>pmbonds-05-1.xml</file>
+    <title>05 Convertible Bond Portfolio Premium Evaluation</title>
+    <steps>101</steps>
+    <provenance>UL Solutions: Portfolio Management/Bonds and Notes, PDF 32-35, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Bond PR.; f: (Initialize)</label>
+    <label key="B">Stock PR.</label>
+    <label key="C">→ AVG.PREM</label>
+    <label key="D">REVIEW CONV. FACS</label>
+    <label key="E">WRITE CONV. FACS</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pmbonds</pac>
+    <id>pmbonds-06-1</id>
+    <file>pmbonds-06-1.xml</file>
+    <title>06 Yield on Call Option Sales (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Portfolio Management/Bonds and Notes, PDF 36-41, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Sp↑D;C; f: # sh</label>
+    <label key="B">Ex↑T;C; f: Margin?</label>
+    <label key="C">Prem;C; f: Margin Rate</label>
+    <label key="D">→Exer; f: →Brkevn</label>
+    <label key="E">→ Unexer; f: By&amp;S1</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pmbonds</pac>
+    <id>pmbonds-06-2</id>
+    <file>pmbonds-06-2.xml</file>
+    <title>06 Yield on Call Option Sales (side 2/2)</title>
+    <steps>44</steps>
+    <provenance>UL Solutions: Portfolio Management/Bonds and Notes, PDF 36-41, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Sp↑D;C; f: # sh</label>
+    <label key="B">Ex↑T;C; f: Margin?</label>
+    <label key="C">Prem;C; f: Margin Rate</label>
+    <label key="D">→Exer; f: →Brkevn</label>
+    <label key="E">→ Unexer; f: By&amp;S1</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pmbonds</pac>
+    <id>pmbonds-07-1</id>
+    <file>pmbonds-07-1.xml</file>
+    <title>07 Bond Price and Yield (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Portfolio Management/Bonds and Notes, PDF 42-49, program 07; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">PER</label>
+    <label key="B">CR</label>
+    <label key="C">&lt;&gt;YLD</label>
+    <label key="D">RV</label>
+    <label key="E">&lt;&gt;PRICE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pmbonds</pac>
+    <id>pmbonds-07-2</id>
+    <file>pmbonds-07-2.xml</file>
+    <title>07 Bond Price and Yield (side 2/2)</title>
+    <steps>78</steps>
+    <provenance>UL Solutions: Portfolio Management/Bonds and Notes, PDF 42-49, program 07; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">PER</label>
+    <label key="B">CR</label>
+    <label key="C">&lt;&gt;YLD</label>
+    <label key="D">RV</label>
+    <label key="E">&lt;&gt;PRICE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pmbonds</pac>
+    <id>pmbonds-08-1</id>
+    <file>pmbonds-08-1.xml</file>
+    <title>08 Days Between Dates (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Portfolio Management/Bonds and Notes, PDF 50-55, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">DT1</label>
+    <label key="B">DT2</label>
+    <label key="C">→ACTUAL</label>
+    <label key="D">→360</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pmbonds</pac>
+    <id>pmbonds-08-2</id>
+    <file>pmbonds-08-2.xml</file>
+    <title>08 Days Between Dates (side 2/2)</title>
+    <steps>37</steps>
+    <provenance>UL Solutions: Portfolio Management/Bonds and Notes, PDF 50-55, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">DT1</label>
+    <label key="B">DT2</label>
+    <label key="C">→ACTUAL</label>
+    <label key="D">→360</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pmbonds</pac>
+    <id>pmbonds-09-1</id>
+    <file>pmbonds-09-1.xml</file>
+    <title>09 Bond Yield to Maturity (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Portfolio Management/Bonds and Notes, PDF 56-60, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Settlement Date</label>
+    <label key="B">MaturityDate↑ Coupon</label>
+    <label key="C">Price→YTM</label>
+    <label key="D">→Curr.Yield</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pmbonds</pac>
+    <id>pmbonds-09-2</id>
+    <file>pmbonds-09-2.xml</file>
+    <title>09 Bond Yield to Maturity (side 2/2)</title>
+    <steps>105</steps>
+    <provenance>UL Solutions: Portfolio Management/Bonds and Notes, PDF 56-60, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Settlement Date</label>
+    <label key="B">MaturityDate↑ Coupon</label>
+    <label key="C">Price→YTM</label>
+    <label key="D">→Curr.Yield</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pmbonds</pac>
+    <id>pmbonds-10-1</id>
+    <file>pmbonds-10-1.xml</file>
+    <title>10 Interest at Maturity - Discounted Securities (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Portfolio Management/Bonds and Notes, PDF 61-66, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">DIM ↑ DSM; f: DSM</label>
+    <label key="B">B; f: DR</label>
+    <label key="C">CR</label>
+    <label key="D">◇ YLD; f: ◇YLD</label>
+    <label key="E">◇ PRICE; f: ◇ PRICE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pmbonds</pac>
+    <id>pmbonds-10-2</id>
+    <file>pmbonds-10-2.xml</file>
+    <title>10 Interest at Maturity - Discounted Securities (side 2/2)</title>
+    <steps>52</steps>
+    <provenance>UL Solutions: Portfolio Management/Bonds and Notes, PDF 61-66, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">DIM ↑ DSM; f: DSM</label>
+    <label key="B">B; f: DR</label>
+    <label key="C">CR</label>
+    <label key="D">◇ YLD; f: ◇YLD</label>
+    <label key="E">◇ PRICE; f: ◇ PRICE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pmbonds</pac>
+    <id>pmbonds-11-1</id>
+    <file>pmbonds-11-1.xml</file>
+    <title>11 U.S. Treasury Bill Valuation</title>
+    <steps>83</steps>
+    <provenance>UL Solutions: Portfolio Management/Bonds and Notes, PDF 67-70, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Quote Date</label>
+    <label key="B">Maturity Date</label>
+    <label key="C">Bid/Ask</label>
+    <label key="D">Face Amt.</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pmbonds</pac>
+    <id>pmbonds-12-1</id>
+    <file>pmbonds-12-1.xml</file>
+    <title>12 Convertible Security Analysis</title>
+    <steps>95</steps>
+    <provenance>UL Solutions: Portfolio Management/Bonds and Notes, PDF 71-74, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Pb,1</label>
+    <label key="B">Pc,D</label>
+    <label key="C">C</label>
+    <label key="E">Bond</label>
+  </card>
+</library>

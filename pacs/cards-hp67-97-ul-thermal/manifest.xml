@@ -1,0 +1,280 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-thermal" name="Users' Library Solutions: Thermal and Transport Sciences" />
+  <card kind="hp67-xml">
+    <pac>ul-thermal</pac>
+    <id>thermal-01-1</id>
+    <file>thermal-01-1.xml</file>
+    <title>01 Psychrometric Properties (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Thermal and Transport Sciences, PDF 5-14, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Ptotal</label>
+    <label key="B">tdb↑twb</label>
+    <label key="C">tdb↑φ</label>
+    <label key="D">tdb↑Pv</label>
+    <label key="E">t→Psat</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-thermal</pac>
+    <id>thermal-01-2</id>
+    <file>thermal-01-2.xml</file>
+    <title>01 Psychrometric Properties (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Thermal and Transport Sciences, PDF 5-14, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Ptotal</label>
+    <label key="B">tdb↑twb</label>
+    <label key="C">tdb↑φ</label>
+    <label key="D">tdb↑Pv</label>
+    <label key="E">t→Psat</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-thermal</pac>
+    <id>thermal-02-1</id>
+    <file>thermal-02-1.xml</file>
+    <title>02 Psychrometric Calculations for Water in Air (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Thermal and Transport Sciences, PDF 15-19, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">CALC; f: INITIALIZE</label>
+    <label key="B">VAP PRES; f: ENG/MET</label>
+    <label key="C">ABS. HUM.; f: BAROMETER</label>
+    <label key="D">REL HUM</label>
+    <label key="E">DEW PNT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-thermal</pac>
+    <id>thermal-02-2</id>
+    <file>thermal-02-2.xml</file>
+    <title>02 Psychrometric Calculations for Water in Air (side 2/2)</title>
+    <steps>110</steps>
+    <provenance>UL Solutions: Thermal and Transport Sciences, PDF 15-19, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">CALC; f: INITIALIZE</label>
+    <label key="B">VAP PRES; f: ENG/MET</label>
+    <label key="C">ABS. HUM.; f: BAROMETER</label>
+    <label key="D">REL HUM</label>
+    <label key="E">DEW PNT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-thermal</pac>
+    <id>thermal-03-1</id>
+    <file>thermal-03-1.xml</file>
+    <title>03 Equations of State (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Thermal and Transport Sciences, PDF 20-25, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">◇ P; f: Rd-Kw?</label>
+    <label key="B">◇ V; f: Tc</label>
+    <label key="C">◇ n; f: Pc</label>
+    <label key="D">◇ R</label>
+    <label key="E">◇ T</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-thermal</pac>
+    <id>thermal-03-2</id>
+    <file>thermal-03-2.xml</file>
+    <title>03 Equations of State (side 2/2)</title>
+    <steps>101</steps>
+    <provenance>UL Solutions: Thermal and Transport Sciences, PDF 20-25, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">◇ P; f: Rd-Kw?</label>
+    <label key="B">◇ V; f: Tc</label>
+    <label key="C">◇ n; f: Pc</label>
+    <label key="D">◇ R</label>
+    <label key="E">◇ T</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-thermal</pac>
+    <id>thermal-04-1</id>
+    <file>thermal-04-1.xml</file>
+    <title>04 Isentropic Flow for Ideal Gases (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Thermal and Transport Sciences, PDF 26-31, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">⇔M</label>
+    <label key="B">⇔T/T0</label>
+    <label key="C">⇔P/P0</label>
+    <label key="D">⇔ρ/ρ0</label>
+    <label key="E">⇔A/A*sub</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-thermal</pac>
+    <id>thermal-04-2</id>
+    <file>thermal-04-2.xml</file>
+    <title>04 Isentropic Flow for Ideal Gases (side 2/2)</title>
+    <steps>47</steps>
+    <provenance>UL Solutions: Thermal and Transport Sciences, PDF 26-31, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">⇔M</label>
+    <label key="B">⇔T/T0</label>
+    <label key="C">⇔P/P0</label>
+    <label key="D">⇔ρ/ρ0</label>
+    <label key="E">⇔A/A*sub</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-thermal</pac>
+    <id>thermal-05-1</id>
+    <file>thermal-05-1.xml</file>
+    <title>05 Saturated Steam Properties (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Thermal and Transport Sciences, PDF 32-37, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P; f: °F→P</label>
+    <label key="B">→°F</label>
+    <label key="C">→HL</label>
+    <label key="D">→Hv</label>
+    <label key="E">→SL;SV</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-thermal</pac>
+    <id>thermal-05-2</id>
+    <file>thermal-05-2.xml</file>
+    <title>05 Saturated Steam Properties (side 2/2)</title>
+    <steps>107</steps>
+    <provenance>UL Solutions: Thermal and Transport Sciences, PDF 32-37, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P; f: °F→P</label>
+    <label key="B">→°F</label>
+    <label key="C">→HL</label>
+    <label key="D">→Hv</label>
+    <label key="E">→SL;SV</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-thermal</pac>
+    <id>thermal-06-1</id>
+    <file>thermal-06-1.xml</file>
+    <title>06 Conduit Flow (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Thermal and Transport Sciences, PDF 38-44, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">L</label>
+    <label key="B">D</label>
+    <label key="C">KT</label>
+    <label key="D">⇔v</label>
+    <label key="E">⇔ΔP</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-thermal</pac>
+    <id>thermal-06-2</id>
+    <file>thermal-06-2.xml</file>
+    <title>06 Conduit Flow (side 2/2)</title>
+    <steps>81</steps>
+    <provenance>UL Solutions: Thermal and Transport Sciences, PDF 38-44, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">L</label>
+    <label key="B">D</label>
+    <label key="C">KT</label>
+    <label key="D">⇔v</label>
+    <label key="E">⇔ΔP</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-thermal</pac>
+    <id>thermal-07-1</id>
+    <file>thermal-07a-1.xml</file>
+    <title>07 Parallel and Counter Flow Heat Exchangers (card 1 side 1)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Thermal and Transport Sciences, PDF 45-55, program 07a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">E→AU</label>
+    <label key="B">AU→q</label>
+    <label key="C">q→Tco</label>
+    <label key="D">Tco→Tho</label>
+    <label key="E">Tho→E</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-thermal</pac>
+    <id>thermal-07-2</id>
+    <file>thermal-07a-2.xml</file>
+    <title>07 Parallel and Counter Flow Heat Exchangers (card 1 side 2)</title>
+    <steps>97</steps>
+    <provenance>UL Solutions: Thermal and Transport Sciences, PDF 45-55, program 07a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">E→AU</label>
+    <label key="B">AU→q</label>
+    <label key="C">q→Tco</label>
+    <label key="D">Tco→Tho</label>
+    <label key="E">Tho→E</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-thermal</pac>
+    <id>thermal-07-3</id>
+    <file>thermal-07b-2.xml</file>
+    <title>07 Parallel and Counter Flow Heat Exchangers (card 2 side 1)</title>
+    <steps>62</steps>
+    <provenance>UL Solutions: Thermal and Transport Sciences, PDF 45-55, program 07b; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-thermal</pac>
+    <id>thermal-07-4</id>
+    <file>thermal-07c-2.xml</file>
+    <title>07 Parallel and Counter Flow Heat Exchangers (card 2 side 2)</title>
+    <steps>61</steps>
+    <provenance>UL Solutions: Thermal and Transport Sciences, PDF 45-55, program 07c; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-thermal</pac>
+    <id>thermal-08-1</id>
+    <file>thermal-08-1.xml</file>
+    <title>08 Energy Equation for Steady Flow</title>
+    <steps>92</steps>
+    <provenance>UL Solutions: Thermal and Transport Sciences, PDF 56-59, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">P2/ W; f: START</label>
+    <label key="B">Z2; f: P1/W</label>
+    <label key="C">V22/2g; f: Z1</label>
+    <label key="D">HT; f: V12/2g</label>
+    <label key="E">HL; f: Hp</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-thermal</pac>
+    <id>thermal-09-1</id>
+    <file>thermal-09-1.xml</file>
+    <title>09 Flow with a Free Surface (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Thermal and Transport Sciences, PDF 60-64, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">s; f: S</label>
+    <label key="B">n; f: N</label>
+    <label key="C">r; f: D</label>
+    <label key="D">a; f: K</label>
+    <label key="E">Q; f: Q</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-thermal</pac>
+    <id>thermal-09-2</id>
+    <file>thermal-09-2.xml</file>
+    <title>09 Flow with a Free Surface (side 2/2)</title>
+    <steps>81</steps>
+    <provenance>UL Solutions: Thermal and Transport Sciences, PDF 60-64, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">s; f: S</label>
+    <label key="B">n; f: N</label>
+    <label key="C">r; f: D</label>
+    <label key="D">a; f: K</label>
+    <label key="E">Q; f: Q</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-thermal</pac>
+    <id>thermal-10-1</id>
+    <file>thermal-10-1.xml</file>
+    <title>10 Pipe Slide-Rule (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Thermal and Transport Sciences, PDF 65-69, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">n</label>
+    <label key="B">◇ Q</label>
+    <label key="C">◇ S</label>
+    <label key="D">◇ D</label>
+    <label key="E">◇ D/d; f: → V</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-thermal</pac>
+    <id>thermal-10-2</id>
+    <file>thermal-10-2.xml</file>
+    <title>10 Pipe Slide-Rule (side 2/2)</title>
+    <steps>111</steps>
+    <provenance>UL Solutions: Thermal and Transport Sciences, PDF 65-69, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">n</label>
+    <label key="B">◇ Q</label>
+    <label key="C">◇ S</label>
+    <label key="D">◇ D</label>
+    <label key="E">◇ D/d; f: → V</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-thermal</pac>
+    <id>thermal-11-1</id>
+    <file>thermal-11-1.xml</file>
+    <title>11 Force at Bends and Fittings</title>
+    <steps>59</steps>
+    <provenance>UL Solutions: Thermal and Transport Sciences, PDF 70-73, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Q ↑ W</label>
+    <label key="B">V1x↑V2x→Fx</label>
+    <label key="C">V1y↑V2y→Fy</label>
+    <label key="D">→F</label>
+    <label key="E">→R</label>
+  </card>
+</library>

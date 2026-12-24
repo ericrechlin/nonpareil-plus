@@ -1,0 +1,535 @@
+{
+  "pac_id": "navigation",
+  "pac_name": "HP-65 Navigation Pac 1",
+  "short_name": "HP65 Nav1",
+  "side_prefix": "NAV1",
+  "manual_url": "https://literature.hpcalc.org/community/hp65-pac-navigation-en.pdf",
+  "manual_sha256": "443d9403c60f21da10bd507268a61a82835567cba500d8b0723887d616b9ee9c",
+  "manual_bytes": 52697228,
+  "manual_part_number": "00065-90257",
+  "pdf_page_offset": 2,
+  "column_lengths": [
+    35,
+    35,
+    30
+  ],
+  "listing_layout": "keys-first",
+  "program_count": 27,
+  "numbered_program_count": 26,
+  "listing_side_count": 40,
+  "listing_pages": "printed pp106-145 (PDF pp108-147), one side per page; Index of Program Listings printed p105",
+  "source_search": "No archived HP-65 Navigation Pac 1 program bytes known to this check (Teenix HP65.zip: AV, Math1, EE1, Standard, Demo; hp65-cards.zip: Standard/EE1). Primary manual listings are the only source.",
+  "supplied_sides": {
+    "NAV1-16B": {
+      "number": 16,
+      "source": "Listing supplied for the NAV 1-16B printing, 99 steps; not printed in the manual.",
+      "transcription": "pacs/verification-hp65-navigation/transcriptions/NAV1-16B.transcription.txt",
+      "listing": "pacs/verification-hp65-navigation/NAV1-16B.listing.json",
+      "card_file": "pacs/cards-hp65-navigation/NAV1-16B.prog",
+      "scenario": "pacs/verification-hp65-navigation/NAV1-16B.examples",
+      "listed_steps": 99,
+      "exported_step_count": 98
+    }
+  },
+  "programs": [
+    {
+      "number": 1,
+      "title": "Length Conversions",
+      "manual_instruction_page": 4,
+      "side_ids": [
+        "NAV1-01A"
+      ],
+      "manual_listing_pages": [
+        106
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 2,
+      "title": "Speed, Time, and Distance",
+      "manual_instruction_page": 6,
+      "side_ids": [
+        "NAV1-02A"
+      ],
+      "manual_listing_pages": [
+        107
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 3,
+      "title": "Time-Arc Conversion",
+      "manual_instruction_page": 8,
+      "side_ids": [
+        "NAV1-03A"
+      ],
+      "manual_listing_pages": [
+        108
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 4,
+      "title": "Propeller Slip",
+      "manual_instruction_page": 10,
+      "side_ids": [
+        "NAV1-04A"
+      ],
+      "manual_listing_pages": [
+        109
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "settled-manual-formula",
+      "superseded_exclusion": {
+        "status": "excluded-printed-listing-conflict",
+        "reason": "Printed listing p109 contradicts itself at column 2 row 21 (program step 56, in the pitch branch after '. 1 2 x'): KEYS reads '÷' but CODE reads '61' (+). OCR agrees with the printed CODE and a 400 dpi crop confirms both glyphs. Either reading would be a guess, and choosing by the published answer (p10: 16.19) is not allowed, so the program is excluded unresolved. No ROM run is claimed.",
+        "sha256": {
+          "pacs/verification-hp65-navigation/logs/NAV1-04A-col2-row21-conflict.png": "68450b8820d0487b466c84cbed6556477d968b630ce758646eed1bc5e8500346",
+          "pacs/verification-hp65-navigation/transcriptions/NAV1-04A.transcription.txt": "93b187f3c6b817fdc6eceaef5366d40def7d4070aaea513f51574fe0d43617fb"
+        },
+        "listing_conflicts": {
+          "NAV1-04A": [
+            "line 60: CODE 61 = '+' but KEYS read '÷' ('÷')"
+          ]
+        },
+        "superseded_because": "Root, November 15, 2026: a printed CODE/KEYS conflict that no published example runs may be settled by the manual's own formula or note under the distinct status settled-manual-formula (not verified).",
+        "fix": "Printed step 56 resolved to the CODE reading (+) on the manual's formula: p10 Note 2 and the inverse of B's FF.II input; proved on the constructed pitch round trip NAV1-04A.formula.examples, where ÷ gives 300.00."
+      },
+      "resolved_listing_conflicts": {
+        "NAV1-04A": [
+          "line 60: CODE 61 = '+' but KEYS read '÷' ('÷')"
+        ]
+      },
+      "listing_conflict_resolution": "Settled by the manual's formula (no published example runs this step; status settled-manual-formula, not verified). Printed p109 column 2, the row after '. 1 2 x' in the pitch branch (program step 58: transcription line 60, column 2 row 23 with columns of 35/35/30; the exclusion record's 'row 21, step 56' was off by two) reads KEYS '÷' but CODE '61' (+). The pitch branch converts the computed pitch in feet back to the FF.II form B takes in (B: INT + FRAC ÷ .12), so the output is INT + FRAC x .12, which needs +; p10 Note 2 ('An output for pitch such as 8.12 (8'12\") may result: it should be interpreted as 9'0\"') describes exactly that output. OCR also reads the CODE. Crop: logs/NAV1-04A-col2-row21-conflict.png.",
+      "listing_conflict_resolutions": {
+        "NAV1-04A": [
+          {
+            "line": 60,
+            "step": 58,
+            "printed_code": "61",
+            "printed_keys_code": "81",
+            "use": "code",
+            "basis": "formula",
+            "formula": "p10 Note 2: a pitch output such as 8.12 (8'12\") is to be read as 9'0\", i.e. the output is INT + FRAC x .12, the inverse of B's input INT + FRAC ÷ .12; this needs + (CODE 61)",
+            "constructed_scenario": "NAV1-04A.formula.examples",
+            "rejected": "÷ (KEYS, 81): the constructed round trip 200 RPM, pitch 9.03, 18% slip -> 14.98 knots -> pitch gives 300.00 instead of 9.03; the published 16.19 passes with either reading"
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "title": "Fuel Consumption",
+      "manual_instruction_page": 12,
+      "side_ids": [
+        "NAV1-05A"
+      ],
+      "manual_listing_pages": [
+        110
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 6,
+      "title": "Distance to or Beyond Horizon",
+      "manual_instruction_page": 16,
+      "side_ids": [
+        "NAV1-06A"
+      ],
+      "manual_listing_pages": [
+        111
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 7,
+      "title": "Distance by Horizon Angle and Distance Short of Horizon",
+      "manual_instruction_page": 20,
+      "side_ids": [
+        "NAV1-07A"
+      ],
+      "manual_listing_pages": [
+        112
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 8,
+      "title": "Dead Reckoning",
+      "manual_instruction_page": 24,
+      "side_ids": [
+        "NAV1-08A"
+      ],
+      "manual_listing_pages": [
+        113
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 9,
+      "title": "Rhumbline Navigation",
+      "manual_instruction_page": 28,
+      "side_ids": [
+        "NAV1-09A"
+      ],
+      "manual_listing_pages": [
+        114
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 10,
+      "title": "Great Circle Navigation",
+      "manual_instruction_page": 32,
+      "side_ids": [
+        "NAV1-10A"
+      ],
+      "manual_listing_pages": [
+        115
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 11,
+      "title": "Great Circle Computation",
+      "manual_instruction_page": 34,
+      "side_ids": [
+        "NAV1-11A"
+      ],
+      "manual_listing_pages": [
+        116
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 12,
+      "title": "Composite Sailing",
+      "manual_instruction_page": 38,
+      "side_ids": [
+        "NAV1-12B"
+      ],
+      "manual_listing_pages": [
+        117
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples",
+      "listing_page_note": "The manual's own card name is NAV1-12B (instruction pp38-39 header and p117 listing header); there is no 12A in this manual."
+    },
+    {
+      "number": 13,
+      "title": "Sextant Altitude Corrections",
+      "manual_instruction_page": 40,
+      "side_ids": [
+        "NAV1-13A1",
+        "NAV1-13A2",
+        "NAV1-13A3"
+      ],
+      "manual_listing_pages": [
+        118,
+        119,
+        120
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples",
+      "side_titles": {
+        "NAV1-13A1": "Sextant Altitude Corrections",
+        "NAV1-13A2": "Secondary Sextant Altitude Corrections",
+        "NAV1-13A3": "Sextant Corrections for Sun and Moon"
+      }
+    },
+    {
+      "number": 14,
+      "title": "Long-Term Aries Almanac",
+      "manual_instruction_page": 44,
+      "side_ids": [
+        "NAV1-14A1",
+        "NAV1-14A2"
+      ],
+      "manual_listing_pages": [
+        121,
+        122
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples",
+      "side_titles": {
+        "NAV1-14A1": "Years From 1900.0",
+        "NAV1-14A2": "Greenwich Hour Angle of Aries"
+      }
+    },
+    {
+      "number": 15,
+      "title": "1974-1975 Sun Almanac",
+      "manual_instruction_page": 48,
+      "side_ids": [
+        "NAV1-15A1",
+        "NAV1-15A2"
+      ],
+      "manual_listing_pages": [
+        123,
+        124
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples",
+      "side_titles": {
+        "NAV1-15A1": "1974-1975 Sun Almanac (Card 1)",
+        "NAV1-15A2": "1974-1975 Sun Almanac (Card 2)"
+      }
+    },
+    {
+      "number": 16,
+      "title": "Sunrise, Sunset, and Twilight",
+      "manual_instruction_page": 52,
+      "side_ids": [
+        "NAV1-16A"
+      ],
+      "manual_listing_pages": [
+        125
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 17,
+      "title": "Long-Term Star Almanac",
+      "manual_instruction_page": 54,
+      "side_ids": [
+        "NAV1-17A1",
+        "NAV1-17A2",
+        "NAV1-17A3",
+        "NAV1-17A4",
+        "NAV1-17A5",
+        "NAV1-17A6",
+        "NAV1-17A7",
+        "NAV1-17A8"
+      ],
+      "manual_listing_pages": [
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples",
+      "side_titles": {
+        "NAV1-17A1": "Long Term Star Almanac (Card 1)",
+        "NAV1-17A2": "Long Term Star Almanac (Card 2)",
+        "NAV1-17A3": "Long Term Star Almanac (Card 3)",
+        "NAV1-17A4": "Long Term Star Almanac (Card 4)",
+        "NAV1-17A5": "Long Term Star Almanac (Card 5)",
+        "NAV1-17A6": "Long Term Star Almanac (Card 6)",
+        "NAV1-17A7": "Long Term Star Almanac (Card 7)",
+        "NAV1-17A8": "Long Term Star Almanac (Card 8)"
+      },
+      "listing_page_note": "Cards 17A1-17A8 are star data cards (three stars each, A/B/C store SHA(1900), dSHA, DEC(1900), dDEC into R3-R6) used with program 18; star names per card are printed on p54."
+    },
+    {
+      "number": 18,
+      "title": "Almanac Positions",
+      "manual_instruction_page": 56,
+      "side_ids": [
+        "NAV1-18A1",
+        "NAV1-18A2"
+      ],
+      "manual_listing_pages": [
+        134,
+        135
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples",
+      "side_titles": {
+        "NAV1-18A1": "Position of Sun and Stars",
+        "NAV1-18A2": "Relative Position of Sun and Stars"
+      }
+    },
+    {
+      "number": 19,
+      "title": "Sight Reduction Table",
+      "manual_instruction_page": 60,
+      "side_ids": [
+        "NAV1-19A"
+      ],
+      "manual_listing_pages": [
+        136
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 20,
+      "title": "Most Probable Position",
+      "manual_instruction_page": 64,
+      "side_ids": [
+        "NAV1-20A"
+      ],
+      "manual_listing_pages": [
+        137
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 21,
+      "title": "Fix by Two Observations",
+      "manual_instruction_page": 66,
+      "side_ids": [
+        "NAV1-21A"
+      ],
+      "manual_listing_pages": [
+        138
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 22,
+      "title": "Fix by Three Observations",
+      "manual_instruction_page": 68,
+      "side_ids": [
+        "NAV1-22A"
+      ],
+      "manual_listing_pages": [
+        139
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 23,
+      "title": "Distance Off an Object by Two Bearings",
+      "manual_instruction_page": 70,
+      "side_ids": [
+        "NAV1-23A"
+      ],
+      "manual_listing_pages": [
+        140
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 24,
+      "title": "Vector Addition",
+      "manual_instruction_page": 72,
+      "side_ids": [
+        "NAV1-24A"
+      ],
+      "manual_listing_pages": [
+        141
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 25,
+      "title": "Velocity to Change Relative Position",
+      "manual_instruction_page": 74,
+      "side_ids": [
+        "NAV1-25A"
+      ],
+      "manual_listing_pages": [
+        142
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples"
+    },
+    {
+      "number": 26,
+      "title": "Maneuvering Relative to Another Vessel",
+      "manual_instruction_page": 76,
+      "side_ids": [
+        "NAV1-26A1",
+        "NAV1-26A2",
+        "NAV1-26A3"
+      ],
+      "manual_listing_pages": [
+        143,
+        144,
+        145
+      ],
+      "source_status": "primary-manual-listing-only",
+      "verification_status": "verified-selected-published-examples",
+      "side_titles": {
+        "NAV1-26A1": "Closest Point of Approach",
+        "NAV1-26A2": "Collision Avoidance - Set-Up",
+        "NAV1-26A3": "Collision Avoidance - Course Changes"
+      }
+    },
+    {
+      "number": 27,
+      "title": "Star Almanac Cards (Appendix 6: skeleton program and 38-star data table)",
+      "manual_instruction_page": 94,
+      "side_ids": [],
+      "manual_listing_pages": [],
+      "source_status": "primary-manual-skeleton-and-data-table-only",
+      "verification_status": "not-execution-verified",
+      "listing_page_note": "Not a numbered program and not in the p105 Index of Program Listings: printed pp94-95 give a skeleton (LBL A/C/E, SHA D.MS STO 3, dSHA M.m STO 4, DEC D.MS STO 5, dDEC M.m STO 6, RTN; data digits elided) and a table of 1900.0 positions for 38 stars. No 100-step CODE|KEYS listing is printed, so there is no listing side. Inventory entry 27 exists only so the item can be tracked; the 26 numbered programs are 1-26."
+    }
+  ],
+  "skeleton_sides": {
+    "NAV1-27A": {
+      "number": 27,
+      "manual_printed_page": 94,
+      "source": "The skeleton program of Appendix 6. Rows of dots stand for the digits of a star's position and are not steps.",
+      "steps": [
+        "23",
+        "11",
+        "33 03",
+        "33 04",
+        "33 05",
+        "33 06",
+        "24",
+        "23",
+        "13",
+        "33 03",
+        "33 04",
+        "33 05",
+        "33 06",
+        "24",
+        "23",
+        "15",
+        "33 03",
+        "33 04",
+        "33 05",
+        "33 06",
+        "24"
+      ],
+      "keys": [
+        "LBL",
+        "A",
+        "STO 3",
+        "STO 4",
+        "STO 5",
+        "STO 6",
+        "RTN",
+        "LBL",
+        "C",
+        "STO 3",
+        "STO 4",
+        "STO 5",
+        "STO 6",
+        "RTN",
+        "LBL",
+        "E",
+        "STO 3",
+        "STO 4",
+        "STO 5",
+        "STO 6",
+        "RTN"
+      ]
+    }
+  }
+}

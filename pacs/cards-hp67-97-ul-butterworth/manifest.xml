@@ -1,0 +1,252 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-butterworth" name="Users' Library Solutions: Butterworth and Chebyshev Filters" />
+  <card kind="hp67-xml">
+    <pac>ul-butterworth</pac>
+    <id>butterworth-01-1</id>
+    <file>butterworth-01-1.xml</file>
+    <title>01 Butterworth Active Filter Design, Low Pass (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Butterworth and Chebyshev Filters, PDF 7-11, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Data; f: Poles</label>
+    <label key="C">f→rad/sa; f: → NUMERATOR</label>
+    <label key="D">rad/sa→f</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-butterworth</pac>
+    <id>butterworth-01-2</id>
+    <file>butterworth-01-2.xml</file>
+    <title>01 Butterworth Active Filter Design, Low Pass (side 2/2)</title>
+    <steps>27</steps>
+    <provenance>UL Solutions: Butterworth and Chebyshev Filters, PDF 7-11, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Data; f: Poles</label>
+    <label key="C">f→rad/sa; f: → NUMERATOR</label>
+    <label key="D">rad/sa→f</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-butterworth</pac>
+    <id>butterworth-02-1</id>
+    <file>butterworth-02-1.xml</file>
+    <title>02 Butterworth and Chebyshev Filter Response (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Butterworth and Chebyshev Filters, PDF 12-20, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A"># Poles; f: (Ripple)</label>
+    <label key="B">fL; f: fU</label>
+    <label key="C">BUTTERWORTH/LP:f→Atten; f...</label>
+    <label key="D">BP:f→Atten; f: BP: f→Atten</label>
+    <label key="E">HP:f→Atten; f: HP: f→Atten</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-butterworth</pac>
+    <id>butterworth-02-2</id>
+    <file>butterworth-02-2.xml</file>
+    <title>02 Butterworth and Chebyshev Filter Response (side 2/2)</title>
+    <steps>79</steps>
+    <provenance>UL Solutions: Butterworth and Chebyshev Filters, PDF 12-20, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A"># Poles; f: (Ripple)</label>
+    <label key="B">fL; f: fU</label>
+    <label key="C">BUTTERWORTH/LP:f→Atten; f...</label>
+    <label key="D">BP:f→Atten; f: BP: f→Atten</label>
+    <label key="E">HP:f→Atten; f: HP: f→Atten</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-butterworth</pac>
+    <id>butterworth-03-1</id>
+    <file>butterworth-03-1.xml</file>
+    <title>03 Butterworth and Chebyshev Filter Group Delay (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Butterworth and Chebyshev Filters, PDF 21-27, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">n</label>
+    <label key="B">fMIN</label>
+    <label key="C">fMAX; f: AMAX</label>
+    <label key="D">BUTTERWORTH/f; f: \stack{CH...</label>
+    <label key="E">τg; f: τg</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-butterworth</pac>
+    <id>butterworth-03-2</id>
+    <file>butterworth-03-2.xml</file>
+    <title>03 Butterworth and Chebyshev Filter Group Delay (side 2/2)</title>
+    <steps>94</steps>
+    <provenance>UL Solutions: Butterworth and Chebyshev Filters, PDF 21-27, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">n</label>
+    <label key="B">fMIN</label>
+    <label key="C">fMAX; f: AMAX</label>
+    <label key="D">BUTTERWORTH/f; f: \stack{CH...</label>
+    <label key="E">τg; f: τg</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-butterworth</pac>
+    <id>butterworth-04-1</id>
+    <file>butterworth-04-1.xml</file>
+    <title>04 Butterworth and Chebyshev Filter Order Calculation</title>
+    <steps>102</steps>
+    <provenance>UL Solutions: Butterworth and Chebyshev Filters, PDF 28-34, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Ap(dB); f: Butterworth</label>
+    <label key="B">As(dB); f: Chebychev</label>
+    <label key="C">n→λ</label>
+    <label key="D">λ→n</label>
+    <label key="E">λ→As</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-butterworth</pac>
+    <id>butterworth-05-1</id>
+    <file>butterworth-05-1.xml</file>
+    <title>05 Butterworth and Chebyshev Lowpass Normalized Coefficients (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Butterworth and Chebyshev Filters, PDF 35-44, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">n; f: Butterworth</label>
+    <label key="B">Chebychev/εdB; f: \stack{C...</label>
+    <label key="C">Sinh(x); f: Sinh-1(x)</label>
+    <label key="D">Cosh(x); f: Cosh-1(x)</label>
+    <label key="E">Tanh(x); f: Tanh-1(x)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-butterworth</pac>
+    <id>butterworth-05-2</id>
+    <file>butterworth-05-2.xml</file>
+    <title>05 Butterworth and Chebyshev Lowpass Normalized Coefficients (side 2/2)</title>
+    <steps>93</steps>
+    <provenance>UL Solutions: Butterworth and Chebyshev Filters, PDF 35-44, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">n; f: Butterworth</label>
+    <label key="B">Chebychev/εdB; f: \stack{C...</label>
+    <label key="C">Sinh(x); f: Sinh-1(x)</label>
+    <label key="D">Cosh(x); f: Cosh-1(x)</label>
+    <label key="E">Tanh(x); f: Tanh-1(x)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-butterworth</pac>
+    <id>butterworth-06-1</id>
+    <file>butterworth-06-1.xml</file>
+    <title>06 Normalized Lowpass to Bandpass Filter Transformation for Types 1, 2, 6 an...</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Butterworth and Chebyshev Filters, PDF 45-55, program 06; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">fcenter; f: Type 1</label>
+    <label key="B">Bandwidth; f: Type 2</label>
+    <label key="C">Resistance; f: Type 6</label>
+    <label key="D">; f: Type 7</label>
+    <label key="E">; f: All Types</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-butterworth</pac>
+    <id>butterworth-06-2</id>
+    <file>butterworth-06-2.xml</file>
+    <title>06 Normalized Lowpass to Bandpass Filter Transformation for Types 1, 2, 6 an...</title>
+    <steps>92</steps>
+    <provenance>UL Solutions: Butterworth and Chebyshev Filters, PDF 45-55, program 06; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">fcenter; f: Type 1</label>
+    <label key="B">Bandwidth; f: Type 2</label>
+    <label key="C">Resistance; f: Type 6</label>
+    <label key="D">; f: Type 7</label>
+    <label key="E">; f: All Types</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-butterworth</pac>
+    <id>butterworth-07-1</id>
+    <file>butterworth-07-1.xml</file>
+    <title>07 Normalized Lowpass to Bandpass Filter Transformation for Types 8, 9, 10,...</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Butterworth and Chebyshev Filters, PDF 56-68, program 07; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">fcenter; f: Type 8</label>
+    <label key="B">BW; f: Type 9</label>
+    <label key="C">R; f: Type 10</label>
+    <label key="D">; f: Type 11</label>
+    <label key="E">; f: All Types</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-butterworth</pac>
+    <id>butterworth-07-2</id>
+    <file>butterworth-07-2.xml</file>
+    <title>07 Normalized Lowpass to Bandpass Filter Transformation for Types 8, 9, 10,...</title>
+    <steps>87</steps>
+    <provenance>UL Solutions: Butterworth and Chebyshev Filters, PDF 56-68, program 07; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">fcenter; f: Type 8</label>
+    <label key="B">BW; f: Type 9</label>
+    <label key="C">R; f: Type 10</label>
+    <label key="D">; f: Type 11</label>
+    <label key="E">; f: All Types</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-butterworth</pac>
+    <id>butterworth-08-1</id>
+    <file>butterworth-08-1.xml</file>
+    <title>08 Normalized Lowpass to Bandstop, Lowpass, or Highpass Transformation (side...</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Butterworth and Chebyshev Filters, PDF 69-87, program 08; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">fcenter; f: Lowpass/Type 1</label>
+    <label key="B">BW; f: Lowpass/Type 2</label>
+    <label key="C">R; f: Highpass/Type 1</label>
+    <label key="D">Bandstop/Type 1; f: \stack{...</label>
+    <label key="E">Bandstop/Type 2</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-butterworth</pac>
+    <id>butterworth-08-2</id>
+    <file>butterworth-08-2.xml</file>
+    <title>08 Normalized Lowpass to Bandstop, Lowpass, or Highpass Transformation (side...</title>
+    <steps>66</steps>
+    <provenance>UL Solutions: Butterworth and Chebyshev Filters, PDF 69-87, program 08; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">fcenter; f: Lowpass/Type 1</label>
+    <label key="B">BW; f: Lowpass/Type 2</label>
+    <label key="C">R; f: Highpass/Type 1</label>
+    <label key="D">Bandstop/Type 1; f: \stack{...</label>
+    <label key="E">Bandstop/Type 2</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-butterworth</pac>
+    <id>butterworth-09-1</id>
+    <file>butterworth-09-1.xml</file>
+    <title>09 Y-Delta Transform for L, R, or C</title>
+    <steps>94</steps>
+    <provenance>UL Solutions: Butterworth and Chebyshev Filters, PDF 88-93, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">element 1; f: C</label>
+    <label key="B">element M; f: L, R</label>
+    <label key="C">element 2</label>
+    <label key="D">Y→Δ</label>
+    <label key="E">Δ→Y; f: print stored elements</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-butterworth</pac>
+    <id>butterworth-10a-1</id>
+    <file>butterworth-10a-1.xml</file>
+    <title>10a Chebyshev Active Lowpass Filter Design and Pole Locations (card 1) (side...</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Butterworth and Chebyshev Filters, PDF 94-103, program 10a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">εdB</label>
+    <label key="B">filter order, n</label>
+    <label key="C">resistance R</label>
+    <label key="D">f-3dB and start</label>
+    <label key="E">f-εdB and start</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-butterworth</pac>
+    <id>butterworth-10a-2</id>
+    <file>butterworth-10a-2.xml</file>
+    <title>10a Chebyshev Active Lowpass Filter Design and Pole Locations (card 1) (side...</title>
+    <steps>59</steps>
+    <provenance>UL Solutions: Butterworth and Chebyshev Filters, PDF 94-103, program 10a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">εdB</label>
+    <label key="B">filter order, n</label>
+    <label key="C">resistance R</label>
+    <label key="D">f-3dB and start</label>
+    <label key="E">f-εdB and start</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-butterworth</pac>
+    <id>butterworth-10b-1</id>
+    <file>butterworth-10b-1.xml</file>
+    <title>10b Chebyshev Active Lowpass Filter Design and Pole Locations (card 2) (side...</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Butterworth and Chebyshev Filters, PDF 94-105, program 10b; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">START</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-butterworth</pac>
+    <id>butterworth-10b-2</id>
+    <file>butterworth-10b-2.xml</file>
+    <title>10b Chebyshev Active Lowpass Filter Design and Pole Locations (card 2) (side...</title>
+    <steps>48</steps>
+    <provenance>UL Solutions: Butterworth and Chebyshev Filters, PDF 94-105, program 10b; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">START</label>
+  </card>
+</library>

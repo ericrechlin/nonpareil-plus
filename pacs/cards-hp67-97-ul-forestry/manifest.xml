@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-forestry" name="Users' Library Solutions: Forestry" />
+  <card kind="hp67-xml">
+    <pac>ul-forestry</pac>
+    <id>forestry-01-1</id>
+    <file>forestry-01-1.xml</file>
+    <title>01 Log Volume in Cubic Feet, Cubic Meters, or Board Feet</title>
+    <steps>85</steps>
+    <provenance>UL Solutions: Forestry, PDF 5-8, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">t</label>
+    <label key="B">d ↑ L</label>
+    <label key="C">ft3</label>
+    <label key="D">Bd.ft.</label>
+    <label key="E">m3</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-forestry</pac>
+    <id>forestry-02-1</id>
+    <file>forestry-02-1.xml</file>
+    <title>02 Lumber Scale - Board Feet Recoverable from a Log</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Forestry, PDF 9-13, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">ℓ; f: →RBF</label>
+    <label key="B">ds; f: →CBF</label>
+    <label key="C">dL</label>
+    <label key="D">→SL</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-forestry</pac>
+    <id>forestry-03-1</id>
+    <file>forestry-03-1.xml</file>
+    <title>03 Logging Calculations - Doyle's Method</title>
+    <steps>58</steps>
+    <provenance>UL Solutions: Forestry, PDF 14-17, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→ n/acre</label>
+    <label key="B">→ n/Ha</label>
+    <label key="C">n</label>
+    <label key="D">D↑ L</label>
+    <label key="E">→ Vol</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-forestry</pac>
+    <id>forestry-04-1</id>
+    <file>forestry-04-1.xml</file>
+    <title>04 Cruiser's Stick for Forest Mensuration</title>
+    <steps>63</steps>
+    <provenance>UL Solutions: Forestry, PDF 18-21, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Reach</label>
+    <label key="B">Diam</label>
+    <label key="C">d↑ a →Ht</label>
+    <label key="D">A B</label>
+    <label key="E">a↑ bc →Ht</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-forestry</pac>
+    <id>forestry-05-1</id>
+    <file>forestry-05-1.xml</file>
+    <title>05 True Productivity of a Natural Coniferous Forest</title>
+    <steps>70</steps>
+    <provenance>UL Solutions: Forestry, PDF 22-26, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Initial</label>
+    <label key="B">BAF</label>
+    <label key="C">DBH</label>
+    <label key="D"># Plots</label>
+    <label key="E">Prod.</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-forestry</pac>
+    <id>forestry-06-1</id>
+    <file>forestry-06-1.xml</file>
+    <title>06 Mean Annual Increment of Douglas-Fir and Certain Pine Forests</title>
+    <steps>91</steps>
+    <provenance>UL Solutions: Forestry, PDF 27-30, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">D-fir</label>
+    <label key="B">Pine</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-forestry</pac>
+    <id>forestry-07-1</id>
+    <file>forestry-07-1.xml</file>
+    <title>07 Mean Annual Increment of Various Forests</title>
+    <steps>95</steps>
+    <provenance>UL Solutions: Forestry, PDF 31-34, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Hem.</label>
+    <label key="B">Lodg.pine</label>
+    <label key="C">W.W.pine</label>
+    <label key="D">Alder</label>
+    <label key="E">E.spruce</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-forestry</pac>
+    <id>forestry-08-1</id>
+    <file>forestry-08-1.xml</file>
+    <title>08 Standing and Running Skyline Loadcarrying Capability</title>
+    <steps>98</steps>
+    <provenance>UL Solutions: Forestry, PDF 35-39, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">L ↑ h; f: Sky?</label>
+    <label key="B">d</label>
+    <label key="C">y</label>
+    <label key="D">ω3, ω1</label>
+    <label key="E">T1a → WG</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-forestry</pac>
+    <id>forestry-09-1</id>
+    <file>forestry-09-1.xml</file>
+    <title>09 Latitude &amp; Longitude from Geological Survey Map (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Forestry, PDF 40-45, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Ref φ</label>
+    <label key="B">Scale</label>
+    <label key="C">Inch</label>
+    <label key="D">cm</label>
+    <label key="E">→ Lat.; f: Ref. L → Long.</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-forestry</pac>
+    <id>forestry-09-2</id>
+    <file>forestry-09-2.xml</file>
+    <title>09 Latitude &amp; Longitude from Geological Survey Map (side 2/2)</title>
+    <steps>7</steps>
+    <provenance>UL Solutions: Forestry, PDF 40-45, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Ref φ</label>
+    <label key="B">Scale</label>
+    <label key="C">Inch</label>
+    <label key="D">cm</label>
+    <label key="E">→ Lat.; f: Ref. L → Long.</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-forestry</pac>
+    <id>forestry-10-1</id>
+    <file>forestry-10-1.xml</file>
+    <title>10 Traverse, Inverse, and Sideshots (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Forestry, PDF 46-58, program 10; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">BEG  N↑R; f: FA/BRG?</label>
+    <label key="B">ANG/BRG; f: SS/TRA?</label>
+    <label key="C">DEF/AZ; f: INVERSE</label>
+    <label key="D">SD ↑ ANG; f: CLOSE</label>
+    <label key="E">HD → N,E; f: Δ↑R</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-forestry</pac>
+    <id>forestry-10-2</id>
+    <file>forestry-10-2.xml</file>
+    <title>10 Traverse, Inverse, and Sideshots (side 2/2)</title>
+    <steps>109</steps>
+    <provenance>UL Solutions: Forestry, PDF 46-58, program 10; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">BEG  N↑R; f: FA/BRG?</label>
+    <label key="B">ANG/BRG; f: SS/TRA?</label>
+    <label key="C">DEF/AZ; f: INVERSE</label>
+    <label key="D">SD ↑ ANG; f: CLOSE</label>
+    <label key="E">HD → N,E; f: Δ↑R</label>
+  </card>
+</library>

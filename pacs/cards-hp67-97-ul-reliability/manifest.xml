@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-reliability" name="Users' Library Solutions: Reliability/QA" />
+  <card kind="hp67-xml">
+    <pac>ul-reliability</pac>
+    <id>reliability-01-1</id>
+    <file>reliability-01-1.xml</file>
+    <title>01 Reliability Intra-Class Correlation</title>
+    <steps>73</steps>
+    <provenance>UL Solutions: Reliability/QA, PDF 5-8, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Σ+</label>
+    <label key="B">Subj</label>
+    <label key="C">rI</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-reliability</pac>
+    <id>reliability-02-1</id>
+    <file>reliability-02-1.xml</file>
+    <title>02 Specification Compliance from Limits and Regression Analysis</title>
+    <steps>90</steps>
+    <provenance>UL Solutions: Reliability/QA, PDF 9-12, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Yi</label>
+    <label key="B">Zi</label>
+    <label key="C">Zu</label>
+    <label key="D">Xi+1</label>
+    <label key="E">X,Y, Δ t, Z</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-reliability</pac>
+    <id>reliability-03-1</id>
+    <file>reliability-03-1.xml</file>
+    <title>03 Parameter Estimation (Exponential Distribution)</title>
+    <steps>89</steps>
+    <provenance>UL Solutions: Reliability/QA, PDF 13-16, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">σ</label>
+    <label key="B">n,r,X°</label>
+    <label key="C">X(j)</label>
+    <label key="D">σ*</label>
+    <label key="E">Θ*</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-reliability</pac>
+    <id>reliability-04-1</id>
+    <file>reliability-04-1.xml</file>
+    <title>04 Lower Limit of Reliability - Binomial Distribution</title>
+    <steps>88</steps>
+    <provenance>UL Solutions: Reliability/QA, PDF 17-20, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Enter N ↑, j</label>
+    <label key="B">RL.90</label>
+    <label key="C">RLX</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-reliability</pac>
+    <id>reliability-05-1</id>
+    <file>reliability-05-1.xml</file>
+    <title>05 Reliability and Probability of Failure of Series and Parallel Systems</title>
+    <steps>62</steps>
+    <provenance>UL Solutions: Reliability/QA, PDF 21-24, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">t</label>
+    <label key="B">nj</label>
+    <label key="C">λij</label>
+    <label key="D">Qs(t)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-reliability</pac>
+    <id>reliability-06-1</id>
+    <file>reliability-06-1.xml</file>
+    <title>06 MIL-STD-883 Calculated Leak Rate</title>
+    <steps>66</steps>
+    <provenance>UL Solutions: Reliability/QA, PDF 25-28, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">GO</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-reliability</pac>
+    <id>reliability-07-1</id>
+    <file>reliability-07-1.xml</file>
+    <title>07 MLE Theta from Hazard Rate</title>
+    <steps>52</steps>
+    <provenance>UL Solutions: Reliability/QA, PDF 29-33, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Δ ti</label>
+    <label key="B">MLE θ</label>
+    <label key="C">Z(ti)</label>
+    <label key="D">λ</label>
+    <label key="E">θZ(t)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-reliability</pac>
+    <id>reliability-08-1</id>
+    <file>reliability-08-1.xml</file>
+    <title>08 MLE Theta by Least Square Method</title>
+    <steps>38</steps>
+    <provenance>UL Solutions: Reliability/QA, PDF 34-41, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">ti2</label>
+    <label key="B">R(ti)</label>
+    <label key="C">LNR(ti)</label>
+    <label key="D">tiLNR(ti)</label>
+    <label key="E">θ</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-reliability</pac>
+    <id>reliability-09-1</id>
+    <file>reliability-09-1.xml</file>
+    <title>09 Systems Reliability - Series and Parallel with Same Failure Rate</title>
+    <steps>45</steps>
+    <provenance>UL Solutions: Reliability/QA, PDF 42-46, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Init</label>
+    <label key="B">Σλiji</label>
+    <label key="C">Unit Rs(t)  Qs(t)</label>
+    <label key="D">Series Rsys  Qsys</label>
+    <label key="E">Parallel Qsy  Rsy</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-reliability</pac>
+    <id>reliability-10-1</id>
+    <file>reliability-10-1.xml</file>
+    <title>10 Systems Reliability - Series and Parallel with Different Failure Rate</title>
+    <steps>37</steps>
+    <provenance>UL Solutions: Reliability/QA, PDF 47-51, program 10; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">t</label>
+    <label key="B">Rss</label>
+    <label key="C">Qss</label>
+    <label key="D">Qsp</label>
+    <label key="E">Rsp</label>
+  </card>
+</library>

@@ -1,0 +1,261 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-pulmonary" name="Users' Library Solutions: Pulmonary" />
+  <card kind="hp67-xml">
+    <pac>ul-pulmonary</pac>
+    <id>pulmonary-01-1</id>
+    <file>pulmonary-01-1.xml</file>
+    <title>01 Pulmonary Medicine-Male Spirometry Standards (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Pulmonary, PDF 7-11, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Ht(cm,-in); f: Age(yrs)</label>
+    <label key="B">VC; f: FEV1</label>
+    <label key="C">MEFR; f: MVV</label>
+    <label key="D">RV; f: TLC</label>
+    <label key="E">FRC; f: FEF→%</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pulmonary</pac>
+    <id>pulmonary-01-2</id>
+    <file>pulmonary-01-2.xml</file>
+    <title>01 Pulmonary Medicine-Male Spirometry Standards (side 2/2)</title>
+    <steps>91</steps>
+    <provenance>UL Solutions: Pulmonary, PDF 7-11, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Ht(cm,-in); f: Age(yrs)</label>
+    <label key="B">VC; f: FEV1</label>
+    <label key="C">MEFR; f: MVV</label>
+    <label key="D">RV; f: TLC</label>
+    <label key="E">FRC; f: FEF→%</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pulmonary</pac>
+    <id>pulmonary-02-1</id>
+    <file>pulmonary-02-1.xml</file>
+    <title>02 Pulmonary Medicine-Female Spirometry Standards (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Pulmonary, PDF 12-16, program 02; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="B">VC; f: FEV.</label>
+    <label key="C">MEFR; f: MVV</label>
+    <label key="D">RV; f: TLC</label>
+    <label key="E">FRC; f: FEF→%</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pulmonary</pac>
+    <id>pulmonary-02-2</id>
+    <file>pulmonary-02-2.xml</file>
+    <title>02 Pulmonary Medicine-Female Spirometry Standards (side 2/2)</title>
+    <steps>107</steps>
+    <provenance>UL Solutions: Pulmonary, PDF 12-16, program 02; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="B">VC; f: FEV.</label>
+    <label key="C">MEFR; f: MVV</label>
+    <label key="D">RV; f: TLC</label>
+    <label key="E">FRC; f: FEF→%</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pulmonary</pac>
+    <id>pulmonary-03-1</id>
+    <file>pulmonary-03-1.xml</file>
+    <title>03 Lung Diffusion</title>
+    <steps>51</steps>
+    <provenance>UL Solutions: Pulmonary, PDF 19-22, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">FICAR; f: FICO</label>
+    <label key="B">FACAR</label>
+    <label key="C">FACO</label>
+    <label key="D">tBH</label>
+    <label key="E">VA→ DLCO</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pulmonary</pac>
+    <id>pulmonary-04-1</id>
+    <file>pulmonary-04-1.xml</file>
+    <title>04 Water Vapor Pressure and Respiratory Gas Conversions (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Pulmonary, PDF 23-28, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">PBAR; f: TEMP→ PH2O</label>
+    <label key="B">ATPS</label>
+    <label key="C">BTPS</label>
+    <label key="D">STPD</label>
+    <label key="E">→</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pulmonary</pac>
+    <id>pulmonary-04-2</id>
+    <file>pulmonary-04-2.xml</file>
+    <title>04 Water Vapor Pressure and Respiratory Gas Conversions (side 2/2)</title>
+    <steps>33</steps>
+    <provenance>UL Solutions: Pulmonary, PDF 23-28, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">PBAR; f: TEMP→ PH2O</label>
+    <label key="B">ATPS</label>
+    <label key="C">BTPS</label>
+    <label key="D">STPD</label>
+    <label key="E">→</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pulmonary</pac>
+    <id>pulmonary-05-1</id>
+    <file>pulmonary-05-1.xml</file>
+    <title>05 Ventilator Setup and Corrections (Radford) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Pulmonary, PDF 29-35, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">WT; f: TEMP</label>
+    <label key="B">SEX; f: ALT</label>
+    <label key="C">RATE; f: ACTIVE</label>
+    <label key="D">→TVBAS; f: TRACH</label>
+    <label key="E">DSV→TVc; f: MET ACID</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pulmonary</pac>
+    <id>pulmonary-05-2</id>
+    <file>pulmonary-05-2.xml</file>
+    <title>05 Ventilator Setup and Corrections (Radford) (side 2/2)</title>
+    <steps>64</steps>
+    <provenance>UL Solutions: Pulmonary, PDF 29-35, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">WT; f: TEMP</label>
+    <label key="B">SEX; f: ALT</label>
+    <label key="C">RATE; f: ACTIVE</label>
+    <label key="D">→TVBAS; f: TRACH</label>
+    <label key="E">DSV→TVc; f: MET ACID</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pulmonary</pac>
+    <id>pulmonary-06-1</id>
+    <file>pulmonary-06-1.xml</file>
+    <title>06 Arterial CO2 Normalization</title>
+    <steps>51</steps>
+    <provenance>UL Solutions: Pulmonary, PDF 36-39, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">WT</label>
+    <label key="B">PaCO2</label>
+    <label key="C">PECO2</label>
+    <label key="D">TV</label>
+    <label key="E">DSp→DSadd</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pulmonary</pac>
+    <id>pulmonary-07-1</id>
+    <file>pulmonary-07-1.xml</file>
+    <title>07 Blood Acid-Base Status</title>
+    <steps>94</steps>
+    <provenance>UL Solutions: Pulmonary, PDF 40-44, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">PCO2; f: RCL PCO2</label>
+    <label key="B">pH; f: [HCO3-]</label>
+    <label key="C">Hgb</label>
+    <label key="D">→ TCO2</label>
+    <label key="E">→ BE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pulmonary</pac>
+    <id>pulmonary-08-1</id>
+    <file>pulmonary-08-1.xml</file>
+    <title>08 Virtual PO2 and O2 Saturation and Content (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Pulmonary, PDF 45-51, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">VPO2, PAO2; f: RCL PO2</label>
+    <label key="B">SAT; f: PO2</label>
+    <label key="C">Hgb→Cont; f: PCO2</label>
+    <label key="D">CaO2; f: pH</label>
+    <label key="E">CvO2; f: BT→VPO2</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pulmonary</pac>
+    <id>pulmonary-08-2</id>
+    <file>pulmonary-08-2.xml</file>
+    <title>08 Virtual PO2 and O2 Saturation and Content (side 2/2)</title>
+    <steps>60</steps>
+    <provenance>UL Solutions: Pulmonary, PDF 45-51, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">VPO2, PAO2; f: RCL PO2</label>
+    <label key="B">SAT; f: PO2</label>
+    <label key="C">Hgb→Cont; f: PCO2</label>
+    <label key="D">CaO2; f: pH</label>
+    <label key="E">CvO2; f: BT→VPO2</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pulmonary</pac>
+    <id>pulmonary-09-1</id>
+    <file>pulmonary-09-1.xml</file>
+    <title>09 Anaerobic PCO2 and pH Change</title>
+    <steps>82</steps>
+    <provenance>UL Solutions: Pulmonary, PDF 52-55, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→RCL PCO2</label>
+    <label key="B">PCO2 (37°)</label>
+    <label key="C">pH (37°)</label>
+    <label key="D">BT→PCO2 (BT)</label>
+    <label key="E">→pH (BT)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pulmonary</pac>
+    <id>pulmonary-10-1</id>
+    <file>pulmonary-10-1.xml</file>
+    <title>10 Anaerobic PO2 Change</title>
+    <steps>91</steps>
+    <provenance>UL Solutions: Pulmonary, PDF 56-59, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→RCL SAT</label>
+    <label key="B">SAT</label>
+    <label key="C">PO2 (37°)</label>
+    <label key="D">BT→PO2 (BT)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pulmonary</pac>
+    <id>pulmonary-11-1</id>
+    <file>pulmonary-11-1.xml</file>
+    <title>11 Dead Space Fraction</title>
+    <steps>89</steps>
+    <provenance>UL Solutions: Pulmonary, PDF 60-64, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">\dot{V}CO2</label>
+    <label key="B">\dot{V}O2</label>
+    <label key="C">RQ</label>
+    <label key="D">PaCO2→\dot{V}A</label>
+    <label key="E">\dot{V}E→\frac{VD}{VT}</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pulmonary</pac>
+    <id>pulmonary-12-1</id>
+    <file>pulmonary-12-1.xml</file>
+    <title>12 Alveolar-Arterial Oxygen Tension Difference</title>
+    <steps>82</steps>
+    <provenance>UL Solutions: Pulmonary, PDF 65-68, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">PIO2</label>
+    <label key="B">PaO2</label>
+    <label key="C">PaCO2</label>
+    <label key="D">RQ→A-a</label>
+    <label key="E">→PAO2</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pulmonary</pac>
+    <id>pulmonary-13-1</id>
+    <file>pulmonary-13-1.xml</file>
+    <title>13 Physiologic Shunt and Fick</title>
+    <steps>51</steps>
+    <provenance>UL Solutions: Pulmonary, PDF 69-72, program 13; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">CAO2</label>
+    <label key="B">CaO2</label>
+    <label key="C">CVO2</label>
+    <label key="D">VO2→CO</label>
+    <label key="E">→ SHUNT</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pulmonary</pac>
+    <id>pulmonary-14-1</id>
+    <file>pulmonary-14-1.xml</file>
+    <title>14 Body Surface Area for Cardio Pulmonary Programs (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Pulmonary, PDF 73-77, program 14; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Height</label>
+    <label key="B">Weight</label>
+    <label key="C">DuBois</label>
+    <label key="D">Boyd</label>
+    <label key="E">CO → CI; f: RCL CO</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-pulmonary</pac>
+    <id>pulmonary-14-2</id>
+    <file>pulmonary-14-2.xml</file>
+    <title>14 Body Surface Area for Cardio Pulmonary Programs (side 2/2)</title>
+    <steps>6</steps>
+    <provenance>UL Solutions: Pulmonary, PDF 73-77, program 14; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Height</label>
+    <label key="B">Weight</label>
+    <label key="C">DuBois</label>
+    <label key="D">Boyd</label>
+    <label key="E">CO → CI; f: RCL CO</label>
+  </card>
+</library>

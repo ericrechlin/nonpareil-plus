@@ -1,0 +1,322 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-optics" name="Users' Library Solutions: Optics" />
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-01a-1</id>
+    <file>optics-01a-1.xml</file>
+    <title>01a Optical Design I (card 1) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Optics, PDF 5-12, program 01a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">LOAD N</label>
+    <label key="B">LOAD δN</label>
+    <label key="C">LOAD EFL</label>
+    <label key="D">RUN</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-01a-2</id>
+    <file>optics-01a-2.xml</file>
+    <title>01a Optical Design I (card 1) (side 2/2)</title>
+    <steps>37</steps>
+    <provenance>UL Solutions: Optics, PDF 5-12, program 01a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">LOAD N</label>
+    <label key="B">LOAD δN</label>
+    <label key="C">LOAD EFL</label>
+    <label key="D">RUN</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-01b-1</id>
+    <file>optics-01b-1.xml</file>
+    <title>01b Optical Design I (card 2) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Optics, PDF 5-12, program 01b; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">→R1a; f: →R1b</label>
+    <label key="B">R2a; f: R2b</label>
+    <label key="C">R3a; f: R3b</label>
+    <label key="D">R4a; f: R4b</label>
+    <label key="E">RUN</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-01b-2</id>
+    <file>optics-01b-2.xml</file>
+    <title>01b Optical Design I (card 2) (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Optics, PDF 5-12, program 01b; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">→R1a; f: →R1b</label>
+    <label key="B">R2a; f: R2b</label>
+    <label key="C">R3a; f: R3b</label>
+    <label key="D">R4a; f: R4b</label>
+    <label key="E">RUN</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-02-1</id>
+    <file>optics-02-1.xml</file>
+    <title>02 Optical Design II (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Optics, PDF 13-18, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">1',L'; f: ENT DATA</label>
+    <label key="B">LA'; f: MOD DATA</label>
+    <label key="C">OSC'; f: MOD N</label>
+    <label key="D">efl; f: MOD Yo</label>
+    <label key="E">LA' tol; f: OSC' tol</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-02-2</id>
+    <file>optics-02-2.xml</file>
+    <title>02 Optical Design II (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Optics, PDF 13-18, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">1',L'; f: ENT DATA</label>
+    <label key="B">LA'; f: MOD DATA</label>
+    <label key="C">OSC'; f: MOD N</label>
+    <label key="D">efl; f: MOD Yo</label>
+    <label key="E">LA' tol; f: OSC' tol</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-03-1</id>
+    <file>optics-03-1.xml</file>
+    <title>03 Lens Calculations-Sag, Angle, Min-Max (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Optics, PDF 19-23, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">START; f: f →</label>
+    <label key="B">R; f: ±/MAX/MIN</label>
+    <label key="C">D; f: ±/MAX/MIN</label>
+    <label key="D">S; f: ±/MAX/MIN</label>
+    <label key="E">φ; f: max/min</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-03-2</id>
+    <file>optics-03-2.xml</file>
+    <title>03 Lens Calculations-Sag, Angle, Min-Max (side 2/2)</title>
+    <steps>110</steps>
+    <provenance>UL Solutions: Optics, PDF 19-23, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">START; f: f →</label>
+    <label key="B">R; f: ±/MAX/MIN</label>
+    <label key="C">D; f: ±/MAX/MIN</label>
+    <label key="D">S; f: ±/MAX/MIN</label>
+    <label key="E">φ; f: max/min</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-04-1</id>
+    <file>optics-04-1.xml</file>
+    <title>04 Ray Tracer--Spherical, Paraboloidal and Flat Surfaces (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Optics, PDF 24-28, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→R, d; f: parabola</label>
+    <label key="B">→fa, fb; f: see int?</label>
+    <label key="C">→ri; f: find a'b'</label>
+    <label key="D">→a, b; f: →α,(x,y)</label>
+    <label key="E">→a,yi; f: →α ,yi</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-04-2</id>
+    <file>optics-04-2.xml</file>
+    <title>04 Ray Tracer--Spherical, Paraboloidal and Flat Surfaces (side 2/2)</title>
+    <steps>105</steps>
+    <provenance>UL Solutions: Optics, PDF 24-28, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→R, d; f: parabola</label>
+    <label key="B">→fa, fb; f: see int?</label>
+    <label key="C">→ri; f: find a'b'</label>
+    <label key="D">→a, b; f: →α,(x,y)</label>
+    <label key="E">→a,yi; f: →α ,yi</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-05-1</id>
+    <file>optics-05-1.xml</file>
+    <title>05 General Lens Tracer (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Optics, PDF 29-33, program 05; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">see int?; f: →a,(xoyo)</label>
+    <label key="B">→ri; f: →α,(xoyo)</label>
+    <label key="C">→a,b; f: →α,b</label>
+    <label key="D">→a,yi; f: →α,yi</label>
+    <label key="E">find a'b'; f: f(y)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-05-2</id>
+    <file>optics-05-2.xml</file>
+    <title>05 General Lens Tracer (side 2/2)</title>
+    <steps>82</steps>
+    <provenance>UL Solutions: Optics, PDF 29-33, program 05; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">see int?; f: →a,(xoyo)</label>
+    <label key="B">→ri; f: →α,(xoyo)</label>
+    <label key="C">→a,b; f: →α,b</label>
+    <label key="D">→a,yi; f: →α,yi</label>
+    <label key="E">find a'b'; f: f(y)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-06-1</id>
+    <file>optics-06-1.xml</file>
+    <title>06 Ray Tracer (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Optics, PDF 34-38, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Q (Qx); f: MERID.</label>
+    <label key="B">SIN U/(SIN U'); f: BEND.</label>
+    <label key="C">S' OR ℓ'; f: LA'OSC'</label>
+    <label key="D">y (y')</label>
+    <label key="E">u (u'); f: PARAXIAL</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-06-2</id>
+    <file>optics-06-2.xml</file>
+    <title>06 Ray Tracer (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Optics, PDF 34-38, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Q (Qx); f: MERID.</label>
+    <label key="B">SIN U/(SIN U'); f: BEND.</label>
+    <label key="C">S' OR ℓ'; f: LA'OSC'</label>
+    <label key="D">y (y')</label>
+    <label key="E">u (u'); f: PARAXIAL</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-07-1</id>
+    <file>optics-07-1.xml</file>
+    <title>07 First Order Ray Tracing by Matrix Methods (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Optics, PDF 39-43, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">a1↑a2↑a3↑a4; f: Re...</label>
+    <label key="B">b1↑b2↑b3↑b4; f: Re...</label>
+    <label key="C">N'↑N↑R→K R/S; f: Invert Stk Mat.</label>
+    <label key="D">d'↑N'→D' R/S; f: y↑u↑No...</label>
+    <label key="E">Mult. A B; f: Recall E Mat.</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-07-2</id>
+    <file>optics-07-2.xml</file>
+    <title>07 First Order Ray Tracing by Matrix Methods (side 2/2)</title>
+    <steps>109</steps>
+    <provenance>UL Solutions: Optics, PDF 39-43, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">a1↑a2↑a3↑a4; f: Re...</label>
+    <label key="B">b1↑b2↑b3↑b4; f: Re...</label>
+    <label key="C">N'↑N↑R→K R/S; f: Invert Stk Mat.</label>
+    <label key="D">d'↑N'→D' R/S; f: y↑u↑No...</label>
+    <label key="E">Mult. A B; f: Recall E Mat.</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-08-1</id>
+    <file>optics-08-1.xml</file>
+    <title>08 Fraunhofer Diffraction of Light by Spherical Particles (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Optics, PDF 44-48, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Start</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-08-2</id>
+    <file>optics-08-2.xml</file>
+    <title>08 Fraunhofer Diffraction of Light by Spherical Particles (side 2/2)</title>
+    <steps>105</steps>
+    <provenance>UL Solutions: Optics, PDF 44-48, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Start</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-09-1</id>
+    <file>optics-09-1.xml</file>
+    <title>09 Kubelka-Munk Diffuse Layer Reflectance and Transmittance (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Optics, PDF 49-53, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">sd↑kd→R,T</label>
+    <label key="B">R↑T→sd,kd</label>
+    <label key="C">→R∞</label>
+    <label key="D">R∞→sd/kd</label>
+    <label key="E">\frac{sd}{kd}→R∞</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-09-2</id>
+    <file>optics-09-2.xml</file>
+    <title>09 Kubelka-Munk Diffuse Layer Reflectance and Transmittance (side 2/2)</title>
+    <steps>95</steps>
+    <provenance>UL Solutions: Optics, PDF 49-53, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">sd↑kd→R,T</label>
+    <label key="B">R↑T→sd,kd</label>
+    <label key="C">→R∞</label>
+    <label key="D">R∞→sd/kd</label>
+    <label key="E">\frac{sd}{kd}→R∞</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-10-1</id>
+    <file>optics-10-1.xml</file>
+    <title>10 Ray Trace Parabola (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Optics, PDF 54-58, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">SCAN MIR.; f: PRINT CONST</label>
+    <label key="B">θx↑θy; f: θy TILT</label>
+    <label key="C">Xm-SCANY</label>
+    <label key="D">Xm↑Ym-STP; f: Zi</label>
+    <label key="E">Xo↑Yo; f: Zo</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-10-2</id>
+    <file>optics-10-2.xml</file>
+    <title>10 Ray Trace Parabola (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Optics, PDF 54-58, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">SCAN MIR.; f: PRINT CONST</label>
+    <label key="B">θx↑θy; f: θy TILT</label>
+    <label key="C">Xm-SCANY</label>
+    <label key="D">Xm↑Ym-STP; f: Zi</label>
+    <label key="E">Xo↑Yo; f: Zo</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-11-1</id>
+    <file>optics-11-1.xml</file>
+    <title>11 Paraxial Ray Tracing Part 1 Tracing (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Optics, PDF 59-65, program 11; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">n  Start</label>
+    <label key="B">EFL</label>
+    <label key="E">\stack{h  n  ℓ'n}{E  R/S  R/S};...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-11-2</id>
+    <file>optics-11-2.xml</file>
+    <title>11 Paraxial Ray Tracing Part 1 Tracing (side 2/2)</title>
+    <steps>94</steps>
+    <provenance>UL Solutions: Optics, PDF 59-65, program 11; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">n  Start</label>
+    <label key="B">EFL</label>
+    <label key="E">\stack{h  n  ℓ'n}{E  R/S  R/S};...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-12-1</id>
+    <file>optics-12-1.xml</file>
+    <title>12 Paraxial Ray Tracing Part 2 Storing (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Optics, PDF 66-70, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Initialize</label>
+    <label key="C">N  DEL</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-optics</pac>
+    <id>optics-12-2</id>
+    <file>optics-12-2.xml</file>
+    <title>12 Paraxial Ray Tracing Part 2 Storing (side 2/2)</title>
+    <steps>16</steps>
+    <provenance>UL Solutions: Optics, PDF 66-70, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Initialize</label>
+    <label key="C">N  DEL</label>
+  </card>
+</library>

@@ -1,0 +1,275 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-highmath" name="Users' Library Solutions: High-Level Math" />
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-01-1</id>
+    <file>highmath-01-1.xml</file>
+    <title>01 Eigenvalues for 3rd Order System (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 5-9, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→λ3, λ1, λ2</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-01-2</id>
+    <file>highmath-01-2.xml</file>
+    <title>01 Eigenvalues for 3rd Order System (side 2/2)</title>
+    <steps>105</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 5-9, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→λ3, λ1, λ2</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-02-1</id>
+    <file>highmath-02-1.xml</file>
+    <title>02 Eigenvalues-Vectors of 3rd Order Systems (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 10-14, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→aij</label>
+    <label key="B">→(λj, vi)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-02-2</id>
+    <file>highmath-02-2.xml</file>
+    <title>02 Eigenvalues-Vectors of 3rd Order Systems (side 2/2)</title>
+    <steps>109</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 10-14, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">→aij</label>
+    <label key="B">→(λj, vi)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-03-1</id>
+    <file>highmath-03-1.xml</file>
+    <title>03 Matrix Algebra (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 15-19, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A"># col X; f: prt X</label>
+    <label key="B"># col Y; f: prt Y</label>
+    <label key="C">X*Y → X; f: X → Y</label>
+    <label key="D">X+Y → X; f: X-Y → X</label>
+    <label key="E">aX → X; f: aY → Y</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-03-2</id>
+    <file>highmath-03-2.xml</file>
+    <title>03 Matrix Algebra (side 2/2)</title>
+    <steps>79</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 15-19, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A"># col X; f: prt X</label>
+    <label key="B"># col Y; f: prt Y</label>
+    <label key="C">X*Y → X; f: X → Y</label>
+    <label key="D">X+Y → X; f: X-Y → X</label>
+    <label key="E">aX → X; f: aY → Y</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-04a-1</id>
+    <file>highmath-04a-1.xml</file>
+    <title>04a Characteristic Equation of a 4x4 Matrix (card 1) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 20-25, program 04a; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">Load Data</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-04a-2</id>
+    <file>highmath-04a-2.xml</file>
+    <title>04a Characteristic Equation of a 4x4 Matrix (card 1) (side 2/2)</title>
+    <steps>75</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 20-25, program 04a; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="A">Load Data</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-04b-1</id>
+    <file>highmath-04b-1.xml</file>
+    <title>04b Characteristic Equation of a 4x4 Matrix (card 2)</title>
+    <steps>47</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 20-25, program 04b; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-05-1</id>
+    <file>highmath-05-1.xml</file>
+    <title>05 Determinant and Inverse of a 5x5 Matrix (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 26-30, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">ai</label>
+    <label key="B">→det A</label>
+    <label key="C">→A-1</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-05-2</id>
+    <file>highmath-05-2.xml</file>
+    <title>05 Determinant and Inverse of a 5x5 Matrix (side 2/2)</title>
+    <steps>104</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 26-30, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">ai</label>
+    <label key="B">→det A</label>
+    <label key="C">→A-1</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-06a-1</id>
+    <file>highmath-06a-1.xml</file>
+    <title>06a Simultaneous Equations in Six Unknowns (card 1) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 31-36, program 06a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">START</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-06a-2</id>
+    <file>highmath-06a-2.xml</file>
+    <title>06a Simultaneous Equations in Six Unknowns (card 1) (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 31-36, program 06a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">START</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-06b-1</id>
+    <file>highmath-06b-1.xml</file>
+    <title>06b Simultaneous Equations in Six Unknowns (card 2) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 31-34, program 06b; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-06b-2</id>
+    <file>highmath-06b-2.xml</file>
+    <title>06b Simultaneous Equations in Six Unknowns (card 2) (side 2/2)</title>
+    <steps>54</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 31-34, program 06b; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-07-1</id>
+    <file>highmath-07-1.xml</file>
+    <title>07 Roots of Polynomials (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 39-47, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">f(z)</label>
+    <label key="B">f'(z)</label>
+    <label key="C">Find/Zroot</label>
+    <label key="D">Reduce</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-07-2</id>
+    <file>highmath-07-2.xml</file>
+    <title>07 Roots of Polynomials (side 2/2)</title>
+    <steps>96</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 39-47, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">f(z)</label>
+    <label key="B">f'(z)</label>
+    <label key="C">Find/Zroot</label>
+    <label key="D">Reduce</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-08-1</id>
+    <file>highmath-08-1.xml</file>
+    <title>08 Miscellaneous Special Functions A (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 48-53, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Γ(x); f: Cnλ(x)</label>
+    <label key="B">F(a,b;c;x); f: Un(x)</label>
+    <label key="C">Pn(α,β)(x)</label>
+    <label key="D">Pn(x)</label>
+    <label key="E">Tn(x)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-08-2</id>
+    <file>highmath-08-2.xml</file>
+    <title>08 Miscellaneous Special Functions A (side 2/2)</title>
+    <steps>108</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 48-53, program 08; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Γ(x); f: Cnλ(x)</label>
+    <label key="B">F(a,b;c;x); f: Un(x)</label>
+    <label key="C">Pn(α,β)(x)</label>
+    <label key="D">Pn(x)</label>
+    <label key="E">Tn(x)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-09-1</id>
+    <file>highmath-09-1.xml</file>
+    <title>09 Miscellaneous Special Functions B (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 54-58, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Cnλ(x); f: Pn(x)</label>
+    <label key="B">Lnα(x); f: zo, z1,</label>
+    <label key="C">Hn(x)</label>
+    <label key="D">Tn(x)</label>
+    <label key="E">Un(x)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-09-2</id>
+    <file>highmath-09-2.xml</file>
+    <title>09 Miscellaneous Special Functions B (side 2/2)</title>
+    <steps>111</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 54-58, program 09; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Cnλ(x); f: Pn(x)</label>
+    <label key="B">Lnα(x); f: zo, z1,</label>
+    <label key="C">Hn(x)</label>
+    <label key="D">Tn(x)</label>
+    <label key="E">Un(x)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-10-1</id>
+    <file>highmath-10-1.xml</file>
+    <title>10 Incomplete Gamma Function</title>
+    <steps>79</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 59-62, program 10; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">a</label>
+    <label key="B">x</label>
+    <label key="E">Compute</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-11-1</id>
+    <file>highmath-11-1.xml</file>
+    <title>11 Incomplete Beta Function</title>
+    <steps>105</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 63-66, program 11; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Store/a</label>
+    <label key="B">Store/b</label>
+    <label key="C">store/x</label>
+    <label key="E">Compute/Bx(a,b)</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-12-1</id>
+    <file>highmath-12-1.xml</file>
+    <title>12 Incomplete Elliptic Integrals (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 67-71, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">x↑k', F(α,k')</label>
+    <label key="B">x↑k', B(x,k')</label>
+    <label key="C">el2(x,k',a,b) x↑k'↑a↑b</label>
+    <label key="D">x↑k', D(x,k')</label>
+    <label key="E">x↑k', E(x,k')</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-highmath</pac>
+    <id>highmath-12-2</id>
+    <file>highmath-12-2.xml</file>
+    <title>12 Incomplete Elliptic Integrals (side 2/2)</title>
+    <steps>43</steps>
+    <provenance>UL Solutions: High-Level Math, PDF 67-71, program 12; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">x↑k', F(α,k')</label>
+    <label key="B">x↑k', B(x,k')</label>
+    <label key="C">el2(x,k',a,b) x↑k'↑a↑b</label>
+    <label key="D">x↑k', D(x,k')</label>
+    <label key="E">x↑k', E(x,k')</label>
+  </card>
+</library>

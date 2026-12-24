@@ -1,0 +1,275 @@
+<?xml version='1.0' encoding='utf-8'?>
+<library version="1">
+  <pac id="ul-industrial" name="Users' Library Solutions: Industrial Engineering" />
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-01-1</id>
+    <file>industrial-01-1.xml</file>
+    <title>01 Discounted Cash-Flow - Present-Value Analysis (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 5-11, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">n; Fj,...</label>
+    <label key="B">k; f: i?</label>
+    <label key="C">F0↑i↑n; f: PV?</label>
+    <label key="D">F0↑i↑PMT</label>
+    <label key="E">Discounted/Series; f: Flash</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-01-2</id>
+    <file>industrial-01-2.xml</file>
+    <title>01 Discounted Cash-Flow - Present-Value Analysis (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 5-11, program 01; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">n; Fj,...</label>
+    <label key="B">k; f: i?</label>
+    <label key="C">F0↑i↑n; f: PV?</label>
+    <label key="D">F0↑i↑PMT</label>
+    <label key="E">Discounted/Series; f: Flash</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-02-1</id>
+    <file>industrial-02-1.xml</file>
+    <title>02 Depreciation Schedules (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 12-23, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">\box{SBV}; f: →S.L.</label>
+    <label key="B">\box{SAL}; f: →SOYD</label>
+    <label key="C">\box{LIFE}; f: →D.B.</label>
+    <label key="D">\box{YR}; f: →CROSS</label>
+    <label key="E">\box{FACT}; f: P?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-02-2</id>
+    <file>industrial-02-2.xml</file>
+    <title>02 Depreciation Schedules (side 2/2)</title>
+    <steps>108</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 12-23, program 02; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">\box{SBV}; f: →S.L.</label>
+    <label key="B">\box{SAL}; f: →SOYD</label>
+    <label key="C">\box{LIFE}; f: →D.B.</label>
+    <label key="D">\box{YR}; f: →CROSS</label>
+    <label key="E">\box{FACT}; f: P?</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-03-1</id>
+    <file>industrial-03-1.xml</file>
+    <title>03 Invoicing and Inventory Control</title>
+    <steps>107</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 24-28, program 03; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">CODE; f: RESET</label>
+    <label key="B">units; f: -units</label>
+    <label key="C">S.T. U,$; f: CIR. S.T.</label>
+    <label key="D">G.T. U,$; f: REV. INV.</label>
+    <label key="E">+INV.; f: -INV.</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-04-1</id>
+    <file>industrial-04-1.xml</file>
+    <title>04 Production Monitor &amp; Record (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 29-34, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">UNITS</label>
+    <label key="B">HRS</label>
+    <label key="C">DUP; f: RCL WK Σ+/; WK n; CLR</label>
+    <label key="D">DEL; f: RCL MTH Σ+/; CLR</label>
+    <label key="E">; f: RCL YR Σ+</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-04-2</id>
+    <file>industrial-04-2.xml</file>
+    <title>04 Production Monitor &amp; Record (side 2/2)</title>
+    <steps>109</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 29-34, program 04; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">UNITS</label>
+    <label key="B">HRS</label>
+    <label key="C">DUP; f: RCL WK Σ+/; WK n; CLR</label>
+    <label key="D">DEL; f: RCL MTH Σ+/; CLR</label>
+    <label key="E">; f: RCL YR Σ+</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-05-1</id>
+    <file>industrial-05-1.xml</file>
+    <title>05 Learning Curve</title>
+    <steps>65</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 35-38, program 05; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">A?,α; f: A?,b→α</label>
+    <label key="B">n→yn</label>
+    <label key="C">ni?,nf→yi-f</label>
+    <label key="E">clear</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-06-1</id>
+    <file>industrial-06-1.xml</file>
+    <title>06 X-bar and R Control Charts (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 39-45, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">START; f: →xi→Ri</label>
+    <label key="B">P?; f: →\bar{x}→R</label>
+    <label key="C">xij(Σ+); f: A2→Lx→U...</label>
+    <label key="D">xjk(Σ-); f: D3→LR</label>
+    <label key="E">→xmax→xmin; f: D4→UR</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-06-2</id>
+    <file>industrial-06-2.xml</file>
+    <title>06 X-bar and R Control Charts (side 2/2)</title>
+    <steps>45</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 39-45, program 06; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">START; f: →xi→Ri</label>
+    <label key="B">P?; f: →\bar{x}→R</label>
+    <label key="C">xij(Σ+); f: A2→Lx→U...</label>
+    <label key="D">xjk(Σ-); f: D3→LR</label>
+    <label key="E">→xmax→xmin; f: D4→UR</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-07-1</id>
+    <file>industrial-07-1.xml</file>
+    <title>07 Single- and Multi-Server Queues (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 46-54, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">μ↑λ↑n→ρ; f: m↑n</label>
+    <label key="B">→Po→Pb; f: s↑a→ρ</label>
+    <label key="C">→Lq→L; f: →L→T</label>
+    <label key="D">→Tq→T; f: →Lq→Tq</label>
+    <label key="E">t→P(t); f: →F</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-07-2</id>
+    <file>industrial-07-2.xml</file>
+    <title>07 Single- and Multi-Server Queues (side 2/2)</title>
+    <steps>102</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 46-54, program 07; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">μ↑λ↑n→ρ; f: m↑n</label>
+    <label key="B">→Po→Pb; f: s↑a→ρ</label>
+    <label key="C">→Lq→L; f: →L→T</label>
+    <label key="D">→Tq→T; f: →Lq→Tq</label>
+    <label key="E">t→P(t); f: →F</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-08a-1</id>
+    <file>industrial-08a-1.xml</file>
+    <title>08a Two Way Analysis of Variance (with Replications) Fixed Effects Model (ca...</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 55-59, program 08a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">r↑COL↑CELL</label>
+    <label key="B">xijk→ni</label>
+    <label key="C">COMPUTE</label>
+    <label key="D">PRT CELL ?</label>
+    <label key="E">CELL ERROR; f: REMOVE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-08a-2</id>
+    <file>industrial-08a-2.xml</file>
+    <title>08a Two Way Analysis of Variance (with Replications) Fixed Effects Model (ca...</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 55-59, program 08a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">r↑COL↑CELL</label>
+    <label key="B">xijk→ni</label>
+    <label key="C">COMPUTE</label>
+    <label key="D">PRT CELL ?</label>
+    <label key="E">CELL ERROR; f: REMOVE</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-08b-1</id>
+    <file>industrial-08b-1.xml</file>
+    <title>08b Two Way Analysis of Variance (with Replications) Fixed Effects Model (ca...</title>
+    <steps>103</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 55-60, program 08b; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-09a-1</id>
+    <file>industrial-09a-1.xml</file>
+    <title>09a Multiple Linear Regression for 3 Independent Variables (card 1) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 61-68, program 09a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Start</label>
+    <label key="B">Print?</label>
+    <label key="C">xj↑..→(Σ+)</label>
+    <label key="D">xj↑..→(Σ-); f: →Σxy,...</label>
+    <label key="E">→Σxj,...; f: →Σx2,...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-09a-2</id>
+    <file>industrial-09a-2.xml</file>
+    <title>09a Multiple Linear Regression for 3 Independent Variables (card 1) (side 2/2)</title>
+    <steps>71</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 61-68, program 09a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">Start</label>
+    <label key="B">Print?</label>
+    <label key="C">xj↑..→(Σ+)</label>
+    <label key="D">xj↑..→(Σ-); f: →Σxy,...</label>
+    <label key="E">→Σxj,...; f: →Σx2,...</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-09b-1</id>
+    <file>industrial-09b-1.xml</file>
+    <title>09b Multiple Linear Regression for 3 Independent Variables (card 2) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 61-70, program 09b; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="C">→a,b,c,d; f: →b,c,d</label>
+    <label key="D">→R2</label>
+    <label key="E">x↑y↑z →t</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-09b-2</id>
+    <file>industrial-09b-2.xml</file>
+    <title>09b Multiple Linear Regression for 3 Independent Variables (card 2) (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 61-70, program 09b; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+    <label key="C">→a,b,c,d; f: →b,c,d</label>
+    <label key="D">→R2</label>
+    <label key="E">x↑y↑z →t</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-10a-1</id>
+    <file>industrial-10a-1.xml</file>
+    <title>10a Simultaneous Equations in Six Unknowns (card 1) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 71-76, program 10a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">START</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-10a-2</id>
+    <file>industrial-10a-2.xml</file>
+    <title>10a Simultaneous Equations in Six Unknowns (card 1) (side 2/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 71-76, program 10a; listing keyed into the stock HP-97 ROM, examples run, card ROM-written, 67/97 reload checked</provenance>
+    <label key="A">START</label>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-10b-1</id>
+    <file>industrial-10b-1.xml</file>
+    <title>10b Simultaneous Equations in Six Unknowns (card 2) (side 1/2)</title>
+    <steps>112</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 71-74, program 10b; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+  </card>
+  <card kind="hp67-xml">
+    <pac>ul-industrial</pac>
+    <id>industrial-10b-2</id>
+    <file>industrial-10b-2.xml</file>
+    <title>10b Simultaneous Equations in Six Unknowns (card 2) (side 2/2)</title>
+    <steps>54</steps>
+    <provenance>UL Solutions: Industrial Engineering, PDF 71-74, program 10b; listing keyed into the stock HP-97 ROM, card ROM-written, 67/97 reload checked. The book's examples were not run on this card</provenance>
+  </card>
+</library>

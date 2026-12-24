@@ -1,0 +1,265 @@
+{
+  "program_count": 27,
+  "official_side_count": 40,
+  "verified_program_count": 25,
+  "verified_side_count": 39,
+  "remaining_programs": [],
+  "unverified_programs": [
+    27
+  ],
+  "excluded_programs": [],
+  "programs": [
+    {
+      "id": "NAV1-01A",
+      "number": 1,
+      "title": "Length Conversions",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-01A.prog"
+      ]
+    },
+    {
+      "id": "NAV1-02A",
+      "number": 2,
+      "title": "Speed, Time, and Distance",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-02A.prog"
+      ]
+    },
+    {
+      "id": "NAV1-03A",
+      "number": 3,
+      "title": "Time-Arc Conversion",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-03A.prog"
+      ]
+    },
+    {
+      "id": "NAV1-04A",
+      "number": 4,
+      "title": "Propeller Slip",
+      "status": "settled-manual-formula",
+      "card_files": [
+        "NAV1-04A.prog"
+      ]
+    },
+    {
+      "id": "NAV1-05A",
+      "number": 5,
+      "title": "Fuel Consumption",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-05A.prog"
+      ]
+    },
+    {
+      "id": "NAV1-06A",
+      "number": 6,
+      "title": "Distance to or Beyond Horizon",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-06A.prog"
+      ]
+    },
+    {
+      "id": "NAV1-07A",
+      "number": 7,
+      "title": "Distance by Horizon Angle and Distance Short of Horizon",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-07A.prog"
+      ]
+    },
+    {
+      "id": "NAV1-08A",
+      "number": 8,
+      "title": "Dead Reckoning",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-08A.prog"
+      ]
+    },
+    {
+      "id": "NAV1-09A",
+      "number": 9,
+      "title": "Rhumbline Navigation",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-09A.prog"
+      ]
+    },
+    {
+      "id": "NAV1-10A",
+      "number": 10,
+      "title": "Great Circle Navigation",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-10A.prog"
+      ]
+    },
+    {
+      "id": "NAV1-11A",
+      "number": 11,
+      "title": "Great Circle Computation",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-11A.prog"
+      ]
+    },
+    {
+      "id": "NAV1-12A",
+      "number": 12,
+      "title": "Composite Sailing",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-12B.prog"
+      ]
+    },
+    {
+      "id": "NAV1-13A",
+      "number": 13,
+      "title": "Sextant Altitude Corrections",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-13A1.prog",
+        "NAV1-13A2.prog",
+        "NAV1-13A3.prog"
+      ]
+    },
+    {
+      "id": "NAV1-14A",
+      "number": 14,
+      "title": "Long-Term Aries Almanac",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-14A1.prog",
+        "NAV1-14A2.prog"
+      ]
+    },
+    {
+      "id": "NAV1-15A",
+      "number": 15,
+      "title": "1974-1975 Sun Almanac",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-15A1.prog",
+        "NAV1-15A2.prog"
+      ]
+    },
+    {
+      "id": "NAV1-16A",
+      "number": 16,
+      "title": "Sunrise, Sunset, and Twilight",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-16A.prog",
+        "NAV1-16B.prog"
+      ]
+    },
+    {
+      "id": "NAV1-17A",
+      "number": 17,
+      "title": "Long-Term Star Almanac",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-17A1.prog",
+        "NAV1-17A2.prog",
+        "NAV1-17A3.prog",
+        "NAV1-17A4.prog",
+        "NAV1-17A5.prog",
+        "NAV1-17A6.prog",
+        "NAV1-17A7.prog",
+        "NAV1-17A8.prog"
+      ]
+    },
+    {
+      "id": "NAV1-18A",
+      "number": 18,
+      "title": "Almanac Positions",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-18A1.prog",
+        "NAV1-18A2.prog"
+      ]
+    },
+    {
+      "id": "NAV1-19A",
+      "number": 19,
+      "title": "Sight Reduction Table",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-19A.prog"
+      ]
+    },
+    {
+      "id": "NAV1-20A",
+      "number": 20,
+      "title": "Most Probable Position",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-20A.prog"
+      ]
+    },
+    {
+      "id": "NAV1-21A",
+      "number": 21,
+      "title": "Fix by Two Observations",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-21A.prog"
+      ]
+    },
+    {
+      "id": "NAV1-22A",
+      "number": 22,
+      "title": "Fix by Three Observations",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-22A.prog"
+      ]
+    },
+    {
+      "id": "NAV1-23A",
+      "number": 23,
+      "title": "Distance Off an Object by Two Bearings",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-23A.prog"
+      ]
+    },
+    {
+      "id": "NAV1-24A",
+      "number": 24,
+      "title": "Vector Addition",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-24A.prog"
+      ]
+    },
+    {
+      "id": "NAV1-25A",
+      "number": 25,
+      "title": "Velocity to Change Relative Position",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-25A.prog"
+      ]
+    },
+    {
+      "id": "NAV1-26A",
+      "number": 26,
+      "title": "Maneuvering Relative to Another Vessel",
+      "status": "verified-selected-published-examples",
+      "card_files": [
+        "NAV1-26A1.prog",
+        "NAV1-26A2.prog",
+        "NAV1-26A3.prog"
+      ]
+    }
+  ],
+  "formula_settled_programs": [
+    4
+  ]
+}

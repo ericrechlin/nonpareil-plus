@@ -1,0 +1,250 @@
+{
+ "books": {
+  "calendars": {
+   "pac": "ul-calendars",
+   "title": "Users' Library Solutions: Calendars",
+   "manual": "pacs/manuals-ul-6797/hp6797-ul-calendars.pdf",
+   "manual_sha256": "bb38dcfbd52b9b213c4471385bdc66018e9fb3a99856b0db4112ed3c9486c393",
+   "programs": {
+    "01": {
+     "listing_sha256": "3496871956aa7ea80339db59c8d7231e58f77599effca032dfc61bd7530346d8",
+     "steps": 222,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "calendars-01-1.xml": "a11810b70ba42453389dc302caf89dca8c676780a493463ccef8a6d4d3e67836",
+      "calendars-01-2.xml": "83345b7a6b41121b47312802c6248d7c0ec518c05c54abb47bc7ff2408fdad9a"
+     },
+     "labels": "the card drawn on PDF page 8 (User Instructions)"
+    },
+    "02": {
+     "listing_sha256": "737fd468cf60f2fbabc985b4b7abdd6ab4744d7defbf1362e77a7fd2f9973a49",
+     "steps": 207,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "calendars-02-1.xml": "2c404a4a2b8919ec9fd5e5c77b44196398e46c25eb4f614f9d3f84ddb74aa245",
+      "calendars-02-2.xml": "479f5937d7b82ef7e7bf4cb8c181068b588f31ce105f99afefb7c647e88310c1"
+     },
+     "labels": "the card drawn on PDF page 14 (User Instructions)"
+    },
+    "03": {
+     "listing_sha256": "c00a5bc0d49f0d147d7043d7cc433f99193754c5c9196ff66512efa7fbbc0c96",
+     "steps": 211,
+     "sides": 2,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 0,
+      "flags_on": []
+     },
+     "cards": {
+      "calendars-03-1.xml": "628a4d751a5fa3209c1ff8b7bc9f5f0f40bed25cdb11dd023c8d4931fa6a590d",
+      "calendars-03-2.xml": "b579b444b56aeda21143fa85742e50f7b4cdfcdff8d09cc8a99f0f51c18ee057"
+     },
+     "labels": "the card drawn on PDF page 19 (User Instructions)"
+    },
+    "04": {
+     "listing_sha256": "360cbb1e6406454c388c919873ebe4316ee7066f3cc840116a576da66052c720",
+     "steps": 92,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "calendars-04-1.xml": "98f8366b24d7e2b5d2322c0f9f347fc08109989f90638c3a0f48e6fd157344bb"
+     },
+     "labels": "the card drawn on PDF page 24 (User Instructions)"
+    },
+    "05": {
+     "listing_sha256": "2c5270a29e5e6845d536223766abed73cf653e856f9a0085f2dfc8e662309530",
+     "steps": 95,
+     "sides": 1,
+     "scripted_examples": false,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "calendars-05-1.xml": "f2c705132ad621e34ef6d3739c1dc6718e40e1bb0fae39df968e9d1fe1120dae"
+     },
+     "labels": "the card drawn on PDF page 28 (User Instructions)"
+    },
+    "06": {
+     "listing_sha256": "e267c8efc03f7cb50810a32d122ec9fda1079b1065c4973bcc77854dde79a4a6",
+     "steps": 172,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "calendars-06-1.xml": "db9799d9274a347dd97847358f9efc7b7cd67485c9b588cf2acd5c3fad69e658",
+      "calendars-06-2.xml": "1d65824074272fc3ea040c1a5f47f11595ba232dc52e0a560828cd1407159362"
+     },
+     "labels": "the card drawn on PDF page 34 (User Instructions)"
+    },
+    "07": {
+     "listing_sha256": "bbce681e36fe52e3756c5b98ac4a0f2fb40babad8b6935ecea61d3fa35ccb26d",
+     "steps": 123,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "calendars-07-1.xml": "24b42addfefc288c965c5505f6c258286c187109b5955c8e6c12945247c28d4d",
+      "calendars-07-2.xml": "de75f63ca8d03567c0376d8ebc2a766309552568cba2d2a6a54816528a4f43f5"
+     },
+     "labels": "the card drawn on PDF page 39 (User Instructions)"
+    },
+    "08": {
+     "listing_sha256": "4c9f4f570c8061f92bd37aa74f2e2b28e12e3159a9255d38a2d6e05c75bd559a",
+     "steps": 208,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "calendars-08-1.xml": "114b74bf2f9a4a256e8aecd7cb16313154d172bed8a68ee3c7834d6e8bc0954b",
+      "calendars-08-2.xml": "f20867d738678bb47f3c41d03a41ea255680655c0c18d5b96c45d60ca9c240ff"
+     },
+     "labels": "the card drawn on PDF page 44 (User Instructions)"
+    },
+    "09a": {
+     "listing_sha256": "a0c9418c5cbea756afcb0400ede40c65a8ddeab6e8930b6e907fe41cf3b30968",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 8,
+      "flags_on": []
+     },
+     "cards": {
+      "calendars-09a-1.xml": "000656657cc8e85b84df38bc08c9baf1da89023f2201e378812f0b2cf77d9512",
+      "calendars-09a-2.xml": "de4926cca90cf4005d64fb0b8b1ec75a34e0d35bdb9883a5e622525915bd777a"
+     },
+     "labels": "the card drawn on PDF page 51 (User Instructions)"
+    },
+    "09b": {
+     "listing_sha256": "46304c95e57dc99267a69a2022a7fb98738bb7604d9c1f2ad8c4195cf26aebbc",
+     "steps": 203,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "calendars-09b-1.xml": "e6a476ff7478a096dc703e10d81047ae4ba62d0d42185b57777f15f8ca0b3d09",
+      "calendars-09b-2.xml": "60d0c82208bba289d97be07552af10c5b375e4d3b3d43c3c3c47075df5e750b3"
+     },
+     "labels": "the card drawn on PDF page 52 (User Instructions)"
+    },
+    "10": {
+     "listing_sha256": "060577c0c23f65ebf5241fe670a62831164893d999b5f5ca99587ef4ef397541",
+     "steps": 222,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 6,
+      "flags_on": []
+     },
+     "cards": {
+      "calendars-10-1.xml": "03631e43f06bc93fba6baae331fae58159501db935d4ee5dc9185d7741f5aae0",
+      "calendars-10-2.xml": "ba26f1ff3be0525b6ce4e2ede0773bf9ca1c2f88d759ecf3606eb5e986189190"
+     },
+     "labels": "the card drawn on PDF page 59 (User Instructions)"
+    },
+    "11": {
+     "listing_sha256": "a8110494cd24c3da4c11e17a5c67c46e54eba11fd76dca351b1e61bac787b966",
+     "steps": 95,
+     "sides": 1,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": []
+     },
+     "cards": {
+      "calendars-11-1.xml": "a90f5ecacdbcbf1f8d60d15886c688f6d9b5451c0724d03c97c188859b65257f"
+     },
+     "labels": "the card drawn on PDF page 65 (User Instructions)"
+    },
+    "12": {
+     "listing_sha256": "5fbc4b0a747d97b610ef4e7d06e6d21e0f1e85b93322ac192547c687952ec10b",
+     "steps": 224,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 2,
+      "flags_on": [
+       2
+      ]
+     },
+     "cards": {
+      "calendars-12-1.xml": "a4491a647640c2673c312e110b57e7183b73376cc2f69fb10d3f1a51c07d6845",
+      "calendars-12-2.xml": "1740213427d576da8571cab58fa238b7274b7310a431825ca38ceb250e64b8b3"
+     },
+     "labels": "the card drawn on PDF page 69 (User Instructions)"
+    },
+    "13": {
+     "listing_sha256": "601a3f7f90568bc1ea295f60327dcd751ffa6c5698edc86f1a224754d0dec5ad",
+     "steps": 221,
+     "sides": 2,
+     "scripted_examples": true,
+     "status": {
+      "angle": "DEG",
+      "format": "FIX",
+      "digits": 4,
+      "flags_on": []
+     },
+     "cards": {
+      "calendars-13-1.xml": "a3379e5708bad21f158dbe68c30765da0c2fff9f236b9666ba2c7055bf869439",
+      "calendars-13-2.xml": "a13b0fad7ff4ad389f32ba4b03069850c170023a85173147b0716159056f8193"
+     },
+     "labels": "the card drawn on PDF page 74 (User Instructions)"
+    }
+   }
+  }
+ },
+ "method": "Printed HP-97 (or HP-67) listings of the Users' Library Solutions books, transcribed and checked in pacs/programs-ul-6797 (tools/ul_6797.py); each is keyed into the stock HP-97 ROM through its keyboard, its worked-example script runs (tools/stamp_card.c, the loader's np_script_run), the card is written through the ROM and read back into a fresh HP-97 and HP-67 where the script runs again. No program or card words are constructed. SET STATUS: from the form; what the form leaves blank is the power-on state (DEG, FIX 2, flags clear)."
+}

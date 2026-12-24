@@ -1,0 +1,191 @@
+{
+  "pac": "HP-67/97 Standard",
+  "program_count": 15,
+  "verified_program_count": 13,
+  "verified_side_count": 26,
+  "remaining_programs": [],
+  "programs": [
+    {
+      "id": "SD01A",
+      "title": "Moving Average",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        16
+      ],
+      "card_files": [
+        "SD-01A.xml",
+        "SD-01A-2.xml"
+      ]
+    },
+    {
+      "id": "SD02A",
+      "title": "Tabulator",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        20,
+        21
+      ],
+      "card_files": [
+        "SD-02A.xml",
+        "SD-02A-2.xml"
+      ]
+    },
+    {
+      "id": "SD03A",
+      "title": "Curve Fitting",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        27,
+        28,
+        29
+      ],
+      "card_files": [
+        "SD-03A.xml",
+        "SD-03A-2.xml"
+      ]
+    },
+    {
+      "id": "SD04A",
+      "title": "Calendar Functions",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        32,
+        33
+      ],
+      "card_files": [
+        "SD-04A.xml",
+        "SD-04A-2.xml"
+      ]
+    },
+    {
+      "id": "SD05A",
+      "title": "Annuities and Compound Amounts",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        37,
+        38,
+        39,
+        40
+      ],
+      "card_files": [
+        "SD-05A.xml",
+        "SD-05A-2.xml"
+      ]
+    },
+    {
+      "id": "SD06A",
+      "title": "Follow Me",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        44,
+        45
+      ],
+      "card_files": [
+        "SD-06A.xml",
+        "SD-06A-2.xml"
+      ]
+    },
+    {
+      "id": "SD07A",
+      "title": "Triangle Solutions",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        52,
+        53
+      ],
+      "card_files": [
+        "SD-07A.xml",
+        "SD-07A-2.xml"
+      ]
+    },
+    {
+      "id": "SD08A",
+      "title": "Vector Operations",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        57,
+        58,
+        59
+      ],
+      "card_files": [
+        "SD-08A.xml",
+        "SD-08A-2.xml"
+      ]
+    },
+    {
+      "id": "SD09A",
+      "title": "Polynomial Evaluation",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        62,
+        63
+      ],
+      "card_files": [
+        "SD-09A.xml",
+        "SD-09A-2.xml"
+      ]
+    },
+    {
+      "id": "SD10A",
+      "title": "Matrix Operations",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        67,
+        68,
+        69,
+        70
+      ],
+      "card_files": [
+        "SD-10A.xml",
+        "SD-10A-2.xml"
+      ],
+      "card_origin": "exact-Teenix-source"
+    },
+    {
+      "id": "SD11B",
+      "title": "Calculus and Roots of f(x)",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        79,
+        80
+      ],
+      "card_files": [
+        "SD-11B.xml",
+        "SD-11B-2.xml"
+      ],
+      "card_origin": "ROM-written source algorithm plus manual example function"
+    },
+    {
+      "id": "SD12A",
+      "title": "English-SI Conversions",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        84
+      ],
+      "card_files": [
+        "SD-12A.xml",
+        "SD-12A-2.xml"
+      ],
+      "card_origin": "exact-Teenix-source"
+    },
+    {
+      "id": "SD13A",
+      "title": "Arithmetic Teacher",
+      "status": "verified-selected-published-examples",
+      "examples_pdf_pages": [
+        88
+      ],
+      "card_files": [
+        "SD-13A.xml",
+        "SD-13A-2.xml"
+      ],
+      "card_origin": "exact-Teenix-source"
+    }
+  ],
+  "exact_source_side_count": 27,
+  "ROM_written_side_count": 2,
+  "unverified_programs": [
+    14,
+    15
+  ]
+}
