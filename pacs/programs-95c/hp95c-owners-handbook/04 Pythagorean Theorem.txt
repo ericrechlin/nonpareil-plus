@@ -1,0 +1,10 @@
+model: 95c
+title: Pythagorean Theorem
+source: HP-95C Owner's Handbook and Programming Guide (00095-90001, January 1977), book pages 127-131 (PDF pages 131-135)
+source: https://literature.hpcalc.org/community/hp95c-ohpg-en.pdf (SHA-256 fa2379990c6df63a00ee3e6f4e0f9214ebc7e954572c787efdfe638003ca409d)
+# Note: Key in side a, ENTER, side b and press A for the hypotenuse.
+A-001  X²       42
+A-002  X⇄Y      11
+A-003  X²       42
+A-004  +        59
+A-005  √X       41

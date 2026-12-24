@@ -1,0 +1,15 @@
+model: 95c
+source: HP-95C Owner's Handbook, book pages 170-171 (PDF pages 174-175)
+switch: 1 0
+keys: .2315478 B => 4.
+print: 6. ***
+print: 4. ***
+keys: .3335897 B => 1.
+print: 4. ***
+print: 1. ***
+keys: .9987562 B => 4.
+print: 5. ***
+print: 4. ***
+keys: .9987563 B => 5.
+print: 5. ***
+print: 5. ***

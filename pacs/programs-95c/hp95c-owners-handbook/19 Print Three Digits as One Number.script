@@ -1,0 +1,8 @@
+model: 95c
+source: HP-95C Owner's Handbook, book page 172 (PDF page 176)
+switch: 1 0
+# 5, 7 and 9 as the flowchart of page 173 recalls them; the first two of its answers.
+keys: 9 ENTER 7 ENTER 5 GSB 1 => 579.00
+print: 579.00 ***
+keys: 5 ENTER 9 ENTER 7 GSB 1 => 795.00
+print: 795.00 ***

@@ -1,0 +1,11 @@
+model: 95c
+source: HP-95C Owner's Handbook, book page 134 (PDF page 138)
+switch: 1 0
+keys: 22 ENTER 9 A => 23.77
+print: 9.00 ***
+print: 22.00 ***
+print: 23.77 ***
+keys: 73 ENTER 99 A => 123.00
+print: 99.00 ***
+print: 73.00 ***
+print: 123.00 ***

@@ -1,0 +1,5 @@
+model: 95c
+source: HP-95C Owner's Handbook, book pages 128-130 (PDF pages 132-134)
+switch: 1 0
+# Sides 73 and 99.
+keys: 73 ENTER 99 A => 123.00

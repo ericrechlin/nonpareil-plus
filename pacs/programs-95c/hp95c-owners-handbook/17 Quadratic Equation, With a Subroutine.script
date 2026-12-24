@@ -1,0 +1,9 @@
+model: 95c
+source: HP-95C Owner's Handbook, book page 169 (PDF page 173)
+switch: 1 0
+keys: 1 ENTER 1 ENTER 6 CHS A => -3.00
+print: 2.00 ***
+print: -3.00 ***
+keys: 3 ENTER 2 ENTER 1 CHS A => -1.00
+print: 0.33 ***
+print: -1.00 ***

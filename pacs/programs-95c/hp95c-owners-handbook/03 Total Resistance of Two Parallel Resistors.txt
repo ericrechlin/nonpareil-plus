@@ -1,0 +1,14 @@
+model: 95c
+title: Total Resistance of Two Parallel Resistors
+source: HP-95C Owner's Handbook and Programming Guide (00095-90001, January 1977), book pages 119-122 (PDF pages 123-126)
+source: https://literature.hpcalc.org/community/hp95c-ohpg-en.pdf (SHA-256 fa2379990c6df63a00ee3e6f4e0f9214ebc7e954572c787efdfe638003ca409d)
+# Note: Key in R1, ENTER, R2 and press D. Problems 1 and 2 on page 123 have no program in the
+# book: a program C for Celsius to Fahrenheit, F = 1.8C + 32, and a program D for the way back, C
+# = (F − 32)5/9. Its printed answers for −40, 0 and 72 °C: −40.00, 32.00, 161.60 °F.
+D-001  S 1      35 1
+D-002  X⇄Y      11
+D-003  ×        39
+D-004  LSTX     61 0
+D-005  R 1      45 1
+D-006  +        59
+D-007  ÷        24

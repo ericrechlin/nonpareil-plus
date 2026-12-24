@@ -1,0 +1,6 @@
+model: 95c
+source: HP-95C Owner's Handbook, book page 138 (PDF page 142)
+switch: 1 0
+# Problem 1, step f: sides 73 and 112 feet.
+keys: 73 ENTER 112 A => 133.69
+print: 133.69 ***

@@ -1,0 +1,40 @@
+model: 95c
+title: Quadratic Equation, With a Subroutine
+source: HP-95C Owner's Handbook and Programming Guide (00095-90001, January 1977), book pages 167-169 (PDF pages 171-173)
+source: https://literature.hpcalc.org/community/hp95c-ohpg-en.pdf (SHA-256 fa2379990c6df63a00ee3e6f4e0f9214ebc7e954572c787efdfe638003ca409d)
+# Note: Key in a, ENTER, b, ENTER, c and press A for the two roots. On page 168 step A-018 (÷) is
+# printed with the keycode 29; the key is 24, and the listing on page 167 has ÷. Problem 1 on page
+# 172 has no steps in the book: put steps A-008 to A-012 and A-015 to A-019 into a second
+# subroutine; printed answers for x² + x − 6 = 0 and 3x² + 2x − 1 = 0: 2, −3 and 0.33, −1.
+A-001  S 3      35 3
+A-002  R↓       12
+A-003  S 2      35 2
+A-004  R↓       12
+A-005  S 1      35 1
+A-006  GSB8     53 8
+A-007  +        59
+A-008  R 1      45 1
+A-009  2        2
+A-010  ×        39
+A-011  ÷        24
+A-012  PRTX     14
+A-013  GSB8     53 8
+A-014  -        49
+A-015  R 1      45 1
+A-016  2        2
+A-017  ×        39
+A-018  ÷        24
+A-019  PRTX     14
+A-020  RTN      61 53
+A-021  LBL8     61 63 8
+A-022  R 2      45 2
+A-023  CHS      22
+A-024  R 2      45 2
+A-025  X²       42
+A-026  R 1      45 1
+A-027  R 3      45 3
+A-028  ×        39
+A-029  4        4
+A-030  ×        39
+A-031  -        49
+A-032  √X       41

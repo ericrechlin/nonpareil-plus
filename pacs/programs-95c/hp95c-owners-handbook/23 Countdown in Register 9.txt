@@ -1,0 +1,15 @@
+model: 95c
+title: Countdown in Register 9
+source: HP-95C Owner's Handbook and Programming Guide (00095-90001, January 1977), book pages 182-183 (PDF pages 186-187)
+source: https://literature.hpcalc.org/community/hp95c-ohpg-en.pdf (SHA-256 fa2379990c6df63a00ee3e6f4e0f9214ebc7e954572c787efdfe638003ca409d)
+# Note: Key in a number and press A. Problem 1 on page 182 asks for the same with the I-register
+# and DSZ, and problem 3 (flowchart on page 183) for a count up to a limit with ISZ and back down
+# to zero with DSZ; the book gives no steps for either.
+A-001  S 9      35 9
+A-002  LBL1     61 63 1
+A-003  PSE      61 64
+A-004  1        1
+A-005  S-9      35 49 9
+A-006  R 9      45 9
+A-007  X≠0      62 42
+A-008  GTO1     63 1

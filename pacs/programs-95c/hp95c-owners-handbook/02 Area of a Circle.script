@@ -1,0 +1,6 @@
+model: 95c
+source: HP-95C Owner's Handbook, book page 112 (PDF page 116)
+switch: 1 0
+keys: 3 C => 7.07
+keys: 6 C => 28.27
+keys: 9 C => 63.62

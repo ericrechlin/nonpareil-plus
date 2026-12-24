@@ -1,0 +1,29 @@
+model: 95c
+title: Miles, Kilometers and Driving Time
+source: HP-95C Owner's Handbook and Programming Guide (00095-90001, January 1977), book pages 188-191 (PDF pages 192-195)
+source: https://literature.hpcalc.org/community/hp95c-ohpg-en.pdf (SHA-256 fa2379990c6df63a00ee3e6f4e0f9214ebc7e954572c787efdfe638003ca409d)
+# Note: Key in the distance, ENTER, the speed in miles per hour and press A if the distance is in
+# miles, B if it is in kilometers. Printed are the miles and the time in hours and minutes (H.MM).
+A-001  S 0      35 0
+A-002  R↓       12
+A-003  LBL9     61 63 9
+A-004  S 1      35 1
+A-005  FIX0     61 21 0
+A-006  PRTX     14
+A-007  R 0      45 0
+A-008  ÷        24
+A-009  →HMS     61 24
+A-010  FIX2     61 21 2
+A-011  PRTX     14
+B-001  S 0      35 0
+B-002  R↓       12
+B-003  1        1
+B-004  .        66
+B-005  6        6
+B-006  0        0
+B-007  9        9
+B-008  3        3
+B-009  4        4
+B-010  4        4
+B-011  ÷        24
+B-012  JPA9     62 63 A9

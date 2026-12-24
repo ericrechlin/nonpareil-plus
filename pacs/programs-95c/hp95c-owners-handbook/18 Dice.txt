@@ -1,0 +1,23 @@
+model: 95c
+title: Dice
+source: HP-95C Owner's Handbook and Programming Guide (00095-90001, January 1977), book pages 169-171 (PDF pages 173-175)
+source: https://literature.hpcalc.org/community/hp95c-ohpg-en.pdf (SHA-256 fa2379990c6df63a00ee3e6f4e0f9214ebc7e954572c787efdfe638003ca409d)
+# Note: Key in a seed between 0 and 1 and press B for a roll of two dice.
+B-001  S 0      35 0
+B-002  SPC      61 14
+B-003  GSB4     53 4
+B-004  LBL4     61 63 4
+B-005  R 0      45 0
+B-006  9        9
+B-007  9        9
+B-008  7        7
+B-009  ×        39
+B-010  FRAC     62 1
+B-011  S 0      35 0
+B-012  6        6
+B-013  ×        39
+B-014  1        1
+B-015  +        59
+B-016  INT      61 1
+B-017  FIX0     61 21 0
+B-018  PRTX     14

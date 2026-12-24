@@ -1,0 +1,12 @@
+model: 95c
+title: Area of a Sphere
+source: HP-95C Owner's Handbook and Programming Guide (00095-90001, January 1977), book pages 15-16, 106-107 (PDF pages 19-20, 110-111)
+source: https://literature.hpcalc.org/community/hp95c-ohpg-en.pdf (SHA-256 fa2379990c6df63a00ee3e6f4e0f9214ebc7e954572c787efdfe638003ca409d)
+# Note: Key in the diameter and press A. A problem on pages 192-193 has no program in the book: a
+# program A for the area of a sphere of radius r, 4πr², and a program B that calls it with GSB A
+# for the volume, r×A/3. Its printed answers: Earth (radius 3963 miles) 197359487.5 square miles
+# and 2.6071188×10¹¹ cubic miles; Moon (1080 miles) 14657414.69 and 5276669290.
+A-001  X²       42
+A-002  π        62 0
+A-003  ×        39
+A-004  PRTX     14

@@ -1,0 +1,26 @@
+model: 95c
+title: Income Tax
+source: HP-95C Owner's Handbook and Programming Guide (00095-90001, January 1977), book pages 144-147 (PDF pages 148-151)
+source: https://literature.hpcalc.org/community/hp95c-ohpg-en.pdf (SHA-256 fa2379990c6df63a00ee3e6f4e0f9214ebc7e954572c787efdfe638003ca409d)
+# Note: Key in the income and press A: 20 percent above $10,000, otherwise 17.5 percent. Two
+# problems have only a flowchart in the book. Problem 2, page 151: the arc sine of x, plus 360
+# degrees if it is not greater than zero. Problem 3, pages 152-153: print the sales and the
+# commission, 10 percent below $1000, 12.5 percent up to $5000, 15 percent above; printed answers
+# for $500, $1000, $1500, $5000 and $6000: $50.00, $125.00, $187.50, $625.00, $900.00.
+A-001  PRTX     14
+A-002  EEX      23
+A-003  4        4
+A-004  X⇄Y      11
+A-005  X>Y      61 44
+A-006  GTO1     63 1
+A-007  1        1
+A-008  7        7
+A-009  .        66
+A-010  5        5
+A-011  GTO2     63 2
+A-012  LBL1     61 63 1
+A-013  2        2
+A-014  0        0
+A-015  LBL2     61 63 2
+A-016  %        51
+A-017  PRTX     14

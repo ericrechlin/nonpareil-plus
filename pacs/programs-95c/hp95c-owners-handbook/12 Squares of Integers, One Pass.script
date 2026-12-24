@@ -1,0 +1,10 @@
+model: 95c
+source: HP-95C Owner's Handbook, book page 150 (PDF page 154)
+switch: 1 0
+# The square of 1 at each run.
+keys: C => 1.00
+print: 1.00 ***
+print: 1.00 ***
+keys: C => 1.00
+print: 1.00 ***
+print: 1.00 ***

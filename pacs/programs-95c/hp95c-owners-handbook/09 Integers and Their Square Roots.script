@@ -1,0 +1,12 @@
+model: 95c
+source: HP-95C Owner's Handbook, book page 142 (PDF page 146)
+switch: 1 0
+# The book prints no sample tape: these lines are the integers and their roots.
+keys: D
+print: 1.00 ***
+print: 1.00 ***
+print: 2.00 ***
+print: 1.41 ***
+print: 3.00 ***
+print: 1.73 ***
+stop:

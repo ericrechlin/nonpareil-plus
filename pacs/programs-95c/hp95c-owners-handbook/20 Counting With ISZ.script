@@ -1,0 +1,14 @@
+model: 95c
+source: HP-95C Owner's Handbook, book page 176 (PDF page 180)
+switch: 1 0
+# The program pauses at each number. It is stopped after 5 seconds.
+keys: 0 STO I => 0.00
+keys: A
+wait: 5
+stop:
+keys: => 4.00
+keys: 5.28 CHS STO I => -5.28
+keys: A
+wait: 5
+stop:
+keys: => -1.28

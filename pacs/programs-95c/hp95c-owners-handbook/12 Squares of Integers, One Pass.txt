@@ -1,0 +1,15 @@
+model: 95c
+title: Squares of Integers, One Pass
+source: HP-95C Owner's Handbook and Programming Guide (00095-90001, January 1977), book page 150 (PDF page 154)
+source: https://literature.hpcalc.org/community/hp95c-ohpg-en.pdf (SHA-256 fa2379990c6df63a00ee3e6f4e0f9214ebc7e954572c787efdfe638003ca409d)
+# Note: Problem 1 on page 150, the program before the change that makes it a loop: it prints the
+# number 1 and its square at every run.
+C-001  0        0
+C-002  S 1      35 1
+C-003  1        1
+C-004  S+1      35 59 1
+C-005  R 1      45 1
+C-006  PRTX     14
+C-007  X²       42
+C-008  PRTX     14
+C-009  SPC      61 14

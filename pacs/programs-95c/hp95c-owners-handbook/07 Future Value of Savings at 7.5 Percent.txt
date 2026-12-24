@@ -1,0 +1,19 @@
+model: 95c
+title: Future Value of Savings at 7.5 Percent
+source: HP-95C Owner's Handbook and Programming Guide (00095-90001, January 1977), book pages 138-139 (PDF pages 142-143)
+source: https://literature.hpcalc.org/community/hp95c-ohpg-en.pdf (SHA-256 fa2379990c6df63a00ee3e6f4e0f9214ebc7e954572c787efdfe638003ca409d)
+# Note: Key in the amount, ENTER, the number of years and press B. Parts c and d of this problem
+# (page 139) have no steps in the book: change the rate to 8 percent and add PRINT x; printed
+# answers for $500 over 4 years and $2,000 over 10 years: $680.24 and $4,317.85. Problem 4 on
+# pages 153-154 has only a flowchart: a program that prints the year and the value year after year
+# (interest .06, ENTER, $1000): $1060, $1123.60, $1191.02.
+B-001  1        1
+B-002  ENT↑     21
+B-003  .        66
+B-004  0        0
+B-005  7        7
+B-006  5        5
+B-007  +        59
+B-008  X⇄Y      11
+B-009  Yˣ       43
+B-010  ×        39

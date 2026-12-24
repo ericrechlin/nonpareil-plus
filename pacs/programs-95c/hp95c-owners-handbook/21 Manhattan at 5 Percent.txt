@@ -1,0 +1,32 @@
+model: 95c
+title: Manhattan at 5 Percent
+source: HP-95C Owner's Handbook and Programming Guide (00095-90001, January 1977), book pages 177-178 (PDF pages 181-182)
+source: https://literature.hpcalc.org/community/hp95c-ohpg-en.pdf (SHA-256 fa2379990c6df63a00ee3e6f4e0f9214ebc7e954572c787efdfe638003ca409d)
+# Note: Key in the number of years after 1624 and press B. Problem 2 on page 182 has no program
+# and no answers in the book: an endless loop with ISZ that prints each year and the value of
+# $1000 at 5.5 percent.
+B-001  S I      35 52
+B-002  1        1
+B-003  6        6
+B-004  2        2
+B-005  4        4
+B-006  S 1      35 1
+B-007  2        2
+B-008  4        4
+B-009  S 2      35 2
+B-010  LBL5     61 63 5
+B-011  R 2      45 2
+B-012  5        5
+B-013  %        51
+B-014  S+2      35 59 2
+B-015  1        1
+B-016  S+1      35 59 1
+B-017  DSZ      62 52
+B-018  GTO5     63 5
+B-019  SPC      61 14
+B-020  R 1      45 1
+B-021  FIX0     61 21 0
+B-022  PRTX     14
+B-023  R 2      45 2
+B-024  FIX2     61 21 2
+B-025  PRTX     14

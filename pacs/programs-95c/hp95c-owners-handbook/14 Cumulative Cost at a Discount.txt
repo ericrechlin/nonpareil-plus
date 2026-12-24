@@ -1,0 +1,22 @@
+model: 95c
+title: Cumulative Cost at a Discount
+source: HP-95C Owner's Handbook and Programming Guide (00095-90001, January 1977), book pages 157-159 (PDF pages 161-163)
+source: https://literature.hpcalc.org/community/hp95c-ohpg-en.pdf (SHA-256 fa2379990c6df63a00ee3e6f4e0f9214ebc7e954572c787efdfe638003ca409d)
+# Note: Key in the discount in percent and press D; then each quantity, R/S, its price, R/S.
+# Problem 2 on pages 162-163 has only a flowchart in the book: key in the radius of a can for its
+# area, R/S after the height for its volume, R/S after the number of cans for the total. Printed
+# answers for 10 cm, 25 cm and 20,000 cans: 314.16, 7853.98, 157079632.7; for 4.5 cm, 8 cm and
+# 7500 cans: 63.62, 508.94, 3817035.07.
+D-001  CL R     62 12
+D-002  S 0      35 0
+D-003  LBL9     61 63 9
+D-004  R/S      64
+D-005  ENT↑     21
+D-006  R/S      64
+D-007  ×        39
+D-008  R 0      45 0
+D-009  %        51
+D-010  -        49
+D-011  S+1      35 59 1
+D-012  R 1      45 1
+D-013  GTO9     63 9

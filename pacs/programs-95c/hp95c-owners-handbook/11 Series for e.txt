@@ -1,0 +1,21 @@
+model: 95c
+title: Series for e
+source: HP-95C Owner's Handbook and Programming Guide (00095-90001, January 1977), book pages 147-149 (PDF pages 151-153)
+source: https://literature.hpcalc.org/community/hp95c-ohpg-en.pdf (SHA-256 fa2379990c6df63a00ee3e6f4e0f9214ebc7e954572c787efdfe638003ca409d)
+# Note: Clear the registers with g CLEAR REG, then press B.
+B-001  R 1      45 1
+B-002  R 0      45 0
+B-003  N!       62 2
+B-004  1/X      44
+B-005  +        59
+B-006  FIX9     61 21 9
+B-007  S 1      35 1
+B-008  PRTX     14
+B-009  1        1
+B-010  eˣ       62 4
+B-011  X=Y      61 41
+B-012  GTO7     63 7
+B-013  1        1
+B-014  S+0      35 59 0
+B-015  GTOB     63 b
+B-016  LBL7     61 63 7

@@ -1,0 +1,24 @@
+model: 95c
+source: HP-95C Owner's Handbook, book page 182 (PDF page 186)
+switch: 1 0
+# The registers R0 to R9 and R.0 to R.5 hold 0 to 15. The printed tape is compared in
+# tests/hp95c_oh_cases.txt.
+keys: C
+wait: 45
+keys: => 1.00
+keys: RCL 0 => 0.00
+keys: RCL 1 => 1.00
+keys: RCL 2 => 2.00
+keys: RCL 3 => 3.00
+keys: RCL 4 => 4.00
+keys: RCL 5 => 5.00
+keys: RCL 6 => 6.00
+keys: RCL 7 => 7.00
+keys: RCL 8 => 8.00
+keys: RCL 9 => 9.00
+keys: RCL . 0 => 10.00
+keys: RCL . 1 => 11.00
+keys: RCL . 2 => 12.00
+keys: RCL . 3 => 13.00
+keys: RCL . 4 => 14.00
+keys: RCL . 5 => 15.00

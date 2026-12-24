@@ -1,0 +1,6 @@
+model: 95c
+source: HP-95C Owner's Handbook, book page 139 (PDF page 143)
+switch: 1 0
+# From the Eiffel Tower (300.51 meters) and from a blimp at 1000 meters.
+keys: 300.51 C => 7.83
+keys: 1000 C => 14.29

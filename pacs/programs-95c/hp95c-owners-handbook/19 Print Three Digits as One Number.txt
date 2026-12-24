@@ -1,0 +1,23 @@
+model: 95c
+title: Print Three Digits as One Number
+source: HP-95C Owner's Handbook and Programming Guide (00095-90001, January 1977), book pages 172-173 (PDF pages 176-177)
+source: https://literature.hpcalc.org/community/hp95c-ohpg-en.pdf (SHA-256 fa2379990c6df63a00ee3e6f4e0f9214ebc7e954572c787efdfe638003ca409d)
+# Note: A subroutine: it prints the digits in the X-, Y- and Z-registers as one number (GSB 1).
+# Problem 2 on pages 172-173 has only a flowchart for the program around it, which prints all
+# permutations of the digits in R1, R2 and R3: recall R3 R2 R1, R1 R3 R2, R2 R1 R3, R2 R3 R1, R3
+# R1 R2 and R1 R2 R3, and print after each three. Printed answer for 5, 7 and 9: 579, 795, 957,
+# 597, 759, 975.
+A-001  LBL1     61 63 1
+A-002  1        1
+A-003  0        0
+A-004  0        0
+A-005  ×        39
+A-006  X⇄Y      11
+A-007  1        1
+A-008  0        0
+A-009  ×        39
+A-010  R↑       13
+A-011  +        59
+A-012  +        59
+A-013  PRTX     14
+A-014  RTN      61 53

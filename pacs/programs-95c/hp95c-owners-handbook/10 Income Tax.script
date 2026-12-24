@@ -1,0 +1,9 @@
+model: 95c
+source: HP-95C Owner's Handbook, book page 147 (PDF page 151)
+switch: 1 0
+keys: 15000 A => 3000.00
+print: 15000.00 ***
+print: 3000.00 ***
+keys: 7500 A => 1312.50
+print: 7500.00 ***
+print: 1312.50 ***

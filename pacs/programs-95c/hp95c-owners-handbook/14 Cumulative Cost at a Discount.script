@@ -1,0 +1,17 @@
+model: 95c
+source: HP-95C Owner's Handbook, book page 159 (PDF page 163)
+switch: 1 0
+keys: 15 D => 15.00
+keys: 5 R/S => 5.00
+keys: 7.35 R/S => 31.24
+keys: 7 R/S => 7.00
+keys: 12.99 R/S => 108.53
+keys: 14 R/S => 14.00
+keys: 14.95 R/S => 286.43
+keys: 25 D => 25.00
+keys: 7 R/S => 7.00
+keys: 4.99 R/S => 26.20
+keys: 12 R/S => 12.00
+keys: 1.88 R/S => 43.12
+keys: 37 R/S => 37.00
+keys: 8.50 R/S => 278.99

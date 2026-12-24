@@ -1,0 +1,20 @@
+model: 95c
+title: Integers and Their Square Roots
+source: HP-95C Owner's Handbook and Programming Guide (00095-90001, January 1977), book pages 142-143 (PDF pages 146-147)
+source: https://literature.hpcalc.org/community/hp95c-ohpg-en.pdf (SHA-256 fa2379990c6df63a00ee3e6f4e0f9214ebc7e954572c787efdfe638003ca409d)
+# Note: Press D; the program prints until you press R/S. On page 142 the display after g CLEAR D
+# is printed as d-001; the calculator shows d-000, as the text beside it says. Problem 5 on page
+# 155 has no program in the book: a table of the integers and their common logarithms up to a
+# limit. The sample tape there, for the limit 5, shows 1 and 0.000000000, 2 and 0.301029996, 3 and
+# 0.477121255, 4 and 0.602059991, 5 and 0.698970004, all with nine decimals.
+D-001  0        0
+D-002  S 1      35 1
+D-003  LBL7     61 63 7
+D-004  1        1
+D-005  S+1      35 59 1
+D-006  R 1      45 1
+D-007  PRTX     14
+D-008  √X       41
+D-009  PRTX     14
+D-010  SPC      61 14
+D-011  GTO7     63 7

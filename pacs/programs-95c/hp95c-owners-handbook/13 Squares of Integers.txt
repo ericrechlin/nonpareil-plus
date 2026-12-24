@@ -1,0 +1,18 @@
+model: 95c
+title: Squares of Integers
+source: HP-95C Owner's Handbook and Programming Guide (00095-90001, January 1977), book page 150 (PDF page 154)
+source: https://literature.hpcalc.org/community/hp95c-ohpg-en.pdf (SHA-256 fa2379990c6df63a00ee3e6f4e0f9214ebc7e954572c787efdfe638003ca409d)
+# Note: Problem 1 on page 150 after its change: the book prints no second listing but says which
+# two steps to insert, LBL 3 after step C-002 and GTO 3 after the SPACE. Press C; the program
+# prints until you press R/S.
+C-001  0        0
+C-002  S 1      35 1
+C-003  LBL3     61 63 3
+C-004  1        1
+C-005  S+1      35 59 1
+C-006  R 1      45 1
+C-007  PRTX     14
+C-008  X²       42
+C-009  PRTX     14
+C-010  SPC      61 14
+C-011  GTO3     63 3

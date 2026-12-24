@@ -1,0 +1,8 @@
+model: 95c
+source: HP-95C Owner's Handbook, book page 16 (PDF page 20)
+switch: 1 0
+# The moons Europa (diameter 1950 miles) and Callisto (3220 miles).
+keys: 1950 A => 11945906.07
+print: 11945906.07 ***
+keys: 3220 A => 32573289.27
+print: 32573289.27 ***

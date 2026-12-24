@@ -1,0 +1,8 @@
+model: 95c
+source: HP-95C Owner's Handbook, book pages 161-162 (PDF pages 165-166)
+switch: 1 0
+# The program pauses at each element. Stopped after 10 seconds it shows one of the series.
+keys: B
+wait: 10
+stop:
+keys: => 21.00

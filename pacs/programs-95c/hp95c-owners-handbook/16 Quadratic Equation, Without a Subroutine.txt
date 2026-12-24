@@ -1,0 +1,44 @@
+model: 95c
+title: Quadratic Equation, Without a Subroutine
+source: HP-95C Owner's Handbook and Programming Guide (00095-90001, January 1977), book page 166 (PDF page 170)
+source: https://literature.hpcalc.org/community/hp95c-ohpg-en.pdf (SHA-256 fa2379990c6df63a00ee3e6f4e0f9214ebc7e954572c787efdfe638003ca409d)
+# Note: Key in a, ENTER, b, ENTER, c and press A for the two roots.
+A-001  S 3      35 3
+A-002  R↓       12
+A-003  S 2      35 2
+A-004  R↓       12
+A-005  S 1      35 1
+A-006  R 2      45 2
+A-007  CHS      22
+A-008  R 2      45 2
+A-009  X²       42
+A-010  R 1      45 1
+A-011  R 3      45 3
+A-012  ×        39
+A-013  4        4
+A-014  ×        39
+A-015  -        49
+A-016  √X       41
+A-017  +        59
+A-018  R 1      45 1
+A-019  2        2
+A-020  ×        39
+A-021  ÷        24
+A-022  PRTX     14
+A-023  R 2      45 2
+A-024  CHS      22
+A-025  R 2      45 2
+A-026  X²       42
+A-027  R 1      45 1
+A-028  R 3      45 3
+A-029  ×        39
+A-030  4        4
+A-031  ×        39
+A-032  -        49
+A-033  √X       41
+A-034  -        49
+A-035  R 1      45 1
+A-036  2        2
+A-037  ×        39
+A-038  ÷        24
+A-039  PRTX     14

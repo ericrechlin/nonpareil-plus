@@ -1,0 +1,13 @@
+model: 95c
+title: Counting With ISZ
+source: HP-95C Owner's Handbook and Programming Guide (00095-90001, January 1977), book page 176 (PDF page 180)
+source: https://literature.hpcalc.org/community/hp95c-ohpg-en.pdf (SHA-256 fa2379990c6df63a00ee3e6f4e0f9214ebc7e954572c787efdfe638003ca409d)
+# Note: Store a number in I (0 STO I, for instance) and press A; the program pauses at I, adds 1
+# and goes on until you press R/S.
+A-001  I        52
+A-002  PSE      61 64
+A-003  ISZ      61 52
+A-004  GTOA     63 A
+A-005  1        1
+A-006  S I      35 52
+A-007  GTOA     63 A

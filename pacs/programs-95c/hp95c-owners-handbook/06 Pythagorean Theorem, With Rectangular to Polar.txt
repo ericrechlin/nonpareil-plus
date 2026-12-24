@@ -1,0 +1,7 @@
+model: 95c
+title: Pythagorean Theorem, With Rectangular to Polar
+source: HP-95C Owner's Handbook and Programming Guide (00095-90001, January 1977), book pages 137-138 (PDF pages 141-142)
+source: https://literature.hpcalc.org/community/hp95c-ohpg-en.pdf (SHA-256 fa2379990c6df63a00ee3e6f4e0f9214ebc7e954572c787efdfe638003ca409d)
+# Note: Problem 1 on page 137: g →P replaces the five steps that calculate the hypotenuse.
+A-001  →P       62 6
+A-002  PRTX     14

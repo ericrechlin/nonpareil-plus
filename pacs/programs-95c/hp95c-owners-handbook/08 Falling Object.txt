@@ -1,0 +1,15 @@
+model: 95c
+title: Falling Object
+source: HP-95C Owner's Handbook and Programming Guide (00095-90001, January 1977), book page 139 (PDF page 143)
+source: https://literature.hpcalc.org/community/hp95c-ohpg-en.pdf (SHA-256 fa2379990c6df63a00ee3e6f4e0f9214ebc7e954572c787efdfe638003ca409d)
+# Note: Key in the height in meters and press C for the seconds. Parts c and d of this problem
+# have no steps in the book: change the program for a height in feet, with 32.1740 in place of
+# 9.8; printed answers for 550 and 1350 feet: 5.85 and 9.16 seconds.
+C-001  ENT↑     21
+C-002  2        2
+C-003  ×        39
+C-004  9        9
+C-005  .        66
+C-006  8        8
+C-007  ÷        24
+C-008  √X       41

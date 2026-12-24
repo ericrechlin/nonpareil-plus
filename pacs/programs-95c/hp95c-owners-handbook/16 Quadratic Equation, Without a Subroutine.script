@@ -1,0 +1,10 @@
+model: 95c
+source: HP-95C Owner's Handbook, book pages 166, 169 (PDF pages 170, 173)
+switch: 1 0
+# The two equations the book solves with the shorter program of page 167.
+keys: 1 ENTER 1 ENTER 6 CHS A => -3.00
+print: 2.00 ***
+print: -3.00 ***
+keys: 3 ENTER 2 ENTER 1 CHS A => -1.00
+print: 0.33 ***
+print: -1.00 ***

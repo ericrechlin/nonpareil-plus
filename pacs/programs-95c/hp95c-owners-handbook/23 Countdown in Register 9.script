@@ -1,0 +1,7 @@
+model: 95c
+source: HP-95C Owner's Handbook, book page 182 (PDF page 186)
+switch: 1 0
+# The program pauses at 3, 2 and 1 and stops at 0.
+keys: 3 A
+wait: 10
+keys: => 0.00

@@ -1,0 +1,5 @@
+model: 95c
+source: HP-95C Owner's Handbook, book page 138 (PDF page 142)
+switch: 1 0
+keys: 1000 ENTER 5 B => 1435.63
+keys: 2300 ENTER 4 B => 3071.58

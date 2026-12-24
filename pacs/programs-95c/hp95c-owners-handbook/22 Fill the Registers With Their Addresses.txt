@@ -1,0 +1,18 @@
+model: 95c
+title: Fill the Registers With Their Addresses
+source: HP-95C Owner's Handbook and Programming Guide (00095-90001, January 1977), book pages 181-182 (PDF pages 185-186)
+source: https://literature.hpcalc.org/community/hp95c-ohpg-en.pdf (SHA-256 fa2379990c6df63a00ee3e6f4e0f9214ebc7e954572c787efdfe638003ca409d)
+# Note: Press C. Problem 4 on pages 184-185 has only a flowchart for its first part: (a) clear the
+# registers, then stop for a number, store it with STO i and add 1 to I, until I is 15; (b) a
+# second program that prints the registers in the reverse order.
+C-001  CL R     62 12
+C-002  1        1
+C-003  5        5
+C-004  S I      35 52
+C-005  LBL1     61 63 1
+C-006  I        52
+C-007  S i      61 35
+C-008  PSE      61 64
+C-009  DSZ      62 52
+C-010  GTO1     63 1
+C-011  PR R     61 12

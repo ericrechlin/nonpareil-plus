@@ -1,0 +1,12 @@
+model: 95c
+title: Area of a Circle
+source: HP-95C Owner's Handbook and Programming Guide (00095-90001, January 1977), book pages 111-112 (PDF pages 115-116)
+source: https://literature.hpcalc.org/community/hp95c-ohpg-en.pdf (SHA-256 fa2379990c6df63a00ee3e6f4e0f9214ebc7e954572c787efdfe638003ca409d)
+# Note: Key in the diameter and press C. Problem 3 on page 117 has no program in the book: a
+# program A for the radius of a circle from its area, r = √(A/π). Its printed answers for 28.27,
+# 113.10 and 254.47: 3.00, 6.00, 9.00.
+C-001  2        2
+C-002  ÷        24
+C-003  X²       42
+C-004  π        62 0
+C-005  ×        39
