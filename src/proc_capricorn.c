@@ -647,12 +647,48 @@ static void check_display(sim_t *sim, capricorn_reg_t *r)
 /* keyboard                                                         */
 /* ---------------------------------------------------------------- */
 
+void capricorn_key_time(sim_t *sim, double time, double speed, int repeat)
+{
+  capricorn_reg_t *r = reg_of(sim);
+  if (r) {
+    r->key_time = time;
+    r->key_speed = speed;
+    r->m.key_repeat = repeat;
+  }
+}
+
+void capricorn_key_up(sim_t *sim, int source)
+{
+  capricorn_reg_t *r = reg_of(sim);
+  if (r)
+    hp75_key_drop_repeats(&r->m, source);
+}
+
+/* The next key's gap from the times the two were typed. After 2 s the ROM has
+   long finished with a key; Maximum has no ratio and counts as 1x. */
+#define LONGEST_KEY_GAP 2.0
+static void take_key_time(capricorn_reg_t *r)
+{
+  double gap = r->key_time > 0 && r->last_key_time > 0
+                   ? r->key_time - r->last_key_time : 0;
+  if (!(gap > 0))
+    gap = 0;
+  if (gap > LONGEST_KEY_GAP)
+    gap = LONGEST_KEY_GAP;
+  r->m.key_gap = (uint32_t)(gap * (r->key_speed > 0 ? r->key_speed : 1) /
+                            r->cycle_seconds);
+  r->last_key_time = r->key_time;
+  r->key_time = 0;
+}
+
 void capricorn_key(sim_t *sim, int code, bool down)
 {
   capricorn_reg_t *r = reg_of(sim);
   if (!r || !r->rom_ok)
     return;
   r->cold_start = false;   /* the user answers the prompt on the face */
+  if (code == HP75_KEY_SHIFT || code == HP75_KEY_SHIFT_R || code == HP75_KEY_CTL)
+    r->key_time = 0;   /* no key of the ROM's queue */
   if (code == HP75_KEY_SHIFT || code == HP75_KEY_SHIFT_R) {
     if (down)
       r->shift_latch = !r->shift_latch;
@@ -665,9 +701,13 @@ void capricorn_key(sim_t *sim, int code, bool down)
   }
   if (!down || code < 0 || code > 0x7f)
     return;
-  if (r->m.deep_sleep) {
+  take_key_time(r);
+  if (r->m.deep_sleep) {   /* not queued: its gap and repeat go with it */
+    r->m.key_gap = 0;
+    r->m.key_repeat = 0;
     /* ATTN turns the HP-75 on */
     if (code == 0x70) {
+      r->m.key_now = sim->cycle_count;
       hp75_wake(&r->m);
       r->display_countdown = 0;
     }
@@ -727,9 +767,14 @@ void capricorn_type(sim_t *sim, int hp75_code)
   capricorn_reg_t *r = reg_of(sim);
   if (!r || !r->rom_ok)
     return;
-  if (r->m.deep_sleep) {
-    if (hp75_code == 0x80) /* ATTN */
+  take_key_time(r);
+  if (r->m.deep_sleep) {   /* not queued: its gap and repeat go with it */
+    r->m.key_gap = 0;
+    r->m.key_repeat = 0;
+    if (hp75_code == 0x80) { /* ATTN */
+      r->m.key_now = sim->cycle_count;
       hp75_wake(&r->m);
+    }
     return;
   }
   hp75_key(&r->m, hp75_code);
@@ -750,6 +795,7 @@ void capricorn_press(sim_t *sim, int code, bool shift, bool ctl)
   capricorn_reg_t *r = reg_of(sim);
   if (!r || !r->rom_ok || r->m.deep_sleep || code < 0 || code > 0x7f)
     return;
+  take_key_time(r);
   hp75_phys_key(&r->m, code, shift, ctl);
   r->slice_left = 0;
 }
@@ -798,6 +844,7 @@ static void event_fn(sim_t *sim, chip_t *chip UNUSED, event_id_t event,
     break;
   case event_restore_starting:
     speaker_reset(r);
+    r->m.keyq_head = r->m.keyq_tail = 0;
     r->diagnostic_saved = false;
     break;
   case event_restore_completed:
@@ -1009,11 +1056,14 @@ static bool execute_cycle(sim_t *sim)
   if (!start)
     return false;
   r->slice_left = SLICE - 1;
+  r->m.key_now = sim->cycle_count;
   double seconds = r->real_time ? 0 : SLICE * r->cycle_seconds;
   if (r->m.deep_sleep) {
     /* off: the clock keeps time */
     hp75_advance_time(&r->m, seconds);
     r->awake = false;
+    if (hp75_key_pending(&r->m) && hp75_keys_while_off(&r->m))
+      r->display_countdown = 0;
     return false;
   }
   bool ran = hp75_slice_begin(&r->m, seconds);

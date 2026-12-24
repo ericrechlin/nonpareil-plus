@@ -160,8 +160,9 @@ typedef struct np_app {
   double rollover_clock;
   /* Presses held back while the key pressed just before them is
      still down (typing rollover), each until the press it waits on lets go. */
-  struct { int source, key, waits_on; } deferred_input[32];
+  struct { int source, key, waits_on; double time; } deferred_input[32];
   unsigned deferred_input_count;
+  double input_time;   /* np_input_time: when the press now coming in was made */
   bool debug_key_held;
   int debug_key_source;
   uint64_t key_started, key_released;
@@ -305,6 +306,12 @@ void np_set_bitmap_ground(np_app *a, bool dark);
 const char *np_display_text(np_app *a);
 void np_pointer(np_app *a, int x, int y, bool down);
 void np_key(np_app *a, int key, bool down);
+/* When the next press was made: the host event's own time stamp in seconds,
+   from any zero point but one for keys and pointers; 0 when it has none. Only
+   the HP-75C uses it: keys typed apart that a slow host hands over together
+   stay apart in the calculator's time. Used up by that press, or by the
+   next np_tick when it met no key. */
+void np_input_time(np_app *a, double seconds);
 void np_key_identity(np_app *a, int source, int key, bool down);
 void np_pointer_id(np_app *a, unsigned id, int x, int y, bool down);
 /* True when (x, y) in skin coordinates is on a calculator key. */

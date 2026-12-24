@@ -3378,6 +3378,7 @@ faceCanvas.addEventListener('pointerdown', event => {
   if (event.pointerType === 'mouse' && event.button === 2) {
     /* Emu48-style right click: latch the key down (keyboard-mapping.md). */
     const point = canvasPoint(event);
+    cCall('input_time', event.timeStamp);
     if (cCall('pointer_latch', point.x, point.y)) event.preventDefault();
     return;
   }
@@ -3398,6 +3399,7 @@ faceCanvas.addEventListener('pointerdown', event => {
     return;
   }
   if (cCall('power_switch_at', point.x, point.y)) sliders.add(event.pointerId);
+  cCall('input_time', event.timeStamp);
   cCall('pointer_id', slot, point.x, point.y, 1);
   if (event.pointerType !== 'mouse')
     armLongPress(event.pointerId, slot, LONG_PRESS_MS, 0);
@@ -3583,6 +3585,7 @@ window.addEventListener('keydown', event => {
       keyboardIdentities.set(identity, keyboardIdentities.size + 1);
     const source = keyboardIdentities.get(identity);
     keyboardOwners.set(identity, source);
+    cCall('input_time', event.timeStamp);
     cCall('key_identity', source, chord, 1);
     return;
   }
@@ -3596,6 +3599,7 @@ window.addEventListener('keydown', event => {
       keyboardIdentities.set(identity, keyboardIdentities.size + 1);
     const source = keyboardIdentities.get(identity);
     keyboardOwners.set(identity, source);
+    cCall('input_time', event.timeStamp);
     cCall('key_identity', source, modifier, 1);
     return;
   }
@@ -3611,6 +3615,7 @@ window.addEventListener('keydown', event => {
     keyboardIdentities.set(identity, keyboardIdentities.size + 1);
   const source = keyboardIdentities.get(identity);
   keyboardOwners.set(identity, source);
+  cCall('input_time', event.timeStamp);
   cCall('key_identity', source, key, 1);
 });
 /* A paste message goes away at the next key press, or after the time the

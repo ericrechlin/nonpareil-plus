@@ -3992,6 +3992,13 @@ target_include_directories(np-hp75-core-test PRIVATE src)
 add_test(NAME hp75-core COMMAND np-hp75-core-test)
 set_tests_properties(hp75-core PROPERTIES SKIP_RETURN_CODE 77
   ENVIRONMENT "HP75_ROM_DIR=${CMAKE_SOURCE_DIR}/roms/hp75")
+# Keys as far apart as they were typed, on a host that stood still too.
+add_executable(np-hp75-typing-test tests/hp75_typing.c)
+target_link_libraries(np-hp75-typing-test PRIVATE nonpareil_core m)
+if(EXISTS "${CMAKE_SOURCE_DIR}/build/all-calculators/75c-adaptive/75c.kml")
+  add_test(NAME hp75-typing COMMAND np-hp75-typing-test
+    "${CMAKE_SOURCE_DIR}/build/all-calculators/75c-adaptive/75c.kml")
+endif()
 add_executable(np-hp75-app-test tests/hp75_app.c)
 target_link_libraries(np-hp75-app-test PRIVATE nonpareil_core)
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT ANDROID)

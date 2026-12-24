@@ -202,6 +202,9 @@ int lite_mapped(int key) {
 }
 
 EMSCRIPTEN_KEEPALIVE
+void lite_input_time(double ms) { np_input_time(app, ms / 1000); }
+
+EMSCRIPTEN_KEEPALIVE
 void lite_key(int source, int key, int down) {
   if (down || np_has_rollover(app))
     np_key_identity(app, source, key, down);

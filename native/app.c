@@ -984,6 +984,15 @@ static void advance_for_key(np_app *a, unsigned cycles) {
   advance(a, cycles);
   clocks_real_time(a, real_time);
 }
+void np_input_time(np_app *a, double seconds) {
+  if (a) a->input_time = isfinite(seconds) && seconds > 0 ? seconds : 0;
+}
+/* The HP-75C's next key takes the time of the press (np_input_time); `repeat`
+   is the host key it repeats, or 0. */
+static void hp75_key_time(np_app *a, int repeat) {
+  capricorn_key_time(a->sim, a->input_time, a->speed_ratio, repeat);
+  a->input_time = 0;
+}
 static void key_start(np_app *a, int key) {
   if (a->has_released) {
     uint64_t now = sim_get_cycle_count(a->sim);
@@ -995,6 +1004,7 @@ static void key_start(np_app *a, int key) {
   a->pressed = key;
   a->key_started = sim_get_cycle_count(a->sim);
   a->dirty = true;
+  if (np_is_hp75(a)) hp75_key_time(a, 0);
   sim_key(a->sim, key, true);
 }
 static void key_end(np_app *a) {
@@ -1117,6 +1127,7 @@ static void rollover_promote(np_app *a) {
     if (i == a->held_input_count || a->rollover_clock - a->held_input[i].at < 0.15) return;
     while (a->deferred_input_count && a->deferred_input[0].source == source) {
       int key = a->deferred_input[0].key;
+      a->input_time = a->deferred_input[0].time;
       memmove(&a->deferred_input[0], &a->deferred_input[1], --a->deferred_input_count * sizeof a->deferred_input[0]);
       hold_now(a, source, key);
     }
@@ -1129,6 +1140,7 @@ static void rollover_flush(np_app *a) {
     if (source_held(a, waits) || deferred_source(a, waits)) return;
     while (a->deferred_input_count && a->deferred_input[0].source == source) {
       int key = a->deferred_input[0].key;
+      a->input_time = a->deferred_input[0].time;
       memmove(&a->deferred_input[0], &a->deferred_input[1], --a->deferred_input_count * sizeof a->deferred_input[0]);
       hold_now(a, source, key);
     }
@@ -1151,6 +1163,7 @@ static void release_source(np_app *a, int source) {
       if (a->deferred_input[i].source != source) { ++i; continue; }
       int key = a->deferred_input[i].key;
       waits = a->deferred_input[i].waits_on;
+      a->input_time = a->deferred_input[i].time;
       memmove(&a->deferred_input[i], &a->deferred_input[i + 1],
               (--a->deferred_input_count - i) * sizeof a->deferred_input[0]);
       hold_now(a, source, key);
@@ -1205,6 +1218,7 @@ static void hold_source(np_app *a, int source, int key) {
     unsigned n = a->deferred_input_count;
     if (n < sizeof a->deferred_input / sizeof a->deferred_input[0]) {
       a->deferred_input[n].source = source; a->deferred_input[n].key = key; a->deferred_input[n].waits_on = waits;
+      a->deferred_input[n].time = a->input_time;
       a->deferred_input_count = n + 1;
     }
     return;
@@ -1597,6 +1611,7 @@ static void hp75_blink_tick(np_app *a);
 static void hp75_auto(np_app *a, double seconds);
 static void tick_run(np_app *a, double seconds);
 void np_tick(np_app *a, double seconds) {
+  if (a) a->input_time = 0;   /* its press met no key of the HP-75C */
   tick_run(a, seconds);
   /* again after the slice ran: a clock prompt or EDIT prompt it brought is
      answered before anything paints it */
@@ -2879,13 +2894,18 @@ static bool hp75_type(np_app *a, int source, int key, bool down) {
   if (down) {
     int code = hp75_host_code(key);
     if (code) {
+      bool repeat = false;
+      for (unsigned i = 0; i < a->hp75_typed_count; i++) repeat |= a->hp75_typed[i].source == source;
       capricorn_cold_start_done(a->sim);   /* the user answers the prompt */
+      hp75_key_time(a, repeat ? source : 0);
       capricorn_type(a->sim, code);
     }
     hp75_typed_hold(a, source, code);
     a->dirty = true;
-  } else
+  } else {
+    capricorn_key_up(a->sim, source);
     hp75_typed_drop(a, source);
+  }
   return true;
 }
 

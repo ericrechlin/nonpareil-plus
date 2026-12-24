@@ -166,6 +166,8 @@ static native int hostClocks(int change);   /* np_hp41/hp75_set_host_clock; bits
  static native boolean pointerHold(long h,int id);
  static native void releaseInput(long h);
  static native void keyIdentity(long h,int source,int key,boolean down);
+ /** When the next press was made (its event's time, ms); 0: not known. */
+ static native void inputTime(long h,long ms);
  static native void pause(long h,boolean paused);
  static native boolean timeModule(long h);
  static native boolean clocksActivated(long h);   /* np_clocks_activated: the clock from the computer */
@@ -5257,6 +5259,7 @@ void forgetPaperCaches(){if(paperFontLayer!=null)paperFontLayer.recycle();paperF
    int id=pendingSecond;pendingSecond=-1;
    if(handle==0||pinching)return;
    if(pointOnKey(handle,pendingSecondX,pendingSecondY)){pausedNotice();keyHaptic(this);}
+   inputTime(handle,secondDownAt);
    pointerId(handle,id,pendingSecondX,pendingSecondY,true);
    armLongPress(id);
   }
@@ -5287,6 +5290,7 @@ void forgetPaperCaches(){if(paperFontLayer!=null)paperFontLayer.recycle();paperF
    if(handle==0)return;
    if(pointOnKey(handle,pendingX,pendingY)){pausedNotice();keyHaptic(this);}
    if(rollover(handle)){
+    inputTime(handle,keyDownAt);
     pointerId(handle,pendingId,pendingX,pendingY,true);
     // The long-press latch still counts 500 ms from the touch.
     armLongPress(pendingId,keyDownAt+500,0);
@@ -5446,6 +5450,7 @@ void forgetPaperCaches(){if(paperFontLayer!=null)paperFontLayer.recycle();paperF
    if(late&&e.getRepeatCount()>0)return;
    if(e.getRepeatCount()==0)hostUp(source);
    if(hostKeys.indexOfKey(source)<0){hostKeys.put(source,key);hostKeysAt.put(source,e.getDownTime());}
+   inputTime(handle,e.getEventTime());
    keyIdentity(handle,source,hostKeys.get(source),true);
    if(late){
     long down=e.getDownTime();

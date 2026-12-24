@@ -366,6 +366,7 @@ canvas.addEventListener("pointerdown", event => {
   canvas.setPointerCapture(event.pointerId);
   event.preventDefault();
   if (paper) return;
+  engine._lite_input_time(event.timeStamp);
   engine._lite_pointer(source, x, y, 1);
   changed();
 });
@@ -412,6 +413,7 @@ document.addEventListener("keydown", event => {
   let source = 1;
   while (used.has(source)) source++;
   keys.set(event.code, {source, code});
+  engine._lite_input_time(event.timeStamp);
   engine._lite_key(source, code, 1);
   changed();
 });

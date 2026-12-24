@@ -39,6 +39,9 @@ typedef struct {
   char rom_error[200];
   bool shift_latch, ctl_latch;  /* SHIFT and CTL clicked on a face */
   bool shift_held, ctl_held;    /* held down (pointer or PC keyboard) */
+  /* when the next key was typed, in the host's event time, and at what speed
+     (capricorn_key_time); when the last one was. 0: not known */
+  double key_time, key_speed, last_key_time;
   double cycle_seconds;         /* real time per simulator cycle */
   bool real_time;                /* the host advances the timer (capricorn_set_real_time) */
   uint32_t slice_left;           /* cycles until the next slice (execute_cycle) */
@@ -113,6 +116,13 @@ capricorn_reg_t *capricorn_reg(struct sim_t *sim);
 bool capricorn_display(struct sim_t *sim, hp75_display_t *d);
 /* A face key (keymap.md code) pressed or released. */
 void capricorn_key(struct sim_t *sim, int code, bool down);
+/* Before a key: when it was typed (seconds of the host's event clock, any
+   zero point; 0 when not known), the speed set, and for a repeat of a key
+   held down its host source, else 0. The key goes to the ROM no sooner after
+   the one before it than it was typed, in the HP-75's own time. */
+void capricorn_key_time(struct sim_t *sim, double time, double speed, int repeat);
+/* That host key went up: its repeats still waiting are dropped. */
+void capricorn_key_up(struct sim_t *sim, int source);
 /* A character typed on the PC keyboard: Emu75's key-buffer path. */
 void capricorn_type(struct sim_t *sim, int hp75_code);
 /* A cold start since the last restored state, face key or call to

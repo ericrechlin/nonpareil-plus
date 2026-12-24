@@ -141,6 +141,18 @@ typedef struct hp75 {
   /* keyboard (Emu75 pushes keys into the ROM's key buffer) */
   int keyq[HP75_KEYQ];
   int keyq_head, keyq_tail;
+  /* Each queued key's gap: the time from the key before it as they were
+     typed, in cycles (0: none known). It goes to the ROM no sooner after
+     that key, so a slow host pushes no keys together that were typed apart
+     (the ROM drops one that comes while it works on a line). And the host
+     key a repeat comes from (0: a press of its own). */
+  uint32_t keyq_gap[HP75_KEYQ];
+  int keyq_repeat[HP75_KEYQ];
+  uint32_t key_gap;           /* both for the next key queued */
+  int key_repeat;
+  uint64_t key_now, key_last; /* the host's cycle count: now, and as the last
+                                 key was handed over */
+  bool key_wait_known;        /* the system ROM has the key wait loop we know */
 
   /* timer (HP-75 counts 2^-14 s units) */
   double timer_frac;
@@ -272,6 +284,12 @@ bool hp75_slice_step(hp75_t *m);
 /* Keyboard: HP-75 key-buffer codes (ASCII, 0x80.. function keys). */
 void hp75_key(hp75_t *m, int code);
 bool hp75_key_pending(const hp75_t *m);
+/* Host key `source` went up: its repeats still queued go, its press stays. */
+void hp75_key_drop_repeats(hp75_t *m, int source);
+/* For the slices of an HP-75 that is off. Keys typed for a time after it
+   went off are dropped, as it would not have seen them; ATTN among them turns
+   it on (true), and the keys after it stay. */
+bool hp75_keys_while_off(hp75_t *m);
 /* A physical key (matrix code from keymap.md, 0x00-0x7F) with the SHIFT
    and CTL lines: goes through the ROM's own keyboard interrupt routine
    (KEYSRV, vector 0x0004), which translates it as the HP-75 does. */

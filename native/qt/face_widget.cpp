@@ -511,6 +511,7 @@ void FaceWidget::mousePressEvent(QMouseEvent *e) {
   if (clickCardBand(e->position().toPoint())) return;
   const QPoint p = toCore(e->position());
   pressing_ = true;
+  npq_input_time(app_, double(e->timestamp()));
   npq_pointer(app_, p.x(), p.y(), true);
   setFocus();
 }
@@ -590,6 +591,7 @@ void FaceWidget::keyPressEvent(QKeyEvent *e) {
   emit userInput();
   const int source = keySource(e);
   down_.insert(source, host);
+  npq_input_time(app_, double(e->timestamp()));
   npq_key(app_, source, host, true);
   e->accept();
 }

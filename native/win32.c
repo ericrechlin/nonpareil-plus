@@ -2759,7 +2759,17 @@ static bool state_open(HWND w,const char *path) {
   return true;
 }
 
+/* When a press was made, for np_input_time: its message's time. A character is
+   posted only as its WM_KEYDOWN is handled, so it has that one's. */
+static void press_time(UINT msg) {
+  static double key_time;
+  if (msg == WM_KEYDOWN) key_time = (DWORD)GetMessageTime() / 1000.0;
+  if (msg == WM_KEYDOWN || msg == WM_CHAR) np_input_time(app, key_time);
+  else if (msg == WM_LBUTTONDOWN || msg == WM_RBUTTONDOWN)
+    np_input_time(app, (DWORD)GetMessageTime() / 1000.0);
+}
 static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
+  press_time(msg);
   /* What opens a calculator or lists the catalog needs the startup read of it to be done. */
   if(known_thread&&(msg==WM_COMMAND||msg==WM_COPYDATA||msg==WM_DROPFILES||msg==WM_INITMENUPOPUP))known_join();
   switch (msg) {

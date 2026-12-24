@@ -184,6 +184,7 @@ bool npq_is_hp75(const npq_app *a) { return np_is_hp75(CAPP(a)); }
 
 void npq_tick(npq_app *a, double seconds) { np_tick(APP(a), seconds); }
 void npq_pointer(npq_app *a, int x, int y, bool down) { np_pointer(APP(a), x, y, down); }
+void npq_input_time(npq_app *a, double ms) { np_input_time(APP(a), ms / 1000); }
 void npq_key(npq_app *a, int source, int host, bool down) { np_key_identity(APP(a), source, host, down); }
 void npq_key_release(npq_app *a, int source) {
   if (np_has_rollover(APP(a))) np_key_identity(APP(a), source, 0, false);

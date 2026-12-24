@@ -881,6 +881,9 @@ JNIEXPORT jboolean JNICALL JNI(debugAction)(JNIEnv *e,jclass c,jlong h,jboolean 
 JNIEXPORT void JNICALL JNI(releaseInput)(JNIEnv *e, jclass c, jlong h) {
   np_release((np_app *)(intptr_t)h);
 }
+JNIEXPORT void JNICALL JNI(inputTime)(JNIEnv *e, jclass c, jlong h, jlong ms) {
+  np_input_time((np_app *)(intptr_t)h, (double)ms / 1000);
+}
 JNIEXPORT void JNICALL JNI(keyIdentity)(JNIEnv *e, jclass c, jlong h, jint source,
                                       jint key, jboolean down) {
   if (down) cancel_paste((np_app *)(intptr_t)h);

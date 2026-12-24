@@ -93,6 +93,20 @@ static void set_err(char *err, size_t errlen, const char *msg, const char *arg)
     snprintf(err, errlen, msg, arg ? arg : "");
 }
 
+/* The system ROM's one loop that waits for a key, and the routine around it
+   (0755-07A2): once KEYHIT's flag is set, the loop is left only to fetch
+   that key. */
+#define KEY_WAIT_FIRST 0x0763
+#define KEY_WAIT_LAST 0x0785
+#define KEY_WAIT_SUM UINT32_C(0x13731a52)   /* FNV-1a of 0755-07A2 */
+static uint32_t key_wait_sum(const hp75_t *m)
+{
+  uint32_t h = UINT32_C(0x811c9dc5);
+  for (int i = 0x0755; i < 0x07a3; i++)
+    h = (h ^ m->sysrom[i]) * UINT32_C(0x01000193);
+  return h;
+}
+
 bool hp75_load_sysrom(hp75_t *m, const uint8_t *data, size_t len,
                       const uint8_t *basrom, size_t baslen, char *err,
                       size_t errlen)
@@ -124,6 +138,7 @@ bool hp75_load_sysrom(hp75_t *m, const uint8_t *data, size_t len,
   tab_seg[6] = m->ram_module ? m->ram + 0x4000 : NULL;
   tab_seg[3] = NULL;
   m->rom_loaded = true;
+  m->key_wait_known = key_wait_sum(m) == KEY_WAIT_SUM;
   hp75_fetch_invalidate();
   return true;
 }
@@ -400,6 +415,7 @@ void hp75_wake(hp75_t *m)
   i = *ptr;
   *ptr = (i & 0xbf) | 0x20; // fully awake
 
+  m->key_last = m->key_now;   /* the ATTN that did it */
   m->deep_sleep = false;
   m->light_sleep = false;
 }
@@ -542,16 +558,84 @@ static bool is_attn(int k)
 void hp75_key(hp75_t *m, int code)
 {
   int next = (m->keyq_tail + 1) % HP75_KEYQ;
+  uint32_t gap = m->key_gap;
+  int repeat = m->key_repeat;
+  m->key_gap = 0;
+  m->key_repeat = 0;
   if (code <= 0)
     return;
   if (next == m->keyq_head) {
-    /* full: ATTN takes the place of the newest key */
-    if (is_attn(code))
-      m->keyq[(m->keyq_tail + HP75_KEYQ - 1) % HP75_KEYQ] = code;
+    /* full: ATTN takes the place of the newest key, any other is lost;
+       its gap stays, or the next key would come too early */
+    int newest = (m->keyq_tail + HP75_KEYQ - 1) % HP75_KEYQ;
+    m->keyq_gap[newest] += gap;
+    if (is_attn(code)) {
+      m->keyq[newest] = code;
+      m->keyq_repeat[newest] = repeat;
+    }
     return;
   }
   m->keyq[m->keyq_tail] = code;
+  m->keyq_gap[m->keyq_tail] = gap;
+  m->keyq_repeat[m->keyq_tail] = repeat;
   m->keyq_tail = next;
+}
+
+/* Keep the queued key at `from` as the one at `to` (never behind it). */
+static void keyq_move(hp75_t *m, int to, int from)
+{
+  m->keyq[to] = m->keyq[from];
+  m->keyq_gap[to] = m->keyq_gap[from];
+  m->keyq_repeat[to] = m->keyq_repeat[from];
+}
+
+void hp75_key_drop_repeats(hp75_t *m, int source)
+{
+  int to = m->keyq_head;
+  uint32_t gone = 0;   /* a dropped key's gap goes to the key after it */
+  if (!source)
+    return;
+  for (int i = m->keyq_head; i != m->keyq_tail; i = (i + 1) % HP75_KEYQ) {
+    if (m->keyq_repeat[i] == source) {
+      gone += m->keyq_gap[i];
+      continue;
+    }
+    keyq_move(m, to, i);
+    m->keyq_gap[to] += gone;
+    gone = 0;
+    to = (to + 1) % HP75_KEYQ;
+  }
+  m->keyq_tail = to;
+}
+
+/* The cycles since the last key was handed over (a restored state can set
+   the count back). */
+static uint64_t key_elapsed(const hp75_t *m)
+{
+  return m->key_now >= m->key_last ? m->key_now - m->key_last : UINT64_MAX;
+}
+
+bool hp75_keys_while_off(hp75_t *m)
+{
+  int to = m->keyq_head;
+  uint64_t due = 0, elapsed = key_elapsed(m);
+  bool on = false;
+  for (int i = m->keyq_head; i != m->keyq_tail; i = (i + 1) % HP75_KEYQ) {
+    int k = m->keyq[i];
+    due += m->keyq_gap[i];
+    if (!on && due > elapsed) {   /* typed for a time after it went off */
+      on = is_attn(k & ~0x300);   /* turns it on with SHIFT or CTL too */
+      continue;
+    }
+    keyq_move(m, to, i);
+    if (!on)
+      m->keyq_gap[to] = 0;   /* its time has come: the ROM did not take it */
+    to = (to + 1) % HP75_KEYQ;
+  }
+  m->keyq_tail = to;
+  if (on)
+    hp75_wake(m);
+  return on;
 }
 
 void hp75_phys_key(hp75_t *m, int phys, bool shift, bool ctl)
@@ -562,6 +646,17 @@ void hp75_phys_key(hp75_t *m, int phys, bool shift, bool ctl)
 }
 
 bool hp75_key_pending(const hp75_t *m) { return m->keyq_head != m->keyq_tail; }
+
+/* The key at the head may go to the ROM: the gap it was typed with has
+   passed, or the ROM waits for a key with none there and cannot drop it. */
+static bool key_due(const hp75_t *m)
+{
+  if (key_elapsed(m) >= m->keyq_gap[m->keyq_head])
+    return true;
+  uint16_t pc = regCPU.reg.pc;
+  return m->key_wait_known && !fdiag && pc >= KEY_WAIT_FIRST &&
+         pc <= KEY_WAIT_LAST && !(*MK_FP75(0x8284) & 1);
+}
 
 /* The ROM takes typed keys in its line editor (at the prompt, in INPUT and
    AUTO), called only by JSB =06C9 at 415B: the return address 415E is on the
@@ -582,18 +677,31 @@ static bool rom_edits_line(hp75_t *m)
 
 /* ATTN must not wait behind keys the ROM does not take: a running program
    leaves the first one in KEYHIT (SVCWRD bit 0 stays set), and nothing could
-   stop it. Drop the keys before the last ATTN then; while the ROM edits a
+   stop it. Drop the keys before the last ATTN whose time has come then; while the ROM edits a
    line it takes them all, in order. */
 static void attn_first(hp75_t *m)
 {
+  uint64_t due = 0, elapsed = key_elapsed(m);
   int attn = -1;
   if (fdiag || !(*MK_FP75(0x8284) & 1))
     return;
-  for (int i = m->keyq_head; i != m->keyq_tail; i = (i + 1) % HP75_KEYQ)
+  for (int i = m->keyq_head; i != m->keyq_tail; i = (i + 1) % HP75_KEYQ) {
+    due += m->keyq_gap[i];
+    if (due > elapsed)
+      break;
     if (is_attn(m->keyq[i]))
       attn = i;
-  if (attn >= 0 && attn != m->keyq_head && !rom_edits_line(m))
+  }
+  if (attn >= 0 && attn != m->keyq_head && !rom_edits_line(m)) {
     m->keyq_head = attn;
+    m->keyq_gap[attn] = 0;
+  }
+}
+
+static void key_taken(hp75_t *m)
+{
+  m->keyq_head = (m->keyq_head + 1) % HP75_KEYQ;
+  m->key_last = m->key_now;
 }
 
 /* Emu75 traite_touche: hand the next key to the ROM. Returns the key
@@ -605,7 +713,7 @@ static int traite_touche(void)
   int k;
 
   attn_first(m);
-  if (m->keyq_head == m->keyq_tail)
+  if (m->keyq_head == m->keyq_tail || !key_due(m))
     return 0;
   k = m->keyq[m->keyq_head];
 
@@ -618,7 +726,7 @@ static int traite_touche(void)
     ptr = MK_FP75(0xFF02);
     if ((*ptr & 0x20) || (!fdiag && (!fintr || !(*ptr & 2))))
       return 0; /* keep it until the ROM takes keys */
-    m->keyq_head = (m->keyq_head + 1) % HP75_KEYQ;
+    key_taken(m);
     regKey = ((k & 0x7f) * 2) + 1;
     *ptr = (*ptr & ~0x0c) | 0x20 | ((k & 0x100) ? 0 : 0x04) |
            ((k & 0x200) ? 0 : 0x08);
@@ -629,7 +737,7 @@ static int traite_touche(void)
 
   // v1.1
   if (fdiag) {
-    m->keyq_head = (m->keyq_head + 1) % HP75_KEYQ;
+    key_taken(m);
     // put physical key into regKey
     k = toPhyKey(k);
     if (k) {
@@ -643,7 +751,7 @@ static int traite_touche(void)
   // push key if intr enabled (Emu75 keeps it pending otherwise)
   if (fintr) {
     if (push_key(k) == 0) {
-      m->keyq_head = (m->keyq_head + 1) % HP75_KEYQ;
+      key_taken(m);
       return k;
     }
   }

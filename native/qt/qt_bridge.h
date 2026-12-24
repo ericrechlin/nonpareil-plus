@@ -97,6 +97,7 @@ void npq_tick(npq_app *a, double seconds);
 void npq_pointer(npq_app *a, int x, int y, bool down);
 /* A host key (native/keymap.h NP_HOST_* or a character) from the keyboard `source` (the scan code plus
    0x10000), up when `down` is false. */
+void npq_input_time(npq_app *a, double ms);         /* the next press's own time stamp (np_input_time) */
 void npq_key(npq_app *a, int source, int host, bool down);
 void npq_key_release(npq_app *a, int source);       /* the key `source` came up */
 bool npq_host_key_mapped(npq_app *a, int host);

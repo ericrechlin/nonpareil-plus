@@ -502,6 +502,9 @@ EMSCRIPTEN_KEEPALIVE
 int npw_rollover(void) { return np_has_rollover(app); }
 
 EMSCRIPTEN_KEEPALIVE
+void npw_input_time(double ms) { np_input_time(app, ms / 1000); }
+
+EMSCRIPTEN_KEEPALIVE
 void npw_key_identity(int source, int key, int down) {
   if (down || np_has_rollover(app)) np_key_identity(app, source, key, down != 0);
   else np_release(app);
