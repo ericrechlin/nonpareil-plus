@@ -2835,7 +2835,12 @@ static bool apply_colors(const np_overlay *o, const np_face *face, np_face_layou
 }
 
 bool np_overlay_apply(const np_overlay *o, const np_face *face, np_face_layout *L) {
+#ifdef NP_LITE_CORE                  /* Lite has no overlays (np_overlay_restore): keeps its pages small */
+  (void)face; (void)L;
+  return !o;
+#else
   return apply_colors(o, face, L, true);
+#endif
 }
 
 bool np_overlay_apply_unfitted(const np_overlay *o, const np_face *face, np_face_layout *L) {
