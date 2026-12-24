@@ -27,9 +27,9 @@ def library(page):
 
 
 def programs_fetched(page):
-    """Every programs/ file the page fetched since it loaded."""
+    """Every programs/ file the page fetched since it loaded, without a packaged page's ?v=HASH."""
     return page.evaluate("performance.getEntriesByType('resource').map(e => e.name)"
-                         ".filter(n => n.includes('/programs/')).map(n => n.split('/programs/')[1])")
+                         ".filter(n => n.includes('/programs/')).map(n => n.split('/programs/')[1].split('?')[0])")
 
 
 def shown(page):
