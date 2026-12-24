@@ -1,0 +1,1190 @@
+# Voyager landscape case, measured in tenths of a millimeter.
+face 1
+size 1289 797
+aspect free
+stretch-controls
+overlay-scale 2.277143
+background #1b1b1b
+
+# The case wraps around the two aluminum panels.
+rect 0 0 1289 797 radius 13 gradient #564f50 #171619 texture grain 22 6 5917 adaptive
+rect 3 2 1283 791 radius 11 gradient #393639 #252326 texture grain 22 6 5917 adaptive
+rect 9 2 1271 788 radius 7 gradient #3c393b #2c2a2d texture grain 22 6 5917 adaptive
+# The top and front planes share their break heights with the aluminum fold
+# and the wordmark. Their outlines are symmetric around x = 644.5.
+path #302d30 texture grain 19 6 5917 adaptive M 3 28 L 3 13 Q 3 2 14 2 L 1275 2 Q 1286 2 1286 13 L 1286 28 L 3 28
+path #393639 texture grain 13 6 5917 adaptive M 3 759 L 1286 759 L 1286 782 Q 1286 794 1274 794 L 15 794 Q 3 794 3 782 L 3 759
+
+# Upper aluminum, with a shallow fold below the top edge.
+rect 47 0 1195 222 radius 5 fill #252327
+rect 49 1 1191 218 radius 3 gradient #cac9cc #e0e0e0 horizontal texture brushed 0 11 1 4202
+rect 49 1 1191 27 radius 3 gradient #929098 #acabb0 horizontal texture brushed 0 9 1 4202
+rect 49 28 1191 2 gradient #adabb0 #d9d8dc horizontal
+line 50 218 1239 218 1 #a19fa4
+
+# The dark finish carries through the lower bezel and behind the wordmark.
+color keyboard_metal #dfdcdf
+rect 42 231 1205 547 radius 8 gradient #141416 #242225
+rect 48 237 1193 538 radius 7 gradient #28272a #323137
+rect 54 243 1181 525 radius 5 fill #323137
+tag panel
+rect 62 249 1165 501 radius 3 gradient #3d3c42 #323137
+# The top corners have a 1.5-unit radius. The lower curves turn into the
+# opening for the wordmark, whose outlines use the same metal finish.
+# The nameplate opening follows the wordmark horizontally.
+tag frame
+path keyboard_metal texture sheen 14 2 1501 phase shared M 55.5 243 L 1233.5 243 Q 1235 243 1235 244.5 L 1235 763 Q 1235 768 1230 768
+path+ anchor 101.91 - L 626 768 L 626 750
+path+ L 1224 750 Q 1227 750 1227 747 L 1227 250 Q 1227 249 1226 249 L 63 249 Q 62 249 62 250 L 62 747 Q 62 750 65 750
+path+ anchor 101.91 - L 87 750 L 87 768
+path+ L 59 768 Q 54 768 54 763 L 54 244.5 Q 54 243 55.5 243
+tag none
+
+# Untextured chrome lip and recessed LC glass.
+rect 200 47 676 140 radius 13 gradient #dcdbd8 #3b3b41 horizontal
+rect 204 49 671 135 radius 10 gradient #17181b #929194
+rect 209 54 662 129 radius 8 gradient #888991 #adadb4 horizontal
+# LCD glass. The inset contour steps farther from the top and right edges.
+color lcd #a5af91
+rect 232 55 614 127 radius 9 fill #585a56
+rect 232 56 613 126 radius 8.5 fill #60635d
+rect 232 57 612 125 radius 8 fill #6e7367
+rect 232 58 611 124 radius 7.5 fill #767b6d
+rect 232 59 610 123 radius 7 fill #7e8474
+rect 232.8 60 608.2 121.2 radius 6.5 fill #868d79
+rect 233.5 61 606.5 119.5 radius 6 fill #8d947f
+rect 234.2 62 604.8 117.8 radius 5.5 fill #939b83
+rect 235 63 603 116 radius 5 fill #98a187
+rect 235.8 64 601.2 114.2 radius 4.5 fill #9ca58a
+rect 236.6 65 599.4 112.4 radius 4 fill #9fa88c
+rect 237.4 66 597.6 110.6 radius 3.5 fill #a1ab8e
+rect 238.5 67.5 595 108 radius 3 fill #a3ad90
+rect 240.5 69.5 591 104 radius 3 fill lcd
+stretch-anchor 1171 102
+# Recessed badge. The smooth badge and its relief are generated over this well.
+rect 1122 54 98 97 radius 4 gradient #6c6a6a #e9e7e3
+rect 1124 55 94 94 radius 3.4 gradient #111013 #656365
+rect 1126 57 90 90 radius 2.8 fill #454344
+font regular "NonpareilHeros-10c.ttf"
+font bold "NonpareilHeros-Bold-10c.ttf"
+font medium "NonpareilHeros-Medium-10c.ttf"
+font book "NonpareilHeros-Book-10c.ttf"
+color emblem_panel #f3f3f4
+color lcd_ink #1c1d18
+color badge #202020
+color key_face #202020
+color white #f2f2ee
+color gold #ffbd4f
+color blue #7cb8f4
+color f_face #c68521
+color g_face #467ebe
+color dark_ink #151515
+color badge_shadow #565352
+color badge_highlight #fffdfb
+rect 1127.1 59.3 86.11 86.11 radius 3.445 fill #19181a
+rect 1127.945 58.945 86.11 86.11 radius 3.445 fill badge
+path badge_shadow uniform 1170.25 102.75 M 1201.3586 110.489 L 1171.994 110.489 L 1173.084 107.4588 C 1185.7498 106.6958 1191.3306 96.1446 1191.3306 87.9914 C 1191.3306 79.3368 1184.42 69.4178 1171.8414 69.178 L 1172.9096 66.1478 L 1201.9254 66.1478 C 1204.2362 66.1478 1206.3944 68.306 1206.3944 70.3334
+path+ L 1206.3944 104.3414 C 1206.3944 108.3308 1204.803 110.489 1201.3586 110.489 L 1201.3586 110.489
+path badge_shadow uniform 1170.25 102.75 M 1162.1186 110.489 L 1139.1414 110.489 C 1135.697 110.489 1134.1056 108.3308 1134.1056 104.3414 L 1134.1056 70.3334 C 1134.1056 68.306 1136.2638 66.1478 1138.5746 66.1478 L 1162.947 66.1478 L 1161.9442 69.1344 C 1154.6412 72.012 1149.0386 79.3368 1149.0386 87.9914
+path+ C 1149.0386 96.1446 1153.8346 104.058 1163.274 107.1754 L 1162.1186 110.489
+path badge_shadow uniform 1170.25 102.75 M 1170.8386 84.5906 C 1170.5552 85.4626 1166.5222 96.7768 1166.5222 96.7768 L 1161.8134 96.7768 L 1167.0018 82.1926 L 1164.4076 82.1926 L 1159.2192 96.7768 L 1154.663 96.7768 L 1165.563 66.1696
+path+ L 1170.1192 66.1696 L 1165.3232 79.642 L 1168.724 79.642 C 1170.359 79.642 1171.5144 80.841 1171.5144 82.2362 C 1171.5144 82.912 1171.0348 84.0674 1170.8386 84.5906 L 1170.8386 84.5906
+path badge_shadow uniform 1170.25 102.75 M 1186.055 84.547 C 1185.7498 85.419 1183.0684 92.9836 1182.5888 94.2916 C 1182.1092 95.5778 1181.4334 97.4526 1179.2316 97.4526 L 1174.1086 97.4526 L 1169.3998 110.489 L 1164.691 110.489 L 1175.6782 79.642 L 1183.9404 79.642
+path+ C 1185.51 79.642 1186.709 80.841 1186.709 82.2362 C 1186.709 82.8248 1186.382 83.6314 1186.055 84.547 M 1179.515 82.1926 L 1175.0024 94.902 L 1177.5966 94.902 L 1182.1092 82.1926 L 1179.515 82.1926
+rect 1134.0838 114.3694 72.3324 24.5468 radius 5.1666 fill badge_shadow uniform 1170.25 102.75
+path badge_highlight uniform 1171.75 101.25 M 1202.8586 108.989 L 1173.494 108.989 L 1174.584 105.9588 C 1187.2498 105.1958 1192.8306 94.6446 1192.8306 86.4914 C 1192.8306 77.8368 1185.92 67.9178 1173.3414 67.678 L 1174.4096 64.6478 L 1203.4254 64.6478 C 1205.7362 64.6478 1207.8944 66.806 1207.8944 68.8334
+path+ L 1207.8944 102.8414 C 1207.8944 106.8308 1206.303 108.989 1202.8586 108.989 L 1202.8586 108.989
+path badge_highlight uniform 1171.75 101.25 M 1163.6186 108.989 L 1140.6414 108.989 C 1137.197 108.989 1135.6056 106.8308 1135.6056 102.8414 L 1135.6056 68.8334 C 1135.6056 66.806 1137.7638 64.6478 1140.0746 64.6478 L 1164.447 64.6478 L 1163.4442 67.6344 C 1156.1412 70.512 1150.5386 77.8368 1150.5386 86.4914
+path+ C 1150.5386 94.6446 1155.3346 102.558 1164.774 105.6754 L 1163.6186 108.989
+path badge_highlight uniform 1171.75 101.25 M 1172.3386 83.0906 C 1172.0552 83.9626 1168.0222 95.2768 1168.0222 95.2768 L 1163.3134 95.2768 L 1168.5018 80.6926 L 1165.9076 80.6926 L 1160.7192 95.2768 L 1156.163 95.2768 L 1167.063 64.6696
+path+ L 1171.6192 64.6696 L 1166.8232 78.142 L 1170.224 78.142 C 1171.859 78.142 1173.0144 79.341 1173.0144 80.7362 C 1173.0144 81.412 1172.5348 82.5674 1172.3386 83.0906 L 1172.3386 83.0906
+path badge_highlight uniform 1171.75 101.25 M 1187.555 83.047 C 1187.2498 83.919 1184.5684 91.4836 1184.0888 92.7916 C 1183.6092 94.0778 1182.9334 95.9526 1180.7316 95.9526 L 1175.6086 95.9526 L 1170.8998 108.989 L 1166.191 108.989 L 1177.1782 78.142 L 1185.4404 78.142
+path+ C 1187.01 78.142 1188.209 79.341 1188.209 80.7362 C 1188.209 81.3248 1187.882 82.1314 1187.555 83.047 M 1181.015 80.6926 L 1176.5024 93.402 L 1179.0966 93.402 L 1183.6092 80.6926 L 1181.015 80.6926
+rect 1135.5838 112.8694 72.3324 24.5468 radius 5.1666 fill badge_highlight uniform 1171.75 101.25
+path emblem_panel uniform 1171 102 M 1202.1086 109.739 L 1172.744 109.739 L 1173.834 106.7088 C 1186.4998 105.9458 1192.0806 95.3946 1192.0806 87.2414 C 1192.0806 78.5868 1185.17 68.6678 1172.5914 68.428 L 1173.6596 65.3978 L 1202.6754 65.3978 C 1204.9862 65.3978 1207.1444 67.556 1207.1444 69.5834
+path+ L 1207.1444 103.5914 C 1207.1444 107.5808 1205.553 109.739 1202.1086 109.739 L 1202.1086 109.739
+path emblem_panel uniform 1171 102 M 1162.8686 109.739 L 1139.8914 109.739 C 1136.447 109.739 1134.8556 107.5808 1134.8556 103.5914 L 1134.8556 69.5834 C 1134.8556 67.556 1137.0138 65.3978 1139.3246 65.3978 L 1163.697 65.3978 L 1162.6942 68.3844 C 1155.3912 71.262 1149.7886 78.5868 1149.7886 87.2414
+path+ C 1149.7886 95.3946 1154.5846 103.308 1164.024 106.4254 L 1162.8686 109.739
+path emblem_panel uniform 1171 102 M 1171.5886 83.8406 C 1171.3052 84.7126 1167.2722 96.0268 1167.2722 96.0268 L 1162.5634 96.0268 L 1167.7518 81.4426 L 1165.1576 81.4426 L 1159.9692 96.0268 L 1155.413 96.0268 L 1166.313 65.4196
+path+ L 1170.8692 65.4196 L 1166.0732 78.892 L 1169.474 78.892 C 1171.109 78.892 1172.2644 80.091 1172.2644 81.4862 C 1172.2644 82.162 1171.7848 83.3174 1171.5886 83.8406 L 1171.5886 83.8406
+path emblem_panel uniform 1171 102 M 1186.805 83.797 C 1186.4998 84.669 1183.8184 92.2336 1183.3388 93.5416 C 1182.8592 94.8278 1182.1834 96.7026 1179.9816 96.7026 L 1174.8586 96.7026 L 1170.1498 109.739 L 1165.441 109.739 L 1176.4282 78.892 L 1184.6904 78.892
+path+ C 1186.26 78.892 1187.459 80.091 1187.459 81.4862 C 1187.459 82.0748 1187.132 82.8814 1186.805 83.797 M 1180.265 81.4426 L 1175.7524 94.152 L 1178.3466 94.152 L 1182.8592 81.4426 L 1180.265 81.4426
+rect 1134.8338 113.6194 72.3324 24.5468 radius 5.1666 fill emblem_panel uniform 1171 102
+# Eurostile Extended outlines with FreeType expansion (95, 80).
+# The number fits the same 65 × 19 unit ink box as the HP-15C.
+path badge M 1138.5 122.8331 L 1146.9094 116.5745 L 1151.1524 116.5745 L 1151.1524 135.2005 L 1146.7304 135.2005 L 1146.7304 121.2373 L 1141.2605 125.6257 L 1138.5 122.8331 M 1161.2232 116.4997 L 1166.0541 116.4249 L 1171.6263 116.5496 Q 1173.8245 116.5496 1175.1281 117.9459
+path+ Q 1176.4572 119.3173 1176.7384 121.0877 Q 1176.8662 121.8357 1176.8917 122.1598 Q 1177.0195 123.1572 1177.0195 123.8554 L 1177.0707 126.3738 Q 1177.0707 129.5404 1176.7128 131.3108 Q 1176.355 133.0562 1174.668 134.2031 Q 1173.0066 135.3501 1169.5815 135.3501 L 1165.773 135.3751 L 1161.76 135.3252 Q 1159.255 135.3252 1157.4659 134.4276 Q 1155.6766 133.505 1155.3188 131.8344 Q 1154.9865 130.1388 1154.8587 128.7924
+path+ L 1154.782 126.0995 L 1154.8075 123.3068 Q 1154.8075 122.2845 1155.191 120.4643 Q 1155.5999 118.6192 1157.1336 117.5719 Q 1158.6928 116.4997 1161.2232 116.4997 M 1162.2201 131.585 L 1165.8497 131.6349 L 1169.6326 131.5601 Q 1171.2173 131.5601 1171.6774 131.3108 Q 1172.1631 131.0365 1172.2653 130.2635 L 1172.4953 127.9446 L 1172.5465 125.7504
+path+ L 1172.4697 123.232 Q 1172.4697 122.2346 1172.1886 121.2373 Q 1172.0864 120.7386 1171.5496 120.5142 Q 1171.0384 120.2648 1169.786 120.2648 L 1166.0541 120.1651 L 1162.3479 120.2399 Q 1160.6608 120.2399 1160.1241 120.5391 Q 1159.6128 120.8134 1159.5362 121.5864 L 1159.3573 123.9801 L 1159.3062 126.0496 L 1159.5107 129.7648 Q 1159.6128 130.8619 1160.1753 131.236
+path+ Q 1160.7631 131.585 1162.2201 131.585 M 1196.6243 135.3003 L 1192.2534 135.3751 L 1190.3109 135.4 L 1186.4768 135.2255 Q 1180.8024 134.6769 1180.8024 129.4906 L 1180.7002 126.299 L 1180.7257 123.4814 Q 1180.7257 122.9827 1180.828 122.3344 Q 1180.9558 121.6612 1181.1347 120.7386 Q 1181.5181 118.694 1183.1795 117.6467 Q 1184.8665 116.5745 1187.4225 116.5745
+path+ L 1189.3396 116.4499 L 1191.5378 116.4249 L 1192.1512 116.4249 L 1194.6306 116.4 L 1197.0332 116.4748 Q 1197.979 116.4748 1199.8449 116.8738 Q 1201.7363 117.2478 1202.5031 118.8685 Q 1203.2955 120.4892 1203.2955 123.8803 L 1198.848 123.8803 L 1198.848 122.7333 Q 1198.848 121.736 1198.7713 121.2622 Q 1198.6947 120.7635 1198.5157 120.6388
+path+ Q 1198.3624 120.5142 1197.161 120.3396 Q 1196.4965 120.2648 1195.5763 120.215 Q 1194.6817 120.1651 1193.4548 120.1651 L 1190.6687 120.2399 L 1187.8571 120.3147 Q 1186.9624 120.3147 1186.4768 120.4643 Q 1186.0167 120.6139 1185.8634 120.8134 Q 1185.5566 121.1126 1185.4544 122.0102 Q 1185.3777 122.9079 1185.3266 123.5562 Q 1185.2755 124.1795 1185.2755 124.753 L 1185.2499 126.9971 Q 1185.2499 129.8895 1185.6589 130.7373
+path+ Q 1186.0678 131.5601 1188.1638 131.5601 L 1192.1512 131.61 L 1195.9597 131.5601 Q 1197.9534 131.5601 1198.439 131.236 Q 1198.9503 130.9118 1198.9503 129.3659 L 1198.9503 127.6953 L 1203.5 127.6953 Q 1203.5 132.3331 1202.1709 133.8291 Q 1200.8417 135.3003 1196.6243 135.3003
+stretch-anchor none
+tag wordmark
+stretch-anchor 101.91 759
+# The wordmark, outlined from Nonpareil Heros Bold so the lettering can use the keyboard ring’s sheen.
+path keyboard_metal texture sheen 14 2 1501 phase shared M 118.4618 769.2425 L 114.2468 769.2425 L 114.2468 759.9414 L 106.1258 759.9414 L 106.1258 769.2425 L 101.9108 769.2425 L 101.9108 748.7575 L 106.1258 748.7575 L 106.1258 756.4288 L 114.2468 756.4288 L 114.2468 748.7575 L 118.4618 748.7575 L 118.4618 769.2425 M 152.9813 769.2425 L 137.6667 769.2425
+path+ L 137.6667 748.7575 L 152.4755 748.7575 L 152.4755 752.27 L 141.8817 752.27 L 141.8817 756.9065 L 151.6887 756.9065 L 151.6887 760.4191 L 141.8817 760.4191 L 141.8817 765.73 L 152.9813 765.73 L 152.9813 769.2425 M 197.9768 748.7575 L 192.3005 769.2425 L 188.507 769.2425 L 185.0788 753.2535 L 181.7349 769.2425 L 177.9413 769.2425 L 172.1527 748.7575
+path+ L 176.6206 748.7575 L 179.796 764.1002 L 182.9713 748.7575 L 187.1301 748.7575 L 190.4459 764.1283 L 193.5089 748.7575 L 197.9768 748.7575 M 231.1996 769.2425 L 217.1776 769.2425 L 217.1776 748.7575 L 221.3926 748.7575 L 221.3926 765.73 L 231.1996 765.73 L 231.1996 769.2425 M 265.7091 769.2425 L 250.3945 769.2425 L 250.3945 748.7575 L 265.2033 748.7575
+path+ L 265.2033 752.27 L 254.6095 752.27 L 254.6095 756.9065 L 264.4165 756.9065 L 264.4165 760.4191 L 254.6095 760.4191 L 254.6095 765.73 L 265.7091 765.73 L 265.7091 769.2425 M 301.2973 752.27 L 295.312 752.27 L 295.312 769.2425 L 291.0969 769.2425 L 291.0969 752.27 L 284.8868 752.27 L 284.8868 748.7575 L 301.2973 748.7575 L 301.2973 752.27
+path+ M 336.8967 752.27 L 330.9114 752.27 L 330.9114 769.2425 L 326.6963 769.2425 L 326.6963 752.27 L 320.4862 752.27 L 320.4862 748.7575 L 336.8967 748.7575 L 336.8967 752.27 M 358.7415 759.0097 Q 358.7415 760.3167 357.814 761.2442 Q 356.8864 762.1717 355.5794 762.1717 Q 354.2724 762.1717 353.3449 761.2442 Q 352.4173 760.3167 352.4173 759.0097
+path+ Q 352.4173 757.7027 353.3449 756.7751 Q 354.2724 755.8476 355.5794 755.8476 Q 356.8864 755.8476 357.814 756.7751 Q 358.7415 757.7027 358.7415 759.0097 M 389.9168 755.1081 Q 389.9168 757.1875 389.1581 758.733 Q 388.3994 760.2505 386.9944 761.0935 Q 385.6175 761.9365 383.7348 761.9365 L 378.48 761.9365 L 378.48 769.2425 L 374.265 769.2425 L 374.265 748.7575 L 383.3133 748.7575
+path+ Q 386.5167 748.7575 388.2027 750.3873 Q 389.9168 752.0171 389.9168 755.1081 M 385.7018 755.361 Q 385.7018 752.27 382.4141 752.27 L 378.48 752.27 L 378.48 758.4239 L 382.4141 758.4239 Q 385.7018 758.4239 385.7018 755.361 M 428.1372 769.2425 L 423.8098 769.2425 L 422.461 765.1118 L 414.7896 765.1118 L 413.4127 769.2425 L 409.1134 769.2425 L 416.3914 748.7575
+path+ L 421.056 748.7575 L 428.1372 769.2425 M 421.3089 761.5993 L 418.6394 753.5907 L 415.9699 761.5993 L 421.3089 761.5993 M 465.3236 762.2456 Q 465.2112 764.5779 464.0872 766.2358 Q 462.9632 767.8656 461.0524 768.7367 Q 459.1416 769.5797 456.5845 769.5797 Q 453.7464 769.5797 451.6388 768.3152 Q 449.5594 767.0226 448.4354 764.6622 Q 447.3114 762.3018 447.3114 759.0141
+path+ Q 447.3114 755.6982 448.4354 753.3378 Q 449.5875 750.9493 451.695 749.6848 Q 453.8026 748.4203 456.6969 748.4203 Q 459.0011 748.4203 460.8557 749.2633 Q 462.7384 750.1063 463.8905 751.7361 Q 465.0707 753.3378 465.2393 755.6982 L 461.221 755.6982 Q 460.7714 753.7031 459.6474 752.8601 Q 458.5515 752.0171 456.8374 752.0171 Q 454.3646 752.0171 452.9314 753.8436 Q 451.5264 755.6701 451.5264 759.0703
+path+ Q 451.5264 762.4142 452.8752 764.2407 Q 454.2522 766.0391 456.6969 766.0391 Q 458.6639 766.0391 459.8441 765.1399 Q 461.0243 764.2126 461.221 762.2456 L 465.3236 762.2456 M 502.5852 769.2425 L 497.5553 769.2425 L 490.8394 760.1943 L 488.7318 762.3861 L 488.7318 769.2425 L 484.5168 769.2425 L 484.5168 748.7575 L 488.7318 748.7575 L 488.7318 757.7495 L 496.7404 748.7575
+path+ L 501.7141 748.7575 L 493.537 757.5809 L 502.5852 769.2425 M 540.7996 769.2425 L 536.4722 769.2425 L 535.1234 765.1118 L 527.452 765.1118 L 526.0751 769.2425 L 521.7758 769.2425 L 529.0538 748.7575 L 533.7184 748.7575 L 540.7996 769.2425 M 533.9713 761.5993 L 531.3018 753.5907 L 528.6323 761.5993 L 533.9713 761.5993 M 576.7584 769.2425 L 572.2343 769.2425
+path+ Q 571.9814 768.7367 571.8409 768.3152 Q 571.7004 767.8656 571.6442 767.2755 Q 571.588 766.6854 571.588 765.73 L 571.6442 763.5663 Q 571.6442 762.2737 571.026 761.7117 Q 570.4078 761.1216 569.0309 761.1216 L 564.1976 761.1216 L 564.1976 769.2425 L 559.9826 769.2425 L 559.9826 748.7575 L 570.9698 748.7575 Q 572.7963 748.7575 574.0046 749.4881 Q 575.241 750.1906 575.8592 751.4551
+path+ Q 576.4774 752.6915 576.4774 754.2932 Q 576.4774 758.0024 573.0211 759.3513 Q 574.0046 759.7728 574.5385 760.1662 Q 575.1005 760.5315 575.3534 761.234 Q 575.6344 761.9084 575.7187 763.2291 Q 575.8311 764.5217 575.8592 766.7978 Q 575.8592 767.4722 576.0559 767.8375 Q 576.2807 768.2028 576.7584 768.4838 L 576.7584 769.2425 M 572.2624 754.8833 Q 572.2624 753.5626 571.6442 752.9163
+path+ Q 571.026 752.27 569.2838 752.27 L 564.1976 752.27 L 564.1976 757.609 L 569.2838 757.609 Q 571.0822 757.609 571.6723 756.9346 Q 572.2624 756.2602 572.2624 754.8833 M 612.928 758.9859 Q 612.928 761.3745 612.2817 763.3977 Q 611.6354 765.4209 610.4271 766.854 Q 609.3874 768.0904 607.8419 768.6805 Q 606.2964 769.2425 603.9641 769.2425 L 595.9555 769.2425 L 595.9555 748.7575
+path+ L 603.9641 748.7575 Q 606.3245 748.7575 607.8419 749.3195 Q 609.3874 749.8815 610.4271 751.1179 Q 611.6635 752.5791 612.2817 754.6023 Q 612.928 756.6255 612.928 758.9859 M 608.713 759.0141 Q 608.713 752.27 603.9641 752.27 L 600.1705 752.27 L 600.1705 765.73 L 603.9641 765.73 Q 608.713 765.73 608.713 759.0141
+stretch-anchor none
+tag none
+tag legend
+line 309.4 492.5 436.421556 492.5 2.277143 gold
+line 513.025936 492.5 640.066667 492.5 2.277143 gold
+line 309.4 492.5 309.4 502.5 2.277143 gold
+line 640.066667 492.5 640.066667 502.5 2.277143 gold
+stretch-anchor none
+text 474.733333 492.5 19.173543 gold center bold uniform 474.724 492.5 "CLEAR"
+stretch-anchor none
+tag none
+
+stretch-anchor none
+key 11 90 277.1 79 72 cover 76 257.1 107 108 travel -3
+rect 86 273.1 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 116.019314 260.3 22.999143 gold left medium uniform 129.915 259.28 ""
+tag none
+tag legend
+text 132.915714 255.700171 17.237971 gold left medium uniform 129.915 259.28 "2"
+tag none
+when key 11 0 rect 90 277.1 79 72 radius 7 fill #343439
+when key 11 0 rect 91 279.1 77 5 radius 3 fill #5a595f
+when key 11 0 rect 91 280.1 2.3 66 radius 1 fill #18181b
+when key 11 0 rect 165.7 280.1 2.3 66 radius 1 fill #4e4e52
+when key 11 0 rect 91 324.1 77 25 radius 4 fill key_face
+tag key-legend
+when key 11 0 text 129.5 301.6 34.703657 white center bold uniform 129.5 301.93 ""
+tag none
+when key 11 1 rect 90 277.1 79 75 radius 7 fill #313136
+when key 11 1 rect 91 279.1 77 5 radius 3 fill #555459
+when key 11 1 rect 91 280.1 2.3 66 radius 1 fill #171719
+when key 11 1 rect 165.7 280.1 2.3 66 radius 1 fill #49494d
+when key 11 1 rect 91 324.1 77 28 radius 4 fill #242424
+tag key-legend
+when key 11 1 text 129.5 301.6 34.703657 white center bold uniform 129.5 301.93 ""
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 12 205.2 277.1 79 72 cover 191.2 257.1 107 108 travel -3
+rect 201.2 273.1 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 244.7 260.3 22.999143 gold center medium uniform 244.746 260.3 "LN"
+tag none
+when key 12 0 rect 205.2 277.1 79 72 radius 7 fill #343439
+when key 12 0 rect 206.2 279.1 77 5 radius 3 fill #5a595f
+when key 12 0 rect 206.2 280.1 2.3 66 radius 1 fill #18181b
+when key 12 0 rect 280.9 280.1 2.3 66 radius 1 fill #4e4e52
+when key 12 0 rect 206.2 324.1 77 25 radius 4 fill key_face
+tag key-legend
+when key 12 0 text 222.884971 299.869371 34.9086 white left bold uniform 245.158 300.37 ""
+tag none
+tag key-legend
+when key 12 0 text 248.115714 293.015171 24.137714 white left bold uniform 245.158 300.37 ""
+tag none
+when key 12 1 rect 205.2 277.1 79 75 radius 7 fill #313136
+when key 12 1 rect 206.2 279.1 77 5 radius 3 fill #555459
+when key 12 1 rect 206.2 280.1 2.3 66 radius 1 fill #171719
+when key 12 1 rect 280.9 280.1 2.3 66 radius 1 fill #49494d
+when key 12 1 rect 206.2 324.1 77 28 radius 4 fill #242424
+tag key-legend
+when key 12 1 text 222.884971 299.869371 34.9086 white left bold uniform 245.158 300.37 ""
+tag none
+tag key-legend
+when key 12 1 text 248.115714 293.015171 24.137714 white left bold uniform 245.158 300.37 ""
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 13 320.4 277.1 79 72 cover 306.4 257.1 107 108 travel -3
+rect 316.4 273.1 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 359.9 260.3 22.999143 gold center medium uniform 360.038 260.3 "LOG"
+tag none
+when key 13 0 rect 320.4 277.1 79 72 radius 7 fill #343439
+when key 13 0 rect 321.4 279.1 77 5 radius 3 fill #5a595f
+when key 13 0 rect 321.4 280.1 2.3 66 radius 1 fill #18181b
+when key 13 0 rect 396.1 280.1 2.3 66 radius 1 fill #4e4e52
+when key 13 0 rect 321.4 324.1 77 25 radius 4 fill key_face
+tag key-legend
+when key 13 0 text 334.487086 301.6 30.172143 white left bold uniform 360.206 301.811 "10"
+tag none
+tag key-legend
+when key 13 0 text 368.052171 295.5428 22.6348 white left bold uniform 360.206 301.811 ""
+tag none
+when key 13 1 rect 320.4 277.1 79 75 radius 7 fill #313136
+when key 13 1 rect 321.4 279.1 77 5 radius 3 fill #555459
+when key 13 1 rect 321.4 280.1 2.3 66 radius 1 fill #171719
+when key 13 1 rect 396.1 280.1 2.3 66 radius 1 fill #49494d
+when key 13 1 rect 321.4 324.1 77 28 radius 4 fill #242424
+tag key-legend
+when key 13 1 text 334.487086 301.6 30.172143 white left bold uniform 360.206 301.811 "10"
+tag none
+tag key-legend
+when key 13 1 text 368.052171 295.5428 22.6348 white left bold uniform 360.206 301.811 ""
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 14 435.5 277.1 79 72 cover 421.5 257.1 107 108 travel -3
+rect 431.5 273.1 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 475 260.3 22.999143 gold center medium uniform 475.276 260.3 "H.MS"
+tag none
+when key 14 0 rect 435.5 277.1 79 72 radius 7 fill #343439
+when key 14 0 rect 436.5 279.1 77 5 radius 3 fill #5a595f
+when key 14 0 rect 436.5 280.1 2.3 66 radius 1 fill #18181b
+when key 14 0 rect 511.2 280.1 2.3 66 radius 1 fill #4e4e52
+when key 14 0 rect 436.5 324.1 77 25 radius 4 fill key_face
+tag key-legend
+when key 14 0 text 453.526543 301.6 33.6334 white left bold uniform 475.322 303.641 ""
+tag none
+tag key-legend
+when key 14 0 text 478.5068 294.609171 23.545657 white left bold uniform 475.322 303.641 ""
+tag none
+when key 14 1 rect 435.5 277.1 79 75 radius 7 fill #313136
+when key 14 1 rect 436.5 279.1 77 5 radius 3 fill #555459
+when key 14 1 rect 436.5 280.1 2.3 66 radius 1 fill #171719
+when key 14 1 rect 511.2 280.1 2.3 66 radius 1 fill #49494d
+when key 14 1 rect 436.5 324.1 77 28 radius 4 fill #242424
+tag key-legend
+when key 14 1 text 453.526543 301.6 33.6334 white left bold uniform 475.322 303.641 ""
+tag none
+tag key-legend
+when key 14 1 text 478.5068 294.609171 23.545657 white left bold uniform 475.322 303.641 ""
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 15 550.7 277.1 79 72 cover 536.7 257.1 107 108 travel -3
+rect 546.7 273.1 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 590.2 260.3 22.999143 gold center medium uniform 590.108 260.3 "H"
+tag none
+when key 15 0 rect 550.7 277.1 79 72 radius 7 fill #343439
+when key 15 0 rect 551.7 279.1 77 5 radius 3 fill #5a595f
+when key 15 0 rect 551.7 280.1 2.3 66 radius 1 fill #18181b
+when key 15 0 rect 626.4 280.1 2.3 66 radius 1 fill #4e4e52
+when key 15 0 rect 551.7 324.1 77 25 radius 4 fill key_face
+tag key-legend
+when key 15 0 text 563.398029 298.002114 32.221571 white left bold uniform 590.353 301.644 "1"
+tag none
+tag key-legend
+when key 15 0 text 575.261943 302.283143 35.568971 white left bold uniform 590.353 301.644 ""
+tag none
+tag key-legend
+when key 15 0 text 594.0256 305.129571 30.172143 white left bold uniform 590.353 301.644 ""
+tag none
+when key 15 1 rect 550.7 277.1 79 75 radius 7 fill #313136
+when key 15 1 rect 551.7 279.1 77 5 radius 3 fill #555459
+when key 15 1 rect 551.7 280.1 2.3 66 radius 1 fill #171719
+when key 15 1 rect 626.4 280.1 2.3 66 radius 1 fill #49494d
+when key 15 1 rect 551.7 324.1 77 28 radius 4 fill #242424
+tag key-legend
+when key 15 1 text 563.398029 298.002114 32.221571 white left bold uniform 590.353 301.644 "1"
+tag none
+tag key-legend
+when key 15 1 text 575.261943 302.283143 35.568971 white left bold uniform 590.353 301.644 ""
+tag none
+tag key-legend
+when key 15 1 text 594.0256 305.129571 30.172143 white left bold uniform 590.353 301.644 ""
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 16 665.9 277.1 79 72 cover 651.9 257.1 107 108 travel -3
+rect 661.9 273.1 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 705.4 260.3 22.999143 gold center medium uniform 705.4 262.657 "π"
+tag none
+when key 16 0 rect 665.9 277.1 79 72 radius 7 fill #343439
+when key 16 0 rect 666.9 279.1 77 5 radius 3 fill #5a595f
+when key 16 0 rect 666.9 280.1 2.3 66 radius 1 fill #18181b
+when key 16 0 rect 741.6 280.1 2.3 66 radius 1 fill #4e4e52
+when key 16 0 rect 666.9 324.1 77 25 radius 4 fill key_face
+tag key-legend
+when key 16 0 text 705.4 301.6 30.172143 white center bold uniform 705.551 301.6 "CHS"
+tag none
+when key 16 1 rect 665.9 277.1 79 75 radius 7 fill #313136
+when key 16 1 rect 666.9 279.1 77 5 radius 3 fill #555459
+when key 16 1 rect 666.9 280.1 2.3 66 radius 1 fill #171719
+when key 16 1 rect 741.6 280.1 2.3 66 radius 1 fill #49494d
+when key 16 1 rect 666.9 324.1 77 28 radius 4 fill #242424
+tag key-legend
+when key 16 1 text 705.4 301.6 30.172143 white center bold uniform 705.551 301.6 "CHS"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 17 781.1 277.1 79 72 cover 767.1 257.1 107 108 travel -3
+rect 777.1 273.1 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 820.6 260.3 22.999143 gold center medium uniform 821.566 260.3 "FIX"
+tag none
+when key 17 0 rect 781.1 277.1 79 72 radius 7 fill #343439
+when key 17 0 rect 782.1 279.1 77 5 radius 3 fill #5a595f
+when key 17 0 rect 782.1 280.1 2.3 66 radius 1 fill #18181b
+when key 17 0 rect 856.8 280.1 2.3 66 radius 1 fill #4e4e52
+when key 17 0 rect 782.1 324.1 77 25 radius 4 fill key_face
+tag key-legend
+when key 17 0 text 820.6 301.6 34.157143 white center bold uniform 820.617 301.942 "7"
+tag none
+when key 17 1 rect 781.1 277.1 79 75 radius 7 fill #313136
+when key 17 1 rect 782.1 279.1 77 5 radius 3 fill #555459
+when key 17 1 rect 782.1 280.1 2.3 66 radius 1 fill #171719
+when key 17 1 rect 856.8 280.1 2.3 66 radius 1 fill #49494d
+when key 17 1 rect 782.1 324.1 77 28 radius 4 fill #242424
+tag key-legend
+when key 17 1 text 820.6 301.6 34.157143 white center bold uniform 820.617 301.942 "7"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 18 896.3 277.1 79 72 cover 882.3 257.1 107 108 travel -3
+rect 892.3 273.1 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 935.8 260.3 22.999143 gold center medium uniform 935.386 260.3 "SCI"
+tag none
+when key 18 0 rect 896.3 277.1 79 72 radius 7 fill #343439
+when key 18 0 rect 897.3 279.1 77 5 radius 3 fill #5a595f
+when key 18 0 rect 897.3 280.1 2.3 66 radius 1 fill #18181b
+when key 18 0 rect 972 280.1 2.3 66 radius 1 fill #4e4e52
+when key 18 0 rect 897.3 324.1 77 25 radius 4 fill key_face
+tag key-legend
+when key 18 0 text 935.8 301.6 34.157143 white center bold uniform 935.646 301.839 "8"
+tag none
+when key 18 1 rect 896.3 277.1 79 75 radius 7 fill #313136
+when key 18 1 rect 897.3 279.1 77 5 radius 3 fill #555459
+when key 18 1 rect 897.3 280.1 2.3 66 radius 1 fill #171719
+when key 18 1 rect 972 280.1 2.3 66 radius 1 fill #49494d
+when key 18 1 rect 897.3 324.1 77 28 radius 4 fill #242424
+tag key-legend
+when key 18 1 text 935.8 301.6 34.157143 white center bold uniform 935.646 301.839 "8"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 19 1011.5 277.1 79 72 cover 997.5 257.1 107 108 travel -3
+rect 1007.5 273.1 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 1051 260.3 22.999143 gold center medium uniform 1051.25 260.3 "ENG"
+tag none
+when key 19 0 rect 1011.5 277.1 79 72 radius 7 fill #343439
+when key 19 0 rect 1012.5 279.1 77 5 radius 3 fill #5a595f
+when key 19 0 rect 1012.5 280.1 2.3 66 radius 1 fill #18181b
+when key 19 0 rect 1087.2 280.1 2.3 66 radius 1 fill #4e4e52
+when key 19 0 rect 1012.5 324.1 77 25 radius 4 fill key_face
+tag key-legend
+when key 19 0 text 1051 301.6 34.157143 white center bold uniform 1050.8 301.839 "9"
+tag none
+when key 19 1 rect 1011.5 277.1 79 75 radius 7 fill #313136
+when key 19 1 rect 1012.5 279.1 77 5 radius 3 fill #555459
+when key 19 1 rect 1012.5 280.1 2.3 66 radius 1 fill #171719
+when key 19 1 rect 1087.2 280.1 2.3 66 radius 1 fill #49494d
+when key 19 1 rect 1012.5 324.1 77 28 radius 4 fill #242424
+tag key-legend
+when key 19 1 text 1051 301.6 34.157143 white center bold uniform 1050.8 301.839 "9"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 10 1125.7 277.1 79 72 cover 1111.7 257.1 107 108 travel -3
+rect 1121.7 273.1 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 1165.2 260.3 22.999143 gold center medium uniform 1165.19 262.519 ""
+tag none
+when key 10 0 rect 1125.7 277.1 79 72 radius 7 fill #343439
+when key 10 0 rect 1126.7 279.1 77 5 radius 3 fill #5a595f
+when key 10 0 rect 1126.7 280.1 2.3 66 radius 1 fill #18181b
+when key 10 0 rect 1201.4 280.1 2.3 66 radius 1 fill #4e4e52
+when key 10 0 rect 1126.7 324.1 77 25 radius 4 fill key_face
+tag key-legend
+when key 10 0 text 1165.2 301.6 34.157143 white center bold uniform 1165.2 301.651 ""
+tag none
+when key 10 1 rect 1125.7 277.1 79 75 radius 7 fill #313136
+when key 10 1 rect 1126.7 279.1 77 5 radius 3 fill #555459
+when key 10 1 rect 1126.7 280.1 2.3 66 radius 1 fill #171719
+when key 10 1 rect 1201.4 280.1 2.3 66 radius 1 fill #49494d
+when key 10 1 rect 1126.7 324.1 77 28 radius 4 fill #242424
+tag key-legend
+when key 10 1 text 1165.2 301.6 34.157143 white center bold uniform 1165.2 301.651 ""
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 21 90 403.5 79 72 cover 76 383.5 107 108 travel -3
+rect 86 399.5 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 129.5 385.6 22.999143 gold center medium uniform 129.822 385.6 "R"
+tag none
+when key 21 0 rect 90 403.5 79 72 radius 7 fill #343439
+when key 21 0 rect 91 405.5 77 5 radius 3 fill #5a595f
+when key 21 0 rect 91 406.5 2.3 66 radius 1 fill #18181b
+when key 21 0 rect 165.7 406.5 2.3 66 radius 1 fill #4e4e52
+when key 21 0 rect 91 450.5 77 25 radius 4 fill key_face
+tag key-legend
+when key 21 0 text 129.5 428 30.172143 white center bold uniform 129.44 428.603 "%"
+tag none
+when key 21 1 rect 90 403.5 79 75 radius 7 fill #313136
+when key 21 1 rect 91 405.5 77 5 radius 3 fill #555459
+when key 21 1 rect 91 406.5 2.3 66 radius 1 fill #171719
+when key 21 1 rect 165.7 406.5 2.3 66 radius 1 fill #49494d
+when key 21 1 rect 91 450.5 77 28 radius 4 fill #242424
+tag key-legend
+when key 21 1 text 129.5 428 30.172143 white center bold uniform 129.44 428.603 "%"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 22 205.2 403.5 79 72 cover 191.2 383.5 107 108 travel -3
+rect 201.2 399.5 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 244.7 385.6 22.999143 gold center medium uniform 244.93 385.6 "P"
+tag none
+when key 22 0 rect 205.2 403.5 79 72 radius 7 fill #343439
+when key 22 0 rect 206.2 405.5 77 5 radius 3 fill #5a595f
+when key 22 0 rect 206.2 406.5 2.3 66 radius 1 fill #18181b
+when key 22 0 rect 280.9 406.5 2.3 66 radius 1 fill #4e4e52
+when key 22 0 rect 206.2 450.5 77 25 radius 4 fill key_face
+tag key-legend
+when key 22 0 text 244.7 428 30.172143 white center bold uniform 244.791 428 "GTO"
+tag none
+when key 22 1 rect 205.2 403.5 79 75 radius 7 fill #313136
+when key 22 1 rect 206.2 405.5 77 5 radius 3 fill #555459
+when key 22 1 rect 206.2 406.5 2.3 66 radius 1 fill #171719
+when key 22 1 rect 280.9 406.5 2.3 66 radius 1 fill #49494d
+when key 22 1 rect 206.2 450.5 77 28 radius 4 fill #242424
+tag key-legend
+when key 22 1 text 244.7 428 30.172143 white center bold uniform 244.791 428 "GTO"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 23 320.4 403.5 79 72 cover 306.4 383.5 107 108 travel -3
+rect 316.4 399.5 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 329.431829 385.6 22.999143 gold left medium uniform 358.652 384.729 "SIN"
+tag none
+tag legend
+text 369.737257 381.000171 17.237971 gold left medium uniform 358.652 384.729 "−1"
+tag none
+when key 23 0 rect 320.4 403.5 79 72 radius 7 fill #343439
+when key 23 0 rect 321.4 405.5 77 5 radius 3 fill #5a595f
+when key 23 0 rect 321.4 406.5 2.3 66 radius 1 fill #18181b
+when key 23 0 rect 396.1 406.5 2.3 66 radius 1 fill #4e4e52
+when key 23 0 rect 321.4 450.5 77 25 radius 4 fill key_face
+tag key-legend
+when key 23 0 text 359.9 428 30.172143 white center bold uniform 359.463 428 "SIN"
+tag none
+when key 23 1 rect 320.4 403.5 79 75 radius 7 fill #313136
+when key 23 1 rect 321.4 405.5 77 5 radius 3 fill #555459
+when key 23 1 rect 321.4 406.5 2.3 66 radius 1 fill #171719
+when key 23 1 rect 396.1 406.5 2.3 66 radius 1 fill #49494d
+when key 23 1 rect 321.4 450.5 77 28 radius 4 fill #242424
+tag key-legend
+when key 23 1 text 359.9 428 30.172143 white center bold uniform 359.463 428 "SIN"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 24 435.5 403.5 79 72 cover 421.5 383.5 107 108 travel -3
+rect 431.5 399.5 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 438.793429 385.6 22.999143 gold left medium uniform 473.752 384.729 "COS"
+tag none
+tag legend
+text 490.575657 381.000171 17.237971 gold left medium uniform 473.752 384.729 "−1"
+tag none
+when key 24 0 rect 435.5 403.5 79 72 radius 7 fill #343439
+when key 24 0 rect 436.5 405.5 77 5 radius 3 fill #5a595f
+when key 24 0 rect 436.5 406.5 2.3 66 radius 1 fill #18181b
+when key 24 0 rect 511.2 406.5 2.3 66 radius 1 fill #4e4e52
+when key 24 0 rect 436.5 450.5 77 25 radius 4 fill key_face
+tag key-legend
+when key 24 0 text 475 428 30.172143 white center bold uniform 475.151 428 "COS"
+tag none
+when key 24 1 rect 435.5 403.5 79 75 radius 7 fill #313136
+when key 24 1 rect 436.5 405.5 77 5 radius 3 fill #555459
+when key 24 1 rect 436.5 406.5 2.3 66 radius 1 fill #171719
+when key 24 1 rect 511.2 406.5 2.3 66 radius 1 fill #49494d
+when key 24 1 rect 436.5 450.5 77 28 radius 4 fill #242424
+tag key-legend
+when key 24 1 text 475 428 30.172143 white center bold uniform 475.151 428 "COS"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 25 550.7 403.5 79 72 cover 536.7 383.5 107 108 travel -3
+rect 546.7 399.5 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 555.906229 385.6 22.999143 gold left medium uniform 588.642 384.522 "TAN"
+tag none
+tag legend
+text 603.862857 381.000171 17.237971 gold left medium uniform 588.642 384.522 "−1"
+tag none
+when key 25 0 rect 550.7 403.5 79 72 radius 7 fill #343439
+when key 25 0 rect 551.7 405.5 77 5 radius 3 fill #5a595f
+when key 25 0 rect 551.7 406.5 2.3 66 radius 1 fill #18181b
+when key 25 0 rect 626.4 406.5 2.3 66 radius 1 fill #4e4e52
+when key 25 0 rect 551.7 450.5 77 25 radius 4 fill key_face
+tag key-legend
+when key 25 0 text 590.2 428 30.172143 white center bold uniform 589.491 428 "TAN"
+tag none
+when key 25 1 rect 550.7 403.5 79 75 radius 7 fill #313136
+when key 25 1 rect 551.7 405.5 77 5 radius 3 fill #555459
+when key 25 1 rect 551.7 406.5 2.3 66 radius 1 fill #171719
+when key 25 1 rect 626.4 406.5 2.3 66 radius 1 fill #49494d
+when key 25 1 rect 551.7 450.5 77 28 radius 4 fill #242424
+tag key-legend
+when key 25 1 text 590.2 428 30.172143 white center bold uniform 589.491 428 "TAN"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 26 665.9 403.5 79 72 cover 651.9 383.5 107 108 travel -3
+rect 661.9 399.5 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 705.4 385.6 22.999143 gold center medium uniform 705.101 385.6 "n!"
+tag none
+when key 26 0 rect 665.9 403.5 79 72 radius 7 fill #343439
+when key 26 0 rect 666.9 405.5 77 5 radius 3 fill #5a595f
+when key 26 0 rect 666.9 406.5 2.3 66 radius 1 fill #18181b
+when key 26 0 rect 741.6 406.5 2.3 66 radius 1 fill #4e4e52
+when key 26 0 rect 666.9 450.5 77 25 radius 4 fill key_face
+tag key-legend
+when key 26 0 text 705.4 428 30.172143 white center bold uniform 706.381 428 "EEX"
+tag none
+when key 26 1 rect 665.9 403.5 79 75 radius 7 fill #313136
+when key 26 1 rect 666.9 405.5 77 5 radius 3 fill #555459
+when key 26 1 rect 666.9 406.5 2.3 66 radius 1 fill #171719
+when key 26 1 rect 741.6 406.5 2.3 66 radius 1 fill #49494d
+when key 26 1 rect 666.9 450.5 77 28 radius 4 fill #242424
+tag key-legend
+when key 26 1 text 705.4 428 30.172143 white center bold uniform 706.381 428 "EEX"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 27 781.1 403.5 79 72 cover 767.1 383.5 107 108 travel -3
+rect 777.1 399.5 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 820.6 385.6 22.999143 gold center medium uniform 820.841 385.6 "DEG"
+tag none
+when key 27 0 rect 781.1 403.5 79 72 radius 7 fill #343439
+when key 27 0 rect 782.1 405.5 77 5 radius 3 fill #5a595f
+when key 27 0 rect 782.1 406.5 2.3 66 radius 1 fill #18181b
+when key 27 0 rect 856.8 406.5 2.3 66 radius 1 fill #4e4e52
+when key 27 0 rect 782.1 450.5 77 25 radius 4 fill key_face
+tag key-legend
+when key 27 0 text 820.6 428 34.157143 white center bold uniform 820.429 428.342 "4"
+tag none
+when key 27 1 rect 781.1 403.5 79 75 radius 7 fill #313136
+when key 27 1 rect 782.1 405.5 77 5 radius 3 fill #555459
+when key 27 1 rect 782.1 406.5 2.3 66 radius 1 fill #171719
+when key 27 1 rect 856.8 406.5 2.3 66 radius 1 fill #49494d
+when key 27 1 rect 782.1 450.5 77 28 radius 4 fill #242424
+tag key-legend
+when key 27 1 text 820.6 428 34.157143 white center bold uniform 820.429 428.342 "4"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 28 896.3 403.5 79 72 cover 882.3 383.5 107 108 travel -3
+rect 892.3 399.5 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 935.8 385.6 22.999143 gold center medium uniform 936.248 385.6 "RAD"
+tag none
+when key 28 0 rect 896.3 403.5 79 72 radius 7 fill #343439
+when key 28 0 rect 897.3 405.5 77 5 radius 3 fill #5a595f
+when key 28 0 rect 897.3 406.5 2.3 66 radius 1 fill #18181b
+when key 28 0 rect 972 406.5 2.3 66 radius 1 fill #4e4e52
+when key 28 0 rect 897.3 450.5 77 25 radius 4 fill key_face
+tag key-legend
+when key 28 0 text 935.8 428 34.157143 white center bold uniform 935.595 428.495 "5"
+tag none
+when key 28 1 rect 896.3 403.5 79 75 radius 7 fill #313136
+when key 28 1 rect 897.3 405.5 77 5 radius 3 fill #555459
+when key 28 1 rect 897.3 406.5 2.3 66 radius 1 fill #171719
+when key 28 1 rect 972 406.5 2.3 66 radius 1 fill #49494d
+when key 28 1 rect 897.3 450.5 77 28 radius 4 fill #242424
+tag key-legend
+when key 28 1 text 935.8 428 34.157143 white center bold uniform 935.595 428.495 "5"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 29 1011.5 403.5 79 72 cover 997.5 383.5 107 108 travel -3
+rect 1007.5 399.5 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 1051 385.6 22.999143 gold center medium uniform 1050.89 385.6 "GRD"
+tag none
+when key 29 0 rect 1011.5 403.5 79 72 radius 7 fill #343439
+when key 29 0 rect 1012.5 405.5 77 5 radius 3 fill #5a595f
+when key 29 0 rect 1012.5 406.5 2.3 66 radius 1 fill #18181b
+when key 29 0 rect 1087.2 406.5 2.3 66 radius 1 fill #4e4e52
+when key 29 0 rect 1012.5 450.5 77 25 radius 4 fill key_face
+tag key-legend
+when key 29 0 text 1051 428 34.157143 white center bold uniform 1050.91 428.239 "6"
+tag none
+when key 29 1 rect 1011.5 403.5 79 75 radius 7 fill #313136
+when key 29 1 rect 1012.5 405.5 77 5 radius 3 fill #555459
+when key 29 1 rect 1012.5 406.5 2.3 66 radius 1 fill #171719
+when key 29 1 rect 1087.2 406.5 2.3 66 radius 1 fill #49494d
+when key 29 1 rect 1012.5 450.5 77 28 radius 4 fill #242424
+tag key-legend
+when key 29 1 text 1051 428 34.157143 white center bold uniform 1050.91 428.239 "6"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 20 1125.7 403.5 79 72 cover 1111.7 383.5 107 108 travel -3
+rect 1121.7 399.5 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 1165.2 385.6 22.999143 gold center medium uniform 1165.44 386.002 "=0"
+tag none
+when key 20 0 rect 1125.7 403.5 79 72 radius 7 fill #343439
+when key 20 0 rect 1126.7 405.5 77 5 radius 3 fill #5a595f
+when key 20 0 rect 1126.7 406.5 2.3 66 radius 1 fill #18181b
+when key 20 0 rect 1201.4 406.5 2.3 66 radius 1 fill #4e4e52
+when key 20 0 rect 1126.7 450.5 77 25 radius 4 fill key_face
+tag key-legend
+when key 20 0 text 1165.2 428 34.157143 white center bold uniform 1165 428.29 ""
+tag none
+when key 20 1 rect 1125.7 403.5 79 75 radius 7 fill #313136
+when key 20 1 rect 1126.7 405.5 77 5 radius 3 fill #555459
+when key 20 1 rect 1126.7 406.5 2.3 66 radius 1 fill #171719
+when key 20 1 rect 1201.4 406.5 2.3 66 radius 1 fill #49494d
+when key 20 1 rect 1126.7 450.5 77 28 radius 4 fill #242424
+tag key-legend
+when key 20 1 text 1165.2 428 34.157143 white center bold uniform 1165 428.29 ""
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 31 90 529.9 79 72 cover 76 509.9 107 108 travel -3
+rect 86 525.9 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 129.5 513 22.999143 gold center medium uniform 129.925 513 "PSE"
+tag none
+when key 31 0 rect 90 529.9 79 72 radius 7 fill #343439
+when key 31 0 rect 91 531.9 77 5 radius 3 fill #5a595f
+when key 31 0 rect 91 532.9 2.3 66 radius 1 fill #18181b
+when key 31 0 rect 165.7 532.9 2.3 66 radius 1 fill #4e4e52
+when key 31 0 rect 91 576.9 77 25 radius 4 fill key_face
+tag key-legend
+when key 31 0 text 129.5 554.4 30.172143 white center bold uniform 130.194 554.325 "RS"
+tag none
+when key 31 1 rect 90 529.9 79 75 radius 7 fill #313136
+when key 31 1 rect 91 531.9 77 5 radius 3 fill #555459
+when key 31 1 rect 91 532.9 2.3 66 radius 1 fill #171719
+when key 31 1 rect 165.7 532.9 2.3 66 radius 1 fill #49494d
+when key 31 1 rect 91 576.9 77 28 radius 4 fill #242424
+tag key-legend
+when key 31 1 text 129.5 554.4 30.172143 white center bold uniform 130.194 554.325 "RS"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 32 205.2 529.9 79 72 cover 191.2 509.9 107 108 travel -3
+rect 201.2 525.9 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 244.7 513 22.999143 gold center medium uniform 245.401 513 "BST"
+tag none
+when key 32 0 rect 205.2 529.9 79 72 radius 7 fill #343439
+when key 32 0 rect 206.2 531.9 77 5 radius 3 fill #5a595f
+when key 32 0 rect 206.2 532.9 2.3 66 radius 1 fill #18181b
+when key 32 0 rect 280.9 532.9 2.3 66 radius 1 fill #4e4e52
+when key 32 0 rect 206.2 576.9 77 25 radius 4 fill key_face
+tag key-legend
+when key 32 0 text 244.7 554.4 30.172143 white center bold uniform 244.987 554.4 "SST"
+tag none
+when key 32 1 rect 205.2 529.9 79 75 radius 7 fill #313136
+when key 32 1 rect 206.2 531.9 77 5 radius 3 fill #555459
+when key 32 1 rect 206.2 532.9 2.3 66 radius 1 fill #171719
+when key 32 1 rect 280.9 532.9 2.3 66 radius 1 fill #49494d
+when key 32 1 rect 206.2 576.9 77 28 radius 4 fill #242424
+tag key-legend
+when key 32 1 text 244.7 554.4 30.172143 white center bold uniform 244.987 554.4 "SST"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 33 320.4 529.9 79 72 cover 306.4 509.9 107 108 travel -3
+rect 316.4 525.9 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 359.9 513 22.999143 gold center medium uniform 360.118 513 "PRGM"
+tag none
+when key 33 0 rect 320.4 529.9 79 72 radius 7 fill #343439
+when key 33 0 rect 321.4 531.9 77 5 radius 3 fill #5a595f
+when key 33 0 rect 321.4 532.9 2.3 66 radius 1 fill #18181b
+when key 33 0 rect 396.1 532.9 2.3 66 radius 1 fill #4e4e52
+when key 33 0 rect 321.4 576.9 77 25 radius 4 fill key_face
+tag key-legend
+when key 33 0 text 359.9 554.4 30.172143 white center bold uniform 360.126 554.4 "R"
+tag none
+when key 33 1 rect 320.4 529.9 79 75 radius 7 fill #313136
+when key 33 1 rect 321.4 531.9 77 5 radius 3 fill #555459
+when key 33 1 rect 321.4 532.9 2.3 66 radius 1 fill #171719
+when key 33 1 rect 396.1 532.9 2.3 66 radius 1 fill #49494d
+when key 33 1 rect 321.4 576.9 77 28 radius 4 fill #242424
+tag key-legend
+when key 33 1 text 359.9 554.4 30.172143 white center bold uniform 360.126 554.4 "R"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 34 435.5 529.9 79 72 cover 421.5 509.9 107 108 travel -3
+rect 431.5 525.9 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 475 513 22.999143 gold center medium uniform 475.287 513 "REG"
+tag none
+when key 34 0 rect 435.5 529.9 79 72 radius 7 fill #343439
+when key 34 0 rect 436.5 531.9 77 5 radius 3 fill #5a595f
+when key 34 0 rect 436.5 532.9 2.3 66 radius 1 fill #18181b
+when key 34 0 rect 511.2 532.9 2.3 66 radius 1 fill #4e4e52
+when key 34 0 rect 436.5 576.9 77 25 radius 4 fill key_face
+tag key-legend
+when key 34 0 text 475 554.4 30.172143 white center bold uniform 475 556.014 ""
+tag none
+when key 34 1 rect 435.5 529.9 79 75 radius 7 fill #313136
+when key 34 1 rect 436.5 531.9 77 5 radius 3 fill #555459
+when key 34 1 rect 436.5 532.9 2.3 66 radius 1 fill #171719
+when key 34 1 rect 511.2 532.9 2.3 66 radius 1 fill #49494d
+when key 34 1 rect 436.5 576.9 77 28 radius 4 fill #242424
+tag key-legend
+when key 34 1 text 475 554.4 30.172143 white center bold uniform 475 556.014 ""
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 35 550.7 529.9 79 72 cover 536.7 509.9 107 108 travel -3
+rect 546.7 525.9 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 590.2 513 22.999143 gold center medium uniform 591.177 513 "PREFIX"
+tag none
+when key 35 0 rect 550.7 529.9 79 72 radius 7 fill #343439
+when key 35 0 rect 551.7 531.9 77 5 radius 3 fill #5a595f
+when key 35 0 rect 551.7 532.9 2.3 66 radius 1 fill #18181b
+when key 35 0 rect 626.4 532.9 2.3 66 radius 1 fill #4e4e52
+when key 35 0 rect 551.7 576.9 77 25 radius 4 fill key_face
+tag key-legend
+when key 35 0 text 555.541886 554.4 30.172143 white left bold uniform 589.636 554.4 "CL"
+tag none
+tag key-legend
+when key 35 0 text 595.756229 551.508029 38.119371 white left bold uniform 589.636 554.4 ""
+tag none
+when key 35 1 rect 550.7 529.9 79 75 radius 7 fill #313136
+when key 35 1 rect 551.7 531.9 77 5 radius 3 fill #555459
+when key 35 1 rect 551.7 532.9 2.3 66 radius 1 fill #171719
+when key 35 1 rect 626.4 532.9 2.3 66 radius 1 fill #49494d
+when key 35 1 rect 551.7 576.9 77 28 radius 4 fill #242424
+tag key-legend
+when key 35 1 text 555.541886 554.4 30.172143 white left bold uniform 589.636 554.4 "CL"
+tag none
+tag key-legend
+when key 35 1 text 595.756229 551.508029 38.119371 white left bold uniform 589.636 554.4 ""
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 36 665.9 531.1 79 196 cover 651.9 511.1 107 232 travel -3
+rect 661.9 527.1 87 204 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 664.639143 513 22.999143 gold left medium uniform 705.345 513 "LAST"
+tag none
+tag legend
+text 724.801257 510.791171 29.056343 gold left medium uniform 705.345 513 ""
+tag none
+when key 36 0 rect 665.9 531.1 79 196 radius 7 fill #343439
+when key 36 0 rect 666.9 533.1 77 5 radius 3 fill #5a595f
+when key 36 0 rect 666.9 534.1 2.3 190 radius 1 fill #18181b
+when key 36 0 rect 741.6 534.1 2.3 190 radius 1 fill #4e4e52
+when key 36 0 rect 666.9 702.1 77 25 radius 4 fill key_face
+tag key-legend
+when key 36 0 text 705.4 567 28.361814 white center bold uniform 705.726 618 "E"
+tag none
+tag key-legend
+when key 36 0 text 705.4 592.5 28.361814 white center bold uniform 705.726 618 "N"
+tag none
+tag key-legend
+when key 36 0 text 705.4 618 28.361814 white center bold uniform 705.726 618 "T"
+tag none
+tag key-legend
+when key 36 0 text 705.4 643.5 28.361814 white center bold uniform 705.726 618 "E"
+tag none
+tag key-legend
+when key 36 0 text 705.4 669 28.361814 white center bold uniform 705.726 618 "R"
+tag none
+when key 36 1 rect 665.9 531.1 79 199 radius 7 fill #313136
+when key 36 1 rect 666.9 533.1 77 5 radius 3 fill #555459
+when key 36 1 rect 666.9 534.1 2.3 190 radius 1 fill #171719
+when key 36 1 rect 741.6 534.1 2.3 190 radius 1 fill #49494d
+when key 36 1 rect 666.9 702.1 77 28 radius 4 fill #242424
+tag key-legend
+when key 36 1 text 705.4 567 28.361814 white center bold uniform 705.726 618 "E"
+tag none
+tag key-legend
+when key 36 1 text 705.4 592.5 28.361814 white center bold uniform 705.726 618 "N"
+tag none
+tag key-legend
+when key 36 1 text 705.4 618 28.361814 white center bold uniform 705.726 618 "T"
+tag none
+tag key-legend
+when key 36 1 text 705.4 643.5 28.361814 white center bold uniform 705.726 618 "E"
+tag none
+tag key-legend
+when key 36 1 text 705.4 669 28.361814 white center bold uniform 705.726 618 "R"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 37 781.1 529.9 79 72 cover 767.1 509.9 107 108 travel -3
+rect 777.1 525.9 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 820.6 513 22.999143 gold center medium uniform 821.255 513.414 ",r"
+tag none
+when key 37 0 rect 781.1 529.9 79 72 radius 7 fill #343439
+when key 37 0 rect 782.1 531.9 77 5 radius 3 fill #5a595f
+when key 37 0 rect 782.1 532.9 2.3 66 radius 1 fill #18181b
+when key 37 0 rect 856.8 532.9 2.3 66 radius 1 fill #4e4e52
+when key 37 0 rect 782.1 576.9 77 25 radius 4 fill key_face
+tag key-legend
+when key 37 0 text 820.6 554.4 34.157143 white center bold uniform 818.721 554.742 "1"
+tag none
+when key 37 1 rect 781.1 529.9 79 75 radius 7 fill #313136
+when key 37 1 rect 782.1 531.9 77 5 radius 3 fill #555459
+when key 37 1 rect 782.1 532.9 2.3 66 radius 1 fill #171719
+when key 37 1 rect 856.8 532.9 2.3 66 radius 1 fill #49494d
+when key 37 1 rect 782.1 576.9 77 28 radius 4 fill #242424
+tag key-legend
+when key 37 1 text 820.6 554.4 34.157143 white center bold uniform 818.721 554.742 "1"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 38 896.3 529.9 79 72 cover 882.3 509.9 107 108 travel -3
+rect 892.3 525.9 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 935.8 513 22.999143 gold center medium uniform 936.432 513.552 ",r"
+tag none
+when key 38 0 rect 896.3 529.9 79 72 radius 7 fill #343439
+when key 38 0 rect 897.3 531.9 77 5 radius 3 fill #5a595f
+when key 38 0 rect 897.3 532.9 2.3 66 radius 1 fill #18181b
+when key 38 0 rect 972 532.9 2.3 66 radius 1 fill #4e4e52
+when key 38 0 rect 897.3 576.9 77 25 radius 4 fill key_face
+tag key-legend
+when key 38 0 text 935.8 554.4 34.157143 white center bold uniform 935.612 554.485 "2"
+tag none
+when key 38 1 rect 896.3 529.9 79 75 radius 7 fill #313136
+when key 38 1 rect 897.3 531.9 77 5 radius 3 fill #555459
+when key 38 1 rect 897.3 532.9 2.3 66 radius 1 fill #171719
+when key 38 1 rect 972 532.9 2.3 66 radius 1 fill #49494d
+when key 38 1 rect 897.3 576.9 77 28 radius 4 fill #242424
+tag key-legend
+when key 38 1 text 935.8 554.4 34.157143 white center bold uniform 935.612 554.485 "2"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 39 1011.5 529.9 79 72 cover 997.5 509.9 107 108 travel -3
+rect 1007.5 525.9 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 1051 513 22.999143 gold center medium uniform 1050.93 513 "L.R."
+tag none
+when key 39 0 rect 1011.5 529.9 79 72 radius 7 fill #343439
+when key 39 0 rect 1012.5 531.9 77 5 radius 3 fill #5a595f
+when key 39 0 rect 1012.5 532.9 2.3 66 radius 1 fill #18181b
+when key 39 0 rect 1087.2 532.9 2.3 66 radius 1 fill #4e4e52
+when key 39 0 rect 1012.5 576.9 77 25 radius 4 fill key_face
+tag key-legend
+when key 39 0 text 1051 554.4 34.157143 white center bold uniform 1050.81 554.639 "3"
+tag none
+when key 39 1 rect 1011.5 529.9 79 75 radius 7 fill #313136
+when key 39 1 rect 1012.5 531.9 77 5 radius 3 fill #555459
+when key 39 1 rect 1012.5 532.9 2.3 66 radius 1 fill #171719
+when key 39 1 rect 1087.2 532.9 2.3 66 radius 1 fill #49494d
+when key 39 1 rect 1012.5 576.9 77 28 radius 4 fill #242424
+tag key-legend
+when key 39 1 text 1051 554.4 34.157143 white center bold uniform 1050.81 554.639 "3"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 30 1125.7 529.9 79 72 cover 1111.7 509.9 107 108 travel -3
+rect 1121.7 525.9 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 1165.2 513 22.999143 gold center medium uniform 1165.38 513 "RAD"
+tag none
+when key 30 0 rect 1125.7 529.9 79 72 radius 7 fill #343439
+when key 30 0 rect 1126.7 531.9 77 5 radius 3 fill #5a595f
+when key 30 0 rect 1126.7 532.9 2.3 66 radius 1 fill #18181b
+when key 30 0 rect 1201.4 532.9 2.3 66 radius 1 fill #4e4e52
+when key 30 0 rect 1126.7 576.9 77 25 radius 4 fill key_face
+tag key-legend
+when key 30 0 text 1165.2 554.4 34.157143 white center bold uniform 1165.2 554.588 ""
+tag none
+when key 30 1 rect 1125.7 529.9 79 75 radius 7 fill #313136
+when key 30 1 rect 1126.7 531.9 77 5 radius 3 fill #555459
+when key 30 1 rect 1126.7 532.9 2.3 66 radius 1 fill #171719
+when key 30 1 rect 1201.4 532.9 2.3 66 radius 1 fill #49494d
+when key 30 1 rect 1126.7 576.9 77 28 radius 4 fill #242424
+tag key-legend
+when key 30 1 text 1165.2 554.4 34.157143 white center bold uniform 1165.2 554.588 ""
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 41 90 657.2 79 72 cover 76 637.2 107 108 travel -3
+rect 86 653.2 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+when key 41 0 rect 90 657.2 79 72 radius 7 fill #343439
+when key 41 0 rect 91 659.2 77 5 radius 3 fill #5a595f
+when key 41 0 rect 91 660.2 2.3 66 radius 1 fill #18181b
+when key 41 0 rect 165.7 660.2 2.3 66 radius 1 fill #4e4e52
+tag key-legend
+when key 41 0 text 129.5 693.2 30.172143 white center bold uniform 129.183 693.2 "ON"
+tag none
+when key 41 1 rect 90 657.2 79 72 radius 7 fill #343439
+when key 41 1 rect 91 659.2 77 5 radius 3 fill #5a595f
+when key 41 1 rect 91 660.2 2.3 66 radius 1 fill #18181b
+when key 41 1 rect 165.7 660.2 2.3 66 radius 1 fill #4e4e52
+tag key-legend
+when key 41 1 text 129.5 693.2 30.172143 white center bold uniform 129.183 693.2 "ON"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 42 205.2 657.2 79 72 cover 191.2 637.2 107 108 travel -3
+rect 201.2 653.2 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+when key 42 0 rect 205.2 657.2 79 72 radius 7 fill #e6a440
+when key 42 0 rect 206.2 659.2 77 5 radius 3 fill #f2c16b
+when key 42 0 rect 206.2 660.2 2.3 66 radius 1 fill #6f4218
+when key 42 0 rect 280.9 660.2 2.3 66 radius 1 fill #f1b856
+when key 42 0 rect 206.2 704.2 77 25 radius 4 fill f_face
+tag key-legend
+when key 42 0 text 244.7 681.7 30.172143 dark_ink center bold uniform 244.609 681.7 "f"
+tag none
+when key 42 1 rect 205.2 657.2 79 75 radius 7 fill #d89a3c
+when key 42 1 rect 206.2 659.2 77 5 radius 3 fill #e3b565
+when key 42 1 rect 206.2 660.2 2.3 66 radius 1 fill #683e17
+when key 42 1 rect 280.9 660.2 2.3 66 radius 1 fill #e3ad51
+when key 42 1 rect 206.2 704.2 77 28 radius 4 fill #c18120
+tag key-legend
+when key 42 1 text 244.7 681.7 30.172143 dark_ink center bold uniform 244.609 681.7 "f"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 43 320.4 657.2 79 72 cover 306.4 637.2 107 108 travel -3
+rect 316.4 653.2 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 359.9 639.3 22.999143 gold center medium uniform 359.934 639.3 "MEM"
+tag none
+when key 43 0 rect 320.4 657.2 79 72 radius 7 fill #343439
+when key 43 0 rect 321.4 659.2 77 5 radius 3 fill #5a595f
+when key 43 0 rect 321.4 660.2 2.3 66 radius 1 fill #18181b
+when key 43 0 rect 396.1 660.2 2.3 66 radius 1 fill #4e4e52
+when key 43 0 rect 321.4 704.2 77 25 radius 4 fill key_face
+tag key-legend
+when key 43 0 text 359.9 681.7 30.172143 white center bold uniform 360.368 681.625 "PR"
+tag none
+when key 43 1 rect 320.4 657.2 79 75 radius 7 fill #313136
+when key 43 1 rect 321.4 659.2 77 5 radius 3 fill #555459
+when key 43 1 rect 321.4 660.2 2.3 66 radius 1 fill #171719
+when key 43 1 rect 396.1 660.2 2.3 66 radius 1 fill #49494d
+when key 43 1 rect 321.4 704.2 77 28 radius 4 fill #242424
+tag key-legend
+when key 43 1 text 359.9 681.7 30.172143 white center bold uniform 360.368 681.625 "PR"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 44 435.5 657.2 79 72 cover 421.5 637.2 107 108 travel -3
+rect 431.5 653.2 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 475 639.3 22.999143 gold center medium uniform 475.943 639.3 "INT"
+tag none
+when key 44 0 rect 435.5 657.2 79 72 radius 7 fill #343439
+when key 44 0 rect 436.5 659.2 77 5 radius 3 fill #5a595f
+when key 44 0 rect 436.5 660.2 2.3 66 radius 1 fill #18181b
+when key 44 0 rect 511.2 660.2 2.3 66 radius 1 fill #4e4e52
+when key 44 0 rect 436.5 704.2 77 25 radius 4 fill key_face
+tag key-legend
+when key 44 0 text 475 681.7 30.172143 white center bold uniform 474.94 681.7 "STO"
+tag none
+when key 44 1 rect 435.5 657.2 79 75 radius 7 fill #313136
+when key 44 1 rect 436.5 659.2 77 5 radius 3 fill #555459
+when key 44 1 rect 436.5 660.2 2.3 66 radius 1 fill #171719
+when key 44 1 rect 511.2 660.2 2.3 66 radius 1 fill #49494d
+when key 44 1 rect 436.5 704.2 77 28 radius 4 fill #242424
+tag key-legend
+when key 44 1 text 475 681.7 30.172143 white center bold uniform 474.94 681.7 "STO"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 45 550.7 657.2 79 72 cover 536.7 637.2 107 108 travel -3
+rect 546.7 653.2 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 590.2 639.3 22.999143 gold center medium uniform 590.74 639.3 "FRAC"
+tag none
+when key 45 0 rect 550.7 657.2 79 72 radius 7 fill #343439
+when key 45 0 rect 551.7 659.2 77 5 radius 3 fill #5a595f
+when key 45 0 rect 551.7 660.2 2.3 66 radius 1 fill #18181b
+when key 45 0 rect 626.4 660.2 2.3 66 radius 1 fill #4e4e52
+when key 45 0 rect 551.7 704.2 77 25 radius 4 fill key_face
+tag key-legend
+when key 45 0 text 590.2 681.7 30.172143 white center bold uniform 590.924 681.7 "RCL"
+tag none
+when key 45 1 rect 550.7 657.2 79 75 radius 7 fill #313136
+when key 45 1 rect 551.7 659.2 77 5 radius 3 fill #555459
+when key 45 1 rect 551.7 660.2 2.3 66 radius 1 fill #171719
+when key 45 1 rect 626.4 660.2 2.3 66 radius 1 fill #49494d
+when key 45 1 rect 551.7 704.2 77 28 radius 4 fill #242424
+tag key-legend
+when key 45 1 text 590.2 681.7 30.172143 white center bold uniform 590.924 681.7 "RCL"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 47 781.1 657.2 79 72 cover 767.1 637.2 107 108 travel -3
+rect 777.1 653.2 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 820.6 639.3 22.999143 gold center medium uniform 820.634 639.185 ""
+tag none
+when key 47 0 rect 781.1 657.2 79 72 radius 7 fill #343439
+when key 47 0 rect 782.1 659.2 77 5 radius 3 fill #5a595f
+when key 47 0 rect 782.1 660.2 2.3 66 radius 1 fill #18181b
+when key 47 0 rect 856.8 660.2 2.3 66 radius 1 fill #4e4e52
+when key 47 0 rect 782.1 704.2 77 25 radius 4 fill key_face
+tag key-legend
+when key 47 0 text 820.6 681.7 34.157143 white center bold uniform 820.429 681.939 "0"
+tag none
+when key 47 1 rect 781.1 657.2 79 75 radius 7 fill #313136
+when key 47 1 rect 782.1 659.2 77 5 radius 3 fill #555459
+when key 47 1 rect 782.1 660.2 2.3 66 radius 1 fill #171719
+when key 47 1 rect 856.8 660.2 2.3 66 radius 1 fill #49494d
+when key 47 1 rect 782.1 704.2 77 28 radius 4 fill #242424
+tag key-legend
+when key 47 1 text 820.6 681.7 34.157143 white center bold uniform 820.429 681.939 "0"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 48 896.3 657.2 79 72 cover 882.3 637.2 107 108 travel -3
+rect 892.3 653.2 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 935.8 639.3 22.999143 gold center medium uniform 935.731 641.657 "s"
+tag none
+when key 48 0 rect 896.3 657.2 79 72 radius 7 fill #343439
+when key 48 0 rect 897.3 659.2 77 5 radius 3 fill #5a595f
+when key 48 0 rect 897.3 660.2 2.3 66 radius 1 fill #18181b
+when key 48 0 rect 972 660.2 2.3 66 radius 1 fill #4e4e52
+when key 48 0 rect 897.3 704.2 77 25 radius 4 fill key_face
+tag key-legend
+when key 48 0 ellipse 931.316875 681.127868 8.96625 8.96625 fill white uniform 935.8 685.611
+tag none
+when key 48 1 rect 896.3 657.2 79 75 radius 7 fill #313136
+when key 48 1 rect 897.3 659.2 77 5 radius 3 fill #555459
+when key 48 1 rect 897.3 660.2 2.3 66 radius 1 fill #171719
+when key 48 1 rect 972 660.2 2.3 66 radius 1 fill #49494d
+when key 48 1 rect 897.3 704.2 77 28 radius 4 fill #242424
+tag key-legend
+when key 48 1 ellipse 931.316875 681.127868 8.96625 8.96625 fill white uniform 935.8 685.611
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 49 1011.5 657.2 79 72 cover 997.5 637.2 107 108 travel -3
+rect 1007.5 653.2 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 1036.426286 639.3 22.999143 gold left medium uniform 1051.01 639.38 ""
+tag none
+tag legend
+text 1051.4782 636.7496 22.999143 gold left medium uniform 1051.01 639.38 "−"
+tag none
+when key 49 0 rect 1011.5 657.2 79 72 radius 7 fill #343439
+when key 49 0 rect 1012.5 659.2 77 5 radius 3 fill #5a595f
+when key 49 0 rect 1012.5 660.2 2.3 66 radius 1 fill #18181b
+when key 49 0 rect 1087.2 660.2 2.3 66 radius 1 fill #4e4e52
+when key 49 0 rect 1012.5 704.2 77 25 radius 4 fill key_face
+tag key-legend
+when key 49 0 text 1031.894771 681.7 30.172143 white left bold uniform 1051.16 681.806 ""
+tag none
+tag key-legend
+when key 49 0 text 1052.502914 678.3526 30.172143 white left bold uniform 1051.16 681.806 "+"
+tag none
+when key 49 1 rect 1011.5 657.2 79 75 radius 7 fill #313136
+when key 49 1 rect 1012.5 659.2 77 5 radius 3 fill #555459
+when key 49 1 rect 1012.5 660.2 2.3 66 radius 1 fill #171719
+when key 49 1 rect 1087.2 660.2 2.3 66 radius 1 fill #49494d
+when key 49 1 rect 1012.5 704.2 77 28 radius 4 fill #242424
+tag key-legend
+when key 49 1 text 1031.894771 681.7 30.172143 white left bold uniform 1051.16 681.806 ""
+tag none
+tag key-legend
+when key 49 1 text 1052.502914 678.3526 30.172143 white left bold uniform 1051.16 681.806 "+"
+tag none
+stretch-anchor none
+
+stretch-anchor none
+key 40 1125.7 657.2 79 72 cover 1111.7 637.2 107 108 travel -3
+rect 1121.7 653.2 87 80 radius 10 gradient #161518 #26252a stroke #141317 1.5
+tag legend
+text 1165.2 639.3 22.999143 gold center medium uniform 1165.22 639.3 "DEG"
+tag none
+when key 40 0 rect 1125.7 657.2 79 72 radius 7 fill #343439
+when key 40 0 rect 1126.7 659.2 77 5 radius 3 fill #5a595f
+when key 40 0 rect 1126.7 660.2 2.3 66 radius 1 fill #18181b
+when key 40 0 rect 1201.4 660.2 2.3 66 radius 1 fill #4e4e52
+when key 40 0 rect 1126.7 704.2 77 25 radius 4 fill key_face
+tag key-legend
+when key 40 0 text 1165.2 681.7 34.157143 white center bold uniform 1165.2 681.751 ""
+tag none
+when key 40 1 rect 1125.7 657.2 79 75 radius 7 fill #313136
+when key 40 1 rect 1126.7 659.2 77 5 radius 3 fill #555459
+when key 40 1 rect 1126.7 660.2 2.3 66 radius 1 fill #171719
+when key 40 1 rect 1201.4 660.2 2.3 66 radius 1 fill #49494d
+when key 40 1 rect 1126.7 704.2 77 28 radius 4 fill #242424
+tag key-legend
+when key 40 1 text 1165.2 681.7 34.157143 white center bold uniform 1165.2 681.751 ""
+tag none
+stretch-anchor none
+
+display 232 55 614 127 lcd lcd_ink
+digits 11 240.464 75.481 54.202 63.31
+segment a 6.013 2.582 29.666 2.582 29.915 2.612 30.119 2.696 30.272 2.824 30.366 2.985 30.394 3.17 30.347 3.367 30.219 3.567 23.772 10.312 23.72 10.364 23.666 10.409 23.61 10.445 23.552 10.473 23.492 10.493 23.429 10.505 23.365 10.509 14.003 10.509 13.405 10.535 12.931 10.601 12.558 10.691 12.264 10.789 12.027 10.879 11.825 10.945 11.636 10.971 11.447 10.965 11.263 10.948 11.09 10.922 10.936 10.889 10.807 10.851 10.71 10.811 10.651 10.769 4.275 3.56 4.23 3.488 4.226 3.407 4.263 3.319 4.341 3.223 4.459 3.118 4.619 3.006 4.82 2.887 4.97 2.806 5.127 2.737 5.291 2.681 5.461 2.638 5.638 2.607 5.822 2.588
+segment b 32.052 4.136 32.097 4.095 32.142 4.069 32.186 4.058 32.231 4.063 32.276 4.083 32.321 4.118 32.365 4.168 32.652 4.546 32.85 4.905 32.974 5.25 33.038 5.588 33.057 5.924 33.046 6.265 33.02 6.616 31.621 23.665 31.609 23.749 31.588 23.826 31.557 23.898 31.518 23.964 31.469 24.024 31.411 24.078 31.344 24.126 29.565 25.32 29.489 25.363 29.413 25.392 29.337 25.406 29.262 25.406 29.187 25.392 29.112 25.363 29.037 25.32 24.463 22.403 24.414 22.366 24.373 22.321 24.34 22.271 24.316 22.213 24.3 22.149 24.293 22.079 24.294 22.002 24.936 13.671 24.943 13.272 24.907 12.934 24.846 12.651 24.78 12.415 24.726 12.22 24.705 12.062 24.736 11.932 24.75 11.902 24.768 11.869 24.791 11.835 24.818 11.798 24.849 11.76 24.885 11.719 24.925 11.677
+segment c 28.764 28.846 28.859 28.798 28.954 28.767 29.048 28.753 29.141 28.755 29.233 28.774 29.324 28.809 29.414 28.861 30.805 29.882 30.879 29.947 30.938 30.023 30.983 30.111 31.013 30.211 31.028 30.323 31.029 30.446 31.015 30.582 28.204 51.326 28.171 51.486 28.119 51.606 28.048 51.685 27.958 51.724 27.85 51.723 27.723 51.681 27.577 51.599 21.397 45.757 21.231 45.557 21.123 45.341 21.067 45.117 21.055 44.896 21.082 44.689 21.141 44.506 21.225 44.356 21.348 44.192 21.445 44.072 21.523 43.984 21.585 43.914 21.637 43.85 21.684 43.778 21.731 43.686 21.757 43.616 21.781 43.527 21.803 43.418 21.823 43.289 21.841 43.141 21.857 42.974 21.871 42.787 23.27 32.284 23.29 32.192 23.319 32.107 23.357 32.03 23.404 31.961 23.461 31.899 23.526 31.844 23.601 31.797
+segment d 8.484 44.984 8.564 44.904 8.642 44.841 8.717 44.794 8.788 44.764 8.857 44.751 8.923 44.754 8.986 44.774 9.247 44.895 9.513 45.004 9.783 45.098 10.06 45.175 10.345 45.233 10.639 45.27 10.943 45.283 19.032 45.283 19.109 45.289 19.186 45.308 19.262 45.34 19.337 45.385 19.411 45.443 19.485 45.513 19.557 45.596 25.431 52.331 25.557 52.531 25.587 52.718 25.54 52.885 25.436 53.025 25.292 53.134 25.128 53.203 24.961 53.228 3.238 53.228 2.703 53.201 2.231 53.123 1.845 52.998 1.57 52.827 1.429 52.614 1.443 52.361 1.637 52.073
+segment e 3.7 28.238 3.787 28.194 3.875 28.164 3.965 28.15 4.056 28.151 4.149 28.167 4.242 28.198 4.337 28.245 8.091 30.468 8.18 30.532 8.254 30.609 8.314 30.701 8.36 30.807 8.39 30.928 8.407 31.062 8.408 31.211 8.078 43.074 8.069 43.151 8.049 43.229 8.018 43.309 7.976 43.39 7.922 43.472 7.858 43.556 7.782 43.641 2.706 48.768 2.396 49.065 2.096 49.326 1.807 49.55 1.529 49.737 1.262 49.888 1.005 50.003 0.76 50.081 0.68 50.095 0.613 50.092 0.559 50.072 0.518 50.035 0.489 49.982 0.474 49.911 0.472 49.824 1.11 30.672 1.125 30.482 1.157 30.308 1.208 30.151 1.276 30.011 1.361 29.887 1.465 29.78 1.586 29.689
+segment f 3.463 6.257 3.48 6.161 3.512 6.07 3.559 5.985 3.62 5.909 3.693 5.844 3.775 5.792 3.865 5.754 3.96 5.732 4.057 5.726 4.154 5.736 4.247 5.762 4.335 5.804 4.415 5.859 4.485 5.927 10.243 12.564 10.294 12.633 10.333 12.709 10.359 12.791 10.372 12.875 10.371 12.961 9.656 20.999 9.634 21.136 9.59 21.268 9.527 21.392 9.446 21.504 9.349 21.603 9.238 21.687 4.386 24.768 4.309 24.809 4.227 24.837 4.142 24.851 4.055 24.851 3.97 24.838 3.887 24.811 3.81 24.771 2.261 23.808 2.173 23.744 2.097 23.666 2.034 23.577 1.985 23.48 1.952 23.376 1.936 23.268 1.938 23.159
+segment g 10.03 22.853 10.1 22.814 10.175 22.786 10.253 22.769 10.332 22.764 22.297 22.764 22.465 22.777 22.629 22.816 22.784 22.88 22.928 22.968 27.956 26.611 28.021 26.667 28.077 26.733 28.121 26.807 28.152 26.887 28.17 26.971 28.174 27.057 28.165 27.143 28.141 27.226 28.104 27.304 28.056 27.375 27.996 27.437 27.927 27.489 22.975 30.608 22.867 30.666 22.752 30.707 22.631 30.731 22.509 30.737 10.519 30.468 10.439 30.46 10.361 30.442 10.287 30.414 10.216 30.376 4.936 27.015 4.867 26.962 4.808 26.899 4.759 26.826 4.724 26.747 4.702 26.663 4.695 26.576 4.702 26.489 4.723 26.405 4.758 26.326 4.806 26.253 4.865 26.189 4.934 26.136
+segment h 36.859 46.85 36.945 46.358 37.11 45.887 37.349 45.45 37.657 45.058 38.025 44.721 38.444 44.45 38.901 44.25 39.385 44.128 39.882 44.087 43.389 44.087 43.873 44.128 44.344 44.247 44.789 44.443 45.195 44.71 45.551 45.041 45.848 45.425 46.077 45.854 46.233 46.314 46.31 46.794 46.306 47.28 45.982 50.875 45.897 51.367 45.732 51.837 45.492 52.275 45.184 52.667 44.816 53.004 44.398 53.275 43.941 53.475 43.457 53.597 42.96 53.638 39.568 53.638 39.066 53.596 38.579 53.472 38.118 53.269 37.697 52.992 37.328 52.65 37.02 52.252 36.783 51.808 36.622 51.331 36.542 50.834 36.546 50.331
+segment i 35.975 53.957 36.035 53.85 36.107 53.776 36.192 53.735 36.288 53.727 36.397 53.753 36.518 53.812 36.651 53.904 37.116 54.233 37.541 54.518 37.937 54.757 38.315 54.947 38.687 55.086 39.064 55.171 39.456 55.2 42.214 55.2 42.488 55.225 42.654 55.295 42.724 55.404 42.711 55.546 42.631 55.713 42.495 55.9 42.319 56.099 35.559 62.22 35.233 62.461 34.878 62.626 34.511 62.713 34.148 62.721 33.807 62.647 33.503 62.492 33.254 62.252 33.157 62.108 33.088 61.949 33.047 61.775 33.033 61.586 33.047 61.382 33.088 61.162 33.157 60.928
+segment j 16.725 21.032 40.188 21.032 39.465 28.972 16.001 28.972
+sign j
+annunciator 1 255.559 140.988 15.962 17.813 20.173 book ""
+annunciator 2 318.236 140.988 57.171 17.813 20.173 book "USER"
+annunciator 3 409.884 140.988 5.891 17.813 20.173 book "f"
+annunciator 4 445.644 140.988 11.499 17.813 20.173 book "g"
+annunciator 5 475.219 140.988 64.192 17.813 20.173 book "BEGIN"
+annunciator 6 583.446 140.988 15.977 17.813 20.173 book "G"
+annunciator 7 599.424 140.988 43.433 17.813 20.173 book "RAD"
+annunciator 8 654.178 140.988 51.563 17.813 20.173 book "D.MY"
+annunciator 9 730.265 140.988 14.848 17.813 20.173 book "C"
+annunciator 10 768.091 140.988 61.65 17.813 20.173 book "PRGM"
+# Compact mode (tools/face_compact.py)
+compact 68 30 1159 717

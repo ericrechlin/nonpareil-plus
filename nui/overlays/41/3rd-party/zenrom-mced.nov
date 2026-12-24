@@ -1,0 +1,61 @@
+# Overlay image: hp41.org's "Zenrom" item.
+overlay 1
+name "ZENROM - MCED"
+family 41
+color white #90a09b
+color blue #657d91 face blue
+color gold #5e635c face gold
+color lblue #a8cde8
+color dark #1b2a3a
+color plate #14100e face panel
+color edge #8fb3d1 face frame
+text 34 0.499 -0.196 8.3 white center bold "GTO"
+text 35 0.492 -0.209 8.3 white center bold "BST"
+text 33 0.501 1.192 8 blue center bold "SVE"
+text 34 0.497 1.192 8 blue center bold "GET"
+text 35 0.498 -0.421 8 blue center bold "SST"
+text 44 0.5 -0.195 8.3 white center bold "CMD"
+text 41 0.498 1.192 8 blue center bold "DISASSEMBLE"
+text 42 0.494 1.192 8 blue center bold "DEV"
+text 44 0.502 1.192 8 blue center bold ""
+text 51 0.495 1.223 8 blue center bold "DEL"
+text 61 0.497 1.249 8 blue center bold "INS"
+text 71 0.497 1.236 8 blue center bold "CPY"
+rect 11 -0.084 -0.08 1.167 1.449 radius 2 fill lblue
+text 11 0.497 1.178 6.5 dark center bold "1010"
+rect 12 -0.088 -0.08 1.175 1.458 radius 2 fill lblue
+text 12 0.51 1.178 6.5 dark center bold "1011"
+rect 13 -0.088 -0.08 1.175 1.458 radius 2 fill lblue
+text 13 0.497 1.178 6.5 dark center bold "1100"
+rect 14 -0.088 -0.08 1.175 1.458 radius 2 fill lblue
+text 14 0.51 1.178 6.5 dark center bold "1101"
+rect 15 -0.088 -0.08 1.175 1.449 radius 2 fill lblue
+text 15 0.497 1.178 6.5 dark center bold "1110"
+rect 21 -0.091 -0.08 1.183 1.44 radius 2 fill lblue
+text 21 0.51 1.16 6.5 dark center bold "1111"
+rect 52 -0.071 -0.08 1.142 1.485 radius 2 fill lblue
+text 52 0.512 1.205 6.5 dark center bold "0111"
+rect 53 -0.074 -0.08 1.149 1.494 radius 2 fill lblue
+text 53 0.498 1.205 6.5 dark center bold "1000"
+rect 54 -0.084 -0.08 1.168 1.485 radius 2 fill lblue
+text 54 0.509 1.205 6.5 dark center bold "1001"
+rect 62 -0.074 -0.08 1.149 1.494 radius 2 fill lblue
+text 62 0.501 1.214 6.5 dark center bold "0100"
+rect 63 -0.078 -0.08 1.155 1.503 radius 2 fill lblue
+text 63 0.512 1.214 6.5 dark center bold "0101"
+rect 64 -0.081 -0.08 1.162 1.494 radius 2 fill lblue
+text 64 0.501 1.214 6.5 dark center bold "0110"
+rect 72 -0.078 -0.08 1.155 1.512 radius 2 fill lblue
+text 72 0.512 1.232 6.5 dark center bold "0001"
+rect 73 -0.078 -0.08 1.155 1.512 radius 2 fill lblue
+text 73 0.501 1.232 6.5 dark center bold "0010"
+rect 74 -0.081 -0.08 1.162 1.503 radius 2 fill lblue
+text 74 0.512 1.232 6.5 dark center bold "0011"
+rect 82 -0.081 -0.08 1.162 1.295 radius 2 fill lblue
+text 82 0.5 1.121 6.5 dark center bold "0000"
+rect 81 0.139 1.1 0.722 0.117 fill plate
+text 81 0.289 1.12 7.73 blue left bold "CLR"
+rect 83 0.161 1.1 0.671 0.117 fill plate
+text 83 0.311 1.12 7.73 blue left bold "DEC"
+rect 84 -0.36 1.1 1.451 0.117 fill plate
+text 84 -0.297 1.12 7.73 edge left bold "ZENROM MCED"

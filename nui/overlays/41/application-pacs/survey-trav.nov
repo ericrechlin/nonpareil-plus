@@ -1,0 +1,54 @@
+# Overlay image: hp41.org.
+overlay 1
+name "Survey Pac - TRAV"
+family 41
+color gold #ffe383 face gold
+color blue #64ceff face blue
+color white #474234
+color plate #1a1f23 face panel
+color edge #fbc976 face frame
+color ring #fbc976 face frame
+ring 8.23 ring bold "SURVEY PAC"
+text 12 0.501 -0.275 11.48 gold center bold "AZ"
+text 13 0.499 -0.275 11.48 gold center bold "DEF "
+text 14 0.501 -0.275 11.48 gold center bold "SLOPE D"
+text 15 0.5 -0.275 11.48 gold center bold "CURVE"
+text 11 0.494 1.286 10.18 blue center bold "BEG N,E"
+text 12 0.498 1.286 10.18 blue center bold "BRG"
+text 13 0.499 1.286 10.18 blue center bold "FIELD "
+text 14 0.496 1.286 10.18 blue center bold "HORIZ D"
+text 15 0.5 1.286 10.18 blue center bold "CLOSURE"
+text 23 0.494 1.311 8.74 blue center bold "BACK AZ"
+text 24 0.503 1.311 8.74 blue center bold "TRAVERSE"
+text 25 0.498 1.311 8.74 blue center bold "SIDESHOT"
+text 41 0.501 -0.23 11.48 gold center bold "CATALOG"
+text 42 0.501 -0.23 11.48 gold center bold "ISG"
+text 43 0.497 -0.23 11.48 gold center bold "RTN"
+text 44 0.496 -0.23 11.48 gold center bold "CLA"
+text 51 0.498 -0.253 11.48 gold center bold "= ?"
+text 52 0.499 -0.23 11.48 gold center bold "SF"
+text 53 0.497 -0.23 11.48 gold center bold "CF"
+text 54 0.498 -0.23 11.48 gold center bold "FS?"
+text 61 0.498 -0.255 11.48 gold center bold "?"
+text 62 0.493 -0.247 11.48 gold center bold "BEEP"
+text 63 0.496 -0.247 11.48 gold center bold "PR"
+text 64 0.494 -0.247 11.48 gold center bold "RP"
+text 71 0.498 -0.259 11.48 gold center bold "> ?"
+text 72 0.492 -0.247 11.48 gold center bold "FIX"
+text 73 0.504 -0.247 11.48 gold center bold "SCI"
+text 74 0.498 -0.247 11.48 gold center bold "ENG"
+text 81 0.498 -0.225 11.48 gold center bold "=0 ?"
+text 82 0.5 -0.225 11.48 gold center bold "π"
+text 83 0.499 -0.225 11.48 gold center bold "LAST"
+text 84 0.498 -0.225 11.48 gold center bold "VIEW"
+path blue M 21 -0.275 0.789
+path+ L 21 -0.275 0.841 L 21 -0.144 0.841 L 21 -0.144 0.878 L 21 -0.275 0.878 L 21 -0.275 0.932 L 21 -0.302 0.932 L 21 -0.302 0.789 Z M 21 -0.144 0.621 L 21 -0.144 0.66 Q 21 -0.148 0.663 21 -0.152 0.664 Q 21 -0.155 0.665 21 -0.16 0.665
+path+ Q 21 -0.164 0.666 21 -0.171 0.666 L 21 -0.188 0.665 Q 21 -0.198 0.665 21 -0.202 0.671 Q 21 -0.207 0.676 21 -0.207 0.688 L 21 -0.207 0.73 L 21 -0.144 0.73 L 21 -0.144 0.767 L 21 -0.302 0.767 L 21 -0.302 0.671 Q 21 -0.302 0.655 21 -0.296 0.645
+path+ Q 21 -0.291 0.634 21 -0.281 0.629 Q 21 -0.271 0.624 21 -0.259 0.624 Q 21 -0.231 0.624 21 -0.22 0.654 Q 21 -0.217 0.645 21 -0.214 0.64 Q 21 -0.211 0.635 21 -0.206 0.633 Q 21 -0.201 0.631 21 -0.191 0.63 Q 21 -0.181 0.629 21 -0.163 0.629 Q 21 -0.158 0.629 21 -0.155 0.627
+path+ Q 21 -0.152 0.625 21 -0.15 0.621 Z M 21 -0.255 0.66 Q 21 -0.265 0.66 21 -0.27 0.665 Q 21 -0.275 0.671 21 -0.275 0.686 L 21 -0.275 0.73 L 21 -0.234 0.73 L 21 -0.234 0.686 Q 21 -0.234 0.67 21 -0.239 0.665 Q 21 -0.244 0.66 21 -0.255 0.66
+path+ Z M 21 -0.144 0.439 L 21 -0.144 0.476 L 21 -0.176 0.488 L 21 -0.176 0.554 L 21 -0.144 0.566 L 21 -0.144 0.604 L 21 -0.302 0.541 L 21 -0.302 0.5 Z M 21 -0.203 0.498 L 21 -0.264 0.521 L 21 -0.203 0.544 Z M 21 -0.302 0.276
+path+ L 21 -0.144 0.337 L 21 -0.144 0.368 L 21 -0.302 0.428 L 21 -0.302 0.391 L 21 -0.183 0.352 L 21 -0.302 0.313 Z
+text 11 0.154 -0.274 11.48 gold center bold "INV"
+text 11 0.649 -0.274 11.48 gold center bold "N"
+text 11 0.828 -0.334 11.48 gold center bold ""
+text 11 0.992 -0.274 11.48 gold center bold "E"

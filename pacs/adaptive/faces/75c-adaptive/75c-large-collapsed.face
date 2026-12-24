@@ -1,0 +1,54 @@
+# HP-75C default face: the layout of Eric Rechlin's
+# photograph in the materials of the HP-71B default face, with Classic keys.
+# The Large Screen, collapsed variant: a monitor's glass in place of the LCD and the nameplate.
+face 1
+size 1662 1033
+aspect free
+font regular "NonpareilHeros-75c.ttf"
+font bold "NonpareilHeros-Bold-75c.ttf"
+font medium "NonpareilHeros-Medium-75c.ttf"
+color white #cdc8bc
+color orange #ab6537
+color blue #66a4d6
+color plate_text #171614
+color plate_lit #d9d6d1
+color well #141110
+stretch-controls
+background #00000000
+
+# The body: grained like the 71B's, its raised rear edge behind the display panel
+rect 176 0 958 18 radius 6 gradient #2c2622 #1b140f vertical texture grain 22 6 5917 adaptive
+rect 176 11 958 7 gradient #00000000 #000000b4 vertical
+rect 176 0 6 18 gradient #000000a0 #00000000 horizontal
+rect 1128 0 6 18 gradient #00000000 #000000a0 horizontal
+rect 3 18 1652 1013 radius 15 fill #1b140f texture grain 22 6 5917 adaptive
+rect 3 28 6 993 gradient #332d26 #6c6968 vertical texture grain 22 6 5917 adaptive
+rect 1631 30 24 989 gradient #4f4d4e #403e3f vertical texture grain 22 6 5917 adaptive
+rect 1627 30 4 989 gradient #0b0807 #16110f horizontal
+rect 1649 28 6 993 gradient #6a676b #4f4d4f vertical texture grain 22 6 5917 adaptive
+rect 36 24 1591 999 radius 10 gradient #322d2c #48474a horizontal texture grain 22 6 5917 adaptive
+rect 36 1019 1591 0 gradient #282524 #2f2d2c vertical texture grain 22 6 5917 adaptive
+rect 36 1019 1591 10 gradient #2f2d2c #514e4d vertical texture grain 22 6 5917 adaptive
+
+# The champagne panel around the display: the 71B's brushed surround
+rect 50 36 1561 967 radius 3 fill #e5d5c2 texture brushed 0 6 1 4202
+rect 50 36 1561 12 radius 3 gradient #c5ae92 #d7c3a6 horizontal texture brushed 0 6 1 4202
+rect 50 972 1561 31 fill #846a53 texture brushed 0 6 1 4202
+rect 50 972 1561 8 gradient #bfab9b #5c4b3a vertical
+rect 50 980 1561 4 gradient #5c4b3a #846a5300 vertical
+rect 50 997 1561 6 gradient #846a5300 #5a4842 vertical
+
+# The glass in its recessed frame (the 71B's)
+rect 145 78 1370 870 radius 10 fill #b5a48d texture brushed 0 6 1 4202
+rect 149 80 1362 865 radius 9 gradient #c5ae92 #d7c3a6 horizontal texture brushed 0 6 1 4202
+rect 155 91 1350 846 radius 6 fill #211d1b
+rect 158 94 1344 840 radius 4 gradient #161815 #23251f horizontal
+rect 158 94 1344 16 radius 4 gradient #0b0908 #0b090800 vertical
+
+# The monitor: 80 x 25 cells of 8 x 16 at 2.1x, which the app draws with
+# the HP-75's own line and its annunciators in the last row (keymap.md, "Large Screen").
+# The matrix only satisfies the face format: the app paints the cells.
+display 158 94 1344 840 #9c9b8f #0a0a0a
+matrix 192 8
+# Compact mode (tools/face_compact.py)
+compact 0 12 1658 1021

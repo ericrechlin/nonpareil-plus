@@ -1,0 +1,111 @@
+overlay 1
+name "Complex Arithmetic"
+family 41
+color white #ffffff
+color gold #f1b054 face gold
+color brush #0068ff
+color plate #4a4c58
+color edge #3e403f face frame
+plate plate
+color ring #3e403f face frame
+ring 8.23 ring bold "Complex Arithmetic - coertvonk.com"
+path brush M 84 -0.266 0.989
+path+ Q 84 -0.249 0.99 84 -0.237 1.001 Q 84 -0.225 1.011 84 -0.219 1.03 Q 84 -0.213 1.048 84 -0.213 1.073 Q 84 -0.213 1.1 84 -0.222 1.121 Q 84 -0.232 1.141 84 -0.249 1.152 Q 84 -0.266 1.162 84 -0.29 1.162 Q 84 -0.314 1.162 84 -0.331 1.151 Q 84 -0.349 1.14 84 -0.358 1.12
+path+ Q 84 -0.367 1.1 84 -0.367 1.072 Q 84 -0.367 1.05 84 -0.361 1.032 Q 84 -0.355 1.014 84 -0.343 1.002 Q 84 -0.331 0.991 84 -0.314 0.989 L 84 -0.314 1.028 Q 84 -0.329 1.033 84 -0.335 1.043 Q 84 -0.341 1.054 84 -0.341 1.07 Q 84 -0.341 1.094 84 -0.328 1.108
+path+ Q 84 -0.314 1.122 84 -0.289 1.122 Q 84 -0.265 1.122 84 -0.252 1.109 Q 84 -0.239 1.095 84 -0.239 1.072 Q 84 -0.239 1.053 84 -0.245 1.041 Q 84 -0.252 1.03 84 -0.266 1.028 Z M 84 -0.289 0.777 Q 84 -0.267 0.777 84 -0.25 0.789 Q 84 -0.233 0.801 84 -0.223 0.822
+path+ Q 84 -0.213 0.844 84 -0.213 0.873 Q 84 -0.213 0.902 84 -0.223 0.923 Q 84 -0.233 0.944 84 -0.25 0.956 Q 84 -0.268 0.968 84 -0.29 0.968 Q 84 -0.306 0.968 84 -0.32 0.961 Q 84 -0.334 0.954 84 -0.345 0.942 Q 84 -0.355 0.93 84 -0.361 0.912 Q 84 -0.367 0.895 84 -0.367 0.873
+path+ Q 84 -0.367 0.844 84 -0.357 0.822 Q 84 -0.347 0.801 84 -0.329 0.789 Q 84 -0.312 0.777 84 -0.289 0.777 Z M 84 -0.289 0.818 Q 84 -0.305 0.818 84 -0.316 0.825 Q 84 -0.328 0.831 84 -0.334 0.844 Q 84 -0.341 0.856 84 -0.341 0.873 Q 84 -0.341 0.889 84 -0.334 0.901
+path+ Q 84 -0.328 0.914 84 -0.317 0.92 Q 84 -0.305 0.927 84 -0.29 0.927 Q 84 -0.275 0.927 84 -0.263 0.92 Q 84 -0.252 0.914 84 -0.245 0.901 Q 84 -0.239 0.889 84 -0.239 0.873 Q 84 -0.239 0.856 84 -0.245 0.844 Q 84 -0.251 0.832 84 -0.263 0.825 Q 84 -0.274 0.818 84 -0.289 0.818
+path+ Z M 84 -0.215 0.557 L 84 -0.215 0.598 L 84 -0.332 0.598 L 84 -0.215 0.633 L 84 -0.215 0.674 L 84 -0.332 0.709 L 84 -0.215 0.709 L 84 -0.215 0.75 L 84 -0.365 0.75 L 84 -0.365 0.689 L 84 -0.246 0.653 L 84 -0.365 0.619 L 84 -0.365 0.557
+path+ Z M 84 -0.318 0.37 Q 84 -0.303 0.37 84 -0.292 0.378 Q 84 -0.281 0.385 84 -0.275 0.398 Q 84 -0.269 0.412 84 -0.269 0.43 L 84 -0.269 0.481 L 84 -0.215 0.481 L 84 -0.215 0.521 L 84 -0.365 0.521 L 84 -0.365 0.434 Q 84 -0.365 0.403 84 -0.353 0.387
+path+ Q 84 -0.341 0.37 84 -0.318 0.37 Z M 84 -0.316 0.411 Q 84 -0.339 0.411 84 -0.339 0.443 L 84 -0.339 0.481 L 84 -0.294 0.481 L 84 -0.294 0.443 Q 84 -0.294 0.411 84 -0.316 0.411 Z M 84 -0.215 0.204 L 84 -0.215 0.339 L 84 -0.365 0.339
+path+ L 84 -0.365 0.299 L 84 -0.241 0.299 L 84 -0.241 0.204 Z M 84 -0.215 0.026 L 84 -0.215 0.174 L 84 -0.365 0.174 L 84 -0.365 0.031 L 84 -0.339 0.031 L 84 -0.339 0.133 L 84 -0.305 0.133 L 84 -0.305 0.039 L 84 -0.28 0.039 L 84 -0.28 0.133
+path+ L 84 -0.241 0.133 L 84 -0.241 0.026 Z M 84 -0.215 -0.162 L 84 -0.215 -0.114 L 84 -0.267 -0.076 L 84 -0.215 -0.039 L 84 -0.215 0.009 L 84 -0.291 -0.054 L 84 -0.365 0.006 L 84 -0.365 -0.042 L 84 -0.315 -0.076 L 84 -0.365 -0.113 L 84 -0.365 -0.16
+path+ L 84 -0.292 -0.099 Z
+rect 11 -0.108 -0.287 1.215 0.113 radius 1.5 fill brush
+rect 12 -0.037 -0.287 1.074 0.113 radius 1.5 fill brush
+rect 13 0.101 -0.287 0.804 0.113 radius 1.5 fill brush
+rect 14 0.028 -0.287 0.944 0.113 radius 1.5 fill brush
+rect 15 0.12 -0.287 0.759 0.113 radius 1.5 fill brush
+rect 21 -0.228 -0.287 1.456 0.113 radius 1.5 fill brush
+rect 22 0.115 -0.287 0.769 0.113 radius 1.5 fill brush
+rect 23 -0.056 -0.287 1.112 0.113 radius 1.5 fill brush
+rect 24 -0.11 -0.287 1.22 0.113 radius 1.5 fill brush
+rect 25 -0.105 -0.287 1.21 0.113 radius 1.5 fill brush
+rect 32 -0.283 -0.287 0.933 0.113 radius 1.5 fill brush
+rect 35 -0.168 -0.287 0.73 0.113 radius 1.5 fill brush
+rect 41 0.301 -0.287 0.398 0.113 radius 1.5 fill brush
+rect 42 -0.118 -0.287 1.236 0.113 radius 1.5 fill brush
+rect 43 0.149 -0.287 0.701 0.113 radius 1.5 fill brush
+rect 44 0.181 -0.287 0.638 0.113 radius 1.5 fill brush
+rect 51 -0.023 -0.287 0.324 0.113 radius 1.5 fill brush
+rect 61 0.001 -0.287 0.284 0.113 radius 1.5 fill brush
+rect 63 0.193 -0.287 0.614 0.113 radius 1.5 fill brush
+rect 64 0.26 -0.287 0.481 0.113 radius 1.5 fill brush
+rect 71 0.06 -0.287 0.3 0.113 radius 1.5 fill brush
+rect 81 -0.023 -0.287 0.345 0.113 radius 1.5 fill brush
+rect 83 0.106 -0.287 0.788 0.113 radius 1.5 fill brush
+rect 84 0.089 -0.287 0.821 0.113 radius 1.5 fill brush
+text 11 0.193 -0.23 8.6 white center bold "ARC"
+text 11 0.822 -0.23 8.6 gold center bold "HYP"
+text 12 0.214 -0.23 8.6 white center bold "1Z"
+text 12 0.712 -0.23 8.6 gold center bold "Z2"
+text 12 0.921 -0.281 5.332 gold center bold "Z1"
+text 13 0.194 -0.281 5.332 white center bold "n"
+text 13 0.352 -0.23 8.6 white center bold "√Z"
+text 13 0.709 -0.23 8.6 gold center bold "Z"
+text 13 0.813 -0.281 5.332 gold center bold "n"
+text 14 0.316 -0.23 8.6 white center bold "LOG"
+text 14 0.774 -0.23 8.6 gold center bold "n"
+text 14 0.875 -0.281 5.332 gold center bold "Z"
+text 15 0.313 -0.23 8.6 white center bold "LN"
+text 15 0.68 -0.23 8.6 gold center bold "e"
+text 15 0.783 -0.281 5.332 gold center bold "Z"
+text 21 -0.043 -0.23 8.6 white center bold "Z1"
+path white M 21 0.064 -0.23 L 21 0.147 -0.289 L 21 0.147 -0.171 Z
+text 21 0.287 -0.23 8.6 white center bold "Z2"
+text 21 0.708 -0.23 8.6 gold center bold "Z1"
+path gold M 21 0.815 -0.23 L 21 0.898 -0.289 L 21 0.898 -0.171 Z
+text 21 1.045 -0.23 8.6 gold center bold "Zn"
+text 22 0.293 -0.23 8.6 white center bold "R"
+text 22 0.704 -0.23 8.6 gold center bold "R"
+text 23 0.186 -0.23 8.6 white center bold "SIN"
+text 23 0.764 -0.23 8.6 gold center bold "CSC"
+text 24 0.187 -0.23 8.6 white center bold "COS"
+text 24 0.825 -0.23 8.6 gold center bold "SEC"
+text 25 0.185 -0.23 8.6 white center bold "TAN"
+text 25 0.808 -0.23 8.6 gold center bold "COT"
+text 32 0.185 -0.23 8.6 white center bold "Z2Z2"
+text 32 0.997 -0.23 8.6 gold center bold "ASN"
+text 33 0.495 -0.23 8.6 gold center bold "LBL"
+text 34 0.499 -0.23 8.6 gold center bold "GTO"
+text 35 0.189 -0.23 8.6 white center bold "BCUT"
+text 35 0.884 -0.23 8.6 gold center bold "BST"
+text 41 0.5 -0.23 8.6 white center bold "ENTER"
+text 42 0.172 -0.23 8.6 white center bold "CHS"
+text 42 0.82 -0.23 8.6 gold center bold "CON"
+text 43 0.496 -0.23 8.6 gold center bold "CLST"
+text 44 0.515 -0.23 8.6 gold center bold "CLZ1"
+text 51 0.139 -0.232 11.61 white center bold ""
+text 51 0.687 -0.23 8.6 gold center bold "=?"
+text 52 0.499 -0.23 8.6 gold center bold "SF"
+text 53 0.498 -0.23 8.6 gold center bold "CF"
+text 54 0.499 -0.23 8.6 gold center bold "FS?"
+text 61 0.143 -0.231 11.61 white center bold ""
+text 61 0.667 -0.23 8.6 gold center bold "?"
+text 62 0.495 -0.23 8.6 gold center bold "BEEP"
+text 63 0.493 -0.23 8.6 gold center bold "RECT"
+text 64 0.496 -0.23 8.6 gold center bold "POL"
+text 71 0.21 -0.232 11.61 white center bold ""
+text 71 0.677 -0.23 8.6 gold center bold ">"
+text 72 0.494 -0.23 8.6 gold center bold "FIX"
+text 73 0.503 -0.23 8.6 gold center bold "SCI"
+text 74 0.499 -0.23 8.6 gold center bold "ENG"
+text 81 0.149 -0.231 11.61 white center bold ""
+text 81 0.697 -0.23 8.6 gold center bold "=0?"
+text 82 0.5 -0.23 8.6 gold center bold "π"
+text 83 0.51 -0.23 8.6 gold center bold "LASTZ1"
+text 84 0.504 -0.23 8.6 gold center bold "VIEWZn"
+text 11 -0.12 -0.5 6.2 white left bold "INIT"
+text 15 1.12 -0.5 6.2 white right bold "VIEW"
+rect 84 -0.09 -0.11 1.18 1.22 radius 4 stroke brush 1.6

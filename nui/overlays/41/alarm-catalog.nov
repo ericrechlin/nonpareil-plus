@@ -1,0 +1,20 @@
+# Overlay image: hp41.org.
+overlay 1
+name "Alarm Catalog"
+family 41
+color gold #fbc976 face gold
+color blue #76d2ff face blue
+color white #ffffff
+color plate #1a1f23 face panel
+color edge #fbc976 face frame
+color ring #fbc976 face frame
+ring 8.23 ring bold "ALARM CATALOG"
+text 13 0.502 -0.23 9.76 gold center bold "CLR ALRM"
+text 14 0.502 1.269 10.08 blue center bold "ALRM DATE"
+text 34 0.506 1.303 10.08 blue center bold "ALRM MSG"
+text 35 0.492 -0.238 9.76 gold center bold "BST"
+text 35 0.497 1.303 10.08 blue center bold "SST"
+text 52 0.494 -0.247 9.76 gold center bold "RESET INTRVL"
+text 52 0.494 1.277 10.08 blue center bold "REPEAT INTRVL"
+text 54 0.5 -0.247 9.76 gold center bold "CURR TIME"
+text 54 0.502 1.277 10.08 blue center bold "ALRM TIME"

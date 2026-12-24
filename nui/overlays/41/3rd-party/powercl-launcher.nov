@@ -1,0 +1,65 @@
+overlay 1
+name "POWERCL - Launcher"
+family 41
+color gold #b0ab41 face gold
+color red #e0482a
+color cream #ece1d6
+color plate #17120e face panel
+color edge #e8cc20 face frame
+color ring #e8cc20 face frame
+ring 8.23 ring bold "POWERCL - Launcher"
+text 14 0.494 -0.293 10.28 gold center bold "RAMED"
+text 15 0.494 -0.293 10.28 gold center bold "ROMED"
+text 21 0.49 -0.293 10.28 gold center bold "BFCAT"
+text 22 0.491 -0.293 10.28 gold center bold "PGCAT"
+text 25 0.498 -0.293 10.28 gold center bold "YEDIT"
+text 33 0.502 -0.293 10.28 gold center bold "CLLIB"
+text 35 0.491 -0.293 10.28 gold center bold "UCAT"
+text 41 0.498 -0.293 10.28 gold center bold "FCAT12"
+text 42 0.498 -0.293 10.28 gold center bold "K-LIB"
+text 44 0.491 -0.293 10.28 gold center bold "EXIT"
+text 51 0.495 -0.293 10.28 gold center bold "BFREE"
+text 52 0.495 -0.293 10.28 gold center bold "BANKED"
+text 53 0.504 -0.293 10.28 gold center bold "SUMPG"
+text 61 0.494 -0.293 10.28 gold center bold "BUSED"
+text 62 0.498 -0.293 10.28 gold center bold "READPG"
+text 63 0.507 -0.293 10.28 gold center bold "WRITPG"
+text 64 0.491 -0.293 10.28 gold center bold "UNLOCK"
+text 72 0.5 -0.293 10.28 gold center bold "COMPILE"
+text 73 0.498 -0.293 10.28 gold center bold "YINPT"
+text 74 0.501 -0.293 10.28 gold center bold "SECURE"
+text 81 0.499 -0.293 10.28 gold center bold "CHKSYS"
+text 82 0.504 -0.293 10.28 gold center bold "XQ>XRM"
+text 83 0.493 -0.293 10.28 gold center bold "LASTF"
+text 84 0.501 -0.293 10.28 gold center bold "XPASS"
+rect 11 -0.06 -0.08 1.12 1.18 radius 1.2 stroke red 1.1
+rect 23 -0.06 -0.08 1.12 1.18 radius 1.2 stroke red 1.1
+rect 24 -0.06 -0.08 1.12 1.18 radius 1.2 stroke red 1.1
+rect 31 -0.06 -0.08 1.12 1.18 radius 1.2 stroke red 1.1
+rect 32 -0.06 -0.08 1.12 1.18 radius 1.2 stroke red 1.1
+rect 34 -0.06 -0.08 1.12 1.18 radius 1.2 stroke red 1.1
+rect 43 -0.06 -0.08 1.12 1.18 radius 1.2 stroke red 1.1
+rect 54 -0.06 -0.08 1.12 1.18 radius 1.2 stroke red 1.1
+rect 71 -0.06 -0.08 1.12 1.18 radius 1.2 stroke red 1.1
+rect 11 -0.002 -0.462 1.004 0.338 radius 0.8 fill cream
+text 11 0.5 -0.293 8.5 red center bold "STR$"
+rect 12 -0.012 -0.462 1.014 0.338 radius 0.8 fill cream
+text 12 0.495 -0.293 8.5 red center bold "BAUD"
+rect 13 -0.008 -0.462 1.014 0.338 radius 0.8 fill cream
+text 13 0.499 -0.293 8.5 red center bold "XCAT"
+rect 23 -0.008 -0.462 1.004 0.338 radius 0.8 fill cream
+text 23 0.494 -0.293 8.5 red center bold "HEPX"
+rect 24 -0.003 -0.462 1.004 0.338 radius 0.8 fill cream
+text 24 0.499 -0.293 8.5 red center bold "IMDB"
+rect 31 -0.005 -0.462 1.004 0.338 radius 0.8 fill cream
+text 31 0.497 -0.293 8.5 red center bold "IOBUS"
+rect 32 -0.001 -0.462 1.004 0.338 radius 0.8 fill cream
+text 32 0.501 -0.293 8.5 red center bold "XXEQ"
+rect 34 -0.002 -0.462 1.004 0.338 radius 0.8 fill cream
+text 34 0.5 -0.293 8.5 red center bold "MMU"
+rect 43 -0.003 -0.462 1.004 0.338 radius 0.8 fill cream
+text 43 0.499 -0.293 8.5 red center bold "PLUG"
+rect 54 0 -0.462 1.004 0.338 radius 0.8 fill cream
+text 54 0.502 -0.293 8.5 red center bold "TURBO"
+rect 71 -0.002 -0.462 1.004 0.338 radius 0.8 fill cream
+text 71 0.5 -0.293 8.5 red center bold "YBUF"

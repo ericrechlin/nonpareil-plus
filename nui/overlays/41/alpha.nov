@@ -1,0 +1,47 @@
+# Overlay image: hp41.org.
+overlay 1
+name "Alpha"
+family 41
+color gold #fbc976 face gold
+color blue #76d2ff face blue
+color white #ffffff
+color plate #1a1f23 face panel
+color edge #fbc976 face frame
+color ring #fbc976 face frame
+ring 8.23 ring bold "ALPHA KEYBOARD"
+text 11 0.5 -0.239 9.25 gold center bold "a"
+text 12 0.497 -0.239 9.25 gold center bold "b"
+text 13 0.5 -0.239 9.25 gold center bold "c"
+text 14 0.505 -0.239 9.25 gold center bold "d"
+text 15 0.501 -0.239 9.25 gold center bold "e"
+text 21 0.5 -0.256 11.02 gold center bold ""
+text 22 0.501 -0.262 11.02 gold center bold "%"
+text 23 0.5 -0.285 11.02 gold center bold "≠"
+text 24 0.502 -0.241 11.02 gold center bold ""
+text 25 0.5 -0.236 11.02 gold center bold ""
+text 33 0.501 -0.238 9.25 gold center bold "ASTO"
+text 34 0.501 -0.238 9.25 gold center bold "ARCL"
+text 35 0.492 -0.238 9.25 gold center bold "BST"
+text 41 0.5 -0.255 9.25 gold center bold ""
+text 43 0.501 -0.259 9.25 gold center bold "$"
+text 44 0.497 -0.238 9.25 gold center bold "CLA"
+text 51 0.5 -0.236 9.25 gold center bold "−"
+text 52 0.5 -0.24 9.25 gold center bold "7"
+text 53 0.501 -0.24 9.25 gold center bold "8"
+text 54 0.501 -0.24 9.25 gold center bold "9"
+text 61 0.5 -0.266 9.25 gold center bold "+"
+text 62 0.501 -0.25 9.25 gold center bold "4"
+text 63 0.501 -0.25 9.25 gold center bold "5"
+text 64 0.501 -0.25 9.25 gold center bold "6"
+text 71 0.501 -0.177 9.25 gold center bold "*"
+text 72 0.513 -0.249 9.25 gold center bold "1"
+text 73 0.501 -0.249 9.25 gold center bold "2"
+text 74 0.501 -0.249 9.25 gold center bold "3"
+text 81 0.499 -0.254 9.25 gold center bold ""
+text 82 0.501 -0.232 9.25 gold center bold "0"
+text 83 0.5 -0.252 9.25 gold center bold "."
+text 84 0.498 -0.232 9.25 gold center bold "AVIEW"
+line 32 0.438 -0.408 32 0.438 -0.137 1.1 gold
+line 32 0.438 -0.2725 32 0.562 -0.2725 1.1 gold
+path gold M 42 0.367 -0.153 L 42 0.633 -0.153 L 42 0.633 -0.192 L 42 0.558 -0.192 Q 42 0.551 -0.246 42 0.510 -0.292 L 42 0.585 -0.377 L 42 0.558 -0.408 Z
+path+ M 42 0.442 -0.192 L 42 0.483 -0.261 Q 42 0.517 -0.230 42 0.524 -0.192 Z

@@ -1,0 +1,35 @@
+overlay 1
+name "HEPAX - Classic"
+family 41
+color white #a0a79c
+color gold #a0ab9b face gold
+color plate #140e0a face panel
+color edge #e6c61e face frame
+text 11 0.499 -0.27 9.19 gold center bold "A"
+text 12 0.497 -0.27 9.19 gold center bold "B"
+text 13 0.499 -0.27 9.19 gold center bold "C"
+text 14 0.495 -0.27 9.19 gold center bold "D"
+text 15 0.495 -0.27 9.19 gold center bold "E"
+text 21 0.494 -0.27 9.19 gold center bold "F"
+text 22 0.5 -0.27 9.19 gold center bold "CLR"
+text 23 0.494 -0.27 9.19 gold center bold "DEL"
+text 24 0.496 -0.27 9.19 gold center bold "INS"
+text 25 0.491 -0.27 9.19 gold center bold "BST"
+text 33 0.498 -0.27 9.19 gold center bold "LH"
+text 34 0.497 -0.27 9.19 gold center bold "CPY"
+text 35 0.498 -0.27 9.19 gold center bold "SST"
+text 41 0.501 -0.272 9.19 gold center bold "000"
+text 44 0.503 -0.27 9.19 gold center bold ""
+text 51 0.493 -0.272 9.19 gold center bold "BK"
+text 52 0.5 -0.272 9.19 gold center bold "7"
+text 53 0.501 -0.272 9.19 gold center bold "8"
+text 54 0.501 -0.272 9.19 gold center bold "9"
+text 61 0.493 -0.272 9.19 gold center bold "BK"
+text 62 0.501 -0.272 9.19 gold center bold "4"
+text 63 0.501 -0.272 9.19 gold center bold "5"
+text 64 0.501 -0.272 9.19 gold center bold "6"
+text 72 0.512 -0.272 9.19 gold center bold "1"
+text 73 0.501 -0.272 9.19 gold center bold "2"
+text 74 0.501 -0.272 9.19 gold center bold "3"
+text 82 0.501 -0.272 9.19 gold center bold "0"
+text 83 0.5 -0.279 9.19 gold center bold "#"

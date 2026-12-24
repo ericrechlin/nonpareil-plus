@@ -1,0 +1,52 @@
+# Transcribed from the overlay image of hp41.org's "LandNav" module item (sha256 d7dfecb950851ca4eeab844867121435611cbbafce4de69440738546ffa5043d),
+# the file "LandNav Overlays.pdf".
+# Page 1 of the PDF, a black and white copy of the card (the cutouts black), rasterized at 300 dpi and given a
+# white margin at the top, where the copy cuts the first line off: its legends were placed
+# against its key cutouts (found as the dark boxes in the light card), each legend in a box given by hand, as its
+# letters stand too far apart for the word finder; the words were read by eye. Page 2, a drawing of the card, is
+# a draft with other names (BST, SST, OFB, M→MI) on other keys. The module decides between them: NAV writes the
+# key assignments, and each function is on the key page 1 prints it over, the shifted one over the unshifted
+# one (INIT over CHG on the first key; UTM, the shifted x<>y, over that key, not under the first). So page 1 is
+# set by hand, at one size: each key's shifted function (gold) over it and its unshifted one (white) under it,
+# every gold name the same distance over its key; where a gap holds two (a white name under one key, a gold one
+# over the key below), the two are set as the lower key's pair, so that every face fits them together. The colors
+# as page 2 asks, a black card, gold for the shifted names.
+overlay 1
+name "LandNav"
+family 41
+color gold #fbc976 face gold
+color white #ffffff
+color plate #1a1f23 face panel
+color edge #fbc976 face frame
+color ring #fbc976 face frame
+ring 8.23 ring bold "LAND NAV"
+text 11 0.5 -0.2 8.4 gold center bold "INIT"
+text 12 0.5 1.199 8.4 white center bold "UPDT"
+text 12 0.5 -0.2 8.4 gold center bold "PTS"
+text 13 0.5 1.199 8.4 white center bold "LOC"
+text 13 0.5 -0.2 8.4 gold center bold "DEST"
+text 14 0.5 1.199 8.4 white center bold "LUKN"
+text 14 0.5 -0.2 8.4 gold center bold "UKN"
+text 15 0.5 -0.2 8.4 gold center bold "BA"
+text 21 0.5 -0.56 8.4 white center bold "CHG"
+text 21 0.5 -0.2 8.4 gold center bold "UTM"
+text 25 0.5 -0.56 8.4 white center bold "FB"
+text 25 0.5 -0.2 8.4 gold center bold "RV"
+text 32 0.5 -0.56 8.4 white center bold "MG"
+text 32 0.5 -0.2 8.4 gold center bold "MT"
+text 33 0.5 1.199 8.4 white center bold "SAVE"
+text 33 0.5 -0.56 8.4 white center bold "GM"
+text 33 0.5 -0.2 8.4 gold center bold "TM"
+text 34 0.5 1.199 8.4 white center bold "GET"
+text 34 0.5 -0.56 8.4 white center bold "SLOPE"
+text 34 0.5 -0.2 8.4 gold center bold "GT"
+text 35 0.5 -0.56 8.4 white center bold "ETA"
+text 35 0.5 -0.2 8.4 gold center bold "TG"
+text 61 0.5 -0.2 8.4 gold center bold "MF"
+text 62 0.5 -0.2 8.4 gold center bold "FM"
+text 63 0.5 -0.2 8.4 gold center bold "KMMI"
+text 64 0.5 -0.2 8.4 gold center bold "MIKM"
+text 71 0.5 -0.2 8.4 gold center bold "DGML"
+text 72 0.5 -0.2 8.4 gold center bold "MLDG"
+text 73 0.5 -0.2 8.4 gold center bold "FC"
+text 74 0.5 -0.2 8.4 gold center bold "CF"

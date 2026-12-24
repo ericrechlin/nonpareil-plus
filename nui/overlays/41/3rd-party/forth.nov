@@ -1,0 +1,86 @@
+# Overlay image: hp41.org's "FORTH 41+ ROM" item.
+overlay 1
+name "Forth"
+family 41
+color gold #ffd888 face gold
+color white #ffffff
+color blue #77d3ff face blue
+color green #78f6a1
+color magenta #ff85eb
+color plate #1a1f23 face panel
+color edge #fbc976 face frame
+color ring #fbc976 face frame
+ring 8.23 ring bold "FORTH"
+text 12 0.495 -0.221 8.76 gold center bold "BACKWARD"
+text 14 0.496 -0.221 8.76 gold center bold "DELETE"
+text 21 0.496 -0.23 8.76 gold center bold "FORWARD"
+text 22 0.499 -0.23 8.76 gold center bold "GOTO"
+text 24 0.494 -0.23 8.76 gold center bold "INSERT"
+text 33 0.492 -0.213 8.76 gold center bold "LIST"
+text 35 1.202 0.951 7.77 blue center bold "\"
+text 43 0.492 -0.196 8.76 gold center bold "PRINT"
+text 44 0.5 -0.196 8.76 gold center bold "COMMAND"
+text 53 0.504 -0.23 8.76 gold center bold "STRING"
+text 54 0.5 -0.23 8.76 gold center bold "TEXT"
+text 44 -0.142 0.229 7.6 green center bold "C"
+text 44 -0.146 0.518 7.6 green center bold "L"
+text 44 -0.142 0.807 7.6 green center bold "A"
+text 44 1.199 0.229 7.6 magenta center bold "R"
+text 44 1.198 0.518 7.6 magenta center bold "P"
+text 44 1.201 0.807 7.6 magenta center bold "N"
+color keytop #ffffff face white
+relabel 11
+relabel 12
+relabel 13
+relabel 14
+relabel 15
+relabel 21
+relabel 22
+relabel 23
+relabel 24
+relabel 25
+relabel 32
+relabel 33
+relabel 34
+relabel 35
+relabel 42
+relabel 43
+relabel 84
+layer fallback
+text 11 1.228 0.275 11.56 white center bold "@"
+text 12 1.228 0.263 11.56 white center bold "!"
+text 13 1.231 0.253 11.56 white center bold "#"
+text 14 1.228 0.246 11.56 white center bold "("
+text 15 1.192 0.246 11.56 white center bold ")"
+text 21 1.227 0.26 10.08 white center bold "&"
+text 22 1.231 0.241 10.08 white center bold "%"
+text 23 1.231 0.22 10.08 white center bold "≠"
+text 24 1.232 0.271 10.08 white center bold ""
+text 25 1.196 0.275 10.08 white center bold ""
+text 34 1.226 0.237 9.13 white center bold "["
+text 84 0.496 -0.23 8.76 white center bold "OK"
+text 32 1.227 0.228 9.13 white center bold ";"
+line 33 1.049 0.187 33 1.117 0.102 1.3 white
+text 35 1.207 0.237 9.13 white center bold "]"
+text 44 -0.292 0.229 7.6 white center bold "$"
+line 42 1.152 0.204 42 1.181 0.12 1.3 white
+line 42 1.221 0.204 42 1.25 0.12 1.3 white
+layer keys
+text 11 0.5 0.336 12 keytop center bold "@"
+text 12 0.5 0.336 12 keytop center bold "!"
+text 13 0.5 0.336 12 keytop center bold "#"
+text 14 0.5 0.336 12 keytop center bold "("
+text 15 0.5 0.336 12 keytop center bold ")"
+text 21 0.5 0.336 12 keytop center bold "&"
+text 22 0.5 0.336 12 keytop center bold "%"
+text 23 0.5 0.336 12 keytop center bold "≠"
+text 24 0.5 0.336 15 keytop center bold ""
+text 25 0.5 0.336 15 keytop center bold ""
+text 34 0.5 0.336 12 keytop center bold "["
+text 84 0.5 0.336 10.5 keytop center bold "OK"
+text 32 0.5 0.336 12 keytop center bold ";"
+text 35 0.5 0.336 12 keytop center bold "]"
+text 43 0.5 0.336 12 keytop center bold "$"
+line 33 0.475 0.42 33 0.525 0.25 1.6 keytop
+line 42 0.44 0.42 42 0.49 0.25 1.6 keytop
+line 42 0.51 0.42 42 0.56 0.25 1.6 keytop

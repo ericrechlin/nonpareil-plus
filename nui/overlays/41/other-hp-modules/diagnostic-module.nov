@@ -1,0 +1,56 @@
+# Overlay image: hp41.org.
+overlay 1
+name "Diagnostic Module"
+family 41
+color ink #e3d02e face gold
+color plate #1c1511 face panel
+color edge #e3d02e face frame
+text 11 0.498 -0.271 9.23 ink center bold "ONOFF"
+text 12 0.496 -0.271 9.23 ink center bold "CXMULT"
+text 14 0.496 -0.271 9.23 ink center bold "CVMULT"
+text 15 0.501 -0.271 9.23 ink center bold "AUTO"
+text 11 -0.2 0.495 5.72 ink center bold "CX"
+text 15 1.189 0.501 5.72 ink center bold "CX"
+text 21 -0.229 0.53 4.31 ink center bold "CV"
+text 11 0.496 1.222 9.23 ink center bold "KEYBD"
+text 12 0.496 1.222 9.23 ink center bold "KEYCDE"
+text 13 0.493 1.222 9.23 ink center bold "DISPLY"
+text 14 0.495 1.222 9.23 ink center bold "DS"
+text 15 0.497 1.222 9.23 ink center bold "ROM"
+text 21 0.496 1.222 9.23 ink center bold "KEYBD"
+text 22 0.496 1.222 9.23 ink center bold "KEYCDE"
+text 23 0.493 1.222 9.23 ink center bold "DISPLY"
+text 24 0.495 1.222 9.23 ink center bold "DS"
+text 25 0.497 1.222 9.23 ink center bold "ROM"
+text 31 0.498 1.215 9.23 ink center bold "STNDBY"
+text 32 0.5 1.215 9.23 ink center bold "SLEEP"
+text 33 0.5 1.215 9.23 ink center bold "CHAR"
+text 34 0.499 1.196 7.62 ink center bold "MEM"
+text 34 0.504 1.418 7.62 ink center bold "MOD"
+text 35 0.504 1.215 9.23 ink center bold "4kAP ROM"
+text 41 0.501 1.226 9.23 ink center bold "APPL ROM ID"
+text 42 0.503 1.226 9.23 ink center bold "CPU"
+text 43 0.494 1.198 7.62 ink center bold "X-MEM"
+text 43 0.499 1.42 7.62 ink center bold "MODULE"
+text 44 0.505 1.226 9.23 ink center bold "8kAP ROM"
+text 51 0.495 1.232 9.23 ink center bold "ROM ID"
+text 52 0.503 1.195 7.62 ink center bold "TIME"
+text 52 0.503 1.417 7.62 ink center bold "CHIP"
+text 53 0.502 1.232 9.23 ink center bold "GEN ROM"
+text 54 0.501 1.199 7.62 ink center bold "SERVICE"
+text 54 0.501 1.424 7.62 ink center bold "MOD"
+text 62 0.516 1.177 7.62 ink center bold "TIME"
+text 62 0.498 1.399 7.62 ink center bold "MODULE"
+text 63 0.498 1.177 7.62 ink center bold "X-FUNC"
+text 63 0.498 1.402 7.62 ink center bold "MODULE"
+text 64 0.499 1.232 7.62 ink center bold "12kAP ROM"
+text 72 0.495 1.263 9.23 ink center bold "FREQ"
+text 74 0.499 1.263 9.23 ink center bold "16kAP ROM"
+rect 81 -0.1 1.1 1.797 0.117 fill plate
+text 81 0.05 1.12 7.74 ink left bold "DEBOUNCE"
+rect 84 -0.916 1.1 2.016 0.117 fill plate
+text 84 -0.766 1.121 7.76 ink left bold "00041-60937"
+path ink M 11 -0.039 -0.104 L 15 1.039 -0.104 Q 15 1.12 -0.104 15 1.12 -0.012 L 15 1.12 1.359 Q 15 1.12 1.451 15 1.039 1.451 L 11 -0.039 1.451 Q 11 -0.12 1.451 11 -0.12 1.359 L 11 -0.12 -0.012 Q 11 -0.12 -0.104 11 -0.039 -0.104 Z M 11 -0.039 -0.07 Q 11 -0.09 -0.07 11 -0.09 -0.012
+path+ L 11 -0.09 1.359 Q 11 -0.09 1.417 11 -0.039 1.417 L 15 1.039 1.417 Q 15 1.09 1.417 15 1.09 1.359 L 15 1.09 -0.012 Q 15 1.09 -0.07 15 1.039 -0.07 L 11 -0.039 -0.07 Z
+path ink M 21 -0.039 -0.092 L 25 1.039 -0.092 Q 25 1.12 -0.092 25 1.12 0 L 25 1.12 1.405 Q 25 1.12 1.497 25 1.039 1.497 L 21 -0.039 1.497 Q 21 -0.12 1.497 21 -0.12 1.405 L 21 -0.12 0 Q 21 -0.12 -0.092 21 -0.039 -0.092 Z M 21 -0.039 -0.058 Q 21 -0.09 -0.058 21 -0.09 0
+path+ L 21 -0.09 1.405 Q 21 -0.09 1.463 21 -0.039 1.463 L 25 1.039 1.463 Q 25 1.09 1.463 25 1.09 1.405 L 25 1.09 0 Q 25 1.09 -0.058 25 1.039 -0.058 L 21 -0.039 -0.058 Z

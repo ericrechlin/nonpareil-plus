@@ -1,0 +1,25 @@
+# Overlay image: hp41.org.
+overlay 1
+name "Plotter Module"
+family 41
+color ink #e0c23a face gold
+color plate #150f0b face panel
+color edge #e0c23a face frame
+color ring #e0c23a face frame
+ring 7.4 ring bold "PLOTTER MODULE"
+text 11 0.493 1.22 9.99 ink center bold "NEWPLOT"
+text 12 0.491 1.22 9.99 ink center bold "REPLOT"
+text 13 0.492 1.22 9.99 ink center bold "PLINIT"
+text 14 0.5 1.22 9.99 ink center bold "PLTU "
+text 15 0.492 1.22 9.99 ink center bold "PLANOT"
+text 52 0.491 1.22 9.99 ink center bold " MAX"
+text 53 0.497 1.22 9.99 ink center bold "NAME"
+text 54 0.491 1.22 9.99 ink center bold " AXAT"
+text 62 0.497 1.22 9.99 ink center bold " MIN"
+text 63 0.496 1.22 9.99 ink center bold " INC"
+text 64 0.493 1.22 9.99 ink center bold " AXAT"
+text 72 0.493 1.22 9.99 ink center bold " MAX"
+text 73 0.498 1.22 9.99 ink center bold "PLTPRM"
+text 74 0.498 1.22 9.99 ink center bold "ANNOT"
+rect 82 0.055 1.1 0.888 0.117 fill plate
+text 82 0.205 1.119 9.0 ink left bold " MIN"

@@ -1,0 +1,39 @@
+# Overlay image: hp41.org.
+overlay 1
+name "Real Estate Pac"
+family 41
+color gold #fbc976 face gold
+color blue #76d2ff face blue
+color white #ffffff
+color plate #1a1f23 face panel
+color edge #fbc976 face frame
+color ring #fbc976 face frame
+ring 8.23 ring bold "REAL ESTATE PAC"
+text 13 0.494 -0.247 10.57 gold center bold "BEGEND"
+text 14 0.49 -0.247 10.57 gold center bold "LIST"
+text 15 0.502 -0.247 10.57 gold center bold "CL FIN"
+text 11 0.499 1.251 12.41 blue center bold "N"
+text 12 0.5 1.251 12.41 blue center bold "i"
+text 13 0.491 1.251 12.41 blue center bold "PV"
+text 14 0.49 1.251 12.41 blue center bold "PMT"
+text 15 0.491 1.251 12.41 blue center bold "FV"
+text 21 0.5 1.311 12.41 blue center bold ""
+text 22 0.497 1.286 12.41 blue center bold "R"
+text 23 0.501 1.287 12.41 blue center bold "%"
+text 24 0.507 1.286 12.41 blue center bold "%CH"
+text 25 0.498 1.286 12.41 blue center bold "AMORT"
+text 41 0.501 -0.246 10.58 gold center bold "CATALOG"
+text 44 0.496 -0.246 10.58 gold center bold "CLA"
+text 72 0.492 -0.247 10.58 gold center bold "FIX"
+text 83 0.499 -0.221 10.58 gold center bold "LAST"
+text 84 0.498 -0.221 10.58 gold center bold "VIEW"
+path blue M 21 -0.201 0.393
+path+ Q 21 -0.191 0.393 21 -0.183 0.397 Q 21 -0.175 0.402 21 -0.17 0.41 Q 21 -0.167 0.415 21 -0.166 0.421 Q 21 -0.164 0.427 21 -0.163 0.436 L 21 -0.145 0.436 L 21 -0.145 0.449 L 21 -0.163 0.449 Q 21 -0.164 0.458 21 -0.166 0.464 Q 21 -0.168 0.471 21 -0.171 0.476
+path+ Q 21 -0.182 0.493 21 -0.202 0.493 L 21 -0.203 0.493 L 21 -0.203 0.467 Q 21 -0.185 0.466 21 -0.182 0.449 L 21 -0.22 0.449 Q 21 -0.228 0.49 21 -0.257 0.49 Q 21 -0.272 0.49 21 -0.281 0.479 Q 21 -0.29 0.469 21 -0.292 0.449 L 21 -0.301 0.449
+path+ L 21 -0.301 0.436 L 21 -0.292 0.436 Q 21 -0.291 0.417 21 -0.281 0.406 Q 21 -0.271 0.395 21 -0.255 0.395 L 21 -0.255 0.42 Q 21 -0.263 0.42 21 -0.268 0.424 Q 21 -0.273 0.428 21 -0.274 0.436 L 21 -0.239 0.436 Q 21 -0.233 0.413 21 -0.224 0.403
+path+ Q 21 -0.216 0.393 21 -0.201 0.393 Z M 21 -0.242 0.449 L 21 -0.274 0.449 Q 21 -0.271 0.466 21 -0.258 0.466 Q 21 -0.247 0.466 21 -0.242 0.449 Z M 21 -0.199 0.419 Q 21 -0.212 0.419 21 -0.217 0.436 L 21 -0.182 0.436 Q 21 -0.186 0.419 21 -0.199 0.419
+path+ Z
+text 11 0.26 -0.246 10.81 gold left bold "12"
+text 11 0.579 -0.281 10.81 gold left bold "×"
+text 12 0.255 -0.246 10.81 gold left bold "12"
+text 12 0.575 -0.281 10.81 gold left bold "÷"

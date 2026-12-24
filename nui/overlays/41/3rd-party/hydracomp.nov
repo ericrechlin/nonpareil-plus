@@ -1,0 +1,115 @@
+# Overlay image: hp41.org's "HYDRACOMP Module" item.
+overlay 1
+name "HYDRACOMP"
+family 41
+color white #ffffff
+color gold #fbc976 face gold
+color plate #1a1f23 face panel
+color edge #fbc976 face frame
+color ring #fbc976 face frame
+ring 8.23 ring bold "PAUL MUNROW HYDRACOMP"
+text 51 0.498 -0.284 10.89 gold center bold "= ?"
+text 52 0.499 -0.247 10.89 gold center bold "SF"
+text 53 0.498 -0.247 10.89 gold center bold "CF"
+text 54 0.498 -0.247 10.89 gold center bold "FS?"
+text 61 0.498 -0.285 10.89 gold center bold " ?"
+text 62 0.494 -0.264 10.89 gold center bold "BEEP"
+text 63 0.496 -0.264 10.89 gold center bold "PR"
+text 64 0.494 -0.264 10.89 gold center bold "RP"
+text 71 0.498 -0.295 10.89 gold center bold "> ?"
+text 72 0.492 -0.255 10.89 gold center bold "FIX"
+text 73 0.504 -0.255 10.89 gold center bold "SCI"
+text 74 0.498 -0.255 10.89 gold center bold "ENG"
+text 81 0.498 -0.247 10.89 gold center bold "=0 ?"
+text 82 0.5 -0.247 10.89 gold center bold "π"
+text 83 0.499 -0.247 10.89 gold center bold "LAST "
+text 84 0.498 -0.247 10.89 gold center bold "VIEW"
+text 11 0.502 -0.255 8.47 gold center bold "TEMP"
+text 12 0.495 -0.255 8.47 gold center bold "PRESS"
+text 13 0.501 -0.255 8.47 gold center bold "VOL"
+text 14 0.501 -0.255 8.47 gold center bold "VIS"
+text 15 0.499 -0.255 8.47 gold center bold "AREA"
+text 21 0.488 -0.379 6.98 white center bold "ΔT"
+text 22 0.503 -0.382 6.98 white center bold "ΔP"
+text 23 0.495 -0.379 6.98 white center bold "ΔV"
+text 24 0.5 -0.385 6.98 white center bold "CV"
+text 25 0.498 -0.385 6.98 white center bold "CY DIA"
+text 21 0.494 -0.175 6.98 gold center bold "NIT"
+text 22 0.497 -0.175 6.98 gold center bold "HOSE"
+text 23 0.495 -0.175 6.98 gold center bold "NIV"
+text 24 0.5 -0.175 6.98 gold center bold "ORIFIC"
+text 25 0.465 -0.175 6.98 gold center bold "CYL"
+text 32 0.519 -0.376 6.98 white center bold "PIPE"
+text 33 0.483 -0.381 6.98 white center bold "ACCUM"
+text 35 0.495 -0.379 6.98 white center bold "D CYL"
+text 32 0.503 -0.172 6.98 gold center bold "TUBE"
+text 33 0.5 -0.172 6.98 gold center bold "HYSTAT"
+text 34 0.505 -0.172 7.24 gold center bold "WINCH"
+text 35 0.489 -0.172 6.98 gold center bold "RAM"
+text 44 0.494 -0.383 6.98 white center bold "KW"
+text 42 0.496 -0.172 7.24 gold center bold "B10"
+text 43 0.498 -0.172 7.24 gold center bold "MTR"
+text 44 0.489 -0.179 6.98 gold center bold "HP"
+text 41 0.5 -0.179 6.98 gold center bold "CLEAR KEYS"
+text 21 0.5 1.22 6.98 white center bold "HE"
+text 32 0.221 1.213 6.98 white left bold "COMP"
+text 33 -0.194 0.034 6.98 white center bold "R"
+text 33 -0.194 0.258 6.98 white center bold "O"
+text 33 -0.194 0.481 6.98 white center bold "T"
+text 33 -0.194 0.705 6.98 white center bold "A"
+text 33 -0.194 0.928 6.98 white center bold "R"
+text 33 -0.194 1.151 6.98 white center bold "Y"
+text 42 -0.194 0.009 6.98 white center bold "P"
+text 42 -0.194 0.233 6.98 white center bold "O"
+text 42 -0.194 0.456 6.98 white center bold "W"
+text 42 -0.194 0.679 6.98 white center bold "E"
+text 42 -0.194 0.903 6.98 white center bold "R"
+text 15 1.16 0.741 6.98 white center bold "C"
+text 15 1.16 0.965 6.98 white center bold "Y"
+text 15 1.16 1.188 6.98 white center bold "L"
+text 15 1.16 1.411 6.98 white center bold "I"
+text 15 1.16 1.635 6.98 white center bold "N"
+text 15 1.16 1.858 6.98 white center bold "D"
+text 15 1.16 2.082 6.98 white center bold "E"
+text 15 1.16 2.305 6.98 white center bold "R"
+line 11 -0.069 -0.255 11 0.145 -0.255 1.2 white
+line 11 0.85 -0.255 11 1.069 -0.255 1.2 white
+line 12 -0.069 -0.255 12 0.09 -0.255 1.2 white
+line 12 0.919 -0.255 12 1.069 -0.255 1.2 white
+line 13 -0.069 -0.255 13 0.229 -0.255 1.2 white
+line 13 0.77 -0.255 13 1.069 -0.255 1.2 white
+line 14 -0.069 -0.255 14 0.279 -0.255 1.2 white
+line 14 0.719 -0.255 14 1.069 -0.255 1.2 white
+line 15 -0.069 -0.255 15 0.142 -0.255 1.2 white
+line 15 0.86 -0.255 15 1.16 -0.255 1.2 white
+line 11 -0.069 -0.255 21 -0.069 1.22 1.2 white
+line 11 1.069 -0.255 21 1.069 1.22 1.2 white
+line 21 -0.069 1.22 21 0.338 1.22 1.2 white
+line 21 0.666 1.22 21 1.069 1.22 1.2 white
+line 12 -0.069 -0.255 32 -0.069 1.213 1.2 white
+line 12 1.069 -0.255 32 1.069 1.213 1.2 white
+line 32 -0.069 1.213 32 0.184 1.213 1.2 white
+line 32 0.816 1.213 32 1.069 1.213 1.2 white
+line 13 -0.069 -0.255 33 -0.069 -0.381 1.2 white
+line 13 1.069 -0.255 33 1.069 -0.381 1.2 white
+line 33 -0.069 -0.381 33 0.114 -0.381 1.2 white
+line 33 0.88 -0.381 33 1.069 -0.381 1.2 white
+line 14 -0.069 -0.255 34 -0.069 -0.381 1.2 white
+line 14 1.069 -0.255 34 1.069 -0.381 1.2 white
+line 34 -0.069 -0.381 34 1.069 -0.381 1.2 white
+line 15 -0.069 -0.255 35 -0.069 0.25 1.2 white
+line 35 -0.069 0.25 35 0.03 0.25 1.2 white
+line 15 1.16 -0.255 15 1.16 0.613 1.2 white
+line 15 1.16 2.433 35 1.16 0.25 1.2 white
+line 35 1.16 0.25 35 0.97 0.25 1.2 white
+line 33 -0.194 -0.172 33 0.096 -0.172 1.2 white
+line 33 0.914 -0.172 34 0.131 -0.172 1.2 white
+line 34 0.859 -0.172 34 1.201 -0.172 1.2 white
+line 34 1.201 -0.172 35 -0.201 0.47 1.2 white
+line 35 -0.201 0.47 35 0.03 0.47 1.2 white
+line 33 -0.194 -0.172 33 -0.194 -0.094 1.2 white
+line 33 -0.194 1.279 42 -0.194 -0.119 1.2 white
+line 42 -0.194 1.031 42 -0.194 1.175 1.2 white
+line 42 -0.194 1.175 44 1.16 1.175 1.2 white
+line 35 0.97 0.47 35 1.16 0.47 1.2 white
+line 35 1.16 0.47 44 1.16 1.175 1.2 white

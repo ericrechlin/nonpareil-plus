@@ -1,0 +1,88 @@
+# Transcribed from the overlay image of hp41.org's "WARP_Core+ K15" module item (sha256 372a9b3b38aa4dd71fcf2e24ffa524e3e952df17f9ccf8b03ca6b367fdacf0ee),
+# the file "Warp Dare2Compare overlay.png".
+# A drawing of the card (black, its keys drawn white or light blue with their names on them), the keys made
+# transparent: the legends between the keys were placed against them, each legend in a box
+# given by hand; the names on the keys were measured on them. The words were read by eye. The HP-41 faces do not
+# mark the printing on their keys for an overlay to replace, so a key's name is set over the key, under the gold
+# legend the key has, one size for all the names on keys and one for the gold legends, as drawn. The names of
+# the keys drawn light blue (L: to 0:, the stack registers; italic in the drawing, which the keyboard font has
+# not) are light blue and those keys outlined in light blue; XEQ+ and RKL are red, FCAT (on the gold SHIFT key)
+# gold, the others white, as the drawing's dark blue does not read on the faceplate. The dark blue frames the
+# drawing gives a<>, HX2RM and RKL are not drawn. STK:, over the first row, is in the drawing's blue; the
+# drawing's yellow-green name, hp-41 Dare2Compare, is set in the bottom frame.
+overlay 1
+name "Dare2Compare"
+family 41
+color gold #ffe08a face gold
+color white #ffffff
+color blue #8fc6ff face blue
+color red #ff6a6a
+color green #a8d8a0
+color plate #000000 face panel
+color edge #ffdf7f face frame
+color ring #ffdf7f face frame
+ring 8.23 ring bold "hp-41 Dare2Compare"
+text 11 0.506 -0.395 7.5 blue center bold "STK:"
+text 21 0.5 -0.429 7.5 gold center bold "CL"
+text 23 0.499 -0.425 7.5 gold center bold "SIN⁻¹"
+text 24 0.498 -0.428 7.5 gold center bold "COS⁻¹"
+text 25 0.498 -0.425 7.5 gold center bold "TAN⁻¹"
+text 32 0.504 -0.412 7.5 gold center bold "ASN"
+text 33 0.495 -0.435 7.5 gold center bold "LBL"
+text 34 0.499 -0.437 7.5 gold center bold "GTO"
+text 35 0.495 -0.409 7.5 gold center bold "BST"
+text 42 0.5 -0.403 7.5 gold center bold "ISG"
+text 44 0.207 -0.51 6.63 gold center bold ""
+text 52 0.495 -0.397 7.5 gold center bold "SF"
+text 54 0.499 -0.437 7.5 gold center bold "FS?"
+text 83 0.499 -0.403 7.5 gold center bold "LAST"
+text 84 0.498 -0.401 7.5 gold center bold "VIEW"
+text 11 0.506 -0.206 7.5 white center bold "a<>"
+text 12 0.507 -0.206 8 white center bold "b<>"
+text 13 0.509 -0.206 8 white center bold "c<>"
+text 14 0.51 -0.206 8 white center bold "d<>"
+text 15 0.511 -0.206 8 white center bold "e<>"
+text 21 0.5 -0.206 7.5 white center bold "<i>"
+text 23 0.499 -0.206 7.5 white center bold "HX2RM"
+text 24 0.498 -0.206 7.5 white center bold "?CASE"
+text 25 0.498 -0.206 7.5 white center bold "SELCT"
+text 31 0.493 -0.412 7.5 gold center bold "FCAT"
+text 32 0.504 -0.189 7.5 red center bold "XEQ"
+text 33 0.495 -0.218 7.5 blue center bold "L:"
+text 34 0.499 -0.218 7.5 blue center bold "M:"
+text 35 0.495 -0.189 7.5 red center bold "RKL"
+text 41 0.501 -0.178 8 blue center bold "N:"
+text 42 0.5 -0.181 7.5 blue center bold "O:"
+text 43 0.502 -0.178 8 blue center bold "P:"
+text 44 0.634 -0.171 7.07 white center bold "NULL"
+text 52 0.495 -0.178 7.5 white center bold "PREV"
+text 53 0.506 -0.221 8 blue center bold "S:"
+text 54 0.499 -0.218 7.5 blue center bold "T:"
+text 61 0.496 -0.181 8 white center bold "KYFLP"
+text 62 0.495 -0.181 8 white center bold "NEXT"
+text 63 0.497 -0.181 8 white center bold "^LASTF"
+text 64 0.507 -0.218 8 blue center bold "X:"
+text 71 0.507 -0.218 8 blue center bold "Y:"
+text 72 0.506 -0.218 8 blue center bold "Z:"
+text 73 0.498 -0.181 8 white center bold "LASTF^"
+text 74 0.503 -0.181 8 white center bold "SEL?"
+text 81 0.495 -0.178 8 white center bold "FIXALL"
+text 82 0.506 -0.221 8 blue center bold "0:"
+text 83 0.499 -0.181 7.5 white center bold "LASTF"
+text 84 0.498 -0.181 7.5 white center bold "STVIEW"
+rect 33 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 34 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 42 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 43 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 51 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 53 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 54 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 64 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 71 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 72 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 82 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+text 22 0.5 -0.429 7.5 gold center bold "%"
+text 22 0.5 -0.206 7.5 white center bold "SHFL"
+text 51 0.5 -0.437 7.5 gold center bold "=?"
+text 51 0.5 -0.218 7.5 blue center bold "Q:"
+rect 41 -0.06 -0.08 to 41 1.06 1.10 radius 1.2 stroke blue 1.1

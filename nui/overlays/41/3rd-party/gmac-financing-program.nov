@@ -1,0 +1,36 @@
+# Transcribed from the overlay image of hp41.org's "GMAC III Module" item (sha256 801514f0910d7885650f9036af1966ea4784945daf2c861befca0937df1f1c00),
+# the file "GMAC Overlay.jpg".
+# A scan of the card (white, the keys dark in its cutouts): its legends were placed against its
+# key cutouts (found as the dark boxes in the light card), each legend in a box given by hand, as its letters
+# stand too far apart for the word finder; the words were read by eye. The blue names under the first row (NEW PMT
+# to NEW COST) stand over the gold ones of the second, as printed.
+overlay 1
+name "GMAC Financing Program"
+family 41
+color blue #575997
+color gold #efc23a
+color plate #ffffff
+color edge #575997 face frame
+plate plate
+text 13 0.504 -0.175 7.23 gold center bold "SER CHG"
+text 14 0.497 -0.175 7.23 gold center bold "INS CAPS"
+text 15 0.496 -0.175 7.23 gold center bold "FL DOC"
+text 21 0.497 -0.385 7.23 blue center bold "NEW PMT"
+text 22 0.497 -0.348 7.42 blue center bold "NEW RATE"
+text 23 0.499 -0.348 7.42 blue center bold "NEW TERM"
+text 24 0.499 -0.348 7.42 blue center bold "ODD DAYS"
+text 25 0.488 -0.388 7.23 blue center bold "NEW COST"
+text 21 0.497 -0.173 7.23 gold center bold "CONTRACT"
+text 25 0.493 -0.173 7.23 gold center bold "LSE WKSHT"
+text 21 0.493 1.235 7.42 blue center bold "EQ PMT"
+text 22 0.498 1.235 7.42 blue center bold "BALLOON"
+text 23 0.494 1.235 7.42 blue center bold "PU PMT"
+text 24 0.495 1.235 7.42 blue center bold "EPDP"
+text 25 0.501 1.235 7.42 blue center bold "SMART LSE"
+text 33 0.502 1.199 7.42 blue center bold "ADDAPR"
+text 34 0.497 1.199 7.42 blue center bold "NEW INS"
+text 35 0.495 1.199 7.42 blue center bold "RESIDUAL"
+text 32 0.493 1.199 7.42 blue center bold "REVIEW"
+text 42 0.499 1.28 13.48 blue center bold "GMAC"
+text 44 0.504 1.27 13.48 blue center bold ""
+text 53 0.497 1.286 13.48 blue center bold "FINANCING PROGRAM"

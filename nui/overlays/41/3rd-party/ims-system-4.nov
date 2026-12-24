@@ -1,0 +1,38 @@
+# Transcribed from the overlay image of hp41.org's "IMS System-4" module item (sha256 52aceebc5222ab09e168a2717d75622b55059f4bf78d9213ee252f80b473d83f),
+# the file "IMS System4 overlay.jpg".
+# A scan of the card (black, white cutouts): its legends were placed against its key cutouts;
+# the words were read by eye. The colors are the scan's, lightened; the quotation marks the card prints round "<",
+# ">", "$", "*" and "/" are two apostrophes here (a .nov string cannot hold one). The logo "ims" is set in
+# capitals. The white names under the first row (MIX to STATUS) stand over the gold ones of the second, as
+# printed.
+overlay 1
+name "IMS System-4"
+family 41
+color gold #d9a632 face gold
+color white #e2e3e6
+color plate #0d1015 face panel
+color edge #0d1015 face frame
+color ring #0d1015 face frame
+ring 8.23 ring bold "IMS SYSTEM-4"
+text 11 0.495 -0.222 7.59 gold center bold "DEMO"
+text 12 0.5 -0.222 7.59 gold center bold "TVX"
+text 13 0.492 -0.222 7.59 gold center bold "RADX"
+text 14 0.493 -0.222 7.59 gold center bold "NEWSX"
+text 15 0.501 -0.222 7.59 gold center bold "SIZE"
+text 21 0.522 -0.382 6.86 white center bold "MIX"
+text 22 0.537 -0.379 6.86 white center bold "TV"
+text 23 0.496 -0.411 6.86 white center bold "RAD"
+text 24 0.497 -0.411 6.86 white center bold "NEWS"
+text 25 0.5 -0.411 6.86 white center bold "STATUS"
+text 21 0.498 -0.178 6.86 gold center bold "CRF"
+text 22 0.503 -0.178 6.86 gold center bold "TAPE"
+text 24 0.434 -0.203 7.59 gold center bold "''<''"
+text 25 0.466 -0.203 7.59 gold center bold "''>''"
+text 21 0.493 1.206 8.6 white center bold "BETARF"
+text 22 0.491 1.206 8.6 white center bold "BANK"
+text 43 0.5 -0.279 7.59 gold center bold "''$''"
+text 41 0.5 1.266 8.6 white center bold "SCALE %"
+text 71 0.5 -0.221 7.59 gold center bold "''*''"
+text 81 0.5 -0.249 9.45 gold center bold "''''"
+rect 84 -0.436 1.1 1.536 0.117 fill plate
+text 84 -0.286 1.12 7.8 white left bold "82501A-A04"

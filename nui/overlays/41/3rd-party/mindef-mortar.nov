@@ -1,0 +1,50 @@
+# Transcribed from the overlay image of hp41.org's "MINDEF MORTAR Module" item (sha256 e1cd4a90c46613701c3fc5a398abdcdf119adca46ef2ab9755ba00a7ce00693f),
+# the file "mortar-overlay.png".
+# A drawing of the card (black, a gold edge, transparent cutouts), the four notches in its sides and foot made
+# opaque: its legends were placed against its key cutouts, each legend in a box given by hand;
+# the words were read by eye. As printed, the white names stand under their keys and the gold ones (LOAD,
+# CLDATA, MPI, SMET, TRAVER) over a key, CLDATA, SMET and TRAVER right under a white name; the white names are
+# one size, and so are the gold ones. The names of the lower rows, and VECT and CLDATA, are set by hand, two
+# to a row gap where the card prints two (the gold one set with the white name over it, as the faces have no
+# room for the space kept between two keys' legends), the gold one as low as the bundled portrait lets it stand
+# clear of the key below; SUBBASE and NEXT, under the last row, are set in the keyboard ring's bottom line, which
+# breaks for them, as large as it holds them, and so is the overlay's name, MORTAR, between them (the card has
+# none). The thin gray outline the drawing gives each cutout is not drawn.
+overlay 1
+name "MINDEF MORTAR"
+family 41
+color gold #d2a460 face gold
+color white #e4e7ea
+color plate #000000 face panel
+color edge #b8873f face frame
+text 13 0.496 -0.176 7.57 gold center bold "LOAD"
+text 11 0.498 1.193 8.97 white center bold "FMSN"
+text 12 0.498 1.193 8.97 white center bold "RNG"
+text 13 0.5 1.193 8.97 white center bold "TEST"
+text 14 0.496 1.193 8.97 white center bold "FGR"
+text 15 0.497 1.193 8.97 white center bold "EOM"
+text 21 0.503 1.193 8.97 white center bold "CRASH"
+text 23 0.497 1.193 8.97 white center bold "CONV"
+text 24 0.499 1.193 8.97 white center bold "OP"
+text 25 0.503 1.193 8.97 white center bold "COG"
+text 33 0.5 1.193 8.97 white center bold "TGT"
+text 34 0.498 1.193 8.97 white center bold "PSN"
+text 35 0.496 1.193 8.97 white center bold "PR"
+text 41 0.499 1.201 8.97 white center bold "SHOW"
+text 42 0.495 1.201 8.97 white center bold "LD"
+text 43 0.495 1.201 8.97 white center bold "FLG4"
+text 51 0.5 -0.173 7.57 gold center bold "MPI"
+rect 81 -0.1 1.1 1.565 0.117 fill plate
+text 81 0.05 1.119 7.8 white left bold "SUBBASE"
+rect 84 0.096 1.1 1.004 0.117 fill plate
+text 84 0.246 1.121 7.9 white left bold "NEXT"
+rect 82 0.644 1.1 1.29 0.117 fill plate
+text 82 0.794 1.12 7.73 edge left bold "MORTAR"
+text 22 0.5 1.199 8.97 white center bold "VECT"
+text 22 0.5 1.5 7.57 gold center bold "CLDATA"
+text 51 0.5 1.199 8.97 white center bold "PRC"
+text 51 0.5 1.5 7.57 gold center bold "SMET"
+text 61 0.5 1.199 8.97 white center bold "CMET"
+text 61 0.5 1.5 7.57 gold center bold "TRAVER"
+text 71 0.5 1.197 8.97 white center bold "SURVEY"
+text 74 0.5 1.197 8.97 white center bold "CHANGE"

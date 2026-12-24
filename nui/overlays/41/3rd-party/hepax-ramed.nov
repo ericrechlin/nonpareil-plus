@@ -1,0 +1,49 @@
+overlay 1
+name "HEPAX - RAMED"
+family 41
+color blue #40688c face blue
+color gold #684e0a face gold
+color red #8c2d0e
+color plate #17120e face panel
+color edge #e8cc20 face frame
+color ring #e8cc20 face frame
+ring 8.23 ring bold "RAM Editor - RAMED"
+text 11 0.499 -0.282 13.36 blue center bold "A"
+text 12 0.495 -0.282 13.36 blue center bold "B"
+text 13 0.499 -0.282 13.36 blue center bold "C"
+text 14 0.493 -0.282 13.36 blue center bold "D"
+text 15 0.493 -0.282 13.36 blue center bold "E"
+text 21 0.493 -0.244 10.15 blue center bold "F"
+text 24 0.496 -0.248 10.15 red center bold "INS"
+text 44 0.491 -0.236 10.15 red center bold "EXIT"
+text 51 0.501 -0.245 10.15 red center bold " RG"
+text 61 0.505 -0.249 10.15 red center bold "- RG"
+text 52 0.5 -0.25 10.15 blue center bold "7"
+text 53 0.501 -0.25 10.15 blue center bold "8"
+text 54 0.502 -0.25 10.15 blue center bold "9"
+text 62 0.501 -0.242 10.15 blue center bold "4"
+text 63 0.501 -0.242 10.15 blue center bold "5"
+text 64 0.501 -0.242 10.15 blue center bold "6"
+text 72 0.515 -0.262 13.36 blue center bold "1"
+text 73 0.502 -0.262 13.36 blue center bold "2"
+text 74 0.502 -0.262 13.36 blue center bold "3"
+text 82 0.501 -0.246 10.15 blue center bold "0"
+text 83 0.496 -0.236 10.15 red center bold "FIELD"
+text 84 0.492 -0.236 10.15 red center bold "EXIT"
+rect 11 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 12 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 13 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 14 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 15 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 21 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 24 -0.06 -0.08 1.12 1.18 radius 1.2 stroke red 1.1
+rect 52 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 53 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 54 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 62 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 63 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 64 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 72 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 73 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 74 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 82 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1

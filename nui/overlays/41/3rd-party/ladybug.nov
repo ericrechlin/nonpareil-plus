@@ -1,0 +1,97 @@
+# Transcribed from the overlay image of hp41.org's "Ladybug" module item (sha256 17d544ff3ec4e9b6245ded79f39fe443c95e5346cb3a33569ad89c8a02b2ff0d),
+# the file "ladybug overlay.png".
+# A drawing with transparent cutouts; the keys it draws (their tops relabeled A to E, HEX, DEC, OCT, BIN, STI,
+# LDI, SEX and WIN) were taken as cutouts by their gray rims, like the others, the drawing made opaque on light
+# gray: its legends were placed against its key cutouts; the words were read by eye. Those key
+# tops are not drawn: the HP-41 faces do not mark the printing on their keys for an overlay to replace. EXITAPP,
+# MASKL and MASKR are printed in italics, which the keyboard font has not.
+overlay 1
+name "Ladybug"
+family 41
+color gold #eed500 face gold
+color plate #1a1f23 face panel
+color edge #fbc976 face frame
+color ring #fbc976 face frame
+ring 8.23 ring bold "Ladybug"
+text 12 0.496 -0.415 7.59 gold center bold "EXITAPP"
+text 14 0.497 -0.415 7.59 gold center bold "MASKL"
+text 15 0.498 -0.415 7.59 gold center bold "MASKR"
+text 11 0.5 -0.415 7.59 gold center bold "SL"
+text 13 0.502 -0.415 7.59 gold center bold "ASR"
+text 21 0.499 -0.199 7.59 gold center bold "X<>Y"
+text 22 0.498 -0.199 7.59 gold center bold "RDN"
+text 23 0.496 -0.199 7.59 gold center bold "RMD"
+text 24 0.496 -0.199 7.59 gold center bold "RLC"
+text 25 0.496 -0.199 7.59 gold center bold "RRC"
+text 32 0.504 -0.209 7.59 gold center bold "ASN"
+text 33 0.495 -0.209 7.59 gold center bold "LBL"
+text 34 0.499 -0.209 7.59 gold center bold "GTO"
+text 35 0.493 -0.209 7.59 gold center bold "BST"
+text 41 0.501 -0.181 7.59 gold center bold "CATALOG"
+text 42 0.494 -0.181 7.59 gold center bold "NOT"
+text 43 0.498 -0.181 7.59 gold center bold "RTN"
+text 44 0.497 -0.181 7.59 gold center bold "CLXA"
+text 51 0.499 -0.209 7.59 gold center bold "CMP"
+text 52 0.499 -0.209 7.59 gold center bold "SF"
+text 53 0.498 -0.209 7.59 gold center bold "CF"
+text 54 0.499 -0.209 7.59 gold center bold "FS?"
+text 61 0.5 -0.183 7.59 gold center bold "TST"
+text 62 0.502 -0.183 7.59 gold center bold "SB"
+text 63 0.501 -0.183 7.59 gold center bold "CB"
+text 64 0.498 -0.183 7.59 gold center bold "B?"
+text 71 0.495 -0.177 7.59 gold center bold "DMUL"
+text 72 0.501 -0.177 7.59 gold center bold "AND"
+text 73 0.5 -0.177 7.59 gold center bold "OR"
+text 74 0.502 -0.177 7.59 gold center bold "XOR"
+text 81 0.494 -0.192 7.59 gold center bold "DDIV"
+text 82 0.504 -0.192 7.59 gold center bold "WSIZE?"
+text 83 0.494 -0.192 7.59 gold center bold "LASTX"
+text 84 0.503 -0.192 7.59 gold center bold "WSIZE"
+text 12 0.5 -0.177 7.59 gold center bold "SR"
+text 14 0.5 -0.177 7.59 gold center bold "RL"
+text 15 0.5 -0.177 7.59 gold center bold "RR"
+color keytop #ffffff face white
+layer keys
+relabel 11
+relabel 12
+relabel 13
+relabel 14
+relabel 15
+relabel 21
+relabel 22
+relabel 23
+relabel 24
+relabel 25
+relabel 33
+relabel 34
+relabel 43
+relabel 83
+text 11 0.5 0.325 12.89 keytop center bold "A"
+text 12 0.5 0.325 12.89 keytop center bold "B"
+text 13 0.5 0.325 12.89 keytop center bold "C"
+text 14 0.5 0.325 12.89 keytop center bold "D"
+text 15 0.5 0.325 12.89 keytop center bold "E"
+text 21 0.5 0.325 12.89 keytop center bold "F"
+text 22 0.5 0.325 12.89 keytop center bold "HEX"
+text 23 0.5 0.325 12.89 keytop center bold "DEC"
+text 24 0.5 0.325 12.89 keytop center bold "OCT"
+text 25 0.5 0.325 12.89 keytop center bold "BIN"
+text 33 0.5 0.325 12.89 keytop center bold "STI"
+text 34 0.5 0.325 12.89 keytop center bold "LDI"
+text 43 0.5 0.325 12.89 keytop center bold "SEX"
+text 83 0.5 0.325 12.89 keytop center bold "WIN"
+layer fallback
+text 11 0.499 -0.177 7.59 keytop center bold "A"
+text 12 0.311 -0.177 7.59 keytop right bold "B"
+text 13 0.499 -0.177 7.59 keytop center bold "C"
+text 14 0.323 -0.177 7.59 keytop right bold "D"
+text 15 0.313 -0.177 7.59 keytop right bold "E"
+text 21 0.189 -0.199 7.59 keytop right bold "F"
+text 22 0.232 -0.199 7.59 keytop right bold "HEX"
+text 23 0.223 -0.199 7.59 keytop right bold "DEC"
+text 24 0.241 -0.199 7.59 keytop right bold "OCT"
+text 25 0.239 -0.199 7.59 keytop right bold "BIN"
+text 33 0.262 -0.209 7.59 keytop right bold "STI"
+text 34 0.235 -0.209 7.59 keytop right bold "LDI"
+text 43 0.243 -0.181 7.59 keytop right bold "SEX"
+text 83 0.179 -0.192 7.59 keytop right bold "WIN"

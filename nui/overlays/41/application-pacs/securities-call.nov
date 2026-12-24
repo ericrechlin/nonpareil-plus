@@ -1,0 +1,29 @@
+# Overlay image: hp41.org.
+overlay 1
+name "Securities Pac - CALL"
+family 41
+color gold #fbc976 face gold
+color blue #76d2ff face blue
+color white #ffffff
+color plate #1a1f23 face panel
+color edge #fbc976 face frame
+color ring #fbc976 face frame
+ring 8.23 ring bold "SECURITIES PAC"
+text 11 0.502 -0.221 9.01 gold center bold "CASHMGN"
+text 12 0.495 -0.221 9.01 gold center bold "DAYS"
+text 13 0.494 -0.221 9.01 gold center bold "BEP"
+text 14 0.499 -0.221 9.01 gold center bold "INCL COMM"
+text 15 0.501 -0.221 9.01 gold center bold "ANNUAL"
+text 11 0.505 1.251 11.26 blue center bold "# SHS"
+text 12 0.496 1.251 11.26 blue center bold "STOCK"
+text 13 0.503 1.251 11.26 blue center bold "OPTION"
+text 14 0.494 1.251 11.26 blue center bold "EX YLD"
+text 15 0.495 1.251 11.26 blue center bold "UN YLD"
+text 41 0.501 -0.217 10.91 gold center bold "CATALOG"
+text 72 0.492 -0.247 10.91 gold center bold "FIX"
+path blue M 21 -0.199 0.648
+path+ Q 21 -0.182 0.649 21 -0.169 0.659 Q 21 -0.157 0.668 21 -0.151 0.684 Q 21 -0.144 0.7 21 -0.144 0.722 Q 21 -0.144 0.746 21 -0.154 0.763 Q 21 -0.163 0.781 21 -0.181 0.79 Q 21 -0.199 0.8 21 -0.223 0.8 Q 21 -0.247 0.8 21 -0.265 0.79 Q 21 -0.283 0.781 21 -0.292 0.763
+path+ Q 21 -0.302 0.745 21 -0.302 0.721 Q 21 -0.302 0.702 21 -0.295 0.686 Q 21 -0.289 0.67 21 -0.277 0.66 Q 21 -0.265 0.651 21 -0.247 0.649 L 21 -0.247 0.683 Q 21 -0.262 0.687 21 -0.269 0.696 Q 21 -0.275 0.705 21 -0.275 0.72 Q 21 -0.275 0.741 21 -0.261 0.752
+path+ Q 21 -0.248 0.764 21 -0.222 0.764 Q 21 -0.198 0.764 21 -0.184 0.753 Q 21 -0.171 0.741 21 -0.171 0.721 Q 21 -0.171 0.704 21 -0.178 0.694 Q 21 -0.184 0.685 21 -0.199 0.683 Z M 21 -0.147 0.474 L 21 -0.147 0.51 L 21 -0.178 0.521 L 21 -0.178 0.586
+path+ L 21 -0.147 0.597 L 21 -0.147 0.634 L 21 -0.299 0.572 L 21 -0.299 0.533 Z M 21 -0.204 0.531 L 21 -0.263 0.554 L 21 -0.204 0.576 Z M 21 -0.147 0.332 L 21 -0.147 0.45 L 21 -0.299 0.45 L 21 -0.299 0.415 L 21 -0.173 0.415 L 21 -0.173 0.332
+path+ Z M 21 -0.147 0.188 L 21 -0.147 0.306 L 21 -0.299 0.306 L 21 -0.299 0.271 L 21 -0.173 0.271 L 21 -0.173 0.188 Z

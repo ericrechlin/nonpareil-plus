@@ -1,0 +1,264 @@
+# Transcribed from the overlay image of hp41.org's "Speed Machine II" module item (sha256 9024952975c41f0f38cdd275a3023c439c3d7ce276beea514817663fe28f1cdb),
+# the file "Speed Machine Overlay.jpg".
+# A photograph of the Speed Machine's keyboard, its names printed on its keys (no card). As its makers did,
+# the overlay treats the keyboard as a blank slate (set by hand): the names printed on a key in white or blue
+# go on that key's top, on the faces that mark their key tops for an overlay to replace (relabel); the gold
+# and green ones, the shifted functions, are all that stand over the keys there (layer replaced). On a face
+# that keeps its printed key tops the names stand over the keys instead (layer fallback), white under
+# the gold and green, which move up to make room. One size per line, and the distances keep
+# their printed fractions (1 1/16, 4 1/2; 1 with a raised 40 or 70). The digits and SHIFT, the HP-41's own,
+# are left to their keys; ENTER, printed on the key in R/S's place, is set on R/S. The faint green names on the
+# lower rows are as printed on the keys ($MGMT, SEE $, D DBL, EXACTA, PIC 6, MISC $; the module names its
+# functions $MGT, SEE$, D-DBL, PIC6, MISC). SPEED and MACHINE, printed a letter at a time down two
+# gutters of the lower rows, are the overlay's name in the keyboard ring, as on the other overlays.
+overlay 1
+name "Speed Machine II"
+family 41
+color gold #e6c36e face gold
+color white #f2f2f2
+color blue #86aee6 face blue
+color green #8ec9a0
+color plate #3a3a3d face panel
+color edge #3a3a3d face frame
+color ring #3a3a3d face frame
+ring 8.23 ring bold "SPEED MACHINE II"
+color keytop #f2f2f2 face white
+relabel 11
+relabel 12
+relabel 13
+relabel 14
+relabel 15
+relabel 21
+relabel 22
+relabel 23
+relabel 24
+relabel 25
+relabel 32
+relabel 33
+relabel 34
+relabel 35
+relabel 41
+relabel 42
+relabel 43
+relabel 44
+relabel 51
+relabel 52
+relabel 53
+relabel 54
+relabel 61
+relabel 62
+relabel 63
+relabel 64
+relabel 71
+relabel 72
+relabel 73
+relabel 74
+relabel 81
+relabel 82
+relabel 83
+relabel 84
+layer replaced
+text 11 0.355 -0.23 8.5 gold center bold "1"
+text 11 0.429 -0.267 5.1 gold center bold "1"
+text 11 0.499 -0.221 7.65 gold center bold ""
+text 11 0.622 -0.193 5.1 gold center bold "16"
+text 12 0.389 -0.23 8.5 gold center bold "1"
+text 12 0.463 -0.267 5.1 gold center bold "1"
+text 12 0.533 -0.221 7.65 gold center bold ""
+text 12 0.625 -0.193 5.1 gold center bold "8"
+text 13 0.343 -0.23 8.5 gold center bold "1"
+text 13 0.422 -0.267 5.1 gold center bold "3"
+text 13 0.511 -0.221 7.65 gold center bold ""
+text 13 0.634 -0.193 5.1 gold center bold "16"
+text 14 0.39 -0.23 8.5 gold center bold "1"
+text 14 0.463 -0.267 5.1 gold center bold "1"
+text 14 0.534 -0.221 7.65 gold center bold ""
+text 14 0.625 -0.193 5.1 gold center bold "4"
+text 15 0.343 -0.23 8.5 gold center bold "1"
+text 15 0.422 -0.267 5.1 gold center bold "5"
+text 15 0.511 -0.221 7.65 gold center bold ""
+text 15 0.634 -0.193 5.1 gold center bold "16"
+text 21 0.377 -0.23 8.5 gold center bold "1"
+text 21 0.456 -0.267 5.1 gold center bold "3"
+text 21 0.545 -0.221 7.65 gold center bold ""
+text 21 0.637 -0.193 5.1 gold center bold "8"
+text 22 0.391 -0.23 8.5 gold center bold "1"
+text 22 0.464 -0.267 5.1 gold center bold "1"
+text 22 0.534 -0.221 7.65 gold center bold ""
+text 22 0.625 -0.193 5.1 gold center bold "2"
+text 23 0.377 -0.23 8.5 gold center bold "1"
+text 23 0.456 -0.267 5.1 gold center bold "5"
+text 23 0.545 -0.221 7.65 gold center bold ""
+text 23 0.637 -0.193 5.1 gold center bold "8"
+text 24 0.378 -0.23 8.5 gold center bold "1"
+text 24 0.457 -0.267 5.1 gold center bold "3"
+text 24 0.546 -0.221 7.65 gold center bold ""
+text 24 0.637 -0.193 5.1 gold center bold "4"
+text 25 0.503 -0.23 8.5 gold center bold "2M"
+text 44 0.5 -0.23 8.5 gold center bold "T EXIT"
+text 51 0.499 -0.23 8.5 green center bold "$MGMT"
+text 52 0.505 -0.23 8.5 green center bold "WIN"
+text 53 0.497 -0.23 8.5 green center bold "PLACE"
+text 54 0.498 -0.23 8.5 green center bold "SHOW"
+text 61 0.5 -0.23 8.5 green center bold "SEE $"
+text 62 0.496 -0.23 8.5 green center bold "D DBL"
+text 63 0.494 -0.23 8.5 green center bold "EXACTA"
+text 64 0.505 -0.23 8.5 green center bold "TRI"
+text 72 0.496 -0.23 8.5 green center bold "PIC 6"
+text 73 0.496 -0.23 8.5 green center bold "MISC $"
+layer fallback
+text 11 0.387 -0.42 6.6 gold center bold "1"
+text 11 0.445 -0.449 3.96 gold center bold "1"
+text 11 0.499 -0.413 5.94 gold center bold ""
+text 11 0.595 -0.391 3.96 gold center bold "16"
+text 12 0.414 -0.42 6.6 gold center bold "1"
+text 12 0.471 -0.449 3.96 gold center bold "1"
+text 12 0.526 -0.413 5.94 gold center bold ""
+text 12 0.597 -0.391 3.96 gold center bold "8"
+text 13 0.378 -0.42 6.6 gold center bold "1"
+text 13 0.44 -0.449 3.96 gold center bold "3"
+text 13 0.509 -0.413 5.94 gold center bold ""
+text 13 0.604 -0.391 3.96 gold center bold "16"
+text 14 0.414 -0.42 6.6 gold center bold "1"
+text 14 0.472 -0.449 3.96 gold center bold "1"
+text 14 0.526 -0.413 5.94 gold center bold ""
+text 14 0.597 -0.391 3.96 gold center bold "4"
+text 15 0.378 -0.42 6.6 gold center bold "1"
+text 15 0.44 -0.449 3.96 gold center bold "5"
+text 15 0.509 -0.413 5.94 gold center bold ""
+text 15 0.604 -0.391 3.96 gold center bold "16"
+text 21 0.405 -0.42 6.6 gold center bold "1"
+text 21 0.466 -0.449 3.96 gold center bold "3"
+text 21 0.535 -0.413 5.94 gold center bold ""
+text 21 0.606 -0.391 3.96 gold center bold "8"
+text 22 0.415 -0.42 6.6 gold center bold "1"
+text 22 0.472 -0.449 3.96 gold center bold "1"
+text 22 0.527 -0.413 5.94 gold center bold ""
+text 22 0.597 -0.391 3.96 gold center bold "2"
+text 23 0.405 -0.42 6.6 gold center bold "1"
+text 23 0.466 -0.449 3.96 gold center bold "5"
+text 23 0.535 -0.413 5.94 gold center bold ""
+text 23 0.606 -0.391 3.96 gold center bold "8"
+text 24 0.405 -0.42 6.6 gold center bold "1"
+text 24 0.466 -0.449 3.96 gold center bold "3"
+text 24 0.535 -0.413 5.94 gold center bold ""
+text 24 0.606 -0.391 3.96 gold center bold "4"
+text 25 0.502 -0.42 6.6 gold center bold "2M"
+text 44 0.5 -0.42 6.6 gold center bold "T EXIT"
+text 51 0.499 -0.42 6.6 green center bold "$MGMT"
+text 52 0.504 -0.42 6.6 green center bold "WIN"
+text 53 0.498 -0.42 6.6 green center bold "PLACE"
+text 54 0.498 -0.42 6.6 green center bold "SHOW"
+text 61 0.5 -0.42 6.6 green center bold "SEE $"
+text 62 0.497 -0.42 6.6 green center bold "D DBL"
+text 63 0.495 -0.42 6.6 green center bold "EXACTA"
+text 64 0.504 -0.42 6.6 green center bold "TRI"
+text 72 0.497 -0.42 6.6 green center bold "PIC 6"
+text 73 0.497 -0.42 6.6 green center bold "MISC $"
+text 11 0.196 -0.2 6.6 white center bold "4"
+text 11 0.278 -0.229 3.96 white center bold "1"
+text 11 0.333 -0.193 5.94 white center bold ""
+text 11 0.403 -0.171 3.96 white center bold "2"
+text 11 0.666 -0.2 6.6 white center bold "ADD"
+text 12 0.5 -0.2 6.6 white center bold "5F"
+text 13 0.007 -0.2 6.6 white center bold "5"
+text 13 0.089 -0.229 3.96 white center bold "1"
+text 13 0.144 -0.193 5.94 white center bold ""
+text 13 0.214 -0.171 3.96 white center bold "2"
+text 13 0.664 -0.2 6.6 white center bold "CHANGE"
+text 14 0.499 -0.2 6.6 white center bold "6F"
+text 15 0.406 -0.2 6.6 white center bold "6"
+text 15 0.488 -0.229 3.96 white center bold "1"
+text 15 0.542 -0.193 5.94 white center bold ""
+text 15 0.612 -0.171 3.96 white center bold "2"
+text 21 0.5 -0.2 6.6 white center bold "7F"
+text 22 0.405 -0.2 6.6 white center bold "7"
+text 22 0.489 -0.229 3.96 white center bold "1"
+text 22 0.543 -0.193 5.94 white center bold ""
+text 22 0.614 -0.171 3.96 white center bold "2"
+text 23 0.499 -0.2 6.6 white center bold "1M"
+text 24 0.456 -0.2 6.6 white center bold "1"
+text 24 0.531 -0.233 3.63 white center bold "40"
+text 25 0.456 -0.2 6.6 white center bold "1"
+text 25 0.531 -0.233 3.63 white center bold "70"
+text 32 0.497 -0.42 6.6 white center bold "RACE"
+text 32 0.498 -0.2 6.6 white center bold "PRGM"
+text 33 0.493 -0.42 6.6 white center bold "RANK"
+text 33 0.497 -0.2 6.6 white center bold "HORSES"
+text 34 0.497 -0.42 6.6 white center bold "UPDATE"
+text 34 0.497 -0.2 6.6 white center bold "HORSES"
+text 35 0.497 -0.42 6.6 white center bold "HORSES"
+text 35 0.5 -0.2 6.6 white center bold "SCORES"
+text 41 0.5 -0.42 6.6 blue center bold "SPLITS"
+text 41 0.499 -0.2 6.6 white center bold "NO"
+text 42 0.5 -0.42 6.6 white center bold "NEG"
+text 42 0.497 -0.2 6.6 white center bold "OFFTRK"
+text 44 0.5 -0.2 6.6 blue center bold "CLEAR"
+text 52 0.497 -0.2 6.6 white center bold "REMOVE"
+text 64 0.497 -0.2 6.6 white center bold "EXCUSE"
+text 71 0.499 -0.42 6.6 blue center bold "VIEW"
+text 71 0.501 -0.2 6.6 white center bold "YES"
+text 72 0.496 -0.2 6.6 white center bold "BK STP"
+text 73 0.5 -0.2 6.6 white center bold "SKIP"
+text 81 0.503 -0.2 6.6 blue center bold "TIME"
+text 82 0.498 -0.2 6.6 white center bold "OMIT"
+text 84 0.497 -0.2 6.6 white center bold "ENTER"
+layer keys
+text 11 0.335 0.233 11 keytop center bold "4"
+text 11 0.48 0.181 6.6 keytop center bold "1"
+text 11 0.576 0.246 9.9 keytop center bold ""
+text 11 0.699 0.285 6.6 keytop center bold "2"
+text 11 0.501 0.494 6.4 keytop center bold "ADD"
+text 12 0.5 0.336 12 keytop center bold "5F"
+text 13 0.336 0.233 11 keytop center bold "5"
+text 13 0.479 0.181 6.6 keytop center bold "1"
+text 13 0.575 0.246 9.9 keytop center bold ""
+text 13 0.698 0.285 6.6 keytop center bold "2"
+text 13 0.5 0.494 6.4 keytop center bold "CHANGE"
+text 14 0.499 0.336 12 keytop center bold "6F"
+text 15 0.319 0.336 12 keytop center bold "6"
+text 15 0.477 0.279 7.2 keytop center bold "1"
+text 15 0.581 0.35 10.8 keytop center bold ""
+text 15 0.715 0.393 7.2 keytop center bold "2"
+text 21 0.499 0.336 12 keytop center bold "7F"
+text 22 0.318 0.336 12 keytop center bold "7"
+text 22 0.479 0.279 7.2 keytop center bold "1"
+text 22 0.583 0.35 10.8 keytop center bold ""
+text 22 0.717 0.393 7.2 keytop center bold "2"
+text 23 0.498 0.336 12 keytop center bold "1M"
+text 24 0.415 0.336 12 keytop center bold "1"
+text 24 0.56 0.272 6.6 keytop center bold "40"
+text 25 0.415 0.336 12 keytop center bold "1"
+text 25 0.56 0.272 6.6 keytop center bold "70"
+text 32 0.496 0.223 7.2 keytop center bold "RACE"
+text 32 0.498 0.449 7.2 keytop center bold "PRGM"
+text 33 0.492 0.223 7.2 keytop center bold "RANK"
+text 33 0.497 0.449 7.2 keytop center bold "HORSES"
+text 34 0.497 0.223 7.2 keytop center bold "UPDATE"
+text 34 0.497 0.449 7.2 keytop center bold "HORSES"
+text 35 0.497 0.223 7.2 keytop center bold "HORSES"
+text 35 0.5 0.449 7.2 keytop center bold "SCORES"
+text 41 0.5 0.208 8.5 blue center bold "SPLITS"
+text 41 0.498 0.464 8.5 keytop center bold "NO"
+text 42 0.5 0.223 7.2 keytop center bold "NEG"
+text 42 0.496 0.449 7.2 keytop center bold "OFFTRK"
+text 44 0.5 0.336 9.5 blue center bold "CLEAR"
+text 52 0.5 0.233 14 keytop center bold "7"
+text 52 0.497 0.529 6.4 keytop center bold "REMOVE"
+text 53 0.502 0.336 14 keytop center bold "8"
+text 54 0.502 0.336 14 keytop center bold "9"
+text 62 0.502 0.336 14 keytop center bold "4"
+text 63 0.502 0.336 14 keytop center bold "5"
+text 64 0.501 0.233 14 keytop center bold "6"
+text 64 0.497 0.529 6.4 keytop center bold "EXCUSE"
+text 71 0.499 0.208 8.5 blue center bold "VIEW"
+text 71 0.501 0.464 8.5 keytop center bold "YES"
+text 72 0.519 0.233 14 keytop center bold "1"
+text 72 0.496 0.529 6.4 keytop center bold "BK STP"
+text 73 0.502 0.233 14 keytop center bold "2"
+text 73 0.5 0.529 6.4 keytop center bold "SKIP"
+text 74 0.502 0.336 14 keytop center bold "3"
+text 81 0.504 0.336 9.5 blue center bold "TIME"
+text 82 0.502 0.233 14 keytop center bold "0"
+text 82 0.498 0.529 6.4 keytop center bold "OMIT"
+text 84 0.496 0.336 9.5 keytop center bold "ENTER"

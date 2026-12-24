@@ -1,0 +1,163 @@
+# Overlay image: hp41.org's "SandMath 44 4x4" item.
+overlay 1
+name "HP-41 SandMath"
+family 41
+color gold #afa538 face gold
+color blue #3a618d face blue
+color white #93bf8a
+color green #96c088
+color red #e44920
+color plate #15100d face panel
+color edge #e8cc20 face frame
+color ring #e8cc20 face frame
+ring 8.23 ring bold "HP-41 SandMath"
+text 11 0.501 -0.264 10.47 gold center bold "N"
+text 12 0.498 -0.264 10.47 gold center bold "1"
+text 13 0.493 -0.292 10.47 gold center bold "³"
+text 14 0.498 -0.293 10.47 gold center bold ""
+text 15 0.499 -0.264 10.47 gold center bold "LOG"
+text 11 1.228 0.56 11.29 blue center bold ""
+text 13 -0.233 0.433 11.29 blue center bold "B"
+text 14 -0.228 0.433 11.29 blue center bold "Ψ"
+text 14 1.228 0.426 11.29 blue center bold "ζ"
+text 22 0.499 -0.232 11.85 gold center bold "%T"
+text 23 0.051 -0.261 11.62 white center bold "H"
+text 23 0.688 -0.288 11.62 gold center bold "SIN⁻¹"
+text 24 -0.025 -0.221 11.62 white center bold "H"
+text 24 0.685 -0.227 11.62 gold center bold "COS⁻¹"
+text 25 -0.013 -0.221 11.62 white center bold "H"
+text 25 0.689 -0.238 11.62 gold center bold "TAN⁻¹"
+text 23 -0.235 0.595 11.29 blue center bold "Γ"
+text 23 1.23 0.425 11.29 blue center bold "H"
+text 24 -0.228 0.648 11.09 blue center bold "n"
+text 24 1.231 0.361 11.29 blue center bold ""
+text 25 -0.23 0.676 11.09 blue center bold "n"
+text 31 0.495 -0.261 9.88 white center bold "HYP"
+text 32 0.505 -0.25 10.47 gold center bold "ASN"
+text 33 0.496 -0.25 10.47 gold center bold "QRT"
+text 34 0.49 -0.25 10.47 gold center bold "RAN#"
+text 35 0.501 -0.25 10.47 gold center bold "SEED"
+text 32 1.22 0.322 11.29 blue center bold "K"
+text 33 -0.228 0.619 11.29 blue center bold "n"
+text 33 1.214 0.328 11.29 blue center bold "Y"
+text 34 -0.226 0.63 11.29 blue center bold "n"
+text 35 -0.191 0.48 10.08 blue center bold "w"
+text 42 0.505 -0.267 11.85 gold center bold "CHS "
+text 34 0.493 1.293 11.85 gold center bold "nPr"
+text 44 0.493 -0.267 11.85 gold center bold "nCr"
+text 42 1.227 0.413 11.29 blue center bold "R"
+text 43 -0.226 0.634 10.08 blue center bold "n"
+text 44 -0.225 0.184 11.29 blue center bold "G"
+text 44 -0.232 0.486 11.29 blue center bold "M"
+text 44 -0.231 0.808 11.29 blue center bold "S"
+text 52 0.503 -0.228 11.85 gold center bold "TBS"
+text 53 0.498 -0.228 11.85 gold center bold "DH"
+text 54 0.496 -0.228 11.85 gold center bold "HD"
+text 52 1.317 0.411 9.63 blue center bold "EI"
+text 54 1.16 0.196 11.29 blue center bold "E"
+text 54 1.162 0.495 11.29 blue center bold "R"
+text 54 1.158 0.81 11.29 blue center bold "F"
+text 61 0.498 -0.258 11.85 gold center bold "?"
+text 62 0.498 -0.224 11.85 gold center bold "PRIME?"
+text 63 0.496 -0.224 11.85 gold center bold "PR"
+text 64 0.493 -0.224 11.85 gold center bold "RP"
+text 62 1.318 0.179 11.7 green center bold "H"
+text 62 1.318 0.481 11.29 blue center bold "C"
+text 62 1.316 0.802 11.29 blue center bold ""
+text 63 1.318 0.179 11.29 blue center bold "S"
+text 63 1.318 0.5 11.29 blue center bold "Y"
+text 63 1.318 0.791 11.29 blue center bold "n"
+text 64 1.155 0.307 11.29 blue center bold "n"
+text 64 1.154 0.634 11.08 blue center bold "Ψ"
+text 71 0.498 -0.249 11.85 gold center bold "0?"
+text 72 0.497 -0.249 11.85 gold center bold "LCM"
+text 73 0.502 -0.249 11.85 gold center bold "SR"
+text 74 0.494 -0.249 11.85 gold center bold "RS"
+text 72 1.318 0.162 11.45 white center bold "H"
+text 72 1.317 0.463 11.29 blue center bold "S"
+text 72 1.317 0.782 11.29 blue center bold ""
+text 73 1.32 0.177 11.29 blue center bold "S"
+text 73 1.323 0.499 11.29 blue center bold "J"
+text 73 1.319 0.787 11.21 blue center bold "n"
+text 74 1.121 0.493 9.33 blue center bold "β"
+text 81 0.498 -0.281 10.47 gold center bold "=1?"
+text 82 0.5 -0.281 10.47 gold center bold "GCD"
+text 83 0.505 -0.281 10.47 gold center bold "ST<>"
+text 84 0.111 -0.283 10.47 red center bold "F"
+text 84 0.629 -0.283 10.47 gold center bold "VIEW"
+text 82 1.318 0.063 8.45 red center bold "F?"
+text 83 -0.305 0.645 8.36 blue center bold "FRC"
+text 83 1.316 0.174 8.45 red center bold "I?"
+text 84 -0.332 0.561 8.36 blue center bold "LSTF"
+rect 11 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 23 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 34 -0.06 -0.08 1.12 1.18 radius 1.2 stroke red 1.1
+rect 42 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 82 -0.06 -0.08 1.12 1.18 radius 1.2 stroke red 1.1
+rect 83 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+line 11 -0.093 1.244 11 -0.093 -0.075 0.8 blue
+line 11 -0.093 -0.075 15 1.229 -0.075 0.8 blue
+line 15 1.229 -0.075 35 1.229 1.091 0.8 blue
+line 35 1.229 1.091 32 -0.093 1.091 0.8 blue
+line 32 -0.093 1.091 21 1.309 1.090 0.8 blue
+line 21 1.309 1.090 21 -0.093 1.090 0.8 blue
+line 21 -0.093 1.090 21 -0.093 0.282 0.8 blue
+text 21 -0.093 -0.206 9 blue center bold ""
+text 21 -0.099 0.131 9 blue center bold "F"
+text 15 1.097 0.380 7 blue center bold "L"
+text 15 1.097 0.620 7 blue center bold "Γ"
+text 25 1.105 0.380 7 blue center bold "J"
+text 25 1.101 0.620 7 blue center bold "n"
+text 35 1.100 0.500 7 blue center bold ""
+text 21 0.499 -0.232 11.85 gold center bold "1N"
+text 21 1.214 0.241 9 blue center bold "1"
+text 21 1.201 0.500 9 blue center bold ""
+text 21 1.195 0.759 9 blue center bold "Γ"
+text 41 0.215 -0.267 10.78 green right bold "F"
+text 41 0.215 -0.267 10.78 gold left bold "CAT"
+text 41 0.554 -0.267 10.78 blue left bold "f()=0"
+text 51 1.377 0.508 9 blue center bold "D"
+text 51 1.382 0.748 9 blue center bold "%"
+text 61 1.380 0.387 9 blue center bold "Q"
+text 61 1.380 0.628 9 blue center bold "N"
+text 61 1.381 0.869 9 blue center bold "T"
+text 71 1.387 0.387 9 blue center bold "J"
+text 71 1.377 0.628 9 blue center bold "D"
+text 71 1.380 0.869 9 blue center bold "Y"
+text 81 1.380 0.323 9 blue center bold "C"
+text 81 1.377 0.564 9 blue center bold "D"
+text 81 1.380 0.805 9 blue center bold "Y"
+line 84 1.022 1.076 81 -0.080 1.076 0.9 red
+line 81 -0.080 1.076 41 -0.033 -0.060 0.9 red
+line 41 -0.033 -0.060 41 1.049 -0.060 0.9 red
+line 41 1.049 -0.060 41 1.049 1.090 0.9 red
+line 41 1.049 1.090 51 1.381 -0.511 0.9 red
+line 51 1.381 -0.511 51 1.381 -0.061 0.9 red
+line 51 1.381 0.907 61 1.381 -0.060 0.9 red
+line 61 1.381 1.028 71 1.381 -0.060 0.9 red
+line 71 1.381 1.028 81 1.381 -0.188 0.9 red
+line 81 1.493 -0.060 84 1.022 -0.060 0.9 red
+rect 41 1.010 0.346 0.079 0.307 radius 0.6 fill red
+text 41 1.049 0.500 7 white center bold ""
+rect 51 1.270 -0.060 0.223 0.256 radius 0.6 fill red
+text 51 1.381 0.068 7 white center bold "−"
+rect 61 1.270 -0.060 0.223 0.256 radius 0.6 fill red
+text 61 1.381 0.068 7 white center bold "+"
+rect 71 1.270 -0.060 0.223 0.256 radius 0.6 fill red
+text 71 1.381 0.068 7 white center bold "×"
+rect 81 1.270 -0.188 0.223 0.256 radius 0.6 fill red
+text 81 1.381 -0.060 7 white center bold "÷"
+text 84 1.068 0.402 5.6 blue center bold "V"
+text 84 1.068 0.598 5.6 blue center bold "M"
+path blue M 53 1.134 0.756 L 53 1.134 0.768 L 53 1.135 0.779 L 53 1.137 0.790 L 53 1.140 0.801 L 53 1.144 0.811 L 53 1.151 0.821 L 53 1.160 0.828 L 53 1.172 0.832 L 53 1.184 0.831 L 53 1.195 0.826 L 53 1.204 0.818 L 53 1.213 0.808 L 53 1.221 0.796 L 53 1.228 0.782
+path+ L 53 1.234 0.765 L 53 1.240 0.747 L 53 1.246 0.726 L 53 1.251 0.703 L 53 1.256 0.677 L 53 1.260 0.648 L 53 1.264 0.616 L 53 1.267 0.581 L 53 1.269 0.543 L 53 1.271 0.502 L 53 1.272 0.463 L 53 1.274 0.427 L 53 1.276 0.395 L 53 1.278 0.366 L 53 1.281 0.340
+path+ L 53 1.283 0.318 L 53 1.286 0.298 L 53 1.289 0.281 L 53 1.292 0.267 L 53 1.295 0.256 L 53 1.297 0.248 L 53 1.299 0.242 L 53 1.300 0.238 L 53 1.300 0.237 L 53 1.298 0.236 L 53 1.295 0.235 L 53 1.292 0.233 L 53 1.291 0.230 L 53 1.291 0.229 L 53 1.293 0.229
+path+ L 53 1.296 0.231 L 53 1.299 0.236 L 53 1.302 0.242 L 53 1.305 0.250 L 53 1.332 0.244 L 53 1.332 0.232 L 53 1.331 0.221 L 53 1.329 0.210 L 53 1.326 0.199 L 53 1.321 0.189 L 53 1.314 0.179 L 53 1.305 0.172 L 53 1.294 0.168 L 53 1.282 0.169 L 53 1.271 0.174
+path+ L 53 1.261 0.182 L 53 1.252 0.192 L 53 1.244 0.204 L 53 1.237 0.218 L 53 1.231 0.235 L 53 1.225 0.253 L 53 1.219 0.274 L 53 1.214 0.297 L 53 1.209 0.323 L 53 1.205 0.352 L 53 1.202 0.384 L 53 1.199 0.419 L 53 1.196 0.457 L 53 1.194 0.498 L 53 1.193 0.537
+path+ L 53 1.191 0.573 L 53 1.190 0.605 L 53 1.187 0.634 L 53 1.185 0.660 L 53 1.182 0.682 L 53 1.179 0.702 L 53 1.176 0.719 L 53 1.173 0.733 L 53 1.170 0.744 L 53 1.168 0.752 L 53 1.166 0.758 L 53 1.165 0.762 L 53 1.166 0.763 L 53 1.168 0.764 L 53 1.171 0.765
+path+ L 53 1.173 0.767 L 53 1.175 0.770 L 53 1.174 0.771 L 53 1.172 0.771 L 53 1.169 0.769 L 53 1.166 0.764 L 53 1.163 0.758 L 53 1.160 0.750 Z
+text 53 1.369 0.274 7 blue center bold ""
+text 53 1.345 0.726 7 blue center bold ""
+text 51 0.035 -0.258 11.85 gold left bold "="
+text 51 0.655 -0.171 7.9 gold left bold "r"
+text 51 0.731 -0.258 11.85 gold left bold "?"

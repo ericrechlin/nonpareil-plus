@@ -1,0 +1,116 @@
+# Overlay image: hp41.org's "SandMath 44 4x4" item.
+overlay 1
+name "HP-41 SandMath-2"
+family 41
+color blue #3d6a95 face blue
+color gold #a79f36 face gold
+color red #e0482a
+color white #dcdcdc
+color plate #15100d face panel
+color edge #e8cc20 face frame
+color ring #e8cc20 face frame
+ring 8.23 ring bold "SandMath-2"
+text 11 0.491 -0.205 9.95 blue center bold "PFCT"
+text 12 0.491 -0.205 9.95 blue center bold "DHST"
+text 13 0.497 -0.205 9.95 blue center bold "CURVF"
+text 14 0.498 -0.205 9.95 blue center bold "ZETAX"
+text 15 0.491 -0.205 9.95 blue center bold "LINX"
+text 21 0.496 -0.221 11.24 blue center bold "FOUR"
+text 22 0.494 -0.221 11.24 blue center bold "invΓ"
+text 32 0.494 -0.216 9.95 blue center bold "DAYS"
+text 33 0.496 -0.216 9.95 blue center bold "CROOT"
+text 35 0.498 -0.216 9.95 blue center bold "αTAN2"
+text 42 0.505 -0.21 9.95 blue center bold "TAYLR"
+text 43 0.505 -0.21 9.95 blue center bold "AGM"
+text 44 0.503 -0.21 9.95 blue center bold "F:"
+text 51 0.493 -0.228 9.95 blue center bold "PDF"
+text 52 0.492 -0.228 9.95 blue center bold "ENX"
+text 53 0.505 -0.228 9.95 blue center bold "erfN"
+text 54 0.494 -0.228 9.95 blue center bold "ierf"
+text 53 1.325 0.36 8.01 gold center bold "D<>H"
+text 61 0.497 -0.215 9.95 blue center bold "CPF"
+text 62 0.503 -0.215 9.95 blue center bold "Chi"
+text 63 0.505 -0.215 9.95 blue center bold "WHIM"
+text 64 0.498 -0.215 9.95 blue center bold "LOBCH"
+text 63 1.324 0.395 8.01 gold center bold "P<>R"
+text 71 0.495 -0.241 9.95 blue center bold "ICPF"
+text 72 0.504 -0.241 9.95 blue center bold "Shi"
+text 73 0.499 -0.241 9.95 blue center bold "CLAUS"
+text 74 0.501 -0.241 9.95 blue center bold "STLINE"
+text 73 1.329 0.388 8.01 gold center bold "S<>R"
+text 81 0.491 -0.251 9.95 blue center bold "RGMAX"
+text 82 0.492 -0.251 9.95 blue center bold "RGSORT"
+text 83 0.498 -0.251 9.95 blue center bold "STSORT"
+text 84 0.499 -0.251 9.95 blue center bold "CEIL"
+rect 31 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 34 0.142 -0.37 0.77 0.281 radius 0.8 fill gold
+text 34 0.492 -0.202 8 red center bold "RCL#"
+text 23 0.509 -0.220 9.95 blue center bold "SINh⁻¹"
+text 24 0.508 -0.220 9.95 blue center bold "COSh⁻¹"
+text 25 0.512 -0.220 9.95 blue center bold "TANh⁻¹"
+text 41 0.287 -0.240 9.95 blue center bold "INPUT"
+text 41 0.707 -0.240 9.95 gold center bold "FCAT"
+text 22 1.201 0.358 10.88 gold center bold "%"
+text 22 1.201 0.642 10.88 gold center bold "T"
+text 32 1.199 0.075 10.88 gold center bold "M"
+text 32 1.191 0.358 10.88 gold center bold "K"
+text 32 1.199 0.642 10.88 gold center bold "Y"
+text 32 1.201 0.925 10.88 gold center bold "?"
+text 33 1.199 0.217 10.88 gold center bold "Q"
+text 33 1.196 0.500 10.88 gold center bold "R"
+text 33 1.201 0.783 10.88 gold center bold "T"
+text 34 1.196 0.075 10.88 gold center bold "R"
+text 34 1.200 0.358 10.88 gold center bold "A"
+text 34 1.200 0.642 10.88 gold center bold "N"
+text 34 1.201 0.925 10.88 gold center bold "#"
+text 35 1.201 0.075 10.88 gold center bold "S"
+text 35 1.196 0.358 10.88 gold center bold "E"
+text 35 1.196 0.642 10.88 gold center bold "E"
+text 35 1.196 0.925 10.88 gold center bold "D"
+text 43 1.201 0.217 10.88 gold center bold "n"
+text 43 1.195 0.500 10.88 gold center bold "P"
+text 43 1.194 0.783 10.88 gold center bold "r"
+text 44 1.201 0.217 10.88 gold center bold "n"
+text 44 1.200 0.500 10.88 gold center bold "C"
+text 44 1.194 0.783 10.88 gold center bold "r"
+text 52 1.289 0.075 10.88 gold center bold "T"
+text 52 1.289 0.358 10.88 gold center bold ""
+text 52 1.286 0.642 10.88 gold center bold "B"
+text 52 1.290 0.925 10.88 gold center bold "S"
+text 62 1.284 0.075 10.88 gold center bold "P"
+text 62 1.285 0.358 10.88 gold center bold "R"
+text 62 1.288 0.642 10.88 gold center bold "M"
+text 62 1.289 0.925 10.88 gold center bold "?"
+text 72 1.283 0.217 10.88 gold center bold "L"
+text 72 1.289 0.500 10.88 gold center bold "C"
+text 72 1.288 0.783 10.88 gold center bold "M"
+path red M 41 -0.028 -0.003 C 41 -0.028 -0.027 41 -0.021 -0.047 41 -0.012 -0.047 L 41 1.028 -0.047 C 41 1.037 -0.047 41 1.044 -0.027 41 1.044 -0.003 L 41 1.044 1.033 C 41 1.044 1.057 41 1.037 1.077 41 1.028 1.077 L 51 1.408 -0.524 C 51 1.387 -0.524 51 1.369 -0.504 51 1.369 -0.480 L 81 1.369 -0.090
+path+ C 81 1.369 -0.066 81 1.387 -0.047 81 1.408 -0.047 L 84 1.025 -0.047 C 84 1.043 -0.047 84 1.058 -0.027 84 1.058 -0.003 L 84 1.058 0.979 C 84 1.058 1.003 84 1.043 1.023 84 1.025 1.023 L 81 -0.029 1.023 C 81 -0.051 1.023 81 -0.068 1.003 81 -0.068 0.979 Z M 81 -0.092 1.033
+path+ C 81 -0.092 1.042 81 -0.085 1.050 81 -0.077 1.050 L 84 1.066 1.050 C 84 1.073 1.050 84 1.078 1.042 84 1.078 1.033 L 84 1.078 -0.057 C 84 1.078 -0.066 84 1.073 -0.074 84 1.066 -0.074 L 81 1.408 -0.074 C 81 1.400 -0.074 81 1.393 -0.081 81 1.393 -0.090 L 51 1.393 -0.480
+path+ C 51 1.393 -0.489 51 1.400 -0.497 51 1.408 -0.497 L 41 1.048 1.104 C 41 1.051 1.104 41 1.054 1.096 41 1.054 1.087 L 41 1.054 -0.057 C 41 1.054 -0.066 41 1.051 -0.074 41 1.048 -0.074 L 41 -0.032 -0.074 C 41 -0.035 -0.074 41 -0.038 -0.066 41 -0.038 -0.057 Z
+rect 82 0.209 1.012 0.582 0.205 radius 0 fill plate
+text 82 0.292 1.120 8.23 gold left bold "GCD"
+rect 83 0.131 1.012 0.737 0.205 radius 0 fill plate
+text 83 0.216 1.120 8.23 gold left bold "ST<>"
+rect 84 0.093 1.012 0.814 0.205 radius 0 fill plate
+text 84 0.170 1.120 8.23 gold left bold "FLOOR"
+text 82 1.288 0.450 8 red center bold "F?"
+text 83 1.289 0.450 8 red center bold "I?"
+rect 41 1.010 0.346 0.079 0.307 radius 0.6 fill red
+text 41 1.049 0.500 7 white center bold ""
+rect 51 1.270 0.372 0.223 0.256 radius 0.6 fill red
+path white M 53 -0.059 0.024 C 53 -0.059 -0.032 53 -0.024 -0.078 53 0.018 -0.078 L 54 0.982 -0.078 C 54 1.024 -0.078 54 1.059 -0.032 54 1.059 0.024 L 54 1.059 0.976 C 54 1.059 1.032 54 1.024 1.078 54 0.982 1.078 L 53 0.018 1.078 C 53 -0.024 1.078 53 -0.059 1.032 53 -0.059 0.976 Z
+path+ M 53 -0.077 1.024 C 53 -0.077 1.067 53 -0.051 1.102 53 -0.018 1.102 L 54 1.018 1.102 C 54 1.051 1.102 54 1.077 1.067 54 1.077 1.024 L 54 1.077 -0.024 C 54 1.077 -0.067 54 1.051 -0.102 54 1.018 -0.102 L 53 -0.018 -0.102 C 53 -0.051 -0.102 53 -0.077 -0.067 53 -0.077 -0.024 Z
+path white M 63 -0.059 0.024 C 63 -0.059 -0.032 63 -0.024 -0.078 63 0.018 -0.078 L 64 0.982 -0.078 C 64 1.024 -0.078 64 1.059 -0.032 64 1.059 0.024 L 64 1.059 0.976 C 64 1.059 1.032 64 1.024 1.078 64 0.982 1.078 L 63 0.018 1.078 C 63 -0.024 1.078 63 -0.059 1.032 63 -0.059 0.976 Z
+path+ M 63 -0.077 1.024 C 63 -0.077 1.067 63 -0.051 1.102 63 -0.018 1.102 L 64 1.018 1.102 C 64 1.051 1.102 64 1.077 1.067 64 1.077 1.024 L 64 1.077 -0.024 C 64 1.077 -0.067 64 1.051 -0.102 64 1.018 -0.102 L 63 -0.018 -0.102 C 63 -0.051 -0.102 63 -0.077 -0.067 63 -0.077 -0.024 Z
+path white M 73 -0.059 0.024 C 73 -0.059 -0.032 73 -0.024 -0.078 73 0.018 -0.078 L 74 0.982 -0.078 C 74 1.024 -0.078 74 1.059 -0.032 74 1.059 0.024 L 74 1.059 0.976 C 74 1.059 1.032 74 1.024 1.078 74 0.982 1.078 L 73 0.018 1.078 C 73 -0.024 1.078 73 -0.059 1.032 73 -0.059 0.976 Z
+path+ M 73 -0.077 1.024 C 73 -0.077 1.067 73 -0.051 1.102 73 -0.018 1.102 L 74 1.018 1.102 C 74 1.051 1.102 74 1.077 1.067 74 1.077 1.024 L 74 1.077 -0.024 C 74 1.077 -0.067 74 1.051 -0.102 74 1.018 -0.102 L 73 -0.018 -0.102 C 73 -0.051 -0.102 73 -0.077 -0.067 73 -0.077 -0.024 Z
+text 51 1.381 0.500 7 white center bold "−"
+rect 61 1.270 0.372 0.223 0.256 radius 0.6 fill red
+text 61 1.381 0.500 7 white center bold "+"
+rect 71 1.270 0.372 0.223 0.256 radius 0.6 fill red
+text 71 1.381 0.500 7 white center bold "×"
+rect 81 1.270 0.372 0.223 0.256 radius 0.6 fill red
+text 81 1.381 0.500 7 white center bold "÷"
+rect 31 0.130 -0.414 0.739 0.334 radius 0.8 fill gold
+text 31 0.500 -0.247 8 blue center bold "hyp''"

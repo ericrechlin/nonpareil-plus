@@ -1,0 +1,100 @@
+overlay 1
+name "hp-41 Formula Eval"
+family 41
+color blue #588393 face blue
+color gold #a79a48 face gold
+color red #973638
+color white #58747a
+color orange #e8a23c
+color lblue #9fd0e8
+color odark #2a1d10
+color bdark #1f4a6e
+color plate #14110f face panel
+color edge #9fd0e8 face frame
+color ring #9fd0e8 face frame
+ring 8.23 ring bold "hp-41 Formula Eval"
+text 22 0.212 -0.29 11.14 gold center bold "(%)"
+text 22 0.808 -0.288 11.14 blue center bold "G()"
+text 23 0.231 -0.241 11.14 gold center bold "A"
+text 23 0.791 -0.288 11.14 blue center bold "S()"
+text 24 0.224 -0.255 11.14 gold center bold "A"
+text 24 0.789 -0.288 11.14 blue center bold "C()"
+text 25 0.228 -0.246 11.14 gold center bold "A"
+text 25 0.786 -0.288 11.14 blue center bold "N()"
+text 31 0.493 -0.252 10.57 red center bold "EVAL$"
+text 32 0.501 -0.317 10.57 blue center bold "[&]"
+text 33 0.142 -0.228 10.57 gold center bold "A"
+text 33 0.774 -0.286 10.57 blue center bold "HS()"
+text 34 0.134 -0.246 10.57 gold center bold "A"
+text 34 0.774 -0.277 10.57 blue center bold "HC()"
+text 35 0.15 -0.241 10.57 gold center bold "A"
+text 35 0.774 -0.281 10.57 blue center bold "HT()"
+text 42 0.503 -0.324 10.92 gold center bold "ABS()"
+text 44 0.502 -0.208 8.44 blue center bold ""
+text 52 0.498 -0.284 10.92 gold center bold "IP()"
+text 42 0.501 1.347 10.58 blue center bold "[#]"
+text 53 0.497 -0.284 10.92 gold center bold "FP()"
+text 51 1.412 0.915 11.06 blue center bold "[-]"
+text 61 1.412 0.915 11.06 blue center bold "[+]"
+text 73 0.496 -0.291 10.92 gold center bold "R()"
+text 74 0.496 -0.291 10.92 gold center bold "U()"
+text 71 1.412 0.566 11.06 blue center bold "[*]"
+text 81 1.414 0.917 11.06 blue center bold "[]"
+text 83 1.32 0.887 11.06 blue center bold "[;]"
+rect 11 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 12 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 32 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 42 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 51 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 61 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 71 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 81 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 83 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+text 11 0.266 -0.332 11.39 blue center bold "("
+text 12 0.293 -0.332 11.39 blue center bold ")"
+text 13 0.342 -0.292 11.39 blue center bold "Q()"
+text 14 0.3 -0.292 11.39 blue center bold "LG()"
+text 15 0.315 -0.292 11.39 blue center bold "LN()"
+rect 11 0.530 -0.46 0.352 0.336 radius 0.8 fill orange
+text 11 0.706 -0.292 7 red center bold "a:"
+rect 12 0.475 -0.46 0.411 0.336 radius 0.8 fill orange
+text 12 0.680 -0.292 7 red center bold "b:"
+rect 13 0.607 -0.46 0.387 0.336 radius 0.8 fill orange
+text 13 0.801 -0.292 7 red center bold "c:"
+rect 14 0.685 -0.46 0.411 0.336 radius 0.8 fill orange
+text 14 0.890 -0.292 7 red center bold "d:"
+rect 15 0.683 -0.46 0.399 0.336 radius 0.8 fill orange
+text 15 0.882 -0.292 7 red center bold "e:"
+rect 54 0.392 -0.46 0.351 0.336 radius 0.8 fill orange
+text 54 0.567 -0.292 7 red center bold "T:"
+rect 64 0.331 -0.46 0.351 0.336 radius 0.8 fill orange
+text 64 0.506 -0.292 7 red center bold "X:"
+rect 71 0.295 -0.46 0.422 0.336 radius 0.8 fill orange
+text 71 0.506 -0.292 7 red center bold "Y:"
+rect 72 0.325 -0.46 0.361 0.336 radius 0.8 fill orange
+text 72 0.505 -0.292 7 red center bold "Z:"
+rect 82 0.283 -0.46 0.441 0.336 radius 0.8 fill orange
+text 82 0.503 -0.292 7 red center bold "pi:"
+rect 83 0.341 -0.46 0.321 0.336 radius 0.8 fill orange
+text 83 0.501 -0.292 7 red center bold "L:"
+rect 51 0.196 -0.46 0.610 0.336 radius 0.8 fill lblue
+text 51 0.501 -0.292 7 bdark center bold "(<)"
+rect 61 0.202 -0.46 0.598 0.336 radius 0.8 fill lblue
+text 61 0.501 -0.292 7 bdark center bold "(>)"
+rect 62 0.250 -0.46 0.501 0.336 radius 0.8 fill lblue
+text 62 0.501 -0.292 7 bdark center bold "(!=)"
+rect 63 0.250 -0.46 0.501 0.336 radius 0.8 fill lblue
+text 63 0.501 -0.292 7 bdark center bold "Σ()"
+rect 81 0.202 -0.46 0.598 0.336 radius 0.8 fill lblue
+text 81 0.501 -0.292 7 bdark center bold "(=)"
+rect 84 0.250 -0.46 0.501 0.336 radius 0.8 fill lblue
+text 84 0.501 -0.292 7 bdark center bold "(∞)"
+rect 21 0.005 -0.46 0.399 0.336 radius 0.8 fill orange
+text 21 0.149 -0.292 7 red left bold "f:"
+text 21 0.501 -0.292 10.1 blue left bold "FT()"
+text 41 0.318 -0.269 10.1 red center bold "^FRMLA"
+text 41 0.84 -0.269 10.1 blue center bold "[^]"
+rect 43 -0.008 -0.46 0.575 0.336 radius 0.8 fill lblue
+text 43 0.153 -0.292 7 bdark left bold "P()"
+text 43 0.663 -0.292 10.1 blue left bold "E()"
+rect 41 -0.06 -0.08 to 41 1.06 1.10 radius 1.2 stroke blue 1.1

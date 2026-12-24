@@ -1,0 +1,33 @@
+overlay 1
+name "ROMED - Rom Editor"
+family 41
+color blue #1f3fe0 face blue
+color red #e02020
+color white #e6e6e6
+color gold #b8860b face gold
+color grey #404040
+color plate #140e0a face panel
+color edge #fbd97a face frame
+color ring #fbd97a face frame
+ring 8.23 ring bold "ROMED - Rom Editor"
+text 35 0.498 -0.446 8.5 gold center bold "BST"
+text 11 0.499 -0.2 9.5 blue center bold "A"
+text 12 0.497 -0.2 9.5 blue center bold "B"
+text 13 0.499 -0.2 9.5 blue center bold "C"
+text 14 0.495 -0.2 9.5 blue center bold "D"
+text 15 0.495 -0.2 9.5 blue center bold "E"
+text 21 0.494 -0.196 9.5 blue center bold "F"
+text 25 0.491 -0.2 9.5 white center bold "BST"
+text 35 0.498 -0.2 8.5 white center bold "SST"
+text 41 0.501 -0.199 9.5 white center bold "000"
+text 44 0.491 -0.199 9.5 white center bold "EXIT"
+text 52 0.5 -0.199 9.5 blue center bold "7"
+text 53 0.501 -0.199 9.5 blue center bold "8"
+text 54 0.501 -0.199 9.5 blue center bold "9"
+text 62 0.501 -0.199 9.5 blue center bold "4"
+text 63 0.501 -0.199 9.5 blue center bold "5"
+text 64 0.501 -0.199 9.5 blue center bold "6"
+text 72 0.513 -0.199 9.5 blue center bold "1"
+text 73 0.501 -0.199 9.5 blue center bold "2"
+text 74 0.501 -0.199 9.5 blue center bold "3"
+text 82 0.501 -0.199 9.5 blue center bold "0"

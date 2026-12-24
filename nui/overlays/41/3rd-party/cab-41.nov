@@ -1,0 +1,52 @@
+# Transcribed from the overlay image of hp41.org's "CAB41 Module" item (sha256 e0b7223ee1cb143a7a7d5f2cef8a2f0defe2aa2d11cf20914ae3c85d4cb45f86),
+# the file "cab41_overlay_en.png".
+# A drawing of the English card (black, white cutouts), made opaque on white: its
+# legends were placed against its key cutouts; the words were read by eye. The angle sign over the last key of the third row,
+# which no font here has, is drawn as lines. BALANCING PLANES, printed across four keys, is centered over the
+# middle one; CORRECTION is centered over the two keys it heads, 5 and 6 (set by hand); START is set a little
+# closer, to stand beside its key.
+overlay 1
+name "Balancing Module CAB 41"
+family 41
+color white #ffffff
+color plate #000000 face panel
+color edge #000000 face frame
+color ring #000000 face frame
+ring 8.23 ring bold "SCHENCK BALANCING MODULE CAB 41"
+text 14 0.491 -0.277 14.06 white center bold "ENGL"
+text 12 0.499 -0.221 9.2 white center bold "NUM"
+text 13 0.502 -0.221 9.2 white center bold "GERM"
+text 15 0.499 -0.221 9.2 white center bold "FRENCH"
+text 23 0.491 -0.267 14.06 white center bold "BALANCING PLANES"
+text 25 0.492 -0.267 14.06 white center bold "CHECK"
+text 21 -0.179 0.478 15.06 white center bold "1"
+text 21 1.231 0.482 15.06 white center bold "2"
+text 23 -0.224 0.485 15.06 white center bold "3"
+text 24 -0.225 0.478 15.06 white center bold "4"
+text 32 0.494 -0.28 14.06 white center bold "POLAR"
+text 33 0.506 -0.28 14.06 white center bold "90°"
+text 34 0.492 -0.28 14.06 white center bold "FIXP"
+text 42 0.498 -0.287 14.06 white center bold "CHS"
+text 44 0.5 -0.287 14.06 white center bold "CLEAR"
+text 51 0.505 -0.287 14.06 white center bold "SUM"
+text 61 0.494 -0.267 14.06 white center bold "FORCE"
+text 62 0.492 -0.267 14.06 white center bold "REP"
+text 63 -0.318 0.092 9.17 white center bold "S"
+text 64 -0.318 0.151 9.17 white center bold "S"
+text 63 -0.318 0.349 9.17 white center bold "T"
+text 64 -0.317 0.433 9.17 white center bold "T"
+text 63 -0.319 0.6 9.17 white center bold "A"
+text 64 -0.319 0.705 9.17 white center bold "O"
+text 63 -0.321 0.852 9.17 white center bold "R"
+text 64 -0.322 0.987 9.17 white center bold "P"
+text 63 -0.318 1.107 9.17 white center bold "T"
+text 71 0.486 -0.267 14.06 white center bold "BELT"
+text 72 0.501 -0.267 14.06 white center bold "YES"
+text 81 0.496 -0.287 14.06 white center bold "COEFF"
+text 82 0.494 -0.287 14.06 white center bold "NO"
+text 84 0.492 -0.287 14.06 white center bold "RS"
+line 35 0.376 -0.276 35 0.605 -0.395 0.988 white
+line 35 0.376 -0.276 35 0.605 -0.168 0.988 white
+line 35 0.501 -0.439 35 0.545 -0.276 0.988 white
+line 35 0.545 -0.276 35 0.501 -0.118 0.988 white
+text 63 0.211 -0.267 14.15 white left bold "CORRECTION"

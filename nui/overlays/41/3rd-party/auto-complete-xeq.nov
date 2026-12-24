@@ -1,0 +1,60 @@
+# Overlay image: hp41.org's "WARP_Core+ K15" item.
+overlay 1
+name "Auto-Complete XEQ+"
+family 41
+color gold #948c50 face gold
+color blue #5c8793 face blue
+color white #6e7769
+color plate #161612 face panel
+color edge #161612 face frame
+color ring #161612 face frame
+ring 8.23 ring bold "Auto-Complete XEQ"
+text 11 0.5 -0.229 9.3 gold center bold "''a''"
+text 12 0.5 -0.229 9.3 gold center bold "''b''"
+text 13 0.5 -0.229 9.3 gold center bold "''c''"
+text 14 0.5 -0.229 9.3 gold center bold "''d''"
+text 15 0.5 -0.229 9.3 gold center bold "''e''"
+text 21 0.5 -0.22 9.3 gold center bold "''''"
+text 22 0.5 -0.223 9.3 gold center bold "''%''"
+text 23 0.5 -0.232 9.3 gold center bold "''#''"
+text 24 0.5 -0.234 9.3 gold center bold "''<''"
+text 25 0.5 -0.242 9.3 gold center bold "''>''"
+text 52 0.5 -0.221 9.3 gold center bold "''7''"
+text 53 0.5 -0.221 9.3 gold center bold "''8''"
+text 54 0.5 -0.221 9.3 gold center bold "''9''"
+text 62 0.5 -0.229 9.3 gold center bold "''4''"
+text 63 0.5 -0.229 9.3 gold center bold "''5''"
+text 64 0.5 -0.229 9.3 gold center bold "''6''"
+text 71 0.5 -0.167 9.3 gold center bold "''*''"
+text 72 0.5 -0.228 9.3 gold center bold "''1''"
+text 73 0.5 -0.228 9.3 gold center bold "''2''"
+text 74 0.5 -0.228 9.3 gold center bold "''3''"
+text 82 0.5 -0.221 9.3 gold center bold "''0''"
+text 34 0.497 -0.238 9.64 blue center bold "INFO"
+text 41 0.423 -0.237 9.64 blue center bold "CHR$ +"
+text 41 0.653 -0.223 9.64 gold center bold ""
+text 41 0.731 -0.221 9.64 blue center bold "--"
+text 43 0.487 -0.257 9.64 blue center bold "PG:_"
+text 44 0.495 -0.257 9.64 blue center bold "NULL"
+text 51 0.495 -0.233 9.64 blue center bold "PG"
+text 61 0.498 -0.241 9.64 blue center bold "PG"
+text 81 0.505 -0.239 9.64 blue center bold ":"
+text 83 0.498 -0.242 9.64 blue center bold "LASTF^"
+text 84 0.495 -0.242 9.64 blue center bold "RS"
+rect 32 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 34 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 35 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 51 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 61 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 81 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 83 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+rect 84 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
+line 81 0.455 -0.073 81 0.636 -0.073 1.4 blue
+line 81 0.687 -0.073 81 0.855 -0.073 1.4 blue
+text 32 0.088 -0.229 9.64 blue center bold "XEQ"
+text 32 0.503 -0.229 9.64 gold center bold ""
+text 32 0.922 -0.229 9.64 gold center bold "ASN"
+text 35 0.099 -0.229 9.64 blue center bold "SST"
+text 35 0.498 -0.229 9.64 gold center bold ""
+text 35 0.889 -0.229 9.64 gold center bold "BST"
+rect 41 -0.06 -0.08 to 41 1.06 1.10 radius 1.2 stroke blue 1.1

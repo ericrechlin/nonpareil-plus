@@ -1,0 +1,33 @@
+overlay 1
+name "Vector Analysis"
+family 41
+color white #ffffff
+color gold #fbc976 face gold
+color plate #1a1f23 face panel
+color edge #fbc976 face frame
+color ring #fbc976 face frame
+ring 8.23 ring bold "VECTOR ANALYSIS"
+text 11 0.5 -0.2 8.4 white center bold "VCALC"
+text 12 0.5 -0.2 8.4 white center bold "VINV"
+text 21 0.5 -0.2 8.4 white center bold "VA"
+text 33 0.5 -0.2 8.4 white center bold "VSTO"
+text 34 0.5 -0.2 8.4 white center bold "VRCL"
+text 35 0.5 -0.2 8.4 white center bold "V"
+text 41 0.5 -0.2 8.4 white center bold "VENTER"
+text 42 0.5 -0.2 8.4 white center bold "VCHS"
+text 51 0.5 -0.2 8.4 white center bold "AV"
+text 52 0.5 -0.2 8.4 white center bold "VNORM"
+text 53 0.5 -0.2 8.4 white center bold "VADST"
+text 54 0.5 -0.2 8.4 white center bold "VANG"
+text 61 0.5 -0.2 8.4 white center bold "AV"
+text 62 0.5 -0.2 8.4 white center bold "VMOD"
+text 63 0.5 -0.2 8.4 white center bold "S-R"
+text 64 0.5 -0.2 8.4 white center bold "R-S"
+text 71 0.5 -0.2 8.4 white center bold "AV"
+text 72 0.5 -0.2 8.4 white center bold "A*V"
+text 73 0.5 -0.2 8.4 white center bold "VUNIT"
+text 74 0.5 -0.2 8.4 white center bold "VVIEW"
+text 81 0.5 -0.2 8.4 white center bold "AV"
+text 82 0.5 -0.2 8.4 white center bold "*V"
+text 83 0.5 -0.2 8.4 white center bold "LASTV"
+text 84 0.5 -0.2 8.4 white center bold "VIEWV"

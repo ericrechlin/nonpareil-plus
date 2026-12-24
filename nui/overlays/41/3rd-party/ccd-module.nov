@@ -1,0 +1,133 @@
+# Overlay image: hp41.org's "CCD Module" item.
+overlay 1
+name "CCD Module"
+family 41
+color green #63f592
+color gold #ffe383 face gold
+color blue #65d1ff face blue
+color white #454033
+color red #ec3635
+color plate #1a1f23 face panel
+color edge #fbc976 face frame
+color ring #fbc976 face frame
+ring 8.23 ring bold "CCD MODULE"
+text 11 0.777 -0.281 12.34 green center bold "Φ"
+text 12 0.314 -0.333 12.34 gold center bold "ˣ"
+text 11 0.305 -0.256 12.34 gold center bold ""
+text 12 0.785 -0.284 12.34 green center bold "τ"
+text 13 0.493 -0.267 12.34 gold center bold "²"
+text 14 0.361 -0.293 12.34 gold center bold "10ˣ"
+text 14 0.827 -0.31 12.34 green center bold "["
+text 15 0.322 -0.31 12.34 gold center bold "eˣ"
+text 15 0.804 -0.31 12.34 green center bold "]"
+text 11 1.196 0.4 9.03 green center bold "S"
+text 12 1.197 0.383 9.03 green center bold "S"
+text 12 -0.192 0.656 9.03 green center bold ""
+text 13 -0.196 0.656 9.03 green center bold "O"
+text 13 1.259 0.677 9.03 green center bold "F"
+text 21 0.119 -0.255 10.35 gold center bold "CL"
+text 21 0.631 -0.265 10.35 blue center bold ""
+text 21 1.022 -0.23 10.35 green center bold "Æ"
+text 22 0.06 -0.261 10.35 gold center bold "%"
+text 22 0.509 -0.261 10.35 blue center bold "%"
+text 22 0.926 -0.293 10.35 green center bold "@"
+text 23 0.195 -0.255 10.35 gold center bold "SIN⁻¹"
+text 23 0.745 -0.283 10.35 blue center bold "≠"
+text 23 1.063 -0.265 10.35 green center bold "#"
+text 24 0.352 -0.272 10.35 gold center bold "COS⁻¹"
+text 24 1.013 -0.312 10.35 green center bold "("
+text 25 0.347 -0.255 10.35 gold center bold "TAN⁻¹"
+text 25 1.014 -0.312 10.35 green center bold ")"
+text 21 1.19 0.417 9.03 green center bold "E"
+text 22 -0.196 0.69 9.03 green center bold "C"
+text 31 0.498 -0.238 9.01 green center bold "SHIFT"
+text 32 0.504 -0.238 9.01 gold center bold "ASN"
+text 33 0.494 -0.238 9.01 gold center bold "LBL"
+text 34 0.499 -0.238 9.01 gold center bold "GTO"
+text 35 0.492 -0.238 9.01 gold center bold "BST"
+text 41 0.196 -0.238 9.01 gold center bold "CAT"
+text 41 0.474 -0.264 9.01 blue center bold ""
+text 41 0.773 -0.238 9.01 green center bold "BYTE"
+text 42 0.5 -0.237 9.01 gold center bold "ISG"
+line 43 -0.19 -0.255 43 -0.122 -0.341 1.3 green
+text 43 0.33 -0.238 9.01 gold center bold "RTN"
+text 43 0.841 -0.259 9.01 blue center bold "$"
+line 43 0.965 -0.255 43 1.036 -0.358 1.3 green
+line 43 1.052 -0.255 43 1.122 -0.358 1.3 green
+text 44 0.497 -0.237 9.01 gold center bold "CLA"
+text 51 0.311 -0.259 9.76 gold center bold "=?"
+text 52 0.305 -0.247 9.76 gold center bold "SF"
+text 52 0.789 -0.264 9.76 green center bold ""
+text 53 0.28 -0.247 9.76 gold center bold "CF"
+text 53 0.779 -0.267 9.76 green center bold "Δ"
+text 54 0.327 -0.255 9.76 gold center bold "FS?"
+text 54 0.801 -0.241 9.76 green center bold "σ"
+text 52 1.258 0.289 9.03 green center bold "B"
+text 52 1.312 0.562 9.03 green center bold "E"
+text 53 1.287 0.358 9.03 green center bold "B"
+text 53 1.345 0.639 9.03 green center bold "S"
+text 54 1.135 0.355 9.03 green center bold "H"
+text 54 1.192 0.615 9.03 green center bold "T"
+text 52 1.37 0.834 9.03 green center bold "L"
+text 61 0.318 -0.285 10.83 gold center bold "?"
+text 61 0.957 -0.277 10.83 green center bold "&"
+text 62 0.344 -0.255 10.83 gold center bold "BEEP"
+text 62 0.903 -0.278 10.83 green center bold "α"
+text 63 0.323 -0.264 10.83 gold center bold "PR"
+text 63 0.85 -0.31 10.83 green center bold "β"
+text 64 0.321 -0.238 10.83 gold center bold "RP"
+text 64 0.848 -0.272 10.83 green center bold "Γ"
+text 62 1.285 0.375 9.03 green center bold "E"
+text 63 1.284 0.409 9.03 green center bold "E"
+text 64 1.124 0.373 9.03 green center bold "A"
+text 62 1.344 0.647 9.03 green center bold "T"
+text 63 1.348 0.686 9.03 green center bold "Q"
+text 64 1.175 0.632 9.03 green center bold "K"
+text 71 0.498 -0.286 10.47 gold center bold ">?"
+text 72 0.342 -0.255 10.67 gold center bold "FIX"
+text 72 0.797 -0.148 10.67 green center bold "*"
+text 73 0.197 -0.255 10.67 gold center bold "SCI"
+text 73 0.643 -0.305 10.67 red center bold "μ"
+text 73 0.93 -0.273 10.67 green center bold ""
+text 74 0.191 -0.255 10.67 gold center bold "ENG"
+text 74 0.646 -0.272 10.67 red center bold "!"
+text 74 0.941 -0.23 10.67 green center bold ""
+text 73 1.282 0.043 8.53 red center bold "F"
+text 72 1.287 0.366 9.03 green center bold "S"
+text 73 1.342 0.306 8.95 red center bold "F"
+text 74 1.092 0.341 8.75 green center bold "E"
+text 72 1.345 0.647 9.01 green center bold "H"
+text 73 1.29 0.681 9.01 green center bold "S"
+text 74 1.151 0.622 7.03 green center bold "X"
+text 73 1.345 0.954 9.03 green center bold "X"
+text 81 0.276 -0.249 10.47 gold center bold "=0?"
+text 81 1.016 -0.212 10.47 green center bold "\"
+text 82 0.203 -0.251 10.83 gold center bold "π"
+text 82 0.797 -0.251 10.83 green center bold "π"
+text 83 0.417 -0.247 10.47 gold center bold "LAST "
+text 83 1.021 -0.273 10.47 red center bold ";"
+text 81 1.374 0.339 8.95 red center bold "U"
+text 83 1.289 0.341 9.03 green center bold "N"
+text 81 1.444 0.613 8.95 red center bold "S"
+text 83 1.344 0.611 9.03 green center bold "U"
+text 13 1.19 0.405 9.03 green center bold "L"
+text 51 0.944 -0.272 9.76 green center bold "_"
+text 84 0.498 -0.221 10.47 gold center bold "VIEW"
+line 42 0.892 -0.111 42 1.094 -0.111 0.843 blue
+line 42 0.892 -0.111 42 1.055 -0.349 0.843 blue
+line 42 1.048 -0.078 42 1.049 -0.124 0.843 blue
+line 42 1.049 -0.124 42 1.044 -0.17 0.843 blue
+line 42 1.044 -0.17 42 1.034 -0.215 0.843 blue
+line 42 1.034 -0.215 42 1.017 -0.255 0.843 blue
+line 42 1.017 -0.255 42 0.996 -0.289 0.843 blue
+line 42 0.996 -0.289 42 0.971 -0.317 0.843 blue
+path green M 13 0.792 -0.409 L 13 0.881 -0.272 L 13 0.792 -0.136 L 13 0.702 -0.272 Z
+path green M 73 1.166 1.226 L 73 1.243 1.397 L 73 1.166 1.533 L 73 1.089 1.397 Z
+line 24 0.898 -0.426 24 0.82 -0.281 0.759 blue
+line 24 0.82 -0.281 24 0.898 -0.136 0.759 blue
+line 25 0.825 -0.426 25 0.904 -0.281 0.759 blue
+line 25 0.904 -0.281 25 0.825 -0.136 0.759 blue
+line 71 0.876 -0.426 71 1.044 -0.426 0.843 green
+line 71 0.96 -0.426 71 0.96 -0.238 0.843 green
+line 73 0.888 -0.349 73 1.013 -0.349 0.675 green
+rect 81 0.82 -0.358 0.123 0.221 radius 0 fill red
