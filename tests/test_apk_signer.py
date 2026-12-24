@@ -50,11 +50,12 @@ def marks(seen, debug=False):
 
 
 def zipped(contents=b'contents', folders=True):
+    """The same bytes at every call: its entries do not take the time of the clock."""
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, 'w') as archive:
         if folders:
-            archive.writestr('assets/', b'')
-        archive.writestr('assets/a', contents)
+            archive.writestr(zipfile.ZipInfo('assets/', (2026, 1, 2, 3, 4, 6)), b'')
+        archive.writestr(zipfile.ZipInfo('assets/a', (2026, 1, 2, 3, 4, 6)), contents)
     return buffer.getvalue()
 
 
