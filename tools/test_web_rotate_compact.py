@@ -15,8 +15,9 @@ for a faceplate without one (the bitmap skins).
     python3 tools/test_web_rotate_compact.py [--url URL] [--output DIR]
 """
 import sys
+import urllib.error
 
-from web_test_support import ROOT, Checks, arguments, chromium, new_page, open_model, served, until
+from web_test_support import ROOT, Checks, arguments, chromium, fetch, new_page, open_model, served, until
 
 check = Checks()
 
@@ -28,6 +29,20 @@ def call(page, name, *args):
 def canvas(page):
     return page.evaluate("() => { const r = document.getElementById('face').getBoundingClientRect(); "
                          "return [r.width, r.height]; }")
+
+
+def packaged(base, model, skin):
+    """Whether the page's build has this bitmap skin; it says so when not. Only "not found" counts as that."""
+    folder = f'{model}-{skin}' if skin else model
+    for root in 'calculators', 'faceplates':
+        try:
+            fetch(f'{base}/{root}/{folder}/{model}.kml')
+            return True
+        except urllib.error.HTTPError as error:
+            if error.code != 404:
+                raise
+    print(f'  NOT CHECKED: this build has no bitmap skin {folder}', flush=True)
+    return False
 
 
 def main():
@@ -132,20 +147,22 @@ def main():
         check('hp01-no-rotate', rotate.is_hidden() and 'rotate' not in page.locator('header').inner_text().lower())
         check('hp01-compact-offered', compact.is_visible() and not compact.is_checked())
 
-        # A bitmap skin: no compact view; Rotate switches to the paired skin.
-        open_model(page, '15c', '')
-        check('bitmap-no-compact', compact.is_hidden() and not compact.is_checked())
-        if page.evaluate('window.nonpareilTest.currentSkin') == '':
-            check('bitmap-rotate-shown', rotate.is_visible() and not rotate.is_disabled())
-            rotate.click()
-            until(page, lambda: page.evaluate('window.nonpareilTest.currentSkin') == 'portrait', 30)
-            check('bitmap-rotated', page.evaluate('window.nonpareilTest.currentSkin') == 'portrait' and
-                  canvas(page)[1] > canvas(page)[0] and rotate.is_visible())
-        # A bitmap skin with no paired orientation skin (the HP-35's later
-        # bitmap): no button.
-        open_model(page, '35', 'later')
-        check('bitmap-one-orientation-no-rotate', page.evaluate('window.nonpareilTest.currentSkin') == 'later' and
-              rotate.is_hidden())
+        # The old bitmap skins, where the build has them (a release has none).
+        if packaged(base, '15c', ''):
+            # No compact view; Rotate switches to the paired skin.
+            open_model(page, '15c', '')
+            check('bitmap-no-compact', compact.is_hidden() and not compact.is_checked())
+            if page.evaluate('window.nonpareilTest.currentSkin') == '':
+                check('bitmap-rotate-shown', rotate.is_visible() and not rotate.is_disabled())
+                rotate.click()
+                until(page, lambda: page.evaluate('window.nonpareilTest.currentSkin') == 'portrait', 30)
+                check('bitmap-rotated', page.evaluate('window.nonpareilTest.currentSkin') == 'portrait' and
+                      canvas(page)[1] > canvas(page)[0] and rotate.is_visible())
+        if packaged(base, '35', 'later'):
+            # No paired orientation skin: no button.
+            open_model(page, '35', 'later')
+            check('bitmap-one-orientation-no-rotate', page.evaluate('window.nonpareilTest.currentSkin') == 'later' and
+                  rotate.is_hidden())
         check('no-page-errors', not page.errors, page.errors)
     return check.finish()
 
