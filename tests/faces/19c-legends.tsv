@@ -1,0 +1,45 @@
+# Independent transcription of the HP-19C Owner's Handbook keyboard figure, made from the scan alone by a separate reader that had not seen the face. Kept as written; read by tools/faces_classic_woodstock.py check_legends().
+# HP-19C keyboard legends, transcribed from 19c-keyboard.png (HP-19C/HP-29C Owner's Handbook, hp19c29c-oh-en.pdf PDF page 9, right calculator only), 400 dpi render, small print read from 3x-8x LANCZOS crops.
+# Notes: gold legends on the faceplate above keys; blue legends on key fronts. f key gold, g key blue (both with white caps). Digit keys, the four arithmetic keys (left column), • and R/S are light keys with black caps; Σ+/STO/RCL/PRx (right column) and the top two rows are black keys with white caps.
+# Layout: rows 1-2 have 6 keys (ENTER ↑ is double width in row 2 col 1); rows 3-6 have 5 keys. Arithmetic keys are in the LEFT column (−, +, ×, ÷ top to bottom), print/store keys in the right column.
+# CLEAR: thin gold bracket line with the word CLEAR centred, spanning ENTER ↑ through CLx (PREFIX, PRGM, REG, Σ under it).
+# Angle-mode fronts run GRD (CHS), RAD (EEX), DEG (CLx). ENTER ↑ front is 'PRT PRGM' (clear word gap).
+# R↓ front is a single small lowercase 'i' (dot very faint). 's' above R↓ is lowercase. x̄ above x≷y is an italic x with an overbar.
+# R/S front is printed widely letter-spaced as '1 / x' (full-size 1); transcribed as '1/x'. Front x's (x<0, x>0, x≠0, x=0, x², 1/x) are small sans x's, taken as lowercase.
+# 'CLx' and 'PRx' caps: italic x after the letters with a slight gap typical of the italic x; written without a space. 'LAST x' has a clear word gap. 'PRT Σ', 'PRT REG', 'PRT STK' printed with narrow but present word gaps. '→H.MS' no gap.
+# Brand strip below keys: hp logo, 'HEWLETT • PACKARD' letter-spaced, '19C'. Nothing printed below any individual key.
+# row	col	cap	cap_ink	above	front	below	key_colour	comment
+1	1	x≷y	white	gold:x̄	blue:%	-	black	
+1	2	R↓	white	gold:s	blue:i	-	black	front i small, dot faint
+1	3	GSB	white	gold:SCI	blue:RTN	-	black	
+1	4	GTO	white	gold:ENG	blue:LBL	-	black	
+1	5	SST	white	gold:FIX	blue:BST	-	black	
+1	6	f	white	-	-	-	gold	
+2	1	ENTER ↑	white	gold:PREFIX	blue:PRT PRGM	-	black	double width
+2	2	CHS	white	gold:PRGM	blue:GRD	-	black	
+2	3	EEX	white	gold:REG	blue:RAD	-	black	
+2	4	CLx	white	gold:Σ	blue:DEG	-	black	
+2	5	g	white	-	-	-	blue	
+3	1	−	black	gold:x≤y	blue:x<0	-	light	
+3	2	7	black	gold:ln	blue:eˣ	-	light	
+3	3	8	black	gold:log	blue:10ˣ	-	light	
+3	4	9	black	gold:→R	blue:→P	-	light	
+3	5	Σ+	white	gold:Σ−	blue:DEL	-	black	
+4	1	+	black	gold:x>y	blue:x>0	-	light	
+4	2	4	black	gold:sin	blue:sin⁻¹	-	light	
+4	3	5	black	gold:cos	blue:cos⁻¹	-	light	
+4	4	6	black	gold:tan	blue:tan⁻¹	-	light	
+4	5	STO	white	gold:PRT Σ	blue:DSZ	-	black	
+5	1	×	black	gold:x≠y	blue:x≠0	-	light	
+5	2	1	black	gold:INT	blue:FRAC	-	light	
+5	3	2	black	gold:√x	blue:x²	-	light	
+5	4	3	black	gold:yˣ	blue:ABS	-	light	
+5	5	RCL	white	gold:PRT REG	blue:ISZ	-	black	
+6	1	÷	black	gold:x=y	blue:x=0	-	light	
+6	2	0	black	gold:→H.MS	blue:→H	-	light	
+6	3	•	black	gold:LAST x	blue:π	-	light	
+6	4	R/S	black	gold:PAUSE	blue:1/x	-	light	front printed letter-spaced 1 / x
+6	5	PRx	white	gold:PRT STK	blue:SPC	-	black	
+switch	OFF	RUN	PRGM
+switch	MAN	NORM	TRACE
+bracket	CLEAR	gold	21	24

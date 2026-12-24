@@ -88,15 +88,11 @@ Copyright 2006, 2008, 2023 Eric Smith <swpacewar@gmail.com>
 
   <keyboard>
 
-    <!-- power switch -->
-    <!--
+    <!-- power switch: OFF, ON (the face draws it) -->
     <switch number="0">
-      <switch_pos position="0">
-      </switch_pos>
-      <switch_pos position="1">
-      </switch_pos>
+      <switch_pos position="0"><flag chip_id="ctc" number="power_off" value="1"/></switch_pos>
+      <switch_pos position="1"><flag chip_id="ctc" number="power_off" value="0"/></switch_pos>
     </switch>
-    -->
 
     <key user_keycode="11" hw_keycode="006"/> <!-- x^y     -->
     <key user_keycode="12" hw_keycode="004"/> <!-- LOG     -->

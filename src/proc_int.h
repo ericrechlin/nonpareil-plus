@@ -32,6 +32,11 @@ typedef bool reg_accessor_t (sim_t    *sim,
 			     uint64_t *p,
 			     int      arg);
 
+#ifdef NP_NATIVE
+#include "debug_record.h"
+bank_t woodstock_effective_rom_bank(sim_t *sim, addr_t address);
+#endif
+
 // default get/set functions
 reg_accessor_t get_reg, set_reg;
 
@@ -144,9 +149,22 @@ typedef struct
   // RAM:
   int (* get_max_ram_addr)     (sim_t      *sim);
   bool (* create_ram)          (sim_t *sim, addr_t addr, addr_t size);
+  bool (* ram_installed)       (sim_t *sim, addr_t addr);
   bool (* read_ram)            (sim_t *sim, addr_t addr, uint64_t *val);
   bool (* write_ram)           (sim_t *sim, addr_t addr, uint64_t *val);
 
+#ifdef NP_NATIVE
+  void (*debug_set_pc)(sim_t *, addr_t);
+  bool (*debug_target)(sim_t *, rom_word_t, addr_t *);
+  bool (*debug_boundary)(sim_t *);
+  /* Optional: the program counter, for a CPU that has no "pc" register
+     (the Capricorn keeps it in R4-R5). */
+  bool (*debug_pc)(sim_t *, addr_t *);
+  /* Optional: the depth of the return stack, for a CPU whose stack is in
+     memory (the Capricorn's R6); Step Out and Step Over then stop at the
+     return that takes it below the depth they started from. */
+  bool (*debug_stack_depth)(sim_t *, uint32_t *);
+#endif
   // for debugger:
   bool (* disassemble)         (sim_t        *sim,
 				uint32_t     flags,
@@ -168,7 +186,7 @@ typedef struct
 } processor_dispatch_t;
 
 
-extern processor_dispatch_t *processor_dispatch [ARCH_MAX];
+processor_dispatch_t *sim_processor_dispatch(arch_t arch);
 
 
 /* common to all architectures: */
@@ -225,7 +243,42 @@ struct sim_t
   uint8_t    switch_position [MAX_SWITCH];
 
   // ROM:
+#ifdef NP_NATIVE
+  struct np_lp *lp;  /* the Low Power board chip record when the definition has AV_LP */
+  /* Breakpoints: bounded ordered entry list (proc.h SIM_BP_*). */
+  sim_breakpoint_t breakpoint [SIM_BP_MAX];
+  int breakpoint_count;
+  uint64_t debug_stops;
+  bool run_to_active;
+  bool resume_at_breakpoint;
+  bool in_debug_cycle;
+  addr_t resume_address;
+  bank_t resume_bank;
+  addr_t run_to_address;
+  bank_t run_to_bank;
+  bool breakpoints_enabled;
+  int breakpoint_pc_reg, breakpoint_state_reg;
+  int breakpoint_group_reg, breakpoint_rom_reg;   // classic address compose
+  int breakpoint_bank_reg;        // Nut active_bank[page]
+  bool breakpoint_ready;
+  /* A ROM-specific instruction executed repeatedly during program PAUSE. */
+  addr_t pse_pc;
+  bank_t pse_bank;
+  unsigned pse_interval;
+  uint64_t pse_last;
+  /* Other firmware activity that must run at 1x.
+     Until this cycle count the host paces at 1x (the HP-41's catalog
+     delay loop and beeper). 0 = none. */
+  uint64_t realtime_until;
+  addr_t realtime_pc;       /* the HP-41 catalog's per-entry delay loop */
+  bool realtime_tone;       /* the HP-41 beeper (FO transitions) */
+  /* Optional per-instruction observer (trace); see proc.h. */
+  void (*instruction_hook) (sim_t *, void *);
+  void *instruction_hook_ref;
+  sim_debug_record *record;
+#else
   bool       *breakpoint;
+#endif
   char       **source;
 
   // callbacks into GUI

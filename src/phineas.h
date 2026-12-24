@@ -28,3 +28,15 @@ chip_t *phineas_install (sim_t           *sim,
 			 chip_type_t     type,
 			 int32_t         index,
 			 int32_t         flags);
+
+#ifdef NP_NATIVE
+/* Advance only the timer oscillator; no CPU instructions or host clock reads.
+ * O(1), including clock wrap and multiple interval expirations. A missing chip
+ * is a no-op. The native scheduler calls this only while running. */
+void phineas_advance_cycles (sim_t *sim, uint64_t cycles);
+/* On: the oscillator ignores the CPU's cycles, and the host advances it with
+ * phineas_advance_cycles by the real time that passed (a speed other than 1x).
+ * Off: it counts the CPU's cycles. A missing chip is a no-op. */
+void phineas_set_real_time (sim_t *sim, bool on);
+bool phineas_one_centisecond_interval (sim_t *sim);
+#endif

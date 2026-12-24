@@ -1,0 +1,41 @@
+# Independent transcription of the HP-70 Owner's Handbook keyboard figure, made from the scan alone by a separate reader that had not seen the face. Kept as written; read by tools/faces_classic_woodstock.py check_legends().
+# Source: 70-keyboard.png = hp70-oh-en.pdf PDF page 13, Figure 1 Keyboard Layout, rendered at 400 dpi.
+# Notes: No shifted functions anywhere: there is no faceplate legend above, below or on the front of any key, and no gold/blue prefix key; every legend is on the key top. Key colours: black keys (n i PMT PV FV CLR DSP) and grey keys (INT % Δ% yˣ x≷y R↓ STO K M M+) carry white legends; orange keys (ENTER↑ CHS − + × ÷) carry white legends; the digit keys, decimal point and CLX are white/off-white keys drawn with a dark outline and bevel and carry black legends. The orange dashed outlines grouping keys are handbook callout art, not printed on the calculator. Columns are numbered sequentially within each row (row 4 has only four keys because ENTER↑ is double width); physical alignment is given in comments. Grid: rows 1-3 have 5 keys, rows 4-8 have 4. The display in the figure reads "-12345689.70" (no 7) - not a key, recorded only for completeness.
+#row	col	cap	cap_ink	above	front	below	key_colour	comment
+1	1	n	white	-	-	-	black	lower-case bold n
+1	2	i	white	-	-	-	black	lower-case i
+1	3	PMT	white	-	-	-	black	
+1	4	PV	white	-	-	-	black	
+1	5	FV	white	-	-	-	black	
+2	1	INT	white	-	-	-	grey	
+2	2	%	white	-	-	-	grey	
+2	3	Δ%	white	-	-	-	grey	outline (hollow) triangle delta
+2	4	yˣ	white	-	-	-	grey	italic serif y with superscript x
+2	5	CLR	white	-	-	-	black	
+3	1	x≷y	white	-	-	-	grey	italic x and y; chevrons stacked, > over <
+3	2	R↓	white	-	-	-	grey	small down arrow after R
+3	3	STO	white	-	-	-	grey	
+3	4	K	white	-	-	-	grey	
+3	5	DSP	white	-	-	-	black	
+4	1	ENTER↑	white	-	-	-	orange	double-width key spanning grid cols 1-2; arrow is small/thin; gap R-to-arrow is ~8 px vs 4-5 px between letters at 400 dpi crop scale, i.e. slightly wider than letter spacing but not a full word space - written ENTER↑ (no space), borderline
+4	2	CHS	white	-	-	-	orange	sits under grid col 3 (STO column)
+4	3	M	white	-	-	-	grey	sits under grid col 4 (K column)
+4	4	M+	white	-	-	-	grey	sits under grid col 5 (DSP column); small gap between M and +
+5	1	−	white	-	-	-	orange	small stray dark mark at top-left of key is likely a scan/print speck
+5	2	7	black	-	-	-	white	
+5	3	8	black	-	-	-	white	
+5	4	9	black	-	-	-	white	
+6	1	+	white	-	-	-	orange	
+6	2	4	black	-	-	-	white	
+6	3	5	black	-	-	-	white	
+6	4	6	black	-	-	-	white	
+7	1	×	white	-	-	-	orange	
+7	2	1	black	-	-	-	white	
+7	3	2	black	-	-	-	white	
+7	4	3	black	-	-	-	white	
+8	1	÷	white	-	-	-	orange	
+8	2	0	black	-	-	-	white	
+8	3	•	black	-	-	-	white	decimal point
+8	4	CLX	black	-	-	-	white	the X is drawn with slightly curved/flared strokes (stylised, cap height) - read as capital X, not a lower-case or italic x
+switch	OFF	ON
+brand	[hp logo] HEWLETT · PACKARD 70

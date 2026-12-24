@@ -1,0 +1,381 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+/* Firmware choice (native/firmware.h; the Q2, 0.16), through a 15C skin.
+   np-firmware-test CALCULATORS PARTIAL_FRACTIONS_LISTING
+
+   1. Every 12C, 15C, 16C, 01, 35 and 45 folder offers its model's
+      firmware, in order and labelled; selecting a
+      firmware the folder lacks fails and changes nothing.
+   2. Memory, read from MEM (g, RCL held) after a cold start:
+        15C original   19 46  0-0  (HP-15C Owner's Handbook, appendix C:
+                                    DIM (i) 19, 46 registers uncommitted)
+        CE             19 78 00-0  (the 15C CE's default mode: 99 registers;
+                                    CE Owner's Handbook p. ix "up to 99 registers")
+        Max            94 99 00-0, and with 19 DIM (i) 19174 00-0, the CE's
+                                    15.2 mode as the CE shows it on entry
+   3. GTO CHS nnn reaches line 500 of a 512-line program on the CE (limit 672,
+      CE handbook: "000 <= nnn <= 672") and on Max (15c-192-steps.patch), and
+      Error 4 on the CE past its last line.
+   4. Pepin Torres' Partial Fraction Expansion (hpcalc.org 9657), whose guide
+      says order 4 in the CE's default mode and order 7 in 15.2 mode: order 4
+      on the CE; order 5 (the guide's example) gives Error 10 on the CE and
+      the guide's values on Max; an independent order 7 on Max. */
+#include "test_model_face.h"
+#include "firmware.h"
+#include "program_loader.h"
+#include "skin_switch.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+static int failures;
+#define CHECK(cond, ...) do { if (!(cond)) { fprintf(stderr, "FAIL: " __VA_ARGS__); fputc('\n', stderr); failures++; } } while (0)
+
+static void tick(np_app *a, double seconds) {
+  while (seconds > 0) {
+    double frame = seconds > 0.016 ? 0.016 : seconds;
+    np_tick(a, frame);
+    seconds -= frame;
+  }
+}
+static void key(np_app *a, int code) {
+  sim_key(a->sim, code, true); tick(a, 0.15);
+  sim_key(a->sim, code, false); tick(a, 0.4);
+}
+static const char *trimmed(np_app *a) {
+  static char t[64];
+  const char *s = np_display_text(a);
+  while (*s == ' ') s++;
+  snprintf(t, sizeof t, "%s", s);
+  for (size_t n = strlen(t); n && t[n - 1] == ' '; ) t[--n] = 0;
+  return t;
+}
+/* MEM: g, then RCL held. */
+static const char *mem(np_app *a) {
+  static char shown[64];
+  key(a, 43);
+  sim_key(a->sim, 45, true); tick(a, 0.6);
+  snprintf(shown, sizeof shown, "%s", trimmed(a));
+  sim_key(a->sim, 45, false); tick(a, 0.4);
+  return shown;
+}
+static np_app *open_kml(const char *dir, const char *folder, const char *model) {
+  char path[4096];
+  const char *suffix = strcmp(folder, model) == 0 ? NP_TEST_MODEL_SUFFIX : "";
+  snprintf(path, sizeof path, "%s/%s%s/%s.kml", dir, folder, suffix, model);
+  np_app *a = np_open(path);
+  CHECK(a, "cannot open %s", path);
+  return a;
+}
+/* Switch to the firmware and clear the cold start's Pr Error. */
+static bool firmware(np_app *a, const char *name) {
+  bool ok = np_firmware_select(a, name);
+  CHECK(ok, "cannot select %s", name);
+  tick(a, 1.0);
+  if (!strcmp(trimmed(a), "")) key(a, 41);   /* ON */
+  tick(a, 0.5);
+  key(a, 35);                                /* clear Pr Error */
+  return ok;
+}
+static void script(np_app *a, const char *what, const char *text) {
+  np_script_report r;
+  int status = np_script_run(a, text, &r);
+  CHECK(status == NP_PROG_OK && r.checks && r.passed == r.checks, "%s: %d of %d checks: %s\n%s",
+        what, r.passed, r.checks, r.message, r.log);
+  if (status == NP_PROG_OK) printf("%s: %d checks\n", what, r.checks);
+}
+static bool load(np_app *a, const np_program *p, const char *what) {
+  np_prog_options o = {.clear = true};
+  np_prog_report *r = malloc(sizeof *r);
+  int status = np_program_load(a, p, &o, r);
+  CHECK(status == NP_PROG_OK, "%s: %s", what, r->message);
+  free(r);
+  return status == NP_PROG_OK;
+}
+
+static void choices(const char *dir) {
+  static const struct { const char *folder, *model; int n; const char *names[3]; const char *label; } folders[] = {
+    {"01", "01", 2, {"01", "01-patent"}, "01"},
+    {"01-adaptive", "01", 2, {"01", "01-patent"}, "01"},
+    {"01-silver", "01", 2, {"01", "01-patent"}, "01"},
+    {"12c", "12c", 2, {"12c", "12c-improved"}, "12C"},
+    {"12c-adaptive", "12c", 2, {"12c", "12c-improved"}, "12C"},
+    {"15c", "15c", 3, {"15c", "15c-ce", "15c-192"}, "15C"},
+    {"15c-adaptive", "15c", 3, {"15c", "15c-ce", "15c-192"}, "15C"},
+    {"16c", "16c", 3, {"16c", "16c-extended", "16c-plus"}, "16C"},
+    {"16c-adaptive", "16c", 3, {"16c", "16c-extended", "16c-plus"}, "16C"},
+    {"35", "35", 2, {"35", "35-early"}, "35"},
+    {"35-adaptive", "35", 2, {"35", "35-early"}, "35"},
+    {"45", "45", 2, {"45", "45-early"}, "45"},
+    {"45-adaptive", "45", 2, {"45", "45-early"}, "45"},
+  };
+  for (unsigned f = 0; f < sizeof folders / sizeof folders[0]; f++) {
+#ifdef NP_TEST_DEFAULT_FACES
+    if (!strstr(folders[f].folder, "-adaptive"))
+      continue;
+#endif
+    np_app *a = open_kml(dir, folders[f].folder, folders[f].model);
+    if (!a) continue;
+    int n = np_firmware_count(a);
+    CHECK(n == folders[f].n, "%s: %d firmware, expected %d", folders[f].folder, n, folders[f].n);
+    for (int i = 0; i < n && i < folders[f].n; i++) {
+      const char *name = np_firmware_name(a, i), *label = np_firmware_label(a, i);
+      CHECK(name && !strcmp(name, folders[f].names[i]), "%s: firmware %d is %s", folders[f].folder, i, name);
+      CHECK(label && label != name && strstr(label, folders[f].label),
+            "%s: %s labelled %s", folders[f].folder, name, label);
+    }
+    CHECK(!strcmp(np_firmware_current(a), folders[f].model), "%s: runs %s", folders[f].folder, np_firmware_current(a));
+    CHECK(!np_firmware_select(a, "16c") || folders[f].model[1] == '6', "%s: selected another model's firmware", folders[f].folder);
+    CHECK(!np_firmware_select(a, "45") || !strcmp(folders[f].model, "45"), "%s: selected another model's firmware", folders[f].folder);
+    CHECK(!np_firmware_select(a, "none"), "%s: selected a missing firmware", folders[f].folder);
+    CHECK(!strcmp(np_firmware_current(a), folders[f].model), "%s: a refused selection changed the firmware", folders[f].folder);
+    np_close(a);
+  }
+  printf("firmware lists: %s\n", np_firmware_label_of("15c-192"));
+}
+
+static void collector_faces(const char *dir) {
+  static const char *models[] = {"15c", "16c"};
+  static const char *defaults[] = {"15c-192", "16c-extended"};
+  for (unsigned i = 0; i < sizeof models / sizeof models[0]; i++) {
+    const char *model = models[i];
+    char folder[24], path[4096], error[512];
+    snprintf(folder, sizeof folder, "%s-ce", model);
+    np_app *ce = open_kml(dir, folder, model);
+    if (!ce) continue;
+    CHECK(!strcmp(np_firmware_current(ce), defaults[i]), "%s starts on %s", folder, np_firmware_current(ce));
+    CHECK(!strcmp(np_active_model(ce), model), "%s: base model changed", folder);
+    if (np_set_render_size(ce, 1289, 797)) {
+      int x = 87;
+      while (x <= 626 && (ce->base[759 * ce->width + x] & 255) >= 160)
+        x++;
+      CHECK(x > 626, "%s: silver trim is interrupted at x=%d", folder, x);
+    } else {
+      CHECK(false, "%s: cannot render CE landscape", folder);
+    }
+    int count = np_firmware_count(ce);
+    CHECK(count == 3, "%s: expected all three firmware choices", folder);
+    for (int choice = 0; choice < count; choice++) {
+      const char *name = np_firmware_name(ce, choice);
+      CHECK(np_firmware_select(ce, name) && !strcmp(np_firmware_current(ce), name),
+            "%s: cannot select %s", folder, name);
+    }
+
+    snprintf(path, sizeof path, "%s/%s/%s.kml", dir, folder, model);
+    snprintf(folder, sizeof folder, "%s-adaptive", model);
+    np_app *base = open_kml(dir, folder, model);
+    if (base) {
+      CHECK(np_set_render_size(base, 420, 680) && np_set_render_size(ce, 420, 680) &&
+            np_shown_orientation(ce) == 'P' &&
+            !memcmp(base->base, ce->base, 420 * 680 * sizeof *base->base),
+            "%s: CE portrait differs from the regular portrait", model);
+      sim_t *sim = base->sim;
+      CHECK(np_select_skin(base, path, error, sizeof error), "%s: cannot select CE face: %s", model, error);
+      CHECK(base->sim == sim && !strcmp(np_firmware_current(base), model),
+            "%s: selecting the CE face changed the running firmware", model);
+      np_close(base);
+    }
+    np_close(ce);
+  }
+}
+
+static void memory(const char *dir) {
+  static const struct { const char *firmware, *mem, *mem19; } cases[] = {
+    {"15c", "19 46  0-0", NULL},
+    {"15c-ce", "19 78 00-0", NULL},
+    {"15c-192", "94 99 00-0", "19174 00-0"},
+  };
+  np_app *a = open_kml(dir, "15c", "15c");
+  if (!a) return;
+  for (unsigned i = 0; i < sizeof cases / sizeof cases[0]; i++) {
+    if (!firmware(a, cases[i].firmware)) continue;
+    CHECK(!strcmp(np_firmware_current(a), cases[i].firmware), "runs %s", np_firmware_current(a));
+    const char *shown = mem(a);
+    CHECK(!strcmp(shown, cases[i].mem), "%s: MEM [%s], expected [%s]", cases[i].firmware, shown, cases[i].mem);
+    printf("%s: MEM [%s]\n", cases[i].firmware, shown);
+    if (cases[i].mem19) {
+      script(a, "Max: 19 DIM (i)", "model: 15c\nkeys: <-\nkeys: 19 f SIN COS\nkeys: RCL SIN COS => 19.0000\n");
+      shown = mem(a);
+      CHECK(!strcmp(shown, cases[i].mem19), "%s: MEM with 19 DIM (i) [%s], expected [%s]",
+            cases[i].firmware, shown, cases[i].mem19);
+      printf("%s: MEM with 19 DIM (i) [%s]\n", cases[i].firmware, shown);
+    }
+  }
+  np_close(a);
+}
+
+static void lines(const char *dir) {
+  /* 512 one-key lines: digits 1 to 9, which the 15C shows as the digit. */
+  static np_program p;
+  static char text[512 * 16 + 64];
+  size_t n = (size_t)snprintf(text, sizeof text, "model: 15c\n");
+  for (int i = 1; i <= 512; i++)
+    n += (size_t)snprintf(text + n, sizeof text - n, "%03d  %d\n", i, (i - 1) % 9 + 1);
+  char error[256];
+  CHECK(np_program_parse(text, &p, error, sizeof error), "512-line listing: %s", error);
+  np_app *a = open_kml(dir, "15c", "15c");
+  if (!a) return;
+  /* Line 500 holds the digit (500 - 1) mod 9 + 1 = 5; P/R shows "500-    5". */
+  /* GTO CHS nnn is still busy when the keys after it come: wait for X. */
+  const char *both = "model: 15c\nkeys: GTO CHS 5 0 0 => 0.0000\nkeys: g R/S => 500- 5\nkeys: g R/S\n";
+  if (firmware(a, "15c-ce") && load(a, &p, "512 lines on the CE")) {
+    script(a, "CE: GTO CHS 500", both);
+    script(a, "CE: GTO CHS 513", "model: 15c\nkeys: GTO CHS 5 1 3 => Error 4\nkeys: <-\n");
+  }
+  if (firmware(a, "15c-192") && load(a, &p, "512 lines on Max"))
+    script(a, "Max: GTO CHS 500", both);
+  np_close(a);
+}
+
+/* Pepin Torres' guide (pf-users-guide.pdf, in hpcalc.org's
+   hp15c-engineering-basics-partfrac.zip): A is 2 x N, row 1 the numerator
+   (A[1,1] = 0), row 2 the poles; GSB A; B is 1 x N. 19 DIM (i): the program
+   uses R0 to R.9. */
+static const char *order4 =
+  "model: 15c\n"
+  "source: (s+5)/((s-4)(s+2)(s-1)^2) = (1/6)/(s-4) - (1/18)/(s+2) - (1/9)/(s-1) - (2/3)/(s-1)^2\n"
+  "keys: 19 f SIN COS\n"
+  "keys: 2 ENTER 4 f SIN A\n"
+  "keys: f CHS 1 f RCL\n"
+  "keys: 0 STO A 0 STO A 1 STO A 5 STO A\n"
+  "keys: 4 STO A 2 CHS STO A 1 STO A 1 STO A\n"
+  "keys: f RCL GSB A\n"
+  "wait: 900\n"
+  "keys: f CHS 1 f RCL RCL B  => 0.1667\n"
+  "keys: RCL B  => -0.0556\n"
+  "keys: RCL B  => -0.1111\n"
+  "keys: RCL B  => -0.6667\n"
+  "keys: f RCL\n";
+#define ORDER5_SETUP \
+  "model: 15c\n" \
+  "source: the guide's example, A = [[0 0 0 1 5] [4 -2 1 1 1]]: B = 0.055555 0.0185185 -0.074074 -0.11111 -.6666\n" \
+  "keys: 19 f SIN COS\n" \
+  "keys: 2 ENTER 5 f SIN A\n" \
+  "keys: f CHS 1 f RCL\n" \
+  "keys: 0 STO A 0 STO A 0 STO A 1 STO A 5 STO A\n" \
+  "keys: 4 STO A 2 CHS STO A 1 STO A 1 STO A 1 STO A\n" \
+  "keys: f RCL GSB A\n" \
+  "wait: 900\n"
+static const char *order5_fails = ORDER5_SETUP "keys: => Error 10\nkeys: <-\n";
+static const char *order5 = ORDER5_SETUP
+  "keys: f CHS 1 f RCL RCL B  => 0.0556\n"
+  "keys: RCL B  => 0.0185\n"
+  "keys: RCL B  => -0.0741\n"
+  "keys: RCL B  => -0.1111\n"
+  "keys: RCL B  => -0.6667\n"
+  "keys: f RCL\n";
+static const char *order7 =
+  "model: 15c\n"
+  "source: (s+5)/((s-4)(s+2)(s-3)(s+1)(s-1)^3) = (1/90)/(s-4) + (1/270)/(s+2) - (1/20)/(s-3) - (1/40)/(s+1)"
+  " + (13/216)/(s-1) + (1/36)/(s-1)^2 + (1/6)/(s-1)^3 (worked independently)\n"
+  "keys: 19 f SIN COS\n"
+  "keys: 2 ENTER 7 f SIN A\n"
+  "keys: f CHS 1 f RCL\n"
+  "keys: 0 STO A 0 STO A 0 STO A 0 STO A 0 STO A 1 STO A 5 STO A\n"
+  "keys: 4 STO A 2 CHS STO A 3 STO A 1 CHS STO A 1 STO A 1 STO A 1 STO A\n"
+  "keys: f RCL GSB A\n"
+  "wait: 1800\n"
+  "keys: f CHS 1 f RCL RCL B  => 0.0111\n"
+  "keys: RCL B  => 0.0037\n"
+  "keys: RCL B  => -0.0500\n"
+  "keys: RCL B  => -0.0250\n"
+  "keys: RCL B  => 0.0602\n"
+  "keys: RCL B  => 0.0278\n"
+  "keys: RCL B  => 0.1667\n"
+  "keys: f RCL\n";
+
+static void fractions(const char *dir, const char *listing) {
+  static np_program p;
+  char error[256];
+  if (!np_program_parse_file(listing, &p, error, sizeof error)) { CHECK(false, "%s: %s", listing, error); return; }
+  np_app *a = open_kml(dir, "15c", "15c");
+  if (!a) return;
+  /* The listing is for 15c-192: a 15C face accepts it only on Max. */
+  CHECK(strcmp(p.model, "15c-192") == 0, "listing model %s", p.model);
+  {
+    np_prog_options o = {.clear = true};
+    np_prog_report *r = malloc(sizeof *r);
+    CHECK(np_program_load(a, &p, &o, r) == NP_PROG_MODEL_MISMATCH, "a 15c-192 listing loaded on the original 15C");
+    bool max = firmware(a, "15c-192") && load(a, &p, "the 15c-192 listing on a 15C face running Max");
+    printf("15c-192 listing: refused on the original 15C, %s on a 15C face running Max\n", max ? "loads" : "FAILS");
+    free(r);
+  }
+  snprintf(p.model, sizeof p.model, "15c");   /* the rest run on the CE, whose listing model is 15c */
+  if (firmware(a, "15c-ce") && load(a, &p, "Partial Fractions on the CE")) {
+    script(a, "CE: Partial Fractions order 4", order4);
+    script(a, "CE: Partial Fractions order 5 (Error 10)", order5_fails);
+  }
+  if (firmware(a, "15c-192") && load(a, &p, "Partial Fractions on Max")) {
+    script(a, "Max: Partial Fractions order 5", order5);
+    script(a, "Max: Partial Fractions order 7", order7);
+  }
+  np_close(a);
+}
+
+/* Stage 2: a state names its firmware and restore follows it. Saved on Max
+   (15c-192) it loads into Max, with its program and memory, whichever 15C
+   firmware is open; a 15C face stays a 15C face. */
+static void states(const char *dir) {
+  char path[4096];
+  snprintf(path, sizeof path, "%s/firmware-state-test.xml", getenv("TMPDIR") ? getenv("TMPDIR") : "/tmp");
+  np_app *a = open_kml(dir, "15c", "15c");
+  if (!a) return;
+  if (firmware(a, "15c-192")) {
+    script(a, "Max: store 73 in R1", "model: 15c\nkeys: 7 3 STO 1\nkeys: <- => 0.0000\n");
+    CHECK(np_state_save(a, path), "cannot save the Max state");
+    static const char *others[] = {"15c", "15c-ce"};
+    for (int i = 0; i < 2; i++) {
+      CHECK(np_firmware_select(a, others[i]), "cannot select %s", others[i]);
+      CHECK(np_state_restore(a, path), "restore of a Max state on %s", others[i]);
+      CHECK(!strcmp(np_firmware_current(a), "15c-192"), "restore on %s ran %s", others[i], np_firmware_current(a));
+      tick(a, 0.5);
+      script(a, "Max state: R1", "model: 15c\nkeys: RCL 1 => 73.0000\nkeys: <-\n");
+      CHECK(!strcmp(mem(a), "94 99 00-0"), "Max state: MEM [%s], expected [94 99 00-0]", mem(a));
+      printf("state saved on 15c-192 restored on %s: runs %s\n", others[i], np_firmware_current(a));
+    }
+    CHECK(np_state_restore(a, path) && !strcmp(np_firmware_current(a), "15c-192"), "restore on Max");
+    remove(path);
+  }
+  np_close(a);
+  /* The same on the 16C: saved on 16c-extended, restored from the original. */
+  a = open_kml(dir, "16c", "16c");
+  if (!a) return;
+  if (firmware(a, "16c-extended")) {
+    script(a, "Extended: store 73 in R1", "model: 16c\nkeys: 7 3 STO 1\nkeys: 5 => 5 h\n");
+    CHECK(np_state_save(a, path), "cannot save the Extended state");
+    CHECK(np_firmware_select(a, "16c"), "cannot select 16c");
+    CHECK(np_state_restore(a, path), "restore of an Extended state on the 16C");
+    CHECK(!strcmp(np_firmware_current(a), "16c-extended"), "restore on the 16C ran %s", np_firmware_current(a));
+    tick(a, 0.5);
+    script(a, "Extended state: R1", "model: 16c\nkeys: RCL 1 => 73 h\n");
+    printf("state saved on 16c-extended restored on 16c: runs %s\n", np_firmware_current(a));
+    remove(path);
+  }
+  np_close(a);
+  /* The 35-early is firmware of the 35; a state saved on it
+     restores into the 35 face running the early microcode. */
+  a = open_kml(dir, "35", "35");
+  if (a) {
+    CHECK(np_firmware_select(a, "35-early"), "cannot select 35-early");
+    tick(a, 1.0);
+    CHECK(np_state_save(a, path), "cannot save the early-35 state");
+    CHECK(np_firmware_select(a, "35"), "cannot select 35");
+    CHECK(np_state_restore(a, path), "restore of an early-35 state on the 35");
+    CHECK(!strcmp(np_firmware_current(a), "35-early"), "restore on the 35 ran %s", np_firmware_current(a));
+    printf("state saved on 35-early restored on 35: runs %s\n", np_firmware_current(a));
+    remove(path);
+    np_close(a);
+  }
+}
+
+int main(int argc, char **argv) {
+  if (argc != 3) { fputs("usage: np-firmware-test CALCULATORS PARTIAL_FRACTIONS_LISTING\n", stderr); return 2; }
+  choices(argv[1]);
+  collector_faces(argv[1]);
+  memory(argv[1]);
+  lines(argv[1]);
+  fractions(argv[1], argv[2]);
+  states(argv[1]);
+  if (failures) return 1;
+  puts("PASS: firmware choice (15C original, CE, 15.2 mode; 16C original, Extended; 35/45 later and early)");
+  return 0;
+}

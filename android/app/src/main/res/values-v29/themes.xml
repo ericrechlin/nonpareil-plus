@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- API 29+: no light contrast scrim over the app's own
+     dark chrome behind the bars; No forced dark. -->
+<resources>
+    <style name="Nonpareil" parent="@style/NonpareilMaterial">
+        <item name="android:windowBackground">@color/calculator_surround</item>
+        <item name="android:statusBarColor">@color/chrome</item>
+        <item name="android:navigationBarColor">@color/chrome</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <!-- The window and controls already supply their own night colors. -->
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>

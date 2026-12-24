@@ -1,0 +1,13 @@
+# Default: geometry and art come from 75c-large.face (native/face.c).
+global
+	title "75C Portable Computer"
+	label "Large Screen"
+	author "Nonpareil native contributors"
+	model "75c"
+	face "75c-large.face"
+	terminal 80 25
+end
+
+display
+	transparent
+end

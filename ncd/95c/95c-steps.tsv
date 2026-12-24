@@ -1,0 +1,276 @@
+# HP-95C (reconstructed) step codes: the source of truth for
+# the ROM's key decoder, keycode display and (phase 4) printed mnemonics.
+# code: one byte. A function the HP-97 also has keeps the 97's program byte
+#   (ref97, from pacs/manual-transcription/hp67-hp97-keycodes.tsv), so the 97
+#   code that executes it runs as it is (169 bytes). The 95C-only steps take
+#   the other 87 bytes exactly: JUMP is stored relative to the program the
+#   step is in (JP+k/n: k programs on), because a JUMP to its own program is
+#   recorded as GTO n, so 30 codes cover the handbook's 40 JUMPs. Program
+#   memory therefore keeps the 97's 8-bit layout (spec D23). All 256 bytes
+#   Each operand family is "the key's own byte + a constant" over at most
+#   two runs (FIX 60-69; SCI 6a-6f, 58-5b; ENG 8a-8f, fa-fd; STO .n 9a-9e, fe;
+#   RCL .n 7a-7e, ff; JUMP aa-ef, k programs on: index (k-1)*10+n), so the
+#   decoder needs no lookup table (95c-decode.asm).
+#   are steps; the set matches Appendix C (PDF 214-216), checked page by page.
+# print: the printed mnemonic (HP-95C Owner's Handbook Appendix C and the
+#   Applications book's listings). display: the PRGM-mode keycodes (handbook
+#   keycode rule, PDF 113; D1, D22); X is the JUMP target program's letter.
+#   A digit key shows as its digit inside a keycode (g π = 62 0, PDF 116).
+# class: stack lift (E enable, D disable, N neutral, * digit entry).
+code	print	display	keys	ref97	class	note
+000	R/S	64	R/S	00	N	
+001	1/X	44	1/x	01	E	
+002	X²	42	x²	02	E	
+003	√X	41	√x	03	E	
+004	%	51	%	04	E	
+005	Σ+	67	Σ+	05	D	
+006	Yˣ	43	yˣ	06	E	
+007	LN	61 4	f LN	07	E	
+008	eˣ	62 4	g eˣ	08	E	
+009	→P	62 6	g →P	09	E	
+00a	SIN	61 7	f SIN	0a	E	
+00b	COS	61 8	f COS	0b	E	
+00c	TAN	61 9	f TAN	0c	E	
+00d	→R	61 6	f →R	0d	E	
+00e	RTN	61 53	f RTN	0e	N	
+00f	R Σ	45 67	RCL Σ+	0f	E	
+010	0	0	0	10	*	
+011	1	1	1	11	*	
+012	2	2	2	12	*	
+013	3	3	3	13	*	
+014	4	4	4	14	*	
+015	5	5	5	15	*	
+016	6	6	6	16	*	
+017	7	7	7	17	*	
+018	8	8	8	18	*	
+019	9	9	9	19	*	
+01a	.	66	.	1a	*	
+01b	ENT↑	21	ENTER↑	1b	D	
+01c	CHS	22	CHS	1c	E*	
+01d	EEX	23	EEX	1d	*	
+01e	÷	24	÷	1e	E	
+1f	GTOA	63 A	GTO A	-	N	
+020	PSE	61 64	f PAUSE	20	N	
+021	N!	62 2	g N!	21	E	
+022	x̄	61 3	f x̄	22	E	
+023	S	62 3	g s	23	E	
+024	Δ%	62 51	g Δ%	24	E	
+025	Σ-	61 67	f Σ−	25	D	
+026	ABS	61 2	f ABS	26	E	
+027	LOG	61 5	f LOG	27	E	
+028	10ˣ	62 5	g 10ˣ	28	E	
+029	INT	61 1	f INT	29	E	
+02a	SIN⁻¹	62 7	g SIN⁻¹	2a	E	
+02b	COS⁻¹	62 8	g COS⁻¹	2b	E	
+02c	TAN⁻¹	62 9	g TAN⁻¹	2c	E	
+02d	FRAC	62 1	g FRAC	2d	E	
+2e	GTOB	63 b	GTO b	-	N	
+2f	GTOC	63 C	GTO C	-	N	
+030	X⇄Y	11	x⇄y	30	E	
+031	R↓	12	R↓	31	E	
+032	CL X	55	CLx	32	D	
+33	GTOD	63 d	GTO d	-	N	
+34	A	A	A (or GSB A)	-	N	
+035	PRTX	14	PRINT x	35	N	
+36	B	b	b (or GSB b)	-	N	
+037	+	59	+	37	E	
+038	-	49	−	38	E	
+039	×	39	×	39	E	
+3a	C	C	C (or GSB C)	-	N	
+3b	D	d	d (or GSB d)	-	N	
+03c	→HMS	61 24	f H→H.MS	3c	E	
+03d	→H	61 39	f H.MS→H	3d	E	
+03e	S i	61 35	f STO i	3e	E	
+03f	R i	61 45	f RCL i	3f	E	
+040	HMS+	61 59	f H.MS+	40	E	
+041	SPC	61 14	f SPACE	41	N	
+042	PR S	61 11	f PRINT STACK	42	N	
+043	LSTX	61 0	f LAST X	43	E	
+44	PR Σ	61 13	f PRINT Σ	-	N	
+45	%Σ	61 51	f %Σ	-	E	
+46	LR	61 66	f L.R.	-	E	
+047	R↑	13	R↑	47	E	
+048	π	62 0	g π	48	E	
+049	DEG	62 21	g DEG	49	N	
+04a	RAD	62 22	g RAD	4a	N	
+04b	GRD	62 23	g GRD	4b	N	
+4c	ŷ	62 66	g ŷ	-	E	
+04d	CL R	62 12	g CLEAR REG	4d	N	
+04e	PR R	61 12	f PRINT REG	4e	N	
+4f	HMS-	61 49	f H.MS−	-	E	
+050	X≠Y	61 42	f x≠y	50	N	
+051	X=Y	61 41	f x=y	51	N	
+052	X>Y	61 44	f x>y	52	N	
+053	X≠0	62 42	g x≠0	53	N	
+054	X=0	62 41	g x=0	54	N	
+055	X>0	62 44	g x>0	55	N	
+056	X<0	62 43	g x<0	56	N	
+057	X≤Y	61 43	f x≤y	57	N	
+58	SCI6	61 22 6	f SCI 6	-	N	
+59	SCI7	61 22 7	f SCI 7	-	N	
+5a	SCI8	61 22 8	f SCI 8	-	N	
+5b	SCI9	61 22 9	f SCI 9	-	N	
+05c	ISZ	61 52	f ISZ	5c	N	
+5d	CL S	62 11	g CLEAR STACK	-	N	
+05e	DSZ	62 52	g DSZ	5e	N	
+5f	CL Σ	62 13	g CLEAR Σ	-	N	
+60	FIX0	61 21 0	f FIX 0	-	N	
+61	FIX1	61 21 1	f FIX 1	-	N	
+62	FIX2	61 21 2	f FIX 2	-	N	
+63	FIX3	61 21 3	f FIX 3	-	N	
+64	FIX4	61 21 4	f FIX 4	-	N	
+65	FIX5	61 21 5	f FIX 5	-	N	
+66	FIX6	61 21 6	f FIX 6	-	N	
+67	FIX7	61 21 7	f FIX 7	-	N	
+68	FIX8	61 21 8	f FIX 8	-	N	
+69	FIX9	61 21 9	f FIX 9	-	N	
+6a	SCI0	61 22 0	f SCI 0	-	N	
+6b	SCI1	61 22 1	f SCI 1	-	N	
+6c	SCI2	61 22 2	f SCI 2	-	N	
+6d	SCI3	61 22 3	f SCI 3	-	N	
+6e	SCI4	61 22 4	f SCI 4	-	N	
+6f	SCI5	61 22 5	f SCI 5	-	N	
+070	R 0	45 0	RCL 0	70	E	
+071	R 1	45 1	RCL 1	71	E	
+072	R 2	45 2	RCL 2	72	E	
+073	R 3	45 3	RCL 3	73	E	
+074	R 4	45 4	RCL 4	74	E	
+075	R 5	45 5	RCL 5	75	E	
+076	R 6	45 6	RCL 6	76	E	
+077	R 7	45 7	RCL 7	77	E	
+078	R 8	45 8	RCL 8	78	E	
+079	R 9	45 9	RCL 9	79	E	
+7a	R.0	45 66 0	RCL . 0	-	E	
+7b	R.1	45 66 1	RCL . 1	-	E	
+7c	R.2	45 66 2	RCL . 2	-	E	
+7d	R.3	45 66 3	RCL . 3	-	E	
+7e	R.4	45 66 4	RCL . 4	-	E	
+07f	I	52	I (or RCL I)	7f	E	
+080	S÷0	35 24 0	STO ÷ 0	80	E	
+081	S÷1	35 24 1	STO ÷ 1	81	E	
+082	S÷2	35 24 2	STO ÷ 2	82	E	
+083	S÷3	35 24 3	STO ÷ 3	83	E	
+084	S÷4	35 24 4	STO ÷ 4	84	E	
+085	S÷5	35 24 5	STO ÷ 5	85	E	
+086	S÷6	35 24 6	STO ÷ 6	86	E	
+087	S÷7	35 24 7	STO ÷ 7	87	E	
+088	S÷8	35 24 8	STO ÷ 8	88	E	
+089	S÷9	35 24 9	STO ÷ 9	89	E	
+8a	ENG0	61 23 0	f ENG 0	-	N	
+8b	ENG1	61 23 1	f ENG 1	-	N	
+8c	ENG2	61 23 2	f ENG 2	-	N	
+8d	ENG3	61 23 3	f ENG 3	-	N	
+8e	ENG4	61 23 4	f ENG 4	-	N	
+8f	ENG5	61 23 5	f ENG 5	-	N	
+090	S 0	35 0	STO 0	90	E	
+091	S 1	35 1	STO 1	91	E	
+092	S 2	35 2	STO 2	92	E	
+093	S 3	35 3	STO 3	93	E	
+094	S 4	35 4	STO 4	94	E	
+095	S 5	35 5	STO 5	95	E	
+096	S 6	35 6	STO 6	96	E	
+097	S 7	35 7	STO 7	97	E	
+098	S 8	35 8	STO 8	98	E	
+099	S 9	35 9	STO 9	99	E	
+9a	S.0	35 66 0	STO . 0	-	E	
+9b	S.1	35 66 1	STO . 1	-	E	
+9c	S.2	35 66 2	STO . 2	-	E	
+9d	S.3	35 66 3	STO . 3	-	E	
+9e	S.4	35 66 4	STO . 4	-	E	
+09f	S I	35 52	STO I	9f	E	
+0a0	S-0	35 49 0	STO − 0	a0	E	
+0a1	S-1	35 49 1	STO − 1	a1	E	
+0a2	S-2	35 49 2	STO − 2	a2	E	
+0a3	S-3	35 49 3	STO − 3	a3	E	
+0a4	S-4	35 49 4	STO − 4	a4	E	
+0a5	S-5	35 49 5	STO − 5	a5	E	
+0a6	S-6	35 49 6	STO − 6	a6	E	
+0a7	S-7	35 49 7	STO − 7	a7	E	
+0a8	S-8	35 49 8	STO − 8	a8	E	
+0a9	S-9	35 49 9	STO − 9	a9	E	
+aa	JP+1/0	62 63 X0	g JUMP X 0	-	N	relative: program X = this step's program + 1 (mod 4); JUMP to its own program records GTO 0
+ab	JP+1/1	62 63 X1	g JUMP X 1	-	N	relative: program X = this step's program + 1 (mod 4); JUMP to its own program records GTO 1
+ac	JP+1/2	62 63 X2	g JUMP X 2	-	N	relative: program X = this step's program + 1 (mod 4); JUMP to its own program records GTO 2
+ad	JP+1/3	62 63 X3	g JUMP X 3	-	N	relative: program X = this step's program + 1 (mod 4); JUMP to its own program records GTO 3
+ae	JP+1/4	62 63 X4	g JUMP X 4	-	N	relative: program X = this step's program + 1 (mod 4); JUMP to its own program records GTO 4
+af	JP+1/5	62 63 X5	g JUMP X 5	-	N	relative: program X = this step's program + 1 (mod 4); JUMP to its own program records GTO 5
+0b0	GSB0	53 0	GSB 0	b0	N	
+0b1	GSB1	53 1	GSB 1	b1	N	
+0b2	GSB2	53 2	GSB 2	b2	N	
+0b3	GSB3	53 3	GSB 3	b3	N	
+0b4	GSB4	53 4	GSB 4	b4	N	
+0b5	GSB5	53 5	GSB 5	b5	N	
+0b6	GSB6	53 6	GSB 6	b6	N	
+0b7	GSB7	53 7	GSB 7	b7	N	
+0b8	GSB8	53 8	GSB 8	b8	N	
+0b9	GSB9	53 9	GSB 9	b9	N	
+ba	JP+1/6	62 63 X6	g JUMP X 6	-	N	relative: program X = this step's program + 1 (mod 4); JUMP to its own program records GTO 6
+bb	JP+1/7	62 63 X7	g JUMP X 7	-	N	relative: program X = this step's program + 1 (mod 4); JUMP to its own program records GTO 7
+bc	JP+1/8	62 63 X8	g JUMP X 8	-	N	relative: program X = this step's program + 1 (mod 4); JUMP to its own program records GTO 8
+bd	JP+1/9	62 63 X9	g JUMP X 9	-	N	relative: program X = this step's program + 1 (mod 4); JUMP to its own program records GTO 9
+be	JP+2/0	62 63 X0	g JUMP X 0	-	N	relative: program X = this step's program + 2 (mod 4); JUMP to its own program records GTO 0
+bf	JP+2/1	62 63 X1	g JUMP X 1	-	N	relative: program X = this step's program + 2 (mod 4); JUMP to its own program records GTO 1
+0c0	S+0	35 59 0	STO + 0	c0	E	
+0c1	S+1	35 59 1	STO + 1	c1	E	
+0c2	S+2	35 59 2	STO + 2	c2	E	
+0c3	S+3	35 59 3	STO + 3	c3	E	
+0c4	S+4	35 59 4	STO + 4	c4	E	
+0c5	S+5	35 59 5	STO + 5	c5	E	
+0c6	S+6	35 59 6	STO + 6	c6	E	
+0c7	S+7	35 59 7	STO + 7	c7	E	
+0c8	S+8	35 59 8	STO + 8	c8	E	
+0c9	S+9	35 59 9	STO + 9	c9	E	
+ca	JP+2/2	62 63 X2	g JUMP X 2	-	N	relative: program X = this step's program + 2 (mod 4); JUMP to its own program records GTO 2
+cb	JP+2/3	62 63 X3	g JUMP X 3	-	N	relative: program X = this step's program + 2 (mod 4); JUMP to its own program records GTO 3
+cc	JP+2/4	62 63 X4	g JUMP X 4	-	N	relative: program X = this step's program + 2 (mod 4); JUMP to its own program records GTO 4
+cd	JP+2/5	62 63 X5	g JUMP X 5	-	N	relative: program X = this step's program + 2 (mod 4); JUMP to its own program records GTO 5
+ce	JP+2/6	62 63 X6	g JUMP X 6	-	N	relative: program X = this step's program + 2 (mod 4); JUMP to its own program records GTO 6
+cf	JP+2/7	62 63 X7	g JUMP X 7	-	N	relative: program X = this step's program + 2 (mod 4); JUMP to its own program records GTO 7
+0d0	GTO0	63 0	GTO 0	d0	N	
+0d1	GTO1	63 1	GTO 1	d1	N	
+0d2	GTO2	63 2	GTO 2	d2	N	
+0d3	GTO3	63 3	GTO 3	d3	N	
+0d4	GTO4	63 4	GTO 4	d4	N	
+0d5	GTO5	63 5	GTO 5	d5	N	
+0d6	GTO6	63 6	GTO 6	d6	N	
+0d7	GTO7	63 7	GTO 7	d7	N	
+0d8	GTO8	63 8	GTO 8	d8	N	
+0d9	GTO9	63 9	GTO 9	d9	N	
+da	JP+2/8	62 63 X8	g JUMP X 8	-	N	relative: program X = this step's program + 2 (mod 4); JUMP to its own program records GTO 8
+db	JP+2/9	62 63 X9	g JUMP X 9	-	N	relative: program X = this step's program + 2 (mod 4); JUMP to its own program records GTO 9
+dc	JP+3/0	62 63 X0	g JUMP X 0	-	N	relative: program X = this step's program + 3 (mod 4); JUMP to its own program records GTO 0
+dd	JP+3/1	62 63 X1	g JUMP X 1	-	N	relative: program X = this step's program + 3 (mod 4); JUMP to its own program records GTO 1
+de	JP+3/2	62 63 X2	g JUMP X 2	-	N	relative: program X = this step's program + 3 (mod 4); JUMP to its own program records GTO 2
+df	JP+3/3	62 63 X3	g JUMP X 3	-	N	relative: program X = this step's program + 3 (mod 4); JUMP to its own program records GTO 3
+0e0	S×0	35 39 0	STO × 0	e0	E	
+0e1	S×1	35 39 1	STO × 1	e1	E	
+0e2	S×2	35 39 2	STO × 2	e2	E	
+0e3	S×3	35 39 3	STO × 3	e3	E	
+0e4	S×4	35 39 4	STO × 4	e4	E	
+0e5	S×5	35 39 5	STO × 5	e5	E	
+0e6	S×6	35 39 6	STO × 6	e6	E	
+0e7	S×7	35 39 7	STO × 7	e7	E	
+0e8	S×8	35 39 8	STO × 8	e8	E	
+0e9	S×9	35 39 9	STO × 9	e9	E	
+ea	JP+3/4	62 63 X4	g JUMP X 4	-	N	relative: program X = this step's program + 3 (mod 4); JUMP to its own program records GTO 4
+eb	JP+3/5	62 63 X5	g JUMP X 5	-	N	relative: program X = this step's program + 3 (mod 4); JUMP to its own program records GTO 5
+ec	JP+3/6	62 63 X6	g JUMP X 6	-	N	relative: program X = this step's program + 3 (mod 4); JUMP to its own program records GTO 6
+ed	JP+3/7	62 63 X7	g JUMP X 7	-	N	relative: program X = this step's program + 3 (mod 4); JUMP to its own program records GTO 7
+ee	JP+3/8	62 63 X8	g JUMP X 8	-	N	relative: program X = this step's program + 3 (mod 4); JUMP to its own program records GTO 8
+ef	JP+3/9	62 63 X9	g JUMP X 9	-	N	relative: program X = this step's program + 3 (mod 4); JUMP to its own program records GTO 9
+0f0	LBL0	61 63 0	f LBL 0	f0	N	
+0f1	LBL1	61 63 1	f LBL 1	f1	N	
+0f2	LBL2	61 63 2	f LBL 2	f2	N	
+0f3	LBL3	61 63 3	f LBL 3	f3	N	
+0f4	LBL4	61 63 4	f LBL 4	f4	N	
+0f5	LBL5	61 63 5	f LBL 5	f5	N	
+0f6	LBL6	61 63 6	f LBL 6	f6	N	
+0f7	LBL7	61 63 7	f LBL 7	f7	N	
+0f8	LBL8	61 63 8	f LBL 8	f8	N	
+0f9	LBL9	61 63 9	f LBL 9	f9	N	
+fa	ENG6	61 23 6	f ENG 6	-	N	
+fb	ENG7	61 23 7	f ENG 7	-	N	
+fc	ENG8	61 23 8	f ENG 8	-	N	
+fd	ENG9	61 23 9	f ENG 9	-	N	
+fe	S.5	35 66 5	STO . 5	-	E	
+ff	R.5	45 66 5	RCL . 5	-	E	

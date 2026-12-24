@@ -1,0 +1,69 @@
+# Independent transcription of the HP-97 Owner's Handbook keyboard figure, made from the scan alone by a separate reader that had not seen the face. Kept as written; read by tools/faces_classic_woodstock.py check_legends().
+# HP-97 keyboard legends, transcribed from 97-keyboard.png (HP-97 Owner's Handbook, hp97-oh-en.pdf PDF page 10, 600 dpi), checked with zoomed crops.
+# Notes: all shifted functions are gold legends printed on the faceplate BELOW the keys; nothing above keys, nothing on key fronts. f key is gold/orange with white 'f'; there is no g key.
+# Notes: left block keys (A-E inside the switch box, rows 2-5) are dark grey with white caps; right block function keys are olive/brown-gold with white caps; digit keys, the decimal point key and DSP are light (white) with black outline and black caps.
+# Notes: the switch box holds the card slot (blank rounded rectangle, no text) between the switches and the A-E row; lowercase gold a b c d e under A-E, nothing under f.
+# Notes: PRINT: line under the FIX/SCI/ENG/PRINT x row reads 'PRINT: SPACE —— PRGM —— REG —— STACK' (gold, with rule lines between words).
+# Notes: brand strip: hp logo (white 'hp' on black with blue edge) then 'HEWLETT • PACKARD 97 CALCULATOR' in white on black.
+# Notes: lowercase italic-style x in 'PRINT x', 'CL x', 'LAST x' (each with a clear space). 'ENTER ↑' clear gap. '% CH' printed with a visible gap. '10ˣ' superscript x set slightly apart from 10. '1/x' cap printed as a solidus fraction (small raised 1). '→H.MS' arrow before, 'H.MS→' arrow after. 's' under √x is lowercase.
+# row	col	cap	cap_ink	above	front	below	key_colour	comment
+1	1	A	white	-	-	gold:a	dark	
+1	2	B	white	-	-	gold:b	dark	
+1	3	C	white	-	-	gold:c	dark	
+1	4	D	white	-	-	gold:d	dark	
+1	5	E	white	-	-	gold:e	dark	
+1	6	f	white	-	-	-	gold	orange-gold prefix key
+2	1	LBL	white	-	-	gold:STF	dark	
+2	2	GTO	white	-	-	gold:CLF	dark	
+2	3	GSB	white	-	-	gold:F?	dark	
+2	4	RTN	white	-	-	gold:RND	dark	
+2	5	BST	white	-	-	gold:DSZ	dark	
+2	6	SST	white	-	-	gold:ISZ	dark	
+3	1	yˣ	white	-	-	gold:ABS	dark	italic y
+3	2	LN	white	-	-	gold:LOG	dark	
+3	3	eˣ	white	-	-	gold:10ˣ	dark	italic e; superscript x below set slightly apart
+3	4	→P	white	-	-	gold:INT	dark	
+3	5	STO	white	-	-	gold:→H.MS	dark	
+3	6	RCL	white	-	-	gold:H.MS→	dark	
+4	1	SIN	white	-	-	gold:SIN⁻¹	dark	
+4	2	COS	white	-	-	gold:COS⁻¹	dark	
+4	3	TAN	white	-	-	gold:TAN⁻¹	dark	
+4	4	→R	white	-	-	gold:FRAC	dark	
+4	5	(i)	white	-	-	gold:D→R	dark	
+4	6	I	white	-	-	gold:R→D	dark	serif capital I
+5	1	R/S	white	-	-	gold:PAUSE	dark	
+5	2	1/x	white	-	-	gold:N!	dark	cap printed as solidus fraction with small raised 1
+5	3	x²	white	-	-	gold:x̄	dark	
+5	4	√x	white	-	-	gold:s	dark	lowercase s
+5	5	%	white	-	-	gold:% CH	dark	gap between % and CH
+5	6	Σ+	white	-	-	gold:Σ−	dark	
+6	1	FIX	white	-	-	gold:SPACE	olive	PRINT: line
+6	2	SCI	white	-	-	gold:PRGM	olive	PRINT: line
+6	3	ENG	white	-	-	gold:REG	olive	PRINT: line
+6	4	PRINT x	white	-	-	gold:STACK	olive	wide key; lowercase x; PRINT: line
+7	1	ENTER ↑	white	-	-	gold:DEG	olive	wide key
+7	2	CHS	white	-	-	gold:RAD	olive	
+7	3	EEX	white	-	-	gold:GRD	olive	
+7	4	÷	white	-	-	gold:π	olive	
+8	1	R↓	white	-	-	gold:R↑	olive	
+8	2	7	black	-	-	gold:x≠y?	light	
+8	3	8	black	-	-	gold:x=y?	light	
+8	4	9	black	-	-	gold:x>y?	light	
+8	5	×	white	-	-	gold:x≤y?	olive	
+9	1	x≷y	white	-	-	gold:x≷I	olive	
+9	2	4	black	-	-	gold:x≠0?	light	
+9	3	5	black	-	-	gold:x=0?	light	
+9	4	6	black	-	-	gold:x>0?	light	
+9	5	−	white	-	-	gold:x<0?	olive	
+10	1	CL x	white	-	-	gold:P≷S	olive	lowercase x with clear gap
+10	2	1	black	-	-	gold:DEL	light	
+10	3	2	black	-	-	gold:CL REG	light	
+10	4	3	black	-	-	gold:CL PRGM	light	
+10	5	+	white	-	-	gold:H.MS+	olive	tall key spanning rows 10-11; legend below its bottom
+11	1	0	black	-	-	gold:WRITE DATA	light	wide key
+11	2	•	black	-	-	gold:MERGE	light	
+11	3	DSP	black	-	-	gold:LAST x	light	lowercase x
+other	PRINT:
+switch	OFF	ON	-
+switch	MAN	NORM	TRACE
+switch	PRGM	RUN	-

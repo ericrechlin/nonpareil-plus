@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- API 27+: light (white) icons on the dark bars. -->
+<resources>
+    <style name="Nonpareil" parent="@style/NonpareilMaterial">
+        <item name="android:windowBackground">@color/calculator_surround</item>
+        <item name="android:statusBarColor">@color/chrome</item>
+        <item name="android:navigationBarColor">@color/chrome</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

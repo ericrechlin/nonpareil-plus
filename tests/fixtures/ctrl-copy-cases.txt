@@ -1,0 +1,25 @@
+# Keyboard copy decision cases for the Android emulator gate
+# (tests/android/KeysCopyGateTest.java runs every "all" row, in order;
+# tools/test_ctrl_copy_cases.py checks that they match).
+# The same rule as Win32 (native/win32_ctrl_copy.h, whose
+# own cases are tests/fixtures/win32-copy-cases.txt): Ctrl alone copies
+# nothing; on C's first key-down Ctrl+C copies the display as a value,
+# Ctrl+Shift+C as text, Ctrl+Alt+C (left Alt) as an image; C's auto-repeat,
+# AltGr (right Alt), Meta and Shift+Alt copy nothing.
+# Format: platform | name | expected copies | events
+# Events: <Key><op>, op: + down, * auto-repeat down, - up.
+# Keys: CtrlL CtrlR ShiftL AltL AltR C V A Tab.
+all   | Ctrl alone copies nothing             | 0 | CtrlL+ CtrlL-
+all   | Ctrl alone with auto-repeat           | 0 | CtrlL+ CtrlL* CtrlL* CtrlL* CtrlL-
+all   | Ctrl+C copies the value               | 1 | CtrlL+ C+ C- CtrlL-
+all   | Ctrl+C with C auto-repeat             | 1 | CtrlL+ C+ C* C* C- CtrlL* CtrlL-
+all   | Ctrl+Shift+C copies the text          | 1 | CtrlL+ ShiftL+ C+ C- ShiftL- CtrlL-
+all   | Ctrl+Alt+C copies the image           | 1 | CtrlL+ AltL+ C+ C- AltL- CtrlL-
+all   | AltGr+C copies nothing                | 0 | CtrlL+ AltR+ C+ C- AltR- CtrlL-
+all   | Ctrl+Shift+Alt+C copies nothing       | 0 | CtrlL+ ShiftL+ AltL+ C+ C- AltL- ShiftL- CtrlL-
+all   | Ctrl+V chord                          | 0 | CtrlL+ V+ V- CtrlL-
+all   | Ctrl+A chord                          | 0 | CtrlL+ A+ A- CtrlL-
+all   | Ctrl+Tab chord                        | 0 | CtrlL+ Tab+ Tab- CtrlL-
+all   | Ctrl then Shift (modifier-only chord) | 0 | CtrlL+ ShiftL+ ShiftL- CtrlL-
+all   | left and right Ctrl together          | 0 | CtrlL+ CtrlR+ CtrlR- CtrlL-
+all   | Ctrl alone after the chords           | 0 | CtrlL+ CtrlL-

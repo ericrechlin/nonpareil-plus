@@ -1,0 +1,31 @@
+# The error list of the HP-11C back label, transcribed for the "DM Style" display
+# (2026-11-25).
+#  Source: Eric Rechlin's drawing
+# third_party/back-labels/11C Back.svg, a ruled table on its 350x200 page,
+# x 194-286, y 102-168: a row headed "Error", then seven rows 0-6, each "number
+# (x 195-211), condition (x 212-286)".  Read on 2026-11-25 by rendering the drawing and
+# reading every ink component (letter, digit, sign, bar) of each row; each cell was
+# also read with tesseract at a 40 times magnification.
+#
+# A line: the error number, the condition as the label prints it (the three dots of
+# its "and so on" as "..."), the source, and the text the display shows on its
+# upper line: what the reference gives the error (2026-11-26),
+# as given, spacing included.  It is never
+# shortened: tools/dm_errors.py fails if it does not fit the line.  A period takes
+# no cell of the line (periods are between characters); a comma takes one.
+#
+# The transcription is kept for reference; the display no longer reads it.  Row 1
+# has R with a subscript n; row 3 has a plain R.  Row 5 has ">4", a bar, and the boxed
+# key legend RTN, which his text gives as "Subroutine>4".
+#
+# Error 9 and Pr Error are not on the label.  Their lines give the words of the
+# owner's handbook (00011-90001 Rev. F, Appendix A, pages 219-220) as the source.
+0	y÷0, LN0, ...	label	y÷0, LN 0, …
+1	|Rn|>9.999999999×10⁹⁹	label	Reg. Overflow
+2	ΣError	label	Σ Error
+3	R>MEM	label	Invalid Reg.
+4	LBL?,GTO>MEM,PRGM>203	label	Bad Line/Lbl.
+5	>4 RTN	label	Subroutine>4
+6	SF>1,CF>1,F?>1	label	Flag > 1
+9	Service	handbook	Service
+Pr	Continuous memory reset because of power failure.	handbook	Memory Clear

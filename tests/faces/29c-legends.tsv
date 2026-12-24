@@ -1,0 +1,42 @@
+# Independent transcription of the HP-29c Owner's Handbook keyboard figure, made from the scan alone by a separate reader that had not seen the face. Kept as written; read by tools/faces_classic_woodstock.py check_legends().
+# HP-29C keyboard legends, transcribed from 29c-figure.png (HP-19C/HP-29C Owner's Handbook, ../hp19c29c-oh-en.pdf PDF page 9, left calculator only), checked against a 600 dpi render.
+# Notes: gold legends on the faceplate above keys; blue legends on key fronts. f key gold, g key blue.
+# CLEAR: gold bracket line with the word CLEAR over the ENTER ↑/CHS/EEX/CLx row (PREFIX, PRGM, REG, Σ under it).
+# Unlike the HP-25, angle-mode fronts run GRD (CHS), RAD (EEX), DEG (CLx). R/S front is '1/x' with a full-size 1 (not raised).
+# BST front has a small white print blemish after the T (ignored). sin⁻¹/cos⁻¹/tan⁻¹ superscripts are faintly printed but legible.
+# 's' above R↓ is lowercase (shorter than cap height). 'LAST x' clear gap; 'ENTER ↑' clear gap; 'CLx' and '→H.MS' no gap.
+# row	col	cap	cap_ink	above	front	below	key_colour	comment
+1	1	SST	white	gold:FIX	blue:BST	-	black	print blemish after BST
+1	2	GSB	white	gold:SCI	blue:RTN	-	black	
+1	3	GTO	white	gold:ENG	blue:LBL	-	black	
+1	4	f	white	-	-	-	gold	
+1	5	g	white	-	-	-	blue	
+2	1	x≷y	white	gold:x̄	blue:%	-	black	
+2	2	R↓	white	gold:s	blue:i	-	black	
+2	3	STO	white	-	blue:DSZ	-	black	
+2	4	RCL	white	-	blue:ISZ	-	black	
+2	5	Σ+	white	gold:Σ−	blue:DEL	-	black	
+3	1	ENTER ↑	white	gold:PREFIX	-	-	black	double-width key; under CLEAR bracket
+3	2	CHS	white	gold:PRGM	blue:GRD	-	black	under CLEAR bracket
+3	3	EEX	white	gold:REG	blue:RAD	-	black	under CLEAR bracket
+3	4	CLx	white	gold:Σ	blue:DEG	-	black	script x; under CLEAR bracket
+4	1	−	black	gold:x≤y	blue:x<0	-	white	≤ drawn with slanted lower bar
+4	2	7	black	gold:ln	blue:eˣ	-	white	italic e
+4	3	8	black	gold:log	blue:10ˣ	-	white	
+4	4	9	black	gold:→R	blue:→P	-	white	
+5	1	+	black	gold:x>y	blue:x>0	-	white	
+5	2	4	black	gold:sin	blue:sin⁻¹	-	white	superscript faint
+5	3	5	black	gold:cos	blue:cos⁻¹	-	white	superscript faint
+5	4	6	black	gold:tan	blue:tan⁻¹	-	white	superscript faint
+6	1	×	black	gold:x≠y	blue:x≠0	-	white	
+6	2	1	black	gold:INT	blue:FRAC	-	white	
+6	3	2	black	gold:√x	blue:x²	-	white	superscript 2 poorly printed
+6	4	3	black	gold:yˣ	blue:ABS	-	white	
+7	1	÷	black	gold:x=y	blue:x=0	-	white	
+7	2	0	black	gold:→H.MS	blue:→H	-	white	
+7	3	•	black	gold:LAST x	blue:π	-	white	
+7	4	R/S	black	gold:PAUSE	blue:1/x	-	white	1 on baseline, not raised
+bracket	CLEAR	gold	3,1	3,4
+switch	OFF	ON
+switch	PRGM	RUN
+brand	[hp logo, outlined box] HEWLETT • PACKARD 29C

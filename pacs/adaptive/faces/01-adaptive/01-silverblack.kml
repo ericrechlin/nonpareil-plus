@@ -1,0 +1,40 @@
+global
+	title "01 Calculator Watch"
+	label "Silver, black keys"
+	author "Nonpareil native contributors"
+	model "01"
+	face "01-silverblack.face"
+end
+
+display
+	transparent
+end
+
+	scancode "r"  map 0 62 end
+	scancode "0"  map 0 15 end
+	scancode "1"  map 0 14 end
+	scancode "2"  map 0 12 end
+	scancode "3"  map 0 11 end
+	scancode "4"  map 0 9 end
+	scancode "s"  map 0 60 end
+	scancode "period"  map 0 54 end
+	scancode "5"  map 0 7 end
+	scancode "6"  map 0 6 end
+	scancode "7"  map 0 4 end
+	scancode "8"  map 0 3 end
+	scancode "9"  map 0 1 end
+	scancode "c"  map 0 57 end
+	scancode "semicolon"  map 0 55 end
+	scancode "plus"  map 0 31 end
+	scancode "minus"  map 0 30 end
+	scancode "asterisk"  map 0 28 end
+	scancode "slash"  map 0 27 end
+	scancode "equal"  map 0 25 end
+	scancode "p"  map 0 59 end
+	scancode "d"  map 0 52 end
+	scancode "question"  map 0 39 end
+	scancode "a"  map 0 38 end
+	scancode "asciicircum"  map 0 36 end
+	scancode "m"  map 0 35 end
+	scancode "percent"  map 0 33 end
+	scancode "t"  map 0 51 end

@@ -1,0 +1,22 @@
+# HP-16C Extended (B7B7): ROM checksum word, so the ON/x self-test passes. tools/import_16c_extended.py lists it in the template after the ROM.
+#
+# Applied after 16c-extended.rom, which stays unchanged as the original import of the B7B7
+# firmware (16c-extended.rom SHA-256
+# 0de290909af6208c18f93a661d08f96f9b4c2296da4e0b74e54444d1be6aea2c; source binary SHA-256
+# 1f900866a850d788fc22da1bfb6252939e31959f36c808c5e0332bb26f944fa4, see README.md).
+#
+# The Voyager self-test sums the 6K ROM chip 0x0000-0x17ff with a 10-bit end-around carry
+# and requires 0x001; the port leaves 0x39b. One unused word is set so the chip sums to 0x001:
+#
+# 0x006f: old 0x000, new 0x065
+#   Free space HP left in the 16C (0x006d-0x006f are 000 in the stock ROM too). 0x006c is
+#   POWOFF, which fetches 0x006d (it must stay NOP to enter sleep) and on wake restarts at
+#   0x0000, so 0x006e-0x006f are never reached by fall-through; no branch, call or jump
+#   anywhere in the ROM targets them (static sweep of every instruction); in a coverage
+#   trace of the self-test and the whole fast test suite on this model it is never executed,
+#   and its only data read is the self-test's checksum loop (CXISA at 0x14de). The B7B7 port
+#   used the stock 16C's other free words (0x13fd-0x13ff) and left none of its own.
+#
+# 0x065 is the only 10-bit word that brings the chip to 0x001. Checked by
+# tests/voyager_selftest.c (CTest voyager-selftest: -8,8,8,8,8,8,8,8,8,8,).
+006f:065

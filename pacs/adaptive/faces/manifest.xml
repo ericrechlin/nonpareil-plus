@@ -1,0 +1,81 @@
+<faceplate-pac version="1" id="adaptive" title="Adaptive">
+  <face model="10c">
+    <variant id="dmstyle"/>
+  </face>
+  <face model="11c">
+    <variant id="dmstyle"/>
+  </face>
+  <face model="12c">
+    <variant id="dmstyle"/>
+  </face>
+  <face model="15c">
+    <variant id="dmstyle"/>
+    <variant id="ce"/>
+  </face>
+  <face model="16c">
+    <variant id="dmstyle"/>
+    <variant id="ce"/>
+  </face>
+  <face model="41c">
+    <variant id="blanknut"/>
+  </face>
+  <face model="41cv">
+    <variant id="blanknut"/>
+  </face>
+  <face model="41cx">
+    <variant id="dmstyle"/>
+    <variant id="blanknut"/>
+  </face>
+  <face model="31e"/>
+  <face model="32e"/>
+  <face model="33c"/>
+  <face model="33e"/>
+  <face model="34c"/>
+  <face model="37e"/>
+  <face model="38c"/>
+  <face model="38e"/>
+  <face model="25c">
+    <variant id="old"/>
+  </face>
+  <face model="25">
+    <variant id="old"/>
+  </face>
+  <face model="27">
+    <variant id="old"/>
+  </face>
+  <face model="29c">
+    <variant id="old"/>
+  </face>
+  <face model="22">
+    <variant id="old"/>
+  </face>
+  <face model="21">
+    <variant id="old"/>
+  </face>
+  <face model="10"/>
+  <face model="19c"/>
+  <face model="35">
+    <variant id="v3"/>
+    <variant id="v2"/>
+    <variant id="v1"/>
+  </face>
+  <face model="45"/>
+  <face model="55"/>
+  <face model="70"/>
+  <face model="80"/>
+  <face model="91"/>
+  <face model="92"/>
+  <face model="95c"/>
+  <face model="97"/>
+  <face model="65"/>
+  <face model="67"/>
+  <face model="01">
+    <variant id="gold"/>
+    <variant id="silverblack"/>
+    <variant id="silver"/>
+  </face>
+  <face model="75c">
+    <variant id="large"/>
+    <variant id="large-collapsed"/>
+  </face>
+</faceplate-pac>

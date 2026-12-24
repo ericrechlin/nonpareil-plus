@@ -1,0 +1,268 @@
+# Every key sequence the HP-11C's ROM keeps as one program step, with the keycodes as its
+# display shows them: "keys typed <TAB> keycodes shown <TAB> expected legend", a token a key.  The source of the
+# names in native/dm_steps.c (tools/dm_steps.py); tests/dm_steps.c keys every line into the
+# emulated calculator (build/all-calculators/11c/11c.kml) and reads it back.
+# The final column is the reviewed pixel-audit golden, independent of the generated C table.
+#
+# Surveyed on
+# 2026-11-25: a throwaway tool put the calculator in PRGM mode with an empty program
+# and typed every sequence of the keycodes a Voyager has (10-49 without 41 and 46) up to
+# three keys long, and up to five keys long after a prefix key (f, g, STO, RCL), reading the
+# line the display showed after each key.  A sequence is a step when no shorter prefix of it
+# had shown a line and the display showed one after it; of the sequences that show the same
+# keycodes the shortest typed is kept.  255 keycodes, typed in one to three keys.
+47	0	0
+37	1	1
+38	2	2
+39	3	3
+27	4	4
+28	5	5
+29	6	6
+17	7	7
+18	8	8
+19	9	9
+10	10	÷
+11	11	√x
+12	12	eˣ
+13	13	10ˣ
+14	14	yˣ
+15	15	1/x
+16	16	CHS
+20	20	×
+22 47	22 0	GTO 0
+22 37	22 1	GTO 1
+22 38	22 2	GTO 2
+22 39	22 3	GTO 3
+22 27	22 4	GTO 4
+22 28	22 5	GTO 5
+22 29	22 6	GTO 6
+22 17	22 7	GTO 7
+22 18	22 8	GTO 8
+22 19	22 9	GTO 9
+22 11	22 11	GTO A
+22 12	22 12	GTO B
+22 13	22 13	GTO C
+22 14	22 14	GTO D
+22 15	22 15	GTO E
+22 25	22 25	GTO I
+23	23	SIN
+24	24	COS
+25	25	TAN
+26	26	EEX
+30	30	−
+31	31	R/S
+32 47	32 0	GSB 0
+32 37	32 1	GSB 1
+32 38	32 2	GSB 2
+32 39	32 3	GSB 3
+32 27	32 4	GSB 4
+32 28	32 5	GSB 5
+32 29	32 6	GSB 6
+32 17	32 7	GSB 7
+32 18	32 8	GSB 8
+32 19	32 9	GSB 9
+32 11	32 11	GSB A
+32 12	32 12	GSB B
+32 13	32 13	GSB C
+32 14	32 14	GSB D
+32 15	32 15	GSB E
+32 25	32 25	GSB I
+33	33	R↓
+34	34	x↕y
+36	36	ENTER↑
+40	40	+
+42 47	42 0	f x!
+42 37	42 1	f Py,x
+42 38	42 2	f →H.MS
+42 39	42 3	f →RAD
+42 27	42 4	f x↕I
+42 28	42 5	f DSE
+42 29	42 6	f ISG
+42 17 47	42 7 0	f FIX 0
+42 17 37	42 7 1	f FIX 1
+42 17 38	42 7 2	f FIX 2
+42 17 39	42 7 3	f FIX 3
+42 17 27	42 7 4	f FIX 4
+42 17 28	42 7 5	f FIX 5
+42 17 29	42 7 6	f FIX 6
+42 17 17	42 7 7	f FIX 7
+42 17 18	42 7 8	f FIX 8
+42 17 19	42 7 9	f FIX 9
+42 18 47	42 8 0	f SCI 0
+42 18 37	42 8 1	f SCI 1
+42 18 38	42 8 2	f SCI 2
+42 18 39	42 8 3	f SCI 3
+42 18 27	42 8 4	f SCI 4
+42 18 28	42 8 5	f SCI 5
+42 18 29	42 8 6	f SCI 6
+42 18 17	42 8 7	f SCI 7
+42 19 47	42 9 0	f ENG 0
+42 19 37	42 9 1	f ENG 1
+42 19 38	42 9 2	f ENG 2
+42 19 39	42 9 3	f ENG 3
+42 19 27	42 9 4	f ENG 4
+42 19 28	42 9 5	f ENG 5
+42 19 29	42 9 6	f ENG 6
+42 19 17	42 9 7	f ENG 7
+42 10	42 10	f x≤y
+42 16	42 16	f π
+42 20	42 20	f x>y
+42 21 47	42 21 0	f LBL 0
+42 21 37	42 21 1	f LBL 1
+42 21 38	42 21 2	f LBL 2
+42 21 39	42 21 3	f LBL 3
+42 21 27	42 21 4	f LBL 4
+42 21 28	42 21 5	f LBL 5
+42 21 29	42 21 6	f LBL 6
+42 21 17	42 21 7	f LBL 7
+42 21 18	42 21 8	f LBL 8
+42 21 19	42 21 9	f LBL 9
+42 21 11	42 21 11	f LBL A
+42 21 12	42 21 12	f LBL B
+42 21 13	42 21 13	f LBL C
+42 21 14	42 21 14	f LBL D
+42 21 15	42 21 15	f LBL E
+42 22 23	42 22 23	f HYP SIN
+42 22 24	42 22 24	f HYP COS
+42 22 25	42 22 25	f HYP TAN
+42 23	42 23	f x↕(i)
+42 26	42 26	f →R
+42 30	42 30	f x≠y
+42 31	42 31	f PSE
+42 32	42 32	f CLEAR Σ
+42 34	42 34	f CLEAR REG
+42 36	42 36	f RAN#
+42 40	42 40	f x=y
+42 44	42 44	f FRAC
+42 48	42 48	f ŷ,r
+42 49	42 49	f L.R.
+43 47	43 0	g x̄
+43 37	43 1	g Cy,x
+43 38	43 2	g →H
+43 39	43 3	g →DEG
+43 27 47	43 4 0	g SF 0
+43 27 37	43 4 1	g SF 1
+43 28 47	43 5 0	g CF 0
+43 28 37	43 5 1	g CF 1
+43 29 47	43 6 0	g F? 0
+43 29 37	43 6 1	g F? 1
+43 17	43 7	g DEG
+43 18	43 8	g RAD
+43 19	43 9	g GRD
+43 10	43 10	g x<0
+43 11	43 11	g x²
+43 12	43 12	g LN
+43 13	43 13	g LOG
+43 14	43 14	g %
+43 15	43 15	g Δ%
+43 16	43 16	g ABS
+43 20	43 20	g x>0
+43 22 23	43 22 23	g HYP⁻¹ SIN
+43 22 24	43 22 24	g HYP⁻¹ COS
+43 22 25	43 22 25	g HYP⁻¹ TAN
+43 23	43 23	g SIN⁻¹
+43 24	43 24	g COS⁻¹
+43 25	43 25	g TAN⁻¹
+43 26	43 26	g →P
+43 30	43 30	g x≠0
+43 32	43 32	g RTN
+43 33	43 33	g R↑
+43 34	43 34	g RND
+43 35	43 35	g CLx
+43 36	43 36	g LSTx
+43 40	43 40	g x=0
+43 44	43 44	g INT
+43 48	43 48	g s
+43 49	43 49	g Σ−
+44 47	44 0	STO 0
+44 37	44 1	STO 1
+44 38	44 2	STO 2
+44 39	44 3	STO 3
+44 27	44 4	STO 4
+44 28	44 5	STO 5
+44 29	44 6	STO 6
+44 17	44 7	STO 7
+44 18	44 8	STO 8
+44 19	44 9	STO 9
+44 10 47	44 10 0	STO ÷ 0
+44 10 37	44 10 1	STO ÷ 1
+44 10 38	44 10 2	STO ÷ 2
+44 10 39	44 10 3	STO ÷ 3
+44 10 27	44 10 4	STO ÷ 4
+44 10 28	44 10 5	STO ÷ 5
+44 10 29	44 10 6	STO ÷ 6
+44 10 17	44 10 7	STO ÷ 7
+44 10 18	44 10 8	STO ÷ 8
+44 10 19	44 10 9	STO ÷ 9
+44 10 24	44 10 24	STO ÷ (i)
+44 20 47	44 20 0	STO × 0
+44 20 37	44 20 1	STO × 1
+44 20 38	44 20 2	STO × 2
+44 20 39	44 20 3	STO × 3
+44 20 27	44 20 4	STO × 4
+44 20 28	44 20 5	STO × 5
+44 20 29	44 20 6	STO × 6
+44 20 17	44 20 7	STO × 7
+44 20 18	44 20 8	STO × 8
+44 20 19	44 20 9	STO × 9
+44 20 24	44 20 24	STO × (i)
+44 24	44 24	STO (i)
+44 25	44 25	STO I
+44 30 47	44 30 0	STO − 0
+44 30 37	44 30 1	STO − 1
+44 30 38	44 30 2	STO − 2
+44 30 39	44 30 3	STO − 3
+44 30 27	44 30 4	STO − 4
+44 30 28	44 30 5	STO − 5
+44 30 29	44 30 6	STO − 6
+44 30 17	44 30 7	STO − 7
+44 30 18	44 30 8	STO − 8
+44 30 19	44 30 9	STO − 9
+44 30 24	44 30 24	STO − (i)
+44 36	44 36	STO RAN#
+44 40 47	44 40 0	STO + 0
+44 40 37	44 40 1	STO + 1
+44 40 38	44 40 2	STO + 2
+44 40 39	44 40 3	STO + 3
+44 40 27	44 40 4	STO + 4
+44 40 28	44 40 5	STO + 5
+44 40 29	44 40 6	STO + 6
+44 40 17	44 40 7	STO + 7
+44 40 18	44 40 8	STO + 8
+44 40 19	44 40 9	STO + 9
+44 40 24	44 40 24	STO + (i)
+45 47	45 0	RCL 0
+45 37	45 1	RCL 1
+45 38	45 2	RCL 2
+45 39	45 3	RCL 3
+45 27	45 4	RCL 4
+45 28	45 5	RCL 5
+45 29	45 6	RCL 6
+45 17	45 7	RCL 7
+45 18	45 8	RCL 8
+45 19	45 9	RCL 9
+42 24	45 24	RCL (i)
+42 25	45 25	RCL I
+45 49	45 49	RCL Σ+
+48	48	.
+49	49	Σ+
+44 48 47	44 .0	STO .0
+44 48 37	44 .1	STO .1
+44 48 38	44 .2	STO .2
+44 48 39	44 .3	STO .3
+44 48 27	44 .4	STO .4
+44 48 28	44 .5	STO .5
+44 48 29	44 .6	STO .6
+44 48 17	44 .7	STO .7
+44 48 18	44 .8	STO .8
+44 48 19	44 .9	STO .9
+45 48 47	45 .0	RCL .0
+45 48 37	45 .1	RCL .1
+45 48 38	45 .2	RCL .2
+45 48 39	45 .3	RCL .3
+45 48 27	45 .4	RCL .4
+45 48 28	45 .5	RCL .5
+45 48 29	45 .6	RCL .6
+45 48 17	45 .7	RCL .7
+45 48 18	45 .8	RCL .8
+45 48 19	45 .9	RCL .9

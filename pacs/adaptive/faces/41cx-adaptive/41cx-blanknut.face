@@ -1,0 +1,904 @@
+# HP-41C case in tenths of a millimeter. The side profiles mirror around x=390.
+face 1
+size 780 1430
+aspect free
+stretch-controls
+overlay-scale 2.27
+background #1b1b1b
+
+# Module bay and the rounded outer ridge.
+path #262427 texture grain 22 6 4101 adaptive M 69 19 L 71 7 L 709 7 L 711 19
+path #322f33 M 101 0 L 371 0 L 371 7 L 71 7
+path #322f33 M 409 0 L 679 0 L 709 7 L 409 7
+line 71 7 371 7 1 #121114
+line 409 7 709 7 1 #121114
+path #757072 texture grain 18 6 4101 adaptive M 39 16 L 741 16 Q 765 16 768 39 C 777 130 780 271 780 428 C 780 757 773 1101 759 1409 Q 758 1423 753 1427 Q 750 1430 746 1430 L 34 1430 Q 30 1430 27 1427 Q 22 1423 21 1409 C 7 1101 0 757 0 428 C 0 271 3 130 12 39 Q 15 16 39 16
+path #827c7e texture grain 18 6 4101 adaptive M 27 1427 L 30 1422 L 750 1422 L 753 1427 Q 750 1430 746 1430 L 34 1430 Q 30 1430 27 1427
+path #353338 M 39 20 L 741 20 Q 761 20 764 42 C 773 141 775 276 775 428 C 775 757 768 1101 754 1407 Q 753 1418 750 1422 Q 747 1426 743 1426 L 37 1426 Q 33 1426 30 1422 Q 27 1418 26 1407 C 12 1101 5 757 5 428 C 5 276 7 141 16 42 Q 19 20 39 20
+# The bevel and grained deck share the upper crease. Keep their vertical
+# offsets from the end of the long side curve while the ridge follows the case.
+path #423f44 anchor - 1378 M 43 1393 L 737 1393
+path+ L 750 1422 Q 747 1426 743 1426 L 37 1426 Q 33 1426 30 1422
+path #181619 texture grain 18 6 4101 adaptive M 49 34 L 731 34 Q 749 34 751 53 C 759 157 761 283 761 431 C 761 747 754 1091 741 1378
+path+ anchor - 1378 Q 740 1389 737 1393 Q 734 1396 729 1396 L 51 1396 Q 46 1396 43 1393 Q 40 1389 39 1378
+path+ C 26 1091 19 747 19 431 C 19 283 21 157 29 53 Q 31 34 49 34
+
+# Recess for the upper controls and the original Adaptive LCD.
+path #28262a texture grain 16 6 4102 adaptive M 52 38 L 728 38 Q 745 38 746 54 L 752 326 Q 752 340 738 340 L 42 340 Q 28 340 28 326 L 34 54 Q 35 38 52 38
+path #474449 texture grain 21 6 4102 adaptive M 57 45 L 723 45 Q 737 45 738 59 L 743 313 Q 743 324 733 324 L 47 324 Q 37 324 37 313 L 42 59 Q 43 45 57 45
+path #3d3a3f texture grain 21 6 4102 adaptive M 59 50 L 721 50 Q 733 50 734 62 L 739 309 Q 739 319 731 319 L 49 319 Q 41 319 41 309 L 46 62 Q 47 50 59 50
+
+# Silver keyboard ring and the lightly grained insert.
+path #272529 texture grain 18 6 4101 adaptive M 58 336 L 722 336 Q 737 336 738 351 C 738 668 731 1031 718 1358 Q 717 1379 705 1380 L 75 1380 Q 63 1379 62 1358 C 49 1031 42 668 42 351 Q 43 336 58 336
+tag frame
+path #c8ad8b M 73 346 L 707 346 Q 720 346 720 359 C 720 673 715 1030 704 1354 Q 703 1364 694 1364 L 86 1364 Q 77 1364 76 1354 C 65 1030 60 673 60 359 Q 60 346 73 346
+tag legend
+path #c8ad8b texture sheen 14 2 4103 phase shared M 73 346 L 707 346 Q 720 346 720 359 C 720 673 715 1030 704 1354 Q 703 1364 694 1364 L 86 1364 Q 77 1364 76 1354 C 65 1030 60 673 60 359 Q 60 346 73 346
+tag panel
+path #3a373c M 73 354 L 707 354 Q 712 354 712 359 C 712 673 707 1030 696 1354 Q 696 1356 694 1356 L 86 1356 Q 84 1356 84 1354 C 73 1030 68 673 68 359 Q 68 354 73 354
+# The overlay replaces the normal legends and their textured substrate.
+tag legend
+path #3a373c texture grain 5 6 4104 adaptive M 73 354 L 707 354 Q 712 354 712 359 C 712 673 707 1030 696 1354 Q 696 1356 694 1356 L 86 1356 Q 84 1356 84 1354 C 73 1030 68 673 68 359 Q 68 354 73 354
+tag none
+
+# The retainer recess ends at the upper ledge. The down tab clears the
+# first shifted legend and sits in front of the overlay edge.
+rect 350 260 80 59 radius 1 gradient #121115 #2d2b30
+rect 354 264 72 55 radius 1 fill #2c2a2e
+tag overlay-up
+rect 354 276 72 43 texture grain 19 6 4102 adaptive fill #3c393e
+rect 354 265 72 13 radius 1 gradient #4c494e #18171a texture grain 18 6 4102 adaptive
+tag overlay-down
+rect 354 294 72 25 texture grain 19 6 4102 adaptive fill #3c393e
+rect 354 284 72 13 radius 1 gradient #4c494e #18171a texture grain 18 6 4102 adaptive
+path #17161a M 352 335 L 428 335 L 428 352 Q 428 355 425 356 L 355 356 Q 352 355 352 352
+path #414045 texture grain 18 6 4102 adaptive M 355 335 L 425 335 L 425 351 Q 425 353 422 353 L 358 353 Q 355 353 355 351
+tag none
+
+font regular "NonpareilHeros-41cx.ttf"
+font bold "NonpareilHeros-Bold-41cx.ttf"
+font medium "NonpareilHeros-Medium-41cx.ttf"
+color lcd_rim #b9bfbc
+color lcd #e1eae5
+color lcd_ink #1d1d1b
+color white #e2e6ea
+color gold #c49455
+color blue #77a6cc
+
+rect 57.42 57.76 665.16 147.2 radius 3.45 fill #606362
+rect 57.67 59.26 664.36 145.35 radius 3.2 fill #6b6f6d
+rect 57.92 60.76 663.56 143.5 radius 2.95 fill #767a78
+rect 58.17 62.26 662.76 141.65 radius 2.7 fill #828684
+rect 58.42 63.76 661.96 139.8 radius 2.45 fill #8d918f
+rect 58.67 65.26 661.16 137.95 radius 2.2 fill #989d9a
+rect 58.92 66.76 660.36 136.1 radius 1.95 fill #a3a8a5
+rect 59.17 68.26 659.56 134.25 radius 1.7 fill #aeb4b1
+rect 59.42 69.76 658.76 132.4 radius 1.45 fill #b9bfbc
+rect 62.02 78 655.96 123.28 fill lcd
+display 62.02 78 655.96 123.28 lcd lcd_ink
+digits 12 75.1392 100.2824 52.4768 54.051104
+segment a 4.198144 0.524768 30.961312 0.524768 26.2384 4.722912 22.565024 6.297216 9.445824 6.297216 6.821984 4.722912
+segment b 34.10992 5.24768 34.10992 16.792576 33.060384 21.515488 31.48608 22.565024 28.86224 20.99072 28.337472 18.36688 30.436544 10.49536
+segment c 30.961312 26.2384 33.060384 27.812704 33.060384 34.634688 31.48608 45.130048 29.387008 42.506208 27.812704 32.010848 28.337472 28.86224
+segment d 3.673376 47.753888 7.87152 43.555744 11.544896 41.98144 22.565024 41.98144 25.713632 43.555744 28.86224 47.753888
+segment e 0.524768 44.080512 0.524768 32.010848 2.099072 27.287936 4.198144 26.763168 6.297216 28.86224 6.821984 31.48608 4.198144 39.882368
+segment f 3.148608 22.040256 1.574304 19.941184 2.099072 11.544896 3.673376 4.722912 6.297216 9.970592 7.87152 17.842112 6.297216 20.99072 4.722912 22.040256
+segment g 6.297216 24.139328 9.445824 21.515488 11.020128 21.515488 14.168736 22.565024 15.218272 24.664096 12.594432 26.763168 9.445824 27.287936
+segment h 19.941184 23.61456 22.040256 21.515488 26.2384 21.515488 29.387008 23.089792 30.436544 24.664096 27.812704 26.763168 24.664096 27.287936 22.040256 26.2384
+segment i 14.168736 8.396288 19.941184 8.396288 19.416416 13.1192 17.842112 18.36688 15.74304 18.36688 14.693504 14.693504
+segment j 11.544896 40.407136 15.218272 28.86224 16.792576 27.287936 17.317344 32.010848 18.891648 40.407136
+segment k 20.465952 17.317344 20.99072 14.168736 23.089792 11.020128 29.911776 6.297216 27.812704 12.069664 25.188864 16.792576 22.565024 19.416416 20.465952 18.891648
+segment l 7.87152 7.87152 11.020128 9.970592 12.594432 12.594432 13.1192 17.842112 12.594432 19.941184 10.49536 18.36688 8.921056 15.218272
+segment m 19.416416 28.86224 25.713632 32.535616 27.287936 36.208992 28.86224 42.506208 24.139328 39.3576 20.99072 35.684224
+segment n 4.722912 42.506208 7.346752 35.684224 9.445824 31.48608 13.643968 28.86224 11.544896 35.159456 9.445824 39.3576
+segment o 40.407136 40.931904 41.456672 38.832832 44.080512 38.308064 46.704352 39.882368 47.22912 42.506208 45.654816 45.130048 43.030976 45.654816 40.407136 44.080512
+segment p 40.407136 46.704352 42.506208 47.753888 44.60528 47.22912 43.030976 49.85296 40.407136 51.952032 37.258528 53.001568 39.3576 49.85296
+segment q 41.456672 8.921056 42.506208 6.821984 45.130048 6.297216 47.22912 7.87152 47.753888 9.970592 46.179584 12.594432 43.555744 13.1192 41.456672 11.544896
+annunciator 0 85.109792 159.581184 37.783296 17.842112 19.154032 medium yscale 1.18 "BAT"
+annunciator 1 143.096656 159.581184 55.10064 17.842112 19.154032 medium yscale 1.18 "USER"
+annunciator 2 237.81728 159.581184 13.643968 17.842112 19.154032 medium yscale 1.18 "G"
+annunciator 3 259.070384 159.581184 40.407136 17.842112 19.154032 medium yscale 1.18 "RAD"
+annunciator 4 327.814992 159.581184 59.298784 17.842112 19.154032 medium yscale 1.18 "SHIFT"
+annunciator 5 415.451248 159.581184 13.1192 17.842112 19.154032 medium yscale 1.18 "0"
+annunciator 6 437.491504 159.581184 9.970592 17.842112 19.154032 medium yscale 1.18 "1"
+annunciator 7 456.90792 159.581184 12.069664 17.842112 19.154032 medium yscale 1.18 "2"
+annunciator 8 479.472944 159.581184 13.1192 17.842112 19.154032 medium yscale 1.18 "3"
+annunciator 9 500.463664 159.581184 13.1192 17.842112 19.154032 medium yscale 1.18 "4"
+annunciator 10 533.524048 159.581184 58.249248 17.842112 19.154032 medium yscale 1.18 "PRGM"
+annunciator 11 620.635536 159.581184 68.744608 17.842112 19.154032 medium yscale 1.18 "ALPHA"
+
+stretch-anchor 189 257
+rect 54 232 270 51 radius 3 gradient #100f12 #1c1a1d
+rect 56 235 266 44 fill #181719
+stretch-anchor none
+stretch-anchor 189 257
+key 1 58.5 239.5 124 35 cover 54 227 270 60 travel 0
+key 2 196.5 239.5 124 35 cover 54 227 270 60 travel 0
+rect 60 239.5 258 35 radius 3 gradient #635f61 #454244 stroke #252326 1
+rect 177 240.5 24 33 gradient #494649 #343134 horizontal
+rect 62 271.5 254 2 radius 1 fill #363334
+text 120.5 255 23.731715 white center "ON"
+text 258.5 255 23.731715 white center "USER"
+when key 1 1 rect 56 235 266 44 fill #181719
+when key 1 1 rect 57 239.5 258 35 radius 3 gradient #635f61 #454244 stroke #252326 1
+when key 1 1 rect 174 240.5 24 33 gradient #494649 #343134 horizontal
+when key 1 1 rect 59 271.5 254 2 radius 1 fill #363334
+when key 1 1 text 117.5 255 23.731715 white center "ON"
+when key 1 1 text 255.5 255 23.731715 white center "USER"
+when key 2 1 rect 56 235 266 44 fill #181719
+when key 2 1 rect 63 239.5 258 35 radius 3 gradient #635f61 #454244 stroke #252326 1
+when key 2 1 rect 180 240.5 24 33 gradient #494649 #343134 horizontal
+when key 2 1 rect 65 271.5 254 2 radius 1 fill #363334
+when key 2 1 text 123.5 255 23.731715 white center "ON"
+when key 2 1 text 261.5 255 23.731715 white center "USER"
+stretch-anchor none
+stretch-anchor 591 257
+rect 456 232 270 51 radius 3 gradient #100f12 #1c1a1d
+rect 458 235 266 44 fill #181719
+stretch-anchor none
+stretch-anchor 591 257
+key 3 459.5 239.5 124 35 cover 456 227 270 60 travel 0
+key 4 597.5 239.5 124 35 cover 456 227 270 60 travel 0
+rect 462 239.5 258 35 radius 3 gradient #635f61 #454244 stroke #252326 1
+rect 579 240.5 24 33 gradient #494649 #343134 horizontal
+rect 464 271.5 254 2 radius 1 fill #363334
+text 521.5 255 23.731715 white center "PRGM"
+text 659.5 255 23.731715 white center "ALPHA"
+when key 3 1 rect 458 235 266 44 fill #181719
+when key 3 1 rect 459 239.5 258 35 radius 3 gradient #635f61 #454244 stroke #252326 1
+when key 3 1 rect 576 240.5 24 33 gradient #494649 #343134 horizontal
+when key 3 1 rect 461 271.5 254 2 radius 1 fill #363334
+when key 3 1 text 518.5 255 23.731715 white center "PRGM"
+when key 3 1 text 656.5 255 23.731715 white center "ALPHA"
+when key 4 1 rect 458 235 266 44 fill #181719
+when key 4 1 rect 465 239.5 258 35 radius 3 gradient #635f61 #454244 stroke #252326 1
+when key 4 1 rect 582 240.5 24 33 gradient #494649 #343134 horizontal
+when key 4 1 rect 467 271.5 254 2 radius 1 fill #363334
+when key 4 1 text 524.5 255 23.731715 white center "PRGM"
+when key 4 1 text 662.5 255 23.731715 white center "ALPHA"
+stretch-anchor none
+
+stretch-anchor none
+key 11 104.5 400 81 70 cover 88.5 357 113 131 travel -3
+rect 100 395.5 90 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 11 0 rect 104.5 400 81 70 radius 7 fill #191819
+when key 11 0 rect 105.5 402 79 5 radius 3 fill #393638
+when key 11 0 rect 105.5 403 2.3 64 radius 1 fill #100f11
+when key 11 0 rect 182.2 403 2.3 64 radius 1 fill #302d2e
+when key 11 0 rect 105.5 445 79 25 radius 4 fill #2b2827
+when key 11 0 text 145 457.5 18.6821 blue center bold uniform 145.065 457.5 "A"
+when key 11 1 rect 104.5 400 81 73 radius 7 fill #181718
+when key 11 1 rect 105.5 402 79 5 radius 3 fill #363335
+when key 11 1 rect 105.5 403 2.3 64 radius 1 fill #0f0e10
+when key 11 1 rect 182.2 403 2.3 64 radius 1 fill #2d2a2b
+when key 11 1 rect 105.5 445 79 28 radius 4 fill #302c2b
+when key 11 1 text 145 458.25 18.6821 blue center bold yscale 1.110138 uniform 145.065 458.25 "A"
+stretch-anchor none
+
+stretch-anchor none
+key 12 227 400 81 70 cover 211 357 113 131 travel -3
+rect 222.5 395.5 90 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 12 0 rect 227 400 81 70 radius 7 fill #191819
+when key 12 0 rect 228 402 79 5 radius 3 fill #393638
+when key 12 0 rect 228 403 2.3 64 radius 1 fill #100f11
+when key 12 0 rect 304.7 403 2.3 64 radius 1 fill #302d2e
+when key 12 0 rect 228 445 79 25 radius 4 fill #2b2827
+when key 12 0 text 267.5 457.5 18.6821 blue center bold uniform 267.743 457.5 "B"
+when key 12 1 rect 227 400 81 73 radius 7 fill #181718
+when key 12 1 rect 228 402 79 5 radius 3 fill #363335
+when key 12 1 rect 228 403 2.3 64 radius 1 fill #0f0e10
+when key 12 1 rect 304.7 403 2.3 64 radius 1 fill #2d2a2b
+when key 12 1 rect 228 445 79 28 radius 4 fill #302c2b
+when key 12 1 text 267.5 458.25 18.6821 blue center bold yscale 1.110138 uniform 267.743 458.25 "B"
+stretch-anchor none
+
+stretch-anchor none
+key 13 349.5 400 81 70 cover 333.5 357 113 131 travel -3
+rect 345 395.5 90 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 13 0 rect 349.5 400 81 70 radius 7 fill #191819
+when key 13 0 rect 350.5 402 79 5 radius 3 fill #393638
+when key 13 0 rect 350.5 403 2.3 64 radius 1 fill #100f11
+when key 13 0 rect 427.2 403 2.3 64 radius 1 fill #302d2e
+when key 13 0 rect 350.5 445 79 25 radius 4 fill #2b2827
+when key 13 0 text 390 457.5 18.6821 blue center bold uniform 390.065 457.5 "C"
+when key 13 1 rect 349.5 400 81 73 radius 7 fill #181718
+when key 13 1 rect 350.5 402 79 5 radius 3 fill #363335
+when key 13 1 rect 350.5 403 2.3 64 radius 1 fill #0f0e10
+when key 13 1 rect 427.2 403 2.3 64 radius 1 fill #2d2a2b
+when key 13 1 rect 350.5 445 79 28 radius 4 fill #302c2b
+when key 13 1 text 390 458.25 18.6821 blue center bold yscale 1.110138 uniform 390.065 458.25 "C"
+stretch-anchor none
+
+stretch-anchor none
+key 14 472 400 81 70 cover 456 357 113 131 travel -3
+rect 467.5 395.5 90 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 14 0 rect 472 400 81 70 radius 7 fill #191819
+when key 14 0 rect 473 402 79 5 radius 3 fill #393638
+when key 14 0 rect 473 403 2.3 64 radius 1 fill #100f11
+when key 14 0 rect 549.7 403 2.3 64 radius 1 fill #302d2e
+when key 14 0 rect 473 445 79 25 radius 4 fill #2b2827
+when key 14 0 text 512.5 457.5 18.6821 blue center bold uniform 512.836 457.5 "D"
+when key 14 1 rect 472 400 81 73 radius 7 fill #181718
+when key 14 1 rect 473 402 79 5 radius 3 fill #363335
+when key 14 1 rect 473 403 2.3 64 radius 1 fill #0f0e10
+when key 14 1 rect 549.7 403 2.3 64 radius 1 fill #2d2a2b
+when key 14 1 rect 473 445 79 28 radius 4 fill #302c2b
+when key 14 1 text 512.5 458.25 18.6821 blue center bold yscale 1.110138 uniform 512.836 458.25 "D"
+stretch-anchor none
+
+stretch-anchor none
+key 15 594.5 400 81 70 cover 578.5 357 113 131 travel -3
+rect 590 395.5 90 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 15 0 rect 594.5 400 81 70 radius 7 fill #191819
+when key 15 0 rect 595.5 402 79 5 radius 3 fill #393638
+when key 15 0 rect 595.5 403 2.3 64 radius 1 fill #100f11
+when key 15 0 rect 672.2 403 2.3 64 radius 1 fill #302d2e
+when key 15 0 rect 595.5 445 79 25 radius 4 fill #2b2827
+when key 15 0 text 635 457.5 18.6821 blue center bold uniform 635.336 457.5 "E"
+when key 15 1 rect 594.5 400 81 73 radius 7 fill #181718
+when key 15 1 rect 595.5 402 79 5 radius 3 fill #363335
+when key 15 1 rect 595.5 403 2.3 64 radius 1 fill #0f0e10
+when key 15 1 rect 672.2 403 2.3 64 radius 1 fill #2d2a2b
+when key 15 1 rect 595.5 445 79 28 radius 4 fill #302c2b
+when key 15 1 text 635 458.25 18.6821 blue center bold yscale 1.110138 uniform 635.336 458.25 "E"
+stretch-anchor none
+
+stretch-anchor none
+key 21 104.5 523 81 70 cover 88.5 480 113 131 travel -3
+rect 100 518.5 90 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 21 0 rect 104.5 523 81 70 radius 7 fill #191819
+when key 21 0 rect 105.5 525 79 5 radius 3 fill #393638
+when key 21 0 rect 105.5 526 2.3 64 radius 1 fill #100f11
+when key 21 0 rect 182.2 526 2.3 64 radius 1 fill #302d2e
+when key 21 0 rect 105.5 568 79 25 radius 4 fill #2b2827
+when key 21 0 text 145 580.5 18.6821 blue center bold uniform 145.458 580.5 "F"
+when key 21 1 rect 104.5 523 81 73 radius 7 fill #181718
+when key 21 1 rect 105.5 525 79 5 radius 3 fill #363335
+when key 21 1 rect 105.5 526 2.3 64 radius 1 fill #0f0e10
+when key 21 1 rect 182.2 526 2.3 64 radius 1 fill #2d2a2b
+when key 21 1 rect 105.5 568 79 28 radius 4 fill #302c2b
+when key 21 1 text 145 581.25 18.6821 blue center bold yscale 1.110138 uniform 145.458 581.25 "F"
+stretch-anchor none
+
+stretch-anchor none
+key 22 227 523 81 70 cover 211 480 113 131 travel -3
+rect 222.5 518.5 90 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 22 0 rect 227 523 81 70 radius 7 fill #191819
+when key 22 0 rect 228 525 79 5 radius 3 fill #393638
+when key 22 0 rect 228 526 2.3 64 radius 1 fill #100f11
+when key 22 0 rect 304.7 526 2.3 64 radius 1 fill #302d2e
+when key 22 0 rect 228 568 79 25 radius 4 fill #2b2827
+when key 22 0 text 267.5 580.5 18.6821 blue center bold uniform 267.266 580.5 "G"
+when key 22 1 rect 227 523 81 73 radius 7 fill #181718
+when key 22 1 rect 228 525 79 5 radius 3 fill #363335
+when key 22 1 rect 228 526 2.3 64 radius 1 fill #0f0e10
+when key 22 1 rect 304.7 526 2.3 64 radius 1 fill #2d2a2b
+when key 22 1 rect 228 568 79 28 radius 4 fill #302c2b
+when key 22 1 text 267.5 581.25 18.6821 blue center bold yscale 1.110138 uniform 267.266 581.25 "G"
+stretch-anchor none
+
+stretch-anchor none
+key 23 349.5 523 81 70 cover 333.5 480 113 131 travel -3
+rect 345 518.5 90 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 23 0 rect 349.5 523 81 70 radius 7 fill #191819
+when key 23 0 rect 350.5 525 79 5 radius 3 fill #393638
+when key 23 0 rect 350.5 526 2.3 64 radius 1 fill #100f11
+when key 23 0 rect 427.2 526 2.3 64 radius 1 fill #302d2e
+when key 23 0 rect 350.5 568 79 25 radius 4 fill #2b2827
+when key 23 0 text 390 580.5 18.6821 blue center bold uniform 390.028 580.5 "H"
+when key 23 1 rect 349.5 523 81 73 radius 7 fill #181718
+when key 23 1 rect 350.5 525 79 5 radius 3 fill #363335
+when key 23 1 rect 350.5 526 2.3 64 radius 1 fill #0f0e10
+when key 23 1 rect 427.2 526 2.3 64 radius 1 fill #2d2a2b
+when key 23 1 rect 350.5 568 79 28 radius 4 fill #302c2b
+when key 23 1 text 390 581.25 18.6821 blue center bold yscale 1.110138 uniform 390.028 581.25 "H"
+stretch-anchor none
+
+stretch-anchor none
+key 24 472 523 81 70 cover 456 480 113 131 travel -3
+rect 467.5 518.5 90 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 24 0 rect 472 523 81 70 radius 7 fill #191819
+when key 24 0 rect 473 525 79 5 radius 3 fill #393638
+when key 24 0 rect 473 526 2.3 64 radius 1 fill #100f11
+when key 24 0 rect 549.7 526 2.3 64 radius 1 fill #302d2e
+when key 24 0 rect 473 568 79 25 radius 4 fill #2b2827
+when key 24 0 text 512.5 580.5 18.6821 blue center bold uniform 512.5 580.5 ""
+when key 24 1 rect 472 523 81 73 radius 7 fill #181718
+when key 24 1 rect 473 525 79 5 radius 3 fill #363335
+when key 24 1 rect 473 526 2.3 64 radius 1 fill #0f0e10
+when key 24 1 rect 549.7 526 2.3 64 radius 1 fill #2d2a2b
+when key 24 1 rect 473 568 79 28 radius 4 fill #302c2b
+when key 24 1 text 512.5 581.25 18.6821 blue center bold yscale 1.110138 uniform 512.5 581.25 ""
+stretch-anchor none
+
+stretch-anchor none
+key 25 594.5 523 81 70 cover 578.5 480 113 131 travel -3
+rect 590 518.5 90 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 25 0 rect 594.5 523 81 70 radius 7 fill #191819
+when key 25 0 rect 595.5 525 79 5 radius 3 fill #393638
+when key 25 0 rect 595.5 526 2.3 64 radius 1 fill #100f11
+when key 25 0 rect 672.2 526 2.3 64 radius 1 fill #302d2e
+when key 25 0 rect 595.5 568 79 25 radius 4 fill #2b2827
+when key 25 0 text 635 580.5 18.6821 blue center bold uniform 634.57 580.612 "J"
+when key 25 1 rect 594.5 523 81 73 radius 7 fill #181718
+when key 25 1 rect 595.5 525 79 5 radius 3 fill #363335
+when key 25 1 rect 595.5 526 2.3 64 radius 1 fill #0f0e10
+when key 25 1 rect 672.2 526 2.3 64 radius 1 fill #2d2a2b
+when key 25 1 rect 595.5 568 79 28 radius 4 fill #302c2b
+when key 25 1 text 635 581.25 18.6821 blue center bold yscale 1.110138 uniform 634.57 581.374 "J"
+stretch-anchor none
+
+stretch-anchor none
+key 31 104.5 646 81 70 cover 88.5 603 113 131 travel -3
+rect 100 641.5 90 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 31 0 rect 104.5 646 81 70 radius 7 fill #c78a36
+when key 31 0 rect 105.5 648 79 5 radius 3 fill #edb868
+when key 31 0 rect 105.5 649 2.3 64 radius 1 fill #654219
+when key 31 0 rect 182.2 649 2.3 64 radius 1 fill #d79a49
+when key 31 0 rect 105.5 691 79 25 radius 4 fill #b17930
+when key 31 1 rect 104.5 646 81 73 radius 7 fill #bb8233
+when key 31 1 rect 105.5 648 79 5 radius 3 fill #dfad62
+when key 31 1 rect 105.5 649 2.3 64 radius 1 fill #5f3e18
+when key 31 1 rect 182.2 649 2.3 64 radius 1 fill #ca9145
+when key 31 1 rect 105.5 691 79 28 radius 4 fill #a6722d
+stretch-anchor none
+
+stretch-anchor none
+key 32 227 646 81 70 cover 211 603 113 131 travel -3
+rect 222.5 641.5 90 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 32 0 rect 227 646 81 70 radius 7 fill #191819
+when key 32 0 rect 228 648 79 5 radius 3 fill #393638
+when key 32 0 rect 228 649 2.3 64 radius 1 fill #100f11
+when key 32 0 rect 304.7 649 2.3 64 radius 1 fill #302d2e
+when key 32 0 rect 228 691 79 25 radius 4 fill #2b2827
+when key 32 0 text 267.5 703.5 18.6821 blue center bold uniform 268.145 703.5 "K"
+when key 32 1 rect 227 646 81 73 radius 7 fill #181718
+when key 32 1 rect 228 648 79 5 radius 3 fill #363335
+when key 32 1 rect 228 649 2.3 64 radius 1 fill #0f0e10
+when key 32 1 rect 304.7 649 2.3 64 radius 1 fill #2d2a2b
+when key 32 1 rect 228 691 79 28 radius 4 fill #302c2b
+when key 32 1 text 267.5 704.25 18.6821 blue center bold yscale 1.110138 uniform 268.145 704.25 "K"
+stretch-anchor none
+
+stretch-anchor none
+key 33 349.5 646 81 70 cover 333.5 603 113 131 travel -3
+rect 345 641.5 90 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 33 0 rect 349.5 646 81 70 radius 7 fill #191819
+when key 33 0 rect 350.5 648 79 5 radius 3 fill #393638
+when key 33 0 rect 350.5 649 2.3 64 radius 1 fill #100f11
+when key 33 0 rect 427.2 649 2.3 64 radius 1 fill #302d2e
+when key 33 0 rect 350.5 691 79 25 radius 4 fill #2b2827
+when key 33 0 text 390 703.5 18.6821 blue center bold uniform 390.448 703.5 "L"
+when key 33 1 rect 349.5 646 81 73 radius 7 fill #181718
+when key 33 1 rect 350.5 648 79 5 radius 3 fill #363335
+when key 33 1 rect 350.5 649 2.3 64 radius 1 fill #0f0e10
+when key 33 1 rect 427.2 649 2.3 64 radius 1 fill #2d2a2b
+when key 33 1 rect 350.5 691 79 28 radius 4 fill #302c2b
+when key 33 1 text 390 704.25 18.6821 blue center bold yscale 1.110138 uniform 390.448 704.25 "L"
+stretch-anchor none
+
+stretch-anchor none
+key 34 472 646 81 70 cover 456 603 113 131 travel -3
+rect 467.5 641.5 90 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 34 0 rect 472 646 81 70 radius 7 fill #191819
+when key 34 0 rect 473 648 79 5 radius 3 fill #393638
+when key 34 0 rect 473 649 2.3 64 radius 1 fill #100f11
+when key 34 0 rect 549.7 649 2.3 64 radius 1 fill #302d2e
+when key 34 0 rect 473 691 79 25 radius 4 fill #2b2827
+when key 34 0 text 512.5 703.5 18.6821 blue center bold uniform 512.584 703.5 "M"
+when key 34 1 rect 472 646 81 73 radius 7 fill #181718
+when key 34 1 rect 473 648 79 5 radius 3 fill #363335
+when key 34 1 rect 473 649 2.3 64 radius 1 fill #0f0e10
+when key 34 1 rect 549.7 649 2.3 64 radius 1 fill #2d2a2b
+when key 34 1 rect 473 691 79 28 radius 4 fill #302c2b
+when key 34 1 text 512.5 704.25 18.6821 blue center bold yscale 1.110138 uniform 512.584 704.25 "M"
+stretch-anchor none
+
+stretch-anchor none
+key 35 594.5 646 81 70 cover 578.5 603 113 131 travel -3
+rect 590 641.5 90 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 35 0 rect 594.5 646 81 70 radius 7 fill #191819
+when key 35 0 rect 595.5 648 79 5 radius 3 fill #393638
+when key 35 0 rect 595.5 649 2.3 64 radius 1 fill #100f11
+when key 35 0 rect 672.2 649 2.3 64 radius 1 fill #302d2e
+when key 35 0 rect 595.5 691 79 25 radius 4 fill #2b2827
+when key 35 1 rect 594.5 646 81 73 radius 7 fill #181718
+when key 35 1 rect 595.5 648 79 5 radius 3 fill #363335
+when key 35 1 rect 595.5 649 2.3 64 radius 1 fill #0f0e10
+when key 35 1 rect 672.2 649 2.3 64 radius 1 fill #2d2a2b
+when key 35 1 rect 595.5 691 79 28 radius 4 fill #302c2b
+stretch-anchor none
+
+stretch-anchor none
+key 41 104.5 769 203.5 70 cover 88.5 726 235.5 131 travel -3
+rect 100 764.5 212.5 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 41 0 rect 104.5 769 203.5 70 radius 7 fill #191819
+when key 41 0 rect 105.5 771 201.5 5 radius 3 fill #393638
+when key 41 0 rect 105.5 772 2.3 64 radius 1 fill #100f11
+when key 41 0 rect 304.7 772 2.3 64 radius 1 fill #302d2e
+when key 41 0 rect 105.5 814 201.5 25 radius 4 fill #2b2827
+when key 41 0 text 206.25 826.5 18.6821 blue center bold uniform 206.315 826.5 "N"
+when key 41 1 rect 104.5 769 203.5 73 radius 7 fill #181718
+when key 41 1 rect 105.5 771 201.5 5 radius 3 fill #363335
+when key 41 1 rect 105.5 772 2.3 64 radius 1 fill #0f0e10
+when key 41 1 rect 304.7 772 2.3 64 radius 1 fill #2d2a2b
+when key 41 1 rect 105.5 814 201.5 28 radius 4 fill #302c2b
+when key 41 1 text 206.25 827.25 18.6821 blue center bold yscale 1.110138 uniform 206.315 827.25 "N"
+stretch-anchor none
+
+stretch-anchor none
+key 42 349.5 769 81 70 cover 333.5 726 113 131 travel -3
+rect 345 764.5 90 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 42 0 rect 349.5 769 81 70 radius 7 fill #191819
+when key 42 0 rect 350.5 771 79 5 radius 3 fill #393638
+when key 42 0 rect 350.5 772 2.3 64 radius 1 fill #100f11
+when key 42 0 rect 427.2 772 2.3 64 radius 1 fill #302d2e
+when key 42 0 rect 350.5 814 79 25 radius 4 fill #2b2827
+when key 42 0 text 390 826.5 18.6821 blue center bold uniform 390.037 826.5 "O"
+when key 42 1 rect 349.5 769 81 73 radius 7 fill #181718
+when key 42 1 rect 350.5 771 79 5 radius 3 fill #363335
+when key 42 1 rect 350.5 772 2.3 64 radius 1 fill #0f0e10
+when key 42 1 rect 427.2 772 2.3 64 radius 1 fill #2d2a2b
+when key 42 1 rect 350.5 814 79 28 radius 4 fill #302c2b
+when key 42 1 text 390 827.25 18.6821 blue center bold yscale 1.110138 uniform 390.037 827.25 "O"
+stretch-anchor none
+
+stretch-anchor none
+key 43 472 769 81 70 cover 456 726 113 131 travel -3
+rect 467.5 764.5 90 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 43 0 rect 472 769 81 70 radius 7 fill #191819
+when key 43 0 rect 473 771 79 5 radius 3 fill #393638
+when key 43 0 rect 473 772 2.3 64 radius 1 fill #100f11
+when key 43 0 rect 549.7 772 2.3 64 radius 1 fill #302d2e
+when key 43 0 rect 473 814 79 25 radius 4 fill #2b2827
+when key 43 0 text 512.5 826.5 18.6821 blue center bold uniform 512.892 826.5 "P"
+when key 43 1 rect 472 769 81 73 radius 7 fill #181718
+when key 43 1 rect 473 771 79 5 radius 3 fill #363335
+when key 43 1 rect 473 772 2.3 64 radius 1 fill #0f0e10
+when key 43 1 rect 549.7 772 2.3 64 radius 1 fill #2d2a2b
+when key 43 1 rect 473 814 79 28 radius 4 fill #302c2b
+when key 43 1 text 512.5 827.25 18.6821 blue center bold yscale 1.110138 uniform 512.892 827.25 "P"
+stretch-anchor none
+
+stretch-anchor none
+key 44 594.5 769 81 70 cover 578.5 726 113 131 travel -3
+rect 590 764.5 90 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 44 0 rect 594.5 769 81 70 radius 7 fill #191819
+when key 44 0 rect 595.5 771 79 5 radius 3 fill #393638
+when key 44 0 rect 595.5 772 2.3 64 radius 1 fill #100f11
+when key 44 0 rect 672.2 772 2.3 64 radius 1 fill #302d2e
+when key 44 0 rect 595.5 814 79 25 radius 4 fill #2b2827
+when key 44 1 rect 594.5 769 81 73 radius 7 fill #181718
+when key 44 1 rect 595.5 771 79 5 radius 3 fill #363335
+when key 44 1 rect 595.5 772 2.3 64 radius 1 fill #0f0e10
+when key 44 1 rect 672.2 772 2.3 64 radius 1 fill #2d2a2b
+when key 44 1 rect 595.5 814 79 28 radius 4 fill #302c2b
+stretch-anchor none
+
+stretch-anchor none
+key 51 104.5 892 81 70 cover 88.5 849 113 131 travel -3
+rect 100 887.5 90 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 51 0 rect 104.5 892 81 70 radius 7 fill #191819
+when key 51 0 rect 105.5 894 79 5 radius 3 fill #393638
+when key 51 0 rect 105.5 895 2.3 64 radius 1 fill #100f11
+when key 51 0 rect 182.2 895 2.3 64 radius 1 fill #302d2e
+when key 51 0 rect 105.5 937 79 25 radius 4 fill #2b2827
+tag key-legend
+when key 51 0 text 145 912.132893 50.386055 white center bold uniform 145 917.902 "−"
+tag none
+when key 51 0 text 145 949.5 18.6821 blue center bold uniform 145.093 949.79 "Q"
+when key 51 1 rect 104.5 892 81 73 radius 7 fill #181718
+when key 51 1 rect 105.5 894 79 5 radius 3 fill #363335
+when key 51 1 rect 105.5 895 2.3 64 radius 1 fill #0f0e10
+when key 51 1 rect 182.2 895 2.3 64 radius 1 fill #2d2a2b
+when key 51 1 rect 105.5 937 79 28 radius 4 fill #302c2b
+tag key-legend
+when key 51 1 text 145 912.132893 50.386055 white center bold uniform 145 917.902 "−"
+tag none
+when key 51 1 text 145 950.25 18.6821 blue center bold yscale 1.110138 uniform 145.093 950.571 "Q"
+stretch-anchor none
+
+stretch-anchor none
+key 52 259 892 90 70 cover 243 849 122 131 travel -3
+rect 254.5 887.5 99 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 52 0 rect 259 892 90 70 radius 7 fill #191819
+when key 52 0 rect 260 894 88 5 radius 3 fill #393638
+when key 52 0 rect 260 895 2.3 64 radius 1 fill #100f11
+when key 52 0 rect 345.7 895 2.3 64 radius 1 fill #302d2e
+when key 52 0 rect 260 937 88 25 radius 4 fill #2b2827
+tag key-legend
+when key 52 0 text 304 917 36.567884 white center bold uniform 304.018 917.366 "7"
+tag none
+when key 52 0 text 304 949.5 18.6821 blue center bold uniform 304.327 949.5 "R"
+when key 52 1 rect 259 892 90 73 radius 7 fill #181718
+when key 52 1 rect 260 894 88 5 radius 3 fill #363335
+when key 52 1 rect 260 895 2.3 64 radius 1 fill #0f0e10
+when key 52 1 rect 345.7 895 2.3 64 radius 1 fill #2d2a2b
+when key 52 1 rect 260 937 88 28 radius 4 fill #302c2b
+tag key-legend
+when key 52 1 text 304 917 36.567884 white center bold uniform 304.018 917.366 "7"
+tag none
+when key 52 1 text 304 950.25 18.6821 blue center bold yscale 1.110138 uniform 304.327 950.25 "R"
+stretch-anchor none
+
+stretch-anchor none
+key 53 421 892 90 70 cover 405 849 122 131 travel -3
+rect 416.5 887.5 99 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 53 0 rect 421 892 90 70 radius 7 fill #191819
+when key 53 0 rect 422 894 88 5 radius 3 fill #393638
+when key 53 0 rect 422 895 2.3 64 radius 1 fill #100f11
+when key 53 0 rect 507.7 895 2.3 64 radius 1 fill #302d2e
+when key 53 0 rect 422 937 88 25 radius 4 fill #2b2827
+tag key-legend
+when key 53 0 text 466 917 36.567884 white center bold uniform 465.835 917.256 "8"
+tag none
+when key 53 0 text 466 949.5 18.6821 blue center bold uniform 465.981 949.5 "S"
+when key 53 1 rect 421 892 90 73 radius 7 fill #181718
+when key 53 1 rect 422 894 88 5 radius 3 fill #363335
+when key 53 1 rect 422 895 2.3 64 radius 1 fill #0f0e10
+when key 53 1 rect 507.7 895 2.3 64 radius 1 fill #2d2a2b
+when key 53 1 rect 422 937 88 28 radius 4 fill #302c2b
+tag key-legend
+when key 53 1 text 466 917 36.567884 white center bold uniform 465.835 917.256 "8"
+tag none
+when key 53 1 text 466 950.25 18.6821 blue center bold yscale 1.110138 uniform 465.981 950.25 "S"
+stretch-anchor none
+
+stretch-anchor none
+key 54 583 892 90 70 cover 567 849 122 131 travel -3
+rect 578.5 887.5 99 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 54 0 rect 583 892 90 70 radius 7 fill #191819
+when key 54 0 rect 584 894 88 5 radius 3 fill #393638
+when key 54 0 rect 584 895 2.3 64 radius 1 fill #100f11
+when key 54 0 rect 669.7 895 2.3 64 radius 1 fill #302d2e
+when key 54 0 rect 584 937 88 25 radius 4 fill #2b2827
+tag key-legend
+when key 54 0 text 628 917 36.567884 white center bold uniform 627.781 917.256 "9"
+tag none
+when key 54 0 text 628 949.5 18.6821 blue center bold uniform 628.009 949.5 "T"
+when key 54 1 rect 583 892 90 73 radius 7 fill #181718
+when key 54 1 rect 584 894 88 5 radius 3 fill #363335
+when key 54 1 rect 584 895 2.3 64 radius 1 fill #0f0e10
+when key 54 1 rect 669.7 895 2.3 64 radius 1 fill #2d2a2b
+when key 54 1 rect 584 937 88 28 radius 4 fill #302c2b
+tag key-legend
+when key 54 1 text 628 917 36.567884 white center bold uniform 627.781 917.256 "9"
+tag none
+when key 54 1 text 628 950.25 18.6821 blue center bold yscale 1.110138 uniform 628.009 950.25 "T"
+stretch-anchor none
+
+stretch-anchor none
+key 61 104.5 1015 81 70 cover 88.5 972 113 131 travel -3
+rect 100 1010.5 90 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 61 0 rect 104.5 1015 81 70 radius 7 fill #191819
+when key 61 0 rect 105.5 1017 79 5 radius 3 fill #393638
+when key 61 0 rect 105.5 1018 2.3 64 radius 1 fill #100f11
+when key 61 0 rect 182.2 1018 2.3 64 radius 1 fill #302d2e
+when key 61 0 rect 105.5 1060 79 25 radius 4 fill #2b2827
+tag key-legend
+when key 61 0 text 145 1034.454844 56.441734 white center bold uniform 145 1040.92 "+"
+tag none
+when key 61 0 text 145 1072.5 18.6821 blue center bold uniform 145.075 1072.61 "U"
+when key 61 1 rect 104.5 1015 81 73 radius 7 fill #181718
+when key 61 1 rect 105.5 1017 79 5 radius 3 fill #363335
+when key 61 1 rect 105.5 1018 2.3 64 radius 1 fill #0f0e10
+when key 61 1 rect 182.2 1018 2.3 64 radius 1 fill #2d2a2b
+when key 61 1 rect 105.5 1060 79 28 radius 4 fill #302c2b
+tag key-legend
+when key 61 1 text 145 1034.454844 56.441734 white center bold uniform 145 1040.92 "+"
+tag none
+when key 61 1 text 145 1073.25 18.6821 blue center bold yscale 1.110138 uniform 145.075 1073.37 "U"
+stretch-anchor none
+
+stretch-anchor none
+key 62 259 1015 90 70 cover 243 972 122 131 travel -3
+rect 254.5 1010.5 99 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 62 0 rect 259 1015 90 70 radius 7 fill #191819
+when key 62 0 rect 260 1017 88 5 radius 3 fill #393638
+when key 62 0 rect 260 1018 2.3 64 radius 1 fill #100f11
+when key 62 0 rect 345.7 1018 2.3 64 radius 1 fill #302d2e
+when key 62 0 rect 260 1060 88 25 radius 4 fill #2b2827
+tag key-legend
+when key 62 0 text 304 1040 36.567884 white center bold uniform 303.817 1040.37 "4"
+tag none
+when key 62 0 text 304 1072.5 18.6821 blue center bold uniform 304.037 1072.5 "V"
+when key 62 1 rect 259 1015 90 73 radius 7 fill #181718
+when key 62 1 rect 260 1017 88 5 radius 3 fill #363335
+when key 62 1 rect 260 1018 2.3 64 radius 1 fill #0f0e10
+when key 62 1 rect 345.7 1018 2.3 64 radius 1 fill #2d2a2b
+when key 62 1 rect 260 1060 88 28 radius 4 fill #302c2b
+tag key-legend
+when key 62 1 text 304 1040 36.567884 white center bold uniform 303.817 1040.37 "4"
+tag none
+when key 62 1 text 304 1073.25 18.6821 blue center bold yscale 1.110138 uniform 304.037 1073.25 "V"
+stretch-anchor none
+
+stretch-anchor none
+key 63 421 1015 90 70 cover 405 972 122 131 travel -3
+rect 416.5 1010.5 99 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 63 0 rect 421 1015 90 70 radius 7 fill #191819
+when key 63 0 rect 422 1017 88 5 radius 3 fill #393638
+when key 63 0 rect 422 1018 2.3 64 radius 1 fill #100f11
+when key 63 0 rect 507.7 1018 2.3 64 radius 1 fill #302d2e
+when key 63 0 rect 422 1060 88 25 radius 4 fill #2b2827
+tag key-legend
+when key 63 0 text 466 1040 36.567884 white center bold uniform 465.781 1040.53 "5"
+tag none
+when key 63 0 text 466 1072.5 18.6821 blue center bold uniform 466.009 1072.5 "W"
+when key 63 1 rect 421 1015 90 73 radius 7 fill #181718
+when key 63 1 rect 422 1017 88 5 radius 3 fill #363335
+when key 63 1 rect 422 1018 2.3 64 radius 1 fill #0f0e10
+when key 63 1 rect 507.7 1018 2.3 64 radius 1 fill #2d2a2b
+when key 63 1 rect 422 1060 88 28 radius 4 fill #302c2b
+tag key-legend
+when key 63 1 text 466 1040 36.567884 white center bold uniform 465.781 1040.53 "5"
+tag none
+when key 63 1 text 466 1073.25 18.6821 blue center bold yscale 1.110138 uniform 466.009 1073.25 "W"
+stretch-anchor none
+
+stretch-anchor none
+key 64 583 1015 90 70 cover 567 972 122 131 travel -3
+rect 578.5 1010.5 99 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 64 0 rect 583 1015 90 70 radius 7 fill #191819
+when key 64 0 rect 584 1017 88 5 radius 3 fill #393638
+when key 64 0 rect 584 1018 2.3 64 radius 1 fill #100f11
+when key 64 0 rect 669.7 1018 2.3 64 radius 1 fill #302d2e
+when key 64 0 rect 584 1060 88 25 radius 4 fill #2b2827
+tag key-legend
+when key 64 0 text 628 1040 36.567884 white center bold uniform 627.909 1040.26 "6"
+tag none
+when key 64 0 text 628 1072.5 18.6821 blue center bold uniform 628.075 1072.5 "X"
+when key 64 1 rect 583 1015 90 73 radius 7 fill #181718
+when key 64 1 rect 584 1017 88 5 radius 3 fill #363335
+when key 64 1 rect 584 1018 2.3 64 radius 1 fill #0f0e10
+when key 64 1 rect 669.7 1018 2.3 64 radius 1 fill #2d2a2b
+when key 64 1 rect 584 1060 88 28 radius 4 fill #302c2b
+tag key-legend
+when key 64 1 text 628 1040 36.567884 white center bold uniform 627.909 1040.26 "6"
+tag none
+when key 64 1 text 628 1073.25 18.6821 blue center bold yscale 1.110138 uniform 628.075 1073.25 "X"
+stretch-anchor none
+
+stretch-anchor none
+key 71 104.5 1138 81 70 cover 88.5 1095 113 131 travel -3
+rect 100 1133.5 90 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 71 0 rect 104.5 1138 81 70 radius 7 fill #191819
+when key 71 0 rect 105.5 1140 79 5 radius 3 fill #393638
+when key 71 0 rect 105.5 1141 2.3 64 radius 1 fill #100f11
+when key 71 0 rect 182.2 1141 2.3 64 radius 1 fill #302d2e
+when key 71 0 rect 105.5 1183 79 25 radius 4 fill #2b2827
+tag key-legend
+when key 71 0 text 145 1157.712035 54.056872 white center bold uniform 145 1163.9 "×"
+tag none
+when key 71 0 text 145 1195.5 18.6821 blue center bold uniform 145.093 1195.5 "Y"
+when key 71 1 rect 104.5 1138 81 73 radius 7 fill #181718
+when key 71 1 rect 105.5 1140 79 5 radius 3 fill #363335
+when key 71 1 rect 105.5 1141 2.3 64 radius 1 fill #0f0e10
+when key 71 1 rect 182.2 1141 2.3 64 radius 1 fill #2d2a2b
+when key 71 1 rect 105.5 1183 79 28 radius 4 fill #302c2b
+tag key-legend
+when key 71 1 text 145 1157.712035 54.056872 white center bold uniform 145 1163.9 "×"
+tag none
+when key 71 1 text 145 1196.25 18.6821 blue center bold yscale 1.110138 uniform 145.093 1196.25 "Y"
+stretch-anchor none
+
+stretch-anchor none
+key 72 259 1138 90 70 cover 243 1095 122 131 travel -3
+rect 254.5 1133.5 99 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 72 0 rect 259 1138 90 70 radius 7 fill #191819
+when key 72 0 rect 260 1140 88 5 radius 3 fill #393638
+when key 72 0 rect 260 1141 2.3 64 radius 1 fill #100f11
+when key 72 0 rect 345.7 1141 2.3 64 radius 1 fill #302d2e
+when key 72 0 rect 260 1183 88 25 radius 4 fill #2b2827
+tag key-legend
+when key 72 0 text 304 1163 36.567884 white center bold uniform 301.989 1163.37 "1"
+tag none
+when key 72 0 text 304 1195.5 18.6821 blue center bold uniform 303.972 1195.5 "Z"
+when key 72 1 rect 259 1138 90 73 radius 7 fill #181718
+when key 72 1 rect 260 1140 88 5 radius 3 fill #363335
+when key 72 1 rect 260 1141 2.3 64 radius 1 fill #0f0e10
+when key 72 1 rect 345.7 1141 2.3 64 radius 1 fill #2d2a2b
+when key 72 1 rect 260 1183 88 28 radius 4 fill #302c2b
+tag key-legend
+when key 72 1 text 304 1163 36.567884 white center bold uniform 301.989 1163.37 "1"
+tag none
+when key 72 1 text 304 1196.25 18.6821 blue center bold yscale 1.110138 uniform 303.972 1196.25 "Z"
+stretch-anchor none
+
+stretch-anchor none
+key 73 421 1138 90 70 cover 405 1095 122 131 travel -3
+rect 416.5 1133.5 99 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 73 0 rect 421 1138 90 70 radius 7 fill #191819
+when key 73 0 rect 422 1140 88 5 radius 3 fill #393638
+when key 73 0 rect 422 1141 2.3 64 radius 1 fill #100f11
+when key 73 0 rect 507.7 1141 2.3 64 radius 1 fill #302d2e
+when key 73 0 rect 422 1183 88 25 radius 4 fill #2b2827
+tag key-legend
+when key 73 0 text 466 1163 36.567884 white center bold uniform 465.799 1163.09 "2"
+tag none
+when key 73 0 text 466 1195.5 18.6821 blue center bold uniform 466 1197.64 "="
+when key 73 1 rect 421 1138 90 73 radius 7 fill #181718
+when key 73 1 rect 422 1140 88 5 radius 3 fill #363335
+when key 73 1 rect 422 1141 2.3 64 radius 1 fill #0f0e10
+when key 73 1 rect 507.7 1141 2.3 64 radius 1 fill #2d2a2b
+when key 73 1 rect 422 1183 88 28 radius 4 fill #302c2b
+tag key-legend
+when key 73 1 text 466 1163 36.567884 white center bold uniform 465.799 1163.09 "2"
+tag none
+when key 73 1 text 466 1196.25 18.6821 blue center bold yscale 1.110138 uniform 466 1198.62 "="
+stretch-anchor none
+
+stretch-anchor none
+key 74 583 1138 90 70 cover 567 1095 122 131 travel -3
+rect 578.5 1133.5 99 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 74 0 rect 583 1138 90 70 radius 7 fill #191819
+when key 74 0 rect 584 1140 88 5 radius 3 fill #393638
+when key 74 0 rect 584 1141 2.3 64 radius 1 fill #100f11
+when key 74 0 rect 669.7 1141 2.3 64 radius 1 fill #302d2e
+when key 74 0 rect 584 1183 88 25 radius 4 fill #2b2827
+tag key-legend
+when key 74 0 text 628 1163 36.567884 white center bold uniform 627.799 1163.26 "3"
+tag none
+when key 74 0 text 628 1195.5 18.6821 blue center bold uniform 628.009 1195.36 "?"
+when key 74 1 rect 583 1138 90 73 radius 7 fill #181718
+when key 74 1 rect 584 1140 88 5 radius 3 fill #363335
+when key 74 1 rect 584 1141 2.3 64 radius 1 fill #0f0e10
+when key 74 1 rect 669.7 1141 2.3 64 radius 1 fill #2d2a2b
+when key 74 1 rect 584 1183 88 28 radius 4 fill #302c2b
+tag key-legend
+when key 74 1 text 628 1163 36.567884 white center bold uniform 627.799 1163.26 "3"
+tag none
+when key 74 1 text 628 1196.25 18.6821 blue center bold yscale 1.110138 uniform 628.009 1196.09 "?"
+stretch-anchor none
+
+stretch-anchor none
+key 81 104.5 1261 81 70 cover 88.5 1218 113 131 travel -3
+rect 100 1256.5 90 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 81 0 rect 104.5 1261 81 70 radius 7 fill #191819
+when key 81 0 rect 105.5 1263 79 5 radius 3 fill #393638
+when key 81 0 rect 105.5 1264 2.3 64 radius 1 fill #100f11
+when key 81 0 rect 182.2 1264 2.3 64 radius 1 fill #302d2e
+when key 81 0 rect 105.5 1306 79 25 radius 4 fill #2b2827
+tag key-legend
+when key 81 0 text 145 1280.899083 52.396821 white center bold uniform 145 1286.9 "÷"
+tag none
+when key 81 0 text 145 1318.5 18.6821 blue center bold uniform 145.009 1320.45 ":"
+when key 81 1 rect 104.5 1261 81 73 radius 7 fill #181718
+when key 81 1 rect 105.5 1263 79 5 radius 3 fill #363335
+when key 81 1 rect 105.5 1264 2.3 64 radius 1 fill #0f0e10
+when key 81 1 rect 182.2 1264 2.3 64 radius 1 fill #2d2a2b
+when key 81 1 rect 105.5 1306 79 28 radius 4 fill #302c2b
+tag key-legend
+when key 81 1 text 145 1280.899083 52.396821 white center bold uniform 145 1286.9 "÷"
+tag none
+when key 81 1 text 145 1319.25 18.6821 blue center bold yscale 1.110138 uniform 145.009 1321.42 ":"
+stretch-anchor none
+
+stretch-anchor none
+key 82 259 1261 90 70 cover 243 1218 122 131 travel -3
+rect 254.5 1256.5 99 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 82 0 rect 259 1261 90 70 radius 7 fill #191819
+when key 82 0 rect 260 1263 88 5 radius 3 fill #393638
+when key 82 0 rect 260 1264 2.3 64 radius 1 fill #100f11
+when key 82 0 rect 345.7 1264 2.3 64 radius 1 fill #302d2e
+when key 82 0 rect 260 1306 88 25 radius 4 fill #2b2827
+tag key-legend
+when key 82 0 text 304 1286 36.567884 white center bold uniform 303.817 1286.26 "0"
+tag none
+when key 82 0 text 304 1318.5 18.6821 blue center bold uniform 303.897 1318.5 "SPACE"
+when key 82 1 rect 259 1261 90 73 radius 7 fill #181718
+when key 82 1 rect 260 1263 88 5 radius 3 fill #363335
+when key 82 1 rect 260 1264 2.3 64 radius 1 fill #0f0e10
+when key 82 1 rect 345.7 1264 2.3 64 radius 1 fill #2d2a2b
+when key 82 1 rect 260 1306 88 28 radius 4 fill #302c2b
+tag key-legend
+when key 82 1 text 304 1286 36.567884 white center bold uniform 303.817 1286.26 "0"
+tag none
+when key 82 1 text 304 1319.25 18.6821 blue center bold yscale 1.110138 uniform 303.897 1319.25 "SPACE"
+stretch-anchor none
+
+stretch-anchor none
+key 83 421 1261 90 70 cover 405 1218 122 131 travel -3
+rect 416.5 1256.5 99 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 83 0 rect 421 1261 90 70 radius 7 fill #191819
+when key 83 0 rect 422 1263 88 5 radius 3 fill #393638
+when key 83 0 rect 422 1264 2.3 64 radius 1 fill #100f11
+when key 83 0 rect 507.7 1264 2.3 64 radius 1 fill #302d2e
+when key 83 0 rect 422 1306 88 25 radius 4 fill #2b2827
+tag key-legend
+when key 83 0 text 466 1286 29.92768 white center bold uniform 466 1287.93 "•"
+tag none
+when key 83 0 text 466 1318.5 18.6821 blue center bold uniform 466 1325.57 ","
+when key 83 1 rect 421 1261 90 73 radius 7 fill #181718
+when key 83 1 rect 422 1263 88 5 radius 3 fill #363335
+when key 83 1 rect 422 1264 2.3 64 radius 1 fill #0f0e10
+when key 83 1 rect 507.7 1264 2.3 64 radius 1 fill #2d2a2b
+when key 83 1 rect 422 1306 88 28 radius 4 fill #302c2b
+tag key-legend
+when key 83 1 text 466 1286 29.92768 white center bold uniform 466 1287.93 "•"
+tag none
+when key 83 1 text 466 1319.25 18.6821 blue center bold yscale 1.110138 uniform 466 1327.1 ","
+stretch-anchor none
+
+stretch-anchor none
+key 84 583 1261 90 70 cover 567 1218 122 131 travel -3
+rect 578.5 1256.5 99 79 radius 10 gradient #121114 #242226 stroke #151417 1.5
+when key 84 0 rect 583 1261 90 70 radius 7 fill #191819
+when key 84 0 rect 584 1263 88 5 radius 3 fill #393638
+when key 84 0 rect 584 1264 2.3 64 radius 1 fill #100f11
+when key 84 0 rect 669.7 1264 2.3 64 radius 1 fill #302d2e
+when key 84 0 rect 584 1306 88 25 radius 4 fill #2b2827
+tag key-legend
+when key 84 0 text 628 1286 30.138109 white center bold uniform 628.693 1285.92 "RS"
+tag none
+when key 84 1 rect 583 1261 90 73 radius 7 fill #181718
+when key 84 1 rect 584 1263 88 5 radius 3 fill #363335
+when key 84 1 rect 584 1264 2.3 64 radius 1 fill #0f0e10
+when key 84 1 rect 669.7 1264 2.3 64 radius 1 fill #2d2a2b
+when key 84 1 rect 584 1306 88 28 radius 4 fill #302c2b
+tag key-legend
+when key 84 1 text 628 1286 30.138109 white center bold uniform 628.693 1285.92 "RS"
+tag none
+stretch-anchor none
+
+stretch-anchor 390 1411
+color badge_silver #d3dde2
+color badge_black #4e4b50
+color wordmark #cfb08a
+path #1a191c M 63 1397.67 L 717 1397.67 L 717.636198 1397.682163 L 718.211441 1397.718652 L 718.725704 1397.779462 L 719.178969 1397.864589 L 719.571225 1397.974022 L 719.902466 1398.107752 L 720.172693 1398.265766 L 720.38191 1398.448048 L 720.530132 1398.654579 L 720.617375 1398.88534 L 720.643664 1399.140309 L 720.609029 1399.419459 L 715.419907 1422.638996 L 715.332183 1422.909351 L 715.195143 1423.156109 L 715.008804 1423.379294 L 714.77318 1423.578928 L 714.488281 1423.75503 L 714.154109 1423.907617 L 713.770665 1424.036705 L 713.337943 1424.142305 L 712.855933 1424.224427 L 712.32462 1424.283081 L 711.743984 1424.31827 L 711.114 1424.33 L 68.886 1424.33 L 68.256016 1424.31827 L 67.67538 1424.283081
+path+ L 67.144067 1424.224427 L 66.662057 1424.142305 L 66.229335 1424.036705 L 65.845891 1423.907617 L 65.511719 1423.75503 L 65.22682 1423.578928 L 64.991196 1423.379294 L 64.804857 1423.156109 L 64.667817 1422.909351 L 64.580093 1422.638996 L 59.390971 1399.419459 L 59.356336 1399.140309 L 59.382625 1398.88534 L 59.469868 1398.654579 L 59.61809 1398.448048 L 59.827307 1398.265766 L 60.097534 1398.107752 L 60.428775 1397.974022 L 60.821031 1397.864589 L 61.274296 1397.779462 L 61.788559 1397.718652 L 62.363802 1397.682163 L 63 1397.67
+path #4e4b50 M 65.287998 1398.982482 L 714.712002 1398.982482 L 715.188743 1398.991588 L 715.619842 1399.018906 L 716.005284 1399.064434 L 716.34506 1399.128169 L 716.639163 1399.210106 L 716.887591 1399.310239 L 717.090343 1399.42856 L 717.247422 1399.56506 L 717.358836 1399.719731 L 717.424594 1399.892559 L 717.444711 1400.083533 L 717.419203 1400.292639 L 712.751915 1421.368161 L 712.686434 1421.57129 L 712.583891 1421.756707 L 712.444298 1421.924424 L 712.267662 1422.074454 L 712.053987 1422.206808 L 711.803277 1422.321495 L 711.515531 1422.418524 L 711.190745 1422.497902 L 710.828915 1422.559634 L 710.430031 1422.603725 L 709.994083 1422.630179 L 709.521057 1422.638996 L 70.478943 1422.638996 L 70.005917 1422.630179 L 69.569969 1422.603725
+path+ L 69.171085 1422.559634 L 68.809255 1422.497902 L 68.484469 1422.418524 L 68.196723 1422.321495 L 67.946013 1422.206808 L 67.732338 1422.074454 L 67.555702 1421.924424 L 67.416109 1421.756707 L 67.313566 1421.57129 L 67.248085 1421.368161 L 62.580797 1400.292639 L 62.555289 1400.083533 L 62.575406 1399.892559 L 62.641164 1399.719731 L 62.752578 1399.56506 L 62.909657 1399.42856 L 63.112409 1399.310239 L 63.360837 1399.210106 L 63.65494 1399.128169 L 63.994716 1399.064434 L 64.380158 1399.018906 L 64.811257 1398.991588 L 65.287998 1398.982482
+path wordmark M 138.470217 1419.843329 L 111.839262 1419.843329 L 112.599385 1418.665746 L 115.312506 1418.511509 L 117.73578 1418.21431 L 119.877623 1417.790529 L 121.74621 1417.256516 L 123.349511 1416.628612 L 124.69533 1415.923172 L 125.791334 1415.15659 L 126.64509 1414.345308 L 127.264092 1413.505833 L 127.655792 1412.654743 L 127.827625 1411.80869 L 127.787037 1410.984404 L 127.502192 1410.121275 L 126.956951 1409.250369 L 126.157494 1408.386934 L 125.110056 1407.546288 L 123.820947 1406.743819 L 122.296578 1405.994976 L 120.543484 1405.315262 L 118.568348 1404.720219 L 116.378016 1404.225413 L 113.979521 1403.846414 L 111.380099 1403.598773 L 108.587201 1403.497998 L 109.328686 1402.283993 L 135.985983 1402.283993 L 136.511686 1402.301559
+path+ L 137.031787 1402.352084 L 137.539175 1402.432304 L 138.026745 1402.53895 L 138.487399 1402.668755 L 138.91405 1402.818451 L 139.29962 1402.98477 L 139.637039 1403.164446 L 139.919248 1403.354217 L 140.139195 1403.550821 L 140.289836 1403.751001 L 140.364134 1403.951504 L 142.646895 1417.437881 L 142.680618 1417.81449 L 142.648434 1418.160294 L 142.549311 1418.474934 L 142.382206 1418.758048 L 142.14607 1419.00927 L 141.839846 1419.228231 L 141.462466 1419.414557 L 141.012854 1419.567872 L 140.489925 1419.687794 L 139.892582 1419.773938 L 139.219719 1419.825915 L 138.470217 1419.843329 L 138.470217 1419.843329
+path wordmark M 102.872836 1419.843329 L 82.033163 1419.843329 L 81.276983 1419.825915 L 80.584187 1419.773938 L 79.953808 1419.687794 L 79.384889 1419.567872 L 78.876482 1419.414557 L 78.427647 1419.228231 L 78.037452 1419.00927 L 77.704973 1418.758048 L 77.429296 1418.474934 L 77.209509 1418.160294 L 77.044711 1417.81449 L 76.934006 1417.437881 L 74.044797 1403.951504 L 74.042203 1403.751001 L 74.116076 1403.550821 L 74.260626 1403.354217 L 74.470058 1403.164446 L 74.738572 1402.98477 L 75.060359 1402.818451 L 75.429603 1402.668755 L 75.840477 1402.53895 L 76.287148 1402.432304 L 76.763773 1402.352084 L 77.264498 1402.301559 L 77.783464 1402.283993 L 100.163826 1402.283993 L 99.493824 1403.478274 L 97.919065 1403.803122
+path+ L 96.435506 1404.19772 L 95.054955 1404.657548 L 93.78916 1405.178076 L 92.649809 1405.75477 L 91.648532 1406.383099 L 90.796895 1407.058534 L 90.106404 1407.776553 L 89.588507 1408.532643 L 89.254593 1409.322304 L 89.115998 1410.141048 L 89.184006 1410.984404 L 89.43966 1411.788696 L 89.87426 1412.581826 L 90.485943 1413.357611 L 91.27287 1414.109894 L 92.233235 1414.832544 L 93.365268 1415.519447 L 94.667249 1416.16451 L 96.137508 1416.761657 L 97.774434 1417.304819 L 99.576481 1417.787938 L 101.542177 1418.204957 L 103.670125 1418.549816 L 102.872836 1419.843329
+path wordmark M 108.834856 1409.636009 L 108.732567 1409.803149 L 108.540625 1410.113306 L 108.277919 1410.536282 L 107.963331 1411.041889 L 107.615715 1411.599983 L 107.25388 1412.180495 L 106.896577 1412.753448 L 106.5625 1413.288954 L 106.270291 1413.757211 L 106.038552 1414.12848 L 105.885868 1414.373048 L 105.830835 1414.461188 L 101.544288 1414.461188 L 105.138325 1408.68674 L 102.772554 1408.68674 L 99.18781 1414.461188 L 95.035919 1414.461188 L 102.587082 1402.293871 L 106.773472 1402.293871 L 103.409576 1407.67741 L 106.52101 1407.67741 L 106.885583 1407.686994 L 107.233626 1407.714863 L 107.562678 1407.759684 L 107.870283 1407.820128 L 108.153989 1407.894864 L 108.411345 1407.98256 L 108.639903 1408.081883 L 108.837219 1408.191503
+path+ L 109.000851 1408.310088 L 109.128361 1408.436306 L 109.21731 1408.568828 L 109.265266 1408.706325 L 109.27009 1408.776239 L 109.260685 1408.852742 L 109.239101 1408.934267 L 109.207388 1409.01925 L 109.167596 1409.106127 L 109.121772 1409.193332 L 109.071967 1409.279305 L 109.020228 1409.362481 L 108.968601 1409.441301 L 108.919133 1409.514202 L 108.873869 1409.579625 L 108.834856 1409.636009 L 108.834856 1409.636009
+path wordmark M 122.724043 1409.616449 L 122.638952 1409.756703 L 122.494365 1409.989496 L 122.301705 1410.296928 L 122.07239 1410.661102 L 121.81783 1411.06414 L 121.549414 1411.488195 L 121.278507 1411.915458 L 121.016449 1412.328161 L 120.774553 1412.708575 L 120.564111 1413.039004 L 120.396402 1413.301777 L 120.282696 1413.479232 L 120.190498 1413.609996 L 120.088649 1413.747086 L 119.972243 1413.887122 L 119.836375 1414.026726 L 119.676142 1414.162523 L 119.486638 1414.291141 L 119.262959 1414.409211 L 119.000198 1414.513363 L 118.693446 1414.600232 L 118.337789 1414.66645 L 117.928306 1414.708652 L 117.460068 1414.723468 L 112.770394 1414.723468 L 109.470939 1419.852973 L 105.222536 1419.852973 L 112.901704 1407.67741 L 120.432276 1407.67741
+path+ L 120.792057 1407.687182 L 121.136834 1407.715543 L 121.463906 1407.761063 L 121.770578 1407.822307 L 122.054153 1407.897843 L 122.311941 1407.986236 L 122.541254 1408.086052 L 122.739407 1408.195858 L 122.903716 1408.314221 L 123.031503 1408.439707 L 123.120091 1408.570886 L 123.166803 1408.706325 L 123.171441 1408.764635 L 123.165518 1408.826815 L 123.149937 1408.892662 L 123.1256 1408.961969 L 123.093411 1409.034533 L 123.054272 1409.110148 L 123.009087 1409.188609 L 122.958757 1409.269712 L 122.904186 1409.353252 L 122.846275 1409.439025 L 122.785927 1409.526825 L 122.724043 1409.616449 M 116.584151 1408.68674 L 113.411634 1413.722413 L 115.769302 1413.722413 L 118.949922 1408.68674 L 116.584151 1408.68674
+path wordmark M 359.906913 1405.79596 L 359.95314 1408.058667 L 351.934084 1408.058667 L 352.149557 1416.383719 L 346.935085 1416.383719 L 346.689927 1408.058667 L 338.735216 1408.058667 L 338.656346 1405.79596
+path wordmark M 334.47551 1405.79596 L 334.560803 1408.058667 L 326.541747 1408.058667 L 326.900953 1416.383719 L 321.686481 1416.383719 L 321.29759 1408.058667 L 313.342879 1408.058667 L 313.224942 1405.79596
+path wordmark M 291.103908 1416.390635 L 290.563224 1416.379163 L 290.033252 1416.344962 L 289.5206 1416.288354 L 289.031879 1416.209657 L 288.573704 1416.109188 L 288.152693 1415.987264 L 287.775473 1415.844197 L 287.448674 1415.680299 L 287.178935 1415.495882 L 286.972905 1415.291254 L 286.837239 1415.066723 L 286.778602 1414.822595 L 286.255063 1407.397387 L 286.274669 1407.174164 L 286.363645 1406.962317 L 286.518911 1406.763376 L 286.737383 1406.578874 L 287.015967 1406.410342 L 287.351567 1406.259313 L 287.741078 1406.127319 L 288.181388 1406.015894 L 288.669378 1405.926568 L 289.201923 1405.860872 L 289.77589 1405.820335 L 290.388141 1405.806484 L 308.384133 1405.806484 L 308.509699 1408.072656 L 291.538739 1408.072656 L 291.664307 1409.948255
+path+ L 306.492951 1409.948255 L 306.60762 1411.965196 L 291.799337 1411.965196 L 291.945609 1414.150044 L 309.50325 1414.150044 L 309.626394 1416.390635 L 291.103908 1416.390635 L 291.103908 1416.390635
+path wordmark M 268.134745 1416.390635 L 267.593881 1416.379163 L 267.063372 1416.344962 L 266.549831 1416.288354 L 266.059874 1416.209657 L 265.60012 1416.109188 L 265.177195 1415.987264 L 264.797727 1415.844197 L 264.468354 1415.680299 L 264.195719 1415.495882 L 263.986475 1415.291254 L 263.847282 1415.066723 L 263.784811 1414.822595 L 263.007487 1405.806484 L 268.251619 1405.806484 L 268.941541 1414.153512 L 283.992056 1414.153512 L 284.153977 1416.390635 L 268.134745 1416.390635 L 268.134745 1416.390635
+path wordmark M 252.075525 1416.390635 L 247.924761 1416.390635 L 247.651139 1416.381608 L 247.361499 1416.354728 L 247.060913 1416.310292 L 246.754453 1416.248597 L 246.447191 1416.16994 L 246.144201 1416.074615 L 245.85056 1415.962916 L 245.571344 1415.835135 L 245.311636 1415.691566 L 245.076518 1415.532498 L 244.871078 1415.358223 L 244.70041 1415.16903 L 244.504059 1414.875596 L 244.199349 1414.425261 L 243.809998 1413.852518 L 243.359751 1413.191895 L 242.872405 1412.478003 L 242.371841 1411.74557 L 241.882029 1411.029457 L 241.427034 1410.364663 L 241.031001 1409.786304 L 240.718137 1409.329583 L 240.51267 1409.02974 L 240.438812 1408.921984 L 236.584137 1416.390635 L 232.625315 1416.390635 L 232.324848 1416.383109 L 232.016839 1416.359531
+path+ L 231.703643 1416.318397 L 231.387613 1416.258204 L 231.071101 1416.177446 L 230.756456 1416.074615 L 230.44603 1415.948199 L 230.142172 1415.796686 L 229.847233 1415.618555 L 229.563563 1415.412286 L 229.293515 1415.176352 L 229.039445 1414.909219 L 228.701896 1414.498926 L 228.173925 1413.85458 L 227.496942 1413.027009 L 226.712413 1412.067102 L 225.861945 1411.025926 L 224.987351 1409.954795 L 224.130679 1408.905316 L 223.334216 1407.929386 L 222.640462 1407.079164 L 222.09207 1406.406997 L 221.731761 1405.965315 L 221.602203 1405.806484 L 227.039668 1405.806484 L 232.875915 1413.133111 L 237.270156 1405.806484 L 243.110395 1405.806484 L 248.922815 1413.133111 L 253.534216 1405.806484 L 259.108624 1405.806484 L 252.075525 1416.390635
+path wordmark M 200.986733 1416.390635 L 200.430064 1416.379163 L 199.887677 1416.344962 L 199.365504 1416.288354 L 198.869484 1416.209657 L 198.405555 1416.109188 L 197.979662 1415.987264 L 197.597757 1415.844197 L 197.265796 1415.680299 L 196.989743 1415.495882 L 196.77557 1415.291254 L 196.629257 1415.066723 L 196.556794 1414.822595 L 195.575649 1407.397387 L 195.580273 1407.174164 L 195.652983 1406.962317 L 195.791493 1406.763376 L 195.993509 1406.578874 L 196.256734 1406.410342 L 196.578863 1406.259313 L 196.957585 1406.127319 L 197.390583 1406.015894 L 197.875532 1405.926568 L 198.410102 1405.860872 L 198.991952 1405.820335 L 199.618737 1405.806484 L 217.606674 1405.806484 L 217.871901 1408.072656 L 200.900941 1408.072656 L 201.142099 1409.948255
+path+ L 215.978777 1409.948255 L 216.217736 1411.965196 L 201.401431 1411.965196 L 201.682352 1414.150044 L 219.248003 1414.150044 L 219.509219 1416.390635 L 200.986733 1416.390635 L 200.986733 1416.390635
+path wordmark M 189.274037 1405.79596 L 190.716847 1416.383719 L 185.510373 1416.383719 L 184.891063 1411.95476 L 170.411573 1411.95476 L 171.074601 1416.383719 L 165.868127 1416.383719 L 164.245412 1405.79596 L 169.489581 1405.79596 L 170.109626 1409.93779 L 184.609027 1409.93779 L 184.029867 1405.79596
+path wordmark M 408.097764 1407.953742 L 397.222601 1407.953742 L 397.206492 1411.234303 L 408.057398 1411.234303 L 408.425677 1411.218261 L 408.770972 1411.171831 L 409.091623 1411.097561 L 409.385969 1410.997993 L 409.652338 1410.875671 L 409.889059 1410.733134 L 410.094451 1410.572926 L 410.266832 1410.397589 L 410.404515 1410.209666 L 410.505807 1410.011703 L 410.569016 1409.806249 L 410.592444 1409.595854 L 410.574827 1409.391265 L 410.517287 1409.189469 L 410.421415 1408.993317 L 410.288804 1408.805665 L 410.121051 1408.629371 L 409.919756 1408.467296 L 409.686523 1408.322301 L 409.42296 1408.197249 L 409.130681 1408.095005 L 408.811304 1408.018431 L 408.466455 1407.97039 L 408.097764 1407.953742 L 408.097764 1407.953742 M 430.123142 1407.306371
+path+ L 425.094474 1412.312984 L 434.878776 1412.312984 L 430.123142 1407.306371 M 515.663823 1407.42539 L 510.362258 1412.312984 L 520.010221 1412.312984 L 515.663823 1407.42539 M 549.890116 1407.981723 L 539.288643 1407.981723 L 538.946837 1411.349206 L 549.331433 1411.349206 L 549.794797 1411.332086 L 550.225213 1411.282746 L 550.621677 1411.204215 L 550.983179 1411.099518 L 551.308698 1410.971681 L 551.59721 1410.823727 L 551.847685 1410.658683 L 552.059084 1410.479573 L 552.230369 1410.289427 L 552.360492 1410.091277 L 552.448407 1409.888154 L 552.493063 1409.683098 L 552.490842 1409.470766 L 552.439168 1409.261453 L 552.341156 1409.058095 L 552.199924 1408.863633 L 552.018598 1408.681009 L 551.800304 1408.513171 L 551.548176 1408.363064
+path+ L 551.265355 1408.233639 L 550.954983 1408.127844 L 550.620214 1408.048628 L 550.264204 1407.99894 L 549.890116 1407.981723 L 549.890116 1407.981723 M 581.358083 1408.156584 L 581.197114 1408.094608 L 581.02707 1408.03961 L 580.848214 1407.991287 L 580.660811 1407.949337 L 580.465126 1407.913458 L 580.261423 1407.883346 L 580.049967 1407.858699 L 579.831022 1407.839213 L 579.604853 1407.824586 L 579.371724 1407.814514 L 579.1319 1407.808694 L 578.885646 1407.806821 L 568.677095 1407.806821 L 567.89227 1414.267958 L 578.055981 1414.267958 L 578.28638 1414.266664 L 578.516285 1414.262516 L 578.744552 1414.255117 L 578.970039 1414.244069 L 579.191602 1414.228975 L 579.408098 1414.209437 L 579.618386 1414.185058 L 579.821321 1414.155439
+path+ L 580.015763 1414.120183 L 580.200567 1414.078891 L 580.374592 1414.031165 L 580.536693 1413.976606 L 580.739548 1413.877324 L 580.928909 1413.753918 L 581.104956 1413.605256 L 581.267868 1413.4302 L 581.417824 1413.22761 L 581.555001 1412.996342 L 581.679575 1412.735247 L 581.791723 1412.443169 L 581.891618 1412.11895 L 581.979434 1411.761422 L 582.055343 1411.369413 L 582.119516 1410.941742 L 582.17105 1410.524292 L 582.20924 1410.148271 L 582.231815 1409.811381 L 582.236505 1409.511315 L 582.22104 1409.245751 L 582.183152 1409.012363 L 582.120574 1408.808817 L 582.031041 1408.632771 L 581.912288 1408.481878 L 581.762051 1408.353786 L 581.57807 1408.246141 L 581.358083 1408.156584 L 581.358083 1408.156584 M 409.882066 1413.393553
+path+ L 397.195888 1413.393553 L 397.181171 1416.390635 L 391.974721 1416.390635 L 391.989013 1405.806484 L 409.380843 1405.806484 L 410.389703 1405.837389 L 411.320452 1405.928604 L 412.17101 1406.077864 L 412.939324 1406.282896 L 413.623363 1406.541413 L 414.221121 1406.851121 L 414.730617 1407.209719 L 415.14989 1407.614899 L 415.477003 1408.06435 L 415.710039 1408.555758 L 415.847103 1409.086807 L 415.886319 1409.655181 L 415.828272 1410.17738 L 415.675791 1410.673653 L 415.433125 1411.140279 L 415.104505 1411.573544 L 414.694143 1411.969738 L 414.20623 1412.325154 L 413.644936 1412.636086 L 413.014407 1412.898828 L 412.318766 1413.109667 L 411.562115 1413.264887 L 410.748531 1413.360761 L 409.882066 1413.393553 L 409.882066 1413.393553
+path+ M 438.776789 1416.390635 L 436.857639 1414.382387 L 423.002757 1414.382387 L 420.910108 1416.390635 L 415.439736 1416.390635 L 426.112122 1405.806484 L 431.090423 1405.806484 L 431.646433 1405.814434 L 432.152729 1405.838218 L 432.612739 1405.877736 L 433.029896 1405.93289 L 433.407633 1406.003579 L 433.749388 1406.089699 L 434.058597 1406.191149 L 434.3387 1406.307825 L 434.593138 1406.439622 L 434.82535 1406.586434 L 435.038778 1406.748156 L 435.236861 1406.92468 L 435.526139 1407.217299 L 436.096757 1407.803792 L 436.889679 1408.622657 L 437.845876 1409.612399 L 438.906492 1410.711696 L 440.01295 1411.859523 L 441.107018 1412.995207 L 442.13082 1414.058448 L 443.026804 1414.989283 L 443.737658 1415.728 L 444.206184 1416.215003
+path+ L 444.375123 1416.390635 L 438.776789 1416.390635 M 470.125698 1415.546457 L 469.679835 1415.729832 L 469.235573 1415.888208 L 468.768272 1416.023319 L 468.253298 1416.136895 L 467.666025 1416.230663 L 466.981831 1416.306347 L 466.176096 1416.365672 L 465.224198 1416.410357 L 464.101516 1416.442121 L 462.783426 1416.462684 L 461.245304 1416.473762 L 459.462524 1416.477074 L 457.739739 1416.475413 L 456.246904 1416.468686 L 454.961268 1416.454276 L 453.86008 1416.429566 L 452.920583 1416.391936 L 452.120021 1416.338767 L 451.435637 1416.267438 L 450.844675 1416.175326 L 450.324375 1416.059805 L 449.851974 1415.918244 L 449.404703 1415.748008 L 448.959784 1415.546457 L 448.566314 1415.340106 L 448.227979 1415.110821 L 447.941175 1414.856488
+path+ L 447.702298 1414.574986 L 447.507747 1414.26419 L 447.353921 1413.921964 L 447.23722 1413.546169 L 447.154044 1413.134655 L 447.100794 1412.685261 L 447.073873 1412.195817 L 447.069681 1411.664142 L 447.084617 1411.088038 L 447.11374 1410.531501 L 447.15873 1410.01532 L 447.223381 1409.537777 L 447.31149 1409.097138 L 447.426854 1408.691664 L 447.573271 1408.319604 L 447.754543 1407.979199 L 447.974466 1407.668684 L 448.236841 1407.386284 L 448.545464 1407.130222 L 448.904135 1406.898712 L 449.316648 1406.689965 L 449.782471 1406.485911 L 450.247742 1406.313473 L 450.735639 1406.170018 L 451.269349 1406.052911 L 451.872067 1405.959508 L 452.566994 1405.887163 L 453.377328 1405.833228 L 454.326274 1405.795051 L 455.437032 1405.769978
+path+ L 456.732807 1405.755357 L 458.236804 1405.748531 L 459.972233 1405.746846 L 461.767768 1405.750206 L 463.316055 1405.761447 L 464.641683 1405.782311 L 465.769246 1405.814539 L 466.723335 1405.859871 L 467.528546 1405.920046 L 468.209475 1405.996802 L 468.790719 1406.091874 L 469.296873 1406.206998 L 469.752528 1406.343902 L 470.182269 1406.504317 L 470.610673 1406.689965 L 470.797862 1406.78305 L 470.970223 1406.886621 L 471.127322 1406.999929 L 471.268724 1407.12223 L 471.393997 1407.252777 L 471.50271 1407.390824 L 471.594431 1407.535626 L 471.668731 1407.686438 L 471.72518 1407.842515 L 471.76335 1408.003113 L 471.782813 1408.167489 L 471.783141 1408.334899 L 471.745631 1409.009307 L 466.713852 1409.009307 L 466.712871 1408.996458
+path+ L 466.709224 1408.960359 L 466.701854 1408.904681 L 466.689702 1408.833097 L 466.671711 1408.749276 L 466.646822 1408.656892 L 466.613976 1408.559619 L 466.572114 1408.461131 L 466.520177 1408.365105 L 466.457107 1408.275222 L 466.381846 1408.195163 L 466.293337 1408.128609 L 466.165641 1408.066012 L 466.001322 1408.009299 L 465.788876 1407.958387 L 465.516798 1407.913192 L 465.17358 1407.873631 L 464.747718 1407.839618 L 464.227708 1407.811071 L 463.602045 1407.787903 L 462.859226 1407.770032 L 461.987753 1407.757371 L 460.976124 1407.749837 L 459.812846 1407.747345 L 458.593607 1407.748066 L 457.544812 1407.750779 L 456.65193 1407.75631 L 455.90043 1407.765486 L 455.27578 1407.779132 L 454.76345 1407.798075 L 454.348908 1407.823139
+path+ L 454.017622 1407.85515 L 453.755058 1407.894933 L 453.546685 1407.943313 L 453.377969 1408.001114 L 453.23438 1408.069159 L 453.105453 1408.143036 L 452.989347 1408.234691 L 452.885376 1408.3485 L 452.792852 1408.488834 L 452.711087 1408.660057 L 452.639393 1408.866528 L 452.577082 1409.112593 L 452.523467 1409.402588 L 452.477859 1409.740836 L 452.439569 1410.131641 L 452.407908 1410.579288 L 452.382186 1411.088038 L 452.3644 1411.602832 L 452.357801 1412.054912 L 452.362688 1412.448849 L 452.379364 1412.789187 L 452.408135 1413.080451 L 452.449306 1413.327149 L 452.503188 1413.533773 L 452.57009 1413.704803 L 452.650322 1413.844711 L 452.744197 1413.957959 L 452.852026 1414.049003 L 452.974121 1414.122297 L 453.111291 1414.189776
+path+ L 453.274334 1414.247087 L 453.477648 1414.29505 L 453.735628 1414.334486 L 454.062673 1414.366214 L 454.473179 1414.391055 L 454.981543 1414.409827 L 455.602162 1414.42335 L 456.349435 1414.432443 L 457.23776 1414.437925 L 458.281536 1414.440613 L 459.49516 1414.441328 L 460.653381 1414.438924 L 461.661133 1414.431633 L 462.529886 1414.419334 L 463.271109 1414.401906 L 463.896267 1414.379228 L 464.416825 1414.351181 L 464.844246 1414.317642 L 465.189993 1414.27849 L 465.465526 1414.233605 L 465.682307 1414.182864 L 465.851798 1414.126146 L 465.98546 1414.06333 L 466.077485 1414.003467 L 466.152472 1413.940275 L 466.212213 1413.874041 L 466.258499 1413.805054 L 466.293122 1413.733603 L 466.317873 1413.659975 L 466.334545 1413.58446
+path+ L 466.344929 1413.507346 L 466.350819 1413.428922 L 466.354008 1413.349477 L 466.356289 1413.2693 L 466.359455 1413.18868 L 471.513184 1413.18868 L 471.472641 1413.917627 L 471.453806 1414.083665 L 471.416268 1414.246509 L 471.360544 1414.405465 L 471.28715 1414.559837 L 471.196604 1414.70893 L 471.089421 1414.852049 L 470.966115 1414.988499 L 470.8272 1415.117588 L 470.673189 1415.238622 L 470.504595 1415.350907 L 470.321928 1415.45375 L 470.125698 1415.546457 L 470.125698 1415.546457 M 489.846264 1410.795418 L 498.864985 1414.964653 L 498.758934 1416.390635 L 494.864094 1416.390635 L 485.14014 1411.933887 L 481.762881 1411.933887 L 481.484076 1416.390635 L 476.277626 1416.390635 L 476.902066 1405.806484 L 482.146199 1405.806484
+path+ L 481.903686 1409.683098 L 485.286127 1409.683098 L 494.43084 1405.806484 L 501.535794 1405.806484 L 489.846264 1410.795418 M 523.79948 1416.390635 L 521.87696 1414.382387 L 508.142207 1414.382387 L 505.940796 1416.390635 L 501.790032 1416.390635 L 501.899039 1414.964653 L 511.82267 1405.806484 L 516.672083 1405.806484 L 517.2424 1405.814434 L 517.759397 1405.838218 L 518.226508 1405.877736 L 518.647171 1405.93289 L 519.024826 1406.003579 L 519.362916 1406.089699 L 519.664886 1406.191149 L 519.93418 1406.307825 L 520.174246 1406.439622 L 520.388532 1406.586434 L 520.580485 1406.748156 L 520.753553 1406.92468 L 521.025895 1407.216563 L 521.56248 1407.802577 L 522.307849 1408.621183 L 523.206549 1409.610848 L 524.203289 1410.710214
+path+ L 525.243041 1411.858218 L 526.271102 1412.994151 L 527.233103 1414.057677 L 528.074978 1414.988796 L 528.742889 1415.72776 L 529.183103 1416.214937 L 529.34183 1416.390635 L 523.79948 1416.390635 L 523.79948 1416.390635 M 554.691055 1413.074065 L 554.952899 1413.165844 L 555.196311 1413.265305 L 555.420201 1413.371744 L 555.623481 1413.48446 L 555.805062 1413.602751 L 555.96386 1413.725915 L 556.098788 1413.853251 L 556.208763 1413.984058 L 556.292703 1414.117636 L 556.349525 1414.253284 L 556.378147 1414.390304 L 556.37749 1414.527997 L 556.165846 1416.390635 L 551.023377 1416.390635 L 551.199467 1414.791408 L 551.19221 1414.642778 L 551.137064 1414.49012 L 551.032049 1414.336661 L 550.875178 1414.185626 L 550.664471 1414.040245
+path+ L 550.397947 1413.90375 L 550.073629 1413.779374 L 549.689544 1413.670355 L 549.243726 1413.579929 L 548.734217 1413.511332 L 548.159069 1413.467802 L 547.516343 1413.452573 L 538.733342 1413.452573 L 538.435124 1416.390635 L 533.228673 1416.390635 L 534.265301 1405.806484 L 551.189912 1405.806484 L 552.207176 1405.841995 L 553.1606 1405.945864 L 554.044301 1406.114081 L 554.852424 1406.34262 L 555.579147 1406.627448 L 556.218679 1406.964522 L 556.765258 1407.349796 L 557.213155 1407.779222 L 557.556667 1408.248751 L 557.790124 1408.754341 L 557.907878 1409.291953 L 557.90431 1409.857554 L 557.841767 1410.223898 L 557.739886 1410.575683 L 557.599283 1410.911914 L 557.42057 1411.231595 L 557.204355 1411.533734 L 556.951242 1411.817336
+path+ L 556.661832 1412.08141 L 556.336722 1412.324961 L 555.976503 1412.546996 L 555.581765 1412.746523 L 555.153089 1412.922544 L 554.691055 1413.074065 L 554.691055 1413.074065 M 583.918968 1415.837186 L 583.505468 1415.964375 L 583.090969 1416.070403 L 582.67734 1416.1572 L 582.266449 1416.226694 L 581.860169 1416.280811 L 581.460373 1416.321477 L 581.068936 1416.350614 L 580.687737 1416.370144 L 580.318656 1416.381991 L 579.963576 1416.388074 L 579.624381 1416.390315 L 579.302958 1416.390635 L 562.427982 1416.390635 L 563.675941 1405.806484 L 580.673052 1405.806484 L 581.032805 1405.808482 L 581.411949 1405.815156 L 581.805507 1405.827532 L 582.208502 1405.84663 L 582.615956 1405.873474 L 583.022889 1405.909085 L 583.424321 1405.954486
+path+ L 583.815272 1406.010698 L 584.190761 1406.078741 L 584.54581 1406.159634 L 584.875439 1406.254395 L 585.174671 1406.364042 L 585.464181 1406.485209 L 585.758992 1406.618913 L 586.05133 1406.775365 L 586.333422 1406.964765 L 586.597487 1407.197302 L 586.835749 1407.483142 L 587.040431 1407.832427 L 587.203771 1408.255265 L 587.318018 1408.761718 L 587.375446 1409.361796 L 587.36836 1410.065442 L 587.289106 1410.882519 L 587.159184 1411.706401 L 587.004818 1412.427847 L 586.825115 1413.055286 L 586.619178 1413.597083 L 586.386106 1414.061543 L 586.124997 1414.456929 L 585.834945 1414.79146 L 585.515047 1415.073328 L 585.164399 1415.310696 L 584.7821 1415.511711 L 584.367254 1415.684501 L 583.918968 1415.837186 L 583.918968 1415.837186
+path wordmark M 379.599044 1411.117556 L 379.592699 1411.220074 L 379.572194 1411.320067 L 379.537531 1411.417538 L 379.488714 1411.512485 L 379.425745 1411.604912 L 379.348627 1411.694818 L 379.257361 1411.782204 L 379.15195 1411.867072 L 379.032395 1411.949421 L 378.898699 1412.029254 L 378.750863 1412.106571 L 378.588888 1412.181373 L 378.416937 1412.251849 L 378.239172 1412.316191 L 378.055592 1412.3744 L 377.866193 1412.426478 L 377.670976 1412.472427 L 377.469937 1412.512246 L 377.263075 1412.545938 L 377.050388 1412.573503 L 376.831873 1412.594941 L 376.607528 1412.610254 L 376.37735 1412.619442 L 376.141336 1412.622504 L 375.905265 1412.619442 L 375.674913 1412.610254 L 375.450279 1412.594941 L 375.231358 1412.573503 L 375.01815 1412.545938
+path+ L 374.810651 1412.512246 L 374.60886 1412.472427 L 374.412774 1412.426478 L 374.222391 1412.3744 L 374.03771 1412.316191 L 373.858728 1412.251849 L 373.685446 1412.181373 L 373.522057 1412.106571 L 373.372759 1412.029254 L 373.237553 1411.949421 L 373.116442 1411.867072 L 373.009426 1411.782204 L 372.916508 1411.694818 L 372.83769 1411.604912 L 372.772974 1411.512485 L 372.722362 1411.417538 L 372.685857 1411.320067 L 372.663461 1411.220074 L 372.655178 1411.117556 L 372.661039 1411.015023 L 372.681078 1410.914988 L 372.715296 1410.817451 L 372.763698 1410.722413 L 372.826285 1410.629876 L 372.903059 1410.539839 L 372.994024 1410.452305 L 373.09918 1410.367273 L 373.21853 1410.284746 L 373.352076 1410.204723 L 373.499819 1410.127205
+path+ L 373.661761 1410.052194 L 373.83374 1409.981506 L 374.011594 1409.916959 L 374.195322 1409.858555 L 374.384921 1409.806294 L 374.580391 1409.760178 L 374.781728 1409.720209 L 374.988931 1409.686388 L 375.201999 1409.658714 L 375.420927 1409.63719 L 375.645715 1409.621815 L 375.876359 1409.612589 L 376.112857 1409.609514 L 376.349412 1409.612589 L 376.580231 1409.621815 L 376.805309 1409.63719 L 377.024645 1409.658714 L 377.238235 1409.686388 L 377.446078 1409.720209 L 377.648171 1409.760178 L 377.844512 1409.806294 L 378.035099 1409.858555 L 378.219931 1409.916959 L 378.399006 1409.981506 L 378.572321 1410.052194 L 378.735681 1410.127205 L 378.88489 1410.204723 L 379.019948 1410.284746 L 379.140859 1410.367273 L 379.247622 1410.452305
+path+ L 379.340242 1410.539839 L 379.418718 1410.629876 L 379.483054 1410.722413 L 379.533252 1410.817451 L 379.569315 1410.914988 L 379.591245 1411.015023 L 379.599044 1411.117556
+path wordmark M 641.578856 1413.894439 L 639.299416 1413.894439 L 638.943485 1415.985895 L 634.637189 1415.985895 L 634.986963 1413.894439 L 626.238844 1413.894439 L 626.49298 1412.318575 L 635.450752 1406.493318 L 640.558964 1406.493318 L 639.563052 1412.345313 L 641.844902 1412.345313 M 635.246038 1412.345313 L 635.925352 1408.28339 L 629.541413 1412.345313 M 653.892485 1415.985895 L 649.586189 1415.985895 L 650.74569 1409.451986 L 645.493259 1409.451986 L 645.710485 1408.202728 L 646.628431 1408.190871 L 647.485691 1408.155298 L 648.282301 1408.096007 L 649.018294 1408.01299 L 649.693694 1407.906241 L 650.308521 1407.775748 L 650.862788 1407.6215 L 651.356503 1407.443481 L 651.789669 1407.241674 L 652.162281 1407.01606 L 652.474329 1406.766616
+path+ L 652.725799 1406.493318 L 655.604973 1406.493318 M 681.096871 1412.66609 L 681.032368 1412.848646 L 680.953373 1413.026612 L 680.85989 1413.199991 L 680.751923 1413.368786 L 680.629476 1413.533 L 680.492553 1413.692637 L 680.341158 1413.847699 L 680.175294 1413.99819 L 679.994963 1414.144112 L 679.800169 1414.285468 L 679.590913 1414.422261 L 679.367198 1414.554492 L 679.1308 1414.681842 L 678.883493 1414.803987 L 678.625279 1414.920932 L 678.356157 1415.032678 L 678.076127 1415.139228 L 677.785188 1415.240584 L 677.483338 1415.336748 L 677.170578 1415.427722 L 676.846906 1415.513509 L 676.51232 1415.59411 L 676.166819 1415.669526 L 675.810401 1415.73976 L 675.444176 1415.804582 L 675.069255 1415.863762 L 674.685635 1415.917302
+path+ L 674.293312 1415.965203 L 673.892283 1416.007465 L 673.482544 1416.044091 L 673.06409 1416.07508 L 672.636917 1416.100435 L 672.201022 1416.120154 L 671.756398 1416.134239 L 671.303042 1416.142689 L 670.840948 1416.145506 L 670.329689 1416.141304 L 669.831355 1416.128697 L 669.345938 1416.107685 L 668.87343 1416.078267 L 668.413823 1416.040442 L 667.96711 1415.994209 L 667.533286 1415.939567 L 667.112344 1415.876512 L 666.704279 1415.805044 L 666.309085 1415.72516 L 665.926757 1415.636856 L 665.557292 1415.540131 L 665.202273 1415.435627 L 664.863286 1415.323988 L 664.54033 1415.205212 L 664.233403 1415.079295 L 663.942506 1414.946233 L 663.667638 1414.806023 L 663.408801 1414.658659 L 663.165995 1414.504139 L 662.939221 1414.342457
+path+ L 662.728482 1414.173608 L 662.533781 1413.997588 L 662.355119 1413.814392 L 662.193583 1413.624523 L 662.05026 1413.428487 L 661.925154 1413.226279 L 661.818272 1413.017893 L 661.72962 1412.803325 L 661.659206 1412.582568 L 661.607035 1412.355618 L 661.573118 1412.122468 L 661.55746 1411.883113 L 661.560072 1411.637547 L 661.580963 1411.385763 L 661.620141 1411.127755 L 661.676994 1410.86747 L 661.750078 1410.613328 L 661.839402 1410.365335 L 661.944972 1410.123497 L 662.066795 1409.887821 L 662.204877 1409.658312 L 662.359225 1409.434976 L 662.529844 1409.217818 L 662.716738 1409.006845 L 662.919912 1408.802062 L 663.139371 1408.603474 L 663.375119 1408.411085 L 663.625766 1408.225462 L 663.88992 1408.047169 L 664.167585 1407.876212
+path+ L 664.458759 1407.712595 L 664.763442 1407.556325 L 665.081636 1407.407405 L 665.413338 1407.265839 L 665.758549 1407.131634 L 666.117265 1407.004791 L 666.489487 1406.885315 L 666.87521 1406.773211 L 667.274432 1406.66848 L 667.685657 1406.571641 L 668.107384 1406.483212 L 668.539609 1406.403195 L 668.982326 1406.331594 L 669.435528 1406.26841 L 669.89921 1406.213647 L 670.373364 1406.167306 L 670.857984 1406.129388 L 671.353062 1406.099895 L 671.858589 1406.078828 L 672.374559 1406.066187 L 672.900961 1406.061974 L 673.320316 1406.064783 L 673.73192 1406.07321 L 674.135769 1406.087255 L 674.531858 1406.106917 L 674.920183 1406.132197 L 675.300741 1406.163093 L 675.673526 1406.199605 L 676.038537 1406.241731 L 676.395768 1406.289472
+path+ L 676.745217 1406.342826 L 677.08688 1406.401791 L 677.420755 1406.466367 L 677.744843 1406.536317 L 678.057143 1406.611407 L 678.357656 1406.691635 L 678.64638 1406.776999 L 678.923313 1406.867498 L 679.188455 1406.963129 L 679.441807 1407.06389 L 679.683366 1407.16978 L 679.913134 1407.280796 L 680.13111 1407.396937 L 680.337296 1407.518198 L 680.531691 1407.644578 L 680.712061 1407.775982 L 680.876169 1407.912312 L 681.02402 1408.053566 L 681.155615 1408.199741 L 681.27096 1408.350834 L 681.370056 1408.506843 L 681.45291 1408.667763 L 681.519524 1408.833593 L 681.569905 1409.004327 L 681.604056 1409.179964 L 681.621984 1409.3605 L 681.623695 1409.54593 L 677.205756 1409.54593 L 677.148618 1409.390934 L 677.079888 1409.243551
+path+ L 676.999565 1409.103784 L 676.907645 1408.971639 L 676.804129 1408.847118 L 676.689013 1408.730228 L 676.562298 1408.62097 L 676.423982 1408.519348 L 676.274065 1408.425366 L 676.112548 1408.339026 L 675.939431 1408.260331 L 675.754715 1408.189284 L 675.55903 1408.124859 L 675.353005 1408.066032 L 675.136643 1408.012803 L 674.909944 1407.965174 L 674.67291 1407.923146 L 674.425543 1407.88672 L 674.167845 1407.855896 L 673.899818 1407.830675 L 673.621464 1407.811059 L 673.332787 1407.797047 L 673.03379 1407.78864 L 672.724475 1407.785837 L 672.277701 1407.791909 L 671.844713 1407.810125 L 671.425522 1407.840484 L 671.020138 1407.882983 L 670.62857 1407.937623 L 670.250825 1408.004398 L 669.886912 1408.083307 L 669.536837 1408.174345
+path+ L 669.200606 1408.277508 L 668.878224 1408.392791 L 668.569696 1408.520188 L 668.275027 1408.659692 L 667.997169 1408.810458 L 667.739071 1408.971639 L 667.500734 1409.143227 L 667.282155 1409.325216 L 667.083331 1409.517599 L 666.904258 1409.720366 L 666.744934 1409.933509 L 666.605352 1410.15702 L 666.485506 1410.390888 L 666.385389 1410.635103 L 666.304994 1410.889657 L 666.244312 1411.154536 L 666.205679 1411.414998 L 666.189747 1411.665239 L 666.196505 1411.905268 L 666.225941 1412.135098 L 666.278045 1412.354736 L 666.352808 1412.564192 L 666.450222 1412.763475 L 666.570281 1412.952592 L 666.712976 1413.131553 L 666.878304 1413.300364 L 667.06626 1413.459032 L 667.27684 1413.607563 L 667.508079 1413.745039 L 667.758011 1413.870537
+path+ L 668.026638 1413.984064 L 668.313963 1414.085627 L 668.619988 1414.175229 L 668.944718 1414.252875 L 669.288158 1414.318569 L 669.650314 1414.372315 L 670.031191 1414.414114 L 670.430799 1414.443969 L 670.849145 1414.461882 L 671.28624 1414.467853 L 671.640062 1414.464844 L 671.983069 1414.455818 L 672.315267 1414.440776 L 672.636658 1414.419715 L 672.947246 1414.392636 L 673.247034 1414.359538 L 673.536026 1414.320421 L 673.814223 1414.275283 L 674.081629 1414.224123 L 674.338245 1414.16694 L 674.584074 1414.103733 L 674.819117 1414.0345 L 675.041968 1413.958776 L 675.251221 1413.876095 L 675.446877 1413.786457 L 675.628937 1413.689857 L 675.797399 1413.586293 L 675.952263 1413.475763 L 676.09353 1413.358263 L 676.221196 1413.23379
+path+ L 676.335262 1413.10234 L 676.435724 1412.963909 L 676.52258 1412.818494 L 676.595828 1412.66609 M 701.661613 1415.985895 L 696.186465 1415.985895 L 692.576315 1412.612637 L 687.604632 1415.985895 L 682.252521 1415.985895 L 690.329477 1411.087581 L 684.450619 1406.223758 L 689.962306 1406.223758 L 693.259482 1409.451986 L 698.075014 1406.223758 L 703.462843 1406.223758 L 695.497411 1411.02062
+stretch-anchor none
+# Compact mode (tools/face_compact.py)
+compact 36 50 708 1306

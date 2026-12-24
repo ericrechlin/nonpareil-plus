@@ -88,15 +88,13 @@ Copyright 2006, 2008, 2022 Eric Smith <eric@spacewar@gmail.com>
 
   <keyboard>
 
-    <!-- power switch -->
-    <!--
+    <!-- The power switch, OFF / ON (the adaptive face
+         draws it). The stock skin declares no switch 0, so it is never set
+         and the calculator stays on. -->
     <switch number="0">
-      <switch_pos position="0">
-      </switch_pos>
-      <switch_pos position="1">
-      </switch_pos>
+      <switch_pos position="0"><flag chip_id="ctc" number="power_off" value="1"/></switch_pos>
+      <switch_pos position="1"><flag chip_id="ctc" number="power_off" value="0"/></switch_pos>
     </switch>
-    -->
 
     <key user_keycode="11" hw_keycode="006"/>
     <key user_keycode="12" hw_keycode="004"/>

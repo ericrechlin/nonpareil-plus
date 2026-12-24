@@ -1,0 +1,656 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+/* nonpareil-web frontend styling (also 0.16). */
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#eee9df, #151515);
+  --bg: var(--page);
+  --panel: light-dark(#f6f1e8, #222);
+  --control: light-dark(#e9e0d2, #353535);
+  --panel-2: var(--control);
+  --text: light-dark(#28231d, #eee);
+  --muted: light-dark(#544b40, #ccc);
+  --border: light-dark(#817263, #777);
+  --line: light-dark(#b9ad9c, #4a4a4a);
+  --hover: light-dark(#e1d5c5, #454545);
+  --focus: light-dark(#145181, #a9d1ff);
+  --selected: light-dark(#d8e6ed, #354453);
+  --disabled: light-dark(#60574d, #aaa);
+  --accent: light-dark(#8a5300, #e8a33d);
+  --mono: ui-monospace, "Cascadia Mono", "JetBrains Mono", Menlo,
+    Consolas, monospace;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+[hidden] { display: none !important; }
+body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+
+header {
+  display: flex;
+  align-items: flex-start;
+  flex: none;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: .35rem .55rem;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+header .actions, header .toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; min-height: 2rem; }
+header .toolbar { gap: .15rem; margin-left: auto; justify-content: flex-end; flex: 1 1 0; min-width: 14rem; }
+.toolbar-button, #collapse-header, #expand-header {
+  display: inline-grid; place-items: center; flex: none; width: 2rem; min-height: 2rem; padding: 0;
+  color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: .35rem;
+}
+.toolbar-button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.65;
+  stroke-linecap: round; stroke-linejoin: round; }
+header button:hover { background: var(--hover); color: var(--text); }
+header button:is([aria-pressed="true"], [aria-expanded="true"]) { color: var(--text); background: var(--selected); border-color: var(--border); }
+:is(button, a, input, select, textarea, summary):focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.toolbar-button.paused { position: relative; }
+.toolbar-button.paused::after { content: ""; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px;
+  border-radius: 50%; background: var(--accent); }
+#pause.attention { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+#collapse-header::before, #expand-header::before {
+  content: ""; width: 0; height: 0; border-inline: 4px solid transparent; border-bottom: 5px solid currentColor;
+}
+#expand-header { position: fixed; top: 4px; left: 4px; z-index: 3; }
+#expand-header::before { transform: rotate(180deg); }
+.toolbar #theme svg { display: none; }
+.toolbar #theme svg[data-icon="auto"],
+:root[data-theme="light"] .toolbar #theme svg[data-icon="light"],
+:root[data-theme="dark"] .toolbar #theme svg[data-icon="dark"] { display: block; }
+:root[data-theme] .toolbar #theme svg[data-icon="auto"] { display: none; }
+
+/* The closed model list reads the model number alone; the list itself, over
+   it, keeps the full names and its keyboard behavior. */
+#model-control { position: relative; display: inline-block; }
+#model-short { display: block; pointer-events: none; padding: 4px 8px; background: var(--control);
+  border: 1px solid var(--line); border-radius: 5px; white-space: nowrap; }
+#model-short::after { content: '▾'; margin-left: 8px; }
+#model-select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+#model-select option { color: var(--text); background: var(--control); }
+#model-select:focus-visible + * , #model-control:focus-within #model-short { outline: 2px solid var(--focus); }
+#model-control:has(select:not(:focus-visible)) #model-short { outline: none; }
+@media (max-width: 515px) {
+  header { padding-inline: .35rem; gap: .25rem; }
+  header .actions { gap: .25rem; }
+  .toolbar-button, #collapse-header { width: 1.6rem; min-height: 1.75rem; }
+  header .toolbar { gap: .08rem; flex-basis: 100%; }
+  #zoom { width: 4.3rem; padding-inline: 2px; }
+}
+/* 360 px phones: the right group still fits one row */
+@media (max-width: 379px) {
+  header { padding-inline: .1rem; }
+  header .toolbar { gap: 0; }
+  .toolbar-button { width: 1.5rem; }
+  #collapse-header { width: 1.5rem; }
+  #zoom { width: 3.5rem; }
+}
+
+#faceplate-pac-info { overflow-wrap: anywhere; }
+label { color: var(--muted); font-size: 12px; }
+label.check { display: inline-flex; align-items: center; gap: 4px; }
+label.check[hidden] { display: none; }
+label.check input { margin: 0; }
+
+select, button, textarea, input[type="search"], input[type="number"], input[type="text"], input:not([type]) {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 4px 8px;
+  font: inherit;
+}
+
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button:disabled { opacity: 0.45; cursor: default; }
+input[type="number"] { width: 5.5em; }
+
+main { display: flex; flex: 1; min-height: 0; min-width: 0; }
+
+#calc-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: safe center;   /* wider than the area: from its left edge, so it all scrolls */
+  justify-content: safe center;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+#calc-pane > * { flex: none; }
+/* Fitted, the calculator is inside by construction: no scrollbar, which would narrow the area, refit,
+   go away and come back. */
+#calc-pane.fit { overflow: hidden; }
+#home-link { color: var(--muted); text-decoration: none; white-space: nowrap; align-self: center;
+  max-width: 16em; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 515px) { #home-link { font-size: 12px; max-width: 4rem; } }
+#home-link:hover, #home-link:focus-visible { color: var(--text); text-decoration: underline; }
+#tab-stack.active, #tab-cards.active { display: flex; flex-direction: column; }
+#stack-files { margin-top: auto; padding-top: 1rem; }
+#library-files { margin-top: auto; padding-top: 1rem; }
+#tab-cards > * { flex: none; }
+.tab label.line { display: block; margin: .3rem 0; }
+#tab-keyboard #keymap-labels-label { display: block; margin-bottom: .4rem; }
+#face-shadow { position: absolute; left: -10px; top: -10px; pointer-events: none; max-width: none; }
+#face, #face-card, #face-paper, #paused-notice { z-index: 1; }
+#face-resize { z-index: 2; }
+#face { position: relative; }
+:root[data-theme="dark"] #face-shadow { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) #face-shadow { display: none; } }
+
+/* The embedded printer paper is redrawn over the face at device resolution
+   with smoothing; it never takes pointer input. */
+#face-paper {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+}
+
+/* The active card band redrawn at device resolution over the faceplate
+; like the paper, it never takes pointer input. */
+#face-card {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+}
+
+#face {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  touch-action: none;
+  cursor: default;   /* app.js shows a hand over keys and switches (0.16) */
+}
+
+#face-frame.pixel-aligned #face { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#face.smooth { image-rendering: auto; }
+
+/* The faceplate takes focus for calculator keys (app.js: tabIndex 0). Its
+   browser focus ring drew a box around the whole faceplate
+   (a regression of his 0.4 report); the focus stays, so keys still work. */
+#face:focus, #face:focus-visible { outline: none; }
+
+/* Resize handle at the faceplate's lower-right corner (any scale 0.5-6x). */
+#face-frame { position: relative; display: inline-block; line-height: 0; }
+#face-resize, #back-resize, #paper-resize {
+  position: absolute; right: -6px; bottom: -6px;
+  width: 18px; height: 18px;
+  cursor: nwse-resize;
+  touch-action: none;
+  border-radius: 4px;
+  background:
+    linear-gradient(135deg, transparent 45%, var(--accent) 45%, var(--accent) 55%,
+      transparent 55%, transparent 70%, var(--accent) 70%, var(--accent) 80%, transparent 80%);
+  opacity: 0.75;
+}
+/* A finger needs more than the drawn corner: 36 px, reaching inward, since a
+   phone's calculator ends at the edge of the screen. */
+@media (pointer: coarse) {
+  #face-resize::after, #back-resize::after, #paper-resize::after {
+    content: ""; position: absolute; left: -18px; top: -18px; right: 0; bottom: 0; }
+}
+#face-resize:hover, #face-resize:focus-visible,
+#back-resize:hover, #back-resize:focus-visible,
+#paper-resize:hover, #paper-resize:focus-visible { opacity: 1; outline: 2px solid var(--accent); }
+
+.hint { color: var(--muted); font-size: 12px; max-width: 640px; }
+#hp75-hpil fieldset { border: 1px solid var(--line); border-radius: 4px; margin: 8px 0; padding: 4px 10px 6px; }
+#hp75-hpil legend { color: var(--muted); padding: 0 4px; }
+#hp75-hpil .hint { margin: 4px 0; }
+
+#side-pane { flex: none; display: flex; min-height: 0; min-width: 0; }
+#side-pane.collapsed { display: none; }
+.panel {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+}
+.panel[hidden] { display: none; }
+/* a long book or module name does not widen its column */
+.panel select { max-width: 100%; min-width: 0; }
+.panel fieldset { min-width: 0; }
+.panel-bar { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .8rem .8rem 0; }
+.panel-bar h2 { font-size: 1.2rem; margin: 0; min-width: 0; }
+.panel-grip { position: absolute; top: 0; bottom: 0; left: -3px; width: 6px; z-index: 3; cursor: col-resize;
+  touch-action: none; }
+.panel-grip:hover, .panel-grip:focus-visible { background: var(--accent); opacity: .5; }
+
+.tab { display: none; padding: 12px 14px; flex: 1; min-height: 0; overflow: auto; }
+.tab.active { display: block; }
+
+.tab h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin: 14px 0 6px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+
+pre {
+  font-family: var(--mono);
+  font-size: 12px;
+  margin: 4px 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre.scroll {
+  max-height: 260px;
+  overflow: auto;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 8px;
+}
+
+pre.small { font-size: 11px; color: var(--muted); }
+
+.bp-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 2px 6px;
+  margin: 2px 4px 2px 0;
+}
+
+.bp-row button {
+  padding: 0 6px;
+  border-radius: 4px;
+}
+
+/* The paper rolls vertically through its resizable viewport. */
+#tab-printer.active { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+#tab-printer > .hint, #tab-printer > .row { flex: none; }
+
+/* .row's flex would override the [hidden] attribute's display: none (the
+   Program Memory tab hides its edit row on the HP-41). */
+.row[hidden] { display: none; }
+#paper-frame {
+  position: relative;
+  width: min(100%, var(--paper-width, 336px));
+  margin: 0 0 8px;
+}
+#paper-frame.empty { display: none; }
+#paper-holder {
+  height: var(--paper-height, 480px);
+  border-radius: 3px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overflow-anchor: none;
+}
+/* the shadow belongs to the paper in view, not to the window it rolls in */
+#paper-shadow { position: absolute; left: 0; top: 0; border-radius: 3px; pointer-events: none;
+  box-shadow: 0 5px 9px -2px rgba(0, 0, 0, 0.45); }
+#paper-roll { position: relative; overflow: hidden; }
+#paper { position: absolute; left: 0; display: block; }
+
+#trace-status { color: var(--muted); font-size: 12px; }
+
+#about-dialog { width: min(40rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); }
+#about-dialog h2 { margin-top: 0; }
+#about-dialog a { color: var(--accent); }
+#about-dialog form { display: flex; justify-content: end; margin-top: 1rem; }
+
+/* Narrow windows: the panel goes below the calculator, and only then does the
+   page scroll. */
+@media (max-width: 719px) {
+  body { height: auto; min-height: 100dvh; overflow: auto; }
+  body:has(#side-pane.collapsed) { height: 100dvh; min-height: 0; overflow: hidden; }
+  main { flex-direction: column; flex: none; }
+  #calc-pane { flex: none; height: calc(100dvh - var(--header-height, 5rem)); }
+  #side-pane { flex-direction: column; }
+  .panel { width: 100% !important; border-left: 0; border-top: 1px solid var(--line); }
+  .panel-grip { display: none; }
+  .tab { flex: none; overflow: visible; }
+}
+
+#module-ports { margin: 0 0 8px; }
+.port-row { display: flex; align-items: center; gap: .3rem; min-height: 2.2rem; }
+.port-row > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.port-row button { min-width: 2.2rem; }
+.port-up::before { content: "\2191"; }
+.port-down::before { content: "\2193"; }
+.port-unplug::before { content: "Unplug"; }
+
+/* Bounded list keeps hundreds of cards reachable without growing the page. */
+#library-list { display: block; width: 100%; height: 15rem; overflow-y: auto; }
+#card-lettering { width: min(25rem, 85vw); }
+#card-lettering label { display: grid; grid-template-columns: 3rem 1fr; align-items: start; margin-bottom: .35rem; }
+#card-lettering textarea { resize: vertical; min-width: 0; }
+/* The selected card, as wide as the pane; app.js sets its pixel size. */
+#library-preview { display: block; width: 100%; margin: .4rem 0; cursor: pointer; }
+#library-preview[hidden] { display: none; }
+/* Accessible transcription only. The visible band belongs to the existing
+ * face canvas; it must not consume layout height or shrink the calculator. */
+#card-label-strip:not([hidden]) { position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: pre-wrap; }
+
+#library-detail { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.register-scroll { max-height: 33rem; overflow: auto; }
+#register-editor table { width: 100%; border-collapse: collapse; }
+#register-editor th, #register-editor td { padding: .25rem; text-align: left; vertical-align: top; }
+#register-editor thead { position: sticky; top: 0; background: var(--panel); }
+#register-editor input { width: 11.5rem; font-family: var(--mono); }
+#register-editor output { display: block; font-family: var(--mono); overflow-wrap: anywhere; }
+#register-editor tr.register-gap { border-top: 2px solid var(--line); }
+#register-editor tr.register-dirty input { border-color: var(--accent); }
+#register-editor tr[hidden] { display: none; }
+dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); max-width: 40rem; }
+dialog::backdrop { background: #0008; }
+/* The HP-41 Modules Browser. */
+#module-browser { max-width: min(60rem, 96vw); width: 60rem; }
+/* The list and the details share one height; the splitter between them sets
+   the list's share (--module-split, 0.1 to 0.9). */
+#module-browser { --module-split: 0.56; --module-panes: min(32rem, calc(100vh - 13rem)); }
+#module-browser-rows { height: calc(var(--module-panes) * var(--module-split)); max-height: none; overflow: auto;
+  border: 1px solid var(--line); }
+#module-browser-splitter { height: 10px; margin: 0; cursor: ns-resize; touch-action: none;
+  background: linear-gradient(var(--line), var(--line)) center / 3rem 2px no-repeat; }
+#module-browser-splitter:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+#module-browser-rows table { border-collapse: collapse; width: 100%; font-size: .85rem; table-layout: fixed; }
+#module-browser-rows th { position: sticky; top: 0; background: var(--panel); text-align: left; box-shadow: 0 -3px 0 var(--panel); }
+#module-browser-rows th:nth-child(1) { width: 20%; }
+#module-browser-rows th:nth-child(2) { width: 22%; }
+#module-browser-rows th:nth-child(3) { width: 7.5rem; }
+#module-browser-rows th, #module-browser-rows td {
+  padding: .15rem .4rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* A phone has no room for four columns: each module takes lines of its own. */
+@media (max-width: 719px), (pointer: coarse) and (max-height: 500px) {
+  #module-browser-rows table, #module-browser-rows tbody { display: block; }
+  #module-browser-rows thead { display: none; }
+  #module-browser-rows tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .5rem;
+    padding: .25rem .4rem; border-bottom: 1px solid var(--line); }
+  #module-browser-rows td { padding: 0; white-space: normal; overflow-wrap: anywhere; }
+  #module-browser-rows td:first-child { grid-column: 1 / -1; font-weight: 600; }
+  #module-browser-rows td:last-child { grid-column: 1 / -1; white-space: nowrap; }
+}
+#module-browser-manual { color: var(--accent); }
+#module-browser-rows tbody tr { cursor: pointer; }
+#module-browser-rows tbody tr.unavailable { color: var(--muted); }
+#module-browser-rows tbody tr[aria-selected="true"] { background: #c5ddf0; color: #16222f; }
+#module-browser-details { height: calc(var(--module-panes) * (1 - var(--module-split))); max-height: none; margin: 0;
+  overflow: auto; white-space: pre-wrap; }
+#module-browser .spacer { flex: 1; }
+#confirm-message { white-space: pre-line; }
+#hp75-load-list { max-height: 50vh; overflow: auto; border: 1px solid #8884; }
+#hp75-load-list table { border-collapse: collapse; width: 100%; }
+#hp75-load-list th, #hp75-load-list td { padding: 2px 8px; text-align: left; white-space: nowrap; }
+#hp75-load-list .number { text-align: right; }
+#hp75-load-list tr.unloadable { opacity: 0.6; }
+
+
+/* Keyboard help (generated from native/keymaps.txt), a tool-panel tab now
+    (it was the expandable section below the
+   calculator). */
+#tab-keyboard { font-size: 12px; }
+#keyboard-intro { white-space: pre-line; }
+.keyboard-map { border-collapse: collapse; }
+.keyboard-map th, .keyboard-map td { text-align: left; padding: 1px 8px 1px 0; font-weight: normal; }
+.keyboard-map thead th { color: var(--muted); }
+.keyboard-map kbd { font-family: inherit; border: 1px solid var(--muted); border-radius: 3px;
+  padding: 0 4px; margin-right: 2px; }
+
+/* Paused notice: shown over the faceplate when a
+   calculator key is pressed while the emulator is paused. Not modal; it
+   never takes pointer input or focus. */
+#paused-notice {
+  position: absolute; left: 50%; top: 18%;
+  transform: translateX(-50%);
+  max-width: 90%;
+  padding: 8px 14px;
+  line-height: 1.35;
+  font-size: 14px;
+  text-align: center;
+  color: #111;
+  background: var(--accent);
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  z-index: 3;
+}
+#paused-notice[hidden] { display: none; }
+#pause.attention { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+/* While paused the button reads Resume and is red. */
+#pause[data-paused="1"] { background: #b3261e; border-color: #e0574f; color: #fff; }
+#pause[data-paused="1"]:hover { background: #c8352c; }
+
+#tab-back-frame { position: relative; }
+#back-resize {
+  right: auto;
+  left: calc(min(var(--back-canvas-width, 100%), 100%) - 12px);
+}
+#tab-back-scroll {
+  width: min(100%, var(--back-canvas-width, 100%));
+  overflow-x: auto;
+  border-radius: 6px;
+}
+#tab-back-scroll > canvas { display: block; }
+/* View > Overlay for the HP-41: a menu under the header button. */
+#overlay-wrap { position: relative; display: inline-block; }
+#overlay-wrap[hidden] { display: none; }
+#overlay-wrap #overlay-menu { left: 0; right: auto; }
+#overlay-menu {
+  position: absolute; top: calc(100% + 4px); right: 0; z-index: 30; min-width: 14em; max-height: 70vh; overflow: auto;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+#overlay-menu[hidden] { display: none; }
+#overlay-menu button { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 4px 10px; }
+#overlay-menu button:hover, #overlay-menu button:focus-visible { background: var(--panel-2); }
+#overlay-menu button[aria-checked="true"]::before { content: "\2713 "; }
+#overlay-menu .overlay-sub { margin-left: 12px; }
+#overlay-menu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; }
+/* Help > HP Documentation: built like the Overlay menu. */
+#docs-wrap { position: relative; display: inline-block; }
+#docs-menu {
+  position: absolute; top: calc(100% + 4px); right: 0; z-index: 30; width: max-content; min-width: 18em; max-width: min(34em, 92vw); max-height: 75vh; overflow: auto;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+#docs-menu[hidden] { display: none; }
+#docs-menu button { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 4px 10px; }
+#docs-menu button:hover, #docs-menu button:focus-visible { background: var(--panel-2); }
+#docs-menu button:disabled { opacity: 0.55; }
+#docs-menu .docs-heading { padding: 4px 10px 2px; font-size: 0.85em; opacity: 0.75; }
+#docs-menu .docs-sub { margin-left: 12px; }
+#docs-menu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; }
+#program-details { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* The Programs tab's step table, like the register
+ * editor's (sticky header, dense rows); the selected step is the one the
+ * codes field edits. */
+#tab-programs table { width: 100%; border-collapse: collapse; }
+#tab-programs th, #tab-programs td { padding: .25rem; text-align: left; vertical-align: top; }
+#tab-programs thead { position: sticky; top: 0; background: var(--panel); }
+#tab-programs tbody tr { cursor: default; }
+#tab-programs tbody tr.selected { background: var(--panel-2); }
+#progmem-mnemonics { min-width: 0; max-width: 100%; }
+#progmem-status { min-height: 1.2em; }
+/* Program Memory's button groups, set off by separators as the mockups show. */
+#pm-export-format { max-width: 12em; }
+.pm-sep { align-self: stretch; width: 1px; margin: 3px 4px; background: var(--muted); opacity: .5; }
+#pm-editor .pm-bar { justify-content: space-between; }
+/* The program editor's text and step table: one fixed-width font with the calculators' symbols (R⬇, x≠0, ↔),
+   so the step numbers, braces and columns line up. DejaVu Sans Mono ships with the page. */
+@font-face { font-family: "DejaVu Sans Mono"; src: url("DejaVuSansMono.ttf"); font-display: swap; }
+#pm-text, #progmem-rows, #progmem-codes, #progmem-mnemonics {
+  font-family: "DejaVu Sans Mono", var(--mono);
+}
+#pm-text { width: 100%; box-sizing: border-box; tab-size: 4; }
+#pm-error:empty { display: none; }
+
+/* The shipped palette also serves browsers without a scheme preference. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #101216;
+    --panel: #191c22;
+    --panel-2: #22262e;
+    --muted: #a1aabc;
+    --line: #424958;
+  }
+}
+
+#tab-stack { container-type: inline-size; }
+#stack-values { display: grid; grid-template-columns: minmax(14rem, 1fr) minmax(11rem, 1fr); gap: 1.25rem; }
+#stack-values h4 { margin: 0 0 .5rem; }
+#stack-levels { display: grid; grid-template-columns: minmax(3.5rem, max-content) minmax(0, 1fr) auto auto; gap: .35rem .3rem; }
+#stack-levels label { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+#stack-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1rem; margin-top: 1rem; }
+/* Without Edit Mode the stack is read only and Undo, Set
+   and the register editor are gone. */
+#tab-stack:not(.edit-mode) #stack-levels { grid-template-columns: minmax(3.5rem, max-content) minmax(0, 1fr); }
+#tab-stack:not(.edit-mode) #stack-levels button, #tab-stack:not(.edit-mode) #storage-editor { display: none; }
+#storage-values dt, #storage-values dd { cursor: pointer; }
+#storage-values .selected { background: var(--line); }
+#storage-editor { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem; margin-top: .5rem; }
+#storage-edit { font-family: ui-monospace, monospace; min-width: 0; }
+#stack-levels input, #storage-values dd { font-family: ui-monospace, monospace; }
+#stack-levels input { min-width: 0; width: 100%; }
+#stack-flag-section { margin-top: 1rem; }
+#stack-flags { display: grid; grid-template-columns: repeat(5, max-content); gap: .25rem .65rem; }
+#stack-flags.matrix { grid-template-columns: 1.5rem repeat(10, minmax(0, 1fr)); gap: .25rem 0; text-align: center; }
+#stack-flags label { display: flex; align-items: center; gap: .25rem; }
+#stack-flags.matrix label { justify-content: center; }
+#stack-flags input { margin: 0; }
+/* The HP-15C's matrices: each grid scrolls by itself, with its row and
+   column numbers in view. */
+#stack-matrix-section { margin-top: 1rem; min-width: 0; }
+.matrix-title { margin: .5rem 0 .25rem; }
+.matrix-scroll { overflow: auto; max-height: 15rem; max-width: 100%; border: 1px solid var(--line); }
+.matrix-scroll table { border-collapse: separate; border-spacing: 0; font-family: ui-monospace, monospace; }
+.matrix-scroll th { position: sticky; background: var(--panel); font-weight: normal; padding: .1rem .4rem; }
+.matrix-scroll thead th { top: 0; z-index: 1; }
+.matrix-scroll tbody th { left: 0; text-align: right; }
+.matrix-scroll thead th:first-child { left: 0; z-index: 2; }
+.matrix-scroll td { padding: 0; }
+.matrix-scroll td button { display: block; width: 100%; text-align: left; white-space: pre; font: inherit;
+  background: none; border: 0; border-radius: 0; color: inherit; padding: .2rem .5rem; cursor: pointer; }
+.matrix-scroll td button.selected { background: var(--line); }
+#matrix-editor { display: grid; grid-template-columns: max-content minmax(0, 1fr) auto auto; gap: .3rem;
+  align-items: center; margin-top: .5rem; }
+#matrix-edit { font-family: ui-monospace, monospace; min-width: 0; }
+#tab-stack:not(.edit-mode) #matrix-editor { display: none; }
+#storage-values { display: grid; grid-template-columns: max-content minmax(max-content, 1fr); align-content: start;
+  gap: .3rem .9rem; padding: .6rem; margin: 0; overflow: auto; max-height: min(63vh, 46rem);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 4px; }
+#storage-values dd { margin: 0; white-space: pre; }
+@container (max-width: 27rem) {
+  #stack-values { grid-template-columns: minmax(0, 1fr); }
+}
+
+.execution { padding: .35rem 0; }
+.execution h2 { font-size: 1.1rem; margin: 0 0 .55rem; }
+.execution-actions { gap: .3rem; flex-wrap: wrap; margin: .5rem 0; }
+.execution-status { margin: .4rem 0; font-variant-numeric: tabular-nums; }
+.execution-list { max-height: 38vh; overflow: auto; }
+.execution-list table { border-collapse: collapse; width: 100%; }
+.execution-list td, .execution-list th { padding: .2rem .45rem; text-align: left; }
+.execution-list th { font-weight: 600; }
+.execution-list td:first-child { width: 2.3em; white-space: nowrap; }
+.execution-list td:nth-child(2), .execution-list td:last-child { font-family: monospace; text-align: right; white-space: nowrap; }
+.execution-list th:nth-child(2), .execution-list th:last-child { text-align: right; }
+.execution-list tr[aria-selected="true"] { background: #c5ddf0; color: #16222f; }
+.execution-list tbody tr { cursor: pointer; }
+.execution-pc { color: #23814d; display: inline-block; width: 1em; }
+.execution-mark { color: #b52b3e; }
+.execution-stack { margin-top: .7rem; }
+.execution-stack pre { max-height: 22vh; overflow: auto; }
+
+#inspect-report button { display: block; font: inherit; text-align: left; }
+
+#register-chips [aria-pressed="true"] { font-weight: bold; text-decoration: underline; }
+
+/* The Nut RAM Editor tree. */
+#nut-ram-tree { font-family: ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; overflow: auto; }
+#nut-ram-tree details > summary { cursor: pointer; }
+#nut-ram-tree .nut-group > summary { font-weight: bold; }
+#nut-ram-tree details details, #nut-ram-tree .nut-row { margin-left: 1.5em; }
+#nut-ram-tree .nut-row { cursor: text; }
+#nut-ram-tree .nut-row:hover { background: var(--line); }
+#nut-ram-tree .nut-row input { font: inherit; width: 22ch; }
+/* what a register is for goes under it where the panel is too narrow */
+#nut-ram-tree .nut-row { display: flex; flex-wrap: wrap; }
+#nut-ram-tree .nut-row input { max-width: 100%; }
+#nut-ram-tree .nut-tag { margin-left: 2ch; min-width: 0; }
+
+/* Dialogs */
+dialog label { color: var(--text); font-size: .95rem; }
+dialog.panel-dialog { width: min(34rem, calc(100vw - 3rem)); max-height: 83dvh; overflow: auto; }
+dialog { color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: .4rem; padding: 1rem; }
+dialog::backdrop { background: #0009; }
+.title { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .9rem; }
+.title h2 { margin: 0; font-size: 1.2rem; }
+.panel-dialog select { max-width: 100%; min-width: 0; }
+.panel-dialog fieldset { border: 1px solid var(--line); margin: 0 0 .8rem; }
+.radios, .checks, .fields { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
+fieldset.fields { display: flex; }
+.speed-control { display: flex; align-items: center; gap: .6rem; }
+.speed-control output { min-width: 4.4rem; }
+#variant-select, #hp41-font-select, #skin-control, #speed { display: none !important; }
+#large-screen-group:has(#hp75-screen-row[hidden]) { display: none; }
+
+/* Messages, at the top */
+#toasts { position: fixed; z-index: 20; top: 0; left: 50%; transform: translateX(-50%); display: flex;
+  flex-direction: column; align-items: center; gap: 4px; width: max-content; max-width: calc(100vw - 2rem); pointer-events: none; }
+#toasts > div:not(:empty) { padding: .5rem .8rem; border-radius: 0 0 .45rem .45rem; background: #25282d; color: #fff;
+  box-shadow: 0 2px 8px #0005; font-size: .875rem; overflow-wrap: anywhere; max-width: 100%; animation: toast-in 180ms ease-out; }
+#toasts > #status.in-face { display: none; }   /* said where the calculator is */
+@keyframes toast-in { from { transform: translateY(-100%); } }
+@media (prefers-reduced-motion: reduce) { #toasts > div { animation: none !important; } }
+.screen-reader { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+#keymap-scheme { width: 100%; padding-inline: .25rem; font-size: .8rem; }
+#files-out:empty { display: none; }
+
+/* The register list, the program listing and the program debugger's steps take the panel's height. */
+#tab-program-debugger.active, #tab-programs.active { display: flex; flex-direction: column; }
+#tab-programs.active > * { flex-shrink: 0; }
+#tab-programs.active > #progmem-table { flex: 1 1 0; min-height: 12rem; max-height: none; }
+#tab-programs.active > #pm-editor:not([hidden]) { flex: 1 0 auto; display: flex; flex-direction: column; }
+#pm-editor #pm-text { flex: 1 1 auto; }
+#tab-program-debugger .execution { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#tab-program-debugger .execution-list { flex: 1 1 0; min-height: 12rem; max-height: none; }
+#tab-stack.active > #stack-values { flex: 1 0 auto; }
+#storage-section:not([hidden]) { display: flex; flex-direction: column; }
+#tab-stack #storage-values { flex: 1 1 0; min-height: 12rem; max-height: none; }
+@container (max-width: 27rem) {
+  #stack-values { grid-template-rows: auto 1fr; }
+}
+@media (max-width: 719px) {
+  #tab-programs.active > #progmem-table, #tab-program-debugger .execution-list,
+  #tab-stack #storage-values { flex: none; height: auto; max-height: min(63vh, 46rem); }
+}

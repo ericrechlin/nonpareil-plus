@@ -7,7 +7,7 @@ Copyright 2006, 2007, 2008, 2022 Eric Smith <spacewar@gmail.com>
 
 <calcdef version="1.0"
          arch="Classic"
-	 arch_variant="1"
+	 arch_variant="2"
          platform="Classic"
          model="65"
          copyright="Copyright 2006, 2007, 2008, 2022 Eric Smith &lt;spacewar@gmail.com&gt;"
@@ -44,7 +44,7 @@ Copyright 2006, 2007, 2008, 2022 Eric Smith <spacewar@gmail.com>
     </chip>
 
     <chip id="ram_0" type="classic_ram">
-      <memory addr_space="data" base_addr="0x00" size="10">
+      <memory addr_space="data" base_addr="0x00" size="100">
       </memory>
     </chip>
 
@@ -87,36 +87,26 @@ Copyright 2006, 2007, 2008, 2022 Eric Smith <spacewar@gmail.com>
 
   <keyboard>
 
-    <!-- power switch -->
-    <!--
+    <!-- power switch: OFF, ON (the face draws it) -->
     <switch number="0">
-      <switch_pos position="0">
-      </switch_pos>
-      <switch_pos position="1">
-      </switch_pos>
+      <switch_pos position="0"><flag chip_id="ctc" number="power_off" value="1"/></switch_pos>
+      <switch_pos position="1"><flag chip_id="ctc" number="power_off" value="0"/></switch_pos>
     </switch>
-    -->
 
     <switch number="1">
-      <switch_pos position="0">  <!-- "TIMER" -->
+      <switch_pos position="0"> <!-- RUN -->
         <flag chip_id="ctc" number="f1" value="0"/>
-        <flag chip_id="ctc" number="f2" value="1"/>
       </switch_pos>
-      <switch_pos position="1">  <!-- "PRGM" -->
+      <switch_pos position="1"> <!-- W/PRGM -->
         <flag chip_id="ctc" number="f1" value="1"/>
-        <flag chip_id="ctc" number="f2" value="0"/>
-      </switch_pos>
-      <switch_pos position="2">  <!-- "RUN" -->
-        <flag chip_id="ctc" number="f1" value="0"/>
-        <flag chip_id="ctc" number="f2" value="0"/>
       </switch_pos>
     </switch>
 
-    <key user_keycode="11" hw_keycode="006"/>
-    <key user_keycode="12" hw_keycode="004"/>
-    <key user_keycode="13" hw_keycode="003"/>
-    <key user_keycode="14" hw_keycode="002"/>
-    <key user_keycode="15" hw_keycode="000"/>
+    <key user_keycode="11" hw_keycode="30"/>
+    <key user_keycode="12" hw_keycode="28"/>
+    <key user_keycode="13" hw_keycode="27"/>
+    <key user_keycode="14" hw_keycode="26"/>
+    <key user_keycode="15" hw_keycode="24"/>
 
     <key user_keycode="21" hw_keycode="056"/>
     <key user_keycode="22" hw_keycode="054"/>
@@ -145,10 +135,10 @@ Copyright 2006, 2007, 2008, 2022 Eric Smith <spacewar@gmail.com>
     <key user_keycode="63" hw_keycode="023"/>
     <key user_keycode="64" hw_keycode="022"/>
 
-    <key user_keycode="71" hw_keycode="036"/>
-    <key user_keycode="72" hw_keycode="034"/>
-    <key user_keycode="73" hw_keycode="033"/>
-    <key user_keycode="74" hw_keycode="032"/>
+    <key user_keycode="71" hw_keycode="6"/>
+    <key user_keycode="72" hw_keycode="4"/>
+    <key user_keycode="73" hw_keycode="3"/>
+    <key user_keycode="74" hw_keycode="2"/>
 
     <key user_keycode="81" hw_keycode="046"/>
     <key user_keycode="82" hw_keycode="044"/>
@@ -157,8 +147,8 @@ Copyright 2006, 2007, 2008, 2022 Eric Smith <spacewar@gmail.com>
   </keyboard>
 
   <obj_file addr_space="inst"
-            copyright="Copyright 2022 Eric Smith &lt;spacewar@gmail.com&gt;"
-            license="GPLv3">
+            copyright="Hewlett-Packard; listing archived by Jacques Laporte"
+            license="See LICENSING.md">
     65.obj
   </obj_file>
 

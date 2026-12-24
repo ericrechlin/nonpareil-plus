@@ -1,0 +1,55 @@
+# Independent transcription of the HP-91 keyboard from HP's press photograph (HP 91.jpg), cross-checked against the Owner's Handbook drawing (hp91-oh-en.pdf PDF page 11), made from the images alone by a separate reader that had not seen the face. Kept as written; read by tools/faces_classic_woodstock.py check_legends().
+# Notes: Inks: all key-top legends are white on the dark (near-black/charcoal) LEFT-block keys and on the olive RIGHT-block function keys; the digit keys, • and FIX are cream/beige ('light') with black legends. Every faceplate legend below a key is in one gold ink (dull brownish gold in the photo, orange-gold in the handbook drawing); there are no blue legends on the faceplate. No key-front-face legends are visible in either image (the photo is head-on so fronts are unseen; the drawing shows none), so front is '-' throughout. LEFT row 4 col 4 is a blank orange/gold (prefix) key with no cap legend and nothing printed below it.
+# Notes: Layout: LEFT block = switch box (3 slide switches) above a 4x4 grid of dark keys (rows 1-4). RIGHT block = 6 rows (rows 5-10) on a 5-column grid. Column numbers are PHYSICAL grid columns (aligned with the STO/7/8/9/x columns), not ordinal key positions; wide keys are listed at their leftmost column with the span in the comment (row 5 PRINT x spans cols 4-5; row 6 ENTER ↑ spans cols 1-2, so CHS is col 3; row 10 0 spans cols 1-2, so • is col 3). The tall + key is in col 5 with its top edge in row 9 (the CL x row), spanning rows 9-10. Ordinal alternative if wanted: row 5 x≷y=1 R↓=2 R↑=3 PRINT=4; row 6 ENTER=1 CHS=2 EEX=3 ÷=4; row 10 0=1 •=2 FIX=3.
+# Notes: Spacing/glyphs: 'ENTER ↑' has a visible gap before its filled heavy arrow; R↓ and R↑ have no gap. PRINT x, CL x and LAST x have a gap before a script/italic x. x≷y has stacked chevrons, > above <. √x has a vinculum over the x. 1/x is a solidus fraction with a raised 1 (¹/x style), transcribed '1/x'. ŷ has a wide arch-shaped hat. P→R, R→P, →H.MS and H.MS→ use a short heavy filled arrow. 'CL Σ' has a wide gap in the photo (tighter, 'CLΣ', in the drawing); 'CL REG' is also gapped. The 5 key has a moulded circular ring (tactile locator) around the digit.
+# Notes: Uncertain: (a) the legend under P→R is a small lowercase 's' in the photo, while the drawing looks capital-height 'S'; transcribed 's'. (b) the x-bar under R→P is tiny and blurred in the photo but clear in the drawing: x̄. (c) the faceplate caption 'LIST: STACK —— REG —— Σ' runs under ENTER ↑ / CHS / EEX, with gold horizontal rules joining STACK to REG and REG to Σ; it is split per key (ENTER gets the literal 'LIST: STACK', since all of that text sits under the wide key), and 'LIST:' plus the rules are also recorded in 'other' lines. (d) switch labels in the photo are moulded/embossed dark-on-dark lettering, not contrasting ink; the drawing prints them black on white, so their ink colour is uncertain. (e) the π under STO is small; it may be italic (the drawing looks italic). (f) slider positions in the photo: OFF, NORM, DEG (not legends, just noted).
+# row	col	cap	cap_ink	above	front	below	key_colour	comment
+1	1	√x	white	-	-	gold:H.MS+	dark	
+1	2	x²	white	-	-	gold:H.MS−	dark	
+1	3	yˣ	white	-	-	gold:→H.MS	dark	
+1	4	1/x	white	-	-	gold:H.MS→	dark	cap is a slashed fraction with raised 1 (¹/x)
+2	1	SIN	white	-	-	gold:SIN⁻¹	dark	
+2	2	COS	white	-	-	gold:COS⁻¹	dark	
+2	3	TAN	white	-	-	gold:TAN⁻¹	dark	
+2	4	P→R	white	-	-	gold:s	dark	below is lowercase s in photo; drawing looks capital S (case uncertain)
+3	1	%	white	-	-	gold:Δ%	dark	Δ is an outline triangle
+3	2	%Σ	white	-	-	gold:N!	dark	
+3	3	ŷ	white	-	-	gold:L.R.	dark	wide hat over y
+3	4	R→P	white	-	-	gold:x̄	dark	x̄ tiny in photo, clear in drawing
+4	1	eˣ	white	-	-	gold:10ˣ	dark	
+4	2	LN	white	-	-	gold:LOG	dark	
+4	3	Σ+	white	-	-	gold:Σ−	dark	
+4	4	-	-	-	-	-	orange	blank orange/gold prefix key; no legend on cap or below
+5	1	x≷y	white	-	-	-	olive	chevrons stacked > over <
+5	2	R↓	white	-	-	-	olive	no gap before arrow
+5	3	R↑	white	-	-	-	olive	no gap before arrow
+5	4	PRINT x	white	-	-	-	olive	wide key spanning cols 4-5; gap before script x
+6	1	ENTER ↑	white	-	-	gold:LIST: STACK	olive	wide key spanning cols 1-2; visible gap before arrow; LIST: is the caption of the LIST: STACK——REG——Σ bracket line
+6	3	CHS	white	-	-	gold:REG	olive	physical col 3 (ordinal 2); REG joined by gold rules to STACK and Σ
+6	4	EEX	white	-	-	gold:Σ	olive	Σ is the right end of the LIST bracket line
+6	5	÷	white	-	-	gold:CL REG	olive	
+7	1	STO	white	-	-	gold:π	olive	
+7	2	7	black	-	-	-	light	
+7	3	8	black	-	-	-	light	
+7	4	9	black	-	-	-	light	
+7	5	×	white	-	-	gold:CL Σ	olive	wide gap in CL Σ in photo; tighter in drawing
+8	1	RCL	white	-	-	gold:LAST x	olive	script x
+8	2	4	black	-	-	-	light	
+8	3	5	black	-	-	-	light	moulded ring (tactile locator) around the 5
+8	4	6	black	-	-	-	light	
+8	5	−	white	-	-	-	olive	
+9	1	CL x	white	-	-	gold:CLEAR	olive	gap before script x
+9	2	1	black	-	-	-	light	
+9	3	2	black	-	-	-	light	
+9	4	3	black	-	-	-	light	
+9	5	+	white	-	-	-	olive	tall key: top edge in row 9, spans rows 9-10
+10	1	0	black	-	-	-	light	wide key spanning cols 1-2
+10	3	•	black	-	-	gold:ENG	light	physical col 3 (ordinal 2)
+10	4	FIX	black	-	-	gold:SCI	light	
+switch	OFF	ON	-
+switch	MAN	NORM	ALL
+switch	DEG	RAD	GRD
+other	LIST:
+other	gold horizontal rules: STACK ——— REG ——— Σ (under ENTER ↑ / CHS / EEX)
+other	switch box: rounded rectangle outline enclosing the three slide switches; ALL is above the middle of the MAN/NORM switch, GRD below the middle of the DEG/RAD switch
+brand	[hp logo] HEWLETT · PACKARD 91 CALCULATOR

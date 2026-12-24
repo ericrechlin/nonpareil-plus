@@ -1,0 +1,959 @@
+<?xml version="1.0"?>
+<!--
+Copyright 2007, 2008, 2022 Eric Smith <spacewar@gmail.com>
+-->
+
+<!--
+HP-95C (reconstructed): NOT HP's ROM, which was never dumped.
+Nonpareil's reconstruction from HP's published handbooks
+(doc/native/hp95c-spec.md), derived from Eric Smith's HP-97 (ncd/67-97).
+-->
+
+<!DOCTYPE calcdef SYSTEM "http://nonpareil.brouhaha.com/dtd/calcdef-1.0.dtd">
+
+<calcdef version="1.0"
+         arch="Woodstock"
+         platform="Topcat"
+         model="95C"
+         arch_variant="64"
+         copyright="Copyright 2007, 2008, 2022 Eric Smith &lt;spacewar@gmail.com&gt;"
+         license="GPL-3.0">
+
+  <chip id="act" type="woodstock_act">
+    <part_info>
+      <vendor_name>HP</vendor_name>
+      <part_number>1820-1596</part_number>
+    </part_info>
+    <part_info>
+      <vendor_name>Mostek</vendor_name>
+      <part_number>MK6216N</part_number>
+    </part_info>
+    <inst_clock osc_type="LC" freq="185000"/>
+    <!-- 95C: no CRC (card reader) chip; the PRGM-RUN and MAN-TRACE-NORM
+         switches reach the ACT key scanner, as on the 91 and 92. -->
+    <key_scanner as_flags="1"/>
+  </chip>
+
+  <chip id="cathode_driver" type="woodstock_cathode_driver_14">
+    <part_info>
+      <vendor_name>HP</vendor_name>
+      <part_number>1820-1629</part_number>
+    </part_info>
+  </chip>
+
+  <chip id="rom_0_anode_driver" type="woodstock_rom_anode_driver">
+    <memory addr_space="inst" banks="0" base_addr="00000" size="02000">
+    </memory>
+    <chargen type="segment" count="8">
+      <char id="0x00">abcdef..</char>
+      <char id="0x01">.bc.....</char>
+      <char id="0x02">ab.de.g.</char>
+      <char id="0x03">abcd..g.</char>
+      <char id="0x04">.bc..fg.</char>
+      <char id="0x05">a.cd.fg.</char>
+      <char id="0x06">a.cdefg.</char>
+      <char id="0x07">abc.....</char>
+      <char id="0x08">abcdefg.</char>
+      <char id="0x09">abcd.fg.</char>
+      <char id="0x0a">abc.efg.</char>  <!-- A (the 97's r: the 95C shows no "Error") -->
+      <char id="0x0b">..cdefg.</char>  <!-- b -->
+      <char id="0x0c">a..def..</char>  <!-- C (the 97's o) -->
+      <char id="0x0d">.bcde.g.</char>  <!-- d -->
+      <char id="0x0e">a..defg.</char>  <!-- E -->
+      <char id="0x0f">........</char>  <!-- space -->
+      <char id="' '" >........</char>
+      <char id="'-'" >......g.</char>
+      <char id="'.'" >.......h</char>
+    </chargen>
+  </chip>
+
+  <chip id="rom_ram_1" type="woodstock_rom_ram">
+    <memory addr_space="inst" banks="0" base_addr="02000" size="02000">
+    </memory>
+    <memory addr_space="data" base_addr="0x00" size="0x10">
+    </memory>
+  </chip>
+
+  <chip id="rom_ram_2" type="woodstock_rom_ram">
+    <memory addr_space="inst" banks="0" base_addr="04000" size="02000">
+    </memory>
+    <memory addr_space="data" base_addr="0x10" size="0x10">
+    </memory>
+  </chip>
+
+  <chip id="rom_3" type="woodstock_rom">
+    <memory addr_space="inst" banks="0" base_addr="06000" size="02000">
+    </memory>
+  </chip>
+
+  <chip id="rom_ram_5" type="woodstock_rom_ram">
+    <memory addr_space="inst" banks="1" base_addr="02000" size="02000">
+    </memory>
+    <memory addr_space="data" base_addr="0x20" size="0x10">
+    </memory>
+  </chip>
+
+  <chip id="rom_ram_6" type="woodstock_rom_ram">
+    <memory addr_space="inst" banks="1" base_addr="04000" size="02000">
+    </memory>
+    <memory addr_space="data" base_addr="0x30" size="0x10">
+    </memory>
+  </chip>
+
+  <!-- 95C: bank 1 @6000-@7777, the reconstruction's additions (the 97 has
+       no ROM here; the Topcat CPU addresses it). -->
+  <chip id="rom_95c" type="woodstock_rom">
+    <memory addr_space="inst" banks="1" base_addr="06000" size="02000">
+    </memory>
+  </chip>
+
+  <!-- 95C: bank 2 (doc/native/hp95c-spec.md D28), the third ROM bank. It is
+       not the bank bit's: the opcodes "bank2 on" and "bank2 off" overlay it
+       on the pages that have it (arch_variant 64 above): pages 1 and 3. -->
+  <chip id="rom_95c_b2" type="woodstock_rom">
+    <memory addr_space="inst" banks="2" base_addr="06000" size="02000">
+    </memory>
+  </chip>
+
+  <chip id="rom_95c_b2_1" type="woodstock_rom">
+    <memory addr_space="inst" banks="2" base_addr="02000" size="02000">
+    </memory>
+  </chip>
+
+  <!-- page 2 of bank 2: the labels of PRINT STACK, PRINT REG and PRINT SIGMA (95c-lab.asm) -->
+  <chip id="rom_95c_b2_2" type="woodstock_rom">
+    <memory addr_space="inst" banks="2" base_addr="04000" size="02000">
+    </memory>
+  </chip>
+
+
+  <!-- 95C: the printer glyphs the 97 lacks are drawn in codes the 95C does not use:
+       0x16 J (JP), 0x1a pi, 0x1b y-hat, 0x1c Delta (lowercase a, b, c are not printed;
+       the up and down arrows are the 97's 0x2d and 0x2e). Spec D34. -->
+  <!-- page 1 and page 3 of bank 3 (spec D36), the second overlay: the printer's tables
+       and line builder (95c-ptab.asm, 95c-prt.asm) -->
+  <chip id="rom_95c_b3_1" type="woodstock_rom">
+    <memory addr_space="inst" banks="3" base_addr="02000" size="02000">
+    </memory>
+  </chip>
+
+  <!-- page 2 of bank 3: the printer's helpers (95c-prt5.asm): its chip hides bank 1's page 2 while the overlay is on -->
+  <chip id="rom_95c_b3_2" type="woodstock_rom">
+    <memory addr_space="inst" banks="3" base_addr="04000" size="02000">
+    </memory>
+  </chip>
+
+  <chip id="rom_95c_b3_3" type="woodstock_rom">
+    <memory addr_space="inst" banks="3" base_addr="06000" size="02000">
+    </memory>
+  </chip>
+
+  <chip id="pick" type="woodstock_pick" flags="1">  
+    <!-- config flag 1 enables paper advance button in GUI -->
+    <part_info>
+      <vendor_name>HP</vendor_name>
+      <part_number>1820-1952</part_number>
+    </part_info>
+    <chargen type="bitmap" count="35">
+      <!-- UC N -->
+      <char id="0x00" text="N">
+	*...*
+        *...*
+        **..*
+        *.*.*
+        *..**
+        *...*
+        *...*
+      </char>
+
+      <!-- UC L -->
+      <char id="0x01" text="L">
+	*....
+        *....
+        *....
+        *....
+        *....
+        *....
+        *****
+      </char>
+
+      <!-- UC G -->
+      <char id="0x02" text="G">
+	.***.
+        *...*
+        *....
+        *....
+        *..**
+        *...*
+        .***.
+      </char>
+ 
+      <!-- UC O -->
+      <char id="0x03" text="O">
+	.***.
+        *...*
+        *...*
+        *...*
+        *...*
+        *...*
+        .***.
+      </char>
+
+      <!-- UC P -->
+      <char id="0x04" text="P">
+	****.
+        *...*
+        *...*
+        ****.
+        *....
+        *....
+	*....
+      </char>
+
+      <!-- UC R -->
+      <char id="0x05" text="R">
+	****.
+        *...*
+        *...*
+        ****.
+        *.*..
+        *..*.
+        *...*
+      </char>
+
+	<!-- UC S -->
+	<char id="0x06" text="S">
+	.***.
+        *...*
+        *....
+        .***.
+        ....*
+        *...*
+        .***.
+      </char>
+
+      <!-- UC T -->
+      <char id="0x07" text="T">
+	*****
+        ..*..
+        ..*..
+        ..*..
+        ..*..
+        ..*..
+        ..*..
+      </char>
+
+      <!-- percent -->
+      <char id="0x08" text="%">
+	**...
+        **..*
+        ...*.
+        ..*..
+        .*...
+        *..**
+        ...**
+      </char>
+
+      <!-- UC W -->
+      <char id="0x09" text="W">
+	*...*
+        *...*
+        *...*
+        *.*.*
+        *.*.*
+        **.**
+        *...*
+      </char>
+
+      <!-- UC A -->
+      <char id="0x0a" text="A">
+	..*..
+        .*.*.
+        *...*
+        *...*
+        *****
+        *...*
+        *...*
+      </char>
+                      
+      <!-- UC B -->
+      <char id="0x0b" text="B">
+	****.
+        *...*
+        *...*
+        ****.
+        *...*
+        *...*
+        ****.
+      </char>
+                      
+      <!-- UC C -->
+      <char id="0x0c" text="C">
+	.***.
+        *...*
+        *....
+        *....
+        *....
+        *...*
+        .***.
+      </char>
+
+      <!-- UC D -->
+      <char id="0x0d" text="D">
+	****.
+        .*..*
+        .*..*
+        .*..*
+        .*..*
+        .*..*
+        ****.
+      </char>
+                      
+      <!-- UC E -->
+      <char id="0x0e" text="E">
+	*****
+        *....
+        *....
+        ****.
+        *....
+        *....
+        *****
+      </char>
+                      
+      <!-- UC I -->
+      <char id="0x0f" text="I">
+	.***.
+        ..*..
+        ..*..
+        ..*..
+        ..*..
+        ..*..
+        .***.
+      </char>
+                      
+      <!-- UC Y -->
+      <char id="0x10" text="Y">
+	*...*
+        *...*
+        .*.*.
+        ..*..
+        ..*..
+        ..*..
+        ..*..
+      </char>
+
+      <!-- UC M -->
+      <char id="0x11" text="M">
+	*...*
+        **.**
+        *.*.*
+        *.*.*
+        *...*
+        *...*
+        *...*
+      </char>
+
+      <!-- superscript -1, two characters -->
+      <char id="0x12" text="⁻¹">
+	....*
+        ....*
+        ***.*
+        ....*
+        .....
+        .....
+        .....
+      </char>
+
+      <!-- UC H -->
+      <char id="0x13" text="H">
+	*...*
+        *...*
+        *...*
+        *****
+        *...*
+        *...*
+        *...*
+      </char>
+
+      <!-- square root -->
+      <char id="0x14" text="√">
+	..***
+        ..*..
+        ..*..
+        *.*..
+        .**..
+        ..*..
+        ..*..
+      </char>
+
+      <!-- UC F -->
+      <char id="0x15" text="F">
+	*****
+        *....
+        *....
+        ****.
+        *....
+        *....
+        *....
+      </char>
+                      
+      <!-- question mark -->
+      <char id="0x16" text="J">
+	....*
+        ....*
+        ....*
+        ....*
+        *...*
+        *...*
+        .***.
+      </char>
+                      
+      <!-- right arrow -->
+      <char id="0x17" text="→">
+	.....
+        ..*..
+        ...*.
+        *****
+        ...*.
+        ..*..
+        .....
+      </char>
+                      
+      <!-- superscript 2 -->
+      <char id="0x18" text="²">
+	.***.
+        *...*
+        ..**.
+        .*...
+        .****
+        .....
+        .....
+      </char>
+
+      <!-- superscript x -->
+      <char id="0x19" text="ˣ">
+	*..*.
+        .**..
+        .**..
+        *..*.
+        .....
+        .....
+        .....
+      </char>
+
+      <!-- LC a -->
+      <char id="0x1a" text="π">
+	.....
+        *****
+        .*.*.
+        .*.*.
+        .*.*.
+        .*.*.
+        .*..*
+      </char>
+
+      <!-- LC b -->
+      <char id="0x1b" text="ŷ">
+	..*..
+        .*.*.
+        *...*
+        *...*
+        .****
+        ....*
+        .***.
+      </char>
+
+      <!-- LC c -->
+      <char id="0x1c" text="Δ">
+	..*..
+        ..*..
+        .*.*.
+        .*.*.
+        *...*
+        *...*
+        *****
+      </char>
+
+      <!-- LC d -->
+      <char id="0x1d" text="←">
+	.....
+        ..*..
+        .*...
+        *****
+        .*...
+        ..*..
+        .....
+      </char>
+
+      <!-- LC e -->
+      <char id="0x1e" text="e">
+	.....
+        .....
+        .***.
+        *...*
+        ****.
+        *....
+        .***.
+      </char>
+
+      <!-- LC i $$$ should be bold -->
+      <char id="0x1f" text="i">
+	..**.
+        ..**.
+        .....
+        ..**.
+        ..**.
+        ..**.
+        ..**.
+      </char>
+
+      <!-- equal -->
+      <char id="0x20" text="=">
+	.....
+        .....
+        *****
+        .....
+        *****
+        .....
+        .....
+      </char>
+
+      <!-- not equal -->
+      <char id="0x21" text="≠">
+	.....
+        ...*.
+        *****
+        ..*..
+        *****
+        .*...
+        .....
+      </char>
+
+      <!-- greater than -->
+      <char id="0x22" text="&gt;">
+	.*...
+        ..*..
+        ...*.
+        ....*
+        ...*.
+        ..*..
+        .*...
+      </char>
+
+      <!-- less than or equal -->
+      <char id="0x23" text="≤">
+	...**
+        ..*..
+        .*...
+        *****
+        .....
+        .....
+        *****
+      </char>
+
+      <!-- UC X -->
+      <char id="0x24" text="X">
+	*...*
+        *...*
+        .*.*.
+        ..*..
+        .*.*.
+        *...*
+        *...*
+      </char>
+
+      <!-- UC Z -->
+      <char id="0x25" text="Z">
+	*****
+        ....*
+        ...*.
+        ..*..
+        .*...
+        *....
+        *****
+      </char>
+
+      <!-- x overbar -->
+      <char id="0x26" text="x̄">
+	.***.
+        .....
+        *...*
+        .*.*.
+        ..*..
+        .*.*.
+        *...*
+      </char>
+
+      <!-- exchange, right arrow over left arrow -->
+      <char id="0x27" text="⇄">
+	...*.
+        *****
+        ...*.
+        .....
+        .*...
+        *****
+        .*...
+      </char>
+
+      <!-- UC sigma -->
+      <char id="0x28" text="Σ">
+	*****
+        *...*
+        .*...
+        ..*..
+        .*...
+        *...*
+        *****
+      </char>
+
+      <!-- less than -->
+      <char id="0x29" text="&lt;">
+	...*.
+        ..*..
+        .*...
+        *....
+        .*...
+        ..*..
+        ...*.
+      </char>
+
+      <!-- bang, factorial -->
+      <char id="0x2a" text="!">
+	..*..
+        ..*..
+        ..*..
+        ..*..
+        ..*..
+        .....
+        ..*..
+      </char>
+
+      <!-- slash -->
+      <char id="0x2b" text="/">
+	.....
+        ....*
+        ...*.
+        ..*..
+        .*...
+        *....
+        .....
+      </char>
+
+      <!-- divide -->
+      <char id="0x2c" text="÷">
+	.....
+        .**..
+        .....
+        *****
+        .....
+        ..**.
+        .....
+      </char>
+
+      <!-- up arrow -->
+      <char id="0x2d" text="↑">
+	..*..
+        .***.
+        *.*.*
+        ..*..
+        ..*..
+        ..*..
+        ..*..
+      </char>
+
+      <!-- down arrow -->
+      <char id="0x2e" text="↓">
+	..*..
+        ..*..
+        ..*..
+        ..*..
+        *****
+        .***.
+        ..*..
+      </char>
+
+      <!-- multiplication symbol -->
+      <char id="0x2f" text="×">
+	.....
+        *...*
+        .*.*.
+        ..*..
+        .*.*.
+        *...*
+        .....
+      </char>
+
+      <!-- zero -->
+      <char id="0x30" text="0">
+	.***.
+        *...*
+        *..**
+        *.*.*
+        **..*
+        *...*
+        .***.
+      </char>
+
+
+      <!-- one -->
+      <char id="0x31" text="1">
+	..*..
+        .**..
+        ..*..
+        ..*..
+        ..*..
+        ..*..
+        .***.
+      </char>
+
+      <!-- two -->
+      <char id="0x32" text="2">
+	.***.
+        *...*
+        ....*
+        ..**.
+        **...
+        *....
+        *****
+      </char>
+
+      <!-- three -->
+      <char id="0x33" text="3">
+	*****
+        ....*
+        ...*.
+        ..**.
+        ....*
+        *...*
+        .***.
+      </char>
+
+      <!-- four -->
+      <char id="0x34" text="4">
+	...*.
+        ..**.
+        .*.*.
+        *..*.
+        *****
+        ...*.
+        ...*.
+      </char>
+
+      <!-- five -->
+      <char id="0x35" text="5">
+	*****
+        *....
+        ****.
+        ....*
+        ....*
+        *...*
+        .***.
+      </char>
+
+      <!-- six -->
+      <char id="0x36" text="6">
+	..***
+        .*...
+        *....
+        ****.
+        *...*
+        *...*
+        .***.
+      </char>
+
+      <!-- seven -->
+      <char id="0x37" text="7">
+	*****
+        ....*
+        ...*.
+        ..*..
+        .*...
+        .*...
+        .*...
+      </char>
+
+      <!-- eight -->
+      <char id="0x38" text="8">
+	.***.
+        *...*
+        *...*
+        .***.
+        *...*
+        *...*
+        .***.
+      </char>
+
+      <!-- nine -->
+      <char id="0x39" text="9">
+	.***.
+        *...*
+        *...*
+        .****
+        ....*
+        ...*.
+        ***..
+      </char>
+
+      <!-- period, decimal (US) -->
+      <char id="0x3a" text=".">
+	.....
+        .....
+        .....
+        .....
+        .....
+        .**..
+        .**..
+      </char>
+
+      <!-- hyphen -->
+      <char id="0x3b" text="-">
+	.....
+        .....
+        .....
+        *****
+        .....
+        .....
+        .....
+      </char>
+
+      <!-- plus -->
+      <char id="0x3c" text="+">
+	.....
+        ..*..
+        ..*..
+        *****
+        ..*..
+        ..*..
+        .....
+      </char>
+
+      <!-- asterisk -->
+      <char id="0x3d" text="*">
+	.....
+        ..*..
+        *.*.*
+        .***.
+        *.*.*
+        ..*..
+        .....
+      </char>
+
+      <!-- space -->
+      <char id="0x3e" text=" ">
+	.....
+        .....
+        .....
+        .....
+        .....
+        .....
+        .....
+      </char>
+
+      <!-- end -->
+      <char id="0x3f" end="1">
+	.....
+        .....
+        .....
+        .....
+        .....
+        .....
+        .....
+      </char>
+    </chargen>
+  </chip>
+
+  <keyboard>
+
+    <!-- The power switch, OFF / ON, top left (the
+         adaptive face draws it). The stock skin declares no switch 0, so it
+         is never set and the calculator stays on. -->
+    <switch number="0">
+      <switch_pos position="0"><flag chip_id="act" number="power_off" value="1"/></switch_pos>
+      <switch_pos position="1"><flag chip_id="act" number="power_off" value="0"/></switch_pos>
+    </switch>
+
+    <!-- Printer mode, MAN / TRACE / NORM: the ACT key scanner reads it as
+         MAN 1 (KD), TRACE 2 (KC), NORM 3 (KB) while s0 is set (95c.asm,
+         sw_pg/sw_mn/sw_nt). -->
+    <switch number="1">
+      <switch_pos position="0">  <!-- MAN -->
+        <flag chip_id="act" number="kd-cond-s0" value="1"/>
+        <flag chip_id="act" number="kc-cond-s0" value="0"/>
+        <flag chip_id="act" number="kb-cond-s0" value="0"/>
+      </switch_pos>
+      <switch_pos position="1">  <!-- TRACE -->
+        <flag chip_id="act" number="kd-cond-s0" value="0"/>
+        <flag chip_id="act" number="kc-cond-s0" value="1"/>
+        <flag chip_id="act" number="kb-cond-s0" value="0"/>
+      </switch_pos>
+      <switch_pos position="2">  <!-- NORM -->
+        <flag chip_id="act" number="kd-cond-s0" value="0"/>
+        <flag chip_id="act" number="kc-cond-s0" value="0"/>
+        <flag chip_id="act" number="kb-cond-s0" value="1"/>
+      </switch_pos>
+    </switch>
+
+    <!-- PRGM / RUN: PRGM adds 4 (KA) to the scanner's reading. -->
+    <switch number="2">
+      <switch_pos position="0">  <!-- PRGM -->
+        <flag chip_id="act" number="ka-cond-s0" value="1"/>
+      </switch_pos>
+      <switch_pos position="1">  <!-- RUN -->
+        <flag chip_id="act" number="ka-cond-s0" value="0"/>
+      </switch_pos>
+    </switch>
+
+    <!-- The HP-95C's 42 keys, by its handbook keycodes (row and column across
+         the whole keyboard, OH PDF 113). Each key's hardware keycode, which
+         the PICK chip reports, is its handbook keycode (0x35 for STO), so the
+         ROM's key decoder and PRGM display use it directly (95c-decode.asm). -->
+    <key user_keycode="11" scan_line="5"  ret_line="pke"     hw_keycode="0x11"/> <!-- x<>y -->
+    <key user_keycode="12" scan_line="7"  ret_line="pke"     hw_keycode="0x12"/> <!-- R down -->
+    <key user_keycode="13"  scan_line="10" ret_line="pkd"     hw_keycode="0x13"/> <!-- R up (97 LBL place) -->
+    <key user_keycode="14" scan_line="1"  ret_line="pkd"     hw_keycode="0x14"/> <!-- PRINT x -->
+    <key user_keycode="21" scan_line="7"  ret_line="pka"     hw_keycode="0x21"/> <!-- ENTER -->
+    <key user_keycode="22" scan_line="2"  ret_line="pka"     hw_keycode="0x22"/> <!-- CHS -->
+    <key user_keycode="23" scan_line="1"  ret_line="pka"     hw_keycode="0x23"/> <!-- EEX -->
+    <key user_keycode="24" scan_line="2"  ret_line="pke"     hw_keycode="0x24"/> <!-- divide -->
+    <key user_keycode="31"  scan_line="12" ret_line="pka"     hw_keycode="0x31"/> <!-- A -->
+    <key user_keycode="32"  scan_line="9"  ret_line="pka"     hw_keycode="0x32"/> <!-- B -->
+    <key user_keycode="33"  scan_line="13" ret_line="pka"     hw_keycode="0x33"/> <!-- C -->
+    <key user_keycode="34"  scan_line="10" ret_line="pka"     hw_keycode="0x34"/> <!-- D -->
+    <key user_keycode="35"  scan_line="6"  ret_line="pkd"     hw_keycode="0x35"/> <!-- STO -->
+    <key user_keycode="36" scan_line="8"  ret_line="pkd"     hw_keycode="0x36"/> <!-- 7 -->
+    <key user_keycode="37" scan_line="3"  ret_line="pkd"     hw_keycode="0x37"/> <!-- 8 -->
+    <key user_keycode="38" scan_line="5"  ret_line="pkd"     hw_keycode="0x38"/> <!-- 9 -->
+    <key user_keycode="39" scan_line="1"  ret_line="pkc"     hw_keycode="0x39"/> <!-- multiply -->
+    <key user_keycode="41"  scan_line="10" ret_line="pke"     hw_keycode="0x41"/> <!-- sqrt x -->
+    <key user_keycode="42"  scan_line="13" ret_line="pke"     hw_keycode="0x42"/> <!-- x^2 -->
+    <key user_keycode="43"  scan_line="12" ret_line="pkc"     hw_keycode="0x43"/> <!-- y^x -->
+    <key user_keycode="44"  scan_line="9"  ret_line="pke"     hw_keycode="0x44"/> <!-- 1/x -->
+    <key user_keycode="45"  scan_line="11" ret_line="pka"     hw_keycode="0x45"/> <!-- RCL -->
+    <key user_keycode="46" scan_line="8"  ret_line="pkc"     hw_keycode="0x46"/> <!-- 4 -->
+    <key user_keycode="47" scan_line="3"  ret_line="pkc"     hw_keycode="0x47"/> <!-- 5 -->
+    <key user_keycode="48" scan_line="5"  ret_line="pkc"     hw_keycode="0x48"/> <!-- 6 -->
+    <key user_keycode="49" scan_line="2"  ret_line="pkc"     hw_keycode="0x49"/> <!-- minus -->
+    <key user_keycode="51"  scan_line="4"  ret_line="pke"     hw_keycode="0x51"/> <!-- % -->
+    <key user_keycode="52"  scan_line="4"  ret_line="pkd"     hw_keycode="0x52"/> <!-- I -->
+    <key user_keycode="53"  scan_line="13" ret_line="pkd"     hw_keycode="0x53"/> <!-- GSB -->
+    <key user_keycode="54"  scan_line="14" ret_line="pke,ke" hw_keycode="0x54"/> <!-- SST -->
+    <key user_keycode="55" scan_line="1"  ret_line="pke"     hw_keycode="0x55"/> <!-- CLx -->
+    <key user_keycode="56" scan_line="8"  ret_line="pka"     hw_keycode="0x56"/> <!-- 1 -->
+    <key user_keycode="57" scan_line="3"  ret_line="pka"     hw_keycode="0x57"/> <!-- 2 -->
+    <key user_keycode="58" scan_line="6"  ret_line="pka"     hw_keycode="0x58"/> <!-- 3 -->
+    <key user_keycode="59" scan_line="7"  ret_line="pkc"     hw_keycode="0x59"/> <!-- add -->
+    <key user_keycode="61"  scan_line="6"  ret_line="pka"     hw_keycode="0x61"/> <!-- f -->
+    <key user_keycode="62"  scan_line="4"  ret_line="pka"     hw_keycode="0x62"/> <!-- g (97 E place) -->
+    <key user_keycode="63"  scan_line="9"  ret_line="pkd"     hw_keycode="0x63"/> <!-- GTO -->
+    <key user_keycode="64"  scan_line="12" ret_line="pke,ke"  hw_keycode="0x64"/> <!-- R/S -->
+    <key user_keycode="65" scan_line="11" ret_line="pke"     hw_keycode="0x65"/> <!-- 0 -->
+    <key user_keycode="66" scan_line="3"  ret_line="pke"     hw_keycode="0x66"/> <!-- . -->
+    <key user_keycode="67"  scan_line="6"  ret_line="pke"     hw_keycode="0x67"/> <!-- Sigma+ -->
+
+  </keyboard>
+
+  <obj_file addr_space="inst"
+            copyright="Copyright 2007, 2008 Eric Smith &lt;eric@brouhaha.com&gt;"
+            license="GPL-3.0">95c.obj</obj_file>
+
+</calcdef>

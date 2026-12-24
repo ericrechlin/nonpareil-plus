@@ -1,0 +1,38 @@
+# The error list of the HP-15C back label, transcribed for the "DM Style" display
+# (2026-11-25).
+#  Source: Eric Rechlin's drawing
+# third_party/back-labels/15C Back.svg, a ruled table on its 350x200 page,
+# x 188-318, y 51-159: a row headed "ERROR TEST MATRIX", then twelve rows 0-11.  The
+# error list is the ERROR column (x 198-264), with the row number at x 189-197.  (The
+# TEST column, x 265-277, and the MATRIX column, x 278-318, of the same table are not
+# errors: the first is the ten conditional tests x≠0, x>0 ... x≥y keyed by the same
+# number, the second the functions of the MATRIX key.)  Read on 2026-11-25 by
+# rendering the drawing and reading every ink component of each row; each cell was
+# also read with tesseract at a 40 times magnification.
+#
+# A line: the error number, the condition as the label prints it (the three dots of
+# its "and so on" as "..."), the source, and the text the display shows on its
+# upper line: what the reference gives the error (2026-11-26),
+# verbatim, his spacing included.  It is never
+# shortened: tools/dm_errors.py fails if it does not fit the line.  A period takes
+# no cell of the line (his rule: periods are between characters); a comma takes one.
+#
+# The transcription is kept for reference; the display no longer reads it.  Two of
+# its rows have a boxed key legend, which his text gives in words: row 5 ">7", a bar,
+# and RTN; row 9 the boxed ON and × with a slash between them.
+#
+# Pr Error is not on the label: its line gives the words of the owner's handbook
+# (00015-90001 Rev. G, Appendix A, page 208) as the source.
+0	y÷0, LN0, ...	label	y÷0, LN 0, …
+1	LN A, SIN A, ...	label	Matrix Unsup.
+2	ΣError	label	Σ Error
+3	R?, Aij?	label	Invalid Reg.
+4	LBL?,GTO>MEM,PRGM>MEM	label	Bad Line/Lbl.
+5	>7 RTN	label	Subroutine>7
+6	SF>9,CF>9,F?>9	label	Flag > 9
+7	SOLVE(SOLVE), ∫(∫)	label	No Recursion
+8	SOLVE?	label	No Root
+9	[ON]/[×]	label	Service
+10	DIM > MEM	label	Insuffic Mem
+11	DIM A # DIM B	label	Incompat Matr
+Pr	Continuous Memory interrupted and reset because of power failure.	handbook	Memory Clear

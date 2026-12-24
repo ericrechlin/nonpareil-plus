@@ -1,0 +1,53 @@
+# HP-12C key legends, transcribed independently from the keyboard figure of the
+# HP-12C Owner's Handbook and Problem-Solving Guide (00012-90001 Edition 2, January 1992,
+# "The HP-12C Keyboard and Continuous Memory", PDF p. 251).
+# code<TAB>main<TAB>gold f (above)<TAB>blue g (lower face); - = none.
+# Legible only in part in the scanned figure; spelling from the handbook text
+# layer ("Nj", "CFj", "x,r", "y,r"): 15 blue Nⱼ (subscript), 37 blue x̂,r and
+# 38 blue ŷ,r (hat and comma). 27/28 blue print as "D MY"/"M DY" in the scan,
+# "D.MY"/"M.DY" in the text.
+11	n	AMORT	12×
+12	i	INT	12÷
+13	PV	NPV	CF₀
+14	PMT	RND	CFⱼ
+15	FV	IRR	Nⱼ
+16	CHS	-	DATE
+17	7	-	BEG
+18	8	-	END
+19	9	-	MEM
+10	÷	-	-
+21	yˣ	PRICE	√x
+22	1/x	YTM	eˣ
+23	%T	SL	LN
+24	Δ%	SOYD	FRAC
+25	%	DB	INTG
+26	EEX	-	ΔDYS
+27	4	-	D.MY
+28	5	-	M.DY
+29	6	-	x̄ w
+20	×	-	-
+31	R/S	P/R	PSE
+32	SST	Σ	BST
+33	R↓	PRGM	GTO
+34	x≷y	FIN	x≤y
+35	CLx	REG	x=0
+36	ENTER	PREFIX	LSTx
+37	1	-	x̂ , r
+38	2	-	ŷ , r
+39	3	-	n!
+30	−	-	-
+41	ON	-	-
+42	f	-	-
+43	g	-	-
+44	STO	-	-
+45	RCL	-	-
+47	0	-	x̄
+48	·	-	s
+49	Σ+	-	Σ−
+40	+	-	-
+# Bracket headings: bracket<TAB>label<TAB>first key<TAB>last key (from the
+# same figure; drawn over the gold legends of those keys).
+# The blue legends are spaced "x̄ w", "x̂ , r" and "ŷ , r".
+bracket	BOND	21	22
+bracket	DEPRECIATION	23	25
+bracket	CLEAR	32	36

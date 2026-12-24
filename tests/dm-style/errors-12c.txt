@@ -1,0 +1,33 @@
+# The error conditions of the HP-12C for the "DM Style" display (nonpareil-native
+# ../logs/dm-319-errors.md in the review has them with the
+# method).
+#
+# The HP-12C back label has no error list: neither the photograph the repository's
+# drawing transcribes (a Wikimedia Commons photograph, CC0, Pittigrilli)
+# nor the drawing made from it (native/back_labels/12C Back.svg, tools/make_12c_back.py)
+# names an error; the label has the date and financial examples and formulas.  So the
+# reference column takes each condition from the owner's handbook: HP-12C Owner's
+# Handbook and Problem Solving Guide (00012-90001, Edition 2), Appendix C, "Error
+# Conditions", pages 202-205 (text read on 2026-11-25 from the copy at
+# literature.hpcalc.org).
+#
+# A line: the error number, the condition as the handbook names it, the source, and
+# the text the display shows on its upper line: what the reference gives the error
+# (2026-11-26), as given, spacing
+# included.  It is never shortened: tools/dm_errors.py fails if it does not fit the
+# line.  A period takes no cell of the line (periods are between
+# characters); a comma takes one.
+#
+# In his table the cell of row 7 reads "IRR | IRR", a copy slip (rows 3 and 7 are both
+# IRR): the display shows "IRR".
+0	Mathematics	handbook	y÷0, LN 0, …
+1	Storage Register Overflow	handbook	Reg. Overflow
+2	Statistics	handbook	Σ Error
+3	IRR	handbook	IRR
+4	Memory	handbook	Bad Line/Reg.
+5	Compound Interest	handbook	Compound Int.
+6	Storage Registers	handbook	Invalid Reg.
+7	IRR	handbook	IRR
+8	Calendar	handbook	Calendar
+9	Service	handbook	Service
+Pr	Continuous Memory has been reset.	handbook	Memory Clear

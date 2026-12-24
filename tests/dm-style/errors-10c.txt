@@ -1,0 +1,32 @@
+# The error list of the HP-10C back label, transcribed for the "DM Style" display
+# (2026-11-25).
+#  Source: Eric Rechlin's drawing
+# third_party/back-labels/10C Back.svg, the right block of a ruled table on its
+# 320x150 page, x 63-147, y 52-115: a row headed "Error", then six rows 0-5, each
+# "number (x 64-80), condition (x 81-146)".  (The left block of the same table, x 25-59,
+# is not errors: it holds the statistics registers.)  Read on 2026-11-25 by rendering
+# the drawing and reading every ink component (letter, digit, sign, bar) of each row;
+# each cell was also read with tesseract at a 40 times magnification.
+#
+# A line: the error number, the condition as the label prints it (the three dots of
+# its "and so on" as "..."), the source, and the text the display shows on its
+# upper line: what the reference gives the error (2026-11-26),
+# as given, spacing included.  It is never
+# shortened: tools/dm_errors.py fails if it does not fit the line.  A period takes
+# no cell of the line (periods are between characters); a comma takes one.
+#
+# The transcription is kept for reference; the display no longer reads it.  Row 1 has
+# R with a subscript n and row 5 a plain R (the register called for is in program
+# memory); his text names neither.  The font has no vertical bar and no superscript 9,
+# which his text does not need.
+#
+# Error 9 and Pr Error are not on the label.  Their lines give the words of the
+# owner's handbook (00010-90025, Appendix B, pages 102-103) as the source.
+0	y÷0, LN0, ...	label	y÷0, LN 0, …
+1	|Rn|>9.999999999×10⁹⁹	label	Reg. Overflow
+2	ΣError	label	Σ Error
+3	Σ>MEM	label	Σ > MEM
+4	GTO>MEM,PRGM>79	label	Invalid Line
+5	R>MEM	label	Invalid Reg.
+9	Service	handbook	Service
+Pr	Continuous Memory interrupted and reset because of power failure.	handbook	Memory Clear

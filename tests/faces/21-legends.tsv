@@ -1,0 +1,39 @@
+# Independent transcription of the HP-21 Owner's Handbook keyboard figure, made from the scan alone by a separate reader that had not seen the face. Kept as written; read by tools/faces_classic_woodstock.py check_legends().
+# HP-21 keyboard legends, transcribed from 21-figure.png (HP-21 Owner's Handbook, ../hp21-oh-en.pdf PDF page 6), checked against a 600 dpi render of that page.
+# Notes: no faceplate legends above or below any key on this model; all shifted functions are printed in blue on the key fronts.
+# Row 1 col 5 is a blank blue key (no legend). 1/x cap: the 1 is raised/smaller (written ¹/x). CLx cap: the x is the script x used in x≷y, drawn at roughly cap height.
+# ENTER ↑: clear gap between ENTER and arrow. Numeral/arithmetic keys drawn white with black legends.
+# row	col	cap	cap_ink	above	front	below	key_colour	comment
+1	1	¹/x	white	-	blue:yˣ	-	black	
+1	2	SIN	white	-	blue:SIN⁻¹	-	black	
+1	3	COS	white	-	blue:COS⁻¹	-	black	
+1	4	TAN	white	-	blue:TAN⁻¹	-	black	
+1	5	-	-	-	-	-	blue	blank blue prefix key, nothing printed
+2	1	x≷y	white	-	blue:→R	-	black	
+2	2	R↓	white	-	blue:→P	-	black	
+2	3	eˣ	white	-	blue:LN	-	black	italic e
+2	4	STO	white	-	blue:LOG	-	black	
+2	5	RCL	white	-	blue:10ˣ	-	black	
+3	1	ENTER ↑	white	-	-	-	black	double-width key
+3	2	CHS	white	-	blue:√x	-	black	√x has overbar on x
+3	3	EEX	white	-	blue:π	-	black	
+3	4	CLx	white	-	blue:CLR	-	black	x drawn script style at near cap height; could be read CLX
+4	1	−	black	-	blue:M−	-	white	
+4	2	7	black	-	-	-	white	
+4	3	8	black	-	-	-	white	
+4	4	9	black	-	-	-	white	
+5	1	+	black	-	blue:M+	-	white	
+5	2	4	black	-	-	-	white	
+5	3	5	black	-	-	-	white	
+5	4	6	black	-	-	-	white	
+6	1	×	black	-	blue:M×	-	white	
+6	2	1	black	-	-	-	white	
+6	3	2	black	-	-	-	white	
+6	4	3	black	-	-	-	white	
+7	1	÷	black	-	blue:M÷	-	white	
+7	2	0	black	-	-	-	white	
+7	3	•	black	-	-	-	white	
+7	4	DSP	black	-	-	-	white	
+switch	OFF	ON
+switch	DEG	RAD
+brand	[hp logo, black/blue box] HEWLETT • PACKARD 21

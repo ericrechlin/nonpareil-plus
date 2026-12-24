@@ -1,0 +1,25 @@
+# Win32 copy shortcuts (native/win32_ctrl_copy.h), replayed by
+# tests/win32_ctrl_copy.c. Columns: name | copies | events.
+# copies: what each copy copied, in order (value, text, image), or "-" for none.
+# events: Key+ key down, Key* auto-repeat down, Key- key up. AltR is the right Alt,
+# which AltGr sends together with a synthetic left Ctrl.
+Ctrl alone copies nothing | - | CtrlL+ CtrlL-
+Ctrl alone with auto-repeat | - | CtrlL+ CtrlL* CtrlL* CtrlL-
+Right Ctrl alone | - | CtrlR+ CtrlR-
+Ctrl+C copies the value | value | CtrlL+ C+ C- CtrlL-
+Ctrl+C with C auto-repeat copies once | value | CtrlL+ C+ C* C* C- CtrlL-
+Right Ctrl+C | value | CtrlR+ C+ C- CtrlR-
+Ctrl+C twice | value value | CtrlL+ C+ C- C+ C- CtrlL-
+Ctrl+Shift+C copies text | text | CtrlL+ ShiftL+ C+ C- ShiftL- CtrlL-
+Shift then Ctrl then C | text | ShiftL+ CtrlL+ C+ C- CtrlL- ShiftL-
+Ctrl+Shift+C with auto-repeat | text | CtrlL+ ShiftL+ C+ C* C- ShiftL- CtrlL-
+Ctrl+Alt+C copies the image | image | CtrlL+ AltL+ C+ C- AltL- CtrlL-
+Alt then Ctrl then C | image | AltL+ CtrlL+ C+ C- CtrlL- AltL-
+AltGr+C types, does not copy | - | CtrlL+ AltR+ C+ C- AltR- CtrlL-
+Ctrl+Shift+Alt+C is not a shortcut | - | CtrlL+ ShiftL+ AltL+ C+ C- AltL- ShiftL- CtrlL-
+Ctrl+Win+C | - | CtrlL+ Win+ C+ C- Win- CtrlL-
+Ctrl+V and Ctrl+A copy nothing | - | CtrlL+ V+ V- A+ A- CtrlL-
+C alone | - | C+ C-
+Shift+C without Ctrl | - | ShiftL+ C+ C- ShiftL-
+C held, then Ctrl (only repeats reach C) | - | C+ CtrlL+ C* C* CtrlL- C-
+Each chord once, in a row | value text image | CtrlL+ C+ C- ShiftL+ C+ C- ShiftL- AltL+ C+ C- AltL- CtrlL-

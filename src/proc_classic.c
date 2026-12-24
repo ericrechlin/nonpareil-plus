@@ -81,8 +81,9 @@ static reg_detail_t classic_cpu_reg_detail [] =
   CR  ("del_rom",        del_rom,        3,             8,    NULL,      NULL,      0),
 
   CR  ("display_enable", display_enable, 1,             2,    NULL,      NULL,      0),
+  CR  ("ram_addr",       ram_addr,       8,             16,   NULL,      NULL,      0),
   // key_flag
-  // key_buf
+  CR  ("key_buf",        key_buf,        9,             16,   NULL,      NULL,      0),
 };
 
 
@@ -378,6 +379,9 @@ static void op_jsb (sim_t *sim, int opcode)
 {
   classic_cpu_reg_t *cpu_reg = get_chip_data (sim->first_chip);
 
+#ifdef NP_NATIVE
+  if (sim->record) sim->record->pending.flow = SIM_FLOW_CALL;
+#endif
   cpu_reg->ret_pc = cpu_reg->pc;
   cpu_reg->pc = opcode >> 2;
 }
@@ -388,6 +392,9 @@ static void op_return (sim_t *sim,
 {
   classic_cpu_reg_t *cpu_reg = get_chip_data (sim->first_chip);
 
+#ifdef NP_NATIVE
+  if (sim->record) sim->record->pending.flow = SIM_FLOW_RETURN;
+#endif
   cpu_reg->pc = cpu_reg->ret_pc;
 }
 
@@ -464,8 +471,8 @@ static void op_c_to_addr (sim_t *sim,
 
   log_printf(sim, "c -> ram addr ");
   for (int i = WSIZE - 1; i >= 0; i--)
-    printf ("%x", cpu_reg->c[i]);
-  printf("\n");
+    log_printf (sim, "%x", cpu_reg->c[i]);
+  log_printf (sim, "\n");
 
   if (sim->arch_flags & 1)
     {
@@ -679,17 +686,112 @@ static void op_del_sel_grp (sim_t *sim, int opcode)
 }
 
 
+/* The keyboard's diode-OR presents the OR of the keys down at the next word
+   (0 words of debounce). A chord whose keys are all down together, as CHS
+   with 7+8 on the HP-45, presents its OR address for as long
+   as they stay down. A nonzero debounce made the HP-65's entry sequence depend
+   on the phase of the press: the five checks pass at 0-2 and 20, 28-32 words,
+   and fail at 8, 12, 16, 26, 34-48 and 64. No timing reason for that was
+   found, so the debounce is off until one is. */
+#define CLASSIC_KEY_DEBOUNCE 0
+
+/* The Classic keyboard is a bare switch matrix with no diode per key. A
+   hardware keycode is (row << 3) | column: the low three bits name the
+   column (the HP-45's five columns read 6, 4, 3, 2, 0 left to right, ncd/45)
+   and the high bits the row. The scan strobes one column at a time, in
+   descending order of the column code (6 first), and the rows that answer are
+   encoded onto the address lines by diode OR. A closed contact joins its row
+   and its column both ways, so a strobe also reaches every row connected to
+   it through other closed contacts (a sneak path).
+
+   That is the HP-45's hidden function, not a chord of ORed addresses: CHS (073, row 7 column 3), 7 (064, row 6 column 4) and 8 (063,
+   row 6 column 3) strobed at column 4: 7 answers row 6; row 6 reaches column 3
+   through 8; column 3 answers row 7 through CHS. Rows 6 and 7 OR to 7, so
+   the address is 074, `clok` in ROM 3 (ncd/45/45.asm), which the keys 5+4
+   and 1+2 with CHS reach the same way. The OR of the three addresses would be
+   077, an ordinary ENTER address.
+
+   INFERENCE, not from a primary source: the scan order (column 6 first, then
+   4, 3, 2, 0) and the diode-OR of the rows are not stated in any document in
+   the repo (ClassicNotes.pdf says nothing about either). What supports them:
+   ROM 3 word 074 is `clok`, which enters the clock code in ROM 7, and 074 is
+   exactly the ghost address of CHS+7+8, CHS+5+4 and CHS+1+2 when column 4 is
+   scanned before column 3, while the opposite order gives 077 for all three.
+   Pairs without CHS, and single keys, are the same either way.
+
+   The first column in scan order that has a key down supplies the address, so
+   a lone key gives its own address and two keys in different columns give the
+   left one. Returns -1 with no key down. */
+enum { CLASSIC_NO_KEY = 0x100 }; /* outside the 8-bit ROM address bus */
+
+static int classic_matrix_address (const uint16_t *keys, int count)
+{
+  for (int col = 7; col >= 0; col--)
+    {
+      bool any = false;
+      for (int i = 0; i < count; i++)
+	if ((keys [i] & 7) == col)
+	  any = true;
+      if (! any)
+	continue;
+      /* Flood from this column through the closed contacts. */
+      uint8_t cols_seen = 1u << col;
+      uint32_t rows_seen = 0;
+      bool grew = true;
+      while (grew)
+	{
+	  grew = false;
+	  for (int i = 0; i < count; i++)
+	    {
+	      int c = keys [i] & 7;
+	      int r = (keys [i] >> 3) & 31;
+	      bool col_in = cols_seen & (1u << c);
+	      bool row_in = rows_seen & (1u << r);
+	      if (col_in && ! row_in)
+		{ rows_seen |= 1u << r; grew = true; }
+	      if (row_in && ! col_in)
+		{ cols_seen |= 1u << c; grew = true; }
+	    }
+	}
+      int rows_or = 0;
+      for (int r = 0; r < 32; r++)
+	if (rows_seen & (1u << r))
+	  rows_or |= r;
+      return (rows_or << 3) | col;
+    }
+  return CLASSIC_NO_KEY;
+}
+
+/* The stable keyboard: the address the matrix scan presents to
+   keys-to-ROM-address. */
+static void classic_key_commit (classic_cpu_reg_t *cpu_reg)
+{
+  memcpy (cpu_reg->key_held, cpu_reg->key_pending, sizeof cpu_reg->key_held);
+  cpu_reg->key_held_count = cpu_reg->key_pending_count;
+  /* With keys down, the address lines carry the scan's result. With none,
+     key_buf keeps the last address: the key service reads it after key_flag
+     drops (the HP-55's program entry jumped to address 0 otherwise). */
+  if (cpu_reg->key_held_count > 0)
+    cpu_reg->key_buf = classic_matrix_address (cpu_reg->key_held,
+					       cpu_reg->key_held_count);
+  cpu_reg->key_flag = cpu_reg->key_held_count != 0;
+  cpu_reg->key_debounce = -1;
+}
+
 static void op_keys_to_rom_addr (sim_t *sim,
 				 int opcode UNUSED)
 {
   classic_cpu_reg_t *cpu_reg = get_chip_data (sim->first_chip);
 
-  if (cpu_reg->key_buf < 0)
+  if (cpu_reg->key_buf >= CLASSIC_NO_KEY)
     {
       printf ("keys->rom address with no key pressed\n");
       cpu_reg->pc = 0;
       return;
     }
+  /* The keyboard drives the address lines with the OR of the service
+     addresses of the keys held (classic_key_commit): the pending delayed
+     ROM select above applies, landing the word in the key service page. */
   cpu_reg->pc = cpu_reg->key_buf;
 }
 
@@ -722,6 +824,10 @@ static void op_display_toggle (sim_t *sim,
   cpu_reg->display_enable = ! cpu_reg->display_enable;
 }
 
+
+#ifdef NP_NATIVE
+#include "proc_classic_hp65.inc"
+#endif
 
 static void init_ops (classic_cpu_reg_t *cpu_reg)
 {
@@ -809,28 +915,6 @@ static void init_ops (classic_cpu_reg_t *cpu_reg)
 }
 
 
-#define FAKE_CLASSIC_DISASSEMBLER
-#ifdef FAKE_CLASSIC_DISASSEMBLER
-static void classic_disassemble (sim_t *sim, int addr, char *buf, int len)
-{
-  classic_cpu_reg_t *cpu_reg = get_chip_data (sim->first_chip);
-  int l;
-
-  l = snprintf (buf, len, "%02o%03o: ", addr >> 8, addr & 0377);
-  buf += l;
-  len -= l;
-  if (len <= 0)
-    return;
-
-  l = snprintf (buf, len, "%04o", cpu_reg->ucode [addr]);
-  buf += l;
-  len -= l;
-  if (len <= 0)
-    return;
-
-  return;
-}
-#endif // FAKE_CLASSIC_DISASSEMBLER
 
 
 static void classic_display_scan (sim_t *sim)
@@ -839,26 +923,28 @@ static void classic_display_scan (sim_t *sim)
   int a = cpu_reg->a [cpu_reg->display_scan_position];
   int b = cpu_reg->b [cpu_reg->display_scan_position];
 
-  if (cpu_reg->display_digit_position < MAX_DIGIT_POSITION)
+  if (cpu_reg->display_digit_position < CLASSIC_FRAME_MAX)
     {
-      sim->display_segments [cpu_reg->display_digit_position] = 0;  /* blank */
+      segment_bitmap_t *cell = & cpu_reg->display_frame [cpu_reg->display_digit_position];
+      *cell = 0;  /* blank */
 
+      /* B below 8 shows the digit. Its bit 1 lights the decimal point, in a
+	 cell of its own after the digit: the ROMs send 2 for the one point of
+	 a number, and the HP-55's timer sends 6 for the two that separate
+	 hours, minutes and seconds. */
       if (cpu_reg->display_enable && (b <= 7))
 	{
 	  if ((cpu_reg->display_scan_position == 2) ||
 	      (cpu_reg->display_scan_position == 13))
 	    {
 	      if (a >= 8)
-		sim->display_segments [cpu_reg->display_digit_position] = sim->display_char_gen ['-'];
+		*cell = sim->display_char_gen ['-'];
 	    }
 	  else
-	    sim->display_segments [cpu_reg->display_digit_position] = sim->display_char_gen ['0' + a];
-      
-	  if (b == 2)
-	    {
-	      if ((++cpu_reg->display_digit_position) < MAX_DIGIT_POSITION)
-		sim->display_segments [cpu_reg->display_digit_position] = sim->display_char_gen ['.'];
-	    }
+	    *cell = sim->display_char_gen ['0' + a];
+
+	  if ((b & 2) && (cpu_reg->display_digit_position + 1 < CLASSIC_FRAME_MAX))
+	    cpu_reg->display_frame [++cpu_reg->display_digit_position] = sim->display_char_gen ['.'];
 	}
     }
 
@@ -866,8 +952,15 @@ static void classic_display_scan (sim_t *sim)
 
   if ((--cpu_reg->display_scan_position) < cpu_reg->right_scan)
     {
-      while (cpu_reg->display_digit_position < MAX_DIGIT_POSITION)
-	sim->display_segments [cpu_reg->display_digit_position++] = 0;
+      /* The display shows the frame's last MAX_DIGIT_POSITION cells, as a
+	 shift register of that length would: a frame with a second point is
+	 one cell too long and loses its first, blank, cell. */
+      int length = cpu_reg->display_digit_position;  /* at most CLASSIC_FRAME_MAX */
+      int skip = length > MAX_DIGIT_POSITION ? length - MAX_DIGIT_POSITION : 0;
+      int i;
+
+      for (i = 0; i < MAX_DIGIT_POSITION; i++)
+	sim->display_segments [i] = skip + i < length ? cpu_reg->display_frame [skip + i] : 0;
 
       sim_send_display_update_to_gui (sim);
 
@@ -911,10 +1004,8 @@ static void classic_print_state (sim_t *sim)
   else
     {
       char buf [80];
+      buf [0] = '\0';
 
-#ifdef FAKE_CLASSIC_DISASSEMBLER
-      classic_disassemble (sim, cpu_reg->prev_pc, buf, sizeof (buf));
-#else
       addr_t delayed_select_mask = 0;
       addr_t delayed_select_addr = 0;
       if (cpu_reg->del_rom_flag)
@@ -939,7 +1030,6 @@ static void classic_print_state (sim_t *sim)
 			      delayed_select_addr,
 			      buf,
 			      sizeof (buf));
-#endif // FAKE_CLASSIC_DISASSEMBLER
       log_printf (sim, "%s\n", buf);
     }
   log_printf (sim, "\n");
@@ -953,9 +1043,17 @@ bool classic_execute_instruction (sim_t *sim)
   int addr;
   int opcode;
 
+  if (cpu_reg->ext_flag [EXT_FLAG_CTC_POWER_OFF])
+    return false;  // switched OFF: no cycles until ON
+
   addr = (cpu_reg->group << 11) | (cpu_reg->rom << 8) | cpu_reg->pc;
   cpu_reg->prev_pc = addr;
   opcode = cpu_reg->ucode [addr];
+#ifdef NP_NATIVE
+  if (sim->record) sim_record_fetch(sim, true, 0, addr, opcode);
+  if (sim->instruction_hook)
+    sim->instruction_hook(sim, sim->instruction_hook_ref);
+#endif
 
 #ifdef HAS_DEBUGGER
   if (sim->debug_flags & (1 << SIM_DEBUG_KEY_TRACE))
@@ -981,6 +1079,10 @@ bool classic_execute_instruction (sim_t *sim)
   uint8_t prev_del_rom = cpu_reg->del_rom;
   cpu_reg->del_rom_flag = false;
 
+  /* The debounced keyboard (see proc_classic.h): a change commits once the
+     keys have been stable for CLASSIC_KEY_DEBOUNCE words. */
+  if (cpu_reg->key_debounce >= 0 && --cpu_reg->key_debounce <= 0)
+    classic_key_commit (cpu_reg);
   if (cpu_reg->key_flag)
     cpu_reg->s [0] = 1;
   if (cpu_reg->ext_flag [EXT_FLAG_CTC_F1])
@@ -988,6 +1090,13 @@ bool classic_execute_instruction (sim_t *sim)
   if (cpu_reg->ext_flag [EXT_FLAG_CTC_F2])
     cpu_reg->s [11] = 1;
 
+#ifdef NP_NATIVE
+  if (sim->arch_flags & 2) {
+    cpu_reg->s[3] = cpu_reg->ext_flag[EXT_FLAG_CTC_F1];
+    if (cpu_reg->hp65_busy && --cpu_reg->hp65_busy == 0)
+      cpu_reg->hp65_flags[5] = true;
+  }
+#endif
   cpu_reg->pc++;
   (* cpu_reg->op_fcn [opcode]) (sim, opcode);
   sim->cycle_count++;
@@ -1002,6 +1111,9 @@ bool classic_execute_instruction (sim_t *sim)
     cpu_reg->rom = prev_del_rom;
   }
 
+#ifdef NP_NATIVE
+  if (sim->record) sim_record_retire(sim, (cpu_reg->group<<11) | (cpu_reg->rom<<8) | cpu_reg->pc);
+#endif
   cpu_reg->display_scan_fn (sim);
 
   return (true);  /* never sleeps */
@@ -1158,6 +1270,17 @@ static void classic_reset (sim_t *sim)
   cpu_reg->display_scan_position = cpu_reg->left_scan;
 
   cpu_reg->key_flag = 0;
+  cpu_reg->key_buf = CLASSIC_NO_KEY;
+  cpu_reg->key_held_count = 0;
+  cpu_reg->key_pending_count = 0;
+  cpu_reg->key_debounce = -1;
+#ifdef NP_NATIVE
+  if (sim->arch_flags & 2) {
+    memset(cpu_reg->hp65_flags, 0, sizeof(cpu_reg->hp65_flags));
+    cpu_reg->hp65_offset = 0;
+    hp65_program_reset(cpu_reg);
+  }
+#endif
 }
 
 
@@ -1198,6 +1321,15 @@ static bool classic_create_ram (sim_t *sim, addr_t addr, addr_t size)
   return true;
 }
 
+
+static bool classic_ram_installed (sim_t *sim, addr_t addr)
+{
+  classic_cpu_reg_t *cpu_reg = get_chip_data (sim->first_chip);
+  /* Classic architecture variant 1 is the HP-55 with sparse RAM. Other
+     Classic definitions may have implicit backing storage. */
+  return addr < cpu_reg->max_ram &&
+         (sim->arch_flags != 1 || cpu_reg->ram_exists [addr]);
+}
 
 static bool classic_read_ram (sim_t *sim, addr_t addr, uint64_t *val)
 {
@@ -1243,7 +1375,7 @@ static bool classic_write_ram (sim_t *sim, addr_t addr, uint64_t *val)
   data = *val;
 
   // now unpack data into cpu_reg->ram [addr]
-  for (i = 0; i <= WSIZE; i++)
+  for (i = 0; i < WSIZE; i++)
     {
       cpu_reg->ram [addr] [i] = data & 0x0f;
       data >>= 4;
@@ -1284,14 +1416,18 @@ static void classic_new_processor (sim_t *sim)
 
   cpu_reg = alloc (sizeof (classic_cpu_reg_t));
 
+  const chip_detail_t *detail = &classic_cpu_chip_detail;
+#ifdef NP_NATIVE
+  if (sim->arch_flags & 2) detail = hp65_chip_detail();
+#endif
   install_chip (sim,
-		NULL,  // module
-		& classic_cpu_chip_detail,
+                NULL,  // module
+                detail,
 		cpu_reg);
 
   classic_new_rom_addr_space (sim, MAX_BANK, MAX_PAGE, PAGE_SIZE);
 
-  if (sim->arch_flags & 1)
+  if (sim->arch_flags & 3)
     cpu_reg->arch_max_ram = 100;
   else
     cpu_reg->arch_max_ram = 10;
@@ -1301,12 +1437,14 @@ static void classic_new_processor (sim_t *sim)
 
   cpu_reg->max_ram = cpu_reg->arch_max_ram; // $$$ wrong
 
-  // RAM is contiguous starting from address 0.
-  cpu_reg->ram = alloc (cpu_reg->max_ram * sizeof (reg_t));
+  // RAM was allocated by classic_new_ram_addr_space above.
 
   display_setup (sim);
 
   init_ops (cpu_reg);
+#ifdef NP_NATIVE
+  if (sim->arch_flags & 2) hp65_install_ops(cpu_reg);
+#endif
 
   chip_event (sim,
 	      NULL,
@@ -1319,6 +1457,15 @@ static void classic_new_processor (sim_t *sim)
 
 static void classic_free_processor (sim_t *sim)
 {
+#ifdef NP_NATIVE
+  classic_cpu_reg_t *cpu=get_chip_data(sim->first_chip);
+  free(cpu->ucode);
+  free(cpu->rom_exists);
+  free(cpu->rom_breakpoint);
+  free(cpu->ram_exists);
+  free(cpu->ram);
+  free(cpu);
+#endif
   remove_chip (sim->first_chip);
 }
 
@@ -1340,16 +1487,80 @@ static void classic_event_fn (sim_t      *sim,
     case event_clear_memory:
        classic_clear_memory (sim);
        break;
+    case event_restore_completed:
+      if (cpu_reg->ext_flag [EXT_FLAG_CTC_POWER_OFF])
+        {
+          /* Saved while switched OFF: the display stays dark. */
+          memset (sim->display_segments, 0, sizeof sim->display_segments);
+          sim_send_display_update_to_gui (sim);
+          break;
+        }
+      {
+        /* A paused restore never executes the multiplex scan in execute_cycle.
+         * Reconstruct one complete visible frame without executing the CPU,
+         * advancing time, or disturbing the interrupted scan's position. */
+        int scan = cpu_reg->display_scan_position;
+        int digit = cpu_reg->display_digit_position;
+        cpu_reg->display_scan_position = cpu_reg->left_scan;
+        cpu_reg->display_digit_position = 0;
+        for (int i = cpu_reg->left_scan; i >= cpu_reg->right_scan; --i)
+          cpu_reg->display_scan_fn (sim);
+        cpu_reg->display_scan_position = scan;
+        cpu_reg->display_digit_position = digit;
+      }
+      break;
     case event_key:
-      if (arg2)
-	{
-	  cpu_reg->key_buf = arg1;
-	  cpu_reg->key_flag = true;
-	}
-      else
-	cpu_reg->key_flag = false;
+      /* The keyboard state is debounced: a change waits in key_pending until
+	 the keys have been stable for CLASSIC_KEY_DEBOUNCE words
+	 (classic_execute_instruction commits it), as the hardware scan does;
+	 a change that ends up leaving the committed set unchanged (a duplicate
+	 press) commits at once. arg1 < 0 on a release releases everything
+	 (np_release's clear-all). */
+      {
+	const uint16_t *set = cpu_reg->key_debounce >= 0 ? cpu_reg->key_pending
+	                                                  : cpu_reg->key_held;
+	int count = cpu_reg->key_debounce >= 0 ? cpu_reg->key_pending_count
+	                                       : cpu_reg->key_held_count;
+	uint16_t staged [sizeof cpu_reg->key_held / sizeof cpu_reg->key_held [0]];
+	int n = 0;
+	bool add = arg2 && arg1 >= 0;
+	for (int i = 0; i < count &&
+	        n < (int) (sizeof staged / sizeof staged [0]); i++)
+	  if (arg1 < 0 || set [i] != arg1)
+	    staged [n++] = set [i];
+	if (add && n < (int) (sizeof staged / sizeof staged [0]))
+	  staged [n++] = arg1;
+	memcpy (cpu_reg->key_pending, staged, sizeof staged);
+	cpu_reg->key_pending_count = n;
+	bool same = n == (int) cpu_reg->key_held_count;
+	for (int i = 0; same && i < n; i++)
+	  same = staged [i] == cpu_reg->key_held [i];
+	cpu_reg->key_debounce = same ? 0 : CLASSIC_KEY_DEBOUNCE;
+      }
       break;
     case event_set_flag:
+      if (arg1 == EXT_FLAG_CTC_POWER_OFF)
+	{
+	  /* The OFF/ON switch. No Classic model has
+	   * continuous memory: switching ON is a power-up, with the CPU reset
+	   * and every register, and the HP-65's program memory, cleared. OFF
+	   * darkens the display and stops the CPU. */
+	  if (cpu_reg->ext_flag [arg1] != (bool) arg2)
+	    {
+	      cpu_reg->ext_flag [arg1] = arg2;
+	      if (!arg2)
+		{
+		  classic_reset (sim);
+		  classic_clear_memory (sim);
+		}
+	      else
+		{
+		  memset (sim->display_segments, 0, sizeof sim->display_segments);
+		  sim_send_display_update_to_gui (sim);
+		}
+	    }
+	  break;
+	}
       cpu_reg->ext_flag [arg1] = arg2;
       break;
     default:
@@ -1359,8 +1570,36 @@ static void classic_event_fn (sim_t      *sim,
 }
 
 
+#ifdef NP_NATIVE
+static bool debug_boundary(sim_t *sim) {
+  (void)sim;
+  return true;
+}
+static void debug_set_pc(sim_t *sim, addr_t pc) {
+  classic_cpu_reg_t *r = get_chip_data(sim->first_chip);
+  r->group = pc >> 11; r->rom = (pc >> 8) & 7; r->pc = pc & 255;
+  r->del_rom_flag = r->del_group_flag = false;
+}
+static bool debug_target(sim_t *sim, rom_word_t op, addr_t *target) {
+  classic_cpu_reg_t *r = get_chip_data(sim->first_chip);
+  unsigned page = ((r->del_group_flag ? r->del_group : r->group) << 11) |
+                  ((r->del_rom_flag ? r->del_rom : r->rom) << 8);
+  if (op == 0x030) *target = page | r->ret_pc;
+  else if (op == 0x0d0) {
+    unsigned key = r->key_buf;
+    if (r->key_debounce >= 0 && r->key_debounce <= 1 && r->key_pending_count)
+      key = classic_matrix_address(r->key_pending, r->key_pending_count);
+    *target = page | (key >= CLASSIC_NO_KEY ? 0 : key);
+  } else return false;
+  return true;
+}
+#endif
+
 processor_dispatch_t classic_processor =
   {
+#ifdef NP_NATIVE
+    .debug_boundary = debug_boundary, .debug_set_pc = debug_set_pc, .debug_target = debug_target,
+#endif
     .new_processor       = classic_new_processor,
     .free_processor      = classic_free_processor,
 
@@ -1382,13 +1621,12 @@ processor_dispatch_t classic_processor =
 
     .get_max_ram_addr    = classic_get_max_ram_addr,
     .create_ram          = classic_create_ram,
+    .ram_installed       = classic_ram_installed,
     .read_ram            = classic_read_ram,
     .write_ram           = classic_write_ram,
 
-#ifdef FAKE_CLASSIC_DISASSEMBLER
-    .disassemble         = NULL,
-#else
+#ifndef NP_LITE_CORE
     .disassemble         = classic_disassemble,
-#endif // FAKE_CLASSIC_DISASSEMBLER
     .print_state         = classic_print_state
+#endif
   };

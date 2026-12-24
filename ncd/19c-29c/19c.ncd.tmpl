@@ -673,6 +673,24 @@ Copyright 2007, 2008, 2022 Eric Smith <spacewar@gmail.com>
 
   <keyboard>
 
+    <!-- The real calculator's one switch, OFF / PRGM / RUN
+         (the adaptive face draws it). Switch 1 below, PRGM / RUN,
+         is the stock skin's: that skin declares no switch 0, so it is never
+         set and the calculator stays on. -->
+    <switch number="0">
+      <switch_pos position="0">  <!-- OFF -->
+        <flag chip_id="act" number="power_off" value="1"/>
+      </switch_pos>
+      <switch_pos position="1">  <!-- PRGM -->
+        <flag chip_id="act" number="power_off" value="0"/>
+        <flag chip_id="act" number="f2-cond-s0" value="0"/>
+      </switch_pos>
+      <switch_pos position="2">  <!-- RUN -->
+        <flag chip_id="act" number="power_off" value="0"/>
+        <flag chip_id="act" number="f2-cond-s0" value="1"/>
+      </switch_pos>
+    </switch>
+
     <switch number="1">
       <!-- real calc has OFF/PRGM/RUN -->
       <switch_pos position="0">  <!-- PRGM -->

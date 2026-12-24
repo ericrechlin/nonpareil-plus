@@ -1,0 +1,1389 @@
+# HP-95C Owner's Handbook sample printouts: every blue field. Layout of a row: see tests/hp95c_oh.c.
+# "PAPER" clears the paper after a setup; the book's "(PDF n / p. m)" is the page the tape is on.
+
+# ---- Getting Started, TRACE (PDF 27-31 / p. 23-27)
+case OH p23 square root, TRACE
+mode TRACE
+keys 148.84 SQRT
+row 148.84|√X
+row 12.20|***
+
+case OH p24 x squared, TRACE
+mode TRACE
+keys 148.84 SQRT PAPER X2
+row |X²
+row 148.84|***
+
+case OH p24 reciprocal, TRACE
+mode TRACE
+keys 4 INV
+row 4.00|1/X
+row 0.25|***
+
+case OH p25 12 + 3, TRACE
+mode TRACE
+keys 12 ENT 3 +
+row 12.00|ENT↑
+row 3.00|+
+row 15.00|***
+
+case OH p25 12 - 3, TRACE
+mode TRACE
+keys 12 ENT 3 -
+row 12.00|ENT↑
+row 3.00|-
+row 9.00|***
+
+case OH p25 12 x 3, TRACE
+mode TRACE
+keys 12 ENT 3 x
+row 12.00|ENT↑
+row 3.00|×
+row 36.00|***
+
+case OH p25 12 / 3, TRACE
+mode TRACE
+keys 12 ENT 3 /
+row 12.00|ENT↑
+row 3.00|÷
+row 4.00|***
+
+case OH p26 3 ^ 6, TRACE
+mode TRACE
+keys 3 ENT 6 YX
+row 3.00|ENT↑
+row 6.00|Yˣ
+row 729.00|***
+
+case OH p27 (12+3) x 7, TRACE
+mode TRACE
+keys 12 ENT 3 + 7 x
+row 12.00|ENT↑
+row 3.00|+
+row 15.00|***
+row 7.00|×
+row 105.00|***
+
+# ---- NORM (PDF 32-34 / p. 28-30)
+case OH p28 (12+3) x 7, NORM
+mode NORM
+keys 12 ENT 3 + 7 x PRX
+row 12.00|ENT↑
+row 3.00|+
+row 7.00|×
+row 105.00|***
+
+case OH p28 (2+3) / 10
+mode NORM
+keys 2 ENT 3 + 10 / PRX
+row 2.00|ENT↑
+row 3.00|+
+row 10.00|÷
+row 0.50|***
+
+case OH p28 (16-4) x 3
+mode NORM
+keys 16 ENT 4 - 3 x PRX
+row 16.00|ENT↑
+row 4.00|-
+row 3.00|×
+row 36.00|***
+
+case OH p29 14+7+3-2 / 4
+mode NORM
+keys 14 ENT 7 + 3 + 2 - 4 / PRX
+row 14.00|ENT↑
+row 7.00|+
+row 3.00|+
+row 2.00|-
+row 4.00|÷
+row 5.50|***
+
+case OH p29 (2+3) x (4+5)
+mode NORM
+keys 2 ENT 3 + 4 ENT 5 + x PRX
+row 2.00|ENT↑
+row 3.00|+
+row 4.00|ENT↑
+row 5.00|+
+row |×
+row 45.00|***
+
+case OH p30 (9+8) x (7+2) / (4x5)
+mode NORM
+keys 9 ENT 8 + 7 ENT 2 + x 4 ENT 5 x / PRX
+row 9.00|ENT↑
+row 8.00|+
+row 7.00|ENT↑
+row 2.00|+
+row |×
+row 4.00|ENT↑
+row 5.00|×
+row |÷
+row 7.65|***
+
+# ---- Printer and Display Control (PDF 42-46 / p. 38-42)
+case OH p38 SCI 3 and ENG 6
+mode NORM
+keys .0000123456 SCI 3 PRX 1234567890 ENG 6 PRX
+row .0000123456|SCI3
+row 1.235-05|***
+row 1234567890.|ENG6
+row 1.234568+09|***
+
+case OH p39 checking account, then .0005
+mode NORM
+keys FIX 2 735.43 ENT 235 - 79.95 - 5 - 1.44 - 17.83 - 50 - 12.43 - PRX .0005 x PRX
+row |FIX2
+row 735.43|ENT↑
+row 235.00|-
+row 79.95|-
+row 5.00|-
+row 1.44|-
+row 17.83|-
+row 50.00|-
+row 12.43|-
+row 333.78|***
+row .0005|×
+row 0.17|***
+
+case OH p40 .05 ^ 3 (automatic switch to SCI)
+mode NORM
+keys FIX 2 .05 ENT 3 YX PRX
+row |FIX2
+row .05|ENT↑
+row 3.00|Yˣ
+row 1.250000000-04|***
+
+case OH p40 1582000 x 1842, then x 10
+mode NORM
+keys 1582000 ENT 1842 x PRX 10 x PRX
+row 1582000.00|ENT↑
+row 1842.00|×
+row 2914044000.|***
+row 10.00|×
+row 2.914044000+10|***
+
+case OH p41 15.6E12 x 25
+mode NORM
+keys 15.6E12 ENT 25 x PRX
+row 15.60+12|ENT↑
+row 25.00|×
+row 3.900000000+14|***
+
+case OH p41 1E6 / 52 then SCI 6
+mode NORM
+keys EEX 6 ENT 52 / PRX SCI 6 PRX
+row 1.00+06|ENT↑
+row 52.00|÷
+row 19230.77|***
+row |SCI6
+row 1.923077+04|***
+
+case OH p41 Planck 6.625E-27 x 50
+mode NORM
+keys CLX FIX 2 6.625E-27 ENT 50 x PRX
+row |CL X
+row |FIX2
+row 6.625-27|ENT↑
+row 50.00|×
+row 3.312500000-25|***
+
+case OH p42 overflow 1E49 x 1E50
+mode NORM
+keys CLX EEX 49 ENT EEX 50 x PRX
+row |CL X
+row 1.00+49|ENT↑
+row 1.00+50|×
+row 1.000000000+99|***
+
+case OH p42 overflow 100 x
+mode NORM
+keys CLX EEX 49 ENT EEX 50 x PRX PAPER 100 x PRX
+row 100.00|×
+row 9.999999999+99|***
+
+case OH p42 error SEE 5
+mode NORM
+keys 4 CHS SQRT
+row -4.00|√X
+row |SEE5
+
+# ---- The stack (PDF 49-57 / p. 45-53)
+case OH p45 PRINT STACK, empty
+mode NORM
+keys PRS
+row |PR S
+row 0.00|@17:T
+row 0.00|@17:Z
+row 0.00|@17:Y
+row 0.00|@17:X
+
+case OH p46 4 3 2 1 and PRINT STACK
+mode NORM
+keys 4 ENT 3 ENT 2 ENT 1 PRS
+row 4.00|ENT↑
+row 3.00|ENT↑
+row 2.00|ENT↑
+row 1.00|PR S
+row 4.00|@17:T
+row 3.00|@17:Z
+row 2.00|@17:Y
+row 1.00|@17:X
+
+case OH p46 R-down, PRINT STACK
+mode NORM
+keys 4 ENT 3 ENT 2 ENT 1 PRS PAPER RDN PRS
+row |R↓
+row |PR S
+row 1.00|@17:T
+row 4.00|@17:Z
+row 3.00|@17:Y
+row 2.00|@17:X
+
+case OH p47 three more R-downs
+mode NORM
+keys 4 ENT 3 ENT 2 ENT 1 RDN PRS PAPER RDN PRS RDN PRS RDN PRS
+row |R↓
+row |PR S
+row 2.00|@17:T
+row 1.00|@17:Z
+row 4.00|@17:Y
+row 3.00|@17:X
+row |R↓
+row |PR S
+row 3.00|@17:T
+row 2.00|@17:Z
+row 1.00|@17:Y
+row 4.00|@17:X
+row |R↓
+row |PR S
+row 4.00|@17:T
+row 3.00|@17:Z
+row 2.00|@17:Y
+row 1.00|@17:X
+
+case OH p48 x<>y and PRINT STACK
+mode NORM
+keys 4 ENT 3 ENT 2 ENT 1 PRS PAPER PRS XY PRS
+row |PR S
+row 4.00|@17:T
+row 3.00|@17:Z
+row 2.00|@17:Y
+row 1.00|@17:X
+row |X⇄Y
+row |PR S
+row 4.00|@17:T
+row 3.00|@17:Z
+row 1.00|@17:Y
+row 2.00|@17:X
+
+case OH p48 CLx and PRINT STACK
+mode NORM
+keys 4 ENT 3 ENT 2 ENT 1 XY PRS PAPER CLX PRS
+row |CL X
+row |PR S
+row 4.00|@17:T
+row 3.00|@17:Z
+row 1.00|@17:Y
+row 0.00|@17:X
+
+case OH p49 CLEAR STACK then PRINT STACK
+mode NORM
+keys 4 ENT 3 ENT 2 ENT 1 PRS PAPER CLS PRS
+row |CL S
+row |PR S
+row 0.00|@17:T
+row 0.00|@17:Z
+row 0.00|@17:Y
+row 0.00|@17:X
+
+case OH p51 34 ENTER 21 PRINT STACK
+mode NORM
+keys CLS PAPER 34 ENT 21 PRS
+row 34.00|ENT↑
+row 21.00|PR S
+row 0.00|@17:T
+row 0.00|@17:Z
+row 34.00|@17:Y
+row 21.00|@17:X
+
+case OH p52 + then PRINT STACK
+mode NORM
+keys CLS 34 ENT 21 PRS PAPER + PRS
+row |+
+row |PR S
+row 0.00|@17:T
+row 0.00|@17:Z
+row 0.00|@17:Y
+row 55.00|@17:X
+
+case OH p53 16 ENT 30 + 11 + 17 +
+mode NORM
+keys 16 ENT 30 + 11 + 17 + PRX
+row 16.00|ENT↑
+row 30.00|+
+row 11.00|+
+row 17.00|+
+row 74.00|***
+
+case OH p55 16 30 11 ENTER, 17 + + +
+mode NORM
+keys 16 ENT 30 ENT 11 ENT 17 + + + PRX
+row 16.00|ENT↑
+row 30.00|ENT↑
+row 11.00|ENT↑
+row 17.00|+
+row |+
+row |+
+row 74.00|***
+
+case OH p56 the tape of nested divisions
+mode NORM
+keys 3 ENT 4 / 5 ENT 2 / - 4 ENT 3 x + 3 ENT .213 x / 5 x PRX
+row 3.00|ENT↑
+row 4.00|÷
+row 5.00|ENT↑
+row 2.00|÷
+row |-
+row 4.00|ENT↑
+row 3.00|×
+row |+
+row 3.00|ENT↑
+row .213|×
+row |÷
+row 5.00|×
+row 80.20|***
+
+case OH p57 LAST X
+mode NORM
+keys 12 ENT 3.157 / LSTX x 2.157 / PRX
+row 12.00|ENT↑
+row 3.157|÷
+row |LSTX
+row |×
+row 2.157|÷
+row 5.56|***
+
+case OH p58 LAST X (7.32)
+mode NORM
+keys 7.32 ENT 3.650112331 + LSTX / PRX
+row 7.32|ENT↑
+row 3.650112331|+
+row |LSTX
+row |÷
+row 3.01|***
+
+case OH p59 growth factor, TRACE
+mode TRACE
+keys 1.15 ENT ENT ENT 1000 x x x x x x
+row 1.15|ENT↑
+row |ENT↑
+row |ENT↑
+row 1000.00|×
+row 1150.00|***
+row |×
+row 1322.50|***
+row |×
+row 1520.88|***
+row |×
+row 1749.01|***
+row |×
+row 2011.36|***
+row |×
+row 2313.06|***
+
+# ---- Storing and recalling (PDF 66-71 / p. 62-67)
+case OH p62 STO 2 of Avogadro's number
+mode NORM
+keys 6.02E23 STO 2
+row 6.02+23|S 2
+
+case OH p62 STO . 4
+mode NORM
+keys 16495000 STO DOT 4
+row 16495000.00|S.4
+
+case OH p63 RCL 2 and RCL . 4
+mode NORM
+keys RCL 2 RCL DOT 4
+row |R 2
+row |R.4
+
+case OH p63 the I register
+mode NORM
+keys 3.785 STOI 2 x PRX 14.4 I x PRX 55 I x PRX
+row 3.785|S I
+row 2.00|×
+row 7.57|***
+row 14.40|I
+row |×
+row 54.50|***
+row 55.00|I
+row |×
+row 208.18|***
+
+case OH p66 storage register arithmetic
+mode NORM
+keys 25 ENT 27 + 19 + 23 + 55 x STO 5 2 % STO - 5 26 ENT 28 + 57.50 x STO + 5 3 % STO - 5 RCL 5 PRX
+row 25.00|ENT↑
+row 27.00|+
+row 19.00|+
+row 23.00|+
+row 55.00|×
+row |S 5
+row 2.00|%
+row |S-5
+row 26.00|ENT↑
+row 28.00|+
+row 57.50|×
+row |S+5
+row 3.00|%
+row |S-5
+row |R 5
+row 8078.45|***
+
+case OH p67 storage overflow
+mode NORM
+keys 7.33E52 STO 1 EEX 50 STO x 1
+row 7.33+52|S 1
+row 1.00+50|S×1
+row |SEE6
+
+# ---- Function keys (PDF 73-106 / p. 69-102)
+case OH p69 ABS
+mode NORM
+keys 3 CHS ABS ABS
+row -3.00|ABS
+row |ABS
+
+case OH p70 INT, LSTX FRAC
+mode NORM
+keys 123.456 INT LSTX FRAC
+row 123.456|INT
+row |LSTX
+row |FRAC
+
+case OH p70 reciprocal 25
+mode NORM
+keys 25 INV PRX
+row 25.00|1/X
+row 0.04|***
+
+case OH p71 resistors in parallel
+mode NORM
+keys 220 INV 560 INV + 1200 INV + 5000 INV + INV PRX
+row 220.00|1/X
+row 560.00|1/X
+row |+
+row 1200.00|1/X
+row |+
+row 5000.00|1/X
+row |+
+row |1/X
+row 135.79|***
+
+case OH p71 6 factorial
+mode NORM
+keys 6 FACT PRX
+row 6.00|N!
+row 720.00|***
+
+case OH p71 square roots
+mode NORM
+keys 16 SQRT PRX SQRT PRX
+row 16.00|√X
+row 4.00|***
+row |√X
+row 2.00|***
+
+case OH p72 squares
+mode NORM
+keys 45 X2 PRX X2 PRX
+row 45.00|X²
+row 2025.00|***
+row |X²
+row 4100625.00|***
+
+case OH p72 pi
+mode NORM
+keys 3 PI x PRX
+row 3.00|π
+row |×
+row 9.42|***
+
+case OH p73 12E3 / 2 / pi / 60
+mode NORM
+keys 12E3 ENT 2 / PI / 60 / PRX
+row 12.00+03|ENT↑
+row 2.00|÷
+row |π
+row |÷
+row 60.00|÷
+row 31.83|***
+
+case OH p73 percent
+mode NORM
+keys 1500 ENT 6.5 % PRX + PRX
+row 1500.00|ENT↑
+row 6.50|%
+row 97.50|***
+row |+
+row 1597.50|***
+
+case OH p74 percent change
+mode NORM
+keys 70 ENT 240 DPCT PRX
+row 70.00|ENT↑
+row 240.00|Δ%
+row 242.86|***
+
+case OH p75 DEG COS
+mode NORM
+keys DEG 35 COS PRX
+row |DEG
+row 35.00|COS
+row 0.82|***
+
+case OH p75 RAD arc sine
+mode NORM
+keys RAD .964 ASIN PRX
+row |RAD
+row .964|SIN⁻¹
+row 1.30|***
+
+# the OH's own p. 76-77 examples (the first two): FIX 4 takes effect on the paper only after "FIX4" is printed
+case OH p76 GRD TAN
+mode NORM
+keys GRD 43.66 TAN PRX
+row |GRD
+row 43.66|TAN
+row 0.82|***
+
+case OH p76 FIX 4, f H.MS
+mode NORM
+keys 21.57 FIX 4 HMS PRX
+row 21.57|FIX4
+row |→HMS
+row 21.3412|***
+
+case OH p77 H.MS to H
+mode NORM
+keys FIX 4 PAPER 132.432933 HMSH PRX
+row 132.432933|→H
+row 132.7248|***
+
+case OH p77 42.57 H to H.MS
+mode NORM
+keys FIX 4 PAPER 42.57 HMS PRX
+row 42.5700|→HMS
+row 42.3412|***
+
+case OH p77 38.08567 H.MS to H
+mode NORM
+keys FIX 4 PAPER 38.08567 HMSH PRX
+row 38.08567|→H
+row 38.1491|***
+
+case OH p78 HMS+
+mode NORM
+keys FIX 4 PAPER 45.105076 ENT 24.491095 HMS+ FIX 6 PRX
+row 45.105076|ENT↑
+row 24.491095|HMS+
+row |FIX6
+row 70.000171|***
+
+case OH p78 HMS-
+mode NORM
+keys FIX 6 PAPER 312.3217 ENT 142.78 HMS HMS- PRX FIX 2
+row 312.321700|ENT↑
+row 142.780000|→HMS
+row |HMS-
+row 169.452900|***
+row |FIX2
+
+case OH p79 great circle
+mode NORM
+keys DEG 5.43 HMSH 12.18 HMSH - COS 15.55 HMSH STO 1 COS x 37.03 HMSH STO 0 COS x RCL 0 SIN RCL 1 SIN x + ACOS 60 x PRX
+row |DEG
+row 5.43|→H
+row 12.18|→H
+row |-
+row |COS
+row 15.55|→H
+row |S 1
+row |COS
+row |×
+row 37.03|→H
+row |S 0
+row |COS
+row |×
+row |R 0
+row |SIN
+row |R 1
+row |SIN
+row |×
+row |+
+row |COS⁻¹
+row 60.00|×
+row 1315.41|***
+
+case OH p82 polar
+mode NORM
+keys RAD 3 ENT 4 TOP PRX XY PRX
+row |RAD
+row 3.00|ENT↑
+row 4.00|→P
+row 5.00|***
+row |X⇄Y
+row 0.64|***
+
+case OH p82 rectangular grads
+mode NORM
+keys GRD 120 ENT 8 TOR XY
+row |GRD
+row 120.00|ENT↑
+row 8.00|→R
+row |X⇄Y
+
+case OH p84 rectangular degrees
+mode NORM
+keys DEG 36.5 CHS ENT 77.8 TOR XY
+row |DEG
+row -36.50|ENT↑
+row 77.80|→R
+row |X⇄Y
+
+case OH p84 LOG
+mode NORM
+keys 8.25 ENT 105 LOG - PRX
+row 8.25|ENT↑
+row 105.00|LOG
+row |-
+row 6.23|***
+
+case OH p85 LN
+mode NORM
+keys 30 ENT 9.4 / LN 25000 x PRX
+row 30.00|ENT↑
+row 9.40|÷
+row |LN
+row 25000.00|×
+row 29012.19|***
+
+case OH p85 2 ^ 9
+mode NORM
+keys 2 ENT 9 YX PRX
+row 2.00|ENT↑
+row 9.00|Yˣ
+row 512.00|***
+
+case OH p86 negative base
+mode NORM
+keys 2.5 CHS ENT 5 YX PRX
+row -2.50|ENT↑
+row 5.00|Yˣ
+row -97.66|***
+
+case OH p86 negative power
+mode NORM
+keys 8 ENT 1.2567 CHS YX PRX
+row 8.00|ENT↑
+row -1.2567|Yˣ
+row 0.07|***
+
+case OH p86 fifth root
+mode NORM
+keys 5 ENT 3 INV YX PRX
+row 5.00|ENT↑
+row 3.00|1/X
+row |Yˣ
+row 1.71|***
+
+case OH p87 six levels of parentheses
+mode NORM
+keys 350 ENT 661.5 / X2 .2 x 1 + 3.5 YX 1 - 1 ENT 6.875E-6 ENT 25500 x - 5.2656 CHS YX x 1 + .286 YX 1 - 5 x SQRT PRX
+row 350.00|ENT↑
+row 661.50|÷
+row |X²
+row .20|×
+row 1.00|+
+row 3.50|Yˣ
+row 1.00|-
+row 1.00|ENT↑
+row 6.875-06|ENT↑
+row 25500.00|×
+row |-
+row -5.2656|Yˣ
+row |×
+row 1.00|+
+row .286|Yˣ
+row 1.00|-
+row 5.00|×
+row |√X
+row 0.84|***
+
+# ---- Statistics (PDF 93-105 / p. 89-101)
+case OH p89 accumulations
+mode NORM
+keys CLSIG 7 ENT 5 SIGMA+ 5 ENT 3 SIGMA+ 9 ENT 8 SIGMA+ RCL DOT 1 RCL DOT 2 RCL DOT 3 RCL DOT 4 RCL DOT 5 RCL DOT 0
+row |CL Σ
+row 7.00|ENT↑
+row 5.00|Σ+
+row 5.00|ENT↑
+row 3.00|Σ+
+row 9.00|ENT↑
+row 8.00|Σ+
+row |R.1
+row |R.2
+row |R.3
+row |R.4
+row |R.5
+row |R.0
+
+case OH p90 PRINT SIGMA
+mode NORM
+keys CLSIG 5 ENT 3 SIGMA+ 7 ENT 5 SIGMA+ 9 ENT 8 SIGMA+ PAPER PRSIG
+row |PR Σ
+row 3.00|@17:N
+row 16.00|ΣX
+row 98.00|ΣX²
+row 21.00|ΣY
+row 155.00|ΣY²
+row 122.00|ΣXY
+
+case OH p90 percent of total
+mode NORM
+keys CLSIG 5.4 STO 1 SIGMA+ 172.8 STO 2 SIGMA+ 866.7 STO 3 SIGMA+ RCL 1 PCTSIG PRX RCL 2 PCTSIG PRX RCL 3 PCTSIG PRX RCL DOT 1 PRX
+row |CL Σ
+row 5.40|S 1
+row |Σ+
+row 172.80|S 2
+row |Σ+
+row 866.70|S 3
+row |Σ+
+row |R 1
+row |%Σ
+row 0.52|***
+row |R 2
+row |%Σ
+row 16.54|***
+row |R 3
+row |%Σ
+row 82.95|***
+row |R.1
+row 1044.90|***
+
+case OH p92 mean of six pairs
+mode NORM
+keys CLSIG 6 ENT 22 CHS SIGMA+ 11 ENT 17 CHS SIGMA+ 14 ENT 15 CHS SIGMA+ 12 ENT 9 CHS SIGMA+ 5 ENT 24 CHS SIGMA+ 2 CHS ENT 29 CHS SIGMA+ 9 CHS ENT 35 CHS SIGMA+ XBAR PRX XY PRX
+row |CL Σ
+row 6.00|ENT↑
+row -22.00|Σ+
+row 11.00|ENT↑
+row -17.00|Σ+
+row 14.00|ENT↑
+row -15.00|Σ+
+row 12.00|ENT↑
+row -9.00|Σ+
+row 5.00|ENT↑
+row -24.00|Σ+
+row -2.00|ENT↑
+row -29.00|Σ+
+row -9.00|ENT↑
+row -35.00|Σ+
+row |x̄
+row -21.57|***
+row |X⇄Y
+row 5.29|***
+
+case OH p94 mean and standard deviation
+mode NORM
+keys CLSIG 62 ENT 1200 SIGMA+ 58 ENT 1500 SIGMA+ 62 ENT 1450 SIGMA+ 73 ENT 1950 SIGMA+ 84 ENT 1000 SIGMA+ 68 ENT 1750 SIGMA+ XBAR XY SDEV XY
+row |CL Σ
+row 62.00|ENT↑
+row 1200.00|Σ+
+row 58.00|ENT↑
+row 1500.00|Σ+
+row 62.00|ENT↑
+row 1450.00|Σ+
+row 73.00|ENT↑
+row 1950.00|Σ+
+row 84.00|ENT↑
+row 1000.00|Σ+
+row 68.00|ENT↑
+row 1750.00|Σ+
+row |x̄
+row |X⇄Y
+row |S
+row |X⇄Y
+
+case OH p96 sigma minus
+mode NORM
+keys 58 ENT 1500 SIGMA- 21 ENT 1300 SIGMA+
+row 58.00|ENT↑
+row 1500.00|Σ-
+row 21.00|ENT↑
+row 1300.00|Σ+
+
+case OH p98 linear regression
+mode NORM
+keys CLSIG 696 ENT 1945 SIGMA+ 994 ENT 1950 SIGMA+ 1330 ENT 1955 SIGMA+ 1512 ENT 1960 SIGMA+ 1750 ENT 1965 SIGMA+ 2162 ENT 1970 SIGMA+ 2243 ENT 1971 SIGMA+ 2382 ENT 1972 SIGMA+ 2484 ENT 1973 SIGMA+ LR XY
+row |CL Σ
+row 696.00|ENT↑
+row 1945.00|Σ+
+row 994.00|ENT↑
+row 1950.00|Σ+
+row 1330.00|ENT↑
+row 1955.00|Σ+
+row 1512.00|ENT↑
+row 1960.00|Σ+
+row 1750.00|ENT↑
+row 1965.00|Σ+
+row 2162.00|ENT↑
+row 1970.00|Σ+
+row 2243.00|ENT↑
+row 1971.00|Σ+
+row 2382.00|ENT↑
+row 1972.00|Σ+
+row 2484.00|ENT↑
+row 1973.00|Σ+
+row |LR
+row |X⇄Y
+
+case OH p98 y-hat
+mode NORM
+keys CLSIG 696 ENT 1945 SIGMA+ 994 ENT 1950 SIGMA+ 1330 ENT 1955 SIGMA+ 1512 ENT 1960 SIGMA+ 1750 ENT 1965 SIGMA+ 2162 ENT 1970 SIGMA+ 2243 ENT 1971 SIGMA+ 2382 ENT 1972 SIGMA+ 2484 ENT 1973 SIGMA+ LR PAPER 1980 YHAT 2000 YHAT
+row 1980.00|ŷ
+row 2000.00|ŷ
+
+case OH p100 polar sums
+mode NORM
+keys CLSIG DEG 45 ENT 150 TOR SIGMA+ 25 ENT 40 TOR SIGMA- RCL SIGMA+
+row |CL Σ
+row |DEG
+row 45.00|ENT↑
+row 150.00|→R
+row |Σ+
+row 25.00|ENT↑
+row 40.00|→R
+row |Σ-
+row |R Σ
+
+case OH p101 rectangular to polar
+mode NORM
+keys CLSIG DEG 45 ENT 150 TOR SIGMA+ 25 ENT 40 TOR SIGMA- RCL SIGMA+ PAPER TOP PRX XY PRX
+row |→P
+row 113.24|***
+row |X⇄Y
+row 51.94|***
+
+# ---- Program load verification (PDF 124 / p. 120)
+case OH p120 parallel resistors, first tape
+mode NORM
+keys 1500 STO 1 2200 x LSTX RCL 1 + /
+row 1500.00|S 1
+row 2200.00|×
+row |LSTX
+row |R 1
+row |+
+row |÷
+
+case OH p120 parallel resistors, second tape
+mode NORM
+keys 1500 ENT 2200 STO 1 XY x LSTX RCL 1 + /
+row 1500.00|ENT↑
+row 2200.00|S 1
+row |X⇄Y
+row |×
+row |LSTX
+row |R 1
+row |+
+row |÷
+
+# ---- Program listings and TRACE (PDF 110-176): keyed in PRGM, listed with PRINT A-D (MAN), run in TRACE
+case OH p106 listing of A: x2 pi x PRTX
+mode MAN
+keys PRGM CLA X2 PI x PRX RUN GTO A PRA
+row A-000|LBLA
+row A-001|X²
+row A-002|π
+row A-003|×
+row A-004|PRTX
+
+case OH p121 program load verification at TRACE
+mode TRACE
+keys PRGM CLD STO 1 XY x LSTX RCL 1 + /
+row D-001|S 1
+row D-002|X⇄Y
+row D-003|×
+row D-004|LSTX
+row D-005|R 1
+row D-006|+
+row D-007|÷
+
+case OH p121 listing of D
+mode MAN
+keys PRGM CLD STO 1 XY x LSTX RCL 1 + / RUN GTO D PRD
+row D-000|LBLD
+row D-001|S 1
+row D-002|X⇄Y
+row D-003|×
+row D-004|LSTX
+row D-005|R 1
+row D-006|+
+row D-007|÷
+
+case OH p126 listing of C: x2 pi PRTX
+mode MAN
+keys PRGM CLC X2 PI PRX RUN GTO C PRC
+row C-000|LBLC
+row C-001|X²
+row C-002|π
+row C-003|PRTX
+
+case OH p130 listing of A: x2 x<>y x2 + sqrt
+mode MAN
+keys PRGM CLA X2 XY X2 + SQRT RUN GTO A PRA
+row A-000|LBLA
+row A-001|X²
+row A-002|X⇄Y
+row A-003|X²
+row A-004|+
+row A-005|√X
+
+case OH p137 listing with PRTX inserted
+mode MAN
+keys PRGM CLA X2 XY X2 + SQRT PRX RUN GTO A PRA
+row A-000|LBLA
+row A-001|X²
+row A-002|X⇄Y
+row A-003|X²
+row A-004|+
+row A-005|√X
+row A-006|PRTX
+
+case OH p137 TRACE run of the Pythagorean program
+mode MAN
+keys PRGM CLA X2 XY X2 + SQRT PRX RUN TRACE 11282 ENT 65482.448 A
+row 11282.00|ENT↑
+row 65482.448|A
+row A-001|X²
+row 4287950996.|***
+row A-002|X⇄Y
+row 11282.00|***
+row A-003|X²
+row 127283524.0|***
+row A-004|+
+row 4415234520.|***
+row A-005|√X
+row 66447.23|***
+row A-006|PRTX
+row 66447.23|***
+
+case OH p139 listing of C
+mode MAN
+keys PRGM CLC ENT 2 x 9 DOT 8 / SQRT RUN GTO C PRC
+row C-000|LBLC
+row C-001|ENT↑
+row C-002|2
+row C-003|×
+row C-004|9
+row C-005|.
+row C-006|8
+row C-007|÷
+row C-008|√X
+
+case OH p143 listing of D, the square-root loop
+mode MAN
+keys PRGM CLD 0 STO 1 LBL 7 1 STO + 1 RCL 1 PRX SQRT PRX SPACE GTO 7 RUN GTO D PRD
+row D-000|LBLD
+row D-001|0
+row D-002|S 1
+row D-003|LBL7
+row D-004|1
+row D-005|S+1
+row D-006|R 1
+row D-007|PRTX
+row D-008|√X
+row D-009|PRTX
+row D-010|SPC
+row D-011|GTO7
+
+case OH p166 listing of A, the quadratic program
+mode MAN
+keys PRGM CLA STO 3 RDN STO 2 RDN STO 1 RCL 2 CHS RCL 2 X2 RCL 1 RCL 3 x 4 x - SQRT + RCL 1 2 x / PRX RCL 2 CHS RCL 2 X2 RCL 1 RCL 3 x 4 x - SQRT - RCL 1 2 x / PRX RUN GTO A PRA
+row A-000|LBLA
+row A-001|S 3
+row A-002|R↓
+row A-003|S 2
+row A-004|R↓
+row A-005|S 1
+row A-006|R 2
+row A-007|CHS
+row A-008|R 2
+row A-009|X²
+row A-010|R 1
+row A-011|R 3
+row A-012|×
+row A-013|4
+row A-014|×
+row A-015|-
+row A-016|√X
+row A-017|+
+row A-018|R 1
+row A-019|2
+row A-020|×
+row A-021|÷
+row A-022|PRTX
+row A-023|R 2
+row A-024|CHS
+row A-025|R 2
+row A-026|X²
+row A-027|R 1
+row A-028|R 3
+row A-029|×
+row A-030|4
+row A-031|×
+row A-032|-
+row A-033|√X
+row A-034|-
+row A-035|R 1
+row A-036|2
+row A-037|×
+row A-038|÷
+row A-039|PRTX
+
+# ---- PRINT REG (PDF 68 / p. 64, PDF 186 / p. 182)
+case OH p64 PRINT REG
+mode NORM
+keys 6.02E23 STO 2 16495000 STO DOT 4 PRX PAPER PRR
+row |PR R
+row 0.00|← 0
+row 0.00|← 1
+row 6.020000000+23|← 2
+row 0.00|← 3
+row 0.00|← 4
+row 0.00|← 5
+row 0.00|← 6
+row 0.00|← 7
+row 0.00|← 8
+row 0.00|← 9
+row 0.00|←.0
+row 0.00|←.1
+row 0.00|←.2
+row 0.00|←.3
+row 16495000.00|←.4
+row 0.00|←.5
+
+case OH p182 the I-register program, PRINT REG at its end (MAN: no header, no key symbol)
+mode MAN
+keys PRGM CLC CLR 1 5 STOI LBL 1 I f STO PAUSE DSZ GTO 1 PRR RUN C
+row 0.00|← 0
+row 1.00|← 1
+row 2.00|← 2
+row 3.00|← 3
+row 4.00|← 4
+row 5.00|← 5
+row 6.00|← 6
+row 7.00|← 7
+row 8.00|← 8
+row 9.00|← 9
+row 10.00|←.0
+row 11.00|←.1
+row 12.00|←.2
+row 13.00|←.3
+row 14.00|←.4
+row 15.00|←.5
+
+# ---- Statistics formulas and program runs (PDF 99, 103, 138, 140, 151, 153, 159)
+case OH p95 population standard deviations
+mode NORM
+keys CLSIG 62 ENT 1200 SIGMA+ 58 ENT 1500 SIGMA+ 62 ENT 1450 SIGMA+ 73 ENT 1950 SIGMA+ 84 ENT 1000 SIGMA+ 68 ENT 1750 SIGMA+ PAPER SDEV RCL DOT 0 1 - RCL DOT 0 / SQRT x PRX XY LSTX x PRX
+row |S
+row |R.0
+row 1.00|-
+row |R.0
+row |÷
+row |√X
+row |×
+row 317.21|***
+row |X⇄Y
+row |LSTX
+row |×
+row 8.69|***
+
+case OH p99 coefficient of determination
+mode NORM
+keys CLSIG 696 ENT 1945 SIGMA+ 994 ENT 1950 SIGMA+ 1330 ENT 1955 SIGMA+ 1512 ENT 1960 SIGMA+ 1750 ENT 1965 SIGMA+ 2162 ENT 1970 SIGMA+ 2243 ENT 1971 SIGMA+ 2382 ENT 1972 SIGMA+ 2484 ENT 1973 SIGMA+ PAPER LR ENT SDEV / / X2 PRX
+row |LR
+row |ENT↑
+row |S
+row |÷
+row |÷
+row |X²
+row 0.99|***
+
+case OH p134 Pythagorean program run
+mode MAN
+keys PRGM CLA PRX X2 XY PRX X2 + SQRT PRX RUN 22 ENT 9 A
+row 9.00|***
+row 22.00|***
+row 23.77|***
+
+case OH p136 Pythagorean program, two PRTX deleted
+mode MAN
+keys PRGM CLA X2 XY X2 + SQRT PRX RUN 17 ENT 34 A 5500 ENT 7395 A
+row 38.01|***
+row 9216.07|***
+
+case OH p147 tax program
+mode MAN
+keys PRGM CLA PRX EEX 4 XY X>Y GTO 1 1 7 DOT 5 GTO 2 LBL 1 2 0 LBL 2 % PRX RUN 15000 A 7500 A
+row 15000.00|***
+row 3000.00|***
+row 7500.00|***
+row 1312.50|***
+
+case OH p149 series for e
+mode MAN
+keys PRGM CLB RCL 1 RCL 0 FACT INV + FIX 9 STO 1 PRX 1 EX X=Y GTO 7 1 STO + 0 GTO B LBL 7 RUN CLR B
+row 1.000000000|***
+row 2.000000000|***
+row 2.500000000|***
+row 2.666666667|***
+row 2.708333334|***
+row 2.716666667|***
+row 2.718055556|***
+row 2.718253969|***
+row 2.718278771|***
+row 2.718281527|***
+row 2.718281803|***
+row 2.718281828|***
+
+case OH p155 table of logarithms (the program is mine; the tape is the book's)
+mode MAN
+keys PRGM CLA STO 0 FIX 9 1 STO 1 LBL 1 RCL 1 PRX LOG PRX 1 STO + 1 RCL 0 RCL 1 X<=Y GTO 1 RUN 5 A
+row 1.000000000|***
+row 0.000000000|***
+row 2.000000000|***
+row 0.301029996|***
+row 3.000000000|***
+row 0.477121255|***
+row 4.000000000|***
+row 0.602059991|***
+row 5.000000000|***
+row 0.698970004|***
+
+# ---- Branching, subroutines, transferring execution (PDF 170-195)
+case OH p167 listing of A with the subroutine LBL 8
+mode MAN
+keys PRGM CLA STO 3 RDN STO 2 RDN STO 1 GSB 8 + RCL 1 2 x / PRX GSB 8 - RCL 1 2 x / PRX RTN LBL 8 RCL 2 CHS RCL 2 X2 RCL 1 RCL 3 x 4 x - SQRT RUN GTO A PRA
+row A-000|LBLA
+row A-001|S 3
+row A-002|R↓
+row A-003|S 2
+row A-004|R↓
+row A-005|S 1
+row A-006|GSB8
+row A-007|+
+row A-008|R 1
+row A-009|2
+row A-010|×
+row A-011|÷
+row A-012|PRTX
+row A-013|GSB8
+row A-014|-
+row A-015|R 1
+row A-016|2
+row A-017|×
+row A-018|÷
+row A-019|PRTX
+row A-020|RTN
+row A-021|LBL8
+row A-022|R 2
+row A-023|CHS
+row A-024|R 2
+row A-025|X²
+row A-026|R 1
+row A-027|R 3
+row A-028|×
+row A-029|4
+row A-030|×
+row A-031|-
+row A-032|√X
+
+case OH p169 roots of the quadratics
+mode MAN
+keys PRGM CLA STO 3 RDN STO 2 RDN STO 1 GSB 8 + RCL 1 2 x / PRX GSB 8 - RCL 1 2 x / PRX RTN LBL 8 RCL 2 CHS RCL 2 X2 RCL 1 RCL 3 x 4 x - SQRT RUN 1 ENT 1 ENT 6 CHS A 3 ENT 2 ENT 1 CHS A
+row 2.00|***
+row -3.00|***
+row 0.33|***
+row -1.00|***
+
+case OH p172 the print-nnn subroutine
+mode MAN
+keys PRGM CLA LBL 1 100 x XY 10 x RUP + + PRX RTN GTO DOT A SST PRA
+row A-001|LBL1
+row A-002|1
+row A-003|0
+row A-004|0
+row A-005|×
+row A-006|X⇄Y
+row A-007|1
+row A-008|0
+row A-009|×
+row A-010|R↑
+row A-011|+
+row A-012|+
+row A-013|PRTX
+row A-014|RTN
+
+case OH p182 listing of A, the countdown with I
+mode MAN
+keys PRGM CLA STO 9 LBL 1 PAUSE 1 STO - 9 RCL 9 X!=0 GTO 1 RUN GTO A PRA
+row A-000|LBLA
+row A-001|S 9
+row A-002|LBL1
+row A-003|PSE
+row A-004|1
+row A-005|S-9
+row A-006|R 9
+row A-007|X≠0
+row A-008|GTO1
+
+case OH p190 miles and kilometers
+mode MAN
+keys PRGM CLA STO 0 RDN LBL 9 STO 1 FIX 0 PRX RCL 0 / HMS FIX 2 PRX CLB STO 0 RDN 1.609344 / g GTO A 9 RUN 1637 ENT 55 A 1900 ENT 85 B
+row 1637.|***
+row 29.45|***
+row 1181.|***
+row 13.53|***
+
+case OH p170 the dice: two rolls per seed, a blank line before each pair
+mode MAN
+keys PRGM CLB STO 0 SPACE GSB 4 LBL 4 RCL 0 997 x FRAC STO 0 6 x 1 + INT FIX 0 PRX RUN .2315478 B .3335897 B .9987562 B .9987563 B .21387963 B .6658975 B
+row
+row 6.|***
+row 4.|***
+row
+row 4.|***
+row 1.|***
+row
+row 5.|***
+row 4.|***
+row
+row 5.|***
+row 5.|***
+row
+row 2.|***
+row 2.|***
+row
+row 6.|***
+row 1.|***
+
+case OH p178 Manhattan: 24 dollars at 5 percent from 1624
+mode MAN
+keys PRGM CLB STOI 1624 STO 1 24 STO 2 LBL 5 RCL 2 5 % STO + 2 1 STO + 1 DSZ GTO 5 SPACE RCL 1 FIX 0 PRX RCL 2 FIX 2 PRX RUN 5 B 15 B
+row
+row 1629.|***
+row 30.63|***
+row
+row 1639.|***
+row 49.89|***
+
+case OH p126 listing of C with a multiply
+mode MAN
+keys PRGM CLC X2 PI x PRX RUN GTO C PRC
+row C-000|LBLC
+row C-001|X²
+row C-002|π
+row C-003|×
+row C-004|PRTX
+
+case OH p132 listing with PRTX after x<>y
+mode MAN
+keys PRGM CLA X2 XY PRX X2 + SQRT PRX RUN GTO A PRA
+row A-000|LBLA
+row A-001|X²
+row A-002|X⇄Y
+row A-003|PRTX
+row A-004|X²
+row A-005|+
+row A-006|√X
+row A-007|PRTX
+
+case OH p135 listing with PRTX at the top
+mode MAN
+keys PRGM CLA PRX X2 XY PRX X2 + SQRT PRX RUN GTO A PRA
+row A-000|LBLA
+row A-001|PRTX
+row A-002|X²
+row A-003|X⇄Y
+row A-004|PRTX
+row A-005|X²
+row A-006|+
+row A-007|√X
+row A-008|PRTX
+
+case OH p138 listing of A, polar
+mode MAN
+keys PRGM CLA TOP PRX RUN GTO A PRA
+row A-000|LBLA
+row A-001|→P
+row A-002|PRTX
+
+case OH p138 listing of B, 1.075
+mode MAN
+keys PRGM CLB 1 ENT .075 + XY YX x RUN GTO B PRB
+row B-000|LBLB
+row B-001|1
+row B-002|ENT↑
+row B-003|.
+row B-004|0
+row B-005|7
+row B-006|5
+row B-007|+
+row B-008|X⇄Y
+row B-009|Yˣ
+row B-010|×
+
+# ---- the printed-symbol table (PDF 214-216): JUMP prints the target program's letter, JPA0 .. JPD9
+case OH p210 JUMP B 3 keyed in A
+mode MAN
+keys PRGM CLA g GTO B 3 RUN GTO A PRA
+row A-000|LBLA
+row A-001|JPB3
+
+case OH p210 JUMP A 5 keyed in B (wraps)
+mode MAN
+keys PRGM CLB g GTO A 5 RUN GTO B PRB
+row B-000|LBLB
+row B-001|JPA5
+
+case OH p210 JUMP B 0 keyed in D, and JUMP C 9 keyed in A
+mode MAN
+keys PRGM CLD g GTO B 0 CLA g GTO C 9 RUN GTO D PRD GTO A PRA
+row D-000|LBLD
+row D-001|JPB0
+row A-000|LBLA
+row A-001|JPC9
+
+case OH p210 JUMP in a NORM keystroke (no label 2 in C: SEE 4)
+mode NORM
+keys g GTO C 2
+row |JPC2
+row |SEE4
+
+case OH p122 listing the current program starts at the selected step
+mode MAN
+keys PRGM CLA 1 2 3 GTO DOT A SST SST PRA
+row A-002|2
+row A-003|3
+
+case OH p122 listing a different program from PRGM starts at its marker
+mode MAN
+keys PRGM CLB 2 3 CLA 1 PRB
+row B-000|LBLB
+row B-001|2
+row B-002|3

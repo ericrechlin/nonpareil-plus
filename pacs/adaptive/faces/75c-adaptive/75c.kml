@@ -1,0 +1,11 @@
+# Default: geometry and art come from 75c.face (native/face.c).
+global
+	title "75C Portable Computer"
+	author "Nonpareil native contributors"
+	model "75c"
+	face "75c.face"
+end
+
+display
+	transparent
+end

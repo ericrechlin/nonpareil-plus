@@ -147,6 +147,15 @@ int plugin_module_get_port (plugin_module_t *module);
 
 char *plugin_module_get_path (plugin_module_t *module);
 
+#ifdef NP_NATIVE
+typedef struct {
+  unsigned origin, bank, offset;
+  char name[64];
+} sim_private_label;
+const sim_private_label *plugin_module_labels(plugin_module_t *module, unsigned *count);
+const char *plugin_module_get_digest(plugin_module_t *module);
+#endif
+
 char *plugin_module_get_name (plugin_module_t *module);
 
 plugin_module_t *sim_install_module (sim_t *sim,
@@ -255,6 +264,10 @@ bool sim_write_ram (sim_t *sim,
 		    addr_t addr,
 		    uint64_t *val);
 
+// Snapshot I/O also preserves the backing words of legacy Classic RAM holes.
+bool sim_read_snapshot_ram (sim_t *sim, addr_t addr, uint64_t *val);
+bool sim_write_snapshot_ram (sim_t *sim, addr_t addr, uint64_t *val);
+
 
 // Pass in NULL for module to get first module.
 // Returns NULL if there are no more modules.
@@ -355,11 +368,78 @@ void sim_set_debug_flag (sim_t *sim, int debug_flag, bool val);
 
 bool sim_get_debug_flag (sim_t *sim, int debug_flag);
 
+/*
+ * Breakpoints: a bounded, ordered list of entries kept in the simulator
+ * (see SIM_BP_MAX).  bank SIM_BP_ANY_BANK (-1) is a wildcard matching
+ * whichever bank is effective at the address; 0..3 select an actual
+ * bank.  The bank that is currently mapped at a page comes from
+ * sim_effective_rom_bank() (Nut active_bank register, Woodstock ACT bank
+ * selection, 0 elsewhere).  A master enable gates
+ * matching; it defaults to on so the historical set-and-go behavior of
+ * sim_set_breakpoint() is unchanged.
+ */
+#define SIM_BP_MAX      100
+#define SIM_BP_ANY_BANK (-1)
+
+typedef struct
+{
+  addr_t address;
+  int bank;      // SIM_BP_ANY_BANK or 0..3
+  bool enabled;
+} sim_breakpoint_t;
+
+/* Historical API: any-bank breakpoint at a 16-bit ROM address. */
 void sim_set_breakpoint (sim_t  *sim,
 			 addr_t address);
 
+/* Clears every entry (all banks) at the address. */
 void sim_clear_breakpoint (sim_t  *sim,
 			   addr_t address);
+
+/* Bank-aware management; several entries may share one address. */
+void sim_set_breakpoint_bank   (sim_t *sim, addr_t address, int bank);
+/* Removes exactly one entry: the wildcard entry for SIM_BP_ANY_BANK,
+ * otherwise the (address,bank) entry. */
+void sim_clear_breakpoint_bank (sim_t *sim, addr_t address, int bank);
+int  sim_breakpoint_count      (sim_t *sim);
+bool sim_breakpoint_get        (sim_t *sim, int index, addr_t *address,
+				int *bank, bool *enabled);
+void sim_breakpoint_set_enabled (sim_t *sim, int index, bool enabled);
+
+/* Master enable (debugger "enable breakpoints" switch). */
+bool sim_breakpoints_enabled (sim_t *sim);
+void sim_breakpoints_enable  (sim_t *sim, bool enabled);
+
+/* The bank currently mapped at the address's ROM page. */
+bank_t sim_effective_rom_bank (sim_t *sim, addr_t address);
+/* The program counter the debugger shows (the CPU's "pc" register, or its
+   own hook); false when there is none. */
+bool sim_current_pc (sim_t *sim, addr_t *pc);
+
+/* True when the simulator's current PC (at a normal instruction
+ * boundary) equals an enabled breakpoint whose bank matches the
+ * effective bank at that address.  Used by sim_advance() and by
+ * multi-step stop decisions. */
+bool sim_breakpoint_matches_current (sim_t *sim);
+/* Resume one stopped fetch before checking its breakpoint again. */
+void sim_debug_resume (sim_t *sim);
+/* Temporary execution goal independent of persistent entries and their master
+ * switch. Any stop or reset cancels it. */
+void sim_run_to (sim_t *sim, bank_t bank, addr_t address);
+void sim_cancel_run_to (sim_t *sim);
+void sim_cancel_machine_run_to (sim_t *sim);
+uint64_t sim_debug_stop_count (sim_t *sim);
+
+/*
+ * Optional per-instruction observer, invoked by the architecture
+ * execute_cycle() implementations at instruction boundaries; receives
+ * the simulator and the registered reference.  Used by the native
+ * trace module; NULL disables it.  The hook must not call back into
+ * the simulator in ways that advance execution.
+ */
+void sim_set_instruction_hook (sim_t *sim,
+			       void (*hook) (sim_t *, void *),
+			       void *ref);
 
 #endif // HAS_DEBUGGER
 
@@ -446,3 +526,60 @@ bool sim_disassemble_runtime (sim_t        *sim,
 			      addr_t       delayed_select_addr,
 			      char         *buf,
 			      int          len);
+
+#ifdef NP_NATIVE
+/* Single-owner native hosts advance the core explicitly; no GLib thread. */
+void sim_advance(sim_t *sim, unsigned cycles);
+bool sim_has_pse(sim_t *sim);
+bool sim_in_pse(sim_t *sim);
+/* True when the firmware is doing something that is
+   always paced at 1x: a program PAUSE, or on the HP-41 a catalog that is
+   showing its entries, BEEP or TONE. sim_has_realtime says whether the
+   model has any such marker. */
+bool sim_has_realtime(sim_t *sim);
+bool sim_in_realtime(sim_t *sim);
+
+/* Cricket (HP-01): pin the watch to a deterministic virtual clock
+ * starting at the given seconds; time then advances only as
+ * instructions execute.  Negative seconds restore the host clock.
+ * Implemented in proc_cricket.c; harmless no-op elsewhere. */
+void cricket_set_frozen_clock (sim_t *sim, double seconds);
+/* Original MOD file page index retained on a loaded Nut page; -1 if absent. */
+int sim_get_rom_page_origin(sim_t *sim, bank_t bank, uint8_t page);
+bool sim_set_rom_page_origin(sim_t *sim, bank_t bank, uint8_t page, unsigned index);
+/* The page a MOD page fixed at 04-07 takes in sim: its own, or the one its
+   module is documented with for a calculator that already uses that page
+   (Forth-41's second page, 05, goes to 07 on the HP-41CX; proc.c). title is
+   the MOD header's Title (50 bytes). */
+unsigned sim_fixed_page_target(sim_t *, const char *title, unsigned page);
+#endif
+
+// Set on the simulation owner thread before advancing execution.
+void sim_set_chip_callback(chip_t *chip, chip_callback_fn_t *callback, void *ref);
+
+#ifdef NP_NATIVE
+/* Exact source-page access includes RAMBOX pages hidden under later modules. */
+bool sim_module_page_info(sim_t *, plugin_module_t *, unsigned, unsigned *, unsigned *, bool *, bool *);
+bool sim_module_page_read(sim_t *, plugin_module_t *, unsigned, unsigned, rom_word_t *);
+bool sim_module_page_write(sim_t *, plugin_module_t *, unsigned, unsigned, rom_word_t *);
+bool sim_module_page_write_enable(sim_t *, plugin_module_t *, unsigned, bool);
+unsigned plugin_module_get_hardware(plugin_module_t *);
+unsigned plugin_module_get_ram_blocks(plugin_module_t *);
+#define SIM_HP41_RAM_BLOCKS 7
+extern const addr_t sim_hp41_ram_block_base[SIM_HP41_RAM_BLOCKS];
+extern const addr_t sim_hp41_ram_block_size[SIM_HP41_RAM_BLOCKS];
+/* Blocks present in sim now. */
+unsigned sim_hp41_ram_present(sim_t *);
+/* Blocks a module with these MOD header counts and PartNumber takes in port
+   (1-4, or -1), or 0 when it has no RAM or a block it needs is taken (see
+   proc.c). */
+unsigned sim_hp41_ram_blocks(unsigned mem, unsigned xmem, const char *part, int port, unsigned present);
+/* The same under V41 R9O's and Nonpareil 0.15's count-based allocation. */
+unsigned sim_hp41_ram_blocks_by_count(unsigned mem, unsigned xmem, unsigned present);
+unsigned plugin_module_get_rambox_bank(plugin_module_t *);
+bool plugin_module_set_rambox_bank(plugin_module_t *, unsigned);
+void sim_rambox_reconfigure(sim_t *);
+void sim_remove_module_pages(sim_t *, plugin_module_t *);
+bool sim_page_is_rambox(sim_t *, unsigned, unsigned);
+void sim_set_page_bank_group(sim_t *, unsigned, unsigned, int);
+#endif

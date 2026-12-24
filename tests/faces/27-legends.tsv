@@ -1,0 +1,40 @@
+# Independent transcription of the HP-27 Owner's Handbook keyboard figure, made from the scan alone by a separate reader that had not seen the face. Kept as written; read by tools/faces_classic_woodstock.py check_legends().
+# HP-27 keyboard legends, transcribed from 27-figure.png (HP-27 Owner's Handbook, ../hp27-oh-en.pdf PDF page 8, 'HP-27 Functions and Keyboard Index'), checked against a 600 dpi render.
+# Notes: gold legends on the faceplate above keys; BLACK legends on key fronts (both on the olive keys and on the white keys). Top three rows of keys are olive/khaki-green with white caps, except f (gold) and g (black).
+# Only one slide switch (OFF/ON). CLEAR: gold bracket line with the word CLEAR over the ENTER↑/CHS/EEX/CLx row (PREFIX, Σ, REG, STK under it).
+# Gaps: 'CL x' cap shows a clear gap before x (17 px vs 7 px letter gap at 600 dpi) so written with a space; 'LAST x' clear gap; '→H.MS' moderate gap after arrow (13 vs 5 px), written without space; 'ENTER↑' no gap.
+# ŷ written as precomposed U+0177. 's' on the x̄ key front is lowercase.
+# row	col	cap	cap_ink	above	front	below	key_colour	comment
+1	1	ŷ	white	gold:FIX	black:L.R.	-	olive	
+1	2	x̄	white	gold:SCI	black:s	-	olive	
+1	3	%	white	gold:ENG	black:Δ%	-	olive	Δ drawn as outline triangle
+1	4	f	white	-	-	-	gold	
+1	5	g	white	-	-	-	black	
+2	1	x≷y	white	gold:n	black:r	-	olive	
+2	2	R↓	white	gold:i	black:VAR	-	olive	
+2	3	STO	white	gold:PMT	black:N.D.	-	olive	
+2	4	RCL	white	gold:PV	black:NPV	-	olive	
+2	5	yˣ	white	gold:FV	black:IRR	-	olive	
+3	1	ENTER↑	white	gold:PREFIX	black:RESET	-	olive	double-width key; under CLEAR bracket
+3	2	CHS	white	gold:Σ	black:DEG	-	olive	under CLEAR bracket
+3	3	EEX	white	gold:REG	black:RAD	-	olive	under CLEAR bracket
+3	4	CL x	white	gold:STK	black:GRD	-	olive	script x with visible gap; could be CLx; under CLEAR bracket
+4	1	−	black	-	-	-	white	
+4	2	7	black	gold:ln	black:eˣ	-	white	italic e
+4	3	8	black	gold:log	black:10ˣ	-	white	
+4	4	9	black	gold:→R	black:→P	-	white	
+5	1	+	black	-	-	-	white	
+5	2	4	black	gold:sin	black:sin⁻¹	-	white	
+5	3	5	black	gold:cos	black:cos⁻¹	-	white	
+5	4	6	black	gold:tan	black:tan⁻¹	-	white	
+6	1	×	black	-	-	-	white	
+6	2	1	black	gold:H.MS+	black:H.MS−	-	white	
+6	3	2	black	gold:√x	black:x²	-	white	
+6	4	3	black	gold:n!	black:¹/x	-	white	1 of 1/x raised
+7	1	÷	black	-	-	-	white	
+7	2	0	black	gold:→H.MS	black:→H	-	white	moderate gap after arrow in →H.MS
+7	3	•	black	gold:LAST x	black:π	-	white	
+7	4	Σ+	black	gold:Σ−	black:%Σ	-	white	
+bracket	CLEAR	gold	3,1	3,4
+switch	OFF	ON
+brand	[hp logo, black/blue box] HEWLETT • PACKARD 27

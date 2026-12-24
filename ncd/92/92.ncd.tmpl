@@ -829,13 +829,13 @@ Copyright 2022 Eric Smith <spacewar@gmail.com>
 
   <keyboard>
 
-    <!-- power switch, top left -->
-    <!--
+    <!-- The power switch, OFF / ON, top left (the
+         adaptive face draws it). The stock skin declares no switch 0, so it
+         is never set and the calculator stays on. -->
     <switch number="0">
-      <switch_pos position="0" flag="power" value="0"/>
-      <switch_pos position="1" flag="power" value="1"/>
+      <switch_pos position="0"><flag chip_id="act" number="power_off" value="1"/></switch_pos>
+      <switch_pos position="1"><flag chip_id="act" number="power_off" value="0"/></switch_pos>
     </switch>
-    -->
 
     <!-- printer mode, top right -->
     <switch number="1">

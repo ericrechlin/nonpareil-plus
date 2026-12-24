@@ -1,0 +1,49 @@
+# HP-16C key legends, transcribed independently from the keyboard figure of the
+# HP-16C Computer Scientist Owner's Handbook (00016-90001 Rev. D, April 1984,
+# "The HP-16C Keyboard and Continuous Memory", PDF p. 139).
+# code<TAB>main<TAB>gold f (above)<TAB>blue g (lower face); - = none.
+11	A	SL	L J
+12	B	SR	ASR
+13	C	RL	RLC
+14	D	RR	RRC
+15	E	RLn	RLCn
+16	F	RRn	RRCn
+17	7	MASKL	#B
+18	8	MASKR	ABS
+19	9	RMD	DBLR
+10	÷	XOR	DBL÷
+21	GSB	x≷(i)	RTN
+22	GTO	x≷I	LBL
+23	HEX	-	DSZ
+24	DEC	-	ISZ
+25	OCT	-	√x
+26	BIN	-	1/x
+27	4	SB	SF
+28	5	CB	CF
+29	6	B?	F?
+20	×	AND	DBL×
+31	R/S	(i)	P/R
+32	SST	I	BST
+33	R↓	PRGM	R↑
+34	x≷y	REG	PSE
+35	BSP	PREFIX	CLx
+36	ENTER	WINDOW	LSTx
+37	1	1’S	x≤y
+38	2	2’S	x<0
+39	3	UNSGN	x>y
+30	−	NOT	x>0
+41	ON	-	-
+42	f	-	-
+43	g	-	-
+44	STO	WSIZE	<
+45	RCL	FLOAT	>
+47	0	MEM	x≠y
+48	·	STATUS	x≠0
+49	CHS	EEX	x=y
+40	+	OR	x=0
+# Bracket headings: bracket<TAB>label<TAB>first key<TAB>last key (from the
+# same figure; drawn over the gold legends of those keys).
+# The key 11 blue legend is "L J" (spaced), not "LJ".
+bracket	SHOW	23	26
+bracket	CLEAR	33	35
+bracket	SET COMPL	37	39

@@ -1,0 +1,24 @@
+global
+	title "91 Scientific Printing Calculator"
+	author "Nonpareil native contributors"
+	model "91"
+	face "91.face"
+end
+
+scancode "0" map 0 -61 end
+scancode "1" map 0 -52 end
+scancode "2" map 0 -53 end
+scancode "3" map 0 -54 end
+scancode "4" map 0 -42 end
+scancode "5" map 0 -43 end
+scancode "6" map 0 -44 end
+scancode "7" map 0 -32 end
+scancode "8" map 0 -33 end
+scancode "9" map 0 -34 end
+scancode "Return" map 0 -21 end
+scancode "BackSpace" map 0 -51 end
+scancode "plus" map 0 -55 end
+scancode "minus" map 0 -45 end
+scancode "asterisk" map 0 -35 end
+scancode "slash" map 0 -24 end
+scancode "period" map 0 -62 end

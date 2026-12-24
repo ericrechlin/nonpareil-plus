@@ -1,0 +1,43 @@
+# Independent transcription of the HP-80 Owner's Handbook keyboard figure, made from the scan alone by a separate reader that had not seen the face. Kept as written; read by tools/faces_classic_woodstock.py check_legends().
+# Source: 80-figure.png = ../hp80-oh-en.pdf page 13, Figure 1 Keyboard Layout; re-rendered at 600 dpi for reading.
+# Line drawing. Shifted legends gold on the faceplate ABOVE the keys; nothing seen on key fronts.
+# Orange DASHED outlines and the labels outside the calculator (Display, Off-On Switch, Dual-Function Control Key, Standard/Extended Function Keys, Number Control Keys, Arithmetic Function Keys, Number Entry Keys) are handbook callouts, ignored.
+#row	col	cap	cap_ink	above	front	below	key_colour	comment
+1	1	n	white	-	-	-	black	
+1	2	i	white	gold:YTM	-	-	black	
+1	3	PMT	white	gold:INTR	-	-	black	
+1	4	PV	white	gold:BOND	-	-	black	
+1	5	FV	white	-	-	-	black	
+2	1	-	-	-	-	-	gold	shift key, blank
+2	2	%	white	gold:Δ%	-	-	black	
+2	3	TL	white	-	-	-	black	under COMPUTE bracket
+2	4	SOD	white	-	-	-	black	under COMPUTE bracket
+2	5	DAY	white	gold:DATE	-	-	black	
+3	1	x≷y	black	-	-	-	grey	chevrons > over <
+3	2	R↓	black	-	-	-	grey	
+3	3	STO	black	-	-	-	grey	
+3	4	yˣ	white	gold:√x	-	-	black	
+3	5	x̄	white	gold:→Σ	-	-	black	
+4	1	SAVE ↑	black	-	-	-	grey	double-width key; wide gap between SAVE and ↑
+4	2	RCL	black	-	-	-	grey	
+4	3	CHS	black	-	-	-	grey	
+4	4	CLx	black	gold:CLEAR	-	-	grey	bold italic lowercase x
+5	1	−	black	-	-	-	grey	
+5	2	7	black	-	-	-	white	
+5	3	8	black	-	-	-	white	
+5	4	9	black	-	-	-	white	
+6	1	+	black	-	-	-	grey	
+6	2	4	black	-	-	-	white	
+6	3	5	black	-	-	-	white	
+6	4	6	black	-	-	-	white	
+7	1	×	black	-	-	-	grey	
+7	2	1	black	-	-	-	white	
+7	3	2	black	-	-	-	white	
+7	4	3	black	-	-	-	white	
+8	1	÷	black	-	-	-	grey	
+8	2	0	black	-	-	-	white	
+8	3	•	black	-	-	-	white	
+8	4	Σ+	black	gold:Σ−	-	-	white	above printed as Σ plus short dash; read as Σ−
+bracket	COMPUTE	gold	2,3	2,4
+switch	OFF	ON
+brand	[hp logo] HEWLETT · PACKARD 80

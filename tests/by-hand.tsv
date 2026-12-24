@@ -1,0 +1,16 @@
+# FILE	REASON
+tests/android/build_*_test.py	builds the package of a device test; needs the Android SDK and a phone or emulator
+tests/android/test_register_adapter.py	builds the whole core again with the sanitizers
+tests/android/test_*.py	needs an Android phone or emulator to itself
+tools/test_android.py	needs an Android phone or emulator to itself, and the test programs built with the NDK
+tools/test_android_*.py	needs an Android phone or emulator to itself
+tools/test_*.ps1	needs Windows and its desktop
+tools/windows-runtime/test_*.ps1	needs Windows and its desktop
+tools/face-svg/tests/test_render.py	4 minutes; needs Chromium; after a change to tools/face-svg
+tests/test_key_fronts.py	tests/test_key_pivot.py runs it, which the check starts
+tools/test_deb_install.py	needs Docker and the finished .deb (RELEASING.md)
+tools/test_hp10_reference.py	needs the source of x11-calc, which is not in this repository
+tools/test_photo_faceplates.py	needs the finished Photo faceplate package
+tools/test_v41_41z_*.py	needs another version of 41Z.MOD than roms/41-modules has
+tools/test_v41_rollover.py	needs V41 R9O, which is not in this repository
+tools/test_v41_timer_native.py	measures real time; a busy machine makes it fail

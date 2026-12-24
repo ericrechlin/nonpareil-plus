@@ -39,6 +39,7 @@ see <https://www.gnu.org/licenses/>.
 #include "proc_int.h"
 #include "digit_ops.h"
 #include "proc_nut.h"
+#include "mod1_file.h"
 #include "sound.h"
 
 
@@ -112,12 +113,22 @@ static reg_detail_t nut_cpu_reg_detail [] =
   NR  ("decimal", decimal, 1,      2,   NULL,      NULL,      0),
   NR  ("carry",   carry,   1,      2,   NULL,      NULL,      0),
   NR  ("awake",   awake,   1,      2,   NULL,      NULL,      0),
-  // key_down
-  // kb_state
-  // key_buf
+  NR ("key_down",key_down,1,2,NULL,NULL,0),
+  NRA ("held_keys",held_keys,1,2,NULL,NULL,0,256),
+  NR ("min_clrkey",min_clrkey,2,10,NULL,NULL,0),
+  NR ("kb_state",kb_state,8,16,NULL,NULL,0),
+  NR ("key_buf",key_buf,8,16,NULL,NULL,0),
+  NR ("kb_debounce",kb_debounce_cycle_counter,32,16,NULL,NULL,0),
+  NR ("prev_carry",prev_carry,1,2,NULL,NULL,0),
+  NR ("xq_nop_return",xq_nop_return,1,2,NULL,NULL,0),
+  NR ("inst_state",inst_state,8,16,NULL,NULL,0),
+  NR ("first_word",first_word,10,16,NULL,NULL,0),
+  NR ("cxisa_addr",cxisa_addr,16,16,NULL,NULL,0),
   NR  ("pf_addr", pf_addr, 8,     16,   NULL,      NULL,      0),
   NR  ("ram_addr", ram_addr, 10,  16,   NULL,      NULL,      0),
   NRA ("active_bank", active_bank, 2, 16, NULL, NULL, 0, MAX_PAGE),
+
+  NR ("ce_pause_cycles",ce_pause_cycles,32,16,NULL,NULL,0),
 
   // inst_state
 
@@ -128,8 +139,9 @@ static reg_detail_t nut_cpu_reg_detail [] =
   // prev_tef_last
 #endif // NUT_BUGS
 
-  // NR  ("selpf",   selpf,   4,     16,   NULL,      NULL,      0),
+  NR  ("selpf",   selpf,   4,     16,   NULL,      NULL,      0),
 
+  NR  ("ext_flag", ext_flag, EXT_FLAG_SIZE, 2, get_bools, set_bools, EXT_FLAG_SIZE),
   // display_enable
 };
 
@@ -200,6 +212,13 @@ static void nut_set_ucode (nut_reg_t *nut_reg,
 }
 
 
+#ifdef NP_NATIVE
+static void sync_page_bank_group(nut_reg_t *n,unsigned page) {
+  prog_mem_page_t *active=n->prog_mem_page[n->active_bank[page]][page];
+  n->bank_group[page]=active?active->bank_group:0;
+}
+#endif
+
 static bool nut_set_bank_group (sim_t    *sim,
 				int      bank_group,
 				addr_t   addr)
@@ -218,6 +237,12 @@ static bool nut_set_bank_group (sim_t    *sim,
     return false;
 
   nut_reg->bank_group [page] = bank_group;
+#ifdef NP_NATIVE
+  for(unsigned b=0;b<MAX_BANK;b++) {
+    prog_mem_page_t *v=nut_reg->prog_mem_page[b][page];
+    if(v && !v->module)v->bank_group=bank_group;
+  }
+#endif
 
   return true;
 }
@@ -262,6 +287,105 @@ void debug_nut_show_pages (sim_t *sim)
 }
 
 
+#ifdef NP_NATIVE
+int sim_get_rom_page_origin(sim_t *sim, bank_t bank, uint8_t page)
+{
+  if (!sim || sim->arch != ARCH_NUT || bank >= MAX_BANK || page >= MAX_PAGE)
+    return -1;
+  nut_reg_t *cpu = get_chip_data(sim->first_chip);
+  prog_mem_page_t *p = cpu->prog_mem_page[bank][page];
+  return p && p->module && p->module_file_page_plus_one
+      ? (int)p->module_file_page_plus_one - 1 : -1;
+}
+bool sim_set_rom_page_origin(sim_t *sim, bank_t bank, uint8_t page, unsigned index)
+{
+  if (!sim || sim->arch != ARCH_NUT || bank >= MAX_BANK || page >= MAX_PAGE || index >= 255)
+    return false;
+  nut_reg_t *cpu = get_chip_data(sim->first_chip);
+  prog_mem_page_t *p = cpu->prog_mem_page[bank][page];
+  if (!p || !p->module) return false;
+  p->module_file_page_plus_one = index + 1;
+  return true;
+}
+
+static prog_mem_page_t *module_page(sim_t *sim, plugin_module_t *module,
+                                    unsigned origin, unsigned *bank, unsigned *page) {
+  if (!sim || sim->arch != ARCH_NUT || !module || origin >= 255) return NULL;
+  nut_reg_t *n = get_chip_data(sim->first_chip);
+  for (unsigned b=0;b<MAX_BANK;b++) for(unsigned p=0;p<MAX_PAGE;p++)
+    for(prog_mem_page_t *v=n->prog_mem_page[b][p];v;v=v->underlying)
+      if(v->module==module && v->module_file_page_plus_one==origin+1) {
+        if(bank)*bank=b;if(page)*page=p;return v;
+      }
+  return NULL;
+}
+bool sim_module_page_info(sim_t *sim,plugin_module_t *module,unsigned origin,
+                          unsigned *bank,unsigned *page,bool *ram,bool *enable) {
+  prog_mem_page_t *v=module_page(sim,module,origin,bank,page);
+  if(!v)return false;if(ram)*ram=v->ram;if(enable)*enable=v->write_enable;return true;
+}
+bool sim_module_page_read(sim_t *sim,plugin_module_t *module,unsigned origin,unsigned offset,rom_word_t *value) {
+  prog_mem_page_t *v=module_page(sim,module,origin,NULL,NULL);
+  if(!v || !value || offset>=PAGE_SIZE)return false;*value=v->data[offset];return true;
+}
+bool sim_module_page_write(sim_t *sim,plugin_module_t *module,unsigned origin,unsigned offset,rom_word_t *value) {
+  prog_mem_page_t *v=module_page(sim,module,origin,NULL,NULL);
+  if(!v || !value || offset>=PAGE_SIZE || *value>1023)return false;
+  v->data[offset]=*value;
+  sim_record_rom_changed(sim, "Module page write");
+  return true;
+}
+bool sim_module_page_write_enable(sim_t *sim,plugin_module_t *module,unsigned origin,bool enable) {
+  prog_mem_page_t *v=module_page(sim,module,origin,NULL,NULL);
+  if(!v || (enable && !v->ram))return false;v->write_enable=enable;return true;
+}
+bool sim_page_is_rambox(sim_t *sim,unsigned bank,unsigned page) {
+  if(!sim || sim->arch!=ARCH_NUT || bank>=MAX_BANK || page>=MAX_PAGE)return false;
+  nut_reg_t *n=get_chip_data(sim->first_chip);
+  prog_mem_page_t *v=n->prog_mem_page[bank][page];
+  return v && plugin_module_get_hardware(v->module)==HARDWARE_WWRAMBOX;
+}
+void sim_set_page_bank_group(sim_t *sim,unsigned bank,unsigned page,int group) {
+  if(!sim || sim->arch!=ARCH_NUT || bank>=MAX_BANK || page>=MAX_PAGE)return;
+  nut_reg_t *n=get_chip_data(sim->first_chip);prog_mem_page_t *v=n->prog_mem_page[bank][page];
+  if(v)v->bank_group=group;
+  sync_page_bank_group(n,page);
+}
+void sim_remove_module_pages(sim_t *sim,plugin_module_t *module) {
+  if(!sim || sim->arch!=ARCH_NUT)return;
+  nut_reg_t *n=get_chip_data(sim->first_chip);
+  bool changed[MAX_PAGE]={false};
+  for(unsigned b=0;b<MAX_BANK;b++)for(unsigned p=0;p<MAX_PAGE;p++) {
+    prog_mem_page_t *previous=n->prog_mem_page[b][p];
+    prog_mem_page_t **link=&n->prog_mem_page[b][p];
+    while(*link) {
+      prog_mem_page_t *v=*link;
+      if(v->module==module){*link=v->underlying;free(v);}else link=&v->underlying;
+    }
+    if(previous!=n->prog_mem_page[b][p])changed[p]=true;
+  }
+  /* Choose the final surviving active page only after all banks are removed. */
+  for(unsigned p=0;p<MAX_PAGE;p++)if(changed[p]) {
+    if(!n->prog_mem_page[n->active_bank[p]][p])n->active_bank[p]=0;
+    prog_mem_page_t *active=n->prog_mem_page[n->active_bank[p]][p];
+    n->bank_group[p]=active?active->bank_group:0;
+  }
+}
+void sim_rambox_reconfigure(sim_t *sim) {
+  if(!sim || sim->arch!=ARCH_NUT)return;
+  nut_reg_t *n=get_chip_data(sim->first_chip);
+  for(unsigned p=0;p<MAX_PAGE;p++) {
+    prog_mem_page_t *a=n->prog_mem_page[0][p],*b=n->prog_mem_page[1][p];
+    if(!a || !b || !a->bank_group || a->bank_group!=b->bank_group ||
+       a->module!=b->module || plugin_module_get_hardware(a->module)!=HARDWARE_WWRAMBOX)continue;
+    unsigned latch=plugin_module_get_rambox_bank(a->module);
+    if(!latch)n->active_bank[p]=0;
+    else if(latch & ((p&1)?1:2))n->active_bank[p]=1;
+    sync_page_bank_group(n,p);
+  }
+}
+#endif
+
 bool nut_create_page (sim_t           *sim,
 		      bank_t          bank,
 		      uint8_t         page,
@@ -271,7 +395,11 @@ bool nut_create_page (sim_t           *sim,
   nut_reg_t *nut_reg = get_chip_data (sim->first_chip);
   prog_mem_page_t *prog_mem_page;
 
-  if (nut_reg->prog_mem_page [bank][page])
+  if (nut_reg->prog_mem_page [bank][page]
+#ifdef NP_NATIVE
+      && !sim_page_is_rambox(sim,bank,page)
+#endif
+      )
     {
       fprintf (stderr, "create bank %d page %x failed\n", bank, page);
       return false;
@@ -280,6 +408,9 @@ bool nut_create_page (sim_t           *sim,
   prog_mem_page = alloc (sizeof (prog_mem_page_t));
   prog_mem_page->ram = ram;
   prog_mem_page->module = module;
+#ifdef NP_NATIVE
+  prog_mem_page->underlying=nut_reg->prog_mem_page[bank][page];
+#endif
   nut_reg->prog_mem_page [bank][page] = prog_mem_page;
   return true;
 }
@@ -293,8 +424,19 @@ bool nut_destroy_page (sim_t           *sim,
   if (! nut_reg->prog_mem_page [bank][page])
     return false;  // doesn't exist!
 
+#ifdef NP_NATIVE
+  prog_mem_page_t *old=nut_reg->prog_mem_page[bank][page];
+  nut_reg->prog_mem_page[bank][page]=old->underlying;
+  if(bank==nut_reg->active_bank[page]) {
+    if(!nut_reg->prog_mem_page[bank][page])nut_reg->active_bank[page]=0;
+    prog_mem_page_t *active=nut_reg->prog_mem_page[nut_reg->active_bank[page]][page];
+    nut_reg->bank_group[page]=active?active->bank_group:0;
+  }
+  free(old);
+#else
   free (nut_reg->prog_mem_page [bank][page]);
   nut_reg->prog_mem_page [bank][page] = NULL;
+#endif
   return true;
 }
 
@@ -415,6 +557,46 @@ static void bad_op (sim_t *sim, int opcode)
 }
 
 
+/* V41 9L/9O digit subtractor for A=A-B, A=A-1, A=A-C, C=A-C, C=C-1, ?A<C and
+   ?A<B. In DEC mode a no-borrow nibble result of 10-15 (only possible with a
+   hex operand nibble) is reduced by 6 and raises a base carry; the final carry
+   is the borrow OR the base carry of the field's last nibble. HEX mode and
+   ordinary BCD operands are unchanged (see doc/native/v41-cpu-conformance.md). */
+static void nut_reg_sub (digit_t *dest, const digit_t *src1,
+			 const digit_t *src2, int first, int last,
+			 bool *carry, uint8_t base)
+{
+  if (base != 10)
+    {
+      reg_sub (dest, src1, src2, first, last, carry, base);
+      return;
+    }
+  bool borrow = *carry, base_carry = false;
+  for (int i = first; i <= last; i++)
+    {
+      int r = (src1 ? src1 [i] : 0) - (src2 ? src2 [i] : 0) - borrow;
+      base_carry = false;
+      if (r < 0)
+	{
+	  r += 10;
+	  borrow = true;
+	}
+      else
+	{
+	  borrow = false;
+	  if (r >= 10)
+	    {
+	      r -= 6;
+	      base_carry = true;
+	    }
+	}
+      if (dest)
+	dest [i] = (digit_t) (r & 0xf);
+    }
+  *carry = borrow || base_carry;
+}
+
+
 static void op_arith (sim_t *sim, int opcode)
 {
   nut_reg_t *nut_reg = get_chip_data (sim->first_chip);
@@ -501,20 +683,20 @@ static void op_arith (sim_t *sim, int opcode)
       break;
 
     case 0x0c:  /* a=a-b */
-      reg_sub (nut_reg->a, nut_reg->a, nut_reg->b,
+      nut_reg_sub (nut_reg->a, nut_reg->a, nut_reg->b,
 	       first, last,
 	       & nut_reg->carry, arithmetic_base (nut_reg));
       break;
 
     case 0x0d:  /* a=a-1 */
       nut_reg->carry = 1;
-      reg_sub (nut_reg->a, nut_reg->a, NULL,
+      nut_reg_sub (nut_reg->a, nut_reg->a, NULL,
 	       first, last,
 	       & nut_reg->carry, arithmetic_base (nut_reg));
       break;
 
     case 0x0e:  /* a=a-c */
-      reg_sub (nut_reg->a, nut_reg->a, nut_reg->c,
+      nut_reg_sub (nut_reg->a, nut_reg->a, nut_reg->c,
 	       first, last,
 	       & nut_reg->carry, arithmetic_base (nut_reg));
       break;
@@ -539,14 +721,14 @@ static void op_arith (sim_t *sim, int opcode)
       break;
 
     case 0x12:  /* c=a-c */
-      reg_sub (nut_reg->c, nut_reg->a, nut_reg->c,
+      nut_reg_sub (nut_reg->c, nut_reg->a, nut_reg->c,
 	       first, last,
 	       & nut_reg->carry, arithmetic_base (nut_reg));
       break;
 
     case 0x13:  /* c=c-1 */
       nut_reg->carry = 1;
-      reg_sub (nut_reg->c, nut_reg->c, NULL,
+      nut_reg_sub (nut_reg->c, nut_reg->c, NULL,
 	       first, last,
 	       & nut_reg->carry, arithmetic_base (nut_reg));
       break;
@@ -577,13 +759,13 @@ static void op_arith (sim_t *sim, int opcode)
       break;
 
     case 0x18:  /* ? a<c */
-      reg_sub (NULL, nut_reg->a, nut_reg->c,
+      nut_reg_sub (NULL, nut_reg->a, nut_reg->c,
 	       first, last,
 	       & nut_reg->carry, arithmetic_base (nut_reg));
       break;
 
     case 0x19:  /* ? a<b */
-      reg_sub (NULL, nut_reg->a, nut_reg->b,
+      nut_reg_sub (NULL, nut_reg->a, nut_reg->b,
 	       first, last,
 	       & nut_reg->carry, arithmetic_base (nut_reg));
       break;
@@ -651,6 +833,9 @@ static void op_return (sim_t *sim,
 {
   nut_reg_t *nut_reg = get_chip_data (sim->first_chip);
 
+#ifdef NP_NATIVE
+  if (sim->record) sim->record->pending.flow = SIM_FLOW_RETURN;
+#endif
   nut_reg->pc = pop (sim);
 }
 
@@ -660,7 +845,7 @@ static void op_return_if_carry (sim_t *sim,
   nut_reg_t *nut_reg = get_chip_data (sim->first_chip);
 
   if (nut_reg->prev_carry)
-    nut_reg->pc = pop (sim);
+    op_return(sim, opcode);
 }
 
 static void op_return_if_no_carry (sim_t *sim,
@@ -669,12 +854,15 @@ static void op_return_if_no_carry (sim_t *sim,
   nut_reg_t *nut_reg = get_chip_data (sim->first_chip);
 
   if (! nut_reg->prev_carry)
-    nut_reg->pc = pop (sim);
+    op_return(sim, opcode);
 }
 
 static void op_pop (sim_t *sim,
 		    int opcode UNUSED)
 {
+#ifdef NP_NATIVE
+  if (sim->record) sim->record->pending.flow = SIM_FLOW_STACK_EDIT;
+#endif
   (void) pop (sim);
 }
 
@@ -684,6 +872,9 @@ static void op_pop_c (sim_t *sim,
   nut_reg_t *nut_reg = get_chip_data (sim->first_chip);
   rom_addr_t a;
 
+#ifdef NP_NATIVE
+  if (sim->record) sim->record->pending.flow = SIM_FLOW_STACK_EDIT;
+#endif
   a = pop (sim);
   nut_reg->c [6] = a >> 12;
   nut_reg->c [5] = (a >> 8) & 0x0f;
@@ -697,6 +888,9 @@ static void op_push_c (sim_t *sim,
 {
   nut_reg_t *nut_reg = get_chip_data (sim->first_chip);
 
+#ifdef NP_NATIVE
+  if (sim->record) sim->record->pending.flow = SIM_FLOW_STACK_EDIT;
+#endif
   push (sim, ((nut_reg->c [6] << 12) |
 	      (nut_reg->c [5] << 8) |
 	      (nut_reg->c [4] << 4) |
@@ -722,6 +916,18 @@ static void op_short_branch (sim_t *sim, int opcode)
 }
 
 
+/* CE firmware extensions: pause without changing the stock Nut instruction set.
+   The CE ARM dispatch implements 018 as a one-second pause and 118 as a
+   C[2:0]-scaled delay; both clear C[2:0] before returning to Nut code. */
+static void op_ce_pause(sim_t *sim, int opcode)
+{
+  nut_reg_t *nut_reg=get_chip_data(sim->first_chip);
+  unsigned count=nut_reg->c[0]|(nut_reg->c[1]<<4)|(nut_reg->c[2]<<8);
+  double seconds=opcode==0x018?1.0:count*0.00075;
+  nut_reg->ce_pause_cycles=(uint32_t)(seconds*calcdef_get_clock_frequency(sim->calcdef)/56.0);
+  nut_reg->c[0]=nut_reg->c[1]=nut_reg->c[2]=0;
+}
+
 static void op_long_branch (sim_t *sim, int opcode)
 {
   nut_reg_t *nut_reg = get_chip_data (sim->first_chip);
@@ -746,10 +952,15 @@ static void op_long_branch_word_2 (sim_t *sim, int opcode)
 	nut_reg->pc = target;
       else
 	{
+#ifdef NP_NATIVE
+          if (sim->record) sim->record->pending.flow = SIM_FLOW_CALL;
+#endif
 	  push (sim, nut_reg->pc);
 	  nut_reg->pc = target;
+	  /* V41 9O: the call is executed; the 000 fetched at the target (also
+	     what an absent ROM page returns) is then executed as RTN. */
 	  if (nut_get_ucode (nut_reg, nut_reg->pc) == 0)
-	    nut_reg->pc = pop (sim);
+	    nut_reg->xq_nop_return = true;
 	}
     }
 }
@@ -774,8 +985,12 @@ static void select_bank_page (sim_t *sim, uint8_t page, bank_t new_bank)
   nut_reg_t *nut_reg = get_chip_data (sim->first_chip);
   prog_mem_page_t *prog_mem_page = nut_reg->prog_mem_page [new_bank][page];
 
-  if (prog_mem_page)
+  if (prog_mem_page) {
     nut_reg->active_bank [page] = new_bank;
+#ifdef NP_NATIVE
+    sync_page_bank_group(nut_reg,page);
+#endif
+  }
   else
     fprintf (stderr, "bank %d select for page %x: nonexistent!\n", new_bank, page);
 }
@@ -789,17 +1004,32 @@ static void select_bank (sim_t *sim, rom_addr_t addr, bank_t new_bank)
 
   page = addr / PAGE_SIZE;
   bank_group = nut_reg->bank_group [page];
+#ifdef NP_NATIVE
+  prog_mem_page_t *origin=nut_reg->prog_mem_page[nut_reg->active_bank[page]][page];
+  if(origin && origin->module)bank_group=origin->bank_group;
+#endif
   if (bank_group)
     {
       for (page = 0; page < MAX_PAGE; page++)
 	{
 	  prog_mem_page = nut_reg->prog_mem_page [new_bank][page];
-	  if ((nut_reg->bank_group [page] == bank_group) && prog_mem_page)
+	  bool member=nut_reg->bank_group[page]==bank_group;
+#ifdef NP_NATIVE
+          if(origin && origin->module)
+            member=prog_mem_page && prog_mem_page->module==origin->module &&
+                   prog_mem_page->bank_group==bank_group;
+#endif
+          if (member && prog_mem_page)
 	    select_bank_page (sim, page, new_bank);
 	}
     }
-  else
+  else {
+#ifdef NP_NATIVE
+    prog_mem_page_t *target=nut_reg->prog_mem_page[new_bank][page];
+    if(origin && origin->module && (!target || target->module!=origin->module))return;
+#endif
     select_bank_page (sim, page, new_bank);
+  }
 }
 
 
@@ -813,6 +1043,26 @@ static void op_enbank (sim_t *sim, int opcode)
 #undef NUT_BANK_SWITCH_DEBUG
 #ifdef NUT_BANK_SWITCH_DEBUG
   fprintf (stderr, "enbank %d (%03x) at %04x\n", bank + 1, opcode, nut_reg->prev_pc);
+#endif
+#ifdef NP_NATIVE
+  unsigned source=nut_reg->prev_pc/PAGE_SIZE;
+  prog_mem_page_t *cur=nut_reg->prog_mem_page[nut_reg->active_bank[source]][source];
+  if(cur && plugin_module_get_hardware(cur->module)==HARDWARE_WWRAMBOX) {
+    if(!cur->bank_group)return;
+    unsigned latch=bank?plugin_module_get_rambox_bank(cur->module)|bank:0;
+    plugin_module_set_rambox_bank(cur->module,latch);
+    /* V41 ENBANK4 records both bits but does not change the live mapping. */
+    if(bank==3)return;
+    for(unsigned p=0;p<MAX_PAGE;p++) {
+      prog_mem_page_t *a=nut_reg->prog_mem_page[0][p],*b=nut_reg->prog_mem_page[1][p];
+      if(a && b && a->bank_group==cur->bank_group && b->bank_group==cur->bank_group) {
+        if(!bank)nut_reg->active_bank[p]=0;
+        else if((bank==1 && (p&1)) || (bank==2 && !(p&1)))nut_reg->active_bank[p]=1;
+        sync_page_bank_group(nut_reg,p);
+      }
+    }
+    return;
+  }
 #endif
   select_bank (sim, nut_reg->prev_pc, bank);
 }
@@ -1070,6 +1320,7 @@ static void op_selpf (sim_t *sim, int opcode)
 
   nut_reg->selpf = opcode >> 6;
   nut_reg->inst_state = inst_nut_selpf;
+  chip_event(sim, NULL, event_smart_periph_select, nut_reg->selpf, 0, NULL);
 }
 
 
@@ -1251,6 +1502,12 @@ static void set_fo (sim_t *sim, uint8_t val)
 
   nut_reg->bender_last_transition_cycle = sim->cycle_count;
   nut_reg->fo = val;
+#ifdef NP_NATIVE
+  /* A tone toggles FO every 3 to 18 word times; hold 1x
+     over the short gaps between BEEP's notes. */
+  if (sim->realtime_tone)
+    sim->realtime_until = sim->cycle_count + 400;
+#endif
 }
 
 
@@ -1459,6 +1716,42 @@ static void op_keys_to_c (sim_t *sim,
 }
 
 
+static unsigned nut_first_held_key(const nut_reg_t *r)
+{
+  for (unsigned k=1;k<256;++k) if (r->held_keys[k]) return k;
+  return 0;
+}
+/* HP-41 rollover: V41 R9O HP41Keyboard.cpp SetKeyDown/Up and
+ * HP41Kernel.cpp CLRKEY/?KEY. Pressed keys are distinct from the latched
+ * key register; a released latch reports no key once before a new latch. */
+static void coconut_test_key(nut_reg_t *r)
+{
+  if (r->kb_state==KB_RELEASED) {
+    unsigned next=nut_first_held_key(r);
+    if (!next) {
+      r->key_down=false; r->key_buf=0; r->kb_state=KB_IDLE;
+    } else if (r->key_down && !r->held_keys[r->key_buf & 255]) {
+      r->key_down=false; r->key_buf=0;
+    } else {
+      r->key_down=true; r->key_buf=next;
+      r->kb_state=KB_PRESSED; r->min_clrkey=3;
+    }
+  }
+  r->carry=r->key_down;
+}
+static void coconut_clear_key(nut_reg_t *r)
+{
+  if(r->min_clrkey) --r->min_clrkey;
+  if(r->min_clrkey || !r->key_down || r->held_keys[r->key_buf & 255]) return;
+  static const unsigned columns[]={0x10,0x30,0x70,0x80,0xc0,0xe0,0xf0};
+  for(unsigned c=0;c<sizeof(columns)/sizeof(columns[0]);++c) {
+    unsigned count=0;
+    for(unsigned row=0;row<16;++row) count+=r->held_keys[columns[c]|row];
+    if(count>1) return;
+  }
+  r->kb_state=KB_RELEASED;
+}
+
 static void op_test_kb (sim_t *sim,
 			int opcode UNUSED)
 {
@@ -1467,6 +1760,8 @@ static void op_test_kb (sim_t *sim,
 #ifdef KEYBOARD_DEBUG
   printf ("kb test, addr %04x, state %s\n", nut_reg->prev_pc, kbd_state_name [nut_reg->kb_state]);
 #endif
+
+  if(nut_reg->coconut_keyboard) { coconut_test_key(nut_reg); return; }
 
   nut_reg->carry = ((nut_reg->kb_state == KB_PRESSED) ||
 		    (nut_reg->kb_state == KB_RELEASED));
@@ -1487,6 +1782,7 @@ static void op_reset_kb (sim_t *sim,
   printf ("kb reset, addr %04x, state %s\n", nut_reg->prev_pc, kbd_state_name [nut_reg->kb_state]);
 #endif
 
+  if(nut_reg->coconut_keyboard) { coconut_clear_key(nut_reg); return; }
   if (nut_reg->kb_state == KB_RELEASED)
     nut_reg->kb_state = KB_WAIT_CHK;
 }
@@ -1494,6 +1790,7 @@ static void op_reset_kb (sim_t *sim,
 
 static void nut_kbd_scanner_cycle (nut_reg_t *nut_reg)
 {
+  if (nut_reg->coconut_keyboard) return;
   if ((nut_reg->kb_state == KB_WAIT_CYC) &&
       (--nut_reg->kb_debounce_cycle_counter == 0))
     {
@@ -1701,8 +1998,19 @@ static void op_powoff (sim_t *sim,
   nut_reg_t *nut_reg = get_chip_data (sim->first_chip);
   int i;
 
+  /* V41 9I: POWOFF fetches the next word, which must be NOP (000) to enter
+     sleep; any other word is consumed without being executed. */
+  if (nut_get_ucode (nut_reg, nut_reg->pc++) != 0)
+    return;
+
   for (i = 0; i < MAX_PAGE; i++)
-    nut_reg->active_bank [i] = 0;
+#ifdef NP_NATIVE
+    if(!sim_page_is_rambox(sim,0,i))
+#endif
+      nut_reg->active_bank [i] = 0;
+#ifdef NP_NATIVE
+  for(i=0;i<MAX_PAGE;i++)sync_page_bank_group(nut_reg,i);
+#endif
 
 #ifdef SLEEP_DEBUG
   printf ("going to sleep!\n");
@@ -1860,7 +2168,7 @@ static void nut_print_state (sim_t *sim)
   log_printf (sim, "cycle %5" PRId64 "  ", sim->cycle_count);
   log_printf (sim, "%c=%x ", (nut_reg->q_sel) ? 'p' : 'P', nut_reg->p);
   log_printf (sim, "%c=%x ", (nut_reg->q_sel) ? 'Q' : 'q', nut_reg->q);
-  log_printf (sim, "g=%x%x ", (nut_reg->g[1], nut_reg->g[0]));
+  log_printf (sim, "g=%x%x ", nut_reg->g[1], nut_reg->g[0]);
   log_printf (sim, "carry=%d ", nut_reg->carry);
   log_printf (sim, " stat=");
   log_print_stat (sim);
@@ -1911,8 +2219,29 @@ static bool nut_execute_cycle (sim_t *sim)
 	      0,
 	      NULL);
 
-  if (! nut_reg->awake)
-    return (false);
+  if (! nut_reg->awake) {
+#ifdef NP_NATIVE
+    if (sim->record && sim->record->profiling) sim->record->sleep_ticks++;
+#endif
+    return false;
+  }
+#ifdef NP_NATIVE
+  /* The 16C Extended CE pause holds this PC while ce_pause_cycles counts down. */
+  if (nut_reg->pc == sim->pse_pc && nut_reg->inst_state == inst_normal &&
+      nut_reg->active_bank[nut_reg->pc >> 12] == sim->pse_bank)
+    sim->pse_last = sim->cycle_count;
+  /* One pass of the catalog's delay loop takes a few word times; between
+     entries the catalog formats and scrolls the next one (a few hundred).
+     Hold 1x across that gap so the whole listing runs at 1x. */
+  if (nut_reg->pc == sim->realtime_pc && nut_reg->inst_state == inst_normal &&
+      nut_reg->active_bank[nut_reg->pc >> 12] == 0)
+    sim->realtime_until = sim->cycle_count + 2400;
+#endif
+  if(nut_reg->ce_pause_cycles) {
+    nut_reg->ce_pause_cycles--;
+    sim->cycle_count++;
+    return true;
+  }
 
   // bender
   if (nut_reg->bender_last_transition_cycle &&
@@ -1925,6 +2254,11 @@ static bool nut_execute_cycle (sim_t *sim)
     nut_reg->prev_pc = nut_reg->pc;
 
   opcode = nut_get_ucode (nut_reg, nut_reg->prev_pc);
+#ifdef NP_NATIVE
+  if (sim->record) sim_record_fetch(sim, nut_reg->inst_state == inst_normal, nut_reg->active_bank[nut_reg->prev_pc >> 12], nut_reg->prev_pc, opcode);
+  if (nut_reg->inst_state == inst_normal && sim->instruction_hook)
+    sim->instruction_hook(sim, sim->instruction_hook_ref);
+#endif
 
 #ifdef HAS_DEBUGGER
   if (sim->debug_flags & (1 << SIM_DEBUG_TRACE))
@@ -1938,6 +2272,15 @@ static bool nut_execute_cycle (sim_t *sim)
     {
     case inst_normal:
       nut_reg->pc++;
+      if (nut_reg->xq_nop_return)
+	{
+	  nut_reg->xq_nop_return = false;
+	  if (opcode == 0)
+	    {
+	      op_return(sim, opcode);
+	      break;
+	    }
+	}
       (* nut_reg->op_fcn [opcode]) (sim, opcode);
       break;
     case inst_nut_long_branch:
@@ -1961,6 +2304,9 @@ static bool nut_execute_cycle (sim_t *sim)
       break;
     }
   sim->cycle_count++;
+#ifdef NP_NATIVE
+  if (sim->record && nut_reg->inst_state == inst_normal) sim_record_retire(sim, nut_reg->pc);
+#endif
 
   return (true);
 }
@@ -2053,19 +2399,10 @@ static bool nut_parse_listing_line (char        *buf    UNUSED,
 }
 
 
-static void nut_press_key (sim_t *sim, int keycode)
+enum { NUT_ON_KEY = 0x18 };
+
+static void nut_latch_key (sim_t *sim, nut_reg_t *nut_reg, int keycode)
 {
-  nut_reg_t *nut_reg = get_chip_data (sim->first_chip);
-
-#ifdef KEYBOARD_DEBUG
-  printf ("key %o press, addr %04x, state %s\n", keycode, nut_reg->prev_pc, kbd_state_name [nut_reg->kb_state]);
-#endif
-
-
-  // In deep sleep (display off), only the ON key can wake us.
-  if ((! nut_reg->awake) && (! nut_reg->display_enable) && (keycode != 0x18))
-    return;
-
   nut_reg->key_buf = keycode;
   nut_reg->key_down = true;
   if (nut_reg->kb_state == KB_IDLE)
@@ -2075,15 +2412,56 @@ static void nut_press_key (sim_t *sim, int keycode)
     printf ("waking up!\n");
 #endif
   nut_reg->awake = true;
-  chip_event (sim,
-	      NULL,
-	      event_wake,
-	      0,
-	      0,
-	      NULL);
+  chip_event (sim, NULL, event_wake, 0, 0, NULL);
 }
 
-static void nut_release_key (sim_t *sim, int keycode UNUSED)
+static void nut_press_key (sim_t *sim, int keycode)
+{
+  nut_reg_t *nut_reg = get_chip_data (sim->first_chip);
+
+#ifdef KEYBOARD_DEBUG
+  printf ("key %o press, addr %04x, state %s\n", keycode, nut_reg->prev_pc, kbd_state_name [nut_reg->kb_state]);
+#endif
+
+
+  if(nut_reg->coconut_keyboard) {
+    if(keycode<=0 || keycode>255 || nut_reg->held_keys[keycode]) return;
+    nut_reg->held_keys[keycode]=true; nut_reg->min_clrkey=3;
+    if(nut_reg->kb_state==KB_IDLE &&
+       (nut_reg->awake || nut_reg->display_enable || keycode==0x18)) {
+      nut_reg->key_buf=keycode; nut_reg->key_down=true; nut_reg->kb_state=KB_PRESSED;
+    }
+    if(nut_reg->display_enable || keycode==0x18) {
+      nut_reg->awake=true; chip_event(sim,NULL,event_wake,0,0,NULL);
+    }
+    return;
+  }
+  bool deep_sleep = !nut_reg->awake && !nut_reg->display_enable;
+  if (sim->platform == PLATFORM_VOYAGER)
+    {
+      if (keycode <= 0 || keycode > 255 || nut_reg->held_keys[keycode])
+        return;
+      /* Keep the physical closure even in deep sleep. Only ON wakes the
+         CPU. The ROM reads ON first, then scans its partner on release.
+         Remember the overlap even if the partner is released first. */
+      if (deep_sleep && keycode == NUT_ON_KEY)
+        {
+          unsigned partner = nut_first_held_key (nut_reg);
+          nut_reg->voyager_wake_key = partner ? partner : NUT_ON_KEY;
+        }
+      else if (nut_reg->voyager_wake_key == NUT_ON_KEY)
+        nut_reg->voyager_wake_key = keycode;
+      nut_reg->held_keys[keycode] = true;
+      if (deep_sleep ? keycode != NUT_ON_KEY : nut_reg->key_down)
+        return;
+    }
+  else if (deep_sleep && keycode != NUT_ON_KEY)
+    return; // Only ON can wake a Nut from deep sleep.
+
+  nut_latch_key (sim, nut_reg, keycode);
+}
+
+static void nut_release_key (sim_t *sim, int keycode)
 {
   nut_reg_t *nut_reg = get_chip_data (sim->first_chip);
 
@@ -2091,9 +2469,50 @@ static void nut_release_key (sim_t *sim, int keycode UNUSED)
   printf ("key release, addr %04x, state %s\n", nut_reg->prev_pc, kbd_state_name [nut_reg->kb_state]);
 #endif
 
+  if(nut_reg->coconut_keyboard) {
+    if(keycode==-1) memset(nut_reg->held_keys,0,sizeof nut_reg->held_keys);
+    else if(keycode>0 && keycode<256) nut_reg->held_keys[keycode]=false;
+    return;
+  }
+  unsigned wake_key = 0;
+  if (sim->platform == PLATFORM_VOYAGER)
+    {
+      if (keycode == -1)
+        memset (nut_reg->held_keys, 0, sizeof nut_reg->held_keys);
+      else if (keycode > 0 && keycode < 256)
+        nut_reg->held_keys[keycode] = false;
+      else
+        return;
+
+      if (keycode == NUT_ON_KEY)
+        wake_key = nut_reg->voyager_wake_key;
+      if (keycode == NUT_ON_KEY || keycode == -1)
+        nut_reg->voyager_wake_key = 0;
+      if (nut_reg->held_keys[nut_reg->key_buf])
+        return;
+    }
   nut_reg->key_down = false;
   if (nut_reg->kb_state == KB_PRESSED)
     nut_reg->kb_state = KB_RELEASED;
+  if (wake_key && wake_key != NUT_ON_KEY)
+    {
+      /* A released partner still supplies its latched code to the ROM. */
+      nut_reg->key_buf = wake_key;
+      if (nut_reg->held_keys[wake_key])
+        nut_latch_key (sim, nut_reg, wake_key);
+      return;
+    }
+  if (sim->platform == PLATFORM_VOYAGER && (nut_reg->awake || nut_reg->display_enable))
+    {
+      /* Roll over to the remaining key once it is the only one down. The
+         release state lets the ROM debounce before seeing the new press. */
+      unsigned next = nut_first_held_key (nut_reg);
+      for (unsigned k = next + 1; next && k < 256; k++)
+        if (nut_reg->held_keys[k])
+          return;
+      if (next)
+        nut_latch_key (sim, nut_reg, next);
+    }
 }
 
 
@@ -2120,16 +2539,26 @@ static void nut_reset (sim_t *sim)
   nut_reg->q = 0;
   nut_reg->q_sel = false;
 
-  for (i = 0; i < MAX_PAGE; i++)
+  for (i = 0; i < MAX_PAGE; i++) {
     nut_reg->active_bank [i] = 0;
+#ifdef NP_NATIVE
+    sync_page_bank_group(nut_reg,i);
+#endif
+  }
 
   /* wake from deep sleep */
   nut_reg->awake = true;
   nut_reg->pc = 0;
   nut_reg->inst_state = inst_normal;
+  nut_reg->xq_nop_return = false;
   nut_reg->carry = 1;
 
   nut_reg->kb_state = KB_IDLE;
+  memset(nut_reg->held_keys,0,sizeof nut_reg->held_keys);
+  nut_reg->voyager_wake_key = 0;
+  nut_reg->min_clrkey=0;
+  if(nut_reg->coconut_keyboard || sim->platform == PLATFORM_VOYAGER)
+    { nut_reg->key_down=false; nut_reg->key_buf=0; }
 
   nut_reg->bender_last_transition_cycle = 0;
   nut_reg->bender_sound_ref = -1;  // no sound playing
@@ -2159,7 +2588,7 @@ static bool nut_read_ram (sim_t *sim, addr_t addr, uint64_t *val)
   uint64_t data = 0;
   int i;
 
-  if (addr > MAX_RAM)
+  if (addr >= MAX_RAM)
     fatal (2, "classic_read_ram: address %d out of range\n", addr);
   if (! nut_reg->ram_exists [addr])
     return false;
@@ -2183,7 +2612,7 @@ static bool nut_write_ram (sim_t *sim, addr_t addr, uint64_t *val)
   uint64_t data;
   int i;
 
-  if (addr > MAX_RAM)
+  if (addr >= MAX_RAM)
     fatal (2, "sim_write_ram: address %d out of range\n", addr);
   if (! nut_reg->ram_exists [addr])
     return false;
@@ -2191,7 +2620,7 @@ static bool nut_write_ram (sim_t *sim, addr_t addr, uint64_t *val)
   data = *val;
 
   // now unpack data into nut_reg->ram [addr]
-  for (i = 0; i <= WSIZE; i++)
+  for (i = 0; i < WSIZE; i++)
     {
       nut_reg->ram [addr] [i] = data & 0x0f;
       data >>= 4;
@@ -2247,6 +2676,7 @@ static void nut_new_processor (sim_t *sim)
   nut_reg_t *nut_reg;
 
   nut_reg = alloc (sizeof (nut_reg_t));
+  nut_reg->coconut_keyboard=sim->platform==PLATFORM_COCONUT;
 
   install_chip (sim,
 		NULL,  // module
@@ -2254,6 +2684,11 @@ static void nut_new_processor (sim_t *sim)
 		nut_reg);
 
   nut_init_ops (nut_reg);
+  if(sim->arch_flags & 256) {
+    nut_reg->op_fcn[0x018]=op_ce_pause;
+    nut_reg->op_fcn[0x118]=op_ce_pause;
+  }
+
 
   nut_new_rom_addr_space (sim, MAX_BANK, MAX_PAGE, PAGE_SIZE);
 
@@ -2272,6 +2707,15 @@ static void nut_new_processor (sim_t *sim)
 
 static void nut_free_processor (sim_t *sim)
 {
+#ifdef NP_NATIVE
+  nut_reg_t *n = get_chip_data(sim->first_chip);
+  for(int b=0;b<MAX_BANK;b++) for(int p=0;p<MAX_PAGE;p++) {
+    prog_mem_page_t *v=n->prog_mem_page[b][p];
+    while(v){prog_mem_page_t *next=v->underlying;free(v);v=next;}
+  }
+  free(n->ram_exists);free(n->ram);free(n->ram_read_fn);free(n->ram_write_fn);free(n->pf_exists);
+  free(n);
+#endif
   remove_chip (sim->first_chip);
 }
 
@@ -2296,6 +2740,24 @@ static void nut_event_fn (sim_t      *sim,
     case event_reset:
       nut_reset (sim);
       break;
+#ifdef NP_NATIVE
+    case event_restore_completed:
+      if (nut_reg->coconut_keyboard)
+        {
+          /* Release the old host's physical keys, keeping the ROM's
+             latched key code and execution position. */
+          nut_release_key (sim, -1);
+          nut_reg->key_down = false;
+        }
+      /* Old Nonpareil snapshots can contain its cycle-debounce states.
+         Finish those through the Coconut release/no-key transition. */
+      if(nut_reg->coconut_keyboard &&
+         (nut_reg->kb_state==KB_WAIT_CHK || nut_reg->kb_state==KB_WAIT_CYC ||
+          (nut_reg->kb_state==KB_PRESSED && !nut_reg->key_down)))
+        nut_reg->kb_state=KB_RELEASED;
+      for(unsigned p=0;p<MAX_PAGE;p++)sync_page_bank_group(nut_reg,p);
+      break;
+#endif
     case event_clear_memory:
       nut_clear_memory (sim);
       break;
@@ -2318,8 +2780,31 @@ static void nut_event_fn (sim_t      *sim,
 }
 
 
+#ifdef NP_NATIVE
+static bool debug_boundary(sim_t *sim) {
+  nut_reg_t *r = get_chip_data(sim->first_chip);
+  return r->inst_state == inst_normal;
+}
+static void debug_set_pc(sim_t *sim, addr_t pc) {
+  nut_reg_t *r = get_chip_data(sim->first_chip);
+  r->pc = pc; r->xq_nop_return = false;
+}
+static bool debug_target(sim_t *sim, rom_word_t op, addr_t *target) {
+  nut_reg_t *r = get_chip_data(sim->first_chip);
+  if (op == 0x1e0) *target = (r->c[6]<<12) | (r->c[5]<<8) | (r->c[4]<<4) | r->c[3];
+  else if (op == 0x230) *target = ((r->pc+1) & 0xff00) | r->key_buf;
+  else if (op == 0x3e0 || (op == 0x360 && r->carry) || (op == 0x3a0 && !r->carry) ||
+           (!op && r->xq_nop_return)) *target = r->stack[0];
+  else return false;
+  return true;
+}
+#endif
+
 processor_dispatch_t nut_processor =
   {
+#ifdef NP_NATIVE
+    .debug_boundary = debug_boundary, .debug_set_pc = debug_set_pc, .debug_target = debug_target,
+#endif
     .new_processor       = nut_new_processor,
     .free_processor      = nut_free_processor,
 
@@ -2346,6 +2831,8 @@ processor_dispatch_t nut_processor =
     .read_ram            = nut_read_ram,
     .write_ram           = nut_write_ram,
 
+#ifndef NP_LITE_CORE
     .disassemble         = nut_disassemble,
     .print_state         = nut_print_state
+#endif
   };

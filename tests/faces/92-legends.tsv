@@ -1,0 +1,55 @@
+# Independent transcription of the HP-92 keyboard from HP's press photograph (HP 92.jpg), cross-checked against the Owner's Handbook drawing (hp92-oh-en.pdf PDF page 9), made from the images alone by a separate reader that had not seen the face. Kept as written; read by tools/faces_classic_woodstock.py check_legends().
+# Notes: Faceplate is dark grey/olive-grey. LEFT block = switch box (rounded rectangle, 2x2 slide switches) above a 4x4 grid of near-black ("dark", RGB ~60,62,50) keys with white/cream caps, except f (orange, black f) and g (light blue, black g). RIGHT block = 6 rows: function keys are olive/khaki (RGB ~132,130,90) with white caps; digit keys 0-9, • and Σ+ are light cream (RGB ~225,212,168) with black caps. Shifted legends are all printed on the faceplate BELOW the keys: gold (tan/ochre) for f-functions, light blue for g-functions; where both exist the gold one is on the left half under the key and the blue one on the right half. No legends above keys; key front faces cannot be seen in the head-on photo (and the drawing shows none), so 'front' is '-' throughout (unverifiable). Gold bracket lines: BOND/NOTE bracket encloses PRICE and YIELD (row 2), DEPN bracket encloses SL, SOYD, DB (row 3), STAT bracket encloses ŷ and %Σ (row 4); each bracket's open left end hooks down at the left of the first key's legend and the label sits at the right outside the grid. Row 5 legends form one gold line: "LIST: STACK——REG——Σ——FINANCE" with horizontal rules joining the words. Switch labels are in light grey (low contrast, may be moulded/embossed rather than printed); BEGIN and END are each set over NOTE/BOND with a horizontal rule between (fraction-style). MAN/NORM switch has a longer slot with ALL centred above it (3-position: MAN-ALL-NORM). Italic/script x is used in x≷y, PRINT x, CL x, LAST x, √x, eˣ, yˣ, 1/x, x̄. Uncertain: exact spacing in ENTER ↑ (photo gap, drawing none), IS, ST comma spacing, DATE + DAYS spacing, whether switch labels are printed or moulded; the handbook's dashed outlines and labels (Operating/Financial Switches, Financial/Operating Keyboard, Paper Advance) are drawing annotations, not faceplate print.
+# row	col	cap	cap_ink	above	front	below	key_colour	comment
+1	1	n	white	-	-	gold:12×	dark	
+1	2	i	white	-	-	gold:12÷	dark	
+1	3	PV	white	-	-	gold:NPV	dark	
+1	4	FV	white	-	-	gold:IRR	dark	
+2	1	PMT	white	-	-	gold:1/x | blue:RND	dark	1/x printed as a small slashed fraction (superscript 1, solidus, subscript italic x), like ⅟x
+2	2	AMORT	white	-	-	gold:P1 | blue:P2	dark	
+2	3	PRICE	white	-	-	gold:IS, ST | blue:MT	dark	inside BOND/NOTE bracket; photo shows a space after the comma ("IS, ST"), handbook drawing is tighter ("IS,ST")
+2	4	YIELD	white	-	-	gold:CALL | blue:CPN	dark	inside BOND/NOTE bracket
+3	1	CL FIN	white	-	-	-	dark	nothing printed below
+3	2	SL	white	-	-	gold:LIFE | blue:N1	dark	inside DEPN bracket
+3	3	SOYD	white	-	-	gold:BOOK | blue:N2	dark	inside DEPN bracket
+3	4	DB	white	-	-	gold:SAL | blue:FACT	dark	inside DEPN bracket
+4	1	f	dark	-	-	-	orange/gold	prefix key; black f on orange; nothing below
+4	2	g	dark	-	-	-	blue	prefix key; black g on light blue; nothing below
+4	3	ŷ	white	-	-	gold:L.R. | blue:r	dark	y-hat: italic y with a wide caret/arch hat; inside STAT bracket
+4	4	%Σ	white	-	-	gold:x̄ | blue:s	dark	inside STAT bracket
+5	1	x≷y	white	-	-	gold:STACK	olive	x and y italic/script; chevrons stacked > over <, little or no gap; LIST: caption printed to the left of STACK (see other)
+5	2	R↓	white	-	-	gold:REG	olive	solid arrow, no gap
+5	3	R↑	white	-	-	gold:Σ	olive	solid arrow, no gap
+5	4	PRINT x	white	-	-	gold:FINANCE	olive	wide key (spans the two rightmost columns, above % and ÷); italic x with visible gap
+6	1	ENTER ↑	white	-	-	gold:LAST x	olive	wide key (spans first two columns); visible gap before solid arrow in photo (drawing shows ENTER↑ tight); italic x in LAST x
+6	2	CHS	white	-	-	gold:EEX	olive	
+6	3	%	white	-	-	gold:Δ%	olive	
+6	4	÷	white	-	-	gold:yˣ	olive	italic y, superscript italic x
+7	1	STO	white	-	-	gold:CL REG	olive	
+7	2	7	dark	-	-	-	light	
+7	3	8	dark	-	-	-	light	
+7	4	9	dark	-	-	-	light	
+7	5	×	white	-	-	gold:√x	olive	italic x under the radical bar
+8	1	RCL	white	-	-	gold:CL Σ	olive	
+8	2	4	dark	-	-	-	light	
+8	3	5	dark	-	-	-	light	5 has a circular tactile dimple ring around the digit
+8	4	6	dark	-	-	-	light	
+8	5	−	white	-	-	gold:eˣ	olive	italic e, superscript italic x
+9	1	CL x	white	-	-	gold:CLEAR	olive	italic x with visible gap
+9	2	1	dark	-	-	-	light	
+9	3	2	dark	-	-	-	light	
+9	4	3	dark	-	-	-	light	
+9	5	+	white	-	-	gold:LN	olive	tall key: top edge in row 9, spans rows 9-10; LN printed below its bottom edge, on the row-10 legend line
+10	1	0	dark	-	-	gold:DATE + DAYS	light	wide key (spans first two columns); photo shows spaces around + (drawing: DATE+DAYS)
+10	2	•	dark	-	-	gold:ΔDAYS	light	decimal point key
+10	3	Σ+	dark	-	-	gold:Σ−	light	
+switch	OFF	ON	-
+switch	MAN	NORM	above:ALL (centred over slot; middle position)
+switch	360	365	-
+switch	BEGIN/NOTE	END/BOND	- (BEGIN over NOTE and END over BOND, each split by a horizontal rule)
+other	LIST:	gold, row-5 caption at far left before STACK; gold rules join STACK—REG—Σ—FINANCE
+other	BOND/NOTE	gold, two stacked lines BOND over NOTE, label of bracket around PRICE and YIELD (row 2), right of left block
+other	DEPN	gold, label of bracket around SL, SOYD, DB (row 3), right of left block
+other	STAT	gold, label of bracket around ŷ and %Σ (row 4), right of left block
+other	paper advance	unlabelled square light button at right of printer paper window (not on keyboard faceplate)
+brand	[hp logo] HEWLETT · PACKARD 92 CALCULATOR
