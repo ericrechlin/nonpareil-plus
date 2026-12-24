@@ -1,0 +1,396 @@
+# Help > HP Documentation: official HP documentation for each model, on literature.hpcalc.org.
+# The single source of the menu on every platform: tools/hp_docs.py writes native/hp_docs_data.c
+# from it (ctest hp-docs-table checks that the C file is current). One row per link, tab-separated:
+#   model  the KML model ids it is for, separated by | (variants such as 15c-192 are listed too)
+#   kind   manual, advanced or quick (Help > HP Documentation itself, in that order), applications
+#          (inline when a model has three or fewer, else in an Applications submenu), users-library
+#          (a Users' Library Solutions submenu), card or module. The HP-65, HP-67, HP-97 and HP-41
+#          list every HP application pac's book under applications, and the card in the reader's
+#          pac book again at the top (a card row)
+#   when   always; card <pac id> while a card of that pac is in the card reader; module <file> while
+#          that HP-41 module file or HP-75 ROM file (EXPPOD.BIN: the Expansion Pod) is installed
+#   title  the menu entry, the document's own title
+#   url    the document's page on literature.hpcalc.org; a page whose scan is not posted yet is fine
+#   source, format, date, note: what the row was chosen from (not shown)
+model	kind	when	title	url	source	format	date	note
+01	manual	always	HP-01 Owner's Guide	https://literature.hpcalc.org/items/531	Community	Color Scan	May 1977	
+01	quick	always	HP-01 Quick Reference Guide	https://literature.hpcalc.org/items/532	Community	Color Scan	August 1977	
+10	manual	always	HP-10 Owner's Handbook	https://literature.hpcalc.org/items/534	Community	Color Scan	February 1977	
+10c	manual	always	HP-10C Owner's Handbook [Remake]	https://literature.hpcalc.org/items/545	Community	Original Document	February 1982	remake, preferred over the color scan 543
+11c	manual	always	HP-11C Owner's Handbook and Problem-Solving Guide	https://literature.hpcalc.org/items/550	Community	Color Scan	June 1985	Community color scan, preferred over Official HP grayscale 35
+11c	applications	always	HP-11C Solutions Handbook	https://literature.hpcalc.org/items/557	Community	Color Scan	April 1981	
+12c	manual	always	HP 12C User's Guide	https://literature.hpcalc.org/items/47	Official HP	Original Document	April 2008	Official HP original document (2008); the 1992 scan is 560
+12c	quick	always	HP 12C Quick Start Guide	https://literature.hpcalc.org/items/38	Official HP	Original Document	October 2008	Official HP original document
+12c	applications	always	HP 12C Solutions Handbook [Remake]	https://literature.hpcalc.org/items/45	Official HP	Original Document	March 2004	Solutions Handbook remake, preferred over the scan 569
+12c	applications	always	HP-12C Real Estate Applications Handbook	https://literature.hpcalc.org/items/568	Community	Color Scan	March 1984	
+12c	applications	always	HP-12C Leasing Applications Handbook	https://literature.hpcalc.org/items/567	Community	Color Scan	December 1982	
+12c	applications	always	HP-12C Training Guide	https://literature.hpcalc.org/items/571	Community	Color Scan	April 1984	asked for by name
+15c|15c-192	manual	always	HP 15c Collector's Edition Owner's Handbook	https://literature.hpcalc.org/items/2258	Official HP	Original Document	February 2023	15c Collector's Edition, original document; alternatives: LE handbook 81 (original), scan 582
+15c|15c-192	advanced	always	HP 15c Collector's Edition Advanced Functions Handbook	https://literature.hpcalc.org/items/2259	Official HP	Original Document	July 2023	Collector's Edition AFH, original document; alternatives: remake 80, scan 577
+16c|16c-extended	manual	always	HP 16c Collector's Edition Owner's Handbook	https://literature.hpcalc.org/items/2714	Official HP	Original Document	November 2025	16c Collector's Edition, original document (the example); scan 589
+19c	manual	always	HP-19C/HP-29C Owner's Handbook	https://literature.hpcalc.org/items/619	Community	Color Scan	July 1977	
+19c	quick	always	HP-19C/HP-29C Quick Reference Card	https://literature.hpcalc.org/items/620	Community	Color Scan	May 1977	
+19c	applications	always	HP-19C/HP-29C Applications Book	https://literature.hpcalc.org/items/621	Community	Color Scan	1977	
+19c	applications	always	HP-19C/HP-29C Solutions: Civil Engineering	https://literature.hpcalc.org/items/623	Community	Grayscale Scan	1977	
+19c	applications	always	HP-19C/HP-29C Solutions: Electrical Engineering	https://literature.hpcalc.org/items/624	Community	Grayscale Scan	1977	
+19c	applications	always	HP-19C/HP-29C Solutions: Finance	https://literature.hpcalc.org/items/625	Community	Grayscale Scan	1977	
+19c	applications	always	HP-19C/HP-29C Solutions: Games	https://literature.hpcalc.org/items/626	Community	Grayscale Scan	1977	
+19c	applications	always	HP-19C/HP-29C Solutions: Mathematics	https://literature.hpcalc.org/items/627	Community	Grayscale Scan	1977	
+19c	applications	always	HP-19C/HP-29C Solutions: Mechanical Engineering	https://literature.hpcalc.org/items/628	Community	Grayscale Scan	1977	
+19c	applications	always	HP-19C/HP-29C Solutions: Navigation	https://literature.hpcalc.org/items/629	Community	Grayscale Scan	1977	
+19c	applications	always	HP-19C/HP-29C Solutions: Statistics	https://literature.hpcalc.org/items/630	Community	Grayscale Scan	1977	
+19c	applications	always	HP-19C/HP-29C Solutions: Student Engineering	https://literature.hpcalc.org/items/631	Community	Grayscale Scan	1977	
+19c	applications	always	HP-19C/HP-29C Solutions: Surveying	https://literature.hpcalc.org/items/632	Community	Grayscale Scan	1977	
+21	manual	always	HP-21 Owner's Handbook	https://literature.hpcalc.org/items/639	Community	Color Scan	September 1975	
+21	applications	always	HP-21 Applications Book	https://literature.hpcalc.org/items/636	Community	Color Scan	1975	
+22	manual	always	HP-22 Owner's Handbook	https://literature.hpcalc.org/items/645	Community	Color Scan	June 1977	
+25	manual	always	HP-25 Owner's Handbook	https://literature.hpcalc.org/items/654	Community	Color Scan	October 1977	
+25	quick	always	HP-25 Quick Reference Guide	https://literature.hpcalc.org/items/658	Community	Color Scan	May 1975	
+25	applications	always	HP-25 Applications Programs	https://literature.hpcalc.org/items/649	Community	Color Scan	July 1976	
+25c	manual	always	HP-25 Owner's Handbook	https://literature.hpcalc.org/items/654	Community	Color Scan	October 1977	no HP-25C handbook on the site; the HP-25 one
+25c	advanced	always	Getting The Most From Continuous Memory (HP-25C)	https://literature.hpcalc.org/items/355	Community	Color Scan	June 1976	the HP-25C continuous memory supplement
+25c	quick	always	HP-25 Quick Reference Guide	https://literature.hpcalc.org/items/658	Community	Color Scan	May 1975	
+25c	applications	always	HP-25 Applications Programs	https://literature.hpcalc.org/items/649	Community	Color Scan	July 1976	
+27	manual	always	HP-27 Owner's Handbook	https://literature.hpcalc.org/items/663	Community	Color Scan	January 1976	
+29c	manual	always	HP-19C/HP-29C Owner's Handbook	https://literature.hpcalc.org/items/619	Community	Color Scan	July 1977	
+29c	quick	always	HP-19C/HP-29C Quick Reference Card	https://literature.hpcalc.org/items/620	Community	Color Scan	May 1977	
+29c	applications	always	HP-19C/HP-29C Applications Book	https://literature.hpcalc.org/items/621	Community	Color Scan	1977	
+29c	applications	always	HP-19C/HP-29C Solutions: Civil Engineering	https://literature.hpcalc.org/items/623	Community	Grayscale Scan	1977	
+29c	applications	always	HP-19C/HP-29C Solutions: Electrical Engineering	https://literature.hpcalc.org/items/624	Community	Grayscale Scan	1977	
+29c	applications	always	HP-19C/HP-29C Solutions: Finance	https://literature.hpcalc.org/items/625	Community	Grayscale Scan	1977	
+29c	applications	always	HP-19C/HP-29C Solutions: Games	https://literature.hpcalc.org/items/626	Community	Grayscale Scan	1977	
+29c	applications	always	HP-19C/HP-29C Solutions: Mathematics	https://literature.hpcalc.org/items/627	Community	Grayscale Scan	1977	
+29c	applications	always	HP-19C/HP-29C Solutions: Mechanical Engineering	https://literature.hpcalc.org/items/628	Community	Grayscale Scan	1977	
+29c	applications	always	HP-19C/HP-29C Solutions: Navigation	https://literature.hpcalc.org/items/629	Community	Grayscale Scan	1977	
+29c	applications	always	HP-19C/HP-29C Solutions: Statistics	https://literature.hpcalc.org/items/630	Community	Grayscale Scan	1977	
+29c	applications	always	HP-19C/HP-29C Solutions: Student Engineering	https://literature.hpcalc.org/items/631	Community	Grayscale Scan	1977	
+29c	applications	always	HP-19C/HP-29C Solutions: Surveying	https://literature.hpcalc.org/items/632	Community	Grayscale Scan	1977	
+31e	manual	always	HP-31E Owner's Handbook	https://literature.hpcalc.org/items/692	Community	Color Scan	July 1978	
+31e	applications	always	Solving Problems With Your Hewlett-Packard Calculator	https://literature.hpcalc.org/items/1918	Community	Color Scan	August 1980	Spice book; 1980 edition (1978 edition: 1135)
+32e	manual	always	HP-32E Owner's Handbook	https://literature.hpcalc.org/items/696	Community	Color Scan	July 1978	
+32e	applications	always	Solving Problems With Your Hewlett-Packard Calculator	https://literature.hpcalc.org/items/1918	Community	Color Scan	August 1980	as for the 31E
+33e	manual	always	HP-33E Owner's Handbook and Programming Guide	https://literature.hpcalc.org/items/707	Community	Color Scan	February 1978	
+33e	quick	always	HP-33E Quick Reference Card	https://literature.hpcalc.org/items/708	Community	Color Scan	March 1978	
+33e	applications	always	HP-33E Applications	https://literature.hpcalc.org/items/711	Community	Color Scan	February 1978	
+33e	applications	always	HP-33E Mathematics Applications	https://literature.hpcalc.org/items/709	Community	Color Scan	February 1978	
+33e	applications	always	HP-33E Statistics Applications	https://literature.hpcalc.org/items/713	Community	Color Scan	February 1978	
+33e	applications	always	HP-33E Student Engineering Applications	https://literature.hpcalc.org/items/714	Community	Color Scan	April 1978	
+33e	applications	always	HP-33E Surveying Applications	https://literature.hpcalc.org/items/715	Community	Color Scan	March 1978	
+33e	applications	always	Solving Problems With Your Hewlett-Packard Calculator	https://literature.hpcalc.org/items/1918	Community	Color Scan	August 1980	as for the 31E
+33c	manual	always	HP-33E/33C Owner's Handbook and Programming Gude	https://literature.hpcalc.org/items/718	Community	Color Scan	April 1979	HP-33E/33C handbook
+33c	quick	always	HP-33E/33C Quick Reference Card	https://literature.hpcalc.org/items/720	Community	Color Scan	September 1981	
+33c	applications	always	HP-33E/33C Applications	https://literature.hpcalc.org/items/1893	Community	Color Scan	May 1979	HP-33E/33C Applications
+33c	applications	always	Solving Problems With Your Hewlett-Packard Calculator	https://literature.hpcalc.org/items/1918	Community	Color Scan	August 1980	not tagged 33C on the site; for every Spice model
+34c	manual	always	HP-34C Owner's Handbook and Programming Guide	https://literature.hpcalc.org/items/723	Community	Color Scan	May 1979	
+34c	quick	always	HP-34C Quick Reference Card	https://literature.hpcalc.org/items/725	Community	Color Scan	May 1979	
+34c	applications	always	HP-34C Applications	https://literature.hpcalc.org/items/727	Community	Color Scan	October 1980	
+34c	applications	always	HP-34C Mathematics Applications	https://literature.hpcalc.org/items/726	Community	Color Scan	June 1981	
+34c	applications	always	HP-34C Statistics Applications	https://literature.hpcalc.org/items/728	Community	Color Scan	March 1982	
+34c	applications	always	HP-34C Student Engineering Applications	https://literature.hpcalc.org/items/729	Community	Color Scan	August 1979	
+34c	applications	always	HP-34C Surveying Applications	https://literature.hpcalc.org/items/730	Community	Color Scan	August 1979	
+34c	applications	always	Solving Problems With Your Hewlett-Packard Calculator	https://literature.hpcalc.org/items/1918	Community	Color Scan	August 1980	as for the 31E
+35|35-early	manual	always	HP-35 Operating Manual [Remake]	https://literature.hpcalc.org/items/741	Community	Original Document	August 1973	remake, preferred over the scans 735 and 740 (Red Dot)
+35|35-early	applications	always	HP-35 Math Pac	https://literature.hpcalc.org/items/733	Community	Color Scan	1974	HP-35 Math Pac
+35|35-early	applications	always	HP-35 Surveying Pac	https://literature.hpcalc.org/items/743	Community	Color Scan	n/a	HP-35 Surveying Pac (color; B&W 742)
+37e	manual	always	HP-37E Owner's Handbook	https://literature.hpcalc.org/items/745	Community	Color Scan	March 1978	
+37e	applications	always	HP-37E and HP-38E/38C Investment Analysis and Statistics Applications	https://literature.hpcalc.org/items/746	Community	Color Scan	November 1979	
+37e	applications	always	HP-37E and HP-38E/38C Lending, Savings, and Leasing Applications	https://literature.hpcalc.org/items/747	Community	Color Scan	September 1979	
+37e	applications	always	HP-37E and HP-38E/38C Marketing and Forecasting Applications	https://literature.hpcalc.org/items/748	Community	Color Scan	May 1979	
+37e	applications	always	HP-37E and HP-38E/38C Real Estate Applications	https://literature.hpcalc.org/items/749	Community	Color Scan	September 1979	
+37e	applications	always	HP-37E and HP-38E/38C Real Estate II Applications	https://literature.hpcalc.org/items/750	Community	Color Scan	June 1981	
+37e	applications	always	Your HP Financial Calculator: An Introduction to Financial Concepts and Problem Solving	https://literature.hpcalc.org/items/353	Community	Color Scan	May 1981	Spice book
+38e	manual	always	HP-38E Owner's Handbook	https://literature.hpcalc.org/items/754	Community	Color Scan	February 1979	HP-38E handbook (the 38E/38C one is 756)
+38e	quick	always	HP-38E Quick Reference Card	https://literature.hpcalc.org/items/1850	Community	Color Scan	March 1978	
+38e	applications	always	HP-37E and HP-38E/38C Investment Analysis and Statistics Applications	https://literature.hpcalc.org/items/746	Community	Color Scan	November 1979	
+38e	applications	always	HP-37E and HP-38E/38C Lending, Savings, and Leasing Applications	https://literature.hpcalc.org/items/747	Community	Color Scan	September 1979	
+38e	applications	always	HP-37E and HP-38E/38C Marketing and Forecasting Applications	https://literature.hpcalc.org/items/748	Community	Color Scan	May 1979	
+38e	applications	always	HP-37E and HP-38E/38C Real Estate Applications	https://literature.hpcalc.org/items/749	Community	Color Scan	September 1979	
+38e	applications	always	HP-37E and HP-38E/38C Real Estate II Applications	https://literature.hpcalc.org/items/750	Community	Color Scan	June 1981	
+38e	applications	always	HP-38E/38C Personal Finance Applications	https://literature.hpcalc.org/items/751	Community	Color Scan	January 1982	
+38e	applications	always	Your HP Financial Calculator: An Introduction to Financial Concepts and Problem Solving	https://literature.hpcalc.org/items/353	Community	Color Scan	May 1981	as for the 37E
+38c	manual	always	HP-38E/38C Owner's Handbook and Programming Guide	https://literature.hpcalc.org/items/756	Community	Color Scan	August 1980	
+38c	quick	always	HP-38E/38C Quick Reference Card	https://literature.hpcalc.org/items/757	Community	Color Scan	April 1979	
+38c	applications	always	HP-37E and HP-38E/38C Investment Analysis and Statistics Applications	https://literature.hpcalc.org/items/746	Community	Color Scan	November 1979	
+38c	applications	always	HP-37E and HP-38E/38C Lending, Savings, and Leasing Applications	https://literature.hpcalc.org/items/747	Community	Color Scan	September 1979	
+38c	applications	always	HP-37E and HP-38E/38C Marketing and Forecasting Applications	https://literature.hpcalc.org/items/748	Community	Color Scan	May 1979	
+38c	applications	always	HP-37E and HP-38E/38C Real Estate Applications	https://literature.hpcalc.org/items/749	Community	Color Scan	September 1979	
+38c	applications	always	HP-37E and HP-38E/38C Real Estate II Applications	https://literature.hpcalc.org/items/750	Community	Color Scan	June 1981	
+38c	applications	always	HP-38E/38C Personal Finance Applications	https://literature.hpcalc.org/items/751	Community	Color Scan	January 1982	
+38c	applications	always	Your HP Financial Calculator: An Introduction to Financial Concepts and Problem Solving	https://literature.hpcalc.org/items/353	Community	Color Scan	May 1981	as for the 37E
+45|45-early	manual	always	HP-45 Owner's Handbook	https://literature.hpcalc.org/items/940	Community	Color Scan	November 1974	
+45|45-early	quick	always	HP-45 Quick Reference Guide	https://literature.hpcalc.org/items/942	Community	Color Scan	August 1973	
+45|45-early	applications	always	HP-45 Applications Book	https://literature.hpcalc.org/items/937	Community	Color Scan	December 1974	
+55	manual	always	HP-55 Owner's Handbook	https://literature.hpcalc.org/items/948	Community	Color Scan	February 1975	
+55	quick	always	HP-55 Quick Reference Guide	https://literature.hpcalc.org/items/953	Community	Color Scan	February 1975	
+55	applications	always	HP-55 Mathematics Programs	https://literature.hpcalc.org/items/947	Community	Color Scan	May 1975	
+55	applications	always	HP-55 Statistics Programs	https://literature.hpcalc.org/items/955	Community	Color Scan	May 1975	
+70	manual	always	HP-70 Owner's Handbook	https://literature.hpcalc.org/items/1041	Community	Color Scan	July 1974	
+70	applications	always	HP-70 Your Key To Better Real Estate Decisions	https://literature.hpcalc.org/items/1042	Community	Color Scan		"""Your Key To Better Real Estate Decisions"": an applications book?"
+80	manual	always	HP-80 Owner's Handbook	https://literature.hpcalc.org/items/1097	Community	Color Scan	April 1973	
+80	quick	always	HP-80 Quick Reference Guide	https://literature.hpcalc.org/items/1099	Community	Color Scan	April 1973	
+80	applications	always	HP-80 Real Estate Applications	https://literature.hpcalc.org/items/1101	Community	Color Scan	1974	
+80	applications	always	HP-80 Representative Problems	https://literature.hpcalc.org/items/2135	Community	Color Scan	n/a	"""Representative Problems"""
+91	manual	always	HP-91 Owner's Handbook	https://literature.hpcalc.org/items/1107	Community	Color Scan	February 1976	
+92	manual	always	HP-92 Owner's Handbook	https://literature.hpcalc.org/items/1111	Community	Color Scan	July 1977	
+92	applications	always	HP-92 Applications	https://literature.hpcalc.org/items/1109	Community	Color Scan	1977	
+92	applications	always	HP-92 Real Estate and Investment Analysis	https://literature.hpcalc.org/items/1112	Community	Grayscale Scan	May 1978	
+95c	manual	always	HP-95C Owner's Handbook and Programming Guide	https://literature.hpcalc.org/items/1121	Community	Color Scan	January 1977	
+95c	applications	always	HP-95C Applications	https://literature.hpcalc.org/items/1120	Community	Color Scan	1977	
+65	manual	always	HP-65 Owner's Handbook Rev 7/74	https://literature.hpcalc.org/items/2527	Community	Color Scan	July 1974	Rev 7/74; the earlier printing is 967
+65	quick	always	HP-65 Quick Reference Guide	https://literature.hpcalc.org/items/972	Community	Color Scan	1974	
+67	manual	always	HP-67 Owner's Handbook and Programming Guide	https://literature.hpcalc.org/items/979	Community	Color Scan	October 1978	
+67	quick	always	HP-67 Quick Reference Card	https://literature.hpcalc.org/items/983	Community	Color Scan	April 1977	
+97	manual	always	HP-97 Owner's Handbook and Programming Guide	https://literature.hpcalc.org/items/1124	Community	Color Scan	September 1978	no HP-97 quick reference card on the site
+41c	manual	always	HP-41C Owner's Handbook and Programming Guide	https://literature.hpcalc.org/items/870	Community	Color Scan	August 1979	
+41c	quick	always	HP-41C Quick Reference Guide	https://literature.hpcalc.org/items/876	Community	Color Scan	January 1979	
+41cv	manual	always	HP-41CV Owner's Manual: Basic Operation	https://literature.hpcalc.org/items/896	Community	Color Scan	May 1984	HP-41CV Owner's Manual (1984); the 41C/41CV handbook is 887
+41cv	advanced	always	HP-41C/41CV Operating Manual: A Guide for the Experienced User	https://literature.hpcalc.org/items/885	Community	Color Scan	May 1981	"41C/41CV ""A Guide for the Experienced User"""
+41cv	quick	always	HP-41CV Quick Reference Guide	https://literature.hpcalc.org/items/902	Community	Color Scan	May 1984	
+41cx	manual	always	HP-41CX Owner's Manual Volume 1: Basic Operation	https://literature.hpcalc.org/items/909	Community	Color Scan	August 1984	Volume 1: Basic Operation
+41cx	advanced	always	HP-41CX Owner's Manual Volume 2: Operation in Detail	https://literature.hpcalc.org/items/913	Community	Color Scan	August 1983	Volume 2: Operation in Detail
+41cx	quick	always	HP-41CX Quick Reference Guide	https://literature.hpcalc.org/items/917	Community	Color Scan	August 1983	
+65	applications	always	HP-65 Standard Pac Rev 6/74	https://literature.hpcalc.org/items/2610	Community	Color Scan	June 1974	later printing; 973 is the earlier
+65	applications	always	HP-65 Aviation Pac 1	https://literature.hpcalc.org/items/956	Community	Color Scan	1974	
+65	applications	always	HP-65 Chemical Engineering Pac 1 (Thermal and Transport Science)	https://literature.hpcalc.org/items/957	Community	Color Scan	1975	
+65	applications	always	HP-65 Electrical Engineering Pac 1	https://literature.hpcalc.org/items/958	Community	Color Scan	September 1974	
+65	applications	always	HP-65 Electrical Engineering Pac 2	https://literature.hpcalc.org/items/959	Community	Color Scan	n/a	
+65	applications	always	HP-65 Finance Pac 1	https://literature.hpcalc.org/items/960	Community	Color Scan	January 1975	
+65	applications	always	HP-65 Machine Design Pac 1	https://literature.hpcalc.org/items/961	Community	Color Scan	1975	
+65	applications	always	HP-65 Math Pac 1	https://literature.hpcalc.org/items/962	Community	Color Scan	September 1974	
+65	applications	always	HP-65 Math Pac 2	https://literature.hpcalc.org/items/963	Community	Color Scan	1974	
+65	applications	always	HP-65 Medical Pac 1	https://literature.hpcalc.org/items/964	Community	Grayscale Scan	1974	
+65	applications	always	HP-65 Navigation Pac 1	https://literature.hpcalc.org/items/965	Community	Color Scan	1974	
+65	applications	always	HP-65 Stat Pac 1	https://literature.hpcalc.org/items/974	Community	Color Scan	January 1975	
+65	applications	always	HP-65 Stat Pac 2	https://literature.hpcalc.org/items/975	Community	Color Scan	1975	
+65	applications	always	HP-65 Stress Analysis Pac 1	https://literature.hpcalc.org/items/976	Community	Color Scan	March 1975	
+65	applications	always	HP-65 Surveying Pac 1	https://literature.hpcalc.org/items/977	Community	Grayscale Scan	1974	
+67	applications	always	HP-67 Standard Pac	https://literature.hpcalc.org/items/992	Community	Color Scan	November 1978	
+97	applications	always	HP-97 Standard Pac	https://literature.hpcalc.org/items/2152	Community	Color Scan	May 1977	the HP-97's own Standard Pac book
+67|97	applications	always	HP-67/HP-97 Business Decisions Pac	https://literature.hpcalc.org/items/984	Community	Color Scan	June 1977	
+67|97	applications	always	HP-67/HP-97 Civil Engineering Pac I	https://literature.hpcalc.org/items/985	Community	Color Scan	1977	
+67|97	applications	always	HP-67/HP-97 Clinical Lab and Nuclear Medicine Pac	https://literature.hpcalc.org/items/986	Community	Color Scan	1976	
+67|97	applications	always	HP-67/HP-97 E.E. Pac I	https://literature.hpcalc.org/items/987	Community	Color Scan	1976	
+67|97	applications	always	HP-67/HP-97 Games Pac I	https://literature.hpcalc.org/items/988	Community	Color Scan	1976	
+67|97	applications	always	HP-67/HP-97 M.E. Pac I	https://literature.hpcalc.org/items/990	Community	Color Scan	1976	
+67|97	applications	always	HP-67/HP-97 Math Pac	https://literature.hpcalc.org/items/989	Community	Color Scan	March 1978	
+67|97	applications	always	HP-67/HP-97 Navigation Pac I	https://literature.hpcalc.org/items/991	Community	Color Scan	1977	
+67|97	applications	always	HP-67/HP-97 Stat Pac I	https://literature.hpcalc.org/items/996	Community	Color Scan	August 1977	
+67|97	applications	always	HP-67/HP-97 Surveying Pac I	https://literature.hpcalc.org/items/998	Community	Color Scan	1976	
+41c|41cv|41cx	applications	always	HP-41 Standard Applications Manual	https://literature.hpcalc.org/items/795	Community	Color Scan	August 1980	the Standard Pac's book
+41c|41cv|41cx	applications	always	HP-41 Advantage Pac	https://literature.hpcalc.org/items/759	Community	Color Scan	July 1985	
+41c|41cv|41cx	applications	always	HP-41 Aviation Pac	https://literature.hpcalc.org/items/762	Community	Color Scan	n/a	
+41c|41cv|41cx	applications	always	HP-41 Circuit Analysis Pac	https://literature.hpcalc.org/items/763	Community	Color Scan	June 1981	
+41c|41cv|41cx	applications	always	HP-41 Clinical Lab and Nuclear Medicine Pac	https://literature.hpcalc.org/items/764	Community	Color Scan	n/a	
+41c|41cv|41cx	applications	always	HP-41 Financial Decisions Pac	https://literature.hpcalc.org/items/766	Community	Color Scan	January 1980	
+41c|41cv|41cx	applications	always	HP-41 Games Pac	https://literature.hpcalc.org/items/772	Community	Color Scan	July 1980	
+41c|41cv|41cx	applications	always	HP-41 Home Management Pac	https://literature.hpcalc.org/items/773	Community	Color Scan	n/a	
+41c|41cv|41cx	applications	always	HP-41 Machine Design Pac	https://literature.hpcalc.org/items/775	Community	Color Scan	June 1981	
+41c|41cv|41cx	applications	always	HP-41 Math Pac	https://literature.hpcalc.org/items/776	Community	Color Scan	n/a	
+41c|41cv|41cx	applications	always	HP-41 Navigation Pac	https://literature.hpcalc.org/items/785	Community	Color Scan	n/a	
+41c|41cv|41cx	applications	always	HP-41 Petroleum Fluids Pac	https://literature.hpcalc.org/items/787	Community	Color Scan	March 1983	
+41c|41cv|41cx	applications	always	HP-41 Real Estate Pac	https://literature.hpcalc.org/items/789	Community	Color Scan	March 1982	
+41c|41cv|41cx	applications	always	HP-41 Securities Pac	https://literature.hpcalc.org/items/791	Community	Color Scan	n/a	
+41c|41cv|41cx	applications	always	HP-41 Stat Pac	https://literature.hpcalc.org/items/800	Community	Color Scan	August 1984	
+41c|41cv|41cx	applications	always	HP-41 Stress Analysis Pac	https://literature.hpcalc.org/items/806	Community	Color Scan	July 1981	
+41c|41cv|41cx	applications	always	HP-41 Structural Analysis Pac	https://literature.hpcalc.org/items/807	Community	Color Scan	n/a	
+41c|41cv|41cx	applications	always	HP-41 Surveying Pac	https://literature.hpcalc.org/items/808	Community	Color Scan	January 1980	
+41c|41cv|41cx	applications	always	HP-41 Thermal and Transport Science Pac	https://literature.hpcalc.org/items/810	Community	Color Scan	August 1984	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Aeronautical Engineering	https://literature.hpcalc.org/items/1001	Community	Grayscale Scan	January 1978	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Aircraft Operation	https://literature.hpcalc.org/items/1002	Community	Grayscale Scan	n/a	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Anesthesia	https://literature.hpcalc.org/items/1003	Community	Grayscale Scan	n/a	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Antennas	https://literature.hpcalc.org/items/1004	Community	Grayscale Scan	April 1979	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Astrology	https://literature.hpcalc.org/items/1005	Community	Grayscale Scan	January 1978	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Avigation	https://literature.hpcalc.org/items/1006	Community	Grayscale Scan	n/a	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Beams and Columns	https://literature.hpcalc.org/items/1007	Community	Grayscale Scan	November 1977	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Biology	https://literature.hpcalc.org/items/1008	Community	Grayscale Scan	March 1978	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Butterworth and Chebyshev Filters	https://literature.hpcalc.org/items/1009	Community	Grayscale Scan	March 1979	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Calendars	https://literature.hpcalc.org/items/1010	Community	Grayscale Scan	n/a	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Cardiac	https://literature.hpcalc.org/items/1011	Community	Grayscale Scan	n/a	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Chemistry	https://literature.hpcalc.org/items/1012	Community	Grayscale Scan	n/a	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: COGO-Surveying	https://literature.hpcalc.org/items/1013	Community	Grayscale Scan	July 1978	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Control Systems	https://literature.hpcalc.org/items/1014	Community	Grayscale Scan	November 1977	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Earth Sciences	https://literature.hpcalc.org/items/1015	Community	Grayscale Scan	February 1978	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: EE (Lab)	https://literature.hpcalc.org/items/1016	Community	Grayscale Scan	n/a	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Energy Conservation	https://literature.hpcalc.org/items/1017	Community	Grayscale Scan	n/a	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Forestry	https://literature.hpcalc.org/items/1018	Community	Grayscale Scan	March 1978	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Games	https://literature.hpcalc.org/items/1019	Community	Grayscale Scan	n/a	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Games of Chance	https://literature.hpcalc.org/items/1020	Community	Grayscale Scan	January 1978	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Geometry	https://literature.hpcalc.org/items/1021	Community	Grayscale Scan	n/a	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: High-Level Math	https://literature.hpcalc.org/items/1022	Community	Grayscale Scan	May 1978	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Home Construction Estimating	https://literature.hpcalc.org/items/1023	Community	Grayscale Scan	n/a	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Home Management	https://literature.hpcalc.org/items/1024	Community	Grayscale Scan	n/a	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Industrial Engineering	https://literature.hpcalc.org/items/1025	Community	Grayscale Scan	November 1978	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Marketing/Sales	https://literature.hpcalc.org/items/1026	Community	Grayscale Scan	June 1978	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Medical Practitioner	https://literature.hpcalc.org/items/1027	Community	Grayscale Scan	April 1979	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Optics	https://literature.hpcalc.org/items/1028	Community	Grayscale Scan	n/a	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Options/Technical Stock Analysis	https://literature.hpcalc.org/items/1029	Community	Grayscale Scan	November 1977	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Photo Dark Room	https://literature.hpcalc.org/items/1030	Community	Grayscale Scan	March 1979	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Physics	https://literature.hpcalc.org/items/1031	Community	Grayscale Scan	n/a	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Portfolio Management/Bonds and Notes	https://literature.hpcalc.org/items/1032	Community	Grayscale Scan	n/a	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Pulmonary	https://literature.hpcalc.org/items/1033	Community	Grayscale Scan	March 1978	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Real Estate Investment	https://literature.hpcalc.org/items/1034	Community	Grayscale Scan	May 1978	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Reliability/QA	https://literature.hpcalc.org/items/1035	Community	Grayscale Scan	October 1978	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Small Business	https://literature.hpcalc.org/items/1036	Community	Grayscale Scan	n/a	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Space Science	https://literature.hpcalc.org/items/1037	Community	Grayscale Scan	December 1978	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Taxes (1977)	https://literature.hpcalc.org/items/1038	Community	Grayscale Scan	February 1978	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Taxes (1978)	https://literature.hpcalc.org/items/2207	Community	Grayscale Scan	January 1979	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Taxes (1979)	https://literature.hpcalc.org/items/1000	Community	Grayscale Scan	January 1980	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Test Statistics	https://literature.hpcalc.org/items/1039	Community	Grayscale Scan	December 1977	
+67|97	users-library	always	HP-67/97 Users' Library Solutions: Thermal and Transport Sciences	https://literature.hpcalc.org/items/1040	Community	Grayscale Scan	January 1978	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Antennas	https://literature.hpcalc.org/items/811	Community	Grayscale Scan	n/a	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Applied Statistics I	https://literature.hpcalc.org/items/812	Community			no scan on the site yet (to be posted); English, 70 pages
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Applied Statistics II	https://literature.hpcalc.org/items/814	Community	Grayscale Scan	n/a	site title "Applied statistics II", capitalized as Applied Statistics I
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Business Stat/Marketing/Sales	https://literature.hpcalc.org/items/816	Community	Grayscale Scan	April 1981	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Calendars	https://literature.hpcalc.org/items/818	Community	Grayscale Scan	May 1983	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Cardiac/Pulmonary	https://literature.hpcalc.org/items/819	Community	Grayscale Scan	May 1983	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Chemical Engineering	https://literature.hpcalc.org/items/821	Community	Grayscale Scan	May 1983	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Chemistry	https://literature.hpcalc.org/items/825	Community	Grayscale Scan	November 1983	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Civil Engineering	https://literature.hpcalc.org/items/826	Community	Grayscale Scan	n/a	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Control Systems	https://literature.hpcalc.org/items/827	Community	Grayscale Scan	October 1983	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Electrical Engineering	https://literature.hpcalc.org/items/829	Community	Grayscale Scan	January 1984	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Fluid Dynamics	https://literature.hpcalc.org/items/830	Community	Grayscale Scan	January 1984	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Games	https://literature.hpcalc.org/items/831	Community	Grayscale Scan	September 1980	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Games II	https://literature.hpcalc.org/items/832	Community	Grayscale Scan	June 1983	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Geometry	https://literature.hpcalc.org/items/833	Community	Grayscale Scan	June 1983	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Heating, Ventilating & Air Conditioning	https://literature.hpcalc.org/items/834	Community	Grayscale Scan	n/a	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: High Level Math	https://literature.hpcalc.org/items/835	Community	Grayscale Scan	November 1982	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Home Construction Estimating	https://literature.hpcalc.org/items/838	Community	Grayscale Scan	November 1980	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Lend/Lease/Savings	https://literature.hpcalc.org/items/839	Community	Grayscale Scan	November 1980	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Mechanical Engineering	https://literature.hpcalc.org/items/842	Community	Grayscale Scan	n/a	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Optometry I (General)	https://literature.hpcalc.org/items/845	Community	Grayscale Scan	November 1980	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Optometry II (Contact lens)	https://literature.hpcalc.org/items/846	Community	Grayscale Scan	n/a	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Physics	https://literature.hpcalc.org/items/847	Community	Grayscale Scan	May 1983	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Real Estate	https://literature.hpcalc.org/items/848	Community	Grayscale Scan	n/a	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Small Business	https://literature.hpcalc.org/items/849	Community	Grayscale Scan	October 1980	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Solar Engineering	https://literature.hpcalc.org/items/851	Community	Grayscale Scan	January 1984	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Structural Analysis	https://literature.hpcalc.org/items/2139	Community	Grayscale Scan	n/a	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Structural Design	https://literature.hpcalc.org/items/852	Community	Grayscale Scan	n/a	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Surveying	https://literature.hpcalc.org/items/853	Community	Grayscale Scan	May 1983	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Taxes (1979)	https://literature.hpcalc.org/items/855	Community	Grayscale Scan	n/a	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Taxes (1980)	https://literature.hpcalc.org/items/2132	Community	Grayscale Scan	n/a	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Taxes (1981)	https://literature.hpcalc.org/items/1442	Community	Grayscale Scan	n/a	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Taxes (1982)	https://literature.hpcalc.org/items/2133	Community	Grayscale Scan	January 1983	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Taxes (1983)	https://literature.hpcalc.org/items/883	Community	Grayscale Scan	February 1984	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Taxes (1984)	https://literature.hpcalc.org/items/2134	Community	Grayscale Scan	January 1985	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Test Statistics	https://literature.hpcalc.org/items/857	Community	Grayscale Scan	July 1982	
+41c|41cv|41cx	users-library	always	HP-41 Users' Library Solutions: Time Module Solutions I	https://literature.hpcalc.org/items/860	Community	Grayscale Scan	n/a	
+75c	manual	always	HP-75 Owner's Manual	https://literature.hpcalc.org/items/1072	Community	Color Scan	November 1982	
+75c	advanced	always	HP-75 Reference Manual	https://literature.hpcalc.org/items/1073	Community	Color Scan	November 1982	HP-75 Reference Manual
+75c	users-library	always	HP-75 Users' Library Solutions: Electronics	https://literature.hpcalc.org/items/1076	Community	Grayscale Scan	n/a	HP-75 Users' Library Solutions
+75c	users-library	always	HP-75 Users' Library Solutions: Finance	https://literature.hpcalc.org/items/1077	Community	Grayscale Scan	n/a	HP-75 Users' Library Solutions
+75c	users-library	always	HP-75 Users' Library Solutions: Games I	https://literature.hpcalc.org/items/1078	Community	Grayscale Scan	n/a	HP-75 Users' Library Solutions
+75c	users-library	always	HP-75 Users' Library Solutions: Games II	https://literature.hpcalc.org/items/1079	Community	Grayscale Scan	n/a	HP-75 Users' Library Solutions
+75c	users-library	always	HP-75 Users' Library Solutions: Graphics	https://literature.hpcalc.org/items/1080	Community	Grayscale Scan	n/a	HP-75 Users' Library Solutions
+75c	users-library	always	HP-75 Users' Library Solutions: I/O Utilities	https://literature.hpcalc.org/items/1081	Community	Grayscale Scan	n/a	HP-75 Users' Library Solutions
+75c	users-library	always	HP-75 Users' Library Solutions: Mass Media Duplication/Privacy	https://literature.hpcalc.org/items/1082	Community	Grayscale Scan	February 1983	HP-75 Users' Library Solutions
+75c	users-library	always	HP-75 Users' Library Solutions: Math I	https://literature.hpcalc.org/items/1083	Community	Grayscale Scan	n/a	HP-75 Users' Library Solutions
+75c	users-library	always	HP-75 Users' Library Solutions: Math II	https://literature.hpcalc.org/items/1084	Community	Grayscale Scan	n/a	HP-75 Users' Library Solutions
+75c	users-library	always	HP-75 Users' Library Solutions: Math III	https://literature.hpcalc.org/items/1085	Community	Grayscale Scan	n/a	HP-75 Users' Library Solutions
+75c	users-library	always	HP-75 Users' Library Solutions: Real Estate	https://literature.hpcalc.org/items/1086	Community	Grayscale Scan	n/a	HP-75 Users' Library Solutions
+75c	users-library	always	HP-75 Users' Library Solutions: Statistics	https://literature.hpcalc.org/items/1087	Community	Grayscale Scan	n/a	HP-75 Users' Library Solutions
+75c	users-library	always	HP-75 Users' Library Solutions: Test Statistics	https://literature.hpcalc.org/items/1088	Community	Grayscale Scan	n/a	HP-75 Users' Library Solutions
+67|97	card	card ul-aero	HP-67/97 Users' Library Solutions: Aeronautical Engineering	https://literature.hpcalc.org/items/1001	Community	Grayscale Scan	January 1978	
+67|97	card	card ul-aircraft	HP-67/97 Users' Library Solutions: Aircraft Operation	https://literature.hpcalc.org/items/1002	Community	Grayscale Scan	n/a	
+67|97	card	card ul-anesthesia	HP-67/97 Users' Library Solutions: Anesthesia	https://literature.hpcalc.org/items/1003	Community	Grayscale Scan	n/a	
+67|97	card	card ul-antennas	HP-67/97 Users' Library Solutions: Antennas	https://literature.hpcalc.org/items/1004	Community	Grayscale Scan	April 1979	
+67|97	card	card ul-astrology	HP-67/97 Users' Library Solutions: Astrology	https://literature.hpcalc.org/items/1005	Community	Grayscale Scan	January 1978	
+67|97	card	card ul-avigation	HP-67/97 Users' Library Solutions: Avigation	https://literature.hpcalc.org/items/1006	Community	Grayscale Scan	n/a	
+67|97	card	card ul-beams	HP-67/97 Users' Library Solutions: Beams and Columns	https://literature.hpcalc.org/items/1007	Community	Grayscale Scan	November 1977	
+67|97	card	card ul-biology	HP-67/97 Users' Library Solutions: Biology	https://literature.hpcalc.org/items/1008	Community	Grayscale Scan	March 1978	
+67|97	card	card ul-butterworth	HP-67/97 Users' Library Solutions: Butterworth and Chebyshev Filters	https://literature.hpcalc.org/items/1009	Community	Grayscale Scan	March 1979	
+67|97	card	card ul-calendars	HP-67/97 Users' Library Solutions: Calendars	https://literature.hpcalc.org/items/1010	Community	Grayscale Scan	n/a	
+67|97	card	card ul-cardiac	HP-67/97 Users' Library Solutions: Cardiac	https://literature.hpcalc.org/items/1011	Community	Grayscale Scan	n/a	
+67|97	card	card ul-chemistry	HP-67/97 Users' Library Solutions: Chemistry	https://literature.hpcalc.org/items/1012	Community	Grayscale Scan	n/a	
+67|97	card	card ul-cogo	HP-67/97 Users' Library Solutions: COGO-Surveying	https://literature.hpcalc.org/items/1013	Community	Grayscale Scan	July 1978	
+67|97	card	card ul-control	HP-67/97 Users' Library Solutions: Control Systems	https://literature.hpcalc.org/items/1014	Community	Grayscale Scan	November 1977	
+67|97	card	card ul-earth	HP-67/97 Users' Library Solutions: Earth Sciences	https://literature.hpcalc.org/items/1015	Community	Grayscale Scan	February 1978	
+67|97	card	card ul-eelab	HP-67/97 Users' Library Solutions: EE (Lab)	https://literature.hpcalc.org/items/1016	Community	Grayscale Scan	n/a	
+67|97	card	card ul-energy	HP-67/97 Users' Library Solutions: Energy Conservation	https://literature.hpcalc.org/items/1017	Community	Grayscale Scan	n/a	
+67|97	card	card ul-forestry	HP-67/97 Users' Library Solutions: Forestry	https://literature.hpcalc.org/items/1018	Community	Grayscale Scan	March 1978	
+67|97	card	card ul-games	HP-67/97 Users' Library Solutions: Games	https://literature.hpcalc.org/items/1019	Community	Grayscale Scan	n/a	
+67|97	card	card ul-games2	HP-67/97 Users' Library Solutions: Games of Chance	https://literature.hpcalc.org/items/1020	Community	Grayscale Scan	January 1978	
+67|97	card	card ul-geometry	HP-67/97 Users' Library Solutions: Geometry	https://literature.hpcalc.org/items/1021	Community	Grayscale Scan	n/a	
+67|97	card	card ul-highmath	HP-67/97 Users' Library Solutions: High-Level Math	https://literature.hpcalc.org/items/1022	Community	Grayscale Scan	May 1978	
+67|97	card	card ul-homeconstruct	HP-67/97 Users' Library Solutions: Home Construction Estimating	https://literature.hpcalc.org/items/1023	Community	Grayscale Scan	n/a	
+67|97	card	card ul-homemanage	HP-67/97 Users' Library Solutions: Home Management	https://literature.hpcalc.org/items/1024	Community	Grayscale Scan	n/a	
+67|97	card	card ul-industrial	HP-67/97 Users' Library Solutions: Industrial Engineering	https://literature.hpcalc.org/items/1025	Community	Grayscale Scan	November 1978	
+67|97	card	card ul-marketing	HP-67/97 Users' Library Solutions: Marketing/Sales	https://literature.hpcalc.org/items/1026	Community	Grayscale Scan	June 1978	
+67|97	card	card ul-medical	HP-67/97 Users' Library Solutions: Medical Practitioner	https://literature.hpcalc.org/items/1027	Community	Grayscale Scan	April 1979	
+67|97	card	card ul-optics	HP-67/97 Users' Library Solutions: Optics	https://literature.hpcalc.org/items/1028	Community	Grayscale Scan	n/a	
+67|97	card	card ul-options	HP-67/97 Users' Library Solutions: Options/Technical Stock Analysis	https://literature.hpcalc.org/items/1029	Community	Grayscale Scan	November 1977	
+67|97	card	card ul-photo	HP-67/97 Users' Library Solutions: Photo Dark Room	https://literature.hpcalc.org/items/1030	Community	Grayscale Scan	March 1979	
+67|97	card	card ul-physics	HP-67/97 Users' Library Solutions: Physics	https://literature.hpcalc.org/items/1031	Community	Grayscale Scan	n/a	
+67|97	card	card ul-pmbonds	HP-67/97 Users' Library Solutions: Portfolio Management/Bonds and Notes	https://literature.hpcalc.org/items/1032	Community	Grayscale Scan	n/a	
+67|97	card	card ul-pulmonary	HP-67/97 Users' Library Solutions: Pulmonary	https://literature.hpcalc.org/items/1033	Community	Grayscale Scan	March 1978	
+67|97	card	card ul-realestate	HP-67/97 Users' Library Solutions: Real Estate Investment	https://literature.hpcalc.org/items/1034	Community	Grayscale Scan	May 1978	
+67|97	card	card ul-reliability	HP-67/97 Users' Library Solutions: Reliability/QA	https://literature.hpcalc.org/items/1035	Community	Grayscale Scan	October 1978	
+67|97	card	card ul-smallbusiness	HP-67/97 Users' Library Solutions: Small Business	https://literature.hpcalc.org/items/1036	Community	Grayscale Scan	n/a	
+67|97	card	card ul-space	HP-67/97 Users' Library Solutions: Space Science	https://literature.hpcalc.org/items/1037	Community	Grayscale Scan	December 1978	
+67|97	card	card ul-taxes	HP-67/97 Users' Library Solutions: Taxes (1977)	https://literature.hpcalc.org/items/1038	Community	Grayscale Scan	February 1978	
+67|97	card	card ul-taxes1978	HP-67/97 Users' Library Solutions: Taxes (1978)	https://literature.hpcalc.org/items/2207	Community	Grayscale Scan	January 1979	
+67|97	card	card ul-taxes1979	HP-67/97 Users' Library Solutions: Taxes (1979)	https://literature.hpcalc.org/items/1000	Community	Grayscale Scan	January 1980	
+67|97	card	card ul-teststat	HP-67/97 Users' Library Solutions: Test Statistics	https://literature.hpcalc.org/items/1039	Community	Grayscale Scan	December 1977	
+67|97	card	card ul-thermal	HP-67/97 Users' Library Solutions: Thermal and Transport Sciences	https://literature.hpcalc.org/items/1040	Community	Grayscale Scan	January 1978	
+65	card	card standard	HP-65 Standard Pac Rev 6/74	https://literature.hpcalc.org/items/2610	Community	Color Scan	June 1974	Rev 6/74; the other printing is 973
+65	card	card math1	HP-65 Math Pac 1	https://literature.hpcalc.org/items/962	Community	Color Scan	September 1974	
+65	card	card math2	HP-65 Math Pac 2	https://literature.hpcalc.org/items/963	Community	Color Scan	1974	
+65	card	card stat1	HP-65 Stat Pac 1	https://literature.hpcalc.org/items/974	Community	Color Scan	January 1975	
+65	card	card stat2	HP-65 Stat Pac 2	https://literature.hpcalc.org/items/975	Community	Color Scan	1975	
+65	card	card ee1	HP-65 Electrical Engineering Pac 1	https://literature.hpcalc.org/items/958	Community	Color Scan	September 1974	
+65	card	card ee2	HP-65 Electrical Engineering Pac 2	https://literature.hpcalc.org/items/959	Community	Color Scan	n/a	
+65	card	card finance	HP-65 Finance Pac 1	https://literature.hpcalc.org/items/960	Community	Color Scan	January 1975	
+65	card	card machine	HP-65 Machine Design Pac 1	https://literature.hpcalc.org/items/961	Community	Color Scan	1975	
+65	card	card medical	HP-65 Medical Pac 1	https://literature.hpcalc.org/items/964	Community	Grayscale Scan	1974	
+65	card	card navigation	HP-65 Navigation Pac 1	https://literature.hpcalc.org/items/965	Community	Color Scan	1974	
+65	card	card stress	HP-65 Stress Analysis Pac 1	https://literature.hpcalc.org/items/976	Community	Color Scan	March 1975	
+65	card	card surveying	HP-65 Surveying Pac 1	https://literature.hpcalc.org/items/977	Community	Grayscale Scan	1974	
+65	card	card chemical	HP-65 Chemical Engineering Pac 1 (Thermal and Transport Science)	https://literature.hpcalc.org/items/957	Community	Color Scan	1975	
+65	card	card aviation	HP-65 Aviation Pac 1	https://literature.hpcalc.org/items/956	Community	Color Scan	1974	
+67	card	card standard67	HP-67 Standard Pac	https://literature.hpcalc.org/items/992	Community	Color Scan	November 1978	the HP-67 Standard Pac book (the 97 has its own, 2152)
+97	card	card standard67	HP-97 Standard Pac	https://literature.hpcalc.org/items/2152	Community	Color Scan	May 1977	the HP-97's own Standard Pac book
+67	card	card standard-hp67-revd	HP-67 Standard Pac	https://literature.hpcalc.org/items/992	Community	Color Scan	November 1978	
+97	card	card standard-hp97-revc	HP-97 Standard Pac	https://literature.hpcalc.org/items/2152	Community	Color Scan	May 1977	the HP-97's own Standard Pac book
+67|97	card	card business	HP-67/HP-97 Business Decisions Pac	https://literature.hpcalc.org/items/984	Community	Color Scan	June 1977	
+67|97	card	card ce-teenix	HP-67/HP-97 Civil Engineering Pac I	https://literature.hpcalc.org/items/985	Community	Color Scan	1977	
+67|97	card	card clinical-manual	HP-67/HP-97 Clinical Lab and Nuclear Medicine Pac	https://literature.hpcalc.org/items/986	Community	Color Scan	1976	
+67|97	card	card ee-teenix	HP-67/HP-97 E.E. Pac I	https://literature.hpcalc.org/items/987	Community	Color Scan	1976	
+67|97	card	card games67	HP-67/HP-97 Games Pac I	https://literature.hpcalc.org/items/988	Community	Color Scan	1976	
+67|97	card	card math67	HP-67/HP-97 Math Pac	https://literature.hpcalc.org/items/989	Community	Color Scan	March 1978	
+67|97	card	card me-teenix	HP-67/HP-97 M.E. Pac I	https://literature.hpcalc.org/items/990	Community	Color Scan	1976	
+67|97	card	card navigation-manual	HP-67/HP-97 Navigation Pac I	https://literature.hpcalc.org/items/991	Community	Color Scan	1977	
+67|97	card	card stat-teenix	HP-67/HP-97 Stat Pac I	https://literature.hpcalc.org/items/996	Community	Color Scan	August 1977	
+67|97	card	card surveying-manual	HP-67/HP-97 Surveying Pac I	https://literature.hpcalc.org/items/998	Community	Color Scan	1976	
+41c|41cv|41cx	module	module CARD-RDR.MOD	HP 82104A Card Reader Owner's Handbook	https://literature.hpcalc.org/items/384	Community	Color Scan	March 1983	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module MEM.MOD	HP 82106A Memory Module for the HP-41C	https://literature.hpcalc.org/items/397	Community	Grayscale Scan	January 1979	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module 82143a.mod	HP 82143A Printer Owner's Handbook	https://literature.hpcalc.org/items/400	Community	Color Scan	March 1983	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module WAND.MOD	HP 82153A Wand Owner's Manual	https://literature.hpcalc.org/items/412	Community	Color Scan	March 1982	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module HPIL.MOD	HP 82160A HP-IL Module Owner's Manual	https://literature.hpcalc.org/items/422	Community	Color Scan	February 1981	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module QUADMEM.MOD	HP 82170A Memory Module for the HP-41C	https://literature.hpcalc.org/items/459	Community	Grayscale Scan	October 1980	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module EXT-FUNS.MOD	HP 82180A Extended Functions Memory Module Owner's Manual	https://literature.hpcalc.org/items/461	Community	Color Scan	November 1981	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module EXT-MEM.MOD	HP 82181A Extended Memory Module Multilingual Instructions	https://literature.hpcalc.org/items/470	Community	Grayscale Scan	October 1984	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module TIME.MOD	HP 82182A Time Module Owner's Manual	https://literature.hpcalc.org/items/472	Community	Color Scan	September 1982	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module PLOTTER.MOD	HP 82184A Plotter Module Owner's Manual	https://literature.hpcalc.org/items/483	Community	Color Scan	September 1982	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module IR-PRINT.MOD	HP 82242A Infrared Printer Module Owner's Manual	https://literature.hpcalc.org/items/490	Community	Color Scan	December 1987	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module ADVANTAGE.MOD	HP-41 Advantage Pac	https://literature.hpcalc.org/items/759	Community	Color Scan	July 1985	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module AVIATION.MOD	HP-41 Aviation Pac	https://literature.hpcalc.org/items/762	Community	Color Scan	n/a	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module CIRCUIT.MOD	HP-41 Circuit Analysis Pac	https://literature.hpcalc.org/items/763	Community	Color Scan	June 1981	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module CLINICAL.MOD	HP-41 Clinical Lab and Nuclear Medicine Pac	https://literature.hpcalc.org/items/764	Community	Color Scan	n/a	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module FINANCE.MOD	HP-41 Financial Decisions Pac	https://literature.hpcalc.org/items/766	Community	Color Scan	January 1980	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module GAMES.MOD	HP-41 Games Pac	https://literature.hpcalc.org/items/772	Community	Color Scan	July 1980	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module HOME-MGT.MOD	HP-41 Home Management Pac	https://literature.hpcalc.org/items/773	Community	Color Scan	n/a	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module MACHINE.MOD	HP-41 Machine Design Pac	https://literature.hpcalc.org/items/775	Community	Color Scan	June 1981	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module MATH.MOD	HP-41 Math Pac	https://literature.hpcalc.org/items/776	Community	Color Scan	n/a	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module NAVIGATION.MOD	HP-41 Navigation Pac	https://literature.hpcalc.org/items/785	Community	Color Scan	n/a	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module PETROLEUM.MOD	HP-41 Petroleum Fluids Pac	https://literature.hpcalc.org/items/787	Community	Color Scan	March 1983	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module REAL-ESTATE.MOD	HP-41 Real Estate Pac	https://literature.hpcalc.org/items/789	Community	Color Scan	March 1982	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module SECURITIES.MOD	HP-41 Securities Pac	https://literature.hpcalc.org/items/791	Community	Color Scan	n/a	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module STANDARD.MOD	HP-41 Standard Applications Manual	https://literature.hpcalc.org/items/795	Community	Color Scan	August 1980	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module STAT.MOD	HP-41 Stat Pac	https://literature.hpcalc.org/items/800	Community	Color Scan	August 1984	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module STRESS.MOD	HP-41 Stress Analysis Pac	https://literature.hpcalc.org/items/806	Community	Color Scan	July 1981	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module STRUCTURAL.MOD	HP-41 Structural Analysis Pac	https://literature.hpcalc.org/items/807	Community	Color Scan	n/a	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module SURVEY.MOD	HP-41 Surveying Pac	https://literature.hpcalc.org/items/808	Community	Color Scan	January 1980	from roms/41-modules/browser-catalog.tsv
+41c|41cv|41cx	module	module THERMAL.MOD	HP-41 Thermal and Transport Science Pac	https://literature.hpcalc.org/items/810	Community	Color Scan	August 1984	from roms/41-modules/browser-catalog.tsv
+75c	module	module MATH.BIN	HP-75 Math Pac Owner's Manual	https://literature.hpcalc.org/items/1506	Community	Color Scan	April 1983	HP-75 Math Pac Owner's Manual
+75c	module	module MATH.BIN	HP-75 Math Pac Quick Reference Guide	https://literature.hpcalc.org/items/2533	Community	Color Scan	May 1983	Math Pac Quick Reference Guide
+75c	module	module IOROM.BIN	HP-75 I/O ROM Programming Techniques Manual	https://literature.hpcalc.org/items/1070	Community	Grayscale Scan	January 1984	I/O ROM Programming Techniques Manual
+75c	module	module EXPPOD.BIN	HP 82718A Expansion Pod Reference Manual	https://literature.hpcalc.org/items/515	Community	Grayscale Scan	July 1984	HP 82718A Expansion Pod Reference Manual

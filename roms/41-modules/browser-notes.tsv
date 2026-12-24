@@ -1,0 +1,448 @@
+# The HP-41 Modules Browser's curated notes (tools/hp41_module_browser.py reads them).
+# file<TAB>description<TAB>the manual: its literature.hpcalc.org item, or the full URL of a manual elsewhere<TAB>its title<TAB>overlays (files under nui/overlays, comma-separated)<TAB>optional V41 R9O archive entry
+# Manuals: the English edition's item on literature.hpcalc.org where there is one; a module with none there may name its manual on hp41.org, systemyde.com or calc.fjk.ch.
+# Descriptions of the third-party modules combine the hp41.org list's description with what the module's
+# functions, header and manual show; the browser falls back to the list's when a line has none.
+CARD-RDR.MOD	Reads and writes magnetic cards: programs, data and the calculator's status; also runs HP-67/97 card programs.	384	HP 82104A Card Reader Owner's Handbook	
+MEM.MOD	Adds 64 registers of main memory to the HP-41C (the HP-41CV and CX have it built in).	397	HP 82106A Memory Module for the HP-41C	
+82143a.mod	The thermal printer: prints the display, registers, the stack and programs, and plots functions.	400	HP 82143A Printer Owner's Handbook	
+WAND.MOD	Reads programs and data from bar code.	412	HP 82153A Wand Owner's Manual	
+HPIL.MOD	The HP-IL interface: printer functions, mass storage on cassette and control of HP-IL devices.	422	HP 82160A HP-IL Module Owner's Manual	
+QUADMEM.MOD	Adds 256 registers of main memory to the HP-41C, four memory modules in one.	459	HP 82170A Memory Module for the HP-41C	
+EXT-FUNS.MOD	Alpha and register functions, key assignments, and 127 registers of extended memory that hold program, data and text files.	461	HP 82180A Extended Functions Memory Module Owner's Manual	
+EXT-MEM.MOD	238 more registers of extended memory for the files of the Extended Functions module.	470	HP 82181A Extended Memory Module Multilingual Instructions	
+TIME.MOD	A clock and calendar, alarms that can run programs, and a stopwatch.	472	HP 82182A Time Module Owner's Manual	41/alarm-catalog.nov,41/stopwatch.nov
+PLOTTER.MOD	Plots functions, data and bar code on an HP-IL plotter such as the HP 7470A; needs the HP-IL Module.	483	HP 82184A Plotter Module Owner's Manual	41/other-hp-modules/plotter-module.nov
+IR-PRINT.MOD	Prints by infrared on the HP 82240 printer: the printer functions, plus print modes and printer control.	490	HP 82242A Infrared Printer Module Owner's Manual	
+ADVANTAGE.MOD	Matrices, base conversions and bit operations, complex numbers, solving and integration, differential equations, curve fitting, vectors and time value of money.	759	HP-41 Advantage Pac	41/application-pacs/advantage-tvm.nov
+AVIATION.MOD	Flight planning: weight and balance, flight plans, performance, climb and cruise, wind and VOR navigation.	762	HP-41 Aviation Pac	
+CIRCUIT.MOD	Linear circuit analysis: ladder (LNAP) and general (GNAP) networks and their frequency response, transmission lines and stubs.	763	HP-41 Circuit Analysis Pac	41/application-pacs/circuit-gnap.nov,41/application-pacs/circuit-lnap.nov
+CLINICAL.MOD	Clinical laboratory and nuclear medicine: blood and renal values, body surface area, thyroid, radioactive decay, radioimmunoassay, and statistics.	764	HP-41 Clinical Lab and Nuclear Medicine Pac	41/application-pacs/clinical-lab-bstat-chi-tstat.nov
+FINANCE.MOD	Time value of money, cash flows (IRR, MIRR, NPV), amortization, depreciation, bonds and day counts.	766	HP-41 Financial Decisions Pac	41/application-pacs/financial-bond.nov,41/application-pacs/financial-money.nov
+GAMES.MOD	Games: Bagels, biorhythms, craps, hangman, pinball, space war and sub hunt.	772	HP-41 Games Pac	41/application-pacs/games-craps.nov,41/application-pacs/games-pinball.nov,41/application-pacs/games-subhunt.nov,41/application-pacs/games-swar.nov
+HOME-MGT.MOD	Home management: budgets, travel costs, stocks, loans and savings, retirement accounts, insurance, checkbook and home buying.	773	HP-41 Home Management Pac	41/application-pacs/home-mgt-budget.nov,41/application-pacs/home-mgt-finance.nov,41/application-pacs/home-mgt-stocks.nov,41/application-pacs/home-mgt-travel.nov
+MACHINE.MOD	Machine design: cams, four-bar linkages and cranks, gears and springs.	775	HP-41 Machine Design Pac	
+MATH.MOD	Matrices and simultaneous equations, roots of equations and polynomials, integration, differential equations, Fourier series, complex numbers, hyperbolic functions and triangles.	776	HP-41 Math Pac	41/application-pacs/math-intg.nov,41/application-pacs/math-trans.nov
+NAVIGATION.MOD	Celestial navigation with a built-in almanac: sights of the sun, moon, planets and stars, great-circle and dead-reckoning sailings.	785	HP-41 Navigation Pac	
+PETROLEUM.MOD	Properties of natural gas, oil and water for reservoir engineering: compressibility, formation volume factors, viscosity and solution gas.	787	HP-41 Petroleum Fluids Pac	
+REAL-ESTATE.MOD	Real estate finance: loans and amortization, NPV and IRR, depreciation, wraparound mortgages, rent and sale analysis.	789	HP-41 Real Estate Pac	41/application-pacs/real-estate.nov
+SECURITIES.MOD	Bonds, stocks, call options, hedging and option spreads.	791	HP-41 Securities Pac	41/application-pacs/securities-bonds.nov,41/application-pacs/securities-call.nov,41/application-pacs/securities-stock.nov
+STANDARD.MOD	HP's Standard Applications: stack and arithmetic lessons, a calendar, word games, base conversion, finance, root finding, curve fitting and complex numbers.	795	HP-41 Standard Applications Manual	
+STAT.MOD	Statistics: moments, analysis of variance and covariance, curve fitting and multiple regression, t and chi-square tests, contingency tables, rank correlation and distributions.	800	HP-41 Stat Pac	
+STRESS.MOD	Beams (simple, cantilever, fixed, propped and continuous), columns, section properties, Mohr's circle, Soderberg fatigue and vectors.	806	HP-41 Stress Analysis Pac	41/application-pacs/stress-column.nov,41/application-pacs/stress-soder.nov,41/application-pacs/structural-stress-section.nov,41/application-pacs/structural-stress-simple.nov,41/application-pacs/structural-stress-vector.nov
+STRUCTURAL.MOD	Beams (simple, cantilever, fixed, propped and continuous, with settlement), frames, section properties, and concrete beams and columns.	807	HP-41 Structural Analysis Pac	41/application-pacs/structural-colsi.nov,41/application-pacs/structural-stress-section.nov,41/application-pacs/structural-stress-simple.nov,41/application-pacs/structural-stress-vector.nov
+SURVEY.MOD	Traverses and their adjustment, intersections, curves, resection, areas, earthwork volumes and coordinate conversions.	808	HP-41 Surveying Pac	41/application-pacs/survey-curve.nov,41/application-pacs/survey-trav.nov
+THERMAL.MOD	Gas laws (ideal, Redlich-Kwong, polytropic), flow, steam properties, heat exchangers and black-body radiation.	810	HP-41 Thermal and Transport Science Pac	
+41Z_BS_2X2.MOD	Complex numbers, extended 41Z: a complex stack, arithmetic, transcendental and hyperbolic functions, vectors, and higher functions such as ZGAMMA, ZZETA, Bessel functions and ZSOLVE. Needs Library #4 (shows NO LIBRARY without it) and shows NO CX/OS with it.			41/3rd-party/hp-41-z-keys.nov
+ADV-APP.MOD	Programs from Grapevine Publications' Advantage books: electrical circuits, statics, and computer science (binary arithmetic and bit operations).			
+AECROM.MOD	Engineering tools: the Program Generator (programs from typed formulas), curve fitting, hyperbolic functions, triangles, circles and unit conversions.	1159	AECROM User's Manual	41/3rd-party/aecrom-program-generator.nov
+ALGEBRA.MOD	Polynomials (arithmetic, roots, fitting and interpolation), advanced matrix functions, and eigenvalues and eigenvectors. Related to SandMath IV.			
+ALPHA.MOD	Alpha register functions: substrings, searching, case, and conversions between numbers and text, plus display utilities and transfers between alpha and registers.			
+ASSEMBLER3.MOD	MCODE assembler and disassembler, with ROM, MLDL and byte-level tools.			
+ASTRO10000.mod	Astronomy over long time spans: the Sun, Moon and major planets, precession, and equatorial, ecliptic and horizontal coordinates. Covers -8000 to +12000 for the Sun, Mercury, Venus and Mars, and -4000 to +8000 for the Moon and other planets.			
+CCD.MOD	W&W's CCD module: array and matrix functions, alpha, display and I/O extensions, tools for synthetic programming and its own CATALOG, to simplify programming.	1187	CCD Module Owner's Manual	41/3rd-party/ccd-module.nov
+CHESS.MOD	Chess against the calculator, with MiniChess, checkers, the knight's tour, eight queens and other board games. The Rubik's cube programs are now a separate module.			
+DAVID.MOD	MCODE assembler and disassembler for MLDL development: the Eramco David Assembler.	1222	Eramco ES 84081B David Assembler	41/3rd-party/david-assembler.nov
+EXT-IL.MOD	HP-IL extensions: more mass storage, buffer and printer functions, such as SDIR, SCOPYFL, READBUF and PRTAID.	1227	Extended IL ROM	
+FORTH.MOD	FORTH programming language, the original FORTH 41 ROM: compiler, Forth primitives (DUP, SWAP, ROT, EMIT) and memory utilities (CRFRAM, READEM, WRTEM).			41/3rd-party/forth.nov
+FUNSTUFF.MOD	Games library from PPC, DataFile, the Swap Disks and other sources: board, action, casino, pinball and slot-machine games (CHKERS, REVERSI, LANDER, POKER), plus sound effects.			
+# These three HEPAX variants are absent from the hp41.org module list.
+HepaxAdv.mod	HEPAX programming and file tools with 16K of built-in HEPAX RAM. Includes a hex editor, disassembler and ROM read/write tools.	1235	HEPAX Module Owner's Manual Volume 1	41/3rd-party/hepax-classic.nov,41/3rd-party/hepax-hexedit.nov,41/3rd-party/hepax-ramed.nov	V41R9/MOD/HepaxAdv.mod
+HEP-2MEM.MOD	Adds 16K of RAM for HEPAX files and programs. Requires a HEPAX ROM module for file functions.				V41R9/MOD/HEP-2MEM.MOD
+HEP-MEM.MOD	Adds 8K of RAM for HEPAX files and programs. Requires a HEPAX ROM module for file functions.				V41R9/MOD/HEP-MEM.MOD
+HEPAX.MOD	Advanced programming and memory: HEPAX RAM for MCODE and user programs, file functions, a hex editor, disassembler and ROM read/write tools.	1235	HEPAX Module Owner's Manual Volume 1	41/3rd-party/hepax-classic.nov,41/3rd-party/hepax-hexedit.nov,41/3rd-party/hepax-ramed.nov
+ICEBOX.MOD	Modified ToolBox ROM to switch RAM blocks from a FOCAL program, plus system tools for ROM checksums, catalogs, key assignments and hex conversions.			
+LIBRARY4.MOD	Library of routines that resides in Page 4, called by specially written modules such as SandMath, ToolBox and Rampage; it has no functions of its own. Supersedes all previous versions.			
+MAHJONG.MOD	Mah-jong scoring by Collin Leggate and Ángel Martin, plus printer fun: a banner printer by Charles R. Ammerman and a calendar printer by Roger Hill.			
+NEXT.MOD	Extension ROM for NoV-64, HEPAX, XF/M and CCD modules: control functions and system extensions for ROM and RAM pages, HEPAX chains, files, catalogs and key assignments.			
+OSX_BS4X.MOD	Operating system extensions based on the CCD ROM: alpha and key functions, catalogs, the HEPAX disassembler and hex editor, and MCODE tools. Needs Library #4 in another port.			
+PANAME.MOD	Advanced printing and utilities by members of the Paris PPC club: functions for the 82163 video interface, the 82162A printer and the 82905, plotting, and alpha and register tools.	1256	HP-41 Paname ROM User Manual	
+POLYN_8K.MOD	Polynomials: arithmetic, roots (QUAD, CUBIC, QUART, PROOT), fitting, orthogonal polynomials and complex polynomials, with complex arithmetic functions.			41/3rd-party/polynrom.nov
+POWER_CL.MOD	HP-41CL utilities: plugging ROM images, the memory management unit, turbo speeds, flash and serial functions, and the CL library. Requires Library #4.			41/3rd-party/powercl-launcher.nov,41/3rd-party/romed.nov
+PPC.MOD	About 120 programs and routines from the PPC users' club, the work of over 100 club members.	1330	PPC ROM User's Manual	
+QUATERNION.MOD	Quaternions: arithmetic, elementary functions, equations and orthogonal polynomials, plus special functions (AIRYQ, ERFQ, GAMQ, JNQ) generalized to quaternion variables, with real order or degree.			
+RAMPAGX4.MOD	RAM page utilities: RAM editing, buffers and key assignments, registers and extended memory files. Library #4-aware version; needs Library #4 in another port.			
+RUBIKS.MOD	Rubik's Cube solver, now standalone with improved data entry routines. Reference: PPC V9N1P30 and V9N2P23.			
+SANDBOX.MOD	MCODE functions from old user-group journals: system, flag and register utilities, alpha strings (LEFT$, MID$, RIGHT$), extra math (hyperbolics, complex arithmetic, sorting) and a hacker's lab of ROM and hex tools.			
+SMATH44_4x4.MOD	Extended math, 32 KB: special functions (gamma, Bessel, zeta and more), number theory, statistics, curve fitting, integration and solving, fractions and hyperbolics. Needs Library #4.			41/3rd-party/sandmath.nov,41/3rd-party/sandmath-2.nov,41/3rd-party/sandmath-iv.nov
+SNDMATRX4_BS.MOD	Matrices built on the CCD array functions, advanced matrix operations and polynomials (roots, fitting, EIGEN). Requires Library #4 and SandMath 44.			41/3rd-party/sandmatrix.nov
+SKWIDBC.MOD	Bar code generation: makes bar code for programs, data and alpha on a printer.	1360	SKWIDBC User's Manual	
+SUDOKU.MOD	Sudoku solver, plus sound effects (CLAXON, RASP, GOOSE) and Morse code (MORSE).	https://calc.fjk.ch/db/sy41cl/doc/hp41_sudoku-sound-mini-manual.pdf	Sudoku & Sound mini-manual	
+TBOX4_L4.MOD	Programming and system tools, catalogs and a hacker's lab (ROMED, HEXIN, COMPILE). Needs Library #4 in another port.			41/3rd-party/romed.nov
+UNITCONV.MOD	Unit conversions with catalogs of units and physical constants: a modified Thermal and Petroleum unit management system with electrical units added.			
+ZENROM.MOD	Synthetic and MCODE programming tools: the MCED and RAMED editors, CODE and DECODE, and memory functions (CLMM, NRCLM).	1434	ZENROM: The HP-41 Programmers Module	41/3rd-party/zenrom-mced.nov,41/3rd-party/zenrom-user-alpha-keyboard.nov
+41Z.MOD	Complex numbers: arithmetic, transcendental and hyperbolic functions, a complex stack, vector operations, and higher math such as ZGAMMA, ZZETA, Bessel functions and polynomial roots (ZPROOT).			
+41Z_44.MOD	Complex numbers, Library #4-aware version of the HP-41Z: arithmetic, transcendental functions, a complex stack, vector operations and higher math (ZGAMMA, ZERF, ZLI2, ZZETA). Needs Library #4.			
+ABRAFRACT.MOD	Abrasive formulations: calculations for abrasive formulations and abrasive discs, including the DISCS and THICK programs.			
+ADVENTURE.MOD	Text adventure games: Antonio Lagana's Dungeon, Bruce Bailey's Adventure, Legros and Maryssael's Black Castle, Hunt/Catch the Wumpus, Layne K. Johnson's Terror Damm, Frank Wales's Dungeon of Death and Doug Hanson's Black Tower.			
+ADVTGMTH.MOD	Math applications extending the SandMatrix: matrix manipulation (minors, sorting, rotation), 2D integration and solving, interpolation (CSPLINE, JACOBI, POLZER) and nonlinear systems (NLSYS).			
+AECROM-II.mod	Engineering tools, upgraded AECROM: the Program Generator, curve fitting, hyperbolic functions, triangles, circles and conversions. Uses 13-digit math routines where possible and adds CFX and SFX to the FAT.			
+ALPHA44.MOD	Alpha register functions: substrings (LEFT$, MID$, RIGHT$), searching, case conversion and number-text conversions. Library #4-aware version with two FATs.			
+AMASTRO.mod	Amateur astronomy: telescope and observation utilities, with programs such as *GAZE, *OBSRV, MOON, EPCALC and JDT.			
+ANCHORAGE.mod	Tides: calculates the water level at Anchorage and Anchor Point, Alaska.			
+APAC.MOD	Flight planning for the P-3B/C Orion: climb, cruise, loiter and descent, fuel and time.			
+ASSEMBLER4.MOD	MCODE assembler and disassembler, the version after Assembler 3, with byte-level tools and disassembly printing (PRDIS).			
+ASTRO2010.MOD	Astronomy: ephemerides of the Sun, Moon and planets, satellites, comets, coordinate transformations and refraction, plus miscellaneous programs such as ECLIPSE, EASTER, PHASE and ZODIAC.			
+ASTROLOGY.MOD	Astrological calculations, with the ASTRO, STAR and MKSTAR programs.			
+ASTROREFR.mod	Astronomical refraction: refraction models and corrections between apparent and true altitude, with programs such as OWENS, RADAU, REF13 and MREF.			
+ASTROUI.MOD	Astronomy user interface, companion to ASTRO2010: includes a large star database by JM Baillard and date conversions (YMD-D, D-YMD).			
+AUTOFINANCE.MOD	Automobile financing calculations for sales and leases: rate, APR, down payment, trade-in and fees, with a recap.			
+BASIC.MOD	BASIC language (BASIC, LOAD, LIST, RUN, SAVE) and a word processor (TYPE, TXTCH), compiled from Users' Library programs.			
+BCMW.MOD	Custom application ROM; no documentation for it is known.			
+BEECHCRAFT.MOD	Aviation navigation and flight planning, from Beechcraft.			
+BESSEL_8K.MOD	Bessel functions: ordinary, modified and spherical Bessel functions, zeros, integrals, Airy and Kelvin functions, gamma-related functions, and a page of complex-number functions including complex Bessel functions.			
+BLDROM.MOD	MCODE and ROM-building tools: alpha, stack, binary and hex functions, plus a few complex-number functions. Never released.			
+BOEING-B52.MOD	Programs for the Boeing B-52: engine pressure ratio, airspeed and fuel flow, with data input and output.			
+boost.mod	System extensions, companion to OS4: CAT', ASN', extended register access (XRCL, XSTO), push and pop of stack, flags and alpha, delays, key input and random numbers.			
+BUFFER.MOD	Buffer functions for the 41Z complex number ROM: create, store, view and save buffers, key assignment utilities, and a complex-number buffer (ZBUFFER).			
+CAB41.MOD	Rotor balancing calculations, with English, German and French prompts (ENGL, DEUTSCH, FRANC).			41/3rd-party/cab-41.nov
+CCD-OSX.MOD	CCD OS extensions in a single 4K page: alpha, display and hex functions, ROM save and get, and random numbers from the W&W CCD module.			
+CCDADV.MOD	Matrix and system extensions built on the CCD module: matrix inversion, determinants, Gaussian elimination and matrix utilities, plus file, key assignment and buffer tools.			
+CHAOS.MOD	Chaotic systems, first-level approximation: logistic map and Feigenbaum constants, pendulums (double, elastic, magnetic), attractors (LORENZ, RSSLER, THOMAS, SPROTT) and the n-body problem.			
+CIVUSER.MOD	Civil engineering: programs from the Civil Engineering Special Collection, Grapevine's "Static with Advantage Module", and a UPLE program implementing the Cross method for structures.			
+CMT-200.MOD	Data acquisition and control: digital I/O, buffers, interrupts, strobes and timing for the CMT-200 system.			
+CMT-300.MOD	Programmable measurement system: CMT-300 multimeter control (VDC, VAC, ADC, AAC, KOHM, ranges, alarms), data logging and plotting.			
+COCKTAIL41.mod	Ephemeris of the Sun, Moon and planets for 1700 to 2300, plus miscellaneous programs: systems of equations, series, geodesy, integrals, differentiation, differential equations, primes, statistics and cosmology.			
+COUNTRIES.MOD	World countries and capital cities, grouped by region, with listing and random-pick functions.			
+CPXMTRX.MOD	Complex matrices: arithmetic, transpose, minors, determinants, inversion, eigenvalues and matrix rotation.			
+CRYPTO41.MOD	Cryptography: encryption and decryption of alpha, registers and files, passwords and file locking, and coding theory (HUFFM, SHANN). Requires Library #4.			
+CURVEFIT.MOD	Curve fitting: AEC fitting, advanced fits, standard PPC fits, Kolb's methods, polynomial fitting and interpolation (LAGR, AITKEN, CSPLINE), and statistics utilities.			
+CVLENG.MOD	Civil engineering: programs from the Civil Engineering Solutions Book, plus Grapevine's "Static with Advantage Module".			
+CVPAK.MOD	Petroleum pipe and valve calculations: valve flow coefficients for liquid, vapor, gas and two-phase flow.			
+DERIVE41+.mod	Differential operators and differential geometry: combines DERIVE41 and DIFFGEOM, with Riemannian and non-Riemannian manifold tensors and a few extra functions.			
+DERIVE41.mod	Differential operators: numerical derivatives, gradient and Hessian (HESSGR), Laplacian (LAPN), biharmonic (BHRM), and curvature functions such as KGM and KHT.			
+DERIVITGR.mod	Differential operators, integration and differential equations: many DERIVE41 programs, several improved (especially CDGL+), plus Runge-Kutta solvers (RK7, RKN6) and GL16.			
+DIAMOND.MOD	Investment calculations: buying, holding, selling and retirement amounts.			
+DICTIONARY_V4.MOD	English-Spanish and Spanish-English dictionary of 533 words: nouns, verbs and other words, with word lists, random words and a hangman game.			
+DIFFEQTN.MOD	Differential equations: Runge-Kutta methods (RK4 to RK8, RKF), Bulirsch-Stoer, and Nth-order equations.			
+DIFFGEO1.mod	Differential geometry: derivatives, curvature, Laplacian, Riemannian tensors (CIJK, RIJKL, RIJ, EIJ, WIJKL), curl and divergence.			
+DIFFGEO2.mod	Differential geometry: derivatives, curvature, Laplacian, Riemannian tensors (CIJK, RIJKL, RIJ, EIJ, WIJKL), curl and divergence.			
+DIFFGEOM.mod	Differential geometry: derivatives, curvature, Laplacian, Riemannian tensors, curl and divergence. Based on DIFFGEO1, it also calculates a few tensors in non-Riemannian manifolds.			
+DIGITPAC.MOD	Digital tools: binary, octal and hex input and display, bit operations, base conversions and an HP-16C emulator. Exactly the upper page of the New_Devil module.			
+DIVINATION.mod	Divination: pseudo-random numbers, Futhark runes, the 13 Witches' runes and the Yi-King.			
+DSTAT.mod	Statistical analysis of data sets, with the DATA, STAT, MCF+ and RUNTST programs.			
+DYERKA.MOD	Test ROM of register, stack, alpha and buffer utilities.			
+ELIPAPPS.MOD	Elliptic applications and orbital mechanics: ellipse perimeters and arcs, orbit time of flight (TOF, ORBIT), and data for the solar system planets.			
+ELLIPSOID.mod	Ellipsoids, hyperellipsoids and elliptic or ellipsoidal functions: coordinate conversions (LB-XYZ, UV-XYZ), surface areas (SAE, SAHE) and elliptic integrals (RF, RG, RJ).			
+ELLIPSREF.mod	Ellipsoidal refraction calculations, with programs such as EREF, OWENS, LSPN and VINC.			
+ELLIPTIC.MOD	Elliptic functions and orthogonal polynomials: elliptic integrals, AGM, Jacobian elliptic functions, THETA and WEF, and polynomials such as CHBT, HMT, LAG and LEG.			
+EPH2026DEC.mod	Ephemerides: accurate positions of the Sun, Moon and major planets (ECL, EQ, AZ). Updated monthly; this edition is for December 2026.			
+EPIDEMICS.MOD	Virus epidemics: reproduction rate, SIR and Reed-Frost models, plus unrelated extras such as curve length, EASTER and tape calculations.			
+ETSII_3AB.MOD	Thermodynamics: general thermodynamics, steam properties and liquefaction cycles (LINDE, HEYLAND, CLAUDE), with refrigerant data (FREON, NH3, R12) and VANLAAR and WILSON programs.			
+ETSII_4AB.MOD	Fluids, work and heat: fluid dynamics and water pumps, pipe flow (MOODY), dynamic balancing, mechanical methods (HOLZER) and heat transfer.			
+ETSII_5AB.MOD	Electrical engineering, mostly power systems: delta-wye conversions, two-port parameter conversions (ABCD, Z<>T), digital logic and truth tables, chopper circuits, and circuit and ladder analysis.			
+ETSII_6.MOD	Control systems and numerical methods: control and electrical routines (dB+, MUTIND, SWING) and numerical solvers for differential, Laplace and Poisson equations (2RK4, DIFSN, LPLC, POIS).			
+EVAL_APPS.MOD	Pre-programmed applications for the Formula Evaluation ROM: formula programs for math and special functions (AGM$, GAM$, ERF$, LEG$, JDN$) and script evaluation from X-Memory (EVALXM, EVLXM+).			
+EVAL_EQNS.MOD	Equation solver with variable menus, an equation library and record handling. Requires the Formula Evaluation ROM 1H and Library #4 R59 or higher.			
+EVAL_VF.MOD	Formula evaluation: evaluates formulas typed in ALPHA directly, without writing RPN programs (EVAL$, EVALY), with string functions and program-flow structures (IF, FOR, WHILE, SELECT, CASE).			
+FAIRFIELD.MOD	Custom application ROM with two pages of short-named routines (TT, BT, YB, KW); no documentation for it is known.			
+FILTERS.MOD	EE filters and networks: op-amp circuits, filter design (Butterworth and Chebyshev types such as BWLP and CBLP), and network analysis.			
+FOCAL_ASSY.mod	Assembler and disassembler (ASSEMB, DESAS) with MCODE mnemonic routines, plus a DEVIL SET section of buffer, label and checksum tools; from the 41 Swap Disk collection.			
+FORTH+.MOD	FORTH programming language, improved version of the original FORTH 41 ROM: compiler, Forth primitives (DUP, SWAP, ROT, EMIT) and memory utilities (CRFRAM, READEM, WRTEM).			41/3rd-party/forth.nov
+GASPROP_p.MOD	Properties of technical gases: data for CH4, C2H6, C3H8, C4H10, NH3, R22, O2, CO2, N2 and other gases, with conversion and service routines across seven function tables.			
+GEIR.mod	Essential programs and utilities: base conversions (B-D, H-D), percentages, combinations, LUHN check, alpha and prompt tools, fraction math, and MCODE ROM tools (GROM, WROM).			
+GEOMTR11.MOD	Geometry problems: cross and dot products, Heron's formula, quadrics, distances between points, lines and planes, and transformations (ROMAT, ISO?).			
+GJM_2E.MOD	Mixed math tools: arithmetic shortcuts, a slide-rule simulator (SR) with subscales, FOCAL programs (AOS, CSPLINE, NLSEQ), continued fractions, derivatives and means. Needs Library #4 R59b or later.			
+GMAC2.MOD	Automobile financing: quotes, APR, payments, terms, capitalized cost and worksheets (QUOTE, APR, PMTS, WKSHT).			41/3rd-party/gmac-financing-program.nov
+GMAC3.MOD	Automobile financing: loans, amortization, payments, balloons, discounts, yields and APR, including truck deals (LOAN, AMORT, BLEND, YIELD, TRUCK).			41/3rd-party/gmac-financing-program.nov
+GRAVITIME.MOD	Gravity and time: gravity (GRV, GRV3), geodesy (GEO), cosmology (COSMO, HUBBLE), and calendar and time-scale conversions (GR-LS, TT-UT, JDAY, DTTM).			
+HANDY.mod	Steady-state analysis of structures modeled as interconnected two-port networks: S, Z, Y, H and G parameter conversions, cascade, series and parallel connections, and RLC elements.			
+HELPSYS.MOD	Help system: descriptions of flags (FLAGS), help files and key maps that document the author's other modules (MKEYS, ZKEYS).			
+HEPAX_4H.MOD	Modified HEPAX, 100% compatible with the original, with new features and improvements, including a HEXTRA section (HFLADR, HFLTYP, RLSRAM, CLHM).			
+HP-16C_BS.MOD	HP-16C simulator: integer modes, word sizes, bitwise logic, shifts and rotates, with its own 16C stack. Needs Library #4.			
+HP41AOS.MOD	Algebraic operating system (AOS) for the HP-41: AOS keyboard modes (AOS57, AOS67, AOSXM), a variable-size stack, floating registers, alpha stack and formula evaluation.			
+HP67_FUN.mod	Games by various authors: Battleship, Chess, Golf, Moon Lander, Space War, Star Trek and Tic-Tac-Toe.			
+HPRCPLX.mod	Hypercomplex numbers and bions: arithmetic, elementary and hyperbolic functions, orthogonal polynomials and special functions such as AIRYA, GAMA and ZETAA.			
+HYDRACOMP.MOD	Hydraulic computations: cylinders, accumulators, motors, hoses, pipes, tubes, orifices, winches, pressure, temperature and viscosity.			41/3rd-party/hydracomp.nov
+ICODE.MOD	Byte-level programming: functions that work on 2 scratch registers, for addresses, bytes, nybbles, flags and pointers (FETCH, PUT, SWPBYT, EXNYB).			
+IERF.MOD	Inverse error function by several methods (CUDASP, CUDADP, HALLEY, STRECOK), plus ERF.			
+IL_BUFFER.MOD	HP-IL buffer functions: all the buffer functions from HP-ILDEV plus some of its digital functions, as a standalone module; adds base conversions, bit logic and 56-bit operations.			
+IMS-SYS4.MOD	Media planning for TV, radio and newspaper schedules, with reports, data banks, printing and tape storage.			41/3rd-party/ims-system-4.nov
+INDOORS.MOD	Indoor lighting calculations for the Philips indoor lighting program (INDOOR), plus a CHOPPER section and a Battleship game.			
+INTDIFFEQ.mod	Integral and differential equations: integral equation solvers (2FHAB, 1VLTR, 2VLTR), differential equation solvers (RKV89, RKN8X) and a Gauss-Kronrod integrator (G25K51).			
+INTEGRATOR.MOD	Numerical integration: Gauss-Chebyshev, Gauss-Hermite and Gauss-Legendre quadrature, discrete integrals, elliptic integrals, Romberg integration, and HP and PPC routines.			
+ISENE.mod	Time management, file management and utilities: alarms, timers, weekday tools, notes, encryption, Easter date, finance, and X-Memory and HEPAX file tools.			
+JIMROM.mod	Utilities originally provided with the HHP-16K ROM Emulator: stack exchanges, BCD conversion, NNN storage and recall, CODE and DECODE, and ROM tools (GTOROM, X<>ROM).			
+JMB-MATH.MOD	Math: hyperbolic functions, elliptic integrals, orthogonal polynomials, special functions (AIRY, ERF, ZETA, JNX), asymptotic expansions, and tools such as SIMPLEX and NCSI.			
+JMB-MATRIX.MOD	Matrix manipulation: creation, arithmetic, inverse, powers, roots, exponential and logarithm, eigenvalues, linear systems, magic squares and polynomials.			
+JMB_CAL.MOD	Calendars: conversions between calendars (DT-MY, DT-HLS, DT-EG), Easter and Pesach dates, Julian day, phases and eclipses, using routines from Jean-Marc Baillard's web pages.			
+ladybug.mod	Integer mode much like the HP-16C: bitwise and logical operations, number bases, word sizes, shifts, rotates and double-length arithmetic. Needs the OS4 extension module.			41/3rd-party/ladybug.nov
+Laitram-XQ2.mod	Keyboard and programming system that lets you program with only two keystrokes per line.			41/3rd-party/laitram-xq2.nov
+LANDNAV.MOD	Orienteering: positions, destinations, UTM coordinates, bearing conversions (M↑G, G↑T), slope, ETA and unit conversions.			41/3rd-party/landnav.nov
+MELBOURNE.MOD	Utilities developed by the PPC Melbourne chapter from JIMROM 1H: stack exchanges, NNN storage, CODE and DECODE, program packing, key assignments and alpha string tools.			
+NBODYPB.mod	Gravitational n-body problem: programs using Newtonian and Einsteinian gravitation (GM3, GM4, GM6, PLN4, PLN6).			
+OSX_BS4X-P6.MOD	OS extensions based on the CCD ROM: alpha, display and hex functions, buffer and key assignment tools, page utilities, and the HEPAX disassembler and hex editor. Requires Library #4. Port 6 version.			
+OSX_BS4X-P7.MOD	OS extensions based on the CCD ROM: alpha, display and hex functions, buffer and key assignment tools, page utilities, and the HEPAX disassembler and hex editor. Requires Library #4. Port 7 version.			
+PPC-MELB.MOD	Functions from the PPC Melbourne chapter, based on the JIMROM 1H: stack exchanges, ROM and byte tools (X<>ROM, GTOROM, CODE, DECODE), key assignments (PKEY, CLRKEY) and alpha strings (CHR$, R$, L$).			
+SERIES.MOD	Sums, series and areas: single and multiple sums, series and products, and areas of triangles, circles and polygons, plus hyperbolic functions. Includes fractional integro-differentiation.			
+SYSDEMO.MOD	System demonstration programs for HP-41 peripherals and modules, including WATCH, TIMER, ALARM, CASSET, XFUNC, HPILPR, PLOT, GPIO, DMM and VIDEO, plus extra bonus programs such as VDO80 and CHRSET.			
+TINKER_AFB.MOD	Flight management programs for the E-3A, from Tinker Air Force Base.			
+TR1D.mod	Functions from the PPC-Toulouse members, based on the PPC ROM 2C: stack exchanges, ROM and byte tools (X<>ROM, CODE, DECODE), key assignments, alpha strings (CHR$, R$, L$) and catalogs (XCAT).			
+XROM.MOD	Functions from obscure modules: ROM and hex tools (HEX2ROM, ROM2HEX, PCAT), debugging and jumps, byte and return-stack functions, and key-assignment toggles.			
+DISASM4E.MOD	MCODE disassembler, with ROM tools such as WROM, WMOVE, COMP, SUMBL and FATCAT.			
+IEC287.MOD	Electrical calculations for IEC 287, by Kabelwerke Brugg AG: programs KWB1, KWB2 and KWB3.			
+ACTION_GMS.MOD	Action games compilation: Flying Goose by Donald R. Houchins, High Rollers by Randal C. Gibson, Lunar Lander by Mark Gessner, Nim by Bob Laughton, Star Raiders by George Ruppert, plus Submarine Hunt and Truck Routes.			
+ADVT_1.MOD	Adventure games, part 1: Antonio Lagana's Dungeon, Bruce Bailey's Adventure, Tom Longland's Arena of Death, Legros and Maryssael's Black Castle, Dejan Ristanovic's Hobbit Adventure and Wumpus games, plus AIP and RNG utilities.			
+ADVT_2.MOD	Adventure games, part 2: Layne K. Johnson's Terror Damm, Frank Wales's Dungeon of Death, Doug Hanson's Black Tower, Peter O. Johnson's Swords and Sorcery, Michael Heinz's Tower of Skelos, plus EF/M Caves and Ghost Town.			
+FORECAST.MOD	FORECASTER programs (START, EDIT, FC), plus date and astronomy functions: Julian and calendar dates (JD, CD), day of week, precession, rise and set times, and sidereal time.	1310	Market Forecaster: The Stockmarket Computer Owner's Manual	
+KNIGHTTOUR.MOD	Knight's tour: a sequence of knight's moves on an m x n chessboard that visits each square exactly once, including closed tours for several board sizes.			
+MARKS3A.MOD	MCODE debugger (DEBUG), with buffer tools, ROM read/write and checksums, stack and register functions, and sounds; see Datafile V36N1P22.			
+MDP1.MOD	Mortar fire-direction calculations: grid and polar targets, adjusting fire, firing data and corrections. Needs MDP ROM 2, which holds its routines.			
+MDP2.MOD	Routines for MDP ROM 1's mortar fire-direction programs: targets, meteorological data, prompts, error messages and recovery. Used with MDP ROM 1.			
+MIL-ENG.MOD	Six combat engineering programs: cratering, wire, bridge classification, demolitions and mines (CRATER, WIRE, BRDGCLS, DEMO, MINES).			
+MORTAR.MOD	Mortar fire-control programs: targets, positions, meteorological corrections, surveys and traverses, for 81 mm and 120 mm mortars.			41/3rd-party/mindef-mortar.nov
+MLROM.MOD	Machine language tools: CODE and DECODE, a compiler, byte editing (INSBYTE, STOBYTE), program pointer access, ROM checksums and hex keyboard entry.			
+MONOPOLY.MOD	Game of Monopoly (real dice required), with chest cards and bonus programs (3JONG, 4JONG, HERBIE, NIM).			
+MPL2V1F.MOD	Extended-precision floating-point math, with up to about 1000 digits and exponents up to ±2048: arithmetic, powers, reciprocals and buffer storage.			
+MW6KOELN.MOD	Undocumented EPROM, probably from MW Software Köln: short-named routines plus PASN, PSIZE, REGMOVE and REGSWAP.			
+MUECKE.MOD	Structural engineering programs, with one- and two-character routine names.			
+NAVCOM2.MOD	Celestial navigation programs, with one- and two-character routine names.			41/3rd-party/navcom.nov
+NAVPAC2.MOD	Celestial navigation: sights of stars, the Sun, the Moon and the planets, plus great-circle and rhumb-line sailing, rise and set times, and unit and grid conversions.			
+NFCROM.MOD	Low-level programming: disassembler, CODE and DECODE, ROM checksums, hex-decimal conversion, byte loading and bit logic (AND, OR, XOR).			
+NONLINR.MOD	Non-linear problems: systems of non-linear equations, nth-order differential equations, and Laplace, Poisson and diffusion equations.			
+NUMTHRY.MOD	Number theory: Bell, Bernoulli, Catalan, Euler, Fibonacci and Pell numbers, partitions, Farey sequences, GCD, prime test and Pythagorean triples.			
+OILWELL.MOD	Oilwell drilling calculations for drilling personnel, including drilling operations (DOP0 to DOP7), nozzle areas (NOZA) and pressures (PRES).			
+OS4.MOD	Page 4 extension that removes several HP-41 operating system limitations; used by Ladybug 1A and Boost41.			
+OUTERPLNTS.MOD	Heliocentric ecliptic coordinates of the outer planets (HJUP, HSAT, HURA, HNEP) for 2016-2023.			
+PARDIFFEQ.MOD	Partial differential equations (diffusion, Poisson, wave) and a variational problem, with a shooting method (SHOOT) and Euler-Lagrange solver (EULAG).			
+U-BAHN.MOD	Berlin U-Bahn city map for subway path-finding. Needs MPATHS.			
+MPATHS.MOD	Path-finding engine for subway networks: routes, transfers and station info (FPATH, XFER, STNAME), plus maze programs (MAZE). Needed by the city maps except NYC.			
+MLONDON.MOD	London Tube city map for subway path-finding. Needs MPATHS.			
+MMADRID.MOD	Madrid Metro city map for subway path-finding. Needs MPATHS.			
+NYCSUB.MOD	New York City subway map with its own path-finding functions (FPATH, XFER, STNAME), so unlike the other city maps it does not need MPATHS.			
+MPARIS.MOD	Paris Metro city map for subway path-finding. Needs MPATHS.			
+PIE_ROM.MOD	Pi and e: formulas and series for pi (VIETA, WALLIS, LIUHUI, RAMA10), digit generators (PIDIG, PI1K, E2900) and continued fractions (CFPI, CFE).			
+PK1A_ALPHA.MOD	Alpha, pointer and register MCODE functions: alpha editing and viewing (ADL, AXR, VWA, REG>A, A>REG), byte pointers (BPT, PTR), and register functions (RCL, STO, X<>, DSZ, ISZ).			
+PK1A_KEYABLE.MOD	Alpha, pointer and register MCODE functions, keyable version: alpha editing and viewing (ADL, AXR, VWA, REG>A, A>REG), byte pointers (BPT, PTR), and register functions (RCL, STO, X<>, DSZ, ISZ).			
+PK1B_FLAG.MOD	Flag, stack and tone MCODE functions: flag maps and tests (FLAGMAP, FC?S, SFX), display formats, stack exchanges and comparisons (Y<>Z, X>=Y?, X=YZ?), tones (BEEPMOD, TONEX) and a table section (CONSTAN, GEOPOS, PERIOD).			
+PK2CD_MATH_PHYS.MOD	Math and physics MCODE functions: hyperbolics, primes, GCD and LCM, sums, combinatorics, polynomials, decibels and plane geometry (PYTH, HERON, CIRKEL), plus physics routines (LORENTZ, PENDUL, MORSE).			
+PK2CD_KEYABLE.MOD	Math and physics MCODE functions, keyable version: hyperbolics, primes, GCD and LCM, sums, combinatorics, polynomials, decibels and plane geometry (PYTH, HERON, CIRKEL), plus physics routines (LORENTZ, PENDUL, MORSE).			
+PK3F_PROG.MOD	Programming MCODE functions: register and status tests (A?, Σ?, AFCN?), catalogs (FATCAT, CAT3), debugging and loops (DEBUG, LOOP), PEEK and POKE, octal-hex conversion, return-stack functions (SAVERTN, GETRTN) and RAM editing (RAMED).			
+PK3F_KEYABLE.MOD	Programming MCODE functions, keyable version: register and status tests (A?, Σ?, AFCN?), catalogs (FATCAT, CAT3), debugging and loops (DEBUG, LOOP), PEEK and POKE, octal-hex conversion, return-stack functions (SAVERTN, GETRTN) and RAM editing (RAMED).			
+PLANETS.MOD	Planet positions: the sun and planets (SUN, ME, VE, MA, JU, SA, UR, NE, PL), over a longer timespan than TRANSNEP but less accurately.			
+PLAY1C.MOD	Music and sound: FOCAL programs that play tunes (BRTHDAY, JINGLE, MERRY, STAR) and sounds (CLAXON, METRO, RASP), plus miscellaneous utilities (ADOW, ASRCH, CHKROM, QBURN).			
+PLUTOIDS.MOD	Plutoid positions for 14 objects (among them HAU, MAK, ORC, QUA and SAL), over a longer timespan than TRANSNEP but less accurately.			
+POKER.MOD	Card games: draw poker, Texas hold 'em, a one-armed bandit and blackjack.			
+PRECES_NUT.MOD	Precession and nutation: precession valid 200,000 years from J2000 (IAU2006 accuracy near J2000, errors up to a few arcminutes at the extremes); nutation precise to about one milliarcsecond over 1000-3000. Also coordinate conversions (EQECL, EQGAL).			
+PRIDE.MOD	Process and device design application (Pride - Portable Process and Device Design), with functions such as OXIDE, VDS, VGS, VTH and PLOT.			
+PROFISET.MOD	Program blocks in RAM and EPROM (Profiset 2): create, copy, name, pack and select blocks, with block catalogs and info, date functions, and saving to and loading from mass storage.			
+PS0F.MOD	A ROM without a function table; no documentation for it is known.			
+RAMPAGE_CX.MOD	RAM page utilities for the HP-41CX: RAM editing (RAMED, RAMEDIT), extended memory and file functions, register exchanges, and buffer and key-assignment tools (BFCAT, SAVEKA). Requires the CX calculator.			
+RANDOM.MOD	Random numbers: MCODE generators from the Toulouse Math ROM, journal contributions and a Voyager port, plus MCODE and RPN generators from the PPC/Datafile archives and Jean-Marc Baillard's collection. Also Monte Carlo routines and randomness tests.			
+RAW_GAMES.MOD	Games: Biorhythms by Philippe Beaugrand, Hangman by Bill Wickes, Lander by Alan Stein, Mazes by Erik Christensen and Sea Battle (for printer) by Mark Cracknell, plus tunes for the buzzer.			
+RECURSE.MOD	Recursion, modular math and numeric functions: recursive routines (ACKER, FIBO, HANOI, STIR), return-stack tools (RTNS, XQ>GO), number sequences (APERY, BELL, PHI) and modular arithmetic (M+, M*, SQRTM, CONG).			
+ROMSV01.MOD	Utilities and sound: tones and the notes DO to SI, random numbers, memory and key functions, and catalog searches (ELCAT, FIND).			
+SAMLUNG.MOD	German games: Kaefer Jagt, Hamurabi, Black Jack, Moon Buggy and Navy War, plus roulette and a slot machine.			
+SGS-GAS.MOD	Custody transfer calculations for liquefied petroleum and chemical gases, with functions such as LPGS, VCF, TAIT and C4MIX.			41/3rd-party/sgs-redwood-gas-calc.nov
+SHOMWATLVL.MOD	Tide water levels at five ports: Anchorage/Knik Arm, Bombay, Brest, Courseulles-sur-Mer and Hong Kong (TIDE), with complex-number helpers.			
+SIM.MOD	Surveying programs (SURV-505): coordinates, traverses, inverses, curves and staking, plus data transfer and HP-IL/RS-232 functions (SURV-403-4).			
+SIMPLEX.MOD	Linear programming: solves maximization and minimization problems with a slightly modified simplex method.			
+SLANTR-SR1B.MOD	General aviation navigation: flight plans, waypoints and legs, VOR, wind and dead reckoning (FLTPLN, WAYPTS, VOR1B1, ACTWND, *DEDREC).			
+SIROM.MOD	Root solving and numerical integration (FROOT, FINTG, 2DITG): routines from the Advantage Pac, the PPC and a few others, plus applied examples such as ERF, CI, SI and FOURN.			
+SPECTRAL.MOD	Spectral analysis: discrete and fast Fourier transforms (DFT1, FFT, IFFT), filters and Hartley transforms (DHT, FHT).			
+SPEED-MACHINE2.MOD	Horse racing: race times, scoring and ranking (RACE, RTIME, SCORE, RNK). Password is 55.			41/3rd-party/speed-machine.nov
+SUP-R-ROM.MOD	Surveying software.			
+SWAPDISK2.MOD	Utilities from Swap Disk #2: buffers, keys and labels, X-memory, HP-IL disk functions, 82905 control codes and the Sea Battle game.			
+SWPGAMES.MOD	Swap disk games: a French medical check, a French labyrinth, an American football game, Submarine Hunt by James R. Merrill, Cybernetic Hexapawn by Marco de Vries and 3 Ways by L. Stein.			
+SWAPMTH.MOD	Math from the swap disks: equation solving, splines and statistics, special functions (GAMX, ERFX, BETAXY), elliptic functions, fractions and polynomial arithmetic.			
+SWORDS.MOD	Gladiator arena fighting game: create and upgrade a character, view opponents and fight.			
+TVM_1E.MOD	Time value of money: N, I, PV, PMT and FV, with routines from the Advantage Pac and the PPC ROM, plus linear regression, percent and date functions.			
+TOMSROM1.MOD	Surveying functions for an HP-41 with extended functions/memory, such as HMS*, P*R, R*P and INV.			
+TOOLBOX-II.MOD	Utilities for registers, flags and programs, advanced HEPAX tools (jumps, ROM read and write, COMPILE) and a hacker's lab of hex and byte functions and ROM catalogs.			
+TOOLING_PAC.MOD	Machine-shop calculations: points on a circle, chords, pins and drilling, and triangle solutions (SSS, SAS, ASA).			
+TTLRKL.MOD	RCL math and extended register access: RCL arithmetic and indirect functions, plus X- and Y-register sets for SY-41CL and MAXX users. Requires Library #4 R59 or higher and an HP-41CX.			
+TRANSNEP.MOD	Transneptunian objects: positions of 10 bodies (ERIS, HAUMEA, MAKEMAK, PLUTO, SEDNA among them) between 2016/01/01 and 2026/01/08.			
+TREKKIES.MOD	Star Trek games: Advanced Trek by John Rausch, 4 Trek by Cary E. Reinstein, Warp 2 by Rick Garner, Ultra Trek by Ted W. Beers and Enterprise Printout by Tom Hooper.			
+NEW_DEVIL.MOD	HP-IL development: a superset of HP's HP-IL Development Module, adding the DIGITPAC functions and Ed Keefe's 16C emulator FOCAL program, which uses this ROM's functions instead of the Advantage Pac's.			
+USER_CAL.MOD	Calendar programs from the PPCCJ, US-UPL and UPL (CAL, DAYS, MAYA1, BIO), plus Time module-based routines from Poul Kaarup's collection.			
+USPS.MOD	Custom application ROM for the US Postal Service; no documentation for it is known.			
+VALPAC.MOD	Property valuation by discounted cash flow: TVM, mortgage, tax, NPV, IRR and MIRR.			41/3rd-party/valpac.nov
+VECTORS.MOD	3D vectors: vector operations and a vector calculator, triangle solutions, and the Advantage Pac VC and TR programs rewritten with the new functions for better speed and accuracy.			41/3rd-party/vector-analysis.nov,41/3rd-party/3d-vector-calculator.nov
+WARP_BS3.MOD	Program entry and stack tools: auto-complete XEQ+ and ED+, RCL math, stack register exchanges and comparison tests (?X<, ?Y>=). Requires Library #4 R58 or higher and an HP-41CX.			41/3rd-party/warp-core.nov,41/3rd-party/auto-complete-xeq.nov,41/3rd-party/dare2compare.nov
+XMEMXF.MOD	Extended memory tools: file and RAM utilities, buffers and key assignments, data-file registers, LIFO stacks (ΣPUSH, ΣPOP) and HP-IL file transfer (READF, WRTDF).			
+XMMTRX.MOD	Matrix programs, mostly by Jean-Marc Baillard: arithmetic, determinant, inverse, powers, exponential, logarithm and roots. Companion to XMEM-TWIN.			
+XMPPC.MOD	PPC ROM block and matrix routines, plus a few application programs from the PPC ROM manuals. Companion to XMEM-TWIN.			
+XFMHEP.MOD	Extended Functions/Memory emulation: the X-Functions/Memory module plus most CX functions, using HEPAX ROM and RAM (for example a NoV-64 in a 41C or CV). Must not be used in a CX or with a real XFM module plugged in.			
+XFRAME.MOD	Structural analysis by the direct stiffness method, part 1: beams and frames.			
+XMTWIN.MOD	X-register management and stack swap functions: X-register and data-file register arithmetic, plus block, sorting and dump applications.			
+XMSTAT.MOD	Statistics: means, regression, correlation and combinatorics, distributions (CHI2, POIS, TDIST, FDST), and primality and number theory (PRIME?, PFACT, GCD).			
+XTRUSS.MOD	Structural analysis by the direct stiffness method, part 2: trusses.			
+ZDERIVE41.MOD	Complex derivatives: extends most DERIVE41 programs to complex holomorphic functions and complex Riemannian manifolds, with complex arithmetic and elementary functions.			
+PK3E_TIME.MOD	Time, conversion and utility MCODE functions: calendar and clock (DOY, DDATE, CLKSET), base conversions (BCD-BIN, BIN-BCD), register arithmetic (ST+, RC*), memory clearing (CLMM, CLPRGMS), ARCLI and PMTA.			
+PORTS.MOD	Tide database: harmonic constituents for calculating water levels at 27 US ports and maritime locations, such as BOSTON, MIAMI, SEATTLE and HONOLU.			
+PWREXT.MOD	PowerCL update using the YFNS Extreme: ROM plugging, MMU, turbo, ROM library and security functions, Y-memory tools (YEDIT, YMOVE, YCRYPT) and system extensions (ROMED, RAMED, XFAT).			41/3rd-party/romed.nov
+TIDES.MOD	Tides: calculates the water level in a port from NOAA harmonic constants (WL=, TIDE5, LOADHC).			
+MCCRNAK.MOD	Routines from Alan McCornack's HP-41 Advanced Programming Tips: decimal and number-base conversions (NTOX, XTON, DECRM, INCRM), program packing and tone utilities, with FOCAL code and extra applications sections.			
+YACHT.MOD	Bobby Schenk's yacht module, published by Delius Klasing: sailing and navigation programs.	https://calc.fjk.ch/db/sy41cl/doc/hp41-bobby_schenk.pdf	Bobby Schenk's Yacht Module (manual)	
+CHEMENG.MOD	The programs of HP's Users' Library Solutions book Chemical Engineering as a ROM: heat transfer, pipe flow, analog and reaction calculations, with extra chemical programs.	821	HP-41 Users' Library Solutions: Chemical Engineering	
+CHEMUSER.MOD	The programs of HP's Users' Library Solutions book Chemistry as a ROM: pH, equilibrium, acid/base, gas laws, Beer's law, kinetics, crystallography and viscosity.	825	HP-41 Users' Library Solutions: Chemistry	
+4WINS.MOD	Connect Four (Vier gewinnt) against the calculator, with its matrix and search routines.			
+CONTOUR.MOD	Ángel Martin's contour plotting and 2D integration and solving, with Fourier series functions; an extension of the SandMath.	https://www.systemyde.com/pdf/CONTOUR_Manual.pdf	CONTOUR Manual	
+DBLDOWN.MOD	Ángel Martin's double stack and dual (hyper-real) numbers: arithmetic on a second stack and functions on dual numbers.	https://www.systemyde.com/pdf/DOUBLE_ROM_Manual.pdf	DOUBLE ROM Manual	
+EXILPS.MOD	Extended HP-IL functions for mass storage: directory and file operations, buffer reads, and copying and creating files on a drive.	http://www.hp41.org/LibView.cfm?Command=View&ItemID=359	on hp41.org	
+FLUIDDYN.MOD	The programs of HP's Users' Library Solutions book Fluid Dynamics as a ROM: conduit and open-channel flow, orifices, energy and hydraulic calculations.	830	HP-41 Users' Library Solutions: Fluid Dynamics	
+GAMESB.MOD	The programs of HP's Users' Library Solutions book Games as a ROM: 3D tic-tac-toe, Flip, Gravity, Orbit, Master Mind and other games.	831	HP-41 Users' Library Solutions: Games	
+HEATEX.MOD	Ángel Martin's heat exchanger calculations: inlet and outlet temperatures and heat transfer, view factors, cylinder temperatures and black-body radiation.	https://www.systemyde.com/pdf/HEATEX_Manual.pdf	HEATEX Manual	
+HDISASM.MOD	A disassembler for MCODE in HEPAX RAM, with HEPAX chain and file utilities, by Steen Petersen and Sebastian Toelg.	1236	HEPAX Module Owner's Manual Volume 1 [Remake]	
+AUTOSTRT.MOD	HP's module that starts a program from the HP-IL cassette drive at power-on and duplicates and verifies cassettes (MCOPY, MVERIFY).	2154	Automatic Start and Cassette Duplication Module Sheet	
+HPCALEND.MOD	The programs of HP's Users' Library Solutions book Calendars as a ROM: dates, days of the week, Easter and calendar printing.	818	HP-41 Users' Library Solutions: Calendars	
+EXTIO-1A.MOD	HP's Extended I/O Module: extended mass-storage, file, alpha and control functions for HP-IL.	481	HP 82183A Extended I/O Module Owner's Manual	
+HPILDIAG.MOD	HP's HP-IL Diagnostic (Monitor) Module: reads and writes HP-IL frames and registers and tests loop conditions.	http://www.hp41.org/LibView.cfm?Command=View&ItemID=569	on hp41.org	
+ANTENNAS.MOD	The programs of HP's Users' Library Solutions book Antennas as a ROM: dipoles, rhombics, Yagi beams, patterns, gain and area.	811	HP-41 Users' Library Solutions: Antennas	
+BSMS.MOD	The programs of HP's Users' Library Solutions book Business Stat/Marketing/Sales as a ROM: smoothing, forecasting, distributions and statistics.	816	HP-41 Users' Library Solutions: Business Stat/Marketing/Sales	
+CNTLSYS.MOD	The programs of HP's Users' Library Solutions book Control Systems as a ROM: frequency response, Bode plots, Routh test and root finding.	827	HP-41 Users' Library Solutions: Control Systems	
+ELECENG.MOD	The programs of HP's Users' Library Solutions book Electrical Engineering as a ROM: RC circuits, filters (Butterworth, low-, high- and band-pass) and choppers.	829	HP-41 Users' Library Solutions: Electrical Engineering	
+GEOMETRY.MOD	The programs of HP's Users' Library Solutions book Geometry as a ROM: points, lines, grids, tangents, triangles and vectors.	833	HP-41 Users' Library Solutions: Geometry	
+HL_MATH.MOD	The programs of HP's Users' Library Solutions book High Level Math as a ROM: special integrals, Gaussian quadrature and other numerical methods.	835	HP-41 Users' Library Solutions: High Level Math	
+LENDLS.MOD	The programs of HP's Users' Library Solutions book Lend/Lease/Savings as a ROM: loans, amortization, leases and savings.	839	HP-41 Users' Library Solutions: Lend/Lease/Savings	
+MECHENG.MOD	The programs of HP's Users' Library Solutions book Mechanical Engineering as a ROM: gears, rosettes, Mohr's circle and other machine design calculations.	842	HP-41 Users' Library Solutions: Mechanical Engineering	
+OPTOMTR.MOD	The programs of HP's Users' Library Solutions books Optometry as a ROM: ametropia, lens powers, contact lenses and effectivity.	845	HP-41 Users' Library Solutions: Optometry I (General)	
+PHYSICS.MOD	The programs of HP's Users' Library Solutions book Physics as a ROM: orbits, motion, black-body radiation and other physics problems.	847	HP-41 Users' Library Solutions: Physics	
+STRUCT.MOD	The programs of HP's Users' Library Solutions book Structural Design as a ROM: concrete beams and walls, rebar, steel, tilt-up panels and trusses.	852	HP-41 Users' Library Solutions: Structural Design	
+DATALOD.MOD	The data tables for the Structural Design ROM, which load them into extended memory.	852	HP-41 Users' Library Solutions: Structural Design	
+TESTSTAT.MOD	The programs of HP's Users' Library Solutions book Test Statistics as a ROM: rank and correlation tests, Kendall, Kruskal-Wallis, Mann-Whitney and run tests.	857	HP-41 Users' Library Solutions: Test Statistics	
+TIMERSLN.MOD	The programs of HP's Users' Library Solutions book Time Module Solutions as a ROM: appointments, timers and data logging with the Time module.	860	HP-41 Users' Library Solutions: Time Module Solutions I	
+HVAC.MOD	The programs of HP's Users' Library Solutions book Heating, Ventilating & Air Conditioning as a ROM: heat loss, insulation, air ducts and psychrometrics.	834	HP-41 Users' Library Solutions: Heating, Ventilating & Air Conditioning	
+INTSOLN.MOD	The Interchangeable Solutions programs from the Users' Library, with an equation library.			
+LAPLACE.MOD	Raymond D. Moore's Laplace transforms: inverse transforms, partial fractions, Bode responses and a library of transforms.	http://www.hp41.org/LibView.cfm?Command=View&ItemID=804	on hp41.org	
+CRTVONK.MOD	Coert Vonk's math programs: complex arithmetic and matrices, the discrete Fourier transform, elliptic integrals and hyperbolic functions.			41/3rd-party/complex-arithmetic.nov
+QUEENS.MOD	The N-queens puzzle in two and three dimensions, with magic squares.			
+PPCAPPS.MOD	The user application programs of the PPC ROM manual: alpha and register utilities, calendars, curves, the Towers of Hanoi and more.	https://www.systemyde.com/pdf/PPCU_instructions.pdf	PPC User Applications instructions	
+RACETR-1.MOD	A horse-racing handicapping and betting program.	1205	Dr. Z Racetrack Module [missing pages]	
+RHODESII.MOD	Rhode Systems' engineering units and solver: feet-inch and decimal conversions and an equation solver.	1260	RHODESystems II: Scoring and Editing Film and Videotape	
+SOLARENG.MOD	The programs of HP's Users' Library Solutions book Solar Engineering as a ROM: irradiance, the solar almanac, energy and heat exchangers.			
+SSHEET.MOD	L. F. Coffey's spreadsheet for the HP-41, with cash-flow and PAM programs.	http://www.hp41.org/LibView.cfm?Command=View&ItemID=1186	on hp41.org	
+VERMPACK.MOD	Johannes Grösbrink's surveying (Vermessung) package: area, point and project management, traverses and coordinate calculations.	http://hp41.org/pdf/Modules-ROMs/VERMPACK/Documentation-ENG/Manual%20VERMPACK-en.pdf	VERMPACK Manual	
+AD_ASTRA.MOD	Astronomy: the positions of the sun, the moon, the planets and stars.			
+FOR_FEE.MOD	Air-conditioning (refrigeration) loads and water-well strata sketches.			
+ASTRO1.MOD	Elgin, Knowles & Senne's astronomy for surveyors: sun and star observations for azimuth.	1250	ASTRO*ROM User Manual	
+BALLIST.MOD	Ballistics: bullet drop, retardation and ballistic coefficients.			
+BJ1B.MOD	Blackjack card counting and strategy.			
+MAX2E.MOD	Blackjack, the MAX version, with its own keyboard input.			
+BVS-1.MOD	Pictorial RomPower's business valuation.			
+CMA-1.MOD	Pictorial RomPower's capital management: investment and cash analysis.			
+CIPW.MOD	The CIPW norm of igneous rocks (geochemistry).			
+CCDAPPS.MOD	The example programs of the CCD module's manual, with more CCD applications.			
+CHEMIST2.MOD	Chemistry: the periodic table, atomic and molecular weights, formulas and general chemistry.			
+REGULA.MOD	Control-systems programs from a German book (Regelungstechnik): transfer functions, frequency responses and loci, with auxiliary functions.			
+PAPERS2.MOD	Engineering programs from several papers: approximations, tangents, curves, air volumes and map checks.			
+DIVER.MOD	Scuba dive planning with the Bühlmann ZH-L16 decompression model: partial pressures and ceilings.			
+DUAL_APP.MOD	Applications of a dual stack: double-precision math, quadratic equations, Bessel functions and more.			
+EQN_LIB.MOD	An equation library: equations stored and solved with ESLV.			
+XPLORE.MOD	Adventure games: Explore and Treasure Quest.			
+XMASSTG.MOD	Extended mass-storage functions for HP-IL drives: directories, files and loops.			
+FISHSTOK.MOD	Fish stock assessment (fisheries biology).			
+NASA.MOD	Flight and aeronautics programs from NASA papers.			
+ITGDIFF.MOD	Fractional integrals and derivatives, with special functions (gamma, psi, hypergeometric, Airy and error functions).			
+FRNCHADV.MOD	A text adventure game in French.			
+GAMEZONE.MOD	Games: Brain, Chase, Invaders, Minesweeper and others.			
+GELENKGT.MOD	Linkage (Gelenkgetriebe) design, in German.			
+RAWFL.MOD	Gene Wright's programs: printer fun, Sea Battle, a tune-up and others.			
+LATLON.MOD	Geodesy: geodetic inverse, latitude and longitude, and LORAN.			
+GONG.MOD	The GONG report programs.			
+GRAFIKS12.MOD	Plotting graphs on the printer (Grafiks 1 and 2), with PPC plot functions.			
+GRAFIKS34.MOD	Plotting graphs on the printer (Grafiks 3 and 4): linear, logarithmic and log-log scales.			
+HAMDIST.MOD	Amateur radio: QTH locators and distances.			
+HANGMEN.MOD	Hangman word games.			
+HELICOP.MOD	Helicopter performance: air density, rotor disk area and loading, tip speed, induced velocity and thrust, tandem power.			
+HOROSCOP.MOD	Horoscopes, in German.			
+KHPBIN.MOD	A binary, octal and hexadecimal calculator with word sizes and bit functions, like the HP-16C.			
+HPP.MOD	Pictorial RomPower's estate planning (hypothetical probate).			
+JARRET.MOD	Keith Jarett's routines from his books HP-41 Extended Functions Made Easy and HP-41 Synthetic Programming Made Easy, with Morse code.	1598	HP-41 Extended Functions Made Easy	
+KERMI2K.MOD	MW Software's radiator sizing for Kermi NT2000 radiators.			
+LBLAPP4E.MOD	Label data for DISASM 4E, which shows names in place of addresses with it plugged in.	https://calc.fjk.ch/db/sy41cl/doc/Labels-ROM.pdf	Labels ROM	
+BAFFLED.MOD	Loudspeaker baffle and enclosure design, with circuit analysis.			
+PAPERS.MOD	Logging and agricultural engineering: skidding, felling and trucking costs, and water surfaces.			
+LOUDSPKR.MOD	Loudspeaker design: enclosure parameters, reflex and small-signal calculations, frequency responses.			
+VIEIRA.MOD	Luiz Vieira's collection: complex numbers, digit functions and programs from the users' library and the PPC.			
+MMINDS.MOD	Master Mind games in several versions.			
+MAZES.MOD	Maze and puzzle games, with traveling-salesman functions.			
+MBK-EP.MOD	Winfried Maschke's EPROM of programs (Praxis routines).			
+ODES.MOD	Ordinary differential equations: Runge-Kutta and other methods.			
+PASCAL4.MOD	A Pascal-like programming system for the HP-41, with data banks and data management.			
+PEET.MOD	Games: Bio, Blackjack, Börse, Senso, Poker and others.			
+LANDERS.MOD	Lunar and planet lander games.			
+PPCSTAT.MOD	Statistics from the PPC: applied statistics, matrix linear regression and more.			
+PRISMTH.MOD	Math: CCD polynomial fitting, minimax polynomials and characteristic polynomials.			
+PRISMFUN.MOD	Games and fun programs: Life, Race, Rummy and others.			
+RIPRAP.MOD	Riprap and bank-protection engineering: rock sizing, channels and projectiles.			
+SEABAT.MOD	Mark Cracknell's sea battle games: Armada, Sea Battle, Navy War and Submarines.			
+SW_DEVL.MOD	Programs from a German book on software development: a database, formatting and address management.			
+OS41.MOD	Ted W. Beers' OS-41: mass storage and extended memory management.	1672	OS-41 An Operating System for the HP-41 and Peripherals	
+SOLARS.MOD	Astronomy: eclipses, sunrise and sunset, planet positions and Jupiter's moons.			
+SOLVIT.MOD	Ted W. Beers' SOLVIT equation solver, with extended memory utilities, annuities and statistics.	1608	HP-41 Solvit	
+PSYCHRO.MOD	Steam and psychrometric properties, with pipe-network calculations.			
+SESASOL.MOD	The programs of HP's Users' Library Solutions book Structural Analysis as a ROM: portal frames, moments and shears.	2139	HP-41 Users' Library Solutions: Structural Analysis	
+SWPENG.MOD	Engineering programs: rotations, roots, frames and binary mixtures.			
+TEXTED.MOD	A text editor and word processor for extended memory.			
+TMAX3A.MOD	Turbo-MAX (its CAT 2 header is MAX-3A), a companion of Blackjack MAX.			
+BBALL.MOD	Baseball simulation from the users' program library.			
+UPLMTH.MOD	Math from the users' program library: nonlinear equations, the FFT and splines.			
+VA-BOARD.MOD	Valentin Albillo's games: checkers, chess, Reversi and others.			
+VA-MATH.MOD	Valentin Albillo's math programs: root finding, minima, integration and more.			
+VEGAS1C.MOD	Casino games.			
+WWDAPPS.MOD	Routines from the books of William Wickes (synthetic programming), Wlodek Mier-Jedrzejowicz and Dearing.			
+MORTAR120.MOD	Fire data for a 120 mm mortar.			
+FACC.MOD	Forward air control and wind correction calculations.			
+41ENS.MOD	The 41-ENS programs: discrete Fourier transforms and more.			
+L119.MOD	The artillery fire data computer for the L119 howitzer.			
+AFDC1.MOD	An artillery fire data computer (the Morzen System ROM).			
+AFDC2.MOD	An artillery fire data computer, with meteorological corrections.			
+AP550-2.MOD	AP550-A2 targeting calculations.			
+AP550-3.MOD	AP550-A3 targeting calculations.			
+BBS.MOD	Bank advisory software (Banken Beratung Service), in German.			
+BSH.MOD	Bausparkasse Schwäbisch Hall's building savings calculations, in German.			
+KACHELN.MOD	MW Software's tiled stove (Kachelofen) design for Buderus.			
+BUDER1.MOD	MW Software's heating design for Buderus, part I.			
+BUDER2.MOD	MW Software's heating design for Buderus, part II.			
+BUDER3.MOD	MW Software's heating design for Buderus, part III.			
+C141B.MOD	Flight calculations for the C-141B aircraft.			
+DST12.MOD	CalTrans surveying programs.			
+CARDIO.MOD	The programs of HP's Users' Library Solutions book Cardiac/Pulmonary as a ROM: EKG, blood gases, body surface area and lung function.	819	HP-41 Users' Library Solutions: Cardiac/Pulmonary	
+SUNSHT.MOD	SMI's surveyors' co-op module: sun shots, traverses and sideshots.			
+DURPRG14.MOD	Dekra's accident reconstruction programs 1 to 4, in German.			
+DURPRG57.MOD	Dekra's accident reconstruction programs 5 to 7, in German.			
+DIST7.MOD	District 7 surveying programs.			
+DRP16K.MOD	Drilling rig calculations: bits, hydraulics, conversions and interpolation.			
+E-6A.MOD	Weight and balance for the E-6A aircraft.			
+GE126A.MOD	Geodata surveying programs.			
+BGUG_IDC.MOD	Better Control Medical Computers' blood and urine glucose and insulin dosing.			
+ML-IDC.MOD	Better Control Medical Computers' insulin diagnostic computer.			
+KC135.MOD	Weight and balance for the KC-135 aircraft.			
+LOGPAC.MOD	Oregon State University's logging pac: cable logging, guylines and costs.	1306	Logging Planning with the HP-41C Series Calculator	
+LOGANA.MOD	Petrophysical Data Consultants' well log analysis.			
+MDC_ROM.MOD	BCMC's medication dosing calculator.			
+CALCS.MOD	Mercantile Mutual's life insurance and mortgage calculations.			
+IPALL.MOD	Mercantile Mutual's investment calculations.			
+MWKLN3.MOD	MW Software Köln 3: standard routines and k-values, in German.			
+MWKLN4.MOD	MW Software Köln 4: heat demand, heating load and pipe networks, in German.			
+OBCSYS.MOD	General Electric's obstetrics calculations: fetal weight and gestational age.			
+OVTROP2.MOD	MW Software's valve sizing for Oventrop.			
+RADIAK-1.MOD	FMV's radiation dose calculations.			
+RESERV12.MOD	Petroleum reservoir engineering, part 1: well tests, gas PVT and gas in place.			
+RESERV34.MOD	Petroleum reservoir engineering, part 2: decline curves, material balance and water influx.			
+RESERV56.MOD	Petroleum reservoir engineering, part 3: oil in place, material balance and predictions.			
+SEAKING.MOD	Sea King helicopter tactical calculations: closest point of approach, depth and tracking.			
+SNEAP1.MOD	SNEAP rheofluidics, part 1.			
+SNEAP2.MOD	SNEAP rheofluidics, part 2.			
+SNEAP3.MOD	SNEAP rheofluidics, part 3.			
+ST_DMNGO.MOD	The Santo Domingo programs.			
+TI202.MOD	TDS's instrument interface for total stations (Nikon, Lietz, Topcon, Kern, Pentax, Wild, Zeiss).			
+TP224.MOD	TDS's plotting of surveys.			
+TS403.MOD	TDS's surveying: coordinates, traverses, inverses and sideshots.			
+WPNEFF.MOD	Weapon effects: blast, thermal and radiation dose.			
+GMAC1.MOD	GMAC's auto finance: APR, balloons, leases and payroll.			
+HPX_PLUS.MOD	Ángel Martin's additions to the HEPAX: HEPAX Plus (HEPAX chains, RAM and ROM tests, MCODE scans, file reads and writes) and HEPAX Apps (buffers, and saving and getting programs, data, ASCII and status files in HEPAX memory). Needs HEPAX-4H and Library #4 in other ports.	https://www.systemyde.com/pdf/HEPAX_4H_Extensions.pdf	HEPAX_4H Extensions manual	
+ANGELZ.MOD	Ángel Martin's extensions as burned on a ZEPROM, two independent pages: CCD functions, extended-memory utilities and advanced HEPAX functions (XROM 12), and advanced math, matrices and sounds (XROM 3).			
+FCAST2.MOD	The Market Forecaster, second version (FORECASTER2): stock-market forecasting from price and volume data (START, EDIT, FC), with tables, plots and statistics.	1310	Market Forecaster: The Stockmarket Computer Owner's Manual	
+FCAST3.MOD	The Market Forecaster, third version (FORECASTER3): the second version's forecasting, less EDIT, PP and NFT, with about twenty more functions (weights, plots, user keys).	1310	Market Forecaster: The Stockmarket Computer Owner's Manual	
+NBODY41.MOD	Gravitational N-body problems in inertial and heliocentric coordinates (GM, PLN). A different program from the Gravitational n-body Module.			
+KRAUS.MOD	The programs of Karlheinz Kraus's book Der HP-41 C/CV in Handwerk und Industrie (Vieweg, 1984; in German): areas, volumes and bodies, heat, noise, bearings, costing, statistics (linear regression, median, distributions), sorting and optimization.	2549	Der HP-41 C/CV in Handwerk und Industrie	
+KRUSE.MOD	The programs of Gerhard Kruse's book Optimal Programming with the HP-41 (Vieweg, 1985; in German): synthetic programming and byte tools (CODE), key assignments, flags, date and statistics routines.	1671	Optimal Programming with the HP-41	
+GOSMANN.MOD	The programs of Karl-Heinz Gosmann's book Anwenderhandbuch HP-41C/CV (Vieweg, 1983; in German): mathematics (Euler, Fourier, integration, primes, circles) and electrical engineering (Bode plots, Butterworth and Chebyshev filters).	1477	Anwenderhandbuch HP-41C/CV	
+41ZDIAG.MOD	Diagnostics for the 41Z complex-number module: its Z buffer and stack levels (ZBVIEW, LVIEW, SAVEZB) and buffer functions. Needs Library #4 in another port.			
+SIMPLX2.MOD	Linear programming by the simplex method (LP, MAX, MIN, SIMPLX). A different, smaller program than SIMPLEX ROM 2.			
+PRAXIS.MOD	The programs of Stefan Fegert's book HP-41 in der Praxis (Vieweg, 1985; in German): number bases, triangles, Life, transformations, helpers (factorials, primes, an alarm clock) and extended-memory file arithmetic.	2550	HP-41 in der Praxis	
+TOULMATH.MOD	The PPC-Toulouse members' math ROM: stack and register tools, hyperbolics, complex functions, combinations and permutations, and random numbers.			
+SERVICE.MOD	A diagnostic ROM, not for calculations: HP's service module for repair centers. It takes over the calculator from page 4: turned on, the HP-41 shows SELECT TEST, and a key runs one of the tests the HP-41C Service Manual describes (CPU, data storage, ROM, keyboard, display, standby and sleep, ports, card reader). Remove it to use the calculator again.	882	HP-41C Service Manual [Photocopy]	41/other-hp-modules/diagnostic-module.nov
+PERIOD.MOD	The periodic table of the elements as HEPAX files: names, symbols, groups, radii and electron configurations (ATOM, NM, PTABLE, PERIOD, CONSTAN). Needs a HEPAX module in another port.			
