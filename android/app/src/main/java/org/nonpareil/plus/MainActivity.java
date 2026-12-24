@@ -5289,7 +5289,7 @@ void forgetPaperCaches(){if(paperFontLayer!=null)paperFontLayer.recycle();paperF
    if(rollover(handle)){
     pointerId(handle,pendingId,pendingX,pendingY,true);
     // The long-press latch still counts 500 ms from the touch.
-    armLongPress(pendingId,Math.max(0,500-(android.os.SystemClock.uptimeMillis()-keyDownAt)));
+    armLongPress(pendingId,keyDownAt+500,0);
    }else pointer(handle,pendingX,pendingY,true);
   }
   void dropKey(){keyPending=false;android.view.Choreographer.getInstance().removeFrameCallback(keyCommit);}
@@ -5408,12 +5408,17 @@ void forgetPaperCaches(){if(paperFontLayer!=null)paperFontLayer.recycle();paperF
   // Long-press (about 500 ms) latches a key down, with haptic feedback
   // (keyboard-mapping.md). Swipes stay with the view gestures.
   private final android.util.SparseArray<Runnable> longPress=new android.util.SparseArray<>();
-  private void armLongPress(int id){armLongPress(id,500);}
-  private void armLongPress(int id,long delay){
+  // A main thread that stood still runs an overdue message before it hears of a finger lifted meanwhile, and a
+  // tap would latch its key: a late one waits a moment for the touch events, twice at most.
+  private static final int LONG_PRESS_LATE=50;
+  private void armLongPress(int id){armLongPress(id,android.os.SystemClock.uptimeMillis()+500,0);}
+  private void armLongPress(int id,long due,int waits){
    cancelLongPress(id);
    Runnable r=()->{longPress.remove(id);
+    long now=android.os.SystemClock.uptimeMillis();
+    if(now-due>LONG_PRESS_LATE&&waits<2){armLongPress(id,now+LONG_PRESS_LATE,waits+1);return;}
     if(handle!=0&&pointerHold(handle,id))performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);};
-   longPress.put(id,r);postDelayed(r,delay);
+   longPress.put(id,r);postDelayed(r,Math.max(0,due-android.os.SystemClock.uptimeMillis()));
   }
   private void cancelLongPress(int id){Runnable r=longPress.get(id);if(r!=null){removeCallbacks(r);longPress.remove(id);}}
   private void cancelAllLongPress(){for(int i=0;i<longPress.size();i++)removeCallbacks(longPress.valueAt(i));longPress.clear();}

@@ -3389,6 +3389,9 @@ if(NOT CMAKE_CROSSCOMPILING)
   # "Clock from the computer" is one setting for the HP-41 and the HP-75.
   add_test(NAME web-host-clock COMMAND "${NP_NODE_EXECUTABLE}"
    "${CMAKE_SOURCE_DIR}/tests/web_host_clock.cjs" "${CMAKE_SOURCE_DIR}/web/app.js")
+  # A tap on a page that stood still does not latch its key; a real long press does.
+  add_test(NAME web-long-press COMMAND "${NP_NODE_EXECUTABLE}"
+   "${CMAKE_SOURCE_DIR}/tests/web_long_press.cjs" "${CMAKE_SOURCE_DIR}/web/app.js")
   # A module file with spaces or brackets in its name loads, under a plain name of the page's own.
   add_test(NAME web-module-names COMMAND "${NP_NODE_EXECUTABLE}"
    "${CMAKE_SOURCE_DIR}/tests/web_module_names.cjs" "${CMAKE_SOURCE_DIR}/web/app.js")
@@ -3399,7 +3402,7 @@ if(NOT CMAKE_CROSSCOMPILING)
   add_test(NAME web-session-timer COMMAND "${NP_NODE_EXECUTABLE}"
    "${CMAKE_SOURCE_DIR}/tests/web_session_timer.cjs" "${CMAKE_SOURCE_DIR}/web/app.js")
  else()
-  np_no_tool("no node" web-keeper web-frame-elapsed web-host-clock web-module-names web-audio-resume web-session-timer)
+  np_no_tool("no node" web-keeper web-frame-elapsed web-host-clock web-long-press web-module-names web-audio-resume web-session-timer)
  endif()
 endif()
 if(NOT CMAKE_CROSSCOMPILING AND EXISTS "${CMAKE_SOURCE_DIR}/build/all-calculators/models.json")

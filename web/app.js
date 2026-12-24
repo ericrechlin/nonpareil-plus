@@ -3341,6 +3341,22 @@ function cancelLongPress(pointerId) {
   clearTimeout(longPressTimers.get(pointerId));
   longPressTimers.delete(pointerId);
 }
+/* A page that stood still runs an overdue timer before it is told of a finger
+ * lifted meanwhile, so a tap would latch its key. A late timer proves nothing
+ * about the finger: wait a moment for its events, twice at most, so that
+ * a real long press latches on a page that is always late too. */
+const LONG_PRESS_LATE_MS = 50;
+function armLongPress(pointerId, slot, ms, waits) {
+  const due = performance.now() + ms;
+  longPressTimers.set(pointerId, setTimeout(() => {
+    longPressTimers.delete(pointerId);
+    if (!currentModel || pointers.get(pointerId) !== slot) return;
+    if (performance.now() - due > LONG_PRESS_LATE_MS && waits < 2)
+      armLongPress(pointerId, slot, LONG_PRESS_LATE_MS, waits + 1);
+    else
+      cCall('pointer_hold', slot);
+  }, ms));
+}
 /* Pointers that went down on an OFF/ON switch. */
 const sliders = new Set();
 const paperPresses = new Set();
@@ -3384,10 +3400,7 @@ faceCanvas.addEventListener('pointerdown', event => {
   if (cCall('power_switch_at', point.x, point.y)) sliders.add(event.pointerId);
   cCall('pointer_id', slot, point.x, point.y, 1);
   if (event.pointerType !== 'mouse')
-    longPressTimers.set(event.pointerId, setTimeout(() => {
-      longPressTimers.delete(event.pointerId);
-      if (currentModel && pointers.get(event.pointerId) === slot) cCall('pointer_hold', slot);
-    }, LONG_PRESS_MS));
+    armLongPress(event.pointerId, slot, LONG_PRESS_MS, 0);
 });
 function pointerEnd(event) {
   sliders.delete(event.pointerId);
