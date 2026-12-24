@@ -1,0 +1,139 @@
+# HP-25c default skin, baked from
+# face/25c.face (by the native face rasterizer). Generated art,
+# not a photograph. Sources and dimensions:
+# doc/native/evidence/faces-0.14/README.md.
+#
+# The segments and scancodes are from the original skin:
+# Copyright 2004, 2005, 2006, 2008 Eric Smith <eric@brouhaha.com>
+#
+# Nonpareil is free software; you can redistribute it and/or modify it
+# under the terms of the GNU General Public License version 2 as
+# published by the Free Software Foundation.  Note that I am not
+# granting permission to redistribute or modify Nonpareil under the
+# terms of any later version of the General Public License.
+#
+# Nonpareil is distributed in the hope that they will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program (in the file "COPYING"); if not, write to
+# the Free Software Foundation, Inc., 59 Temple Place - Suite 330,
+# Boston, MA 02111, USA.
+
+global
+	title "25C Programmable Scientific Calculator"
+	author "Nonpareil native port"
+	model "25c"
+	image "25c-face.png"
+end
+
+display
+	offset 24 23
+	size 232 50
+
+	color 0 35 17 17
+	color 1 35 17 17
+	color 2 255 17 17
+
+	digits 12
+		size 19 34
+		offset 2 8
+	end
+
+	segments
+		image "led-digits-25c.png" offset 0 0 size 152 272
+		segment 'a' color 255   0   0  end       # red
+		segment 'b' color   0 255   0  end       # green
+		segment 'c' color   0   0 255  end       # blue
+		segment 'd' color 255 255   0  end       # yellow
+		segment 'e' color 255   0 255  end       # purple
+		segment 'f' color   0 255 255  end       # bluegreen
+		segment 'g' color 255 128   0  end       # orange
+		#segment 'h' color 255   0 128  end       # pink (inside dp)
+		segment 'h' color 128   0   0  end       # dark red (outside dp)
+		segment 'i'  color  64  64  64  end       # dark grey
+	end
+end
+
+switch 0
+	offset 61 86
+	default 1
+	position 0 image "25c-sw0-0.png" end
+	position 1 image "25c-sw0-1.png" end
+end
+
+switch 1
+	offset 176 86
+	default 1
+	position 0 image "25c-sw1-0.png" end
+	position 1 image "25c-sw1-1.png" end
+end
+
+button 11  size 35 26  offset 27 135  end
+button 12  size 35 26  offset 74 135  end
+button 13  size 35 26  offset 121 135  end
+button 14  size 35 26  offset 166 135  end
+button 15  size 35 26  offset 213 135  end
+button 21  size 35 26  offset 27 183  end
+button 22  size 35 26  offset 74 183  end
+button 23  size 35 26  offset 121 183  end
+button 24  size 35 26  offset 166 183  end
+button 25  size 35 26  offset 213 183  end
+button 31  size 82 26  offset 27 232  end
+button 32  size 35 26  offset 121 232  end
+button 33  size 35 26  offset 166 232  end
+button 34  size 35 26  offset 213 232  end
+button 41  size 36 26  offset 27 279  end
+button 42  size 41 26  offset 84 279  end
+button 43  size 41 26  offset 145 279  end
+button 44  size 41 26  offset 207 279  end
+button 51  size 36 26  offset 27 327  end
+button 52  size 41 26  offset 84 327  end
+button 53  size 41 26  offset 145 327  end
+button 54  size 41 26  offset 207 327  end
+button 61  size 36 26  offset 27 376  end
+button 62  size 41 26  offset 84 376  end
+button 63  size 41 26  offset 145 376  end
+button 64  size 41 26  offset 207 376  end
+button 71  size 36 26  offset 27 424  end
+button 72  size 41 26  offset 84 424  end
+button 73  size 41 26  offset 145 424  end
+button 74  size 41 26  offset 207 424  end
+
+scancode 48 map 0 72 end  # 0
+scancode 49 map 0 62 end  # 1
+scancode 50 map 0 63 end  # 2
+scancode 51 map 0 64 end  # 3
+scancode 52 map 0 52 end  # 4
+scancode 53 map 0 53 end  # 5
+scancode 54 map 0 54 end  # 6
+scancode 55 map 0 42 end  # 7
+scancode 56 map 0 43 end  # 8
+scancode 57 map 0 44 end  # 9
+scancode 46 map 0 73 end  # .
+scancode 43 map 0 51 end  # +
+scancode 45 map 0 41 end  # -
+scancode 42 map 0 61 end  # *
+scancode 47 map 0 71 end  # /
+scancode 65293 map 0 31 end  # ENTER
+scancode 99 map 0 32 end  # c - CHS
+scancode 101 map 0 33 end  # e - EEX
+scancode 65456 map 0 72 end  # 0
+scancode 65457 map 0 62 end  # 1
+scancode 65458 map 0 63 end  # 2
+scancode 65459 map 0 64 end  # 3
+scancode 65460 map 0 52 end  # 4
+scancode 65461 map 0 53 end  # 5
+scancode 65462 map 0 54 end  # 6
+scancode 65463 map 0 42 end  # 7
+scancode 65464 map 0 43 end  # 8
+scancode 65465 map 0 44 end  # 9
+scancode 65454 map 0 73 end  # .
+scancode 65452 map 0 73 end  # ,
+scancode 65451 map 0 51 end  # +
+scancode 65453 map 0 41 end  # -
+scancode 65450 map 0 61 end  # *
+scancode 65455 map 0 71 end  # /
+scancode 65421 map 0 31 end  # ENTER

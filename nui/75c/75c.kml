@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# HP-75C Portable Computer: the Capricorn processor, ported from J-F Garnier's
+# Emu75 (src/hp75, src/proc_capricorn.c).
+#
+# An adaptive-only model, as the 95C is: tools/prepare_models.py stages its
+# default face (pacs/adaptive/faces) and the photographed face comes as a
+# Photo faceplate. The PC keyboard types into the HP-75 as Emu75's does
+# (native/app.c hp75_type), so this KML has no scancodes.
+
+global
+	title "75C Portable Computer"
+	author "Nonpareil native contributors"
+	model "75c"
+end

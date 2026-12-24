@@ -1,17 +1,22 @@
-# $Id$
+# HP-67 default skin, baked from
+# face/67.face (by the native face rasterizer). Generated art,
+# not a photograph. Sources and dimensions:
+# doc/native/evidence/faces-0.14/README.md.
+#
+# The segments and scancodes are from the original skin:
 # Copyright 2004, 2005, 2008 Eric Smith <eric@brouhaha.com>
-
+#
 # Nonpareil is free software; you can redistribute it and/or modify it
 # under the terms of the GNU General Public License version 2 as
 # published by the Free Software Foundation.  Note that I am not
 # granting permission to redistribute or modify Nonpareil under the
 # terms of any later version of the General Public License.
-
+#
 # Nonpareil is distributed in the hope that they will be useful, but
 # WITHOUT ANY WARRANTY; without even the implied warranty of
 # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
 # General Public License for more details.
-
+#
 # You should have received a copy of the GNU General Public License
 # along with this program (in the file "COPYING"); if not, write to
 # the Free Software Foundation, Inc., 59 Temple Place - Suite 330,
@@ -19,28 +24,26 @@
 
 global
 	title "67 Magnetic Card Programmable Scientific Calculator"
-	author "Eric Smith <eric@brouhaha.com>"
+	author "Nonpareil native port"
 	model "67"
-	image "67.png"
-	color 0 81 21 109	  # background color, used when transparency is off
-#	transparency 128
+	image "67-face.png"
 end
 
 display
-	offset 10 21
-	size 270 55
+	offset 35 38
+	size 252 53
 
-	color 0 60 0 0   # background
-	color 1 60 0 0   # unlit segments
-	color 2 255 17 17  # lit segments
+	color 0 60 0 0
+	color 1 60 0 0
+	color 2 255 17 17
 
 	digits 15
-		size 17 24
-		offset 10 20
+		size 16 26
+		offset 6 13
 	end
 
 	segments
-		image "led_segments.png" offset 2 2 size 126 188
+		image "led-digits-67.png" offset 0 0 size 128 208
 		segment 'a' color 255   0   0  end       # red
 		segment 'b' color   0 255   0  end       # green
 		segment 'c' color   0   0 255  end       # blue
@@ -51,67 +54,59 @@ display
 		segment 'h' color 255   0 128  end       # pink (inside dp)
 		#segment 'h' color 128   0   0  end       # dark red (outside dp)
 		segment 'i'  color  64  64  64  end       # dark grey
-	end # segments
+	end
 end
 
-#switch 0
-#  size 25 9
-#  default 1
-#  position 0  image "switch-off.png"  end  # off
-#  position 1  image "switch-on.png"   end  # on
-#end
+switch 0
+	offset 64 101
+	default 1
+	position 0 image "67-sw0-0.png" end
+	position 1 image "67-sw0-1.png" end
+end
 
 switch 1
-  offset 207 104
-  default 1
-  position 0  image "switch-off.png"  end  # program
-  position 1  image "switch-on.png"   end  # run
+	offset 213 101
+	default 1
+	position 0 image "67-sw1-0.png" end
+	position 1 image "67-sw1-1.png" end
 end
 
-button 11  type 0  size 37 31  offset  19 172  end
-button 12  type 0  size 37 31  offset  73 172  end
-button 13  type 0  size 37 31  offset 127 172  end
-button 14  type 0  size 37 31  offset 181 172  end
-button 15  type 0  size 37 31  offset 235 172  end
+button 11  size 33 26  offset 47 190  end
+button 12  size 33 26  offset 95 190  end
+button 13  size 33 26  offset 143 190  end
+button 14  size 33 26  offset 191 190  end
+button 15  size 33 26  offset 239 190  end
+button 21  size 33 26  offset 47 237  end
+button 22  size 33 26  offset 95 237  end
+button 23  size 33 26  offset 143 237  end
+button 24  size 33 26  offset 191 237  end
+button 25  size 33 26  offset 239 237  end
+button 31  size 33 26  offset 47 285  end
+button 32  size 33 26  offset 95 285  end
+button 33  size 33 26  offset 143 285  end
+button 34  size 33 26  offset 191 285  end
+button 35  size 33 26  offset 239 285  end
+button 41  size 81 26  offset 47 337  end
+button 42  size 33 26  offset 143 337  end
+button 43  size 33 26  offset 191 337  end
+button 44  size 33 26  offset 239 337  end
+button 51  size 33 26  offset 47 386  end
+button 52  size 40 26  offset 98 386  end
+button 53  size 40 26  offset 167 386  end
+button 54  size 40 26  offset 236 386  end
+button 61  size 33 26  offset 47 435  end
+button 62  size 40 26  offset 98 435  end
+button 63  size 40 26  offset 167 435  end
+button 64  size 40 26  offset 236 435  end
+button 71  size 33 26  offset 47 485  end
+button 72  size 40 26  offset 98 485  end
+button 73  size 40 26  offset 167 485  end
+button 74  size 40 26  offset 236 485  end
+button 81  size 33 26  offset 47 533  end
+button 82  size 40 26  offset 98 533  end
+button 83  size 40 26  offset 167 533  end
+button 84  size 40 26  offset 236 533  end
 
-button 21  type 0  size 37 31  offset  19 230  end
-button 22  type 0  size 37 31  offset  73 230  end
-button 23  type 0  size 37 31  offset 127 230  end
-button 24  type 0  size 37 31  offset 181 230  end
-button 25  type 0  size 37 31  offset 235 230  end
-
-button 31  type 0  size 37 31  offset  19 286  end
-button 32  type 0  size 37 31  offset  73 286  end
-button 33  type 0  size 37 31  offset 127 286  end
-button 34  type 0  size 37 31  offset 181 286  end
-button 35  type 0  size 37 31  offset 235 286  end
-
-button 41  type 0  size 92 31  offset  19 342  end
-button 42  type 0  size 37 31  offset 127 342  end
-button 43  type 0  size 37 31  offset 181 342  end
-button 44  type 0  size 37 31  offset 235 342  end
-
-button 51  type 0  size 33 31  offset  21 398  end
-button 52  type 0  size 45 31  offset  83 398  end
-button 53  type 0  size 45 31  offset 155 398  end
-button 54  type 0  size 45 31  offset 227 398  end
-
-button 61  type 0  size 33 31  offset  21 455  end
-button 62  type 0  size 45 31  offset  83 455  end
-button 63  type 0  size 45 31  offset 155 455  end
-button 64  type 0  size 45 31  offset 227 455  end
-
-button 71  type 0  size 33 31  offset  21 510  end
-button 72  type 0  size 45 31  offset  83 510  end
-button 73  type 0  size 45 31  offset 155 510  end
-button 74  type 0  size 45 31  offset 227 510  end
-
-button 81  type 0  size 33 31  offset  21 565  end
-button 82  type 0  size 45 31  offset  83 565  end
-button 83  type 0  size 45 31  offset 155 565  end
-button 84  type 0  size 45 31  offset 227 565  end
-
-# main keyboard:
 scancode "0"            map 0 82 end  # 0
 scancode "1"            map 0 72 end  # 1
 scancode "2"            map 0 73 end  # 2
@@ -130,8 +125,6 @@ scancode "slash"        map 0 81 end  # /
 scancode "Return"       map 0 41 end  # ENTER
 scancode "c"            map 0 42 end  # c - CHS
 scancode "e"            map 0 43 end  # e - EEX
-
-# keypad:
 scancode "KP_0"         map 0 82 end  # 0
 scancode "KP_1"         map 0 72 end  # 1
 scancode "KP_2"         map 0 73 end  # 2

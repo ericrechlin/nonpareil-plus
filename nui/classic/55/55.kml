@@ -1,16 +1,22 @@
+# HP-55 default skin, baked from
+# face/55.face (by the native face rasterizer). Generated art,
+# not a photograph. Sources and dimensions:
+# doc/native/evidence/faces-0.14/README.md.
+#
+# The segments and scancodes are from the original skin:
 # Copyright 2004, 2005, 2008, 2022 Eric Smith <spacewar@gmail.com>
-
+#
 # Nonpareil is free software; you can redistribute it and/or modify it
 # under the terms of the GNU General Public License version 2 as
 # published by the Free Software Foundation.  Note that I am not
 # granting permission to redistribute or modify Nonpareil under the
 # terms of any later version of the General Public License.
-
+#
 # Nonpareil is distributed in the hope that they will be useful, but
 # WITHOUT ANY WARRANTY; without even the implied warranty of
 # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
 # General Public License for more details.
-
+#
 # You should have received a copy of the GNU General Public License
 # along with this program (in the file "COPYING"); if not, write to
 # the Free Software Foundation, Inc., 59 Temple Place - Suite 330,
@@ -18,29 +24,26 @@
 
 global
 	title "55 Programmable Scientific Calculator"
-	author "Eric Smith <spacewar@gmail.com>"
+	author "Nonpareil native port"
 	model "55"
-	image "classic-background.png"
-	overlay default image "55-overlay.png"
-	color 0 137 0 6	  # background color, used when transparency is off
-	transparency 128
+	image "55-face.png"
 end
 
 display
-	offset 16 29
-	size 258 42
+	offset 47 44
+	size 226 45
 
-	color 0 35 17 17   # background
-	color 1 35 17 17   # unlit segments
-	color 2 255 17 17  # lit segments
+	color 0 35 17 17
+	color 1 35 17 17
+	color 2 255 17 17
 
 	digits 15
-		size 14 30
-		offset 25 8
+		size 15 25
+		offset 0 10
 	end
 
 	segments
-		image "led_segments.png" offset 2 2 size 126 188
+		image "led-digits-55.png" offset 0 0 size 120 200
 		segment 'a' color 255   0   0  end       # red
 		segment 'b' color   0 255   0  end       # green
 		segment 'c' color   0   0 255  end       # blue
@@ -51,68 +54,60 @@ display
 		segment 'h' color 255   0 128  end       # pink (inside dp)
 		#segment 'h' color 128   0   0  end       # dark red (outside dp)
 		segment 'i'  color  64  64  64  end       # dark grey
-	end # segments
-end # display
-
-#switch 0
-#  size 25 9
-#  default 1
-#  position 0  image "switch-off.png"  end  # off
-#  position 1  image "switch-on.png"   end  # on
-#end
-
-switch 1
-  offset 181 115
-  default 2
-  position 0  image "switch-left.png"   end  # timer
-  position 1  image "switch-mid.png"    end  # prgm
-  position 2  image "switch-right.png"  end  # run
+	end
 end
 
-button 11  image "key_11.png"  offset  25 150  end
-button 12  image "key_12.png"  offset  75 150  end
-button 13  image "key_13.png"  offset 125 150  end
-button 14  image "key_14.png"  offset 175 150  end
-button 15  image "key_15.png"  offset 225 150  end
+switch 0
+	offset 78 126
+	default 1
+	position 0 image "55-sw0-0.png" end
+	position 1 image "55-sw0-1.png" end
+end
 
-button 21  image "key_21.png"  offset  25 200  end
-button 22  image "key_22.png"  offset  75 200  end
-button 23  image "key_23.png"  offset 125 200  end
-button 24  image "key_24.png"  offset 175 200  end
-button 25  image "key_25.png"  offset 225 200  end
+switch 1
+	offset 206 126
+	default 2
+	position 0 image "55-sw1-0.png" end
+	position 1 image "55-sw1-1.png" end
+	position 2 image "55-sw1-2.png" end
+end
 
-button 31  image "key_31.png"  offset  25 250  end
-button 32  image "key_32.png"  offset  75 250  end
-button 33  image "key_33.png"  offset 125 250  end
-button 34  image "key_34.png"  offset 175 250  end
-button 35  image "key_35.png"  offset 225 250  end
+button 11  size 33 23  offset 48 172  end
+button 12  size 33 23  offset 99 172  end
+button 13  size 33 23  offset 148 172  end
+button 14  size 33 23  offset 195 172  end
+button 15  size 33 23  offset 243 172  end
+button 21  size 33 23  offset 48 220  end
+button 22  size 33 23  offset 99 220  end
+button 23  size 33 23  offset 148 220  end
+button 24  size 33 23  offset 195 220  end
+button 25  size 33 23  offset 243 220  end
+button 31  size 33 23  offset 48 269  end
+button 32  size 33 23  offset 99 269  end
+button 33  size 33 23  offset 148 269  end
+button 34  size 33 23  offset 195 269  end
+button 35  size 33 23  offset 243 269  end
+button 41  size 79 23  offset 48 317  end
+button 42  size 33 23  offset 148 317  end
+button 43  size 33 23  offset 195 317  end
+button 44  size 33 23  offset 243 317  end
+button 51  size 30 23  offset 51 365  end
+button 52  size 37 23  offset 99 365  end
+button 53  size 37 23  offset 169 365  end
+button 54  size 37 23  offset 239 365  end
+button 61  size 30 23  offset 51 414  end
+button 62  size 37 23  offset 99 414  end
+button 63  size 37 23  offset 169 414  end
+button 64  size 37 23  offset 239 414  end
+button 71  size 30 23  offset 51 462  end
+button 72  size 37 23  offset 99 462  end
+button 73  size 37 23  offset 169 462  end
+button 74  size 37 23  offset 239 462  end
+button 81  size 30 23  offset 51 510  end
+button 82  size 37 23  offset 99 510  end
+button 83  size 37 23  offset 169 510  end
+button 84  size 37 23  offset 239 510  end
 
-button 41  image "key_41.png"  offset  25 300  end
-button 42  image "key_42.png"  offset 125 300  end
-button 43  image "key_43.png"  offset 175 300  end
-button 44  image "key_44.png"  offset 225 300  end
-
-button 51  image "key_51.png"  offset  25 350  end
-button 52  image "key_52.png"  offset  75 350  end
-button 53  image "key_53.png"  offset 146 350  end
-button 54  image "key_54.png"  offset 217 350  end
-
-button 61  image "key_61.png"  offset  25 400  end
-button 62  image "key_62.png"  offset  75 400  end
-button 63  image "key_63.png"  offset 146 400  end
-button 64  image "key_64.png"  offset 217 400  end
-
-button 71  image "key_71.png"  offset  25 450  end
-button 72  image "key_72.png"  offset  75 450  end
-button 73  image "key_73.png"  offset 146 450  end
-button 74  image "key_74.png"  offset 217 450  end
-
-button 81  image "key_81.png"  offset  25 500  end
-button 82  image "key_82.png"  offset  75 500  end
-button 83  image "key_83.png"  offset 146 500  end
-button 84  image "key_84.png"  offset 217 500  end
-
-# main keyboard:
 scancode "0"            map 0 82 end  # 0
 scancode "1"            map 0 72 end  # 1
 scancode "2"            map 0 73 end  # 2
@@ -132,8 +127,6 @@ scancode "percent"      map 0 35 end  # %
 scancode "Return"       map 0 41 end  # ENTER
 scancode "c"            map 0 42 end  # c - CHS
 scancode "e"            map 0 43 end  # e - EEX
-
-# keypad:
 scancode "KP_0"         map 0 82 end  # 0
 scancode "KP_1"         map 0 72 end  # 1
 scancode "KP_2"         map 0 73 end  # 2
