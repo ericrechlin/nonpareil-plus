@@ -1,0 +1,39 @@
+# Independent transcription of the HP-10 Owner's Handbook (00010-90001) "HP-10 Keyboard
+# Index" figure (PDF page 8 of hp10-oh-en.pdf, literature.hpcalc.org), with key colours
+# from the HP Digest vol. 3 (1977) p. 15 photograph, made from the scans alone;
+# tests/test_face_legends.py checks the face against it. Data lines: row, column, cap,
+# gold (above), front. The tall key's cap reads "+" over "=".
+# HP-10 keyboard transcription. Primary for legends: HP-10 Owner's Handbook "Keyboard Index" figure (hp10-figure.png). Key colours from HP Digest 1977 colour photo (hp10-photo-digest.jpg), since the handbook figure is line art (black, white-outlined and one orange key only).
+# Columns: row	col	main(cap)	gold(faceplate above key)	front/lower-face legend	key colour	comment
+# Printer window at top left of the case (thermal paper tape) with a grille/slotted panel to its right; display window (illustrative digits in figure): -10.12345678
+# Switch 1 (left, below display): figure "OFF" [slide switch] "ON"; photo also reads OFF ... ON
+# Switch 2 (right, below display): figure "DISPLAY" [slide switch] "PRINT", with "ALL" printed centred below the switch (three-position: DISPLAY / ALL / PRINT). Photo reads abbreviated "DSP" [switch] "PRT" with "ALL" below (low contrast, but legible at moderate zoom).
+# Brand line (bottom strip): [hp logo] HEWLETT · PACKARD 10
+# Figure vs photo differences: (1) switch 2 wording DISPLAY/ALL/PRINT (figure) vs DSP/ALL/PRT (photo); (2) S, T, − and the tall +/= key are drawn as white outlined keys like the digits in the figure but are blue in the photo; (3) digit and decimal keys drawn white in figure, cream/beige in photo; (4) faceplate drawn white in figure, dark brown in photo; (5) blank gold key is orange in figure, tan/gold in photo. Legends themselves agree.
+# row	col	main	gold	front	colour	comment
+1	1	⇧	-	-	black	outlined (hollow) upward arrow, paper advance symbol; small specks near it in figure look like scan artefacts
+1	2	M+	-	-	black
+1	3	M−	-	-	black
+1	4	MR	CM	-	black
+1	5	CE	C	-	black
+2	1		-	-	gold	orange in figure, tan/gold in photo
+2	2	%	-	-	black
+2	3	÷	-	-	black
+2	4	×	-	-	black
+2	5	S	#	-	blue	photo blue; figure white outlined
+3	1	7	-	-	white/cream
+3	2	8	-	-	white/cream
+3	3	9	-	-	white/cream
+3	4	T	-	-	blue	photo blue; figure white outlined
+4	1	4	-	-	white/cream
+4	2	5	-	-	white/cream
+4	3	6	-	-	white/cream
+4	4	−	-	-	blue	photo blue; figure white outlined
+5	1	1	-	-	white/cream
+5	2	2	-	-	white/cream
+5	3	3	-	-	white/cream
+5	4	+ =	-	-	blue	double-height key spanning rows 5-6 in column 4; + printed above = on the cap; photo blue, figure white outlined
+6	1	0	-	-	white/cream	double-width key spanning the positions of 1 and 2
+6	2	•	-	-	white/cream	decimal point, sits under 3
+switch	OFF	ON
+switch	DISPLAY	PRINT	ALL

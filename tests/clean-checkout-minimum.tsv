@@ -1,0 +1,15 @@
+# The fewest tests tools/clean_checkout_gate.sh may discover at each asset tier, and
+# run in the full CTest ("ctest"), on a clean checkout of this commit (0.16;
+# doc/native/clean-checkout-gate.md). Fewer means a guarded group stopped registering.
+# Measured with `--cmake-arg -DPython3_EXECUTABLE=/usr/bin/python3` (a Python with
+# Pillow); NP_V41_MODULES and similar options only add tests. Lower a value only in
+# the commit that removes those tests on purpose, and say why.
+# A batch (cmake/np_test_batches.cmake) counts as one test, however many cases it runs.
+# Lower than on 2026-12-23 (532 in all): the tests of the tools that drew the faces, and of the old faces, are gone.
+# tier                 minimum   (measured 2026-12-24)
+0-none                 220
+1-calculators          226
+2-all-calculators      453
+3-android-assets       453
+4-stamp-calculators    486
+ctest                  500

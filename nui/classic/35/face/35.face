@@ -1,0 +1,305 @@
+# HP-35 face. Shape, colours and keys: a photograph of a version 1 HP-35 (Wikimedia Commons HP-35_Red_Dot.jpg, Mister rf, CC BY-SA 4.0); legends: its Owner's Handbook (doc/native/evidence/faces-hp35-photo).
+# Drawn art, not a photograph.
+face 1
+size 324 589
+aspect 1 1
+font regular "NonpareilHeros-35.ttf"
+font bold "NonpareilHeros-Bold-35.ttf"
+color case #2f2e2c
+color side #4a4844
+color side_hi #6d6a65
+color bezel #262728
+color window #2a1513
+color led_bg #140103
+color led_fg #ff2a12
+color silver #d9d1bd
+color silver_lo #a39b88
+color plate_hi #655f55
+color plate_lo #4f483f
+color well #0c0b0b
+color white #f4f0e4
+color digit_ink #33322f
+color red_dot #e3271b
+color red_hi #ff8c7a
+color black_hi #2e2d2e
+color black_lo #141314
+color black_lip #0a0a0a
+color grey_hi #6b665f
+color grey_lo #4e4943
+color grey_lip #3a3632
+color blue_hi #86c3e4
+color blue_lo #3170a4
+color blue_lip #3f7fa6
+color cream_hi #e4ddcd
+color cream_lo #cbc2ae
+color cream_lip #a49b88
+color brand #d6d4cf
+color strip_bg #323232
+color brass #9a7a5c
+color slot #0b0b0b
+color slot_edge #3a3a3a
+color knob_hi #9b9b97
+color knob_lo #5d5d5a
+color knob_rib #3a3a38
+color logo_frame #d6d4cf
+color logo_black #000000
+color logo_blue #0095d5
+color logo_round #efeadb
+color shadow #00000060
+background case
+rect 0 0 324 589 radius 9 gradient side_hi side
+rect 2 2 320 585 radius 8 fill side
+rect 6.74 9.75 313.4 571.45 radius 6 fill bezel
+line 21.12 7.78 19.92 22.96 12 side
+line 20.1 20.13 18.02 59.69 12 side
+line 18.23 56.54 12.21 132.67 12 side
+line 12.41 129.79 6.45 230.31 12 side
+line 6.59 227.43 2.62 327.94 12 side
+line 2.7 325.06 0.72 425.58 12 side
+line 305.77 7.78 306.97 22.96 12 side
+line 306.79 20.13 308.87 59.69 12 side
+line 308.66 56.54 314.68 132.67 12 side
+line 314.48 129.79 320.44 230.31 12 side
+line 320.3 227.43 324.27 327.94 12 side
+line 324.19 325.06 326.17 425.58 12 side
+rect 38.78 14.38 251.25 64.36 radius 3 fill window
+display 46 23 236 44 led_bg led_fg
+rect 35.41 83.86 259.68 7.07 radius 1 gradient silver silver_lo
+rect 26.02 96.54 274.86 463.2 radius 5 gradient plate_hi plate_lo
+line 32.21 94.7 27.91 157.18 10 bezel
+line 28.09 154.27 24.08 230.4 10 bezel
+line 24.22 227.45 20.96 303.59 10 bezel
+line 295.87 94.66 300.68 157.14 10 bezel
+line 300.52 154.35 303.28 230.48 10 bezel
+line 303.17 227.48 305.93 303.62 10 bezel
+line 37.1 96.54 33 156.03 1.4 silver
+line 33 156.03 29.15 229.16 1.4 silver
+line 29.15 229.16 26.02 302.3 1.4 silver
+line 26.02 302.3 26.02 559.75 1.4 silver
+line 291 96.54 295.57 156.03 1.4 silver
+line 295.57 156.03 298.22 229.16 1.4 silver
+line 298.22 229.16 300.87 302.3 1.4 silver
+line 300.87 302.3 300.87 559.75 1.4 silver
+line 40.1 96.54 288 96.54 1.4 silver
+text 61.91 114.34 8.83 white center bold "OFF"
+text 121.17 114.34 8.83 white center bold "ON"
+rect 73.95 106.78 39.02 14.87 radius 1.5 fill slot stroke slot_edge 0.8
+rect 94.27 107.58 17.91 13.27 radius 1 gradient knob_hi knob_lo
+line 96.72 108.98 96.72 119.45 0.7 knob_rib
+line 99.97 108.98 99.97 119.45 0.7 knob_rib
+line 103.22 108.98 103.22 119.45 0.7 knob_rib
+line 106.47 108.98 106.47 119.45 0.7 knob_rib
+line 109.73 108.98 109.73 119.45 0.7 knob_rib
+ellipse 129.99 111.35 6.26 6.26 fill red_dot
+ellipse 131.74 112.61 1.88 1.57 fill red_hi
+rect 46.97 143.01 27.22 27.5 radius 2 fill well
+rect 49.14 145.18 22.88 23.16 radius 1.8 fill black_lip
+rect 49.14 145.18 22.88 20.38 radius 1.8 gradient black_hi black_lo
+text 60.58 136.77 11.04 white center bold "ʸ"
+key 11 47 143 27 27
+rect 98.33 143.01 27.22 27.5 radius 2 fill well
+rect 100.5 145.18 22.88 23.16 radius 1.8 fill black_lip
+rect 100.5 145.18 22.88 20.38 radius 1.8 gradient black_hi black_lo
+text 111.94 136.77 11.04 white center bold "log"
+key 12 98 143 27 27
+rect 149.71 143.01 27.22 27.5 radius 2 fill well
+rect 151.88 145.18 22.88 23.16 radius 1.8 fill black_lip
+rect 151.88 145.18 22.88 20.38 radius 1.8 gradient black_hi black_lo
+text 163.32 136.77 11.04 white center bold "ln"
+key 13 150 143 27 27
+rect 200.98 143.01 27.22 27.5 radius 2 fill well
+rect 203.14 145.18 22.88 23.16 radius 1.8 fill black_lip
+rect 203.14 145.18 22.88 20.38 radius 1.8 gradient black_hi black_lo
+text 214.59 136.77 11.04 white center bold "eˣ"
+key 14 201 143 27 27
+rect 252.62 143.01 27.22 27.5 radius 2 fill well
+rect 254.79 145.18 22.88 23.16 radius 1.8 fill blue_lip
+rect 254.79 145.18 22.88 20.38 radius 1.8 gradient blue_hi blue_lo
+text 266.23 136.77 11.04 white center bold "CLR"
+key 15 253 143 27 27
+rect 46.97 192.99 27.22 27.5 radius 2 fill well
+rect 49.14 195.16 22.88 23.16 radius 1.8 fill black_lip
+rect 49.14 195.16 22.88 20.38 radius 1.8 gradient black_hi black_lo
+text 60.58 186.74 11.04 white center bold ""
+key 21 47 193 27 27
+rect 98.33 192.99 27.22 27.5 radius 2 fill well
+rect 100.5 195.16 22.88 23.16 radius 1.8 fill grey_lip
+rect 100.5 195.16 22.88 20.38 radius 1.8 gradient grey_hi grey_lo
+text 111.94 186.74 11.04 white center bold "arc"
+key 22 98 193 27 27
+rect 149.71 192.99 27.22 27.5 radius 2 fill well
+rect 151.88 195.16 22.88 23.16 radius 1.8 fill grey_lip
+rect 151.88 195.16 22.88 20.38 radius 1.8 gradient grey_hi grey_lo
+text 163.32 186.74 11.04 white center bold "sin"
+key 23 150 193 27 27
+rect 200.98 192.99 27.22 27.5 radius 2 fill well
+rect 203.14 195.16 22.88 23.16 radius 1.8 fill grey_lip
+rect 203.14 195.16 22.88 20.38 radius 1.8 gradient grey_hi grey_lo
+text 214.59 186.74 11.04 white center bold "cos"
+key 24 201 193 27 27
+rect 252.62 192.99 27.22 27.5 radius 2 fill well
+rect 254.79 195.16 22.88 23.16 radius 1.8 fill grey_lip
+rect 254.79 195.16 22.88 20.38 radius 1.8 gradient grey_hi grey_lo
+text 266.23 186.74 11.04 white center bold "tan"
+key 25 253 193 27 27
+rect 46.97 243.94 27.22 27.5 radius 2 fill well
+rect 49.14 246.11 22.88 23.16 radius 1.8 fill black_lip
+rect 49.14 246.11 22.88 20.38 radius 1.8 gradient black_hi black_lo
+text 60.58 237.7 11.04 white center bold "1"
+key 31 47 244 27 27
+rect 98.33 243.94 27.22 27.5 radius 2 fill well
+rect 100.5 246.11 22.88 23.16 radius 1.8 fill black_lip
+rect 100.5 246.11 22.88 20.38 radius 1.8 gradient black_hi black_lo
+text 111.94 237.7 11.04 white center bold "⇄"
+key 32 98 244 27 27
+rect 149.71 243.94 27.22 27.5 radius 2 fill well
+rect 151.88 246.11 22.88 23.16 radius 1.8 fill black_lip
+rect 151.88 246.11 22.88 20.38 radius 1.8 gradient black_hi black_lo
+text 163.32 237.7 11.04 white center bold "R"
+key 33 150 244 27 27
+rect 200.98 243.94 27.22 27.5 radius 2 fill well
+rect 203.14 246.11 22.88 23.16 radius 1.8 fill black_lip
+rect 203.14 246.11 22.88 20.38 radius 1.8 gradient black_hi black_lo
+text 214.59 237.7 11.04 white center bold "STO"
+key 34 201 244 27 27
+rect 252.62 243.94 27.22 27.5 radius 2 fill well
+rect 254.79 246.11 22.88 23.16 radius 1.8 fill black_lip
+rect 254.79 246.11 22.88 20.38 radius 1.8 gradient black_hi black_lo
+text 266.23 237.7 11.04 white center bold "RCL"
+key 35 253 244 27 27
+rect 44.57 295.87 80.46 27.5 radius 2 fill well
+rect 46.73 298.03 76.12 23.16 radius 1.8 fill blue_lip
+rect 46.73 298.03 76.12 20.38 radius 1.8 gradient blue_hi blue_lo
+text 84.79 308.69 14.05 white center bold "ENTER"
+key 41 45 296 80 27
+rect 149.71 295.87 27.22 27.5 radius 2 fill well
+rect 151.88 298.03 22.88 23.16 radius 1.8 fill blue_lip
+rect 151.88 298.03 22.88 20.38 radius 1.8 gradient blue_hi blue_lo
+text 163.32 289.62 11.04 white center bold "CH S"
+key 42 150 296 27 27
+rect 200.98 295.87 27.22 27.5 radius 2 fill well
+rect 203.14 298.03 22.88 23.16 radius 1.8 fill blue_lip
+rect 203.14 298.03 22.88 20.38 radius 1.8 gradient blue_hi blue_lo
+text 214.59 289.62 11.04 white center bold "E EX"
+key 43 201 296 27 27
+rect 252.62 295.87 27.22 27.5 radius 2 fill well
+rect 254.79 298.03 22.88 23.16 radius 1.8 fill blue_lip
+rect 254.79 298.03 22.88 20.38 radius 1.8 gradient blue_hi blue_lo
+text 266.23 289.62 11.04 white center bold "CL "
+key 44 253 296 27 27
+rect 42.04 347.43 28.91 27.25 radius 2 fill well
+rect 44.2 349.6 24.57 22.92 radius 1.8 fill blue_lip
+rect 44.2 349.6 24.57 20.17 radius 1.8 gradient blue_hi blue_lo
+text 56.49 357.92 15.38 white center bold "−"
+key 51 42 347 29 27
+rect 95.03 348.53 40.71 25.06 radius 2 fill well
+rect 97.2 350.69 36.37 20.72 radius 1.8 fill cream_lip
+rect 97.2 350.69 36.37 18.24 radius 1.8 gradient cream_hi cream_lo
+text 115.39 360.23 13.38 digit_ink center bold "7"
+key 52 95 349 41 25
+rect 167.54 348.53 40.71 25.06 radius 2 fill well
+rect 169.71 350.69 36.37 20.72 radius 1.8 fill cream_lip
+rect 169.71 350.69 36.37 18.24 radius 1.8 gradient cream_hi cream_lo
+text 187.9 360.23 13.38 digit_ink center bold "8"
+key 53 168 349 41 25
+rect 240.24 348.53 40.71 25.06 radius 2 fill well
+rect 242.41 350.69 36.37 20.72 radius 1.8 fill cream_lip
+rect 242.41 350.69 36.37 18.24 radius 1.8 gradient cream_hi cream_lo
+text 260.6 360.23 13.38 digit_ink center bold "9"
+key 54 240 349 41 25
+rect 42.04 399.84 28.91 27.25 radius 2 fill well
+rect 44.2 402.01 24.57 22.92 radius 1.8 fill blue_lip
+rect 44.2 402.01 24.57 20.17 radius 1.8 gradient blue_hi blue_lo
+text 56.49 410.33 15.38 white center bold "+"
+key 61 42 400 29 27
+rect 95.03 400.94 40.71 25.06 radius 2 fill well
+rect 97.2 403.11 36.37 20.72 radius 1.8 fill cream_lip
+rect 97.2 403.11 36.37 18.24 radius 1.8 gradient cream_hi cream_lo
+text 115.39 412.64 13.38 digit_ink center bold "4"
+key 62 95 401 41 25
+rect 167.54 400.94 40.71 25.06 radius 2 fill well
+rect 169.71 403.11 36.37 20.72 radius 1.8 fill cream_lip
+rect 169.71 403.11 36.37 18.24 radius 1.8 gradient cream_hi cream_lo
+text 187.9 412.64 13.38 digit_ink center bold "5"
+key 63 168 401 41 25
+rect 240.24 400.94 40.71 25.06 radius 2 fill well
+rect 242.41 403.11 36.37 20.72 radius 1.8 fill cream_lip
+rect 242.41 403.11 36.37 18.24 radius 1.8 gradient cream_hi cream_lo
+text 260.6 412.64 13.38 digit_ink center bold "6"
+key 64 240 401 41 25
+rect 42.04 452.26 28.91 27.25 radius 2 fill well
+rect 44.2 454.43 24.57 22.92 radius 1.8 fill blue_lip
+rect 44.2 454.43 24.57 20.17 radius 1.8 gradient blue_hi blue_lo
+text 56.49 462.75 15.38 white center bold "×"
+key 71 42 452 29 27
+rect 95.03 453.36 40.71 25.06 radius 2 fill well
+rect 97.2 455.52 36.37 20.72 radius 1.8 fill cream_lip
+rect 97.2 455.52 36.37 18.24 radius 1.8 gradient cream_hi cream_lo
+text 115.39 465.06 13.38 digit_ink center bold "1"
+key 72 95 453 41 25
+rect 167.54 453.36 40.71 25.06 radius 2 fill well
+rect 169.71 455.52 36.37 20.72 radius 1.8 fill cream_lip
+rect 169.71 455.52 36.37 18.24 radius 1.8 gradient cream_hi cream_lo
+text 187.9 465.06 13.38 digit_ink center bold "2"
+key 73 168 453 41 25
+rect 240.24 453.36 40.71 25.06 radius 2 fill well
+rect 242.41 455.52 36.37 20.72 radius 1.8 fill cream_lip
+rect 242.41 455.52 36.37 18.24 radius 1.8 gradient cream_hi cream_lo
+text 260.6 465.06 13.38 digit_ink center bold "3"
+key 74 240 453 41 25
+rect 42.04 505.41 28.91 27.25 radius 2 fill well
+rect 44.2 507.57 24.57 22.92 radius 1.8 fill blue_lip
+rect 44.2 507.57 24.57 20.17 radius 1.8 gradient blue_hi blue_lo
+text 56.49 515.9 15.38 white center bold "÷"
+key 81 42 505 29 27
+rect 95.03 506.5 40.71 25.06 radius 2 fill well
+rect 97.2 508.67 36.37 20.72 radius 1.8 fill cream_lip
+rect 97.2 508.67 36.37 18.24 radius 1.8 gradient cream_hi cream_lo
+text 115.39 518.2 13.38 digit_ink center bold "0"
+key 82 95 507 41 25
+rect 167.54 506.5 40.71 25.06 radius 2 fill well
+rect 169.71 508.67 36.37 20.72 radius 1.8 fill cream_lip
+rect 169.71 508.67 36.37 18.24 radius 1.8 gradient cream_hi cream_lo
+text 187.9 518.2 13.38 digit_ink center "•"
+key 83 168 507 41 25
+rect 240.24 506.5 40.71 25.06 radius 2 fill well
+rect 242.41 508.67 36.37 20.72 radius 1.8 fill cream_lip
+rect 242.41 508.67 36.37 18.24 radius 1.8 gradient cream_hi cream_lo
+text 260.6 518.2 13.38 digit_ink center bold "π"
+key 84 240 507 41 25
+rect 35.41 560.72 263.05 18.53 fill strip_bg
+line 35.41 579.25 298.47 579.25 1.2 silver
+rect 35.41 581.2 263.05 4.39 fill brass
+rect 38.9 562.1 26.02 15.78 radius 1 fill logo_frame
+path logo_blue M 62.40 576.92 L 52.24 576.92 L 52.59 575.98 C 56.55 575.73 58.30 572.43 58.30 569.88 C 58.30 567.17 56.36 564.15 52.45 563.99 L 52.80 563.04 L 63.37 563.04 C 63.79 563.04 63.98 563.23 63.98 563.56
+path+ L 63.98 575.79 C 63.98 576.74 63.97 576.92 63.19 576.92 L 62.40 576.92
+path logo_black M 49.58 576.92 L 40.64 576.92 C 39.85 576.92 39.85 576.74 39.85 575.79 L 39.85 563.56 C 39.85 563.23 40.13 563.04 40.46 563.04 L 50.16 563.04 L 49.88 563.88 C 47.59 564.64 45.48 567.17 45.48 569.88
+path+ C 45.48 572.43 46.98 574.91 49.94 575.88 L 49.58 576.92
+path logo_black M 52.33 568.81 C 52.24 569.09 50.98 572.63 50.98 572.63 L 49.61 572.63 C 49.61 572.63 50.51 570.15 50.98 568.79 C 51.09 568.46 50.31 568.30 50.22 568.55 C 49.69 569.95 48.69 572.63 48.69 572.63 L 47.37 572.63 L 50.78 563.05
+path+ L 52.10 563.05 L 50.60 567.27 L 51.67 567.27 C 52.18 567.27 52.54 567.64 52.54 568.08 C 52.54 568.29 52.39 568.65 52.33 568.81 L 52.33 568.81
+path logo_black M 56.79 568.80 C 56.70 569.07 55.86 571.44 55.71 571.85 C 55.56 572.25 55.24 572.84 54.55 572.84 L 53.05 572.84 L 51.57 576.93 L 50.21 576.93 L 53.65 567.27 L 56.02 567.27
+path+ C 56.52 567.27 57.00 567.64 57.00 568.08 C 57.00 568.26 56.89 568.51 56.79 568.80 L 56.79 568.80 M 54.54 568.78 C 54.14 569.85 54.04 570.14 53.74 571.06 C 53.65 571.32 54.35 571.57 54.47 571.24 C 54.96 569.85 54.79 570.42 55.25 569.14 C 55.39 568.75 54.63 568.53 54.54 568.78
+text 81.66 569.98 6.2 brand center bold "H"
+text 95.31 569.98 6.2 brand center bold "E"
+text 108.95 569.98 6.2 brand center bold "W"
+text 122.6 569.98 6.2 brand center bold "L"
+text 136.24 569.98 6.2 brand center bold "E"
+text 149.89 569.98 6.2 brand center bold "T"
+text 163.53 569.98 6.2 brand center bold "T"
+text 177.18 568.92 9.3 brand center bold uniform 177.18 569.98 "·"
+text 190.82 569.98 6.2 brand center bold "P"
+text 204.47 569.98 6.2 brand center bold "A"
+text 218.11 569.98 6.2 brand center bold "C"
+text 231.76 569.98 6.2 brand center bold "K"
+text 245.4 569.98 6.2 brand center bold "A"
+text 259.05 569.98 6.2 brand center bold "R"
+text 272.69 569.98 6.2 brand center bold "D"
+digits 15 46 32 15.73 25
+segment a 2.74 4.92 11.13 4.92 11.06 5.84 2.67 5.84
+segment b 10.12 6.07 11.05 6.07 10.61 12.38 9.68 12.38
+segment c 9.67 12.62 10.59 12.62 10.15 18.93 9.22 18.93
+segment d 1.74 19.16 10.13 19.16 10.07 20.08 1.67 20.08
+segment e 2.2 12.62 3.12 12.62 2.68 18.93 1.76 18.93
+segment f 2.66 6.07 3.58 6.07 3.14 12.38 2.21 12.38
+segment g 3.39 12.04 9.48 12.04 9.41 12.96 3.33 12.96
+segment h 14.18 18.74 13.98 19.47 13.45 20 12.72 20.2 11.98 20 11.45 19.47 11.25 18.74 11.45 18.01 11.98 17.47 12.72 17.27 13.45 17.47 13.98 18.01

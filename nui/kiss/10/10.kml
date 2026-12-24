@@ -1,0 +1,107 @@
+# HP-10 Printing Calculator (reconstructed): its display, switches and keys.
+#
+# An adaptive-only model, as the 95C is: this stock KML has no image, and
+# tools/prepare_models.py stages its default face (pacs/adaptive/faces). The
+# Photo faceplate takes its layout from here, and its build puts its own
+# segments block in place of this one, which names no image.
+
+global
+	orientation "vertical"
+	title "10 Printing Calculator (reconstructed)"
+	author "Nonpareil native port"
+	model "10"
+end
+
+display
+	offset 16 231
+	size 320 75
+
+	color 0 40 0 0
+	color 1 40 0 0
+	color 2 255 17 17
+
+	digits 12
+		size 17 30
+		offset 58 22
+	end
+
+	segments
+		segment 'a' color 255   0   0  end
+		segment 'b' color   0 255   0  end
+		segment 'c' color   0   0 255  end
+		segment 'd' color 255 255   0  end
+		segment 'e' color 255   0 255  end
+		segment 'f' color   0 255 255  end
+		segment 'g' color 255 128   0  end
+		segment 'h' color 128   0   0  end
+	end
+end
+
+switch 1
+	offset 74 312
+	default 1
+	position 0 offset 74 312 end
+	position 1 offset 74 312 end
+end
+
+switch 2
+	offset 238 312
+	default 0
+	position 0 offset 238 312 end
+	position 1 offset 238 312 end
+	position 2 offset 238 312 end
+end
+
+button 11  size 43 25  offset 23 367  end
+button 12  size 43 25  offset 88 367  end
+button 13  size 43 25  offset 153 367  end
+button 14  size 43 25  offset 219 367  end
+button 15  size 43 25  offset 284 367  end
+button 21  size 43 25  offset 23 412  end
+button 22  size 43 25  offset 88 412  end
+button 23  size 43 25  offset 153 412  end
+button 24  size 43 25  offset 219 412  end
+button 25  size 43 25  offset 284 412  end
+button 31  size 52 25  offset 24 455  end
+button 32  size 52 25  offset 107 455  end
+button 33  size 52 25  offset 191 455  end
+button 34  size 52 25  offset 274 455  end
+button 41  size 52 25  offset 24 503  end
+button 42  size 52 25  offset 107 503  end
+button 43  size 52 25  offset 191 503  end
+button 44  size 52 25  offset 274 503  end
+button 51  size 52 25  offset 24 551  end
+button 52  size 52 25  offset 107 551  end
+button 53  size 52 25  offset 191 551  end
+button 54  size 52 72  offset 274 549  end
+button 61  size 135 25  offset 24 597  end
+button 62  size 52 25  offset 191 597  end
+
+scancode 48 map 0 61 end  # 0
+scancode 49 map 0 51 end  # 1
+scancode 50 map 0 52 end  # 2
+scancode 51 map 0 53 end  # 3
+scancode 52 map 0 41 end  # 4
+scancode 53 map 0 42 end  # 5
+scancode 54 map 0 43 end  # 6
+scancode 55 map 0 31 end  # 7
+scancode 56 map 0 32 end  # 8
+scancode 57 map 0 33 end  # 9
+scancode 46 map 0 62 end  # .
+scancode 43 map 0 54 end  # + (plus/equals)
+scancode 45 map 0 44 end  # -
+scancode 42 map 0 24 end  # *
+scancode 47 map 0 23 end  # /
+scancode 37 map 0 22 end  # %
+scancode "Return" map 0 54 end  # Enter = + =
+scancode "KP_Enter" map 0 54 end  # keypad Enter
+scancode "BackSpace" map 0 11 end  # Backspace = ^
+scancode 99 map 0 15 end   # c = CE
+scancode 102 map 0 21 end  # f
+scancode 109 map 0 12 end  # m = M+
+scancode 110 map 0 13 end  # n = M-
+scancode 114 map 0 14 end  # r = MR
+scancode 115 map 0 25 end  # s = S
+scancode 116 map 0 34 end  # t = T
+
+paper offset 41 2 size 168 189 end

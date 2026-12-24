@@ -1,0 +1,457 @@
+# HP-55 face. Keyboard and legends: its Owner's Handbook keyboard figure; colours: HP photographs (doc/native/evidence/faces-classic-woodstock).
+# Drawn art, not a photograph.
+face 1
+size 324 583
+aspect 1 1
+font regular "NonpareilHeros-55.ttf"
+font bold "NonpareilHeros-Bold-55.ttf"
+color case #1b1d1e
+color case_hi #3c4043
+color case_lo #121314
+color panel #2b3133
+color panel_edge #3a4245
+color strip #9a9d9c
+color divider #e8ece6
+color bezel #0d0f10
+color led_bg #231111
+color led_fg #ff1111
+color white #ece9e2
+color gold #e0b85e
+color blue #469eef
+color black #141414
+color grey #9a9a96
+color black_hi #34383a
+color black_lo #16181a
+color black_front #0f1112
+color black_side #08090a
+color dgrey_hi #55595b
+color dgrey_lo #3a3e40
+color dgrey_front #2c2f31
+color dgrey_side #141516
+color gold_hi #ecc77c
+color gold_lo #d6aa58
+color gold_front #b98b3c
+color gold_side #6e5220
+color grey_hi #c9cbc1
+color grey_lo #aeb0a5
+color grey_front #8d8f85
+color grey_side #4a4b45
+color cream_hi #eef0e6
+color cream_lo #d7dacd
+color cream_front #b5b8ab
+color cream_side #66685f
+color kblue_hi #58a0e2
+color kblue_lo #3583cf
+color kblue_front #2a6aa8
+color kblue_side #123352
+color slot #060707
+color slot_edge #3a4044
+color knob_hi #9b9b97
+color knob_lo #5d5d5a
+color knob_rib #3a3a38
+color logo_frame #b9bcbf
+color logo_black #000000
+color logo_blue #0095d5
+color logo_round #efeadb
+color brand #b9bcbf
+color shadow #00000070
+color dolive_hi #5a5840
+color dolive_lo #403e2a
+color dolive_front #323020
+color dolive_side #24231a
+color dolive_lip #24231a
+background case
+rect 0 0 324 583 radius 9 gradient case_hi case_lo
+rect 1.5 1.5 321 580 radius 8 fill case
+rect 37.26 112.44 249.49 437.43 radius 4 fill panel stroke panel_edge 1
+rect 39.26 110.94 245.49 1.4 fill strip
+rect 45.5 42.5 229 48 radius 3 fill bezel
+display 47 44 226 45 led_bg led_fg
+text 75.84 132.39 6.6 white right bold "OFF"
+text 118.43 132.39 6.6 white left bold "ON"
+rect 78.84 127.4 36.59 9.98 radius 1.5 fill slot stroke slot_edge 0.8
+rect 97.93 128.2 16.7 8.38 radius 1 gradient knob_hi knob_lo
+line 100.18 129.6 100.18 135.18 0.7 knob_rib
+line 103.23 129.6 103.23 135.18 0.7 knob_rib
+line 106.28 129.6 106.28 135.18 0.7 knob_rib
+line 109.33 129.6 109.33 135.18 0.7 knob_rib
+line 112.38 129.6 112.38 135.18 0.7 knob_rib
+text 203.91 132.39 6.6 white right bold "TIMER"
+text 248.16 132.39 6.6 white left bold "RUN"
+text 226.03 122.4 6.6 white center bold "PRGM"
+rect 206.91 127.4 38.25 9.98 radius 1.5 fill slot stroke slot_edge 0.8
+rect 233.21 128.2 11.15 8.38 radius 1 gradient knob_hi knob_lo
+line 234.54 129.6 234.54 135.18 0.7 knob_rib
+line 236.66 129.6 236.66 135.18 0.7 knob_rib
+line 238.79 129.6 238.79 135.18 0.7 knob_rib
+line 240.91 129.6 240.91 135.18 0.7 knob_rib
+line 243.04 129.6 243.04 135.18 0.7 knob_rib
+rect 47.5 173.2 34 23 radius 3 fill shadow
+rect 48 172 33 23 radius 3 gradient grey_side grey_side
+rect 49.2 172.8 30.6 16.1 radius 2.5 gradient grey_hi grey_lo
+line 51 173.6 78 173.6 0.6 grey_hi
+rect 49.6 189.7 29.8 4.3 radius 1.5 fill grey_front
+text 64.5 180.95 11.32 black center bold "+"
+text 64.5 166 9.05 gold center "−"
+key 11 48 172 33 23
+rect 98.5 173.2 34 23 radius 3 fill shadow
+rect 99 172 33 23 radius 3 gradient grey_side grey_side
+rect 100.2 172.8 30.6 16.1 radius 2.5 gradient grey_hi grey_lo
+line 102 173.6 129 173.6 0.6 grey_hi
+rect 100.6 189.7 29.8 4.3 radius 1.5 fill grey_front
+text 115.5 180.95 11.32 black center bold "ˣ"
+text 104.87 166 9.05 gold left uniform 115.5 166 "sin"
+text 116.44 166 9.05 blue left uniform 115.5 166 "⁻¹"
+key 12 99 172 33 23
+rect 147.5 173.2 34 23 radius 3 fill shadow
+rect 148 172 33 23 radius 3 gradient grey_side grey_side
+rect 149.2 172.8 30.6 16.1 radius 2.5 gradient grey_hi grey_lo
+line 151 173.6 178 173.6 0.6 grey_hi
+rect 149.6 189.7 29.8 4.3 radius 1.5 fill grey_front
+text 164.5 180.95 11.32 black center bold "¹"
+text 152.61 166 9.05 gold left uniform 164.5 166 "cos"
+text 166.7 166 9.05 blue left uniform 164.5 166 "⁻¹"
+key 13 148 172 33 23
+rect 194.5 173.2 34 23 radius 3 fill shadow
+rect 195 172 33 23 radius 3 gradient grey_side grey_side
+rect 196.2 172.8 30.6 16.1 radius 2.5 gradient grey_hi grey_lo
+line 198 173.6 225 173.6 0.6 grey_hi
+rect 196.6 189.7 29.8 4.3 radius 1.5 fill grey_front
+text 211.5 180.95 11.32 black center bold "%"
+text 200.36 166 9.05 gold left uniform 211.5 166 "tan"
+text 212.94 166 9.05 blue left uniform 211.5 166 "⁻¹"
+key 14 195 172 33 23
+rect 242.5 173.2 34 23 radius 3 fill shadow
+rect 243 172 33 23 radius 3 gradient dolive_side dolive_side
+rect 244.2 172.8 30.6 16.1 radius 2.5 gradient dolive_hi dolive_lo
+line 246 173.6 273 173.6 0.6 dolive_hi
+rect 244.6 189.7 29.8 4.3 radius 1.5 fill dolive_front
+text 259.5 180.95 11.32 white center bold "BST"
+key 15 243 172 33 23
+rect 47.5 221.2 34 23 radius 3 fill shadow
+rect 48 220 33 23 radius 3 gradient grey_side grey_side
+rect 49.2 220.8 30.6 16.1 radius 2.5 gradient grey_hi grey_lo
+line 51 221.6 78 221.6 0.6 grey_hi
+rect 49.6 237.7 29.8 4.3 radius 1.5 fill grey_front
+text 64.5 228.95 11.32 black center bold ""
+text 64.5 214 9.05 gold center "L.R."
+key 21 48 220 33 23
+rect 98.5 221.2 34 23 radius 3 fill shadow
+rect 99 220 33 23 radius 3 gradient grey_side grey_side
+rect 100.2 220.8 30.6 16.1 radius 2.5 gradient grey_hi grey_lo
+line 102 221.6 129 221.6 0.6 grey_hi
+rect 100.6 237.7 29.8 4.3 radius 1.5 fill grey_front
+text 115.5 228.95 11.32 black center bold ""
+text 106.41 214 9.05 gold left uniform 115.5 214 "ln"
+text 116.17 214 9.05 blue left uniform 115.5 214 "eˣ"
+key 22 99 220 33 23
+rect 147.5 221.2 34 23 radius 3 fill shadow
+rect 148 220 33 23 radius 3 gradient grey_side grey_side
+rect 149.2 220.8 30.6 16.1 radius 2.5 gradient grey_hi grey_lo
+line 151 221.6 178 221.6 0.6 grey_hi
+rect 149.6 237.7 29.8 4.3 radius 1.5 fill grey_front
+text 164.5 228.95 11.32 black center bold "R"
+text 150.37 214 9.05 gold left uniform 164.5 214 "log"
+text 165.17 214 9.05 blue left uniform 164.5 214 "10ˣ"
+key 23 148 220 33 23
+rect 194.5 221.2 34 23 radius 3 fill shadow
+rect 195 220 33 23 radius 3 gradient grey_side grey_side
+rect 196.2 220.8 30.6 16.1 radius 2.5 gradient grey_hi grey_lo
+line 198 221.6 225 221.6 0.6 grey_hi
+rect 196.6 237.7 29.8 4.3 radius 1.5 fill grey_front
+text 211.5 228.95 11.32 black center bold "FIX"
+text 211.5 214 9.05 gold center "SCI"
+key 24 195 220 33 23
+rect 242.5 221.2 34 23 radius 3 fill shadow
+rect 243 220 33 23 radius 3 gradient dolive_side dolive_side
+rect 244.2 220.8 30.6 16.1 radius 2.5 gradient dolive_hi dolive_lo
+line 246 221.6 273 221.6 0.6 dolive_hi
+rect 244.6 237.7 29.8 4.3 radius 1.5 fill dolive_front
+text 259.5 228.95 11.32 white center bold "SST"
+key 25 243 220 33 23
+rect 47.5 270.2 34 23 radius 3 fill shadow
+rect 48 269 33 23 radius 3 gradient gold_side gold_side
+rect 49.2 269.8 30.6 16.1 radius 2.5 gradient gold_hi gold_lo
+line 51 270.6 78 270.6 0.6 gold_hi
+rect 49.6 286.7 29.8 4.3 radius 1.5 fill gold_front
+text 64.5 277.95 11.32 black center bold "f"
+key 31 48 269 33 23
+rect 98.5 270.2 34 23 radius 3 fill shadow
+rect 99 269 33 23 radius 3 gradient kblue_side kblue_side
+rect 100.2 269.8 30.6 16.1 radius 2.5 gradient kblue_hi kblue_lo
+line 102 270.6 129 270.6 0.6 kblue_hi
+rect 100.6 286.7 29.8 4.3 radius 1.5 fill kblue_front
+text 115.5 275.7 11.32 black center bold "g"
+key 32 99 269 33 23
+rect 147.5 270.2 34 23 radius 3 fill shadow
+rect 148 269 33 23 radius 3 gradient grey_side grey_side
+rect 149.2 269.8 30.6 16.1 radius 2.5 gradient grey_hi grey_lo
+line 151 270.6 178 270.6 0.6 grey_hi
+rect 149.6 286.7 29.8 4.3 radius 1.5 fill grey_front
+text 164.5 277.95 11.32 black center bold "STO"
+text 157.68 263 9.05 gold left uniform 164.5 263 ""
+text 166.79 263 9.05 blue left uniform 164.5 263 "s"
+key 33 148 269 33 23
+rect 194.5 270.2 34 23 radius 3 fill shadow
+rect 195 269 33 23 radius 3 gradient grey_side grey_side
+rect 196.2 269.8 30.6 16.1 radius 2.5 gradient grey_hi grey_lo
+line 198 270.6 225 270.6 0.6 grey_hi
+rect 196.6 286.7 29.8 4.3 radius 1.5 fill grey_front
+text 211.5 277.95 11.32 black center bold "RCL"
+text 211.5 263 9.05 gold center "LAST "
+key 34 195 269 33 23
+rect 242.5 270.2 34 23 radius 3 fill shadow
+rect 243 269 33 23 radius 3 gradient black_side black_side
+rect 244.2 269.8 30.6 16.1 radius 2.5 gradient black_hi black_lo
+line 246 270.6 273 270.6 0.6 black_hi
+rect 244.6 286.7 29.8 4.3 radius 1.5 fill black_front
+text 259.5 277.95 11.32 white center bold "GTO"
+text 240.81 263 9.05 gold left uniform 259.5 263 ""
+text 260.67 263 9.05 blue left uniform 259.5 263 "="
+key 35 243 269 33 23
+rect 47.5 318.2 80 23 radius 3 fill shadow
+rect 48 317 79 23 radius 3 gradient grey_side grey_side
+rect 49.2 317.8 76.6 16.1 radius 2.5 gradient grey_hi grey_lo
+line 51 318.6 124 318.6 0.6 grey_hi
+rect 49.6 334.7 75.8 4.3 radius 1.5 fill grey_front
+text 87.5 325.95 11.32 black center bold "ENTER "
+text 72.28 311 9.05 gold left uniform 87.5 311 "H.MS +"
+text 100.08 314.8 9.05 blue center uniform 87.5 311 "−"
+key 41 48 317 79 23
+rect 147.5 318.2 34 23 radius 3 fill shadow
+rect 148 317 33 23 radius 3 gradient grey_side grey_side
+rect 149.2 317.8 30.6 16.1 radius 2.5 gradient grey_hi grey_lo
+line 151 318.6 178 318.6 0.6 grey_hi
+rect 149.6 334.7 29.8 4.3 radius 1.5 fill grey_front
+text 164.5 325.95 11.32 black center bold "CHS"
+text 152.66 311 9.05 gold left uniform 164.5 311 ""
+text 166.94 311 9.05 blue left uniform 164.5 311 "²"
+key 42 148 317 33 23
+rect 194.5 318.2 34 23 radius 3 fill shadow
+rect 195 317 33 23 radius 3 gradient grey_side grey_side
+rect 196.2 317.8 30.6 16.1 radius 2.5 gradient grey_hi grey_lo
+line 198 318.6 225 318.6 0.6 grey_hi
+rect 196.6 334.7 29.8 4.3 radius 1.5 fill grey_front
+text 211.5 325.95 11.32 black center bold "E EX"
+text 211.5 311 9.05 gold center "n!"
+key 43 195 317 33 23
+rect 242.5 318.2 34 23 radius 3 fill shadow
+rect 243 317 33 23 radius 3 gradient grey_side grey_side
+rect 244.2 317.8 30.6 16.1 radius 2.5 gradient grey_hi grey_lo
+line 246 318.6 273 318.6 0.6 grey_hi
+rect 244.6 334.7 29.8 4.3 radius 1.5 fill grey_front
+text 259.5 325.95 11.32 black center bold "CL"
+text 237.52 311 9.05 gold left uniform 259.5 311 "CL R"
+text 260.86 311 9.05 blue left uniform 259.5 311 "CL·R"
+key 44 243 317 33 23
+rect 50.5 366.2 31 23 radius 3 fill shadow
+rect 51 365 30 23 radius 3 gradient grey_side grey_side
+rect 52.2 365.8 27.6 16.1 radius 2.5 gradient grey_hi grey_lo
+line 54 366.6 78 366.6 0.6 grey_hi
+rect 52.6 382.7 26.8 4.3 radius 1.5 fill grey_front
+text 66 372.23 14.15 black center bold "−"
+text 66 359 9.05 gold center "DEG"
+key 51 51 365 30 23
+rect 98.5 366.2 38 23 radius 3 fill shadow
+rect 99 365 37 23 radius 3 gradient cream_side cream_side
+rect 100.2 365.8 34.6 16.1 radius 2.5 gradient cream_hi cream_lo
+line 102 366.6 133 366.6 0.6 cream_hi
+rect 100.6 382.7 33.8 4.3 radius 1.5 fill cream_front
+text 117.5 373.95 14.21 black center bold "7"
+text 100.89 359 9.05 gold left uniform 117.5 359 "in"
+path blue uniform 117.5 359 M 111.16 356.86 L 112.88 356.86 L 112.88 357.92 L 111.16 357.92
+text 112.09 357.29 7.24 blue left uniform 117.5 359 ""
+path gold uniform 117.5 359 M 114.08 360.27 L 115.8 360.27 L 115.8 361.33 L 114.08 361.33
+text 110.65 360.71 7.24 gold left uniform 117.5 359 ""
+text 119.02 359 9.05 blue left uniform 117.5 359 "mm"
+key 52 99 365 37 23
+rect 168.5 366.2 38 23 radius 3 fill shadow
+rect 169 365 37 23 radius 3 gradient cream_side cream_side
+rect 170.2 365.8 34.6 16.1 radius 2.5 gradient cream_hi cream_lo
+line 172 366.6 203 366.6 0.6 cream_hi
+rect 170.6 382.7 33.8 4.3 radius 1.5 fill cream_front
+text 187.5 373.95 14.21 black center bold "8"
+text 175.67 359 9.05 gold left uniform 187.5 359 "ft"
+path blue uniform 187.5 359 M 183.92 356.86 L 185.65 356.86 L 185.65 357.92 L 183.92 357.92
+text 184.85 357.29 7.24 blue left uniform 187.5 359 ""
+path gold uniform 187.5 359 M 186.84 360.27 L 188.57 360.27 L 188.57 361.33 L 186.84 361.33
+text 183.42 360.71 7.24 gold left uniform 187.5 359 ""
+text 191.79 359 9.05 blue left uniform 187.5 359 "m"
+key 53 169 365 37 23
+rect 238.5 366.2 38 23 radius 3 fill shadow
+rect 239 365 37 23 radius 3 gradient cream_side cream_side
+rect 240.2 365.8 34.6 16.1 radius 2.5 gradient cream_hi cream_lo
+line 242 366.6 273 366.6 0.6 cream_hi
+rect 240.6 382.7 33.8 4.3 radius 1.5 fill cream_front
+text 257.5 373.95 14.21 black center bold "9"
+text 244.91 359 9.05 gold left uniform 257.5 359 "gal"
+path blue uniform 257.5 359 M 260.21 356.86 L 261.94 356.86 L 261.94 357.92 L 260.21 357.92
+text 261.14 357.29 7.24 blue left uniform 257.5 359 ""
+path gold uniform 257.5 359 M 263.13 360.27 L 264.86 360.27 L 264.86 361.33 L 263.13 361.33
+text 259.71 360.71 7.24 gold left uniform 257.5 359 ""
+text 268.08 359 9.05 blue left uniform 257.5 359 "l"
+key 54 239 365 37 23
+rect 50.5 415.2 31 23 radius 3 fill shadow
+rect 51 414 30 23 radius 3 gradient grey_side grey_side
+rect 52.2 414.8 27.6 16.1 radius 2.5 gradient grey_hi grey_lo
+line 54 415.6 78 415.6 0.6 grey_hi
+rect 52.6 431.7 26.8 4.3 radius 1.5 fill grey_front
+text 66 421.23 14.15 black center bold "+"
+text 66 408 9.05 gold center "RAD"
+key 61 51 414 30 23
+rect 98.5 415.2 38 23 radius 3 fill shadow
+rect 99 414 37 23 radius 3 gradient cream_side cream_side
+rect 100.2 414.8 34.6 16.1 radius 2.5 gradient cream_hi cream_lo
+line 102 415.6 133 415.6 0.6 cream_hi
+rect 100.6 431.7 33.8 4.3 radius 1.5 fill cream_front
+text 117.5 422.95 14.21 black center bold "4"
+text 99.88 408 9.05 gold left uniform 117.5 408 "lbm"
+path blue uniform 117.5 408 M 117.69 405.86 L 119.41 405.86 L 119.41 406.92 L 117.69 406.92
+text 118.62 406.29 7.24 blue left uniform 117.5 408 ""
+path gold uniform 117.5 408 M 120.61 409.27 L 122.33 409.27 L 122.33 410.33 L 120.61 410.33
+text 117.18 409.71 7.24 gold left uniform 117.5 408 ""
+text 125.56 408 9.05 blue left uniform 117.5 408 "kg"
+key 62 99 414 37 23
+rect 168.5 415.2 38 23 radius 3 fill shadow
+rect 169 414 37 23 radius 3 gradient cream_side cream_side
+rect 170.2 414.8 34.6 16.1 radius 2.5 gradient cream_hi cream_lo
+line 172 415.6 203 415.6 0.6 cream_hi
+rect 170.6 431.7 33.8 4.3 radius 1.5 fill cream_front
+text 187.5 422.95 14.21 black center bold "5"
+text 173.91 408 9.05 gold left uniform 187.5 408 "lbf"
+path blue uniform 187.5 408 M 186.69 405.86 L 188.41 405.86 L 188.41 406.92 L 186.69 406.92
+text 187.62 406.29 7.24 blue left uniform 187.5 408 ""
+path gold uniform 187.5 408 M 189.61 409.27 L 191.33 409.27 L 191.33 410.33 L 189.61 410.33
+text 186.18 409.71 7.24 gold left uniform 187.5 408 ""
+text 194.56 408 9.05 blue left uniform 187.5 408 "N"
+key 63 169 414 37 23
+rect 238.5 415.2 38 23 radius 3 fill shadow
+rect 239 414 37 23 radius 3 gradient cream_side cream_side
+rect 240.2 414.8 34.6 16.1 radius 2.5 gradient cream_hi cream_lo
+line 242 415.6 273 415.6 0.6 cream_hi
+rect 240.6 431.7 33.8 4.3 radius 1.5 fill cream_front
+text 257.5 422.95 14.21 black center bold "6"
+text 242.3 408 9.05 gold left uniform 257.5 408 "°F"
+path blue uniform 257.5 408 M 254.68 405.86 L 256.4 405.86 L 256.4 406.92 L 254.68 406.92
+text 255.6 406.29 7.24 blue left uniform 257.5 408 ""
+path gold uniform 257.5 408 M 257.6 409.27 L 259.32 409.27 L 259.32 410.33 L 257.6 410.33
+text 254.17 409.71 7.24 gold left uniform 257.5 408 ""
+text 262.54 408 9.05 blue left uniform 257.5 408 "°C"
+key 64 239 414 37 23
+rect 50.5 463.2 31 23 radius 3 fill shadow
+rect 51 462 30 23 radius 3 gradient grey_side grey_side
+rect 52.2 462.8 27.6 16.1 radius 2.5 gradient grey_hi grey_lo
+line 54 463.6 78 463.6 0.6 grey_hi
+rect 52.6 479.7 26.8 4.3 radius 1.5 fill grey_front
+text 66 469.23 14.15 black center bold "×"
+text 66 456 9.05 gold center "GRD"
+key 71 51 462 30 23
+rect 98.5 463.2 38 23 radius 3 fill shadow
+rect 99 462 37 23 radius 3 gradient cream_side cream_side
+rect 100.2 462.8 34.6 16.1 radius 2.5 gradient cream_hi cream_lo
+line 102 463.6 133 463.6 0.6 cream_hi
+rect 100.6 479.7 33.8 4.3 radius 1.5 fill cream_front
+text 117.5 470.95 14.21 black center bold "1"
+text 97.37 456 9.05 gold left uniform 117.5 456 "H"
+path blue uniform 117.5 456 M 107.13 453.86 L 108.85 453.86 L 108.85 454.92 L 107.13 454.92
+text 108.06 454.29 7.24 blue left uniform 117.5 456 ""
+path gold uniform 117.5 456 M 110.05 457.27 L 111.77 457.27 L 111.77 458.33 L 110.05 458.33
+text 106.62 457.71 7.24 gold left uniform 117.5 456 ""
+text 115 456 9.05 blue left uniform 117.5 456 "H.MS"
+key 72 99 462 37 23
+rect 168.5 463.2 38 23 radius 3 fill shadow
+rect 169 462 37 23 radius 3 gradient cream_side cream_side
+rect 170.2 462.8 34.6 16.1 radius 2.5 gradient cream_hi cream_lo
+line 172 463.6 203 463.6 0.6 cream_hi
+rect 170.6 479.7 33.8 4.3 radius 1.5 fill cream_front
+text 187.5 470.95 14.21 black center bold "2"
+text 175.42 456 9.05 gold left uniform 187.5 456 "D"
+path blue uniform 187.5 456 M 185.18 453.86 L 186.9 453.86 L 186.9 454.92 L 185.18 454.92
+text 186.11 454.29 7.24 blue left uniform 187.5 456 ""
+path gold uniform 187.5 456 M 188.1 457.27 L 189.82 457.27 L 189.82 458.33 L 188.1 458.33
+text 184.67 457.71 7.24 gold left uniform 187.5 456 ""
+text 193.04 456 9.05 blue left uniform 187.5 456 "R"
+key 73 169 462 37 23
+rect 238.5 463.2 38 23 radius 3 fill shadow
+rect 239 462 37 23 radius 3 gradient cream_side cream_side
+rect 240.2 462.8 34.6 16.1 radius 2.5 gradient cream_hi cream_lo
+line 242 463.6 273 463.6 0.6 cream_hi
+rect 240.6 479.7 33.8 4.3 radius 1.5 fill cream_front
+text 257.5 470.95 14.21 black center bold "3"
+text 242.9 456 9.05 gold left uniform 257.5 456 "Btu"
+path blue uniform 257.5 456 M 259.71 453.86 L 261.43 453.86 L 261.43 454.92 L 259.71 454.92
+text 260.64 454.29 7.24 blue left uniform 257.5 456 ""
+path gold uniform 257.5 456 M 262.63 457.27 L 264.35 457.27 L 264.35 458.33 L 262.63 458.33
+text 259.2 457.71 7.24 gold left uniform 257.5 456 ""
+text 267.58 456 9.05 blue left uniform 257.5 456 "J"
+key 74 239 462 37 23
+rect 50.5 511.2 31 23 radius 3 fill shadow
+rect 51 510 30 23 radius 3 gradient grey_side grey_side
+rect 52.2 510.8 27.6 16.1 radius 2.5 gradient grey_hi grey_lo
+line 54 511.6 78 511.6 0.6 grey_hi
+rect 52.6 527.7 26.8 4.3 radius 1.5 fill grey_front
+text 66 517.23 14.15 black center bold "÷"
+key 81 51 510 30 23
+rect 98.5 511.2 38 23 radius 3 fill shadow
+rect 99 510 37 23 radius 3 gradient cream_side cream_side
+rect 100.2 510.8 34.6 16.1 radius 2.5 gradient cream_hi cream_lo
+line 102 511.6 133 511.6 0.6 cream_hi
+rect 100.6 527.7 33.8 4.3 radius 1.5 fill cream_front
+text 117.5 518.95 14.21 black center bold "0"
+text 105.67 504 9.05 gold left uniform 117.5 504 "R"
+path blue uniform 117.5 504 M 115.43 501.86 L 117.15 501.86 L 117.15 502.92 L 115.43 502.92
+text 116.35 502.29 7.24 blue left uniform 117.5 504 ""
+path gold uniform 117.5 504 M 118.35 505.27 L 120.07 505.27 L 120.07 506.33 L 118.35 506.33
+text 114.92 505.71 7.24 gold left uniform 117.5 504 ""
+text 123.29 504 9.05 blue left uniform 117.5 504 "P"
+key 82 99 510 37 23
+rect 168.5 511.2 38 23 radius 3 fill shadow
+rect 169 510 37 23 radius 3 gradient cream_side cream_side
+rect 170.2 510.8 34.6 16.1 radius 2.5 gradient cream_hi cream_lo
+line 172 511.6 203 511.6 0.6 cream_hi
+rect 170.6 527.7 33.8 4.3 radius 1.5 fill cream_front
+text 187.5 518.95 14.21 black center bold "•"
+text 187.5 504 9.05 gold center "π"
+key 83 169 510 37 23
+rect 238.5 511.2 38 23 radius 3 fill shadow
+rect 239 510 37 23 radius 3 gradient black_side black_side
+rect 240.2 510.8 34.6 16.1 radius 2.5 gradient black_hi black_lo
+line 242 511.6 273 511.6 0.6 black_hi
+rect 240.6 527.7 33.8 4.3 radius 1.5 fill black_front
+text 257.5 518.95 11.32 white center bold "RS"
+key 84 239 510 37 23
+rect 37.26 553.2 249.49 14.97 radius 1.5 fill case_lo
+rect 45.62 553.94 22.22 13.47 radius 1 fill logo_frame
+path logo_blue M 65.68 566.60 L 57.01 566.60 L 57.31 565.79 C 60.69 565.59 62.18 562.77 62.18 560.59 C 62.18 558.28 60.52 555.70 57.19 555.56 L 57.49 554.75 L 66.51 554.75 C 66.87 554.75 67.03 554.91 67.03 555.20
+path+ L 67.03 565.63 C 67.03 566.45 67.03 566.60 66.36 566.60 L 65.68 566.60
+path logo_black M 54.74 566.60 L 47.10 566.60 C 46.43 566.60 46.43 566.45 46.43 565.63 L 46.43 555.20 C 46.43 554.92 46.67 554.75 46.95 554.75 L 55.24 554.75 L 55.00 555.47 C 53.04 556.12 51.24 558.28 51.24 560.59
+path+ C 51.24 562.77 52.52 564.88 55.05 565.72 L 54.74 566.60
+path logo_black M 57.08 559.68 C 57.01 559.91 55.93 562.94 55.93 562.94 L 54.76 562.94 C 54.76 562.94 55.53 560.82 55.93 559.66 C 56.03 559.38 55.36 559.24 55.28 559.46 C 54.83 560.65 53.98 562.94 53.98 562.94 L 52.85 562.94 L 55.76 554.76
+path+ L 56.89 554.76 L 55.61 558.36 L 56.52 558.36 C 56.96 558.36 57.26 558.68 57.26 559.05 C 57.26 559.23 57.14 559.54 57.08 559.68 L 57.08 559.68
+path logo_black M 60.89 559.67 C 60.81 559.90 60.10 561.93 59.97 562.27 C 59.84 562.62 59.57 563.12 58.98 563.12 L 57.70 563.12 L 56.44 566.61 L 55.27 566.61 L 58.21 558.36 L 60.24 558.36
+path+ C 60.66 558.36 61.07 558.68 61.07 559.05 C 61.07 559.21 60.98 559.42 60.89 559.67 L 60.89 559.67 M 58.97 559.65 C 58.63 560.57 58.54 560.81 58.29 561.60 C 58.21 561.82 58.81 562.04 58.91 561.75 C 59.33 560.56 59.19 561.05 59.58 559.96 C 59.70 559.63 59.05 559.44 58.97 559.65
+text 86.2 560.68 6.6 brand center bold "H"
+text 98.1 560.68 6.6 brand center bold "E"
+text 109.99 560.68 6.6 brand center bold "W"
+text 121.89 560.68 6.6 brand center bold "L"
+text 133.78 560.68 6.6 brand center bold "E"
+text 145.68 560.68 6.6 brand center bold "T"
+text 157.58 560.68 6.6 brand center bold "T"
+text 169.47 559.55 9.9 brand center bold uniform 169.47 560.68 "·"
+text 181.37 560.68 6.6 brand center bold "P"
+text 193.26 560.68 6.6 brand center bold "A"
+text 205.16 560.68 6.6 brand center bold "C"
+text 217.06 560.68 6.6 brand center bold "K"
+text 228.95 560.68 6.6 brand center bold "A"
+text 240.85 560.68 6.6 brand center bold "R"
+text 252.74 560.68 6.6 brand center bold "D"
+text 280.74 560.68 6.8 brand right bold "55"
+digits 15 47 54 15.06 25
+segment a 2.28 4.74 10.87 4.74 10.8 5.69 2.22 5.69
+segment b 9.84 5.92 10.79 5.92 10.33 12.38 9.39 12.38
+segment c 9.37 12.62 10.32 12.62 9.87 19.08 8.92 19.08
+segment d 1.27 19.31 9.85 19.31 9.78 20.26 1.2 20.26
+segment e 1.73 12.62 2.68 12.62 2.23 19.08 1.28 19.08
+segment f 2.2 5.92 3.15 5.92 2.7 12.38 1.75 12.38
+segment g 2.96 12.03 9.18 12.03 9.11 12.97 2.89 12.97
+segment h 13.99 18.88 13.79 19.63 13.24 20.17 12.49 20.38 11.74 20.17 11.2 19.63 11 18.88 11.2 18.13 11.74 17.58 12.49 17.38 13.24 17.58 13.79 18.13

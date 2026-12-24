@@ -1,0 +1,62 @@
+# Independent transcription of the HP-67 Owner's Handbook (00067-90011 Rev. E) keyboard
+# figure "The HP-67" (PDF page 13 of hp67-oh-en.pdf, literature.hpcalc.org) and its cover
+# photograph, made from the scans alone without reference to any skin;
+# tests/test_face_legends.py checks the face against it.
+# Data lines: row, column, cap, front (h), gold below (f), blue below (g), colour, notes.
+# Resolved after the transcription, on zoomed crops of the figure and the photograph
+# (doc/native/evidence/faces-0.14/hp67/README.md):
+# - 4, 5, 6: gold SIN/COS/TAN followed by a blue superscript -1 (the transcriber read
+#   one gold SIN-1); both sources print the -1 in blue.
+# - CLx, LST x: the italic x, as on the HP-65 (HP writes CLx); ENTER ↑ spaced as on
+#   the HP-65; the exchange glyph
+#   (stacked arrowheads) is written U+2277 as on the HP-65; 1/x has the raised 1.
+# HP-67 keyboard legends transcribed from HP-67 Owner's Handbook (00067-90011) figure and cover photo
+# columns: row	col	cap	front_face	gold	blue	key_colour	comment
+# Layout check: below-key legends are gold on left, blue on right when both present; single gold legends are centred under the key. Exception: row 7 digit keys carry one combined two-colour exchange legend.
+# Front-face legends are dark/black ink on all keys that have them (brown keys and white digit keys). A-E, f, g, h and the window keys have none.
+# Window above top row (black on white panel in figure; white on black in photo), one per column over A..E: 1/x | √x | yˣ | R↓ | x≷y   (√x with overbar; x≷y drawn as stacked arrowheads › over ‹)
+# Window area above those legends is a blank white panel in the figure (card window region); no other text in it.
+# Switch strip above the window (left to right): 'OFF [slide switch] ON' at left; 'W/PRGM [slide switch] RUN' at right. In figure both slider knobs are drawn at the right-hand position (ON, RUN).
+# No bracket headings are printed anywhere on the faceplate in either image.
+# Display (figure): red LED '-1.234567890-67'.
+# Bottom brand line: [hp logo in box, half blue/half black] 'HEWLETT · PACKARD' (widely letter-spaced, centre dot) ... '67' at right.
+# Faceplate colour: drawn white in figure; black in the cover photo. Case trim gold/brown in figure.
+# Keys per row: 5,5,5,4,4,4,4,4 (ENTER double width) = 35 keys
+1	1	A	-	a	-	brown/olive (figure); greyish taupe-brown (photo)	lowercase 'a' printed below key in gold; no blue; no front-face legend
+1	2	B	-	b	-	brown/olive; taupe-brown in photo	lowercase 'b' gold below key
+1	3	C	-	c	-	brown/olive; taupe-brown in photo	lowercase 'c' gold below key
+1	4	D	-	d	-	brown/olive; taupe-brown in photo	lowercase 'd' gold below key
+1	5	E	-	e	-	brown/olive; taupe-brown in photo	lowercase 'e' gold below key
+2	1	Σ+	Σ−	x̄	s	brown/olive; taupe-brown in photo	gold is x with overbar (x-bar); blue is lowercase bold 's'; gold far left, blue right
+2	2	GTO	RTN	GSB	f	brown/olive; taupe-brown in photo	printed as 'GSB f' with 'GSB' gold and a lowercase 'f' in blue directly after it (confirmed in photo); not a separate spaced pair like other keys
+2	3	DSP	ENG	FIX	SCI	brown/olive; taupe-brown in photo	
+2	4	(i)	x≷I	RND	-	brown/olive; taupe-brown in photo	front-face exchange glyph is two stacked arrowheads (› over ‹) between x and I, same style as x⇄y; x lowercase, I capital; only gold legend, centred; front face illegible in photo
+2	5	SST	BST	LBL	f	brown/olive; taupe-brown in photo	printed 'LBL f': 'LBL' gold, lowercase 'f' blue (confirmed in photo); front face illegible in photo
+3	1	f	-	-	-	gold/yellow-orange	prefix key; letter white in figure, appears dark/black in photo
+3	2	g	-	-	-	blue	prefix key; letter white in figure, appears dark in photo
+3	3	STO	ST I	DSZ	(i)	brown/olive; taupe-brown in photo	front face printed 'ST I' with visible gap; below: 'DSZ' gold immediately followed by '(i)' blue (DSZ(i) with no space)
+3	4	RCL	RC I	ISZ	(i)	brown/olive; taupe-brown in photo	front face printed 'RC I' with visible gap; below: 'ISZ' gold, space, '(i)' blue
+3	5	h	-	-	-	black	prefix key; white letter 'h'; no legends below
+4	1	ENTER ↑	DEG	W/DATA	MERGE	brown/olive; taupe-brown in photo	double-width key; front 'DEG' right-aligned on front face; small open circle mark at lower right of cap in figure only (likely print artifact, not in photo)
+4	2	CHS	RAD	P≷S	-	brown/olive; taupe-brown in photo	small dot before 'CHS' on cap in figure only (likely print artifact, not visible in photo); gold exchange glyph is stacked arrowheads (› over ‹)
+4	3	EEX	GRD	CL REG	-	brown/olive; taupe-brown in photo	
+4	4	CLx	DEL	CL PRGM	-	brown/olive; taupe-brown in photo	cap shows 'CL' then a lowercase italic-style x in figure; photo reads more like 'CLX' (case of x ambiguous in photo)
+5	1	−	SF	x=0	x=y	brown/olive; taupe-brown in photo	x lowercase in both legends
+5	2	7	x≷y	LN	eˣ	white with black outline (figure); light grey/silver (photo)	front glyph stacked arrowheads (› over ‹); e italic, x superscript
+5	3	8	R↓	LOG	10ˣ	white (figure); light grey/silver (photo)	
+5	4	9	R↑	√x	x²	white (figure); light grey/silver (photo)	√x has overbar (radical vinculum) over x
+6	1	+	CF	x≠0	x≠y	brown/olive; taupe-brown in photo	
+6	2	4	¹/x	SIN	⁻¹	white (figure); light grey/silver (photo)	front 1/x printed compactly with raised 1 (like ¹/x) in figure; photo plain '1/x'; only gold, centred
+6	3	5	yˣ	COS	⁻¹	white (figure); light grey/silver (photo)	only gold, centred
+6	4	6	ABS	TAN	⁻¹	white (figure); light grey/silver (photo)	only gold, centred
+7	1	×	F?	x<0	x≤y	brown/olive; taupe-brown in photo	
+7	2	1	PAUSE	R←	→P	white (figure); light grey/silver (photo)	single combined legend R⇄P: 'R' and the lower left-pointing arrow gold; the upper right-pointing arrow and 'P' blue (direction confirmed in photo)
+7	3	2	π	D←	→R	white (figure); light grey/silver (photo)	combined legend D⇄R split the same way: 'D' + lower ← gold, upper → + 'R' blue
+7	4	3	REG	H←	→H.MS	white (figure); light grey/silver (photo)	combined legend H⇄H.MS split the same way: 'H' + lower ← gold, upper → + 'H.MS' blue
+8	1	÷	N!	x>0	x>y	brown/olive; taupe-brown in photo	
+8	2	0	LST x	%	%CH	white (figure); light grey/silver (photo)	x lowercase in 'LST x'
+8	3	•	H.MS+	INT	FRAC	white (figure); light grey/silver (photo)	cap is a decimal point (large dot)
+8	4	R/S	SPACE	-x-	STK	white (figure); light grey/silver (photo)	gold is lowercase x flanked by short dashes (−x−)
+window	¹/x	√x	yˣ	R↓	x≷y
+switch	OFF	ON
+switch	W/PRGM	RUN

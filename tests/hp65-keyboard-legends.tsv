@@ -1,0 +1,55 @@
+# Independent transcription of the HP-65 Owner's Handbook (00065-90200) keyboard picture,
+# printed page 6 (PDF page 8 of hp65-oh-en.pdf, literature.hpcalc.org), made from the
+# scan alone without reference to any skin; tests/test_face_legends.py checks the face
+# against it string for string. Data lines: row, column, cap, gold (above), front.
+# CLx and LST x: the figure draws the italic x at capital height; the HP Journal (May
+# 1974, p. 3) and the handbook write CLx and LSTx, so the lower-case x is kept.
+# HP-65 keyboard transcription from HP-65 Owner's Handbook keyboard picture (printed page 6), file hp65-figure.png; second-row symbols cross-checked against Figure 4-5 (hp65-fig4-5-excerpt.png).
+# Columns: row	col	main(cap)	gold(faceplate above key)	front/lower-face legend	key colour	comment
+# Display window (illustrative digits): -1.234567809-65 (red LED)
+# Switch 1 (upper left, below display): "OFF" [slide switch] "ON"
+# Switch 2 (upper right, below display): "W/PRGM" [slide switch] "RUN"
+# Legends printed in the window above the top row (black on light, one over each of A..E): ¹/x | √x | yˣ | R↓ | x≷y
+#   (¹/x: raised 1, slash, x; √x has an overbar/vinculum; x≷y drawn as x, small > stacked over <, y)
+# Bracket heading (gold): "CLEAR" centred in a bracket line that spans row 4 from the left edge of ENTER ↑ to the right edge of CLX (i.e. ENTER ↑, CHS, EEX, CLX); the gold words PREFIX / STK / REG / PRGM sit under the bracket above those four keys.
+# Brand line (bottom strip, white on black): [hp logo] HEWLETT · PACKARD 65
+# row	col	main	gold	front	colour	comment
+1	1	A	-	-	black
+1	2	B	-	-	black
+1	3	C	-	-	black
+1	4	D	-	-	black
+1	5	E	-	-	black
+2	1	DSP	-	x≠y	black	front legend printed white on black (not blue)
+2	2	GTO	-	x≤y	black	front legend white on black; Fig 4-5 confirms x≤y
+2	3	LBL	-	x=y	black	front legend white on black
+2	4	RTN	-	x>y	black	front legend white on black
+2	5	SST	-	-	black	front face blank
+3	1	f	-	-	gold
+3	2	f⁻¹	-	-	gold	printed f with raised -1
+3	3	STO	-	-	grey
+3	4	RCL	-	-	grey
+3	5	g	-	-	blue
+4	1	ENTER ↑	PREFIX	DEG	grey	double-width key (occupies the space of two columns); DEG at right of front face; front face white
+4	2	CHS	STK	RAD	grey	under CLEAR bracket
+4	3	EEX	REG	GRD	grey	under CLEAR bracket
+4	4	CLx	PRGM	DEL	grey	under CLEAR bracket; the X is drawn in the stylised/italic x shape but at capital height
+5	1	−	SF 1	-	grey
+5	2	7	LN	x≷y	white/cream	blue front legend is small and blurry; appears same x≷y glyph as window legend (> over <)
+5	3	8	LOG	R↓	white/cream
+5	4	9	√x	R↑	white/cream	gold √x has overbar
+6	1	+	TF 1	-	grey
+6	2	4	SIN	¹/x	white/cream	blue, raised 1
+6	3	5	COS	yˣ	white/cream
+6	4	6	TAN	ABS	white/cream
+7	1	×	SF 2	-	grey
+7	2	1	R→P	NOP	white/cream
+7	3	2	D.MS+	π	white/cream
+7	4	3	→D.MS	n!	white/cream
+8	1	÷	TF 2	-	grey
+8	2	0	→OCT	LST x	white/cream	X drawn in stylised/italic x shape at capital height
+8	3	•	INT	DSZ	white/cream	decimal point
+8	4	R/S	-	-	black
+window	¹/x	√x	yˣ	R↓	x≷y
+bracket	CLEAR	41	44
+switch	OFF	ON
+switch	W/PRGM	RUN
