@@ -1,0 +1,130 @@
+model: 95c
+title: Complex Operations
+source: HP-95C Applications (00095-90003, 1977), book pages 8-12 (PDF pages 10-14)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+# Note: In Example 1 on page 11 the book prints "2 A ENTER 1 A" for the number −2 + i. It must be
+# 2 CHS ENTER 1 A: that gives the results the book prints, and is what we tested. Nothing in the
+# program is changed.
+A-001  R 3        45 3
+A-002  S 1        35 1
+A-003  R↓         12
+A-004  S 3        35 3
+A-005  R↓         12
+A-006  R 2        45 2
+A-007  S 0        35 0
+A-008  R↓         12
+A-009  S 2        35 2
+A-010  RTN        61 53
+A-011  LBL1       61 63 1
+A-012  R 0        45 0
+A-013  S+2        35 59 2
+A-014  R 2        45 2
+A-015  PRTX       14
+A-016  R 1        45 1
+A-017  S+3        35 59 3
+A-018  R 3        45 3
+A-019  PRTX       14
+A-020  SPC        61 14
+A-021  RTN        61 53
+A-022  LBL2       61 63 2
+A-023  R 0        45 0
+A-024  R 2        45 2
+A-025  -          49
+A-026  S 2        35 2
+A-027  PRTX       14
+A-028  R 1        45 1
+A-029  R 3        45 3
+A-030  -          49
+A-031  S 3        35 3
+A-032  PRTX       14
+A-033  SPC        61 14
+A-034  RTN        61 53
+A-035  LBL3       61 63 3
+A-036  R 1        45 1
+A-037  R 0        45 0
+A-038  →P         62 6
+A-039  R 3        45 3
+A-040  R 2        45 2
+A-041  →P         62 6
+A-042  GTO0       63 0
+A-043  LBL4       61 63 4
+A-044  R 1        45 1
+A-045  R 0        45 0
+A-046  →P         62 6
+A-047  R 3        45 3
+A-048  R 2        45 2
+A-049  →P         62 6
+A-050  X⇄Y        11
+A-051  CHS        22
+A-052  X⇄Y        11
+A-053  1/X        44
+A-054  LBL0       61 63 0
+A-055  X⇄Y        11
+A-056  R↑         13
+A-057  +          59
+A-058  X⇄Y        11
+A-059  R↑         13
+A-060  ×          39
+A-061  LBL9       61 63 9
+A-062  →R         61 6
+A-063  S 2        35 2
+A-064  PRTX       14
+A-065  X⇄Y        11
+A-066  S 3        35 3
+A-067  PRTX       14
+A-068  SPC        61 14
+A-069  RTN        61 53
+A-070  LBL5       61 63 5
+A-071  R 3        45 3
+A-072  R 2        45 2
+A-073  →P         62 6
+A-074  X⇄Y        11
+A-075  CHS        22
+A-076  X⇄Y        11
+A-077  1/X        44
+A-078  GTO9       63 9
+A-079  LBL6       61 63 6
+A-080  S I        35 52
+A-081  R 3        45 3
+A-082  R 2        45 2
+A-083  →P         62 6
+A-084  I          52
+A-085  Yˣ         43
+A-086  X⇄Y        11
+A-087  I          52
+A-088  ×          39
+A-089  X⇄Y        11
+A-090  GTO9       63 9
+A-091  LBL7       61 63 7
+A-092  S I        35 52
+A-093  1          1
+A-094  CHS        22
+A-095  COS⁻¹      62 8
+A-096  ENT↑       21
+A-097  +          59
+A-098  X⇄Y        11
+A-099  ÷          24
+A-100  S 4        35 4
+A-101  R 3        45 3
+A-102  R 2        45 2
+A-103  →P         62 6
+A-104  I          52
+A-105  1/X        44
+A-106  Yˣ         43
+A-107  X⇄Y        11
+A-108  I          52
+A-109  ÷          24
+A-110  X⇄Y        11
+A-111  LBL8       61 63 8
+A-112  GSB9       53 9
+A-113  DSZ        62 52
+A-114  GTO0       63 0
+A-115  RTN        61 53
+A-116  LBL0       61 63 0
+A-117  X⇄Y        11
+A-118  →P         62 6
+A-119  X⇄Y        11
+A-120  R 4        45 4
+A-121  +          59
+A-122  X⇄Y        11
+A-123  GTO8       63 8

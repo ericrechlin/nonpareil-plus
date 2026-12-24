@@ -1,0 +1,9 @@
+model: 95c
+source: HP-95C Applications, book page 69 (PDF page 71)
+keys: g ENTER f ENTER 2
+keys: 25 A => 25.00
+keys: 12 R/S => 12.00
+keys: 37.49 R/S => 37.82
+keys: 122.25 R/S => 122.42
+keys: GSB 1 => 15.28
+keys: GSB 2 => 0.50

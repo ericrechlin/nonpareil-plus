@@ -1,0 +1,28 @@
+model: 95c
+source: HP-95C Applications, book page 38 (PDF page 40): Example
+# The speed and altitude show in the display as V.X (FIX 4), nothing prints.
+# RCL 7 shows the remaining fuel; R↓ brings V.X back from Y (user form, step 6).
+switch: 1 0
+keys: A => -50.0500
+keys: 0 R/S => -55.0448
+keys: 5 R/S => -55.0393
+# Note constant V when burn = 5
+keys: 30 R/S => -30.0350
+keys: 0 R/S => -35.0318
+keys: 0 R/S => -40.0280
+keys: 0 R/S => -45.0238
+keys: 0 R/S => -50.0190
+keys: RCL 7 => 85.0000
+# Remaining fuel
+keys: R↓ => -50.0190
+# Display V.X again
+keys: 10 R/S => -45.0143
+keys: 0 R/S => -50.0095
+keys: RCL 7 => 75.0000
+keys: 10 R/S => -45.0048
+keys: 25 R/S => -25.0013
+keys: 20 R/S => -25.
+# A burn of all the fuel left is taken (page 37: only a burn above it crashes).
+keys: A => -50.0500
+keys: 120 R/S => 65.0508
+keys: RCL 7 => 0.0000

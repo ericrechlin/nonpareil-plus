@@ -1,0 +1,112 @@
+model: 95c
+title: Time of Sunrise and Sunset
+source: HP-95C Applications (00095-90003, 1977), book pages 67-69 (PDF pages 69-71)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+# Use DEG mode. Enter day with A, then month, latitude, and longitude with R/S
+# after each value. Use D.MS coordinates, with negative southern latitudes
+# and eastern longitudes. GSB 1 gives sunrise and GSB 2 gives sunset in H.MS GMT.
+A-001  S 0        35 0
+A-002  RTN        61 53
+A-003  S 1        35 1
+A-004  R/S        64
+A-005  →H         61 39
+A-006  S 2        35 2
+A-007  R/S        64
+A-008  →H         61 39
+A-009  S 3        35 3
+A-010  R 1        45 1
+A-011  1          1
+A-012  -          49
+A-013  3          3
+A-014  0          0
+A-015  .          66
+A-016  3          3
+A-017  ×          39
+A-018  R 0        45 0
+A-019  +          59
+A-020  1          1
+A-021  -          49
+A-022  .          66
+A-023  9          9
+A-024  8          8
+A-025  8          8
+A-026  ×          39
+A-027  S 4        35 4
+A-028  8          8
+A-029  7          7
+A-030  +          59
+A-031  COS        61 8
+A-032  .          66
+A-033  1          1
+A-034  2          2
+A-035  3          3
+A-036  ×          39
+A-037  R 4        45 4
+A-038  ENT↑       21
+A-039  +          59
+A-040  2          2
+A-041  0          0
+A-042  +          59
+A-043  SIN        61 7
+A-044  6          6
+A-045  ÷          24
+A-046  -          49
+A-047  1          1
+A-048  2          2
+A-049  -          49
+A-050  S 5        35 5
+A-051  R 4        45 4
+A-052  1          1
+A-053  0          0
+A-054  +          59
+A-055  COS        61 8
+A-056  2          2
+A-057  3          3
+A-058  .          66
+A-059  5          5
+A-060  ×          39
+A-061  TAN        61 9
+A-062  R 2        45 2
+A-063  TAN        61 9
+A-064  ×          39
+A-065  COS⁻¹      62 8
+A-066  S 6        35 6
+A-067  R 3        45 3
+A-068  R/S        64
+A-069  LBL1       61 63 1
+A-070  R 3        45 3
+A-071  R 6        45 6
+A-072  -          49
+A-073  1          1
+A-074  5          5
+A-075  ÷          24
+A-076  R 5        45 5
+A-077  -          49
+A-078  X<0        62 43
+A-079  GSB9       53 9
+A-080  →HMS       61 24
+A-081  RTN        61 53
+A-082  LBL9       61 63 9
+A-083  2          2
+A-084  4          4
+A-085  +          59
+A-086  RTN        61 53
+A-087  LBL2       61 63 2
+A-088  R 3        45 3
+A-089  R 6        45 6
+A-090  +          59
+A-091  1          1
+A-092  5          5
+A-093  ÷          24
+A-094  R 5        45 5
+A-095  -          49
+A-096  2          2
+A-097  4          4
+A-098  X≤Y        61 43
+A-099  GSB8       53 8
+A-100  X⇄Y        11
+A-101  →HMS       61 24
+A-102  RTN        61 53
+A-103  LBL8       61 63 8
+A-104  -          49
+A-105  ENT↑       21

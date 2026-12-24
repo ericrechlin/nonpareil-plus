@@ -1,0 +1,164 @@
+model: 95c
+title: Submarine Hunt
+source: HP-95C Applications (00095-90003, 1977), book pages 39-47 (PDF pages 41-49)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+# Enter a seed with A. Press R/S after initialization to toggle movement after sonar.
+# B toggles sonar sensitivity. Key row, ENTER, column, then C for sonar or D for a depth charge.
+# Press R/S after sonar or a depth charge for status in dd.ss format (charges and sonar readings).
+# A-005 is a faintly printed 8 (multiplier .528416): with a 6 the printed seeds
+# 58 and 60 would miss every published probe and shot.
+# The hit signal is the numeric display 505, described as SOS in the book.
+A-001  CL R       62 12
+A-002  .          66
+A-003  5          5
+A-004  2          2
+A-005  8          8
+A-006  4          4
+A-007  1          1
+A-008  6          6
+A-009  ×          39
+A-010  S 0        35 0
+A-011  GSB7       53 7
+A-012  S 1        35 1
+A-013  GSB7       53 7
+A-014  S 2        35 2
+A-015  1          1
+A-016  S.1        35 66 1
+A-017  0          0
+A-018  R/S        64
+A-019  LBL1       61 63 1
+A-020  R.0        45 66 0
+A-021  1          1
+A-022  X=Y        61 41
+A-023  -          49
+A-024  S.0        35 66 0
+A-025  R/S        64
+A-026  LBL7       61 63 7
+A-027  JPC7       62 63 C7
+B-001  R.1        45 66 1
+B-002  1          1
+B-003  X=Y        61 41
+B-004  +          59
+B-005  S.1        35 66 1
+C-001  R.1        45 66 1
+C-002  S+8        35 59 8
+C-003  S 6        35 6
+C-004  R↓         12
+C-005  GSB8       53 8
+C-006  R.0        45 66 0
+C-007  S 5        35 5
+C-008  GSB9       53 9
+C-009  R 3        45 3
+C-010  R/S        64
+C-011  JPD6       62 63 d6
+C-012  LBL9       61 63 9
+C-013  GSB7       53 7
+C-014  4          4
+C-015  X⇄Y        11
+C-016  X>Y        61 44
+C-017  GTO0       63 0
+C-018  R 5        45 5
+C-019  CHS        22
+C-020  S 5        35 5
+C-021  LBL0       61 63 0
+C-022  GSB7       53 7
+C-023  5          5
+C-024  X>Y        61 44
+C-025  GTO0       63 0
+C-026  1          1
+C-027  GTO1       63 1
+C-028  LBL0       61 63 0
+C-029  2          2
+C-030  LBL1       61 63 1
+C-031  S I        35 52
+C-032  R i        61 45
+C-033  R 5        45 5
+C-034  +          59
+C-035  X<0        62 43
+C-036  GTO0       63 0
+C-037  9          9
+C-038  X⇄Y        11
+C-039  X≤Y        61 43
+C-040  GTO1       63 1
+C-041  LBL0       61 63 0
+C-042  R 5        45 5
+C-043  2          2
+C-044  ×          39
+C-045  -          49
+C-046  LBL1       61 63 1
+C-047  S i        61 35
+C-048  R 3        45 3
+C-049  RTN        61 53
+C-050  LBL8       61 63 8
+C-051  R 2        45 2
+C-052  -          49
+C-053  X⇄Y        11
+C-054  R 1        45 1
+C-055  -          49
+C-056  →P         62 6
+C-057  R 6        45 6
+C-058  -          49
+C-059  .          66
+C-060  9          9
+C-061  -          49
+C-062  X<0        62 43
+C-063  GTO0       63 0
+C-064  0          0
+C-065  GTO1       63 1
+C-066  LBL0       61 63 0
+C-067  1          1
+C-068  LBL1       61 63 1
+C-069  S 3        35 3
+C-070  RTN        61 53
+C-071  LBL7       61 63 7
+C-072  FIX0       61 21 0
+C-073  R 0        45 0
+C-074  9          9
+C-075  9          9
+C-076  7          7
+C-077  ×          39
+C-078  FRAC       62 1
+C-079  S 0        35 0
+C-080  1          1
+C-081  0          0
+C-082  ×          39
+C-083  INT        61 1
+C-084  RTN        61 53
+D-001  1          1
+D-002  S+7        35 59 7
+D-003  0          0
+D-004  S 6        35 6
+D-005  R↓         12
+D-006  R↓         12
+D-007  GSB8       53 8
+D-008  X≠0        62 42
+D-009  GTO0       63 0
+D-010  1          1
+D-011  S 5        35 5
+D-012  GSB9       53 9
+D-013  R/S        64
+D-014  GTO6       63 6
+D-015  LBL0       61 63 0
+D-016  5          5
+D-017  S I        35 52
+D-018  5          5
+D-019  0          0
+D-020  5          5
+D-021  LBL1       61 63 1
+D-022  PSE        61 64
+D-023  DSZ        62 52
+D-024  GTO1       63 1
+D-025  R/S        64
+D-026  LBL6       61 63 6
+D-027  FIX2       61 21 2
+D-028  R 7        45 7
+D-029  R 8        45 8
+D-030  EEX        23
+D-031  2          2
+D-032  ÷          24
+D-033  +          59
+D-034  RTN        61 53
+D-035  LBL8       61 63 8
+D-036  JPC8       62 63 C8
+D-037  LBL9       61 63 9
+D-038  JPC9       62 63 C9

@@ -1,0 +1,41 @@
+model: 95c
+title: Greatest Common Divisor, Least Common Multiple
+source: HP-95C Applications (00095-90003, 1977), book page 23 (PDF page 25)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+# R0 = a, R1 = b (the working pair), R2 = a, R3 = b (the originals), R4 = a*b
+# (book page 23). GSB A stores the keyed pair; GSB 1 runs Euclid's algorithm
+# (z = a - b*INT(a/b), a<-b, b<-z until b = 0; GCD left in X and R0); GSB 2
+# computes LCM = a*b / GCD(a,b). After GSB 1 returns, R/S runs GSB 2's part.
+A-001  S 3    35 3
+A-002  X⇄Y    11
+A-003  S 2    35 2
+A-004  RTN    61 53
+A-005  LBL1   61 63 1
+A-006  R 3    45 3
+A-007  S 1    35 1
+A-008  R 2    45 2
+A-009  S 0    35 0
+A-010  LBL5   61 63 5
+A-011  R 0    45 0
+A-012  R 0    45 0
+A-013  R 1    45 1
+A-014  S 0    35 0
+A-015  ÷      24
+A-016  INT    61 1
+A-017  R 1    45 1
+A-018  ×      39
+A-019  −      49
+A-020  S 1    35 1
+A-021  X≠0    62 42
+A-022  GTO5   63 5
+A-023  R 0    45 0
+A-024  RTN    61 53
+A-025  LBL2   61 63 2
+A-026  R 2    45 2
+A-027  R 3    45 3
+A-028  ×      39
+A-029  S 4    35 4
+A-030  GSB1   53 1
+A-031  R 4    45 4
+A-032  X⇄Y    11
+A-033  ÷      24

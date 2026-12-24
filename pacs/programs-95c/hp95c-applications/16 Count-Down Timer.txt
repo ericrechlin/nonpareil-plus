@@ -1,0 +1,34 @@
+model: 95c
+title: Count-Down Timer
+source: HP-95C Applications (00095-90003, 1977), book pages 51-53 (PDF pages 53-55)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+# Note: In the example on page 53 the book shows 15413.3336 after B. The program as listed prints
+# that number and goes on to A, so the display then shows 0.0000 (RCL 0 shows the constant).
+# Nothing in the program is changed.
+A-001  FIX4      61 21 4
+A-002  S 0       35 0
+A-003  LBL2      61 63 2
+A-004  0         0
+A-005  PRTX      14
+A-006  R/S       64
+A-007  S 1       35 1
+A-008  →H        61 39
+A-009  R 0       45 0
+A-010  ×         39
+A-011  S I       35 52
+A-012  R 1       45 1
+A-013  R/S       64
+A-014  LBL1      61 63 1
+A-015  DSZ       62 52
+A-016  GTO1      63 1
+A-017  GTO2      63 2
+B-001  HMS-      61 49
+B-002  →H        61 39
+B-003  R 1       45 1
+B-004  →H        61 39
+B-005  ÷         24
+B-006  1/X       44
+B-007  R 0       45 0
+B-008  ×         39
+B-009  PRTX      14
+B-010  GTOA      63 A

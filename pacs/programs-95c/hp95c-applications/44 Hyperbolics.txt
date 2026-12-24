@@ -1,0 +1,61 @@
+model: 95c
+title: Hyperbolics
+source: HP-95C Applications (00095-90003, 1977), book pages 157-160 (PDF pages 159-162)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+# Use RAD mode. GTO A initializes the program position.
+# GSB 1-3 evaluate sinh, cosh and tanh. GSB 4-6 evaluate their inverses.
+# Note: In the example on page 160 the book prints ".65 C GSB 6" for the inverse hyperbolic
+# tangent of −0.65. It must be .65 CHS GSB 6: that gives the −0.78 the book prints, and is what we
+# tested. Nothing in the program is changed.
+A-001  LBL1       61 63 1
+A-002  eˣ         62 4
+A-003  ENT↑       21
+A-004  1/X        44
+A-005  -          49
+A-006  2          2
+A-007  ÷          24
+A-008  RTN        61 53
+A-009  LBL2       61 63 2
+A-010  eˣ         62 4
+A-011  ENT↑       21
+A-012  1/X        44
+A-013  +          59
+A-014  2          2
+A-015  ÷          24
+A-016  RTN        61 53
+A-017  LBL3       61 63 3
+A-018  S 9        35 9
+A-019  GSB1       53 1
+A-020  R 9        45 9
+A-021  GSB2       53 2
+A-022  ÷          24
+A-023  RTN        61 53
+A-024  LBL4       61 63 4
+A-025  ENT↑       21
+A-026  X²         42
+A-027  1          1
+A-028  +          59
+A-029  √X         41
+A-030  +          59
+A-031  LN         61 4
+A-032  RTN        61 53
+A-033  LBL5       61 63 5
+A-034  ENT↑       21
+A-035  X²         42
+A-036  1          1
+A-037  -          49
+A-038  √X         41
+A-039  +          59
+A-040  LN         61 4
+A-041  RTN        61 53
+A-042  LBL6       61 63 6
+A-043  1          1
+A-044  X⇄Y        11
+A-045  +          59
+A-046  1          1
+A-047  LSTX       61 0
+A-048  -          49
+A-049  ÷          24
+A-050  LN         61 4
+A-051  2          2
+A-052  ÷          24

@@ -1,0 +1,207 @@
+model: 95c
+title: Composite Section Properties
+source: HP-95C Applications (00095-90003, 1977), book pages 110-118 (PDF pages 112-120)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+# Use DEG mode. A stores y and x. Enter Δy and Δx with R/S or a lumped area with GSB 1.
+# B prints area, centroid y and x, and principal angle. C prints Ix, Iy, J, and Ixy.
+# Enter y, x, and rotation before C, or press C after B for the principal axes.
+# Note: In step 2 of the instructions on page 114 the book prints f REG to initialize, which
+# prints the registers. It must be g REG, which clears them; the three worked examples say so.
+# Nothing in the program is changed.
+A-001  S 6        35 6
+A-002  R↓         12
+A-003  S 7        35 7
+A-004  R/S        64
+A-005  S 8        35 8
+A-006  X⇄Y        11
+A-007  ×          39
+A-008  S.5        35 66 5
+A-009  LSTX       61 0
+A-010  LBL2       61 63 2
+A-011  X²         42
+A-012  1          1
+A-013  2          2
+A-014  ÷          24
+A-015  R 7        45 7
+A-016  X²         42
+A-017  +          59
+A-018  ×          39
+A-019  S+3        35 59 3
+A-020  R 8        45 8
+A-021  X²         42
+A-022  1          1
+A-023  2          2
+A-024  ÷          24
+A-025  R 6        45 6
+A-026  X²         42
+A-027  +          59
+A-028  R.5        45 66 5
+A-029  ×          39
+A-030  S+4        35 59 4
+A-031  R.5        45 66 5
+A-032  R 6        45 6
+A-033  ×          39
+A-034  S+1        35 59 1
+A-035  R 7        45 7
+A-036  R.5        45 66 5
+A-037  ×          39
+A-038  S+2        35 59 2
+A-039  ×          39
+A-040  R.5        45 66 5
+A-041  ÷          24
+A-042  S+5        35 59 5
+A-043  R.5        45 66 5
+A-044  S+0        35 59 0
+A-045  R/S        64
+A-046  LBL1       61 63 1
+A-047  S.5        35 66 5
+A-048  0          0
+A-049  S 8        35 8
+A-050  GTO2       63 2
+B-001  GSB1       53 1
+B-002  R 5        45 5
+B-003  R 0        45 0
+B-004  R.0        45 66 0
+B-005  R.1        45 66 1
+B-006  ×          39
+B-007  ×          39
+B-008  -          49
+B-009  ENT↑       21
+B-010  +          59
+B-011  R 4        45 4
+B-012  R.1        45 66 1
+B-013  X²         42
+B-014  R 0        45 0
+B-015  ×          39
+B-016  -          49
+B-017  R.0        45 66 0
+B-018  X²         42
+B-019  R 0        45 0
+B-020  ×          39
+B-021  CHS        22
+B-022  R 3        45 3
+B-023  +          59
+B-024  -          49
+B-025  X≠0        62 42
+B-026  ÷          24
+B-027  TAN⁻¹      62 9
+B-028  2          2
+B-029  ÷          24
+B-030  R 0        45 0
+B-031  PRTX       14
+B-032  R.0        45 66 0
+B-033  PRTX       14
+B-034  R.1        45 66 1
+B-035  PRTX       14
+B-036  R↑         13
+B-037  PRTX       14
+B-038  R/S        64
+B-039  LBL1       61 63 1
+B-040  R 1        45 1
+B-041  R 0        45 0
+B-042  ÷          24
+B-043  S.1        35 66 1
+B-044  R 2        45 2
+B-045  R 0        45 0
+B-046  ÷          24
+B-047  S.0        35 66 0
+C-001  ENT↑       21
+C-002  S I        35 52
+C-003  +          59
+C-004  S 9        35 9
+C-005  R↓         12
+C-006  S.3        35 66 3
+C-007  R↓         12
+C-008  S.2        35 66 2
+C-009  GSB1       53 1
+C-010  ×          39
+C-011  R 0        45 0
+C-012  ×          39
+C-013  CHS        22
+C-014  R 5        45 5
+C-015  +          59
+C-016  R.3        45 66 3
+C-017  R.1        45 66 1
+C-018  -          49
+C-019  R.2        45 66 2
+C-020  R.0        45 66 0
+C-021  -          49
+C-022  ×          39
+C-023  R 0        45 0
+C-024  ×          39
+C-025  +          59
+C-026  S.4        35 66 4
+C-027  R.2        45 66 2
+C-028  X²         42
+C-029  R.2        45 66 2
+C-030  R.0        45 66 0
+C-031  ×          39
+C-032  2          2
+C-033  ×          39
+C-034  -          49
+C-035  R 0        45 0
+C-036  ×          39
+C-037  R 3        45 3
+C-038  +          59
+C-039  S.2        35 66 2
+C-040  R.3        45 66 3
+C-041  X²         42
+C-042  R.3        45 66 3
+C-043  R.1        45 66 1
+C-044  ×          39
+C-045  2          2
+C-046  ×          39
+C-047  -          49
+C-048  R 0        45 0
+C-049  ×          39
+C-050  R 4        45 4
+C-051  +          59
+C-052  S.3        35 66 3
+C-053  I          52
+C-054  1          1
+C-055  →R         61 6
+C-056  X²         42
+C-057  S 6        35 6
+C-058  R.2        45 66 2
+C-059  ×          39
+C-060  X⇄Y        11
+C-061  X²         42
+C-062  S 7        35 7
+C-063  R.3        45 66 3
+C-064  ×          39
+C-065  +          59
+C-066  R 9        45 9
+C-067  SIN        61 7
+C-068  R.4        45 66 4
+C-069  ×          39
+C-070  -          49
+C-071  PRTX       14
+C-072  LSTX       61 0
+C-073  R 6        45 6
+C-074  R.3        45 66 3
+C-075  ×          39
+C-076  +          59
+C-077  R 7        45 7
+C-078  R.2        45 66 2
+C-079  ×          39
+C-080  +          59
+C-081  PRTX       14
+C-082  +          59
+C-083  PRTX       14
+C-084  R.2        45 66 2
+C-085  R.3        45 66 3
+C-086  -          49
+C-087  2          2
+C-088  ÷          24
+C-089  R 9        45 9
+C-090  SIN        61 7
+C-091  ×          39
+C-092  R.4        45 66 4
+C-093  R 9        45 9
+C-094  COS        61 8
+C-095  ×          39
+C-096  +          59
+C-097  PRTX       14
+C-098  R/S        64
+C-099  LBL1       61 63 1
+C-100  JPB1       62 63 b1

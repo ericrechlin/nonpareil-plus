@@ -1,0 +1,60 @@
+model: 95c
+title: Static Equilibrium of a Point
+source: HP-95C Applications (00095-90003, 1977), book pages 106-109 (PDF pages 108-111)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+# Note: In Example 1 on page 109 the book prints 0.06 after GSB 3. The program as listed gives
+# 0.00, which fits the horizontal force and both results the book prints after it. Nothing in the
+# program is changed.
+A-001  LBL1      61 63 1
+A-002  →P        62 6
+A-003  X⇄Y       11
+A-004  LBL2      61 63 2
+A-005  1         1
+A-006  →R        61 6
+A-007  S 0       35 0
+A-008  X⇄Y       11
+A-009  S 1       35 1
+A-010  R/S       64
+A-011  LBL3      61 63 3
+A-012  →P        62 6
+A-013  X⇄Y       11
+A-014  LBL4      61 63 4
+A-015  1         1
+A-016  →R        61 6
+A-017  S 2       35 2
+A-018  X⇄Y       11
+A-019  S 3       35 3
+A-020  R/S       64
+A-021  LBL5      61 63 5
+A-022  →R        61 6
+A-023  S 4       35 4
+A-024  X⇄Y       11
+A-025  S 5       35 5
+A-026  R 4       45 4
+A-027  R 3       45 3
+A-028  ×         39
+A-029  R 5       45 5
+A-030  R 2       45 2
+A-031  ×         39
+A-032  −         49
+A-033  R 1       45 1
+A-034  R 2       45 2
+A-035  ×         39
+A-036  R 0       45 0
+A-037  R 3       45 3
+A-038  ×         39
+A-039  −         49
+A-040  ÷         24
+A-041  SPC       61 14
+A-042  PRTX      14
+A-043  LSTX      61 0
+A-044  R 5       45 5
+A-045  R 0       45 0
+A-046  ×         39
+A-047  R 4       45 4
+A-048  R 1       45 1
+A-049  ×         39
+A-050  −         49
+A-051  R↑        13
+A-052  ÷         24
+A-053  PRTX      14

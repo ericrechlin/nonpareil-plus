@@ -1,0 +1,70 @@
+model: 95c
+title: Moon Rocket Lander
+source: HP-95C Applications (00095-90003, 1977), book pages 36-38 (PDF pages 38-40)
+source: https://literature.hpcalc.org/community/hp95c-apps-en.pdf (SHA-256 0af18ff0f8a514932609506809aa10529b33d579faef71c4a774aa3babad553f)
+# R9 = X (height), R8 = V (velocity, negative downward), R7 = fuel,
+# R6 = A (acceleration for this burn), display V.X = V + X/10^4 in FIX 4.
+A-001  5          5          # Initialize: 500
+A-002  0          0
+A-003  0          0
+A-004  S 9        35 9
+A-005  5          5     # -50
+A-006  0          0
+A-007  CHS        22
+A-008  S 8        35 8
+A-009  1          1     # 120 units of fuel
+A-010  2          2
+A-011  0          0
+A-012  S 7        35 7
+A-013  LBL1       61 63 1   # Form display.
+A-014  FIX4       61 21 4
+A-015  R 9        45 9
+A-016  EEX        23
+A-017  4          4
+A-018  ÷          24
+A-019  R 8        45 8
+A-020  X<0        62 43     # A falling rocket: V - X/10^4.
+A-021  GTO0       63 0
+A-022  +          59        # else V + X/10^4.
+A-023  GTO2       63 2
+A-024  LBL0       61 63 0
+A-025  X⇄Y        11
+A-026  -          49        # V.X
+A-027  LBL2       61 63 2
+A-028  RTN        61 53
+A-029  R 7        45 7
+A-030  X⇄Y        11
+A-031  X>Y        61 44     # If burn > fuel, prepare to crash.
+A-032  GTO3       63 3
+A-033  S-7        35 49 7
+A-034  5          5         # Else update A, X, V: A = burn - 5.
+A-035  -          49
+A-036  S 6        35 6
+A-037  2          2         # X ← X + V + A/2.
+A-038  ÷          24
+A-039  R 9        45 9
+A-040  +          59
+A-041  R 8        45 8
+A-042  +          59
+A-043  S 9        35 9
+                            # is updated from R6 two steps below.
+A-044  X<0        62 43
+A-045  GTO4       63 4      # If X below ground, you've crashed.
+A-046  R 6        45 6
+A-047  S+8        35 59 8   # Else update V: V ← V + A.
+A-048  GTO1       63 1
+A-049  LBL3       61 63 3   # All fuel gone, show crash velocity: -sqrt(V² + 10X).
+A-050  R 8        45 8
+                            # free fall from height X at velocity V) needs V.
+A-051  X²         42
+A-052  R 9        45 9
+A-053  1          1
+A-054  0          0
+A-055  ×          39
+A-056  +          59
+A-057  √X         41
+A-058  CHS        22
+A-059  S 8        35 8
+A-060  LBL4       61 63 4
+A-061  R 8        45 8     # Crash V.
+A-062  FIX0       61 21 0
