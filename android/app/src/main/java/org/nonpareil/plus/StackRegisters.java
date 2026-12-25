@@ -49,6 +49,7 @@ final class StackRegisters extends LinearLayout {
     private TextView elementName;
     private EditText elementEdit;
     private Button elementUndo, elementSet;
+    private TextView noteView;
     private String report, shape, note, writable = "";
     private long handle;
     private boolean updating;
@@ -140,6 +141,7 @@ final class StackRegisters extends LinearLayout {
 
     private void updateFields() {
         updating = true;
+        if (note != null && !note.contentEquals(noteView.getText())) noteView.setText(note);
         for (int i = 0; i < levels.size(); i++) {
             String value = levels.get(i)[2];
             EditText field = values.get(i);
@@ -331,7 +333,7 @@ final class StackRegisters extends LinearLayout {
             sets.add(set);
             dirty.add(false);
         }
-        if (note != null) fields.addView(text(note,false));
+        if (note != null) fields.addView(noteView = text(note,false));
         if (!flags.isEmpty()) addFlags(fields);
         if (!matrices.isEmpty()) addMatrices(fields);
         Button copy = new Button(activity);

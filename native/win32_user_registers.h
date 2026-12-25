@@ -18,7 +18,8 @@ static struct {
   char *report;
   HFONT value_font;
   int stack, flags, scale, first_flag, list_width, registers;
-  bool grid, storage, note, updating, edit_mode;
+  bool grid, storage, updating, edit_mode;
+  int note; /* its lines, 0 for none */
   bool stack_dirty[STACK_ROWS], register_dirty;
   unsigned owner;            /* calculator_number of the calculator the fields belong to */
   char stack_label[STACK_ROWS][32], flag_label[64][8], (*register_label)[32];
@@ -134,8 +135,8 @@ static void stack_layout(int how) {
     y += 30;
   }
   if (stack_panel.note) {
-    stack_move(STACK_NOTE, 12, y, left, 22);
-    y += 22;
+    stack_move(STACK_NOTE, 12, y, left, 6+16*stack_panel.note);
+    y += 6+16*stack_panel.note;
   }
   if (stack_panel.flags) {
     stack_move(STACK_FLAGS_TITLE, 12, y+4, left, 20);
@@ -485,12 +486,13 @@ static void refresh_user_stack(void) {
   bool first = !stack_panel.report;
   int stacks = 0, flags = 0, first_flag = -1, matrix_count = 0;
   uint64_t shape = 0; /* every matrix's size */
-  bool note = false, grid = false;
+  int note = 0;
+  bool grid = false;
   for (char *p = fields; *p; p = strchr(p,'\n')+1) {
     stacks += *p == 'S';
     if (*p == 'F' && flags++ == 0) first_flag = atoi(p+2);
     if (*p == 'F' && p[3] != '\t') grid = true; /* Two-digit HP-41 flag labels. */
-    if (*p == 'N') note = true;
+    if (*p == 'N') note = ((int)strcspn(p, "\n") + 36) / 40; /* 40 characters fit on a line */
     if (*p == 'M') matrix_count++;
     if (*p == 'M' || *p == 'E') shape = shape * 131 + (*p == 'M' ? 1000 + atoi(p+2) : 1);
   }
@@ -652,7 +654,11 @@ static void refresh_user_stack(void) {
       matrix_record(*p, p+2, separator+1, writable);
       break;
     case 'N':
-      if (layout) stack_control(STACK_NOTE,L"STATIC",0,0,value,ui_font);
+      if (layout) stack_control(STACK_NOTE,L"STATIC",0,SS_NOPREFIX,value,ui_font);
+      else {
+        wchar_t old[260];
+        if (GetDlgItemTextW(user_stack_window,STACK_NOTE,old,260), wcscmp(old,value)) SetDlgItemTextW(user_stack_window,STACK_NOTE,value);
+      }
       break;
     }
     *separator = '\t';

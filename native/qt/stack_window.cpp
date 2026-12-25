@@ -102,7 +102,7 @@ void StackWindow::rebuild(const QVector<Record> &records) {
   flags_.clear();
   matrices_.clear();
   registers_ = nullptr; registerEdit_ = cellEdit_ = nullptr; registerSet_ = cellSet_ = cellUndo_ = nullptr;
-  matrixPick_ = nullptr; grid_ = nullptr; cellName_ = nullptr; copy_ = nullptr; editBox_ = nullptr;
+  matrixPick_ = nullptr; grid_ = nullptr; cellName_ = nullptr; copy_ = nullptr; editBox_ = nullptr; note_ = nullptr;
   registerDirty_ = cellDirty_ = false;
   body_ = new QWidget(this);
   layout_->addWidget(body_);
@@ -174,9 +174,9 @@ void StackWindow::rebuild(const QVector<Record> &records) {
   }
   column->addLayout(rows);
   if (!note.isEmpty()) {
-    auto *label = new QLabel(note, body_);
-    label->setWordWrap(true);
-    column->addWidget(label);
+    note_ = new QLabel(note, body_);
+    note_->setWordWrap(true);
+    column->addWidget(note_);
   }
   if (!flagRecords.isEmpty()) {
     auto *box = new QGroupBox(tr("Flags"), body_);
@@ -305,6 +305,8 @@ void StackWindow::update(const QVector<Record> &records) {
       matrices_.append(m);
     } else if (r.kind == 'E' && !matrices_.isEmpty()) {
       matrices_.last().cells.append(r);
+    } else if (r.kind == 'N' && note_) {
+      note_->setText(r.value);
     }
   }
   if (registers_) {

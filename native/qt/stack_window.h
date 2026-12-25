@@ -80,6 +80,7 @@ private:
   QVBoxLayout *layout_ = nullptr;
   QWidget *body_ = nullptr;
   QPushButton *copy_ = nullptr;
+  QLabel *note_ = nullptr;
   QCheckBox *editBox_ = nullptr;
   QTreeWidget *registers_ = nullptr;
   QLineEdit *registerEdit_ = nullptr, *cellEdit_ = nullptr;

@@ -1572,10 +1572,13 @@ if(NOT CMAKE_CROSSCOMPILING)
 
  add_executable(np-user-registers-test tests/user_registers.c)
  target_link_libraries(np-user-registers-test PRIVATE nonpareil_core)
+ add_executable(np-memory-division-test tests/memory_division.c)
+ target_link_libraries(np-memory-division-test PRIVATE nonpareil_core)
  add_executable(np-register-set-test tests/register_set.c)
  target_link_libraries(np-register-set-test PRIVATE nonpareil_core)
  if(EXISTS "${CMAKE_SOURCE_DIR}/build/runtime/faceplates/95c-adaptive/95c.kml")
   add_test(NAME user-registers-rom COMMAND np-user-registers-test "${CMAKE_SOURCE_DIR}/build/runtime/faceplates")
+  add_test(NAME memory-division COMMAND np-memory-division-test "${CMAKE_SOURCE_DIR}/build/runtime/faceplates")
   add_test(NAME register-set COMMAND np-register-set-test "${CMAKE_SOURCE_DIR}/build/runtime/faceplates")
  endif()
 

@@ -560,6 +560,8 @@ function refreshStack() {
     for (const [, label, value] of rows.filter(row => row[0] === "N")) {
       const note = document.createElement("p");
       note.textContent = value || label;
+      note.dataset.row = "N" + label;
+      stackRows.push(note);
       panel.append(note);
     }
   }

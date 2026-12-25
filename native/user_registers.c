@@ -513,9 +513,76 @@ static void statistics(listing *l, int base, const int order[6], int limit) {
   }
 }
 
+/* A line that explains the panel, not a register. */
+static void note(listing *l, const char *text) {
+  char saved = l->kind;
+  if (l->fields) {
+    l->kind = 'N';
+    row(l, "", text);
+    l->kind = saved;
+  } else
+    row(l, text, NULL);
+}
+/* The division of memory on the models that turn registers into program steps:
+   the registers left, the steps allocated with them, and how many of those are
+   free. The 10C, 12C, 34C, 38C and 38E convert seven steps at a time once their
+   first ones are full. MEM shows the registers, and the steps still free on the
+   11C, 16C and 34C, the allocated ones on the others: their unused steps hold
+   GTO 00, as if it had been keyed in, so what is free is not known (-1). */
+static void division_note(listing *l, unsigned registers, unsigned steps, int unused) {
+  char text[96], spare[24] = "";
+  if (unused >= 0)
+    snprintf(spare, sizeof spare, ", %d free", unused);
+  snprintf(text, sizeof text, "Memory: %u register%s, %u program steps%s", registers, registers == 1 ? "" : "s", steps, spare);
+  note(l, text);
+}
+/* The program's end as the 11C, 16C and 34C keep it: its lowest register, and
+   above that the steps used there, 1 to 7. TOP is the first register filled;
+   0 is an empty program. */
+static int steps_free(unsigned steps, unsigned end, unsigned top) {
+  unsigned used = end ? (top - (end & 255)) * 7 + (end >> 8 & 15) : 0;
+  return used <= steps ? (int)(steps - used) : -1;
+}
+/* The HP-41's main memory: data registers from the curtain (SIZE), below them
+   the programs, the key assignments and buffers at the bottom, and what is
+   free between, which its own display shows as REG nn in PRGM mode. */
+static void division_41(listing *l) {
+  np_mem_layout *m = malloc(sizeof *m);
+  if (m && np_mem_layout_read(l->app, m) && m->curtains && m->buffers) {
+    char text[128];
+    snprintf(text, sizeof text, "Memory: %u registers, %u for programs and key assignments, %u free", m->main_end - m->data,
+             m->data - m->end + m->buffer_end - 0xc0, m->end - m->buffer_end);
+    note(l, text);
+  }
+  free(m);
+}
+/* The HP-15C's pool, one register each: numbered from R2 on, matrices, SOLVE,
+   integration and the imaginary stack, programs, and what is free (MEM's
+   second number). R0 and R1 are always there, outside the pool. */
+static void division_15c(listing *l) {
+  unsigned pool = 0x20, end[6], program = ram(l, 0x16) & 255;
+  uint64_t v, bounds = ram(l, 0x15);
+  while (pool < 0x100 && !sim_read_ram(l->app->sim, pool, &v))
+    pool++;
+  if (!np_15c_bounds(bounds, pool, program, end))
+    return;
+  if (!program)
+    program = 0x100;
+  unsigned base = bounds >> 48;
+  char text[160], matrices[32] = "", special[64] = "";
+  if (end[5] > end[0])
+    snprintf(matrices, sizeof matrices, ", %u in matrices", end[5] - end[0]);
+  if (base > pool)
+    snprintf(special, sizeof special, ", %u for SOLVE, ∫ or complex numbers", base - pool);
+  snprintf(text, sizeof text, "Memory: %u registers%s%s, %u for program steps, %u free", end[0] - base + 2, matrices, special,
+           0x100 - program, program - end[5]);
+  note(l, text);
+}
+
 /* Every installed HP-41 main-memory module extends the contiguous block.
    SIZE's data curtain (RAM 00D) specifies which part belongs to R00 up. */
 static void coconut(listing *l) {
+  division_41(l);
   uint64_t f = ram(l, 14);
   section(l, 'F', "Flags");
   for (int i = 0; i < 56; i++) {
@@ -542,14 +609,18 @@ static void coconut(listing *l) {
 
 /* The 16C packs WSIZE into consecutive nibbles, including registers
    crossing a physical 56-bit word. The first program word ends the pool. */
+static unsigned integer_registers(listing *l, unsigned base, unsigned end, int *digits) {
+  int width = *digits = l->display.integer ? (l->display.word_size + 3) / 4 : 14;
+  return width < 1 || width > 32 || end < base || end > 0xfd ? 0 : (end - base) * 14 / width;
+}
 static void integer_storage(listing *l, unsigned base, unsigned end) {
-  int width = l->display.integer ? (l->display.word_size + 3) / 4 : 14;
-  if (width < 1 || width > 32 || end < base || end > 0xfd)
+  int width;
+  unsigned count = integer_registers(l, base, end, &width);
+  if (!count)
     return;
   uint64_t pool[256];
   for (unsigned i = base; i < end; i++)
     pool[i] = ram(l, i);
-  unsigned count = (end - base) * 14 / width;
   for (unsigned i = 0; i < count; i++) {
     np_y_register v = {0};
     /* One segment per physical word the register's nibbles fall in. */
@@ -591,6 +662,31 @@ static void voyager(listing *l) {
   np_y_model m = l->display.model;
   uint64_t meta = ram(l, 7);
   unsigned count = 0, base = 0;
+  /* The 11C and 16C: the lowest program register. FF has the current line's, which GTO moves alone. */
+  unsigned last = ram(l, 0xfe) & 0xfff, stop = last & 255;
+  if (m == NP_Y_11C || m == NP_Y_16C) {
+    base = m == NP_Y_16C && strstr(calcdef_get_model_name(sim_get_calcdef(l->app->sim)), "extended") ? 0x4d : 0xe0;
+    if (stop < base || stop > 0xfd)
+      stop = 0xfd;
+  }
+  if (m == NP_Y_11C) {
+    count = stop - base > 20 ? 20 : stop - base;
+    unsigned steps = 63 + 7 * (20 - count);
+    division_note(l, count, steps, steps_free(steps, last, 0xfc));
+  } else if (m == NP_Y_16C) {
+    int width;
+    unsigned steps = (0xfd - stop) * 7;
+    division_note(l, integer_registers(l, base, stop, &width), steps, steps_free(steps, last, 0xfc));
+  } else if (m == NP_Y_15C) {
+    division_15c(l);
+  } else if (m == NP_Y_10C || m == NP_Y_12C) {
+    unsigned end = 0xe0 + ((ram(l, m == NP_Y_10C ? 0xfb : 0xfe) >> 8) & 31), most = m == NP_Y_10C ? 10 : 20;
+    base = m == NP_Y_10C ? 0xf0 : 0xe9;
+    count = end > base ? end - base : 0;
+    if (count > most)
+      count = most;
+    division_note(l, count, (m == NP_Y_10C ? 9 : 8) + 7 * (most - count), -1);
+  }
   if (m == NP_Y_11C || m == NP_Y_15C || m == NP_Y_16C) {
     section(l, 'F', "Flags");
     uint64_t f = m == NP_Y_11C ? meta >> 48 : m == NP_Y_16C ? ram(l, 6) >> 24 : ram(l, 0x1a) >> 8;
@@ -610,11 +706,7 @@ static void voyager(listing *l) {
   if (m == NP_Y_15C)
     matrices(l);
   section(l, 'R', "User registers");
-  unsigned stop = ram(l, 0xff) & 255;
-  if (!stop)
-    stop = 0xfd;
   if (m == NP_Y_16C) {
-    base = strstr(calcdef_get_model_name(sim_get_calcdef(l->app->sim)), "extended") ? 0x4d : 0xe0;
     np_y_register index = {.low = ram(l, 0xfd) | (((ram(l, 0xfe) >> 12) & 255) << 56)};
     place_add(l, true, 0xfd, NULL, 0, 0, 56);
     place_add(l, true, 0xfe, NULL, 56, 12, 8);
@@ -635,17 +727,6 @@ static void voyager(listing *l) {
     if (base && !end)
       end = 0x100;
     count = end >= base ? 2 + end - base : 2;
-  } else if (m == NP_Y_11C) {
-    base = 0xe0;
-    count = stop > base ? stop - base : 0;
-    if (count > 20)
-      count = 20;
-  } else if (m == NP_Y_10C || m == NP_Y_12C) {
-    unsigned end = 0xe0 + ((ram(l, m == NP_Y_10C ? 0xfb : 0xfe) >> 8) & 31);
-    base = m == NP_Y_10C ? 0xf0 : 0xe9;
-    count = end > base ? end - base : 0;
-    if (m == NP_Y_10C && count > 10)
-      count = 10;
   }
   l->numbered_base = base;
   l->numbered_count = count;
@@ -714,16 +795,6 @@ static const char *memory_register(listing *l) {
     if (model(l, memory_cpu[i].model))
       return memory_cpu[i].cpu;
   return NULL;
-}
-/* A line that explains the panel, not a register. */
-static void note(listing *l, const char *text) {
-  char saved = l->kind;
-  if (l->fields) {
-    l->kind = 'N';
-    row(l, "", text);
-    l->kind = saved;
-  } else
-    row(l, text, NULL);
 }
 /* The CPU register the next operation of an LED calculator in RUN mode takes X from (found by writing to each and
    pressing +, on every model): in the HP-65 the one of C and M that is not its status word. NULL while a number
@@ -905,8 +976,29 @@ static void register_number(listing *l, unsigned address, char out[8]) {
   }
   snprintf(out, 8, "%.7s", label);
 }
+/* The numbered registers that are not program steps now. */
+static unsigned legacy_count(listing *l, const legacy_map *map) {
+  unsigned count = (unsigned)map->count;
+  if (model(l, "34c")) {
+    /* RAM 1F: the lowest register of the program, above the storage registers */
+    unsigned program = ram(l, 0x1f) & 0xfff;
+    while (program && count && legacy_address(l, count - 1) >= (program & 255))
+      count--;
+    unsigned steps = 70 + 7 * (20 - count);
+    if (!np_lp_present(l->app->sim))
+      /* I, at 0F, lies between R.5 and R.4 and is never a program step */
+      division_note(l, count, steps, steps_free(steps, program, (program & 255) < 0x0f ? 0x1d : 0x1e));
+  } else if ((model(l, "38e") || model(l, "38c")) && !np_lp_present(l->app->sim)) {
+    /* One digit, as MEM reads it: 13 with R0 to R.9, 0 with R0 to R6 */
+    unsigned left = (unsigned)digit(ram(l, model(l, "38e") ? 0x08 : 0x1e), 2);
+    count = left > 13 ? 20 : 7 + left;
+    division_note(l, count, 8 + 7 * (20 - count), -1);
+  }
+  return count;
+}
 static void legacy_registers(listing *l, const legacy_map *map) {
   bool top = model(l, "67") || model(l, "97");
+  unsigned count = legacy_count(l, map);
   if (top || model(l, "65") || model(l, "34c")) {
     section(l, 'F', "Flags");
     if (model(l, "65")) {
@@ -930,7 +1022,7 @@ static void legacy_registers(listing *l, const legacy_map *map) {
   if (!map->count && index == n && !model(l, "70") && !memory_register(l))
     return;
   section(l, 'R', "User registers");
-  l->numbered_count = map->count;
+  l->numbered_count = count;
   if (model(l, "37e") || model(l, "38e"))
     financial(l, (int[]){0, 1, 2, 3, 4});
   else if (model(l, "38c"))
@@ -958,18 +1050,14 @@ static void legacy_registers(listing *l, const legacy_map *map) {
   if (top || model(l, "34c") || model(l, "95c"))
     number_at(l, "I", 15);
   if (index < n) {
-    unsigned limit = model(l, "34c") ? ram(l, 0x1f) & 255 : 0;
-    statistics(l, sums[index].base, sums[index].order, limit ? limit : 256);
+    /* RAM 1F, as above; 700 is a program that has every register, down to 00 */
+    unsigned program = model(l, "34c") ? ram(l, 0x1f) & 0xfff : 0;
+    statistics(l, sums[index].base, sums[index].order, program ? program & 255 : 256);
   }
-  for (int i = 0; i < map->count; i++) {
+  for (unsigned i = 0; i < count; i++) {
     unsigned address = legacy_address(l, i);
     char label[24];
     legacy_label(l, i, label);
-    if (model(l, "34c")) {
-      unsigned program = ram(l, 0x1f) & 0xfff;
-      if (program && address >= (program & 255))
-        break;
-    }
     number_at(l, label, address);
   }
   if (top) {
