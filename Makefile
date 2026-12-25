@@ -4,7 +4,7 @@
 UNAME_S := $(shell uname -s)
 
 all:
-	cmake -S . -B build/native-small -G Ninja -DCMAKE_BUILD_TYPE=MinSizeRel -DNP_SMALL_BUILD=ON
+	cmake -S . -B build/native-small -G Ninja -DCMAKE_BUILD_TYPE=MinSizeRel -DNP_SMALL_BUILD=ON $(NP_FRONTEND)
 	cmake --build build/native-small -j $${NP_JOBS:-2}
 ifeq ($(UNAME_S),Darwin)
 	test -f build/qt-macos/CMakeCache.txt || cmake -S . -B build/qt-macos -G Ninja -DNP_QT=ON
@@ -26,6 +26,11 @@ ifeq ($(UNAME_S),Darwin)
 	test ! -f build/qt-macos/CMakeCache.txt || cmake --build build/qt-macos --target clean
 endif
 
+# On Linux the desktop program is the Qt one, which `make` alone leaves out.
+# build/native-small remembers it: a later `make` builds the Qt program too.
+ifeq ($(UNAME_S),Linux)
+run: NP_FRONTEND = -DNP_QT=ON
+endif
 run: all
 	tools/make_run.sh $(ARGS)
 

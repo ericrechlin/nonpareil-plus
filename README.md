@@ -245,9 +245,9 @@ its media, independently of the surrounding controls.
 
 Install Qt 6 development files (`qt6-base-dev`) and `libpulse-dev` as well, then configure with
 `-DNP_QT=ON`; the program is `nonpareil-plus` in the build folder, next to the prepared faces
-(`build/all-calculators`, found with `--faceplates FOLDER`). `make run` starts that
-program the same way (`tools/make_run.sh`); extra arguments go to the program, and a
-symlink named for a model opens that calculator. `ctest -R qt-ui` runs the headless tests
+(`build/all-calculators`, found with `--faceplates FOLDER`). `make run` builds it
+with these options and starts it (`tools/make_run.sh`); `make run ARGS="15c"` opens a model
+or a state file, and a symlink to the script named for a model opens that calculator. `ctest -R qt-ui` runs the headless tests
 (`QT_QPA_PLATFORM=offscreen`). `tools/package_linux.py` makes the `.deb` and the AppImage's directory.
 The Qt front end is in `native/qt/`; it reaches the core only through `native/qt/qt_bridge.h`.
 
