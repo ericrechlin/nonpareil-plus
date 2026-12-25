@@ -519,8 +519,8 @@ when key 44 0 path #183756 M 615.5 777 L 620.166667 775 L 620.166667 817.666667 
 when key 44 0 path #89b1d2 M 683.5 777 L 683.5 818 L 678.833333 817.666667 L 678.833333 775
 when key 44 0 path #163350 M 615.5 818 L 620.166667 817.666667 L 678.833333 817.666667 L 683.5 818 Q 683.5 825 677.5 825 L 621.5 825 Q 615.5 825 615.5 818
 when key 44 0 rect 619.166667 774 60.666667 44.666667 radius 3 gradient #669cca #1c4064
-when key 44 0 text 621.77169 795.5 28.039833 white left bold uniform 649.5 795.5 "CL"
-when key 44 0 text 658.161224 795.5 28.039833 white left bold uniform 649.5 795.5 ""
+when key 44 0 text 619.116 795.5 28.039833 white left bold uniform 649.5 795.5 "CL"
+when key 44 0 text 656.12 792.814108 35.426077 white left bold uniform 649.5 795.5 ""
 when key 44 1 rect 614.5 770 70 61 radius 6 fill #13283d
 when key 44 1 path #8dadc6 M 615.5 777 Q 615.5 771 621.5 771 L 677.5 771 Q 683.5 771 683.5 777 L 678.833333 775 L 620.166667 775
 when key 44 1 path #173451 M 615.5 777 L 620.166667 775 L 620.166667 817.666667 L 615.5 818
@@ -530,8 +530,8 @@ when key 44 1 path #173451 M 615.5 817 L 620.166667 817 L 620.166667 820.5 L 615
 when key 44 1 path #81a6c5 M 678.833333 817 L 683.5 817 L 683.5 820.5 L 678.833333 820.5
 when key 44 1 rect 619.166667 814.666667 60.666667 6.5 radius 3 fill #1a3c5e
 when key 44 1 rect 619.166667 774 60.666667 44.666667 radius 3 gradient #6093be #1a3c5e
-when key 44 1 text 621.77169 795.5 28.039833 white left bold uniform 649.5 795.5 "CL"
-when key 44 1 text 658.161224 795.5 28.039833 white left bold uniform 649.5 795.5 ""
+when key 44 1 text 619.116 795.5 28.039833 white left bold uniform 649.5 795.5 "CL"
+when key 44 1 text 656.12 792.814108 35.426077 white left bold uniform 649.5 795.5 ""
 stretch-anchor none
 stretch-anchor none
 key 51 126.5 898 55 56 cover 120.5 852 67 133 travel 0 -5
