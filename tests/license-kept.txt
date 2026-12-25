@@ -32,7 +32,7 @@ none	ncd/11c/11c.ncd.tmpl	original, by Eric Smith
 none	ncd/12c/12c-improved.ncd.tmpl	from Eric Smith's ncd/12c/12c.ncd.tmpl
 none	ncd/12c/12c.ncd.tmpl	original, by Eric Smith
 none	ncd/15c/15c-192.ncd.tmpl	original, by Eric Smith
-none	ncd/15c/15c-ce.ncd.tmpl	from Eric Smith's ncd/15c/15c.ncd.tmpl
+none	ncd/15c/15c-ce.ncd.tmpl	from Eric Smith's ncd/15c/15c-192.ncd.tmpl
 none	ncd/15c/15c.ncd.tmpl	original, by Eric Smith
 none	ncd/16c-extended/16c-extended.ncd.tmpl	from Eric Smith's ncd/16c/16c.ncd.tmpl
 none	ncd/16c/16c-plus.ncd.tmpl	from Eric Smith's ncd/16c/16c.ncd.tmpl
