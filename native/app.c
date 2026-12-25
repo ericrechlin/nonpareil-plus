@@ -3795,10 +3795,12 @@ const char *np_display_text(np_app *a) {
   /* HP-41 display ROM codes are not ASCII: @ and A-Z are 0x00-0x1a.
      Keep canonical letters before punctuation where segment shapes coincide
      (notably C/[), and v before w. Goose and special-symbol codes are not
-     guessed as punctuation or seven-segment digits. */
+     guessed as punctuation or seven-segment digits; the 0x1e slanted arrow
+     (the y^x mark) is the exception, spelled ^ as the stock Nonpareil
+     headless table does. */
   static const char coconut_order[] =
       " -0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
-      "@!\"#$%&'()*+/;<=>?[\\]_{}";
+      "@!\"#$%&'()*+/;<=>?[\\]^_{}";
 #if defined(__EMSCRIPTEN__)
   static char text[40];
 #else

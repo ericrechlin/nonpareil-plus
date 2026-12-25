@@ -13,7 +13,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef _WIN32
+#include <windows.h>
+#define strcasecmp _stricmp
+#else
 #include <strings.h>
+#include <unistd.h>
+#endif
 
 static bool add_row(np_editor_draft *d, const char *codes, const char *name) {
   if (d->count == d->capacity) {
@@ -1295,4 +1301,109 @@ char *np_editor_command(np_program_editor *e, np_app *app, const char *cmd, int 
   else
     ok = np_editor_edit(e, cmd, at, value);
   return ok ? rows_text(e->draft) : NULL;
+}
+
+static bool path_ends_raw(const char *path) {
+  const char *dot = path ? strrchr(path, '.') : NULL;
+  return dot && !strcasecmp(dot, ".raw");
+}
+
+static bool make_snapshot_path(char *path, size_t size) {
+#ifdef _WIN32
+  char dir[MAX_PATH];
+  DWORD n = GetTempPathA(sizeof dir, dir);
+  if (!n || n >= sizeof dir || !GetTempFileNameA(dir, "npm", 0, path))
+    return false;
+  return true;
+#else
+  if (size < 20)
+    return false;
+  snprintf(path, size, "/tmp/np-prog-XXXXXX");
+  int fd = mkstemp(path);
+  if (fd < 0)
+    return false;
+  close(fd);
+  return true;
+#endif
+}
+
+bool np_program_file_load(np_app *a, const char *path, char *message, size_t size) {
+  if (message && size)
+    message[0] = 0;
+  if (!a) {
+    if (message && size)
+      snprintf(message, size, "No calculator is open.");
+    return false;
+  }
+  if (!(np_capabilities(a) & NP_CAP_PROGRAM_MEMORY)) {
+    if (message && size)
+      snprintf(message, size, "This calculator cannot load a program file.");
+    return false;
+  }
+  if (!path || !*path) {
+    if (message && size)
+      snprintf(message, size, "The program file name is empty.");
+    return false;
+  }
+  if ((np_capabilities(a) & NP_CAP_HP41) && path_ends_raw(path))
+    return np_hp41_import_raw_file_report(a, path, message, size);
+
+  FILE *f = fopen(path, "rb");
+  if (!f) {
+    if (message && size)
+      snprintf(message, size, "Cannot read the program file.");
+    return false;
+  }
+  if (fseek(f, 0, SEEK_END)) {
+    fclose(f);
+    if (message && size)
+      snprintf(message, size, "Cannot read the program file.");
+    return false;
+  }
+  long n = ftell(f);
+  if (n < 0 || n > 262144) {
+    fclose(f);
+    if (message && size)
+      snprintf(message, size, n > 262144 ? "Cannot read the UTF-8 listing."
+                                         : "Cannot read the program file.");
+    return false;
+  }
+  rewind(f);
+  unsigned char *bytes = malloc((size_t)n + 1);
+  if (!bytes || fread(bytes, 1, (size_t)n, f) != (size_t)n) {
+    free(bytes);
+    fclose(f);
+    if (message && size)
+      snprintf(message, size, "Cannot read the program file.");
+    return false;
+  }
+  fclose(f);
+  char error[256] = "";
+  char *listing = np_listing_decode(bytes, (size_t)n, error, sizeof error);
+  free(bytes);
+  if (!listing) {
+    if (message && size)
+      snprintf(message, size, "%s", error[0] ? error : "Cannot read the UTF-8 listing.");
+    return false;
+  }
+
+  np_program_editor editor = {0};
+  bool ok = np_editor_open(&editor, a, 0);
+  if (ok)
+    ok = np_editor_import(&editor, listing);
+  free(listing);
+  char snapshot[4096] = "";
+  if (ok && editor.kind == NP_PROGMEM_NO_CATALOG && !make_snapshot_path(snapshot, sizeof snapshot)) {
+    ok = false;
+    snprintf(editor.message, sizeof editor.message, "Could not create a recovery snapshot.");
+  }
+  if (ok)
+    ok = np_editor_apply(&editor, snapshot);
+  if (snapshot[0] && !editor.snapshot_retained)
+    remove(snapshot);
+  if (message && size)
+    snprintf(message, size, "%s", editor.message[0] ? editor.message
+                                                    : (ok ? "Program loaded." : "The program could not be loaded."));
+  np_editor_close(&editor);
+  return ok;
 }

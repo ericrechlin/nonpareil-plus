@@ -113,8 +113,11 @@ The same native edit session serves the Windows window, web tab and Android pane
 ## HP-41 .raw program files
 
 On the HP-41C/CV/CX, **Export...** offers the HP-41 program type (`.raw`) next to the listing types. It writes the selected program as calculator memory holds it. **Import...** also reads `.raw` files, which can hold several programs. Their programs are added to calculator memory, and the first new one is shown. **Export All...** writes every program in calculator memory as one `.raw` file. It is enabled only on the HP-41 series. A `.raw` export holds the programs as they are in calculator memory, so apply or reload pending edits first. A `.raw` import discards pending edits after asking. On the web, Export asks for the format.
+
 - **HP-95C.** Export reads the selected slot. A file can name several slots, each in one contiguous block beginning at step 001. For example, applying a file containing `A-001  1` and `D-001  4` under `model: 95c` replaces A and D and keeps B and C. A header alone clears the selected slot. Unlettered steps belong to the selection. The firmware keys and verifies the listing, including JUMP's target slot and label. If key-in fails, the loader restores its snapshot.
 - **HP-65.** Use library card text beginning with `PROG n`, followed by the indicated number of display key codes. Apply requires RUN mode and an idle card reader. An export is refused when a stored word has no unique card-text representation.
+
+The desktop command line can load Program Memory Import files with `--program PATH` (repeatable). `--mod PATH[:PORT]` plugs HP-41 modules in the same launch; modules go in first, then the programs. A listing is applied as **Apply** would, not left as a draft. With Single Instance on, a second launch only raises the running window.
 
 ## Mnemonic picker
 

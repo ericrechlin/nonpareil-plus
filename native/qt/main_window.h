@@ -5,6 +5,7 @@
 #include <QActionGroup>
 #include <functional>
 #include <QString>
+#include <QStringList>
 #include <QHash>
 #include <QIcon>
 #include <QDateTime>
@@ -47,6 +48,8 @@ public:
   StackWindow *stackWindow() const { return stack_; }
   void setDebugPacs(bool on) { debugPacs_ = on; }   // --debug-pacs: About lists where the faceplate packs were found
   void startInDebugger();                          // --console: paused, with the Internal Debugger open
+  // --mod and --program: plug modules, then load program files, after the calculator is open.
+  bool loadStartup(const QStringList &mods, const QStringList &programs);
   QString modelId() const;            // the calculator that is open ("15c"), empty for none
   void bringForward();                // raise and focus this window, restoring it if it was minimized
 

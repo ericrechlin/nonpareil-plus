@@ -645,6 +645,14 @@ bool npq_catalog_resolve(const char *name, char *path, size_t size);
 /* The models the catalog offers by name (their default faces), separated by spaces, for the help text. */
 void npq_catalog_names(char *out, size_t size);
 
+/* Headless flags (--keys, --show, …): run without a window. */
+bool npq_headless_requested(int argc, char *const *argv);
+void npq_headless_usage(void);
+int npq_headless_run(int argc, char *const *argv, const char *default_faces);
+bool npq_calculator_ready(npq_app *a, int timeout_s);
+bool npq_mod_install(npq_app *a, const char *faces, const char *spec, char *why, size_t size);
+bool npq_program_file_load(npq_app *a, const char *path, char *message, size_t size);
+
 #ifdef __cplusplus
 }
 #endif

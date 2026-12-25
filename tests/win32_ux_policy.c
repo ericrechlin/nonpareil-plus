@@ -210,7 +210,10 @@ static void tool_windows(const char *root) {
   CHECK(np_ux_tool_ex_style() == NP_UX_WS_EX_TOOLWINDOW);
   const char *models[] = {"41cx", "15c", "35", "25"};
   for (unsigned m = 0; m < 4; m++) {
-    char skin[4096]; snprintf(skin, sizeof skin, "%s/%s/%s.kml", root, models[m], models[m]);
+    char skin[4096];
+    snprintf(skin, sizeof skin, "%s/%s/%s.kml", root, models[m], models[m]);
+    if (access(skin, R_OK))
+      snprintf(skin, sizeof skin, "%s/%s-adaptive/%s.kml", root, models[m], models[m]);
     np_app *a = np_open(skin); CHECK(a);
     sim_advance(a->sim, 100000); sim_stop(a->sim);
     static char text[32768]; np_debug_disassembly(a, text, sizeof text);
@@ -269,9 +272,9 @@ static void friendly_names(const char *root) {
 
 /* Calculator on the command line, and the instance policy. */
 static np_cli parse(const char *line) {
-  static char buffer[1024]; char *argv[16]; int argc = 0;
+  static char buffer[1024]; char *argv[64]; int argc = 0;
   snprintf(buffer, sizeof buffer, "nonpareil.exe %s", line);
-  for (char *p = strtok(buffer, " "); p && argc < 16; p = strtok(NULL, " ")) argv[argc++] = p;
+  for (char *p = strtok(buffer, " "); p && argc < 64; p = strtok(NULL, " ")) argv[argc++] = p;
   np_cli c; np_cli_parse(argc, argv, &c); return c;
 }
 static void command_line(const char *root) {
@@ -303,6 +306,13 @@ static void command_line(const char *root) {
   c = parse("15c 41cx"); CHECK(c.error);
   c = parse("/model 15c 41cx.kml"); CHECK(c.error);
   c = parse("/bogus"); CHECK(c.error);
+  c = parse("15c /keys 2+3 /show"); CHECK(!c.error && c.headless && !c.console && c.kind == NP_CLI_BARE);
+  c = parse("15c --keys 2 -show"); CHECK(!c.error && c.headless);
+  c = parse("41cv /mod TIME.MOD /keys 2 /expect 2"); CHECK(!c.error && c.headless);
+  c = parse("41cx /mod TIME.MOD /program app.raw"); CHECK(!c.error && !c.headless && c.kind == NP_CLI_BARE);
+  c = parse("41cx /program app.raw"); CHECK(!c.error && !c.headless);
+  c = parse("/console"); CHECK(!c.error && c.console && !c.headless);
+  c = parse("/keys"); CHECK(c.error);
   c = parse("notes.txt"); CHECK(c.error);
   static np_known_calculators catalog; np_known_scan(root, &catalog);
   /* A model's default face is its adaptive face; a folder name keeps
@@ -458,6 +468,7 @@ int main(int argc, char **argv) {
   tool_windows(argv[1]);
   friendly_names(argv[1]);
   back_faceplates(argv[1]);
+  command_line(argv[1]);
   /* 194: Help > About says the version number, from the one VERSION
      file through the generated np_version.h (the same constant that builds
      the Windows VERSIONINFO, the web page's version.js and Android's

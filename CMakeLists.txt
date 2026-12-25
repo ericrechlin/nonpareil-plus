@@ -174,7 +174,7 @@ option(NP_PNG_ENCODER "Compile the LodePNG encoder (PNG paper export)" ${np_png_
 if(EMSCRIPTEN)
  set(NP_PNG_ENCODER ON)
 endif()
-add_library(nonpareil_core STATIC ${core} ${BISON_Kml_OUTPUTS} ${FLEX_KmlLexer_OUTPUTS} native/platform.c native/skin_switch.c native/app.c native/keymap.c native/program_loader.c native/program_listing.c native/program_notes.c native/program_listing_import.c native/program_memory.c native/program_editor.c native/program_formats.c native/display_value.c native/resample.c native/icon_raster.c native/paper_text.c native/segment_coverage.c native/face.c native/face_raster.c native/dm_font.c native/dm_display.c native/dm_steps.c native/dm_errors.c native/stack_y.c native/dm41.c native/hp41_font.c native/user_registers.c native/overlay.c native/paper_render.c native/debug.c native/debug_view.c native/debug_capricorn.c native/user_step.c native/trace.c native/breakpoint.c native/v41_format.c native/memory_edit.c native/nut_ram.c native/flag_info.c native/hp65_card.c native/state.c native/state_save.c native/file_claim.c native/peripherals.c native/hp41_program.c native/hp41_listing.c native/hp41_dump.c native/hp41_lod.c native/module_info.c native/hp41_ports.c native/hp41_rom.c native/hp41_module_browser.c native/hp41_module_browser_data.c native/hp41_power.c native/back_diagram.c native/back_art.c native/path_raster.c native/back_fonts.c native/card_vector.c native/card_fonts.c native/hp41_keyboard_fonts.c native/audio.c native/hpil.c native/hpil_tcp.c native/hpil_serial.c native/infrared.c native/infrared_udp.c native/thermal_serial.c native/firmware.c native/hp75_ports.c native/hp75_hpil.c native/hp75_load.c third_party/emu71plus-lif/lif.c native/hp75_screen_fonts.c native/hp75_screen_font_data.c native/hp_docs.c native/hp_docs_data.c)
+add_library(nonpareil_core STATIC ${core} ${BISON_Kml_OUTPUTS} ${FLEX_KmlLexer_OUTPUTS} native/platform.c native/skin_switch.c native/app.c native/keymap.c native/program_loader.c native/program_listing.c native/program_notes.c native/program_listing_import.c native/program_memory.c native/program_editor.c native/program_formats.c native/display_value.c native/resample.c native/icon_raster.c native/paper_text.c native/segment_coverage.c native/face.c native/face_raster.c native/dm_font.c native/dm_display.c native/dm_steps.c native/dm_errors.c native/stack_y.c native/dm41.c native/hp41_font.c native/user_registers.c native/overlay.c native/paper_render.c native/debug.c native/debug_view.c native/debug_capricorn.c native/user_step.c native/trace.c native/breakpoint.c native/v41_format.c native/memory_edit.c native/nut_ram.c native/flag_info.c native/hp65_card.c native/state.c native/state_save.c native/file_claim.c native/peripherals.c native/hp41_program.c native/hp41_listing.c native/hp41_dump.c native/hp41_lod.c native/module_info.c native/hp41_ports.c native/hp41_rom.c native/hp41_module_browser.c native/hp41_module_browser_data.c native/hp41_power.c native/back_diagram.c native/back_art.c native/path_raster.c native/back_fonts.c native/card_vector.c native/card_fonts.c native/hp41_keyboard_fonts.c native/audio.c native/hpil.c native/hpil_tcp.c native/hpil_serial.c native/infrared.c native/infrared_udp.c native/thermal_serial.c native/firmware.c native/headless.c native/hp75_ports.c native/hp75_hpil.c native/hp75_load.c third_party/emu71plus-lif/lif.c native/hp75_screen_fonts.c native/hp75_screen_font_data.c native/hp_docs.c native/hp_docs_data.c)
 # native/face.c paints a phone's other orientation ahead on a thread (Linux and
 # Android; Android's libc has the threads).
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT ANDROID)
@@ -1396,8 +1396,14 @@ endif()
 # Three quick keys reach the calculator, taps and typing rollover, one model per family.
 add_executable(np-fast-keys-test tests/fast_keys.c)
 target_link_libraries(np-fast-keys-test PRIVATE nonpareil_core m)
+add_executable(np-headless-test tests/headless.c)
+target_link_libraries(np-headless-test PRIVATE nonpareil_core m)
 if(EXISTS "${CMAKE_SOURCE_DIR}/build/all-calculators/41cx/41cx.kml")
   add_test(NAME fast-keys COMMAND np-fast-keys-test "${CMAKE_SOURCE_DIR}/build/all-calculators")
+endif()
+if(EXISTS "${CMAKE_SOURCE_DIR}/build/all-calculators/41cx-adaptive/41cx.kml" OR
+   EXISTS "${CMAKE_SOURCE_DIR}/build/all-calculators/41cx/41cx.kml")
+  add_test(NAME headless COMMAND np-headless-test "${CMAKE_SOURCE_DIR}/build/all-calculators")
 endif()
 add_executable(np-aspect-sizing-test tests/aspect_sizing.c)
 target_include_directories(np-aspect-sizing-test PRIVATE native)

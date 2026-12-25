@@ -25,6 +25,8 @@ static np_resample_cache face_scale_cache,paper_scale_cache;
 #include "continuous_memory.h"
 #include "about_text.h"   /* 194: Help > About names the release version */
 #include "win32_cli.h"
+#include "headless.h"
+#include "program_editor.h"
 #include "back_diagram.h"
 #include "win32_tick.h"
 #include "win32_calculators.h"
@@ -63,6 +65,7 @@ static void breakpoint_refresh(HWND w);
 #include "file_claim.h"
 #include <commdlg.h>
 #include <shellapi.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <windowsx.h>
 static np_app *app;
@@ -3900,7 +3903,9 @@ typedef struct {
 } startup_request;
 static const char startup_usage[]=
   "Usage: nonpareil.exe [calculator | state.nst | skin.kml | configuration.lod] [/console]\n"
-  "       nonpareil.exe /model calculator [/console]\n\n"
+  "       nonpareil.exe /model calculator [/console]\n"
+  "       nonpareil.exe calculator [/mod path] [/program path]\n"
+  "       nonpareil.exe calculator /keys \"...\" [/show] [/expect text]\n\n"
   "A calculator name is a folder under faceplates, such as 15c, 41cx, 35-v1 or 15c-adaptive. "
   "Quote paths containing spaces. Paths must be representable in the Windows system code page.";
 static bool startup_exists(const char *path){return GetFileAttributesA(path)!=INVALID_FILE_ATTRIBUTES;}
@@ -3914,8 +3919,8 @@ static void startup_beside(const char *name,char *out,size_t size) {
 static void startup_arguments(startup_request *r) {
   memset(r,0,sizeof *r);
   int argc=0;wchar_t **wide=CommandLineToArgvW(GetCommandLineW(),&argc);
-  static char storage[16][4096];char *argv[16];np_cli cli;
-  bool converted=wide&&argc>=1&&argc<=16;
+  static char storage[64][4096];char *argv[64];np_cli cli;
+  bool converted=wide&&argc>=1&&argc<=64;
   for(int i=0;converted&&i<argc;i++) {
     /* UTF-8 has every character, and takes neither the flag nor the question. */
     const bool utf8=GetACP()==CP_UTF8;
@@ -3956,9 +3961,27 @@ static void startup_arguments(startup_request *r) {
   }
   if(path[0]&&!GetFullPathNameA(path,sizeof r->document,r->document,NULL))snprintf(r->document,sizeof r->document,"%s",path);
 }
+static int win32_headless(void) {
+  int argc=0;wchar_t **wide=CommandLineToArgvW(GetCommandLineW(),&argc);
+  static char storage[64][4096];char *argv[64];
+  bool converted=wide&&argc>=1&&argc<=64;
+  for(int i=0;converted&&i<argc;i++) {
+    const bool utf8=GetACP()==CP_UTF8;
+    BOOL substituted=FALSE;argv[i]=storage[i];
+    converted=WideCharToMultiByte(CP_ACP,utf8?0:WC_NO_BEST_FIT_CHARS,wide[i],-1,storage[i],sizeof storage[i],NULL,utf8?NULL:&substituted)&&!substituted;
+  }
+  if(wide)LocalFree(wide);
+  if(!converted||!np_headless_requested(argc,argv))return -1;
+  AttachConsole(ATTACH_PARENT_PROCESS);
+  freopen("CONOUT$","w",stdout);
+  freopen("CONOUT$","w",stderr);
+  known_find_root();
+  return np_headless_run(argc,argv,calculators_root[0]?calculators_root:NULL);
+}
 int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
                    int show) {
   startup_mark("WinMain");
+  {int headless=win32_headless(); if(headless>=0)return headless;}
   np_theme_init();
   window_settings=np_ws_defaults();settings_load();
   /* the HP-75C's HP-IL drive, printer and DOSLINK (doc/native/hp75.md) */
@@ -4210,6 +4233,51 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
     paused=true;
     CheckMenuItem(np_main_menu(w), PAUSE, MF_BYCOMMAND | MF_CHECKED);
     SendMessage(w, WM_COMMAND, DEBUG, 0);
+  }
+  if(app) {
+    int argc=0;wchar_t **wide=CommandLineToArgvW(GetCommandLineW(),&argc);
+    static char storage[64][4096];char *argv[64];
+    bool converted=wide&&argc>=1&&argc<=64;
+    for(int i=0;converted&&i<argc;i++) {
+      const bool utf8=GetACP()==CP_UTF8;
+      BOOL substituted=FALSE;argv[i]=storage[i];
+      converted=WideCharToMultiByte(CP_ACP,utf8?0:WC_NO_BEST_FIT_CHARS,wide[i],-1,storage[i],sizeof storage[i],NULL,utf8?NULL:&substituted)&&!substituted;
+    }
+    if(wide)LocalFree(wide);
+    if(converted) {
+      char *mods[16],*programs[16];int nmods=0,nprograms=0;
+      for(int i=1;i<argc;i++) {
+        const char *a=argv[i],*name=NULL;
+        if(a[0]=='/'||a[0]=='-') name=a+(a[0]=='-'&&a[1]=='-'?2:1);
+        if(!name) continue;
+        size_t n=strcspn(name,":=");
+        bool is_mod=n==3&&!_strnicmp(name,"mod",3);
+        bool is_program=n==7&&!_strnicmp(name,"program",7);
+        if(!is_mod&&!is_program) continue;
+        const char *value=name[n]?name+n+1:(i+1<argc?argv[++i]:NULL);
+        if(!value) continue;
+        if(is_mod&&nmods<16) mods[nmods++]=(char*)value;
+        if(is_program&&nprograms<16) programs[nprograms++]=(char*)value;
+      }
+      if(nmods||nprograms) {
+        int plugged=1;
+        for(int i=0;i<nmods;i++) {
+          char why[200]="";
+          if(!np_mod_install(app,calculators_root,mods[i],why,sizeof why)) {
+            MessageBoxA(w,why[0]?why:"The module could not be plugged in.","Command line",MB_ICONERROR);
+            plugged=0;break;
+          }
+        }
+        if(plugged&&!np_calculator_ready(app,60)) MessageBoxA(w,"The calculator did not become ready.","Command line",MB_ICONERROR);
+        else if(plugged) for(int i=0;i<nprograms;i++) {
+          char message[256]="";
+          if(!np_program_file_load(app,programs[i],message,sizeof message)) {
+            MessageBoxA(w,message[0]?message:"The program could not be loaded.","Command line",MB_ICONERROR);
+            break;
+          }
+        }
+      }
+    }
   }
   startup_mark("message loop");
   MSG msg;
