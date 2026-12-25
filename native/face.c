@@ -4617,23 +4617,6 @@ bool np_lp_guise(void) { return guise_on; }
 /* A new face: no guise yet, and whether it is a default face (a vector face in the model's
    "<model>-adaptive" folder, or its "<model>-old" variant), whose sibling folders hold the
    other models' default faces. */
-/* The folder a KML is in, as <model><suffix> (e.g. "15c-adaptive", "41cx-basic"). */
-static bool kml_folder_is(const char *kml_path, const char *model, const char *suffix) {
-  const char *slash = kml_path ? strrchr(kml_path, '/') : NULL;
-#ifdef _WIN32
-  const char *back = kml_path ? strrchr(kml_path, '\\') : NULL;
-  if (back && (!slash || back > slash))
-    slash = back;
-#endif
-  if (!model || !slash)
-    return false;
-  const char *dir = slash;
-  while (dir > kml_path && dir[-1] != '/' && dir[-1] != '\\')
-    dir--;
-  size_t m = strlen(model), n = strlen(suffix), d = (size_t)(slash - dir);
-  return d == m + n && !strncmp(dir, model, m) && !strncmp(dir + m, suffix, n);
-}
-
 static void guise_reset(np_app *a, const char *kml_path) {
   np_face_free(a->guise_face[0]);
   np_face_free(a->guise_face[1]);
@@ -4817,9 +4800,9 @@ bool np_face_open(np_app *a, const char *kml_path) {
   guise_reset(a, kml_path);
   a->keymap_shown = false;           /* the frontend restores the calculator's choice */
   /* Show Keyboard Mappings: on the Default faces and their variants (the HP-75C's Large Screen,
-     the 35's versions, ...), every painted face but a Basic one (pacs/basic: <model>-basic), and
-     only where there are keys to name (not the HP-75C's collapsed Large Screen). */
-  a->keymap_offered = a->kml && np_face_key_count(f) > 0 && !kml_folder_is(kml_path, a->kml->model, "-basic");
+     the 35's versions, ...) and every painted face, only where there are keys to name (not the
+     HP-75C's collapsed Large Screen). */
+  a->keymap_offered = a->kml && np_face_key_count(f) > 0;
   np_overlay_free(a->overlay);       /* a new skin shows the plain faceplate */
   a->overlay = NULL;
   a->overlay_choice = 0;

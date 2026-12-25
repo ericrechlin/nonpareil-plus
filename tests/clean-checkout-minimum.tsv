@@ -5,7 +5,6 @@
 # Pillow); NP_V41_MODULES and similar options only add tests. Lower a value only in
 # the commit that removes those tests on purpose, and say why.
 # A batch (cmake/np_test_batches.cmake) counts as one test, however many cases it runs.
-# Lower than on 2026-12-23 (532 in all): the tests of the tools that drew the faces, and of the old faces, are gone.
 # tier                 minimum   (measured 2026-12-24)
 0-none                 220
 1-calculators          226
