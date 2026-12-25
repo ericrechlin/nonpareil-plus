@@ -2343,10 +2343,24 @@ void MainWindow::importDump() {
 }
 
 bool MainWindow::importDumpFile(const QString &path) {
+  // What is in the calculator is kept first, as for a state file; here also what is in no file yet, since nothing asks.
+  const QString model = face_->app() ? QString::fromUtf8(npq_model(face_->app())) : QString();
+  QString kept;
+  if (face_->app() && (npq_used(face_->app()) || !latestState(model).isEmpty())) {
+    const QDir folder(QFileInfo(autosavePath(model)).absolutePath());
+    kept = folder.filePath(model + "-saved-" + QDateTime::currentDateTime().toString("yyyyMMdd-HHmmsszzz") + ".nst");
+    if (!QDir().mkpath(folder.path()) || !npq_state_save(face_->app(), kept.toUtf8().constData())) {
+      QFile::remove(kept);
+      error(tr("DM41 import"), tr("Cannot keep the state of the HP-%1. Check the free space.").arg(model.toUpper()));
+      return false;
+    }
+  }
   if (!face_->app() || !npq_hp41_import_dump(face_->app(), path.toUtf8().constData())) {
+    if (!kept.isEmpty()) QFile::remove(kept);
     error(tr("DM41 import"), tr("Cannot import dump. Select the matching HP-41 memory configuration and a valid DM41 file."));
     return false;
   }
+  if (!kept.isEmpty()) pruneReplaced(model, path, kept);
   calculatorReplaced();
   notice(tr("DM41 import"), tr("Dump imported. Press ON to resume the calculator. Modules are configured separately."));
   return true;
@@ -2395,13 +2409,25 @@ bool MainWindow::openDocument(const QString &path) {
   if (path.endsWith(".nst", Qt::CaseInsensitive)) {
     if (!changesMayGo(false, ownStateFile(path).isEmpty())) return false;   // Auto Save must not replace the file being opened
     const QScopedValueRollback<bool> settled(changesSettled_, true);
+    QString kept;   // of the calculator in front, when the state is for it: the next save replaces its files
+    char stateKml[4096] = "", stateModel[64] = "";
+    const QString front = face_->app() ? QString::fromUtf8(npq_model(face_->app())) : QString();
+    const bool others = npq_state_calculator(path.toUtf8().constData(), stateKml, sizeof stateKml) &&
+                        npq_kml_model(stateKml, stateModel, sizeof stateModel) && front != stateModel;
+    if (face_->app() && !others && !keepReplaced(front, path, &kept)) {
+      if (!kept.isEmpty()) QFile::remove(kept);
+      error(tr("Open State"), tr("Cannot keep the state of the HP-%1. Check the free space.").arg(front.toUpper()));
+      return false;
+    }
     if (face_->app() && npq_state_restore(face_->app(), path.toUtf8().constData())) {
+      if (!kept.isEmpty()) pruneReplaced(front, path, kept);
       tellLeftOut(tr("Open State"));
       programReplaced();
       if (const QString own = ownStateFile(path); !own.isEmpty()) savesOpened(own, QFileInfo(own).lastModified());
       remember(path);
       return true;
     }
+    if (!kept.isEmpty()) QFile::remove(kept);
     // A state is its calculator's: with no calculator open (a state file opened from a file manager or the command line), or
     // another model's, the calculator the state was made on opens for it.
     const QString why = face_->app() ? QString::fromUtf8(npq_state_notice()) : QString();
@@ -2438,7 +2464,7 @@ bool MainWindow::openDocument(const QString &path) {
     QFile::remove(copy.fileName() + ".nst");
     if (restored) remember(path);
     // Not restored, a new calculator is on screen, and its next save replaces what the copy holds: the copy stays then too.
-    if (shown) pruneReplaced(model, path);
+    if (shown) pruneReplaced(model, path, replaced);
     else if (!replaced.isEmpty()) QFile::remove(replaced);
     return restored;
   }
@@ -2453,22 +2479,30 @@ bool MainWindow::openDocument(const QString &path) {
 // empty when it held nothing, or when the file being opened is that state itself.
 bool MainWindow::keepReplaced(const QString &model, const QString &opening, QString *copy) const {
   // While another window keeps this model, a window's own file is the companion's, and only that one is replaced.
-  npq_claim *keeper = npq_claim_keeper(model.toUtf8().constData());
-  const bool shared = !keeper;
+  const bool front = face_->app() && model == QString::fromUtf8(npq_model(face_->app()));   // then this window knows it
+  npq_claim *keeper = front ? nullptr : npq_claim_keeper(model.toUtf8().constData());
+  const bool shared = front ? companion_ : !keeper;
   npq_claim_release(keeper);
   const QString held = !shared ? latestState(model) : QFileInfo::exists(companionPath(model)) ? companionPath(model) : QString();
   if (held.isEmpty() || QFileInfo(held) == QFileInfo(opening)) return true;
   const QDir folder(QFileInfo(autosavePath(model)).absolutePath());
+  if (front) {   // one state file after another: the same contents are kept once
+    const auto bytes = [](const QString &name) { QFile f(name); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
+    const QString last = folder.entryList({model + "-saved-*.nst"}, QDir::Files, QDir::Name | QDir::Reversed).value(0);
+    const QByteArray now = bytes(held);
+    if (!last.isEmpty() && !now.isEmpty() && bytes(folder.filePath(last)) == now) return true;
+  }
   *copy = folder.filePath(model + "-saved-" + QDateTime::currentDateTime().toString("yyyyMMdd-HHmmsszzz") + ".nst");
   return QDir().mkpath(folder.path()) && QFile::copy(held, *copy);
 }
 
-// The file just opened may be the oldest of them: it is not counted, and stays.
-void MainWindow::pruneReplaced(const QString &model, const QString &opened) const {
+// The file just opened may be the oldest of them: it is not counted, and stays. So does the copy just made, also when the clock was
+// set back and the others have later names.
+void MainWindow::pruneReplaced(const QString &model, const QString &opened, const QString &made) const {
   const QDir folder(QFileInfo(autosavePath(model)).absolutePath());
   QStringList copies = folder.entryList({model + "-saved-*.nst"}, QDir::Files, QDir::Name | QDir::Reversed);   // newest first
-  copies.removeIf([&](const QString &name) { return QFileInfo(folder.filePath(name)) == QFileInfo(opened); });
-  for (const QString &old : copies.mid(5)) QFile::remove(folder.filePath(old));
+  copies.removeIf([&](const QString &name) { return QFileInfo(folder.filePath(name)) == QFileInfo(opened) || folder.filePath(name) == made; });
+  for (const QString &old : copies.mid(made.isEmpty() ? 5 : 4)) QFile::remove(folder.filePath(old));
 }
 
 // The size a calculator was last left at, or the default size; never one that does not fit this screen. A face that was swapped

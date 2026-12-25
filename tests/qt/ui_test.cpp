@@ -2147,6 +2147,123 @@ static void checkFreshStart(const QString &root) {
   for (int i = 0; i < 4; i++) was.setOption(bits[i], before[i]);
 }
 
+// The same for a state file of the calculator that is open already, with each of the two switches and both.
+static void checkReplacedInFront(const QString &root) {
+  const QString p25 = catalogPath("/25/25.kml");
+  const auto bytes = [](const QString &path) { QFile f(path); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
+  QTemporaryDir files;
+  const QString other = files.path() + "/123.nst";
+  const auto type = [](npq::MainWindow &w, std::initializer_list<std::pair<int, const char *>> keys) {
+    for (const auto &k : keys) { press(w.face(), k.first, k.second, k.first - Qt::Key_1 + 10); run(w.face(), 0.3); }
+  };
+  bool autosaveWas, exitSaveWas;
+  {
+    npq::MainWindow w(root);
+    w.show();
+    autosaveWas = w.option(NPQ_OPT_AUTOSAVE);
+    exitSaveWas = w.option(NPQ_OPT_EXIT_SAVE);
+    w.setOption(NPQ_OPT_EXIT_SAVE, false);
+    w.setOption(NPQ_OPT_AUTOSAVE, false);
+    CHECK(w.openDocument(p25), "no HP-25");
+    run(w.face(), 1);
+    type(w, {{Qt::Key_1, "1"}, {Qt::Key_2, "2"}, {Qt::Key_3, "3"}});
+    CHECK(display(w.face()).contains("123") && npq_state_save(w.face()->app(), other.toUtf8().constData()), "no state with 123");
+    npq_set_saved(w.face()->app());
+  }
+  for (const auto &[exitSave, autosave] : {std::pair(true, false), std::pair(false, true), std::pair(true, true)}) {
+    const QString how = QString(exitSave ? autosave ? "both" : "Auto Save On Exit" : "Auto Save Files");
+    QString own, state;
+    QByteArray good;
+    QDir folder;
+    {
+      npq::MainWindow w(root);
+      w.show();
+      own = w.autosavePath("25");
+      state = w.savedStatePath("25");
+      folder = QFileInfo(own).dir();
+      for (const QFileInfo &old : folder.entryInfoList({"25-*.nst"}, QDir::Files)) QFile::remove(old.filePath());
+      QFile::remove(own);
+      QFile::remove(state);
+      w.setOption(NPQ_OPT_EXIT_SAVE, exitSave);
+      w.setOption(NPQ_OPT_AUTOSAVE, autosave);
+      CHECK(w.openDocument(p25), "no HP-25");
+      run(w.face(), 1);
+      type(w, {{Qt::Key_7, "7"}, {Qt::Key_8, "8"}, {Qt::Key_9, "9"}});
+      CHECK(w.close(), "%s: the window does not close", qPrintable(how));
+      good = bytes(exitSave ? state : own);
+      CHECK(!good.isEmpty(), "%s: 789 is not saved", qPrintable(how));
+    }
+    // Copies of a clock that was ahead, and one put aside for the question whether to resume: neither pushes the new copy out.
+    CHECK(QDir().mkpath(folder.path()), "no folder");   // without Auto Save Files there is none yet
+    for (int i = 0; i < 5; i++) CHECK(QFile::copy(other, folder.filePath(QString("25-saved-2999010%1-000000000.nst").arg(i + 1))), "no older copy");
+    const QString aside = QFileInfo(exitSave ? state : own).dir().filePath("25-kept-20260101-000000000.nst");
+    CHECK(QFile::copy(other, aside), "nothing put aside");
+    {
+      npq::MainWindow w(root);
+      w.show();
+      CHECK(w.openDocument(exitSave ? state : own) && display(w.face()).contains("789"), "%s: 789 does not come back", qPrintable(how));
+      // The older of the two files, when both are there, was replaced by the newer in its own session: only the newer is copied.
+      for (int i = 0; i < 7; i++) CHECK(w.openDocument(other) && display(w.face()).contains("123"), "%s: 123 does not open", qPrintable(how));
+      CHECK(w.close(), "%s: the window does not close", qPrintable(how));
+    }
+    int copies = 0;
+    for (const QFileInfo &f : folder.entryInfoList({"25-saved-*.nst"}, QDir::Files)) {   // not in a window: that would make copies too
+      npq_app *a = npq_open(p25.toUtf8().constData());
+      if (a && npq_state_restore(a, f.filePath().toUtf8().constData()) && QString::fromUtf8(npq_display_text(a)).contains("789")) copies++;
+      if (a) npq_close(a);
+    }
+    CHECK(copies == 1, "%s: 789 is in %d copies, not in one", qPrintable(how), copies);
+    CHECK(folder.entryList({"25-saved-*.nst"}, QDir::Files).size() == 5, "%s: %d copies, not 5", qPrintable(how), int(folder.entryList({"25-saved-*.nst"}, QDir::Files).size()));
+    CHECK(bytes(aside) == bytes(other) && QFile::remove(aside), "%s: what was put aside is gone or changed", qPrintable(how));
+  }
+  // The import of a DM41 dump replaces the memory too. One that cannot be read changes nothing and leaves no copy.
+  {
+    npq::MainWindow w(root);
+    w.show();
+    const QString p41 = catalogPath("/41cv/41cv.kml"), dump = files.path() + "/other.d41", bad = files.path() + "/bad.d41";
+    const QDir folder = QFileInfo(w.autosavePath("41cv")).dir();
+    const auto copies = [&] { return folder.entryList({"41cv-saved-*.nst"}, QDir::Files); };
+    w.setOption(NPQ_OPT_EXIT_SAVE, false);
+    w.setOption(NPQ_OPT_AUTOSAVE, true);
+    for (const QString &old : copies()) QFile::remove(folder.filePath(old));
+    QFile::remove(w.autosavePath("41cv"));
+    QFile::remove(w.savedStatePath("41cv"));
+    CHECK(w.openDocument(p41), "no HP-41CV");
+    run(w.face(), 1);
+    CHECK(npq_hp41_export_dump(w.face()->app(), dump.toUtf8().constData()), "no dump");
+    type(w, {{Qt::Key_7, "7"}, {Qt::Key_8, "8"}, {Qt::Key_9, "9"}});
+    QFile half(bad);
+    CHECK(display(w.face()).contains("789") && w.autosaveNow() && half.open(QIODevice::WriteOnly) && half.write("no dump") == 7, "no 789, or no bad dump");
+    half.close();
+    g_expectSettings = true;   // the modal guard leaves the messages to this section
+    QTimer closer;
+    QObject::connect(&closer, &QTimer::timeout, [] { if (auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget())) box->close(); });
+    closer.start(20);
+    CHECK(!w.importDumpFile(bad) && display(w.face()).contains("789") && copies().isEmpty(), "a bad dump: '%s', %d copies", qPrintable(display(w.face())), int(copies().size()));
+    CHECK(w.importDumpFile(dump) && copies().size() == 1, "%d copies after the import", int(copies().size()));
+    closer.stop();
+    g_expectSettings = false;
+    for (QMessageBox *box : w.findChildren<QMessageBox *>()) delete box;
+    CHECK(w.openDocument(folder.filePath(copies().value(0))) && display(w.face()).contains("789"), "the copy shows '%s'", qPrintable(display(w.face())));
+    npq_set_saved(w.face()->app());
+    for (const QString &old : copies()) QFile::remove(folder.filePath(old));
+    w.setOption(NPQ_OPT_AUTOSAVE, false);
+    QFile::remove(w.autosavePath("41cv"));
+  }
+  // A new calculator with nothing saved makes no copy.
+  npq::MainWindow w(root);
+  w.show();
+  QFile::remove(w.autosavePath("25"));
+  QFile::remove(w.savedStatePath("25"));
+  for (const QFileInfo &old : QFileInfo(w.autosavePath("25")).dir().entryInfoList({"25-saved-*.nst"}, QDir::Files)) QFile::remove(old.filePath());
+  CHECK(w.openDocument(p25) && w.openDocument(other) && QFileInfo(w.autosavePath("25")).dir().entryList({"25-saved-*.nst"}, QDir::Files).isEmpty(), "a copy of a new calculator");
+  for (const QFileInfo &old : QFileInfo(w.autosavePath("25")).dir().entryInfoList({"25-*.nst"}, QDir::Files)) QFile::remove(old.filePath());
+  QFile::remove(w.autosavePath("25"));
+  QFile::remove(w.savedStatePath("25"));
+  w.setOption(NPQ_OPT_AUTOSAVE, autosaveWas);
+  w.setOption(NPQ_OPT_EXIT_SAVE, exitSaveWas);
+}
+
 // What a calculator held is kept beside its Auto Save when a state file opens it: the newest five, never resumed by themselves.
 static void checkReplacedState(const QString &root) {
   const QString p25 = catalogPath("/25/25.kml"), p35 = catalogPath("/35/35.kml");
@@ -3274,6 +3391,12 @@ int main(int argc, char **argv) {
   if (argc > 2 && QString(argv[2]) == "--only-settings") {
     checkSettings(root);
     checkSettingsDialog(root);
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
+  if (argc > 2 && QString(argv[2]) == "--only-replaced") {
+    checkReplacedInFront(root);
+    checkReplacedState(root);
     std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
     return failures ? 1 : 0;
   }
@@ -5360,6 +5483,7 @@ int main(int argc, char **argv) {
   checkSettingsFile();
   checkExitSaveFails(root);
   checkFreshStart(root);
+  checkReplacedInFront(root);
   checkReplacedState(root);
   checkHpilDevices(root);
   checkPaperFolder(root);

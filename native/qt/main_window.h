@@ -264,7 +264,7 @@ private:
   QStringList unopened_;       // this calculator's own files that hold a state it was not opened from
   bool stateAsked_ = false;
   bool keepReplaced(const QString &model, const QString &opening, QString *copy) const;
-  void pruneReplaced(const QString &model, const QString &opened) const;
+  void pruneReplaced(const QString &model, const QString &opened, const QString &made) const;
   void tellLeftOut(const QString &title);   // the message when a restore left a module out
   void calculatorReplaced();   // memory cleared under the tool windows
   void chooseSkin(const QString &kml, bool remember);
