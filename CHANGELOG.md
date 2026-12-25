@@ -1,5 +1,15 @@
 # Nonpareil+ changelog
 
+## 1.1
+
+Everything saved with 1.0 opens.
+
+- **Paste enters numbers correctly.** On the HP-25, 25C, 33C, 33E, 34C and 67, a digit, the point or a part of the exponent could be lost. Paste now types more slowly, and on every model it compares the display with the number and tells you when they differ.
+- **Windows and Linux: a new calculator no longer replaces a saved one.** On Linux, with Auto Save On Exit or Auto Save Files on, answering No to "Resume from its latest saved state?" saved the new, empty calculator over the old one. On Windows this happened when the same calculator was started new again without closing the program. What was saved before is now kept as a file of its own, and File > Open State opens it.
+- **Linux: Auto Save On Exit says when it cannot save**, and the window stays open. An almost full disk no longer empties the settings.
+- **Web and Nonpareil-Lite: the HP-75C's disc and the HP-97's paper are kept** when the page is closed right after they changed.
+- **Nonpareil-Lite: a saved calculator that cannot be opened is no longer overwritten.** You are told, and can save it as a file, now also in the web page and on Android.
+
 ## 1.0
 
 Nonpareil+ is a set of emulators for HP's calculators from before the Saturn processor. It is based on Nonpareil by Eric Smith, which runs the calculators' own firmware, and continues it with new programs, more calculators and many more features.
