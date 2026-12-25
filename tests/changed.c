@@ -15,7 +15,7 @@ static void run(np_app *a, double seconds) {
 }
 
 static bool face(const char *assets, const char *folder, const char *file) {
-  char path[2048], kml[2048] = "", rom[2048], model[64] = "";
+  char path[2048], kml[2400] = "", rom[2048], model[64] = "";
   snprintf(path, sizeof path, "%s/faceplates/%s", assets, folder);
   DIR *dir = opendir(path);
   for (struct dirent *e; dir && (e = readdir(dir));) {
