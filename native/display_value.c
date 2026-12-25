@@ -343,6 +343,51 @@ static bool end_entry(np_app *a, np_paste_keys *plan) {
   return true;
 }
 
+/* The digits of a number without zeros at either end, and the power of ten of the first one. */
+static bool split(const char *number, char *digits, int *power, bool *negative) {
+  *negative = *number == '-';
+  unsigned n = 0;
+  int whole = 0;
+  bool point = false;
+  const char *p = number + *negative;
+  for (; *p && *p != 'E'; p++) {
+    if (*p == '.') { point = true; continue; }
+    if (*p == '0' && !n) { whole -= point; continue; }
+    digits[n++] = *p;
+    whole += !point;
+  }
+  while (n && digits[n - 1] == '0') n--;
+  digits[n] = 0;
+  *power = whole + (*p ? atoi(p + 1) : 0);
+  return n != 0;
+}
+bool np_paste_shown(np_app *a, const char *typed) {
+  char want[NP_VALUE_CAPACITY], have[NP_VALUE_CAPACITY], number[NP_VALUE_CAPACITY];
+  int want_power, have_power;
+  bool want_negative, have_negative, any = false;
+  const bool nonzero = split(typed, want, &want_power, &want_negative);
+  const char *text = np_display_text(a);
+  for (int comma = 0; text && comma < 2; comma++) {
+    if (!np_value_number(text, comma ? ',' : '.', true, number, sizeof number)) continue;
+    any = true;
+    if (split(number, have, &have_power, &have_negative) != nonzero) continue;
+    if (!nonzero) return true;
+    if (have_power != want_power || have_negative != want_negative) continue;
+    if (!strcmp(have, want)) return true;
+    /* A full display does not show all of a long number, above all beside an exponent, of two digits: what it shows
+       must be right then. */
+    size_t room = 0, zeros = 0;
+    for (const char *p = text; *p; p++) room += digit(*p);
+    for (const char *p = number; *p && !(*p >= '1' && *p <= '9'); p++) zeros += *p == '0';
+    const size_t exponent = strchr(typed, 'E') ? 2 : 0;
+    if (room < (is_hp01(a->kml->model) ? 7u : exponent ? 9u : 10u) || room <= exponent + zeros) continue;
+    if (room - exponent - zeros >= strlen(want)) continue;
+    want[room - exponent - zeros] = 0;
+    for (size_t n = strlen(want); n && want[n - 1] == '0'; n--) want[n - 1] = 0;
+    if (!strcmp(have, want)) return true;
+  }
+  return !any;
+}
 static bool plan_real(np_app *a, char radix, const char *line, np_paste_keys *plan,
                       char *error, size_t size) {
   if (!radix && (strchr(line, '.') || strchr(line, ',')))
@@ -444,6 +489,7 @@ bool np_paste_plan(np_app *a, const char *text, np_paste_keys *out, char *error,
   const bool open = entry_open(a, programmer && state.integer);
   const bool ended = !open || end_entry(a, &plan);
   const char *p = text;
+  size_t typed = 0;
   while (*p) {
     const char *end = p;
     while (*end && *end != '\r' && *end != '\n') end++;
@@ -458,6 +504,14 @@ bool np_paste_plan(np_app *a, const char *text, np_paste_keys *out, char *error,
     bool valid = programmer && state.integer ? plan_integer(a, state, line, &plan, error, size) :
                  plan_real(a, radix, line, &plan, error, size);
     if (!valid) return false;
+    if (!(programmer && state.integer)) {   /* a whole number of the HP-16C may be wider than its window */
+      char number[NP_VALUE_CAPACITY];
+      if (np_value_number(line, radix ? radix : '.', false, number, sizeof number) && typed + strlen(number) < sizeof plan.typed) {
+        strcpy(plan.typed + typed, number);
+        typed += strlen(number) + 1;
+        plan.ends[plan.count - 1] = true;
+      }
+    }
     plan.values++;
     p = end;
     if (*p == '\r') p++;

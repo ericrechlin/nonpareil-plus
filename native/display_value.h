@@ -20,6 +20,8 @@ typedef struct {
   size_t lead; /* the first keys, which end a number still being keyed in */
   bool alpha, text;
   int keys[NP_PASTE_MAX_KEYS]; /* physical key taps, or HP-75C text characters */
+  bool ends[NP_PASTE_MAX_KEYS]; /* this key is the last one of a number, which the display then shows */
+  char typed[NP_PASTE_MAX_KEYS + 1]; /* these numbers, each with its 0 */
 } np_paste_keys;
 /* Numeric stack entries use ENTER only between values. A number still being
    keyed in is ended first and stays in Y. HP-75C text is one
@@ -30,6 +32,8 @@ typedef struct {
    whole plan synchronously or call sim_start to defeat a debugger pause. */
 bool np_paste_plan(np_app *app, const char *text, np_paste_keys *out,
                    char *error, size_t error_size);
+/* Whether the display shows the number just keyed in; true too when it shows no number at all. */
+bool np_paste_shown(np_app *app, const char *typed);
 /* The HP-75C ROM has finished the previous key and is ready to edit its line. */
 bool np_paste_text_ready(np_app *app);
 #endif

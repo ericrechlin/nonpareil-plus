@@ -18,6 +18,7 @@ static inline const char *np_browser_paste(np_app *a, const char *text) {
 
   unsigned deadline = 2000 + 200 * (unsigned)paste.plan.count;
   if (deadline < 6000) deadline = 6000;
+  if (a->speed_ratio > 0 && a->speed_ratio < 1) deadline = (unsigned)(deadline / a->speed_ratio);
   for (unsigned ms = 0; ms < deadline; ms += 20) {
     int result = np_wp_tick(&paste, a, 0, ms);
     if (result == NP_WP_COMPLETE) return "";

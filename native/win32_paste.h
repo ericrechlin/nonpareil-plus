@@ -13,7 +13,7 @@
 typedef struct {
   np_paste_keys plan;
   uint64_t generation,phase_cycles,phase_time,last_cycles,started;
-  size_t next;
+  size_t next,typed; /* the key, and the number in plan.typed, to come */
   bool active,down,gap;
   /* Pacing (set by np_wp_begin): minimum emulated cycles per key hold and
      per gap, and the wall-clock dwell after which a sleeping CPU (no cycle
@@ -39,17 +39,17 @@ static bool np_wp_begin(np_win_paste *p,np_app *a,const char *text,uint64_t gene
   np_paste_keys candidate;
   if(!np_paste_plan(a,text,&candidate,error,size))return false;
   memset(p,0,sizeof *p);p->plan=candidate;p->generation=generation;p->started=p->phase_time=now;p->active=true;
-  /* Pacing measured in tests/win32_paste_timing.c. Classic and
-     Woodstock firmware never sleeps and recognises a key within 12 cycles:
-     hold and gap 100 cycles (over 8x margin), then the gap also waits for the
-     display to settle. Nut and Voyager CPUs sleep when the firmware is done:
-     the gap waits for that idle state, which needs no cycle threshold; the
-     hold keeps 200 cycles. Idle means one 32 ms dwell without CPU progress. */
+  /* Pacing measured with tests/paste_exact.c --pace, all digits, point, sign
+     and exponent at many moments. The LED calculators never sleep: from one
+     key to the next they need up to 250 cycles, the HP-65 up to 350, and get
+     twice that; then the gap also waits for the display to settle. Nut and
+     Voyager CPUs sleep when the firmware is done: the gap waits for that idle
+     state, which needs no cycle threshold; the hold keeps 200 cycles. Idle
+     means one 32 ms dwell without CPU progress. */
   int platform=calcdef_get_platform(sim_get_calcdef(a->sim));
   p->sleeps=platform==PLATFORM_COCONUT||platform==PLATFORM_VOYAGER;
   p->hold_cycles=p->sleeps?200:100;p->dwell_ms=32;
-  /* The HP-65 drops keys after a gap of 100 cycles, and none after 200. */
-  p->gap_cycles=!strcmp(a->kml->model,"65")?400:p->hold_cycles;
+  p->gap_cycles=p->sleeps?200:!strcmp(a->kml->model,"65")?600:400;
   return true; /* No input is delivered until a subsequent timer tick. */
 }
 /* Check only at settled key boundaries: firmware may blank the LCD while
@@ -134,6 +134,17 @@ static int np_wp_tick(np_win_paste *p,np_app *a,uint64_t generation,uint64_t now
       /* The last key completes once settled or at the bound; any other
          key in the wrong mode cancels the rest. */
       if(p->next<p->plan.count){np_wp_cancel(p,a,"Calculator mode or display changed.");return NP_WP_CANCELLED;}
+    } else if(p->plan.ends[p->next-1]) {
+      /* The number is read back, so that a digit that was lost is not taken for granted. */
+      const char *typed=p->plan.typed+p->typed;
+      if(!np_paste_shown(a,typed)) {
+        if(elapsed<NP_WP_SETTLE_CYCLES&&!idle)return NP_WP_ACTIVE;
+        char why[sizeof p->reason];const char *shown=np_display_text(a);
+        while(*shown==' ')shown++;
+        snprintf(why,sizeof why,"The calculator shows %.40s, not %.80s. Clear it and paste again.",shown,typed);
+        np_wp_cancel(p,a,why);return NP_WP_CANCELLED;
+      }
+      p->typed+=strlen(typed)+1;
     }
     p->gap=false;
   }
