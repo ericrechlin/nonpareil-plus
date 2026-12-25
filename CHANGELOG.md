@@ -4,10 +4,10 @@
 
 Everything saved with 1.0 opens.
 
-- **Paste enters numbers correctly.** On the HP-25, 25C, 33C, 33E, 34C and 67, a digit, the point or a part of the exponent could be lost. Paste now types more slowly, and on every model it compares the display with the number and tells you when they differ.
-- **Windows and Linux: a new calculator no longer replaces a saved one.** On Linux, with Auto Save On Exit or Auto Save Files on, answering No to "Resume from its latest saved state?" saved the new, empty calculator over the old one. On Windows this happened when the same calculator was started new again without closing the program. What was saved before is now kept as a file of its own, and File > Open State opens it.
+- **Paste enters numbers correctly.** On the HP-25, 25C, 33C, 33E, 34C and 67, a digit, the point or a part of the exponent could be dropped without a message. Paste now types more slowly, and on every model it compares the display with the number and tells you when they differ.
+- **Windows and Linux: a new calculator no longer replaces a saved one.** On Linux, with Auto Save On Exit or Auto Save Files on, answering No to "Resume from its latest saved state?" saved the new, empty calculator over the old one, and with only Auto Save Files on, starting and closing the program was enough. On Windows this happened when the same calculator was started new again without closing the program. What was saved before is now kept as a file of its own, and File > Open State opens it.
 - **Linux: Auto Save On Exit says when it cannot save**, and the window stays open. An almost full disk no longer empties the settings.
-- **Web and Nonpareil-Lite: the HP-75C's disc and the HP-97's paper are kept** when the page is closed right after they changed.
+- **Web and Nonpareil-Lite: a file copied to an HP-75C disk is kept**, and so is the HP-97's paper, when the page is closed right after. Before, closing within two seconds lost it.
 - **Nonpareil-Lite: a saved calculator that cannot be opened is no longer overwritten.** You are told, and can save it as a file, now also in the web page and on Android.
 - **Paste ends a number that is still being keyed in.** Its digits used to be added to that number. The number now stays in Y, and the pasted one is in X. The HP-01 has no stack, and says that the number must be finished first.
 - **Web: Open state keeps what it replaces**, also when an older file of the same calculator is opened.
