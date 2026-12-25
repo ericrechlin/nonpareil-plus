@@ -7,6 +7,7 @@
 #include <commdlg.h>
 #include <shellapi.h>
 #include <shlobj.h>
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -97,6 +98,7 @@ static BOOL WINAPI choose_open(OPENFILENAMEA *dialog) {
   return TRUE;
 }
 #define GetOpenFileNameA choose_open
+static int close_save_errors;
 static int rotate_dialogs;
 /* Load Program's messages (the result, and Replace?, answered No) */
 static char load_result[1024];
@@ -146,6 +148,10 @@ static int audit_dialog(HWND w, const char *text, const char *title, UINT flags)
     recent_warnings++;
     return IDOK;
   }
+  if (!strcmp(scenario, "close-question-25") && !strcmp(title, "Save state") && strstr(text, "Cannot save state.")) {
+    close_save_errors++;
+    return IDOK;
+  }
   if (!strcmp(title, "Autosave") && strstr(text, "operation was cancelled")) {
     cancellation_seen++;
     return IDOK;
@@ -183,7 +189,9 @@ static int audit_dialog(HWND w, const char *text, const char *title, UINT flags)
 
 /* Pick a disposable sibling file in the card export dialog. */
 static char export_path[MAX_PATH];
+static bool export_cancelled;   /* Cancel in that dialog */
 static BOOL WINAPI choose_export(OPENFILENAMEA *dialog) {
+  if (export_cancelled) return FALSE;
   require(*export_path && strlen(export_path) < dialog->nMaxFile, "test export destination");
   strcpy(dialog->lpstrFile,export_path);
   return TRUE;
@@ -410,7 +418,7 @@ static LSTATUS fixture_set(HKEY key,const char *name,DWORD reserved,DWORD type,c
 static int prepared_tree_case(void) {
   static const char *const names[] = {"named-variant", "modules-choose", "calculator-question-41", "modules-open",
     "paper-kept", "module-browser", "module-rom", "startup-responsive", "state-other-35", "state-replaced", "recent-resume", "state-argument",
-    "fresh-start"};
+    "fresh-start", "change-question-25", "running-change-41"};
   for (unsigned i = 0; i < sizeof names / sizeof *names; i++) if (!strcmp(scenario,names[i])) return 1;
   return 0;
 }
@@ -498,6 +506,15 @@ static size_t review_fwrite(const void *bytes, size_t size, size_t count, FILE *
   return fwrite(bytes, size, disk_full ? count / 2 : count, file);
 }
 #define fwrite review_fwrite
+/* Don't Save, whenever another calculator takes the place of a changed one, but where the question itself is tested. */
+static INT_PTR CALLBACK changes_ask_dialog(HWND, UINT, WPARAM, LPARAM);
+static bool changes_answered;
+static INT_PTR review_dialog_box(HINSTANCE module, LPCDLGTEMPLATEA dialog, HWND owner, DLGPROC proc, LPARAM lp) {
+  if (proc == changes_ask_dialog && !changes_answered) return IDNO;
+  return DialogBoxIndirectParamA(module, dialog, owner, proc, lp);
+}
+#undef DialogBoxIndirectParamA
+#define DialogBoxIndirectParamA review_dialog_box
 #include "../native/win32.c"
 #undef fwrite
 static char live_title[128];
@@ -881,6 +898,26 @@ static int fresh_start(HWND w) {
   kept_with(NULL, NULL, &count);
   printf("the same contents: %d kept before, %d after%s\n", was, count, saved && count == was ? "" : ": WRONG");
   failures += !saved || count != was;
+  /* Saved while it starts and runs by itself: it is unused all the same. */
+  static const char *const starts[] = {"41cx-adaptive", "75c-adaptive"};
+  for (int i = 0; i < 2; i++) {
+    char face[160], copy[4400];
+    snprintf(face, sizeof face, "build/all-calculators/%s/%.*s.kml", starts[i], (int)strcspn(starts[i], "-"), starts[i]);
+    require(load(w,face), "the calculator that starts slowly");
+    np_set_changed(app, true);
+    require(autosave_save(w, true) && autosave_path(own, sizeof own), "it is saved");
+    snprintf(copy, sizeof copy, "%s.copy", own);
+    require(CopyFileA(own, copy, FALSE) && load(w,"build/all-calculators/35-adaptive/35.kml"), "a copy, then the HP-35");
+    window_settings.flags = (window_settings.flags & ~NP_WS_KNOWN_RESUME) | NP_WS_KNOWN_FRESH;
+    recent_pick(w, starts[i]);
+    bool changed = false;
+    for (int k = 0; k < 10; k++) { autosave_save(w, true); changed = changed || np_changed(app); np_tick(app, 0.05); }
+    autosave_save(w, true);
+    bool same = files_equal(own, copy);
+    printf("%s, saved while it starts: %s, %s\n", starts[i], changed ? "changed: WRONG" : "unused", same ? "nothing written" : "written over: WRONG");
+    failures += changed || !same;
+    DeleteFileA(copy);
+  }
   *strrchr(own, '\\') = 0;
   autosave_tell_kept(w); /* the next start */
   autosave_tell_kept(w); /* and the one after it */
@@ -1950,6 +1987,169 @@ static int paper_question(HWND w) {
   SendMessage(w, WM_CLOSE, 0, 0);
   require(!IsWindow(w) && !asked_count && paper_size(path) == 9 * NP_PAPER_WIDTH, "closing the window writes it at once");
   puts("PASS the question about the paper");
+  return 0;
+}
+
+/* Closing the window after a change, with Auto Save On Exit off: Save, Don't Save or Cancel. */
+static int close_answer, close_asked;   /* 0: Escape */
+static HWND close_box;
+static VOID CALLBACK close_question_timer(HWND h, UINT msg, UINT_PTR id, DWORD now) {
+  (void)h; (void)msg; (void)id; (void)now;
+  HWND box = FindWindowA("#32770", "Save Changes");
+  if (!box || !GetDlgItem(box, IDNO)) { close_box = NULL; return; }
+  if (box == close_box) return;
+  close_box = box;
+  if (!close_asked++) {
+    static const struct { int id; const char *label; } buttons[] = {{IDYES, "Save..."}, {IDNO, "Don't Save"}, {IDCANCEL, "Cancel"}};
+    char label[80];
+    for (int i = 0; i < 3; i++) {
+      GetDlgItemTextA(box, buttons[i].id, label, sizeof label);
+      require(!strcmp(label, buttons[i].label), "the question's buttons");
+    }
+    require(LOWORD(SendMessageA(box, DM_GETDEFID, 0, 0)) == IDYES && GetFocus() == GetDlgItem(box, IDYES), "Save is the default");
+    save_screen(!strcmp(scenario, "change-question-25") ? "win-change-question" : "win-close-question", box, 0);
+  }
+  if (close_answer) PostMessageA(box, WM_COMMAND, MAKEWPARAM(close_answer, BN_CLICKED), (LPARAM)GetDlgItem(box, close_answer));
+  else PostMessageA(GetDlgItem(box, IDCANCEL), WM_KEYDOWN, VK_ESCAPE, 1);
+}
+static int close_with(HWND w, int answer) {
+  close_answer = answer;
+  close_asked = 0;
+  SendMessage(w, WM_CLOSE, 0, 0);
+  return close_asked;
+}
+static void close_run(int frames) {   /* as the window's timer does: one long step is cut short */
+  while (frames--) np_tick(app, 0.02);
+}
+static void close_key(int key) {
+  np_key(app, key, true);
+  close_run(10);
+  np_key(app, key, false);
+  close_run(25);
+}
+#include "running_41.h"
+/* Another calculator or a state file in the place of a changed calculator, with Auto Save Files off. */
+static bool shows(const char *text) {
+  close_run(10);
+  printf("the display: [%s], looked for %s\n", np_display_text(app), text);
+  return strstr(np_display_text(app), text) != NULL;
+}
+static int change_question(HWND w) {
+  static const char *const p25 = "build/all-calculators/25/25.kml", *const p35 = "build/all-calculators/35/35.kml";
+  char folder[MAX_PATH], seven[MAX_PATH + 40], other[MAX_PATH + 40], path[4096];
+  require(GetTempPathA(sizeof folder, folder) != 0, "a folder");
+  snprintf(seven, sizeof seven, "%.200s\\change-7.nst", folder);
+  snprintf(other, sizeof other, "%.200s\\change-35.nst", folder);
+  snprintf(export_path, sizeof export_path, "%.200s\\change-74.nst", folder);
+  window_settings.flags &= ~(NP_WS_AUTOSAVE | NP_WS_EXIT_SAVE);
+  np_app *second = np_open(p35);
+  for (int i = 0; second && i < 100; i++) np_tick(second, 0.02);
+  require(second && np_state_save(second, other), "a state of the HP-35");
+  np_close(second);
+  changes_answered = true;
+  SetTimer(NULL, 0, 30, close_question_timer);
+  close_run(50);   /* it drops a key while it starts */
+  close_key('7');
+  require(np_state_save(app, seven), "a state of the HP-25");
+  close_key('4');
+  np_app *mine = app;
+  close_answer = IDCANCEL;
+  close_asked = 0;
+  require(!load(w, p35) && app == mine && close_asked == 1, "Cancel keeps the calculator");
+  require(!settings_restore_state(w, seven) && app == mine && shows("74") && close_asked == 2, "Cancel: its own state is not opened");
+  require(!settings_restore_state(w, other) && app == mine && shows("74") && close_asked == 3, "Cancel: a state of the HP-35 is not opened");
+  close_answer = IDNO;
+  close_asked = 0;
+  require(settings_restore_state(w, seven) && shows("7") && !shows("74") && close_asked == 1, "Don't Save opens the state");
+  close_key('4');
+  close_answer = IDYES;
+  close_asked = 0;
+  require(settings_restore_state(w, other) && !strcmp(app->kml->model, "35") && close_asked == 1, "Save, then the HP-35: one question");
+  close_asked = 0;
+  require(load(w, p25) && !close_asked, "nothing changed: no question");
+  require(settings_restore_state(w, export_path) && shows("74") && !close_asked, "the saved file holds what was on the display");
+  close_key('1');
+  require(autosave_path(path, sizeof path), "a place for the save");
+  window_settings.flags |= NP_WS_EXIT_SAVE;
+  close_answer = IDCANCEL;
+  require(!load(w, p35) && close_asked == 1, "Auto Save On Exit saves only at the end: the question is asked");
+  window_settings.flags = (window_settings.flags & ~NP_WS_EXIT_SAVE) | NP_WS_AUTOSAVE;
+  close_asked = 0;
+  require(load(w, p35) && !close_asked && GetFileAttributesA(path) != INVALID_FILE_ATTRIBUTES, "Auto Save Files saves without a question");
+  puts("PASS the question when the calculator changes");
+  return 0;
+}
+/* A program that is running when another calculator comes, with Auto Save Files on: the save made for the change is of that moment. */
+static int running_change(HWND w) {
+  static const char *const p41 = "build/all-calculators/41cv/41cv.kml";
+  char path[4096];
+  window_settings.flags |= NP_WS_AUTOSAVE;
+  require(!strcmp(app->kml->model, "41cv") && autosave_path(path, sizeof path), "the HP-41CV is open");
+  close_run(50);   /* it drops a key while it starts */
+  require(running_41_start(app), "a program runs on the HP-41CV");
+  require(autosave_save(w, false), "a save while it counts");
+  close_run(750);
+  const double before = running_41_count(app);
+  require(load(w, "build/all-calculators/35/35.kml"), "the HP-35 opens");
+  const double saved = running_41_saved(np_open(p41), path);
+  require(settings_restore_state(w, path) && !strcmp(app->kml->model, "41cv"), "the running HP-41CV comes back");
+  const double back = running_41_count(app);
+  close_run(150);
+  require(running_41_goes_on(before, saved, back, running_41_count(app)), "the running HP-41CV comes back as it was");
+  puts("PASS a running program when the calculator changes");
+  return 0;
+}
+static int close_question(HWND w) {
+  changes_answered = true;
+  require(!(window_settings.flags & NP_WS_EXIT_SAVE), "Auto Save On Exit starts off");
+  if (!close_box) SetTimer(NULL, 0, 30, close_question_timer);
+  close_asked = 0;
+  require(changes_may_go(w, true) && !close_asked, "a calculator just opened: no question");
+  close_run(50);   /* it drops a key while it starts */
+  close_key('7');
+  if (!strcmp(scenario, "close-dont-save-25")) {
+    require(close_with(w, IDNO) == 1 && !IsWindow(w), "Don't Save closes the window");
+    puts("PASS Don't Save");
+    return 0;
+  }
+  if (!strcmp(scenario, "close-exit-save-25")) {
+    char path[4096];
+    require(autosave_path(path, sizeof path), "a place for the save");
+    window_settings.flags |= NP_WS_EXIT_SAVE;
+    require(!close_with(w, IDCANCEL) && !IsWindow(w) && GetFileAttributesA(path) != INVALID_FILE_ATTRIBUTES, "Auto Save On Exit saves without a question");
+    puts("PASS Auto Save On Exit");
+    return 0;
+  }
+  np_app *mine = app;
+  require(close_with(w, IDCANCEL) == 1 && IsWindow(w) && app == mine, "Cancel keeps the window");
+  require(close_with(w, 0) == 1 && IsWindow(w) && app == mine, "Escape keeps the window");
+  close_asked = 0;
+  SendMessage(w, WM_QUERYENDSESSION, 0, 0);
+  SendMessage(w, WM_ENDSESSION, TRUE, 0);
+  require(!close_asked && app == mine, "no question at the end of the session");
+  export_cancelled = true;
+  require(close_with(w, IDYES) == 1 && IsWindow(w), "no file chosen keeps the window");
+  export_cancelled = false;
+  char folder[MAX_PATH];
+  require(GetTempPathA(sizeof folder, folder) != 0, "a folder");
+  snprintf(export_path, sizeof export_path, "%.200s\\no-such-folder\\25.nst", folder);
+  require(close_with(w, IDYES) == 1 && IsWindow(w) && close_save_errors == 1, "a save that fails says so and keeps the window");
+  require(autosave_save(w, false), "Auto Save Files");
+  close_asked = 0;
+  require(changes_may_go(w, true) && !close_asked, "saved a moment ago: no question");
+  close_key('4');
+  snprintf(export_path, sizeof export_path, "%.200s\\close-25.nst", folder);
+  char shown[128];
+  snprintf(shown, sizeof shown, "%s", np_display_text(app));
+  printf("the display: [%s]\n", shown);
+  require(strstr(shown, "74") != NULL, "74 is on the display");
+  require(close_with(w, IDYES) == 1 && !IsWindow(w), "Save closes the window");
+  np_app *again = np_open("build/all-calculators/25/25.kml");
+  require(again && np_state_restore(again, export_path), "the file opens");
+  for (int i = 0; i < 10; i++) np_tick(again, 0.02);
+  require(!strcmp(np_display_text(again), shown), "the file holds what was on the display");
+  np_close(again);
+  puts("PASS the question at close");
   return 0;
 }
 
@@ -5110,6 +5310,11 @@ static const struct review_case {
   {"modules-open",L"build/all-calculators/41cv-adaptive/41cv.kml",modules_open},
   {"paper-kept",L"build/all-calculators/41cv/41cv.kml",paper_kept},
   {"paper-question-97",L"build/all-calculators/97/97.kml",paper_question},
+  {"close-question-25",L"build/all-calculators/25/25.kml",close_question},
+  {"change-question-25",L"build/all-calculators/25/25.kml",change_question},
+  {"running-change-41",L"build/all-calculators/41cv/41cv.kml",running_change},
+  {"close-dont-save-25",L"build/all-calculators/25/25.kml",close_question},
+  {"close-exit-save-25",L"build/all-calculators/25/25.kml",close_question},
   {"paper-folder-97",L"build/all-calculators/97/97.kml",paper_folder},
   {"module-browser",L"build/all-calculators/41cv/41cv.kml",module_browser_case},
   {"module-rom",L"build/all-calculators/41cv/41cv.kml",module_rom_case},

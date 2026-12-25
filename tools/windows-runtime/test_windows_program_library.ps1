@@ -138,7 +138,12 @@ try {
    } else { Shot $window ($m+'-program-library.png') }
    [ProgramLibraryUI]::SendMessage($window,$WM_CLOSE,[IntPtr]::Zero,[IntPtr]::Zero)|Out-Null
   }
-  [ProgramLibraryUI]::SendMessage($main,$WM_CLOSE,[IntPtr]::Zero,[IntPtr]::Zero)|Out-Null
+  [ProgramLibraryUI]::PostMessage($main,$WM_CLOSE,[IntPtr]::Zero,[IntPtr]::Zero)|Out-Null
+  # A program that was loaded is a change: Don't Save.
+  $end=[DateTime]::UtcNow.AddSeconds(5)
+  while(!$process.HasExited -and [DateTime]::UtcNow -lt $end){
+   foreach($h in [ProgramLibraryUI]::Windows($process.Id)){if([ProgramLibraryUI]::Class($h) -eq '#32770' -and [ProgramLibraryUI]::Text($h) -eq 'Save Changes'){Press $h 7}}
+   Start-Sleep -Milliseconds 200}
   $process.WaitForExit(5000)|Out-Null;Assert $process.HasExited ('Own calculator '+$m+' did not close')
   $results.models+=$record
   Write-Output ('PASS '+$m+': '+$(if($record.menu){$record.status}else{'no Program Library (not a loader model)'}))

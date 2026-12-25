@@ -1,7 +1,9 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
-/* np_changed: no calculator is changed by itself after it was opened, each is by a key, a value or a state. */
+/* np_changed, what the question at close goes by, and np_used: no calculator changes by itself after it was opened, each does by a key. */
 #include "app.h"
 #include "memory_edit.h"
+#include "program_loader.h"
+#include "running_41.h"
 #include <dirent.h>
 #include <stdio.h>
 #include <string.h>
@@ -30,6 +32,13 @@ static bool face(const char *assets, const char *folder, const char *file) {
   np_app *a = np_open_rom(kml, rom);
   if (!a) { check(false, folder, np_open_error()); return true; }
   check(!np_changed(a), folder, "changed as it opens");
+  bool unused = true;
+  for (int i = 0; i < 20; i++) {   /* the save of every minute can come while it starts */
+    np_set_saved(a);
+    unused = unused && !np_changed(a) && !np_used(a);
+    run(a, 0.1);
+  }
+  check(unused, folder, "used after a save while it starts");
   np_clocks_activated(a);   /* the HP-41CX and the HP-75 take the computer's time */
   run(a, 8);                /* the HP-75 is given its clock and its display meanwhile */
   check(!np_changed(a), folder, "changed by itself");
@@ -37,15 +46,95 @@ static bool face(const char *assets, const char *folder, const char *file) {
   run(a, 0.2);
   np_key(a, '2', false);
   run(a, 0.5);
-  check(np_changed(a), folder, "not changed by a key");
+  check(np_changed(a) && np_used(a), folder, "not changed by a key");
   check(np_state_save(a, file) && np_changed(a), folder, "a save the user did not ask for counts");
+  np_set_saved(a);
   np_release(a);
-  np_set_changed(a, false);
-  run(a, 1);
-  check(!np_changed(a), folder, "changed by itself later");
-  check(np_state_restore(a, file) && np_changed(a), folder, "a state opened does not count");
+  bool still = true;
+  for (int i = 0; i < 150; i++) { np_tick(a, 0.0207); still = still && !np_changed(a); }
+  check(still, folder, "changed after the save");
+  check(np_used(a), folder, "not used after a key and a save");
   np_close(a);
   return true;
+}
+
+static void type(np_app *a, const char *text) {
+  for (; *text; text++) {
+    np_key(a, *text, true);
+    run(a, 0.1);
+    np_key(a, *text, false);
+    run(a, 0.3);
+  }
+}
+static np_app *model(const char *assets, const char *id) {
+  char kml[2048], rom[2048];
+  snprintf(kml, sizeof kml, "%s/faceplates/%s-adaptive/%s.kml", assets, id, id);
+  snprintf(rom, sizeof rom, "%s/calculators/%s/%s.ncd", assets, id, id);
+  np_app *a = np_open_rom(kml, rom);
+  check(a != NULL, id, a ? "" : np_open_error());
+  if (a) run(a, 3);
+  return a;
+}
+/* A program that counts goes on after the save, and in the file: no key is pressed, and the calculator is changed. */
+static void counts(const char *assets, const char *id, const char *file) {
+  np_app *a = model(assets, id);
+  if (!a) return;
+  if (np_is_hp75(a)) {
+    type(a, "10 A=A+1\r20 GOTO 10\r");
+    type(a, "RUN\r");
+  } else {
+    static np_program program;
+    static np_prog_report loaded;
+    static np_script_report started;
+    np_prog_options options = {.clear = true};
+    char text[160], why[256] = "";
+    if (!strcmp(id, "15c") && !np_display_text(a)[strspn(np_display_text(a), " ")]) type(a, "\033");   /* ON */
+    type(a, "\b\b");
+    snprintf(text, sizeof text, "model: %s\nLBL 1\n1\n+\nGTO 1\n", id);
+    check(np_program_read_listing(strchr(text, '\n') + 1, id, false, &program, why, sizeof why), id, why);
+    np_program_load(a, &program, &options, &loaded);
+    check(loaded.status == NP_PROG_OK, id, loaded.message);
+    snprintf(text, sizeof text, "model: %s\nkeys: GTO 1 R/S\n", id);
+    np_script_run(a, text, &started);
+    check(started.status == NP_PROG_OK, id, started.message);
+  }
+  run(a, 2);
+  check(np_state_save(a, file), id, "no state");
+  np_set_saved(a);
+  run(a, 5);
+  check(np_changed(a), id, "a program that runs on after the save does not count");
+  np_app *b = model(assets, id);
+  if (b) {
+    check(np_state_restore(b, file), id, "the state does not open");
+    np_set_saved(b);
+    run(b, 5);
+    check(np_changed(b), id, "a program that runs on in a state just opened does not count");
+    np_close(b);
+  }
+  if (!np_is_hp75(a)) {
+    type(a, "r");   /* R/S stops it */
+    run(a, 3);
+    np_set_saved(a);
+    run(a, 3);
+    check(!np_changed(a), id, "changed after the program was stopped and saved");
+  }
+  np_close(a);
+}
+
+static void counts_41(const char *assets, const char *file) {
+  np_app *a = model(assets, "41cv"), *b = model(assets, "41cv");
+  if (!a || !b) return;
+  check(running_41_start(a), "41cv", "no program runs");
+  run(a, 15);
+  const double before = running_41_count(a);
+  check(np_state_save_auto(a, file), "41cv", "no state");
+  const double saved = running_41_saved(model(assets, "41cv"), file);
+  check(np_state_restore(b, file), "41cv", "the state does not open");
+  const double back = running_41_count(b);
+  run(b, 3);
+  check(running_41_goes_on(before, saved, back, running_41_count(b)), "41cv", "a running program does not go on in the file");
+  np_close(a);
+  np_close(b);
 }
 
 int main(int argc, char **argv) {
@@ -60,6 +149,11 @@ int main(int argc, char **argv) {
     if (e->d_name[0] != '.' && face(argv[1], e->d_name, argv[2])) faces++;
   if (dir) closedir(dir);
   check(faces >= 37, "faceplates", "fewer than the 37 calculators");
+
+  static const char *const programs[] = {"19c", "67", "34c", "15c", "75c"};
+  for (unsigned i = 0; i < sizeof programs / sizeof *programs; i++) counts(argv[1], programs[i], argv[2]);
+
+  counts_41(argv[1], argv[2]);
 
   char kml[2048], rom[2048];
   snprintf(kml, sizeof kml, "%s/faceplates/41cx-adaptive/41cx.kml", argv[1]);

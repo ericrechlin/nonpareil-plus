@@ -231,6 +231,58 @@ static bool paper_save_elsewhere(HWND w) {
   if(!ok)MessageBoxA(w,"No paper to export, or the file could not be written.","Printer",MB_ICONERROR);
   return ok;
 }
+/* Closing the window without Auto Save On Exit, or another calculator or state in its place, after a change that is in
+   no file. lp: whether the window closes. */
+static INT_PTR CALLBACK changes_ask_dialog(HWND d,UINT msg,WPARAM wp,LPARAM lp) {
+  if(msg==WM_INITDIALOG) {
+    char name[64],text[400];
+    SetWindowTextA(d,"Save Changes");
+    SetWindowPos(d,NULL,0,0,436,196,SWP_NOMOVE|SWP_NOZORDER|SWP_NOACTIVATE);
+    keeper_model_name(app,name,sizeof name);
+    snprintf(text,sizeof text,"Do you want to save the changes to the %s?\n\n"
+             "If you don't save, its programs and data are lost.\n\n"
+             "Settings > General > %s saves without asking.",name,lp?"Auto Save On Exit":"Auto Save Files");
+    modules_control(d,"STATIC",text,SS_EDITCONTROL|SS_NOPREFIX,16,14,400,96,0);
+    HWND save=modules_control(d,"BUTTON","Save...",BS_DEFPUSHBUTTON|WS_TABSTOP,96,122,100,28,IDYES);
+    modules_control(d,"BUTTON","Don't Save",WS_TABSTOP,204,122,100,28,IDNO);
+    modules_control(d,"BUTTON","Cancel",WS_TABSTOP,312,122,100,28,IDCANCEL);
+    tool_scale(d);
+    SendMessage(d,DM_SETDEFID,IDYES,0);SetFocus(save);
+    return FALSE;
+  }
+  if(msg==WM_COMMAND&&HIWORD(wp)==BN_CLICKED&&(LOWORD(wp)==IDYES||LOWORD(wp)==IDNO||LOWORD(wp)==IDCANCEL)) {
+    EndDialog(d,LOWORD(wp));
+    return TRUE;
+  }
+  return FALSE;
+}
+/* False: the calculator stays. Save asks for the file, and a save that is cancelled or fails keeps the calculator too.
+   changes_settled: answered for the state file being opened, which may open its calculator next.
+   Not closing: autosave_checkpoint came just before. With Auto Save Files on its file is of this moment, also while a
+   program is running; a companion's file is not offered again. */
+static bool changes_settled;
+static bool changes_may_go(HWND w,bool closing) {
+  static bool asking;
+  if(asking)return false;
+  if(changes_settled&&!closing)return true;
+  if(!closing&&(window_settings.flags&NP_WS_AUTOSAVE)&&!companion)return true;
+  if(!np_changed(app))return true;
+  struct { DLGTEMPLATE t; WORD menu,cls,title; } tpl={{0},0,0,0};
+  tpl.t.style=DS_MODALFRAME|DS_CENTER|WS_POPUP|WS_CAPTION|WS_SYSMENU;
+  tpl.t.cx=218;tpl.t.cy=92;
+  const unsigned asked=calculator_number;
+  asking=true;
+  int answer=(int)DialogBoxIndirectParamA(GetModuleHandle(NULL),&tpl.t,w,changes_ask_dialog,closing);
+  bool go=false;
+  if(asked==calculator_number) {
+    char path[4096];
+    snprintf(path,sizeof path,"%s.nst",app->kml->model);
+    go=answer==IDNO||(answer==IDYES&&state_save_as(w,path));
+  }
+  asking=false;
+  last_tick=GetTickCount64();
+  return go;
+}
 /* Before the calculator is closed or changed: its paper is saved, or the user is asked. False: stay with it. */
 static bool paper_may_go(HWND w) {
   static bool asking;
@@ -320,7 +372,7 @@ static bool files_equal(const char *one,const char *other) {
 static bool autosave_write(const char *path,bool automatic) {
   char kept[4200]="";bool noted=true;
   if(autosave_not_own&&GetFileAttributesA(path)!=INVALID_FILE_ATTRIBUTES) {
-    if(!np_changed(app))return true;
+    if(!np_used(app))return true;
     autosave_newest_kept(kept,sizeof kept);
     if(*kept&&files_equal(path,kept))*kept=0;
     else {
@@ -365,7 +417,11 @@ static void autosave_tell_kept(HWND w) {
 static bool autosave_save(HWND w,bool cancellable) {
   if(!app)return true;
   char path[4096];bool ok=(!cancellable||app->pressed==NP_NO_KEY)&&autosave_path(path,sizeof path)&&autosave_write(path,true);
-  if(ok){autosave_error_shown=false;return true;}
+  if(ok) {
+    autosave_error_shown=false;
+    if(!companion)np_set_saved(app);   /* a companion's file is not offered again: the question at close stays */
+    return true;
+  }
   if(cancellable||!autosave_error_shown) {
     autosave_error_shown=true;
     MessageBoxA(w,cancellable?
@@ -447,11 +503,11 @@ static void replaced_prune(const char *model,HANDLE opened) {
   }
 }
 /* A state of another calculator opens that one. */
-static bool settings_restore_state(HWND w,const char *selected_path) {
+static bool state_restore_from(HWND w,const char *selected_path) {
   clipboard_cancel(w,false);
   HANDLE selected=CreateFileA(selected_path,GENERIC_READ,FILE_SHARE_READ,NULL,OPEN_EXISTING,0,NULL);
   if(selected==INVALID_HANDLE_VALUE){MessageBoxA(w,"Cannot read and protect the selected state. Restore was cancelled.","Restore state",MB_OK|MB_ICONERROR);return false;}
-  bool checkpoint=true;
+  bool checkpoint=true,aside=false;
   if(app&&(window_settings.flags&NP_WS_AUTOSAVE)) {
     char normal[4096];
     if(autosave_path(normal,sizeof normal)&&settings_same_file(selected,normal)) {
@@ -467,13 +523,15 @@ static bool settings_restore_state(HWND w,const char *selected_path) {
         CloseHandle(reserve);
         checkpoint=app&&app->pressed==NP_NO_KEY&&!app->card_busy&&np_state_save(app,alternate);
         if(!checkpoint)DeleteFileA(alternate); /* Only our newly reserved file. */
+        aside=checkpoint;
       }
       if(!checkpoint)MessageBoxA(w,"Cannot save the outgoing calculator to a separate recovery snapshot. Restore was cancelled; the selected recovery file is unchanged.","Restore state",MB_OK|MB_ICONERROR);
     } else checkpoint=autosave_checkpoint(w,true);
   }
-  if(!checkpoint){CloseHandle(selected);return false;}
+  if(!checkpoint||(!aside&&!changes_may_go(w,false))){CloseHandle(selected);return false;}
+  changes_settled=true;
   bool ok=false;
-  if(app){np_release(app);ok=np_state_restore(app,selected_path);}
+  if(app){np_release(app);ok=np_state_restore(app,selected_path);if(ok)np_set_saved(app);}
   char own[4096];
   if(ok&&autosave_path(own,sizeof own)&&settings_same_file(selected,own))autosave_not_own=false;
   if(!ok) {
@@ -500,6 +558,11 @@ static bool settings_restore_state(HWND w,const char *selected_path) {
                 "Restore state",MB_OK|MB_ICONERROR);
   }
   else {CloseHandle(selected);state_notice(w,"Restore state");}
+  return ok;
+}
+static bool settings_restore_state(HWND w,const char *selected_path) {
+  bool ok=state_restore_from(w,selected_path);
+  changes_settled=false;
   return ok;
 }
 /* Choose Calculator resumes a model's latest saved state.

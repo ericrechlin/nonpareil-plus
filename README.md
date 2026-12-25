@@ -158,17 +158,24 @@ of each program so that they form a loop.
 [HP-65 program cards](doc/package/doc/hp65-cards.md) describes the card files and how to make
 your own card library.
 
+On Windows and Linux, closing the window after a change asks whether to save it,
+and so does opening another calculator or a state file. In Settings,
+**Auto Save On Exit** saves without asking when the window closes, and
+**Auto Save Files** when another calculator takes its place.
+
 Saved states preserve calculator memory and firmware
 selection. In the browser, export a state file to keep a portable copy.
 A state file (`.nst`) opens on Windows, Linux, macOS, Android and in the browser,
 whichever of them saved it, and brings its calculator to the front. The
 printed paper is a file of its own and does not travel in the state file.
-When a state file opens another calculator, what that calculator held before is
-kept, the newest five of each: on Windows, Linux and macOS as `MODEL-saved-TIME.nst` in
-the folder of the automatic saves (`%LOCALAPPDATA%\NonpareilPlus\Autosave`, or
-`autosave` in the application's data folder), which Open State opens; in the
-browser and on Android, Open state lists them.
-On Windows and Linux a calculator that is started new does not replace what was
+When a state file opens another calculator, the last automatic save of that
+calculator is kept, the newest five of each. In the browser and on Android,
+Open state lists them. On Windows, Linux and macOS there are automatic saves once
+**Auto Save Files** or **Auto Save On Exit** is turned on; the ones kept are
+called `MODEL-saved-TIME.nst`, in the folder of the automatic saves
+(`%LOCALAPPDATA%\NonpareilPlus\Autosave`, or `autosave` in the application's
+data folder), and Open State opens them.
+On Windows, Linux and macOS a calculator that is started new does not replace what was
 saved before: that is kept beside it as `MODEL-kept-TIME.nst`, which Open State
 opens and the program never deletes.
 

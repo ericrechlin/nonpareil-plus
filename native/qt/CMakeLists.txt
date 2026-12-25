@@ -42,7 +42,7 @@ endif()
 
 # Headless tests (QT_QPA_PLATFORM=offscreen): they open a calculator, press keys and look at the display
 # and at a face render.
-add_executable(npq-ui-test ${CMAKE_SOURCE_DIR}/tests/qt/ui_test.cpp)
+add_executable(npq-ui-test ${CMAKE_SOURCE_DIR}/tests/qt/ui_test.cpp ${CMAKE_SOURCE_DIR}/tests/qt/running_41.c)
 target_link_libraries(npq-ui-test PRIVATE npq_ui)
 target_compile_definitions(npq-ui-test PRIVATE NP_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 add_test(NAME qt-ui COMMAND npq-ui-test ${NP_QT_FACES})

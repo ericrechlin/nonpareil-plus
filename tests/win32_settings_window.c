@@ -19,6 +19,13 @@ static SHORT WINAPI test_key_state(int key) {
 }
 #define GetKeyState test_key_state
 #define WinMain np_settings_application_main
+/* Don't Save, whenever a state takes the place of a changed calculator: win32_review.c tests the question. */
+static INT_PTR CALLBACK changes_ask_dialog(HWND,UINT,WPARAM,LPARAM);
+static INT_PTR injected_dialog_box(HINSTANCE module,LPCDLGTEMPLATEA dialog,HWND owner,DLGPROC proc,LPARAM lp) {
+  return proc==changes_ask_dialog?IDNO:DialogBoxIndirectParamA(module,dialog,owner,proc,lp);
+}
+#undef DialogBoxIndirectParamA
+#define DialogBoxIndirectParamA injected_dialog_box
 #include "../native/win32.c"
 #undef WinMain
 #undef GetKeyState

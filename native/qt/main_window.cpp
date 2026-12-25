@@ -37,6 +37,7 @@
 #include <QCheckBox>
 #include <QStandardPaths>
 #include <QFontDatabase>
+#include <QScopedValueRollback>
 #include <QScreen>
 #include <QSaveFile>
 #include <QFormLayout>
@@ -134,7 +135,7 @@ MainWindow::MainWindow(const QString &facesRoot, QWidget *parent)
                                            npq_speed_value(npq_speed_default())).toDouble();
     npq_set_speed(face_->app(), on && chosen != 0 ? 16.0 : chosen);
   });
-  face_->mayClose = [this] { return paperMayGo(); };
+  face_->mayClose = [this] { return changesMayGo(false) && paperMayGo(); };
   connect(face_, &FaceWidget::closing, this, [this] { calculatorClosing_ = true; keepPaper(); if (option(NPQ_OPT_AUTOSAVE)) autosaveNow(); });   // another calculator takes this one's place
   npq_lp_set_keep_awake(settings().value("panamatik/disableSleep", false).toBool());
   npq_lp_set_guise(settings().value("panamatik/showKeys", true).toBool());
@@ -293,7 +294,7 @@ bool MainWindow::saveUnder(const QString &path, bool automatic) {
   QByteArray newest = bytes(newestKept());
   for (const QString &file : own) {
     if (!unopened_.contains(file) || QFileInfo(file).size() == 0) continue;
-    if (!npq_changed(face_->app())) return true;
+    if (!npq_used(face_->app())) return true;
     const QByteArray now = bytes(file);
     if (!now.isEmpty() && now == newest) continue;   // kept already
     newest = now;
@@ -431,6 +432,33 @@ bool MainWindow::paperMayGo() {
   }
 }
 
+// Closing the window without Auto Save On Exit, or changing the calculator without Auto Save Files, after a change that is in no
+// file. A save that is cancelled or fails keeps the calculator too.
+bool MainWindow::changesMayGo(bool closing, bool autosave) {
+  if (changesAsking_ || paperAsking_) return false;
+  if (changesSettled_ && !closing) return true;
+  npq_app *const a = face_->app();
+  if (!a || (closing && option(NPQ_OPT_EXIT_SAVE)) || !npq_changed(a)) return true;
+  // A program that is running stays a change, but the file is of this moment. A second window's file is not offered again.
+  if (!closing && autosave && option(NPQ_OPT_AUTOSAVE) && autosaveNow() && !companion_) return true;
+  const QString model = QString::fromUtf8(npq_model(a));
+  QMessageBox box(QMessageBox::Question, tr("Save Changes"),
+                  tr("Do you want to save the changes to the HP-%1?\n\nIf you don't save, its programs and data are lost.\n\n"
+                     "Settings > %2 saves without asking.").arg(model.toUpper(), closing ? tr("Auto Save On Exit") : tr("Auto Save Files")), QMessageBox::NoButton, this);
+  box.setObjectName("changesAsk");
+  QPushButton *save = box.addButton(tr("Save..."), QMessageBox::AcceptRole);
+  QPushButton *without = box.addButton(tr("Don't Save"), QMessageBox::DestructiveRole);
+  QPushButton *stay = box.addButton(QMessageBox::Cancel);
+  box.setDefaultButton(save);
+  box.setEscapeButton(stay);
+  changesAsking_ = true;
+  box.exec();
+  const bool saved = box.clickedButton() == save && face_->app() == a && !ended_ && saveStateAs(model + ".nst");
+  changesAsking_ = false;
+  if (face_->app() != a || ended_) return false;
+  return saved || box.clickedButton() == without;
+}
+
 void MainWindow::resumePaper() {
   keeperFollow();
   npq_app *a = face_->app();
@@ -456,7 +484,9 @@ void MainWindow::autosaveDue() {
 bool MainWindow::autosaveNow() {
   if (!face_->app() || !npq_save_ready(face_->app())) return false;
   const QString model = QString::fromUtf8(npq_model(face_->app()));
-  return saveUnder(companion_ ? companionPath(model) : autosavePath(model), true);
+  if (!saveUnder(companion_ ? companionPath(model) : autosavePath(model), true)) return false;
+  if (!companion_) npq_set_saved(face_->app());   // a companion's file is not offered again: the question at close stays
+  return true;
 }
 
 QString MainWindow::companionPath(const QString &model) const {
@@ -593,7 +623,7 @@ void MainWindow::keepForExit() {
 void MainWindow::closeEvent(QCloseEvent *e) {
   // The user closes it, not the end of the session (its close can come soon after it asked) or a signal: only then is there someone to ask.
   const bool ending = sessionEndAt_ >= 0 && clock_.elapsed() - sessionEndAt_ < 30000;
-  if ((e->spontaneous() || exitAsked_) && !ending && !(paperMayGo() && stateMayGo()) && !ended_) {
+  if ((e->spontaneous() || exitAsked_) && !ending && !(changesMayGo(true) && paperMayGo() && stateMayGo()) && !ended_) {
     exitAsked_ = false;
     e->ignore();
     return;
@@ -2286,7 +2316,7 @@ bool MainWindow::openLod(const QString &document) {
         const QString want = adaptive ? "/" + m + "-adaptive/" + m + ".kml" : "/" + m + "/" + m + ".kml";   // the model's own faces, not a variant
         if (!QString::fromUtf8(k->path).endsWith(want)) continue;
         npq_app *trial = npq_open(k->path);
-        if (trial && npq_hp41_import_lod(trial, document.toUtf8().constData())) { candidate = trial; skin = QString::fromUtf8(k->path); }
+        if (trial && npq_hp41_import_lod(trial, document.toUtf8().constData())) { candidate = trial; skin = QString::fromUtf8(k->path); npq_set_unchanged(trial); }
         else if (trial) npq_close(trial);
       }
     }
@@ -2363,6 +2393,8 @@ bool MainWindow::openDocument(const QString &path) {
   QString problem;
   if (path.endsWith(".lod", Qt::CaseInsensitive)) return openLod(path);   // a V41 configuration: its HP-41 opens with it, as on Windows
   if (path.endsWith(".nst", Qt::CaseInsensitive)) {
+    if (!changesMayGo(false, ownStateFile(path).isEmpty())) return false;   // Auto Save must not replace the file being opened
+    const QScopedValueRollback<bool> settled(changesSettled_, true);
     if (face_->app() && npq_state_restore(face_->app(), path.toUtf8().constData())) {
       tellLeftOut(tr("Open State"));
       programReplaced();
@@ -2571,14 +2603,22 @@ void MainWindow::openCalculatorDialog() {
   if (!path.isEmpty()) openDocument(path);
 }
 
-bool MainWindow::saveStateAs() {
-  if (!face_->app()) return false;
-  QString path = QFileDialog::getSaveFileName(this, tr("Save State As"), QString(), tr("Nonpareil state (*.nst)"));
-  if (path.isEmpty()) return false;
-  if (!path.endsWith(".nst", Qt::CaseInsensitive)) path += ".nst";
-  if (npq_state_save(face_->app(), path.toUtf8().constData())) return true;
-  error(tr("Save State"), tr("Cannot save the state. Check the path and the free space. The previous state file is kept."));
-  return false;
+bool MainWindow::saveStateAs(const QString &offered) {
+  npq_app *const a = face_->app();
+  if (!a) return false;
+  QString path = QFileDialog::getSaveFileName(this, tr("Save State As"), offered, tr("Nonpareil state (*.nst)"));
+  if (path.isEmpty() || face_->app() != a || ended_) return false;
+  if (!path.endsWith(".nst", Qt::CaseInsensitive)) {
+    path += ".nst";
+    if (!mayReplace(path)) return false;
+  }
+  if (!npq_state_save(a, path.toUtf8().constData())) {
+    error(tr("Save State"), tr("Cannot save the state. Check the path and the free space. The previous state file is kept."));
+    return false;
+  }
+  npq_set_saved(a);
+  if (!offered.isEmpty()) remember(path);   // saved while closing: the next start has it in Recent Calculators
+  return true;
 }
 
 void MainWindow::openState() {

@@ -97,7 +97,12 @@ function Launch($exe,$kml){
  do{Start-Sleep -Milliseconds 200;$main=[UI]::Windows($script:process.Id)|Where-Object {[UI]::Class($_) -eq 'NonpareilNative' -and [UI]::IsWindowVisible($_)}|Select-Object -First 1}until($main -or [DateTime]::UtcNow -gt $until)
  Assert ([bool]$main) 'main window';Wait-Painted $main -What 'launch'|Out-Null;return $main
 }
-function Close($main){[UI]::SendMessage($main,16,[IntPtr]::Zero,[IntPtr]::Zero)|Out-Null;$script:process.WaitForExit(5000)|Out-Null;if(!$script:process.HasExited){Stop-Process -Id $script:process.Id};$script:process=$null}
+function Close($main){ # a changed calculator asks: Don't Save
+ [UI]::PostMessage($main,16,[IntPtr]::Zero,[IntPtr]::Zero)|Out-Null;$end=[DateTime]::UtcNow.AddSeconds(5)
+ while(!$script:process.HasExited -and [DateTime]::UtcNow -lt $end){
+  foreach($h in [UI]::Windows($script:process.Id)){if([UI]::Class($h) -eq '#32770' -and [UI]::Text($h) -eq 'Save Changes'){[UI]::SendMessage($h,273,[IntPtr]7,[IntPtr]::Zero)|Out-Null}}
+  Start-Sleep -Milliseconds 200}
+ if(!$script:process.HasExited){Stop-Process -Id $script:process.Id};$script:process=$null}
 function Owned($class,$title){
  $until=[DateTime]::UtcNow.AddSeconds(6);$h=$null
  do{$h=[UI]::Windows($script:process.Id)|Where-Object {[UI]::Class($_) -eq $class -and [UI]::IsWindowVisible($_) -and (!$title -or [UI]::Text($_) -like $title)}|Select-Object -First 1;if(!$h){Start-Sleep -Milliseconds 100}}until($h -or [DateTime]::UtcNow -gt $until)

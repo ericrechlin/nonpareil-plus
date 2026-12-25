@@ -21,6 +21,8 @@ typedef struct {
 
 typedef struct np_app {
   sim_t *sim;
+  char *saved_registers;        /* see np_set_saved */
+  bool used;   /* np_used, from before the last np_set_changed or np_set_saved */
   struct _xmlNode *listing_notes;
   struct np_trace *trace;
   chip_t *card_chip, *printer_chip, *hpil_chip, *infrared_chip;
@@ -242,9 +244,17 @@ bool np_state_save_free(np_app *a, uint64_t now);
 /* Makes that save. What is held stays held here and is not down in the file. */
 bool np_state_save_auto(np_app *a, const char *path);
 /* Whether anything was done with the calculator since it was opened: a key, a card, a module, a value, a program or a
-   state (sim_changed in proc.h). A new calculator that only runs is unchanged. */
+   state (sim_changed in proc.h). A new calculator that only runs is unused. */
+bool np_used(const np_app *a);
+/* Whether the calculator was changed since it was opened or last saved, by the user (sim_changed in proc.h) or by a
+   program that was running then (np_set_saved). A new calculator is unchanged. The program that restores a state or
+   saves one for the user clears it: the core cannot tell such a save from a copy it makes for itself. */
 bool np_changed(const np_app *a);
 void np_set_changed(np_app *a, bool changed);
+/* The user has it in a file: saved just now, or opened from one. A program that is running goes on changing it without
+   another key. The HP-41, the Voyagers and the HP-75C tell that they are running, and stay changed. On the others the
+   registers are kept here and compared by np_changed. A calculator that is unused stays so. */
+void np_set_saved(np_app *a);
 /* Convert a MOD title to the UTF-8 representation used in state files. */
 char *np_state_module_title(const char *value);
 bool np_state_save_sim(sim_t *sim, const char *path);

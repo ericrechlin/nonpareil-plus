@@ -26,6 +26,7 @@ public class CardNamesUI {
  [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr h,StringBuilder b,int n);
  [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern IntPtr SendMessage(IntPtr h,uint m,IntPtr w,StringBuilder b);
  [DllImport("user32.dll")] public static extern IntPtr SendMessage(IntPtr h,uint m,IntPtr w,IntPtr l);
+ [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h,uint m,IntPtr w,IntPtr l);
  [DllImport("user32.dll")] public static extern IntPtr GetDlgItem(IntPtr h,int id);
  [DllImport("user32.dll")] public static extern IntPtr GetMenu(IntPtr h);
  [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
@@ -109,7 +110,9 @@ try {
  Check 'side 2 loaded' ($status -like 'Card loaded*') $status
  Shot $window 'library.png';Shot $main '67-card-heading.png'
  [CardNamesUI]::SendMessage($window,$WM_CLOSE,[IntPtr]::Zero,[IntPtr]::Zero)|Out-Null
- [CardNamesUI]::SendMessage($main,$WM_CLOSE,[IntPtr]::Zero,[IntPtr]::Zero)|Out-Null
+ [CardNamesUI]::PostMessage($main,$WM_CLOSE,[IntPtr]::Zero,[IntPtr]::Zero)|Out-Null
+ $ask=WaitFor $process {param($h)[CardNamesUI]::Class($h) -eq '#32770' -and [CardNamesUI]::Text($h) -eq 'Save Changes'} 'the question at close'
+ [CardNamesUI]::SendMessage([CardNamesUI]::GetDlgItem($ask,7),$BM_CLICK,[IntPtr]::Zero,[IntPtr]::Zero)|Out-Null   # Don't Save
  $process.WaitForExit(5000)|Out-Null
  Check 'own calculator closed' $process.HasExited
  $results.status='PASS'

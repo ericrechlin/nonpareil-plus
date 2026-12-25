@@ -88,6 +88,7 @@ static bool autosave_not_own;
 static bool checkpoint_made;   /* the calculator in front was saved just now: load_state() does not do it once more */
 static bool autosave_path(char *path,size_t size);
 static bool autosave_checkpoint(HWND w,bool cancellable);
+static bool changes_may_go(HWND w,bool closing);
 static bool paper_keep(np_app *a);
 static bool paper_may_go(HWND w);
 static void paper_resume(np_app *a);
@@ -1010,6 +1011,18 @@ static bool choose(HWND w, char *path, bool save, const char *filter) {
   const unsigned asked = calculator_number;
   return (save ? GetSaveFileNameA(&o) : GetOpenFileNameA(&o)) && asked == calculator_number;
 }
+/* File > Save State As, and Save in the question at close. path: the name offered, may be "". False: not saved. */
+static bool state_save_as(HWND w,char *path) {
+  if(!choose(w,path,true,"Nonpareil state (*.nst)\0*.nst\0\0"))return false;
+  np_release(app);
+  if(!np_state_save(app,path)) {
+    MessageBoxA(w,"Cannot save state. Check the path and free space. The previous state file has been preserved.","Save state",MB_ICONERROR);
+    return false;
+  }
+  np_set_saved(app);
+  state_remember(app->kml->model,path);
+  return true;
+}
 /* ----- View > Overlay --------------------------------
    Keyboard overlays relabel the faceplate round the keys (native/overlay.h,
    doc/native/overlay-format.md). They are files: overlays\overlays.xml beside nonpareil.exe
@@ -1286,8 +1299,9 @@ static bool load_state(HWND w,const char *path,const char *state) {
                   "Restore state",MB_OK|MB_ICONERROR);
       return false;
     }
+    np_set_saved(next);
   }
-  if((!checkpoint_made&&!autosave_checkpoint(w,true))||!paper_may_go(w)){np_close(next);return false;}
+  if((!checkpoint_made&&!autosave_checkpoint(w,true))||!changes_may_go(w,false)||!paper_may_go(w)){np_close(next);return false;}
   np_resample_free(&face_scale_cache);np_resample_free(&paper_scale_cache);
   np_win32_program_memory_close();
   back_remember();
@@ -1361,6 +1375,7 @@ static bool known_open(HWND w,const np_known_calculator *item) {
       char own[4096];
       if(autosave_path(own,sizeof own)&&!_stricmp(own,state)&&GetFileAttributesExA(own,GetFileExInfoStandard,&data)&&
          !CompareFileTime(&data.ftLastWriteTime,&when))autosave_not_own=false;
+      np_set_saved(app);
       np_cl_clear_active();np_win32_registers_changed();pd_calculator_changed();paused=!sim_running(app->sim);
       CheckMenuItem(np_main_menu(w),PAUSE,MF_BYCOMMAND|(paused?MF_CHECKED:MF_UNCHECKED));
       debug_refresh();InvalidateRect(w,NULL,FALSE);
@@ -1533,7 +1548,7 @@ static void load_lod(HWND w, const char *document) {
                    "The current calculator was preserved.", np_hp41_lod_error(), *np_hp41_lod_error() ? "\n" : "");
     MessageBoxA(w, why, "V41 configuration", MB_ICONERROR);
   } else {
-    if(!autosave_checkpoint(w,true)||!paper_may_go(w)){np_close(candidate);return;}
+    if(!autosave_checkpoint(w,true)||!changes_may_go(w,false)||!paper_may_go(w)){np_close(candidate);return;}
     snprintf(current_skin,sizeof current_skin,"%s",skin);
     np_resample_free(&face_scale_cache);np_resample_free(&paper_scale_cache);
     np_win32_program_memory_close();
@@ -1541,6 +1556,7 @@ static void load_lod(HWND w, const char *document) {
     paper_keep(app);
     np_close(app);
     np_audio_silence();
+    np_set_changed(candidate,false);   /* as its file has it */
     app = candidate;autosave_not_own=true;calculator_number++;paper_app_seen=NULL;np_cl_clear_active();np_win32_registers_changed();back_follow(w);
     paper_resume(app);
     if(IsWindow(breakpoint_window)) {
@@ -3213,7 +3229,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     return 0;
   case WM_CLOSE:
     clipboard_cancel(w,false);
-    if((window_settings.flags&NP_WS_EXIT_SAVE)&&!autosave_save(w,true))return 0;
+    if((window_settings.flags&NP_WS_EXIT_SAVE)?!autosave_save(w,true):!changes_may_go(w,true))return 0;
     if(!paper_may_go(w))return 0;
     if((window_settings.flags&NP_WS_EXIT_SAVE)&&app&&companion)keeper_closing_note(w);
     DestroyWindow(w);return 0;
@@ -3599,11 +3615,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
       if(app && choose(w,path,false,"Calculator skin (*.kml)\0*.kml\0\0"))select_skin(w,path);
       break;
     case SAVE:
-      if (app && choose(w, path, true, "Nonpareil state (*.nst)\0*.nst\0\0")) {
-        np_release(app);
-        if(!np_state_save(app,path))MessageBoxA(w,"Cannot save state. Check the path and free space. The previous state file has been preserved.","Save state",MB_ICONERROR);
-        else state_remember(app->kml->model,path);
-      }
+      if(app)state_save_as(w,path);
       break;
     case RESTORE:
       if (app) { /* starts at what was put aside for this calculator, the first time in a session */

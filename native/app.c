@@ -29,6 +29,7 @@
 #include "phineas.h"
 #include "crc.h"
 #include "keymap.h"
+#include "user_registers.h"
 #include "program_loader.h"
 #include <libxml/tree.h>
 #include "program_library.h"
@@ -580,8 +581,43 @@ bool np_state_read_checked(sim_t *sim, const char *path, const char *original,
                            np_card_slot *slot, np_card_slot *shown, void **media, xmlNode **notes);
 static bool direct_input(np_app *a);
 static bool has_paper_advance(const np_app *a);
-bool np_changed(const np_app *a) { return a && a->sim && sim_changed(a->sim); }
-void np_set_changed(np_app *a, bool changed) { if (a && a->sim) sim_set_changed(a->sim, changed); }
+/* A program, or anything else that keeps the processor from waiting for a key. */
+static bool runs_on(np_app *a) {
+  if (np_is_hp75(a)) return hp75_busy(capricorn_machine(a->sim));
+  chip_t *cpu = sim_get_next_chip(a->sim, NULL);
+  int awake = sim_find_register(a->sim, cpu, (char *)"awake");
+  uint64_t on = 0;
+  return awake >= 0 && sim_read_register(a->sim, cpu, awake, 0, &on) && on;
+}
+bool np_used(const np_app *a) { return a && (a->used || (a->sim && sim_changed(a->sim))); }
+void np_set_saved(np_app *a) {
+  if (!np_used(a) || !a->sim) return;   /* one that is still starting runs on, too */
+  free(a->saved_registers);
+  a->saved_registers = NULL;
+  a->used |= sim_changed(a->sim);
+  sim_set_changed(a->sim, runs_on(a));
+  switch (calcdef_get_platform(sim_get_calcdef(a->sim))) {
+  case PLATFORM_CLASSIC: case PLATFORM_WOODSTOCK: case PLATFORM_HAWKEYE: case PLATFORM_TOPCAT: case PLATFORM_CLYDE: case PLATFORM_SPICE:
+    /* The display is dark at moments while a program runs, and X is read from it. */
+    if (!np_display_text(a)[strspn(np_display_text(a), " ")] && !np_power_is_off(a->sim)) sim_set_changed(a->sim, true);
+    else a->saved_registers = np_register_fields(a);
+    break;
+  default: break;
+  }
+}
+bool np_changed(const np_app *a) {
+  if (!a || !a->sim) return false;
+  if (sim_changed(a->sim) || !a->saved_registers) return sim_changed(a->sim);
+  char *now = np_register_fields((np_app *)a);
+  const bool changed = !now || strcmp(now, a->saved_registers);
+  free(now);
+  return changed;
+}
+void np_set_changed(np_app *a, bool changed) {
+  if (!a || !a->sim) return;
+  a->used |= sim_changed(a->sim);
+  sim_set_changed(a->sim, changed);
+}
 bool np_reconfigure(np_app *a, bool (*load)(sim_t *, void *), void *ref) {
   if (!a || !load)
     return false;
@@ -684,6 +720,8 @@ bool np_factory_reset(np_app *a, const char *state_path) {
   np_overlay_modules_changed(a);
   xmlFreeNode(a->listing_notes);
   a->listing_notes = NULL;
+  free(a->saved_registers);
+  a->saved_registers = NULL;
   np_set_changed(a, false);   /* as new, and in state_path */
   return true;
 }
@@ -1357,6 +1395,7 @@ void np_close(np_app *a) {
   if (!a)
     return;
   np_card_band_cache_free(a);
+  free(a->saved_registers);
   xmlFreeNode(a->listing_notes);
   np_trace_dispose(a);
   np_thermal_serial_close(a->thermal_serial_link);
@@ -1546,12 +1585,12 @@ bool np_hp41_clock_from_host(np_app *a) {
   if (reg < 0) return false;
   uint64_t hundredths;
   if (!hp41_host_hundredths(&hundredths)) return false;
-  const bool changed = np_changed(a);   /* the time is no work of the user's */
+  const bool changed = sim_changed(a->sim);   /* the time is no work of the user's */
   uint64_t bcd = 0;
   for (int shift = 0; hundredths && shift < 56; shift += 4, hundredths /= 10)
     bcd |= (hundredths % 10) << shift;
   if (!sim_write_register(a->sim, chip, reg, 0, &bcd)) return false;
-  np_set_changed(a, changed);
+  sim_set_changed(a->sim, changed);
   /* And run it, as the ROM's SETTIME does: a Time module just plugged in can be left with
      clock A stopped (its CKAEN status bit, 6) until a later wake, which would lose that time. */
   int status = sim_find_register(a->sim, chip, (char *)"status");
@@ -1559,7 +1598,7 @@ bool np_hp41_clock_from_host(np_app *a) {
   if (status >= 0 && sim_read_register(a->sim, chip, status, 0, &bits) && !(bits & (1u << 6))) {
     bits |= 1u << 6;
     sim_write_register(a->sim, chip, status, 0, &bits);
-    np_set_changed(a, changed);
+    sim_set_changed(a->sim, changed);
   }
   return true;
 }
@@ -2395,10 +2434,10 @@ static void hp75_auto_display(np_app *a, double seconds) {
 static void hp75_auto(np_app *a, double seconds) {
   if (!sim_running(a->sim))
     return;
-  const bool changed = np_changed(a);   /* what these type is no work of the user's */
+  const bool changed = sim_changed(a->sim);   /* what these type is no work of the user's */
   hp75_auto_clock(a);
   hp75_auto_display(a, seconds);
-  np_set_changed(a, changed);
+  sim_set_changed(a->sim, changed);
 }
 static bool hp75_dot(const hp75_display_t *d, int cell, int col, int row, bool blink_on) {
   unsigned char c = (unsigned char)d->lcd[cell];

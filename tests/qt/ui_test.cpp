@@ -6,6 +6,12 @@ extern "C" {
 #include "file_claim.h"
 }
 #include "face_widget.h"
+extern "C" {   // running_41.c
+bool ui_running_41_start(npq_app *a);
+double ui_running_41_count(npq_app *a);
+double ui_running_41_saved(const char *kml, const char *file);
+bool ui_running_41_goes_on(double before, double saved, double back, double later);
+}
 #include "host_keys.h"
 #include "settings.h"
 #include "main_window.h"
@@ -518,6 +524,19 @@ static void checkDebuggerMenus(const QString &root) {
 // ---- Stack and Registers: the HP-15C's complex mode shows the imaginary stack, and Copy to Clipboard takes it along ----
 // Settings that Windows has: Auto Save Files, Choose Calculator (ask, resume, new) and Smooth scaling.
 static bool g_expectAsk = false;
+// "Save Changes" is answered with Don't Save as soon as it shows, wherever another calculator takes the place of a changed one, but
+// in the sections that test the question itself.
+static bool g_answerChanges = true;
+class ChangesAnswer : public QObject {
+  bool eventFilter(QObject *o, QEvent *e) override {
+    if (e->type() == QEvent::Show && g_answerChanges && o->objectName() == "changesAsk")
+      if (auto *box = qobject_cast<QMessageBox *>(o))
+        QTimer::singleShot(0, box, [box] {
+          for (QAbstractButton *b : box->buttons()) if (b->text().remove('&') == "Don't Save") b->click();
+        });
+    return false;
+  }
+};
 static void answerWhenAsked(QMessageBox::StandardButton button, bool *asked) {
   auto *poll = new QTimer(QApplication::instance());
   QObject::connect(poll, &QTimer::timeout, poll, [poll, button, asked] {
@@ -891,8 +910,147 @@ static void checkPaperQuestion(const QString &root) {
   QFile::remove(path);
 }
 
-// A signal ends the program while the question about the paper is open, or its Save As dialog: in a process of its own, since the
-// program really quits. `how`: exit, saveas (both File > Exit) or change (another calculator).
+// Closing the window after a change, with Auto Save On Exit off: Save, Don't Save or Cancel, as on Windows.
+static void checkCloseQuestion(const QString &root) {
+  const QString p25 = catalogPath("/25/25.kml"), shots = qEnvironmentVariable("NPQ_UI_SHOTS");
+  auto *w = new npq::MainWindow(root);
+  const bool autosaveWas = w->option(NPQ_OPT_AUTOSAVE), exitSaveWas = w->option(NPQ_OPT_EXIT_SAVE);
+  w->setOption(NPQ_OPT_AUTOSAVE, false);
+  w->setOption(NPQ_OPT_EXIT_SAVE, false);
+  QTemporaryDir files;
+  const QString file = files.path() + "/close.nst";
+  QString answer, name, shot = "/lin-close-question.png";
+  int asked = 0;
+  QTimer poll;
+  QObject::connect(&poll, &QTimer::timeout, [&] {
+    QWidget *modal = QApplication::activeModalWidget();
+    if (auto *dialog = qobject_cast<QFileDialog *>(modal)) {
+      if (name.isEmpty()) { dialog->reject(); return; }
+      auto *field = dialog->findChild<QLineEdit *>("fileNameEdit");
+      CHECK(field != nullptr, "the save dialog has no field for the name");
+      if (field) field->setText(name);
+      QMetaObject::invokeMethod(dialog, "accept");
+      return;
+    }
+    auto *box = qobject_cast<QMessageBox *>(modal);
+    if (!box || box->objectName() != "changesAsk") return;
+    if (!asked++ && !shots.isEmpty()) box->QWidget::grab().save(shots + shot);
+    CHECK(box->defaultButton() && box->defaultButton()->text().remove('&') == "Save...", "Save is not the default");
+    if (answer == "Escape") { QKeyEvent key(QEvent::KeyPress, Qt::Key_Escape, Qt::NoModifier); QApplication::sendEvent(box, &key); return; }
+    for (QAbstractButton *b : box->buttons()) if (b->text().remove('&') == answer) { b->click(); return; }
+    CHECK(false, "the question has no button '%s'", qPrintable(answer));
+    box->reject();
+  });
+  g_expectAsk = true;
+  g_answerChanges = false;
+  poll.start(30);
+  const auto exitWith = [&](const char *a) { answer = a; asked = 0; w->action("Exit")->trigger(); return asked; };
+  const auto again = [&] {
+    answer = "Don't Save";   // to the question of the calculator before, which gives no picture
+    asked = 1;
+    w->show();
+    w->openDocument(p25);
+    run(w->face(), 0.5);
+  };
+  again();
+  CHECK(!exitWith("Cancel") && !w->isVisible(), "asked about a calculator just opened");
+  again();
+  press(w->face(), Qt::Key_7, "7", 16);
+  run(w->face(), 0.3);
+  for (const char *stay : {"Cancel", "Escape", "Save..."})   // Save: and Cancel in the file dialog
+    CHECK(exitWith(stay) == 1 && w->isVisible(), "%s closed the window (%d questions)", stay, asked);
+  const QString shown = display(w->face());
+  name = file;
+  CHECK(shown.contains("7") && exitWith("Save...") == 1 && !w->isVisible() && QFileInfo(file).size() > 0, "Save: %d questions, %lld bytes", asked, (long long)QFileInfo(file).size());
+  again();
+  CHECK(display(w->face()) != shown && w->openDocument(file), "the saved file does not open");
+  run(w->face(), 0.3);
+  CHECK(display(w->face()) == shown, "the saved file shows '%s', not '%s'", qPrintable(display(w->face())), qPrintable(shown));
+  CHECK(!exitWith("Cancel") && !w->isVisible(), "asked about a state just opened");
+  again();
+  press(w->face(), Qt::Key_7, "7", 16);
+  CHECK(exitWith("Don't Save") == 1 && !w->isVisible(), "Don't Save: %d questions", asked);
+  again();
+  press(w->face(), Qt::Key_7, "7", 16);
+  w->setOption(NPQ_OPT_EXIT_SAVE, true);
+  CHECK(!exitWith("Cancel") && !w->isVisible() && QFileInfo::exists(w->savedStatePath("25")), "asked with Auto Save On Exit on");
+  w->setOption(NPQ_OPT_EXIT_SAVE, false);
+  again();
+  press(w->face(), Qt::Key_7, "7", 16);
+  w->sessionEnds();
+  CHECK(!exitWith("Cancel") && !w->isVisible(), "asked at the end of the session");
+  delete w;
+
+  // Another calculator or a state file in its place, with Auto Save Files off.
+  w = new npq::MainWindow(root);
+  shot = "/lin-change-question.png";
+  const QString p35 = catalogPath("/35/35.kml"), own = files.path() + "/own.nst", other = files.path() + "/other.nst";
+  const auto model = [&] { return QString::fromUtf8(npq_model(w->face()->app())); };
+  const auto open = [&](const char *a, const QString &path) { answer = a; asked = 0; const bool ok = w->openDocument(path); run(w->face(), 0.3); return ok; };
+  w->show();
+  w->openDocument(p35);
+  run(w->face(), 2);   // it has started
+  CHECK(npq_state_save(w->face()->app(), other.toUtf8().constData()), "no state of the HP-35");
+  CHECK(open("Cancel", p25) && !asked, "asked about an HP-35 just opened");
+  press(w->face(), Qt::Key_7, "7", 16);
+  run(w->face(), 0.3);
+  const QString seven = display(w->face());
+  CHECK(npq_state_save(w->face()->app(), own.toUtf8().constData()), "no state of the HP-25");
+  press(w->face(), Qt::Key_4, "4", 12);
+  run(w->face(), 0.3);
+  const QString both = display(w->face());
+  CHECK(both.contains("74"), "7 and 4 show '%s'", qPrintable(both));
+  for (const QString &path : {p35, own, other})
+    CHECK(!open("Cancel", path) && asked == 1 && model() == "25" && display(w->face()) == both, "Cancel, %s: %d questions, the %s is open", qPrintable(path), asked, qPrintable(model()));
+  CHECK(open("Don't Save", own) && asked == 1 && display(w->face()) == seven, "Don't Save, its own state: %d questions, '%s'", asked, qPrintable(display(w->face())));
+  press(w->face(), Qt::Key_4, "4", 12);
+  name = files.path() + "/kept.nst";
+  CHECK(open("Save...", other) && asked == 1 && model() == "35", "Save, then the HP-35: %d questions, the %s is open", asked, qPrintable(model()));
+  CHECK(open("Cancel", name) && !asked && model() == "25" && display(w->face()) == both, "the saved file: %d questions, '%s'", asked, qPrintable(display(w->face())));
+  press(w->face(), Qt::Key_1, "1", 14);
+  w->setOption(NPQ_OPT_EXIT_SAVE, true);
+  CHECK(!open("Cancel", p35) && asked == 1 && model() == "25", "Auto Save On Exit saves only at the end: %d questions", asked);
+  w->setOption(NPQ_OPT_EXIT_SAVE, false);
+  w->setOption(NPQ_OPT_AUTOSAVE, true);
+  CHECK(open("Cancel", p35) && !asked && model() == "35" && QFileInfo::exists(w->autosavePath("25")), "Auto Save Files: %d questions", asked);
+  w->setOption(NPQ_OPT_AUTOSAVE, false);
+  QFile::remove(w->autosavePath("25"));
+  poll.stop();
+  g_answerChanges = true;
+  g_expectAsk = false;
+  QFile::remove(w->savedStatePath("25"));
+  w->setOption(NPQ_OPT_AUTOSAVE, autosaveWas);
+  w->setOption(NPQ_OPT_EXIT_SAVE, exitSaveWas);
+  delete w;
+}
+
+// A program that is running when another calculator comes, with Auto Save Files on: the save made for the change is of that moment.
+static void checkRunningChange(const QString &root) {
+  auto *w = new npq::MainWindow(root);
+  const bool autosaveWas = w->option(NPQ_OPT_AUTOSAVE);
+  w->setOption(NPQ_OPT_AUTOSAVE, true);
+  w->show();
+  const QString p41 = catalogPath("/41cv/41cv.kml"), path = w->autosavePath("41cv");
+  CHECK(w->openDocument(p41), "no HP-41CV");
+  run(w->face(), 1);   // it drops a key while it starts
+  CHECK(ui_running_41_start(w->face()->app()), "no program runs on the HP-41CV");
+  CHECK(w->autosaveNow(), "no save while it counts");
+  run(w->face(), 15);
+  const double before = ui_running_41_count(w->face()->app());
+  CHECK(w->openDocument(catalogPath("/35/35.kml")), "the HP-35 does not open");
+  const double saved = ui_running_41_saved(p41.toUtf8().constData(), path.toUtf8().constData());
+  CHECK(w->openDocument(path) && QString::fromUtf8(npq_model(w->face()->app())) == "41cv", "the running HP-41CV does not come back");
+  const double back = ui_running_41_count(w->face()->app());
+  run(w->face(), 3);
+  CHECK(ui_running_41_goes_on(before, saved, back, ui_running_41_count(w->face()->app())), "the running HP-41CV did not come back as it was");
+  w->setOption(NPQ_OPT_AUTOSAVE, false);
+  QFile::remove(path);
+  w->setOption(NPQ_OPT_AUTOSAVE, autosaveWas);
+  delete w;
+}
+
+// A signal ends the program while the question about the paper or the changes is open, or its Save As dialog: in a process of its own, since the
+// program really quits. `how`: exit, saveas (both File > Exit) or change (another calculator); changes, changes-saveas (File > Exit).
 static int signalDuringQuestion(const QString &root, const QString &how) {
   npq::MainWindow w(root);
   w.show();
@@ -906,18 +1064,24 @@ static int signalDuringQuestion(const QString &root, const QString &how) {
   f.close();
   CHECK(npq_paper_file(w.face()->app(), roll.toUtf8().constData(), false), "the roll was not loaded");
   QFile::remove(roll);
-  QDir(folder).removeRecursively();
-  QFile block(folder);
-  CHECK(block.open(QIODevice::WriteOnly), "cannot block the paper's folder");
+  const bool changes = how.startsWith("changes");
+  if (!changes) {
+    npq_set_unchanged(w.face()->app());
+    QDir(folder).removeRecursively();
+    QFile block(folder);
+    CHECK(block.open(QIODevice::WriteOnly), "cannot block the paper's folder");
+  }
   g_expectAsk = true;
+  g_answerChanges = false;   // this process ends with it
   bool sent = false;
   QTimer poll;
   QObject::connect(&poll, &QTimer::timeout, [&] {
     QWidget *modal = QApplication::activeModalWidget();
     auto *box = qobject_cast<QMessageBox *>(modal);
     if (sent || !modal) return;
-    if (how == "saveas" && box) {
-      for (QAbstractButton *b : box->buttons()) if (b->text().remove('&') == "Save As...") { b->click(); return; }
+    if (box) CHECK(box->objectName() == (changes ? "changesAsk" : "paperAsk"), "%s: another question", qPrintable(how));
+    if (how.endsWith("saveas") && box) {
+      for (QAbstractButton *b : box->buttons()) if (b->text().remove('&') == (changes ? "Save..." : "Save As...")) { b->click(); return; }
     }
     sent = true;
     QFile::remove(state);
@@ -935,7 +1099,7 @@ static int signalDuringQuestion(const QString &root, const QString &how) {
   return failures ? 1 : 0;
 }
 static void checkSignalDuringQuestion(const QString &root) {
-  for (const char *how : {"exit", "saveas", "change"}) {
+  for (const char *how : {"exit", "saveas", "change", "changes", "changes-saveas"}) {
     QProcess child;
     child.setProcessChannelMode(QProcess::ForwardedChannels);
     child.start(QCoreApplication::applicationFilePath(), {root, "--signal-during-question", how});
@@ -1949,6 +2113,35 @@ static void checkFreshStart(const QString &root) {
     w.autosaveNow();
     w.close();
     CHECK(states().size() == 2, "%d files after %d ordinary starts", int(states().size()), i + 1);
+  }
+  // Saved while it starts and runs by itself: it is unused all the same.
+  was.setOption(NPQ_OPT_EXIT_SAVE, false);
+  for (const QString &id : {QString("41cx"), QString("75c")}) {
+    const QString kml = catalogPath(id == "75c" ? "/75c-adaptive/75c.kml" : "/41cx/41cx.kml"), file = was.autosavePath(id);
+    const auto count = [&] { return int(QFileInfo(file).dir().entryList({id + "*.nst"}, QDir::Files).size()); };
+    CHECK(!kml.isEmpty(), "no HP-%s", qPrintable(id));
+    was.setOption(NPQ_OPT_KNOWN_FRESH, true);
+    {
+      npq::MainWindow w(root);
+      w.show();
+      CHECK(w.openDocument(kml), "the HP-%s does not open", qPrintable(id));
+      run(w.face(), 3);
+      press(w.face(), Qt::Key_7, "7", 11);
+      run(w.face(), 0.3);
+      CHECK(w.autosaveNow(), "the HP-%s is not saved", qPrintable(id));
+      w.close();
+    }
+    const QByteArray good = bytes(file);
+    const int files = count();
+    npq::MainWindow w(root);
+    w.show();
+    w.chooseCalculator(kml);
+    bool changed = false;
+    for (int i = 0; i < 10; i++) { w.autosaveNow(); changed = changed || npq_changed(w.face()->app()); run(w.face(), 0.05); }
+    w.close();
+    CHECK(!good.isEmpty() && !changed, "a new HP-%s that is starting counts as changed", qPrintable(id));
+    CHECK(bytes(file) == good && count() == files, "a new HP-%s that is starting was saved, %d files where %d were", qPrintable(id), count(), files);
+    QFile::remove(file);
   }
   clear();
   for (int i = 0; i < 4; i++) was.setOption(bits[i], before[i]);
@@ -3030,11 +3223,13 @@ int main(int argc, char **argv) {
   qputenv("XDG_RUNTIME_DIR", home.path().toUtf8());   // this run's claims are its own
   QApplication app(argc, argv);
   if (argc < 2) { std::fprintf(stderr, "usage: npq-ui-test <calculators folder>\n"); return 2; }
+  ChangesAnswer changesAnswer;
+  app.installEventFilter(&changesAnswer);
   // A message box that nobody answers would hold the test up for ever: close it and count it as a failure.
   QTimer modalGuard;
   QObject::connect(&modalGuard, &QTimer::timeout, [] {
     if (QWidget *m = QApplication::activeModalWidget()) {
-      if ((m->objectName() == "resumeAsk" || m->objectName() == "recentGone" || m->objectName() == "paperAsk" || m->objectName() == "exitSaveAsk" || qobject_cast<QFileDialog *>(m)) && g_expectAsk) return;   // a question its test answers
+      if ((m->objectName() == "resumeAsk" || m->objectName() == "recentGone" || m->objectName() == "paperAsk" || m->objectName() == "exitSaveAsk" || m->objectName() == "changesAsk" || qobject_cast<QFileDialog *>(m)) && g_expectAsk) return;   // a question its test answers
       if (g_expectSettings) return;   // File > Settings: its test closes it
       QString text;
       if (auto *box = qobject_cast<QMessageBox *>(m)) text = box->windowTitle() + ": " + box->text();
@@ -3060,6 +3255,7 @@ int main(int argc, char **argv) {
   if (argc > 2 && QString(argv[2]) == "--only-paper") {
     checkPaperFolder(root);
     checkPaperQuestion(root);
+    checkCloseQuestion(root);
     checkSignalDuringQuestion(root);
     std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
     return failures ? 1 : 0;
@@ -3078,6 +3274,11 @@ int main(int argc, char **argv) {
   if (argc > 2 && QString(argv[2]) == "--only-settings") {
     checkSettings(root);
     checkSettingsDialog(root);
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
+  if (argc > 2 && QString(argv[2]) == "--only-running") {
+    checkRunningChange(root);
     std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
     return failures ? 1 : 0;
   }
@@ -5163,6 +5364,8 @@ int main(int argc, char **argv) {
   checkHpilDevices(root);
   checkPaperFolder(root);
   checkPaperQuestion(root);
+  checkCloseQuestion(root);
+  checkRunningChange(root);
   checkSignalDuringQuestion(root);
   checkTwoWindows(root);   // last: it uses the settings and the files every section shares
 

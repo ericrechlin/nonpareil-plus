@@ -124,6 +124,7 @@ public:
   bool stateMayGo();                                // the same for the save of Auto Save On Exit
   bool stateAsking_ = false;
   bool paperMayGo();                                // before the calculator is closed or changed: asks when its paper cannot be written; false: stay
+  bool changesMayGo(bool closing, bool autosave = true);   // before the window closes, or another calculator or state takes its place: asks when the calculator changed; false: stay
   void refreshModelMenus();   // every menu mark that belongs to the open calculator, read from it now
   QAction *compactAction() const { return compact_; }
   QMenu *variantMenuForTest() const { return variantMenu_; }
@@ -213,7 +214,7 @@ private:
   void snapToProportions();   // the window takes the face's proportions once a drag has ended
   void showMenusAt(const QPoint &global);
   void openCalculatorDialog();
-  bool saveStateAs();
+  bool saveStateAs(const QString &offered = QString());   // false: not saved
   void newHp41Session();
   void importV41();
   void exportV41();
@@ -363,6 +364,8 @@ private:
   unsigned paperKept_ = 0;        // the paper's revision that is in its file, or could not be written
   unsigned paperSaved_ = 0;       // the revision that is in its file
   bool paperAsking_ = false;
+  bool changesAsking_ = false;
+  bool changesSettled_ = false;   // answered for the state file being opened, which may open its calculator next
   bool ended_ = false;            // by a signal: no answer is waited for
   qint64 sessionEndAt_ = -1;      // when the session asked what is to be kept (the clock's milliseconds)
   bool paperFailed_ = false;      // the last write failed, and that was said

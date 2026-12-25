@@ -290,6 +290,8 @@ void hp75_key_drop_repeats(hp75_t *m, int source);
    went off are dropped, as it would not have seen them; ATTN among them turns
    it on (true), and the keys after it stay. */
 bool hp75_keys_while_off(hp75_t *m);
+/* Neither off nor waiting in the line editor: a program, a command, or TIME and APPT mode. */
+bool hp75_busy(hp75_t *m);
 /* A physical key (matrix code from keymap.md, 0x00-0x7F) with the SHIFT
    and CTL lines: goes through the ROM's own keyboard interrupt routine
    (KEYSRV, vector 0x0004), which translates it as the HP-75 does. */
