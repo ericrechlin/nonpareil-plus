@@ -27,6 +27,14 @@ from source_policy import (LIBXML_DIR, STOCK_ART_NOTICE, STOCK_ART_NOTICE_TEXT, 
 from check_version import problems as version_problems
 
 ROOT = Path(__file__).resolve().parents[1]
+USER_DOCUMENTS = 'doc/package'
+
+
+def user_documents(source):
+    """{archive name: source path} of the README and the guides it links to, for the Windows and Linux packages. The
+    folder is laid out as in the package, so a link that works in the source works there."""
+    folder = Path(source) / USER_DOCUMENTS
+    return {path.relative_to(folder).as_posix(): path for path in sorted(folder.rglob('*.md'))}
 
 
 def win64_files(windows_build, calculators, source, required, pacs, programs, overlays):
@@ -35,7 +43,7 @@ def win64_files(windows_build, calculators, source, required, pacs, programs, ov
     validate_program_library and validate_overlays. Raises ValueError for
     anything missing."""
     files = {'nonpareil.exe': windows_build / 'nonpareil.exe'}
-    files["README.md"] = source / "README.md"
+    files.update(user_documents(source))
     files.update(app_notices("windows", source))
     files.update(runtime_files(calculators, required))
     for relative in pacs:

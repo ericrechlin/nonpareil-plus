@@ -57,7 +57,7 @@ from native_version import release_version  # noqa: E402
 from verify_android_assets import validate_assets  # noqa: E402
 from card_pac_assets import validate as validate_card_pacs  # noqa: E402
 from program_library import validate as validate_program_library  # noqa: E402
-from package_native import keyboard_overlays  # noqa: E402
+from package_native import keyboard_overlays, user_documents  # noqa: E402
 from package_times import PackageTimes  # noqa: E402
 
 PROGRAM = 'nonpareil-plus'
@@ -136,7 +136,7 @@ def payload(exe, calculators, source=ROOT):
     pacs = validate_card_pacs(calculators.parent / 'cards', document.get('card_pacs'), source / 'pacs')
     programs = validate_program_library(calculators.parent / 'programs', document.get('program_library'))
     overlays = keyboard_overlays(calculators, document)
-    files = {PROGRAM: exe, 'README.md': source / 'README.md'}
+    files = {PROGRAM: exe, **user_documents(source)}
     files.update(app_notices('linux', source))
     files.update(qt_notices())
     files.update({str(k): v for k, v in runtime_files(calculators, required).items()})

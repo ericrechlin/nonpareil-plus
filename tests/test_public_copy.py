@@ -41,6 +41,7 @@ def files():
     yield from ROOT.glob('README*')
     yield ROOT / 'CREDITS'
     yield from (ROOT / 'doc/native').glob('*.md')
+    yield from (ROOT / 'doc/package').rglob('*.md')
     for directory in ('ncd', 'roms'):
         yield from (ROOT / directory).rglob('README*')
     yield from ROOT.glob('tools/release-*/RELEASE_NOTES*.md')

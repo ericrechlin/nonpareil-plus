@@ -1,0 +1,48 @@
+# Nonpareil+
+
+Nonpareil+ runs the firmware of 37 Hewlett-Packard calculators, from the HP-35 to the HP-75C. The calculators, their
+firmware, the magnetic cards, the program books and the HP-41 modules are all in this package.
+
+## Start it
+
+- **Windows**: extract the whole ZIP and run `nonpareil.exe`. Keep the other folders beside it.
+- **Linux**: run `nonpareil-plus`, or choose Nonpareil+ in the application menu. The AppImage runs as it is, once it
+  is marked as executable (`chmod +x`).
+
+**File > Choose Calculator** changes the calculator. When you close Nonpareil+ it keeps each calculator as you left
+it. **File > Save State As** saves a calculator in a file, which also opens in Nonpareil+ on Android and in a browser.
+
+## Use it
+
+- **Keys**: click the calculator or type. **Help > Keyboard** lists the computer's keys, and **Help > Show Keyboard
+  Mappings** prints them on the calculator.
+- **Size**: drag the window's edge, or use **View > Zoom**.
+- **Faces**: **View > Variant** offers other versions of a face where there are any. For the photographed faces or
+  those of Nonpareil 0.78, extract the Photo or Classic faceplate ZIP, start Nonpareil+ again and choose
+  **File > Select skin**. On Windows it is extracted beside `nonpareil.exe`, on Linux into
+  `~/.local/share/nonpareil-plus/Nonpareil+`.
+- **Firmware**: **File > Firmware** has other versions, among them Bernhard Emese's Panamatik LP for the Woodstock and
+  Spice calculators. Hold **1** for three seconds to open its calculator menu: **+** and **-** step through it,
+  **ENTER** starts the calculator shown and **CLx** leaves the menu.
+- **Cards and programs**: **Tools > Card Library** has magnetic cards for the HP-65, HP-67 and HP-97, and
+  **Tools > Program Library** has programs from HP's books and the users' libraries.
+- **HP-41**: **Tools > HP-41 Modules** plugs in application modules. Its **Browse Modules** describes each one.
+- **Keyboard overlays**: **View > Overlay**, for calculators that have them. They are text files in the `overlays`
+  folder, and `overlays/README.md` describes how to make your own.
+- **Debugging**: **Tools > Program Debugger** follows a program's steps, **Tools > Internal Debugger** the firmware's
+  instructions.
+
+## More to read
+
+- [The HP-75C](doc/hp75.md): its keys, the Large Screen, drives, printer, modules and loading programs
+- [Virtual HP-IL](doc/virtual-hpil.md): connecting an HP-41 to ILVideo and ILDoslink
+- [HP-65 program cards](doc/hp65-cards.md): the card files, and a card library of your own
+
+## Licenses
+
+Eric L. Smith created Nonpareil. Eric Rechlin supplied photographs, artwork, fonts and firmware research. `CREDITS`
+names everyone who contributed. Nonpareil+ is free software under the GNU General Public License; `COPYING` and the
+`LICENSES` folder hold its terms and those of the firmware, fonts and other parts. The source, with the instructions
+to build it, is published as a ZIP of its own beside this package.
+
+HP, Hewlett-Packard and their logos are trademarks of HP Inc or Hewlett Packard Enterprise Company.

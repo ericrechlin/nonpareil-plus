@@ -272,6 +272,8 @@ class PackageTimes:
             return self.notice_sources[name]
         if name in WEB_SDK:
             return 'CMakeLists.txt'
+        if kind in ('win64', 'linux') and 'doc/package/' + name in self.epochs:
+            return 'doc/package/' + name
         if name in ('LICENSES/index.html', 'LICENSES/catalog.tsv', 'LICENSES/CC-BY-SA-2.5-display.txt'):
             return 'tools/release_notices.py'
         aliases = {

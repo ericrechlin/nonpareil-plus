@@ -83,11 +83,11 @@ static bool file_contains(const char *path, const char *needle) {
 }
 
 
-/* The README's "HP-65 program cards" section: its PROG example (the first ``` block) and its
+/* doc/package/doc/hp65-cards.md, "HP-65 program cards": its PROG example (the first ``` block) and its
    manifest example (the ```xml block, indented two spaces in its list item). The test writes
    and loads both, so the documentation cannot drift from the reader. */
 static char *readme_block(const char *readme, const char *fence) {
-  const char *section = strstr(readme, "#### HP-65 program cards");
+  const char *section = strstr(readme, "# HP-65 program cards");
   const char *start = section ? strstr(section, fence) : NULL;
   if (!start) return NULL;
   const char *line_start = start;
@@ -382,19 +382,19 @@ int main(int argc, char **argv) {
   free(overlong_card);
   check(reg(a, cpu, "hp65_program", 4) == saved,
         "failed reads leave state unchanged");
-  /* The README's example card and manifest load as a library card; then a card saved by Save
+  /* The document's example card and manifest load as a library card; then a card saved by Save
      Returned Card loads through the same manifest, and reads back the same. */
   if (argc > 2) {
     char *readme = read_all(argv[2]);
     char *card = readme ? readme_block(readme, "```\n") : NULL;
     char *manifest = readme ? readme_block(readme, "```xml") : NULL;
-    check(card && manifest, "README: the HP-65 card and manifest examples");
+    check(card && manifest, "hp65-cards.md: the HP-65 card and manifest examples");
     check(sim_set_switch(a->sim, 1, 0), "switch to RUN for the library");
     if (card && manifest) {
       check(write_file("day-of-week.prog", card) && write_file("hp65-card-test-manifest.xml", manifest),
-            "README examples written");
+            "hp65-cards.md: examples written");
       check(library_loads(a, "hp65-card-test-manifest.xml", "PROG 3\n23\n34 01\n24\n"),
-            "README: the example card loads from the example manifest");
+            "hp65-cards.md: the example card loads from the example manifest");
       check(np_card_save(a, "hp65-card-test-saved.prog"), "the library card saved");
       char *saved = replaced(manifest, "day-of-week.prog", "hp65-card-test-saved.prog");
       check(saved && write_file("hp65-card-test-manifest.xml", saved), "manifest of the saved card");

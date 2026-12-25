@@ -14,6 +14,8 @@ reject a damaged adaptive skin.
 from copy import deepcopy
 import json
 import os
+import posixpath
+import re
 import shutil
 import sys
 import tempfile
@@ -28,7 +30,7 @@ from program_library import stage as stage_programs  # noqa: E402
 import program_library  # noqa: E402
 from check_package_skins import check, check_payload, check_zip  # noqa: E402
 from release_notices import ROOT as NOTICE_ROOT, WEB_SDK, app_notices, app_sources
-from package_native import win64_payload  # noqa: E402
+from package_native import user_documents, win64_payload  # noqa: E402
 from package_web import MODULES, RUNTIME, package  # noqa: E402
 from verify_android_assets import ROOT, validate_assets  # noqa: E402
 import adaptive_only  # noqa: E402
@@ -69,7 +71,8 @@ class SkinPackageFixture(unittest.TestCase):
         self.source, self.build, self.assets = (self.root / n for n in ('source', 'build', 'calculators'))
         put = self.put
         put(self.source / 'nui/x/x.kml')
-        for name in ('COPYING', 'CREDITS', 'FACEPLATE-PACS.md', 'README.md', 'LICENSES/GPL-2.txt', 'doc/native/guide.md',
+        for name in ('COPYING', 'CREDITS', 'FACEPLATE-PACS.md', 'README.md', 'doc/package/README.md',
+                     'doc/package/doc/hp75.md', 'LICENSES/GPL-2.txt', 'doc/native/guide.md',
                      'third_party/lodepng/lodepng.h', 'third_party/hpprinter/README.md',
                      'ncd/16c-extended/README.md'):
             put(self.source / name)
@@ -139,13 +142,30 @@ class PackageSkinsTest(SkinPackageFixture):
             self.assertIn('calculators/x/x.ncd' if name == 'x.ncd' else 'faceplates/x-adaptive/' + name, names)
         self.assertEqual(check_zip(output), ([], 3))
 
-    def test_windows_payload_carries_notices_and_no_doc_folder(self):
-        # Doc/ is for developers, who have the source archive
+    def test_windows_payload_carries_notices_and_only_user_documents(self):
+        # The README and the guides of doc/package go in; the rest of doc/ is for developers, who have the source archive
         # (tests/test_card_pac_packaging.py packages it). The Windows ZIP carries the
         # program, its runtime assets and the licence and notice texts.
         names = set(win64_payload(self.build, self.assets, self.source))
-        self.assertFalse(any(n.startswith(('doc/', 'ncd/', 'back-labels/')) for n in names))
+        self.assertEqual({n for n in names if n.startswith('doc/')}, {'doc/hp75.md'})
+        self.assertFalse(any(n.startswith(('ncd/', 'back-labels/')) for n in names))
         self.assertNotIn('FACEPLATE-PACS.md', names)
+        self.assertEqual(win64_payload(self.build, self.assets, self.source)['README.md'],
+                         self.source / 'doc/package/README.md')
+
+    def test_links_of_the_packaged_documents_are_in_the_package(self):
+        documents = user_documents(ROOT)
+        self.assertIn('README.md', documents)
+        linked = {'README.md'}
+        for name, path in documents.items():
+            for target in re.findall(r'\]\(([^)#\s]+)', path.read_text(encoding='utf-8')):
+                if not target.startswith(('http://', 'https://')):
+                    self.assertIn(posixpath.normpath(posixpath.join(posixpath.dirname(name), target)), documents, name)
+                    linked.add(posixpath.normpath(posixpath.join(posixpath.dirname(name), target)))
+        self.assertEqual(linked, set(documents), 'a guide that nothing links to')
+
+    def test_windows_payload_is_complete(self):
+        names = set(win64_payload(self.build, self.assets, self.source))
         self.assertLessEqual({'nonpareil.exe', 'README.md', 'COPYING', 'CREDITS',
                               'LICENSES/GPL-2.txt', 'LICENSES/libxml2-Copyright.txt',
                               'LICENSES/lodepng-license-and-header.txt', 'models.json',
