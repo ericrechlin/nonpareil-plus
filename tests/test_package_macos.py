@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""tools/package_macos.py and tools/macos_deploy.py: the app bundle layout, Info.plist version,
+Resources payload paths, ad-hoc signature, both architectures while universal is possible,
+the fixed DMG name, and the deploy gate refusing to publish when a stubbed check fails."""
+import plistlib
+import stat
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+import macos_deploy as deploy  # noqa: E402
+import package_macos as pm  # noqa: E402
+from native_version import version_pair  # noqa: E402
+
+failures = 0
+
+
+def check(condition, message):
+    global failures
+    if not condition:
+        print('FAIL', message)
+        failures += 1
+
+
+def compile_stub(path, universal):
+    path = Path(path)
+    src = path.with_suffix('.c')
+    src.write_text('int main(void){return 0;}\n')
+    command = ['clang', '-o', str(path), str(src)]
+    if universal:
+        command[1:1] = ['-arch', 'arm64', '-arch', 'x86_64', '-mmacosx-version-min=14.4']
+    subprocess.run(command, check=True, capture_output=True)
+    path.chmod(path.stat().st_mode | stat.S_IEXEC)
+    return path
+
+
+check(pm.DMG_NAME == 'nonpareil-plus.dmg', 'DMG name is nonpareil-plus.dmg')
+plist = pm.info_plist()
+name, code = version_pair()
+check(plist['CFBundleShortVersionString'] == name, 'Info.plist short version comes from VERSION')
+check(plist['CFBundleVersion'] == str(code), 'Info.plist bundle version comes from VERSION code')
+check(plist['LSMinimumSystemVersion'] == '14.4', 'minimum macOS is 14.4')
+check(plist['CFBundleExecutable'] == 'nonpareil-plus', 'bundle executable name')
+
+notices = pm.qt_notices()
+check(notices['LICENSES/Qt-LGPL-3.0.txt'] == pm.LGPL.read_bytes(), 'LGPL text is the vendored file')
+check(b'replace' in notices['Qt-notice.txt'], 'the Qt notice says Qt can be replaced')
+
+# A stubbed check that fails must not publish.
+class Result:
+    def __init__(self, code, stdout='', stderr=''):
+        self.returncode = code
+        self.stdout = stdout
+        self.stderr = stderr
+
+published = []
+
+def refuse_runner(command, **kwargs):
+    published.append(command)
+    if command[:2] == ['make', 'check']:
+        return Result(1, 'FAILED: face-pixels\n')
+    return Result(0)
+
+check(deploy.gate_check(refuse_runner) == 1, 'a failed check stops the gate')
+check(deploy.deploy(refuse_runner, packager=lambda: published.append(['packager'])) == 1,
+      'a failed check stops deploy')
+check(not any(cmd[:3] == ['gh', 'release', 'upload'] for cmd in published),
+      'gh release upload is not reached after a failed check')
+check(['packager'] not in published, 'the packager is not reached after a failed check')
+
+if sys.platform == 'darwin':
+    universal = pm.universal_possible()
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        exe = compile_stub(work / 'nonpareil-plus', universal)
+        arches = pm.check_exe(exe, universal)
+        if universal:
+            check({'arm64', 'x86_64'} <= set(arches), f'stub is universal: {arches}')
+        files = {
+            'README.md': b'readme',
+            'faceplates/15c-adaptive/15c.kml': b'kml',
+            'calculators/15c/15c.ncd': b'ncd',
+        }
+        app = pm.assemble_app(exe, files, work / 'Nonpareil+.app', universal=universal)
+        check((app / 'Contents' / 'MacOS' / 'nonpareil-plus').is_file(), 'program is in Contents/MacOS')
+        check((app / 'Contents' / 'Resources' / 'faceplates' / '15c-adaptive' / '15c.kml').is_file(),
+              'faceplates are in Contents/Resources')
+        written = plistlib.loads((app / 'Contents' / 'Info.plist').read_bytes())
+        check(written['CFBundleShortVersionString'] == name, 'written plist carries VERSION')
+        pm.sign_app(app)
+        signed = subprocess.run(['codesign', '-dv', str(app)], capture_output=True, text=True)
+        text = (signed.stdout or '') + (signed.stderr or '')
+        check('Signature=adhoc' in text.replace(' ', '') or 'adhoc' in text.lower(),
+              f'bundle is ad-hoc signed: {text}')
+        dmg = pm.write_dmg(app, work / pm.DMG_NAME)
+        check(dmg.name == 'nonpareil-plus.dmg' and dmg.is_file(), 'DMG is written as nonpareil-plus.dmg')
+        attach = subprocess.run(
+            ['hdiutil', 'attach', '-nobrowse', '-readonly', str(dmg)],
+            capture_output=True, text=True, check=True)
+        mount = None
+        for line in attach.stdout.splitlines():
+            if '/Volumes/' in line:
+                mount = line[line.index('/Volumes/'):].strip()
+        try:
+            check(mount and (Path(mount) / 'Nonpareil+.app').is_dir(), 'DMG holds Nonpareil+.app')
+            check(mount and (Path(mount) / 'Applications').is_symlink(), 'DMG holds the Applications link')
+        finally:
+            if mount:
+                subprocess.run(['hdiutil', 'detach', mount], capture_output=True)
+else:
+    print('SKIP package-macos bundle checks: not macOS')
+
+print(f'{"FAIL" if failures else "PASS"} package-macos: {failures} failure(s)')
+sys.exit(1 if failures else 0)

@@ -126,6 +126,17 @@ like `0.94 preview 1` *before* `0.94`, never after it.
 10. Publish the assets with `SHA256SUMS` and `SOURCE-COMMIT`, tag the release
    commit.
 
+## The macOS DMG
+
+On a Mac, `make dmg` (`tools/macos_packages.sh`) writes `dist/nonpareil-plus.dmg`:
+one published name, the version on the app. The app is universal (`arm64` and
+`x86_64`) for as long as the official Qt 6.12 kit and the toolchain still
+provide `x86_64`, and it is built for macOS 14.4. `make deploy` runs `make check`
+and the Qt tests, builds the DMG, then `gh release upload` of
+`dist/nonpareil-plus.dmg` onto the GitHub release whose tag is VERSION's name.
+A skipped or failed test stops that publish. The bundle is ad-hoc signed.
+Everyday `make` stays the Homebrew development build.
+
 ## The Linux packages
 
 `tools/release_build.sh` ends with `tools/linux_packages.sh DOWNLOADS` where Qt 6 is installed (`NP_SKIP_LINUX=1`

@@ -20,7 +20,7 @@
 static QString findFaces() {
   const QString exe = QCoreApplication::applicationDirPath();
   const QStringList roots = {exe + "/faceplates", exe + "/all-calculators", exe + "/../share/nonpareil-plus/faceplates",
-                             exe + "/../faceplates", exe + "/../all-calculators"};
+                             exe + "/../Resources/faceplates", exe + "/../faceplates", exe + "/../all-calculators"};
   for (const QString &r : roots)
     if (QFileInfo(r).isDir()) return QDir::cleanPath(r);
   return QString();

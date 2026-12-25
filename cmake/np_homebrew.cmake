@@ -50,7 +50,11 @@ endif()
 # Homebrew libxml2 2.15 emptied SAX.h; this tree still includes that header.
 # Darwin therefore uses the Command Line Tools SDK libxml2. Do not put the
 # Homebrew prefix on CMAKE_PREFIX_PATH: that prefix also holds libxml2.
-if(np_qtbase_prefix)
+# NP_QT_ROOT, when set, is the Qt kit the configure must use (the universal
+# package build points it at the official macOS kit). Otherwise Homebrew qtbase.
+if(NP_QT_ROOT)
+  set(CMAKE_PREFIX_PATH "${NP_QT_ROOT}" CACHE STRING "CMake prefix path" FORCE)
+elseif(np_qtbase_prefix)
   set(CMAKE_PREFIX_PATH "${np_qtbase_prefix}" CACHE STRING "CMake prefix path" FORCE)
 endif()
 execute_process(

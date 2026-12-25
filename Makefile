@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Convenience targets; the build itself is CMake (README.md, RELEASING.md).
-.PHONY: all check check-full check-quick clean run
+.PHONY: all check check-full check-quick clean run dmg deploy
 UNAME_S := $(shell uname -s)
 
 all:
@@ -28,3 +28,11 @@ endif
 
 run: all
 	tools/make_run.sh $(ARGS)
+
+ifeq ($(UNAME_S),Darwin)
+dmg:
+	tools/macos_packages.sh
+
+deploy:
+	tools/macos_packages.sh --deploy
+endif
