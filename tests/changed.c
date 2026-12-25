@@ -55,6 +55,11 @@ static bool face(const char *assets, const char *folder, const char *file) {
   check(still, folder, "changed after the save");
   check(np_used(a), folder, "not used after a key and a save");
   np_close(a);
+  if (!(a = np_open_rom(kml, rom))) { check(false, folder, np_open_error()); return true; }
+  check(np_state_restore(a, file), folder, "its own state does not open");
+  np_set_saved(a);
+  check(np_used(a), folder, "not used with a state opened in it");
+  np_close(a);
   return true;
 }
 

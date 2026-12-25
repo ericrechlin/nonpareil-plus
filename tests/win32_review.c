@@ -986,10 +986,13 @@ static int state_replaced(HWND w) {
   require(f && fwrite(text,1,length / 2,f), "write half a state");
   fclose(f);
   require(load(w,"build/all-calculators/35-adaptive/35.kml"), "the HP-35 again");
-  char before[4400];
-  strcpy(before,newest);
-  bool opened = settings_restore_state(w,bad), same = state_copies(newest) == 5 && !strcmp(before,newest);
-  printf("half a state: %s\n", !opened && same ? "the copies stay as they are" : "WRONG");
+  char before[4400];   /* opening the newest one has kept what was in front */
+  const int left = state_copies(before);
+  bool opened = settings_restore_state(w,bad);
+  count = state_copies(newest);
+  bool same = count == left && !strcmp(before,newest);
+  printf("half a state: %s, %d copies, before it %d%s\n", opened ? "OPENED" : "not opened", count, left,
+         !opened && same ? ", the same" : ": WRONG");
   failures += opened || !same;
   /* No room for the copy: nothing opens. */
   np_app *front = app;
@@ -997,8 +1000,10 @@ static int state_replaced(HWND w) {
   disk_full = TRUE;
   opened = settings_restore_state(w,path);
   disk_full = FALSE;
-  same = state_copies(newest) == 5 && !strcmp(before,newest) && app == front && state_messages == messages + 1;
-  printf("a full disk: %s\n", !opened && same ? "said so, the HP-35 stays" : "WRONG");
+  count = state_copies(newest);
+  same = count == left && !strcmp(before,newest) && app == front && state_messages == messages + 1;
+  printf("a full disk: %s, %d copies, before it %d%s\n", opened ? "OPENED" : "not opened", count, left,
+         !opened && same ? ", said so, the HP-35 stays" : ": WRONG");
   failures += opened || !same;
   /* The oldest copy, opened itself, is not the one that goes. The next opening takes it. */
   char oldest[4400];
@@ -2122,6 +2127,27 @@ static int front_copies(const char *kml, const char *text, int *with, bool clear
   FindClose(find);
   return count;
 }
+/* The files of the HP-25 in the recovery folder that show the text; `clear` deletes all of them. */
+static int files_with(const char *kml, const char *text, bool clear) {
+  char folder[4096], pattern[4200];
+  WIN32_FIND_DATAA found;
+  int count = 0;
+  require(autosave_path(folder, sizeof folder), "recovery folder");
+  *strrchr(folder, '\\') = 0;
+  snprintf(pattern, sizeof pattern, "%s\\*25*.nst", folder);
+  HANDLE find = FindFirstFileA(pattern, &found);
+  if (find == INVALID_HANDLE_VALUE) return 0;
+  do {
+    char path[4400];
+    snprintf(path, sizeof path, "%s\\%s", folder, found.cFileName);
+    if (clear) { DeleteFileA(path); continue; }
+    np_app *a = np_open(kml);
+    if (a && np_state_restore(a, path) && strstr(np_display_text(a), text)) count++;
+    if (a) np_close(a);
+  } while (FindNextFileA(find, &found));
+  FindClose(find);
+  return count;
+}
 /* A state file for the calculator in front: what it held stays in a copy. */
 static int state_front(HWND w) {
   static const char *const p25 = "build/all-calculators/25/25.kml", *const p35 = "build/all-calculators/35/35.kml";
@@ -2175,6 +2201,26 @@ static int state_front(HWND w) {
     failures += count > 1;
     DeleteFileA(kept);
     front_copies(p25, "", &with, true);
+  }
+  /* 789 in this session's file, then a new HP-25 that no one uses: a state file opened in it, and the next save, leave 789. */
+  for (int m = 0; m < 2; m++) {
+    window_settings.flags = (window_settings.flags & ~(NP_WS_AUTOSAVE | NP_WS_EXIT_SAVE)) | (m ? NP_WS_EXIT_SAVE : NP_WS_AUTOSAVE);
+    np_set_saved(app);
+    require(load(w, p35) && load(w, p25), "a new HP-25 for 789");
+    files_with(p25, "", true);
+    close_run(50);
+    close_key('7'); close_key('8'); close_key('9');
+    require(shows("789") && autosave_save(w, false) && files_with(p25, "789", false) == 1, "789 in this session's file");
+    np_set_saved(app);
+    require(load(w, p35) && load(w, p25), "a new HP-25 that is not used");
+    int copies = front_copies(p25, "", &with, false);
+    bool there = settings_restore_state(w, other) && shows("123") && autosave_save(w, false);
+    int held = files_with(p25, "789", false);
+    copies = front_copies(p25, "", &with, false) - copies;
+    printf("%s, 789 of this session, a new one not used: 123 %s, 789 in %d file(s), %d new copies%s\n", m ? "On Exit alone" : "Auto Save Files",
+           there ? "opens and is saved" : "DOES NOT OPEN", held, copies, there && held == 1 && !copies ? "" : ": WRONG");
+    failures += !there || held != 1 || copies;
+    files_with(p25, "", true);
   }
   /* Resumed from an earlier session's file, and no key: that file has a name of its own and stays, so no copy is made. */
   char earlier[4400], found[4096];

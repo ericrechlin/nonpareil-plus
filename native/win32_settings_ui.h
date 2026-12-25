@@ -554,7 +554,8 @@ static bool state_restore_from(HWND w,const char *selected_path) {
   bool ok=false;
   char replaced[4400]="";
   const np_known_calculator *of=state_calculator(selected_path);
-  if(app&&!aside&&(!of||!strcmp(of->id,app->kml->model))&&
+  /* A new calculator no one has used holds nothing, and an earlier one's autosave is put aside by the next save. */
+  if(app&&np_used(app)&&!aside&&(!of||!strcmp(of->id,app->kml->model))&&
      !(np_changed(app)?front_keep(replaced,sizeof replaced):replaced_keep(app->kml->model,selected,replaced,sizeof replaced))) {
     CloseHandle(selected);
     MessageBoxA(w,"Cannot keep what this calculator holds now. Release any held key, and check the autosave folder and free space. Restore was cancelled.",
