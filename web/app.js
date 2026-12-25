@@ -1201,7 +1201,7 @@ function keeperFollow(id) {
       if (keeper !== state) return null;
       state.companion = false;
       state.abort = null;
-      if (currentModel === id) paperKept = { model: id, revision: cCall('paper_revision'), changedAt: 0 };
+      if (currentModel === id) paperKeptAs(id, cCall('paper_revision'));
       note(`This tab now keeps ${modelName(id)}'s printed paper.`);
       return hold();
     }).catch(() => { /* aborted: this tab left the model */ });
@@ -1209,23 +1209,53 @@ function keeperFollow(id) {
   }).catch(() => { /* no lock: this tab keeps, as before */ });
 }
 
+/* A database of the page that stays open once used. A closing page has no time left to open
+ * one: a write that begins in pagehide arrives only when it is sent whole, in that moment,
+ * and committed without waiting for an answer. */
+function openDatabase(name, store) {
+  let db = null, opening = null;
+  const forget = () => { db = opening = null; };
+  const open = () => opening ||= new Promise((resolve, reject) => {
+    const request = indexedDB.open(name, 1);
+    request.onupgradeneeded = () => request.result.createObjectStore(store);
+    request.onsuccess = () => {
+      db = request.result;
+      db.onclose = forget;
+      db.onversionchange = () => { db.close(); forget(); };
+      resolve();
+    };
+    request.onerror = () => reject(request.error);
+    request.onblocked = () => reject(new Error('Browser storage blocked.'));
+  }).catch(error => { forget(); throw error; });
+  const run = (mode, action) => new Promise((resolve, reject) => {
+    const tx = db.transaction(store, mode);
+    let result;
+    const request = action(tx.objectStore(store));
+    request.onsuccess = () => { result = request.result; };
+    tx.oncomplete = () => resolve(result);
+    tx.onerror = tx.onabort = () => reject(tx.error);
+    if (mode === 'readwrite' && tx.commit) tx.commit();
+  });
+  return (mode, action) => db ? run(mode, action) : open().then(() => run(mode, action));
+}
+/* What a calculator writes is stored once it has been still for this long; what never
+ * stands still, every KEEP_BUSY_MS. */
+const KEEP_QUIET_MS = 100, KEEP_BUSY_MS = 2000;
+
 /* The printed paper of each model is kept between sessions, as on Windows
  * and Android: in IndexedDB, one record per model holding the retained lines (np_paper_file's
- * bytes), written when another calculator opens, two seconds after the roll changes and when
- * the page is hidden, and read back whenever the model opens, whichever state it resumes.
+ * bytes), written when another calculator opens, as soon as the printer pauses and when
+ * the page is hidden or closed, and read back whenever the model opens, whichever state it resumes.
  * Tearing the paper off empties the record. paperRolls holds this session's latest roll per
  * model, so a switch back never waits for the database. */
 const PAPER_FILE = '/paper-roll';
 const paperRolls = new Map();
-let paperKept = { model: '', revision: -1, changedAt: 0 };
-function paperDatabase() {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open('nonpareil-paper', 1);
-    request.onupgradeneeded = () => request.result.createObjectStore('rolls');
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-    request.onblocked = () => reject(new Error('Paper storage blocked.'));
-  });
+const paperStore = openDatabase('nonpareil-paper', 'rolls');
+/* The roll last stored or read back; no model while the kept one is still being read, and
+ * nothing may be written over it then. */
+let paperKept = { model: '', revision: -1, seen: -1, seenAt: 0, changedAt: 0, failed: false };
+function paperKeptAs(model, revision) {
+  paperKept = { model, revision, seen: revision, seenAt: 0, changedAt: 0, failed: false };
 }
 /* The current calculator's roll: its bytes, null when it is empty, undefined on failure. */
 function paperBytes() {
@@ -1236,52 +1266,52 @@ function paperBytes() {
   return bytes;
 }
 function keepPaper() {
-  if (!currentModel || !M) return;
-  const model = currentModel, bytes = paperBytes();
+  if (!currentModel || !M || paperKept.model !== currentModel) return;
+  const model = currentModel, revision = cCall('paper_revision');
+  if (revision === paperKept.revision && !paperKept.failed) return;
+  const bytes = paperBytes();
   if (bytes === undefined) return;
   paperRolls.set(model, bytes);
-  paperKept = { model, revision: cCall('paper_revision'), changedAt: 0 };
+  paperKeptAs(model, revision);
   if (keeper.companion && keeper.model === model) return;  /* the keeper tab's roll is not ours */
-  paperDatabase().then(db => new Promise((resolve, reject) => {
-    const tx = db.transaction('rolls', 'readwrite');
-    if (bytes) tx.objectStore('rolls').put(bytes, model);
-    else tx.objectStore('rolls').delete(model);
-    tx.oncomplete = () => { db.close(); resolve(); };
-    tx.onerror = tx.onabort = () => { db.close(); reject(tx.error); };
-  })).catch(() => note('The printed paper stays in this session; the browser would not store it.'));
+  const kept = paperKept;
+  paperStore('readwrite', rolls => bytes ? rolls.put(bytes, model) : rolls.delete(model)).catch(() => {
+    kept.failed = true;
+    note('The printed paper stays in this session; the browser would not store it.');
+  });
 }
 async function storedPaper(model) {
-  try {
-    const db = await paperDatabase();
-    return await new Promise((resolve, reject) => {
-      const request = db.transaction('rolls').objectStore('rolls').get(model);
-      request.onsuccess = () => { db.close(); resolve(request.result || null); };
-      request.onerror = () => { db.close(); reject(request.error); };
-    });
-  } catch (error) {
-    return null;
-  }
+  try { return await paperStore('readonly', rolls => rolls.get(model)) || null; }
+  catch (error) { return null; }
 }
 /* After model `id` opened: its kept roll, unless it has printed or another model opened since. */
 async function resumePaper(id) {
   const revision = cCall('paper_revision');
   const bytes = paperRolls.has(id) ? paperRolls.get(id) : await storedPaper(id);
-  if (currentModel !== id || cCall('paper_revision') !== revision) return;
+  if (currentModel !== id) return;
+  if (cCall('paper_revision') !== revision) {   /* it has printed: that roll is the one to keep */
+    paperKeptAs(id, revision);
+    return;
+  }
   if (bytes && bytes.length) {
     M.FS.writeFile(PAPER_FILE, bytes);
     const ok = cStr(PAPER_FILE, p => cCall('paper_file', p, 0));
     M.FS.unlink(PAPER_FILE);
     if (!ok) note('The kept printer paper could not be restored.');
   }
-  paperKept = { model: id, revision: cCall('paper_revision'), changedAt: 0 };
+  paperKeptAs(id, cCall('paper_revision'));
 }
-/* From the status timer: keep the roll two seconds after it changes. */
+/* With every frame: keep the roll once the printer pauses. */
 function paperKeepTimer() {
   if (!currentModel || paperKept.model !== currentModel) return;
-  if (cCall('paper_revision') === paperKept.revision) return;
-  const now = performance.now();
-  if (!paperKept.changedAt) paperKept.changedAt = now;
-  else if (now - paperKept.changedAt >= 2000) keepPaper();
+  const revision = cCall('paper_revision'), now = performance.now();
+  if (revision === paperKept.revision) return;
+  if (revision !== paperKept.seen) {
+    paperKept.seen = revision;
+    paperKept.seenAt = now;
+    paperKept.changedAt ||= now;
+  }
+  if (now - paperKept.seenAt >= KEEP_QUIET_MS || now - paperKept.changedAt >= KEEP_BUSY_MS) keepPaper();
 }
 window.addEventListener('pagehide', keepPaper);
 document.addEventListener('visibilitychange', () => { if (document.hidden) keepPaper(); });
@@ -1290,8 +1320,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) keepP
  * and HDRIVE2, the printer (on the paper) and DOSLINK. The page keeps each drive's
  * image by name in IndexedDB ('nonpareil-hp75', store 'files', HDRIVE1.DAT the first
  * drive's from the start); the HP-75 uses copies in /hp75, read back before any
- * calculator opens and written two seconds after they change and when the page is
- * hidden. DOSLINK's input is kept too; its output lives in the session, to download.
+ * calculator opens and written as soon as the HP-75 pauses its writing and when the
+ * page is hidden or closed. DOSLINK's input is kept too; its output lives in the session, to download.
  * The choices are kept in localStorage. */
 const HP75_DIR = '/hp75', HP75_DOS_IN = HP75_DIR + '/doslink/EMU_IN.DAT', HP75_DOS_OUT = HP75_DIR + '/doslink/EMU_OUT.DAT';
 const HP75_HPIL_KEY = 'nonpareil-hp75-hpil', HP75_DOS_IN_KEY = '#doslink-in';
@@ -1308,7 +1338,7 @@ const hp75Held = new Map();
 function claimHp75Disc(name = 'HDRIVE1.DAT') {
   const locks = globalThis.navigator?.locks;
   if (hp75Held.has(name)) return Promise.resolve(true);
-  const hold = release => hp75Held.set(name, { release, stamp: null, changedAt: 0 });
+  const hold = release => hp75Held.set(name, { release, stamp: null, sent: '', seen: '', seenAt: 0, changedAt: 0, retryAt: 0 });
   if (!locks) {
     hold(() => {});  // still save in browsers without cross-tab locks
     return Promise.resolve(true);
@@ -1331,26 +1361,7 @@ function releaseHp75Disc(name) {
   hp75Held.delete(name);
   if (held) held.release();
 }
-function hp75Database() {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open('nonpareil-hp75', 1);
-    request.onupgradeneeded = () => request.result.createObjectStore('files');
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-    request.onblocked = () => reject(new Error('HP-75 disc storage blocked.'));
-  });
-}
-async function hp75Store(mode, fn) {
-  const db = await hp75Database();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction('files', mode), store = tx.objectStore('files');
-    let result;
-    const request = fn(store);
-    if (request) request.onsuccess = () => { result = request.result; };
-    tx.oncomplete = () => { db.close(); resolve(result); };
-    tx.onerror = tx.onabort = () => { db.close(); reject(tx.error); };
-  });
-}
+const hp75Store = openDatabase('nonpareil-hp75', 'files');
 const hp75StoreGet = key => hp75Store('readonly', s => s.get(key));
 const hp75StorePut = (key, bytes) => hp75Store('readwrite', s => s.put(bytes, key));
 const hp75StoreDelete = key => hp75Store('readwrite', s => s.delete(key));
@@ -1437,21 +1448,28 @@ async function restoreHp75Disc() {
   }
   await applyHp75Hpil();
 }
-/* A save already in progress may finish after a later edit. Drain those
- * edits in order and release only after IndexedDB commits the last one. */
-async function flushHp75Disc(name, held) {
-  const path = hp75ImagePath(name);
-  for (;;) {
-    const stamp = hp75Stamp(path);
-    if (!stamp || stamp === held.stamp) break;
-    held.changedAt = 0;
-    try {
-      await hp75StorePut(name, M.FS.readFile(path));
-    } catch (e) {
-      note('The HP-75 disc ' + name + ' stays in this session; the browser would not store it.');
-      return; // keep the dirty stamp and claim for the next retry
-    }
+/* The image as it is now, sent to the store at once. Writes finish in the order they were
+ * sent, so one never waits for the one before it. */
+async function storeHp75Disc(name, held, stamp) {
+  held.sent = stamp;
+  held.changedAt = 0;
+  try {
+    await hp75StorePut(name, M.FS.readFile(hp75ImagePath(name)));
     held.stamp = stamp;
+    return true;
+  } catch (e) {
+    if (held.sent === stamp) held.sent = '';
+    held.retryAt = performance.now() + KEEP_BUSY_MS;
+    note('The HP-75 disc ' + name + ' stays in this session; the browser would not store it.');
+    return false; // keep the dirty stamp and claim for the next retry
+  }
+}
+/* Store later edits too and release only after IndexedDB commits the last one. */
+async function flushHp75Disc(name, held) {
+  for (;;) {
+    const stamp = hp75Stamp(hp75ImagePath(name));
+    if (!stamp || stamp === held.stamp) break;
+    if (!await storeHp75Disc(name, held, stamp)) return;
   }
   if (held.leaving) releaseHp75Disc(name);
 }
@@ -1461,21 +1479,29 @@ function keepHp75Disc(only) {
   for (const [name, held] of hp75Held) {
     if (typeof only === 'string' && name !== only) continue;
     if (held.stamp === null) continue; // still fetching
+    const stamp = hp75Stamp(hp75ImagePath(name));
     if (!held.saving)
       held.saving = flushHp75Disc(name, held).finally(() => { held.saving = null; });
+    else if (stamp && stamp !== held.sent && stamp !== held.stamp)
+      storeHp75Disc(name, held, stamp);   // a closing page never comes back to the flush
     writes.push(held.saving);
   }
   return Promise.all(writes);
 }
+/* With every frame: keep an image once the HP-75 has finished writing it. */
 function hp75DiscTimer() {
   if (!M) return;
   const now = performance.now();
   for (const [name, kept] of hp75Held) {
-    if (kept.stamp === null || kept.saving) continue;
+    if (kept.stamp === null || kept.saving || now < kept.retryAt) continue;
     const stamp = hp75Stamp(hp75ImagePath(name));
     if (!stamp || stamp === kept.stamp) { kept.changedAt = 0; continue; }
-    if (!kept.changedAt) kept.changedAt = now;
-    else if (now - kept.changedAt >= 2000) keepHp75Disc(name);
+    if (stamp !== kept.seen || !kept.changedAt) {
+      kept.seen = stamp;
+      kept.seenAt = now;
+      kept.changedAt ||= now;
+    }
+    if (now - kept.seenAt >= KEEP_QUIET_MS || now - kept.changedAt >= KEEP_BUSY_MS) keepHp75Disc(name);
   }
 }
 window.addEventListener('pagehide', () => keepHp75Disc());
@@ -1928,7 +1954,7 @@ async function stageAndOpen(id, skin, options) {
     orientationReady = '';
     pasteNotice('');
     keeperFollow(id);
-    paperKept = { model: '', revision: -1, changedAt: 0 };
+    paperKeptAs('', -1);
     resumePaper(id);
     if (!hp75DiscOwned && /^75/.test(id))
       note('The HP-IL drive\'s disc is in use in another tab, so this HP-75 has no drive HDRIVE1.');
@@ -3300,6 +3326,11 @@ function ensureLoop() {
     startLoop();
 }
 
+function keepWritten() {
+  paperKeepTimer();
+  hp75DiscTimer();
+}
+
 function tickFrame(now, token) {
   if (token !== loopToken || !currentModel)
     return;
@@ -3316,6 +3347,7 @@ function tickFrame(now, token) {
     if (!$('docs-menu').hidden) buildDocsMenu();
     refreshStack();
   }
+  keepWritten();
   if (cCall('render'))
     drawFace();
   /* The generation is part of the key: paper revisions are per-core and
@@ -3331,8 +3363,7 @@ function tickFrame(now, token) {
 function updateStatusLine() {
   if (!currentModel)
     return;
-  paperKeepTimer();
-  hp75DiscTimer();
+  keepWritten();            // a hidden page has no frames
   const display = text('display_text');
   $('display-text').textContent = display;
   sessionTimer(display);

@@ -2,7 +2,12 @@
 const hp75Media = [null, null, null];
 const hp75Output = "/hp75-dos-output";
 const hp75Stamps = new Map();
+// The media as last stored, and the number of that save. The number is also in localStorage, where a
+// closing page can still see at once whether another window has saved since.
+const hp75RevisionKey = stateKey + ":hp75";
+let hp75Kept = {revision: 0, slots: [null, null, null]};
 let hp75Database, hp75Revision = 0, hp75StorageBlocked = false, hp75Saving = false;
+let hp75Seen = "", hp75SeenAt = 0, hp75ChangedAt = 0;
 let hp75Books, hp75Rows = [];
 const hp75Text = (name, ...args) => call("hp75_" + name, "string", ...args);
 const hp75Notice = text => { $("hp75-status").textContent = text; };
@@ -61,6 +66,7 @@ async function restoreHp75Media() {
       request.onerror = () => reject(request.error);
     });
     if (saved) {
+      hp75Kept = saved;
       hp75Revision = saved.revision;
       saved.slots.forEach((media, index) => {
         if (!media) return;
@@ -77,7 +83,18 @@ async function restoreHp75Media() {
   } catch {
     hp75StorageError("The browser could not restore HP-75 media.");
   }
+  if (!(hp75NotedRevision() >= hp75Revision)) noteHp75Revision();
   applyHp75Media();
+}
+
+function noteHp75Revision() {
+  try { localStorage.setItem(hp75RevisionKey, hp75Revision); } catch {
+    try { localStorage.removeItem(hp75RevisionKey); } catch {}
+  }
+}
+
+function hp75NotedRevision() {
+  try { return Number(localStorage.getItem(hp75RevisionKey) ?? NaN); } catch { return NaN; }
 }
 
 function hp75Stamp(media) {
@@ -86,51 +103,90 @@ function hp75Stamp(media) {
   return JSON.stringify([media.path, media.name, media.locked, stat.mtime.getTime(), stat.size]);
 }
 
-function saveHp75Media() {
-  if (hp75StorageBlocked || hp75Saving || !hp75Database) return;
-  const slots = [...hp75Media, {path: hp75Output}];
+// What the HP-75 or the user changed since the last save: slot -> its stamp and, for a save, its contents.
+function hp75Changes(contents) {
   const changes = new Map();
-  slots.forEach((media, index) => {
+  [...hp75Media, {path: hp75Output}].forEach((media, index) => {
     const stamp = hp75Stamp(media);
     if (stamp !== (hp75Stamps.get(index) || "")) {
-      changes.set(index, {stamp, value: stamp && {
+      changes.set(index, {stamp, value: contents && stamp && {
         name: media.name, locked: media.locked, data: hp75Fs().readFile(media.path),
       }});
     }
   });
+  return changes;
+}
+
+function hp75Record(saved, changes) {
+  const record = {...saved, revision: hp75Revision + 1, slots: [...saved.slots]};
+  for (const [index, {value}] of changes) {
+    if (index === 3) record.output = value?.data;
+    else record.slots[index] = value || null;
+  }
+  return record;
+}
+
+// closing: the page has no time left to read the store first, so the whole record goes in one
+// committed write, on the word of the number in localStorage.
+function saveHp75Media(closing = false) {
+  if (hp75StorageBlocked || !hp75Database) return;
+  closing = closing && hp75NotedRevision() === hp75Revision;
+  if (hp75Saving && !closing) return;
+  const changes = hp75Changes(true);
   if (!changes.size) return;
   hp75Saving = true;
+  hp75ChangedAt = 0;
   try {
     const transaction = hp75Database.transaction("media", "readwrite");
     const store = transaction.objectStore("media");
-    const request = store.get(stateKey);
-    request.onsuccess = () => {
-      const saved = request.result || {revision: 0, slots: [null, null, null]};
-      if (saved.revision !== hp75Revision) {
-        hp75StorageError("Another window saved this HP-75’s media.");
-        transaction.abort();
-        return;
-      }
-      for (const [index, {value}] of changes) {
-        if (index === 3) saved.output = value?.data;
-        else saved.slots[index] = value || null;
-      }
-      saved.revision++;
-      store.put(saved, stateKey);
-    };
+    let record;
+    if (closing) {
+      record = hp75Record(hp75Kept, changes);
+      store.put(record, stateKey);
+      transaction.commit?.();
+    } else {
+      const request = store.get(stateKey);
+      request.onsuccess = () => {
+        const saved = request.result || {revision: 0, slots: [null, null, null]};
+        if (saved.revision !== hp75Revision) {
+          hp75StorageError("Another window saved this HP-75’s media.");
+          transaction.abort();
+          return;
+        }
+        record = hp75Record(saved, changes);
+        store.put(record, stateKey);
+      };
+    }
     transaction.oncomplete = () => {
-      hp75Revision++;
+      hp75Kept = record;
+      hp75Revision = record.revision;
+      noteHp75Revision();
       for (const [index, {stamp}] of changes) hp75Stamps.set(index, stamp);
       hp75Saving = false;
     };
     transaction.onabort = () => {
       hp75Saving = false;
+      if (closing) return;   // a page that is still there tries again, and says so if that fails too
       if (!hp75StorageBlocked) hp75StorageError("The browser could not save HP-75 media.");
     };
   } catch {
     hp75Saving = false;
     hp75StorageError("The browser could not save HP-75 media.");
   }
+}
+
+// Save as soon as the HP-75 pauses its writing; while it never does, every 750 ms.
+function hp75MediaTimer() {
+  if (hp75StorageBlocked || hp75Saving || !hp75Database) return;
+  const now = performance.now();
+  const seen = JSON.stringify([...hp75Changes(false)].map(([index, {stamp}]) => [index, stamp]));
+  if (seen === "[]") { hp75ChangedAt = 0; return; }
+  if (seen !== hp75Seen || !hp75ChangedAt) {
+    hp75Seen = seen;
+    hp75SeenAt = now;
+    hp75ChangedAt ||= now;
+  }
+  if (now - hp75SeenAt >= 100 || now - hp75ChangedAt >= 750) saveHp75Media();
 }
 
 function hp75ChangeMedia(index, media) {
@@ -391,7 +447,7 @@ function setupHp75() {
   $("hp75-pod").onchange = event => configure(-1, "", Number(event.target.value));
   $("hp75-link").addEventListener("click", refreshPorts);
   refreshPorts();
-  setInterval(saveHp75Media, 750);
-  document.addEventListener("visibilitychange", () => { if (document.hidden) saveHp75Media(); });
-  window.addEventListener("pagehide", saveHp75Media);
+  setInterval(hp75MediaTimer, 50);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) saveHp75Media(true); });
+  window.addEventListener("pagehide", () => saveHp75Media(true));
 }

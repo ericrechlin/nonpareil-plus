@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""What the HP-75C has just written to a disc in its Lite page is still there when the page is closed or
+reloaded right after it, in Chromium and Firefox; a disc that version 1.0 kept opens; and a window that
+closes never replaces what another window has saved."""
+import argparse
+import base64
+from pathlib import Path
+import time
+import zipfile
+
+from playwright.sync_api import sync_playwright
+
+from check_saved import wait_for
+
+FIXTURE = Path(__file__).resolve().parents[1] / 'tests/fixtures/states-1.0.zip'
+IMAGE = """() => { let s = ''; if (hp75Media[0]) for (const b of engine.FS.readFile(hp75Media[0].path))
+  s += String.fromCharCode(b); return btoa(s); }"""
+SEED = """data => new Promise((done, failed) => { const open = indexedDB.open('nonpareil-lite-hp75', 1);
+  open.onupgradeneeded = () => open.result.createObjectStore('media');
+  open.onerror = () => failed(open.error);
+  open.onsuccess = () => { const tx = open.result.transaction('media', 'readwrite');
+    const image = {name: 'HDRIVE1.lif', locked: false, data: Uint8Array.from(atob(data), c => c.charCodeAt(0))};
+    tx.objectStore('media').put({revision: 3, slots: [image, null, null]}, stateKey);
+    tx.oncomplete = () => { open.result.close(); done(); }; }; })"""
+
+
+def image(page):
+    return base64.b64decode(page.evaluate(IMAGE))
+
+
+def ready(page):
+    wait_for(page, "document.body.dataset.ready === 'true'", 90)
+    page.wait_for_timeout(700)
+    return page
+
+
+def opened(context, file):
+    page = context.new_page()
+    page.goto(file.resolve().as_uri())
+    return ready(page)
+
+
+def leave(page, file, delay, how):
+    page.wait_for_timeout(delay)
+    if how == 'reload':
+        page.reload()
+        return ready(page)
+    context = page.context
+    page.close(run_before_unload=True)
+    time.sleep(1)
+    return opened(context, file)
+
+
+def typed(page, line, wait=2500):
+    page.focus('main canvas')
+    page.keyboard.press('Escape')
+    page.wait_for_timeout(400)
+    page.keyboard.type(line, delay=120)
+    page.keyboard.press('Enter')
+    page.wait_for_timeout(wait)
+
+
+def copied(page, name):
+    typed(page, f"COPY 'PROG' TO '{name}:D1'", 0)
+    stop = time.monotonic() + 20
+    while name.encode() not in image(page):
+        assert time.monotonic() < stop, 'the disc never held ' + name
+        page.wait_for_timeout(20)
+
+
+def drive(page, button):
+    page.click('#hp75-link')
+    page.locator('#hp75 summary', has_text='HDRIVE').click()
+    page.locator('#hp75-drives fieldset').first.locator(button).click()
+    page.click('#hp75-close')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--files', type=Path, required=True)
+    parser.add_argument('--output', type=Path)
+    args = parser.parse_args()
+    file, failures = args.files / '75c.html', []
+
+    def check(label, good):
+        print('PASS' if good else 'FAIL', label, flush=True)
+        if not good:
+            failures.append(label)
+
+    with sync_playwright() as pw:
+        for kind in (pw.chromium, pw.firefox):
+            browser = kind.launch()
+            context = browser.new_context(viewport={'width': 1300, 'height': 850})
+            page = opened(context, file)
+            drive(page, '[data-new]')
+            for line in "EDIT 'PROG'", '10 PRINT 12345', "ASSIGN IO ':D1,:D2,:DL'", "INITIALIZE ':D1'":
+                typed(page, line)
+            page.wait_for_timeout(4000)
+            for name, delay, how in (('A0', 0, 'close'), ('B300', 300, 'close'), ('C1000', 1000, 'close'),
+                                     ('D2000', 2000, 'close'), ('E300', 300, 'reload'), ('F0', 0, 'reload')):
+                copied(page, name)
+                page = leave(page, file, delay, how)
+                check(f'{kind.name}: {name} copied to the disc, {how} {delay} ms later: the file is on it',
+                      name.encode() in image(page))
+            if args.output:
+                (args.output / f'lite-disc-{kind.name}.dat').write_bytes(image(page))
+            second = opened(context, file)
+            copied(page, 'FIRST')
+            page.wait_for_timeout(1500)
+            copied(second, 'SECOND')
+            second.close(run_before_unload=True)
+            time.sleep(1)
+            page = leave(page, file, 0, 'close')
+            check(f'{kind.name}: a second window that closes leaves the disc the first one saved',
+                  b'FIRST' in image(page) and b'SECOND' not in image(page))
+            context.close()
+
+            with zipfile.ZipFile(FIXTURE) as states:
+                kept = states.read('hp75-disc.dat') if 'hp75-disc.dat' in states.namelist() else b''
+            context = browser.new_context()
+            page = opened(context, file)
+            page.evaluate(SEED, base64.b64encode(kept).decode())
+            page = leave(page, file, 0, 'reload')
+            check(f'{kind.name}: the disc kept by 1.0 is in the drive', kept and image(page) == kept)
+            context.close()
+            browser.close()
+    if failures:
+        raise SystemExit(f'{len(failures)} failures')
+
+
+if __name__ == '__main__':
+    main()
