@@ -11,7 +11,8 @@ else's file changes, and when the counts below are wrong.
 The simulator descends from Eric Smith's Nonpareil. **What comes from
 Nonpareil is `GPL-3.0-only`** (confirmed by Eric Smith). That covers its
 sources, the files that hold or follow passages of them, the skins with his
-segments and scancodes, and its files that carry no notice of their own.
+segments and scancodes, and its files that carry no notice of their own (for the `ncd/` files, see
+"Model definitions, artwork and fonts").
 Some of his notices named GPL version 2; they now name version 3.
 `COPYING` is the text of GPL version 3. The `COPYING` and README that came with
 Nonpareil are kept as they were in `doc/COPYING-upstream.txt` and
@@ -101,8 +102,13 @@ stb_truetype (public domain or MIT, `third_party/stb`).
 
 ## Model definitions, artwork and fonts
 
-The `ncd/` model definitions and derived files are under Creative Commons
-Attribution-ShareAlike 2.5 (`LICENSES/CC-BY-SA-2.5.html`). Other assets carry their own
+Each model definition in `ncd/` states its license in the file: most GPL
+version 3, three CC BY-SA 3.0, and the HP-75C's GPL version 2 or later. The
+assembly listings that carry a notice state theirs the same way. The listings
+without a notice came with Nonpareil (`doc/COPYING-upstream.txt` is what it
+said about them; `LICENSES/CC-BY-SA-2.5.html` is the license it names there).
+
+Other assets carry their own
 notices beside them and in `LICENSES/`: TeX Gyre Heros and Termes subsets (GUST
 Font License), a Jost subset for the HP-01's a (SIL Open Font License 1.1), DejaVu
 Sans Condensed subsets (Bitstream Vera and DejaVu terms),

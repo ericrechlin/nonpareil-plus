@@ -106,7 +106,7 @@ the original control geometry relative to its displayed background. The four
 Voyagers use the original base and segment images joined as in the upstream
 build. The 38E uses the archive's 38C image, and the 41CX uses its 41CV image.
 
-The archive licenses the KML under GPL version 2 only. Its credits identify
+The KML is under GPL version 3 (confirmed by Eric Smith; the archive's own notices named version 2). The archive's credits identify
 David Hicks's photographs as included by permission and credit Maciej
 Bartosiak and Thomas Olesen for artwork. David Hicks's photographs are released
 only in this pac: the Windows, web, Android and source packages are checked for
@@ -121,7 +121,7 @@ For an offline build, pass the matching codeload tarball with
 The 10C, 19C, 22, 27, 29C, 31E, 33E, 41C, 67, 70, 91, 92 and 97 use
 a composite PNG with the original key hit areas. The KML retains the live
 switch and display sprites. The pac includes upstream credits and licensing
-notices and the GPL version 2 text. The 35-early, 45-early and 15C-192
+notices and the GPL version 3 text. The 35-early, 45-early and 15C-192
 firmware use their parent models’ faces.
 
 ## Build Photo

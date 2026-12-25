@@ -42,6 +42,17 @@ def bundled_input(directory, name):
         raise ValueError(f'{directory}: contents differ from the source ZIP manifest')
 
 
+def gpl3(kml):
+    """Nonpareil's notices that name GPL version 2 name version 3 (confirmed by Eric Smith)."""
+    lines = ('under the terms of the GNU General Public License version 3 as',
+             'published by the Free Software Foundation.  Note that permission is NOT',
+             'granted to redistribute or modify Nonpareil under the terms of any other',
+             'version, earlier or later, of the General Public License.')
+    return re.sub(r'(?ms)^(#[ \t]*)under the terms of the GNU General Public License,? version 2\b.*?'
+                  r'any later version of the General Public License\.',
+                  lambda match: '\n'.join(match[1] + line for line in lines), kml)
+
+
 def compose_face(layout, dest, save_input=lambda path: None):
     # The pinned NUI builder searches from the model directory up to nui/.
     def asset(name):
@@ -96,7 +107,7 @@ def compose_face(layout, dest, save_input=lambda path: None):
     active = re.sub(r'(?m)#.*$', '', kml)
     for name in set(re.findall(r'\bimage "([^"]+)"', active)) - {'face.png'}:
         shutil.copyfile(asset(name), dest / name)
-    (dest / layout.name).write_text(kml)
+    (dest / layout.name).write_text(gpl3(kml))
 
 
 def add_upstream(archive, scratch, dest, manifest, inputs=None):
@@ -139,10 +150,12 @@ def add_upstream(archive, scratch, dest, manifest, inputs=None):
         shutil.copyfile(root / source, dest / (name + '-upstream'))
     save_input(root / 'LICENSES/GPL-2.txt')
     shutil.copyfile(root / 'LICENSES/GPL-2.txt', dest / 'GPL-2.txt')
+    shutil.copyfile(Path(__file__).resolve().parents[1] / 'LICENSES/GPL-3.0.txt', dest / 'GPL-3.0.txt')
     with (dest / 'SOURCE.txt').open('a') as f:
         f.write(f'\nAdditional faces from {UPSTREAM}/tree/{REVISION}\n'
                 f'{UPSTREAM_URL}\nSHA-256 {UPSTREAM_SHA256}\n'
-                'Upstream GPL-2.0-only KML adapted for a flattened face and original key hit areas.\n'
+                'Upstream KML, GPL version 3 (confirmed by Eric Smith), adapted for a flattened face and\n'
+                'original key hit areas.\n'
                 'Composited original images at the upstream offsets. The KML image credits and\n'
                 'CREDITS-upstream identify the artists, including Maciej Bartosiak, Eric Smith\n'
                 'and Xavier Théry (HP-67). See COPYING-upstream for upstream licensing details.\n')
@@ -195,7 +208,7 @@ def convert(archive, dest, scratch, upstream_archive=None, inputs=None):
             # The current simulator supplies this model's firmware.
             kml = re.sub(r'(?m)^\s*rom "[^"]+"[^\n]*$', '\n\tlabel "Classic Nonpareil"', kml)
             kml, bounds = rebase_background(kml)
-            (folder / (model + '.kml')).write_bytes(kml.encode('latin1'))
+            (folder / (model + '.kml')).write_bytes(gpl3(kml).encode('latin1'))
             filename = re.search(r'(?m)^\s*image "([^"]+)"', kml)[1]
             image = folder / filename
             if model in ('11c', '12c', '15c', '16c'):
@@ -217,7 +230,8 @@ def convert(archive, dest, scratch, upstream_archive=None, inputs=None):
     (dest / 'SOURCE.txt').write_text(f'Nonpareil 0.78\n{URL}\nSHA-256 {SHA256}\n'
         'KML modifications: replace the ROM directive with the appearance label; translate photo coordinates.\n'
         'Photos cropped at their 0.78 KML background bounds; Voyager graphics joined as in image/SConscript.\n'
-        'KML is licensed under GPL version 2 only. See COPYING for the license and CREDITS\n'
+        'KML is licensed under GPL version 3 (confirmed by Eric Smith), see GPL-3.0.txt. COPYING is\n'
+        'the file as Nonpareil 0.78 had it. See CREDITS\n'
         'for artwork attribution, including the photographs supplied by David Hicks by permission.\n'
         '\nCredits that go with the images and KML files of this pac (CREDITS-upstream repeats them):\n\n'
         'Images of the HP-21, HP-22, HP-25, HP-27, HP-29C, HP-32E, HP-33C,\n'
