@@ -4432,7 +4432,8 @@ private void aboutDialog(){
   .setMessage("Nonpareil+ "+version+"\nUpstream emulator: Eric Smith and contributors\n"+
    "HP-75C: Emu75 by J-F Garnier\n"+
    "HP-41: parts adapted from V41 by Warren Furlow, Christoph Gießelink and contributors\n"+
-   "Android frontend: Eric Rechlin")
+   "Android frontend: Eric Rechlin\n"+
+   "Code from Nonpareil: GPL version 3. New code of Nonpareil+: GPL version 2 or later.")
   .setNeutralButton("Licenses and credits",(d,i)->licenseList())
   .setPositiveButton("OK",null).show();
 }

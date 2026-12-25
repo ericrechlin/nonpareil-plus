@@ -4,6 +4,7 @@
 
 Everything saved with 1.0 opens.
 
+- **Licenses.** What comes from Eric Smith's Nonpareil is now under GPL version 3, the new code of Nonpareil+ stays GPL version 2 or later, and six calculator definitions made for Nonpareil+ say who made them and what they are based on.
 - **Paste enters numbers correctly.** On the HP-25, 25C, 33C, 33E, 34C and 67, a digit, the point or a part of the exponent could be dropped without a message. Paste now types more slowly, and on every model it compares the display with the number and tells you when they differ.
 - **Windows and Linux: closing the window asks whether to save.** Until now, a program you had keyed in was gone without a question, unless Auto Save On Exit was on. With changes that are not in a file yet, the program now asks: Save, Don't Save or Cancel. It also asks before another calculator or a state file takes the place of a changed one. Auto Save On Exit still saves without asking when the window closes, and Auto Save Files when another calculator is opened.
 - **Windows and Linux: a new calculator no longer replaces a saved one.** On Linux, with Auto Save On Exit or Auto Save Files on, answering No to "Resume from its latest saved state?" saved the new, empty calculator over the old one, and with only Auto Save Files on, starting and closing the program was enough. On Windows this happened when the same calculator was started new again without closing the program. What was saved before is now kept as a file of its own, and File > Open State opens it.

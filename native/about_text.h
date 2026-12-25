@@ -28,7 +28,9 @@ static inline size_t np_about_windows(char *buffer, size_t size) {
                   "HP-75C emulation adapted from Emu75 by J-F Garnier, copyright 2010-2026 "
                   "J-F Garnier.\n\n"
                   "Parts of the HP-41 support are adapted from V41 by Warren Furlow, "
-                  "Christoph Gie\303\237elink and contributors.",
+                  "Christoph Gie\303\237elink and contributors.\n\n"
+                  "Code from Nonpareil: GPL version 3.  New code of Nonpareil+: GPL "
+                  "version 2 or later.",
                   np_about_head());
 }
 
@@ -42,6 +44,7 @@ static inline size_t np_about_text(char *buffer, size_t size,
                   "HP-75C: Emu75 by J-F Garnier\n"
                   "HP-41: parts adapted from V41 by Warren Furlow, Christoph Gie\303\237elink and contributors\n"
                   "%s"
+                  "Code from Nonpareil: GPL version 3. New code of Nonpareil+: GPL version 2 or later.\n"
                   "See COPYING and LICENSES for source and asset terms.",
                   np_about_head(), frontend && *frontend ? frontend : "");
 }

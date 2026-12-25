@@ -6,7 +6,7 @@ US Patent 4,158,285 (ncd/01/patent/01.def).  Decoding mirrors
 proc_cricket.c exactly.
 Parts from dis_woodstock.c, Copyright 2005-2010 Eric Smith <eric@brouhaha.com>
 Copyright 2026 Nonpareil native port contributors
-SPDX-License-Identifier: GPL-2.0-only
+SPDX-License-Identifier: GPL-3.0-only
 */
 
 static const char *cricket_field_mnem [8] =

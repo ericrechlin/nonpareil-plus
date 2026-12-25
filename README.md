@@ -428,8 +428,9 @@ original application pacs. The card manifests credit the people who
 transcribed them. Bernhard Emese (panamatik.de) wrote the Panamatik LP
 firmware and allows free use of it; see [third_party/panamatik](third_party/panamatik/LICENSE.txt). See [CREDITS](CREDITS) for contributor and component credits.
 
-Simulator and frontend files carry GPL notices, including GPL-2.0 and
-GPL-3.0 terms. Model assets and fonts have their own notices, including
+The code from Nonpareil is GPL version 3, the new code of Nonpareil+ is GPL
+version 2 or later, and the programs are distributed under GPL version 3; see
+[LICENSING.md](LICENSING.md). Model assets and fonts have their own notices, including
 Creative Commons and font licenses. See [COPYING](COPYING),
 [LICENSES](LICENSES), file headers and the notices beside each source. The
 HP-41 back labels use embedded TeX Gyre Heros, and the vector card renderer

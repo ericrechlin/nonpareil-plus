@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 #ifndef ASM_COND_H
 #define ASM_COND_H
 

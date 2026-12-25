@@ -4,11 +4,12 @@ dis_classic.c - disassembler for the HP Classic processor family
 
 Parts from dis_woodstock.c, Copyright 2005-2010 Eric Smith <eric@brouhaha.com>
 Copyright 2026 Nonpareil native port contributors
-SPDX-License-Identifier: GPL-2.0-only
+SPDX-License-Identifier: GPL-3.0-only
 Nonpareil is free software; you can redistribute it and/or modify it
-under the terms of the GNU General Public License version 2 as
-published by the Free Software Foundation.  No permission is granted
-under the terms of any later version of the General Public License.
+under the terms of the GNU General Public License version 3 as
+published by the Free Software Foundation.  Note that permission is NOT
+granted to redistribute or modify Nonpareil under the terms of any other
+version, earlier or later, of the General Public License.
 
 Nonpareil is distributed in the hope that it will be useful, but
 WITHOUT ANY WARRANTY; without even the implied warranty of

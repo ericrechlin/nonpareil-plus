@@ -8,20 +8,22 @@ else's file changes, and when the counts below are wrong.
 
 ## Program sources
 
-The simulator descends from Eric Smith's Nonpareil, and its own files carry
-two different GPL versions. Most of the original simulator (for example
-`src/util.c`, `src/proc_classic.c`, `src/calcdef.c`) is under **GPL version 2
-only**: the notice says permission is not granted under any later version.
-His later files (`src/proc.h`, `src/proc_nut.c`, `src/helios.c`, the
-assemblers) are under **GPL version 3 only**: their notice refuses earlier and
-later versions. Those files keep their licenses.
+The simulator descends from Eric Smith's Nonpareil. **What comes from
+Nonpareil is `GPL-3.0-only`** (confirmed by Eric Smith). That covers its
+sources, the files that hold or follow passages of them, the skins with his
+segments and scancodes, and its files that carry no notice of their own.
+Some of his notices named GPL version 2; they now name version 3.
+`COPYING` is the text of GPL version 3. The `COPYING` and README that came with
+Nonpareil are kept as they were in `doc/COPYING-upstream.txt` and
+`doc/README-upstream.txt`.
 
 **New work written for Nonpareil+ is `GPL-2.0-or-later`**: the frontends, the
 face renderer, the keyboard overlays, the program translator, Nonpareil-Lite
 (`lite/`, including its page fragments, stylesheet and README, which carry no
 header), and their tools and tests. Its history, and a comparison with every
 version of Eric Smith's sources and with the third-party code here, show
-nothing taken from them beyond ordinary boilerplate.
+nothing taken from them beyond ordinary boilerplate. The text of GPL version 2
+is in `LICENSES/GPL-2.txt`.
 
 New files that hold or follow code of others keep the license that belongs to
 that code. `tests/license-kept.txt` lists every program source under another
@@ -30,9 +32,8 @@ author, with the reason. No other file may name him:
 
 - `src/dis_classic.c`, `src/dis_cricket.c`, `src/proc_cricket.c`,
   `src/proc_cricket.h` and `native/paper_text.c` hold passages of Eric Smith's
-  `GPL-2.0-only` files. They are `GPL-2.0-only` and name him. So are the
-  default skins of the Classic and Woodstock calculators, whose segments and
-  scancodes are his.
+  files. They are `GPL-3.0-only` and name him. So are the default skins of the
+  Classic and Woodstock calculators, whose segments and scancodes are his.
 - `src/proc_woodstock_hp10.inc` follows x11-calc by Mike Turner (GPL-3) and
   stays `GPL-3.0-only`. The files that follow
   other emulators' formats or protocols keep the license they had.
@@ -74,32 +75,25 @@ License 1.1 (`LICENSES/Inconsolata-OFL-1.1.txt`,
 shipped with every package). The HP-75C's LCD character set, `src/hp75/hp75_lcd_font.c`, is read
 from the character table in HP's HP-75 Owner's Manual (the HP-75 draws its
 characters in its display chips, so the ROMs have no table to take). GPL-2.0-or-later
-combines with all of the licenses above, so it adds nothing to the open
-question below.
+combines with all of the licenses above.
 
 Counts at the time of writing (`tools/license_inventory.py`):
 
 | Declared license | Files |
 | --- | --- |
-| GPL-2.0-or-later | 330 |
-| GPL-2.0-only | 68 |
-| GPL-3.0-only | 32 |
+| GPL-2.0-or-later | 331 |
+| GPL-3.0-only | 102 |
 | OFL-1.1 (font data) | 3 |
 | Unlicense OR 0BSD | 2 |
 | BSD-2-Clause (font data) | 2 |
-| No declaration (listed in `tests/license-undeclared.txt`) | 11 |
+| No declaration (listed in `tests/license-undeclared.txt`) | 8 |
 
 The files without a declaration are font, glyph and table data, whose sources
-are named in them, and three small files of the original.
+are named in them.
 
-**Open question.** Every executable (Windows, WebAssembly and Android)
-combines GPL-2.0-only and GPL-3.0-only files, and those two licenses are not
-compatible with each other. The original Nonpareil already combined them, so
-this question was inherited from upstream, not introduced here. New work is
-`GPL-2.0-or-later`, which combines with both, so it adds nothing to the
-question. Only Eric Smith can resolve it for his files, by allowing version 3
-for those that are under version 2; the reverse would not be enough, because
-other files here are under version 3 only. Until then every file stays under the notice it carries.
+Every executable (Windows, Linux, WebAssembly and Android) combines
+`GPL-3.0-only` files with `GPL-2.0-or-later` and other compatible files, and is
+distributed under GPL version 3.
 
 Third-party code keeps its own terms: libxml2 (MIT, fetched at build time and
 included in the source archive), lodepng (zlib, `third_party/lodepng`),
@@ -108,7 +102,7 @@ stb_truetype (public domain or MIT, `third_party/stb`).
 ## Model definitions, artwork and fonts
 
 The `ncd/` model definitions and derived files are under Creative Commons
-Attribution-ShareAlike 2.5 (see `COPYING`). Other assets carry their own
+Attribution-ShareAlike 2.5 (`LICENSES/CC-BY-SA-2.5.html`). Other assets carry their own
 notices beside them and in `LICENSES/`: TeX Gyre Heros and Termes subsets (GUST
 Font License), a Jost subset for the HP-01's a (SIL Open Font License 1.1), DejaVu
 Sans Condensed subsets (Bitstream Vera and DejaVu terms),

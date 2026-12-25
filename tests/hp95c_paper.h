@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only; the character tables are from src/pick.c, Copyright 2007-2010 Eric Smith <eric@brouhaha.com> */
+/* SPDX-License-Identifier: GPL-3.0-only; the character tables are from src/pick.c, Copyright 2007-2010 Eric Smith <eric@brouhaha.com> */
 #ifndef NP_TEST_HP95C_PAPER_H
 #define NP_TEST_HP95C_PAPER_H
 enum { key_settle = 60000 };

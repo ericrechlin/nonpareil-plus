@@ -133,9 +133,10 @@ def add_upstream(archive, scratch, dest, manifest, inputs=None):
             continue
         compose_face(layout, dest / (layout.stem + '-classic'), save_input)
         ET.SubElement(manifest, 'face', model=layout.stem)
-    for name in ('COPYING', 'CREDITS'):
-        save_input(root / name)
-        shutil.copyfile(root / name, dest / (name + '-upstream'))
+    # The additional faces keep the notices they were published with.
+    for name, source in (('COPYING', 'doc/COPYING-upstream.txt'), ('CREDITS', 'CREDITS')):
+        save_input(root / source)
+        shutil.copyfile(root / source, dest / (name + '-upstream'))
     save_input(root / 'LICENSES/GPL-2.txt')
     shutil.copyfile(root / 'LICENSES/GPL-2.txt', dest / 'GPL-2.txt')
     with (dest / 'SOURCE.txt').open('a') as f:

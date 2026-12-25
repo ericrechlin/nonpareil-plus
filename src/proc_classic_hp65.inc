@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only
+/* SPDX-License-Identifier: GPL-2.0-or-later
  * HP-65 extensions to the Classic core. Hardware behavior investigated using
  * Jacques Laporte's archived 2007-2010 Java simulator and HP-65 ROM listing.
  * See doc/native/hp65.md. Included here to share the Classic register helpers.

@@ -192,7 +192,7 @@ def engine_notices(engine_dir, target):
     simulator = [
         "Copyright 1995–2024 Eric L. Smith and contributors.",
         "Copyright 2026 Nonpareil+ contributors.",
-        "GPL version 2 only, GPL version 3 only, and GPL version 2 or later.",
+        "GPL version 3 only, and GPL version 2 or later.",
     ]
     code_credits = (
         ("hp41_rom_display", "HP-41 program decoding and relocation: Copyright © 1989–2002 "

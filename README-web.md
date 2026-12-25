@@ -376,10 +376,10 @@ throwing quota errors. This focused fault-injection suite passed 18 checks.
 
 ## Licensing
 
-Nonpareil is GPL-2 (see `COPYING`, `CREDITS`, `LICENSES`); this port
-relicenses nothing. `native/web.c`, `web/` and `tools/test_web.py` are
-new files under the same terms as the native port (GPL-2-compatible;
-SPDX headers in each file). ROM images remain the property of their
+The code from Nonpareil is GPL version 3 and the new code of Nonpareil+ is
+GPL version 2 or later (see `LICENSING.md`, `COPYING`, `CREDITS`, `LICENSES`).
+`native/web.c`, `web/` and `tools/test_web.py` are new files of Nonpareil+
+(SPDX headers in each file). ROM images remain the property of their
 owners and are served from the locally prepared tree, not embedded.
 
 ## Remaining work

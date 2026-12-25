@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-2.0-only
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Trace a printed logo from a scan into a few smooth cubic curves (the Laitram XQ2's "XQ").
 
     python3 tools/trace_logo.py SCAN X0 Y0 X1 Y1 [--rotate DEG] [--level V] [--tolerance PX]

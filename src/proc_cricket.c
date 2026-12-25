@@ -1,6 +1,6 @@
 /* Parts from proc_woodstock.c and proc_tmc1500.c, Copyright 2004-2010, 2022 Eric Smith <spacewar@gmail.com>
 Copyright 2026 Nonpareil native port contributors
-SPDX-License-Identifier: GPL-2.0-only
+SPDX-License-Identifier: GPL-3.0-only
 
 Cricket processor (HP-01 LED wristwatch calculator) — core and watch
 hardware.  See proc_cricket.h for the provenance statement: semantics
@@ -8,17 +8,19 @@ follow Eric Smith's cricket definition (ncd/01/patent/01.def, from US
 Patent 4,158,285) and were cross-checked against the publicly
 distributed panamatik HP-01 emulator; none of its code is copied.
 
-This program is free software; you can redistribute it and/or modify
-it under the terms of the GNU General Public License version 2 as
-published by the Free Software Foundation, and no later version.
+Nonpareil is free software; you can redistribute it and/or modify it
+under the terms of the GNU General Public License version 3 as
+published by the Free Software Foundation.  Note that permission is NOT
+granted to redistribute or modify Nonpareil under the terms of any other
+version, earlier or later, of the General Public License.
 
 This program is distributed in the hope that it will be useful, but
 WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-General Public License version 2 for more details.
+General Public License version 3 for more details.
 
 You should have received a copy of the GNU General Public License
-version 2 along with this program; if not, see
+version 3 along with this program; if not, see
 <https://www.gnu.org/licenses/>.
 */
 
