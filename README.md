@@ -286,7 +286,9 @@ its media, independently of the surrounding controls.
 
 Install Qt 6 development files (`qt6-base-dev`) and `libpulse-dev` as well, then configure with
 `-DNP_QT=ON`; the program is `nonpareil-plus` in the build folder, next to the prepared faces
-(`build/all-calculators`, found with `--faceplates FOLDER`). `ctest -R qt-ui` runs the headless tests
+(`build/all-calculators`, found with `--faceplates FOLDER`). `make run` starts that
+program the same way (`tools/make_run.sh`); extra arguments go to the program, and a
+symlink named for a model opens that calculator. `ctest -R qt-ui` runs the headless tests
 (`QT_QPA_PLATFORM=offscreen`). `tools/package_linux.py` makes the `.deb` and the AppImage's directory.
 The Qt front end is in `native/qt/`; it reaches the core only through `native/qt/qt_bridge.h`.
 
@@ -311,7 +313,8 @@ that use the prepared calculators.
 You can open a model with the host CLI using
 `build/native-small/np-native-test build/runtime/faceplates/15c-adaptive/15c.kml`.
 
-**Tests**. `make check` (`tools/check.sh`) builds and runs the default tests:
+**Tests**. `make run` starts the desktop calculator from the build (`tools/make_run.sh`).
+`make check` (`tools/check.sh`) builds and runs the default tests:
 every model's emulation, debugger and display checks, and the face, card, book
 and module sweeps on a representative sample of models, sizes and cases (about
 15 CPU-minutes). `make check-full` (`tools/check.sh --full`) configures with
