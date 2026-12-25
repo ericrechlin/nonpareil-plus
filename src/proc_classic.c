@@ -162,7 +162,7 @@ static bool classic_write_rom (sim_t      *sim,
 {
   classic_cpu_reg_t *cpu_reg = get_chip_data (sim->first_chip);
 
-  if ((bank >= MAX_BANK) || (addr > (MAX_PAGE * PAGE_SIZE)))
+  if ((bank >= MAX_BANK) || (addr >= (MAX_PAGE * PAGE_SIZE)))
     return false;
 
   cpu_reg->rom_exists [addr] = true;

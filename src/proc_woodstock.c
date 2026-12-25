@@ -1758,7 +1758,7 @@ static bool woodstock_execute_cycle (sim_t *sim)
   if ((sim->debug_flags & (1 << SIM_DEBUG_KEY_TRACE)) &&
       (act_reg->inst_state == inst_normal))
     {
-      if ((sim->platform == PLATFORM_TOPCAT) || (sim->platform = PLATFORM_CLYDE))
+      if ((sim->platform == PLATFORM_TOPCAT) || (sim->platform == PLATFORM_CLYDE))
 	{
 	  if (opcode == 01320)
 	    {
