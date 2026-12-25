@@ -5233,7 +5233,7 @@ function configureModelPanels() {
  * loaded skins. A choice is kept per model under nonpareil.skinChoice.<id>. A
  * chosen skin that no longer ships opens the adaptive face with a one-line
  * notice. Old Nonpareil skins (0.78, 0.79, upstream) load with "Load skin…"
- * in the Files tab:
+ * in the Appearance dialog:
  * they dress the running calculator (np_select_skin, its own ROM) and are
  * kept in this browser. */
 const SKIN_CHOICE = 'nonpareil.skinChoice.';
@@ -5259,7 +5259,7 @@ function skinFor(id) {
   if (choice === '' ? stockShipped(entry) : knownSkin(entry, choice)) return choice;
   removePreference(SKIN_CHOICE + id);
   note('The skin you chose for the ' + modelName(id) + ' no longer ships; it opens on its adaptive face. ' +
-       '"Load skin…" in Files loads an old Nonpareil skin.');
+       '"Load skin…" in Appearance loads an old Nonpareil skin.');
   return defaultSkin(id);
 }
 function modelTitle(title) {
@@ -5399,7 +5399,7 @@ function configureSkinSelector() {
   $('skin-name').textContent = (skins.find(([value]) => value === active) || skins[0])?.[1] || '';
   const options = skins.map(([value, name, description]) =>
     new Option(name + ' (' + description + ')', value, false, value === active));
-  /* No "Load skin…" here; an old skin loads from the Files tab. */
+  /* No "Load skin…" here; the dialog has its own button. */
   if (currentSkin.startsWith('loaded:'))
     options.push(new Option('Remove this loaded skin', '__remove__'));
   select.replaceChildren(...options);

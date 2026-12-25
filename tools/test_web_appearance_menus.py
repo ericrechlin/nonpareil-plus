@@ -145,7 +145,7 @@ def main():
             if entry.get('stock') is not False:
                 skins.append(['', 'stock (bitmap)'])
             skins.extend([v['variant'], v['variant'] + ' (bitmap)'] for v in entry.get('variants', []))
-            # "Load skin…" is in the Files tab, not in this menu (the page).
+            # "Load skin…" is a button of the dialog, not in this menu.
             expected_skin = skins
             if appearances:
                 expected_variant = [['', adaptive.get('display_label') or 'standard']]

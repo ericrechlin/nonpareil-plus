@@ -196,7 +196,7 @@ def main():
             page.wait_for_function('window.nonpareilTest && window.nonpareilTest.currentModel', timeout=90000)
             page.wait_for_timeout(800)
             check(f'unshipped-choice-falls-back-{choice}', state(page) == ['25', 'adaptive'], state(page))
-            check(f'fallback-notice-{choice}', 'no longer ships' in notes(page) and 'Load skin' in notes(page), notes(page))
+            check(f'fallback-notice-{choice}', 'no longer ships' in notes(page) and '"Load skin…" in Appearance' in notes(page), notes(page))
             check(f'fallback-choice-cleared-{choice}', page.evaluate("localStorage.getItem('nonpareil.skinChoice.25')") is None)
             check(f'no-bitmap-in-menu-{choice}', menu(page) == ['adaptive'], menu(page))
             context.close()

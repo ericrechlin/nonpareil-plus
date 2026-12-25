@@ -24,7 +24,7 @@ def skin_zip(compact=False, title=None):
 
 
 def upload(page, compact=False, title=None):
-    # "Load skin…" is in the Files tab only.
+    # "Load skin…" is in the Appearance dialog only.
     page.click('[data-tab="stack"]')
     with page.expect_file_chooser() as chooser:
         page.click('#skin-load')
