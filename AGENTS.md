@@ -86,7 +86,13 @@ Face pixel and render hashes (`tests/face-*-pixels.txt`, `tests/face-*-render.tx
 
 ## Generated files
 
-Do not hand-edit committed generator output. Overlays, back labels, keymaps, and the other steps in [doc/native/regen-all.md](doc/native/regen-all.md) are rewritten with:
+Do not hand-edit committed generator output. Overlays (Voyager-only; HP-41 overlays in nui/overlays/41 are edited by hand), back labels, keymaps, and the other steps in [doc/native/regen-all.md](doc/native/regen-all.md) are rewritten with:
+
+```sh
+python3 tools/regen_all.py
+```
+
+To list or check the changes without rewriting:
 
 ```sh
 python3 tools/regen_all.py --list
