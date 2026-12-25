@@ -106,6 +106,16 @@ def main():
             if args.output:
                 (args.output / f'lite-disc-{kind.name}.dat').write_bytes(image(page))
             second = opened(context, file)
+            copied(page, 'QUICK')
+            page.close(run_before_unload=True)
+            time.sleep(1)
+            copied(second, 'LATE')
+            second.close(run_before_unload=True)
+            time.sleep(1)
+            page = opened(context, file)
+            check(f'{kind.name}: a window that closed 0 ms after its copy keeps it, although another open one closes later',
+                  b'QUICK' in image(page) and b'LATE' not in image(page))
+            second = opened(context, file)
             copied(page, 'FIRST')
             page.wait_for_timeout(1500)
             copied(second, 'SECOND')

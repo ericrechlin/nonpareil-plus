@@ -87,8 +87,8 @@ async function restoreHp75Media() {
   applyHp75Media();
 }
 
-function noteHp75Revision() {
-  try { localStorage.setItem(hp75RevisionKey, hp75Revision); } catch {
+function noteHp75Revision(revision = hp75Revision) {
+  try { localStorage.setItem(hp75RevisionKey, revision); } catch {
     try { localStorage.removeItem(hp75RevisionKey); } catch {}
   }
 }
@@ -127,7 +127,9 @@ function hp75Record(saved, changes) {
 }
 
 // closing: the page has no time left to read the store first, so the whole record goes in one
-// committed write, on the word of the number in localStorage.
+// committed write, on the word of the number in localStorage. The new number is noted before it: the
+// page may never hear that the write arrived, and another window must not take the old one for the last.
+// Should the write fail, the number is too high, and every window reads the store first.
 function saveHp75Media(closing = false) {
   if (hp75StorageBlocked || !hp75Database) return;
   closing = closing && hp75NotedRevision() === hp75Revision;
@@ -142,6 +144,7 @@ function saveHp75Media(closing = false) {
     let record;
     if (closing) {
       record = hp75Record(hp75Kept, changes);
+      noteHp75Revision(record.revision);
       store.put(record, stateKey);
       transaction.commit?.();
     } else {
