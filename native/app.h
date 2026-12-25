@@ -157,13 +157,15 @@ typedef struct np_app {
   /* The seconds np_tick has been given (the frontend's real time), the
      time a user's key timing is measured in; when the last key went up, in it. */
   double input_clock, key_released_at;
-  /* input_clock with each np_tick counted as 0.05 s at most, for the
-     typing rollover rule: keys queued behind a long frame came together. */
-  double rollover_clock;
-  /* Presses held back while the key pressed just before them is
-     still down (typing rollover), each until the press it waits on lets go. */
-  struct { int source, key, waits_on; double time; } deferred_input[32];
-  unsigned deferred_input_count;
+  /* Sources whose key a later press ended (end_others in app.c), until the user lets go. */
+  int ended_input[32];
+  unsigned ended_input_count;
+  bool stopwatch_waits;   /* the HP-45's stopwatch: a digit waits for its pair (hp45_stopwatch_key) */
+  int stopwatch_source, stopwatch_key;
+  double stopwatch_since; /* CHS went down, in input_clock */
+  int chord_waits;        /* the source whose key a chord's second key waits for, or 0 (chord_waits_for) */
+  int chord_source, chord_key;
+  double rollover_clock;  /* input_clock with each np_tick counted as 0.05 s at most */
   double input_time;   /* np_input_time: when the press now coming in was made */
   bool debug_key_held;
   int debug_key_source;

@@ -1,5 +1,10 @@
 # HP-41 keyboard rollover
 
+This is what the scanner does with keys that are down together. From the
+keyboard, the mouse and the touch screen only ON with another key and latched
+keys are: any other press ends the key held before it, so that quick typing loses
+nothing (see [keyboard-mapping.md](keyboard-mapping.md), "Several keys at once").
+
 Coconut (HP-41C/CV/CX) tracks physical held keys separately from its latched Nut
 keyboard register. Pressing B while A remains down retains A's latch. After A
 is released, firmware CLRKEY/?KEY scanning exposes a no-key interval and then

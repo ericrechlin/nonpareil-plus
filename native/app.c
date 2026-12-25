@@ -978,11 +978,9 @@ bool np_hp41_new(np_app *a, bool remove_modules) {
    physical source (keyboard key, pointer, latch) holds which calculator key.
    The HP-41 feeds them to its V41 scanner; the Classics feed every key to
    the CPU as it goes down (the keyboard's own diode-OR forms the address,
-   classic_input below); the other models get HP's two-key rollover, as
-   upstream Nonpareil's keyboard.c: the first key down reaches the CPU,
-   later keys are seen only once all but one are released, and if the one
-   left differs from the first it replaces it with no released gap (the
-   Voyager reads "hold ON, press x, release ON" this way). */
+   classic_input below); the other models receive one key at a time.
+   Of the calculator's keys only those of a real chord are down together
+   (keys_chord); any other press ends the key before it (end_others). */
 #define NP_LATCH_BASE (-1000000)
 static bool is_latch(int source) {
   return source >= NP_LATCH_BASE - 1000 && source <= NP_LATCH_BASE + 1000;
@@ -1002,6 +1000,12 @@ static bool direct_input(np_app *a) {
 bool np_has_rollover(np_app *a) {
   return a && a->sim;
 }
+static bool hp75_shift(int key) {
+  return key == HP75_KEY_SHIFT || key == HP75_KEY_SHIFT_R || key == HP75_KEY_CTL;
+}
+/* SHIFT and CTL are no keys of the HP-75's queue: they stay down beside the one key it takes. */
+static bool modifier_key(np_app *a, int key) { return np_is_hp75(a) && hp75_shift(key); }
+static void hp75_held_sync(np_app *a);
 static bool input_held(np_app *a, int key) {
   for(unsigned i=0;i<a->held_input_count;++i) if(a->held_input[i].key==key) return true;
   return false;
@@ -1066,10 +1070,14 @@ static void key_end(np_app *a) {
 }
 /* Two-key rollover for keyboards that receive one key at a time. */
 static void rollover_settle(np_app *a) {
-  if (!a->held_input_count) { key_end(a); return; }
-  int key = a->held_input[0].key;
-  for (unsigned i = 1; i < a->held_input_count; ++i)
-    if (a->held_input[i].key != key) return; /* two or more keys still down */
+  if (np_is_hp75(a)) hp75_held_sync(a);
+  int key = NP_NO_KEY;
+  for (unsigned i = 0; i < a->held_input_count; ++i) {
+    if (modifier_key(a, a->held_input[i].key)) continue;
+    if (key != NP_NO_KEY && a->held_input[i].key != key) return; /* two or more keys still down */
+    key = a->held_input[i].key;
+  }
+  if (key == NP_NO_KEY) { key_end(a); return; }
   if (key == a->pressed) return;
   if (a->pressed == NP_NO_KEY) { key_start(a, key); return; }
   sim_key(a->sim, a->pressed, false);
@@ -1108,131 +1116,158 @@ static void drop_source(np_app *a, int source) {
   else rollover_settle(a);
   a->dirty=true;
 }
-/* Fast typing must not lose a key ("123" gave "13").
+/* Every key typed on the computer reaches the calculator once, in the order of
+   the presses, however the keys overlap and whichever is let go first:
+   - A press ends the key held before it: that key goes up in the calculator,
+     after its shortest hold, and the new one goes down after the usual gap.
+     Its source is remembered (ended_input) until the user lets go, so that
+     neither the system's key repeat nor the release does anything more. The
+     last key pressed is the one held.
+   - Two keys are down together only where the calculator has a use for it:
+     the chords named in keys_chord, and latched keys. Their second key waits
+     0.15 s, to tell the chord from quick typing (chord_waits_for), but not
+     beside the HP-75's SHIFT and CTL, which mean the same either way.
    - A key needs time up between presses, as it needs time down. On the
      direct-input platforms a press right after a release (the next event of
      the same frame) came before the scanner saw the key up, and was lost
      (rollover_gap). key_start keeps the gap on the others.
-   - Typing rollover is not a chord. A key pressed while the key pressed just
-     before it (under 0.15 s ago) is still down is held back: a fast typist's
-     next key follows in about 0.1 s, while a chord's first key is held longer
-     before the second (the Voyager ON/- test holds ON 0.2 s), and that still
-     makes a chord at once, as before.
-       If the earlier key lets go first, the held-back press follows as a
-     press of its own (rollover_flush). If the held-back key lets go first, it
-     was a chord after all: it is pressed and released while the other is
-     still down (release_source). If both are still down 0.15 s after the
-     earlier one went down, it is a chord too, and the held-back key is
-     pressed then (rollover_promote): ON and x pressed together, ON let go
-     first, still start the Voyager self-test.
-   Both are timed in the seconds the frontend has passed to np_tick, not in
+   The gap is timed in the seconds the frontend has passed to np_tick, not in
    cycles: a sleeping HP-41 counts none between keys, and a gap made of
    cycles put the Time module's clock ahead of the computer's
-   (hp41-host-clock). The gap's cycles are run only when the user's own gap
+   (hp41-host-clock). Its cycles are run only when the user's own gap
    (input_clock) was shorter than the minimum hold, as the calculator had it:
    at a quarter of the speed it sees a quarter of the gap (the clocks keep
-   real time there). The rollover rule counts
-   each np_tick as 0.05 s at most (rollover_clock): keys typed during a long
-   frame (a slow device, a busy UI thread) are delivered together after it,
-   so its length says nothing of how long the first was held before the next.
-   At 60 frames a second the two clocks are the same. */
+   real time there). */
 static void rollover_gap(np_app *a) {
   double speed = a->speed_ratio > 0 && a->speed_ratio < 1 ? a->speed_ratio : 1;
-  if (a->held_input_count || !a->has_released || (a->input_clock - a->key_released_at) * speed >= 0.05) return;
+  if (!a->has_released || (a->input_clock - a->key_released_at) * speed >= 0.05) return;
   uint64_t now=sim_get_cycle_count(a->sim), elapsed=now>=a->key_released?now-a->key_released:0;
   unsigned minimum=minimum_key_cycles(a);
   if (elapsed<minimum) advance_for_key(a,minimum-(unsigned)elapsed);
 }
-static bool deferred_source(np_app *a, int source) {
-  for (unsigned i = 0; i < a->deferred_input_count; i++)
-    if (a->deferred_input[i].source == source) return true;
+static bool ended_source(np_app *a, int source) {
+  for (unsigned i = 0; i < a->ended_input_count; i++)
+    if (a->ended_input[i] == source) return true;
   return false;
 }
-/* The source a new press from `source` would wait on: the most recent press
-   still held back, else a non-latch key from another source pressed under
-   0.15 s ago and still down; 0 for none (a press to make at once). */
-static int rollover_waits_on(np_app *a, int source, int key) {
-  if (is_latch(source) || input_held(a, key)) return 0;
-  if (a->deferred_input_count) return a->deferred_input[a->deferred_input_count - 1].source;
-  int waits = 0; double latest = 0;
-  for (unsigned i = 0; i < a->held_input_count; i++) {
-    int s = a->held_input[i].source;
-    if (s == source || is_latch(s)) continue;
-    double at = a->held_input[i].at;
-    if (a->rollover_clock - at < 0.15 && (!waits || at >= latest)) { waits = s; latest = at; }
-  }
-  return waits;
+static void forget_ended(np_app *a, int source) {
+  for (unsigned i = 0; i < a->ended_input_count;)
+    if (a->ended_input[i] == source) a->ended_input[i] = a->ended_input[--a->ended_input_count];
+    else ++i;
 }
-static void hold_now(np_app *a, int source, int key);
-/* Press a held-back key whose key it waits on has been down 0.15 s: a chord. */
-static void rollover_promote(np_app *a) {
-  while (a->deferred_input_count) {
-    int waits = a->deferred_input[0].waits_on, source = a->deferred_input[0].source;
-    unsigned i = 0;
-    while (i < a->held_input_count && a->held_input[i].source != waits) i++;
-    if (i == a->held_input_count || a->rollover_clock - a->held_input[i].at < 0.15) return;
-    while (a->deferred_input_count && a->deferred_input[0].source == source) {
-      int key = a->deferred_input[0].key;
-      a->input_time = a->deferred_input[0].time;
-      memmove(&a->deferred_input[0], &a->deferred_input[1], --a->deferred_input_count * sizeof a->deferred_input[0]);
-      hold_now(a, source, key);
-    }
-  }
+/* The ON key of the HP-41 and the Voyagers: hardware code 0x18 of the Nut's keyboard. */
+static bool on_key(np_app *a, int key) {
+  calcdef_t *calcdef = sim_get_calcdef(a->sim);
+  platform_t platform = calcdef_get_platform(calcdef);
+  hw_keycode_t code;
+  chip_t *chip, *extra_chip;
+  int line, extra_line;
+  return (platform == PLATFORM_COCONUT || platform == PLATFORM_VOYAGER) &&
+         calcdef_get_key(calcdef, key, &code, &chip, &line, &extra_chip, &extra_line) && code == 0x18;
 }
-/* Make the held-back presses whose key has let go, in order. */
-static void rollover_flush(np_app *a) {
-  while (a->deferred_input_count) {
-    int waits = a->deferred_input[0].waits_on, source = a->deferred_input[0].source;
-    if (source_held(a, waits) || deferred_source(a, waits)) return;
-    while (a->deferred_input_count && a->deferred_input[0].source == source) {
-      int key = a->deferred_input[0].key;
-      a->input_time = a->deferred_input[0].time;
-      memmove(&a->deferred_input[0], &a->deferred_input[1], --a->deferred_input_count * sizeof a->deferred_input[0]);
-      hold_now(a, source, key);
-    }
-  }
+/* The chords: the keys a calculator reads while another one is held. Every other pair is fast typing.
+     HP-41, Voyagers   ON with any key, either one first: the self-tests, clearing the memory, the decimal
+                       point, the modules' own start-up keys.
+     HP-75C            SHIFT and CTL with any key, and with every key typed while they are down.
+     HP-67E (Panamatik's board)   f held with a top-row key: A to E (LP manual p. 57).
+     HP-45             CHS with two keys, the stopwatch: hp45_stopwatch_key below. */
+static bool keys_chord(np_app *a, int held, int key) {
+  if (np_is_hp75(a)) return hp75_shift(held) || hp75_shift(key);
+  if (np_lp_present(a->sim))
+    return held == 21 && key >= 11 && key <= 15 && !strcmp(np_lp_active_model(a->sim), "67");
+  return on_key(a, held) || on_key(a, key);
 }
 static void release_latches(np_app *a) {
   for (unsigned i = 0; i < a->held_input_count;)
     if (is_latch(a->held_input[i].source)) drop_source(a, a->held_input[i].source), i = 0;
     else ++i;
 }
+static void hold_now(np_app *a, int source, int key);
+/* The user's key stays down, the calculator's goes up. */
+static void end_source(np_app *a, int source) {
+  release_latches(a);   /* as when the user lets go of it */
+  drop_source(a, source);
+  if (a->ended_input_count == sizeof a->ended_input / sizeof a->ended_input[0]) forget_ended(a, a->ended_input[0]);
+  a->ended_input[a->ended_input_count++] = source;
+}
+/* End the keys held before a press of `key` from `source`, but for its chords. */
+static void end_others(np_app *a, int source, int key) {
+  if (is_latch(source)) return;
+  bool ended = false;
+  for (unsigned i = 0; i < a->held_input_count;) {
+    int other = a->held_input[i].source, held = a->held_input[i].key;
+    if (other == source || is_latch(other) || held == key || keys_chord(a, held, key)) { ++i; continue; }
+    end_source(a, other);
+    ended = true;
+    i = 0;
+  }
+  if (ended) rollover_gap(a);
+}
+/* The HP-45's stopwatch needs CHS and a pair of digits on the matrix before its
+   ROM samples the first press. A digit of a pair typed right after CHS waits here
+   for the other one; if none comes it is a press like any other. */
+static int hp45_stopwatch_key(np_app *a, int key) {   /* the pair's other digit, or 0 */
+  static const int pairs[][2] = {{52, 53}, {62, 63}, {72, 73}};
+  if (strcmp(a->kml->model, "45") || a->held_input_count != 1 || a->held_input[0].key != 42) return 0;
+  for (unsigned i = 0; i < 3; i++)
+    if (key == pairs[i][0] || key == pairs[i][1]) return pairs[i][0] + pairs[i][1] - key;
+  return 0;
+}
+static void stopwatch_settle(np_app *a) {
+  if (!a->stopwatch_waits) return;
+  a->stopwatch_waits = false;
+  end_others(a, a->stopwatch_source, a->stopwatch_key);
+  hold_now(a, a->stopwatch_source, a->stopwatch_key);
+}
+/* The keys of a chord may also be typed one right after the other, and ON with - or the back arrow clears the
+   memory. So they are not a chord at once. The second press waits while the first is down:
+     - the first lets go first: two presses, one after the other;
+     - the second lets go first, or both are still down 0.15 s after the first went down: a chord;
+     - a third key comes: typing, one press after the other.
+   Timed as np_tick's seconds, each tick 0.05 s at most (rollover_clock): keys typed during a long frame are
+   delivered together after it, so its length says nothing of how long the first was held. */
+static int chord_waits_for(np_app *a, int source, int key) {   /* the source to wait for, or 0 */
+  if (is_latch(source) || np_is_hp75(a)) return 0;   /* the HP-75's SHIFT and CTL only change the keys after them */
+  int waits = 0; double latest = 0;
+  for (unsigned i = 0; i < a->held_input_count; i++) {
+    int other = a->held_input[i].source, held = a->held_input[i].key;
+    if (other == source || is_latch(other) || held == key || !keys_chord(a, held, key)) continue;
+    double at = a->held_input[i].at;
+    if (a->rollover_clock - at < 0.15 && (!waits || at >= latest)) { waits = other; latest = at; }
+  }
+  return waits;
+}
+static void chord_now(np_app *a) {   /* the waiting key goes down beside the first */
+  if (!a->chord_waits) return;
+  a->chord_waits = 0;
+  end_others(a, a->chord_source, a->chord_key);
+  hold_now(a, a->chord_source, a->chord_key);
+}
+static void chord_typed(np_app *a) {   /* the first has let go, or is ended here */
+  if (!a->chord_waits) return;
+  int first = a->chord_waits;
+  a->chord_waits = 0;
+  if (source_held(a, first)) end_source(a, first);
+  end_others(a, a->chord_source, a->chord_key);
+  rollover_gap(a);
+  hold_now(a, a->chord_source, a->chord_key);
+}
+static void chord_tick(np_app *a) {
+  if (!a->chord_waits) return;
+  for (unsigned i = 0; i < a->held_input_count; i++)
+    if (a->held_input[i].source == a->chord_waits && a->rollover_clock - a->held_input[i].at < 0.15) return;
+  chord_now(a);
+}
 /* Releasing a key a source holds lets latched keys go first. */
 static void release_source(np_app *a, int source) {
+  stopwatch_settle(a);
+  if (a->chord_waits && a->chord_source == source) chord_now(a);
   if (a->debug_key_held && a->debug_key_source==source) a->debug_key_held=false;
   if (a->dm41_key && a->dm41_key_source==source) { a->dm41_key=false; a->dirty=true; }
-  if (deferred_source(a, source)) {
-    /* Let go before the key it waited on: a chord. Pressed now, while that key is
-       still down, and released after the usual hold; presses waiting on it wait on its key. */
-    int waits = 0;
-    for (unsigned i = 0; i < a->deferred_input_count;) {
-      if (a->deferred_input[i].source != source) { ++i; continue; }
-      int key = a->deferred_input[i].key;
-      waits = a->deferred_input[i].waits_on;
-      a->input_time = a->deferred_input[i].time;
-      memmove(&a->deferred_input[i], &a->deferred_input[i + 1],
-              (--a->deferred_input_count - i) * sizeof a->deferred_input[0]);
-      hold_now(a, source, key);
-    }
-    for (unsigned i = 0; i < a->deferred_input_count; i++)
-      if (a->deferred_input[i].waits_on == source) a->deferred_input[i].waits_on = waits;
-  }
+  forget_ended(a, source);
   if (!is_latch(source) && source_held(a, source)) release_latches(a);
   drop_source(a, source);
-  rollover_flush(a);
-}
-/* The HP-45's stopwatch needs three keys on the matrix before its ROM
-   samples the first press. Let the documented chords through when the
-   second digit arrives during the normal rollover window. */
-static bool hp45_stopwatch_chord(np_app *a, int key) {
-  if (a->held_input_count != 1 || a->held_input[0].key != 42 ||
-      a->deferred_input_count != 1 || strcmp(a->kml->model, "45"))
-    return false;
-  int other = a->deferred_input[0].key;
-  int first = key < other ? key : other;
-  int last = key < other ? other : key;
-  return (first == 52 && last == 53) || (first == 62 && last == 63) ||
-         (first == 72 && last == 73);
+  if (a->chord_waits && a->chord_waits == source) chord_typed(a);
 }
 
 static void hold_source(np_app *a, int source, int key) {
@@ -1251,38 +1286,48 @@ static void hold_source(np_app *a, int source, int key) {
   }
   for(unsigned i=0;i<a->held_input_count;++i)
     if(a->held_input[i].source==source && a->held_input[i].key==key) return;
-  if (hp45_stopwatch_chord(a, key)) {
-    int deferred_source = a->deferred_input[0].source;
-    int deferred_key = a->deferred_input[0].key;
-    a->deferred_input_count = 0;
-    hold_now(a, deferred_source, deferred_key);
+  int other = is_latch(source) ? 0 : hp45_stopwatch_key(a, key);
+  if (a->stopwatch_waits && other == a->stopwatch_key) {
+    a->stopwatch_waits = false;
+    hold_now(a, a->stopwatch_source, other);
     hold_now(a, source, key);
     return;
   }
-  int waits = rollover_waits_on(a, source, key);
-  if (waits) {
-    unsigned n = a->deferred_input_count;
-    if (n < sizeof a->deferred_input / sizeof a->deferred_input[0]) {
-      a->deferred_input[n].source = source; a->deferred_input[n].key = key; a->deferred_input[n].waits_on = waits;
-      a->deferred_input[n].time = a->input_time;
-      a->deferred_input_count = n + 1;
-    }
+  stopwatch_settle(a);
+  if (other && a->held_input_count == 1 && a->held_input[0].key == 42 && a->input_clock == a->stopwatch_since) {
+    a->stopwatch_waits = true;
+    a->stopwatch_source = source;
+    a->stopwatch_key = key;
     return;
   }
+  chord_typed(a);
+  int waits = chord_waits_for(a, source, key);
+  if (waits) {
+    a->chord_waits = waits;
+    a->chord_source = source;
+    a->chord_key = key;
+    return;
+  }
+  end_others(a, source, key);
   hold_now(a, source, key);
 }
 static void hold_now(np_app *a, int source, int key) {
   if(a->held_input_count>=128) return;
-  bool held=input_held(a,key), first=!a->held_input_count;
-  /* the gap after a release first, so `since` is the press itself (rollover_waits_on) */
-  if (direct_input(a) ? !held : first && a->pressed == NP_NO_KEY) rollover_gap(a);
+  bool held=input_held(a,key), first=true, modifier=modifier_key(a,key);
+  for (unsigned i = 0; i < a->held_input_count; i++) first &= modifier_key(a, a->held_input[i].key);
+  /* the gap after a release first, so `since` is the press itself */
+  if (first && !modifier && (direct_input(a) || a->pressed == NP_NO_KEY)) rollover_gap(a);
   a->held_input[a->held_input_count].source=source;
   a->held_input[a->held_input_count].since=sim_get_cycle_count(a->sim);
   a->held_input[a->held_input_count].at=a->rollover_clock;
+  if (key == 42) a->stopwatch_since = a->input_clock;
   a->held_input[a->held_input_count++].key=key;
   if (direct_input(a)) {
     if(!held) sim_key(a->sim,key,true);
     a->pressed=a->held_input[0].key;
+  } else if (modifier) {
+    if (!held) sim_key(a->sim, key, true);
+    hp75_held_sync(a);
   } else if (first && a->pressed == NP_NO_KEY) {
     key_start(a, key);
   }
@@ -1350,13 +1395,18 @@ static void release_inputs(np_app *a) {
     a->hp75_typed_count = 0;
     a->dirty = true;
   }
-  if (np_is_hp75(a))
+  if (np_is_hp75(a)) {
     capricorn_hold(a->sim, false, false);
+    /* SHIFT or CTL held on the face with no key typed yet: not kept for the next key, as a tapped one is */
+    for (unsigned i = 0; i < a->held_input_count; i++)
+      if (hp75_shift(a->held_input[i].key) && capricorn_modifier_down(a->sim, a->held_input[i].key))
+        sim_key(a->sim, a->held_input[i].key, true);
+  }
   a->debug_key_held=false;
   if (a->dm41_key) { a->dm41_key=false; a->dirty=true; }
-  /* A press still held back (under 0.15 s, not let go) is dropped with the
-     rest: pressed now, it would be a tap of its own as everything goes up. */
-  a->deferred_input_count=0;
+  a->stopwatch_waits=false;
+  a->chord_waits=0;
+  a->ended_input_count=0;
   if(direct_input(a)) {
     /* Also release keys restored from snapshots without a live host owner. */
     /* On Voyager, cancel the chord atomically to avoid turning a focus loss
@@ -1673,7 +1723,8 @@ static void tick_run(np_app *a, double seconds) {
     return;
   a->input_clock += seconds;
   a->rollover_clock += seconds < 0.05 ? seconds : 0.05;
-  if (a->deferred_input_count) rollover_promote(a);
+  stopwatch_settle(a);
+  chord_tick(a);
   hp41_host_clock_poll(a);
   np_paper_tick(a, seconds);
   if (np_is_hp75(a)) {
@@ -2882,6 +2933,10 @@ static void hp75_held_sync(np_app *a) {
       shift |= a->hp75_typed[i].keys[0] == HP75_KEY_SHIFT;
       ctl |= a->hp75_typed[i].keys[0] == HP75_KEY_CTL;
     }
+  for (unsigned i = 0; i < a->held_input_count; i++) {   /* on the face */
+    ctl |= a->held_input[i].key == HP75_KEY_CTL;
+    shift |= a->held_input[i].key == HP75_KEY_SHIFT || a->held_input[i].key == HP75_KEY_SHIFT_R;
+  }
   capricorn_hold(a->sim, shift, ctl);
 }
 static void hp75_typed_drop(np_app *a, int source) {
@@ -3487,11 +3542,8 @@ void np_pointer_id(np_app *a, unsigned id, int x, int y, bool down) {
   }
   if(!down) { if(a->slide.id==(int)id) a->slide.sw=-1; release_source(a,source); return; }
   drop_source(a,source); /* one physical pointer owns at most one key */
-  for (unsigned i = 0; i < a->deferred_input_count;)   /* nor a held-back press */
-    if (a->deferred_input[i].source == source)
-      memmove(&a->deferred_input[i], &a->deferred_input[i + 1],
-              (--a->deferred_input_count - i) * sizeof a->deferred_input[0]);
-    else i++;
+  if (a->chord_waits && a->chord_source == source) a->chord_waits = 0;
+  forget_ended(a,source);
   if (np_paper_button_at(a, x, y)) {
     paper_button_press(a);
     a->paper_button_pointers |= pointer;
@@ -3560,7 +3612,7 @@ unsigned np_latched_count(np_app *a) {
   return n;
 }
 bool np_inputs_idle(const np_app *a) {
-  return a && !a->held_input_count && !a->deferred_input_count && !a->hp75_typed_count &&
+  return a && !a->held_input_count && !a->stopwatch_waits && !a->chord_waits && !a->hp75_typed_count &&
          a->pressed == NP_NO_KEY;
 }
 static bool button_exists(np_app *a, int key) {
@@ -3651,7 +3703,9 @@ void np_key_identity(np_app *a, int source, int key, bool down) {
     return;
   }
   if (!down) { release_source(a, source); return; }
-  if (source_held(a, source) || deferred_source(a, source)) return; /* host auto-repeat */
+  if (source_held(a, source) || ended_source(a, source) ||
+      (a->stopwatch_waits && a->stopwatch_source == source) || (a->chord_waits && a->chord_source == source))
+    return; /* host auto-repeat */
   int keys[256];
   unsigned count = 0;
   if (!host_presses(a, key, keys, &count)) {

@@ -141,9 +141,8 @@ Why these keys:
 - **HP-41: Esc is now ON** (it was ←). ← stays on Backspace, and F2 is still ON.
 - **Tab is the first calculator shift** on every platform. Hold Ctrl+Tab for
   temporary 16× speed on Windows and Web.
-- Every model now accepts several keys held at once (two-key rollover). Before,
-  a new key replaced the held one, and on Win32 releasing any key released the
-  calculator key.
+- Keys typed quickly may overlap: a new key ends the one before it, and the
+  calculator gets each of them once. Real chords stay chords (below).
 
 ### Several keys at once
 
@@ -151,17 +150,21 @@ Why these keys:
 source owns its own key: a keyboard key (scan code / `KeyboardEvent.code`), a
 mouse button, a touch pointer, or a latch.
 
-- **HP-41:** the V41 scanner, unchanged.
-- **All other models:** two-key rollover as HP built it, the same rule as upstream
-  Nonpareil's `keyboard.c`:
-  - The first key down goes to the CPU.
-  - Further keys pressed while it is held are not seen until all but one are
-    released.
-  - If the one left is not the first, the CPU sees the first key released and the
-    remaining key pressed in the same instant, with no gap.
-
-  That is exactly what a Voyager reads for "hold ON, press ×, release ON". The
-  same applies to the other ON combinations and any other multi-key sequence.
+- **A press ends the key held before it.** That key goes up in the calculator after
+  its shortest hold, and the new one goes down after the usual gap. So every key
+  typed reaches the calculator once, in the order of the presses, whichever is let
+  go first and however long they overlap. The last key pressed is the one held: it
+  shows its name on the HP-41, and it repeats where a key does.
+- **Chords** are the exceptions. They are one list in the code (`keys_chord` in
+  `native/app.c`):
+  - HP-41 and Voyagers: ON with any key, either one first. A Voyager reads "hold ON,
+    press ×, release ON" as its self-test. ON with − or ← clears the memory, so a key
+    typed quickly after ON is not a chord: the second key has to be let go first, or
+    both held 0.15 s after the first went down.
+  - HP-75C: SHIFT and CTL with any key, and with every key typed while they are down.
+  - HP-67E on Panamatik's board: f held with a top-row key is A to E.
+  - HP-45: CHS with 7 and 8, 4 and 5 or 1 and 2 at the same moment is the stopwatch.
+  - A latched key (below) stays down with any key.
 - Releasing one physical source never releases a key another source still holds.
   Losing focus releases everything, as today.
 
@@ -243,7 +246,7 @@ and that a bitmap skin does not offer it.
   `tools/keymap.py --write` → `native/keymap_table.h`, used by
   `native/keymap.c`. `np_key_identity()` looks keys up there; KML `scancode`
   blocks now apply only to user skins whose model has no entry.
-- **Core.** Held-key tracking, two-key rollover, `np_pointer_latch()` (right
+- **Core.** Held-key tracking, overlapping keys, `np_pointer_latch()` (right
   click), `np_pointer_move()` (mouse drag-off) and `np_pointer_hold()` (touch
   long-press) are in `native/app.c`.
 - **Win32.**
