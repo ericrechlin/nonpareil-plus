@@ -2535,6 +2535,9 @@ if(NOT CMAKE_CROSSCOMPILING AND Python3_Interpreter_FOUND)
   add_test(NAME face-adaptive-hp35-pi
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/test_adaptive_hp35_pi.py")
   set_tests_properties(face-adaptive-hp35-pi PROPERTIES SKIP_RETURN_CODE 77)
+  # The words on the top four rows of the HP-35 Version 4 have one size.
+  add_test(NAME face-adaptive-hp35-legends
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/test_adaptive_hp35_legends.py")
   # The keys stretch with the face; their legends keep their proportions.
   np_prepared_test(face-adaptive-stretch-keys "${CMAKE_SOURCE_DIR}/build/runtime/faceplates/41cx-adaptive/41cx.kml"
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/test_adaptive_stretch_keys.py"
