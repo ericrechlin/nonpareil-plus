@@ -1444,13 +1444,13 @@ def run_hp75(browser, playwright, base, file, reference, output, model):
 
         page.locator("#hp75-library-open").click()
         books, programs = page.locator("#hp75-books"), page.locator("#hp75-programs")
-        wait_for(page, "() => document.querySelector('#hp75-books').options.length === 14")
+        wait_for(page, "() => document.querySelector('#hp75-books').options.length === 15")
         books.select_option(index=0)
         capture(page, output, model, "desktop", "program-library")
         page.locator("#hp75-library-load").click()
         wait_for(page, "() => Array.from(document.querySelector('#hp75-resident').options).length >= 2")
         for name in ("HPILCMDS", "MCOPY", "INSTALL"):
-            books.select_option(index=12 if name == "HPILCMDS" else 13)
+            books.select_option(label="HP-75 I/O Utilities" if name == "HPILCMDS" else "HP-75 Mass Media Duplication/Privacy")
             programs.select_option(label=next(label for label in programs.locator("option").all_text_contents()
                                               if label.endswith("(" + name + ")")))
             page.locator("#hp75-library-load").click()
