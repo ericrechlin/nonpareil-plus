@@ -173,7 +173,11 @@ static bool thirty5Face(const QString &path) {
 static QString thirty5Path(size_t count) {
   for (size_t i = 0; i < count; i++) {
     const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
+#ifdef Q_OS_MACOS
     if (thirty5Face(path)) return path;
+#else   // an adaptive face with two orientations may turn while its window is resized, and then has other proportions
+    if (path.endsWith("/35/35.kml")) return path;
+#endif
   }
   return QString();
 }
