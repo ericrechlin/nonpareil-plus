@@ -278,9 +278,19 @@ def restore_main_modules(page, state):
     assert desired and sorted(map(module_key, restored)) == sorted(map(module_key, desired))
 
 
+def replace_state(page):
+    """Open State, up to its message or the choice of a module; a calculator in use is replaced."""
+    wait_for(page, """() => document.querySelector('#replace').open || document.querySelector('#missing').open ||
+        document.querySelector('#settings-status').textContent""")
+    if page.locator("#replace").is_visible():
+        page.locator("#replace").get_by_role("button", name="Open Without Saving").click()
+
+
 def open_state(page, data):
+    page.evaluate("settingsMessage('')")
     choose_install(page, page.locator("#state-open"),
                    {"name": "exchange.nst", "mimeType": "application/xml", "buffer": data})
+    replace_state(page)
 
 
 MAIN_STATE = """({save,data}) => {
@@ -1287,6 +1297,7 @@ def run_model(browser, playwright, base, file, reference, output, model):
             page.locator("#missing").wait_for()
             choose_install(page, page.locator("#missing").get_by_role("button", name="Choose .MOD File"),
                            ROOT / "roms/41-modules/AECROM-II.mod")
+            replace_state(page)
             wait_for(page, "() => document.querySelector('#ports').textContent.includes('AECROM-II')")
             close_settings(page)
             open_modules(page)

@@ -925,6 +925,16 @@ function fileName(path) {
   return path.split(/[\\/]/).pop();
 }
 
+// Before a state file replaces a calculator that holds something: "save", "open", or nothing.
+async function askReplace() {
+  const dialog = $("replace");
+  dialog.returnValue = "";
+  dialog.showModal();
+  await new Promise(resolve => dialog.addEventListener("close", resolve, {once: true}));
+  if (dialog.returnValue === "save") download(payload.model + ".nst", snapshot());
+  return ["save", "open"].includes(dialog.returnValue) && dialog.returnValue;
+}
+
 async function restoreState(data, supplied = [], interactive = false) {
   const doc = new DOMParser().parseFromString(decoder.decode(data), "application/xml");
   const root = doc.documentElement;
@@ -970,14 +980,22 @@ async function restoreState(data, supplied = [], interactive = false) {
     entry.setAttribute("sha256", file.digest);
     restored.set(file.path, file);
   }
-  engine.FS.writeFile("/session.nst", encoder.encode(new XMLSerializer().serializeToString(doc)));
+  const state = encoder.encode(new XMLSerializer().serializeToString(doc));
+  let answer = true;
+  engine.FS.writeFile("/session.nst", state);
+  if (interactive && sessionUsed) {
+    if (!call("open", "number", kml, 2)) throw new Error(message() || "This state could not be opened.");
+    answer = await askReplace();
+    if (!answer) return false;
+    engine.FS.writeFile("/session.nst", state);   // a save came between
+  }
   const hadPaper = interactive && printer && engine._lite_paper_lines() > 0 && engine._lite_paper(1);
   if (!openCore(true)) throw new Error(message() || "This state could not be opened.");
   if (hadPaper) engine._lite_paper(0);
   for (const file of moduleFiles.values())
     if (!file.builtIn && !restored.has(file.path)) engine.FS.unlink(file.path);
   moduleFiles = restored;
-  return true;
+  return answer;
 }
 
 $("state-open").addEventListener("click", async () => {
@@ -987,12 +1005,14 @@ $("state-open").addEventListener("click", async () => {
     const file = await chooseFile($("state-file"));
     if (!file) return;
     if (file.size > 8 * 1024 * 1024) throw new Error("This state file is too large.");
-    if (!await restoreState(new Uint8Array(await file.arrayBuffer()), [], true)) return;
+    const opened = await restoreState(new Uint8Array(await file.arrayBuffer()), [], true);
+    if (!opened) return;
     applyPreferences();
     if (is41) refreshPorts();
     fit();
     changed();
-    settingsMessage("State opened.");
+    settingsMessage("State opened." + (opened === "save" ?
+      " Look in your downloads for " + payload.model + ".nst, the calculator before it." : ""));
   } catch (error) {
     settingsMessage(error.message);
   } finally {

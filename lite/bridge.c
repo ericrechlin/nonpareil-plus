@@ -89,6 +89,7 @@ static bool render_paper_font(const np_app *a, unsigned first, int lines, int sa
   return ok;
 }
 
+/* restore: 0 a new calculator, 1 the one in /session.nst, 2 only whether that one opens. */
 EMSCRIPTEN_KEEPALIVE
 int lite_open(const char *kml, int restore) {
   message[0] = 0;
@@ -104,6 +105,10 @@ int lite_open(const char *kml, int restore) {
     snprintf(message, sizeof message, "%s", *why ? why : "This state could not be opened.");
     np_close(candidate);
     return 0;
+  }
+  if (restore == 2) {
+    np_close(candidate);
+    return 1;
   }
 #ifndef NP_LITE_NO_PROGRAMS
   np_editor_close(&editor);

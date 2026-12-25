@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
 """A Lite page opens what the released version 1.0 of it kept in the browser. A kept session that does
-not open stays: the user is told, can save it as a file, and nothing is saved over it until New Calculator."""
+not open stays: the user is told, can save it as a file, and nothing is saved over it until New Calculator.
+Open State asks before it replaces a calculator that holds something."""
 import argparse
 import base64
 import json
@@ -63,10 +64,81 @@ def held_back(page, stored, names):
     assert page.evaluate(STORED) == stored, 'the old session was overwritten'
 
 
+def choose(page, data):
+    page.evaluate("settingsMessage('')")
+    with page.expect_file_chooser() as chosen:
+        page.click('#state-open')
+    chosen.value.set_files({'name': 'other.nst', 'mimeType': 'application/octet-stream', 'buffer': data})
+    page.wait_for_timeout(1500)
+
+
+def asked(page):
+    return page.evaluate("!!document.querySelector('#replace')?.open")
+
+
+def opened_over(browser, file, session, output):
+    """Open State over a calculator that came back from the store, without a key pressed since."""
+    context = browser.new_context(viewport={'width': 360, 'height': 640}, accept_downloads=True)
+    page = context.new_page()
+    page.goto(file.resolve().as_uri())
+    load(page)
+    older = base64.b64decode(json.loads(session)['state'])
+    page.click('#settings-link')
+    choose(page, older)
+    assert not asked(page) and 'State opened.' in page.text_content('#settings-status'), 'a new calculator is asked about'
+    first = display(page)
+    page.evaluate("document.querySelector('#settings').close()")
+    page.locator('main canvas').focus()
+    for key in '789':
+        page.keyboard.press(key, delay=120)
+        page.wait_for_timeout(200)
+    newer = display(page)
+    assert '789' in newer and newer != first, (first, newer)
+    page.wait_for_timeout(1500)
+    load(page)
+    assert display(page) == newer
+    page.click('#settings-link')
+    for name, data in (('no state', b'no state'), ('half a state', older[:len(older) // 2]),
+                       ('a state without registers', older.split(b'>', 2)[0] + b'></state>')):
+        choose(page, data)
+        assert not asked(page) and 'opened.' not in page.text_content('#settings-status'), name
+        assert display(page) == newer, name
+    for name, leave in (('Escape', lambda: page.keyboard.press('Escape')), ('beside it', lambda: page.mouse.click(5, 5)),
+                        ('Cancel', lambda: page.keyboard.press('Enter'))):
+        choose(page, older)
+        assert asked(page), 'nothing asked before ' + newer + ' is replaced'
+        if output and name == 'Escape':
+            page.screenshot(path=str(output / 'lite-open-state-360.png'))
+        for box in [button.bounding_box() for button in page.locator('#replace button').all()]:
+            assert box['x'] >= 0 and box['x'] + box['width'] <= 360 and box['y'] + box['height'] <= 640, box
+        leave()
+        page.wait_for_timeout(500)
+        assert not asked(page) and display(page) == newer, name
+    choose(page, older)
+    page.keyboard.press('Shift+Tab')
+    page.keyboard.press('Shift+Tab')
+    with page.expect_download() as saved:
+        page.keyboard.press('Enter')
+    kept = Path(saved.value.path()).read_bytes()
+    page.wait_for_timeout(500)
+    assert display(page) == first and 'your downloads' in page.text_content('#settings-status')
+    choose(page, kept)
+    page.locator('#replace').get_by_role('button', name='Open Without Saving').click()
+    page.wait_for_timeout(500)
+    assert display(page) == newer, 'the saved file'
+    page.wait_for_timeout(1500)
+    load(page)
+    assert display(page) == newer
+    context.close()
+    print(file.stem, 'asks before a state file replaces', newer)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--files', required=True, type=Path)
-    files = parser.parse_args().files
+    parser.add_argument('--output', type=Path, help='a folder for a picture of the question')
+    arguments = parser.parse_args()
+    files = arguments.files
     with zipfile.ZipFile(FIXTURE) as archive, sync_playwright() as playwright:
         sessions = json.loads(archive.read('lite.json'))
         browser = playwright.chromium.launch()
@@ -90,6 +162,7 @@ def main():
         load(page)
         assert not page.locator('#confirm').is_visible(), 'New Calculator does not end it'
         print(model, 'keeps a session that does not open')
+        opened_over(browser, files / '15c.html', sessions['15c'][0], arguments.output)
         browser.close()
 
 
