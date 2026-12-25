@@ -9,8 +9,19 @@ firmware, the magnetic cards, the program books and the HP-41 modules are all in
 - **Linux**: run `nonpareil-plus`, or choose Nonpareil+ in the application menu. The AppImage runs as it is, once it
   is marked as executable (`chmod +x`).
 
-**File > Choose Calculator** changes the calculator. When you close Nonpareil+ it keeps each calculator as you left
-it. **File > Save State As** saves a calculator in a file, which also opens in Nonpareil+ on Android and in a browser.
+**File > Choose Calculator** changes the calculator.
+
+## Save your calculator
+
+A calculator's programs and data are kept only when it is saved.
+
+- **Settings > Auto Save On Exit** saves every time you close Nonpareil+, without asking. **Auto Save Files** also saves
+  every 60 seconds, and before another calculator takes its place. Both are off at first. When you choose the
+  calculator again, Nonpareil+ offers to resume it.
+- **File > Save State As** saves the calculator in a file of your own, and **File > Open State** opens it. The file also
+  opens in Nonpareil+ on Android and in a browser.
+- The automatic saves are in `%LOCALAPPDATA%\NonpareilPlus\Autosave` on Windows, and on Linux in the folders `autosave`
+  and `state` of `~/.local/share/nonpareil-plus/Nonpareil+`.
 
 ## Use it
 
