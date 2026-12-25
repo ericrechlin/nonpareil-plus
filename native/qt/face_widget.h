@@ -85,7 +85,9 @@ protected:
   void mouseMoveEvent(QMouseEvent *) override;
   void contextMenuEvent(QContextMenuEvent *) override;
   void mouseReleaseEvent(QMouseEvent *) override;
+#ifdef Q_OS_MACOS
   bool event(QEvent *) override;   // Tab is the calculator's, not Qt's focus change
+#endif
   void keyPressEvent(QKeyEvent *) override;
   void keyReleaseEvent(QKeyEvent *) override;
   void focusOutEvent(QFocusEvent *) override;

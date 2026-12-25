@@ -100,11 +100,14 @@ void FaceWidget::fitToWidget(bool followDesign) {
   if (npq_adaptive(app_)) {
     // Keep Proportions holds the orientation now showing: the widget may be resized to the other shape for a
     // moment (the snap comes after), and that must not turn the face. Qt can resize this widget before the
-    // window's own resize event, so the hold is here rather than in MainWindow::resizeEvent.
+    // window's own resize event, so the hold is here rather than in MainWindow::resizeEvent. On macOS only: on Linux
+    // the face may still turn while its window is resized.
+#ifdef Q_OS_MACOS
     auto *win = qobject_cast<MainWindow *>(window());
     const char heldLock = npq_orientation_lock(app_);
     const bool holdShown = win && win->proportionsHeld() && !allowOrientationTurn_ && npq_has_two_orientations(app_) && !heldLock;
     if (holdShown) npq_set_orientation_lock(app_, npq_shown_orientation(app_));
+#endif
     // A face that stretches freely is asked for the widget's own size (what it drew last decides nothing here).
     const QRect box = letterbox_ ? faceRect() : rect();
     const int w = int(std::lround(box.width() * ratio())), h = int(std::lround(box.height() * ratio()));
@@ -112,7 +115,9 @@ void FaceWidget::fitToWidget(bool followDesign) {
       if (letterbox_) npq_fit(app_, w, h);          // kept in its proportions: the core fits the face inside the box
       else npq_fit_stretched(app_, w, h);           // stretched: the faceplate is drawn at the widget's own size, not resampled
     }
+#ifdef Q_OS_MACOS
     if (holdShown) npq_set_orientation_lock(app_, 0);
+#endif
     if (qEnvironmentVariableIntValue("NPQ_DEBUG_RESIZE"))
       std::fprintf(stderr, "NPQ_DEBUG_RESIZE: face asked %dx%d (widget %dx%d, ratio %.2f), the core drew %dx%d\n", w, h, width(), height(), ratio(),
                    npq_width(app_), npq_height(app_));
@@ -561,6 +566,7 @@ bool FaceWidget::speedHoldKey(const QKeyEvent *e, bool down) {
   return taken;
 }
 
+#ifdef Q_OS_MACOS
 bool FaceWidget::event(QEvent *e) {
   // Qt takes Tab for moving the focus unless the widget handles it here. The calculator uses Tab as shift,
   // and Ctrl+Tab as the speed hold.
@@ -574,6 +580,7 @@ bool FaceWidget::event(QEvent *e) {
   }
   return QWidget::event(e);
 }
+#endif
 
 void FaceWidget::keyPressEvent(QKeyEvent *e) {
   if (!app_ || e->isAutoRepeat()) { e->accept(); return; }

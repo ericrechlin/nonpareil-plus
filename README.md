@@ -76,11 +76,9 @@ loading a program types it in as a BASIC file. See [doc/native/hp75.md](doc/nati
   `sudo apt install ./nonpareil-plus_<version>_amd64.deb`, then run `nonpareil-plus`
   (or pick Nonpareil+ in the application menu). Or run the one-file `*.AppImage`:
   `chmod +x` it and start it; nothing is installed. It uses Qt 6 (see `Qt-notice.txt`).
-- **macOS 14.4 or later**. Open `nonpareil-plus.dmg` and drag Nonpareil+ to
-  Applications. The app is universal (Apple silicon and Intel) while that
-  remains possible, and carries its own Qt. The version is the one in the
-  app’s About box and Info.plist, from `VERSION`. One DMG is published at a
-  time, under that fixed name.
+- **macOS**. There is no download: you build the program yourself, as described in
+  [Build the macOS version](#build-the-macos-version). It is not signed by an Apple
+  developer and has not been tested by this project.
 - **Android 8.0 or later**. Install `nonpareil-plus-<version>.apk` on an ARM64 or x86-64
   device and open Nonpareil+. The APK includes the models, cards and programs.
   Install a new version over the old one: calculators, programs, settings and faceplate
@@ -323,7 +321,9 @@ saved states and faceplate pacs are under
 `~/Library/Application Support/nonpareil-plus/Nonpareil+/`.
 
 `make dmg` builds `dist/nonpareil-plus.dmg` (`tools/macos_packages.sh`): a
-universal `Nonpareil+.app` against the official Qt 6.12.1 kit, macOS 14.4.
+universal `Nonpareil+.app` (Apple silicon and Intel) for macOS 14.4 or later. It
+downloads the official Qt 6.12.1 kit and puts it into the app. The app is signed
+ad hoc only, so macOS may refuse its first start on another Mac.
 `make deploy` runs the existing tests, then publishes that DMG with
 `gh release upload`. Everyday `make` stays the Homebrew development build.
 
