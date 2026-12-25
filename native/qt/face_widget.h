@@ -39,6 +39,7 @@ public:
   double zoom() const { return zoom_; }
   // Show the calculator with another skin (keeps the machine); false with the core's reason.
   void syncDesign();   // the proportions of the face the core shows now (after it was turned)
+  void setAllowOrientationTurn(bool on) { allowOrientationTurn_ = on; }
   bool selectSkin(const QString &kml, QString *error);
   QSize designSize() const { return QSize(designWidth_, designHeight_); }   // the face as the model draws it
   bool adaptive() const { return app_ && npq_adaptive(app_); }
@@ -84,6 +85,7 @@ protected:
   void mouseMoveEvent(QMouseEvent *) override;
   void contextMenuEvent(QContextMenuEvent *) override;
   void mouseReleaseEvent(QMouseEvent *) override;
+  bool event(QEvent *) override;   // Tab is the calculator's, not Qt's focus change
   void keyPressEvent(QKeyEvent *) override;
   void keyReleaseEvent(QKeyEvent *) override;
   void focusOutEvent(QFocusEvent *) override;
@@ -120,6 +122,7 @@ private:
   double zoom_ = 1.0;
   int designWidth_ = 0, designHeight_ = 0;   // the face as opened, in core pixels, at zoom 1
   bool letterbox_ = false, dragAnywhere_ = false, transparent_ = false, frameless_ = false;
+  bool allowOrientationTurn_ = false;
   Qt::Edges edgesAt(const QPointF &p) const;
   bool pressing_ = false;                    // the left button went down on the face and is still down
   QHash<int, int> down_;                     // physical key -> host code, for its release

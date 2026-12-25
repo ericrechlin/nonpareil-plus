@@ -1,10 +1,15 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Convenience targets; the build itself is CMake (README.md, RELEASING.md).
 .PHONY: all check check-full check-quick clean run
+UNAME_S := $(shell uname -s)
 
 all:
 	cmake -S . -B build/native-small -G Ninja -DCMAKE_BUILD_TYPE=MinSizeRel -DNP_SMALL_BUILD=ON
 	cmake --build build/native-small -j $${NP_JOBS:-2}
+ifeq ($(UNAME_S),Darwin)
+	test -f build/qt-macos/CMakeCache.txt || cmake -S . -B build/qt-macos -G Ninja -DNP_QT=ON
+	cmake --build build/qt-macos -j $${NP_JOBS:-2}
+endif
 
 check:
 	tools/check.sh
@@ -17,6 +22,9 @@ check-quick:
 
 clean:
 	cmake --build build/native-small --target clean
+ifeq ($(UNAME_S),Darwin)
+	test ! -f build/qt-macos/CMakeCache.txt || cmake --build build/qt-macos --target clean
+endif
 
 run: all
 	tools/make_run.sh $(ARGS)

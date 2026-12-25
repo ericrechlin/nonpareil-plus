@@ -13,15 +13,24 @@ enum {
 
 int hostKey(const QKeyEvent *e, bool hp75) {
   const Qt::KeyboardModifiers mods = e->modifiers();
-  const bool shift = mods & Qt::ShiftModifier, ctrl = mods & Qt::ControlModifier;
+  const bool shift = mods & Qt::ShiftModifier, ctrl = calculatorCtrl(mods);
   const int key = e->key();
   // The key left of 1 is the second shift prefix, whatever character the layout puts there.
-  if ((e->nativeScanCode() & 0x1ff) == 49 && e->nativeScanCode() != 0) return '`';
+#ifdef Q_OS_MACOS
+  const unsigned grave = 0x32;   // kVK_ANSI_Grave
+#else
+  const unsigned grave = 49;
+#endif
+  if ((e->nativeScanCode() & 0x1ff) == grave && e->nativeScanCode() != 0) return '`';
   if (key == Qt::Key_Tab) return HostTab;
   if (key == Qt::Key_Backtab) return HostBackTab;
   if (hp75) {
     if (key == Qt::Key_Shift) return HostShift;
+#ifdef Q_OS_MACOS
+    if (key == Qt::Key_Meta) return HostCtrl;   // the physical Control key
+#else
     if (key == Qt::Key_Control) return HostCtrl;
+#endif
     if (key == Qt::Key_CapsLock) return HostCapsLock;
     if (shift && !ctrl && key >= Qt::Key_F1 && key <= Qt::Key_F11) return HostShiftF1 + (key - Qt::Key_F1);
     if (ctrl && key == Qt::Key_Delete) return HostCtrlDelete;

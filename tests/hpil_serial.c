@@ -1,6 +1,9 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 #ifndef _WIN32
 #define _XOPEN_SOURCE 600
+#ifdef __APPLE__
+#define _DARWIN_C_SOURCE
+#endif
 #endif
 #include "app.h"
 #include "hpil_serial.h"

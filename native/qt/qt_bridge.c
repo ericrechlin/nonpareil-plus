@@ -378,6 +378,20 @@ bool npq_switch_rect(npq_app *a, int index, int *x, int *y, int *w, int *h) {
   *x = sw->offset.x; *y = sw->offset.y; *w = sw->size.width; *h = sw->size.height;
   return true;
 }
+int npq_key_centers(npq_app *a, int *x, int *y, int cap) {
+  const kml_t *k = a ? APP(a)->kml : NULL;
+  int n = 0;
+  if (!k || !x || !y || cap <= 0) return 0;
+  for (unsigned i = 0; i < KML_MAX_BUTTON && n < cap; i++) {
+    const kml_button_t *b = k->button[i];
+    if (!b || b->virtual || k->paper_button_slot == (int)i + 1 || b->size.width <= 0 || b->size.height <= 0)
+      continue;
+    x[n] = b->offset.x + b->size.width / 2;
+    y[n] = b->offset.y + b->size.height / 2;
+    n++;
+  }
+  return n;
+}
 /* ---- skins and orientation ---- */
 void npq_catalog_pacs(const char *folder) { np_known_pacs(folder, &catalog); }
 size_t npq_catalog_count(void) { return catalog.count; }

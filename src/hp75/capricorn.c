@@ -231,11 +231,12 @@ int static storeData(uint16_t addr, unsigned char *data, int n)
           powerstat=data[0];
           *ptr = powerstat;
           // light sleep?
-          if (powerstat&0x40)
+          if (powerstat&0x40) {
             if (powerstat&0x20)
               res=1; // light sleep
             else
               res=2; // deep sleep
+          }
           break;
 
         case 0xfffc:

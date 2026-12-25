@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "hp75_windows.h"
 #include "face_widget.h"
+#include "settings.h"
 #include <QDir>
 #include <cstdio>
 #include <cstring>
@@ -266,7 +267,7 @@ QString Hp75LoadWindow::loadChecked(const std::function<bool(const QString &)> &
 
 // ---- Tools > HP-75 HP-IL Devices ----
 static QSettings &hpilSettings() {
-  static QSettings s(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+  static QSettings s(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
   return s;
 }
 static void copyPath(char *to, const QString &from) { std::snprintf(to, NPQ_HPIL_PATH, "%s", from.toUtf8().constData()); }

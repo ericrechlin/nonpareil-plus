@@ -16,8 +16,13 @@ LinkWindow::LinkWindow(FaceWidget *face, npq_link kind, QWidget *parent) : QDial
   QStringList labels, values;
   switch (kind) {
     case NPQ_LINK_HPIL: labels = {tr("Peer IPv4 address"), tr("Outgoing TCP port"), tr("Incoming TCP port")}; values = {"127.0.0.1", "60001", "60000"}; break;
+#ifdef Q_OS_MACOS
+    case NPQ_LINK_PILBOX_SERIAL: labels = {tr("PIL-Box serial device"), tr("Baud (115200 or 230400)")}; values = {"/dev/cu.usbserial", "115200"}; break;
+    case NPQ_LINK_THERMAL_SERIAL: labels = {tr("Printer serial device"), tr("Baud (default 9600)")}; values = {"/dev/cu.usbserial", "9600"}; break;
+#else
     case NPQ_LINK_PILBOX_SERIAL: labels = {tr("PIL-Box serial device"), tr("Baud (115200 or 230400)")}; values = {"/dev/ttyUSB0", "115200"}; break;
     case NPQ_LINK_THERMAL_SERIAL: labels = {tr("Printer serial device"), tr("Baud (default 9600)")}; values = {"/dev/ttyUSB0", "9600"}; break;
+#endif
     default: labels = {tr("Printer IPv4 address"), tr("UDP port")}; values = {"127.0.0.1", "5025"}; break;
   }
   for (int i = 0; i < labels.size(); i++) {

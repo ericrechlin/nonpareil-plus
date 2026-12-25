@@ -83,7 +83,7 @@ static void coconut(const char *path) {
   const unsigned codes[] = {0x0f,0x30,0x1b,0x2c,0x2e,0x40,0x3f,0x21,0x22,0x2b,0x3d,0x5e};
   a->kml->display_digits = 12;
   for (unsigned i=0;i<12;i++) a->display[i] = gen[codes[i]];
-  expect("HP41 O/zero, canonical C, special symbols", np_display_text(a), "O0C????!\"+=?");
+  expect("HP41 O/zero, canonical C, special symbols", np_display_text(a), "O0C????" "!\"" "+=?");
   const unsigned punctuation[] = {0x00,0x23,0x24,0x25,0x26,0x27,0x28,0x29,0x2a,0x2f,0x3b,0x3c};
   for (unsigned i=0;i<12;i++) a->display[i] = gen[punctuation[i]];
   expect("HP41 literal punctuation", np_display_text(a), "@#$%&'()*/;<");

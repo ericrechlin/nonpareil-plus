@@ -4,6 +4,7 @@
 #include "paper_font.h"
 #include <cstring>
 #include "host_keys.h"
+#include <QEvent>
 #include <QKeyEvent>
 #include <QWindow>
 #include <QContextMenuEvent>
@@ -97,6 +98,13 @@ void FaceWidget::fitToWidget(bool followDesign) {
   if (!app_) return;
   fittedRatio_ = ratio();
   if (npq_adaptive(app_)) {
+    // Keep Proportions holds the orientation now showing: the widget may be resized to the other shape for a
+    // moment (the snap comes after), and that must not turn the face. Qt can resize this widget before the
+    // window's own resize event, so the hold is here rather than in MainWindow::resizeEvent.
+    auto *win = qobject_cast<MainWindow *>(window());
+    const char heldLock = npq_orientation_lock(app_);
+    const bool holdShown = win && win->proportionsHeld() && !allowOrientationTurn_ && npq_has_two_orientations(app_) && !heldLock;
+    if (holdShown) npq_set_orientation_lock(app_, npq_shown_orientation(app_));
     // A face that stretches freely is asked for the widget's own size (what it drew last decides nothing here).
     const QRect box = letterbox_ ? faceRect() : rect();
     const int w = int(std::lround(box.width() * ratio())), h = int(std::lround(box.height() * ratio()));
@@ -104,6 +112,7 @@ void FaceWidget::fitToWidget(bool followDesign) {
       if (letterbox_) npq_fit(app_, w, h);          // kept in its proportions: the core fits the face inside the box
       else npq_fit_stretched(app_, w, h);           // stretched: the faceplate is drawn at the widget's own size, not resampled
     }
+    if (holdShown) npq_set_orientation_lock(app_, 0);
     if (qEnvironmentVariableIntValue("NPQ_DEBUG_RESIZE"))
       std::fprintf(stderr, "NPQ_DEBUG_RESIZE: face asked %dx%d (widget %dx%d, ratio %.2f), the core drew %dx%d\n", w, h, width(), height(), ratio(),
                    npq_width(app_), npq_height(app_));
@@ -541,11 +550,29 @@ bool FaceWidget::speedHoldKey(const QKeyEvent *e, bool down) {
   const int key = e->key();
   bool taken = false;
   if (key == Qt::Key_F12) { holdF12_ = down; taken = true; }
-  else if (down && key == Qt::Key_Tab && (e->modifiers() & Qt::ControlModifier) && !(e->modifiers() & Qt::ShiftModifier)) { holdTab_ = holdCtrl_ = true; taken = true; }
+  else if (down && key == Qt::Key_Tab && calculatorCtrl(e->modifiers()) && !(e->modifiers() & Qt::ShiftModifier)) { holdTab_ = holdCtrl_ = true; taken = true; }
   else if (!down && holdTab_ && (key == Qt::Key_Tab || key == Qt::Key_Backtab)) { holdTab_ = holdCtrl_ = false; taken = true; }
-  else if (key == Qt::Key_Control && holdTab_) { holdCtrl_ = down; taken = down; }   // let go: the HP-75's CTL key goes up too
+  else if (holdTab_ && (key == Qt::Key_Control
+#ifdef Q_OS_MACOS
+                        || key == Qt::Key_Meta
+#endif
+                        )) { holdCtrl_ = down; taken = down; }   // let go: the HP-75's CTL key goes up too
   if (before != (holdCtrl_ || holdF12_)) emit speedHold(holdCtrl_ || holdF12_);
   return taken;
+}
+
+bool FaceWidget::event(QEvent *e) {
+  // Qt takes Tab for moving the focus unless the widget handles it here. The calculator uses Tab as shift,
+  // and Ctrl+Tab as the speed hold.
+  if (e->type() == QEvent::KeyPress || e->type() == QEvent::KeyRelease) {
+    auto *key = static_cast<QKeyEvent *>(e);
+    if (key->key() == Qt::Key_Tab || key->key() == Qt::Key_Backtab) {
+      if (e->type() == QEvent::KeyPress) keyPressEvent(key);
+      else keyReleaseEvent(key);
+      return true;
+    }
+  }
+  return QWidget::event(e);
 }
 
 void FaceWidget::keyPressEvent(QKeyEvent *e) {

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "back_label_window.h"
 #include "face_widget.h"
+#include "settings.h"
 #include <QGuiApplication>
 #include <QPainter>
 #include <QScreen>
@@ -10,7 +11,7 @@
 namespace npq {
 namespace {
 QSettings &store() {
-  static QSettings s(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+  static QSettings s(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
   return s;
 }
 const QColor kBackground(0x1e, 0x1e, 0x1e);

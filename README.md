@@ -1,7 +1,7 @@
 # Nonpareil+
 
 Nonpareil+ runs vintage Hewlett-Packard calculator firmware in a shared C
-simulator with Windows, Linux, Android and WebAssembly frontends. In addition to the
+simulator with Windows, Linux and macOS (Qt), Android, and WebAssembly frontends. In addition to the
 calculator, the frontends offer a program library, magnetic cards, printing,
 HP-41 modules and debugging tools where the selected model supports them.
 
@@ -212,11 +212,11 @@ optional:
 
 Saved states preserve calculator memory and firmware
 selection. In the browser, export a state file to keep a portable copy.
-A state file (`.nst`) opens on Windows, Linux, Android and in the browser,
+A state file (`.nst`) opens on Windows, Linux, macOS, Android and in the browser,
 whichever of them saved it, and brings its calculator to the front. The
 printed paper is a file of its own and does not travel in the state file.
 When a state file opens another calculator, what that calculator held before is
-kept, the newest five of each: on Windows and Linux as `MODEL-saved-TIME.nst` in
+kept, the newest five of each: on Windows, Linux and macOS as `MODEL-saved-TIME.nst` in
 the folder of the automatic saves (`%LOCALAPPDATA%\NonpareilPlus\Autosave`, or
 `autosave` in the application's data folder), which Open State opens; in the
 browser and on Android, Open state lists them.
@@ -251,6 +251,7 @@ firmware. If a saved skin is removed, the bundled face opens on the next launch.
 | Windows | Extract the pac ZIP beside `nonpareil.exe`, reopen the app and choose **File → Select skin**. | Delete the pack’s folder under `faceplate-pacs` and reopen the app. |
 | Web | Extract the pac ZIP beside `index.html`, reload and choose it under **Appearance → Faceplate**. | Delete the pack’s folder under `faceplate-pacs` and reload. |
 | Linux | Extract the pac ZIP into `~/.local/share/nonpareil-plus/Nonpareil+`, reopen the app and choose **File → Select skin**. | Delete the pack’s folder under `faceplate-pacs` there and reopen the app. |
+| macOS | Extract the pac ZIP into `~/Library/Application Support/nonpareil-plus/Nonpareil+`, reopen the app and choose **File → Select skin**. | Delete the pack’s folder under `faceplate-pacs` there and reopen the app. |
 | Android | Install the companion APK, reopen Nonpareil+ and choose **Calculator → Select skin**. | Uninstall the companion in Android Settings and reopen Nonpareil+. |
 
 The web distribution’s `serve.py` discovers installed pacs. On static hosts,
@@ -292,10 +293,35 @@ symlink named for a model opens that calculator. `ctest -R qt-ui` runs the headl
 (`QT_QPA_PLATFORM=offscreen`). `tools/package_linux.py` makes the `.deb` and the AppImage's directory.
 The Qt front end is in `native/qt/`; it reaches the core only through `native/qt/qt_bridge.h`.
 
+## Build the macOS version
+
+Install the Xcode Command Line Tools, then Homebrew. From the source tree:
+
+```sh
+cmake -P cmake/brew_deps.cmake
+cmake -S . -B build/qt-macos -G Ninja -DNP_QT=ON
+cmake --build build/qt-macos --target brew-deps
+cmake --build build/qt-macos
+```
+
+`cmake/brew_deps.cmake` runs `brew install` for `cmake`, `ninja`, `bison`, `flex`, `libxml2`,
+`python`, `pkgconf` and `qtbase`. A formula that is already installed stays installed.
+The `brew-deps` target does the same after the project has configured. Homebrew’s `bison`
+and `flex` are keg-only; CMake finds them from `brew --prefix`. The host build uses the
+Command Line Tools SDK libxml2: Homebrew’s 2.15 no longer provides the SAX header this
+tree includes. The program is
+`nonpareil-plus` under `build/qt-macos/native/qt/`. Open a calculator with
+`--faceplates build/all-calculators`.
+`ctest -R '^qt-'` runs the headless tests
+(`QT_QPA_PLATFORM=offscreen`). Settings are an INI file under `~/.config/nonpareil-plus/`;
+saved states and faceplate pacs are under
+`~/Library/Application Support/nonpareil-plus/Nonpareil+/`.
+
 ## Build from source
 
 On a Linux build host, install a C toolchain, CMake 3.20 or later, Ninja,
-Bison, Flex, libxml2 development headers and Python 3. The host build
+Bison, Flex, libxml2 development headers and Python 3. On macOS, install the
+Command Line Tools and run `cmake -P cmake/brew_deps.cmake`. The host build
 compiles the core and command-line tools and prepares model and library assets.
 
 ```sh
@@ -312,6 +338,7 @@ The host build prepares `build/runtime/calculators/<model>/` for firmware and
 that use the prepared calculators.
 You can open a model with the host CLI using
 `build/native-small/np-native-test build/runtime/faceplates/15c-adaptive/15c.kml`.
+`make` builds that host tree; on macOS it also builds the Qt front end.
 
 **Tests**. `make run` starts the desktop calculator from the build (`tools/make_run.sh`).
 `make check` (`tools/check.sh`) builds and runs the default tests:

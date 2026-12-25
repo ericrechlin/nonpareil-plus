@@ -58,13 +58,19 @@ XML peak.
 all words with a deterministic pattern, and verifies the complete RAM digest
 and X register after restoring a fresh simulator. It checks exact metadata and
 path escaping, including whitespace and non-ASCII text, and rejects malformed
-UTF-8 and forbidden path characters on POSIX systems.
+UTF-8 and forbidden path characters on POSIX systems. On Darwin, names the
+filesystem refuses with `EILSEQ` are skipped; any such name the filesystem
+accepts is still loaded and must make the save fail.
 
 It injects failure at every observed libxml allocation point and verifies the
 previous destination survives, temporary files are removed, and a later save
-still succeeds. On Linux/Android, link-time wrappers additionally inject write,
-flush, sync, close and rename failures without adding production test hooks.
-Windows builds run the portable round-trip and allocation-failure checks.
+still succeeds. On platforms where libxml still offers `xmlMemSetup`, the test
+installs a tracking allocator through that API. Apple's libxml2 uses the system
+allocator, so the Darwin test hooks `malloc`/`calloc`/`realloc`/`free` instead
+and injects failure at those points. On Linux/Android, link-time wrappers
+additionally inject write, flush, sync, close and rename failures without
+adding production test hooks. Windows builds run the portable round-trip and
+allocation-failure checks.
 
 ```sh
 cmake --build build/asan --target np-state-writer-test

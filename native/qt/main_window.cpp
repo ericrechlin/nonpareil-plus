@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "main_window.h"
 #include "face_widget.h"
+#include "host_keys.h"
+#include "settings.h"
 #include "program_memory_window.h"
 #include "stack_window.h"
 #include "back_label_window.h"
@@ -11,6 +13,7 @@
 #include <QApplication>
 #include <QClipboard>
 #include <QCloseEvent>
+#include <QEvent>
 #include <QDir>
 #include <QFileDialog>
 #include <QFileInfo>
@@ -22,6 +25,7 @@
 #include <QLocale>
 #include <QMimeData>
 #include <QMessageBox>
+#include <QKeyEvent>
 #include <QPushButton>
 #include <QTemporaryFile>
 #include <QPlainTextEdit>
@@ -71,7 +75,7 @@ void splitShortcut(const QString &label, QString *text, QKeySequence *shortcut) 
 int debugResize() { return qEnvironmentVariableIntValue("NPQ_DEBUG_RESIZE"); }
 
 QSettings &settings() {
-  static QSettings s(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+  static QSettings s(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
   return s;
 }
 }  // namespace
@@ -293,6 +297,19 @@ bool MainWindow::paperMayGo() {
     QPushButton *stay = box.addButton(QMessageBox::Cancel);
     box.setDefaultButton(stay);
     box.setEscapeButton(stay);
+    // Qt on macOS does not close a QMessageBox for Escape delivered with sendEvent.
+    struct EscapeCloses : QObject {
+      QPushButton *stay;
+      bool eventFilter(QObject *, QEvent *e) override {
+        if (e->type() == QEvent::KeyPress && static_cast<QKeyEvent *>(e)->key() == Qt::Key_Escape) {
+          stay->click();
+          return true;
+        }
+        return false;
+      }
+    } escape;
+    escape.stay = stay;
+    box.installEventFilter(&escape);
     paperAsking_ = true;
     box.exec();
     bool saved = false;
@@ -1665,6 +1682,9 @@ void MainWindow::updateBoxing() {
 }
 
 bool MainWindow::keepProportions() const { return settings().value("proportions", false).toBool(); }
+bool MainWindow::proportionsHeld() const {
+  return face_->app() && npq_keep_proportions(face_->adaptive(), keepProportions(), ctrlHeld());
+}
 
 // Resizing keeps the face's proportions, as the Windows window does, so the face never has a black margin:
 // a bitmap face always, an adaptive one when View > Keep Proportions is on (Ctrl held switches), and the
@@ -1691,7 +1711,7 @@ void MainWindow::resizeEvent(QResizeEvent *e) {
 // and would make every free resize snap to the face's proportions; queryKeyboardModifiers() asks for the real state.
 bool MainWindow::ctrlHeld() const {
   if (ctrlOverride_ >= 0) return ctrlOverride_ != 0;
-  return QGuiApplication::queryKeyboardModifiers() & Qt::ControlModifier;
+  return calculatorCtrl(QGuiApplication::queryKeyboardModifiers());
 }
 
 void MainWindow::snapToProportions() {
@@ -1853,10 +1873,12 @@ void MainWindow::applyViewChoices() {
   if (npq_has_compact(a)) npq_set_compact(a, settings().value("compact/" + model, false).toBool());
   if (npq_keymap_labels_available(a)) npq_set_keymap_labels(a, settings().value("keymapLabels/" + model, false).toBool());
   if (npq_compact(a)) {   // a compact face has another shape: the window is sized from it, in the same orientation
+    face_->setAllowOrientationTurn(true);
     npq_show_orientation(a, design.width() >= design.height() ? 'L' : 'P');
     face_->syncDesign();
   }
   face_->refresh();
+  face_->setAllowOrientationTurn(false);
 }
 
 void MainWindow::toggleMagnify() {
@@ -1876,6 +1898,11 @@ void MainWindow::toggleMagnify() {
 // Compact changes the face's own shape: the window follows it at the scale it had, as for Rotate.
 void MainWindow::toggleCompact() {
   if (!face_->app() || !npq_has_compact(face_->app())) return;
+  struct AllowTurn {
+    FaceWidget *face;
+    explicit AllowTurn(FaceWidget *face) : face(face) { face->setAllowOrientationTurn(true); }
+    ~AllowTurn() { face->setAllowOrientationTurn(false); }
+  } turn(face_);
   const QSize before = face_->designSize();
   const double scale = before.width() > 0 ? double(face_->width()) / before.width() : 1.0;
   npq_set_compact(face_->app(), !npq_compact(face_->app()));
@@ -1893,6 +1920,11 @@ void MainWindow::toggleCompact() {
 void MainWindow::rotate() {
   npq_app *a = face_->app();
   if (!a) return;
+  struct AllowTurn {
+    FaceWidget *face;
+    explicit AllowTurn(FaceWidget *face) : face(face) { face->setAllowOrientationTurn(true); }
+    ~AllowTurn() { face->setAllowOrientationTurn(false); }
+  } turn(face_);
   int aw = 0, ah = 0;
   if (npq_alt_design_size(a, &aw, &ah)) {
     if (isMaximized() || isFullScreen()) {   // stays as it is: the face turns inside the window, in its own proportions
@@ -2039,6 +2071,7 @@ void MainWindow::factoryReset(bool ask) {
 // A message that does not hold the calculator up (the paste goes on being cancelled behind it).
 void MainWindow::notice(const QString &title, const QString &text, bool warning) {
   auto *box = new QMessageBox(warning ? QMessageBox::Warning : QMessageBox::Information, title, text, QMessageBox::Ok, this);
+  box->setObjectName(title);   // macOS Qt leaves QMessageBox::windowTitle() empty
   box->setAttribute(Qt::WA_DeleteOnClose);
   box->setModal(false);
   box->show();

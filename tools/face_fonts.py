@@ -33,9 +33,25 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 HEROS = ROOT / 'third_party/tex-gyre-heros'
 SOURCES = {False: 'texgyreheros-regular.otf', True: 'texgyreheros-bold.otf'}
-DEJAVU = {False: ('/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed.ttf',
+def _dejavu_path(name):
+    """Linux package path the hashes were taken from, then other host font folders."""
+    candidates = [
+        Path('/usr/share/fonts/truetype/dejavu') / name,
+        Path('/usr/share/fonts/TTF') / name,
+        Path('/opt/homebrew/share/fonts') / name,
+        Path('/usr/local/share/fonts') / name,
+        Path('/Library/Fonts') / name,
+        Path.home() / 'Library/Fonts' / name,
+    ]
+    for path in candidates:
+        if path.is_file():
+            return str(path)
+    return str(candidates[0])
+
+
+DEJAVU = {False: (_dejavu_path('DejaVuSansCondensed.ttf'),
                   '8b4d7f13947aa922594024f078cc9e89e8aa1ae6172150cbfe83f234be4f8985'),
-          True: ('/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf',
+          True: (_dejavu_path('DejaVuSansCondensed-Bold.ttf'),
                  '8d9984f4eaae48bb3677966491b55538738283c1de177d60df1681a1b7844ffc')}
 FAMILY = 'Nonpareil Heros'
 SUPERSCRIPTS = {0x02E3: 'x', 0x02B8: 'y', 0x207B: '−'}
