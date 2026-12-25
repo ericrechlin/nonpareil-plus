@@ -64,8 +64,10 @@ typedef struct { uint32_t magic,version,flags,dialect,checksum,scaling; } np_win
 static uint32_t np_ws_checksum(const np_window_settings *s) {
   return s->magic ^ (s->version*16777619u) ^ (s->flags*65537u) ^ (s->dialect*257u) ^ (s->scaling*8191u);
 }
+/* Without a settings file. A file, which Settings writes whole, holds every switch as it was then: Auto Save On Exit,
+   on here since 1.1, stays off in one of 1.0 that has it off. */
 static np_window_settings np_ws_defaults(void) {
-  np_window_settings s={0x4e505753u,2,NP_WS_TITLE|NP_WS_MENU,0,0,NP_WS_LANCZOS};
+  np_window_settings s={0x4e505753u,2,NP_WS_EXIT_SAVE|NP_WS_TITLE|NP_WS_MENU,0,0,NP_WS_LANCZOS};
   s.checksum=np_ws_checksum(&s);return s;
 }
 static bool np_ws_valid(const np_window_settings *s) {

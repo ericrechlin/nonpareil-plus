@@ -158,10 +158,10 @@ of each program so that they form a loop.
 [HP-65 program cards](doc/package/doc/hp65-cards.md) describes the card files and how to make
 your own card library.
 
-On Windows and Linux, closing the window after a change asks whether to save it,
-and so does opening another calculator or a state file. In Settings,
-**Auto Save On Exit** saves without asking when the window closes, and
-**Auto Save Files** when another calculator takes its place.
+On Windows, Linux and macOS, the calculator is saved without asking when the window
+closes. In Settings, **Auto Save On Exit** switches this off; closing the window
+after a change then asks whether to save it. Opening another calculator or a
+state file after a change asks too, unless **Auto Save Files** is on.
 
 Saved states preserve calculator memory and firmware
 selection. In the browser, export a state file to keep a portable copy.
@@ -170,8 +170,8 @@ whichever of them saved it, and brings its calculator to the front. The
 printed paper is a file of its own and does not travel in the state file.
 When a state file opens another calculator, the last automatic save of that
 calculator is kept, the newest five of each. In the browser and on Android,
-Open state lists them. On Windows, Linux and macOS there are automatic saves once
-**Auto Save Files** or **Auto Save On Exit** is turned on; the ones kept are
+Open state lists them. On Windows, Linux and macOS there are automatic saves unless
+**Auto Save On Exit** and **Auto Save Files** are both off; the ones kept are
 called `MODEL-saved-TIME.nst`, in the folder of the automatic saves
 (`%LOCALAPPDATA%\NonpareilPlus\Autosave`, or `autosave` in the application's
 data folder), and Open State opens them.

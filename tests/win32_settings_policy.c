@@ -20,8 +20,13 @@ static void press(np_app *a,int code) {np_key(a,code,true);sim_advance(a->sim,10
 int main(int argc,char **argv) {
   assert(argc==2);char dir[]="/tmp/np-settings-policy-XXXXXX";assert(mkdtemp(dir));
   char path[4096];snprintf(path,sizeof path,"%s/settings.bin",dir);
-  np_window_settings s=np_ws_defaults(),read=s;assert(np_ws_valid(&s));assert(s.flags==(NP_WS_TITLE|NP_WS_MENU)&&s.dialect==0);
+  np_window_settings s=np_ws_defaults(),read=s;assert(np_ws_valid(&s));assert(s.flags==(NP_WS_EXIT_SAVE|NP_WS_TITLE|NP_WS_MENU)&&s.dialect==0);
   assert(np_ws_read(path,&read)==0);assert(np_ws_write(path,&s));assert(np_ws_read(path,&read)==1&&!memcmp(&s,&read,sizeof s));
+  /* Settings of 1.0 where only Always On Top was chosen: its file has every switch, and Auto Save On Exit, off then, stays off. */
+  const np_window_settings released={0x4e505753u,2,NP_WS_TOP|NP_WS_TITLE|NP_WS_MENU,0,
+                                     0x4e505753u^(2u*16777619u)^((NP_WS_TOP|NP_WS_TITLE|NP_WS_MENU)*65537u),0};
+  FILE *old=fopen(path,"wb");assert(old&&fwrite(&released,1,sizeof released,old)==sizeof released&&!fclose(old));
+  read=np_ws_defaults();assert(np_ws_read(path,&read)==1&&!memcmp(&released,&read,sizeof read)&&!(read.flags&NP_WS_EXIT_SAVE));
   /* Every flag except the mutually exclusive Choose Calculator pair. */
   const uint32_t all=NP_WS_FLAGS&~NP_WS_KNOWN_FRESH;
   s.flags=NP_WS_KNOWN_RESUME|NP_WS_KNOWN_FRESH;s.checksum=np_ws_checksum(&s);assert(!np_ws_valid(&s)&&!np_ws_write(path,&s));

@@ -14,20 +14,20 @@ def check(ok, what):
         print("FAIL:", what)
 
 def environment(options):
-    """A fresh configuration with the given option bits on, and a folder of its own for the instances' sockets."""
+    """A fresh configuration with the given option bits on, Auto Save On Exit (16) off unless given, and a folder of its own for the instances' sockets."""
     base = tempfile.mkdtemp()
     if sys.platform == "darwin":
         # Qt's IniFormat follows XDG_CONFIG_HOME when it is set.
         conf = os.path.join(base, "config", "nonpareil-plus")
         os.makedirs(conf)
         with open(os.path.join(conf, "nonpareil-plus.ini"), "w") as f:
-            f.write("[options]\n" + "".join("%d=true\n" % bit for bit in options))
+            f.write("[options]\n" + "".join("%d=%s\n" % (bit, str(bit in options).lower()) for bit in {16, *options}))
         data = os.path.join(base, "Library", "Application Support")
     else:
         conf = os.path.join(base, "config", "nonpareil-plus")
         os.makedirs(conf)
         with open(os.path.join(conf, "nonpareil-plus.conf"), "w") as f:
-            f.write("[options]\n" + "".join("%d=true\n" % bit for bit in options))
+            f.write("[options]\n" + "".join("%d=%s\n" % (bit, str(bit in options).lower()) for bit in {16, *options}))
         data = os.path.join(base, "data")
     return dict(os.environ, QT_QPA_PLATFORM="offscreen", XDG_CONFIG_HOME=os.path.join(base, "config"),
                 XDG_DATA_HOME=data, HOME=base, CFFIXED_USER_HOME=base, XDG_RUNTIME_DIR=base,

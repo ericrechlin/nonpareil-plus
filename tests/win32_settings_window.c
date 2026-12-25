@@ -237,7 +237,7 @@ int main(int argc,char **argv) {
   puts("PASS title/menu/topmost transitions and transformed key exclusion without replacing/resuming simulator");
   settings_show(w);assert(IsWindow(settings_window)&&!IsWindowEnabled(w));
   CheckDlgButton(settings_window,10,BST_CHECKED);CheckDlgButton(settings_window,13,BST_CHECKED);
-  SendMessage(settings_window,WM_COMMAND,IDCANCEL,0);assert(IsWindowEnabled(w)&&window_settings.flags==(NP_WS_TITLE|NP_WS_MENU));
+  SendMessage(settings_window,WM_COMMAND,IDCANCEL,0);assert(IsWindowEnabled(w)&&window_settings.flags==(NP_WS_EXIT_SAVE|NP_WS_TITLE|NP_WS_MENU));
   settings_show(w);CheckDlgButton(settings_window,10,BST_CHECKED);SendMessage(settings_window,WM_COMMAND,IDOK,0);
   assert(!IsWindow(settings_window)&&IsWindowEnabled(w)&&(window_settings.flags&NP_WS_TOP));
   char settings_path[4096];assert(settings_file(settings_path,sizeof settings_path));np_window_settings restored=np_ws_defaults();assert(np_ws_read(settings_path,&restored)==1&&restored.flags==window_settings.flags);

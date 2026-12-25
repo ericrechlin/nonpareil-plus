@@ -1953,6 +1953,28 @@ static void checkSettingsFile() {
   CHECK(start() == second, "said again, or not written after an empty file");
 }
 
+// Without a setting, Auto Save On Exit is on and Keep Proportions off. A choice made with 1.0 stays, also off.
+static void checkDefaults(const QString &root) {
+  const QString exitSave = QString("options/%1").arg(NPQ_OPT_EXIT_SAVE);
+  QSettings &s = npq::settings();
+  const QVariant exitSaveWas = s.value(exitSave), proportionsWas = s.value("proportions");
+  const auto check = [&](bool on, const char *what) {
+    npq::MainWindow w(root);
+    QAction *keep = w.action("Keep Proportions (adaptive faces; hold Ctrl to switch)");
+    CHECK(w.option(NPQ_OPT_EXIT_SAVE) == on, "%s: Auto Save On Exit", what);
+    CHECK(keep && !keep->isChecked(), "%s: Keep Proportions must start off", what);
+  };
+  s.remove(exitSave);
+  s.remove("proportions");
+  check(true, "without settings");
+  s.setValue(exitSave, false);
+  check(false, "switched off");
+  s.setValue(exitSave, true);
+  check(true, "switched on");
+  s.setValue(exitSave, exitSaveWas);
+  if (proportionsWas.isValid()) s.setValue("proportions", proportionsWas);
+}
+
 // A calculator that is started new never replaces what was saved before: that is renamed, and stays.
 static void checkFreshStart(const QString &root) {
   const QString p25 = catalogPath("/25/25.kml"), p35 = catalogPath("/35/35.kml");
@@ -3359,6 +3381,8 @@ int main(int argc, char **argv) {
   {   // Choose Calculator resumes a saved state without asking, unless a section says otherwise (the default is to ask, as on Windows)
     QSettings &prefs = npq::settings();
     prefs.setValue(QString("options/%1").arg(NPQ_OPT_KNOWN_RESUME), true);
+    // The sections were written with it off; checkDefaults has what holds without a setting.
+    prefs.setValue(QString("options/%1").arg(NPQ_OPT_EXIT_SAVE), false);
   }
   if (!QFileInfo::exists(root + "/models.json")) {   // the prepared calculators are a build product (prepared-assets)
     std::printf("skipped: no prepared calculators in %s\n", qPrintable(root));
@@ -3406,6 +3430,7 @@ int main(int argc, char **argv) {
     return failures ? 1 : 0;
   }
   if (argc > 2 && QString(argv[2]) == "--only-fresh") {
+    checkDefaults(root);
     checkFreshStart(root);
     std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
     return failures ? 1 : 0;
@@ -3578,7 +3603,6 @@ int main(int argc, char **argv) {
   // Settings and Auto Save On Exit: with the option on, closing keeps the model's state and opening the same
   // model again brings it back; the recent list and the chosen speed are remembered too.
   {
-    CHECK(!window.option(NPQ_OPT_EXIT_SAVE), "Auto Save On Exit must start off");
     window.setOption(NPQ_OPT_EXIT_SAVE, true);
     window.setOption(NPQ_OPT_TOP, true);
     CHECK(window.windowFlags() & Qt::WindowStaysOnTopHint, "Always On Top did not apply");
@@ -5482,6 +5506,7 @@ int main(int argc, char **argv) {
   checkOpenOwnState(root);
   checkSettingsFile();
   checkExitSaveFails(root);
+  checkDefaults(root);
   checkFreshStart(root);
   checkReplacedInFront(root);
   checkReplacedState(root);

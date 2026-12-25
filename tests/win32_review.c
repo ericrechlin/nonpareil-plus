@@ -2267,6 +2267,20 @@ static int state_dump(HWND w) {
   printf("789 in %d of %d copies%s\n", with, count, with == 1 && count == 1 ? "" : ": WRONG");
   return with != 1 || count != 1;
 }
+/* Without a setting, Auto Save On Exit is on and Keep Proportions off. A choice made with 1.0 stays, also off. */
+static int defaults(HWND w) {
+  (void)w;
+  require((window_settings.flags & NP_WS_EXIT_SAVE) && !keep_proportions, "without settings: Auto Save On Exit on, Keep Proportions off");
+  /* 1.0 with only Always On Top chosen: its file has every switch. */
+  np_window_settings released = {0x4e505753u, 2, NP_WS_TOP | NP_WS_TITLE | NP_WS_MENU, 0, 0, 0};
+  released.checksum = np_ws_checksum(&released);
+  char path[4096];
+  require(settings_file(path, sizeof path) && np_write_file_atomic(path, &released, sizeof released), "settings of 1.0");
+  settings_load();
+  require(window_settings.flags == released.flags, "Auto Save On Exit stays off");
+  puts("PASS the defaults, and the choices of 1.0");
+  return 0;
+}
 static int close_question(HWND w) {
   changes_answered = true;
   require(!(window_settings.flags & NP_WS_EXIT_SAVE), "Auto Save On Exit starts off");
@@ -5483,6 +5497,7 @@ static const struct review_case {
   {"close-question-25",L"build/all-calculators/25/25.kml",close_question},
   {"change-question-25",L"build/all-calculators/25/25.kml",change_question},
   {"running-change-41",L"build/all-calculators/41cv/41cv.kml",running_change},
+  {"defaults",L"build/all-calculators/25/25.kml",defaults},
   {"close-dont-save-25",L"build/all-calculators/25/25.kml",close_question},
   {"close-exit-save-25",L"build/all-calculators/25/25.kml",close_question},
   {"paper-folder-97",L"build/all-calculators/97/97.kml",paper_folder},
@@ -5514,6 +5529,8 @@ static BOOL audit_dispatch(MSG *msg, HWND filter, UINT first, UINT last) {
   known_refresh();
   rebuild_recent_menu(w);
   require(w && GetWindowThreadProcessId(w,NULL) == GetCurrentThreadId() && (app || !strcmp(scenario,"startup-responsive") || !strcmp(scenario,"state-argument")), "own main window opened");
+  /* The cases were written with it off; "defaults" has what holds without a setting. */
+  if (strcmp(scenario, "defaults")) window_settings.flags &= ~NP_WS_EXIT_SAVE;
   result = selected->run(w);
   DestroyWindow(w);
   msg->wParam = result;

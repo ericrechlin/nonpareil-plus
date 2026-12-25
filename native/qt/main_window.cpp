@@ -200,7 +200,8 @@ void MainWindow::setSoundEnabled(bool on) {
 }
 
 bool MainWindow::option(unsigned bit) const {
-  return settings().value(QString("options/%1").arg(bit), bit == NPQ_OPT_MENU || bit == NPQ_OPT_TITLE).toBool();   // the title and menu bars show by default
+  // On by default: Auto Save On Exit, and the title and menu bars.
+  return settings().value(QString("options/%1").arg(bit), bit == NPQ_OPT_EXIT_SAVE || bit == NPQ_OPT_MENU || bit == NPQ_OPT_TITLE).toBool();
 }
 
 void MainWindow::setOption(unsigned bit, bool on) {

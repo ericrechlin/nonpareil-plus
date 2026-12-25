@@ -13,12 +13,12 @@ firmware, the magnetic cards, the program books and the HP-41 modules are all in
 
 ## Save your calculator
 
-A calculator's programs and data are kept only when it is saved. When you close Nonpareil+ after a change, or open
-another calculator or a state file, it asks whether to save it.
+A calculator's programs and data are kept only when it is saved. Nonpareil+ saves it every time you close the window. When
+you open another calculator or a state file after a change, it asks whether to save it.
 
-- **Settings > Auto Save On Exit** saves every time you close Nonpareil+, without asking. **Auto Save Files** also saves
-  every 60 seconds, and without asking before another calculator takes its place. Both are off at first. When you choose the
-  calculator again, Nonpareil+ offers to resume it.
+- **Settings > Auto Save On Exit** is the save when you close Nonpareil+. It is on at first; with it off, Nonpareil+ asks after
+  a change. **Auto Save Files** also saves every 60 seconds, and without asking before another calculator takes its place. It
+  is off at first. When you choose the calculator again, Nonpareil+ offers to resume it.
 - **File > Save State As** saves the calculator in a file of your own, and **File > Open State** opens it. The file also
   opens in Nonpareil+ on Android and in a browser.
 - The automatic saves are in `%LOCALAPPDATA%\NonpareilPlus\Autosave` on Windows, and on Linux in the folders `autosave`
