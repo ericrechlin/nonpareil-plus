@@ -1315,7 +1315,11 @@ foreach(value_fixture ${value_fixtures})
  get_filename_component(value_model "${value_fixture}" NAME_WE)
  get_filename_component(value_directory "${value_fixture}" DIRECTORY)
  get_filename_component(value_directory "${value_directory}" NAME)
- # One face for each model; the HP-10 has only its Default one.
+ # One face for each model; the HP-10 and the HP-95C have only their Default one.
+ if(value_directory STREQUAL "95c-adaptive")
+  np_model_family(family "${value_model}")
+  np_batch(paste-exact-${family} ${value_model} COMMAND np-paste-exact-test "${value_fixture}")
+ endif()
  if(NOT value_model STREQUAL value_directory AND NOT value_directory STREQUAL "10-adaptive")
   continue()
  endif()
