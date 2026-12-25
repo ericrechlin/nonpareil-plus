@@ -353,7 +353,9 @@ throwing quota errors. This focused fault-injection suite passed 18 checks.
   Each model's session is also kept in the browser's storage: about a second
   after the last key, click or change, when the display has settled after a
   program, and when the page is hidden or closed. A reload or a browser crash
-  brings it back. A stored session that cannot be opened is left alone until
+  brings it back. With the same model open in two tabs, the first to save keeps
+  the session; the other says so and saves nothing over it.
+  A stored session that cannot be opened is left alone until
   the user answers Replace or chooses Factory reset. Download states or LOD
   bundles for copies that outlive the browser's storage. Model/skin
   preferences are best-effort: denied storage or exhausted quota does not

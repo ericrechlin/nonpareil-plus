@@ -905,7 +905,8 @@ function sessionBase(id) {
 function sessionNotKept(id) {
   if (checkpointWarning.has(id)) return;
   checkpointWarning.add(id);
-  note('The browser could not keep this session. Use Save state as to keep a copy.');
+  note((readPreference(SESSION_KEY + id) !== sessionBase(id) ? 'Another tab saved this calculator, so this tab does not. ' :
+    'The browser could not keep this session. ') + 'Use Save state as to keep a copy.');
 }
 
 function keepSession(id, state) {

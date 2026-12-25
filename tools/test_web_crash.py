@@ -153,6 +153,23 @@ def damaged(check, browser, base, output):
           not page.locator('#confirm-dialog').is_visible(), (shown, display(page)))
 
 
+def two_tabs(check, browser, base, output):
+    """The same model in two tabs: the first to save keeps the session, and the other says why it does not."""
+    first = opened(browser, base, '35')
+    second = again(first, base)
+    keys(first, '1', '1', '1')
+    first.wait_for_timeout(2500)
+    kept = first.evaluate(STORED, '35')
+    second.bring_to_front()
+    second.locator('#face').focus()
+    keys(second, '2', '2')
+    second.wait_for_timeout(2500)
+    status = second.locator('#status').text_content()
+    check('the-second-tab-says-why', 'Another tab saved this calculator' in status and 'Save state as' in status, status)
+    second.close()
+    check('the-first-tabs-session-stays', kept and first.evaluate(STORED, '35') == kept)
+
+
 def released(check, browser, base, output):
     """What version 1.0 kept in the browser: here with a module and an overlay."""
     with zipfile.ZipFile(RELEASED) as archive:
@@ -167,7 +184,7 @@ def released(check, browser, base, output):
 
 
 SCENES = {**{model: survives(model) for model in ('15c', '41cx', '75c', '97', '01')},
-          'held-key': held_key, 'program': program, 'damaged': damaged, 'released': released}
+          'held-key': held_key, 'program': program, 'damaged': damaged, 'released': released, 'two-tabs': two_tabs}
 LIMIT = 100         # seconds for one scene
 
 
