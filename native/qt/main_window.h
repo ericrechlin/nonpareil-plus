@@ -152,6 +152,7 @@ public:
   void applyPaperStyle();                      // the paper prints in blue ink
   bool rotateVisible() const { return rotate_ && rotate_->isVisible(); }   // Rotate Orientation is offered (the face can turn)
   void setCtrlForTest(int held) { ctrlOverride_ = held; }   // -1: ask the window system; 0/1: Ctrl is up/down (tests)
+  bool proportionsHeld() const;   // Keep Proportions, with Ctrl switching it, as a resize uses it
   void setSnapInEvent(bool on) { snapInEvent_ = on; }   // false: only the snap after the drag (a compositor that ignores the size set in the event)
   QString facesRoot() const { return facesRoot_; }
   void setSoundEnabled(bool on);

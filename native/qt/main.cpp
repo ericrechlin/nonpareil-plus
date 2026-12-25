@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Nonpareil+ for Linux: the Qt 6 front end. Usage: nonpareil-plus [calculator | calculator.kml | state.nst | configuration.lod]
+// Nonpareil+ for Linux and macOS: the Qt 6 front end. Usage: nonpareil-plus [calculator | calculator.kml | state.nst | configuration.lod]
 #include "instance.h"
 #include "main_window.h"
 #include <QApplication>
@@ -14,6 +14,7 @@
 #include <csignal>
 #include <unistd.h>
 #include "qt_bridge.h"
+#include "settings.h"
 
 // Where the faceplates are: next to the program, in the install's share folder, or the build tree's.
 static QString findFaces() {
@@ -34,10 +35,12 @@ static void endSignal(int) {
 }
 
 int main(int argc, char **argv) {
+#ifndef Q_OS_MACOS
   // In a Wayland session run as a Wayland client, not through XWayland: a translucent window and its resizing behave
   // properly only there. Without the Wayland plugin Qt falls back to X11 (the list names the second choice).
   if (qEnvironmentVariableIsEmpty("QT_QPA_PLATFORM") && !qEnvironmentVariableIsEmpty("WAYLAND_DISPLAY"))
     qputenv("QT_QPA_PLATFORM", "wayland;xcb");
+#endif
   QApplication app(argc, argv);
   QApplication::setApplicationName("Nonpareil+");
   QApplication::setOrganizationName("nonpareil-plus");
@@ -73,7 +76,7 @@ int main(int argc, char **argv) {
   parser.process(app);
   const QString root = parser.isSet(faces) ? parser.value(faces) : findFaces();
   // Single Instance, or Single Instance per Calculator (Settings): hand this launch to a window that is running, as on Windows.
-  QSettings prefs(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+  QSettings prefs(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
   const bool single = prefs.value(QString("options/%1").arg(NPQ_OPT_SINGLE), false).toBool();
   const bool perModel = prefs.value(QString("options/%1").arg(NPQ_OPT_SINGLE_MODEL), false).toBool();
   QString target;
@@ -94,7 +97,7 @@ int main(int argc, char **argv) {
     if (npq::handOverLaunch(single, perModel, target, QString::fromUtf8(id))) return 0;
   }
   npq::MainWindow window(root);
-  window.setSoundEnabled(!parser.isSet(quiet) && QSettings(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").value("sound", true).toBool());
+  window.setSoundEnabled(!parser.isSet(quiet) && QSettings(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").value("sound", true).toBool());
   QStringList args = parser.positionalArguments();
   if (parser.isSet(model)) args.prepend(parser.value(model));
   if (!args.isEmpty()) {

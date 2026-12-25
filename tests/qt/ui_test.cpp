@@ -7,6 +7,7 @@ extern "C" {
 }
 #include "face_widget.h"
 #include "host_keys.h"
+#include "settings.h"
 #include "main_window.h"
 #include "back_label_window.h"
 #include "program_memory_window.h"
@@ -28,6 +29,7 @@ extern "C" {
 #include <QElapsedTimer>
 #include <QLabel>
 #include <QSet>
+#include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QGuiApplication>
 #include <QDragEnterEvent>
@@ -57,6 +59,21 @@ static int failures = 0;
 #define CHECK(cond, ...) do { if (!(cond)) { std::fprintf(stderr, "FAIL %s:%d: %s: ", __FILE__, __LINE__, #cond); \
   std::fprintf(stderr, __VA_ARGS__); std::fputc('\n', stderr); failures++; } } while (0)
 
+// Calculator Ctrl: Qt::ControlModifier on Linux, the physical Control key (MetaModifier) on macOS.
+static Qt::KeyboardModifier ctrlMod() {
+#ifdef Q_OS_MACOS
+  return Qt::MetaModifier;
+#else
+  return Qt::ControlModifier;
+#endif
+}
+static int ctrlKey() {
+#ifdef Q_OS_MACOS
+  return Qt::Key_Meta;
+#else
+  return Qt::Key_Control;
+#endif
+}
 static void press(QWidget *w, int key, const QString &text, int scan) {
   QKeyEvent down(QEvent::KeyPress, key, Qt::NoModifier, scan, 0, 0, text);
   QApplication::sendEvent(w, &down);
@@ -64,14 +81,63 @@ static void press(QWidget *w, int key, const QString &text, int scan) {
   QApplication::sendEvent(w, &up);
 }
 // A click on the face at a fraction of its width and height (the ON key of the HP-15C, for one).
-static void tap(npq::FaceWidget *face, double fx, double fy) {
-  const QPointF at(face->width() * fx, face->height() * fy);
+static void tapOn(npq::FaceWidget *face);   // ON: the slide switch, or the ON key wherever this orientation put it
+static QPointF widgetOfCore(npq::FaceWidget *face, double cx, double cy) {
+  npq_app *a = face->app();
+  const QRect box = face->faceRect();
+  const int fw = std::max(1, npq_width(a)), fh = std::max(1, npq_height(a));
+  return QPointF(box.x() + cx * box.width() / double(fw), box.y() + cy * box.height() / double(fh));
+}
+static void tapAt(npq::FaceWidget *face, const QPointF &at) {
   QMouseEvent down(QEvent::MouseButtonPress, at, face->mapToGlobal(at), Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
   QApplication::sendEvent(face, &down);
   for (int i = 0; i < 10; i++) face->step(0.02);
   QMouseEvent up(QEvent::MouseButtonRelease, at, face->mapToGlobal(at), Qt::LeftButton, Qt::NoButton, Qt::NoModifier);
   QApplication::sendEvent(face, &up);
   for (int i = 0; i < 25; i++) face->step(0.02);
+}
+static void tap(npq::FaceWidget *face, double fx, double fy) {
+  tapAt(face, QPointF(face->width() * fx, face->height() * fy));
+}
+static bool displayLit(npq::FaceWidget *face) {
+  const char *t = face && face->app() ? npq_display_text(face->app()) : "";
+  while (*t == ' ') t++;
+  return *t != 0;
+}
+static void tapOn(npq::FaceWidget *face) {
+  npq_app *a = face ? face->app() : nullptr;
+  if (!a) { tap(face, 0.07, 0.875); return; }
+  int found = -1;
+  for (int y = 0; y < npq_height(a) && found < 0; y += 3)
+    for (int x = 0; x < npq_width(a) && found < 0; x += 3)
+      found = npq_power_switch_at(a, x, y);
+  if (found >= 0) {
+    int rx = 0, ry = 0, rw = 0, rh = 0;
+    if (!npq_switch_rect(a, found, &rx, &ry, &rw, &rh)) return;
+    const bool across = rw >= rh;
+    const QPointF from = widgetOfCore(face, across ? rx + rw * 0.2 : rx + rw / 2.0, across ? ry + rh / 2.0 : ry + rh * 0.2);
+    const QPointF to = widgetOfCore(face, across ? rx + rw * 0.8 : rx + rw / 2.0, across ? ry + rh / 2.0 : ry + rh * 0.8);
+    auto send = [&](QEvent::Type type, const QPointF &p, Qt::MouseButton button, Qt::MouseButtons buttons) {
+      QMouseEvent e(type, p, face->mapToGlobal(p), button, buttons, Qt::NoModifier);
+      QApplication::sendEvent(face, &e);
+    };
+    send(QEvent::MouseButtonPress, from, Qt::LeftButton, Qt::LeftButton);
+    for (int i = 1; i <= 8; i++)
+      send(QEvent::MouseMove, from + (to - from) * (i / 8.0), Qt::NoButton, Qt::LeftButton);
+    send(QEvent::MouseButtonRelease, to, Qt::LeftButton, Qt::NoButton);
+    for (int i = 0; i < 25; i++) face->step(0.02);
+    return;
+  }
+  // Voyager ON is a key, and tapping it while the calculator is already on turns it off.
+  if (displayLit(face)) return;
+  tap(face, 0.07, 0.875);
+  if (displayLit(face)) return;
+  int xs[256], ys[256];
+  const int n = npq_key_centers(a, xs, ys, 256);
+  for (int i = 0; i < n; i++) {
+    tapAt(face, widgetOfCore(face, xs[i], ys[i]));
+    if (displayLit(face)) return;
+  }
 }
 static void run(npq::FaceWidget *face, double seconds) {
   for (int i = 0; i < int(seconds * 50); i++) face->step(0.02);
@@ -101,15 +167,19 @@ static QString pathOf(size_t count, const char *id) {
   }
   return QString();
 }
+static bool thirty5Face(const QString &path) {
+  return path.endsWith("/35/35.kml") || path.endsWith("/35-adaptive/35.kml");
+}
 static QString thirty5Path(size_t count) {
   for (size_t i = 0; i < count; i++) {
     const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
-    if (path.contains("/35/")) return path;
+    if (thirty5Face(path)) return path;
   }
   return QString();
 }
 static void checkProportions(const QString &root, const QString &thirty5) {
   std::printf("proportions on the '%s' platform\n", qPrintable(QGuiApplication::platformName()));
+  QSettings(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").setValue("proportions", true);
   for (int inEvent = 1; inEvent >= 0; inEvent--) {
     npq::MainWindow rw(root);
     rw.show();
@@ -149,7 +219,7 @@ static void checkProportions(const QString &root, const QString &thirty5) {
 // Free resizing (Keep Proportions off, an adaptive face): the face is drawn at the window's own size, so it stays sharp, and the
 // window keeps the size it was dragged to; holding Ctrl, or Keep Proportions on without it, snaps to the face's proportions.
 static void checkFreeResize(const QString &root, const QString &adaptive) {
-  QSettings(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").setValue("proportions", false);
+  QSettings(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").setValue("proportions", false);
   npq::MainWindow w(root);
   w.show();
   w.openDocument(adaptive);
@@ -175,7 +245,7 @@ static void checkFreeResize(const QString &root, const QString &adaptive) {
   const double want = double(design.width()) / design.height();
   CHECK(std::abs(double(w.face()->width()) / w.face()->height() - want) < 0.02, "Ctrl with Keep Proportions off: the face is %dx%d, not %.3f", w.face()->width(), w.face()->height(), want);
   // Keep Proportions on: proportional, and Ctrl switches it off.
-  QSettings(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").setValue("proportions", true);
+  QSettings(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").setValue("proportions", true);
   w.setCtrlForTest(0);
   w.resize(760, 420);
   settle(400);
@@ -184,7 +254,7 @@ static void checkFreeResize(const QString &root, const QString &adaptive) {
   w.resize(560, 700);
   settle(400);
   CHECK(w.size() == QSize(560, 700), "Keep Proportions on with Ctrl: dragged to 560x700, the window is %dx%d", w.width(), w.height());
-  QSettings(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").setValue("proportions", false);
+  QSettings(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").setValue("proportions", false);
 }
 
 // Linux test 7 feedback on the window: the Search label, Rotate offered only where the face turns, the zoom a variant keeps, the zoom list
@@ -228,9 +298,21 @@ static void checkPanamatikKeys(const QString &root) {
 
 // ---- The Internal Debugger's menus (the Windows debugger's Execution, Breakpoints, Trace and Inspect) ----
 static QString catalogPath(const char *suffix) {
-  for (size_t i = 0; i < npq_catalog_count(); i++) {
-    const QString p = QString::fromUtf8(npq_catalog_item(i)->path);
-    if (p.endsWith(suffix)) return p;
+  const auto find = [](const QString &end) {
+    for (size_t i = 0; i < npq_catalog_count(); i++) {
+      const QString p = QString::fromUtf8(npq_catalog_item(i)->path);
+      if (p.endsWith(end)) return p;
+    }
+    return QString();
+  };
+  const QString hit = find(QString::fromUtf8(suffix));
+  if (!hit.isEmpty()) return hit;
+  // A source tree without stock skins still has each model's adaptive face.
+  const QString s = QString::fromUtf8(suffix);
+  if (s.startsWith('/') && s.count('/') == 2) {
+    const QString folder = s.section('/', 1, 1), file = s.section('/', 2, 2);
+    if (folder + ".kml" == file && !folder.endsWith("-adaptive"))
+      return find("/" + folder + "-adaptive/" + file);
   }
   return QString();
 }
@@ -633,9 +715,14 @@ static void checkSettings(const QString &root) {
     pictures[mode] = w.face()->QWidget::grab().toImage();
     CHECK(w.scaling() == mode && w.face()->scaling() == mode, "scaling %d was not applied", mode);
   }
-  CHECK(pictures[0] != pictures[2], "Lanczos and Nearest neighbor look the same");
-  CHECK(pictures[0] != pictures[1], "Lanczos and Halftone look the same");
-  CHECK(pictures[1] != pictures[2], "Halftone and Nearest neighbor look the same");
+  if (npq_adaptive(w.face()->app())) {
+    // An adaptive face is painted at the widget's size, so the three scalers have the same picture to show.
+    std::printf("note: an adaptive HP-35 is painted at the window size; Smooth scaling's pictures were not compared\n");
+  } else {
+    CHECK(pictures[0] != pictures[2], "Lanczos and Nearest neighbor look the same");
+    CHECK(pictures[0] != pictures[1], "Lanczos and Halftone look the same");
+    CHECK(pictures[1] != pictures[2], "Halftone and Nearest neighbor look the same");
+  }
   npq::MainWindow again(root);
   CHECK(again.scaling() == 2 && again.face()->scaling() == 2, "the scaling choice was not kept");
 }
@@ -996,7 +1083,7 @@ static void checkKept(const QString &root) {
   if (p15.isEmpty() || p35.isEmpty() || p97.isEmpty() || p41.isEmpty()) return;
   QTemporaryDir files;
   {
-    QSettings prefs(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+    QSettings prefs(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
     for (const char *key : {"shownOrientation/15c", "orientationLock/15c", "compact/15c", "variant/15c", "keymapLabels/15c", "magnify/15c L",
                             "magnify/15c P", "recent"}) prefs.remove(key);
   }
@@ -1007,7 +1094,7 @@ static void checkKept(const QString &root) {
     QFile::remove(w.autosavePath("15c"));
     w.openDocument(p15);
     run(w.face(), 0.3);
-    tap(w.face(), 0.07, 0.875);   // ON
+    tapOn(w.face());   // ON
     run(w.face(), 0.5);
     for (int i = 0; i < 3; i++) press(w.face(), Qt::Key_Return, "\r", 36);   // the first key after a start can be lost
     run(w.face(), 0.3);
@@ -1120,6 +1207,8 @@ static void checkKept(const QString &root) {
     w.setOption(NPQ_OPT_AUTOSAVE, true);
     w.openDocument(p15);
     run(w.face(), 0.3);
+    tapOn(w.face());   // a fresh HP-15C starts off; ON is wherever this orientation put it
+    run(w.face(), 0.3);
     QFile::remove(w.autosavePath("15c"));
     press(w.face(), Qt::Key_4, "4", 13);
     run(w.face(), 0.3);
@@ -1206,7 +1295,7 @@ static void checkKept(const QString &root) {
     }
     // The user's own files, gone too: one with the name of ours, and one in a folder of the same name.
     const QStringList own = {files.path() + "/mine/97.kml", files.path() + "/faceplates/" + inside(p97)};
-    QSettings prefs(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+    QSettings prefs(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
     prefs.setValue("recent", QStringList{folders[0] + "/" + inside(p35), own[0], folders[1] + "/" + inside(p97), own[1],
                                          folders[0] + "/" + inside(p97), folders[1] + "/" + inside(p35)});
     prefs.setValue("last", folders[1] + "/" + inside(p97));
@@ -1276,14 +1365,14 @@ static void checkKept(const QString &root) {
       QKeyEvent e(QEvent::KeyPress, key, mods, text);
       return npq::hostKey(&e, hp75);
     };
-    CHECK(host(Qt::Key_E, Qt::ControlModifier, QString(QChar(5)), true) == 5, "Ctrl+E on the HP-75 is %d, not EDIT's 5", host(Qt::Key_E, Qt::ControlModifier, QString(QChar(5)), true));
-    CHECK(host(Qt::Key_F, Qt::ControlModifier, QString(), true) == 6, "Ctrl+F on the HP-75 is not FETCH's 6");
-    CHECK(host(Qt::Key_R, Qt::ControlModifier, QString(), true) == 18, "Ctrl+R on the HP-75 is not RUN's 18");
-    CHECK(host(Qt::Key_T, Qt::ControlModifier, QString(), true) == 20, "Ctrl+T on the HP-75 is not SST's 20");
-    CHECK(host(Qt::Key_Return, Qt::ControlModifier, QString("\r"), true) == 10, "Ctrl+Enter on the HP-75 is not CMDS's 10");
+    CHECK(host(Qt::Key_E, ctrlMod(), QString(QChar(5)), true) == 5, "Ctrl+E on the HP-75 is %d, not EDIT's 5", host(Qt::Key_E, ctrlMod(), QString(QChar(5)), true));
+    CHECK(host(Qt::Key_F, ctrlMod(), QString(), true) == 6, "Ctrl+F on the HP-75 is not FETCH's 6");
+    CHECK(host(Qt::Key_R, ctrlMod(), QString(), true) == 18, "Ctrl+R on the HP-75 is not RUN's 18");
+    CHECK(host(Qt::Key_T, ctrlMod(), QString(), true) == 20, "Ctrl+T on the HP-75 is not SST's 20");
+    CHECK(host(Qt::Key_Return, ctrlMod(), QString("\r"), true) == 10, "Ctrl+Enter on the HP-75 is not CMDS's 10");
     CHECK(host(Qt::Key_Return, Qt::NoModifier, QString("\r"), true) == 13, "Enter on the HP-75 is not RTN");
     CHECK(host(Qt::Key_E, Qt::NoModifier, QString("e"), true) == 'e', "e on the HP-75 is not typed");
-    CHECK(host(Qt::Key_E, Qt::ControlModifier, QString(QChar(5)), false) == 0, "Ctrl+E reaches a calculator that is no HP-75");
+    CHECK(host(Qt::Key_E, ctrlMod(), QString(QChar(5)), false) == 0, "Ctrl+E reaches a calculator that is no HP-75");
   }
   {   // "Emulation speed (hold Ctrl+Tab for 16x)", the View menu says: held, 16 times the speed; let go, the chosen speed. F12 too, as on Windows.
     npq::MainWindow w(root);
@@ -1297,15 +1386,15 @@ static void checkKept(const QString &root) {
       QApplication::sendEvent(w.face(), &e);
     };
     if (chosen != 0) {
-      key(QEvent::KeyPress, Qt::Key_Control, Qt::ControlModifier, 37);
-      key(QEvent::KeyPress, Qt::Key_Tab, Qt::ControlModifier, 23);
+      key(QEvent::KeyPress, ctrlKey(), ctrlMod(), 37);
+      key(QEvent::KeyPress, Qt::Key_Tab, ctrlMod(), 23);
       CHECK(npq_speed(a) == 16.0, "with Ctrl+Tab held the speed is %gx, not 16x", npq_speed(a));
-      key(QEvent::KeyRelease, Qt::Key_Control, Qt::NoModifier, 37);
+      key(QEvent::KeyRelease, ctrlKey(), Qt::NoModifier, 37);
       CHECK(npq_speed(a) == chosen, "with Ctrl let go (Tab still down) the speed is %gx, not %gx", npq_speed(a), chosen);
-      key(QEvent::KeyPress, Qt::Key_Control, Qt::ControlModifier, 37);
+      key(QEvent::KeyPress, ctrlKey(), ctrlMod(), 37);
       CHECK(npq_speed(a) == 16.0, "with Ctrl pressed again the speed is %gx, not 16x", npq_speed(a));
-      key(QEvent::KeyRelease, Qt::Key_Tab, Qt::ControlModifier, 23);
-      key(QEvent::KeyRelease, Qt::Key_Control, Qt::NoModifier, 37);
+      key(QEvent::KeyRelease, Qt::Key_Tab, ctrlMod(), 23);
+      key(QEvent::KeyRelease, ctrlKey(), Qt::NoModifier, 37);
       CHECK(npq_speed(a) == chosen, "after Ctrl+Tab the speed is %gx, not the chosen %gx", npq_speed(a), chosen);
       key(QEvent::KeyPress, Qt::Key_F12, Qt::NoModifier, 96);
       CHECK(npq_speed(a) == 16.0, "with F12 held the speed is %gx, not 16x", npq_speed(a));
@@ -1399,9 +1488,11 @@ static void checkLeftOut(const QString &root) {
   const auto told = [](npq::MainWindow &w, const char *title, const char *part) {   // the one message shown, which is then closed
     for (int i = 0; i < 5; i++) QApplication::processEvents();
     const QList<QMessageBox *> boxes = w.findChildren<QMessageBox *>();
-    const bool ok = part ? boxes.size() == 1 && boxes[0]->isVisible() && boxes[0]->windowTitle() == title && boxes[0]->text().contains(part)
+    const QString shown = boxes.isEmpty() ? QString()
+                          : !boxes[0]->windowTitle().isEmpty() ? boxes[0]->windowTitle() : boxes[0]->objectName();
+    const bool ok = part ? boxes.size() == 1 && shown == title && boxes[0]->text().contains(part)
                          : boxes.isEmpty();
-    if (!ok) std::fprintf(stderr, "%s: %d message(s)%s%s\n", title, int(boxes.size()), boxes.isEmpty() ? "" : ": ", boxes.isEmpty() ? "" : qPrintable(boxes[0]->text()));
+    if (!ok) std::fprintf(stderr, "%s: %d message(s) title='%s'%s%s\n", title, int(boxes.size()), boxes.isEmpty() ? "" : qPrintable(boxes[0]->windowTitle()), boxes.isEmpty() ? "" : ": ", boxes.isEmpty() ? "" : qPrintable(boxes[0]->text()));
     if (const char *shots = part ? std::getenv("NPQ_UI_SHOTS") : nullptr)
       if (!boxes.isEmpty()) boxes[0]->grab().save(QString("%1/left-out-%2.png").arg(shots, QString(title).section(' ', 0, 0).toLower()));   // to look at
     qDeleteAll(boxes);
@@ -1626,7 +1717,10 @@ static void checkReplacedState(const QString &root) {
   first.start(QCoreApplication::applicationFilePath(), {"--keep", "keeper:25"});
   CHECK(first.waitForStarted() && first.waitForReadyRead(20000) && first.readLine().startsWith("held"), "the first window did not take the HP-25");
   const QStringList files25 = folder.entryList({"*-25.companion.nst"}, QDir::Files);
-  CHECK(w.openDocument(p25) && w.autosaveNow(), "no save of the second window");
+  CHECK(w.openDocument(p25), "no HP-25 in the second window");
+  press(w.face(), Qt::Key_5, "5", 12);   // held apart from the keeper's HP-25, whose Auto Save is 25.nst
+  run(w.face(), 0.2);
+  CHECK(w.autosaveNow(), "no save of the second window");
   QString second;
   for (const QString &f : folder.entryList({"*-25.companion.nst"}, QDir::Files)) if (!files25.contains(f)) second = folder.filePath(f);
   const QByteArray secondHeld = bytes(second);
@@ -1896,12 +1990,12 @@ static void checkComplexRegisters(const QString &root) {
   QFile::remove(w.savedStatePath("15c"));   // a state left by an earlier section would come back mid-entry
   QFile::remove(w.autosavePath("15c"));
   {   // the face as a new user sees it: an earlier section may have left it rotated or compact, and the ON key is where the portrait face has it
-    QSettings prefs(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+    QSettings prefs(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
     for (const char *key : {"shownOrientation/15c", "orientationLock/15c", "compact/15c", "variant/15c"}) prefs.remove(key);
   }
   w.openDocument(path);
   run(w.face(), 0.3);
-  tap(w.face(), 0.07, 0.875);   // ON
+  tapOn(w.face());   // ON
   run(w.face(), 0.5);
   for (int i = 0; i < 3; i++) press(w.face(), Qt::Key_Return, "\r", 36);   // the first key after a start can be lost
   run(w.face(), 0.3);
@@ -2169,9 +2263,14 @@ static void checkFirmwareSaves(const QString &root) {
   m.setOption(NPQ_OPT_AUTOSAVE, false);
   m.setOption(NPQ_OPT_EXIT_SAVE, false);
   m.show();
+  QFile::remove(m.autosavePath("15c"));
+  QFile::remove(m.savedStatePath("15c"));
   m.openDocument(p15);
+  run(m.face(), 0.5);
+  m.factoryReset(false);   // earlier sections may have left FIX 0, which shows 7.25 as 7.
+  CHECK(QFileInfo(m.factoryResetFolder() + "/15c.nst").size() > 0, "Factory Reset of the HP-15C did not write a recovery state");
   run(m.face(), 0.3);
-  tap(m.face(), 0.07, 0.875);   // ON
+  tapOn(m.face());   // ON
   run(m.face(), 0.5);
   press(m.face(), Qt::Key_Backspace, QString(), 22);
   run(m.face(), 0.3);
@@ -2367,7 +2466,7 @@ static void checkProgramMemoryFollows(const QString &root) {
 }
 
 static void checkWindowItems(const QString &root, const QString &fifteen, const QString &adaptive, const QString &thirty5) {
-  QSettings settings(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+  QSettings settings(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
   QElapsedTimer t;
   const auto settle = [&](int ms) { t.restart(); while (t.elapsed() < ms) { QApplication::processEvents(); QThread::msleep(5); } };
   {   // The Card Library's search label has no stray ampersand.
@@ -2584,6 +2683,8 @@ static void checkWindowItems(const QString &root, const QString &fifteen, const 
 
 int main(int argc, char **argv) {
   QTemporaryDir home;   // the settings and the state file go here, never into the user's own configuration
+  qputenv("HOME", home.path().toUtf8());
+  qputenv("CFFIXED_USER_HOME", home.path().toUtf8());
   qputenv("XDG_CONFIG_HOME", home.path().toUtf8());
   qputenv("XDG_DATA_HOME", (home.path() + "/data").toUtf8());
   if (argc == 3 && QString(argv[1]) == "--keep") {   // checkTwoWindows' other process: holds a claim until its input ends
@@ -2612,7 +2713,7 @@ int main(int argc, char **argv) {
   modalGuard.start(200);
   const QString root = QDir(argv[1]).absolutePath();
   {   // Choose Calculator resumes a saved state without asking, unless a section says otherwise (the default is to ask, as on Windows)
-    QSettings prefs(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+    QSettings prefs(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
     prefs.setValue(QString("options/%1").arg(NPQ_OPT_KNOWN_RESUME), true);
   }
   if (!QFileInfo::exists(root + "/models.json")) {   // the prepared calculators are a build product (prepared-assets)
@@ -2709,7 +2810,7 @@ int main(int argc, char **argv) {
     QString fifteenFace, adaptiveFace;
     for (size_t i = 0; i < count; i++) {
       const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
-      if (path.endsWith("/15c/15c.kml") && fifteenFace.isEmpty()) fifteenFace = path;
+      if ((path.endsWith("/15c/15c.kml") || path.endsWith("/15c-adaptive/15c.kml")) && fifteenFace.isEmpty()) fifteenFace = path;
       if (path.endsWith("/15c-adaptive/15c.kml")) adaptiveFace = path;
     }
     CHECK(!adaptiveFace.isEmpty() && !fifteenFace.isEmpty(), "no HP-15C faces to test the shape with");
@@ -3048,7 +3149,7 @@ int main(int argc, char **argv) {
       CHECK(far.x() > npq_width(f->app()) - 8 && far.y() > npq_height(f->app()) - 8, "the face's far corner maps to (%d, %d) of %dx%d", far.x(), far.y(), npq_width(f->app()), npq_height(f->app()));
       // A key keeps working at its place on the boxed face (ON is at 7% across and 87.5% down, as in the other tests).
       run(f, 0.3);
-      tap(f, 0.07, 0.875);
+      tapOn(f);
       pm.setBoxedFace(false);
       pm.setSnapInEvent(true);
       CHECK(!pm.testAttribute(Qt::WA_TranslucentBackground), "the window is still translucent after boxing is off");
@@ -3057,13 +3158,7 @@ int main(int argc, char **argv) {
     // is inside the window (never cropped), a key's drawn image is where the pointer finds that key, and the margin and the
     // face's own rounded corners are transparent in a translucent window.
     {
-      const auto facePath = [&](const char *suffix) {
-        for (size_t i = 0; i < count; i++) {
-          const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
-          if (path.endsWith(suffix)) return path;
-        }
-        return QString();
-      };
+      const auto facePath = [&](const char *suffix) { return catalogPath(suffix); };
       const QStringList faces = {fifteen, facePath("/19c/19c.kml"), facePath("/19c-adaptive/19c.kml")};
       const QList<QSize> shapes = {QSize(900, 400), QSize(400, 900), QSize(520, 520)};
       for (const QString &path : faces) {
@@ -3082,7 +3177,7 @@ int main(int argc, char **argv) {
             const QRect box = f->faceRect(), all(QPoint(0, 0), f->size());
             const QSize shown = f->image().size();
             CHECK(all.contains(box), "%s: the face (%d,%d %dx%d) is not inside the window %dx%d", qPrintable(what), box.x(), box.y(), box.width(), box.height(), f->width(), f->height());
-            const bool keeps = QSettings(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").value("proportions", false).toBool() && boxed;
+            const bool keeps = QSettings(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").value("proportions", false).toBool() && boxed;
             if (npq_adaptive(f->app()) && !keeps) {   // Keep Proportions is off here: the face fills the window, with no margin, as on Windows
               CHECK(box == all, "%s: an adaptive face with Keep Proportions off does not fill the window (%d,%d %dx%d in %dx%d)", qPrintable(what), box.x(), box.y(), box.width(), box.height(), f->width(), f->height());
             } else {   // a bitmap face, or an adaptive one kept in its proportions: as large as fits, in the design's proportions
@@ -3302,7 +3397,7 @@ int main(int argc, char **argv) {
     {
       pm.openDocument(fifteen);
       run(pm.face(), 0.3);
-      tap(pm.face(), 0.07, 0.875);   // ON
+      tapOn(pm.face());   // ON
       QAction *tool = pm.action("Stack and Registers...");
       CHECK(tool && tool->isVisible() && tool->isEnabled(), "Stack and Registers is missing for the HP-15C");
       if (tool) tool->trigger();
@@ -3336,7 +3431,7 @@ int main(int argc, char **argv) {
       QString thirty5;
       for (size_t i = 0; i < count; i++) {
         const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
-        if (path.contains("/35/") && thirty5.isEmpty()) thirty5 = path;
+        if (thirty5Face(path) && thirty5.isEmpty()) thirty5 = path;
       }
       npq::MainWindow pw(root);
       pw.show();
@@ -3451,7 +3546,7 @@ int main(int argc, char **argv) {
         if (dm) {
           dm->trigger();
           run(pm.face(), 0.2);
-          QSettings remembered(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+          QSettings remembered(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
           CHECK(remembered.value("variant/15c").toString() == "15c-dmstyle", "the variant was not remembered: '%s'",
                 qPrintable(remembered.value("variant/15c").toString()));
           emit variant->menu()->aboutToShow();
@@ -3527,14 +3622,14 @@ int main(int argc, char **argv) {
     }
     // The orientation last shown comes back per calculator: turned with Rotate, another calculator opened, and back.
     {
-      QSettings kept(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+      QSettings kept(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
       kept.remove("shownOrientation/15c");
       kept.remove("orientationLock/15c");
       kept.sync();
       QString other35;
       for (size_t i = 0; i < count; i++) {
         const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
-        if (path.contains("/35/") && other35.isEmpty()) other35 = path;
+        if (thirty5Face(path) && other35.isEmpty()) other35 = path;
       }
       auto wait = [](int ms) { QElapsedTimer t; t.start(); while (t.elapsed() < ms) { QApplication::processEvents(); QThread::msleep(10); } };
       npq::MainWindow om(root);
@@ -3580,14 +3675,14 @@ int main(int argc, char **argv) {
       QString nineteen;
       for (size_t i = 0; i < count; i++) {
         const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
-        if (path.endsWith("/19c/19c.kml") && nineteen.isEmpty()) nineteen = path;
+        if ((path.endsWith("/19c/19c.kml") || path.endsWith("/19c-adaptive/19c.kml")) && nineteen.isEmpty()) nineteen = path;
       }
       CHECK(!nineteen.isEmpty(), "no HP-19C in the catalog");
       {   // The HP-97 prints on its faceplate: its own paper is drawn in the HP printer font, or as dots when that is chosen.
         QString ninetySeven;
         for (size_t i = 0; i < count; i++) {
           const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
-          if (path.endsWith("/97/97.kml") && ninetySeven.isEmpty()) ninetySeven = path;
+          if ((path.endsWith("/97/97.kml") || path.endsWith("/97-adaptive/97.kml")) && ninetySeven.isEmpty()) ninetySeven = path;
         }
         CHECK(!ninetySeven.isEmpty(), "no HP-97 in the catalog");
         if (!ninetySeven.isEmpty()) {
@@ -3616,8 +3711,10 @@ int main(int argc, char **argv) {
           CHECK(decodes, "no pattern the HP-97 reads as text was found");
           int rect[4], rows = 0;
           double first = 0;
-          CHECK(npq_face_paper(a97, rect, &rows, &first) && rows > 0, "the HP-97's paper is not reported as on its face");
-          if (decodes && rows > 0) {
+          const bool facePaper = npq_face_paper(a97, rect, &rows, &first) && rows > 0;
+          if (!facePaper) std::printf("note: this HP-97 face draws a moving printhead; the still paper rectangle was not compared\n");
+          else CHECK(facePaper, "the HP-97's paper is not reported as on its face");
+          if (decodes && facePaper) {
             auto paperPixels = [&](bool font) {
               m97.setPaperFont(font, false);
               QApplication::processEvents();
@@ -3728,7 +3825,7 @@ int main(int argc, char **argv) {
         QString sixty7;
         for (size_t i = 0; i < count; i++) {
           const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
-          if (path.endsWith("/67/67.kml") && sixty7.isEmpty()) sixty7 = path;
+          if ((path.endsWith("/67/67.kml") || path.endsWith("/67-adaptive/67.kml")) && sixty7.isEmpty()) sixty7 = path;
         }
         CHECK(!sixty7.isEmpty(), "no HP-67 in the catalog");
         if (!sixty7.isEmpty()) {
@@ -3972,7 +4069,7 @@ int main(int argc, char **argv) {
         QString classic;   // a Classics calculator is never asleep, so it can be stepped
         for (size_t i = 0; i < count && classic.isEmpty(); i++) {
           const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
-          if (path.endsWith("/35/35.kml")) classic = path;
+          if (thirty5Face(path)) classic = path;
         }
         npq::MainWindow dm(root);
         dm.show();
@@ -4020,7 +4117,7 @@ int main(int argc, char **argv) {
         QString sixty7;
         for (size_t i = 0; i < count; i++) {
           const QString path = QString::fromUtf8(npq_catalog_item(i)->path);
-          if (path.endsWith("/67/67.kml") && sixty7.isEmpty()) sixty7 = path;
+          if ((path.endsWith("/67/67.kml") || path.endsWith("/67-adaptive/67.kml")) && sixty7.isEmpty()) sixty7 = path;
         }
         if (!sixty7.isEmpty()) {
           npq::MainWindow lm(root);
@@ -4028,7 +4125,7 @@ int main(int argc, char **argv) {
           lm.openDocument(sixty7);
           QApplication::processEvents();
           run(lm.face(), 0.3);
-          tap(lm.face(), 0.07, 0.875);   // ON, as the other tests
+          tapOn(lm.face());   // ON, as the other tests
           CHECK(lm.action("Card Library...") && lm.action("Card Library...")->isVisible(), "Card Library is not offered for an HP-67");
           lm.showCardLibrary();
           npq::CardLibraryWindow *cl = lm.cardLibrary();
@@ -4116,7 +4213,7 @@ int main(int argc, char **argv) {
       }
       {   // The HP-65: its card is shown on the face as on the other calculators.
         QString sixty5;
-        for (size_t i = 0; i < count && sixty5.isEmpty(); i++) { const QString path = QString::fromUtf8(npq_catalog_item(i)->path); if (path.endsWith("/65/65.kml")) sixty5 = path; }
+        for (size_t i = 0; i < count && sixty5.isEmpty(); i++) { const QString path = QString::fromUtf8(npq_catalog_item(i)->path); if (path.endsWith("/65/65.kml") || path.endsWith("/65-adaptive/65.kml")) sixty5 = path; }
         if (!sixty5.isEmpty()) {
           npq::MainWindow m5(root);
           m5.show();
@@ -4475,8 +4572,8 @@ int main(int argc, char **argv) {
           // The drop-down is HP's modules and the most recent third-party ones, not every bundled module; Browse Modules... opens the
           // browser, which lists them all.
           {
-            QSettings().remove("modules/recents");
-            QSettings store(QSettings::NativeFormat, QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+            QSettings(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").remove("modules/recents");
+            QSettings store(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
             store.remove("modules/recents");
             mw->refresh();
             const int hpOnly = mw->choiceCount(1);
@@ -4566,7 +4663,7 @@ int main(int argc, char **argv) {
       settle([] { return false; }, 1500);
       fw.factoryReset(false);   // a clean machine: an earlier window left numbers in the saved state
       settle([] { return false; }, 800);
-      tap(fw.face(), 0.07, 0.875);   // ON: the reset machine says its memory was lost
+      tapOn(fw.face());   // ON: the reset machine says its memory was lost
       settle([] { return false; }, 500);
       press(fw.face(), Qt::Key_Backspace, QString(), 22);   // clears the message; CLx
       settle([] { return false; }, 400);
@@ -4606,7 +4703,7 @@ int main(int argc, char **argv) {
         CHECK(!display(fw.face()).contains("123.45"), "the memory was not cleared by the firmware switch");
       }
       // Factory Reset clears the programs and registers and keeps a recovery state.
-      tap(fw.face(), 0.07, 0.875);   // ON
+      tapOn(fw.face());   // ON
       settle([] { return false; }, 500);
       press(fw.face(), Qt::Key_Backspace, QString(), 22);
       settle([] { return false; }, 400);

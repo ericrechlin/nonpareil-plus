@@ -1967,7 +1967,7 @@ int sim_get_reg_count (sim_t *sim UNUSED,
 
 int sim_find_register (sim_t *sim UNUSED,
 		       chip_t *chip,
-		       char  *name)
+		       const char *name)
 {
   int reg_num;
   const chip_detail_t *chip_detail;

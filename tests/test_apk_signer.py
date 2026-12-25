@@ -33,8 +33,8 @@ TOOLS = Path(SDK or '/none') / 'build-tools/35.0.0'
 APKSIGNER = '''#!/bin/sh
 here=$(dirname "$0")
 case $1 in
-verify) sed -n "s/^API $4 /Signer #1 certificate SHA-256 digest: /p" "$7";;
-lineage) sed -n "s/^lineage /Signer in lineage certificate SHA-256 digest: /p" "$3";;
+verify) LC_ALL=C sed -n "s/^API $4 /Signer #1 certificate SHA-256 digest: /p" "$7";;
+lineage) LC_ALL=C sed -n "s/^lineage /Signer in lineage certificate SHA-256 digest: /p" "$3";;
 sign) echo "$@" >> "$here/commands"; while [ $# -gt 2 ]; do shift; done; cat "$2" "$here/marks" > "$1";;
 esac
 '''

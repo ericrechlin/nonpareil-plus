@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# The Qt 6 front end (Linux first). Included by the top CMakeLists.txt only with -DNP_QT=ON. Everything
+# The Qt 6 front end (Linux and macOS). Included by the top CMakeLists.txt only with -DNP_QT=ON. Everything
 # that is Qt is in this folder; the core is reached through qt_bridge.h alone.
 enable_language(CXX)
 set(CMAKE_CXX_STANDARD 17)
@@ -7,8 +7,6 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)   # paper_font.qrc: the HP printer font, embedded
 find_package(Qt6 REQUIRED COMPONENTS Widgets Network)
-find_package(PkgConfig REQUIRED)
-pkg_check_modules(PULSE_SIMPLE REQUIRED IMPORTED_TARGET libpulse-simple)
 
 # The face is drawn with its own transparency: a face's declared background and the parts outside its silhouette keep their
 # alpha (the web and Android front ends build the face this way), so a translucent window shows the desktop through them.
@@ -19,8 +17,15 @@ target_include_directories(npq_face_alpha PRIVATE $<TARGET_PROPERTY:nonpareil_co
 target_compile_options(npq_face_alpha PRIVATE $<TARGET_PROPERTY:nonpareil_core,COMPILE_OPTIONS>)
 add_dependencies(npq_face_alpha nonpareil_core)
 
-add_library(npq_bridge STATIC qt_bridge.c audio_pulse.c $<TARGET_OBJECTS:npq_face_alpha>)
-target_link_libraries(npq_bridge PUBLIC nonpareil_core PkgConfig::PULSE_SIMPLE)
+if(APPLE)
+  add_library(npq_bridge STATIC qt_bridge.c audio_coreaudio.c $<TARGET_OBJECTS:npq_face_alpha>)
+  target_link_libraries(npq_bridge PUBLIC nonpareil_core "-framework AudioToolbox")
+else()
+  find_package(PkgConfig REQUIRED)
+  pkg_check_modules(PULSE_SIMPLE REQUIRED IMPORTED_TARGET libpulse-simple)
+  add_library(npq_bridge STATIC qt_bridge.c audio_pulse.c $<TARGET_OBJECTS:npq_face_alpha>)
+  target_link_libraries(npq_bridge PUBLIC nonpareil_core PkgConfig::PULSE_SIMPLE)
+endif()
 target_include_directories(npq_bridge PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
 add_library(npq_ui STATIC instance.cpp face_widget.cpp host_keys.cpp main_window.cpp program_memory_window.cpp stack_window.cpp paper_window.cpp modules_window.cpp memory_windows.cpp card_library_window.cpp program_library_window.cpp debugger_window.cpp link_window.cpp hp75_windows.cpp back_label_window.cpp paper_font.cpp paper_font.qrc)
@@ -29,9 +34,11 @@ target_include_directories(npq_ui PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
 add_executable(nonpareil-plus main.cpp)
 target_link_libraries(nonpareil-plus PRIVATE npq_ui)
-# A packaged program finds Qt through the system's (or the AppImage's) library path, never one named by the
-# build machine: no run path in the executable.
-set_target_properties(nonpareil-plus PROPERTIES SKIP_BUILD_RPATH ON)
+# A packaged Linux program finds Qt through the system's (or the AppImage's) library path, never one named by the
+# build machine: no run path in the executable. The macOS build tree keeps the run path so Homebrew Qt is found.
+if(NOT APPLE)
+  set_target_properties(nonpareil-plus PROPERTIES SKIP_BUILD_RPATH ON)
+endif()
 
 # Headless tests (QT_QPA_PLATFORM=offscreen): they open a calculator, press keys and look at the display
 # and at a face render.

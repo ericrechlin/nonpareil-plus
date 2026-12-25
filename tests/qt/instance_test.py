@@ -16,12 +16,22 @@ def check(ok, what):
 def environment(options):
     """A fresh configuration with the given option bits on, and a folder of its own for the instances' sockets."""
     base = tempfile.mkdtemp()
-    conf = os.path.join(base, "config", "nonpareil-plus")
-    os.makedirs(conf)
-    with open(os.path.join(conf, "nonpareil-plus.conf"), "w") as f:
-        f.write("[options]\n" + "".join("%d=true\n" % bit for bit in options))
+    if sys.platform == "darwin":
+        # Qt's IniFormat follows XDG_CONFIG_HOME when it is set.
+        conf = os.path.join(base, "config", "nonpareil-plus")
+        os.makedirs(conf)
+        with open(os.path.join(conf, "nonpareil-plus.ini"), "w") as f:
+            f.write("[options]\n" + "".join("%d=true\n" % bit for bit in options))
+        data = os.path.join(base, "Library", "Application Support")
+    else:
+        conf = os.path.join(base, "config", "nonpareil-plus")
+        os.makedirs(conf)
+        with open(os.path.join(conf, "nonpareil-plus.conf"), "w") as f:
+            f.write("[options]\n" + "".join("%d=true\n" % bit for bit in options))
+        data = os.path.join(base, "data")
     return dict(os.environ, QT_QPA_PLATFORM="offscreen", XDG_CONFIG_HOME=os.path.join(base, "config"),
-                XDG_DATA_HOME=os.path.join(base, "data"), HOME=base, XDG_RUNTIME_DIR=base, NPQ_INSTANCE_DIR=os.path.join(base, "instances"))
+                XDG_DATA_HOME=data, HOME=base, CFFIXED_USER_HOME=base, XDG_RUNTIME_DIR=base,
+                NPQ_INSTANCE_DIR=os.path.join(base, "instances"))
 
 def start(env, *args, shot=None, after=6000):
     cmd = [exe, "-f", faces, "--no-sound", *args]
@@ -122,8 +132,16 @@ first.wait()
 
 # Ended by the session (logout, shutdown, kill: SIGTERM), the window closes as from its own Exit: Auto Save On Exit keeps the state.
 def kept_states(env):
-    return [os.path.join(folder, name) for folder, _, names in os.walk(env["XDG_DATA_HOME"]) for name in names
-            if name == "15c.nst" and os.path.basename(folder) == "state"]
+    roots = [env["XDG_DATA_HOME"]]
+    if sys.platform == "darwin":
+        roots.append(os.path.join(env["HOME"], "Library", "Application Support"))
+    found = []
+    for root in roots:
+        if not os.path.isdir(root):
+            continue
+        found.extend(os.path.join(folder, name) for folder, _, names in os.walk(root) for name in names
+                     if name == "15c.nst" and os.path.basename(folder) == "state")
+    return list(dict.fromkeys(found))
 
 for name, number in (("SIGTERM", signal.SIGTERM), ("SIGHUP", signal.SIGHUP), ("SIGINT", signal.SIGINT)):
     env = environment([16])   # Auto Save On Exit

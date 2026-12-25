@@ -58,6 +58,15 @@ def publish_directory(stage,destination):
         if rename(-100,os.fsencode(stage),-100,os.fsencode(destination),1):
             error=ctypes.get_errno()
             raise OSError(error,os.strerror(error),str(destination))
+    elif sys.platform == 'darwin':
+        import ctypes
+        libc=ctypes.CDLL('/usr/lib/libSystem.B.dylib',use_errno=True)
+        rename=libc.renamex_np
+        rename.argtypes=[ctypes.c_char_p,ctypes.c_char_p,ctypes.c_uint]
+        rename.restype=ctypes.c_int
+        if rename(os.fsencode(stage),os.fsencode(destination),0x00000004):  # RENAME_EXCL
+            error=ctypes.get_errno()
+            raise OSError(error,os.strerror(error),str(destination))
     else:
         raise ValueError('no supported no-replace directory publication on this platform')
 

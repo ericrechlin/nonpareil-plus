@@ -29,7 +29,7 @@ see <https://www.gnu.org/licenses/>.
 #define MAX_SWITCH_POSITION 3  // max number of positions per switch
 
 // common events:
-typedef enum
+enum
 {
   event_reset,
   event_clear_memory,
@@ -55,7 +55,10 @@ typedef enum
   // Printer events are applicable to several chips, so we'll define
   // a base for them.
   first_printer_event = 0x0300
-} event_id_t;
+};
+
+// Architecture, chip and printer headers add further ids above those bases.
+typedef int event_id_t;
 
 
 typedef uint8_t bank_t;         // bank number
@@ -321,7 +324,7 @@ int sim_get_reg_count (sim_t *sim, chip_t *chip);
 // Returns register number, or -1 if not found.
 int sim_find_register (sim_t *sim,
 		       chip_t *chip,
-		       char  *name);
+		       const char *name);
 
 
 // returns NULL if reg_num out of range

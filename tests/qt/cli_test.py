@@ -13,7 +13,9 @@ def check(ok, what):
         failures += 1
         print("FAIL:", what)
 
-env = dict(os.environ, QT_QPA_PLATFORM="offscreen", XDG_CONFIG_HOME=tempfile.mkdtemp(), XDG_DATA_HOME=tempfile.mkdtemp(), XDG_RUNTIME_DIR=tempfile.mkdtemp())
+home = tempfile.mkdtemp()
+env = dict(os.environ, QT_QPA_PLATFORM="offscreen", HOME=home, CFFIXED_USER_HOME=home,
+           XDG_CONFIG_HOME=tempfile.mkdtemp(), XDG_DATA_HOME=tempfile.mkdtemp(), XDG_RUNTIME_DIR=tempfile.mkdtemp())
 
 def run(*args):
     return subprocess.run([exe, "-f", faces, "--no-sound", *args], env=env, capture_output=True, text=True, timeout=120)
@@ -23,9 +25,12 @@ def shot(*args):
     r = run(*args, "--screenshot", png, "--screenshot-after", "700")
     return r, (open(png, "rb").read() if os.path.exists(png) else b"")
 
+kml = os.path.join(faces, "41cx", "41cx.kml")
+if not os.path.exists(kml):
+    kml = os.path.join(faces, "41cx-adaptive", "41cx.kml")
 shots = {}
 for label, args in [("41cx", ["41cx"]), ("97", ["97"]), ("hp97", ["hp97"]), ("model option", ["--model", "41cx"]), ("upper case", ["41CX"]),
-                    ("folder", ["15c-adaptive"]), ("kml path", [os.path.join(faces, "41cx", "41cx.kml")])]:
+                    ("folder", ["15c-adaptive"]), ("kml path", [kml])]:
     r, png = shot(*args)
     check(r.returncode == 0 and "Cannot open" not in r.stderr, "%s: exit %d, %s" % (label, r.returncode, r.stderr.strip()[:200]))
     check(len(png) > 5000, "%s: no screenshot of a calculator was made" % label)

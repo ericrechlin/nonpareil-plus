@@ -128,7 +128,7 @@ bool npq_keymap_labels_available(const npq_app *a);
 bool npq_keymap_labels(const npq_app *a);
 void npq_set_keymap_labels(npq_app *a, bool on);
 
-/* ---- sound (native/qt/audio_pulse.c) ---- */
+/* ---- sound (native/qt/audio_pulse.c on Linux, audio_coreaudio.c on macOS) ---- */
 bool npq_audio_start(void);
 void npq_audio_stop(void);
 void npq_audio_pump(void);
@@ -201,6 +201,8 @@ void npq_pointer_move(npq_app *a, int x, int y);    /* the pointer moved with th
 int npq_power_switch_at(npq_app *a, int x, int y);   /* the OFF/ON slide switch under the point, or -1 */
 bool npq_switch_position(npq_app *a, int index, int *position);
 bool npq_switch_rect(npq_app *a, int index, int *x, int *y, int *w, int *h);
+/* Face-pixel centers of the skin's keys. Tests tap ON wherever this orientation put it. */
+int npq_key_centers(npq_app *a, int *x, int *y, int cap);
 void npq_pointer_release(npq_app *a);               /* the button was let go, as the Windows front end releases it */
 size_t npq_about_windows(char *text, size_t size);  /* the Windows About text, with the credits */
 /* ---- skins (File > Select skin, View > Variant) and orientation ---- */

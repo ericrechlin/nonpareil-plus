@@ -81,7 +81,7 @@ Counts at the time of writing (`tools/license_inventory.py`):
 
 | Declared license | Files |
 | --- | --- |
-| GPL-2.0-or-later | 328 |
+| GPL-2.0-or-later | 330 |
 | GPL-2.0-only | 68 |
 | GPL-3.0-only | 32 |
 | OFL-1.1 (font data) | 3 |
@@ -137,13 +137,13 @@ Bernhard Emese's work, kept exactly as he published them on panamatik.de, under
 the terms in `third_party/panamatik/LICENSE.txt`. The HP-01 microcode listings
 (`roms/hp01/`) are published freely on the same site.
 
-## Qt (the Linux front end)
+## Qt (the Linux and macOS front end)
 
-The Linux version of Nonpareil+ links Qt 6 (QtCore, QtGui, QtWidgets) as shared libraries under the GNU Lesser
+The Linux and macOS versions of Nonpareil+ link Qt 6 (QtCore, QtGui, QtWidgets) as shared libraries under the GNU Lesser
 General Public License, version 3. The Qt libraries are not modified and can be replaced. The `.deb` uses the
 distribution's Qt; the AppImage carries Qt together with the copyright file of each bundled package. Both ship
 `Qt-notice.txt` and `LICENSES/Qt-LGPL-3.0.txt` (the system's exact text of the LGPL-3, which refers to the GPL-3
-in `LICENSES/GPL-3.0.txt`).
+in `LICENSES/GPL-3.0.txt`). The macOS build uses Homebrew’s Qt (`qtbase`) as shared libraries in the same way.
 
 ## The AppImage runtime
 

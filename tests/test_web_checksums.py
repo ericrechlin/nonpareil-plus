@@ -3,6 +3,7 @@
 """Host-only build-graph regression; does not claim a real WASM/browser test."""
 import hashlib
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -69,7 +70,10 @@ add_custom_command(TARGET nonpareil_js POST_BUILD COMMAND ${CMAKE_COMMAND} -E co
                 self.assertEqual(text, expected)
                 self.assertFalse((build/'SHA256SUMS.tmp').exists())
                 return text
-            run('-S',source,'-B',build)
+            configure = ['-S', source, '-B', build]
+            if shutil.which('ninja'):
+                configure = ['-G', 'Ninja', *configure]
+            run(*configure)
             run('--build',build,'--target','nonpareil_js')
             original = verify()
             main.write_text('int main(void) {return 1;}\n')
