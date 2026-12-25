@@ -31,4 +31,14 @@ static inline const char *np_browser_paste(np_app *a, const char *text) {
   np_wp_cancel(&paste, a, NULL);
   return "The calculator did not finish pasting. Check what was entered before trying again.";
 }
+
+/* What Ctrl+C puts on the clipboard, as on Windows (win32_ctrl_copy.h): the display
+ * as a value, or its text when it holds none; "" for a blank display. */
+static inline const char *np_browser_copy(np_app *a) {
+  static char value[NP_VALUE_CAPACITY];
+  if (!a) return "";
+  if (np_display_value(a, value, sizeof value) != NP_VALUE_ERROR) return value;
+  const char *text = np_display_text(a);
+  return text && text[strspn(text, " ")] ? text : "";
+}
 #endif

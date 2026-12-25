@@ -3731,7 +3731,7 @@ function eventToScancode(event) {
 
 /* Copy Display as Text / as Image (as Win32's Edit menu):
  * buttons under the display text, and Ctrl+Shift+C / Ctrl+Alt+C. Ctrl alone
- * and Ctrl+C copy nothing; AltGr (which browsers report with Ctrl and Alt)
+ * copies nothing, and Ctrl+C is the browser's copy event (below); AltGr (which browsers report with Ctrl and Alt)
  * types as usual. The text is the shared decoder's (np_display_text); the
  * image is the display's rectangle of the faceplate canvas, as a PNG. */
 async function copyDisplayText() {
@@ -3852,10 +3852,24 @@ function dismissPasteNotice() {
 }
 window.addEventListener('keydown', dismissPasteNotice, true);
 faceCanvas.addEventListener('pointerdown', dismissPasteNotice, true);
-document.addEventListener('paste', event => {
-  if (!currentModel) return;
+/* Ctrl+C and Ctrl+V (Cmd on a Mac) are the browser's own copy and paste events, which
+ * ask for no permission. Text fields and open dialogs keep them. */
+function clipboardIsForCalculator(event) {
   const target = /** @type {HTMLElement} */ (event.target);
-  if (target?.isContentEditable || target?.closest?.('input, select, textarea, dialog')) return;
+  return !!currentModel && !document.querySelector('dialog[open]') && !target?.isContentEditable &&
+    !target?.closest?.('input, select, textarea');
+}
+/* Copy Display as Value; selected text on the page is copied as always. */
+document.addEventListener('copy', event => {
+  if (!clipboardIsForCalculator(event) || String(document.getSelection())) return;
+  const value = text('copy_value');
+  if (!value) return note('The display is blank. Nothing was copied.');
+  event.clipboardData.setData('text/plain', value);
+  event.preventDefault();
+  note('Display copied as a value: ' + value);
+});
+document.addEventListener('paste', event => {
+  if (!clipboardIsForCalculator(event)) return;
   if (pasteText(event.clipboardData?.getData('text/plain'))) event.preventDefault();
 });
 /* Type the clipboard's text; false when there is nothing to type. */

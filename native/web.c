@@ -473,6 +473,9 @@ EMSCRIPTEN_KEEPALIVE
 const char *npw_paste_number(const char *text) { return np_browser_paste(app, text); }
 
 EMSCRIPTEN_KEEPALIVE
+const char *npw_copy_value(void) { return np_browser_copy(app); }
+
+EMSCRIPTEN_KEEPALIVE
 void npw_tick(double seconds) {
   if (app)
     np_tick(app, seconds);

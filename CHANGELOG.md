@@ -23,6 +23,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **Web and Nonpareil-Lite: a file copied to an HP-75C disk is kept**, and so is the HP-97's paper, when the page is closed right after. Before, closing within two seconds lost it.
 - **Nonpareil-Lite: a saved calculator that cannot be opened is no longer overwritten.** You are told, and can save it as a file, now also in the web page and on Android.
 - **Paste ends a number that is still being keyed in.** Its digits used to be added to that number. The number now stays in Y, and the pasted one is in X. The HP-01 has no stack, and says that the number must be finished first.
+- **Web and Nonpareil-Lite: Ctrl+C copies the display as a value**, as on Windows, and Ctrl+V pastes a number into X as before (Cmd on a Mac). The browser asks for no permission. In text fields and dialogs, and with selected text, both work as everywhere else. On the HP-75C, too, they copy and paste: CTL C is F11, or C clicked with Ctrl held or after CTL.
 - **Web: Open state keeps what it replaces**, also when an older file of the same calculator is opened.
 - **Web: a second tab with the same calculator says why it does not save:** the other tab saved it first.
 - **Web: a state with a module of your own opens in another browser.** The page asks for the module's file by name.

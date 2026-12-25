@@ -147,7 +147,10 @@ JavaScript frontend.
   image" buttons at the foot of the **Stack and Registers** panel, and Ctrl+Shift+C (text; Chrome and
   Firefox may keep it for their developer tools) and Ctrl+Alt+C (image, the
   display's rectangle as a PNG). `python3 tools/test_web_copy_display.py`
-  checks it.
+  checks it. **Ctrl+C** copies the display as a value and **Ctrl+V** pastes a
+  number into X (Cmd on a Mac), without a question by the browser; selected
+  text, text fields and open dialogs keep the browser's own copy and paste.
+  `lite/clipboard_replay.py` checks both, on this page and in Nonpareil-Lite.
 - Program Library: under it, HP's application books for the
   current calculator, book then program, with the book, part number,
   edition, example page, credit, source and any correction note. Load asks

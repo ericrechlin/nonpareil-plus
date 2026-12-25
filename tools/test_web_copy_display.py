@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Copy Display as Text / as Image on the web page (as
 Win32's Edit menu): two buttons under the display text, Ctrl+Shift+C for the
-text and Ctrl+Alt+C for the image. Ctrl alone, Ctrl+C, Ctrl+Shift+Alt+C and AltGr+C
-copy nothing, and the shortcuts never reach the calculator. The text is the
+text and Ctrl+Alt+C for the image. Ctrl alone, Ctrl+Shift+Alt+C and AltGr+C
+copy nothing (Ctrl+C is the browser's copy event: lite/clipboard_replay.py), and the shortcuts never reach the calculator. The text is the
 shared decoder's; the image is the display's rectangle of the faceplate, as a
 PNG, pixel for pixel. Checked on the 15C, an adaptive 12C and an HP-21.
 
@@ -112,7 +112,7 @@ def main():
         got = until(page, lambda: copies(page, clear=False), 5)
         copies(page)
         check('ctrl-alt-c-copies-image', len(got) == 1 and got[0]['type'] == 'image/png', [g['type'] for g in got])
-        for chord in ('Control', 'Control+KeyC', 'Control+Shift+Alt+KeyC'):
+        for chord in ('Control', 'Control+Shift+Alt+KeyC'):
             page.keyboard.press(chord)
         page.evaluate('''() => document.getElementById('face').dispatchEvent(new KeyboardEvent('keydown',
           {code: 'KeyC', key: '©', ctrlKey: true, altKey: true, modifierAltGraph: true, bubbles: true}))''')

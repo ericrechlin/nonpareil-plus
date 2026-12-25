@@ -22,6 +22,10 @@ a book and a program, then select **Load**. The HP-41 adds the listing to the
 programs already in memory. Keyboard listings follow the calculator’s normal
 program entry rules. Book links appear next to the catalog credit.
 
+**Ctrl+C** copies the display as a value, and **Ctrl+V** pastes a number into X,
+on the HP-75C one line in EDIT mode (Cmd on a Mac). Selected text, text fields
+and open dialogs keep the browser’s own copy and paste.
+
 Settings includes Compact mode where the face supports it, Magnify display
 (not on the HP-75C), a speed slider,
 Save State As and Open State. On the HP-65, HP-67 and HP-97, open **Cards**

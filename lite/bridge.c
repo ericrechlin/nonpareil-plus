@@ -179,6 +179,9 @@ EMSCRIPTEN_KEEPALIVE
 const char *lite_paste_number(const char *text) { return np_browser_paste(app, text); }
 
 EMSCRIPTEN_KEEPALIVE
+const char *lite_copy_value(void) { return np_browser_copy(app); }
+
+EMSCRIPTEN_KEEPALIVE
 void lite_tick(double seconds) { np_tick(app, seconds); }
 
 EMSCRIPTEN_KEEPALIVE

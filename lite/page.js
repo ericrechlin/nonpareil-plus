@@ -449,9 +449,21 @@ function checkpoint() {
 }
 
 window.addEventListener("blur", releaseInputs);
+// Ctrl+C and Ctrl+V (Cmd on a Mac) are the browser's own copy and paste events, which ask for no
+// permission. Text fields and open dialogs keep them.
+const clipboardIsForCalculator = event => ready && !document.querySelector("dialog[open]") &&
+  !event.target?.isContentEditable && !event.target?.closest?.("input, textarea, select");
+// The display as a value, as Windows' Ctrl+C; selected text on the page is copied as always.
+document.addEventListener("copy", event => {
+  if (!clipboardIsForCalculator(event) || String(document.getSelection())) return;
+  const value = call("copy_value", "string");
+  pasteNotice(value ? "" : "The display is blank. Nothing was copied.");
+  if (!value) return;
+  event.clipboardData.setData("text/plain", value);
+  event.preventDefault();
+});
 document.addEventListener("paste", event => {
-  if (!ready || event.target?.isContentEditable ||
-      event.target?.closest?.("input, textarea, select, dialog")) return;
+  if (!clipboardIsForCalculator(event)) return;
   const clipboard = event.clipboardData?.getData("text/plain");
   const text = hp75 ? clipboard : clipboard?.trim();
   if (!text || text.includes("\0")) {
