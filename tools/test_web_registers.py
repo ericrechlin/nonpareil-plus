@@ -33,7 +33,9 @@ def click_key(page,calc,button):
     page.evaluate("([x, y]) => { const p = document.getElementById('calc-pane'), b = p.getBoundingClientRect(); p.scrollBy(x - b.x - p.clientWidth / 2, y - b.y - p.clientHeight / 2); }",[box['x']+x*box['width']/w,box['y']+y*box['height']/h]);box=face.bounding_box()
     page.mouse.move(box['x']+x*box['width']/w,box['y']+y*box['height']/h);page.mouse.down();page.wait_for_timeout(110);page.mouse.up();page.wait_for_timeout(350)
 def upload(page,data):
-    with page.expect_file_chooser() as picker:page.locator('#state-restore').click()
+    with page.expect_file_chooser() as picker:
+        page.locator('#state-restore').click()
+        if page.locator('#open-state-file').is_visible():page.locator('#open-state-file').click()   # the list of backups
     picker.value.set_files({'name':'registers.nst','mimeType':'application/xml','buffer':data})
 
 with sync_playwright() as pw:
