@@ -236,21 +236,24 @@ static bool examples(np_app *a, const char *path, bool allow_card_swap) {
       bool engineering = !strcmp(command, "eng"), scientific = !strcmp(command, "sci");
       if (hp67) { key(a, engineering ? 35 : scientific ? 32 : 31); key(a, 23); key(a, 23); }
       else { key(a, engineering ? -13 : scientific ? -12 : -11); key(a, -63); }
-      key(a, (hp67 ? d67 : d97)[value[0] - '0']);
+      const int *digits = hp67 ? d67 : d97;
+      key(a, digits[value[0] - '0']);
     } else if (!strcmp(command, "clearflag")) {
       if (strlen(value) != 1 || value[0] < '0' || value[0] > '3') { ok = false; break; }
       bool hp67 = !strcmp(a->kml->model, "67");
       static const int d67[] = {82,72,73,74};
       static const int d97[] = {-61,-52,-53,-54};
       key(a, hp67 ? 35 : 16); key(a, hp67 ? 61 : 22);
-      key(a, (hp67 ? d67 : d97)[value[0] - '0']);
+      const int *digits = hp67 ? d67 : d97;
+      key(a, digits[value[0] - '0']);
     } else if (!strcmp(command, "setflag")) {
       if (strlen(value) != 1 || value[0] < '0' || value[0] > '3') { ok = false; break; }
       bool hp67 = !strcmp(a->kml->model, "67");
       static const int d67[] = {82,72,73,74};
       static const int d97[] = {-61,-52,-53,-54};
       key(a, hp67 ? 35 : 16); key(a, hp67 ? 51 : 21);
-      key(a, (hp67 ? d67 : d97)[value[0] - '0']);
+      const int *digits = hp67 ? d67 : d97;
+      key(a, digits[value[0] - '0']);
     } else if (!strcmp(command, "press")) {
       /* press <67 codes>/<97 codes>: comma-separated physical user keycodes
        * for an operation without a named scenario key (e.g. ->HMS). */
@@ -279,7 +282,8 @@ static bool examples(np_app *a, const char *path, bool allow_card_swap) {
         else {
           static const int d67[] = {82,72,73,74,62,63,64,52,53,54};
           static const int d97[] = {-61,-52,-53,-54,-42,-43,-44,-32,-33,-34};
-          key(a, (hp67 ? d67 : d97)[value[0] - '0']);
+          const int *digits = hp67 ? d67 : d97;
+          key(a, digits[value[0] - '0']);
         }
       }
     } else if (!strcmp(command, "card")) {

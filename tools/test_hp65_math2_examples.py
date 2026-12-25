@@ -14,6 +14,8 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
+from sanitized_core import core_flags
+
 ROOT = Path(__file__).resolve().parents[1]
 # A program folder of its own for each run: CTest runs several of these at once.
 SCRATCH = tempfile.TemporaryDirectory(prefix='np-hp65-')
@@ -48,7 +50,7 @@ def physical_keys(steps):
 
 def compile_binary(build, source, name):
     binary = Path(SCRATCH.name)/name
-    run_bounded(['cc', '-Wall', '-Wextra', '-Werror', '-DNP_NATIVE', '-DHAS_DEBUGGER',
+    run_bounded(['cc', *core_flags(build), '-Wall', '-Wextra', '-Werror', '-DNP_NATIVE', '-DHAS_DEBUGGER',
                     '-I'+str(ROOT/'src'), '-I'+str(ROOT/'native'), '-I'+str(build),
                     '-I/usr/include/libxml2', str(ROOT/'tests'/source),
                     str(build/'libnonpareil_core.a'), '-lxml2', '-lm', '-o', str(binary)], check=True)

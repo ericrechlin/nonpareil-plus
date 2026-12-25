@@ -6,6 +6,7 @@ p=argparse.ArgumentParser(description=__doc__)
 for flag in ('build','calculators','output'):p.add_argument('--'+flag,type=pathlib.Path,required=True)
 a=p.parse_args();root=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(root/'tools'))
 from import_teenix_card import decode,xml_bytes
+from sanitized_core import core_flags
 build=a.build.resolve();calcs=a.calculators.resolve();out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
 data=root/'pacs/games-audit';cat=root/'pacs/cards-hp67-97-games';inv=json.loads((data/'inventory.json').read_text());prov=json.loads((cat/'provenance.json').read_text())
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -30,7 +31,7 @@ archive=[x for x in ET.parse(cat/'manifest.xml').getroot().findall('card') if x.
 assert {int(x.findtext('id')[2:4]) for x in archive}=={1,2,3,7,8,9,11,14,16,17,18}
 print('PASS exact archive inventory and all34 source words for19 accepted sides; other18 sides unqualified',flush=True)
 driver=out/'games-outputs'
-run('build',['cc','-O2','-DNP_NATIVE','-DHAS_DEBUGGER','-I',root/'src','-I',root/'native','-I',build,'-I','/usr/include/libxml2',root/'tests/games_outputs.c',build/'libnonpareil_core.a','-lxml2','-lm','-o',driver])
+run('build',['cc',*core_flags(build),'-O2','-DNP_NATIVE','-DHAS_DEBUGGER','-I',root/'src','-I',root/'native','-I',build,'-I','/usr/include/libxml2',root/'tests/games_outputs.c',build/'libnonpareil_core.a','-lxml2','-lm','-o',driver])
 for n in (1,2,3,7,8,9,11,14,16,17,18):
  stem=f'GA{n:02}';sides=1 if n in (2,3,9) else 2;ids=','.join(stem+f'A-{i}' for i in range(1,sides+1))
  # Actual ROM SST dump is retained as source inspection, not manual equivalence.

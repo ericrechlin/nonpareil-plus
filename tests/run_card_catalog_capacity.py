@@ -5,14 +5,17 @@ import argparse
 from pathlib import Path
 import subprocess
 import shlex
+import sys
 import xml.etree.ElementTree as ET
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
+from sanitized_core import core_flags
 p=argparse.ArgumentParser();p.add_argument('build',type=Path);p.add_argument('--sanitize',action='store_true');p.add_argument('--skip-real-catalog',action='store_true');a=p.parse_args()
 root=Path(__file__).resolve().parents[1];build=a.build.resolve();build.mkdir(parents=True,exist_ok=True)
 s=(root/'native/web.c').read_text()
 section=s[s.index('#define WEB_LIBRARIES'):s.index('/* ---- On-screen printer paper')]
 assert 'npw_library_capture' in section
 (build/'card_web_section.inc').write_text(section)
-cmd=['cc','-DNP_NATIVE','-DHAS_DEBUGGER','-I'+str(root/'native'),'-I'+str(root/'src'),'-I'+str(build),str(root/'tests/card_catalog_capacity.c'),str(build/'libnonpareil_core.a'),'-lm']
+cmd=['cc',*core_flags(build),'-DNP_NATIVE','-DHAS_DEBUGGER','-I'+str(root/'native'),'-I'+str(root/'src'),'-I'+str(build),str(root/'tests/card_catalog_capacity.c'),str(build/'libnonpareil_core.a'),'-lm']
 cmd+=shlex.split(subprocess.check_output(['pkg-config','--cflags','--libs','libxml-2.0'],text=True))
 if a.sanitize:cmd+=['-fsanitize=address,undefined','-fno-pie','-no-pie']
 subprocess.run(cmd+['-o',str(build/'card-catalog-capacity')],check=True)

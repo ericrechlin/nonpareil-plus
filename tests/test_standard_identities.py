@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Isolated host-only Standard identity acceptance; no shared harness/core edits."""
-import argparse, hashlib, json, pathlib, re, shutil, subprocess, zipfile
+import argparse, hashlib, json, pathlib, re, shutil, subprocess, sys, zipfile
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'tools'))
+from sanitized_core import core_flags
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--build',type=pathlib.Path,required=True,help='CMake build containing np-stamp-card and libnonpareil_core.a')
 p.add_argument('--calculators',type=pathlib.Path,required=True)
@@ -16,7 +18,7 @@ def listing(path):
  return [[int(v) for v in x.split(':',1)[1].split('#')[0].split()] for x in path.read_text().splitlines() if re.match(r'\d+:',x)]
 def dump(path):return [[int(v) for v in re.findall(r'-?\d+',x)][1:] for x in path.read_text().splitlines()]
 stamp=build/'np-stamp-card';driver=output/'standard-identity'
-run('build-test-driver',['cc','-O2','-DNP_NATIVE','-DHAS_DEBUGGER','-I',root/'src','-I',root/'native','-I',build,'-I','/usr/include/libxml2',root/'tests/standard_identity.c',build/'libnonpareil_core.a','-lxml2','-lm','-o',driver])
+run('build-test-driver',['cc',*core_flags(build),'-O2','-DNP_NATIVE','-DHAS_DEBUGGER','-I',root/'src','-I',root/'native','-I',build,'-I','/usr/include/libxml2',root/'tests/standard_identity.c',build/'libnonpareil_core.a','-lxml2','-lm','-o',driver])
 kml={m:calculators/str(m)/f'{m}.kml' for m in (67,97)}
 # Archive bytes retain their separately disclosed identity and exact conversion.
 with zipfile.ZipFile(root/'pacs/sources/teenix/standard.zip') as z:

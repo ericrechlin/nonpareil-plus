@@ -57,11 +57,16 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NP_JAVAC AND EXISTS "${ndk_headers}/an
  add_test(NAME android-trial-audio COMMAND np-android-trial-audio
   "${CMAKE_SOURCE_DIR}/build/runtime/faceplates/41cx-adaptive/41cx.kml"
   "${CMAKE_SOURCE_DIR}/build/runtime/faceplates/21-adaptive/21.kml")
- add_test(NAME android-activity-session COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/release_stamp.py" run android-activity-session --
-  "${CMAKE_COMMAND}" -E env "ANDROID_HOME=${sdk}"
-  "${CMAKE_SOURCE_DIR}/android/gradlew" -p "${CMAKE_SOURCE_DIR}/tests/android/lifecycle"
-  "-PnpCoreDir=${CMAKE_CURRENT_BINARY_DIR}" --project-cache-dir "${CMAKE_CURRENT_BINARY_DIR}/lifecycle-cache"
-  --max-workers=2 --console=plain testDebugUnitTest --rerun-tasks)
+ if(NP_SANITIZE)
+  add_test(NAME android-activity-session COMMAND "${Python3_EXECUTABLE}" -c
+   "print('SKIP: Java cannot load a library built with the sanitizers (NP_SANITIZE)'); raise SystemExit(77)")
+ else()
+  add_test(NAME android-activity-session COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/release_stamp.py" run android-activity-session --
+   "${CMAKE_COMMAND}" -E env "ANDROID_HOME=${sdk}"
+   "${CMAKE_SOURCE_DIR}/android/gradlew" -p "${CMAKE_SOURCE_DIR}/tests/android/lifecycle"
+   "-PnpCoreDir=${CMAKE_CURRENT_BINARY_DIR}" --project-cache-dir "${CMAKE_CURRENT_BINARY_DIR}/lifecycle-cache"
+   --max-workers=2 --console=plain testDebugUnitTest --rerun-tasks)
+ endif()
  set_tests_properties(android-activity-session PROPERTIES PROCESSORS 2 SKIP_RETURN_CODE 77)
  # Android lint, only for calls that are newer than the oldest Android the app allows.
  add_test(NAME android-api-level COMMAND "${CMAKE_COMMAND}" -E env "ANDROID_HOME=${sdk}"

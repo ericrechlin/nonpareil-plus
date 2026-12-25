@@ -15,6 +15,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 from import_hp65_hpp import ROOT, SOURCES, convert
+from sanitized_core import core_flags
 
 # A program folder of its own for each run: CTest runs several of these at once.
 SCRATCH = tempfile.TemporaryDirectory(prefix='np-hp65-')
@@ -97,7 +98,7 @@ def main():
     assert {p.name for p in additions.glob('*.prog')} == {c.findtext('file') for c in manifest.findall('card')}
 
     binary = Path(SCRATCH.name)/'np-hp65-ee1-examples'
-    subprocess.run(['cc', '-Wall', '-Wextra', '-Werror', '-DNP_NATIVE', '-DHAS_DEBUGGER',
+    subprocess.run(['cc', *core_flags(build), '-Wall', '-Wextra', '-Werror', '-DNP_NATIVE', '-DHAS_DEBUGGER',
                     '-I'+str(ROOT/'src'), '-I'+str(ROOT/'native'), '-I'+str(build),
                     '-I/usr/include/libxml2', str(ROOT/'tests/hp65_pac_examples.c'),
                     str(build/'libnonpareil_core.a'), '-lxml2', '-lm', '-o', str(binary)], check=True)

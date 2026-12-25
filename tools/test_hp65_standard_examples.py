@@ -13,6 +13,7 @@ import subprocess
 import tempfile
 
 from import_hp65_hpp import ROOT, SOURCES, convert
+from sanitized_core import core_flags
 
 # A program folder of its own for each run: CTest runs several of these at once.
 SCRATCH = tempfile.TemporaryDirectory(prefix='np-hp65-')
@@ -82,7 +83,7 @@ def main():
         assertions += count
     assert {p.name for p in folder.glob('*.examples')} == {Path(p['scenario']).name for p in evidence}
     binary = Path(SCRATCH.name)/'np-hp65-standard-examples'
-    subprocess.run(['cc', '-Wall', '-Wextra', '-Werror', '-DNP_NATIVE', '-DHAS_DEBUGGER',
+    subprocess.run(['cc', *core_flags(build), '-Wall', '-Wextra', '-Werror', '-DNP_NATIVE', '-DHAS_DEBUGGER',
                     '-I'+str(ROOT/'src'), '-I'+str(ROOT/'native'), '-I'+str(build),
                     '-I/usr/include/libxml2', str(ROOT/'tests/hp65_pac_examples.c'),
                     str(build/'libnonpareil_core.a'), '-lxml2', '-lm', '-o', str(binary)], check=True)

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Bounded ROM acceptance for the common Standard manual programs (all but 07 and 15, which differ by edition)."""
-import argparse, hashlib, json, pathlib, re, subprocess, xml.etree.ElementTree as ET
+import argparse, hashlib, json, pathlib, re, subprocess, sys, xml.etree.ElementTree as ET
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'tools'))
+from sanitized_core import core_flags
 from standard_operations import generate
 p=argparse.ArgumentParser(description=__doc__)
 for flag in ('build','calculators','output'):p.add_argument('--'+flag,type=pathlib.Path,required=True)
@@ -13,7 +15,7 @@ def run(name,args):
 def listing(path):return [[int(v) for v in x.split(':',1)[1].split('#')[0].split()] for x in path.read_text().splitlines() if re.match(r'\d+:',x)]
 def dump(path):return [[int(v) for v in re.findall(r'-?\d+',x)][1:] for x in path.read_text().splitlines()]
 stamp=build/'np-stamp-card';driver=out/'standard-outputs';kml={m:calculators/str(m)/f'{m}.kml' for m in (67,97)}
-run('build',['cc','-O2','-DNP_NATIVE','-DHAS_DEBUGGER','-I',root/'src','-I',root/'native','-I',build,'-I','/usr/include/libxml2',root/'tests/standard_outputs.c',build/'libnonpareil_core.a','-lxml2','-lm','-o',driver])
+run('build',['cc',*core_flags(build),'-O2','-DNP_NATIVE','-DHAS_DEBUGGER','-I',root/'src','-I',root/'native','-I',build,'-I','/usr/include/libxml2',root/'tests/standard_outputs.c',build/'libnonpareil_core.a','-lxml2','-lm','-o',driver])
 programs=(1,2,3,4,5,6,8,9,10,11,12,13,14);stems=[]
 for n in programs:
  for part in ((1,2) if n==12 else (1,)):
