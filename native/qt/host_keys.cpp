@@ -17,11 +17,11 @@ int hostKey(const QKeyEvent *e, bool hp75) {
   const int key = e->key();
   // The key left of 1 is the second shift prefix, whatever character the layout puts there.
 #ifdef Q_OS_MACOS
-  const unsigned grave = 0x32;   // kVK_ANSI_Grave
+  const unsigned grave = macKeyNumber(0, 0x32);   // kVK_ANSI_Grave
 #else
   const unsigned grave = 49;
 #endif
-  if ((e->nativeScanCode() & 0x1ff) == grave && e->nativeScanCode() != 0) return '`';
+  if (keyNumber(e) == grave) return '`';
   if (key == Qt::Key_Tab) return HostTab;
   if (key == Qt::Key_Backtab) return HostBackTab;
   if (hp75) {

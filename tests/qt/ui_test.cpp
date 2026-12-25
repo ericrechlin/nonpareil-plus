@@ -1360,6 +1360,17 @@ static void checkKept(const QString &root) {
       }
     }
   }
+  {   // macOS: each key has its own number, though Qt gives no scan code there and the Mac's code of the letter A is 0.
+    const quint32 codes[] = {0x1d, 0x00, 0x17, 0x16, 0x32, 0x38, 0x3b};   // 0, A, 5, 6, the key left of 1, Shift, Control
+    QSet<quint32> numbers;
+    for (const quint32 code : codes) {
+      const quint32 number = npq::macKeyNumber(0, code);
+      CHECK(number != 0, "the Mac's key code %u has no number", code);
+      numbers.insert(number);
+    }
+    CHECK(numbers.size() == 7, "seven keys of a Mac have %d numbers", int(numbers.size()));
+    CHECK(npq::macKeyNumber(49, 0) == 49, "a scan code that is there does not count");
+  }
   {   // The HP-75's Ctrl keys of its keyboard table: EDIT, FETCH, RUN, SST and CMDS, as the control codes the core knows.
     const auto host = [](int key, Qt::KeyboardModifiers mods, const QString &text, bool hp75) {
       QKeyEvent e(QEvent::KeyPress, key, mods, text);
