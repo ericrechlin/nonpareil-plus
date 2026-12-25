@@ -206,7 +206,6 @@ QUICK = [
     'test_web_fit_and_labels.py',
     'test_web_paper_kept.py',
     'test_web_kml.py',
-    'test_web_launcher_page.py',
     'test_web_lost_key.py',
     'test_web_magnify.py',
     'test_web_memory.py',

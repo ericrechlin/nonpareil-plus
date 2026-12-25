@@ -28,7 +28,6 @@ SOURCE_TOKEN = re.compile(
 COMMENT = re.compile(r'<!--[\s\S]*?-->')
 SOURCES = {
     'android/app/src/main': {'.java', '.xml', '.txt', '.html'},
-    'launcher': {'.html', '.js', '.css', '.json', '.md'},
     'native': {'.c', '.h', '.rc'},
     'pacs': {'.md', '.xml', '.json', '.cards'},
     'nui': {'.kml', '.in', '.face', '.nov', '.svg', '.md', '.txt'},
@@ -52,7 +51,6 @@ def files():
     yield from (ROOT / 'pacs').glob('programs-*/README.md')
     yield ROOT / 'roms/MODULES-provenance.md'   # shipped as modules/MODULES-provenance.md
     yield ROOT / 'tools/package_web.py'
-    yield ROOT / 'tools/prepare_launcher.py'
     for directory, suffixes in SOURCES.items():
         yield from (
             path for path in (ROOT / directory).rglob('*')
