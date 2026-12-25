@@ -83,7 +83,8 @@ JavaScript frontend.
   with per-architecture support flags.
 - Save/restore: states download as the same `.nst` XML the native
   frontends write, and restore validates before committing, so a bad
-  upload leaves the running calculator untouched. A state with
+  upload leaves the running calculator untouched. What the calculator held
+  before is kept: **Open state** offers the five newest backups. A state with
   an HP-41 module of your own needs the module's file: the page finds it by
   its SHA-256 among the files you gave it, or asks for it by name
   (`python3 tools/test_web_state_module.py`).

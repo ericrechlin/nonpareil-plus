@@ -25,7 +25,9 @@ def save(page):
 def restore(page,data):
     page.locator('[data-tab="stack"]').click()
     generation=page.evaluate('JSON.parse(window.__np.text("register_snapshot")).generation')
-    with page.expect_file_chooser() as picker:page.locator('#state-restore').click()
+    with page.expect_file_chooser() as picker:
+        page.locator('#state-restore').click()
+        if page.locator('#open-state-file').is_visible():page.locator('#open-state-file').click()
     picker.value.set_files({'name':'paused.nst','mimeType':'application/xml','buffer':data})
     page.wait_for_function('(g)=>JSON.parse(window.__np.text("register_snapshot")).generation!==g',arg=generation)
     page.wait_for_timeout(250)

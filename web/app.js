@@ -919,20 +919,25 @@ function sessionNotKept(id) {
     'The browser could not keep this session. ') + 'Use Save state as to keep a copy.');
 }
 
+/* A state as it is stored: with the files of the modules the user gave. */
+function sessionValue(state) {
+  const doc = new DOMParser().parseFromString(new TextDecoder().decode(state), 'application/xml');
+  const paths = new Set(Array.from(doc.querySelectorAll('state > module[path]'), entry => entry.getAttribute('path')));
+  const modules = [];
+  for (const path of paths) {
+    if (!path.startsWith('/dependencies/')) continue;
+    modules.push({path, data: sessionBase64(M.FS.readFile(path))});
+  }
+  return JSON.stringify({state: sessionBase64(state), modules});
+}
+
 function keepSession(id, state) {
   if (blockedSessions.has(id)) return;
   const key = SESSION_KEY + id;
   const previous = sessionBase(id);
   if (readPreference(key) !== previous) return sessionNotKept(id);
   try {
-    const doc = new DOMParser().parseFromString(new TextDecoder().decode(state), 'application/xml');
-    const paths = new Set(Array.from(doc.querySelectorAll('state > module[path]'), entry => entry.getAttribute('path')));
-    const modules = [];
-    for (const path of paths) {
-      if (!path.startsWith('/dependencies/')) continue;
-      modules.push({path, data: sessionBase64(M.FS.readFile(path))});
-    }
-    const value = JSON.stringify({state: sessionBase64(state), modules});
+    const value = sessionValue(state);
     if (!writePreference(key, value)) return sessionNotKept(id);
     storedSessions.set(id, value);
   } catch (error) {
@@ -1013,12 +1018,20 @@ async function keptStateStore(mode, act) {
 }
 const keptStateRange = id => IDBKeyRange.bound([id, 0], [id, Infinity]);
 /* The key of the new copy, or null when the calculator held nothing. */
-async function keepReplacedState(id) {
-  const held = readPreference(SESSION_KEY + id);
+async function keepReplacedState(id, held = readPreference(SESSION_KEY + id)) {
   if (!held) return null;
   const key = [id, Date.now()];
   await keptStateStore('readwrite', store => store.put(held, key));
   return key;
+}
+function dropKeptState(key) {
+  keptStateStore('readwrite', store => store.delete(key)).catch(() => {});
+}
+/* The calculator in front, as a session. */
+function currentSession() {
+  const state = stagedResult('backup.nst', path => cStr(path, p => cCall('state_save', p)));
+  if (!state) throw new Error('State save failed.');
+  return sessionValue(stateWithCardLibrary(state));
 }
 async function listKeptStates(id) {
   let times = [];
@@ -8134,10 +8147,26 @@ $('state-restore').onclick = async () => {
     if (!data || generation !== modelGeneration) return;
     file.data = data;
   }
+  /* What the calculator holds now is kept before a state of its own replaces it. */
+  let replaced = null;
+  if (!other || other === currentModel) {
+    try { replaced = await keepReplacedState(currentModel, currentSession()); } catch (error) {
+      if (generation !== modelGeneration) return;
+      if (await confirmAction('Open without a backup?', 'The browser cannot keep a backup of what the ' +
+          modelName(currentModel) + ' holds now. Opening the state replaces it.',
+          [{id: 'open-without-backup', label: 'Open', value: true}]) !== true) return;
+    }
+    if (generation !== modelGeneration) {
+      if (replaced) dropKeptState(replaced);
+      return;
+    }
+  }
   const ok = withStaged(file.name, file.data,
     (p) => cStr(p, (q) => cCall('state_restore', q)));
   let changed = false;
-  if (!ok) {
+  if (ok) listKeptStates(currentModel);
+  else {
+    if (replaced) dropKeptState(replaced);
     /* A state of another calculator opens that one; the one in front is kept as at every change. */
     if (other && other !== currentModel) {
       let copy;
@@ -8149,7 +8178,7 @@ $('state-restore').onclick = async () => {
       try {
         changed = first && await openModel(other, variantFor(other) || skinFor(other), {state: file.data});
       } catch (error) { /* the calculator in front runs on */ }
-      if (!changed && copy) keptStateStore('readwrite', store => store.delete(copy)).catch(() => {});
+      if (!changed && copy) dropKeptState(copy);
       if (!changed && (!first || generation + 1 !== modelGeneration)) return;   // another choice came between
     }
     if (!changed) {

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Open State with a file of another calculator opens that calculator; the one in front is kept, and a file that
 cannot be read changes nothing."""
-from web_test_support import Checks, arguments, chromium, display, new_page, open_model, served
+from web_test_support import Checks, arguments, choose_state, chromium, display, new_page, open_model, served
 
 
 def keys(page, digits):
@@ -12,9 +12,7 @@ def keys(page, digits):
 
 
 def open_state(page, data):
-    with page.expect_file_chooser() as chosen:
-        page.evaluate("document.getElementById('state-restore').click()")
-    chosen.value.set_files({'name': 'carried.nst', 'mimeType': 'application/octet-stream', 'buffer': data})
+    choose_state(page, data)
     page.wait_for_timeout(3000)
 
 
@@ -70,6 +68,15 @@ def main():
         chosen.value.set_files({'name': 'carried.nst', 'mimeType': 'application/octet-stream', 'buffer': state})
         page.wait_for_timeout(1500)
         check('Choose a file… opens a file', '125' in display(page), repr(display(page)))
+        # An older file of the calculator in front replaces newer work: that is kept as well.
+        keys(page, '9')
+        newer = display(page)
+        open_state(page, state)
+        check('An older file of the same calculator opens', '125' in display(page) and display(page) != newer, repr(display(page)))
+        labels()
+        page.locator('#confirm-buttons button').nth(1).click()
+        page.wait_for_timeout(1500)
+        check('The newer work is the newest backup', display(page) == newer, (display(page), newer))
         page.reload()
         page.wait_for_timeout(4000)
         check('The backups are there after a reload', len(labels()) == 7, page.evaluate(model))
@@ -81,6 +88,14 @@ def main():
         storage.send('Storage.overrideQuotaForOrigin', {'origin': page.evaluate('location.origin'), 'quotaSize': 1})
         open_state(page, state)
         check('No room for a backup: the calculator in front stays', page.evaluate(model) == '34c', page.evaluate(model))
+        open_model(page, '25')
+        page.wait_for_timeout(1000)
+        before = display(page)
+        open_state(page, state)
+        check('For the same calculator the page asks first', page.locator('#open-without-backup').is_visible())
+        page.click('#confirm-cancel')
+        page.wait_for_timeout(500)
+        check('and Cancel changes nothing', display(page) == before, (display(page), before))
         storage.send('Storage.overrideQuotaForOrigin', {'origin': page.evaluate('location.origin')})
         open_model(page, '25')
         page.wait_for_timeout(1500)
