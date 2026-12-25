@@ -43,7 +43,7 @@ cmake --build build/native-small
 
 The first build prepares `build/runtime/` and related calculator trees. The **second configure** registers tests that need those prepared files.
 
-`make` is that host build (`build/native-small`).
+`make` is that host build (`build/native-small`). `make run` adds the desktop program (on Linux the Qt front end, `-DNP_QT=ON`) and starts it.
 
 Open a prepared model:
 
@@ -99,7 +99,7 @@ python3 tools/regen_all.py --list
 python3 tools/regen_all.py --check
 ```
 
-After a face gains a character, run `tools/subset_face_fonts.py` for every face in that model folder that shares the fonts, and the overlays that sit on them. HP-41CX also needs `embed_hp41_keyboard_fonts.py`. Compact-view rectangles come from `python3 tools/face_compact.py FILE.face`.
+After a face gains a character, run `tools/subset_face_fonts.py` for every face in that model folder that shares the fonts, and the overlays that sit on them. HP-41CX also needs `tools/embed_hp41_keyboard_fonts.py`. Compact-view rectangles come from `python3 tools/face_compact.py FILE.face`.
 
 ## Licenses and user-facing text
 
