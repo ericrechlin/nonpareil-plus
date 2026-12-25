@@ -18,6 +18,14 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import license_inventory  # noqa: E402
 
 OWN = 'GPL-2.0-or-later'
+# The notice of Nonpareil's files, broken where they break it, and one that allows later versions.
+ONLY = """under the terms of the GNU General Public License version 3 as
+published by the Free Software Foundation.  Note that permission is NOT
+granted to redistribute or modify Nonpareil under the terms of any other
+version, earlier or later, of the General Public License."""
+LATER = """under the terms of the GNU General Public License version 3 as
+published by the Free Software Foundation, or (at your option) any
+later version."""
 NAMES_HIM = re.compile(r'copyright.{0,90}eric (l\. )?smith', re.I)
 # Texts that show the program's copyright; the files themselves are not his.
 SHOWS = {'lite/pack.py'}
@@ -91,6 +99,11 @@ def main():
             'Eric Smith named for work that is not his': (found, table, named | {'native/new.c'})}.items():
         if len(problems(planted[0], kept, undeclared, planted[1], planted[2])) <= len(failures):
             failures.append(f'this test does not notice {what}')
+    for sign in ('', '# ', ' * ', '// ', '; '):
+        for notice, only in (ONLY, True), (LATER, False):
+            license = license_inventory.declared('\n'.join(sign + line for line in notice.splitlines()))
+            if (license == 'GPL-3.0-only') != only:
+                failures.append(f'a notice of version 3 {"only" if only else "or later"} after "{sign}" is read as {license}')
     for failure in failures:
         print('FAIL', failure)
     print(f'{len(found)} program sources, {len(undeclared)} without a declaration, {len(set(kept) & set(found))} under another license than {OWN}; '

@@ -164,6 +164,7 @@ GPL-3.0-only	src/arch.h	original, by Eric Smith
 GPL-3.0-only	src/asm.c	original, by Eric Smith
 GPL-3.0-only	src/asm.h	original, by Eric Smith
 GPL-3.0-only	src/asm_cond.c	original, by Eric Smith
+GPL-3.0-only	src/asm_cond.h	original, part of uasm; it never had a copyright line
 GPL-3.0-only	src/asm_cond_l.l	original, by Eric Smith
 GPL-3.0-only	src/asm_cond_y.y	original, by Eric Smith
 GPL-3.0-only	src/asm_l.l	original, by Eric Smith
@@ -188,7 +189,7 @@ GPL-3.0-only	src/dis_woodstock.c	original, by Eric Smith
 GPL-3.0-only	src/display.h	original, by Eric Smith
 GPL-3.0-only	src/elapsed_time_us.h	original, by Eric Smith
 GPL-3.0-only	src/elapsed_time_us_posix.c	original, by Eric Smith
-none	src/endian.c	original, by Eric Smith
+GPL-3.0-only	src/endian.c	original, by Eric Smith
 GPL-3.0-only	src/glib_async_queue_source.h	original, by Eric Smith
 GPL-3.0-only	src/helios.c	original, by Eric Smith
 GPL-3.0-only	src/helios.h	original, by Eric Smith

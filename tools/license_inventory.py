@@ -19,13 +19,15 @@ PATTERNS = ('src/*.c', 'src/*.h', 'src/*.y', 'src/*.l', 'src/*.inc', 'native/*.c
             'native/*.cpp', 'native/*.inc', 'web/*.js', 'lite/*.c', 'lite/*.h', 'lite/*.js', 'android/app/src/main/java/*.java')
 SPDX = re.compile(r'SPDX-License-Identifier:\s*([A-Za-z0-9.+-]+(?:\s+OR\s+[A-Za-z0-9.+-]+)*)')
 
+COMMENT = re.compile(r'^[ \t]*(?:#+|//+|/\*+|\*+/?|;+)', re.M)
+
 
 def declared(text):
     head = text[:4000]
     match = SPDX.search(head)
     if match:
         return match.group(1)
-    flat = ' '.join(head.split())
+    flat = ' '.join(COMMENT.sub(' ', head).split())   # a notice runs over several lines
     if re.search(r'General Public License,? version 3', flat, re.I):
         return 'GPL-3.0-only' if re.search(r'NOT granted|any other version', flat) else 'GPL-3.0'
     if re.search(r'General Public License,? version 2', flat, re.I):
