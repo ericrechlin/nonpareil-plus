@@ -803,8 +803,8 @@ static int fresh_start(HWND w) {
   kept_with(w, "1.25", &count);
   printf("resumed three times: %d kept before, %d after%s\n", was, count, first && count == was ? "" : ": WRONG");
   failures += !first || count != was;
-  /* Yes, while the calculator in front was changed since its last save: the change is saved over the file that was
-     offered, and must not be lost with the next save. */
+  /* The same calculator again while it was changed since its last save: the change is saved first and is what is
+     offered. Yes brings it back, No keeps it in a file of its own. */
   bool set = false;
   window_settings.flags &= ~(NP_WS_KNOWN_RESUME | NP_WS_KNOWN_FRESH);
   recent_answer = IDYES;
@@ -814,16 +814,27 @@ static int fresh_start(HWND w) {
   require(set, "a value after the save");
   Sleep(50);
   recent_pick(w, "25-adaptive");
+  bool back = state_holds("4.25");
   Sleep(50);
-  require(!strcmp(app->kml->model, "25") && !state_holds("4.25") && autosave_save(w, true), "the offered state, saved");
+  require(!strcmp(app->kml->model, "25") && autosave_save(w, true), "the offered state, saved");
+  kept_with(NULL, NULL, &count);
+  printf("Yes, over a change since the last save: %s, %d kept%s\n", back ? "it is back" : "it is not back", count, back && count == was ? "" : ": WRONG");
+  failures += !back || count != was;
+  recent_answer = IDNO;
+  recent_pick(w, "25-adaptive");
+  set = false;
+  require(!state_holds("4.25"), "a new HP-25 after No");
+  for (int k = 0; k < 4 && !set; k++) set = np_register_set(app, 'R', labels[k], "6.25", why, sizeof why);
+  require(set && autosave_save(w, true), "a value in it, saved");
   int held = kept_with(w, "4.25", &count);
-  printf("Yes, over a change that was not offered: %d with 4.25%s\n", held, held ? "" : ": WRONG");
-  failures += !held;
+  printf("No, over a change since the last save: %d with 4.25, %d kept%s\n", held, count, held == 1 && count == was + 1 ? "" : ": WRONG");
+  failures += held != 1 || count != was + 1;
   /* The same contents a second time: one copy is enough. */
   char own[4096], newest[4400];
   set = false;
   recent_answer = IDNO;
-  require(autosave_path(own, sizeof own) && kept_named(own, newest, sizeof newest) && CopyFileA(newest, own, FALSE), "the newest copy as the session's file");
+  require(!strcmp(app->kml->model, "25") && autosave_path(own, sizeof own) && load(w,"build/all-calculators/35-adaptive/35.kml"), "the HP-35 in front");
+  require(kept_named(own, newest, sizeof newest) && CopyFileA(newest, own, FALSE), "the newest copy as the session's file");
   recent_pick(w, "25-adaptive");
   for (int k = 0; k < 4 && !set; k++) set = np_register_set(app, 'R', labels[k], "5.25", why, sizeof why);
   require(set, "a value in the new one");

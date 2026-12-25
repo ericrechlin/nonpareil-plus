@@ -6,6 +6,7 @@ Everything saved with 1.0 opens.
 
 - **Paste enters numbers correctly.** On the HP-25, 25C, 33C, 33E, 34C and 67, a digit, the point or a part of the exponent could be dropped without a message. Paste now types more slowly, and on every model it compares the display with the number and tells you when they differ.
 - **Windows and Linux: a new calculator no longer replaces a saved one.** On Linux, with Auto Save On Exit or Auto Save Files on, answering No to "Resume from its latest saved state?" saved the new, empty calculator over the old one, and with only Auto Save Files on, starting and closing the program was enough. On Windows this happened when the same calculator was started new again without closing the program. What was saved before is now kept as a file of its own, and File > Open State opens it.
+- **Windows: choosing the same calculator again keeps your last keys.** With Auto Save Files on, Yes to "Resume from its latest saved state?" brought back the save before, and what was keyed in since then was lost. It is saved first now.
 - **Linux: Auto Save On Exit says when it cannot save**, and the window stays open. An almost full disk no longer empties the settings.
 - **Web and Nonpareil-Lite: a file copied to an HP-75C disk is kept**, and so is the HP-97's paper, when the page is closed right after. Before, closing within two seconds lost it.
 - **Nonpareil-Lite: a saved calculator that cannot be opened is no longer overwritten.** You are told, and can save it as a file, now also in the web page and on Android.

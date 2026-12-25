@@ -85,6 +85,7 @@ static np_known_calculators known_calculators;
 /* The calculator in front was started new: a file under its autosave name, of the one before it in this session, is not
    its own. The next save renames that file, to MODEL-kept-TIME.nst beside it, and it is never deleted. */
 static bool autosave_not_own;
+static bool checkpoint_made;   /* the calculator in front was saved just now: load_state() does not do it once more */
 static bool autosave_path(char *path,size_t size);
 static bool autosave_checkpoint(HWND w,bool cancellable);
 static bool paper_keep(np_app *a);
@@ -1286,7 +1287,7 @@ static bool load_state(HWND w,const char *path,const char *state) {
       return false;
     }
   }
-  if(!autosave_checkpoint(w,true)||!paper_may_go(w)){np_close(next);return false;}
+  if((!checkpoint_made&&!autosave_checkpoint(w,true))||!paper_may_go(w)){np_close(next);return false;}
   np_resample_free(&face_scale_cache);np_resample_free(&paper_scale_cache);
   np_win32_program_memory_close();
   back_remember();
@@ -1326,6 +1327,10 @@ static const np_known_calculator *variant_entry(const np_known_calculators *cata
 static bool known_open(HWND w,const np_known_calculator *item) {
   unsigned policy=window_settings.flags&(NP_WS_KNOWN_RESUME|NP_WS_KNOWN_FRESH);
   char state[4096];FILETIME when={0};bool autosaved=false,resume=false;
+  /* The same calculator again: it is saved first, so that this is what the question offers, and only once. */
+  const bool again=!(policy&NP_WS_KNOWN_FRESH)&&app&&!strcmp(app->kml->model,item->id);
+  const unsigned before=calculator_number;
+  if(again&&!autosave_checkpoint(w,true))return false;
   if(!(policy&NP_WS_KNOWN_FRESH)&&latest_state(item->id,state,sizeof state,&when,&autosaved)) {
     if(policy&NP_WS_KNOWN_RESUME)resume=true;
     else {
@@ -1339,18 +1344,21 @@ static bool known_open(HWND w,const np_known_calculator *item) {
       resume=answer==IDYES;
     }
   }
-  char copy[MAX_PATH]="",folder[MAX_PATH];
+  char copy[MAX_PATH]="",folder[MAX_PATH];WIN32_FILE_ATTRIBUTE_DATA data;
+  if(resume&&GetFileAttributesExA(state,GetFileExInfoStandard,&data))when=data.ftLastWriteTime;
   if(resume&&(!GetTempPathA(sizeof folder,folder)||!GetTempFileNameA(folder,"nps",0,copy)||!CopyFileA(state,copy,FALSE))) {
     if(copy[0])DeleteFileA(copy);
     MessageBoxA(w,"Cannot read the saved state. A new calculator is started instead.","Choose Calculator",MB_OK|MB_ICONWARNING);
     resume=false;copy[0]=0;
   }
+  checkpoint_made=again&&before==calculator_number;
   bool loaded=load(w,item->path);
+  checkpoint_made=false;
   if(resume&&loaded) {
     np_release(app);
     if(np_state_restore_copy(app,copy,state)) {
       /* The calculator before it may have been saved to the same file since: that is not what was opened. */
-      char own[4096];WIN32_FILE_ATTRIBUTE_DATA data;
+      char own[4096];
       if(autosave_path(own,sizeof own)&&!_stricmp(own,state)&&GetFileAttributesExA(own,GetFileExInfoStandard,&data)&&
          !CompareFileTime(&data.ftLastWriteTime,&when))autosave_not_own=false;
       np_cl_clear_active();np_win32_registers_changed();pd_calculator_changed();paused=!sim_running(app->sim);
