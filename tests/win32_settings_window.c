@@ -360,13 +360,13 @@ int main(int argc,char **argv) {
     LPARAM tab=0x0f<<16;
     test_control_state=(SHORT)0x8000;
     SendMessage(w,WM_KEYDOWN,VK_TAB,tab);
-    assert(app->speed_ratio==16.0&&app->held_input_count==0);
+    assert(app->speed_ratio==2.0&&app->held_input_count==0);
     SendMessage(w,WM_KEYUP,VK_TAB,tab);
-    assert(app->speed_ratio==2.0);
+    assert(app->speed_ratio==2.0&&app->held_input_count==0);
     SendMessage(w,WM_KEYDOWN,VK_TAB,tab);
     test_control_state=0;
     SendMessage(w,WM_KEYUP,VK_CONTROL,0);
-    assert(app->speed_ratio==2.0);
+    assert(app->speed_ratio==2.0&&app->held_input_count==0);
     SendMessage(w,WM_KEYDOWN,VK_TAB,tab|(1L<<30));
     assert(app->held_input_count==0);
     SendMessage(w,WM_KEYUP,VK_TAB,tab);
@@ -374,12 +374,16 @@ int main(int argc,char **argv) {
     assert(app->held_input_count==1&&app->speed_ratio==2.0);
     SendMessage(w,WM_KEYUP,VK_TAB,tab);
     assert(app->held_input_count==0);
-    test_control_state=(SHORT)0x8000;
-    SendMessage(w,WM_KEYDOWN,VK_TAB,tab);
+    SendMessage(w,WM_KEYDOWN,VK_F12,1);
+    assert(app->speed_ratio==16.0&&app->held_input_count==0);
+    SendMessage(w,WM_KEYUP,VK_F12,1);
+    assert(app->speed_ratio==2.0);
+    SendMessage(w,WM_KEYDOWN,VK_F12,1);
+    assert(app->speed_ratio==16.0);
     SendMessage(w,WM_KILLFOCUS,0,0);
     assert(app->speed_ratio==2.0&&app->held_input_count==0);
     use_test_control=false;selected_speed=1.0;np_set_speed(app,selected_speed);
-    puts("PASS Ctrl+Tab holds 16x until Tab release, Ctrl release or focus loss; Tab still issues calculator shift");
+    puts("PASS F12 holds 16x until its release or focus loss; Ctrl+Tab changes nothing; Tab still issues calculator shift");
     print82143a(hp41,"12.0000 +");
     rom=tape_ink(hp41);
     /* The default: the built-in printers' style is the font, yet the HP-41

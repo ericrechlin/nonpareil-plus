@@ -3672,10 +3672,7 @@ window.addEventListener('keydown', event => {
       target.closest('input, select, textarea, button, a, dialog, [role="dialog"]'))) return;
   const identity = keyboardIdentity(event);
   const calculatorFocused = document.activeElement === faceCanvas || document.activeElement === document.body;
-  /* The browser can reserve Ctrl+Tab before delivering it to the page.
-     Ctrl+Shift+Period is the alternative when that happens. */
-  const speedChord = event.ctrlKey && !event.altKey && !event.metaKey &&
-    ((event.key === 'Tab' && !event.shiftKey) || (event.code === 'Period' && event.shiftKey));
+  const speedChord = event.ctrlKey && !event.altKey && !event.metaKey && event.shiftKey && event.code === 'Period';
   if (calculatorFocused && (identity === speedHoldKey || speedChord)) {
     event.preventDefault();
     if (!event.repeat && !speedHoldKey) {
@@ -3764,8 +3761,7 @@ function pasteText(clipboard) {
 }
 window.addEventListener('keyup', event => {
   const identity = keyboardIdentity(event);
-  if (speedHoldKey && (identity === speedHoldKey || !event.ctrlKey ||
-                      (speedHoldKey === 'Period' && !event.shiftKey))) {
+  if (speedHoldKey && (identity === speedHoldKey || !event.ctrlKey || !event.shiftKey)) {
     if (identity === speedHoldKey) {
       event.preventDefault();
       speedHoldKey = '';

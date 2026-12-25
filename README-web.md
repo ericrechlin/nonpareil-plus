@@ -68,10 +68,9 @@ JavaScript frontend.
   direction, while the legends keep their proportions.
   See [doc/native/adaptive-skins.md](doc/native/adaptive-skins.md);
   `python3 tools/test_web_adaptive.py` checks it.
-- With the calculator focused, hold **Ctrl+Tab** for 16× emulation speed.
+- With the calculator focused, hold **Ctrl+Shift+Period** for 16× emulation speed.
 - At any speed, the calculator runs at 1× while a key is held and during PSE. On the HP-41 it also runs at 1× while a catalog (CAT) shows its entries, during BEEP and TONE, and while HP-IL frames pass to real devices through a PIL-Box.
-  Browsers may reserve Ctrl+Tab for tab switching. Hold **Ctrl+Shift+Period**
-  in that case. Tab still presses the calculator's first shift key.
+  Tab presses the calculator's first shift key.
 - The browser tab shows the active calculator's icon. It shows an HP-35
   icon before a calculator opens. `python3 tools/test_web.py` checks the load, the switches and the fallback.
 - **Program Debugger** follows the calculator program pointer and supports Into, Over, Out, run to cursor and per-program breakpoints. Its controls and listing accept F2, F5–F9 and F11 while focused. Expand Stack and Registers to inspect a stop.

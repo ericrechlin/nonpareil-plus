@@ -77,7 +77,7 @@ signals:
   void faceChanged();   // a new calculator or a new face size
   void closing();       // the calculator shown is about to be closed for another one (it is still open)
   void userInput();     // a key or the pointer was pressed on the face
-  void speedHold(bool on);   // Ctrl+Tab or F12 went down (16 times the speed while held) or up
+  void speedHold(bool on);   // F12 went down (16 times the speed while held) or up
 protected:
   void paintEvent(QPaintEvent *) override;
   void resizeEvent(QResizeEvent *) override;
@@ -99,7 +99,7 @@ private:
   double ratio() const { return ratioForTest_ > 0 ? ratioForTest_ : devicePixelRatioF(); }
   double fittedRatio_ = 0;     // the screen's scale the face was last drawn for
   bool speedHoldKey(const QKeyEvent *e, bool down);
-  bool holdTab_ = false, holdCtrl_ = false, holdF12_ = false;
+  bool holdF12_ = false;
   double ratioForTest_ = 0;
   npq_app *app_ = nullptr;
   QImage image_;

@@ -14,8 +14,8 @@ checks it against every KML.
   lowercase) or a named code: Backspace 8, Tab 9, Enter 13, Esc 27, Delete 127,
   F1–F12 0x1001–0x100C, Page Down 0x1100.
 - **Win32** sends the `WM_CHAR` character, plus F-keys, Delete and Page Down from
-  `WM_KEYDOWN`. **Tab is hold-to-turbo** (as in V41) and never reaches the
-  calculator.
+  `WM_KEYDOWN`. Tab and Shift+Tab are shift keys, and holding F12
+  runs the calculator at 16×.
 - **Web** converts `KeyboardEvent.key` the same way and ignores any key pressed
   with Ctrl, Alt or Meta.
 - **Coverage.** The upstream KMLs map digits, arithmetic, ENTER and a handful of
@@ -129,9 +129,10 @@ Why these keys:
   menu mnemonics. On European layouts AltGr is Ctrl+Alt and types characters.
 - **Ctrl stays with the application.** Ctrl+C copies the display, Ctrl+V pastes,
   and no calculator key uses Ctrl.
-- **Speed hold.** Hold **Ctrl+Tab** for 16× on Windows, Linux and Web. Windows
-  and Linux also accept F12. Chrome and Firefox reserve Ctrl+Tab for tab switching, so the Web
-  also accepts **Ctrl+Shift+Period** while the calculator has focus.
+- **Speed hold.** Hold **F12** for 16× on Windows and Linux, and
+  **Ctrl+Shift+Period** on the Web while the calculator has focus. Ctrl+Tab does
+  nothing on Windows and Linux (on the HP-75C it types TAB, as Tab does) and is
+  left to the browser on the Web.
 - **Web focus.** Tab acts as a shift only while the calculator has focus; on
   the page's buttons and fields it still moves focus. Clicking outside the
   calculator leaves it, so keyboard users are not trapped.
@@ -139,8 +140,8 @@ Why these keys:
 ### Behaviour changes (for the release notes)
 
 - **HP-41: Esc is now ON** (it was ←). ← stays on Backspace, and F2 is still ON.
-- **Tab is the first calculator shift** on every platform. Hold Ctrl+Tab for
-  temporary 16× speed on Windows and Web.
+- **Tab is the first calculator shift** on every platform. Hold F12 on
+  Windows and Linux, or Ctrl+Shift+Period on the Web, for temporary 16× speed.
 - Keys typed quickly may overlap: a new key ends the one before it, and the
   calculator gets each of them once. Real chords stay chords (below).
 
@@ -251,7 +252,7 @@ and that a bitmap skin does not offer it.
   long-press) are in `native/app.c`.
 - **Win32.**
   - Tab, Shift+Tab and the key left of 1 (scan code 0x29, kept out of dead-key
-    composition) are the shifts. Hold Ctrl+Tab or F12 for 16× speed.
+    composition) are the shifts. Hold F12 for 16× speed.
   - Right-click on a key, or dragging the mouse off it, latches it; right-click
     elsewhere still opens the menu.
   - **Settings → Style → Keyboard** chooses the scheme, and **Help → Keyboard…**

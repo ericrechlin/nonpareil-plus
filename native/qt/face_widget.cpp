@@ -548,29 +548,17 @@ void FaceWidget::contextMenuEvent(QContextMenuEvent *e) {
   emit contextMenuAt(e->globalPos());
 }
 
-// The speed hold, as on Windows (the View menu names it): Ctrl+Tab runs the calculator at 16 times its speed while Tab stays
-// down (Ctrl may be let go and pressed again), and so does F12. Tab pressed before Ctrl is the calculator's shift as ever.
+// The speed hold, as on Windows (the View menu names it): F12 runs the calculator at 16 times its speed while it is held.
 // True when the key was the hold's and is no key of the calculator.
 bool FaceWidget::speedHoldKey(const QKeyEvent *e, bool down) {
-  const bool before = holdCtrl_ || holdF12_;
-  const int key = e->key();
-  bool taken = false;
-  if (key == Qt::Key_F12) { holdF12_ = down; taken = true; }
-  else if (down && key == Qt::Key_Tab && calculatorCtrl(e->modifiers()) && !(e->modifiers() & Qt::ShiftModifier)) { holdTab_ = holdCtrl_ = true; taken = true; }
-  else if (!down && holdTab_ && (key == Qt::Key_Tab || key == Qt::Key_Backtab)) { holdTab_ = holdCtrl_ = false; taken = true; }
-  else if (holdTab_ && (key == Qt::Key_Control
-#ifdef Q_OS_MACOS
-                        || key == Qt::Key_Meta
-#endif
-                        )) { holdCtrl_ = down; taken = down; }   // let go: the HP-75's CTL key goes up too
-  if (before != (holdCtrl_ || holdF12_)) emit speedHold(holdCtrl_ || holdF12_);
-  return taken;
+  if (e->key() != Qt::Key_F12) return false;
+  if (holdF12_ != down) emit speedHold(holdF12_ = down);
+  return true;
 }
 
 #ifdef Q_OS_MACOS
 bool FaceWidget::event(QEvent *e) {
-  // Qt takes Tab for moving the focus unless the widget handles it here. The calculator uses Tab as shift,
-  // and Ctrl+Tab as the speed hold.
+  // Qt takes Tab for moving the focus unless the widget handles it here. The calculator uses Tab as shift.
   if (e->type() == QEvent::KeyPress || e->type() == QEvent::KeyRelease) {
     auto *key = static_cast<QKeyEvent *>(e);
     if (key->key() == Qt::Key_Tab || key->key() == Qt::Key_Backtab) {
@@ -611,8 +599,8 @@ void FaceWidget::focusOutEvent(QFocusEvent *e) {
     if (e->reason() == Qt::ActiveWindowFocusReason) { npq_release(app_); pressing_ = false; }   // the mouse's too
   }
   down_.clear();
-  if (holdCtrl_ || holdF12_) emit speedHold(false);
-  holdTab_ = holdCtrl_ = holdF12_ = false;
+  if (holdF12_) emit speedHold(false);
+  holdF12_ = false;
   QWidget::focusOutEvent(e);
 }
 }  // namespace npq

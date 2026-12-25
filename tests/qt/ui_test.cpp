@@ -1556,8 +1556,11 @@ static void checkKept(const QString &root) {
     CHECK(host(Qt::Key_Return, Qt::NoModifier, QString("\r"), true) == 13, "Enter on the HP-75 is not RTN");
     CHECK(host(Qt::Key_E, Qt::NoModifier, QString("e"), true) == 'e', "e on the HP-75 is not typed");
     CHECK(host(Qt::Key_E, ctrlMod(), QString(QChar(5)), false) == 0, "Ctrl+E reaches a calculator that is no HP-75");
+    CHECK(host(Qt::Key_Tab, Qt::NoModifier, QString("\t"), false) == 9, "Tab is not the shift key");
+    CHECK(host(Qt::Key_Tab, ctrlMod(), QString("\t"), false) == 0, "Ctrl+Tab reaches a calculator that is no HP-75");
+    CHECK(host(Qt::Key_Tab, ctrlMod(), QString("\t"), true) == 9, "Ctrl+Tab on the HP-75 is not TAB");
   }
-  {   // "Emulation speed (hold Ctrl+Tab for 16x)", the View menu says: held, 16 times the speed; let go, the chosen speed. F12 too, as on Windows.
+  {   // "Emulation speed (hold F12 for 16x)", the View menu says: held, 16 times the speed; let go or the focus lost, the chosen speed.
     npq::MainWindow w(root);
     w.show();
     w.openDocument(p15);
@@ -1569,20 +1572,21 @@ static void checkKept(const QString &root) {
       QApplication::sendEvent(w.face(), &e);
     };
     if (chosen != 0) {
-      key(QEvent::KeyPress, ctrlKey(), ctrlMod(), 37);
+      key(QEvent::KeyPress, ctrlKey(), ctrlMod(), 37);   // Ctrl+Tab changes nothing
       key(QEvent::KeyPress, Qt::Key_Tab, ctrlMod(), 23);
-      CHECK(npq_speed(a) == 16.0, "with Ctrl+Tab held the speed is %gx, not 16x", npq_speed(a));
+      CHECK(npq_speed(a) == chosen, "with Ctrl+Tab held the speed is %gx, not the chosen %gx", npq_speed(a), chosen);
       key(QEvent::KeyRelease, ctrlKey(), Qt::NoModifier, 37);
-      CHECK(npq_speed(a) == chosen, "with Ctrl let go (Tab still down) the speed is %gx, not %gx", npq_speed(a), chosen);
-      key(QEvent::KeyPress, ctrlKey(), ctrlMod(), 37);
-      CHECK(npq_speed(a) == 16.0, "with Ctrl pressed again the speed is %gx, not 16x", npq_speed(a));
-      key(QEvent::KeyRelease, Qt::Key_Tab, ctrlMod(), 23);
-      key(QEvent::KeyRelease, ctrlKey(), Qt::NoModifier, 37);
+      key(QEvent::KeyRelease, Qt::Key_Tab, Qt::NoModifier, 23);
       CHECK(npq_speed(a) == chosen, "after Ctrl+Tab the speed is %gx, not the chosen %gx", npq_speed(a), chosen);
       key(QEvent::KeyPress, Qt::Key_F12, Qt::NoModifier, 96);
       CHECK(npq_speed(a) == 16.0, "with F12 held the speed is %gx, not 16x", npq_speed(a));
       key(QEvent::KeyRelease, Qt::Key_F12, Qt::NoModifier, 96);
       CHECK(npq_speed(a) == chosen, "after F12 the speed is %gx, not the chosen %gx", npq_speed(a), chosen);
+      key(QEvent::KeyPress, Qt::Key_F12, Qt::NoModifier, 96);
+      CHECK(npq_speed(a) == 16.0, "with F12 held again the speed is %gx, not 16x", npq_speed(a));
+      QFocusEvent out(QEvent::FocusOut, Qt::ActiveWindowFocusReason);
+      QApplication::sendEvent(w.face(), &out);
+      CHECK(npq_speed(a) == chosen, "with the focus lost while F12 is held the speed is %gx, not the chosen %gx", npq_speed(a), chosen);
       key(QEvent::KeyPress, Qt::Key_Tab, Qt::NoModifier, 23);   // Tab alone is the calculator's shift, no hold
       CHECK(npq_speed(a) == chosen, "Tab alone changed the speed to %gx", npq_speed(a));
       key(QEvent::KeyRelease, Qt::Key_Tab, Qt::NoModifier, 23);

@@ -238,6 +238,7 @@ QUICK = [
     'test_web_reset_confirm.py',
     'test_web_rom_load.py',
     'test_web_rotate_compact.py',
+    'test_web_speed_hold.py',
     'test_web_runtime_guard.py',
     'test_web_state_module.py',
     'test_web_state_other.py',

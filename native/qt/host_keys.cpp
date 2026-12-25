@@ -22,7 +22,8 @@ int hostKey(const QKeyEvent *e, bool hp75) {
   const unsigned grave = 49;
 #endif
   if (keyNumber(e) == grave) return '`';
-  if (key == Qt::Key_Tab) return HostTab;
+  // Ctrl+Tab is no key of a calculator; on the HP-75C Tab is TAB, whatever is held.
+  if (key == Qt::Key_Tab) return ctrl && !hp75 ? 0 : HostTab;
   if (key == Qt::Key_Backtab) return HostBackTab;
   if (hp75) {
     if (key == Qt::Key_Shift) return HostShift;

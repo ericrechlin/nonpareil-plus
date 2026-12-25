@@ -168,9 +168,9 @@ static void pause_notice_key(HWND w,bool calculator_key) {
   if(np_pause_notice_key(&pause_notice,paused,calculator_key,GetTickCount64()))InvalidateRect(w,NULL,FALSE);
 }
 static double selected_speed=1.0;
-static bool turbo_tab, turbo_ctrl, turbo_f12;
+static bool turbo_f12;
 static void apply_selected_speed(void) {
-  bool faster = selected_speed != 0 && (turbo_ctrl || turbo_f12);
+  bool faster = selected_speed != 0 && turbo_f12;
   if (app) np_set_speed(app, faster ? 16.0 : selected_speed);
 }
 enum {
@@ -1317,7 +1317,7 @@ static bool load_state(HWND w,const char *path,const char *state) {
     SendDlgItemMessage(breakpoint_window,5,LB_SETCURSEL,(WPARAM)-1,0);
     breakpoint_refresh(breakpoint_window);
   }
-  turbo_tab=turbo_ctrl=turbo_f12=false;
+  turbo_f12=false;
   selected_speed=speed_load(app->kml->model);
   np_set_speed(app,selected_speed);speed_menu_sync(w);
   paused = state&&!sim_running(app->sim);
@@ -1563,7 +1563,7 @@ static void load_lod(HWND w, const char *document) {
       SendDlgItemMessage(breakpoint_window,5,LB_SETCURSEL,(WPARAM)-1,0);
       breakpoint_refresh(breakpoint_window);
     }
-    turbo_tab=turbo_ctrl=turbo_f12=false;
+    turbo_f12=false;
     selected_speed = speed_load(app->kml->model);
     np_set_speed(app, selected_speed);
     speed_menu_sync(w);
@@ -3279,7 +3279,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     return 0;
   case WM_KILLFOCUS:
     clipboard_cancel(w,true);
-    turbo_tab=turbo_ctrl=turbo_f12=false;apply_selected_speed();
+    turbo_f12=false;apply_selected_speed();
     if(app) np_release(app);
     return 0;
   case WM_CANCELMODE:
@@ -3322,7 +3322,6 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
       return 0;
     }
     clipboard_cancel(w,false);
-    if(wp==VK_CONTROL&&turbo_tab){turbo_ctrl=true;apply_selected_speed();return 0;}
     if(app && wp==VK_F12){if(!(lp&(1L<<30)))turbo_f12=true;apply_selected_speed();return 0;}
     /* The HP-75C's SHIFT, CTL and LOCK: the PC's Shift, Ctrl and Caps Lock on
        their own (doc/native/hp75.md) */
@@ -3336,12 +3335,9 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     /* Shift prefixes by physical key: Tab, Shift+Tab, and the key left of 1
        (scan code 0x29, a dead key on many non-US layouts). */
     if (app && wp == VK_TAB) {
-      if (turbo_tab || (lp & (1L << 30))) return 0;
-      if ((GetKeyState(VK_CONTROL) & 0x8000) && !(GetKeyState(VK_SHIFT) & 0x8000)) {
-        turbo_tab=turbo_ctrl=true;
-        apply_selected_speed();
-        return 0;
-      }
+      if (lp & (1L << 30)) return 0;
+      /* Ctrl+Tab is no key of a calculator; on the HP-75C Tab is TAB, whatever is held. */
+      if ((GetKeyState(VK_CONTROL) & 0x8000) && !(GetKeyState(VK_SHIFT) & 0x8000) && !np_is_hp75(app)) return 0;
       int host=(GetKeyState(VK_SHIFT)&0x8000)?NP_HOST_BACKTAB:NP_HOST_TAB;
       pause_notice_key(w, np_host_key_mapped(app, host));
       np_key_identity(app, 0x10000+((lp>>16)&0x1ff), host, true);
@@ -3404,12 +3400,6 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     return 0;
   case WM_KEYUP:
     if(wp==VK_F12){turbo_f12=false;apply_selected_speed();return 0;}
-    if(wp==VK_TAB&&turbo_tab){turbo_tab=turbo_ctrl=false;apply_selected_speed();return 0;}
-    if(wp==VK_CONTROL&&turbo_tab){
-      if(!(GetKeyState(VK_CONTROL)&0x8000)){turbo_ctrl=false;apply_selected_speed();}
-      if(app&&np_is_hp75(app))np_key_identity(app,0x10000+((lp>>16)&0x1ff),0,false);   /* CTL up */
-      return 0;
-    }
     if (app) {
       if(np_has_rollover(app)) np_key_identity(app,0x10000+((lp>>16)&0x1ff),0,false);
       else np_release(app);
@@ -3891,7 +3881,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
       static char help[16384];
       size_t n=np_keyboard_intro(app,np_get_keymap_scheme(),help,sizeof help);
       if(n<sizeof help) {
-        n+=(size_t)snprintf(help+n,sizeof help-n,"\nHold Ctrl+Tab for 16x emulation speed. F12 also works.\n\n");
+        n+=(size_t)snprintf(help+n,sizeof help-n,"\nHold F12 for 16x emulation speed.\n\n");
         if(n<sizeof help)np_keyboard_help(app,np_get_keymap_scheme(),help+n,sizeof help-n);
       }
       /* Legends are UTF-8 (x\u2277y, \u221ax): show them through the wide API. */

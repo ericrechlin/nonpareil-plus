@@ -1105,24 +1105,30 @@ static int paste_repeat(HWND w) {
   return repeated != control;
 }
 
+/* F12 alone is the speed hold: Ctrl+Tab changes no speed and holds no key. */
 static int turbo_repress(HWND w) {
   ctrl_state(true);
   SendMessage(w,WM_KEYDOWN,VK_CONTROL,1);
   SendMessage(w,WM_KEYDOWN,VK_TAB,1);
-  double first = app->speed_ratio;
+  double both = app->speed_ratio;
+  unsigned held = app->held_input_count;
   ctrl_state(false);
   SendMessage(w,WM_KEYUP,VK_CONTROL,1);
-  double released = app->speed_ratio;
-  ctrl_state(true);
-  SendMessage(w,WM_KEYDOWN,VK_CONTROL,1);
-  double second = app->speed_ratio;
+  SendMessage(w,WM_KEYDOWN,VK_TAB,1 | (1L << 30));
+  held += app->held_input_count;
   SendMessage(w,WM_KEYUP,VK_TAB,1);
-  ctrl_state(false);
-  SendMessage(w,WM_KEYUP,VK_CONTROL,1);
-  require(first == 16 && released == 1, "first hold and release selected speed");
-  printf("Tab held throughout: Ctrl down %.0fx, up %.0fx, down again %.0fx\n",
-         first,released,second);
-  return second != first;
+  held += app->held_input_count;
+  SendMessage(w,WM_KEYDOWN,VK_F12,1);
+  double first = app->speed_ratio;
+  SendMessage(w,WM_KEYUP,VK_F12,1);
+  double released = app->speed_ratio;
+  SendMessage(w,WM_KEYDOWN,VK_F12,1);
+  double second = app->speed_ratio;
+  SendMessage(w,WM_KILLFOCUS,0,0);
+  double lost = app->speed_ratio;
+  printf("Ctrl+Tab %.0fx, %u keys held; F12 down %.0fx, up %.0fx, down again %.0fx, focus lost %.0fx\n",
+         both,held,first,released,second,lost);
+  return both != 1 || held || first != 16 || released != 1 || second != 16 || lost != 1;
 }
 
 static int bitmap_rotate(HWND w) {

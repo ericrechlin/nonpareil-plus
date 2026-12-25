@@ -5,6 +5,7 @@
 Everything saved with 1.0 opens.
 
 - **Windows and Linux: Auto Save On Exit is on by default.** The calculator is saved when the window closes. If you have ever pressed OK in the Settings window of 1.0, the switch stays as it was there, also when it was off: look at Settings if you want it.
+- **Ctrl+Tab no longer runs the calculator at 16×.** Hold F12 on Windows and Linux, or Ctrl+Shift+Period on the web. Tab and Shift+Tab stay the calculator's shift keys.
 - **Licenses.** What comes from Eric Smith's Nonpareil is now under GPL version 3, the new code of Nonpareil+ stays GPL version 2 or later, and six calculator definitions made for Nonpareil+ say who made them and what they are based on.
 - **Paste enters numbers correctly.** On the HP-25, 25C, 33C, 33E, 34C and 67, a digit, the point or a part of the exponent could be dropped without a message. Paste now types more slowly, and on every model it compares the display with the number and tells you when they differ.
 - **Fast typing no longer loses keys.** When the next key went down before the last one was up, a digit could be missing on every calculator. Now each key counts once, in the order you press them, also with two fingers on a touch screen. Key combinations such as ON with × still work.

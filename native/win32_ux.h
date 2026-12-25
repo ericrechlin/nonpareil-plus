@@ -47,7 +47,7 @@ enum { NP_UX_VIEW_ROTATE, NP_UX_VIEW_LOCK, NP_UX_VIEW_PROPORTIONS,
        NP_UX_VIEW_POPUP_VARIANT = -3,
        NP_UX_VIEW_POPUP_ZOOM = -4 /* np_ux_zoom_menu */ };
 static const np_ux_menu_item np_ux_view_menu[] = {
-  {NP_UX_VIEW_POPUP_SPEED, "Emulation speed (hold Ctrl+Tab for 16x)"},
+  {NP_UX_VIEW_POPUP_SPEED, "Emulation speed (hold F12 for 16x)"},
   {NP_UX_VIEW_SEPARATOR, NULL},
   {NP_UX_VIEW_ROTATE, "&Rotate Orientation"},
   {NP_UX_VIEW_LOCK, "&Lock Orientation"},

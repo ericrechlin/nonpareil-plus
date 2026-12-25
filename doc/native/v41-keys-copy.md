@@ -6,7 +6,7 @@ F2–F7 → ON/USER/PRGM/ALPHA/SST/R/S, ESC and Backspace → BACKARROW,
 **`'"` maps to MULTIPLY**, and clicking the LCD copies it.
 
 **Current keyboard mapping.** Tab is now
-the first shift on every platform and Win32 turbo is on Ctrl+Tab or F12; Esc is
+the first shift on every platform and Win32 turbo is on F12; Esc is
 ON on the HP-41 (← stays on Backspace). See
 [keyboard-mapping.md](keyboard-mapping.md).
 

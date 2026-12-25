@@ -41,7 +41,8 @@ and bounded output. The observation hook must never advance the simulator.
 ## Execution speed
 
 Both frontends offer 0.25x, 0.5x, 1x, 2x, 4x and 8x execution rates. Windows
-also provides hold-Tab 16x turbo, released automatically on focus loss. Android
+and Linux run at 16x while F12 is held, and the web page while Ctrl+Shift+Period
+is; losing the focus ends it. Android
 remembers the selected rate. These multiply simulated cycles per elapsed second;
 timers and peripheral cycle events accelerate with the processor. Pause and
 single/multi-step are independent of this rate. High rates can exceed available
