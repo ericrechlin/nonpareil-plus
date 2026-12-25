@@ -28,7 +28,7 @@ else()
 endif()
 target_include_directories(npq_bridge PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
-add_library(npq_ui STATIC instance.cpp face_widget.cpp host_keys.cpp main_window.cpp program_memory_window.cpp stack_window.cpp paper_window.cpp modules_window.cpp memory_windows.cpp card_library_window.cpp program_library_window.cpp debugger_window.cpp link_window.cpp hp75_windows.cpp back_label_window.cpp paper_font.cpp paper_font.qrc)
+add_library(npq_ui STATIC instance.cpp settings.cpp face_widget.cpp host_keys.cpp main_window.cpp program_memory_window.cpp stack_window.cpp paper_window.cpp modules_window.cpp memory_windows.cpp card_library_window.cpp program_library_window.cpp debugger_window.cpp link_window.cpp hp75_windows.cpp back_label_window.cpp paper_font.cpp paper_font.qrc)
 target_link_libraries(npq_ui PUBLIC npq_bridge Qt6::Widgets Qt6::Network)
 target_include_directories(npq_ui PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 

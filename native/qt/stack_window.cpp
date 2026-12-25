@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+#include "settings.h"
 #include "stack_window.h"
 #include "face_widget.h"
-#include "settings.h"
 #include <QApplication>
 #include <QCheckBox>
 #include <QClipboard>
@@ -26,10 +26,6 @@
 namespace npq {
 namespace {
 QString utf8(const char *s) { return QString::fromUtf8(s ? s : ""); }
-QSettings &settings() {
-  static QSettings s(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
-  return s;
-}
 }  // namespace
 
 StackWindow::StackWindow(FaceWidget *face, QWidget *parent) : QDialog(parent), face_(face) {

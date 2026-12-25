@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+#include "settings.h"
 #include "hp75_windows.h"
 #include "face_widget.h"
-#include "settings.h"
 #include <QDir>
 #include <cstdio>
 #include <cstring>
@@ -266,10 +266,7 @@ QString Hp75LoadWindow::loadChecked(const std::function<bool(const QString &)> &
 }
 
 // ---- Tools > HP-75 HP-IL Devices ----
-static QSettings &hpilSettings() {
-  static QSettings s(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
-  return s;
-}
+static QSettings &hpilSettings() { return npq::settings(); }
 static void copyPath(char *to, const QString &from) { std::snprintf(to, NPQ_HPIL_PATH, "%s", from.toUtf8().constData()); }
 
 // What every HP-75 gets: the printer, and (with the folder of the program's data) HDRIVE1.DAT and DOSLINK's EMU_IN.DAT and EMU_OUT.DAT; the

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+#include "settings.h"
 #include "main_window.h"
 #include "face_widget.h"
 #include "host_keys.h"
-#include "settings.h"
 #include "program_memory_window.h"
 #include "stack_window.h"
 #include "back_label_window.h"
@@ -74,10 +74,6 @@ void splitShortcut(const QString &label, QString *text, QKeySequence *shortcut) 
 // compositor that ignores the size set from here looks like).
 int debugResize() { return qEnvironmentVariableIntValue("NPQ_DEBUG_RESIZE"); }
 
-QSettings &settings() {
-  static QSettings s(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
-  return s;
-}
 }  // namespace
 
 MainWindow::MainWindow(const QString &facesRoot, QWidget *parent)
@@ -110,7 +106,12 @@ MainWindow::MainWindow(const QString &facesRoot, QWidget *parent)
   connect(&autosaveAgain_, &QTimer::timeout, this, &MainWindow::autosaveDue);
   autosaveTimer_.start();
   // Read now: what this session puts aside is for the next start.
-  QTimer::singleShot(0, this, [this, kept = takeKept()] { if (!kept.isEmpty()) notice(tr("Saved Calculator Kept"), kept); });
+  QTimer::singleShot(0, this, [this, kept = takeKept()] {
+    static bool told = false;
+    if (const QString text = settingsNotice(); !told && !text.isEmpty()) notice(tr("Settings"), text, true);
+    told = true;
+    if (!kept.isEmpty()) notice(tr("Saved Calculator Kept"), kept);
+  });
   clock_.start();
   timer_.start(16);
   connect(face_, &FaceWidget::contextMenuAt, this, [this](const QPoint &at) { showMenusAt(at); });
@@ -243,10 +244,39 @@ QString MainWindow::savedStatePath(const QString &model) const {
 }
 
 // Auto Save On Exit: the open calculator's state is kept per model and comes back when that model is opened.
-void MainWindow::saveOnExit() {
-  if (!face_->app() || !option(NPQ_OPT_EXIT_SAVE)) return;
+bool MainWindow::saveOnExit() {
+  if (!face_->app() || !option(NPQ_OPT_EXIT_SAVE)) return true;
   const QString model = QString::fromUtf8(npq_model(face_->app()));
-  saveUnder(companion_ ? companionPath(model) : savedStatePath(model), false);
+  return saveUnder(companion_ ? companionPath(model) : savedStatePath(model), false);
+}
+
+// Closing the window: false when Auto Save On Exit cannot write its file and the user does not close without it.
+bool MainWindow::stateMayGo() {
+  if (stateAsking_) return false;
+  while (!saveOnExit()) {
+    npq_app *const a = face_->app();
+    const QString model = QString::fromUtf8(npq_model(a));
+    QMessageBox box(QMessageBox::Warning, tr("Auto Save On Exit"),
+                    tr("The HP-%1 cannot be saved in %2. Check the folder and the free space.\n\n"
+                       "If you close without saving, its programs and data are lost.")
+                      .arg(model.toUpper(), QDir::toNativeSeparators(QFileInfo(companion_ ? companionPath(model) : savedStatePath(model)).absolutePath())),
+                    QMessageBox::NoButton, this);
+    box.setObjectName("exitSaveAsk");
+    QPushButton *again = box.addButton(tr("Try Again"), QMessageBox::AcceptRole);
+    QPushButton *other = box.addButton(tr("Save As..."), QMessageBox::ActionRole);
+    QPushButton *without = box.addButton(tr("Close Without Saving"), QMessageBox::DestructiveRole);
+    QPushButton *stay = box.addButton(QMessageBox::Cancel);
+    box.setDefaultButton(stay);
+    box.setEscapeButton(stay);
+    stateAsking_ = true;
+    box.exec();
+    const bool saved = box.clickedButton() == other && face_->app() == a && saveStateAs();
+    stateAsking_ = false;
+    if (face_->app() != a || ended_) return false;
+    if (saved || box.clickedButton() == without) return true;
+    if (box.clickedButton() != again && box.clickedButton() != other) return false;
+  }
+  return true;
 }
 
 // The only place that writes a calculator's own files. A calculator that was started new leaves what was saved before under
@@ -563,7 +593,7 @@ void MainWindow::keepForExit() {
 void MainWindow::closeEvent(QCloseEvent *e) {
   // The user closes it, not the end of the session (its close can come soon after it asked) or a signal: only then is there someone to ask.
   const bool ending = sessionEndAt_ >= 0 && clock_.elapsed() - sessionEndAt_ < 30000;
-  if ((e->spontaneous() || exitAsked_) && !ending && !paperMayGo() && !ended_) {
+  if ((e->spontaneous() || exitAsked_) && !ending && !(paperMayGo() && stateMayGo()) && !ended_) {
     exitAsked_ = false;
     e->ignore();
     return;
@@ -2541,13 +2571,14 @@ void MainWindow::openCalculatorDialog() {
   if (!path.isEmpty()) openDocument(path);
 }
 
-void MainWindow::saveStateAs() {
-  if (!face_->app()) return;
+bool MainWindow::saveStateAs() {
+  if (!face_->app()) return false;
   QString path = QFileDialog::getSaveFileName(this, tr("Save State As"), QString(), tr("Nonpareil state (*.nst)"));
-  if (path.isEmpty()) return;
+  if (path.isEmpty()) return false;
   if (!path.endsWith(".nst", Qt::CaseInsensitive)) path += ".nst";
-  if (!npq_state_save(face_->app(), path.toUtf8().constData()))
-    error(tr("Save State"), tr("Cannot save the state. Check the path and the free space. The previous state file is kept."));
+  if (npq_state_save(face_->app(), path.toUtf8().constData())) return true;
+  error(tr("Save State"), tr("Cannot save the state. Check the path and the free space. The previous state file is kept."));
+  return false;
 }
 
 void MainWindow::openState() {

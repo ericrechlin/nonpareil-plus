@@ -12,6 +12,7 @@ extern "C" {
 #include "back_label_window.h"
 #include "program_memory_window.h"
 #include "stack_window.h"
+#include "settings.h"
 #include <functional>
 #include <QAction>
 #include <QCheckBox>
@@ -39,6 +40,7 @@ extern "C" {
 #include <QPushButton>
 #include <csignal>
 #include <sys/resource.h>
+#include <unistd.h>
 #include <cstring>
 #include <memory>
 #include <QMimeData>
@@ -183,7 +185,7 @@ static QString thirty5Path(size_t count) {
 }
 static void checkProportions(const QString &root, const QString &thirty5) {
   std::printf("proportions on the '%s' platform\n", qPrintable(QGuiApplication::platformName()));
-  QSettings(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").setValue("proportions", true);
+  npq::settings().setValue("proportions", true);
   for (int inEvent = 1; inEvent >= 0; inEvent--) {
     npq::MainWindow rw(root);
     rw.show();
@@ -223,7 +225,7 @@ static void checkProportions(const QString &root, const QString &thirty5) {
 // Free resizing (Keep Proportions off, an adaptive face): the face is drawn at the window's own size, so it stays sharp, and the
 // window keeps the size it was dragged to; holding Ctrl, or Keep Proportions on without it, snaps to the face's proportions.
 static void checkFreeResize(const QString &root, const QString &adaptive) {
-  QSettings(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").setValue("proportions", false);
+  npq::settings().setValue("proportions", false);
   npq::MainWindow w(root);
   w.show();
   w.openDocument(adaptive);
@@ -249,7 +251,7 @@ static void checkFreeResize(const QString &root, const QString &adaptive) {
   const double want = double(design.width()) / design.height();
   CHECK(std::abs(double(w.face()->width()) / w.face()->height() - want) < 0.02, "Ctrl with Keep Proportions off: the face is %dx%d, not %.3f", w.face()->width(), w.face()->height(), want);
   // Keep Proportions on: proportional, and Ctrl switches it off.
-  QSettings(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").setValue("proportions", true);
+  npq::settings().setValue("proportions", true);
   w.setCtrlForTest(0);
   w.resize(760, 420);
   settle(400);
@@ -258,7 +260,7 @@ static void checkFreeResize(const QString &root, const QString &adaptive) {
   w.resize(560, 700);
   settle(400);
   CHECK(w.size() == QSize(560, 700), "Keep Proportions on with Ctrl: dragged to 560x700, the window is %dx%d", w.width(), w.height());
-  QSettings(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").setValue("proportions", false);
+  npq::settings().setValue("proportions", false);
 }
 
 // Linux test 7 feedback on the window: the Search label, Rotate offered only where the face turns, the zoom a variant keeps, the zoom list
@@ -1089,7 +1091,7 @@ static void checkKept(const QString &root) {
   if (p15.isEmpty() || p35.isEmpty() || p97.isEmpty() || p41.isEmpty()) return;
   QTemporaryDir files;
   {
-    QSettings prefs(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+    QSettings &prefs = npq::settings();
     for (const char *key : {"shownOrientation/15c", "orientationLock/15c", "compact/15c", "variant/15c", "keymapLabels/15c", "magnify/15c L",
                             "magnify/15c P", "recent"}) prefs.remove(key);
   }
@@ -1301,7 +1303,7 @@ static void checkKept(const QString &root) {
     }
     // The user's own files, gone too: one with the name of ours, and one in a folder of the same name.
     const QStringList own = {files.path() + "/mine/97.kml", files.path() + "/faceplates/" + inside(p97)};
-    QSettings prefs(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+    QSettings &prefs = npq::settings();
     prefs.setValue("recent", QStringList{folders[0] + "/" + inside(p35), own[0], folders[1] + "/" + inside(p97), own[1],
                                          folders[0] + "/" + inside(p97), folders[1] + "/" + inside(p35)});
     prefs.setValue("last", folders[1] + "/" + inside(p97));
@@ -1658,6 +1660,135 @@ static void checkNotRestored(const QString &root) {
   QFile::remove(autosaved);
 }
 
+// Auto Save On Exit that cannot write its file says so, and the window stays.
+static void checkExitSaveFails(const QString &root) {
+  const QString p25 = catalogPath("/25/25.kml");
+  npq::MainWindow w(root);
+  w.show();
+  const bool was = w.option(NPQ_OPT_EXIT_SAVE), autosaveWas = w.option(NPQ_OPT_AUTOSAVE);
+  w.setOption(NPQ_OPT_EXIT_SAVE, false);
+  w.setOption(NPQ_OPT_AUTOSAVE, false);
+  CHECK(!p25.isEmpty() && w.openDocument(p25), "no HP-25");
+  w.setOption(NPQ_OPT_EXIT_SAVE, true);
+  const QString folder = QFileInfo(w.savedStatePath("25")).absolutePath();
+  int asked = 0;
+  QString text, button;
+  QTimer timer;
+  QObject::connect(&timer, &QTimer::timeout, [&] {
+    auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+    if (!box || box->objectName() != "exitSaveAsk") return;
+    asked++;
+    text = box->text();
+    for (QAbstractButton *b : box->buttons()) if (b->text().remove('&') == button) { b->click(); return; }
+    box->close();
+  });
+  timer.start(20);
+  const auto close = [&](const QString &choose) {   // the user's own closing: File > Exit
+    button = choose;
+    asked = 0;
+    g_expectAsk = true;
+    for (QAction *a : w.findChildren<QAction *>()) if (a->text() == "E&xit") { a->trigger(); break; }
+    g_expectAsk = false;
+    QApplication::processEvents();
+    return asked;
+  };
+  QDir().mkpath(folder);
+  CHECK(QDir().rename(folder, folder + "-aside"), "cannot move the folder of the exit save");
+  { QFile block(folder); CHECK(block.open(QIODevice::WriteOnly), "cannot block the folder of the exit save"); }
+  CHECK(close("Cancel") == 1 && w.isVisible(), "the save failed: %d questions, the window is %s", asked, w.isVisible() ? "open" : "closed");
+  CHECK(text.contains(QDir::toNativeSeparators(folder)), "the message does not name the folder: '%s'", qPrintable(text));
+  CHECK(close("Close Without Saving") == 1 && !w.isVisible(), "Close Without Saving: %d questions, the window is %s", asked, w.isVisible() ? "open" : "closed");
+  w.show();
+  CHECK(QFile::remove(folder) && QDir().rename(folder + "-aside", folder), "cannot bring the folder back");
+  CHECK(close("Cancel") == 0 && !w.isVisible() && QFileInfo::exists(w.savedStatePath("25")), "a question although the save works, or no save");
+  QFile::remove(w.savedStatePath("25"));
+  w.setOption(NPQ_OPT_EXIT_SAVE, was);
+  w.setOption(NPQ_OPT_AUTOSAVE, autosaveWas);
+}
+
+// The settings are whole after a full disk, those of version 1.0 are all there, and a damaged file is said and kept.
+static void checkSettingsFile() {
+#ifdef Q_OS_MACOS   // there the store is QSettings' own
+  std::printf("left out on macOS: a full disk and damaged settings, which the program looks after on Linux only\n");
+  return;
+#endif
+  QSettings &s = npq::settings();
+  const auto bytes = [](const QString &path) { QFile f(path); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
+  s.setValue("test/filler", QString(5000, 'x'));
+  s.sync();
+  const QByteArray good = bytes(s.fileName());
+  CHECK(good.size() > 5000, "the settings are not written: %d bytes", int(good.size()));
+  struct rlimit was;
+  getrlimit(RLIMIT_FSIZE, &was);
+  const struct rlimit small = {1000, was.rlim_max};   // enough for Qt's lock file
+  const auto signalWas = std::signal(SIGXFSZ, SIG_IGN);
+  setrlimit(RLIMIT_FSIZE, &small);
+  s.setValue("test/more", 1);
+  s.sync();
+  setrlimit(RLIMIT_FSIZE, &was);
+  std::signal(SIGXFSZ, signalWas);
+  CHECK(bytes(s.fileName()) == good, "a full disk left %d bytes of the settings' %d", int(bytes(s.fileName()).size()), int(good.size()));
+  s.setValue("test/more", 2);
+  s.sync();
+  CHECK(bytes(s.fileName()).contains("\nmore=2\n"), "the settings are not written once there is room again");
+  s.remove("test");
+  // Another process, with a configuration of its own, that changes one setting.
+  QTemporaryDir home;
+  const QString folder = home.path() + "/nonpareil-plus", conf = folder + "/nonpareil-plus.conf";
+  QDir().mkpath(folder);
+  const auto write = [&](const QByteArray &text) { QFile f(conf); return f.open(QIODevice::WriteOnly | QIODevice::Truncate) && f.write(text) == text.size(); };
+  const auto start = [&] {
+    QProcess p;
+    QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+    env.insert("XDG_CONFIG_HOME", home.path());
+    env.insert("TMPDIR", home.path() + "/no-such-folder");   // only the folder of the settings counts
+    p.setProcessEnvironment(env);
+    p.start(QCoreApplication::applicationFilePath(), {"--settings"});
+    p.waitForFinished(20000);
+    return p.readAllStandardOutput();
+  };
+  const auto all = [](const QString &path) {   // as version 1.0 reads them
+    const QSettings plain(path, QSettings::NativeFormat);
+    QMap<QString, QVariant> map;
+    for (const QString &key : plain.allKeys()) if (!key.startsWith("test/")) map[key] = plain.value(key);
+    return map;
+  };
+  QByteArray first = start(), second = start();
+  std::printf("without settings: %s%s", first.constData(), second.constData());
+  CHECK(first == "start 1\n" && second == "start 2, read true 0.5 one a|b -\n", "without settings");
+  CHECK(QDir(folder).entryList(QDir::AllEntries | QDir::Hidden | QDir::NoDotAndDotDot) == QStringList{"nonpareil-plus.conf"}, "something is left beside the settings");
+  const QString fixture = QString(NP_SOURCE_DIR) + "/tests/fixtures/settings-1.0.conf";   // written by the released version 1.0
+  const QByteArray released = bytes(fixture);
+  const auto expected = all(fixture);
+  CHECK(expected.size() == 36 && expected["window/geometry"].toByteArray().size() == 66 && expected["recent"].toStringList().size() == 4 &&
+        expected["hp75/HpilDisc1"].toString() == "/home/user/a disc, one;two.dat", "the settings of version 1.0: %d", int(expected.size()));
+  CHECK(write(released), "not written");
+  for (int i = 1; i <= 2; i++) {
+    const QByteArray said = start();
+    CHECK(said == (i == 1 ? first : second), "start %d with the settings of version 1.0: '%s'", i, said.constData());
+    const auto now = all(conf);
+    for (auto k = expected.begin(); k != expected.end(); ++k)
+      CHECK(now.contains(k.key()) && now[k.key()] == k.value(), "start %d changed the setting %s", i, qPrintable(k.key()));
+    CHECK(now.size() == expected.size(), "start %d: %d settings, not %d", i, int(now.size()), int(expected.size()));
+  }
+  const QByteArray bad = "no settings\n";
+  if (geteuid()) {   // a folder that cannot be written: the damaged file stays as it is
+    CHECK(write(bad) && QFile::setPermissions(folder, QFile::ReadOwner | QFile::ExeOwner), "no folder without writing");
+    const QByteArray said = start();
+    CHECK(said.contains("NOTICE") && said.contains("not saved as long as") && bytes(conf) == bad, "damaged and not renamed: '%s'", said.constData());
+    QFile::setPermissions(folder, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+  } else std::printf("not run, as root every folder can be written: damaged settings that cannot be renamed\n");
+  CHECK(write(bad), "not written");
+  QByteArray said = start();
+  const QStringList aside = QDir(folder).entryList({"nonpareil-plus-damaged-*.conf"}, QDir::Files);
+  CHECK(said.contains("NOTICE") && said.endsWith("start 1\n") && aside.size() == 1 && bytes(folder + "/" + aside.value(0)) == bad, "damaged: '%s'", said.constData());
+  CHECK(start() == second, "said again, or not written after a damaged file");
+  CHECK(write(QByteArray()), "not written");
+  said = start();
+  CHECK(said.contains("NOTICE") && said.contains("empty") && said.endsWith("start 1\n"), "settings that version 1.0 left empty: '%s'", said.constData());
+  CHECK(start() == second, "said again, or not written after an empty file");
+}
+
 // A calculator that is started new never replaces what was saved before: that is renamed, and stays.
 static void checkFreshStart(const QString &root) {
   const QString p25 = catalogPath("/25/25.kml"), p35 = catalogPath("/35/35.kml");
@@ -1665,7 +1796,7 @@ static void checkFreshStart(const QString &root) {
   if (p25.isEmpty() || p35.isEmpty()) return;
   const auto bytes = [](const QString &path) { QFile f(path); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
   npq::MainWindow was(root);
-  QSettings conf(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+  QSettings &conf = npq::settings();
   const unsigned bits[] = {NPQ_OPT_AUTOSAVE, NPQ_OPT_EXIT_SAVE, NPQ_OPT_KNOWN_FRESH, NPQ_OPT_KNOWN_RESUME};
   bool before[4];
   for (int i = 0; i < 4; i++) before[i] = was.option(bits[i]);
@@ -2172,7 +2303,7 @@ static void checkComplexRegisters(const QString &root) {
   QFile::remove(w.savedStatePath("15c"));   // a state left by an earlier section would come back mid-entry
   QFile::remove(w.autosavePath("15c"));
   {   // the face as a new user sees it: an earlier section may have left it rotated or compact, and the ON key is where the portrait face has it
-    QSettings prefs(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+    QSettings &prefs = npq::settings();
     for (const char *key : {"shownOrientation/15c", "orientationLock/15c", "compact/15c", "variant/15c"}) prefs.remove(key);
   }
   w.openDocument(path);
@@ -2648,7 +2779,7 @@ static void checkProgramMemoryFollows(const QString &root) {
 }
 
 static void checkWindowItems(const QString &root, const QString &fifteen, const QString &adaptive, const QString &thirty5) {
-  QSettings settings(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+  QSettings &settings = npq::settings();
   QElapsedTimer t;
   const auto settle = [&](int ms) { t.restart(); while (t.elapsed() < ms) { QApplication::processEvents(); QThread::msleep(5); } };
   {   // The Card Library's search label has no stray ampersand.
@@ -2864,6 +2995,25 @@ static void checkWindowItems(const QString &root, const QString &fifteen, const 
 }
 
 int main(int argc, char **argv) {
+  if (argc == 2 && QString(argv[1]) == "--settings") {   // checkSettingsFile's other process
+    const QString notice = npq::settingsNotice();
+    QSettings &s = npq::settings();
+    if (!notice.isEmpty()) std::printf("NOTICE %s\n", qPrintable(notice));
+    s.setValue("test/starts", s.value("test/starts", 0).toInt() + 1);
+    std::printf("start %d", s.value("test/starts").toInt());
+    if (s.contains("test/switch"))
+      std::printf(", read %s %s %s %s %s", qPrintable(s.value("test/switch").toString()), qPrintable(s.value("test/number").toString()),
+                  qPrintable(s.value("test/one").toStringList().join('|')), qPrintable(s.value("test/two").toStringList().join('|')),
+                  s.contains("test/none") && s.value("test/none").toStringList().isEmpty() ? "-" : "?");
+    std::printf("\n");
+    s.setValue("test/switch", true);
+    s.setValue("test/number", 0.5);
+    s.setValue("test/one", QStringList{"one"});
+    s.setValue("test/two", QStringList{"a", "b"});
+    s.setValue("test/none", QStringList());
+    s.sync();
+    return 0;
+  }
   QTemporaryDir home;   // the settings and the state file go here, never into the user's own configuration
   qputenv("HOME", home.path().toUtf8());
   qputenv("CFFIXED_USER_HOME", home.path().toUtf8());
@@ -2884,7 +3034,7 @@ int main(int argc, char **argv) {
   QTimer modalGuard;
   QObject::connect(&modalGuard, &QTimer::timeout, [] {
     if (QWidget *m = QApplication::activeModalWidget()) {
-      if ((m->objectName() == "resumeAsk" || m->objectName() == "recentGone" || m->objectName() == "paperAsk" || qobject_cast<QFileDialog *>(m)) && g_expectAsk) return;   // a question its test answers
+      if ((m->objectName() == "resumeAsk" || m->objectName() == "recentGone" || m->objectName() == "paperAsk" || m->objectName() == "exitSaveAsk" || qobject_cast<QFileDialog *>(m)) && g_expectAsk) return;   // a question its test answers
       if (g_expectSettings) return;   // File > Settings: its test closes it
       QString text;
       if (auto *box = qobject_cast<QMessageBox *>(m)) text = box->windowTitle() + ": " + box->text();
@@ -2895,7 +3045,7 @@ int main(int argc, char **argv) {
   modalGuard.start(200);
   const QString root = QDir(argv[1]).absolutePath();
   {   // Choose Calculator resumes a saved state without asking, unless a section says otherwise (the default is to ask, as on Windows)
-    QSettings prefs(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+    QSettings &prefs = npq::settings();
     prefs.setValue(QString("options/%1").arg(NPQ_OPT_KNOWN_RESUME), true);
   }
   if (!QFileInfo::exists(root + "/models.json")) {   // the prepared calculators are a build product (prepared-assets)
@@ -2916,6 +3066,12 @@ int main(int argc, char **argv) {
   }
   if (argc > 2 && QString(argv[2]) == "--only-two") {
     checkTwoWindows(root);
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
+  if (argc > 2 && QString(argv[2]) == "--only-settings-file") {
+    checkSettingsFile();
+    checkExitSaveFails(root);
     std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
     return failures ? 1 : 0;
   }
@@ -3364,7 +3520,7 @@ int main(int argc, char **argv) {
             const QRect box = f->faceRect(), all(QPoint(0, 0), f->size());
             const QSize shown = f->image().size();
             CHECK(all.contains(box), "%s: the face (%d,%d %dx%d) is not inside the window %dx%d", qPrintable(what), box.x(), box.y(), box.width(), box.height(), f->width(), f->height());
-            const bool keeps = QSettings(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").value("proportions", false).toBool() && boxed;
+            const bool keeps = npq::settings().value("proportions", false).toBool() && boxed;
             if (npq_adaptive(f->app()) && !keeps) {   // Keep Proportions is off here: the face fills the window, with no margin, as on Windows
               CHECK(box == all, "%s: an adaptive face with Keep Proportions off does not fill the window (%d,%d %dx%d in %dx%d)", qPrintable(what), box.x(), box.y(), box.width(), box.height(), f->width(), f->height());
             } else {   // a bitmap face, or an adaptive one kept in its proportions: as large as fits, in the design's proportions
@@ -3733,7 +3889,7 @@ int main(int argc, char **argv) {
         if (dm) {
           dm->trigger();
           run(pm.face(), 0.2);
-          QSettings remembered(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+          QSettings &remembered = npq::settings();
           CHECK(remembered.value("variant/15c").toString() == "15c-dmstyle", "the variant was not remembered: '%s'",
                 qPrintable(remembered.value("variant/15c").toString()));
           emit variant->menu()->aboutToShow();
@@ -3809,7 +3965,7 @@ int main(int argc, char **argv) {
     }
     // The orientation last shown comes back per calculator: turned with Rotate, another calculator opened, and back.
     {
-      QSettings kept(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+      QSettings &kept = npq::settings();
       kept.remove("shownOrientation/15c");
       kept.remove("orientationLock/15c");
       kept.sync();
@@ -4759,8 +4915,8 @@ int main(int argc, char **argv) {
           // The drop-down is HP's modules and the most recent third-party ones, not every bundled module; Browse Modules... opens the
           // browser, which lists them all.
           {
-            QSettings(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").remove("modules/recents");
-            QSettings store(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+            QSettings().remove("modules/recents");
+            QSettings &store = npq::settings();
             store.remove("modules/recents");
             mw->refresh();
             const int hpOnly = mw->choiceCount(1);
@@ -5000,6 +5156,8 @@ int main(int argc, char **argv) {
   checkLeftOut(root);
   checkNotRestored(root);
   checkOpenOwnState(root);
+  checkSettingsFile();
+  checkExitSaveFails(root);
   checkFreshStart(root);
   checkReplacedState(root);
   checkHpilDevices(root);

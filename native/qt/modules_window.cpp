@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+#include "settings.h"
 #include "modules_window.h"
 #include "face_widget.h"
-#include "settings.h"
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QHeaderView>
@@ -14,10 +14,7 @@
 
 namespace npq {
 namespace {
-QSettings &store() {
-  static QSettings s(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
-  return s;
-}
+QSettings &store() { return npq::settings(); }
 }  // namespace
 
 ModuleBrowser::ModuleBrowser(QWidget *parent) : QDialog(parent) {

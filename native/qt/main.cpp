@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Nonpareil+ for Linux and macOS: the Qt 6 front end. Usage: nonpareil-plus [calculator | calculator.kml | state.nst | configuration.lod]
+#include "settings.h"
 #include "instance.h"
 #include "main_window.h"
 #include <QApplication>
@@ -14,7 +15,6 @@
 #include <csignal>
 #include <unistd.h>
 #include "qt_bridge.h"
-#include "settings.h"
 
 // Where the faceplates are: next to the program, in the install's share folder, or the build tree's.
 static QString findFaces() {
@@ -76,7 +76,7 @@ int main(int argc, char **argv) {
   parser.process(app);
   const QString root = parser.isSet(faces) ? parser.value(faces) : findFaces();
   // Single Instance, or Single Instance per Calculator (Settings): hand this launch to a window that is running, as on Windows.
-  QSettings prefs(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus");
+  QSettings &prefs = npq::settings();
   const bool single = prefs.value(QString("options/%1").arg(NPQ_OPT_SINGLE), false).toBool();
   const bool perModel = prefs.value(QString("options/%1").arg(NPQ_OPT_SINGLE_MODEL), false).toBool();
   QString target;
@@ -97,7 +97,7 @@ int main(int argc, char **argv) {
     if (npq::handOverLaunch(single, perModel, target, QString::fromUtf8(id))) return 0;
   }
   npq::MainWindow window(root);
-  window.setSoundEnabled(!parser.isSet(quiet) && QSettings(npq::settingsFormat(), QSettings::UserScope, "nonpareil-plus", "nonpareil-plus").value("sound", true).toBool());
+  window.setSoundEnabled(!parser.isSet(quiet) && npq::settings().value("sound", true).toBool());
   QStringList args = parser.positionalArguments();
   if (parser.isSet(model)) args.prepend(parser.value(model));
   if (!args.isEmpty()) {

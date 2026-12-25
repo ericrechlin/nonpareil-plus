@@ -121,6 +121,8 @@ public:
   void toggleMagnify();
   QString paperPath(const QString &model) const;   // where a model's printed paper is kept between sessions
   bool keepPaper(bool tell = true);                 // write the open calculator's paper there now; tell: say so once when it cannot; false: it would be lost
+  bool stateMayGo();                                // the same for the save of Auto Save On Exit
+  bool stateAsking_ = false;
   bool paperMayGo();                                // before the calculator is closed or changed: asks when its paper cannot be written; false: stay
   void refreshModelMenus();   // every menu mark that belongs to the open calculator, read from it now
   QAction *compactAction() const { return compact_; }
@@ -159,7 +161,7 @@ public:
   bool option(unsigned bit) const;               // a Settings check box (NPQ_OPT_*)
   void setOption(unsigned bit, bool on);
   QString savedStatePath(const QString &model) const;   // where Auto Save On Exit keeps a model's state
-  void saveOnExit();
+  bool saveOnExit();   // false: it could not be written
   static QString saveName(const QString &path, const QString &chosenType);   // a save dialog's name, with the chosen type's extension when it has none; empty: not to be saved
   static bool mayReplace(const QString &path);   // asks when the file exists; false: keep it
   void sessionEnds();                          // keeps the same at the end of the session, and nothing is asked on the way out
@@ -211,7 +213,7 @@ private:
   void snapToProportions();   // the window takes the face's proportions once a drag has ended
   void showMenusAt(const QPoint &global);
   void openCalculatorDialog();
-  void saveStateAs();
+  bool saveStateAs();
   void newHp41Session();
   void importV41();
   void exportV41();

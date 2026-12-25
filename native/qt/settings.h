@@ -1,15 +1,14 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
-// One settings store for the Qt front end. Linux keeps QSettings' native INI file.
-// macOS NativeFormat goes through cfprefsd and ignores HOME, so the store is an INI file too.
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+// The program's settings, nonpareil-plus.conf in the user's configuration folder.
 #pragma once
-#include <QSettings>
+
+#include <QString>
+
+class QSettings;
 
 namespace npq {
-inline QSettings::Format settingsFormat() {
-#ifdef Q_OS_MACOS
-  return QSettings::IniFormat;
-#else
-  return QSettings::NativeFormat;
-#endif
-}
+
+QSettings &settings();
+QString settingsNotice();   // what to say at the start when the file was empty or damaged; empty otherwise
+
 }  // namespace npq
