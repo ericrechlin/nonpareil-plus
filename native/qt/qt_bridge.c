@@ -20,6 +20,7 @@
 #include "../win32_paste.h"
 #include "../paper_render.h"
 #include "../paper_text.h"
+#include "../headless.h"
 #include "../hp41_ports.h"
 #include "../hp41_power.h"
 #include "../module_info.h"
@@ -1870,6 +1871,19 @@ void npq_catalog_names(char *out, size_t size) {
     if (n < 0 || (size_t)n >= size - used) break;
     used += (size_t)n;
   }
+}
+
+bool npq_headless_requested(int argc, char *const *argv) { return np_headless_requested(argc, argv); }
+void npq_headless_usage(void) { np_headless_usage(stdout); }
+int npq_headless_run(int argc, char *const *argv, const char *default_faces) {
+  return np_headless_run(argc, argv, default_faces);
+}
+bool npq_calculator_ready(npq_app *a, int timeout_s) { return a && np_calculator_ready(APP(a), timeout_s); }
+bool npq_mod_install(npq_app *a, const char *faces, const char *spec, char *why, size_t size) {
+  return a && np_mod_install(APP(a), faces, spec, why, size);
+}
+bool npq_program_file_load(npq_app *a, const char *path, char *message, size_t size) {
+  return a && np_program_file_load(APP(a), path, message, size);
 }
 
 const char *npq_lp_guise_label(npq_app *a) { return a ? APP(a)->guise_label : ""; }

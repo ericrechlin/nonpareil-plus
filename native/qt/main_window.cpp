@@ -34,6 +34,7 @@
 #include <QStandardPaths>
 #include <QFontDatabase>
 #include <QScreen>
+#include <cstdio>
 #include <QSaveFile>
 #include <QFormLayout>
 #include <QLineEdit>
@@ -983,6 +984,36 @@ void MainWindow::startInDebugger() {
   if (!face_->app()) return;
   if (!npq_paused(face_->app())) togglePause();   // stopped before the first instruction, like /console on Windows
   showDebugger(false);
+}
+
+bool MainWindow::loadStartup(const QStringList &mods, const QStringList &programs) {
+  npq_app *a = face_->app();
+  auto fail = [](const QString &text) {
+    std::fprintf(stderr, "nonpareil-plus: %s\n", qPrintable(text));
+    return false;
+  };
+  if (!a) {
+    if (!mods.isEmpty() || !programs.isEmpty())
+      return fail(tr("No calculator is open."));
+    return true;
+  }
+  for (const QString &mod : mods) {
+    char why[200] = "";
+    if (!npq_mod_install(a, facesRoot_.toUtf8().constData(), mod.toUtf8().constData(), why, sizeof why))
+      return fail(why[0] ? QString::fromUtf8(why) : tr("The module could not be plugged in."));
+  }
+  if ((!mods.isEmpty() || !programs.isEmpty()) && !npq_calculator_ready(a, 60))
+    return fail(tr("The calculator did not become ready."));
+  for (const QString &program : programs) {
+    char message[256] = "";
+    if (!npq_program_file_load(a, program.toUtf8().constData(), message, sizeof message))
+      return fail(message[0] ? QString::fromUtf8(message) : tr("The program could not be loaded."));
+  }
+  if (!mods.isEmpty() || !programs.isEmpty()) {
+    face_->refresh();
+    if (programMemory_ && programMemory_->isVisible()) programMemory_->refresh();
+  }
+  return true;
 }
 
 void MainWindow::dragEnterEvent(QDragEnterEvent *e) {

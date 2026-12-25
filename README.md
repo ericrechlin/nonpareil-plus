@@ -286,9 +286,31 @@ its media, independently of the surrounding controls.
 
 Install Qt 6 development files (`qt6-base-dev`) and `libpulse-dev` as well, then configure with
 `-DNP_QT=ON`; the program is `nonpareil-plus` in the build folder, next to the prepared faces
-(`build/all-calculators`, found with `--faceplates FOLDER`). `ctest -R qt-ui` runs the headless tests
+(`build/all-calculators`, found with `--faceplates FOLDER`). `ctest -R qt-ui` runs the offscreen window tests
 (`QT_QPA_PLATFORM=offscreen`). `tools/package_linux.py` makes the `.deb` and the AppImage's directory.
 The Qt front end is in `native/qt/`; it reaches the core only through `native/qt/qt_bridge.h`.
+
+`--mod PATH[:PORT]` plugs an HP-41 module and `--program PATH` loads a
+Program Memory file (an HP-41 `.raw`, or a listing on the other programmable
+models). Either flag may be repeated. Modules are plugged first, then the
+programs are loaded, so one launch can start an HP-41 with both. On their
+own they open the desktop window. With Single Instance on, a second launch
+only raises the running window. Firmware names such as `15c-192` and
+`25c-lp` open that firmware.
+
+Headless mode types keys and prints the display, with no window. Any of
+`--keys`, `--show` or `--expect` selects it. On Linux, invoke the built
+program:
+
+```sh
+nonpareil-plus 15c --faceplates build/all-calculators --keys "2 ENTER 3 +" --show
+nonpareil-plus 15c --faceplates build/all-calculators --keys "2 ENTER 3 +" --expect "5.0000"
+nonpareil-plus 41cv --faceplates build/all-calculators --mod TIME.MOD --program myprog.raw
+```
+
+`--switch N=POS` overrides a face switch; `--timeout` is in seconds. Windows
+uses the same flags with a slash: `nonpareil.exe 15c /keys "2 ENTER 3 +" /show`.
+`/console` remains the debugger.
 
 ## Build from source
 

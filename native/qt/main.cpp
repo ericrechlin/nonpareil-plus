@@ -16,12 +16,18 @@
 #include "qt_bridge.h"
 
 // Where the faceplates are: next to the program, in the install's share folder, or the build tree's.
-static QString findFaces() {
-  const QString exe = QCoreApplication::applicationDirPath();
+static QString findFacesBeside(const QString &exe) {
   const QStringList roots = {exe + "/faceplates", exe + "/all-calculators", exe + "/../share/nonpareil-plus/faceplates",
                              exe + "/../faceplates", exe + "/../all-calculators"};
   for (const QString &r : roots)
     if (QFileInfo(r).isDir()) return QDir::cleanPath(r);
+  return QString();
+}
+static QString findFaces() { return findFacesBeside(QCoreApplication::applicationDirPath()); }
+static QString facesFromArgs(int argc, char **argv) {
+  for (int i = 1; i + 1 < argc; i++)
+    if (!std::strcmp(argv[i], "-f") || !std::strcmp(argv[i], "--faceplates") || !std::strcmp(argv[i], "/faceplates"))
+      return QString::fromLocal8Bit(argv[i + 1]);
   return QString();
 }
 
@@ -34,6 +40,12 @@ static void endSignal(int) {
 }
 
 int main(int argc, char **argv) {
+  if (npq_headless_requested(argc, argv)) {
+    QString faces = facesFromArgs(argc, argv);
+    if (faces.isEmpty()) faces = findFacesBeside(QFileInfo(QString::fromLocal8Bit(argv[0])).absolutePath());
+    QByteArray root = faces.toLocal8Bit();
+    return npq_headless_run(argc, argv, root.isEmpty() ? nullptr : root.constData());
+  }
   // In a Wayland session run as a Wayland client, not through XWayland: a translucent window and its resizing behave
   // properly only there. Without the Wayland plugin Qt falls back to X11 (the list names the second choice).
   if (qEnvironmentVariableIsEmpty("QT_QPA_PLATFORM") && !qEnvironmentVariableIsEmpty("WAYLAND_DISPLAY"))
@@ -64,6 +76,20 @@ int main(int argc, char **argv) {
   parser.addOption(debugPacs);
   QCommandLineOption faces({"f", "faceplates"}, "The folder with the calculators.", "folder");
   QCommandLineOption quiet("no-sound", "Do not open the sound device.");
+  QCommandLineOption startupMod("mod", "Plug an HP-41 module (PATH or PATH:PORT).", "path");
+  QCommandLineOption startupProgram("program", "Load a program file (HP-41 .raw, or a Program Memory listing).", "path");
+  QCommandLineOption headlessSwitch("switch", "Headless: set switch N to position POS.", "n=pos");
+  QCommandLineOption headlessKeys("keys", "Headless: press these keys, then quit.", "keys");
+  QCommandLineOption headlessShow("show", "Headless: print the display and quit.");
+  QCommandLineOption headlessExpect("expect", "Headless: fail unless the display matches.", "text");
+  QCommandLineOption headlessTimeout("timeout", "Headless: seconds to wait for the calculator.", "seconds");
+  parser.addOption(startupMod);
+  parser.addOption(startupProgram);
+  parser.addOption(headlessSwitch);
+  parser.addOption(headlessKeys);
+  parser.addOption(headlessShow);
+  parser.addOption(headlessExpect);
+  parser.addOption(headlessTimeout);
   QCommandLineOption shot("screenshot", "Save the window as a PNG after a moment and quit (for tests).", "png");
   QCommandLineOption shotAfter("screenshot-after", "Milliseconds to wait before the screenshot (default 600).", "ms", "600");
   parser.addOption(shot);
@@ -118,6 +144,8 @@ int main(int argc, char **argv) {
     window.openLastOrDefault();
   }
   window.setDebugPacs(parser.isSet(debugPacs));
+  if (!window.loadStartup(parser.values(startupMod), parser.values(startupProgram)))
+    return 2;
   window.show();
   if (parser.isSet(console)) window.startInDebugger();
   if (pipe(endPipe) == 0) {
