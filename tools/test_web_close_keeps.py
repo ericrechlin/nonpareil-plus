@@ -118,6 +118,30 @@ def paper(check, name, browser, base, output):
     page.context.close()
 
 
+def dropped(check, name, browser, base):
+    """The browser drops the page's connections to its storage without an event."""
+    page = new_page(browser, base)
+    page.context.add_init_script("""{ window.connections = []; const open = IDBFactory.prototype.open;
+      IDBFactory.prototype.open = function (...args) { const request = open.apply(this, args);
+        request.addEventListener('success', () => window.connections.push(request.result)); return request; }; }""")
+    page.reload()
+    page.wait_for_function('window.nonpareilTest && window.nonpareilTest.currentModel', timeout=90000)
+    printer = Printer(page, base, '97')
+    page.wait_for_timeout(1000)
+    for line in 1, 2:
+        before = printer.lines()
+        printer.key(-14)
+        until(page, lambda: printer.lines() > before, 8, 20)
+        page.wait_for_timeout(3000)
+        if line == 1:
+            closed = page.evaluate('connections.map(db => db.close()).length')
+    printed = tape(page)
+    page = leave(page, base, '97', 0, 'reload')
+    check(f'{name}: HP-97, a line printed after the browser dropped its storage connection: it is on the paper',
+          closed and printed and tape(page) == printed, (closed, len(printed) // 168, len(tape(page)) // 168))
+    page.context.close()
+
+
 def released(check, name, browser, base):
     """The records as version 1.0 wrote them, put into the store where it kept them."""
     with zipfile.ZipFile(FIXTURE) as states:
@@ -147,6 +171,7 @@ def main():
             with launch() as browser:
                 released(check, name, browser, base)
                 paper(check, name, browser, base, args.output)
+                dropped(check, name, browser, base)
                 disc(check, name, browser, base, args.output)
     return check.finish()
 

@@ -1211,7 +1211,8 @@ function keeperFollow(id) {
 
 /* A database of the page that stays open once used. A closing page has no time left to open
  * one: a write that begins in pagehide arrives only when it is sent whole, in that moment,
- * and committed without waiting for an answer. */
+ * and committed without waiting for an answer. A browser can drop the connection without
+ * telling the page; a write or read that finds it gone is made once more on a new one. */
 function openDatabase(name, store) {
   let db = null, opening = null;
   const forget = () => { db = opening = null; };
@@ -1236,7 +1237,15 @@ function openDatabase(name, store) {
     tx.onerror = tx.onabort = () => reject(tx.error);
     if (mode === 'readwrite' && tx.commit) tx.commit();
   });
-  return (mode, action) => db ? run(mode, action) : open().then(() => run(mode, action));
+  return (mode, action) => {
+    if (!db) return open().then(() => run(mode, action));
+    const used = db;
+    return run(mode, action).catch(error => {
+      if (error?.name !== 'InvalidStateError' && error?.name !== 'UnknownError') throw error;
+      if (db === used) { forget(); used.close(); }
+      return open().then(() => run(mode, action));
+    });
+  };
 }
 /* What a calculator writes is stored once it has been still for this long; what never
  * stands still, every KEEP_BUSY_MS. */
