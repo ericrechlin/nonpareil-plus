@@ -531,6 +531,10 @@ bool sim_disassemble_runtime (sim_t        *sim,
 			      int          len);
 
 #ifdef NP_NATIVE
+/* Whether something other than running the firmware has changed this calculator since the note was last
+   cleared: a key pressed, a switch moved, a module, a register or memory written, a reset. */
+bool sim_changed(const sim_t *sim);
+void sim_set_changed(sim_t *sim, bool changed);
 /* Single-owner native hosts advance the core explicitly; no GLib thread. */
 void sim_advance(sim_t *sim, unsigned cycles);
 bool sim_has_pse(sim_t *sim);

@@ -523,6 +523,7 @@ static np_app *open_app(const char *path, const char *rom, bool bitmap_graphics)
    * says, ON, so a live switch to a skin that draws it shows it ON. */
   if (!np_lp_present(a->sim)) np_power_switch_sync(a->sim);
   sim_start(a->sim);
+  sim_set_changed(a->sim, false);
   open_error[0]=0;
   return a;
 }
@@ -579,6 +580,8 @@ bool np_state_read_checked(sim_t *sim, const char *path, const char *original,
                            np_card_slot *slot, np_card_slot *shown, void **media, xmlNode **notes);
 static bool direct_input(np_app *a);
 static bool has_paper_advance(const np_app *a);
+bool np_changed(const np_app *a) { return a && a->sim && sim_changed(a->sim); }
+void np_set_changed(np_app *a, bool changed) { if (a && a->sim) sim_set_changed(a->sim, changed); }
 bool np_reconfigure(np_app *a, bool (*load)(sim_t *, void *), void *ref) {
   if (!a || !load)
     return false;
@@ -653,6 +656,7 @@ bool np_reconfigure(np_app *a, bool (*load)(sim_t *, void *), void *ref) {
   if (running)
     sim_start(a->sim);
   a->dirty = true;
+  np_set_changed(a, true);   /* a state, a configuration or another firmware */
   return true;
 }
 typedef struct {
@@ -680,6 +684,7 @@ bool np_factory_reset(np_app *a, const char *state_path) {
   np_overlay_modules_changed(a);
   xmlFreeNode(a->listing_notes);
   a->listing_notes = NULL;
+  np_set_changed(a, false);   /* as new, and in state_path */
   return true;
 }
 
@@ -1541,10 +1546,12 @@ bool np_hp41_clock_from_host(np_app *a) {
   if (reg < 0) return false;
   uint64_t hundredths;
   if (!hp41_host_hundredths(&hundredths)) return false;
+  const bool changed = np_changed(a);   /* the time is no work of the user's */
   uint64_t bcd = 0;
   for (int shift = 0; hundredths && shift < 56; shift += 4, hundredths /= 10)
     bcd |= (hundredths % 10) << shift;
   if (!sim_write_register(a->sim, chip, reg, 0, &bcd)) return false;
+  np_set_changed(a, changed);
   /* And run it, as the ROM's SETTIME does: a Time module just plugged in can be left with
      clock A stopped (its CKAEN status bit, 6) until a later wake, which would lose that time. */
   int status = sim_find_register(a->sim, chip, (char *)"status");
@@ -1552,6 +1559,7 @@ bool np_hp41_clock_from_host(np_app *a) {
   if (status >= 0 && sim_read_register(a->sim, chip, status, 0, &bits) && !(bits & (1u << 6))) {
     bits |= 1u << 6;
     sim_write_register(a->sim, chip, status, 0, &bits);
+    np_set_changed(a, changed);
   }
   return true;
 }
@@ -2387,8 +2395,10 @@ static void hp75_auto_display(np_app *a, double seconds) {
 static void hp75_auto(np_app *a, double seconds) {
   if (!sim_running(a->sim))
     return;
+  const bool changed = np_changed(a);   /* what these type is no work of the user's */
   hp75_auto_clock(a);
   hp75_auto_display(a, seconds);
+  np_set_changed(a, changed);
 }
 static bool hp75_dot(const hp75_display_t *d, int cell, int col, int row, bool blink_on) {
   unsigned char c = (unsigned char)d->lcd[cell];

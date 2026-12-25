@@ -155,13 +155,12 @@ static void keeper_timer(ULONGLONG now) {
   char claim[96],name[64],text[300];
   snprintf(claim,sizeof claim,"keeper:%s",app->kml->model);
   if(!(keeper=np_claim_name(claim)))return;
-  companion=false;
+  companion=false;autosave_not_own=true; /* another name, perhaps with an earlier calculator of this session */
   paper_kept_app=app;paper_saved_revision=paper_kept_revision=app->paper_revision;paper_changed_at=0; /* nothing written until it prints */
   keeper_model_name(app,name,sizeof name);
   snprintf(text,sizeof text,"This window now keeps the %s's autosave and paper.",name);
   keeper_say(text);
 }
-static bool autosave_path(char *path,size_t size);
 /* WM_CLOSE with Auto Save On Exit, after the save: where a companion's went. */
 static void keeper_closing_note(HWND w) {
   char path[4096],name[64],text[4600];
@@ -285,9 +284,87 @@ static bool autosave_path(char *path,size_t size) {
   n=snprintf(path,size,"%s\\%s-%s%s.nst",folder,autosave_identity,app->kml->model,companion?".companion":"");
   return n>0&&(size_t)n<size;
 }
+/* The newest file put aside for this calculator; empty when there is none. */
+static void autosave_newest_kept(char *path,size_t size) {
+  char directory[4096],pattern[4200],newest[MAX_PATH]="";
+  WIN32_FIND_DATAA found;
+  *path=0;
+  if(!settings_directory("LOCALAPPDATA",directory,sizeof directory)||
+     snprintf(pattern,sizeof pattern,"%s\\Autosave\\%s-kept-*.nst",directory,app->kml->model)>=(int)sizeof pattern)return;
+  HANDLE find=FindFirstFileA(pattern,&found);
+  if(find==INVALID_HANDLE_VALUE)return;
+  do if(strcmp(found.cFileName,newest)>0)snprintf(newest,sizeof newest,"%s",found.cFileName);
+  while(FindNextFileA(find,&found));
+  FindClose(find);
+  if(snprintf(path,size,"%s\\Autosave\\%s",directory,newest)>=(int)size)*path=0;
+}
+/* LastState has "kept.MODEL" once something was put aside: its folder until the next start has told it, then an empty text. */
+static bool kept_noted(const char *model,const char *folder) {
+  HKEY key;char name[80];bool was;
+  if(RegCreateKeyExA(HKEY_CURRENT_USER,"Software\\NonpareilPlus\\LastState",0,NULL,0,KEY_QUERY_VALUE|KEY_SET_VALUE,NULL,&key,NULL)!=ERROR_SUCCESS)return true;
+  snprintf(name,sizeof name,"kept.%s",model);
+  was=RegQueryValueExA(key,name,NULL,NULL,NULL,NULL)==ERROR_SUCCESS;
+  if(!folder)RegDeleteValueA(key,name);
+  else if(!was)RegSetValueExA(key,name,0,REG_SZ,(const BYTE*)folder,(DWORD)strlen(folder)+1);
+  RegCloseKey(key);return was;
+}
+static bool files_equal(const char *one,const char *other) {
+  FILE *a=fopen(one,"rb"),*b=fopen(other,"rb");bool same=a&&b;int c;
+  if(same)do{c=getc(a);same=c==getc(b);}while(same&&c!=EOF);
+  if(a)fclose(a);
+  if(b)fclose(b);
+  return same;
+}
+/* Every write of the session's autosave. When the earlier file cannot be renamed nothing is written, and when the save
+   fails it gets its name back. Nothing is written either as long as nothing was done with the new calculator. */
+static bool autosave_write(const char *path,bool automatic) {
+  char kept[4200]="";bool noted=true;
+  if(autosave_not_own&&GetFileAttributesA(path)!=INVALID_FILE_ATTRIBUTES) {
+    if(!np_changed(app))return true;
+    autosave_newest_kept(kept,sizeof kept);
+    if(*kept&&files_equal(path,kept))*kept=0;
+    else {
+      char folder[4096];const char *slash=strrchr(path,'\\');SYSTEMTIME t;GetLocalTime(&t);
+      if(!slash||snprintf(folder,sizeof folder,"%.*s",(int)(slash-path),path)>=(int)sizeof folder||
+         snprintf(kept,sizeof kept,"%s\\%s-kept-%04u%02u%02u-%02u%02u%02u%03u.nst",folder,app->kml->model,
+                  t.wYear,t.wMonth,t.wDay,t.wHour,t.wMinute,t.wSecond,t.wMilliseconds)>=(int)sizeof kept)return false;
+      noted=kept_noted(app->kml->model,folder);   /* before it, for a crash in between */
+      if(!MoveFileA(path,kept)){if(!noted)kept_noted(app->kml->model,NULL);return false;}
+    }
+  }
+  if(!(automatic?np_state_save_auto(app,path):np_state_save(app,path))) {
+    if(*kept&&MoveFileA(kept,path)&&!noted)kept_noted(app->kml->model,NULL);
+    return false;
+  }
+  autosave_not_own=false;
+  return true;
+}
+/* At the start, once for each model: what was put aside. */
+static void autosave_tell_kept(HWND w) {
+  HKEY key;char models[600]="",folder[4096]="",text[5000];
+  if(RegOpenKeyExA(HKEY_CURRENT_USER,"Software\\NonpareilPlus\\LastState",0,KEY_QUERY_VALUE|KEY_SET_VALUE,&key)!=ERROR_SUCCESS)return;
+  for(DWORD i=0;;i++) {
+    char name[80],value[4096];DWORD length=sizeof name,size=sizeof value-1,type=0;
+    LONG result=RegEnumValueA(key,i,name,&length,NULL,&type,(BYTE*)value,&size);
+    if(result==ERROR_MORE_DATA)continue;
+    if(result!=ERROR_SUCCESS)break;
+    value[size]=0;
+    if(strncmp(name,"kept.",5)||type!=REG_SZ||!*value)continue;
+    RegSetValueExA(key,name,0,REG_SZ,(const BYTE*)"",1);
+    for(char *c=name;*c;c++)*c=(char)toupper((unsigned char)*c);
+    size_t n=strlen(models);
+    snprintf(models+n,sizeof models-n,"%sHP-%s",n?", ":"",name+5);
+    snprintf(folder,sizeof folder,"%s",value);
+  }
+  RegCloseKey(key);
+  if(!*models)return;
+  snprintf(text,sizeof text,"A new %s was started. What was saved before was not replaced, it is kept in:\n%s\n\n"
+           "File > Open State opens it: the files with \"-kept-\" and the time in their names.",models,folder);
+  MessageBoxA(w,text,"Saved Calculator Kept",MB_OK|MB_ICONINFORMATION);
+}
 static bool autosave_save(HWND w,bool cancellable) {
   if(!app)return true;
-  char path[4096];bool ok=(!cancellable||app->pressed==NP_NO_KEY)&&autosave_path(path,sizeof path)&&np_state_save_auto(app,path);
+  char path[4096];bool ok=(!cancellable||app->pressed==NP_NO_KEY)&&autosave_path(path,sizeof path)&&autosave_write(path,true);
   if(ok){autosave_error_shown=false;return true;}
   if(cancellable||!autosave_error_shown) {
     autosave_error_shown=true;
@@ -397,6 +474,8 @@ static bool settings_restore_state(HWND w,const char *selected_path) {
   if(!checkpoint){CloseHandle(selected);return false;}
   bool ok=false;
   if(app){np_release(app);ok=np_state_restore(app,selected_path);}
+  char own[4096];
+  if(ok&&autosave_path(own,sizeof own)&&settings_same_file(selected,own))autosave_not_own=false;
   if(!ok) {
     char why[1024]="";
     if(app)snprintf(why,sizeof why,"%s",np_state_notice());

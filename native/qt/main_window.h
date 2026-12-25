@@ -254,6 +254,12 @@ private:
   void notice(const QString &title, const QString &text, bool warning = false);
   void setStateAside(const QString &title, const QString &state, const QString &reason, bool fresh = true);   // a state that could not be restored
   QString ownStateFile(const QString &path) const;
+  bool saveUnder(const QString &path, bool automatic);
+  void savesOpened(const QString &path, const QDateTime &when);
+  QString newestKept() const;
+  QString takeKept();
+  QStringList unopened_;       // this calculator's own files that hold a state it was not opened from
+  bool stateAsked_ = false;
   bool keepReplaced(const QString &model, const QString &opening, QString *copy) const;
   void pruneReplaced(const QString &model, const QString &opened) const;
   void tellLeftOut(const QString &title);   // the message when a restore left a module out

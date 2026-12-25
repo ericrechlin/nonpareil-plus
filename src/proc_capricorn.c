@@ -768,6 +768,7 @@ void capricorn_type(sim_t *sim, int hp75_code)
   if (!r || !r->rom_ok)
     return;
   take_key_time(r);
+  sim->changed = true;
   if (r->m.deep_sleep) {   /* not queued: its gap and repeat go with it */
     r->m.key_gap = 0;
     r->m.key_repeat = 0;
@@ -796,6 +797,7 @@ void capricorn_press(sim_t *sim, int code, bool shift, bool ctl)
   if (!r || !r->rom_ok || r->m.deep_sleep || code < 0 || code > 0x7f)
     return;
   take_key_time(r);
+  sim->changed = true;
   hp75_phys_key(&r->m, code, shift, ctl);
   r->slice_left = 0;
 }

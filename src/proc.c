@@ -1042,6 +1042,7 @@ plugin_module_t *sim_install_module (sim_t *sim,
 #ifdef NP_NATIVE
   read_private_labels(module);
   sim_rambox_reconfigure(sim);
+  sim->changed = true;
 #endif
 
   return module;
@@ -1068,6 +1069,7 @@ bool sim_remove_module (sim_t *sim,
     sim_program_remove_module(sim,module);
     sim_remove_module_pages(sim,module);
     sim_record_rom_changed(sim, "Module removed");
+    sim->changed = true;
     if(module->prev)module->prev->next=module->next;else sim->first_module=module->next;
     if(module->next)module->next->prev=module->prev;else sim->last_module=module->prev;
     free(module->labels);free(module->name);free(module->path);free(module);
@@ -1732,6 +1734,12 @@ const char *sim_get_ncd_fn (sim_t *sim)
 }
 
 
+#ifdef NP_NATIVE
+bool sim_changed (const sim_t *sim) { return sim->changed; }
+void sim_set_changed (sim_t *sim, bool changed) { sim->changed = changed; }
+#endif
+
+
 void sim_event (sim_t      *sim,
 		chip_t     *chip,
 		event_id_t event,
@@ -1744,6 +1752,7 @@ void sim_event (sim_t      *sim,
   memset (& msg, 0, sizeof (sim_msg_t));
 #ifdef NP_NATIVE
   if (event == event_reset || event == event_clear_memory) sim_record_mark(sim, "Reset");
+  if (event == event_reset || event == event_clear_memory) sim->changed = true;
 #endif
   msg.cmd = CMD_EVENT;
   msg.chip = chip;
@@ -2050,7 +2059,7 @@ bool sim_write_register (sim_t   *sim,
   msg.cmd = CMD_WRITE_REGISTER;
   send_cmd_to_sim_thread (sim, (gpointer) & msg);
 #ifdef NP_NATIVE
-  if (msg.reply == OK) sim_record_mark(sim, "Register write");
+  if (msg.reply == OK) { sim_record_mark(sim, "Register write"); sim->changed = true; }
 #endif
   return (msg.reply == OK);
 }
@@ -2188,6 +2197,9 @@ bool sim_create_ram (sim_t *sim,
 		     addr_t addr,
 		     addr_t size)
 {
+#ifdef NP_NATIVE
+  sim->changed = true;
+#endif
   return sim->proc->create_ram (sim, addr, size);
 }
 
@@ -2217,7 +2229,7 @@ bool sim_write_ram (sim_t   *sim,
 {
   bool ok = access_ram (sim, addr, val, CMD_WRITE_RAM, false);
 #ifdef NP_NATIVE
-  if (ok) sim_record_mark(sim, "RAM write");
+  if (ok) { sim_record_mark(sim, "RAM write"); sim->changed = true; }
 #endif
   return ok;
 }
@@ -2243,6 +2255,7 @@ void sim_key (sim_t *sim, int keycode, bool state)
   chip_t *extra_chip = NULL;
   int extra_ret_line;
 #ifdef NP_NATIVE
+  if (state) sim->changed = true;
   if (sim->lp && np_lp_key(sim, keycode, state))
     return;
 #endif
@@ -2296,6 +2309,7 @@ bool sim_set_switch (sim_t *sim,
       (position >= MAX_SWITCH_POSITION))
     return false;
 #ifdef NP_NATIVE
+  if (sim->switch_position[sw] != position) sim->changed = true;
   if (sim->lp && np_lp_switch(sim, sw, position)) {
     sim->switch_position[sw] = position;
     return true;

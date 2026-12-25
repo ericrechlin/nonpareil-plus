@@ -118,6 +118,7 @@ void npq_set_compact(npq_app *a, bool on);
 /* ---- state ---- */
 bool npq_state_save(npq_app *a, const char *path);
 bool npq_state_restore(npq_app *a, const char *path);
+bool npq_changed(const npq_app *a);   /* np_changed */
 const char *npq_state_notice(void);
 /* The calculator a saved state was made on, from the firmware its first line names: the default face of that model in
    the catalog. false for a file that is no state, or a model that is not installed. */

@@ -82,6 +82,10 @@ static HANDLE instance_mutex;
 static bool debug_pacs;
 static char current_skin[4096],calculators_root[4096],pac_search_root[4096];
 static np_known_calculators known_calculators;
+/* The calculator in front was started new: a file under its autosave name, of the one before it in this session, is not
+   its own. The next save renames that file, to MODEL-kept-TIME.nst beside it, and it is never deleted. */
+static bool autosave_not_own;
+static bool autosave_path(char *path,size_t size);
 static bool autosave_checkpoint(HWND w,bool cancellable);
 static bool paper_keep(np_app *a);
 static bool paper_may_go(HWND w);
@@ -1290,7 +1294,8 @@ static bool load_state(HWND w,const char *path,const char *state) {
   np_close(app);
   np_audio_silence();
   snprintf(current_skin,sizeof current_skin,"%s",path);
-  app = next;calculator_number++;paper_app_seen=NULL;np_cl_clear_active();np_win32_registers_changed();
+  app = next;autosave_not_own=!state;   /* with a state file, replaced_keep has a copy */
+  calculator_number++;paper_app_seen=NULL;np_cl_clear_active();np_win32_registers_changed();
   paper_resume(app);
   back_follow(w);
   if(IsWindow(breakpoint_window)) {
@@ -1344,6 +1349,10 @@ static bool known_open(HWND w,const np_known_calculator *item) {
   if(resume&&loaded) {
     np_release(app);
     if(np_state_restore_copy(app,copy,state)) {
+      /* The calculator before it may have been saved to the same file since: that is not what was opened. */
+      char own[4096];WIN32_FILE_ATTRIBUTE_DATA data;
+      if(autosave_path(own,sizeof own)&&!_stricmp(own,state)&&GetFileAttributesExA(own,GetFileExInfoStandard,&data)&&
+         !CompareFileTime(&data.ftLastWriteTime,&when))autosave_not_own=false;
       np_cl_clear_active();np_win32_registers_changed();pd_calculator_changed();paused=!sim_running(app->sim);
       CheckMenuItem(np_main_menu(w),PAUSE,MF_BYCOMMAND|(paused?MF_CHECKED:MF_UNCHECKED));
       debug_refresh();InvalidateRect(w,NULL,FALSE);
@@ -1524,7 +1533,7 @@ static void load_lod(HWND w, const char *document) {
     paper_keep(app);
     np_close(app);
     np_audio_silence();
-    app = candidate;calculator_number++;paper_app_seen=NULL;np_cl_clear_active();np_win32_registers_changed();back_follow(w);
+    app = candidate;autosave_not_own=true;calculator_number++;paper_app_seen=NULL;np_cl_clear_active();np_win32_registers_changed();back_follow(w);
     paper_resume(app);
     if(IsWindow(breakpoint_window)) {
       SendDlgItemMessage(breakpoint_window,5,LB_SETCURSEL,(WPARAM)-1,0);
@@ -3188,7 +3197,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
       if(window_settings.flags&NP_WS_EXIT_SAVE) {
         char path[4096];
         np_release(app);
-        if(!app->card_busy&&autosave_path(path,sizeof path))np_state_save(app,path);
+        if(!app->card_busy&&autosave_path(path,sizeof path))autosave_write(path,false);
       }
       remember_scale(w);
       paper_keep(app);
@@ -3589,6 +3598,11 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
       }
       break;
     case RESTORE:
+      if (app) { /* starts at what was put aside for this calculator, the first time in a session */
+        static bool asked;
+        if (!asked) autosave_newest_kept(path, sizeof path);
+        asked = true;
+      }
       if (app && choose(w, path, false, "Nonpareil state (*.nst)\0*.nst\0\0")) {
         state_open(w,path);
       }
@@ -4212,6 +4226,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
   }
   recent_load();
   rebuild_recent_menu(w);
+  autosave_tell_kept(w);
   if(request.has_known)known_open(w,&request.known);
   else if(request.document[0])load_document(w,request.document);
   else if(request.console&&!request.usage[0])load_lod(w,""); /* /console alone: the prepared HP-41CV */

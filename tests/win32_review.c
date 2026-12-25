@@ -105,6 +105,8 @@ static int paper_messages;
 static int paper_message_shown(HWND w, const char *text, const char *title, UINT flags);
 static int state_messages;
 static int recent_questions, recent_warnings, recent_answer;
+static int kept_messages;
+static char kept_message[5000];
 static int audit_dialog(HWND w, const char *text, const char *title, UINT flags) {
   if (!strcmp(title, "Printer Paper")) {
     printf("%s: %s\n", title, text);
@@ -132,7 +134,13 @@ static int audit_dialog(HWND w, const char *text, const char *title, UINT flags)
     state_messages++;
     return IDOK;
   }
-  if (!strcmp(scenario, "recent-resume") && !strcmp(title, "Choose Calculator")) {
+  if (!strcmp(title, "Saved Calculator Kept")) {
+    printf("%s: %s\n", title, text);
+    snprintf(kept_message, sizeof kept_message, "%s", text);
+    kept_messages++;
+    return IDOK;
+  }
+  if ((!strcmp(scenario, "recent-resume") || !strcmp(scenario, "fresh-start")) && !strcmp(title, "Choose Calculator")) {
     printf("  %s\n", text);
     if ((flags & MB_TYPEMASK) == MB_YESNOCANCEL) { recent_questions++; return recent_answer; }
     recent_warnings++;
@@ -707,6 +715,128 @@ static int recent_resume(HWND w) {
     window_settings.flags = (window_settings.flags & ~NP_WS_KNOWN_RESUME) | NP_WS_KNOWN_FRESH;
   }
   return failures;
+}
+/* A calculator that is started new leaves what the session saved before it under another name. */
+static int kept_with(HWND w, const char *value, int *count) {
+  char folder[4096], pattern[4200], paths[8][4400];
+  WIN32_FIND_DATAA found;
+  int holding = 0;
+  *count = 0;
+  require(autosave_path(folder, sizeof folder), "recovery folder");
+  *strrchr(folder, '\\') = 0;
+  snprintf(pattern, sizeof pattern, "%s\\25-kept-*.nst", folder);
+  HANDLE find = FindFirstFileA(pattern, &found);
+  if (find == INVALID_HANDLE_VALUE) return 0;
+  do if (*count < 8) snprintf(paths[(*count)++], sizeof paths[0], "%s\\%s", folder, found.cFileName);
+  while (FindNextFileA(find, &found));
+  FindClose(find);
+  for (int i = 0; value && i < *count; i++) {
+    require(load(w,"build/all-calculators/35-adaptive/35.kml") && settings_restore_state(w, paths[i]), "a kept state opens its HP-25");
+    holding += state_holds(value);
+  }
+  return holding;
+}
+static bool kept_named(const char *own, char *newest, size_t size) {
+  char pattern[4200], folder[4096];
+  WIN32_FIND_DATAA found;
+  snprintf(folder, sizeof folder, "%s", own);
+  *strrchr(folder, '\\') = 0;
+  snprintf(pattern, sizeof pattern, "%s\\25-kept-*.nst", folder);
+  *newest = 0;
+  HANDLE find = FindFirstFileA(pattern, &found);
+  if (find == INVALID_HANDLE_VALUE) return false;
+  do {
+    char path[4400];
+    snprintf(path, sizeof path, "%s\\%s", folder, found.cFileName);
+    if (strcmp(path, newest) > 0) snprintf(newest, size, "%s", path);
+  } while (FindNextFileA(find, &found));
+  FindClose(find);
+  return true;
+}
+/* Whether a state file has this value, seen in a calculator of its own. */
+static bool file_holds(const char *path, const char *value) {
+  np_app *front = app, *other = np_open("build/all-calculators/25-adaptive/25.kml");
+  require(other && np_state_restore(other, path), "a saved state opens");
+  app = other;
+  bool holds = state_holds(value);
+  app = front;
+  np_close(other);
+  return holds;
+}
+static int fresh_start(HWND w) {
+  const char *labels[] = {"R0", "R00", "0", "00"};
+  char why[256], value[16];
+  int failures = 0, count, was;
+  window_settings.flags |= NP_WS_AUTOSAVE;
+  for (int i = 1; i <= 2; i++) {   /* No, then always new */
+    bool set = false;
+    require(load(w,"build/all-calculators/25-adaptive/25.kml"), "the HP-25");
+    snprintf(value, sizeof value, "%d.25", i);
+    int label = 0;
+    for (int k = 0; k < 4 && !set; k++) if ((set = np_register_set(app, 'R', labels[k], value, why, sizeof why))) label = k;
+    require(set && load(w,"build/all-calculators/35-adaptive/35.kml"), "a value in a register, then the HP-35");
+    window_settings.flags = (window_settings.flags & ~(NP_WS_KNOWN_RESUME | NP_WS_KNOWN_FRESH)) | (i == 2 ? NP_WS_KNOWN_FRESH : 0);
+    recent_answer = IDNO;
+    recent_pick(w, "25-adaptive");
+    require(!strcmp(app->kml->model, "25") && !state_holds(value), "a new HP-25");
+    char own[4096];
+    require(autosave_path(own, sizeof own), "its file");
+    bool saved = autosave_save(w, true);
+    bool untouched = file_holds(own, value);   /* nothing was done with the new one yet */
+    printf("not used: %s\n", untouched ? "nothing written" : "written over: WRONG");
+    failures += !untouched;
+    require(np_register_set(app, 'R', labels[label], "9", why, sizeof why), "a value in the new one");
+    saved = saved && autosave_save(w, true);
+    Sleep(20);
+    saved = saved && autosave_save(w, true);   /* the next one, and the one at the close */
+    int held = kept_with(w, value, &count);
+    printf("%s: %d kept, %d with %s%s\n", i == 1 ? "No" : "always new", count, held, value, saved && held ? "" : ": WRONG");
+    failures += !saved || !held;
+  }
+  int first = kept_with(w, "1.25", &was);
+  window_settings.flags = (window_settings.flags & ~NP_WS_KNOWN_FRESH) | NP_WS_KNOWN_RESUME;
+  for (int i = 0; i < 3; i++) {
+    recent_pick(w, "25-adaptive");
+    require(!strcmp(app->kml->model, "25") && autosave_save(w, true), "resumed and saved");
+  }
+  kept_with(w, "1.25", &count);
+  printf("resumed three times: %d kept before, %d after%s\n", was, count, first && count == was ? "" : ": WRONG");
+  failures += !first || count != was;
+  /* Yes, while the calculator in front was changed since its last save: the change is saved over the file that was
+     offered, and must not be lost with the next save. */
+  bool set = false;
+  window_settings.flags &= ~(NP_WS_KNOWN_RESUME | NP_WS_KNOWN_FRESH);
+  recent_answer = IDYES;
+  recent_pick(w, "25-adaptive");
+  require(!strcmp(app->kml->model, "25") && autosave_save(w, true), "the HP-25, saved");
+  for (int k = 0; k < 4 && !set; k++) set = np_register_set(app, 'R', labels[k], "4.25", why, sizeof why);
+  require(set, "a value after the save");
+  Sleep(50);
+  recent_pick(w, "25-adaptive");
+  Sleep(50);
+  require(!strcmp(app->kml->model, "25") && !state_holds("4.25") && autosave_save(w, true), "the offered state, saved");
+  int held = kept_with(w, "4.25", &count);
+  printf("Yes, over a change that was not offered: %d with 4.25%s\n", held, held ? "" : ": WRONG");
+  failures += !held;
+  /* The same contents a second time: one copy is enough. */
+  char own[4096], newest[4400];
+  set = false;
+  recent_answer = IDNO;
+  require(autosave_path(own, sizeof own) && kept_named(own, newest, sizeof newest) && CopyFileA(newest, own, FALSE), "the newest copy as the session's file");
+  recent_pick(w, "25-adaptive");
+  for (int k = 0; k < 4 && !set; k++) set = np_register_set(app, 'R', labels[k], "5.25", why, sizeof why);
+  require(set, "a value in the new one");
+  kept_with(NULL, NULL, &was);
+  bool saved = autosave_save(w, true);
+  kept_with(NULL, NULL, &count);
+  printf("the same contents: %d kept before, %d after%s\n", was, count, saved && count == was ? "" : ": WRONG");
+  failures += !saved || count != was;
+  *strrchr(own, '\\') = 0;
+  autosave_tell_kept(w); /* the next start */
+  autosave_tell_kept(w); /* and the one after it */
+  bool told = kept_messages == 1 && strstr(kept_message, own) && strstr(kept_message, "HP-25") && strstr(kept_message, "File > Open State");
+  printf("told %d time(s)%s\n", kept_messages, told ? "" : ": WRONG");
+  return failures + !told;
 }
 /* What the HP-25 held in this session stays in a file when a state file opens the HP-25; five of them at most. */
 static char oldest_copy[4400];
@@ -4920,6 +5050,7 @@ static const struct review_case {
   {"console",L"build/all-calculators/35/35.kml /console",console_start},
   {"state-other-35",L"build/all-calculators/35-adaptive/35.kml",state_other},
   {"recent-resume",L"build/all-calculators/35-adaptive/35.kml",recent_resume},
+  {"fresh-start",L"build/all-calculators/35-adaptive/35.kml",fresh_start},
   {"state-replaced",L"build/all-calculators/35-adaptive/35.kml",state_replaced},
   {"state-argument",L"build/np-review-argument.nst",state_argument},
   {"module-resume",L"build/all-calculators/41cv/41cv.kml",module_resume},

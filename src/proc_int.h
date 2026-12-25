@@ -276,6 +276,7 @@ struct sim_t
   void (*instruction_hook) (sim_t *, void *);
   void *instruction_hook_ref;
   sim_debug_record *record;
+  bool changed;             /* see sim_changed */
 #else
   bool       *breakpoint;
 #endif

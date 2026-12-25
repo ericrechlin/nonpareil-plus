@@ -109,6 +109,8 @@ MainWindow::MainWindow(const QString &facesRoot, QWidget *parent)
   autosaveAgain_.setInterval(1000);
   connect(&autosaveAgain_, &QTimer::timeout, this, &MainWindow::autosaveDue);
   autosaveTimer_.start();
+  // Read now: what this session puts aside is for the next start.
+  QTimer::singleShot(0, this, [this, kept = takeKept()] { if (!kept.isEmpty()) notice(tr("Saved Calculator Kept"), kept); });
   clock_.start();
   timer_.start(16);
   connect(face_, &FaceWidget::contextMenuAt, this, [this](const QPoint &at) { showMenusAt(at); });
@@ -244,9 +246,82 @@ QString MainWindow::savedStatePath(const QString &model) const {
 void MainWindow::saveOnExit() {
   if (!face_->app() || !option(NPQ_OPT_EXIT_SAVE)) return;
   const QString model = QString::fromUtf8(npq_model(face_->app()));
-  const QString path = companion_ ? companionPath(model) : savedStatePath(model);
+  saveUnder(companion_ ? companionPath(model) : savedStatePath(model), false);
+}
+
+// The only place that writes a calculator's own files. A calculator that was started new leaves what was saved before under
+// a name of its own, which is never deleted: when it cannot be renamed, nothing is written. Nothing is written either as long
+// as nothing was done with the new calculator.
+bool MainWindow::saveUnder(const QString &path, bool automatic) {
+  const QString model = QString::fromUtf8(npq_model(face_->app()));
+  const QString stamp = QDateTime::currentDateTime().toString("yyyyMMdd-HHmmsszzz");
+  QStringList kept;
   QDir().mkpath(QFileInfo(path).absolutePath());
-  npq_state_save(face_->app(), path.toUtf8().constData());
+  const QStringList own = companion_ ? QStringList{companionPath(model)} : QStringList{autosavePath(model), savedStatePath(model)};
+  const auto bytes = [](const QString &name) { QFile f(name); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
+  QStringList held;
+  QByteArray newest = bytes(newestKept());
+  for (const QString &file : own) {
+    if (!unopened_.contains(file) || QFileInfo(file).size() == 0) continue;
+    if (!npq_changed(face_->app())) return true;
+    const QByteArray now = bytes(file);
+    if (!now.isEmpty() && now == newest) continue;   // kept already
+    newest = now;
+    held << file;
+    kept << QFileInfo(file).absolutePath() + "/" + model + "-kept-" + stamp + ".nst";
+  }
+  const QString note = "kept/" + model;
+  const bool told = settings().contains(note);
+  if (!kept.isEmpty() && !told) {   // noted before it, for a crash in between
+    settings().setValue(note, kept);
+    settings().sync();
+  }
+  bool ok = true;
+  qsizetype moved = 0;
+  while (ok && moved < held.size()) if ((ok = QFile::rename(held[moved], kept[moved]))) moved++;
+  ok = ok && (automatic ? npq_state_save_auto(face_->app(), path.toUtf8().constData()) : npq_state_save(face_->app(), path.toUtf8().constData()));
+  if (!ok) {
+    while (moved--) QFile::rename(kept[moved], held[moved]);
+    if (!kept.isEmpty() && !told) settings().remove(note);
+    return false;
+  }
+  for (const QString &file : own) unopened_.removeAll(file);
+  return true;
+}
+
+// At the start of the program, once for each model: the settings have the files, and "told" from then on.
+QString MainWindow::takeKept() {
+  QStringList models, folders;
+  for (const QString &key : settings().allKeys()) {
+    if (!key.startsWith("kept/")) continue;
+    QStringList files = settings().value(key).toStringList();
+    if (files.value(0) == "told") continue;
+    settings().setValue(key, "told");
+    files.removeIf([](const QString &file) { return !QFileInfo::exists(file); });
+    if (files.isEmpty()) continue;
+    models << "HP-" + key.mid(5).toUpper();
+    for (const QString &file : files) folders << QDir::toNativeSeparators(QFileInfo(file).absolutePath());
+  }
+  folders.removeDuplicates();
+  if (models.isEmpty()) return QString();
+  return tr("A new %1 was started. What was saved before was not replaced, it is kept in:\n%2\n\n"
+            "File > Open State opens it: the files with \"-kept-\" and the time in their names.").arg(models.join(", "), folders.join("\n"));
+}
+
+// The open calculator holds this saved state now: it and the older ones may be replaced by the next save.
+void MainWindow::savesOpened(const QString &path, const QDateTime &when) {
+  unopened_.removeIf([&](const QString &held) { return QFileInfo(held) == QFileInfo(path) || QFileInfo(held).lastModified() <= when; });
+}
+
+// The newest state that was put aside for this calculator.
+QString MainWindow::newestKept() const {
+  QFileInfo newest;
+  if (!face_->app()) return QString();
+  const QString model = QString::fromUtf8(npq_model(face_->app()));
+  for (const QString &path : {autosavePath(model), savedStatePath(model)})
+    for (const QFileInfo &info : QFileInfo(path).dir().entryInfoList({model + "-kept-*.nst"}, QDir::Files))
+      if (newest.filePath().isEmpty() || info.fileName() > newest.fileName()) newest = info;
+  return newest.filePath();
 }
 
 // The printed paper of each calculator model is kept between sessions, as on Windows and Android: written when the calculator closes
@@ -351,9 +426,7 @@ void MainWindow::autosaveDue() {
 bool MainWindow::autosaveNow() {
   if (!face_->app() || !npq_save_ready(face_->app())) return false;
   const QString model = QString::fromUtf8(npq_model(face_->app()));
-  const QString path = companion_ ? companionPath(model) : autosavePath(model);
-  QDir().mkpath(QFileInfo(path).absolutePath());
-  return npq_state_save_auto(face_->app(), path.toUtf8().constData());
+  return saveUnder(companion_ ? companionPath(model) : autosavePath(model), true);
 }
 
 QString MainWindow::companionPath(const QString &model) const {
@@ -405,6 +478,7 @@ bool MainWindow::takeOver(const QString &model) {
     copies << copy;
   }
   companion_ = false;
+  unopened_.clear();
   paperSaved_ = paperKept_ = npq_paper_revision(face_->app());   // nothing is written until it prints
   QString text = tr("This window now keeps the HP-%1's autosave and paper.").arg(model.toUpper());
   if (!copies.isEmpty())
@@ -2262,6 +2336,7 @@ bool MainWindow::openDocument(const QString &path) {
     if (face_->app() && npq_state_restore(face_->app(), path.toUtf8().constData())) {
       tellLeftOut(tr("Open State"));
       programReplaced();
+      if (const QString own = ownStateFile(path); !own.isEmpty()) savesOpened(own, QFileInfo(own).lastModified());
       remember(path);
       return true;
     }
@@ -2291,6 +2366,7 @@ bool MainWindow::openDocument(const QString &path) {
     const QString face = !folder.isEmpty() && npq_variant_path(model, folder.toUtf8().constData(), variant, sizeof variant) ? QString::fromUtf8(variant)
                                                                                                                         : QString::fromUtf8(kml);
     const bool shown = openFresh(face);
+    if (shown) unopened_.clear();   // keepReplaced has a copy
     bool restored = shown;
     if (restored && !(restored = npq_state_restore(face_->app(), (copy.fileName() + ".nst").toUtf8().constData()))) {
       const QString reason = QString::fromUtf8(npq_state_notice()), own = ownStateFile(path);
@@ -2352,6 +2428,9 @@ bool MainWindow::afterOpen(const QString &skin, const QString &remembered, bool 
   currentKml_ = skin;
   applyOrientation();
   applyViewChoices();
+  const QString id = QString::fromUtf8(npq_model(face_->app()));
+  unopened_ = QStringList{autosavePath(id), savedStatePath(id), companionPath(id)};
+  unopened_.removeIf([](const QString &held) { return !QFileInfo::exists(held); });
   resumePaper();
   settings().setValue("last", skin);
   const double speed = settings().value(QString("speed/%1").arg(QString::fromUtf8(npq_model(face_->app()))),
@@ -2363,7 +2442,11 @@ bool MainWindow::afterOpen(const QString &skin, const QString &remembered, bool 
     const QString model = QString::fromUtf8(npq_model(face_->app()));
     const QString saved = latestState(model, nullptr, nullptr, option(NPQ_OPT_AUTOSAVE));
     if (!saved.isEmpty() && QFileInfo::exists(saved)) {
-      if (npq_state_restore(face_->app(), saved.toUtf8().constData())) { tellLeftOut(tr("Restore state")); programReplaced(); }
+      if (npq_state_restore(face_->app(), saved.toUtf8().constData())) {
+        savesOpened(saved, QFileInfo(saved).lastModified());
+        tellLeftOut(tr("Restore state"));
+        programReplaced();
+      }
       else setStateAside(tr("Restore state"), saved, QString::fromUtf8(npq_state_notice()));
     }
   }
@@ -2447,7 +2530,7 @@ void MainWindow::openOrResume(const QString &target, const QString &model) {
   if (resume) {
     if (!npq_state_restore(face_->app(), (copy.fileName() + ".nst").toUtf8().constData()))
       setStateAside(tr("Choose Calculator"), state, QString::fromUtf8(npq_state_notice()));
-    else { tellLeftOut(tr("Choose Calculator")); programReplaced(); }
+    else { savesOpened(state, when); tellLeftOut(tr("Choose Calculator")); programReplaced(); }
     QFile::remove(copy.fileName() + ".nst");
   }
 }
@@ -2469,7 +2552,9 @@ void MainWindow::saveStateAs() {
 
 void MainWindow::openState() {
   if (!face_->app()) return;
-  const QString path = QFileDialog::getOpenFileName(this, tr("Open State"), QString(), tr("Nonpareil state (*.nst)"));
+  // The first time it starts at what was put aside for this calculator, later where the dialog was left.
+  const QString path = QFileDialog::getOpenFileName(this, tr("Open State"), stateAsked_ ? QString() : newestKept(), tr("Nonpareil state (*.nst)"));
+  stateAsked_ = true;
   if (!path.isEmpty()) openDocument(path);
 }
 

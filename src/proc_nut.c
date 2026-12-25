@@ -333,6 +333,7 @@ bool sim_module_page_write(sim_t *sim,plugin_module_t *module,unsigned origin,un
   if(!v || !value || offset>=PAGE_SIZE || *value>1023)return false;
   v->data[offset]=*value;
   sim_record_rom_changed(sim, "Module page write");
+  sim->changed = true;
   return true;
 }
 bool sim_module_page_write_enable(sim_t *sim,plugin_module_t *module,unsigned origin,bool enable) {

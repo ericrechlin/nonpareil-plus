@@ -106,6 +106,7 @@ bool np_hp75_ram_change(np_app *a, bool in, char *why, size_t size)
   if (!power_off(a, why, size))
     return false;
   bool ok = capricorn_ram_module_set(a->sim, in, why, size);
+  if (ok) np_set_changed(a, true);
   capricorn_power_on(a->sim);
   settle(a, 50);
   a->dirty = true;
@@ -138,6 +139,7 @@ bool np_hp75_pod_change(np_app *a, int kb, char *why, size_t size)
   if (!power_off(a, why, size))
     return false;
   bool ok = capricorn_pod_set(a->sim, kb, why, size);
+  if (ok) np_set_changed(a, true);
   capricorn_power_on(a->sim);
   settle(a, 50);
   a->dirty = true;
@@ -153,6 +155,7 @@ bool np_hp75_port_change(np_app *a, int port, const char *file, char *why, size_
   if (!hp75_is_diagnostic_rom(capricorn_port(a->sim, port)) && !power_off(a, why, size))
     return false;
   bool ok = capricorn_port_set(a->sim, port, file, why, size);
+  if (ok) np_set_changed(a, true);
   capricorn_power_on(a->sim);
   settle(a, 50);
   a->dirty = true;

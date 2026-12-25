@@ -168,6 +168,9 @@ kept, the newest five of each: on Windows, Linux and macOS as `MODEL-saved-TIME.
 the folder of the automatic saves (`%LOCALAPPDATA%\NonpareilPlus\Autosave`, or
 `autosave` in the application's data folder), which Open State opens; in the
 browser and on Android, Open state lists them.
+On Windows and Linux a calculator that is started new does not replace what was
+saved before: that is kept beside it as `MODEL-kept-TIME.nst`, which Open State
+opens and the program never deletes.
 
 **Program Debugger** follows calculator program steps. **Internal Debugger**
 follows firmware instructions. Open either from Tools on Windows, from the

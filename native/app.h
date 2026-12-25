@@ -241,6 +241,10 @@ enum { NP_SAVE_HELD_MS = 10000 };
 bool np_state_save_free(np_app *a, uint64_t now);
 /* Makes that save. What is held stays held here and is not down in the file. */
 bool np_state_save_auto(np_app *a, const char *path);
+/* Whether anything was done with the calculator since it was opened: a key, a card, a module, a value, a program or a
+   state (sim_changed in proc.h). A new calculator that only runs is unchanged. */
+bool np_changed(const np_app *a);
+void np_set_changed(np_app *a, bool changed);
 /* Convert a MOD title to the UTF-8 representation used in state files. */
 char *np_state_module_title(const char *value);
 bool np_state_save_sim(sim_t *sim, const char *path);

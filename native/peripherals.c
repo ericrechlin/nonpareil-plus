@@ -260,6 +260,7 @@ bool np_card_insert(np_app *a, const char *path, bool blank, bool protect) {
   a->card = side;
   a->card_busy = true;
   sim_event(a->sim, a->card_chip, event_crc_card_inserted, 0, 0, side);
+  np_set_changed(a, true);
   return true;
 }
 bool np_card_writable(const np_app *a) {
@@ -277,6 +278,7 @@ bool np_card_record(np_app *a) {
   if (!a->card_chip || !crc_can_insert(a->card_chip)) return false;
   a->card_busy=true;
   sim_event(a->sim,a->card_chip,event_crc_card_inserted,0,0,a->card);
+  np_set_changed(a, true);
   return true;
 }
 
