@@ -4,6 +4,8 @@
 #include <assert.h>
 #include <stdlib.h>
 static void key(np_app *a,int code) {sim_key(a->sim,code,true);sim_advance(a->sim,4000);sim_key(a->sim,code,false);sim_advance(a->sim,20000);}
+/* A paste that was stopped has typed its first digit. ENTER on the HP-41: a number still open would be ended with ALPHA. */
+static void finish(np_app *a) {if(calcdef_get_platform(sim_get_calcdef(a->sim))==PLATFORM_COCONUT)key(a,41);}
 static uint64_t registers(np_app *a) {
  uint64_t h=0xcbf29ce484222325ULL;
  for(chip_t *c=sim_get_next_chip(a->sim,NULL);c;c=sim_get_next_chip(a->sim,c))for(int r=0;r<sim_get_reg_count(a->sim,c);r++) {
@@ -39,25 +41,24 @@ int main(int argc,char **argv) {
  assert(np_wp_begin(&paste,a,"1234",7,now,error,sizeof error));assert(np_wp_tick(&paste,a,7,now)==NP_WP_ACTIVE&&paste.down);
  sim_stop(a->sim);cycles=sim_get_cycle_count(a->sim);assert(np_wp_tick(&paste,a,7,now+16)==NP_WP_CANCELLED);assert(!sim_running(a->sim)&&!paste.down&&!paste.active&&sim_get_cycle_count(a->sim)==cycles);
  sim_start(a->sim);sim_advance(a->sim,20000);
- assert(np_wp_begin(&paste,a,"1234",8,now,error,sizeof error));assert(np_wp_tick(&paste,a,8,now)==NP_WP_ACTIVE);cycles=sim_get_cycle_count(a->sim);
+ finish(a);assert(np_wp_begin(&paste,a,"1234",8,now,error,sizeof error));assert(np_wp_tick(&paste,a,8,now)==NP_WP_ACTIVE);cycles=sim_get_cycle_count(a->sim);
  assert(np_wp_tick(&paste,a,9,now+16)==NP_WP_CANCELLED&&!paste.active&&!paste.down&&sim_get_cycle_count(a->sim)==cycles);
- sim_advance(a->sim,20000);assert(np_wp_begin(&paste,a,"1",10,now,error,sizeof error));
+ sim_advance(a->sim,20000);finish(a);assert(np_wp_begin(&paste,a,"1",10,now,error,sizeof error));
  assert(np_wp_tick(&paste,a,10,now+300001)==NP_WP_CANCELLED&&!paste.active);
- assert(np_wp_begin(&paste,a,"12",12,now,error,sizeof error));assert(np_wp_tick(&paste,a,12,now)==NP_WP_ACTIVE&&paste.down);
+ finish(a);assert(np_wp_begin(&paste,a,"12",12,now,error,sizeof error));assert(np_wp_tick(&paste,a,12,now)==NP_WP_ACTIVE&&paste.down);
  chip_t *cpu=sim_get_next_chip(a->sim,NULL);int state_register=sim_find_register(a->sim,cpu,"inst_state");
  if(state_register>=0){uint64_t state=1;for(int i=0;i<16&&state;i++){assert(sim_read_register(a->sim,cpu,state_register,0,&state));if(state)sim_advance(a->sim,1);}assert(!state);}
  assert(np_breakpoint_set(a,"")&&sim_breakpoint_matches_current(a->sim));cycles=sim_get_cycle_count(a->sim);np_tick(a,.016);assert(!sim_running(a->sim));
  assert(np_wp_tick(&paste,a,12,now+16)==NP_WP_CANCELLED&&!paste.active&&!paste.down&&!sim_running(a->sim));assert(sim_get_cycle_count(a->sim)==cycles);
  addr_t address;int bank;bool enabled;assert(sim_breakpoint_get(a->sim,0,&address,&bank,&enabled));sim_clear_breakpoint_bank(a->sim,address,bank);sim_start(a->sim);sim_advance(a->sim,20000);
- assert(np_wp_begin(&paste,a,"12",13,now,error,sizeof error));assert(np_wp_tick(&paste,a,13,now)==NP_WP_ACTIVE&&paste.down);
+ finish(a);assert(np_wp_begin(&paste,a,"12",13,now,error,sizeof error));assert(np_wp_tick(&paste,a,13,now)==NP_WP_ACTIVE&&paste.down);
  sim_set_io_pause_flag(a->sim,true);cycles=sim_get_cycle_count(a->sim);assert(np_wp_tick(&paste,a,13,now+16)==NP_WP_CANCELLED&&!paste.down&&sim_get_cycle_count(a->sim)==cycles);
  assert(!np_wp_begin(&paste,a,"12",14,now,error,sizeof error));sim_set_io_pause_flag(a->sim,false);sim_advance(a->sim,20000);
  puts("PASS actual breakpoint, pause, I/O, generation and deadline cancellation release held keys without CPU advancement or hidden resume");
  if(calcdef_get_platform(sim_get_calcdef(a->sim))==PLATFORM_COCONUT) {
   /* Actual ROM/key mode transition, deliberately bypassing the frontend's
-     earlier manual-input cancellation to exercise the replay boundary itself.
-     ENTER first: a number still open would be ended with ALPHA. */
-  key(a,41);
+     earlier manual-input cancellation to exercise the replay boundary itself. */
+  finish(a);
   assert(np_wp_begin(&paste,a,"12",15,now,error,sizeof error));
   assert(np_wp_tick(&paste,a,15,now)==NP_WP_ACTIVE&&paste.down);
   sim_advance(a->sim,4000);assert(np_wp_tick(&paste,a,15,now+16)==NP_WP_ACTIVE&&!paste.down);
@@ -70,7 +71,7 @@ int main(int argc,char **argv) {
     if(sim_get_chip_info(a->sim,lcd)->type==CHIP_COCONUT_LCD)break;
   assert(lcd);int annreg=sim_find_register(a->sim,lcd,"ann"),enreg=sim_find_register(a->sim,lcd,"enable");
   for(int control=0;control<3;control++) {
-    key(a,41);
+    finish(a);
     assert(np_wp_begin(&paste,a,"12",16,now,error,sizeof error));
     assert(np_wp_tick(&paste,a,16,now)==NP_WP_ACTIVE&&paste.down);
     sim_advance(a->sim,4000);assert(np_wp_tick(&paste,a,16,now+16)==NP_WP_ACTIVE&&!paste.down);

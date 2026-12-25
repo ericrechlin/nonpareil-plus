@@ -116,7 +116,7 @@ static void face(const char *path) {
   check(a, "Paste 3", paste(a, "3"));
   type(a, "+");
   expect(a, "5 ENTER, 4 cleared, Paste 3, then +", 8);
-  if (voyager || platform == PLATFORM_COCONUT) {
+  if ((voyager && strcmp(model, "10c") && strcmp(model, "12c")) || platform == PLATFORM_COCONUT) { /* those have only CLx */
     type(a, "5\r47\b"); /* one digit is taken back, the 4 is still open */
     check(a, "Paste 3", paste(a, "3"));
     type(a, "+");
