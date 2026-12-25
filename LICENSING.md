@@ -105,10 +105,7 @@ stb_truetype (public domain or MIT, `third_party/stb`).
 The calculator firmware is public domain (see "Calculator firmware" below).
 Eric Smith's own text in Nonpareil's files, the comments and labels of the
 listings and the `ncd/` model definitions, is under GPL version 3. The HP-75C's
-definition is under GPL version 2 or later. The two HP-41 images
-`ncd/41c/41-gff.rom` and `ncd/41c/41-nfldcc.rom` still begin with his CC BY-SA
-3.0 notice (`LICENSES/CC-BY-SA-3.0.txt`); the words in them are HP's firmware,
-unchanged.
+definition is under GPL version 2 or later.
 
 Other assets carry their own
 notices beside them and in `LICENSES/`: TeX Gyre Heros and Termes subsets (GUST

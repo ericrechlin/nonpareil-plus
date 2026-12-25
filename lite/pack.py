@@ -286,8 +286,6 @@ def model_notices(model, files, definition, engine):
         texts.append(file_notice("third_party/jost/OFL.txt", "Jost font"))
     if "/HPprinter.ttf" in files:
         texts.append(file_notice("third_party/hpprinter/README.md", "HP Printer font"))
-    if any(part.get("license") == "CC-BY-SA-3.0" for part in tags.iter()):
-        texts.append(file_notice("LICENSES/CC-BY-SA-3.0.txt"))
     return texts
 
 

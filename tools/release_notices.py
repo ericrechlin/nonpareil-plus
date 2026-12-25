@@ -20,7 +20,7 @@ XML_NOTICES = {
     "libxml2-timsort.txt": ("timsort.h", "timsort.h.txt"),
 }
 LICENSE_TEXTS = (
-    "Apache-2.0.txt", "CC-BY-SA-2.5.html", "CC-BY-SA-3.0.txt",
+    "Apache-2.0.txt", "CC-BY-SA-2.5.html",
     "Compiler-RT-LLVM.txt", "CascadiaCode-OFL-1.1.txt",
     "DejaVu-Bitstream-Vera.txt", "GCC-Runtime-Library-Exception.txt", "GPL-2.txt",
     "GPL-3.0.txt", "GUST-FONT-LICENSE.txt", "MinGW-w64-runtime.txt",
