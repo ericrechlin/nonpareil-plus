@@ -86,6 +86,9 @@ function(np_add_lite_targets)
         --runtime "$<TARGET_FILE_DIR:nonpareil_js>" ${lite_models})
     set_tests_properties(lite-offline PROPERTIES FIXTURES_REQUIRED lite-files TIMEOUT ${lite_replay_timeout}
       ENVIRONMENT "TMPDIR=${CMAKE_CURRENT_BINARY_DIR}")
+    add_test(NAME lite-saved
+      COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/lite/check_saved.py" --files "${lite_review}")
+    set_tests_properties(lite-saved PROPERTIES FIXTURES_REQUIRED lite-files TIMEOUT 180)
     add_test(NAME lite-hp97-tray
       COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/lite/check_tray.py" "${lite_review}/97.html")
     set_tests_properties(lite-hp97-tray PROPERTIES FIXTURES_REQUIRED lite-files TIMEOUT 180)

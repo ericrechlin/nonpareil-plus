@@ -1257,7 +1257,7 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
   quiet.input(System.nanoTime());   // the automatic save follows it, as after a key
   if(state(handle,file.getPath(),false)){modulesChanged();showStateNotice(stateNotice());return;}
   String other=stateCalculator(file);
-  if(other==null||other.equals(model)){restoreFailed();return;}
+  if(other==null||other.equals(model)){restoreFailed(file);return;}
   File copy=new File(getCacheDir(),"open-other.nst");   // file may be a passing one, and a question can come first
   try{java.nio.file.Files.copy(file.toPath(),copy.toPath(),java.nio.file.StandardCopyOption.REPLACE_EXISTING);}
   catch(IOException ex){restoreFailed();return;}
@@ -1405,7 +1405,7 @@ private boolean selectTimed(String next){
   String notice=stateFile&&restored?stateNotice():"";
   if(!restored){
    close(candidate);
-   if(had)restoreFailed();
+   if(had)restoreFailed(new File(nextState));
    else new AlertDialog.Builder(this).setTitle("Cannot restore "+calculatorName(next))
     .setMessage("Check the saved file and its modules, then retry. Starting fresh keeps a backup of the original session, which Open state… in the menu can open.")
     .setNegativeButton("Close",(d,w)->finish()).setNeutralButton("Retry",(d,w)->recreate())
@@ -1446,7 +1446,23 @@ private boolean selectTimed(String next){
   return true;
  }
  void restoreFailed(){
-  message("Cannot restore state. Check the file and module configuration.");
+  message(RESTORE_FAILED);
+ }
+ private static final String RESTORE_FAILED="Cannot restore state. Check the file and module configuration.";
+ /** A state this app keeps for itself has no other way out: it can be saved as a file. */
+ private void restoreFailed(File file){
+  if(!file.getPath().startsWith(getFilesDir().getPath()+"/")){restoreFailed();return;}
+  new AlertDialog.Builder(this).setMessage(RESTORE_FAILED).setPositiveButton("OK",null)
+   .setNeutralButton("Save it as a file…",(d,w)->{
+    try{
+     java.nio.file.Files.copy(file.toPath(),new File(getCacheDir(),STATE_EXPORT).toPath(),java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+     exportState(file.getName());
+    }catch(IOException ex){message("Cannot save state.");}
+   }).show();
+ }
+ /** Asks where STATE_EXPORT goes (statePicked). */
+ private void exportState(String name){
+  startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/octet-stream").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_TITLE,name),REQUEST_SAVE_STATE);
  }
  String lastStateNotice;
  /** Report restore adaptations from np_state_notice on the active calculator. */
@@ -3511,7 +3527,7 @@ private static final Object[][] MENU={
   case 2:saveState();break;
   case MENU_SAVE_STATE_AS:
    if(state(handle,new File(getCacheDir(),STATE_EXPORT).getPath(),true))
-    startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/octet-stream").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_TITLE,model+".nst"),REQUEST_SAVE_STATE);
+    exportState(model+".nst");
    else message("Cannot save state.");
    break;
   case MENU_OPEN_STATE:openStateDialog();break;

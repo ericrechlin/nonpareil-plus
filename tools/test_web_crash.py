@@ -3,15 +3,19 @@
 """What was done on the calculator survives a crash of the browser, keeping it costs a
 running program nothing, and a stored session that cannot be opened is reported."""
 import concurrent.futures
+import json
 import os
 import signal
 import subprocess
 import sys
 import time
+import zipfile
+from pathlib import Path
 
 from web_test_support import Checks, arguments, chromium, display, new_page, open_model, served
 from test_web_hidden import count_loop, keys
 
+RELEASED = Path(__file__).resolve().parents[1] / 'tests/fixtures/states-1.0.zip'
 STORED = "m => localStorage.getItem('nonpareil.session.' + m)"
 # Counts the core's saves and the time they take.
 COUNT = """() => { const M = nonpareilTest.module(), save = M._npw_state_save_auto; window.saves = [];
@@ -122,6 +126,13 @@ def damaged(check, browser, base, output):
             return
         page.screenshot(path=str(output / 'damaged-session.png'))
         check('not-now-is-the-default', page.evaluate('document.activeElement.id') == 'confirm-cancel')
+        with page.expect_download() as saved:
+            page.click('#confirm-save-session')
+        name = saved.value.suggested_filename
+        data = Path(saved.value.path()).read_text(encoding='utf-8')
+        check('the-old-one-can-be-saved', (name, data) in (('15c-not-opened.json', stored), ('15c-not-opened.nst', '<state/>')),
+              (name, data[:80]))
+        check('it-asks-again', dialog.is_visible())
         page.click('#confirm-cancel')
         page.locator('#face').focus()
         keys(page, '7')
@@ -142,8 +153,21 @@ def damaged(check, browser, base, output):
           not page.locator('#confirm-dialog').is_visible(), (shown, display(page)))
 
 
+def released(check, browser, base, output):
+    """What version 1.0 kept in the browser: here with a module and an overlay."""
+    with zipfile.ZipFile(RELEASED) as archive:
+        session, shown = json.loads(archive.read('web.json'))
+    page = opened(browser, base, '15c')
+    page.evaluate("d => localStorage.setItem('nonpareil.session.41cx', d)", session)
+    open_model(page, '41cx')
+    page.wait_for_timeout(1000)
+    check('what-1.0-kept-opens', display(page).strip() == shown and not page.locator('#confirm-dialog').is_visible(),
+          (shown, display(page)))
+    check('its-module-is-there', '82143A' in page.text_content('#module-ports'))
+
+
 SCENES = {**{model: survives(model) for model in ('15c', '41cx', '75c', '97', '01')},
-          'held-key': held_key, 'program': program, 'damaged': damaged}
+          'held-key': held_key, 'program': program, 'damaged': damaged, 'released': released}
 LIMIT = 100         # seconds for one scene
 
 

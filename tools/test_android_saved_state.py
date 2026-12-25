@@ -714,7 +714,14 @@ class Scene:
         time.sleep(1)
         p.shot('damaged-backup-refused')
         self.check('a-damaged-backup-is-refused', p.find('OK') or p.find('CLOSE'), 'no message')
-        p.key('KEYCODE_BACK')
+        p.tap('SAVE IT AS A FILE…')
+        time.sleep(2)
+        p.shot('damaged-save-as')
+        p.tap('SAVE')
+        p.ready()
+        copy = '/sdcard/Download/' + backup[0]
+        self.check('it-can-be-saved-as-a-file', p.shell('cat', copy).strip() == 'damaged', p.shell('ls', '/sdcard/Download'))
+        p.shell('rm', '-f', copy)
         p.write(backup[0], whole)                   # as when only a module was missing
         p.menu('Open state…')
         p.tap(p.backup_row())

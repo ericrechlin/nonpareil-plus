@@ -27,6 +27,7 @@ const keys = new Map();
 const pointers = new Map();
 let engine, frame, dirty = false, lastEdit = 0, lastTick;
 let ready = false, sessionUsed = false, storageWarned = false;
+let heldBack = false;   // the stored session did not open: it stays, and nothing is saved over it
 let moduleFiles = new Map(), lastPaper = 0, stackAt = 0, stackText = "", stackRows = [];
 let audio, audioNode, aboutLoaded = false;
 let cards;
@@ -247,7 +248,7 @@ function currentModules(state) {
 }
 
 function save() {
-  if (!ready || !dirty || cards?.pending) return;
+  if (!ready || !dirty || heldBack || cards?.pending) return;
   dirty = false;
   try {
     const state = snapshot();
@@ -874,6 +875,26 @@ async function confirmChoice(title, text, action) {
   return dialog.returnValue === "accept";
 }
 
+// The stored session as a file: its state, and all of it when that is damaged or has modules with it.
+function downloadHeldBack() {
+  let whole = true;
+  try {
+    const session = JSON.parse(storageBase), state = bytes(session.state);
+    if (state.length) {
+      download(payload.model + "-not-opened.nst", state);
+      whole = session.modules?.length > 0;
+    }
+  } catch { /* the whole of it, then */ }
+  if (whole) download(payload.model + "-not-opened.json", storageBase, "application/json");
+}
+
+async function offerHeldBack(reason) {
+  if (await confirmChoice("The saved calculator could not be opened", reason + " It stays stored, and this new " +
+      "calculator is not saved as long as it is there. Reload the page to try again.", "Save It as a File"))
+    downloadHeldBack();
+  notice("This new calculator is not saved. Settings → New Calculator deletes the old one and saves again.", 0);
+}
+
 async function resetSession() {
   if (!await confirmChoice("New Calculator", "This clears this file’s state, programs, modules and settings.", "Start Fresh")) return;
   if (!openCore(false)) {
@@ -887,7 +908,7 @@ async function resetSession() {
   try {
     localStorage.removeItem(stateKey);
     storageBase = null;
-    storageWarned = false;
+    storageWarned = heldBack = false;
     notice("");
     settingsMessage("New calculator started.");
   } catch {
@@ -1040,7 +1061,9 @@ async function start() {
   }
 
   notice("");
-  if (storageBlocked) storageFailure();
+  let unopened = "";
+  if (storageBlocked && storageBase) unopened = "The stored session is damaged.";
+  else if (storageBlocked) storageFailure();
   if (hp75) await restoreHp75Media();
   if (saved?.state) {
     try {
@@ -1051,9 +1074,10 @@ async function start() {
         if (!engine._lite_paper(0)) notice("Could not restore the saved paper roll.");
       }
     } catch (error) {
-      notice(error.message);
+      unopened = error.message;
     }
   }
+  heldBack = unopened !== "";
   if (!sessionUsed && !openCore(false)) throw new Error(message() || "Could not open calculator.");
   if (saved) {
     for (const [key, value] of Object.entries(defaults))
@@ -1082,4 +1106,5 @@ async function start() {
   document.body.dataset.ready = "true";
   requestAnimationFrame(animate);
   syncHiddenClock();
+  if (heldBack) offerHeldBack(unopened);
 }

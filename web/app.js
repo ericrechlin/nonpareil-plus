@@ -1022,6 +1022,19 @@ async function listKeptStates(id) {
   if (currentModel === id) keptStates = {model: id, times};
 }
 
+/* A stored session as a file: its state, and all of it when that is damaged or has modules with it. */
+function downloadStoredSession(id) {
+  const stored = sessionBase(id);
+  let whole = true;
+  try {
+    const {state, modules} = JSON.parse(stored), bytes = sessionBytes(state);
+    if (bytes.length) {
+      download(id + '-not-opened.nst', bytes);
+      whole = modules?.length > 0;
+    }
+  } catch (error) { /* the whole of it, then */ }
+  if (whole) download(id + '-not-opened.json', new TextEncoder().encode(stored), 'application/json');
+}
 /* The kept session of a calculator did not open: it stays stored, and nothing
  * new is kept over it, until the user says so. */
 async function askBlockedSession(id) {
@@ -1029,13 +1042,19 @@ async function askBlockedSession(id) {
   if ($('confirm-dialog').open) return sessionNotKept(id);
   checkpointWarning.add(id);
   const name = modelName(id);
-  const replace = await confirmAction('The saved ' + name + ' could not be opened',
+  const ask = () => confirmAction('The saved ' + name + ' could not be opened',
     'The ' + name + ' saved in this browser is damaged, or a file it needs is missing. You are using a new ' +
     name + ', which is not saved as long as the old one is still there. To try the old one again, reload the ' +
     'page. To delete the old one and save the new one from now on, choose Replace.',
-    [{id: 'confirm-replace-session', label: 'Replace', value: true}], 'Not now');
+    [{id: 'confirm-save-session', label: 'Save the old one as a file', value: 'file'},
+      {id: 'confirm-replace-session', label: 'Replace', value: 'replace'}], 'Not now');
+  let choice = await ask();
+  while (choice === 'file') {
+    downloadStoredSession(id);
+    choice = await ask();
+  }
   if (!blockedSessions.has(id)) return;                    // a Factory reset came first
-  if (!replace || currentModel !== id) {
+  if (choice !== 'replace' || currentModel !== id) {
     note('This ' + name + ' is not kept. Use Save state as to keep a copy, or Factory reset to replace the stored one.');
     return;
   }
