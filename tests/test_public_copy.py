@@ -10,7 +10,8 @@ REFERENCE = re.compile(
     r"\b(?:issues?|items?)[\s-]+(?:#\s*)?\d+[a-z]?\b|/issues/\d+\b"
     r"|(?<![\w/#&])#\d{2,}\b"
     r"|\bEric(?: Rechlin)?['’]s\s+(?:requests?|feedback|issues?|reviews?)\b"
-    r"|\bworker\s+(?:branch|commit|acceptance|output)\b",
+    r"|\bworker\s+(?:branch|commit|acceptance|output)\b"
+    r"|\bnonpareil[-]native\b|\bprivate\s+Nonpareil\s+repository\b",
     re.IGNORECASE,
 )
 # Notes that every package carries under LICENSES/ (tools/release_notices.py) must not
@@ -46,6 +47,8 @@ def files():
     yield ROOT / 'third_party/hpprinter/README.md'
     # Notes that every package carries under LICENSES/ (tools/release_notices.py).
     yield ROOT / 'FACEPLATE-PACS.md'
+    yield ROOT / 'FACE-SYNC.md'
+    yield from (ROOT / 'third_party/emu71plus-lif').glob('*.*')
     yield ROOT / 'third_party/back-labels/README.md'
     yield ROOT / 'pacs/card-art/README.md'
     yield from (ROOT / 'pacs').glob('programs-*/README.md')
@@ -70,7 +73,7 @@ def visible_text(path, source):
                 if token.type == tokenize.STRING:
                     for offset, line in enumerate(token.string.splitlines()):
                         yield token.start[0] + offset, line
-    elif suffix in {'.c', '.h', '.java', '.js', '.css', '.rc', '.y'}:
+    elif suffix in {'.c', '.h', '.java', '.js', '.css', '.rc', '.y'} and 'third_party' not in path.parts:
         for match in SOURCE_TOKEN.finditer(source):
             if match[0][0] in "\"'`":
                 yield source.count('\n', 0, match.start()) + 1, match[0][1:-1]
@@ -94,6 +97,8 @@ def visible_text(path, source):
 
 def main():
     errors = []
+    if re.search('nonpareil[-]native', Path(__file__).read_text(encoding='utf-8')):
+        errors.append('this check writes the name out itself')
     for path in sorted(set(files())):
         if not path.is_file():
             continue

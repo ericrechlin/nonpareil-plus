@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Reading and printing the `.face` text format (version 1; nonpareil-native
+"""Reading and printing the `.face` text format (version 1; Nonpareil+
 doc/native/adaptive-skins-poc.md). A statement keeps its tokens exactly as
 written, so printing what was read gives the same bytes."""
 import re

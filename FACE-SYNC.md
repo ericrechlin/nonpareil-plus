@@ -28,21 +28,20 @@ face/vendor.sh --check
 ```
 
 The wrapper reads the full commit from `face/nonpareil-revision` and runs
-that commit's `tools/face-sync`. It uses the adjacent `../nonpareil-native`
+that commit's `tools/face-sync`. It uses the adjacent `../nonpareil-plus`
 checkout if present. To use another local checkout or bare repository, set
-`NONPAREIL_DIR=/path/to/nonpareil-native`. Its Git object database must
+`NONPAREIL_DIR=/path/to/nonpareil-plus`. Its Git object database must
 contain the pin. Working-tree edits in Nonpareil do not enter the export.
 
 Without a local checkout the wrapper fetches the pin into a temporary
-repository from GitHub. CI can supply a Nonpareil checkout via
-`NONPAREIL_DIR` or provide Git credentials with read access to the private
-Nonpareil repository. The commands require a POSIX shell, Git, Python 3.9+
-and unified `diff`. Building the applications uses the committed exports.
+repository from GitHub (`NONPAREIL_REMOTE` names another one). The commands
+require a POSIX shell, Git, Python 3.9+ and unified `diff`. Building the
+applications uses the committed exports.
 
 ## Updating
 
 ```sh
-export NONPAREIL_DIR=/path/to/nonpareil-native
+export NONPAREIL_DIR=/path/to/nonpareil-plus
 face/vendor.sh --update REV
 face/vendor.sh --check
 git diff

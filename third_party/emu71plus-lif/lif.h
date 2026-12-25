@@ -4,7 +4,7 @@
  *   This file is part of Emu71
  *
  *   LIF, the Logical Interchange Format: the volumes on the images of the
- *   HP-IL drives inside Emu71+ (issue 48)
+ *   HP-IL drives inside Emu71+
  *
  *   Free software, under the terms of the GNU General Public License as
  *   published by the Free Software Foundation: version 2 of the License, or

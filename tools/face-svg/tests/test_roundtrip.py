@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Round-trip tests. The corpus is every face of nonpareil-native (set
+"""Round-trip tests. The corpus is every face of Nonpareil+ (set
 NONPAREIL_REPO, default: this repository) and of the trees named in
 FACE_SVG_EXTRA (other emulators that use this renderer, separated by ':');
 without them only the fixtures run."""

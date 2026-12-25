@@ -1,6 +1,4 @@
-# The error conditions of the HP-12C for the "DM Style" display (nonpareil-native
-# ../logs/dm-319-errors.md in the review has them with the
-# method).
+# The error conditions of the HP-12C for the "DM Style" display.
 #
 # The HP-12C back label has no error list: neither the photograph the repository's
 # drawing transcribes (a Wikimedia Commons photograph, CC0, Pittigrilli)

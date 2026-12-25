@@ -4,7 +4,7 @@
  *   This file is part of Emu71
  *
  *   LIF, the Logical Interchange Format: the volumes on the images of the
- *   HP-IL drives inside Emu71+ (issue 48)
+ *   HP-IL drives inside Emu71+
  *
  *   A LIF volume is a medium of 256-byte sectors. Sector 0 is the volume
  *   header: magic 8000h, 6-byte label, directory start sector, LIF ID 1000h,

@@ -13,7 +13,7 @@ def run(args):
  r=subprocess.run(adb+list(map(str,args)),text=True,capture_output=True,timeout=180)
  if r.returncode:raise RuntimeError(r.stdout+r.stderr)
  return r.stdout
-remote='/data/local/tmp/nonpareil-native-tests'
+remote='/data/local/tmp/nonpareil-plus-tests'
 run(['shell','mkdir','-p',remote])
 for name in ['np-model-test','np-peripheral-test','np-extended-test','np-module-test','np-program-test','np-extended15-test','np-memory-module-test','np-audio-test','np-hpil-test','np-hpil-tcp-test','np-state-test','np-infrared-test','np-lod-test','np-module-placement-test','np-timer-test','np-debugger-test','np-mnemonics-test','np-hp65-test','np-hp65-card-test','np-trace-test','np-breakpoint-test','np-memory-edit-test','np-module-info-test','np-dump-test','np-thermal-udp-test','np-ncd-errors-test','np-kml-commands-test','np-module-persistence-test','np-rambox-test','np-hepax-rambox-test','np-hp25c-test','np-pick-state-test']:
  run(['push',a.binaries/name,remote+'/'+name]);run(['shell','chmod','755',remote+'/'+name])

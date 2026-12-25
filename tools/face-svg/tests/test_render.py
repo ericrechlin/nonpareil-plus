@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """The SVG against the app's own renderer, and the stretch preview against the
 renderer at stretched sizes. Needs NP_FACE_TEST (np-face-test of a built
-nonpareil-native), Playwright with Chromium, and the prepared calculators
-(build/runtime/faceplates) of the nonpareil-native checkout NONPAREIL_REPO."""
+Nonpareil+), Playwright with Chromium, and the prepared calculators
+(build/runtime/faceplates) of the Nonpareil+ checkout NONPAREIL_REPO."""
 import glob
 import os
 import re

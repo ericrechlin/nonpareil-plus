@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""The format's stretch rules (nonpareil-native native/face.c np_face_resolve
+"""The format's stretch rules (Nonpareil+ native/face.c np_face_resolve
 and the item mapping that follows it), applied to a `.face` text: the result is
 a face of the target size, in target pixels, with nothing left to stretch.
 Exported as SVG it is a preview of what a window of that shape shows.
