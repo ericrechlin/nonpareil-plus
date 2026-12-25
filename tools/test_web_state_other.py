@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Open State with a file of another calculator opens that calculator; the one in front is kept, and a file that
-cannot be read changes nothing."""
+cannot be read changes nothing. The import of a DM41 dump or a V41
+configuration keeps what it replaces in the same way."""
 from web_test_support import Checks, arguments, choose_state, chromium, display, new_page, open_model, served
 
 
@@ -81,6 +82,54 @@ def main():
         page.wait_for_timeout(4000)
         check('The backups are there after a reload', len(labels()) == 7, page.evaluate(model))
         page.keyboard.press('Escape')
+        # The clock was set back: the backup just made is older than the others, and stays.
+        open_model(page, '25')
+        page.wait_for_timeout(1000)
+        keys(page, '6')
+        newer = display(page)
+        page.evaluate("() => { const now = Date.now; Date.now = () => now() - 1e11; }")
+        open_state(page, state)
+        page.evaluate("() => { const now = Date.now; Date.now = () => now() + 1e11; }")
+        count = len(labels())
+        page.locator('#confirm-buttons button').nth(5).click()
+        page.wait_for_timeout(1500)
+        check('A backup made with the clock set back stays', count == 7 and display(page) == newer, (count, display(page), newer))
+        # A DM41 dump or a V41 configuration replaces what the HP-41 in front holds.
+        def bring(kind, name, data):
+            with page.expect_file_chooser() as chosen:
+                page.evaluate("id => document.getElementById(id).click()", kind + '-import')
+            chosen.value.set_files({'name': name, 'mimeType': 'application/octet-stream', 'buffer': data})
+            page.wait_for_timeout(2000)
+        open_model(page, '41cx')
+        page.wait_for_timeout(2500)
+        for number, kind in enumerate(('dump', 'lod')):
+            empty = display(page)
+            with page.expect_download() as download:
+                page.evaluate("id => document.getElementById(id).click()", kind + '-export')
+            name, exported = download.value.suggested_filename, open(download.value.path(), 'rb').read()
+            keys(page, '789')
+            held = display(page)
+            check(f'{kind}: a number is keyed in', held != empty and '789' in held, repr(held))
+            for bad in (name, 'bad.' + ('dmp' if kind == 'dump' else 'lod')):
+                bring(kind, bad, exported[:len(exported) // 2] if bad == name else b'no import')
+            shown = []
+            if number:
+                shown = labels()
+                page.keyboard.press('Escape')
+            else:   # no backup, so the page does not ask
+                with page.expect_file_chooser():
+                    page.evaluate("document.getElementById('state-restore').click()")
+            check(f'{kind}: a file that cannot be read changes nothing and leaves no backup',
+                  display(page) == held and len(shown) == (0 if not number else 3), (display(page), shown))
+            bring(kind, name, exported)
+            shown = labels()
+            check(f'{kind}: what the HP-41CX held is a backup', len(shown) == 3 + number, shown)
+            if len(shown) > 1:
+                page.locator('#confirm-buttons button').nth(1).click()
+            page.wait_for_timeout(2000)
+            check(f'{kind}: and opens', display(page) == held, (display(page), held))
+            page.keyboard.press('Backspace')
+            page.wait_for_timeout(500)
         # The browser has no room for the backup: nothing opens.
         open_model(page, '34c')
         page.wait_for_timeout(1000)

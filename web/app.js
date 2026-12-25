@@ -1033,15 +1033,39 @@ function currentSession() {
   if (!state) throw new Error('State save failed.');
   return sessionValue(stateWithCardLibrary(state));
 }
-async function listKeptStates(id) {
+/* What the calculator in front holds is kept before a file replaces it: the key of the copy, null when the user goes
+ * on without one, or undefined to stop. */
+async function keepFrontState(generation, act, replaces) {
+  let key = null;
+  try { key = await keepReplacedState(currentModel, currentSession()); } catch (error) {
+    if (generation !== modelGeneration) return undefined;
+    if (await confirmAction(act + ' without a backup?', 'The browser cannot keep a backup of what the ' +
+        modelName(currentModel) + ' holds now. ' + replaces,
+        [{id: 'open-without-backup', label: act, value: true}]) !== true) return undefined;
+  }
+  if (generation === modelGeneration) return key;
+  if (key) dropKeptState(key);
+  return undefined;
+}
+/* An import into the calculator in front; undefined when the user stopped it. */
+async function importOverFront(generation, replaces, run) {
+  const copy = await keepFrontState(generation, 'Import', replaces);
+  if (copy === undefined) return undefined;
+  let ok = false;
+  try { ok = run(); } finally { if (!ok && copy) dropKeptState(copy); }
+  if (ok) listKeptStates(currentModel, copy);
+  return ok;
+}
+/* The copy just made is never one of those that go, also when the clock was set back. */
+async function listKeptStates(id, made = null) {
   let times = [];
   try {
     const keys = await keptStateStore('readonly', store => store.getAllKeys(keptStateRange(id)));
     times = keys.map(key => key[1]).reverse();
-    if (times.length > KEPT_STATES) {
-      const last = times[KEPT_STATES];
-      await keptStateStore('readwrite', store => store.delete(IDBKeyRange.bound([id, 0], [id, last])));
-      times.length = KEPT_STATES;
+    const old = times.filter(time => time !== made?.[1]).slice(KEPT_STATES - (made ? 1 : 0));
+    if (old.length) {
+      await keptStateStore('readwrite', store => old.map(time => store.delete([id, time])).pop());
+      times = times.filter(time => !old.includes(time));
     }
   } catch (error) { /* no storage: nothing to offer */ }
   if (currentModel === id) keptStates = {model: id, times};
@@ -8190,21 +8214,13 @@ $('state-restore').onclick = async () => {
   /* What the calculator holds now is kept before a state of its own replaces it. */
   let replaced = null;
   if (!other || other === currentModel) {
-    try { replaced = await keepReplacedState(currentModel, currentSession()); } catch (error) {
-      if (generation !== modelGeneration) return;
-      if (await confirmAction('Open without a backup?', 'The browser cannot keep a backup of what the ' +
-          modelName(currentModel) + ' holds now. Opening the state replaces it.',
-          [{id: 'open-without-backup', label: 'Open', value: true}]) !== true) return;
-    }
-    if (generation !== modelGeneration) {
-      if (replaced) dropKeptState(replaced);
-      return;
-    }
+    replaced = await keepFrontState(generation, 'Open', 'Opening the state replaces it.');
+    if (replaced === undefined) return;
   }
   const ok = withStaged(file.name, file.data,
     (p) => cStr(p, (q) => cCall('state_restore', q)));
   let changed = false;
-  if (ok) listKeptStates(currentModel);
+  if (ok) listKeptStates(currentModel, replaced);
   else {
     if (replaced) dropKeptState(replaced);
     /* A state of another calculator opens that one; the one in front is kept as at every change. */
@@ -8637,8 +8653,9 @@ $('dump-import').onclick = async () => {
   if (!file || !currentModel)
     return;
   if (!await resolveRegisterDrafts('importing calculator state') || generation !== modelGeneration) return;
-  const ok = withStaged(file.name, file.data,
-    (p) => cStr(p, (q) => cCall('dump_import', q)));
+  const ok = await importOverFront(generation, 'The dump replaces it.', () => withStaged(file.name, file.data,
+    (p) => cStr(p, (q) => cCall('dump_import', q))));
+  if (ok === undefined) return;
   note(ok ? 'Dump imported; press ON.'
           : 'Dump import rejected; calculator unchanged.');
   if (ok)
@@ -8709,16 +8726,18 @@ $('lod-import').onclick = async () => {
       const lods = entries.filter(entry => /\.lod$/i.test(entry.name));
       if (lods.length !== 1) throw new Error('ZIP must contain exactly one LOD document.');
       if (!await resolveRegisterDrafts('importing a calculator configuration') || generation !== modelGeneration) return;
-      const ok = retainDependencies(entries, dir =>
-        cStr(dir + '/' + lods[0].name, p => cCall('lod_import', p)));
+      const ok = await importOverFront(generation, 'The configuration replaces it.', () => retainDependencies(entries, dir =>
+        cStr(dir + '/' + lods[0].name, p => cCall('lod_import', p))));
+      if (ok === undefined) return;
       note(ok ? 'LOD bundle imported.' : 'LOD import rejected; calculator unchanged.' + lodReason());
       if (ok) { refreshCapabilities(); showStateNotice('V41 configuration imported'); }
     } catch (error) { note('ZIP rejected: ' + error.message); }
     return;
   }
   if (!await resolveRegisterDrafts('importing a calculator configuration') || generation !== modelGeneration) return;
-  const ok = withStaged(file.name, file.data,
-    (p) => cStr(p, (q) => cCall('lod_import', q)));
+  const ok = await importOverFront(generation, 'The configuration replaces it.', () => withStaged(file.name, file.data,
+    (p) => cStr(p, (q) => cCall('lod_import', q))));
+  if (ok === undefined) return;
   note(ok ? 'LOD imported.'
           : 'LOD import rejected; calculator unchanged.' + lodReason());
   if (ok) {
