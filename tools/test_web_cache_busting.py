@@ -22,7 +22,7 @@ been for a while.
    reload both appear. Then the pac's 15C faces gain a cyan block and the overlay is
    renamed; after a reload both changes show.
 
---control takes the hash out of both archives' requests and expects the stale face: the
+--control takes the hash out of both archives' requests, the runtime's excepted, and expects the stale face: the
 fault this guards against. Run it too, or a pass proves nothing.
 
     python3 tools/test_web_cache_busting.py --old OLD.zip --candidate NEW.zip --work DIR
@@ -80,7 +80,7 @@ def deploy(archive, site, age, mark, control):
     with zipfile.ZipFile(archive) as z:
         z.extractall(site)
     if control:
-        without_hashes(site)
+        without_hashes(site, runtime=False)
     if mark:
         sums = (site / 'SHA256SUMS').read_text()
         for name in FACES:

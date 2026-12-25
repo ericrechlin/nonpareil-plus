@@ -24,15 +24,16 @@ BUILD = ROOT / 'build' / 'wasm'
 EVIDENCE = ROOT / 'doc' / 'native' / 'evidence' / 'web-0.14-2026-11-14'
 
 
-def without_hashes(site):
+def without_hashes(site, runtime=True):
     """Plant a fault in an unpacked web archive: its page asks for every file by its plain name, without
-    the hash that makes a browser fetch a changed file."""
+    the hash that makes a browser fetch a changed file. With runtime=False the two runtime files keep
+    their hash: a page that gets an old one of those does not start at all."""
     app = Path(site) / 'app.js'
     text = app.read_text()
     line = "resolved.searchParams.set('v', hash.slice(0, 16));"
     if text.count(line) != 1:
         raise ValueError('app.js no longer adds the hash in the line this test takes out; adapt without_hashes')
-    app.write_text(text.replace(line, ''))
+    app.write_text(text.replace(line, '' if runtime else "if (name.startsWith('nonpareil_js.')) " + line))
 
 
 class Checks:

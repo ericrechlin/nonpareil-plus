@@ -5,7 +5,8 @@ with its HTTP cache on disk (the one in memory does not keep a file as large as 
 that lets browsers keep the runtime for an hour.
 
 --control takes the hash out of both archives' requests and expects the browser to answer with the kept
-old runtime first: the fault this guards against. Run it too, or a pass proves nothing."""
+old runtime first, and the page, which checks it, to start with the new one or to refuse it: the fault this
+guards against. Run it too, or a pass proves nothing."""
 import argparse,hashlib,json,tempfile,threading,zipfile,functools
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from pathlib import Path
@@ -41,10 +42,15 @@ try:
         save('old-load-and-cache',passed=True,model=page.evaluate('window.nonpareilTest.currentModel'),runtime=[r for r in responses if 'nonpareil_js.' in r['url']]);responses.clear()
         newmanifest=deploy(a.candidate);old,new=[dict(reversed(line.split('  ',1)) for line in m.decode().splitlines()) for m in (oldmanifest,newmanifest)]
         changed={'/'+n:new[n][:16] for n in RUNTIME if old[n]!=new[n]};assert changed,'both archives have the same runtime: nothing to test'
-        page.reload();ready();runtime=[r for r in responses if 'nonpareil_js.' in r['url']]
+        page.reload()
+        if a.control:page.wait_for_function('window.nonpareilTest&&window.nonpareilTest.currentModel||document.querySelector("#status").textContent.startsWith("Boot failed:")',timeout=60000)
+        else:ready()
+        runtime=[r for r in responses if 'nonpareil_js.' in r['url']]
         kept=[r['url'] for r in runtime if r['fromDiskCache'] and urlparse(r['url']).path in changed]
         if a.control:
-            assert kept,runtime;save('control-without-hashes-old-runtime-comes-first',passed=True,kept=kept);c.close();raise SystemExit(0)
+            started=page.evaluate('!!(window.nonpareilTest&&window.nonpareilTest.currentModel)');status=page.locator('#status').inner_text()
+            assert kept,runtime;assert started or 'Cannot verify nonpareil_js.js against SHA256SUMS' in status,status
+            save('control-without-hashes-old-runtime-comes-first',passed=True,kept=kept,started=started,status=status);c.close();raise SystemExit(0)
         # Each changed runtime file is asked for once, under its new hash; an unchanged one stays in the cache.
         assert not kept and sorted(asked)==sorted(f'{n}?v={h}' for n,h in changed.items()),(asked,runtime);assert page.evaluate('window.nonpareilTest.currentModel')=='16c';save('same-context-in-place-upgrade',passed=True,model='16c',runtime=runtime)
         # A visitor without the kept old runtime: the last release's list with the new files is refused.
