@@ -374,13 +374,14 @@ bool np_paste_shown(np_app *a, const char *typed) {
     if (!nonzero) return true;
     if (have_power != want_power || have_negative != want_negative) continue;
     if (!strcmp(have, want)) return true;
+    if (is_hp01(a->kml->model)) continue;   /* it shows every digit it took */
     /* A full display does not show all of a long number, above all beside an exponent, of two digits: what it shows
        must be right then. */
     size_t room = 0, zeros = 0;
     for (const char *p = text; *p; p++) room += digit(*p);
     for (const char *p = number; *p && !(*p >= '1' && *p <= '9'); p++) zeros += *p == '0';
     const size_t exponent = strchr(typed, 'E') ? 2 : 0;
-    if (room < (is_hp01(a->kml->model) ? 7u : exponent ? 9u : 10u) || room <= exponent + zeros) continue;
+    if (room < (exponent ? 9u : 10u) || room <= exponent + zeros) continue;
     if (room - exponent - zeros >= strlen(want)) continue;
     want[room - exponent - zeros] = 0;
     for (size_t n = strlen(want); n && want[n - 1] == '0'; n--) want[n - 1] = 0;

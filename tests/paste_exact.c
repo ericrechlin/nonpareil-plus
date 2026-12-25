@@ -8,9 +8,15 @@
 
 static const char *const texts[] = {"1234567890", "9876543210", "1122334455", "6677889900", "3.05", "-0.5", "1.5E1", "-2.2E-22", "4.4E90",
                                     "3E33", "8.7E78", "6.5E-56", "-1.234567E11", "12345678", "11223344", "55667788", "99001.1", "1.234567891E12",
-                                    "-9.876543219E-45", "123456.7891E5", "1111111111E9", "0.0123456789", "-0.00123456789", "0.5000000005"};
+                                    "-9.876543219E-45", "123456.7891E5", "1111111111E9", "0.0123456789", "-0.00123456789", "0.5000000005",
+                                    "1.2345678", "1234567.8", "0.1234567"};
 enum { TEXTS = sizeof texts / sizeof *texts, HOLD = 100 };
 
+static unsigned digits(const char *text) {   /* without the zero before the point, which the HP-01 does not count */
+  unsigned n = 0;
+  for (; *text; text++) n += *text >= '0' && *text <= '9' && (n || strncmp(text, "0.", 2));
+  return n;
+}
 static void run(np_app *a, unsigned frames) {
   while (frames--) np_tick(a, 0.02);
 }
@@ -114,7 +120,7 @@ int main(int argc, char **argv) {
         np_tick(a, 0.0013 * (phase * 7 + t));
         paste(a, texts[t], 0, 0, true, shown, sizeof shown, reason);
         /* The HP-01 takes seven digits of eight, and Paste says so. */
-        const bool taken = strcmp(a->kml->model, "01") || strlen(texts[t]) != 8;
+        const bool taken = strcmp(a->kml->model, "01") || digits(texts[t]) < 8;
         if (strcmp(shown, want[t]) || (*reason != 0) == taken) {
           bad++;
           fprintf(stderr, "FAIL HP-%s Paste %s: [%s], slowly [%s] %s\n", a->kml->model, texts[t], shown, want[t], reason);
