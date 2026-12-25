@@ -48,9 +48,12 @@ def gpl3(kml):
              'published by the Free Software Foundation.  Note that permission is NOT',
              'granted to redistribute or modify Nonpareil under the terms of any other',
              'version, earlier or later, of the General Public License.')
-    return re.sub(r'(?ms)^(#[ \t]*)under the terms of the GNU General Public License,? version 2\b.*?'
+    out = re.sub(r'(?ms)^(#[ \t]*)under the terms of the GNU General Public License,? version 2\b.*?'
                   r'any later version of the General Public License\.',
                   lambda match: '\n'.join(match[1] + line for line in lines), kml)
+    if re.search(r'General Public License,?\s+(?:#\s*)?version 2\b', out):
+        raise ValueError('a KML notice still names GPL version 2; its wording is not one gpl3() knows')
+    return out
 
 
 def compose_face(layout, dest, save_input=lambda path: None):
