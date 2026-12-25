@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Convenience targets; the build itself is CMake (README.md, RELEASING.md).
-.PHONY: all check check-full check-quick clean
+.PHONY: all check check-full check-quick clean dmg deploy
 UNAME_S := $(shell uname -s)
 
 all:
@@ -24,4 +24,12 @@ clean:
 	cmake --build build/native-small --target clean
 ifeq ($(UNAME_S),Darwin)
 	test ! -f build/qt-macos/CMakeCache.txt || cmake --build build/qt-macos --target clean
+endif
+
+ifeq ($(UNAME_S),Darwin)
+dmg:
+	tools/macos_packages.sh
+
+deploy:
+	tools/macos_packages.sh --deploy
 endif

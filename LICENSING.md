@@ -143,7 +143,9 @@ The Linux and macOS versions of Nonpareil+ link Qt 6 (QtCore, QtGui, QtWidgets) 
 General Public License, version 3. The Qt libraries are not modified and can be replaced. The `.deb` uses the
 distribution's Qt; the AppImage carries Qt together with the copyright file of each bundled package. Both ship
 `Qt-notice.txt` and `LICENSES/Qt-LGPL-3.0.txt` (the system's exact text of the LGPL-3, which refers to the GPL-3
-in `LICENSES/GPL-3.0.txt`). The macOS build uses Homebrew’s Qt (`qtbase`) as shared libraries in the same way.
+in `LICENSES/GPL-3.0.txt`). The macOS development build uses Homebrew’s Qt (`qtbase`) as shared libraries in the same way.
+The macOS DMG (`nonpareil-plus.dmg`) carries the official universal Qt 6.12 frameworks, unmodified and replaceable,
+with the same notices; `LICENSES/Qt-LGPL-3.0.txt` in the tree is the LGPL-3 text that package ships.
 
 ## The AppImage runtime
 
