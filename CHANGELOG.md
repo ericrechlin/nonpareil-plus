@@ -9,6 +9,13 @@ Everything saved with 1.0 opens.
 - **Linux: Auto Save On Exit says when it cannot save**, and the window stays open. An almost full disk no longer empties the settings.
 - **Web and Nonpareil-Lite: the HP-75C's disc and the HP-97's paper are kept** when the page is closed right after they changed.
 - **Nonpareil-Lite: a saved calculator that cannot be opened is no longer overwritten.** You are told, and can save it as a file, now also in the web page and on Android.
+- **Paste ends a number that is still being keyed in.** Its digits used to be added to that number. The number now stays in Y, and the pasted one is in X. The HP-01 has no stack, and says that the number must be finished first.
+- **Web: Open state keeps what it replaces**, also when an older file of the same calculator is opened.
+- **Web: a second tab with the same calculator says why it does not save:** the other tab saved it first.
+- **Web: a state with a module of your own opens in another browser.** The page asks for the module's file by name.
+- **Keys on a slow computer or phone.** The HP-75C no longer drops a key typed right after RTN, CLR or ATTN, a key pressed right after another is seen at a quarter of the speed, and a short tap is no longer taken for a long press.
+- **HP-41 overlays:** the lettering stands clear and beside its own key in landscape too, and FIRE on the PINBALL overlay is larger.
+- **HP-35 Version 4:** SIN, LN and R on the keys are as large as the other words, and the x of CLx is as tall as CL.
 
 ## 1.0
 
