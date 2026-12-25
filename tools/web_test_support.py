@@ -142,6 +142,15 @@ def open_model(page, model, skin='adaptive'):
     page.wait_for_timeout(300)
 
 
+def choose_state(page, data, name='carried.nst'):
+    """Open state with this file, past the question that also offers the backups."""
+    with page.expect_file_chooser() as chosen:
+        page.evaluate("document.getElementById('state-restore').click()")
+        if page.locator('#open-state-file').is_visible():
+            page.click('#open-state-file')
+    chosen.value.set_files({'name': name, 'mimeType': 'application/octet-stream', 'buffer': data})
+
+
 def display(page):
     return page.evaluate('window.nonpareilTest.module().UTF8ToString('
                          'window.nonpareilTest.module()._npw_display_text())')

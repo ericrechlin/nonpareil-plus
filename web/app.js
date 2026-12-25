@@ -305,6 +305,16 @@ async function moduleRefused(title, message) {
     '\n\nYour current port configuration was preserved.', [], 'OK');
 }
 
+/* A module file's name as this page stores it. */
+function moduleFileName(name) {
+  return name.replace(/[^A-Za-z0-9_.-]+/g, '_').replace(/^[^A-Za-z0-9_]/, '_') || 'module';
+}
+/** What the core reads in a module's file, as a state names it, or null.
+ * @returns {{digest: string, title: string} | null} */
+function moduleIdentity(path) {
+  const [digest, title = ''] = cStr(path, p => text('module_identity', p)).split('\n');
+  return digest ? {digest, title} : null;
+}
 /* Plug name into the port chosen in #module-port, replacing what is there.
  * A plug into an empty port asks only when something is lost; a replace
  * always asks. Resolves to the note to show, or null when nothing changed. */
@@ -326,7 +336,7 @@ async function plugModule(name, data, generation) {
   let ok = false;
   /* The file keeps its own name in the messages; the page's copy has a plain one ("ZENROM (1).mod"
    * is ZENROM_1_.mod), which the kept session takes back after a reload. */
-  const stored = name.replace(/[^A-Za-z0-9_.-]+/g, '_').replace(/^[^A-Za-z0-9_]/, '_') || 'module';
+  const stored = moduleFileName(name);
   try {
     ok = retainDependencies([{name: stored, data}], dir =>
       cStr(dir + '/' + stored, p => cCall('module_install', p, port)));
@@ -963,7 +973,8 @@ function sessionState(saved) {
   for (const {path, data} of value.modules) {
     const match = typeof path === 'string' && /^\/dependencies\/[1-9][0-9]*\/([^/]+)$/.exec(path);
     if (!match || !DEPENDENCY_NAME.test(match[1]) || typeof data !== 'string' || files.has(path)) throw new Error('Invalid session module');
-    files.set(path, {name: files.size + '-' + match[1], data: sessionBytes(data)});
+    const taken = [...files.values()].some(file => file.name.toLowerCase() === match[1].toLowerCase());
+    files.set(path, {name: (taken ? files.size + '-' : '') + match[1], data: sessionBytes(data)});
   }
   // A file with the same upload path may already belong to another model's
   // checkpoint. Give this checkpoint's sidecars their own MEMFS directory.
@@ -1859,14 +1870,14 @@ async function stageAndOpen(id, skin, options) {
      * untouched. */
     const path = statePath(id);
     sessionBase(id);
-    const given = options.state || null;   /* Open State: this file instead of the kept session */
+    let given = options.state || null;   /* Open State: this file instead of the kept session */
     if (given && id.startsWith('41')) {
-      await stageStateModules(given);
+      given = await stageStateModules(given);
       if (generation !== modelGeneration) return false;
     }
-    const saved = !options.fresh && !given && !M.FS.analyzePath(path).exists ? loadSession(id) : null;
+    let saved = !options.fresh && !given && !M.FS.analyzePath(path).exists ? loadSession(id) : null;
     if (saved) {
-      await stageStateModules(saved);
+      saved = await stageStateModules(saved);
       if (generation !== modelGeneration) return false;
       M.FS.mkdirTree('/states');
       M.FS.writeFile(path, saved);
@@ -5750,7 +5761,7 @@ function loadFailed(status, message, retry) {
   faceFailed(message, retry, !!currentModel);
 }
 
-const WEB_BRIDGE_ABI = 0x4e505710; // native/web.c npw_bridge_abi
+const WEB_BRIDGE_ABI = 0x4e505711; // native/web.c npw_bridge_abi
 const RUNTIME_MISMATCH = 'Web runtime files do not match this frontend. Reload the page and deploy nonpareil_js.js and nonpareil_js.wasm from the same complete web archive.';
 async function loadWebRuntime() {
   // The package's checksum file binds the generated wrapper and WASM. Verify
@@ -8015,24 +8026,75 @@ $('program-library-load').onclick = async () => {
   await refreshProgramCapacity();
 };
 
-/* Saved module paths may belong to an earlier page's MEMFS. Supply shipped
- * modules at the native restorer's bundled modules location. */
-async function stageStateModules(data) {
+/* The files of the modules the user gave this page. */
+function givenModules() {
+  if (!M.FS.analyzePath('/dependencies').exists) return [];
+  const names = path => M.FS.readdir(path).filter(name => name !== '.' && name !== '..').map(name => path + '/' + name);
+  return names('/dependencies').flatMap(names);
+}
+/* Puts the modules a state needs where the core finds them. A saved path may belong to an earlier
+ * page's MEMFS or to another computer: a module that ships with the page is fetched into the
+ * core's modules folder, and one of the user's is found among this page's files by its SHA-256,
+ * whatever its name and folder. With ASK, the user is asked for a file that is still missing.
+ * Returns the state, with the paths that changed, or null when the user did not give the file. */
+async function stageStateModules(data, ask = false) {
   const doc = new DOMParser().parseFromString(new TextDecoder().decode(data), 'application/xml');
   const modules = doc.querySelectorAll('state > module[path]');
-  if (modules.length > 4) return;
+  if (!modules.length || modules.length > 4 || doc.querySelector('parsererror')) return data;
+  const generation = modelGeneration;
+  let changed = false;
   for (const module of modules) {
-    const path = module.getAttribute('path');
-    const name = path.split('/').pop();
-    if (!BUNDLED_MODULES.includes(name) || M.FS.analyzePath(path).exists) continue;
-    const dest = '/modules/' + name;
-    if (M.FS.analyzePath(dest).exists) continue;
-    const bytes = await fetchModule(name);
-    if (bytes) {
-      M.FS.mkdirTree('/modules');
-      M.FS.writeFile(dest, bytes);
+    const path = module.getAttribute('path'), name = path.split(/[\\/]/).pop();
+    const digest = module.getAttribute('sha256'), title = module.getAttribute('name');
+    const matches = file => {
+      const found = moduleIdentity(file);
+      return !!found && (digest ? found.digest === digest : !title || found.title === title);
+    };
+    if (digest && matches(path)) continue;
+    const shipped = '/modules/' + name;
+    if (BUNDLED_MODULES.includes(name) && !M.FS.analyzePath(shipped).exists) {
+      const bytes = await fetchModule(name);
+      if (bytes) {
+        M.FS.mkdirTree('/modules');
+        M.FS.writeFile(shipped, bytes);
+      }
     }
+    if (matches(shipped)) continue;
+    /* States of the original Nonpareil have no digest: there the file's name must be the same too. */
+    let file = givenModules().find(given => matches(given) &&
+      (digest || given.split('/').pop().toLowerCase() === name.toLowerCase())) || '';
+    if (!file && ask) {
+      const wanted = title ? '"' + title + '" (' + name + ')' : name;
+      if (await confirmAction('Module needed', 'This state needs the module ' + wanted +
+          '. Choose its .MOD file to continue.',
+          [{id: 'choose-state-module', label: 'Choose .MOD file…', value: true}]) !== true) {
+        note('State not opened: it needs the module ' + wanted + '. Calculator unchanged.');
+        return null;
+      }
+      if (generation !== modelGeneration) return null;
+      const chosen = await pickModelFile('.mod,.mod1,.bin');
+      if (!chosen) return null;
+      const stored = moduleFileName(chosen.name);
+      try {
+        retainDependencies([{name: stored, data: chosen.data}], dir => {
+          if (matches(dir + '/' + stored)) file = dir + '/' + stored;
+          return file;
+        });
+      } catch (error) {
+        note(error.message);
+        return null;
+      }
+      if (!file) {
+        note(chosen.name + ' is not the module ' + wanted + '. Calculator unchanged.');
+        return null;
+      }
+    }
+    if (!file) continue;                         // the core refuses the state
+    module.setAttribute('path', file);
+    module.setAttribute('sha256', moduleIdentity(file).digest);
+    changed = true;
   }
+  return changed ? new TextEncoder().encode(new XMLSerializer().serializeToString(doc)) : data;
 }
 /** The calculator of ours that a state file was saved on, or ''. */
 function stateCalculator(file) {
@@ -8066,16 +8128,17 @@ $('state-restore').onclick = async () => {
   if (!file || !currentModel)
     return;
   if (!await resolveRegisterDrafts('restoring calculator state') || generation !== modelGeneration) return;
-  if (currentModel.startsWith('41')) {
-    await stageStateModules(file.data);
-    if (generation !== modelGeneration) return;
+  const other = stateCalculator(file);
+  if ((other || currentModel).startsWith('41')) {
+    const data = await stageStateModules(file.data, true);
+    if (!data || generation !== modelGeneration) return;
+    file.data = data;
   }
   const ok = withStaged(file.name, file.data,
     (p) => cStr(p, (q) => cCall('state_restore', q)));
   let changed = false;
   if (!ok) {
     /* A state of another calculator opens that one; the one in front is kept as at every change. */
-    const other = stateCalculator(file);
     if (other && other !== currentModel) {
       let copy;
       try { copy = await keepReplacedState(other); } catch (error) {

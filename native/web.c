@@ -51,6 +51,7 @@
 #include "hp41_power.h"
 #include "hp41_program.h"
 #include "memory_edit.h"
+#include "mod1_file.h"
 #include "module_info.h"
 #include "pause_notice.h"
 #include "skin_switch.h"
@@ -65,7 +66,7 @@
 /* Checked before any frontend simulator/FS call. Old or mispaired generated
  * wrappers must not silently dispatch through a different minified ABI. */
 EMSCRIPTEN_KEEPALIVE
-int npw_bridge_abi(void) { return 0x4e505710; }
+int npw_bridge_abi(void) { return 0x4e505711; }
 
 static char open_bridge_error[640];
 
@@ -1734,6 +1735,23 @@ _Static_assert(NP_MODULE_INSTALL == 0 && NP_MODULE_REMOVE == 1 && NP_MODULE_MOVE
 
 EMSCRIPTEN_KEEPALIVE
 const char *npw_module_message(void) { return module_message; }
+
+/* The SHA-256 and the title of the module file at PATH, a line each, as a state names a module; empty when it is
+ * no module. */
+EMSCRIPTEN_KEEPALIVE
+const char *npw_module_identity(const char *path) {
+  static char identity[65 + 256];
+  char digest[65];
+  np_port_module module;
+  FILE *file = fopen(path, "rb");
+  bool valid = file && mod1_image_digest(file, digest) && np_port_module_read(path, &module);
+  if (file) fclose(file);
+  char *title = valid ? np_state_module_title(module.title) : NULL;
+  identity[0] = 0;
+  if (valid) snprintf(identity, sizeof identity, "%s\n%s", digest, title ? title : "");
+  free(title);
+  return identity;
+}
 
 EMSCRIPTEN_KEEPALIVE
 int npw_module_preview(int op, int port, int to, const char *path) {
