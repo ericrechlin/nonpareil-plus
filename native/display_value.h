@@ -17,10 +17,12 @@ np_value_kind np_display_value(np_app *app, char *out, size_t size);
 typedef struct {
   sim_t *sim; /* caller must cancel on any model/state/mode transition */
   size_t count, values;
+  size_t lead; /* the first keys, which end a number still being keyed in */
   bool alpha, text;
   int keys[NP_PASTE_MAX_KEYS]; /* physical key taps, or HP-75C text characters */
 } np_paste_keys;
-/* Numeric stack entries use ENTER only between values. HP-75C text is one
+/* Numeric stack entries use ENTER only between values. A number still being
+   keyed in is ended first and stays in Y. HP-75C text is one
    editable line without RETURN. Alpha mode does not toggle ALPHA. The entire
    input is validated before returning any keys.
    Caller owns paced ordinary key down/up replay, releases, generation/lifecycle

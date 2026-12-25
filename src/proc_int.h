@@ -277,6 +277,8 @@ struct sim_t
   void *instruction_hook_ref;
   sim_debug_record *record;
   bool changed;             /* see sim_changed */
+  int keys_pressed[32];     /* see sim_keys_pressed */
+  int keys_pressed_count;
 #else
   bool       *breakpoint;
 #endif

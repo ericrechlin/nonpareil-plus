@@ -1737,6 +1737,18 @@ const char *sim_get_ncd_fn (sim_t *sim)
 #ifdef NP_NATIVE
 bool sim_changed (const sim_t *sim) { return sim->changed; }
 void sim_set_changed (sim_t *sim, bool changed) { sim->changed = changed; }
+int sim_keys_pressed (const sim_t *sim, const int **keys)
+{
+  *keys = sim->keys_pressed;
+  return sim->keys_pressed_count;
+}
+static void note_key (sim_t *sim, int keycode)
+{
+  const int room = sizeof (sim->keys_pressed) / sizeof (sim->keys_pressed [0]);
+  if (sim->keys_pressed_count == room)
+    memmove (sim->keys_pressed, sim->keys_pressed + 1, --sim->keys_pressed_count * sizeof (sim->keys_pressed [0]));
+  sim->keys_pressed [sim->keys_pressed_count++] = keycode;
+}
 #endif
 
 
@@ -1753,6 +1765,7 @@ void sim_event (sim_t      *sim,
 #ifdef NP_NATIVE
   if (event == event_reset || event == event_clear_memory) sim_record_mark(sim, "Reset");
   if (event == event_reset || event == event_clear_memory) sim->changed = true;
+  if (event == event_reset || event == event_clear_memory || event == event_restore_completed) sim->keys_pressed_count = 0;
 #endif
   msg.cmd = CMD_EVENT;
   msg.chip = chip;
@@ -2255,7 +2268,7 @@ void sim_key (sim_t *sim, int keycode, bool state)
   chip_t *extra_chip = NULL;
   int extra_ret_line;
 #ifdef NP_NATIVE
-  if (state) sim->changed = true;
+  if (state) { sim->changed = true; note_key (sim, keycode); }
   if (sim->lp && np_lp_key(sim, keycode, state))
     return;
 #endif

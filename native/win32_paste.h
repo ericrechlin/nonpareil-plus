@@ -72,7 +72,9 @@ static bool np_wp_mode(np_win_paste *p,np_app *a) {
     if(ar<0||er<0||!sim_read_register(a->sim,lcd,ar,0,&ann)||
        !sim_read_register(a->sim,lcd,er,0,&enabled)||!enabled)return false;
     bool shifted=p->plan.alpha&&p->next&&p->plan.keys[p->next-1]==31;
-    if(((ann&1)!=0)!=p->plan.alpha||(ann&2)||((ann&128)!=0)!=shifted)return false;
+    /* ALPHA pressed twice ends a number that was being keyed in. */
+    bool alpha=p->plan.alpha||(p->plan.lead&&p->next==1);
+    if(((ann&1)!=0)!=alpha||(ann&2)||((ann&128)!=0)!=shifted)return false;
   } else if (platform == PLATFORM_VOYAGER) {
     bool exponent_prefix = !strcmp(id, "16c") && p->next && p->next < p->plan.count &&
                            p->plan.keys[p->next - 1] == 42 && p->plan.keys[p->next] == 49;

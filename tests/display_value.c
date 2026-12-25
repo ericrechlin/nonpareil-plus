@@ -114,6 +114,7 @@ int main(int argc,char **argv){
   CHECK(!np_paste_plan(a,"12345678901",&plan,error,sizeof error));CHECK(!plan.count);
   CHECK(!np_paste_plan(a,"1E100",&plan,error,sizeof error));CHECK(!plan.count);
   CHECK(!np_paste_plan(a,"1\n\n2",&plan,error,sizeof error));CHECK(!plan.count);
+  key(a,41);
   CHECK(np_paste_plan(a,"1\n2\n",&plan,error,sizeof error));CHECK(plan.values==2&&plan.count==3);
   np_close(a);
  }

@@ -55,7 +55,9 @@ int main(int argc,char **argv) {
  puts("PASS actual breakpoint, pause, I/O, generation and deadline cancellation release held keys without CPU advancement or hidden resume");
  if(calcdef_get_platform(sim_get_calcdef(a->sim))==PLATFORM_COCONUT) {
   /* Actual ROM/key mode transition, deliberately bypassing the frontend's
-     earlier manual-input cancellation to exercise the replay boundary itself. */
+     earlier manual-input cancellation to exercise the replay boundary itself.
+     ENTER first: a number still open would be ended with ALPHA. */
+  key(a,41);
   assert(np_wp_begin(&paste,a,"12",15,now,error,sizeof error));
   assert(np_wp_tick(&paste,a,15,now)==NP_WP_ACTIVE&&paste.down);
   sim_advance(a->sim,4000);assert(np_wp_tick(&paste,a,15,now+16)==NP_WP_ACTIVE&&!paste.down);
@@ -68,6 +70,7 @@ int main(int argc,char **argv) {
     if(sim_get_chip_info(a->sim,lcd)->type==CHIP_COCONUT_LCD)break;
   assert(lcd);int annreg=sim_find_register(a->sim,lcd,"ann"),enreg=sim_find_register(a->sim,lcd,"enable");
   for(int control=0;control<3;control++) {
+    key(a,41);
     assert(np_wp_begin(&paste,a,"12",16,now,error,sizeof error));
     assert(np_wp_tick(&paste,a,16,now)==NP_WP_ACTIVE&&paste.down);
     sim_advance(a->sim,4000);assert(np_wp_tick(&paste,a,16,now+16)==NP_WP_ACTIVE&&!paste.down);

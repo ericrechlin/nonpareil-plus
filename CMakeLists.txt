@@ -1306,6 +1306,8 @@ endif()
 if(EXISTS "${CMAKE_SOURCE_DIR}/build/all-calculators/12c/12c.kml")
  add_test(NAME display-value-locale-12c COMMAND np-display-value-test "${CMAKE_SOURCE_DIR}/build/all-calculators/12c/12c.kml" --locale)
 endif()
+add_executable(np-paste-open-entry-test tests/paste_open_entry.c)
+target_link_libraries(np-paste-open-entry-test PRIVATE nonpareil_core m)
 file(GLOB value_fixtures "${CMAKE_SOURCE_DIR}/build/all-calculators/*/*.kml")
 foreach(value_fixture ${value_fixtures})
  get_filename_component(value_model "${value_fixture}" NAME_WE)
@@ -1316,6 +1318,9 @@ foreach(value_fixture ${value_fixtures})
   continue()
  endif()
  np_model_family(family "${value_model}")
+ if(NOT value_model MATCHES "^(10|75c)$")   # the HP-10 has no Paste, the HP-75C pastes text
+  np_batch(paste-open-entry-${family} ${value_model} COMMAND np-paste-open-entry-test "${value_fixture}")
+ endif()
  # Entry checks also assert the pre-entry numeric display. HP-41 ALPHA
  # starts from a different keyboard state, so it keeps a separate smoke case.
  if(value_model MATCHES "^(01|10|16c.*|41c|41cv|41cx)$")

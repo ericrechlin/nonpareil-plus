@@ -535,6 +535,8 @@ bool sim_disassemble_runtime (sim_t        *sim,
    cleared: a key pressed, a switch moved, a module, a register or memory written, a reset. */
 bool sim_changed(const sim_t *sim);
 void sim_set_changed(sim_t *sim, bool changed);
+/* The last keys pressed, the oldest first, 32 at most; none after a reset or a restored state. */
+int sim_keys_pressed(const sim_t *sim, const int **keys);
 /* Single-owner native hosts advance the core explicitly; no GLib thread. */
 void sim_advance(sim_t *sim, unsigned cycles);
 bool sim_has_pse(sim_t *sim);

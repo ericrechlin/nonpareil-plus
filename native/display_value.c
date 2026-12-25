@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 #include "display_value.h"
 #include "memory_edit.h"
+#include "keymap.h"
 #include "mode_switch.h"
 #include "proc_capricorn.h"
 #include "user_registers.h"
@@ -229,6 +230,119 @@ static bool plan_integer(np_app *a, np_y_state state, const char *line, np_paste
   return true;
 }
 
+/* The keys for CHS and EEX. The HP-16C's EEX is f CHS. */
+static void sign_keys(np_app *a, int *chs, int *eex) {
+  const char *model = a->kml->model;
+  if (coconut(a)) { *chs = 42; *eex = 43; }
+  else if (is_16c(model)) { *chs = 49; *eex = 49; } /* CHS and f CHS */
+  else if (is_hp01(model)) { *chs = 30; *eex = NP_NO_KEY; } /* shift - */
+  else if (calcdef_get_platform(sim_get_calcdef(a->sim)) == PLATFORM_VOYAGER) {
+    *chs = 16; *eex = !strcmp(model, "10c") ? NP_NO_KEY : 26;
+  } else if (!strcmp(model, "91") || !strcmp(model, "97")) { *chs = -22; *eex = -23; }
+  else if (!strcmp(model, "92")) { *chs = -22; *eex = NP_NO_KEY; }
+  else if (!strcmp(model, "95c")) { *chs = 22; *eex = 23; }
+  else { *chs = mapped(a, 'c'); *eex = mapped(a, 'e'); }
+  if (!strcmp(model, "70") || !strcmp(model, "80")) *eex = NP_NO_KEY;
+  if (!strcmp(model, "80")) *chs = 43;
+}
+static int legend_key(np_app *a, const char *legend) {
+  const np_keymap_layout *layout = np_keymap_find(a->kml->model);
+  for (unsigned i = 0; layout && i < layout->count; i++)
+    if (!strcmp(layout->keys[i].legend, legend)) return layout->keys[i].code;
+  return NP_NO_KEY;
+}
+/* The digits of a number without its leading zeros. */
+static const char *significant(const char *s) {
+  while (*s == '0') s++;
+  return s;
+}
+/* Whether the next digit would be added to a number still being keyed in. The HP-41 has a flag for it. On the others
+   the last keys pressed tell, and the display must show the number they make: the 2 of FIX 2 is no entry. A lone 0
+   does not count, the next digit replaces it. */
+static bool entry_open(np_app *a, bool integer) {
+  if (coconut(a)) {
+    bool open;
+    return np_mem_flag_read(a, 45, &open) == NP_MEM_OK && open;
+  }
+  static const char digits[] = "0123456789abcdef";
+  int code[16], chs, eex, back = legend_key(a, "←");
+  if (back == NP_NO_KEY) back = legend_key(a, "BSP");
+  sign_keys(a, &chs, &eex);
+  const bool shifted_eex = is_16c(a->kml->model);
+  const int radix = mapped(a, '.');
+  for (int i = 0; i < 16; i++) code[i] = i < 10 || integer ? mapped(a, digits[i]) : NP_NO_KEY;
+  const int *key;
+  const int count = sim_keys_pressed(a->sim, &key);
+  char typed[40] = "";
+  unsigned n = 0, exponent_digits = 0;
+  bool exponent = false, sign = false, last_sign = false;
+  for (int i = 0; i < count; i++) {
+    int k = key[i], d = 0;
+    last_sign = false;
+    while (d < 16 && (code[d] == NP_NO_KEY || code[d] != k)) d++;
+    const bool float_eex = shifted_eex && !integer && k == 42 && i + 1 < count && key[i + 1] == eex;
+    if (d < 16) {
+      if (exponent) exponent_digits++;
+      else typed[n++] = digits[d];
+    } else if (float_eex || (!shifted_eex && eex != NP_NO_KEY && k == eex)) {
+      exponent = true;
+      i += float_eex;
+    } else if (k == radix && radix != NP_NO_KEY && !integer) {
+      if (!exponent) typed[n++] = '.';
+    } else if (k == chs && chs != NP_NO_KEY) {
+      sign = last_sign = true;
+    } else if (k == back && back != NP_NO_KEY) {
+      if (exponent_digits) exponent_digits--;
+      else if (exponent) exponent = false;
+      else if (n) n--;
+      if (!n && !exponent) sign = false;
+    } else {   /* any other key ends the entry */
+      n = exponent_digits = 0;
+      exponent = sign = false;
+    }
+  }
+  typed[n] = 0;
+  if (!n && !exponent) return false;
+  if (!strcmp(typed, "0") && !exponent && !sign) return false;
+  /* CHS also turns a finished number, and in the 16C's integer modes it changes every digit. */
+  if (last_sign) return true;
+
+  char entered[40], shown[NP_VALUE_CAPACITY];
+  size_t en = 0, sn = 0;
+  for (unsigned i = 0; i < n; i++) if (typed[i] != '.') entered[en++] = typed[i];
+  entered[en] = 0;
+  const char *t = np_display_text(a);
+  while (t && space(*t)) t++;
+  for (; t && *t && !space(*t) && sn + 1 < sizeof shown; t++) {
+    const char c = (char)tolower((unsigned char)*t);
+    if (digit(c) || (integer && c >= 'a' && c <= 'f')) shown[sn++] = c;
+    else if (isalpha((unsigned char)c)) return false;   /* a message */
+  }
+  shown[sn] = 0;
+  const char *e = significant(entered), *s = significant(shown);
+  en = strlen(e);
+  sn = strlen(s);
+  if (exponent) return !en || !sn || *e == *s;
+  if (integer) return (en == sn || en > 8) && en >= sn && !strcmp(e + en - sn, s);   /* a window of eight digits */
+  return !strcmp(e, s) || (sn >= 7 && en > sn && !strncmp(e, s, sn));   /* digits that no longer fit are not taken */
+}
+/* End the entry as a function key does: its number stays in the stack below the pasted one. Exchanging X and Y twice
+   leaves the stack as it is. On the HP-41 any key can be assigned another function, only ALPHA cannot. */
+static bool end_entry(np_app *a, np_paste_keys *plan) {
+  const char *model = a->kml->model;
+  int key[2] = {NP_NO_KEY, NP_NO_KEY};
+  if (coconut(a)) key[0] = legend_key(a, "ALPHA");
+  else if (!strcmp(model, "65") || !strcmp(model, "67")) {   /* g 7 and h 7 */
+    key[0] = 35;
+    key[1] = mapped(a, '7');
+    if (key[1] == NP_NO_KEY) return false;
+  } else key[0] = legend_key(a, "x≷y");
+  for (int twice = 0; twice < 2; twice++)
+    if (!tap(plan, key[0]) || (key[1] != NP_NO_KEY && !tap(plan, key[1]))) return false;
+  plan->lead = plan->count;
+  return true;
+}
+
 static bool plan_real(np_app *a, char radix, const char *line, np_paste_keys *plan,
                       char *error, size_t size) {
   if (!radix && (strchr(line, '.') || strchr(line, ',')))
@@ -249,17 +363,7 @@ static bool plan_real(np_app *a, char radix, const char *line, np_paste_keys *pl
     return fail(plan, error, size, "Use up to 10 digits and an exponent between -99 and 99.");
 
   int chs, eex;
-  if (coconut(a)) { chs = 42; eex = 43; }
-  else if (programmer) { chs = 49; eex = 49; } /* CHS and f CHS */
-  else if (watch) { chs = 30; eex = NP_NO_KEY; } /* shift - */
-  else if (calcdef_get_platform(sim_get_calcdef(a->sim)) == PLATFORM_VOYAGER) {
-    chs = 16; eex = !strcmp(model, "10c") ? NP_NO_KEY : 26;
-  } else if (!strcmp(model, "91") || !strcmp(model, "97")) { chs = -22; eex = -23; }
-  else if (!strcmp(model, "92")) { chs = -22; eex = NP_NO_KEY; }
-  else if (!strcmp(model, "95c")) { chs = 22; eex = 23; }
-  else { chs = mapped(a, 'c'); eex = mapped(a, 'e'); }
-  if (!strcmp(model, "70") || !strcmp(model, "80")) eex = NP_NO_KEY;
-  if (!strcmp(model, "80")) chs = 43;
+  sign_keys(a, &chs, &eex);
 
   bool negative = number[0] == '-';
   const char *p = number + negative;
@@ -337,6 +441,8 @@ bool np_paste_plan(np_app *a, const char *text, np_paste_keys *out, char *error,
   }
   if (!watch && !strcmp(model, "10"))
     return fail(out, error, size, "The HP-10 doesn't support paste. Use its number keys.");
+  const bool open = entry_open(a, programmer && state.integer);
+  const bool ended = !open || end_entry(a, &plan);
   const char *p = text;
   while (*p) {
     const char *end = p;
@@ -357,6 +463,8 @@ bool np_paste_plan(np_app *a, const char *text, np_paste_keys *out, char *error,
     if (*p == '\r') p++;
     if (*p == '\n') p++;
   }
+  if (!ended)
+    return fail(out, error, size, "Finish or clear the number being entered before pasting.");
   *out = plan;
   return true;
 }

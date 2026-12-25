@@ -23,7 +23,7 @@ keymap uses no Ctrl keys, so none of these chords takes a calculator key.
   selects image; Shift and Alt together copy nothing.
 - **AltGr** is Ctrl plus *right* Alt, so right Alt never counts: AltGr+C on
   a European layout types its character and copies nothing.
-- Ctrl+V is Paste as entry into X. It enters a pasted number. On the HP-75C it types one line into the editor. Press RETURN to submit the line.
+- Ctrl+V is Paste as entry into X. It enters a pasted number. A number still being keyed in is ended first and stays in Y. The HP-01 has no stack and asks you to finish or clear it. On the HP-75C it types one line into the editor. Press RETURN to submit the line.
 
 The decision is the pure function `np_cc_chord` in
 `native/win32_ctrl_copy.h`. It has no Windows API. `np_copy_display_text`
