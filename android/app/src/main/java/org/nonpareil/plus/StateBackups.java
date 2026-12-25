@@ -15,9 +15,10 @@ final class StateBackups {
  static File ofOpenState(File folder,String model)throws IOException{return File.createTempFile(model+REPLACED,".nst",folder);}
  /** Newest first. */
  static File[] list(File folder,String model){return starting(folder,model+SAVED,model+REPLACED);}
- static void prune(File folder,String model){
-  File[] found=starting(folder,model+REPLACED);
-  for(int i=KEPT;i<found.length;i++)found[i].delete();
+ /** The one just made stays, also when the clock was set back and the others are newer. */
+ static void prune(File folder,String model,File made){
+  int kept=made==null?0:1;
+  for(File found:starting(folder,model+REPLACED))if(!found.equals(made)&&++kept>KEPT)found.delete();
  }
  private static File[] starting(File folder,String... starts){
   File[] found=folder.listFiles((dir,name)->{

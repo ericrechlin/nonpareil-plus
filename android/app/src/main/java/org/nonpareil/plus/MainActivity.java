@@ -184,6 +184,11 @@ static native int hostClocks(int change);   /* np_hp41/hp75_set_host_clock; bits
  static native int hpilAutoIdy(long h,int change);
  static native boolean lod(long h,String path,boolean save);
  static native boolean dump(long h,String path,boolean save);
+ /** A key was pressed or something was changed since the calculator opened. */
+ static native boolean used(long h);
+ /** The same since setSaved. */
+ static native boolean changed(long h);
+ static native void setSaved(long h);
  static native String[] programNames(long h);
  static native boolean exportProgram(long h,String path,int index);
  static native boolean program(long h,String path,boolean save);
@@ -1251,13 +1256,53 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
   }
   save();
  }
+ /** The calculator in front opened with what was saved of it, or with a state file. */
+ private boolean holdsSaved;
+ /** The contents of the state file it was opened with last. The same file again, with nothing done since, needs no backup:
+  *  it would push out the others. */
+ private byte[] openedState;
+ private static byte[] contents(File file){
+  try{return java.nio.file.Files.readAllBytes(file.toPath());}catch(IOException ex){return null;}
+ }
+ private void stateOpened(byte[] state,File backup){
+  holdsSaved=true;openedState=state;setSaved(handle);
+  StateBackups.prune(getFilesDir(),model,backup);modulesChanged();showStateNotice(stateNotice());
+ }
+ /** What the calculator in front holds, before a file takes its place: a backup, which Open state… offers.
+  *  Null for a new one that was not used. */
+ private File keepFront()throws IOException{
+  if(!holdsSaved&&!used(handle))return null;
+  File backup=StateBackups.ofOpenState(getFilesDir(),model);
+  if(!state(handle,backup.getPath(),true)){backup.delete();throw new IOException("Cannot keep the state of the "+calculatorName(model)+".");}
+  return backup;
+ }
+ private void importDump(File file)throws IOException{
+  File backup=keepFront();
+  if(dump(handle,file.getPath(),false)){
+   openedState=null;
+   StateBackups.prune(getFilesDir(),model,backup);
+   message("Dump imported. Standard extended RAM was configured as needed. Press ON to resume. HP-41C/CV X-functions ROMs remain separate.");
+   return;
+  }
+  if(backup!=null)backup.delete();
+  message("Cannot import DM41 file. Check the file and select a compatible HP-41 model.");
+ }
  /** Replaces the calculator in front with a state file's; a file it cannot use changes nothing. A state of another
   *  calculator opens that one, as on Linux. */
  void openState(File file){
   quiet.input(System.nanoTime());   // the automatic save follows it, as after a key
-  if(state(handle,file.getPath(),false)){modulesChanged();showStateNotice(stateNotice());return;}
   String other=stateCalculator(file);
-  if(other==null||other.equals(model)){restoreFailed(file);return;}
+  if(other==null||other.equals(model)){
+   byte[] state=contents(file);
+   File backup=null;
+   try{if(state==null||changed(handle)||!Arrays.equals(state,openedState))backup=keepFront();}catch(IOException ex){message(ex.getMessage());return;}
+   if(state(handle,file.getPath(),false))stateOpened(state,backup);
+   else{
+    if(backup!=null)backup.delete();
+    restoreFailed(file);
+   }
+   return;
+  }
   File copy=new File(getCacheDir(),"open-other.nst");   // file may be a passing one, and a question can come first
   try{java.nio.file.Files.copy(file.toPath(),copy.toPath(),java.nio.file.StandardCopyOption.REPLACE_EXISTING);}
   catch(IOException ex){restoreFailed();return;}
@@ -1287,7 +1332,7 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
     if(!state(handle,backup.getPath(),true)){backup.delete();throw new IOException("Cannot keep the state of the "+calculatorName(next)+".");}
    }
    quiet.input(System.nanoTime());
-   if(state(handle,copy.getPath(),false)){StateBackups.prune(getFilesDir(),next);modulesChanged();showStateNotice(stateNotice());return;}
+   if(state(handle,copy.getPath(),false)){stateOpened(contents(copy),backup);return;}
    if(backup!=null)backup.delete();
    select(prior);
    restoreFailed();
@@ -1430,6 +1475,7 @@ private boolean selectTimed(String next){
   applyBeepPreference();
   audioOpen();
   setSpeed(handle,savedSpeed(next));
+  holdsSaved=stateFile;openedState=null;
   if(had)paused=false;                /* different model starts running */
   if(paused)pause(handle,true);
   getPreferences(0).edit().putString("model",model).apply();
@@ -3749,16 +3795,20 @@ private static final Object[][] MENU={
   finally{if(directory!=null)V41Bundle.deleteDirectory(directory);}
  }
  private void importV41(File source)throws IOException{
-  File directory=null;boolean imported=false;
+  File directory=null,backup=null;boolean imported=false;
   try{
    File configuration=source;
    if(V41Bundle.isZip(source)){
     directory=V41Bundle.newDirectory(getFilesDir());configuration=V41Bundle.extract(source,directory);
    }else if(source.length()>1024*1024)throw new IOException("LOD file too large");
+   backup=keepFront();
    imported=lod(handle,configuration.getPath(),false);
-   if(imported){modulesChanged();showStateNotice(stateNotice());}
+   if(imported){openedState=null;StateBackups.prune(getFilesDir(),model,backup);modulesChanged();showStateNotice(stateNotice());}
    if(!imported){String why=lodError();throw new IOException("Cannot import configuration. Select the matching HP-41 model and include its modules. The current calculator was preserved."+(why.isEmpty()?"":"\n\n"+why));}
-  }finally{if(directory!=null&&!imported)V41Bundle.deleteDirectory(directory);}
+  }finally{
+   if(backup!=null&&!imported)backup.delete();
+   if(directory!=null&&!imported)V41Bundle.deleteDirectory(directory);
+  }
  }
  /** HP-41 program catalog: choose a program and save it as a .raw dump. */
  void programCatalog(String title){
@@ -4598,7 +4648,7 @@ private void installBundle(android.net.Uri uri){
      byte[] b=new byte[8192];int n,total=0;while((n=in.read(b))!=-1){total+=n;if(total>(request==107?64*1024*1024:65536))throw new IOException("File too large");out.write(b,0,n);}
     }
     if(request==107){importV41(target);}
-    else if(request==105){if(dump(handle,target.getPath(),false))message("Dump imported. Standard extended RAM was configured as needed. Press ON to resume. HP-41C/CV X-functions ROMs remain separate.");else message("Cannot import DM41 file. Check the file and select a compatible HP-41 model.");}
+    else if(request==105){importDump(target);}
     else if(request==103){message(programImport(handle,target.getPath()));}
     else {cardLibrary.clearActive(model);if(!card(handle,target.getPath(),0))message("Cannot insert this card: invalid format or reader busy. The transaction may have changed calculator state.");}
    }else if(request==115){   // Browse... for an overlay file

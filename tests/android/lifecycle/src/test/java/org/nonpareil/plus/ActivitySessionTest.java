@@ -174,6 +174,81 @@ public class ActivitySessionTest {
         return MainActivity.userRegisters(activity.registerHandle()).contains(text);
     }
 
+    private static java.io.File[] backups(MainActivity activity, String model) {
+        return activity.getFilesDir().listFiles((dir, name) -> name.startsWith(model + "-replaced-"));
+    }
+
+    /** A state file of the calculator in front: what it held is a backup, also when no key was pressed since it came back. */
+    @Test public void openStateKeepsTheCalculatorInFront() throws Exception {
+        MainActivity activity = prepared("25", "34c").create().start().resume().get();
+        java.io.File files = activity.getFilesDir(), saved = new java.io.File(files, "carried.nst");
+        for (int i = 0; i < 100; i++) MainActivity.tick(activity.registerHandle(), 0.02);
+        assertTrue(MainActivity.state(activity.registerHandle(), saved.getPath(), true));
+        activity.openState(saved);
+        assertEquals("a new calculator makes no backup", 0, backups(activity, "25").length);
+        store(activity, "12.5");
+        assertTrue(MainActivity.state(activity.registerHandle(), saved.getPath(), true));
+        store(activity, "77.25");
+        activity.openFromIntent(new Intent().putExtra(MODEL, "34c"));
+        activity.openFromIntent(new Intent().putExtra(MODEL, "25"));   // it comes back, and no key is pressed
+        assertTrue(holds(activity, "77.25"));
+        for (int i = 0; i < 5; i++) {   // backups of a clock that was ahead
+            java.io.File ahead = new java.io.File(files, "25-replaced-" + i + ".nst");
+            Files.copy(saved.toPath(), ahead.toPath());
+            assertTrue(ahead.setLastModified(System.currentTimeMillis() + 1000L * 86400 * 365));
+        }
+        java.io.File aside = new java.io.File(files, "25-saved-1.nst");   // what Start fresh set aside
+        Files.copy(saved.toPath(), aside.toPath());
+        activity.openState(saved);
+        assertTrue("the file's register", holds(activity, "12.5"));
+        java.io.File[] kept = backups(activity, "25");
+        assertEquals(5, kept.length);
+        java.io.File made = null;
+        for (java.io.File file : kept) if (file.lastModified() < System.currentTimeMillis() + 1000L * 86400) made = file;
+        assertNotNull("what the HP-25 held is no backup", made);
+        assertTrue("set aside before", aside.isFile());
+        for (int i = 0; i < 7; i++) activity.openState(saved);
+        assertTrue("the same file again pushes it out", made.isFile());
+        // no state, or no room for the backup: nothing changes
+        Files.write(saved.toPath(), "no state".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        activity.openState(saved);
+        assertTrue("untouched", holds(activity, "12.5"));
+        assertEquals("no backup for a file that did not open", 5, backups(activity, "25").length);
+        java.io.File outside = java.io.File.createTempFile("carried", ".nst");
+        Files.copy(made.toPath(), outside.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        if (files.setWritable(false) && !files.canWrite()) {
+            activity.openState(outside);
+            assertTrue("opened without a backup", holds(activity, "12.5"));
+        }
+        assertTrue(files.setWritable(true));
+        activity.openState(outside);
+        assertTrue("the backup", holds(activity, "77.25"));
+        assertTrue(outside.delete());
+    }
+
+    /** A DM41 dump or a V41 configuration takes the place of what the HP-41 holds: that is a backup too. */
+    @Test public void importDumpKeepsTheCalculatorInFront() throws Exception { imported(105, ".d41"); }
+    @Test public void importV41KeepsTheCalculatorInFront() throws Exception { imported(107, ".lod"); }
+    private void imported(int request, String kind) throws Exception {
+        MainActivity activity = prepared("41cx").create().start().resume().get();
+        java.io.File dump = java.io.File.createTempFile("front", kind), bad = java.io.File.createTempFile("bad", kind);
+        store(activity, "12.5");
+        assertTrue(request == 105 ? MainActivity.dump(activity.registerHandle(), dump.getPath(), true)
+            : MainActivity.lod(activity.registerHandle(), dump.getPath(), true));
+        Files.write(bad.toPath(), "no import".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        store(activity, "77.25");
+        activity.onActivityResult(request, Activity.RESULT_OK, new Intent().setData(Uri.fromFile(bad)));
+        assertTrue("untouched", holds(activity, "77.25"));
+        assertEquals("no backup for a file that cannot be read", 0, backups(activity, "41cx").length);
+        activity.onActivityResult(request, Activity.RESULT_OK, new Intent().setData(Uri.fromFile(dump)));
+        assertTrue("the file's register, " + kind, holds(activity, "12.5"));
+        java.io.File[] kept = backups(activity, "41cx");
+        assertEquals("what the HP-41CX held is a backup", 1, kept.length);
+        activity.openState(kept[0]);
+        assertTrue("the backup", holds(activity, "77.25"));
+        assertTrue(dump.delete() && bad.delete());
+    }
+
     /** A state file of another calculator opens that calculator; nothing that either of them held is lost. */
     @Test public void openStateChangesToItsCalculator() throws Exception {
         MainActivity activity = prepared("25", "34c").create().start().resume().get();

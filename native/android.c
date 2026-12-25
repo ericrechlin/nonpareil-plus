@@ -1442,6 +1442,15 @@ JNIEXPORT jboolean JNICALL JNI(inputsIdle)(JNIEnv *e, jclass c, jlong h) {
   const np_app *a = (const np_app *)(intptr_t)h;
   return np_inputs_idle(a) && !np_paper_button_held(a) && a->slide.sw < 0;
 }
+JNIEXPORT jboolean JNICALL JNI(used)(JNIEnv *e, jclass c, jlong h) {
+  return np_used((np_app *)(intptr_t)h);
+}
+JNIEXPORT jboolean JNICALL JNI(changed)(JNIEnv *e, jclass c, jlong h) {
+  return np_changed((np_app *)(intptr_t)h);
+}
+JNIEXPORT void JNICALL JNI(setSaved)(JNIEnv *e, jclass c, jlong h) {
+  np_set_saved((np_app *)(intptr_t)h);
+}
 JNIEXPORT jboolean JNICALL JNI(running)(JNIEnv *e, jclass c, jlong h) {
   return sim_running(((np_app *)(intptr_t)h)->sim);
 }
