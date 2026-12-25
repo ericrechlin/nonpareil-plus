@@ -3620,7 +3620,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     case RESTORE:
       if (app) { /* starts at what was put aside for this calculator, the first time in a session */
         static bool asked;
-        if (!asked) autosave_newest_kept(path, sizeof path);
+        if (!asked) autosave_newest(path, sizeof path, "kept");
         asked = true;
       }
       if (app && choose(w, path, false, "Nonpareil state (*.nst)\0*.nst\0\0")) {
@@ -3641,12 +3641,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     case DUMP_OPEN:
       if (app && choose(w, path, false,
                         "DM41 dump (*.d41)\0*.d41\0All files\0*.*\0\0")) {
-        if (!np_hp41_import_dump(app, path))
-          MessageBoxA(w,
-                      "Cannot import dump. Select the matching HP-41 memory "
-                      "configuration and a valid DM41 file.",
-                      "DM41 import", MB_ICONERROR);
-        else {
+        if (dump_import(w, path)) {
           np_cl_clear_active();np_win32_registers_changed();
           MessageBoxA(w,
                       "Dump imported. Press ON to resume the calculator. "

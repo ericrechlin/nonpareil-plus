@@ -131,7 +131,7 @@ static int audit_dialog(HWND w, const char *text, const char *title, UINT flags)
     rotate_dialogs++;
     return IDOK;
   }
-  if (!strncmp(scenario, "state-", 6) && !strcmp(title, "Restore state")) {
+  if (!strncmp(scenario, "state-", 6) && (!strcmp(title, "Restore state") || !strcmp(title, "DM41 import"))) {
     printf("%s: %s\n", title, text);
     state_messages++;
     return IDOK;
@@ -418,7 +418,7 @@ static LSTATUS fixture_set(HKEY key,const char *name,DWORD reserved,DWORD type,c
 static int prepared_tree_case(void) {
   static const char *const names[] = {"named-variant", "modules-choose", "calculator-question-41", "modules-open",
     "paper-kept", "module-browser", "module-rom", "startup-responsive", "state-other-35", "state-replaced", "recent-resume", "state-argument",
-    "fresh-start", "change-question-25", "running-change-41"};
+    "fresh-start", "change-question-25", "running-change-41", "state-front-25", "state-dump-41"};
   for (unsigned i = 0; i < sizeof names / sizeof *names; i++) if (!strcmp(scenario,names[i])) return 1;
   return 0;
 }
@@ -2098,6 +2098,128 @@ static int running_change(HWND w) {
   require(running_41_goes_on(before, saved, back, running_41_count(app)), "the running HP-41CV comes back as it was");
   puts("PASS a running program when the calculator changes");
   return 0;
+}
+/* The copies of what a calculator held, all of them and those that show the text; `clear` deletes them. */
+static int front_copies(const char *kml, const char *text, int *with, bool clear) {
+  char folder[4096], pattern[4200];
+  WIN32_FIND_DATAA found;
+  int count = 0;
+  *with = 0;
+  require(autosave_path(folder, sizeof folder), "recovery folder");
+  *strrchr(folder, '\\') = 0;
+  snprintf(pattern, sizeof pattern, "%s\\%s-saved-*.nst", folder, app->kml->model);
+  HANDLE find = FindFirstFileA(pattern, &found);
+  if (find == INVALID_HANDLE_VALUE) return 0;
+  do {
+    char path[4400];
+    snprintf(path, sizeof path, "%s\\%s", folder, found.cFileName);
+    if (clear) { DeleteFileA(path); continue; }
+    np_app *a = np_open(kml);
+    if (a && np_state_restore(a, path) && strstr(np_display_text(a), text)) ++*with;
+    if (a) np_close(a);
+    count++;
+  } while (FindNextFileA(find, &found));
+  FindClose(find);
+  return count;
+}
+/* A state file for the calculator in front: what it held stays in a copy. */
+static int state_front(HWND w) {
+  static const char *const p25 = "build/all-calculators/25/25.kml", *const p35 = "build/all-calculators/35/35.kml";
+  static const struct { unsigned flags; const char *name; } modes[] = {
+    {NP_WS_AUTOSAVE, "Auto Save Files"}, {NP_WS_AUTOSAVE | NP_WS_EXIT_SAVE, "both"}, {0, "neither, Don't Save"}};
+  char folder[MAX_PATH], other[MAX_PATH + 40], own[4096], path[4400], kept[4400];
+  int failures = 0, with;
+  require(GetTempPathA(sizeof folder, folder) != 0, "a folder");
+  snprintf(other, sizeof other, "%.200s\\front-123.nst", folder);
+  changes_answered = true;
+  SetTimer(NULL, 0, 30, close_question_timer);
+  close_answer = IDNO;
+  window_settings.flags &= ~(NP_WS_AUTOSAVE | NP_WS_EXIT_SAVE);
+  close_run(50);
+  close_key('1'); close_key('2'); close_key('3');
+  require(shows("123") && np_state_save(app, other), "a state with 123");
+  for (unsigned m = 0; m < 3; m++) {
+    window_settings.flags = (window_settings.flags & ~(NP_WS_AUTOSAVE | NP_WS_EXIT_SAVE)) | modes[m].flags;
+    np_set_saved(app);
+    require(load(w, p35) && autosave_path(own, sizeof own), "the HP-35");
+    require(load(w, p25) && autosave_path(own, sizeof own), "a new HP-25");
+    DeleteFileA(own);
+    front_copies(p25, "", &with, true);
+    require(settings_restore_state(w, other) && shows("123"), "123 opens");
+    bool none = front_copies(p25, "", &with, false) == 0;
+    require(load(w, p35) && load(w, p25), "a new HP-25 again");
+    DeleteFileA(own);
+    front_copies(p25, "", &with, true);
+    close_run(50);
+    close_key('7'); close_key('8'); close_key('9');
+    require(shows("789"), "789 is keyed in");
+    *strrchr(strcpy(path, own), '\\') = 0;
+    snprintf(kept, sizeof kept, "%.4000s\\25-kept-20260101-000000000.nst", path);
+    require(CopyFileA(other, kept, FALSE), "one put aside");
+    for (int i = 0; i < 5; i++) {   /* copies of a clock that was ahead */
+      char ahead[4400];
+      snprintf(ahead, sizeof ahead, "%.4000s\\25-saved-2999010%d-000000000.nst", path, i + 1);
+      require(CopyFileA(other, ahead, FALSE), "an older copy");
+    }
+    bool opened = settings_restore_state(w, other) && shows("123");
+    if (modes[m].flags) require(autosave_save(w, false), "the next save");
+    int count = front_copies(p25, "789", &with, false);
+    bool ok = none && opened && with == 1 && count == 5 && files_equal(kept, other);
+    printf("%s: %s, 123 %s, 789 in %d of %d copies, the one put aside %s%s\n", modes[m].name, none ? "a new one makes no copy" : "A COPY OF A NEW ONE",
+           opened ? "opens" : "DOES NOT OPEN", with, count, files_equal(kept, other) ? "stays" : "IS GONE", ok ? "" : ": WRONG");
+    failures += !ok;
+    front_copies(p25, "", &with, true);
+    for (int i = 0; i < 7; i++) { Sleep(5); require(settings_restore_state(w, other), "123 opens again"); }
+    count = front_copies(p25, "123", &with, false);
+    printf("  opened seven times more: %d copies%s\n", count, count <= 1 ? "" : ": WRONG");
+    failures += count > 1;
+    DeleteFileA(kept);
+    front_copies(p25, "", &with, true);
+  }
+  /* Resumed from an earlier session's file, and no key: that file has a name of its own and stays, so no copy is made. */
+  char earlier[4400], found[4096];
+  FILETIME when = {0};
+  bool autosaved;
+  window_settings.flags = (window_settings.flags & ~NP_WS_AUTOSAVE) | NP_WS_EXIT_SAVE;
+  np_set_saved(app);
+  require(load(w, p35) && load(w, p25), "a new HP-25");
+  DeleteFileA(own);
+  close_run(50);
+  close_key('7'); close_key('8'); close_key('9');
+  snprintf(earlier, sizeof earlier, "%.4000s\\01d0000000000000-1-25.nst", path);
+  require(shows("789") && np_state_save(app, earlier), "an earlier session's file");
+  np_set_saved(app);
+  require(load(w, p35) && load(w, p25), "a new HP-25");
+  DeleteFileA(own);
+  require(latest_state("25", found, sizeof found, &when, &autosaved) && !_stricmp(found, earlier), "the earlier session's file is offered");
+  require(settings_restore_state(w, earlier) && shows("789"), "789 is back");
+  require(settings_restore_state(w, other) && shows("123") && autosave_save(w, false), "123, and the save at exit");
+  bool still = np_state_restore(app, earlier) && shows("789");
+  printf("On Exit alone, 789 of an earlier session, no key: %s\n", still ? "still in its file" : "LOST: WRONG");
+  failures += !still;
+  DeleteFileA(earlier);
+  return failures;
+}
+/* The import of a DM41 dump replaces the memory of the HP-41 in front. */
+static int state_dump(HWND w) {
+  static const char *const p41 = "build/all-calculators/41cv/41cv.kml";
+  char folder[MAX_PATH], dump[MAX_PATH + 40], bad[MAX_PATH + 40];
+  int with;
+  require(GetTempPathA(sizeof folder, folder) != 0, "a folder");
+  snprintf(dump, sizeof dump, "%.200s\\front.d41", folder);
+  snprintf(bad, sizeof bad, "%.200s\\bad.d41", folder);
+  FILE *f = fopen(bad, "wb");
+  require(f && fputs("no dump", f) >= 0 && !fclose(f), "a bad dump");
+  window_settings.flags |= NP_WS_AUTOSAVE;
+  close_run(50);
+  require(np_hp41_export_dump(app, dump), "a dump");
+  close_key('7'); close_key('8'); close_key('9');
+  require(shows("789") && autosave_save(w, false), "789 is saved");
+  require(!dump_import(w, bad) && shows("789") && !front_copies(p41, "789", &with, false), "a bad dump changes nothing and leaves no copy");
+  require(dump_import(w, dump) && autosave_save(w, false), "the dump, and the next save");
+  int count = front_copies(p41, "789", &with, false);
+  printf("789 in %d of %d copies%s\n", with, count, with == 1 && count == 1 ? "" : ": WRONG");
+  return with != 1 || count != 1;
 }
 static int close_question(HWND w) {
   changes_answered = true;
@@ -5302,6 +5424,8 @@ static const struct review_case {
   {"recent-resume",L"build/all-calculators/35-adaptive/35.kml",recent_resume},
   {"fresh-start",L"build/all-calculators/35-adaptive/35.kml",fresh_start},
   {"state-replaced",L"build/all-calculators/35-adaptive/35.kml",state_replaced},
+  {"state-front-25",L"build/all-calculators/25/25.kml",state_front},
+  {"state-dump-41",L"build/all-calculators/41cv/41cv.kml",state_dump},
   {"state-argument",L"build/np-review-argument.nst",state_argument},
   {"module-resume",L"build/all-calculators/41cv/41cv.kml",module_resume},
   {"back-window",L"build/all-calculators/15c-adaptive/15c.kml",back_window_case},
