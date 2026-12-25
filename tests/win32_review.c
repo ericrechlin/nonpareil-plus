@@ -247,7 +247,27 @@ static int review_recent_modules_saved;
 /* ... and the HP-41 Modules Browser's splitter, a REG_DWORD there. */
 static DWORD review_browser_split;
 static int review_browser_split_saved;
+/* LastState's "kept.MODEL" values, in the case that puts files aside. */
+#define NP_REVIEW_KEPT_KEY "Software\\NonpareilPlus\\LastState"
+#define NP_REVIEW_KEPT_HKEY ((HKEY)(UINT_PTR)7)
+static struct { char name[80], value[4096]; } review_kept[4];
+static int review_kept_find(const char *name) {
+  for (int i = 0; name && *name && i < 4; i++) if (!strcmp(review_kept[i].name,name)) return i;
+  return -1;
+}
+static LSTATUS fixture_enum(HKEY key,DWORD index,char *name,DWORD *length,DWORD *type,BYTE *out,DWORD *size) {
+  for (int i = 0; key == NP_REVIEW_KEPT_HKEY && i < 4; i++) if (*review_kept[i].name && !index--) {
+    DWORD n = (DWORD)strlen(review_kept[i].value) + 1;
+    if (strlen(review_kept[i].name) >= *length || n > *size) return ERROR_MORE_DATA;
+    strcpy(name,review_kept[i].name);
+    *length = (DWORD)strlen(name);
+    memcpy(out,review_kept[i].value,n); *type = REG_SZ; *size = n;
+    return ERROR_SUCCESS;
+  }
+  return ERROR_NO_MORE_ITEMS;
+}
 static LSTATUS fixture_key(const char *name,HKEY *out) {
+  if (!strcmp(scenario,"fresh-start") && !strcmp(name,NP_REVIEW_KEPT_KEY)) { *out = NP_REVIEW_KEPT_HKEY; return ERROR_SUCCESS; }
   if (!strcmp(name,NP_REVIEW_BACK_KEY)) { *out = NP_REVIEW_BACK_HKEY; return ERROR_SUCCESS; }
   if (!strcmp(name,NP_REVIEW_COMPACT_KEY)) { *out = NP_REVIEW_COMPACT_HKEY; return ERROR_SUCCESS; }
   if (!strcmp(name,NP_REVIEW_KEYMAP_KEY)) { *out = NP_REVIEW_KEYMAP_HKEY; return ERROR_SUCCESS; }
@@ -261,6 +281,7 @@ static LSTATUS fixture_key(const char *name,HKEY *out) {
 
 static LSTATUS fixture_value(HKEY key,const char *name,DWORD *type,BYTE *out,DWORD *size) {
   const char saved[] = "35-v1";
+  if (key == NP_REVIEW_KEPT_HKEY) return review_kept_find(name) < 0 || out ? ERROR_FILE_NOT_FOUND : ERROR_SUCCESS;   /* only asked whether it is there */
   if (review_models(key)) {
     char (*models)[16] = review_models(key);
     for (unsigned i = 0; i < 8; i++) if (!strcmp(models[i],name)) {
@@ -319,6 +340,7 @@ static LSTATUS fixture_value(HKEY key,const char *name,DWORD *type,BYTE *out,DWO
   return ERROR_SUCCESS;
 }
 static LSTATUS fixture_create(const char *name,HKEY *out) {
+  if (!strcmp(scenario,"fresh-start") && !strcmp(name,NP_REVIEW_KEPT_KEY)) { *out = NP_REVIEW_KEPT_HKEY; return ERROR_SUCCESS; }
   if (!strcmp(name,"Software\\NonpareilPlus")) { *out = NP_REVIEW_ROOT_HKEY; return ERROR_SUCCESS; }
   if (!strcmp(name,NP_REVIEW_COMPACT_KEY)) { *out = NP_REVIEW_COMPACT_HKEY; return ERROR_SUCCESS; }
   if (!strcmp(name,NP_REVIEW_KEYMAP_KEY)) { *out = NP_REVIEW_KEYMAP_HKEY; return ERROR_SUCCESS; }
@@ -328,6 +350,15 @@ static LSTATUS fixture_create(const char *name,HKEY *out) {
 }
 static LSTATUS fixture_set(HKEY key,const char *name,DWORD reserved,DWORD type,const BYTE *data,DWORD size) {
   (void)reserved;
+  if (key == NP_REVIEW_KEPT_HKEY) {
+    int at = review_kept_find(name);
+    for (int i = 0; at < 0 && i < 4; i++) if (!*review_kept[i].name) at = i;
+    if (at < 0 || strncmp(name,"kept.",5) || type != REG_SZ || strlen(name) >= sizeof review_kept[at].name || size > sizeof review_kept[at].value)
+      return ERROR_ACCESS_DENIED;
+    strcpy(review_kept[at].name,name);
+    memcpy(review_kept[at].value,data,size);
+    return ERROR_SUCCESS;
+  }
   if (review_models(key)) {
     char (*models)[16] = review_models(key);
     if (!name || type != REG_DWORD || size != sizeof(DWORD) || *(const DWORD *)data != 1 || strlen(name) >= 16)
@@ -423,7 +454,14 @@ static HINSTANCE WINAPI fixture_shell_execute(HWND w, LPCWSTR verb, LPCWSTR file
 #define RegCloseKey(key) ERROR_SUCCESS
 #define RegCreateKeyExA(a,b,c,d,e,f,g,h,i) fixture_create(b,h)
 #define RegSetValueExA(a,b,c,d,e,f) fixture_set(a,b,c,d,e,f)
+#define RegEnumValueA(key,index,name,length,reserved,type,out,size) fixture_enum(key,index,name,length,type,out,size)
 static LSTATUS fixture_delete(HKEY key,const char *name) {
+  if (key == NP_REVIEW_KEPT_HKEY) {
+    int at = review_kept_find(name);
+    if (at < 0) return ERROR_FILE_NOT_FOUND;
+    *review_kept[at].name = 0;
+    return ERROR_SUCCESS;
+  }
   char (*models)[16] = review_models(key);
   if (!models || !name) return ERROR_ACCESS_DENIED;
   for (unsigned i = 0; i < 8; i++) if (!strcmp(models[i],name)) models[i][0] = 0;
