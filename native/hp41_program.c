@@ -660,27 +660,27 @@ static size_t read_code_open(np_app *a, uint8_t code[8192], bool hold_input, boo
     return 0;
   }
   int first = data_address(r) * 7 - 1, last = end_address(r) * 7 + 3;
-  size_t n = 0, complete = 0;
+  size_t n = 0, complete = 0, used = 0;
   decoder d = {FIRST, 0};
   for (int i = first; i >= last; i--) {
     if (!n && !r->bytes[i])
       continue;
     code[n++] = r->bytes[i];
-    if (decode(&d, r->bytes[i]) == GLOBAL_END)
+    int state = decode(&d, r->bytes[i]);
+    if (state == GLOBAL_END)
       complete = n;
+    if (r->bytes[i] || state != SINGLE)
+      used = n;
   }
   free(r);
   /* The last program in memory ends at the permanent .END. (outside the
      range read above), not at an END: a program keyed in without GTO ..
      is exactly that. Close it with an END so the catalog lists it and the
      exports carry it as a complete program. */
-  bool tail = false;
-  for (size_t i = complete; i < n; i++)
-    tail |= code[i] != 0;
-  if (tail && d.state != TEXT && d.state != GLOBAL_KEYCODE && n + 3 <= 8192) {
-    /* Nulls between the last step and .END. are unused room, not the program's bytes. */
-    while (n > complete && !code[n - 1])
-      n--;
+  if (used > complete && !d.text && used + 3 <= 8192) {
+    /* Nulls between the last step and .END. are unused room, not the program's bytes. A
+       null that belongs to the last step (the jump byte of GTO 01) is one of its bytes. */
+    n = used;
     code[n++] = 0xc0;
     code[n++] = 0x00;
     code[n++] = 0x0d;
