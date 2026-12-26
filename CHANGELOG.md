@@ -41,7 +41,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **Web: Open state… also keeps what it replaces when an older file of the same calculator is opened.** Until now it did so only for a file of another calculator.
 - **Web: a second tab with the same calculator says why it does not save:** the other tab saved it first.
 - **Web: a state with a module of your own opens in another browser.** The page asks for the module's file by name.
-- **Web: closing the page writes only a calculator that you used.** One you only looked at stays as it is stored. Calculators with a clock are still saved each time.
+- **Web: closing the page writes only a calculator that you used.** One you only looked at stays as it is stored. A state file you opened counts as used, and a save that the browser refused is tried again. Calculators with a clock are still saved each time.
 - **Web: Settings can ask the browser to keep the saved calculators** when the disk is almost full. Until now they could be deleted then, and nothing told you.
 - **Keys on a slow computer or phone.** The HP-75C no longer drops a key typed right after RTN, CLR or ATTN, a key pressed right after another is seen at a quarter of the speed, and a short tap is no longer taken for a long press.
 - **HP-75C by touch: SHIFT and CTL stay down while your finger is on them.** After half a second the next key used to release them, so SHIFT held with A and B gave Ab.

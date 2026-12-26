@@ -45,12 +45,69 @@ def conflicted_backup(check, browser, base):
     second.context.close()
 
 
+def opened_and_closed(check, browser, base):
+    """The state that was opened is what comes back, also when no key was pressed after it."""
+    page = new_page(browser, base)
+    open_model(page, '25')
+    page.wait_for_timeout(1500)
+    keys(page, '125')
+    with page.expect_download() as download:
+        page.evaluate("document.getElementById('state-save').click()")
+    state = download.value.path().read_bytes()
+    for wait in (0, 3000):   # before and after the save that follows an input
+        keys(page, '77')
+        older = display(page)
+        open_model(page, '34c')
+        page.wait_for_timeout(1500)
+        choose_state(page, state)
+        page.wait_for_function("window.nonpareilTest?.currentModel === '25'")
+        page.wait_for_timeout(300 + wait)
+        opened = display(page)
+        page.reload()
+        page.wait_for_function("window.nonpareilTest?.currentModel === '25'")
+        page.wait_for_timeout(1500)
+        check(f'A state opened from another calculator comes back after a reload, {wait} ms later',
+              '125' in opened and display(page) == opened, (older, opened, display(page)))
+    # The browser has no room when the calculator is left, and has some again later.
+    for back, other in ((True, '34c'), (False, '34c'), (False, '75c')):
+        keys(page, '4')
+        open_model(page, '34c')
+        page.wait_for_timeout(1500)
+        open_model(page, '25')
+        page.wait_for_timeout(1500)
+        page.evaluate('''() => {
+          const set = Storage.prototype.setItem;
+          Storage.prototype.setItem = function (key, value) {
+            if (window.noRoom && key.startsWith('nonpareil.session.')) throw new DOMException('no room', 'QuotaExceededError');
+            return set.call(this, key, value);
+          };
+          window.noRoom = true;
+        }''')
+        keys(page, '9')
+        newer = display(page)
+        open_model(page, other)
+        page.wait_for_timeout(1500)
+        page.evaluate('window.noRoom = false')
+        if back:
+            open_model(page, '25')
+            page.wait_for_timeout(300)
+        page.reload()
+        page.wait_for_function("window.nonpareilTest?.currentModel")
+        page.wait_for_timeout(1500)
+        open_model(page, '25')
+        page.wait_for_timeout(1500)
+        check('A save that failed is made up for ' + ('after switching back' if back else 'while the ' + other + ' is in front'),
+              '9' in newer and display(page) == newer, (newer, display(page)))
+    page.context.close()
+
+
 def main():
     args = arguments(__doc__)
     check = Checks()
     model = 'nonpareilTest.currentModel'
     with served(args.url) as base, chromium() as browser:
         conflicted_backup(check, browser, base)
+        opened_and_closed(check, browser, base)
         page = new_page(browser, base)
         open_model(page, '25')
         page.wait_for_timeout(1500)

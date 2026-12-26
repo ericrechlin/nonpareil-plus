@@ -913,6 +913,12 @@ const SESSION_KEY = 'nonpareil.session.';
 const storedSessions = new Map();
 const blockedSessions = new Set();
 const checkpointWarning = new Set();
+/* What this tab holds of a model and has not stored: the browser refused the write, or the user opened a state file.
+ * Only a write that went through takes a model out. Until then it counts as used and every save tries it again. */
+const unsavedSessions = new Map();
+function keepOtherSessions() {
+  for (const [id, state] of [...unsavedSessions]) if (id !== currentModel) keepSession(id, state);
+}
 
 function sessionBase(id) {
   if (!storedSessions.has(id)) storedSessions.set(id, readPreference(SESSION_KEY + id));
@@ -1013,6 +1019,7 @@ function asciiJson(value) {
 
 function keepSession(id, state) {
   if (blockedSessions.has(id)) return;
+  unsavedSessions.set(id, state);
   const key = SESSION_KEY + id;
   const previous = sessionBase(id);
   if (readPreference(key) !== previous) return sessionNotKept(id);
@@ -1020,6 +1027,7 @@ function keepSession(id, state) {
     const value = sessionValue(state, id === '75c');
     if (!writePreference(key, value)) return sessionNotKept(id);
     storedSessions.set(id, value);
+    unsavedSessions.delete(id);
     return true;
   } catch (error) {
     sessionNotKept(id);
@@ -1207,10 +1215,16 @@ function dropSession(id) {
     storedSessions.delete(id);
   }
   blockedSessions.delete(id);
+  unsavedSessions.delete(id);
   checkpointWarning.delete(id);
 }
 
+/* Every way of leaving the page ends here: what is in front, then what of the others is not stored yet. */
 function checkpointSession() {
+  checkpointFront();
+  keepOtherSessions();
+}
+function checkpointFront() {
   if (!currentModel) { keepHp75Disc(); return; }
   releaseInputs();
   const now = performance.now();
@@ -1244,8 +1258,9 @@ for (const type of ['keydown', 'keyup', 'pointerdown', 'pointerup', 'change', 'p
 function sessionTimer(display) {
   const now = performance.now();
   if (unkept.model !== currentModel) {
-    unkept = { model: currentModel, shown: display, used: false, inputAt: 0, inputFrom: 0, shownAt: 0, keptAt: 0, storedAt: now };
-    cCall('session_kept');                       // opened as it is stored; a program in it runs on
+    const unsaved = unsavedSessions.has(currentModel), from = unsaved ? now : 0;
+    unkept = { model: currentModel, shown: display, used: unsaved, inputAt: from, inputFrom: from, shownAt: 0, keptAt: 0, storedAt: now };
+    if (!unsaved) cCall('session_kept');         // opened as it is stored; a program in it runs on
   }
   if (display !== unkept.shown) {
     unkept.shown = display;
@@ -1253,7 +1268,8 @@ function sessionTimer(display) {
   }
   const input = unkept.inputAt && (now - unkept.inputAt >= SESSION_QUIET_MS || now - unkept.inputFrom >= SESSION_TYPING_MS);
   const shown = unkept.shownAt && now - unkept.shownAt >= SESSION_QUIET_MS && now - unkept.keptAt >= SESSION_SHOWN_MS;
-  const minute = !unkept.inputAt && now - unkept.storedAt >= SESSION_RUNNING_MS, runs = minute && cCall('session_changed');
+  const minute = !unkept.inputAt && now - unkept.storedAt >= SESSION_RUNNING_MS, runs = minute && (unsavedSessions.has(currentModel) || cCall('session_changed'));
+  if (minute) keepOtherSessions();
   if (minute && !runs) unkept.storedAt = now;
   if (!input && !shown && !runs) return;
   /* While a key is down it waits, but ten seconds at most: a release can get lost. */
@@ -1275,8 +1291,8 @@ let pageClosing = false, savedFrame = -1;
 /* A calculator that nobody touched is as it is stored, or new: nothing to write, and nothing of another tab to
  * replace. Those with a clock go on by themselves: an alarm that has rung is over. */
 function checkpointUsed() {
-  if (currentModel && unkept.model === currentModel && !unkept.used && !/^(01|41|75)/.test(currentModel) &&
-      !cCall('session_changed')) return;
+  if (currentModel && unkept.model === currentModel && !unkept.used && !unsavedSessions.has(currentModel) && !/^(01|41|75)/.test(currentModel) &&
+      !cCall('session_changed')) return keepOtherSessions();
   checkpointSession();
 }
 function leavingHp75() {
@@ -2191,6 +2207,7 @@ async function stageAndOpen(id, skin, options) {
     adaptiveSize = null;
     if (currentModel !== id) loadBackSizing(id);
     currentModel = id;
+    if (given) unsavedSessions.set(id, given);
     savedFrame = -1;
     if (id === '75c') window.addEventListener('beforeunload', leavingHp75);
     else window.removeEventListener('beforeunload', leavingHp75);
