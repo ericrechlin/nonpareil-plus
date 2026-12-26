@@ -1182,6 +1182,17 @@ static void checkStartupPrograms(const QString &root) {
     CHECK(w.loadStartup({}, {path}), "repeat refused on %s", qPrintable(id));
     CHECK(code() == second, "repeat changed the program on %s", qPrintable(id));
     CHECK(copies().size() == 1, "extra backup on %s", qPrintable(id));
+    const auto messages = [&] { return w.findChildren<QMessageBox *>("Command line"); };
+    CHECK(messages().isEmpty(), "startup notice shown before calculator on %s", qPrintable(id));
+    w.show();
+    QApplication::processEvents();
+    int backups = 0, warnings = 0;
+    for (auto *box : messages()) {
+      if (box->isVisible() && box->icon() == QMessageBox::Warning) ++warnings;
+      if (box->isVisible() && box->icon() == QMessageBox::Information && box->text().contains(copy)) ++backups;
+      delete box;
+    }
+    CHECK(backups == 1 && warnings > 0, "missing startup notices on %s", qPrintable(id));
     w.setOption(NPQ_OPT_EXIT_SAVE, false);
     w.setOption(NPQ_OPT_AUTOSAVE, false);
     for (const QString &name : copies()) QFile::remove(folder.filePath(name));

@@ -1145,7 +1145,7 @@ bool MainWindow::loadStartup(const QStringList &mods, const QStringList &program
   npq_app *a = face_->app();
   auto fail = [this](const QString &text) {
     std::fprintf(stderr, "nonpareil-plus: %s\n", qPrintable(text));
-    notice(tr("Command line"), text, true);
+    QTimer::singleShot(0, this, [this, text] { notice(tr("Command line"), text, true); });
     return false;
   };
   if (!a) {
@@ -1179,7 +1179,8 @@ bool MainWindow::loadStartup(const QStringList &mods, const QStringList &program
     if (!loaded) QFile::remove(copy);
     else {
       pruneReplaced(model, QString(), copy);
-      notice(tr("Command line"), tr("The saved state was kept as:\n%1\n\nFile > Open State opens it.").arg(copy), false);
+      const QString text = tr("The saved state was kept as:\n%1\n\nFile > Open State opens it.").arg(copy);
+      QTimer::singleShot(0, this, [this, text] { notice(tr("Command line"), text); });
     }
   }
   if (!mods.isEmpty() || !programs.isEmpty()) {
