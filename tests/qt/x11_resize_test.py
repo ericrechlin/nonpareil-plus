@@ -251,7 +251,10 @@ def border(model, case):
         free = {"Keep Proportions off": d.seen, "Ctrl in the middle": d.seen[-8:]}.get(case, [])
         held = d.seen[5:18] if case == "Ctrl in the middle" else [] if free else d.seen[2:]
         far = [(w, h) for w, h in held if off_shape(w, h - bar, face_w, face_h) > 2]
-        if far: wrong.append("%d of %d sizes on the way are out of proportion, as %dx%d" % (len(far), len(held), *far[-1]))
+        if far: wrong.append("%d of %d sizes on the way are out of proportion, first %dx%d, last %dx%d" % (len(far), len(held), *far[0], *far[-1]))
+        if held and not free:
+            w, h = d.place()[2:]
+            if (w, h - bar) * 2 != d.drawn()[-1]: wrong.append("the face does not fill the window after release")
         if len(set(d.seen)) < 5: wrong.append("the window took only %d sizes" % len(set(d.seen)))
         if free and off_shape(free[-1][0], free[-1][1] - bar, face_w, face_h) <= 2: wrong.append("the proportions were held")
         if free and abs(d.place()[2] - free[-1][0]) + abs(d.place()[3] - free[-1][1]) > 0: wrong.append("dragged freely to %dx%d, it ended with %dx%d" % (*free[-1], *d.place()[2:]))

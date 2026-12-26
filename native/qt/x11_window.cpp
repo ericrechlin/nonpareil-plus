@@ -82,12 +82,15 @@ bool setAspect(const QWidget *window, const QSize &shape, const QSize &beside, c
   } else {
     hints[FLAGS] |= kAspect | kBase;
     constexpr double kScale = 100000;
-    const double ratio = double(shape.width()) / shape.height(), pixel = 0.6 / std::max(100, std::min(now.width(), now.height()));
+    // Some managers count the menu even with an explicit base height. Give all of
+    // them the whole window's ratio at this width. Round only in the final hint.
+    const double w = std::max(1, now.width());
+    const double ratio = (w + beside.width()) / (w * shape.height() / shape.width() + beside.height());
+    const double pixel = 0.5 / std::max(100, std::min(now.width(), now.height()));
     hints[MIN_ASPECT] = uint32_t(kScale * ratio * (1 - pixel));
     hints[MAX_ASPECT] = uint32_t(kScale * ratio * (1 + pixel));
     hints[MIN_ASPECT + 1] = hints[MAX_ASPECT + 1] = uint32_t(kScale);
-    hints[BASE] = uint32_t(std::max(0, beside.width()));
-    hints[BASE + 1] = uint32_t(std::max(0, beside.height()));
+    hints[BASE] = hints[BASE + 1] = 0;
   }
   if (std::memcmp(hints, before, sizeof hints) == 0) return true;
   xcb_change_property(c, XCB_PROP_MODE_REPLACE, id, XCB_ATOM_WM_NORMAL_HINTS, XCB_ATOM_WM_SIZE_HINTS, 32, WORDS, hints);

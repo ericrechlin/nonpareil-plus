@@ -1885,15 +1885,9 @@ void MainWindow::updateBoxing() {
 void MainWindow::updateAspect() {
   const bool held = dragged_ && !realTries_ && !isMaximized() && !isFullScreen() && proportionsHeld() && !face_->designSize().isEmpty() && debugResize() <= 1;
   if (!dragged_ || !beside_.isValid()) beside_ = size() - face_->size();   // in a drag the face may not have been laid out yet
-  QSize shape = held ? face_->designSize() : QSize();
-  QSize base = (QSizeF(beside_) * devicePixelRatioF()).toSize();
+  const QSize shape = held ? face_->designSize() : QSize();
+  const QSize base = (QSizeF(beside_) * devicePixelRatioF()).toSize();
   const QSize now = (QSizeF(size() - beside_) * devicePixelRatioF()).toSize();
-  if (held && wholeAspect_ && now.width() > 0) {
-    // Metacity includes the menu in the aspect even with a base size. Give it the aspect
-    // of the whole window at this width, renewed as the width changes.
-    shape = QSize(now.width(), int(std::lround(double(now.width()) * shape.height() / shape.width()))) + base;
-    base = QSize(0, 0);
-  }
   x11::setAspect(this, shape, base, now);
 }
 
@@ -1960,10 +1954,6 @@ void MainWindow::snapToProportions(bool resizing) {
   if (x && (real.large || (resizing && !real.pointerDown))) return;
   if (x && dragged_ && !real.pointerDown) return;   // checkRealSize removes the hint before correcting the size
   if (resizing && x) {
-    const QSize design = face_->designSize();
-    if (dragged_ && beside_.height() > 4 && !design.isEmpty() && proportionsHeld() &&
-        std::abs(real.size.height() - double(real.size.width()) * design.height() / design.width()) < 2)
-      wholeAspect_ = true;
     dragged_ = true;
     updateAspect();   // also when Ctrl was pressed or let go
   }
@@ -1987,7 +1977,7 @@ void MainWindow::snapToProportions(bool resizing) {
 void MainWindow::checkRealSize() {
   constexpr int kTries = 12, kPointerWaits = 600;   // about two seconds; about a minute, should a button never seem to be let go
   x11::Window real;
-  const auto done = [this] { realTries_ = pointerWaits_ = 0; wholeAspect_ = dragged_ = false; updateAspect(); };
+  const auto done = [this] { realTries_ = pointerWaits_ = 0; dragged_ = false; updateAspect(); };
   if (debugResize() > 1 || !face_->app() || !isVisible() || isMinimized() || isMaximized() || isFullScreen() || !x11::read(this, &real) || real.large) return done();
   if (real.pointerDown && pointerWaits_ < kPointerWaits) {
     pointerWaits_++;
