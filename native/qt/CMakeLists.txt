@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)   # paper_font.qrc: the HP printer font, embedded
-find_package(Qt6 REQUIRED COMPONENTS Widgets Network)
+find_package(Qt6 REQUIRED COMPONENTS Widgets Network Multimedia)
 
 # The face is drawn with its own transparency: a face's declared background and the parts outside its silhouette keep their
 # alpha (the web and Android front ends build the face this way), so a translucent window shows the desktop through them.
@@ -17,15 +17,8 @@ target_include_directories(npq_face_alpha PRIVATE $<TARGET_PROPERTY:nonpareil_co
 target_compile_options(npq_face_alpha PRIVATE $<TARGET_PROPERTY:nonpareil_core,COMPILE_OPTIONS>)
 add_dependencies(npq_face_alpha nonpareil_core)
 
-if(APPLE)
-  add_library(npq_bridge STATIC qt_bridge.c audio_coreaudio.c $<TARGET_OBJECTS:npq_face_alpha>)
-  target_link_libraries(npq_bridge PUBLIC nonpareil_core "-framework AudioToolbox")
-else()
-  find_package(PkgConfig REQUIRED)
-  pkg_check_modules(PULSE_SIMPLE REQUIRED IMPORTED_TARGET libpulse-simple)
-  add_library(npq_bridge STATIC qt_bridge.c audio_pulse.c $<TARGET_OBJECTS:npq_face_alpha>)
-  target_link_libraries(npq_bridge PUBLIC nonpareil_core PkgConfig::PULSE_SIMPLE)
-endif()
+add_library(npq_bridge STATIC qt_bridge.c audio.cpp $<TARGET_OBJECTS:npq_face_alpha>)
+target_link_libraries(npq_bridge PUBLIC nonpareil_core Qt6::Multimedia)
 target_include_directories(npq_bridge PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
 add_library(npq_ui STATIC instance.cpp settings.cpp face_widget.cpp host_keys.cpp main_window.cpp x11_window.cpp program_memory_window.cpp stack_window.cpp paper_window.cpp modules_window.cpp memory_windows.cpp card_library_window.cpp program_library_window.cpp debugger_window.cpp link_window.cpp hp75_windows.cpp back_label_window.cpp paper_font.cpp paper_font.qrc)
@@ -34,6 +27,7 @@ target_include_directories(npq_ui PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 # Under X11 the window asks the X server for the size it really has. libxcb is what Qt itself talks to it with;
 # without its development files the program is built without that.
 if(NOT APPLE)
+  find_package(PkgConfig REQUIRED)
   pkg_check_modules(XCB IMPORTED_TARGET xcb)
   if(XCB_FOUND)
     target_link_libraries(npq_ui PUBLIC PkgConfig::XCB)
@@ -55,6 +49,10 @@ add_executable(npq-ui-test ${CMAKE_SOURCE_DIR}/tests/qt/ui_test.cpp ${CMAKE_SOUR
 target_link_libraries(npq-ui-test PRIVATE npq_ui)
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
   target_link_options(npq-ui-test PRIVATE -Wl,--wrap=npq_audio_start)
+  add_executable(npq-audio-test ${CMAKE_SOURCE_DIR}/tests/qt/audio_test.cpp)
+  target_link_libraries(npq-audio-test PRIVATE npq_bridge)
+  add_test(NAME qt-audio COMMAND npq-audio-test)
+  set_tests_properties(qt-audio PROPERTIES LABELS "qt" SKIP_RETURN_CODE 77 TIMEOUT 40)
 endif()
 target_compile_definitions(npq-ui-test PRIVATE NP_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 add_test(NAME qt-ui COMMAND npq-ui-test ${NP_QT_FACES})

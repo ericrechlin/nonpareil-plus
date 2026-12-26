@@ -4,6 +4,7 @@
 #include "file_claim.h"
 #include "qt_bridge.h"
 #include <strings.h>
+#include "../audio.h"
 #include "../overlay.h"
 #include "../paper_text.h"
 #include "../paper_render.h"
@@ -180,6 +181,10 @@ const char *npq_loaded_model(const npq_app *a) { return CAPP(a)->kml->model; }
 const char *npq_display_text(npq_app *a) { const char *t = np_display_text(APP(a)); return t ? t : ""; }
 int npq_display_value(npq_app *a, char *out, size_t size) { return a ? (int)np_display_value(APP(a), out, size) : -1; }
 unsigned npq_capabilities(npq_app *a) { return np_capabilities(APP(a)); }
+void npq_audio_unmute(void) { np_audio_mute(false); }
+void npq_audio_silence(void) { np_audio_silence(); }
+void npq_audio_render(int16_t *samples, size_t frames, unsigned rate) { np_audio_render(samples, frames, rate); }
+
 bool npq_beep_supported(npq_app *a) { return a && np_beep_supported(APP(a)); }
 bool npq_is_hp75(const npq_app *a) { return np_is_hp75(CAPP(a)); }
 

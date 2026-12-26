@@ -5778,8 +5778,8 @@ int main(int argc, char **argv) {
     }
   }
 
-  // Sound: with a PulseAudio server the output opens, and pumping for a second never blocks the GUI thread
-  // (each pump writes only what the server's buffer has room for). Without a server the test says so.
+  // Scheduling sound must not hold up the GUI thread, even without a device.
+  // qt-audio checks the actual samples with a private sound server.
   if (npq_audio_start()) {
     QElapsedTimer clock;
     clock.start();
@@ -5794,7 +5794,7 @@ int main(int argc, char **argv) {
     CHECK(worst < 60, "one pump took %lld ms", worst);
     npq_audio_stop();
   } else {
-    std::printf("note: no sound server here; the sound output was not exercised\n");
+    CHECK(false, "the sound worker did not start");
   }
 
   // Last: these open an HP-75 and an adaptive HP-15C, whose remembered shape the sections above start from.

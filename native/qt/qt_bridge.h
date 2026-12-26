@@ -135,10 +135,13 @@ bool npq_keymap_labels_available(const npq_app *a);
 bool npq_keymap_labels(const npq_app *a);
 void npq_set_keymap_labels(npq_app *a, bool on);
 
-/* ---- sound (native/qt/audio_pulse.c on Linux, audio_coreaudio.c on macOS) ---- */
+/* ---- sound through Qt Multimedia on Linux and macOS ---- */
 bool npq_audio_start(void);
 void npq_audio_stop(void);
 void npq_audio_pump(void);
+void npq_audio_unmute(void);
+void npq_audio_silence(void);
+void npq_audio_render(int16_t *samples, size_t frames, unsigned rate);
 
 
 /* ---- Program Memory (tools > Program Memory...): the core's program editor ---- */
