@@ -49,4 +49,7 @@ for model, option, value in [
         ("41cv", "/mod", "TIME.MOD:4294967297"), ("41cv", "/mod", "TIME.MOD:99999999999")]:
     result = run([model, option, value, "/show"])
     check(result[0] == 2 and result[2], option + " " + value, result)
+
+result = run(["/help", "/keys", "1"])
+check(result[0] == 0 and b"--program" in result[1] and b"--switch" in result[1], "help", result)
 sys.exit(bool(failures))

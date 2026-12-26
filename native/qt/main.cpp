@@ -34,9 +34,17 @@ static void endSignal(int) {
   if (write(endPipe[1], &byte, 1) < 0) _exit(1);
 }
 
+static int start(QApplication *gui);
+
 int main(int argc, char **argv) {
   if (npq_headless_requested(argc, argv)) {
     std::signal(SIGPIPE, SIG_IGN);   // report a closed pipe like any other write failure
+    for (int i = 1; i < argc; ++i) {
+      if (!std::strcmp(argv[i], "--help") || !std::strcmp(argv[i], "-h")) {
+        QCoreApplication app(argc, argv);   // the same Qt help without a display server
+        return start(nullptr);
+      }
+    }
     QString path;
 #ifdef Q_OS_LINUX
     path = QFileInfo("/proc/self/exe").symLinkTarget();
@@ -52,10 +60,14 @@ int main(int argc, char **argv) {
     qputenv("QT_QPA_PLATFORM", "wayland;xcb");
 #endif
   QApplication app(argc, argv);
+  return start(&app);
+}
+
+static int start(QApplication *gui) {
   QApplication::setApplicationName("Nonpareil+");
   QApplication::setOrganizationName("nonpareil-plus");
   // The catalog is read first so the help can name the calculators, and a name on the command line can be told from a file.
-  QStringList arguments = app.arguments();
+  QStringList arguments = QCoreApplication::arguments();
   QString facesFolder;
   for (int i = 1; i < arguments.size(); i++) {
     QString &arg = arguments[i];
@@ -111,6 +123,12 @@ int main(int argc, char **argv) {
   parser.addOption(shotAfter);
   parser.addOption(faces);
   parser.addOption(quiet);
+  if (!gui) {
+    parser.parse(arguments);
+    std::fputs(qPrintable(parser.helpText()), stdout);
+    return 0;
+  }
+  QApplication &app = *gui;
   parser.process(arguments);
   const QString root = parser.isSet(faces) ? parser.value(faces) : findFaces();
   // Single Instance, or Single Instance per Calculator (Settings): hand this launch to a window that is running, as on Windows.
@@ -132,7 +150,11 @@ int main(int argc, char **argv) {
   if (single || perModel) {
     char id[64] = "";
     if (target.endsWith(".kml", Qt::CaseInsensitive)) npq_kml_model(target.toUtf8().constData(), id, sizeof id);
-    if (npq::handOverLaunch(single, perModel, target, QString::fromUtf8(id))) return 0;
+    if (npq::handOverLaunch(single, perModel, target, QString::fromUtf8(id))) {
+      if (parser.isSet(startupMod) || parser.isSet(startupProgram))
+        std::fputs("nonpareil-plus: Single Instance skipped --program and --mod.\n", stderr);
+      return 0;
+    }
   }
   npq::MainWindow window(root);
   window.setSoundEnabled(!parser.isSet(quiet) && npq::settings().value("sound", true).toBool());

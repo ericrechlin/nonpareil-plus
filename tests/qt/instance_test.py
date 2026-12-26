@@ -76,6 +76,11 @@ check(len(picture(shots["15c"])) > 5000 and picture(shots["15c"]) != picture(sho
 env = environment([SINGLE])
 first = start(env, "15c", shot=os.path.join(tmp, "single.png"), after=7000)
 check(wait_listening(env), "the first window never listened")
+second = start(env, "41cx", "--program", "ignored.raw", "--mod", "TIME.MOD")
+check(finishes(second, 15) and second.returncode == 0, "second launch with startup files did not finish")
+errors = second.stderr.read()
+check(sum("--program" in line and "--mod" in line for line in errors.splitlines()) == 1,
+      "Single Instance dropped startup files silently: " + errors)
 second = start(env, "41cx")
 check(finishes(second, 15) and second.returncode == 0, "Single Instance: the second launch did not hand over and quit (exit %s)" % second.returncode)
 check(finishes(first, 60), "the first window did not finish")

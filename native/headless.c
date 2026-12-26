@@ -1123,8 +1123,10 @@ int np_headless_run(int argc, char *const *argv, const char *default_faces) {
         return 2;
       }
       timeout_s = (int)seconds;
-    } else if (flag_eq(arg, "no-sound") || flag_eq(arg, "debug-pacs") || flag_eq(arg, "help") ||
-               !strcmp(arg, "-h")) {
+    } else if (flag_eq(arg, "help") || !strcmp(arg, "-h")) {
+      np_headless_usage(stdout);
+      return 0;
+    } else if (flag_eq(arg, "no-sound") || flag_eq(arg, "debug-pacs")) {
       continue;
     } else if (flag_name(arg)) {
       headless_error("headless: unrecognized option '%s'\n", arg);

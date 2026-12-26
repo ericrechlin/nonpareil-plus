@@ -3946,7 +3946,7 @@ static const char startup_usage[]=
   "Usage: nonpareil.exe [calculator | state.nst | skin.kml | configuration.lod] [/console]\n"
   "       nonpareil.exe /model calculator [/console]\n"
   "       nonpareil.exe calculator [/mod path] [/program path]\n"
-  "       nonpareil.exe calculator /keys \"...\" [/show] [/expect text]\n\n"
+  "       nonpareil.exe calculator /keys \"...\" [/show] [/expect text] [/switch n=pos] [/timeout seconds]\n\n"
   "A calculator name is a folder under faceplates, such as 15c, 41cx, 35-v1 or 15c-adaptive. "
   "Quote paths containing spaces. Paths must be representable in the Windows system code page.";
 static bool startup_exists(const char *path){return GetFileAttributesA(path)!=INVALID_FILE_ATTRIBUTES;}
@@ -4065,7 +4065,13 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
   overlay_library_load();   /* before a calculator opens: a saved state names its overlay */
   static startup_request request;startup_arguments(&request,&command);
   if(request.usage[0])MessageBoxA(NULL,request.usage,"Command line",MB_ICONERROR);
-  if(!settings_single_instance(request.document,request.model))return 0;
+  if(!settings_single_instance(request.document,request.model)) {
+    if(request.files.nprograms||request.files.nmods) {
+      command_streams();
+      fputs("nonpareil.exe: Single Instance skipped --program and --mod.\n",stderr);
+    }
+    return 0;
+  }
   SetProcessDPIAware();
   INITCOMMONCONTROLSEX controls={sizeof controls,ICC_STANDARD_CLASSES|ICC_LISTVIEW_CLASSES|ICC_TAB_CLASSES|ICC_TREEVIEW_CLASSES};InitCommonControlsEx(&controls);
   NONCLIENTMETRICSA metrics={sizeof metrics};

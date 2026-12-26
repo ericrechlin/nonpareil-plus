@@ -148,5 +148,9 @@ for model in ("11c", "15c"):
     check(r.returncode == 0, "%s PI: %s %s" % (model, r.stdout, r.stderr))
     r = run(model, "--keys", "123 CLX", "--expect", "0.0000")
     check(r.returncode == 0, "%s CLX: %s %s" % (model, r.stdout, r.stderr))
+
+r = run("--help", "--keys", "1")
+check(r.returncode == 0 and all("--" + flag in r.stdout for flag in ("keys", "show", "switch", "expect", "mod", "program", "timeout")),
+      "missing help with --keys: %s" % r.stderr)
 print("%s: %d failure(s)" % ("FAILED" if failures else "ok", failures))
 sys.exit(1 if failures else 0)
