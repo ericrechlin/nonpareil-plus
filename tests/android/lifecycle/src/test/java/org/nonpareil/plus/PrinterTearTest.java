@@ -107,6 +107,30 @@ public class PrinterTearTest {
         controller.stop().destroy();
     }
 
+    @Test public void failedRestoreKeepsOriginalPaper() throws Exception {
+        ActivityController<MainActivity> controller = ActivitySessionTest.prepared("97");
+        java.io.File dir = controller.get().getFilesDir();
+        byte[] torn = new byte[169];
+        Arrays.fill(torn, (byte)42);
+        Files.write(dir.toPath().resolve("97.paper"), torn);
+        controller.create().start().resume().pause();
+        assertArrayEquals(torn, Files.readAllBytes(dir.toPath().resolve("97.paper")));
+        controller.resume();
+        byte[] fresh = new byte[168];
+        Arrays.fill(fresh, (byte)23);
+        java.nio.file.Path next = Files.write(dir.toPath().resolve("next"), fresh);
+        boolean loaded = ReflectionHelpers.callStaticMethod(MainActivity.class, "paperFile",
+                ReflectionHelpers.ClassParameter.from(long.class, controller.get().registerHandle()),
+                ReflectionHelpers.ClassParameter.from(String.class, next.toString()),
+                ReflectionHelpers.ClassParameter.from(boolean.class, false));
+        assertTrue(loaded);
+        controller.pause().stop().destroy();
+        assertArrayEquals(fresh, Files.readAllBytes(dir.toPath().resolve("97.paper")));
+        for (java.io.File f : dir.listFiles())
+            if (f.isFile() && f.length() == torn.length && Arrays.equals(torn, Files.readAllBytes(f.toPath()))) return;
+        fail("The refused paper was lost on pause");
+    }
+
     @Test public void hp10() throws Exception { check("10"); }
     @Test public void hp19c() throws Exception { check("19c"); }
     @Test public void hp91() throws Exception { check("91"); }

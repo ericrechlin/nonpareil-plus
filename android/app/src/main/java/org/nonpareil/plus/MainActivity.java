@@ -1242,13 +1242,29 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
  private String statePathFor(String forModel){return new File(getFilesDir(),forModel+".nst").getPath();}
  private String paperPath(String forModel){return new File(getFilesDir(),forModel+".paper").getPath();}
  private void paperNotice(String text){Toast.makeText(this,text,Toast.LENGTH_LONG).show();}
+ private boolean unreadPaper;
+ private int emptyPaperRevision;
+ private boolean savePaper(String forModel){
+  String path=paperPath(forModel);
+  if(unreadPaper){
+   // Leave it in place for a retry until the user actually changes the new roll.
+   if(paperRevision(handle)==emptyPaperRevision)return true;
+   File roll=new File(path);
+   if(!roll.isFile())return false;
+   File kept=new File(getFilesDir(),forModel+"-unread-"+java.util.UUID.randomUUID()+".paper");
+   if(!roll.renameTo(kept))return false;
+   unreadPaper=false;
+   paperNotice("The previous paper is kept in "+kept.getName()+".");
+  }
+  return paperFile(handle,path,true);
+ }
  private boolean saveFor(String forModel){
   if(handle==0)return true;
   if(!state(handle,statePathFor(forModel),true)){
    Toast.makeText(this,"Cannot save state. The previous state file was preserved.",Toast.LENGTH_LONG).show();
    return false;
   }
-  if(paperFile(handle,paperPath(forModel),true))return true;
+  if(savePaper(forModel))return true;
   paperNotice("Cannot save printer paper. The previous paper file was preserved.");
   return false;
  }
@@ -1396,7 +1412,7 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
   boolean ok=held?stateHeld(handle,statePath()):state(handle,statePath(),true);
   int paper=paperRevision(handle);
   if(ok&&(quietPaperHandle!=handle||quietPaper!=paper)){
-   ok=paperFile(handle,paperPath(model),true);
+   ok=savePaper(model);
    if(ok){quietPaperHandle=handle;quietPaper=paper;}
   }
   if(!ok&&!quietFailed)Toast.makeText(this,"Cannot save the calculator. The previous state file was preserved.",Toast.LENGTH_LONG).show();
@@ -1470,7 +1486,11 @@ private boolean selectTimed(String next){
    return false;
   }
   // The tape belongs to the model and survives restoring calculator state or changing modules.
-  if(!paperFile(candidate,paperPath(next),false))paperNotice("Cannot restore printer paper.");
+  unreadPaper=!paperFile(candidate,paperPath(next),false);
+  if(unreadPaper){
+   emptyPaperRevision=paperRevision(candidate);
+   paperNotice("Cannot restore printer paper. The previous paper file is kept.");
+  }
   if(had){
    hideVirtualKeyboard();   /* it typed on the HP-75C; no other calculator has the command that closes it */
    programMemory.close();
