@@ -23,6 +23,8 @@ bool ui_running_41_goes_on(double before, double saved, double back, double late
 #include "stack_window.h"
 #include "settings.h"
 #include <functional>
+#include <QHeaderView>
+#include <QTreeWidget>
 #include <QAction>
 #include <QCheckBox>
 #include <QComboBox>
@@ -173,6 +175,58 @@ static int lit(const QImage &image) {   // pixels that are not the background's 
 
 // The window takes the face's proportions: in the resize event, and (for Wayland, which takes a size only
 // once the drag is over) after the drag. NPQ_UI_ONLY=proportions runs just this, on any platform plugin.
+// Program Memory and the Program Debugger list the program alike: the header row, the text of each step and the font.
+static void checkProgramWindows(npq::MainWindow &m, const QString &name, bool hp41) {
+  m.showProgramMemory();
+  m.showDebugger(true);
+  npq::ProgramMemoryWindow *memory = m.programMemory();
+  npq::DebuggerWindow *debugger = m.debugger(true);
+  CHECK(memory && debugger, "%s: a program window is missing", qPrintable(name));
+  if (!memory || !debugger) return;
+  memory->refresh();
+  debugger->refresh();
+  auto *left = memory->findChild<QTreeWidget *>(), *right = debugger->findChild<QTreeWidget *>();
+  const QStringList want = {"Step", hp41 ? "Opcode (hex)" : "Key code", "Mnemonic"};
+  for (int c = 0; c < 3; c++)
+    CHECK(left->headerItem()->text(c) == want[c] && right->headerItem()->text(c + 1) == want[c], "%s: the headers are '%s' and '%s', not '%s'",
+          qPrintable(name), qPrintable(left->headerItem()->text(c)), qPrintable(right->headerItem()->text(c + 1)), qPrintable(want[c]));
+  CHECK(left->topLevelItemCount() == right->topLevelItemCount() && left->topLevelItemCount() > 0, "%s: %d and %d steps", qPrintable(name),
+        left->topLevelItemCount(), right->topLevelItemCount());
+  for (int i = 0; i < qMin(left->topLevelItemCount(), right->topLevelItemCount()); i++)
+    for (int c = 0; c < 3; c++) {   // the debugger shows an HP-41's bytes with the links and distances in memory
+      const QString a = left->topLevelItem(i)->text(c), b = right->topLevelItem(i)->text(c + 1);
+      CHECK(a == b || (c == 1 && hp41), "%s: step %d reads '%s' and '%s'", qPrintable(name), i + 1, qPrintable(a), qPrintable(b));
+    }
+  if (left->topLevelItemCount() > 1 && right->topLevelItemCount() > 1) {   // a row's height, its place under the header, and the header's height
+    QApplication::processEvents();
+    const QRect a = left->visualItemRect(left->topLevelItem(1)), b = right->visualItemRect(right->topLevelItem(1));
+    CHECK(a.height() == b.height() && a.height() > 0, "%s: rows of %d and %d px", qPrintable(name), a.height(), b.height());
+    CHECK(left->header()->height() == right->header()->height() && left->frameWidth() == right->frameWidth() &&
+          left->viewport()->y() == right->viewport()->y(), "%s: headers of %d and %d px, frames %d and %d", qPrintable(name),
+          left->header()->height(), right->header()->height(), left->frameWidth(), right->frameWidth());
+  }
+  CHECK(left->font().family() == right->font().family() && left->font().pointSizeF() == right->font().pointSizeF(), "%s: the fonts are %s and %s",
+        qPrintable(name), qPrintable(left->font().toString()), qPrintable(right->font().toString()));
+  if (const char *shots = std::getenv("NPQ_UI_SHOTS")) {   // to look at, also dark and narrow
+    const QPalette light = qApp->palette();
+    const QSize size = debugger->size();
+    for (int pass = 0; pass < 3; pass++) {
+      if (pass == 1) {
+        QPalette dark(QColor(48, 48, 48));
+        qApp->setPalette(dark);
+      } else if (pass == 2) {
+        qApp->setPalette(light);
+        debugger->resize(debugger->minimumSizeHint());
+      }
+      QApplication::processEvents();
+      const char *kind = pass == 1 ? "-dark" : pass == 2 ? "-narrow" : "";
+      memory->grab().save(QString("%1/lin-program-memory-%2%3.png").arg(shots, name, kind));
+      debugger->grab().save(QString("%1/lin-program-debugger-%2%3.png").arg(shots, name, kind));
+    }
+    debugger->resize(size);
+  }
+  memory->hide();
+}
 static QString pathOf(size_t count, const char *id) {
   const QString part = QString("/%1/").arg(id);
   for (size_t i = 0; i < count; i++) {
@@ -5337,6 +5391,7 @@ int main(int argc, char **argv) {
         if (pd) {
           pd->refresh();
           CHECK(pd->rowCount() > 0, "the Program Debugger lists %d steps for the program in memory", pd->rowCount());
+          checkProgramWindows(pm, "15c", false);
           if (pd->rowCount() > 1) {
             CHECK(pd->selectRow(1), "a step cannot be selected");
             CHECK(pd->commandEnabled(NPQ_DB_BREAKPOINT), "Breakpoint is not available on a selected step");
@@ -5830,6 +5885,7 @@ int main(int argc, char **argv) {
           CHECK(pl->loadSelected(-1).isEmpty() && npq_card41_programs(w1.face()->app()) == one, "Cancel on the duplicate question loaded something");
           pl->loadSelected(0);
           CHECK(npq_card41_programs(w1.face()->app()) == one + 1, "No (keep both) left %zu programs, not %zu", npq_card41_programs(w1.face()->app()), one + 1);
+          checkProgramWindows(w1, "41", true);
           {   // With two programs in memory the Program Debugger's list of programs chooses whose steps are shown.
             npq::DebuggerWindow *d = w1.debugger(true);
             d->refresh();

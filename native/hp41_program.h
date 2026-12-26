@@ -133,7 +133,10 @@ unsigned np_hp41_rom_step(sim_t *sim, unsigned *program, bool exact);
 unsigned np_hp41_pointer_step(sim_t *sim, unsigned *program, bool exact);
 bool np_hp41_single_instruction(const uint8_t *bytes, size_t n);
 char *np_hp41_compile_editor_listing(const char *text, int *step_lines, char *error, size_t size);
+/* The resident program as an editor listing. A numeric GTO or XEQ is named
+ * whatever distance the ROM has compiled into it: Apply never writes one back. */
 char *np_hp41_resident_text(np_app *a, size_t index);
+char *np_hp41_resident_text_exact(np_app *a, size_t index);
 bool np_hp41_edit_program(np_app *a, size_t index, const uint8_t *code, size_t length,
                           char *error, size_t size);
 /* Import END-delimited listing programs by their first global labels. */

@@ -289,6 +289,11 @@ const char *npq_pm_message(const npq_pm *p) { return CED(p)->message; }
 const char *npq_pm_errors(const npq_pm *p) { return np_editor_errors(CED(p)); }
 int npq_pm_index(const npq_pm *p) { return np_editor_draft_index(CED(p)); }
 int npq_pm_rows(const npq_pm *p) { return CED(p)->draft ? CED(p)->draft->count : 0; }
+const char *npq_pm_row_number(const npq_pm *p, int row) {
+  static char number[24];
+  np_editor_step_number(CED(p), row, number, sizeof number);
+  return number;
+}
 const char *npq_pm_row_codes(const npq_pm *p, int row) {
   return CED(p)->draft && row >= 0 && row < CED(p)->draft->count ? CED(p)->draft->row[row].codes : "";
 }

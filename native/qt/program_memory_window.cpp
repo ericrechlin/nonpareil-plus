@@ -90,9 +90,11 @@ ProgramMemoryWindow::ProgramMemoryWindow(FaceWidget *face, QWidget *parent)
 
   list_ = new QTreeWidget(this);
   list_->setColumnCount(3);
-  list_->setHeaderLabels({tr("Step"), tr("Codes"), tr("Instruction")});
+  list_->setHeaderLabels({tr("Step"), tr("Key code"), tr("Mnemonic")});
   list_->setRootIsDecorated(false);
-  list_->setFont(mono);
+  QFont steps("Monospace");   // the Program Debugger's
+  steps.setStyleHint(QFont::TypeWriter);
+  list_->setFont(steps);
   list_->setUniformRowHeights(true);
   list_->setEditTriggers(QAbstractItemView::NoEditTriggers);   // rowDoubleClicked and F2 open the editor; Qt's own would take text nobody reads
   list_->header()->setSectionResizeMode(0, QHeaderView::ResizeToContents);
@@ -242,11 +244,9 @@ int ProgramMemoryWindow::pickedChoice() const {
 void ProgramMemoryWindow::fillRows() {
   QSignalBlocker block(list_);
   list_->clear();
-  const bool lettered = app() && npq_pm_kind(app()) == NPQ_PM_HP95C;
+  list_->headerItem()->setText(1, hp41() ? tr("Opcode (hex)") : tr("Key code"));
   for (int i = 0; i < npq_pm_rows(pm_); i++) {
-    const QString number = lettered ? QString("%1-%2").arg(QChar('A' + npq_pm_index(pm_))).arg(i + 1, 3, 10, QChar('0'))
-                                 : QString::number(i + 1);
-    auto *item = new QTreeWidgetItem(list_, {number, utf8(npq_pm_row_codes(pm_, i)), utf8(npq_pm_row_label(pm_, i))});
+    auto *item = new QTreeWidgetItem(list_, {utf8(npq_pm_row_number(pm_, i)), utf8(npq_pm_row_codes(pm_, i)), utf8(npq_pm_row_label(pm_, i))});
     item->setFlags((item->flags() | Qt::ItemIsEditable) & ~Qt::ItemIsUserCheckable);
   }
   updateButtons();

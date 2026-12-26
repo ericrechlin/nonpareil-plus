@@ -9,6 +9,7 @@
 #ifndef NP_WIN32_PROGRAM_MEMORY_H
 #define NP_WIN32_PROGRAM_MEMORY_H
 #include "win32_ux.h"
+#include "win32_mnemonic_font.h"
 #include "program_mnemonic_catalog.h"
 #include "program_editor.h"
 #include "program_formats.h"
@@ -54,13 +55,110 @@ static struct {
   np_program_editor editor;
   HWND tips;
   WCHAR history_tip[2][96];
-  HFONT font;
+  HFONT font, value_font;         /* the window's, and the step and key code columns' */
+  np_mnemonic_fonts mnemonics;
   np_app **app;
 
   char model[16];                  /* the model the rows were built for */
   bool ready;                      /* the editor has read the live program */
   unsigned programs_read;          /* np_app's count when it did */
 } np_pm;
+
+/* A length of the layout at 100%, in the screen's scale: the text is in the system's font, which grows with it. */
+static int np_pm_px(int length) {
+  HDC dc = GetDC(NULL);
+  int dpi = dc ? GetDeviceCaps(dc, LOGPIXELSX) : 96;
+  if (dc) ReleaseDC(NULL, dc);
+  return MulDiv(length, dpi, 96);
+}
+
+/* A window of WIDTH by HEIGHT at 100% in the screen's scale; above 100% also kept on the screen, as tool_scale does. */
+static void np_pm_place(int *x, int *y, int *width, int *height) {
+  MONITORINFO monitor = {sizeof monitor};
+  int design = *width;
+  *width = np_pm_px(*width);
+  *height = np_pm_px(*height);
+  if (*width != design && GetMonitorInfo(MonitorFromPoint((POINT){*x, *y}, MONITOR_DEFAULTTONEAREST), &monitor)) {
+    *width = min(*width, monitor.rcWork.right - monitor.rcWork.left);
+    *height = min(*height, monitor.rcWork.bottom - monitor.rcWork.top);
+    *x = max(monitor.rcWork.left, min(*x, monitor.rcWork.right - *width));
+    *y = max(monitor.rcWork.top, min(*y, monitor.rcWork.bottom - *height));
+  }
+}
+
+/* The list of steps in Program Memory and in the Program Debugger: one kind of control, so that the header, the
+   frame and the row height are the same at every scale. The debugger has a column for its marks before the others. */
+static void np_step_list_heading(HWND list, bool marks, bool hp41) {
+  LVCOLUMNW column = {.mask = LVCF_TEXT, .pszText = hp41 ? L"Opcode (hex)" : L"Key code"};
+  SendMessageW(list, LVM_SETCOLUMNW, marks + 1, (LPARAM)&column);
+}
+/* The parent draws the rows: it needs its fonts before this. */
+static HWND np_step_list_create(HWND parent, int id, bool marks, HFONT value_font, HFONT ui) {
+  HWND list = CreateWindowExA(WS_EX_CLIENTEDGE, WC_LISTVIEWA, "",
+                              WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_TABSTOP | LVS_REPORT | LVS_SHOWSELALWAYS |
+                                  LVS_NOSORTHEADER | LVS_OWNERDRAWFIXED | (marks ? LVS_SINGLESEL : 0),
+                              0, 0, 0, 0, parent, (HMENU)(INT_PTR)id, GetModuleHandle(NULL), NULL);
+  SendMessageW(list, CCM_SETUNICODEFORMAT, TRUE, 0);
+  ListView_SetExtendedListViewStyle(list, LVS_EX_FULLROWSELECT | LVS_EX_DOUBLEBUFFER);
+  static const WCHAR *const names[] = {L"", L"Step", L"Key code", L"Mnemonic"};
+  for (int i = marks ? 0 : 1, at = 0; i < 4; i++, at++) {
+    LVCOLUMNW column = {.mask = LVCF_TEXT | LVCF_WIDTH, .cx = 46, .pszText = (WCHAR *)names[i]};
+    SendMessageW(list, LVM_INSERTCOLUMNW, at, (LPARAM)&column);
+  }
+  SendMessage(list, WM_SETFONT, (WPARAM)value_font, FALSE);
+  SendMessage(ListView_GetHeader(list), WM_SETFONT, (WPARAM)ui, FALSE);
+  return list;
+}
+/* WIDTH: the list's. NAMED: with a choice of programs, whose step numbers can be longer. */
+static void np_step_list_columns(HWND list, bool marks, bool named, int width) {
+  int mark = marks ? np_pm_px(40) : 0, step = np_pm_px(named ? 66 : 46);
+  /* In a narrow window the codes give way to the mnemonics. */
+  int code = max(np_pm_px(80), min(np_pm_px(150), width - mark - step - np_pm_px(24 + 100)));
+  if (marks) ListView_SetColumnWidth(list, 0, mark);
+  ListView_SetColumnWidth(list, marks, step);
+  ListView_SetColumnWidth(list, marks + 1, code);
+  ListView_SetColumnWidth(list, marks + 2, max(np_pm_px(60), width - mark - step - code - np_pm_px(24)));
+}
+/* The answer to WM_MEASUREITEM: the taller of the two fonts, and a pixel above and below. */
+static int np_step_row_height(HWND window, HFONT value_font, HFONT ui) {
+  HDC dc = GetDC(window);
+  TEXTMETRIC value = {0}, name = {0};
+  HGDIOBJ old = SelectObject(dc, value_font);
+  GetTextMetrics(dc, &value);
+  SelectObject(dc, ui);
+  GetTextMetrics(dc, &name);
+  SelectObject(dc, old);
+  ReleaseDC(window, dc);
+  return max(value.tmHeight, name.tmHeight) + 2;
+}
+static COLORREF np_step_row_color(bool selected) {
+  return selected ? (np_theme.dark ? RGB(52, 70, 85) : RGB(211, 229, 245)) :
+         np_theme.dark ? NP_THEME_FIELD : GetSysColor(COLOR_WINDOW);
+}
+/* The step, the key code and the mnemonic of a row, each under its header, on the ground already painted. */
+static void np_step_draw_cells(const DRAWITEMSTRUCT *d, bool marks, HFONT value_font, const np_mnemonic_fonts *mnemonics) {
+  HWND header = ListView_GetHeader(d->hwndItem);
+  int saved = SaveDC(d->hDC), pad = np_pm_px(6);
+  SetBkMode(d->hDC, TRANSPARENT);
+  SetTextColor(d->hDC, np_theme.dark ? NP_THEME_TEXT : GetSysColor(COLOR_WINDOWTEXT));
+  for (int i = marks; i < marks + 3; i++) {
+    WCHAR text[512] = L"";
+    LVITEMW item = {.iSubItem = i, .pszText = text, .cchTextMax = ARRAYSIZE(text)};
+    int length = (int)SendMessageW(d->hwndItem, LVM_GETITEMTEXTW, d->itemID, (LPARAM)&item);
+    RECT cell = {0};
+    Header_GetItemRect(header, i, &cell);
+    cell.left += d->rcItem.left + pad;
+    cell.right += d->rcItem.left - pad;
+    cell.top = d->rcItem.top;
+    cell.bottom = d->rcItem.bottom;
+    if (i == marks + 2) np_mnemonic_select(d->hDC, mnemonics, text, length);
+    else SelectObject(d->hDC, value_font);
+    if (cell.right > cell.left)
+      DrawTextW(d->hDC, text, length, &cell, DT_SINGLELINE | DT_NOPREFIX | DT_VCENTER | DT_LEFT | DT_END_ELLIPSIS);
+  }
+  RestoreDC(d->hDC, saved);
+  if (d->itemState & ODS_FOCUS) DrawFocusRect(d->hDC, &d->rcItem);
+}
 
 static np_app *np_pm_app(void) { return np_pm.app ? *np_pm.app : NULL; }
 static const char *np_pm_model(void) {
@@ -156,10 +254,9 @@ static void np_pm_rows(void) {
   for (int i = 0; i < np_pm_count(); i++) {
     np_editor_row *r = &np_pm.editor.draft->row[i];
     WCHAR number[24], codes[3072], name[1024];
-    if (np_pm.editor.kind == NP_PROGMEM_HP95C_SLOTS)
-      swprintf(number, 24, L"%c-%03d", 'A' + np_editor_draft_index(&np_pm.editor), i + 1);
-    else
-      swprintf(number, 24, L"%d", i + 1);
+    char step[24];
+    np_editor_step_number(&np_pm.editor, i, step, sizeof step);
+    np_pm_wide(step, number, 24);
     char shifted[96];
     np_pm_wide(r->codes, codes, 3072);
     np_pm_wide(np_pm_label(r, np_pm_hp55_shift(np_pm_model(), i), shifted), name, 1024);
@@ -763,14 +860,6 @@ static void np_pm_command(WORD id) {
   }
 }
 
-/* A length of the layout at 100%, in the screen's scale: the text is in the system's font, which grows with it. */
-static int np_pm_px(int length) {
-  HDC dc = GetDC(NULL);
-  int dpi = dc ? GetDeviceCaps(dc, LOGPIXELSX) : 96;
-  if (dc) ReleaseDC(NULL, dc);
-  return MulDiv(length, dpi, 96);
-}
-
 /* A row of buttons: WEIGHT[i] shares of the width each, MARGIN between neighbors and a
    separator line centered in a wider gap where GROUP[i] (after button i) is set. */
 static void np_pm_button_row(HWND *buttons, const int *weight, const bool *group, int count,
@@ -860,10 +949,7 @@ static void np_pm_layout(void) {
   if (height < 40) height = 40;
   MoveWindow(np_pm.listing, margin, y, c.right - 2 * margin, height, TRUE);
   MoveWindow(np_pm.list, margin, y, c.right - 2 * margin, height, TRUE);
-  int step = np_pm_px(np_pm.catalog ? 66 : 46), code = np_pm_px(150);
-  ListView_SetColumnWidth(np_pm.list, 0, step);
-  ListView_SetColumnWidth(np_pm.list, 1, code);
-  ListView_SetColumnWidth(np_pm.list, 2, c.right - 2 * margin - step - code - np_pm_px(24));
+  np_step_list_columns(np_pm.list, false, np_pm.catalog != NULL, c.right - 2 * margin);
 }
 
 /* The report control's built-in label editor suppresses subitem zero while
@@ -1002,6 +1088,12 @@ static LRESULT CALLBACK np_pm_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
   switch (msg) {
   case WM_DRAWITEM: {
     DRAWITEMSTRUCT *item = (DRAWITEMSTRUCT *)lp;
+    if (item->CtlID == NP_PM_LIST) {
+      SetDCBrushColor(item->hDC, np_step_row_color((item->itemState & ODS_SELECTED) != 0));
+      FillRect(item->hDC, &item->rcItem, GetStockObject(DC_BRUSH));
+      np_step_draw_cells(item, false, np_pm.value_font, &np_pm.mnemonics);
+      return TRUE;
+    }
     if (item->CtlID != NP_PM_ROW_PICKER) break;
     int saved = SaveDC(item->hDC);
     bool selected = (item->itemState & ODS_SELECTED) != 0;
@@ -1022,6 +1114,10 @@ static LRESULT CALLBACK np_pm_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
   case WM_MEASUREITEM:
     if (wp == NP_PM_ROW_PICKER) {
       ((MEASUREITEMSTRUCT *)lp)->itemHeight = np_pm_px(20);
+      return TRUE;
+    }
+    if (wp == NP_PM_LIST) {
+      ((MEASUREITEMSTRUCT *)lp)->itemHeight = np_step_row_height(w, np_pm.value_font, np_pm.font);
       return TRUE;
     }
     break;
@@ -1110,6 +1206,9 @@ static LRESULT CALLBACK np_pm_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     np_pm.program_label = np_pm.catalog = np_pm.mnemonic_picker = NULL;
     np_pm.draft_catalog_item = false;
     np_editor_close(&np_pm.editor);
+    np_mnemonic_fonts_close(&np_pm.mnemonics);
+    if (np_pm.value_font != listing_font) DeleteObject(np_pm.value_font);
+    np_pm.value_font = NULL;
     np_pm.tips = NULL;
     np_pm.listing = np_pm.inline_edit = NULL;
     memset(np_pm.separator, 0, sizeof np_pm.separator);
@@ -1174,15 +1273,8 @@ static void np_win32_program_memory_show(HWND owner, np_app **app, HFONT font,
   np_pm.font = font;
   np_pm.owner = owner;
   np_progmem_catalog_kind kind = np_progmem_catalog_for(np_pm_app());
-  /* In the screen's scale; above 100% also kept on the screen, as tool_scale does. */
-  MONITORINFO monitor = {sizeof monitor};
-  int width = np_pm_px(640), height = np_pm_px(460);
-  if (width != 640 && GetMonitorInfo(MonitorFromPoint((POINT){x, y}, MONITOR_DEFAULTTONEAREST), &monitor)) {
-    width = min(width, monitor.rcWork.right - monitor.rcWork.left);
-    height = min(height, monitor.rcWork.bottom - monitor.rcWork.top);
-    x = max(monitor.rcWork.left, min(x, monitor.rcWork.right - width));
-    y = max(monitor.rcWork.top, min(y, monitor.rcWork.bottom - height));
-  }
+  int width = 640, height = 460;
+  np_pm_place(&x, &y, &width, &height);
   np_pm.window =
       tool_create(owner, NP_UX_PROGRAM_MEMORY, "NonpareilProgramMemory", NULL, x, y, width, height, 0, NULL);
   if (!np_pm.window) return;
@@ -1218,25 +1310,10 @@ static void np_win32_program_memory_show(HWND owner, np_app **app, HFONT font,
     SendMessage(btn, WM_SETFONT, (WPARAM)font, FALSE);
   }
   DWORD tabstop = WS_TABSTOP;
-  np_pm.list = CreateWindowExA(
-      WS_EX_CLIENTEDGE, WC_LISTVIEWA, "",
-      WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | LVS_REPORT | LVS_SHOWSELALWAYS | LVS_NOSORTHEADER | tabstop, 0, 0, 0, 0,
-      np_pm.window, (HMENU)NP_PM_LIST, instance, NULL);
-  SendMessageW(np_pm.list, CCM_SETUNICODEFORMAT, TRUE, 0);
-  ListView_SetExtendedListViewStyle(np_pm.list,
-                                    LVS_EX_FULLROWSELECT | LVS_EX_DOUBLEBUFFER);
-  struct { const char *text; int width;
-  } columns[] = {{"Step", 46}, {"Key code", 118}, {"Mnemonic", 260}};
-  for (unsigned i = 0; i < sizeof columns / sizeof columns[0]; i++) {
-    LVCOLUMNW col = {0};
-    col.mask = LVCF_TEXT | LVCF_WIDTH;
-    col.cx = columns[i].width;
-    WCHAR wide[64];
-    np_pm_wide(kind == NP_PROGMEM_HP41_CATALOG && i == 1 ? "Opcode (hex)" : columns[i].text, wide,
-               64);
-    col.pszText = wide;
-    SendMessageW(np_pm.list, LVM_INSERTCOLUMNW, i, (LPARAM)&col);
-  }
+  np_pm.value_font = calculator_value_font();
+  np_mnemonic_fonts_open(&np_pm.mnemonics, font);
+  np_pm.list = np_step_list_create(np_pm.window, NP_PM_LIST, false, np_pm.value_font, font);
+  np_step_list_heading(np_pm.list, false, kind == NP_PROGMEM_HP41_CATALOG);
   np_pm.listing = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", L"",
                                   WS_CHILD | WS_TABSTOP | WS_VSCROLL | ES_MULTILINE | ES_WANTRETURN |
                                       ES_AUTOVSCROLL,
@@ -1282,7 +1359,6 @@ static void np_win32_program_memory_show(HWND owner, np_app **app, HFONT font,
                      np_pm.mnemonic_picker};
   for (unsigned i = 0; i < sizeof children / sizeof children[0]; i++)
     if (children[i]) SendMessage(children[i], WM_SETFONT, (WPARAM)font, FALSE);
-  SendMessage(np_pm.list, WM_SETFONT, (WPARAM)np_pm_mono_font(font), FALSE);
   SendMessage(np_pm.listing, WM_SETFONT, (WPARAM)np_pm_mono_font(font), FALSE);
   np_pm.tips = CreateWindowExW(WS_EX_TOPMOST, TOOLTIPS_CLASSW, NULL, WS_POPUP | TTS_ALWAYSTIP,
                                CW_USEDEFAULT, CW_USEDEFAULT, CW_USEDEFAULT, CW_USEDEFAULT,

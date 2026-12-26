@@ -29,7 +29,8 @@ enum np_debug_action {
 void np_program_elapsed_text(sim_t *sim, char out[80]);
 unsigned np_debug_actions(np_app *app, bool program, bool selected, bool has_rows);
 bool np_debug_action(np_app *app, bool program, int action, unsigned scope, int address);
-typedef void (*np_debug_row_fn)(unsigned line, const char *operation, const char *codes, void *context);
+/* STEP is the number as the program listing writes it. */
+typedef void (*np_debug_row_fn)(unsigned line, const char *step, const char *operation, const char *codes, void *context);
 int np_debug_program_rows(np_app *app, unsigned program, np_debug_row_fn visit, void *context);
 /* UTF-8, newline-delimited rows with tab-separated fields. Caller frees the result. */
 enum np_debug_report {

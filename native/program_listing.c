@@ -271,6 +271,11 @@ static int step_width(const char *model, int total) {
          !strcmp(model, "34c") || !strcmp(model, "95c") ? 3 : 2;
 }
 
+void np_listing_step_number(char *out, size_t size, const char *model, char slot, int step, int total) {
+  char prefix[3] = {slot, slot ? '-' : 0};
+  snprintf(out, size, "%s%0*d", prefix, step_width(model, total), step);
+}
+
 /* Word processors, web pages and PDFs print the same key symbol in many ways.
    Each variant reads as the one the spellings below know. A vinculum over the x
    of a square root is part of the root, not a mean. */
@@ -570,7 +575,8 @@ bool np_listing_hp41_name(const char *name, bool writing, char *out, size_t size
 
 bool np_listing_step(np_listing_text *text, const char *model, char slot, int step, int total,
                      const char *codes, const char *name) {
-  int width = step_width(model, total);
+  char number[24];
+  np_listing_step_number(number, sizeof number, model, codes ? slot : 0, step, total);
   if (!codes) {
     char ascii[1024];
     if (!*name || !np_listing_hp41_name(name, true, ascii, sizeof ascii))
@@ -578,7 +584,7 @@ bool np_listing_step(np_listing_text *text, const char *model, char slot, int st
     for (const unsigned char *p = (const unsigned char *)ascii; *p; p++)
       if (*p < 32 || *p >= 127)
         return false;
-    return np_listing_append(text, "%0*d %s\n", width, step, ascii);
+    return np_listing_append(text, "%s %s\n", number, ascii);
   }
   char key[32], ascii[128];
   size_t length = strlen(codes);
@@ -606,7 +612,5 @@ bool np_listing_step(np_listing_text *text, const char *model, char slot, int st
   int column = np_listing_code_width(model);
   if ((int)length > column)
     return false;
-  if (slot && !np_listing_append(text, "%c-", slot))
-    return false;
-  return np_listing_append(text, "%0*d %-*s  %s\n", width, step, column, key, ascii);
+  return np_listing_append(text, "%s %-*s  %s\n", number, column, key, ascii);
 }

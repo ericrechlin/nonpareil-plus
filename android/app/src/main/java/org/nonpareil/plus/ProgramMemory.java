@@ -42,6 +42,7 @@ final class ProgramMemory {
  private LinearLayout content;
  private final ArrayList<Step> steps=new ArrayList<>();
  private ListView list;
+ private LinearLayout heading;
  private TextView status;
  private Button changeButton,removeButton;
  private Spinner programs;
@@ -156,24 +157,27 @@ final class ProgramMemory {
  private void render(int selection){
   int at=Math.min(selection,steps.size()-1);
   ArrayList<String> rows=new ArrayList<>();
-  boolean slots=activity.toolModel().equals("95c");
-  String draftIndex=slots?command("draft-index",0,""):null;
-  int slot=draftIndex==null?index():Integer.parseInt(draftIndex);
+  String listed=steps.isEmpty()?null:command("numbers",0,"");
+  String[] numbers=listed==null?new String[0]:listed.split("\n");
   for(int i=0;i<steps.size();i++){
    Step s=steps.get(i);
-   String codes=s.inputText();
-   String row=String.format(Locale.US,"%02d  %-14s %s",s.number,codes,stepLabel(s,hp55ShiftAt(i)));
-   if(activity.toolModel().equals("65"))
-    row=String.format(Locale.US,"%03d  %-14s %s",s.number,codes,s.mnemonic);
-   if(slots)
-    row=String.format(Locale.US,"%c-%03d  %-14s %s",'A'+slot,s.number,codes,s.mnemonic);
-   rows.add(row);
+   rows.add(String.format(Locale.US,"%s  %-14s %s",i<numbers.length?numbers[i]:"",s.inputText(),stepLabel(s,hp55ShiftAt(i))));
   }
-  // The padded code and mnemonic columns use a monospaced row.
-  list.setAdapter(new ArrayAdapter<String>(activity,android.R.layout.simple_list_item_single_choice,rows){
+  ProgramSteps.name(heading,hp41());
+  list.setAdapter(new ArrayAdapter<String>(activity,0,rows){
    @Override public View getView(int position,View view,ViewGroup parent){
-    TextView row=(TextView)super.getView(position,view,parent);
-    row.setTypeface(EditorFont.get(activity));
+    LinearLayout row=(LinearLayout)view;
+    if(row==null){
+     row=ProgramSteps.row(activity,false);
+     row.setMinimumHeight(activity.dp(48));
+     // The list marks the chosen row as activated.
+     android.graphics.drawable.StateListDrawable chosen=new android.graphics.drawable.StateListDrawable();
+     chosen.addState(new int[]{android.R.attr.state_activated},new android.graphics.drawable.ColorDrawable(0x443f94cc));
+     row.setBackground(chosen);
+    }
+    Step s=steps.get(position);
+    String[] cells={position<numbers.length?numbers[position]:"",s.inputText(),stepLabel(s,hp55ShiftAt(position))};
+    for(int i=0;i<cells.length;i++)((TextView)row.getChildAt(i)).setText(cells[i]);
     return row;
    }
   });
@@ -639,6 +643,8 @@ final class ProgramMemory {
  }
 
  private void addListing(LinearLayout root){
+  heading=ProgramSteps.heading(activity,false);
+  root.addView(heading);
   list=new ListView(activity);
   list.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
   root.addView(list,new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,0,1f));

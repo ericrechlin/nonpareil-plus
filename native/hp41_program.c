@@ -1378,11 +1378,22 @@ int np_hp41_read_program(np_app *a,size_t index,np_hp41_listing *out) {
   return np_hp41_read_program_with_bytes(a,index,out,NULL,0);
 }
 
+/* Running a program compiles the distance to the label into each numeric GTO and
+   XEQ. A short GTO keeps it in its second byte, a long GTO or XEQ in the low
+   digit of the first byte, the second byte and the high bit of the label. */
+static bool same_apart_from_distance(const uint8_t *a, const uint8_t *b, size_t n) {
+  if (n == 2 && a[0] >= 0xb1 && a[0] <= 0xbf)
+    return a[0] == b[0];
+  if (n == 3 && a[0] >= 0xd0 && a[0] <= 0xef)
+    return !((a[0] ^ b[0]) & 0xf0) && !((a[2] ^ b[2]) & 0x7f);
+  return !memcmp(a, b, n);
+}
+
 /* Prefer the ROM's mnemonic whenever it assembles to the original bytes.
-   This also disambiguates synthetic registers, cached offsets, assigned
-   global keys, and nonprinting ALPHA characters. */
+   This also disambiguates synthetic registers, assigned global keys, and
+   nonprinting ALPHA characters. DISTANCES keeps a compiled branch as BYTES. */
 static char *disassemble(const uint8_t *code, size_t length, bool resident, int previous_global,
-                         bool unlinked, const int *byte_lines, int *step_lines) {
+                         bool unlinked, bool distances, const int *byte_lines, int *step_lines) {
 #ifdef NP_LITE_CORE
   if (!np_lite_hp41) return NULL;
 #endif
@@ -1417,7 +1428,8 @@ static char *disassemble(const uint8_t *code, size_t length, bool resident, int 
     size_t compiled = resident
                           ? np_hp41_assemble_editor(candidate, trial, sizeof trial, err, sizeof err)
                           : np_hp41_assemble(candidate, trial, sizeof trial, err, sizeof err);
-    bool exact = (compiled == n || compiled == n + 3) && !memcmp(trial, code + at, n);
+    bool exact = (compiled == n || compiled == n + 3) &&
+                 (distances ? !memcmp(trial, code + at, n) : same_apart_from_distance(trial, code + at, n));
     if (resident && n >= 3 && code[at] >= 0xc0 && code[at] <= 0xcd) {
       int distance = previous_global == INT_MIN ? 0 : (int)at - previous_global;
       unsigned link = ((code[at] & 1) * 256 + code[at + 1]) * 7 + ((code[at] & 14) >> 1);
@@ -1464,7 +1476,7 @@ static char *disassemble(const uint8_t *code, size_t length, bool resident, int 
 }
 
 char *np_hp41_disassemble(const uint8_t *code, size_t length) {
-  return disassemble(code, length, false, INT_MIN, false, NULL, NULL);
+  return disassemble(code, length, false, INT_MIN, false, true, NULL, NULL);
 }
 
 bool np_hp41_single_instruction(const uint8_t *bytes, size_t n) {
@@ -1483,18 +1495,28 @@ char *np_hp41_compile_editor_listing(const char *text, int *step_lines, char *er
   uint8_t bytes[8192];
   int byte_lines[sizeof bytes];
   size_t length = np_hp41_assemble_editor_lines(text, bytes, sizeof bytes, error, size, byte_lines);
-  return length ? disassemble(bytes, length, true, INT_MIN, true, byte_lines, step_lines) : NULL;
+  return length ? disassemble(bytes, length, true, INT_MIN, true, false, byte_lines, step_lines) : NULL;
 }
 
-char *np_hp41_resident_text(np_app *a, size_t index) {
+static char *resident_text(np_app *a, size_t index, bool distances) {
   ram_image *r = read_ram(a);
   resident_program p;
   char *text = NULL;
   if (r && valid_layout(r) && locate_program(r, index, &p)) {
-    text = disassemble(p.bytes + p.start, p.limit - p.start, true, p.previous_global, false, NULL, NULL);
+    text = disassemble(p.bytes + p.start, p.limit - p.start, true, p.previous_global, false, distances,
+                       NULL, NULL);
   }
   free(r);
   return text;
+}
+
+char *np_hp41_resident_text(np_app *a, size_t index) {
+  return resident_text(a, index, false);
+}
+
+/* The same listing with each compiled branch as BYTES, as version 1.0 wrote it. */
+char *np_hp41_resident_text_exact(np_app *a, size_t index) {
+  return resident_text(a, index, true);
 }
 
 /* ROM DCPL45 clears the 12-bit magnitude, leaving the operand (including
@@ -1527,26 +1549,24 @@ static int resident_step_bytes(const uint8_t *code, int at, int length) {
   return end - at;
 }
 
-/* Compare program instructions without their resident global link or the
-   ROM-maintained PACK/DECOMPILE bits. A RAM PC points to the last byte of
-   the current instruction, or the byte preceding line one for line zero. */
+/* Compare program instructions without their resident global link, compiled
+   branch distance or the ROM-maintained PACK/DECOMPILE bits. A RAM PC points
+   to the last byte of the current instruction, or the byte preceding line one
+   for line zero. */
 static bool same_step(const uint8_t *a, const uint8_t *b, int width) {
   if (global_op(a[0]) && global_op(b[0])) {
     if (width == 3 && a[2] < 0xf0 && b[2] < 0xf0)
       return ((a[2] ^ b[2]) & ~6) == 0;
     return !memcmp(a + 2, b + 2, width - 2);
   }
-  return !memcmp(a, b, width);
+  return same_apart_from_distance(a, b, width);
 }
 
-static int edit_offset(int pc, const resident_program *p, const uint8_t *replacement, int n) {
-  if (pc < p->start)
-    return pc;
+/* The bytes of the unchanged steps before and after an edit. */
+static void unchanged_steps(const resident_program *p, const uint8_t *replacement, int n, int *before,
+                            int *after) {
   const uint8_t *original = p->bytes + p->start;
-  int old = p->limit - p->start;
-  if (pc >= p->limit)
-    return pc + n - old;
-  int prefix = 0;
+  int old = p->limit - p->start, prefix = 0;
   while (prefix < old && prefix < n) {
     int width = resident_step_bytes(original, prefix, old);
     if (width != (int)resident_step_bytes(replacement, prefix, n) ||
@@ -1554,8 +1574,6 @@ static int edit_offset(int pc, const resident_program *p, const uint8_t *replace
       break;
     prefix += width;
   }
-  if (pc < p->start + prefix)
-    return pc;
   /* Align the two suffixes at complete instruction boundaries. */
   int src = prefix, dst = prefix, suffix = 0;
   while (src < old && dst < n) {
@@ -1572,9 +1590,37 @@ static int edit_offset(int pc, const resident_program *p, const uint8_t *replace
       suffix = 0;
     }
   }
+  *before = prefix;
+  *after = suffix;
+}
+
+static int edit_offset(int pc, const resident_program *p, const uint8_t *replacement, int n) {
+  int prefix, suffix, old = p->limit - p->start;
+  if (pc < p->start)
+    return pc;
+  if (pc >= p->limit)
+    return pc + n - old;
+  unchanged_steps(p, replacement, n, &prefix, &suffix);
+  if (pc < p->start + prefix)
+    return pc;
   if (pc >= p->limit - suffix)
     return pc + n - old;
   return p->start + prefix - 1;
+}
+
+/* The listing leaves out the direction of a compiled GTO or XEQ. The ROM keeps it
+   when it clears the distance, so an unchanged step keeps it too. */
+static void keep_directions(const resident_program *p, uint8_t *replacement, int n) {
+  int prefix, suffix, old = p->limit - p->start;
+  unchanged_steps(p, replacement, n, &prefix, &suffix);
+  for (int part = 0; part < 2; part++) {
+    const uint8_t *from = p->bytes + p->start + (part ? old - suffix : 0);
+    uint8_t *to = replacement + (part ? n - suffix : 0);
+    int length = part ? suffix : prefix;
+    for (int at = 0; at < length; at += instruction_bytes(to, at, length))
+      if (to[at] >= 0xd0 && to[at] <= 0xef)
+        to[at + 2] = (to[at + 2] & 0x7f) | (from[at + 2] & 0x80);
+  }
 }
 
 /* PKIOAS packs the area below .END. before counting room for programs.
@@ -1837,7 +1883,7 @@ static bool edit_program(np_app *a, size_t index, const uint8_t *code, size_t n,
   }
   if (!remove) {
     char *old_text =
-        disassemble(p.bytes + p.start, p.limit - p.start, true, p.previous_global, false, NULL, NULL);
+        disassemble(p.bytes + p.start, p.limit - p.start, true, p.previous_global, false, false, NULL, NULL);
     uint8_t exported[8192];
     if (old_text) {
       size_t old = np_hp41_assemble_editor(old_text, exported, sizeof exported, error, size);
@@ -1884,7 +1930,10 @@ static bool edit_program(np_app *a, size_t index, const uint8_t *code, size_t n,
     goto done;
   }
   memcpy(stream, p.bytes, p.start);
-  if (n) memcpy(stream + p.start, code, n);
+  if (n) {
+    memcpy(stream + p.start, code, n);
+    keep_directions(&p, stream + p.start, (int)n);
+  }
   memcpy(stream + p.start + n, p.bytes + suffix, p.length - suffix);
   if (append_dot)
     memcpy(stream + length - 3, "\xc0\x00\x2d", 3);

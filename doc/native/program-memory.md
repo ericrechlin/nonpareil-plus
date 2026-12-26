@@ -25,8 +25,15 @@ a user checks a program by hand. That reads whatever is in memory - a keyed
 listing, a restored state, registers written directly - with the firmware's
 own merged-step grouping, and works identically on every model. The
 calculator must be running (paused calculators are refused with a notice).
-Cleared models that fill program memory report the filler too (the 25 shows
-`GTO 00` steps, the 97 `R/S`): those *are* the steps in memory.
+Cleared models that fill program memory list the filler too (the 25 shows
+`GTO 00` steps, the 97 `R/S`): those *are* the steps in memory. The step
+count leaves out the last run of the model's own filler and names it, as in
+"12 steps, then R/S to the end". Memory cannot tell a last R/S of the program
+from the filler after it, so it counts as filler, unless it has a comment.
+Filler between two other steps counts, and so does every step of an imported
+listing that does not fill the whole memory. The fillers are `GTO 00` (25, 25C,
+33E, 33C, 38E, 38C, 10C, 12C, 55), `R/S` (19C, 29C, 67, 97) and `NOP` (65); the
+other models keep only the steps of the program.
 
 **Mnemonics** are informational, as in program listings: the key codes are
 authoritative. Each supported keyboard has a table with the unshifted,
@@ -108,7 +115,7 @@ The same native edit session serves the Windows window, web tab and Android pane
 **Undo** (Ctrl+Z) and **Redo** (Ctrl+Y) move one edit at a time, including insertions, removals, replacements and whole-listing imports. The button tooltips identify the action and step. A new edit after Undo starts a new history from that point. **Apply** writes the current draft to the calculator. **Reload** discards the draft and reads the calculator again. Apply or reload pending edits before choosing another HP-41 program or 95C slot.
 
 - **Typing HP-41 text and synthetic lines.** A text line is `"HELLO"`. To append to Alpha, start it with `|-`, as in `|-" WORLD"`; `├`, `⊢` and `>` before the quotes mean the same. Extended Functions and CX functions are typed by name (`ATOX`, `X=NN?`, `X≠NN?`); on a calculator without the function the step shows as `XROM`. Synthetic register operands are typed as the calculator shows them (`RCL M`, `STO N`, `X<> d`). `\xHH` puts any byte in a text line, and `BYTES` followed by hexadecimal bytes enters any instruction.
-- **HP-41C/CV/CX.** Edit as Text changes the selected program. Apply adds text imported from a file as a new program or replaces the resident program with the same first global label. Unnamed programs are added. Line numbers are optional. Apply packs program memory, relinks global labels and ENDs, and clears affected branch offsets for the ROM to compile on execution. The cursor follows relocated code and the subroutine return stack clears. Ordinary and permanent ends export as `END` and `.END.`. Literal `BYTES` lines carry assigned global keys, cached jumps, nonprinting text and synthetic encodings. Imports accept both forms. The permanent `.END.` belongs at the end of memory. A size refusal reports how many additional registers the listing requires.
+- **HP-41C/CV/CX.** Edit as Text changes the selected program. Apply adds text imported from a file as a new program or replaces the resident program with the same first global label. Unnamed programs are added. Line numbers are optional. Apply packs program memory, relinks global labels and ENDs, and clears affected branch offsets for the ROM to compile on execution. The cursor follows relocated code and the subroutine return stack clears. Ordinary and permanent ends export as `END` and `.END.`. A numeric GTO or XEQ keeps its name after the program has run, when the calculator has compiled the distance to the label into its bytes. Literal `BYTES` lines carry assigned global keys, nonprinting text and synthetic encodings. Imports accept both forms. The permanent `.END.` belongs at the end of memory. A size refusal reports how many additional registers the listing requires.
 
 ## HP-41 .raw program files
 

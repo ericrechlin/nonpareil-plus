@@ -506,9 +506,16 @@ dialog::backdrop { background: #0008; }
 /* The program editor's text and step table: one fixed-width font with the calculators' symbols (R⬇, x≠0, ↔),
    so the step numbers, braces and columns line up. DejaVu Sans Mono ships with the page. */
 @font-face { font-family: "DejaVu Sans Mono"; src: url("DejaVuSansMono.ttf"); font-display: swap; }
-#pm-text, #progmem-rows, #progmem-codes, #progmem-mnemonics {
+#pm-text, #progmem-codes, #progmem-mnemonics {
   font-family: "DejaVu Sans Mono", var(--mono);
 }
+/* The rows look as in the Program Debugger. */
+#progmem-rows td:not(:last-child), .program-steps td:nth-child(2), .program-steps td:nth-child(3) { font-family: monospace; }
+#progmem-rows td:first-child, .program-steps td:nth-child(2), .program-steps td:nth-child(3) { white-space: nowrap; }
+#progmem-table :is(th, td), #tab-program-debugger .program-steps :is(th, td) { padding: .25rem; vertical-align: top; }
+#progmem-table th { font-weight: 600; }
+/* A mark's sign can come from a taller font: it does not make its row higher. */
+.program-steps .execution-pc, .program-steps .execution-mark { line-height: 0; }
 #pm-text { width: 100%; box-sizing: border-box; tab-size: 4; }
 #pm-error:empty { display: none; }
 
@@ -581,8 +588,8 @@ dialog::backdrop { background: #0008; }
 .execution-list td, .execution-list th { padding: .2rem .45rem; text-align: left; }
 .execution-list th { font-weight: 600; }
 .execution-list td:first-child { width: 2.3em; white-space: nowrap; }
-.execution-list td:nth-child(2), .execution-list td:last-child { font-family: monospace; text-align: right; white-space: nowrap; }
-.execution-list th:nth-child(2), .execution-list th:last-child { text-align: right; }
+.execution-list:not(.program-steps) td:nth-child(2), .execution-list:not(.program-steps) td:last-child { font-family: monospace; text-align: right; white-space: nowrap; }
+.execution-list:not(.program-steps) th:nth-child(2), .execution-list:not(.program-steps) th:last-child { text-align: right; }
 .execution-list tr[aria-selected="true"] { background: #c5ddf0; color: #16222f; }
 .execution-list tbody tr { cursor: pointer; }
 .execution-pc { color: #23814d; display: inline-block; width: 1em; }

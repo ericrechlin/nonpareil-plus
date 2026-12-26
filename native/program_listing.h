@@ -43,6 +43,9 @@ void np_listing_notes_save(struct np_app *app, const char *model, int index, con
 bool np_listing_notes_open(struct np_app *app, const char *model, int index, const char *resident,
                            np_listing_notes *notes, char slot);
 
+/* A step's number as the listing writes it, such as 07, 007 or A-007. TOTAL is the
+   number of steps in the program. Every window that lists steps uses it. */
+void np_listing_step_number(char *out, size_t size, const char *model, char slot, int step, int total);
 bool np_listing_append(np_listing_text *text, const char *format, ...);
 /* Identify the shared text format by its model field before the program. */
 bool np_listing_has_model_header(const char *text);

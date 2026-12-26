@@ -55,11 +55,14 @@ DebuggerWindow::DebuggerWindow(FaceWidget *face, bool program, QWidget *parent) 
   }
   code_ = new QTreeWidget(this);
   code_->setColumnCount(4);
-  code_->setHeaderLabels({QString(), tr("Location"), tr("Operation"), tr("Codes")});
+  // A program lists as in Program Memory: the step, its key code, its mnemonic.
+  if (program) code_->setHeaderLabels({QString(), tr("Step"), tr("Key code"), tr("Mnemonic")});
+  else code_->setHeaderLabels({QString(), tr("Location"), tr("Operation"), tr("Codes")});
   code_->setRootIsDecorated(false);
   code_->setSelectionMode(QAbstractItemView::SingleSelection);
   code_->setFont(mono());
-  code_->header()->setSectionResizeMode(2, QHeaderView::Stretch);
+  code_->setUniformRowHeights(program);   // as in Program Memory, also where a mark's sign comes from a taller font
+  if (!program) code_->header()->setSectionResizeMode(2, QHeaderView::Stretch);
   // The marker column holds the current-step arrow and a breakpoint's circle side by side: wide enough for both, so neither is cut off.
   code_->header()->setSectionResizeMode(0, QHeaderView::Fixed);
   code_->setColumnWidth(0, code_->fontMetrics().horizontalAdvance(QString::fromUtf8("\xe2\x96\xb6\xe2\x97\x8f")) + 24);
@@ -276,7 +279,7 @@ void DebuggerWindow::fillCode(bool rebuild) {
     for (const QString &line : data.split('\n', Qt::SkipEmptyParts)) {
       const QStringList f = line.split('\t');
       if (f.size() < 4) continue;
-      auto *item = new QTreeWidgetItem({QString(), f[1], f[2], f[3]});
+      auto *item = new QTreeWidgetItem({QString(), f[1], f[program_ ? 3 : 2], f[program_ ? 2 : 3]});
       item->setData(0, Qt::UserRole, f[0].toInt());
       item->setData(0, Qt::UserRole + 1, f.value(4) == "1");   // an instruction boundary: it can be the cursor
       item->setData(1, Qt::UserRole, program_ ? scope_ : f.value(5).toInt());
@@ -284,7 +287,13 @@ void DebuggerWindow::fillCode(bool rebuild) {
       item->setData(3, Qt::UserRole, f.value(7).toInt());
       code_->addTopLevelItem(item);
     }
-    for (int c = 0; c < 4; c++) if (c != 0 && c != 2) code_->resizeColumnToContents(c);
+    code_->resizeColumnToContents(1);
+    if (!program_) code_->resizeColumnToContents(3);
+    else {
+      const npq_app *a = face_->app();
+      code_->headerItem()->setText(2, a && npq_pm_kind(a) == NPQ_PM_HP41 ? tr("Opcode (hex)") : tr("Key code"));
+      code_->setColumnWidth(2, 180);   // as in Program Memory; an HP-41 text step has many bytes
+    }
   }
   QMap<QString, QString> marks;
   if (program_)
@@ -401,7 +410,8 @@ void DebuggerWindow::refresh() {
   { const QSignalBlocker b(master_); master_->setChecked(state[4] == "1"); }
   QString text = code_->topLevelItemCount() == 0 && program_ ? tr("No stored steps") : (state[5] == "1" ? tr("Running") : tr("Stopped"));
   if (program_) {
-    if (code_->topLevelItemCount()) text += tr(" · Step %1%2 · %3").arg(state[1].toInt(), 3, 10, QChar('0')).arg(state[1].toInt() ? QString() : tr(" (top of program)")).arg(state.value(10));
+    const int digits = code_->topLevelItemCount() ? code_->topLevelItem(0)->text(1).section('-', -1).size() : 0;   // as listed
+    if (code_->topLevelItemCount()) text += tr(" · Step %1%2 · %3").arg(state[1].toInt(), digits, 10, QChar('0')).arg(state[1].toInt() ? QString() : tr(" (top of program)")).arg(state.value(10));
   } else {
     text += tr(" · %1 · Cycle %2 (+%3)").arg(state.value(10), state[7], state[8]);
   }

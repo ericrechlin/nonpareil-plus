@@ -65,6 +65,21 @@ bool np_progmem_caps_for(const char *model, np_progmem_caps *out) {
   return true;
 }
 
+const char *np_progmem_filler(const char *model, const char **name) {
+  static const struct { const char *model, *codes, *name; } fillers[] = {
+    {"25", "13 00", "GTO 00"},  {"25c", "13 00", "GTO 00"}, {"33e", "13 00", "GTO 00"},
+    {"33c", "13 00", "GTO 00"}, {"38e", "25 7 00", "GTO 00"}, {"38c", "25 7 00", "GTO 00"},
+    {"10c", "22 00", "GTO 00"}, {"12c", "43 33 00", "GTO 00"}, {"55", "-00", "GTO 00"},
+    {"19c", "64", "R/S"},       {"29c", "74", "R/S"},       {"67", "84", "R/S"},
+    {"97", "51", "R/S"},        {"65", "35 01", "NOP"}};
+  for (size_t i = 0; model && i < sizeof fillers / sizeof *fillers; i++)
+    if (!strcmp(model, fillers[i].model)) {
+      if (name) *name = fillers[i].name;
+      return fillers[i].codes;
+    }
+  return NULL;
+}
+
 np_progmem_catalog_kind np_progmem_catalog_for(const np_app *a) {
   if (!a || !a->sim || !a->kml || !a->kml->model)
     return NP_PROGMEM_NO_CATALOG;
