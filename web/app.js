@@ -1274,22 +1274,27 @@ function openDatabase(name, store) {
     request.onerror = () => reject(request.error);
     request.onblocked = () => reject(new Error('Browser storage blocked.'));
   }).catch(error => { forget(); throw error; });
-  const run = (mode, action) => new Promise((resolve, reject) => {
+  const run = (mode, action, update) => new Promise((resolve, reject) => {
     const tx = db.transaction(store, mode);
     let result;
-    const request = action(tx.objectStore(store));
-    request.onsuccess = () => { result = request.result; };
+    const records = tx.objectStore(store), request = action(records);
+    request.onsuccess = () => {
+      if (!update) { result = request.result; return; }
+      // Compare and write before this transaction can yield to another tab.
+      try { result = update(records, request.result); }
+      catch (error) { tx.abort(); reject(error); }
+    };
     tx.oncomplete = () => resolve(result);
     tx.onerror = tx.onabort = () => reject(tx.error);
-    if (mode === 'readwrite' && tx.commit) tx.commit();
+    if (mode === 'readwrite' && !update && tx.commit) tx.commit();
   });
-  return (mode, action) => {
-    if (!db) return open().then(() => run(mode, action));
+  return (mode, action, update = null) => {
+    if (!db) return open().then(() => run(mode, action, update));
     const used = db;
-    return run(mode, action).catch(error => {
+    return run(mode, action, update).catch(error => {
       if (error?.name !== 'InvalidStateError' && error?.name !== 'UnknownError') throw error;
       if (db === used) { forget(); used.close(); }
-      return open().then(() => run(mode, action));
+      return open().then(() => run(mode, action, update));
     });
   };
 }
@@ -1395,7 +1400,8 @@ function claimHp75Disc(name = 'HDRIVE1.DAT') {
   if (hp75Held.has(name)) return Promise.resolve(true);
   const hold = release => hp75Held.set(name, { release, stamp: null, sent: '', seen: '', seenAt: 0, changedAt: 0, retryAt: 0 });
   if (!locks) {
-    hold(() => {});  // still save in browsers without cross-tab locks
+    hold(() => {});
+    hp75Held.get(name).compare = true;
     return Promise.resolve(true);
   }
   return new Promise(resolve => {
@@ -1417,13 +1423,35 @@ function releaseHp75Disc(name) {
   if (held) held.release();
 }
 const hp75Store = openDatabase('nonpareil-hp75', 'files');
-const hp75StoreGet = key => hp75Store('readonly', s => s.get(key));
+// A closing tab without Web Locks can submit a whole write, but cannot wait
+// for a read. Fold those copies into the image under the same transaction as
+// a normal save. Accept only the mounted bytes or this tab's preceding write.
+function hp75ImageStore(name, change = null) {
+  const range = IDBKeyRange.bound([name], [name, []]);
+  let current;
+  return hp75Store('readwrite', store => {
+    current = store.get(name);
+    return store.getAll(range);
+  }, (store, pending) => {
+    let bytes = current.result;
+    for (const entry of pending) {
+      if (sameHp75Image(bytes, entry.base) || entry.after && sameHp75Image(bytes, entry.after))
+        bytes = entry.bytes;
+    }
+    if (pending.length) store.delete(range);
+    if (change && sameHp75Image(bytes, change.base)) bytes = change.bytes;
+    if (bytes !== current.result) store.put(bytes, name);
+    return bytes;
+  });
+}
+const hp75StoreGet = key => key === HP75_DOS_IN_KEY ? hp75Store('readonly', s => s.get(key)) : hp75ImageStore(key);
 const hp75StorePut = (key, bytes) => hp75Store('readwrite', s => s.put(bytes, key));
 const hp75StoreDelete = key => hp75Store('readwrite', s => s.delete(key));
 async function hp75StoredImages() {
   try {
     const keys = await hp75Store('readonly', s => s.getAllKeys());
-    return (keys || []).filter(k => typeof k === 'string' && !k.startsWith('#')).sort();
+    const names = (keys || []).map(key => Array.isArray(key) ? key[0] : key);
+    return [...new Set(names.filter(k => typeof k === 'string' && !k.startsWith('#')))].sort();
   } catch (e) {
     return [];
   }
@@ -1450,6 +1478,8 @@ async function hp75Fetch(name) {
     note('Could not read ' + name + '. The stored image will not be replaced.');
     return;
   }
+  const held = hp75Held.get(name);
+  if (held?.compare) held.base = bytes;
   if (bytes) M.FS.writeFile(path, bytes);
   else if (hp75Stamp(path)) M.FS.unlink(path);
 }
@@ -1511,27 +1541,52 @@ async function restoreHp75Disc() {
 }
 /* The image as it is now, sent to the store at once. Writes finish in the order they were
  * sent, so one never waits for the one before it. */
-async function storeHp75Disc(name, held, stamp) {
-  if (held.unread) return false;
+async function storeHp75Disc(name, held, stamp, closing) {
+  if (held.unread || held.conflict) return false;
   held.sent = stamp;
   held.changedAt = 0;
   try {
-    await hp75StorePut(name, M.FS.readFile(hp75ImagePath(name)));
+    const bytes = M.FS.readFile(hp75ImagePath(name));
+    if (held.compare) {
+      const change = {base: held.base, bytes, after: held.writing};
+      held.writing = bytes;
+      let saved;
+      if (closing) {
+        held.order = (held.order || 0) + 1;
+        await hp75Store('readwrite', store => store.add(change, [name, held.order]));
+        saved = await hp75ImageStore(name);
+      } else saved = await hp75ImageStore(name, change);
+      if (held.sent !== stamp) return false; // a later closing copy was already submitted
+      held.writing = null;
+      if (!sameHp75Image(saved, bytes)) {
+        held.conflict = true;
+        note('Another tab saved ' + name + '. Download this tab’s image to keep its changes.');
+        return false;
+      }
+      held.base = bytes;
+    } else await hp75StorePut(name, bytes);
     held.stamp = stamp;
     return true;
   } catch (e) {
-    if (held.sent === stamp) held.sent = '';
+    if (held.sent !== stamp) return false;
+    held.sent = '';
+    held.writing = null;
+    if (e?.name === 'ConstraintError') {
+      held.conflict = true;
+      note('Another tab saved ' + name + '. Download this tab’s image to keep its changes.');
+      return false;
+    }
     held.retryAt = performance.now() + KEEP_BUSY_MS;
     note('The HP-75 disc ' + name + ' stays in this session; the browser would not store it.');
     return false; // keep the dirty stamp and claim for the next retry
   }
 }
 /* Store later edits too and release only after IndexedDB commits the last one. */
-async function flushHp75Disc(name, held) {
+async function flushHp75Disc(name, held, closing) {
   for (;;) {
     const stamp = hp75Stamp(hp75ImagePath(name));
     if (!stamp || stamp === held.stamp) break;
-    if (!await storeHp75Disc(name, held, stamp)) return;
+    if (!await storeHp75Disc(name, held, stamp, closing)) return;
   }
   if (held.leaving) releaseHp75Disc(name);
 }
@@ -1542,10 +1597,16 @@ function keepHp75Disc(only) {
     if (typeof only === 'string' && name !== only) continue;
     if (held.stamp === null) continue; // still fetching
     const stamp = hp75Stamp(hp75ImagePath(name));
-    if (!held.saving)
-      held.saving = flushHp75Disc(name, held).finally(() => { held.saving = null; });
-    else if (stamp && stamp !== held.sent && stamp !== held.stamp)
-      storeHp75Disc(name, held, stamp);   // a closing page never comes back to the flush
+    const closing = typeof only !== 'string';
+    const submitted = held.compare ? held.queued : held.sent;
+    if (!held.saving || closing && stamp && stamp !== held.stamp && stamp !== submitted) {
+      // Even a normal save of the same stamp might still be waiting for its read.
+      if (closing) held.queued = stamp;
+      const saving = flushHp75Disc(name, held, closing).finally(() => {
+        if (held.saving === saving) { held.saving = null; held.queued = ''; }
+      });
+      held.saving = saving;
+    }
     writes.push(held.saving);
   }
   return Promise.all(writes);
@@ -1555,7 +1616,7 @@ function hp75DiscTimer() {
   if (!M) return;
   const now = performance.now();
   for (const [name, kept] of hp75Held) {
-    if (kept.stamp === null || kept.unread || kept.saving || now < kept.retryAt) continue;
+    if (kept.stamp === null || kept.unread || kept.conflict || kept.saving || now < kept.retryAt) continue;
     const stamp = hp75Stamp(hp75ImagePath(name));
     if (!stamp || stamp === kept.stamp) { kept.changedAt = 0; continue; }
     if (stamp !== kept.seen || !kept.changedAt) {
@@ -6935,6 +6996,7 @@ function replaceHp75Disc(i, name, medium, bytes, done, expected = undefined) {
       }
       if (h.disc[i] !== name && !hp75CanReplace(h.disc[i])) return false;
       if (mounted && !hp75CanReplace(name)) return false;
+      if (held.compare && !mounted) held.base = current;
       if (bytes) {
         M.FS.writeFile(path, bytes);
       } else {

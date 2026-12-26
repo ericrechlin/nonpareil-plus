@@ -13,10 +13,82 @@ def upload(page, data):
     page.wait_for_timeout(2000)
 
 
+def other_tab(page, base):
+    other = page.context.new_page()
+    other.goto(base + '/#75c')
+    other.wait_for_function("window.nonpareilTest?.currentModel === '75c'", timeout=90000)
+    return other
+
+
+def without_locks(check, browser, base):
+    context = browser.new_context()
+    context.add_init_script("Object.defineProperty(navigator, 'locks', {value: undefined})")
+    first = context.new_page()
+    first.goto(base + '/#75c')
+    first.wait_for_function("window.nonpareilTest?.currentModel === '75c'", timeout=90000)
+    upload(first, disc(1))
+    second = other_tab(first, base)
+    # Stand in for two different writes by the ROM, using the real mounted files and database.
+    for tab, count in ((first, 2), (second, 3)):
+        tab.evaluate("""data => {
+          nonpareilTest.module().FS.writeFile('/hp75/D.DAT', Uint8Array.from(data));
+          dispatchEvent(new Event('pagehide'));
+        }""", list(disc(count)))
+        tab.wait_for_timeout(500)
+    kept = other_tab(first, base)
+    image = "Array.from(nonpareilTest.module().FS.readFile('/hp75/D.DAT'))"
+    check('Without Web Locks the first edit survives', bytes(kept.evaluate(image)) == disc(2))
+    with second.expect_download() as saved:
+        second.evaluate("document.getElementById('hp75-download-1').click()")
+    check('The conflicting copy can be downloaded', saved.value.path().read_bytes() == disc(3))
+    # An earlier save has reached IndexedDB, but its completion has not reached the page.
+    kept.evaluate("""data => {
+      const proto = IDBTransaction.prototype;
+      const complete = Object.getOwnPropertyDescriptor(proto, 'oncomplete');
+      Object.defineProperty(proto, 'oncomplete', {...complete, set(callback) {
+        if (this.db.name === 'nonpareil-hp75' && this.mode === 'readwrite') {
+          Object.defineProperty(proto, 'oncomplete', complete);
+          complete.set.call(this, () => { window.committed = true; });
+        } else complete.set.call(this, callback);
+      }});
+      nonpareilTest.module().FS.writeFile('/hp75/D.DAT', Uint8Array.from(data));
+    }""", list(disc(3)))
+    kept.wait_for_function("window.committed", timeout=10000)
+    kept.evaluate("""data => nonpareilTest.module().FS.writeFile('/hp75/D.DAT', Uint8Array.from(data))""",
+                  list(disc(4)))
+    kept.close(run_before_unload=True)
+    first.wait_for_timeout(1000)
+    reopened = other_tab(first, base)
+    check('Without Web Locks close during a save keeps the final image',
+          bytes(reopened.evaluate(image)) == disc(4))
+    # A first save at close may still be pending when another drive is selected.
+    settings = first.evaluate("localStorage.getItem('nonpareil-hp75-hpil')")
+    first.evaluate("localStorage.removeItem('nonpareil-hp75-hpil')")
+    blank = other_tab(first, base)
+    first.evaluate("s => localStorage.setItem('nonpareil-hp75-hpil', s)", settings)
+    blank.evaluate("""data => {
+      nonpareilTest.module().FS.writeFile('/hp75/HDRIVE1.DAT', Uint8Array.from(data));
+      dispatchEvent(new Event('pagehide'));
+    }""", list(disc(1)))
+    blank.close(run_before_unload=True)
+    first.wait_for_timeout(500)
+    selected = other_tab(first, base)
+    selected.wait_for_timeout(500)
+    names = selected.locator('#hp75-disc-1 option').all_text_contents()
+    check('A pending first save is listed once beside the selected image',
+          names.count('HDRIVE1.DAT') == 1 and 'D.DAT' in names, names)
+    if 'HDRIVE1.DAT' in names:
+        selected.select_option('#hp75-disc-1', 'HDRIVE1.DAT', force=True)
+        selected.wait_for_timeout(500)
+        check('The pending image mounts intact', bytes(selected.evaluate(image.replace('D.DAT', 'HDRIVE1.DAT'))) == disc(1))
+    context.close()
+
+
 def main():
     args = arguments(__doc__)
     check = Checks()
     with served(args.url) as base, chromium() as browser:
+        without_locks(check, browser, base)
         first = new_page(browser, base)
         open_model(first, '75c')
         upload(first, disc(2))

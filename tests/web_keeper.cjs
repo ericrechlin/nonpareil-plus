@@ -51,16 +51,21 @@ function discTab(store, locks) {
     readFile: path => files.get(path).data, stat: path => files.get(path)
   };
   const t = vm.createContext({ performance, navigator: { locks }, M: { FS }, store, notes: [],
+    IDBKeyRange: { bound() {} },
     $: id => controls[id] ||= {}, withStr: (s, fn) => fn(s),
     cCall() {}, text: (cmd, path) => {
       if (cmd === 'hp75_new_image') { FS.writeFile(path, [0]); return ''; }
       return '1 file';
     } });
   const run = code => vm.runInContext(code, t);
-  run(`const openDatabase = () => async (mode, fn) => fn({    // IndexedDB, one for both tabs
-      get: name => store.get(name), getAllKeys: () => [...store.keys()],
+  run(`const openDatabase = () => async (mode, fn, update) => {    // IndexedDB, one for both tabs
+    const records = {
+      get: name => ({result: store.get(name)}), getAllKeys: () => [...store.keys()], getAll: () => [],
       put: (bytes, name) => store.set(name, bytes)
-    });` + discSource + `
+    };
+    const result = await fn(records);
+    return update ? update(records, result) : result;
+  };` + discSource + `
     function note(m) { notes.push(m); }
     let answer = 'replace';                /* an image of a kept name: what the user says */
     async function confirmAction() { return answer; }
@@ -101,11 +106,14 @@ async function discs() {
   await a('changeHp75Hpil(h => h.devices = 0)');
   const c = discTab(store);  // no Web Locks
   await c('applyHp75Hpil()');
-  store.set = async () => { throw Error('out of space'); };
-  await c("M.FS.writeFile('/hp75/HDRIVE1.DAT', [4]); keepHp75Disc()");
+  const pending = new Map([[[name, 1], {}], [[name, 2], {}], ['OTHER.DAT', [2]], ['#doslink-in', [3]]]);
+  assert.deepEqual(Array.from(await discTab(pending)('hp75StoredImages()')), [name, 'OTHER.DAT'],
+    'list a disc whose first save is still pending, once');
+  store.set = () => { throw Error('out of space'); };
+  await c("M.FS.writeFile('/hp75/HDRIVE1.DAT', [4]); keepHp75Disc('HDRIVE1.DAT')");
   assert.equal(store.get(name)[0], 3);
   delete store.set;
-  await c('keepHp75Disc()');
+  await c("keepHp75Disc('HDRIVE1.DAT')");
   assert.equal(store.get(name)[0], 4, 'failed saves retry even without Web Locks');
   const full = new Map(), f = discTab(full, locks);
   full.set = async () => { throw Error('out of space'); };
