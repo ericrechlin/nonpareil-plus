@@ -627,11 +627,19 @@ void MainWindow::changeEvent(QEvent *e) {
     cancelPaste(true);
   QMainWindow::changeEvent(e);
   if (e->type() == QEvent::WindowStateChange && shapeActive()) shapeTimer_.start(80);
-  if (e->type() == QEvent::WindowStateChange) updateBoxing();   // maximized: the face keeps its proportions in the window, with a margin
-  if (e->type() == QEvent::WindowStateChange && turnedInPlace_ && !isMaximized() && !isFullScreen()) {   // restored: the window takes the face's shape again
-    turnedInPlace_ = false;
-    updateBoxing();
-    snapTimer_.start(120);
+  if (e->type() == QEvent::WindowStateChange) {
+    const bool large = isMaximized() || isFullScreen();
+    const bool wasLarge = static_cast<QWindowStateChangeEvent *>(e)->oldState() & (Qt::WindowMaximized | Qt::WindowFullScreen);
+    npq_app *a = face_->app();
+    if (large && !wasLarge && a) normalShown_ = npq_shown_orientation(a);
+    if (wasLarge && !large) {   // restored: the face it had, also when it was turned meanwhile; a lock keeps the face it holds
+      const bool turned = std::exchange(turnedInPlace_, false);
+      if (a && !npq_orientation_lock(a) && (turned || npq_keep_proportions(face_->adaptive(), keepProportions(), false)) && npq_show_orientation(a, normalShown_))
+        face_->syncDesign();
+      snapTimer_.start(120);
+    }
+    updateBoxing();   // maximized: the face keeps its proportions in the window, with a margin
+    if (large != wasLarge) face_->refresh();
   }
 }
 
@@ -2087,6 +2095,7 @@ void MainWindow::applyOrientation() {
     const QString shown = settings().value("shownOrientation/" + model).toString();
     if (!shown.isEmpty()) turned = npq_show_orientation(face_->app(), shown.at(0).toLatin1());
   }
+  normalShown_ = npq_shown_orientation(face_->app());
   if (turned) face_->syncDesign();   // the window is sized from the face now shown
   face_->refresh();
 }
@@ -2096,7 +2105,9 @@ void MainWindow::applyOrientation() {
 void MainWindow::rememberShownOrientation() {
   npq_app *a = face_->app();
   if (!a || !npq_has_two_orientations(a)) return;
-  const char shown = npq_shown_orientation(a);
+  // Maximized with Keep Proportions, the window's shape chose the face: the one it is restored with counts.
+  const bool chosen = (isMaximized() || isFullScreen()) && normalShown_ && !npq_orientation_lock(a) && npq_keep_proportions(npq_adaptive(a), keepProportions(), false);
+  const char shown = chosen ? normalShown_ : npq_shown_orientation(a);
   if (shown == 'L' || shown == 'P') settings().setValue("shownOrientation/" + QString::fromUtf8(npq_model(a)), QString(QChar(shown)));
 }
 

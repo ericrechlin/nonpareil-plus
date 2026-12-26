@@ -101,8 +101,14 @@ void FaceWidget::fitToWidget(bool followDesign) {
     // Keep Proportions holds the orientation now showing: the widget may be resized to the other shape for a
     // moment (the snap comes after), and that must not turn the face. Qt can resize this widget before the
     // window's own resize event, so the hold is here rather than in MainWindow::resizeEvent.
+    // Maximized or full screen, the face is the one that fills the window better, as in the Windows program.
     auto *win = qobject_cast<MainWindow *>(window());
     const char heldLock = npq_orientation_lock(app_);
+    if (letterbox_ && !heldLock && win && win->shapeTurnsFace() && npq_has_two_orientations(app_)) {
+      npq_fit(app_, int(std::lround(width() * ratio())), int(std::lround(height() * ratio())));
+      int dw = 0, dh = 0;
+      if (npq_shown_design_size(app_, &dw, &dh)) { designWidth_ = dw; designHeight_ = dh; }
+    }
     const bool holdShown = win && win->proportionsHeld() && !allowOrientationTurn_ && npq_has_two_orientations(app_) && !heldLock;
     if (holdShown) npq_set_orientation_lock(app_, npq_shown_orientation(app_));
     // A face that stretches freely is asked for the widget's own size (what it drew last decides nothing here).

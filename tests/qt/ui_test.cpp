@@ -263,6 +263,32 @@ static void checkFreeResize(const QString &root, const QString &adaptive) {
   w.resize(760, 420);
   settle(400);
   CHECK(std::abs(double(w.face()->width()) / w.face()->height() - want) < 0.02, "Keep Proportions on: the face is %dx%d, not %.3f", w.face()->width(), w.face()->height(), want);
+  // Maximized or full screen the face is the one that fills the window better; restored, the window and its face are as before, also
+  // when the face was turned meanwhile, and a drag then does not turn it.
+  for (int turned = 0; turned < 2; turned++) {
+    const char before = npq_shown_orientation(w.face()->app());
+    const QSize was = w.size();
+    for (int i = 0; i < 5; i++) {   // the last time turned with Rotate Orientation while it was maximized
+      if (i % 2) w.showFullScreen(); else w.showMaximized();
+      settle(400);
+      int aw = 0, ah = 0;
+      npq_alt_design_size(w.face()->app(), &aw, &ah);
+      const QSizeF room = w.face()->size(), shownIn = QSizeF(w.face()->designSize()).scaled(room, Qt::KeepAspectRatio), otherIn = QSizeF(aw, ah).scaled(room, Qt::KeepAspectRatio);
+      CHECK(shownIn.width() * shownIn.height() >= otherIn.width() * otherIn.height() * .99, "%s %.0fx%.0f: the face fills %.0fx%.0f, turned it would fill %.0fx%.0f",
+            i % 2 ? "full screen" : "maximized", room.width(), room.height(), shownIn.width(), shownIn.height(), otherIn.width(), otherIn.height());
+      if (i == 4) { w.rotateOrientation(); settle(100); }
+      w.showNormal();
+      settle(400);
+      CHECK(npq_shown_orientation(w.face()->app()) == before && w.size() == was, "%s and back: the face was %c in %dx%d, now %c in %dx%d", i % 2 ? "full screen" : i == 4 ? "turned while maximized" : "maximized",
+            before, was.width(), was.height(), npq_shown_orientation(w.face()->app()), w.width(), w.height());
+    }
+    w.resize(before == 'L' ? QSize(420, 760) : QSize(760, 420));
+    settle(400);
+    CHECK(npq_shown_orientation(w.face()->app()) == before, "dragged after that, the face turned to %c", npq_shown_orientation(w.face()->app()));
+    w.rotateOrientation();
+    settle(400);
+    CHECK(npq_shown_orientation(w.face()->app()) != before, "Rotate Orientation did not turn the face");
+  }
   w.setCtrlForTest(1);
   w.resize(560, 700);
   settle(400);

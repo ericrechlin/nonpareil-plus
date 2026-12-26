@@ -258,9 +258,38 @@ def border(model, case):
         d.stop()
 
 
+def large(model, case):
+    """Maximized or full screen: the face that fills the window better, in its proportions; then all is as before."""
+    d = Desktop(model, screen={"15c": (900, 1500), "41cx": (1600, 1000)}[model])   # the other shape than the face starts in
+    states = "fullscreen" if case == "full screen" else "maximized_vert,maximized_horz"
+    try:
+        wrong, place, face = [], d.place(), d.drawn()[-1]
+        d.sh("wmctrl -ir %s -b add,%s" % (d.id, states)); time.sleep(1.5)
+        if case == "closed and started again":
+            d.sh("wmctrl -ic " + d.id); d.program.wait(20)
+            d.start(place=False)
+            if "MAXIMIZED" not in d.sh("xprop -id %s _NET_WM_STATE" % d.id): wrong.append("it did not start maximized")
+        room_w, room_h, w, h = d.drawn()[-1]
+        if room_w < d.place()[2] - 2: wrong.append("the window is %dx%d, its face's place %dx%d" % (*d.place()[2:], room_w, room_h))
+        if shape(w, h) == shape(*face[2:]): wrong.append("the face did not turn")
+        if min(room_w - w, room_h - h) > 3: wrong.append("the face is %dx%d in %dx%d" % (w, h, room_w, room_h))
+        if case == "turned there":
+            d.turn(); time.sleep(1)
+            if shape(*d.drawn()[-1][2:]) != shape(*face[2:]): wrong.append("Rotate Orientation did not turn it")
+        d.sh("wmctrl -ir %s -b remove,%s" % (d.id, states)); time.sleep(2)
+        after = d.place(), d.drawn()[-1]
+        if after[0][2:] != place[2:] or after[1] != face: wrong.append("restored, the window is %dx%d with a face of %dx%d, not %dx%d with %dx%d" % (*after[0][2:], *after[1][2:], *place[2:], *face[2:]))
+        d.drag(*DRAGS["corner"])
+        if shape(*d.drawn()[-1][2:]) != shape(*face[2:]): wrong.append("a drag after that turned the face")
+        return "%dx%d, large %dx%d, back %dx%d" % (*face[2:], w, h, *after[1][2:]), wrong
+    finally:
+        d.stop()
+
+
 MENU = 64   # NPQ_OPT_MENU in qt_bridge.h
 TESTS = [("border: %s, %s" % (model, case), border, (model, case)) for model in ("15c", "41cx")
          for case in ("as it is", "turned", "without the menu bar", "Ctrl in the middle", "Keep Proportions off")]
+TESTS += [("large: %s, %s" % (model, case), large, (model, case)) for model in ("15c", "41cx")
           for case in ("maximized", "full screen", "turned there", "closed and started again")]
 TESTS += [("%s, %s" % (model, name), drag_keeps_proportions, (model, name)) for model in ("15c", "41cx") for name in DRAGS
          if name != ("to a wide shape" if model == "15c" else "to a tall shape")]

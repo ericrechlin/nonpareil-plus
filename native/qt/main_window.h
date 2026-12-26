@@ -155,6 +155,7 @@ public:
   void applyPaperStyle();                      // the paper prints in blue ink
   bool rotateVisible() const { return rotate_ && rotate_->isVisible(); }   // Rotate Orientation is offered (the face can turn)
   void setCtrlForTest(int held) { ctrlOverride_ = held; }   // -1: ask the window system; 0/1: Ctrl is up/down (tests)
+  bool shapeTurnsFace() const { return (isMaximized() || isFullScreen()) && !turnedInPlace_; }   // until Rotate Orientation turns it there
   bool proportionsHeld() const;   // Keep Proportions, with Ctrl switching it, as a resize uses it
   void setSnapInEvent(bool on) { snapInEvent_ = on; }   // false: only the snap after the drag (a compositor that ignores the size set in the event)
   QString facesRoot() const { return facesRoot_; }
@@ -358,6 +359,7 @@ private:
   int ctrlOverride_ = -1;
   bool ctrlHeld() const;
   bool boxed_ = false;
+  char normalShown_ = 0;   // the orientation the face had before the window was maximized or full screen, and has again when it is restored
   bool turnedInPlace_ = false;   // Rotate on a maximized window: the face turned inside it, kept in its own proportions until the window is restored
   QAction *compact_ = nullptr, *magnify_ = nullptr, *newWindow_ = nullptr;
   void applyViewChoices();   // the open calculator's kept Magnify Display, Compact Mode and Show Keyboard Mappings
