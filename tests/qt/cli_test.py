@@ -142,5 +142,11 @@ if os.path.exists("/dev/full"):
     with open("/dev/full", "wb") as full:
         r = subprocess.run([exe, "-f", faces, "15c", "--show"], env=env, stdout=full, stderr=subprocess.PIPE, timeout=10)
         check(r.returncode == 2 and r.stderr, "did not report the failed write")
+
+for model in ("11c", "15c"):
+    r = run(model, "--keys", "PI", "--expect", "3.1416")
+    check(r.returncode == 0, "%s PI: %s %s" % (model, r.stdout, r.stderr))
+    r = run(model, "--keys", "123 CLX", "--expect", "0.0000")
+    check(r.returncode == 0, "%s CLX: %s %s" % (model, r.stdout, r.stderr))
 print("%s: %d failure(s)" % ("FAILED" if failures else "ok", failures))
 sys.exit(1 if failures else 0)

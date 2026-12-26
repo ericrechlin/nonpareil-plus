@@ -127,9 +127,9 @@ static const key_name_t key_names_41c[] = {
 static const key_name_t key_names_voyager[] = {
     {"/", 10, 0},     {"CHS", 16, 0},   {"*", 20, 0},    {"X", 20, 0},
     {"EEX", 26, 0},   {"-", 30, 0},     {"R/S", 31, 0},  {"RS", 31, 0},
-    {"RDN", 33, 0},   {"RDOWN", 33, 0}, {"X<>Y", 34, 0}, {"CLX", 35, 0},
-    {"BSP", 35, 0},   {"ENTER", 36, 0}, {"+", 40, 0},    {"ON", 41, 0},
-    {"F", 42, 0},     {"G", 43, 0},     {"STO", 44, 0},  {"RCL", 45, 0},
+    {"RDN", 33, 0},   {"RDOWN", 33, 0}, {"X<>Y", 34, 0},
+    {"ENTER", 36, 0}, {"+", 40, 0},     {"ON", 41, 0},
+    {"F", 42, 0},     {"STO", 44, 0},   {"RCL", 45, 0},
     {".", 48, 0},
 };
 
@@ -163,6 +163,12 @@ static const key_name_t key_names_12c[] = {
     {"S-", 49, 43},
 };
 
+static const key_name_t key_names_11c[] = {
+    {"PI", 16, 42},
+};
+static const key_name_t key_names_15c[] = {
+    {"PI", 26, 43},
+};
 static const key_name_t key_names_11c_15c[] = {
     {"SQRT", 11, 0},    {"X^2", 11, 43},   {"E^X", 12, 0},    {"EX", 12, 0},
     {"LN", 12, 43},     {"10^X", 13, 0},   {"LOG", 13, 43},   {"Y^X", 14, 0},
@@ -171,7 +177,7 @@ static const key_name_t key_names_11c_15c[] = {
     {"ENG", 19, 42},    {"GRD", 19, 43},   {"SST", 21, 0},    {"LBL", 21, 42},
     {"BST", 21, 43},    {"GTO", 22, 0},    {"SIN", 23, 0},    {"ASIN", 23, 43},
     {"COS", 24, 0},     {"ACOS", 24, 43},  {"TAN", 25, 0},    {"ATAN", 25, 43},
-    {"PI", 26, 43},     {"PSE", 31, 42},   {"P/R", 31, 43},   {"GSB", 32, 0},
+    {"CLX", 35, 43},    {"PSE", 31, 42},   {"P/R", 31, 43},   {"GSB", 32, 0},
     {"CLSIGMA", 32, 42},{"RTN", 32, 43},   {"CLPRGM", 33, 42},{"RUP", 33, 43},
     {"CLREG", 34, 42},  {"RND", 34, 43},   {"CLPREFIX", 35, 42},{"LSTX", 36, 43},
     {"LASTX", 36, 43},  {"FRAC", 44, 42},  {"INT", 44, 43},   {"USER", 45, 42},
@@ -439,9 +445,7 @@ static bool legend_eq(const char *legend, const char *tok) {
   if ((!strcasecmp(tok, "X<>Y") || !strcasecmp(tok, "XY")) && !strcmp(legend, "x≷y")) return true;
   if ((!strcasecmp(tok, "RDN") || !strcasecmp(tok, "RDOWN")) && !strcmp(legend, "R↓")) return true;
   if (!strcasecmp(tok, "RUP") && !strcmp(legend, "R↑")) return true;
-  if ((!strcasecmp(tok, "CLX") || !strcasecmp(tok, "BSP")) &&
-      (!strcmp(legend, "CLx") || !strcmp(legend, "←")))
-    return true;
+  if (!strcasecmp(tok, "BSP") && !strcmp(legend, "←")) return true;
   if (!strcasecmp(tok, "*") && !strcmp(legend, "×")) return true;
   if (!strcasecmp(tok, "+") && !strcmp(legend, "+=")) return true;
   if (!strcasecmp(tok, "/") && !strcmp(legend, "÷")) return true;
@@ -712,6 +716,12 @@ static int parse_keys(np_app *a, const key_profile_t *prof, const char *text, ke
       tok[len] = 0;
       if (prof) {
         kn = lookup_table(prof->model_keys, prof->n_model_keys, tok);
+        if (!kn && prof == &profile_11c_15c) {
+          if (!strcasecmp(model, "11c"))
+            kn = lookup_table(key_names_11c, ARRAY_LEN(key_names_11c), tok);
+          else
+            kn = lookup_table(key_names_15c, ARRAY_LEN(key_names_15c), tok);
+        }
         if (!kn) kn = lookup_table(prof->shared_keys, prof->n_shared_keys, tok);
       }
       if (kn) {

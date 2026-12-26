@@ -1438,6 +1438,7 @@ endif()
 # Three quick keys reach the calculator, taps and typing rollover, one model per family.
 add_executable(np-fast-keys-test tests/fast_keys.c)
 target_link_libraries(np-fast-keys-test PRIVATE nonpareil_core m)
+add_test(NAME headless-names COMMAND ${Python3_EXECUTABLE} -I "${CMAKE_SOURCE_DIR}/tests/headless_names.py")
 add_executable(np-headless-test tests/headless.c)
 target_link_libraries(np-headless-test PRIVATE nonpareil_core m)
 if(EXISTS "${CMAKE_SOURCE_DIR}/build/all-calculators/41cx/41cx.kml")
