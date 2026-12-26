@@ -1060,6 +1060,15 @@ static bool execute_cycle(sim_t *sim)
   }
   if (!r->rom_ok)
     return false;
+  /* A key or an HP-IL frame can cut slice_left short. The clock still
+     gets just one advance per SLICE cycles, including while asleep. */
+  if (!r->real_time) {
+    if (!r->clock_left) {
+      hp75_advance_time(&r->m, SLICE * r->cycle_seconds);
+      r->clock_left = SLICE;
+    }
+    r->clock_left--;
+  }
   bool start = !r->slice_left;
   if (!start)
     r->slice_left--;
@@ -1078,16 +1087,13 @@ static bool execute_cycle(sim_t *sim)
     hp75_ilper_rest(&r->disc[1]);
   }
   r->m.key_now = sim->cycle_count;
-  double seconds = r->real_time ? 0 : SLICE * r->cycle_seconds;
   if (r->m.deep_sleep) {
-    /* off: the clock keeps time */
-    hp75_advance_time(&r->m, seconds);
     r->awake = false;
     if (hp75_key_pending(&r->m) && hp75_keys_while_off(&r->m))
       r->display_countdown = 0;
     return false;
   }
-  bool ran = hp75_slice_begin(&r->m, seconds);
+  bool ran = hp75_slice_begin(&r->m, 0);
   if (ran && debug_watching(sim, r)) {
     r->slice_steps = SLICE;
     return slice_step(sim, r);

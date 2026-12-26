@@ -45,6 +45,7 @@ typedef struct {
   double cycle_seconds;         /* real time per simulator cycle */
   bool real_time;                /* the host advances the timer (capricorn_set_real_time) */
   uint32_t slice_left;           /* cycles until the next slice (execute_cycle) */
+  uint32_t clock_left;           /* cycles already credited to the timer at 1x */
   bool awake;                    /* the last slice left the HP-75 running */
   uint32_t slice_steps;          /* instructions the slice being spread over
                                     its cycles may still run (execute_cycle) */

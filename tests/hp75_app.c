@@ -1003,6 +1003,19 @@ static void check_host_clock(const char *path) {
     CHECK(time_shows_clock(b, on), "TIME does not show the restored HP-75's clock [%s]", lcd(b));
   }
   remove(saved);
+  /* Run two whole scheduler slices, once idle and once with early key service. */
+  hp75_t *m = capricorn_machine(b->sim);
+  uint64_t measured[2];
+  for (int typing = 0; typing < 2; typing++) {
+    uint64_t start = ((uint64_t)m->timer << 8) + m->timer_l;
+    for (int i = 0; i < 1000; i++) {
+      if (typing && (i == 1 || i == 270 || i == 811)) capricorn_type(b->sim, 'A');
+      sim_advance(b->sim, 1);
+    }
+    measured[typing] = ((uint64_t)m->timer << 8) + m->timer_l - start;
+  }
+  CHECK(measured[0] >= 163 && measured[0] <= 164 && llabs((long long)measured[1] - (long long)measured[0]) <= 1,
+        "RTC ticks in 1000 cycles: idle %llu, typing %llu", (unsigned long long)measured[0], (unsigned long long)measured[1]);
   np_hp75_set_host_clock(true);
   np_close(b);
   np_hp75_set_host_clock(false);
