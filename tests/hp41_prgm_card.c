@@ -206,6 +206,19 @@ static void handbook(void) {
   look(&before);
   CHECK(!np_hp41_read_card(a, kml, &info) && info.kind == NP_RAW_INVALID);
   CHECK(!np_hp41_read_card(a, "no-such-file.raw", &info) && info.kind == NP_RAW_INVALID);
+  /* Damaged ones: an empty END and half a program, only an END, a whole program and part of the next. */
+  static const struct { size_t length; uint8_t bytes[14]; } damaged[] = {
+    {9, {0xc0, 0, 0x0d, 0xc0, 0, 0xf2, 0, 0x50, 0x11}}, {3, {0xc0, 0, 0x0d}},
+    {12, {0xc0, 0, 0xf2, 0, 'P', 0x11, 0xc0, 0, 0x0d, 0xc0, 0, 0xf2}}};
+  for (size_t i = 0; i < 3; i++) {
+    char file[40];
+    snprintf(file, sizeof file, "prgm-card-%s-damaged.raw", model);
+    FILE *f = fopen(file, "wb");
+    CHECK(f && fwrite(damaged[i].bytes, 1, damaged[i].length, f) == damaged[i].length);
+    if (f) fclose(f);
+    CHECK(!np_hp41_read_card(a, file, &info) && info.kind == NP_RAW_INVALID);
+    remove(file);
+  }
   look(&after);
   CHECK(!memcmp(&before, &after, sizeof before));
   stop();

@@ -5908,7 +5908,7 @@ int main(int argc, char **argv) {
         QFile junk(dir.filePath("junk.raw"));
         CHECK(junk.open(QIODevice::WriteOnly) && junk.write("this is not a program card") > 0, "could not make a junk file");
         junk.close();
-        CHECK(w2.readCard41(junk.fileName(), &ok).contains("no HP-41 program") && !ok, "Read Card accepted a file that is no program");
+        CHECK(w2.readCard41(junk.fileName(), &ok).contains("no complete HP-41 program") && !ok, "Read Card accepted a file that is no program");
       }
       // Tools > HP-41 Modules: load a module into a port, move it, remove it.
       CHECK(pm.action("HP-41 Modules...") && !pm.action("HP-41 Modules...")->isVisible(), "HP-41 Modules is shown for an HP-15C");

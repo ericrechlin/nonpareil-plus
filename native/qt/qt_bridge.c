@@ -1206,7 +1206,7 @@ npq_card41_result npq_card41_read(npq_app *an, const char *path, char *message, 
   np_raw_info info;
   const bool read = np_hp41_read_card(a, path, &info);
   if (info.kind == NP_RAW_INVALID) {
-    snprintf(message, size, "This file holds no HP-41 program. Only program cards can be read.");
+    snprintf(message, size, "This file holds no complete HP-41 program. Only program cards can be read.");
     return NPQ_CARD41_FAILED;
   }
   if (info.missing_registers > 0) {

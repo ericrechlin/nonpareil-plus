@@ -279,7 +279,7 @@ static void card41_read(HWND w) {
   if (!choose(w, path, false, "HP-41 program card dump (*.raw)\0*.raw\0All files\0*.*\0\0")) return;
   np_raw_info info; bool read = np_hp41_read_card(app, path, &info);
   const char *title = "Read Card";
-  if (info.kind == NP_RAW_INVALID) { MessageBoxA(w, "This file holds no HP-41 program. Only program cards can be read.", title, MB_ICONERROR); return; }
+  if (info.kind == NP_RAW_INVALID) { MessageBoxA(w, "This file holds no complete HP-41 program. Only program cards can be read.", title, MB_ICONERROR); return; }
   if (info.missing_registers > 0) {
     char message[160]; snprintf(message, sizeof message, "Not enough program memory: %d more register(s) needed.", info.missing_registers);
     MessageBoxA(w, message, title, MB_ICONERROR); return;

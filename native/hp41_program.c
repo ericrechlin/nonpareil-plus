@@ -562,6 +562,22 @@ static bool import_raw_bytes(np_app *a, const uint8_t *code, size_t len, bool wr
 bool np_hp41_import_raw_bytes(np_app *a, const uint8_t *code, size_t len) {
   return import_raw_bytes(a, code, len, true, false, false);
 }
+static size_t instruction_bytes(const uint8_t *code, size_t i, size_t length);
+static bool global_op(uint8_t op);
+/* A card takes the place of the open last program, so it must be whole: a step before its last END, and after it no more
+   than padding (null, or the 1A of old file transfers). */
+static bool whole_card(const uint8_t *code, size_t len, size_t program) {
+  bool step = false;
+  for (size_t at = 0, n; at < program && !step; at += n) {
+    if (!(n = instruction_bytes(code, at, program)))
+      return false;
+    step = code[at] && !(global_op(code[at]) && code[at + 2] < 0xf0);
+  }
+  for (size_t i = program; i < len; i++)
+    if (code[i] && code[i] != 0x1a)
+      return false;
+  return step;
+}
 bool np_hp41_read_card(np_app *a, const char *path, np_raw_info *info) {
   uint8_t code[8192];
   size_t len = read_program_file(path, code, NULL, 0);
@@ -570,6 +586,10 @@ bool np_hp41_read_card(np_app *a, const char *path, np_raw_info *info) {
   info->missing_registers = -1;
   if (!np_hp41_probe_bytes(a, code, len, info) || info->kind == NP_RAW_INVALID)
     return false;
+  if (!whole_card(code, len, info->program_bytes)) {
+    info->kind = NP_RAW_INVALID;
+    return false;
+  }
   bool replace = !user_program_runs(a);
   if (replace) {
     /* The program that makes way leaves its room too. */
