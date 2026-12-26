@@ -4134,6 +4134,13 @@ void modulesChanged(){
   int bit=i==0?HP75_DISC:HP75_DISC2;
   java.util.List<String> items=new java.util.ArrayList<>();
   items.add("Mount image…");items.add("Mount image read only…");items.add("New blank image…");
+  // The system picker cannot see copies in our private images folder after Eject.
+  String other=hp75Disc(1-i);
+  File[] saved=hp75Folder("images").listFiles(f->f.isFile()&&!f.getPath().equals(other)&&!f.getPath().equals(disc));
+  if(saved!=null&&saved.length>0){
+   items.add("Mount saved image…");
+   items.add("Mount saved image read only…");
+  }
   if(i==0&&hp75DefaultDisc().isFile()&&!disc.equals(hp75DefaultDisc().getPath()))items.add("Mount default image");
   if(!disc.isEmpty()&&new File(disc).isFile())items.add("Export image…");
   if(!disc.isEmpty())items.add("Eject");
@@ -4147,6 +4154,14 @@ void modulesChanged(){
      case "Mount image…":startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE),REQUEST_HP75_MOUNT);break;
      case "Mount image read only…":startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE),REQUEST_HP75_MOUNT_RO);break;
      case "New blank image…":hp75NewImageDialog(i);break;
+     case "Mount saved image…":case "Mount saved image read only…":
+      Arrays.sort(saved);
+      String[] names=new String[saved.length];
+      for(int n=0;n<saved.length;n++)names[n]=saved[n].getName();
+      dialogs.builder().setTitle(name+": "+item).setItems(names,(choice,n)->{
+       if(!saved[n].getPath().equals(hp75Disc(1-i)))hp75Mount(i,null,saved[n],item.equals("Mount saved image read only…"));
+      }).setNegativeButton("Cancel",null).show();
+      break;
      case "Mount default image":hp75Mount(i,null,hp75DefaultDisc(),false);break;
      case "Export image…":startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/octet-stream").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_TITLE,new File(disc).getName()),REQUEST_HP75_EXPORT);break;
      case "Eject":hp75HpilChange(getPreferences(0).edit().putString("hp75/disc"+(i+1),""),name+" is empty.");break;

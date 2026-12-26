@@ -101,7 +101,15 @@ public class ActivitySessionTest {
     }
 
     private static void driveChoice(MainActivity a, String label) {
-        ReflectionHelpers.callInstanceMethod(a, "hp75DriveDialog", ReflectionHelpers.ClassParameter.from(int.class, 0));
+        driveChoice(a, 0, label);
+    }
+
+    private static void driveChoice(MainActivity a, int drive, String label) {
+        ReflectionHelpers.callInstanceMethod(a, "hp75DriveDialog", ReflectionHelpers.ClassParameter.from(int.class, drive));
+        chooseItem(label);
+    }
+
+    private static void chooseItem(String label) {
         AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
         android.widget.ListView list = dialog.getListView();
         for (int i = 0; i < list.getCount(); i++) {
@@ -137,6 +145,33 @@ public class ActivitySessionTest {
         Path copy = disc.resolveSibling("export.dat");
         a.onActivityResult(MainActivity.REQUEST_HP75_EXPORT, Activity.RESULT_OK, new Intent().setData(Uri.fromFile(copy.toFile())));
         org.junit.Assert.assertArrayEquals(image, Files.readAllBytes(copy));
+    }
+
+    @Test public void privateImageAfterEject() throws Exception {
+        ActivityController<MainActivity> controller = hp75(MainActivity.HP75_DISC);
+        MainActivity a = controller.get();
+        command75(a, "ASSIGN IO ':D1'");
+        command75(a, "INITIALIZE ':D1'");
+        command75(a, "10 DISP 42");
+        command75(a, "NAME 'PROGA'");
+        command75(a, "COPY 'PROGA' TO 'PROGA:D1'");
+        command75(a, "EDIT 'X'");
+        command75(a, "PURGE 'PROGA'");
+        Path source = a.getFilesDir().toPath().resolve("hp75/HDRIVE1.DAT");
+        a.onActivityResult(MainActivity.REQUEST_HP75_MOUNT, Activity.RESULT_OK, new Intent().setData(Uri.fromFile(source.toFile())));
+        String saved = a.getPreferences(0).getString("hp75/disc1", "");
+        assertTrue(saved, saved.endsWith("/images/HDRIVE1.DAT"));
+        driveChoice(a, "Eject");
+        a = recreate(controller).get();
+        driveChoice(a, 1, "Mount saved image…");
+        chooseItem("HDRIVE1.DAT");
+        assertEquals(saved, a.getPreferences(0).getString("hp75/disc2", ""));
+        driveChoice(a, 1, "Eject");
+        driveChoice(a, "Mount saved image…");
+        chooseItem("HDRIVE1.DAT");
+        command75(a, "COPY 'PROGA:D1' TO 'PROGA'");
+        command75(a, "RUN 'PROGA'");
+        assertEquals("42", lcd75(a));
     }
 
     @Test public void doslinkInputKeepsPrintedLines() throws Exception {
