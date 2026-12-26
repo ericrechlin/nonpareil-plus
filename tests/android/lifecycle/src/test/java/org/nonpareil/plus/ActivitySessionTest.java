@@ -269,6 +269,33 @@ public class ActivitySessionTest {
         return activity.getFilesDir().listFiles((dir, name) -> name.startsWith(model + "-replaced-"));
     }
 
+    @Test public void openStateKeepsCardLabelWithoutKeyPress() throws Exception {
+        ActivityController<MainActivity> controller = prepared("67").create().start().resume();
+        MainActivity a = controller.get();
+        long h = a.registerHandle();
+        java.io.File original = new java.io.File(a.getFilesDir(), "original.nst");
+        assertTrue(MainActivity.state(h, original.toString(), true));
+        long library = MainActivity.libraryOpen(PAYLOAD.getParent().getParent()
+                .resolve("pacs/cards-hp67-97-business/manifest.xml").toString());
+        assertTrue(library != 0);
+        try {
+            assertTrue(MainActivity.libraryShow(h, library, 0));
+        } finally {
+            MainActivity.libraryClose(library);
+        }
+        byte[][] fields = new byte[6][0];
+        fields[0] = "Saved title".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        assertTrue(MainActivity.cardLetter(h, fields));
+        assertEquals("Saved title", MainActivity.cardSlot(h)[0]);
+        controller.pause();
+        a.openState(original);
+        controller.resume().pause();
+        java.io.File[] copies = backups(a, "67");
+        assertEquals("Open state must keep the labelled card", 1, copies.length);
+        assertTrue(MainActivity.state(h, copies[0].getPath(), false));
+        assertEquals("Saved title", MainActivity.cardSlot(h)[0]);
+    }
+
     /** A state file of the calculator in front: what it held is a backup, also when no key was pressed since it came back. */
     @Test public void openStateKeepsTheCalculatorInFront() throws Exception {
         MainActivity activity = prepared("25", "34c").create().start().resume().get();
