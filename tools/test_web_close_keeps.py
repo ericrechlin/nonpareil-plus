@@ -82,7 +82,14 @@ def disc(check, name, browser, base, output):
     check(f'{name}: the uninterrupted copy spans three sectors', len(reference) == 768)
     # IndexedDB cannot guarantee a write when the page closes in the same instant that the file appears.
     for file, delay, how in (('ONEA', 300, 'close'), ('ONEB', 1000, 'close'), ('ONEC', 2000, 'close'),
-                             ('TWOA', 300, 'reload'), ('TWOB', 1000, 'reload'), ('TWOC', 2000, 'reload')):
+                             ('TWOA', 300, 'reload'), ('TWOB', 1000, 'reload'), ('TWOC', 2000, 'reload'),
+                             ('FAST', 0, 'close')):
+        if file == 'FAST':
+            # Only beforeunload gets to finish. Firefox can interrupt pagehide.
+            page.evaluate("""() => {
+              for (const type of ['pagehide', 'visibilitychange'])
+                window.addEventListener(type, e => e.stopImmediatePropagation(), true);
+            }""")
         page.keyboard.press('Escape')
         page.wait_for_timeout(400)
         page.keyboard.type(f"COPY 'PROG' TO '{file}:D1'", delay=120)

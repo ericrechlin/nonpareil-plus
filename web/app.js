@@ -1180,10 +1180,18 @@ function sessionTimer(display) {
   else sessionNotKept(currentModel);
 }
 
-// A closing page can receive both events. Do not advance the copy a second time.
-let pageClosing = false;
-window.addEventListener('pagehide', () => { pageClosing = true; checkpointSession(); });
-window.addEventListener('pageshow', () => { pageClosing = false; });
+// Firefox can stop a pagehide handler between the disc and the calculator save.
+// Start earlier on the HP-75. A cancelled navigation leaves the clock running.
+let pageClosing = false, savedFrame = -1;
+function leavingHp75() {
+  checkpointSession();
+  savedFrame = lastFrame;
+}
+window.addEventListener('pagehide', () => {
+  pageClosing = true;
+  if (savedFrame !== lastFrame) checkpointSession();
+});
+window.addEventListener('pageshow', () => { pageClosing = false; savedFrame = -1; });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && !pageClosing) checkpointSession();
 });
@@ -1995,6 +2003,9 @@ async function stageAndOpen(id, skin, options) {
     adaptiveSize = null;
     if (currentModel !== id) loadBackSizing(id);
     currentModel = id;
+    savedFrame = -1;
+    if (id === '75c') window.addEventListener('beforeunload', leavingHp75);
+    else window.removeEventListener('beforeunload', leavingHp75);
     faceRecovered();
     orientationReady = '';
     pasteNotice('');
@@ -2058,6 +2069,7 @@ function closeModel() {
   if (currentModel)
     cCall('close');
   currentModel = null;
+  window.removeEventListener('beforeunload', leavingHp75);
   orientationReady = '';
   currentSkin = '';
   configureBeepSetting();

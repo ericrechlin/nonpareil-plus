@@ -242,6 +242,7 @@ function snapshot() {
 }
 
 function currentModules(state) {
+  if (!is41) return [];
   const doc = new DOMParser().parseFromString(decoder.decode(state), "application/xml");
   const paths = new Set(Array.from(doc.querySelectorAll("state > module"), module => module.getAttribute("path")));
   return [...moduleFiles.values()].filter(file => paths.has(file.path) && !file.builtIn);
@@ -437,8 +438,10 @@ function releaseInputs() {
 
 function checkpoint() {
   releaseInputs();
-  if (ready && sessionUsed) {
-    advanceTo(performance.now());
+  if (!ready) return;
+  if (sessionUsed) advanceTo(performance.now());
+  if (hp75) saveHp75Media(true);
+  if (sessionUsed) {
     dirty = true;
     save();
   }
@@ -468,9 +471,12 @@ document.addEventListener("paste", event => {
 
 // Closing can also fire visibilitychange. Advance once so the calculator and its disc
 // are left at the same instant even if the first write is still in flight.
-let pageClosing = false;
-window.addEventListener("pagehide", () => { pageClosing = true; checkpoint(); });
-window.addEventListener("pageshow", () => { pageClosing = false; });
+let pageClosing = false, savedTick = -1;
+window.addEventListener("pagehide", () => {
+  pageClosing = true;
+  if (lastTick !== savedTick) checkpoint();
+});
+window.addEventListener("pageshow", () => { pageClosing = false; savedTick = -1; });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && !pageClosing) checkpoint();
   if (ready) syncHiddenClock();

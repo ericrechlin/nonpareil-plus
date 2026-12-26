@@ -469,6 +469,10 @@ function setupHp75() {
   $("hp75-link").addEventListener("click", refreshPorts);
   refreshPorts();
   setInterval(hp75MediaTimer, 50);
-  document.addEventListener("visibilitychange", () => { if (document.hidden) saveHp75Media(true); });
-  window.addEventListener("pagehide", () => saveHp75Media(true));
+  // Firefox may interrupt pagehide while saving the calculator. Keep the
+  // disc and the calculator together before that, if the browser lets us.
+  window.addEventListener("beforeunload", () => {
+    checkpoint();
+    savedTick = lastTick;
+  });
 }
