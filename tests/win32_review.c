@@ -450,7 +450,7 @@ static LSTATUS fixture_set(HKEY key,const char *name,DWORD reserved,DWORD type,c
 static int prepared_tree_case(void) {
   static const char *const names[] = {"named-variant", "modules-choose", "calculator-question-41", "modules-open",
     "paper-kept", "module-browser", "module-rom", "startup-responsive", "state-other-35", "state-replaced", "recent-resume", "state-argument", "startup-off", "startup-error",
-    "fresh-start", "change-question-25", "running-change-41", "state-front-25", "state-dump-41"};
+    "fresh-start", "change-question-25", "running-change-41", "state-front-25", "state-dump-41", "menu-letters"};
   for (unsigned i = 0; i < sizeof names / sizeof *names; i++) if (!strcmp(scenario,names[i])) return 1;
   return 0;
 }
@@ -4707,7 +4707,7 @@ static int file_menu_41(HWND w) {
     char text[96] = "";
     GetMenuStringA(file, (UINT)i, text, sizeof text, MF_BYPOSITION);
     require(!strstr(text, "User Programs") && !strstr(text, "Program Catalog"), "no HP-41 program items");
-    session |= strstr(text, "New HP-41 Session") != NULL;
+    session |= strstr(text, "New &HP-41 Session") != NULL;
   }
   require(session, "New HP-41 Session stays");
   menu_shot(w, file, "file-menu-41cx");
@@ -5560,12 +5560,57 @@ static int startup_responsive_case(HWND w) {
   return 0;
 }
 
+/* Alt and a letter picks an entry at once only when no other entry of the menu has the letter. */
+static int menu_letters_of(HMENU menu, const char *name, bool all) {
+  char seen[128][160] = {""};
+  int failures = 0;
+  for (int i = 0; i < GetMenuItemCount(menu); i++) {
+    MENUITEMINFOA info = {sizeof info};
+    char text[160] = "", path[400];
+    info.fMask = MIIM_FTYPE | MIIM_STRING; info.dwTypeData = text; info.cch = sizeof text;
+    if (!GetMenuItemInfoA(menu, (UINT)i, TRUE, &info) || (info.fType & MFT_SEPARATOR)) continue;
+    const char *mark = text;
+    while ((mark = strchr(mark, '&')) && mark[1] == '&') mark += 2;
+    const int letter = mark ? toupper((unsigned char)mark[1]) : 0;
+    snprintf(path, sizeof path, "%s > %s", name, text);
+    if (!letter && all) { printf("no letter: %s\n", path); failures++; }
+    if (letter > 0 && letter < 128) {
+      if (*seen[letter]) { printf("%c twice: %s and %s\n", letter, path, seen[letter]); failures++; }
+      snprintf(seen[letter], sizeof seen[letter], "%s", text);
+    }
+    HMENU sub = GetSubMenu(menu, i);
+    if (sub) failures += menu_letters_of(sub, path, false);
+  }
+  return failures;
+}
+static int menu_letters(HWND w) {
+  static const char *const faces[] = {"41cx-adaptive/41cx", "15c-adaptive/15c", "97-adaptive/97", "75c-adaptive/75c", "35/35"};
+  int failures = 0;
+  for (unsigned f = 0; f < sizeof faces / sizeof *faces; f++) {
+    char face[160];
+    snprintf(face, sizeof face, "build/all-calculators/%s.kml", faces[f]);
+    np_set_saved(app);
+    require(load(w, face), "the calculator opens");
+    last_capabilities = ~0u; capabilities_menu(w);
+    HMENU top = np_main_menu(w);
+    for (int i = 0; i < GetMenuItemCount(top); i++) SendMessage(w, WM_INITMENUPOPUP, (WPARAM)GetSubMenu(top, i), i);
+    failures += menu_letters_of(top, app->kml->model, true);
+    failures += menu_letters_of(capability_menus[0], "File", true);
+    HMENU other = db_menu();
+    failures += menu_letters_of(other, "Internal Debugger", true);
+    DestroyMenu(other);
+  }
+  printf("%s: every menu has each letter once, every File entry has one\n", failures ? "FAILED" : "PASS");
+  return failures;
+}
+
 static const struct review_case {
   const char *name;
   const wchar_t *arguments;
   int (*run)(HWND);
 } cases[] = {
   {"view-menu-15c",L"build/all-calculators/15c-adaptive/15c.kml",view_menu_shot},
+  {"menu-letters",L"build/all-calculators/15c-adaptive/15c.kml",menu_letters},
   {"zoom-menu-15c",L"build/all-calculators/15c-adaptive/15c.kml",zoom_menu_case},
   {"orientation-lock-25",L"build/all-calculators/25-adaptive/25.kml",orientation_lock_case},
   {"orientation-lock-15c",L"build/all-calculators/15c-adaptive/15c.kml",orientation_lock_case},

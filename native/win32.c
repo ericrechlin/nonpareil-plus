@@ -4138,7 +4138,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
   AppendMenuA(file,MF_POPUP,(UINT_PTR)known_menu,"&Choose Calculator");
   AppendMenuA(file, MF_STRING, OPEN, "&Open Calculator...");
   skin_menu=CreatePopupMenu();
-  AppendMenuA(file,MF_POPUP,(UINT_PTR)skin_menu,"Select &skin");
+  AppendMenuA(file,MF_POPUP,(UINT_PTR)skin_menu,"Select s&kin");
   /* Firmware lives here, not in a menu of its own. */
   firmware_menu=CreatePopupMenu();
   AppendMenuA(file,MF_POPUP,(UINT_PTR)firmware_menu,"F&irmware");
@@ -4149,15 +4149,15 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
   AppendMenuA(file, MF_POPUP | MF_STRING, (UINT_PTR)recent,
               "&Recent Calculators");
   AppendMenuA(file, MF_SEPARATOR, 0, NULL);
-  AppendMenuA(file, MF_STRING, RESTORE, "&Open State...");
+  AppendMenuA(file, MF_STRING, RESTORE, "Open S&tate...");
   AppendMenuA(file, MF_STRING, SAVE, "&Save State As...");
-  AppendMenuA(file, MF_STRING, HP41_NEW, "&New HP-41 Session...");
-  AppendMenuA(file, MF_STRING, LOD_OPEN, "Import V41 Configuration...");
-  AppendMenuA(file, MF_STRING, LOD_SAVE, "Export V41 Configuration...");
-  AppendMenuA(file, MF_STRING, DUMP_OPEN, "Import HP-41 DM41 Dump...");
-  AppendMenuA(file, MF_STRING, DUMP_SAVE, "Export HP-41 DM41 Dump...");
+  AppendMenuA(file, MF_STRING, HP41_NEW, "New &HP-41 Session...");
+  AppendMenuA(file, MF_STRING, LOD_OPEN, "Import &V41 Configuration...");
+  AppendMenuA(file, MF_STRING, LOD_SAVE, "&Export V41 Configuration...");
+  AppendMenuA(file, MF_STRING, DUMP_OPEN, "Import HP-41 &DM41 Dump...");
+  AppendMenuA(file, MF_STRING, DUMP_SAVE, "Export HP-41 D&M41 Dump...");
   AppendMenuA(file, MF_SEPARATOR, 0, NULL);
-  AppendMenuA(file,MF_STRING,SETTINGS,"&Settings...");
+  AppendMenuA(file,MF_STRING,SETTINGS,"Settin&gs...");
   AppendMenuA(file, MF_STRING, QUIT, "E&xit");
   /* Labels and shortcut column from win32_ux.h. */
   static const UINT edit_ids[]={[NP_UX_EDIT_PAUSE]=PAUSE,[NP_UX_EDIT_RESET]=RESET,[NP_UX_EDIT_FACTORY_RESET]=FACTORY_RESET,

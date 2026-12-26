@@ -98,7 +98,7 @@ try {
  Command $main $library[0].id;$window=Wait-Window $p 'NonpareilCardLibrary'
  Check 'window-title' ([UX]::Text($window) -eq 'Card Library') ([UX]::Text($window))
  Shot $window 'application-pac-library.png';Close $window
- $settingsItem=@($items|Where-Object{$_.text -eq '&Settings...'});Command $main $settingsItem[0].id
+ $settingsItem=@($items|Where-Object{$_.text -eq 'Settin&gs...'});Command $main $settingsItem[0].id
  $settings=Wait-Window $p 'NonpareilSettings'
  $scaling=[UX]::Combo([UX]::GetDlgItem($settings,40))
  Check 'settings-scaling-labels' (($scaling -join '|') -eq 'Lanczos|Halftone|Nearest neighbor') ($scaling -join '|')
