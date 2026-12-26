@@ -53,7 +53,12 @@ int main(int argc, char **argv) {
   np_pl.every = false;
 
   char path[256];
+  /* The HP-41 list filter changes when a reader is present. The card
+     format belongs to the entry, independently of that filter. */
+  np_cl.app = &app;
+  assert(np_cl_kind() == 4);
   assert(np_module_load(app, argv[3]));
+  assert(np_cl_kind() == 3);
   np_pl_books();
   assert(SendMessageW(np_pl.books, CB_GETCOUNT, 0, 0) == 82);
   select_listing(kepler);
@@ -61,11 +66,10 @@ int main(int argc, char **argv) {
          strstr(path, "82104A") && strstr(path, "2 card tracks"));
   np_card_library *cards = np_card_library_open(argv[4]);
   assert(cards);
-  np_cl.app = &app;
-  assert(np_cl_kind() == NP_CARD_HP67_XML);
   for (size_t i = 0; i < np_card_count(cards); i++) {
     const np_card_entry *entry = np_card_entry_at(cards, i);
     if (strcmp(entry->card, "STD01-1")) continue;
+    assert(entry->kind == NP_CARD_HP67_XML);
     assert(np_cl_compatible(entry));
     assert(np_card_load_report(app, cards, i, path, sizeof path) && strstr(path, "2 tracks"));
     assert(np_hp41_programs(app, NULL, 0) == 1);
