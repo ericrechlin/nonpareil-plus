@@ -921,12 +921,17 @@ function sessionNotKept(id) {
 
 /* A state as it is stored: with the files of the modules the user gave. */
 function sessionValue(state) {
-  const doc = new DOMParser().parseFromString(new TextDecoder().decode(state), 'application/xml');
-  const paths = new Set(Array.from(doc.querySelectorAll('state > module[path]'), entry => entry.getAttribute('path')));
+  // Do not build a DOM for a large HP-75 checkpoint while the page is closing.
+  // Only the core's module elements can refer to uploaded files.
+  const xml = new TextDecoder().decode(state);
   const modules = [];
-  for (const path of paths) {
-    if (!path.startsWith('/dependencies/')) continue;
-    modules.push({path, data: sessionBase64(M.FS.readFile(path))});
+  if (xml.includes('<module')) {
+    const doc = new DOMParser().parseFromString(xml, 'application/xml');
+    const paths = new Set(Array.from(doc.querySelectorAll('state > module[path]'), entry => entry.getAttribute('path')));
+    for (const path of paths) {
+      if (!path.startsWith('/dependencies/')) continue;
+      modules.push({path, data: sessionBase64(M.FS.readFile(path))});
+    }
   }
   return JSON.stringify({state: sessionBase64(state), modules});
 }
@@ -946,6 +951,7 @@ function keepSession(id, state) {
 }
 
 function sessionBase64(data) {
+  if (data.toBase64) return data.toBase64();
   let binary = '';
   for (let i = 0; i < data.length; i += 16384)
     binary += String.fromCharCode(...data.subarray(i, i + 16384));
@@ -1123,11 +1129,14 @@ function dropSession(id) {
 }
 
 function checkpointSession() {
-  if (!currentModel) return;
+  if (!currentModel) { keepHp75Disc(); return; }
   releaseInputs();
   const now = performance.now();
   cCall('tick', Math.max(0, now - lastFrame) / 1000);
   lastFrame = now;
+  // That tick may have written another sector. Submit it before serializing
+  // the matching calculator state, while the browser still accepts writes.
+  keepHp75Disc();
   const state = stagedResult('checkpoint.nst', path => cStr(path, p => cCall('state_save', p)));
   if (state) keepSession(currentModel, stateWithCardLibrary(state));
   else sessionNotKept(currentModel);
@@ -1171,9 +1180,12 @@ function sessionTimer(display) {
   else sessionNotKept(currentModel);
 }
 
-window.addEventListener('pagehide', checkpointSession);
+// A closing page can receive both events. Do not advance the copy a second time.
+let pageClosing = false;
+window.addEventListener('pagehide', () => { pageClosing = true; checkpointSession(); });
+window.addEventListener('pageshow', () => { pageClosing = false; });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) checkpointSession();
+  if (document.hidden && !pageClosing) checkpointSession();
 });
 
 /* Save the outgoing calculator's state.  Returns false when nothing
@@ -1539,8 +1551,6 @@ function hp75DiscTimer() {
     if (now - kept.seenAt >= KEEP_QUIET_MS || now - kept.changedAt >= KEEP_BUSY_MS) keepHp75Disc(name);
   }
 }
-window.addEventListener('pagehide', () => keepHp75Disc());
-document.addEventListener('visibilitychange', () => { if (document.hidden) keepHp75Disc(); });
 
 /* (Re)start the tick loop only when none is running, so failure paths
  * can revive a preserved calculator without double-speed rAF chains. */

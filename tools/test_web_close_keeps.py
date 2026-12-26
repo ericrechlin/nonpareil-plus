@@ -25,6 +25,18 @@ def image(page):
     return base64.b64decode(page.evaluate(IMAGE))
 
 
+def disc_file(raw, name):
+    """The complete run of 256-byte sectors described by a LIF directory entry."""
+    start = int.from_bytes(raw[8:12], 'big') * 256
+    size = int.from_bytes(raw[16:20], 'big') * 256
+    for offset in range(start, start + size, 32):
+        if raw[offset:offset + 10].rstrip() == name.encode():
+            first = int.from_bytes(raw[offset + 12:offset + 16], 'big') * 256
+            length = int.from_bytes(raw[offset + 16:offset + 20], 'big') * 256
+            return raw[first:first + length]
+    return b''
+
+
 def tape(page):
     return base64.b64decode(page.evaluate(TAPE))
 
@@ -60,20 +72,26 @@ def disc(check, name, browser, base, output):
     page = new_page(browser, base)
     open_model(page, '75c')
     page = leave(page, base, '75c', 1500, 'close')
-    typed(page, "EDIT 'PROG'", '10 PRINT 12345', "ASSIGN IO ':D1,:PR'", "INITIALIZE ':D1'")
+    typed(page, "EDIT 'PROG'", *(f"{n * 10} PRINT '{chr(64 + n) * 52}'" for n in range(1, 10)),
+          "ASSIGN IO ':D1,:PR'", "INITIALIZE ':D1'")
     until(page, lambda: image(page)[:2] == b'\x80\x00', 20)
     page.wait_for_timeout(4000)
+    typed(page, "COPY 'PROG' TO 'TEST:D1'")
+    page.wait_for_timeout(3000)
+    reference = disc_file(image(page), 'TEST')
+    check(f'{name}: the uninterrupted copy spans three sectors', len(reference) == 768)
     # IndexedDB cannot guarantee a write when the page closes in the same instant that the file appears.
-    for file, delay, how in (('A300', 300, 'close'), ('B1000', 1000, 'close'), ('C2000', 2000, 'close'),
-                             ('D300', 300, 'reload'), ('E1000', 1000, 'reload'), ('F2000', 2000, 'reload')):
+    for file, delay, how in (('ONEA', 300, 'close'), ('ONEB', 1000, 'close'), ('ONEC', 2000, 'close'),
+                             ('TWOA', 300, 'reload'), ('TWOB', 1000, 'reload'), ('TWOC', 2000, 'reload')):
         page.keyboard.press('Escape')
         page.wait_for_timeout(400)
         page.keyboard.type(f"COPY 'PROG' TO '{file}:D1'", delay=120)
         page.keyboard.press('Enter')
         until(page, lambda: file.encode() in image(page), 20, 20)
         page = leave(page, base, '75c', delay, how)
-        check(f'{name}: HP-75C, {file} copied to the disc, {how} {delay} ms later: the file is on it',
-              file.encode() in image(page))
+        check(f'{name}: HP-75C, {how} {delay} ms later, {file} and the original are complete',
+              reference and until(page, lambda: disc_file(image(page), file) == reference, 12) and
+              disc_file(image(page), 'TEST') == reference)
     typed(page, "CAT ':D1'")
     page.screenshot(path=str(output / f'close-keeps-75c-{name}.png'))
     (output / f'disc-{name}.dat').write_bytes(image(page))
