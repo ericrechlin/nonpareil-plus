@@ -50,11 +50,16 @@ if(NP_FAST_LINKER AND NOT CMAKE_CROSSCOMPILING AND NOT ANDROID AND NOT EMSCRIPTE
     message(STATUS "Linker: mold (-DNP_FAST_LINKER=OFF to turn off)")
   endif()
 endif()
-# Keep checkout paths out of Android debug data (the linker hashes it into
-# the build ID even though Gradle strips that data from the packaged .so).
+# Checks in headers such as stb_truetype.h retain __FILE__ even in releases.
+# Map both trees in C and C++ without passing compiler flags to windres.
+foreach(lang C CXX)
+  add_compile_options(
+    "$<$<COMPILE_LANG_AND_ID:${lang},GNU,Clang,AppleClang>:-ffile-prefix-map=${CMAKE_SOURCE_DIR}=.>"
+    "$<$<COMPILE_LANG_AND_ID:${lang},GNU,Clang,AppleClang>:-ffile-prefix-map=${CMAKE_BINARY_DIR}=./build>")
+endforeach()
+# Android's linker hashes debug data into the build ID before Gradle strips it.
 if(ANDROID)
-  add_compile_options("-ffile-prefix-map=${CMAKE_SOURCE_DIR}=."
-                      "-ffile-prefix-map=${CMAKE_BINARY_DIR}=./build" -fdebug-compilation-dir=.)
+  add_compile_options(-fdebug-compilation-dir=.)
 endif()
 if(MINGW)
   add_link_options(-Wl,--no-insert-timestamp)
