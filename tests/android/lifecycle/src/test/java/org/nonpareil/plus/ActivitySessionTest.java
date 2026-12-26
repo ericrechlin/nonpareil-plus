@@ -389,12 +389,16 @@ public class ActivitySessionTest {
 
     /** A state file of the calculator in front: what it held is a backup, also when no key was pressed since it came back. */
     @Test public void openStateKeepsTheCalculatorInFront() throws Exception {
-        MainActivity activity = prepared("25", "34c").create().start().resume().get();
+        ActivityController<MainActivity> controller = prepared("25", "34c").create().start().resume();
+        MainActivity activity = controller.get();
         java.io.File files = activity.getFilesDir(), saved = new java.io.File(files, "carried.nst");
         for (int i = 0; i < 100; i++) MainActivity.tick(activity.registerHandle(), 0.02);
         assertTrue(MainActivity.state(activity.registerHandle(), saved.getPath(), true));
         activity.openState(saved);
         assertEquals("a new calculator makes no backup", 0, backups(activity, "25").length);
+        java.io.File second = new java.io.File(files, "second.nst");
+        store(activity, "22.5");
+        assertTrue(MainActivity.state(activity.registerHandle(), second.getPath(), true));
         store(activity, "12.5");
         assertTrue(MainActivity.state(activity.registerHandle(), saved.getPath(), true));
         store(activity, "77.25");
@@ -402,14 +406,15 @@ public class ActivitySessionTest {
         activity.openFromIntent(new Intent().putExtra(MODEL, "25"));   // it comes back, and no key is pressed
         assertTrue(holds(activity, "77.25"));
         for (int i = 0; i < 5; i++) {   // backups of a clock that was ahead
-            java.io.File ahead = new java.io.File(files, "25-replaced-" + i + ".nst");
-            Files.copy(saved.toPath(), ahead.toPath());
+            java.io.File ahead = StateBackups.ofOpenState(files, "25");
+            Files.copy(saved.toPath(), ahead.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
             assertTrue(ahead.setLastModified(System.currentTimeMillis() + 1000L * 86400 * 365));
         }
         java.io.File aside = new java.io.File(files, "25-saved-1.nst");   // what Start fresh set aside
         Files.copy(saved.toPath(), aside.toPath());
         activity.openState(saved);
         assertTrue("the file's register", holds(activity, "12.5"));
+        controller.pause().resume();
         java.io.File[] kept = backups(activity, "25");
         assertEquals(5, kept.length);
         java.io.File made = null;
@@ -418,6 +423,12 @@ public class ActivitySessionTest {
         assertTrue("set aside before", aside.isFile());
         for (int i = 0; i < 7; i++) activity.openState(saved);
         assertTrue("the same file again pushes it out", made.isFile());
+        activity.openState(second);
+        assertTrue(holds(activity, "22.5"));
+        controller.pause().resume();
+        assertTrue("clock rollback lost the first replacement", made.isFile());
+        activity.openState(saved);
+        controller.pause().resume();
         // no state, or no room for the backup: nothing changes
         Files.write(saved.toPath(), "no state".getBytes(java.nio.charset.StandardCharsets.UTF_8));
         activity.openState(saved);
@@ -433,6 +444,35 @@ public class ActivitySessionTest {
         activity.openState(outside);
         assertTrue("the backup", holds(activity, "77.25"));
         assertTrue(outside.delete());
+    }
+
+    @Test public void openOldestBackupWaitsForSuccessfulSaveAndKeepsSource() throws Exception {
+        ActivityController<MainActivity> controller = prepared("25").create().start().resume();
+        MainActivity a = controller.get();
+        java.io.File files = a.getFilesDir(), oldest = null;
+        for (int i = 0; i < 5; i++) {
+            store(a, (11 + i) + ".5");
+            java.io.File file = StateBackups.ofOpenState(files, "25");
+            assertTrue(MainActivity.state(a.registerHandle(), file.getPath(), true));
+            assertTrue(file.setLastModified(1600000000000L + i * 60000));
+            if (i == 0) oldest = file;
+        }
+        store(a, "77.25");
+        a.openState(oldest);
+        assertTrue(holds(a, "11.5"));
+        assertTrue("source removed while opening", oldest.isFile());
+        assertEquals(6, backups(a, "25").length);
+        Path blocked = Files.createDirectory(files.toPath().resolve("25.nst"));
+        controller.pause().resume();
+        assertEquals("no pruning on failed save", 6, backups(a, "25").length);
+        Files.delete(blocked);
+        controller.pause();
+        assertTrue(oldest.isFile());
+        assertEquals(5, backups(a, "25").length);
+        assertTrue(MainActivity.state(a.registerHandle(), blocked.toString(), false));
+        assertTrue("the new state was stored", holds(a, "11.5"));
+        assertTrue(MainActivity.state(a.registerHandle(), StateBackups.list(files, "25")[0].getPath(), false));
+        assertTrue("previous work", holds(a, "77.25"));
     }
 
     /** A DM41 dump or a V41 configuration takes the place of what the HP-41 holds: that is a backup too. */

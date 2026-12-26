@@ -1262,7 +1262,7 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
    Toast.makeText(this,"Cannot save state. The previous state file was preserved.",Toast.LENGTH_LONG).show();
    return false;
   }
-  if(savePaper(forModel))return true;
+  if(savePaper(forModel)){savedReplacement();return true;}
   paperNotice("Cannot save printer paper. The previous paper file was preserved.");
   return false;
  }
@@ -1283,11 +1283,22 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
  private static byte[] contents(File file){
   try{return java.nio.file.Files.readAllBytes(file.toPath());}catch(IOException ex){return null;}
  }
- private void stateOpened(byte[] state,File backup){
+ // Several opens may precede the next successful save. Keep their sources and backups until then.
+ private final Set<File> pendingBackups=new HashSet<>();
+ private void savedReplacement(){
+  if(pendingBackups.isEmpty())return;
+  // state() has flushed, synced and renamed the file. Check that we can read it back for this model.
+  if(model.equals(stateCalculator(new File(statePath()))))
+   StateBackups.prune(getFilesDir(),model,pendingBackups.toArray(new File[0]));
+  pendingBackups.clear();
+ }
+ private void stateOpened(byte[] state,File backup,File source){
   stampContinuity(false);   // Time in the picker belonged to the calculator it replaced.
   view.clearVirtual();
   holdsSaved=true;openedState=state;setSaved(handle);
-  StateBackups.prune(getFilesDir(),model,backup);modulesChanged();showStateNotice(stateNotice());
+  if(backup!=null)pendingBackups.add(backup);
+  if(getFilesDir().equals(source.getParentFile()))pendingBackups.add(source);
+  modulesChanged();showStateNotice(stateNotice());
  }
  /** What the calculator in front holds, before a file takes its place: a backup, which Open state… offers.
   *  Null for a new one that was not used. */
@@ -1301,7 +1312,7 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
   File backup=keepFront();
   if(dump(handle,file.getPath(),false)){
    openedState=null;
-   StateBackups.prune(getFilesDir(),model,backup);
+   if(backup!=null)pendingBackups.add(backup);
    message("Dump imported. Standard extended RAM was configured as needed. Press ON to resume. HP-41C/CV X-functions ROMs remain separate.");
    return;
   }
@@ -1317,7 +1328,7 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
    byte[] state=contents(file);
    File backup=null;
    try{if(state==null||changed(handle)||!Arrays.equals(state,openedState))backup=keepFront();}catch(IOException ex){message(ex.getMessage());return;}
-   if(state(handle,file.getPath(),false))stateOpened(state,backup);
+   if(state(handle,file.getPath(),false))stateOpened(state,backup,file);
    else{
     if(backup!=null)backup.delete();
     restoreFailed(file);
@@ -1327,7 +1338,7 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
   File copy=new File(getCacheDir(),"open-other.nst");   // file may be a passing one, and a question can come first
   try{java.nio.file.Files.copy(file.toPath(),copy.toPath(),java.nio.file.StandardCopyOption.REPLACE_EXISTING);}
   catch(IOException ex){restoreFailed();return;}
-  Runnable open=()->openOtherState(other,copy);
+  Runnable open=()->openOtherState(other,copy,file);
   if(registerEditor!=null&&registerEditor.dirty())registerEditor.resolve("opening the "+calculatorName(other),open);
   else open.run();
  }
@@ -1342,7 +1353,7 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
   return null;
  }
  /** Opens the calculator, then the state. What that calculator held is kept as a backup, which Open state… offers. */
- private void openOtherState(String next,File copy){
+ private void openOtherState(String next,File copy,File source){
   String prior=model;
   boolean used=new File(statePathFor(next)).isFile();
   try{
@@ -1353,7 +1364,7 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
     if(!state(handle,backup.getPath(),true)){backup.delete();throw new IOException("Cannot keep the state of the "+calculatorName(next)+".");}
    }
    quiet.input(System.nanoTime());
-   if(state(handle,copy.getPath(),false)){stateOpened(contents(copy),backup);return;}
+   if(state(handle,copy.getPath(),false)){stateOpened(contents(copy),backup,source);return;}
    if(backup!=null)backup.delete();
    select(prior);
    restoreFailed();
@@ -1415,6 +1426,7 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
    ok=savePaper(model);
    if(ok){quietPaperHandle=handle;quietPaper=paper;}
   }
+  if(ok)savedReplacement();
   if(!ok&&!quietFailed)Toast.makeText(this,"Cannot save the calculator. The previous state file was preserved.",Toast.LENGTH_LONG).show();
   quietFailed=!ok;
   android.util.Log.i("Nonpareil","quiet save "+model+" "+(System.nanoTime()-started)/100000/10.0+" ms"+(held?" key down":"")+(ok?"":" failed"));
@@ -3828,7 +3840,7 @@ private static final Object[][] MENU={
    }else if(source.length()>1024*1024)throw new IOException("LOD file too large");
    backup=keepFront();
    imported=lod(handle,configuration.getPath(),false);
-   if(imported){openedState=null;StateBackups.prune(getFilesDir(),model,backup);modulesChanged();showStateNotice(stateNotice());}
+   if(imported){openedState=null;if(backup!=null)pendingBackups.add(backup);modulesChanged();showStateNotice(stateNotice());}
    if(!imported){String why=lodError();throw new IOException("Cannot import configuration. Select the matching HP-41 model and include its modules. The current calculator was preserved."+(why.isEmpty()?"":"\n\n"+why));}
   }finally{
    if(backup!=null&&!imported)backup.delete();
