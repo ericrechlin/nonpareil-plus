@@ -211,6 +211,8 @@ def main():
 
             # A new release with changed 15C faces.
             deploy(args.candidate, site, 0, mark=True, control=args.control)
+            requests = []
+            page.on("request", lambda request: requests.append(urlsplit(request.url).path[1:]))
             Host.log.clear()
             page.reload()
             ready()
@@ -231,6 +233,11 @@ def main():
                 record('control-change-visible-without-cache', fresh_shown > 10000, magenta_pixels=fresh_shown)
                 fresh.close()
             else:
+                printer = [path for path in requests if original(path) == 'HPprinter.ttf']
+                packaged = next(site.glob('HPprinter-*.ttf'))
+                record('printer-font-by-hash', set(printer) == {named('HPprinter.ttf', packaged.read_bytes())} and
+                       page.evaluate("Array.from(document.fonts).some(f => f.family === 'HPprinter' && f.status === 'loaded')"),
+                       requests=printer)
                 record('new-face-after-one-reload', shown > 10000, magenta_pixels=shown,
                        downloaded=len(downloaded))
                 record('changed-face-asked-by-hash',

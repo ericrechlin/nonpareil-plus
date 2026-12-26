@@ -3180,7 +3180,7 @@ async function loadPaperFont() {
   if (paperFontFace !== undefined)
     return paperFontFace;
   try {
-    const face = new FontFace('HPprinter', 'url(' + assetRequest('HPprinter.ttf').url + ')');
+    const face = new FontFace('HPprinter', await fetchBinary('HPprinter.ttf'));
     await face.load();
     document.fonts.add(face);
     paperFontFace = face;
@@ -6155,6 +6155,9 @@ async function boot() {
   }
   M = await loadWebRuntime();
   M.paperFontCoverage = paperFontCoverage;   /* The printhead paper's font */
+  // The runtime has now read the packaged filename of the printer font.
+  if (paperFontOn())
+    loadPaperFont().then(paperFontArrived);
   cCall('set_paper_blue', Number(bluePrintColor));
   syncCorePaperFont();
   applySleepPreference();
@@ -10027,8 +10030,6 @@ bluePrintCheckbox.onchange = () => {
   drawEmbeddedPaper();
   drawPaper();
 };
-if (paperFontOn())
-  loadPaperFont().then(paperFontArrived);
 
 /* ---- Go -------------------------------------------------------------- */
 
