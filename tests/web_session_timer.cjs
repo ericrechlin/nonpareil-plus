@@ -23,7 +23,7 @@ const t = vm.createContext({
     return now - t.heldFrom >= 10000;
   },
 });
-vm.runInContext("let currentModel = '15c'; const blockedSessions = new Set();" + source.slice(a, b), t);
+vm.runInContext("let currentModel = '15c'; const blockedSessions = new Set(), unsavedSessions = new Map(), keepOtherSessions = () => {};" + source.slice(a, b), t);
 const run = code => vm.runInContext(code, t);
 /* The page's 200 ms timer, for some seconds; show gives the display at each time. */
 function pass(seconds, show = () => 'x') {
@@ -73,4 +73,12 @@ t.stored = null; run("blockedSessions.add('15c')"); key();
 assert.equal(pass(3, () => 'end'), 0, 'a stored session that did not open is left alone');
 key(); run("currentModel = '41cx'");
 assert.equal(pass(3, () => 'end'), 0, "a key pressed on another calculator is not this one's");
+run("unsavedSessions.set('34c', 'opened'); currentModel = '34c'"); t.full = true;
+assert.equal(pass(3, () => 'opened'), 0);
+t.full = false;
+assert.equal(pass(60, () => 'opened'), 1, 'what is not stored is tried again without a key');
+run("unsavedSessions.delete('34c')");
+assert.equal(pass(120, () => 'opened'), 0, 'and is kept once');
+run("unsavedSessions.set('35', 'opened'); currentModel = '35'");
+assert.equal(pass(3, () => 'opened'), 1, 'a state the user opened is kept without a key');
 console.log('web session timer: ok');
