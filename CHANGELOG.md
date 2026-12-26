@@ -4,7 +4,7 @@
 
 Everything saved with 1.0 opens. Programs built from this source still call themselves 1.0.
 
-- **New: Nonpareil+ also builds and runs on macOS**, contributed by Warren Young. You build it yourself: there is no signed download, and we could not test it on a Mac.
+- **New: Nonpareil+ also builds and runs on macOS**, contributed by Warren Young. You build it yourself: there is no signed download, and we could not test it on a Mac. The Finder can open saved calculators with it.
 - **Command line.** Thanks to Warren Young, you can load programs and HP-41 modules, press keys and read or check the display without opening a window.
 - **Windows and Linux: Auto Save On Exit is on by default.** The calculator is saved when the window closes. If you have ever pressed OK in the Settings window of 1.0, the switch stays as it was there, also when it was off: look at Settings if you want it.
 - **Keep Proportions is on by default on Windows, Linux and macOS.** The window keeps the calculator's proportions when you resize it. Your choice in the View menu stays as you last set it in 1.0, even if you turned it off. Hold Ctrl while dragging to reverse the setting for that drag.
@@ -29,6 +29,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **Web and Nonpareil-Lite: a file copied to an HP-75C disk is kept**, and so is the HP-97's paper, when the page is closed right after. Before, closing within two seconds lost it.
 - **Nonpareil-Lite: a saved calculator that cannot be opened is no longer overwritten.** You are told, and can save it as a file, now also in the web page and on Android.
 - **Nonpareil-Lite: a saved calculator no longer seems to be gone.** Now and then Chrome gives a page opened from a file an empty storage. The page showed a new calculator, and what was keyed in there was not kept. It now loads itself again, and asks if the saved calculator still cannot be read.
+- **Nonpareil-Lite: a calculator that was set aside can be opened again.** Settings has a button for it when there is one, for example after Start New. The one you have then takes its place.
 - **Web and Nonpareil-Lite: an HP-75C is on the disk within about a minute.** Chrome could leave it in memory for several minutes, and a crash of the browser lost that work. It is now stored in less than a tenth of the space. Going back to 1.0: the web page says that it cannot open it and leaves it stored; a Lite file shows the calculator as it was in 1.0.
 - **Web and Nonpareil-Lite: a running program is saved once a minute.** Until now nothing was saved between the R/S and the end of the program, and a crash of the browser lost all of a long run. This includes a program that an alarm of the HP-41 starts.
 - **Paste ends a number that is still being keyed in.** Its digits used to be added to that number. The number now stays in Y, and the pasted one is in X. The HP-01 has no stack, and says that the number must be finished first.
@@ -36,6 +37,8 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **Web: Open state… also keeps what it replaces when an older file of the same calculator is opened.** Until now it did so only for a file of another calculator.
 - **Web: a second tab with the same calculator says why it does not save:** the other tab saved it first.
 - **Web: a state with a module of your own opens in another browser.** The page asks for the module's file by name.
+- **Web: closing the page writes only a calculator that you used.** One you only looked at stays as it is stored. Calculators with a clock are still saved each time.
+- **Web: Settings can ask the browser to keep the saved calculators** when the disk is almost full. Until now they could be deleted then, and nothing told you.
 - **Keys on a slow computer or phone.** The HP-75C no longer drops a key typed right after RTN, CLR or ATTN, a key pressed right after another is seen at a quarter of the speed, and a short tap is no longer taken for a long press.
 - **HP-75C by touch: SHIFT and CTL stay down while your finger is on them.** After half a second the next key used to release them, so SHIFT held with A and B gave Ab.
 - **Android: a calculator narrower than the screen is drawn sharp** in landscape. It could be half a pixel off.
