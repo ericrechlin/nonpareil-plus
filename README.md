@@ -185,7 +185,8 @@ are both off.
   For example, look for names ending in `-15c.nst` for an HP-15C. Earlier
   sessions keep their names even if you decline to resume. A second window
   can have a file ending in `.companion.nst`. If you open the current
-  autosave itself, look for `-before-restore-` in the recovery file's name.
+  autosave itself with **Auto Save Files** on, look for `-before-restore-`
+  in the recovery file's name.
 - **Linux and macOS.** Look in `autosave` and `state` in the application's
   data folder.
 
