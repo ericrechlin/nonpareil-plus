@@ -125,16 +125,20 @@ watch it shows the crystal alone, without the band or the case. The Photo
 and Classic faceplates have no compact view, so the setting is grayed out
 there.
 
-**Show Keyboard Mappings** prints on each key of a Default face the computer
-key that presses it, in a box like a key of a computer keyboard: [Tab], [Esc],
-[A], [7], or two side by side where two keys press it ([A] [Q]). The key's
-own legends stay, faded, under the box. The names come from the map the
-keyboard itself uses, so they follow the Semantic or Alphabetic map and a
-keyboard overlay's own keys. It is off at first and remembered for each model.
-On Windows it is **Help → Show Keyboard Mappings**, on Android **Help → Show
-keyboard mappings** (for a hardware keyboard), and on the web the **Show
-keyboard mappings on the keys** checkbox in the Keyboard tab. The other
-faceplates and bitmap skins don't have it, so the setting is grayed out there.
+**Show Keyboard Mappings** works on vector faces with keys, including the
+Default face. Each calculator key shows the computer key that presses it
+in a box like [Tab], [Esc], [A] or [7]. If two keys press it, both appear
+side by side ([A] [Q]). The original legends stay visible, faded, under
+the boxes. The names follow the Semantic or Alphabetic map and any
+keyboard overlay. The setting is grayed out on Photo, Classic and other
+bitmap skins, and on faces without keys, such as the HP-75C's collapsed
+Large Screen.
+
+On the desktop, choose **Help → Show Keyboard Mappings**. On Android,
+choose **Help → Show keyboard mappings** for a hardware keyboard. Both
+start with the labels off. On the web, open **Keyboard Labels**. The
+**Show keyboard mappings on the keys** box starts checked, and the labels
+appear only while the panel is open. Each model remembers your choice.
 
 Use the Card Library for HP-65 and HP-67/97 magnetic cards. **Show card**
 (**Show selected card** on the web, **Show** beside **Load card** on Android)
