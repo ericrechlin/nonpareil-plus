@@ -199,6 +199,7 @@ QUICK = [
     'test_web_hp6797_progmem.py',
     'test_web_hp75_load.py',
     'test_web_close_keeps.py',
+    'test_web_storage.py',
     'test_web_hp75_tabs.py',
     'test_web_hp95c_progmem.py',
     'test_web_hpil_module.py',

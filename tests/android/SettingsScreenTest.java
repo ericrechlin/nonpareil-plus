@@ -3,6 +3,7 @@ import android.app.*;
 import android.content.*;
 import android.os.*;
 import android.view.*;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.*;
 import java.io.*;
 import java.nio.file.*;
@@ -31,7 +32,27 @@ public class SettingsScreenTest extends Android014Test {
  View row(int id)throws Exception{return (View)ui0(()->activity.settingsScreen.list.findViewWithTag(id));}
  String rowText(int id)throws Exception{return (String)ui0(()->{View r=activity.settingsScreen.list.findViewWithTag(id);return r==null?null:String.valueOf(r.getContentDescription());});}
  /** A loaded host can put a system "not responding" window over the app: answer Wait. */
- void calm()throws Exception{for(int i=0;i<5&&focus().contains("Application Not Responding");i++){log("note: ANR dialog, choosing Wait");chooseWait();Thread.sleep(3000);}}
+ void calm()throws Exception{
+  for(int i=0;i<5;i++){
+   String window=focus();
+   if(window.contains("Application Not Responding")){log("note: ANR dialog, choosing Wait");chooseWait();Thread.sleep(3000);}
+   else if(!confirmFullScreen(window))return;
+  }
+ }
+ /** Android's first full-screen hint can cover the drawer after recreation. */
+ boolean confirmFullScreen(String window)throws Exception{
+  if(!window.contains("ImmersiveModeConfirmation"))return false;
+  for(int attempt=0;attempt<30;attempt++){
+   AccessibilityNodeInfo root=getUiAutomation().getRootInActiveWindow();
+   if(root!=null)for(AccessibilityNodeInfo n:root.findAccessibilityNodeInfosByText("Got it")){
+    if("Got it".equalsIgnoreCase(String.valueOf(n.getText()))&&n.performAction(AccessibilityNodeInfo.ACTION_CLICK)){
+     log("Acknowledged Android full-screen hint");settle();return true;
+    }
+   }
+   Thread.sleep(100);
+  }
+  throw new AssertionError("Cannot acknowledge Android full-screen hint");
+ }
  void openDrawer()throws Exception{
   calm();sendKeyDownUpSync(KeyEvent.KEYCODE_MENU);
   for(int i=0;i<100&&!drawerOpen();i++)Thread.sleep(100);
@@ -40,7 +61,10 @@ public class SettingsScreenTest extends Android014Test {
  void openSettings()throws Exception{
   calm();if(open())return;
   openDrawer();
-  drawerRowOnScreen("Settings");clickText("Settings\u2026");settle();
+  drawerRowOnScreen("Settings");
+  try{clickText("Settings\u2026");}
+  catch(AssertionError missing){if(!confirmFullScreen(focus()))throw missing;clickText("Settings\u2026");}
+  settle();
   check(open(),"the drawer's Settings row opens the screen");
  }
  void closeSettings()throws Exception{if(open()){sendKeyDownUpSync(KeyEvent.KEYCODE_BACK);settle();check(!open(),"Back closes Settings");}}

@@ -24,6 +24,17 @@ private:
   QString name_;
 };
 
+// macOS hands the program the files the user opens in the Finder as events, not as arguments: the running window opens them.
+class FileOpener : public QObject {
+  Q_OBJECT
+public:
+  explicit FileOpener(MainWindow *window) : window_(window) {}
+protected:
+  bool eventFilter(QObject *watched, QEvent *event) override;
+private:
+  MainWindow *window_;
+};
+
 // Hand a launch to a running window. single: any other window takes it (document may be empty: it is only brought forward); otherwise
 // perModel with a model: a window already showing that model is brought forward and the document is not opened again. True when handled:
 // the caller exits. folder overrides where the sockets are (the tests).

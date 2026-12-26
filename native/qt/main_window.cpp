@@ -304,6 +304,7 @@ bool MainWindow::stateMayGo() {
 bool MainWindow::saveUnder(const QString &path, bool automatic) {
   const QString model = QString::fromUtf8(npq_loaded_model(face_->app()));
   const QString stamp = QDateTime::currentDateTime().toString("yyyyMMdd-HHmmsszzz");
+  if (!QFileInfo::exists(path) && npq_blank(face_->app())) return true;
   QStringList kept;
   QDir().mkpath(QFileInfo(path).absolutePath());
   const QStringList own = companion_ ? QStringList{companionPath(model)} : QStringList{autosavePath(model), savedStatePath(model)};
@@ -704,7 +705,7 @@ void MainWindow::closeEvent(QCloseEvent *e) {
   timer_.stop();
   keepForExit(discarded);
   // As on Windows: with Auto Save On Exit, a companion says where its calculator went. Not when the session or a signal ends the program.
-  if (companion_ && face_->app() && !ended_ && option(NPQ_OPT_EXIT_SAVE) && (e->spontaneous() || exitAsked_))
+  if (companion_ && face_->app() && !ended_ && option(NPQ_OPT_EXIT_SAVE) && QFileInfo::exists(companionPath(keeperModel_)) && (e->spontaneous() || exitAsked_))
     QMessageBox::information(this, tr("Auto Save On Exit"),
         tr("The HP-%1 is also open in another window, which keeps its autosave.\n\nThis window's calculator was saved to:\n%2\n\n"
            "File > Open State opens it.").arg(keeperModel_.toUpper(), companionPath(keeperModel_)));
@@ -762,7 +763,7 @@ void MainWindow::buildFileMenu() {
   fileMenu_->addSeparator();
   chooseMenu_ = fileMenu_->addMenu(tr("&Choose Calculator"));
   add(fileMenu_, tr("&Open Calculator..."), [this] { openCalculatorDialog(); }, QKeySequence::Open);
-  skinMenu_ = fileMenu_->addMenu(tr("Select &skin"));
+  skinMenu_ = fileMenu_->addMenu(tr("Select s&kin"));
   needsCalculator_ << skinMenu_->menuAction();
   connect(skinMenu_, &QMenu::aboutToShow, this, [this] { refreshSkinMenus(); });
   firmwareMenu_ = fileMenu_->addMenu(tr("F&irmware"));
@@ -770,17 +771,17 @@ void MainWindow::buildFileMenu() {
   connect(firmwareMenu_, &QMenu::aboutToShow, this, [this] { refreshFirmwareMenu(); });
   recentMenu_ = fileMenu_->addMenu(tr("&Recent Calculators"));
   fileMenu_->addSeparator();
-  needsCalculator_ << add(fileMenu_, tr("&Open State..."), [this] { openState(); });
+  needsCalculator_ << add(fileMenu_, tr("Open S&tate..."), [this] { openState(); });
   needsCalculator_ << add(fileMenu_, tr("&Save State As..."), [this] { saveStateAs(); }, QKeySequence::Save);
   // The HP-41's files, shown for an HP-41 (as the Windows menu does).
   const auto hp41 = [](npq_app *a) { return npq_has_capability(a, NPQ_CAP_HP41); };
-  addEntry(fileMenu_, tr("&New HP-41 Session..."), hp41, [this] { newHp41Session(); });
-  addEntry(fileMenu_, tr("Import V41 Configuration..."), hp41, [this] { importV41(); });
-  addEntry(fileMenu_, tr("Export V41 Configuration..."), hp41, [this] { exportV41(); });
-  addEntry(fileMenu_, tr("Import HP-41 DM41 Dump..."), hp41, [this] { importDump(); });
-  addEntry(fileMenu_, tr("Export HP-41 DM41 Dump..."), hp41, [this] { exportDump(); });
+  addEntry(fileMenu_, tr("New &HP-41 Session..."), hp41, [this] { newHp41Session(); });
+  addEntry(fileMenu_, tr("Import &V41 Configuration..."), hp41, [this] { importV41(); });
+  addEntry(fileMenu_, tr("&Export V41 Configuration..."), hp41, [this] { exportV41(); });
+  addEntry(fileMenu_, tr("Import HP-41 &DM41 Dump..."), hp41, [this] { importDump(); });
+  addEntry(fileMenu_, tr("Export HP-41 D&M41 Dump..."), hp41, [this] { exportDump(); });
   fileMenu_->addSeparator();
-  add(fileMenu_, tr("&Settings..."), [this] { showSettings(); });
+  add(fileMenu_, tr("Settin&gs..."), [this] { showSettings(); });
   add(fileMenu_, tr("E&xit"), [this] { exitAsked_ = true; close(); }, QKeySequence::Quit);
 }
 
@@ -2177,7 +2178,7 @@ void MainWindow::chooseSkin(const QString &kml, bool remember) {
   }
   applyOrientation();
   applySavedZoom();
-  adjustSize();
+  sizeToFace();
   refreshModelMenus();
 }
 
@@ -2810,7 +2811,7 @@ bool MainWindow::afterOpen(const QString &skin, const QString &remembered, bool 
     if (settings().contains("display/hp75Hints")) npq_hp75_set_key_hints(face_->app(), settings().value("display/hp75Hints").toBool());
   }
   // adjustSize() clears the maximized state and can replace the saved normal size.
-  if (!isMaximized() && !isFullScreen()) adjustSize();
+  if (!isMaximized() && !isFullScreen()) sizeToFace();
   remember(path);
   refreshModelMenus();
   return true;
@@ -2955,12 +2956,20 @@ void MainWindow::setSpeed(int index) {
   settings().setValue(QString("speed/%1").arg(QString::fromUtf8(npq_model(face_->app()))), value);
 }
 
+// adjustSize() makes no window larger than two thirds of the screen. The zoom is already one that fits the screen
+// (applySavedZoom, the Zoom menu), and a face cut off that way was then drawn smaller to keep its proportions.
+void MainWindow::sizeToFace() {
+  ensurePolished();
+  layout()->activate();
+  resize(sizeHint());   // in one step: the proportions would be kept from a step between
+}
+
 void MainWindow::zoomTo(double zoom) {
   if (!face_->app()) return;
   face_->setZoom(zoom);
   refreshShape();
   settings().setValue(QString("zoom/%1").arg(QString::fromUtf8(npq_model(face_->app()))), zoom);
-  adjustSize();
+  sizeToFace();
 }
 
 double MainWindow::zoom() const { return face_->zoom(); }

@@ -110,8 +110,6 @@ const char *npq_speed_label(int i) { return i >= 0 && i < NP_UX_SPEED_COUNT ? np
 double npq_speed_value(int i) { return i >= 0 && i < NP_UX_SPEED_COUNT ? np_ux_speed_values[i] : 1.0; }
 int npq_speed_default(void) { return NP_UX_SPEED_DEFAULT; }
 const char *npq_tool_label(int tool) { return tool >= 0 && tool < NP_UX_TOOL_COUNT ? np_ux_tools[tool].menu : ""; }
-const char *npq_version(void) { return np_about_head(); }
-size_t npq_about(char *text, size_t size, const char *frontend) { return np_about_text(text, size, frontend); }
 
 static np_known_calculators catalog;
 size_t npq_catalog_scan(const char *root) {
@@ -197,7 +195,6 @@ void npq_key_release(npq_app *a, int source) {
   if (np_has_rollover(APP(a))) np_key_identity(APP(a), source, 0, false);
   else np_release(APP(a));
 }
-bool npq_host_key_mapped(npq_app *a, int host) { return np_host_key_mapped(APP(a), host); }
 bool npq_set_speed(npq_app *a, double ratio) { return np_set_speed(APP(a), ratio); }
 double npq_speed(const npq_app *a) { return a ? CAPP(a)->speed_ratio : 0; }
 void npq_reset(npq_app *a) {
@@ -231,6 +228,7 @@ bool npq_changed(const npq_app *a) { return np_changed(CAPP(a)); }
 void npq_set_unchanged(npq_app *a) { np_set_changed(APP(a), false); }
 void npq_set_saved(npq_app *a) { np_set_saved(APP(a)); }
 bool npq_used(const npq_app *a) { return np_used(CAPP(a)); }
+bool npq_blank(const npq_app *a) { return np_blank(CAPP(a)); }
 const char *npq_state_notice(void) { const char *t = np_state_notice(); return t ? t : ""; }
 bool npq_state_calculator(const char *state_path, char *kml, size_t size) {
   char name[64];
@@ -786,7 +784,6 @@ bool npq_nut_ram_set(npq_app *a, unsigned address, const char *text, char *why, 
 #define MEM(call) do { np_mem_status st = (call); return st == NP_MEM_OK ? "" : np_mem_status_text(st); } while (0)
 const char *npq_mem_read_register(npq_app *a, unsigned index, uint64_t *value) { MEM(np_mem_read_register(APP(a), index, value)); }
 const char *npq_mem_write_register(npq_app *a, unsigned index, uint64_t value) { MEM(np_mem_write_register(APP(a), index, value)); }
-const char *npq_mem_max_register(npq_app *a, unsigned *count) { MEM(np_mem_max_register(APP(a), count)); }
 const char *npq_mem_flag_read(npq_app *a, unsigned flag, bool *set) { MEM(np_mem_flag_read(APP(a), flag, set)); }
 const char *npq_mem_flag_write(npq_app *a, unsigned flag, bool set) { MEM(np_mem_flag_write(APP(a), flag, set)); }
 const char *npq_mem_alpha_read(npq_app *a, char out[25]) { MEM(np_mem_alpha_read(APP(a), out)); }
@@ -801,7 +798,6 @@ size_t npq_docs(npq_app *a, npq_doc *out, size_t capacity) {
     out[i] = (npq_doc){links[i].menu, links[i].submenu, links[i].separator, links[i].title, links[i].url};
   return n;
 }
-const char *npq_docs_submenu_title(int submenu) { return np_docs_submenu_title(submenu); }
 bool npq_hp41_font_applies(npq_app *a) { return np_hp41_font_applies(CAPP(a)); }
 const char *npq_hp41_font_name(int font) { return np_hp41_font_name(font); }
 int npq_hp41_font(void) { return np_hp41_font(); }
@@ -1031,12 +1027,6 @@ void npq_cards_state(npq_card_catalog *c, npq_app *an, int library, int index, n
     snprintf(out->status, sizeof out->status, "This card is incompatible with the current calculator.");
   }
   out->ready = ready;
-}
-npq_card_action npq_cards_action(npq_card_catalog *c, npq_app *an, int library, int index) {
-  np_app *a = APP(an);
-  if (!valid_card(c, library, index) || !a) return NPQ_CARD_LOAD;
-  const np_card_entry *e = np_card_entry_at(c->libraries[library], index);
-  return np_card_translation_candidate(a, e) ? NPQ_CARD_TRANSLATE : NPQ_CARD_LOAD;
 }
 bool npq_cards_offer(npq_card_catalog *c, npq_app *an, int library, int index, char *text, size_t size) {
   np_app *a = APP(an);
@@ -1352,10 +1342,6 @@ bool npq_bp_remove(npq_app *an, int index) {
 bool npq_bp_enabled(npq_app *an) {
   np_app *a = APP(an);
   return a && a->sim && sim_breakpoints_enabled(a->sim);
-}
-void npq_bp_enable(npq_app *an, bool on) {
-  np_app *a = APP(an);
-  if (a && a->sim) sim_breakpoints_enable(a->sim, on);
 }
 bool npq_trace_start(npq_app *an, const char *path, bool append, unsigned options, int bank, unsigned first, unsigned last) {
   np_app *a = APP(an);
@@ -1796,9 +1782,6 @@ static const char *back_model(const npq_app *a, bool portrait) {
 bool npq_back_size(const npq_app *a, bool portrait, int *w, int *h) {
   return npq_back_available(a) && np_back_diagram_size(back_model(a, portrait), w, h) && *w > 0 && *h > 0;
 }
-bool npq_back_reflowable(const npq_app *a) {
-  return npq_back_available(a) && np_back_diagram_reflowable(np_back_diagram_id(CAPP(a)->kml->model, CAPP(a)->kml->title));
-}
 uint32_t *npq_back_render(const npq_app *a, int width, int height, int *w, int *h) {
   if (!npq_back_available(a) || width < 1 || height < 1) return NULL;
   const char *model = back_model(a, height > width);
@@ -1907,7 +1890,6 @@ void npq_catalog_names(char *out, size_t size) {
 }
 
 bool npq_headless_requested(int argc, char *const *argv) { return np_headless_requested(argc, argv); }
-void npq_headless_usage(void) { np_headless_usage(stdout); }
 int npq_headless_run(int argc, char *const *argv, const char *default_faces) {
   return np_headless_run(argc, argv, default_faces);
 }

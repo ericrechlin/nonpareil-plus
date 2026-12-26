@@ -65,7 +65,7 @@ public final class RegisterEditorTest extends Instrumentation {
   File sandbox=new File(activity.getCacheDir(),"register-test-"+UUID.randomUUID());check(sandbox.mkdir(),"sandbox");
   try{
    for(String model:new String[]{"41cv","15c","35","25","31e","01","10"}){
-    long h=MainActivity.open(new File(activity.getFilesDir(),"calculators/"+model+"-adaptive/"+model+".kml").getPath());check(h!=0,"open "+model);
+    long h=MainActivity.open(new File(activity.getFilesDir(),"faceplates/"+model+"-adaptive/"+model+".kml").getPath());check(h!=0,"open "+model);
     try{
      MainActivity.setSpeed(h,8);advance(h);String[][] snapshot=MainActivity.registerSnapshot(h);
      String[] row=find(snapshot,model.equals("01")?": frozen_start_us[0]":": a[0]",false);int id=Integer.parseInt(row[0]);String original=row[2];
@@ -82,7 +82,7 @@ public final class RegisterEditorTest extends Instrumentation {
      find(snapshot,"(return)",false);
      for(String[] r:snapshot)if(r.length==12&&r[7].equals("0"))check(apply(h,snapshot,r,"1")!=null,"read-only accepted");
      MainActivity.pause(h,false);advance(h);
-     if(model.equals("15c")){MainActivity.pointer(h,29,315,true);advance(h);MainActivity.pointer(h,29,315,false);advance(h);}
+     if(model.equals("15c")){key(h,27);advance(h);}  // Escape is ON at every face size.
      int[] keys=model.equals("01")?new int[]{'c','7','*','6','='}:model.equals("10")?new int[]{'c','2','+','3','+'}:new int[]{8,'0',8,'2',13,'3','+'};
      for(int k:keys)key(h,k);
      String report=MainActivity.inspect(h,false);String display;
@@ -93,7 +93,7 @@ public final class RegisterEditorTest extends Instrumentation {
      evidence.append("PASS ").append(model).append(" JNI live/paused exact writes, validation, stack, state/reset identity\n");
     }finally{MainActivity.close(h);}
    }
-   long h=MainActivity.open(new File(activity.getFilesDir(),"calculators/97-adaptive/97.kml").getPath());check(h!=0,"97");try{
+   long h=MainActivity.open(new File(activity.getFilesDir(),"faceplates/97-adaptive/97.kml").getPath());check(h!=0,"97");try{
     MainActivity.pause(h,true);String[][] s=MainActivity.registerSnapshot(h);String[] t=find(s,"T",true),pick=find(s,": key_head[0]",false);String before=t[2];
     check(MainActivity.registerApply(h,s[0][0],new int[]{Integer.parseInt(t[0]),Integer.parseInt(pick[0])},new String[]{"123","7"})!=null,"PICK batch accepted");check(value(h,Integer.parseInt(t[0])).equals(before),"PICK partial write");
    }finally{MainActivity.close(h);}
@@ -127,7 +127,7 @@ public final class RegisterEditorTest extends Instrumentation {
  void onUi(Checked action)throws Exception {final Throwable[] error={null};runOnMainSync(()->{try{action.run();}catch(Throwable t){error[0]=t;}});waitForIdleSync();if(error[0]!=null)throw new AssertionError(error[0]);}
  void ui(MainActivity activity)throws Exception {
   Field handle=MainActivity.class.getDeclaredField("handle");handle.setAccessible(true);long original=handle.getLong(activity);
-  long h=MainActivity.open(new File(activity.getFilesDir(),"calculators/41cv-adaptive/41cv.kml").getPath());check(h!=0,"UI model");onUi(()->handle.setLong(activity,h));
+  long h=MainActivity.open(new File(activity.getFilesDir(),"faceplates/41cv-adaptive/41cv.kml").getPath());check(h!=0,"UI model");onUi(()->handle.setLong(activity,h));
   RegisterEditor editor=new RegisterEditor(activity,null);
   final int[] proceeds={0};
   try{onUi(()->{

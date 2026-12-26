@@ -6,7 +6,7 @@
     python3 tools/package_linux.py ... --appimage-runtime runtime-x86_64
 
 Outputs, in --output-dir (dist by default), named from VERSION like the other release assets:
-    nonpareil-plus_<version>_amd64.deb       sudo apt install ./nonpareil-plus_<version>_amd64.deb
+    nonpareil-plus-<version>-amd64.deb       sudo apt install ./nonpareil-plus-<version>-amd64.deb
     nonpareil-plus-<version>-linux-x86_64.AppDir.tar    the AppImage's directory (always)
     nonpareil-plus-<version>-x86_64.AppImage            only with --appimage-runtime: one file, no install
 
@@ -333,7 +333,7 @@ def build_deb(files, stamps, epochs, version, output, work, when, depends=None):
     control = root / 'DEBIAN/control'
     control.parent.mkdir()
     control.write_bytes(deb_control(version, size_kb, depends))
-    deb = output / f'{PROGRAM}_{version}_amd64.deb'
+    deb = output / f'{PROGRAM}-{version}-amd64.deb'
     made = {f'usr/lib/{PROGRAM}/{name}': stamp for name, stamp in stamps.items()}
     for path in (root / 'usr/share/icons').rglob('*.png'):
         made[path.relative_to(root).as_posix()] = epochs['native/nonpareil.ico']

@@ -8,10 +8,10 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import com.android.uiautomator.core.Configurator;
 import com.android.uiautomator.core.UiObject;
+import com.android.uiautomator.core.UiScrollable;
 import com.android.uiautomator.core.UiSelector;
 import com.android.uiautomator.testrunner.UiAutomatorTestCase;
 import java.lang.reflect.Method;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /** Opt-in shell acceptance, on an already running HP-41 calculator. */
@@ -40,23 +40,26 @@ public final class RolloverInput extends UiAutomatorTestCase {
   long t=SystemClock.uptimeMillis();key(code,true,0,t);SystemClock.sleep(180);key(code,false,0,t);SystemClock.sleep(400);
  }
  private void clear()throws Exception{tap(KeyEvent.KEYCODE_DEL);tap(KeyEvent.KEYCODE_DEL);tap(KeyEvent.KEYCODE_0);}
+ /** X on the page Stack and registers, after ENTER. */
  private void expect(int number)throws Exception{
-  // The menu is the left drawer (0.16) and the register report is the
-  // debugger page (View).
-  tap(KeyEvent.KEYCODE_ENTER);menu("View","Show debugger");
-  UiObject registers=new UiObject(new UiSelector().textContains("register 0x00"));
-  assertTrue("HP-41 register report missing",registers.waitForExists(10000));
-  String text=registers.getText();System.out.println("ROLLOVER_REGISTERS="+text);
-  Matcher m=Pattern.compile("(?m)^\\s*X\\s+([+-]?[0-9]+(?:\\.[0-9]*)?(?:[eE][+-]?[0-9]+)?)\\s+\\(register 0x00[34]\\)").matcher(text);
-  assertTrue("Decoded X missing",m.find());assertEquals((double)number,Double.parseDouble(m.group(1)),0.0);
-  menu("View","Show calculator");SystemClock.sleep(250);
+  tap(KeyEvent.KEYCODE_ENTER);menu("Stack and registers");
+  UiObject x=new UiObject(new UiSelector().className("android.widget.TextView").textMatches("X:?"));
+  assertTrue("X missing in Stack and registers",x.waitForExists(10000));
+  String text=x.getFromParent(new UiSelector().className("android.widget.EditText")).getText().trim();
+  System.out.println("ROLLOVER_X="+text);
+  assertEquals((double)number,Double.parseDouble(text.replace(" ","")),0.0);
+  getUiDevice().pressBack();SystemClock.sleep(700);
+  assertFalse("The calculator is not back",x.exists());
  }
- private void menu(String section,String item)throws Exception{
-  assertTrue("Menu button missing",new UiObject(new UiSelector().description("Menu")).waitForExists(5000));
-  // 0.16: the button opens the one menu, the left drawer, which
-  // lists every item under its section heading (section is kept for reading).
-  new UiObject(new UiSelector().description("Menu")).click();
-  UiObject entry=new UiObject(new UiSelector().text(item));assertTrue("Menu item missing: "+item+" ("+section+")",entry.waitForExists(5000));entry.click();
+ /** An item of the menu: the drawer at the left, one list with section headings. */
+ private void menu(String item)throws Exception{
+  UiObject button=new UiObject(new UiSelector().description("Menu"));
+  assertTrue("Menu button missing",button.waitForExists(5000));button.click();
+  UiSelector row=new UiSelector().textMatches("\\s*"+Pattern.quote(item)+"(  .*)?");
+  UiObject entry=new UiObject(row);
+  UiScrollable list=new UiScrollable(new UiSelector().scrollable(true));
+  for(int i=0;i<8&&!entry.waitForExists(1000);i++)list.scrollForward();
+  assertTrue("Menu item missing: "+item,entry.exists());entry.click();
  }
  public void testPhysical()throws Exception{
   clear();long t=SystemClock.uptimeMillis();

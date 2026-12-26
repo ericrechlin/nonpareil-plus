@@ -149,8 +149,9 @@ typedef struct np_app {
   uint64_t rendered_frames;
   segment_bitmap_t display[15];
   int pressed;
-  /* since: the press's cycle; at: its rollover_clock */
-  struct { int source, key; uint64_t since; double at; } held_input[128];
+  /* since: the press's cycle; at: its rollover_clock; keeps: the HP-75's SHIFT or CTL under a pointer
+     that makes it a latch as it lifts (1); 2 once another key was typed with it, which lets it go */
+  struct { int source, key; uint64_t since; double at; char keeps; } held_input[128];
   unsigned held_input_count;
   bool save_waits;            /* np_state_save_free: something is held, since save_waits_from */
   uint64_t save_waits_from;
@@ -248,8 +249,10 @@ bool np_state_save_auto(np_app *a, const char *path);
 /* Whether anything was done with the calculator since it was opened: a key, a card, a module, a value, a program or a
    state (sim_changed in proc.h). A new calculator that only runs is unused. */
 bool np_used(const np_app *a);
+/* Nothing in it that a state file would keep: unused, no overlay chosen and no breakpoint set. */
+bool np_blank(const np_app *a);
 /* Whether the calculator was changed since it was opened or last saved, by the user (sim_changed in proc.h) or by a
-   program that was running then (np_set_saved). A new calculator is unchanged. The program that restores a state or
+   program that was running then (np_set_saved) or that an HP-41's alarm started since. A new calculator is unchanged. The program that restores a state or
    saves one for the user clears it: the core cannot tell such a save from a copy it makes for itself. */
 bool np_changed(const np_app *a);
 void np_set_changed(np_app *a, bool changed);

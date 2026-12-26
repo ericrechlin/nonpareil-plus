@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "instance.h"
 #include "main_window.h"
+#include <QFileOpenEvent>
 #include <QCoreApplication>
 #include <QDir>
 #include <QFile>
@@ -59,6 +60,15 @@ void InstanceServer::handle(QLocalSocket *socket) {
     socket->write(answer);
     socket->flush();
   }
+}
+
+bool FileOpener::eventFilter(QObject *watched, QEvent *event) {
+  if (event->type() != QEvent::FileOpen) return QObject::eventFilter(watched, event);
+  const QString document = static_cast<QFileOpenEvent *>(event)->file();
+  window_->bringForward();
+  // After the event: opening can stop at a message box.
+  if (!document.isEmpty()) QTimer::singleShot(0, window_, [w = window_, document] { w->openDocument(document); });
+  return true;
 }
 
 // What a running window says to a request: its answer, or an empty string when nothing answers (a leftover socket of a window that

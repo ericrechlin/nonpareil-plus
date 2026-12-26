@@ -42,7 +42,7 @@ try:
  print(run('install','-r',a.apk),flush=True);run('push',a.helper,remote)
  sh('settings','put','system','accelerometer_rotation',0);sh('settings','put','system','user_rotation',0)
  sh('run-as',pkg,'rm','-f','files/41cv.nst')
- write('shared_prefs/MainActivity.xml',b'<map><string name="model">41cv</string><string name="skin/41cv">natural</string><float name="speed" value="1.0" /></map>')
+ write('shared_prefs/MainActivity.xml',b'<map><string name="model">41cv</string><string name="skin/41cv">adaptive</string><boolean name="proportions/41cv/P" value="false" /><float name="speed" value="1.0" /></map>')
  sh('am','start','-W','-n',pkg+'/.MainActivity');ready('41cv')
  def helper(method,*params):
   result=sh('uiautomator','runtest',remote,'/system/framework/android.test.base.jar','-c','org.nonpareil.test.RolloverInput#'+method,*params)
@@ -52,37 +52,32 @@ try:
    sh('uiautomator','dump','/sdcard/np-rollover-ui.xml');(a.output/(method+'-FAIL.xml')).write_text(sh('cat','/sdcard/np-rollover-ui.xml'))
    raise AssertionError(method+' failed')
  helper('testPhysical')
- def coordinates(model,keys):
-   # Derive actual uniform artwork transform, matching CalcView.onDraw.
+ def coordinates(model,face,keys):
+  # The vector face fills the free area (Keep default proportions is off): its drawing, stretched to it.
   sh('uiautomator','dump','/sdcard/np-rollover-ui.xml');nodes=list(ET.fromstring(sh('cat','/sdcard/np-rollover-ui.xml')).iter('node'))
   bounds=lambda n:list(map(int,re.findall(r'\d+',n.get('bounds',''))))
-  # No action bar since 0.14 (tools/android_chrome.py face_geometry).
   view=next(n for n in nodes if n.get('class')=='android.view.View' and n.get('focusable')=='true')
   data=run('exec-out','screencap','-p',binary=True);(a.output/(model+'-before-touch.png')).write_bytes(data);width,height=Image.open(io.BytesIO(data)).size
   dump=sh('dumpsys','window','windows');m=re.search(r'type=navigationBars.*?insetsSize=Insets\{left=(\d+), top=(\d+), right=(\d+), bottom=(\d+)\}',dump);assert m
   left,_,right,bottom=map(int,m.groups());m=re.search(r'type=statusBars.*?insetsSize=Insets\{left=\d+, top=(\d+)',dump);assert m
   top=max(bounds(view)[1],int(m.group(1)))
-  text=re.sub(r'#.*','',read('files/faceplates/'+model+'/'+model+'.kml').decode());image=re.search(r'global\s+.*?\bimage\s+"([^"]+)"',text,re.S).group(1)
-  w,h=Image.open(io.BytesIO(read('files/faceplates/'+model+'/'+image))).size
-  scale=min((width-left-right)/w,(height-bottom-top)/h)
-  # A bitmap face with vertical room sits below the overlaid menu button (46 dp).
-  reserve=int(46*int(re.findall(r'(?:Physical|Override) density: (\d+)',sh('wm','density'))[-1])/160+.5)
-  if height-bottom-top-h*scale>=reserve:top+=reserve
-  left+=(width-left-right-w*scale)/2;top+=(height-bottom-top-h*scale)/2
+  text=read('files/faceplates/'+model+'-adaptive/'+face).decode()
+  w,h=map(float,re.search(r'^size (\S+) (\S+)',text,re.M).groups());assert re.search(r'^aspect free$',text,re.M),face+' has limits to its shape'
+  sx,sy=(width-left-right)/w,(height-bottom-top)/h
   params=[]
   for key,name in keys:
-   m=re.search(r'button\s+'+str(key)+r'\s+image\s+"([^"]+)"\s+offset\s+(\d+)\s+(\d+)',text);assert m
-   file,x,y=m.groups();bw,bh=Image.open(io.BytesIO(read('files/faceplates/'+model+'/'+file))).size
-   params+=['-e','x'+name,str(left+(int(x)+bw/2)*scale),'-e','y'+name,str(top+(int(y)+bh/2)*scale)]
+   m=re.search(r'^key '+str(key)+r' (\S+) (\S+) (\S+) (\S+)',text,re.M);assert m,(face,key)
+   x,y,kw,kh=map(float,m.groups())
+   params+=['-e','x'+name,str(left+(x+kw/2)*sx),'-e','y'+name,str(top+(y+kh/2)*sy)]
   return params
- params=coordinates("41cv",((73,"2"),(74,"3")))
+ params=coordinates("41cv","41cv.face",((73,"2"),(74,"3")))
  print('TOUCH_COORDINATES',params,flush=True);helper('testTouch',*params)
  (a.output/'after-touch.png').write_bytes(run('exec-out','screencap','-p',binary=True))
  helper('testLifecycle')
  sh('am','force-stop',pkg);sh('run-as',pkg,'rm','-f','files/15c.nst')
- write('shared_prefs/MainActivity.xml',b'<map><string name="model">15c</string><string name="skin/15c">natural</string><float name="speed" value="1.0" /></map>')
+ write('shared_prefs/MainActivity.xml',b'<map><string name="model">15c</string><string name="skin/15c">adaptive</string><boolean name="proportions/15c/P" value="false" /><float name="speed" value="1.0" /></map>')
  sh('am','start','-W','-n',pkg+'/.MainActivity');ready('15c')
- helper('testVoyager',*coordinates('15c',((41,'on'),)))
+ helper('testVoyager',*coordinates('15c','15c-portrait.face',((41,'on'),)))
 finally:
  sh('am','force-stop',pkg);run('install','-r',originalapk)
  for path,data in original.items():write(path,data)

@@ -37,7 +37,9 @@ public final class CardBandTest extends Instrumentation {
   File evidence=new File(getTargetContext().getExternalFilesDir(null),"card-band-"+UUID.randomUUID());check(evidence.mkdir(),"evidence root");
   evidencePath=evidence.getPath();
   try{for(String variant:new String[]{"65-adaptive","67-adaptive","97-adaptive"}){
-   String model=variant.split("-")[0];File folder=new File(sandbox,variant);copy("calculators/"+variant,folder);
+   String model=variant.split("-")[0];File folder=new File(sandbox,"faceplates/"+variant);
+   copy("faceplates/"+variant,folder);
+   copy("calculators/"+model,new File(sandbox,"calculators/"+model));
    long handle=MainActivity.open(new File(folder,model+".kml").getPath());check(handle!=0,"open "+variant);
    try{
     int width=MainActivity.width(handle),height=MainActivity.height(handle);int[] geometry=MainActivity.cardBandGeometry(handle);check(geometry!=null,"safe geometry "+variant);
@@ -86,12 +88,14 @@ public final class CardBandTest extends Instrumentation {
    if(!libraries.containsKey(c[0])){copy("cards/"+c[0],folder);long lib=MainActivity.libraryOpen(new File(folder,"manifest.xml").getPath());check(lib!=0,"open library "+c[0]);libraries.put(c[0],lib);}
   }
   for(String variant:new String[]{"65-adaptive","67-adaptive","97-adaptive"}){
-   String model=variant.split("-")[0];File folder=new File(sandbox,"art-"+variant);copy("calculators/"+variant,folder);
+   String model=variant.split("-")[0];File folder=new File(sandbox,"faceplates/"+variant);
    long handle=MainActivity.open(new File(folder,model+".kml").getPath());check(handle!=0,"open "+variant);
    try{
     int width=MainActivity.width(handle),height=MainActivity.height(handle);
     int[] geometry=MainActivity.cardBandGeometry(handle);
-    check(geometry!=null&&geometry.length==28,"band geometry "+variant);
+    // Seven rectangles, optionally followed by four insets or a polygon of at least three points.
+    check(geometry!=null&&(geometry.length==28||geometry.length==32||
+      (geometry.length>=34&&geometry.length%2==0)),"band geometry "+variant);
     Bitmap skin=Bitmap.createBitmap(width,height,Bitmap.Config.ARGB_8888);MainActivity.render(handle,skin);
     for(String[] c:ART_CARDS){
      if(!Arrays.asList(c[2].split(" ")).contains(model))continue;

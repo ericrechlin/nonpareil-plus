@@ -181,9 +181,9 @@ public final class GestureTraceTest extends Android014Test {
    typed("zoomed-tap-"+(int)d,"diagonal","5",2,new Finger(five,-d*.7f,d*.7f,0,200));
   }
   /* A second key tapped, or both lifted, sooner than the tap timeout. */
-  /* The core's chord rule: a key pressed and let go while another is still
-     down is a chord, which this calculator ignores. */
-  typed("two-thumbs-quick","tapped-inside-first","4",1,new Finger(four,0,0,0,250),new Finger(six,0,0,40,100));
+  /* On the 15C two digits reach the calculator in press order even when
+     the second finger lifts first. Only ON forms a chord. */
+  typed("two-thumbs-quick","tapped-inside-first","46",1,new Finger(four,0,0,0,250),new Finger(six,0,0,40,100));
   typed("two-thumbs-quick","both-lift-early","46",1,new Finger(four,0,0,0,60),new Finger(six,0,0,30,90));
   typed("two-thumbs-quick","second-lifts-last","46",1,new Finger(four,8,4,0,90),new Finger(six,-8,4,50,130));
   typed("two-thumbs-quick","then-another","465",1,new Finger(four,0,0,0,70),new Finger(six,0,0,30,90),new Finger(five,0,0,400,500));

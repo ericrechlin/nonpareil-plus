@@ -1272,17 +1272,24 @@ function sessionTimer(display) {
 // Firefox can stop a pagehide handler between the disc and the calculator save.
 // Start earlier on the HP-75. A cancelled navigation leaves the clock running.
 let pageClosing = false, savedFrame = -1;
+/* A calculator that nobody touched is as it is stored, or new: nothing to write, and nothing of another tab to
+ * replace. Those with a clock go on by themselves: an alarm that has rung is over. */
+function checkpointUsed() {
+  if (currentModel && unkept.model === currentModel && !unkept.used && !/^(01|41|75)/.test(currentModel) &&
+      !cCall('session_changed')) return;
+  checkpointSession();
+}
 function leavingHp75() {
   checkpointSession();
   savedFrame = lastFrame;
 }
 window.addEventListener('pagehide', () => {
   pageClosing = true;
-  if (savedFrame !== lastFrame) checkpointSession();
+  if (savedFrame !== lastFrame) checkpointUsed();
 });
 window.addEventListener('pageshow', () => { pageClosing = false; savedFrame = -1; });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && !pageClosing) checkpointSession();
+  if (document.hidden && !pageClosing) checkpointUsed();
 });
 
 /* Save the outgoing calculator's state.  Returns false when nothing
@@ -10148,7 +10155,23 @@ for (const dialog of document.querySelectorAll('dialog')) {
 }
 $('appearance-button').onclick = () => { refreshHp75Screen(); syncAppearance(); syncMagnifyControl(); openDialog('appearance-dialog'); };
 $('firmware-button').onclick = () => openDialog('firmware-dialog');
-$('settings-button').onclick = () => openDialog('settings-dialog');
+$('settings-button').onclick = () => { openDialog('settings-dialog'); syncKeepStorage(); };
+/* A browser may delete what a page stored when the disk is almost full, unless it was asked to keep it. Some decide by
+ * themselves, Firefox asks the user: so only the button asks. */
+async function syncKeepStorage(refused = false) {
+  let kept;
+  try { kept = await navigator.storage.persisted(); } catch (error) { kept = undefined; }
+  $('keep-storage').hidden = kept === undefined || typeof navigator.storage.persist !== 'function';
+  $('keep-storage-ask').hidden = kept !== false;
+  $('keep-storage-text').textContent = kept ? 'The browser keeps the saved calculators, also when the disk is almost full.'
+    : refused ? 'The browser did not agree. It may still delete the saved calculators when the disk is almost full. Save state as keeps a copy.'
+      : 'The browser may delete the saved calculators when the disk is almost full.';
+}
+$('keep-storage-ask').onclick = async () => {
+  let kept = false;
+  try { kept = await navigator.storage.persist(); } catch (error) { /* refused */ }
+  await syncKeepStorage(!kept);
+};
 $('reset-button').onclick = () => openDialog('reset-dialog');
 $('factory-reset').onclick = () => $('new').click();
 

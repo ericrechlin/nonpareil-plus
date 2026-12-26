@@ -16,6 +16,7 @@ bool ui_running_41_goes_on(double before, double saved, double back, double late
 }
 #include "host_keys.h"
 #include "settings.h"
+#include "instance.h"
 #include "main_window.h"
 #include "back_label_window.h"
 #include "program_memory_window.h"
@@ -33,6 +34,7 @@ bool ui_running_41_goes_on(double before, double saved, double back, double late
 #include <QLineEdit>
 #include <QMouseEvent>
 #include <QMenuBar>
+#include <QMap>
 #include <QMenu>
 #include <QMenuBar>
 #include <QElapsedTimer>
@@ -45,6 +47,7 @@ bool ui_running_41_goes_on(double before, double saved, double back, double late
 #include <QDragEnterEvent>
 #include <QDropEvent>
 #include <QFileDialog>
+#include <QFileOpenEvent>
 #include <QMessageBox>
 #include <QPushButton>
 #include <csignal>
@@ -598,7 +601,7 @@ static void checkSettingsDialog(const QString &root) {
   w.show();
   QAction *open = nullptr;
   for (QAction *a : w.findChildren<QAction *>())
-    if (a->text() == "&Settings...") open = a;
+    if (a->text() == "Settin&gs...") open = a;
   CHECK(open, "File > Settings is missing");
   if (!open) return;
   const auto look = [&](const QString &path, bool beeper, const char *shot) {
@@ -674,6 +677,8 @@ static void checkSettings(const QString &root) {
   QFile::remove(w.autosavePath("35"));
   w.setOption(NPQ_OPT_AUTOSAVE, false);
   w.openDocument(p35);
+  run(w.face(), 0.3);
+  press(w.face(), Qt::Key_9, "9", 14);   // one that no one used is not saved
   w.setAutosaveInterval(150);
   wait(600);
   CHECK(!QFileInfo::exists(w.autosavePath("35")), "Auto Save wrote a file with the option off");
@@ -1431,7 +1436,8 @@ static void checkTakeOver(const QString &root, bool printed) {
   w.openDocument(p97);
   auto *notice = w.findChild<QMessageBox *>("Also open in another window");
   CHECK(notice && notice->text().contains("paper"), "the HP-97 notice should mention its printer paper");
-  run(w.face(), 0.3);
+  run(w.face(), 1);
+  press(w.face(), Qt::Key_9, "9", 14);
   w.setOption(NPQ_OPT_AUTOSAVE, true);
   w.setOption(NPQ_OPT_EXIT_SAVE, true);
   CHECK(w.autosaveNow(), "the second window could not save its own autosave");
@@ -2203,6 +2209,8 @@ static void checkExitSaveFails(const QString &root) {
   QDir().mkpath(folder);
   CHECK(QDir().rename(folder, folder + "-aside"), "cannot move the folder of the exit save");
   { QFile block(folder); CHECK(block.open(QIODevice::WriteOnly), "cannot block the folder of the exit save"); }
+  run(w.face(), 1);
+  press(w.face(), Qt::Key_9, "9", 14);   // one that no one used is not saved
   CHECK(close("Cancel") == 1 && w.isVisible(), "the save failed: %d questions, the window is %s", asked, w.isVisible() ? "open" : "closed");
   CHECK(text.contains(QDir::toNativeSeparators(folder)), "the message does not name the folder: '%s'", qPrintable(text));
   CHECK(close("Close Without Saving") == 1 && !w.isVisible(), "Close Without Saving: %d questions, the window is %s", asked, w.isVisible() ? "open" : "closed");
@@ -2641,9 +2649,105 @@ static void checkReplacedInFront(const QString &root) {
   QFile::remove(w.savedStatePath("25"));
   for (const QFileInfo &old : QFileInfo(w.autosavePath("25")).dir().entryInfoList({"25-saved-*.nst"}, QDir::Files)) QFile::remove(old.filePath());
   CHECK(w.openDocument(p25) && w.openDocument(other) && QFileInfo(w.autosavePath("25")).dir().entryList({"25-saved-*.nst"}, QDir::Files).isEmpty(), "a copy of a new calculator");
+  const QString p35 = catalogPath("/35/35.kml");
+  // Nor does one that was saved, unused, before another calculator and by the save of every minute.
+  npq_set_saved(w.face()->app());
+  CHECK(w.openDocument(p35), "the HP-35 does not open");
+  for (const QFileInfo &old : QFileInfo(w.autosavePath("25")).dir().entryInfoList({"25*.nst"}, QDir::Files)) QFile::remove(old.filePath());
+  QFile::remove(w.savedStatePath("25"));
+  w.setOption(NPQ_OPT_AUTOSAVE, true);
+  CHECK(w.openDocument(p25), "the HP-25 does not open");
+  w.autosaveDue();
+  CHECK(w.openDocument(p35) && w.openDocument(p25), "the HP-25 does not open again");
+  w.autosaveDue();
+  CHECK(!QFileInfo::exists(w.autosavePath("25")), "a new calculator no one used was saved");
+  CHECK(w.openDocument(other) && QFileInfo(w.autosavePath("25")).dir().entryList({"25-saved-*.nst"}, QDir::Files).isEmpty(), "an empty copy of a new calculator that was saved");
+  npq_set_saved(w.face()->app());
+  w.setOption(NPQ_OPT_AUTOSAVE, false);
+  CHECK(w.openDocument(p35), "the HP-35 does not open");
+  for (const QFileInfo &old : QFileInfo(w.autosavePath("25")).dir().entryInfoList({"25*.nst"}, QDir::Files)) QFile::remove(old.filePath());
+  w.setOption(NPQ_OPT_AUTOSAVE, true);
+  CHECK(w.openDocument(p25) && w.openDocument(p35) && w.openDocument(other) &&
+          QFileInfo(w.autosavePath("25")).dir().entryList({"25-saved-*.nst"}, QDir::Files).isEmpty(), "an empty copy when the state opens its calculator");
   for (const QFileInfo &old : QFileInfo(w.autosavePath("25")).dir().entryInfoList({"25-*.nst"}, QDir::Files)) QFile::remove(old.filePath());
   QFile::remove(w.autosavePath("25"));
   QFile::remove(w.savedStatePath("25"));
+  w.setOption(NPQ_OPT_AUTOSAVE, autosaveWas);
+  w.setOption(NPQ_OPT_EXIT_SAVE, exitSaveWas);
+}
+
+// The same calculator opened again has a window of the same size, also when that is taller than two thirds of the screen.
+static void checkSizeOpenedAgain(const QString &root) {
+  const QString p41 = catalogPath("/41cx-adaptive/41cx.kml");
+  const auto settle = [] { QElapsedTimer t; t.start(); while (t.elapsed() < 700) { QApplication::processEvents(); QThread::msleep(5); } };
+  for (bool hold : {true, false}) {
+    npq::settings().setValue("proportions", hold);
+    npq::MainWindow w(root);
+    CHECK(w.openDocument(p41), "no HP-41CX");
+    w.zoomTo(w.screen()->availableGeometry().height() * .72 / (w.face()->sizeHint().height() / w.face()->zoom()));
+    w.show();
+    settle();
+    const QSize first = w.size(), face = w.face()->size();
+    CHECK(first.height() > w.screen()->availableGeometry().height() * 2 / 3, "the window is only %d tall: nothing is tested", first.height());
+    CHECK(face == w.face()->sizeHint(), "the face is %dx%d, not %dx%d", face.width(), face.height(), w.face()->sizeHint().width(), w.face()->sizeHint().height());
+    for (int i = 0; i < 2; i++) {
+      npq_set_saved(w.face()->app());
+      CHECK(w.openDocument(p41), "the HP-41CX does not open again");
+      settle();
+      CHECK(w.size() == first, "opened again, the window is %dx%d, not %dx%d", w.width(), w.height(), first.width(), first.height());
+    }
+  }
+  npq::settings().remove("proportions");
+  npq::settings().remove("zoom/41cx");
+}
+
+// Alt+F and a letter opens an entry at once only when no other entry of that menu has the same letter.
+static void checkMenuLetters(const QString &root) {
+  npq::MainWindow w(root);
+  w.show();
+  for (const char *name : {"/41cx-adaptive/41cx.kml", "/15c-adaptive/15c.kml", "/75c-adaptive/75c.kml"}) {
+    CHECK(w.openDocument(catalogPath(name)), "%s does not open", name);
+    for (QAction *top : w.menuBar()->actions()) {
+      if (!top->menu() || !top->isVisible()) continue;
+      const bool file = top->text() == "&File";
+      QMap<QChar, QString> seen;
+      for (QAction *a : top->menu()->actions()) {
+        if (a->isSeparator() || !a->isVisible()) continue;
+        const QString text = a->text();
+        const int at = QString(text).replace("&&", "  ").indexOf('&');
+        if (at < 0) { CHECK(!file, "%s: File > %s has no letter", name, qPrintable(text)); continue; }
+        const QChar letter = text.at(at + 1).toUpper();
+        CHECK(!seen.contains(letter), "%s: %s: %s and %s have the same letter", name, qPrintable(top->text()), qPrintable(seen.value(letter)), qPrintable(text));
+        seen[letter] = text;
+      }
+    }
+  }
+}
+
+// A file opened in the macOS Finder arrives as an event: the window opens it, whatever has the focus.
+static void checkFileOpenEvent(const QString &root) {
+  const QString p35 = catalogPath("/35/35.kml"), p25 = catalogPath("/25/25.kml");
+  QTemporaryDir files;
+  const QString state = files.path() + "/from the finder.nst";
+  npq::MainWindow w(root);
+  w.show();
+  const bool autosaveWas = w.option(NPQ_OPT_AUTOSAVE), exitSaveWas = w.option(NPQ_OPT_EXIT_SAVE);
+  w.setOption(NPQ_OPT_AUTOSAVE, false);
+  w.setOption(NPQ_OPT_EXIT_SAVE, false);
+  CHECK(w.openDocument(p35), "no HP-35");
+  run(w.face(), 1);
+  press(w.face(), Qt::Key_9, "9", 14);
+  run(w.face(), 1);
+  CHECK(npq_state_save(w.face()->app(), state.toUtf8().constData()), "no state");
+  npq_set_saved(w.face()->app());
+  CHECK(w.openDocument(p25), "no HP-25");
+  npq::FileOpener opener(&w);
+  qApp->installEventFilter(&opener);
+  QFileOpenEvent event(state);
+  QApplication::sendEvent(qApp, &event);
+  for (int i = 0; i < 5; i++) QApplication::processEvents();
+  CHECK(!qstrcmp(npq_model(w.face()->app()), "35") && display(w.face()).contains("9"), "the file of the event is not open: '%s'", qPrintable(display(w.face())));
+  npq_set_saved(w.face()->app());
   w.setOption(NPQ_OPT_AUTOSAVE, autosaveWas);
   w.setOption(NPQ_OPT_EXIT_SAVE, exitSaveWas);
 }
@@ -2757,7 +2861,10 @@ static void checkReplacedState(const QString &root) {
   for (const QString &old : folder.entryList({"41cv-saved-*.nst"}, QDir::Files)) QFile::remove(folder.filePath(old));
   char why[256] = "";
   QFile::remove(w.savedStatePath("41cv"));
-  CHECK(QFile::copy(root + "/modules/82143a.mod", module) && w.openDocument(p41) && w.autosaveNow(), "no HP-41CV or no module");
+  CHECK(QFile::copy(root + "/modules/82143a.mod", module) && w.openDocument(p41), "no HP-41CV or no module");
+  run(w.face(), 1);
+  press(w.face(), Qt::Key_9, "9", 14);
+  CHECK(w.autosaveNow() && QFileInfo::exists(own41), "the HP-41CV is not saved");
   const QByteArray held41 = bytes(own41);
   w.setOption(NPQ_OPT_AUTOSAVE, false);
   CHECK(npq_module_install(w.face()->app(), module.toUtf8().constData(), 2, why, sizeof why) &&
@@ -6009,6 +6116,9 @@ int main(int argc, char **argv) {
   checkDefaults(root);
   checkFreshStart(root);
   checkReplacedInFront(root);
+  checkFileOpenEvent(root);
+  checkMenuLetters(root);
+  checkSizeOpenedAgain(root);
   checkReplacedState(root);
   checkHpilDevices(root);
   checkPaperFolder(root);

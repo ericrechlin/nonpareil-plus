@@ -37,9 +37,6 @@ enum { NPQ_TOOL_REGISTERS, NPQ_TOOL_TRACE, NPQ_TOOL_BREAKPOINTS, NPQ_TOOL_DISASS
        NPQ_TOOL_CARD_LIBRARY, NPQ_TOOL_PAPER, NPQ_TOOL_PROGRAM_LIBRARY, NPQ_TOOL_PROGRAM_MEMORY,
        NPQ_TOOL_STACK, NPQ_TOOL_NUT_RAM, NPQ_TOOL_HP75_MODULES, NPQ_TOOL_HP75_HPIL, NPQ_TOOL_COUNT };
 const char *npq_tool_label(int tool);
-/* "Nonpareil+ <version>" and the About body for this front end (np_about_text). */
-const char *npq_version(void);
-size_t npq_about(char *text, size_t size, const char *frontend);
 
 /* ---- settings the Windows Settings dialog has and this front end keeps (win32_settings.h's bits and labels) ---- */
 enum { NPQ_OPT_TOP = 1, NPQ_OPT_SINGLE = 4, NPQ_OPT_AUTOSAVE = 8, NPQ_OPT_KNOWN_RESUME = 256, NPQ_OPT_KNOWN_FRESH = 512, NPQ_OPT_EXIT_SAVE = 16, NPQ_OPT_TITLE = 32, NPQ_OPT_MENU = 64, NPQ_OPT_SINGLE_MODEL = 2048 };
@@ -101,7 +98,6 @@ void npq_pointer(npq_app *a, int x, int y, bool down);
 void npq_input_time(npq_app *a, double ms);         /* the next press's own time stamp (np_input_time) */
 void npq_key(npq_app *a, int source, int host, bool down);
 void npq_key_release(npq_app *a, int source);       /* the key `source` came up */
-bool npq_host_key_mapped(npq_app *a, int host);
 bool npq_set_speed(npq_app *a, double ratio);
 double npq_speed(const npq_app *a);                 /* the ratio the calculator runs at now; 0 is Maximum */
 void npq_reset(npq_app *a);                         /* Edit > Reset */
@@ -124,6 +120,7 @@ bool npq_changed(const npq_app *a);                     /* np_changed: since it 
 void npq_set_unchanged(npq_app *a);
 void npq_set_saved(npq_app *a);   // a program that is running goes on changing it
 bool npq_used(const npq_app *a);   /* np_used */
+bool npq_blank(const npq_app *a);  /* np_blank */
 const char *npq_state_notice(void);
 /* The calculator a saved state was made on, from the firmware its first line names: the default face of that model in
    the catalog. false for a file that is no state, or a model that is not installed. */
@@ -365,7 +362,6 @@ bool npq_nut_ram_set(npq_app *a, unsigned address, const char *text, char *why, 
 /* The memory editor. Each returns "" on success or the core's reason. */
 const char *npq_mem_read_register(npq_app *a, unsigned index, uint64_t *value);
 const char *npq_mem_write_register(npq_app *a, unsigned index, uint64_t value);
-const char *npq_mem_max_register(npq_app *a, unsigned *count);
 const char *npq_mem_flag_read(npq_app *a, unsigned flag, bool *set);
 const char *npq_mem_flag_write(npq_app *a, unsigned flag, bool set);
 const char *npq_mem_alpha_read(npq_app *a, char out[25]);
@@ -375,7 +371,6 @@ const char *npq_mem_alpha_write(npq_app *a, const char *text);
 /* ---- Help > HP Documentation, View > HP-41 Display Font and HP-75 Large Screen ---- */
 typedef struct { int menu; int submenu; bool separator; const char *title; const char *url; } npq_doc;
 size_t npq_docs(npq_app *a, npq_doc *out, size_t capacity);   /* the entries for the open calculator, in the core's order */
-const char *npq_docs_submenu_title(int submenu);
 bool npq_hp41_font_applies(npq_app *a);
 const char *npq_hp41_font_name(int font);                    /* NULL past the last */
 int npq_hp41_font(void);
@@ -408,8 +403,6 @@ typedef struct { bool ready, can_show; char action[24]; char status[400]; } npq_
    the card reader this runs the card in a copy of the calculator first, which takes a moment. */
 void npq_cards_state(npq_card_catalog *c, npq_app *a, int library, int index, npq_card_state *out);
 /* Load: a translation or an HP-41 load asks for confirmation (offer returns the text to confirm), then loads. */
-typedef enum { NPQ_CARD_LOAD = 0, NPQ_CARD_TRANSLATE = 1 } npq_card_action;
-npq_card_action npq_cards_action(npq_card_catalog *c, npq_app *a, int library, int index);
 bool npq_cards_offer(npq_card_catalog *c, npq_app *a, int library, int index, char *text, size_t size);   /* the text to confirm; false: why not */
 bool npq_cards_load(npq_card_catalog *c, npq_app *a, int library, int index, char *message, size_t size);  /* after the confirmation */
 bool npq_cards_show(npq_card_catalog *c, npq_app *a, int library, int index, char *message, size_t size);
@@ -509,7 +502,6 @@ bool npq_bp_clear(npq_app *a, const char *text);          /* false: the text is 
 bool npq_bp_toggle(npq_app *a, int index);                /* enable or disable */
 bool npq_bp_remove(npq_app *a, int index);
 bool npq_bp_enabled(npq_app *a);
-void npq_bp_enable(npq_app *a, bool on);
 /* The instruction trace (Trace > Instruction trace): the NPQ_TRACE_* bits of options, bank 0-3 or -1 for all, an inclusive address range. */
 enum { NPQ_TRACE_CPU = 1, NPQ_TRACE_CLOCK = 2, NPQ_TRACE_IR = 4, NPQ_TRACE_OCTAL = 8, NPQ_TRACE_HPIL = 16, NPQ_TRACE_OPCODE = 32, NPQ_TRACE_LABELS = 64 };
 bool npq_trace_start(npq_app *a, const char *path, bool append, unsigned options, int bank, unsigned first, unsigned last);
@@ -617,7 +609,6 @@ bool npq_back_available(const npq_app *a);
    *w, *h, as ARGB words; free with npq_free. portrait picks a Voyager's stacked layout. NULL when there is no label. */
 uint32_t *npq_back_render(const npq_app *a, int width, int height, int *w, int *h);
 bool npq_back_size(const npq_app *a, bool portrait, int *w, int *h);   /* the label's design size */
-bool npq_back_reflowable(const npq_app *a);                            /* the window may take any shape */
 bool npq_overlay_open_library(const char *index_path, char *error, size_t size);
 bool npq_overlay_available(npq_app *a);                                 /* the model has overlays */
 size_t npq_overlay_count(void);
@@ -661,7 +652,6 @@ void npq_catalog_names(char *out, size_t size);
 
 /* Headless flags (--keys, --show, …): run without a window. */
 bool npq_headless_requested(int argc, char *const *argv);
-void npq_headless_usage(void);
 int npq_headless_run(int argc, char *const *argv, const char *default_faces);
 bool npq_startup_can_load(npq_app *a);
 bool npq_mod_install(npq_app *a, const char *faces, const char *spec, char *why, size_t size);

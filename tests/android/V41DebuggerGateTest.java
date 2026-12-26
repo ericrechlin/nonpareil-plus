@@ -28,9 +28,14 @@ public final class V41DebuggerGateTest extends FinalArtifactTest {
    check(Pattern.compile("ST: [-8-9A-D]{6} [-0-7]{8}(?!\\S)").matcher(report).find(),"ST line");
   });
   log("PASS breakpoint list lines and native BK/FI/ST report");
-  // The debugger page shows the report.
-  ui(()->call("showPage",new Class[]{int.class},2));Thread.sleep(1200);
-  String[] shown={null};ui(()->shown[0]=String.valueOf(((android.widget.TextView)field(activity,"debugText")).getText()));
+  // The raw report is collapsed on the Internal registers tab.
+  ui(()->call("showPage",new Class[]{int.class},MainActivity.PANE_DEBUGGER));Thread.sleep(1200);
+  clickText("Internal registers");clickText("Show raw register report");
+  String[] shown={null};ui(()->{
+   android.widget.TextView report=(android.widget.TextView)field(field(activity,"debugScreen"),"rawText");
+   check(report.isShown(),"raw register report visible");
+   shown[0]=report.getText().toString();
+  });
   check(shown[0].contains("BK: 11111111 11111111")&&shown[0].contains("FI: ")&&shown[0].contains("ST: "),"debugger page shows V41 lines");
   for(String l:shown[0].split("\n"))if(l.trim().matches("(BK|FI|ST): .*"))log("debugger page: "+l.trim());
   shot("v41-debugger-page");
@@ -50,16 +55,21 @@ public final class V41DebuggerGateTest extends FinalArtifactTest {
    check(lines>=30&&matching==lines,"trace opcode column flags="+flags);
   }
   log("PASS trace Opcode toggle");
-  // The trace dialog offers the Opcode option, on by default.
-  menu(29,"Instruction trace");Thread.sleep(800);
+  // The trace controls now live on the Debugging tab.
+  ui(()->call("showPage",new Class[]{int.class},MainActivity.PANE_DEBUGGER));Thread.sleep(800);
+  clickText("Debugging");
+  ui(()->{
+   for(android.widget.CheckBox box:(android.widget.CheckBox[])field(field(activity,"debugScreen"),"traceBoxes"))
+    if("Opcode (numeric, V41)".contentEquals(box.getText()))
+     box.requestRectangleOnScreen(new android.graphics.Rect(0,0,box.getWidth(),box.getHeight()),true);
+  });
   boolean found=false,checked=false;
   for(int attempt=0;attempt<20&&!found;attempt++){AccessibilityNodeInfo root=getUiAutomation().getRootInActiveWindow();
    if(root!=null)for(AccessibilityNodeInfo n:root.findAccessibilityNodeInfosByText("Opcode (numeric, V41)")){found=true;checked=n.isChecked();}
    if(!found)Thread.sleep(200);}
-  shot("v41-trace-dialog");
-  check(found&&checked,"trace dialog Opcode checkbox present and checked");
-  getUiAutomation().executeShellCommand("input keyevent KEYCODE_BACK").close();Thread.sleep(400);
-  log("PASS trace dialog Opcode option default on");
+  shot("v41-trace-options");
+  check(found&&checked,"trace Opcode checkbox present and checked");
+  log("PASS trace Opcode option default on");
   Files.write(new File(output,"v41-debugger.txt").toPath(),log.toString().getBytes("UTF-8"));
   result.putString("stream",log+"V41 DEBUGGER GATE PASS\n");finish(Activity.RESULT_OK,result);
  }catch(Throwable t){StringWriter trace=new StringWriter();t.printStackTrace(new PrintWriter(trace));result.putString("stream",log.toString()+trace);finish(Activity.RESULT_CANCELED,result);}}

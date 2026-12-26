@@ -48,8 +48,7 @@ if(np_flex_prefix AND EXISTS "${np_flex_prefix}/bin/flex")
   set(FLEX_EXECUTABLE "${np_flex_prefix}/bin/flex" CACHE FILEPATH "Flex from Homebrew" FORCE)
 endif()
 
-# Homebrew libxml2 2.15 emptied SAX.h; this tree still includes that header.
-# Darwin therefore uses the Command Line Tools SDK libxml2. Do not put the
+# Darwin uses the Command Line Tools SDK libxml2, which every Mac has. Do not put the
 # Homebrew prefix on CMAKE_PREFIX_PATH: that prefix also holds libxml2.
 # NP_QT_ROOT, when set, is the Qt kit the configure must use (the universal
 # package build points it at the official macOS kit). Otherwise use Homebrew Qt.
@@ -68,7 +67,7 @@ execute_process(
   OUTPUT_STRIP_TRAILING_WHITESPACE
   ERROR_QUIET
 )
-if(np_sdk AND EXISTS "${np_sdk}/usr/include/libxml2/libxml/SAX.h")
+if(np_sdk AND EXISTS "${np_sdk}/usr/include/libxml2/libxml/parser.h")
   set(LIBXML2_INCLUDE_DIR "${np_sdk}/usr/include/libxml2" CACHE PATH "SDK libxml2 headers" FORCE)
   set(LIBXML2_LIBRARY "${np_sdk}/usr/lib/libxml2.tbd" CACHE FILEPATH "SDK libxml2" FORCE)
   if(EXISTS "${np_sdk}/usr/bin/xmllint")

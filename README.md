@@ -73,7 +73,7 @@ loading a program types it in as a BASIC file. See [the HP-75C](doc/package/doc/
 - **Windows**. Extract the entire `*-win64.zip` for x64 or `*-win32.zip` for x86
   and run `nonpareil.exe`. Keep the extracted directories beside the executable.
 - **Linux**. On Ubuntu 24.04, Debian 13 or newer, install the `.deb` with
-  `sudo apt install ./nonpareil-plus_<version>_amd64.deb`, then run `nonpareil-plus`
+  `sudo apt install ./nonpareil-plus-<version>-amd64.deb`, then run `nonpareil-plus`
   (or pick Nonpareil+ in the application menu). Or run the one-file `*.AppImage`:
   `chmod +x` it and start it; nothing is installed. It uses Qt 6 (see `Qt-notice.txt`).
 - **macOS**. There is no download: you build the program yourself, as described in
@@ -178,12 +178,15 @@ on Android or in the browser. It lists backups for the current model,
 including up to five from opening state files.
 On the desktop, use **File → Open State** and look for the model and date.
 Automatic saves are on unless **Auto Save On Exit** and **Auto Save Files**
-are both off.
+are both off. A new calculator that nobody used is not saved.
 
 - **Windows.** In `%LOCALAPPDATA%\NonpareilPlus\Autosave`, sort by date
   modified. Each session has its own files named `TIME-PID-MODEL.nst`.
   For example, look for names ending in `-15c.nst` for an HP-15C. Earlier
-  sessions keep their names even if you decline to resume. A second window
+  sessions keep their names even if you decline to resume. Of the sessions
+  that each resumed the one before, the newest ten files stay. If you start a
+  new calculator instead, or open another file, all files from before stay, and
+  so do the files of version 1.0. A second window
   can have a file ending in `.companion.nst`. If you open the current
   autosave itself with **Auto Save Files** on, look for `-before-restore-`
   in the recovery file's name.
@@ -283,8 +286,7 @@ cmake --build build/qt-macos
 `python`, `pkgconf`, `qtbase` and `qtmultimedia`. A formula that is already installed stays installed.
 The `brew-deps` target does the same after the project has configured. Homebrew’s `bison`
 and `flex` are keg-only; CMake finds them from `brew --prefix`. The host build uses the
-Command Line Tools SDK libxml2: Homebrew’s 2.15 no longer provides the SAX header this
-tree includes. The program is
+Command Line Tools SDK libxml2. The program is
 `nonpareil-plus` under `build/qt-macos/native/qt/`. Open a calculator with
 `--faceplates build/all-calculators`.
 `ctest -R '^qt-'` runs the headless tests

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Install the .deb in clean Ubuntu 24.04 and Debian 13 containers and start the program once.
 
-    python3 tools/test_deb_install.py nonpareil-plus_VERSION_amd64.deb [--image ubuntu:24.04 --image debian:trixie]
+    python3 tools/test_deb_install.py nonpareil-plus-VERSION-amd64.deb [--image ubuntu:24.04 --image debian:trixie]
 
 Needs Docker with those images and the distributions' package mirrors (nothing else is fetched): each
 container runs `apt-get install ./file.deb` (so a Depends name that is no package fails here), starts the

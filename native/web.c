@@ -289,9 +289,6 @@ int npw_open_skin(const char *kml_path, const char *state_path,
 }
 
 EMSCRIPTEN_KEEPALIVE
-const char *npw_open_error(void) { return open_bridge_error; }
-
-EMSCRIPTEN_KEEPALIVE
 void npw_close(void) {
   np_editor_close(&editor);
   if (app) {
@@ -384,8 +381,6 @@ EMSCRIPTEN_KEEPALIVE
 int npw_show_orientation(int orientation) { return np_show_orientation(app, (char)orientation); }
 EMSCRIPTEN_KEEPALIVE
 int npw_orientation_lock(void) { return np_orientation_lock(app); }
-EMSCRIPTEN_KEEPALIVE
-int npw_standard_orientation(void) { return np_standard_orientation(app); }
 EMSCRIPTEN_KEEPALIVE
 int npw_two_orientations(void) { return np_has_two_orientations(app); }
 /* The Rotate menu shows the orientation shown, 'L' or 'P'. */
@@ -628,18 +623,10 @@ int npw_program_status(void) { return program_result.status; }
 EMSCRIPTEN_KEEPALIVE
 const char *npw_program_readback(void) { return program_result.readback; }
 
-/* Program Memory (native/program_memory.h): hooks for the
-   web Programs tab, as the Win32 Tools window and Android's Debug > Program
-   memory. npw_progmem_supported gates the tab; npw_progmem_caps gives
-   "max_steps\tbranches\tnote"; npw_progmem_read returns the bridge rows
-   ("NN\tcodes\tmnemonic[\tu]", status and message through
-   npw_progmem_status/npw_progmem_message); npw_progmem_mnemonic names one
-   step's codes; npw_progmem_shift renumbers absolute branch targets after an
-   edit ("ok\trows" or "error\tmessage"); npw_progmem_apply parses the rows,
-   snapshots the state to the MEMFS path, keys the program in through the
-   calculator's keyboard and restores the snapshot when verification fails. */
+/* Program Memory (native/program_memory.h): hooks for the web Programs tab, as the Win32 Tools window and Android's
+   Debug > Program memory. npw_progmem_supported gates the tab, npw_editor works on the steps, and npw_progmem_status
+   is how its last command went. */
 static np_progmem_report progmem_result;
-static char progmem_text[NP_PROG_MAX_STEPS * 96];
 EMSCRIPTEN_KEEPALIVE
 int npw_progmem_supported(void) {
   np_progmem_caps caps;
@@ -647,124 +634,13 @@ int npw_progmem_supported(void) {
          np_progmem_caps_for(np_active_model(app), &caps) && caps.supported;
 }
 EMSCRIPTEN_KEEPALIVE
-const char *npw_progmem_caps(void) {
-  progmem_text[0] = 0;
-  np_progmem_caps caps;
-  if (app && app->kml && np_progmem_caps_for(np_active_model(app), &caps) &&
-      caps.supported)
-    snprintf(progmem_text, sizeof progmem_text, "%d\t%s\t%s", caps.max_steps, caps.branches,
-             caps.note);
-  return progmem_text;
-}
-EMSCRIPTEN_KEEPALIVE
-const char *npw_progmem_read(void) {
-  static np_progmem_program program;
-  memset(&progmem_result, 0, sizeof progmem_result);
-  progmem_text[0] = 0;
-  if (np_progmem_read(app, &program, &progmem_result) >= 0)
-    np_progmem_rows(&program, progmem_text, sizeof progmem_text);
-  return progmem_text;
-}
-EMSCRIPTEN_KEEPALIVE
 int npw_progmem_status(void) { return progmem_result.status; }
-EMSCRIPTEN_KEEPALIVE
-const char *npw_progmem_message(void) { return progmem_result.message; }
-/* Exact keyboard-enterable instruction codes, one per line. */
-EMSCRIPTEN_KEEPALIVE
-const char *npw_progmem_exact_picker_codes(void) {
-  progmem_text[0] = 0;
-  if (!app || !app->kml) return progmem_text;
-  const char *model = np_active_model(app);
-  size_t used = 0;
-  size_t count = np_progmem_mnemonic_catalog_count(model);
-  for (size_t i = 0; i < count; i++) {
-    np_progmem_step step;
-    if (!np_progmem_mnemonic_catalog_step(model, i, &step)) continue;
-    size_t length = step.count + (step.user ? 2 : 0);
-    for (int j = 0; j < step.count; j++) length += strlen(step.code[j]);
-    if (length >= sizeof progmem_text - used) break;
-    for (int j = 0; j < step.count; j++) {
-      if (j) progmem_text[used++] = ' ';
-      size_t token = strlen(step.code[j]);
-      memcpy(progmem_text + used, step.code[j], token);
-      used += token;
-    }
-    if (step.user) {
-      progmem_text[used++] = ' ';
-      progmem_text[used++] = 'u';
-    }
-    progmem_text[used++] = '\n';
-    progmem_text[used] = 0;
-  }
-  return progmem_text;
-}
 
-EMSCRIPTEN_KEEPALIVE
-const char *npw_progmem_mnemonic(const char *codes, int picker_label) {
-  static char mnemonic[72];
-  mnemonic[0] = 0;
-  if (!app || !app->kml || !codes) return mnemonic;
-  const char *tokens[NP_PROG_MAX_CODES];
-  char buf[64];
-  int count = 0;
-  snprintf(buf, sizeof buf, "%s", codes);
-  for (char *t = strtok(buf, " ,"); t && count < NP_PROG_MAX_CODES;
-       t = strtok(NULL, " ,"))
-    tokens[count++] = t;
-  if (picker_label) {
-    np_progmem_step step = {.count = count};
-    for (int i = 0; i < count; i++) {
-      if (strlen(tokens[i]) >= sizeof step.code[i]) return mnemonic;
-      strcpy(step.code[i], tokens[i]);
-    }
-    np_progmem_mnemonic_label(np_active_model(app), &step, mnemonic, sizeof mnemonic);
-  } else {
-    np_progmem_mnemonic(np_active_model(app), tokens, count, mnemonic, sizeof mnemonic);
-  }
-  return mnemonic;
-}
 EMSCRIPTEN_KEEPALIVE
 const char *npw_progmem_hp55_shift_label(const char *code, const char *previous) {
   static char mnemonic[72];
   np_progmem_hp55_shift_label(code, previous, mnemonic, sizeof mnemonic);
   return mnemonic;
-}
-EMSCRIPTEN_KEEPALIVE
-const char *npw_progmem_shift(const char *rows, int at, int delta) {
-  static np_progmem_program program;
-  char error[256];
-  error[0] = 0;
-  bool ok = app && app->kml &&
-            np_progmem_parse_rows(np_active_model(app), rows, &program, error,
-                                  sizeof error) &&
-            np_progmem_shift_branches(np_active_model(app), program.step,
-                                      program.count, at, delta, error,
-                                      sizeof error);
-  if (ok) {
-    snprintf(progmem_text, sizeof progmem_text, "ok\t");
-    np_progmem_rows(&program, progmem_text + 3, sizeof progmem_text - 3);
-  } else
-    snprintf(progmem_text, sizeof progmem_text, "error\t%s",
-             error[0] ? error : "cannot edit these steps");
-  return progmem_text;
-}
-EMSCRIPTEN_KEEPALIVE
-const char *npw_progmem_apply(const char *rows) {
-  static np_progmem_program program;
-  char error[256];
-  memset(&progmem_result, 0, sizeof progmem_result);
-  snprintf(progmem_result.message, sizeof progmem_result.message,
-           "No calculator is loaded.");
-  if (np_progmem_parse_rows("", rows, &program, error, sizeof error)) {
-    static unsigned snapshot_id;
-    char path[64];
-    snprintf(path, sizeof path, "/nonpareil-program-memory-%u.state", ++snapshot_id);
-    np_progmem_apply(app, &program, path, &progmem_result);
-  } else {
-    progmem_result.status = NP_PROG_BAD_CODE;
-    snprintf(progmem_result.message, sizeof progmem_result.message, "%s", error);
-  }
-  return progmem_result.message;
 }
 
 /* Read-only Program Memory uses the same catalog as the native frontends.
@@ -932,7 +808,6 @@ int npw_pause_notice_key(int key) {
    not as a fixed bitmap the browser scales. Pixels stay valid until
    npw_back_diagram_free or the next render. */
 static uint32_t *back_pixels;
-static int back_width, back_height;
 static bool back_portrait;      /* The label's regions stacked for a tall page */
 /* The label to show: a Voyager's regions-stacked portrait label when the
    page is tall (np_back_diagram_orient picks it; other labels unchanged). */
@@ -954,7 +829,6 @@ EMSCRIPTEN_KEEPALIVE
 void npw_back_diagram_free(void) {
   free(back_pixels);
   back_pixels = NULL;
-  back_width = back_height = 0;
 }
 /* The label's design size (its proportions; scale 1). */
 EMSCRIPTEN_KEEPALIVE
@@ -974,13 +848,8 @@ const uint32_t *npw_back_view(double scale, int x, int y, int width, int height)
   npw_back_diagram_free();
   if (!npw_back_diagram_available()) return NULL;
   back_pixels = np_back_diagram_render_view(back_model(), scale, x, y, width, height);
-  if (back_pixels) { back_width = width; back_height = height; }
   return back_pixels;
 }
-EMSCRIPTEN_KEEPALIVE
-int npw_back_width(void) { return back_width; }
-EMSCRIPTEN_KEEPALIVE
-int npw_back_height(void) { return back_height; }
 
 EMSCRIPTEN_KEEPALIVE
 const char *npw_pause_notice_text(void) { return NP_PAUSE_NOTICE_TEXT; }
@@ -1094,7 +963,6 @@ EMSCRIPTEN_KEEPALIVE
 int npw_debug_action(int program,int action,unsigned scope,int address) {
   return np_debug_action(app,program,action,scope,address);
 }
-
 
 EMSCRIPTEN_KEEPALIVE
 const char *npw_user_registers(void) {
@@ -1235,11 +1103,6 @@ unsigned npw_steps(unsigned count) {
 }
 
 EMSCRIPTEN_KEEPALIVE
-unsigned npw_max_rom_addr(void) {
-  return app ? (unsigned)sim_get_max_rom_addr(app->sim) : 0;
-}
-
-EMSCRIPTEN_KEEPALIVE
 int npw_breakpoint_set(const char *text) {
   return app && np_breakpoint_set(app, text);
 }
@@ -1334,11 +1197,6 @@ EMSCRIPTEN_KEEPALIVE
 int npw_trace_filtered(const char *path,int append,unsigned flags,int bank,int first,int last) {
   return app && np_trace_start_filtered(app,path,append,flags,64u*1024u*1024u,bank,first,last);
 }
-EMSCRIPTEN_KEEPALIVE
-int npw_trace_start(const char *path, int append, unsigned flags) {
-  return app && np_trace_start(app, path, append != 0, flags,
-                               64u * 1024u * 1024u);
-}
 
 EMSCRIPTEN_KEEPALIVE
 const char *npw_trace_stop(void) {
@@ -1347,9 +1205,6 @@ const char *npw_trace_stop(void) {
   np_trace_stop(app);
   return np_trace_status(app);
 }
-
-EMSCRIPTEN_KEEPALIVE
-const char *npw_trace_status(void) { return app ? np_trace_status(app) : ""; }
 
 static bool register_separate_apply(const np_register_row *r) {
   if (r->kind != NP_RR_REGISTER) return false;
@@ -1721,19 +1576,6 @@ int npw_module_load(const char *path) {
   return ok;
 }
 
-EMSCRIPTEN_KEEPALIVE
-int npw_module_remove(int port) { int ok = np_module_remove(app, port);
-  if (ok) register_invalidate();
-  return ok;
-}
-
-/* Up/Down swaps a module with the neighbouring port (delta -1/+1). */
-EMSCRIPTEN_KEEPALIVE
-int npw_module_move(int port, int delta) { int ok = np_module_move(app, port, delta);
-  if (ok) register_invalidate();
-  return ok;
-}
-
 /* 0.16 (doc/native/hp41-module-memory.md): module changes are made with the
  * calculator off and keep Continuous Memory as the hardware does. The page
  * asks npw_module_preview (op 0 install path in port, 1 remove port, 2 move
@@ -1982,18 +1824,6 @@ const char *npw_module_details(int i) {
     return "";
   np_module_details((unsigned)i, out, n + 1);
   return out;
-}
-
-/* The display name of a bundled module file (np_standard_modules), for the
-   module list before the file is fetched; "" when it is not a standard one. */
-EMSCRIPTEN_KEEPALIVE
-const char *npw_standard_module_label(const char *file) {
-  static char label[96];
-  label[0] = '\0';
-  const np_standard_module *m = np_standard_module_by_file(file);
-  if (m)
-    snprintf(label, sizeof label, "%s", m->name);
-  return label;
 }
 
 EMSCRIPTEN_KEEPALIVE
@@ -2641,42 +2471,6 @@ const char *npw_firmware_current(void) {
 /* Cold start on the named firmware; 0 leaves the calculator unchanged. */
 EMSCRIPTEN_KEEPALIVE
 int npw_firmware_select(const char *name) { return app && np_firmware_select(app, name); }
-
-EMSCRIPTEN_KEEPALIVE
-const char *npw_progmem_export_text(int index, const char *rows) {
-  static np_progmem_program draft;
-  char error[128];
-  if (!app || !app->kml || !np_progmem_parse_rows(np_active_model(app), rows, &draft, error, sizeof error))
-    return NULL;
-  char *listing = np_progmem_export_text(app, index, &draft);
-  if (!listing)
-    return NULL;
-  size_t size = strlen(listing) + 1;
-  char *result = scratch_text(size);
-  if (result)
-    memcpy(result, listing, size);
-  free(listing);
-  return result;
-}
-
-EMSCRIPTEN_KEEPALIVE
-const char *npw_progmem_import_text(int index, const char *listing) {
-  static np_progmem_program draft;
-  char error[256] = "Cannot import the listing.";
-  bool catalog = np_progmem_catalog_for(app) != NP_PROGMEM_NO_CATALOG;
-  bool ok =
-      app && app->kml &&
-      (catalog ? np_progmem_import_catalog(app, index, listing, error, sizeof error)
-               : np_progmem_import_listing(np_active_model(app), listing, &draft, error, sizeof error));
-  progmem_result.status = ok ? NP_PROG_OK : NP_PROG_BAD_CODE;
-  if (!ok)
-    snprintf(progmem_text, sizeof progmem_text, "%s", error);
-  else if (catalog)
-    progmem_text[0] = 0;
-  else
-    np_progmem_rows(&draft, progmem_text, sizeof progmem_text);
-  return progmem_text;
-}
 
 EMSCRIPTEN_KEEPALIVE
 const char *npw_editor(const char *cmd, int at, const char *value) {

@@ -147,10 +147,10 @@ public final class MenuShortcutHapticTest extends Android014Test {
   }
   return false;
  }
- ShortcutManager shortcuts(){return getTargetContext().getSystemService(ShortcutManager.class);}
+ ShortcutManager shortcutManager(){return getTargetContext().getSystemService(ShortcutManager.class);}
  String model()throws Exception{String[] m={null};ui(()->m[0]=(String)field(activity,"model"));return m[0];}
  void shortcuts()throws Exception{
-  ShortcutManager sm=shortcuts();check(sm!=null,"ShortcutManager");
+  ShortcutManager sm=shortcutManager();check(sm!=null,"ShortcutManager");
   for(String m:new String[]{"15c","41cv","65"}){startPage0(m);Thread.sleep(1200);}
   List<ShortcutInfo> dynamic=new ArrayList<>(sm.getDynamicShortcuts());dynamic.sort(Comparator.comparingInt(ShortcutInfo::getRank));
   List<String> ids=new ArrayList<>(),labels=new ArrayList<>();for(ShortcutInfo s:dynamic){ids.add(s.getId());labels.add(String.valueOf(s.getShortLabel()));}

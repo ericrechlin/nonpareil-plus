@@ -134,21 +134,14 @@ static native int hostClocks(int change);   /* np_hp41/hp75_set_host_clock; bits
  static native boolean progmemSupported(long h);
  static native boolean progmemReadOnly(long h);
  static native String[] progmemCatalog(long h);
- static native String progmemView(long h,int index);
- static native String progmemCaps(long h);
  static native String progmemRead(long h);
  static native int progmemStatus();
  static native String progmemExportText(long h,int index,String rows);
  static native long newProgramEditor();
  static native void closeProgramEditor(long editor);
  static native String programEditor(long editor,long h,String command,int row,String value);
- static native String progmemImportText(long h,int index,String text);
  static native String progmemMessage();
- static native String progmemMnemonic(long h,String codes);
- static native String[] progmemMnemonicChoices(long h);
  static native String progmemHp55ShiftLabel(String codes,String previous);
- static native String[] progmemShift(long h,String rows,int at,int delta);
- static native String progmemApply(long h,String rows,String statePath);
  /* Back labels from the core (native/back_label.h, back_diagram.c), as on Win32. */
  static native boolean backDiagramAvailable(String model);
  static native int[] backDiagram(String model);
@@ -5272,6 +5265,8 @@ void forgetPaperCaches(){if(paperFontLayer!=null)paperFontLayer.recycle();paperF
  if(!adaptive(handle)&&bottom-top-h>=reserve)top+=reserve;
  areaLeft=left;areaTop=top;areaRight=right;areaBottom=bottom;
  if(!held){fitLeft=left+(right-left-w)/2;fitTop=top+(bottom-top-h)/2;}fitWidth=w;fitHeight=h;
+ // A raster as large as it is shown goes on whole pixels: half a pixel off, it is drawn soft.
+ if(w==bitmap.getWidth()&&h==bitmap.getHeight()){fitLeft=Math.round(fitLeft);fitTop=Math.round(fitTop);}
  if(zoom<=1.001f){   // at fit, centred exactly as before
   zoom=1;panX=fitLeft;panY=fitTop;
   dst.set(fitLeft,fitTop,fitLeft+w,fitTop+h);
