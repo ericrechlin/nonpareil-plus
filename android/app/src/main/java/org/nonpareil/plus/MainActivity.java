@@ -826,6 +826,14 @@ static native int[] faceRect(long h,int width,int height);
    if(models.length==0)throw new IOException("No calculator skins are installed");
    if(!Arrays.asList(models).contains(model))model=Arrays.asList(models).contains("15c")?"15c":models[0];
    if(select(model)){
+    for(String prior:models){
+     File note=saveNote(prior);
+     if(note.isFile()){
+      message("The last session on the "+calculatorName(prior)+" may not have saved. Check your work and available storage.");
+      if(!prior.equals(model))note.delete();
+     }
+    }
+    if(resumed)prepareSaveNote();
     pause(handle,paused||!resumed);view.active=resumed;
     tickLast=System.nanoTime();
     android.view.Choreographer.getInstance().removeFrameCallback(frameCallback);
@@ -849,6 +857,12 @@ static native int[] faceRect(long h,int width,int height);
  
  private String statePath(){return new File(getFilesDir(),model+".nst").getPath();}
  private boolean save(){return saveFor(model);}
+ // Leave a marker while the calculator is live. A full disk can prevent even a tiny write on Home.
+ private File saveNote(String name){return new File(getFilesDir(),name+".saving");}
+ private void prepareSaveNote(){
+  try{saveNote(model).createNewFile();}
+  catch(IOException ex){Toast.makeText(this,"Storage unavailable. Check space before leaving the calculator.",Toast.LENGTH_LONG).show();}
+ }
  private int bootCount(){return android.provider.Settings.Global.getInt(getContentResolver(),android.provider.Settings.Global.BOOT_COUNT,-1);}
  private static TimeContinuity.Stamp readStamp(android.content.SharedPreferences p){
   if(!p.contains(TimeContinuity.MODEL))return null;
@@ -1510,11 +1524,13 @@ private boolean selectTimed(String next){
   }
   closeSessionDialogs();
   if(had){
+   saveNote(priorModel).delete();
    hideVirtualKeyboard();   /* it typed on the HP-75C; no other calculator has the command that closes it */
    programMemory.close();
    close(handle);
   }
   model=next;skin=proposedSkin;handle=candidate;
+  if(had&&resumed)prepareSaveNote();
   previousToolModel=toolModel();
   applyBeepPreference();
   audioOpen();
@@ -3615,11 +3631,7 @@ private static final Object[][] MENU={
   /* Step multiple and trace are in the Debugging tab. */
  case 1:dialogs.builder().setTitle("Calculator").setItems(displayModels(),(d,w)->select(models[w])).show();break;
   case 2:saveState();break;
-  case MENU_SAVE_STATE_AS:
-   if(state(handle,new File(getCacheDir(),STATE_EXPORT).getPath(),true))
-    exportState(model+".nst");
-   else message("Cannot save state.");
-   break;
+  case MENU_SAVE_STATE_AS:saveStateAs();break;
   case MENU_OPEN_STATE:openStateDialog();break;
   case 3:{File kept=savedStateFile(model);if(!kept.isFile())kept=new File(statePath());if(kept.isFile())openState(kept);break;}
   case 4:paused=running(handle);pause(handle,paused);item.setChecked(paused);if(page==2)refreshDebugger();break;
@@ -4799,12 +4811,32 @@ private void batteryWatch(boolean on){
   }else if(!on&&battery!=null){unregisterReceiver(battery);battery=null;}
  }catch(RuntimeException ex){battery=null;}
 }
+private void saveStateAs(){
+ if(state(handle,new File(getCacheDir(),STATE_EXPORT).getPath(),true))exportState(model+".nst");
+ else message("Cannot prepare a state file. Free some space and try again.");
+}
+private boolean leavingWithoutSave,failedAtPause;
+private void saveBeforeLeaving(){
+ if(handle==0||save()){super.onBackPressed();return;}
+ dialogs.builder().setTitle("Cannot save "+calculatorName(model))
+  .setMessage("Your work is still open. Check available storage and try again. A state file does not include printer paper.")
+  .setPositiveButton("Try again",(d,w)->saveBeforeLeaving())
+  .setNeutralButton("Save as a file",(d,w)->saveStateAs())
+  .setNegativeButton("Leave without saving",(d,w)->{leavingWithoutSave=true;super.onBackPressed();}).show();
+}
 @Override protected void onPause(){
  batteryWatch(false);
  finishPaste(false);
  resumed=false;
  // Capture the true run state (a breakpoint stop must not resurrect on resume).
- if(handle!=0){paused=!running(handle);pause(handle,true);stampContinuity(save());}
+ if(handle!=0){
+  paused=!running(handle);pause(handle,true);
+  boolean stored=!leavingWithoutSave&&save();
+  stampContinuity(stored);
+  failedAtPause=!stored&&!leavingWithoutSave;
+  if(!failedAtPause)saveNote(model).delete();
+  leavingWithoutSave=false;
+ }
  if(view!=null)view.active=false;
  android.view.Choreographer.getInstance().removeFrameCallback(frameCallback);
  super.onPause();
@@ -4815,7 +4847,11 @@ private void batteryWatch(boolean on){
  applySystemBars();
  resumed=true;
  tickLast=System.nanoTime();
- if(handle!=0){applyBeepPreference();pause(handle,paused);view.active=true;view.invalidate();applyContinuity();programMemory.offerDraft();deliverWaitingResult();}
+ if(handle!=0){prepareSaveNote();applyBeepPreference();pause(handle,paused);view.active=true;view.invalidate();applyContinuity();programMemory.offerDraft();deliverWaitingResult();}
+ if(failedAtPause){
+  failedAtPause=false;
+  message("The last save failed. Your calculator is still open. Check available storage before leaving.");
+ }
  android.view.Choreographer.getInstance().postFrameCallback(frameCallback);
 }
 /** The system Back button leaves a tool page (the
@@ -4826,7 +4862,7 @@ private void batteryWatch(boolean on){
  if(pasteActive){finishPaste(true);return;}
  if(drawer!=null&&drawer.shown()){drawer.close();return;}
  if(page!=0){showPage(0);return;}
- if(registerEditor!=null&&registerEditor.dirty())registerEditor.resolve("closing the calculator",()->super.onBackPressed());else super.onBackPressed();
+ if(registerEditor!=null&&registerEditor.dirty())registerEditor.resolve("closing the calculator",this::saveBeforeLeaving);else saveBeforeLeaving();
 }
 @Override protected void onDestroy(){closeSessionDialogs();programMemory.close();programLibrary.close();releaseCardArt();if(registerEditor!=null)registerEditor.close();if(cardLibrary!=null)cardLibrary.close();if(handle!=0){close(handle);handle=0;}super.onDestroy();}
 private final Configuration screenConfig=new Configuration();

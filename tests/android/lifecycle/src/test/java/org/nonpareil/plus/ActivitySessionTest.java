@@ -332,6 +332,59 @@ public class ActivitySessionTest {
         assertTrue("port 3 after document result: " + ports[8], ports[8].contains("82143A"));
     }
 
+    @Test public void failedBackSaveCanExportRetryOrLeave() throws Exception {
+        ShadowChoreographer.setPaused(true);
+        ShadowChoreographer.setFrameDelay(Duration.ofMillis(15));
+        ActivityController<MainActivity> controller = prepared("41cv").create().start().resume().visible();
+        MainActivity a = controller.get();
+        Path files = a.getFilesDir().toPath(), session = files.resolve("41cv.nst");
+        Path kml = files.resolve("faceplates/41cv-adaptive/41cv.kml");
+        MainActivity.pause(a.registerHandle(), true);
+        MainActivity.memoryAction(a.registerHandle(), 5, 0, 0, "NOTES");
+        Files.createDirectory(session); // force the atomic rename to fail
+        a.onBackPressed();
+        assertFalse("Back finished despite save failure", a.isFinishing());
+        AlertDialog question = ShadowAlertDialog.getLatestAlertDialog();
+        assertEquals("Leave without saving", question.getButton(AlertDialog.BUTTON_NEGATIVE).getText());
+        question.getButton(AlertDialog.BUTTON_NEUTRAL).performClick();
+        ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS);
+        assertEquals(Intent.ACTION_CREATE_DOCUMENT, Shadows.shadowOf(a).getNextStartedActivity().getAction());
+        Path copy = files.resolve("copy.nst");
+        a.onActivityResult(140, Activity.RESULT_OK, new Intent().setData(Uri.fromFile(copy.toFile())));
+        assertEquals("NOTES", savedAlpha(kml, copy));
+        a.onBackPressed();
+        assertFalse(a.isFinishing());
+        Files.delete(session);
+        ShadowAlertDialog.getLatestAlertDialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS);
+        assertTrue(a.isFinishing());
+        assertEquals("NOTES", savedAlpha(kml, session));
+    }
+
+    @Test public void failedHomeSaveWarnsAtNextStart() throws Exception {
+        ShadowChoreographer.setPaused(true);
+        ShadowChoreographer.setFrameDelay(Duration.ofMillis(15));
+        ActivityController<MainActivity> controller = prepared("41cv").create().start().resume().visible();
+        MainActivity a = controller.get();
+        Path session = Files.createDirectory(a.getFilesDir().toPath().resolve("41cv.nst"));
+        controller.pause().resume();
+        AlertDialog live = ShadowAlertDialog.getLatestAlertDialog();
+        assertNotNull("no warning on return", live);
+        assertTrue(Shadows.shadowOf(live).getMessage().toString().contains("save failed"));
+        live.dismiss();
+        controller.pause().stop().destroy();
+        Files.delete(session);
+        MainActivity next = Robolectric.buildActivity(MainActivity.class, a.getIntent()).create().start().resume().visible().get();
+        AlertDialog warning = ShadowAlertDialog.getLatestAlertDialog();
+        assertNotNull("no notice of failed Home save", warning);
+        assertTrue(Shadows.shadowOf(warning).getMessage().toString().contains("HP-41CV"));
+        Files.createDirectory(session);
+        next.onBackPressed();
+        ShadowAlertDialog.getLatestAlertDialog().getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
+        ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS);
+        assertTrue(next.isFinishing());
+    }
+
     private String savedAlpha(Path kml, Path session) {
         long core = MainActivity.open(kml.toString());
         assertTrue(core != 0);
