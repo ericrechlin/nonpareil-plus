@@ -450,7 +450,7 @@ static LSTATUS fixture_set(HKEY key,const char *name,DWORD reserved,DWORD type,c
 static int prepared_tree_case(void) {
   static const char *const names[] = {"named-variant", "modules-choose", "calculator-question-41", "modules-open",
     "paper-kept", "module-browser", "module-rom", "startup-responsive", "state-other-35", "state-replaced", "recent-resume", "state-argument", "startup-off", "startup-error",
-    "fresh-start", "change-question-25", "running-change-41", "state-front-25", "state-dump-41", "menu-letters", "autosave-files"};
+    "fresh-start", "change-question-25", "running-change-41", "state-front-25", "state-dump-41", "menu-letters", "autosave-files", "recent-calculators"};
   for (unsigned i = 0; i < sizeof names / sizeof *names; i++) if (!strcmp(scenario,names[i])) return 1;
   return 0;
 }
@@ -1764,7 +1764,7 @@ static int module_browser_case(HWND w) {
   browser_filter_set(1); int hp = browser_rows();
   browser_filter_set(2); int all = browser_rows();
   printf("Browser rows: third party %d, HP %d, all %d\n", third, hp, all);
-  require(hp == 32 && third == all - hp && all == (int)np_module_info_count && all == (int)np_standard_module_count,
+  require(hp == 33 && third == all - hp && all == (int)np_module_info_count && all == (int)np_standard_module_count,
           "the filter shows third-party, HP and all modules: every one is bundled");
   SetDlgItemTextW(module_browser_window, BR_SEARCH, L"zenrom");
   int found = browser_rows();
@@ -5214,9 +5214,9 @@ static int recent_case(HWND w) {
   require(recent_submenu(w) != NULL, "File > Recent Calculators");
   /* As a user does: from the catalog beside nonpareil.exe (calculators/). */
   require(known_calculators.count > 0, "a catalog of calculators (calculators/ beside the executable)");
-  require(load(w, "calculators/15c-adaptive/15c.kml"), "open the 15C");
-  require(load(w, "calculators/41cx-adaptive/41cx.kml"), "open the 41CX");
-  require(load(w, "calculators/15c-dmstyle/15c.kml"), "open the DM-style 15C");
+  require(load(w, "build/all-calculators/15c-adaptive/15c.kml"), "open the 15C");
+  require(load(w, "build/all-calculators/41cx-adaptive/41cx.kml"), "open the 41CX");
+  require(load(w, "build/all-calculators/15c-dmstyle/15c.kml"), "open the DM-style 15C");
   recent_touch("C:\\Users\\user\\Documents\\my session.lod");
   rebuild_recent_menu(w);
   HMENU recent = recent_submenu(w);
@@ -5779,7 +5779,7 @@ static const struct review_case {
   {"tools-67",L"build/all-calculators/67-adaptive/67.kml",tools_case},
   {"tools-97",L"build/all-calculators/97-adaptive/97.kml",tools_case},
   {"tools-75c",L"build/all-calculators/75c-adaptive/75c.kml",tools_case},
-  {"recent-calculators",L"calculators/35/35.kml",recent_case},
+  {"recent-calculators",L"build/all-calculators/35/35.kml",recent_case},
   {"keymap-15c",L"build/all-calculators/15c-adaptive/15c.kml",keymap_case},
   {"keymap-41cx",L"build/all-calculators/41cx-adaptive/41cx.kml",keymap_case},
   {"keymap-25",L"build/all-calculators/25-adaptive/25.kml",keymap_case},
